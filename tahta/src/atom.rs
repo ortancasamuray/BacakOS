@@ -237,22 +237,22 @@ impl Atom {
     }
 
     fn header_rect(&self) -> (Vec2, Vec2) {
-        (self.position, Vec2::new(self.panel_width(), HEADER_H))
+        (self.position + Vec2::new(0.0, self.panel_height() - HEADER_H), Vec2::new(self.panel_width(), HEADER_H))
     }
 
     fn close_rect(&self) -> (Vec2, Vec2) {
-        (self.position + Vec2::new(self.panel_width() - HEADER_H, 0.0), Vec2::splat(HEADER_H))
+        (self.position + Vec2::new(self.panel_width() - HEADER_H, self.panel_height() - HEADER_H), Vec2::splat(HEADER_H))
     }
 
     fn tab_rect(&self, i: usize) -> (Vec2, Vec2) {
         let inner = self.panel_width() - PADDING * 2.0;
         let n = VIEWS.len() as f32;
         let w = (inner - (n - 1.0) * GAP) / n;
-        (self.position + Vec2::new(PADDING + i as f32 * (w + GAP), HEADER_H + PADDING), Vec2::new(w, TAB_H))
+        (self.position + Vec2::new(PADDING + i as f32 * (w + GAP), PADDING), Vec2::new(w, TAB_H))
     }
 
     fn view_rect(&self) -> (Vec2, Vec2) {
-        (self.position + Vec2::new(PADDING, HEADER_H + PADDING + TAB_H + 8.0), Vec2::new(VIEW_W, VIEW_H))
+        (self.position + Vec2::new(PADDING, PADDING + TAB_H + 8.0), Vec2::new(VIEW_W, VIEW_H))
     }
 
     /// The drawing area inside the view, above the caption.

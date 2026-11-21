@@ -126,15 +126,15 @@ impl Periodic {
     }
 
     fn table_origin(&self) -> Vec2 {
-        self.position + Vec2::new(PADDING, HEADER_H + PADDING)
+        self.position + Vec2::new(PADDING, PADDING)
     }
 
     fn header_rect(&self) -> (Vec2, Vec2) {
-        (self.position, Vec2::new(self.panel_width(), HEADER_H))
+        (self.position + Vec2::new(0.0, self.panel_height() - HEADER_H), Vec2::new(self.panel_width(), HEADER_H))
     }
 
     fn close_rect(&self) -> (Vec2, Vec2) {
-        (self.position + Vec2::new(self.panel_width() - HEADER_H, 0.0), Vec2::splat(HEADER_H))
+        (self.position + Vec2::new(self.panel_width() - HEADER_H, self.panel_height() - HEADER_H), Vec2::splat(HEADER_H))
     }
 
     fn card_rect(&self) -> (Vec2, Vec2) {
@@ -648,7 +648,7 @@ mod tests {
         assert_eq!(p.highlight, None);
         assert_eq!(p.press_at(center(p.stamp_rect())), PeriodicPress::Stamp);
         assert_eq!(p.press_at(center(p.close_rect())), PeriodicPress::Close);
-        assert_eq!(p.press_at(p.position + Vec2::new(30.0, 10.0)), PeriodicPress::Move);
+        assert_eq!(p.press_at(p.position + Vec2::new(30.0, p.panel_height() - 10.0)), PeriodicPress::Move);
     }
 
     #[test]

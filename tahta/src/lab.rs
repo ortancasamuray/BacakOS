@@ -433,16 +433,16 @@ impl Lab {
     }
 
     fn header_rect(&self) -> (Vec2, Vec2) {
-        (self.position, Vec2::new(self.panel_width(), HEADER_H))
+        (self.position + Vec2::new(0.0, self.panel_height() - HEADER_H), Vec2::new(self.panel_width(), HEADER_H))
     }
 
     fn close_rect(&self) -> (Vec2, Vec2) {
-        (self.position + Vec2::new(self.panel_width() - HEADER_H, 0.0), Vec2::splat(HEADER_H))
+        (self.position + Vec2::new(self.panel_width() - HEADER_H, self.panel_height() - HEADER_H), Vec2::splat(HEADER_H))
     }
 
     fn card_rect(&self, i: usize) -> (Vec2, Vec2) {
         let (row, col) = (i / COLS, i % COLS);
-        (self.position + Vec2::new(PADDING + col as f32 * (CARD_W + GAP), HEADER_H + PADDING + row as f32 * (CARD_H + GAP)), Vec2::new(CARD_W, CARD_H))
+        (self.position + Vec2::new(PADDING + col as f32 * (CARD_W + GAP), PADDING + row as f32 * (CARD_H + GAP)), Vec2::new(CARD_W, CARD_H))
     }
 
     fn right_x(&self) -> f32 {
@@ -450,7 +450,7 @@ impl Lab {
     }
 
     fn bottom(&self) -> f32 {
-        self.position.y + self.panel_height() - PADDING
+        self.position.y + self.panel_height() - HEADER_H - PADDING
     }
 
     fn stamp_rect(&self) -> (Vec2, Vec2) {
@@ -471,7 +471,7 @@ impl Lab {
     }
 
     fn preview_rect(&self) -> (Vec2, Vec2) {
-        let top = self.position.y + HEADER_H + PADDING;
+        let top = self.position.y + PADDING;
         (Vec2::new(self.right_x(), top), Vec2::new(PREVIEW_W, self.slider_rect().0.y - GAP - top))
     }
 

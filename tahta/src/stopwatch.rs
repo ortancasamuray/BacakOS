@@ -50,21 +50,21 @@ impl Stopwatch {
     }
 
     fn header_rect(&self) -> (Vec2, Vec2) {
-        (self.position, Vec2::new(self.panel_width(), HEADER_H))
+        (self.position + Vec2::new(0.0, self.panel_height() - HEADER_H), Vec2::new(self.panel_width(), HEADER_H))
     }
 
     fn display_rect(&self) -> (Vec2, Vec2) {
-        let top_left = self.position + Vec2::new(PADDING, HEADER_H + PADDING);
+        let top_left = self.position + Vec2::new(PADDING, PADDING);
         (top_left, Vec2::new(self.panel_width() - PADDING * 2.0, DISPLAY_H))
     }
 
     fn toggle_rect(&self) -> (Vec2, Vec2) {
-        let y = self.position.y + HEADER_H + PADDING + DISPLAY_H + GAP;
+        let y = self.position.y + PADDING + DISPLAY_H + GAP;
         (Vec2::new(self.position.x + PADDING, y), Vec2::splat(BTN))
     }
 
     fn reset_rect(&self) -> (Vec2, Vec2) {
-        let y = self.position.y + HEADER_H + PADDING + DISPLAY_H + GAP;
+        let y = self.position.y + PADDING + DISPLAY_H + GAP;
         (Vec2::new(self.position.x + PADDING + BTN + GAP, y), Vec2::splat(BTN))
     }
 

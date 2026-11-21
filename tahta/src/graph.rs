@@ -167,25 +167,25 @@ impl Graph {
     }
 
     fn panel_height(&self) -> f32 {
-        self.keys_top() - self.position.y + ROWS.len() as f32 * KEY_H + (ROWS.len() as f32 - 1.0) * GAP + PADDING
+        self.keys_top() - self.position.y + ROWS.len() as f32 * KEY_H + (ROWS.len() as f32 - 1.0) * GAP + PADDING + HEADER_H
     }
 
     fn header_rect(&self) -> (Vec2, Vec2) {
-        (self.position, Vec2::new(self.panel_width(), HEADER_H))
+        (self.position + Vec2::new(0.0, self.panel_height() - HEADER_H), Vec2::new(self.panel_width(), HEADER_H))
     }
 
     fn close_rect(&self) -> (Vec2, Vec2) {
         let s = HEADER_H;
-        (self.position + Vec2::new(self.panel_width() - s, 0.0), Vec2::splat(s))
+        (self.position + Vec2::new(self.panel_width() - s, self.panel_height() - s), Vec2::splat(s))
     }
 
     fn formula_rect(&self, i: usize) -> (Vec2, Vec2) {
-        let y = self.position.y + HEADER_H + PADDING + i as f32 * (ROW_H + GAP);
+        let y = self.position.y + PADDING + i as f32 * (ROW_H + GAP);
         (Vec2::new(self.position.x + PADDING, y), Vec2::new(self.inner_width(), ROW_H))
     }
 
     fn plot_rect(&self) -> (Vec2, Vec2) {
-        let y = self.position.y + HEADER_H + PADDING + 3.0 * (ROW_H + GAP);
+        let y = self.position.y + PADDING + 3.0 * (ROW_H + GAP);
         (Vec2::new(self.position.x + PADDING, y), Vec2::new(self.inner_width(), PLOT_H))
     }
 

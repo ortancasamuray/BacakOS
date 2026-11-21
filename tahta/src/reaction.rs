@@ -403,27 +403,27 @@ impl Reaction {
     }
 
     fn body_top(&self) -> f32 {
-        self.position.y + HEADER_H + PADDING + EQ_H + GAP + INFO_H + 8.0
+        self.position.y + PADDING + EQ_H + GAP + INFO_H + 8.0
     }
 
     fn panel_height(&self) -> f32 {
-        self.body_top() - self.position.y + 6.0 * (PRESET_H + 4.0) + 12.0 + 36.0 + 6.0 * ROW_H + 8.0 + KEY_H + PADDING
+        self.body_top() - self.position.y + 6.0 * (PRESET_H + 4.0) + 12.0 + 36.0 + 6.0 * ROW_H + 8.0 + KEY_H + PADDING + HEADER_H
     }
 
     fn header_rect(&self) -> (Vec2, Vec2) {
-        (self.position, Vec2::new(self.panel_width(), HEADER_H))
+        (self.position + Vec2::new(0.0, self.panel_height() - HEADER_H), Vec2::new(self.panel_width(), HEADER_H))
     }
 
     fn close_rect(&self) -> (Vec2, Vec2) {
-        (self.position + Vec2::new(self.panel_width() - HEADER_H, 0.0), Vec2::splat(HEADER_H))
+        (self.position + Vec2::new(self.panel_width() - HEADER_H, self.panel_height() - HEADER_H), Vec2::splat(HEADER_H))
     }
 
     fn eq_rect(&self) -> (Vec2, Vec2) {
-        (self.position + Vec2::new(PADDING, HEADER_H + PADDING), Vec2::new(self.panel_width() - 2.0 * PADDING, EQ_H))
+        (self.position + Vec2::new(PADDING, PADDING), Vec2::new(self.panel_width() - 2.0 * PADDING, EQ_H))
     }
 
     fn info_pos(&self) -> Vec2 {
-        self.position + Vec2::new(PADDING + 4.0, HEADER_H + PADDING + EQ_H + GAP + 6.0)
+        self.position + Vec2::new(PADDING + 4.0, PADDING + EQ_H + GAP + 6.0)
     }
 
     /// Key `i` of row `row` (rows 0-3 elements, 4 digits, 5 signs).
@@ -462,7 +462,7 @@ impl Reaction {
     }
 
     fn stamp_rect(&self) -> (Vec2, Vec2) {
-        let bottom = self.position.y + self.panel_height() - PADDING;
+        let bottom = self.position.y + self.panel_height() - HEADER_H - PADDING;
         (Vec2::new(self.right_x(), bottom - KEY_H), Vec2::new(RIGHT_W, KEY_H))
     }
 

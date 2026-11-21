@@ -355,15 +355,15 @@ impl Molecule {
     }
 
     fn header_rect(&self) -> (Vec2, Vec2) {
-        (self.position, Vec2::new(self.panel_width(), HEADER_H))
+        (self.position + Vec2::new(0.0, self.panel_height() - HEADER_H), Vec2::new(self.panel_width(), HEADER_H))
     }
 
     fn close_rect(&self) -> (Vec2, Vec2) {
-        (self.position + Vec2::new(self.panel_width() - HEADER_H, 0.0), Vec2::splat(HEADER_H))
+        (self.position + Vec2::new(self.panel_width() - HEADER_H, self.panel_height() - HEADER_H), Vec2::splat(HEADER_H))
     }
 
     fn view_rect(&self) -> (Vec2, Vec2) {
-        (self.position + Vec2::new(PADDING, HEADER_H + PADDING), Vec2::new(VIEW_W, VIEW_H))
+        (self.position + Vec2::new(PADDING, PADDING), Vec2::new(VIEW_W, VIEW_H))
     }
 
     fn side_x(&self) -> f32 {
@@ -374,7 +374,7 @@ impl Molecule {
         let inner = self.panel_width() - PADDING * 2.0;
         let w = (inner - (PER_ROW as f32 - 1.0) * GAP) / PER_ROW as f32;
         let (row, col) = (i / PER_ROW, i % PER_ROW);
-        let top = self.position.y + HEADER_H + PADDING + VIEW_H + 8.0;
+        let top = self.position.y + PADDING + VIEW_H + 8.0;
         (Vec2::new(self.position.x + PADDING + col as f32 * (w + GAP), top + row as f32 * (BTN_H + GAP)), Vec2::new(w, BTN_H))
     }
 

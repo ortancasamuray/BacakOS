@@ -75,16 +75,16 @@ impl Calculator {
     }
 
     fn header_rect(&self) -> (Vec2, Vec2) {
-        (self.position, Vec2::new(self.panel_width(), HEADER_H))
+        (self.position + Vec2::new(0.0, self.panel_height() - HEADER_H), Vec2::new(self.panel_width(), HEADER_H))
     }
 
     fn display_rect(&self) -> (Vec2, Vec2) {
-        let top_left = self.position + Vec2::new(PADDING, HEADER_H + PADDING);
+        let top_left = self.position + Vec2::new(PADDING, PADDING);
         (top_left, Vec2::new(self.panel_width() - PADDING * 2.0, DISPLAY_H))
     }
 
     fn grid_top(&self) -> f32 {
-        self.position.y + HEADER_H + PADDING + DISPLAY_H + GAP
+        self.position.y + PADDING + DISPLAY_H + GAP
     }
 
     fn key_rect(&self, index: usize) -> (Vec2, Vec2) {

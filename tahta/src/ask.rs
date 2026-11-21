@@ -154,18 +154,23 @@ impl AskCard {
         Vec2::new(WIDTH, self.height)
     }
 
+    /// Top-left of the drag bar, which sits along the bottom edge so it stays in reach.
+    fn header_pos(&self) -> Vec2 {
+        self.position + Vec2::new(0.0, self.height - HEADER_H)
+    }
+
     fn close_rect(&self) -> (Vec2, Vec2) {
-        (self.position + Vec2::new(WIDTH - HEADER_H, 0.0), Vec2::splat(HEADER_H))
+        (self.header_pos() + Vec2::new(WIDTH - HEADER_H, 0.0), Vec2::splat(HEADER_H))
     }
 
     fn body_rect(&self) -> (Vec2, Vec2) {
-        let top = self.position + Vec2::new(PADDING, HEADER_H + PADDING / 2.0);
+        let top = self.position + Vec2::new(PADDING, PADDING / 2.0);
         (top, Vec2::new(WIDTH - 2.0 * PADDING, self.height - HEADER_H - PADDING * 2.0 - BUTTON_H - GAP))
     }
 
     fn button_rect(&self, i: usize) -> (Vec2, Vec2) {
         let w = (WIDTH - 2.0 * PADDING - 2.0 * GAP) / 3.0;
-        let y = self.position.y + self.height - PADDING - BUTTON_H;
+        let y = self.position.y + self.height - HEADER_H - PADDING - BUTTON_H;
         (Vec2::new(self.position.x + PADDING + i as f32 * (w + GAP), y), Vec2::new(w, BUTTON_H))
     }
 
@@ -181,7 +186,7 @@ impl AskCard {
         if inside(self.close_rect(), p) {
             return AskPress::Close;
         }
-        if p.y < self.position.y + HEADER_H {
+        if p.y >= self.header_pos().y {
             return AskPress::Move;
         }
         for (i, mode) in Mode::ALL.into_iter().enumerate() {
@@ -232,10 +237,10 @@ impl AskCard {
         glyph_indices: &mut Vec<u32>,
     ) {
         push_rect(self.position, self.size(), COLOR_PANEL_BG, out_vertices, out_indices);
-        push_rect(self.position, Vec2::new(WIDTH, HEADER_H), COLOR_HEADER, out_vertices, out_indices);
+        push_rect(self.header_pos(), Vec2::new(WIDTH, HEADER_H), COLOR_HEADER, out_vertices, out_indices);
         let title = format!("Sor · {}", self.mode.label());
-        font_atlas.push_text(&title, self.position + Vec2::new(PADDING, 14.0), 16.0, COLOR_TEXT, glyph_vertices, glyph_indices);
-        let grip = self.position + Vec2::new(WIDTH / 2.0, HEADER_H / 2.0);
+        font_atlas.push_text(&title, self.header_pos() + Vec2::new(PADDING, 14.0), 16.0, COLOR_TEXT, glyph_vertices, glyph_indices);
+        let grip = self.header_pos() + Vec2::new(WIDTH / 2.0, HEADER_H / 2.0);
         for i in -1..=1 {
             push_circle(grip + Vec2::new(i as f32 * 10.0, 0.0), 2.0, COLOR_TEXT, 8, out_vertices, out_indices);
         }

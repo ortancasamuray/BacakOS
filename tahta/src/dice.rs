@@ -51,17 +51,17 @@ impl Dice {
     }
 
     fn header_rect(&self) -> (Vec2, Vec2) {
-        (self.position, Vec2::new(self.panel_width(), HEADER_H))
+        (self.position + Vec2::new(0.0, self.panel_height() - HEADER_H), Vec2::new(self.panel_width(), HEADER_H))
     }
 
     fn die_rect(&self, i: usize) -> (Vec2, Vec2) {
         let x = self.position.x + PADDING + i as f32 * (DIE + GAP);
-        let y = self.position.y + HEADER_H + PADDING;
+        let y = self.position.y + PADDING;
         (Vec2::new(x, y), Vec2::splat(DIE))
     }
 
     fn roll_rect(&self) -> (Vec2, Vec2) {
-        let y = self.position.y + HEADER_H + PADDING + DIE + GAP;
+        let y = self.position.y + PADDING + DIE + GAP;
         (Vec2::new(self.position.x + PADDING, y), Vec2::new(self.panel_width() - PADDING * 2.0, BTN_H))
     }
 

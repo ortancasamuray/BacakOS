@@ -369,20 +369,20 @@ impl Motion {
     }
 
     fn header_rect(&self) -> (Vec2, Vec2) {
-        (self.position, Vec2::new(self.panel_width(), HEADER_H))
+        (self.position + Vec2::new(0.0, self.panel_height() - HEADER_H), Vec2::new(self.panel_width(), HEADER_H))
     }
 
     fn close_rect(&self) -> (Vec2, Vec2) {
-        (self.position + Vec2::new(self.panel_width() - HEADER_H, 0.0), Vec2::splat(HEADER_H))
+        (self.position + Vec2::new(self.panel_width() - HEADER_H, self.panel_height() - HEADER_H), Vec2::splat(HEADER_H))
     }
 
     fn view_rect(&self) -> (Vec2, Vec2) {
-        (self.position + Vec2::new(PADDING, HEADER_H + PADDING), Vec2::new(VIEW_W, Self::view_h()))
+        (self.position + Vec2::new(PADDING, PADDING), Vec2::new(VIEW_W, Self::view_h()))
     }
 
     fn slot_rect(&self, i: usize) -> (Vec2, Vec2) {
         let hs = Self::slot_heights();
-        let y = self.position.y + HEADER_H + PADDING + hs[..i].iter().sum::<f32>() + GAP * i as f32;
+        let y = self.position.y + PADDING + hs[..i].iter().sum::<f32>() + GAP * i as f32;
         (Vec2::new(self.position.x + PADDING * 2.0 + VIEW_W, y), Vec2::new(SIDE_W, hs[i]))
     }
 

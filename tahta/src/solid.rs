@@ -508,7 +508,7 @@ impl Solid {
     }
 
     fn kinds_top(&self) -> f32 {
-        self.position.y + HEADER_H + PADDING + VIEW_H + 8.0
+        self.position.y + PADDING + VIEW_H + 8.0
     }
 
     fn slider_top(&self) -> f32 {
@@ -520,23 +520,23 @@ impl Solid {
     }
 
     fn panel_height(&self) -> f32 {
-        self.tools_top() + BTN_H + PADDING - self.position.y
+        self.tools_top() + BTN_H + PADDING - self.position.y + HEADER_H
     }
 
     fn header_rect(&self) -> (Vec2, Vec2) {
-        (self.position, Vec2::new(self.panel_width(), HEADER_H))
+        (self.position + Vec2::new(0.0, self.panel_height() - HEADER_H), Vec2::new(self.panel_width(), HEADER_H))
     }
 
     fn close_rect(&self) -> (Vec2, Vec2) {
-        (self.position + Vec2::new(self.panel_width() - HEADER_H, 0.0), Vec2::splat(HEADER_H))
+        (self.position + Vec2::new(self.panel_width() - HEADER_H, self.panel_height() - HEADER_H), Vec2::splat(HEADER_H))
     }
 
     fn view_rect(&self) -> (Vec2, Vec2) {
-        (self.position + Vec2::new(PADDING, HEADER_H + PADDING), Vec2::new(VIEW_W, VIEW_H))
+        (self.position + Vec2::new(PADDING, PADDING), Vec2::new(VIEW_W, VIEW_H))
     }
 
     fn shape_rect(&self) -> (Vec2, Vec2) {
-        (self.position + Vec2::new(PADDING + VIEW_W + 8.0, HEADER_H + PADDING), Vec2::new(SHAPE_W, VIEW_H))
+        (self.position + Vec2::new(PADDING + VIEW_W + 8.0, PADDING), Vec2::new(SHAPE_W, VIEW_H))
     }
 
     fn kind_rect(&self, i: usize) -> (Vec2, Vec2) {
