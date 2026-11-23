@@ -44,6 +44,9 @@ mod stopwatch;
 mod stroke;
 mod textbox;
 mod waves;
+mod earth;
+mod topo;
+mod moon;
 mod toolbar;
 mod ui;
 

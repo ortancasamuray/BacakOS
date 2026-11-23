@@ -216,6 +216,26 @@ enum PointerRole {
     WavesSlider { index: usize },
     /// Touch landed on a waves panel button; already applied.
     WavesPress,
+    /// Dragging the Earth/seasons panel by its header.
+    EarthMove { grab_offset: Vec2 },
+    /// Dragging one of the Earth panel's sliders.
+    EarthSlider { index: usize },
+    /// Touch landed on an Earth panel button; already applied.
+    EarthPress,
+    /// Dragging the topography panel by its header.
+    TopoMove { grab_offset: Vec2 },
+    /// Dragging one of the topography panel's sliders.
+    TopoSlider { index: usize },
+    /// Dragging profile end A (0) or B (1) on the topographic map.
+    TopoHandle { index: usize },
+    /// Touch landed on a topography panel button; already applied.
+    TopoPress,
+    /// Dragging the Moon panel by its header.
+    MoonMove { grab_offset: Vec2 },
+    /// Dragging one of the Moon panel's sliders.
+    MoonSlider { index: usize },
+    /// Touch landed on a Moon panel button; already applied.
+    MoonPress,
     /// Framing a handwritten formula for the graph panel's "Tahtadan oku".
     FormulaPick,
     /// Dragging the "Sor" card by its header.
@@ -411,6 +431,12 @@ pub struct InputHandler {
     optics_stash: Option<crate::optics::Optics>,
     waves: Option<crate::waves::Waves>,
     waves_stash: Option<crate::waves::Waves>,
+    earth: Option<crate::earth::Earth>,
+    earth_stash: Option<crate::earth::Earth>,
+    topo: Option<crate::topo::Topo>,
+    topo_stash: Option<crate::topo::Topo>,
+    moon: Option<crate::moon::Moon>,
+    moon_stash: Option<crate::moon::Moon>,
     /// The stamped figure (`Stroke::group`) currently selected for moving:
     /// set right after "Tahtaya bas", or by tapping a figure with the Hand
     /// tool; a touch outside its frame lets go.
@@ -535,6 +561,12 @@ impl InputHandler {
             optics_stash: None,
             waves: None,
             waves_stash: None,
+            earth: None,
+            earth_stash: None,
+            topo: None,
+            topo_stash: None,
+            moon: None,
+            moon_stash: None,
             selection: None,
             formula_pick: false,
             formula_rect: None,
@@ -900,6 +932,8 @@ impl InputHandler {
             || self.force.as_ref().is_some_and(|f| f.is_animating(now))
             || self.circuit.as_ref().is_some_and(|c| c.is_animating(now))
             || self.waves.as_ref().is_some_and(|w| w.is_animating(now))
+            || self.earth.as_ref().is_some_and(|e| e.is_animating())
+            || self.moon.as_ref().is_some_and(|m| m.is_animating())
             || self.pages[self.current_page]
                 .strokes
                 .iter()
@@ -1033,6 +1067,9 @@ impl InputHandler {
             ToolbarAction::ToggleCircuit => self.toggle_circuit(),
             ToolbarAction::ToggleOptics => self.toggle_optics(),
             ToolbarAction::ToggleWaves => self.toggle_waves(),
+            ToolbarAction::ToggleEarth => self.toggle_earth(),
+            ToolbarAction::ToggleTopo => self.toggle_topo(),
+            ToolbarAction::ToggleMoon => self.toggle_moon(),
             ToolbarAction::OpenBrowser => match crate::masaustu::open_browser(crate::masaustu::BROWSER_HOME) {
                 // The fullscreen board would cover the browser window: step
                 // aside like "return to desktop" (back via the dock).
@@ -1374,6 +1411,70 @@ impl InputHandler {
                         PointerRole::SolidPress
                     }
                     crate::solid::SolidPress::Other => PointerRole::SolidPress,
+                };
+                self.sessions.insert(id, PointerSession { role, start_pos: position, start_time: now });
+                return;
+            }
+        }
+
+        // Same UI-panel priority for the Moon panel (drawn above topography).
+        if let Some(panel) = &mut self.moon {
+            if panel.contains(position) {
+                let role = match panel.press_at(position, now) {
+                    crate::moon::MoonPress::Move => PointerRole::MoonMove { grab_offset: position - panel.position },
+                    crate::moon::MoonPress::Slider(index) => PointerRole::MoonSlider { index },
+                    crate::moon::MoonPress::Close => {
+                        self.toggle_moon();
+                        PointerRole::MoonPress
+                    }
+                    crate::moon::MoonPress::Stamp => {
+                        self.stamp_moon(now);
+                        PointerRole::MoonPress
+                    }
+                    crate::moon::MoonPress::Other => PointerRole::MoonPress,
+                };
+                self.sessions.insert(id, PointerSession { role, start_pos: position, start_time: now });
+                return;
+            }
+        }
+
+        // Same UI-panel priority for the topography panel (drawn above Earth).
+        if let Some(panel) = &mut self.topo {
+            if panel.contains(position) {
+                let role = match panel.press_at(position) {
+                    crate::topo::TopoPress::Move => PointerRole::TopoMove { grab_offset: position - panel.position },
+                    crate::topo::TopoPress::Slider(index) => PointerRole::TopoSlider { index },
+                    crate::topo::TopoPress::Handle(index) => PointerRole::TopoHandle { index },
+                    crate::topo::TopoPress::Close => {
+                        self.toggle_topo();
+                        PointerRole::TopoPress
+                    }
+                    crate::topo::TopoPress::Stamp => {
+                        self.stamp_topo(now);
+                        PointerRole::TopoPress
+                    }
+                    crate::topo::TopoPress::Other => PointerRole::TopoPress,
+                };
+                self.sessions.insert(id, PointerSession { role, start_pos: position, start_time: now });
+                return;
+            }
+        }
+
+        // Same UI-panel priority for the Earth panel (drawn above waves).
+        if let Some(panel) = &mut self.earth {
+            if panel.contains(position) {
+                let role = match panel.press_at(position, now) {
+                    crate::earth::EarthPress::Move => PointerRole::EarthMove { grab_offset: position - panel.position },
+                    crate::earth::EarthPress::Slider(index) => PointerRole::EarthSlider { index },
+                    crate::earth::EarthPress::Close => {
+                        self.toggle_earth();
+                        PointerRole::EarthPress
+                    }
+                    crate::earth::EarthPress::Stamp => {
+                        self.stamp_earth(now);
+                        PointerRole::EarthPress
+                    }
+                    crate::earth::EarthPress::Other => PointerRole::EarthPress,
                 };
                 self.sessions.insert(id, PointerSession { role, start_pos: position, start_time: now });
                 return;
@@ -2042,6 +2143,48 @@ impl InputHandler {
                     panel.set_slider(index, position.x);
                 }
             }
+            PointerRole::MoonMove { grab_offset } => {
+                let grab_offset = *grab_offset;
+                if let Some(panel) = &mut self.moon {
+                    panel.drag_to(position, grab_offset);
+                }
+            }
+            PointerRole::MoonSlider { index } => {
+                let index = *index;
+                if let Some(panel) = &mut self.moon {
+                    panel.set_slider(index, position.x);
+                }
+            }
+            PointerRole::TopoMove { grab_offset } => {
+                let grab_offset = *grab_offset;
+                if let Some(panel) = &mut self.topo {
+                    panel.drag_to(position, grab_offset);
+                }
+            }
+            PointerRole::TopoSlider { index } => {
+                let index = *index;
+                if let Some(panel) = &mut self.topo {
+                    panel.set_slider(index, position.x);
+                }
+            }
+            PointerRole::TopoHandle { index } => {
+                let index = *index;
+                if let Some(panel) = &mut self.topo {
+                    panel.drag_handle(index, position);
+                }
+            }
+            PointerRole::EarthMove { grab_offset } => {
+                let grab_offset = *grab_offset;
+                if let Some(panel) = &mut self.earth {
+                    panel.drag_to(position, grab_offset);
+                }
+            }
+            PointerRole::EarthSlider { index } => {
+                let index = *index;
+                if let Some(panel) = &mut self.earth {
+                    panel.set_slider(index, position.x);
+                }
+            }
             PointerRole::OpticsMove { grab_offset } => {
                 let grab_offset = *grab_offset;
                 if let Some(panel) = &mut self.optics {
@@ -2228,6 +2371,9 @@ impl InputHandler {
             | PointerRole::CircuitPress
             | PointerRole::OpticsPress
             | PointerRole::WavesPress
+            | PointerRole::EarthPress
+            | PointerRole::TopoPress
+            | PointerRole::MoonPress
             | PointerRole::SolidPress => {}
         }
         if do_erase {
@@ -2472,6 +2618,63 @@ impl InputHandler {
         let lines = panel.stamp_lines(self.screen_size, self.stamp_ink(), now);
         self.commit_ink(lines);
         self.toggle_waves();
+        self.toast = Some((format!("{name} tahtaya eklendi · köşeden boyutlandırın"), now + 3.5));
+    }
+
+    fn toggle_earth(&mut self) {
+        self.earth = match self.earth.take() {
+            Some(panel) => {
+                self.earth_stash = Some(panel);
+                None
+            }
+            None => Some(self.earth_stash.take().unwrap_or_else(|| crate::earth::Earth::new(self.screen_size))),
+        };
+    }
+
+    fn toggle_moon(&mut self) {
+        self.moon = match self.moon.take() {
+            Some(panel) => {
+                self.moon_stash = Some(panel);
+                None
+            }
+            None => Some(self.moon_stash.take().unwrap_or_else(|| crate::moon::Moon::new(self.screen_size))),
+        };
+    }
+
+    fn stamp_moon(&mut self, now: f64) {
+        let Some(panel) = &self.moon else { return };
+        let name = panel.mode_name();
+        let lines = panel.stamp_lines(self.screen_size, self.stamp_ink(), now);
+        self.commit_ink(lines);
+        self.toggle_moon();
+        self.toast = Some((format!("{name} tahtaya eklendi · köşeden boyutlandırın"), now + 3.5));
+    }
+
+    fn toggle_topo(&mut self) {
+        self.topo = match self.topo.take() {
+            Some(panel) => {
+                self.topo_stash = Some(panel);
+                None
+            }
+            None => Some(self.topo_stash.take().unwrap_or_else(|| crate::topo::Topo::new(self.screen_size))),
+        };
+    }
+
+    fn stamp_topo(&mut self, now: f64) {
+        let Some(panel) = &self.topo else { return };
+        let name = panel.mode_name();
+        let lines = panel.stamp_lines(self.screen_size, self.stamp_ink());
+        self.commit_ink(lines);
+        self.toggle_topo();
+        self.toast = Some((format!("{name} tahtaya eklendi · köşeden boyutlandırın"), now + 3.5));
+    }
+
+    fn stamp_earth(&mut self, now: f64) {
+        let Some(panel) = &self.earth else { return };
+        let name = panel.mode_name();
+        let lines = panel.stamp_lines(self.screen_size, self.stamp_ink(), now);
+        self.commit_ink(lines);
+        self.toggle_earth();
         self.toast = Some((format!("{name} tahtaya eklendi · köşeden boyutlandırın"), now + 3.5));
     }
 
@@ -3180,6 +3383,9 @@ impl InputHandler {
             circuit_visible: self.circuit.is_some(),
             optics_visible: self.optics.is_some(),
             waves_visible: self.waves.is_some(),
+            earth_visible: self.earth.is_some(),
+            topo_visible: self.topo.is_some(),
+            moon_visible: self.moon.is_some(),
             ask_visible: self.ask.is_some() || self.ask_pick,
             crop_armed: self.crop_pick,
             crop_available: page.pdf_image.is_some(),
@@ -3242,6 +3448,21 @@ impl InputHandler {
         katman.push((normal_i.len(), glyph_i.len()));
 
         if let Some(panel) = &self.waves {
+            panel.render(now, &self.font_atlas, &mut normal_v, &mut normal_i, &mut glyph_v, &mut glyph_i);
+        }
+        katman.push((normal_i.len(), glyph_i.len()));
+
+        if let Some(panel) = &self.earth {
+            panel.render(now, &self.font_atlas, &mut normal_v, &mut normal_i, &mut glyph_v, &mut glyph_i);
+        }
+        katman.push((normal_i.len(), glyph_i.len()));
+
+        if let Some(panel) = &self.topo {
+            panel.render(&self.font_atlas, &mut normal_v, &mut normal_i, &mut glyph_v, &mut glyph_i);
+        }
+        katman.push((normal_i.len(), glyph_i.len()));
+
+        if let Some(panel) = &self.moon {
             panel.render(now, &self.font_atlas, &mut normal_v, &mut normal_i, &mut glyph_v, &mut glyph_i);
         }
         katman.push((normal_i.len(), glyph_i.len()));

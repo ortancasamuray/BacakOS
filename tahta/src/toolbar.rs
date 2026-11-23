@@ -87,6 +87,12 @@ pub enum ToolbarAction {
     ToggleOptics,
     /// Shows/hides the waves and oscillations panel (`waves.rs`).
     ToggleWaves,
+    /// Shows/hides the Earth's motions / seasons panel (`earth.rs`).
+    ToggleEarth,
+    /// Shows/hides the map / topography panel (`topo.rs`).
+    ToggleTopo,
+    /// Shows/hides the Moon's motions panel (`moon.rs`).
+    ToggleMoon,
     /// "Sor": frame part of the board, ask the school's YZsunucu.
     ToggleAsk,
     /// Opens EBA in the system browser (see `masaustu.rs`).
@@ -154,6 +160,9 @@ pub struct ToolbarState {
     pub circuit_visible: bool,
     pub optics_visible: bool,
     pub waves_visible: bool,
+    pub earth_visible: bool,
+    pub topo_visible: bool,
+    pub moon_visible: bool,
     /// "Alanı yeni sayfaya al" waits for its frame.
     pub crop_armed: bool,
     /// The page has a PDF image to cut from (glyph dims otherwise).
@@ -233,6 +242,8 @@ const ENTRIES: &[Entry] = &[
     Entry::Group(&[ToolbarAction::TogglePeriodic, ToolbarAction::ToggleAtom, ToolbarAction::ToggleMolecule, ToolbarAction::ToggleReaction, ToolbarAction::ToggleLab]),
     // Physics.
     Entry::Group(&[ToolbarAction::ToggleMotion, ToolbarAction::ToggleForce, ToolbarAction::ToggleCircuit, ToolbarAction::ToggleOptics, ToolbarAction::ToggleWaves]),
+    // Geography.
+    Entry::Group(&[ToolbarAction::ToggleEarth, ToolbarAction::ToggleMoon, ToolbarAction::ToggleTopo]),
     Entry::Direct(ToolbarAction::ToggleAsk),
     Entry::Direct(ToolbarAction::ToggleTextBox),
     Entry::Direct(ToolbarAction::OpenBrowser),
@@ -253,10 +264,10 @@ const ENTRIES: &[Entry] = &[
 
 /// Local index right before which a thin separator is drawn: tool-select
 /// (0-3) | brush/color/undo/redo/clear (4-8) | drafting/widget/view groups
-/// (9-11) + function graph, solids, chemistry, physics, "Sor" (12-16) |
-/// text/browser/screen grab/PDF area to a page (17-20) | page group (21) |
-/// minimize (22).
-const SEPARATOR_BEFORE: [usize; 5] = [4, 9, 17, 21, 22];
+/// (9-11) + function graph, solids, chemistry, physics, geography, "Sor"
+/// (12-17) | text/browser/screen grab/PDF area to a page (18-21) | page
+/// group (22) | minimize (23).
+const SEPARATOR_BEFORE: [usize; 5] = [4, 9, 18, 22, 23];
 
 /// Bottom-center floating toolbar. Screen-space, never affected by canvas
 /// pan/zoom, recomputed each frame from the current window size (though
@@ -553,6 +564,9 @@ fn is_active(action: ToolbarAction, state: &ToolbarState) -> bool {
         ToolbarAction::ToggleCircuit => state.circuit_visible,
         ToolbarAction::ToggleOptics => state.optics_visible,
         ToolbarAction::ToggleWaves => state.waves_visible,
+        ToolbarAction::ToggleEarth => state.earth_visible,
+        ToolbarAction::ToggleTopo => state.topo_visible,
+        ToolbarAction::ToggleMoon => state.moon_visible,
         ToolbarAction::ToggleAsk => state.ask_visible,
         ToolbarAction::CropToPage => state.crop_armed,
         ToolbarAction::NewBoard => state.new_board_armed,
@@ -604,6 +618,9 @@ fn action_label(action: ToolbarAction, state: &ToolbarState) -> &'static str {
         ToolbarAction::ToggleCircuit => "Elektrik devresi",
         ToolbarAction::ToggleOptics => "Optik",
         ToolbarAction::ToggleWaves => "Dalgalar ve titreşim",
+        ToolbarAction::ToggleEarth => "Dünya'nın hareketleri",
+        ToolbarAction::ToggleTopo => "Harita ve topoğrafya",
+        ToolbarAction::ToggleMoon => "Ay'ın hareketleri",
         ToolbarAction::ToggleAsk => "Sor (yapay zekâ)",
         ToolbarAction::OpenBrowser => "EBA'yı tarayıcıda aç",
         ToolbarAction::CaptureScreen => "Ekranı tahtaya al",
@@ -629,6 +646,7 @@ fn group_label(index: usize) -> &'static str {
         ToolbarAction::ToggleSpotlight => "Odak: spot ışığı, büyüteç",
         ToolbarAction::TogglePeriodic => "Kimya",
         ToolbarAction::ToggleMotion => "Fizik",
+        ToolbarAction::ToggleEarth => "Coğrafya",
         _ => "Sayfa ve dosya",
     }
 }
@@ -1004,6 +1022,54 @@ fn draw_glyph(
             };
             for k in 0..STEPS {
                 push_line(pt(k), pt(k + 1), 2.2, COLOR_GLYPH, out_vertices, out_indices);
+            }
+        }
+        ToolbarAction::ToggleEarth => {
+            // A globe: outline, tilted axis, equator and a lit half.
+            let (s, c) = (0.41f32.sin(), 0.41f32.cos());
+            let axis = Vec2::new(s, -c);
+            let eq = Vec2::new(c, s);
+            const N: usize = 20;
+            for k in 0..N {
+                let a0 = k as f32 / N as f32 * std::f32::consts::TAU;
+                let a1 = (k + 1) as f32 / N as f32 * std::f32::consts::TAU;
+                push_line(center + Vec2::new(a0.cos(), a0.sin()) * r * 0.85, center + Vec2::new(a1.cos(), a1.sin()) * r * 0.85, 2.0, COLOR_GLYPH, out_vertices, out_indices);
+            }
+            push_line(center - axis * r * 1.2, center + axis * r * 1.2, 2.0, COLOR_GLYPH, out_vertices, out_indices);
+            push_line(center - eq * r * 0.85, center + eq * r * 0.85, 1.6, COLOR_GLYPH, out_vertices, out_indices);
+            for k in 0..=N / 2 {
+                let a = std::f32::consts::FRAC_PI_2 + k as f32 / (N / 2) as f32 * std::f32::consts::PI;
+                push_circle(center + Vec2::new(a.cos(), a.sin()) * r * 0.62, 1.4, COLOR_GLYPH, 6, out_vertices, out_indices);
+            }
+        }
+        ToolbarAction::ToggleMoon => {
+            // A crescent: outer arc and a shallower inner arc.
+            const N: usize = 14;
+            let outer = |k: usize| {
+                let a = -std::f32::consts::FRAC_PI_2 + std::f32::consts::PI * k as f32 / N as f32;
+                center + Vec2::new(-a.cos() * r * 0.95, a.sin() * r * 0.95)
+            };
+            let inner = |k: usize| {
+                let a = -std::f32::consts::FRAC_PI_2 + std::f32::consts::PI * k as f32 / N as f32;
+                center + Vec2::new(-a.cos() * r * 0.35, a.sin() * r * 0.95)
+            };
+            for k in 0..N {
+                push_line(outer(k), outer(k + 1), 2.2, COLOR_GLYPH, out_vertices, out_indices);
+                push_line(inner(k), inner(k + 1), 2.0, COLOR_GLYPH, out_vertices, out_indices);
+            }
+        }
+        ToolbarAction::ToggleTopo => {
+            // Nested contour rings around a summit, off-center like a hill.
+            for (k, s) in [1.0f32, 0.66, 0.34].iter().enumerate() {
+                const N: usize = 18;
+                let c = center + Vec2::new(r * 0.18 * k as f32, -r * 0.1 * k as f32);
+                let pt = |j: usize| {
+                    let a = j as f32 / N as f32 * std::f32::consts::TAU;
+                    c + Vec2::new(a.cos() * r * 1.05 * s, a.sin() * r * 0.8 * s)
+                };
+                for j in 0..N {
+                    push_line(pt(j), pt(j + 1), 1.8, COLOR_GLYPH, out_vertices, out_indices);
+                }
             }
         }
         ToolbarAction::ToggleOptics => {
