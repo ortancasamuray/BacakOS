@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Kargu
+Name[tr]=Kargu
+GenericName=Security Shield
+GenericName[tr]=Koruma Kalkanı
+Comment=Threats, network, devices and AI explanations
+Comment[tr]=Tehditler, ağ, cihazlar ve yapay zekâ açıklamaları
+Exec=kargu-panel
+Icon=kargu-panel
+Terminal=false
+Categories=System;Security;Monitor;
+Keywords=security;firewall;antivirus;güvenlik;kalkan;port;usb;
+StartupWMClass=kargu-panel

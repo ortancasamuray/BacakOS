@@ -392,6 +392,11 @@ log "=== kargu derleniyor ==="
     cbuild
     log "kargu deb oluşturuluyor"
     cdeb
+    # Grafik panel ayrı paket: kargud arayüzsüz makinelerde hafif kalsın.
+    log "kargu-panel derleniyor"
+    cbuild -p kargu-panel
+    log "kargu-panel deb oluşturuluyor"
+    cdeb -p kargu-panel
 )
 
 # ---------------------------------------------------------------------------

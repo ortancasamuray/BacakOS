@@ -17,3 +17,22 @@ libc = "0.2"
 [build-dependencies]
 bacak-sdk-slint = { path = "../../BacakOsSDK/crates/bacak-sdk-slint", features = ["derleme"] }
 
+[package.metadata.deb]
+revision = "1"
+maintainer = "Anadolu Panteri <bilgi@anadolupanteri.org.tr>"
+copyright = "2026, Anadolu Panteri <bilgi@anadolupanteri.org.tr>"
+section = "admin"
+priority = "optional"
+# winit pencere kütüphanelerini çalışırken dlopen ile açar; $auto bunları görmez.
+depends = "$auto, kargu (>= 0.1.0), libwayland-client0, libwayland-cursor0, libxkbcommon0"
+extended-description = """\
+Kargu koruma kalkanının grafik arayüzü: koruma durumu, canlı olay akışı,
+kural motoru ve yapay zekâ açıklamaları, önerilen eylemler (süreç
+sonlandırma, karantina, cihaz engelleme), açık portlar, USB cihazları,
+izin listesi, karantina ve politika ayarları. Dokunmatik tahtalarda
+parmakla kullanılabilir."""
+assets = [
+    ["target/release/kargu-panel", "usr/bin/", "755"],
+    ["paket/kargu-panel.desktop", "usr/share/applications/", "644"],
+    ["paket/kargu-panel.svg", "usr/share/icons/hicolor/scalable/apps/", "644"],
+]

@@ -25,7 +25,7 @@ StateDirectoryMode=0700
 CapabilityBoundingSet=CAP_NET_ADMIN CAP_SYS_ADMIN CAP_SYS_PTRACE CAP_DAC_READ_SEARCH CAP_DAC_OVERRIDE CAP_KILL CAP_CHOWN CAP_FOWNER CAP_SYS_RESOURCE
 NoNewPrivileges=yes
 ProtectSystem=strict
-ReadWritePaths=/etc/kargu
+ReadWritePaths=/etc/kargu /etc/sysctl.d
 # /sys ve /proc ProtectSystem=strict altında yazılabilir kalır (USB authorized).
 # /tmp, /dev/shm ve /home İZLENİR: PrivateTmp/PrivateDevices/ProtectHome kapalı olmalı.
 PrivateTmp=no
