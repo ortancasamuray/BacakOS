@@ -1,0 +1,18 @@
+#!/bin/sh
+set -e
+if [ "$1" = configure ]; then
+    # Olay akışını okuyabilen grup; sudo grubundakiler kendiliğinden eklenir
+    # (yeni oturumda geçerli olur).
+    getent group kargu >/dev/null || addgroup --system kargu
+    for u in $(getent group sudo | cut -d: -f4 | tr ',' ' '); do
+        adduser "$u" kargu >/dev/null 2>&1 || true
+    done
+    install -d -m 0700 -o root -g root /var/lib/kargu /var/lib/kargu/karantina
+    chown root:root /etc/kargu /etc/kargu/kargu.conf /etc/kargu/izinler.conf
+    chmod 0755 /etc/kargu
+    chmod 0644 /etc/kargu/kargu.conf /etc/kargu/izinler.conf
+    # Masaüstü uyarıları her kullanıcı oturumunda (grupta olmayanlar için
+    # istemci 77 ile çıkar, yeniden denenmez).
+    systemctl --global enable kargu-bildirim.service >/dev/null 2>&1 || true
+fi
+#DEBHELPER#

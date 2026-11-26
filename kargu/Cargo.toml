@@ -28,3 +28,33 @@ lto = "thin"
 codegen-units = 1
 strip = true
 
+[package.metadata.deb]
+revision = "1"
+maintainer = "Anadolu Panteri <bilgi@anadolupanteri.org.tr>"
+copyright = "2026, Anadolu Panteri <bilgi@anadolupanteri.org.tr>"
+section = "admin"
+priority = "optional"
+depends = "$auto, adduser"
+recommends = "libnotify-bin"
+suggests = "ollama"
+extended-description = """\
+Kargu, makinedeki açık portları süreçlerle eşler; dış bağlantıları, ters
+kabukları, trafik sıçramalarını, takılan USB/Thunderbolt/ağ cihazlarını,
+/tmp ve İndirilenler'e düşen betikleri, şüpheli çalıştırmaları, ptrace
+enjeksiyonlarını, LD_PRELOAD ve çekirdek modülü yüklemelerini ve sysctl
+sertlik sapmalarını izler; her kritik olayda masaüstünde uyarır. Olaylar
+yerel Ollama modeline Türkçe açıklama ve risk skoru için sorulur; model
+yanıt vermez veya zaman aşımına uğrarsa deterministik kural motoru
+kesintisiz çalışır."""
+assets = [
+    ["target/release/kargud", "usr/sbin/", "755"],
+    ["target/release/kargu", "usr/bin/", "755"],
+    ["paket/kargu.conf", "etc/kargu/", "644"],
+    ["paket/izinler.conf", "etc/kargu/", "644"],
+    ["paket/kargu-bildirim.service", "usr/lib/systemd/user/", "644"],
+    ["paket/99-kargu-sertlik.conf", "usr/share/kargu/", "644"],
+    ["README.md", "usr/share/doc/kargu/", "644"],
+]
+conf-files = ["/etc/kargu/kargu.conf", "/etc/kargu/izinler.conf"]
+maintainer-scripts = "paket/debian/"
+systemd-units = { unit-scripts = "paket/", unit-name = "kargud", enable = true, start = true }

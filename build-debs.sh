@@ -383,6 +383,18 @@ else
 fi
 
 # ---------------------------------------------------------------------------
+# kargu: koruma kalkanı (HIDS) — kargud servisi + kargu istemcisi; YZ için
+# yerel Ollama'yı kullanır, yoksa kural motoruyla çalışır.
+# ---------------------------------------------------------------------------
+log "=== kargu derleniyor ==="
+(
+    cd "$HERE/kargu"
+    cbuild
+    log "kargu deb oluşturuluyor"
+    cdeb
+)
+
+# ---------------------------------------------------------------------------
 # ruzgar: web tarayıcısı (WebKitGTK; adres çubuğu altta, sayfaya çizim)
 # ---------------------------------------------------------------------------
 log "=== ruzgar derleniyor ==="

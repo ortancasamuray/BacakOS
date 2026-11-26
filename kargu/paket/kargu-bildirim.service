@@ -1,0 +1,15 @@
+[Unit]
+Description=Kargu masaüstü uyarıları
+Documentation=file:///usr/share/doc/kargu/README.md
+After=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/kargu izle --bildirim --esik orta
+Restart=always
+RestartSec=5
+# 77: kullanıcı 'kargu' grubunda değil — yeniden deneme anlamsız.
+RestartPreventExitStatus=77
+
+[Install]
+WantedBy=default.target
