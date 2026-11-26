@@ -1,0 +1,981 @@
+// Kargu paneli — koruma kalkanının insan arabirimi.
+//
+// Sayfalar: 0 Genel bakış · 1 Olaylar · 2 Ağ · 3 Cihazlar · 4 İzinler ·
+// 5 Karantina · 6 Ayarlar. Veri Rust tarafından kargud soketinden gelir;
+// bu dosya yalnız görünüm ve kullanıcı niyetini (callback) tanımlar.
+
+import { BacakTema, BacakPencere, BacakBaslik, BacakMetin, BacakDugme, BacakKart, BacakAnahtar } from "@bacak";
+import { ScrollView, ListView, LineEdit, ComboBox } from "std-widgets.slint";
+
+export { BacakTema }
+
+export struct Adim {
+    eylem: string,
+    hedef: string,
+    aciklama: string,
+    etiket: string,
+    calisir: bool,
+    tehlike: bool,
+}
+
+export struct OlaySatir {
+    id: int,
+    saat: string,
+    onem: int,
+    onem-ad: string,
+    skor: int,
+    kategori: string,
+    ozet: string,
+    neden: string,
+    kaynak: string,
+    yz: bool,
+    ayrinti: string,
+    adimlar: [Adim],
+}
+
+export struct PortSatir {
+    proto: string,
+    yerel: string,
+    uzak: string,
+    durum: string,
+    pid: int,
+    kullanici: string,
+    surec: string,
+    komut: string,
+    dinliyor: bool,
+}
+
+export struct CihazSatir {
+    veri-yolu: string,
+    kimlik: string,
+    ad: string,
+    siniflar: string,
+    yetkili: bool,
+    izinli: bool,
+    izin-anahtari: string,
+    uyari: string,
+}
+
+export struct IzinSatir { tur: string, deger: string, aciklama: string }
+export struct KarantinaSatir { ad: string, kaynak: string, zaman: string, boy: string }
+export struct SertlikSatir { anahtar: string, deger: string, onerilen: string, uygun: bool, aciklama: string }
+
+export global Renkler {
+    // 0 bilgi · 1 düşük · 2 orta · 3 yüksek · 4 kritik
+    public pure function onem(o: int) -> color {
+        if (o >= 4) { return BacakTema.tehlike; }
+        if (o == 3) { return BacakTema.koyu ? #ff8a4c : #d4541b; }
+        if (o == 2) { return BacakTema.uyari; }
+        if (o == 1) { return BacakTema.vurgu; }
+        return BacakTema.soluk;
+    }
+    // Kalkan: 0 güvende · 1 dikkat · 2 kritik · 3 servis yok
+    public pure function seviye(s: int) -> color {
+        if (s == 0) { return BacakTema.basari; }
+        if (s == 1) { return BacakTema.uyari; }
+        if (s == 2) { return BacakTema.tehlike; }
+        return BacakTema.soluk;
+    }
+}
+
+// ------------------------------------------------------------ küçük parçalar
+
+component Kalkan inherits Rectangle {
+    in property <int> seviye;
+    width: 40px;
+    height: 44px;
+    Path {
+        width: 100%;
+        height: 100%;
+        viewbox-width: 64;
+        viewbox-height: 64;
+        commands: "M32 4 L54 12 V29 C54 43.5 45 54.5 32 60 C19 54.5 10 43.5 10 29 V12 Z";
+        fill: Renkler.seviye(root.seviye);
+    }
+    Text {
+        text: root.seviye == 0 ? "✓" : root.seviye == 3 ? "–" : "!";
+        color: white;
+        font-size: root.height * 0.42;
+        font-weight: 800;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+        y: -2px;
+    }
+}
+
+component Hap inherits Rectangle {
+    in property <string> metin;
+    in property <color> renk;
+    in property <bool> dolu: true;
+    height: 24px;
+    width: etiket.preferred-width + 16px;
+    border-radius: 12px;
+    background: dolu ? renk : renk.transparentize(85%);
+    border-width: dolu ? 0 : 1px;
+    border-color: renk;
+    etiket := Text {
+        text: root.metin;
+        color: root.dolu ? white : root.renk;
+        font-size: 12px;
+        font-weight: 700;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+    }
+}
+
+component NavDugme inherits Rectangle {
+    in property <string> metin;
+    in property <string> simge;
+    in property <bool> secili;
+    in property <int> rozet: 0;
+    callback tiklandi();
+    height: BacakTema.dokunma;
+    border-radius: BacakTema.yaricap-kucuk;
+    background: secili ? BacakTema.vurgu.transparentize(80%) : dokunus.has-hover ? BacakTema.yuzey2 : transparent;
+    accessible-role: tab;
+    accessible-label: metin;
+    accessible-action-default => { tiklandi(); }
+    HorizontalLayout {
+        padding-left: 12px;
+        padding-right: 10px;
+        spacing: 12px;
+        Text {
+            text: root.simge;
+            width: 20px;
+            color: root.secili ? BacakTema.vurgu : BacakTema.soluk;
+            font-size: 17px;
+            vertical-alignment: center;
+            horizontal-alignment: center;
+        }
+        Text {
+            text: root.metin;
+            color: root.secili ? BacakTema.vurgu : BacakTema.metin;
+            font-weight: root.secili ? 700 : 400;
+            vertical-alignment: center;
+            horizontal-stretch: 1;
+        }
+        if root.rozet > 0: Rectangle {
+            y: (parent.height - self.height) / 2;
+            height: 22px;
+            width: max(22px, sayi.preferred-width + 12px);
+            border-radius: 11px;
+            background: BacakTema.tehlike;
+            sayi := Text {
+                text: root.rozet > 99 ? "99+" : root.rozet;
+                color: white;
+                font-size: 12px;
+                font-weight: 700;
+                horizontal-alignment: center;
+                vertical-alignment: center;
+            }
+        }
+    }
+    dokunus := TouchArea {
+        mouse-cursor: pointer;
+        clicked => { root.tiklandi(); }
+    }
+}
+
+component Cip inherits Rectangle {
+    in property <string> metin;
+    in property <bool> secili;
+    callback tiklandi();
+    height: 36px;
+    width: etiket.preferred-width + 28px;
+    border-radius: 18px;
+    background: secili ? BacakTema.vurgu : dokunus.has-hover ? BacakTema.yuzey2 : BacakTema.yuzey;
+    border-width: 1px;
+    border-color: secili ? BacakTema.vurgu : BacakTema.cizgi;
+    accessible-role: button;
+    accessible-label: metin;
+    accessible-action-default => { tiklandi(); }
+    etiket := Text {
+        text: root.metin;
+        color: root.secili ? BacakTema.vurgu-metin : BacakTema.metin;
+        font-size: BacakTema.yazi-kucuk;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+    }
+    dokunus := TouchArea {
+        mouse-cursor: pointer;
+        clicked => { root.tiklandi(); }
+    }
+}
+
+component IstatKart inherits Rectangle {
+    in property <string> baslik;
+    in property <int> sayi;
+    in property <color> renk;
+    background: BacakTema.yuzey;
+    border-radius: BacakTema.yaricap;
+    border-width: 1px;
+    border-color: BacakTema.cizgi;
+    min-height: 92px;
+    horizontal-stretch: 1;
+    Rectangle {
+        x: 0;
+        width: 5px;
+        height: parent.height - 24px;
+        y: 12px;
+        border-radius: 3px;
+        background: root.renk;
+    }
+    VerticalLayout {
+        padding: BacakTema.dolgu;
+        padding-left: BacakTema.dolgu + 6px;
+        spacing: 2px;
+        Text { text: root.sayi; font-size: 30px; font-weight: 700; color: root.sayi > 0 ? root.renk : BacakTema.metin; }
+        Text { text: root.baslik; color: BacakTema.soluk; font-size: BacakTema.yazi-kucuk; }
+    }
+}
+
+component Bolum inherits Text {
+    color: BacakTema.soluk;
+    font-size: BacakTema.yazi-kucuk;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+// Olay listesindeki tek satır.
+component OlaySatiri inherits Rectangle {
+    in property <OlaySatir> olay;
+    in property <bool> secili;
+    callback tiklandi();
+    height: 64px;
+    background: secili ? BacakTema.vurgu.transparentize(82%) : dokunus.has-hover ? BacakTema.yuzey2 : transparent;
+    border-radius: BacakTema.yaricap-kucuk;
+    accessible-role: list-item;
+    accessible-label: olay.onem-ad + ": " + olay.ozet;
+    accessible-action-default => { tiklandi(); }
+    Rectangle {
+        x: 4px;
+        width: 4px;
+        height: parent.height - 16px;
+        y: 8px;
+        border-radius: 2px;
+        background: Renkler.onem(root.olay.onem);
+    }
+    HorizontalLayout {
+        padding-left: 18px;
+        padding-right: 12px;
+        spacing: 12px;
+        VerticalLayout {
+            alignment: center;
+            spacing: 4px;
+            horizontal-stretch: 1;
+            HorizontalLayout {
+                spacing: 8px;
+                Hap { metin: root.olay.onem-ad; renk: Renkler.onem(root.olay.onem); }
+                Text { text: root.olay.kategori; color: BacakTema.soluk; font-size: BacakTema.yazi-kucuk; vertical-alignment: center; }
+                Rectangle { horizontal-stretch: 1; }
+                if root.olay.yz: Hap { metin: "YZ"; renk: BacakTema.vurgu; dolu: false; }
+                Text { text: root.olay.saat; color: BacakTema.soluk; font-size: BacakTema.yazi-kucuk; vertical-alignment: center; }
+            }
+            Text {
+                text: root.olay.ozet;
+                color: BacakTema.metin;
+                overflow: elide;
+            }
+        }
+    }
+    dokunus := TouchArea {
+        mouse-cursor: pointer;
+        clicked => { root.tiklandi(); }
+    }
+}
+
+// --------------------------------------------------------------- ana pencere
+
+export component Uygulama inherits BacakPencere {
+    title: "Kargu";
+    preferred-width: 1280px;
+    preferred-height: 780px;
+    min-width: 720px;
+    min-height: 520px;
+
+    // Genel
+    in-out property <int> sayfa: 0;
+    in property <bool> bagli;
+    in property <bool> yonetim;
+    in property <string> yonetici-grubu: "sudo";
+    in property <int> durum-seviye: 3;
+    in property <string> durum-baslik: "Kargu servisine bağlanılıyor…";
+    in property <string> durum-alt;
+    in property <int> sayi-kritik;
+    in property <int> sayi-yuksek;
+    in property <int> sayi-orta;
+    in property <int> sayi-bastirilan;
+    in property <string> yz-baslik;
+    in property <string> yz-alt;
+    in property <bool> yz-sorunlu;
+    in property <int> sertlik-uygun;
+    in property <int> sertlik-toplam;
+    in-out property <bool> usb-engelle;
+    in-out property <bool> calistirma-engelle;
+    in-out property <bool> yz-etkin;
+    in-out property <string> yz-model;
+    in property <int> yeni-onemli;
+
+    // Olaylar
+    in property <[OlaySatir]> olaylar;
+    in property <[OlaySatir]> onemli-olaylar;
+    in property <bool> secili-var;
+    in property <OlaySatir> secili-olay;
+    in-out property <int> suzgec: 0;
+    in-out property <string> arama;
+
+    // Diğer sayfalar
+    in property <[PortSatir]> portlar;
+    in-out property <bool> baglantilar-goster: false;
+    in-out property <string> port-arama;
+    in property <[CihazSatir]> cihazlar;
+    in property <[IzinSatir]> izinler;
+    in property <[KarantinaSatir]> karantina;
+    in property <[SertlikSatir]> sertlik;
+
+    // Bildirim şeridi ve onay penceresi
+    in property <string> bildirim;
+    in property <bool> bildirim-hata;
+    in property <bool> onay-acik;
+    in property <string> onay-baslik;
+    in property <string> onay-metin;
+    in property <string> onay-dugme: "Onayla";
+
+    callback sayfa-degisti(int);
+    callback olay-sec(int);
+    callback secimi-kaldir();
+    callback suzgec-degisti();
+    callback adim-calistir(string, string, bool);
+    callback yz-sor(int);
+    callback port-sonlandir(int, string);
+    callback port-suzgec();
+    callback cihaz-izin(string);
+    callback cihaz-engelle(string);
+    callback cihaz-guven(string, string);
+    callback izin-ekle(string, string);
+    callback izin-sil(string, string);
+    callback karantina-geri(string, string);
+    callback karantina-sil(string);
+    callback politika(string, string);
+    callback sertlestir();
+    callback koyu-degisti(bool);
+    callback onay-ver();
+    callback onay-iptal();
+
+    // kenar çubuğu 236 + liste en az ~540 + ayrıntı 420
+    property <bool> dar: self.width < 1200px;
+    property <[{ad: string, simge: string}]> sayfalar: [
+        { ad: "Genel bakış", simge: "◉" },
+        { ad: "Olaylar", simge: "≡" },
+        { ad: "Ağ", simge: "⇄" },
+        { ad: "Cihazlar", simge: "⏚" },
+        { ad: "İzinler", simge: "✓" },
+        { ad: "Karantina", simge: "⊘" },
+        { ad: "Ayarlar", simge: "⚙" },
+    ];
+
+    function git(i: int) {
+        root.sayfa = i;
+        root.sayfa-degisti(i);
+    }
+
+    HorizontalLayout {
+        // ---------------------------------------------------- kenar çubuğu
+        Rectangle {
+            width: 236px;
+            background: BacakTema.yuzey;
+            Rectangle {
+                x: parent.width - 1px;
+                width: 1px;
+                background: BacakTema.cizgi;
+            }
+            VerticalLayout {
+                padding: BacakTema.dolgu;
+                spacing: 4px;
+                HorizontalLayout {
+                    spacing: 12px;
+                    padding-bottom: 18px;
+                    Kalkan { seviye: root.durum-seviye; }
+                    VerticalLayout {
+                        alignment: center;
+                        Text { text: "Kargu"; font-size: 22px; font-weight: 800; color: BacakTema.metin; }
+                        Text {
+                            text: root.durum-seviye == 0 ? "Güvende" : root.durum-seviye == 1 ? "Dikkat" : root.durum-seviye == 2 ? "Tehdit" : "Bağlantı yok";
+                            color: Renkler.seviye(root.durum-seviye);
+                            font-size: BacakTema.yazi-kucuk;
+                            font-weight: 700;
+                        }
+                    }
+                }
+                for s[i] in root.sayfalar: NavDugme {
+                    metin: s.ad;
+                    simge: s.simge;
+                    secili: root.sayfa == i;
+                    rozet: i == 1 ? root.yeni-onemli : 0;
+                    tiklandi => { root.git(i); }
+                }
+                Rectangle { vertical-stretch: 1; }
+                Text {
+                    text: root.bagli ? (root.yonetim ? "Yönetici yetkisi" : "Yalnız izleme yetkisi") : "Servis bağlantısı yok";
+                    color: BacakTema.soluk;
+                    font-size: 12px;
+                    wrap: word-wrap;
+                }
+            }
+        }
+
+        // ------------------------------------------------------- içerik
+        Rectangle {
+            horizontal-stretch: 1;
+
+            // 0 — Genel bakış
+            if root.sayfa == 0: kaydir1 := ScrollView {
+                VerticalLayout {
+                    width: kaydir1.visible-width;
+                    padding: 24px;
+                    spacing: BacakTema.dolgu;
+                    alignment: start;
+
+                    Rectangle {
+                        border-radius: BacakTema.yaricap;
+                        background: Renkler.seviye(root.durum-seviye).transparentize(BacakTema.koyu ? 80% : 88%);
+                        border-width: 1px;
+                        border-color: Renkler.seviye(root.durum-seviye).transparentize(50%);
+                        HorizontalLayout {
+                            padding: 22px;
+                            spacing: 22px;
+                            Kalkan { seviye: root.durum-seviye; width: 76px; height: 84px; }
+                            VerticalLayout {
+                                alignment: center;
+                                spacing: 6px;
+                                Text { text: root.durum-baslik; font-size: 24px; font-weight: 700; color: BacakTema.metin; wrap: word-wrap; }
+                                Text { text: root.durum-alt; color: BacakTema.soluk; wrap: word-wrap; }
+                            }
+                            if root.sayi-kritik + root.sayi-yuksek > 0: VerticalLayout {
+                                alignment: center;
+                                BacakDugme { metin: "Olayları incele"; birincil: true; tiklandi => { root.suzgec = 1; root.suzgec-degisti(); root.git(1); } }
+                            }
+                        }
+                    }
+
+                    Bolum { text: "SON 24 SAAT"; }
+                    HorizontalLayout {
+                        spacing: BacakTema.dolgu;
+                        IstatKart { baslik: "Kritik"; sayi: root.sayi-kritik; renk: Renkler.onem(4); }
+                        IstatKart { baslik: "Yüksek"; sayi: root.sayi-yuksek; renk: Renkler.onem(3); }
+                        IstatKart { baslik: "Orta"; sayi: root.sayi-orta; renk: Renkler.onem(2); }
+                        IstatKart { baslik: "Birleştirilen tekrar"; sayi: root.sayi-bastirilan; renk: BacakTema.soluk; }
+                    }
+
+                    HorizontalLayout {
+                        spacing: BacakTema.dolgu;
+                        BacakKart {
+                            horizontal-stretch: 1;
+                            Bolum { text: "YAPAY ZEKÂ"; }
+                            HorizontalLayout {
+                                spacing: 10px;
+                                Rectangle {
+                                    width: 12px;
+                                    height: 12px;
+                                    y: (parent.height - self.height) / 2;
+                                    border-radius: 6px;
+                                    background: !root.yz-etkin ? BacakTema.soluk : root.yz-sorunlu ? BacakTema.uyari : BacakTema.basari;
+                                }
+                                Text { text: root.yz-baslik; font-weight: 700; color: BacakTema.metin; vertical-alignment: center; horizontal-stretch: 1; overflow: elide; }
+                            }
+                            BacakMetin { soluk: true; text: root.yz-alt; }
+                        }
+                        BacakKart {
+                            horizontal-stretch: 1;
+                            Bolum { text: "SİSTEM SERTLİĞİ"; }
+                            HorizontalLayout {
+                                spacing: 10px;
+                                Text {
+                                    text: root.sertlik-uygun + " / " + root.sertlik-toplam;
+                                    font-size: 22px;
+                                    font-weight: 700;
+                                    color: root.sertlik-uygun == root.sertlik-toplam ? BacakTema.basari : BacakTema.uyari;
+                                }
+                                Text { text: "önerilen çekirdek ayarı uygun"; color: BacakTema.soluk; vertical-alignment: center; }
+                            }
+                            // İlerleme çubuğu
+                            Rectangle {
+                                height: 8px;
+                                border-radius: 4px;
+                                background: BacakTema.yuzey2;
+                                Rectangle {
+                                    x: 0;
+                                    width: root.sertlik-toplam > 0 ? parent.width * root.sertlik-uygun / root.sertlik-toplam : 0;
+                                    border-radius: 4px;
+                                    background: root.sertlik-uygun == root.sertlik-toplam ? BacakTema.basari : BacakTema.uyari;
+                                }
+                            }
+                            if root.sertlik-uygun < root.sertlik-toplam: HorizontalLayout {
+                                alignment: start;
+                                spacing: BacakTema.bosluk;
+                                BacakDugme { metin: "Sertleştir"; etkin: root.yonetim; tiklandi => { root.sertlestir(); } }
+                                BacakDugme { metin: "Ayrıntı"; tiklandi => { root.git(6); } }
+                            }
+                        }
+                    }
+
+                    Bolum { text: "SON ÖNEMLİ OLAYLAR"; }
+                    BacakKart {
+                        if root.onemli-olaylar.length == 0: BacakMetin { soluk: true; text: "Yüksek ya da kritik önemde olay yok."; }
+                        for o in root.onemli-olaylar: OlaySatiri {
+                            olay: o;
+                            tiklandi => { root.git(1); root.olay-sec(o.id); }
+                        }
+                    }
+                }
+            }
+
+            // 1 — Olaylar
+            if root.sayfa == 1: HorizontalLayout {
+                // Liste (dar ekranda ayrıntı açıkken gizlenir)
+                if !root.dar || !root.secili-var: VerticalLayout {
+                    horizontal-stretch: 1;
+                    padding: BacakTema.dolgu;
+                    spacing: BacakTema.bosluk;
+                    HorizontalLayout {
+                        spacing: BacakTema.bosluk;
+                        BacakBaslik { text: "Olaylar"; vertical-alignment: center; }
+                        Rectangle { horizontal-stretch: 1; }
+                        LineEdit {
+                            width: 240px;
+                            placeholder-text: "Ara: süreç, dosya, IP…";
+                            text <=> root.arama;
+                            edited => { root.suzgec-degisti(); }
+                        }
+                    }
+                    HorizontalLayout {
+                        spacing: 6px;
+                        alignment: start;
+                        for c[i] in ["Tümü", "Önemli", "Ağ", "Cihaz", "Süreç", "Dosya", "Sistem"]: Cip {
+                            metin: c;
+                            secili: root.suzgec == i;
+                            tiklandi => { root.suzgec = i; root.suzgec-degisti(); }
+                        }
+                    }
+                    if root.olaylar.length == 0: Rectangle {
+                        vertical-stretch: 1;
+                        BacakMetin { soluk: true; text: "Bu süzgeçte olay yok."; horizontal-alignment: center; }
+                    }
+                    if root.olaylar.length > 0: ListView {
+                        vertical-stretch: 1;
+                        for o in root.olaylar: OlaySatiri {
+                            olay: o;
+                            secili: root.secili-var && root.secili-olay.id == o.id;
+                            tiklandi => { root.olay-sec(o.id); }
+                        }
+                    }
+                }
+
+                // Ayrıntı
+                if root.secili-var: Rectangle {
+                    width: root.dar ? parent.width : 420px;
+                    background: BacakTema.yuzey;
+                    Rectangle {
+                        x: 0;
+                        width: 1px;
+                        background: BacakTema.cizgi;
+                    }
+                    kaydir2 := ScrollView {
+                        VerticalLayout {
+                            width: kaydir2.visible-width;
+                            padding: 20px;
+                            spacing: 12px;
+                            alignment: start;
+                            HorizontalLayout {
+                                spacing: 8px;
+                                if root.dar: BacakDugme { metin: "← Liste"; tiklandi => { root.secimi-kaldir(); } }
+                                Hap { metin: root.secili-olay.onem-ad + " · " + root.secili-olay.skor; renk: Renkler.onem(root.secili-olay.onem); y: (parent.height - self.height) / 2; }
+                                Text { text: root.secili-olay.kategori + " · #" + root.secili-olay.id; color: BacakTema.soluk; vertical-alignment: center; }
+                                Rectangle { horizontal-stretch: 1; }
+                                if !root.dar: Text {
+                                    text: "✕";
+                                    color: BacakTema.soluk;
+                                    font-size: 18px;
+                                    vertical-alignment: center;
+                                    TouchArea { clicked => { root.secimi-kaldir(); } mouse-cursor: pointer; }
+                                }
+                            }
+                            Text { text: root.secili-olay.saat + " · " + root.secili-olay.kaynak; color: BacakTema.soluk; font-size: BacakTema.yazi-kucuk; }
+
+                            Bolum { text: "NE OLDU?"; }
+                            Text { text: root.secili-olay.ozet; color: BacakTema.metin; font-size: 17px; font-weight: 600; wrap: word-wrap; }
+
+                            Bolum { text: "NEDEN ÖNEMLİ?"; }
+                            BacakMetin { text: root.secili-olay.neden; }
+
+                            Bolum { text: "NE YAPABİLİRSİNİZ?"; }
+                            for a in root.secili-olay.adimlar: VerticalLayout {
+                                spacing: 6px;
+                                if a.calisir: BacakDugme {
+                                    metin: a.etiket;
+                                    tehlike: a.tehlike;
+                                    birincil: !a.tehlike;
+                                    etkin: root.yonetim;
+                                    tiklandi => { root.adim-calistir(a.eylem, a.hedef, a.tehlike); }
+                                }
+                                if a.aciklama != "": BacakMetin { soluk: true; text: (a.calisir ? "" : "• ") + a.aciklama; }
+                            }
+                            if !root.yonetim: BacakMetin {
+                                soluk: true;
+                                text: "Eylemler için yönetici ('" + root.yonetici-grubu + "') grubunda olmanız gerekir.";
+                            }
+
+                            HorizontalLayout {
+                                alignment: start;
+                                BacakDugme {
+                                    metin: root.secili-olay.yz ? "YZ'ye yeniden sor" : "YZ'ye sor";
+                                    etkin: root.yonetim && root.yz-etkin;
+                                    tiklandi => { root.yz-sor(root.secili-olay.id); }
+                                }
+                            }
+
+                            Bolum { text: "TEKNİK AYRINTI"; }
+                            Rectangle {
+                                background: BacakTema.yuzey2;
+                                border-radius: BacakTema.yaricap-kucuk;
+                                VerticalLayout {
+                                    padding: 12px;
+                                    Text {
+                                        text: root.secili-olay.ayrinti;
+                                        color: BacakTema.metin;
+                                        font-family: "monospace";
+                                        font-size: 12px;
+                                        wrap: char-wrap;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            // 2 — Ağ
+            if root.sayfa == 2: VerticalLayout {
+                padding: BacakTema.dolgu;
+                spacing: BacakTema.bosluk;
+                HorizontalLayout {
+                    spacing: BacakTema.dolgu;
+                    BacakBaslik { text: "Açık portlar ve bağlantılar"; vertical-alignment: center; }
+                    Rectangle { horizontal-stretch: 1; }
+                    BacakAnahtar {
+                        metin: "Bağlantılar";
+                        width: 170px;
+                        acik <=> root.baglantilar-goster;
+                        degisti => { root.port-suzgec(); }
+                    }
+                    LineEdit {
+                        width: 220px;
+                        placeholder-text: "Ara: port, süreç…";
+                        text <=> root.port-arama;
+                        edited => { root.port-suzgec(); }
+                    }
+                }
+                Rectangle {
+                    height: 32px;
+                    HorizontalLayout {
+                        padding-left: 12px;
+                        padding-right: 12px;
+                        spacing: 10px;
+                        Text { text: "PROTO"; width: 52px; color: BacakTema.soluk; font-size: 12px; font-weight: 700; vertical-alignment: center; }
+                        Text { text: "YEREL"; width: 190px; color: BacakTema.soluk; font-size: 12px; font-weight: 700; vertical-alignment: center; }
+                        if root.baglantilar-goster: Text { text: "UZAK"; width: 190px; color: BacakTema.soluk; font-size: 12px; font-weight: 700; vertical-alignment: center; }
+                        Text { text: "SÜREÇ"; horizontal-stretch: 1; color: BacakTema.soluk; font-size: 12px; font-weight: 700; vertical-alignment: center; }
+                        Text { text: "KULLANICI"; width: 100px; color: BacakTema.soluk; font-size: 12px; font-weight: 700; vertical-alignment: center; }
+                        Rectangle { width: 120px; }
+                    }
+                }
+                ListView {
+                    vertical-stretch: 1;
+                    for p in root.portlar: Rectangle {
+                        height: 56px;
+                        background: alan.has-hover ? BacakTema.yuzey2 : transparent;
+                        border-radius: BacakTema.yaricap-kucuk;
+                        alan := TouchArea { }
+                        HorizontalLayout {
+                            padding-left: 12px;
+                            padding-right: 12px;
+                            spacing: 10px;
+                            VerticalLayout {
+                                width: 52px;
+                                alignment: center;
+                                Hap { metin: p.proto; renk: p.dinliyor ? BacakTema.vurgu : BacakTema.soluk; dolu: false; }
+                            }
+                            Text { text: p.yerel; width: 190px; color: BacakTema.metin; vertical-alignment: center; overflow: elide; font-family: "monospace"; font-size: 13px; }
+                            if root.baglantilar-goster: Text { text: p.dinliyor ? "—" : p.uzak; width: 190px; color: BacakTema.metin; vertical-alignment: center; overflow: elide; font-family: "monospace"; font-size: 13px; }
+                            VerticalLayout {
+                                horizontal-stretch: 1;
+                                alignment: center;
+                                Text { text: p.surec + (p.pid > 0 ? "  (PID " + p.pid + ")" : ""); color: BacakTema.metin; overflow: elide; }
+                                Text { text: p.komut; color: BacakTema.soluk; font-size: 12px; overflow: elide; }
+                            }
+                            Text { text: p.kullanici; width: 100px; color: BacakTema.soluk; vertical-alignment: center; overflow: elide; }
+                            VerticalLayout {
+                                width: 120px;
+                                alignment: center;
+                                if p.pid > 0: BacakDugme {
+                                    metin: "Sonlandır";
+                                    tehlike: true;
+                                    etkin: root.yonetim;
+                                    tiklandi => { root.port-sonlandir(p.pid, p.surec); }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            // 3 — Cihazlar
+            if root.sayfa == 3: kaydir3 := ScrollView {
+                VerticalLayout {
+                    width: kaydir3.visible-width;
+                    padding: BacakTema.dolgu;
+                    spacing: BacakTema.dolgu;
+                    alignment: start;
+                    BacakBaslik { text: "USB cihazları"; }
+                    BacakMetin {
+                        soluk: true;
+                        text: root.usb-engelle
+                            ? "Politika: izin listesinde olmayan yeni cihazlar engellenir."
+                            : "Politika: yeni cihazlar için uyarılır, engellenmez. Ayarlar'dan değiştirebilirsiniz.";
+                    }
+                    if root.cihazlar.length == 0: BacakMetin { soluk: true; text: "Takılı USB cihazı yok."; }
+                    for c in root.cihazlar: BacakKart {
+                        HorizontalLayout {
+                            spacing: BacakTema.dolgu;
+                            VerticalLayout {
+                                horizontal-stretch: 1;
+                                spacing: 4px;
+                                HorizontalLayout {
+                                    spacing: 8px;
+                                    Text { text: c.ad; font-weight: 700; color: BacakTema.metin; vertical-alignment: center; overflow: elide; }
+                                    Hap {
+                                        metin: !c.yetkili ? "Engelli" : c.izinli ? "Güvenilir" : "Tanınmıyor";
+                                        renk: !c.yetkili ? BacakTema.tehlike : c.izinli ? BacakTema.basari : BacakTema.uyari;
+                                        y: (parent.height - self.height) / 2;
+                                    }
+                                    Rectangle { horizontal-stretch: 1; }
+                                }
+                                Text { text: c.kimlik + " · veri yolu " + c.veri-yolu + " · " + c.siniflar; color: BacakTema.soluk; font-size: BacakTema.yazi-kucuk; overflow: elide; }
+                                if c.uyari != "": Text { text: c.uyari; color: BacakTema.uyari; font-size: BacakTema.yazi-kucuk; wrap: word-wrap; }
+                            }
+                            HorizontalLayout {
+                                spacing: BacakTema.bosluk;
+                                alignment: end;
+                                if !c.izinli: BacakDugme { metin: "Güven"; birincil: true; etkin: root.yonetim; tiklandi => { root.cihaz-guven(c.izin-anahtari, c.ad); } }
+                                if !c.yetkili: BacakDugme { metin: "Etkinleştir"; etkin: root.yonetim; tiklandi => { root.cihaz-izin(c.veri-yolu); } }
+                                if c.yetkili: BacakDugme { metin: "Engelle"; tehlike: true; etkin: root.yonetim; tiklandi => { root.cihaz-engelle(c.veri-yolu); } }
+                            }
+                        }
+                    }
+                }
+            }
+
+            // 4 — İzinler
+            if root.sayfa == 4: VerticalLayout {
+                padding: BacakTema.dolgu;
+                spacing: BacakTema.bosluk;
+                BacakBaslik { text: "İzin listesi"; }
+                BacakMetin { soluk: true; text: "Buradaki cihaz, süreç, port ve dosyalar için uyarı verilmez; engelle politikasında izin verilir."; }
+                BacakKart {
+                    HorizontalLayout {
+                        spacing: BacakTema.bosluk;
+                        tur-sec := ComboBox {
+                            width: 150px;
+                            model: ["cihaz", "surec", "port", "dosya", "onyukleme"];
+                            current-index: 0;
+                        }
+                        deger-gir := LineEdit {
+                            horizontal-stretch: 1;
+                            placeholder-text: tur-sec.current-value == "cihaz" ? "vid:pid:seri  (ör. 046d:c52b:*)"
+                                : tur-sec.current-value == "port" ? "tcp:8080:/usr/bin/uygulama"
+                                : tur-sec.current-value == "dosya" ? "sha256 özeti (64 karakter)"
+                                : "/mutlak/yol";
+                        }
+                        BacakDugme {
+                            metin: "Ekle";
+                            birincil: true;
+                            etkin: root.yonetim && deger-gir.text != "";
+                            tiklandi => { root.izin-ekle(tur-sec.current-value, deger-gir.text); deger-gir.text = ""; }
+                        }
+                    }
+                }
+                ListView {
+                    vertical-stretch: 1;
+                    for z in root.izinler: Rectangle {
+                        height: 52px;
+                        HorizontalLayout {
+                            padding-left: 8px;
+                            padding-right: 8px;
+                            spacing: 12px;
+                            VerticalLayout { width: 96px; alignment: center; Hap { metin: z.tur; renk: BacakTema.vurgu; dolu: false; } }
+                            VerticalLayout {
+                                horizontal-stretch: 1;
+                                alignment: center;
+                                Text { text: z.deger; color: BacakTema.metin; overflow: elide; font-family: "monospace"; font-size: 13px; }
+                                if z.aciklama != "": Text { text: z.aciklama; color: BacakTema.soluk; font-size: 12px; overflow: elide; }
+                            }
+                            VerticalLayout {
+                                alignment: center;
+                                BacakDugme { metin: "Kaldır"; tehlike: true; etkin: root.yonetim; tiklandi => { root.izin-sil(z.tur, z.deger); } }
+                            }
+                        }
+                        Rectangle { y: parent.height - 1px; height: 1px; background: BacakTema.cizgi; }
+                    }
+                }
+            }
+
+            // 5 — Karantina
+            if root.sayfa == 5: kaydir4 := ScrollView {
+                VerticalLayout {
+                    width: kaydir4.visible-width;
+                    padding: BacakTema.dolgu;
+                    spacing: BacakTema.bosluk;
+                    alignment: start;
+                    BacakBaslik { text: "Karantina"; }
+                    BacakMetin { soluk: true; text: "Karantinadaki dosyalar çalıştırılamaz ve okunamaz. Geri yüklenen dosyanın çalıştırma izni kaldırılır."; }
+                    if root.karantina.length == 0: BacakKart { BacakMetin { soluk: true; text: "Karantina boş."; } }
+                    for k in root.karantina: BacakKart {
+                        HorizontalLayout {
+                            spacing: BacakTema.dolgu;
+                            VerticalLayout {
+                                horizontal-stretch: 1;
+                                spacing: 2px;
+                                Text { text: k.kaynak; color: BacakTema.metin; font-weight: 600; overflow: elide; }
+                                Text { text: k.zaman + " · " + k.boy + " · " + k.ad; color: BacakTema.soluk; font-size: 12px; overflow: elide; }
+                            }
+                            HorizontalLayout {
+                                spacing: BacakTema.bosluk;
+                                BacakDugme { metin: "Geri yükle"; etkin: root.yonetim; tiklandi => { root.karantina-geri(k.ad, k.kaynak); } }
+                                BacakDugme { metin: "Kalıcı sil"; tehlike: true; etkin: root.yonetim; tiklandi => { root.karantina-sil(k.ad); } }
+                            }
+                        }
+                    }
+                }
+            }
+
+            // 6 — Ayarlar
+            if root.sayfa == 6: kaydir5 := ScrollView {
+                VerticalLayout {
+                    width: kaydir5.visible-width;
+                    padding: BacakTema.dolgu;
+                    spacing: BacakTema.dolgu;
+                    alignment: start;
+                    BacakBaslik { text: "Ayarlar"; }
+                    if !root.yonetim: BacakMetin { soluk: true; text: "Ayarları değiştirmek için yönetici ('" + root.yonetici-grubu + "') grubunda olmanız gerekir."; }
+
+                    Bolum { text: "KORUMA POLİTİKASI"; }
+                    BacakKart {
+                        BacakAnahtar {
+                            metin: "Tanınmayan USB cihazlarını engelle";
+                            acik <=> root.usb-engelle;
+                            etkin: root.yonetim;
+                            degisti(v) => { root.politika("usb_politika", v ? "engelle" : "uyar"); }
+                        }
+                        BacakMetin { soluk: true; text: "Açıkken izin listesinde olmayan yeni cihaz (klavye taklidi yapan BadUSB dahil) yetkisiz kalır; Cihazlar sayfasından etkinleştirebilirsiniz."; }
+                        Rectangle { height: 1px; background: BacakTema.cizgi; }
+                        BacakAnahtar {
+                            metin: "Geçici dizinlerden çalıştırmayı engelle";
+                            acik <=> root.calistirma-engelle;
+                            etkin: root.yonetim;
+                            degisti(v) => { root.politika("calistirma_politikasi", v ? "engelle" : "uyar"); }
+                        }
+                        BacakMetin { soluk: true; text: "/tmp, /dev/shm ve İndirilenler'deki programlar ile ters kabuk / curl|sh içeren betikler çalıştırılamaz. Güvendiğiniz dosyaya izin listesinden izin verin."; }
+                    }
+
+                    Bolum { text: "YAPAY ZEKÂ"; }
+                    BacakKart {
+                        BacakAnahtar {
+                            metin: "Olayları yerel YZ ile açıkla (Ollama)";
+                            acik <=> root.yz-etkin;
+                            etkin: root.yonetim;
+                            degisti(v) => { root.politika("yz_etkin", v ? "evet" : "hayir"); }
+                        }
+                        HorizontalLayout {
+                            spacing: BacakTema.bosluk;
+                            Text { text: "Model"; color: BacakTema.metin; vertical-alignment: center; width: 70px; }
+                            model-gir := LineEdit { text <=> root.yz-model; horizontal-stretch: 1; enabled: root.yonetim; }
+                            BacakDugme { metin: "Kaydet"; etkin: root.yonetim; tiklandi => { root.politika("yz_model", model-gir.text); } }
+                        }
+                        BacakMetin { soluk: true; text: "YZ yanıt vermezse ya da süre dolarsa kural motoru kesintisiz çalışır. Telemetri bu makineden çıkmaz."; }
+                    }
+
+                    Bolum { text: "SİSTEM SERTLİĞİ"; }
+                    BacakKart {
+                        HorizontalLayout {
+                            BacakMetin { text: root.sertlik-uygun + " / " + root.sertlik-toplam + " ayar uygun"; vertical-alignment: center; }
+                            Rectangle { horizontal-stretch: 1; }
+                            BacakDugme { metin: "Önerilen profili uygula"; birincil: true; etkin: root.yonetim && root.sertlik-uygun < root.sertlik-toplam; tiklandi => { root.sertlestir(); } }
+                        }
+                        for s in root.sertlik: HorizontalLayout {
+                            spacing: 10px;
+                            Text { text: s.uygun ? "✓" : "✕"; width: 18px; color: s.uygun ? BacakTema.basari : BacakTema.tehlike; font-weight: 700; vertical-alignment: center; }
+                            VerticalLayout {
+                                horizontal-stretch: 1;
+                                Text { text: s.anahtar; color: BacakTema.metin; font-family: "monospace"; font-size: 13px; overflow: elide; }
+                                Text { text: s.aciklama; color: BacakTema.soluk; font-size: 12px; overflow: elide; }
+                            }
+                            Text { text: s.deger + (s.uygun ? "" : "  →  " + s.onerilen); color: s.uygun ? BacakTema.soluk : BacakTema.uyari; vertical-alignment: center; font-family: "monospace"; }
+                        }
+                    }
+
+                    Bolum { text: "GÖRÜNÜM"; }
+                    BacakKart {
+                        BacakAnahtar { metin: "Koyu mod (tüm masaüstü)"; acik <=> BacakTema.koyu; degisti(v) => { root.koyu-degisti(v); } }
+                    }
+                }
+            }
+        }
+    }
+
+    // ------------------------------------------------------ bildirim şeridi
+    if root.bildirim != "": Rectangle {
+        x: (parent.width - self.width) / 2 + 118px;
+        y: parent.height - self.height - 20px;
+        width: min(parent.width - 280px, serit.preferred-width + 40px);
+        height: max(48px, serit.preferred-height + 24px);
+        border-radius: BacakTema.yaricap;
+        background: root.bildirim-hata ? BacakTema.tehlike : (BacakTema.koyu ? #2b3a52 : #1a1c22);
+        drop-shadow-blur: 16px;
+        drop-shadow-color: #0006;
+        serit := Text {
+            width: parent.width - 40px;
+            text: root.bildirim;
+            color: white;
+            wrap: word-wrap;
+            horizontal-alignment: center;
+            vertical-alignment: center;
+        }
+    }
+
+    // ------------------------------------------------------- onay penceresi
+    if root.onay-acik: Rectangle {
+        background: #000a;
+        TouchArea { clicked => { root.onay-iptal(); } }
+        Rectangle {
+            width: min(parent.width - 48px, 480px);
+            height: icerik.preferred-height;
+            border-radius: BacakTema.yaricap;
+            background: BacakTema.yuzey;
+            border-width: 1px;
+            border-color: BacakTema.cizgi;
+            TouchArea { }
+            icerik := VerticalLayout {
+                padding: 24px;
+                spacing: 14px;
+                BacakBaslik { text: root.onay-baslik; wrap: word-wrap; }
+                BacakMetin { text: root.onay-metin; }
+                HorizontalLayout {
+                    alignment: end;
+                    spacing: BacakTema.bosluk;
+                    BacakDugme { metin: "Vazgeç"; tiklandi => { root.onay-iptal(); } }
+                    BacakDugme { metin: root.onay-dugme; tehlike: true; tiklandi => { root.onay-ver(); } }
+                }
+            }
+        }
+    }
+}

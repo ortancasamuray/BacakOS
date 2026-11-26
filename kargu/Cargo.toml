@@ -6,6 +6,9 @@ description = "Koruma kalkanı: port/süreç eşleme, cihaz, ağ, betik ve sertl
 license = "GPL-3.0-or-later"
 authors = ["Anadolu Panteri <bilgi@anadolupanteri.org.tr>"]
 
+[workspace]
+members = ["panel"]
+
 [lib]
 name = "kargu"
 path = "src/lib.rs"

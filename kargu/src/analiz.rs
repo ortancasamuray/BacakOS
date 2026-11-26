@@ -21,6 +21,8 @@ use std::time::{Duration, Instant};
 pub enum Giris {
     Olay(Olay),
     Yz(Olay, Degerlendirme),
+    /// Kullanıcı isteği: eşik ne olursa olsun YZ'ye (yeniden) sor.
+    YzSor(Olay),
 }
 
 pub fn kayit_json(tur: &str, o: &Olay, d: &Degerlendirme) -> Value {
@@ -82,6 +84,14 @@ impl Hat {
     pub fn isle(&mut self, g: Giris) {
         match g {
             Giris::Olay(o) => self.olay(o),
+            Giris::YzSor(o) => {
+                let d = kural::degerlendir(&o);
+                if let Some(tx) = &self.yz_kuyrugu {
+                    if let Err(TrySendError::Full(_)) = tx.try_send((o, d)) {
+                        self.paylasim.yz_kuyruk_dolu_artir();
+                    }
+                }
+            }
             Giris::Yz(o, d) => {
                 let k = kayit_json("guncelleme", &o, &d);
                 self.yaz(&k);

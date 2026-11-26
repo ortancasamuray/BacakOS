@@ -137,7 +137,12 @@ kargu/
 │   ├── izin.rs             /etc/kargu/izinler.conf
 │   ├── ipc.rs              Unix soketi sunucusu + istemci yardımcıları
 │   ├── proc.rs, sha256.rs
+│   ├── yonetim.rs          cihaz listesi, izin silme, karantina, ayar değiştirme
 │   └── bin/{kargud,kargu}.rs
+├── panel/                  kargu-panel: Slint + BacakOsSDK grafik arayüzü (ayrı paket)
+│   ├── ui/app.slint        görünüm: 7 sayfa, onay penceresi, bildirim şeridi
+│   ├── src/main.rs         akış + yoklama iş parçacıkları, eylemler
+│   └── paket/              .desktop ve simge
 └── paket/
     ├── kargud.service          sistem servisi (yetki sınırlı)
     ├── kargu-bildirim.service  kullanıcı servisi (masaüstü uyarıları)
@@ -161,8 +166,8 @@ kargu/
 ## 3. Kurulum
 
 ```sh
-bash build-debs.sh                       # dist/amd64/kargu_0.1.0-1_amd64.deb
-sudo apt install ./dist/amd64/kargu_*.deb
+bash build-debs.sh                       # dist/amd64/kargu_*.deb, kargu-panel_*.deb
+sudo apt install ./dist/amd64/kargu_*.deb ./dist/amd64/kargu-panel_*.deb
 sudo adduser $USER kargu                 # postinst sudo grubunu kendiliğinden ekler
 # oturumu kapatıp açın → kargu-bildirim.service masaüstü uyarılarını başlatır
 
@@ -178,7 +183,49 @@ denetlenir. Kargu ilk açılışta o an takılı USB cihazlarını izin listesin
 ekler; böylece `engelle` politikasına geçildiğinde kendi klavyeniz
 engellenmez.
 
-## 4. Sertleştirme
+## 4. Panel (kargu-panel)
+
+Uygulama menüsünde **Kargu** adıyla görünür; terminalden `kargu panel`
+ile de açılır. BacakOS temasını ve masaüstünün koyu modunu izler. Düğmeler
+44 px'tir, yani dokunmatik tahtada parmakla kullanılabilir.
+
+| Sayfa | İçerik |
+|---|---|
+| Genel bakış | Renkli kalkan (güvende / dikkat / tehdit / servis yok), son 24 saatin önem sayıları, YZ durumu, sertlik çubuğu, son önemli olaylar |
+| Olaylar | Canlı akış; süzgeç çipleri (önemli, ağ, cihaz, süreç, dosya, sistem) ve arama. Ayrıntıda **Ne oldu? / Neden önemli? / Ne yapabilirsiniz?** bölümleri, eylem düğmeleri, "YZ'ye sor" ve teknik telemetri. Okunmamış önemli olaylar kenar çubuğunda rozetle gösterilir |
+| Ağ | Dinleyen portlar (isteğe bağlı olarak bağlantılar da) süreç, PID ve kullanıcıyla; "Sonlandır" düğmesi |
+| Cihazlar | Takılı USB cihazları: güvenilir / tanınmıyor / engelli. BadUSB ve ağ adaptörü uyarıları; Güven, Etkinleştir ve Engelle düğmeleri |
+| İzinler | İzin listesi; ekleme (türe göre örnek gösterilir) ve kaldırma |
+| Karantina | Geri yükleme (çalıştırma izni kaldırılarak) ve kalıcı silme |
+| Ayarlar | USB ve çalıştırma politikası, YZ aç/kapa ve model, sertlik profili ayar ayar, koyu mod |
+
+Tehlikeli ya da geri alınamaz eylemler (süreç sonlandırma, karantina,
+cihaz engelleme, izin kaldırma, kalıcı silme, ayar değişikliği) onay
+penceresi açar. Yönetici grubunda olmayan kullanıcı her şeyi görür, ama
+eylem düğmeleri kapalıdır.
+
+## 5. Komut satırı
+
+```sh
+kargu durum                     # koruma özeti: 24 saat, politika, YZ, sertlik, yetki
+kargu ozet                      # son 24 saat: önem çubukları, en sık türler ve özneler
+kargu olaylar 50 --onem yüksek --tur ag. --ara chromium
+kargu olay 42                   # tek olayın tam ayrıntısı + telemetri
+kargu sor 42                    # olayı YZ'ye (yeniden) sor
+kargu portlar --hepsi --ara ssh
+kargu cihazlar                  # USB: izinli / tanınmıyor / ENGELLİ
+kargu izinler | kargu izin ekle cihaz 046d:c52b:* | kargu izin sil port tcp:8080:/usr/bin/x
+kargu karantina | kargu karantina geri <ad> | kargu karantina sil <ad>
+kargu politika usb engelle      # kargud birkaç saniyeliğine yeniden başlar
+kargu politika model qwen2.5:7b
+kargu sertlestir                # root değilseniz servisten ister (yönetici grubu)
+kargu dene                      # uçtan uca öz sınama: zararsız deneme dosyası → olay → sil
+kargu tamamla bash >> ~/.bashrc # ya da: eval "$(kargu tamamla zsh)"
+kargu olaylar --json | jq …     # durum, ozet, olaylar, olay, portlar, cihazlar,
+                                # izinler, karantina komutlarında ham JSON
+```
+
+## 6. Sertleştirme
 
 ```sh
 kargu sertlik             # denetim (✔/✘ + açıklama)
@@ -219,7 +266,7 @@ Kargud sapmaları 60 sn'de bir denetler. Uygun bir değer zayıflatılırsa
   `chattr +i /etc/kargu/*` ve `RefuseManualStop=yes` kullanabilir; bunlar
   paket güncellemesini zorlaştırdığı için varsayılan değildir.
 
-## 5. Politikalar
+## 7. Politikalar
 
 ```ini
 usb_politika = engelle            # izin listesi dışındaki yeni USB cihazı yetkisiz kalır
@@ -235,7 +282,7 @@ exec'i kullanıcıyı beklerken askıda tutmaz, çünkü bu sistemi kilitler.
 > `engelle` kipinde AppImage'lar `/tmp/.mount_*` altından çalıştığı için
 > engellenir. Güvendiğiniz AppImage için `dosya <sha256>` izni gerekir.
 
-## 6. Test: olayları canlandırma
+## 8. Test: olayları canlandırma
 
 Bir terminalde `kargu izle` çalışırken başka bir terminalde aşağıdakileri
 deneyin.
@@ -268,7 +315,7 @@ eylem hedeflerinin kuraldan gelmesini, uevent/proc connector
 ayrıştırmasını, `/proc/net` ayrıştırmasını, sıkıştırmayı ve fanotify
 kararlarını doğrular.
 
-## 7. Varsayımlar ve sınırlar
+## 9. Varsayımlar ve sınırlar
 
 * **ASN/ülke bilgisi yok:** Çevrimdışı bir GeoIP veri tabanı paketlenmedi.
   "Olağan dışı hedef" kavramı şu üç işaretle anlatılır: genel internet,
@@ -279,6 +326,9 @@ kararlarını doğrular.
   bağlantı kaçabilir. Komutun kendisi exec anında görülür.
 * **inotify yazan süreci söylemez:** Dosya olayında süreç bilgisi yoktur;
   süreç bilgisi dosya çalıştırıldığında exec ve fanotify olaylarından gelir.
-* **Grafik panel yok:** Bu sürümde yalnız `kargu izle`, masaüstü bildirimi
-  ve JSON olay günlüğü var (`/var/lib/kargu/olaylar.jsonl`). IPC protokolü
-  satır başına bir JSON olduğundan bir GTK4 paneli doğrudan bağlanabilir.
+* **Bağlanmamış UDP soketleri:** Geçici aralıktaki (`ip_local_port_range`)
+  UDP soketleri istemci sayılır ve "dinleyen port" uyarısı üretmez. Bu
+  aralıkta dinleyen bir UDP servisi bu yüzden yeni port uyarısı almaz.
+* **Politika değişikliği yeniden başlatma ister:** Panelden ya da `kargu
+  politika` ile yapılan değişiklik `kargu.conf`'a yazılır, ardından kargud
+  temiz çıkar ve systemd onu yeni ayarla başlatır (~1 sn).

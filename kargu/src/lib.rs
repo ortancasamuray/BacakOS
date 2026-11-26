@@ -19,6 +19,7 @@ pub mod sertlik;
 pub mod sha256;
 pub mod sikistir;
 pub mod tara;
+pub mod yonetim;
 pub mod yz;
 
 #[cfg(target_os = "linux")]
@@ -29,6 +30,9 @@ pub mod dosya;
 pub mod fanotify;
 #[cfg(target_os = "linux")]
 pub mod surec;
+
+/// Ayar değişince ana döngüye "temiz çık, systemd yeniden başlatsın" der.
+pub static YENIDEN_BASLAT: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 
 /// Milisaniye cinsinden Unix zamanı.
 pub fn simdi_ms() -> u64 {

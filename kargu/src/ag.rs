@@ -113,6 +113,11 @@ impl AgIzleyici {
         if s.yerel.ip().is_loopback() && s.yerel.port() >= 32768 {
             return;
         }
+        // Bağlanmamış UDP soketi geçici (ephemeral) aralıktaysa istemcidir
+        // (QUIC, WebRTC, DNS istemcisi), dinleyen servis değil.
+        if !s.proto.tcp_mi() && s.yerel.port() >= gecici_port_baslangici() {
+            return;
+        }
         let mut o = Olay::yeni(
             Tur::YeniDinleyenPort,
             format!("{} {}:{}", yol, s.proto.aile(), s.yerel.port()),
@@ -259,6 +264,17 @@ impl AgIzleyici {
         }
         self.trafik = Some((simdi, gonderilen));
     }
+}
+
+/// `net.ipv4.ip_local_port_range` alt sınırı (varsayılan 32768).
+fn gecici_port_baslangici() -> u16 {
+    static ALT: std::sync::OnceLock<u16> = std::sync::OnceLock::new();
+    *ALT.get_or_init(|| {
+        std::fs::read_to_string("/proc/sys/net/ipv4/ip_local_port_range")
+            .ok()
+            .and_then(|m| m.split_whitespace().next()?.parse().ok())
+            .unwrap_or(32768)
+    })
 }
 
 fn ad(s: &Option<Surec>) -> String {

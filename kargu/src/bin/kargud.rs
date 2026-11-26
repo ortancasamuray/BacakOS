@@ -48,7 +48,7 @@ fn main() {
         eprintln!("kargud: izin listesine takılı {tohum} cihaz eklendi");
     }
     let izinler = Arc::new(RwLock::new(Izinler::oku(&ayar.izin_dosyasi)));
-    let paylasim = kargu::ipc::Paylasim::yeni(ayar.clone(), izinler.clone());
+    let paylasim = kargu::ipc::Paylasim::yeni(ayar.clone(), &yol, izinler.clone());
 
     let (giris_tx, giris_rx) = mpsc::channel::<Giris>();
     let (olay_tx, olay_rx) = mpsc::channel::<Olay>();
@@ -63,6 +63,7 @@ fn main() {
         });
     }
     let mut hat = Hat::yeni(ayar.clone(), paylasim.clone(), giris_tx.clone());
+    paylasim.giris_bagla(giris_tx.clone());
 
     if let Err(e) = kargu::ipc::sunucu_baslat(paylasim.clone()) {
         eprintln!("kargud: IPC soketi açılamadı ({}): {e}", ayar.soket);
@@ -117,7 +118,7 @@ fn main() {
             hat.ozet();
             son_ozet = Instant::now();
         }
-        if DUR.load(Ordering::SeqCst) {
+        if DUR.load(Ordering::SeqCst) || kargu::YENIDEN_BASLAT.load(Ordering::SeqCst) {
             break;
         }
     }

@@ -28,6 +28,9 @@ const SON_OLAY_SAYISI: usize = 500;
 
 pub struct Paylasim {
     pub ayar: Ayar,
+    /// Ayar dosyası (panelden politika değişikliği buraya yazılır).
+    pub ayar_yolu: String,
+    giris: Mutex<Option<std::sync::mpsc::Sender<crate::analiz::Giris>>>,
     pub izinler: Arc<RwLock<Izinler>>,
     aboneler: Mutex<Vec<SyncSender<String>>>,
     son: Mutex<VecDeque<(u64, Value)>>,
@@ -40,10 +43,12 @@ pub struct Paylasim {
 }
 
 impl Paylasim {
-    pub fn yeni(ayar: Ayar, izinler: Arc<RwLock<Izinler>>) -> Arc<Self> {
+    pub fn yeni(ayar: Ayar, ayar_yolu: &str, izinler: Arc<RwLock<Izinler>>) -> Arc<Self> {
         let yz = json!({"etkin": ayar.yz_etkin, "model": ayar.yz_model});
         Arc::new(Paylasim {
             ayar,
+            ayar_yolu: ayar_yolu.to_string(),
+            giris: Mutex::new(None),
             izinler,
             aboneler: Mutex::new(Vec::new()),
             son: Mutex::new(VecDeque::new()),
@@ -94,8 +99,38 @@ impl Paylasim {
         }
     }
 
-    fn durum(&self) -> Value {
+    /// Analiz hattının girişi (YZ'ye yeniden sorma istekleri için).
+    pub fn giris_bagla(&self, tx: std::sync::mpsc::Sender<crate::analiz::Giris>) {
+        *self.giris.lock().unwrap() = Some(tx);
+    }
+
+    /// Son 24 saatte yayınlanan olayların önem dağılımı.
+    fn olay_sayilari(&self) -> Value {
+        let sinir = crate::simdi_ms().saturating_sub(24 * 3600 * 1000);
+        let mut sayac = std::collections::BTreeMap::<String, u64>::new();
+        let mut son_onemli: Option<u64> = None;
+        for (_, v) in self.son.lock().unwrap().iter() {
+            if v.pointer("/olay/zaman_ms").and_then(Value::as_u64).unwrap_or(0) < sinir {
+                continue;
+            }
+            let onem = v.pointer("/degerlendirme/onem").and_then(Value::as_str).unwrap_or("bilgi").to_string();
+            if onem == "kritik" || onem == "yüksek" {
+                son_onemli = v.pointer("/olay/zaman_ms").and_then(Value::as_u64).or(son_onemli);
+            }
+            *sayac.entry(onem).or_default() += 1;
+        }
+        json!({"onem": sayac, "son_onemli_ms": son_onemli})
+    }
+
+    fn durum(&self, yetki: Yetki) -> Value {
         json!({
+            "yetki": {"okuma": yetki.okuma, "yonetim": yetki.yonetim, "yonetici_grubu": self.ayar.yonetici_grubu},
+            "son_24_saat": self.olay_sayilari(),
+            "sertlik": {
+                "uygun": crate::sertlik::denetle().iter().filter(|b| b.uygun).count(),
+                "toplam": crate::sertlik::PROFIL.len(),
+            },
+            "yz_ayar": {"etkin": self.ayar.yz_etkin, "model": self.ayar.yz_model, "adres": self.ayar.yz_adres, "esik": self.ayar.yz_esik},
             "tur": "durum",
             "surum": env!("CARGO_PKG_VERSION"),
             "calisma_suresi_sn": self.baslangic.elapsed().as_secs(),
@@ -198,7 +233,92 @@ fn istemci(p: &Arc<Paylasim>, akis: UnixStream) {
         };
         let ad = istek.get("istek").and_then(Value::as_str).unwrap_or("");
         let cevap = match ad {
-            "durum" => p.durum(),
+            "durum" => p.durum(yetki),
+            "olay" => {
+                let id = istek.get("id").and_then(Value::as_u64).unwrap_or(0);
+                let s = p.son.lock().unwrap();
+                match s.iter().find(|(i, _)| *i == id) {
+                    Some((_, v)) => json!({"tur": "olay_ayrinti", "kayit": v}),
+                    None => json!({"tur": "hata", "mesaj": format!("#{id} son {SON_OLAY_SAYISI} olay arasında yok")}),
+                }
+            }
+            "cihazlar" => {
+                let izin = p.izinler.read().map(|i| i.clone()).unwrap_or_default();
+                json!({"tur": "cihazlar", "liste": crate::yonetim::cihazlar(&izin)})
+            }
+            "izinler" => json!({"tur": "izinler", "liste": crate::yonetim::izin_satirlari(&p.ayar.izin_dosyasi)}),
+            "karantina" => json!({"tur": "karantina", "liste": crate::yonetim::karantina_listesi(&p.ayar.durum_dizini)}),
+            "sertlik" => json!({"tur": "sertlik", "liste": crate::sertlik::denetle().iter().map(|b| json!({
+                "anahtar": b.anahtar, "deger": b.deger, "uygun": b.uygun, "onerilen": b.onerilen, "aciklama": b.aciklama
+            })).collect::<Vec<_>>()}),
+            "izin_sil" | "karantina_geri" | "karantina_sil" | "ayar" | "sertlestir" | "yz_sor" if !yetki.yonetim => {
+                json!({"tur": "hata", "mesaj": format!("bu işlem için root ya da '{}' grubu gerekli", p.ayar.yonetici_grubu)})
+            }
+            "izin_sil" => {
+                let r = crate::yonetim::izin_sil(&p.ayar.izin_dosyasi, istek.get("satir").and_then(Value::as_str).unwrap_or(""));
+                if r.is_ok() {
+                    if let Ok(mut i) = p.izinler.write() {
+                        *i = Izinler::oku(&p.ayar.izin_dosyasi);
+                    }
+                }
+                eprintln!("kargud: izin_sil (uid {uid}): {r:?}");
+                sonuc_json(r)
+            }
+            "karantina_geri" | "karantina_sil" => {
+                let a = istek.get("ad").and_then(Value::as_str).unwrap_or("");
+                let r = if ad == "karantina_geri" {
+                    crate::yonetim::karantina_geri(&p.ayar.durum_dizini, a)
+                } else {
+                    crate::yonetim::karantina_sil(&p.ayar.durum_dizini, a)
+                };
+                eprintln!("kargud: {ad} {a} (uid {uid}): {r:?}");
+                sonuc_json(r)
+            }
+            "sertlestir" => {
+                let sonuc = crate::sertlik::uygula("/etc/sysctl.d/99-kargu.conf");
+                let hatalar: Vec<String> = sonuc.iter().filter_map(|(k, r)| r.as_ref().err().map(|e| format!("{k}: {e}"))).collect();
+                eprintln!("kargud: sertlestir (uid {uid}): {} ayar, {} hata", sonuc.len(), hatalar.len());
+                if hatalar.is_empty() {
+                    json!({"tur": "tamam", "mesaj": format!("{} ayar uygulandı, /etc/sysctl.d/99-kargu.conf yazıldı", sonuc.len().saturating_sub(1))})
+                } else {
+                    json!({"tur": "hata", "mesaj": hatalar.join("; ")})
+                }
+            }
+            "yz_sor" => {
+                let id = istek.get("id").and_then(Value::as_u64).unwrap_or(0);
+                let olay = p.son.lock().unwrap().iter().find(|(i, _)| *i == id).and_then(|(_, v)| v.get("olay").and_then(crate::yonetim::olay_jsondan));
+                match (olay, p.ayar.yz_etkin, p.giris.lock().unwrap().as_ref()) {
+                    (_, false, _) => json!({"tur": "hata", "mesaj": "YZ kapalı (yz_etkin = hayir)"}),
+                    (None, _, _) => json!({"tur": "hata", "mesaj": format!("#{id} bulunamadı")}),
+                    (Some(o), true, Some(tx)) => {
+                        let _ = tx.send(crate::analiz::Giris::YzSor(o));
+                        json!({"tur": "tamam", "mesaj": format!("#{id} YZ'ye soruldu; yanıt olay akışında güncelleme olarak gelir")})
+                    }
+                    (Some(_), true, None) => json!({"tur": "hata", "mesaj": "analiz hattı hazır değil"}),
+                }
+            }
+            "ayar" => {
+                let k = istek.get("anahtar").and_then(Value::as_str).unwrap_or("");
+                let d = istek.get("deger").and_then(Value::as_str).unwrap_or("");
+                let r = std::fs::read_to_string(&p.ayar_yolu)
+                    .or_else(|e| if e.kind() == std::io::ErrorKind::NotFound { Ok(String::new()) } else { Err(e) })
+                    .map_err(|e| e.to_string())
+                    .and_then(|m| crate::yonetim::ayar_yaz(&m, k, d))
+                    .and_then(|yeni| std::fs::write(&p.ayar_yolu, yeni).map_err(|e| e.to_string()));
+                eprintln!("kargud: ayar {k} = {d} (uid {uid}): {r:?}");
+                match r {
+                    Ok(()) => {
+                        // Yanıt gittikten sonra çık; systemd (Restart=always) yeni ayarla başlatır.
+                        std::thread::spawn(|| {
+                            std::thread::sleep(std::time::Duration::from_millis(400));
+                            eprintln!("kargud: ayar değişti, yeniden başlatılıyor");
+                            crate::YENIDEN_BASLAT.store(true, Ordering::SeqCst);
+                        });
+                        json!({"tur": "tamam", "mesaj": format!("{k} = {d} kaydedildi; Kargu yeniden başlıyor")})
+                    }
+                    Err(e) => json!({"tur": "hata", "mesaj": e}),
+                }
+            }
             "portlar" => json!({"tur": "portlar", "liste": crate::portlar::tablo().iter().map(|k| k.json()).collect::<Vec<_>>()}),
             "son_olaylar" => {
                 let n = istek.get("adet").and_then(Value::as_u64).unwrap_or(50).min(SON_OLAY_SAYISI as u64) as usize;
@@ -248,6 +368,13 @@ fn istemci(p: &Arc<Paylasim>, akis: UnixStream) {
         if !yanit(&mut yazici, cevap) {
             return;
         }
+    }
+}
+
+fn sonuc_json(r: Result<String, String>) -> Value {
+    match r {
+        Ok(m) => json!({"tur": "tamam", "mesaj": m}),
+        Err(m) => json!({"tur": "hata", "mesaj": m}),
     }
 }
 
