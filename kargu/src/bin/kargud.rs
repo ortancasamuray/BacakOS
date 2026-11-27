@@ -9,7 +9,7 @@ use kargu::olay::{Olay, Tur};
 use serde_json::json;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc;
-use std::sync::{Arc, Mutex, RwLock};
+use std::sync::{Arc, RwLock};
 use std::time::{Duration, Instant};
 
 static DUR: AtomicBool = AtomicBool::new(false);
@@ -76,7 +76,6 @@ fn main() {
         Vec::new()
     };
 
-    let onbellek: kargu::dosya::RiskOnbellegi = Arc::new(Mutex::new(Default::default()));
     {
         let ag = kargu::ag::AgIzleyici::yeni(&ayar, olay_tx.clone(), izinler.clone());
         baslat("ag", move || ag.calis());
@@ -88,12 +87,12 @@ fn main() {
             ayar.calistirma_politikasi == Politika::Engelle,
         );
         baslat("surec", move || s.calis());
-        let d = kargu::dosya::DosyaIzleyici::yeni(olay_tx.clone(), ayar.izlenen_dizinler.clone(), onbellek.clone());
+        let d = kargu::dosya::DosyaIzleyici::yeni(olay_tx.clone(), ayar.izlenen_dizinler.clone());
         baslat("dosya", move || d.calis());
         let h = kargu::sertlik::SertlikIzleyici::yeni(olay_tx.clone());
         baslat("sertlik", move || h.calis());
         if ayar.calistirma_politikasi == Politika::Engelle {
-            let f = kargu::fanotify::CalistirmaDenetcisi::yeni(olay_tx.clone(), izinler.clone(), onbellek.clone());
+            let f = kargu::fanotify::CalistirmaDenetcisi::yeni(olay_tx.clone(), izinler.clone());
             baslat("fanotify", move || f.calis(&["/", "/tmp", "/home", "/var/tmp", "/dev/shm", "/run/user"]));
         }
     }

@@ -100,11 +100,25 @@ impl Surec {
     }
 
     pub fn json(&self) -> Value {
-        json!({
+        let mut v = json!({
             "pid": self.pid, "ppid": self.ppid, "ad": self.ad, "komut": self.komut,
             "yol": self.yol, "uid": self.uid, "kullanici": kullanici_adi(self.uid),
-        })
+            "baslangic": baslangic(self.pid),
+        });
+        if self.kimlik_uyusmaz {
+            v["kimlik_uyusmaz"] = json!(true);
+        }
+        v
     }
+}
+
+/// Sürecin başlangıç zamanı (`/proc/<pid>/stat` 22. alan, açılıştan beri
+/// tik). (pid, başlangıç) bir süreci PID yeniden kullanımına karşı tanımlar.
+pub fn baslangic(pid: i32) -> Option<u64> {
+    let stat = std::fs::read_to_string(format!("/proc/{pid}/stat")).ok()?;
+    // comm parantez içinde ve boşluk/parantez içerebilir: son ')' sonrasından say.
+    let geri = &stat[stat.rfind(')')? + 1..];
+    geri.split_whitespace().nth(19)?.parse().ok()
 }
 
 /// Ata zinciri (kendisi dahil değil), en yakından uzağa, en çok `derinlik`.
@@ -300,9 +314,27 @@ pub fn dunya_yazilabilir_dizinde_mi(yol: &str) -> bool {
         .and_then(|d| std::fs::metadata(d).ok())
         .is_some_and(|m| m.permissions().mode() & 0o002 != 0)
 }
+/// Ada bakan sınıflama: yalnız işaret eklemek (daha çok uyarı) için kullanılır;
+/// muafiyet (daha az uyarı) için [`guvenilir_ikili`] gerekir.
 pub fn tarayici_mi(ad: &str) -> bool {
-    let y = yalin_ad(ad);
-    TARAYICILAR.contains(&y) || ad.contains("chrome") || ad.contains("firefox")
+    TARAYICILAR.contains(&yalin_ad(ad))
+}
+
+/// Süreç, adı `adlar`dan biri olan paketli bir sistem ikilisi mi? Süreç adı
+/// (comm) ve dosya adı kullanıcı tarafından seçilebildiği için muafiyetler
+/// buna dayanır: çalışan dosya root'a ait, sistem dizininde ve yolu doğrulanmış.
+pub fn guvenilir_ikili(s: &Surec, adlar: &[&str]) -> bool {
+    let y = s.yol.as_str();
+    !s.kimlik_uyusmaz
+        && !s.silinmis_mi()
+        && s.exe_sahip == Some(0)
+        && sistem_yolu_mu(y)
+        && adlar.contains(&yalin_ad(y))
+}
+
+/// Paketli (root'a ait, sistem dizininde) tarayıcı süreci.
+pub fn guvenilir_tarayici(s: &Surec) -> bool {
+    guvenilir_ikili(s, TARAYICILAR)
 }
 pub fn gecici_mi(yol: &str) -> bool {
     GECICI_DIZINLER.iter().any(|d| yol.starts_with(d))
@@ -323,6 +355,13 @@ mod tests {
         assert!(kabuk_mu("/bin/dash"));
         assert!(yorumlayici_mi("perl5.36"));
         assert!(tarayici_mi("firefox-esr"));
+        assert!(!tarayici_mi("firefoxx-arac"), "alt dizge eşleşmesi yok");
+        let mut t = Surec { yol: "/usr/lib/firefox-esr/firefox-esr".into(), exe_sahip: Some(0), ad: "bash".into(), ..Default::default() };
+        assert!(guvenilir_tarayici(&t), "ada değil dosyaya bakılır");
+        t.exe_sahip = Some(1000);
+        assert!(!guvenilir_tarayici(&t));
+        let t = Surec { yol: "/tmp/firefox".into(), exe_sahip: Some(0), ad: "firefox".into(), ..Default::default() };
+        assert!(!guvenilir_tarayici(&t));
         assert!(gecici_mi("/dev/shm/x"));
         assert!(gecici_mi("/run/lock/x"));
         assert!(yukleyici_mi("/usr/lib64/ld-linux-x86-64.so.2"));

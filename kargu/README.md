@@ -62,11 +62,16 @@ giden uyarı hiçbir zaman YZ'yi beklemez.
   `yonetici_grubu` ayarlarıyla değiştirilebilir. Paylaşılan bir sır yoktur,
   dolayısıyla imza anahtarı da çalınamaz. "İmzalı IPC" yerine bu model
   seçildi, çünkü yerel makinede çekirdeğin verdiği kimlikten daha güçlü
-  bir doğrulama yoktur.
+  bir doğrulama yoktur. Okuyucular toplam 32 bağlantıyla, kullanıcı başına
+  4 bağlantıyla sınırlıdır. Root ve yönetici grubu için ayrıca 16 yuva
+  ayrılır, böylece okuyucular yöneticileri dışarıda bırakamaz. Boşta kalan
+  istek bağlantısı 60 sn sonra, okumayan abone 10 sn sonra düşer.
 * **Eylemler** (süreç sonlandırma, cihaz engelleme, karantina, izin
   listesine ekleme) hiçbir zaman kural ya da YZ kararıyla kendiliğinden
   çalışmaz; yalnız önerilir ve kullanıcı ister. Hedefler sıkı doğrulanır:
-  pid 1 ve kalkan sonlandırılamaz, USB hedefi `1-2.3` biçiminde olmalıdır,
+  pid 1 ve kalkan sonlandırılamaz. Olaydan gelen sonlandırma hedefi
+  `pid:başlangıç` biçimindedir: süreç pidfd ile tutulur, PID bu arada
+  başka bir sürece geçmişse işlem reddedilir. USB hedefi `1-2.3` biçiminde olmalıdır,
   karantina yalnız geçici dizinlerde ve `/home` altında yapılır. Geri
   yüklenen dosya karantinaya alınırken kaydedilen asıl sahibine verilir.
 
@@ -342,6 +347,18 @@ kararlarını doğrular.
   atlayan DNS (53/853) yakalanır.
 * **Bağlantı taraması 2 sn aralıklıdır:** Bu süreden kısa ömürlü bir
   bağlantı kaçabilir. Komutun kendisi exec anında görülür.
+* **İzleme kümesi:** Geçici dizinler ve İndirilenler 2 alt dizin
+  derinliğine kadar izlenir. Sonradan oluşan alt dizinler izlemeye
+  eklenir ve içine konmuş dosyalar taranır. Kullanıcı, İndirilenler ve
+  tarayıcı profili dizinleri dakikada bir yeniden eşitlenir; silinip
+  yeniden oluşturulan dizin de bu sırada izlenmeye başlar. Toplam 4096 iz
+  sınırı ya da çekirdeğin `fs.inotify.max_user_watches` sınırı dolarsa
+  bir kez Yüksek önemde uyarı verilir.
+* **Muafiyetler dosyaya bağlıdır:** Tarayıcı ve DNS çözümleyici
+  muafiyetleri süreç adına (comm) değil çalışan dosyaya bakar. Dosya
+  root'a ait olmalı, sistem dizininde bulunmalı ve yolu doğrulanmış
+  olmalıdır. Flatpak/Snap gibi kendi ad alanında çalışan tarayıcılar bu
+  yüzden muaf sayılmaz.
 * **inotify yazan süreci söylemez:** Dosya olayında süreç bilgisi yoktur;
   süreç bilgisi dosya çalıştırıldığında exec ve fanotify olaylarından gelir.
 * **Bağlanmamış UDP soketleri:** Geçici aralıktaki (`ip_local_port_range`)

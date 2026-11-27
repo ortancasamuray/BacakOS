@@ -170,26 +170,48 @@ pub fn dinleyen_sahibi(adr: SocketAddr) -> Option<u32> {
     adaylar.first().map(|s| s.uid)
 }
 
-/// Soket inode → sahibi pid (ilk bulunan; fork sonrası paylaşılan soketlerde
-/// en küçük pid genelde ebeveyndir).
-pub fn inode_haritasi() -> HashMap<u64, i32> {
-    let mut h = HashMap::new();
-    let mut pidler = proc::tum_pidler();
-    pidler.sort_unstable();
-    for pid in pidler {
-        for (_, hedef) in proc::fd_hedefleri(pid) {
-            if let Some(i) = proc::soket_inode(&hedef) {
-                h.entry(i).or_insert(pid);
+/// Soket inode → onu tutan her süreç ve fd'leri: `[(pid, [fd…])]`, pid sırasıyla.
+pub type Sahipler = HashMap<u64, Vec<(i32, Vec<i32>)>>;
+
+/// (pid, fd hedefleri) dizisinden sahip haritası (saf; test edilebilir).
+pub fn sahipler_topla<I: IntoIterator<Item = (i32, Vec<(i32, String)>)>>(it: I) -> Sahipler {
+    let mut h: Sahipler = HashMap::new();
+    for (pid, fdler) in it {
+        for (fd, hedef) in fdler {
+            let Some(i) = proc::soket_inode(&hedef) else { continue };
+            let v = h.entry(i).or_default();
+            if let Some(j) = v.iter().position(|(p, _)| *p == pid) {
+                v[j].1.push(fd);
+            } else if v.len() < 64 {
+                v.push((pid, vec![fd]));
             }
+        }
+    }
+    for v in h.values_mut() {
+        v.sort_by_key(|(p, _)| *p);
+        for (_, f) in v.iter_mut() {
+            f.sort_unstable();
         }
     }
     h
 }
 
+/// Soket inode → onu tutan süreçlerin hepsi (fork sonrası paylaşılan
+/// soketlerde ebeveyn de çocuk da görünür; yalnız birine bakmak ters kabuğu
+/// gözden kaçırır).
+pub fn inode_haritasi() -> Sahipler {
+    let mut pidler = proc::tum_pidler();
+    pidler.sort_unstable();
+    sahipler_topla(pidler.into_iter().map(|p| (p, proc::fd_hedefleri(p))))
+}
+
 #[derive(Clone, Debug)]
 pub struct PortKaydi {
     pub soket: Soket,
+    /// Birincil sahip (en küçük pid; genelde ebeveyn).
     pub surec: Option<Surec>,
+    /// Soketi tutan bütün süreçler ve bu soketin onlardaki fd numaraları.
+    pub sahipler: Vec<(Surec, Vec<i32>)>,
 }
 
 impl PortKaydi {
@@ -205,6 +227,7 @@ impl PortKaydi {
             "kullanici": proc::kullanici_adi(s.uid),
             "inode": s.inode,
             "surec": self.surec.as_ref().map(|p| p.json()),
+            "sahip_sayisi": self.sahipler.len(),
         })
     }
 }
@@ -218,10 +241,19 @@ pub fn tablo() -> Vec<PortKaydi> {
         .into_iter()
         .filter(|s| s.dinliyor_mu() || s.bagli_mi())
         .map(|soket| {
-            let surec = harita
+            let sahipler: Vec<(Surec, Vec<i32>)> = harita
                 .get(&soket.inode)
-                .and_then(|pid| onbellek.entry(*pid).or_insert_with(|| Surec::oku(*pid)).clone());
-            PortKaydi { soket, surec }
+                .map(|v| {
+                    v.iter()
+                        .filter_map(|(pid, fdler)| {
+                            let s = onbellek.entry(*pid).or_insert_with(|| Surec::oku(*pid)).clone()?;
+                            Some((s, fdler.clone()))
+                        })
+                        .collect()
+                })
+                .unwrap_or_default();
+            let surec = sahipler.first().map(|(s, _)| s.clone());
+            PortKaydi { soket, surec, sahipler }
         })
         .collect()
 }
@@ -296,6 +328,15 @@ mod tests {
         assert_eq!(u[0].yerel.port(), 5353);
         assert!(u[0].dinliyor_mu());
         assert!(!u[0].bagli_mi());
+    }
+
+    #[test]
+    fn paylasilan_soketin_butun_sahipleri() {
+        let h = sahipler_topla([
+            (533, vec![(0, "socket:[77]".into()), (1, "socket:[77]".into()), (2, "/dev/null".into())]),
+            (7, vec![(5, "socket:[77]".into()), (6, "pipe:[1]".into())]),
+        ]);
+        assert_eq!(h[&77], vec![(7, vec![5]), (533, vec![0, 1])]);
     }
 
     #[test]

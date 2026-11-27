@@ -17,12 +17,21 @@ use serde_json::{json, Value};
 use std::collections::VecDeque;
 use std::io::{BufRead, BufReader, Write};
 use std::os::unix::net::{UnixListener, UnixStream};
-use std::sync::atomic::{AtomicU64, AtomicUsize, Ordering};
+use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::mpsc::{sync_channel, SyncSender, TrySendError};
 use std::sync::{Arc, Mutex, RwLock};
 use std::time::Instant;
 
+/// Okuyucuların toplam yuvası; yöneticiler (root/yönetici grubu) için ayrıca
+/// `YONETICI_EK` yuva hep ayrılır, böylece okuyucular onları dışarıda bırakamaz.
 const EN_COK_ISTEMCI: usize = 32;
+const YONETICI_EK: usize = 16;
+/// Yönetici olmayan bir kullanıcının aynı anda tutabileceği bağlantı.
+const KULLANICI_BASINA: usize = 4;
+/// İstek bağlantısında yanıt bekleyen boşta istemci bu süre sonra düşer.
+const BOSTA_SURE: std::time::Duration = std::time::Duration::from_secs(60);
+/// Aboneye yazma bu süreyi aşarsa (okumayan abone) bağlantı düşer.
+const YAZMA_SURE: std::time::Duration = std::time::Duration::from_secs(10);
 const EN_UZUN_SATIR: usize = 64 * 1024;
 const SON_OLAY_SAYISI: usize = 500;
 
@@ -39,7 +48,41 @@ pub struct Paylasim {
     bastirilan: AtomicU64,
     yz_kuyruk_dolu: AtomicU64,
     yayinlanan: AtomicU64,
-    istemci: AtomicUsize,
+    istemci: Mutex<Yuvalar>,
+}
+
+/// IPC bağlantı yuvaları: toplam ve kullanıcı başına sayaç.
+#[derive(Default)]
+pub struct Yuvalar {
+    toplam: usize,
+    uid: std::collections::HashMap<u32, usize>,
+}
+
+impl Yuvalar {
+    /// Yeni bağlantıya yuva verilir mi? Verilirse sayaçlar artar.
+    pub fn al(&mut self, uid: u32, yonetim: bool) -> bool {
+        let n = self.uid.get(&uid).copied().unwrap_or(0);
+        let izin = if yonetim {
+            self.toplam < EN_COK_ISTEMCI + YONETICI_EK
+        } else {
+            self.toplam < EN_COK_ISTEMCI && n < KULLANICI_BASINA
+        };
+        if izin {
+            self.toplam += 1;
+            *self.uid.entry(uid).or_insert(0) += 1;
+        }
+        izin
+    }
+
+    pub fn birak(&mut self, uid: u32) {
+        self.toplam = self.toplam.saturating_sub(1);
+        if let Some(n) = self.uid.get_mut(&uid) {
+            *n -= 1;
+            if *n == 0 {
+                self.uid.remove(&uid);
+            }
+        }
+    }
 }
 
 impl Paylasim {
@@ -57,7 +100,7 @@ impl Paylasim {
             bastirilan: AtomicU64::new(0),
             yz_kuyruk_dolu: AtomicU64::new(0),
             yayinlanan: AtomicU64::new(0),
-            istemci: AtomicUsize::new(0),
+            istemci: Mutex::new(Yuvalar::default()),
         })
     }
 
@@ -187,29 +230,34 @@ pub fn sunucu_baslat(p: Arc<Paylasim>) -> std::io::Result<()> {
     }
     std::thread::Builder::new().name("ipc".into()).spawn(move || {
         for akis in l.incoming().flatten() {
-            if p.istemci.load(Ordering::Relaxed) >= EN_COK_ISTEMCI {
+            // Kimlik yuva verilmeden önce: okuyucular yöneticileri dışarıda bırakamaz.
+            let Some((pid, uid)) = karsi_taraf(&akis) else { continue };
+            let gruplar = crate::proc::surec_gruplari(pid);
+            let yetki = yetki_hesapla(
+                uid,
+                &gruplar,
+                crate::proc::grup_kimligi(&p.ayar.okuyucu_grubu),
+                crate::proc::grup_kimligi(&p.ayar.yonetici_grubu),
+            );
+            if !p.istemci.lock().unwrap().al(uid, yetki.yonetim) {
                 continue;
             }
-            let p = p.clone();
-            p.istemci.fetch_add(1, Ordering::Relaxed);
-            let _ = std::thread::Builder::new().name("ipc-istemci".into()).spawn(move || {
-                istemci(&p, akis);
-                p.istemci.fetch_sub(1, Ordering::Relaxed);
+            let p2 = p.clone();
+            let r = std::thread::Builder::new().name("ipc-istemci".into()).spawn(move || {
+                istemci(&p2, akis, (pid, uid), yetki);
+                p2.istemci.lock().unwrap().birak(uid);
             });
+            if r.is_err() {
+                p.istemci.lock().unwrap().birak(uid);
+            }
         }
     })?;
     Ok(())
 }
 
-fn istemci(p: &Arc<Paylasim>, akis: UnixStream) {
-    let Some((pid, uid)) = karsi_taraf(&akis) else { return };
-    let gruplar = crate::proc::surec_gruplari(pid);
-    let yetki = yetki_hesapla(
-        uid,
-        &gruplar,
-        crate::proc::grup_kimligi(&p.ayar.okuyucu_grubu),
-        crate::proc::grup_kimligi(&p.ayar.yonetici_grubu),
-    );
+fn istemci(p: &Arc<Paylasim>, akis: UnixStream, (pid, uid): (i32, u32), yetki: Yetki) {
+    akis.set_read_timeout(Some(BOSTA_SURE)).ok();
+    akis.set_write_timeout(Some(YAZMA_SURE)).ok();
     let mut yazici = match akis.try_clone() {
         Ok(y) => y,
         Err(_) => return,
@@ -405,5 +453,27 @@ mod tests {
         assert_eq!(yetki_hesapla(1000, &[27], Some(900), Some(27)), Yetki { okuma: true, yonetim: true });
         assert_eq!(yetki_hesapla(1000, &[1000], Some(900), Some(27)), Yetki { okuma: false, yonetim: false });
         assert_eq!(yetki_hesapla(1000, &[1000], None, None), Yetki { okuma: false, yonetim: false });
+    }
+
+    #[test]
+    fn yuvalar_okuyucu_yoneticiyi_disarida_birakamaz() {
+        let mut y = Yuvalar::default();
+        for i in 0..KULLANICI_BASINA {
+            assert!(y.al(1000, false), "{i}");
+        }
+        assert!(!y.al(1000, false), "kullanıcı başına sınır");
+        for u in 0..100u32 {
+            y.al(2000 + u, false);
+        }
+        assert_eq!(y.toplam, EN_COK_ISTEMCI);
+        assert!(!y.al(5000, false), "okuyucu toplamı dolu");
+        assert!(y.al(0, true), "root yine bağlanır");
+        assert!(y.al(1001, true), "yönetici yine bağlanır");
+        y.birak(1000);
+        assert!(!y.al(1000, false), "toplam hâlâ dolu");
+        y.birak(0);
+        y.birak(1001);
+        y.birak(2000);
+        assert!(y.al(1000, false));
     }
 }

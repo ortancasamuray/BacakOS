@@ -477,6 +477,12 @@ fn portlari_yansit(ui: &Uygulama) {
                     uzak: s(p, "/uzak").into(),
                     durum: s(p, "/durum").into(),
                     pid: sr["pid"].as_i64().unwrap_or(0) as i32,
+                    hedef: match (sr["pid"].as_i64(), sr["baslangic"].as_u64()) {
+                        (Some(p), Some(b)) => format!("{p}:{b}"),
+                        (Some(p), None) => p.to_string(),
+                        _ => String::new(),
+                    }
+                    .into(),
                     kullanici: s(p, "/kullanici").into(),
                     surec: if sr.is_null() { "bilinmiyor".to_string() } else { yol.rsplit('/').next().unwrap_or(&yol).to_string() }.into(),
                     komut: s(sr, "/komut").into(),
@@ -532,6 +538,27 @@ fn onay_iste(ui: &Uygulama, baslik: &str, metin: &str, dugme: &str, istek: Value
     ui.set_onay_metin(metin.into());
     ui.set_onay_dugme(dugme.into());
     ui.set_onay_acik(true);
+}
+
+/// Onay metni: o PID'de ŞU AN hangi sürecin olduğunu (ad, kullanıcı) gösterir;
+/// başlangıç zamanı olaydakiyle uyuşmuyorsa uyarır (kargud da reddeder).
+fn sonlandirma_metni(hedef: &str, ad: Option<&str>) -> String {
+    let (pid_s, bas) = hedef.split_once(':').map(|(p, b)| (p, b.parse::<u64>().ok())).unwrap_or((hedef, None));
+    let Ok(pid) = pid_s.parse::<i32>() else { return format!("Geçersiz hedef: {hedef}") };
+    let simdiki = std::fs::read_to_string(format!("/proc/{pid}/comm")).map(|s| s.trim().to_string()).ok();
+    let kullanici = std::fs::read_to_string(format!("/proc/{pid}/status"))
+        .ok()
+        .and_then(|d| d.lines().find_map(|s| s.strip_prefix("Uid:")).and_then(|s| s.split_whitespace().next()?.parse().ok()))
+        .map(kargu::proc::kullanici_adi);
+    let Some(simdiki) = simdiki else { return format!("PID {pid} artık çalışmıyor.") };
+    if bas.is_some() && kargu::proc::baslangic(pid) != bas {
+        return format!("PID {pid} artık başka bir sürece ait ({simdiki}); olaydaki süreç sona ermiş. İşlem reddedilecek.");
+    }
+    let ne = ad.filter(|a| !a.is_empty()).unwrap_or(&simdiki);
+    format!(
+        "{ne} (PID {pid}, kullanıcı {}) sonlandırılacak. Kaydedilmemiş işi varsa kaybolur; açtığı portlar ve bağlantılar kapanır.",
+        kullanici.unwrap_or_else(|| "?".into())
+    )
 }
 
 fn eylem_istegi(eylem: &str, hedef: &str) -> Value {
@@ -590,7 +617,7 @@ fn geri_cagirmalar(ui: &Uygulama, b: Baglam) {
         let istek = eylem_istegi(&eylem, &hedef);
         if tehlike {
             let (baslik, metin, dugme) = match eylem.as_str() {
-                "sureci_sonlandir" => ("Süreç sonlandırılsın mı?", format!("PID {hedef} sonlandırılacak. Kaydedilmemiş işi varsa kaybolur."), "Sonlandır"),
+                "sureci_sonlandir" => ("Süreç sonlandırılsın mı?", sonlandirma_metni(&hedef, None), "Sonlandır"),
                 "karantina" => ("Dosya karantinaya alınsın mı?", format!("{hedef}\n\nDosya taşınır ve çalıştırılamaz hale gelir. Karantina sayfasından geri yükleyebilirsiniz."), "Karantinaya al"),
                 "cihazi_engelle" => ("Cihaz devre dışı bırakılsın mı?", format!("USB {hedef} hemen çalışmayı bırakır."), "Engelle"),
                 _ => ("Emin misiniz?", hedef.to_string(), "Onayla"),
@@ -610,14 +637,14 @@ fn geri_cagirmalar(ui: &Uygulama, b: Baglam) {
     });
 
     let zayif = ui.as_weak();
-    ui.on_port_sonlandir(move |pid, surec| {
+    ui.on_port_sonlandir(move |hedef, surec| {
         if let Some(ui) = zayif.upgrade() {
             onay_iste(
                 &ui,
                 "Süreç sonlandırılsın mı?",
-                &format!("{surec} (PID {pid}) sonlandırılacak; açtığı portlar ve bağlantılar kapanır."),
+                &sonlandirma_metni(&hedef, Some(&surec)),
                 "Sonlandır",
-                eylem_istegi("sureci_sonlandir", &pid.to_string()),
+                eylem_istegi("sureci_sonlandir", &hedef),
             );
         }
     });

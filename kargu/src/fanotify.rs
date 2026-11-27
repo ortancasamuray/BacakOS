@@ -15,7 +15,6 @@
 //! Kargu ölürse fanotify fd'si kapanır, çekirdek bekleyenlerin hepsine izin
 //! verir. YZ bu yolda hiç beklenmez (gecikme bütçesi).
 
-use crate::dosya::RiskOnbellegi;
 use crate::izin::Izinler;
 use crate::olay::{Olay, Tur};
 use crate::proc::{self, Surec};
@@ -83,12 +82,11 @@ pub fn karar(
 pub struct CalistirmaDenetcisi {
     gonder: Sender<Olay>,
     izinler: Arc<RwLock<Izinler>>,
-    onbellek: RiskOnbellegi,
 }
 
 impl CalistirmaDenetcisi {
-    pub fn yeni(gonder: Sender<Olay>, izinler: Arc<RwLock<Izinler>>, onbellek: RiskOnbellegi) -> Self {
-        CalistirmaDenetcisi { gonder, izinler, onbellek }
+    pub fn yeni(gonder: Sender<Olay>, izinler: Arc<RwLock<Izinler>>) -> Self {
+        CalistirmaDenetcisi { gonder, izinler }
     }
 
     pub fn calis(self, baglama_noktalari: &[&str]) {
@@ -163,6 +161,10 @@ impl CalistirmaDenetcisi {
             return true;
         }
         let izin = self.izinler.read().map(|i| i.clone()).unwrap_or_default();
+        // Özet, çalıştırılan dosyanın olay fd'sinden hesaplanır ve olayda da o
+        // kullanılır (yol anahtarlı önbellek ya da adla yeniden açma başka bir
+        // dosyanın özetini getirebilir; "izin ver" yanlış dosyaya izin verirdi).
+        let mut efd_ozet: Option<String> = None;
         let k = karar(&yol, &izin, || {
             // Olay fd'si üzerinden oku (yeniden açmak yarış yaratır ve exec izni ister).
             use std::os::fd::FromRawFd;
@@ -173,16 +175,13 @@ impl CalistirmaDenetcisi {
             let mut f = unsafe { std::fs::File::from_raw_fd(dup) };
             let r = tara::rapor(&yol, &mut f).ok()?;
             let ozet = crate::sha256::dosya_ozeti(&mut f, 64 * 1024 * 1024);
+            efd_ozet = ozet.clone();
             Some((ozet, r))
         });
         match k {
             Karar::Izin => true,
             Karar::Ret(isaretler) => {
-                let ozet = self.onbellek.lock().ok().and_then(|m| m.get(&yol).and_then(|x| x.0.clone()));
-                let ozet = ozet.or_else(|| {
-                    let mut f = std::fs::File::open(&yol).ok()?;
-                    crate::sha256::dosya_ozeti(&mut f, 64 * 1024 * 1024)
-                });
+                let ozet = efd_ozet;
                 let s = Surec::oku(pid);
                 let o = Olay::yeni(
                     Tur::CalistirmaEngellendi,

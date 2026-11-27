@@ -173,7 +173,7 @@ struct Cikti<'a> {
 impl Cikti<'_> {
     /// İstek yapar; `--json` ise yanıtı olduğu gibi basar (`None` döner).
     fn iste(&self, v: Value) -> Result<Option<Value>, i32> {
-        match ipc::istek(&self.ayar.soket, v) {
+        match istek(&self.ayar.soket, v) {
             Ok(y) if y["tur"] == "hata" => Err(hata(str_al(&y, "/mesaj"))),
             Ok(y) if self.json => {
                 println!("{}", serde_json::to_string_pretty(&y).unwrap_or_default());
@@ -202,7 +202,7 @@ impl Suzgec {
 
 /// Tek istek, yanıt mesajını bas (yönetim komutları).
 fn basit(ayar: &Ayar, v: Value) -> i32 {
-    match ipc::istek(&ayar.soket, v) {
+    match istek(&ayar.soket, v) {
         Ok(y) if y["tur"] == "tamam" => {
             println!("{}", str_al(&y, "/mesaj"));
             0
@@ -215,6 +215,36 @@ fn basit(ayar: &Ayar, v: Value) -> i32 {
 fn hata(m: &str) -> i32 {
     eprintln!("kargu: {m}");
     1
+}
+
+/// kargud'dan gelen her dizgedeki denetim karakterlerini (satır sonu ve sekme
+/// dışında C0, DEL, C1) görünür kaçışa çevirir: dosya/süreç/cihaz adlarına
+/// gömülü terminal kaçış dizileri yöneticinin terminaline ulaşamaz.
+fn temiz(v: Value) -> Value {
+    match v {
+        Value::String(s) => Value::String(temiz_metin(&s)),
+        Value::Array(a) => Value::Array(a.into_iter().map(temiz).collect()),
+        Value::Object(o) => Value::Object(o.into_iter().map(|(k, v)| (temiz_metin(&k), temiz(v))).collect()),
+        x => x,
+    }
+}
+
+fn temiz_metin(s: &str) -> String {
+    if !s.chars().any(tehlikeli_karakter) {
+        return s.to_string();
+    }
+    s.chars()
+        .map(|c| if tehlikeli_karakter(c) { c.escape_unicode().to_string() } else { c.to_string() })
+        .collect()
+}
+
+fn tehlikeli_karakter(c: char) -> bool {
+    (c.is_control() && c != '\n' && c != '\t') || ('\u{80}'..='\u{9f}').contains(&c)
+}
+
+/// kargud isteği; yanıttaki dizgeler terminal için temizlenir.
+fn istek(soket: &str, v: Value) -> Result<Value, String> {
+    ipc::istek(soket, v).map(temiz)
 }
 
 fn str_al<'a>(v: &'a Value, yol: &str) -> &'a str {
@@ -310,7 +340,7 @@ fn izle(ayar: &Ayar, args: &[String], r: &Renk) -> i32 {
                 let mut bildirilen: std::collections::HashMap<u64, Onem> = Default::default();
                 for satir in BufReader::new(s).lines() {
                     let Ok(satir) = satir else { break };
-                    let Ok(k) = serde_json::from_str::<Value>(&satir) else { continue };
+                    let Ok(k) = serde_json::from_str::<Value>(&satir).map(temiz) else { continue };
                     if str_al(&k, "/tur") == "hata" {
                         kayit_yazdir(&k, r);
                         return 77;
@@ -383,7 +413,7 @@ fn bacak_bildir(baslik: &str, govde: &str) -> bool {
 fn olaylar(c: &Cikti, n: usize, s: &Suzgec) -> i32 {
     let suzgecli = s.onem.is_some() || s.tur.is_some() || s.ara.is_some();
     let adet = if suzgecli { 500 } else { n };
-    let y = match ipc::istek(&c.ayar.soket, json!({"istek": "son_olaylar", "adet": adet})) {
+    let y = match istek(&c.ayar.soket, json!({"istek": "son_olaylar", "adet": adet})) {
         Ok(y) if y["tur"] == "hata" => return hata(str_al(&y, "/mesaj")),
         Ok(y) => y,
         Err(e) => return hata(&e),
@@ -420,7 +450,7 @@ fn olay_ayrinti(c: &Cikti, id: u64) -> i32 {
 }
 
 fn portlar(c: &Cikti, hepsi: bool, ara: Option<String>) -> i32 {
-    let liste: Vec<Value> = match ipc::istek(&c.ayar.soket, json!({"istek": "portlar"})) {
+    let liste: Vec<Value> = match istek(&c.ayar.soket, json!({"istek": "portlar"})) {
         Ok(v) if v["tur"] == "portlar" => v["liste"].as_array().cloned().unwrap_or_default(),
         sonuc => {
             if let Ok(v) = &sonuc {
@@ -596,7 +626,7 @@ fn durum(c: &Cikti) -> i32 {
 }
 
 fn ozet(c: &Cikti) -> i32 {
-    let y = match ipc::istek(&c.ayar.soket, json!({"istek": "son_olaylar", "adet": 500})) {
+    let y = match istek(&c.ayar.soket, json!({"istek": "son_olaylar", "adet": 500})) {
         Ok(y) if y["tur"] == "hata" => return hata(str_al(&y, "/mesaj")),
         Ok(y) => y,
         Err(e) => return hata(&e),
@@ -662,7 +692,7 @@ fn eylem(ayar: &Ayar, e: &str, hedef: &str) -> i32 {
         let gecerli: Vec<_> = kural::EylemTuru::HEPSI.iter().map(|x| x.kod()).collect();
         return hata(&format!("bilinmeyen eylem '{e}' (geçerli: {})", gecerli.join(", ")));
     }
-    match ipc::istek(&ayar.soket, json!({"istek": "eylem", "eylem": e, "hedef": hedef})) {
+    match istek(&ayar.soket, json!({"istek": "eylem", "eylem": e, "hedef": hedef})) {
         Ok(v) => {
             let ok = v["tur"] == "tamam";
             if ok {
@@ -678,9 +708,8 @@ fn eylem(ayar: &Ayar, e: &str, hedef: &str) -> i32 {
 
 fn tara(ayar: &Ayar, dosya: &str, yz: bool, r: &Renk) -> i32 {
     let yol = std::fs::canonicalize(dosya).map(|p| p.to_string_lossy().into_owned()).unwrap_or_else(|_| dosya.to_string());
-    let onbellek = Default::default();
     let indirme = kargu::proc::indirme_dizininde_mi(&yol);
-    let Some(o) = kargu::dosya::dosya_olayi(&yol, indirme, &onbellek).or_else(|| {
+    let Some(o) = kargu::dosya::dosya_olayi(&yol, indirme).or_else(|| {
         // İlgisiz tür bile olsa içeriği tara (elle istendi).
         let mut f = std::fs::File::open(&yol).ok()?;
         let rap = kargu::tara::rapor(&yol, &mut f).ok()?;
@@ -774,7 +803,7 @@ fn dene(ayar: &Ayar, r: &Renk) -> i32 {
         if okuyucu.read_line(&mut satir).unwrap_or(0) == 0 {
             continue;
         }
-        if let Ok(k) = serde_json::from_str::<Value>(&satir) {
+        if let Ok(k) = serde_json::from_str::<Value>(&satir).map(temiz) {
             if str_al(&k, "/olay/ozne") == yol {
                 bulundu = Some((t.elapsed(), k));
             }
@@ -861,5 +890,19 @@ compdef _kargu kargu"#, e = eylemler.join(" "));
             0
         }
         k => hata(&format!("desteklenmeyen kabuk '{k}' (bash, zsh)")),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn kacis_dizileri_temizlenir() {
+        let v = temiz(json!({"ozet": "a\u{1b}]52;c;eA==\u{7}b", "liste": ["x\u{9b}31m", "satır\nsekme\t"]}));
+        let s = v.to_string();
+        assert!(!s.contains('\u{1b}') && !s.contains('\u{7}') && !s.contains('\u{9b}'));
+        assert_eq!(v["liste"][1], "satır\nsekme\t");
+        assert!(v["ozet"].as_str().unwrap().contains("\\u{1b}"));
     }
 }

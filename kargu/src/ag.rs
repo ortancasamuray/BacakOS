@@ -86,7 +86,7 @@ impl AgIzleyici {
         let dinlenen: HashSet<(&'static str, u16)> =
             tablo.iter().filter(|k| k.soket.dinliyor_mu()).map(|k| (k.soket.proto.aile(), k.soket.yerel.port())).collect();
         for k in &tablo {
-            if let Some(s) = &k.surec {
+            for (s, _) in &k.sahipler {
                 canli_pidler.insert(s.pid);
             }
             if k.soket.dinliyor_mu() {
@@ -149,26 +149,45 @@ impl AgIzleyici {
         let Some(p) = &k.surec else { return };
         let yol = p.yol.clone();
 
-        // Ters kabuk: kabuk/yorumlayıcı + std fd'lerden biri bu soket.
-        if s.proto.tcp_mi() && (proc::kabuk_mu(&p.ad) || proc::yorumlayici_mi(&p.ad) || p.ad == "nc" || p.ad == "ncat" || p.ad == "socat") {
-            let std_soket = (0..3).any(|fd| {
-                proc::fd_hedefi(p.pid, fd).and_then(|h| proc::soket_inode(&h)) == Some(s.inode)
-            });
-            if std_soket && self.ters_kabuk_bildirilen.insert((p.pid, s.inode)) {
+        // Ters kabuk: soketi tutan HER süreçte (yalnız birincil sahipte değil)
+        // std fd'lere bak. Süreç adı seçilebilir olduğu için ada göre elenmez:
+        // kabuk/yorumlayıcıda fd 0/1/2'den biri yeter; başka süreçte hem fd 0
+        // hem fd 1 bu soket olmalı (inetd tarzı systemd servisi hariç).
+        if s.proto.tcp_mi() {
+            for (h, fdler) in &k.sahipler {
+                let kabukvari = proc::kabuk_mu(&h.ad)
+                    || proc::yorumlayici_mi(&h.ad)
+                    || proc::kabuk_mu(h.ikili_adi())
+                    || proc::yorumlayici_mi(h.ikili_adi())
+                    || matches!(h.ad.as_str(), "nc" | "ncat" | "socat");
+                let std_var = fdler.iter().any(|fd| (0..3).contains(fd));
+                let std_tam = fdler.contains(&0) && fdler.contains(&1);
+                // inetd tarzı (Accept=yes) systemd servisi: pid 1'in çocuğu, sistem
+                // kullanıcısı, paketli ikili. Sahipsiz kalan kullanıcı süreci de pid 1'e
+                // geçer; uid koşulu onu ayırır.
+                let soket_servisi = h.ppid == 1
+                    && h.uid < 1000
+                    && h.exe_sahip == Some(0)
+                    && proc::sistem_yolu_mu(&h.yol)
+                    && !h.kimlik_uyusmaz;
+                let supheli = if kabukvari { std_var } else { std_tam && !soket_servisi };
+                if !supheli || !self.ters_kabuk_bildirilen.insert((h.pid, s.inode)) {
+                    continue;
+                }
                 let mut o = Olay::yeni(
                     Tur::TersKabuk,
-                    format!("{yol} {}", s.uzak),
-                    format!("{} girdi/çıktısı {} adresine bağlı", p.ad, s.uzak),
+                    format!("{} {}", h.yol, s.uzak),
+                    format!("{} girdi/çıktısı {} adresine bağlı", h.ad, s.uzak),
                     json!({
                         "uzak": s.uzak.to_string(), "yerel": s.yerel.to_string(),
-                        "surec": p.json(), "agac": proc::agac_json(&proc::atalar(p.pid, 6)),
+                        "surec": h.json(), "agac": proc::agac_json(&proc::atalar(h.pid, 6)),
                     }),
                 )
-                .isaret("kabuk_soket");
+                .isaret(if kabukvari { "kabuk_soket" } else { "std_fd_soket" });
                 if portlar::genel_mi(&uzak) {
                     o = o.isaret("genel_internet");
                 }
-                o = surec_isaretleri(o, Some(p));
+                o = surec_isaretleri(o, Some(h));
                 self.yolla(o);
             }
         }
@@ -180,9 +199,8 @@ impl AgIzleyici {
         // DNS atlatma.
         let uport = s.uzak.port();
         if (uport == 53 || uport == 853)
-            && !COZUMLEYICILER.contains(&p.ad.as_str())
+            && !k.sahipler.iter().all(|(h, _)| proc::guvenilir_ikili(h, COZUMLEYICILER) || proc::guvenilir_tarayici(h))
             && !cozumleyiciler.contains(&uzak)
-            && !proc::tarayici_mi(&p.ad)
             && self.goruldu_baglanti.insert((format!("dns {yol} {uzak}"), uport))
             && !self.ilk
         {
@@ -194,7 +212,7 @@ impl AgIzleyici {
             )
             .isaret("dns_atlatma");
             o = surec_isaretleri(o, Some(p));
-            if izin.surec_izinli(p.izin_yolu()) {
+            if hepsi_izinli(k, izin) {
                 o = o.isaret("izinli");
             }
             self.yolla(o);
@@ -212,7 +230,7 @@ impl AgIzleyici {
         if !ilk_kez_surec && olagan {
             return;
         }
-        if proc::tarayici_mi(&p.ad) && olagan {
+        if olagan && !k.sahipler.is_empty() && k.sahipler.iter().all(|(h, _)| proc::guvenilir_tarayici(h)) {
             return;
         }
         let mut o = Olay::yeni(
@@ -234,7 +252,7 @@ impl AgIzleyici {
             o = o.isaret("genel_internet");
         }
         o = surec_isaretleri(o, Some(p));
-        if izin.surec_izinli(p.izin_yolu()) {
+        if hepsi_izinli(k, izin) {
             o = o.isaret("izinli");
         }
         self.yolla(o);
@@ -284,6 +302,12 @@ fn ad(s: &Option<Surec>) -> String {
 }
 
 /// Süreç yolu/kullanıcısından gelen ortak işaretler.
+/// İzin listesi ancak soketi tutan her süreç izinliyse geçerli (izinli bir
+/// ebeveynin soketini devralan çocuk ondan yararlanamaz).
+fn hepsi_izinli(k: &PortKaydi, izin: &Izinler) -> bool {
+    !k.sahipler.is_empty() && k.sahipler.iter().all(|(h, _)| izin.surec_izinli(h.izin_yolu()))
+}
+
 pub fn surec_isaretleri(mut o: Olay, s: Option<&Surec>) -> Olay {
     let Some(s) = s else { return o };
     if proc::gecici_mi(&s.yol) {

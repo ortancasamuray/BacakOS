@@ -5,7 +5,6 @@
 use crate::ayar::Ayar;
 use crate::kural::EylemTuru;
 use std::path::Path;
-use std::time::Duration;
 
 pub fn calistir(a: &Ayar, eylem: EylemTuru, hedef: &str) -> Result<String, String> {
     match eylem {
@@ -21,27 +20,47 @@ pub fn calistir(a: &Ayar, eylem: EylemTuru, hedef: &str) -> Result<String, Strin
     }
 }
 
+/// `pid` ya da `pid:başlangıç`. Başlangıç verilirse süreç pidfd ile tutulur ve
+/// başlangıç zamanı karşılaştırılır; PID bu arada başka sürece geçtiyse
+/// reddedilir. Sinyaller pidfd'ye gönderilir (bekleme sırasında PID yeniden
+/// kullanılsa da yanlış süreç öldürülmez).
 fn sureci_sonlandir(hedef: &str) -> Result<String, String> {
-    let pid: i32 = hedef.parse().map_err(|_| "pid sayı olmalı")?;
+    let (pid_s, bas) = match hedef.split_once(':') {
+        Some((p, b)) => (p, Some(b.parse::<u64>().map_err(|_| "başlangıç sayı olmalı")?)),
+        None => (hedef, None),
+    };
+    let pid: i32 = pid_s.parse().map_err(|_| "pid sayı olmalı")?;
     if pid <= 1 || pid == std::process::id() as i32 {
         return Err("bu süreç sonlandırılamaz".into());
+    }
+    let pfd = unsafe { libc::syscall(libc::SYS_pidfd_open, pid, 0) } as i32;
+    if pfd < 0 {
+        return Err("süreç yok".into());
+    }
+    let pfd = unsafe { <std::os::fd::OwnedFd as std::os::fd::FromRawFd>::from_raw_fd(pfd) };
+    use std::os::fd::AsRawFd;
+    // pidfd açıldıktan SONRA denetle: o andan itibaren pfd bu süreci gösterir.
+    if let Some(b) = bas {
+        if crate::proc::baslangic(pid) != Some(b) {
+            return Err("süreç değişmiş: PID artık başka bir sürece ait; sonlandırılmadı".into());
+        }
     }
     let ad = crate::proc::Surec::oku(pid).map(|s| s.yol).ok_or("süreç yok")?;
     if matches!(ad.as_str(), "/usr/lib/systemd/systemd" | "/lib/systemd/systemd") {
         return Err("systemd sonlandırılamaz".into());
     }
-    unsafe {
-        if libc::kill(pid, libc::SIGTERM) != 0 {
-            return Err(std::io::Error::last_os_error().to_string());
-        }
+    let sinyal = |s: i32| unsafe {
+        libc::syscall(libc::SYS_pidfd_send_signal, pfd.as_raw_fd(), s, std::ptr::null::<libc::siginfo_t>(), 0) == 0
+    };
+    if !sinyal(libc::SIGTERM) {
+        return Err(std::io::Error::last_os_error().to_string());
     }
-    for _ in 0..20 {
-        std::thread::sleep(Duration::from_millis(100));
-        if !Path::new(&format!("/proc/{pid}")).exists() {
-            return Ok(format!("{ad} (PID {pid}) sonlandırıldı"));
-        }
+    let mut pf = libc::pollfd { fd: pfd.as_raw_fd(), events: libc::POLLIN, revents: 0 };
+    // pidfd süreç çıkınca okunabilir olur.
+    if unsafe { libc::poll(&mut pf, 1, 2000) } > 0 {
+        return Ok(format!("{ad} (PID {pid}) sonlandırıldı"));
     }
-    unsafe { libc::kill(pid, libc::SIGKILL) };
+    sinyal(libc::SIGKILL);
     Ok(format!("{ad} (PID {pid}) zorla sonlandırıldı (SIGKILL)"))
 }
 
@@ -122,10 +141,23 @@ mod tests {
         assert!(!veri_yolu_gecerli("1-2/../../x"));
         assert!(sureci_sonlandir("1").is_err());
         assert!(sureci_sonlandir("abc").is_err());
+        assert!(sureci_sonlandir("1:5").is_err());
+        assert!(sureci_sonlandir("123:abc").is_err());
         assert!(karantina("/tmp", "/etc/passwd").is_err());
         assert!(karantina("/tmp", "goreli").is_err());
         assert!(karantina("/tmp", "/tmp/../etc/passwd").is_err());
         assert!(!karantina_alani_mi("/tmp/a/./b"));
+    }
+
+    #[test]
+    fn sonlandirma_baslangica_bagli() {
+        let mut c = std::process::Command::new("sleep").arg("30").spawn().unwrap();
+        let pid = c.id() as i32;
+        let b = crate::proc::baslangic(pid).unwrap();
+        assert!(sureci_sonlandir(&format!("{pid}:{}", b + 1)).is_err(), "başka başlangıç: reddedilmeli");
+        assert!(crate::proc::baslangic(pid).is_some(), "süreç yaşıyor olmalı");
+        sureci_sonlandir(&format!("{pid}:{b}")).unwrap();
+        let _ = c.wait();
     }
 
     #[test]

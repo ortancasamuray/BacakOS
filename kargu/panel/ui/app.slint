@@ -39,6 +39,7 @@ export struct PortSatir {
     uzak: string,
     durum: string,
     pid: int,
+    hedef: string,
     kullanici: string,
     surec: string,
     komut: string,
@@ -347,7 +348,7 @@ export component Uygulama inherits BacakPencere {
     callback suzgec-degisti();
     callback adim-calistir(string, string, bool);
     callback yz-sor(int);
-    callback port-sonlandir(int, string);
+    callback port-sonlandir(string, string);
     callback port-suzgec();
     callback cihaz-izin(string);
     callback cihaz-engelle(string);
@@ -721,7 +722,7 @@ export component Uygulama inherits BacakPencere {
                                     metin: "Sonlandır";
                                     tehlike: true;
                                     etkin: root.yonetim;
-                                    tiklandi => { root.port-sonlandir(p.pid, p.surec); }
+                                    tiklandi => { root.port-sonlandir(p.hedef, p.surec); }
                                 }
                             }
                         }

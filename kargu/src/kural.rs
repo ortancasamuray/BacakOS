@@ -125,6 +125,7 @@ pub const ISARETLER: &[(&str, u8, &str)] = &[
     ("olagan_disi_port", 15, "olağan dışı bir uzak porta bağlanıyor"),
     ("yeni_surec", 10, "bu süreç daha önce dış bağlantı kurmamıştı"),
     ("kabuk_soket", 50, "bir kabuğun girdi/çıktısı doğrudan ağ soketine bağlı; ters kabuk belirtisi"),
+    ("std_fd_soket", 30, "sürecin girdisi ve çıktısı doğrudan ağ soketine bağlı; uzaktan komut kanalı olabilir"),
     ("kabuk", 15, "kabuk ya da betik yorumlayıcısı"),
     ("curl_pipe_sh", 45, "internetten indirilen kod doğrudan kabuğa veriliyor (curl|sh)"),
     ("base64_calistirma", 35, "gizlenmiş (base64/hex) yük çözülüp çalıştırılıyor"),
@@ -243,10 +244,26 @@ fn ozet_cumlesi(o: &Olay) -> String {
     }
 }
 
+/// Sonlandırma hedefi `pid:başlangıç`: PID yeniden kullanılırsa kargud reddeder.
+fn surec_hedefi(v: &Value, anahtar: &str) -> Option<String> {
+    let pid = veri_i64(v, &[anahtar, "pid"])?;
+    Some(match v.get(anahtar).and_then(|s| s.get("baslangic")).and_then(Value::as_u64) {
+        Some(b) => format!("{pid}:{b}"),
+        None => pid.to_string(),
+    })
+}
+
 fn adimlar(o: &Olay, skor: u8) -> Vec<Adim> {
     let mut v = Vec::new();
-    let pid = veri_i64(&o.veri, &["surec", "pid"]);
-    let yol = veri_str(&o.veri, &["surec", "yol"]).unwrap_or("").trim_end_matches(" (deleted)").to_string();
+    let pid = surec_hedefi(&o.veri, "surec");
+    // Yolu doğrulanamayan (ad alanında başka dosya bağlanmış) süreçte yol, başka
+    // birinin dosyası olabilir: ondan karantina/izin önerisi üretilmez.
+    let kimlik_uyusmaz = o.veri.get("surec").and_then(|s| s.get("kimlik_uyusmaz")).is_some();
+    let yol = if kimlik_uyusmaz {
+        String::new()
+    } else {
+        veri_str(&o.veri, &["surec", "yol"]).unwrap_or("").trim_end_matches(" (deleted)").to_string()
+    };
     let mut ekle = |eylem, hedef: String, aciklama: &str| {
         v.push(Adim { eylem, hedef, aciklama: aciklama.to_string() })
     };
@@ -259,7 +276,7 @@ fn adimlar(o: &Olay, skor: u8) -> Vec<Adim> {
                     "Süreci sonlandır (bağlantı kopar)"
                 };
                 if skor >= 40 {
-                    ekle(EylemTuru::SureciSonlandir, p.to_string(), ne);
+                    ekle(EylemTuru::SureciSonlandir, p, ne);
                 }
             }
             if !yol.is_empty() && skor < 80 {
@@ -275,9 +292,9 @@ fn adimlar(o: &Olay, skor: u8) -> Vec<Adim> {
             }
         }
         Tur::SupheliCalistirma | Tur::LdPreload | Tur::PtraceEnjeksiyon | Tur::TarayiciRiski => {
-            let hedef_pid = pid.or(veri_i64(&o.veri, &["izleyen", "pid"]));
+            let hedef_pid = pid.or_else(|| surec_hedefi(&o.veri, "izleyen"));
             if let Some(p) = hedef_pid {
-                ekle(EylemTuru::SureciSonlandir, p.to_string(), "Süreci hemen sonlandır");
+                ekle(EylemTuru::SureciSonlandir, p, "Süreci hemen sonlandır");
             }
             let dosya = if !yol.is_empty() && crate::proc::gecici_mi(&yol) {
                 Some(yol.clone())
@@ -402,7 +419,7 @@ mod tests {
             Tur::TersKabuk,
             "/usr/bin/bash 1.2.3.4:4444",
             "kabuk soketi",
-            json!({"surec": {"pid": 4242, "yol": "/usr/bin/bash", "ad": "bash"}, "uzak": "1.2.3.4:4444"}),
+            json!({"surec": {"pid": 4242, "baslangic": 777, "yol": "/usr/bin/bash", "ad": "bash"}, "uzak": "1.2.3.4:4444"}),
         )
         .isaretler(["kabuk_soket", "genel_internet"]);
         let d = degerlendir(&o);
@@ -411,7 +428,7 @@ mod tests {
         assert!(d.ozet.contains("4242"));
         assert_eq!(d.adimlar[0], Adim {
             eylem: EylemTuru::SureciSonlandir,
-            hedef: "4242".into(),
+            hedef: "4242:777".into(),
             aciklama: "Süreci sonlandır (bağlantı kopar)".into()
         });
         assert!(d.neden.starts_with("Bir kabuğun"));

@@ -209,7 +209,7 @@ impl SurecIzleyici {
             if h.uid != i.uid {
                 o = o.isaret("kullanici_disi");
             }
-            if proc::tarayici_mi(&h.ad) && !proc::tarayici_mi(&i.ad) {
+            if proc::tarayici_mi(&h.ad) && !proc::guvenilir_tarayici(i) {
                 o = o.isaret("tarayici_profil_erisimi");
             }
         }
@@ -247,18 +247,25 @@ pub fn exec_degerlendir(s: &Surec, izin: &Izinler) -> Option<Olay> {
         }) {
             isaretler.push(if proc::indirme_dizininde_mi(&betik) { "indirme_dizini" } else { "gecici_dizin" });
             isaretler.push("kabuk");
-            // Bağ izlemeden, FIFO'da beklemeden, yalnız düzenli dosya.
+            // Bağ izlemeden, FIFO'da beklemeden, yalnız düzenli dosya. İçerik
+            // taraması ve karantina hedefi yalnız dosya süreci çalıştıranınsa
+            // (ya da süreç root ise): argv'ye başka kullanıcının dosyasını yazmak
+            // onun dosyası için karantina önerisi ya da içerik işareti üretmesin.
+            use std::os::unix::fs::MetadataExt;
             if let Ok(mut f) = crate::guvenli::duzenli_ac(&betik) {
-                if let Ok(r) = tara::rapor(&betik, &mut f) {
-                    isaretler.extend(r.isaretler.iter().filter(|i| **i != "calistirilabilir"));
+                let sahibin = f.metadata().is_ok_and(|m| s.uid == 0 || m.uid() == s.uid);
+                if sahibin {
+                    if let Ok(r) = tara::rapor(&betik, &mut f) {
+                        isaretler.extend(r.isaretler.iter().filter(|i| **i != "calistirilabilir"));
+                    }
+                    if yukleyici {
+                        veri["sha256"] = json!(crate::sha256::dosya_ozeti(&mut f, 16 * 1024 * 1024));
+                    }
+                    veri["betik"] = json!(betik);
+                    if yukleyici {
+                        veri["yukleyici_hedefi"] = json!(betik);
+                    }
                 }
-                if yukleyici {
-                    veri["sha256"] = json!(crate::sha256::dosya_ozeti(&mut f, 16 * 1024 * 1024));
-                }
-            }
-            veri["betik"] = json!(betik);
-            if yukleyici {
-                veri["yukleyici_hedefi"] = json!(betik);
             }
         }
         // curl ... | sh : kabuğun stdin'i bir boru ve borunun yazanı indirici.
@@ -294,7 +301,7 @@ pub fn exec_degerlendir(s: &Surec, izin: &Izinler) -> Option<Olay> {
 
     // Tarayıcının başlattığı kabuk/indirici/geçici ikili.
     let atalar = proc::atalar(s.pid, 6);
-    if !proc::tarayici_mi(&s.ad) && atalar.iter().any(|a| proc::tarayici_mi(&a.ad)) {
+    if !proc::guvenilir_tarayici(s) && atalar.iter().any(|a| proc::tarayici_mi(&a.ad)) {
         let tehlikeli = proc::kabuk_mu(&s.ad)
             || proc::yorumlayici_mi(&s.ad)
             || proc::INDIRICILER.contains(&ad)
