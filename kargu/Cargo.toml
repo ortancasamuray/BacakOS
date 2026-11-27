@@ -32,7 +32,7 @@ codegen-units = 1
 strip = true
 
 [package.metadata.deb]
-revision = "3"
+revision = "4"
 maintainer = "Anadolu Panteri <bilgi@anadolupanteri.org.tr>"
 copyright = "2026, Anadolu Panteri <bilgi@anadolupanteri.org.tr>"
 section = "admin"
