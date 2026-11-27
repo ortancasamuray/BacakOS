@@ -18,7 +18,7 @@ libc = "0.2"
 bacak-sdk-slint = { path = "../../BacakOsSDK/crates/bacak-sdk-slint", features = ["derleme"] }
 
 [package.metadata.deb]
-revision = "2"
+revision = "3"
 maintainer = "Anadolu Panteri <bilgi@anadolupanteri.org.tr>"
 copyright = "2026, Anadolu Panteri <bilgi@anadolupanteri.org.tr>"
 section = "admin"
