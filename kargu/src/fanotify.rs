@@ -33,7 +33,6 @@ const FAN_OPEN_EXEC_PERM: u64 = 0x0004_0000;
 const FAN_ALLOW: u32 = 0x01;
 const FAN_DENY: u32 = 0x02;
 
-const SISTEM_YOLLARI: &[&str] = &["/usr/", "/bin/", "/sbin/", "/lib/", "/lib64/", "/lib32/", "/opt/", "/snap/"];
 const KRITIK: &[&str] = &["dev_tcp", "ters_kabuk_kalibi", "curl_pipe_sh", "base64_calistirma", "ld_so_preload", "uzanti_yaniltici"];
 
 #[derive(Debug, PartialEq)]
@@ -49,7 +48,7 @@ pub fn karar(
     izin: &Izinler,
     oku: impl FnOnce() -> Option<(Option<String>, tara::DosyaRaporu)>,
 ) -> Karar {
-    if SISTEM_YOLLARI.iter().any(|p| yol.starts_with(p)) {
+    if proc::sistem_yolu_mu(yol) {
         return Karar::Izin;
     }
     let riskli_yer = proc::gecici_mi(yol) || proc::indirme_dizininde_mi(yol);

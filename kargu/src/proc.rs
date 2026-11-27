@@ -17,6 +17,12 @@ pub struct Surec {
     pub yol: String,
     pub uid: u32,
     pub tracer: i32,
+    /// `yol`, kargud'un bağlama ad alanında çalışan dosyadan BAŞKA bir dosyayı
+    /// gösteriyor (süreç kendi ad alanında başka bir dosyayı o yola bağlamış).
+    /// Bu durumda yol dizgesi kimlik olarak kullanılmaz (izin listesi vb.).
+    pub kimlik_uyusmaz: bool,
+    /// Gerçekten çalışan dosyanın sahibi (`/proc/<pid>/exe` üzerinden).
+    pub exe_sahip: Option<u32>,
 }
 
 impl Surec {
@@ -48,7 +54,35 @@ impl Surec {
         let mut komut = argv.join(" ");
         kirp(&mut komut, 1024);
         let yol = std::fs::read_link(d.join("exe")).map(|p| p.to_string_lossy().into_owned()).unwrap_or_default();
-        Some(Surec { pid, ppid, ad, komut, argv, yol, uid, tracer })
+        // `exe` bağlantısı sürecin KENDİ bağlama ad alanında çözülür; kullanıcı
+        // ad alanındaki bir süreç /tmp'deki yükü /usr/bin/true üzerine bağlayıp
+        // yolu istediği gibi gösterebilir. Gerçek dosyanın kimliğini (bağı
+        // izleyen stat) bizim ad alanımızda yolun gösterdiğiyle karşılaştır.
+        use std::os::unix::fs::MetadataExt;
+        let gercek = std::fs::metadata(d.join("exe")).ok();
+        let exe_sahip = gercek.as_ref().map(|m| m.uid());
+        let kimlik_uyusmaz = match (&gercek, yol.is_empty() || yol.ends_with(" (deleted)")) {
+            (Some(g), false) => std::fs::metadata(&yol).map(|m| (m.dev(), m.ino()) != (g.dev(), g.ino())).unwrap_or(true),
+            _ => false,
+        };
+        Some(Surec { pid, ppid, ad, komut, argv, yol, uid, tracer, kimlik_uyusmaz, exe_sahip })
+    }
+
+    /// Kimliği şüpheli: yol bizim ad alanımızda başka bir dosyayı gösteriyor
+    /// (ya da sistem yolu gibi görünüp hiç yok) ve çalışan dosya root'a ait değil.
+    pub fn taklit_mi(&self) -> bool {
+        self.kimlik_uyusmaz
+            && self.exe_sahip.is_some_and(|u| u != 0)
+            && (sistem_yolu_mu(&self.yol) || Path::new(&self.yol).exists())
+    }
+
+    /// İzin listesi eşleşmesinde kullanılacak yol: kimlik doğrulanamıyorsa boş.
+    pub fn izin_yolu(&self) -> &str {
+        if self.kimlik_uyusmaz {
+            ""
+        } else {
+            &self.yol
+        }
     }
 
     /// Yolun dosya adı (exe yoksa comm).
@@ -155,6 +189,11 @@ fn passwd_ara(f: impl Fn(&[String]) -> bool) -> Option<Vec<String>> {
     metin.lines().map(|s| s.split(':').map(str::to_string).collect::<Vec<_>>()).find(|a| f(a))
 }
 
+/// `/etc/passwd`'dan kullanıcı kimliği.
+pub fn kullanici_kimligi(ad: &str) -> Option<u32> {
+    passwd_ara(|a| a.first().map(String::as_str) == Some(ad)).and_then(|a| a.get(2)?.parse().ok())
+}
+
 /// `/etc/group`'tan grup kimliği.
 pub fn grup_kimligi(ad: &str) -> Option<u32> {
     let metin = std::fs::read_to_string("/etc/group").ok()?;
@@ -204,7 +243,13 @@ pub const TARAYICILAR: &[&str] = &[
     "firefox", "firefox-esr", "librewolf", "chromium", "chromium-browser", "chrome",
     "google-chrome", "brave", "brave-browser", "opera", "vivaldi", "ruzgar", "epiphany",
 ];
-pub const GECICI_DIZINLER: &[&str] = &["/tmp/", "/dev/shm/", "/var/tmp/", "/run/user/"];
+pub const GECICI_DIZINLER: &[&str] = &["/tmp/", "/dev/shm/", "/var/tmp/", "/run/user/", "/run/lock/"];
+/// Yalnız root'un yazabildiği sistem dizinleri.
+pub const SISTEM_YOLLARI: &[&str] = &["/usr/", "/bin/", "/sbin/", "/lib/", "/lib64/", "/lib32/", "/opt/", "/snap/"];
+
+pub fn sistem_yolu_mu(yol: &str) -> bool {
+    SISTEM_YOLLARI.iter().any(|p| yol.starts_with(p))
+}
 
 /// `python3.13` → `python3` gibi sürüm eklerini atar.
 pub fn yalin_ad(ad: &str) -> &str {
@@ -224,7 +269,36 @@ pub fn kabuk_mu(ad: &str) -> bool {
 }
 pub fn yorumlayici_mi(ad: &str) -> bool {
     let y = yalin_ad(ad);
-    YORUMLAYICILAR.contains(&y) || y == "python"
+    YORUMLAYICILAR.contains(&y) || y == "python" || yukleyici_mi(ad)
+}
+/// Dinamik bağlayıcı (`ld-linux-x86-64.so.2 /tmp/x` ile herhangi bir ELF
+/// doğrudan çalıştırılabilir; yorumlayıcı gibi değerlendirilir).
+pub fn yukleyici_mi(ad: &str) -> bool {
+    let a = ad.rsplit('/').next().unwrap_or(ad);
+    a.starts_with("ld-linux") || a.starts_with("ld.so") || a.starts_with("ld-musl") || a.starts_with("ld64.so")
+}
+
+/// Yorumlayıcı argümanını (göreli ya da `..`/`//` içeren) sürecin kendi
+/// çalışma dizini ve kökü üzerinden gerçek, kanonik yola çevirir. Dosya
+/// yoksa `None`. Bağlar çözülür ama dosya açılmaz (FIFO'da beklemez).
+pub fn betik_yolu(pid: i32, arg: &str) -> Option<String> {
+    if arg.is_empty() || arg.len() > 4096 {
+        return None;
+    }
+    let taban = if arg.starts_with('/') { format!("/proc/{pid}/root") } else { format!("/proc/{pid}/cwd/") };
+    let tam = std::fs::canonicalize(format!("{taban}{arg}")).ok()?;
+    let kok = std::fs::canonicalize(format!("/proc/{pid}/root")).ok()?;
+    let goreli = tam.strip_prefix(&kok).ok()?;
+    Some(format!("/{}", goreli.to_string_lossy()))
+}
+
+/// Yolun gerçek üst dizini herkese yazılabilir mi (`/tmp` alt dizinleri vb.).
+pub fn dunya_yazilabilir_dizinde_mi(yol: &str) -> bool {
+    use std::os::unix::fs::PermissionsExt;
+    Path::new(yol)
+        .parent()
+        .and_then(|d| std::fs::metadata(d).ok())
+        .is_some_and(|m| m.permissions().mode() & 0o002 != 0)
 }
 pub fn tarayici_mi(ad: &str) -> bool {
     let y = yalin_ad(ad);
@@ -250,6 +324,10 @@ mod tests {
         assert!(yorumlayici_mi("perl5.36"));
         assert!(tarayici_mi("firefox-esr"));
         assert!(gecici_mi("/dev/shm/x"));
+        assert!(gecici_mi("/run/lock/x"));
+        assert!(yukleyici_mi("/usr/lib64/ld-linux-x86-64.so.2"));
+        assert!(yorumlayici_mi("ld-linux-x86-64"));
+        assert!(!yukleyici_mi("ldconfig"));
         assert!(indirme_dizininde_mi("/home/a/İndirilenler/x.sh"));
         assert_eq!(soket_inode("socket:[1234]"), Some(1234));
         let mut s = "çççç".to_string();
@@ -262,5 +340,38 @@ mod tests {
         let s = Surec::oku(std::process::id() as i32).unwrap();
         assert!(s.ppid > 0);
         assert!(!s.ad.is_empty());
+        assert!(!s.kimlik_uyusmaz, "kendi exe'miz aynı dosyayı göstermeli");
+        assert!(!s.taklit_mi());
+    }
+
+    /// `hedef`i `taban`a göre `../..` ile yazar.
+    fn pathdiff(hedef: &Path, taban: &Path) -> String {
+        let h = std::fs::canonicalize(hedef).unwrap();
+        let t = std::fs::canonicalize(taban).unwrap();
+        let yukari = t.components().count() - 1;
+        let mut s = "../".repeat(yukari);
+        s.push_str(h.to_str().unwrap().trim_start_matches('/'));
+        s
+    }
+
+    #[test]
+    fn betik_yolu_kanonik() {
+        let pid = std::process::id() as i32;
+        let d = std::env::temp_dir().join(format!("kargu-betik-{pid}"));
+        std::fs::create_dir_all(&d).unwrap();
+        std::fs::write(d.join("x.sh"), "echo").unwrap();
+        let k = std::fs::canonicalize(d.join("x.sh")).unwrap().to_string_lossy().into_owned();
+        let ds = d.to_str().unwrap();
+        let ad = d.file_name().unwrap().to_str().unwrap();
+        assert_eq!(betik_yolu(pid, &format!("{ds}/../{ad}/x.sh")).as_deref(), Some(k.as_str()));
+        // göreli argüman sürecin çalışma dizinine göre çözülür
+        let cwd = std::env::current_dir().unwrap();
+        let goreli = pathdiff(&d.join("x.sh"), &cwd);
+        assert_eq!(betik_yolu(pid, &goreli).as_deref(), Some(k.as_str()));
+        assert_eq!(betik_yolu(pid, &format!("{ds}//x.sh")).as_deref(), Some(k.as_str()));
+        assert_eq!(betik_yolu(pid, &format!("{ds}/./x.sh")).as_deref(), Some(k.as_str()));
+        assert!(betik_yolu(pid, "/yok/boyle/bir/dosya").is_none());
+        assert!(dunya_yazilabilir_dizinde_mi("/tmp/herhangi"));
+        std::fs::remove_dir_all(&d).unwrap();
     }
 }

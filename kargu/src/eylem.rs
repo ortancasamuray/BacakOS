@@ -63,30 +63,50 @@ fn usb_yetki(hedef: &str, izin: bool) -> Result<String, String> {
     Ok(format!("USB {hedef} {}", if izin { "etkinleştirildi" } else { "devre dışı bırakıldı" }))
 }
 
+/// Root'un dosya taşıyabileceği kullanıcı alanları.
+pub fn karantina_alani_mi(yol: &str) -> bool {
+    crate::guvenli::bilesenler(yol).is_some() && (crate::proc::gecici_mi(yol) || yol.starts_with("/home/"))
+}
+
 fn karantina(durum_dizini: &str, hedef: &str) -> Result<String, String> {
-    let kaynak = Path::new(hedef);
-    if !kaynak.is_absolute() || hedef.contains("/../") {
-        return Err("mutlak yol gerekli".into());
+    use std::io::{Seek, SeekFrom};
+    use std::os::unix::fs::MetadataExt;
+    if !karantina_alani_mi(hedef) {
+        return Err("yalnız /tmp, /var/tmp, /dev/shm, /run/user, /run/lock ve /home altındaki dosyalar \
+                    karantinaya alınır (mutlak, '..' içermeyen yol)"
+            .into());
     }
-    let izinli_yer = crate::proc::gecici_mi(hedef) || hedef.starts_with("/home/");
-    if !izinli_yer {
-        return Err("yalnız /tmp, /var/tmp, /dev/shm, /run/user ve /home altındaki dosyalar karantinaya alınır".into());
-    }
-    let md = std::fs::symlink_metadata(kaynak).map_err(|e| e.to_string())?;
-    if !md.is_file() {
-        return Err("düzenli dosya değil".into());
+    // Ara dizinlerde bağ izlenmez: kullanıcı yolun bir parçasını bağla
+    // değiştirip root'u başka bir dizine yönlendiremez.
+    let (ust, ad) = crate::guvenli::ust_dizin(hedef).map_err(|e| format!("{hedef}: {e}"))?;
+    let mut kaynak = crate::guvenli::duzenli_ac_at(&ust, &ad).map_err(|e| format!("{hedef}: {e}"))?;
+    let md = kaynak.metadata().map_err(|e| e.to_string())?;
+    if md.nlink() != 1 {
+        return Err("dosyanın birden çok sabit bağı var; elle inceleyin".into());
     }
     let dizin = Path::new(durum_dizini).join("karantina");
     std::fs::create_dir_all(&dizin).map_err(|e| e.to_string())?;
-    let ad = format!("{}-{}", crate::simdi_ms(), kaynak.file_name().map(|f| f.to_string_lossy()).unwrap_or_default());
-    let hedef_yol = dizin.join(&ad);
-    if std::fs::rename(kaynak, &hedef_yol).is_err() {
-        std::fs::copy(kaynak, &hedef_yol).map_err(|e| e.to_string())?;
-        std::fs::remove_file(kaynak).map_err(|e| e.to_string())?;
+    let dosya_adi = Path::new(hedef).file_name().map(|f| f.to_string_lossy().into_owned()).unwrap_or_default();
+    let kayit_adi = format!("{}-{dosya_adi}", crate::simdi_ms());
+    let hedef_yol = dizin.join(&kayit_adi);
+    let (kdizin, kad) = crate::guvenli::ust_dizin(&hedef_yol.to_string_lossy()).map_err(|e| e.to_string())?;
+    let mut kopya = crate::guvenli::yeni_dosya_at(&kdizin, &kad, 0o000).map_err(|e| e.to_string())?;
+    let mut kopyala = || -> std::io::Result<()> {
+        kaynak.seek(SeekFrom::Start(0))?;
+        std::io::copy(&mut kaynak, &mut kopya)?;
+        kopya.sync_all()
+    };
+    let geri_al = |m: String| {
+        let _ = crate::guvenli::sil_at(&kdizin, &kad);
+        m
+    };
+    kopyala().map_err(|e| geri_al(e.to_string()))?;
+    // Silmeden önce: ad hâlâ açtığımız dosyayı mı gösteriyor?
+    if crate::guvenli::kimlik_at(&ust, &ad).ok() != Some((md.dev(), md.ino())) {
+        return Err(geri_al("dosya işlem sırasında değişti; karantina iptal edildi".into()));
     }
-    use std::os::unix::fs::PermissionsExt;
-    let _ = std::fs::set_permissions(&hedef_yol, std::fs::Permissions::from_mode(0o000));
-    let _ = std::fs::write(dizin.join(format!("{ad}.kaynak")), hedef);
+    crate::guvenli::sil_at(&ust, &ad).map_err(|e| geri_al(format!("{hedef} silinemedi: {e}")))?;
+    let _ = std::fs::write(dizin.join(format!("{kayit_adi}.kaynak")), format!("{hedef}\n{}:{}\n", md.uid(), md.gid()));
     Ok(format!("{hedef} → {}", hedef_yol.display()))
 }
 
@@ -104,5 +124,37 @@ mod tests {
         assert!(sureci_sonlandir("abc").is_err());
         assert!(karantina("/tmp", "/etc/passwd").is_err());
         assert!(karantina("/tmp", "goreli").is_err());
+        assert!(karantina("/tmp", "/tmp/../etc/passwd").is_err());
+        assert!(!karantina_alani_mi("/tmp/a/./b"));
+    }
+
+    #[test]
+    fn karantina_ara_bag_izlemez() {
+        let kok = std::env::temp_dir().join(format!("kargu-krn-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&kok);
+        let durum = kok.join("durum");
+        std::fs::create_dir_all(kok.join("gercek")).unwrap();
+        std::fs::create_dir_all(&durum).unwrap();
+        std::fs::write(kok.join("gercek/onemli"), "dokunma").unwrap();
+        std::os::unix::fs::symlink(kok.join("gercek"), kok.join("bag")).unwrap();
+        let k = |p: &str| kok.join(p).to_str().unwrap().to_string();
+        assert!(karantina(durum.to_str().unwrap(), &k("bag/onemli")).is_err());
+        assert!(kok.join("gercek/onemli").exists(), "bağ arkasındaki dosya taşınmamalı");
+        // Düz yol: taşınır, kayıt sahibi tutar, geri yükleme çalışır.
+        let s = karantina(durum.to_str().unwrap(), &k("gercek/onemli")).unwrap();
+        assert!(!kok.join("gercek/onemli").exists(), "{s}");
+        let liste = crate::yonetim::karantina_listesi(durum.to_str().unwrap());
+        assert_eq!(liste.len(), 1);
+        assert_eq!(liste[0]["kaynak"], k("gercek/onemli"));
+        let ad = liste[0]["ad"].as_str().unwrap().to_string();
+        // Geri yüklemeden önce üst dizini bağla değiştir: reddedilmeli.
+        std::fs::rename(kok.join("gercek"), kok.join("gercek2")).unwrap();
+        std::os::unix::fs::symlink(kok.join("gercek2"), kok.join("gercek")).unwrap();
+        assert!(crate::yonetim::karantina_geri(durum.to_str().unwrap(), &ad).is_err());
+        std::fs::remove_file(kok.join("gercek")).unwrap();
+        std::fs::rename(kok.join("gercek2"), kok.join("gercek")).unwrap();
+        crate::yonetim::karantina_geri(durum.to_str().unwrap(), &ad).unwrap();
+        assert_eq!(std::fs::read_to_string(kok.join("gercek/onemli")).unwrap(), "dokunma");
+        std::fs::remove_dir_all(&kok).unwrap();
     }
 }

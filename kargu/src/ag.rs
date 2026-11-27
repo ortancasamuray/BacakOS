@@ -132,7 +132,9 @@ impl AgIzleyici {
             o = o.isaret("tum_arayuzler");
         }
         o = surec_isaretleri(o, k.surec.as_ref());
-        if izin.port_izinli(s.proto.aile(), s.yerel.port(), &yol) {
+        // Yolu doğrulanamayan süreç (ad alanında başka dosya bağlanmış) izin listesinden yararlanmaz.
+        let taklit = k.surec.as_ref().is_some_and(|p| p.kimlik_uyusmaz);
+        if !taklit && izin.port_izinli(s.proto.aile(), s.yerel.port(), &yol) {
             o = o.isaret("izinli");
         }
         self.yolla(o);
@@ -192,7 +194,7 @@ impl AgIzleyici {
             )
             .isaret("dns_atlatma");
             o = surec_isaretleri(o, Some(p));
-            if izin.surec_izinli(&yol) {
+            if izin.surec_izinli(p.izin_yolu()) {
                 o = o.isaret("izinli");
             }
             self.yolla(o);
@@ -232,7 +234,7 @@ impl AgIzleyici {
             o = o.isaret("genel_internet");
         }
         o = surec_isaretleri(o, Some(p));
-        if izin.surec_izinli(&yol) {
+        if izin.surec_izinli(p.izin_yolu()) {
             o = o.isaret("izinli");
         }
         self.yolla(o);
@@ -286,6 +288,9 @@ pub fn surec_isaretleri(mut o: Olay, s: Option<&Surec>) -> Olay {
     let Some(s) = s else { return o };
     if proc::gecici_mi(&s.yol) {
         o = o.isaret("gecici_dizin");
+    }
+    if s.taklit_mi() {
+        o = o.isaret("yol_kimlik_uyusmaz");
     }
     if s.silinmis_mi() {
         o = o.isaret("silinmis_ikili");

@@ -9,6 +9,7 @@ pub mod analiz;
 pub mod ayar;
 pub mod cihaz;
 pub mod eylem;
+pub mod guvenli;
 pub mod ipc;
 pub mod izin;
 pub mod kural;

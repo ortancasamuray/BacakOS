@@ -111,45 +111,64 @@ pub fn karantina_listesi(durum: &str) -> Vec<Value> {
             if ad.ends_with(".kaynak") {
                 return None;
             }
-            let kaynak = std::fs::read_to_string(d.join(format!("{ad}.kaynak"))).unwrap_or_default();
+            let kaynak = kaynak_kaydi(&d, &ad).map(|k| k.0).unwrap_or_default();
             let zaman_ms: u64 = ad.split('-').next().and_then(|s| s.parse().ok()).unwrap_or(0);
             let boy = e.metadata().map(|m| m.len()).unwrap_or(0);
-            Some(json!({"ad": ad, "kaynak": kaynak.trim(), "zaman_ms": zaman_ms, "boy": boy}))
+            Some(json!({"ad": ad, "kaynak": kaynak, "zaman_ms": zaman_ms, "boy": boy}))
         })
         .collect();
     v.sort_by(|a, b| b["zaman_ms"].as_u64().cmp(&a["zaman_ms"].as_u64()));
     v
 }
 
-/// Karantinadaki dosyayı eski yerine (0600 izinle, çalıştırma biti olmadan) taşır.
+/// `.kaynak` kaydı: ilk satır özgün yol, ikinci satır (varsa) `uid:gid`.
+fn kaynak_kaydi(d: &Path, ad: &str) -> Option<(String, Option<(u32, u32)>)> {
+    let metin = std::fs::read_to_string(d.join(format!("{ad}.kaynak"))).ok()?;
+    let mut satirlar = metin.lines();
+    let yol = satirlar.next()?.trim().to_string();
+    let sahip = satirlar.next().and_then(|s| {
+        let (u, g) = s.trim().split_once(':')?;
+        Some((u.parse().ok()?, g.parse().ok()?))
+    });
+    Some((yol, sahip))
+}
+
+/// Karantinadaki dosyayı eski yerine (0600 izinle, çalıştırma biti olmadan,
+/// özgün sahibine ait) yazar. Hedef dizine bağ izlemeden inilir; var olan
+/// dosyanın ya da bağın üstüne yazılmaz.
 pub fn karantina_geri(durum: &str, ad: &str) -> Result<String, String> {
+    use std::os::fd::AsRawFd;
     if !ad_gecerli(ad) {
         return Err("geçersiz ad".into());
     }
     let d = karantina_dizini(durum);
-    let dosya = d.join(ad);
-    let kaynak = std::fs::read_to_string(d.join(format!("{ad}.kaynak"))).map_err(|_| "kaynak yolu kaydı yok")?;
-    let kaynak = kaynak.trim();
-    if !kaynak.starts_with('/') || kaynak.contains("/../") {
-        return Err("kaynak yolu geçersiz".into());
+    let (kaynak, sahip) = kaynak_kaydi(&d, ad).ok_or("kaynak yolu kaydı yok")?;
+    if !crate::eylem::karantina_alani_mi(&kaynak) {
+        return Err("kaynak yolu izinli alanda değil".into());
     }
-    if Path::new(kaynak).exists() {
-        return Err(format!("{kaynak} zaten var; önce onu taşıyın"));
-    }
+    let (ust, son) = crate::guvenli::ust_dizin(&kaynak).map_err(|e| format!("{kaynak}: {e}"))?;
     use std::os::unix::fs::PermissionsExt;
-    std::fs::set_permissions(&dosya, std::fs::Permissions::from_mode(0o600)).map_err(|e| e.to_string())?;
-    if std::fs::rename(&dosya, kaynak).is_err() {
-        std::fs::copy(&dosya, kaynak).map_err(|e| format!("{kaynak}: {e}"))?;
-        std::fs::remove_file(&dosya).map_err(|e| e.to_string())?;
+    std::fs::set_permissions(d.join(ad), std::fs::Permissions::from_mode(0o600)).map_err(|e| e.to_string())?;
+    let mut karantinadaki = std::fs::File::open(d.join(ad)).map_err(|e| e.to_string())?;
+    let mut yeni = crate::guvenli::yeni_dosya_at(&ust, &son, 0o600).map_err(|e| match e.kind() {
+        std::io::ErrorKind::AlreadyExists => format!("{kaynak} zaten var; önce onu taşıyın"),
+        _ => format!("{kaynak}: {e}"),
+    })?;
+    let yaz = std::io::copy(&mut karantinadaki, &mut yeni).and_then(|_| yeni.sync_all());
+    if let Err(e) = yaz {
+        let _ = crate::guvenli::sil_at(&ust, &son);
+        return Err(format!("{kaynak}: {e}"));
     }
+    // Sahip: karantinaya alınırken kaydedilen; eski kayıtta üst dizinin sahibi.
+    let (uid, gid) = sahip
+        .or_else(|| {
+            let mut st: libc::stat = unsafe { std::mem::zeroed() };
+            (unsafe { libc::fstat(ust.as_raw_fd(), &mut st) } == 0).then_some((st.st_uid, st.st_gid))
+        })
+        .unwrap_or((0, 0));
+    unsafe { libc::fchown(yeni.as_raw_fd(), uid, gid) };
+    std::fs::remove_file(d.join(ad)).map_err(|e| e.to_string())?;
     let _ = std::fs::remove_file(d.join(format!("{ad}.kaynak")));
-    // Ev dizinine dönen dosya sahibine ait olsun.
-    if let Some(sahip) = Path::new(kaynak).parent().and_then(|p| std::fs::metadata(p).ok()) {
-        use std::os::unix::fs::MetadataExt;
-        if let Ok(c) = std::ffi::CString::new(kaynak) {
-            unsafe { libc::chown(c.as_ptr(), sahip.uid(), sahip.gid()) };
-        }
-    }
     Ok(format!("geri yüklendi (çalıştırma izni kaldırıldı): {kaynak}"))
 }
 

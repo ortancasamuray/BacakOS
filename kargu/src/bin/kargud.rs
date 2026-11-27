@@ -82,7 +82,11 @@ fn main() {
         baslat("ag", move || ag.calis());
         let c = kargu::cihaz::CihazIzleyici::yeni(olay_tx.clone(), izinler.clone(), ayar.usb_politika);
         baslat("cihaz", move || c.calis());
-        let s = kargu::surec::SurecIzleyici::yeni(olay_tx.clone(), izinler.clone());
+        let s = kargu::surec::SurecIzleyici::yeni(
+            olay_tx.clone(),
+            izinler.clone(),
+            ayar.calistirma_politikasi == Politika::Engelle,
+        );
         baslat("surec", move || s.calis());
         let d = kargu::dosya::DosyaIzleyici::yeni(olay_tx.clone(), ayar.izlenen_dizinler.clone(), onbellek.clone());
         baslat("dosya", move || d.calis());

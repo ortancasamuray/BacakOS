@@ -48,8 +48,13 @@ giden uyarı hiçbir zaman YZ'yi beklemez.
 * **kargud** root olarak çalışır; yetkileri systemd'nin
   `CapabilityBoundingSet` ayarıyla sınırlanır: NET_ADMIN, SYS_ADMIN,
   SYS_PTRACE, DAC_*, KILL, CHOWN.
-  `ProtectSystem=strict` altında yalnız `/etc/kargu` ile `/var/lib/kargu`
-  yazılabilir.
+  `ProtectSystem=strict` altında `/etc/kargu`, `/etc/sysctl.d` ve
+  `/var/lib/kargu` yazılabilir. Karantina ve geri yükleme için kullanıcı
+  alanları (`/tmp`, `/var/tmp`, `/dev/shm`, `/run/user`, `/run/lock`,
+  `/home`) da yazılabilir. Bu alanlarda root dosyaları yol adıyla değil
+  tanımlayıcı üzerinden açar. Hiçbir yol bileşeninde sembolik bağ
+  izlenmez, FIFO'da beklenmez, açılan şeyin düzenli dosya olduğu
+  doğrulanır (`src/guvenli.rs`).
 * **kargu** istemcisi ayrıcalıksızdır. Soket `0660 root:kargu` izniyle
   açılır. Kimlik doğrulamayı çekirdek yapar: `SO_PEERCRED` uid ve pid'i
   verir, grup bilgisi `/proc/<pid>/status` dosyasından okunur. Okuma için
@@ -62,7 +67,8 @@ giden uyarı hiçbir zaman YZ'yi beklemez.
   listesine ekleme) hiçbir zaman kural ya da YZ kararıyla kendiliğinden
   çalışmaz; yalnız önerilir ve kullanıcı ister. Hedefler sıkı doğrulanır:
   pid 1 ve kalkan sonlandırılamaz, USB hedefi `1-2.3` biçiminde olmalıdır,
-  karantina yalnız `/tmp` ve `/home` altında yapılır.
+  karantina yalnız geçici dizinlerde ve `/home` altında yapılır. Geri
+  yüklenen dosya karantinaya alınırken kaydedilen asıl sahibine verilir.
 
 ### YZ katmanı ve kural motoru
 
@@ -87,7 +93,10 @@ ve cihaz adları saldırganın denetiminde olabilir. Bu yüzden:
 4. Denetim karakterleri temizlenir; böylece terminal kaçış dizileri
    bildirime ya da terminale sızamaz.
 5. Telemetri makineden çıkmaz. Loopback dışındaki bir `yz_adres` ancak
-   `yz_uzak_izin = evet` ile kabul edilir.
+   `yz_uzak_izin = evet` ile kabul edilir. Loopback portunu herhangi bir
+   yerel kullanıcı açabilir. Bu yüzden kargud göndermeden önce dinleyen
+   soketin sahibine bakar (`/proc/net/tcp`). Sahip root ya da `ollama`
+   kullanıcısı değilse hiçbir şey gönderilmez ve kural sonucu kullanılır.
 
 ### Uyarı sıkıştırma (rate-limit / dedup)
 
@@ -281,6 +290,15 @@ exec'i kullanıcıyı beklerken askıda tutmaz, çünkü bu sistemi kilitler.
 
 > `engelle` kipinde AppImage'lar `/tmp/.mount_*` altından çalıştığı için
 > engellenir. Güvendiğiniz AppImage için `dosya <sha256>` izni gerekir.
+
+> fanotify yalnız `execve` edilen dosyayı görür. Bir ELF
+> `ld-linux-x86-64.so.2 /tmp/x` ile dinamik bağlayıcı üzerinden
+> başlatılırsa execve edilen bağlayıcıdır (sistem yolu); yük yalnız
+> mmap edilir. `engelle` kipinde süreç algılayıcısı bu durumu exec
+> olayında yakalar ve hedef geçici dizinde ya da İndirilenler'deyse,
+> izin listesinde (`dosya <sha256>`) de değilse süreci `SIGKILL` ile
+> durdurur. Bu kesin bir engel değildir: yük birkaç milisaniye çalışmış
+> olabilir.
 
 ## 8. Test: olayları canlandırma
 

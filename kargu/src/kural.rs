@@ -162,6 +162,8 @@ pub const ISARETLER: &[(&str, u8, &str)] = &[
     ("sertlik_gerilemesi", 20, "güvenli bir ayar zayıflatıldı"),
     ("butunluk", 45, "Kargu dosyaları değiştirildi"),
     ("izinli", 0, "izin listesinde"),
+    ("yol_kimlik_uyusmaz", 50, "gösterdiği yol gerçekte çalışan dosya değil; süreç kendi bağlama ad alanında başka bir dosyayı o yola bağlamış (kimlik gizleme)"),
+    ("izleme_kaybi", 50, "çekirdek olay kuyruğu taştı; bu sırada oluşan dosya/süreç olayları kaçırılmış olabilir"),
 ];
 
 fn agirlik(i: &str) -> Option<(u8, &'static str)> {

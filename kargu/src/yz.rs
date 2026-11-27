@@ -173,6 +173,18 @@ impl YzIstemci {
                 Hata::Baglanti(e.to_string())
             }
         })?;
+        // Loopback'te dinleyen herhangi bir yerel kullanıcı olabilir: root'un
+        // topladığı telemetriyi göndermeden önce dinleyicinin sahibini doğrula.
+        let uzak = akis.peer_addr().map_err(io_hata)?;
+        if uzak.ip().is_loopback() {
+            let sahip = crate::portlar::dinleyen_sahibi(uzak);
+            if !sahip.is_some_and(izinli_yz_sahibi) {
+                return Err(Hata::Baglanti(format!(
+                    "{uzak} adresindeki dinleyici beklenen YZ servisine ait değil (sahip uid {})",
+                    sahip.map(|u| u.to_string()).unwrap_or_else(|| "?".into())
+                )));
+            }
+        }
         let g = govde.to_string();
         let istek = format!(
             "POST {yol} HTTP/1.0\r\nHost: {}\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n",
@@ -202,6 +214,12 @@ impl YzIstemci {
         }
         http_ayir(&yanit)
     }
+}
+
+/// YZ dinleyicisinin sahibi olabilecekler: root, `ollama` sistem kullanıcısı
+/// ve bu sürecin kendisi (kargud root'tur; testlerde sahte sunucu).
+fn izinli_yz_sahibi(uid: u32) -> bool {
+    uid == 0 || uid == unsafe { libc::geteuid() } || crate::proc::kullanici_kimligi("ollama") == Some(uid)
 }
 
 fn io_hata(e: std::io::Error) -> Hata {

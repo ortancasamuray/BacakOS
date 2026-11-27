@@ -92,6 +92,9 @@ impl Sikistirici {
         }
         if self.kayitlar.len() >= EN_COK_KAYIT {
             self.temizle(simdi, true);
+            if self.kayitlar.len() >= EN_COK_KAYIT {
+                self.en_eskileri_at();
+            }
         }
         let eski = self.kayitlar.insert(
             anahtar,
@@ -123,6 +126,33 @@ impl Sikistirici {
         }
         self.temizle(simdi, false);
         v
+    }
+
+    /// Sert sınır: en uzun süredir görülmeyen kayıtları tek geçişte sınırın
+    /// %90'ına kadar atar (böylece tam tarama ~2000 eklemede bir yapılır).
+    /// Bekleyen sayaçları özete taşınır; hiçbir sayaç sessizce kaybolmaz.
+    /// Yeni olaylar asla bu yüzden bastırılmaz.
+    fn en_eskileri_at(&mut self) {
+        let fazla = self.kayitlar.len().saturating_sub(EN_COK_KAYIT * 9 / 10);
+        if fazla == 0 {
+            return;
+        }
+        let mut v: Vec<(Instant, (Tur, String))> =
+            self.kayitlar.iter().map(|(a, k)| (k.son_gorulme, a.clone())).collect();
+        v.select_nth_unstable_by_key(fazla - 1, |x| x.0);
+        for (_, a) in v.into_iter().take(fazla) {
+            if let Some(e) = self.kayitlar.remove(&a) {
+                if e.bastirilan > 0 {
+                    self.bekleyen.push(OzetSatiri {
+                        tur: a.0,
+                        ozne: Some(e.ozne),
+                        ilk_id: Some(e.ilk_id),
+                        adet: e.bastirilan,
+                        onem: e.onem,
+                    });
+                }
+            }
+        }
     }
 
     fn temizle(&mut self, simdi: Instant, zorla: bool) {
@@ -162,6 +192,27 @@ mod tests {
         let o = k.ozet_al(t);
         assert_eq!(o.len(), 1, "erken yayında eski sayaç kaybolmaz");
         assert_eq!(o[0].adet, 1);
+    }
+
+    #[test]
+    fn harita_siniri_tutar_ve_ucuz_kalir() {
+        let mut k = s();
+        let t = Instant::now();
+        let bas = std::time::Instant::now();
+        for i in 0..50_000u64 {
+            let z = t + Duration::from_millis(i);
+            assert_eq!(k.karar(Tur::TehlikeliDosya, &format!("/tmp/f{i}"), i, Onem::Yuksek, z), Karar::Yayinla);
+        }
+        assert!(k.kayitlar.len() <= EN_COK_KAYIT, "sınır aşıldı: {}", k.kayitlar.len());
+        assert!(bas.elapsed() < Duration::from_secs(5), "ekleme maliyeti yüksek: {:?}", bas.elapsed());
+        // Atılan kaydın bekleyen sayacı özete geçer.
+        let mut k = s();
+        assert_eq!(k.karar(Tur::TersKabuk, "ilk", 1, Onem::Kritik, t), Karar::Yayinla);
+        assert_eq!(k.karar(Tur::TersKabuk, "ilk", 2, Onem::Kritik, t), Karar::Tekrar(1));
+        for i in 0..EN_COK_KAYIT as u64 {
+            k.karar(Tur::TehlikeliDosya, &format!("/tmp/g{i}"), 10 + i, Onem::Yuksek, t + Duration::from_millis(1 + i));
+        }
+        assert!(k.ozet_al(t).iter().any(|o| o.ozne.as_deref() == Some("ilk") && o.adet == 1));
     }
 
     #[test]

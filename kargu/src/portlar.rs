@@ -146,6 +146,30 @@ pub fn soketleri_oku(kok: &Path) -> Vec<Soket> {
     v
 }
 
+/// `adr`'ye gelen TCP bağlantılarını kabul eden dinleyici soketin sahibi (uid).
+/// Joker adreste (0.0.0.0, ::) ve IPv4-eşlemeli IPv6'da dinleyenler de sayılır.
+pub fn dinleyen_sahibi(adr: SocketAddr) -> Option<u32> {
+    let esit = |yerel: &SocketAddr| {
+        if yerel.port() != adr.port() {
+            return false;
+        }
+        let y = match yerel.ip() {
+            IpAddr::V6(v6) => v6.to_ipv4_mapped().map(IpAddr::V4).unwrap_or(IpAddr::V6(v6)),
+            ip => ip,
+        };
+        y.is_unspecified() || y == adr.ip()
+    };
+    let mut adaylar = Vec::new();
+    for (ad, p) in [("tcp", Proto::Tcp), ("tcp6", Proto::Tcp6)] {
+        if let Ok(m) = std::fs::read_to_string(format!("/proc/net/{ad}")) {
+            adaylar.extend(ayristir(&m, p).into_iter().filter(|s| s.dinliyor_mu() && esit(&s.yerel)));
+        }
+    }
+    // Özgül adreste dinleyen jokerden önce gelir (çekirdek de onu seçer).
+    adaylar.sort_by_key(|s| s.yerel.ip().is_unspecified());
+    adaylar.first().map(|s| s.uid)
+}
+
 /// Soket inode → sahibi pid (ilk bulunan; fork sonrası paylaşılan soketlerde
 /// en küçük pid genelde ebeveyndir).
 pub fn inode_haritasi() -> HashMap<u64, i32> {
