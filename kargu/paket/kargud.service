@@ -26,6 +26,9 @@ CapabilityBoundingSet=CAP_NET_ADMIN CAP_SYS_ADMIN CAP_SYS_PTRACE CAP_DAC_READ_SE
 NoNewPrivileges=yes
 ProtectSystem=strict
 ReadWritePaths=/etc/kargu /etc/sysctl.d
+# Karantina dosyayı kullanıcı alanından siler, geri yükleme oraya yazar
+# (tanımlayıcı üzerinden, bağ izlemeden; bkz. src/guvenli.rs).
+ReadWritePaths=/tmp /var/tmp /home -/dev/shm -/run/user -/run/lock
 # /sys ve /proc ProtectSystem=strict altında yazılabilir kalır (USB authorized).
 # /tmp, /dev/shm ve /home İZLENİR: PrivateTmp/PrivateDevices/ProtectHome kapalı olmalı.
 PrivateTmp=no
