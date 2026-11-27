@@ -190,6 +190,9 @@ impl CihazIzleyici {
         for k in mevcut_usb_cihazlari() {
             self.takili.insert(k.veri_yolu.clone(), k);
         }
+        if self.politika == Politika::Engelle {
+            self.acilista_uzlastir();
+        }
         let mut tampon = vec![0u8; 16 * 1024];
         loop {
             let n = unsafe { libc::recv(fd, tampon.as_mut_ptr().cast(), tampon.len(), 0) };
@@ -199,6 +202,29 @@ impl CihazIzleyici {
                 }
             }
             self.bekleyenleri_bosalt(false);
+        }
+    }
+
+    /// `engelle`: Kargu çalışmıyorken (makine kapalıyken, yeniden başlatma
+    /// arasında) takılan ve çekirdeğin yetkilendirdiği cihazları yakalar.
+    /// İzin listesinde olmayan her takılı cihaz yetkisiz bırakılır ve bildirilir.
+    fn acilista_uzlastir(&mut self) {
+        let izin = self.izin();
+        let mut cihazlar: Vec<UsbKimlik> = self.takili.values().cloned().collect();
+        cihazlar.sort_by(|a, b| a.veri_yolu.cmp(&b.veri_yolu));
+        for k in cihazlar {
+            if k.sinif == "09" || k.veri_yolu.starts_with("usb") || izin.cihaz_izinli(&k.vid, &k.pid, &k.seri) {
+                continue;
+            }
+            let dizin = PathBuf::from(format!("/sys/bus/usb/devices/{}", k.veri_yolu));
+            let yetkili = std::fs::read_to_string(dizin.join("authorized")).map(|s| s.trim() == "1").unwrap_or(false);
+            let engellendi = !yetkili || std::fs::write(dizin.join("authorized"), "0").is_ok();
+            let devpath = std::fs::canonicalize(&dizin)
+                .map(|p| p.to_string_lossy().trim_start_matches("/sys").to_string())
+                .unwrap_or_default();
+            let mut o = usb_olayi(&k, &devpath, &arayuz_siniflari(&dizin), engellendi);
+            o.baslik = format!("{} (Kargu başlamadan önce takılmış)", o.baslik);
+            let _ = self.gonder.send(o);
         }
     }
 
@@ -386,6 +412,42 @@ pub fn izin_listesini_tohumla(yol: &str) -> usize {
         }
     }
     n
+}
+
+/// `engelle` politikasına geçilirken: takılı olup izin listesinde olmayan
+/// cihazları listeye ekler (o an kullanılan klavye/fare geçişte engellenmesin).
+pub fn takili_cihazlari_izinle(yol: &str, izin: &Izinler) -> usize {
+    let mut n = 0;
+    for k in mevcut_usb_cihazlari() {
+        if k.sinif == "09" || izin.cihaz_izinli(&k.vid, &k.pid, &k.seri) {
+            continue;
+        }
+        let aciklama = format!("engelle politikasına geçerken takılı: {}", k.ad());
+        if crate::izin::ekle(yol, &format!("cihaz {}", k.izin_anahtari()), &aciklama).is_ok() {
+            n += 1;
+        }
+    }
+    n
+}
+
+/// Arayüz sınıfları (`<veri_yolu>:*/bInterfaceClass…`).
+fn arayuz_siniflari(dizin: &Path) -> Vec<(u8, u8, u8)> {
+    let Ok(rd) = std::fs::read_dir(dizin) else { return Vec::new() };
+    let mut v = Vec::new();
+    for e in rd.flatten() {
+        if !e.file_name().to_string_lossy().contains(':') {
+            continue;
+        }
+        let oku = |a: &str| {
+            std::fs::read_to_string(e.path().join(a)).ok().and_then(|s| u8::from_str_radix(s.trim(), 16).ok())
+        };
+        if let (Some(c), Some(sc), Some(pr)) = (oku("bInterfaceClass"), oku("bInterfaceSubClass"), oku("bInterfaceProtocol")) {
+            if !v.contains(&(c, sc, pr)) {
+                v.push((c, sc, pr));
+            }
+        }
+    }
+    v
 }
 
 fn uevent_soketi() -> std::io::Result<i32> {

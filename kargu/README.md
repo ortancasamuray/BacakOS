@@ -293,17 +293,47 @@ Engellenen dosya için olay şu iki adımı önerir:
 dosyayı yeniden çalıştırın. Bu, "kullanıcı onayı bekle" akışıdır: çekirdek
 exec'i kullanıcıyı beklerken askıda tutmaz, çünkü bu sistemi kilitler.
 
-> `engelle` kipinde AppImage'lar `/tmp/.mount_*` altından çalıştığı için
-> engellenir. Güvendiğiniz AppImage için `dosya <sha256>` izni gerekir.
+> `engelle` kipinde İndirilenler'den ya da geçici dizinden başlatılan
+> AppImage engellenir. Güvendiğiniz AppImage için `dosya <sha256>` izni
+> gerekir.
 
-> fanotify yalnız `execve` edilen dosyayı görür. Bir ELF
-> `ld-linux-x86-64.so.2 /tmp/x` ile dinamik bağlayıcı üzerinden
-> başlatılırsa execve edilen bağlayıcıdır (sistem yolu); yük yalnız
-> mmap edilir. `engelle` kipinde süreç algılayıcısı bu durumu exec
-> olayında yakalar ve hedef geçici dizinde ya da İndirilenler'deyse,
-> izin listesinde (`dosya <sha256>`) de değilse süreci `SIGKILL` ile
-> durdurur. Bu kesin bir engel değildir: yük birkaç milisaniye çalışmış
-> olabilir.
+**Kapsam.** fanotify işaretleri bağlama noktasına değil dosya sistemine
+(süperblok, `FAN_MARK_FILESYSTEM`) konur: kök, `/tmp`, `/var/tmp`,
+`/dev/shm`, `/run/user/*` ve `/media`, `/run/media`, `/mnt`
+altında sonradan bağlanan dosya sistemleri. Bu işaretler bağlama ad
+alanından bağımsızdır. Bu yüzden kargud'un systemd'den aldığı özel ad
+alanında (`ProtectSystem=strict`) da, kullanıcının `unshare -Urm`/bwrap
+ile kurduğu ad alanı kopyalarında da çalıştırmalar denetlenir. Yeni
+bağlamalar `/proc/self/mountinfo` değişikliğiyle anında işaretlenir.
+Ayrı bir tmpfs olan geçici dizindeki dosya, yolu nasıl görünürse
+görünsün (ör. ad alanında `/usr/bin` üzerine bağlanmış) geçici sayılır.
+Süperblok işareti konamayıp bağlama işaretine düşülürse ve kargud özel
+ad alanındaysa bu durum Yüksek önemde bildirilir.
+
+**Sınırlar.**
+* FUSE dosya sistemleri işaretlenmez. Bunlarda içerik okuması kullanıcı
+  süreci tarafından süresiz bekletilebilir ve bu bütün çalıştırmaları
+  kilitlerdi.
+* fanotify yalnız `execve` edilen dosyayı görür. memfd'lere de çekirdek
+  işaret koydurmaz. Bu iki durumu `engelle` kipinde süreç algılayıcısı
+  exec olayında yakalar:
+  * Dinamik bağlayıcıyla başlatma (`ld-linux-x86-64.so.2 /tmp/x`):
+    execve edilen bağlayıcıdır, yük yalnız mmap edilir. Hedef geçici
+    dizinde ya da İndirilenler'deyse süreç durdurulur.
+  * Bellekten çalıştırma (`memfd_create` + `fexecve`): süreç durdurulur.
+
+  Durdurma, izin listesinde (`dosya <sha256>`) olmayan her durumda
+  `SIGKILL` ile yapılır. Bu kesin bir engel değildir: yük birkaç
+  milisaniye çalışmış olabilir.
+
+**USB `engelle`.** Açılışta takılı olup izin listesinde olmayan cihazlar
+da yetkisiz bırakılır ve bildirilir. Bunlar makine kapalıyken ya da
+yeniden başlatma arasında takılmış cihazlardır. Politika `engelle`'ye
+çevrildiği anda takılı olan cihazlar izin listesine eklenir, böylece o
+an kullanılan klavye ve fare engellenmez. Ayar değişikliği yüzünden
+yapılan yeniden başlatmada `authorized_default` açılmaz. "Cihazı
+etkinleştir" eylemi olaydaki cihaz kimliğine bağlıdır: porta başka bir
+cihaz takılmışsa reddedilir.
 
 ## 8. Test: olayları canlandırma
 
@@ -347,6 +377,12 @@ kararlarını doğrular.
   atlayan DNS (53/853) yakalanır.
 * **Bağlantı taraması 2 sn aralıklıdır:** Bu süreden kısa ömürlü bir
   bağlantı kaçabilir. Komutun kendisi exec anında görülür.
+* **Dönemsel süreç taraması:** Süreç olayları taşarsa ve her 10 sn'de bir
+  çalışan süreçler taranır. İmajı geçici dizinde, İndirilenler'de, silinmiş
+  ya da kabuk/yorumlayıcı olan ve daha önce değerlendirilmemiş süreçler
+  exec kurallarıyla değerlendirilir. Böylece geçici dizindeki bir imajdan
+  fork edilip hiç exec olayı üretmeyen işçiler de en geç 10 sn içinde
+  görülür.
 * **İzleme kümesi:** Geçici dizinler ve İndirilenler 2 alt dizin
   derinliğine kadar izlenir. Sonradan oluşan alt dizinler izlemeye
   eklenir ve içine konmuş dosyalar taranır. Kullanıcı, İndirilenler ve

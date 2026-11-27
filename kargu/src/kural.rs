@@ -164,6 +164,7 @@ pub const ISARETLER: &[(&str, u8, &str)] = &[
     ("butunluk", 45, "Kargu dosyaları değiştirildi"),
     ("izinli", 0, "izin listesinde"),
     ("yol_kimlik_uyusmaz", 50, "gösterdiği yol gerçekte çalışan dosya değil; süreç kendi bağlama ad alanında başka bir dosyayı o yola bağlamış (kimlik gizleme)"),
+    ("bellek_ici_calistirma", 40, "diske yazılmadan bellekten (memfd) çalıştırılıyor; dosyasız kötü amaçlı yazılım tekniği"),
     ("izleme_kaybi", 50, "çekirdek olay kuyruğu taştı; bu sırada oluşan dosya/süreç olayları kaçırılmış olabilir"),
 ];
 
@@ -317,10 +318,16 @@ fn adimlar(o: &Olay, skor: u8) -> Vec<Adim> {
         }
         Tur::CihazTakildi => {
             if let Some(b) = veri_str(&o.veri, &["veri_yolu"]) {
+                // Hedef porta ve cihaz kimliğine bağlı (`1-2@vid:pid:seri`): aynı
+                // porta başka cihaz takılmışsa kargud eylemi reddeder.
+                let hedef = match veri_str(&o.veri, &["izin_anahtari"]) {
+                    Some(k) => format!("{b}@{k}"),
+                    None => b.to_string(),
+                };
                 if o.var_mi("engellendi") {
-                    ekle(EylemTuru::CihazaIzinVer, b.to_string(), "Cihazı tanıyorsanız etkinleştir");
+                    ekle(EylemTuru::CihazaIzinVer, hedef, "Cihazı tanıyorsanız etkinleştir");
                 } else if skor >= 40 {
-                    ekle(EylemTuru::CihaziEngelle, b.to_string(), "Cihazı devre dışı bırak");
+                    ekle(EylemTuru::CihaziEngelle, hedef, "Cihazı devre dışı bırak");
                 }
             }
             if let Some(k) = veri_str(&o.veri, &["izin_anahtari"]) {
@@ -456,6 +463,7 @@ mod tests {
         let d = degerlendir(&o);
         assert_eq!(d.onem, Onem::Yuksek);
         assert_eq!(d.adimlar[0].eylem, EylemTuru::CihazaIzinVer);
+        assert_eq!(d.adimlar[0].hedef, "1-2@046d:c31c:-");
         assert_eq!(d.adimlar[1].hedef, "cihaz 046d:c31c:-");
     }
 

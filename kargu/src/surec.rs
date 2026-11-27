@@ -13,8 +13,21 @@ use crate::olay::{Olay, Tur};
 use crate::proc::{self, Surec};
 use crate::tara;
 use serde_json::json;
+use std::collections::HashSet;
+use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::mpsc::Sender;
-use std::sync::{Arc, RwLock};
+use std::sync::{Arc, Mutex, RwLock};
+use std::time::Duration;
+
+/// Aynı anda çalışabilecek `boru` (curl|sh) iş parçacığı sayısı.
+const EN_COK_BORU: usize = 16;
+static BORU_SAYISI: AtomicUsize = AtomicUsize::new(0);
+/// Dönemsel /proc taraması aralığı.
+const TARAMA_ARALIGI: Duration = Duration::from_secs(10);
+
+/// Değerlendirilmiş süreçler: (pid, başlangıç). Tarama aynı süreci exec
+/// olayında zaten bildirildiyse yeniden bildirmez.
+type Gorulen = Arc<Mutex<HashSet<(i32, u64)>>>;
 
 const NETLINK_CONNECTOR: i32 = 11;
 const CN_IDX_PROC: u32 = 1;
@@ -94,13 +107,14 @@ pub struct SurecIzleyici {
     /// `calistirma_politikasi = engelle`: fanotify'ın göremediği dinamik
     /// bağlayıcı yoluyla çalıştırmayı burada durdur.
     engelle: bool,
+    gorulen: Gorulen,
 }
 
 const HATA_AYIKLAYICILAR: &[&str] = &["gdb", "strace", "ltrace", "lldb", "perf", "valgrind", "rr", "gdbserver"];
 
 impl SurecIzleyici {
     pub fn yeni(gonder: Sender<Olay>, izinler: Arc<RwLock<Izinler>>, engelle: bool) -> Self {
-        SurecIzleyici { gonder, izinler, kendi_pid: std::process::id() as i32, engelle }
+        SurecIzleyici { gonder, izinler, kendi_pid: std::process::id() as i32, engelle, gorulen: Default::default() }
     }
 
     pub fn calis(self) {
@@ -116,16 +130,33 @@ impl SurecIzleyici {
                 return;
             }
         };
+        // Dönemsel tarama: kaybolan exec olayları (ENOBUFS) ve geçici dizindeki
+        // bir imajdan fork edilip hiç exec olayı üretmeyen işçiler için.
+        let (tara_tx, tara_rx) = std::sync::mpsc::sync_channel::<()>(1);
+        {
+            let gonder = self.gonder.clone();
+            let izinler = self.izinler.clone();
+            let gorulen = self.gorulen.clone();
+            let kendi = self.kendi_pid;
+            let _ = std::thread::Builder::new().name("surec-tarama".into()).spawn(move || loop {
+                let _ = tara_rx.recv_timeout(TARAMA_ARALIGI);
+                let izin = izinler.read().map(|i| i.clone()).unwrap_or_default();
+                for o in donemsel_tarama(&izin, &gorulen, kendi) {
+                    let _ = gonder.send(o);
+                }
+            });
+        }
         let mut tampon = vec![0u8; 8192];
         loop {
             let n = unsafe { libc::recv(fd, tampon.as_mut_ptr().cast(), tampon.len(), 0) };
             if n <= 0 {
                 let e = std::io::Error::last_os_error();
                 if e.raw_os_error() == Some(libc::ENOBUFS) {
+                    let _ = tara_tx.try_send(());
                     let _ = self.gonder.send(Olay::yeni(
                         Tur::KalkanDurumu,
                         "surec-tasma",
-                        "Süreç olayları taştı; bazı çalıştırmalar incelenemedi",
+                        "Süreç olayları taştı; çalışan süreçler yeniden taranıyor",
                         json!({}),
                     )
                     .isaret("izleme_kaybi"));
@@ -145,13 +176,23 @@ impl SurecIzleyici {
         // `curl … | sh`: kabuk exec olduğu anda indirici henüz exec olmamış
         // olabilir (yarış). İndirici tarafında da bak: stdout'u boruysa kısa
         // süre sonra borunun okuyanını değerlendir.
-        if proc::INDIRICILER.contains(&proc::yalin_ad(&s.ad))
-            && proc::fd_hedefi(pid, 1).is_some_and(|h| h.starts_with("pipe:"))
-        {
+        let boru_var = proc::INDIRICILER.contains(&proc::yalin_ad(&s.ad))
+            && proc::fd_hedefi(pid, 1).is_some_and(|h| h.starts_with("pipe:"));
+        if boru_var && BORU_SAYISI.fetch_add(1, Ordering::SeqCst) >= EN_COK_BORU {
+            // Sınır dolu: bu zincirin indirici tarafı atlanır (kabuk tarafı yine bakılır).
+            BORU_SAYISI.fetch_sub(1, Ordering::SeqCst);
+        } else if boru_var {
             let gonder = self.gonder.clone();
             let izinler = self.izinler.clone();
             let ppid = s.ppid;
-            let _ = std::thread::Builder::new().name("boru".into()).spawn(move || {
+            struct Birak;
+            impl Drop for Birak {
+                fn drop(&mut self) {
+                    BORU_SAYISI.fetch_sub(1, Ordering::SeqCst);
+                }
+            }
+            let r = std::thread::Builder::new().name("boru".into()).spawn(move || {
+                let _birak = Birak;
                 std::thread::sleep(std::time::Duration::from_millis(200));
                 let Some(boru) = proc::fd_hedefi(pid, 1) else { return };
                 for kardes in proc::cocuklar(ppid) {
@@ -170,6 +211,14 @@ impl SurecIzleyici {
                     }
                 }
             });
+            if r.is_err() {
+                BORU_SAYISI.fetch_sub(1, Ordering::SeqCst);
+            }
+        }
+        if let Some(b) = proc::baslangic(pid) {
+            if let Ok(mut g) = self.gorulen.lock() {
+                g.insert((pid, b));
+            }
         }
         let izin = self.izinler.read().map(|i| i.clone()).unwrap_or_default();
         if let Some(mut o) = exec_degerlendir(&s, &izin) {
@@ -178,7 +227,8 @@ impl SurecIzleyici {
                 // bağlayıcının mmap ettiği yük için izin sorulmaz. Geç de olsa durdur.
                 if unsafe { libc::kill(pid, libc::SIGKILL) } == 0 {
                     o = o.isaret("engellendi");
-                    o.baslik = format!("{} — dinamik bağlayıcıyla çalıştırma durduruldu", o.baslik);
+                    let ne = if o.var_mi("bellek_ici_calistirma") { "bellekten (memfd)" } else { "dinamik bağlayıcıyla" };
+                    o.baslik = format!("{} — {ne} çalıştırma durduruldu", o.baslik);
                 }
             }
             let _ = self.gonder.send(o);
@@ -229,6 +279,14 @@ pub fn exec_degerlendir(s: &Surec, izin: &Izinler) -> Option<Olay> {
     }
     if s.taklit_mi() {
         isaretler.push("yol_kimlik_uyusmaz");
+    }
+    // memfd_create + fexecve: diske hiç yazılmayan yük. fanotify bunu göremez
+    // (çekirdek iç dosya sistemine işaret konamaz); burada işaretlenir.
+    if s.yol.starts_with("/memfd:") {
+        isaretler.push("bellek_ici_calistirma");
+        if let Ok(mut f) = std::fs::File::open(format!("/proc/{}/exe", s.pid)) {
+            veri["sha256"] = json!(crate::sha256::dosya_ozeti(&mut f, 16 * 1024 * 1024));
+        }
     }
     if s.silinmis_mi() {
         isaretler.push("silinmis_ikili");
@@ -337,11 +395,57 @@ pub fn exec_degerlendir(s: &Surec, izin: &Izinler) -> Option<Olay> {
     Some(o)
 }
 
-/// `engelle` politikasında: dinamik bağlayıcıyla geçici dizinden/İndirilenler'den
-/// izin listesinde olmayan bir ELF çalıştırılıyor mu?
+/// Çalışan süreçleri tarar: imajı geçici dizinde/İndirilenler'de/silinmiş ya
+/// da kabuk/yorumlayıcı olan ve daha önce değerlendirilmemiş süreçleri
+/// exec kurallarıyla değerlendirir.
+pub fn donemsel_tarama(izin: &Izinler, gorulen: &Gorulen, kendi_pid: i32) -> Vec<Olay> {
+    let mut canli = HashSet::new();
+    let mut sonuc = Vec::new();
+    for pid in proc::tum_pidler() {
+        if pid == kendi_pid {
+            continue;
+        }
+        let Some(b) = proc::baslangic(pid) else { continue };
+        canli.insert((pid, b));
+        if gorulen.lock().map(|g| g.contains(&(pid, b))).unwrap_or(true) {
+            continue;
+        }
+        if let Ok(mut g) = gorulen.lock() {
+            g.insert((pid, b));
+        }
+        // Çekirdek iş parçacıklarının exe'si yok.
+        let Ok(exe) = std::fs::read_link(format!("/proc/{pid}/exe")) else { continue };
+        let exe = exe.to_string_lossy();
+        let comm = std::fs::read_to_string(format!("/proc/{pid}/comm")).unwrap_or_default();
+        let aday = proc::gecici_mi(&exe)
+            || proc::indirme_dizininde_mi(&exe)
+            || exe.ends_with(" (deleted)")
+            || proc::dunya_yazilabilir_dizinde_mi(exe.trim_end_matches(" (deleted)"))
+            || proc::kabuk_mu(comm.trim())
+            || proc::yorumlayici_mi(comm.trim())
+            || proc::yukleyici_mi(&exe);
+        if !aday {
+            continue;
+        }
+        let Some(s) = Surec::oku(pid) else { continue };
+        if let Some(mut o) = exec_degerlendir(&s, izin) {
+            o.veri["kaynak"] = json!("donemsel_tarama");
+            o.baslik = format!("{} (dönemsel taramada bulundu)", o.baslik);
+            sonuc.push(o);
+        }
+    }
+    if let Ok(mut g) = gorulen.lock() {
+        g.retain(|k| canli.contains(k));
+    }
+    sonuc
+}
+
+/// `engelle` politikasında fanotify'ın göremediği çalıştırma: dinamik
+/// bağlayıcıyla geçici dizinden/İndirilenler'den ELF ya da memfd'den
+/// çalıştırma; izin listesinde (`dosya <sha256>`) değilse durdurulur.
 pub fn yukleyici_durdurulmali(o: &Olay, izin: &Izinler) -> bool {
-    o.veri.get("yukleyici_hedefi").is_some()
-        && (o.var_mi("gecici_dizin") || o.var_mi("indirme_dizini"))
+    let bagdayici = o.veri.get("yukleyici_hedefi").is_some() && (o.var_mi("gecici_dizin") || o.var_mi("indirme_dizini"));
+    (bagdayici || o.var_mi("bellek_ici_calistirma"))
         && !o.var_mi("izinli")
         && !o.veri.get("sha256").and_then(|h| h.as_str()).is_some_and(|h| izin.dosya.contains(h))
 }
@@ -496,6 +600,24 @@ mod tests {
         assert!(o.var_mi("yol_kimlik_uyusmaz"));
         assert!(!o.var_mi("izinli"));
         assert!(crate::kural::degerlendir(&o).skor >= 60);
+    }
+
+    #[test]
+    fn donemsel_tarama_gecici_imaji_bir_kez_bulur() {
+        // /tmp'deki bir ikiliden çalışan süreç (fork edilmiş işçi gibi exec olayı yok).
+        let d = std::env::temp_dir().join(format!("kargu-tarama-{}", std::process::id()));
+        std::fs::create_dir_all(&d).unwrap();
+        std::fs::copy("/usr/bin/sleep", d.join("isci")).unwrap();
+        let mut c = std::process::Command::new(d.join("isci")).arg("5").spawn().unwrap();
+        std::thread::sleep(std::time::Duration::from_millis(200));
+        let gorulen: Gorulen = Default::default();
+        let i = Izinler::default();
+        let bul = |v: Vec<Olay>| v.into_iter().any(|o| o.veri["surec"]["pid"] == c.id() && o.var_mi("gecici_dizin"));
+        assert!(bul(donemsel_tarama(&i, &gorulen, 0)), "geçici dizindeki işçi bulunmalı");
+        assert!(!bul(donemsel_tarama(&i, &gorulen, 0)), "aynı süreç ikinci kez bildirilmemeli");
+        let _ = c.kill();
+        let _ = c.wait();
+        std::fs::remove_dir_all(&d).unwrap();
     }
 
     #[test]

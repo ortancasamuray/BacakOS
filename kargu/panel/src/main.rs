@@ -231,7 +231,7 @@ fn olay_satiri(k: &Value) -> OlaySatir {
             }
             Adim {
                 etiket: etiket.into(),
-                tehlike: matches!(eylem.as_str(), "sureci_sonlandir" | "karantina" | "cihazi_engelle"),
+                tehlike: matches!(eylem.as_str(), "sureci_sonlandir" | "karantina" | "cihazi_engelle" | "cihaza_izin_ver"),
                 calisir,
                 aciklama: aciklama.into(),
                 eylem: eylem.into(),
@@ -540,6 +540,25 @@ fn onay_iste(ui: &Uygulama, baslik: &str, metin: &str, dugme: &str, istek: Value
     ui.set_onay_acik(true);
 }
 
+/// USB onay metni: o portta ŞU AN takılı cihazı gösterir; olaydaki kimlikle
+/// uyuşmuyorsa uyarır (kargud da reddeder).
+fn usb_metni(hedef: &str, ne: &str) -> String {
+    let (veri_yolu, kimlik) = hedef.split_once('@').map(|(v, k)| (v, Some(k))).unwrap_or((hedef, None));
+    let dizin = std::path::PathBuf::from(format!("/sys/bus/usb/devices/{veri_yolu}"));
+    if !kargu::eylem::veri_yolu_gecerli(veri_yolu) {
+        return format!("Geçersiz hedef: {hedef}");
+    }
+    match kargu::cihaz::UsbKimlik::sysfs_oku(&dizin) {
+        None => format!("USB {veri_yolu} portunda artık cihaz yok."),
+        Some(k) if kimlik.is_some_and(|x| !k.izin_anahtari().eq_ignore_ascii_case(x)) => format!(
+            "USB {veri_yolu} portunda artık başka bir cihaz var: {} ({}). Olaydaki cihaz değil; işlem reddedilecek.",
+            k.ad(),
+            k.izin_anahtari()
+        ),
+        Some(k) => format!("{} ({}, port {veri_yolu}) {ne}", k.ad(), k.izin_anahtari()),
+    }
+}
+
 /// Onay metni: o PID'de ŞU AN hangi sürecin olduğunu (ad, kullanıcı) gösterir;
 /// başlangıç zamanı olaydakiyle uyuşmuyorsa uyarır (kargud da reddeder).
 fn sonlandirma_metni(hedef: &str, ad: Option<&str>) -> String {
@@ -619,7 +638,12 @@ fn geri_cagirmalar(ui: &Uygulama, b: Baglam) {
             let (baslik, metin, dugme) = match eylem.as_str() {
                 "sureci_sonlandir" => ("Süreç sonlandırılsın mı?", sonlandirma_metni(&hedef, None), "Sonlandır"),
                 "karantina" => ("Dosya karantinaya alınsın mı?", format!("{hedef}\n\nDosya taşınır ve çalıştırılamaz hale gelir. Karantina sayfasından geri yükleyebilirsiniz."), "Karantinaya al"),
-                "cihazi_engelle" => ("Cihaz devre dışı bırakılsın mı?", format!("USB {hedef} hemen çalışmayı bırakır."), "Engelle"),
+                "cihazi_engelle" => ("Cihaz devre dışı bırakılsın mı?", usb_metni(&hedef, "hemen çalışmayı bırakır."), "Engelle"),
+                "cihaza_izin_ver" => (
+                    "Cihaz etkinleştirilsin mi?",
+                    usb_metni(&hedef, "etkinleştirilecek. Klavye/fare gibi davranan tanımadığınız bir cihaz tuş vuruşu gönderebilir."),
+                    "Etkinleştir",
+                ),
                 _ => ("Emin misiniz?", hedef.to_string(), "Onayla"),
             };
             onay_iste(&ui, baslik, &metin, dugme, istek);

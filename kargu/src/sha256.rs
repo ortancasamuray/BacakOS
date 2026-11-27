@@ -111,20 +111,31 @@ pub fn ozet(veri: &[u8]) -> String {
 }
 
 /// Dosyanın özeti; `sinir` baytı aşan dosyalar için `None` (çalıştırma anında
-/// çekirdeği bekletmemek için).
+/// çekirdeği bekletmemek için). Sınır okuma sırasında da sayılır: dosya
+/// boyut denetiminden sonra büyütülse bile en çok `sinir` bayt okunur.
 pub fn dosya_ozeti(dosya: &mut std::fs::File, sinir: u64) -> Option<String> {
-    use std::io::{Read, Seek, SeekFrom};
+    use std::io::{Seek, SeekFrom};
     let boy = dosya.metadata().ok()?.len();
     if boy > sinir {
         return None;
     }
     dosya.seek(SeekFrom::Start(0)).ok()?;
+    okuyucu_ozeti(dosya, sinir)
+}
+
+/// Okuyucunun özeti; `sinir` bayttan fazlası gelirse `None`.
+pub fn okuyucu_ozeti(mut r: impl std::io::Read, sinir: u64) -> Option<String> {
     let mut h = Sha256::default();
     let mut tampon = [0u8; 64 * 1024];
+    let mut okunan = 0u64;
     loop {
-        let n = dosya.read(&mut tampon).ok()?;
+        let n = r.read(&mut tampon).ok()?;
         if n == 0 {
             break;
+        }
+        okunan += n as u64;
+        if okunan > sinir {
+            return None;
         }
         h.ekle(&tampon[..n]);
     }
@@ -145,5 +156,22 @@ mod tests {
         );
         let milyon = vec![b'a'; 1_000_000];
         assert_eq!(ozet(&milyon), "cdc76e5c9914fb9281a1c7e284d73e67f1809a48a497200e046d39ccc7112cd0");
+    }
+
+    #[test]
+    fn denetimden_sonra_buyuyen_dosya_sinirda_durur() {
+        use std::io::Read;
+        let yol = std::env::temp_dir().join(format!("kargu-sha-{}", std::process::id()));
+        std::fs::write(&yol, vec![1u8; 1024]).unwrap();
+        let mut f = std::fs::File::open(&yol).unwrap();
+        assert!(dosya_ozeti(&mut f, 4096).is_some());
+        // Açık tanımlayıcı varken dosya büyür (boyut denetimi önceden geçilmiş gibi).
+        std::fs::OpenOptions::new().write(true).open(&yol).unwrap().set_len(1 << 20).unwrap();
+        let mut f2 = std::fs::File::open(&yol).unwrap();
+        assert!(dosya_ozeti(&mut f2, 4096).is_none());
+        // Boyut denetimi geçildikten sonra büyüyen akış: okuma sınırda kesilir.
+        assert!(okuyucu_ozeti(std::io::repeat(0).take(10_000), 4096).is_none());
+        assert_eq!(okuyucu_ozeti(&b"abc"[..], 4096).as_deref(), Some(ozet(b"abc").as_str()));
+        std::fs::remove_file(&yol).unwrap();
     }
 }

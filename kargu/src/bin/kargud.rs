@@ -93,7 +93,7 @@ fn main() {
         baslat("sertlik", move || h.calis());
         if ayar.calistirma_politikasi == Politika::Engelle {
             let f = kargu::fanotify::CalistirmaDenetcisi::yeni(olay_tx.clone(), izinler.clone());
-            baslat("fanotify", move || f.calis(&["/", "/tmp", "/home", "/var/tmp", "/dev/shm", "/run/user"]));
+            baslat("fanotify", move || f.calis());
         }
     }
     let _ = olay_tx.send(Olay::yeni(
@@ -125,8 +125,15 @@ fn main() {
             break;
         }
     }
-    // Düzgün kapanış: USB varsayılanı geri (fail-safe), soket silinir.
-    kargu::cihaz::varsayilan_yetkiyi_geri_yukle(&usb_eski);
+    // Düzgün kapanış: USB varsayılanı geri (fail-safe), soket silinir. Ayar
+    // değişikliği yüzünden kendimiz yeniden başlıyorsak ve yeni ayar da engelle
+    // ise geri yüklenmez: aradaki ~1 sn'de takılan cihaz yetkili gelmesin (yeni
+    // örnek açılışta uzlaştırır).
+    let engelle_suruyor = kargu::YENIDEN_BASLAT.load(Ordering::SeqCst)
+        && Ayar::oku(&yol).is_ok_and(|a| a.usb_politika == Politika::Engelle);
+    if !engelle_suruyor {
+        kargu::cihaz::varsayilan_yetkiyi_geri_yukle(&usb_eski);
+    }
     let _ = std::fs::remove_file(&ayar.soket);
     eprintln!("kargud: durdu");
 }

@@ -73,13 +73,34 @@ pub fn veri_yolu_gecerli(h: &str) -> bool {
         && port.split('.').all(|p| !p.is_empty() && p.chars().all(|c| c.is_ascii_digit()))
 }
 
+/// Hedef `1-2` ya da `1-2@vid:pid:seri`. Kimlik verilirse o porttaki cihazın
+/// kimliği karşılaştırılır; porta başka bir cihaz takılmışsa reddedilir.
 fn usb_yetki(hedef: &str, izin: bool) -> Result<String, String> {
-    if !veri_yolu_gecerli(hedef) {
+    let (veri_yolu, kimlik) = match hedef.split_once('@') {
+        Some((v, k)) => (v, Some(k)),
+        None => (hedef, None),
+    };
+    if !veri_yolu_gecerli(veri_yolu) {
         return Err("geçersiz USB veri yolu kimliği".into());
     }
-    let p = format!("/sys/bus/usb/devices/{hedef}/authorized");
+    let dizin = format!("/sys/bus/usb/devices/{veri_yolu}");
+    let simdiki = crate::cihaz::UsbKimlik::sysfs_oku(Path::new(&dizin)).ok_or("bu portta USB cihazı yok")?;
+    if let Some(k) = kimlik {
+        if !simdiki.izin_anahtari().eq_ignore_ascii_case(k) {
+            return Err(format!(
+                "{veri_yolu} portundaki cihaz değişmiş ({}, {}); olaydaki cihaz değil, işlem yapılmadı",
+                simdiki.ad(),
+                simdiki.izin_anahtari()
+            ));
+        }
+    }
+    let p = format!("{dizin}/authorized");
     std::fs::write(&p, if izin { "1" } else { "0" }).map_err(|e| format!("{p}: {e}"))?;
-    Ok(format!("USB {hedef} {}", if izin { "etkinleştirildi" } else { "devre dışı bırakıldı" }))
+    Ok(format!(
+        "USB {veri_yolu} ({}) {}",
+        simdiki.ad(),
+        if izin { "etkinleştirildi" } else { "devre dışı bırakıldı" }
+    ))
 }
 
 /// Root'un dosya taşıyabileceği kullanıcı alanları.
@@ -139,6 +160,7 @@ mod tests {
         assert!(veri_yolu_gecerli("3-1.4.2"));
         assert!(!veri_yolu_gecerli("usb1"));
         assert!(!veri_yolu_gecerli("1-2/../../x"));
+        assert!(usb_yetki("1-2/../x@a:b:c", true).is_err());
         assert!(sureci_sonlandir("1").is_err());
         assert!(sureci_sonlandir("abc").is_err());
         assert!(sureci_sonlandir("1:5").is_err());

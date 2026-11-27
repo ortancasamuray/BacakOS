@@ -348,6 +348,13 @@ fn istemci(p: &Arc<Paylasim>, akis: UnixStream, (pid, uid): (i32, u32), yetki: Y
             "ayar" => {
                 let k = istek.get("anahtar").and_then(Value::as_str).unwrap_or("");
                 let d = istek.get("deger").and_then(Value::as_str).unwrap_or("");
+                // engelle'ye geçerken o an takılı cihazlar izin listesine girer; yeni
+                // kargud açılışta izin listesi dışındaki takılı cihazları engeller.
+                if k == "usb_politika" && d == "engelle" && p.ayar.usb_politika != crate::ayar::Politika::Engelle {
+                    let izin = p.izinler.read().map(|i| i.clone()).unwrap_or_default();
+                    let n = crate::cihaz::takili_cihazlari_izinle(&p.ayar.izin_dosyasi, &izin);
+                    eprintln!("kargud: engelle'ye geçiş: {n} takılı cihaz izin listesine eklendi");
+                }
                 let r = std::fs::read_to_string(&p.ayar_yolu)
                     .or_else(|e| if e.kind() == std::io::ErrorKind::NotFound { Ok(String::new()) } else { Err(e) })
                     .map_err(|e| e.to_string())
