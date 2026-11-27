@@ -99,6 +99,13 @@ impl Surec {
         self.yol.ends_with(" (deleted)")
     }
 
+    /// Silinmiş ikili şüpheli mi? Sistem dizinindeki ikiliyi yalnız root
+    /// değiştirebilir ve orada "silinmiş" görünmesi paket güncellemesidir
+    /// (çalışan program eski dosyayla devam eder); iz gizleme değildir.
+    pub fn supheli_silinmis(&self) -> bool {
+        silinmis_supheli_mi(&self.yol)
+    }
+
     pub fn json(&self) -> Value {
         let mut v = json!({
             "pid": self.pid, "ppid": self.ppid, "ad": self.ad, "komut": self.komut,
@@ -265,6 +272,11 @@ pub fn sistem_yolu_mu(yol: &str) -> bool {
     SISTEM_YOLLARI.iter().any(|p| yol.starts_with(p))
 }
 
+/// `/proc/<pid>/exe` hedefi şüpheli biçimde silinmiş mi (bkz. [`Surec::supheli_silinmis`]).
+pub fn silinmis_supheli_mi(exe: &str) -> bool {
+    exe.strip_suffix(" (deleted)").is_some_and(|y| !sistem_yolu_mu(y))
+}
+
 /// `python3.13` → `python3` gibi sürüm eklerini atar.
 pub fn yalin_ad(ad: &str) -> &str {
     let ad = ad.rsplit('/').next().unwrap_or(ad);
@@ -364,6 +376,10 @@ mod tests {
         assert!(!guvenilir_tarayici(&t));
         assert!(gecici_mi("/dev/shm/x"));
         assert!(gecici_mi("/run/lock/x"));
+        assert!(!silinmis_supheli_mi("/usr/bin/kargu-panel (deleted)"), "paket güncellemesi");
+        assert!(silinmis_supheli_mi("/tmp/x (deleted)"));
+        assert!(silinmis_supheli_mi("/home/a/.cache/y (deleted)"));
+        assert!(!silinmis_supheli_mi("/tmp/x"));
         assert!(yukleyici_mi("/usr/lib64/ld-linux-x86-64.so.2"));
         assert!(yorumlayici_mi("ld-linux-x86-64"));
         assert!(!yukleyici_mi("ldconfig"));

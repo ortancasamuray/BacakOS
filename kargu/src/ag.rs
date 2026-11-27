@@ -316,7 +316,7 @@ pub fn surec_isaretleri(mut o: Olay, s: Option<&Surec>) -> Olay {
     if s.taklit_mi() {
         o = o.isaret("yol_kimlik_uyusmaz");
     }
-    if s.silinmis_mi() {
+    if s.supheli_silinmis() {
         o = o.isaret("silinmis_ikili");
     }
     if proc::indirme_dizininde_mi(&s.yol) {

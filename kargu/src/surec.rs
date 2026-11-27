@@ -288,7 +288,7 @@ pub fn exec_degerlendir(s: &Surec, izin: &Izinler) -> Option<Olay> {
             veri["sha256"] = json!(crate::sha256::dosya_ozeti(&mut f, 16 * 1024 * 1024));
         }
     }
-    if s.silinmis_mi() {
+    if s.supheli_silinmis() {
         isaretler.push("silinmis_ikili");
     }
     // Modül yükleme aşağıda argümanlara bakılarak ayrıca değerlendirilir (-r hariç).
@@ -419,7 +419,7 @@ pub fn donemsel_tarama(izin: &Izinler, gorulen: &Gorulen, kendi_pid: i32) -> Vec
         let comm = std::fs::read_to_string(format!("/proc/{pid}/comm")).unwrap_or_default();
         let aday = proc::gecici_mi(&exe)
             || proc::indirme_dizininde_mi(&exe)
-            || exe.ends_with(" (deleted)")
+            || proc::silinmis_supheli_mi(&exe)
             || proc::dunya_yazilabilir_dizinde_mi(exe.trim_end_matches(" (deleted)"))
             || proc::kabuk_mu(comm.trim())
             || proc::yorumlayici_mi(comm.trim())
