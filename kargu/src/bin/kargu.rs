@@ -360,7 +360,17 @@ fn izle(ayar: &Ayar, args: &[String], r: &Renk) -> i32 {
                 eprintln!("kargu: bağlantı koptu, yeniden bağlanılıyor…");
             }
             Err(e) if e.kind() == std::io::ErrorKind::PermissionDenied => {
-                eprintln!("kargu: {}: {e} — 'kargu' grubuna katılın: sudo adduser $USER kargu", ayar.soket);
+                eprintln!("kargu: {}: {}", ayar.soket, ipc::baglanti_hatasi(&ayar.soket, &e));
+                // Kurulumda gruba eklenmiş ama oturumu eski kullanıcıya masaüstünde
+                // söyle (gruba hiç eklenmemiş hesaplar her girişte uyarılmasın).
+                if bildirim && ipc::erisim_durumu("kargu") == ipc::ErisimDurumu::OturumEski {
+                    bildir(
+                        Onem::Yuksek,
+                        "Kargu kuruldu: oturumu yeniden açın",
+                        "Kargu uyarılarını ve panelini kullanabilmek için oturumu kapatıp yeniden açın. \
+                         Koruma şu an da çalışıyor; yalnız bu oturum uyarıları göremiyor.",
+                    );
+                }
                 return 77;
             }
             Err(e) => {

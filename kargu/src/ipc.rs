@@ -439,9 +439,67 @@ pub fn baglan(soket: &str) -> std::io::Result<UnixStream> {
     UnixStream::connect(soket)
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ErisimDurumu {
+    /// Grup sistemde yok (paket eksik kurulmuş).
+    GrupYok,
+    /// Kullanıcı gruba eklenmiş ama oturum eklemeden önce açılmış.
+    OturumEski,
+    /// Kullanıcı grupta değil.
+    UyeDegil,
+    /// Süreç grupta; reddin başka nedeni var (soket izinleri).
+    Diger,
+}
+
+/// Sokete erişim neden reddedildi? En sık durum: kullanıcı `kargu` grubuna
+/// (kurulumda) eklendi ama oturum ondan önce açıldığı için süreçlerin grup
+/// listesinde yok.
+pub fn erisim_durumu(grup: &str) -> ErisimDurumu {
+    let Some(gid) = crate::proc::grup_kimligi(grup) else { return ErisimDurumu::GrupYok };
+    if crate::proc::surec_gruplari(std::process::id() as i32).contains(&gid) {
+        return ErisimDurumu::Diger;
+    }
+    let ad = crate::proc::kullanici_adi(unsafe { libc::getuid() });
+    let kayitli = std::fs::read_to_string("/etc/group").unwrap_or_default().lines().any(|s| {
+        let a: Vec<&str> = s.split(':').collect();
+        a.first() == Some(&grup) && a.get(3).is_some_and(|u| u.split(',').any(|x| x == ad))
+    });
+    if kayitli {
+        ErisimDurumu::OturumEski
+    } else {
+        ErisimDurumu::UyeDegil
+    }
+}
+
+/// Erişim reddinin nedeni ve yapılacak şey (kullanıcıya gösterilecek metin).
+pub fn erisim_ipucu(grup: &str) -> String {
+    match erisim_durumu(grup) {
+        ErisimDurumu::GrupYok => format!("'{grup}' grubu yok; kargu paketini yeniden kurun."),
+        ErisimDurumu::Diger => format!("'{grup}' grubundasınız ama soket erişimi reddedildi; soket izinlerini denetleyin."),
+        ErisimDurumu::OturumEski => {
+            format!("'{grup}' grubuna eklendiniz ama bu oturum eklemeden önce açıldı. Oturumu kapatıp yeniden açın.")
+        }
+        ErisimDurumu::UyeDegil => {
+            let ad = crate::proc::kullanici_adi(unsafe { libc::getuid() });
+            format!("'{grup}' grubunda değilsiniz: sudo adduser {ad} {grup}, ardından oturumu kapatıp açın.")
+        }
+    }
+}
+
+/// Bağlantı hatasının kullanıcıya gösterilecek metni.
+pub fn baglanti_hatasi(soket: &str, e: &std::io::Error) -> String {
+    match e.kind() {
+        std::io::ErrorKind::PermissionDenied => format!("erişim reddedildi — {}", erisim_ipucu("kargu")),
+        std::io::ErrorKind::NotFound | std::io::ErrorKind::ConnectionRefused => {
+            format!("{soket}: {e} — kargud çalışmıyor olabilir (sudo systemctl status kargud)")
+        }
+        _ => format!("{soket}: {e}"),
+    }
+}
+
 /// Tek istek-yanıt.
 pub fn istek(soket: &str, v: Value) -> Result<Value, String> {
-    let mut s = baglan(soket).map_err(|e| format!("{soket}: {e} (kargud çalışıyor mu? '{}' grubunda mısınız?)", "kargu"))?;
+    let mut s = baglan(soket).map_err(|e| baglanti_hatasi(soket, &e))?;
     s.set_read_timeout(Some(std::time::Duration::from_secs(30))).ok();
     writeln!(s, "{v}").map_err(|e| e.to_string())?;
     let mut satir = String::new();

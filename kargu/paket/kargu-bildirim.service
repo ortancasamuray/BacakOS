@@ -8,8 +8,11 @@ Type=simple
 ExecStart=/usr/bin/kargu izle --bildirim --esik orta
 Restart=always
 RestartSec=5
-# 77: kullanıcı 'kargu' grubunda değil — yeniden deneme anlamsız.
+# 77: kullanıcı 'kargu' grubunda değil ya da oturumu gruba eklenmeden önce
+# açılmış (bu durumda "oturumu yeniden açın" bildirimi gösterilir) — yeniden
+# deneme anlamsız, hata da sayılmaz.
 RestartPreventExitStatus=77
+SuccessExitStatus=77
 
 [Install]
 WantedBy=default.target

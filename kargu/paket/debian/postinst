@@ -4,8 +4,11 @@ if [ "$1" = configure ]; then
     # Olay akışını okuyabilen grup; sudo grubundakiler kendiliğinden eklenir
     # (yeni oturumda geçerli olur).
     getent group kargu >/dev/null || addgroup --system kargu
+    yeni_uyeler=""
     for u in $(getent group sudo | cut -d: -f4 | tr ',' ' '); do
-        adduser "$u" kargu >/dev/null 2>&1 || true
+        if ! id -nG "$u" 2>/dev/null | tr ' ' '\n' | grep -qx kargu; then
+            adduser "$u" kargu >/dev/null 2>&1 && yeni_uyeler="$yeni_uyeler $u"
+        fi
     done
     install -d -m 0700 -o root -g root /var/lib/kargu /var/lib/kargu/karantina
     chown root:root /etc/kargu /etc/kargu/kargu.conf /etc/kargu/izinler.conf
@@ -14,5 +17,14 @@ if [ "$1" = configure ]; then
     # Masaüstü uyarıları her kullanıcı oturumunda (grupta olmayanlar için
     # istemci 77 ile çıkar, yeniden denenmez).
     systemctl --global enable kargu-bildirim.service >/dev/null 2>&1 || true
+    # Gruba yeni eklenip oturumu açık olanlar: grup yeni oturumda geçerli olur.
+    # Oturumu zorla kapatmak kaydedilmemiş işi kaybettirir; bunun yerine bildirim
+    # servisini o oturumda başlat: erişim reddedilince "oturumu yeniden açın"
+    # bildirimini gösterir.
+    for u in $yeni_uyeler; do
+        uid=$(id -u "$u" 2>/dev/null) || continue
+        [ -d "/run/user/$uid" ] || continue
+        systemctl --user --machine="$u@.host" start kargu-bildirim.service >/dev/null 2>&1 || true
+    done
 fi
 #DEBHELPER#

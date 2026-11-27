@@ -128,11 +128,17 @@ fn yoklama_baslat(zayif: slint::Weak<Uygulama>, b: Baglam, yenile: mpsc::Receive
                     ui.set_durum_baslik("Kargu'ya erişim izni yok".into());
                     ui.set_durum_alt(v["mesaj"].as_str().unwrap_or("").into());
                 }
+                Err(e) if e.starts_with("erişim reddedildi") => {
+                    ui.set_bagli(false);
+                    ui.set_durum_seviye(3);
+                    ui.set_durum_baslik("Kargu'ya erişim izni yok".into());
+                    ui.set_durum_alt(e.trim_start_matches("erişim reddedildi — ").into());
+                }
                 Err(e) => {
                     ui.set_bagli(false);
                     ui.set_durum_seviye(3);
                     ui.set_durum_baslik("Kargu servisine ulaşılamıyor".into());
-                    ui.set_durum_alt(format!("{e}. Servis: sudo systemctl status kargud").into());
+                    ui.set_durum_alt(e.into());
                 }
             }
             if let Some(v) = veri {

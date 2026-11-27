@@ -191,6 +191,14 @@ ollama pull qwen2.5:3b
 kargu tara /etc/hostname --yz            # YZ yanıt veriyor mu?
 ```
 
+Grup üyeliği yalnız yeni oturumda geçerli olur. Kurulum sırasında gruba
+eklenen ve oturumu açık olan kullanıcıya masaüstü bildirimi gider:
+"Kargu kuruldu: oturumu yeniden açın". Panel de aynı durumda "Kargu'ya
+erişim izni yok" der ve ne yapılacağını yazar. Oturum bilerek kendiliğinden
+kapatılmaz, çünkü kaydedilmemiş iş kaybolurdu. Koruma (kargud) bu arada da
+çalışır; yalnız o oturum uyarıları göremez. Oturumu kapatmadan denemek
+için: `sg kargu -c kargu-panel`.
+
 Bilerek varsayılan olarak seçilen **güvenli ayarlar**: politikalar yalnız
 uyarır (`uyar`), YZ yalnız loopback adresine bağlanır, sysctl yalnız
 denetlenir. Kargu ilk açılışta o an takılı USB cihazlarını izin listesine
