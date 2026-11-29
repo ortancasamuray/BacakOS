@@ -1,0 +1,308 @@
+From d6d4344c29ad1d4f7e07e0c4da586ebf2362caf3 Mon Sep 17 00:00:00 2001
+From: OS2 <4129330+ortancasamuray@users.noreply.github.com>
+Date: Tue, 24 Nov 2026 14:38:01 +0300
+Subject: [PATCH] =?UTF-8?q?OtdDrv:=20paket=20kuyru=C4=9Fu,=20bekleyen=20re?=
+ =?UTF-8?q?ad()=20=E2=80=94=200.5.1+bacak3?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Modül USB'den her 1 ms'de gelen 64 baytlık paketi tek bir tampona
+yazıyordu; Vestel sunucusu zamanında okumazsa paket üzerine yazılıp
+kayboluyor, kare bozuluyordu (dokunuş 0 ms'lik titreme ya da hiç).
+Artık 256 paketlik kuyruk var; read() paket yoksa 20 ms bekliyor
+(sunucu boştayken saniyede ~17000 kez dönüyordu). URB kesme içinde
+GFP_ATOMIC ile yeniden gönderilir, copy_to_user kilit dışında yapılır,
+kzalloc dönüşü kullanılmadan önce denetlenir; her kare işaretçi
+öykünmesi (BTN_TOUCH, ABS_X/Y) de bildirir.
+---
+ debian/changelog       |  13 ++++
+ touch4/kernel/OtdDrv.c | 134 ++++++++++++++++++++++++++++++-----------
+ 2 files changed, 113 insertions(+), 34 deletions(-)
+
+diff --git a/debian/changelog b/debian/changelog
+index e71f8ff..afb144b 100644
+--- a/debian/changelog
++++ b/debian/changelog
+@@ -1,3 +1,16 @@
++eta-touchdrv (0.5.1+bacak3) stable; urgency=medium
++
++  * OtdDrv: queue USB packets (256) instead of one slot the next packet
++    overwrote 1 ms later. A packet the server missed garbled its frame: taps
++    came through as 0 ms blips or not at all.
++  * OtdDrv: read() waits up to 20 ms for a packet instead of returning 0 at
++    once; the server spun ~17000 times a second (~8% CPU) while idle.
++  * OtdDrv: resubmit the URB with GFP_ATOMIC (completion handler), copy to
++    user space outside the spinlock, check kzalloc before use.
++  * OtdDrv: report pointer emulation (BTN_TOUCH, ABS_X/Y) with each frame.
++
++ -- Anadolu Panteri <bilgi@anadolupanteri.org.tr>  Tue, 24 Nov 2026 15:00:00 +0300
++
+ eta-touchdrv (0.5.1+bacak2) stable; urgency=medium
+ 
+   * BacakOS: build for arm64 as well. Pick the Vestel OTD server by
+diff --git a/touch4/kernel/OtdDrv.c b/touch4/kernel/OtdDrv.c
+index 5f10e24..9263df5 100644
+--- a/touch4/kernel/OtdDrv.c
++++ b/touch4/kernel/OtdDrv.c
+@@ -10,6 +10,8 @@
+ #include <linux/cdev.h>
+ #include <asm/uaccess.h>
+ #include <linux/input/mt.h>
++#include <linux/wait.h>
++#include <linux/sched.h>
+ 
+ #include "OtdDrv.h"
+ 
+@@ -22,6 +24,24 @@
+ 
+ #define OTD_MINOR_BASE    0
+ 
++/* One USB interrupt packet. The sensor sends one every bInterval (1 ms). */
++#define OTD_PACKET_SIZE   64
++/* Packets kept for the server: a frame spans several packets, and one lost to
++ * an overwrite garbles it (a tap reported as a 0 ms blip, or not at all). 256
++ * packets ride out a ~250 ms stall; past that the oldest are dropped. */
++#define OTD_QUEUE_LEN     256
++/* read() waits this long for a packet before returning 0, so the server's
++ * "0 = nothing yet, sleep and retry" loop keeps working (and still sees its
++ * shutdown flag) without spinning ~17000 times a second. */
++#define OTD_READ_WAIT_MS  20
++
++typedef struct _otd_packet
++{
++    unsigned char length;
++    unsigned char data[OTD_PACKET_SIZE];
++}
++otd_packet;
++
+ typedef struct _device_context_pool
+ {
+     char name[128];
+@@ -46,8 +66,13 @@ typedef struct _device_context
+     unsigned char *ongoing_buffer;
+     dma_addr_t ongoing_buffer_dma;
+ 
+-    unsigned char buffer_length;
+-    unsigned char buffer[64];
++    /* FIFO of received packets, guarded by `lock`: head = next write,
++     * tail = next read, empty when equal. */
++    otd_packet queue[OTD_QUEUE_LEN];
++    unsigned int queue_head;
++    unsigned int queue_tail;
++    unsigned long queue_dropped;
++    wait_queue_head_t read_wait;
+ 
+     device_context_pool pool;
+ }
+@@ -74,7 +99,8 @@ static void submit_urb(device_context* otd)
+ {
+     int retval;
+ 
+-    retval = usb_submit_urb(otd->interrupt_urb, GFP_KERNEL);
++    /* Also called from the URB completion handler (atomic context). */
++    retval = usb_submit_urb(otd->interrupt_urb, GFP_ATOMIC);
+     if (retval != 0)
+     {
+         return;
+@@ -85,10 +111,18 @@ static void cancel_urb(device_context* device)
+     usb_kill_urb(device->interrupt_urb);
+ }
+ 
++static bool otd_queue_empty(device_context *otd)
++{
++    return READ_ONCE(otd->queue_head) == READ_ONCE(otd->queue_tail);
++}
++
++/* One packet per call, oldest first, as the old single-slot buffer did. Waits
++ * up to OTD_READ_WAIT_MS for one (not with O_NONBLOCK); 0 = none arrived. */
+ static ssize_t otd_read(struct file * filp, char * buffer, size_t count, loff_t * ppos)
+ {
+-    ssize_t r;
+     device_context * otd;
++    otd_packet packet;
++    long w;
+ 
+     otd = filp->private_data;
+     if (otd == NULL)
+@@ -96,29 +130,36 @@ static ssize_t otd_read(struct file * filp, char * buffer, size_t count, loff_t
+         return -EFAULT;
+     }
+ 
+-    spin_lock_irq(&otd->lock);
+-    do
++    if (!(filp->f_flags & O_NONBLOCK) && otd_queue_empty(otd))
+     {
+-        if (otd->buffer_length <= 0)
++        w = wait_event_interruptible_timeout(otd->read_wait, !otd_queue_empty(otd),
++                                             msecs_to_jiffies(OTD_READ_WAIT_MS));
++        if (w < 0)
+         {
+-            r = 0;
+-            break;
++            return w;
+         }
+-        if (count > otd->buffer_length)
+-        {
+-            count = otd->buffer_length;
+-        }
+-        otd->buffer_length = 0;
+-        if (copy_to_user(buffer, otd->buffer, count) != 0)
+-        {
+-            r = -EFAULT;
+-            break;
+-        }
+-        r = count;
+-    } while (false);
++    }
++
++    spin_lock_irq(&otd->lock);
++    if (otd->queue_head == otd->queue_tail)
++    {
++        spin_unlock_irq(&otd->lock);
++        return 0;
++    }
++    packet = otd->queue[otd->queue_tail];
++    otd->queue_tail = (otd->queue_tail + 1) % OTD_QUEUE_LEN;
+     spin_unlock_irq(&otd->lock);
+ 
+-    return r;
++    /* Copy outside the lock: copy_to_user may fault and sleep. */
++    if (count > packet.length)
++    {
++        count = packet.length;
++    }
++    if (copy_to_user(buffer, packet.data, count) != 0)
++    {
++        return -EFAULT;
++    }
++    return count;
+ }
+ 
+ static ssize_t otd_write(struct file * filp, const char * user_buffer, size_t count, loff_t * ppos)
+@@ -228,6 +269,9 @@ static long sync_singletouch(device_context *otd, unsigned short length, void co
+     {
+         input_mt_report_slot_state(otd->input_dev, MT_TOOL_FINGER, false);
+     }
++    /* Pointer emulation: BTN_TOUCH + ABS_X/Y follow the first contact, as
++     * every in-tree MT driver reports (input_mt_init_slots set the bits). */
++    input_mt_sync_frame(otd->input_dev);
+     input_sync(otd->input_dev);
+     return sizeof(value);
+ }
+@@ -274,6 +318,9 @@ static long sync_multitouch(device_context *otd, unsigned short length, void con
+             input_mt_report_slot_state(otd->input_dev, MT_TOOL_FINGER, false);
+         }
+     }
++    /* Pointer emulation: BTN_TOUCH + ABS_X/Y follow the first contact, as
++     * every in-tree MT driver reports (input_mt_init_slots set the bits). */
++    input_mt_sync_frame(otd->input_dev);
+     input_sync(otd->input_dev);
+     return sizeof(value);
+ }
+@@ -362,6 +409,11 @@ static int otd_open(struct inode * inode, struct file * filp)
+     otd->file_private_data = &filp->private_data;
+     filp->private_data = otd;
+ 
++    /* A (re)started server begins with fresh packets, not a stale backlog. */
++    spin_lock_irq(&otd->lock);
++    otd->queue_tail = otd->queue_head;
++    spin_unlock_irq(&otd->lock);
++
+     return 0;
+ }
+ 
+@@ -403,16 +455,30 @@ static void on_interrupt(struct urb* interrupt_urb)
+         return;
+     }
+ 
+-    spin_lock(&otd->lock);
+-    if (interrupt_urb->status == 0)
++    if (interrupt_urb->status == 0 && interrupt_urb->actual_length > 0)
+     {
+-        if (interrupt_urb->actual_length > 0)
++        unsigned int length = min_t(unsigned int, interrupt_urb->actual_length, OTD_PACKET_SIZE);
++        unsigned int next;
++        unsigned long flags;
++
++        spin_lock_irqsave(&otd->lock, flags);
++        next = (otd->queue_head + 1) % OTD_QUEUE_LEN;
++        if (next == otd->queue_tail)
+         {
+-            memcpy(otd->buffer, otd->ongoing_buffer, interrupt_urb->actual_length);
+-            otd->buffer_length = interrupt_urb->actual_length;
++            /* Full: drop the oldest packet, keep the newest. */
++            otd->queue_tail = (otd->queue_tail + 1) % OTD_QUEUE_LEN;
++            if (otd->queue_dropped++ % 1000 == 0)
++            {
++                printk_ratelimited(KERN_WARNING KBUILD_MODNAME ": packet queue full, dropped %lu\n",
++                                   otd->queue_dropped);
++            }
+         }
++        memcpy(otd->queue[otd->queue_head].data, otd->ongoing_buffer, length);
++        otd->queue[otd->queue_head].length = length;
++        otd->queue_head = next;
++        spin_unlock_irqrestore(&otd->lock, flags);
++        wake_up_interruptible(&otd->read_wait);
+     }
+-    spin_unlock(&otd->lock);
+ 
+     submit_urb(otd);
+ }
+@@ -515,12 +581,12 @@ static int otd_probe(struct usb_interface * intf, const struct usb_device_id *id
+     do
+     {
+         otd = kzalloc(sizeof(device_context), GFP_KERNEL);
+-        otd->file_private_data = NULL;
+         if (otd == NULL)
+         {
+             err("%s: Out of memory.", __func__);
+             break;
+         }
++        otd->file_private_data = NULL;
+         do
+         {
+             device_context_init(otd, intf);
+@@ -532,7 +598,8 @@ static int otd_probe(struct usb_interface * intf, const struct usb_device_id *id
+             do
+             {
+                 spin_lock_init(&otd->lock);
+-                otd->ongoing_buffer = usb_alloc_coherent(otd->usb_device, sizeof(otd->buffer), GFP_ATOMIC, &otd->ongoing_buffer_dma);
++                init_waitqueue_head(&otd->read_wait);
++                otd->ongoing_buffer = usb_alloc_coherent(otd->usb_device, OTD_PACKET_SIZE, GFP_ATOMIC, &otd->ongoing_buffer_dma);
+                 if (otd->ongoing_buffer == NULL)
+                 {
+                     break;
+@@ -546,10 +613,9 @@ static int otd_probe(struct usb_interface * intf, const struct usb_device_id *id
+                     }
+                     do
+                     {
+-                        usb_fill_int_urb(otd->interrupt_urb, otd->usb_device, otd->pipe_input, otd->ongoing_buffer, sizeof(otd->buffer), on_interrupt, otd, otd->pipe_interval);
++                        usb_fill_int_urb(otd->interrupt_urb, otd->usb_device, otd->pipe_input, otd->ongoing_buffer, OTD_PACKET_SIZE, on_interrupt, otd, otd->pipe_interval);
+                         otd->interrupt_urb->transfer_dma = otd->ongoing_buffer_dma;
+                         otd->interrupt_urb->transfer_flags |= URB_NO_TRANSFER_DMA_MAP;
+-                        otd->buffer_length = 0;
+                         otd->interrupt_urb->dev = otd->usb_device;
+                         input_dev_init(otd->input_dev, &otd->pool, otd->usb_device, &intf->dev);
+                         input_set_drvdata(otd->input_dev, otd);
+@@ -579,7 +645,7 @@ static int otd_probe(struct usb_interface * intf, const struct usb_device_id *id
+                     } while (false);
+                     usb_free_urb(otd->interrupt_urb);
+                 } while (false);
+-                usb_free_coherent(otd->usb_device, sizeof(otd->buffer), otd->ongoing_buffer, otd->ongoing_buffer_dma);
++                usb_free_coherent(otd->usb_device, OTD_PACKET_SIZE, otd->ongoing_buffer, otd->ongoing_buffer_dma);
+             } while (false);
+             input_free_device(otd->input_dev);
+         } while (false);
+@@ -605,7 +671,7 @@ static void otd_disconnect(struct usb_interface * intf)
+     usb_set_intfdata(intf, NULL);
+     input_unregister_device(otd->input_dev);
+     usb_free_urb(otd->interrupt_urb);
+-    usb_free_coherent(otd->usb_device, sizeof(otd->buffer), otd->ongoing_buffer, otd->ongoing_buffer_dma);
++    usb_free_coherent(otd->usb_device, OTD_PACKET_SIZE, otd->ongoing_buffer, otd->ongoing_buffer_dma);
+     input_free_device(otd->input_dev);
+     if (otd->file_private_data != NULL)
+     {
+-- 
+2.47.3
+

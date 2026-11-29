@@ -1,0 +1,105 @@
+From 4f36afba5407d6ac58cdd44923f3a74382ffb837 Mon Sep 17 00:00:00 2001
+From: OS2 <4129330+ortancasamuray@users.noreply.github.com>
+Date: Tue, 24 Nov 2026 16:57:49 +0300
+Subject: [PATCH] =?UTF-8?q?OtdDrv:=20yaln=C4=B1z=20en=20yeni=20paket=20?=
+ =?UTF-8?q?=E2=80=94=200.5.1+bacak5?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+bacak3'teki 256 paketlik kuyruk, Vestel sunucusuna komutunun yanıtını
+beklediği yerde birikmiş eski paketleri veriyordu; USB yeniden
+bağlandıktan sonra el sıkışma bozuluyor, dokunmatik ölü kalıyordu.
+Özgün modül gibi yalnız en yeni paket tutulur (okunmamışın üzerine
+yazılır). Bekleyen read() (boşta işlemci) ve bacak4'ün kopma
+düzeltmeleri kalır.
+---
+ debian/changelog       | 11 +++++++++++
+ touch4/kernel/OtdDrv.c | 27 ++++++++++++---------------
+ 2 files changed, 23 insertions(+), 15 deletions(-)
+
+diff --git a/debian/changelog b/debian/changelog
+index ef55396..e1a2256 100644
+--- a/debian/changelog
++++ b/debian/changelog
+@@ -1,3 +1,14 @@
++eta-touchdrv (0.5.1+bacak5) stable; urgency=medium
++
++  * OtdDrv: back to handing the server only the newest packet (an unread one
++    is overwritten), as the original module did. The 256-packet queue of
++    0.5.1+bacak3 gave the Vestel server a backlog of stale packets where it
++    expects the reply to its command: after a USB reconnect the handshake
++    failed and the touch stayed dead. The waiting read() (idle CPU) and the
++    disconnect fixes of bacak4 stay.
++
++ -- Anadolu Panteri <bilgi@anadolupanteri.org.tr>  Tue, 24 Nov 2026 17:05:00 +0300
++
+ eta-touchdrv (0.5.1+bacak4) stable; urgency=medium
+ 
+   * OtdDrv: fix the double free on every unplug (input_free_device after
+diff --git a/touch4/kernel/OtdDrv.c b/touch4/kernel/OtdDrv.c
+index d2b39a9..3942cae 100644
+--- a/touch4/kernel/OtdDrv.c
++++ b/touch4/kernel/OtdDrv.c
+@@ -28,10 +28,13 @@
+ 
+ /* One USB interrupt packet. The sensor sends one every bInterval (1 ms). */
+ #define OTD_PACKET_SIZE   64
+-/* Packets kept for the server: a frame spans several packets, and one lost to
+- * an overwrite garbles it (a tap reported as a 0 ms blip, or not at all). 256
+- * packets ride out a ~250 ms stall; past that the oldest are dropped. */
+-#define OTD_QUEUE_LEN     256
++/* Ring slots; one stays empty, so this holds a single packet: the newest
++ * overwrites an unread one, as the original single buffer did. The Vestel
++ * server is written for that: it sends a command and reads the reply
++ * straight after. A deeper queue (0.5.1+bacak3) handed it a backlog of
++ * stale packets instead, its handshake after a USB reconnect failed and the
++ * touch stayed dead. */
++#define OTD_QUEUE_LEN     2
+ /* read() waits this long for a packet before returning 0, so the server's
+  * "0 = nothing yet, sleep and retry" loop keeps working (and still sees its
+  * shutdown flag) without spinning ~17000 times a second. */
+@@ -74,12 +77,11 @@ typedef struct _device_context
+     unsigned char *ongoing_buffer;
+     dma_addr_t ongoing_buffer_dma;
+ 
+-    /* FIFO of received packets, guarded by `lock`: head = next write,
+-     * tail = next read, empty when equal. */
++    /* The last received packet (a ring of OTD_QUEUE_LEN slots), guarded by
++     * `lock`: head = next write, tail = next read, empty when equal. */
+     otd_packet queue[OTD_QUEUE_LEN];
+     unsigned int queue_head;
+     unsigned int queue_tail;
+-    unsigned long queue_dropped;
+     wait_queue_head_t read_wait;
+ 
+     device_context_pool pool;
+@@ -124,8 +126,8 @@ static bool otd_queue_empty(device_context *otd)
+     return READ_ONCE(otd->queue_head) == READ_ONCE(otd->queue_tail);
+ }
+ 
+-/* One packet per call, oldest first, as the old single-slot buffer did. Waits
+- * up to OTD_READ_WAIT_MS for one (not with O_NONBLOCK); 0 = none arrived. */
++/* The newest unread packet, as the original single buffer gave it. Waits up
++ * to OTD_READ_WAIT_MS for one (not with O_NONBLOCK); 0 = none arrived. */
+ static ssize_t otd_read(struct file * filp, char * buffer, size_t count, loff_t * ppos)
+ {
+     device_context * otd;
+@@ -512,13 +514,8 @@ static void on_interrupt(struct urb* interrupt_urb)
+         next = (otd->queue_head + 1) % OTD_QUEUE_LEN;
+         if (next == otd->queue_tail)
+         {
+-            /* Full: drop the oldest packet, keep the newest. */
++            /* Unread: the newest packet replaces it. */
+             otd->queue_tail = (otd->queue_tail + 1) % OTD_QUEUE_LEN;
+-            if (otd->queue_dropped++ % 1000 == 0)
+-            {
+-                printk_ratelimited(KERN_WARNING KBUILD_MODNAME ": packet queue full, dropped %lu\n",
+-                                   otd->queue_dropped);
+-            }
+         }
+         memcpy(otd->queue[otd->queue_head].data, otd->ongoing_buffer, length);
+         otd->queue[otd->queue_head].length = length;
+-- 
+2.47.3
+
