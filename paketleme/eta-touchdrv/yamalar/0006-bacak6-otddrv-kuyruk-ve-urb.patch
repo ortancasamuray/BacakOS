@@ -1,0 +1,583 @@
+From 65c3158edf5d97e815886b23bb275ba27478d367 Mon Sep 17 00:00:00 2001
+From: OS2 <4129330+ortancasamuray@users.noreply.github.com>
+Date: Sun, 29 Nov 2026 22:02:56 +0300
+Subject: [PATCH] =?UTF-8?q?OtdDrv:=208=20paketlik=20kuyruk,=20kendini=20to?=
+ =?UTF-8?q?parlayan=20URB=20=E2=80=94=200.5.1+bacak6?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Her USB paketi tek bir kameranın kodunu taşıyor; sunucu bir kareyi ancak
+dört kameranın aynı kare numaralı paketleri gelince hesaplıyor. bacak5'in
+tek yuvası, sunucu bir kareyi hesaplarken gelen sonraki karenin
+paketlerini birbirinin üzerine yazıyordu: kare kayboluyor ya da farklı
+karelerin kameraları karışıyordu (titreme, kayan nokta). Artık 8 paketlik
+(iki tam kare, en çok 8 ms) kuyruk var; bacak3'ün 256 paketi sunucu geri
+kaldığında çeyrek saniyelik eski veri biriktirebiliyordu. Her komut
+alışverişinden (SET_REPORT/GET_REPORT) sonra okunmamış paketler atılır.
+
+Sunucu komut yanıtlarını read() ile değil GET_REPORT ile kontrol
+kanalından alıyor (OtdTouchServer 1.7.6933.20407, aarch64 sembollerinden);
+read() yalnız ana döngüde kamera paketi okuyor.
+
+URB artık sunucu ham düğümü açıkken de çalışır (yalnız giriş düğümü
+açıkken değil). Yeniden gönderme hatası ya da uç nokta takılması (stall)
+akışı sessizce durdurmaz: read() takılmayı temizleyip URB'yi yeniden
+başlatır. Eskiden dokunmatik donuyor, sunucu yaşadığı için systemd hiçbir
+şeyi yeniden başlatmıyordu.
+
+Sayaçlar /sys/bus/usb/devices/<arayüz>/otd_stats altında; sunucu
+kapanınca özet çekirdek günlüğüne yazılır. usb_device bağlamın ömrü
+boyunca tutulur, open() kopmayla sıralanır.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ debian/changelog       |  20 +++
+ touch4/kernel/OtdDrv.c | 303 ++++++++++++++++++++++++++++++++++++-----
+ 2 files changed, 289 insertions(+), 34 deletions(-)
+
+diff --git a/debian/changelog b/debian/changelog
+index e1a2256..0673715 100644
+--- a/debian/changelog
++++ b/debian/changelog
+@@ -1,3 +1,23 @@
++eta-touchdrv (0.5.1+bacak6) stable; urgency=medium
++
++  * OtdDrv: an 8-packet queue (two whole 4-camera frames, at most 8 ms of
++    backlog) instead of the single slot of 0.5.1+bacak5. Each USB packet
++    holds one camera; while the server computed a frame the next frame's
++    packets overwrote each other, so frames were lost or mixed (jitter,
++    drifting points). Unread packets are dropped after every command
++    exchange (SET_REPORT/GET_REPORT), so the server never resumes on
++    packets from before a command.
++  * OtdDrv: the interrupt URB runs while the server has the raw node open,
++    not only while an input node is open; a failed resubmit or an endpoint
++    stall no longer stops it silently (touch frozen, server alive, no
++    restart): read() clears the halt and restarts it.
++  * OtdDrv: counters in /sys/bus/usb/devices/<interface>/otd_stats and a
++    summary in the kernel log when the server closes; hold a usb_device
++    reference for the context's lifetime; serialise open() against
++    disconnect().
++
++ -- Anadolu Panteri <bilgi@anadolupanteri.org.tr>  Sun, 29 Nov 2026 23:00:00 +0300
++
+ eta-touchdrv (0.5.1+bacak5) stable; urgency=medium
+ 
+   * OtdDrv: back to handing the server only the newest packet (an unread one
+diff --git a/touch4/kernel/OtdDrv.c b/touch4/kernel/OtdDrv.c
+index 3942cae..749a4d2 100644
+--- a/touch4/kernel/OtdDrv.c
++++ b/touch4/kernel/OtdDrv.c
+@@ -28,17 +28,27 @@
+ 
+ /* One USB interrupt packet. The sensor sends one every bInterval (1 ms). */
+ #define OTD_PACKET_SIZE   64
+-/* Ring slots; one stays empty, so this holds a single packet: the newest
+- * overwrites an unread one, as the original single buffer did. The Vestel
+- * server is written for that: it sends a command and reads the reply
+- * straight after. A deeper queue (0.5.1+bacak3) handed it a backlog of
+- * stale packets instead, its handshake after a USB reconnect failed and the
+- * touch stayed dead. */
+-#define OTD_QUEUE_LEN     2
++/* Ring slots; one stays empty, so this holds 8 packets.
++ *
++ * Every packet carries the code of ONE camera (byte 2 = camera, byte 4 =
++ * frame); the server computes a frame only once the packets of all four
++ * cameras with the same frame index are in. When that frame is computed the
++ * server is busy for a few ms, and with a single slot (0.5.1+bacak5) the
++ * next frame's packets overwrote each other meanwhile: frames were lost or
++ * built from cameras of different frames -> jitter and drifting points.
++ *
++ * 8 packets = two whole 4-camera frames: enough to ride out such a pause,
++ * but at most 8 ms of backlog. The 256-packet queue of 0.5.1+bacak3 could
++ * hold a quarter of a second of stale data when the server fell behind.
++ * The newest packet still replaces the oldest unread one. */
++#define OTD_QUEUE_LEN     9
+ /* read() waits this long for a packet before returning 0, so the server's
+  * "0 = nothing yet, sleep and retry" loop keeps working (and still sees its
+  * shutdown flag) without spinning ~17000 times a second. */
+ #define OTD_READ_WAIT_MS  20
++/* After a failed restart of the interrupt URB, read() sleeps this long so the
++ * server does not spin on a sensor that keeps refusing. */
++#define OTD_RESTART_BACKOFF_MS 100
+ 
+ typedef struct _otd_packet
+ {
+@@ -66,7 +76,8 @@ typedef struct _device_context
+     struct kref kref;
+     struct mutex io_mutex;
+     bool disconnected;
+-    bool opened;
++    bool opened;            /* the server has the raw node open */
++    bool input_opened;      /* someone has the input event node open */
+     int pipe_input;
+     unsigned char pipe_interval;
+ 
+@@ -84,6 +95,20 @@ typedef struct _device_context
+     unsigned int queue_tail;
+     wait_queue_head_t read_wait;
+ 
++    /* Interrupt URB state, guarded by `lock`. urb_running is cleared when the
++     * URB stops by itself (failed resubmit, stall), so read() can restart it:
++     * before, a stopped URB silently froze the touch while the server kept
++     * running and systemd never restarted anything. */
++    bool urb_running;
++    bool urb_stalled;       /* -EPIPE: needs usb_clear_halt() first */
++
++    /* Counters for /sys/bus/usb/devices/<intf>/otd_stats, guarded by `lock`. */
++    unsigned long stat_packets;
++    unsigned long stat_dropped;
++    unsigned long stat_urb_errors;
++    unsigned long stat_restarts;
++    unsigned long stat_flushes;
++
+     device_context_pool pool;
+ }
+ device_context;
+@@ -105,20 +130,72 @@ static struct usb_class_driver otd_class = {
+     .minor_base = OTD_MINOR_BASE,
+ };
+ 
+-static void submit_urb(device_context* otd)
++/* Serialises open() against disconnect(): between usb_get_intfdata() and
++ * kref_get() the context must not be freed. */
++static DEFINE_MUTEX(otd_open_mutex);
++
++/* Starts the interrupt URB (process context, io_mutex held). */
++static int otd_urb_start(device_context *otd)
+ {
+     int retval;
+ 
+-    /* Also called from the URB completion handler (atomic context). */
+-    retval = usb_submit_urb(otd->interrupt_urb, GFP_ATOMIC);
+-    if (retval != 0)
++    if (otd->urb_stalled)
+     {
+-        return;
++        retval = usb_clear_halt(otd->usb_device, otd->pipe_input);
++        if (retval != 0)
++        {
++            dev_warn_ratelimited(&otd->usb_device->dev, "OtdDrv: clear halt failed: %d\n", retval);
++            return retval;
++        }
++        otd->urb_stalled = false;
++    }
++    retval = usb_submit_urb(otd->interrupt_urb, GFP_KERNEL);
++    spin_lock_irq(&otd->lock);
++    otd->urb_running = (retval == 0);
++    spin_unlock_irq(&otd->lock);
++    if (retval != 0 && retval != -ENODEV)
++    {
++        dev_warn_ratelimited(&otd->usb_device->dev, "OtdDrv: submitting the interrupt URB failed: %d\n", retval);
++    }
++    return retval;
++}
++
++/* The URB runs while anyone needs packets: the server (raw node) or an open
++ * input node. It used to run only while the input node was open, so the
++ * server read nothing while e.g. a display manager handed the device over
++ * from the greeter to the session. Call with io_mutex held. */
++static void otd_urb_update(device_context *otd)
++{
++    bool need = !otd->disconnected && (otd->opened || otd->input_opened);
++    bool running;
++
++    spin_lock_irq(&otd->lock);
++    running = otd->urb_running;
++    spin_unlock_irq(&otd->lock);
++
++    if (need && !running)
++    {
++        otd_urb_start(otd);
++    }
++    else if (!need)
++    {
++        usb_kill_urb(otd->interrupt_urb);
++        spin_lock_irq(&otd->lock);
++        otd->urb_running = false;
++        spin_unlock_irq(&otd->lock);
+     }
+ }
+-static void cancel_urb(device_context* device)
++
++/* Drops unread packets (they belong to before the command just exchanged). */
++static void otd_queue_flush(device_context *otd)
+ {
+-    usb_kill_urb(device->interrupt_urb);
++    spin_lock_irq(&otd->lock);
++    if (otd->queue_tail != otd->queue_head)
++    {
++        otd->queue_tail = otd->queue_head;
++        otd->stat_flushes++;
++    }
++    spin_unlock_irq(&otd->lock);
+ }
+ 
+ static bool otd_queue_empty(device_context *otd)
+@@ -126,6 +203,12 @@ static bool otd_queue_empty(device_context *otd)
+     return READ_ONCE(otd->queue_head) == READ_ONCE(otd->queue_tail);
+ }
+ 
++/* read() should stop waiting: a packet, an unplug, or a stopped URB. */
++static bool otd_read_ready(device_context *otd)
++{
++    return !otd_queue_empty(otd) || READ_ONCE(otd->disconnected) || !READ_ONCE(otd->urb_running);
++}
++
+ /* The newest unread packet, as the original single buffer gave it. Waits up
+  * to OTD_READ_WAIT_MS for one (not with O_NONBLOCK); 0 = none arrived. */
+ static ssize_t otd_read(struct file * filp, char * buffer, size_t count, loff_t * ppos)
+@@ -140,10 +223,9 @@ static ssize_t otd_read(struct file * filp, char * buffer, size_t count, loff_t
+         return -EFAULT;
+     }
+ 
+-    if (!(filp->f_flags & O_NONBLOCK) && otd_queue_empty(otd) && !READ_ONCE(otd->disconnected))
++    if (!(filp->f_flags & O_NONBLOCK) && !otd_read_ready(otd))
+     {
+-        w = wait_event_interruptible_timeout(otd->read_wait,
+-                                             !otd_queue_empty(otd) || READ_ONCE(otd->disconnected),
++        w = wait_event_interruptible_timeout(otd->read_wait, otd_read_ready(otd),
+                                              msecs_to_jiffies(OTD_READ_WAIT_MS));
+         if (w < 0)
+         {
+@@ -158,7 +240,37 @@ static ssize_t otd_read(struct file * filp, char * buffer, size_t count, loff_t
+     spin_lock_irq(&otd->lock);
+     if (otd->queue_head == otd->queue_tail)
+     {
++        bool stopped = !otd->urb_running;
++
+         spin_unlock_irq(&otd->lock);
++        if (stopped)
++        {
++            /* The packet stream stopped by itself: restart it here instead of
++             * leaving the touch frozen. */
++            int r = -ENODEV;
++
++            mutex_lock(&otd->io_mutex);
++            if (!otd->disconnected && !READ_ONCE(otd->urb_running))
++            {
++                r = otd_urb_start(otd);
++                if (r == 0)
++                {
++                    spin_lock_irq(&otd->lock);
++                    otd->stat_restarts++;
++                    spin_unlock_irq(&otd->lock);
++                    dev_info_ratelimited(&otd->usb_device->dev, "OtdDrv: interrupt URB restarted\n");
++                }
++            }
++            else if (!otd->disconnected)
++            {
++                r = 0;
++            }
++            mutex_unlock(&otd->io_mutex);
++            if (r != 0)
++            {
++                msleep_interruptible(OTD_RESTART_BACKOFF_MS);
++            }
++        }
+         return 0;
+     }
+     packet = otd->queue[otd->queue_tail];
+@@ -366,12 +478,22 @@ static long sync_virtualkey(device_context *otd, unsigned short length, void con
+ }
+ static long otd_ioctl_locked(device_context *otd, unsigned int ctl_code, unsigned long ctl_param)
+ {
++    long r;
++
+     switch (ctl_code & OTD_IOCTL_CODE_TYPE_MASK)
+     {
++    /* Commands go out and their replies come back on the control pipe
++     * (SET_REPORT, ~50 ms, GET_REPORT). Packets queued meanwhile describe the
++     * sensor before the command, e.g. the flash reads at server start-up, so
++     * they are dropped: the server goes on with fresh packets only. */
+     case OTD_IOCTL_CODE_TYPE_SET_REPORT:
+-        return set_report(otd, ctl_code & OTD_IOCTL_CODE_LENGTH_MASK, (void const*)ctl_param);
++        r = set_report(otd, ctl_code & OTD_IOCTL_CODE_LENGTH_MASK, (void const*)ctl_param);
++        otd_queue_flush(otd);
++        return r;
+     case OTD_IOCTL_CODE_TYPE_GET_REPORT:
+-        return get_report(otd, ctl_code & OTD_IOCTL_CODE_LENGTH_MASK, (void*)ctl_param);
++        r = get_report(otd, ctl_code & OTD_IOCTL_CODE_LENGTH_MASK, (void*)ctl_param);
++        otd_queue_flush(otd);
++        return r;
+     case OTD_IOCTL_CODE_TYPE_SYNC_ABSOLUTEMOUSE:
+         return sync_absolute_mouse(otd, ctl_code & OTD_IOCTL_CODE_LENGTH_MASK, (void const*)ctl_param);
+     case OTD_IOCTL_CODE_TYPE_SYNC_SINGLETOUCH:
+@@ -420,7 +542,10 @@ static long otd_unlocked_ioctl(struct file * filp, unsigned int ctl_code, unsign
+ 
+ static void otd_delete(struct kref *kref)
+ {
+-    kfree(container_of(kref, device_context, kref));
++    device_context *otd = container_of(kref, device_context, kref);
++
++    usb_put_dev(otd->usb_device);
++    kfree(otd);
+ }
+ 
+ static int otd_open(struct inode * inode, struct file * filp)
+@@ -429,17 +554,22 @@ static int otd_open(struct inode * inode, struct file * filp)
+     struct usb_interface* interface;
+     int r = 0;
+ 
++    mutex_lock(&otd_open_mutex);
+     interface = usb_find_interface(&otd_driver, iminor(inode));
+     if (interface == NULL)
+     {
++        mutex_unlock(&otd_open_mutex);
+         err("%s: interface ptr is NULL.", __func__);
+         return -ENODEV;
+     }
+     otd = usb_get_intfdata(interface);
+     if (otd == NULL)
+     {
++        mutex_unlock(&otd_open_mutex);
+         return -ENODEV;
+     }
++    kref_get(&otd->kref);
++    mutex_unlock(&otd_open_mutex);
+ 
+     mutex_lock(&otd->io_mutex);
+     if (otd->disconnected)
+@@ -453,14 +583,18 @@ static int otd_open(struct inode * inode, struct file * filp)
+     else
+     {
+         otd->opened = true;
+-        kref_get(&otd->kref);
+         /* A (re)started server begins with fresh packets, not a stale backlog. */
+         spin_lock_irq(&otd->lock);
+         otd->queue_tail = otd->queue_head;
+         spin_unlock_irq(&otd->lock);
+         filp->private_data = otd;
++        otd_urb_update(otd);
+     }
+     mutex_unlock(&otd->io_mutex);
++    if (r != 0)
++    {
++        kref_put(&otd->kref, otd_delete);
++    }
+     return r;
+ }
+ 
+@@ -473,6 +607,15 @@ static int otd_release(struct inode * inode, struct file * filp)
+     {
+         mutex_lock(&otd->io_mutex);
+         otd->opened = false;
++        otd_urb_update(otd);
++        spin_lock_irq(&otd->lock);
++        if (otd->stat_dropped != 0 || otd->stat_urb_errors != 0 || otd->stat_restarts != 0)
++        {
++            dev_info(&otd->usb_device->dev,
++                     "OtdDrv: server closed: %lu packets, %lu dropped, %lu URB errors, %lu restarts\n",
++                     otd->stat_packets, otd->stat_dropped, otd->stat_urb_errors, otd->stat_restarts);
++        }
++        spin_unlock_irq(&otd->lock);
+         mutex_unlock(&otd->io_mutex);
+         filp->private_data = NULL;
+         kref_put(&otd->kref, otd_delete);
+@@ -494,39 +637,84 @@ static void on_interrupt(struct urb* interrupt_urb)
+ {
+     device_context* otd;
+ 
++    unsigned long flags;
++    int retval;
++
+     otd = interrupt_urb->context;
+ 
+     switch (interrupt_urb->status)
+     {
++    case 0:
++        break;
+     case -ECONNRESET:
+     case -ENOENT:
+     case -ESHUTDOWN:
++    case -ENODEV:
++        /* Killed or unplugged: stop here. */
++        spin_lock_irqsave(&otd->lock, flags);
++        otd->urb_running = false;
++        spin_unlock_irqrestore(&otd->lock, flags);
++        wake_up_interruptible(&otd->read_wait);
++        return;
++    case -EPIPE:
++        /* Endpoint stalled: resubmitting cannot help until the halt is
++         * cleared, which needs process context; read() does it. */
++        spin_lock_irqsave(&otd->lock, flags);
++        otd->stat_urb_errors++;
++        otd->urb_stalled = true;
++        otd->urb_running = false;
++        spin_unlock_irqrestore(&otd->lock, flags);
++        dev_warn_ratelimited(&otd->usb_device->dev, "OtdDrv: interrupt endpoint stalled\n");
++        wake_up_interruptible(&otd->read_wait);
+         return;
++    default:
++        /* -EPROTO, -EILSEQ, -ETIME, -EOVERFLOW...: transient, resubmit. */
++        spin_lock_irqsave(&otd->lock, flags);
++        otd->stat_urb_errors++;
++        spin_unlock_irqrestore(&otd->lock, flags);
++        dev_dbg_ratelimited(&otd->usb_device->dev, "OtdDrv: URB status %d\n", interrupt_urb->status);
++        goto resubmit;
+     }
+ 
+-    if (interrupt_urb->status == 0 && interrupt_urb->actual_length > 0)
++    if (interrupt_urb->actual_length > 0)
+     {
+         unsigned int length = min_t(unsigned int, interrupt_urb->actual_length, OTD_PACKET_SIZE);
+         unsigned int next;
+-        unsigned long flags;
+ 
+         spin_lock_irqsave(&otd->lock, flags);
+         next = (otd->queue_head + 1) % OTD_QUEUE_LEN;
+         if (next == otd->queue_tail)
+         {
+-            /* Unread: the newest packet replaces it. */
++            /* Full: the newest packet replaces the oldest unread one. */
+             otd->queue_tail = (otd->queue_tail + 1) % OTD_QUEUE_LEN;
++            otd->stat_dropped++;
+         }
+         memcpy(otd->queue[otd->queue_head].data, otd->ongoing_buffer, length);
+         otd->queue[otd->queue_head].length = length;
+         otd->queue_head = next;
++        otd->stat_packets++;
+         spin_unlock_irqrestore(&otd->lock, flags);
+         wake_up_interruptible(&otd->read_wait);
+     }
+ 
+-    submit_urb(otd);
++resubmit:
++    retval = usb_submit_urb(interrupt_urb, GFP_ATOMIC);
++    if (retval != 0)
++    {
++        /* Used to be ignored: the stream stopped and the touch froze. */
++        spin_lock_irqsave(&otd->lock, flags);
++        otd->urb_running = false;
++        spin_unlock_irqrestore(&otd->lock, flags);
++        if (retval != -ENODEV && retval != -EPERM)
++        {
++            dev_warn_ratelimited(&otd->usb_device->dev, "OtdDrv: URB resubmit failed: %d\n", retval);
++        }
++        wake_up_interruptible(&otd->read_wait);
++    }
+ }
+ 
++/* Input core callbacks, called with the input device's mutex held. Never
++ * call input_unregister_device() with io_mutex held: it calls close(). */
+ static int otd_open_device(struct input_dev * input_dev)
+ {
+     device_context* otd;
+@@ -534,25 +722,51 @@ static int otd_open_device(struct input_dev * input_dev)
+     otd = input_get_drvdata(input_dev);
+     info("%s", __func__);
+ 
+-    submit_urb(otd);
++    mutex_lock(&otd->io_mutex);
++    otd->input_opened = true;
++    otd_urb_update(otd);
++    mutex_unlock(&otd->io_mutex);
+     return 0;
+ }
+ 
+ static void otd_close_device(struct input_dev * input_dev)
+ {
+-    device_context* device;
++    device_context* otd;
+ 
+-    device = input_get_drvdata(input_dev);
++    otd = input_get_drvdata(input_dev);
+     info("%s", __func__);
+ 
+-    cancel_urb(device);
++    mutex_lock(&otd->io_mutex);
++    otd->input_opened = false;
++    otd_urb_update(otd);
++    mutex_unlock(&otd->io_mutex);
++}
++
++static ssize_t otd_stats_show(struct device *dev, struct device_attribute *attr, char *buf)
++{
++    device_context *otd = usb_get_intfdata(to_usb_interface(dev));
++    ssize_t n;
++
++    if (otd == NULL)
++    {
++        return -ENODEV;
++    }
++    spin_lock_irq(&otd->lock);
++    n = sysfs_emit(buf, "packets %lu\ndropped %lu\nurb_errors %lu\nrestarts %lu\nflushes %lu\nurb_running %d\n",
++                   otd->stat_packets, otd->stat_dropped, otd->stat_urb_errors,
++                   otd->stat_restarts, otd->stat_flushes, otd->urb_running);
++    spin_unlock_irq(&otd->lock);
++    return n;
+ }
++static DEVICE_ATTR(otd_stats, 0444, otd_stats_show, NULL);
+ 
+ static void device_context_init(device_context* obj, struct usb_interface* intf)
+ {
+     int i;
+ 
+-    obj->usb_device = interface_to_usbdev(intf);
++    /* Held until the context is freed: the server may close the node (and
++     * we log through usb_device) after an unplug. */
++    obj->usb_device = usb_get_dev(interface_to_usbdev(intf));
+ 
+     for (i = 0; i < intf->cur_altsetting->desc.bNumEndpoints; i++)
+     {
+@@ -679,6 +893,10 @@ static int otd_probe(struct usb_interface * intf, const struct usb_device_id *id
+                                 {
+                                     break;
+                                 }
++                                if (device_create_file(&intf->dev, &dev_attr_otd_stats) != 0)
++                                {
++                                    dev_warn(&intf->dev, "OtdDrv: cannot create otd_stats\n");
++                                }
+                                 return 0;
+ 
+ 
+@@ -695,6 +913,7 @@ static int otd_probe(struct usb_interface * intf, const struct usb_device_id *id
+             } while (false);
+             input_free_device(otd->input_dev);
+         } while (false);
++        usb_put_dev(otd->usb_device);
+         kfree(otd);
+     } while (false);
+     return -ENOMEM;
+@@ -704,19 +923,35 @@ static void otd_disconnect(struct usb_interface * intf)
+ {
+     device_context* otd = usb_get_intfdata(intf);
+ 
++    device_remove_file(&intf->dev, &dev_attr_otd_stats);
+     usb_deregister_dev(intf, &otd_class);
+ 
+-    mutex_lock(&otd->io_mutex);
+-    otd->disconnected = true;
++    mutex_lock(&otd_open_mutex);
+     usb_set_intfdata(intf, NULL);
++    mutex_unlock(&otd_open_mutex);
++
++    /* From here on the ioctls return -ENODEV, so they no longer touch
++     * input_dev or usb_device. */
++    mutex_lock(&otd->io_mutex);
++    WRITE_ONCE(otd->disconnected, true);
++    mutex_unlock(&otd->io_mutex);
++
+     /* Unregistering drops the input device's last reference and frees it
+      * (input_free_device after this was a double free: the refcount
+-     * underflow warning on every unplug). Its close() kills the URB. */
++     * underflow warning on every unplug). It calls otd_close_device(),
++     * which takes io_mutex, so io_mutex must not be held here. */
+     input_unregister_device(otd->input_dev);
++
++    mutex_lock(&otd->io_mutex);
+     otd->input_dev = NULL;
+     usb_kill_urb(otd->interrupt_urb);
++    spin_lock_irq(&otd->lock);
++    otd->urb_running = false;
++    spin_unlock_irq(&otd->lock);
+     usb_free_urb(otd->interrupt_urb);
++    otd->interrupt_urb = NULL;
+     usb_free_coherent(otd->usb_device, OTD_PACKET_SIZE, otd->ongoing_buffer, otd->ongoing_buffer_dma);
++    otd->ongoing_buffer = NULL;
+     mutex_unlock(&otd->io_mutex);
+ 
+     /* A server blocked in read() sees `disconnected` and gets -ENODEV. */
+-- 
+2.47.3
+
