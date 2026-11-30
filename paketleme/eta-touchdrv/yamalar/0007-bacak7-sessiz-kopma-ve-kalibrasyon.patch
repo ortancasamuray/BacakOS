@@ -1,0 +1,661 @@
+From 1326346097870b473a3b112909404a447faf454a Mon Sep 17 00:00:00 2001
+From: OS2 <4129330+ortancasamuray@users.noreply.github.com>
+Date: Mon, 30 Nov 2026 12:08:05 +0300
+Subject: [PATCH] =?UTF-8?q?OtdDrv:=20sessiz=20kopma,=20otd-kalibrasyon=20?=
+ =?UTF-8?q?=E2=80=94=200.5.1+bacak7?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+OtdDrv: usb_submit_urb() cihaz giderken -ENOENT/-ESHUTDOWN/-ENODEV/-EPERM
+döndürür (authorized=0 ve port kapatmada endpoint'ler disconnect()'ten önce
+kalkar); bunlar artık uyarı olarak yazılmaz.
+
+otd-kalibrasyon: dört hedefe dokunarak afin düzeltme, libinput kalibrasyon
+matrisi olarak udev kuralına yazılır ve cihaz giriş katmanında yeniden
+eklenerek hemen uygulanır. Çalışmayan OtdCalibrationTool artık kurulmuyor.
+---
+ debian/changelog                              |  20 +
+ debian/control                                |   6 +-
+ debian/eta-touchdrv.lintian-overrides         |   2 +-
+ debian/postrm                                 |   9 +
+ debian/rules                                  |  16 +-
+ .../org.bacakos.otd-kalibrasyon.policy        |  21 ++
+ kalibrasyon/otd-kalibrasyon                   | 348 ++++++++++++++++++
+ kalibrasyon/otd-kalibrasyon-uygula            |  70 ++++
+ kalibrasyon/otd-kalibrasyon.desktop           |  11 +
+ touch4/kernel/OtdDrv.c                        |  13 +-
+ 10 files changed, 508 insertions(+), 8 deletions(-)
+ create mode 100755 debian/postrm
+ create mode 100644 kalibrasyon/org.bacakos.otd-kalibrasyon.policy
+ create mode 100755 kalibrasyon/otd-kalibrasyon
+ create mode 100755 kalibrasyon/otd-kalibrasyon-uygula
+ create mode 100644 kalibrasyon/otd-kalibrasyon.desktop
+
+diff --git a/debian/changelog b/debian/changelog
+index 0673715..0fc97b2 100644
+--- a/debian/changelog
++++ b/debian/changelog
+@@ -1,3 +1,23 @@
++eta-touchdrv (0.5.1+bacak7) stable; urgency=medium
++
++  * OtdDrv: no "submitting the interrupt URB failed: -2" warning when the
++    device goes away. Once the endpoints are disabled (deauthorize, port
++    disable) usb_submit_urb() returns -ENOENT before disconnect() runs;
++    -ENOENT, -ESHUTDOWN, -ENODEV and -EPERM all mean the device is leaving
++    and are no longer reported, from read() or from the URB callback.
++  * New otd-kalibrasyon: full-screen calibration for the boards' touch. The
++    user touches four targets; an affine correction is fitted and stored as
++    the libinput calibration matrix (udev rule in /etc/udev/rules.d), the
++    input device is re-added so the compositor picks it up at once, and a
++    check target shows the remaining error. No server or session restart,
++    no password for the user at the board (polkit allow_active). Undo:
++    otd-kalibrasyon --sifirla.
++  * Vestel's OtdCalibrationTool is no longer installed: it was written for
++    the older driver (/dev/OtdOpticTouch, ioctls 0xf0-0xf6) and cannot work
++    with OtdDrv and OtdTouchServer.
++
++ -- Anadolu Panteri <bilgi@anadolupanteri.org.tr>  Mon, 30 Nov 2026 13:00:00 +0300
++
+ eta-touchdrv (0.5.1+bacak6) stable; urgency=medium
+ 
+   * OtdDrv: an 8-packet queue (two whole 4-camera frames, at most 8 ms of
+diff --git a/debian/control b/debian/control
+index 007942c..549fafb 100644
+--- a/debian/control
++++ b/debian/control
+@@ -11,10 +11,14 @@ Homepage: https://git.pardus.org.tr
+ Package: eta-touchdrv
+ Architecture: amd64 arm64
+ Depends: ${shlibs:Depends}, ${misc:Depends}, ${kernel:Depends}, pahole
++Recommends: python3, python3-gi, gir1.2-gtk-4.0, pkexec
+ Description: Non-HID touchscreen drivers for Fatih IWBs
+  These are drivers for non-hid 2-camera and 4-camera touchscreen sensors
+  of Fatih Interactive White Boards. Kernel modules are open-source, but
+  source code of server daemons are unavailable. They are provided by Vestel.
+  .
+  On arm64 only the 4-camera (OTD) sensors are supported: Vestel ships the
+- 2-camera server and both calibration tools as x86-64 binaries only.
++ 2-camera server and its calibration tool as x86-64 binaries only.
++ .
++ otd-kalibrasyon calibrates the board by touching four targets; the result
++ is applied at once through libinput and kept across reboots.
+diff --git a/debian/eta-touchdrv.lintian-overrides b/debian/eta-touchdrv.lintian-overrides
+index 7878345..c1e0ed2 100644
+--- a/debian/eta-touchdrv.lintian-overrides
++++ b/debian/eta-touchdrv.lintian-overrides
+@@ -1,6 +1,6 @@
+ eta-touchdrv: init.d-script-not-included-in-package etc/init.d/eta-touchdrv
+ eta-touchdrv: binary-without-manpage usr/bin/OpticalService
+-eta-touchdrv: binary-without-manpage usr/bin/OtdCalibrationTool
++eta-touchdrv: binary-without-manpage usr/bin/otd-kalibrasyon
+ eta-touchdrv: binary-without-manpage usr/bin/OtdTouchServer
+ eta-touchdrv: binary-without-manpage usr/bin/calibrationTools
+ eta-touchdrv: binary-without-manpage usr/bin/touchdrv_install
+diff --git a/debian/postrm b/debian/postrm
+new file mode 100755
+index 0000000..79c9c72
+--- /dev/null
++++ b/debian/postrm
+@@ -0,0 +1,9 @@
++#!/bin/sh
++set -e
++
++# The calibration is the user's data: keep it on remove, drop it on purge.
++if [ "$1" = "purge" ]; then
++    rm -f /etc/udev/rules.d/99-otd-kalibrasyon.rules
++fi
++
++#DEBHELPER#
+diff --git a/debian/rules b/debian/rules
+index 72c149c..265be3e 100755
+--- a/debian/rules
++++ b/debian/rules
+@@ -3,8 +3,11 @@
+ VERSION=$(shell dpkg-parsechangelog --show-field=Version|rev|cut -d- -f2-|rev)
+ 
+ # Vestel sunucu programları hazır ikili: hedef mimariye göre seç (uname -m
+-# çapraz derlemede ana makineyi verir). touch2 sunucusu ve kalibrasyon
+-# araçları yalnız x86-64 olarak var.
++# çapraz derlemede ana makineyi verir). touch2 sunucusu ve kalibrasyon aracı
++# yalnız x86-64 olarak var. Vestel'in OtdCalibrationTool'u kurulmaz: eski
++# nesil sürücünün /dev/OtdOpticTouch düğümünü ve 0xf0–0xf6 ioctl'lerini
++# kullanıyor, OtdDrv'de ikisi de yok; 4 kameralı tahtalar otd-kalibrasyon ile
++# kalibre edilir (iki mimaride de).
+ DEB_HOST_ARCH ?= $(shell dpkg-architecture -qDEB_HOST_ARCH)
+ DEB_HOST_GNU_CPU ?= $(shell dpkg-architecture -qDEB_HOST_GNU_CPU)
+ BIN := debian/eta-touchdrv/usr/bin
+@@ -18,11 +21,16 @@ override_dh_install:
+ 	dh_install touch4/otdServer/OtdTouchServer.$(DEB_HOST_GNU_CPU) usr/bin/
+ 	chmod 744 $(BIN)/OtdTouchServer.$(DEB_HOST_GNU_CPU)
+ ifeq ($(DEB_HOST_ARCH),amd64)
+-	dh_install touch2/opticServer/OpticalService touch2/calibrationTools/calibrationTools touch4/calibration/OtdCalibrationTool usr/bin/
+-	chmod 744 $(BIN)/OpticalService $(BIN)/calibrationTools $(BIN)/OtdCalibrationTool
++	dh_install touch2/opticServer/OpticalService touch2/calibrationTools/calibrationTools usr/bin/
++	chmod 744 $(BIN)/OpticalService $(BIN)/calibrationTools
+ endif
+ 	dh_install touchdrv_launcher usr/bin
+ 	chmod 744 $(BIN)/touchdrv_launcher
++	dh_install kalibrasyon/otd-kalibrasyon usr/bin/
++	dh_install kalibrasyon/otd-kalibrasyon-uygula usr/libexec/eta-touchdrv/
++	dh_install kalibrasyon/org.bacakos.otd-kalibrasyon.policy usr/share/polkit-1/actions/
++	dh_install kalibrasyon/otd-kalibrasyon.desktop usr/share/applications/
++	chmod 755 $(BIN)/otd-kalibrasyon debian/eta-touchdrv/usr/libexec/eta-touchdrv/otd-kalibrasyon-uygula
+ 
+ override_dh_dkms:
+ 	dh_dkms -V $(VERSION)
+diff --git a/kalibrasyon/org.bacakos.otd-kalibrasyon.policy b/kalibrasyon/org.bacakos.otd-kalibrasyon.policy
+new file mode 100644
+index 0000000..9ba65ca
+--- /dev/null
++++ b/kalibrasyon/org.bacakos.otd-kalibrasyon.policy
+@@ -0,0 +1,21 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
++ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
++<policyconfig>
++  <!-- The helper only writes one udev line with six validated numbers (the
++       libinput calibration matrix of the board's touchscreen), so the user at
++       the board may save it without a password: board sessions usually have
++       no polkit agent, and a teacher must be able to fix the touch alone. -->
++  <action id="org.bacakos.otd-kalibrasyon">
++    <description>Save the touchscreen calibration</description>
++    <description xml:lang="tr">Dokunmatik kalibrasyonunu kaydet</description>
++    <message>Authentication is required to save the touchscreen calibration</message>
++    <message xml:lang="tr">Dokunmatik kalibrasyonunu kaydetmek için kimlik doğrulama gerekiyor</message>
++    <defaults>
++      <allow_any>auth_admin</allow_any>
++      <allow_inactive>auth_admin</allow_inactive>
++      <allow_active>yes</allow_active>
++    </defaults>
++    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/eta-touchdrv/otd-kalibrasyon-uygula</annotate>
++  </action>
++</policyconfig>
+diff --git a/kalibrasyon/otd-kalibrasyon b/kalibrasyon/otd-kalibrasyon
+new file mode 100755
+index 0000000..86dba60
+--- /dev/null
++++ b/kalibrasyon/otd-kalibrasyon
+@@ -0,0 +1,348 @@
++#!/usr/bin/python3
++# otd-kalibrasyon — Fatih etkileşimli tahtaları için dokunmatik kalibrasyonu.
++#
++# Vestel'in OtdCalibrationTool'u eski nesil sürücü için yazılmış
++# (/dev/OtdOpticTouch ve 0xf0–0xf6 ioctl'leri); bugünkü OtdDrv + OtdTouchServer
++# ikilisiyle çalışmaz. Bu araç kalibrasyonu sunucunun üstünde yapar: dört
++# hedefe dokunulur, dokunulan ve olması gereken noktalardan bir afin dönüşüm
++# hesaplanır ve libinput'un LIBINPUT_CALIBRATION_MATRIX udev özelliğine
++# yazılır. Cihaz yalnız giriş katmanında yeniden eklenir; sunucu ve oturum
++# yeniden başlamaz, düzeltme hemen geçerli olur ve kalıcıdır.
++#
++# Kullanım:  otd-kalibrasyon            (tam ekran kalibrasyon)
++#            otd-kalibrasyon --sifirla  (kalibrasyonu kaldır)
++
++import math
++import subprocess
++import sys
++
++YARDIMCI = "/usr/libexec/eta-touchdrv/otd-kalibrasyon-uygula"
++KIMLIK = (1.0, 0.0, 0.0, 0.0, 1.0, 0.0)
++
++# Hedefler, ekranın normalize koordinatlarında (0..1): kenardan %10 içeride
++# dört köşe; son nokta yalnız doğrulama için.
++HEDEFLER = [(0.1, 0.1), (0.9, 0.1), (0.9, 0.9), (0.1, 0.9)]
++DOGRULAMA = [(0.5, 0.5)]
++
++
++def mevcut_matris():
++    """Tahtanın dokunmatik cihazındaki geçerli matris (yoksa birim)."""
++    try:
++        cikti = subprocess.run([YARDIMCI, "goster"], capture_output=True, text=True, timeout=10).stdout
++    except (OSError, subprocess.SubprocessError):
++        return KIMLIK
++    for satir in cikti.splitlines():
++        if satir.startswith("MATRIS="):
++            try:
++                m = tuple(float(x) for x in satir[7:].split())
++            except ValueError:
++                return KIMLIK
++            if len(m) == 6:
++                return m
++    return KIMLIK
++
++
++def coz3(a, b):
++    """3x3 doğrusal sistemi çözer (kısmi pivotlu Gauss). Tekilse None."""
++    m = [list(a[i]) + [b[i]] for i in range(3)]
++    for k in range(3):
++        p = max(range(k, 3), key=lambda i: abs(m[i][k]))
++        if abs(m[p][k]) < 1e-12:
++            return None
++        m[k], m[p] = m[p], m[k]
++        for i in range(k + 1, 3):
++            f = m[i][k] / m[k][k]
++            for j in range(k, 4):
++                m[i][j] -= f * m[k][j]
++    x = [0.0, 0.0, 0.0]
++    for i in (2, 1, 0):
++        x[i] = (m[i][3] - sum(m[i][j] * x[j] for j in range(i + 1, 3))) / m[i][i]
++    return x
++
++
++def afin_uydur(olcum, hedef):
++    """hedef ≈ C · olcum için en küçük kareler afin C = (a b c d e f)."""
++    ata = [[0.0] * 3 for _ in range(3)]
++    atx = [0.0] * 3
++    aty = [0.0] * 3
++    for (sx, sy), (tx, ty) in zip(olcum, hedef):
++        v = (sx, sy, 1.0)
++        for i in range(3):
++            for j in range(3):
++                ata[i][j] += v[i] * v[j]
++            atx[i] += v[i] * tx
++            aty[i] += v[i] * ty
++    abc = coz3(ata, atx)
++    deff = coz3(ata, aty)
++    if abc is None or deff is None:
++        return None
++    return tuple(abc) + tuple(deff)
++
++
++def uygula(m, x, y):
++    return (m[0] * x + m[1] * y + m[2], m[3] * x + m[4] * y + m[5])
++
++
++def bilesik(c, m0):
++    """C · M0 (ikisi de son satırı 0 0 1 olan 3x3)."""
++    a, b, cc, d, e, f = c
++    p, q, r, s, t, u = m0
++    return (a * p + b * s, a * q + b * t, a * r + b * u + cc,
++            d * p + e * s, d * q + e * t, d * r + e * u + f)
++
++
++def makul_mu(m):
++    """Saçma bir dokunuştan çıkan matrisi reddet: ölçek 0.5–2, kayma ±%50."""
++    det = m[0] * m[4] - m[1] * m[3]
++    sx = math.hypot(m[0], m[3])
++    sy = math.hypot(m[1], m[4])
++    return (0.25 < det < 4.0 and 0.5 < sx < 2.0 and 0.5 < sy < 2.0
++            and abs(m[2]) < 0.5 and abs(m[5]) < 0.5)
++
++
++def yardimci_calistir(*arg):
++    r = subprocess.run(["pkexec", YARDIMCI, *arg], capture_output=True, text=True)
++    return r.returncode == 0, (r.stderr or r.stdout).strip()
++
++
++def sifirla_komut():
++    ok, mesaj = yardimci_calistir("sifirla")
++    print("Kalibrasyon kaldırıldı." if ok else f"Kaldırılamadı: {mesaj}")
++    return 0 if ok else 1
++
++
++def arayuz():
++    import gi
++    gi.require_version("Gtk", "4.0")
++    from gi.repository import GLib, Gtk
++
++    class Pencere(Gtk.ApplicationWindow):
++        def __init__(self, uyg):
++            super().__init__(application=uyg, title="Dokunmatik Kalibrasyonu")
++            self.m0 = mevcut_matris()
++            self.yeni = None
++            self.asama = "olc"          # olc → sonuc → dogrula → bitti
++            self.sira = 0
++            self.olcum = []
++            self.ornek = []
++            self.dokunuyor = False
++            self.mesaj = ""
++            self.dogrulama_hata = []
++
++            self.alan = Gtk.DrawingArea()
++            self.alan.set_draw_func(self.ciz)
++            self.set_child(self.alan)
++
++            surukle = Gtk.GestureDrag()
++            surukle.connect("drag-begin", self.basla)
++            surukle.connect("drag-update", self.surdur)
++            surukle.connect("drag-end", self.bitir)
++            self.alan.add_controller(surukle)
++            self.bx = self.by = 0.0
++
++            tus = Gtk.EventControllerKey()
++            tus.connect("key-pressed", self.tus)
++            self.add_controller(tus)
++
++            self.fullscreen()
++
++        # --- girdi -----------------------------------------------------------
++        def tus(self, _c, keyval, _code, _state):
++            from gi.repository import Gdk
++            if keyval == Gdk.KEY_Escape:
++                self.close()
++                return True
++            return False
++
++        def basla(self, _g, x, y):
++            self.dokunuyor = True
++            self.bx, self.by = x, y
++            self.ornek = [(x, y)]
++            self.alan.queue_draw()
++
++        def surdur(self, _g, dx, dy):
++            self.ornek.append((self.bx + dx, self.by + dy))
++
++        def bitir(self, _g, dx, dy):
++            self.dokunuyor = False
++            self.ornek.append((self.bx + dx, self.by + dy))
++            w, h = self.alan.get_width(), self.alan.get_height()
++            if w <= 0 or h <= 0:
++                return
++            # Ortanca: dokunuşun başındaki ve kalkarkenki savrulmayı yok sayar.
++            xs = sorted(p[0] for p in self.ornek)
++            ys = sorted(p[1] for p in self.ornek)
++            nokta = (xs[len(xs) // 2] / w, ys[len(ys) // 2] / h)
++            if self.asama == "olc":
++                self.olcum_al(nokta, w, h)
++            elif self.asama == "sonuc":
++                self.dugme(nokta, w, h)
++            elif self.asama == "dogrula":
++                self.dogrulama_al(nokta, w, h)
++            elif self.asama == "bitti":
++                self.dugme(nokta, w, h)
++            self.alan.queue_draw()
++
++        def olcum_al(self, nokta, w, h):
++            hx, hy = HEDEFLER[self.sira]
++            if math.hypot((nokta[0] - hx) * w, (nokta[1] - hy) * h) > 0.3 * math.hypot(w, h):
++                self.mesaj = "Bu dokunuş hedeften çok uzak; lütfen hedefin tam ortasına dokunun."
++                return
++            self.mesaj = ""
++            self.olcum.append(nokta)
++            self.sira += 1
++            if self.sira == len(HEDEFLER):
++                self.hesapla(w, h)
++
++        def hesapla(self, w, h):
++            c = afin_uydur(self.olcum, HEDEFLER)
++            diag = math.hypot(w, h)
++            once = [math.hypot((s[0] - t[0]) * w, (s[1] - t[1]) * h) for s, t in zip(self.olcum, HEDEFLER)]
++            self.once_px = sum(once) / len(once)
++            if c is None:
++                self.yeni = None
++                self.mesaj = "Noktalardan dönüşüm çıkmadı. Tekrar deneyin."
++            else:
++                kalan = [math.hypot((uygula(c, *s)[0] - t[0]) * w, (uygula(c, *s)[1] - t[1]) * h)
++                         for s, t in zip(self.olcum, HEDEFLER)]
++                self.kalan_px = math.sqrt(sum(k * k for k in kalan) / len(kalan))
++                yeni = bilesik(c, self.m0)
++                if not makul_mu(yeni) or self.kalan_px > 0.02 * diag:
++                    self.yeni = None
++                    self.mesaj = ("Dokunuşlar birbiriyle tutarsız (kalan sapma %.0f piksel). "
++                                  "Tekrar deneyin." % self.kalan_px)
++                else:
++                    self.yeni = yeni
++            self.asama = "sonuc"
++
++        def dogrulama_al(self, nokta, w, h):
++            hx, hy = DOGRULAMA[len(self.dogrulama_hata)]
++            self.dogrulama_hata.append(math.hypot((nokta[0] - hx) * w, (nokta[1] - hy) * h))
++            if len(self.dogrulama_hata) == len(DOGRULAMA):
++                self.asama = "bitti"
++
++        # --- düğmeler --------------------------------------------------------
++        def dugmeler(self, w, h):
++            if self.asama == "sonuc":
++                d = [("Tekrar", self.tekrar), ("Vazgeç", self.close)]
++                if self.yeni is not None:
++                    d.insert(0, ("Uygula", self.uygula))
++            else:
++                d = [("Tamam", self.close), ("Tekrar", self.tekrar), ("Geri al", self.geri_al)]
++            bw, bh, ara = 0.16 * w, 0.09 * h, 0.03 * w
++            x0 = (w - (len(d) * bw + (len(d) - 1) * ara)) / 2
++            y0 = 0.62 * h
++            return [(x0 + i * (bw + ara), y0, bw, bh, ad, f) for i, (ad, f) in enumerate(d)]
++
++        def dugme(self, nokta, w, h):
++            px, py = nokta[0] * w, nokta[1] * h
++            for x, y, bw, bh, _ad, f in self.dugmeler(w, h):
++                if x <= px <= x + bw and y <= py <= y + bh:
++                    f()
++                    return
++
++        def tekrar(self):
++            self.asama, self.sira, self.olcum, self.mesaj = "olc", 0, [], ""
++            self.dogrulama_hata = []
++            self.m0 = mevcut_matris()
++            self.alan.queue_draw()
++
++        def uygula(self):
++            ok, hata = yardimci_calistir("ayarla", *("%.6f" % v for v in self.yeni))
++            if not ok:
++                self.mesaj = "Uygulanamadı: " + (hata or "yetki verilmedi")
++                self.alan.queue_draw()
++                return
++            self.mesaj = ""
++            self.asama = "dogrula"
++            self.alan.queue_draw()
++
++        def geri_al(self):
++            if self.m0 == KIMLIK:
++                ok, hata = yardimci_calistir("sifirla")
++            else:
++                ok, hata = yardimci_calistir("ayarla", *("%.6f" % v for v in self.m0))
++            self.mesaj = "Önceki kalibrasyona dönüldü." if ok else "Geri alınamadı: " + hata
++            self.asama = "sonuc"
++            self.yeni = None
++            self.alan.queue_draw()
++
++        # --- çizim -----------------------------------------------------------
++        def yazi(self, cr, metin, x, y, boy, renk=(0.9, 0.9, 0.9)):
++            cr.set_source_rgb(*renk)
++            cr.select_font_face("Sans")
++            cr.set_font_size(boy)
++            ext = cr.text_extents(metin)
++            cr.move_to(x - ext.width / 2 - ext.x_bearing, y)
++            cr.show_text(metin)
++
++        def hedef_ciz(self, cr, x, y, w, h, renk):
++            r = 0.025 * min(w, h)
++            cr.set_source_rgb(*renk)
++            cr.set_line_width(2)
++            cr.move_to(x - 2 * r, y); cr.line_to(x + 2 * r, y)
++            cr.move_to(x, y - 2 * r); cr.line_to(x, y + 2 * r)
++            cr.stroke()
++            cr.arc(x, y, r, 0, 2 * math.pi)
++            cr.stroke()
++            cr.arc(x, y, 3, 0, 2 * math.pi)
++            cr.fill()
++
++        def ciz(self, _a, cr, w, h):
++            cr.set_source_rgb(0.12, 0.12, 0.14)
++            cr.paint()
++            boy = max(18, h / 36)
++            if self.asama == "olc":
++                self.yazi(cr, "Dokunmatik Kalibrasyonu", w / 2, 0.40 * h, boy * 1.4)
++                self.yazi(cr, "Yanan hedefin tam ortasına dokunun ve parmağınızı kaldırın (%d / %d)"
++                          % (self.sira + 1, len(HEDEFLER)), w / 2, 0.40 * h + 2 * boy, boy)
++                self.yazi(cr, "Çıkmak için Esc", w / 2, 0.40 * h + 3.6 * boy, boy * 0.75, (0.6, 0.6, 0.6))
++                for i, (hx, hy) in enumerate(HEDEFLER):
++                    if i < self.sira:
++                        renk = (0.35, 0.6, 0.35)
++                    elif i == self.sira:
++                        renk = (1.0, 0.75, 0.2) if self.dokunuyor else (1.0, 1.0, 1.0)
++                    else:
++                        continue
++                    self.hedef_ciz(cr, hx * w, hy * h, w, h, renk)
++            elif self.asama == "dogrula":
++                hx, hy = DOGRULAMA[len(self.dogrulama_hata)]
++                self.yazi(cr, "Uygulandı. Doğrulamak için bu hedefe dokunun.", w / 2, 0.40 * h, boy)
++                self.hedef_ciz(cr, hx * w, hy * h, w, h, (0.5, 0.8, 1.0))
++            else:
++                if self.asama == "sonuc":
++                    if self.yeni is not None:
++                        self.yazi(cr, "Şu anki ortalama sapma: %.0f piksel" % self.once_px, w / 2, 0.40 * h, boy * 1.2)
++                        self.yazi(cr, "Kalibrasyondan sonra beklenen: %.1f piksel" % self.kalan_px,
++                                  w / 2, 0.40 * h + 2 * boy, boy)
++                        if self.once_px < 6:
++                            self.yazi(cr, "Tahta zaten iyi kalibre edilmiş; uygulamak gerekmeyebilir.",
++                                      w / 2, 0.40 * h + 3.6 * boy, boy * 0.85, (0.6, 0.8, 0.6))
++                else:
++                    e = self.dogrulama_hata[0] if self.dogrulama_hata else 0
++                    self.yazi(cr, "Kalibrasyon kaydedildi.", w / 2, 0.40 * h, boy * 1.2)
++                    self.yazi(cr, "Doğrulama noktasındaki sapma: %.0f piksel" % e, w / 2, 0.40 * h + 2 * boy, boy)
++                for x, y, bw, bh, ad, _f in self.dugmeler(w, h):
++                    cr.set_source_rgb(0.25, 0.27, 0.32)
++                    cr.rectangle(x, y, bw, bh)
++                    cr.fill()
++                    self.yazi(cr, ad, x + bw / 2, y + bh / 2 + boy / 3, boy)
++            if self.mesaj:
++                self.yazi(cr, self.mesaj, w / 2, 0.55 * h, boy * 0.9, (1.0, 0.55, 0.45))
++
++    uyg = Gtk.Application(application_id="org.bacakos.OtdKalibrasyon")
++    uyg.connect("activate", lambda a: Pencere(a).present())
++    return uyg.run([sys.argv[0]])
++
++
++def main():
++    if len(sys.argv) > 1:
++        if sys.argv[1] in ("--sifirla", "--reset"):
++            return sifirla_komut()
++        print(__doc__ or "Kullanım: otd-kalibrasyon [--sifirla]")
++        return 2
++    return arayuz()
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+diff --git a/kalibrasyon/otd-kalibrasyon-uygula b/kalibrasyon/otd-kalibrasyon-uygula
+new file mode 100755
+index 0000000..16ec52f
+--- /dev/null
++++ b/kalibrasyon/otd-kalibrasyon-uygula
+@@ -0,0 +1,70 @@
++#!/bin/sh
++# otd-kalibrasyon'un root yardımcısı (pkexec ile çağrılır).
++#   goster                 geçerli matrisi yazar (root gerekmez)
++#   ayarla a b c d e f     libinput kalibrasyon matrisini yazar, hemen uygular
++#   sifirla                kalibrasyonu kaldırır
++# Matris Fatih tahtalarının dokunmatik cihazlarına (OTD 2621, Optical 6615)
++# udev kuralıyla verilir; cihaz yalnız giriş katmanında yeniden eklenir, böylece
++# compositor libinput üzerinden yeni matrisi okur. Sunucu yeniden başlamaz.
++set -eu
++
++KURAL=/etc/udev/rules.d/99-otd-kalibrasyon.rules
++
++cihazlar() {
++    for e in /sys/class/input/event*; do
++        [ -e "$e" ] || continue
++        p=$(udevadm info --query=property --path="$e" 2>/dev/null) || continue
++        printf '%s\n' "$p" | grep -qx 'ID_INPUT_TOUCHSCREEN=1' || continue
++        printf '%s\n' "$p" | grep -qE '^ID_VENDOR_ID=(2621|6615)$' || continue
++        echo "/dev/input/${e##*/}"
++    done
++}
++
++yeniden_ekle() {
++    udevadm control --reload
++    for d in $(cihazlar); do
++        udevadm trigger --action=remove "$d"
++        udevadm settle --timeout=5 || true
++        udevadm trigger --action=add "$d"
++    done
++    udevadm settle --timeout=5 || true
++}
++
++case "${1:-}" in
++goster)
++    d=$(cihazlar | head -n1)
++    if [ -z "$d" ]; then
++        echo "Fatih tahtası dokunmatik cihazı bulunamadı" >&2
++        exit 1
++    fi
++    echo "CIHAZ=$d"
++    m=$(udevadm info --query=property --name="$d" | sed -n 's/^LIBINPUT_CALIBRATION_MATRIX=//p')
++    echo "MATRIS=${m:-1 0 0 0 1 0}"
++    ;;
++ayarla)
++    shift
++    [ $# -eq 6 ] || { echo "ayarla: altı sayı gerekir" >&2; exit 2; }
++    for v in "$@"; do
++        printf '%s' "$v" | grep -qE '^-?[0-9]{1,3}(\.[0-9]{1,9})?$' || { echo "geçersiz sayı: $v" >&2; exit 2; }
++    done
++    [ "$(id -u)" -eq 0 ] || { echo "root gerekir" >&2; exit 1; }
++    [ -n "$(cihazlar)" ] || { echo "Fatih tahtası dokunmatik cihazı bulunamadı" >&2; exit 1; }
++    tmp=$(mktemp "$KURAL.XXXXXX")
++    cat > "$tmp" <<EOF
++# otd-kalibrasyon tarafından yazıldı ($(date -R)). Kaldırmak için: otd-kalibrasyon --sifirla
++ACTION!="remove", SUBSYSTEM=="input", KERNEL=="event*", ENV{ID_INPUT_TOUCHSCREEN}=="1", ATTRS{idVendor}=="2621|6615", ENV{LIBINPUT_CALIBRATION_MATRIX}="$1 $2 $3 $4 $5 $6"
++EOF
++    chmod 644 "$tmp"
++    mv "$tmp" "$KURAL"
++    yeniden_ekle
++    ;;
++sifirla)
++    [ "$(id -u)" -eq 0 ] || { echo "root gerekir" >&2; exit 1; }
++    rm -f "$KURAL"
++    yeniden_ekle
++    ;;
++*)
++    echo "kullanım: $0 goster | ayarla a b c d e f | sifirla" >&2
++    exit 2
++    ;;
++esac
+diff --git a/kalibrasyon/otd-kalibrasyon.desktop b/kalibrasyon/otd-kalibrasyon.desktop
+new file mode 100644
+index 0000000..b30d79f
+--- /dev/null
++++ b/kalibrasyon/otd-kalibrasyon.desktop
+@@ -0,0 +1,11 @@
++[Desktop Entry]
++Type=Application
++Name=Touchscreen Calibration
++Name[tr]=Dokunmatik Kalibrasyonu
++Comment=Calibrate the interactive board touch by touching four targets
++Comment[tr]=Dört hedefe dokunarak tahtanın dokunmatiğini ayarlar
++Exec=otd-kalibrasyon
++Icon=input-touchscreen
++Terminal=false
++Categories=Settings;HardwareSettings;
++Keywords=touch;calibration;dokunmatik;kalibrasyon;tahta;
+diff --git a/touch4/kernel/OtdDrv.c b/touch4/kernel/OtdDrv.c
+index 749a4d2..38258e5 100644
+--- a/touch4/kernel/OtdDrv.c
++++ b/touch4/kernel/OtdDrv.c
+@@ -134,6 +134,15 @@ static struct usb_class_driver otd_class = {
+  * kref_get() the context must not be freed. */
+ static DEFINE_MUTEX(otd_open_mutex);
+ 
++/* usb_submit_urb() errors meaning the device is going away, not a fault:
++ * -ENODEV/-ESHUTDOWN on unplug, -ENOENT once the endpoints are disabled
++ * (deauthorize, port disable) before disconnect() runs, -EPERM while
++ * usb_kill_urb() is in progress. disconnect() follows; nothing to report. */
++static bool otd_submit_gone(int retval)
++{
++    return retval == -ENODEV || retval == -ENOENT || retval == -ESHUTDOWN || retval == -EPERM;
++}
++
+ /* Starts the interrupt URB (process context, io_mutex held). */
+ static int otd_urb_start(device_context *otd)
+ {
+@@ -153,7 +162,7 @@ static int otd_urb_start(device_context *otd)
+     spin_lock_irq(&otd->lock);
+     otd->urb_running = (retval == 0);
+     spin_unlock_irq(&otd->lock);
+-    if (retval != 0 && retval != -ENODEV)
++    if (retval != 0 && !otd_submit_gone(retval))
+     {
+         dev_warn_ratelimited(&otd->usb_device->dev, "OtdDrv: submitting the interrupt URB failed: %d\n", retval);
+     }
+@@ -705,7 +714,7 @@ resubmit:
+         spin_lock_irqsave(&otd->lock, flags);
+         otd->urb_running = false;
+         spin_unlock_irqrestore(&otd->lock, flags);
+-        if (retval != -ENODEV && retval != -EPERM)
++        if (!otd_submit_gone(retval))
+         {
+             dev_warn_ratelimited(&otd->usb_device->dev, "OtdDrv: URB resubmit failed: %d\n", retval);
+         }
+-- 
+2.47.3
+
