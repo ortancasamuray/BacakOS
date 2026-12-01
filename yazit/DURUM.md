@@ -34,6 +34,15 @@ DOCX okuma/yazma kendi kodumuz (`src/docx.rs`).
 - Compositor kendi uzun basış menüsünü göstermesin diye `owns_long_press`'e
   `yazit` eklendi (bacak-compositor 0.1.0-51).
 
+## Araç çubuğu (0.1.0-3)
+
+- Düğmelerde simge + ad (`ui/simge/*.svg`, 24 px çizgi, `colorize`; kes/kopyala/
+  yapıştır/tamam Altay'dan). Bağlam menüsü satırları ve şeridi de aynı simgeleri kullanır.
+- Çubuk altta ya da üstte (`src/ayarlar.rs`, `~/.config/yazit/ayarlar`); BacakOS'ta
+  varsayılan alt. Alttayken stil menüsü yukarı açılır.
+- Not: ekran klavyesi yalnız büyütülmüş pencereleri küçültür (compositor strut);
+  yüzen pencerede alt çubuğun bir kısmı klavyenin altında kalabilir.
+
 ## Doğrulananlar
 
 - `cargo test` 9/9, `cargo clippy --all-targets` uyarısız
@@ -44,7 +53,7 @@ DOCX okuma/yazma kendi kodumuz (`src/docx.rs`).
 ## Bekleyenler
 
 1. **Deneme tahtası (dokunmatik)**: 2026-12-02 kuruldu; açılış, ekran klavyesi, yazma, Enter/Backspace ve uzun basış bağlam menüsü doğrulandı. Parmakla kaydırma ve araç çubuğu ayrıca denenmeli.
-2. Commit edildi (feat + chore(deb) 0.1.0-2); gönderilmedi.
+2. 0.1.0-3 dahil commit edildi; gönderilmedi.
 3. `build-debs.sh`'a ve ISO paket listesine eklenmedi (kullanıcıya sorulacak).
 4. Ad çakışması: `~/Dev/yazit` (Nextcloud eşitleme istemcisi, crate `yazit-api`)
    ileride `yazit` ikilisi/paketi çıkarırsa çakışır — kullanıcı karar verecek.

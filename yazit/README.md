@@ -14,8 +14,13 @@ BacakOS'un native kelime işlemcisi: Rust + Slint + BacakOsSDK. DesktopEditors'�
 
 ## Dokunmatik kullanım
 
-- Bütün düğmeler en az 44 px (`BacakTema.dokunma`); dar ekranda araç çubuğu parmakla
+- Araç çubuğu düğmelerinde simge ve adı birlikte durur (dokunmatikte ipucu görülemez).
+  Bütün düğmeler en az 44 px (`BacakTema.dokunma`); dar ekranda araç çubuğu parmakla
   yana kaydırılır, sağda kalan düğmeler solmayla belli edilir.
+- Araç çubuğu altta ya da üstte olabilir: çubuğun sonundaki "Çubuk üste / Çubuk alta"
+  düğmesi, seçim `~/.config/yazit/ayarlar` (`arac-cubugu=alt|ust`) dosyasında saklanır.
+  BacakOS oturumunda (`WAYLAND_DISPLAY=wayland-bacak-*` ya da `/etc/bacakos-surum`)
+  varsayılan alttır, başka masaüstlerinde üsttür.
 - Geri al / Yinele / Kes / Kopyala / Yapıştır araç çubuğunda: klavyesiz kullanım için.
 - Sayfa dar ekranda (dikey tablet) kendiliğinden genişliğe sığar; yüzde düğmesi
   "genişliğe sığdır ↔ %100" arasında geçer.
@@ -23,8 +28,11 @@ BacakOS'un native kelime işlemcisi: Rust + Slint + BacakOsSDK. DesktopEditors'�
 - Satırın boşluklarına dokunmak da o paragrafa gider (boş satırlara isabet kolay).
 - Paragrafa dokununca BacakOS ekran klavyesi açılır (`zwp_text_input_v3`); klavyenin
   Enter/Backspace tuşları paragraf böler/birleştirir. Klavye açılıp pencere küçülünce
-  imleç görünür alanda tutulur. Uzun basmada sözcük seçimi ve Kopyala/Yapıştır menüsünü
-  compositor sağlar.
+  imleç görünür alanda tutulur.
+- Uzun basış (ve fareyle sağ tık) Office tarzı bağlam menüsünü açar: üstte biçim
+  şeridi, altta Kes, Kopyala, Yapıştır, Tümünü seç, Stiller, Madde işareti, Geri al,
+  Yinele. Uzun basış parmağın altındaki kelimeyi seçer; compositor bu uygulamada
+  kendi menüsünü göstermez (`owns_long_press`).
 - Araç çubuğuna dokunmak paragraftan odağı (ve ekran klavyesini) almaz.
 
 Kısayollar: Ctrl+N/O/S, Ctrl+Shift+S, Ctrl+B/I/U, Ctrl+0–3 (stil),
@@ -46,7 +54,7 @@ Ctrl+L/E/R/J (hiza), Ctrl+ +/- (yakınlaştırma). Shift+Enter paragraf içinde 
 ```sh
 cargo run -- belge.docx
 cargo test
-cargo deb      # target/debian/yazit_0.1.0-1_amd64.deb
+cargo deb      # target/debian/yazit_0.1.0-3_amd64.deb
 ```
 
 Lisans: GPL-3.0-or-later.

@@ -1,5 +1,6 @@
 //! Yazıt — BacakOS için Rust ve Slint ile yazılmış native kelime işlemci.
 
+mod ayarlar;
 mod belge;
 mod docx;
 mod dosya;
@@ -392,6 +393,12 @@ fn main() -> Result<(), slint::PlatformError> {
         Aralik { bas: bas as i32, son: son as i32 }
     });
     uzun_bas::bagla(&ui);
+    ui.set_cubuk_altta(ayarlar::cubuk_altta());
+    bagla!(on_cubuk_konum, |ui, altta: bool| {
+        if let Err(e) = ayarlar::cubuk_kaydet(altta) {
+            bildir(&ui, format!("Ayar kaydedilemedi: {e}"));
+        }
+    });
 
     let zayif = ui.as_weak();
     ui.window().on_close_requested(move || {

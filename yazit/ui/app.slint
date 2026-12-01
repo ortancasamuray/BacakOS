@@ -33,7 +33,40 @@ global Kagit {
     out property <color> vurgu: #1f7ae0;
 }
 
+// Araç çubuğu ve menü simgeleri (24×24 çizgi SVG; `colorize` ile temaya uyar).
+global Simge {
+    out property <image> yeni: @image-url("simge/yeni.svg");
+    out property <image> ac: @image-url("simge/ac.svg");
+    out property <image> kaydet: @image-url("simge/kaydet.svg");
+    out property <image> farkli: @image-url("simge/farkli.svg");
+    out property <image> geri: @image-url("simge/geri.svg");
+    out property <image> yinele: @image-url("simge/yinele.svg");
+    out property <image> kes: @image-url("simge/kes.svg");
+    out property <image> kopyala: @image-url("simge/kopyala.svg");
+    out property <image> yapistir: @image-url("simge/yapistir.svg");
+    out property <image> tumu: @image-url("simge/tumu.svg");
+    out property <image> stil: @image-url("simge/stil.svg");
+    out property <image> madde: @image-url("simge/madde.svg");
+    out property <image> sola: @image-url("simge/sola.svg");
+    out property <image> orta: @image-url("simge/orta.svg");
+    out property <image> saga: @image-url("simge/saga.svg");
+    out property <image> iki-yana: @image-url("simge/iki-yana.svg");
+    out property <image> uzaklas: @image-url("simge/uzaklas.svg");
+    out property <image> yakinlas: @image-url("simge/yakinlas.svg");
+    out property <image> sigdir: @image-url("simge/sigdir.svg");
+    out property <image> cubuk-alt: @image-url("simge/cubuk-alt.svg");
+    out property <image> cubuk-ust: @image-url("simge/cubuk-ust.svg");
+    out property <image> tamam: @image-url("simge/tamam.svg");
+    // Boş resim: seçili olmayan stil satırı.
+    out property <image> bos;
+}
+
+// Araç çubuğu düğmesi: üstte simge, altında adı. Dokunmatikte yalnız simge
+// yetmez (ipucu için üstünde durulamaz), yalnız yazı da hızlı seçilmez.
 component AracDugme inherits Rectangle {
+    in property <image> simge;
+    // Simge yerine harf (K, İ, A): biçim düğmeleri.
+    in property <string> harf;
     in property <string> metin;
     in property <string> ipucu;
     in property <bool> secili: false;
@@ -42,40 +75,58 @@ component AracDugme inherits Rectangle {
     in property <bool> alti: false;
     callback tiklandi();
 
-    // Parmakla rahat basılsın: en az BacakTema.dokunma (44px) kare.
-    min-width: max(BacakTema.dokunma, etiket.preferred-width + 20px);
-    height: BacakTema.dokunma;
+    min-width: max(58px, etiket.preferred-width + 14px);
+    height: 62px;
     border-radius: BacakTema.yaricap-kucuk;
     // Dokunmatikte üstünde durma (hover) yok: basılınca belirgin geri bildirim.
-    background: dokunus.pressed ? BacakTema.vurgu.transparentize(55%) : secili ? BacakTema.vurgu.transparentize(70%) : dokunus.has-hover ? BacakTema.yuzey2 : transparent;
-    border-width: secili ? 1px : 0px;
+    background: dokunus.pressed ? BacakTema.vurgu.transparentize(55%) : root.secili ? BacakTema.vurgu.transparentize(70%) : dokunus.has-hover ? BacakTema.yuzey2 : transparent;
+    border-width: root.secili ? 1px : 0px;
     border-color: BacakTema.vurgu;
     accessible-role: button;
-    accessible-label: ipucu != "" ? ipucu : metin;
+    accessible-label: root.ipucu != "" ? root.ipucu : root.metin;
     accessible-checkable: true;
-    accessible-checked: secili;
-    accessible-action-default => { tiklandi(); }
+    accessible-checked: root.secili;
+    accessible-action-default => { root.tiklandi(); }
 
-    // Konumu açıkça verilir: yazı düğmenin yerleşim boyunu sürmesin (yakınlık
-    // yüzdesi değişince pencere yeniden ölçülmesin).
-    etiket := Text {
+    if root.harf == "": Image {
+        x: (parent.width - self.width) / 2;
+        y: 9px;
+        width: 24px;
+        height: 24px;
+        source: root.simge;
+        colorize: BacakTema.metin;
+    }
+    if root.harf != "": harf-yazi := Text {
         x: 0;
-        y: 0;
+        y: 5px;
         width: parent.width;
-        height: parent.height;
-        text: root.metin;
+        height: 30px;
+        text: root.harf;
         color: BacakTema.metin;
-        font-size: BacakTema.yazi + 1px;
-        font-weight: root.kalin ? 800 : 400;
+        font-size: 20px;
+        font-weight: root.kalin ? 800 : 500;
         font-italic: root.italik;
         horizontal-alignment: center;
         vertical-alignment: center;
     }
     if root.alti: Rectangle {
-        y: parent.height / 2 + etiket.font-size * 0.55;
-        width: etiket.preferred-width;
-        height: 1.5px;
+        x: (parent.width - self.width) / 2;
+        y: 32px;
+        width: 14px;
+        height: 2px;
         background: BacakTema.metin;
+    }
+    // Konumu açıkça verilir: yazı düğmenin yerleşim boyunu sürmesin.
+    etiket := Text {
+        x: 0;
+        y: 38px;
+        width: parent.width;
+        height: 18px;
+        text: root.metin;
+        color: BacakTema.metin;
+        font-size: BacakTema.yazi-kucuk;
+        horizontal-alignment: center;
+        vertical-alignment: center;
     }
     dokunus := TouchArea {
         mouse-cursor: pointer;
@@ -86,6 +137,8 @@ component AracDugme inherits Rectangle {
 // Bağlam menüsünün üstündeki biçim şeridi düğmesi (Office'teki mini araç çubuğu).
 component SeritDugme inherits Rectangle {
     in property <string> metin;
+    // `metin` boşsa simge gösterilir.
+    in property <image> simge;
     in property <string> ipucu;
     in property <bool> secili: false;
     in property <bool> kalin: false;
@@ -103,6 +156,14 @@ component SeritDugme inherits Rectangle {
     accessible-checked: root.secili;
     accessible-action-default => { root.tiklandi(); }
 
+    if root.metin == "": Image {
+        x: (parent.width - self.width) / 2;
+        y: (parent.height - self.height) / 2;
+        width: 24px;
+        height: 24px;
+        source: root.simge;
+        colorize: BacakTema.metin;
+    }
     etiket := Text {
         x: 0;
         y: 0;
@@ -129,7 +190,7 @@ component SeritDugme inherits Rectangle {
 
 // Bağlam menüsü satırı: simge, ad, sağda kısayol ya da ▸.
 component MenuSatiri inherits Rectangle {
-    in property <string> simge;
+    in property <image> simge;
     in property <string> metin;
     in property <string> sag;
     in property <bool> etkin: true;
@@ -148,13 +209,14 @@ component MenuSatiri inherits Rectangle {
         padding-left: 12px;
         padding-right: 14px;
         spacing: 12px;
-        Text {
+        Rectangle {
             width: 24px;
-            text: root.simge;
-            color: root.etkin ? BacakTema.metin : BacakTema.soluk;
-            font-size: BacakTema.yazi + 2px;
-            horizontal-alignment: center;
-            vertical-alignment: center;
+            Image {
+                width: 22px;
+                height: 22px;
+                source: root.simge;
+                colorize: root.etkin ? BacakTema.metin : BacakTema.soluk;
+            }
         }
         Text {
             horizontal-stretch: 1;
@@ -187,7 +249,7 @@ component MenuAyirac inherits Rectangle {
 
 component Ayirac inherits Rectangle {
     width: 1px;
-    height: 28px;
+    height: 40px;
     background: BacakTema.cizgi;
 }
 
@@ -207,6 +269,11 @@ export component Uygulama inherits BacakPencere {
     in-out property <float> yakinlik: 1.0;
     // Kullanıcı yakınlaştırmadıkça sayfa dar ekranda (dikey tablet) genişliğe sığar.
     in-out property <bool> oto-sigdir: true;
+    // Araç çubuğu altta mı (BacakOS'ta varsayılan; Rust ayardan okur).
+    in-out property <bool> cubuk-altta: true;
+    callback cubuk-konum(bool);
+    property <length> cubuk-boy: 62px + 2 * 5px;
+    property <length> durum-boy: 28px;
     property <float> sigan: max(0.3, (root.width - 48px) / 794px);
     property <float> olcek: (root.oto-sigdir && root.width > 0) ? min(root.yakinlik, root.sigan) : root.yakinlik;
 
@@ -358,58 +425,72 @@ export component Uygulama inherits BacakPencere {
             return reject;
         }
 
-        VerticalLayout {
+        // Araç çubuğu üstte ya da altta (durum çubuğunun hemen üstünde).
+        Rectangle {
             // ------------------------------------------------ araç çubuğu
             // Dar ekranda (dikey tablet) parmakla yana kaydırılır.
             Rectangle {
                 background: BacakTema.yuzey;
-                height: BacakTema.dokunma + 2 * 6px;
+                y: root.cubuk-altta ? parent.height - root.durum-boy - self.height : 0;
+                height: root.cubuk-boy;
                 arac-kaydir := Flickable {
                     content-width: max(self.width, araclar.preferred-width);
                     content-height: self.height;
                     araclar := HorizontalLayout {
                         padding-left: BacakTema.bosluk;
                         padding-right: BacakTema.bosluk;
-                        padding-top: 6px;
-                        padding-bottom: 6px;
-                        spacing: 4px;
+                        padding-top: 5px;
+                        padding-bottom: 5px;
+                        spacing: 2px;
                         alignment: start;
 
-                        AracDugme { metin: "Yeni"; ipucu: "Yeni belge (Ctrl+N)"; tiklandi => { root.yeni(); } }
-                        AracDugme { metin: "Aç"; ipucu: "Aç (Ctrl+O)"; tiklandi => { root.ac(); } }
-                        AracDugme { metin: "Kaydet"; ipucu: "Kaydet (Ctrl+S)"; tiklandi => { root.kaydet(); } }
-                        AracDugme { metin: "Farklı kaydet"; ipucu: "Farklı kaydet (Ctrl+Shift+S)"; tiklandi => { root.farkli-kaydet(); } }
+                        AracDugme { simge: Simge.yeni; metin: "Yeni"; ipucu: "Yeni belge (Ctrl+N)"; tiklandi => { root.yeni(); } }
+                        AracDugme { simge: Simge.ac; metin: "Aç"; ipucu: "Aç (Ctrl+O)"; tiklandi => { root.ac(); } }
+                        AracDugme { simge: Simge.kaydet; metin: "Kaydet"; ipucu: "Kaydet (Ctrl+S)"; tiklandi => { root.kaydet(); } }
+                        AracDugme { simge: Simge.farkli; metin: "Farklı kaydet"; ipucu: "Farklı kaydet (Ctrl+Shift+S)"; tiklandi => { root.farkli-kaydet(); } }
                         Ayirac { y: (parent.height - self.height) / 2; }
 
-                        AracDugme { metin: "↶"; ipucu: "Geri al (Ctrl+Z)"; tiklandi => { root.komut-ver("geri"); } }
-                        AracDugme { metin: "↷"; ipucu: "Yinele (Ctrl+Shift+Z)"; tiklandi => { root.komut-ver("yinele"); } }
-                        AracDugme { metin: "Kes"; ipucu: "Kes (Ctrl+X)"; tiklandi => { root.komut-ver("kes"); } }
-                        AracDugme { metin: "Kopyala"; ipucu: "Kopyala (Ctrl+C)"; tiklandi => { root.komut-ver("kopyala"); } }
-                        AracDugme { metin: "Yapıştır"; ipucu: "Yapıştır (Ctrl+V)"; tiklandi => { root.komut-ver("yapistir"); } }
+                        AracDugme { simge: Simge.geri; metin: "Geri al"; ipucu: "Geri al (Ctrl+Z)"; tiklandi => { root.komut-ver("geri"); } }
+                        AracDugme { simge: Simge.yinele; metin: "Yinele"; ipucu: "Yinele (Ctrl+Shift+Z)"; tiklandi => { root.komut-ver("yinele"); } }
+                        AracDugme { simge: Simge.kes; metin: "Kes"; ipucu: "Kes (Ctrl+X)"; tiklandi => { root.komut-ver("kes"); } }
+                        AracDugme { simge: Simge.kopyala; metin: "Kopyala"; ipucu: "Kopyala (Ctrl+C)"; tiklandi => { root.komut-ver("kopyala"); } }
+                        AracDugme { simge: Simge.yapistir; metin: "Yapıştır"; ipucu: "Yapıştır (Ctrl+V)"; tiklandi => { root.komut-ver("yapistir"); } }
                         Ayirac { y: (parent.height - self.height) / 2; }
 
                         stil-dugme := AracDugme {
-                            metin: root.stil-adlari[root.ap.stil] + "  ▾";
+                            simge: Simge.stil;
+                            metin: root.stil-adlari[root.ap.stil] + " ▾";
                             ipucu: "Paragraf stili";
-                            min-width: 132px;
+                            min-width: 86px;
                             tiklandi => { stil-menu.show(); }
                         }
                         Ayirac { y: (parent.height - self.height) / 2; }
 
-                        AracDugme { metin: "K"; ipucu: "Kalın (Ctrl+B)"; kalin: true; secili: root.ap.kalin; tiklandi => { root.bicim("kalin", 0); } }
-                        AracDugme { metin: "İ"; ipucu: "İtalik (Ctrl+I)"; italik: true; secili: root.ap.italik; tiklandi => { root.bicim("italik", 0); } }
-                        AracDugme { metin: "A"; ipucu: "Altı çizili (Ctrl+U)"; alti: true; secili: root.ap.alti; tiklandi => { root.bicim("alti", 0); } }
+                        AracDugme { harf: "K"; metin: "Kalın"; ipucu: "Kalın (Ctrl+B)"; kalin: true; secili: root.ap.kalin; tiklandi => { root.bicim("kalin", 0); } }
+                        AracDugme { harf: "İ"; metin: "İtalik"; ipucu: "İtalik (Ctrl+I)"; italik: true; secili: root.ap.italik; tiklandi => { root.bicim("italik", 0); } }
+                        AracDugme { harf: "A"; metin: "Altı çizili"; ipucu: "Altı çizili (Ctrl+U)"; alti: true; secili: root.ap.alti; tiklandi => { root.bicim("alti", 0); } }
                         Ayirac { y: (parent.height - self.height) / 2; }
 
-                        AracDugme { metin: "⇤"; ipucu: "Sola yasla (Ctrl+L)"; secili: root.ap.hiza == 0; tiklandi => { root.bicim("hiza", 0); } }
-                        AracDugme { metin: "↔"; ipucu: "Ortala (Ctrl+E)"; secili: root.ap.hiza == 1; tiklandi => { root.bicim("hiza", 1); } }
-                        AracDugme { metin: "⇥"; ipucu: "Sağa yasla (Ctrl+R)"; secili: root.ap.hiza == 2; tiklandi => { root.bicim("hiza", 2); } }
-                        AracDugme { metin: "☰"; ipucu: "İki yana yasla (Ctrl+J)"; secili: root.ap.hiza == 3; tiklandi => { root.bicim("hiza", 3); } }
+                        AracDugme { simge: Simge.sola; metin: "Sola"; ipucu: "Sola yasla (Ctrl+L)"; secili: root.ap.hiza == 0; tiklandi => { root.bicim("hiza", 0); } }
+                        AracDugme { simge: Simge.orta; metin: "Ortala"; ipucu: "Ortala (Ctrl+E)"; secili: root.ap.hiza == 1; tiklandi => { root.bicim("hiza", 1); } }
+                        AracDugme { simge: Simge.saga; metin: "Sağa"; ipucu: "Sağa yasla (Ctrl+R)"; secili: root.ap.hiza == 2; tiklandi => { root.bicim("hiza", 2); } }
+                        AracDugme { simge: Simge.iki-yana; metin: "İki yana"; ipucu: "İki yana yasla (Ctrl+J)"; secili: root.ap.hiza == 3; tiklandi => { root.bicim("hiza", 3); } }
                         Ayirac { y: (parent.height - self.height) / 2; }
 
-                        AracDugme { metin: "−"; ipucu: "Uzaklaştır (Ctrl+-)"; tiklandi => { root.yakinlastir(-0.1); } }
-                        AracDugme { metin: round(root.olcek * 100) + "%"; ipucu: "Genişliğe sığdır / %100"; min-width: 64px; tiklandi => { root.sigdir(); } }
-                        AracDugme { metin: "+"; ipucu: "Yakınlaştır (Ctrl++)"; tiklandi => { root.yakinlastir(0.1); } }
+                        AracDugme { simge: Simge.uzaklas; metin: "Uzaklaştır"; ipucu: "Uzaklaştır (Ctrl+-)"; tiklandi => { root.yakinlastir(-0.1); } }
+                        AracDugme { simge: Simge.sigdir; metin: "%" + round(root.olcek * 100); ipucu: "Genişliğe sığdır / %100"; tiklandi => { root.sigdir(); } }
+                        AracDugme { simge: Simge.yakinlas; metin: "Yakınlaştır"; ipucu: "Yakınlaştır (Ctrl++)"; tiklandi => { root.yakinlastir(0.1); } }
+                        Ayirac { y: (parent.height - self.height) / 2; }
+
+                        AracDugme {
+                            simge: root.cubuk-altta ? Simge.cubuk-ust : Simge.cubuk-alt;
+                            metin: root.cubuk-altta ? "Çubuk üste" : "Çubuk alta";
+                            ipucu: root.cubuk-altta ? "Araç çubuğunu üste taşı" : "Araç çubuğunu alta taşı";
+                            tiklandi => {
+                                root.cubuk-altta = !root.cubuk-altta;
+                                root.cubuk-konum(root.cubuk-altta);
+                            }
+                        }
                     }
                 }
                 // Sağda gizli düğme kaldığını gösteren solma.
@@ -418,12 +499,13 @@ export component Uygulama inherits BacakPencere {
                     width: 32px;
                     background: @linear-gradient(90deg, BacakTema.yuzey.transparentize(100%) 0%, BacakTema.yuzey 100%);
                 }
-                Rectangle { y: parent.height - 1px; height: 1px; background: BacakTema.cizgi; }
+                Rectangle { y: root.cubuk-altta ? 0 : parent.height - 1px; height: 1px; background: BacakTema.cizgi; }
             }
 
             // ------------------------------------------------ sayfa
             kaydirma := ScrollView {
-                vertical-stretch: 1;
+                y: root.cubuk-altta ? 0 : root.cubuk-boy;
+                height: parent.height - root.cubuk-boy - root.durum-boy;
                 changed visible-height => { root.goster(root.imlec-sayfa-y, root.imlec-boy); }
                 content-width: max(self.visible-width, root.sayfa-genislik + 64px);
                 content-height: sayfa.height + 64px;
@@ -589,7 +671,8 @@ export component Uygulama inherits BacakPencere {
             // ------------------------------------------------ durum çubuğu
             Rectangle {
                 background: BacakTema.yuzey;
-                height: 28px;
+                y: parent.height - self.height;
+                height: root.durum-boy;
                 Rectangle { y: 0; height: 1px; background: BacakTema.cizgi; }
                 HorizontalLayout {
                     padding-left: BacakTema.dolgu;
@@ -615,8 +698,9 @@ export component Uygulama inherits BacakPencere {
     }
 
     stil-menu := PopupWindow {
-        x: stil-dugme.absolute-position.x;
-        y: BacakTema.dokunma + 12px;
+        x: min(stil-dugme.absolute-position.x, root.width - self.width - 4px);
+        // Çubuk alttaysa menü yukarı açılır.
+        y: root.cubuk-altta ? root.height - root.durum-boy - root.cubuk-boy - 6 * 52px - 8px - 4px : root.cubuk-boy + 4px;
         width: 240px;
         Rectangle {
             background: BacakTema.yuzey;
@@ -681,22 +765,22 @@ export component Uygulama inherits BacakPencere {
                     SeritDugme { metin: "K"; ipucu: "Kalın"; kalin: true; secili: root.ap.kalin; tiklandi => { root.bicim("kalin", 0); } }
                     SeritDugme { metin: "İ"; ipucu: "İtalik"; italik: true; secili: root.ap.italik; tiklandi => { root.bicim("italik", 0); } }
                     SeritDugme { metin: "A"; ipucu: "Altı çizili"; alti: true; secili: root.ap.alti; tiklandi => { root.bicim("alti", 0); } }
-                    SeritDugme { metin: "⇤"; ipucu: "Sola yasla"; secili: root.ap.hiza == 0; tiklandi => { root.bicim("hiza", 0); } }
-                    SeritDugme { metin: "↔"; ipucu: "Ortala"; secili: root.ap.hiza == 1; tiklandi => { root.bicim("hiza", 1); } }
-                    SeritDugme { metin: "⇥"; ipucu: "Sağa yasla"; secili: root.ap.hiza == 2; tiklandi => { root.bicim("hiza", 2); } }
+                    SeritDugme { simge: Simge.sola; ipucu: "Sola yasla"; secili: root.ap.hiza == 0; tiklandi => { root.bicim("hiza", 0); } }
+                    SeritDugme { simge: Simge.orta; ipucu: "Ortala"; secili: root.ap.hiza == 1; tiklandi => { root.bicim("hiza", 1); } }
+                    SeritDugme { simge: Simge.saga; ipucu: "Sağa yasla"; secili: root.ap.hiza == 2; tiklandi => { root.bicim("hiza", 2); } }
                 }
                 MenuAyirac { }
 
                 if root.menu-sayfa == 0: VerticalLayout {
-                    MenuSatiri { simge: "✂"; metin: "Kes"; sag: "Ctrl+X"; etkin: root.secim-var; tiklandi => { root.menu-komut("kes"); } }
-                    MenuSatiri { simge: "⧉"; metin: "Kopyala"; sag: "Ctrl+C"; etkin: root.secim-var; tiklandi => { root.menu-komut("kopyala"); } }
-                    MenuSatiri { simge: "⎘"; metin: "Yapıştır"; sag: "Ctrl+V"; tiklandi => { root.menu-komut("yapistir"); } }
+                    MenuSatiri { simge: Simge.kes; metin: "Kes"; sag: "Ctrl+X"; etkin: root.secim-var; tiklandi => { root.menu-komut("kes"); } }
+                    MenuSatiri { simge: Simge.kopyala; metin: "Kopyala"; sag: "Ctrl+C"; etkin: root.secim-var; tiklandi => { root.menu-komut("kopyala"); } }
+                    MenuSatiri { simge: Simge.yapistir; metin: "Yapıştır"; sag: "Ctrl+V"; tiklandi => { root.menu-komut("yapistir"); } }
                     MenuAyirac { }
-                    MenuSatiri { simge: "▣"; metin: "Tümünü seç"; sag: "Ctrl+A"; tiklandi => { root.menu-komut("tumu"); } }
+                    MenuSatiri { simge: Simge.tumu; metin: "Tümünü seç"; sag: "Ctrl+A"; tiklandi => { root.menu-komut("tumu"); } }
                     MenuAyirac { }
-                    MenuSatiri { simge: "¶"; metin: "Stiller"; sag: root.stil-adlari[root.ap.stil] + "  ▸"; tiklandi => { root.menu-sayfa = 1; } }
+                    MenuSatiri { simge: Simge.stil; metin: "Stiller"; sag: root.stil-adlari[root.ap.stil] + "  ▸"; tiklandi => { root.menu-sayfa = 1; } }
                     MenuSatiri {
-                        simge: "•";
+                        simge: Simge.madde;
                         metin: "Madde işareti";
                         secili: root.ap.stil == 5;
                         tiklandi => {
@@ -705,14 +789,14 @@ export component Uygulama inherits BacakPencere {
                         }
                     }
                     MenuAyirac { }
-                    MenuSatiri { simge: "↶"; metin: "Geri al"; sag: "Ctrl+Z"; tiklandi => { root.menu-komut("geri"); } }
-                    MenuSatiri { simge: "↷"; metin: "Yinele"; sag: "Ctrl+Shift+Z"; tiklandi => { root.menu-komut("yinele"); } }
+                    MenuSatiri { simge: Simge.geri; metin: "Geri al"; sag: "Ctrl+Z"; tiklandi => { root.menu-komut("geri"); } }
+                    MenuSatiri { simge: Simge.yinele; metin: "Yinele"; sag: "Ctrl+Shift+Z"; tiklandi => { root.menu-komut("yinele"); } }
                 }
 
                 if root.menu-sayfa == 1: VerticalLayout {
-                    MenuSatiri { simge: "‹"; metin: "Geri"; tiklandi => { root.menu-sayfa = 0; } }
+                    MenuSatiri { simge: Simge.geri; metin: "Geri"; tiklandi => { root.menu-sayfa = 0; } }
                     for ad[k] in root.stil-adlari: MenuSatiri {
-                        simge: k == root.ap.stil ? "✓" : "";
+                        simge: k == root.ap.stil ? Simge.tamam : Simge.bos;
                         metin: ad;
                         secili: k == root.ap.stil;
                         tiklandi => {
