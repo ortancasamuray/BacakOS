@@ -2,6 +2,14 @@
 // SPDX-FileCopyrightText: 2026 Anadolu Panteri <bilgi@anadolupanteri.org.tr>
 //
 // The visual language: one global of colours plus the primitives built on it.
+//
+// Touch first. kur runs on classroom touch boards as often as on a desk with a
+// mouse, so every primitive here is sized for a fingertip: nothing tappable is
+// shorter than `Theme.touch`, there are no drop-down menus (a ComboBox popup is
+// a row of 30 px targets on a 1080p board), and a whole row — not a 16 px box
+// inside it — toggles a switch. On a mouse the same layout simply looks roomy.
+
+import { ListView } from "std-widgets.slint";
 
 /// A single global, flipped from Rust with `ui.global::<Theme>().set_dark(..)`.
 /// Every colour in the app derives from here, so dark mode is one assignment.
@@ -19,11 +27,24 @@ export global Theme {
     out property <color> warning:   #f59e0b;
     out property <color> success:   #22c55e;
     /// The BIOS boot partition's disk-bar colour. Distinct from every
-    /// RoleChoice colour since BIOS boot is never a combo-box option.
+    /// RoleChoice colour since BIOS boot is never a role option.
     out property <color> boot:      #8b5cf6;
 
-    out property <length> radius: 10px;
-    out property <length> gap: 16px;
+    out property <length> radius: 12px;
+    out property <length> gap: 18px;
+    /// Minimum height of anything a finger has to hit (~9 mm on a 1080p
+    /// 65" board at scale 1, comfortably above the 48 px guideline).
+    out property <length> touch: 60px;
+    out property <length> font-body: 17px;
+    out property <length> font-label: 14px;
+
+    /// The colour a segment/role kind renders as. Indices mirror
+    /// `MainWindow.partition-roles`: 0 unused, 1 root, 2 ESP, 3 swap, 4 delete.
+    /// 5 is BIOS boot — not a role option, so it has no `RoleChoice` index of
+    /// its own; only the automatic-plan renderer uses it.
+    public pure function role-color(kind: int) -> color {
+        kind == 1 ? accent : (kind == 2 ? success : (kind == 3 ? warning : (kind == 4 ? danger : (kind == 5 ? boot : border))))
+    }
 }
 
 export component Card inherits Rectangle {
@@ -36,25 +57,33 @@ export component Card inherits Rectangle {
 export component Heading inherits VerticalLayout {
     in property <string> title;
     in property <string> subtitle;
-    spacing: 4px;
+    spacing: 6px;
 
     Text {
         text: title;
         color: Theme.text;
-        font-size: 24px;
+        font-size: 30px;
         font-weight: 700;
     }
     Text {
         text: subtitle;
         color: Theme.text-dim;
-        font-size: 13px;
+        font-size: 16px;
         wrap: word-wrap;
     }
 }
 
-/// A one-line notice, collapsing to nothing when `text` is empty.
-/// `kind`: 0 = neutral, 1 = warning, 2 = error, 3 = success.
-export component Notice inherits Rectangle {
+/// Small caption above a field or list.
+export component Label inherits Text {
+    color: Theme.text-dim;
+    font-size: Theme.font-label;
+    font-weight: 600;
+}
+
+/// A notice that collapses to nothing when `text` is empty and grows to fit
+/// wrapped text otherwise. `kind`: 0 = neutral, 1 = warning, 2 = error,
+/// 3 = success.
+export component Notice inherits VerticalLayout {
     in property <string> text;
     in property <int> kind;
 
@@ -62,20 +91,322 @@ export component Notice inherits Rectangle {
         ? Theme.danger
         : (kind == 1 ? Theme.warning : (kind == 3 ? Theme.success : Theme.text-dim));
 
-    visible: text != "";
-    height: text == "" ? 0px : 36px;
-    border-radius: 6px;
-    background: tint.with-alpha(0.12);
+    // A conditional child (not `visible:`) so an empty notice takes no space:
+    // invisible elements still occupy their slot in a Slint layout.
+    if root.text != "": Rectangle {
+        border-radius: 8px;
+        background: root.tint.with-alpha(0.14);
+
+        HorizontalLayout {
+            padding: 14px;
+            Text {
+                text: root.text;
+                color: root.tint;
+                font-size: 15px;
+                vertical-alignment: center;
+                wrap: word-wrap;
+            }
+        }
+    }
+}
+
+/// A finger-sized push button. `primary` fills it with the accent colour,
+/// `danger` with red; otherwise it is an outlined surface button.
+export component TouchButton inherits Rectangle {
+    in property <string> text;
+    in property <bool> primary;
+    in property <bool> danger;
+    in property <bool> enabled: true;
+    callback clicked();
+
+    property <bool> filled: primary || danger;
+    property <color> base: danger ? Theme.danger : (primary ? Theme.accent : Theme.surface);
+
+    min-width: 64px;
+    height: Theme.touch;
+    border-radius: Theme.radius;
+    border-width: filled ? 0px : 1px;
+    border-color: Theme.border;
+    background: !enabled
+        ? Theme.border.with-alpha(0.45)
+        : (ta.pressed ? (filled ? base.darker(0.25) : Theme.accent.with-alpha(0.22)) : base);
+    animate background { duration: 90ms; }
+
+    ta := TouchArea {
+        enabled: root.enabled;
+        clicked => { root.clicked(); }
+    }
+
+    HorizontalLayout {
+        padding-left: 26px;
+        padding-right: 26px;
+        Text {
+            text: root.text;
+            font-size: 18px;
+            font-weight: 600;
+            color: !root.enabled ? Theme.text-dim : (root.filled ? #ffffff : Theme.text);
+            horizontal-alignment: center;
+            vertical-alignment: center;
+        }
+    }
+}
+
+/// A whole-row on/off switch. It does not flip itself: it reports the wanted
+/// state through `toggled` and the owner decides, so a `checked` bound to a
+/// model row (the partition list) is never broken by a local assignment.
+export component ToggleRow inherits Rectangle {
+    in property <string> text;
+    in property <bool> checked;
+    in property <bool> enabled: true;
+    callback toggled(bool);
+
+    min-height: Theme.touch;
+    border-radius: Theme.radius;
+    background: ta.pressed ? Theme.accent.with-alpha(0.12) : transparent;
+
+    ta := TouchArea {
+        enabled: root.enabled;
+        clicked => { root.toggled(!root.checked); }
+    }
+
+    HorizontalLayout {
+        padding-left: 4px;
+        padding-right: 8px;
+        spacing: 16px;
+
+        VerticalLayout {
+            alignment: center;
+            Rectangle {
+                width: 60px;
+                height: 34px;
+                border-radius: 17px;
+                background: !root.enabled
+                    ? Theme.border.with-alpha(0.5)
+                    : (root.checked ? Theme.accent : Theme.border);
+                animate background { duration: 120ms; }
+
+                Rectangle {
+                    width: 28px;
+                    height: 28px;
+                    y: 3px;
+                    x: root.checked ? parent.width - self.width - 3px : 3px;
+                    border-radius: 14px;
+                    background: root.enabled ? #ffffff : Theme.text-dim;
+                    animate x { duration: 120ms; easing: ease-out; }
+                }
+            }
+        }
+
+        Text {
+            text: root.text;
+            color: root.enabled ? Theme.text : Theme.text-dim;
+            font-size: Theme.font-body;
+            vertical-alignment: center;
+            wrap: word-wrap;
+            horizontal-stretch: 1;
+        }
+    }
+}
+
+/// One option of a segmented choice: a row of these replaces a ComboBox.
+export component Chip inherits Rectangle {
+    in property <string> text;
+    in property <bool> selected;
+    in property <color> tint: Theme.accent;
+    callback clicked();
+
+    /// "Unused" is tinted with the border colour; white on it is unreadable.
+    property <bool> pale: tint == Theme.border;
+
+    min-width: 72px;
+    min-height: Theme.touch;
+    horizontal-stretch: 1;
+    border-radius: Theme.radius;
+    border-width: selected ? 2px : 1px;
+    border-color: selected ? tint : Theme.border;
+    background: selected ? (pale ? tint : tint.with-alpha(0.85)) : (ta.pressed ? tint.with-alpha(0.22) : Theme.surface);
+    animate background { duration: 90ms; }
+
+    ta := TouchArea { clicked => { root.clicked(); } }
 
     HorizontalLayout {
         padding-left: 10px;
         padding-right: 10px;
         Text {
             text: root.text;
-            color: tint;
-            font-size: 12px;
+            color: root.selected && !root.pale ? #ffffff : Theme.text;
+            font-size: 16px;
+            font-weight: root.selected ? 700 : 500;
+            horizontal-alignment: center;
             vertical-alignment: center;
-            wrap: word-wrap;
+            overflow: elide;
         }
+    }
+}
+
+/// A large single-line text field. Tapping anywhere on it focuses the input,
+/// which makes the compositor's on-screen keyboard appear (text-input-v3).
+/// `secret` turns it into a password field with a show/hide button — on an
+/// on-screen keyboard a typo is easy and invisible otherwise.
+export component Field inherits Rectangle {
+    in property <string> placeholder;
+    in-out property <string> text;
+    in property <InputType> input-type: InputType.text;
+    in property <bool> secret;
+    callback edited(string);
+
+    property <bool> revealed;
+
+    height: Theme.touch;
+    border-radius: Theme.radius;
+    background: Theme.surface;
+    border-width: ti.has-focus ? 2px : 1px;
+    border-color: ti.has-focus ? Theme.accent : Theme.border;
+
+    TouchArea {
+        mouse-cursor: MouseCursor.text;
+        clicked => { ti.focus(); }
+    }
+
+    HorizontalLayout {
+        padding-left: 18px;
+        padding-right: root.secret ? 6px : 18px;
+        spacing: 8px;
+
+        Rectangle {
+            horizontal-stretch: 1;
+            clip: true;
+
+            Text {
+                width: parent.width;
+                height: parent.height;
+                visible: root.text == "";
+                text: root.placeholder;
+                color: Theme.text-dim;
+                font-size: 19px;
+                vertical-alignment: center;
+            }
+            ti := TextInput {
+                width: parent.width;
+                height: parent.height;
+                text <=> root.text;
+                input-type: root.secret && !root.revealed ? InputType.password : root.input-type;
+                single-line: true;
+                font-size: 19px;
+                color: Theme.text;
+                selection-background-color: Theme.accent.with-alpha(0.4);
+                vertical-alignment: center;
+                edited => { root.edited(self.text); }
+            }
+        }
+
+        if root.secret: Rectangle {
+            width: 92px;
+            y: 6px;
+            height: parent.height - 12px;
+            border-radius: Theme.radius - 4px;
+            background: eye.pressed ? Theme.accent.with-alpha(0.22) : transparent;
+
+            eye := TouchArea { clicked => { root.revealed = !root.revealed; } }
+            Text {
+                text: root.revealed ? "Gizle" : "Göster";
+                color: Theme.accent;
+                font-size: 15px;
+                font-weight: 600;
+                horizontal-alignment: center;
+                vertical-alignment: center;
+            }
+        }
+    }
+}
+
+/// A finger-scrollable list of large rows with one selected entry; replaces a
+/// ComboBox. It keeps the selection in view: when the list first gets its
+/// size, and whenever the owner changes `current-index` (a locale change
+/// re-deriving the keymap, a time zone search) it scrolls the row into the
+/// upper third.
+export component ChoiceList inherits Card {
+    in property <[string]> model;
+    in property <int> current-index: -1;
+    callback selected(int);
+
+    property <length> row-h: Theme.touch;
+
+    function reveal() {
+        if (root.current-index < 0 || lv.visible-height <= 0px) {
+            return;
+        }
+        let top = root.current-index * root.row-h;
+        let shown = -lv.viewport-y;
+        if (top >= shown && top + root.row-h <= shown + lv.visible-height) {
+            return;
+        }
+        let max-scroll = Math.max(0px, root.model.length * root.row-h - lv.visible-height);
+        lv.viewport-y = -Math.clamp(top - lv.visible-height / 3, 0px, max-scroll);
+    }
+
+    changed current-index => { root.reveal(); }
+    changed model => { root.reveal(); }
+
+    clip: true;
+
+    lv := ListView {
+        changed visible-height => { root.reveal(); }
+
+        for item[i] in root.model: Rectangle {
+            height: root.row-h;
+            background: i == root.current-index
+                ? Theme.accent.with-alpha(0.18)
+                : (row-ta.pressed ? Theme.border.with-alpha(0.6) : transparent);
+
+            row-ta := TouchArea { clicked => { root.selected(i); } }
+
+            HorizontalLayout {
+                padding-left: 20px;
+                padding-right: 20px;
+                spacing: 12px;
+                Text {
+                    text: item;
+                    color: i == root.current-index ? Theme.accent : Theme.text;
+                    font-size: Theme.font-body;
+                    font-weight: i == root.current-index ? 700 : 400;
+                    vertical-alignment: center;
+                    horizontal-stretch: 1;
+                    overflow: elide;
+                }
+                Text {
+                    text: i == root.current-index ? "✓" : "";
+                    color: Theme.accent;
+                    font-size: 20px;
+                    vertical-alignment: center;
+                }
+            }
+
+            Rectangle {
+                y: parent.height - 1px;
+                height: 1px;
+                background: Theme.border.with-alpha(0.5);
+            }
+        }
+    }
+}
+
+/// A thick progress bar (the stock one is a 6 px hairline).
+export component ProgressBar inherits Rectangle {
+    in property <float> progress;
+    in property <color> tint: Theme.accent;
+
+    height: 14px;
+    border-radius: 7px;
+    background: Theme.border;
+    clip: true;
+
+    Rectangle {
+        x: 0px;
+        width: parent.width * Math.clamp(root.progress, 0, 1);
+        height: parent.height;
+        border-radius: 7px;
+        background: root.tint;
+        animate width { duration: 250ms; }
     }
 }

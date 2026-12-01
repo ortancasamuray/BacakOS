@@ -4,8 +4,7 @@
 // The wizard shell: sidebar, page switcher, action bar. It owns no data of its
 // own — every property here is forwarded to a page in `pages.slint`.
 
-import { Button } from "std-widgets.slint";
-import { Theme } from "theme.slint";
+import { Theme, TouchButton } from "theme.slint";
 import { StepModel, DiskModel, PartitionModel, SegmentModel, GapModel, PlannedCreateModel } from "models.slint";
 import {
     StepRow, LanguagePage, TimezonePage, DiskPage, UserPage, InstallPage
@@ -17,10 +16,10 @@ export { Theme, StepModel, DiskModel, PartitionModel, SegmentModel, GapModel, Pl
 
 export component MainWindow inherits Window {
     title: "BacakOS Kurulum";
-    preferred-width: 980px;
-    preferred-height: 680px;
-    min-width: 840px;
-    min-height: 600px;
+    preferred-width: 1280px;
+    preferred-height: 800px;
+    min-width: 960px;
+    min-height: 640px;
     background: Theme.bg;
 
     // -- Navigation state
@@ -93,31 +92,34 @@ export component MainWindow inherits Window {
     HorizontalLayout {
         // --- Sidebar
         Rectangle {
-            width: 240px;
+            width: 270px;
             background: Theme.sidebar;
 
             VerticalLayout {
-                padding: 20px;
+                padding: 22px;
                 spacing: 6px;
 
                 Text {
                     text: "BacakOS";
                     color: Theme.text;
-                    font-size: 20px;
+                    font-size: 26px;
                     font-weight: 800;
                 }
                 Text {
                     text: "Debian 13 · Trixie";
                     color: Theme.text-dim;
-                    font-size: 12px;
+                    font-size: 14px;
                 }
-                Rectangle { height: 20px; }
+                Rectangle { height: 24px; }
 
+                // The whole 64 px row is the hit target, not just its label.
                 for step[i] in steps: StepRow {
                     step: step;
+                    number: i + 1;
                     active: i == root.current-step;
-                    reachable: i <= root.max-reachable;
-                    TouchArea {
+                    reachable: i <= root.max-reachable && !root.install-running;
+                    pressed: step-ta.pressed;
+                    step-ta := TouchArea {
                         enabled: i <= root.max-reachable && !root.install-running;
                         clicked => { root.step-selected(i); }
                     }
@@ -128,7 +130,7 @@ export component MainWindow inherits Window {
                 Text {
                     text: "sürüm 0.1.0";
                     color: Theme.text-dim;
-                    font-size: 11px;
+                    font-size: 13px;
                 }
             }
         }
@@ -136,7 +138,7 @@ export component MainWindow inherits Window {
         // --- Content
         VerticalLayout {
             horizontal-stretch: 1;
-            padding: 28px;
+            padding: 32px;
             spacing: Theme.gap;
 
             if current-step == 0: LanguagePage {
@@ -203,15 +205,17 @@ export component MainWindow inherits Window {
 
             // The final page owns its own action bar, so hide the shell's.
             if current-step < 4: HorizontalLayout {
-                spacing: 8px;
-                Button {
-                    text: "Geri";
+                spacing: 12px;
+                TouchButton {
+                    min-width: 180px;
+                    text: "‹  Geri";
                     enabled: root.current-step > 0;
                     clicked => { root.back-clicked(); }
                 }
                 Rectangle { horizontal-stretch: 1; }
-                Button {
-                    text: "İleri";
+                TouchButton {
+                    min-width: 220px;
+                    text: "İleri  ›";
                     primary: true;
                     enabled: root.can-advance;
                     clicked => { root.next-clicked(); }
