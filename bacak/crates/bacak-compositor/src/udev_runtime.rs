@@ -673,6 +673,13 @@ pub fn run() -> Result<()> {
         // clients that connect through them as sandboxed.
         drain_security_listeners(&event_loop.handle(), &mut loop_data);
         loop_data.display.dispatch_clients(&mut loop_data.state)?;
+        // Drop dead popups from the PopupManager. Without this a client popup
+        // closed while it held a grab (a GTK menu or popover, a context menu)
+        // stays in smithay's grab list: the PopupKeyboardGrab never ends and
+        // ignores every later keyboard-focus change — new windows and touched
+        // windows never got the keyboard, nor the clipboard offer, so text
+        // copied in one app couldn't be pasted into another.
+        loop_data.state.popups.cleanup();
         loop_data.display.flush_clients()?;
 
         // Spawn the session startup client ($BACAK_STARTUP, e.g. the BDM greeter)

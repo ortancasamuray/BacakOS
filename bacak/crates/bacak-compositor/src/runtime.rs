@@ -420,6 +420,9 @@ pub fn run() -> Result<()> {
 
             // ----- 5. dispatch + flush wayland events -----------------------
             display.dispatch_clients(&mut state)?;
+            // Drop dead popups so a closed menu's keyboard grab ends (see the
+            // udev backend for the whole story).
+            state.popups.cleanup();
             display.flush_clients()?;
 
             // ----- 5b. refresh Overview window snapshots --------------------

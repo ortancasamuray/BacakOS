@@ -2013,11 +2013,19 @@ impl BacakState {
     /// idea of being the active window — stayed wherever it was.
     pub fn focus_window_at_touch(&mut self, x: f32, y: f32) {
         let Some(id) = self.wm.hit_test(x, y) else { return };
-        if self.wm.get(id).is_ok_and(|w| w.focused) {
+        let surface = self.surface_for_window(id);
+        // Compare with the real keyboard focus, not the WM's flag: the two can
+        // part (a window opened while a popup grab held the keyboard is WM-
+        // focused but never got it), and then a touch must still hand it over.
+        let has_keyboard = self
+            .seat
+            .get_keyboard()
+            .and_then(|k| k.current_focus())
+            .is_some_and(|f| Some(&f) == surface.as_ref());
+        if has_keyboard && self.wm.get(id).is_ok_and(|w| w.focused) {
             return;
         }
         let _ = self.wm.focus(id);
-        let surface = self.surface_for_window(id);
         self.set_keyboard_focus(surface);
     }
 
