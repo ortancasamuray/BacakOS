@@ -65,10 +65,11 @@ pub fn is_drawing_app(app_id: &str) -> bool {
 /// Apps that handle a long press themselves, so the compositor's long-press
 /// selection (word select + Copy/Paste menu) stays out: Altay picks files,
 /// Rüzgar offers copy link / copy / paste for what's under the finger (the
-/// compositor's mouse-emulated selection would follow the link instead).
+/// compositor's mouse-emulated selection would follow the link instead),
+/// Yazıt selects the word and opens its own Office-style context menu.
 pub fn owns_long_press(app_id: &str) -> bool {
     let a = app_id.to_ascii_lowercase();
-    a.contains("altay") || a == "tr.org.anadolupanteri.ruzgar"
+    a.contains("altay") || a == "tr.org.anadolupanteri.ruzgar" || a == "yazit"
 }
 
 impl DockEdge {
@@ -592,6 +593,7 @@ mod tests {
     fn apps_owning_long_press() {
         assert!(owns_long_press("altay"));
         assert!(owns_long_press("tr.org.anadolupanteri.Ruzgar"));
+        assert!(owns_long_press("yazit"));
         assert!(!owns_long_press("tahta"));
         assert!(!owns_long_press("firefox-esr"));
     }

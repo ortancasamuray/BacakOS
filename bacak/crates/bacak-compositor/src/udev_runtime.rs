@@ -778,7 +778,7 @@ pub fn run() -> Result<()> {
         if let Some(crate::gestures::SelectionGesture::LongPress { x, y }) =
             loop_data.state.selection_recognizer.tick(now_ms)
         {
-            // Altay ve Rüzgar uzun basışı kendileri yönetir (bkz. owns_long_press).
+            // Altay, Rüzgar ve Yazıt uzun basışı kendileri yönetir (bkz. owns_long_press).
             let touched_owns = loop_data
                 .state
                 .wm
