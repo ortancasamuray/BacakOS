@@ -262,6 +262,9 @@ fn wpa_cli(dev: &str, args: &[&str]) -> Option<String> {
 /// SSID of the currently-associated Wi-Fi network, if any.
 pub fn wifi_ssid() -> Option<String> {
     let dev = wifi_device_sysfs()?;
+    if nm_manages(&dev) {
+        return nm_wifi_list(&dev, false).into_iter().find(|n| n.active).map(|n| n.ssid);
+    }
     let out = wpa_cli(&dev, &["status"])?;
     for line in out.lines() {
         if let Some(v) = line.strip_prefix("ssid=") {
@@ -309,9 +312,71 @@ fn parse_wpa_scan(out: &str, active_ssid: Option<&str>) -> Vec<WifiNet> {
     nets
 }
 
-/// Return wpa_supplicant's cached scan results instantly.
+/// Split one line of nmcli terse (`-t`) output on unescaped `:`; nmcli writes
+/// a `:` or `\` inside a value as `\:` / `\\`.
+fn nm_terse_fields(line: &str) -> Vec<String> {
+    let mut fields = vec![String::new()];
+    let mut chars = line.chars();
+    while let Some(c) = chars.next() {
+        match c {
+            '\\' => {
+                if let Some(n) = chars.next() {
+                    fields.last_mut().unwrap().push(n);
+                }
+            }
+            ':' => fields.push(String::new()),
+            _ => fields.last_mut().unwrap().push(c),
+        }
+    }
+    fields
+}
+
+/// Parse `nmcli -t -f ACTIVE,SIGNAL,SECURITY,SSID device wifi list`. NM lists
+/// every BSSID; one row per SSID is kept, with the strongest signal.
+fn parse_nm_scan(out: &str) -> Vec<WifiNet> {
+    let mut nets: Vec<WifiNet> = Vec::new();
+    for line in out.lines() {
+        let f = nm_terse_fields(line);
+        if f.len() < 4 { continue; }
+        let ssid = f[3..].join(":");
+        if ssid.is_empty() { continue; }
+        let active = f[0] == "yes";
+        let signal = f[1].trim().parse::<u8>().unwrap_or(0).min(100);
+        let sec = f[2].trim();
+        let secured = !sec.is_empty() && sec != "--";
+        match nets.iter_mut().find(|n| n.ssid == ssid) {
+            Some(n) => {
+                n.signal = n.signal.max(signal);
+                n.active |= active;
+                n.secured |= secured;
+            }
+            None => nets.push(WifiNet { ssid, signal, secured, active }),
+        }
+    }
+    nets.sort_by(|a, b| b.active.cmp(&a.active).then(b.signal.cmp(&a.signal)));
+    nets
+}
+
+/// NetworkManager's scan list for `dev`. Unlike the wpa_supplicant socket
+/// (readable only by the `netdev` group) this works for every session user.
+fn nm_wifi_list(dev: &str, rescan: bool) -> Vec<WifiNet> {
+    let rescan = if rescan { "auto" } else { "no" };
+    capture(
+        NMCLI,
+        &["-t", "-f", "ACTIVE,SIGNAL,SECURITY,SSID", "device", "wifi", "list",
+          "ifname", dev, "--rescan", rescan],
+    )
+    .map(|out| parse_nm_scan(&out))
+    .unwrap_or_default()
+}
+
+/// The cached scan list, instantly (NetworkManager when it manages the
+/// device, else wpa_supplicant).
 pub fn wifi_scan_cached() -> Vec<WifiNet> {
     let Some(dev) = wifi_device_sysfs() else { return Vec::new() };
+    if nm_manages(&dev) {
+        return nm_wifi_list(&dev, false);
+    }
     let active = wifi_ssid();
     wpa_cli(&dev, &["scan_results"])
         .map(|out| parse_wpa_scan(&out, active.as_deref()))
@@ -321,7 +386,11 @@ pub fn wifi_scan_cached() -> Vec<WifiNet> {
 /// Ask wpa_supplicant to start a background scan. Best-effort.
 pub fn wifi_rescan_trigger() {
     if let Some(dev) = wifi_device_sysfs() {
-        let _ = wpa_cli(&dev, &["scan"]);
+        if nm_manages(&dev) {
+            run_ok(NMCLI, &["device", "wifi", "rescan", "ifname", &dev]);
+        } else {
+            let _ = wpa_cli(&dev, &["scan"]);
+        }
     }
 }
 
@@ -1063,6 +1132,22 @@ pub fn datetime() -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn nm_scan_is_parsed_deduped_and_unescaped() {
+        let out = "no:82:WPA2:NET_WIFI\n\
+                   yes:60:WPA2:NET_WIFI_5G\n\
+                   no:40:WPA2:NET_WIFI\n\
+                   no:25::fatih\n\
+                   no:30:--:a\\:b\\\\c\n\
+                   no:50:WPA2:\n";
+        let nets = parse_nm_scan(out);
+        let names: Vec<&str> = nets.iter().map(|n| n.ssid.as_str()).collect();
+        assert_eq!(names, ["NET_WIFI_5G", "NET_WIFI", "a:b\\c", "fatih"]);
+        assert!(nets[0].active && nets[0].secured);
+        assert_eq!(nets[1].signal, 82);
+        assert!(!nets[2].secured && !nets[3].secured);
+    }
 
     #[test]
     fn static_address_defaults_to_a_slash_24() {
