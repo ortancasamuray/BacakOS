@@ -19,7 +19,7 @@ priority   = "optional"
 extended-description = """\
 Yeni kullanıcı hesapları (canlı ISO kullanıcısı dahil) için BacakOS
 varsayılan masaüstü ayarlarını kurar: dock açık ve altay/Rüzgar/
-libreoffice-startcenter/bacak-belge/tahta sabitlenmiş, BacakOS marka duvar
+bacak-belge/tahta sabitlenmiş, BacakOS marka duvar
 kağıdı, BacakOS ikon teması, ve Firefox anasayfası www.eba.gov.tr.
 /etc/skel/.config/bacak/compositor.json olarak kurulur — adduser bunu
 her yeni kullanıcının ev dizinine kopyalar. Firefox anasayfası ise

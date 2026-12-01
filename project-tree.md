@@ -171,9 +171,10 @@ sudo pkill bacak-compositor
 ## Kurulu Uygulamalar / Dock
 
 Dock'ta varsayılan sabitlenmiş uygulamalar:
-- `firefox-esr` — Tarayıcı
-- `libreoffice-startcenter` — Ofis
+- `altay` — Dosya yöneticisi
+- `tr.org.anadolupanteri.Ruzgar` — Rüzgar web tarayıcı
 - `bacak-belge` — Belge görüntüleyici
+- `tahta` — Dijital tahta
 
 Compositor'un dock düğmeleri (sentinel):
 - Uygulama başlatıcı (`\u{1}bacak:apps`)
