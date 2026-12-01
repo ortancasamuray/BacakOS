@@ -229,6 +229,16 @@ pub fn configure(config: &Config, cancel: &Cancel, on: &mut Reporter) -> Result<
 
 pub fn account(config: &Config, cancel: &Cancel, on: &mut Reporter) -> Result<()> {
     let account = &config.account;
+    // `netdev` lets the session read the wpa_supplicant socket (the Wi-Fi
+    // list). Groups the target lacks are dropped: `useradd --groups` fails
+    // outright on an unknown one.
+    let etc_group = std::fs::read_to_string(format!("{TARGET}/etc/group")).unwrap_or_default();
+    let have: Vec<&str> = etc_group.lines().filter_map(|l| l.split(':').next()).collect();
+    let groups = ["sudo", "audio", "video", "plugdev", "netdev"]
+        .into_iter()
+        .filter(|g| *g == "sudo" || have.contains(g))
+        .collect::<Vec<_>>()
+        .join(",");
 
     cmd::chroot(
         TARGET,
@@ -238,7 +248,7 @@ pub fn account(config: &Config, cancel: &Cancel, on: &mut Reporter) -> Result<()
             "--shell",
             "/bin/bash",
             "--groups",
-            "sudo,audio,video,plugdev",
+            &groups,
             &account.username,
         ],
         cancel,

@@ -16,8 +16,10 @@ use zeroize::Zeroizing;
 /// Human accounts live in this uid range (Debian `adduser` defaults).
 const UID_MIN: u32 = 1000;
 const UID_MAX: u32 = 59999;
-/// Supplementary groups for a new desktop user. Never `sudo`.
-const DESKTOP_GROUPS: &str = "audio,video,plugdev";
+/// Supplementary groups for a new desktop user. Never `sudo`. `netdev` lets
+/// the session read the wpa_supplicant socket (Wi-Fi list); it is only added
+/// where it exists, since `useradd --groups` fails on an unknown group.
+const DESKTOP_GROUPS: &[&str] = &["audio", "video", "plugdev", "netdev"];
 const ADMIN_GROUPS: &[&str] = &["sudo", "wheel", "admin", "root"];
 /// A pending Bacak Onay secret expires if the phone never confirms it.
 const PENDING_TTL_SECS: u64 = 600;
@@ -52,6 +54,13 @@ fn read_passwd() -> Vec<Passwd> {
             })
         })
         .collect()
+}
+
+/// The [`DESKTOP_GROUPS`] that exist on this machine, comma-separated.
+fn desktop_groups() -> String {
+    let etc = std::fs::read_to_string("/etc/group").unwrap_or_default();
+    let have: Vec<&str> = etc.lines().filter_map(|l| l.split(':').next()).collect();
+    DESKTOP_GROUPS.iter().filter(|g| have.contains(g)).copied().collect::<Vec<_>>().join(",")
 }
 
 fn admin_members() -> Vec<String> {
@@ -169,9 +178,10 @@ pub async fn create_account(user: &str, full_name: &str, password: &str, change_
     }
     // GECOS: no ':' or ',' (field separators) and no control characters.
     let gecos: String = full_name.chars().filter(|c| !matches!(c, ':' | ',') && !c.is_control()).take(64).collect();
+    let groups = desktop_groups();
     run(
         "useradd",
-        &["--create-home", "--shell", "/bin/bash", "--groups", DESKTOP_GROUPS, "--comment", &gecos, "--", user],
+        &["--create-home", "--shell", "/bin/bash", "--groups", &groups, "--comment", &gecos, "--", user],
         None,
     )
     .await?;
