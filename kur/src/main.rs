@@ -54,6 +54,9 @@ pub struct AppState {
     /// `pages::build_plan` — run on every keystroke — never shells out to
     /// `sfdisk` itself. `None` until a disk has been picked.
     pub table: Option<disk::PartitionTable>,
+    /// The running/last install's MokManager code, kept for the finish page
+    /// (the engine owns its `Config`). See `backend::signing`.
+    pub mok_code: Option<String>,
 
     log: VecDeque<String>,
     /// `Some` only while an install is running; dropping it does not cancel.
@@ -96,6 +99,7 @@ fn main() -> Result<()> {
         table: None,
         log: VecDeque::with_capacity(LOG_LINES),
         install: None,
+        mok_code: None,
     }));
     APP.with(|app| *app.borrow_mut() = Some(state.clone()));
 
@@ -300,6 +304,11 @@ fn wire_install(ui: &MainWindow) {
         // to touch the window from another thread is `upgrade_in_event_loop`,
         // which queues the closure onto the UI thread. Everything below runs
         // *there*, so it may freely borrow `Rc`/`RefCell` state.
+        // The engine owns `config` from here on; the finish page still needs
+        // the MokManager code to show it.
+        with_state(|state| state.mok_code = config.mok_code.clone());
+        ui.set_install_mok_code("".into());
+
         let ui_weak = ui.as_weak();
         let handle = install::spawn(config, move |progress| {
             let _ = ui_weak.upgrade_in_event_loop(move |ui| apply_progress(&ui, progress));
@@ -351,6 +360,7 @@ fn build_config(ui: &MainWindow) -> Option<install::Config> {
             .ok()?;
 
         Some(install::Config {
+            mok_code: backend::signing::enroll_code_for(plan.is_uefi()),
             plan,
             account,
             locale: state
@@ -405,6 +415,10 @@ fn apply_progress(ui: &MainWindow, progress: Progress) {
                 Ok(()) => {
                     ui.set_install_finished(true);
                     ui.set_install_progress(1.0);
+                    let code = with_state(|state| state.mok_code.clone()).flatten();
+                    if let (true, Some(code)) = (backend::signing::enroll_queued(), code) {
+                        ui.set_install_mok_code(backend::signing::format_code(&code).into());
+                    }
                     mark_step_done(ui, STEP_INSTALL);
                 }
                 Err(message) => {
@@ -430,3 +444,4 @@ thread_local! {
 pub fn with_state<R>(f: impl FnOnce(&mut AppState) -> R) -> Option<R> {
     APP.with(|app| app.borrow().as_ref().map(|state| f(&mut state.borrow_mut())))
 }
+

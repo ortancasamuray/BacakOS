@@ -18,6 +18,7 @@ use anyhow::{bail, Context, Result};
 use crate::backend::disk::{self, Disk};
 use crate::backend::install::{self, Config, Progress};
 use crate::backend::plan::Plan;
+use crate::backend::signing;
 use crate::backend::user::Account;
 
 /// True when the process was asked to install without a UI.
@@ -66,7 +67,9 @@ fn config_from_env() -> Result<Config> {
     };
     account.validate(&account.password).context("hesap bilgileri geçersiz")?;
 
+    let mok_code = signing::enroll_code_for(plan.is_uefi());
     Ok(Config {
+        mok_code,
         plan,
         account,
         locale: std::env::var("KUR_LOCALE").unwrap_or_else(|_| "tr_TR.UTF-8".into()),
@@ -81,6 +84,7 @@ fn config_from_env() -> Result<Config> {
 /// the process exit code so a VM test can assert on it.
 pub fn run() -> Result<()> {
     let config = config_from_env()?;
+    let mok_code = config.mok_code.clone();
     log::info!("başlıksız kurulum: hedef {}", config.plan.disk);
     println!("{}", config.plan.describe());
 
@@ -101,6 +105,9 @@ pub fn run() -> Result<()> {
             Progress::Log(line) => println!("  {line}"),
             Progress::Finished(Ok(())) => {
                 println!("\nKurulum tamamlandı.");
+                if let (true, Some(code)) = (signing::enroll_queued(), mok_code) {
+                    println!("Secure Boot: ilk açılışta MokManager kodu: {}", signing::format_code(&code));
+                }
                 return Ok(());
             }
             Progress::Finished(Err(message)) => bail!("kurulum başarısız: {message}"),

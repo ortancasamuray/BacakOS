@@ -66,6 +66,9 @@ export component MainWindow inherits Window {
     in property <string> install-stage;
     in property <string> install-log;
     in property <string> install-summary;
+    /// MokManager code ("1234 5678") when a Secure Boot key enrolment waits
+    /// for the first boot; empty otherwise. See `backend::signing`.
+    in property <string> install-mok-code;
     in property <bool> can-start;
     in property <string> install-blocked-reason;
 
@@ -196,6 +199,7 @@ export component MainWindow inherits Window {
                 stage-label: root.install-stage;
                 log-tail: root.install-log;
                 summary: root.install-summary;
+                mok-code: root.install-mok-code;
                 can-start: root.can-start;
                 blocked-reason: root.install-blocked-reason;
                 start => { root.install-start(); }

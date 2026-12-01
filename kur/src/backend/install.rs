@@ -29,6 +29,7 @@ use anyhow::{Context, Result};
 
 use super::cmd::Cancel;
 use super::plan::Plan;
+use super::signing;
 use super::stages;
 use super::user::Account;
 
@@ -57,6 +58,9 @@ pub struct Config {
     pub keymap: String,
     /// tzdata zone name, e.g. `Europe/Istanbul`.
     pub timezone: String,
+    /// One-time MokManager code for enrolling this machine's module signing
+    /// key; `None` when Secure Boot is off (or BIOS). See [`super::signing`].
+    pub mok_code: Option<String>,
 }
 
 /// Reports intra-stage progress (`0.0..=1.0`) and, optionally, a log line.
@@ -77,8 +81,10 @@ const STAGES: &[Stage] = &[
     Stage { label: "Disk bölümleniyor…",              weight: 0.03, run: stages::partition },
     Stage { label: "Dosya sistemleri oluşturuluyor…", weight: 0.04, run: stages::format },
     Stage { label: "Hedef bağlanıyor…",               weight: 0.01, run: stages::mount },
-    Stage { label: "Taban sistem kuruluyor…",         weight: 0.62, run: stages::extract_squashfs },
+    Stage { label: "Taban sistem kuruluyor…",         weight: 0.58, run: stages::extract_squashfs },
     Stage { label: "Sistem yapılandırılıyor…",        weight: 0.10, run: stages::configure },
+    // After `configure`: dkms needs the /dev, /proc, /sys binds it sets up.
+    Stage { label: "Çekirdek modülleri imzalanıyor…", weight: 0.04, run: signing::sign_modules },
     Stage { label: "Kullanıcı oluşturuluyor…",        weight: 0.02, run: stages::account },
     Stage { label: "Önyükleyici kuruluyor…",          weight: 0.15, run: stages::bootloader },
     Stage { label: "Temizleniyor…",                   weight: 0.03, run: stages::cleanup },
@@ -210,6 +216,7 @@ mod tests {
                 root_same_password: true,
             },
             locale: "tr_TR.UTF-8".into(),
+            mok_code: None,
             keymap: "tr".into(),
             timezone: "Europe/Istanbul".into(),
         }

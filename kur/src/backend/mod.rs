@@ -13,6 +13,7 @@ pub mod install;
 pub mod locale;
 pub mod medium;
 pub mod plan;
+pub mod signing;
 pub mod stages;
 pub mod timezone;
 pub mod user;

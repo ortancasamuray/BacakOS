@@ -591,6 +591,8 @@ export component InstallPage inherits VerticalLayout {
     in property <string> stage-label;
     in property <string> log-tail;
     in property <string> summary;
+    /// MokManager code; non-empty means a first-boot step is left.
+    in property <string> mok-code;
     in property <bool> can-start;
     in property <string> blocked-reason;
     callback start();
@@ -656,6 +658,60 @@ export component InstallPage inherits VerticalLayout {
                 font-size: 22px;
                 font-weight: 700;
                 vertical-alignment: center;
+            }
+        }
+
+        // Secure Boot: the module signing key waits in shim's MokManager.
+        // Its menu is English and cannot be translated, so the labels are
+        // quoted exactly as they appear on that blue screen.
+        if root.finished && root.mok-code != "": Rectangle {
+            border-radius: Theme.radius;
+            background: Theme.warning.with-alpha(0.12);
+            border-width: 1px;
+            border-color: Theme.warning.with-alpha(0.5);
+
+            HorizontalLayout {
+                padding: 18px;
+                spacing: 24px;
+
+                VerticalLayout {
+                    horizontal-stretch: 1;
+                    spacing: 6px;
+                    Text {
+                        text: "İlk açılışta bir adım kaldı (Secure Boot)";
+                        color: Theme.warning;
+                        font-size: 18px;
+                        font-weight: 700;
+                    }
+                    Text {
+                        text: "Dokunmatik sürücünün yüklenebilmesi için bu makinenin anahtarı onaylanmalı. Klavye gerekir.\n"
+                            + "1. Yeniden başlatınca gelen mavi ekranda 10 saniye içinde bir tuşa basın.\n"
+                            + "2. \"Enroll MOK\" → \"Continue\" → \"Yes\" seçin, yandaki kodu yazın, sonra \"Reboot\".\n"
+                            + "Ekran geçilirse kayıt sonradan istenebilir: sudo mokutil --import /var/lib/dkms/mok.pub";
+                        color: Theme.text;
+                        font-size: 15px;
+                        wrap: word-wrap;
+                    }
+                }
+
+                VerticalLayout {
+                    alignment: center;
+                    spacing: 4px;
+                    Text {
+                        text: "Kod";
+                        color: Theme.text-dim;
+                        font-size: Theme.font-label;
+                        horizontal-alignment: center;
+                    }
+                    Text {
+                        text: root.mok-code;
+                        color: Theme.text;
+                        font-size: 40px;
+                        font-weight: 800;
+                        font-family: "monospace";
+                        horizontal-alignment: center;
+                    }
+                }
             }
         }
 

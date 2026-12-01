@@ -28,6 +28,7 @@ kur/
 │     ├─ install.rs     # the install engine: stage table, threading, progress math
 │     ├─ stages.rs      # individual installation stages, in run order
 │     ├─ medium.rs      # locates the squashfs image(s) kur is running from
+│     ├─ signing.rs     # per-machine DKMS signing key + Secure Boot MOK enrolment
 │     ├─ locale.rs      # locale/keyboard layout discovery (reads locales/xkb-data)
 │     ├─ timezone.rs    # timezone discovery (parses tzdata's zone1970.tab)
 │     ├─ user.rs        # account/hostname validation (adduser(8) + RFC 1123 rules)
@@ -73,6 +74,15 @@ idempotent against a half-built target. `medium.rs` locates the squashfs
 image(s) the live session itself booted from; `stages::extract_squashfs`
 unpacks that same stack onto the target disk instead of rebuilding it via
 `debootstrap`.
+
+`signing.rs` (stage "Çekirdek modülleri imzalanıyor…", right after
+`configure`) gives every install its own DKMS module signing key: it deletes
+any key the image carried, rebuilds the installed DKMS modules (eta-touchdrv)
+so dkms generates a fresh key and signs with it, and — only when the firmware
+enforces Secure Boot — queues the certificate with `mokutil --import` under a
+one-time 8-digit code that the finish page shows for shim's MokManager. The
+ISO build deletes the build-time key (Buildeba `9250-dkms-anahtar-sil`), so
+the private key never ships.
 
 ## 5. Root privilege handshake
 

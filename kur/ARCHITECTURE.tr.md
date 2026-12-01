@@ -24,6 +24,7 @@ kur/
 │     ├─ install.rs     # kurulum motoru: aşama tablosu, thread'leme, ilerleme hesabı
 │     ├─ stages.rs      # çalışma sırasına göre tek tek kurulum aşamaları
 │     ├─ medium.rs      # kur'un üzerinden çalıştığı squashfs imaj(lar)ını bulur
+│     ├─ signing.rs     # makineye özel DKMS imza anahtarı + Secure Boot MOK kaydı
 │     ├─ locale.rs      # yerel ayar/klavye düzeni keşfi (locales/xkb-data'dan okur)
 │     ├─ timezone.rs    # saat dilimi keşfi (tzdata'nın zone1970.tab'ını ayrıştırır)
 │     ├─ user.rs        # hesap/hostname doğrulaması (adduser(8) + RFC 1123 kuralları)
