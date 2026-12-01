@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kargu Kullanım Kılavuzu</title>
+<style>
+  :root {
+    --bg: #f6f5f2;
+    --bg-raised: #ffffff;
+    --bg-sunken: #edece7;
+    --ink: #1c1e21;
+    --muted: #6b6f76;
+    --line: #e1dfd8;
+    --accent: #3b82f6;
+    --accent-ink: #0b3e91;
+    --accent-soft: #e8f0fe;
+    --kbd-bg: #ffffff;
+    --kbd-border: #d3d1c9;
+    --kbd-shadow: #c9c7bd;
+    --shadow: 0 16px 40px -18px rgba(20,20,25,.28);
+    --display: "Manrope", "Segoe UI", system-ui, sans-serif;
+    --body-font: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0d0f12;
+      --bg-raised: #16181c;
+      --bg-sunken: #101216;
+      --ink: #e7e9ec;
+      --muted: #969ba3;
+      --line: #262a30;
+      --accent-ink: #bcd6ff;
+      --accent-soft: #16233a;
+      --kbd-bg: #1c1f24;
+      --kbd-border: #33383f;
+      --kbd-shadow: #050607;
+      --shadow: 0 16px 40px -18px rgba(0,0,0,.6);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0d0f12;
+    --bg-raised: #16181c;
+    --bg-sunken: #101216;
+    --ink: #e7e9ec;
+    --muted: #969ba3;
+    --line: #262a30;
+    --accent-ink: #bcd6ff;
+    --accent-soft: #16233a;
+    --kbd-bg: #1c1f24;
+    --kbd-border: #33383f;
+    --kbd-shadow: #050607;
+    --shadow: 0 16px 40px -18px rgba(0,0,0,.6);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--body-font);
+    font-size: 15.5px;
+    line-height: 1.65;
+  }
+  a { color: var(--accent-ink); }
+
+  .shell {
+    display: grid;
+    grid-template-columns: 264px minmax(0,1fr);
+    max-width: 1180px;
+    margin: 0 auto;
+    min-height: 100vh;
+  }
+  @media (max-width: 880px) {
+    .shell { grid-template-columns: 1fr; }
+    nav.toc { display: none; }
+  }
+
+  nav.toc {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    height: 100vh;
+    overflow-y: auto;
+    padding: 34px 22px 34px 28px;
+    border-right: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand .mark {
+    width: 30px; height: 30px;
+    background: var(--accent);
+    -webkit-mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg>') center/contain no-repeat;
+    mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg>') center/contain no-repeat;
+    border-radius: 8px;
+  }
+  .brand .name { font-family: var(--display); font-weight: 800; font-size: 16.5px; letter-spacing: -0.01em; }
+  .brand .sub { font-family: var(--mono); font-size: 10.5px; color: var(--muted); letter-spacing: 0.06em; }
+
+  nav.toc .group { display: flex; flex-direction: column; gap: 2px; }
+  nav.toc .group-label {
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.09em; text-transform: uppercase;
+    color: var(--muted); padding: 10px 10px 6px;
+  }
+  nav.toc a {
+    text-decoration: none; color: var(--ink); font-size: 13.6px; font-weight: 500;
+    padding: 7px 10px; border-radius: 7px; opacity: 0.82;
+  }
+  nav.toc a:hover { background: var(--bg-sunken); opacity: 1; }
+
+  main { padding: 40px clamp(20px, 4vw, 56px) 90px; min-width: 0; }
+
+  header.hero {
+    display: flex; flex-direction: column; gap: 12px;
+    padding-bottom: 30px; margin-bottom: 34px; border-bottom: 1px solid var(--line);
+  }
+  .eyebrow {
+    font-family: var(--mono); font-size: 12px; letter-spacing: 0.13em; text-transform: uppercase;
+    color: var(--accent); font-weight: 500;
+  }
+  h1 {
+    font-family: var(--display); font-weight: 800; font-size: clamp(30px, 4vw, 42px);
+    letter-spacing: -0.02em; margin: 0; text-wrap: balance;
+  }
+  .hero p { max-width: 68ch; color: var(--muted); font-size: 16px; margin: 0; }
+  .hero-meta { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 4px; }
+  .hero-meta .chip {
+    font-family: var(--mono); font-size: 11.5px; color: var(--muted);
+    border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px;
+  }
+
+  section { margin-bottom: 56px; scroll-margin-top: 24px; }
+  section h2 {
+    font-family: var(--display); font-weight: 800; font-size: 23px; letter-spacing: -0.01em;
+    margin: 0 0 6px; display: flex; align-items: baseline; gap: 10px;
+  }
+  section h2 .num { font-family: var(--mono); font-size: 13px; color: var(--accent); font-weight: 600; }
+  section > .lede { color: var(--muted); margin: 0 0 22px; max-width: 72ch; }
+  h3 {
+    font-family: var(--display); font-weight: 700; font-size: 15.5px; letter-spacing: -0.005em;
+    margin: 26px 0 10px;
+  }
+  p { margin: 0 0 14px; max-width: 72ch; }
+  ul, ol { margin: 0 0 14px; padding-left: 22px; max-width: 70ch; }
+  li { margin-bottom: 6px; }
+
+  kbd {
+    font-family: var(--mono); font-size: 12px; background: var(--kbd-bg);
+    border: 1px solid var(--kbd-border); border-bottom: 2px solid var(--kbd-shadow);
+    border-radius: 6px; padding: 2px 7px; white-space: nowrap;
+  }
+
+  .card {
+    background: var(--bg-raised); border: 1px solid var(--line); border-radius: 12px;
+    padding: 18px 20px; margin-bottom: 14px;
+  }
+  .card h4 {
+    font-family: var(--display); font-size: 14px; font-weight: 700; margin: 0 0 6px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .card p { margin: 0; color: var(--muted); font-size: 14px; }
+  .card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 620px) { .card-grid { grid-template-columns: 1fr; } }
+
+  table.kv { width: 100%; border-collapse: collapse; margin: 0 0 18px; font-size: 14px; }
+  table.kv th {
+    text-align: left; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--muted); font-weight: 500;
+    padding: 0 12px 8px 0; border-bottom: 1px solid var(--line);
+  }
+  table.kv td { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.kv tr:last-child td { border-bottom: none; }
+  table.kv td.k { white-space: nowrap; width: 1%; }
+  table.kv td.d { color: var(--muted); }
+
+  ol.steps { list-style: none; padding: 0; margin: 0 0 18px; counter-reset: step; }
+  ol.steps > li {
+    counter-increment: step; position: relative; padding: 4px 0 4px 40px; margin-bottom: 16px;
+  }
+  ol.steps > li::before {
+    content: counter(step);
+    position: absolute; left: 0; top: 2px;
+    width: 26px; height: 26px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent-ink);
+    font-family: var(--mono); font-weight: 600; font-size: 12.5px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  ol.steps > li strong { display: block; font-family: var(--display); font-size: 14.5px; margin-bottom: 3px; }
+  ol.steps > li p, ol.steps > li ul { margin: 0; color: var(--muted); font-size: 14px; }
+
+  .note {
+    border-left: 3px solid var(--accent); background: var(--accent-soft);
+    border-radius: 0 10px 10px 0; padding: 12px 16px; margin: 0 0 18px;
+    font-size: 13.8px; color: var(--ink);
+  }
+  .note strong { color: var(--accent-ink); }
+
+  .app-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  @media (max-width: 620px) { .app-list { grid-template-columns: 1fr; } }
+  .app-list .card { display: flex; gap: 12px; align-items: flex-start; }
+  .app-icon {
+    flex: none; width: 34px; height: 34px; border-radius: 9px;
+    background: var(--accent-soft); color: var(--accent-ink);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--display); font-weight: 800; font-size: 14px;
+  }
+
+  .demo-frame {
+    border-radius: 16px;
+    padding: 12px;
+    background: linear-gradient(180deg, #1c1f24, #101215);
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+  .demo-frame canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    background: #05070a;
+  }
+  .demo-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .demo-btn {
+    font-family: var(--body-font);
+    font-weight: 600;
+    font-size: 13.5px;
+    color: var(--ink);
+    background: var(--bg-raised);
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 9px 16px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .demo-btn:hover { border-color: var(--accent); }
+  .demo-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .demo-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .demo-btn.primary:hover { filter: brightness(1.06); }
+  .demo-btn:disabled { opacity: 0.5; cursor: default; }
+  .rec-dot {
+    width: 9px; height: 9px; border-radius: 50%; background: #ef4444;
+    animation: recpulse 1s ease-in-out infinite;
+  }
+  @keyframes recpulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+  .demo-status {
+    font-family: var(--mono); font-size: 12.5px; color: var(--muted); min-height: 18px;
+  }
+  .phase-legend {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 6px;
+  }
+  @media (max-width: 720px) { .phase-legend { grid-template-columns: repeat(2, 1fr); } }
+  .phase-legend .step {
+    font-size: 12.5px; color: var(--muted); border-left: 2px solid var(--line); padding-left: 10px;
+    transition: border-color .2s, color .2s;
+  }
+  .phase-legend .step.active { border-color: var(--accent); color: var(--ink); }
+  .phase-legend .step b { display: block; color: inherit; font-family: var(--display); font-size: 12.5px; }
+
+  footer {
+    border-top: 1px solid var(--line); padding-top: 20px; margin-top: 40px;
+    font-family: var(--mono); font-size: 11.5px; color: var(--muted);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  }
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+</head>
+<body>
+<div class="shell">
+  <nav class="toc">
+    <div class="brand">
+      <span class="mark" aria-hidden="true"></span>
+      <div>
+        <div class="name">Kargu</div>
+        <div class="sub">KULLANIM KILAVUZU</div>
+      </div>
+    </div>
+
+    <div class="group">
+      <div class="group-label">Başlarken</div>
+      <a href="#genel-bakis">Genel Bakış</a>
+      <a href="#neler-izlenir">Neleri İzler</a>
+      <a href="#ilk-kurulum">Kurulumdan Sonra</a>
+      <a href="#uyarilar">Uyarılar ve Önem</a>
+    </div>
+    <div class="group">
+      <div class="group-label">Kullanım</div>
+      <a href="#panel">Kargu Paneli</a>
+      <a href="#uyari-gelince">Bir Uyarı Gelince</a>
+      <a href="#karantina">Karantina</a>
+      <a href="#izin-listesi">İzin Listesi</a>
+    </div>
+    <div class="group">
+      <div class="group-label">Yönetici</div>
+      <a href="#politikalar">Koruma Politikaları</a>
+      <a href="#yz">Yapay Zekâ</a>
+      <a href="#sertlik">Sistem Sertliği</a>
+      <a href="#komutlar">Komut Satırı</a>
+      <a href="#ayarlar">Ayar Dosyası</a>
+    </div>
+    <div class="group">
+      <div class="group-label">Yardım</div>
+      <a href="#sinirlar">Neleri Yapmaz</a>
+      <a href="#sorun-giderme">Sorun Giderme</a>
+    </div>
+  </nav>
+
+  <main>
+    <header class="hero" id="genel-bakis">
+      <span class="eyebrow">Kargu 0.1 &middot; BacakOS koruma kalkanı</span>
+      <h1>Kargu Kullanım Kılavuzu</h1>
+      <p>
+        Kargu, bilgisayarda olup biteni sürekli izleyen ve tehlikeli bir şey gördüğünde
+        sizi uyaran bir koruma kalkanıdır. Açık portları hangi programın açtığını, dışarıya
+        kimin bağlandığını, takılan USB cihazlarını, <code>/tmp</code> ve İndirilenler'e
+        düşen dosyaları ve şüpheli çalıştırmaları izler. Her olayı bir kural motoru anında
+        puanlar ve kısa Türkçe bir açıklamayla gösterir. Yerel bir yapay zekâ modeli varsa
+        açıklamayı o zenginleştirir; yoksa da Kargu aynı şekilde çalışır.
+      </p>
+      <div class="hero-meta">
+        <span class="chip">Yerel çalışır, veri dışarı çıkmaz</span>
+        <span class="chip">Kendiliğinden hiçbir şey silmez</span>
+        <span class="chip">Panel + komut satırı</span>
+      </div>
+    </header>
+
+    <section id="neler-izlenir">
+      <h2><span class="num">01</span> Neleri İzler</h2>
+      <p class="lede">Kargu arka planda <code>kargud</code> servisi olarak çalışır. Bilgisayar açılınca kendiliğinden başlar, kapatılmadıkça durmaz.</p>
+      <table class="kv">
+        <tr><th>Alan</th><th>Ne zaman uyarır</th></tr>
+        <tr><td class="k">Ağ</td><td class="d">Bir program yeni bir portu dinlemeye açtığında; tanınmayan bir program dışarıya ya da olağan dışı bir porta bağlandığında; bir kabuğun girdi/çıktısı doğrudan ağa bağlıysa (ters kabuk); sistem DNS'i atlanıyorsa; giden trafik birden arttığında.</td></tr>
+        <tr><td class="k">Çalıştırma</td><td class="d">Geçici dizinden ya da İndirilenler'den bir program veya betik çalıştırıldığında; internetten indirilen kod doğrudan kabuğa verildiğinde (<code>curl … | sh</code>); bir program başka birinin sürecine bağlandığında (ptrace); LD_PRELOAD ile kitaplık enjekte edildiğinde; çekirdek modülü yüklendiğinde; bellekten (dosyasız) çalıştırma yapıldığında.</td></tr>
+        <tr><td class="k">Dosyalar</td><td class="d"><code>/tmp</code>, <code>/var/tmp</code>, <code>/dev/shm</code> ve her kullanıcının İndirilenler dizinine çalıştırılabilir dosya, betik ya da paket düştüğünde; tarayıcı eklentisi eklenip silindiğinde; <code>/etc/ld.so.preload</code> değiştiğinde.</td></tr>
+        <tr><td class="k">Cihazlar</td><td class="d">USB cihazı takıldığında (klavye taklidi yapan "BadUSB" cihazları ayrıca işaretlenir), yeni ağ adaptörü ya da Thunderbolt cihazı göründüğünde.</td></tr>
+        <tr><td class="k">Sistem</td><td class="d">Güvenlikle ilgili çekirdek ayarları (sysctl) önerilen değerlerin altına düştüğünde.</td></tr>
+      </table>
+      <div class="note">
+        <strong>Kargu bir eylemi kendiliğinden yapmaz.</strong> Süreç sonlandırma, dosyayı karantinaya alma ya da cihaz engelleme gibi eylemleri yalnız <em>önerir</em>; uygulamak için siz onay verirsiniz. Tek istisna, yöneticinin bilerek açtığı <a href="#politikalar">engelle</a> politikalarıdır.
+      </div>
+    </section>
+
+    <section id="ilk-kurulum">
+      <h2><span class="num">02</span> Kurulumdan Sonra</h2>
+      <p class="lede">Koruma kurulur kurulmaz çalışmaya başlar. Uyarıları görmek ve paneli kullanmak için ise kullanıcının <code>kargu</code> grubunda olması gerekir.</p>
+      <ul>
+        <li>Kurulum, yönetici (<code>sudo</code>) grubundaki kullanıcıları <code>kargu</code> grubuna kendiliğinden ekler.</li>
+        <li>Grup üyeliği <strong>yeni oturumda</strong> geçerli olur. Kurulum sırasında oturumu açık olan kullanıcıya şu bildirim gelir: <em>"Kargu kuruldu: oturumu yeniden açın"</em>. Oturumu kapatıp açmanız yeterlidir.</li>
+        <li>Oturum bilerek kendiliğinden kapatılmaz, çünkü kaydedilmemiş işiniz kaybolurdu. Bu arada da koruma çalışır; yalnız o oturum uyarıları göremez.</li>
+        <li>Oturumu kapatmadan paneli hemen açmak için terminalde: <code>sg kargu -c kargu-panel</code></li>
+        <li>Başka bir kullanıcının da uyarıları görmesi için: <code>sudo adduser &lt;kullanıcı&gt; kargu</code>, ardından o kullanıcı oturumunu yeniden açar.</li>
+      </ul>
+      <p>Her şeyin çalıştığını denemek için <code>kargu dene</code> komutunu çalıştırın. Zararsız bir deneme dosyası oluşturur, Kargu'nun onu görüp görmediğini denetler ve dosyayı siler.</p>
+    </section>
+
+    <section id="uyarilar">
+      <h2><span class="num">03</span> Uyarılar ve Önem Seviyeleri</h2>
+      <p class="lede">Her olay 0–100 arasında bir risk puanı alır. Puan önem seviyesini belirler; <strong>orta</strong> ve üzeri olaylar masaüstünde bildirim olarak görünür.</p>
+      <table class="kv">
+        <tr><th>Önem</th><th>Puan</th><th>Anlamı</th></tr>
+        <tr><td class="k">Bilgi</td><td>0–19</td><td class="d">Kargu'nun kendi durumu (başladı, ayar değişti). Bildirim gelmez.</td></tr>
+        <tr><td class="k">Düşük</td><td>20–39</td><td class="d">Kayda değer ama büyük olasılıkla zararsız. Bildirim gelmez, panelde görünür.</td></tr>
+        <tr><td class="k">Orta</td><td>40–59</td><td class="d">Göz atmaya değer: yeni bir dış bağlantı, tanınmayan bir USB cihazı.</td></tr>
+        <tr><td class="k">Yüksek</td><td>60–79</td><td class="d">İnceleyin: geçici dizine düşen çalıştırılabilir dosya, izlemenin kesintiye uğraması.</td></tr>
+        <tr><td class="k">Kritik</td><td>80–100</td><td class="d">Hemen ilgilenin: ters kabuk, <code>curl|sh</code>, gizlenmiş yük çalıştırma.</td></tr>
+      </table>
+      <p>Her uyarıda üç şey vardır: <strong>ne oldu</strong> (tek cümle), <strong>neden önemli</strong> (puanı yükselten işaretler) ve <strong>önerilen adımlar</strong>.</p>
+      <ul>
+        <li>Aynı olay kısa sürede tekrarlanırsa ekranınız dolmasın diye tek bildirim gösterilir; tekrarların sayısı sonradan özet olarak eklenir. Daha önemli hâle gelen bir olay hemen yeniden bildirilir.</li>
+        <li>Açıklamanın yanında <em>(kural)</em> ya da <em>(yz)</em> yazar: açıklamayı kural motorunun mu yoksa yapay zekânın mı yazdığını gösterir.</li>
+      </ul>
+    </section>
+
+    <section id="panel">
+      <h2><span class="num">04</span> Kargu Paneli</h2>
+      <p class="lede">Uygulama menüsünden <strong>Kargu</strong>'yu ya da terminalde <code>kargu panel</code>'i açın. Soldaki menüde yedi sayfa vardır.</p>
+      <table class="kv">
+        <tr><th>Sayfa</th><th>İçindekiler</th></tr>
+        <tr><td class="k">Genel bakış</td><td class="d">Koruma durumu (<strong>Güvende</strong>, <strong>Dikkat</strong>, <strong>Tehdit</strong>), son 24 saatin özeti, son önemli olaylar ve sistem sertliği.</td></tr>
+        <tr><td class="k">Olaylar</td><td class="d">Bütün olaylar. Üstteki çiplerle süzün: Tümü, Önemli, Ağ, Cihaz, Süreç, Dosya, Sistem. Bir olaya dokununca ayrıntısı ve önerilen adımlar açılır.</td></tr>
+        <tr><td class="k">Ağ</td><td class="d">Hangi programın hangi portu dinlediği; isteğe bağlı olarak bütün bağlantılar. Programı buradan <b>Sonlandır</b>abilirsiniz.</td></tr>
+        <tr><td class="k">Cihazlar</td><td class="d">Takılı USB cihazları ve durumu: <b>Güvenilir</b>, <b>Tanınmıyor</b>, <b>Engelli</b>. <b>Güven</b> cihazı izin listesine ekler, <b>Etkinleştir</b> engellenmiş cihazı açar.</td></tr>
+        <tr><td class="k">İzinler</td><td class="d">İzin listesindeki satırlar; ekleme ve silme.</td></tr>
+        <tr><td class="k">Karantina</td><td class="d">Karantinaya alınmış dosyalar; geri yükleme ve kalıcı silme.</td></tr>
+        <tr><td class="k">Ayarlar</td><td class="d">USB ve çalıştırma engeli, yapay zekâ, sistem sertliği, koyu mod.</td></tr>
+      </table>
+      <div class="note">
+        Değişiklik yapan düğmeler (Sonlandır, Karantinaya al, Etkinleştir, ayarlar) yalnız <strong>yönetici</strong> (root ya da <code>sudo</code> grubu) için etkindir. <code>kargu</code> grubundaki diğer kullanıcılar olayları görür ama değiştiremez.
+      </div>
+    </section>
+
+    <section id="uyari-gelince">
+      <h2><span class="num">05</span> Bir Uyarı Gelince Ne Yapmalı</h2>
+      <p class="lede">Önce uyarıyı okuyun: hangi program, hangi dosya, hangi cihaz? Siz ya da tanıdığınız biri az önce bunu yaptıysa (bir program kurdunuz, bir cihaz taktınız) büyük olasılıkla zararsızdır.</p>
+      <h3>Önerilen adımlar</h3>
+      <table class="kv">
+        <tr><th>Adım</th><th>Ne yapar</th></tr>
+        <tr><td class="k">Süreci sonlandır</td><td class="d">Programı kapatır (önce nazikçe, 2 sn içinde kapanmazsa zorla). Onay penceresi, o anda o numarada <em>hangi programın</em> çalıştığını ve kimin olduğunu gösterir. Uyarıdaki program kapanmış ve numarası başka bir programa geçmişse işlem reddedilir; yanlış program kapatılmaz.</td></tr>
+        <tr><td class="k">Karantinaya al</td><td class="d">Dosyayı yerinden kaldırıp korunan bir dizine taşır; artık çalıştırılamaz ve okunamaz. Geri alınabilir (bkz. <a href="#karantina">Karantina</a>).</td></tr>
+        <tr><td class="k">Cihazı engelle</td><td class="d">USB cihazını hemen devre dışı bırakır. Klavyeniz ya da farenizse onunla geri alamazsınız; dikkatli olun.</td></tr>
+        <tr><td class="k">Cihazı etkinleştir</td><td class="d">Engellenmiş cihazı açar. Onay penceresi o portta şu an takılı cihazı gösterir; uyarıdaki cihaz çıkarılıp yerine başka biri takılmışsa işlem reddedilir.</td></tr>
+        <tr><td class="k">İzin listesine ekle</td><td class="d">Tanıdığınız ve beklediğiniz şey için bir daha uyarı verilmez (bkz. <a href="#izin-listesi">İzin Listesi</a>).</td></tr>
+        <tr><td class="k">İncele</td><td class="d">Kendiliğinden bir şey yapmaz; olayın ayrıntısına (süreç ağacı, komut satırı, dosyanın özeti) bakmanızı önerir.</td></tr>
+      </table>
+      <div class="note">
+        <strong>Emin değilseniz:</strong> önce <b>Karantinaya al</b>'ı seçin. Dosya silinmez, yanlışlıkla taşıdıysanız geri yüklenir. Kritik bir ters kabuk uyarısında ise önce süreci sonlandırın, sonra bilgisayarın ağ bağlantısını kesip yöneticinize haber verin.
+      </div>
+    </section>
+
+    <section id="karantina">
+      <h2><span class="num">06</span> Karantina</h2>
+      <p class="lede">Karantinadaki dosyalar <code>/var/lib/kargu/karantina</code> altında, yalnız root'un erişebildiği bir dizinde ve hiçbir izinle tutulur.</p>
+      <ul>
+        <li>Yalnız geçici dizinlerdeki (<code>/tmp</code>, <code>/var/tmp</code>, <code>/dev/shm</code>, <code>/run/user</code>, <code>/run/lock</code>) ve <code>/home</code> altındaki dosyalar karantinaya alınabilir. Sistem dosyalarına dokunulmaz.</li>
+        <li><b>Geri yükle</b>: dosya eski yerine, eski sahibine ait olarak döner, ama <strong>çalıştırma izni kaldırılır</strong>. Aynı adla yeni bir dosya oluşmuşsa üzerine yazılmaz.</li>
+        <li><b>Sil</b>: dosya kalıcı olarak silinir. Geri alınamaz.</li>
+        <li>Güvenlik için yolun herhangi bir parçası sembolik bağ ise işlem reddedilir; böylece kimse Kargu'yu başka bir dosyayı taşımaya kandıramaz.</li>
+      </ul>
+    </section>
+
+    <section id="izin-listesi">
+      <h2><span class="num">07</span> İzin Listesi</h2>
+      <p class="lede">Bilinen ve beklenen şeyleri uyarı dışında tutar. Liste <code>/etc/kargu/izinler.conf</code> dosyasındadır; panelin İzinler sayfasından ya da <code>kargu izin ekle/sil</code> ile düzenlenir.</p>
+      <table class="kv">
+        <tr><th>Tür</th><th>Örnek</th><th>Anlamı</th></tr>
+        <tr><td class="k"><code>cihaz</code></td><td><code>046d:c52b:*</code></td><td class="d">Bu USB cihazına güven (üretici:ürün:seri; <code>*</code> = her seri numarası).</td></tr>
+        <tr><td class="k"><code>surec</code></td><td><code>/usr/bin/arac</code></td><td class="d">Bu program için dış bağlantı ve port dinleme uyarısı verme.</td></tr>
+        <tr><td class="k"><code>port</code></td><td><code>tcp:22:/usr/sbin/sshd</code></td><td class="d">Bu program bu portu dinleyebilir.</td></tr>
+        <tr><td class="k"><code>dosya</code></td><td><code>&lt;sha256&gt;</code></td><td class="d">Bu içerikteki dosya, <a href="#politikalar">engelle</a> politikasında da çalıştırılabilir.</td></tr>
+        <tr><td class="k"><code>onyukleme</code></td><td><code>/usr/lib/x/lib.so</code></td><td class="d">Bu kitaplık LD_PRELOAD ile yüklenebilir.</td></tr>
+      </table>
+      <ul>
+        <li>Kargu ilk kurulduğunda o an takılı USB cihazlarını listeye kendiliğinden ekler.</li>
+        <li><code>dosya</code> izni dosyanın adına değil içeriğine (özetine) bağlıdır: dosya değişirse izin geçmez.</li>
+        <li>İzin listesi programı yolundan değil, gerçekten çalışan dosyadan tanır. Bir program kendini başka bir programın yolunda gösterse bile izinden yararlanamaz.</li>
+      </ul>
+    </section>
+
+    <section id="politikalar">
+      <h2><span class="num">08</span> Koruma Politikaları (yönetici)</h2>
+      <p class="lede">Varsayılan olarak Kargu yalnız <strong>uyarır</strong>. İki alanda <strong>engelle</strong> politikası açılabilir: panelde <b>Ayarlar</b> sayfası ya da <code>sudo kargu politika usb|calistirma engelle</code>. Değişiklikten sonra Kargu kendini bir saniyede yeniden başlatır.</p>
+
+      <div class="card-grid">
+        <div class="card">
+          <h4>USB: tanınmayan cihazları engelle</h4>
+          <p>İzin listesinde olmayan her yeni USB cihazı takıldığı anda yetkisiz kalır ve bildirilir. Bilgisayar kapalıyken ya da Kargu yeniden başlarken takılan cihazlar da açılışta yakalanır. Politikayı açtığınız anda takılı olan cihazlar (o an kullandığınız klavye ve fare) listeye kendiliğinden eklenir, böylece engellenmezler.</p>
+        </div>
+        <div class="card">
+          <h4>Çalıştırma: geçici dizinlerden çalıştırmayı engelle</h4>
+          <p><code>/tmp</code>, <code>/dev/shm</code>, <code>/var/tmp</code>, <code>/run/user</code> ve İndirilenler'deki programlar ile ters kabuk ya da <code>curl|sh</code> içeren betikler çalıştırılamaz ("İşleme izin verilmedi"). Takılan USB belleklerden çalıştırılan betikler de içerik denetiminden geçer.</p>
+        </div>
+      </div>
+
+      <h3>Çalıştırma engeli hakkında bilmeniz gerekenler</h3>
+      <ul>
+        <li>Güvendiğiniz bir programı çalıştırmak için: engelleme uyarısındaki <b>İzin listesine ekle</b> adımını seçin (<code>dosya &lt;sha256&gt;</code>), sonra programı yeniden çalıştırın.</li>
+        <li>İndirilenler'den başlatılan AppImage'lar da engellenir; güvendiğiniz AppImage'a aynı yolla izin verin.</li>
+        <li>Engel, programın nasıl başlatıldığına bakmaz: kullanıcının kendi kurduğu kapsayıcı ya da ad alanı içinden (<code>unshare</code>, bwrap) çalıştırma da engellenir.</li>
+        <li>Bir program dinamik bağlayıcı üzerinden (<code>ld-linux… /tmp/x</code>) ya da diske yazılmadan bellekten çalıştırılırsa çekirdek bunu önceden sormaz. Kargu bu durumu çalıştırma anında görür ve programı hemen durdurur; ancak program birkaç milisaniye çalışmış olabilir.</li>
+        <li>Kargu çalışmazsa (çökerse, kapatılırsa) çalıştırmalara izin verilir. Bilgisayarın kilitlenmesi daha büyük bir risktir.</li>
+      </ul>
+      <div class="note">
+        <strong>Okul tahtaları için öneri:</strong> öğrencilerin kullandığı tahtalarda iki politikayı da açmak, USB bellekten ya da indirilen dosyalardan zararlı yazılım çalıştırılmasını büyük ölçüde önler. Kendi programlarınızı kurduğunuz makinelerde ise çalıştırma engeli işinizi zorlaştırabilir; orada <code>uyar</code> yeterlidir.
+      </div>
+    </section>
+
+    <section id="yz">
+      <h2><span class="num">09</span> Yapay Zekâ (isteğe bağlı)</h2>
+      <p class="lede">Kargu, aynı bilgisayarda kurulu bir Ollama modeli varsa olayları ona da açıklatır; açıklama daha anlaşılır olur. Model yoksa, yanıt vermezse ya da süre dolarsa kural motorunun açıklaması kullanılır, koruma hiç kesilmez.</p>
+      <ul>
+        <li>Kurulum (yönetici): Ollama'yı kurun, ardından <code>ollama pull qwen2.5:3b</code>. Daha güçlü makinelerde <code>qwen2.5:7b</code> daha iyi Türkçe yazar.</li>
+        <li>Panelde <b>Ayarlar</b> → <b>Yapay Zekâ</b> bölümünden açılıp kapatılır, model buradan seçilir. Komut satırında: <code>sudo kargu politika yz evet|hayir</code>, <code>sudo kargu politika yz model &lt;ad&gt;</code>.</li>
+        <li>Varsayılan olarak yalnız 40 ve üzeri puanlı olaylar sorulur (<code>kargu politika yz esik 40</code>).</li>
+        <li><strong>Veri bilgisayardan çıkmaz:</strong> Kargu yalnız bu bilgisayardaki modele bağlanır. Model portunu başka bir kullanıcı açmışsa (sahte model) hiçbir şey gönderilmez.</li>
+        <li>Yapay zekâ <strong>puanı düşüremez</strong>, yalnız yükseltebilir. Önerdiği eylemlerin hedefini (hangi süreç, hangi dosya) her zaman kural motoru belirler.</li>
+      </ul>
+      <p>Çalışıp çalışmadığını görmek için: <code>kargu durum</code> (YZ satırı) ya da <code>kargu tara /etc/hostname --yz</code>.</p>
+    </section>
+
+    <section id="sertlik">
+      <h2><span class="num">10</span> Sistem Sertliği</h2>
+      <p class="lede">Kargu, güvenlikle ilgili 23 çekirdek ayarını denetler: çekirdek adreslerinin ve günlüğünün gizlenmesi, başka süreçlere bağlanma (ptrace) kısıtı, ayrıcalıksız BPF, <code>/tmp</code>'deki bağ ve FIFO korumaları, ağda yönlendirme ve kaynak rotası saldırılarına karşı ayarlar. Önerilenin altında olanları bildirir ve Ayarları kendiliğinden değiştirmez.</p>
+      <ul>
+        <li>Durumu görmek: panelde Genel bakış → Sistem sertliği → <b>Ayrıntı</b>, ya da <code>kargu sertlik</code>.</li>
+        <li>Önerilen profili uygulamak (yönetici): <b>Sertleştir</b> düğmesi ya da <code>sudo kargu sertlestir</code>. Ayarlar <code>/etc/sysctl.d/99-kargu.conf</code> dosyasına yazılır ve yeniden başlatmadan sonra da geçerli kalır.</li>
+        <li>Profili geri almak için o dosyayı silip <code>sudo sysctl --system</code> çalıştırın.</li>
+      </ul>
+    </section>
+
+    <section id="komutlar">
+      <h2><span class="num">11</span> Komut Satırı</h2>
+      <p class="lede">Panelin yaptığı her şey <code>kargu</code> komutuyla da yapılabilir. Tam liste: <code>kargu yardim</code>. Bash/zsh tamamlama: <code>kargu tamamla bash</code>.</p>
+      <h3>İzleme (kargu grubu)</h3>
+      <table class="kv">
+        <tr><th>Komut</th><th>Ne yapar</th></tr>
+        <tr><td class="k"><code>kargu durum</code></td><td class="d">Servis, koruma özeti, YZ ve sertlik durumu</td></tr>
+        <tr><td class="k"><code>kargu ozet</code></td><td class="d">Son 24 saatin özeti: önem, tür, en sık görülenler</td></tr>
+        <tr><td class="k"><code>kargu izle</code></td><td class="d">Olayları canlı izler (<code>--bildirim</code>: masaüstünde de gösterir)</td></tr>
+        <tr><td class="k"><code>kargu olaylar [N]</code></td><td class="d">Son olaylar; <code>--onem yüksek</code>, <code>--tur ag.</code>, <code>--ara metin</code> ile süzülür</td></tr>
+        <tr><td class="k"><code>kargu olay &lt;no&gt;</code></td><td class="d">Tek olayın bütün ayrıntısı</td></tr>
+        <tr><td class="k"><code>kargu portlar</code></td><td class="d">Dinleyen portlar ve programları (<code>--hepsi</code>: bağlantılar da)</td></tr>
+        <tr><td class="k"><code>kargu cihazlar</code></td><td class="d">Takılı USB cihazları ve izin durumu</td></tr>
+        <tr><td class="k"><code>kargu tara &lt;dosya&gt;</code></td><td class="d">Bir dosyayı çevrimdışı tarar (<code>--yz</code>: modele de sorar)</td></tr>
+      </table>
+      <h3>Eylemler (yönetici: <code>sudo</code> ile)</h3>
+      <table class="kv">
+        <tr><th>Komut</th><th>Ne yapar</th></tr>
+        <tr><td class="k"><code>kargu eylem karantina /tmp/x.sh</code></td><td class="d">Dosyayı karantinaya alır</td></tr>
+        <tr><td class="k"><code>kargu eylem sureci_sonlandir 4242</code></td><td class="d">Süreci sonlandırır (uyarıdaki adım <code>4242:başlangıç</code> biçimindedir; numara başka sürece geçtiyse reddedilir)</td></tr>
+        <tr><td class="k"><code>kargu eylem cihazi_engelle 1-2</code></td><td class="d">USB cihazını devre dışı bırakır (<code>cihaza_izin_ver</code>: açar)</td></tr>
+        <tr><td class="k"><code>kargu izin ekle cihaz 046d:c52b:*</code></td><td class="d">İzin listesine ekler (<code>izin sil</code>: çıkarır)</td></tr>
+        <tr><td class="k"><code>kargu karantina</code></td><td class="d">Karantinadakileri listeler; <code>geri &lt;ad&gt;</code> / <code>sil &lt;ad&gt;</code></td></tr>
+        <tr><td class="k"><code>kargu politika usb engelle</code></td><td class="d">Politika değiştirir (<code>usb</code> | <code>calistirma</code>, <code>uyar</code> | <code>engelle</code>)</td></tr>
+        <tr><td class="k"><code>kargu sor &lt;no&gt;</code></td><td class="d">Olayı yapay zekâya yeniden sorar</td></tr>
+        <tr><td class="k"><code>kargu sertlestir</code></td><td class="d">Önerilen çekirdek ayarlarını kalıcı olarak uygular</td></tr>
+      </table>
+      <p><code>--json</code> seçeneği durum, olaylar, portlar, cihazlar, izinler ve karantina komutlarında ham çıktı verir (betikler için).</p>
+    </section>
+
+    <section id="ayarlar">
+      <h2><span class="num">12</span> Ayar Dosyası (yönetici)</h2>
+      <p class="lede">Bütün ayarlar <code>/etc/kargu/kargu.conf</code> dosyasındadır. Elle değiştirdikten sonra: <code>sudo systemctl restart kargud</code>. Panelden ya da <code>kargu politika</code> ile yapılan değişiklikler kendiliğinden uygulanır.</p>
+      <table class="kv">
+        <tr><th>Ayar</th><th>Varsayılan</th><th>Anlamı</th></tr>
+        <tr><td class="k"><code>usb_politika</code></td><td>uyar</td><td class="d"><code>engelle</code>: tanınmayan USB cihazları yetkisiz kalır</td></tr>
+        <tr><td class="k"><code>calistirma_politikasi</code></td><td>uyar</td><td class="d"><code>engelle</code>: geçici dizinlerden ve İndirilenler'den çalıştırma reddedilir</td></tr>
+        <tr><td class="k"><code>yz_etkin</code></td><td>evet</td><td class="d">Olayları yerel modele açıklat</td></tr>
+        <tr><td class="k"><code>yz_model</code></td><td>qwen2.5:3b</td><td class="d">Kullanılacak Ollama modeli</td></tr>
+        <tr><td class="k"><code>yz_esik</code></td><td>40</td><td class="d">Bu puanın altındaki olaylar modele sorulmaz</td></tr>
+        <tr><td class="k"><code>yz_zaman_asimi_ms</code></td><td>8000</td><td class="d">Model bu sürede yanıt vermezse kural açıklaması kullanılır</td></tr>
+        <tr><td class="k"><code>tekrar_penceresi_sn</code></td><td>60</td><td class="d">Aynı olay bu süre içinde tekrarlanırsa yalnız sayılır</td></tr>
+        <tr><td class="k"><code>trafik_esik_bps</code></td><td>5242880</td><td class="d">Bunun üstündeki ani giden trafik bildirilir (bayt/sn)</td></tr>
+        <tr><td class="k"><code>okuyucu_grubu</code></td><td>kargu</td><td class="d">Olayları görebilen grup</td></tr>
+        <tr><td class="k"><code>yonetici_grubu</code></td><td>sudo</td><td class="d">Eylem yapabilen ve ayar değiştirebilen grup</td></tr>
+        <tr><td class="k"><code>izlenen_dizinler</code></td><td>/tmp, /var/tmp, /dev/shm</td><td class="d">Dosya izlemenin geçici dizinleri (İndirilenler her zaman izlenir)</td></tr>
+      </table>
+      <p>Olay kaydı <code>/var/lib/kargu/olaylar.jsonl</code> dosyasında, servis günlüğü <code>journalctl -u kargud</code> ile görülür.</p>
+    </section>
+
+    <section id="sinirlar">
+      <h2><span class="num">13</span> Kargu Neleri Yapmaz</h2>
+      <ul>
+        <li><strong>Antivirüs değildir.</strong> Bilinen virüs imzalarıyla dosya taramaz; davranışa (nereden çalıştı, nereye bağlandı, ne yaptı) bakar.</li>
+        <li><strong>Root'a karşı koruma sağlamaz.</strong> Yönetici yetkisi ele geçirilmişse saldırgan Kargu'yu durdurabilir. Bu durumda panel "Bağlantı yok" gösterir ve masaüstüne "koruma kapalı" uyarısı gelir.</li>
+        <li><strong>İnternet trafiğinin içine bakmaz.</strong> Paket yakalamaz; hangi programın nereye bağlandığını görür, ne gönderdiğini görmez. Ülke/kuruluş bilgisi yoktur.</li>
+        <li>Ağ bağlantıları 2 saniyede bir taranır; bundan kısa süren bir bağlantı görülmeyebilir (komutun kendisi çalıştırıldığı anda yine görülür).</li>
+        <li>Dosya izlemede dosyayı <em>hangi programın</em> yazdığı bilinmez; bu bilgi dosya çalıştırıldığında gelir.</li>
+        <li>FUSE dosya sistemlerinde (ör. açık AppImage'ın içi) çalıştırma engeli uygulanmaz.</li>
+        <li>Kendi bağlama ad alanında çalışan tarayıcılar (Flatpak, Snap) tanıdık tarayıcı sayılmaz; yeni portlara bağlandıklarında uyarı verebilirler.</li>
+      </ul>
+    </section>
+
+    <section id="sorun-giderme">
+      <h2><span class="num">14</span> Sorun Giderme</h2>
+
+      <h3>Panel "Kargu'ya erişim izni yok" diyor</h3>
+      <p>Kurulumda <code>kargu</code> grubuna eklendiniz ama oturumunuz ondan önce açılmış. Oturumu kapatıp yeniden açın. Hemen kullanmak için: <code>sg kargu -c kargu-panel</code>. Panel "'kargu' grubunda değilsiniz" diyorsa bir yönetici <code>sudo adduser &lt;kullanıcı&gt; kargu</code> çalıştırmalı; ardından yine oturumu yeniden açın.</p>
+
+      <h3>Panel "Kargu servisine ulaşılamıyor" diyor</h3>
+      <p>Servis çalışmıyor. <code>systemctl status kargud</code> ile durumuna, <code>journalctl -u kargud -n 50</code> ile son hatalarına bakın. Başlatmak için: <code>sudo systemctl restart kargud</code>. Servis çökerse systemd onu bir saniye içinde yeniden başlatır.</p>
+
+      <h3>Bir program "İşleme izin verilmedi" diyerek açılmıyor</h3>
+      <p>Çalıştırma engeli açık ve program geçici bir dizinde ya da İndirilenler'de. Kargu panelinde ilgili "çalıştırma engellendi" olayını açın, programa güveniyorsanız <b>İzin listesine ekle</b>'yi seçip yeniden çalıştırın. Daha iyisi: programı <code>~/.local/bin</code> gibi kalıcı bir yere taşıyın.</p>
+
+      <h3>Yeni taktığım USB cihazı çalışmıyor</h3>
+      <p>USB engeli açık ve cihaz izin listesinde değil. Panelin <b>Cihazlar</b> sayfasında cihazı bulun: tek seferlik açmak için <b>Etkinleştir</b>, kalıcı olarak güvenmek için <b>Güven</b>. Komut satırında: <code>sudo kargu cihazlar</code>, ardından <code>sudo kargu izin ekle cihaz &lt;üretici:ürün:seri&gt;</code>.</p>
+
+      <h3>Klavyem/faremi yanlışlıkla engelledim</h3>
+      <p>Dokunmatik ekranla ya da başka bir klavyeyle paneli açıp Cihazlar sayfasından <b>Etkinleştir</b>'e, kalıcı olması için <b>Güven</b>'e basın. Cihazı çıkarıp yeniden takmak işe yaramaz; izin listesinde olmadığı için yine engellenir. Hiçbir giriş cihazı kalmadıysa başka bir bilgisayardan SSH ile bağlanıp <code>sudo kargu cihazlar</code> ile cihazın kimliğini bulun ve <code>sudo kargu izin ekle cihaz &lt;üretici:ürün:seri&gt;</code> çalıştırın, sonra cihazı çıkarıp takın. SSH da yoksa kurtarma kipinde <code>/etc/kargu/kargu.conf</code> dosyasında <code>usb_politika = uyar</code> yapın.</p>
+
+      <h3>Masaüstü bildirimleri gelmiyor</h3>
+      <p><code>systemctl --user status kargu-bildirim</code> ile bildirim servisinin çalıştığını denetleyin. "inactive" görünüyorsa ve <code>kargu durum</code> erişim hatası veriyorsa yukarıdaki erişim adımlarını izleyin. Yalnız <strong>orta</strong> ve üzeri olaylar bildirilir; düşük önemli olaylar yalnız panelde görünür.</p>
+
+      <h3>"YZ kullanılamadı" yazıyor</h3>
+      <p>Koruma etkilenmez; açıklamayı kural motoru yazar. Ollama'nın kurulu ve çalıştığını (<code>systemctl status ollama</code>), modelin indirildiğini (<code>ollama list</code>) denetleyin. "dinleyici beklenen YZ servisine ait değil" yazıyorsa 11434 portunu Ollama dışında bir program açmış demektir; <code>sudo kargu portlar --ara 11434</code> ile bakın.</p>
+
+      <h3>Çok fazla uyarı geliyor</h3>
+      <p>Hangi olayın tekrarladığını <code>kargu ozet</code> gösterir. Tanıdığınız bir program ya da cihazsa izin listesine ekleyin. Kendi geliştirdiğiniz programları <code>/tmp</code> yerine ev dizininizde derleyip çalıştırın.</p>
+
+      <h3>Kargu'yu geçici olarak kapatmak</h3>
+      <p><code>sudo systemctl stop kargud</code>. Bu sırada bildirim servisi masaüstünde "koruma kapalı" uyarısı gösterir. Yeniden açmak için <code>sudo systemctl start kargud</code>. Kalıcı olarak kapatmanız önerilmez.</p>
+    </section>
+
+    <footer>
+      <span>Kargu &middot; kargud / kargu / kargu-panel</span>
+      <span>Teknik ayrıntılar: /usr/share/doc/kargu/README.md</span>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

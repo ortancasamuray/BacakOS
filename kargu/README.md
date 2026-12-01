@@ -7,6 +7,10 @@ düşen betikleri, şüpheli çalıştırmaları, ptrace/LD_PRELOAD enjeksiyonla
 çekirdek modüllerini ve sysctl sertliğini izler. Her kritik olayda
 masaüstünde uyarır.
 
+Bu belge teknik ayrıntıları anlatır. Kullanıcılar ve yöneticiler için
+adım adım anlatım: [Kargu Kullanım Kılavuzu](kilavuz/kargu-kullanim-kilavuzu.html)
+(kurulu sistemde `/usr/share/doc/kargu/kargu-kullanim-kilavuzu.html`).
+
 Olaylar **yerel Ollama** modeline Türkçe açıklama ve risk skoru için
 sorulur. Model yanıt vermezse, zaman aşımına uğrarsa ya da hiç kurulu
 değilse **deterministik kural motoru** kesintisiz çalışır. Kullanıcıya

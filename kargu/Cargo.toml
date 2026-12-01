@@ -57,6 +57,7 @@ assets = [
     ["paket/kargu-bildirim.service", "usr/lib/systemd/user/", "644"],
     ["paket/99-kargu-sertlik.conf", "usr/share/kargu/", "644"],
     ["README.md", "usr/share/doc/kargu/", "644"],
+    ["kilavuz/kargu-kullanim-kilavuzu.html", "usr/share/doc/kargu/", "644"],
 ]
 conf-files = ["/etc/kargu/kargu.conf", "/etc/kargu/izinler.conf"]
 maintainer-scripts = "paket/debian/"
