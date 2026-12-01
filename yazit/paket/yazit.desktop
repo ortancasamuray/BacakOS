@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Name=Yazıt
+Name[tr]=Yazıt
+GenericName=Word Processor
+GenericName[tr]=Kelime İşlemci
+Comment=Write and edit documents
+Comment[tr]=Belge yaz ve düzenle
+Exec=yazit %F
+Icon=yazit
+Terminal=false
+Categories=Office;WordProcessor;
+MimeType=application/vnd.openxmlformats-officedocument.wordprocessingml.document;text/plain;
+Keywords=docx;word;belge;yazı;
+StartupWMClass=yazit
