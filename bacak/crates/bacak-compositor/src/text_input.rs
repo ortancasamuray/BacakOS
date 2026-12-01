@@ -215,9 +215,17 @@ impl BacakState {
     /// editable). Called from `SeatHandler::focus_changed`.
     pub fn ti_set_focus(&mut self, surface: Option<WlSurface>) {
         if let Some(old) = self.bacak_text_input.focus.take() {
-            for inst in &self.bacak_text_input.instances {
-                if inst.obj.id().same_client_as(&old.id()) {
-                    inst.obj.leave(&old);
+            // A client being torn down can't take events: its toplevel's
+            // destruction moves the keyboard focus on (`toplevel_destroyed` →
+            // `auto_focus_workspace` → here) while wl_client_destroy is still
+            // running, and sending it `leave` made wayland-backend panic looking
+            // up the client (`InvalidId`) — killing the whole session when a
+            // focused app quit. `client()` is None exactly then.
+            if old.client().is_some() {
+                for inst in &self.bacak_text_input.instances {
+                    if inst.obj.id().same_client_as(&old.id()) && inst.obj.client().is_some() {
+                        inst.obj.leave(&old);
+                    }
                 }
             }
         }
