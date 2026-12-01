@@ -1001,6 +1001,17 @@ pub struct BacakState {
     /// to the touch aggregator. Cleared on up / cancel.
     pub dock_touch_slot: Option<i32>,
 
+    /// When (and on which output) a touch last activated a dock tile. An
+    /// optical frame can split one tap into several down/up blips a few dozen
+    /// ms apart; [`dock_touch_bounce`](Self::dock_touch_bounce) swallows the
+    /// ones that land on the dock right after, so a tap can't open and then
+    /// close the Control Center (or launch twice).
+    pub dock_touch_activated: Option<(OutputId, Instant)>,
+
+    /// Touch slots swallowed by [`dock_touch_bounce`](Self::dock_touch_bounce):
+    /// their motion and up are dropped too.
+    pub bounce_touch_slots: Vec<i32>,
+
     /// Most recent dock-tile hover: `(output, slot_index, since)`.
     /// Updated by [`dock_pointer_motion`](Self::dock_pointer_motion).
     /// `Some` while the pointer sits on a dock tile; once `since`
@@ -1240,6 +1251,16 @@ pub const DOCK_REVEAL_EDGE: f32 = 2.0;
 /// Pointer travel (px) required to promote a held click on a pinned
 /// dock tile into a drag-reorder, vs. a plain click on release.
 pub const DOCK_DRAG_THRESHOLD: f32 = 6.0;
+
+/// [`DOCK_DRAG_THRESHOLD`] for a finger: a touch frame's reported point
+/// wanders more than a mouse, and a tap that drifts past 6 px would become a
+/// drag and launch nothing.
+pub const DOCK_TOUCH_DRAG_THRESHOLD: f32 = 16.0;
+
+/// After a touch activates a dock tile, further touch-downs on the dock within
+/// this window are taken as the same tap splitting up (see
+/// [`BacakState::dock_touch_activated`]) and ignored.
+pub const DOCK_TOUCH_BOUNCE: std::time::Duration = std::time::Duration::from_millis(350);
 
 /// How long the pointer must dwell on a dock tile before its
 /// text tooltip is upgraded to a live window thumbnail. Short
@@ -1625,6 +1646,8 @@ impl BacakState {
             super_tap_armed: false,
             dock_drag: None,
             dock_touch_slot: None,
+            dock_touch_activated: None,
+            bounce_touch_slots: Vec::new(),
             dock_hover_started: None,
             dock_menu: None,
             floating_menu: None,
@@ -2864,8 +2887,23 @@ impl BacakState {
             source_was_pinned: entry.pinned,
             source_app: entry.app.clone(),
             pressed_at: Instant::now(),
+            touch: false,
         });
         true
+    }
+
+    /// True when a touch-down at (`px`, `py`) is a bounce of a tap that just
+    /// activated a dock tile: within [`DOCK_TOUCH_BOUNCE`] of it and on that
+    /// dock's panel (with a little slack — the blips scatter by a few px).
+    pub fn dock_touch_bounce(&self, px: f32, py: f32) -> bool {
+        const SLACK: f32 = 24.0;
+        let Some((out, at)) = self.dock_touch_activated else { return false };
+        if at.elapsed() >= DOCK_TOUCH_BOUNCE {
+            return false;
+        }
+        self.dock_panel_rect_for(out).is_some_and(|r| {
+            px >= r.x - SLACK && px <= r.x + r.w + SLACK && py >= r.y - SLACK && py <= r.y + r.h + SLACK
+        })
     }
 
     /// Track motion while a dock press is held: promote a pending
@@ -2905,7 +2943,8 @@ impl BacakState {
         if !d.started {
             let dx = d.current_x - d.start_x;
             let dy = d.current_y - d.start_y;
-            if (dx * dx + dy * dy).sqrt() >= DOCK_DRAG_THRESHOLD {
+            let threshold = if d.touch { DOCK_TOUCH_DRAG_THRESHOLD } else { DOCK_DRAG_THRESHOLD };
+            if (dx * dx + dy * dy).sqrt() >= threshold {
                 d.started = true;
             }
         }
@@ -3018,6 +3057,7 @@ impl BacakState {
     pub fn dock_touch_cancel(&mut self) {
         self.dock_drag = None;
         self.dock_touch_slot = None;
+        self.bounce_touch_slots.clear();
     }
 
     /// Insertion index the pointer is currently snapped to during a
@@ -11316,6 +11356,61 @@ mod dock_autohide_tests {
         state.tick_dock_reveal(t0 + Duration::from_millis(16));
         assert!(!state.dock_force_shown, "opening an app re-tucks a summoned dock");
         assert!(!state.dock_reveal_should_show_for(out));
+    }
+
+    /// Centre of the dock's Settings tile on `out`.
+    fn settings_tile(state: &BacakState, out: OutputId) -> (f32, f32) {
+        let r = state
+            .dock_tiles_for(out)
+            .into_iter()
+            .find(|e| e.app == SETTINGS_BUTTON_APP)
+            .expect("settings tile")
+            .rect;
+        (r.x + r.w / 2.0, r.y + r.h / 2.0)
+    }
+
+    fn tap(state: &mut BacakState, x: f32, y: f32, slot: i32) {
+        crate::plugins::touch_press(state, x, y, slot);
+        crate::plugins::touch_up(state, slot);
+    }
+
+    #[test]
+    fn split_touch_tap_on_dock_opens_control_center_once() {
+        let (mut state, out) = dock_state();
+        state.config.dock_autohide = false;
+        let (x, y) = settings_tile(&state, out);
+
+        tap(&mut state, x, y, 0);
+        assert!(state.control_center.is_some(), "first blip opens the Control Center");
+        // The optical frame's next blips, a few px off: swallowed, not a close.
+        tap(&mut state, x + 3.0, y + 4.0, 1);
+        tap(&mut state, x - 2.0, y + 5.0, 2);
+        assert!(state.control_center.is_some(), "bounce blips must not close it");
+        assert!(state.bounce_touch_slots.is_empty(), "swallowed slots are released on up");
+
+        // Past the bounce window the dock answers again: a real second tap closes.
+        state.dock_touch_activated =
+            Some((out, Instant::now() - DOCK_TOUCH_BOUNCE - Duration::from_millis(1)));
+        tap(&mut state, x, y, 3);
+        assert!(state.control_center.is_none(), "a later tap toggles it closed");
+    }
+
+    #[test]
+    fn touch_drift_under_threshold_still_activates() {
+        let (mut state, out) = dock_state();
+        state.config.dock_autohide = false;
+        let (x, y) = settings_tile(&state, out);
+        crate::plugins::touch_press(&mut state, x, y, 0);
+        crate::plugins::touch_motion(&mut state, x + 10.0, y, 0);
+        crate::plugins::touch_up(&mut state, 0);
+        assert!(state.control_center.is_some(), "10 px finger drift is still a tap");
+
+        // A mouse keeps the tight threshold: 10 px is a drag.
+        state.control_center = None;
+        state.dock_touch_activated = None;
+        assert!(state.dock_press(x, y));
+        state.dock_pointer_motion(x + 10.0, y);
+        assert!(state.dock_drag.as_ref().is_some_and(|d| d.started));
     }
 
     #[test]

@@ -211,6 +211,12 @@ pub fn pointer_press(state: &mut BacakState, gx: f64, gy: f64) -> Option<&'stati
 /// via `input_z`; the rest of the overlays are mutually exclusive so their
 /// relative order is moot.)
 pub fn touch_press(state: &mut BacakState, tx: f32, ty: f32, slot: i32) -> Option<&'static str> {
+    // A split-up tap's later blips land before any overlay sees them: the
+    // Control Center the first blip opened would otherwise close on the next.
+    if state.dock_touch_bounce(tx, ty) {
+        state.bounce_touch_slots.push(slot);
+        return Some("dock");
+    }
     let mut order: Vec<&&dyn Plugin> = PLUGINS.iter().collect();
     order.sort_by_key(|p| std::cmp::Reverse(p.input_z()));
     for p in order {
@@ -240,11 +246,18 @@ pub fn pointer_release(state: &mut BacakState, gx: f64, gy: f64) -> bool {
 
 /// Dispatch a touch-motion (the plugin owning `slot` continues its drag).
 pub fn touch_motion(state: &mut BacakState, tx: f32, ty: f32, slot: i32) -> bool {
+    if state.bounce_touch_slots.contains(&slot) {
+        return true;
+    }
     dispatch(state, |p, ctx| p.on_touch_motion(ctx, tx, ty, slot))
 }
 
 /// Dispatch a touch-up (the plugin owning `slot` settles its drag + clears it).
 pub fn touch_up(state: &mut BacakState, slot: i32) -> bool {
+    if let Some(i) = state.bounce_touch_slots.iter().position(|s| *s == slot) {
+        state.bounce_touch_slots.swap_remove(i);
+        return true;
+    }
     dispatch(state, |p, ctx| p.on_touch_up(ctx, slot))
 }
 

@@ -96,6 +96,9 @@ pub struct DockDrag {
     /// When the press landed: a touch held still this long opens the tile's
     /// context menu (the finger's right-click) instead of activating it.
     pub pressed_at: std::time::Instant,
+    /// The press came from a finger: the drag threshold is
+    /// [`DOCK_TOUCH_DRAG_THRESHOLD`](crate::state::DOCK_TOUCH_DRAG_THRESHOLD).
+    pub touch: bool,
 }
 
 /// Hold time that turns a touch on a dock tile into its context menu.
@@ -152,6 +155,9 @@ impl Plugin for DockPlugin {
         // A press on a dock tile claims this slot — its motion/up route to the
         // dock (pinned-tile drag) instead of the gesture aggregator.
         if st.dock_drag.is_none() && st.dock_press(tx, ty) {
+            if let Some(d) = st.dock_drag.as_mut() {
+                d.touch = true;
+            }
             st.dock_touch_slot = Some(slot);
             return true;
         }
@@ -192,7 +198,12 @@ impl Plugin for DockPlugin {
                 .as_ref()
                 .map(|d| (d.current_x, d.current_y))
                 .unwrap_or((0.0, 0.0));
+            // A tap (not a drag) activates the tile: arm the bounce guard.
+            let tap = st.dock_drag.as_ref().filter(|d| !d.started).map(|d| d.output);
             st.dock_release(px, py);
+            if let Some(out) = tap {
+                st.dock_touch_activated = Some((out, std::time::Instant::now()));
+            }
             st.dock_touch_slot = None;
             true
         } else {
