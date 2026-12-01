@@ -304,8 +304,7 @@ pub fn run() -> Result<()> {
                 .and_then(|id| state.wm.get(id).ok())
                 .map(|w| w.app.clone())
                 .unwrap_or_default();
-            let touched_is_altay = touched_app.to_ascii_lowercase().contains("altay");
-            if !touched_is_altay {
+            if !crate::config::owns_long_press(&touched_app) {
                 // Tier A native panel → Tier C AT-SPI foreign selection → Tier B menu.
                 if state.text_panel_long_press(x, y) {
                     // handled by the native panel

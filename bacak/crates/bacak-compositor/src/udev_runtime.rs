@@ -771,20 +771,18 @@ pub fn run() -> Result<()> {
         if let Some(crate::gestures::SelectionGesture::LongPress { x, y }) =
             loop_data.state.selection_recognizer.tick(now_ms)
         {
-            // Altay kendi uzun basış / dosya seçme mantığını yönetir.
-            let touched_is_altay = loop_data
+            // Altay ve Rüzgar uzun basışı kendileri yönetir (bkz. owns_long_press).
+            let touched_owns = loop_data
                 .state
                 .wm
                 .hit_test(x, y)
                 .and_then(|id| loop_data.state.wm.get(id).ok())
                 .map(|w| {
-                    let app = w.app.to_ascii_lowercase();
-                    let title = w.title.to_ascii_lowercase();
-                    app.contains("altay") || title.contains("altay")
+                    crate::config::owns_long_press(&w.app) || w.title.to_ascii_lowercase().contains("altay")
                 })
                 .unwrap_or(false);
-            if touched_is_altay {
-                // Altay'ın kendi Timer'ı devreye girer; compositor menüsü gösterilmez.
+            if touched_owns {
+                // Uygulamanın kendi uzun basışı devreye girer; compositor menüsü gösterilmez.
             } else if loop_data.state.text_panel_long_press(x, y) {
                 // Tier A: a compositor-owned text field handled it.
                 loop_data.state.loupe = Some((x, y)); // magnifier for the drag
