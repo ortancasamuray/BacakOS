@@ -19,6 +19,7 @@ mod graph;
 mod handwriting;
 mod ink;
 mod input_handler;
+mod gas;
 mod lab;
 mod marks;
 mod motion;
@@ -47,6 +48,10 @@ mod waves;
 mod earth;
 mod topo;
 mod moon;
+mod coords;
+mod climate;
+mod population;
+mod blankmap;
 mod toolbar;
 mod ui;
 

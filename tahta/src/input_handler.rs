@@ -210,6 +210,12 @@ enum PointerRole {
     OpticsDrag,
     /// Touch landed on an optics panel button; already applied.
     OpticsPress,
+    /// Dragging the gas laws panel by its header.
+    GasMove { grab_offset: Vec2 },
+    /// Dragging one of the gas laws panel's sliders.
+    GasSlider { index: usize },
+    /// Touch landed on a gas laws panel button; already applied.
+    GasPress,
     /// Dragging the waves panel by its header.
     WavesMove { grab_offset: Vec2 },
     /// Dragging one of the waves panel's sliders.
@@ -236,6 +242,30 @@ enum PointerRole {
     MoonSlider { index: usize },
     /// Touch landed on a Moon panel button; already applied.
     MoonPress,
+    /// Dragging the coordinates panel by its header.
+    CoordsMove { grab_offset: Vec2 },
+    /// Dragging one of the coordinates panel's sliders.
+    CoordsSlider { index: usize },
+    /// Touch landed on a coordinates panel button; already applied.
+    CoordsPress,
+    /// Dragging the climate panel by its header.
+    ClimateMove { grab_offset: Vec2 },
+    /// Finger on the climate graph, editing monthly values.
+    ClimateDrag,
+    /// Touch landed on a climate panel button; already applied.
+    ClimatePress,
+    /// Dragging the population panel by its header.
+    PopulationMove { grab_offset: Vec2 },
+    /// Dragging the demographic-transition stage slider.
+    PopulationSlider,
+    /// Finger on a pyramid bar, editing it.
+    PopulationDrag,
+    /// Touch landed on a population panel button; already applied.
+    PopulationPress,
+    /// Dragging the blank map panel by its header.
+    BlankMapMove { grab_offset: Vec2 },
+    /// Touch landed on the blank map panel; already applied.
+    BlankMapPress,
     /// Framing a handwritten formula for the graph panel's "Tahtadan oku".
     FormulaPick,
     /// Dragging the "Sor" card by its header.
@@ -421,6 +451,8 @@ pub struct InputHandler {
     reaction_stash: Option<crate::reaction::Reaction>,
     lab: Option<crate::lab::Lab>,
     lab_stash: Option<crate::lab::Lab>,
+    gas: Option<crate::gas::Gas>,
+    gas_stash: Option<crate::gas::Gas>,
     motion: Option<crate::motion::Motion>,
     motion_stash: Option<crate::motion::Motion>,
     force: Option<crate::force::Force>,
@@ -437,6 +469,14 @@ pub struct InputHandler {
     topo_stash: Option<crate::topo::Topo>,
     moon: Option<crate::moon::Moon>,
     moon_stash: Option<crate::moon::Moon>,
+    coords: Option<crate::coords::Coords>,
+    coords_stash: Option<crate::coords::Coords>,
+    climate: Option<crate::climate::Climate>,
+    climate_stash: Option<crate::climate::Climate>,
+    population: Option<crate::population::Population>,
+    population_stash: Option<crate::population::Population>,
+    blankmap: Option<crate::blankmap::BlankMap>,
+    blankmap_stash: Option<crate::blankmap::BlankMap>,
     /// The stamped figure (`Stroke::group`) currently selected for moving:
     /// set right after "Tahtaya bas", or by tapping a figure with the Hand
     /// tool; a touch outside its frame lets go.
@@ -551,6 +591,8 @@ impl InputHandler {
             reaction_stash: None,
             lab: None,
             lab_stash: None,
+            gas: None,
+            gas_stash: None,
             motion: None,
             motion_stash: None,
             force: None,
@@ -567,6 +609,14 @@ impl InputHandler {
             topo_stash: None,
             moon: None,
             moon_stash: None,
+            coords: None,
+            coords_stash: None,
+            climate: None,
+            climate_stash: None,
+            population: None,
+            population_stash: None,
+            blankmap: None,
+            blankmap_stash: None,
             selection: None,
             formula_pick: false,
             formula_rect: None,
@@ -932,8 +982,10 @@ impl InputHandler {
             || self.force.as_ref().is_some_and(|f| f.is_animating(now))
             || self.circuit.as_ref().is_some_and(|c| c.is_animating(now))
             || self.waves.as_ref().is_some_and(|w| w.is_animating(now))
+            || self.gas.as_ref().is_some_and(|g| g.is_animating())
             || self.earth.as_ref().is_some_and(|e| e.is_animating())
             || self.moon.as_ref().is_some_and(|m| m.is_animating())
+            || self.coords.as_ref().is_some_and(|c| c.is_animating())
             || self.pages[self.current_page]
                 .strokes
                 .iter()
@@ -1062,6 +1114,7 @@ impl InputHandler {
             ToolbarAction::ToggleMolecule => self.toggle_molecule(),
             ToolbarAction::ToggleReaction => self.toggle_reaction(),
             ToolbarAction::ToggleLab => self.toggle_lab(),
+            ToolbarAction::ToggleGas => self.toggle_gas(),
             ToolbarAction::ToggleMotion => self.toggle_motion(),
             ToolbarAction::ToggleForce => self.toggle_force(),
             ToolbarAction::ToggleCircuit => self.toggle_circuit(),
@@ -1070,6 +1123,10 @@ impl InputHandler {
             ToolbarAction::ToggleEarth => self.toggle_earth(),
             ToolbarAction::ToggleTopo => self.toggle_topo(),
             ToolbarAction::ToggleMoon => self.toggle_moon(),
+            ToolbarAction::ToggleCoords => self.toggle_coords(),
+            ToolbarAction::ToggleClimate => self.toggle_climate(),
+            ToolbarAction::TogglePopulation => self.toggle_population(),
+            ToolbarAction::ToggleBlankMap => self.toggle_blankmap(),
             ToolbarAction::OpenBrowser => match crate::masaustu::open_browser(crate::masaustu::BROWSER_HOME) {
                 // The fullscreen board would cover the browser window: step
                 // aside like "return to desktop" (back via the dock).
@@ -1417,6 +1474,90 @@ impl InputHandler {
             }
         }
 
+        // Same UI-panel priority for the blank map panel (drawn above population).
+        if let Some(panel) = &mut self.blankmap {
+            if panel.contains(position) {
+                let role = match panel.press_at(position, now) {
+                    crate::blankmap::BlankMapPress::Move => PointerRole::BlankMapMove { grab_offset: position - panel.position },
+                    crate::blankmap::BlankMapPress::Close => {
+                        self.toggle_blankmap();
+                        PointerRole::BlankMapPress
+                    }
+                    crate::blankmap::BlankMapPress::Stamp => {
+                        self.stamp_blankmap(now);
+                        PointerRole::BlankMapPress
+                    }
+                    crate::blankmap::BlankMapPress::Other => PointerRole::BlankMapPress,
+                };
+                self.sessions.insert(id, PointerSession { role, start_pos: position, start_time: now });
+                return;
+            }
+        }
+
+        // Same UI-panel priority for the population panel (drawn above climate).
+        if let Some(panel) = &mut self.population {
+            if panel.contains(position) {
+                let role = match panel.press_at(position) {
+                    crate::population::PopulationPress::Move => PointerRole::PopulationMove { grab_offset: position - panel.position },
+                    crate::population::PopulationPress::Slider => PointerRole::PopulationSlider,
+                    crate::population::PopulationPress::Drag => PointerRole::PopulationDrag,
+                    crate::population::PopulationPress::Close => {
+                        self.toggle_population();
+                        PointerRole::PopulationPress
+                    }
+                    crate::population::PopulationPress::Stamp => {
+                        self.stamp_population(now);
+                        PointerRole::PopulationPress
+                    }
+                    crate::population::PopulationPress::Other => PointerRole::PopulationPress,
+                };
+                self.sessions.insert(id, PointerSession { role, start_pos: position, start_time: now });
+                return;
+            }
+        }
+
+        // Same UI-panel priority for the climate panel (drawn above coordinates).
+        if let Some(panel) = &mut self.climate {
+            if panel.contains(position) {
+                let role = match panel.press_at(position) {
+                    crate::climate::ClimatePress::Move => PointerRole::ClimateMove { grab_offset: position - panel.position },
+                    crate::climate::ClimatePress::Drag => PointerRole::ClimateDrag,
+                    crate::climate::ClimatePress::Close => {
+                        self.toggle_climate();
+                        PointerRole::ClimatePress
+                    }
+                    crate::climate::ClimatePress::Stamp => {
+                        self.stamp_climate(now);
+                        PointerRole::ClimatePress
+                    }
+                    crate::climate::ClimatePress::Other => PointerRole::ClimatePress,
+                };
+                self.sessions.insert(id, PointerSession { role, start_pos: position, start_time: now });
+                return;
+            }
+        }
+
+        // Same UI-panel priority for the coordinates panel (drawn above Moon).
+        if let Some(panel) = &mut self.coords {
+            if panel.contains(position) {
+                let role = match panel.press_at(position, now) {
+                    crate::coords::CoordsPress::Move => PointerRole::CoordsMove { grab_offset: position - panel.position },
+                    crate::coords::CoordsPress::Slider(index) => PointerRole::CoordsSlider { index },
+                    crate::coords::CoordsPress::Close => {
+                        self.toggle_coords();
+                        PointerRole::CoordsPress
+                    }
+                    crate::coords::CoordsPress::Stamp => {
+                        self.stamp_coords(now);
+                        PointerRole::CoordsPress
+                    }
+                    crate::coords::CoordsPress::Other => PointerRole::CoordsPress,
+                };
+                self.sessions.insert(id, PointerSession { role, start_pos: position, start_time: now });
+                return;
+            }
+        }
+
         // Same UI-panel priority for the Moon panel (drawn above topography).
         if let Some(panel) = &mut self.moon {
             if panel.contains(position) {
@@ -1584,6 +1725,27 @@ impl InputHandler {
                         PointerRole::MotionPress
                     }
                     crate::motion::MotionPress::Other => PointerRole::MotionPress,
+                };
+                self.sessions.insert(id, PointerSession { role, start_pos: position, start_time: now });
+                return;
+            }
+        }
+
+        // Same UI-panel priority for the gas laws panel (drawn above the lab).
+        if let Some(panel) = &mut self.gas {
+            if panel.contains(position) {
+                let role = match panel.press_at(position) {
+                    crate::gas::GasPress::Move => PointerRole::GasMove { grab_offset: position - panel.position },
+                    crate::gas::GasPress::Slider(index) => PointerRole::GasSlider { index },
+                    crate::gas::GasPress::Close => {
+                        self.toggle_gas();
+                        PointerRole::GasPress
+                    }
+                    crate::gas::GasPress::Stamp => {
+                        self.stamp_gas(now);
+                        PointerRole::GasPress
+                    }
+                    crate::gas::GasPress::Other => PointerRole::GasPress,
                 };
                 self.sessions.insert(id, PointerSession { role, start_pos: position, start_time: now });
                 return;
@@ -2143,6 +2305,51 @@ impl InputHandler {
                     panel.set_slider(index, position.x);
                 }
             }
+            PointerRole::BlankMapMove { grab_offset } => {
+                let grab_offset = *grab_offset;
+                if let Some(panel) = &mut self.blankmap {
+                    panel.drag_to(position, grab_offset);
+                }
+            }
+            PointerRole::PopulationMove { grab_offset } => {
+                let grab_offset = *grab_offset;
+                if let Some(panel) = &mut self.population {
+                    panel.drag_to(position, grab_offset);
+                }
+            }
+            PointerRole::PopulationSlider => {
+                if let Some(panel) = &mut self.population {
+                    panel.set_slider(position.x);
+                }
+            }
+            PointerRole::PopulationDrag => {
+                if let Some(panel) = &mut self.population {
+                    panel.drag(position);
+                }
+            }
+            PointerRole::ClimateMove { grab_offset } => {
+                let grab_offset = *grab_offset;
+                if let Some(panel) = &mut self.climate {
+                    panel.drag_to(position, grab_offset);
+                }
+            }
+            PointerRole::ClimateDrag => {
+                if let Some(panel) = &mut self.climate {
+                    panel.drag(position);
+                }
+            }
+            PointerRole::CoordsMove { grab_offset } => {
+                let grab_offset = *grab_offset;
+                if let Some(panel) = &mut self.coords {
+                    panel.drag_to(position, grab_offset);
+                }
+            }
+            PointerRole::CoordsSlider { index } => {
+                let index = *index;
+                if let Some(panel) = &mut self.coords {
+                    panel.set_slider(index, position.x);
+                }
+            }
             PointerRole::MoonMove { grab_offset } => {
                 let grab_offset = *grab_offset;
                 if let Some(panel) = &mut self.moon {
@@ -2264,6 +2471,18 @@ impl InputHandler {
                     panel.set_slider(position.x);
                 }
             }
+            PointerRole::GasMove { grab_offset } => {
+                let grab_offset = *grab_offset;
+                if let Some(panel) = &mut self.gas {
+                    panel.drag_to(position, grab_offset);
+                }
+            }
+            PointerRole::GasSlider { index } => {
+                let index = *index;
+                if let Some(panel) = &mut self.gas {
+                    panel.set_slider(index, position.x);
+                }
+            }
             PointerRole::ReactionMove { grab_offset } => {
                 let grab_offset = *grab_offset;
                 if let Some(panel) = &mut self.reaction {
@@ -2371,9 +2590,14 @@ impl InputHandler {
             | PointerRole::CircuitPress
             | PointerRole::OpticsPress
             | PointerRole::WavesPress
+            | PointerRole::GasPress
             | PointerRole::EarthPress
             | PointerRole::TopoPress
             | PointerRole::MoonPress
+            | PointerRole::CoordsPress
+            | PointerRole::ClimatePress
+            | PointerRole::PopulationPress
+            | PointerRole::BlankMapPress
             | PointerRole::SolidPress => {}
         }
         if do_erase {
@@ -2398,6 +2622,12 @@ impl InputHandler {
 
     fn end_pointer(&mut self, id: u64, now: f64) {
         if let Some(panel) = &mut self.optics {
+            panel.release();
+        }
+        if let Some(panel) = &mut self.climate {
+            panel.release();
+        }
+        if let Some(panel) = &mut self.population {
             panel.release();
         }
         if let Some(pinch) = &self.pinch {
@@ -2588,6 +2818,25 @@ impl InputHandler {
         };
     }
 
+    fn toggle_gas(&mut self) {
+        self.gas = match self.gas.take() {
+            Some(panel) => {
+                self.gas_stash = Some(panel);
+                None
+            }
+            None => Some(self.gas_stash.take().unwrap_or_else(|| crate::gas::Gas::new(self.screen_size))),
+        };
+    }
+
+    fn stamp_gas(&mut self, now: f64) {
+        let Some(panel) = &self.gas else { return };
+        let name = panel.mode_name();
+        let lines = panel.stamp_lines(self.screen_size, self.stamp_ink());
+        self.commit_ink(lines);
+        self.toggle_gas();
+        self.toast = Some((format!("{name} tahtaya eklendi · köşeden boyutlandırın"), now + 3.5));
+    }
+
     fn stamp_lab(&mut self, now: f64) {
         let Some(panel) = &self.lab else { return };
         let name = panel.selected_name();
@@ -2629,6 +2878,82 @@ impl InputHandler {
             }
             None => Some(self.earth_stash.take().unwrap_or_else(|| crate::earth::Earth::new(self.screen_size))),
         };
+    }
+
+    fn toggle_blankmap(&mut self) {
+        self.blankmap = match self.blankmap.take() {
+            Some(panel) => {
+                self.blankmap_stash = Some(panel);
+                None
+            }
+            None => Some(self.blankmap_stash.take().unwrap_or_else(|| crate::blankmap::BlankMap::new(self.screen_size))),
+        };
+    }
+
+    fn stamp_blankmap(&mut self, now: f64) {
+        let Some(panel) = &self.blankmap else { return };
+        let name = panel.mode_name();
+        let lines = panel.stamp_lines(self.screen_size, self.stamp_ink());
+        self.commit_ink(lines);
+        self.toggle_blankmap();
+        self.toast = Some((format!("{name} tahtaya eklendi · köşeden boyutlandırın"), now + 3.5));
+    }
+
+    fn toggle_population(&mut self) {
+        self.population = match self.population.take() {
+            Some(panel) => {
+                self.population_stash = Some(panel);
+                None
+            }
+            None => Some(self.population_stash.take().unwrap_or_else(|| crate::population::Population::new(self.screen_size))),
+        };
+    }
+
+    fn stamp_population(&mut self, now: f64) {
+        let Some(panel) = &self.population else { return };
+        let name = panel.mode_name();
+        let lines = panel.stamp_lines(self.screen_size, self.stamp_ink());
+        self.commit_ink(lines);
+        self.toggle_population();
+        self.toast = Some((format!("{name} tahtaya eklendi · köşeden boyutlandırın"), now + 3.5));
+    }
+
+    fn toggle_climate(&mut self) {
+        self.climate = match self.climate.take() {
+            Some(panel) => {
+                self.climate_stash = Some(panel);
+                None
+            }
+            None => Some(self.climate_stash.take().unwrap_or_else(|| crate::climate::Climate::new(self.screen_size))),
+        };
+    }
+
+    fn stamp_climate(&mut self, now: f64) {
+        let Some(panel) = &self.climate else { return };
+        let name = panel.mode_name();
+        let lines = panel.stamp_lines(self.screen_size, self.stamp_ink());
+        self.commit_ink(lines);
+        self.toggle_climate();
+        self.toast = Some((format!("{name} tahtaya eklendi · köşeden boyutlandırın"), now + 3.5));
+    }
+
+    fn toggle_coords(&mut self) {
+        self.coords = match self.coords.take() {
+            Some(panel) => {
+                self.coords_stash = Some(panel);
+                None
+            }
+            None => Some(self.coords_stash.take().unwrap_or_else(|| crate::coords::Coords::new(self.screen_size))),
+        };
+    }
+
+    fn stamp_coords(&mut self, now: f64) {
+        let Some(panel) = &self.coords else { return };
+        let name = panel.mode_name();
+        let lines = panel.stamp_lines(self.screen_size, self.stamp_ink(), now);
+        self.commit_ink(lines);
+        self.toggle_coords();
+        self.toast = Some((format!("{name} tahtaya eklendi · köşeden boyutlandırın"), now + 3.5));
     }
 
     fn toggle_moon(&mut self) {
@@ -3378,6 +3703,7 @@ impl InputHandler {
             molecule_visible: self.molecule.is_some(),
             reaction_visible: self.reaction.is_some(),
             lab_visible: self.lab.is_some(),
+            gas_visible: self.gas.is_some(),
             motion_visible: self.motion.is_some(),
             force_visible: self.force.is_some(),
             circuit_visible: self.circuit.is_some(),
@@ -3386,6 +3712,10 @@ impl InputHandler {
             earth_visible: self.earth.is_some(),
             topo_visible: self.topo.is_some(),
             moon_visible: self.moon.is_some(),
+            coords_visible: self.coords.is_some(),
+            climate_visible: self.climate.is_some(),
+            population_visible: self.population.is_some(),
+            blankmap_visible: self.blankmap.is_some(),
             ask_visible: self.ask.is_some() || self.ask_pick,
             crop_armed: self.crop_pick,
             crop_available: page.pdf_image.is_some(),
@@ -3427,6 +3757,11 @@ impl InputHandler {
         }
         katman.push((normal_i.len(), glyph_i.len()));
 
+        if let Some(panel) = &self.gas {
+            panel.render(now, &self.font_atlas, &mut normal_v, &mut normal_i, &mut glyph_v, &mut glyph_i);
+        }
+        katman.push((normal_i.len(), glyph_i.len()));
+
         if let Some(panel) = &self.motion {
             panel.render(now, &self.font_atlas, &mut normal_v, &mut normal_i, &mut glyph_v, &mut glyph_i);
         }
@@ -3464,6 +3799,26 @@ impl InputHandler {
 
         if let Some(panel) = &self.moon {
             panel.render(now, &self.font_atlas, &mut normal_v, &mut normal_i, &mut glyph_v, &mut glyph_i);
+        }
+        katman.push((normal_i.len(), glyph_i.len()));
+
+        if let Some(panel) = &self.coords {
+            panel.render(now, &self.font_atlas, &mut normal_v, &mut normal_i, &mut glyph_v, &mut glyph_i);
+        }
+        katman.push((normal_i.len(), glyph_i.len()));
+
+        if let Some(panel) = &self.climate {
+            panel.render(&self.font_atlas, &mut normal_v, &mut normal_i, &mut glyph_v, &mut glyph_i);
+        }
+        katman.push((normal_i.len(), glyph_i.len()));
+
+        if let Some(panel) = &self.population {
+            panel.render(&self.font_atlas, &mut normal_v, &mut normal_i, &mut glyph_v, &mut glyph_i);
+        }
+        katman.push((normal_i.len(), glyph_i.len()));
+
+        if let Some(panel) = &self.blankmap {
+            panel.render(&self.font_atlas, &mut normal_v, &mut normal_i, &mut glyph_v, &mut glyph_i);
         }
         katman.push((normal_i.len(), glyph_i.len()));
 

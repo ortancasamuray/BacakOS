@@ -77,6 +77,8 @@ pub enum ToolbarAction {
     ToggleReaction,
     /// Shows/hides the lab equipment panel (`lab.rs`).
     ToggleLab,
+    /// Shows/hides the gas laws panel (`gas.rs`).
+    ToggleGas,
     /// Shows/hides the projectile motion panel (`motion.rs`).
     ToggleMotion,
     /// Shows/hides the force / vector panel (`force.rs`).
@@ -93,6 +95,14 @@ pub enum ToolbarAction {
     ToggleTopo,
     /// Shows/hides the Moon's motions panel (`moon.rs`).
     ToggleMoon,
+    /// Shows/hides the coordinates / local time panel (`coords.rs`).
+    ToggleCoords,
+    /// Shows/hides the climate graph panel (`climate.rs`).
+    ToggleClimate,
+    /// Shows/hides the population pyramid panel (`population.rs`).
+    TogglePopulation,
+    /// Shows/hides the blank map panel (`blankmap.rs`).
+    ToggleBlankMap,
     /// "Sor": frame part of the board, ask the school's YZsunucu.
     ToggleAsk,
     /// Opens EBA in the system browser (see `masaustu.rs`).
@@ -155,6 +165,7 @@ pub struct ToolbarState {
     pub molecule_visible: bool,
     pub reaction_visible: bool,
     pub lab_visible: bool,
+    pub gas_visible: bool,
     pub motion_visible: bool,
     pub force_visible: bool,
     pub circuit_visible: bool,
@@ -163,6 +174,10 @@ pub struct ToolbarState {
     pub earth_visible: bool,
     pub topo_visible: bool,
     pub moon_visible: bool,
+    pub coords_visible: bool,
+    pub climate_visible: bool,
+    pub population_visible: bool,
+    pub blankmap_visible: bool,
     /// "Alanı yeni sayfaya al" waits for its frame.
     pub crop_armed: bool,
     /// The page has a PDF image to cut from (glyph dims otherwise).
@@ -239,11 +254,11 @@ const ENTRIES: &[Entry] = &[
     Entry::Direct(ToolbarAction::ToggleGraph),
     Entry::Direct(ToolbarAction::ToggleSolid),
     // Chemistry.
-    Entry::Group(&[ToolbarAction::TogglePeriodic, ToolbarAction::ToggleAtom, ToolbarAction::ToggleMolecule, ToolbarAction::ToggleReaction, ToolbarAction::ToggleLab]),
+    Entry::Group(&[ToolbarAction::TogglePeriodic, ToolbarAction::ToggleAtom, ToolbarAction::ToggleMolecule, ToolbarAction::ToggleReaction, ToolbarAction::ToggleGas, ToolbarAction::ToggleLab]),
     // Physics.
     Entry::Group(&[ToolbarAction::ToggleMotion, ToolbarAction::ToggleForce, ToolbarAction::ToggleCircuit, ToolbarAction::ToggleOptics, ToolbarAction::ToggleWaves]),
     // Geography.
-    Entry::Group(&[ToolbarAction::ToggleEarth, ToolbarAction::ToggleMoon, ToolbarAction::ToggleTopo]),
+    Entry::Group(&[ToolbarAction::ToggleEarth, ToolbarAction::ToggleMoon, ToolbarAction::ToggleCoords, ToolbarAction::ToggleClimate, ToolbarAction::TogglePopulation, ToolbarAction::ToggleBlankMap, ToolbarAction::ToggleTopo]),
     Entry::Direct(ToolbarAction::ToggleAsk),
     Entry::Direct(ToolbarAction::ToggleTextBox),
     Entry::Direct(ToolbarAction::OpenBrowser),
@@ -559,6 +574,7 @@ fn is_active(action: ToolbarAction, state: &ToolbarState) -> bool {
         ToolbarAction::ToggleMolecule => state.molecule_visible,
         ToolbarAction::ToggleReaction => state.reaction_visible,
         ToolbarAction::ToggleLab => state.lab_visible,
+        ToolbarAction::ToggleGas => state.gas_visible,
         ToolbarAction::ToggleMotion => state.motion_visible,
         ToolbarAction::ToggleForce => state.force_visible,
         ToolbarAction::ToggleCircuit => state.circuit_visible,
@@ -567,6 +583,10 @@ fn is_active(action: ToolbarAction, state: &ToolbarState) -> bool {
         ToolbarAction::ToggleEarth => state.earth_visible,
         ToolbarAction::ToggleTopo => state.topo_visible,
         ToolbarAction::ToggleMoon => state.moon_visible,
+        ToolbarAction::ToggleCoords => state.coords_visible,
+        ToolbarAction::ToggleClimate => state.climate_visible,
+        ToolbarAction::TogglePopulation => state.population_visible,
+        ToolbarAction::ToggleBlankMap => state.blankmap_visible,
         ToolbarAction::ToggleAsk => state.ask_visible,
         ToolbarAction::CropToPage => state.crop_armed,
         ToolbarAction::NewBoard => state.new_board_armed,
@@ -613,6 +633,7 @@ fn action_label(action: ToolbarAction, state: &ToolbarState) -> &'static str {
         ToolbarAction::ToggleMolecule => "Molekül",
         ToolbarAction::ToggleReaction => "Tepkime denkleştirme",
         ToolbarAction::ToggleLab => "Laboratuvar",
+        ToolbarAction::ToggleGas => "Gaz yasaları",
         ToolbarAction::ToggleMotion => "Atış hareketi",
         ToolbarAction::ToggleForce => "Kuvvet ve vektörler",
         ToolbarAction::ToggleCircuit => "Elektrik devresi",
@@ -621,6 +642,10 @@ fn action_label(action: ToolbarAction, state: &ToolbarState) -> &'static str {
         ToolbarAction::ToggleEarth => "Dünya'nın hareketleri",
         ToolbarAction::ToggleTopo => "Harita ve topoğrafya",
         ToolbarAction::ToggleMoon => "Ay'ın hareketleri",
+        ToolbarAction::ToggleCoords => "Koordinat ve yerel saat",
+        ToolbarAction::ToggleClimate => "İklim grafikleri",
+        ToolbarAction::TogglePopulation => "Nüfus piramidi",
+        ToolbarAction::ToggleBlankMap => "Dilsiz harita",
         ToolbarAction::ToggleAsk => "Sor (yapay zekâ)",
         ToolbarAction::OpenBrowser => "EBA'yı tarayıcıda aç",
         ToolbarAction::CaptureScreen => "Ekranı tahtaya al",
@@ -1042,6 +1067,61 @@ fn draw_glyph(
                 push_circle(center + Vec2::new(a.cos(), a.sin()) * r * 0.62, 1.4, COLOR_GLYPH, 6, out_vertices, out_indices);
             }
         }
+        ToolbarAction::ToggleBlankMap => {
+            // A folded map: three panels in a zigzag with a pin.
+            let (w, h) = (r * 0.7, r * 0.85);
+            let xs = [center.x - r * 1.05, center.x - r * 0.35, center.x + r * 0.35, center.x + r * 1.05];
+            let ys = [center.y - h, center.y - h + r * 0.25, center.y - h, center.y - h + r * 0.25];
+            for k in 0..4 {
+                push_line(Vec2::new(xs[k], ys[k]), Vec2::new(xs[k], ys[k] + 2.0 * h - r * 0.1), 1.8, COLOR_GLYPH, out_vertices, out_indices);
+                if k < 3 {
+                    push_line(Vec2::new(xs[k], ys[k]), Vec2::new(xs[k + 1], ys[k + 1]), 1.8, COLOR_GLYPH, out_vertices, out_indices);
+                    push_line(Vec2::new(xs[k], ys[k] + 2.0 * h - r * 0.1), Vec2::new(xs[k + 1], ys[k + 1] + 2.0 * h - r * 0.1), 1.8, COLOR_GLYPH, out_vertices, out_indices);
+                }
+            }
+            let _ = w;
+            push_circle(center + Vec2::new(-r * 0.05, -r * 0.05), r * 0.2, COLOR_GLYPH, 12, out_vertices, out_indices);
+        }
+        ToolbarAction::TogglePopulation => {
+            // A pyramid of bars around a center line.
+            for k in 0..5 {
+                let w = r * (1.0 - k as f32 * 0.18);
+                let y = center.y + r * 0.85 - k as f32 * r * 0.4;
+                push_rect(Vec2::new(center.x - w, y - r * 0.3), Vec2::new(w * 2.0, r * 0.3), COLOR_GLYPH, out_vertices, out_indices);
+            }
+        }
+        ToolbarAction::ToggleClimate => {
+            // Precipitation bars under a temperature curve.
+            let base = center.y + r * 0.9;
+            for (k, h) in [0.9f32, 0.55, 0.3, 0.5, 0.85].iter().enumerate() {
+                let x = center.x - r * 0.95 + k as f32 * r * 0.42;
+                push_rect(Vec2::new(x, base - r * h), Vec2::new(r * 0.3, r * h), COLOR_GLYPH, out_vertices, out_indices);
+            }
+            const N: usize = 12;
+            let pt = |k: usize| {
+                let u = k as f32 / N as f32;
+                center + Vec2::new((u - 0.5) * r * 2.1, -r * 0.35 - (u * std::f32::consts::PI).sin() * r * 0.55)
+            };
+            for k in 0..N {
+                push_line(pt(k), pt(k + 1), 2.2, COLOR_GLYPH, out_vertices, out_indices);
+            }
+        }
+        ToolbarAction::ToggleCoords => {
+            // A globe grid: outline, two parallels, a meridian ellipse.
+            const N: usize = 20;
+            let ring = |k: usize, sx: f32| {
+                let a = k as f32 / N as f32 * std::f32::consts::TAU;
+                center + Vec2::new(a.cos() * r * 0.9 * sx, a.sin() * r * 0.9)
+            };
+            for k in 0..N {
+                push_line(ring(k, 1.0), ring(k + 1, 1.0), 2.0, COLOR_GLYPH, out_vertices, out_indices);
+                push_line(ring(k, 0.4), ring(k + 1, 0.4), 1.6, COLOR_GLYPH, out_vertices, out_indices);
+            }
+            for y in [-0.42f32, 0.0, 0.42] {
+                let half = (0.81 - y * y).max(0.0).sqrt() * r;
+                push_line(center + Vec2::new(-half, y * r), center + Vec2::new(half, y * r), 1.6, COLOR_GLYPH, out_vertices, out_indices);
+            }
+        }
         ToolbarAction::ToggleMoon => {
             // A crescent: outer arc and a shallower inner arc.
             const N: usize = 14;
@@ -1138,6 +1218,20 @@ fn draw_glyph(
                 push_line(w[0], w[1], 2.0, COLOR_GLYPH, out_vertices, out_indices);
             }
             push_line(Vec2::new(center.x - r * 0.6, center.y + r * 0.35), Vec2::new(center.x + r * 0.6, center.y + r * 0.35), 2.0, COLOR_GLYPH, out_vertices, out_indices);
+        }
+        ToolbarAction::ToggleGas => {
+            // A cylinder with a piston and a few gas particles.
+            let (l, rr) = (center.x - r * 0.7, center.x + r * 0.7);
+            let (top, bot) = (center.y - r * 0.95, center.y + r * 0.95);
+            push_line(Vec2::new(l, top), Vec2::new(l, bot), 2.0, COLOR_GLYPH, out_vertices, out_indices);
+            push_line(Vec2::new(l, bot), Vec2::new(rr, bot), 2.0, COLOR_GLYPH, out_vertices, out_indices);
+            push_line(Vec2::new(rr, bot), Vec2::new(rr, top), 2.0, COLOR_GLYPH, out_vertices, out_indices);
+            let py = center.y - r * 0.25;
+            push_line(Vec2::new(l + 2.0, py), Vec2::new(rr - 2.0, py), 4.0, COLOR_GLYPH, out_vertices, out_indices);
+            push_line(Vec2::new(center.x, py), Vec2::new(center.x, top - r * 0.2), 2.0, COLOR_GLYPH, out_vertices, out_indices);
+            for (dx, dy) in [(-0.35f32, 0.2f32), (0.3, 0.35), (-0.1, 0.65), (0.35, 0.75)] {
+                push_circle(center + Vec2::new(dx * r, dy * r), r * 0.11, COLOR_GLYPH, 8, out_vertices, out_indices);
+            }
         }
         ToolbarAction::ToggleReaction => {
             // "A + B → C": two dots, a plus, an arrow, a dot.
