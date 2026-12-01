@@ -17,6 +17,8 @@ use webkit::prelude::*;
 
 use crate::adres;
 use crate::cizim::{self, Arac, Cizgi, Kalem};
+use crate::indir::{self, Indirmeler};
+use crate::pano;
 
 /// Reports the page's scroll position to `ruzgarKaydirma` on every scroll
 /// (top frame only — the ink is laid over the whole view).
@@ -55,6 +57,13 @@ const STIL: &str = r#"
 .araclar button.renk-2 { background: #1f66e6; }
 .araclar button.renk-3 { background: #1a9e40; }
 .araclar button.renk-4 { background: #f58c0d; }
+.indirme { background: rgba(31, 34, 41, 0.96); color: #e8eaf0; border-radius: 16px; padding: 12px 14px; }
+.indirme button { background: #353a45; color: #e8eaf0; border: none; box-shadow: none; min-height: 48px; min-width: 48px; font-size: 16px; }
+.indirme button:hover { background: #434957; }
+.indirme-adi { font-size: 17px; font-weight: bold; }
+.indirme-durumu { font-size: 14px; color: #aab0bd; }
+.pano-menu button { min-height: 56px; min-width: 56px; padding: 0 18px; font-size: 18px; }
+.bildirim { background: rgba(31, 34, 41, 0.94); color: #f2f4f8; border-radius: 22px; padding: 12px 22px; font-size: 18px; }
 "#;
 
 pub fn stil_yukle() {
@@ -95,6 +104,11 @@ pub struct Tarayici {
     ileri: gtk::Button,
     yenile: gtk::Button,
     cizim_dugmesi: gtk::ToggleButton,
+    /// Short note over the page ("Panoya kopyalandı"); hidden after a moment.
+    bildirim: gtk::Label,
+    bildirim_sirasi: Cell<u32>,
+    /// Owns the download rows; the session's handler holds only a weak ref.
+    _indirmeler: Rc<Indirmeler>,
     sekmeler: RefCell<Vec<Rc<Sekme>>>,
     etkin: Cell<usize>,
     kalem: Cell<Kalem>,
@@ -146,6 +160,26 @@ impl Tarayici {
         katman.set_child(Some(&yigin));
         katman.add_overlay(&cizim_alani);
         katman.add_overlay(&araclar);
+        let bildirim = gtk::Label::new(None);
+        bildirim.add_css_class("bildirim");
+        bildirim.set_halign(gtk::Align::Center);
+        bildirim.set_valign(gtk::Align::Start);
+        bildirim.set_margin_top(24);
+        bildirim.set_can_target(false);
+        bildirim.set_visible(false);
+        katman.add_overlay(&bildirim);
+        let indirmeler = Indirmeler::new();
+        katman.add_overlay(indirmeler.kutu());
+        // Every tab uses the default network session (no view sets its own),
+        // so one handler sees every download.
+        if let Some(oturum) = webkit::NetworkSession::default() {
+            let i = Rc::downgrade(&indirmeler);
+            oturum.connect_download_started(move |_, d| {
+                if let Some(i) = i.upgrade() {
+                    i.izle(d);
+                }
+            });
+        }
 
         let sekme_kutusu = gtk::Box::new(gtk::Orientation::Horizontal, 0);
         let yeni = gtk::Button::from_icon_name("tab-new-symbolic");
@@ -186,8 +220,10 @@ impl Tarayici {
         });
         adres.add_controller(odak);
         let cizim_dugmesi = gtk::ToggleButton::builder().label("✎  Çiz").tooltip_text("Sayfanın üzerine yaz ve çiz").build();
+        let adres_kopyala = gtk::Button::from_icon_name("edit-copy-symbolic");
+        adres_kopyala.set_tooltip_text(Some("Sayfanın adresini kopyala"));
         let alt_satir = gtk::Box::new(gtk::Orientation::Horizontal, 6);
-        for w in [geri.upcast_ref::<gtk::Widget>(), ileri.upcast_ref(), yenile.upcast_ref(), ev.upcast_ref(), adres.upcast_ref(), cizim_dugmesi.upcast_ref()] {
+        for w in [geri.upcast_ref::<gtk::Widget>(), ileri.upcast_ref(), yenile.upcast_ref(), ev.upcast_ref(), adres.upcast_ref(), adres_kopyala.upcast_ref(), cizim_dugmesi.upcast_ref()] {
             alt_satir.append(w);
         }
         let alt = gtk::Box::new(gtk::Orientation::Vertical, 0);
@@ -212,6 +248,9 @@ impl Tarayici {
             ileri,
             yenile,
             cizim_dugmesi,
+            bildirim,
+            bildirim_sirasi: Cell::new(0),
+            _indirmeler: indirmeler,
             sekmeler: RefCell::default(),
             etkin: Cell::new(0),
             kalem: Cell::new(Kalem::default()),
@@ -221,12 +260,20 @@ impl Tarayici {
             kalinlik_dugmeleri: RefCell::default(),
         });
         t.araclari_kur();
-        t.baglantilari_kur(&yeni, &ev);
+        t.baglantilari_kur(&yeni, &ev, &adres_kopyala);
         t.cizimi_kur();
         t
     }
 
-    fn baglantilari_kur(self: &Rc<Self>, yeni: &gtk::Button, ev: &gtk::Button) {
+    fn baglantilari_kur(self: &Rc<Self>, yeni: &gtk::Button, ev: &gtk::Button, adres_kopyala: &gtk::Button) {
+        let w = Rc::downgrade(self);
+        adres_kopyala.connect_clicked(move |d| {
+            let Some(t) = w.upgrade() else { return };
+            if let Some(uri) = t.etkin_sekme().and_then(|s| s.web.uri()).filter(|u| !u.is_empty()) {
+                pano::kopyala(d, &uri);
+                t.bildir("Adres panoya kopyalandı");
+            }
+        });
         let w = Rc::downgrade(self);
         yeni.connect_clicked(move |_| {
             if let Some(t) = w.upgrade() {
@@ -279,6 +326,23 @@ impl Tarayici {
                 } else {
                     d.remove_css_class("cizim-acik");
                 }
+            }
+        });
+    }
+
+    /// Shows `metin` over the top of the page for a moment.
+    fn bildir(&self, metin: &str) {
+        self.bildirim.set_label(metin);
+        self.bildirim.set_visible(true);
+        let sira = self.bildirim_sirasi.get().wrapping_add(1);
+        self.bildirim_sirasi.set(sira);
+        let b = self.bildirim.downgrade();
+        let sayac = TARAYICI.with(|t| t.borrow().as_ref().map(Rc::downgrade));
+        glib::timeout_add_local_once(std::time::Duration::from_millis(1800), move || {
+            // Only the latest note hides it; an earlier timer leaves a newer one up.
+            let son = sayac.and_then(|w| w.upgrade()).is_none_or(|t| t.bildirim_sirasi.get() == sira);
+            if let (true, Some(b)) = (son, b.upgrade()) {
+                b.set_visible(false);
             }
         });
     }
@@ -408,6 +472,56 @@ impl Tarayici {
                 }
             }
         });
+        // What the page can't show, or the server sends as an attachment, is
+        // downloaded — WebKitGTK's default would silently ignore it.
+        web.connect_decide_policy(|_, karar, tur| {
+            if tur != webkit::PolicyDecisionType::Response {
+                return false;
+            }
+            let Some(yanit) = karar.downcast_ref::<webkit::ResponsePolicyDecision>() else { return false };
+            let ek = yanit
+                .response()
+                .and_then(|r| r.http_headers())
+                .and_then(|b| b.one("Content-Disposition"))
+                .is_some_and(|b| indir::ek_mi(&b));
+            if ek || !yanit.is_mime_type_supported() {
+                karar.download();
+                return true;
+            }
+            false
+        });
+        // Long press: copy a link or text, paste into a field (see `pano`).
+        // Capture phase, so it sees the press before WebKit's own handlers;
+        // claiming the sequence cancels it for the page, so the link under
+        // the finger isn't followed on release.
+        let basili = gtk::GestureLongPress::new();
+        basili.set_propagation_phase(gtk::PropagationPhase::Capture);
+        let w = Rc::downgrade(self);
+        basili.connect_pressed(move |g, x, y| {
+            let Some(t) = w.upgrade() else { return };
+            if t.cizim_dugmesi.is_active() {
+                return; // drawing: the ink layer has the finger
+            }
+            g.set_state(gtk::EventSequenceState::Claimed);
+            let Some(web) = g.widget().and_downcast::<webkit::WebView>() else { return };
+            let (y1, y2) = (Rc::downgrade(&t), Rc::downgrade(&t));
+            pano::uzun_bas(
+                &web,
+                x,
+                y,
+                move |uri| {
+                    if let Some(t) = y1.upgrade() {
+                        t.yeni_sekme(uri);
+                    }
+                },
+                move |metin| {
+                    if let Some(t) = y2.upgrade() {
+                        t.bildir(metin);
+                    }
+                },
+            );
+        });
+        web.add_controller(basili);
         // Links that open a new window (target=_blank, window.open) become tabs.
         let w = Rc::downgrade(self);
         web.connect_create(move |web, _| {

@@ -4,6 +4,8 @@
 
 mod adres;
 mod cizim;
+mod indir;
+mod pano;
 mod pencere;
 
 use gtk::prelude::*;

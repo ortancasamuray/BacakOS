@@ -513,6 +513,7 @@ version = "0.1.0"
 dependencies = [
  "gtk4",
  "javascriptcore6",
+ "soup3",
  "webkit6",
 ]
 
