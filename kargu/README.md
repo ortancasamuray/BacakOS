@@ -115,6 +115,12 @@ ve cihaz adları saldırganın denetiminde olabilir. Bu yüzden:
   sessizce kaybolmaz.
 * **İstemci:** Aynı olay kimliği için YZ güncellemesi ikinci bir bildirim
   üretmez; yalnız önem yükselirse yeni bildirim çıkar.
+* **Bildirim seli:** İlk uyarı hemen gösterilir; sonraki 30 saniyede
+  gelenler biriktirilir ve tek özet balonu ("12 yeni uyarı (2 kritik)")
+  olarak çıkar. notify-send yolunda balon öncekinin yerine geçer (`-r`),
+  ekranda en fazla bir Kargu balonu durur ve 7–15 saniyede kendiliğinden
+  kapanır (critical aciliyet kullanılmaz; bildirim sunucuları onu tıklanana
+  dek tutar). Balona tıklamak Kargu panelini açar.
 
 ### Hata toleransı (fail-safe / fail-closed)
 

@@ -327,6 +327,7 @@ fn izle(ayar: &Ayar, args: &[String], r: &Renk) -> i32 {
         .and_then(|i| args.get(i + 1))
         .and_then(|s| Onem::addan(s))
         .unwrap_or(Onem::Orta);
+    let dagitici = bildirim.then(Bildirimci::baslat);
     let mut bekleme = 1u64;
     loop {
         match ipc::baglan(&ayar.soket) {
@@ -348,8 +349,8 @@ fn izle(ayar: &Ayar, args: &[String], r: &Renk) -> i32 {
                     if let Some((onem, baslik, govde)) = kayit_yazdir(&k, r) {
                         let id = k.pointer("/olay/id").and_then(Value::as_u64).unwrap_or(0);
                         let onceki = bildirilen.get(&id).copied();
-                        if bildirim && onem >= esik && onceki.is_none_or(|o| onem > o) {
-                            bildir(onem, &baslik, &govde);
+                        if let Some(d) = dagitici.as_ref().filter(|_| onem >= esik && onceki.is_none_or(|o| onem > o)) {
+                            let _ = d.send(Uyari { onem, baslik, govde });
                             bildirilen.insert(id, onem);
                             if bildirilen.len() > 2000 {
                                 bildirilen.clear();
@@ -387,19 +388,119 @@ fn izle(ayar: &Ayar, args: &[String], r: &Renk) -> i32 {
     }
 }
 
+/// Masaüstü uyarılarının toplu gösterimi. Bir paket kurulumu ya da derleme
+/// saniyede onlarca olay üretebilir; her biri ayrı balon olursa ekran dolar.
+/// Kural:
+/// * İlk uyarı hemen gösterilir; ardından `TOPLAMA_ARALIGI` boyunca gelenler
+///   biriktirilir ve aralık dolunca TEK özet balonu ("12 yeni uyarı") çıkar.
+/// * notify-send yolunda balon her seferinde öncekinin YERİNE geçer (`-r`),
+///   ekranda en fazla bir Kargu balonu durur; zaman aşımıyla kendisi kapanır
+///   (critical aciliyet kullanılmaz: bildirim sunucuları onu tıklanana dek tutar).
+/// * Balona tıklamak Kargu panelini açar.
+struct Uyari {
+    onem: Onem,
+    baslik: String,
+    govde: String,
+}
+
+const TOPLAMA_ARALIGI: Duration = Duration::from_secs(30);
+
+struct Bildirimci;
+
+impl Bildirimci {
+    fn baslat() -> std::sync::mpsc::Sender<Uyari> {
+        let (tx, rx) = std::sync::mpsc::channel::<Uyari>();
+        std::thread::spawn(move || {
+            use std::sync::mpsc::RecvTimeoutError;
+            let mut son_gosterim: Option<Instant> = None;
+            let mut bekleyen: Vec<Uyari> = Vec::new();
+            loop {
+                let kalan = son_gosterim.map(|t| TOPLAMA_ARALIGI.saturating_sub(t.elapsed()));
+                let gelen = match (bekleyen.is_empty(), kalan) {
+                    (false, Some(k)) => rx.recv_timeout(k),
+                    _ => rx.recv().map_err(|_| RecvTimeoutError::Disconnected),
+                };
+                match gelen {
+                    Ok(u) => bekleyen.push(u),
+                    Err(RecvTimeoutError::Timeout) => {}
+                    Err(RecvTimeoutError::Disconnected) => return,
+                }
+                let vakti_geldi = son_gosterim.is_none_or(|t| t.elapsed() >= TOPLAMA_ARALIGI);
+                if !bekleyen.is_empty() && vakti_geldi {
+                    Self::goster(std::mem::take(&mut bekleyen));
+                    son_gosterim = Some(Instant::now());
+                }
+            }
+        });
+        tx
+    }
+
+    fn goster(mut liste: Vec<Uyari>) {
+        if liste.len() == 1 {
+            let u = liste.pop().unwrap();
+            return bildir(u.onem, &u.baslik, &u.govde);
+        }
+        let n = liste.len();
+        // En önemlisi; eşitlikte en yenisi.
+        let en = liste.iter().max_by_key(|u| u.onem).unwrap(); // eşitlikte sonuncuyu verir
+        let kritik = liste.iter().filter(|u| u.onem == Onem::Kritik).count();
+        let ek = if kritik > 0 { format!(" ({kritik} kritik)") } else { String::new() };
+        bildir(
+            en.onem,
+            &format!("Kargu: {n} yeni uyarı{ek}"),
+            &format!("En önemlisi: {}\nTümü için Kargu panelini açın.", en.govde),
+        );
+    }
+}
+
 /// Önce BacakOS compositor bildirimi (bacak-ipc), olmazsa notify-send.
 fn bildir(onem: Onem, baslik: &str, govde: &str) {
     if bacak_bildir(baslik, govde) {
         return;
     }
-    let aciliyet = match onem {
-        Onem::Kritik | Onem::Yuksek => "critical",
-        Onem::Orta => "normal",
-        _ => "low",
+    notify_send(onem, baslik, govde);
+}
+
+/// Bu oturumda gösterilen son notify-send balonunun kimliği (yerine geçmek için).
+static SON_BALON: std::sync::Mutex<Option<u32>> = std::sync::Mutex::new(None);
+
+fn notify_send(onem: Onem, baslik: &str, govde: &str) {
+    use std::process::{Command, Stdio};
+    let (aciliyet, sure_ms) = match onem {
+        Onem::Kritik => ("normal", 15_000),
+        Onem::Yuksek => ("normal", 10_000),
+        Onem::Orta => ("normal", 7_000),
+        _ => ("low", 5_000),
     };
-    let _ = std::process::Command::new("notify-send")
-        .args(["-a", "Kargu", "-u", aciliyet, "-i", "security-high", baslik, govde])
-        .status();
+    let mut k = Command::new("notify-send");
+    k.args(["-a", "Kargu", "-u", aciliyet, "-t", &sure_ms.to_string(), "-i", "security-high", "-p"])
+        .args(["-A", "default=Paneli aç"]);
+    if let Some(id) = *SON_BALON.lock().unwrap_or_else(|e| e.into_inner()) {
+        k.args(["-r", &id.to_string()]);
+    }
+    k.args(["--", baslik, govde]).stdin(Stdio::null()).stdout(Stdio::piped()).stderr(Stdio::null());
+    let Ok(mut cocuk) = k.spawn() else { return };
+    let Some(cikti) = cocuk.stdout.take() else { return };
+    // -A ile notify-send balon kapanana dek bekler: ilk satır kimlik, tıklanırsa
+    // ardından eylem adı gelir. Dağıtıcıyı bekletmemek için ayrı iş parçacığında oku.
+    let (id_tx, id_rx) = std::sync::mpsc::channel();
+    std::thread::spawn(move || {
+        let mut satirlar = BufReader::new(cikti).lines();
+        if let Some(Ok(id)) = satirlar.next() {
+            if let Ok(id) = id.trim().parse::<u32>() {
+                *SON_BALON.lock().unwrap_or_else(|e| e.into_inner()) = Some(id);
+            }
+        }
+        let _ = id_tx.send(());
+        for satir in satirlar.map_while(Result::ok) {
+            if satir.trim() == "default" {
+                let _ = Command::new("kargu-panel").stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null()).spawn();
+            }
+        }
+        let _ = cocuk.wait();
+    });
+    // Kimlik gelene dek kısa bekle ki hemen ardından gelen balon -r ile yerine geçsin.
+    let _ = id_rx.recv_timeout(Duration::from_secs(2));
 }
 
 fn bacak_bildir(baslik: &str, govde: &str) -> bool {
