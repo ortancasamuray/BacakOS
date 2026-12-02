@@ -43,6 +43,60 @@ DOCX okuma/yazma kendi kodumuz (`src/docx.rs`).
 - Not: ekran klavyesi yalnız büyütülmüş pencereleri küçültür (compositor strut);
   yüzen pencerede alt çubuğun bir kısmı klavyenin altında kalabilir.
 
+## Korumalı düzenleme (0.1.0-4)
+
+- `belge.rs`: `Tur` (Duz/Kilitli/Blok), `Ozgun` (özgün XML, imza, pPr/rPr çocukları,
+  yer imleri, önceki görünmez öğeler), `Kaynak` (paket parçaları, gövde başı/sonu).
+- `docx.rs`: okuma her gövde öğesini sınıflar; `yaz_korumali` paketi kopyalar, gövdeyi
+  iki geçişte kurar (önce birebir yazılacaklar, sonra yeniden üretilenler; bir özgünün
+  yer imi/görünmez öğesi bir kez), pPr/rPr şema sırası, eksik stil/numara ekleme.
+- `main.rs`: özgünler Rust'ta (`Durum::ozgunler`), Slint'e yalnız `kimlik`; korumalı
+  paragrafta bölme = ardına boş paragraf, birleştirme yok, "Düzenlemeye aç".
+- Slint notu: popup menü satırının işleyicisinden `close()` sonrası kod çalışmıyordu
+  (satır yok ediliyor); işler kök işlevde, kapatma 1 ms Timer ile, kilit açma Rust'ta
+  bir sonraki olay döngüsünde.
+- Doğrulama: 20 test; `YAZIT_DOCX=… cargo test gercek -- --ignored` ile gerçek belgeler
+  (duyuru, Euro-Office sample.docx): değiştirmeden kayıt gövde+parçalar birebir.
+
+## Şerit ve Ekle sekmesi (0.1.0-5)
+
+- `app.slint`: `SekmeDugme`, `KucukDugme`; `sekme` (0 Ana Sayfa, 1 Ekle), iki
+  HorizontalLayout `visible` ile (stil-dugme konumu popup'ta kullanıldığı için `if` değil).
+  Simge ızgarası ve tarih menüsü PopupWindow; çubuk alttaysa yukarı açılır (`acilir-y`).
+- Blok türleri (`BlokTuru`: Genel/SayfaSonu/Cizgi/Resim): Slint `blok`, `resim`,
+  `resim-en/boy`; çizilen blokta TextInput 1 px (odak ve Sil/Backspace için).
+- Ekleme Rust'ta (`blok_koy`, `metin_ekle`): imleç `imlec-bayt`/`capa-bayt` özelliklerinden.
+- DOCX: yeni resim `rIdYzt<zaman>` ilişkisi, `word/media/yazit-<zaman>.ext` (Stored),
+  eksik uzantı için `Default` içerik türü; okuma tek `a:blip`li, metinsiz paragrafı
+  resim bloğu yapar (`resimleri_bagla` ilişkiden veriyi bulur). Yan yana birden çok resim,
+  metinle birlikte resim, VML resim korumalı kalır.
+- Portal yoksa resim yolu da yol penceresinden (başlangıç `~/Resimler/`).
+
+## Ekle sekmesinin tamamı (0.1.0-6)
+
+- Yeni modüller: `src/nesne.rs` (şekil/metin kutusu/yazı sanatı = DrawingML `wps:wsp`,
+  grafik = `word/charts/*.xml` `c:chartSpace` sabit önbellekli, çalışma kitabı yok;
+  form = `w:sdt` onay kutusu/`dropDownList`/`comboBox`), `src/denklem.rs` (doğrusal
+  yazım ↔ OMML: kesir, üs, alt simge, kök, parantez; Unicode önizleme), `src/ekle.rs`
+  (ekleme, düzenleme penceresi, üst/alt bilgi, sayfa numarası, büyük harf, dosyadan metin).
+- `BlokTuru::Nesne`: Slint'e `parcalar` (SVG yolları, nesnenin piksel ölçüsünde) ve
+  `yazilar` (konumlu yazı, gölge/kontur) gider; çizim tek bileşen (`Path` + `Text`).
+  Yazıt'ın eklediği çizimler `docPr name="Yazit:sekil:…"` ile tanınır; başka
+  programın şekli `prstGeom` + metniyle okunabiliyorsa gösterilir, yoksa korumalı.
+- Büyük harf: `w:framePr w:dropCap` çerçeve paragrafı sonraki paragrafla birleşir
+  (`harf`, `buyuk`); özgün çerçeve `Ozgun::on_ham` ile birebir geri yazılır.
+- Üst/alt bilgi: son bölümün varsayılan başvurusu okunur (yalnız düz metin + PAGE
+  alanı). Değiştirilirse yeni `header-yazit-<zaman>.xml` yazılır ve `sectPr`
+  başvurusu değiştirilir; değiştirilmezse özgün parça olduğu gibi kalır.
+  Yazıt sayfalamadığı için ekranda sayfanın en üstünde/altında tek kez görünür.
+- Düzenleme penceresi (`dz-*`): nesneye dokununca "Düzenle" düğmesi ya da uzun basış
+  menüsü. Alan odağı 60 ms gecikmeyle (ekleme paragrafa da odak istiyor).
+- Dosyadan metin: DOCX/TXT; paragraflar biçimiyle, resim/nesne yeni kimlikle
+  alınır, tablo ve metinsiz korumalı paragraflar sayılıp atlanır.
+- Doğrulama: 28 test (nesne/büyük harf/üst-alt bilgi için yeni ve korumalı belgede
+  gidiş-dönüş; korumalı belge ikinci kayıtta birebir). Xephyr'de her öğe eklenip
+  düzenlendi, kaydedilip yeniden açıldı. Word'de açılış denenemedi (Word yok).
+
 ## Doğrulananlar
 
 - `cargo test` 9/9, `cargo clippy --all-targets` uyarısız
@@ -53,12 +107,14 @@ DOCX okuma/yazma kendi kodumuz (`src/docx.rs`).
 ## Bekleyenler
 
 1. **Deneme tahtası (dokunmatik)**: 2026-12-02 kuruldu; açılış, ekran klavyesi, yazma, Enter/Backspace ve uzun basış bağlam menüsü doğrulandı. Parmakla kaydırma ve araç çubuğu ayrıca denenmeli.
-2. 0.1.0-3 dahil commit edildi; gönderilmedi.
+2. 0.1.0-3 dahil commit edildi; korumalı düzenleme (0.1.0-4) ve şerit/Ekle (0.1.0-5) commit bekliyor; gönderilmedi.
 3. `build-debs.sh`'a ve ISO paket listesine eklenmedi (kullanıcıya sorulacak).
 4. Ad çakışması: `~/Dev/yazit` (Nextcloud eşitleme istemcisi, crate `yazit-api`)
    ileride `yazit` ikilisi/paketi çıkarırsa çakışır — kullanıcı karar verecek.
 
 ## Sınırlar / sıradaki işler
+
+- Sıradaki (kullanıcıyla konuşulan sıra): run tabanlı model + kendi metin çizimi, sonra ODT.
 
 - Biçim paragraf düzeyinde; karışık biçimli satırlar içe aktarılırken indirgenir.
   Kelime düzeyi biçim ve paragraflar arası seçim için metni kendimiz çizmeliyiz.

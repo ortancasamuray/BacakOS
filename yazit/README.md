@@ -11,14 +11,68 @@ BacakOS'un native kelime işlemcisi: Rust + Slint + BacakOsSDK. DesktopEditors'�
 - A4 sayfa görünümü, yakınlaştırma, kelime/karakter sayacı, BacakOS koyu/açık tema
 - xdg-desktop-portal dosya seçicisi; portal yoksa yol giriş penceresi
 - Kaydedilmemiş değişiklik sorusu, güvenli kayıt (geçici dosya + taşıma)
+- **Korumalı düzenleme**: açılan DOCX'te Yazıt'ın gösteremediği hiçbir şey kayıtta
+  kaybolmaz (aşağıya bakın)
+
+## Ekle sekmesi
+
+- **Resim**: PNG, JPEG, GIF, BMP (en çok 50 MB). İmlecin olduğu yere konur (paragrafın
+  ortasındaysa paragraf bölünür), sayfa genişliğine sığdırılır, DOCX'e gerçek satır içi
+  resim olarak yazılır (`word/media/`). Açılan belgedeki tek resimli paragraflar da gösterilir.
+- **Şekil**: 16 şekil (dikdörtgen, elips, üçgen, yıldız, oklar, kalp, konuşma balonu,
+  çizgi…); içine yazı, 8 renk, 3 boy. DOCX'te Word'ün kendi çizim şeklidir.
+- **Grafik**: sütun, çubuk, çizgi, alan, pasta, halka. Veri "Ocak: 12" satırlarıyla
+  girilir; DOCX'te gerçek grafik parçası (`word/charts/`) olarak yazılır (tek seri).
+- **Sayfa sonu**, **Yatay çizgi**: sayfada çizilir, DOCX'te Word'ün kendi öğeleridir.
+- **Üst bilgi / Alt bilgi**: her sayfada görünecek yazı ve hizası.
+- **Sayfa numarası**: üstte ya da altta sol/orta/sağ; "1", "Sayfa 1", "Sayfa 1 / N",
+  "- 1 -" biçimleri (DOCX'te PAGE/NUMPAGES alanı).
+- **Metin kutusu** (5 stil) ve **Yazı sanatı** (6 stil: dolgu, gölge, kontur, içi boş).
+- **Büyük harf**: paragrafın ilk harfi metne bırakılmış ya da kenar boşluğunda
+  (DOCX'te Word'ün "drop cap" çerçevesi).
+- **Dosyadan metin**: başka bir DOCX/TXT'nin paragrafları imlecin olduğu yere
+  (biçim, resim ve nesnelerle; tablolar alınmaz).
+- **Tarih ve saat**: "02.12.2026", "2 Aralık 2026", gün adıyla, saat, tarih+saat.
+- **Denklem**: 8 hazır formül (daire alanı, Pisagor, ikinci derece kökleri…) ya da
+  kendiniz: `x=(-b±√(b^2-4ac))/(2a)`; pencerede sembol düğmeleri. DOCX'te Word
+  denklemi (OMML); açılan belgelerdeki denklemler de bu yazımla düzenlenebilir.
+- **Simge**: Matematik, Yunan, Oklar, Diğer (para, kesir, tırnak…) grupları.
+- **Onay kutusu**, **Açılır liste**, **Açılan kutu** (listede olmayan değer de
+  yazılabilir): dokununca işaretlenir/seçilir; DOCX'te Word içerik denetimleri.
+- Eklenen her şey dokununca mavi çerçeveyle seçilir; "Düzenle" düğmesi (ya da uzun
+  basış → "Düzenle") içeriğini değiştirir. Sil (ya da Backspace) veya uzun basış →
+  "Sil" ile kaldırılır. Altındaki paragrafın başında Backspace önce bloğu seçer,
+  ikinci basış siler.
+
+## Korumalı düzenleme (DOCX)
+
+Açılan belgenin bütün paket parçaları (resimler, üst/alt bilgi, dipnotlar, yorumlar,
+stiller, tema…) saklanır ve kayıtta olduğu gibi geri yazılır; yalnız `word/document.xml`
+gövdesi yeniden kurulur:
+
+- Değişmeyen paragraf özgün XML'iyle birebir yazılır.
+- Değişen paragrafta özgün paragraf özellikleri (girinti, aralık, liste numarası…) ve
+  satır özellikleri (yazı tipi, punto, renk) korunur; yalnız metin ve değiştirilen
+  biçim yenilenir. Yer imleri (içindekiler bağlantıları) yeniden eklenir.
+- Tablo, içindekiler, içerik denetimi gibi bloklar sayfada salt okunur yer tutucu
+  olarak görünür ve aynen yazılır.
+- Resim, köprü, alan, dipnot, formül, yorum, değişiklik izleme ya da karışık biçim
+  (bir kelimesi kalın…) içeren paragraflar **korumalı**dır: metni görünür, düzenlenemez.
+  Uzun basış menüsündeki "Düzenlemeye aç" ile açılır; değiştirilirse kaybolacaklar
+  söylenir, değiştirilmezse yine birebir yazılır.
+- Yeni başlık/alıntı/madde gerekirse tanımı belgenin kendi `styles.xml` /
+  `numbering.xml` dosyasına eklenir; belgedeki stil kimlikleri ("Balk1") kullanılır.
 
 ## Dokunmatik kullanım
 
-- Araç çubuğu düğmelerinde simge ve adı birlikte durur (dokunmatikte ipucu görülemez).
-  Bütün düğmeler en az 44 px (`BacakTema.dokunma`); dar ekranda araç çubuğu parmakla
+- Office'teki gibi sekmeli şerit: **Ana Sayfa** (dosya, pano, stil, K/İ/A, hizalama,
+  madde, yakınlaştırma) ve **Ekle** (yukarıdaki bütün öğeler).
+  Sekme satırında her zaman Kaydet, Geri al, Yinele ve şeridi taşıma düğmesi durur.
+- Şerit düğmelerinde simge ve adı birlikte durur (dokunmatikte ipucu görülemez).
+  Bütün düğmeler en az 44 px (`BacakTema.dokunma`); dar ekranda düğmeler parmakla
   yana kaydırılır, sağda kalan düğmeler solmayla belli edilir.
-- Araç çubuğu altta ya da üstte olabilir: çubuğun sonundaki "Çubuk üste / Çubuk alta"
-  düğmesi, seçim `~/.config/yazit/ayarlar` (`arac-cubugu=alt|ust`) dosyasında saklanır.
+- Şerit altta ya da üstte olabilir: sekme satırının sağındaki düğme; seçim
+  `~/.config/yazit/ayarlar` (`arac-cubugu=alt|ust`) dosyasında saklanır.
   BacakOS oturumunda (`WAYLAND_DISPLAY=wayland-bacak-*` ya da `/etc/bacakos-surum`)
   varsayılan alttır, başka masaüstlerinde üsttür.
 - Geri al / Yinele / Kes / Kopyala / Yapıştır araç çubuğunda: klavyesiz kullanım için.
@@ -40,9 +94,12 @@ Ctrl+L/E/R/J (hiza), Ctrl+ +/- (yakınlaştırma). Shift+Enter paragraf içinde 
 
 ## Sınırlar
 
-- Biçim paragraf düzeyindedir: DOCX'teki karışık biçimli satırlar içe aktarılırken
-  paragrafın tamamına indirgenir (bütün satırlar kalınsa paragraf kalındır).
-- Tablolar, resimler, üst/alt bilgi, dipnotlar okunmaz; tablo hücrelerinin metni sırayla paragraf olur.
+- Biçim paragraf düzeyindedir: karışık biçimli paragraflar korumalı açılır.
+- Tablolar, dipnotlar, metinle karışık resimler düzenlenemez (korunur, kaybolmaz).
+  Üst/alt bilgide yalnız düz metin ve sayfa numarası; ekranda sayfalama yoktur
+  (üst/alt bilgi bir kez görünür). Büyük harfin yanındaki metin ekranda harfin
+  altına sarmaz (DOCX'te sarar).
+- ODT açılamaz.
 - Seçim tek paragrafla sınırlı; altı çizgi düzenleyicide görünmez (dosyaya yazılır);
   iki yana hizalama düzenleyicide sola yaslı görünür.
 - Henüz ODT, PDF dışa aktarma, yazdırma, bul/değiştir yok. Geri al paragraf içindedir;
@@ -54,7 +111,7 @@ Ctrl+L/E/R/J (hiza), Ctrl+ +/- (yakınlaştırma). Shift+Enter paragraf içinde 
 ```sh
 cargo run -- belge.docx
 cargo test
-cargo deb      # target/debian/yazit_0.1.0-3_amd64.deb
+cargo deb      # target/debian/yazit_0.1.0-6_amd64.deb
 ```
 
 Lisans: GPL-3.0-or-later.

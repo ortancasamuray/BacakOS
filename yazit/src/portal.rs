@@ -57,3 +57,33 @@ pub fn kaydet_sec(onerilen_ad: &str) -> Secim {
         sonuc(istek.send().await.and_then(|r| r.response()))
     })
 }
+
+/// Bloklar: UI iş parçacığı dışında çağırın.
+pub fn resim_sec() -> Secim {
+    calistir(async {
+        let istek = OpenFileRequest::default().title("Resim ekle").modal(true).filter(
+            FileFilter::new("Resimler (PNG, JPEG, GIF, BMP)")
+                .mimetype("image/png")
+                .mimetype("image/jpeg")
+                .mimetype("image/gif")
+                .mimetype("image/bmp")
+                .glob("*.png")
+                .glob("*.jpg")
+                .glob("*.jpeg")
+                .glob("*.gif")
+                .glob("*.bmp"),
+        );
+        sonuc(istek.send().await.and_then(|r| r.response()))
+    })
+}
+
+/// Bloklar: UI iş parçacığı dışında çağırın.
+pub fn metin_sec() -> Secim {
+    calistir(async {
+        let mut istek = OpenFileRequest::default().title("Dosyadan metin ekle").modal(true);
+        for s in suzgecler() {
+            istek = istek.filter(s);
+        }
+        sonuc(istek.send().await.and_then(|r| r.response()))
+    })
+}

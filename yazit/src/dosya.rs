@@ -94,7 +94,7 @@ mod tests {
         ]);
         let d = dizin.join("a.docx");
         kaydet(&belge, &d).unwrap();
-        assert_eq!(ac(&d).unwrap(), belge);
+        assert_eq!(ac(&d).unwrap().gorunen(), belge.gorunen());
         let t = dizin.join("a.txt");
         kaydet(&belge, &t).unwrap();
         assert_eq!(std::fs::read_to_string(&t).unwrap(), "Başlık\ngövde\n");
