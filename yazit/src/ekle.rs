@@ -5,10 +5,10 @@
 use std::path::Path;
 use std::rc::Rc;
 
-use slint::{Color, ComponentHandle, Model, ModelRc, SharedString, VecModel};
+use slint::{Color, ComponentHandle, ModelRc, SharedString, VecModel};
 
 use super::{
-    bildir, blok_koy, degisik_yap, durum, model, odakla, sayaci_guncelle, satir, tekil, veriye, CizimParca, CizimYazi,
+    araya, bildir, blok_koy, degisik_yap, durum, kaldir, koy, odakla, satir_sayisi, sayaci_guncelle, satir, tekil, CizimParca, CizimYazi,
     Uygulama,
 };
 use crate::belge::{self, Bilgi, BlokTuru, Hiza, Nesne, Ozgun, Paragraf, Resim, Tur, YeniResim};
@@ -142,7 +142,7 @@ fn nesne_guncelle(ui: &Uygulama, i: usize, n: Nesne) {
     p.etiket = n.ad().into();
     p.ozgun = vec![Rc::new(Ozgun { ham: n.xml(sira()), onceki, ..Default::default() })];
     p.nesne = Some(Rc::new(n));
-    model().set_row_data(i, veriye(&p));
+    koy(i, p);
     degisik_yap(ui, true);
     sayaci_guncelle(ui);
 }
@@ -257,7 +257,7 @@ fn dz_kapat(ui: &Uygulama) {
 /// Boş bırakılan yeni denklem bloğu kaldırılır.
 fn bos_denklemi_sil(ui: &Uygulama, i: usize) {
     if matches!(nesne(i), Some(Nesne::Denklem(d)) if d.trim().is_empty()) {
-        super::blok_sil(ui, i as i32);
+        crate::yazim::blok_sil(ui, i);
     }
 }
 
@@ -294,7 +294,7 @@ fn dz_tamam(ui: &Uygulama) {
                 }
                 Nesne::Denklem(_) => {
                     if metin.trim().is_empty() {
-                        super::blok_sil(ui, i as i32);
+                        crate::yazim::blok_sil(ui, i);
                         return;
                     }
                     Nesne::Denklem(metin.trim().to_string())
@@ -435,11 +435,11 @@ fn buyuk_harf(ui: &Uygulama, tur: i32) {
                 return;
             };
             p.harf = c.to_string();
-            p.metin.replace_range(..c.len_utf8(), "");
+            p.aralik_sil(0..c.len_utf8());
         }
         p.buyuk = tur.clamp(1, 2) as u8;
     }
-    model().set_row_data(i, veriye(&p));
+    koy(i, p);
     degisik_yap(ui, true);
     odakla(ui, i, 0);
 }
@@ -505,9 +505,16 @@ pub fn dosyadan_metin(ui: &Uygulama, yol: &Path) {
                     metin: p.metin,
                     stil: p.stil,
                     hiza: p.hiza,
-                    kalin: p.kalin,
-                    italik: p.italik,
-                    alti_cizili: p.alti_cizili,
+                    // Karakter biçimi kalır; başka paketin özgün satır özellikleri
+                    // (stil başvurusu…) bu belgede anlamsız olabilir.
+                    dilimler: p
+                        .dilimler
+                        .into_iter()
+                        .map(|mut d| {
+                            d.bicim.ozgun = None;
+                            d
+                        })
+                        .collect(),
                     harf: p.harf,
                     buyuk: p.buyuk,
                     ..Default::default()
@@ -518,41 +525,41 @@ pub fn dosyadan_metin(ui: &Uygulama, yol: &Path) {
     if yeniler.is_empty() {
         return bildir(ui, "Dosyada eklenecek metin bulunamadı.");
     }
-    let m = model();
     let sayi = yeniler.len();
-    let (yer, son) = match satir(ui.get_aktif()) {
+    let k = durum(|d| d.imlec);
+    let (yer, son) = match satir(k.p as i32) {
         Some((i, p)) if p.duz_mu() && !p.metin.is_empty() => {
-            let bayt = (ui.get_imlec_bayt().max(0) as usize).min(p.metin.len());
+            let bayt = k.b.min(p.metin.len());
             let (ilk, ikinci) = belge::bol(&p, bayt);
             if bayt == 0 {
                 (i, None)
             } else if bayt >= p.metin.len() {
                 (i + 1, None)
             } else {
-                m.set_row_data(i, veriye(&ilk));
+                koy(i, ilk);
                 (i + 1, Some(ikinci))
             }
         }
         Some((i, p)) if p.duz_mu() => {
             // Boş paragrafın yerine.
-            m.remove(i);
+            kaldir(i);
             (i, None)
         }
         Some((i, _)) => (i + 1, None),
-        None => (m.row_count(), None),
+        None => (satir_sayisi(), None),
     };
-    for (k, p) in yeniler.iter().enumerate() {
-        m.insert(yer + k, veriye(p));
+    for (k, p) in yeniler.into_iter().enumerate() {
+        araya(yer + k, p);
     }
     if let Some(ikinci) = son {
-        m.insert(yer + sayi, veriye(&ikinci));
+        araya(yer + sayi, ikinci);
     }
-    if m.row_count() == 0 {
-        m.push(veriye(&Paragraf::default()));
+    if satir_sayisi() == 0 {
+        araya(0, Paragraf::default());
     }
     degisik_yap(ui, true);
     sayaci_guncelle(ui);
-    let hedef = (yer + sayi - 1).min(m.row_count() - 1);
+    let hedef = (yer + sayi - 1).min(satir_sayisi() - 1);
     let bayt = satir(hedef as i32).map_or(0, |(_, p)| p.metin.len() as i32);
     odakla(ui, hedef, bayt);
     let mut ileti = format!("{} paragraf eklendi.", sayi);

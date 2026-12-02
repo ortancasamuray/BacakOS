@@ -1,6 +1,5 @@
-//! Belge modeli: paragraf listesi ve paragraf düzeyinde biçim.
-//!
-//! Biçim paragraf başınadır (kalın, italik, altı çizili, stil, hiza).
+//! Belge modeli: paragraf listesi; paragraf düzeyinde stil ve hiza, karakter
+//! düzeyinde biçim ([`Dilim`]: metnin ardışık parçaları ve [`Bicim`]leri).
 //!
 //! Korumalı düzenleme: DOCX'ten gelen her paragraf özgün XML'ini ([`Ozgun`])
 //! taşır. Yazıt'ın gösteremediği içerik (tablo, resim, köprü, karışık biçim…)
@@ -88,13 +87,6 @@ impl Tur {
         }
     }
 
-    pub fn sira_ile(i: i32) -> Tur {
-        match i {
-            1 => Tur::Kilitli,
-            2 => Tur::Blok,
-            _ => Tur::Duz,
-        }
-    }
 }
 
 /// Blok paragrafın ne olduğu (görünümü buna göre çizilir).
@@ -154,6 +146,75 @@ pub struct YeniResim {
     pub icerik_turu: String,
 }
 
+/// Word'ün vurgu (fosforlu kalem) renkleri: (DOCX adı, RGB, Türkçe ad).
+pub const VURGULAR: [(&str, u32, &str); 8] = [
+    ("yellow", 0xffff00, "Sarı"),
+    ("green", 0x00ff00, "Yeşil"),
+    ("cyan", 0x00ffff, "Turkuaz"),
+    ("magenta", 0xff00ff, "Pembe"),
+    ("red", 0xff0000, "Kırmızı"),
+    ("blue", 0x0000ff, "Mavi"),
+    ("lightGray", 0xc0c0c0, "Gri"),
+    ("darkYellow", 0x808000, "Koyu sarı"),
+];
+
+/// Üst/alt simge.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum Dikey {
+    #[default]
+    Normal,
+    Ust,
+    Alt,
+}
+
+/// Karakter biçimi. `None` alanlar paragraf stilinden gelir (başlık kalın,
+/// alıntı italik, punto stilin boyu).
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct Bicim {
+    pub kalin: Option<bool>,
+    pub italik: Option<bool>,
+    pub alti: bool,
+    pub ustu: bool,
+    /// RGB.
+    pub renk: Option<u32>,
+    /// [`VURGULAR`] sırası.
+    pub vurgu: Option<u8>,
+    /// Yarım punto (DOCX `w:sz`): 22 = 11 pt.
+    pub punto: Option<u16>,
+    pub yazi_tipi: Option<Rc<str>>,
+    pub dikey: Dikey,
+    /// DOCX'teki özgün `w:rPr` çocukları: modelin tutmadığı özellikler
+    /// (tema yazı tipi, harf aralığı, dil…) yazılırken korunur.
+    pub ozgun: Option<Rc<Vec<(String, String)>>>,
+}
+
+impl Bicim {
+    /// Ekranda kalın mı (stilin kendi kalınlığıyla).
+    pub fn kalin_mi(&self, stil: Stil) -> bool {
+        self.kalin.unwrap_or(stil.baslik_mi())
+    }
+
+    pub fn italik_mi(&self, stil: Stil) -> bool {
+        self.italik.unwrap_or(stil == Stil::Alinti)
+    }
+
+    /// Kalınlığı `acik` yapar; stilin varsayılanıyla aynıysa açık değer tutulmaz.
+    pub fn kalin_yap(&mut self, acik: bool, stil: Stil) {
+        self.kalin = if acik == stil.baslik_mi() { None } else { Some(acik) };
+    }
+
+    pub fn italik_yap(&mut self, acik: bool, stil: Stil) {
+        self.italik = if acik == (stil == Stil::Alinti) { None } else { Some(acik) };
+    }
+}
+
+/// Paragraf metninin aynı biçimli ardışık parçası (bayt uzunluğu).
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct Dilim {
+    pub uzunluk: usize,
+    pub bicim: Bicim,
+}
+
 /// Paragrafın içe aktarıldığı andaki görünür hali: kayıtta bununla aynıysa
 /// özgün XML birebir yazılır.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
@@ -161,9 +222,7 @@ pub struct Imza {
     pub metin: String,
     pub stil: Stil,
     pub hiza: Hiza,
-    pub kalin: bool,
-    pub italik: bool,
-    pub alti_cizili: bool,
+    pub dilimler: Vec<Dilim>,
     pub harf: String,
     pub buyuk: u8,
 }
@@ -177,8 +236,6 @@ pub struct Ozgun {
     pub imza: Imza,
     /// `w:pPr` çocukları: (yerel ad, XML).
     pub ppr: Vec<(String, String)>,
-    /// İlk metinli satırın `w:rPr` çocukları.
-    pub rpr: Vec<(String, String)>,
     /// Paragraftaki yer imleri (içindekiler/çapraz başvuru hedefleri):
     /// yeniden üretilen paragrafın başına ve sonuna konur.
     pub yer_imi_bas: Vec<String>,
@@ -194,9 +251,9 @@ pub struct Paragraf {
     pub metin: String,
     pub stil: Stil,
     pub hiza: Hiza,
-    pub kalin: bool,
-    pub italik: bool,
-    pub alti_cizili: bool,
+    /// Metnin biçim parçaları; uzunlukları toplamı `metin.len()`. Boş
+    /// paragrafta tek, sıfır uzunluklu dilim yazılacak metnin biçimini taşır.
+    pub dilimler: Vec<Dilim>,
     pub tur: Tur,
     /// Kilitli/blok paragrafın açıklaması ("Tablo · 3×4", "resim, köprü").
     pub etiket: String,
@@ -214,7 +271,198 @@ pub struct Paragraf {
 
 impl Paragraf {
     pub fn yeni(metin: impl Into<String>) -> Self {
-        Paragraf { metin: metin.into(), ..Default::default() }
+        let metin: String = metin.into();
+        Paragraf { dilimler: vec![Dilim { uzunluk: metin.len(), bicim: Bicim::default() }], metin, ..Default::default() }
+    }
+
+    /// Tek biçimli paragraf.
+    #[cfg(test)]
+    pub fn bicimli(metin: impl Into<String>, bicim: Bicim) -> Self {
+        let metin: String = metin.into();
+        Paragraf { dilimler: vec![Dilim { uzunluk: metin.len(), bicim }], metin, ..Default::default() }
+    }
+
+    /// Dilimleri bayt aralıklarıyla gezer.
+    pub fn araliklar(&self) -> impl Iterator<Item = (std::ops::Range<usize>, &Bicim)> {
+        let mut bas = 0;
+        self.dilimler.iter().map(move |d| {
+            let r = bas..bas + d.uzunluk;
+            bas += d.uzunluk;
+            (r, &d.bicim)
+        })
+    }
+
+    /// Dilimleri metinle tutarlı yapar: eksik/fazla uzunluk düzeltilir, aynı
+    /// biçimli komşular birleşir, boş dilimler atılır (boş paragrafta biri kalır).
+    pub fn duzelt(&mut self) {
+        let toplam: usize = self.dilimler.iter().map(|d| d.uzunluk).sum();
+        let n = self.metin.len();
+        if toplam < n {
+            match self.dilimler.last_mut() {
+                Some(d) => d.uzunluk += n - toplam,
+                None => self.dilimler.push(Dilim { uzunluk: n, bicim: Bicim::default() }),
+            }
+        } else if toplam > n {
+            let mut fazla = toplam - n;
+            for d in self.dilimler.iter_mut().rev() {
+                let k = fazla.min(d.uzunluk);
+                d.uzunluk -= k;
+                fazla -= k;
+                if fazla == 0 {
+                    break;
+                }
+            }
+        }
+        let ilk = self.dilimler.first().map(|d| d.bicim.clone()).unwrap_or_default();
+        let mut yeni: Vec<Dilim> = Vec::with_capacity(self.dilimler.len());
+        for d in self.dilimler.drain(..) {
+            if d.uzunluk == 0 {
+                continue;
+            }
+            match yeni.last_mut() {
+                Some(o) if o.bicim == d.bicim => o.uzunluk += d.uzunluk,
+                _ => yeni.push(d),
+            }
+        }
+        if yeni.is_empty() {
+            yeni.push(Dilim { uzunluk: 0, bicim: ilk });
+        }
+        self.dilimler = yeni;
+    }
+
+    /// `bayt` konumunda yazılacak metnin biçimi: solundaki karakterinki
+    /// (paragraf başında ilk dilimin).
+    pub fn bicim_konumda(&self, bayt: usize) -> Bicim {
+        let mut son = None;
+        for (r, b) in self.araliklar() {
+            if bayt > r.start && bayt <= r.end {
+                return b.clone();
+            }
+            son.get_or_insert(b);
+        }
+        son.cloned().unwrap_or_default()
+    }
+
+    /// Dilimleri `bayt` konumunda ikiye ayırır (sınırda bir şey yapmaz).
+    fn ayir(&mut self, bayt: usize) {
+        let mut bas = 0;
+        for k in 0..self.dilimler.len() {
+            let son = bas + self.dilimler[k].uzunluk;
+            if bayt > bas && bayt < son {
+                let mut ikinci = self.dilimler[k].clone();
+                ikinci.uzunluk = son - bayt;
+                self.dilimler[k].uzunluk = bayt - bas;
+                self.dilimler.insert(k + 1, ikinci);
+                return;
+            }
+            bas = son;
+        }
+    }
+
+    /// `bayt` konumuna `biçim`le metin koyar.
+    pub fn araya(&mut self, bayt: usize, ek: &str, bicim: &Bicim) {
+        let bayt = sinira_cek(&self.metin, bayt);
+        if ek.is_empty() {
+            return;
+        }
+        self.ayir(bayt);
+        let mut bas = 0;
+        let mut yer = self.dilimler.len();
+        for (k, d) in self.dilimler.iter().enumerate() {
+            if bas >= bayt {
+                yer = k;
+                break;
+            }
+            bas += d.uzunluk;
+        }
+        self.metin.insert_str(bayt, ek);
+        self.dilimler.insert(yer, Dilim { uzunluk: ek.len(), bicim: bicim.clone() });
+        self.duzelt();
+    }
+
+    /// Bayt aralığını siler. Paragraf boşalırsa silinen ilk karakterin biçimi kalır.
+    pub fn aralik_sil(&mut self, r: std::ops::Range<usize>) {
+        let (a, b) = (sinira_cek(&self.metin, r.start), sinira_cek(&self.metin, r.end.max(r.start)));
+        if a >= b {
+            return;
+        }
+        let kalan = self.bicim_konumda(a + 1);
+        self.ayir(a);
+        self.ayir(b);
+        let mut bas = 0;
+        for d in &mut self.dilimler {
+            let son = bas + d.uzunluk;
+            if bas >= a && son <= b {
+                d.uzunluk = 0;
+            }
+            bas = son;
+        }
+        self.metin.replace_range(a..b, "");
+        if self.metin.is_empty() {
+            self.dilimler = vec![Dilim { uzunluk: 0, bicim: kalan }];
+        }
+        self.duzelt();
+    }
+
+    /// Aralıktaki dilimlerin biçimini değiştirir.
+    pub fn bicim_uygula(&mut self, r: std::ops::Range<usize>, f: &dyn Fn(&mut Bicim)) {
+        if self.metin.is_empty() {
+            self.dilimler.iter_mut().for_each(|d| f(&mut d.bicim));
+            return;
+        }
+        let (a, b) = (sinira_cek(&self.metin, r.start), sinira_cek(&self.metin, r.end));
+        if a >= b {
+            return;
+        }
+        self.ayir(a);
+        self.ayir(b);
+        let mut bas = 0;
+        for d in &mut self.dilimler {
+            let son = bas + d.uzunluk;
+            if bas >= a && son <= b {
+                f(&mut d.bicim);
+            }
+            bas = son;
+        }
+        self.duzelt();
+    }
+
+    /// Aralıktaki her dilim koşulu sağlıyor mu (boş aralıkta konumdaki biçim).
+    pub fn hepsi(&self, r: std::ops::Range<usize>, f: &dyn Fn(&Bicim) -> bool) -> bool {
+        if r.start >= r.end {
+            return f(&self.bicim_konumda(r.start));
+        }
+        self.araliklar().filter(|(d, _)| d.start < r.end && d.end > r.start).all(|(_, b)| f(b))
+    }
+
+    /// Aralığın kopyası (metin ve dilimler).
+    pub fn kes(&self, r: std::ops::Range<usize>) -> Paragraf {
+        let (a, b) = (sinira_cek(&self.metin, r.start), sinira_cek(&self.metin, r.end.max(r.start)));
+        let mut p = Paragraf { metin: self.metin[a..b].to_string(), dilimler: Vec::new(), ..self.clone() };
+        for (d, bicim) in self.araliklar() {
+            let (s, e) = (d.start.max(a), d.end.min(b));
+            if s < e {
+                p.dilimler.push(Dilim { uzunluk: e - s, bicim: bicim.clone() });
+            }
+        }
+        if p.dilimler.is_empty() {
+            p.dilimler.push(Dilim { uzunluk: 0, bicim: self.bicim_konumda(a) });
+        }
+        p.duzelt();
+        p
+    }
+
+    /// Başka paragrafın metnini ve dilimlerini sona ekler.
+    pub fn sona_ekle(&mut self, diger: &Paragraf) {
+        if diger.metin.is_empty() {
+            return;
+        }
+        if self.metin.is_empty() {
+            self.dilimler.clear();
+        }
+        self.metin.push_str(&diger.metin);
+        self.dilimler.extend(diger.dilimler.iter().cloned());
+        self.duzelt();
     }
 
     /// Yazıt'ta eklenen blok: özgün XML'i kendisi üretilir.
@@ -246,9 +494,7 @@ impl Paragraf {
             metin: self.metin.clone(),
             stil: self.stil,
             hiza: self.hiza,
-            kalin: self.kalin,
-            italik: self.italik,
-            alti_cizili: self.alti_cizili,
+            dilimler: self.dilimler.clone(),
             harf: self.harf.clone(),
             buyuk: self.buyuk,
         }
@@ -264,7 +510,9 @@ impl Paragraf {
 
     /// Büyük harfi kaldırır: harf metnin başına döner.
     pub fn buyuk_kaldir(&mut self) {
-        self.metin.insert_str(0, &std::mem::take(&mut self.harf));
+        let harf = std::mem::take(&mut self.harf);
+        let bicim = self.bicim_konumda(0);
+        self.araya(0, &harf, &bicim);
         self.buyuk = 0;
     }
 
@@ -275,13 +523,18 @@ impl Paragraf {
         if !self.duz_mu() {
             return Paragraf::default();
         }
+        let stil = if self.stil.baslik_mi() { Stil::Normal } else { self.stil };
+        // Yazı tipi, punto, renk sürer; başlığın kalınlığı normal metne geçmez.
+        let mut bicim = self.bicim_konumda(self.metin.len());
+        if self.stil.baslik_mi() {
+            bicim.kalin = None;
+            bicim.punto = None;
+        }
         Paragraf {
             metin: String::new(),
-            stil: if self.stil.baslik_mi() { Stil::Normal } else { self.stil },
+            stil,
             hiza: if self.stil.baslik_mi() { Hiza::Sol } else { self.hiza },
-            kalin: !self.stil.baslik_mi() && self.kalin,
-            italik: self.italik,
-            alti_cizili: self.alti_cizili,
+            dilimler: vec![Dilim { uzunluk: 0, bicim }],
             tur: Tur::Duz,
             etiket: String::new(),
             ozgun: if self.stil.baslik_mi() { Vec::new() } else { self.ozgun.iter().take(1).cloned().collect() },
@@ -363,8 +616,18 @@ impl Belge {
 
     /// Görünen içerik (testlerde özgün XML'siz karşılaştırma için).
     #[cfg(test)]
+    /// Dilimlerin özgün XML'i karşılaştırılmaz (okununca yeniden dolar).
     pub fn gorunen(&self) -> Vec<(Imza, Tur)> {
-        self.paragraflar.iter().map(|p| (p.imza(), p.tur)).collect()
+        self.paragraflar
+            .iter()
+            .map(|p| {
+                let mut q = p.clone();
+                q.duzelt();
+                q.dilimler.iter_mut().for_each(|d| d.bicim.ozgun = None);
+                q.duzelt();
+                (q.imza(), q.tur)
+            })
+            .collect()
     }
 
     /// Korunan içeriğin özeti ("2 tablo, 3 korumalı paragraf"); yoksa `None`.
@@ -404,14 +667,20 @@ impl Belge {
         s
     }
 
+    #[cfg(test)]
     pub fn sayac(&self) -> Sayac {
-        let mut sayac = Sayac::default();
-        for p in &self.paragraflar {
-            sayac.karakter += p.harf.chars().count() + p.metin.chars().count();
-            sayac.kelime += format!("{}{}", p.harf, p.metin).split_whitespace().count();
-        }
-        sayac
+        sayac(&self.paragraflar)
     }
+}
+
+/// Kelime ve karakter sayısı.
+pub fn sayac(paragraflar: &[Paragraf]) -> Sayac {
+    let mut sayac = Sayac::default();
+    for p in paragraflar {
+        sayac.karakter += p.harf.chars().count() + p.metin.chars().count();
+        sayac.kelime += format!("{}{}", p.harf, p.metin).split_whitespace().count();
+    }
+    sayac
 }
 
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
@@ -438,8 +707,14 @@ pub fn bol(p: &Paragraf, bayt: usize) -> (Paragraf, Paragraf) {
         let ust = Paragraf { metin: String::new(), ..p.ardil() };
         return (ust, p.clone());
     }
-    let ilk = Paragraf { metin: p.metin[..b].to_string(), ..p.clone() };
-    let ikinci = Paragraf { metin: p.metin[b..].to_string(), ..p.ardil() };
+    let ilk = p.kes(0..b);
+    let mut ikinci = p.kes(b..p.metin.len());
+    let ardil = p.ardil();
+    if b >= p.metin.len() {
+        // Sonda Enter: yeni paragraf ardıl biçimiyle (başlıktan sonra normal).
+        ikinci.dilimler = ardil.dilimler.clone();
+    }
+    let ikinci = Paragraf { metin: ikinci.metin, dilimler: ikinci.dilimler, ..ardil };
     (ilk, ikinci)
 }
 
@@ -449,8 +724,14 @@ pub fn birlestir(ust: &Paragraf, alt: &Paragraf) -> (Paragraf, usize) {
     let ek_yeri = ust.metin.len();
     let ust_bos = ust.metin.is_empty() && ust.harf.is_empty();
     let mut p = if ust_bos { alt.clone() } else { ust.clone() };
-    // Alttakinin büyük harfi sıradan metne döner.
-    p.metin = if ust_bos { alt.metin.clone() } else { format!("{}{}{}", ust.metin, alt.harf, alt.metin) };
+    if !ust_bos {
+        // Alttakinin büyük harfi sıradan metne döner.
+        let mut a = alt.clone();
+        if !a.harf.is_empty() {
+            a.buyuk_kaldir();
+        }
+        p.sona_ekle(&a);
+    }
     // Silinen paragrafın özgünü ek olarak kalır: yer imleri kaybolmasın.
     let (kalan, giden) = if ust.metin.is_empty() { (alt, ust) } else { (ust, alt) };
     p.ozgun = kalan.ozgun.iter().chain(giden.ozgun.iter()).cloned().collect();
@@ -481,11 +762,12 @@ mod tests {
 
     #[test]
     fn bolme_ve_birlestirme() {
-        let p = Paragraf { metin: "Merhaba dünya".into(), kalin: true, ..Default::default() };
+        let kalin = Bicim { kalin: Some(true), ..Default::default() };
+        let p = Paragraf::bicimli("Merhaba dünya", kalin.clone());
         let (a, b) = bol(&p, 8);
         assert_eq!(a.metin, "Merhaba ");
         assert_eq!(b.metin, "dünya");
-        assert!(b.kalin);
+        assert_eq!(b.dilimler, vec![Dilim { uzunluk: 6, bicim: kalin }]);
         let (c, yer) = birlestir(&a, &b);
         assert_eq!(c, p);
         assert_eq!(yer, 8);
@@ -501,7 +783,7 @@ mod tests {
 
     #[test]
     fn basliktan_sonra_normal() {
-        let p = Paragraf { metin: "Giriş".into(), stil: Stil::Baslik1, hiza: Hiza::Orta, ..Default::default() };
+        let p = Paragraf { stil: Stil::Baslik1, hiza: Hiza::Orta, ..Paragraf::yeni("Giriş") };
         let (a, b) = bol(&p, p.metin.len());
         assert_eq!(a.stil, Stil::Baslik1);
         assert_eq!(b.stil, Stil::Normal);
@@ -515,7 +797,7 @@ mod tests {
     #[test]
     fn bos_paragrafa_birlestirme_alttakinin_bicimini_alir() {
         let ust = Paragraf::default();
-        let alt = Paragraf { metin: "x".into(), stil: Stil::Alinti, ..Default::default() };
+        let alt = Paragraf { stil: Stil::Alinti, ..Paragraf::yeni("x") };
         let (p, yer) = birlestir(&ust, &alt);
         assert_eq!(p, alt);
         assert_eq!(yer, 0);

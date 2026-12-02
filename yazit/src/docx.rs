@@ -17,7 +17,9 @@ use std::rc::Rc;
 
 use roxmltree::{Document, Node};
 
-use crate::belge::{Belge, Bilgi, BlokTuru, Hiza, Imza, Kaynak, Nesne, Ozgun, Paragraf, Resim, Stil, Tur};
+use crate::belge::{
+    Belge, Bicim, Bilgi, BlokTuru, Dikey, Dilim, Hiza, Kaynak, Nesne, Ozgun, Paragraf, Resim, Stil, Tur, VURGULAR,
+};
 use crate::{denklem, nesne};
 
 const W: &str = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
@@ -423,6 +425,36 @@ fn acik_mi(n: Option<Node>) -> Option<bool> {
     Some(!matches!(w_attr(&n, "val"), Some("0" | "false" | "off" | "none")))
 }
 
+fn onaltilik(v: &str) -> Option<u32> {
+    (v.len() == 6).then(|| u32::from_str_radix(v, 16).ok()).flatten()
+}
+
+/// `w:rPr` → karakter biçimi. Özgün çocuklar yazarken korunmak üzere saklanır.
+fn bicim_oku(rpr: Node, kaynak: &str) -> Bicim {
+    let ac = |ad| acik_mi(cocuk(rpr, ad));
+    let deger = |ad| cocuk(rpr, ad).and_then(|n| w_attr(&n, "val"));
+    let liste = cocuk_listesi(rpr, kaynak);
+    Bicim {
+        kalin: ac("b"),
+        italik: ac("i"),
+        alti: deger("u").is_some_and(|v| v != "none") || cocuk(rpr, "u").is_some_and(|n| w_attr(&n, "val").is_none()),
+        ustu: ac("strike").unwrap_or(false) || ac("dstrike").unwrap_or(false),
+        renk: deger("color").and_then(onaltilik),
+        vurgu: deger("highlight").and_then(|v| VURGULAR.iter().position(|(ad, ..)| *ad == v)).map(|i| i as u8),
+        punto: deger("sz").and_then(|v| v.parse().ok()).filter(|v| (2..=3276).contains(v)),
+        yazi_tipi: cocuk(rpr, "rFonts")
+            .and_then(|n| w_attr(&n, "ascii").or_else(|| w_attr(&n, "hAnsi")))
+            .filter(|v| !v.is_empty())
+            .map(Rc::from),
+        dikey: match deger("vertAlign") {
+            Some("superscript") => Dikey::Ust,
+            Some("subscript") => Dikey::Alt,
+            _ => Dikey::Normal,
+        },
+        ozgun: (!liste.is_empty()).then(|| Rc::new(liste)),
+    }
+}
+
 /// Satırda (w:r) metin dışındaki öğenin kilit nedeni; sorunsuzsa `None`.
 fn satir_ogesi_nedeni(c: Node) -> Option<&'static str> {
     if c.tag_name().namespace() != Some(W) {
@@ -511,9 +543,8 @@ fn paragraf_oku(p: Node, kaynak: &str, adlar: &HashMap<String, String>) -> Parag
         }
     }
 
-    let (mut hepsi_kalin, mut hepsi_italik, mut hepsi_alti, mut metinli) = (true, true, true, false);
-    let mut ilk_rpr: Option<String> = None;
     let mut metin = String::new();
+    let mut dilimler: Vec<Dilim> = Vec::new();
     satirlari_gez(p, &mut |r| {
         let onceki = metin.len();
         for c in r.children().filter(|c| c.is_element()) {
@@ -529,41 +560,18 @@ fn paragraf_oku(p: Node, kaynak: &str, adlar: &HashMap<String, String>) -> Parag
                 _ => {}
             }
         }
-        if metin[onceki..].trim().is_empty() {
-            return;
-        }
-        metinli = true;
-        let rpr = cocuk(r, "rPr");
-        // Satırlar farklı biçimdeyse (bir kelime kalın…) paragraf düzeyine
-        // indirgemek biçimi kaybeder: kilitli.
-        let rpr_ham = rpr.map_or("", |n| &kaynak[n.range()]);
-        match &ilk_rpr {
-            None => {
-                ilk_rpr = Some(rpr_ham.to_string());
-                ozgun.rpr = rpr.map(|n| cocuk_listesi(n, kaynak)).unwrap_or_default();
-            }
-            Some(ilk) if ilk != rpr_ham => neden("karışık biçim"),
-            _ => {}
-        }
-        let ozellik = |ad| rpr.and_then(|n| acik_mi(cocuk(n, ad))).unwrap_or(false);
-        hepsi_kalin &= ozellik("b");
-        hepsi_italik &= ozellik("i");
-        hepsi_alti &= ozellik("u");
+        let bicim = cocuk(r, "rPr").map(|n| bicim_oku(n, kaynak)).unwrap_or_default();
+        // Metinsiz satırın biçimi yine de tutulur: boş paragrafta yazılacak
+        // metin onu alır.
+        dilimler.push(Dilim { uzunluk: metin.len() - onceki, bicim });
     });
     par.metin = metin;
-    if metinli {
-        // Başlık ve alıntı stilleri kendi kalın/italik görünümünü taşır.
-        par.kalin = hepsi_kalin && !par.stil.baslik_mi();
-        par.italik = hepsi_italik && par.stil != Stil::Alinti;
-        par.alti_cizili = hepsi_alti;
-    }
+    par.dilimler = dilimler;
+    par.duzelt();
     // Yalnız resim, sayfa sonu ya da çizgi olan paragraf Yazıt'ta kendisi gösterilir.
     // Şekil, grafik, denklem ve form denetimi de Yazıt'ın kendi bloklarıdır.
     let bos = par.metin.trim().is_empty();
-    // Onay kutusunun simgesi kendi yazı tipiyle yazılır: karışık biçim sayılmaz.
-    let form = (nedenler.contains(&"içerik denetimi")
-        && nedenler.iter().all(|n| matches!(*n, "içerik denetimi" | "karışık biçim")))
-    .then(|| nesne::form_oku(p))
+    let form = (nedenler == ["içerik denetimi"]).then(|| nesne::form_oku(p))
     .flatten();
     let blok: Option<(BlokTuru, Option<Rc<Resim>>, Option<Nesne>)> = if let Some(n) = form {
         Some((BlokTuru::Nesne, None, Some(n)))
@@ -1001,14 +1009,133 @@ fn ozellik_duzenle(
     yeni
 }
 
-/// `w:rPr` çocuk listesinde `ad` bayrağı açık mı (`<w:b/>`, `<w:b w:val="1"/>`…).
-fn bayrak_acik(liste: &[(String, String)], ad: &str) -> bool {
-    liste.iter().find(|(a, _)| a == ad).is_some_and(|(_, x)| {
-        !["\"0\"", "\"false\"", "\"off\"", "\"none\""].iter().any(|k| x.contains(&format!("w:val={k}")))
-    })
+/// Karakter biçiminin `w:rPr` çocukları. Özgün özelliklerden modelin
+/// değiştirmediği öğeler olduğu gibi kalır (tema yazı tipi, `w:bCs`…).
+fn rpr_listesi(b: &Bicim) -> Vec<(String, String)> {
+    let bos = Vec::new();
+    let ozgun = b.ozgun.as_deref().unwrap_or(&bos);
+    // Özgünün kendi okunuşu: hangi alanın değiştiği buna göre anlaşılır.
+    let once = ozgun_bicimi(ozgun);
+    let (mut kaldir, mut ekle): (Vec<&str>, Vec<(&str, String)>) = (Vec::new(), Vec::new());
+    let bayrak = |v: Option<bool>, ad: &'static str, cs: &'static str, kaldir: &mut Vec<&str>, ekle: &mut Vec<(&str, String)>| {
+        kaldir.extend([ad, cs]);
+        match v {
+            Some(true) => ekle.extend([(ad, format!("<w:{ad}/>")), (cs, format!("<w:{cs}/>"))]),
+            Some(false) => ekle.extend([(ad, format!(r#"<w:{ad} w:val="0"/>"#)), (cs, format!(r#"<w:{cs} w:val="0"/>"#))]),
+            None => {}
+        }
+    };
+    if b.kalin != once.kalin {
+        bayrak(b.kalin, "b", "bCs", &mut kaldir, &mut ekle);
+    }
+    if b.italik != once.italik {
+        bayrak(b.italik, "i", "iCs", &mut kaldir, &mut ekle);
+    }
+    if b.alti != once.alti {
+        kaldir.push("u");
+        if b.alti {
+            ekle.push(("u", r#"<w:u w:val="single"/>"#.into()));
+        }
+    }
+    if b.ustu != once.ustu {
+        kaldir.extend(["strike", "dstrike"]);
+        if b.ustu {
+            ekle.push(("strike", "<w:strike/>".into()));
+        }
+    }
+    if b.renk != once.renk {
+        kaldir.push("color");
+        if let Some(r) = b.renk {
+            ekle.push(("color", format!(r#"<w:color w:val="{r:06X}"/>"#)));
+        }
+    }
+    if b.vurgu != once.vurgu {
+        kaldir.push("highlight");
+        if let Some((ad, ..)) = b.vurgu.and_then(|v| VURGULAR.get(v as usize)) {
+            ekle.push(("highlight", format!(r#"<w:highlight w:val="{ad}"/>"#)));
+        }
+    }
+    if b.punto != once.punto {
+        kaldir.extend(["sz", "szCs"]);
+        if let Some(v) = b.punto {
+            ekle.extend([("sz", format!(r#"<w:sz w:val="{v}"/>"#)), ("szCs", format!(r#"<w:szCs w:val="{v}"/>"#))]);
+        }
+    }
+    if b.yazi_tipi != once.yazi_tipi {
+        kaldir.push("rFonts");
+        if let Some(ad) = &b.yazi_tipi {
+            let mut e = String::new();
+            kacir(ad, &mut e);
+            ekle.push(("rFonts", format!(r#"<w:rFonts w:ascii="{e}" w:hAnsi="{e}" w:cs="{e}"/>"#)));
+        }
+    }
+    if b.dikey != once.dikey {
+        kaldir.push("vertAlign");
+        match b.dikey {
+            Dikey::Ust => ekle.push(("vertAlign", r#"<w:vertAlign w:val="superscript"/>"#.into())),
+            Dikey::Alt => ekle.push(("vertAlign", r#"<w:vertAlign w:val="subscript"/>"#.into())),
+            Dikey::Normal => {}
+        }
+    }
+    if kaldir.is_empty() {
+        return ozgun.clone();
+    }
+    ozellik_duzenle(ozgun, &kaldir, ekle, RPR_SIRA)
+}
+
+/// Özgün `w:rPr` çocuk listesinin biçimi (XML'i yeniden ayrıştırarak).
+fn ozgun_bicimi(liste: &[(String, String)]) -> Bicim {
+    if liste.is_empty() {
+        return Bicim::default();
+    }
+    let ic: String = liste.iter().map(|(_, x)| x.as_str()).collect();
+    let xml = format!(r#"<w:rPr xmlns:w="{W}">{ic}</w:rPr>"#);
+    match Document::parse(&xml) {
+        Ok(d) => Bicim { ozgun: None, ..bicim_oku(d.root_element(), &xml) },
+        Err(_) => Bicim::default(),
+    }
+}
+
+/// Tek biçimli metin parçası → `<w:r>`.
+fn satir_xml(metin: &str, bicim: &Bicim, x: &mut String) {
+    x.push_str("<w:r>");
+    let rpr = rpr_listesi(bicim);
+    if !rpr.is_empty() {
+        x.push_str("<w:rPr>");
+        rpr.iter().for_each(|(_, e)| x.push_str(e));
+        x.push_str("</w:rPr>");
+    }
+    let mut parca = String::new();
+    let bosalt = |parca: &mut String, x: &mut String| {
+        if !parca.is_empty() {
+            x.push_str(r#"<w:t xml:space="preserve">"#);
+            kacir(parca, x);
+            x.push_str("</w:t>");
+            parca.clear();
+        }
+    };
+    for c in metin.chars() {
+        match c {
+            '\t' => {
+                bosalt(&mut parca, x);
+                x.push_str("<w:tab/>");
+            }
+            '\n' => {
+                bosalt(&mut parca, x);
+                x.push_str("<w:br/>");
+            }
+            '\r' => {}
+            c => parca.push(c),
+        }
+    }
+    bosalt(&mut parca, x);
+    x.push_str("</w:r>");
 }
 
 fn paragraf_xml(p: &Paragraf, o: Option<&Ozgun>, ids: &mut StilKimlik, yer_imleri: bool, x: &mut String) {
+    let mut p = p.clone();
+    p.duzelt();
+    let p = &p;
     // Paragraf özellikleri: değişmediyse özgünü olduğu gibi.
     let stil_degisti = o.is_none_or(|o| o.imza.stil != p.stil);
     let hiza_degisti = o.is_none_or(|o| o.imza.hiza != p.hiza);
@@ -1043,37 +1170,6 @@ fn paragraf_xml(p: &Paragraf, o: Option<&Ozgun>, ids: &mut StilKimlik, yer_imler
     }
     let ppr = ozellik_duzenle(ppr_ozgun, &kaldir, ekle, PPR_SIRA);
 
-    // Satır özellikleri: özgün ilk satırınki (yazı tipi, punto, renk…), değişen
-    // bayraklar yenilenir.
-    // Bayraklar ekranda görünenle eşleşir: karışık biçimli paragraf düzenlemeye
-    // açıldıysa ilk satırın kalınlığı bütün metne geçmesin. Başlık ve alıntı
-    // stilinin kendi kalın/italiği (model bunu ayrıca tutmaz) değişmedikçe kalır.
-    let rpr_ozgun = o.map_or(&bos, |o| &o.rpr);
-    let (mut kaldir, mut ekle): (Vec<&str>, Vec<(&str, String)>) = (Vec::new(), Vec::new());
-    let degisti = |f: fn(&Imza) -> bool, simdi: bool| o.is_none_or(|o| f(&o.imza) != simdi);
-    let uyumsuz = |ad: &str, simdi: bool| bayrak_acik(rpr_ozgun, ad) != simdi;
-    let kalin_stilde = p.stil.baslik_mi() && !degisti(|i| i.kalin, p.kalin);
-    if degisti(|i| i.kalin, p.kalin) || (!kalin_stilde && uyumsuz("b", p.kalin)) {
-        kaldir.extend(["b", "bCs"]);
-        if p.kalin {
-            ekle.extend([("b", "<w:b/>".to_string()), ("bCs", "<w:bCs/>".to_string())]);
-        }
-    }
-    let italik_stilde = p.stil == Stil::Alinti && !degisti(|i| i.italik, p.italik);
-    if degisti(|i| i.italik, p.italik) || (!italik_stilde && uyumsuz("i", p.italik)) {
-        kaldir.extend(["i", "iCs"]);
-        if p.italik {
-            ekle.extend([("i", "<w:i/>".to_string()), ("iCs", "<w:iCs/>".to_string())]);
-        }
-    }
-    if degisti(|i| i.alti_cizili, p.alti_cizili) || uyumsuz("u", p.alti_cizili) {
-        kaldir.push("u");
-        if p.alti_cizili {
-            ekle.push(("u", r#"<w:u w:val="single"/>"#.into()));
-        }
-    }
-    let rpr = ozellik_duzenle(rpr_ozgun, &kaldir, ekle, RPR_SIRA);
-
     if p.buyuk != 0 && !p.harf.is_empty() {
         x.push_str(&format!(
             r#"<w:p><w:pPr><w:keepNext/><w:framePr w:dropCap="{}" w:lines="3" w:wrap="around" w:vAnchor="text" w:hAnchor="text"/><w:spacing w:after="0" w:line="827" w:lineRule="exact"/><w:textAlignment w:val="baseline"/></w:pPr><w:r><w:rPr><w:position w:val="-6"/><w:sz w:val="98"/><w:szCs w:val="98"/></w:rPr><w:t>"#,
@@ -1091,49 +1187,15 @@ fn paragraf_xml(p: &Paragraf, o: Option<&Ozgun>, ids: &mut StilKimlik, yer_imler
     if let (Some(o), true) = (o, yer_imleri) {
         o.yer_imi_bas.iter().for_each(|e| x.push_str(e));
     }
-    if !p.metin.is_empty() {
-        x.push_str("<w:r>");
-        if !rpr.is_empty() {
-            x.push_str("<w:rPr>");
-            rpr.iter().for_each(|(_, e)| x.push_str(e));
-            x.push_str("</w:rPr>");
+    for (r, bicim) in p.araliklar() {
+        if !r.is_empty() {
+            satir_xml(&p.metin[r], bicim, x);
         }
-        let mut parca = String::new();
-        let bosalt = |parca: &mut String, x: &mut String| {
-            if !parca.is_empty() {
-                x.push_str(r#"<w:t xml:space="preserve">"#);
-                kacir(parca, x);
-                x.push_str("</w:t>");
-                parca.clear();
-            }
-        };
-        for c in p.metin.chars() {
-            match c {
-                '\t' => {
-                    bosalt(&mut parca, x);
-                    x.push_str("<w:tab/>");
-                }
-                '\n' => {
-                    bosalt(&mut parca, x);
-                    x.push_str("<w:br/>");
-                }
-                '\r' => {}
-                c => parca.push(c),
-            }
-        }
-        bosalt(&mut parca, x);
-        x.push_str("</w:r>");
     }
     if let (Some(o), true) = (o, yer_imleri) {
         o.yer_imi_son.iter().for_each(|e| x.push_str(e));
     }
     x.push_str("</w:p>");
-}
-
-/// Kaynaksız belge için gövde.
-#[cfg(test)]
-pub fn govde_xml(belge: &Belge) -> String {
-    govde_xml_basvurulu(belge, &[])
 }
 
 fn govde_xml_basvurulu(belge: &Belge, basvuru: &[(&str, Option<String>)]) -> String {
@@ -1393,13 +1455,25 @@ mod tests {
     use std::io::Cursor;
 
     fn ornek() -> Belge {
+        let kia = Bicim { kalin: Some(true), italik: Some(true), alti: true, ..Default::default() };
+        let mut karisik = Paragraf::yeni("düz kalın kırmızı 12pt yazı tipi üst");
+        karisik.bicim_uygula(4..10, &|b| b.kalin = Some(true));
+        karisik.bicim_uygula(11..20, &|b| {
+            b.renk = Some(0xC00000);
+            b.ustu = true;
+            b.vurgu = Some(0);
+        });
+        karisik.bicim_uygula(21..25, &|b| b.punto = Some(24));
+        karisik.bicim_uygula(26..35, &|b| b.yazi_tipi = Some("Liberation Serif".into()));
+        karisik.bicim_uygula(36..40, &|b| b.dikey = Dikey::Ust);
         Belge::yeni(vec![
-            Paragraf { metin: "Başlık & <özel>".into(), stil: Stil::Baslik1, hiza: Hiza::Orta, ..Default::default() },
-            Paragraf { metin: "Kalın\tsekme\nsatır".into(), kalin: true, italik: true, alti_cizili: true, hiza: Hiza::IkiYana, ..Default::default() },
+            Paragraf { stil: Stil::Baslik1, hiza: Hiza::Orta, ..Paragraf::yeni("Başlık & <özel>") },
+            Paragraf { hiza: Hiza::IkiYana, ..Paragraf::bicimli("Kalın\tsekme\nsatır", kia) },
             Paragraf::default(),
-            Paragraf { metin: "madde".into(), stil: Stil::Madde, ..Default::default() },
-            Paragraf { metin: "söz".into(), stil: Stil::Alinti, hiza: Hiza::Sag, ..Default::default() },
-            Paragraf { metin: "  boşluklu  ".into(), stil: Stil::Baslik3, ..Default::default() },
+            Paragraf { stil: Stil::Madde, ..Paragraf::yeni("madde") },
+            Paragraf { stil: Stil::Alinti, hiza: Hiza::Sag, ..Paragraf::yeni("söz") },
+            Paragraf { stil: Stil::Baslik3, ..Paragraf::yeni("  boşluklu  ") },
+            karisik,
         ])
     }
 
@@ -1441,9 +1515,11 @@ mod tests {
         assert_eq!(p.len(), 5);
         assert_eq!((p[0].metin.as_str(), p[0].stil), ("Bölüm", Stil::Baslik2));
         assert_eq!(p[1].metin, "yarı düz bağ");
-        assert!(!p[1].kalin);
+        // Satır biçimleri ayrı dilimler.
+        let k: Vec<_> = p[1].araliklar().map(|(r, b)| (&p[1].metin[r], b.kalin)).collect();
+        assert_eq!(k, vec![("yarı ", Some(true)), ("düz", None), (" bağ", Some(true))]);
         assert_eq!(p[2].metin, "tam & kalın");
-        assert!(p[2].kalin && !p[2].italik);
+        assert_eq!((p[2].dilimler[0].bicim.kalin, p[2].dilimler[0].bicim.italik), (Some(true), Some(false)));
         assert_eq!(p[3].metin, "hücre");
         assert_eq!((p[4].stil, p[4].hiza), (Stil::Madde, Hiza::Sag));
     }
@@ -1539,7 +1615,7 @@ mod tests {
             vec![
                 (Tur::Duz, "", "Kırmızı yazı"),
                 (Tur::Blok, "Tablo · 1×2", "A1 · B1"),
-                (Tur::Kilitli, "karışık biçim", "Bir kalın kelime"),
+                (Tur::Duz, "", "Bir kalın kelime"),
                 (Tur::Kilitli, "resim", "Resim: "),
                 (Tur::Kilitli, "köprü", "bağlantı"),
                 (Tur::Duz, "", "Sade paragraf"),
@@ -1568,8 +1644,11 @@ mod tests {
     #[test]
     fn duzenlenen_paragraf_ozelliklerini_korur() {
         let mut b = ac_bayt(zengin_paket());
-        b.paragraflar[0].metin = "Kırmızı ve büyük".into();
-        b.paragraflar[0].kalin = true;
+        let p = &mut b.paragraflar[0];
+        let bc = p.bicim_konumda(0);
+        p.aralik_sil(0..p.metin.len());
+        p.araya(0, "Kırmızı ve büyük", &bc);
+        p.bicim_uygula(0..p.metin.len(), &|b| b.kalin = Some(true));
         b.paragraflar[5].hiza = Hiza::Orta;
         let cikti = kaydet_bayt(&b);
         let og = govde_ogeleri(&parca_metin(&cikti, "word/document.xml"));
@@ -1646,15 +1725,17 @@ mod tests {
     }
 
     #[test]
-    fn duzenlemeye_acilan_karisik_paragraf_ekrandaki_gibi_yazilir() {
+    fn karisik_bicimli_paragraf_duzenlenir() {
         let mut b = ac_bayt(zengin_paket());
         let p = &mut b.paragraflar[2];
-        assert_eq!((p.tur, p.kalin), (Tur::Kilitli, false));
-        p.tur = Tur::Duz;
-        p.metin.push('!');
+        assert_eq!(p.tur, Tur::Duz);
+        let son = p.metin.len();
+        p.araya(son, "!", &p.bicim_konumda(son));
         let og = govde_ogeleri(&parca_metin(&kaydet_bayt(&b), "word/document.xml"));
-        // İlk satır kalın değildi ama "kalın" kelimesinin kalınlığı bütün metne geçmemeli.
-        assert!(og[3].contains("Bir kalın kelime!") && !og[3].contains("<w:b/>"), "{}", og[3]);
+        // Kelimenin kalınlığı yalnız kendisinde kalır.
+        assert!(og[3].contains(r#"<w:r><w:rPr><w:b/></w:rPr><w:t xml:space="preserve">kalın</w:t></w:r>"#), "{}", og[3]);
+        assert!(og[3].contains(r#"<w:r><w:t xml:space="preserve"> kelime!</w:t></w:r>"#), "{}", og[3]);
+        assert_eq!(og[3].matches("<w:b/>").count(), 1, "{}", og[3]);
 
         // Başlık stilinin satırdaki açık kalınlığı (model başlıkta kalını ayrıca tutmaz) korunur.
         let mut b = ac_bayt(paket(r#"<w:p><w:pPr><w:pStyle w:val="Heading1"/></w:pPr><w:r><w:rPr><w:b/></w:rPr><w:t>Başlık</w:t></w:r></w:p>"#, &[]));
@@ -1847,9 +1928,12 @@ mod tests {
             let mut b2 = b.clone();
             for (i, p) in b2.paragraflar.iter_mut().enumerate().filter(|(_, p)| p.tur == Tur::Duz) {
                 p.metin.push_str(" (düzenlendi)");
-                // Başlıkta kalınlık stilin parçası, ayrıca saklanmaz.
-                if i % 3 == 0 { p.stil = Stil::Madde; } else if i % 3 == 1 { p.stil = Stil::Baslik2; p.kalin = false; }
-                if !p.stil.baslik_mi() { p.kalin = !p.kalin; }
+                p.duzelt();
+                if i % 3 == 0 { p.stil = Stil::Madde; } else if i % 3 == 1 { p.stil = Stil::Baslik2; }
+                if !p.stil.baslik_mi() {
+                    let n = p.metin.len();
+                    p.bicim_uygula(0..n / 2, &|b| b.kalin = Some(b.kalin != Some(true)));
+                }
             }
             let cikti2 = kaydet_bayt(&b2);
             for ad in ["word/document.xml", "word/styles.xml", "word/numbering.xml", "[Content_Types].xml", "word/_rels/document.xml.rels"] {

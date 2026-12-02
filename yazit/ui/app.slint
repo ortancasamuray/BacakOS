@@ -1,8 +1,9 @@
 // Yazıt — BacakOS kelime işlemcisi.
 //
-// Belge, her paragrafı ayrı bir TextInput olan bir sütundur. Enter paragrafı
-// böler, paragraf başında Backspace üsttekiyle birleştirir; bunları Rust
-// yapar (`bol`, `birlestir`), odağı `odak-*` özellikleriyle geri verir.
+// Belge Rust'tadır: paragrafları kendi yerleşimiyle dizip resim olarak verir,
+// imleç ve seçim kutularını hesaplar. Klavye girişini görünmez tek bir
+// TextInput (`girdi`) alır (ekran klavyesi ve giriş yöntemi onunla çalışır);
+// tuşlar `tus`, yazılan metin `yaz` ile Rust'a gider.
 
 import { BacakTema, BacakPencere, BacakDugme, BacakKart, BacakBaslik, BacakMetin } from "@bacak";
 import { ScrollView, LineEdit, TextEdit } from "std-widgets.slint";
@@ -36,21 +37,28 @@ export struct CizimYazi {
     bos: bool,
 }
 
+// Seçim kutusu (paragrafın metin alanında, mantıksal piksel).
+export struct SecimKutu {
+    x: float,
+    y: float,
+    en: float,
+    boy: float,
+}
+
 export struct ParagrafVeri {
-    metin: string,
     // 0 Normal, 1-3 Başlık, 4 Alıntı, 5 Madde
     stil: int,
     // 0 sol, 1 orta, 2 sağ, 3 iki yana
     hiza: int,
-    kalin: bool,
-    italik: bool,
-    alti: bool,
+    // Rust'ın çizdiği metin ve ölçüsü (mantıksal piksel, yakınlık dahil)
+    goruntu: image,
+    metin-en: float,
+    metin-boy: float,
+    secimler: [SecimKutu],
     // 0 düzenlenebilir, 1 korumalı paragraf (salt okunur), 2 blok (tablo vb.)
     tur: int,
     // Korumalı/blok açıklaması: "Tablo · 3×4", "resim, köprü"
     etiket: string,
-    // Rust tarafındaki ek kaydının (özgün XML, resim) kimliği (-1: yok)
-    kimlik: int,
     // Blok paragrafın türü: 0 genel (tablo…), 1 sayfa sonu, 2 yatay çizgi, 3 resim
     blok: int,
     resim: image,
@@ -60,6 +68,8 @@ export struct ParagrafVeri {
     // Büyük harf (drop cap): ayrılan harf ve türü (0 yok, 1 bırakılmış, 2 kenarda)
     harf: string,
     buyuk: int,
+    // Büyük harf sütununun genişliği (yakınlık 1'de)
+    harf-en: float,
     // Nesne bloğu (blok 4): 0 çizim/grafik, 1 denklem, 2 onay kutusu, 3 liste
     nesne-tur: int,
     nesne-metin: string,
@@ -467,13 +477,25 @@ export component Uygulama inherits BacakPencere {
     changed sekme => { arac-kaydir.content-x = 0; }
     property <length> durum-boy: 28px;
     property <float> sigan: max(0.3, (root.width - 48px) / 794px);
-    property <float> olcek: (root.oto-sigdir && root.width > 0) ? min(root.yakinlik, root.sigan) : root.yakinlik;
+    out property <float> olcek: (root.oto-sigdir && root.width > 0) ? min(root.yakinlik, root.sigan) : root.yakinlik;
+    changed olcek => { root.olcek-degisti(self.olcek); }
 
-    // Rust bir paragrafa odak isterken sira/bayt'ı ayarlayıp surum'u artırır.
-    // bayt < 0: imleci olduğu yerde bırak.
-    in-out property <int> odak-sira: 0;
-    in-out property <int> odak-bayt: 0;
+    // Rust girdiye odak isterken artırır.
     in-out property <int> odak-surum: 0;
+    changed odak-surum => { girdi.focus(); }
+    // İmleç (Rust): paragraf sırası, metin alanındaki konumu, değiştikçe surum artar.
+    in property <int> imlec-sira: 0;
+    in property <float> imlec-x;
+    in property <float> imlec-y;
+    in property <float> imlec-h: 18;
+    in property <int> imlec-surum: 0;
+    changed imlec-surum => { root.imlec-yanik = true; }
+    property <bool> imlec-yanik: true;
+    out property <bool> odakta: girdi.has-focus;
+    // İmleçteki (ya da seçimin tamamındaki) karakter biçimi.
+    in property <bool> b-kalin;
+    in property <bool> b-italik;
+    in property <bool> b-alti;
 
     // Portal yoksa açılan yol giriş penceresi.
     in-out property <bool> yol-penceresi: false;
@@ -482,20 +504,28 @@ export component Uygulama inherits BacakPencere {
     // Kaydedilmemiş değişiklik sorusu.
     in-out property <bool> soru-penceresi: false;
 
-    // Araç çubuğundaki düzenleme düğmeleri (geri al, kes…) etkin paragrafa
-    // komut-surum artırılarak iletilir.
-    property <string> komut;
-    property <int> komut-surum: 0;
     // Son imleç konumu (sayfa koordinatı): ekran klavyesi açılıp pencere
     // küçülünce imleci yeniden görünür alana getirmek için.
     property <length> imlec-sayfa-y: 0;
     property <length> imlec-boy: 0;
 
-    callback bol(int, int);
-    callback birlestir(int);
-    callback ileri-sil(int, int) -> bool;
-    callback git(int, bool);
-    callback degisti(int, string);
+    // Düzenleme (Rust): tuş (true: işlendi), yazılan metin, dokunma.
+    callback tus(string, bool, bool) -> bool;
+    callback yaz(string);
+    // (paragraf, x, y, shift) metin alanında
+    callback bas(int, float, float, bool);
+    callback surukle(int, float, float);
+    callback cift-tik(int, float, float);
+    // Sağ tık: seçimin dışındaysa imleç oraya gider.
+    callback sag-tik(int, float, float);
+    // Satırın metin dışı yerine (blok, kenar) dokunuldu.
+    callback tikla-satir(int);
+    callback sona-git();
+    // kes, kopyala, tumu, geri, yinele, menu, menu-kelime, kelime
+    callback komut(string);
+    callback olcek-degisti(float);
+    // Satırın sütundaki yeri (sürükleyerek seçim için).
+    callback satir-yeri(int, float, float);
     callback bicim(string, int);
     callback yeni();
     callback ac();
@@ -504,13 +534,12 @@ export component Uygulama inherits BacakPencere {
     callback yol-onay(string);
     callback yol-iptal();
     callback soru-cevap(int);
-    pure callback kelime-araligi(string, int) -> Aralik;
     // Korumalı paragrafı düzenlemeye açar.
     callback kilidi-ac(int);
     // Korumalı/blok paragrafa dokunuldu: ne olduğunu açıkla.
     callback korumaliya-dokunuldu(int);
 
-    // Ekle sekmesi. Rust imleci `imlec-bayt`/`capa-bayt`tan okur.
+    // İmleç ve çapa (seçimin öbür ucu) imleç paragrafında, bayt.
     in-out property <int> imlec-bayt: 0;
     in-out property <int> capa-bayt: 0;
     // 1 sayfa sonu, 2 yatay çizgi
@@ -616,8 +645,8 @@ export component Uygulama inherits BacakPencere {
     property <length> menu-y;
     // 0: ana liste, 1: stiller
     property <int> menu-sayfa: 0;
-    // Etkin paragrafta seçim var mı (menü açılırken okunur; Kes/Kopyala için).
-    property <bool> secim-var: false;
+    // Seçim var mı (Rust; Kes/Kopyala için).
+    in property <bool> secim-var: false;
     property <length> menu-genislik: 300px;
     property <length> menu-boy: root.menu-sayfa == 0
         ? 2 * 6px + 56px + 4 * 9px + 8 * 48px + (root.ap.tur != 0 ? 48px + 9px : 0px) + (root.ap.blok == 4 ? 48px : 0px)
@@ -713,8 +742,30 @@ export component Uygulama inherits BacakPencere {
     }
 
     function komut-ver(k: string) {
-        root.komut = k;
-        root.komut-surum += 1;
+        if (k == "yapistir") {
+            root.yapistir-yap();
+        } else {
+            root.komut(k);
+        }
+        girdi.focus();
+    }
+
+    // Panodan girdiye yapıştırılan metin Rust'a gider (programatik
+    // yapıştırma `edited` tetiklemez).
+    function yapistir-yap() {
+        girdi.paste();
+        if (girdi.text != "") {
+            root.yaz(girdi.text);
+            girdi.text = "";
+        }
+    }
+
+    // Rust'ın kopyaladığı metni panoya koyar.
+    public function panoya(metin: string) {
+        girdi.text = metin;
+        girdi.select-all();
+        girdi.copy();
+        girdi.text = "";
     }
 
     // Sayfa genişliğe sığsın (dikey tablet) ya da %100'e dönsün.
@@ -823,9 +874,9 @@ export component Uygulama inherits BacakPencere {
                         }
                         Ayirac { y: (parent.height - self.height) / 2; }
 
-                        AracDugme { harf: "K"; metin: "Kalın"; ipucu: "Kalın (Ctrl+B)"; kalin: true; secili: root.ap.kalin; tiklandi => { root.bicim("kalin", 0); } }
-                        AracDugme { harf: "İ"; metin: "İtalik"; ipucu: "İtalik (Ctrl+I)"; italik: true; secili: root.ap.italik; tiklandi => { root.bicim("italik", 0); } }
-                        AracDugme { harf: "A"; metin: "Altı çizili"; ipucu: "Altı çizili (Ctrl+U)"; alti: true; secili: root.ap.alti; tiklandi => { root.bicim("alti", 0); } }
+                        AracDugme { harf: "K"; metin: "Kalın"; ipucu: "Kalın (Ctrl+B)"; kalin: true; secili: root.b-kalin; tiklandi => { root.bicim("kalin", 0); } }
+                        AracDugme { harf: "İ"; metin: "İtalik"; ipucu: "İtalik (Ctrl+I)"; italik: true; secili: root.b-italik; tiklandi => { root.bicim("italik", 0); } }
+                        AracDugme { harf: "A"; metin: "Altı çizili"; ipucu: "Altı çizili (Ctrl+U)"; alti: true; secili: root.b-alti; tiklandi => { root.bicim("alti", 0); } }
                         Ayirac { y: (parent.height - self.height) / 2; }
 
                         AracDugme { simge: Simge.sola; metin: "Sola"; ipucu: "Sola yasla (Ctrl+L)"; secili: root.ap.hiza == 0; tiklandi => { root.bicim("hiza", 0); } }
@@ -915,7 +966,10 @@ export component Uygulama inherits BacakPencere {
                     // Boş alana tıklayınca son paragrafa git.
                     TouchArea {
                         mouse-cursor: text;
-                        clicked => { root.git(root.paragraflar.length - 1, true); }
+                        clicked => {
+                            root.sona-git();
+                            girdi.focus();
+                        }
                     }
 
                     // Üst ve alt bilgi (Yazıt sayfalamaz: sayfanın üstünde ve en altında).
@@ -954,65 +1008,43 @@ export component Uygulama inherits BacakPencere {
                             // Yazıt'ın kendisi çizdiği bloklar (resim, sayfa sonu, çizgi) seçilince çerçevelenir.
                             property <bool> kutulu: p.tur == 1 || (p.tur == 2 && p.blok == 0);
                             property <bool> cizili: p.tur == 2 && p.blok != 0;
-                            background: (p.tur == 2 && p.blok == 0) ? #eef1f6 : p.tur == 1 ? #f4f6fa : transparent;
+                            property <bool> secili: root.imlec-sira == i && root.odakta;
+                            background: (self.cizili && p.secimler.length > 0) ? Kagit.vurgu.transparentize(80%)
+                                : (p.tur == 2 && p.blok == 0) ? #eef1f6 : p.tur == 1 ? #f4f6fa : transparent;
                             border-radius: 6px * root.olcek;
-                            border-width: (p.tur == 2 && p.blok == 0) ? 1px : (self.cizili && girdi.has-focus) ? 2px : 0px;
+                            border-width: (p.tur == 2 && p.blok == 0) ? 1px : (self.cizili && self.secili) ? 2px : 0px;
                             border-color: self.cizili ? Kagit.vurgu : #d5dae3;
-                            // Kısa/boş satırlara parmakla isabet: satırın tamamı ve boşlukları dokunma alanı.
+                            // Sürükleyerek seçimde parmağın hangi paragrafta olduğunu Rust bilsin.
+                            init => { root.satir-yeri(i, self.y / 1px, self.height / 1px); }
+                            changed y => { root.satir-yeri(i, self.y / 1px, self.height / 1px); }
+                            changed height => { root.satir-yeri(i, self.y / 1px, self.height / 1px); }
+                            // Kısa/boş satırlara ve bloklara parmakla isabet: satırın tamamı dokunma alanı.
                             TouchArea {
                                 mouse-cursor: text;
-                                clicked => { root.git(i, true); }
-                                // TextInput sağ tuşu işlemez, buraya düşer.
                                 pointer-event(e) => {
-                                    if (e.button == PointerEventButton.right && e.kind == PointerEventKind.down) {
-                                        if (root.aktif != i || !girdi.has-focus) { root.git(i, true); }
+                                    if (e.kind == PointerEventKind.down && e.button == PointerEventButton.left) {
+                                        root.tikla-satir(i);
+                                        girdi.focus();
+                                    }
+                                    if (e.kind == PointerEventKind.down && e.button == PointerEventButton.right) {
+                                        if (root.imlec-sira != i) { root.tikla-satir(i); }
+                                        girdi.focus();
                                         root.baglam-menu-ac(self.absolute-position.x + self.mouse-x, self.absolute-position.y + self.mouse-y, false);
                                     }
                                 }
                             }
 
-                            property <length> imlec-y: 0;
-                            property <int> istek: root.odak-surum;
-
-                            function odaklan() {
-                                if (root.odak-sira == i) {
-                                    girdi.focus();
-                                    if (root.odak-bayt >= 0) {
-                                        girdi.set-selection-offsets(root.odak-bayt, root.odak-bayt);
-                                    }
-                                    // Odaklanan kutuyu görünür alana getiren kaydırma sayfanın üst
-                                    // kenarını gizler: ilk paragrafın başındaysak tepeye dön.
-                                    if (i == 0 && root.odak-bayt == 0) { kaydirma.content-y = 0; }
+                            // İmleç bu paragrafa gelince görünür alana kaydır.
+                            property <int> imlec-istek: root.imlec-surum;
+                            changed imlec-istek => {
+                                if (root.imlec-sira == i) {
+                                    root.goster(sayfa.y + sutun.y + satir.y + govde-satir.y + metin-alani.y + root.imlec-y * 1px,
+                                                max(root.imlec-h * 1px, 16px) + 6px);
                                 }
                             }
-                            changed istek => { self.odaklan(); }
-                            property <int> ks: root.komut-surum;
-                            changed ks => {
-                                if (root.aktif == i && (root.komut == "menu" || root.komut == "menu-kelime" || root.komut == "kelime")) {
-                                    if (root.komut != "menu" && !girdi.has-selection) {
-                                        // Uzun basış: parmağın altındaki kelimeyi seç.
-                                        let a = root.kelime-araligi(girdi.text, girdi.cursor-position-byte-offset);
-                                        if (a.son > a.bas) { girdi.set-selection-offsets(a.bas, a.son); }
-                                    }
-                                    root.secim-var = girdi.has-selection;
-                                } else if (root.aktif == i && root.komut == "tumu") {
-                                    girdi.select-all();
-                                    girdi.focus();
-                                } else if (root.aktif == i) {
-                                    if (root.komut == "geri") { girdi.undo(); }
-                                    if (root.komut == "yinele") { girdi.redo(); }
-                                    if (root.komut == "kes") { girdi.cut(); }
-                                    if (root.komut == "kopyala") { girdi.copy(); }
-                                    if (root.komut == "yapistir") { girdi.paste(); }
-                                    // Programatik değişiklik `edited` tetiklemez.
-                                    if (root.komut != "kopyala") { root.degisti(i, girdi.text); }
-                                    girdi.focus();
-                                }
-                            }
-                            init => { self.odaklan(); }
 
                             // Seçili nesnede "Düzenle" düğmesi (dokunmatikte çift tıklama yok).
-                            if p.blok == 4 && girdi.has-focus: Rectangle {
+                            if p.blok == 4 && satir.secili: Rectangle {
                                 x: parent.width - self.width - 6px;
                                 y: 6px;
                                 width: dz-yazi.preferred-width + 52px;
@@ -1244,7 +1276,7 @@ export component Uygulama inherits BacakPencere {
                                     }
                                     TouchArea {
                                         clicked => {
-                                            root.git(i, true);
+                                            root.tikla-satir(i);
                                             root.liste-ac(i, self.absolute-position.x, self.absolute-position.y - 4px, self.absolute-position.y + self.height + 4px);
                                         }
                                     }
@@ -1266,11 +1298,11 @@ export component Uygulama inherits BacakPencere {
                                 text: p.harf;
                                 color: Kagit.metin;
                                 font-size: root.yazi-boyu(p.stil) * 3.2;
-                                font-weight: (p.kalin || (p.stil >= 1 && p.stil <= 3)) ? 700 : 400;
+                                font-weight: (p.stil >= 1 && p.stil <= 3) ? 700 : 400;
                                 vertical-alignment: top;
                                 horizontal-alignment: p.buyuk == 2 ? right : left;
                                 horizontal-stretch: 0;
-                                width: max(self.preferred-width, p.buyuk == 2 ? 44px * root.olcek : 0px) + 6px * root.olcek;
+                                width: p.harf-en * 1px * root.olcek;
                             }
                             if p.stil == 5: Text {
                                 text: "•";
@@ -1280,71 +1312,48 @@ export component Uygulama inherits BacakPencere {
                                 horizontal-alignment: right;
                             }
 
-                            girdi := TextInput {
-                                text <=> p.metin;
-                                read-only: p.tur != 0;
-                                single-line: false;
-                                // Çizilen blokta kutu yalnız odak ve tuşlar için: görünmez.
-                                max-height: satir.cizili ? 1px : 100000px;
-                                text-cursor-width: satir.cizili ? 0px : 2px;
-                                wrap: word-wrap;
-                                color: (p.stil == 4 || p.tur == 2) ? Kagit.soluk : Kagit.metin;
-                                selection-background-color: Kagit.vurgu.transparentize(65%);
-                                selection-foreground-color: Kagit.metin;
-                                font-size: p.tur == 2 ? root.yazi-boyu(0) * 0.85 : root.yazi-boyu(p.stil);
-                                font-weight: (p.kalin || (p.stil >= 1 && p.stil <= 3)) ? 700 : 400;
-                                font-italic: p.italik || p.stil == 4;
-                                horizontal-alignment: p.hiza == 1 ? center : p.hiza == 2 ? right : left;
-                                line-height-factor: 1.25;
-                                accessible-role: text-input;
-                                accessible-label: root.stil-adlari[p.stil];
-
-                                changed has-focus => {
-                                    if (self.has-focus) {
-                                        root.aktif = i;
-                                        root.imlec-bayt = self.cursor-position-byte-offset;
-                                        root.capa-bayt = self.anchor-position-byte-offset;
-                                        if (p.tur != 0) { root.korumaliya-dokunuldu(i); }
-                                    }
+                            metin-alani := Rectangle {
+                                width: p.metin-en * 1px;
+                                height: satir.cizili ? 0px : p.metin-boy * 1px;
+                                horizontal-stretch: 0;
+                                visible: !satir.cizili;
+                                for k in p.secimler: Rectangle {
+                                    x: k.x * 1px;
+                                    y: k.y * 1px;
+                                    width: k.en * 1px;
+                                    height: k.boy * 1px;
+                                    background: Kagit.vurgu.transparentize(65%);
                                 }
-                                edited => { root.degisti(i, self.text); }
-                                cursor-position-changed(pos) => {
-                                    satir.imlec-y = pos.y;
-                                    root.imlec-bayt = self.cursor-position-byte-offset;
-                                    root.capa-bayt = self.anchor-position-byte-offset;
-                                    root.goster(sayfa.y + sutun.y + satir.y + govde-satir.y + self.y + pos.y, self.font-size * 1.6);
+                                Image {
+                                    width: parent.width;
+                                    height: parent.height;
+                                    source: p.goruntu;
+                                    image-fit: fill;
                                 }
-                                key-pressed(event) => {
-                                    if (event.modifiers.control) {
-                                        if (root.kisayol(event.text, event.modifiers.shift)) { return accept; }
-                                        return reject;
+                                if root.imlec-sira == i && root.odakta && root.imlec-yanik && !root.secim-var: Rectangle {
+                                    x: root.imlec-x * 1px;
+                                    y: root.imlec-y * 1px;
+                                    width: max(1.5px, 2px * root.olcek);
+                                    height: root.imlec-h * 1px;
+                                    background: Kagit.metin;
+                                }
+                                metin-dokunus := TouchArea {
+                                    mouse-cursor: text;
+                                    pointer-event(e) => {
+                                        if (e.kind == PointerEventKind.down && e.button == PointerEventButton.left) {
+                                            root.bas(i, self.mouse-x / 1px, self.mouse-y / 1px, e.modifiers.shift);
+                                            girdi.focus();
+                                        }
+                                        if (e.kind == PointerEventKind.down && e.button == PointerEventButton.right) {
+                                            root.sag-tik(i, self.mouse-x / 1px, self.mouse-y / 1px);
+                                            girdi.focus();
+                                            root.baglam-menu-ac(self.absolute-position.x + self.mouse-x, self.absolute-position.y + self.mouse-y, false);
+                                        }
                                     }
-                                    if (satir.cizili && (event.text == Key.Backspace || event.text == Key.Delete)) {
-                                        root.blok-sil(i);
-                                        return accept;
+                                    moved => {
+                                        if (self.pressed) { root.surukle(i, self.mouse-x / 1px, self.mouse-y / 1px); }
                                     }
-                                    if (event.text == Key.Return && !event.modifiers.shift) {
-                                        root.bol(i, self.cursor-position-byte-offset);
-                                        return accept;
-                                    }
-                                    if (event.text == Key.Backspace && i > 0 && !self.has-selection && self.cursor-position-byte-offset == 0) {
-                                        root.birlestir(i);
-                                        return accept;
-                                    }
-                                    if (event.text == Key.Delete && !self.has-selection) {
-                                        if (root.ileri-sil(i, self.cursor-position-byte-offset)) { return accept; }
-                                        return reject;
-                                    }
-                                    if (event.text == Key.UpArrow && !event.modifiers.shift && i > 0 && satir.imlec-y < self.font-size * 0.8) {
-                                        root.git(i - 1, true);
-                                        return accept;
-                                    }
-                                    if (event.text == Key.DownArrow && !event.modifiers.shift && i < root.paragraflar.length - 1
-                                            && satir.imlec-y + self.font-size * 2.2 > self.height) {
-                                        root.git(i + 1, false);
-                                        return accept;
-                                    }
-                                    return reject;
+                                    double-clicked => { root.cift-tik(i, self.mouse-x / 1px, self.mouse-y / 1px); }
                                 }
                             }
                             }
@@ -1352,6 +1361,52 @@ export component Uygulama inherits BacakPencere {
                         }
                     }
                 }
+            }
+
+            // ------------------------------------------------ klavye girişi
+            // Görünmez giriş kutusu: odak hep buradadır. Ekran klavyesi ve giriş
+            // yöntemi buna yazar; özel tuşlar (oklar, Enter, Backspace…) ve
+            // kısayollar ondan önce yakalanıp Rust'a gider.
+            klavye := FocusScope {
+                x: 0;
+                y: 0;
+                width: 1px;
+                height: 1px;
+                focus-on-click: false;
+                capture-key-pressed(event) => {
+                    if (event.modifiers.control) {
+                        if (root.kisayol(event.text, event.modifiers.shift)) { return accept; }
+                        if (event.text == "v" || event.text == "V") {
+                            root.yapistir-yap();
+                            return accept;
+                        }
+                    }
+                    if (root.tus(event.text, event.modifiers.shift, event.modifiers.control)) { return accept; }
+                    return reject;
+                }
+                girdi := TextInput {
+                    width: 1px;
+                    height: 1px;
+                    color: transparent;
+                    selection-background-color: transparent;
+                    selection-foreground-color: transparent;
+                    text-cursor-width: 0px;
+                    single-line: false;
+                    accessible-role: text-input;
+                    accessible-label: "Belge";
+                    edited => {
+                        if (self.text != "") {
+                            root.yaz(self.text);
+                            self.text = "";
+                        }
+                    }
+                }
+            }
+            // İmleç yanıp söner (yazarken sürekli görünür: surum değişince yanar).
+            Timer {
+                interval: 530ms;
+                running: root.odakta && !root.secim-var;
+                triggered => { root.imlec-yanik = !root.imlec-yanik; }
             }
 
             // ------------------------------------------------ durum çubuğu
@@ -1758,9 +1813,9 @@ export component Uygulama inherits BacakPencere {
                     padding-bottom: 6px;
                     spacing: 0px;
                     alignment: space-between;
-                    SeritDugme { metin: "K"; ipucu: "Kalın"; kalin: true; secili: root.ap.kalin; tiklandi => { root.bicim("kalin", 0); } }
-                    SeritDugme { metin: "İ"; ipucu: "İtalik"; italik: true; secili: root.ap.italik; tiklandi => { root.bicim("italik", 0); } }
-                    SeritDugme { metin: "A"; ipucu: "Altı çizili"; alti: true; secili: root.ap.alti; tiklandi => { root.bicim("alti", 0); } }
+                    SeritDugme { metin: "K"; ipucu: "Kalın"; kalin: true; secili: root.b-kalin; tiklandi => { root.bicim("kalin", 0); } }
+                    SeritDugme { metin: "İ"; ipucu: "İtalik"; italik: true; secili: root.b-italik; tiklandi => { root.bicim("italik", 0); } }
+                    SeritDugme { metin: "A"; ipucu: "Altı çizili"; alti: true; secili: root.b-alti; tiklandi => { root.bicim("alti", 0); } }
                     SeritDugme { simge: Simge.sola; ipucu: "Sola yasla"; secili: root.ap.hiza == 0; tiklandi => { root.bicim("hiza", 0); } }
                     SeritDugme { simge: Simge.orta; ipucu: "Ortala"; secili: root.ap.hiza == 1; tiklandi => { root.bicim("hiza", 1); } }
                     SeritDugme { simge: Simge.saga; ipucu: "Sağa yasla"; secili: root.ap.hiza == 2; tiklandi => { root.bicim("hiza", 2); } }

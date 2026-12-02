@@ -5530,8 +5530,10 @@ dependencies = [
  "bacak-sdk-slint",
  "chrono",
  "image",
+ "parley",
  "roxmltree",
  "slint",
+ "swash",
  "tokio",
  "zip",
 ]

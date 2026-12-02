@@ -34,6 +34,16 @@ pub fn bagla(ui: &Uygulama) {
     let basis = Rc::new(RefCell::new(Basis::default()));
     let zayif = ui.as_weak();
     ui.window().on_winit_window_event(move |pencere, olay| {
+        if let WindowEvent::ScaleFactorChanged { .. } = olay {
+            // Ekran ölçeği değişti: metin yeni çözünürlükte yeniden çizilsin.
+            let zayif = zayif.clone();
+            slint::Timer::single_shot(Duration::from_millis(50), move || {
+                if let Some(ui) = zayif.upgrade() {
+                    crate::olcegi_denetle(&ui);
+                }
+            });
+            return EventResult::Propagate;
+        }
         let WindowEvent::Touch(t) = olay else { return EventResult::Propagate };
         let olcek = pencere.scale_factor();
         let (x, y) = (t.location.x as f32 / olcek, t.location.y as f32 / olcek);

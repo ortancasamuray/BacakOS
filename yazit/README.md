@@ -7,7 +7,7 @@ BacakOS'un native kelime işlemcisi: Rust + Slint + BacakOsSDK. DesktopEditors'�
 
 - DOCX aç/kaydet (kendi okuyucu/yazıcısı; LibreOffice/Word gerekmez), TXT aç/kaydet
 - Paragraf stilleri: Normal, Başlık 1–3, Alıntı, Madde (DOCX'e gerçek madde listesi olarak yazılır)
-- Kalın, italik, altı çizili; sola/orta/sağa/iki yana hizalama
+- Kalın, italik, altı çizili (seçime ya da imleçteki kelimeye, harf düzeyinde); sola/orta/sağa/iki yana hizalama
 - A4 sayfa görünümü, yakınlaştırma, kelime/karakter sayacı, BacakOS koyu/açık tema
 - xdg-desktop-portal dosya seçicisi; portal yoksa yol giriş penceresi
 - Kaydedilmemiş değişiklik sorusu, güvenli kayıt (geçici dosya + taşıma)
@@ -56,8 +56,10 @@ gövdesi yeniden kurulur:
   biçim yenilenir. Yer imleri (içindekiler bağlantıları) yeniden eklenir.
 - Tablo, içindekiler, içerik denetimi gibi bloklar sayfada salt okunur yer tutucu
   olarak görünür ve aynen yazılır.
-- Resim, köprü, alan, dipnot, formül, yorum, değişiklik izleme ya da karışık biçim
-  (bir kelimesi kalın…) içeren paragraflar **korumalı**dır: metni görünür, düzenlenemez.
+- Karışık biçimli satırlar (bir kelimesi kalın, renkli, farklı puntolu…) satır satır
+  okunur ve düzenlenebilir; değişmeyen satır özellikleri olduğu gibi yazılır.
+- Resim, köprü, alan, dipnot, formül, yorum ya da değişiklik izleme
+  içeren paragraflar **korumalı**dır: metni görünür, düzenlenemez.
   Uzun basış menüsündeki "Düzenlemeye aç" ile açılır; değiştirilirse kaybolacaklar
   söylenir, değiştirilmezse yine birebir yazılır.
 - Yeni başlık/alıntı/madde gerekirse tanımı belgenin kendi `styles.xml` /
@@ -94,7 +96,8 @@ Ctrl+L/E/R/J (hiza), Ctrl+ +/- (yakınlaştırma). Shift+Enter paragraf içinde 
 
 ## Sınırlar
 
-- Biçim paragraf düzeyindedir: karışık biçimli paragraflar korumalı açılır.
+- Renk, vurgu, punto, yazı tipi, üstü çizili, üst/alt simge okunur, ekranda çizilir ve
+  korunur; ama bunları değiştirecek düğmeler henüz yok (yalnız kalın/italik/altı çizili).
 - Tablolar, dipnotlar, metinle karışık resimler düzenlenemez (korunur, kaybolmaz).
   Üst/alt bilgide yalnız düz metin ve sayfa numarası; ekranda sayfalama yoktur
   (üst/alt bilgi bir kez görünür). Büyük harfin yanındaki metin ekranda harfin

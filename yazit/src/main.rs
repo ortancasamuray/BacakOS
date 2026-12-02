@@ -5,10 +5,12 @@ mod belge;
 mod denklem;
 mod docx;
 mod dosya;
+mod duzen;
 mod ekle;
 mod nesne;
 mod portal;
 mod uzun_bas;
+mod yazim;
 
 use std::cell::RefCell;
 use std::path::{Path, PathBuf};
@@ -17,7 +19,8 @@ use std::time::Duration;
 
 use slint::{ComponentHandle, Model, ModelRc, SharedString, VecModel};
 
-use belge::{Belge, Bilgi, BlokTuru, Hiza, Kaynak, Nesne, Ozgun, Paragraf, Resim, Stil, Tur, YeniResim};
+use belge::{Belge, Bicim, Bilgi, BlokTuru, Hiza, Kaynak, Paragraf, Resim, Stil, Tur, YeniResim};
+use yazim::Konum;
 
 slint::include_modules!();
 
@@ -38,17 +41,45 @@ enum YolModu {
     Metin,
 }
 
-/// Slint modeline girmeyen paragraf ekleri (özgün XML, resim verisi).
-#[derive(Clone, Default)]
-struct Ek {
-    ozgun: Vec<Rc<Ozgun>>,
-    blok: BlokTuru,
-    resim: Option<Rc<Resim>>,
-    nesne: Option<Rc<Nesne>>,
+/// Belge bir anlık görüntüsü (geri al).
+#[derive(Clone)]
+struct Anlik {
+    paragraflar: Vec<Paragraf>,
+    ust: Bilgi,
+    alt: Bilgi,
+    imlec: Konum,
+    capa: Konum,
 }
 
 struct Durum {
     model: Rc<VecModel<ParagrafVeri>>,
+    /// Belgenin kendisi; Slint modeli bunun görünüşüdür.
+    paragraflar: Vec<Paragraf>,
+    /// Metin paragraflarının dizimi (blokta `None`).
+    dizimler: Vec<Option<duzen::Dizim>>,
+    /// Satırların sütundaki yeri (y, boy; mantıksal piksel): sürükleyerek seçim.
+    yerler: Vec<(f32, f32)>,
+    yakinlik: f32,
+    ekran: f32,
+    imlec: Konum,
+    capa: Konum,
+    /// Yukarı/aşağı giderken korunan yatay konum.
+    hedef_x: Option<f32>,
+    /// İmleçte seçimsiz basılan K/İ/A: yazılacak metnin biçimi.
+    yazi_bicimi: Option<Bicim>,
+    /// Seçim kutusu gösterilen satırlar (seçim değişince temizlenir).
+    secili: Vec<usize>,
+    /// Yazıt içinden kopyalanan biçimli paragraflar ve düz metni.
+    pano: Option<(String, Vec<Paragraf>)>,
+    geri: Vec<Anlik>,
+    ileri: Vec<Anlik>,
+    /// Son değişiklikten sonraki hal: bir sonraki değişiklikte geri yığınına girer.
+    son: Option<Anlik>,
+    /// Art arda yazma tek geri alma adımıdır: son değişiklik yazmaydı ve
+    /// imleç o zamandan beri elle taşınmadı.
+    yazi_suruyor: bool,
+    /// Şimdiki değişiklik tek harf yazma mı (`geri_kaydet` okur).
+    yazi_bayragi: bool,
     yol: Option<PathBuf>,
     degisik: bool,
     /// Soru ya da kayıt bittikten sonra yapılacak iş.
@@ -59,8 +90,6 @@ struct Durum {
     bildiri_saati: slint::Timer,
     /// Açılan DOCX'in özgün paketi (korumalı kayıt).
     kaynak: Option<Rc<Kaynak>>,
-    /// Paragrafların ekleri; `ParagrafVeri::kimlik` buraya sıra numarasıdır.
-    ekler: Vec<Ek>,
     ust: Bilgi,
     alt: Bilgi,
     /// Düzenleme penceresinde ne düzenleniyor.
@@ -77,42 +106,79 @@ fn durum<R>(f: impl FnOnce(&mut Durum) -> R) -> R {
     DURUM.with(|d| f(d.borrow_mut().as_mut().expect("durum kurulmadı")))
 }
 
-fn model() -> Rc<VecModel<ParagrafVeri>> {
-    durum(|d| d.model.clone())
+// ---------------------------------------------------------------- belge deposu
+
+/// Metin alanının genişliği (mantıksal piksel, yakınlık 1): sayfanın yazı
+/// alanından paragrafın girintileri (Slint satırıyla aynı hesap) düşülür.
+fn metin_eni(p: &Paragraf) -> f32 {
+    let mut en = 614.0;
+    if p.tur == Tur::Kilitli || (p.tur == Tur::Blok && p.blok == BlokTuru::Genel) {
+        en -= 16.0;
+    }
+    if p.stil == Stil::Alinti {
+        en -= 32.0 + 3.0 + 8.0;
+    }
+    if p.stil == Stil::Madde {
+        en -= 16.0 + 8.0;
+    }
+    if p.buyuk != 0 && !p.harf.is_empty() {
+        en -= harf_eni(p) + 8.0;
+    }
+    en.max(40.0)
 }
 
-// ---------------------------------------------------------------- dönüşüm
+/// Büyük harf sütunu (yakınlık 1).
+fn harf_eni(p: &Paragraf) -> f32 {
+    if p.buyuk == 0 || p.harf.is_empty() {
+        return 0.0;
+    }
+    let kalin = p.bicim_konumda(0).kalin_mi(p.stil);
+    duzen::olc(&p.harf, duzen::stil_boyu(p.stil) * 3.2, kalin).max(if p.buyuk == 2 { 44.0 } else { 0.0 }) + 6.0
+}
 
-fn veriye(p: &Paragraf) -> ParagrafVeri {
-    let kimlik = if p.ozgun.is_empty() && p.resim.is_none() && p.nesne.is_none() && p.blok == BlokTuru::Genel {
-        -1
-    } else {
-        durum(|d| {
-            d.ekler.push(Ek { ozgun: p.ozgun.clone(), blok: p.blok, resim: p.resim.clone(), nesne: p.nesne.clone() });
-            d.ekler.len() as i32 - 1
-        })
-    };
+/// Kendimizin dizdiği paragraf mı (çizilen bloklar değil).
+fn metinli(p: &Paragraf) -> bool {
+    !(p.tur == Tur::Blok && p.blok != BlokTuru::Genel)
+}
+
+fn dizim_kur(p: &Paragraf, yakinlik: f32, ekran: f32) -> Option<duzen::Dizim> {
+    if !metinli(p) {
+        return None;
+    }
+    let soluk = p.stil == Stil::Alinti || p.tur == Tur::Blok;
+    let boy = if p.tur == Tur::Blok { 15.0 * 0.85 } else { duzen::stil_boyu(p.stil) };
+    let g = duzen::Gorunus { boy, renk: if soluk { 0x595959 } else { 0x1a1c22 } };
+    Some(duzen::diz(p, g, metin_eni(p) * yakinlik, yakinlik, ekran))
+}
+
+/// Durumdaki `i` paragrafının Slint görünüşü.
+fn veriye(d: &Durum, i: usize) -> ParagrafVeri {
+    let p = &d.paragraflar[i];
     let (resim, resim_en, resim_boy) = match &p.resim {
         Some(r) => (gorsel(&r.veri), r.en, r.boy),
         None => (slint::Image::default(), 0.0, 0.0),
     };
     let g = ekle::gorunum(p.nesne.as_deref());
+    let (goruntu, metin_en, metin_boy) = match d.dizimler.get(i).and_then(Option::as_ref) {
+        Some(z) => (z.ciz(), z.en, z.boy),
+        None => (slint::Image::default(), 0.0, 0.0),
+    };
     ParagrafVeri {
-        metin: p.metin.as_str().into(),
         stil: p.stil.sira(),
         hiza: p.hiza.sira(),
-        kalin: p.kalin,
-        italik: p.italik,
-        alti: p.alti_cizili,
+        goruntu,
+        metin_en,
+        metin_boy,
+        secimler: ModelRc::new(VecModel::from(secim_kutulari(d, i))),
         tur: p.tur.sira(),
         etiket: p.etiket.as_str().into(),
-        kimlik,
         blok: p.blok.sira(),
         resim,
         resim_en: if p.nesne.is_some() { g.en } else { resim_en },
         resim_boy: if p.nesne.is_some() { g.boy } else { resim_boy },
         harf: p.harf.as_str().into(),
         buyuk: p.buyuk as i32,
+        harf_en: harf_eni(p),
         nesne_tur: g.tur,
         nesne_metin: g.metin.into(),
         nesne_deger: g.deger.into(),
@@ -120,6 +186,30 @@ fn veriye(p: &Paragraf) -> ParagrafVeri {
         parcalar: ModelRc::new(VecModel::from(g.parcalar)),
         yazilar: ModelRc::new(VecModel::from(g.yazilar)),
         secenekler: ModelRc::new(VecModel::from(g.secenekler)),
+    }
+}
+
+/// `i` paragrafındaki seçim kutuları.
+fn secim_kutulari(d: &Durum, i: usize) -> Vec<SecimKutu> {
+    let (a, b) = yazim::sirala(d.imlec, d.capa);
+    if a == b || i < a.p || i > b.p {
+        return Vec::new();
+    }
+    let p = &d.paragraflar[i];
+    let bas = if i == a.p { a.b } else { 0 };
+    let son = if i == b.p { b.b } else { p.metin.len() };
+    match d.dizimler.get(i).and_then(Option::as_ref) {
+        Some(z) => {
+            let mut k = z.secim(bas, son);
+            // Paragraf sonu da seçiliyse (sonraki paragrafa uzanan seçim) boş satır görünsün.
+            if k.is_empty() && i < b.p {
+                let c = z.imlec(p.metin.len());
+                k.push(duzen::Kutu { x: c.x, y: c.y, en: 6.0, boy: c.boy });
+            }
+            k.into_iter().map(|k| SecimKutu { x: k.x, y: k.y, en: k.en, boy: k.boy }).collect()
+        }
+        // Çizilen blok seçimin içindeyse işaret olarak boş olmayan bir liste.
+        None => vec![SecimKutu::default()],
     }
 }
 
@@ -132,28 +222,106 @@ fn gorsel(veri: &[u8]) -> slint::Image {
     slint::Image::from_rgba8(buf)
 }
 
-fn paragrafa(v: &ParagrafVeri) -> Paragraf {
-    let ek = usize::try_from(v.kimlik).ok().and_then(|k| durum(|d| d.ekler.get(k).cloned())).unwrap_or_default();
-    Paragraf {
-        metin: v.metin.to_string(),
-        stil: Stil::sira_ile(v.stil),
-        hiza: Hiza::sira_ile(v.hiza),
-        kalin: v.kalin,
-        italik: v.italik,
-        alti_cizili: v.alti,
-        tur: Tur::sira_ile(v.tur),
-        etiket: v.etiket.to_string(),
-        ozgun: ek.ozgun,
-        blok: ek.blok,
-        resim: ek.resim,
-        nesne: ek.nesne,
-        harf: v.harf.to_string(),
-        buyuk: v.buyuk.clamp(0, 2) as u8,
+fn satir_sayisi() -> usize {
+    durum(|d| d.paragraflar.len())
+}
+
+/// `i` paragrafının kopyası.
+fn satir(i: i32) -> Option<(usize, Paragraf)> {
+    let i = usize::try_from(i).ok()?;
+    durum(|d| d.paragraflar.get(i).cloned()).map(|p| (i, p))
+}
+
+/// Paragrafı değiştirir (dizim ve görünüm yenilenir).
+fn koy(i: usize, mut p: Paragraf) {
+    p.duzelt();
+    let (m, v) = durum(|d| {
+        let z = dizim_kur(&p, d.yakinlik, d.ekran);
+        d.paragraflar[i] = p;
+        d.dizimler[i] = z;
+        (d.model.clone(), veriye(d, i))
+    });
+    m.set_row_data(i, v);
+}
+
+/// `i` sırasına paragraf ekler.
+fn araya(i: usize, mut p: Paragraf) {
+    p.duzelt();
+    let (m, v) = durum(|d| {
+        let z = dizim_kur(&p, d.yakinlik, d.ekran);
+        d.paragraflar.insert(i, p);
+        d.dizimler.insert(i, z);
+        if i <= d.yerler.len() {
+            d.yerler.insert(i, (0.0, 0.0));
+        }
+        (d.model.clone(), veriye(d, i))
+    });
+    m.insert(i, v);
+}
+
+fn kaldir(i: usize) {
+    let m = durum(|d| {
+        d.paragraflar.remove(i);
+        d.dizimler.remove(i);
+        if i < d.yerler.len() {
+            d.yerler.remove(i);
+        }
+        d.model.clone()
+    });
+    m.remove(i);
+}
+
+fn sona(p: Paragraf) {
+    araya(satir_sayisi(), p);
+}
+
+/// Bütün belgeyi değiştirir.
+fn hepsini_koy(mut liste: Vec<Paragraf>) {
+    if liste.is_empty() {
+        liste.push(Paragraf::default());
+    }
+    liste.iter_mut().for_each(Paragraf::duzelt);
+    let (m, satirlar) = durum(|d| {
+        d.dizimler = liste.iter().map(|p| dizim_kur(p, d.yakinlik, d.ekran)).collect();
+        d.paragraflar = liste;
+        d.yerler.clear();
+        d.secili.clear();
+        let n = d.paragraflar.len();
+        d.imlec = d.imlec.min_konum(n);
+        d.capa = d.imlec;
+        (d.model.clone(), (0..n).map(|i| veriye(d, i)).collect::<Vec<_>>())
+    });
+    m.set_vec(satirlar);
+}
+
+/// Yakınlık ya da ekran ölçeği değişti: bütün paragraflar yeniden dizilir.
+fn yeniden_diz() {
+    let (m, satirlar) = durum(|d| {
+        d.dizimler = d.paragraflar.iter().map(|p| dizim_kur(p, d.yakinlik, d.ekran)).collect();
+        (d.model.clone(), (0..d.paragraflar.len()).map(|i| veriye(d, i)).collect::<Vec<_>>())
+    });
+    for (i, v) in satirlar.into_iter().enumerate() {
+        m.set_row_data(i, v);
+    }
+}
+
+/// Yakınlık ya da ekran ölçeği değiştiyse paragraflar yeniden dizilir.
+fn olcegi_denetle(ui: &Uygulama) {
+    let (olcek, ekran) = (ui.get_olcek(), ui.window().scale_factor());
+    let degisti = durum(|d| {
+        let degisti = (d.yakinlik - olcek).abs() > 1e-4 || (d.ekran - ekran).abs() > 1e-4;
+        d.yakinlik = olcek;
+        d.ekran = ekran;
+        degisti
+    });
+    if degisti {
+        yeniden_diz();
+        yazim::imleci_goster(ui);
     }
 }
 
 fn belge_al() -> Belge {
-    let mut b = Belge::yeni(model().iter().map(|v| paragrafa(&v)).collect());
+    let mut b = Belge::yeni(durum(|d| d.paragraflar.clone()));
     b.kaynak = durum(|d| d.kaynak.clone());
     (b.ust, b.alt) = durum(|d| (d.ust.clone(), d.alt.clone()));
     b
@@ -161,19 +329,35 @@ fn belge_al() -> Belge {
 
 // ---------------------------------------------------------------- görünüm
 
+/// İmleci `sira` paragrafının `bayt` konumuna koyar (seçim kalkar) ve
+/// girdiye odak verir. `bayt < 0`: aynı paragraftaysa yerinde kalır, değilse sona.
 fn odakla(ui: &Uygulama, sira: usize, bayt: i32) {
-    ui.set_odak_sira(sira as i32);
-    ui.set_odak_bayt(bayt);
+    let k = durum(|d| {
+        let sira = sira.min(d.paragraflar.len().saturating_sub(1));
+        let uzunluk = d.paragraflar.get(sira).map_or(0, |p| p.metin.len());
+        let b = if bayt >= 0 {
+            bayt as usize
+        } else if d.imlec.p == sira {
+            d.imlec.b
+        } else {
+            uzunluk
+        };
+        Konum { p: sira, b: belge::sinira_cek(&d.paragraflar[sira].metin, b) }
+    });
+    yazim::imlec_koy(ui, k, false);
     ui.set_odak_surum(ui.get_odak_surum().wrapping_add(1));
-    ui.set_aktif(sira as i32);
 }
 
 fn sayaci_guncelle(ui: &Uygulama) {
-    let s = belge_al().sayac();
+    let s = durum(|d| belge::sayac(&d.paragraflar));
     ui.set_sayac(format!("{} kelime  ·  {} karakter", s.kelime, s.karakter).into());
 }
 
+/// Belge değişti: geri alma yığınına önceki hal girer.
 fn degisik_yap(ui: &Uygulama, degisik: bool) {
+    if degisik {
+        yazim::geri_kaydet();
+    }
     durum(|d| d.degisik = degisik);
     ui.set_degisik(degisik);
 }
@@ -192,17 +376,22 @@ fn bildir(ui: &Uygulama, metin: impl Into<SharedString>) {
 
 fn belge_yukle(ui: &Uygulama, belge: Belge, yol: Option<PathBuf>) {
     durum(|d| {
-        d.ekler.clear();
         d.kaynak = belge.kaynak.clone();
         d.ust = belge.ust.clone();
         d.alt = belge.alt.clone();
+        d.imlec = Konum::default();
+        d.capa = Konum::default();
+        d.geri.clear();
+        d.ileri.clear();
+        d.son = None;
+        d.yazi_bicimi = None;
     });
     ekle::bilgileri_goster(ui);
-    let satirlar: Vec<_> = belge.paragraflar.iter().map(veriye).collect();
-    model().set_vec(satirlar);
+    hepsini_koy(belge.paragraflar.clone());
     ui.set_dosya_adi(yol.as_deref().map_or_else(|| "Adsız belge".to_string(), dosya::ad).into());
     durum(|d| d.yol = yol);
     degisik_yap(ui, false);
+    yazim::geri_baslat();
     sayaci_guncelle(ui);
     let ilk = belge.paragraflar.iter().position(Paragraf::duz_mu).unwrap_or(0);
     odakla(ui, ilk, 0);
@@ -214,98 +403,7 @@ fn belge_yukle(ui: &Uygulama, belge: Belge, yol: Option<PathBuf>) {
     }
 }
 
-// ---------------------------------------------------------------- düzenleme
-
-fn satir(i: i32) -> Option<(usize, Paragraf)> {
-    let i = usize::try_from(i).ok()?;
-    model().row_data(i).map(|v| (i, paragrafa(&v)))
-}
-
-fn bol(ui: &Uygulama, i: i32, bayt: i32) {
-    let Some((i, p)) = satir(i) else { return };
-    if !p.duz_mu() {
-        // Korumalı içerik bölünmez: ardına boş paragraf açılır (tablodan sonra yazmak için).
-        model().insert(i + 1, veriye(&Paragraf::default()));
-        degisik_yap(ui, true);
-        odakla(ui, i + 1, 0);
-        return;
-    }
-    let (ilk, ikinci) = belge::bol(&p, bayt.max(0) as usize);
-    let m = model();
-    m.set_row_data(i, veriye(&ilk));
-    m.insert(i + 1, veriye(&ikinci));
-    degisik_yap(ui, true);
-    odakla(ui, i + 1, 0);
-}
-
-/// `i` paragrafını üsttekine ekler.
-fn birlestir(ui: &Uygulama, i: i32) {
-    let (Some((i, alt)), Some((_, ust))) = (satir(i), satir(i - 1)) else { return };
-    if !alt.duz_mu() || !ust.duz_mu() {
-        // Korumalı içerikle birleştirilmez. Boş paragraf yine silinebilir.
-        if alt.duz_mu() && alt.metin.is_empty() {
-            model().remove(i);
-            degisik_yap(ui, true);
-            odakla(ui, i - 1, -1);
-        } else if alt.duz_mu() && ust.tur == Tur::Blok && ust.blok != BlokTuru::Genel {
-            // Resim/sayfa sonu/çizgi seçilir; bir daha Backspace onu siler.
-            odakla(ui, i - 1, 0);
-        } else if alt.duz_mu() {
-            bildir(ui, "Üstteki bölüm korumalı; bu paragrafla birleştirilemez.");
-        }
-        return;
-    }
-    let (p, yer) = belge::birlestir(&ust, &alt);
-    let m = model();
-    m.set_row_data(i - 1, veriye(&p));
-    m.remove(i);
-    degisik_yap(ui, true);
-    sayaci_guncelle(ui);
-    odakla(ui, i - 1, yer as i32);
-}
-
-/// Paragraf sonunda Delete: alttakini bu paragrafa çeker.
-fn ileri_sil(ui: &Uygulama, i: i32, bayt: i32) -> bool {
-    let Some((_, p)) = satir(i) else { return false };
-    if (bayt.max(0) as usize) < p.metin.len() {
-        return false;
-    }
-    let Some((_, alt)) = satir(i + 1) else { return false };
-    if !alt.duz_mu() && p.duz_mu() && p.metin.is_empty() {
-        // Korumalı bölümün önündeki boş paragraf silinir.
-        model().remove(i as usize);
-        degisik_yap(ui, true);
-        odakla(ui, i as usize, -1);
-        return true;
-    }
-    birlestir(ui, i + 1);
-    true
-}
-
-fn git(ui: &Uygulama, i: i32, sona: bool) {
-    let Some((i, p)) = satir(i) else { return };
-    odakla(ui, i, if sona { p.metin.len() as i32 } else { 0 });
-}
-
-fn bicimle(ui: &Uygulama, tur: &str, deger: i32) {
-    let Some((i, mut p)) = satir(ui.get_aktif()) else { return };
-    if !p.duz_mu() {
-        bildir(ui, korumali_aciklama(&p));
-        return;
-    }
-    match tur {
-        "kalin" => p.kalin = !p.kalin,
-        "italik" => p.italik = !p.italik,
-        "alti" => p.alti_cizili = !p.alti_cizili,
-        // Aynı stile yeniden basmak normale döndürür (başlık aç/kapa).
-        "stil" => p.stil = if p.stil.sira() == deger { Stil::Normal } else { Stil::sira_ile(deger) },
-        "hiza" => p.hiza = Hiza::sira_ile(deger),
-        _ => return,
-    }
-    model().set_row_data(i, veriye(&p));
-    degisik_yap(ui, true);
-    odakla(ui, i, -1);
-}
+// ---------------------------------------------------------------- korumalı içerik
 
 fn korumali_aciklama(p: &Paragraf) -> String {
     if p.tur == Tur::Blok && p.blok != BlokTuru::Genel {
@@ -329,7 +427,7 @@ fn kilidi_ac(ui: &Uygulama, i: i32) {
     }
     let neden = std::mem::take(&mut p.etiket);
     p.tur = Tur::Duz;
-    model().set_row_data(i, veriye(&p));
+    koy(i, p);
     odakla(ui, i, -1);
     bildir(ui, format!("Düzenlemeye açıldı. Bu paragrafı değiştirirseniz şunlar kaybolur: {neden}."));
 }
@@ -340,29 +438,30 @@ fn kilidi_ac(ui: &Uygulama, i: i32) {
 /// Arkasına yazmaya devam etmek için boş paragraf yoksa açılır.
 /// Dönen değer bloğun sırası.
 fn blok_koy(ui: &Uygulama, blok: Paragraf) -> usize {
-    let m = model();
-    let Some((i, p)) = satir(ui.get_aktif()) else {
-        m.push(veriye(&blok));
-        m.push(veriye(&Paragraf::default()));
+    let k = durum(|d| d.imlec);
+    let Some((i, p)) = satir(k.p as i32) else {
+        sona(blok);
+        sona(Paragraf::default());
+        let n = satir_sayisi();
         degisik_yap(ui, true);
-        odakla(ui, m.row_count() - 1, 0);
-        return m.row_count() - 2;
+        odakla(ui, n - 1, 0);
+        return n - 2;
     };
-    let bayt = (ui.get_imlec_bayt().max(0) as usize).min(p.metin.len());
+    let bayt = k.b.min(p.metin.len());
     let yer = if !p.duz_mu() || (bayt >= p.metin.len() && !p.metin.is_empty()) {
         i + 1
     } else if bayt == 0 || p.metin.is_empty() {
         i
     } else {
         let (ilk, ikinci) = belge::bol(&p, bayt);
-        m.set_row_data(i, veriye(&ilk));
-        m.insert(i + 1, veriye(&ikinci));
+        koy(i, ilk);
+        araya(i + 1, ikinci);
         i + 1
     };
-    m.insert(yer, veriye(&blok));
+    araya(yer, blok);
     let sonraki = satir(yer as i32 + 1).map(|(_, p)| p);
     if !sonraki.is_some_and(|p| p.duz_mu()) {
-        m.insert(yer + 1, veriye(&Paragraf::default()));
+        araya(yer + 1, Paragraf::default());
     }
     degisik_yap(ui, true);
     sayaci_guncelle(ui);
@@ -430,48 +529,6 @@ fn resim_ekle_yoldan(ui: &Uygulama, yol: &Path) {
         }
         Err(e) => bildir(ui, e),
     }
-}
-
-/// İmlecin yerine (seçim varsa onun yerine) metin koyar.
-fn metin_ekle(ui: &Uygulama, ek: &str) {
-    let Some((i, mut p)) = satir(ui.get_aktif()) else { return };
-    if !p.duz_mu() {
-        let yeni = Paragraf { metin: ek.to_string(), ..Default::default() };
-        model().insert(i + 1, veriye(&yeni));
-        degisik_yap(ui, true);
-        sayaci_guncelle(ui);
-        odakla(ui, i + 1, ek.len() as i32);
-        return;
-    }
-    let sinir = |b: i32| {
-        let mut b = (b.max(0) as usize).min(p.metin.len());
-        while !p.metin.is_char_boundary(b) {
-            b -= 1;
-        }
-        b
-    };
-    let (a, c) = (sinir(ui.get_capa_bayt()), sinir(ui.get_imlec_bayt()));
-    let (bas, son) = (a.min(c), a.max(c));
-    p.metin.replace_range(bas..son, ek);
-    model().set_row_data(i, veriye(&p));
-    degisik_yap(ui, true);
-    sayaci_guncelle(ui);
-    odakla(ui, i, (bas + ek.len()) as i32);
-}
-
-fn blok_sil(ui: &Uygulama, i: i32) {
-    let Some((i, p)) = satir(i) else { return };
-    if p.tur != Tur::Blok {
-        return;
-    }
-    let m = model();
-    m.remove(i);
-    if m.row_count() == 0 {
-        m.push(veriye(&Paragraf::default()));
-    }
-    degisik_yap(ui, true);
-    sayaci_guncelle(ui);
-    odakla(ui, i.min(m.row_count() - 1), 0);
 }
 
 const AYLAR: [&str; 12] =
@@ -677,6 +734,22 @@ fn main() -> Result<(), slint::PlatformError> {
     DURUM.with(|d| {
         *d.borrow_mut() = Some(Durum {
             model: satirlar,
+            paragraflar: Vec::new(),
+            dizimler: Vec::new(),
+            yerler: Vec::new(),
+            yakinlik: 1.0,
+            ekran: 1.0,
+            imlec: Konum::default(),
+            capa: Konum::default(),
+            hedef_x: None,
+            yazi_bicimi: None,
+            secili: Vec::new(),
+            pano: None,
+            geri: Vec::new(),
+            ileri: Vec::new(),
+            son: None,
+            yazi_suruyor: false,
+            yazi_bayragi: false,
             yol: None,
             degisik: false,
             bekleyen: None,
@@ -684,7 +757,6 @@ fn main() -> Result<(), slint::PlatformError> {
             secici_acik: false,
             bildiri_saati: slint::Timer::default(),
             kaynak: None,
-            ekler: Vec::new(),
             ust: Bilgi::default(),
             alt: Bilgi::default(),
             duzenlenen: None,
@@ -700,10 +772,27 @@ fn main() -> Result<(), slint::PlatformError> {
             });
         }};
     }
-    bagla!(on_bol, |ui, i: i32, bayt: i32| bol(&ui, i, bayt));
-    bagla!(on_birlestir, |ui, i: i32| birlestir(&ui, i));
-    bagla!(on_ileri_sil, |ui, i: i32, bayt: i32| ileri_sil(&ui, i, bayt));
-    bagla!(on_git, |ui, i: i32, sona: bool| git(&ui, i, sona));
+    bagla!(on_tus, |ui, metin: SharedString, shift: bool, ctrl: bool| yazim::tus(&ui, &metin, shift, ctrl));
+    bagla!(on_yaz, |ui, metin: SharedString| yazim::yaz(&ui, &metin));
+    bagla!(on_bas, |ui, i: i32, x: f32, y: f32, shift: bool| yazim::bas(&ui, i, x, y, shift));
+    bagla!(on_surukle, |ui, i: i32, x: f32, y: f32| yazim::surukle(&ui, i, x, y));
+    bagla!(on_cift_tik, |ui, i: i32, x: f32, y: f32| yazim::cift_tik(&ui, i, x, y));
+    bagla!(on_sag_tik, |ui, i: i32, x: f32, y: f32| yazim::sag_tik(&ui, i, x, y));
+    bagla!(on_tikla_satir, |ui, i: i32| yazim::tikla_satir(&ui, i));
+    bagla!(on_sona_git, |ui| yazim::sona_git(&ui));
+    bagla!(on_komut, |ui, k: SharedString| yazim::komut(&ui, &k));
+    bagla!(on_olcek_degisti, |ui, _olcek: f32| olcegi_denetle(&ui));
+    ui.on_satir_yeri(|i, y, h| {
+        let Ok(i) = usize::try_from(i) else { return };
+        durum(|d| {
+            if d.yerler.len() < d.paragraflar.len() {
+                d.yerler.resize(d.paragraflar.len(), (0.0, 0.0));
+            }
+            if let Some(yer) = d.yerler.get_mut(i) {
+                *yer = (y, h);
+            }
+        });
+    });
     // Menü satırının işleyicisi bitmeden satırı yok etmemek için bir sonraki
     // olay döngüsünde (satır `tur`a bağlı; değişince menüden kalkar).
     bagla!(on_kilidi_ac, |ui, i: i32| {
@@ -714,29 +803,21 @@ fn main() -> Result<(), slint::PlatformError> {
             }
         });
     });
-    bagla!(on_korumaliya_dokunuldu, |ui, i: i32| {
-        if let Some((_, p)) = satir(i) {
-            bildir(&ui, korumali_aciklama(&p));
-        }
-    });
-    bagla!(on_degisti, |ui, i: i32, _metin: SharedString| {
-        // Salt okunur bölümde araç çubuğu komutu (kes/yapıştır) bir şey değiştirmez.
-        if satir(i).is_some_and(|(_, p)| !p.duz_mu()) {
-            return;
-        }
-        degisik_yap(&ui, true);
-        sayaci_guncelle(&ui);
-    });
-    bagla!(on_bicim, |ui, tur: SharedString, deger: i32| bicimle(&ui, &tur, deger));
+    bagla!(on_bicim, |ui, tur: SharedString, deger: i32| yazim::bicimle(&ui, &tur, deger));
     bagla!(on_blok_ekle, |ui, tur: i32| blok_ekle(&ui, tur));
     bagla!(on_resim_ekle, |ui| secici_ac(&ui, YolModu::Resim));
-    bagla!(on_metin_ekle, |ui, ek: SharedString| metin_ekle(&ui, &ek));
+    bagla!(on_metin_ekle, |ui, ek: SharedString| {
+        yazim::metin_koy(&ui, &ek, false, true);
+        ui.set_odak_surum(ui.get_odak_surum().wrapping_add(1));
+    });
     // Menü satırı yok edilmeden önce işleyici bitsin (bkz. kilidi_ac).
     bagla!(on_blok_sil, |ui, i: i32| {
         let zayif = ui.as_weak();
         slint::Timer::single_shot(Duration::ZERO, move || {
             if let Some(ui) = zayif.upgrade() {
-                blok_sil(&ui, i);
+                if let Ok(i) = usize::try_from(i) {
+                    yazim::blok_sil(&ui, i);
+                }
             }
         });
     });
@@ -753,10 +834,6 @@ fn main() -> Result<(), slint::PlatformError> {
         durum(|d| d.bekleyen = None);
     });
     bagla!(on_soru_cevap, |ui, cevap: i32| soru_cevap(&ui, cevap));
-    ui.on_kelime_araligi(|metin, bayt| {
-        let (bas, son) = belge::kelime_araligi(&metin, bayt.max(0) as usize);
-        Aralik { bas: bas as i32, son: son as i32 }
-    });
     uzun_bas::bagla(&ui);
     ui.set_cubuk_altta(ayarlar::cubuk_altta());
     bagla!(on_cubuk_konum, |ui, altta: bool| {
@@ -781,7 +858,7 @@ fn main() -> Result<(), slint::PlatformError> {
         Some(yol) => belge_yukle(&ui, Belge::default(), Some(mutlak(&yol))),
         None => belge_yukle(&ui, Belge::default(), None),
     }
-    if model().row_count() == 0 {
+    if satir_sayisi() == 0 {
         belge_yukle(&ui, Belge::default(), None);
     }
     // Pencere boyutlanmadan yapılan ilk odak, kutuyu görünür alana getirmek için
@@ -789,6 +866,7 @@ fn main() -> Result<(), slint::PlatformError> {
     let zayif = ui.as_weak();
     slint::Timer::single_shot(Duration::from_millis(150), move || {
         if let Some(ui) = zayif.upgrade() {
+            olcegi_denetle(&ui);
             odakla(&ui, 0, 0);
         }
     });

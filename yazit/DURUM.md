@@ -112,13 +112,24 @@ DOCX okuma/yazma kendi kodumuz (`src/docx.rs`).
 4. Ad çakışması: `~/Dev/yazit` (Nextcloud eşitleme istemcisi, crate `yazit-api`)
    ileride `yazit` ikilisi/paketi çıkarırsa çakışır — kullanıcı karar verecek.
 
+## Run tabanlı model + kendi metin çizimi (0.1.0-7)
+
+- `belge.rs`: `Paragraf.dilimler: Vec<Dilim{uzunluk, bicim}>`; `Bicim` alanları `None` =
+  stilden (başlık kalın, Alıntı italik). `araya`, `aralik_sil`, `bicim_uygula`, `kes`,
+  `sona_ekle`; bölme/birleştirme dilimleri taşır.
+- `docx.rs`: her `w:r` bir dilim (b, i, u, strike, color, highlight, sz, rFonts, vertAlign);
+  özgün rPr saklanır, yazarken yalnız değişen öğeler değiştirilir. "Karışık biçim" artık
+  kilit nedeni değil.
+- `duzen.rs`: parley ile dizim, swash ile glif çizimi → paragraf başına `slint::Image`;
+  imleç/seçim/satır geometrisi Rust'tan.
+- `yazim.rs`: belge Rust'ta (`Durum.paragraflar`), Slint modeli görünüm. Tuşlar, fare,
+  paragraflar arası seçim, biçimli kopyala/yapıştır, anlık görüntülü geri al/yinele.
+  Ekran klavyesi ve IME için gizli tek bir TextInput.
+- Xephyr'de ve .105'te denendi (yazma, Türkçe karakter, seçim, K/İ/A, geri al, kaydet).
+
 ## Sınırlar / sıradaki işler
 
-- Sıradaki (kullanıcıyla konuşulan sıra): run tabanlı model + kendi metin çizimi, sonra ODT.
-
-- Biçim paragraf düzeyinde; karışık biçimli satırlar içe aktarılırken indirgenir.
-  Kelime düzeyi biçim ve paragraflar arası seçim için metni kendimiz çizmeliyiz.
+- Sıradaki: renk/vurgu/punto/yazı tipi/üstü çizili/üst-alt simge düğmeleri, dokunmatik
+  seçim tutamaçları, sonra ODT.
 - Tablo, resim, üst/alt bilgi, dipnot yok; ODT, PDF dışa aktarma, yazdırma, bul/değiştir yok.
-- Geri al paragraf içinde; bölme/birleştirme geri alınamaz.
-- Altı çizili ve iki yana hizalama düzenleyicide görünmez (dosyaya yazılır).
 - İki parmakla yakınlaştırma yok (Slint 1.19'da kıstırma hareketi yok).

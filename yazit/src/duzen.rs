@@ -1,0 +1,496 @@
+//! Paragraf metninin kendi yerleşimi ve çizimi.
+//!
+//! Slint'in TextInput'u tek biçimlidir; kelime düzeyinde biçim için paragrafı
+//! kendimiz dizeriz: parley satırlara böler (biçim dilimleriyle), swash glifleri
+//! çizer, sonuç Slint'e resim olarak gider. İmleç ve seçim kutuları da aynı
+//! dizimden hesaplanır; böylece ekranda görünenle tıklanan yer birebir eşleşir.
+//!
+//! Koordinatlar: dizim fiziksel pikselle kurulur (yakınlık × ekran ölçeği);
+//! dışarıya verilen konumlar mantıksal piksel (Slint `px`).
+
+use std::cell::RefCell;
+use std::collections::HashMap;
+
+use parley::{
+    Affinity, Alignment, AlignmentOptions, Cursor, FontContext, FontFamily, FontStyle, FontWeight, Layout,
+    LayoutContext, LineHeight, PositionedLayoutItem, Selection, StyleProperty,
+};
+use swash::scale::image::Content;
+use swash::scale::{Render, ScaleContext, Source, StrikeWith};
+use swash::zeno::{Angle, Format, Transform, Vector};
+
+use crate::belge::{Dikey, Hiza, Paragraf, Stil, VURGULAR};
+
+/// Glif ve süs rengi; `vurgu` saydam değilse arkası boyanır.
+#[derive(Clone, Copy, PartialEq, Default, Debug)]
+pub struct Firca {
+    pub renk: [u8; 4],
+    pub vurgu: [u8; 4],
+}
+
+/// Paragrafın çizim için gereken görünüşü (stilden gelen).
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Gorunus {
+    /// Mantıksal piksel, yakınlık 1'de.
+    pub boy: f32,
+    pub renk: u32,
+}
+
+/// Stilin yazı boyu (mantıksal piksel, yakınlık 1).
+pub fn stil_boyu(stil: Stil) -> f32 {
+    match stil {
+        Stil::Baslik1 => 26.0,
+        Stil::Baslik2 => 21.0,
+        Stil::Baslik3 => 18.0,
+        _ => 15.0,
+    }
+}
+
+/// Satır yüksekliği yazı boyunun katı.
+const SATIR: f32 = 1.25;
+
+/// DOCX yazı tipi adı → sistemde bulunabilecek eşdeğerleri (ölçü uyumlu).
+fn aile(ad: Option<&str>) -> String {
+    let es = |ad: &str| -> &'static str {
+        match ad.to_lowercase().as_str() {
+            "calibri" => "Carlito",
+            "cambria" => "Caladea",
+            "arial" | "helvetica" => "Liberation Sans",
+            "times new roman" | "times" => "Liberation Serif",
+            "courier new" | "courier" => "Liberation Mono",
+            _ => "",
+        }
+    };
+    match ad {
+        Some(ad) if !ad.is_empty() => {
+            let ad = ad.replace('"', "");
+            let e = es(&ad);
+            if e.is_empty() {
+                format!("\"{ad}\", sans-serif")
+            } else {
+                format!("\"{ad}\", \"{e}\", sans-serif")
+            }
+        }
+        _ => "sans-serif".into(),
+    }
+}
+
+fn rgba(rgb: u32) -> [u8; 4] {
+    [(rgb >> 16) as u8, (rgb >> 8) as u8, rgb as u8, 255]
+}
+
+/// (yazı tipi verisi, dizin, glif, boy, alt piksel, kalınlaştırma, eğiklik).
+type GlifAnahtari = (u64, u32, u32, u32, u8, bool, bool);
+
+struct Araclar {
+    font: FontContext,
+    dizim: LayoutContext<Firca>,
+    olcek: ScaleContext,
+    glifler: HashMap<GlifAnahtari, Option<swash::scale::image::Image>>,
+}
+
+thread_local! {
+    static ARACLAR: RefCell<Option<Araclar>> = const { RefCell::new(None) };
+}
+
+fn araclar<R>(f: impl FnOnce(&mut Araclar) -> R) -> R {
+    ARACLAR.with(|a| {
+        let mut a = a.borrow_mut();
+        let a = a.get_or_insert_with(|| Araclar {
+            font: FontContext::new(),
+            dizim: LayoutContext::new(),
+            olcek: ScaleContext::new(),
+            glifler: HashMap::new(),
+        });
+        if a.glifler.len() > 20_000 {
+            a.glifler.clear();
+        }
+        f(a)
+    })
+}
+
+/// Dizilmiş paragraf.
+pub struct Dizim {
+    layout: Layout<Firca>,
+    /// Fiziksel piksel / mantıksal piksel.
+    ekran: f32,
+    /// Mantıksal piksel.
+    pub en: f32,
+    pub boy: f32,
+    bos: bool,
+    /// Metnin bayt uzunluğu.
+    uzunluk: usize,
+}
+
+/// Paragrafı `en` (mantıksal piksel) genişliğe dizer. `yakinlik` sayfa
+/// yakınlaştırması, `ekran` pencerenin ölçek katsayısı.
+pub fn diz(p: &Paragraf, g: Gorunus, en: f32, yakinlik: f32, ekran: f32) -> Dizim {
+    let olcek = yakinlik * ekran;
+    // Boş paragrafta da bir satır olsun (imleç yüksekliği): görünmez boşluk.
+    let bos = p.metin.is_empty();
+    let metin: &str = if bos { "\u{200b}" } else { &p.metin };
+    let mut layout = araclar(|a| {
+        let mut b = a.dizim.ranged_builder(&mut a.font, metin, olcek, true);
+        let ilk = p.dilimler.first().map(|d| d.bicim.clone()).unwrap_or_default();
+        b.push_default(StyleProperty::FontSize(g.boy));
+        b.push_default(StyleProperty::LineHeight(LineHeight::FontSizeRelative(SATIR)));
+        b.push_default(StyleProperty::Brush(Firca { renk: rgba(g.renk), vurgu: [0; 4] }));
+        b.push_default(FontFamily::Source(aile(ilk.yazi_tipi.as_deref()).into()));
+        let araliklar: Vec<_> = if bos {
+            vec![(0..metin.len(), ilk)]
+        } else {
+            p.araliklar().map(|(r, b)| (r, b.clone())).collect()
+        };
+        for (r, bc) in araliklar {
+            if r.is_empty() {
+                continue;
+            }
+            let mut boy = bc.punto.map_or(g.boy, |v| v as f32 * 2.0 / 3.0);
+            if bc.dikey != Dikey::Normal {
+                boy *= 0.65;
+                b.push(
+                    StyleProperty::VerticalAlign(if bc.dikey == Dikey::Ust {
+                        parley::VerticalAlign::SUPER
+                    } else {
+                        parley::VerticalAlign::SUB
+                    }),
+                    r.clone(),
+                );
+            }
+            b.push(StyleProperty::FontSize(boy), r.clone());
+            b.push(FontFamily::Source(aile(bc.yazi_tipi.as_deref()).into()), r.clone());
+            if bc.kalin_mi(p.stil) {
+                b.push(StyleProperty::FontWeight(FontWeight::BOLD), r.clone());
+            }
+            if bc.italik_mi(p.stil) {
+                b.push(StyleProperty::FontStyle(FontStyle::Italic), r.clone());
+            }
+            if bc.alti {
+                b.push(StyleProperty::Underline(true), r.clone());
+            }
+            if bc.ustu {
+                b.push(StyleProperty::Strikethrough(true), r.clone());
+            }
+            let vurgu = bc.vurgu.and_then(|v| VURGULAR.get(v as usize)).map_or([0; 4], |(_, rgb, _)| rgba(*rgb));
+            let renk = bc.renk.map_or(rgba(g.renk), rgba);
+            if vurgu[3] != 0 || bc.renk.is_some() {
+                b.push(StyleProperty::Brush(Firca { renk, vurgu }), r.clone());
+            }
+        }
+        b.build(metin)
+    });
+    let fiz_en = (en * ekran).max(1.0);
+    layout.break_all_lines(Some(fiz_en));
+    let hiza = match p.hiza {
+        Hiza::Sol => Alignment::Start,
+        Hiza::Orta => Alignment::Center,
+        Hiza::Sag => Alignment::End,
+        Hiza::IkiYana => Alignment::Justify,
+    };
+    layout.align(hiza, AlignmentOptions::default());
+    let boy = layout.height() / ekran;
+    Dizim { layout, ekran, en, boy: boy.max(1.0), bos, uzunluk: p.metin.len() }
+}
+
+/// Mantıksal piksel dikdörtgen.
+#[derive(Clone, Copy, Debug, PartialEq, Default)]
+pub struct Kutu {
+    pub x: f32,
+    pub y: f32,
+    pub en: f32,
+    pub boy: f32,
+}
+
+impl Dizim {
+    fn bayt(&self, b: usize) -> usize {
+        if self.bos {
+            0
+        } else {
+            b.min(self.uzunluk)
+        }
+    }
+
+    /// İmlecin kutusu (`bayt` konumunda).
+    pub fn imlec(&self, bayt: usize) -> Kutu {
+        let c = Cursor::from_byte_index(&self.layout, self.bayt(bayt), Affinity::Downstream);
+        let k = c.geometry(&self.layout, 1.0);
+        Kutu {
+            x: k.x0 as f32 / self.ekran,
+            y: k.y0 as f32 / self.ekran,
+            en: 2.0,
+            boy: ((k.y1 - k.y0) as f32 / self.ekran).max(4.0),
+        }
+    }
+
+    /// Noktadaki bayt konumu.
+    pub fn noktadan(&self, x: f32, y: f32) -> usize {
+        if self.bos {
+            return 0;
+        }
+        Cursor::from_point(&self.layout, x * self.ekran, y * self.ekran).index()
+    }
+
+    /// Seçim kutuları (bayt aralığı).
+    pub fn secim(&self, a: usize, b: usize) -> Vec<Kutu> {
+        if self.bos || a == b {
+            return Vec::new();
+        }
+        let s = Selection::new(
+            Cursor::from_byte_index(&self.layout, self.bayt(a), Affinity::Downstream),
+            Cursor::from_byte_index(&self.layout, self.bayt(b), Affinity::Upstream),
+        );
+        s.geometry(&self.layout)
+            .into_iter()
+            .map(|(k, _)| Kutu {
+                x: k.x0 as f32 / self.ekran,
+                y: k.y0 as f32 / self.ekran,
+                en: ((k.x1 - k.x0) as f32 / self.ekran).max(3.0),
+                boy: (k.y1 - k.y0) as f32 / self.ekran,
+            })
+            .collect()
+    }
+
+    /// Satır sayısı ve baytın bulunduğu satır.
+    fn satir(&self, bayt: usize) -> (usize, usize) {
+        let n = self.layout.lines().count();
+        let b = self.bayt(bayt);
+        let sira = self.layout.lines().position(|l| l.text_range().contains(&b)).unwrap_or(n.saturating_sub(1));
+        (n, sira)
+    }
+
+    /// Bir satır yukarı/aşağı, `x` hizasında; paragrafın dışına çıkıyorsa `None`.
+    pub fn satir_kaydir(&self, bayt: usize, x: f32, asagi: bool) -> Option<usize> {
+        let (n, sira) = self.satir(bayt);
+        let hedef = if asagi { sira + 1 } else { sira.checked_sub(1)? };
+        if hedef >= n {
+            return None;
+        }
+        let l = self.layout.lines().nth(hedef)?;
+        let m = l.metrics();
+        let y = (m.block_min_coord + m.block_max_coord) / 2.0;
+        Some(Cursor::from_point(&self.layout, x * self.ekran, y).index())
+    }
+
+    /// İlk/son satırın `x` hizasındaki konumu (komşu paragraftan gelince).
+    pub fn ucta(&self, x: f32, sonda: bool) -> usize {
+        if self.bos {
+            return 0;
+        }
+        let Some(l) = (if sonda { self.layout.lines().last() } else { self.layout.lines().next() }) else {
+            return 0;
+        };
+        let m = l.metrics();
+        Cursor::from_point(&self.layout, x * self.ekran, (m.block_min_coord + m.block_max_coord) / 2.0).index()
+    }
+
+    /// İmlecin satırının başı/sonu.
+    pub fn satir_ucu(&self, bayt: usize, sona: bool) -> usize {
+        if self.bos {
+            return 0;
+        }
+        let s = Selection::from_byte_index(&self.layout, self.bayt(bayt), Affinity::Downstream);
+        let s = if sona { s.line_end(&self.layout, false) } else { s.line_start(&self.layout, false) };
+        s.focus().index()
+    }
+
+    /// Paragrafı fiziksel pikselde çizer (önceden çarpılmış RGBA).
+    pub fn ciz(&self) -> slint::Image {
+        let en = (self.en * self.ekran).ceil().max(1.0) as u32;
+        let boy = (self.boy * self.ekran).ceil().max(1.0) as u32;
+        let mut tuval = Tuval { en, boy, veri: vec![0u8; (en * boy * 4) as usize] };
+        if !self.bos {
+            araclar(|a| self.ciz_icine(a, &mut tuval));
+        }
+        let buf = slint::SharedPixelBuffer::<slint::Rgba8Pixel>::clone_from_slice(&tuval.veri, en, boy);
+        slint::Image::from_rgba8_premultiplied(buf)
+    }
+
+    fn ciz_icine(&self, a: &mut Araclar, t: &mut Tuval) {
+        for line in self.layout.lines() {
+            let m = line.metrics();
+            for item in line.items() {
+                let PositionedLayoutItem::GlyphRun(gr) = item else { continue };
+                let stil = gr.style();
+                let run = gr.run();
+                // Vurgu (fosforlu kalem) satır kutusu boyunca.
+                if stil.brush.vurgu[3] != 0 {
+                    t.dikdortgen(gr.offset(), m.block_min_coord, gr.advance(), m.block_max_coord - m.block_min_coord, stil.brush.vurgu);
+                }
+                let font = run.font();
+                let boy = run.font_size();
+                let sentez = run.synthesis();
+                let veri = font.data.data();
+                let Some(fref) = swash::FontRef::from_index(veri, font.index as usize) else { continue };
+                let kimlik = font.data.id();
+                let coords: Vec<i16> = run.normalized_coords().iter().map(|c| c.to_bits()).collect();
+                let mut scaler = a.olcek.builder(fref).size(boy).hint(false).normalized_coords(coords.iter()).build();
+                let egik = sentez.skew().is_some();
+                let kalin = sentez.embolden();
+                for g in gr.positioned_glyphs() {
+                    let alt = ((g.x.fract() * 4.0).floor() as u8).min(3);
+                    let anahtar = (kimlik, font.index, g.id, boy.to_bits(), alt, kalin, egik);
+                    let img = a
+                        .glifler
+                        .entry(anahtar)
+                        .or_insert_with(|| {
+                            let mut r = Render::new(&[
+                                Source::ColorOutline(0),
+                                Source::ColorBitmap(StrikeWith::BestFit),
+                                Source::Outline,
+                            ]);
+                            r.format(Format::Alpha).offset(Vector::new(alt as f32 / 4.0, 0.0));
+                            if kalin {
+                                r.embolden(boy / 40.0);
+                            }
+                            if let Some(a) = sentez.skew() {
+                                r.transform(Some(Transform::skew(Angle::from_degrees(a), Angle::ZERO)));
+                            }
+                            r.render(&mut scaler, g.id as u16)
+                        })
+                        .clone();
+                    if let Some(img) = img {
+                        t.glif(&img, g.x.floor() as i32, g.y.round() as i32, stil.brush.renk);
+                    }
+                }
+                let fm = run.font_metrics();
+                if let Some(d) = &stil.underline {
+                    let kal = d.size.unwrap_or(fm.underline_size).max(1.0);
+                    let y = gr.baseline() - d.offset.unwrap_or(fm.underline_offset);
+                    t.dikdortgen(gr.offset(), y, gr.advance(), kal, d.brush.renk);
+                }
+                if let Some(d) = &stil.strikethrough {
+                    let kal = d.size.unwrap_or(fm.strikethrough_size).max(1.0);
+                    let y = gr.baseline() - d.offset.unwrap_or(fm.strikethrough_offset);
+                    t.dikdortgen(gr.offset(), y, gr.advance(), kal, d.brush.renk);
+                }
+            }
+        }
+    }
+}
+
+/// Mantıksal piksel genişliği (büyük harf gibi tek parça yazılar için).
+pub fn olc(metin: &str, boy: f32, kalin: bool) -> f32 {
+    if metin.is_empty() {
+        return 0.0;
+    }
+    let mut layout: Layout<Firca> = araclar(|a| {
+        let mut b = a.dizim.ranged_builder(&mut a.font, metin, 1.0, true);
+        b.push_default(StyleProperty::FontSize(boy));
+        b.push_default(FontFamily::Source("sans-serif".into()));
+        if kalin {
+            b.push_default(StyleProperty::FontWeight(FontWeight::BOLD));
+        }
+        b.build(metin)
+    });
+    layout.break_all_lines(None);
+    layout.full_width()
+}
+
+struct Tuval {
+    en: u32,
+    boy: u32,
+    veri: Vec<u8>,
+}
+
+impl Tuval {
+    /// Önceden çarpılmış "üstüne" karışım.
+    fn karistir(&mut self, x: i32, y: i32, renk: [u8; 4], alfa: u8) {
+        if x < 0 || y < 0 || x >= self.en as i32 || y >= self.boy as i32 || alfa == 0 {
+            return;
+        }
+        let i = ((y as u32 * self.en + x as u32) * 4) as usize;
+        let a = alfa as u32 * renk[3] as u32 / 255;
+        let ters = 255 - a;
+        for (k, r) in renk.iter().take(3).enumerate() {
+            let c = *r as u32 * a / 255;
+            self.veri[i + k] = (c + self.veri[i + k] as u32 * ters / 255) as u8;
+        }
+        self.veri[i + 3] = (a + self.veri[i + 3] as u32 * ters / 255) as u8;
+    }
+
+    fn dikdortgen(&mut self, x: f32, y: f32, en: f32, boy: f32, renk: [u8; 4]) {
+        let (x0, y0) = (x.round() as i32, y.round() as i32);
+        let (x1, y1) = ((x + en).round() as i32, (y + boy).round().max(y0 as f32 + 1.0) as i32);
+        for yy in y0..y1 {
+            for xx in x0..x1 {
+                self.karistir(xx, yy, renk, 255);
+            }
+        }
+    }
+
+    fn glif(&mut self, img: &swash::scale::image::Image, x: i32, y: i32, renk: [u8; 4]) {
+        let p = img.placement;
+        let (sol, ust) = (x + p.left, y - p.top);
+        match img.content {
+            Content::Mask => {
+                for gy in 0..p.height as i32 {
+                    for gx in 0..p.width as i32 {
+                        let a = img.data[(gy * p.width as i32 + gx) as usize];
+                        self.karistir(sol + gx, ust + gy, renk, a);
+                    }
+                }
+            }
+            Content::Color => {
+                for gy in 0..p.height as i32 {
+                    for gx in 0..p.width as i32 {
+                        let i = ((gy * p.width as i32 + gx) * 4) as usize;
+                        let c = [img.data[i], img.data[i + 1], img.data[i + 2], 255];
+                        self.karistir(sol + gx, ust + gy, c, img.data[i + 3]);
+                    }
+                }
+            }
+            Content::SubpixelMask => {}
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::belge::{Bicim, Dilim};
+
+    fn g() -> Gorunus {
+        Gorunus { boy: 15.0, renk: 0x1a1c22 }
+    }
+
+    #[test]
+    fn dizim_ve_imlec() {
+        let p = Paragraf::yeni("Merhaba dünya, bu bir deneme paragrafıdır ve satırlara bölünmelidir.");
+        let d = diz(&p, g(), 120.0, 1.0, 1.0);
+        assert!(d.boy > 30.0, "birden çok satır: {}", d.boy);
+        let bas = d.imlec(0);
+        assert!(bas.x.abs() < 1.0 && bas.y.abs() < 1.0);
+        // İkinci satıra tıklayınca baştaki bayt olmaz; aşağı inince geri döner.
+        let b = d.noktadan(5.0, bas.boy * 1.5);
+        assert!(b > 0);
+        let asagi = d.satir_kaydir(0, 0.0, true).unwrap();
+        assert!(asagi > 0);
+        assert_eq!(d.satir_kaydir(asagi, 0.0, false), Some(0));
+        assert_eq!(d.satir_kaydir(0, 0.0, false), None);
+        assert!(!d.secim(0, 7).is_empty());
+        let img = d.ciz();
+        assert_eq!(img.size().width, 120);
+    }
+
+    #[test]
+    fn bos_paragraf_bir_satir() {
+        let d = diz(&Paragraf::default(), g(), 200.0, 1.0, 2.0);
+        assert!(d.boy > 10.0);
+        assert_eq!(d.noktadan(50.0, 5.0), 0);
+        assert_eq!(d.ciz().size().width, 400);
+    }
+
+    #[test]
+    fn karisik_bicim_dizilir() {
+        let mut p = Paragraf::yeni("kalın ve büyük");
+        p.dilimler = vec![
+            Dilim { uzunluk: 6, bicim: Bicim { kalin: Some(true), ..Default::default() } },
+            Dilim { uzunluk: 4, bicim: Bicim::default() },
+            Dilim { uzunluk: 7, bicim: Bicim { punto: Some(48), ..Default::default() } },
+        ];
+        let tek = diz(&Paragraf::yeni("kalın ve büyük"), g(), 400.0, 1.0, 1.0);
+        let d = diz(&p, g(), 400.0, 1.0, 1.0);
+        assert!(d.boy > tek.boy, "büyük punto satırı yükseltir");
+        assert!(d.imlec(p.metin.len()).x > tek.imlec(p.metin.len()).x);
+    }
+}
