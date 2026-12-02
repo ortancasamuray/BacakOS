@@ -127,6 +127,20 @@ DOCX okuma/yazma kendi kodumuz (`src/docx.rs`).
   Ekran klavyesi ve IME için gizli tek bir TextInput.
 - Xephyr'de ve .105'te denendi (yazma, Türkçe karakter, seçim, K/İ/A, geri al, kaydet).
 
+## Çizim sekmesi (0.1.0-8)
+
+- `src/cizim.rs`: `Cizgi { noktalar (EMU, sütun soluna ve paragraf üstüne göre), renk,
+  kalinlik, fosforlu }`, `Paragraf.murekkep`. DOCX'te `wp:anchor` (sütun/paragrafa göre,
+  `wrapNone`) + `wps:wsp` `a:custGeom`; `docPr descr="yazit-murekkep"` ile tanınır, kilit
+  nedeni sayılmaz. Fosforlu = `a:alpha 45000`.
+- İz, üst ucunun paragrafına (o korumalı/bloksa en yakın düz paragrafa) bağlanır. Bölmede
+  üst parçada kalır; birleştirmede alttakinin izleri aradaki y farkı kadar kaydırılır.
+- Ekranda sayfa üstünde `Path` katmanı (`fit: preserve` — yoksa Slint kalınlığı düşüp
+  yolu küçültüyor). ScrollView yerine doğrudan Flickable: kalem kipinde `interactive: false`;
+  kendi kaydırma çubukları, tekerlek TouchArea `scroll-event` ile.
+- Xephyr'de denendi: kalem/fosforlu/silgi, geri al, metin akışı, yakınlaştırma, kaydet+aç.
+  Word'de açılış ve tahtada parmakla çizim denenmedi.
+
 ## Sınırlar / sıradaki işler
 
 - Sıradaki: renk/vurgu/punto/yazı tipi/üstü çizili/üst-alt simge düğmeleri, dokunmatik

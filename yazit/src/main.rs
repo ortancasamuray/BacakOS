@@ -5,6 +5,7 @@ mod belge;
 mod denklem;
 mod docx;
 mod dosya;
+mod cizim;
 mod duzen;
 mod ekle;
 mod nesne;
@@ -242,6 +243,7 @@ fn koy(i: usize, mut p: Paragraf) {
         (d.model.clone(), veriye(d, i))
     });
     m.set_row_data(i, v);
+    cizim::yenile_iste();
 }
 
 /// `i` sırasına paragraf ekler.
@@ -257,6 +259,7 @@ fn araya(i: usize, mut p: Paragraf) {
         (d.model.clone(), veriye(d, i))
     });
     m.insert(i, v);
+    cizim::yenile_iste();
 }
 
 fn kaldir(i: usize) {
@@ -269,6 +272,7 @@ fn kaldir(i: usize) {
         d.model.clone()
     });
     m.remove(i);
+    cizim::yenile_iste();
 }
 
 fn sona(p: Paragraf) {
@@ -292,6 +296,7 @@ fn hepsini_koy(mut liste: Vec<Paragraf>) {
         (d.model.clone(), (0..n).map(|i| veriye(d, i)).collect::<Vec<_>>())
     });
     m.set_vec(satirlar);
+    cizim::yenile_iste();
 }
 
 /// Yakınlık ya da ekran ölçeği değişti: bütün paragraflar yeniden dizilir.
@@ -303,6 +308,7 @@ fn yeniden_diz() {
     for (i, v) in satirlar.into_iter().enumerate() {
         m.set_row_data(i, v);
     }
+    cizim::yenile_iste();
 }
 
 /// Yakınlık ya da ekran ölçeği değiştiyse paragraflar yeniden dizilir.
@@ -792,7 +798,9 @@ fn main() -> Result<(), slint::PlatformError> {
                 *yer = (y, h);
             }
         });
+        cizim::yenile_iste();
     });
+    cizim::kur(&ui);
     // Menü satırının işleyicisi bitmeden satırı yok etmemek için bir sonraki
     // olay döngüsünde (satır `tur`a bağlı; değişince menüden kalkar).
     bagla!(on_kilidi_ac, |ui, i: i32| {

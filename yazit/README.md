@@ -7,6 +7,10 @@ BacakOS'un native kelime işlemcisi: Rust + Slint + BacakOsSDK. DesktopEditors'�
 
 - DOCX aç/kaydet (kendi okuyucu/yazıcısı; LibreOffice/Word gerekmez), TXT aç/kaydet
 - Paragraf stilleri: Normal, Başlık 1–3, Alıntı, Madde (DOCX'e gerçek madde listesi olarak yazılır)
+- Çizim sekmesi: kalem, fosforlu kalem (6 renk, 3 kalınlık), silgi, tümünü sil.
+  İzler paragrafa bağlıdır, metin akınca onunla kayar; DOCX'te Word'ün serbest
+  çizim şekli olarak saklanır. Kalem seçiliyken sayfa sürükleyince kaymaz, çizer
+  (kaydırma çubuğu ve fare tekerleği çalışır); Seç ya da Esc yazmaya döner.
 - Kalın, italik, altı çizili (seçime ya da imleçteki kelimeye, harf düzeyinde); sola/orta/sağa/iki yana hizalama
 - A4 sayfa görünümü, yakınlaştırma, kelime/karakter sayacı, BacakOS koyu/açık tema
 - xdg-desktop-portal dosya seçicisi; portal yoksa yol giriş penceresi

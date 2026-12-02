@@ -545,9 +545,17 @@ fn paragraf_oku(p: Node, kaynak: &str, adlar: &HashMap<String, String>) -> Parag
 
     let mut metin = String::new();
     let mut dilimler: Vec<Dilim> = Vec::new();
+    let mut murekkep = Vec::new();
     satirlari_gez(p, &mut |r| {
         let onceki = metin.len();
         for c in r.children().filter(|c| c.is_element()) {
+            // Yazıt'ın kalem izi kilit nedeni değildir.
+            if w(&c, "drawing") {
+                if let Some(iz) = crate::cizim::oku(c) {
+                    murekkep.push(Rc::new(iz));
+                    continue;
+                }
+            }
             if let Some(n) = satir_ogesi_nedeni(c) {
                 neden(n);
             }
@@ -567,6 +575,7 @@ fn paragraf_oku(p: Node, kaynak: &str, adlar: &HashMap<String, String>) -> Parag
     });
     par.metin = metin;
     par.dilimler = dilimler;
+    par.murekkep = murekkep;
     par.duzelt();
     // Yalnız resim, sayfa sonu ya da çizgi olan paragraf Yazıt'ta kendisi gösterilir.
     // Şekil, grafik, denklem ve form denetimi de Yazıt'ın kendi bloklarıdır.
@@ -927,11 +936,13 @@ struct StilKimlik {
     eksik: HashSet<Stil>,
     madde: bool,
     num_id: u32,
+    /// Yazılan kalem izi sayısı (docPr kimliği).
+    murekkep: u32,
 }
 
 impl StilKimlik {
     fn standart() -> Self {
-        StilKimlik { var: HashMap::new(), eksik: HashSet::new(), madde: false, num_id: 1 }
+        StilKimlik { var: HashMap::new(), eksik: HashSet::new(), madde: false, num_id: 1, murekkep: 0 }
     }
 
     fn belgeden(stiller: &str, num_id: u32) -> Self {
@@ -951,7 +962,7 @@ impl StilKimlik {
                 var.entry(stil).or_insert(id);
             }
         }
-        StilKimlik { var, eksik: HashSet::new(), madde: false, num_id }
+        StilKimlik { var, eksik: HashSet::new(), madde: false, num_id, murekkep: 0 }
     }
 
     fn id(&mut self, stil: Stil) -> Option<String> {
@@ -1186,6 +1197,11 @@ fn paragraf_xml(p: &Paragraf, o: Option<&Ozgun>, ids: &mut StilKimlik, yer_imler
     }
     if let (Some(o), true) = (o, yer_imleri) {
         o.yer_imi_bas.iter().for_each(|e| x.push_str(e));
+    }
+    for iz in &p.murekkep {
+        ids.murekkep += 1;
+        // Belgedeki öbür şekillerle çakışmayacak kimlik aralığı.
+        x.push_str(&iz.xml(1_900_000_000 + ids.murekkep));
     }
     for (r, bicim) in p.araliklar() {
         if !r.is_empty() {
@@ -1722,6 +1738,23 @@ mod tests {
         assert!(soyut < ilk_num, "{n}");
         assert!(n.contains(r#"<w:num xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" w:numId="8"><w:abstractNumId w:val="5"/></w:num></w:numbering>"#), "{n}");
         assert!(parca_metin(&cikti, "word/document.xml").contains(r#"<w:numId w:val="8"/>"#));
+    }
+
+    #[test]
+    fn kalem_izi_gidis_donus() {
+        use crate::cizim::Cizgi;
+        let iz = Cizgi { noktalar: vec![(0, 0), (95250, 47625)], renk: 0x1565C0, kalinlik: 33337, fosforlu: false };
+        let mut p = Paragraf::yeni("izli paragraf");
+        p.murekkep.push(Rc::new(iz.clone()));
+        let b = Belge::yeni(vec![p, Paragraf::yeni("izsiz")]);
+        let geri = ac_bayt(kaydet_bayt(&b));
+        assert_eq!(geri.paragraflar[0].tur, Tur::Duz);
+        assert_eq!(geri.paragraflar[0].metin, "izli paragraf");
+        assert_eq!(geri.paragraflar[0].murekkep.iter().map(|c| (**c).clone()).collect::<Vec<_>>(), vec![iz]);
+        assert!(geri.paragraflar[1].murekkep.is_empty());
+        // Değişmeden yeniden kaydedilince iz birebir kalır.
+        let ikinci = ac_bayt(kaydet_bayt(&geri));
+        assert_eq!(ikinci.gorunen(), geri.gorunen());
     }
 
     #[test]

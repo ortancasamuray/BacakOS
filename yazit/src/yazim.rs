@@ -622,14 +622,18 @@ fn secimi_sil_ic(ui: &Uygulama) -> bool {
     // Uçlardaki korumalı paragraf yarım seçildiyse olduğu gibi kalır;
     // tamamı seçildiyse (blok) silinir.
     let bas: Option<Paragraf> = if ilk.duz_mu() {
-        Some(ilk.kes(0..a.b))
+        let mut h = ilk.kes(0..a.b);
+        h.murekkep = ilk.murekkep.clone();
+        Some(h)
     } else if a.b == 0 {
         None
     } else {
         Some(ilk.clone())
     };
     let kuyruk: Option<Paragraf> = if son.duz_mu() {
-        Some(son.kes(b.b..son.metin.len()))
+        let mut t = son.kes(b.b..son.metin.len());
+        t.murekkep = son.murekkep.clone();
+        Some(t)
     } else if b.b >= son.metin.len() {
         None
     } else {
@@ -641,6 +645,8 @@ fn secimi_sil_ic(ui: &Uygulama) -> bool {
         (Some(mut h), Some(t)) if h.duz_mu() && t.duz_mu() => {
             imlec.b = h.metin.len();
             h.sona_ekle(&t);
+            let tasinan = murekkep_tasi(&t.murekkep, b.p, a.p);
+            h.murekkep.extend(tasinan);
             yeniler.push(h);
         }
         (h, t) => {
@@ -747,7 +753,8 @@ fn parcalari_koy(ui: &Uygulama, parcalar: Vec<Paragraf>) {
         b = 0;
         araya(i, p.clone());
     }
-    let bas = p.kes(0..b);
+    let mut bas = p.kes(0..b);
+    bas.murekkep = p.murekkep.clone();
     let kuyruk = p.kes(b..p.metin.len());
     let n = parcalar.len();
     let mut yeniler: Vec<Paragraf> = Vec::new();
@@ -888,11 +895,26 @@ fn yukari_birlestir(ui: &Uygulama, i: usize) {
         }
         return;
     }
+    let mut alt = alt;
+    alt.murekkep = murekkep_tasi(&alt.murekkep, i, i - 1);
     let (p, yer) = belge::birlestir(&ust, &alt);
     koy(i - 1, p);
     kaldir(i);
     git(i - 1, yer);
     bitti(ui, false);
+}
+
+/// `kaynak` paragrafının izleri `hedef` paragrafına bağlanacak: aradaki
+/// dikey uzaklık kadar kaydırılır (ekranda yerinde kalsınlar).
+fn murekkep_tasi(liste: &[std::rc::Rc<crate::cizim::Cizgi>], kaynak: usize, hedef: usize) -> Vec<std::rc::Rc<crate::cizim::Cizgi>> {
+    if liste.is_empty() {
+        return Vec::new();
+    }
+    let (dy, olcek) = durum(|d| {
+        let y = |i: usize| d.yerler.get(i).map_or(0.0, |y| y.0);
+        (y(kaynak) - y(hedef), d.yakinlik)
+    });
+    crate::cizim::kaydir_liste(liste, dy, olcek)
 }
 
 pub fn blok_sil(ui: &Uygulama, i: usize) {

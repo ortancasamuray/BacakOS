@@ -7,6 +7,7 @@
 //! olduğu gibi geri yazılır; değişmeyen paragraf da birebir yazılır.
 
 use std::rc::Rc;
+use crate::cizim::Cizgi;
 
 pub use crate::nesne::Nesne;
 
@@ -225,6 +226,7 @@ pub struct Imza {
     pub dilimler: Vec<Dilim>,
     pub harf: String,
     pub buyuk: u8,
+    pub murekkep: Vec<Rc<Cizgi>>,
 }
 
 /// DOCX'teki özgün öğe. XML parçaları belgenin kök öğesindeki ad alanı
@@ -267,6 +269,8 @@ pub struct Paragraf {
     /// (0 yok, 1 metne bırakılmış, 2 kenar boşluğunda).
     pub harf: String,
     pub buyuk: u8,
+    /// Çizim sekmesinin kalem izleri (paragrafa bağlı).
+    pub murekkep: Vec<Rc<Cizgi>>,
 }
 
 impl Paragraf {
@@ -438,7 +442,8 @@ impl Paragraf {
     /// Aralığın kopyası (metin ve dilimler).
     pub fn kes(&self, r: std::ops::Range<usize>) -> Paragraf {
         let (a, b) = (sinira_cek(&self.metin, r.start), sinira_cek(&self.metin, r.end.max(r.start)));
-        let mut p = Paragraf { metin: self.metin[a..b].to_string(), dilimler: Vec::new(), ..self.clone() };
+        // Kalem izleri paragrafın kendisinde kalır, parçaya geçmez.
+        let mut p = Paragraf { metin: self.metin[a..b].to_string(), dilimler: Vec::new(), murekkep: Vec::new(), ..self.clone() };
         for (d, bicim) in self.araliklar() {
             let (s, e) = (d.start.max(a), d.end.min(b));
             if s < e {
@@ -497,6 +502,7 @@ impl Paragraf {
             dilimler: self.dilimler.clone(),
             harf: self.harf.clone(),
             buyuk: self.buyuk,
+            murekkep: self.murekkep.clone(),
         }
     }
 
@@ -543,6 +549,7 @@ impl Paragraf {
             nesne: None,
             harf: String::new(),
             buyuk: 0,
+            murekkep: Vec::new(),
         }
     }
 }
@@ -707,7 +714,8 @@ pub fn bol(p: &Paragraf, bayt: usize) -> (Paragraf, Paragraf) {
         let ust = Paragraf { metin: String::new(), ..p.ardil() };
         return (ust, p.clone());
     }
-    let ilk = p.kes(0..b);
+    let mut ilk = p.kes(0..b);
+    ilk.murekkep = p.murekkep.clone();
     let mut ikinci = p.kes(b..p.metin.len());
     let ardil = p.ardil();
     if b >= p.metin.len() {
@@ -735,6 +743,8 @@ pub fn birlestir(ust: &Paragraf, alt: &Paragraf) -> (Paragraf, usize) {
     // Silinen paragrafın özgünü ek olarak kalır: yer imleri kaybolmasın.
     let (kalan, giden) = if ust.metin.is_empty() { (alt, ust) } else { (ust, alt) };
     p.ozgun = kalan.ozgun.iter().chain(giden.ozgun.iter()).cloned().collect();
+    // Alttakinin izlerini çağıran üstün konumuna göre kaydırmış olmalı.
+    p.murekkep = ust.murekkep.iter().chain(alt.murekkep.iter()).cloned().collect();
     (p, ek_yeri)
 }
 
