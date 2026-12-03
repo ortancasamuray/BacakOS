@@ -141,9 +141,70 @@ DOCX okuma/yazma kendi kodumuz (`src/docx.rs`).
 - Xephyr'de denendi: kalem/fosforlu/silgi, geri al, metin akışı, yakınlaştırma, kaydet+aç.
   Word'de açılış ve tahtada parmakla çizim denenmedi.
 
+## Tasarım sekmesi (0.1.0-9, -10)
+
+Euro-Office'teki Tasarım sekmesi örnek alındı.
+- `src/tasarim.rs` + `belge::Sayfa { en, boy, ust, alt, sol, sag (twip), satir_no, renk }`:
+  kenar boşlukları (Normal/Dar/Orta/Geniş), dikey/yatay, boyut (A4, A5, A3, B5, Letter,
+  Legal), sürekli satır numaraları, sayfa rengi (8 açık renk), filigran (5 hazır yazı +
+  kendi yazınız, çapraz/yatay). Hepsi geri alınabilir.
+- DOCX: son `w:sectPr` içinde `pgSz`/`pgMar`/`lnNumType` (değişmezse bölüm birebir kalır;
+  değişince öğeler şema sırasıyla, üst/alt bilgi başvuruları korunur). Sayfa rengi
+  `w:background` + settings.xml `w:displayBackgroundShape`. Filigran üst bilgide VML
+  `PowerPlusWaterMarkObject` (`v:textpath`), çapraz = `rotation:315`.
+- Ekranda: sayfa ölçüleri ve kenarlar Rust'tan; yazı alanı değişince paragraflar yeniden
+  dizilir. Satır numaraları paragraf başına parley satır geometrisinden (bloklar sayılmaz).
+  Filigran, yazılım çizicisi yazı döndüremediği için glif dış hatlarından (swash
+  `scale_outline`) SVG yolu olarak çizilir.
+- 0.1.0-10: Sol/sağ girinti (0,25 cm adım), öncesinde/sonrasında boşluk (6 pt adım) seçimdeki
+  paragraflara; `Paragraf.aralik` (twip, `None` = stilden), DOCX'te `w:ind left/right` ve
+  `w:spacing before/after` — öbür özellikler (asılı girinti, satır aralığı) korunur,
+  `beforeAutospacing` değer ezmesin diye kaldırılır. Değer yoksa şeritte ekrandaki öntanım.
+- Sütunlar (Bir/İki/Üç/Sol/Sağ): `Sayfa.sutun`, DOCX'te `w:cols` (eşit değilse `w:col` enleri;
+  kâğıt/kenar değişince oranlar korunur; değişmediyse özgün öğe, örn. `w:sep`, kalır).
+  Ekranda sayfalama olmadığından yazı ilk sütun eninde akar, öbür sütunların yeri kılavuz
+  kutularla gösterilir (kullanıcı bu yolu seçti); Word'de metin sütunlara akar.
+- Alınmayanlar: Tireleme (Türkçe tireleme sözlüğü yok), Renk şemaları (başlık renkleri temaya
+  bağlı değil).
+- Xephyr'de denendi: tüm menüler, geri al, kaydet+aç (Letter belgede). Word'de açılış
+  denenmedi.
+
+## Bul ve değiştir (0.1.0-11)
+
+- `src/bul.rs`: Ana Sayfa'da "Bul ve değiştir" ya da Ctrl+F/Ctrl+H; belgenin üstünde sağda
+  kart (Bul, sayaç "3 / 12", önceki/sonraki, Aa = büyük/küçük harf duyarlı, Söz = tam sözcük,
+  kapat; Değiştir, Tümünü değiştir). Esc kapatır, odak yazıya döner.
+- Büyük/küçük harf ayırmadan aramada Türkçe I/ı, İ/i doğru eşleşir. Eşleşmeler sarı
+  (`ParagrafVeri.bulunanlar`), geçerli eşleşme seçilir ve görünür alana kaydırılır. Yazarken
+  arama imlecin yerinden sürer; belge değişince (yazma, geri al) eşleşmeler yenilenir.
+- Değiştir: seçim bir eşleşmeyse değiştirip sonrakine geçer; yeni metin eşleşmenin ilk
+  harfinin biçimini alır. Tümünü değiştir tek geri alma adımıdır.
+- Yalnız Yazıt'ın düzenleyebildiği paragraflarda arar (tablo, korumalı paragraf, üst/alt bilgi
+  aranmaz); paragraflar arası eşleşme yok.
+
+## Kaynakça sekmesi (0.1.0-12)
+
+- `src/kaynakca.rs`: Euro-Office'teki Kaynakça sekmesi. Ortak pencere (`kd-*`: başlık, metin
+  alanları, seçenek çipleri, seçilebilir liste, ek düğmeler).
+- Model (`belge.rs`): köprü `Bicim.kopru` (adres ya da yer imi); dipnot/son not, SEQ ve REF
+  `Bicim.alan` atomu: metnini Yazıt hesaplar (`alanlari_guncelle`: dipnot 1, 2…; son not i,
+  ii…; etiket başına SEQ; REF yer iminin metni, resim yazısında "Şekil 2"), bütün olarak
+  silinir, ardından yazılan metne geçmez. Paragraf içindeki yer imleri `Paragraf.yer_imleri`;
+  paragraflar arası olanlar ham kalır, `_GoBack` atılır.
+- İçindekiler / Figürler tablosu: `w:sdt` (docPartGallery) içinde TOC alanı, girdiler
+  `_TocYztN` yer imlerine köprü; sayfa numaralarını Word açılışta günceller (`w:dirty`).
+  Yazıt'ta blok olarak görünür, Kaynakça'dan yenilenir/kaldırılır.
+- Notlar sayfanın sonunda listelenir, dokununca düzenlenir; Notlar menüsünde son not, notlara
+  git, tüm notları sil. Bağlam menüsünde imleç köprüdeyken "Bağlantıyı aç" (xdg-open; yalnız
+  http/https/mailto/ftp) ve "Köprüyü düzenle".
+- DOCX: köprü ilişkileri (TargetMode External), `footnotes.xml`/`endnotes.xml` yeniden yazılır
+  (ayırıcılar ve başvurulan özgün notlar kalır, sahipsizler atılır, yoksa parça + ilişki +
+  içerik türü eklenir); SEQ/REF `w:fldSimple`; karmaşık alanlardan yalnız SEQ/REF tanınır,
+  öbürleri paragrafı kilitler.
+
 ## Sınırlar / sıradaki işler
 
 - Sıradaki: renk/vurgu/punto/yazı tipi/üstü çizili/üst-alt simge düğmeleri, dokunmatik
   seçim tutamaçları, sonra ODT.
-- Tablo, resim, üst/alt bilgi, dipnot yok; ODT, PDF dışa aktarma, yazdırma, bul/değiştir yok.
+- Tablo yok; ODT, PDF dışa aktarma, yazdırma yok.
 - İki parmakla yakınlaştırma yok (Slint 1.19'da kıstırma hareketi yok).

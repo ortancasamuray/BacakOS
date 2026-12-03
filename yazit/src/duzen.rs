@@ -165,15 +165,17 @@ pub fn diz(p: &Paragraf, g: Gorunus, en: f32, yakinlik: f32, ekran: f32) -> Dizi
             if bc.italik_mi(p.stil) {
                 b.push(StyleProperty::FontStyle(FontStyle::Italic), r.clone());
             }
-            if bc.alti {
+            // Köprü: rengi yoksa mavi ve altı çizili.
+            let kopru = bc.kopru.is_some() && bc.renk.is_none();
+            if bc.alti || kopru {
                 b.push(StyleProperty::Underline(true), r.clone());
             }
             if bc.ustu {
                 b.push(StyleProperty::Strikethrough(true), r.clone());
             }
             let vurgu = bc.vurgu.and_then(|v| VURGULAR.get(v as usize)).map_or([0; 4], |(_, rgb, _)| rgba(*rgb));
-            let renk = bc.renk.map_or(rgba(g.renk), rgba);
-            if vurgu[3] != 0 || bc.renk.is_some() {
+            let renk = bc.renk.or(kopru.then_some(0x0563C1)).map_or(rgba(g.renk), rgba);
+            if vurgu[3] != 0 || bc.renk.is_some() || kopru {
                 b.push(StyleProperty::Brush(Firca { renk, vurgu }), r.clone());
             }
         }
@@ -211,6 +213,21 @@ impl Dizim {
     }
 
     /// İmlecin kutusu (`bayt` konumunda).
+    pub fn satir_sayisi(&self) -> usize {
+        self.layout.lines().count()
+    }
+
+    /// Satırların üstü ve yüksekliği (mantıksal piksel): satır numaraları.
+    pub fn satirlar(&self) -> Vec<(f32, f32)> {
+        self.layout
+            .lines()
+            .map(|l| {
+                let m = l.metrics();
+                (m.block_min_coord / self.ekran, (m.block_max_coord - m.block_min_coord) / self.ekran)
+            })
+            .collect()
+    }
+
     pub fn imlec(&self, bayt: usize) -> Kutu {
         let c = Cursor::from_byte_index(&self.layout, self.bayt(bayt), Affinity::Downstream);
         let k = c.geometry(&self.layout, 1.0);
@@ -384,6 +401,74 @@ pub fn olc(metin: &str, boy: f32, kalin: bool) -> f32 {
     });
     layout.break_all_lines(None);
     layout.full_width()
+}
+
+/// Yazının glif dış hatları SVG yolu olarak (dolgulu çizilir): ortası
+/// `merkez`te, `aci` derece saatin tersine döndürülmüş. Yazılım çizicisi
+/// yazıyı döndüremediği için filigran böyle çizilir.
+pub fn yazi_yolu(metin: &str, boy: f32, merkez: (f32, f32), aci: f32) -> String {
+    use std::fmt::Write;
+    use swash::zeno::{Command, PathData};
+    if metin.trim().is_empty() {
+        return String::new();
+    }
+    araclar(|a| {
+        let mut b = a.dizim.ranged_builder(&mut a.font, metin, 1.0, true);
+        b.push_default(StyleProperty::FontSize(boy));
+        b.push_default(FontFamily::Source("sans-serif".into()));
+        b.push_default(StyleProperty::FontWeight(FontWeight::BOLD));
+        let mut layout: Layout<Firca> = b.build(metin);
+        layout.break_all_lines(None);
+        let (en, yuk) = (layout.full_width(), layout.height());
+        let (sin, cos) = aci.to_radians().sin_cos();
+        // Yazı kutusunun ortasına göre döndürüp merkeze taşır (ekranda y aşağı).
+        let donustur = |x: f32, y: f32| {
+            let (dx, dy) = (x - en / 2.0, y - yuk / 2.0);
+            (merkez.0 + dx * cos + dy * sin, merkez.1 - dx * sin + dy * cos)
+        };
+        let mut yol = String::new();
+        for line in layout.lines() {
+            for item in line.items() {
+                let PositionedLayoutItem::GlyphRun(gr) = item else { continue };
+                let run = gr.run();
+                let font = run.font();
+                let Some(fref) = swash::FontRef::from_index(font.data.data(), font.index as usize) else { continue };
+                let coords: Vec<i16> = run.normalized_coords().iter().map(|c| c.to_bits()).collect();
+                let mut scaler = a.olcek.builder(fref).size(run.font_size()).hint(false).normalized_coords(coords.iter()).build();
+                let kalin = run.synthesis().embolden();
+                for g in gr.positioned_glyphs() {
+                    let Some(mut dis) = scaler.scale_outline(g.id as u16) else { continue };
+                    if kalin {
+                        dis.embolden(run.font_size() / 40.0, run.font_size() / 40.0);
+                    }
+                    // Dış hat y yukarı; glifin taban çizgisi noktasına göre.
+                    let nokta = |v: swash::zeno::Vector| donustur(g.x + v.x, g.y - v.y);
+                    for k in dis.path().commands() {
+                        let _ = match k {
+                            Command::MoveTo(v) => {
+                                let (x, y) = nokta(v);
+                                write!(yol, "M{x:.1} {y:.1}")
+                            }
+                            Command::LineTo(v) => {
+                                let (x, y) = nokta(v);
+                                write!(yol, "L{x:.1} {y:.1}")
+                            }
+                            Command::QuadTo(c, v) => {
+                                let ((cx, cy), (x, y)) = (nokta(c), nokta(v));
+                                write!(yol, "Q{cx:.1} {cy:.1} {x:.1} {y:.1}")
+                            }
+                            Command::CurveTo(c1, c2, v) => {
+                                let ((ax, ay), (bx, by), (x, y)) = (nokta(c1), nokta(c2), nokta(v));
+                                write!(yol, "C{ax:.1} {ay:.1} {bx:.1} {by:.1} {x:.1} {y:.1}")
+                            }
+                            Command::Close => write!(yol, "Z"),
+                        };
+                    }
+                }
+            }
+        }
+        yol
+    })
 }
 
 struct Tuval {

@@ -123,6 +123,9 @@ pub fn imleci_goster(ui: &Uygulama) {
     ui.set_b_italik(g.bicim.1);
     ui.set_b_alti(g.bicim.2);
     ui.set_imlec_surum(ui.get_imlec_surum().wrapping_add(1));
+    crate::tasarim::aralik_goster(ui);
+    ui.set_imlecte_kopru(crate::kaynakca::imlecte_kopru());
+    crate::bul::sayac(ui);
 }
 
 /// Seçimin paragraf başına bayt aralıkları.
@@ -140,14 +143,14 @@ fn yazma_bitti() {
     durum(|d| d.yazi_suruyor = false);
 }
 
-fn konum() -> (Konum, Konum) {
+pub(crate) fn konum() -> (Konum, Konum) {
     durum(|d| (d.imlec, d.capa))
 }
 
 // ---------------------------------------------------------------- geri alma
 
 fn anlik(d: &crate::Durum) -> Anlik {
-    Anlik { paragraflar: d.paragraflar.clone(), ust: d.ust.clone(), alt: d.alt.clone(), imlec: d.imlec, capa: d.capa }
+    Anlik { paragraflar: d.paragraflar.clone(), sayfa: d.sayfa.clone(), ust: d.ust.clone(), alt: d.alt.clone(), imlec: d.imlec, capa: d.capa }
 }
 
 const GERI_SINIRI: usize = 200;
@@ -186,7 +189,9 @@ fn anliga_don(ui: &Uygulama, a: Anlik) {
     durum(|d| {
         d.ust = a.ust.clone();
         d.alt = a.alt.clone();
+        d.sayfa = a.sayfa.clone();
     });
+    crate::tasarim::goster(ui);
     fark_koy(a.paragraflar);
     durum(|d| {
         d.imlec = a.imlec;
@@ -197,6 +202,7 @@ fn anliga_don(ui: &Uygulama, a: Anlik) {
     ui.set_degisik(true);
     ekle::bilgileri_goster(ui);
     sayaci_guncelle(ui);
+    crate::bul::yenile(ui);
     imleci_goster(ui);
 }
 
@@ -569,10 +575,13 @@ pub fn komut(ui: &Uygulama, k: &str) {
 // ---------------------------------------------------------------- değiştirme
 
 /// Değişiklik bitti: geri alma, sayaç, imleç.
-fn bitti(ui: &Uygulama, yazi: bool) {
+pub(crate) fn bitti(ui: &Uygulama, yazi: bool) {
     durum(|d| d.yazi_bayragi = yazi);
+    // Alan metinleri (not numaraları, çapraz referanslar) geri alma anlığından önce.
+    crate::kaynakca::guncelle(ui);
     degisik_yap(ui, true);
     sayaci_guncelle(ui);
+    crate::bul::yenile(ui);
     imleci_goster(ui);
 }
 
@@ -624,6 +633,7 @@ fn secimi_sil_ic(ui: &Uygulama) -> bool {
     let bas: Option<Paragraf> = if ilk.duz_mu() {
         let mut h = ilk.kes(0..a.b);
         h.murekkep = ilk.murekkep.clone();
+        h.yer_imleri = ilk.yer_imleri.clone();
         Some(h)
     } else if a.b == 0 {
         None
@@ -697,7 +707,7 @@ pub fn metin_koy(ui: &Uygulama, metin: &str, satirlar: bool, korumalida_yeni: bo
         b = 0;
         araya(i, p.clone());
     }
-    let bicim = durum(|d| d.yazi_bicimi.take()).unwrap_or_else(|| p.bicim_konumda(b));
+    let bicim = durum(|d| d.yazi_bicimi.take()).unwrap_or_else(|| p.yazma_bicimi(b));
     let mut onceki: Vec<Paragraf> = Vec::new();
     let parcalar: Vec<&str> = if satirlar { metin.split('\n').collect() } else { vec![metin.as_str()] };
     for (n, parca) in parcalar.iter().enumerate() {
@@ -982,7 +992,7 @@ pub fn bicimle(ui: &Uygulama, tur: &str, deger: i32) {
                 } else {
                     // Kelime dışında: sonra yazılacak metnin biçimi.
                     durum(|d| {
-                        let mut bc = d.yazi_bicimi.clone().unwrap_or_else(|| ilk.bicim_konumda(a.b));
+                        let mut bc = d.yazi_bicimi.clone().unwrap_or_else(|| ilk.yazma_bicimi(a.b));
                         let ac = !durumu(&bc, ilk.stil);
                         ayarla(&mut bc, ac, ilk.stil);
                         d.yazi_bicimi = Some(bc);

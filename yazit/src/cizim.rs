@@ -188,8 +188,6 @@ const RENKLER: [u32; 6] = [0x1F1F1F, 0xD32F2F, 0x1565C0, 0x2E7D32, 0xFFD600, 0x7
 /// İnce/orta/kalın, yakınlık 1'de piksel.
 const KALEM_KALINLIK: [f32; 3] = [2.0, 3.5, 6.0];
 const FOSFOR_KALINLIK: [f32; 3] = [10.0, 16.0, 24.0];
-/// Sayfa kenar boşluğu (app.slint `kenar`, yakınlık 1).
-const KENAR: f32 = 90.0;
 
 #[derive(Default)]
 struct Canli {
@@ -237,7 +235,7 @@ fn veri(n: &[(f32, f32)], rgb: u32, kalinlik: f32, fosforlu: bool) -> CizgiVeri 
 
 /// Paragrafın izinin sayfadaki piksel noktaları.
 fn piksel(c: &Cizgi, satir_y: f32, olcek: f32) -> Vec<(f32, f32)> {
-    let x0 = KENAR * olcek;
+    let x0 = crate::tasarim::sol_kenar() * olcek;
     c.noktalar.iter().map(|&(x, y)| (x0 + x as f32 / EMU * olcek, satir_y + y as f32 / EMU * olcek)).collect()
 }
 
@@ -294,6 +292,7 @@ pub fn yenile_iste() {
 
 fn yenile() {
     let Some(ui) = UI.with(|u| u.borrow().as_ref().and_then(|z| z.upgrade())) else { return };
+    crate::tasarim::numaralari_yenile(&ui);
     let olcek = ui.get_olcek();
     let (liste, alt) = durum(|d| {
         let mut liste = Vec::new();
@@ -428,7 +427,7 @@ fn bitir(ui: &Uygulama) {
         yenile_iste();
         return;
     };
-    let x0 = KENAR * olcek;
+    let x0 = crate::tasarim::sol_kenar() * olcek;
     let noktalar = c
         .noktalar
         .iter()

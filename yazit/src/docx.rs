@@ -18,7 +18,8 @@ use std::rc::Rc;
 use roxmltree::{Document, Node};
 
 use crate::belge::{
-    Belge, Bicim, Bilgi, BlokTuru, Dikey, Dilim, Hiza, Kaynak, Nesne, Ozgun, Paragraf, Resim, Stil, Tur, VURGULAR,
+    Alan, AlanTuru, Aralik, Belge, Bicim, Bilgi, BlokTuru, Dikey, Dilim, Filigran, Hiza, Kaynak, Kopru, Nesne, Ozgun, Paragraf, Resim, Sayfa, Stil, Sutun, Tur,
+    VURGULAR,
 };
 use crate::{denklem, nesne};
 
@@ -92,7 +93,8 @@ pub fn oku<R: Read + Seek>(okuyucu: R) -> Result<Belge, Hata> {
     };
     let govde = metin("word/document.xml").ok_or(Hata::Bicim("Bu bir Word belgesi değil (word/document.xml yok)"))?;
     let stiller = metin("word/styles.xml").unwrap_or_default();
-    let mut belge = oku_xml(&govde, &stiller)?;
+    let bag = Baglam::paketten(&parcalar);
+    let mut belge = oku_xml_ile(&govde, &stiller, &bag)?;
     resimleri_bagla(&mut belge, &parcalar);
     if let Some(k) = belge.kaynak.as_mut() {
         Rc::get_mut(k).expect("yeni kaynak").parcalar = parcalar;
@@ -153,6 +155,9 @@ fn bilgileri_oku(belge: &mut Belge, parcalar: &[(String, Vec<u8>)], hedef: &dyn 
         let Ok(doc) = Document::parse(&xml) else { continue };
         let mut bilgi = Bilgi::default();
         let mut metinler = Vec::new();
+        if ust {
+            bilgi.filigran = filigran_oku(doc.root_element());
+        }
         for p in doc.root_element().children().filter(|c| w(c, "p")) {
             let hiza = match cocuk(p, "pPr").and_then(|n| cocuk(n, "jc")).and_then(|n| w_attr(&n, "val")) {
                 Some("center") => Hiza::Orta,
@@ -187,6 +192,18 @@ fn bilgileri_oku(belge: &mut Belge, parcalar: &[(String, Vec<u8>)], hedef: &dyn 
             belge.alt = bilgi;
         }
     }
+}
+
+/// Üst bilgideki filigran (VML `v:textpath` yazılı şekil).
+fn filigran_oku(kok: Node) -> Option<Filigran> {
+    let yol = kok.descendants().find(|d| d.tag_name().name() == "textpath" && d.attribute("string").is_some())?;
+    let metin = yol.attribute("string")?.trim().to_string();
+    if metin.is_empty() {
+        return None;
+    }
+    let sekil = yol.parent()?;
+    let capraz = sekil.attribute("style").is_some_and(|s| s.replace(' ', "").contains("rotation:315"));
+    Some(Filigran { metin, capraz })
 }
 
 /// `w:sectPr` içindeki üst/alt bilgi başvuruları: (tür, ilişki kimliği).
@@ -228,7 +245,12 @@ fn parca_yolu(taban: &str, hedef: &str) -> String {
 }
 
 /// `document.xml` (ve `styles.xml`) metninden belge; kaynağın parça listesi boş kalır.
+#[cfg(test)]
 pub fn oku_xml(govde: &str, stiller: &str) -> Result<Belge, Hata> {
+    oku_xml_ile(govde, stiller, &Baglam::default())
+}
+
+pub fn oku_xml_ile(govde: &str, stiller: &str, bag: &Baglam) -> Result<Belge, Hata> {
     let stil_adlari = stil_adlari(stiller)?;
     let doc = Document::parse(govde)?;
     let body = doc
@@ -261,7 +283,7 @@ pub fn oku_xml(govde: &str, stiller: &str) -> Result<Belge, Hata> {
     for (sira, c) in cocuklar.iter().enumerate() {
         let ham = &govde[c.range()];
         if w(c, "p") {
-            let mut p = paragraf_oku(*c, govde, &stil_adlari);
+            let mut p = paragraf_oku(*c, govde, &stil_adlari, bag);
             if let Some(o) = p.ozgun.first_mut() {
                 Rc::get_mut(o).expect("yeni özgün").onceki = std::mem::take(&mut gorunmez);
             }
@@ -311,9 +333,232 @@ pub fn oku_xml(govde: &str, stiller: &str) -> Result<Belge, Hata> {
     }
     govde_son.insert_str(0, &gorunmez.concat());
 
+    // Dipnot numaraları ve alan metinleri; özgün imza buna göre (açılan
+    // belge değişmiş sayılmasın).
+    let degisen = crate::belge::alanlari_guncelle(&mut paragraflar);
+    for (i, _) in degisen {
+        let imza = paragraflar[i].imza();
+        if let Some(o) = paragraflar[i].ozgun.first_mut().and_then(Rc::get_mut) {
+            o.imza = imza;
+        }
+    }
     let mut belge = Belge::yeni(paragraflar);
+    belge.sayfa = sayfa_oku(kok, cocuklar.last().copied().filter(|c| w(c, "sectPr")));
     belge.kaynak = Some(Rc::new(Kaynak { parcalar: Vec::new(), govde_bas, govde_son }));
     Ok(belge)
+}
+
+/// Son bölümün sayfa boyutu, kenarları, satır numaraları ve sayfa rengi.
+fn sayfa_oku(kok: Node, bolum: Option<Node>) -> Sayfa {
+    let mut s = Sayfa::default();
+    let sayi = |n: &Node, ad: &str| w_attr(n, ad).and_then(|v| v.split('.').next()?.parse::<i64>().ok()).map(|v| v.unsigned_abs() as u32);
+    if let Some(b) = bolum {
+        if let Some(n) = cocuk(b, "pgSz") {
+            s.en = sayi(&n, "w").filter(|v| *v > 1000).unwrap_or(s.en);
+            s.boy = sayi(&n, "h").filter(|v| *v > 1000).unwrap_or(s.boy);
+        }
+        if let Some(n) = cocuk(b, "pgMar") {
+            s.ust = sayi(&n, "top").unwrap_or(s.ust);
+            s.alt = sayi(&n, "bottom").unwrap_or(s.alt);
+            s.sol = sayi(&n, "left").unwrap_or(s.sol);
+            s.sag = sayi(&n, "right").unwrap_or(s.sag);
+        }
+        s.satir_no = cocuk(b, "lnNumType").is_some();
+        if let Some(n) = cocuk(b, "cols") {
+            s.sutun = sutun_oku(n);
+        }
+    }
+    s.renk = kok.children().find(|c| w(c, "background")).and_then(|n| w_attr(&n, "color")).and_then(onaltilik);
+    s
+}
+
+/// `w:cols`: sayı, aralık, eşit değilse sütun enleri.
+fn sutun_oku(n: Node) -> Sutun {
+    let sayi = |n: &Node, ad: &str| w_attr(n, ad).and_then(|v| v.split('.').next()?.parse::<u32>().ok());
+    let mut s = Sutun { sayi: sayi(&n, "num").unwrap_or(1).clamp(1, 45) as u8, bosluk: sayi(&n, "space").unwrap_or(720), enler: Vec::new() };
+    if matches!(w_attr(&n, "equalWidth"), Some("0" | "false" | "off")) {
+        let sutunlar: Vec<Node> = n.children().filter(|c| w(c, "col")).collect();
+        s.enler = sutunlar.iter().filter_map(|c| sayi(c, "w")).collect();
+        if let Some(b) = sutunlar.first().and_then(|c| sayi(c, "space")) {
+            s.bosluk = b;
+        }
+        if !s.enler.is_empty() {
+            s.sayi = s.enler.len().min(45) as u8;
+        }
+    }
+    s
+}
+
+/// Sütun öğesi (tek sütunda yok).
+fn sutun_xml(s: &Sayfa) -> Option<String> {
+    let k = &s.sutun;
+    if k.sayi <= 1 {
+        return None;
+    }
+    if k.enler.is_empty() {
+        return Some(format!(r#"<w:cols w:num="{}" w:space="{}"/>"#, k.sayi, k.bosluk));
+    }
+    let yerler = k.yerler(s.alan());
+    let mut x = format!(r#"<w:cols w:num="{}" w:space="{}" w:equalWidth="0">"#, yerler.len(), k.bosluk);
+    for (i, (_, en)) in yerler.iter().enumerate() {
+        if i + 1 < yerler.len() {
+            x.push_str(&format!(r#"<w:col w:w="{en}" w:space="{}"/>"#, k.bosluk));
+        } else {
+            x.push_str(&format!(r#"<w:col w:w="{en}"/>"#));
+        }
+    }
+    x.push_str("</w:cols>");
+    Some(x)
+}
+
+/// Bölüm özelliklerinin sayfa öğeleri (`w:sectPr` çocukları).
+fn sayfa_ogeleri(s: &Sayfa, ozgun_kenar: Option<&str>) -> Vec<(&'static str, String)> {
+    // Üst/alt bilgi uzaklığı ve cilt payı özgünden kalır.
+    let ek = |ad: &str, varsayilan: &str| {
+        ozgun_kenar
+            .and_then(|k| ozellik_degeri(k, &format!("w:{ad}")))
+            .unwrap_or_else(|| varsayilan.to_string())
+    };
+    let yon = if s.yatay() { r#" w:orient="landscape""# } else { "" };
+    let mut v = vec![
+        ("pgSz", format!(r#"<w:pgSz w:w="{}" w:h="{}"{yon}/>"#, s.en, s.boy)),
+        (
+            "pgMar",
+            format!(
+                r#"<w:pgMar w:top="{}" w:right="{}" w:bottom="{}" w:left="{}" w:header="{}" w:footer="{}" w:gutter="{}"/>"#,
+                s.ust,
+                s.sag,
+                s.alt,
+                s.sol,
+                ek("header", "708"),
+                ek("footer", "708"),
+                ek("gutter", "0")
+            ),
+        ),
+    ];
+    if s.satir_no {
+        v.push(("lnNumType", r#"<w:lnNumType w:countBy="1" w:restart="continuous"/>"#.to_string()));
+    }
+    if let Some(x) = sutun_xml(s) {
+        v.push(("cols", x));
+    }
+    v
+}
+
+/// Açılış etiketindeki özelliğin değeri (`w:header="708"` → "708").
+fn ozellik_degeri(etiket: &str, ad: &str) -> Option<String> {
+    let i = etiket.find(&format!(" {ad}=\""))? + ad.len() + 3;
+    let j = etiket[i..].find('"')?;
+    Some(etiket[i..i + j].to_string())
+}
+
+/// `w:sectPr` çocuklarının şema sırası.
+const BOLUM_SIRA: &[&str] = &[
+    "headerReference", "footerReference", "footnotePr", "endnotePr", "type", "pgSz", "pgMar", "paperSrc", "pgBorders",
+    "lnNumType", "pgNumType", "cols", "formProt", "vAlign", "noEndnote", "titlePg", "textDirection", "bidi",
+    "rtlGutter", "docGrid", "printerSettings", "bilinmeyen", "sectPrChange",
+];
+
+/// Kök öğenin ad alanı bildirimleri (gövde parçalarını ayrıştırmak için).
+fn ad_alanlari(govde_bas: &str) -> String {
+    // XML bildirimi ve yorumlardan sonraki ilk öğe kök öğedir.
+    let mut b = 0;
+    while let Some(j) = govde_bas[b..].find('<') {
+        b += j;
+        if !govde_bas[b..].starts_with("<?") && !govde_bas[b..].starts_with("<!") {
+            break;
+        }
+        b += 1;
+    }
+    let son = govde_bas[b..].find('>').map_or(govde_bas.len(), |e| b + e);
+    let etiket = &govde_bas[b..son];
+    let mut cikti = String::new();
+    let mut i = 0;
+    while let Some(j) = etiket[i..].find("xmlns") {
+        let k = i + j;
+        let Some(t1) = etiket[k..].find('"') else { break };
+        let Some(t2) = etiket[k + t1 + 1..].find('"') else { break };
+        let e = k + t1 + 1 + t2 + 1;
+        cikti.push(' ');
+        cikti.push_str(&etiket[k..e]);
+        i = e;
+    }
+    cikti
+}
+
+/// Son bölümün sayfa öğelerini (boyut, kenar, satır numarası) değiştirir.
+fn bolum_sayfasi(govde_son: &str, govde_bas: &str, s: &Sayfa) -> String {
+    let sarmal_bas = format!("<yazit-sarmal{}>", ad_alanlari(govde_bas));
+    let xml = format!("{sarmal_bas}{govde_son}</yazit-sarmal>");
+    let Ok(doc) = Document::parse(&xml) else { return govde_son.to_string() };
+    let Some(bolum) = doc.root_element().children().rfind(|c| w(c, "sectPr")) else {
+        let ic: String = sayfa_ogeleri(s, None).into_iter().map(|(_, x)| x).collect();
+        return format!("{govde_son}<w:sectPr>{ic}</w:sectPr>");
+    };
+    let liste = cocuk_listesi(bolum, &xml);
+    let ozgun_kenar = liste.iter().find(|(ad, _)| ad == "pgMar").map(|(_, x)| x.clone());
+    let mut kaldir = vec!["pgSz", "pgMar"];
+    let mut ekle = sayfa_ogeleri(s, ozgun_kenar.as_deref());
+    let numara_vardi = liste.iter().any(|(ad, _)| ad == "lnNumType");
+    if numara_vardi && s.satir_no {
+        // Özgün numaralama (aralık, başlangıç) korunur.
+        ekle.retain(|(ad, _)| *ad != "lnNumType");
+    } else {
+        kaldir.push("lnNumType");
+    }
+    if cocuk(bolum, "cols").map(sutun_oku) == Some(s.sutun.clone()) {
+        // Sütunlar değişmedi: özgünü (ayırıcı çizgi vb.) kalır.
+        ekle.retain(|(ad, _)| *ad != "cols");
+    } else {
+        kaldir.push("cols");
+    }
+    let yeni = ozellik_duzenle(&liste, &kaldir, ekle, BOLUM_SIRA);
+    let r = bolum.range();
+    let fark = sarmal_bas.len();
+    let (b, e) = (r.start - fark, r.end - fark);
+    let ham = &govde_son[b..e];
+    let acilis_son = ham.find('>').map_or(ham.len(), |i| i + 1);
+    let mut acilis = ham[..acilis_son].to_string();
+    if acilis.ends_with("/>") {
+        acilis.truncate(acilis.len() - 2);
+        acilis.push('>');
+    }
+    let ic: String = yeni.into_iter().map(|(_, x)| x).collect();
+    format!("{}{acilis}{ic}</w:sectPr>{}", &govde_son[..b], &govde_son[e..])
+}
+
+/// Sayfa rengini (`w:background`) gövde başına koyar ya da kaldırır.
+fn govde_basi_rengi(govde_bas: &str, renk: Option<u32>) -> String {
+    let mut s = govde_bas.to_string();
+    if let Some(b) = s.find("<w:background") {
+        let acilis = s[b..].find('>').map_or(s.len(), |i| b + i + 1);
+        let e = if s[..acilis].ends_with("/>") {
+            acilis
+        } else {
+            s[b..].find("</w:background>").map_or(acilis, |i| b + i + "</w:background>".len())
+        };
+        s.replace_range(b..e, "");
+    }
+    if let (Some(r), Some(i)) = (renk, s.rfind("<w:body")) {
+        s.insert_str(i, &format!(r#"<w:background w:color="{r:06X}"/>"#));
+    }
+    s
+}
+
+/// Word sayfa rengini ancak `w:displayBackgroundShape` varsa gösterir.
+fn ayarlara_zemin(ayarlar: &str) -> Option<String> {
+    if ayarlar.contains("displayBackgroundShape") {
+        return None;
+    }
+    let doc = Document::parse(ayarlar).ok()?;
+    // Şemada ondan önce gelebilenler.
+    const ONCE: [&str; 6] = ["writeProtection", "view", "zoom", "removePersonalInformation", "removeDateAndTime", "doNotDisplayPageBoundaries"];
+    let kok = doc.root_element();
+    let yer = match kok.children().filter(|c| c.is_element()).find(|c| !ONCE.contains(&c.tag_name().name())) {
+        Some(c) => c.range().start,
+        None => ayarlar.rfind("</")?,
+    };
+    Some(format!("{}<w:displayBackgroundShape/>{}", &ayarlar[..yer], &ayarlar[yer..]))
 }
 
 /// "w:document …" gibi bir açılış etiketinde öğe adının uzunluğu.
@@ -452,6 +697,7 @@ fn bicim_oku(rpr: Node, kaynak: &str) -> Bicim {
             _ => Dikey::Normal,
         },
         ozgun: (!liste.is_empty()).then(|| Rc::new(liste)),
+        ..Default::default()
     }
 }
 
@@ -508,7 +754,167 @@ fn cocuk_listesi(n: Node, kaynak: &str) -> Vec<(String, String)> {
         .collect()
 }
 
-fn paragraf_oku(p: Node, kaynak: &str, adlar: &HashMap<String, String>) -> Paragraf {
+/// `w:ind` (left/start, right/end) ve `w:spacing` (before, after).
+fn aralik_oku(ppr: Node) -> Aralik {
+    let tam = |n: &Node, ad: &str| w_attr(n, ad).and_then(|v| v.split('.').next()?.parse::<i32>().ok());
+    let mut a = Aralik::default();
+    if let Some(n) = cocuk(ppr, "ind") {
+        a.sol = tam(&n, "left").or_else(|| tam(&n, "start"));
+        a.sag = tam(&n, "right").or_else(|| tam(&n, "end"));
+    }
+    if let Some(n) = cocuk(ppr, "spacing") {
+        a.once = tam(&n, "before").map(|v| v.max(0) as u32);
+        a.sonra = tam(&n, "after").map(|v| v.max(0) as u32);
+    }
+    a
+}
+
+/// Boş öğede (`<w:ind w:left="1"/>`) bir özelliği koyar ya da kaldırır.
+fn oznitelik(oge: &str, ad: &str, deger: Option<String>) -> String {
+    let mut s = oge.to_string();
+    let ara = format!(" {ad}=\"");
+    if let Some(i) = s.find(&ara) {
+        if let Some(j) = s[i + ara.len()..].find('"') {
+            s.replace_range(i..i + ara.len() + j + 1, "");
+        }
+    }
+    if let Some(d) = deger {
+        let ad_sonu = s[1..].find([' ', '/', '>']).map_or(s.len(), |i| i + 1);
+        s.insert_str(ad_sonu, &format!(" {ad}=\"{d}\""));
+    }
+    s
+}
+
+/// Değişen girinti/aralık değerlerini özgün `w:ind`/`w:spacing` öğelerine
+/// işler (asılı girinti, satır aralığı gibi öbür özellikler kalır).
+fn aralik_ogeleri(ppr: &[(String, String)], once: Aralik, a: Aralik, kaldir: &mut Vec<&str>, ekle: &mut Vec<(&str, String)>) {
+    let degistir = |ad: &'static str, alanlar: &[(bool, &str, &[&str], Option<String>)], kaldir: &mut Vec<&str>, ekle: &mut Vec<(&str, String)>| {
+        if alanlar.iter().all(|(degisti, ..)| !degisti) {
+            return;
+        }
+        let mut oge = ppr.iter().find(|(n, _)| n == ad).map_or_else(|| format!("<w:{ad}/>"), |(_, x)| x.clone());
+        if !oge.ends_with("/>") {
+            // Beklenmedik içerikli öğe: dokunulmaz.
+            return;
+        }
+        for (degisti, oz, esler, deger) in alanlar {
+            if *degisti {
+                for e in *esler {
+                    oge = oznitelik(&oge, e, None);
+                }
+                oge = oznitelik(&oge, oz, deger.clone());
+            }
+        }
+        kaldir.push(ad);
+        if oge != format!("<w:{ad}/>") {
+            ekle.push((ad, oge));
+        }
+    };
+    degistir(
+        "ind",
+        &[
+            (once.sol != a.sol, "w:left", &["w:start"], a.sol.map(|v| v.to_string())),
+            (once.sag != a.sag, "w:right", &["w:end"], a.sag.map(|v| v.to_string())),
+        ],
+        kaldir,
+        ekle,
+    );
+    degistir(
+        "spacing",
+        &[
+            (once.once != a.once, "w:before", &["w:beforeAutospacing", "w:beforeLines"], a.once.map(|v| v.to_string())),
+            (once.sonra != a.sonra, "w:after", &["w:afterAutospacing", "w:afterLines"], a.sonra.map(|v| v.to_string())),
+        ],
+        kaldir,
+        ekle,
+    );
+}
+
+/// Okurken paketin öbür parçalarından gelenler: köprü adresleri ve notlar.
+#[derive(Default)]
+pub struct Baglam {
+    /// İlişki kimliği → dış adres (köprüler).
+    pub adresler: HashMap<String, String>,
+    /// (son not mu, kimlik) → (düz metin, özgün öğe).
+    pub notlar: HashMap<(bool, i32), (String, Rc<str>)>,
+}
+
+impl Baglam {
+    fn paketten(parcalar: &[(String, Vec<u8>)]) -> Baglam {
+        let mut b = Baglam::default();
+        let metin = |ad: &str| parcalar.iter().find(|(a, _)| a == ad).map(|(_, x)| String::from_utf8_lossy(x).into_owned());
+        if let Some(r) = metin("word/_rels/document.xml.rels") {
+            if let Ok(doc) = Document::parse(&r) {
+                for n in doc.descendants().filter(|n| n.tag_name().name() == "Relationship") {
+                    if n.attribute("Type").is_some_and(|t| t.ends_with("/hyperlink")) {
+                        if let (Some(id), Some(t)) = (n.attribute("Id"), n.attribute("Target")) {
+                            b.adresler.insert(id.to_string(), t.to_string());
+                        }
+                    }
+                }
+            }
+        }
+        for (son, ad, oge) in [(false, "word/footnotes.xml", "footnote"), (true, "word/endnotes.xml", "endnote")] {
+            let Some(x) = metin(ad) else { continue };
+            let Ok(doc) = Document::parse(&x) else { continue };
+            for n in doc.root_element().children().filter(|c| w(c, oge) && w_attr(c, "type").is_none()) {
+                let Some(id) = w_attr(&n, "id").and_then(|v| v.parse::<i32>().ok()) else { continue };
+                let satirlar: Vec<String> = n
+                    .children()
+                    .filter(|c| w(c, "p"))
+                    .map(|p| {
+                        let mut s = String::new();
+                        for d in p.descendants() {
+                            if w(&d, "t") {
+                                s.push_str(d.text().unwrap_or(""));
+                            } else if w(&d, "tab") {
+                                s.push('\t');
+                            }
+                        }
+                        s
+                    })
+                    .collect();
+                let duz = satirlar.join("\n").trim_start().to_string();
+                b.notlar.insert((son, id), (duz, Rc::from(&x[n.range()])));
+            }
+        }
+        b
+    }
+}
+
+/// Yazıt'ın tanıdığı alan yönergesi: SEQ (numara) ve REF (çapraz referans).
+fn alan_kodu(kod: &str) -> Option<AlanTuru> {
+    let mut k = kod.split_whitespace();
+    let tur = k.next()?.to_ascii_uppercase();
+    let ad = k.next().unwrap_or("").trim_matches('"').to_string();
+    if ad.is_empty() || ad.starts_with('\\') {
+        return None;
+    }
+    match tur.as_str() {
+        "SEQ" => Some(AlanTuru::Sira { etiket: ad, kod: kod.trim().to_string() }),
+        "REF" => Some(AlanTuru::Basvuru { yer_imi: ad, kod: kod.trim().to_string() }),
+        _ => None,
+    }
+}
+
+/// Yalnız satırlardan oluşan köprü (öbürleri korunur).
+fn kopru_oku(h: Node, bag: &Baglam) -> Option<Rc<Kopru>> {
+    if h.children().filter(|c| c.is_element()).any(|c| !(w(&c, "r") || w(&c, "proofErr"))) || !h.children().any(|c| w(&c, "r")) {
+        return None;
+    }
+    let rid = h.attribute((R_NS, "id"));
+    let adres = match rid {
+        Some(r) => bag.adresler.get(r)?.clone(),
+        None => String::new(),
+    };
+    let yer_imi = w_attr(&h, "anchor").unwrap_or("").to_string();
+    if adres.is_empty() && yer_imi.is_empty() {
+        return None;
+    }
+    Some(Rc::new(Kopru { adres, yer_imi, rid: rid.map(str::to_string) }))
+}
+
+fn paragraf_oku(p: Node, kaynak: &str, adlar: &HashMap<String, String>, bag: &Baglam) -> Paragraf {
     let mut par = Paragraf::default();
     let mut ozgun = Ozgun { ham: kaynak[p.range()].to_string(), ..Default::default() };
     let mut nedenler: Vec<&'static str> = Vec::new();
@@ -532,12 +938,36 @@ fn paragraf_oku(p: Node, kaynak: &str, adlar: &HashMap<String, String>) -> Parag
             Some("both" | "distribute") => Hiza::IkiYana,
             _ => Hiza::Sol,
         };
+        par.aralik = aralik_oku(ppr);
     }
+    // Paragrafın içinde açılıp kapanan yer imleri Yazıt'ın olur; öbürleri
+    // (paragraflara yayılan) özgün öğe olarak kalır.
+    let kapananlar: HashSet<&str> = p.children().filter(|c| w(c, "bookmarkEnd")).filter_map(|c| w_attr(&c, "id")).collect();
+    let mut ici: HashSet<&str> = HashSet::new();
     for c in p.children().filter(|c| c.is_element()) {
         if w(&c, "bookmarkStart") {
-            ozgun.yer_imi_bas.push(kaynak[c.range()].to_string());
+            let id = w_attr(&c, "id").unwrap_or("");
+            let ad = w_attr(&c, "name").unwrap_or("");
+            if kapananlar.contains(id) && !ad.is_empty() {
+                ici.insert(id);
+                if ad != "_GoBack" && !par.yer_imleri.iter().any(|x| x == ad) {
+                    par.yer_imleri.push(ad.to_string());
+                }
+            } else {
+                ozgun.yer_imi_bas.push(kaynak[c.range()].to_string());
+            }
         } else if w(&c, "bookmarkEnd") {
-            ozgun.yer_imi_son.push(kaynak[c.range()].to_string());
+            if !ici.contains(w_attr(&c, "id").unwrap_or("")) {
+                ozgun.yer_imi_son.push(kaynak[c.range()].to_string());
+            }
+        } else if w(&c, "hyperlink") {
+            if kopru_oku(c, bag).is_none() {
+                neden("köprü");
+            }
+        } else if w(&c, "fldSimple") {
+            if w_attr(&c, "instr").and_then(alan_kodu).is_none() || !c.descendants().any(|d| w(&d, "r")) {
+                neden("alan");
+            }
         } else if let Some(n) = paragraf_ogesi_nedeni(c) {
             neden(n);
         }
@@ -546,9 +976,78 @@ fn paragraf_oku(p: Node, kaynak: &str, adlar: &HashMap<String, String>) -> Parag
     let mut metin = String::new();
     let mut dilimler: Vec<Dilim> = Vec::new();
     let mut murekkep = Vec::new();
+    // Köprüler ve basit alanlar düğüm başına tek Rc (ardışık satırlar birleşsin).
+    let mut kopruler: HashMap<roxmltree::NodeId, Option<Rc<Kopru>>> = HashMap::new();
+    let mut basit_alanlar: HashMap<roxmltree::NodeId, Option<Rc<Alan>>> = HashMap::new();
+    // Karmaşık alan (fldChar): yönerge toplanırken / sonuç yazılırken.
+    let mut yonerge: Option<String> = None;
+    let mut sonuc: Option<Option<Rc<Alan>>> = None;
+    let mut alan_sorunu = false;
     satirlari_gez(p, &mut |r| {
         let onceki = metin.len();
+        let ust = |ad: &str| r.ancestors().skip(1).take_while(|a| *a != p).find(|a| w(a, ad));
+        let kopru = ust("hyperlink").and_then(|h| kopruler.entry(h.id()).or_insert_with(|| kopru_oku(h, bag)).clone());
+        let mut alan = ust("fldSimple").and_then(|f| {
+            basit_alanlar.entry(f.id()).or_insert_with(|| w_attr(&f, "instr").and_then(alan_kodu).map(Alan::yeni)).clone()
+        });
+        if alan.is_none() {
+            if let Some(Some(a)) = &sonuc {
+                alan = Some(a.clone());
+            }
+        }
+        let mut not: Option<Rc<Alan>> = None;
         for c in r.children().filter(|c| c.is_element()) {
+            if w(&c, "fldChar") {
+                match w_attr(&c, "fldCharType") {
+                    Some("begin") => {
+                        if yonerge.is_some() || sonuc.is_some() {
+                            alan_sorunu = true;
+                        }
+                        yonerge = Some(String::new());
+                    }
+                    Some("separate") => {
+                        let a = yonerge.take().and_then(|k| alan_kodu(&k)).map(Alan::yeni);
+                        if a.is_none() {
+                            alan_sorunu = true;
+                        }
+                        sonuc = Some(a);
+                    }
+                    Some("end") => {
+                        if yonerge.take().is_some() {
+                            // Sonucu olmayan alan: korunur.
+                            alan_sorunu = true;
+                        }
+                        sonuc = None;
+                    }
+                    _ => alan_sorunu = true,
+                }
+                continue;
+            }
+            if w(&c, "instrText") {
+                if let Some(y) = yonerge.as_mut() {
+                    y.push_str(c.text().unwrap_or(""));
+                } else {
+                    alan_sorunu = true;
+                }
+                continue;
+            }
+            if w(&c, "footnoteReference") || w(&c, "endnoteReference") {
+                let son = w(&c, "endnoteReference");
+                let id = w_attr(&c, "id").and_then(|v| v.parse::<i32>().ok());
+                match id.and_then(|i| bag.notlar.get(&(son, i)).map(|n| (i, n))) {
+                    Some((i, (duz, ham))) if w_attr(&c, "customMarkFollows").is_none() => {
+                        not = Some(Alan::yeni(AlanTuru::Not(crate::belge::Not {
+                            son,
+                            metin: duz.clone(),
+                            kimlik: Some(i),
+                            ozgun_metin: Some(duz.clone()),
+                            ham: Some(ham.clone()),
+                        })));
+                    }
+                    _ => neden("dipnot"),
+                }
+                continue;
+            }
             // Yazıt'ın kalem izi kilit nedeni değildir.
             if w(&c, "drawing") {
                 if let Some(iz) = crate::cizim::oku(c) {
@@ -568,11 +1067,24 @@ fn paragraf_oku(p: Node, kaynak: &str, adlar: &HashMap<String, String>) -> Parag
                 _ => {}
             }
         }
-        let bicim = cocuk(r, "rPr").map(|n| bicim_oku(n, kaynak)).unwrap_or_default();
+        let mut bicim = cocuk(r, "rPr").map(|n| bicim_oku(n, kaynak)).unwrap_or_default();
+        bicim.kopru = kopru;
+        if let Some(n) = not {
+            // Dipnot başvurusu: numarası sonra verilir; üst simge görünür.
+            metin.truncate(onceki);
+            metin.push('*');
+            bicim.alan = Some(n);
+            bicim.dikey = Dikey::Ust;
+        } else if yonerge.is_none() {
+            bicim.alan = alan;
+        }
         // Metinsiz satırın biçimi yine de tutulur: boş paragrafta yazılacak
         // metin onu alır.
         dilimler.push(Dilim { uzunluk: metin.len() - onceki, bicim });
     });
+    if alan_sorunu || yonerge.is_some() || sonuc.is_some() {
+        neden("alan");
+    }
     par.metin = metin;
     par.dilimler = dilimler;
     par.murekkep = murekkep;
@@ -760,11 +1272,42 @@ fn bilgi_xml(b: &Bilgi, ust: bool) -> String {
         x.push_str(&format!("<w:p><w:pPr>{}</w:pPr>{govde}</w:p>", hiza_jc(h)));
         bos = false;
     }
+    if let Some(f) = &b.filigran {
+        x.push_str(&filigran_xml(f));
+        bos = false;
+    }
     if bos {
         x.push_str("<w:p/>");
     }
     x.push_str(&format!("</w:{kok}>"));
     x
+}
+
+/// Word'ün filigranı: üst bilgide sayfaya göre ortalanmış VML yazı şekli.
+fn filigran_xml(f: &Filigran) -> String {
+    let mut metin = String::new();
+    kacir(&f.metin, &mut metin);
+    // Word'ün kendi oranı: yazı uzadıkça şekil genişler.
+    let harf = f.metin.chars().count().max(1) as f32;
+    let (en, boy): (f32, f32) = if f.capraz { (harf * 52.0, 90.0) } else { (harf * 60.0, 100.0) };
+    let (en, boy) = (en.min(470.0), boy.min(470.0 / harf * 1.7).max(40.0));
+    let donus = if f.capraz { "rotation:315;" } else { "" };
+    format!(
+        concat!(
+            r#"<w:p><w:pPr><w:pStyle w:val="Header"/></w:pPr><w:r><w:rPr><w:noProof/></w:rPr>"#,
+            r#"<w:pict xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">"#,
+            r#"<v:shapetype id="_x0000_t136" coordsize="21600,21600" o:spt="136" adj="10800" path="m@7,l@8,m@5,21600l@6,21600e">"#,
+            r#"<v:formulas><v:f eqn="sum #0 0 10800"/><v:f eqn="prod #0 2 1"/><v:f eqn="sum 21600 0 @1"/><v:f eqn="sum 0 0 @2"/><v:f eqn="sum 21600 0 @3"/><v:f eqn="if @0 @3 0"/><v:f eqn="if @0 21600 @1"/><v:f eqn="if @0 0 @2"/><v:f eqn="if @0 @4 21600"/><v:f eqn="mid @5 @6"/><v:f eqn="mid @8 @5"/><v:f eqn="mid @7 @8"/><v:f eqn="mid @6 @7"/><v:f eqn="sum @6 0 @5"/></v:formulas>"#,
+            r#"<v:path textpathok="t" o:connecttype="custom" o:connectlocs="@9,0;@10,10800;@11,21600;@12,10800" o:connectangles="270,180,90,0"/>"#,
+            r##"<v:textpath on="t" fitshape="t"/><v:handles><v:h position="#0,bottomRight" xrange="6629,14971"/></v:handles><o:lock v:ext="edit" text="t" shapetype="t"/></v:shapetype>"##,
+            r##"<v:shape id="PowerPlusWaterMarkObject1" o:spid="_x0000_s2049" type="#_x0000_t136" style="position:absolute;margin-left:0;margin-top:0;width:{en:.0}pt;height:{boy:.0}pt;{donus}z-index:-251657216;mso-position-horizontal:center;mso-position-horizontal-relative:margin;mso-position-vertical:center;mso-position-vertical-relative:margin" o:allowincell="f" fillcolor="silver" stroked="f">"##,
+            r#"<v:fill opacity=".5"/><v:textpath style="font-family:&quot;Calibri&quot;;font-size:1pt" string="{metin}"/></v:shape></w:pict></w:r></w:p>"#,
+        ),
+        en = en,
+        boy = boy,
+        donus = donus,
+        metin = metin,
+    )
 }
 
 /// Pakete eklenecek parçalar ve son bölümün değişen üst/alt bilgi başvuruları
@@ -892,19 +1435,62 @@ fn ek_parcalari_yaz<Y: Write + Seek>(ekler: &[EkParca], zip: &mut zip::ZipWriter
     Ok(())
 }
 
+/// Not parçalarının ilişki ve içerik türü girdileri.
+const NOT_PARCALARI: [(bool, &str, &str, &str); 2] = [
+    (false, "word/footnotes.xml", "footnotes", "rIdYztDipnot"),
+    (true, "word/endnotes.xml", "endnotes", "rIdYztSonnot"),
+];
+
+fn not_iliskisi(tur: &str, id: &str) -> String {
+    format!(r#"<Relationship Id="{id}" Type="{ILISKI}/{tur}" Target="{tur}.xml"/>"#)
+}
+
+fn not_turu(tur: &str) -> String {
+    format!(r#"<Override PartName="/word/{tur}.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.{tur}+xml"/>"#)
+}
+
+fn kopru_iliskileri(ids: &StilKimlik) -> String {
+    ids.kopru_iliskileri
+        .iter()
+        .map(|(id, adres)| {
+            let mut a = String::new();
+            kacir(adres, &mut a);
+            format!(r#"<Relationship Id="{id}" Type="{ILISKI}/hyperlink" Target="{a}" TargetMode="External"/>"#)
+        })
+        .collect()
+}
+
 fn yaz_yeni<Y: Write + Seek>(belge: &Belge, yazici: Y) -> Result<(), Hata> {
     let (ekler, basvuru) = ek_parcalar(belge, true);
-    let iliskiler: String = ekler.iter().map(|e| e.iliski.as_str()).collect();
-    let turler: Vec<String> = ekler.iter().map(|e| e.tur.clone()).collect();
+    let (govde, ids) = govde_ve_kimlikler(belge, &basvuru);
+    let mut iliskiler: String = ekler.iter().map(|e| e.iliski.as_str()).collect();
+    let mut turler: Vec<String> = ekler.iter().map(|e| e.tur.clone()).collect();
+    iliskiler.push_str(&kopru_iliskileri(&ids));
+    let mut not_dosyalari: Vec<(&str, String)> = Vec::new();
+    for (son, ad, tur, id) in NOT_PARCALARI {
+        if let Some(x) = not_parcasi(None, son, &govde, &ids.notlar) {
+            iliskiler.push_str(&not_iliskisi(tur, id));
+            turler.push(not_turu(tur));
+            not_dosyalari.push((ad, x));
+        }
+    }
+    if belge.sayfa.renk.is_some() {
+        iliskiler.push_str(r#"<Relationship Id="rIdAyar" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/settings" Target="settings.xml"/>"#);
+        turler.push(AYARLAR_TURU.into());
+    }
     let mut zip = zip::ZipWriter::new(yazici);
-    let dosyalar: [(&str, String); 6] = [
+    let mut dosyalar: Vec<(&str, String)> = vec![
         ("[Content_Types].xml", turleri_ekle(ICERIK_TURLERI, &turler)),
         ("_rels/.rels", KOK_ILISKILER.into()),
         ("word/_rels/document.xml.rels", kapanistan_once(BELGE_ILISKILER, &iliskiler)),
         ("word/styles.xml", STILLER.into()),
         ("word/numbering.xml", numaralar_xml(0, 1)),
-        ("word/document.xml", govde_xml_basvurulu(belge, &basvuru)),
+        ("word/document.xml", govde),
     ];
+    dosyalar.extend(not_dosyalari);
+    if belge.sayfa.renk.is_some() {
+        dosyalar.push(("word/settings.xml", AYARLAR_ZEMINLI.into()));
+    }
     for (ad, icerik) in dosyalar {
         zip.start_file(ad, secenek())?;
         zip.write_all(icerik.as_bytes())?;
@@ -938,11 +1524,177 @@ struct StilKimlik {
     num_id: u32,
     /// Yazılan kalem izi sayısı (docPr kimliği).
     murekkep: u32,
+    /// Yeni köprü ilişkileri (kimlik, adres) ve kimlik öneki.
+    kopru_iliskileri: Vec<(String, String)>,
+    zaman: u64,
+    /// Sonraki boş not kimliği (dipnot, son not) ve kullanılanlar.
+    not_sayaci: [i32; 2],
+    not_kullanilan: HashSet<(bool, i32)>,
+    /// Yazılacak not öğeleri: (son not mu, kimlik, yeni XML; `None` özgünü kalır).
+    notlar: Vec<(bool, i32, Option<String>)>,
+    /// Yazıt'ın yazdığı yer imi sayısı (w:id).
+    yer_imi: u32,
+}
+
+impl StilKimlik {
+    fn bos() -> Self {
+        StilKimlik {
+            var: HashMap::new(),
+            eksik: HashSet::new(),
+            madde: false,
+            num_id: 1,
+            murekkep: 0,
+            kopru_iliskileri: Vec::new(),
+            zaman: std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_nanos() as u64),
+            not_sayaci: [1, 1],
+            not_kullanilan: HashSet::new(),
+            notlar: Vec::new(),
+            yer_imi: 0,
+        }
+    }
+
+    /// Köprünün ilişki kimliği (yer imine giden köprüde yok).
+    fn kopru_kimligi(&mut self, k: &Kopru) -> Option<String> {
+        if k.adres.is_empty() {
+            return None;
+        }
+        if let Some(r) = &k.rid {
+            return Some(r.clone());
+        }
+        if let Some((id, _)) = self.kopru_iliskileri.iter().find(|(_, a)| *a == k.adres) {
+            return Some(id.clone());
+        }
+        let id = format!("rIdYztK{:x}{}", self.zaman & 0xffff_ffff, self.kopru_iliskileri.len() + 1);
+        self.kopru_iliskileri.push((id.clone(), k.adres.clone()));
+        Some(id)
+    }
+
+    /// Notun kimliği; yeni ya da değişmiş notun XML'i kaydedilir.
+    fn not_kimligi(&mut self, n: &crate::belge::Not) -> i32 {
+        let s = n.son as usize;
+        let degismedi = n.ozgun_metin.as_deref() == Some(n.metin.as_str()) && n.ham.is_some();
+        let id = match n.kimlik {
+            Some(i) if !self.not_kullanilan.contains(&(n.son, i)) => i,
+            _ => {
+                let i = self.not_sayaci[s];
+                self.not_sayaci[s] += 1;
+                i
+            }
+        };
+        self.not_kullanilan.insert((n.son, id));
+        let ozgunu = degismedi && n.kimlik == Some(id);
+        self.notlar.push((n.son, id, (!ozgunu).then(|| not_xml(n.son, id, &n.metin))));
+        id
+    }
+}
+
+/// Dipnot/son not öğesi (satırlar paragraf olur).
+fn not_xml(son: bool, id: i32, metin: &str) -> String {
+    let (oge, isaret) = if son { ("endnote", "endnoteRef") } else { ("footnote", "footnoteRef") };
+    let mut x = format!(r#"<w:{oge} w:id="{id}">"#);
+    for (k, satir) in metin.split('\n').enumerate() {
+        x.push_str(r#"<w:p><w:pPr><w:spacing w:after="0"/></w:pPr>"#);
+        if k == 0 {
+            x.push_str(&format!(r#"<w:r><w:rPr><w:vertAlign w:val="superscript"/><w:sz w:val="20"/></w:rPr><w:{isaret}/></w:r>"#));
+            x.push_str(r#"<w:r><w:rPr><w:sz w:val="20"/></w:rPr><w:t xml:space="preserve"> </w:t></w:r>"#);
+        }
+        if !satir.is_empty() {
+            x.push_str(r#"<w:r><w:rPr><w:sz w:val="20"/></w:rPr><w:t xml:space="preserve">"#);
+            kacir(satir, &mut x);
+            x.push_str("</w:t></w:r>");
+        }
+        x.push_str("</w:p>");
+    }
+    x.push_str(&format!("</w:{oge}>"));
+    x
+}
+
+/// Gövdede başvurulan not kimlikleri.
+fn basvurulan_notlar(govde: &str, son: bool) -> HashSet<i32> {
+    let etiket = if son { "<w:endnoteReference" } else { "<w:footnoteReference" };
+    let mut v = HashSet::new();
+    let mut kalan = govde;
+    while let Some(i) = kalan.find(etiket) {
+        let e = kalan[i..].find('>').map_or(kalan.len(), |j| i + j);
+        if let Some(d) = ozellik_degeri(&kalan[i..e], "w:id").and_then(|d| d.parse().ok()) {
+            v.insert(d);
+        }
+        kalan = &kalan[e..];
+    }
+    v
+}
+
+/// Not parçası: özgündeki ayırıcılar ve başvurulan notlar kalır, değişen ve
+/// yeni notlar yazılır. Değişiklik yoksa `None`.
+fn not_parcasi(ozgun: Option<&str>, son: bool, govde: &str, notlar: &[(bool, i32, Option<String>)]) -> Option<String> {
+    let oge = if son { "endnote" } else { "footnote" };
+    let basvurulan = basvurulan_notlar(govde, son);
+    let yeniler: Vec<(i32, &String)> = notlar.iter().filter(|n| n.0 == son).filter_map(|n| n.2.as_ref().map(|x| (n.1, x))).collect();
+    let yeni_kimlik: HashSet<i32> = yeniler.iter().map(|(i, _)| *i).collect();
+    match ozgun {
+        Some(o) => {
+            let doc = Document::parse(o).ok()?;
+            let kok = doc.root_element();
+            let ilk = kok.children().find(|c| c.is_element());
+            let bas_son = ilk.map_or_else(|| o.rfind("</").unwrap_or(o.len()), |c| c.range().start);
+            let mut x = o[..bas_son].to_string();
+            if x.ends_with("/>") {
+                x.truncate(x.len() - 2);
+                x.push('>');
+            }
+            let mut atildi = false;
+            for c in kok.children().filter(|c| c.is_element()) {
+                let id = w_attr(&c, "id").and_then(|v| v.parse::<i32>().ok());
+                let ayirici = w_attr(&c, "type").is_some();
+                let kalsin = ayirici || id.is_some_and(|i| basvurulan.contains(&i) && !yeni_kimlik.contains(&i));
+                if kalsin {
+                    x.push_str(&o[c.range()]);
+                } else {
+                    atildi = true;
+                }
+            }
+            if !atildi && yeniler.is_empty() {
+                return None;
+            }
+            yeniler.iter().for_each(|(_, y)| x.push_str(y));
+            x.push_str(&format!("</w:{oge}s>"));
+            Some(x)
+        }
+        None if !yeniler.is_empty() => {
+            let ayirici = |id: i32, tur: &str, ic: &str| {
+                format!(r#"<w:{oge} w:type="{tur}" w:id="{id}"><w:p><w:pPr><w:spacing w:after="0" w:line="240" w:lineRule="auto"/></w:pPr><w:r><w:{ic}/></w:r></w:p></w:{oge}>"#)
+            };
+            let mut x = format!(r#"<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:{oge}s xmlns:w="{W}">"#);
+            x.push_str(&ayirici(-1, "separator", "separator"));
+            x.push_str(&ayirici(0, "continuationSeparator", "continuationSeparator"));
+            yeniler.iter().for_each(|(_, y)| x.push_str(y));
+            x.push_str(&format!("</w:{oge}s>"));
+            Some(x)
+        }
+        None => None,
+    }
+}
+
+/// Özgün not parçasındaki en büyük kimlikten sonraki.
+fn sonraki_not_kimligi(ozgun: Option<&str>) -> i32 {
+    let mut en = 0;
+    if let Some(o) = ozgun {
+        let mut kalan = o;
+        while let Some(i) = kalan.find(" w:id=\"") {
+            let k = &kalan[i + 7..];
+            let j = k.find('"').unwrap_or(0);
+            if let Ok(v) = k[..j].parse::<i32>() {
+                en = en.max(v);
+            }
+            kalan = &k[j..];
+        }
+    }
+    en + 1
 }
 
 impl StilKimlik {
     fn standart() -> Self {
-        StilKimlik { var: HashMap::new(), eksik: HashSet::new(), madde: false, num_id: 1, murekkep: 0 }
+        StilKimlik { var: HashMap::new(), eksik: HashSet::new(), madde: false, num_id: 1, ..StilKimlik::bos() }
     }
 
     fn belgeden(stiller: &str, num_id: u32) -> Self {
@@ -962,7 +1714,7 @@ impl StilKimlik {
                 var.entry(stil).or_insert(id);
             }
         }
-        StilKimlik { var, eksik: HashSet::new(), madde: false, num_id, murekkep: 0 }
+        StilKimlik { var, eksik: HashSet::new(), madde: false, num_id, ..StilKimlik::bos() }
     }
 
     fn id(&mut self, stil: Stil) -> Option<String> {
@@ -1108,6 +1860,49 @@ fn ozgun_bicimi(liste: &[(String, String)]) -> Bicim {
 }
 
 /// Tek biçimli metin parçası → `<w:r>`.
+/// Bir dilim: düz metin, dipnot başvurusu ya da alan (SEQ, REF).
+fn parca_xml(metin: &str, bicim: &Bicim, ids: &mut StilKimlik, x: &mut String) {
+    let Some(alan) = &bicim.alan else {
+        let mut b = bicim.clone();
+        let stilli = b.ozgun.as_ref().is_some_and(|o| o.iter().any(|(ad, _)| ad == "rStyle"));
+        if b.kopru.is_some() && b.renk.is_none() && !b.alti && !stilli {
+            // Köprü görünüşü (stil yoksa da mavi, altı çizili).
+            b.renk = Some(0x0563C1);
+            b.alti = true;
+        }
+        return satir_xml(metin, &b, x);
+    };
+    match &alan.tur {
+        AlanTuru::Not(n) => {
+            let id = ids.not_kimligi(n);
+            let mut b = bicim.clone();
+            b.dikey = Dikey::Ust;
+            x.push_str("<w:r><w:rPr>");
+            rpr_listesi(&b).iter().for_each(|(_, e)| x.push_str(e));
+            x.push_str("</w:rPr>");
+            x.push_str(&format!(r#"<w:{} w:id="{id}"/></w:r>"#, if n.son { "endnoteReference" } else { "footnoteReference" }));
+        }
+        AlanTuru::Sira { etiket, kod } | AlanTuru::Basvuru { yer_imi: etiket, kod } => {
+            let kod = if kod.is_empty() {
+                match &alan.tur {
+                    AlanTuru::Sira { .. } => format!(r" SEQ {etiket} \* ARABIC "),
+                    _ => format!(r" REF {etiket} \h "),
+                }
+            } else {
+                format!(" {kod} ")
+            };
+            x.push_str(r#"<w:fldSimple w:instr=""#);
+            kacir(&kod, x);
+            x.push_str(r#"">"#);
+            let mut b = bicim.clone();
+            b.alan = None;
+            b.kopru = None;
+            satir_xml(metin, &b, x);
+            x.push_str("</w:fldSimple>");
+        }
+    }
+}
+
 fn satir_xml(metin: &str, bicim: &Bicim, x: &mut String) {
     x.push_str("<w:r>");
     let rpr = rpr_listesi(bicim);
@@ -1179,6 +1974,8 @@ fn paragraf_xml(p: &Paragraf, o: Option<&Ozgun>, ids: &mut StilKimlik, yer_imler
             Hiza::IkiYana => ekle.push(("jc", r#"<w:jc w:val="both"/>"#.into())),
         }
     }
+    let once = o.map_or_else(Aralik::default, |o| o.imza.aralik);
+    aralik_ogeleri(ppr_ozgun, once, p.aralik, &mut kaldir, &mut ekle);
     let ppr = ozellik_duzenle(ppr_ozgun, &kaldir, ekle, PPR_SIRA);
 
     if p.buyuk != 0 && !p.harf.is_empty() {
@@ -1198,15 +1995,60 @@ fn paragraf_xml(p: &Paragraf, o: Option<&Ozgun>, ids: &mut StilKimlik, yer_imler
     if let (Some(o), true) = (o, yer_imleri) {
         o.yer_imi_bas.iter().for_each(|e| x.push_str(e));
     }
+    // Yazıt'ın yer imleri: paragrafın başından sonuna (resim yazısında
+    // etiket ve numaranın sonuna).
+    let ilk_imi = ids.yer_imi;
+    for ad in &p.yer_imleri {
+        ids.yer_imi += 1;
+        x.push_str(&format!(r#"<w:bookmarkStart w:id="{}" w:name=""#, 880_000 + ids.yer_imi));
+        kacir(ad, x);
+        x.push_str(r#""/>"#);
+    }
+    let imleri_kapat = |x: &mut String| {
+        for k in ilk_imi + 1..=ilk_imi + p.yer_imleri.len() as u32 {
+            x.push_str(&format!(r#"<w:bookmarkEnd w:id="{}"/>"#, 880_000 + k));
+        }
+    };
+    let kapsam = if p.yer_imleri.is_empty() { None } else { crate::belge::etiket_kapsami(p) };
     for iz in &p.murekkep {
         ids.murekkep += 1;
         // Belgedeki öbür şekillerle çakışmayacak kimlik aralığı.
         x.push_str(&iz.xml(1_900_000_000 + ids.murekkep));
     }
-    for (r, bicim) in p.araliklar() {
-        if !r.is_empty() {
-            satir_xml(&p.metin[r], bicim, x);
+    let parcalar: Vec<(std::ops::Range<usize>, &Bicim)> = p.araliklar().filter(|(r, _)| !r.is_empty()).collect();
+    let mut k = 0;
+    while k < parcalar.len() {
+        // Aynı köprüdeki ardışık parçalar tek w:hyperlink içinde.
+        let kopru = parcalar[k].1.kopru.clone();
+        let son = match &kopru {
+            Some(kp) => parcalar[k..].iter().position(|(_, b)| b.kopru.as_ref() != Some(kp)).map_or(parcalar.len(), |n| k + n),
+            None => k + 1,
+        };
+        if let Some(kp) = &kopru {
+            x.push_str("<w:hyperlink");
+            if let Some(id) = ids.kopru_kimligi(kp) {
+                x.push_str(&format!(r#" xmlns:r="{R_NS}" r:id="{id}""#));
+            }
+            if !kp.yer_imi.is_empty() {
+                x.push_str(r#" w:anchor=""#);
+                kacir(&kp.yer_imi, x);
+                x.push('"');
+            }
+            x.push_str(r#" w:history="1">"#);
         }
+        for (r, bicim) in &parcalar[k..son] {
+            parca_xml(&p.metin[r.clone()], bicim, ids, x);
+            if kapsam == Some(r.end) {
+                imleri_kapat(x);
+            }
+        }
+        if kopru.is_some() {
+            x.push_str("</w:hyperlink>");
+        }
+        k = son;
+    }
+    if kapsam.is_none() || !parcalar.iter().any(|(r, _)| Some(r.end) == kapsam) {
+        imleri_kapat(x);
     }
     if let (Some(o), true) = (o, yer_imleri) {
         o.yer_imi_son.iter().for_each(|e| x.push_str(e));
@@ -1214,10 +2056,15 @@ fn paragraf_xml(p: &Paragraf, o: Option<&Ozgun>, ids: &mut StilKimlik, yer_imler
     x.push_str("</w:p>");
 }
 
-fn govde_xml_basvurulu(belge: &Belge, basvuru: &[(&str, Option<String>)]) -> String {
+/// Notlar ve köprüler için yazım kimlikleriyle.
+fn govde_ve_kimlikler(belge: &Belge, basvuru: &[(&str, Option<String>)]) -> (String, StilKimlik) {
     let mut x = String::with_capacity(1024 + belge.paragraflar.len() * 128);
     x.push_str(r#"<?xml version="1.0" encoding="UTF-8" standalone="yes"?>"#);
-    x.push_str(r#"<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>"#);
+    x.push_str(r#"<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">"#);
+    if let Some(r) = belge.sayfa.renk {
+        x.push_str(&format!(r#"<w:background w:color="{r:06X}"/>"#));
+    }
+    x.push_str("<w:body>");
     let mut ids = StilKimlik::standart();
     for p in &belge.paragraflar {
         match (p.tur, p.ozgun.first()) {
@@ -1234,9 +2081,10 @@ fn govde_xml_basvurulu(belge: &Belge, basvuru: &[(&str, Option<String>)]) -> Str
             x.push_str(&format!(r#"<w:{etiket} xmlns:r="{R_NS}" w:type="default" r:id="{k}"/>"#));
         }
     }
-    x.push_str(r#"<w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1417" w:right="1417" w:bottom="1417" w:left="1417" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr>"#);
+    sayfa_ogeleri(&belge.sayfa, None).iter().for_each(|(_, e)| x.push_str(e));
+    x.push_str("</w:sectPr>");
     x.push_str("</w:body></w:document>");
-    x
+    (x, ids)
 }
 
 fn imlec(o: &Rc<Ozgun>) -> *const Ozgun {
@@ -1247,7 +2095,11 @@ fn imlec(o: &Rc<Ozgun>) -> *const Ozgun {
 /// aynı özgünü paylaşan (bölünmüş) paragraflardan yalnız biri birebir olabilir.
 fn korumali_govde(belge: &Belge, k: &Kaynak, ids: &mut StilKimlik, basvuru: &[(&str, Option<String>)]) -> String {
     let mut x = String::with_capacity(k.govde_bas.len() + k.govde_son.len() + belge.paragraflar.len() * 256);
-    x.push_str(&k.govde_bas);
+    if belge.sayfa.degisti {
+        x.push_str(&govde_basi_rengi(&k.govde_bas, belge.sayfa.renk));
+    } else {
+        x.push_str(&k.govde_bas);
+    }
 
     // 1. geçiş: birebir yazılacaklar (her özgün için ilk uygun paragraf).
     let mut birebir_ozgun: HashSet<*const Ozgun> = HashSet::new();
@@ -1294,7 +2146,8 @@ fn korumali_govde(belge: &Belge, k: &Kaynak, ids: &mut StilKimlik, basvuru: &[(&
             paragraf_xml(p, Some(o), ids, yer_imleri, &mut x);
         }
     }
-    x.push_str(&bolum_duzenle(&k.govde_son, basvuru));
+    let son = if belge.sayfa.degisti { bolum_sayfasi(&k.govde_son, &k.govde_bas, &belge.sayfa) } else { k.govde_son.clone() };
+    x.push_str(&bolum_duzenle(&son, basvuru));
     x.push_str("</w:body>");
     // Kök öğenin kapanışı: açılış etiketindeki ad.
     let kok_ad = k
@@ -1319,13 +2172,29 @@ fn yaz_korumali<Y: Write + Seek>(belge: &Belge, k: &Kaynak, yazici: Y) -> Result
     let (soyut_id, num_id) = numaralar.as_deref().map_or((0, 1), bos_numara_kimlikleri);
     let mut ids = StilKimlik::belgeden(stiller.as_deref().unwrap_or(""), num_id);
     let (ekler, basvuru) = ek_parcalar(belge, false);
+    ids.not_sayaci = [sonraki_not_kimligi(metin("word/footnotes.xml").as_deref()), sonraki_not_kimligi(metin("word/endnotes.xml").as_deref())];
     let govde = korumali_govde(belge, k, &mut ids, &basvuru);
 
     let mut degisen: HashMap<&str, String> = HashMap::new();
-    degisen.insert("word/document.xml", govde);
     let mut yeni_parcalar: Vec<(&str, String)> = Vec::new();
     let mut tur_ekle: Vec<&str> = Vec::new();
     let mut iliski_ekle: Vec<&str> = Vec::new();
+    // Not parçaları ve köprü ilişkileri (sahipli metin).
+    let mut ek_iliski = kopru_iliskileri(&ids);
+    let mut ek_tur: Vec<String> = Vec::new();
+    for (son, ad, tur, id) in NOT_PARCALARI {
+        let ozgun = metin(ad);
+        if let Some(x) = not_parcasi(ozgun.as_deref(), son, &govde, &ids.notlar) {
+            if ozgun.is_some() {
+                degisen.insert(ad, x);
+            } else {
+                yeni_parcalar.push((ad, x));
+                ek_iliski.push_str(&not_iliskisi(tur, id));
+                ek_tur.push(not_turu(tur));
+            }
+        }
+    }
+    degisen.insert("word/document.xml", govde);
 
     if !ids.eksik.is_empty() {
         let mut eksikler: Vec<Stil> = ids.eksik.iter().copied().collect();
@@ -1356,12 +2225,27 @@ fn yaz_korumali<Y: Write + Seek>(belge: &Belge, k: &Kaynak, yazici: Y) -> Result
             }
         }
     }
-    if !tur_ekle.is_empty() || !ekler.is_empty() {
+    if belge.sayfa.degisti && belge.sayfa.renk.is_some() {
+        match metin("word/settings.xml") {
+            Some(a) => {
+                if let Some(yeni) = ayarlara_zemin(&a) {
+                    degisen.insert("word/settings.xml", yeni);
+                }
+            }
+            None => {
+                yeni_parcalar.push(("word/settings.xml", AYARLAR_ZEMINLI.into()));
+                tur_ekle.push(AYARLAR_TURU);
+                iliski_ekle.push(r#"<Relationship Id="rIdYazitAyar" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/settings" Target="settings.xml"/>"#);
+            }
+        }
+    }
+    if !tur_ekle.is_empty() || !ekler.is_empty() || !ek_iliski.is_empty() || !ek_tur.is_empty() {
         if let Some(t) = metin("[Content_Types].xml") {
-            let girdiler: Vec<String> = tur_ekle.iter().map(|t| t.to_string()).chain(ekler.iter().map(|e| e.tur.clone())).collect();
+            let girdiler: Vec<String> =
+                tur_ekle.iter().map(|t| t.to_string()).chain(ekler.iter().map(|e| e.tur.clone())).chain(ek_tur.iter().cloned()).collect();
             degisen.insert("[Content_Types].xml", turleri_ekle(&t, &girdiler));
         }
-        let ek = iliski_ekle.concat() + &ekler.iter().map(|e| e.iliski.as_str()).collect::<String>();
+        let ek = iliski_ekle.concat() + &ekler.iter().map(|e| e.iliski.as_str()).collect::<String>() + &ek_iliski;
         match metin("word/_rels/document.xml.rels") {
             Some(r) => {
                 degisen.insert("word/_rels/document.xml.rels", kapanistan_once(&r, &ek));
@@ -1458,6 +2342,11 @@ const KOK_ILISKILER: &str = r#"<?xml version="1.0" encoding="UTF-8" standalone="
 
 const BELGE_ILISKILER: &str = r#"<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/numbering" Target="numbering.xml"/></Relationships>"#;
+
+const AYARLAR_ZEMINLI: &str = r#"<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:settings xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:displayBackgroundShape/></w:settings>"#;
+
+const AYARLAR_TURU: &str = r#"<Override PartName="/word/settings.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.settings+xml"/>"#;
 
 const BELGE_ILISKILER_BOS: &str = r#"<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"></Relationships>"#;
@@ -1557,6 +2446,32 @@ mod tests {
                 ("[Content_Types].xml", ICERIK_TURLERI.replace(r#"<Override PartName="/word/numbering.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.numbering+xml"/>"#, "")),
                 ("_rels/.rels", KOK_ILISKILER.into()),
                 ("word/_rels/document.xml.rels", r#"<?xml version="1.0"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>"#.into()),
+                ("word/document.xml", format!(r#"<?xml version="1.0" encoding="UTF-8" standalone="yes"?>{KOK}<w:body>{govde}</w:body></w:document>"#)),
+            ];
+            for (ad, icerik) in ekler {
+                parcalar.push((ad, icerik.to_string()));
+            }
+            for (ad, icerik) in parcalar {
+                z.start_file(ad, secenek()).unwrap();
+                z.write_all(icerik.as_bytes()).unwrap();
+            }
+            z.finish().unwrap();
+        }
+        t.into_inner()
+    }
+
+    /// Belge ilişkilerine ek girdilerle paket.
+    fn paket_iliskili(govde: &str, iliskiler: &str, ekler: &[(&str, &str)]) -> Vec<u8> {
+        let mut t = Cursor::new(Vec::new());
+        {
+            let mut z = zip::ZipWriter::new(&mut t);
+            let rels = format!(
+                r#"<?xml version="1.0"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>{iliskiler}</Relationships>"#
+            );
+            let mut parcalar: Vec<(&str, String)> = vec![
+                ("[Content_Types].xml", ICERIK_TURLERI.into()),
+                ("_rels/.rels", KOK_ILISKILER.into()),
+                ("word/_rels/document.xml.rels", rels),
                 ("word/document.xml", format!(r#"<?xml version="1.0" encoding="UTF-8" standalone="yes"?>{KOK}<w:body>{govde}</w:body></w:document>"#)),
             ];
             for (ad, icerik) in ekler {
@@ -1674,7 +2589,8 @@ mod tests {
         // Şema sırası: rFonts, b, bCs, color, sz.
         assert!(p0.contains(r#"<w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/><w:b/><w:bCs/><w:color w:val="C00000"/><w:sz w:val="28"/></w:rPr>"#), "{p0}");
         // Yer imi korunur.
-        assert!(p0.contains(r#"<w:bookmarkStart w:id="0" w:name="_Toc1"/>"#) && p0.contains(r#"<w:bookmarkEnd w:id="0"/>"#), "{p0}");
+        // Yer imi korunur (paragraf içindeki yer imi Yazıt'ın olur, kimliği yenilenir).
+        assert!(p0.contains(r#"<w:bookmarkStart w:id="880001" w:name="_Toc1"/>"#) && p0.ends_with(r#"<w:bookmarkEnd w:id="880001"/></w:p>"#), "{p0}");
         assert!(og[6].contains(r#"<w:jc w:val="center"/>"#), "{}", og[6]);
         // Tablo, kilitli paragraflar ve bölüm özellikleri birebir.
         let ozgun = govde_ogeleri(&parca_metin(&zengin_paket(), "word/document.xml"));
@@ -1738,6 +2654,189 @@ mod tests {
         assert!(soyut < ilk_num, "{n}");
         assert!(n.contains(r#"<w:num xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" w:numId="8"><w:abstractNumId w:val="5"/></w:num></w:numbering>"#), "{n}");
         assert!(parca_metin(&cikti, "word/document.xml").contains(r#"<w:numId w:val="8"/>"#));
+    }
+
+    #[test]
+    fn sayfa_duzeni_yeni_belgede() {
+        use crate::belge::Filigran;
+        let mut b = ornek();
+        b.sayfa = Sayfa { en: 16838, boy: 11906, ust: 720, alt: 720, sol: 1080, sag: 1080, satir_no: true, renk: Some(0xE3F2FD), degisti: true, ..Default::default() };
+        b.ust.filigran = Some(Filigran { metin: "TASLAK".into(), capraz: true });
+        b.ust.degisti = true;
+        let bayt = kaydet_bayt(&b);
+        let govde = parca_metin(&bayt, "word/document.xml");
+        assert!(govde.contains(r#"<w:pgSz w:w="16838" w:h="11906" w:orient="landscape"/>"#), "{govde}");
+        assert!(govde.contains(r#"<w:background w:color="E3F2FD"/>"#));
+        assert!(parca_metin(&bayt, "word/settings.xml").contains("<w:displayBackgroundShape/>"));
+        let geri = ac_bayt(bayt);
+        assert_eq!(Sayfa { degisti: false, ..b.sayfa.clone() }, geri.sayfa);
+        assert_eq!(geri.ust.filigran, Some(Filigran { metin: "TASLAK".into(), capraz: true }));
+    }
+
+    #[test]
+    fn sayfa_duzeni_kaynakli_belgede_ozgunu_korur() {
+        let b = ac_bayt(zengin_paket());
+        assert_eq!((b.sayfa.en, b.sayfa.boy, b.sayfa.satir_no, b.sayfa.renk), (11906, 16838, false, None));
+        // Değişmeyince bölüm özellikleri birebir kalır.
+        let ayni = parca_metin(&kaydet_bayt(&b), "word/document.xml");
+        assert!(ayni.contains(r#"<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:headerReference w:type="default" r:id="rId7"/></w:sectPr>"#), "{ayni}");
+        let mut b = b;
+        b.sayfa.sol = 2880;
+        b.sayfa.sag = 2880;
+        b.sayfa.satir_no = true;
+        b.sayfa.renk = Some(0xFFF8DC);
+        b.sayfa.degisti = true;
+        let bayt = kaydet_bayt(&b);
+        let govde = parca_metin(&bayt, "word/document.xml");
+        // Üst bilgi başvurusu kalır, sayfa öğeleri şema sırasıyla arkasından gelir.
+        assert!(
+            govde.contains(r#"<w:sectPr><w:headerReference w:type="default" r:id="rId7"/><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1417" w:right="2880" w:bottom="1417" w:left="2880" w:header="708" w:footer="708" w:gutter="0"/><w:lnNumType w:countBy="1" w:restart="continuous"/></w:sectPr>"#),
+            "{govde}"
+        );
+        assert!(govde.contains(r#"<w:background w:color="FFF8DC"/><w:body>"#), "{govde}");
+        let geri = ac_bayt(bayt);
+        assert_eq!((geri.sayfa.sol, geri.sayfa.satir_no, geri.sayfa.renk), (2880, true, Some(0xFFF8DC)));
+        // Rengi kaldırınca arka plan da gider.
+        let mut g = geri;
+        g.sayfa.renk = None;
+        g.sayfa.degisti = true;
+        assert!(!parca_metin(&kaydet_bayt(&g), "word/document.xml").contains("w:background"));
+    }
+
+    #[test]
+    fn girinti_ve_aralik() {
+        use crate::belge::{Aralik, Sutun};
+        let govde = r#"<w:p><w:pPr><w:spacing w:before="100" w:beforeAutospacing="1" w:line="360" w:lineRule="auto"/><w:ind w:start="720" w:hanging="360"/></w:pPr><w:r><w:t>asılı</w:t></w:r></w:p><w:p><w:r><w:t>sade</w:t></w:r></w:p><w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:cols w:num="2" w:space="567" w:sep="1"/></w:sectPr>"#;
+        let mut b = ac_bayt(paket(govde, &[]));
+        assert_eq!(b.paragraflar[0].aralik, Aralik { sol: Some(720), sag: None, once: Some(100), sonra: None });
+        assert_eq!(b.sayfa.sutun, Sutun { sayi: 2, bosluk: 567, enler: Vec::new() });
+        // Sütunlar değişmeden başka sayfa ayarı değişince özgün w:cols (ayırıcı) kalır.
+        b.sayfa.satir_no = true;
+        b.sayfa.degisti = true;
+        b.paragraflar[0].aralik.sol = Some(1134);
+        b.paragraflar[0].aralik.once = Some(240);
+        b.paragraflar[1].aralik.sag = Some(567);
+        b.paragraflar[1].aralik.sonra = Some(0);
+        let x = parca_metin(&kaydet_bayt(&b), "word/document.xml");
+        // Asılı girinti ve satır aralığı kalır; autospacing before'u ezmesin diye gider.
+        assert!(x.contains(r#"<w:spacing w:before="240" w:line="360" w:lineRule="auto"/><w:ind w:left="1134" w:hanging="360"/>"#), "{x}");
+        assert!(x.contains(r#"<w:pPr><w:spacing w:after="0"/><w:ind w:right="567"/></w:pPr>"#), "{x}");
+        assert!(x.contains(r#"<w:cols w:num="2" w:space="567" w:sep="1"/>"#), "{x}");
+        let geri = ac_bayt(kaydet_bayt(&b));
+        assert_eq!(geri.paragraflar[1].aralik, Aralik { sol: None, sag: Some(567), once: None, sonra: Some(0) });
+        // Değeri öntanıma döndürmek özelliği kaldırır.
+        let mut g = geri;
+        g.paragraflar[1].aralik = Aralik::default();
+        let x = parca_metin(&kaydet_bayt(&g), "word/document.xml");
+        assert!(x.contains("<w:p><w:r><w:t>sade</w:t></w:r></w:p>") || x.contains(r#"<w:p><w:r><w:t xml:space="preserve">sade</w:t></w:r></w:p>"#), "{x}");
+    }
+
+    #[test]
+    fn sutun_hazirlari() {
+        use crate::belge::Sutun;
+        let mut b = ornek();
+        let alan = b.sayfa.alan();
+        b.sayfa.sutun = Sutun::hazir(3, alan);
+        b.sayfa.degisti = true;
+        assert_eq!(b.sayfa.sutun_sira(), Some(3));
+        let yerler = b.sayfa.sutun.yerler(alan);
+        assert_eq!(yerler.last().map(|(x, e)| x + e), Some(alan));
+        let x = parca_metin(&kaydet_bayt(&b), "word/document.xml");
+        assert!(x.contains(r#"<w:cols w:num="2" w:space="720" w:equalWidth="0"><w:col w:w=""#), "{x}");
+        let geri = ac_bayt(kaydet_bayt(&b));
+        assert_eq!(geri.sayfa.sutun_sira(), Some(3));
+        // Kâğıt yataya dönünce sütun oranları korunur.
+        let mut y = geri.sayfa.clone();
+        std::mem::swap(&mut y.en, &mut y.boy);
+        assert_eq!(y.sutun_sira(), Some(3));
+        assert_eq!(Sutun::hazir(2, alan).yerler(alan).len(), 3);
+    }
+
+    #[test]
+    fn kopru_gidis_donus() {
+        use crate::belge::Kopru;
+        let govde = r#"<w:p><w:r><w:t xml:space="preserve">Bkz. </w:t></w:r><w:hyperlink r:id="rId9" w:history="1"><w:r><w:rPr><w:rStyle w:val="Hyperlink"/></w:rPr><w:t>site</w:t></w:r></w:hyperlink><w:r><w:t xml:space="preserve"> ve </w:t></w:r><w:hyperlink w:anchor="Giris"><w:r><w:t>giriş</w:t></w:r></w:hyperlink></w:p><w:p><w:bookmarkStart w:id="3" w:name="Giris"/><w:r><w:t>Giriş</w:t></w:r><w:bookmarkEnd w:id="3"/></w:p>"#;
+        let rel = r#"<Relationship Id="rId9" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="https://ornek.org/a?b=1&amp;c=2" TargetMode="External"/>"#;
+        let mut b = ac_bayt(paket_iliskili(govde, rel, &[]));
+        let p = &b.paragraflar[0];
+        assert_eq!(p.tur, Tur::Duz, "{}", p.etiket);
+        assert_eq!(p.bicim_konumda(6).kopru.as_deref().map(|k| k.adres.as_str()), Some("https://ornek.org/a?b=1&c=2"));
+        assert_eq!(p.bicim_konumda(15).kopru.as_deref().map(|k| k.yer_imi.as_str()), Some("Giris"));
+        assert_eq!(b.paragraflar[1].yer_imleri, vec!["Giris".to_string()]);
+        // Düzenleyince köprüler ilişkileriyle yazılır; yenisi ilişki ekler.
+        let yeni = Rc::new(Kopru { adres: "https://pardus.org.tr".into(), ..Default::default() });
+        let p = &mut b.paragraflar[0];
+        p.araya(p.metin.len(), " Pardus", &Bicim { kopru: Some(yeni), ..Default::default() });
+        let cikti = kaydet_bayt(&b);
+        let x = parca_metin(&cikti, "word/document.xml");
+        assert!(x.contains(r#"r:id="rId9" w:history="1"><w:r><w:rPr><w:rStyle w:val="Hyperlink"/></w:rPr><w:t xml:space="preserve">site</w:t></w:r></w:hyperlink>"#), "{x}");
+        assert!(x.contains(r#"<w:hyperlink w:anchor="Giris" w:history="1">"#), "{x}");
+        let r = parca_metin(&cikti, "word/_rels/document.xml.rels");
+        assert!(r.contains(r#"Target="https://pardus.org.tr" TargetMode="External""#), "{r}");
+        let geri = ac_bayt(cikti);
+        let p = &geri.paragraflar[0];
+        assert!(p.metin.ends_with(" Pardus"));
+        assert_eq!(p.bicim_konumda(p.metin.len()).kopru.as_deref().map(|k| k.adres.as_str()), Some("https://pardus.org.tr"));
+    }
+
+    #[test]
+    fn dipnot_ve_alanlar() {
+        let govde = r#"<w:p><w:r><w:t>Metin</w:t></w:r><w:r><w:rPr><w:rStyle w:val="FootnoteReference"/></w:rPr><w:footnoteReference w:id="2"/></w:r><w:r><w:t xml:space="preserve"> ve son</w:t></w:r><w:r><w:endnoteReference w:id="1"/></w:r></w:p><w:p><w:bookmarkStart w:id="5" w:name="_Ref1"/><w:r><w:t xml:space="preserve">Şekil </w:t></w:r><w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve"> SEQ Şekil \* ARABIC </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t>7</w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r><w:bookmarkEnd w:id="5"/><w:r><w:t>: Harita</w:t></w:r></w:p><w:p><w:r><w:t xml:space="preserve">Bkz. </w:t></w:r><w:fldSimple w:instr=" REF _Ref1 \h "><w:r><w:t>eski</w:t></w:r></w:fldSimple></w:p><w:p><w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText> PAGE </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t>1</w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r></w:p>"#;
+        let dip = r#"<w:footnotes xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:footnote w:type="separator" w:id="-1"><w:p><w:r><w:separator/></w:r></w:p></w:footnote><w:footnote w:type="continuationSeparator" w:id="0"><w:p><w:r><w:continuationSeparator/></w:r></w:p></w:footnote><w:footnote w:id="2"><w:p><w:r><w:footnoteRef/></w:r><w:r><w:t xml:space="preserve"> Kaynak: MEB.</w:t></w:r></w:p></w:footnote><w:footnote w:id="3"><w:p><w:r><w:t>sahipsiz</w:t></w:r></w:p></w:footnote></w:footnotes>"#;
+        let son = r#"<w:endnotes xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:endnote w:id="1"><w:p><w:r><w:t>Son not.</w:t></w:r></w:p></w:endnote></w:endnotes>"#;
+        let ozgun = paket_iliskili(govde, "", &[("word/footnotes.xml", dip), ("word/endnotes.xml", son)]);
+        let mut b = ac_bayt(ozgun.clone());
+        let t: Vec<_> = b.paragraflar.iter().map(|p| (p.tur, p.metin.as_str())).collect();
+        // Dipnot 1, son not i; SEQ Yazıt'ça numaralanır (7 → 1), REF yer iminin etiketini gösterir.
+        assert_eq!(t[0], (Tur::Duz, "Metin1 ve soni"));
+        assert_eq!(t[1], (Tur::Duz, "Şekil 1: Harita"));
+        assert_eq!(t[2], (Tur::Duz, "Bkz. Şekil 1"));
+        assert_eq!(t[3].0, Tur::Kilitli);
+        // Değişmeyen paragraf özgün yazılır (açılırken numaralama değişiklik sayılmaz).
+        let x = parca_metin(&kaydet_bayt(&b), "word/document.xml");
+        assert!(x.contains(r#"<w:footnoteReference w:id="2"/>"#) && x.contains("<w:instrText"), "{x}");
+        // Yeni dipnot: kimlik 4; sahipsiz not 3 atılır, ayırıcılar kalır.
+        let p = &mut b.paragraflar[2];
+        let not = Alan::yeni(AlanTuru::Not(crate::belge::Not { metin: "Yeni not\nikinci satır".into(), ..Default::default() }));
+        p.araya(p.metin.len(), "*", &Bicim { alan: Some(not), dikey: Dikey::Ust, ..Default::default() });
+        crate::belge::alanlari_guncelle(&mut b.paragraflar);
+        assert_eq!(b.paragraflar[2].metin, "Bkz. Şekil 12");
+        let cikti = kaydet_bayt(&b);
+        let x = parca_metin(&cikti, "word/document.xml");
+        assert!(x.contains(r#"<w:fldSimple w:instr=" REF _Ref1 \h "><w:r><w:t xml:space="preserve">Şekil 1</w:t></w:r></w:fldSimple>"#), "{x}");
+        assert!(x.contains(r#"<w:vertAlign w:val="superscript"/></w:rPr><w:footnoteReference w:id="4"/>"#), "{x}");
+        let d = parca_metin(&cikti, "word/footnotes.xml");
+        assert!(d.contains(r#"w:type="separator""#) && d.contains(r#"<w:footnote w:id="2">"#) && !d.contains("sahipsiz"), "{d}");
+        assert!(d.contains(r#"<w:footnote w:id="4">"#) && d.contains("ikinci satır"), "{d}");
+        // Son notlar değişmedi.
+        assert_eq!(parca_metin(&cikti, "word/endnotes.xml"), son);
+        let geri = ac_bayt(cikti);
+        assert_eq!(geri.paragraflar[2].metin, "Bkz. Şekil 12");
+        let n = geri.paragraflar[2].bicim_konumda(geri.paragraflar[2].metin.len()).alan.unwrap();
+        assert!(matches!(&n.tur, AlanTuru::Not(n) if n.metin == "Yeni not\nikinci satır"));
+    }
+
+    #[test]
+    fn yeni_belgede_not_parcalari() {
+        let mut b = ornek();
+        let not = Alan::yeni(AlanTuru::Not(crate::belge::Not { son: true, metin: "bir".into(), ..Default::default() }));
+        let p = &mut b.paragraflar[0];
+        p.araya(3, "*", &Bicim { alan: Some(not), ..Default::default() });
+        let cikti = kaydet_bayt(&b);
+        assert!(parca_metin(&cikti, "word/endnotes.xml").contains(r#"<w:endnote w:id="1">"#));
+        assert!(parca_metin(&cikti, "[Content_Types].xml").contains("/word/endnotes.xml"));
+        assert!(parca_metin(&cikti, "word/_rels/document.xml.rels").contains(r#"Target="endnotes.xml""#));
+        assert!(zip::ZipArchive::new(Cursor::new(cikti.clone())).unwrap().by_name("word/footnotes.xml").is_err());
+        let geri = ac_bayt(cikti);
+        assert!(geri.paragraflar[0].metin.contains('i'));
+    }
+
+    #[test]
+    fn ayarlara_zemin_sirasi() {
+        let a = r#"<w:settings xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:zoom w:percent="100"/><w:proofState w:spelling="clean"/></w:settings>"#;
+        let y = ayarlara_zemin(a).unwrap();
+        assert!(y.contains(r#"<w:zoom w:percent="100"/><w:displayBackgroundShape/><w:proofState"#), "{y}");
+        assert_eq!(ayarlara_zemin(&y), None);
     }
 
     #[test]

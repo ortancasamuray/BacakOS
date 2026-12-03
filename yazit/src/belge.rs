@@ -187,6 +187,64 @@ pub struct Bicim {
     /// DOCX'teki özgün `w:rPr` çocukları: modelin tutmadığı özellikler
     /// (tema yazı tipi, harf aralığı, dil…) yazılırken korunur.
     pub ozgun: Option<Rc<Vec<(String, String)>>>,
+    /// Köprü (dış adres ya da yer imi).
+    pub kopru: Option<Rc<Kopru>>,
+    /// Satır içi alan (dipnot başvurusu, numara, çapraz referans): metni
+    /// Yazıt günceller, tek parça silinir.
+    pub alan: Option<Rc<Alan>>,
+}
+
+/// Köprü: `adres` doluysa dış adres, değilse belgedeki `yer_imi`.
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct Kopru {
+    pub adres: String,
+    pub yer_imi: String,
+    /// Okunan köprünün ilişki kimliği (adres değişmediyse korunur).
+    pub rid: Option<String>,
+}
+
+/// Satır içi alan. `kimlik` her alanı tekil yapar (yan yana iki dipnot
+/// başvurusu tek dilimde birleşmesin).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Alan {
+    pub kimlik: u64,
+    pub tur: AlanTuru,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum AlanTuru {
+    /// Dipnot ya da (`son`) son not.
+    Not(Not),
+    /// Resim yazısı numarası (`SEQ etiket`); `kod` özgün yönerge.
+    Sira { etiket: String, kod: String },
+    /// Çapraz referans (`REF yer_imi`).
+    Basvuru { yer_imi: String, kod: String },
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct Not {
+    pub son: bool,
+    /// Notun metni (satırlar = paragraflar).
+    pub metin: String,
+    /// Okunan notun DOCX kimliği ve özgün öğesi: metin değişmediyse o yazılır.
+    pub kimlik: Option<i32>,
+    pub ozgun_metin: Option<String>,
+    pub ham: Option<Rc<str>>,
+}
+
+impl Alan {
+    pub fn yeni(tur: AlanTuru) -> Rc<Alan> {
+        use std::sync::atomic::{AtomicU64, Ordering};
+        static SAYAC: AtomicU64 = AtomicU64::new(1);
+        Rc::new(Alan { kimlik: SAYAC.fetch_add(1, Ordering::Relaxed), tur })
+    }
+
+    pub fn not(&self) -> Option<&Not> {
+        match &self.tur {
+            AlanTuru::Not(n) => Some(n),
+            _ => None,
+        }
+    }
 }
 
 impl Bicim {
@@ -227,6 +285,18 @@ pub struct Imza {
     pub harf: String,
     pub buyuk: u8,
     pub murekkep: Vec<Rc<Cizgi>>,
+    pub aralik: Aralik,
+    pub yer_imleri: Vec<String>,
+}
+
+/// Paragraf girintileri ve aralıkları (twip). `None`: belgedeki stilden
+/// (Yazıt'ta stilin ekrandaki öntanımı).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub struct Aralik {
+    pub sol: Option<i32>,
+    pub sag: Option<i32>,
+    pub once: Option<u32>,
+    pub sonra: Option<u32>,
 }
 
 /// DOCX'teki özgün öğe. XML parçaları belgenin kök öğesindeki ad alanı
@@ -271,6 +341,11 @@ pub struct Paragraf {
     pub buyuk: u8,
     /// Çizim sekmesinin kalem izleri (paragrafa bağlı).
     pub murekkep: Vec<Rc<Cizgi>>,
+    /// Sol/sağ girinti, öncesinde/sonrasında boşluk.
+    pub aralik: Aralik,
+    /// Yazıt'ta eklenen yer imleri (paragrafın tamamı; resim yazısında
+    /// etiket ve numara).
+    pub yer_imleri: Vec<String>,
 }
 
 impl Paragraf {
@@ -386,7 +461,7 @@ impl Paragraf {
 
     /// Bayt aralığını siler. Paragraf boşalırsa silinen ilk karakterin biçimi kalır.
     pub fn aralik_sil(&mut self, r: std::ops::Range<usize>) {
-        let (a, b) = (sinira_cek(&self.metin, r.start), sinira_cek(&self.metin, r.end.max(r.start)));
+        let (a, b) = self.alana_genislet(r);
         if a >= b {
             return;
         }
@@ -406,6 +481,38 @@ impl Paragraf {
             self.dilimler = vec![Dilim { uzunluk: 0, bicim: kalan }];
         }
         self.duzelt();
+    }
+
+    /// Aralık bir alanın içine düşüyorsa alanın tamamına genişler.
+    pub fn alana_genislet(&self, r: std::ops::Range<usize>) -> (usize, usize) {
+        let (mut a, mut b) = (sinira_cek(&self.metin, r.start), sinira_cek(&self.metin, r.end.max(r.start)));
+        if a >= b {
+            return (a, b);
+        }
+        for (d, bc) in self.araliklar() {
+            if bc.alan.is_some() && d.start < b && d.end > a {
+                a = a.min(d.start);
+                b = b.max(d.end);
+            }
+        }
+        (a, b)
+    }
+
+    /// `bayt`ta yazılacak metnin biçimi: alan sürmez; köprü yalnız köprünün
+    /// içinde yazılırsa sürer.
+    pub fn yazma_bicimi(&self, bayt: usize) -> Bicim {
+        let mut bc = self.bicim_konumda(bayt);
+        // Notun üst simgesi ardından yazılana geçmez.
+        if bc.alan.take().is_some_and(|a| a.not().is_some()) {
+            bc.dikey = Dikey::Normal;
+        }
+        if bc.kopru.is_some() {
+            let sonraki = self.metin[bayt.min(self.metin.len())..].chars().next().map(|c| self.bicim_konumda(bayt + c.len_utf8()));
+            if sonraki.and_then(|s| s.kopru) != bc.kopru {
+                bc.kopru = None;
+            }
+        }
+        bc
     }
 
     /// Aralıktaki dilimlerin biçimini değiştirir.
@@ -443,7 +550,13 @@ impl Paragraf {
     pub fn kes(&self, r: std::ops::Range<usize>) -> Paragraf {
         let (a, b) = (sinira_cek(&self.metin, r.start), sinira_cek(&self.metin, r.end.max(r.start)));
         // Kalem izleri paragrafın kendisinde kalır, parçaya geçmez.
-        let mut p = Paragraf { metin: self.metin[a..b].to_string(), dilimler: Vec::new(), murekkep: Vec::new(), ..self.clone() };
+        let mut p = Paragraf {
+            metin: self.metin[a..b].to_string(),
+            dilimler: Vec::new(),
+            murekkep: Vec::new(),
+            yer_imleri: Vec::new(),
+            ..self.clone()
+        };
         for (d, bicim) in self.araliklar() {
             let (s, e) = (d.start.max(a), d.end.min(b));
             if s < e {
@@ -503,6 +616,8 @@ impl Paragraf {
             harf: self.harf.clone(),
             buyuk: self.buyuk,
             murekkep: self.murekkep.clone(),
+            aralik: self.aralik,
+            yer_imleri: self.yer_imleri.clone(),
         }
     }
 
@@ -531,7 +646,7 @@ impl Paragraf {
         }
         let stil = if self.stil.baslik_mi() { Stil::Normal } else { self.stil };
         // Yazı tipi, punto, renk sürer; başlığın kalınlığı normal metne geçmez.
-        let mut bicim = self.bicim_konumda(self.metin.len());
+        let mut bicim = self.yazma_bicimi(self.metin.len());
         if self.stil.baslik_mi() {
             bicim.kalin = None;
             bicim.punto = None;
@@ -550,6 +665,8 @@ impl Paragraf {
             harf: String::new(),
             buyuk: 0,
             murekkep: Vec::new(),
+            aralik: if self.stil.baslik_mi() { Aralik::default() } else { self.aralik },
+            yer_imleri: Vec::new(),
         }
     }
 }
@@ -581,11 +698,171 @@ pub struct Bilgi {
     pub bicim: usize,
     /// Yazıt'ta değiştirildi: kayıtta yeniden yazılır (yoksa özgünü kalır).
     pub degisti: bool,
+    /// Filigran (Word'deki gibi üst bilginin içinde, her sayfada).
+    pub filigran: Option<Filigran>,
+}
+
+/// Sayfanın ortasında soluk yazı (TASLAK, GİZLİ…).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Filigran {
+    pub metin: String,
+    /// Çapraz (Word'de 315°) ya da yatay.
+    pub capraz: bool,
+}
+
+/// Hazır filigranlar.
+pub const FILIGRANLAR: [&str; 5] = ["TASLAK", "GİZLİ", "ÖRNEK", "ACELE", "KOPYALAMAYIN"];
+
+/// Sayfa düzeni (son bölümün `w:sectPr`'si ve `w:background`). Ölçüler
+/// twip (1/1440 inç; 15 twip = 1 piksel, 96 dpi).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Sayfa {
+    pub en: u32,
+    pub boy: u32,
+    pub ust: u32,
+    pub alt: u32,
+    pub sol: u32,
+    pub sag: u32,
+    /// Satır numaraları (sürekli).
+    pub satir_no: bool,
+    /// Sayfa rengi (0xRRGGBB).
+    pub renk: Option<u32>,
+    pub sutun: Sutun,
+    /// Yazıt'ta değiştirildi: kayıtta bölüm özellikleri yeniden yazılır.
+    pub degisti: bool,
+}
+
+impl Default for Sayfa {
+    /// A4, 2,5 cm kenar boşlukları.
+    fn default() -> Self {
+        Sayfa { en: 11906, boy: 16838, ust: 1417, alt: 1417, sol: 1417, sag: 1417, satir_no: false, renk: None, sutun: Sutun::default(), degisti: false }
+    }
+}
+
+/// Sütunlar (`w:cols`). `enler` boşsa sütunlar eşit; doluysa her sütunun
+/// eni (twip), aralarında `bosluk`.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Sutun {
+    pub sayi: u8,
+    pub bosluk: u32,
+    pub enler: Vec<u32>,
+}
+
+impl Default for Sutun {
+    fn default() -> Self {
+        Sutun { sayi: 1, bosluk: 720, enler: Vec::new() }
+    }
+}
+
+/// Sütun hazırları: (ad, açıklama). Sol/Sağ: dar sütun o yanda.
+pub const SUTUNLAR: [(&str, &str); 5] = [
+    ("Bir", "Tek sütun"),
+    ("İki", "Eşit iki sütun"),
+    ("Üç", "Eşit üç sütun"),
+    ("Sol", "Solda dar sütun"),
+    ("Sağ", "Sağda dar sütun"),
+];
+
+impl Sutun {
+    /// `SUTUNLAR` sırasındaki hazır; `alan` yazı alanının eni (twip).
+    pub fn hazir(sira: usize, alan: u32) -> Sutun {
+        let bosluk = 720;
+        let dar = ((alan.saturating_sub(bosluk)) as f32 * 0.32).round() as u32;
+        let genis = alan.saturating_sub(bosluk + dar);
+        match sira {
+            1 => Sutun { sayi: 2, bosluk, enler: Vec::new() },
+            2 => Sutun { sayi: 3, bosluk, enler: Vec::new() },
+            3 => Sutun { sayi: 2, bosluk, enler: vec![dar, genis] },
+            4 => Sutun { sayi: 2, bosluk, enler: vec![genis, dar] },
+            _ => Sutun::default(),
+        }
+    }
+
+    /// Sütunlar: (sol kenara göre başlangıç, en) twip; `alan`a sığdırılır.
+    pub fn yerler(&self, alan: u32) -> Vec<(u32, u32)> {
+        let n = self.sayi.max(1) as u32;
+        let bosluk = if n > 1 { self.bosluk.min(alan / (2 * n)) } else { 0 };
+        let net = alan.saturating_sub(bosluk * (n - 1));
+        let enler: Vec<u32> = if self.enler.len() == n as usize && self.enler.iter().sum::<u32>() > 0 {
+            // Kâğıt/kenar değişince oranlar korunur.
+            let top: u32 = self.enler.iter().sum();
+            self.enler.iter().map(|e| (*e as u64 * net as u64 / top as u64) as u32).collect()
+        } else {
+            vec![net / n; n as usize]
+        };
+        let mut x = 0;
+        enler
+            .into_iter()
+            .map(|e| {
+                let yer = (x, e);
+                x += e + bosluk;
+                yer
+            })
+            .collect()
+    }
+}
+
+/// Twip / piksel (96 dpi).
+pub const TWIP: f32 = 15.0;
+
+/// Kâğıt boyutları: (ad, açıklama, en, boy) dikey, twip.
+pub const BOYUTLAR: [(&str, &str, u32, u32); 6] = [
+    ("A4", "21 × 29,7 cm", 11906, 16838),
+    ("A5", "14,8 × 21 cm", 8391, 11906),
+    ("A3", "29,7 × 42 cm", 16838, 23811),
+    ("B5", "17,6 × 25 cm", 9979, 14175),
+    ("Letter", "21,6 × 27,9 cm", 12240, 15840),
+    ("Legal", "21,6 × 35,6 cm", 12240, 20160),
+];
+
+/// Kenar boşlukları: (ad, açıklama, [üst, alt, sol, sağ]) twip.
+pub const KENARLAR: [(&str, &str, [u32; 4]); 4] = [
+    ("Normal", "Her yanda 2,5 cm", [1417, 1417, 1417, 1417]),
+    ("Dar", "Her yanda 1,27 cm", [720, 720, 720, 720]),
+    ("Orta", "Üst/alt 2,54 · sol/sağ 1,91 cm", [1440, 1440, 1080, 1080]),
+    ("Geniş", "Üst/alt 2,54 · sol/sağ 5,08 cm", [1440, 1440, 2880, 2880]),
+];
+
+impl Sayfa {
+    pub fn yatay(&self) -> bool {
+        self.en > self.boy
+    }
+
+    /// Kenar boşlukları arasındaki alan (twip).
+    pub fn alan(&self) -> u32 {
+        self.en.saturating_sub(self.sol + self.sag)
+    }
+
+    /// Yazının aktığı alanın (ilk sütunun) genişliği (piksel, yakınlık 1).
+    pub fn metin_eni(&self) -> f32 {
+        let en = self.sutun.yerler(self.alan()).first().map_or(self.alan(), |y| y.1);
+        (en as f32 / TWIP).max(80.0)
+    }
+
+    /// Sütun düzeninin `SUTUNLAR` sırası (bilinmiyorsa `None`).
+    pub fn sutun_sira(&self) -> Option<usize> {
+        let alan = self.alan();
+        let yerler = self.sutun.yerler(alan);
+        (0..SUTUNLAR.len()).find(|&i| {
+            let h = Sutun::hazir(i, alan).yerler(alan);
+            h.len() == yerler.len() && h.iter().zip(&yerler).all(|(a, b)| a.0.abs_diff(b.0) <= 30 && a.1.abs_diff(b.1) <= 30)
+        })
+    }
+
+    /// Kâğıt boyutunun `BOYUTLAR` sırası (bilinmiyorsa `None`).
+    pub fn boyut(&self) -> Option<usize> {
+        let (k, u) = (self.en.min(self.boy), self.en.max(self.boy));
+        BOYUTLAR.iter().position(|b| b.2.abs_diff(k) <= 20 && b.3.abs_diff(u) <= 20)
+    }
+
+    pub fn kenar(&self) -> Option<usize> {
+        KENARLAR.iter().position(|k| k.2 == [self.ust, self.alt, self.sol, self.sag])
+    }
 }
 
 impl Bilgi {
     pub fn bos_mu(&self) -> bool {
-        self.metin.trim().is_empty() && self.numara.is_none()
+        self.metin.trim().is_empty() && self.numara.is_none() && self.filigran.is_none()
     }
 
     /// Ekranda numaranın görünüşü (Yazıt sayfalamaz: 1. sayfa).
@@ -604,12 +881,13 @@ pub struct Belge {
     pub kaynak: Option<Rc<Kaynak>>,
     pub ust: Bilgi,
     pub alt: Bilgi,
+    pub sayfa: Sayfa,
 }
 
 impl Default for Belge {
     /// Boş belge bile bir paragraf içerir: imlecin duracağı yer.
     fn default() -> Self {
-        Belge { paragraflar: vec![Paragraf::default()], kaynak: None, ust: Bilgi::default(), alt: Bilgi::default() }
+        Belge { paragraflar: vec![Paragraf::default()], kaynak: None, ust: Bilgi::default(), alt: Bilgi::default(), sayfa: Sayfa::default() }
     }
 }
 
@@ -618,7 +896,7 @@ impl Belge {
         if paragraflar.is_empty() {
             paragraflar.push(Paragraf::default());
         }
-        Belge { paragraflar, kaynak: None, ust: Bilgi::default(), alt: Bilgi::default() }
+        Belge { paragraflar, kaynak: None, ust: Bilgi::default(), alt: Bilgi::default(), sayfa: Sayfa::default() }
     }
 
     /// Görünen içerik (testlerde özgün XML'siz karşılaştırma için).
@@ -716,6 +994,7 @@ pub fn bol(p: &Paragraf, bayt: usize) -> (Paragraf, Paragraf) {
     }
     let mut ilk = p.kes(0..b);
     ilk.murekkep = p.murekkep.clone();
+    ilk.yer_imleri = p.yer_imleri.clone();
     let mut ikinci = p.kes(b..p.metin.len());
     let ardil = p.ardil();
     if b >= p.metin.len() {
@@ -745,6 +1024,7 @@ pub fn birlestir(ust: &Paragraf, alt: &Paragraf) -> (Paragraf, usize) {
     p.ozgun = kalan.ozgun.iter().chain(giden.ozgun.iter()).cloned().collect();
     // Alttakinin izlerini çağıran üstün konumuna göre kaydırmış olmalı.
     p.murekkep = ust.murekkep.iter().chain(alt.murekkep.iter()).cloned().collect();
+    p.yer_imleri = ust.yer_imleri.iter().chain(alt.yer_imleri.iter()).cloned().collect();
     (p, ek_yeri)
 }
 
@@ -832,4 +1112,149 @@ mod tests {
         assert_eq!(kelime_araligi("  ", 1), (1, 1));
         assert_eq!(kelime_araligi("", 0), (0, 0));
     }
+}
+
+// ---------------------------------------------------------------- alanlar
+
+/// Özgün yer imi öğelerinden (`<w:bookmarkStart … w:name="ad"/>`) adlar.
+pub fn yer_imi_adlari(ogeler: &[String]) -> impl Iterator<Item = String> + '_ {
+    ogeler.iter().filter(|e| e.contains("bookmarkStart")).filter_map(|e| {
+        let i = e.find("w:name=\"")? + 8;
+        let j = e[i..].find('"')?;
+        Some(e[i..i + j].replace("&amp;", "&").replace("&quot;", "\"").replace("&lt;", "<").replace("&gt;", ">").replace("&apos;", "'"))
+    })
+}
+
+/// Paragrafın yer imi adları: Yazıt'ınkiler ve özgün öğedekiler.
+pub fn paragraf_yer_imleri(p: &Paragraf) -> Vec<String> {
+    let mut v = p.yer_imleri.clone();
+    for o in &p.ozgun {
+        v.extend(yer_imi_adlari(&o.yer_imi_bas));
+    }
+    v
+}
+
+/// Küçük Roma rakamı (son notlar: i, ii, iii…).
+pub fn roma(mut n: usize) -> String {
+    const R: [(usize, &str); 13] =
+        [(1000, "m"), (900, "cm"), (500, "d"), (400, "cd"), (100, "c"), (90, "xc"), (50, "l"), (40, "xl"), (10, "x"), (9, "ix"), (5, "v"), (4, "iv"), (1, "i")];
+    let mut s = String::new();
+    for (d, h) in R {
+        while n >= d {
+            s.push_str(h);
+            n -= d;
+        }
+    }
+    s
+}
+
+/// Resim yazısı paragrafının başvurulan kısmı: başından ilk numara alanının
+/// sonuna ("Şekil 3"); numara yoksa `None`.
+pub fn etiket_kapsami(p: &Paragraf) -> Option<usize> {
+    p.araliklar().find(|(_, b)| matches!(b.alan.as_deref().map(|a| &a.tur), Some(AlanTuru::Sira { .. }))).map(|(r, _)| r.end)
+}
+
+/// SEQ yönergesini Yazıt numaralayabilir mi (bölüm numarası, yeniden
+/// başlatma gibi anahtarlar yoksa).
+fn sira_basit(kod: &str) -> bool {
+    !kod.split_whitespace().skip(2).any(|k| matches!(k.to_ascii_lowercase().as_str(), "\\r" | "\\s" | "\\c" | "\\h" | "\\n"))
+}
+
+/// Dipnot/son not numaraları, resim yazısı numaraları ve çapraz referans
+/// metinleri. Yalnız düzenlenebilir paragrafların metni değişir; değişen
+/// paragrafların sırası ve her birinde (alan sonu eski konumu, uzunluk farkı)
+/// döner (imleç kaydırmak için).
+pub fn alanlari_guncelle(paragraflar: &mut [Paragraf]) -> Vec<(usize, Vec<(usize, isize)>)> {
+    // 1. numaralar
+    let mut dip = 0usize;
+    let mut son = 0usize;
+    let mut siralar: std::collections::HashMap<String, usize> = std::collections::HashMap::new();
+    let mut yeni: Vec<Vec<Option<String>>> = Vec::with_capacity(paragraflar.len());
+    for p in paragraflar.iter() {
+        if p.tur == Tur::Blok {
+            // Tablodaki dipnotlar da sayılır.
+            for o in &p.ozgun {
+                dip += o.ham.matches("<w:footnoteReference").count();
+                son += o.ham.matches("<w:endnoteReference").count();
+            }
+            yeni.push(Vec::new());
+            continue;
+        }
+        let mut v = Vec::new();
+        for (_, b) in p.araliklar() {
+            v.push(b.alan.as_deref().and_then(|a| match &a.tur {
+                AlanTuru::Not(n) if n.son => {
+                    son += 1;
+                    Some(roma(son))
+                }
+                AlanTuru::Not(_) => {
+                    dip += 1;
+                    Some(dip.to_string())
+                }
+                AlanTuru::Sira { etiket, kod } => {
+                    let n = siralar.entry(etiket.clone()).or_insert(0);
+                    *n += 1;
+                    (kod.is_empty() || sira_basit(kod)).then(|| n.to_string())
+                }
+                AlanTuru::Basvuru { .. } => None,
+            }));
+        }
+        yeni.push(v);
+    }
+    let mut degisen = Vec::new();
+    let uygula = |paragraflar: &mut [Paragraf], i: usize, metinler: &[Option<String>], degisen: &mut Vec<(usize, Vec<(usize, isize)>)>| {
+        let p = &paragraflar[i];
+        if !p.duz_mu() {
+            return;
+        }
+        let mut metin = String::new();
+        let mut dilimler = Vec::new();
+        let mut farklar = Vec::new();
+        for ((r, b), y) in p.araliklar().zip(metinler) {
+            let eski = &p.metin[r.clone()];
+            let parca = match y {
+                Some(y) if b.alan.is_some() && y != eski => {
+                    farklar.push((r.end, y.len() as isize - eski.len() as isize));
+                    y.as_str()
+                }
+                _ => eski,
+            };
+            metin.push_str(parca);
+            dilimler.push(Dilim { uzunluk: parca.len(), bicim: b.clone() });
+        }
+        if !farklar.is_empty() {
+            let p = &mut paragraflar[i];
+            p.metin = metin;
+            p.dilimler = dilimler;
+            degisen.push((i, farklar));
+        }
+    };
+    for (i, m) in yeni.iter().enumerate() {
+        uygula(paragraflar, i, m, &mut degisen);
+    }
+    // 2. çapraz referanslar (numaralar güncellendikten sonra): Yazıt'ın
+    // yer imleri paragraf metnini, resim yazısında etiket ve numarayı gösterir.
+    let mut metinler: std::collections::HashMap<String, String> = std::collections::HashMap::new();
+    for p in paragraflar.iter() {
+        let kapsam = etiket_kapsami(p).unwrap_or(p.metin.len());
+        let m: String = p.metin[..kapsam].trim().chars().take(120).collect();
+        for ad in &p.yer_imleri {
+            metinler.insert(ad.clone(), m.clone());
+        }
+    }
+    for i in 0..paragraflar.len() {
+        let p = &paragraflar[i];
+        if !p.duz_mu() || !p.araliklar().any(|(_, b)| matches!(b.alan.as_deref().map(|a| &a.tur), Some(AlanTuru::Basvuru { .. }))) {
+            continue;
+        }
+        let m: Vec<Option<String>> = p
+            .araliklar()
+            .map(|(_, b)| match b.alan.as_deref().map(|a| &a.tur) {
+                Some(AlanTuru::Basvuru { yer_imi, .. }) => metinler.get(yer_imi).cloned().map(|t| if t.is_empty() { "?".into() } else { t }),
+                _ => None,
+            })
+            .collect();
+        uygula(paragraflar, i, &m, &mut degisen);
+    }
+    degisen
 }

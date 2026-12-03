@@ -23,6 +23,8 @@ pub enum Duzen {
     Bilgi(bool),
     /// Açılan kutuya listede olmayan değer.
     ListeDeger(usize),
+    /// Tasarım sekmesinden özel filigran metni.
+    Filigran,
 }
 
 /// Slint modeline giden görünüm.
@@ -323,6 +325,7 @@ fn dz_tamam(ui: &Uygulama) {
             });
             bilgi_degisti(ui);
         }
+        Duzen::Filigran => crate::tasarim::filigran_koy(ui, &metin),
         Duzen::ListeDeger(i) => {
             if let Some(Nesne::Liste { kutu, etiket, secenekler, .. }) = nesne(i) {
                 nesne_guncelle(ui, i, Nesne::Liste { kutu, etiket, secenekler, secili: metin.trim().to_string() });
@@ -373,6 +376,25 @@ fn bilgi_duzenle(ui: &Uygulama, ust: bool) {
             hiza: hiza_sira(b.hiza),
             renk: -1,
             boyut: -1,
+            ..Default::default()
+        },
+    );
+}
+
+/// Tasarım sekmesi: kendi filigran metni.
+pub fn filigran_sor(ui: &Uygulama) {
+    let simdiki = durum(|d| d.ust.filigran.as_ref().map(|f| f.metin.clone())).unwrap_or_default();
+    pencere_ac(
+        ui,
+        Duzen::Filigran,
+        Pencere {
+            baslik: "Filigran",
+            ipucu: "Her sayfanın ortasında soluk görünür. Boş bırakırsanız filigran kaldırılır.".into(),
+            metin_etiket: "Yazı",
+            metin: simdiki,
+            renk: -1,
+            boyut: -1,
+            hiza: -1,
             ..Default::default()
         },
     );
