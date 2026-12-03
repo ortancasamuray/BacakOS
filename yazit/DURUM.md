@@ -202,9 +202,61 @@ Euro-Office'teki Tasarım sekmesi örnek alındı.
   içerik türü eklenir); SEQ/REF `w:fldSimple`; karmaşık alanlardan yalnız SEQ/REF tanınır,
   öbürleri paragrafı kilitler.
 
+## Biçim düğmeleri (0.1.0-13)
+
+- `src/bicim.rs`: Ana Sayfa'da K/İ/A'nın yanında üstü çizili, üst simge (Ctrl+.), alt simge
+  (Ctrl+,); yazı tipi menüsü (her ad kendi yazı tipinde; Noto Sans/Serif, Calibri→Carlito,
+  Cambria→Caladea, Arial, Times New Roman, Courier New, DejaVu, Liberation Sans Narrow),
+  punto menüsü (8–72), Büyüt/Küçült (Ctrl+] / Ctrl+[), yazı rengi (12 renk + otomatik),
+  vurgu rengi (Word'ün 8 vurgu rengi), büyük/küçük harf (cümle düzeni, küçük, BÜYÜK, Her
+  Sözcük; Türkçe I/ı İ/i, biçimli parçalar korunur), biçimi temizle (Ctrl+Boşluk; köprü ve
+  alanlar kalır).
+- K/İ/A gibi: seçime, seçim yoksa imlecin içindeki kelimeye, kelime dışında sonra yazılacak
+  metne. Göstergeler imleçteki biçimi gösterir (stilden gelen punto Yazıt'ın DOCX stilleri:
+  11/18/15/13 pt; stilden gelen yazı tipi "Varsayılan").
+- Şerit fare tekerleğiyle yatay kayar (Ana Sayfa artık pencereden geniş).
+
+## Koruma sekmesi (0.1.0-14)
+
+- `src/ofis_sifre.rs`: Word uyumlu parolayla şifreleme (MS-OFFCRYPTO Agile: AES-256-CBC,
+  SHA-512, 100 000 tur, HMAC bütünlük). Kap OLE bileşik dosyası (`cfb`): `EncryptionInfo`,
+  `EncryptedPackage`, `\x06DataSpaces`. msoffcrypto-tool ve LibreOffice ile iki yönde
+  denendi. Açarken parola sorulur; parola oturumda tutulur, sonraki kayıtlar da şifreli.
+  Yalnız Agile açılır (Office 2007'nin Standard şifrelemesi açılmaz).
+- Aynı dosyada `w:documentProtection` (Belgeyi koru): Word'ün karması (eski 16 bitlik anahtar
+  → onaltılık → SHA-512, 100 000 tur; ECMA-376 örneği "Example" → 0x64CEED7E testte).
+  Salt okunur / yalnız açıklama / yalnız form; Yazıt hepsini salt okunur uygular:
+  `degisik_yap` korumalı belgede değişikliği son anlığa geri çevirir. LibreOffice korumayı
+  tanıyor (salt okunur açıyor).
+- `src/kuantum.rs`: kişiye özel şifreleme. Her alıcıya ML-KEM-768 (FIPS 203) + X25519 karma
+  kapsülleme, KEK = HKDF-SHA512, dosya anahtarı AES-256-GCM ile sarılır; belge AES-256-GCM,
+  başlık (alıcı listesi) ek doğrulanmış veri. Dosya `YAZITPQ1` ile başlar, uzantı .docx
+  kalır; Word açamaz. Başlıkta alıcıların açık anahtarları da var: açan kişi yeniden
+  kaydedince aynı alıcılara şifrelenir. Kendi anahtarı her zaman alıcı.
+- Anahtarlar `~/.local/share/yazit/anahtar` (tohumlar, 0600) ve `kisiler/*.yazit-anahtar`.
+  Parmak izi: açık anahtarların SHA-256'sının ilk 10 baytı.
+- Sayısal imza: ML-DSA-65 (FIPS 204), paket parçalarının (ada göre sıralı, ad + SHA-512)
+  özeti, imzalayanın adı ve tarih. İmza `yazit/imza.txt` parçasında (içerik türü
+  text/plain); ZIP açıklaması büyüyünce (~500 bayt) LibreOffice belgeyi açmıyor. Açarken
+  doğrulanır; Yazıt'ın kaynak paketinden eski imza ayıklanır. Şifreleme imzadan sonra.
+
+## Görüntüle sekmesi (0.1.0-15)
+
+- `src/gorunum.rs`, Euro-Office'in Görünüm sekmesi örnek alındı. Gezinti: solda başlıklar
+  paneli (Başlık 1–3), dokununca oraya gider, imlecin bulunduğu başlık vurgulu; liste
+  değişmedikçe model yenilenmez. Yakınlaştırma Slint'te: `sigdirma` 1 genişliğe, 2 sayfaya
+  sığdırır (pencere boyutlanınca korunur), %100.
+- Arayüz teması: sistem (masaüstünü izler; `tema_bagla!` yerine kendi izleyicimiz), açık,
+  koyu. Koyu belge: `Kagit.koyu` + `duzen::koyu_ayarla` (yazı renginin HSL açıklığı ters,
+  vurgular koyulaşır; dosya değişmez).
+- Cetvel: sayfa ile birlikte kayar, santimler sol kenardan; kenar tutamaçları sürüklenince
+  `tasarim::uygula("kenar-sol"/"kenar-sag")` (yazı alanı en az 2 cm). Yalnız yatay cetvel
+  (Yazıt sayfalamadığından dikey cetvel yok).
+- Durum çubuğu gizlenebilir; şerit sabit değilse sekmeye dokununca açılır, imleç güncellenince
+  (komut ya da belgeye dokunma) kapanır. Seçimler `~/.config/yazit/ayarlar`'da.
+
 ## Sınırlar / sıradaki işler
 
-- Sıradaki: renk/vurgu/punto/yazı tipi/üstü çizili/üst-alt simge düğmeleri, dokunmatik
-  seçim tutamaçları, sonra ODT.
+- Sıradaki: dokunmatik seçim tutamaçları, sonra ODT.
 - Tablo yok; ODT, PDF dışa aktarma, yazdırma yok.
 - İki parmakla yakınlaştırma yok (Slint 1.19'da kıstırma hareketi yok).

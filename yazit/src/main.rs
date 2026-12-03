@@ -8,6 +8,11 @@ mod dosya;
 mod cizim;
 mod bul;
 mod tasarim;
+mod bicim;
+mod gorunum;
+mod ofis_sifre;
+mod koruma;
+mod kuantum;
 mod kaynakca;
 mod duzen;
 mod ekle;
@@ -43,6 +48,10 @@ enum YolModu {
     Resim,
     /// Dosyadan metin ekle.
     Metin,
+    /// Kişi ekle (açık anahtar dosyası).
+    AnahtarAl,
+    /// Açık anahtarımı dışa aktar.
+    AnahtarVer,
 }
 
 /// Belge bir anlık görüntüsü (geri al).
@@ -102,6 +111,13 @@ struct Durum {
     duzenlenen: Option<ekle::Duzen>,
     /// Bul ve değiştir çubuğu.
     bul: bul::Bul,
+    /// Kaydederken uygulanacak şifreleme.
+    sifre: dosya::Sifre,
+    /// Kaydederken ML-DSA ile imzala.
+    imzala: bool,
+    /// Word belge koruması (varsa belge salt okunur).
+    koruma: Option<ofis_sifre::Koruma>,
+    koruma_degisti: bool,
 }
 
 thread_local! {
@@ -352,6 +368,7 @@ fn belge_al() -> Belge {
     let mut b = Belge::yeni(durum(|d| d.paragraflar.clone()));
     b.kaynak = durum(|d| d.kaynak.clone());
     (b.ust, b.alt, b.sayfa) = durum(|d| (d.ust.clone(), d.alt.clone(), d.sayfa.clone()));
+    (b.koruma, b.koruma_degisti) = durum(|d| (d.koruma.clone(), d.koruma_degisti));
     b
 }
 
@@ -383,6 +400,12 @@ fn sayaci_guncelle(ui: &Uygulama) {
 
 /// Belge değişti: geri alma yığınına önceki hal girer.
 fn degisik_yap(ui: &Uygulama, degisik: bool) {
+    // Korumalı belgede değişiklik geri çevrilir.
+    if degisik && durum(|d| d.koruma.is_some()) {
+        yazim::son_hale_don(ui);
+        bildir(ui, "Belge korumalı: düzenlemek için Koruma sekmesinden “Korumayı kaldır”ı seçin.");
+        return;
+    }
     if degisik {
         yazim::geri_kaydet();
     }
@@ -408,6 +431,10 @@ fn belge_yukle(ui: &Uygulama, belge: Belge, yol: Option<PathBuf>) {
         d.ust = belge.ust.clone();
         d.alt = belge.alt.clone();
         d.sayfa = belge.sayfa.clone();
+        d.koruma = belge.koruma.clone();
+        d.koruma_degisti = false;
+        d.sifre = dosya::Sifre::Yok;
+        d.imzala = false;
         d.imlec = Konum::default();
         d.capa = Konum::default();
         d.geri.clear();
@@ -421,6 +448,7 @@ fn belge_yukle(ui: &Uygulama, belge: Belge, yol: Option<PathBuf>) {
     hepsini_koy(belge.paragraflar.clone());
     bul::yenile(ui);
     kaynakca::guncelle(ui);
+    gorunum::basliklari_guncelle(ui);
     ui.set_dosya_adi(yol.as_deref().map_or_else(|| "Adsız belge".to_string(), dosya::ad).into());
     durum(|d| d.yol = yol);
     degisik_yap(ui, false);
@@ -428,6 +456,7 @@ fn belge_yukle(ui: &Uygulama, belge: Belge, yol: Option<PathBuf>) {
     sayaci_guncelle(ui);
     let ilk = belge.paragraflar.iter().position(Paragraf::duz_mu).unwrap_or(0);
     odakla(ui, ilk, 0);
+    koruma::sifirla(ui);
     if let Some(ozet) = belge.korunan_ozeti() {
         bildir(
             ui,
@@ -602,10 +631,16 @@ fn ac(ui: &Uygulama) {
 }
 
 fn yoldan_ac(ui: &Uygulama, yol: PathBuf) {
-    match dosya::ac(&yol) {
-        Ok(b) => belge_yukle(ui, b, Some(yol)),
-        Err(e) => bildir(ui, e),
+    match dosya::ac(&yol, None) {
+        Ok(a) => acilisi_yukle(ui, a, yol),
+        Err(dosya::AcHata::ParolaGerekli) => koruma::parola_sor(ui, yol),
+        Err(e) => bildir(ui, e.to_string()),
     }
+}
+
+fn acilisi_yukle(ui: &Uygulama, a: dosya::Acilis, yol: PathBuf) {
+    belge_yukle(ui, a.belge, Some(yol));
+    koruma::acildi(ui, a.sifre, a.imza, a.eksik_alicilar);
 }
 
 /// Kaydeder; yol yoksa önce sorar. Başarılı kayıttan sonra bekleyen eylemi yapar.
@@ -624,8 +659,10 @@ fn yola_kaydet(ui: &Uygulama, mut yol: PathBuf) {
     if yol.extension().is_none() {
         yol.set_extension("docx");
     }
-    match dosya::kaydet(&belge_al(), &yol) {
+    let (sifre, imzala) = durum(|d| (d.sifre.clone(), d.imzala));
+    match dosya::kaydet(&belge_al(), &yol, &sifre, imzala) {
         Ok(()) => {
+            koruma::kaydedildi(ui);
             ui.set_dosya_adi(dosya::ad(&yol).into());
             durum(|d| d.yol = Some(yol));
             degisik_yap(ui, false);
@@ -685,6 +722,8 @@ fn secici_ac(ui: &Uygulama, mod_: YolModu) {
             YolModu::Kaydet => portal::kaydet_sec(&onerilen),
             YolModu::Resim => portal::resim_sec(),
             YolModu::Metin => portal::metin_sec(),
+            YolModu::AnahtarAl => portal::anahtar_ac_sec(),
+            YolModu::AnahtarVer => portal::anahtar_kaydet_sec(&koruma::onerilen_anahtar_adi()),
         };
         let _ = zayif.upgrade_in_event_loop(move |ui| {
             durum(|d| d.secici_acik = false);
@@ -706,7 +745,8 @@ fn yol_penceresi(ui: &Uygulama, mod_: YolModu) {
             YolModu::Kaydet => ev.join("Adsız belge.docx"),
             YolModu::Resim => ev.join("Resimler/"),
             YolModu::Metin => ev.join("Belgeler/"),
-            YolModu::Ac => ev.join(""),
+            YolModu::Ac | YolModu::AnahtarAl => ev.join(""),
+            YolModu::AnahtarVer => ev.join(koruma::onerilen_anahtar_adi()),
         }
     });
     ui.set_yol_basligi(
@@ -715,6 +755,8 @@ fn yol_penceresi(ui: &Uygulama, mod_: YolModu) {
             YolModu::Kaydet => "Farklı kaydet",
             YolModu::Resim => "Resim ekle",
             YolModu::Metin => "Dosyadan metin",
+            YolModu::AnahtarAl => "Kişi ekle: açık anahtar dosyası",
+            YolModu::AnahtarVer => "Açık anahtarı dışa aktar",
         }
         .into(),
     );
@@ -728,6 +770,8 @@ fn yol_secildi(ui: &Uygulama, mod_: YolModu, yol: PathBuf) {
         YolModu::Kaydet => yola_kaydet(ui, yol),
         YolModu::Resim => resim_ekle_yoldan(ui, &yol),
         YolModu::Metin => ekle::dosyadan_metin(ui, &yol),
+        YolModu::AnahtarAl => koruma::kisi_ekle_yoldan(ui, &yol),
+        YolModu::AnahtarVer => koruma::anahtar_ver_yola(ui, &yol),
     }
 }
 
@@ -738,7 +782,7 @@ fn yol_onay(ui: &Uygulama, metin: &str) {
     }
     let yol = genislet(metin);
     let mod_ = durum(|d| d.yol_modu);
-    if mod_ != YolModu::Kaydet && !yol.is_file() {
+    if !matches!(mod_, YolModu::Kaydet | YolModu::AnahtarVer) && !yol.is_file() {
         bildir(ui, format!("Dosya bulunamadı: {}", yol.display()));
         return;
     }
@@ -760,10 +804,11 @@ fn main() -> Result<(), slint::PlatformError> {
     let _ = slint::set_xdg_app_id("yazit");
 
     let ui = Uygulama::new()?;
-    bacak_sdk_slint::tema_bagla!(ui, BacakTema);
+    gorunum::kur(&ui);
 
     let satirlar = Rc::new(VecModel::<ParagrafVeri>::default());
     ui.set_paragraflar(ModelRc::from(satirlar.clone()));
+    bicim::kur(&ui);
     DURUM.with(|d| {
         *d.borrow_mut() = Some(Durum {
             model: satirlar,
@@ -795,6 +840,10 @@ fn main() -> Result<(), slint::PlatformError> {
             sayfa: belge::Sayfa::default(),
             duzenlenen: None,
             bul: bul::Bul::default(),
+            sifre: dosya::Sifre::Yok,
+            imzala: false,
+            koruma: None,
+            koruma_degisti: false,
         })
     });
 
@@ -838,6 +887,7 @@ fn main() -> Result<(), slint::PlatformError> {
     bagla!(on_bul_secenek, |ui, tur: SharedString| bul::secenek(&ui, &tur));
     bagla!(on_bul_degistir, |ui, yeni: SharedString| bul::degistir(&ui, &yeni));
     bagla!(on_bul_tumunu, |ui, yeni: SharedString| bul::tumunu_degistir(&ui, &yeni));
+    bagla!(on_karakter, |ui, tur: SharedString, deger: i32| bicim::islem(&ui, &tur, deger));
     bagla!(on_kaynakca, |ui, k: SharedString| match k.as_str() {
         "icindekiler" => kaynakca::icindekiler_ekle(&ui),
         "icindekiler-yenile" => kaynakca::icindekiler_yenile(&ui),
@@ -857,6 +907,15 @@ fn main() -> Result<(), slint::PlatformError> {
         _ => {}
     });
     bagla!(on_not_duzenle, |ui, sira: i32, bayt: i32| kaynakca::not_duzenle(&ui, sira, bayt));
+    bagla!(on_gorunum, |ui, ne: SharedString| gorunum::islem(&ui, &ne));
+    bagla!(on_baslik_sec, |ui, sira: i32| gorunum::baslik_sec(&ui, sira));
+    bagla!(on_cetvel_kenar, |ui, tur: SharedString, px: f32| gorunum::cetvel_kenar(&ui, &tur, px));
+    bagla!(on_koruma, |ui, ne: SharedString| koruma::islem(&ui, &ne));
+    bagla!(on_kr_tamam, |ui| koruma::tamam(&ui));
+    bagla!(on_kr_iptal, |ui| koruma::iptal(&ui));
+    bagla!(on_kr_ek, |ui, n: i32| koruma::ek(&ui, n));
+    bagla!(on_kr_kisi_sec, |ui, i: i32| koruma::kisi_sec(&ui, i));
+    bagla!(on_kr_kisi_sil, |ui, i: i32| koruma::kisi_sil(&ui, i));
     bagla!(on_kd_tamam, |ui| kaynakca::tamam(&ui));
     bagla!(on_kd_iptal, |ui| kaynakca::iptal(&ui));
     bagla!(on_kd_ek, |ui, n: i32| kaynakca::ek(&ui, n));

@@ -1,11 +1,11 @@
 //! Dosya biçimine göre açma/kaydetme.
 
 use std::fs::File;
-use std::io::{BufReader, BufWriter, Write};
+use std::io::{Cursor, Write};
 use std::path::{Path, PathBuf};
 
 use crate::belge::Belge;
-use crate::docx;
+use crate::{docx, kuantum, ofis_sifre};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Bicim {
@@ -22,39 +22,110 @@ impl Bicim {
     }
 }
 
-pub fn ac(yol: &Path) -> Result<Belge, String> {
-    let hata = |e: &dyn std::fmt::Display| format!("{} açılamadı: {e}", ad(yol));
-    match Bicim::yoldan(yol) {
-        Bicim::Metin => {
-            let bayt = std::fs::read(yol).map_err(|e| hata(&e))?;
-            Ok(Belge::duz_metinden(&String::from_utf8_lossy(&bayt)))
-        }
-        Bicim::Docx => {
-            let f = File::open(yol).map_err(|e| hata(&e))?;
-            docx::oku(BufReader::new(f)).map_err(|e| hata(&e))
+/// Kaydederken uygulanacak şifreleme.
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub enum Sifre {
+    #[default]
+    Yok,
+    /// Word uyumlu parola şifrelemesi (Agile, AES-256).
+    Parola(String),
+    /// Kişiye özel, kuantum dayanıklı (ML-KEM-768 + X25519).
+    Kisiler(Vec<kuantum::AcikAnahtar>),
+}
+
+pub struct Acilis {
+    pub belge: Belge,
+    pub sifre: Sifre,
+    /// Kişiye özel belgede anahtarı bende olmayan alıcılar.
+    pub eksik_alicilar: Vec<String>,
+    pub imza: Option<kuantum::ImzaDurumu>,
+}
+
+#[derive(Debug)]
+pub enum AcHata {
+    /// Belge parolayla şifreli; parola sorulmalı.
+    ParolaGerekli,
+    YanlisParola,
+    Diger(String),
+}
+
+impl std::fmt::Display for AcHata {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            AcHata::ParolaGerekli => write!(f, "Belge parolayla şifreli."),
+            AcHata::YanlisParola => write!(f, "Parola yanlış."),
+            AcHata::Diger(e) => write!(f, "{e}"),
         }
     }
 }
 
-/// Önce yanına geçici dosya yazar, sonra yerine taşır: yarıda kalan kayıt
-/// eski belgeyi bozmaz.
-pub fn kaydet(belge: &Belge, yol: &Path) -> Result<(), String> {
-    let hata = |e: &dyn std::fmt::Display| format!("{} kaydedilemedi: {e}", ad(yol));
-    let gecici = gecici_yol(yol);
-    let sonuc = (|| -> Result<(), String> {
-        let f = File::create(&gecici).map_err(|e| hata(&e))?;
-        match Bicim::yoldan(yol) {
-            Bicim::Metin => {
-                let mut w = BufWriter::new(f);
-                w.write_all(belge.duz_metin().as_bytes()).map_err(|e| hata(&e))?;
-                w.into_inner().map_err(|e| hata(&e.into_error()))?.sync_all().map_err(|e| hata(&e))
-            }
-            Bicim::Docx => {
-                let mut w = BufWriter::new(f);
-                docx::yaz(belge, &mut w).map_err(|e| hata(&e))?;
-                w.into_inner().map_err(|e| hata(&e.into_error()))?.sync_all().map_err(|e| hata(&e))
+pub fn ac(yol: &Path, parola: Option<&str>) -> Result<Acilis, AcHata> {
+    let hata = |e: &dyn std::fmt::Display| AcHata::Diger(format!("{} açılamadı: {e}", ad(yol)));
+    let bayt = std::fs::read(yol).map_err(|e| hata(&e))?;
+    let duz = |belge| Acilis { belge, sifre: Sifre::Yok, eksik_alicilar: Vec::new(), imza: None };
+    if Bicim::yoldan(yol) == Bicim::Metin && !ofis_sifre::sifreli_mi(&bayt) && !kuantum::kisiye_ozel_mi(&bayt) {
+        return Ok(duz(Belge::duz_metinden(&String::from_utf8_lossy(&bayt))));
+    }
+    let (paket, sifre, eksik) = if ofis_sifre::sifreli_mi(&bayt) {
+        let Some(p) = parola else { return Err(AcHata::ParolaGerekli) };
+        match ofis_sifre::coz(&bayt, p) {
+            Ok(paket) => (paket, Sifre::Parola(p.to_string()), Vec::new()),
+            Err(ofis_sifre::Hata::YanlisParola) => return Err(AcHata::YanlisParola),
+            Err(e) => return Err(hata(&e)),
+        }
+    } else if kuantum::kisiye_ozel_mi(&bayt) {
+        let ben = kuantum::kendi_anahtarim().ok_or_else(|| hata(&kuantum::Hata::AnahtarYok))?;
+        let paket = kuantum::coz(&bayt, &ben).map_err(|e| hata(&e))?;
+        // Yeniden kaydederken aynı alıcılara şifrelenir (anahtarı bende olanlar).
+        let bilinen: Vec<kuantum::AcikAnahtar> = std::iter::once(ben.acik()).chain(kuantum::kisiler()).collect();
+        let (mut alicilar, mut eksik) = (Vec::new(), Vec::new());
+        for (iz, ad, yazili) in kuantum::alicilar(&bayt).map_err(|e| hata(&e))? {
+            match bilinen.iter().find(|k| k.parmak_izi().replace(' ', "") == iz).cloned().or(yazili) {
+                Some(k) if !alicilar.contains(&k) => alicilar.push(k),
+                Some(_) => {}
+                None => eksik.push(ad),
             }
         }
+        (paket, Sifre::Kisiler(alicilar), eksik)
+    } else {
+        (bayt, Sifre::Yok, Vec::new())
+    };
+    let imza = kuantum::imza_dogrula(&paket);
+    let belge = docx::oku(Cursor::new(paket)).map_err(|e| hata(&e))?;
+    Ok(Acilis { belge, sifre, eksik_alicilar: eksik, imza })
+}
+
+/// Önce yanına geçici dosya yazar, sonra yerine taşır: yarıda kalan kayıt
+/// eski belgeyi bozmaz. İmza şifrelemeden önce atılır (açan doğrular).
+pub fn kaydet(belge: &Belge, yol: &Path, sifre: &Sifre, imzala: bool) -> Result<(), String> {
+    let hata = |e: &dyn std::fmt::Display| format!("{} kaydedilemedi: {e}", ad(yol));
+    let bayt = match Bicim::yoldan(yol) {
+        Bicim::Metin => {
+            if *sifre != Sifre::Yok || imzala {
+                return Err(hata(&"şifreleme ve imza yalnız Word belgesinde (.docx) olur"));
+            }
+            belge.duz_metin().into_bytes()
+        }
+        Bicim::Docx => {
+            let mut t = Cursor::new(Vec::new());
+            docx::yaz(belge, &mut t).map_err(|e| hata(&e))?;
+            let mut paket = t.into_inner();
+            if imzala {
+                let ben = kuantum::kendi_anahtarim().ok_or_else(|| hata(&"imzalamak için önce Koruma sekmesinden anahtar oluşturun"))?;
+                paket = kuantum::imzala(&paket, &ben).map_err(|e| hata(&e))?;
+            }
+            match sifre {
+                Sifre::Yok => paket,
+                Sifre::Parola(p) => ofis_sifre::sifrele(&paket, p),
+                Sifre::Kisiler(k) => kuantum::sifrele(&paket, k).map_err(|e| hata(&e))?,
+            }
+        }
+    };
+    let gecici = gecici_yol(yol);
+    let sonuc = (|| -> Result<(), String> {
+        let mut f = File::create(&gecici).map_err(|e| hata(&e))?;
+        f.write_all(&bayt).map_err(|e| hata(&e))?;
+        f.sync_all().map_err(|e| hata(&e))
     })();
     match sonuc {
         Ok(()) => std::fs::rename(&gecici, yol).map_err(|e| {
@@ -93,12 +164,22 @@ mod tests {
             Paragraf::yeni("gövde"),
         ]);
         let d = dizin.join("a.docx");
-        kaydet(&belge, &d).unwrap();
-        assert_eq!(ac(&d).unwrap().gorunen(), belge.gorunen());
+        kaydet(&belge, &d, &Sifre::Yok, false).unwrap();
+        assert_eq!(ac(&d, None).unwrap().belge.gorunen(), belge.gorunen());
+        // Parolayla.
+        let s = dizin.join("s.docx");
+        kaydet(&belge, &s, &Sifre::Parola("çok gizli".into()), false).unwrap();
+        assert!(matches!(ac(&s, None), Err(AcHata::ParolaGerekli)));
+        assert!(matches!(ac(&s, Some("yanlış")), Err(AcHata::YanlisParola)));
+        let a = ac(&s, Some("çok gizli")).unwrap();
+        assert_eq!(a.belge.gorunen(), belge.gorunen());
+        assert_eq!(a.sifre, Sifre::Parola("çok gizli".into()));
+        std::fs::remove_file(&s).unwrap();
         let t = dizin.join("a.txt");
-        kaydet(&belge, &t).unwrap();
+        kaydet(&belge, &t, &Sifre::Yok, false).unwrap();
+        assert!(kaydet(&belge, &t, &Sifre::Parola("x".into()), false).is_err());
         assert_eq!(std::fs::read_to_string(&t).unwrap(), "Başlık\ngövde\n");
-        assert_eq!(ac(&t).unwrap().paragraflar.len(), 2);
+        assert_eq!(ac(&t, None).unwrap().belge.paragraflar.len(), 2);
         // Geçici dosya kalmamalı.
         assert_eq!(std::fs::read_dir(&dizin).unwrap().count(), 2);
         std::fs::remove_dir_all(&dizin).unwrap();

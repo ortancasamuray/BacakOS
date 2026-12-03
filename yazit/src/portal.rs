@@ -87,3 +87,23 @@ pub fn metin_sec() -> Secim {
         sonuc(istek.send().await.and_then(|r| r.response()))
     })
 }
+
+fn anahtar_suzgeci() -> FileFilter {
+    FileFilter::new("Yazıt açık anahtarı (.yazit-anahtar)").glob("*.yazit-anahtar")
+}
+
+/// Bloklar: UI iş parçacığı dışında çağırın.
+pub fn anahtar_ac_sec() -> Secim {
+    calistir(async {
+        let istek = OpenFileRequest::default().title("Kişi ekle: açık anahtar dosyası").modal(true).filter(anahtar_suzgeci());
+        sonuc(istek.send().await.and_then(|r| r.response()))
+    })
+}
+
+/// Bloklar: UI iş parçacığı dışında çağırın.
+pub fn anahtar_kaydet_sec(onerilen_ad: &str) -> Secim {
+    calistir(async {
+        let istek = SaveFileRequest::default().title("Açık anahtarı dışa aktar").modal(true).current_name(onerilen_ad).filter(anahtar_suzgeci());
+        sonuc(istek.send().await.and_then(|r| r.response()))
+    })
+}

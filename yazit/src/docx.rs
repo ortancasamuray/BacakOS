@@ -96,7 +96,12 @@ pub fn oku<R: Read + Seek>(okuyucu: R) -> Result<Belge, Hata> {
     let bag = Baglam::paketten(&parcalar);
     let mut belge = oku_xml_ile(&govde, &stiller, &bag)?;
     resimleri_bagla(&mut belge, &parcalar);
+    if let Some(a) = metin("word/settings.xml") {
+        belge.koruma = koruma_oku(&a);
+    }
     if let Some(k) = belge.kaynak.as_mut() {
+        let mut parcalar = parcalar;
+        crate::kuantum::imzayi_ayikla(&mut parcalar);
         Rc::get_mut(k).expect("yeni kaynak").parcalar = parcalar;
     }
     Ok(belge)
@@ -559,6 +564,46 @@ fn ayarlara_zemin(ayarlar: &str) -> Option<String> {
         None => ayarlar.rfind("</")?,
     };
     Some(format!("{}<w:displayBackgroundShape/>{}", &ayarlar[..yer], &ayarlar[yer..]))
+}
+
+fn koruma_oku(ayarlar: &str) -> Option<crate::ofis_sifre::Koruma> {
+    let doc = Document::parse(ayarlar).ok()?;
+    let n = doc.root_element().children().find(|c| w(c, "documentProtection"))?;
+    crate::ofis_sifre::Koruma::oku(&n)
+}
+
+/// `w:settings` içinde `documentProtection`'dan önce gelebilen öğeler (şema sırası).
+const KORUMADAN_ONCE: [&str; 34] = [
+    "writeProtection", "view", "zoom", "removePersonalInformation", "removeDateAndTime", "doNotDisplayPageBoundaries",
+    "displayBackgroundShape", "printPostScriptOverText", "printFractionalCharacterWidth", "printFormsData", "embedTrueTypeFonts",
+    "embedSystemFonts", "saveSubsetFonts", "saveFormsData", "mirrorMargins", "alignBordersAndEdges", "bordersDoNotSurroundHeader",
+    "bordersDoNotSurroundFooter", "gutterAtTop", "hideSpellingErrors", "hideGrammaticalErrors", "activeWritingStyle", "proofState",
+    "formsDesign", "attachedTemplate", "linkStyles", "stylePaneFormatFilter", "stylePaneSortMethod", "documentType", "mailMerge",
+    "revisionView", "trackRevisions", "doNotTrackMoves", "doNotTrackFormatting",
+];
+
+/// Ayarlardaki belge korumasını değiştirir (`None`: kaldırır).
+fn ayarlara_koruma(ayarlar: &str, koruma: Option<&crate::ofis_sifre::Koruma>) -> Option<String> {
+    let doc = Document::parse(ayarlar).ok()?;
+    let kok = doc.root_element();
+    let mut s = ayarlar.to_string();
+    if let Some(eski) = kok.children().find(|c| w(c, "documentProtection")) {
+        s.replace_range(eski.range(), "");
+    }
+    let Some(k) = koruma else { return Some(s) };
+    let doc = Document::parse(&s).ok()?;
+    let kok = doc.root_element();
+    let yer = match kok.children().filter(|c| c.is_element()).find(|c| !KORUMADAN_ONCE.contains(&c.tag_name().name())) {
+        Some(c) => c.range().start,
+        None => s.rfind("</")?,
+    };
+    // Kök `w` önekini tanımlamıyorsa (olağan dışı) ad alanıyla yazılır.
+    let oge = if kok.lookup_prefix(W) == Some("w") {
+        k.xml()
+    } else {
+        k.xml().replacen("<w:documentProtection", r#"<w:documentProtection xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main""#, 1)
+    };
+    Some(format!("{}{}{}", &s[..yer], oge, &s[yer..]))
 }
 
 /// "w:document …" gibi bir açılış etiketinde öğe adının uzunluğu.
@@ -1474,7 +1519,8 @@ fn yaz_yeni<Y: Write + Seek>(belge: &Belge, yazici: Y) -> Result<(), Hata> {
             not_dosyalari.push((ad, x));
         }
     }
-    if belge.sayfa.renk.is_some() {
+    let ayarlar = yeni_ayarlar(belge);
+    if ayarlar.is_some() {
         iliskiler.push_str(r#"<Relationship Id="rIdAyar" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/settings" Target="settings.xml"/>"#);
         turler.push(AYARLAR_TURU.into());
     }
@@ -1488,8 +1534,8 @@ fn yaz_yeni<Y: Write + Seek>(belge: &Belge, yazici: Y) -> Result<(), Hata> {
         ("word/document.xml", govde),
     ];
     dosyalar.extend(not_dosyalari);
-    if belge.sayfa.renk.is_some() {
-        dosyalar.push(("word/settings.xml", AYARLAR_ZEMINLI.into()));
+    if let Some(a) = ayarlar {
+        dosyalar.push(("word/settings.xml", a));
     }
     for (ad, icerik) in dosyalar {
         zip.start_file(ad, secenek())?;
@@ -2225,15 +2271,28 @@ fn yaz_korumali<Y: Write + Seek>(belge: &Belge, k: &Kaynak, yazici: Y) -> Result
             }
         }
     }
-    if belge.sayfa.degisti && belge.sayfa.renk.is_some() {
+    let zemin = belge.sayfa.degisti && belge.sayfa.renk.is_some();
+    if zemin || belge.koruma_degisti {
         match metin("word/settings.xml") {
             Some(a) => {
-                if let Some(yeni) = ayarlara_zemin(&a) {
+                let mut yeni = a.clone();
+                if zemin {
+                    if let Some(y) = ayarlara_zemin(&yeni) {
+                        yeni = y;
+                    }
+                }
+                if belge.koruma_degisti {
+                    if let Some(y) = ayarlara_koruma(&yeni, belge.koruma.as_ref()) {
+                        yeni = y;
+                    }
+                }
+                if yeni != a {
                     degisen.insert("word/settings.xml", yeni);
                 }
             }
+            None if !zemin && belge.koruma.is_none() => {}
             None => {
-                yeni_parcalar.push(("word/settings.xml", AYARLAR_ZEMINLI.into()));
+                yeni_parcalar.push(("word/settings.xml", yeni_ayarlar(belge).unwrap_or_else(|| AYARLAR_ZEMINLI.into())));
                 tur_ekle.push(AYARLAR_TURU);
                 iliski_ekle.push(r#"<Relationship Id="rIdYazitAyar" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/settings" Target="settings.xml"/>"#);
             }
@@ -2345,6 +2404,25 @@ const BELGE_ILISKILER: &str = r#"<?xml version="1.0" encoding="UTF-8" standalone
 
 const AYARLAR_ZEMINLI: &str = r#"<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:settings xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:displayBackgroundShape/></w:settings>"#;
+
+/// Yeni belgenin ayarları (gerekmiyorsa `None`).
+fn yeni_ayarlar(belge: &Belge) -> Option<String> {
+    let zemin = belge.sayfa.renk.is_some();
+    if !zemin && belge.koruma.is_none() {
+        return None;
+    }
+    let mut ic = String::new();
+    if zemin {
+        ic.push_str("<w:displayBackgroundShape/>");
+    }
+    if let Some(k) = &belge.koruma {
+        ic.push_str(&k.xml());
+    }
+    Some(format!(
+        r#"<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:settings xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">{ic}</w:settings>"#
+    ))
+}
 
 const AYARLAR_TURU: &str = r#"<Override PartName="/word/settings.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.settings+xml"/>"#;
 
@@ -2829,6 +2907,33 @@ mod tests {
         assert!(zip::ZipArchive::new(Cursor::new(cikti.clone())).unwrap().by_name("word/footnotes.xml").is_err());
         let geri = ac_bayt(cikti);
         assert!(geri.paragraflar[0].metin.contains('i'));
+    }
+
+    #[test]
+    fn belge_korumasi_gidis_donus() {
+        use crate::ofis_sifre::Koruma;
+        // Yeni belge.
+        let mut b = ornek();
+        b.koruma = Some(Koruma::yeni("readOnly", "abc"));
+        let mut t = Cursor::new(Vec::new());
+        yaz(&b, &mut t).unwrap();
+        let geri = ac_bayt(t.into_inner());
+        assert!(geri.koruma.as_ref().unwrap().dogrula("abc"));
+        assert_eq!(geri.koruma.as_ref().unwrap().tur, "readOnly");
+        // Açılmış belgede kaldırma: ayarların geri kalanı korunur.
+        let mut g = geri.clone();
+        g.koruma = None;
+        g.koruma_degisti = true;
+        let mut t = Cursor::new(Vec::new());
+        yaz(&g, &mut t).unwrap();
+        let bayt = t.into_inner();
+        assert!(!parca_metin(&bayt, "word/settings.xml").contains("documentProtection"));
+        assert!(ac_bayt(bayt).koruma.is_none());
+        // Şema sırası: proofState'ten sonra, compat'tan önce.
+        let a = r#"<w:settings xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:zoom w:percent="100"/><w:proofState w:spelling="clean"/><w:defaultTabStop w:val="708"/></w:settings>"#;
+        let y = ayarlara_koruma(a, Some(&Koruma::yeni("forms", ""))).unwrap();
+        assert!(y.contains(r#"<w:proofState w:spelling="clean"/><w:documentProtection w:edit="forms" w:enforcement="1"/><w:defaultTabStop"#), "{y}");
+        assert_eq!(ayarlara_koruma(&y, None).unwrap(), a);
     }
 
     #[test]

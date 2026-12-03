@@ -8,9 +8,17 @@ BacakOS'un native kelime işlemcisi: Rust + Slint + BacakOsSDK. DesktopEditors'�
 - DOCX aç/kaydet (kendi okuyucu/yazıcısı; LibreOffice/Word gerekmez), TXT aç/kaydet
 - Paragraf stilleri: Normal, Başlık 1–3, Alıntı, Madde (DOCX'e gerçek madde listesi olarak yazılır)
 - Çizim sekmesi: kalem, fosforlu kalem (6 renk, 3 kalınlık), silgi, tümünü sil.
+- Biçim düğmeleri: yazı tipi, punto (büyüt/küçült), üstü çizili, üst/alt simge, yazı
+  rengi, vurgu rengi, büyük/küçük harf (Türkçe I/İ), biçimi temizle.
 - Bul ve değiştir (Ctrl+F): Türkçe büyük/küçük harf, tam sözcük, tümünü değiştir.
 - Kaynakça sekmesi: içindekiler tablosu, dipnot ve son not, köprü, yer imi, resim yazısı,
   çapraz referans, figürler tablosu (DOCX'te Word'ün kendi alanları).
+- Koruma sekmesi: parolayla şifreleme (Word/LibreOffice da açar: AES-256, SHA-512),
+  kişiye özel kuantum dayanıklı şifreleme (ML-KEM-768 + X25519, AES-256-GCM; yalnız
+  Yazıt açar), belgeyi koru (Word'ün düzenleme kısıtlaması), ML-DSA-65 sayısal imza.
+- Görüntüle sekmesi: gezinti (başlıklar paneli), yakınlaştırma, %100, sayfaya/genişliğe
+  sığdır, arayüz teması (sistem/açık/koyu), koyu belge, cetvel (kenar boşlukları
+  sürüklenir), durum çubuğu, şeridi sabitle, şeridin yeri. Seçimler ayarlarda saklanır.
 - Tasarım sekmesi: kenar boşlukları, dikey/yatay, sütunlar, kâğıt boyutu, sol/sağ girinti,
   öncesinde/sonrasında boşluk, satır numaraları, filigran, sayfa rengi.
   İzler paragrafa bağlıdır, metin akınca onunla kayar; DOCX'te Word'ün serbest

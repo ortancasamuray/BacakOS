@@ -61,6 +61,7 @@ pub fn imlec_koy(ui: &Uygulama, k: Konum, uzat: bool) {
 
 /// İmleci, seçim kutularını ve araç çubuğu durumunu Slint'e verir.
 pub fn imleci_goster(ui: &Uygulama) {
+    crate::gorunum::basliklari_guncelle(ui);
     struct Gosterim {
         m: std::rc::Rc<VecModel<crate::ParagrafVeri>>,
         satirlar: Vec<(usize, Vec<crate::SecimKutu>)>,
@@ -69,6 +70,8 @@ pub fn imleci_goster(ui: &Uygulama) {
         kutu: crate::duzen::Kutu,
         secim: bool,
         bicim: (bool, bool, bool),
+        /// Göstergeler (punto, yazı tipi, renk…) için imleçteki ya da seçimin ilk harfindeki biçim.
+        karakter: (Bicim, Stil),
     }
     let g = durum(|d| {
         let n = d.paragraflar.len();
@@ -89,6 +92,16 @@ pub fn imleci_goster(ui: &Uygulama) {
         } else {
             d.paragraflar[d.imlec.p].metin.len()
         };
+        let karakter = {
+            let p = &d.paragraflar[a.p];
+            let bc = if a == b {
+                d.yazi_bicimi.clone().unwrap_or_else(|| p.bicim_konumda(a.b))
+            } else {
+                let sonraki = p.metin[a.b.min(p.metin.len())..].chars().next().map_or(a.b, |c| a.b + c.len_utf8());
+                p.bicim_konumda(sonraki)
+            };
+            (bc, p.stil)
+        };
         // Araç çubuğundaki K/İ/A: seçimin tamamında ya da imleçte yazılacak biçim.
         let bicim = if a == b {
             let p = &d.paragraflar[a.p];
@@ -103,7 +116,7 @@ pub fn imleci_goster(ui: &Uygulama) {
             };
             (hepsi(&|bc, s| bc.kalin_mi(s)), hepsi(&|bc, s| bc.italik_mi(s)), hepsi(&|bc, _| bc.alti))
         };
-        Gosterim { m: d.model.clone(), satirlar, imlec: d.imlec, capa_b, kutu, secim: a != b, bicim }
+        Gosterim { m: d.model.clone(), satirlar, imlec: d.imlec, capa_b, kutu, secim: a != b, bicim, karakter }
     });
     for (i, kutular) in g.satirlar {
         if let Some(mut v) = g.m.row_data(i) {
@@ -122,6 +135,7 @@ pub fn imleci_goster(ui: &Uygulama) {
     ui.set_b_kalin(g.bicim.0);
     ui.set_b_italik(g.bicim.1);
     ui.set_b_alti(g.bicim.2);
+    crate::bicim::goster(ui, &g.karakter.0, g.karakter.1);
     ui.set_imlec_surum(ui.get_imlec_surum().wrapping_add(1));
     crate::tasarim::aralik_goster(ui);
     ui.set_imlecte_kopru(crate::kaynakca::imlecte_kopru());
@@ -129,7 +143,7 @@ pub fn imleci_goster(ui: &Uygulama) {
 }
 
 /// Seçimin paragraf başına bayt aralıkları.
-fn araliklar(d: &crate::Durum, a: Konum, b: Konum) -> Vec<(usize, std::ops::Range<usize>)> {
+pub(crate) fn araliklar(d: &crate::Durum, a: Konum, b: Konum) -> Vec<(usize, std::ops::Range<usize>)> {
     (a.p..=b.p)
         .map(|i| {
             let n = d.paragraflar[i].metin.len();
@@ -204,6 +218,19 @@ fn anliga_don(ui: &Uygulama, a: Anlik) {
     sayaci_guncelle(ui);
     crate::bul::yenile(ui);
     imleci_goster(ui);
+}
+
+/// Son kaydedilen hâle döner (korumalı belgede değişikliği geri çevirir).
+pub fn son_hale_don(ui: &Uygulama) {
+    let Some(mut a) = durum(|d| d.son.clone()) else { return };
+    let (degisik, imlec) = durum(|d| (d.degisik, d.imlec));
+    // İmleç olduğu yerde kalır (değişiklik öncesi anlıktaki yerine atlamaz).
+    let p = imlec.p.min(a.paragraflar.len().saturating_sub(1));
+    let k = Konum { p, b: crate::belge::sinira_cek(&a.paragraflar[p].metin, imlec.b.min(a.paragraflar[p].metin.len())) };
+    (a.imlec, a.capa) = (k, k);
+    anliga_don(ui, a);
+    durum(|d| d.degisik = degisik);
+    ui.set_degisik(degisik);
 }
 
 pub fn geri_al(ui: &Uygulama) {

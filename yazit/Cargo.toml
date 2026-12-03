@@ -18,6 +18,18 @@ image     = { version = "0.25", default-features = false, features = ["png", "jp
 chrono    = { version = "0.4", default-features = false, features = ["clock"] }
 parley    = "0.12"
 swash     = "0.2"
+ml-kem = "0.3.4"
+ml-dsa = "0.1.2"
+cfb = "0.16.0"
+aes = "0.9.4"
+sha2 = "0.11.3"
+hmac = "0.13.0"
+aes-gcm = "0.11.1"
+hkdf = "0.13.0"
+getrandom = "0.4.3"
+x25519-dalek = { version = "3.0.0", features = ["static_secrets"] }
+base64 = "0.22"
+sha1 = "0.10"
 
 [build-dependencies]
 bacak-sdk-slint = { path = "../BacakOsSDK/crates/bacak-sdk-slint", features = ["derleme"] }

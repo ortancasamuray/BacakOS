@@ -79,6 +79,81 @@ fn rgba(rgb: u32) -> [u8; 4] {
     [(rgb >> 16) as u8, (rgb >> 8) as u8, rgb as u8, 255]
 }
 
+thread_local! {
+    static KOYU: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+}
+
+/// "Koyu belge": yazı renklerinin açıklığı ters çevrilir (ton korunur),
+/// vurgu renkleri koyulaşır. Dosyadaki renkler değişmez.
+pub fn koyu_ayarla(koyu: bool) {
+    KOYU.with(|k| k.set(koyu));
+}
+
+fn koyu_mu() -> bool {
+    KOYU.with(|k| k.get())
+}
+
+fn hsl(rgb: u32) -> (f32, f32, f32) {
+    let [r, g, b, _] = rgba(rgb).map(|c| c as f32 / 255.0);
+    let (en, ek) = (r.max(g).max(b), r.min(g).min(b));
+    let l = (en + ek) / 2.0;
+    if en == ek {
+        return (0.0, 0.0, l);
+    }
+    let d = en - ek;
+    let s = if l > 0.5 { d / (2.0 - en - ek) } else { d / (en + ek) };
+    let h = if en == r {
+        (g - b) / d + if g < b { 6.0 } else { 0.0 }
+    } else if en == g {
+        (b - r) / d + 2.0
+    } else {
+        (r - g) / d + 4.0
+    };
+    (h / 6.0, s, l)
+}
+
+fn hsl_rgb(h: f32, s: f32, l: f32) -> u32 {
+    let ton = |p: f32, q: f32, mut t: f32| {
+        t = t.rem_euclid(1.0);
+        if t < 1.0 / 6.0 {
+            p + (q - p) * 6.0 * t
+        } else if t < 0.5 {
+            q
+        } else if t < 2.0 / 3.0 {
+            p + (q - p) * (2.0 / 3.0 - t) * 6.0
+        } else {
+            p
+        }
+    };
+    let (r, g, b) = if s == 0.0 {
+        (l, l, l)
+    } else {
+        let q = if l < 0.5 { l * (1.0 + s) } else { l + s - l * s };
+        let p = 2.0 * l - q;
+        (ton(p, q, h + 1.0 / 3.0), ton(p, q, h), ton(p, q, h - 1.0 / 3.0))
+    };
+    let c = |v: f32| (v.clamp(0.0, 1.0) * 255.0).round() as u32;
+    (c(r) << 16) | (c(g) << 8) | c(b)
+}
+
+/// Yazı rengi: koyu belgede açıklık ters (koyu gri yazı açık gri olur).
+fn yazi_rengi(rgb: u32) -> [u8; 4] {
+    if !koyu_mu() {
+        return rgba(rgb);
+    }
+    let (h, s, l) = hsl(rgb);
+    rgba(hsl_rgb(h, s, (1.0 - l).max(0.45)))
+}
+
+/// Vurgu (arka) rengi: koyu belgede koyulaşır, açık yazı okunur kalır.
+fn zemin_rengi(rgb: u32) -> [u8; 4] {
+    if !koyu_mu() {
+        return rgba(rgb);
+    }
+    let (h, s, l) = hsl(rgb);
+    rgba(hsl_rgb(h, s, l.min(0.32)))
+}
+
 /// (yazı tipi verisi, dizin, glif, boy, alt piksel, kalınlaştırma, eğiklik).
 type GlifAnahtari = (u64, u32, u32, u32, u8, bool, bool);
 
@@ -134,7 +209,7 @@ pub fn diz(p: &Paragraf, g: Gorunus, en: f32, yakinlik: f32, ekran: f32) -> Dizi
         let ilk = p.dilimler.first().map(|d| d.bicim.clone()).unwrap_or_default();
         b.push_default(StyleProperty::FontSize(g.boy));
         b.push_default(StyleProperty::LineHeight(LineHeight::FontSizeRelative(SATIR)));
-        b.push_default(StyleProperty::Brush(Firca { renk: rgba(g.renk), vurgu: [0; 4] }));
+        b.push_default(StyleProperty::Brush(Firca { renk: yazi_rengi(g.renk), vurgu: [0; 4] }));
         b.push_default(FontFamily::Source(aile(ilk.yazi_tipi.as_deref()).into()));
         let araliklar: Vec<_> = if bos {
             vec![(0..metin.len(), ilk)]
@@ -173,8 +248,8 @@ pub fn diz(p: &Paragraf, g: Gorunus, en: f32, yakinlik: f32, ekran: f32) -> Dizi
             if bc.ustu {
                 b.push(StyleProperty::Strikethrough(true), r.clone());
             }
-            let vurgu = bc.vurgu.and_then(|v| VURGULAR.get(v as usize)).map_or([0; 4], |(_, rgb, _)| rgba(*rgb));
-            let renk = bc.renk.or(kopru.then_some(0x0563C1)).map_or(rgba(g.renk), rgba);
+            let vurgu = bc.vurgu.and_then(|v| VURGULAR.get(v as usize)).map_or([0; 4], |(_, rgb, _)| zemin_rengi(*rgb));
+            let renk = yazi_rengi(bc.renk.or(kopru.then_some(0x0563C1)).unwrap_or(g.renk));
             if vurgu[3] != 0 || bc.renk.is_some() || kopru {
                 b.push(StyleProperty::Brush(Firca { renk, vurgu }), r.clone());
             }
@@ -536,6 +611,18 @@ mod tests {
 
     fn g() -> Gorunus {
         Gorunus { boy: 15.0, renk: 0x1a1c22 }
+    }
+
+    #[test]
+    fn koyu_belge_renkleri() {
+        assert_eq!(hsl_rgb(hsl(0x1565C0).0, hsl(0x1565C0).1, hsl(0x1565C0).2), 0x1565C0);
+        koyu_ayarla(true);
+        let y = yazi_rengi(0x1a1c22);
+        assert!(y[0] > 200 && y[2] > 200, "koyu yazı açılır: {y:?}");
+        let v = zemin_rengi(0xFFFF00);
+        assert!(v[0] < 180 && v[2] < 20, "sarı vurgu koyulaşır: {v:?}");
+        koyu_ayarla(false);
+        assert_eq!(yazi_rengi(0x1a1c22), rgba(0x1a1c22));
     }
 
     #[test]

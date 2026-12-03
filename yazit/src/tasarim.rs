@@ -105,6 +105,9 @@ pub fn uygula(ui: &Uygulama, tur: &str, deger: i32) {
                     (s.en, s.boy) = if yatay { (*boy, *en) } else { (*en, *boy) };
                 }
             }
+            // Cetvelden sürüklenen kenar (twip); yazı alanı en az 2 cm kalır.
+            "kenar-sol" => s.sol = (deger.max(0) as u32).min(s.en.saturating_sub(s.sag + 1134)),
+            "kenar-sag" => s.sag = (deger.max(0) as u32).min(s.en.saturating_sub(s.sol + 1134)),
             "satir-no" => s.satir_no = !s.satir_no,
             "sutun" => s.sutun = Sutun::hazir(deger.max(0) as usize, s.alan()),
             "renk" => s.renk = SAYFA_RENKLERI.get(deger as usize).copied(),

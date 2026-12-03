@@ -882,12 +882,16 @@ pub struct Belge {
     pub ust: Bilgi,
     pub alt: Bilgi,
     pub sayfa: Sayfa,
+    /// Word belge koruması (`w:documentProtection`).
+    pub koruma: Option<crate::ofis_sifre::Koruma>,
+    /// Koruma Yazıt'ta değişti: kayıtta ayarlar yeniden yazılır.
+    pub koruma_degisti: bool,
 }
 
 impl Default for Belge {
     /// Boş belge bile bir paragraf içerir: imlecin duracağı yer.
     fn default() -> Self {
-        Belge { paragraflar: vec![Paragraf::default()], kaynak: None, ust: Bilgi::default(), alt: Bilgi::default(), sayfa: Sayfa::default() }
+        Belge { paragraflar: vec![Paragraf::default()], kaynak: None, ust: Bilgi::default(), alt: Bilgi::default(), sayfa: Sayfa::default(), koruma: None, koruma_degisti: false }
     }
 }
 
@@ -896,7 +900,7 @@ impl Belge {
         if paragraflar.is_empty() {
             paragraflar.push(Paragraf::default());
         }
-        Belge { paragraflar, kaynak: None, ust: Bilgi::default(), alt: Bilgi::default(), sayfa: Sayfa::default() }
+        Belge { paragraflar, kaynak: None, ust: Bilgi::default(), alt: Bilgi::default(), sayfa: Sayfa::default(), koruma: None, koruma_degisti: false }
     }
 
     /// Görünen içerik (testlerde özgün XML'siz karşılaştırma için).
@@ -1046,76 +1050,6 @@ pub fn kelime_araligi(metin: &str, bayt: usize) -> (usize, usize) {
     (bas, son)
 }
 
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn bolme_ve_birlestirme() {
-        let kalin = Bicim { kalin: Some(true), ..Default::default() };
-        let p = Paragraf::bicimli("Merhaba dünya", kalin.clone());
-        let (a, b) = bol(&p, 8);
-        assert_eq!(a.metin, "Merhaba ");
-        assert_eq!(b.metin, "dünya");
-        assert_eq!(b.dilimler, vec![Dilim { uzunluk: 6, bicim: kalin }]);
-        let (c, yer) = birlestir(&a, &b);
-        assert_eq!(c, p);
-        assert_eq!(yer, 8);
-    }
-
-    #[test]
-    fn karakter_ortasindan_bolme() {
-        let p = Paragraf::yeni("ğü");
-        let (a, b) = bol(&p, 1); // 'ğ' iki bayt
-        assert_eq!(a.metin, "");
-        assert_eq!(b.metin, "ğü");
-    }
-
-    #[test]
-    fn basliktan_sonra_normal() {
-        let p = Paragraf { stil: Stil::Baslik1, hiza: Hiza::Orta, ..Paragraf::yeni("Giriş") };
-        let (a, b) = bol(&p, p.metin.len());
-        assert_eq!(a.stil, Stil::Baslik1);
-        assert_eq!(b.stil, Stil::Normal);
-        assert_eq!(b.hiza, Hiza::Sol);
-        // Başında Enter: başlık aşağı kayar, üstte normal boş satır.
-        let (ust, alt) = bol(&p, 0);
-        assert_eq!(ust.stil, Stil::Normal);
-        assert_eq!(alt, p);
-    }
-
-    #[test]
-    fn bos_paragrafa_birlestirme_alttakinin_bicimini_alir() {
-        let ust = Paragraf::default();
-        let alt = Paragraf { stil: Stil::Alinti, ..Paragraf::yeni("x") };
-        let (p, yer) = birlestir(&ust, &alt);
-        assert_eq!(p, alt);
-        assert_eq!(yer, 0);
-    }
-
-    #[test]
-    fn duz_metin_ve_sayac() {
-        let b = Belge::duz_metinden("\u{feff}bir iki\r\nüç\n");
-        assert_eq!(b.paragraflar.len(), 2);
-        assert_eq!(b.paragraflar[0].metin, "bir iki");
-        assert_eq!(b.sayac(), Sayac { kelime: 3, karakter: 9 });
-        assert_eq!(Belge::duz_metinden("").paragraflar.len(), 1);
-    }
-
-    #[test]
-    fn kelime_araligi_turkce() {
-        let m = "Merhaba güzel dünya.";
-        assert_eq!(kelime_araligi(m, 0), (0, 7));
-        assert_eq!(kelime_araligi(m, 10), (8, 14)); // "güzel" içinde (ü iki bayt)
-        assert_eq!(kelime_araligi(m, 7), (0, 7)); // kelime sonundaki boşluk
-        assert_eq!(&m[kelime_araligi(m, 18).0..kelime_araligi(m, 18).1], "dünya");
-        assert_eq!(kelime_araligi("  ", 1), (1, 1));
-        assert_eq!(kelime_araligi("", 0), (0, 0));
-    }
-}
-
-// ---------------------------------------------------------------- alanlar
-
 /// Özgün yer imi öğelerinden (`<w:bookmarkStart … w:name="ad"/>`) adlar.
 pub fn yer_imi_adlari(ogeler: &[String]) -> impl Iterator<Item = String> + '_ {
     ogeler.iter().filter(|e| e.contains("bookmarkStart")).filter_map(|e| {
@@ -1258,3 +1192,73 @@ pub fn alanlari_guncelle(paragraflar: &mut [Paragraf]) -> Vec<(usize, Vec<(usize
     }
     degisen
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn bolme_ve_birlestirme() {
+        let kalin = Bicim { kalin: Some(true), ..Default::default() };
+        let p = Paragraf::bicimli("Merhaba dünya", kalin.clone());
+        let (a, b) = bol(&p, 8);
+        assert_eq!(a.metin, "Merhaba ");
+        assert_eq!(b.metin, "dünya");
+        assert_eq!(b.dilimler, vec![Dilim { uzunluk: 6, bicim: kalin }]);
+        let (c, yer) = birlestir(&a, &b);
+        assert_eq!(c, p);
+        assert_eq!(yer, 8);
+    }
+
+    #[test]
+    fn karakter_ortasindan_bolme() {
+        let p = Paragraf::yeni("ğü");
+        let (a, b) = bol(&p, 1); // 'ğ' iki bayt
+        assert_eq!(a.metin, "");
+        assert_eq!(b.metin, "ğü");
+    }
+
+    #[test]
+    fn basliktan_sonra_normal() {
+        let p = Paragraf { stil: Stil::Baslik1, hiza: Hiza::Orta, ..Paragraf::yeni("Giriş") };
+        let (a, b) = bol(&p, p.metin.len());
+        assert_eq!(a.stil, Stil::Baslik1);
+        assert_eq!(b.stil, Stil::Normal);
+        assert_eq!(b.hiza, Hiza::Sol);
+        // Başında Enter: başlık aşağı kayar, üstte normal boş satır.
+        let (ust, alt) = bol(&p, 0);
+        assert_eq!(ust.stil, Stil::Normal);
+        assert_eq!(alt, p);
+    }
+
+    #[test]
+    fn bos_paragrafa_birlestirme_alttakinin_bicimini_alir() {
+        let ust = Paragraf::default();
+        let alt = Paragraf { stil: Stil::Alinti, ..Paragraf::yeni("x") };
+        let (p, yer) = birlestir(&ust, &alt);
+        assert_eq!(p, alt);
+        assert_eq!(yer, 0);
+    }
+
+    #[test]
+    fn duz_metin_ve_sayac() {
+        let b = Belge::duz_metinden("\u{feff}bir iki\r\nüç\n");
+        assert_eq!(b.paragraflar.len(), 2);
+        assert_eq!(b.paragraflar[0].metin, "bir iki");
+        assert_eq!(b.sayac(), Sayac { kelime: 3, karakter: 9 });
+        assert_eq!(Belge::duz_metinden("").paragraflar.len(), 1);
+    }
+
+    #[test]
+    fn kelime_araligi_turkce() {
+        let m = "Merhaba güzel dünya.";
+        assert_eq!(kelime_araligi(m, 0), (0, 7));
+        assert_eq!(kelime_araligi(m, 10), (8, 14)); // "güzel" içinde (ü iki bayt)
+        assert_eq!(kelime_araligi(m, 7), (0, 7)); // kelime sonundaki boşluk
+        assert_eq!(&m[kelime_araligi(m, 18).0..kelime_araligi(m, 18).1], "dünya");
+        assert_eq!(kelime_araligi("  ", 1), (1, 1));
+        assert_eq!(kelime_araligi("", 0), (0, 0));
+    }
+}
+
+// ---------------------------------------------------------------- alanlar

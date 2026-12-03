@@ -489,9 +489,10 @@ fn resim_veriden(r: &Resim) -> Option<Resim> {
 /// Başka bir belgenin içeriğini imlecin olduğu yere ekler. Paket bağları
 /// (stil, ilişki) taşınamadığından metin ve Yazıt'ın tanıdığı biçim alınır.
 pub fn dosyadan_metin(ui: &Uygulama, yol: &Path) {
-    let belge = match dosya::ac(yol) {
-        Ok(b) => b,
-        Err(e) => return bildir(ui, e),
+    let belge = match dosya::ac(yol, None) {
+        Ok(a) => a.belge,
+        Err(dosya::AcHata::ParolaGerekli) => return bildir(ui, "Bu belge parolayla şifreli: önce kendisini açın."),
+        Err(e) => return bildir(ui, e.to_string()),
     };
     let (mut atlanan, mut sade) = (0, 0);
     let mut yeniler: Vec<Paragraf> = Vec::new();
