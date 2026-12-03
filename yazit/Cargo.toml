@@ -30,6 +30,7 @@ getrandom = "0.4.3"
 x25519-dalek = { version = "3.0.0", features = ["static_secrets"] }
 base64 = "0.22"
 sha1 = "0.10"
+flate2 = "1"
 
 [build-dependencies]
 bacak-sdk-slint = { path = "../BacakOsSDK/crates/bacak-sdk-slint", features = ["derleme"] }
@@ -45,7 +46,7 @@ maintainer = "Bacak Desktop Project <bilgi@anadolupanteri.org.tr>"
 section = "editors"
 priority = "optional"
 depends = "$auto, libwayland-client0, libwayland-cursor0, libxkbcommon0"
-recommends = "xdg-desktop-portal"
+recommends = "xdg-desktop-portal, cups-client"
 assets = [
     ["target/release/yazit", "usr/bin/", "755"],
     ["paket/yazit.desktop", "usr/share/applications/", "644"],

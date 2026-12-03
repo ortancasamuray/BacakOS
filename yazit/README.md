@@ -19,6 +19,8 @@ BacakOS'un native kelime işlemcisi: Rust + Slint + BacakOsSDK. DesktopEditors'�
 - Görüntüle sekmesi: gezinti (başlıklar paneli), yakınlaştırma, %100, sayfaya/genişliğe
   sığdır, arayüz teması (sistem/açık/koyu), koyu belge, cetvel (kenar boşlukları
   sürüklenir), durum çubuğu, şeridi sabitle, şeridin yeri. Seçimler ayarlarda saklanır.
+- Yazdır (Ctrl+P): sayfa önizlemesi, yazıcı seçimi, kopya sayısı, sayfa aralığı, çift taraflı,
+  siyah-beyaz; PDF olarak kaydet. Yazıcıya CUPS (`lp`) ile gönderilir.
 - Tasarım sekmesi: kenar boşlukları, dikey/yatay, sütunlar, kâğıt boyutu, sol/sağ girinti,
   öncesinde/sonrasında boşluk, satır numaraları, filigran, sayfa rengi.
   İzler paragrafa bağlıdır, metin akınca onunla kayar; DOCX'te Word'ün serbest

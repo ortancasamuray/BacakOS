@@ -89,7 +89,7 @@ pub fn koyu_ayarla(koyu: bool) {
     KOYU.with(|k| k.set(koyu));
 }
 
-fn koyu_mu() -> bool {
+pub fn koyu_mu() -> bool {
     KOYU.with(|k| k.get())
 }
 
@@ -387,14 +387,20 @@ impl Dizim {
 
     /// Paragrafı fiziksel pikselde çizer (önceden çarpılmış RGBA).
     pub fn ciz(&self) -> slint::Image {
+        let (en, boy, veri) = self.piksel();
+        let buf = slint::SharedPixelBuffer::<slint::Rgba8Pixel>::clone_from_slice(&veri, en, boy);
+        slint::Image::from_rgba8_premultiplied(buf)
+    }
+
+    /// (en, boy, önceden çarpılmış RGBA) fiziksel pikselde.
+    pub fn piksel(&self) -> (u32, u32, Vec<u8>) {
         let en = (self.en * self.ekran).ceil().max(1.0) as u32;
         let boy = (self.boy * self.ekran).ceil().max(1.0) as u32;
         let mut tuval = Tuval { en, boy, veri: vec![0u8; (en * boy * 4) as usize] };
         if !self.bos {
             araclar(|a| self.ciz_icine(a, &mut tuval));
         }
-        let buf = slint::SharedPixelBuffer::<slint::Rgba8Pixel>::clone_from_slice(&tuval.veri, en, boy);
-        slint::Image::from_rgba8_premultiplied(buf)
+        (en, boy, tuval.veri)
     }
 
     fn ciz_icine(&self, a: &mut Araclar, t: &mut Tuval) {
@@ -458,6 +464,63 @@ impl Dizim {
             }
         }
     }
+}
+
+/// Biçimi tek parça düz yazı (yazdırmada üst/alt bilgi, nesne yazıları).
+pub struct DuzYazi<'a> {
+    pub metin: &'a str,
+    /// Mantıksal piksel.
+    pub boy: f32,
+    pub renk: u32,
+    pub kalin: bool,
+    pub italik: bool,
+    pub aile: Option<&'a str>,
+    pub hiza: Hiza,
+}
+
+/// Düz yazıyı dizer; `en` yoksa tek satır (ölçüsü kadar geniş).
+pub fn duz_diz(y: &DuzYazi, en: Option<f32>, ekran: f32) -> Dizim {
+    let bos = y.metin.is_empty();
+    let metin: &str = if bos { "\u{200b}" } else { y.metin };
+    let mut layout: Layout<Firca> = araclar(|a| {
+        let mut b = a.dizim.ranged_builder(&mut a.font, metin, ekran, true);
+        b.push_default(StyleProperty::FontSize(y.boy));
+        b.push_default(StyleProperty::LineHeight(LineHeight::FontSizeRelative(SATIR)));
+        b.push_default(StyleProperty::Brush(Firca { renk: rgba(y.renk), vurgu: [0; 4] }));
+        b.push_default(FontFamily::Source(aile(y.aile).into()));
+        if y.kalin {
+            b.push_default(StyleProperty::FontWeight(FontWeight::BOLD));
+        }
+        if y.italik {
+            b.push_default(StyleProperty::FontStyle(FontStyle::Italic));
+        }
+        b.build(metin)
+    });
+    layout.break_all_lines(en.map(|e| (e * ekran).max(1.0)));
+    let en = en.unwrap_or_else(|| layout.full_width() / ekran + 1.0);
+    let hiza = match y.hiza {
+        Hiza::Sol => Alignment::Start,
+        Hiza::Orta => Alignment::Center,
+        Hiza::Sag => Alignment::End,
+        Hiza::IkiYana => Alignment::Justify,
+    };
+    layout.align(hiza, AlignmentOptions::default());
+    let boy = layout.height() / ekran;
+    Dizim { layout, ekran, en, boy: boy.max(1.0), bos, uzunluk: metin.len() }
+}
+
+/// SVG yolunu `olcek` ile büyütüp alfa maskesi olarak çizer: (maske, sol, üst,
+/// en, boy). `cizgi` verilirse (yol biriminde kalınlık) kontur, yoksa dolgu.
+pub fn yol_maskesi(yol: &str, olcek: f32, cizgi: Option<f32>) -> (Vec<u8>, i32, i32, u32, u32) {
+    use swash::zeno::{Fill, Mask, Stroke};
+    let mut m = Mask::new(yol);
+    m.format(Format::Alpha).transform(Some(Transform::scale(olcek, olcek)));
+    match cizgi {
+        Some(k) => m.style(Stroke::new(k.max(0.1))),
+        None => m.style(Fill::NonZero),
+    };
+    let (veri, p) = m.render();
+    (veri, p.left, p.top, p.width, p.height)
 }
 
 /// Mantıksal piksel genişliği (büyük harf gibi tek parça yazılar için).
@@ -611,6 +674,17 @@ mod tests {
 
     fn g() -> Gorunus {
         Gorunus { boy: 15.0, renk: 0x1a1c22 }
+    }
+
+    #[test]
+    fn yol_maskesi_yeri() {
+        // 10..30 × 20..40 kare, 2 kat: 20..60 × 40..80.
+        let (m, sol, ust, en, boy) = yol_maskesi("M10 20 L30 20 L30 40 L10 40 Z", 2.0, None);
+        assert_eq!((sol, ust, en, boy), (20, 40, 40, 40));
+        assert!(m.iter().all(|a| *a == 255));
+        // Kontur kalınlığı da ölçeklenir: 1 birim → 2 piksel civarı.
+        let (_, _, _, en, _) = yol_maskesi("M0 0 L0 10", 2.0, Some(1.0));
+        assert!((2..=4).contains(&en), "{en}");
     }
 
     #[test]

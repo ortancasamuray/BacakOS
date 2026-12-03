@@ -5949,6 +5949,7 @@ dependencies = [
  "base64 0.22.1",
  "cfb",
  "chrono",
+ "flate2",
  "getrandom 0.4.3",
  "hkdf",
  "hmac",

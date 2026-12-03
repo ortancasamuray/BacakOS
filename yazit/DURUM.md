@@ -240,6 +240,21 @@ Euro-Office'teki Tasarım sekmesi örnek alındı.
   text/plain); ZIP açıklaması büyüyünce (~500 bayt) LibreOffice belgeyi açmıyor. Açarken
   doğrulanır; Yazıt'ın kaynak paketinden eski imza ayıklanır. Şifreleme imzadan sonra.
 
+## Yazdır (0.1.0-16)
+
+- `src/yazdir.rs`. Yazıt ekranda sayfalamadığından sayfa bölme burada: her paragraf sayfa
+  eninde bir bloğa çizilir (ekranla aynı dizim, 200 dpi), satır aralarından bölünür;
+  resim, şekil, grafik bölünmez; sayfa sonu yeni sayfa açar. Üst/alt bilgi ve sayfa
+  numarası ("Sayfa 1 / N" için iki geçiş), filigran, satır numaraları, kalem/fosforlu izleri,
+  dipnot ve son notlar (ekrandaki gibi belgenin sonunda) basılır. Koyu belge açıkken de
+  çıktı açık renklidir; sayfa rengi basılmaz (Word'ün varsayılanı).
+- Sayfalar resim olarak PDF'e girer (FlateDecode RGB, kendi PDF yazıcımız; metin seçilemez).
+  Önizleme yalnız gösterilen sayfa için sıkıştırılmış veriden açılır (bellek).
+- Yazıcılar `lpstat -e`/`-d` (LC_ALL=C) arka planda; gönderme `lp -d … -n … -t …`,
+  `-o sides=two-sided-long-edge`, `-o print-color-mode=monochrome`. CUPS yoksa yalnız
+  "PDF olarak kaydet" (portal, yoksa yol penceresi). Paket `cups-client`'ı önerir.
+- Tablolar Yazıt'ta düzenlenemediği için düz metin önizlemesiyle basılır.
+
 ## Görüntüle sekmesi (0.1.0-15)
 
 - `src/gorunum.rs`, Euro-Office'in Görünüm sekmesi örnek alındı. Gezinti: solda başlıklar

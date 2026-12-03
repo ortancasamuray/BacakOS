@@ -58,13 +58,7 @@ pub fn goster(ui: &Uygulama) {
         Some(f) => {
             ui.set_filigran(f.metin.as_str().into());
             ui.set_filigran_capraz(f.capraz);
-            // Yazı sayfanın eninin (çaprazda köşegenin) büyük kısmını kaplasın.
-            let (en, boy) = (px(s.en), px(s.boy));
-            let alan = if f.capraz { en.hypot(boy) * 0.6 } else { en * 0.8 };
-            let olcu = crate::duzen::olc(&f.metin, 100.0, true).max(1.0);
-            let punto = (alan / olcu * 100.0).clamp(20.0, 200.0);
-            let aci = if f.capraz { 45.0 } else { 0.0 };
-            ui.set_filigran_yol(crate::duzen::yazi_yolu(&f.metin, punto, (en / 2.0, boy / 2.0), aci).into());
+            ui.set_filigran_yol(filigran_yolu(&s, f).into());
         }
         None => ui.set_filigran("".into()),
     }
@@ -80,6 +74,18 @@ pub fn goster(ui: &Uygulama) {
         }
     }
     crate::cizim::yenile_iste();
+}
+
+/// Filigranın sayfadaki yolu (mantıksal piksel, sayfanın sol üstünden).
+pub fn filigran_yolu(s: &crate::belge::Sayfa, f: &crate::belge::Filigran) -> String {
+    let px = |t: u32| t as f32 / TWIP;
+    // Yazı sayfanın eninin (çaprazda köşegenin) büyük kısmını kaplasın.
+    let (en, boy) = (px(s.en), px(s.boy));
+    let alan = if f.capraz { en.hypot(boy) * 0.6 } else { en * 0.8 };
+    let olcu = crate::duzen::olc(&f.metin, 100.0, true).max(1.0);
+    let punto = (alan / olcu * 100.0).clamp(20.0, 200.0);
+    let aci = if f.capraz { 45.0 } else { 0.0 };
+    crate::duzen::yazi_yolu(&f.metin, punto, (en / 2.0, boy / 2.0), aci)
 }
 
 /// Şeritteki seçim. `deger` menüdeki sıra (-1: kaldır).

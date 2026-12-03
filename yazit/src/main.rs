@@ -20,6 +20,7 @@ mod nesne;
 mod portal;
 mod uzun_bas;
 mod yazim;
+mod yazdir;
 
 use std::cell::RefCell;
 use std::path::{Path, PathBuf};
@@ -52,6 +53,8 @@ enum YolModu {
     AnahtarAl,
     /// Açık anahtarımı dışa aktar.
     AnahtarVer,
+    /// Yazdır penceresinden PDF olarak kaydet.
+    Pdf,
 }
 
 /// Belge bir anlık görüntüsü (geri al).
@@ -134,7 +137,7 @@ fn durum<R>(f: impl FnOnce(&mut Durum) -> R) -> R {
 
 /// Metin alanının genişliği (mantıksal piksel, yakınlık 1): sayfanın yazı
 /// alanından paragrafın girintileri (Slint satırıyla aynı hesap) düşülür.
-fn metin_eni(p: &Paragraf) -> f32 {
+pub(crate) fn metin_eni(p: &Paragraf) -> f32 {
     let mut en = tasarim::metin_alani();
     if p.tur == Tur::Kilitli || (p.tur == Tur::Blok && p.blok == BlokTuru::Genel) {
         en -= 16.0;
@@ -156,7 +159,7 @@ fn metin_eni(p: &Paragraf) -> f32 {
 }
 
 /// Büyük harf sütunu (yakınlık 1).
-fn harf_eni(p: &Paragraf) -> f32 {
+pub(crate) fn harf_eni(p: &Paragraf) -> f32 {
     if p.buyuk == 0 || p.harf.is_empty() {
         return 0.0;
     }
@@ -169,7 +172,7 @@ fn metinli(p: &Paragraf) -> bool {
     !(p.tur == Tur::Blok && p.blok != BlokTuru::Genel)
 }
 
-fn dizim_kur(p: &Paragraf, yakinlik: f32, ekran: f32) -> Option<duzen::Dizim> {
+pub(crate) fn dizim_kur(p: &Paragraf, yakinlik: f32, ekran: f32) -> Option<duzen::Dizim> {
     if !metinli(p) {
         return None;
     }
@@ -715,6 +718,7 @@ fn secici_ac(ui: &Uygulama, mod_: YolModu) {
         return;
     }
     let onerilen = durum(|d| d.yol.as_deref().map(dosya::ad)).unwrap_or_else(|| "Adsız belge.docx".into());
+    let pdf_adi = yazdir::onerilen_pdf_adi();
     let zayif = ui.as_weak();
     std::thread::spawn(move || {
         let secim = match mod_ {
@@ -724,6 +728,7 @@ fn secici_ac(ui: &Uygulama, mod_: YolModu) {
             YolModu::Metin => portal::metin_sec(),
             YolModu::AnahtarAl => portal::anahtar_ac_sec(),
             YolModu::AnahtarVer => portal::anahtar_kaydet_sec(&koruma::onerilen_anahtar_adi()),
+            YolModu::Pdf => portal::pdf_kaydet_sec(&pdf_adi),
         };
         let _ = zayif.upgrade_in_event_loop(move |ui| {
             durum(|d| d.secici_acik = false);
@@ -747,6 +752,7 @@ fn yol_penceresi(ui: &Uygulama, mod_: YolModu) {
             YolModu::Metin => ev.join("Belgeler/"),
             YolModu::Ac | YolModu::AnahtarAl => ev.join(""),
             YolModu::AnahtarVer => ev.join(koruma::onerilen_anahtar_adi()),
+            YolModu::Pdf => ev.join(yazdir::onerilen_pdf_adi()),
         }
     });
     ui.set_yol_basligi(
@@ -757,6 +763,7 @@ fn yol_penceresi(ui: &Uygulama, mod_: YolModu) {
             YolModu::Metin => "Dosyadan metin",
             YolModu::AnahtarAl => "Kişi ekle: açık anahtar dosyası",
             YolModu::AnahtarVer => "Açık anahtarı dışa aktar",
+            YolModu::Pdf => "PDF olarak kaydet",
         }
         .into(),
     );
@@ -772,6 +779,7 @@ fn yol_secildi(ui: &Uygulama, mod_: YolModu, yol: PathBuf) {
         YolModu::Metin => ekle::dosyadan_metin(ui, &yol),
         YolModu::AnahtarAl => koruma::kisi_ekle_yoldan(ui, &yol),
         YolModu::AnahtarVer => koruma::anahtar_ver_yola(ui, &yol),
+        YolModu::Pdf => yazdir::pdf_yola(ui, &yol),
     }
 }
 
@@ -782,7 +790,7 @@ fn yol_onay(ui: &Uygulama, metin: &str) {
     }
     let yol = genislet(metin);
     let mod_ = durum(|d| d.yol_modu);
-    if !matches!(mod_, YolModu::Kaydet | YolModu::AnahtarVer) && !yol.is_file() {
+    if !matches!(mod_, YolModu::Kaydet | YolModu::AnahtarVer | YolModu::Pdf) && !yol.is_file() {
         bildir(ui, format!("Dosya bulunamadı: {}", yol.display()));
         return;
     }
@@ -908,6 +916,7 @@ fn main() -> Result<(), slint::PlatformError> {
     });
     bagla!(on_not_duzenle, |ui, sira: i32, bayt: i32| kaynakca::not_duzenle(&ui, sira, bayt));
     bagla!(on_gorunum, |ui, ne: SharedString| gorunum::islem(&ui, &ne));
+    bagla!(on_yazdir, |ui, ne: SharedString| yazdir::islem(&ui, &ne));
     bagla!(on_baslik_sec, |ui, sira: i32| gorunum::baslik_sec(&ui, sira));
     bagla!(on_cetvel_kenar, |ui, tur: SharedString, px: f32| gorunum::cetvel_kenar(&ui, &tur, px));
     bagla!(on_koruma, |ui, ne: SharedString| koruma::islem(&ui, &ne));

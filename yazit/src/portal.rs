@@ -107,3 +107,15 @@ pub fn anahtar_kaydet_sec(onerilen_ad: &str) -> Secim {
         sonuc(istek.send().await.and_then(|r| r.response()))
     })
 }
+
+/// Bloklar: UI iş parçacığı dışında çağırın.
+pub fn pdf_kaydet_sec(onerilen_ad: &str) -> Secim {
+    calistir(async {
+        let istek = SaveFileRequest::default()
+            .title("PDF olarak kaydet")
+            .modal(true)
+            .current_name(onerilen_ad)
+            .filter(FileFilter::new("PDF belgesi (.pdf)").glob("*.pdf"));
+        sonuc(istek.send().await.and_then(|r| r.response()))
+    })
+}
