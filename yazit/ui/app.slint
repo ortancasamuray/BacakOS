@@ -14,9 +14,11 @@ import { CizimParca, CizimYazi, CizgiVeri, SecimKutu, SutunAlani, SatirYeri, Par
 export { CizimParca, CizimYazi, CizgiVeri, SecimKutu, SutunAlani, SatirYeri, ParagrafVeri, BaslikVeri, KisiVeri, DpYer, DpOge, NotVeri, Aralik, Kagit, Simge, Yazit, BelgeSekmesi }
 import { HesapTablosu, Tablo, HtHucre, HtKutu, HtBaslik, HtIslev } from "tablo.slint";
 export { Tablo, HtHucre, HtKutu, HtBaslik, HtIslev }
+import { SunumBolumu, SunumArayuz, SnSlayt, SnTutamac, SnIz, SnSekil, SnTema, SnRozet, SnVeriSatiri, SnKatman } from "sunum.slint";
+export { SunumArayuz, SnSlayt, SnTutamac, SnIz, SnSekil, SnTema, SnRozet, SnVeriSatiri, SnKatman }
 
 export component Uygulama inherits BacakPencere {
-    title: Yazit.baslangic ? "Yazıt" : Yazit.bolum == 1 ? (Tablo.degisik ? "• " : "") + Tablo.dosya-adi + " — Yazıt" : (root.degisik ? "• " : "") + root.dosya-adi + " — Yazıt";
+    title: Yazit.baslangic ? "Yazıt" : Yazit.bolum == 2 ? (SunumArayuz.degisik ? "• " : "") + SunumArayuz.dosya-adi + " — Yazıt" : Yazit.bolum == 1 ? (Tablo.degisik ? "• " : "") + Tablo.dosya-adi + " — Yazıt" : (root.degisik ? "• " : "") + root.dosya-adi + " — Yazıt";
     preferred-width: 1000px;
     preferred-height: 760px;
     min-width: 520px;
@@ -1936,6 +1938,15 @@ export component Uygulama inherits BacakPencere {
         }
     }
 
+    // ------------------------------------------------ Sunum bölümü
+    if Yazit.bolum == 2: SunumBolumu {
+        cubuk-altta: root.cubuk-altta;
+        cubuk-konum(altta) => {
+            root.cubuk-altta = altta;
+            root.cubuk-konum(altta);
+        }
+    }
+
     // ------------------------------------------------ açılış seçimi
     if Yazit.baslangic: Rectangle {
         background: BacakTema.yuzey;
@@ -1971,6 +1982,12 @@ export component Uygulama inherits BacakPencere {
                     baslik: "Hesap Tablosu";
                     aciklama: "Not çizelgesi, hesap (XLSX, CSV)";
                     tiklandi => { Yazit.yeni-sekme(1); }
+                }
+                BaslangicKarti {
+                    simge: Simge.sunum;
+                    baslik: "Sunum";
+                    aciklama: "Ders sunusu, slayt (PPTX, ODP)";
+                    tiklandi => { Yazit.yeni-sekme(2); }
                 }
             }
             HorizontalLayout {

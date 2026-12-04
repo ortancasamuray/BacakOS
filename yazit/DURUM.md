@@ -240,6 +240,82 @@ Euro-Office'teki Tasarım sekmesi örnek alındı.
   text/plain); ZIP açıklaması büyüyünce (~500 bayt) LibreOffice belgeyi açmıyor. Açarken
   doğrulanır; Yazıt'ın kaynak paketinden eski imza ayıklanır. Şifreleme imzadan sonra.
 
+## Sunum, 3. adım (0.1.0-24)
+
+- Model: `Nesne.animler: Vec<Anim>` (sınıf Giriş/Vurgu/Çıkış, `Efekt`, slayt geneli `sira`,
+  `Tetik` Tik/Birlikte/Sonra, gecikme, süre ms); `Slayt::adimlar()` tıklama adımlarına böler ve
+  her öğenin başlangıcını hesaplar (Birlikte: öncekinin tabanı, Sonra: adımda o ana dek en geç
+  biten; ilk öğe tıklamasızsa adım `oto`), `Slayt::gorunurluk(n)` n adım sonrası görünürlük.
+  `Slayt.otomatik` (ms). `Hucre.birlesik`/`ortulu`; `Tablo::birlestir/coz/koken/kapsam/komsu`,
+  satır/sütun ekle-sil birleşimleri kaydırır/büyütür/küçültür (kök silinirse alta geçer).
+- PPTX: animasyon `p:timing` tıklama par'ı → öğe başına alt par (taban gecikme) → efekt cTn
+  (presetClass entr/emph/exit, presetID 1/10/2/53, 26/8/32/35; nodeType click/with/afterEffect);
+  oto adım `onBegin`. Okurken süre davranışların gecikme + dur × autoRev × repeatCount en uzunu.
+  `p:transition advTm`; hücrede `gridSpan`/`rowSpan`, örtülü `hMerge`/`vMerge`.
+- ODP: `anim:par` adım → alt par (`smil:begin` taban) → efekt (`presentation:node-type`,
+  `preset-class` entrance/emphasis/exit, ooo-*-*); sayfa stilinde `transition-type="automatic"`
+  + `presentation:duration` (PT…S); hücrede `number-rows/columns-spanned`, `covered-table-cell`.
+- Sunum kipi: adım oynarken her nesne ayrı katman: tek nesne çizimi alfa kutusuna kırpılır,
+  yazılım çizici dönüşüm desteklemediğinden ölçek x/y/en/boy ile, döndürme Rust'ta
+  (`Tuval::donmus`, 2°'lik kovalarda önbellek). Katmanın hali o ana dek başlamış son
+  animasyondan (`anim_hali`: saydamlık, kayma, ölçek, açı). Otomatik ilerleme `Sunus.bekle`,
+  aynı 15 ms zamanlayıcıda.
+- Doğrulama: model testleri (adım zamanları, görünürlük, birleştirme + satır/sütun ekle-sil);
+  PPTX/ODP gidiş-dönüşü üç sınıf, üç tetik, gecikme/süre, otomatik süre ve birleşik hücrelerle;
+  Xephyr'de vurgu/çıkış ekleme, rozetler, otomatik ilerlemeyle sunum (Dön döndürmesi görüldü),
+  hücre birleştirme, PPTX ve uygulamadan ODP kaydedip yeniden açma denendi.
+
+## Sunum, 2. adım (0.1.0-23)
+
+- Model: `Slayt.notlar`, `Slayt.gecis` (5 tür + ms), `Nesne.giris` (4 tür + sıra; aynı sıra =
+  aynı tık), `Tur::Grafik(Rc<Grafik>)` (tür, başlık, kategoriler, seriler, dilim renkleri,
+  gösterge, yazı rengi), `Tablo.kenar` ve satır/sütun ekle-sil, `Tablo::yeni` (tema renkleriyle).
+- PPTX: grafik `ppt/charts/chartN.xml` (değer önbellekleri + gömülü XLSX, `tablo::xlsx::yaz`),
+  notlar `notesSlideN` + tek `notesMaster` (+ theme2), geçiş `mc:AlternateContent` içinde
+  `p14:dur`, animasyon `p:timing` mainSeq (presetID 1/10/2/53) + `bldP`. Okurken Medium Style 2
+  tablo stilleri, lnL/lnR/lnT/lnB kenarları, `cNvPr` kimlikleri (gruplarda grup kimliği).
+- ODP: grafik `Object N/content.xml` (local-table), notlar `presentation:notes`, geçiş
+  `smil:type/subtype` + `presentation:transition-speed`/`smil:dur`, animasyon `anim:par`
+  (`presentation:preset-id` ooo-entrance-*), hedef `draw:id`/`xml:id`; kenarlık `fo:border` pt.
+- Çizim: `Secenek.saklanan` (henüz gelmemiş nesneler), `Secenek.yalniz` (tek nesne saydam
+  zeminde: animasyon katmanı), `Secenek.hucre` (düzenlenen hücrenin yazısı gizli), grafik çizimi
+  (eksen adımı 1/2/5, ondalık virgül, pasta yüzdeleri).
+- Arayüz: Geçişler/Animasyonlar sekmeleri, bağlama göre Tablo/Grafik sekmesi, tablo ızgara
+  seçici, grafik türü kartları, grafik veri penceresi (taslak `Hal.veri`, Tamam'da tek geri alma
+  adımı), not alanı (ilk tuşta bir geri alma kaydı), sunumda adım sayacı (`Sunus.adim`),
+  `slint::Timer` ile 15 ms kareler; geçişte eski/yeni resim kırpma-kaydırma-saydamlık, animasyonda
+  ayrı katman resmi (saydamlık, alttan kayma, merkezden büyüme).
+- Doğrulama: PPTX/ODP gidiş-dönüş testleri notları, geçişi, animasyon sırasını, grafikleri ve
+  tablo kenarlarını karşılaştırır; Xephyr'de tablo ekleme/hücre yazma/satır-sütun/renk, grafik
+  ekleme ve veri düzenleme, tür değiştirme, geçiş ve animasyon seçimi, sunumda solma/uçma/itme,
+  sunumda notlar, PPTX kaydedip yeniden açma denendi. PowerPoint/Impress'te açılış denenmedi.
+
+## Sunum, 1. adım (0.1.0-22)
+
+- `src/sunum/`: `model.rs` (EMU ölçülü Sunum/Slayt/Nesne/Yazi/Paragraf/Dilim/Biçim, hazır
+  yerleşimler, 6 tema, HSL), `sekil.rs` (M/L/C/Z yolu, 18+ hazır şekil `prst` adlarıyla, döndürme/
+  çevirme dönüşümü, birim kare SVG okuma/yazma), `ciz.rs` (kendi RGBA tuvali; şekil maskeleri
+  `duzen::yol_maskesi`, resim çift doğrusal + kırpma + döndürme, yazı `duzen::zengin_diz` ile
+  paragraf paragraf, madde/numara, dikey hiza, sığdırma ölçeği, dikey yazı, tablo, ipucu),
+  `pptx.rs` (oku: ana slayt/yerleşim/yer tutucu kalıtımı, txStyles, clrMap, tema renk
+  değiştiricileri, p:style, grpSp, custGeom, a:tbl, mc:Fallback; yaz: tek ana slayt + tek yerleşim,
+  her değer açık), `odp.rs` (oku: stil kalıtımı, ana sayfa, draw:transform, listeler, tablolar,
+  enhanced-path; yaz: otomatik stiller, enhanced-path ile şekiller), `mod.rs` (arayüz).
+- Düzenleme: etkin slayt `alan` ölçüsünde çizilir; seçim çerçevesi Rust'tan döndürülmüş yol,
+  tutamaçlar nokta modeli (yerinde güncellenir: yeniden kurulsa sürükleme kopar). Yazı düzenlerken
+  slayttaki yazı gizlenir, üstüne TextInput konur; bitince değişmeyen paragraflar biçimini korur.
+- Geri al: her değişiklikten önce sunu anlığı (resimler Rc, ucuz), 100 adım.
+- Sunum kipi: `set_fullscreen`, slayt pencereye sığdırılır, mürekkep 1000 genişlikli görünüm
+  kutusunda Path'ler (slayt başına, oturumluk).
+- PDF: gizli olmayan slaytlar 1920 px çizilip `yazdir::pdf` ile.
+- Sekmeler: `sekme::Tur::Sunum`, `BelgeSekmesi.tur` (0/1/2), `Yazit.bolum == 2`; açılışta üçüncü
+  kart, `--sunum`, .desktop eylemi ve MIME türleri. Dosya penceresi: `SunumKaydet` (pptx, odp),
+  `SunumPdf`, `SunumResim`, `SunumArka`.
+- Doğrulama: sekiz birim testi (PPTX/ODP gidiş-dönüş, renk değiştirici, çizim, boyutlama,
+  PDF); OnlyOffice örnek sunusu ve LibreOffice ODP şablonları okunup çizildi; Xephyr'de
+  ekleme, yazma, döndürme, boyutlama, geri alma, tema, sekme geçişi, sunum ve kalem denendi.
+  PowerPoint/Impress'te açılış denenmedi (Impress kurulu değil).
+
 ## Belge sekmeleri (0.1.0-21)
 
 - `src/sekme.rs`: sekme listesi; etkin sekmenin belgesi bölümün canlı durumunda (`Durum` /

@@ -509,6 +509,71 @@ pub fn duz_diz(y: &DuzYazi, en: Option<f32>, ekran: f32) -> Dizim {
     Dizim { layout, ekran, en, boy: boy.max(1.0), bos, uzunluk: metin.len() }
 }
 
+/// Çok biçimli yazının bir parçası (slayt yazıları). Renk olduğu gibi
+/// kullanılır (koyu belge dönüşümü yok).
+pub struct ZenginDilim<'a> {
+    pub metin: &'a str,
+    /// Mantıksal piksel.
+    pub boy: f32,
+    pub renk: u32,
+    pub kalin: bool,
+    pub italik: bool,
+    pub alti: bool,
+    pub ustu: bool,
+    pub aile: Option<&'a str>,
+}
+
+/// Dilimleri tek paragraf olarak dizer; `satir` satır yüksekliği katsayısı.
+pub fn zengin_diz(dilimler: &[ZenginDilim], hiza: Hiza, en: Option<f32>, satir: f32, ekran: f32) -> Dizim {
+    let metin: String = dilimler.iter().map(|d| d.metin).collect();
+    let bos = metin.is_empty();
+    let metin = if bos { "\u{200b}".to_string() } else { metin };
+    let ilk = dilimler.first();
+    let mut layout: Layout<Firca> = araclar(|a| {
+        let mut b = a.dizim.ranged_builder(&mut a.font, &metin, ekran, true);
+        b.push_default(StyleProperty::FontSize(ilk.map_or(16.0, |d| d.boy)));
+        b.push_default(StyleProperty::LineHeight(LineHeight::FontSizeRelative(satir)));
+        b.push_default(StyleProperty::Brush(Firca { renk: rgba(ilk.map_or(0, |d| d.renk)), vurgu: [0; 4] }));
+        b.push_default(FontFamily::Source(aile(ilk.and_then(|d| d.aile)).into()));
+        let mut bas = 0;
+        for d in dilimler {
+            let r = bas..bas + d.metin.len();
+            bas = r.end;
+            if r.is_empty() {
+                continue;
+            }
+            b.push(StyleProperty::FontSize(d.boy), r.clone());
+            b.push(StyleProperty::Brush(Firca { renk: rgba(d.renk), vurgu: [0; 4] }), r.clone());
+            b.push(FontFamily::Source(aile(d.aile).into()), r.clone());
+            if d.kalin {
+                b.push(StyleProperty::FontWeight(FontWeight::BOLD), r.clone());
+            }
+            if d.italik {
+                b.push(StyleProperty::FontStyle(FontStyle::Italic), r.clone());
+            }
+            if d.alti {
+                b.push(StyleProperty::Underline(true), r.clone());
+            }
+            if d.ustu {
+                b.push(StyleProperty::Strikethrough(true), r.clone());
+            }
+        }
+        b.build(&metin)
+    });
+    layout.break_all_lines(en.map(|e| (e * ekran).max(1.0)));
+    let en = en.unwrap_or_else(|| layout.full_width() / ekran + 1.0);
+    let hiza = match hiza {
+        Hiza::Sol => Alignment::Start,
+        Hiza::Orta => Alignment::Center,
+        Hiza::Sag => Alignment::End,
+        Hiza::IkiYana => Alignment::Justify,
+    };
+    layout.align(hiza, AlignmentOptions::default());
+    let boy = layout.height() / ekran;
+    let uzunluk = metin.len();
+    Dizim { layout, ekran, en, boy: boy.max(1.0), bos, uzunluk }
+}
+
 /// SVG yolunu `olcek` ile büyütüp alfa maskesi olarak çizer: (maske, sol, üst,
 /// en, boy). `cizgi` verilirse (yol biriminde kalınlık) kontur, yoksa dolgu.
 pub fn yol_maskesi(yol: &str, olcek: f32, cizgi: Option<f32>) -> (Vec<u8>, i32, i32, u32, u32) {

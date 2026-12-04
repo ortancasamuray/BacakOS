@@ -429,8 +429,8 @@ fn notlar_blok(notlar: &[(String, String, bool)], o: &Olcu) -> Blok {
 }
 
 /// Bir sayfa: PDF'e girecek sıkıştırılmış RGB (önizleme gerektiğinde bundan açılır).
-struct HazirSayfa {
-    akis: Vec<u8>,
+pub(crate) struct HazirSayfa {
+    pub(crate) akis: Vec<u8>,
 }
 
 /// Üst/alt bilgideki sayfa numarası: "Sayfa 1 / N" → "Sayfa 3 / 7".
@@ -598,7 +598,7 @@ fn pdf_metni(s: &str) -> String {
 }
 
 /// Sayfa resimlerinden PDF; `pt` sayfa ölçüsü (punto), `px` resim ölçüsü.
-fn pdf(sayfalar: &[&HazirSayfa], pt: (f32, f32), px: (u32, u32), baslik: &str) -> Vec<u8> {
+pub(crate) fn pdf(sayfalar: &[&HazirSayfa], pt: (f32, f32), px: (u32, u32), baslik: &str) -> Vec<u8> {
     let mut v: Vec<u8> = b"%PDF-1.4\n%\xe2\xe3\xcf\xd3\n".to_vec();
     let toplam = 3 + 3 * sayfalar.len();
     let mut yerler = vec![0usize; toplam + 1];

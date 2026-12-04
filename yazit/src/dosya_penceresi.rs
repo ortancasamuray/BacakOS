@@ -20,6 +20,8 @@ fn bicimler(mod_: YolModu) -> &'static [(&'static str, &'static str)] {
         YolModu::Pdf => &[("PDF (.pdf)", "pdf")],
         YolModu::AnahtarVer => &[("Yazıt açık anahtarı (.yazit-anahtar)", "yazit-anahtar")],
         YolModu::TabloKaydet => &[("Excel çalışma kitabı (.xlsx)", "xlsx"), ("CSV, noktalı virgüllü (.csv)", "csv")],
+        YolModu::SunumKaydet => &[("PowerPoint sunusu (.pptx)", "pptx"), ("OpenDocument sunusu (.odp)", "odp")],
+        YolModu::SunumPdf => &[("PDF (.pdf)", "pdf")],
         _ => &[],
     }
 }
@@ -27,9 +29,9 @@ fn bicimler(mod_: YolModu) -> &'static [(&'static str, &'static str)] {
 /// Açarken listelenen dosya uzantıları.
 fn acilanlar(mod_: YolModu) -> &'static [&'static str] {
     match mod_ {
-        YolModu::Ac => &["docx", "odt", "txt", "text", "md", "xlsx", "xlsm", "csv", "tsv"],
+        YolModu::Ac => &["docx", "odt", "txt", "text", "md", "xlsx", "xlsm", "csv", "tsv", "pptx", "odp"],
         YolModu::Metin => &["docx", "odt", "txt", "text", "md"],
-        YolModu::Resim => &["png", "jpg", "jpeg", "gif", "bmp"],
+        YolModu::Resim | YolModu::SunumResim | YolModu::SunumArka => &["png", "jpg", "jpeg", "gif", "bmp"],
         YolModu::AnahtarAl => &["yazit-anahtar"],
         _ => &[],
     }
@@ -38,12 +40,13 @@ fn acilanlar(mod_: YolModu) -> &'static [&'static str] {
 fn baslik(mod_: YolModu) -> &'static str {
     match mod_ {
         YolModu::Ac => "Belge aç",
-        YolModu::Kaydet | YolModu::TabloKaydet => "Farklı kaydet",
-        YolModu::Resim => "Resim ekle",
+        YolModu::Kaydet | YolModu::TabloKaydet | YolModu::SunumKaydet => "Farklı kaydet",
+        YolModu::Resim | YolModu::SunumResim => "Resim ekle",
+        YolModu::SunumArka => "Arka plan resmi",
         YolModu::Metin => "Dosyadan metin",
         YolModu::AnahtarAl => "Kişi ekle: açık anahtar dosyası",
         YolModu::AnahtarVer => "Açık anahtarı dışa aktar",
-        YolModu::Pdf => "PDF olarak kaydet",
+        YolModu::Pdf | YolModu::SunumPdf => "PDF olarak kaydet",
     }
 }
 
@@ -150,7 +153,7 @@ pub fn ac(ui: &Uygulama, mod_: YolModu, belge_yolu: Option<PathBuf>, onerilen_ad
         .filter(|k| k.is_dir())
         .or_else(|| SON.with(|s| s.borrow().clone()).filter(|k| k.is_dir()))
         .or_else(|| {
-            let d = if mod_ == YolModu::Resim { kullanici_dizini("PICTURES", "Resimler") } else { kullanici_dizini("DOCUMENTS", "Belgeler") };
+            let d = if matches!(mod_, YolModu::Resim | YolModu::SunumResim | YolModu::SunumArka) { kullanici_dizini("PICTURES", "Resimler") } else { kullanici_dizini("DOCUMENTS", "Belgeler") };
             d.is_dir().then_some(d)
         })
         .unwrap_or_else(ev);

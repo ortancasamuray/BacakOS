@@ -25,6 +25,7 @@ mod yazim;
 mod yazdir;
 mod tablo;
 mod sekme;
+mod sunum;
 
 use std::cell::RefCell;
 use std::path::{Path, PathBuf};
@@ -62,6 +63,14 @@ enum YolModu {
     Pdf,
     /// Hesap Tablosu: farklı kaydet (.xlsx, .csv).
     TabloKaydet,
+    /// Sunum: farklı kaydet (.pptx, .odp).
+    SunumKaydet,
+    /// Sunum: PDF olarak kaydet.
+    SunumPdf,
+    /// Sunum: resim ekle.
+    SunumResim,
+    /// Sunum: slayt arka plan resmi.
+    SunumArka,
 }
 
 /// Belge bir anlık görüntüsü (geri al).
@@ -125,8 +134,8 @@ struct Durum {
     /// Word belge koruması (varsa belge salt okunur).
     koruma: Option<ofis_sifre::Koruma>,
     koruma_degisti: bool,
-    /// Kaydedilmemiş değişiklik sorusu Hesap Tablosu için mi.
-    soru_tablo: bool,
+    /// Kaydedilmemiş değişiklik sorusu hangi bölüm için.
+    soru_tur: sekme::Tur,
 }
 
 thread_local! {
@@ -689,16 +698,24 @@ fn yola_kaydet(ui: &Uygulama, mut yol: PathBuf) {
 
 /// Etkin sekmede değişiklik varsa soruyu gösterir ve eylemi bekletir; true dönerse çağıran durur.
 fn soru_gerekli(ui: &Uygulama, eylem: Eylem) -> bool {
-    let tablo = sekme::etkin_tur() == Some(sekme::Tur::Tablo);
-    let degisik = if tablo { tablo::degisik_mi() } else { durum(|d| d.degisik) };
+    let tur = sekme::etkin_tur().unwrap_or(sekme::Tur::Metin);
+    let degisik = match tur {
+        sekme::Tur::Tablo => tablo::degisik_mi(),
+        sekme::Tur::Sunum => sunum::degisik_mi(),
+        sekme::Tur::Metin => durum(|d| d.degisik),
+    };
     if !degisik {
         return false;
     }
     durum(|d| {
         d.bekleyen = Some(eylem);
-        d.soru_tablo = tablo;
+        d.soru_tur = tur;
     });
-    let ad = if tablo { tablo::dosya_adi() } else { ui.get_dosya_adi().to_string() };
+    let ad = match tur {
+        sekme::Tur::Tablo => tablo::dosya_adi(),
+        sekme::Tur::Sunum => sunum::dosya_adi(),
+        sekme::Tur::Metin => ui.get_dosya_adi().to_string(),
+    };
     ui.set_soru_adi(ad.into());
     ui.set_soru_penceresi(true);
     true
@@ -706,16 +723,22 @@ fn soru_gerekli(ui: &Uygulama, eylem: Eylem) -> bool {
 
 fn soru_cevap(ui: &Uygulama, cevap: i32) {
     ui.set_soru_penceresi(false);
-    let tablo = durum(|d| d.soru_tablo);
+    let tur = durum(|d| d.soru_tur);
     match cevap {
-        0 if tablo => tablo_kaydet(ui),
+        0 if tur == sekme::Tur::Tablo => tablo_kaydet(ui),
+        0 if tur == sekme::Tur::Sunum => sunum_kaydet(ui),
         0 => kaydet(ui),
         1 => {
-            if tablo {
-                tablo::degisikligi_unut();
-                sekme::goster(ui);
-            } else {
-                degisik_yap(ui, false);
+            match tur {
+                sekme::Tur::Tablo => {
+                    tablo::degisikligi_unut();
+                    sekme::goster(ui);
+                }
+                sekme::Tur::Sunum => {
+                    sunum::degisikligi_unut();
+                    sekme::goster(ui);
+                }
+                sekme::Tur::Metin => degisik_yap(ui, false),
             }
             bekleyeni_yap(ui);
         }
@@ -784,12 +807,41 @@ fn tablo_yola_kaydet(ui: &Uygulama, yol: PathBuf) {
     }
 }
 
+// ---------------------------------------------------------------- Sunum dosyası
+
+fn sunum_kaydet(ui: &Uygulama) {
+    match sunum::yol().filter(|y| sunum::sunum_dosyasi_mi(y)) {
+        Some(y) => sunum_yola_kaydet(ui, y),
+        None => secici_ac(ui, YolModu::SunumKaydet),
+    }
+}
+
+fn sunum_yola_kaydet(ui: &Uygulama, yol: PathBuf) {
+    if sunum::yola_kaydet(ui, yol) {
+        bekleyeni_yap(ui);
+    } else {
+        durum(|d| d.bekleyen = None);
+    }
+}
+
 /// Yazıt'ın dosya penceresini açar (konum, dosya adı ve biçim seçilir).
 fn secici_ac(ui: &Uygulama, mod_: YolModu) {
-    let tablo = mod_ == YolModu::TabloKaydet || (mod_ == YolModu::Ac && ui.global::<Yazit>().get_bolum() == 1);
-    let belge_yolu = if tablo { tablo::yol() } else { durum(|d| d.yol.clone()) };
+    let bolum = ui.global::<Yazit>().get_bolum();
+    let tablo = mod_ == YolModu::TabloKaydet || (mod_ == YolModu::Ac && bolum == 1);
+    let sunu = matches!(mod_, YolModu::SunumKaydet | YolModu::SunumPdf) || (mod_ == YolModu::Ac && bolum == 2);
+    let belge_yolu = if sunu {
+        sunum::yol()
+    } else if tablo {
+        tablo::yol()
+    } else if matches!(mod_, YolModu::SunumResim | YolModu::SunumArka) {
+        None
+    } else {
+        durum(|d| d.yol.clone())
+    };
     let onerilen = match mod_ {
         YolModu::TabloKaydet => tablo::onerilen_ad(),
+        YolModu::SunumKaydet => sunum::onerilen_ad(),
+        YolModu::SunumPdf => sunum::onerilen_pdf_adi(),
         YolModu::Kaydet => belge_yolu.as_deref().map(dosya::ad).unwrap_or_else(|| "Adsız belge.docx".into()),
         YolModu::Pdf => yazdir::onerilen_pdf_adi(),
         YolModu::AnahtarVer => koruma::onerilen_anahtar_adi(),
@@ -802,6 +854,11 @@ fn yol_secildi(ui: &Uygulama, mod_: YolModu, yol: PathBuf) {
     match mod_ {
         YolModu::Ac if sekme::acik_sekmeye_gec(ui, &yol) => {}
         YolModu::Ac if tablo::tablo_dosyasi_mi(&yol) => tablo::yoldan_ac(ui, yol),
+        YolModu::Ac if sunum::sunum_dosyasi_mi(&yol) => sunum::yoldan_ac(ui, yol),
+        YolModu::SunumKaydet => sunum_yola_kaydet(ui, yol),
+        YolModu::SunumPdf => sunum::pdf_yola(ui, &yol),
+        YolModu::SunumResim => sunum::resim_ekle_yoldan(ui, &yol),
+        YolModu::SunumArka => sunum::arka_resmi_yoldan(ui, &yol),
         YolModu::Ac => yoldan_ac(ui, yol),
         YolModu::TabloKaydet => tablo_yola_kaydet(ui, yol),
         YolModu::Kaydet => yola_kaydet(ui, yol),
@@ -822,6 +879,7 @@ fn main() -> Result<(), slint::PlatformError> {
     let ui = Uygulama::new()?;
     gorunum::kur(&ui);
     tablo::kur(&ui);
+    sunum::kur(&ui);
     sekme::kur(&ui);
 
     let satirlar = Rc::new(VecModel::<ParagrafVeri>::default());
@@ -860,7 +918,7 @@ fn main() -> Result<(), slint::PlatformError> {
             imzala: false,
             koruma: None,
             koruma_degisti: false,
-            soru_tablo: false,
+            soru_tur: sekme::Tur::Metin,
         })
     });
 
@@ -1003,7 +1061,7 @@ fn main() -> Result<(), slint::PlatformError> {
     });
 
     // `yazit a.docx b.xlsx …`: her dosya kendi sekmesinde; olmayan .docx o yola
-    // kaydedilecek boş belge. `--metin`/`--tablo` boş belgeyle başlar.
+    // kaydedilecek boş belge. `--metin`/`--tablo`/`--sunum` boş belgeyle başlar.
     belge_yukle(&ui, Belge::default(), None);
     for arg in std::env::args_os().skip(1) {
         let yol = PathBuf::from(&arg);
@@ -1011,12 +1069,20 @@ fn main() -> Result<(), slint::PlatformError> {
             sekme::yeni(&ui, sekme::Tur::Metin);
         } else if arg == "--tablo" {
             sekme::yeni(&ui, sekme::Tur::Tablo);
+        } else if arg == "--sunum" {
+            sekme::yeni(&ui, sekme::Tur::Sunum);
         } else if sekme::acik_sekmeye_gec(&ui, &mutlak(&yol)) {
         } else if tablo::tablo_dosyasi_mi(&yol) {
             if yol.exists() {
                 tablo::yoldan_ac(&ui, mutlak(&yol));
             } else {
                 sekme::yeni(&ui, sekme::Tur::Tablo);
+            }
+        } else if sunum::sunum_dosyasi_mi(&yol) {
+            if yol.exists() {
+                sunum::yoldan_ac(&ui, mutlak(&yol));
+            } else {
+                sekme::yeni(&ui, sekme::Tur::Sunum);
             }
         } else if yol.exists() {
             yoldan_ac(&ui, mutlak(&yol));

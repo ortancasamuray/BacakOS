@@ -9,11 +9,11 @@ Comment[tr]=Belge yaz ve düzenle
 Exec=yazit %F
 Icon=yazit
 Terminal=false
-Categories=Office;WordProcessor;Spreadsheet;
-MimeType=application/vnd.openxmlformats-officedocument.wordprocessingml.document;application/vnd.oasis.opendocument.text;text/plain;application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;application/vnd.ms-excel.sheet.macroEnabled.12;text/csv;text/tab-separated-values;
-Keywords=docx;word;belge;yazı;xlsx;excel;csv;hesap;tablo;
+Categories=Office;WordProcessor;Spreadsheet;Presentation;
+MimeType=application/vnd.openxmlformats-officedocument.wordprocessingml.document;application/vnd.oasis.opendocument.text;text/plain;application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;application/vnd.ms-excel.sheet.macroEnabled.12;text/csv;text/tab-separated-values;application/vnd.openxmlformats-officedocument.presentationml.presentation;application/vnd.oasis.opendocument.presentation;
+Keywords=docx;word;belge;yazı;xlsx;excel;csv;hesap;tablo;pptx;odp;powerpoint;sunum;slayt;
 StartupWMClass=yazit
-Actions=metin;tablo;
+Actions=metin;tablo;sunum;
 
 [Desktop Action metin]
 Name=New text document
@@ -24,3 +24,8 @@ Exec=yazit --metin
 Name=New spreadsheet
 Name[tr]=Yeni hesap tablosu
 Exec=yazit --tablo
+
+[Desktop Action sunum]
+Name=New presentation
+Name[tr]=Yeni sunum
+Exec=yazit --sunum

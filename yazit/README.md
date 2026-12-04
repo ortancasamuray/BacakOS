@@ -139,6 +139,65 @@ dosyayı ayrı sekmede açar.
 - **Dosyalar**: XLSX aç/kaydet (biçimler, birleştirmeler, sütun enleri, formüller ve hesaplanmış
   değerleriyle), CSV aç (UTF-8 ya da Windows-1254, ayırıcı kendiliğinden) / kaydet (`;`).
 
+## Sunum
+
+Açılış ekranındaki **Sunum** kartı, `yazit --sunum` ya da .pptx/.odp dosyası açmak Sunum
+bölümünü açar. Solda slayt listesi (dokununca geçilir; etkin slayta yeniden dokunmak ya da
+sağ tık çoğalt/taşı/gizle/sil menüsünü açar), ortada slayt.
+
+- **Düzenleme**: nesneye dokunmak seçer, sürüklemek taşır; köşe ve kenar tutamaçları boyutlar
+  (resimde köşeler oranı korur), üstteki mavi tutamaç döndürür (15°'ye yapışır), çizginin iki
+  ucu ayrı tutamaçtır. Seçili yazı kutusuna yeniden dokunmak, çift tıklamak, Enter/F2 ya da
+  doğrudan yazmaya başlamak yazıyı düzenler; ✓ ya da dışarı dokunmak bitirir. Oklar taşır
+  (Shift ile büyük adım), Delete siler, Tab sıradaki nesneyi seçer, PageUp/PageDown slayt değiştirir.
+- **Ana Sayfa**: yeni/aç/farklı kaydet/PDF, kes/kopyala/yapıştır (nesne), yeni slayt
+  (başlık slaytı, başlık ve içerik, yalnız başlık, iki içerik, boş), kalın/italik/altı/üstü
+  çizili, yazı boyu, büyüt/küçült, yazı rengi, hizalama, madde/numara, dolgu, çizgi rengi ve
+  kalınlığı, öne getir/arkaya gönder, 90° döndür, yatay/dikey çevir, çoğalt, sil. Biçim
+  seçili nesnenin bütün yazısına uygulanır.
+- **Ekle**: yeni slayt, slaytı çoğalt, metin kutusu, 18 hazır şekil (dikdörtgen, elips, üçgen,
+  yıldız, oklar, konuşma balonu, kalp …), çizgi, resim (PNG, JPEG, GIF, BMP), tablo (8×6
+  ızgaradan boyut seçilir, temanın renkleriyle başlık satırı ve bantlar), grafik (sütun, çubuk,
+  çizgi, pasta).
+- **Tablo** (tablo seçiliyken çıkan sekme): hücreye dokunmak hücreyi seçer (turuncu çerçeve),
+  yeniden dokunmak, çift tıklamak ya da yazmaya başlamak yazar; oklar ve Tab hücreler arasında
+  gezer. Üste/alta satır, sola/sağa sütun ekle, satır/sütun sil, sağdakiyle/alttakiyle
+  birleştir (yazılar birleşen hücrede toplanır), birleşimi çöz, hücre rengi, kenarlık rengi,
+  tema stili. Biçim düğmeleri seçili hücreye uygulanır; yazı sığmazsa satır büyür; tablo
+  boyutlanınca sütunlar ve satırlar orantılı büyür.
+- **Grafik** (grafik seçiliyken çıkan sekme): verileri düzenle (ilk satır seri adları, ilk sütun
+  kategoriler; kategori ve seri ekle/çıkar, başlık), tür değiştir, gösterge aç/kapat.
+- **Geçişler**: Yok, Solma, İtme, Örtme, Silme, Bölme; hızlı/orta/yavaş (0,5/1/2 sn);
+  ilerleme: tıklayınca ya da otomatik (bekleme süresi − / +, 1 sn adımla); tümüne uygula
+  (geçiş ve zamanlama). Geçişi, zamanlaması ya da animasyonu olan slaytın küçük resminde ★ durur.
+- **Animasyonlar**: seçili nesneye her sınıftan bir animasyon: **Giriş** (Belir, Solarak gir,
+  Uçarak gir, Yakınlaş), **Vurgu** (Nabız, Dön, Salla, Yanıp sön), **Çıkış** (Kaybol, Solarak
+  çık, Uçarak çık, Uzaklaş). Düzenlenen animasyon için başlama: Tıklayınca / Öncekiyle /
+  Öncekinden sonra; gecikme ve süre (− / +, 0,25 sn adımla); önce/sonra ile sıra; Kaldır,
+  Hiçbiri. Bu sekmede nesnelerin yanında adım numaraları görünür (yeşil giriş, sarı vurgu,
+  kırmızı çıkış; ▸ slayt açılınca kendiliğinden oynar).
+- **Konuşmacı notları**: durum çubuğundaki **Notlar** düğmesi slaytın altında not alanını açar
+  (geri alınabilir); sunumda çubuktaki not düğmesi notu ekranın üstünde gösterir.
+- **Tasarım**: 6 tema (Beyaz, Gece, Deniz, Kâğıt, Orman, Gül: arka plan, başlık ve yazı
+  renkleri bütün slaytlara), slayt arka plan rengi ya da resmi, tümüne uygula, 16:9 / 4:3
+  (içerik orantılı küçülüp ortalanır).
+- **Slayt Gösterisi** (F5 baştan, Shift+F5 bu slayttan): tam ekran; dokunmak ya da sola
+  kaydırmak ileri, sağa kaydırmak ya da sol kenara dokunmak geri; oklar, boşluk, PageUp/Down,
+  Home/End, Esc. Alttaki çubukta önceki/sonraki, kalem (6 renk; çizimler sunum boyunca slaytta
+  kalır, dosyaya yazılmaz), silgi, notlar, sayaç, çıkış. Gizli slaytlar atlanır. İleri önce
+  slaytın animasyon adımlarını sırayla oynatır, sonra geçişle sonraki slayta geçer; geri bir
+  adım geri alır, önceki slayta bütün adımları oynamış olarak döner. Oynarken dokunmak bitirir.
+  Otomatik zamanlamalı slayt her adımdan sonra bekleme süresi dolunca kendiliğinden ilerler.
+- **Dosyalar**: PPTX ve ODP aç/kaydet, PDF olarak kaydet (gizli slaytlar hariç). Açarken ana
+  slayt ve yerleşim kalıtımı (yer tutucu konumları, metin stilleri, arka plan), tema renkleri
+  (lumMod/lumOff/tint/shade) ve yazı tipleri, şekil stilleri, gruplar, kırpılmış resimler,
+  tablolar (tablo stili, kenarlıklar, birleştirilmiş hücreler), dikey yazı, grafikler (sütun/çubuk/çizgi/pasta;
+  PPTX'te c:chart + gömülü XLSX, ODP'de nesne alt belgesi), konuşmacı notları, slayt geçişleri,
+  otomatik ilerleme süresi ve giriş/vurgu/çıkış animasyonları (başlama, gecikme, süre)
+  çözülür; ana slaytın süsleri (logo, çizgi) slayta katılır. Öbür geçiş/animasyon türleri en
+  yakınına (Solma/Nabız), alan/dağılım gibi grafikler sütuna çevrilir; yol animasyonları düşer. SmartArt, EMF/WMF/SVG resim gri kutu olarak görünür,
+  açarken ve kaydederken bildirilir (kaydedince düşer). Şekiller ODP'ye kendi yollarıyla yazılır.
+
 ## Dokunmatik kullanım
 
 - Office'teki gibi sekmeli şerit: **Ana Sayfa** (dosya, pano, stil, K/İ/A, hizalama,
@@ -176,6 +235,9 @@ Ctrl+L/E/R/J (hiza), Ctrl+ +/- (yakınlaştırma). Shift+Enter paragraf içinde 
   Üst/alt bilgide yalnız düz metin ve sayfa numarası; ekranda sayfalama yoktur
   (üst/alt bilgi bir kez görünür). Büyük harfin yanındaki metin ekranda harfin
   altına sarmaz (DOCX'te sarar).
+- Sunum: yol animasyonları, ses/görüntü, WordArt (yazıyı yola dizme), degrade dolgu (iki ucun
+  ortalaması), parolalı PPTX henüz yok; tek yazı kutusunda harf harf biçim verilemez (biçim
+  bütün kutuya); canlanan nesne animasyon süresince öbür nesnelerin üstünde çizilir.
 - Hesap Tablosu: ODS, parolalı XLSX, grafik, koşullu biçim, dondurulmuş bölmenin ekranda
   gösterimi henüz yok (dondurma dosyada korunur). Sağlanmayan işlevler `#AD?` verir.
 - Seçim tek paragrafla sınırlı; altı çizgi düzenleyicide görünmez (dosyaya yazılır);

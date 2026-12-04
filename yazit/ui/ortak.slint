@@ -273,6 +273,17 @@ export global Simge {
     out property <image> acilan-kutu: @image-url("simge/acilan-kutu.svg");
     out property <image> duzenle: @image-url("simge/duzenle.svg");
     // Boş resim: seçili olmayan stil satırı.
+    out property <image> sunum: @image-url("simge/sunum.svg");
+    out property <image> oynat: @image-url("simge/oynat.svg");
+    out property <image> one-getir: @image-url("simge/one-getir.svg");
+    out property <image> arkaya-gonder: @image-url("simge/arkaya-gonder.svg");
+    out property <image> cevir-yatay: @image-url("simge/cevir-yatay.svg");
+    out property <image> cevir-dikey: @image-url("simge/cevir-dikey.svg");
+    out property <image> gizle: @image-url("simge/gizle.svg");
+    out property <image> dondur-saga: @image-url("simge/dondur-saga.svg");
+    out property <image> slayt: @image-url("simge/slayt.svg");
+    out property <image> slayt-cogalt: @image-url("simge/slayt-cogalt.svg");
+    out property <image> arka-plan: @image-url("simge/arka-plan.svg");
     out property <image> bos;
 }
 
@@ -866,10 +877,11 @@ export component Ayirac inherits Rectangle {
 }
 
 
-// Yazıt'ın bölümleri: 0 Metin, 1 Hesap Tablosu.
+// Yazıt'ın bölümleri: 0 Metin, 1 Hesap Tablosu, 2 Sunum.
 export struct BelgeSekmesi {
     ad: string,
-    tablo: bool,
+    // 0 Metin, 1 Hesap Tablosu, 2 Sunum
+    tur: int,
     degisik: bool,
 }
 
@@ -881,7 +893,7 @@ export global Yazit {
     in property <int> etkin-sekme;
     callback sekme-sec(int);
     callback sekme-kapat(int);
-    /// 0 Metin, 1 Hesap Tablosu.
+    /// 0 Metin, 1 Hesap Tablosu, 2 Sunum.
     callback yeni-sekme(int);
 }
 
@@ -907,7 +919,7 @@ component BelgeSekmeDugmesi inherits Rectangle {
         y: (parent.height - self.height) / 2;
         width: 18px;
         height: 18px;
-        source: root.sekme.tablo ? Simge.tablo : Simge.dosya;
+        source: root.sekme.tur == 1 ? Simge.tablo : root.sekme.tur == 2 ? Simge.sunum : Simge.dosya;
         colorize: root.secili ? BacakTema.vurgu : BacakTema.soluk;
     }
     yazi := Text {
@@ -970,7 +982,7 @@ export component BelgeSekmeleri inherits Rectangle {
             border-radius: BacakTema.yaricap-kucuk;
             background: yeni-dokunus.pressed ? BacakTema.vurgu.transparentize(55%) : yeni-dokunus.has-hover ? BacakTema.yuzey2 : transparent;
             accessible-role: button;
-            accessible-label: "Yeni belge ya da hesap tablosu";
+            accessible-label: "Yeni belge, hesap tablosu ya da sunum";
             Image {
                 x: 10px;
                 y: (parent.height - self.height) / 2;
@@ -1000,7 +1012,7 @@ export component BaslangicKarti inherits Rectangle {
     in property <string> baslik;
     in property <string> aciklama;
     callback tiklandi();
-    width: 260px;
+    width: 230px;
     height: 220px;
     border-radius: BacakTema.yaricap;
     border-width: 2px;

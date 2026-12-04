@@ -12,12 +12,22 @@ use slint::{ComponentHandle, ModelRc, SharedString, VecModel};
 
 use crate::belge::{self, Bilgi, Kaynak, Paragraf};
 use crate::yazim::Konum;
-use crate::{dosya, durum, kuantum, ofis_sifre, tablo, Anlik, BelgeSekmesi, Uygulama, Yazit};
+use crate::{dosya, durum, kuantum, ofis_sifre, sunum, tablo, Anlik, BelgeSekmesi, Uygulama, Yazit};
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Tur {
     Metin,
     Tablo,
+    Sunum,
+}
+
+/// `Yazit.bolum` değeri.
+fn bolum(t: Tur) -> i32 {
+    match t {
+        Tur::Metin => 0,
+        Tur::Tablo => 1,
+        Tur::Sunum => 2,
+    }
 }
 
 /// Arkadaki Metin belgesi.
@@ -44,6 +54,7 @@ pub struct MetinKayit {
 enum Kayit {
     Metin(Box<MetinKayit>),
     Tablo(Box<tablo::Kayit>),
+    Sunum(Box<sunum::Kayit>),
 }
 
 struct Sekme {
@@ -83,6 +94,7 @@ fn canli_ad(tur: Tur) -> String {
     match tur {
         Tur::Metin => durum(|d| d.yol.as_deref().map_or_else(|| "Adsız belge".to_string(), dosya::ad)),
         Tur::Tablo => tablo::dosya_adi(),
+        Tur::Sunum => sunum::dosya_adi(),
     }
 }
 
@@ -90,6 +102,7 @@ fn canli_degisik(tur: Tur) -> bool {
     match tur {
         Tur::Metin => durum(|d| d.degisik),
         Tur::Tablo => tablo::degisik_mi(),
+        Tur::Sunum => sunum::degisik_mi(),
     }
 }
 
@@ -97,6 +110,7 @@ fn canli_yol(tur: Tur) -> Option<PathBuf> {
     match tur {
         Tur::Metin => durum(|d| d.yol.clone()),
         Tur::Tablo => tablo::yol(),
+        Tur::Sunum => sunum::yol(),
     }
 }
 
@@ -169,6 +183,7 @@ fn etkini_sakla(ui: &Uygulama) {
     let kayit = match tur {
         Tur::Metin => Kayit::Metin(Box::new(metin_sakla())),
         Tur::Tablo => Kayit::Tablo(Box::new(tablo::sakla(ui))),
+        Tur::Sunum => Kayit::Sunum(Box::new(sunum::sakla(ui))),
     };
     let e = etkin();
     liste(|l| l[e].kayit = Some(kayit));
@@ -178,10 +193,11 @@ fn etkini_sakla(ui: &Uygulama) {
 fn yukle(ui: &Uygulama, i: usize) {
     etkin_yap(i);
     let (tur, kayit) = liste(|l| (l[i].tur, l[i].kayit.take()));
-    ui.global::<Yazit>().set_bolum(if tur == Tur::Tablo { 1 } else { 0 });
+    ui.global::<Yazit>().set_bolum(bolum(tur));
     match kayit {
         Some(Kayit::Metin(k)) => metin_geri_yukle(ui, *k),
         Some(Kayit::Tablo(k)) => tablo::geri_yukle(ui, *k),
+        Some(Kayit::Sunum(k)) => sunum::geri_yukle(ui, *k),
         None => {}
     }
     goster(ui);
@@ -202,9 +218,10 @@ pub fn goster(ui: &Uygulama) {
                         _ if i == e => (canli_ad(s.tur), canli_degisik(s.tur)),
                         Some(Kayit::Metin(k)) => (k.yol.as_deref().map_or_else(|| "Adsız belge".to_string(), dosya::ad), k.degisik),
                         Some(Kayit::Tablo(k)) => (k.ad(), k.degisik()),
+                        Some(Kayit::Sunum(k)) => (k.ad(), k.degisik()),
                         None => (String::new(), false),
                     };
-                    BelgeSekmesi { ad: SharedString::from(ad), tablo: s.tur == Tur::Tablo, degisik }
+                    BelgeSekmesi { ad: SharedString::from(ad), tur: bolum(s.tur), degisik }
                 })
                 .collect::<Vec<_>>(),
         )
@@ -229,7 +246,7 @@ pub fn sec(ui: &Uygulama, i: usize) {
 /// belgeyi canlı duruma yükler.
 pub fn yer_ac(ui: &Uygulama, tur: Tur) {
     ui.global::<Yazit>().set_baslangic(false);
-    ui.global::<Yazit>().set_bolum(if tur == Tur::Tablo { 1 } else { 0 });
+    ui.global::<Yazit>().set_bolum(bolum(tur));
     if bos_mu() {
         liste(|l| l.push(Sekme { tur, kayit: None }));
         etkin_yap(0);
@@ -255,13 +272,14 @@ pub fn yeni(ui: &Uygulama, tur: Tur) {
         liste(|l| l.insert(e + 1, Sekme { tur, kayit: None }));
         etkin_yap(e + 1);
         ui.global::<Yazit>().set_baslangic(false);
-        ui.global::<Yazit>().set_bolum(if tur == Tur::Tablo { 1 } else { 0 });
+        ui.global::<Yazit>().set_bolum(bolum(tur));
     } else {
         yer_ac(ui, tur);
     }
     match tur {
         Tur::Metin => crate::belge_yukle(ui, belge::Belge::default(), None),
         Tur::Tablo => tablo::yeni_kitap(ui),
+        Tur::Sunum => sunum::yeni_sunum(ui),
     }
     goster(ui);
 }
@@ -276,6 +294,7 @@ pub fn acik_sekmeye_gec(ui: &Uygulama, yol: &Path) -> bool {
                 _ if i == e => None,
                 Some(Kayit::Metin(k)) => k.yol.clone(),
                 Some(Kayit::Tablo(k)) => k.yol().map(Path::to_path_buf),
+                Some(Kayit::Sunum(k)) => k.yol().map(Path::to_path_buf),
                 None => None,
             };
             y.is_some_and(|y| ayni(&y))
@@ -304,6 +323,7 @@ pub fn etkini_kapat(ui: &Uygulama) {
             crate::belge_yukle(ui, belge::Belge::default(), None);
         }
         Tur::Tablo => tablo::yeni_kitap(ui),
+        Tur::Sunum => sunum::yeni_sunum(ui),
     }
     let n = liste(|l| l.len());
     if n == 0 {
@@ -324,6 +344,7 @@ pub fn degisik_sekme() -> Option<usize> {
             _ if i == e => et.is_some_and(canli_degisik),
             Some(Kayit::Metin(k)) => k.degisik,
             Some(Kayit::Tablo(k)) => k.degisik(),
+            Some(Kayit::Sunum(k)) => k.degisik(),
             None => false,
         })
     })
@@ -346,7 +367,11 @@ pub fn kur(ui: &Uygulama) {
     let z = ui.as_weak();
     y.on_yeni_sekme(move |b| {
         if let Some(ui) = z.upgrade() {
-            yeni(&ui, if b == 1 { Tur::Tablo } else { Tur::Metin });
+            yeni(&ui, match b {
+                1 => Tur::Tablo,
+                2 => Tur::Sunum,
+                _ => Tur::Metin,
+            });
         }
     });
 }
