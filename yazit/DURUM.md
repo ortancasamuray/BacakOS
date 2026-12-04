@@ -240,6 +240,39 @@ Euro-Office'teki Tasarım sekmesi örnek alındı.
   text/plain); ZIP açıklaması büyüyünce (~500 bayt) LibreOffice belgeyi açmıyor. Açarken
   doğrulanır; Yazıt'ın kaynak paketinden eski imza ayıklanır. Şifreleme imzadan sonra.
 
+## Belge sekmeleri (0.1.0-21)
+
+- `src/sekme.rs`: sekme listesi; etkin sekmenin belgesi bölümün canlı durumunda (`Durum` /
+  `tablo::Hal`), öbürleri `MetinKayit` / `tablo::Kayit` olarak saklı (paragraflar, geri/ileri,
+  imleç, yol, şifre/koruma/imza; kitap, seçim, kaydırma). Geçişte etkin olan saklanır, seçilenin
+  kaydı geri konur. "Metin | Hesap Tablosu" seçicisi kaldırıldı (sekme simgesi türü gösterir).
+- `Eylem` yalnız `Kapat` ve `SekmeKapat`; Yeni/Aç artık soru sormaz (yeni sekme). Kapatırken
+  `kapatilabilir` değişik sekmeye geçip sorar, yanıttan sonra sıradakine geçer.
+- Şeritte `belge-boy` (46 px) satırı: şerit üstteyse en üstte, alttaysa menünün hemen üstünde.
+
+## Açılış seçimi (0.1.0-20)
+
+- Dosyasız açılışta tam ekran seçim: Metin / Hesap Tablosu kartları + Dosya aç (`Yazit.baslangic`).
+  Seçim ekranındayken ve Hesap Tablosu'nda açılış odağı verilmez (ekran klavyesi açılmasın).
+- `--metin`, `--tablo` bağımsız değişkenleri; .desktop'ta aynı adlı eylemler.
+
+## Hesap Tablosu, 1. adım (0.1.0-19)
+
+- `src/tablo/`: `model.rs` (Adres/Aralık/Stil/Sayfa/Kitap, stil tablosu paylaşımlı),
+  `formul.rs` (ayrıştırıcı, yerel ⇄ dosya sözdizimi, ~110 işlev tablosu en/tr/_xlfn,
+  başvuru kaydırma, satır/sütun ekleme-silmede yeniden yazım), `hesap.rs` (değerlendirme,
+  her değişiklikte satır sırasıyla tam yeniden hesap, önbellek `Kitap.onbellek`, döngü
+  `#DÖNGÜ!` → dosyada `#REF!`), `gorunus.rs` (Excel sayı biçim kodları, Türkçe tarih/ay,
+  girdi tanıma: `12,5`, `%15`, `04.12.2026`, `14:30`, `₺`), `xlsx.rs`, `csv.rs`, `mod.rs`
+  (arayüz bağı). `ui/tablo.slint` (`Tablo` global), ortak bileşenler `ui/ortak.slint`'e taşındı.
+- Izgara Flickable içinde çizilir; Rust yalnız görünür pencereyi (yarım ekran paylı) modele
+  koyar. İçerik koordinatı = taban piksel × yakınlık (varsayılan %125).
+- Doğrulandı (Xephyr): CSV açma, formül yazma/dokunarak başvuru, otomatik parantez, seçim
+  özeti, kalın/dolgu, sütun boyutlama, işlev listesi, aşağı doldur, xlsx kaydet/aç gidiş-dönüş,
+  sayfa ekleme/menü, Metin ⇄ Hesap Tablosu geçişi, geri al. Excel/LibreOffice Calc ile açma
+  denenmedi (yerelde Calc yok); XML geçerliliği denetlendi.
+- Sıradaki: ODS, dondurulmuş bölme gösterimi, parolalı XLSX, grafikler.
+
 ## Dosya penceresi (0.1.0-18)
 
 - BacakOS'ta `xdg-desktop-portal-gtk` başlamıyor (zaman aşımı); Yazıt portalı bekleyip yalnız

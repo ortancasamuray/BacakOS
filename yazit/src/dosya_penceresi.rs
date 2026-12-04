@@ -19,6 +19,7 @@ fn bicimler(mod_: YolModu) -> &'static [(&'static str, &'static str)] {
         YolModu::Kaydet => &[("Word belgesi (.docx)", "docx"), ("OpenDocument metni (.odt)", "odt"), ("Düz metin (.txt)", "txt")],
         YolModu::Pdf => &[("PDF (.pdf)", "pdf")],
         YolModu::AnahtarVer => &[("Yazıt açık anahtarı (.yazit-anahtar)", "yazit-anahtar")],
+        YolModu::TabloKaydet => &[("Excel çalışma kitabı (.xlsx)", "xlsx"), ("CSV, noktalı virgüllü (.csv)", "csv")],
         _ => &[],
     }
 }
@@ -26,7 +27,8 @@ fn bicimler(mod_: YolModu) -> &'static [(&'static str, &'static str)] {
 /// Açarken listelenen dosya uzantıları.
 fn acilanlar(mod_: YolModu) -> &'static [&'static str] {
     match mod_ {
-        YolModu::Ac | YolModu::Metin => &["docx", "odt", "txt", "text", "md"],
+        YolModu::Ac => &["docx", "odt", "txt", "text", "md", "xlsx", "xlsm", "csv", "tsv"],
+        YolModu::Metin => &["docx", "odt", "txt", "text", "md"],
         YolModu::Resim => &["png", "jpg", "jpeg", "gif", "bmp"],
         YolModu::AnahtarAl => &["yazit-anahtar"],
         _ => &[],
@@ -36,7 +38,7 @@ fn acilanlar(mod_: YolModu) -> &'static [&'static str] {
 fn baslik(mod_: YolModu) -> &'static str {
     match mod_ {
         YolModu::Ac => "Belge aç",
-        YolModu::Kaydet => "Farklı kaydet",
+        YolModu::Kaydet | YolModu::TabloKaydet => "Farklı kaydet",
         YolModu::Resim => "Resim ekle",
         YolModu::Metin => "Dosyadan metin",
         YolModu::AnahtarAl => "Kişi ekle: açık anahtar dosyası",

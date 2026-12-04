@@ -1,0 +1,1266 @@
+// Yazıt — Hesap Tablosu bölümü.
+//
+// Kitap Rust'tadır (src/tablo). Rust görünür pencerenin hücrelerini, çizgilerini,
+// dolgularını ve başlıklarını içerik koordinatlarında verir; ızgara bir
+// Flickable içinde çizilir. Fareyle sürükleme seçer, parmakla sürükleme kaydırır
+// (mouse-drag-pan-enabled: false); dokunmatikte seçim köşedeki tutamaçla büyütülür.
+
+import { BacakTema, BacakDugme, BacakBaslik, BacakMetin } from "@bacak";
+import { ListView } from "std-widgets.slint";
+import { Simge, AracDugme, SekmeDugme, KucukDugme, MenuSatiri, MenuAyirac, AcilirKart, RenkDugme, Ayirac, BelgeSekmeleri } from "ortak.slint";
+
+export struct HtHucre {
+    x: length,
+    y: length,
+    w: length,
+    h: length,
+    metin: string,
+    renk: color,
+    kalin: bool,
+    italik: bool,
+    alti: bool,
+    ustu: bool,
+    boyut: length,
+    aile: string,
+    // 0 sol, 1 orta, 2 sağ
+    yatay: int,
+    // 0 üst, 1 orta, 2 alt
+    dikey: int,
+    kaydir: bool,
+}
+
+export struct HtKutu {
+    x: length,
+    y: length,
+    w: length,
+    h: length,
+    renk: color,
+}
+
+export struct HtBaslik {
+    konum: length,
+    boy: length,
+    ad: string,
+    secili: bool,
+}
+
+export struct HtIslev {
+    ad: string,
+    aciklama: string,
+}
+
+export global Tablo {
+    // ---- görünüm (içerik koordinatları)
+    in property <[HtHucre]> hucreler;
+    in property <[HtKutu]> dolgular;
+    in property <[HtKutu]> kenarlar;
+    in property <[length]> dikey-cizgiler;
+    in property <[length]> yatay-cizgiler;
+    in property <length> pencere-x;
+    in property <length> pencere-y;
+    in property <length> pencere-w;
+    in property <length> pencere-h;
+    in property <[HtBaslik]> sutunlar;
+    in property <[HtBaslik]> satirlar;
+    in property <length> icerik-en: 2000px;
+    in property <length> icerik-boy: 2000px;
+    in-out property <length> kx;
+    in-out property <length> ky;
+    in property <length> baslik-en: 46px;
+    in property <length> baslik-boy: 26px;
+    in property <float> yakinlik: 1.0;
+    in-out property <bool> kilavuz: true;
+    // ---- seçim
+    in property <length> sec-x;
+    in property <length> sec-y;
+    in property <length> sec-w;
+    in property <length> sec-h;
+    in property <length> etkin-x;
+    in property <length> etkin-y;
+    in property <length> etkin-w;
+    in property <length> etkin-h;
+    in property <bool> tek-hucre: true;
+    // Kesilen/kopyalanan aralık (kesik çerçeve); w = 0 yok.
+    in property <HtKutu> pano-kutu;
+    // ---- düzenleme
+    in-out property <bool> duzenleniyor: false;
+    // Düzenleme formül çubuğundan mı (hücredeki kutu odak almaz).
+    in-out property <bool> cubuktan: false;
+    // Yazmaya başlayarak girildi: oklar düzenlemeyi bitirip hücre değiştirir.
+    in property <bool> giris-kipi: false;
+    in-out property <string> duzen-metni;
+    in property <int> duzen-imlec;
+    in property <int> duzen-surum;
+    in property <length> duzen-boyut: 15px;
+    in property <bool> duzen-kalin;
+    in-out property <string> ad-kutusu;
+    // ---- sayfalar
+    in property <[string]> sayfalar;
+    in property <int> etkin-sayfa;
+    // ---- durum çubuğu
+    in property <string> ozet;
+    in property <string> dosya-adi: "Adsız kitap";
+    in property <bool> degisik;
+    // ---- şerit durumu (etkin hücre)
+    in property <bool> b-kalin;
+    in property <bool> b-italik;
+    in property <bool> b-alti;
+    in property <bool> b-ustu;
+    in property <bool> b-kaydir;
+    in property <bool> b-birlesik;
+    // 0 genel, 1 sol, 2 orta, 3 sağ
+    in property <int> b-yatay;
+    in property <string> b-boyut: "11";
+    in property <string> b-sayi: "Genel";
+    in property <color> b-renk: transparent;
+    in property <color> b-dolgu: transparent;
+    in-out property <int> sekme: 0;
+    in property <[HtIslev]> islevler;
+    in property <string> islev-basligi;
+    // ---- pano
+    in property <string> pano-metni;
+    in property <int> pano-surum;
+
+    callback gorunum(length, length, length, length);
+    callback bas(length, length, bool, bool);
+    callback surukle(length, length);
+    callback birak();
+    callback cift(length, length);
+    callback tus(string, bool, bool, bool) -> bool;
+    callback duzen-basla(bool);
+    callback duzen-bitir(int);
+    callback duzen-degisti();
+    callback sutun-bas(int, bool);
+    callback satir-bas(int, bool);
+    callback sutun-boyut(int, length);
+    callback satir-boyut(int, length);
+    callback boyut-bitti();
+    callback tutamac(length, length);
+    callback komut(string);
+    callback renk-sec(int, int);
+    callback islev-kategori(int);
+    callback islev-ekle(string);
+    callback yapistir(string);
+    callback sayfa-sec(int);
+    callback sayfa-ekle();
+    callback sayfa-adlandir(int, string);
+    callback sayfa-sil(int);
+    callback sayfa-tasi(int, int);
+    callback ad-git(string);
+    callback yeni();
+    callback ac();
+    callback kaydet();
+    callback farkli-kaydet();
+}
+
+// Yazı ve dolgu renkleri (Excel'in tema renklerine yakın).
+global TabloRenk {
+    out property <[color]> renkler: [#000000, #ffffff, #c00000, #ff0000, #ffc000, #ffff00, #92d050, #00b050, #00b0f0, #0070c0, #002060, #7030a0,
+                                     #595959, #d9d9d9, #f4b183, #f8cbad, #ffe699, #fff2cc, #c5e0b4, #e2efda, #bdd7ee, #ddebf7, #b4c7e7, #e4dfec];
+    out property <[string]> adlar: ["Siyah", "Beyaz", "Koyu kırmızı", "Kırmızı", "Turuncu", "Sarı", "Açık yeşil", "Yeşil", "Açık mavi", "Mavi", "Lacivert", "Mor",
+                                    "Koyu gri", "Açık gri", "Somon", "Açık somon", "Altın", "Açık sarı", "Fıstık", "Açık yeşil", "Gök", "Buz mavisi", "Çelik mavisi", "Lila"];
+}
+
+component SayfaSekmesi inherits Rectangle {
+    in property <string> metin;
+    in property <bool> secili;
+    callback tiklandi();
+    height: 36px;
+    min-width: max(72px, yazi.preferred-width + 28px);
+    border-radius: 6px;
+    background: dokunus.pressed ? BacakTema.vurgu.transparentize(55%) : root.secili ? BacakTema.yuzey : dokunus.has-hover ? BacakTema.yuzey2 : transparent;
+    border-width: root.secili ? 1px : 0px;
+    border-color: BacakTema.cizgi;
+    accessible-role: tab;
+    accessible-label: root.metin;
+    yazi := Text {
+        text: root.metin;
+        color: root.secili ? BacakTema.vurgu : BacakTema.metin;
+        font-weight: root.secili ? 700 : 400;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+    }
+    if root.secili: Rectangle {
+        y: parent.height - 3px;
+        x: 10px;
+        width: parent.width - 20px;
+        height: 3px;
+        border-radius: 1.5px;
+        background: BacakTema.vurgu;
+    }
+    dokunus := TouchArea {
+        mouse-cursor: pointer;
+        clicked => { root.tiklandi(); }
+    }
+}
+
+// Formül çubuğunun yazı kutusu.
+component CubukGirdi inherits Rectangle {
+    in-out property <string> text;
+    in property <string> ipucu;
+    in property <bool> etkin-cerceve;
+    callback kabul();
+    callback vazgec();
+    callback odaklandi();
+    callback degisti();
+    out property <bool> odakta: girdi.has-focus;
+    public function odakla() { girdi.focus(); }
+    height: 40px;
+    border-radius: BacakTema.yaricap-kucuk;
+    background: BacakTema.yuzey;
+    border-width: girdi.has-focus || root.etkin-cerceve ? 2px : 1px;
+    border-color: girdi.has-focus || root.etkin-cerceve ? BacakTema.vurgu : BacakTema.cizgi;
+    clip: true;
+    girdi := TextInput {
+        x: 10px;
+        width: parent.width - 20px;
+        height: parent.height;
+        vertical-alignment: center;
+        single-line: true;
+        text <=> root.text;
+        color: BacakTema.metin;
+        changed has-focus => {
+            if (self.has-focus) { root.odaklandi(); }
+        }
+        edited => { root.degisti(); }
+        accepted => { root.kabul(); }
+        key-pressed(e) => {
+            if (e.text == Key.Escape) {
+                root.vazgec();
+                return accept;
+            }
+            return reject;
+        }
+    }
+    if root.text == "" && !girdi.has-focus: Text {
+        x: 10px;
+        height: parent.height;
+        vertical-alignment: center;
+        text: root.ipucu;
+        color: BacakTema.soluk;
+    }
+}
+
+export component HesapTablosu inherits Rectangle {
+    in property <bool> cubuk-altta;
+    callback cubuk-konum(bool);
+    background: BacakTema.arka;
+
+    property <length> sekme-boy: 46px;
+    property <length> serit-boy: 62px + 2 * 5px;
+    property <length> belge-boy: 46px;
+    property <length> cubuk-boy: root.belge-boy + root.sekme-boy + root.serit-boy;
+    property <length> formul-boy: 52px;
+    property <length> sekmeler-boy: 44px;
+    property <length> durum-boy: 28px;
+    property <length> izgara-y: (root.cubuk-altta ? 0px : root.cubuk-boy) + root.formul-boy;
+    property <length> izgara-h: root.height - root.cubuk-boy - root.formul-boy - root.sekmeler-boy - root.durum-boy;
+
+    property <length> sayfa-menu-x;
+    property <length> baglam-x;
+    property <length> baglam-y;
+    init => { izgara-odak.focus(); }
+
+    // Düzenleme bitince klavye yeniden ızgaraya.
+    property <bool> duzende: Tablo.duzenleniyor;
+    changed duzende => {
+        if (!self.duzende) { izgara-odak.focus(); }
+    }
+
+    // Rust'ın kopyaladığı metni panoya koyar.
+    property <int> pano-surum: Tablo.pano-surum;
+    changed pano-surum => {
+        pano.text = Tablo.pano-metni;
+        pano.select-all();
+        pano.copy();
+        pano.text = "";
+    }
+
+    function yapistir() {
+        pano.text = "";
+        pano.paste();
+        Tablo.yapistir(pano.text);
+        pano.text = "";
+    }
+
+    function acilir-y(boy: length) -> length {
+        return root.cubuk-altta ? root.height - root.durum-boy - root.cubuk-boy - boy - 4px : root.cubuk-boy + 4px;
+    }
+
+    function gorunumu-bildir() {
+        Tablo.gorunum(-izgara.content-x, -izgara.content-y, izgara.width, izgara.height);
+    }
+
+    pano := TextInput {
+        x: -10px;
+        width: 1px;
+        height: 1px;
+        opacity: 0;
+        enabled: true;
+    }
+
+    izgara-odak := FocusScope {
+        x: 0;
+        y: 0;
+        width: 0;
+        height: 0;
+        key-pressed(e) => {
+            if (e.modifiers.control && (e.text == "v" || e.text == "V")) {
+                root.yapistir();
+                return accept;
+            }
+            if (Tablo.tus(e.text, e.modifiers.shift, e.modifiers.control, e.modifiers.alt)) {
+                return accept;
+            }
+            return reject;
+        }
+    }
+
+    // ------------------------------------------------ şerit
+    Rectangle {
+        y: root.cubuk-altta ? root.height - root.durum-boy - root.cubuk-boy : 0;
+        height: root.cubuk-boy;
+        background: BacakTema.yuzey;
+
+        BelgeSekmeleri { y: 0; height: root.belge-boy; }
+        Rectangle {
+            y: root.belge-boy;
+            height: root.sekme-boy;
+            HorizontalLayout {
+                padding-left: BacakTema.bosluk;
+                padding-right: BacakTema.bosluk;
+                padding-top: 3px;
+                spacing: 2px;
+                SekmeDugme { metin: "Ana Sayfa"; secili: Tablo.sekme == 0; tiklandi => { Tablo.sekme = 0; } }
+                SekmeDugme { metin: "Formüller"; secili: Tablo.sekme == 1; tiklandi => { Tablo.sekme = 1; } }
+                SekmeDugme { metin: "Görünüm"; secili: Tablo.sekme == 2; tiklandi => { Tablo.sekme = 2; } }
+                Rectangle { horizontal-stretch: 1; }
+                KucukDugme { simge: Simge.kaydet; ipucu: "Kaydet (Ctrl+S)"; tiklandi => { Tablo.kaydet(); } }
+                KucukDugme { simge: Simge.geri; ipucu: "Geri al (Ctrl+Z)"; tiklandi => { Tablo.komut("geri"); } }
+                KucukDugme { simge: Simge.yinele; ipucu: "Yinele (Ctrl+Y)"; tiklandi => { Tablo.komut("yinele"); } }
+                KucukDugme {
+                    simge: root.cubuk-altta ? Simge.cubuk-ust : Simge.cubuk-alt;
+                    ipucu: root.cubuk-altta ? "Şeridi üste taşı" : "Şeridi alta taşı";
+                    tiklandi => { root.cubuk-konum(!root.cubuk-altta); }
+                }
+            }
+            Rectangle { y: parent.height - 1px; height: 1px; background: BacakTema.cizgi; }
+        }
+
+        arac-kaydir := Flickable {
+            y: root.belge-boy + root.sekme-boy;
+            height: parent.height - root.belge-boy - root.sekme-boy;
+            content-width: max(self.width, Tablo.sekme == 0 ? ana-araclar.preferred-width : Tablo.sekme == 1 ? formul-araclar.preferred-width : gorunum-araclar.preferred-width);
+            content-height: self.height;
+            TouchArea {
+                width: arac-kaydir.content-width;
+                height: arac-kaydir.height;
+                scroll-event(e) => {
+                    arac-kaydir.content-x = max(min(0px, arac-kaydir.content-x + e.delta-y + e.delta-x), arac-kaydir.width - arac-kaydir.content-width);
+                    accept
+                }
+
+                // ------------------------------------ Ana Sayfa
+                ana-araclar := HorizontalLayout {
+                    visible: Tablo.sekme == 0;
+                    padding-left: BacakTema.bosluk;
+                    padding-right: BacakTema.bosluk;
+                    padding-top: 5px;
+                    padding-bottom: 5px;
+                    spacing: 2px;
+                    alignment: start;
+
+                    AracDugme { simge: Simge.yeni; metin: "Yeni"; ipucu: "Yeni kitap"; tiklandi => { Tablo.yeni(); } }
+                    AracDugme { simge: Simge.ac; metin: "Aç"; ipucu: "Aç (Ctrl+O)"; tiklandi => { Tablo.ac(); } }
+                    AracDugme { simge: Simge.farkli; metin: "Farklı kaydet"; tiklandi => { Tablo.farkli-kaydet(); } }
+                    Ayirac { }
+                    AracDugme { simge: Simge.kes; metin: "Kes"; ipucu: "Kes (Ctrl+X)"; tiklandi => { Tablo.komut("kes"); } }
+                    AracDugme { simge: Simge.kopyala; metin: "Kopyala"; ipucu: "Kopyala (Ctrl+C)"; tiklandi => { Tablo.komut("kopyala"); } }
+                    AracDugme { simge: Simge.yapistir; metin: "Yapıştır"; ipucu: "Yapıştır (Ctrl+V)"; tiklandi => { root.yapistir(); } }
+                    Ayirac { }
+                    AracDugme { harf: "K"; kalin: true; metin: "Kalın"; secili: Tablo.b-kalin; ipucu: "Kalın (Ctrl+B)"; tiklandi => { Tablo.komut("kalin"); } }
+                    AracDugme { harf: "İ"; italik: true; metin: "İtalik"; secili: Tablo.b-italik; ipucu: "İtalik (Ctrl+I)"; tiklandi => { Tablo.komut("italik"); } }
+                    AracDugme { harf: "A"; alti: true; metin: "Altı çizili"; secili: Tablo.b-alti; ipucu: "Altı çizili (Ctrl+U)"; tiklandi => { Tablo.komut("alti"); } }
+                    AracDugme { harf: "S"; ustu: true; metin: "Üstü çizili"; secili: Tablo.b-ustu; tiklandi => { Tablo.komut("ustu"); } }
+                    boyut-dugme := AracDugme { harf: Tablo.b-boyut; metin: "Yazı boyu ▾"; tiklandi => { boyut-menu.show(); } }
+                    yazi-renk-dugme := AracDugme { harf: "A"; serit: Tablo.b-renk.alpha == 0 ? #000000 : Tablo.b-renk; metin: "Yazı rengi ▾"; tiklandi => { yazi-renk-menu.show(); } }
+                    dolgu-dugme := AracDugme { simge: Simge.dolgu; serit: Tablo.b-dolgu; metin: "Dolgu ▾"; ipucu: "Hücre dolgu rengi"; tiklandi => { dolgu-menu.show(); } }
+                    Ayirac { }
+                    AracDugme { simge: Simge.sola; metin: "Sola"; secili: Tablo.b-yatay == 1; tiklandi => { Tablo.komut("sol"); } }
+                    AracDugme { simge: Simge.orta; metin: "Ortala"; secili: Tablo.b-yatay == 2; tiklandi => { Tablo.komut("orta"); } }
+                    AracDugme { simge: Simge.saga; metin: "Sağa"; secili: Tablo.b-yatay == 3; tiklandi => { Tablo.komut("sag"); } }
+                    AracDugme { simge: Simge.kaydir; metin: "Kaydır"; ipucu: "Metni hücrede satırlara böl"; secili: Tablo.b-kaydir; tiklandi => { Tablo.komut("kaydir"); } }
+                    AracDugme { simge: Simge.birlestir; metin: "Birleştir"; ipucu: "Birleştir ve ortala"; secili: Tablo.b-birlesik; tiklandi => { Tablo.komut("birlestir"); } }
+                    Ayirac { }
+                    sayi-dugme := AracDugme { harf: "123"; metin: Tablo.b-sayi + " ▾"; ipucu: "Sayı biçimi"; tiklandi => { sayi-menu.show(); } }
+                    AracDugme { harf: "%"; metin: "Yüzde"; tiklandi => { Tablo.komut("yuzde"); } }
+                    AracDugme { harf: "₺"; metin: "Para"; tiklandi => { Tablo.komut("para"); } }
+                    AracDugme { harf: ",0→"; metin: "Basamak +"; ipucu: "Ondalık basamak artır"; tiklandi => { Tablo.komut("ondalik+"); } }
+                    AracDugme { harf: "←,0"; metin: "Basamak −"; ipucu: "Ondalık basamak azalt"; tiklandi => { Tablo.komut("ondalik-"); } }
+                    kenar-dugme := AracDugme { simge: Simge.kenarlik; metin: "Kenarlık ▾"; tiklandi => { kenar-menu.show(); } }
+                    Ayirac { }
+                    AracDugme { simge: Simge.satir-ekle; metin: "Satır ekle"; ipucu: "Seçimin üstüne satır ekle"; tiklandi => { Tablo.komut("satir-ekle"); } }
+                    AracDugme { simge: Simge.satir-sil; metin: "Satır sil"; tiklandi => { Tablo.komut("satir-sil"); } }
+                    AracDugme { simge: Simge.sutun-ekle; metin: "Sütun ekle"; ipucu: "Seçimin soluna sütun ekle"; tiklandi => { Tablo.komut("sutun-ekle"); } }
+                    AracDugme { simge: Simge.sutun-sil; metin: "Sütun sil"; tiklandi => { Tablo.komut("sutun-sil"); } }
+                    Ayirac { }
+                    toplam-dugme := AracDugme { simge: Simge.toplam; metin: "Toplam ▾"; ipucu: "Otomatik toplam"; tiklandi => { toplam-menu.show(); } }
+                    doldur-dugme := AracDugme { simge: Simge.doldur; metin: "Doldur ▾"; tiklandi => { doldur-menu.show(); } }
+                    AracDugme { simge: Simge.sirala-az; metin: "A → Z"; ipucu: "Artan sırala"; tiklandi => { Tablo.komut("sirala-az"); } }
+                    AracDugme { simge: Simge.sirala-za; metin: "Z → A"; ipucu: "Azalan sırala"; tiklandi => { Tablo.komut("sirala-za"); } }
+                    temizle-dugme := AracDugme { simge: Simge.bicim-temizle; metin: "Temizle ▾"; tiklandi => { temizle-menu.show(); } }
+                }
+
+                // ------------------------------------ Formüller
+                formul-araclar := HorizontalLayout {
+                    visible: Tablo.sekme == 1;
+                    padding-left: BacakTema.bosluk;
+                    padding-right: BacakTema.bosluk;
+                    padding-top: 5px;
+                    padding-bottom: 5px;
+                    spacing: 2px;
+                    alignment: start;
+                    AracDugme { simge: Simge.toplam; metin: "Toplam"; ipucu: "Otomatik toplam"; tiklandi => { Tablo.komut("oto:SUM"); } }
+                    AracDugme { harf: "x̄"; metin: "Ortalama"; tiklandi => { Tablo.komut("oto:AVERAGE"); } }
+                    Ayirac { }
+                    AracDugme { simge: Simge.islev; metin: "Matematik"; tiklandi => { root.islev-ac(0); } }
+                    AracDugme { simge: Simge.grafik; metin: "İstatistik"; tiklandi => { root.islev-ac(1); } }
+                    AracDugme { harf: "?"; metin: "Mantık"; tiklandi => { root.islev-ac(2); } }
+                    AracDugme { harf: "Ab"; metin: "Metin"; tiklandi => { root.islev-ac(3); } }
+                    AracDugme { simge: Simge.tarih; metin: "Tarih ve saat"; tiklandi => { root.islev-ac(4); } }
+                    AracDugme { simge: Simge.bul; metin: "Arama"; tiklandi => { root.islev-ac(5); } }
+                    AracDugme { simge: Simge.tumu; metin: "Tüm işlevler"; tiklandi => { root.islev-ac(6); } }
+                }
+
+                // ------------------------------------ Görünüm
+                gorunum-araclar := HorizontalLayout {
+                    visible: Tablo.sekme == 2;
+                    padding-left: BacakTema.bosluk;
+                    padding-right: BacakTema.bosluk;
+                    padding-top: 5px;
+                    padding-bottom: 5px;
+                    spacing: 2px;
+                    alignment: start;
+                    AracDugme { simge: Simge.uzaklas; metin: "Uzaklaş"; tiklandi => { Tablo.komut("uzaklas"); } }
+                    AracDugme { simge: Simge.yuzde100; metin: "%100"; tiklandi => { Tablo.komut("yuzde100"); } }
+                    AracDugme { simge: Simge.yakinlas; metin: "Yakınlaş"; tiklandi => { Tablo.komut("yakinlas"); } }
+                    Ayirac { }
+                    AracDugme { simge: Simge.kilavuz; metin: "Kılavuz çizgileri"; secili: Tablo.kilavuz; tiklandi => { Tablo.kilavuz = !Tablo.kilavuz; } }
+                    AracDugme { simge: Simge.sutunlar; metin: "Sütunu sığdır"; ipucu: "Seçili sütunları içeriğe göre genişlet"; tiklandi => { Tablo.komut("sigdir"); } }
+                }
+            }
+        }
+    }
+
+    function islev-ac(k: int) {
+        Tablo.islev-kategori(k);
+        islev-menu.show();
+    }
+
+    // ------------------------------------------------ formül çubuğu
+    Rectangle {
+        y: root.cubuk-altta ? 0 : root.cubuk-boy;
+        height: root.formul-boy;
+        background: BacakTema.yuzey;
+        Rectangle { y: parent.height - 1px; height: 1px; background: BacakTema.cizgi; }
+        HorizontalLayout {
+            padding: 6px;
+            spacing: 6px;
+            ad-girdi := CubukGirdi {
+                width: 120px;
+                text <=> Tablo.ad-kutusu;
+                ipucu: "A1";
+                kabul => {
+                    Tablo.ad-git(self.text);
+                    izgara-odak.focus();
+                }
+                vazgec => { izgara-odak.focus(); }
+            }
+            fx := Rectangle {
+                width: 44px;
+                border-radius: BacakTema.yaricap-kucuk;
+                background: fx-dokunus.pressed ? BacakTema.vurgu.transparentize(55%) : fx-dokunus.has-hover ? BacakTema.yuzey2 : transparent;
+                Image {
+                    width: 24px;
+                    height: 24px;
+                    source: Simge.islev;
+                    colorize: BacakTema.metin;
+                }
+                fx-dokunus := TouchArea {
+                    mouse-cursor: pointer;
+                    clicked => { root.islev-ac(6); }
+                }
+            }
+            if Tablo.duzenleniyor: KucukDugme {
+                simge: Simge.kapat;
+                ipucu: "Vazgeç (Esc)";
+                tiklandi => { Tablo.duzen-bitir(0); }
+            }
+            if Tablo.duzenleniyor: KucukDugme {
+                simge: Simge.tamam;
+                ipucu: "Tamam (Enter)";
+                tiklandi => { Tablo.duzen-bitir(5); }
+            }
+            cubuk := CubukGirdi {
+                horizontal-stretch: 1;
+                text <=> Tablo.duzen-metni;
+                etkin-cerceve: false;
+                odaklandi => {
+                    if (!Tablo.duzenleniyor) { Tablo.duzen-basla(true); }
+                    Tablo.cubuktan = true;
+                }
+                degisti => { Tablo.duzen-degisti(); }
+                kabul => { Tablo.duzen-bitir(1); }
+                vazgec => { Tablo.duzen-bitir(0); }
+            }
+        }
+    }
+
+    // ------------------------------------------------ ızgara
+    Rectangle {
+        y: root.izgara-y;
+        height: root.izgara-h;
+        background: #ffffff;
+        clip: true;
+
+        // Sütun başlıkları
+        Rectangle {
+            x: Tablo.baslik-en;
+            y: 0;
+            width: parent.width - Tablo.baslik-en;
+            height: Tablo.baslik-boy;
+            background: #f3f3f3;
+            clip: true;
+            for b[i] in Tablo.sutunlar: Rectangle {
+                x: b.konum + Tablo.kx;
+                width: b.boy;
+                background: b.secili ? #d3e3f8 : transparent;
+                Rectangle { x: parent.width - 1px; width: 1px; background: #c8c8c8; }
+                Rectangle { y: parent.height - (b.secili ? 3px : 1px); height: b.secili ? 3px : 1px; background: b.secili ? BacakTema.vurgu : #c8c8c8; }
+                Text {
+                    text: b.ad;
+                    color: b.secili ? #1a4f9c : #444444;
+                    font-size: 13px * min(1.4, max(0.8, Tablo.yakinlik));
+                    font-weight: b.secili ? 700 : 400;
+                    horizontal-alignment: center;
+                    vertical-alignment: center;
+                }
+                TouchArea {
+                    width: parent.width - 10px;
+                    mouse-cursor: pointer;
+                    pointer-event(e) => {
+                        if (e.kind == PointerEventKind.down && e.button == PointerEventButton.left) {
+                            Tablo.sutun-bas(i, e.modifiers.shift);
+                            izgara-odak.focus();
+                        }
+                    }
+                    moved => {
+                        if (self.pressed) { Tablo.surukle(b.konum + self.mouse-x, -Tablo.ky + 1px); }
+                    }
+                }
+                // Sütun enini değiştirme (kenara dokunup sürükle).
+                kenar-dokunus := TouchArea {
+                    x: parent.width - 10px;
+                    width: 14px;
+                    mouse-cursor: col-resize;
+                    property <length> ilk-en;
+                    pointer-event(e) => {
+                        if (e.kind == PointerEventKind.down) { self.ilk-en = b.boy; }
+                        if (e.kind == PointerEventKind.up) { Tablo.boyut-bitti(); }
+                    }
+                    moved => {
+                        if (self.pressed) { Tablo.sutun-boyut(i, max(0px, self.ilk-en + self.mouse-x - self.pressed-x)); }
+                    }
+                }
+            }
+        }
+
+        // Satır başlıkları
+        Rectangle {
+            x: 0;
+            y: Tablo.baslik-boy;
+            width: Tablo.baslik-en;
+            height: parent.height - Tablo.baslik-boy;
+            background: #f3f3f3;
+            clip: true;
+            for b[i] in Tablo.satirlar: Rectangle {
+                y: b.konum + Tablo.ky;
+                height: b.boy;
+                background: b.secili ? #d3e3f8 : transparent;
+                Rectangle { y: parent.height - 1px; height: 1px; background: #c8c8c8; }
+                Rectangle { x: parent.width - (b.secili ? 3px : 1px); width: b.secili ? 3px : 1px; background: b.secili ? BacakTema.vurgu : #c8c8c8; }
+                Text {
+                    text: b.ad;
+                    color: b.secili ? #1a4f9c : #444444;
+                    font-size: 13px * min(1.4, max(0.8, Tablo.yakinlik));
+                    font-weight: b.secili ? 700 : 400;
+                    horizontal-alignment: center;
+                    vertical-alignment: center;
+                }
+                TouchArea {
+                    height: parent.height - 8px;
+                    mouse-cursor: pointer;
+                    pointer-event(e) => {
+                        if (e.kind == PointerEventKind.down && e.button == PointerEventButton.left) {
+                            Tablo.satir-bas(i, e.modifiers.shift);
+                            izgara-odak.focus();
+                        }
+                    }
+                    moved => {
+                        if (self.pressed) { Tablo.surukle(-Tablo.kx + 1px, b.konum + self.mouse-y); }
+                    }
+                }
+                TouchArea {
+                    y: parent.height - 8px;
+                    height: 12px;
+                    mouse-cursor: row-resize;
+                    property <length> ilk-boy;
+                    pointer-event(e) => {
+                        if (e.kind == PointerEventKind.down) { self.ilk-boy = b.boy; }
+                        if (e.kind == PointerEventKind.up) { Tablo.boyut-bitti(); }
+                    }
+                    moved => {
+                        if (self.pressed) { Tablo.satir-boyut(i, max(0px, self.ilk-boy + self.mouse-y - self.pressed-y)); }
+                    }
+                }
+            }
+        }
+
+        // Sol üst köşe: tümünü seç
+        Rectangle {
+            x: 0;
+            y: 0;
+            width: Tablo.baslik-en;
+            height: Tablo.baslik-boy;
+            background: #e6e6e6;
+            Rectangle { x: parent.width - 1px; width: 1px; background: #c8c8c8; }
+            Rectangle { y: parent.height - 1px; height: 1px; background: #c8c8c8; }
+            Path {
+                x: parent.width - 16px;
+                y: parent.height - 16px;
+                width: 12px;
+                height: 12px;
+                commands: "M 12 0 L 12 12 L 0 12 Z";
+                fill: #b0b0b0;
+            }
+            TouchArea {
+                mouse-cursor: pointer;
+                clicked => {
+                    Tablo.komut("tumu");
+                    izgara-odak.focus();
+                }
+            }
+        }
+
+        izgara := Flickable {
+            x: Tablo.baslik-en;
+            y: Tablo.baslik-boy;
+            width: parent.width - Tablo.baslik-en;
+            height: parent.height - Tablo.baslik-boy;
+            content-width: Tablo.icerik-en;
+            content-height: Tablo.icerik-boy;
+            mouse-drag-pan-enabled: false;
+            content-x <=> Tablo.kx;
+            content-y <=> Tablo.ky;
+            changed content-x => { root.gorunumu-bildir(); }
+            changed content-y => { root.gorunumu-bildir(); }
+            changed width => { root.gorunumu-bildir(); }
+            changed height => { root.gorunumu-bildir(); }
+            init => { root.gorunumu-bildir(); }
+
+            Rectangle {
+                width: Tablo.icerik-en;
+                height: Tablo.icerik-boy;
+
+                // Kılavuz çizgileri
+                if Tablo.kilavuz: Rectangle {
+                    for x in Tablo.dikey-cizgiler: Rectangle {
+                        x: x;
+                        y: Tablo.pencere-y;
+                        width: 1px;
+                        height: Tablo.pencere-h;
+                        background: #dadcdf;
+                    }
+                    for y in Tablo.yatay-cizgiler: Rectangle {
+                        x: Tablo.pencere-x;
+                        y: y;
+                        width: Tablo.pencere-w;
+                        height: 1px;
+                        background: #dadcdf;
+                    }
+                }
+                for k in Tablo.dolgular: Rectangle {
+                    x: k.x;
+                    y: k.y;
+                    width: k.w;
+                    height: k.h;
+                    background: k.renk;
+                }
+                for k in Tablo.kenarlar: Rectangle {
+                    x: k.x;
+                    y: k.y;
+                    width: k.w;
+                    height: k.h;
+                    background: k.renk;
+                }
+                for h in Tablo.hucreler: Rectangle {
+                    x: h.x;
+                    y: h.y;
+                    width: h.w;
+                    height: h.h;
+                    clip: true;
+                    // Sığmayan metin hizalamaya göre taşar (sağa hizalıda sonu görünür).
+                    Text {
+                        property <length> ic-en: parent.width - 6px * Tablo.yakinlik;
+                        property <length> tam-en: h.kaydir ? self.ic-en : max(self.ic-en, self.min-width);
+                        x: h.yatay == 0 || h.kaydir ? 3px * Tablo.yakinlik : h.yatay == 1 ? (parent.width - self.tam-en) / 2 : parent.width - 3px * Tablo.yakinlik - self.tam-en;
+                        y: 1px;
+                        width: self.tam-en;
+                        height: parent.height - 2px;
+                        text: h.metin;
+                        color: h.renk;
+                        font-size: h.boyut;
+                        font-weight: h.kalin ? 700 : 400;
+                        font-italic: h.italik;
+                        font-family: h.aile;
+                        wrap: h.kaydir ? word-wrap : no-wrap;
+                        horizontal-alignment: h.yatay == 0 ? left : h.yatay == 1 ? center : right;
+                        vertical-alignment: h.dikey == 0 ? top : h.dikey == 1 ? center : bottom;
+                    }
+                    if h.alti: Rectangle {
+                        x: h.yatay == 0 ? 3px : h.yatay == 1 ? (parent.width - min(parent.width - 6px, h.metin.character-count * h.boyut * 0.52)) / 2 : parent.width - 3px - min(parent.width - 6px, h.metin.character-count * h.boyut * 0.52);
+                        y: h.dikey == 2 ? parent.height - 3px : h.dikey == 1 ? (parent.height + h.boyut) / 2 : h.boyut * 1.25;
+                        width: min(parent.width - 6px, h.metin.character-count * h.boyut * 0.52);
+                        height: max(1px, h.boyut / 14);
+                        background: h.renk;
+                    }
+                    if h.ustu: Rectangle {
+                        x: h.yatay == 0 ? 3px : h.yatay == 1 ? (parent.width - min(parent.width - 6px, h.metin.character-count * h.boyut * 0.52)) / 2 : parent.width - 3px - min(parent.width - 6px, h.metin.character-count * h.boyut * 0.52);
+                        y: h.dikey == 2 ? parent.height - h.boyut * 0.6 : h.dikey == 1 ? parent.height / 2 : h.boyut * 0.7;
+                        width: min(parent.width - 6px, h.metin.character-count * h.boyut * 0.52);
+                        height: max(1px, h.boyut / 14);
+                        background: h.renk;
+                    }
+                }
+
+                // Kesilen/kopyalanan aralık
+                if Tablo.pano-kutu.w > 0: Rectangle {
+                    x: Tablo.pano-kutu.x - 1px;
+                    y: Tablo.pano-kutu.y - 1px;
+                    width: Tablo.pano-kutu.w + 2px;
+                    height: Tablo.pano-kutu.h + 2px;
+                    border-width: 2px;
+                    border-color: Tablo.pano-kutu.renk;
+                    background: transparent;
+                }
+
+                // Seçim
+                Rectangle {
+                    x: Tablo.sec-x;
+                    y: Tablo.sec-y;
+                    width: Tablo.sec-w;
+                    height: Tablo.sec-h;
+                    background: Tablo.tek-hucre ? transparent : #1f7ae024;
+                }
+                Rectangle {
+                    x: Tablo.etkin-x - 1px;
+                    y: Tablo.etkin-y - 1px;
+                    width: Tablo.etkin-w + 2px;
+                    height: Tablo.etkin-h + 2px;
+                    border-width: Tablo.tek-hucre ? 0px : 1px;
+                    border-color: #1f7ae0;
+                    background: transparent;
+                }
+                Rectangle {
+                    x: Tablo.sec-x - 1px;
+                    y: Tablo.sec-y - 1px;
+                    width: Tablo.sec-w + 2px;
+                    height: Tablo.sec-h + 2px;
+                    border-width: 2px;
+                    border-color: #1f7ae0;
+                    background: transparent;
+                }
+
+                dokunus := TouchArea {
+                    mouse-cursor: default;
+                    pointer-event(e) => {
+                        if (e.kind == PointerEventKind.down && e.button == PointerEventButton.left) {
+                            Tablo.bas(self.mouse-x, self.mouse-y, e.modifiers.shift, false);
+                            if (!Tablo.duzenleniyor) { izgara-odak.focus(); }
+                        }
+                        if (e.kind == PointerEventKind.down && e.button == PointerEventButton.right) {
+                            Tablo.bas(self.mouse-x, self.mouse-y, false, true);
+                            izgara-odak.focus();
+                            root.baglam-x = self.absolute-position.x + self.mouse-x - root.absolute-position.x;
+                            root.baglam-y = self.absolute-position.y + self.mouse-y - root.absolute-position.y;
+                            baglam-menu.show();
+                        }
+                        if (e.kind == PointerEventKind.up) { Tablo.birak(); }
+                    }
+                    moved => {
+                        if (self.pressed) { Tablo.surukle(self.mouse-x, self.mouse-y); }
+                    }
+                    double-clicked => { Tablo.cift(self.mouse-x, self.mouse-y); }
+                }
+
+                // Hücrede düzenleme kutusu
+                if Tablo.duzenleniyor: Rectangle {
+                    x: Tablo.etkin-x - 2px;
+                    y: Tablo.etkin-y - 2px;
+                    width: max(Tablo.etkin-w + 4px, duzen.preferred-width + 14px);
+                    height: max(Tablo.etkin-h + 4px, duzen.preferred-height + 6px);
+                    background: #ffffff;
+                    border-width: 2px;
+                    border-color: #1f7ae0;
+                    drop-shadow-blur: 6px;
+                    drop-shadow-color: #00000040;
+                    duzen := TextInput {
+                        x: 5px;
+                        y: 3px;
+                        width: max(parent.width - 10px, self.preferred-width);
+                        height: parent.height - 6px;
+                        vertical-alignment: center;
+                        single-line: true;
+                        text <=> Tablo.duzen-metni;
+                        color: #000000;
+                        font-size: Tablo.duzen-boyut;
+                        font-weight: Tablo.duzen-kalin ? 700 : 400;
+                        init => {
+                            if (!Tablo.cubuktan) {
+                                self.focus();
+                                self.set-selection-offsets(Tablo.duzen-imlec, Tablo.duzen-imlec);
+                            }
+                        }
+                        // Rust metni değiştirince (başvuru ekleme) odak ve imleç sona.
+                        property <int> surum: Tablo.duzen-surum;
+                        changed surum => {
+                            if (!Tablo.cubuktan) {
+                                self.focus();
+                                self.set-selection-offsets(Tablo.duzen-imlec, Tablo.duzen-imlec);
+                            }
+                        }
+                        edited => { Tablo.duzen-degisti(); }
+                        key-pressed(e) => {
+                            if (e.text == Key.Return) {
+                                Tablo.duzen-bitir(e.modifiers.control ? 6 : e.modifiers.shift ? 3 : 1);
+                                return accept;
+                            }
+                            if (e.text == Key.Tab) {
+                                Tablo.duzen-bitir(e.modifiers.shift ? 4 : 2);
+                                return accept;
+                            }
+                            if (e.text == Key.Escape) {
+                                Tablo.duzen-bitir(0);
+                                return accept;
+                            }
+                            if (Tablo.giris-kipi) {
+                                if (e.text == Key.DownArrow) { Tablo.duzen-bitir(1); return accept; }
+                                if (e.text == Key.UpArrow) { Tablo.duzen-bitir(3); return accept; }
+                                if (e.text == Key.RightArrow && !e.modifiers.shift) { Tablo.duzen-bitir(2); return accept; }
+                                if (e.text == Key.LeftArrow && !e.modifiers.shift) { Tablo.duzen-bitir(4); return accept; }
+                            }
+                            return reject;
+                        }
+                    }
+                }
+            }
+        }
+
+        // Dokunmatik seçim tutamacı (sağ alt köşe): sürükleyince seçim büyür.
+        property <length> tut-x: Tablo.baslik-en + Tablo.sec-x + Tablo.sec-w + Tablo.kx;
+        property <length> tut-y: Tablo.baslik-boy + Tablo.sec-y + Tablo.sec-h + Tablo.ky;
+        if !Tablo.duzenleniyor && self.tut-x > Tablo.baslik-en && self.tut-y > Tablo.baslik-boy && self.tut-x < self.width && self.tut-y < self.height: Rectangle {
+            x: parent.tut-x - 22px;
+            y: parent.tut-y - 22px;
+            width: 44px;
+            height: 44px;
+            Rectangle {
+                width: 16px;
+                height: 16px;
+                border-radius: 8px;
+                background: #ffffff;
+                border-width: 3px;
+                border-color: #1f7ae0;
+            }
+            tut-dokunus := TouchArea {
+                mouse-cursor: crosshair;
+                moved => {
+                    if (self.pressed) {
+                        Tablo.tutamac(parent.x + self.mouse-x - Tablo.baslik-en - Tablo.kx, parent.y + self.mouse-y - Tablo.baslik-boy - Tablo.ky);
+                    }
+                }
+            }
+        }
+    }
+
+    // ------------------------------------------------ sayfa sekmeleri
+    Rectangle {
+        y: root.izgara-y + root.izgara-h;
+        height: root.sekmeler-boy;
+        background: BacakTema.yuzey2;
+        Rectangle { height: 1px; y: 0; background: BacakTema.cizgi; }
+        HorizontalLayout {
+            padding: 4px;
+            spacing: 4px;
+            sekme-kaydir := Flickable {
+                horizontal-stretch: 1;
+                content-width: max(self.width, sekme-satiri.preferred-width);
+                sekme-satiri := HorizontalLayout {
+                    spacing: 4px;
+                    alignment: start;
+                    for s[i] in Tablo.sayfalar: SayfaSekmesi {
+                        metin: s;
+                        secili: i == Tablo.etkin-sayfa;
+                        tiklandi => {
+                            if (i == Tablo.etkin-sayfa) {
+                                root.sayfa-menu-x = self.absolute-position.x - root.absolute-position.x;
+                                sayfa-menu.show();
+                            } else {
+                                Tablo.sayfa-sec(i);
+                                izgara-odak.focus();
+                            }
+                        }
+                    }
+                }
+            }
+            KucukDugme {
+                height: 36px;
+                simge: Simge.yeni;
+                ipucu: "Yeni sayfa";
+                tiklandi => {
+                    Tablo.sayfa-ekle();
+                    izgara-odak.focus();
+                }
+            }
+        }
+    }
+
+    // ------------------------------------------------ durum çubuğu
+    Rectangle {
+        y: root.height - root.durum-boy;
+        height: root.durum-boy;
+        background: BacakTema.yuzey;
+        HorizontalLayout {
+            padding-left: 16px;
+            padding-right: 8px;
+            spacing: 16px;
+            Text {
+                text: Tablo.dosya-adi + (Tablo.degisik ? "  •" : "");
+                color: BacakTema.soluk;
+                font-size: BacakTema.yazi-kucuk;
+                vertical-alignment: center;
+                overflow: elide;
+                horizontal-stretch: 1;
+            }
+            Text {
+                text: Tablo.ozet;
+                color: BacakTema.soluk;
+                font-size: BacakTema.yazi-kucuk;
+                vertical-alignment: center;
+            }
+            Text {
+                text: round(Tablo.yakinlik * 100) + "%";
+                color: BacakTema.soluk;
+                font-size: BacakTema.yazi-kucuk;
+                vertical-alignment: center;
+            }
+        }
+    }
+
+    // ------------------------------------------------ açılır menüler
+    boyut-menu := PopupWindow {
+        width: 3 * 76px + 16px;
+        height: 4 * 52px + 16px;
+        x: max(4px, min(boyut-dugme.absolute-position.x - root.absolute-position.x, root.width - self.width - 4px));
+        y: root.acilir-y(self.height);
+        AcilirKart {
+            VerticalLayout {
+                padding: 8px;
+                for satir[y] in 4: HorizontalLayout {
+                    for b[x] in 3: Rectangle {
+                        property <int> pt: [8, 9, 10, 11, 12, 14, 16, 18, 20, 24, 28, 36][y * 3 + x];
+                        width: 76px;
+                        height: 52px;
+                        border-radius: BacakTema.yaricap-kucuk;
+                        background: bt.pressed ? BacakTema.vurgu.transparentize(55%) : Tablo.b-boyut == self.pt ? BacakTema.vurgu.transparentize(72%) : bt.has-hover ? BacakTema.yuzey2 : transparent;
+                        Text { text: parent.pt; color: BacakTema.metin; font-size: 16px; }
+                        bt := TouchArea { clicked => { Tablo.komut("boyut:" + parent.pt); } }
+                    }
+                }
+            }
+        }
+    }
+
+    yazi-renk-menu := PopupWindow {
+        width: 6 * 48px + 16px;
+        height: 48px + 9px + 4 * 62px + 8px;
+        x: max(4px, min(yazi-renk-dugme.absolute-position.x - root.absolute-position.x, root.width - self.width - 4px));
+        y: root.acilir-y(self.height);
+        AcilirKart {
+            VerticalLayout {
+                padding: 4px;
+                MenuSatiri { simge: Tablo.b-renk.alpha == 0 ? Simge.tamam : Simge.bos; metin: "Otomatik"; tiklandi => { Tablo.renk-sec(0, -1); } }
+                MenuAyirac { }
+                for satir[y] in 4: HorizontalLayout {
+                    padding-left: 4px;
+                    for r[x] in 6: RenkDugme {
+                        renk: TabloRenk.renkler[y * 6 + x];
+                        ad: TabloRenk.adlar[y * 6 + x];
+                        secili: Tablo.b-renk.alpha > 0 && Tablo.b-renk == TabloRenk.renkler[y * 6 + x];
+                        tiklandi => { Tablo.renk-sec(0, y * 6 + x); }
+                    }
+                }
+            }
+        }
+    }
+
+    dolgu-menu := PopupWindow {
+        width: 6 * 48px + 16px;
+        height: 48px + 9px + 4 * 62px + 8px;
+        x: max(4px, min(dolgu-dugme.absolute-position.x - root.absolute-position.x, root.width - self.width - 4px));
+        y: root.acilir-y(self.height);
+        AcilirKart {
+            VerticalLayout {
+                padding: 4px;
+                MenuSatiri { simge: Tablo.b-dolgu.alpha == 0 ? Simge.tamam : Simge.bos; metin: "Dolgu yok"; tiklandi => { Tablo.renk-sec(1, -1); } }
+                MenuAyirac { }
+                for satir[y] in 4: HorizontalLayout {
+                    padding-left: 4px;
+                    for r[x] in 6: RenkDugme {
+                        renk: TabloRenk.renkler[y * 6 + x];
+                        ad: TabloRenk.adlar[y * 6 + x];
+                        secili: Tablo.b-dolgu.alpha > 0 && Tablo.b-dolgu == TabloRenk.renkler[y * 6 + x];
+                        tiklandi => { Tablo.renk-sec(1, y * 6 + x); }
+                    }
+                }
+            }
+        }
+    }
+
+    sayi-menu := PopupWindow {
+        width: 330px;
+        height: 10 * 48px + 8px;
+        x: max(4px, min(sayi-dugme.absolute-position.x - root.absolute-position.x, root.width - self.width - 4px));
+        y: root.acilir-y(self.height);
+        AcilirKart {
+            VerticalLayout {
+                padding: 4px;
+                MenuSatiri { metin: "Genel"; sag: "1234,5"; secili: Tablo.b-sayi == "Genel"; tiklandi => { Tablo.komut("sayi:genel"); } }
+                MenuSatiri { metin: "Sayı"; sag: "1.234,50"; secili: Tablo.b-sayi == "Sayı"; tiklandi => { Tablo.komut("sayi:sayi"); } }
+                MenuSatiri { metin: "Tam sayı"; sag: "1.235"; secili: Tablo.b-sayi == "Tam sayı"; tiklandi => { Tablo.komut("sayi:tam"); } }
+                MenuSatiri { metin: "Para"; sag: "1.234,50 ₺"; secili: Tablo.b-sayi == "Para"; tiklandi => { Tablo.komut("sayi:para"); } }
+                MenuSatiri { metin: "Yüzde"; sag: "12,34%"; secili: Tablo.b-sayi == "Yüzde"; tiklandi => { Tablo.komut("sayi:yuzde"); } }
+                MenuSatiri { metin: "Kısa tarih"; sag: "04.12.2026"; secili: Tablo.b-sayi == "Kısa tarih"; tiklandi => { Tablo.komut("sayi:tarih"); } }
+                MenuSatiri { metin: "Uzun tarih"; sag: "4 Aralık 2026 Cuma"; secili: Tablo.b-sayi == "Uzun tarih"; tiklandi => { Tablo.komut("sayi:uzun-tarih"); } }
+                MenuSatiri { metin: "Saat"; sag: "14:30:00"; secili: Tablo.b-sayi == "Saat"; tiklandi => { Tablo.komut("sayi:saat"); } }
+                MenuSatiri { metin: "Bilimsel"; sag: "1,23E+03"; secili: Tablo.b-sayi == "Bilimsel"; tiklandi => { Tablo.komut("sayi:bilimsel"); } }
+                MenuSatiri { metin: "Metin"; sag: "@"; secili: Tablo.b-sayi == "Metin"; tiklandi => { Tablo.komut("sayi:metin"); } }
+            }
+        }
+    }
+
+    kenar-menu := PopupWindow {
+        width: 300px;
+        height: 7 * 48px + 9px + 8px;
+        x: max(4px, min(kenar-dugme.absolute-position.x - root.absolute-position.x, root.width - self.width - 4px));
+        y: root.acilir-y(self.height);
+        AcilirKart {
+            VerticalLayout {
+                padding: 4px;
+                MenuSatiri { simge: Simge.kenarlik; metin: "Tüm kenarlıklar"; tiklandi => { Tablo.komut("kenar:hepsi"); } }
+                MenuSatiri { simge: Simge.kenar; metin: "Dış kenarlıklar"; tiklandi => { Tablo.komut("kenar:dis"); } }
+                MenuSatiri { metin: "Kalın dış kenarlık"; tiklandi => { Tablo.komut("kenar:kalin-dis"); } }
+                MenuSatiri { metin: "Alt kenarlık"; tiklandi => { Tablo.komut("kenar:alt"); } }
+                MenuSatiri { metin: "Kalın alt kenarlık"; tiklandi => { Tablo.komut("kenar:kalin-alt"); } }
+                MenuSatiri { metin: "Çift alt (toplam satırı)"; tiklandi => { Tablo.komut("kenar:ust-alt"); } }
+                MenuAyirac { }
+                MenuSatiri { simge: Simge.sil; metin: "Kenarlık yok"; tiklandi => { Tablo.komut("kenar:yok"); } }
+            }
+        }
+    }
+
+    toplam-menu := PopupWindow {
+        width: 260px;
+        height: 5 * 48px + 8px;
+        x: max(4px, min(toplam-dugme.absolute-position.x - root.absolute-position.x, root.width - self.width - 4px));
+        y: root.acilir-y(self.height);
+        AcilirKart {
+            VerticalLayout {
+                padding: 4px;
+                MenuSatiri { metin: "Toplam"; sag: "TOPLA"; tiklandi => { Tablo.komut("oto:SUM"); } }
+                MenuSatiri { metin: "Ortalama"; sag: "ORTALAMA"; tiklandi => { Tablo.komut("oto:AVERAGE"); } }
+                MenuSatiri { metin: "Say"; sag: "BAĞ_DEĞ_SAY"; tiklandi => { Tablo.komut("oto:COUNT"); } }
+                MenuSatiri { metin: "En büyük"; sag: "MAK"; tiklandi => { Tablo.komut("oto:MAX"); } }
+                MenuSatiri { metin: "En küçük"; sag: "MİN"; tiklandi => { Tablo.komut("oto:MIN"); } }
+            }
+        }
+    }
+
+    doldur-menu := PopupWindow {
+        width: 300px;
+        height: 3 * 48px + 8px;
+        x: max(4px, min(doldur-dugme.absolute-position.x - root.absolute-position.x, root.width - self.width - 4px));
+        y: root.acilir-y(self.height);
+        AcilirKart {
+            VerticalLayout {
+                padding: 4px;
+                MenuSatiri { metin: "Aşağı doldur"; sag: "Ctrl+D"; tiklandi => { Tablo.komut("doldur-asagi"); } }
+                MenuSatiri { metin: "Sağa doldur"; sag: "Ctrl+R"; tiklandi => { Tablo.komut("doldur-saga"); } }
+                MenuSatiri { metin: "Seri doldur (1, 2, 3…)"; tiklandi => { Tablo.komut("doldur-seri"); } }
+            }
+        }
+    }
+
+    temizle-menu := PopupWindow {
+        width: 260px;
+        height: 3 * 48px + 8px;
+        x: max(4px, min(temizle-dugme.absolute-position.x - root.absolute-position.x, root.width - self.width - 4px));
+        y: root.acilir-y(self.height);
+        AcilirKart {
+            VerticalLayout {
+                padding: 4px;
+                MenuSatiri { metin: "İçeriği temizle"; sag: "Delete"; tiklandi => { Tablo.komut("temizle"); } }
+                MenuSatiri { metin: "Biçimi temizle"; tiklandi => { Tablo.komut("bicim-temizle"); } }
+                MenuSatiri { metin: "Tümünü temizle"; tiklandi => { Tablo.komut("hepsini-temizle"); } }
+            }
+        }
+    }
+
+    islev-menu := PopupWindow {
+        width: min(root.width - 8px, 520px);
+        height: min(root.height - 2 * root.cubuk-boy, 520px);
+        x: max(4px, (root.width - self.width) / 2);
+        y: root.cubuk-altta ? root.height - root.durum-boy - root.cubuk-boy - self.height - 4px : root.cubuk-boy + 4px;
+        close-policy: close-on-click-outside;
+        AcilirKart {
+            VerticalLayout {
+                padding: 8px;
+                spacing: 4px;
+                Text {
+                    text: Tablo.islev-basligi;
+                    color: BacakTema.metin;
+                    font-size: BacakTema.yazi-baslik;
+                    font-weight: 600;
+                }
+                ListView {
+                    for f in Tablo.islevler: Rectangle {
+                        height: 56px;
+                        background: it.pressed ? BacakTema.vurgu.transparentize(55%) : it.has-hover ? BacakTema.yuzey2 : transparent;
+                        border-radius: BacakTema.yaricap-kucuk;
+                        VerticalLayout {
+                            padding-left: 10px;
+                            padding-right: 10px;
+                            alignment: center;
+                            Text { text: f.ad; color: BacakTema.metin; font-weight: 700; }
+                            Text { text: f.aciklama; color: BacakTema.soluk; font-size: BacakTema.yazi-kucuk; overflow: elide; }
+                        }
+                        it := TouchArea {
+                            clicked => {
+                                Tablo.islev-ekle(f.ad);
+                                islev-menu.close();
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    sayfa-menu := PopupWindow {
+        width: 260px;
+        height: 4 * 48px + 9px + 8px;
+        x: max(4px, min(root.sayfa-menu-x, root.width - self.width - 4px));
+        y: root.izgara-y + root.izgara-h - self.height - 4px;
+        AcilirKart {
+            VerticalLayout {
+                padding: 4px;
+                MenuSatiri {
+                    simge: Simge.duzenle;
+                    metin: "Yeniden adlandır";
+                    tiklandi => {
+                        ad-penceresi.ad = Tablo.sayfalar[Tablo.etkin-sayfa];
+                        ad-penceresi.acik = true;
+                    }
+                }
+                MenuSatiri { simge: Simge.onceki; metin: "Sola taşı"; tiklandi => { Tablo.sayfa-tasi(Tablo.etkin-sayfa, Tablo.etkin-sayfa - 1); } }
+                MenuSatiri { simge: Simge.sonraki; metin: "Sağa taşı"; tiklandi => { Tablo.sayfa-tasi(Tablo.etkin-sayfa, Tablo.etkin-sayfa + 1); } }
+                MenuAyirac { }
+                MenuSatiri { simge: Simge.sil; metin: "Sayfayı sil"; etkin: Tablo.sayfalar.length > 1; tiklandi => { Tablo.sayfa-sil(Tablo.etkin-sayfa); } }
+            }
+        }
+    }
+
+    baglam-menu := PopupWindow {
+        width: 260px;
+        height: 9 * 48px + 2 * 9px + 8px;
+        x: max(4px, min(root.baglam-x, root.width - self.width - 4px));
+        y: max(4px, min(root.baglam-y, root.height - self.height - 4px));
+        AcilirKart {
+            VerticalLayout {
+                padding: 4px;
+                MenuSatiri { simge: Simge.kes; metin: "Kes"; sag: "Ctrl+X"; tiklandi => { Tablo.komut("kes"); } }
+                MenuSatiri { simge: Simge.kopyala; metin: "Kopyala"; sag: "Ctrl+C"; tiklandi => { Tablo.komut("kopyala"); } }
+                MenuSatiri { simge: Simge.yapistir; metin: "Yapıştır"; sag: "Ctrl+V"; tiklandi => { root.yapistir(); } }
+                MenuAyirac { }
+                MenuSatiri { simge: Simge.satir-ekle; metin: "Satır ekle"; tiklandi => { Tablo.komut("satir-ekle"); } }
+                MenuSatiri { simge: Simge.sutun-ekle; metin: "Sütun ekle"; tiklandi => { Tablo.komut("sutun-ekle"); } }
+                MenuSatiri { simge: Simge.satir-sil; metin: "Satırı sil"; tiklandi => { Tablo.komut("satir-sil"); } }
+                MenuSatiri { simge: Simge.sutun-sil; metin: "Sütunu sil"; tiklandi => { Tablo.komut("sutun-sil"); } }
+                MenuAyirac { }
+                MenuSatiri { simge: Simge.bicim-temizle; metin: "İçeriği temizle"; sag: "Delete"; tiklandi => { Tablo.komut("temizle"); } }
+            }
+        }
+    }
+
+    // Sayfa adı penceresi
+    ad-penceresi := Rectangle {
+        in-out property <bool> acik: false;
+        in-out property <string> ad;
+        visible: self.acik;
+        background: #00000080;
+        TouchArea { }
+        Rectangle {
+            width: min(parent.width - 32px, 420px);
+            height: ad-kutu.preferred-height;
+            background: BacakTema.yuzey;
+            border-radius: BacakTema.yaricap;
+            ad-kutu := VerticalLayout {
+                padding: BacakTema.dolgu;
+                spacing: BacakTema.bosluk * 1.5;
+                BacakBaslik { text: "Sayfanın adı"; }
+                CubukGirdi {
+                    text <=> ad-penceresi.ad;
+                    kabul => {
+                        Tablo.sayfa-adlandir(Tablo.etkin-sayfa, ad-penceresi.ad);
+                        ad-penceresi.acik = false;
+                        izgara-odak.focus();
+                    }
+                    vazgec => {
+                        ad-penceresi.acik = false;
+                        izgara-odak.focus();
+                    }
+                }
+                HorizontalLayout {
+                    alignment: end;
+                    spacing: BacakTema.bosluk;
+                    BacakDugme {
+                        metin: "Vazgeç";
+                        tiklandi => {
+                            ad-penceresi.acik = false;
+                            izgara-odak.focus();
+                        }
+                    }
+                    BacakDugme {
+                        metin: "Tamam";
+                        birincil: true;
+                        tiklandi => {
+                            Tablo.sayfa-adlandir(Tablo.etkin-sayfa, ad-penceresi.ad);
+                            ad-penceresi.acik = false;
+                            izgara-odak.focus();
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

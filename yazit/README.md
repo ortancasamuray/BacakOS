@@ -107,6 +107,38 @@ gövdesi yeniden kurulur:
 - Yeni başlık/alıntı/madde gerekirse tanımı belgenin kendi `styles.xml` /
   `numbering.xml` dosyasına eklenir; belgedeki stil kimlikleri ("Balk1") kullanılır.
 
+## Hesap Tablosu
+
+Dosyasız açılışta önce **Metin** ya da **Hesap Tablosu** seçilir (ya da "Dosya aç");
+`yazit --metin` / `yazit --tablo` seçimi atlar (menüde sağ tık: Yeni metin belgesi / Yeni
+hesap tablosu).
+
+**Belge sekmeleri**: şeridin üstündeki satırda açık her metin ve hesap tablosu bir sekmedir
+(simgesi türünü, • kaydedilmemiş değişikliği gösterir); dokununca geçilir, × kapatır
+(kaydedilmemişse sorar). **Yeni** seçim ekranını açar; açılan her dosya yeni sekmeye gelir
+(etkin sekme boş, el değmemiş bir belgeyse onun yerine), zaten açıksa o sekmeye geçilir.
+Pencere kapatılırken kaydedilmemiş sekmeler sırayla sorulur. `yazit a.docx b.xlsx` her
+dosyayı ayrı sekmede açar.
+
+- **Formüller**: Türkçe (`=TOPLA(A1:A5)`, `=EĞER(B2>=50;"Geçti";"Kaldı")`, `;` ayırıcı, ondalık
+  virgül) ve İngilizce adlar (`=SUM(A1:A5)`) yazılabilir; ekranda Türkçe, dosyada Excel'in
+  İngilizce biçimi. ~110 işlev: matematik, istatistik, mantık, metin, tarih/saat, arama
+  (DÜŞEYARA, ÇAPRAZARA, İNDİS/KAÇINCI, ETOPLA, ÇOKEĞERSAY …). Döngüsel başvuru `#DÖNGÜ!`.
+- **Düzenleme**: yazmaya başlamak hücreyi değiştirir; seçili hücreye yeniden dokunmak, çift
+  tıklamak ya da F2 içeriği düzenler. Formül yazarken hücreye dokunmak/sürüklemek başvuru
+  ekler; kapanmamış parantez tamamlanır. Ctrl+Enter seçimin tamamını doldurur.
+- **Seçim**: parmakla sürükleme kaydırır; seçimi köşedeki yuvarlak tutamaçla büyütün (farede
+  sürükleme seçer). Başlığa dokunmak satır/sütun seçer, başlık kenarı boyutlar.
+- **Ana Sayfa**: kes/kopyala/yapıştır (hücreler formülleri kaydırılarak), yazı biçimi, renk,
+  dolgu, hizalama, metni kaydır, birleştir, sayı biçimleri (para ₺, yüzde, tarih …), ondalık,
+  kenarlıklar, satır/sütun ekle-sil, otomatik toplam, doldur (aşağı, sağa, seri: 1-2-3,
+  Ocak-Şubat, Öğrenci 1-2), sırala, temizle.
+- **Formüller** sekmesi: kategorilere göre işlev listesi ve açıklamaları.
+- **Görünüm**: yakınlaştırma, kılavuz çizgileri, sütunları sığdır.
+- **Sayfalar**: alttaki sekmeler; etkin sekmeye yeniden dokunmak adlandır/taşı/sil menüsünü açar.
+- **Dosyalar**: XLSX aç/kaydet (biçimler, birleştirmeler, sütun enleri, formüller ve hesaplanmış
+  değerleriyle), CSV aç (UTF-8 ya da Windows-1254, ayırıcı kendiliğinden) / kaydet (`;`).
+
 ## Dokunmatik kullanım
 
 - Office'teki gibi sekmeli şerit: **Ana Sayfa** (dosya, pano, stil, K/İ/A, hizalama,
@@ -144,6 +176,8 @@ Ctrl+L/E/R/J (hiza), Ctrl+ +/- (yakınlaştırma). Shift+Enter paragraf içinde 
   Üst/alt bilgide yalnız düz metin ve sayfa numarası; ekranda sayfalama yoktur
   (üst/alt bilgi bir kez görünür). Büyük harfin yanındaki metin ekranda harfin
   altına sarmaz (DOCX'te sarar).
+- Hesap Tablosu: ODS, parolalı XLSX, grafik, koşullu biçim, dondurulmuş bölmenin ekranda
+  gösterimi henüz yok (dondurma dosyada korunur). Sağlanmayan işlevler `#AD?` verir.
 - Seçim tek paragrafla sınırlı; altı çizgi düzenleyicide görünmez (dosyaya yazılır);
   iki yana hizalama düzenleyicide sola yaslı görünür.
 - Geri al paragraf içindedir;

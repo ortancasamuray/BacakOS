@@ -23,6 +23,8 @@ mod dosya_penceresi;
 mod uzun_bas;
 mod yazim;
 mod yazdir;
+mod tablo;
+mod sekme;
 
 use std::cell::RefCell;
 use std::path::{Path, PathBuf};
@@ -39,9 +41,10 @@ slint::include_modules!();
 /// Kaydedilmemiş değişiklik sorusundan sonra yapılacak iş.
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Eylem {
-    Yeni,
-    Ac,
+    /// Pencereyi kapat (kaydedilmemiş sekmeler sırayla sorulur).
     Kapat,
+    /// Etkin sekmeyi kapat.
+    SekmeKapat,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -57,6 +60,8 @@ enum YolModu {
     AnahtarVer,
     /// Yazdır penceresinden PDF olarak kaydet.
     Pdf,
+    /// Hesap Tablosu: farklı kaydet (.xlsx, .csv).
+    TabloKaydet,
 }
 
 /// Belge bir anlık görüntüsü (geri al).
@@ -120,6 +125,8 @@ struct Durum {
     /// Word belge koruması (varsa belge salt okunur).
     koruma: Option<ofis_sifre::Koruma>,
     koruma_degisti: bool,
+    /// Kaydedilmemiş değişiklik sorusu Hesap Tablosu için mi.
+    soru_tablo: bool,
 }
 
 thread_local! {
@@ -411,8 +418,11 @@ fn degisik_yap(ui: &Uygulama, degisik: bool) {
     if degisik {
         yazim::geri_kaydet();
     }
-    durum(|d| d.degisik = degisik);
+    let onceki = durum(|d| std::mem::replace(&mut d.degisik, degisik));
     ui.set_degisik(degisik);
+    if onceki != degisik {
+        sekme::goster(ui);
+    }
 }
 
 fn bildir(ui: &Uygulama, metin: impl Into<SharedString>) {
@@ -456,6 +466,7 @@ fn belge_yukle(ui: &Uygulama, belge: Belge, yol: Option<PathBuf>) {
     degisik_yap(ui, false);
     yazim::geri_baslat();
     sayaci_guncelle(ui);
+    sekme::goster(ui);
     let ilk = belge.paragraflar.iter().position(Paragraf::duz_mu).unwrap_or(0);
     odakla(ui, ilk, 0);
     koruma::sifirla(ui);
@@ -619,16 +630,10 @@ fn tarih_secenekleri() -> Vec<SharedString> {
 // ---------------------------------------------------------------- dosya
 
 fn yeni(ui: &Uygulama) {
-    if soru_gerekli(ui, Eylem::Yeni) {
-        return;
-    }
-    belge_yukle(ui, Belge::default(), None);
+    sekme::yeni(ui, sekme::Tur::Metin);
 }
 
 fn ac(ui: &Uygulama) {
-    if soru_gerekli(ui, Eylem::Ac) {
-        return;
-    }
     secici_ac(ui, YolModu::Ac);
 }
 
@@ -641,6 +646,7 @@ fn yoldan_ac(ui: &Uygulama, yol: PathBuf) {
 }
 
 fn acilisi_yukle(ui: &Uygulama, a: dosya::Acilis, yol: PathBuf) {
+    sekme::yer_ac(ui, sekme::Tur::Metin);
     belge_yukle(ui, a.belge, Some(yol));
     koruma::acildi(ui, a.sifre, a.imza, a.eksik_alicilar);
 }
@@ -671,6 +677,7 @@ fn yola_kaydet(ui: &Uygulama, mut yol: PathBuf) {
             ui.set_dosya_adi(dosya::ad(&yol).into());
             durum(|d| d.yol = Some(yol));
             degisik_yap(ui, false);
+            sekme::goster(ui);
             bekleyeni_yap(ui);
         }
         Err(e) => {
@@ -680,22 +687,36 @@ fn yola_kaydet(ui: &Uygulama, mut yol: PathBuf) {
     }
 }
 
-/// Değişiklik varsa soruyu gösterir ve eylemi bekletir; true dönerse çağıran durur.
+/// Etkin sekmede değişiklik varsa soruyu gösterir ve eylemi bekletir; true dönerse çağıran durur.
 fn soru_gerekli(ui: &Uygulama, eylem: Eylem) -> bool {
-    if !durum(|d| d.degisik) {
+    let tablo = sekme::etkin_tur() == Some(sekme::Tur::Tablo);
+    let degisik = if tablo { tablo::degisik_mi() } else { durum(|d| d.degisik) };
+    if !degisik {
         return false;
     }
-    durum(|d| d.bekleyen = Some(eylem));
+    durum(|d| {
+        d.bekleyen = Some(eylem);
+        d.soru_tablo = tablo;
+    });
+    let ad = if tablo { tablo::dosya_adi() } else { ui.get_dosya_adi().to_string() };
+    ui.set_soru_adi(ad.into());
     ui.set_soru_penceresi(true);
     true
 }
 
 fn soru_cevap(ui: &Uygulama, cevap: i32) {
     ui.set_soru_penceresi(false);
+    let tablo = durum(|d| d.soru_tablo);
     match cevap {
+        0 if tablo => tablo_kaydet(ui),
         0 => kaydet(ui),
         1 => {
-            degisik_yap(ui, false);
+            if tablo {
+                tablo::degisikligi_unut();
+                sekme::goster(ui);
+            } else {
+                degisik_yap(ui, false);
+            }
             bekleyeni_yap(ui);
         }
         _ => durum(|d| d.bekleyen = None),
@@ -704,20 +725,71 @@ fn soru_cevap(ui: &Uygulama, cevap: i32) {
 
 fn bekleyeni_yap(ui: &Uygulama) {
     match durum(|d| d.bekleyen.take()) {
-        Some(Eylem::Yeni) => belge_yukle(ui, Belge::default(), None),
-        Some(Eylem::Ac) => secici_ac(ui, YolModu::Ac),
+        Some(Eylem::SekmeKapat) => sekme::etkini_kapat(ui),
         Some(Eylem::Kapat) => {
-            let _ = ui.hide();
-            let _ = slint::quit_event_loop();
+            if kapatilabilir(ui) {
+                let _ = ui.hide();
+                let _ = slint::quit_event_loop();
+            }
         }
         None => {}
     }
 }
 
+/// Sekmenin × düğmesi.
+fn sekme_kapat(ui: &Uygulama, i: usize) {
+    sekme::sec(ui, i);
+    if !soru_gerekli(ui, Eylem::SekmeKapat) {
+        sekme::etkini_kapat(ui);
+    }
+}
+
+/// Pencere kapanabilir mi: kaydedilmemiş sekme varsa ona geçip sorar.
+fn kapatilabilir(ui: &Uygulama) -> bool {
+    match sekme::degisik_sekme() {
+        Some(i) => {
+            sekme::sec(ui, i);
+            !soru_gerekli(ui, Eylem::Kapat)
+        }
+        None => true,
+    }
+}
+
+// ---------------------------------------------------------------- Hesap Tablosu dosyası
+
+fn tablo_yeni(ui: &Uygulama) {
+    sekme::yeni(ui, sekme::Tur::Tablo);
+}
+
+fn tablo_ac(ui: &Uygulama) {
+    secici_ac(ui, YolModu::Ac);
+}
+
+fn tablo_kaydet(ui: &Uygulama) {
+    match tablo::yol().filter(|y| tablo::tablo_dosyasi_mi(y)) {
+        Some(y) => tablo_yola_kaydet(ui, y),
+        None => secici_ac(ui, YolModu::TabloKaydet),
+    }
+}
+
+fn tablo_farkli_kaydet(ui: &Uygulama) {
+    secici_ac(ui, YolModu::TabloKaydet);
+}
+
+fn tablo_yola_kaydet(ui: &Uygulama, yol: PathBuf) {
+    if tablo::yola_kaydet(ui, yol) {
+        bekleyeni_yap(ui);
+    } else {
+        durum(|d| d.bekleyen = None);
+    }
+}
+
 /// Yazıt'ın dosya penceresini açar (konum, dosya adı ve biçim seçilir).
 fn secici_ac(ui: &Uygulama, mod_: YolModu) {
-    let belge_yolu = durum(|d| d.yol.clone());
+    let tablo = mod_ == YolModu::TabloKaydet || (mod_ == YolModu::Ac && ui.global::<Yazit>().get_bolum() == 1);
+    let belge_yolu = if tablo { tablo::yol() } else { durum(|d| d.yol.clone()) };
     let onerilen = match mod_ {
+        YolModu::TabloKaydet => tablo::onerilen_ad(),
         YolModu::Kaydet => belge_yolu.as_deref().map(dosya::ad).unwrap_or_else(|| "Adsız belge.docx".into()),
         YolModu::Pdf => yazdir::onerilen_pdf_adi(),
         YolModu::AnahtarVer => koruma::onerilen_anahtar_adi(),
@@ -728,7 +800,10 @@ fn secici_ac(ui: &Uygulama, mod_: YolModu) {
 
 fn yol_secildi(ui: &Uygulama, mod_: YolModu, yol: PathBuf) {
     match mod_ {
+        YolModu::Ac if sekme::acik_sekmeye_gec(ui, &yol) => {}
+        YolModu::Ac if tablo::tablo_dosyasi_mi(&yol) => tablo::yoldan_ac(ui, yol),
         YolModu::Ac => yoldan_ac(ui, yol),
+        YolModu::TabloKaydet => tablo_yola_kaydet(ui, yol),
         YolModu::Kaydet => yola_kaydet(ui, yol),
         YolModu::Resim => resim_ekle_yoldan(ui, &yol),
         YolModu::Metin => ekle::dosyadan_metin(ui, &yol),
@@ -746,6 +821,8 @@ fn main() -> Result<(), slint::PlatformError> {
 
     let ui = Uygulama::new()?;
     gorunum::kur(&ui);
+    tablo::kur(&ui);
+    sekme::kur(&ui);
 
     let satirlar = Rc::new(VecModel::<ParagrafVeri>::default());
     ui.set_paragraflar(ModelRc::from(satirlar.clone()));
@@ -783,6 +860,7 @@ fn main() -> Result<(), slint::PlatformError> {
             imzala: false,
             koruma: None,
             koruma_degisti: false,
+            soru_tablo: false,
         })
     });
 
@@ -917,18 +995,40 @@ fn main() -> Result<(), slint::PlatformError> {
     let zayif = ui.as_weak();
     ui.window().on_close_requested(move || {
         let ui = zayif.unwrap();
-        if soru_gerekli(&ui, Eylem::Kapat) {
-            slint::CloseRequestResponse::KeepWindowShown
-        } else {
+        if kapatilabilir(&ui) {
             slint::CloseRequestResponse::HideWindow
+        } else {
+            slint::CloseRequestResponse::KeepWindowShown
         }
     });
 
-    // `yazit belge.docx`: varsa aç, yoksa o yola kaydedilecek boş belge.
-    match std::env::args_os().nth(1).map(PathBuf::from) {
-        Some(yol) if yol.exists() => yoldan_ac(&ui, yol),
-        Some(yol) => belge_yukle(&ui, Belge::default(), Some(mutlak(&yol))),
-        None => belge_yukle(&ui, Belge::default(), None),
+    // `yazit a.docx b.xlsx …`: her dosya kendi sekmesinde; olmayan .docx o yola
+    // kaydedilecek boş belge. `--metin`/`--tablo` boş belgeyle başlar.
+    belge_yukle(&ui, Belge::default(), None);
+    for arg in std::env::args_os().skip(1) {
+        let yol = PathBuf::from(&arg);
+        if arg == "--metin" {
+            sekme::yeni(&ui, sekme::Tur::Metin);
+        } else if arg == "--tablo" {
+            sekme::yeni(&ui, sekme::Tur::Tablo);
+        } else if sekme::acik_sekmeye_gec(&ui, &mutlak(&yol)) {
+        } else if tablo::tablo_dosyasi_mi(&yol) {
+            if yol.exists() {
+                tablo::yoldan_ac(&ui, mutlak(&yol));
+            } else {
+                sekme::yeni(&ui, sekme::Tur::Tablo);
+            }
+        } else if yol.exists() {
+            yoldan_ac(&ui, mutlak(&yol));
+        } else {
+            sekme::yer_ac(&ui, sekme::Tur::Metin);
+            belge_yukle(&ui, Belge::default(), Some(mutlak(&yol)));
+            sekme::goster(&ui);
+        }
+    }
+    // Dosyasız açılış (ya da hiçbiri açılamadı): önce Metin mi Hesap Tablosu mu seçilir.
+    if sekme::bos_mu() {
+        ui.global::<Yazit>().set_baslangic(true);
     }
     if satir_sayisi() == 0 {
         belge_yukle(&ui, Belge::default(), None);
@@ -939,7 +1039,10 @@ fn main() -> Result<(), slint::PlatformError> {
     slint::Timer::single_shot(Duration::from_millis(150), move || {
         if let Some(ui) = zayif.upgrade() {
             olcegi_denetle(&ui);
-            odakla(&ui, 0, 0);
+            // Seçim ekranında ya da Hesap Tablosu'nda ekran klavyesi açılmasın.
+            if !ui.global::<Yazit>().get_baslangic() && ui.global::<Yazit>().get_bolum() == 0 {
+                odakla(&ui, 0, 0);
+            }
         }
     });
 

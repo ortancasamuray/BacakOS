@@ -139,6 +139,16 @@ pub fn goster(ui: &Uygulama) {
     ui.set_k_imza_durumu(metin.into());
 }
 
+/// Sekme değişirken belgenin imza bilgisi saklanır / geri konur.
+pub fn imza_al() -> Option<ImzaDurumu> {
+    hal(|h| h.imza.take())
+}
+
+pub fn imza_koy(ui: &Uygulama, imza: Option<ImzaDurumu>) {
+    hal(|h| h.imza = imza);
+    goster(ui);
+}
+
 /// Yeni ya da açılmış belge: imza bilgisi silinir.
 pub fn sifirla(ui: &Uygulama) {
     hal(|h| h.imza = None);
