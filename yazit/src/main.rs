@@ -4,6 +4,8 @@ mod ayarlar;
 mod belge;
 mod denklem;
 mod docx;
+mod odt;
+mod odt_sifre;
 mod dosya;
 mod cizim;
 mod bul;
@@ -17,7 +19,7 @@ mod kaynakca;
 mod duzen;
 mod ekle;
 mod nesne;
-mod portal;
+mod dosya_penceresi;
 mod uzun_bas;
 mod yazim;
 mod yazdir;
@@ -101,9 +103,6 @@ struct Durum {
     degisik: bool,
     /// Soru ya da kayıt bittikten sonra yapılacak iş.
     bekleyen: Option<Eylem>,
-    yol_modu: YolModu,
-    /// Dosya seçici açıkken ikinci bir istek açılmasın.
-    secici_acik: bool,
     bildiri_saati: slint::Timer,
     /// Açılan DOCX'in özgün paketi (korumalı kayıt).
     kaynak: Option<Rc<Kaynak>>,
@@ -664,7 +663,10 @@ fn yola_kaydet(ui: &Uygulama, mut yol: PathBuf) {
     }
     let (sifre, imzala) = durum(|d| (d.sifre.clone(), d.imzala));
     match dosya::kaydet(&belge_al(), &yol, &sifre, imzala) {
-        Ok(()) => {
+        Ok(kayip) => {
+            if !kayip.is_empty() {
+                bildir(ui, format!("Kaydedildi; bu biçimde saklanamayanlar: {}.", kayip.join(", ")));
+            }
             koruma::kaydedildi(ui);
             ui.set_dosya_adi(dosya::ad(&yol).into());
             durum(|d| d.yol = Some(yol));
@@ -712,63 +714,16 @@ fn bekleyeni_yap(ui: &Uygulama) {
     }
 }
 
-/// Portal dosya seçicisini arka planda açar; portal yoksa yol giriş penceresine düşer.
+/// Yazıt'ın dosya penceresini açar (konum, dosya adı ve biçim seçilir).
 fn secici_ac(ui: &Uygulama, mod_: YolModu) {
-    if durum(|d| std::mem::replace(&mut d.secici_acik, true)) {
-        return;
-    }
-    let onerilen = durum(|d| d.yol.as_deref().map(dosya::ad)).unwrap_or_else(|| "Adsız belge.docx".into());
-    let pdf_adi = yazdir::onerilen_pdf_adi();
-    let zayif = ui.as_weak();
-    std::thread::spawn(move || {
-        let secim = match mod_ {
-            YolModu::Ac => portal::ac_sec(),
-            YolModu::Kaydet => portal::kaydet_sec(&onerilen),
-            YolModu::Resim => portal::resim_sec(),
-            YolModu::Metin => portal::metin_sec(),
-            YolModu::AnahtarAl => portal::anahtar_ac_sec(),
-            YolModu::AnahtarVer => portal::anahtar_kaydet_sec(&koruma::onerilen_anahtar_adi()),
-            YolModu::Pdf => portal::pdf_kaydet_sec(&pdf_adi),
-        };
-        let _ = zayif.upgrade_in_event_loop(move |ui| {
-            durum(|d| d.secici_acik = false);
-            match secim {
-                portal::Secim::Dosya(yol) => yol_secildi(&ui, mod_, yol),
-                portal::Secim::Vazgecildi => durum(|d| d.bekleyen = None),
-                portal::Secim::PortalYok => yol_penceresi(&ui, mod_),
-            }
-        });
-    });
-}
-
-fn yol_penceresi(ui: &Uygulama, mod_: YolModu) {
-    durum(|d| d.yol_modu = mod_);
-    let belge_yolu = durum(|d| d.yol.clone()).filter(|_| matches!(mod_, YolModu::Ac | YolModu::Kaydet));
-    let baslangic = belge_yolu.unwrap_or_else(|| {
-        let ev = std::env::var_os("HOME").map(PathBuf::from).unwrap_or_default();
-        match mod_ {
-            YolModu::Kaydet => ev.join("Adsız belge.docx"),
-            YolModu::Resim => ev.join("Resimler/"),
-            YolModu::Metin => ev.join("Belgeler/"),
-            YolModu::Ac | YolModu::AnahtarAl => ev.join(""),
-            YolModu::AnahtarVer => ev.join(koruma::onerilen_anahtar_adi()),
-            YolModu::Pdf => ev.join(yazdir::onerilen_pdf_adi()),
-        }
-    });
-    ui.set_yol_basligi(
-        match mod_ {
-            YolModu::Ac => "Belge aç",
-            YolModu::Kaydet => "Farklı kaydet",
-            YolModu::Resim => "Resim ekle",
-            YolModu::Metin => "Dosyadan metin",
-            YolModu::AnahtarAl => "Kişi ekle: açık anahtar dosyası",
-            YolModu::AnahtarVer => "Açık anahtarı dışa aktar",
-            YolModu::Pdf => "PDF olarak kaydet",
-        }
-        .into(),
-    );
-    ui.set_yol_metni(baslangic.display().to_string().into());
-    ui.set_yol_penceresi(true);
+    let belge_yolu = durum(|d| d.yol.clone());
+    let onerilen = match mod_ {
+        YolModu::Kaydet => belge_yolu.as_deref().map(dosya::ad).unwrap_or_else(|| "Adsız belge.docx".into()),
+        YolModu::Pdf => yazdir::onerilen_pdf_adi(),
+        YolModu::AnahtarVer => koruma::onerilen_anahtar_adi(),
+        _ => String::new(),
+    };
+    dosya_penceresi::ac(ui, mod_, belge_yolu, &onerilen);
 }
 
 fn yol_secildi(ui: &Uygulama, mod_: YolModu, yol: PathBuf) {
@@ -780,28 +735,6 @@ fn yol_secildi(ui: &Uygulama, mod_: YolModu, yol: PathBuf) {
         YolModu::AnahtarAl => koruma::kisi_ekle_yoldan(ui, &yol),
         YolModu::AnahtarVer => koruma::anahtar_ver_yola(ui, &yol),
         YolModu::Pdf => yazdir::pdf_yola(ui, &yol),
-    }
-}
-
-fn yol_onay(ui: &Uygulama, metin: &str) {
-    let metin = metin.trim();
-    if metin.is_empty() {
-        return;
-    }
-    let yol = genislet(metin);
-    let mod_ = durum(|d| d.yol_modu);
-    if !matches!(mod_, YolModu::Kaydet | YolModu::AnahtarVer | YolModu::Pdf) && !yol.is_file() {
-        bildir(ui, format!("Dosya bulunamadı: {}", yol.display()));
-        return;
-    }
-    ui.set_yol_penceresi(false);
-    yol_secildi(ui, mod_, yol);
-}
-
-fn genislet(metin: &str) -> PathBuf {
-    match metin.strip_prefix("~/") {
-        Some(geri) => std::env::var_os("HOME").map(PathBuf::from).unwrap_or_default().join(geri),
-        None => PathBuf::from(metin),
     }
 }
 
@@ -839,8 +772,6 @@ fn main() -> Result<(), slint::PlatformError> {
             yol: None,
             degisik: false,
             bekleyen: None,
-            yol_modu: YolModu::Ac,
-            secici_acik: false,
             bildiri_saati: slint::Timer::default(),
             kaynak: None,
             ust: Bilgi::default(),
@@ -966,11 +897,14 @@ fn main() -> Result<(), slint::PlatformError> {
     bagla!(on_ac, |ui| ac(&ui));
     bagla!(on_kaydet, |ui| kaydet(&ui));
     bagla!(on_farkli_kaydet, |ui| farkli_kaydet(&ui));
-    bagla!(on_yol_onay, |ui, metin: SharedString| yol_onay(&ui, &metin));
-    bagla!(on_yol_iptal, |ui| {
-        ui.set_yol_penceresi(false);
-        durum(|d| d.bekleyen = None);
-    });
+    bagla!(on_dp_yer_sec, |ui, i: i32| dosya_penceresi::yer_sec(&ui, i));
+    bagla!(on_dp_oge_sec, |ui, i: i32| dosya_penceresi::oge_sec(&ui, i));
+    bagla!(on_dp_yukari, |ui| dosya_penceresi::yukari(&ui));
+    bagla!(on_dp_bicim_sec, |ui, i: i32| dosya_penceresi::bicim_sec(&ui, i));
+    bagla!(on_dp_ad_degisti, |ui| dosya_penceresi::ad_degisti(&ui));
+    bagla!(on_dp_yeni_klasor, |ui, ad: SharedString| dosya_penceresi::yeni_klasor(&ui, &ad));
+    bagla!(on_dp_onay, |ui| dosya_penceresi::onay(&ui));
+    bagla!(on_dp_vazgec, |ui| dosya_penceresi::vazgec(&ui));
     bagla!(on_soru_cevap, |ui, cevap: i32| soru_cevap(&ui, cevap));
     uzun_bas::bagla(&ui);
     ui.set_cubuk_altta(ayarlar::cubuk_altta());

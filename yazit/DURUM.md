@@ -15,7 +15,7 @@ DOCX okuma/yazma kendi kodumuz (`src/docx.rs`).
 - `src/docx.rs` — DOCX okuyucu (styles.xml ile yerelleştirilmiş stil kimlikleri, tablo
   hücreleri, köprüler, silinmiş metin atlanır) ve yazıcı (styles + madde numbering)
 - `src/dosya.rs` — biçime göre aç/kaydet, geçici dosya + taşıma ile güvenli kayıt
-- `src/portal.rs` — xdg-desktop-portal dosya seçicisi; yoksa uygulama içi yol penceresi
+- `src/dosya_penceresi.rs` — kendi dosya penceresi (bkz. aşağıda "Dosya penceresi")
 - `src/main.rs` — Slint bağları, kaydedilmemiş değişiklik sorusu, kapatma isteği
 - `ui/app.slint` — araç çubuğu, A4 sayfa, paragraf başına TextInput, iletişim pencereleri
 - Dokunmatik: 44 px düğmeler, kaydırılabilir araç çubuğu, düzenleme düğmeleri,
@@ -240,6 +240,41 @@ Euro-Office'teki Tasarım sekmesi örnek alındı.
   text/plain); ZIP açıklaması büyüyünce (~500 bayt) LibreOffice belgeyi açmıyor. Açarken
   doğrulanır; Yazıt'ın kaynak paketinden eski imza ayıklanır. Şifreleme imzadan sonra.
 
+## Dosya penceresi (0.1.0-18)
+
+- BacakOS'ta `xdg-desktop-portal-gtk` başlamıyor (zaman aşımı); Yazıt portalı bekleyip yalnız
+  yol yazılan pencereye düşüyordu. Portal (`ashpd`, `tokio`) kaldırıldı; bütün dosya seçimleri
+  `src/dosya_penceresi.rs` ile. Yerler `user-dirs.dirs`'ten (Belgeler, Masaüstü, İndirilenler,
+  Resimler), belgenin klasörü, `/media/$USER` ve `/run/media/$USER` altındaki USB bellekler.
+- Kaydetme kipinde (Farklı kaydet, PDF, anahtar ver) ad uzantısız gösterilir, biçim çiplerle
+  seçilir; adda bilinen uzantı yazılırsa o biçim seçilir; adda klasör de yazılabilir
+  (`~/…`, `alt/ad`). Var olan dosyaya dokununca adı alınır; üzerine yazmak ikinci dokunuşla.
+  Liste yalnız seçili biçimin dosyalarını gösterir. Son kullanılan klasör oturum boyunca hatırlanır.
+
+## ODT (0.1.0-17)
+
+- `src/odt.rs` (oku/yaz), `src/odt_sifre.rs` (parola). `dosya::ac` biçimi içerikten anlar
+  (`mimetype`); `Bicim::Odt` uzantıdan. `kaydet` artık kayıt biçimine geçmeyen içerik
+  türlerini döndürür, `main` bildirir.
+- Okuma: stil zinciri (`style:parent-style-name`) çözülür; temel stillerin (Standard,
+  Heading…) yazı özellikleri alınmaz, Yazıt kendi görünüşünü verir. Girinti/aralık yalnız
+  otomatik stilden. Yazıt'ın gösteremediği öğeler `Paragraf::odf` (`OdfHam`: XML, başvurduğu
+  otomatik stiller, gömülü dosyalar) olarak saklanır; yalnız standart öneklerle yazılmışsa
+  (`tasinir`). Yüzen çizim paragrafta metin varsa ayrı blok olur, metin düzenlenebilir kalır.
+- Üst bilgi alanı: ODF'de gövde `margin-top + header min-height`'tan başlar; okurken
+  eklenir, yazarken kenar boşluğu yarı yarıya üst bilgiye verilir (Word'ün üst bilgi
+  uzaklığı gibi). Üst/alt bilginin özgünü `Bilgi::odf`, `degisti` olmadıkça yazılır.
+- Filigran LibreOffice'in yapısıyla (`PowerPlusWaterMarkObject`, fontwork, içerik alanına
+  göre öteleme), boyutlar DOCX'tekiyle aynı.
+- Kalem izi: `draw:polyline`, paragrafa bağlı, `svg:desc` = `yazit-murekkep`; okurken
+  LibreOffice'in DOCX'ten çevirdiği `custom-shape` yolları da (alt görünüm boyutuyla).
+- Şifre: LibreOffice 24.2+ bütün paketi (`encrypted-package`) AES-256-GCM + Argon2id ile
+  şifreliyor; veri IV ile başlıyor (W3C xmlenc11). Yazarken ODF 1.2 (Pardus 23'teki
+  LibreOffice 7.x da açsın). Manifest sürümü belgeninkiyle aynı olmalı, yoksa LibreOffice
+  açmıyor. Özet dolgusuz sıkıştırılmış verinin ilk 1024 baytı (SHA-256).
+- Sınırlar: bölüm (`text:section`) sütunları düzleşir; sayfaya bağlı çizimlerin yeri
+  kayabilir; Word'den gelen kilitli paragrafların içindeki resimler/yorumlar ODT'ye geçmez.
+
 ## Yazdır (0.1.0-16)
 
 - `src/yazdir.rs`. Yazıt ekranda sayfalamadığından sayfa bölme burada: her paragraf sayfa
@@ -252,7 +287,7 @@ Euro-Office'teki Tasarım sekmesi örnek alındı.
   Önizleme yalnız gösterilen sayfa için sıkıştırılmış veriden açılır (bellek).
 - Yazıcılar `lpstat -e`/`-d` (LC_ALL=C) arka planda; gönderme `lp -d … -n … -t …`,
   `-o sides=two-sided-long-edge`, `-o print-color-mode=monochrome`. CUPS yoksa yalnız
-  "PDF olarak kaydet" (portal, yoksa yol penceresi). Paket `cups-client`'ı önerir.
+  "PDF olarak kaydet" (dosya penceresi). Paket `cups-client`'ı önerir.
 - Tablolar Yazıt'ta düzenlenemediği için düz metin önizlemesiyle basılır.
 
 ## Görüntüle sekmesi (0.1.0-15)
@@ -272,6 +307,6 @@ Euro-Office'teki Tasarım sekmesi örnek alındı.
 
 ## Sınırlar / sıradaki işler
 
-- Sıradaki: dokunmatik seçim tutamaçları, sonra ODT.
-- Tablo yok; ODT, PDF dışa aktarma, yazdırma yok.
+- Sıradaki: dokunmatik seçim tutamaçları.
+- Tablo düzenleme yok (tablolar blok olarak korunur).
 - İki parmakla yakınlaştırma yok (Slint 1.19'da kıstırma hareketi yok).

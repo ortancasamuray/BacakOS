@@ -5,11 +5,12 @@ use std::io::{Cursor, Write};
 use std::path::{Path, PathBuf};
 
 use crate::belge::Belge;
-use crate::{docx, kuantum, ofis_sifre};
+use crate::{docx, kuantum, odt, odt_sifre, ofis_sifre};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Bicim {
     Docx,
+    Odt,
     Metin,
 }
 
@@ -17,6 +18,7 @@ impl Bicim {
     pub fn yoldan(yol: &Path) -> Bicim {
         match yol.extension().and_then(|e| e.to_str()).map(str::to_lowercase).as_deref() {
             Some("txt" | "text" | "md") => Bicim::Metin,
+            Some("odt") => Bicim::Odt,
             _ => Bicim::Docx,
         }
     }
@@ -87,9 +89,21 @@ pub fn ac(yol: &Path, parola: Option<&str>) -> Result<Acilis, AcHata> {
             }
         }
         (paket, Sifre::Kisiler(alicilar), eksik)
+    } else if odt_sifre::sifreli_mi(&bayt) {
+        let Some(p) = parola else { return Err(AcHata::ParolaGerekli) };
+        match odt_sifre::coz(&bayt, p) {
+            Ok(paket) => (paket, Sifre::Parola(p.to_string()), Vec::new()),
+            Err(odt_sifre::Hata::YanlisParola) => return Err(AcHata::YanlisParola),
+            Err(e) => return Err(hata(&e)),
+        }
     } else {
         (bayt, Sifre::Yok, Vec::new())
     };
+    // Biçim içerikten anlaşılır (uzantı yanıltıcı olabilir).
+    if odt::odt_mi(&paket) {
+        let belge = odt::oku(Cursor::new(paket)).map_err(|e| hata(&e))?;
+        return Ok(Acilis { belge, sifre, eksik_alicilar: eksik, imza: None });
+    }
     let imza = kuantum::imza_dogrula(&paket);
     let belge = docx::oku(Cursor::new(paket)).map_err(|e| hata(&e))?;
     Ok(Acilis { belge, sifre, eksik_alicilar: eksik, imza })
@@ -97,16 +111,38 @@ pub fn ac(yol: &Path, parola: Option<&str>) -> Result<Acilis, AcHata> {
 
 /// Önce yanına geçici dosya yazar, sonra yerine taşır: yarıda kalan kayıt
 /// eski belgeyi bozmaz. İmza şifrelemeden önce atılır (açan doğrular).
-pub fn kaydet(belge: &Belge, yol: &Path, sifre: &Sifre, imzala: bool) -> Result<(), String> {
+/// Kayıt biçimine aktarılamayan içerik türleri döner (ODT'de kalem izleri…).
+pub fn kaydet(belge: &Belge, yol: &Path, sifre: &Sifre, imzala: bool) -> Result<Vec<&'static str>, String> {
     let hata = |e: &dyn std::fmt::Display| format!("{} kaydedilemedi: {e}", ad(yol));
+    let mut kayip = Vec::new();
     let bayt = match Bicim::yoldan(yol) {
         Bicim::Metin => {
             if *sifre != Sifre::Yok || imzala {
-                return Err(hata(&"şifreleme ve imza yalnız Word belgesinde (.docx) olur"));
+                return Err(hata(&"şifreleme ve imza düz metinde olmaz; .docx ya da .odt seçin"));
             }
             belge.duz_metin().into_bytes()
         }
+        Bicim::Odt => {
+            if imzala {
+                return Err(hata(&"imza yalnız Word belgesinde (.docx) olur"));
+            }
+            let mut t = Cursor::new(Vec::new());
+            kayip = odt::yaz(belge, &mut t).map_err(|e| hata(&e))?;
+            if belge.koruma.is_some() {
+                kayip.push("belge koruması");
+            }
+            let paket = t.into_inner();
+            match sifre {
+                Sifre::Yok => paket,
+                Sifre::Parola(p) => odt_sifre::sifrele(&paket, p).map_err(|e| hata(&e))?,
+                Sifre::Kisiler(k) => kuantum::sifrele(&paket, k).map_err(|e| hata(&e))?,
+            }
+        }
         Bicim::Docx => {
+            // ODT'den gelen, Word karşılığı olmayan öğeler (çizim, metin kutusu).
+            if belge.paragraflar.iter().any(|p| p.odf.is_some() && p.ozgun.is_empty()) {
+                kayip.push("ODT çizimleri");
+            }
             let mut t = Cursor::new(Vec::new());
             docx::yaz(belge, &mut t).map_err(|e| hata(&e))?;
             let mut paket = t.into_inner();
@@ -128,7 +164,7 @@ pub fn kaydet(belge: &Belge, yol: &Path, sifre: &Sifre, imzala: bool) -> Result<
         f.sync_all().map_err(|e| hata(&e))
     })();
     match sonuc {
-        Ok(()) => std::fs::rename(&gecici, yol).map_err(|e| {
+        Ok(()) => std::fs::rename(&gecici, yol).map(|()| kayip).map_err(|e| {
             let _ = std::fs::remove_file(&gecici);
             hata(&e)
         }),
@@ -183,5 +219,25 @@ mod tests {
         // Geçici dosya kalmamalı.
         assert_eq!(std::fs::read_dir(&dizin).unwrap().count(), 2);
         std::fs::remove_dir_all(&dizin).unwrap();
+    }
+
+    /// Elle deneme: YAZIT_GIRIS belgesini açar, özetini yazar, YAZIT_CIKIS'a
+    /// kaydeder (YAZIT_PAROLA varsa açarken ve kaydederken kullanılır).
+    #[test]
+    #[ignore]
+    fn elle_ac_kaydet() {
+        let giris = std::env::var("YAZIT_GIRIS").unwrap();
+        let parola = std::env::var("YAZIT_PAROLA").ok();
+        let a = ac(Path::new(&giris), parola.as_deref()).unwrap_or_else(|e| panic!("{e}"));
+        let b = &a.belge;
+        for p in &b.paragraflar {
+            let m: String = p.metin.chars().take(70).collect();
+            println!("{:?} {:?} {:?} {:?} [{}] {:?} dilim={} {m:?}", p.tur, p.blok, p.stil, p.hiza, p.etiket, p.aralik, p.dilimler.len());
+        }
+        println!("sayfa {:?}\nüst {:?}\nalt {:?}", b.sayfa, b.ust, b.alt);
+        if let Ok(c) = std::env::var("YAZIT_CIKIS") {
+            let s = parola.map_or(Sifre::Yok, Sifre::Parola);
+            println!("kayıp: {:?}", kaydet(b, Path::new(&c), &s, false).unwrap());
+        }
     }
 }

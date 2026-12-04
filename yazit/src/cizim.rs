@@ -11,7 +11,7 @@ use roxmltree::Node;
 /// EMU / piksel (96 dpi, yakınlık 1).
 pub const EMU: f32 = 9525.0;
 /// Yazıt'ın izlerini tanıdığı işaret (docPr `descr`).
-const ISARET: &str = "yazit-murekkep";
+pub const ISARET: &str = "yazit-murekkep";
 const WP_NS: &str = "http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing";
 const A_NS: &str = "http://schemas.openxmlformats.org/drawingml/2006/main";
 const WPS_NS: &str = "http://schemas.microsoft.com/office/word/2010/wordprocessingShape";

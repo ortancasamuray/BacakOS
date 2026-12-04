@@ -6,7 +6,7 @@
 // tuşlar `tus`, yazılan metin `yaz` ile Rust'a gider.
 
 import { BacakTema, BacakPencere, BacakDugme, BacakKart, BacakBaslik, BacakMetin } from "@bacak";
-import { ScrollView, LineEdit, TextEdit } from "std-widgets.slint";
+import { ScrollView, LineEdit, TextEdit, ListView } from "std-widgets.slint";
 
 export { BacakTema }
 
@@ -126,6 +126,20 @@ export struct KisiVeri {
     ben: bool,
 }
 
+/// Dosya penceresinde bir yer (Ev, Belgeler, USB bellek…).
+/// tur: 0 ev, 1 belgeler, 2 masaüstü, 3 indirilenler, 4 resimler, 5 belgenin klasörü, 6 USB.
+export struct DpYer {
+    ad: string,
+    tur: int,
+}
+
+/// Dosya penceresinde klasör ya da dosya satırı.
+export struct DpOge {
+    ad: string,
+    bilgi: string,
+    klasor: bool,
+}
+
 export struct NotVeri {
     son: bool,
     no: string,
@@ -193,6 +207,14 @@ global Simge {
     out property <image> silgi: @image-url("simge/silgi.svg");
     out property <image> cizim-sil: @image-url("simge/cizim-sil.svg");
     out property <image> ac: @image-url("simge/ac.svg");
+    out property <image> klasor: @image-url("simge/klasor.svg");
+    out property <image> dosya: @image-url("simge/dosya.svg");
+    out property <image> yukari: @image-url("simge/yukari.svg");
+    out property <image> ev: @image-url("simge/ev.svg");
+    out property <image> masaustu: @image-url("simge/masaustu.svg");
+    out property <image> indirilenler: @image-url("simge/indirilenler.svg");
+    out property <image> usb: @image-url("simge/usb.svg");
+    out property <image> yeni-klasor: @image-url("simge/yeni-klasor.svg");
     out property <image> kaydet: @image-url("simge/kaydet.svg");
     out property <image> farkli: @image-url("simge/farkli.svg");
     out property <image> yazdir: @image-url("simge/yazdir.svg");
@@ -677,6 +699,80 @@ component BulDugme inherits Rectangle {
 }
 
 // Seçenek çipi (Kaynakça penceresi).
+component DpYerDugme inherits Rectangle {
+    in property <string> metin;
+    in property <int> tur;
+    in property <bool> secili: false;
+    callback tiklandi();
+    height: BacakTema.dokunma;
+    min-width: yer-yazi.preferred-width + 56px;
+    border-radius: BacakTema.yaricap-kucuk;
+    background: ta.pressed ? BacakTema.vurgu.transparentize(55%) : root.secili ? BacakTema.vurgu.transparentize(70%) : ta.has-hover ? BacakTema.yuzey2 : transparent;
+    border-width: 1px;
+    border-color: root.secili ? BacakTema.vurgu : BacakTema.cizgi;
+    accessible-role: button;
+    accessible-label: root.metin;
+    Image {
+        x: 12px;
+        y: (parent.height - self.height) / 2;
+        width: 22px;
+        height: 22px;
+        colorize: BacakTema.metin;
+        source: root.tur == 0 ? Simge.ev : root.tur == 1 ? Simge.dosya : root.tur == 2 ? Simge.masaustu : root.tur == 3 ? Simge.indirilenler : root.tur == 4 ? Simge.resim : root.tur == 6 ? Simge.usb : Simge.klasor;
+    }
+    yer-yazi := Text {
+        x: 42px;
+        y: (parent.height - self.height) / 2;
+        text: root.metin;
+        color: BacakTema.metin;
+    }
+    ta := TouchArea {
+        mouse-cursor: pointer;
+        clicked => { root.tiklandi(); }
+    }
+}
+
+component DpSatir inherits Rectangle {
+    in property <DpOge> oge;
+    callback tiklandi();
+    height: 52px;
+    background: ta.pressed ? BacakTema.vurgu.transparentize(55%) : ta.has-hover ? BacakTema.yuzey2 : transparent;
+    accessible-role: button;
+    accessible-label: root.oge.ad;
+    Image {
+        x: 14px;
+        y: (parent.height - self.height) / 2;
+        width: 24px;
+        height: 24px;
+        colorize: root.oge.klasor ? BacakTema.vurgu : BacakTema.soluk;
+        source: root.oge.klasor ? Simge.klasor : Simge.dosya;
+    }
+    Text {
+        x: 52px;
+        width: parent.width - 52px - bilgi-yazi.width - 28px;
+        y: (parent.height - self.height) / 2;
+        text: root.oge.ad;
+        color: BacakTema.metin;
+        overflow: elide;
+    }
+    bilgi-yazi := Text {
+        x: parent.width - self.width - 14px;
+        y: (parent.height - self.height) / 2;
+        text: root.oge.bilgi;
+        color: BacakTema.soluk;
+        font-size: BacakTema.yazi-kucuk;
+    }
+    Rectangle {
+        y: parent.height - 1px;
+        height: 1px;
+        background: BacakTema.cizgi.transparentize(50%);
+    }
+    ta := TouchArea {
+        mouse-cursor: pointer;
+        clicked => { root.tiklandi(); }
+    }
+}
+
 component SecenekCipi inherits Rectangle {
     in property <string> metin;
     in property <bool> secili: false;
@@ -759,6 +855,8 @@ component Ayirac inherits Rectangle {
     background: BacakTema.cizgi;
 }
 
+
+// Yazıt'ın bölümleri: 0 Metin, 1 Hesap Tablosu.
 export component Uygulama inherits BacakPencere {
     title: (root.degisik ? "• " : "") + root.dosya-adi + " — Yazıt";
     preferred-width: 1000px;
@@ -836,9 +934,22 @@ export component Uygulama inherits BacakPencere {
     in property <bool> b-alti;
 
     // Portal yoksa açılan yol giriş penceresi.
-    in-out property <bool> yol-penceresi: false;
-    in property <string> yol-basligi;
-    in-out property <string> yol-metni;
+    // Dosya penceresi (aç, kaydet, PDF, resim…).
+    in-out property <bool> dp-acik: false;
+    in property <string> dp-baslik;
+    in property <bool> dp-kaydet: false;
+    in property <string> dp-klasor;
+    in property <[DpYer]> dp-yerler;
+    in property <int> dp-yer: -1;
+    in property <[DpOge]> dp-ogeler;
+    in property <string> dp-bos-metni;
+    in-out property <string> dp-ad;
+    in property <[string]> dp-bicimler;
+    in property <int> dp-bicim: 0;
+    in property <string> dp-uyari;
+    in property <string> dp-onay-metni: "Kaydet";
+    in-out property <bool> dp-klasor-girdi: false;
+    in-out property <string> dp-klasor-adi;
     // Kaydedilmemiş değişiklik sorusu.
     in-out property <bool> soru-penceresi: false;
 
@@ -1046,8 +1157,14 @@ export component Uygulama inherits BacakPencere {
     callback ac();
     callback kaydet();
     callback farkli-kaydet();
-    callback yol-onay(string);
-    callback yol-iptal();
+    callback dp-yer-sec(int);
+    callback dp-oge-sec(int);
+    callback dp-yukari();
+    callback dp-bicim-sec(int);
+    callback dp-ad-degisti();
+    callback dp-yeni-klasor(string);
+    callback dp-onay();
+    callback dp-vazgec();
     callback soru-cevap(int);
     // Korumalı paragrafı düzenlemeye açar.
     callback kilidi-ac(int);
@@ -3815,29 +3932,165 @@ export component Uygulama inherits BacakPencere {
         }
     }
 
-    // ------------------------------------------------ yol giriş penceresi
-    if root.yol-penceresi: Rectangle {
+    // ------------------------------------------------ dosya penceresi
+    if root.dp-acik: Rectangle {
         background: #00000080;
         TouchArea { }
-        BacakKart {
-            width: min(parent.width - 48px, 520px);
-            height: self.preferred-height;
+        Rectangle {
+            width: min(parent.width - 24px, 980px);
+            height: min(parent.height - 24px, 760px);
             x: (parent.width - self.width) / 2;
-            y: (parent.height - self.height) / 3;
-            BacakBaslik { text: root.yol-basligi; }
-            BacakMetin { text: "Dosya seçici kullanılamıyor. Dosyanın tam yolunu yazın:"; soluk: true; }
-            yol-girdi := LineEdit {
-                min-height: BacakTema.dokunma;
-                text <=> root.yol-metni;
-                placeholder-text: "/home/…/belge.docx";
-                accepted => { root.yol-onay(self.text); }
-                init => { self.focus(); }
-            }
-            HorizontalLayout {
-                alignment: end;
-                spacing: BacakTema.bosluk;
-                BacakDugme { metin: "Vazgeç"; tiklandi => { root.yol-iptal(); } }
-                BacakDugme { metin: "Tamam"; birincil: true; tiklandi => { root.yol-onay(root.yol-metni); } }
+            y: (parent.height - self.height) / 2;
+            background: BacakTema.yuzey;
+            border-radius: BacakTema.yaricap;
+            border-width: 1px;
+            border-color: BacakTema.cizgi;
+            VerticalLayout {
+                padding: BacakTema.dolgu;
+                spacing: BacakTema.bosluk * 1.5;
+                HorizontalLayout {
+                    spacing: BacakTema.bosluk;
+                    BacakBaslik {
+                        text: root.dp-baslik;
+                        vertical-alignment: center;
+                        horizontal-stretch: 1;
+                    }
+                    KucukDugme {
+                        height: BacakTema.dokunma;
+                        simge: Simge.kapat;
+                        ipucu: "Kapat";
+                        tiklandi => { root.dp-vazgec(); }
+                    }
+                }
+                // Yerler: Ev, Belgeler, Masaüstü, İndirilenler, Resimler, USB bellekler.
+                Flickable {
+                    height: BacakTema.dokunma;
+                    content-width: max(self.width, yer-satiri.preferred-width);
+                    yer-satiri := HorizontalLayout {
+                        spacing: BacakTema.bosluk;
+                        alignment: start;
+                        for y[i] in root.dp-yerler: DpYerDugme {
+                            metin: y.ad;
+                            tur: y.tur;
+                            secili: i == root.dp-yer;
+                            tiklandi => { root.dp-yer-sec(i); }
+                        }
+                    }
+                }
+                HorizontalLayout {
+                    spacing: BacakTema.bosluk;
+                    height: BacakTema.dokunma;
+                    SeritDugme {
+                        width: 56px;
+                        simge: Simge.yukari;
+                        ipucu: "Üst klasör";
+                        tiklandi => { root.dp-yukari(); }
+                    }
+                    Rectangle {
+                        horizontal-stretch: 1;
+                        background: BacakTema.yuzey2;
+                        border-radius: BacakTema.yaricap-kucuk;
+                        Text {
+                            x: 12px;
+                            width: parent.width - 24px;
+                            y: (parent.height - self.height) / 2;
+                            text: root.dp-klasor;
+                            color: BacakTema.metin;
+                            overflow: elide;
+                        }
+                    }
+                    if root.dp-kaydet: SeritDugme {
+                        width: 56px;
+                        simge: Simge.yeni-klasor;
+                        ipucu: "Yeni klasör";
+                        tiklandi => {
+                            root.dp-klasor-adi = "";
+                            root.dp-klasor-girdi = true;
+                        }
+                    }
+                }
+                if root.dp-klasor-girdi: HorizontalLayout {
+                    spacing: BacakTema.bosluk;
+                    LineEdit {
+                        horizontal-stretch: 1;
+                        min-height: BacakTema.dokunma;
+                        text <=> root.dp-klasor-adi;
+                        placeholder-text: "Yeni klasörün adı";
+                        accepted => { root.dp-yeni-klasor(self.text); }
+                        init => { self.focus(); }
+                    }
+                    BacakDugme { metin: "Vazgeç"; tiklandi => { root.dp-klasor-girdi = false; } }
+                    BacakDugme { metin: "Oluştur"; birincil: true; tiklandi => { root.dp-yeni-klasor(root.dp-klasor-adi); } }
+                }
+                Rectangle {
+                    vertical-stretch: 1;
+                    min-height: 160px;
+                    border-width: 1px;
+                    border-color: BacakTema.cizgi;
+                    border-radius: BacakTema.yaricap-kucuk;
+                    clip: true;
+                    ListView {
+                        for o[i] in root.dp-ogeler: DpSatir {
+                            oge: o;
+                            tiklandi => { root.dp-oge-sec(i); }
+                        }
+                    }
+                    if root.dp-ogeler.length == 0: Text {
+                        text: root.dp-bos-metni;
+                        color: BacakTema.soluk;
+                        horizontal-alignment: center;
+                        vertical-alignment: center;
+                    }
+                }
+                if root.dp-uyari != "": Text {
+                    text: root.dp-uyari;
+                    color: BacakTema.uyari;
+                    wrap: word-wrap;
+                }
+                if root.dp-kaydet: HorizontalLayout {
+                    spacing: BacakTema.bosluk;
+                    Text {
+                        text: "Dosya adı";
+                        color: BacakTema.metin;
+                        vertical-alignment: center;
+                    }
+                    LineEdit {
+                        horizontal-stretch: 1;
+                        min-height: BacakTema.dokunma;
+                        text <=> root.dp-ad;
+                        placeholder-text: "Adsız belge";
+                        edited => { root.dp-ad-degisti(); }
+                        accepted => { root.dp-onay(); }
+                    }
+                }
+                if root.dp-kaydet && root.dp-bicimler.length > 1: Flickable {
+                    height: 44px;
+                    content-width: max(self.width, bicim-satiri.preferred-width);
+                    bicim-satiri := HorizontalLayout {
+                        spacing: BacakTema.bosluk;
+                        alignment: start;
+                        Text {
+                            text: "Biçim";
+                            color: BacakTema.metin;
+                            vertical-alignment: center;
+                        }
+                        for b[i] in root.dp-bicimler: SecenekCipi {
+                            metin: b;
+                            secili: i == root.dp-bicim;
+                            tiklandi => { root.dp-bicim-sec(i); }
+                        }
+                    }
+                }
+                HorizontalLayout {
+                    alignment: end;
+                    spacing: BacakTema.bosluk;
+                    BacakDugme { metin: "Vazgeç"; tiklandi => { root.dp-vazgec(); } }
+                    if root.dp-kaydet: BacakDugme {
+                        metin: root.dp-onay-metni;
+                        birincil: true;
+                        tiklandi => { root.dp-onay(); }
+                    }
+                }
             }
         }
     }

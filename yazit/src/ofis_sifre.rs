@@ -69,7 +69,7 @@ fn sha512(parcalar: &[&[u8]]) -> [u8; 64] {
 
 // ---------------------------------------------------------------- AES-CBC (dolgusuz)
 
-fn cbc_sifrele(anahtar: &[u8], iv: &[u8], veri: &mut [u8]) {
+pub(crate) fn cbc_sifrele(anahtar: &[u8], iv: &[u8], veri: &mut [u8]) {
     let c = Aes256::new_from_slice(anahtar).expect("256 bit anahtar");
     let mut onceki: [u8; 16] = iv[..16].try_into().expect("16 bayt IV");
     for blok in veri.as_chunks_mut::<16>().0 {
@@ -81,7 +81,7 @@ fn cbc_sifrele(anahtar: &[u8], iv: &[u8], veri: &mut [u8]) {
     }
 }
 
-fn cbc_coz(anahtar: &[u8], iv: &[u8], veri: &mut [u8]) {
+pub(crate) fn cbc_coz(anahtar: &[u8], iv: &[u8], veri: &mut [u8]) {
     let c = Aes256::new_from_slice(anahtar).expect("256 bit anahtar");
     let mut onceki: [u8; 16] = iv[..16].try_into().expect("16 bayt IV");
     for blok in veri.as_chunks_mut::<16>().0 {

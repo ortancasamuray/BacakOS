@@ -346,6 +346,20 @@ pub struct Paragraf {
     /// Yazıt'ta eklenen yer imleri (paragrafın tamamı; resim yazısında
     /// etiket ve numara).
     pub yer_imleri: Vec<String>,
+    /// ODT'den gelen, Yazıt'ın gösteremediği öğe (tablo, içindekiler,
+    /// çizim): ODT'ye kaydederken olduğu gibi yazılır.
+    pub odf: Option<Rc<OdfHam>>,
+}
+
+/// ODT'deki özgün öğe ve ihtiyaç duyduğu otomatik stiller, paket dosyaları.
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct OdfHam {
+    /// Öğenin XML'i (standart ODF önekleriyle).
+    pub xml: String,
+    /// Başvurduğu otomatik stiller: (ad, XML).
+    pub stiller: Vec<(String, String)>,
+    /// Gömülü dosyalar (nesneler): (paket yolu, veri, ortam türü).
+    pub dosyalar: Vec<(String, Vec<u8>, String)>,
 }
 
 impl Paragraf {
@@ -667,6 +681,7 @@ impl Paragraf {
             murekkep: Vec::new(),
             aralik: if self.stil.baslik_mi() { Aralik::default() } else { self.aralik },
             yer_imleri: Vec::new(),
+            odf: None,
         }
     }
 }
@@ -699,7 +714,9 @@ pub struct Bilgi {
     /// Yazıt'ta değiştirildi: kayıtta yeniden yazılır (yoksa özgünü kalır).
     pub degisti: bool,
     /// Filigran (Word'deki gibi üst bilginin içinde, her sayfada).
-    pub filigran: Option<Filigran>,
+    pub filigran: Option<Filigran>,    /// ODT'den açıldıysa özgün üst/alt bilgi (resim, şekil, tablo dahil):
+    /// değiştirilmedikçe ODT'ye olduğu gibi yazılır.
+    pub odf: Option<Rc<OdfHam>>,
 }
 
 /// Sayfanın ortasında soluk yazı (TASLAK, GİZLİ…).

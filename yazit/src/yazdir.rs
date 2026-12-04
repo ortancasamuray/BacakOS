@@ -371,6 +371,36 @@ fn nesne_isi(p: &Paragraf, ic_x: f32, ic_en: f32, y: f32, isler: &mut Isler) -> 
 }
 
 /// Belgenin sonundaki not listesi; notların arasından bölünebilir.
+/// Çizim ya da grafik nesnesini saydam PNG'ye çizer (ODT'ye kaydederken):
+/// (PNG, en, boy) — en ve boy 96 dpi piksel.
+pub fn nesne_png(p: &Paragraf) -> Option<(Vec<u8>, f32, f32)> {
+    let (en, boy) = match p.nesne.as_deref()? {
+        Nesne::Cizim(c) => (c.en, c.boy),
+        Nesne::Grafik(_) => (crate::nesne::GRAFIK_EN, crate::nesne::GRAFIK_BOY),
+        _ => return None,
+    };
+    let mut isler: Isler = Vec::new();
+    let tek = Paragraf { hiza: Hiza::Sol, ..p.clone() };
+    nesne_isi(&tek, 0.0, en, 0.0, &mut isler);
+    let (w, h) = ((en * S).ceil().max(1.0) as u32, (boy * S).ceil().max(1.0) as u32);
+    let mut t = Tuval::yeni(w, h, 0);
+    for (_, is) in isler {
+        is(&mut t);
+    }
+    // Ön-çarpılmış → düz RGBA.
+    for px in t.veri.as_chunks_mut::<4>().0 {
+        let a = px[3] as u32;
+        if a > 0 && a < 255 {
+            for c in &mut px[..3] {
+                *c = ((*c as u32 * 255 + a / 2) / a).min(255) as u8;
+            }
+        }
+    }
+    let mut png = Vec::new();
+    image::RgbaImage::from_raw(w, h, t.veri)?.write_to(&mut std::io::Cursor::new(&mut png), image::ImageFormat::Png).ok()?;
+    Some((png, en, boy))
+}
+
 fn notlar_blok(notlar: &[(String, String, bool)], o: &Olcu) -> Blok {
     let en_px = (o.sayfa_en * S).round() as u32;
     let mut isler: Isler = Vec::new();
