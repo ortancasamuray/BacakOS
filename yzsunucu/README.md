@@ -10,6 +10,10 @@ geri yollar.
   yazılmaz. Günlükte yalnız kip, boyut ve süre bulunur.
 - **Kipler:** `coz` (adım adım çöz), `acikla` (konuyu açıkla, çözme),
   `ipucu` (çözümü vermeden tek ipucu).
+- **Yazıt:** Yapay Zekâ sekmesi "Okul sunucusu" seçilince metin isteklerini
+  (özetle, düzelt, sunu taslağı, formül, belge hakkında sor) aynı modele
+  OpenAI uyumlu `/v1/chat/completions` ile sorar. Yazıt da adresi
+  `/etc/tahta/yzsunucu` dosyasından okur.
 
 ## Kurulum
 
@@ -51,6 +55,10 @@ Content-Type: image/png
 200 text/plain; charset=utf-8   yanıt metni
 503                              model yükleniyor ya da sunucu meşgul
 GET /durum                       "hazır" ya da 503
+
+POST /v1/chat/completions        OpenAI biçimi; yalnız metin mesajları,
+                                 akışsız, max_tokens ≤ metin_en_cok_belirtec
+GET /v1/models                   yüklü modelin adı
 ```
 
 Bağlantı okul ağında düz HTTP'dir. Sunucuyu yalnız okul ağına açın.

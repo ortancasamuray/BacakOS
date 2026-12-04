@@ -15,6 +15,8 @@ pub struct Ayar {
     pub baglam: u32,
     /// Answer length cap in tokens.
     pub en_cok_belirtec: u32,
+    /// Cap for text chat answers (`/v1/chat/completions`; Yazıt's slide drafts are long).
+    pub metin_en_cok_belirtec: u32,
 }
 
 impl Ayar {
@@ -31,8 +33,9 @@ impl Ayar {
             mmproj: "/var/lib/yzsunucu/model/mmproj-Qwen3VL-8B-Instruct-F16.gguf".into(),
             llama_port: 8791,
             gpu_katman: 99,
-            baglam: 8192,
+            baglam: 16384,
             en_cok_belirtec: 900,
+            metin_en_cok_belirtec: 3000,
         };
         for (no, satir) in metin.lines().enumerate() {
             let satir = satir.split('#').next().unwrap_or("").trim();
@@ -53,6 +56,7 @@ impl Ayar {
                 "gpu_katman" => a.gpu_katman = sayi(&d)?,
                 "baglam" => a.baglam = sayi(&d)?,
                 "en_cok_belirtec" => a.en_cok_belirtec = sayi(&d)?,
+                "metin_en_cok_belirtec" => a.metin_en_cok_belirtec = sayi(&d)?,
                 k => return Err(format!("{}. satır: bilinmeyen anahtar '{k}'", no + 1)),
             }
         }

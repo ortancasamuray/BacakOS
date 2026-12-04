@@ -47,6 +47,7 @@ impl Kip {
 
 pub struct Model {
     port: u16,
+    model_yolu: String,
     en_cok_belirtec: u32,
     hazir: Arc<AtomicBool>,
     _cocuk: Arc<Mutex<Child>>,
@@ -92,7 +93,7 @@ impl Model {
                 }
             });
         }
-        Ok(Model { port: a.llama_port, en_cok_belirtec: a.en_cok_belirtec, hazir, _cocuk: cocuk })
+        Ok(Model { port: a.llama_port, model_yolu: a.model.clone(), en_cok_belirtec: a.en_cok_belirtec, hazir, _cocuk: cocuk })
     }
 
     pub fn hazir(&self) -> bool {
@@ -122,6 +123,21 @@ impl Model {
             return Err(format!("llama-server {durum}: {}", v["error"]["message"].as_str().unwrap_or("?")));
         }
         v["choices"][0]["message"]["content"].as_str().map(str::to_string).ok_or_else(|| "yanıtta metin yok".into())
+    }
+}
+
+impl Model {
+    pub fn model_yolu(&self) -> &str {
+        &self.model_yolu
+    }
+
+    /// Passes a prepared text chat request to llama-server; returns its
+    /// status and body unchanged (OpenAI format).
+    pub fn sohbet(&self, istek: &Value) -> Result<(u16, Vec<u8>), String> {
+        if !self.hazir() {
+            return Err("model henüz yüklenmedi".into());
+        }
+        http::json_gonder(self.port, "/v1/chat/completions", istek.to_string().as_bytes(), Duration::from_secs(300)).map_err(|e| e.to_string())
     }
 }
 
