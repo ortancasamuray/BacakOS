@@ -43,9 +43,9 @@ bacak-sdk-slint = { path = "../BacakOsSDK/crates/bacak-sdk-slint", features = ["
 lto = "thin"
 strip = true
 
-# `cargo deb` → target/debian/yazit_0.1.0-24_amd64.deb
+# `cargo deb` → target/debian/yazit_0.1.0-25_amd64.deb
 [package.metadata.deb]
-revision = "24"
+revision = "25"
 maintainer = "Bacak Desktop Project <bilgi@anadolupanteri.org.tr>"
 section = "editors"
 priority = "optional"
