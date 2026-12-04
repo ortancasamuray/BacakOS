@@ -251,7 +251,7 @@ Ctrl+L/E/R/J (hiza), Ctrl+ +/- (yakınlaştırma). Shift+Enter paragraf içinde 
 ```sh
 cargo run -- belge.docx
 cargo test
-cargo deb      # target/debian/yazit_0.1.0-21_amd64.deb
+cargo deb      # target/debian/yazit_0.1.0-24_amd64.deb
 ```
 
 Lisans: GPL-3.0-or-later.
