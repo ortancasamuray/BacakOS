@@ -18,7 +18,7 @@ geri yollar.
 ## Kurulum
 
 ```sh
-sudo apt install ./yzsunucu_0.1.0-1_amd64.deb
+sudo apt install ./yzsunucu_0.1.0-3_amd64.deb
 sudo yzsunucu-model-indir        # llama.cpp (Vulkan) + model, ~6 GB
 sudo systemctl enable --now yzsunucu
 curl http://localhost:8790/durum # "hazır" (yükleme ~30 sn sürer)
