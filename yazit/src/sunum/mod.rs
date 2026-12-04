@@ -2752,6 +2752,134 @@ pub fn onerilen_pdf_adi() -> String {
 
 // ---------------------------------------------------------------- dosya ve sekmeler
 
+// ------------------------------------------------------------------ yapay zekâ
+
+fn slayt_metni(sl: &Slayt) -> String {
+    let mut satirlar = Vec::new();
+    for n in &sl.nesneler {
+        match &n.tur {
+            Tur::Tablo(t) => {
+                for (_, satir) in &t.satirlar {
+                    satirlar.push(satir.iter().map(|h| h.yazi.duz_metin().replace('\n', " ")).collect::<Vec<_>>().join(" | "));
+                }
+            }
+            _ => {
+                if let Some(y) = &n.yazi {
+                    let m = y.duz_metin();
+                    if !m.trim().is_empty() {
+                        satirlar.push(m);
+                    }
+                }
+            }
+        }
+    }
+    if !sl.notlar.trim().is_empty() {
+        satirlar.push(format!("Konuşmacı notu: {}", sl.notlar.trim()));
+    }
+    satirlar.join("\n")
+}
+
+/// Bütün sunumun metni (yapay zekâya bağlam).
+pub(crate) fn zeka_baglam() -> String {
+    hal(|h| {
+        h.sunum
+            .slaytlar
+            .iter()
+            .enumerate()
+            .map(|(i, sl)| format!("[Slayt {}]\n{}", i + 1, slayt_metni(sl)))
+            .collect::<Vec<_>>()
+            .join("\n\n")
+    })
+}
+
+/// Etkin slaytın sırası ve metni.
+pub(crate) fn zeka_etkin_slayt() -> (usize, String) {
+    hal(|h| (h.etkin, slayt_metni(h.slayt())))
+}
+
+/// Dikte: düzenlenen yazıya ekler; seçili yazı kutusu varsa onu düzenlemeye açıp
+/// sonuna ekler; yoksa etkin slaytın konuşmacı notlarına ekler.
+pub(crate) fn zeka_dikte(ui: &Uygulama, metin: &str) {
+    if hal(|h| h.duzen.is_some()) {
+        let a = g(ui);
+        let mut m = a.get_duzen_metni().to_string();
+        if !m.is_empty() && !m.ends_with([' ', '\n']) {
+            m.push(' ');
+        }
+        m.push_str(metin);
+        a.set_duzen_metni(m.into());
+        a.set_duzen_surum(a.get_duzen_surum() + 1);
+        return;
+    }
+    let secili = hal(|h| h.secim.filter(|&i| h.slayt().nesneler.get(i).is_some_and(|n| n.yazi_alabilir() || matches!(n.tur, Tur::Tablo(_)))));
+    if let Some(i) = secili {
+        let bos = hal(|h| h.slayt().nesneler[i].yazi.as_ref().is_none_or(|y| y.duz_metin().is_empty()));
+        let ek = if bos { metin.to_string() } else { format!(" {metin}") };
+        duzen_basla(ui, i, Some(&ek));
+        return;
+    }
+    zeka_not_yaz(ui, metin, true);
+    crate::bildir(ui, "Seçili yazı kutusu yok: konuşmacı notlarına eklendi.");
+}
+
+/// Etkin slaytın konuşmacı notunu yazar (`ekle`: var olanın sonuna).
+pub(crate) fn zeka_not_yaz(ui: &Uygulama, metin: &str, ekle: bool) {
+    hal(|h| {
+        let a = h.anlik();
+        let sl = h.slayt_mut();
+        if ekle && !sl.notlar.trim().is_empty() {
+            sl.notlar = format!("{} {}", sl.notlar.trim_end(), metin.trim());
+        } else {
+            sl.notlar = metin.trim().to_string();
+        }
+        h.kaydet_geri(a);
+    });
+    yenile(ui);
+    notlari_goster(ui);
+    g(ui).set_notlar_acik(true);
+}
+
+/// Yapay zekânın taslağından sunu kurar (yeni sekmede açılır).
+pub(crate) fn zeka_sunu_kur(baslik: &str, alt_baslik: &str, slaytlar: &[(String, Vec<String>, String)], tema: usize) -> Sunum {
+    let tema_i = tema.min(TEMALAR.len() - 1);
+    let tm = TEMALAR[tema_i];
+    let mut s = Sunum::default();
+    let mut ilk = s.yeni_slayt(Yerlesim::BaslikSlayti, &tm);
+    if let Some(y) = ilk.nesneler.get_mut(0).and_then(|n| n.yazi.as_mut()) {
+        metni_yaz(y, baslik);
+    }
+    if let Some(y) = ilk.nesneler.get_mut(1).and_then(|n| n.yazi.as_mut()) {
+        metni_yaz(y, alt_baslik);
+    }
+    s.slaytlar.push(ilk);
+    for (b, maddeler, notlar) in slaytlar {
+        let mut sl = s.yeni_slayt(if maddeler.is_empty() { Yerlesim::YalnizBaslik } else { Yerlesim::BaslikVeIcerik }, &tm);
+        if let Some(y) = sl.nesneler.get_mut(0).and_then(|n| n.yazi.as_mut()) {
+            metni_yaz(y, b);
+        }
+        if let Some(y) = sl.nesneler.get_mut(1).and_then(|n| n.yazi.as_mut()) {
+            metni_yaz(y, &maddeler.join("\n"));
+        }
+        sl.notlar = notlar.clone();
+        sl.gecis = Some(Gecis { tur: GecisTur::Solma, sure: 500 });
+        s.slaytlar.push(sl);
+    }
+    s
+}
+
+/// Kurulan sunuyu açar (kaydedilmemiş olarak): etkin sekme boş ve el
+/// değmemişse onda, değilse yeni sekmede.
+pub(crate) fn zeka_sunu_ac(ui: &Uygulama, s: Sunum, tema: usize) {
+    crate::sekme::yer_ac(ui, crate::sekme::Tur::Sunum);
+    sunum_yukle(ui, s, None);
+    hal(|h| {
+        h.tema = tema.min(TEMALAR.len() - 1);
+        h.degisik = true;
+    });
+    hepsini_yenile(ui);
+    crate::sekme::goster(ui);
+}
+
 pub fn sunum_dosyasi_mi(yol: &Path) -> bool {
     matches!(yol.extension().and_then(|e| e.to_str()).map(str::to_lowercase).as_deref(), Some("pptx" | "odp"))
 }

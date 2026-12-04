@@ -8,6 +8,7 @@
 import { BacakTema, BacakDugme, BacakBaslik } from "@bacak";
 import { ListView } from "std-widgets.slint";
 import { Simge, AracDugme, SekmeDugme, KucukDugme, MenuSatiri, MenuAyirac, AcilirKart, RenkDugme, Ayirac, BelgeSekmeleri } from "ortak.slint";
+import { ZekaAraclari } from "zeka.slint";
 
 export struct SnSlayt {
     resim: image,
@@ -596,6 +597,7 @@ export component SunumBolumu inherits Rectangle {
                 SekmeDugme { metin: "Geçişler"; secili: SunumArayuz.sekme == 4; tiklandi => { SunumArayuz.sekme = 4; } }
                 SekmeDugme { metin: "Animasyonlar"; secili: SunumArayuz.sekme == 5; tiklandi => { SunumArayuz.sekme = 5; } }
                 SekmeDugme { metin: "Slayt Gösterisi"; secili: SunumArayuz.sekme == 3; tiklandi => { SunumArayuz.sekme = 3; } }
+                SekmeDugme { metin: "Yapay Zekâ"; secili: SunumArayuz.sekme == 8; tiklandi => { SunumArayuz.sekme = 8; } }
                 if SunumArayuz.tablo-secili: SekmeDugme { metin: "Tablo"; secili: SunumArayuz.sekme == 6; tiklandi => { SunumArayuz.sekme = 6; } }
                 if SunumArayuz.grafik-secili: SekmeDugme { metin: "Grafik"; secili: SunumArayuz.sekme == 7; tiklandi => { SunumArayuz.sekme = 7; } }
                 Rectangle { horizontal-stretch: 1; }
@@ -623,6 +625,7 @@ export component SunumBolumu inherits Rectangle {
                 SunumArayuz.sekme == 5 ? anim-araclar.preferred-width :
                 SunumArayuz.sekme == 6 ? tablo-araclar.preferred-width :
                 SunumArayuz.sekme == 7 ? grafik-araclar.preferred-width :
+                SunumArayuz.sekme == 8 ? zeka-araclar.preferred-width :
                 gosteri-araclar.preferred-width);
             content-height: self.height;
             TouchArea {
@@ -842,6 +845,7 @@ export component SunumBolumu inherits Rectangle {
                 }
 
                 // ------------------------------------ Slayt Gösterisi
+                zeka-araclar := ZekaAraclari { visible: SunumArayuz.sekme == 8; bolum: 2; }
                 gosteri-araclar := HorizontalLayout {
                     visible: SunumArayuz.sekme == 3;
                     padding-left: BacakTema.bosluk;

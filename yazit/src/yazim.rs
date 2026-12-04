@@ -1094,6 +1094,84 @@ pub fn kes(ui: &Uygulama) {
     }
 }
 
+
+// ---------------------------------------------------------------- yapay zekâ
+
+/// Yapay zekânın üzerinde çalışacağı metin: seçim; seçim yoksa imlecin
+/// paragrafı (`belge_bossa`: bütün belge). Aralık (başı, sonu) ile döner.
+pub(crate) fn zeka_kaynak(belge_bossa: bool) -> Option<(Konum, Konum, String)> {
+    let (i, c) = konum();
+    let (a, b) = sirala(i, c);
+    if a != b {
+        return secimi_al().map(|(m, _)| (a, b, m)).filter(|(_, _, m)| !m.trim().is_empty());
+    }
+    if belge_bossa {
+        let n = satir_sayisi();
+        let son = satir(n as i32 - 1).map_or(0, |(_, p)| p.metin.len());
+        let m = crate::belge_duz_metni();
+        return (!m.trim().is_empty()).then_some((Konum { p: 0, b: 0 }, Konum { p: n.saturating_sub(1), b: son }, m));
+    }
+    let (_, p) = satir(a.p as i32)?;
+    (metinli(&p) && !p.metin.trim().is_empty()).then(|| (Konum { p: a.p, b: 0 }, Konum { p: a.p, b: p.metin.len() }, p.metin.clone()))
+}
+
+/// İmleçten önceki en çok `en_cok` karakter (Devam et için).
+pub(crate) fn zeka_imlecten_once(en_cok: usize) -> String {
+    let (k, _) = konum();
+    let mut parcalar: Vec<String> = Vec::new();
+    let mut toplam = 0;
+    for i in (0..=k.p).rev() {
+        let Some((_, p)) = satir(i as i32) else { continue };
+        if !metinli(&p) {
+            continue;
+        }
+        let m = if i == k.p { p.metin[..k.b.min(p.metin.len())].to_string() } else { p.metin.clone() };
+        toplam += m.chars().count();
+        parcalar.push(m);
+        if toplam >= en_cok {
+            break;
+        }
+    }
+    parcalar.reverse();
+    let m = parcalar.join("\n");
+    let fazla = m.chars().count().saturating_sub(en_cok);
+    m.chars().skip(fazla).collect()
+}
+
+/// `a..b` aralığını yapay zekânın metniyle değiştirir (satırlar paragraf olur).
+pub(crate) fn zeka_degistir(ui: &Uygulama, a: Konum, b: Konum, metin: &str) {
+    durum(|d| d.capa = a);
+    imlec_koy(ui, b, true);
+    if !secimi_sil_ic(ui) && a != b {
+        return;
+    }
+    metin_koy(ui, metin.trim_end(), true, true);
+}
+
+/// Metni `sonra` konumunun paragrafından sonra yeni Normal paragraflar olarak ekler.
+pub(crate) fn zeka_alta_ekle(ui: &Uygulama, sonra: Konum, metin: &str) {
+    let mut i = sonra.p + 1;
+    let ilk = i;
+    for satir_metni in metin.trim_end().split('\n') {
+        araya(i, Paragraf::yeni(satir_metni.trim_end()));
+        i += 1;
+    }
+    let son = i - 1;
+    let uzunluk = satir(son as i32).map_or(0, |(_, p)| p.metin.len());
+    durum(|d| d.capa = Konum { p: ilk, b: 0 });
+    imlec_koy(ui, Konum { p: son, b: uzunluk }, true);
+    bitti(ui, false);
+}
+
+/// Dikte ve "Belgeye ekle": metni imlecin olduğu yere yazar (seçim varsa yerine).
+pub(crate) fn zeka_imlece_yaz(ui: &Uygulama, metin: &str) {
+    let (k, _) = konum();
+    // Kelimeye yapışmasın: imleçten önce harf varsa araya boşluk.
+    let onceki = satir(k.p as i32).and_then(|(_, p)| p.metin[..k.b.min(p.metin.len())].chars().last());
+    let m = if onceki.is_some_and(|c| !c.is_whitespace()) && !metin.starts_with(['\n', ' ', '.', ',']) { format!(" {metin}") } else { metin.to_string() };
+    metin_koy(ui, &m, true, true);
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

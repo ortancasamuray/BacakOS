@@ -26,6 +26,7 @@ mod yazdir;
 mod tablo;
 mod sekme;
 mod sunum;
+mod zeka;
 
 use std::cell::RefCell;
 use std::path::{Path, PathBuf};
@@ -380,6 +381,17 @@ fn olcegi_denetle(ui: &Uygulama) {
         yeniden_diz();
         yazim::imleci_goster(ui);
     }
+}
+
+/// Belgenin düz metni (yapay zekâya bağlam): paragraflar ve nesnelerin yazısı.
+pub(crate) fn belge_duz_metni() -> String {
+    durum(|d| {
+        d.paragraflar
+            .iter()
+            .map(|p| if metinli(p) { p.metin.clone() } else { p.nesne.as_ref().map(|n| n.duz_metin()).unwrap_or_default() })
+            .collect::<Vec<_>>()
+            .join("\n")
+    })
 }
 
 fn belge_al() -> Belge {
@@ -881,6 +893,7 @@ fn main() -> Result<(), slint::PlatformError> {
     tablo::kur(&ui);
     sunum::kur(&ui);
     sekme::kur(&ui);
+    zeka::kur(&ui);
 
     let satirlar = Rc::new(VecModel::<ParagrafVeri>::default());
     ui.set_paragraflar(ModelRc::from(satirlar.clone()));

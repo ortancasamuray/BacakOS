@@ -1,6 +1,6 @@
 # Yazıt — geliştirme durumu
 
-Son güncelleme: 2026-12-02
+Son güncelleme: 2026-12-05
 
 ## Nereden geldi
 
@@ -239,6 +239,31 @@ Euro-Office'teki Tasarım sekmesi örnek alındı.
   özeti, imzalayanın adı ve tarih. İmza `yazit/imza.txt` parçasında (içerik türü
   text/plain); ZIP açıklaması büyüyünce (~500 bayt) LibreOffice belgeyi açmıyor. Açarken
   doğrulanır; Yazıt'ın kaynak paketinden eski imza ayıklanır. Şifreleme imzadan sonra.
+
+## Yapay Zekâ (0.1.0-25)
+
+- `src/zeka/`: `saglayici.rs` (Ollama `/api/chat` NDJSON + `think:false`; OpenAI uyumlu SSE;
+  yzsunucu `/v1/chat/completions` akışsız; Claude `/v1/messages` SSE, `anthropic-version
+  2026-10-21`, Opus 5.5/Sonnet 5.5/Fable 5 için sunucu tarafı yedek model `fallbacks:"default"`;
+  ureq 3 + rustls + platform doğrulayıcı; `<think>` süzgeci), `ses.rs` (pw-record/parecord/
+  arecord ile 16 kHz s16le, düzey, 10 dk sınır, sessizlik kırpma), `dikte.rs` (whisper-rs
+  0.16, model indirme + SHA-256, bağlam önbelleği, Türkçe, uydurma kalıp temizliği),
+  `istem.rs` (Türkçe istemler, formül/sunu JSON ayıklama), `mod.rs` (arayüz, iş kimliği +
+  iptal, sonuç/giriş/sohbet/onay/ayar pencereleri).
+- `ui/zeka.slint`: `Zeka` global, `ZekaAraclari` (bölüme göre şerit), `ZekaKatmani`
+  (dikte hapı, Sor paneli, giriş/sonuç/onay/ayar pencereleri). Üç şeride "Yapay Zekâ" sekmesi.
+- Bölüm bağları: `yazim::zeka_*` (kaynak, değiştir, altına ekle, imlece yaz),
+  `tablo::zeka_*` (bağlam TSV, formül doğrula, hücreye koy, dikte), `sunum::zeka_*`
+  (bağlam, dikte, not, taslaktan sunu kur/aç).
+- Derleme: `.cargo/config.toml` `GGML_NATIVE=OFF` (taşınabilir; AVX2/FMA/F16C tabanı,
+  çalışırken denetlenir). whisper.cpp için cmake + libclang gerekir.
+- whisper-rs 0.16'nın `set_abort_callback_safe`'i kapanışı yanlış türle okuyor (kodlama
+  rastgele "durduruldu" dönüyordu): kendi trampolinimiz. Başlangıç istemi küçük modelde
+  konuşmanın başını yutturduğu için verilmiyor.
+- Doğrulama: birim testleri (süzgeç, yerel adres, formül/sunu ayıklama, sessizlik, çıktı
+  temizliği, formül doğrulama); elle testler (`--ignored`): Ollama (düzelt/formül/sunu),
+  whisper (Dengeli: 26 sn Türkçe ses 2,9 sn), yzsunucu. Xephyr'de: Düzelt → Değiştir, Sor,
+  dikte (sanal ses kaynağıyla), formül → hücre, konudan sunu, not yaz, bulut onayı.
 
 ## Sunum, 3. adım (0.1.0-24)
 

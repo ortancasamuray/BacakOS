@@ -1,0 +1,5 @@
+# whisper.cpp (ggml) derleyen makinenin işlemcisine özel komutlarla derlenmesin:
+# paket her tahtada çalışmalı. AVX2/FMA/F16C açık kalır (ggml'in yerel olmayan
+# varsayılanı); bunlar yoksa Yazıt dikteyi çalışma anında kapatır.
+[env]
+GGML_NATIVE = "OFF"

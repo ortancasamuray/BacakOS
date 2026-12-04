@@ -1942,6 +1942,104 @@ fn ad_git(ui: &Uygulama, metin: &str) {
 
 // ---------------------------------------------------------------- dosya
 
+
+// ------------------------------------------------------------------ yapay zekâ
+
+/// Yapay zekâya bağlam: etkin sayfanın dolu alanı (sütun harfleri ve satır
+/// numaralarıyla, sekmeyle ayrılmış; formüllü hücrelerde formül de) ve etkin hücre.
+pub(crate) fn zeka_baglam(en_cok_satir: u32, en_cok_sutun: u32) -> String {
+    hal(|h| {
+        let si = h.kitap.etkin;
+        let sayfa = h.sayfa();
+        let mut m = format!("Sayfa: {}. Etkin hücre: {}. Seçim: {}.\n", sayfa.ad, h.imlec.a1(), h.secim().a1());
+        let Some(son) = sayfa.kullanilan() else {
+            m.push_str("(Sayfa boş.)");
+            return m;
+        };
+        let satir_say = (son.satir + 1).min(en_cok_satir);
+        let sutun_say = (son.sutun + 1).min(en_cok_sutun);
+        m.push('\t');
+        m.push_str(&(0..sutun_say).map(sutun_adi).collect::<Vec<_>>().join("\t"));
+        m.push('\n');
+        for r in 0..satir_say {
+            let mut alanlar = vec![(r + 1).to_string()];
+            for c in 0..sutun_say {
+                let a = Adres::yeni(r, c);
+                let alan = match sayfa.hucre(a) {
+                    None => String::new(),
+                    Some(hc) => {
+                        let st = h.kitap.stil(hc.stil);
+                        let deger = gorunus::bicimle(&h.kitap.deger(si, a), &st.sayi).metin;
+                        match &hc.icerik {
+                            Icerik::Formul(_) => format!("{deger} {{{}}}", gorunus::girdi_metni(&hc.icerik, &st.sayi)),
+                            _ => deger,
+                        }
+                    }
+                };
+                alanlar.push(alan.replace(['\t', '\n'], " "));
+            }
+            m.push_str(&alanlar.join("\t"));
+            m.push('\n');
+        }
+        if son.satir + 1 > satir_say || son.sutun + 1 > sutun_say {
+            m.push_str(&format!("(Tablo daha büyük: dolu alan A1:{}; yalnız başı gösterildi.)\n", son.a1()));
+        }
+        m
+    })
+}
+
+pub(crate) fn zeka_etkin_hucre() -> String {
+    hal(|h| h.imlec.a1())
+}
+
+/// Formül geçerli mi; geçerliyse Yazıt'ın yazdığı (Türkçe) biçimi döner.
+pub(crate) fn zeka_formul_dene(f: &str) -> Result<String, String> {
+    let (icerik, _) = girdiyi_coz(f.trim(), false)?;
+    match &icerik {
+        Icerik::Formul(_) => Ok(gorunus::girdi_metni(&icerik, "")),
+        _ => Err("Yanıt bir formül değil.".into()),
+    }
+}
+
+/// Etkin hücreye yazar (formül ya da metin), geri alınabilir.
+pub(crate) fn zeka_hucreye_koy(ui: &Uygulama, metin: &str) -> bool {
+    if hal(|h| h.duzen.is_some()) {
+        duzen_bitir(ui, 0);
+    }
+    let (icerik, bicim) = match girdiyi_coz(metin.trim(), false) {
+        Ok(x) => x,
+        Err(e) => {
+            crate::bildir(ui, e);
+            return false;
+        }
+    };
+    hal(|h| {
+        h.geri_kaydet();
+        let a = h.imlec;
+        hucreye_yaz(h, a, icerik, bicim);
+    });
+    degisti(ui);
+    secimi_goster(ui);
+    true
+}
+
+/// Dikte: düzenlenen hücreye ekler; düzenleme yoksa etkin hücreyi bu metinle düzenlemeye açar.
+pub(crate) fn zeka_dikte(ui: &Uygulama, metin: &str) {
+    if hal(|h| h.duzen.is_some()) {
+        let g = t(ui);
+        let mut m = g.get_duzen_metni().to_string();
+        if !m.is_empty() && !m.ends_with(' ') {
+            m.push(' ');
+        }
+        m.push_str(metin);
+        g.set_duzen_imlec(m.len() as i32);
+        g.set_duzen_metni(m.into());
+        g.set_duzen_surum(g.get_duzen_surum().wrapping_add(1));
+    } else {
+        duzen_basla(ui, false, Some(metin.to_string()), false);
+    }
+}
+
 pub fn tablo_dosyasi_mi(yol: &Path) -> bool {
     matches!(yol.extension().and_then(|e| e.to_str()).map(str::to_lowercase).as_deref(), Some("xlsx" | "xlsm" | "csv" | "tsv"))
 }

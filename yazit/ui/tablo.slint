@@ -8,6 +8,7 @@
 import { BacakTema, BacakDugme, BacakBaslik, BacakMetin } from "@bacak";
 import { ListView } from "std-widgets.slint";
 import { Simge, AracDugme, SekmeDugme, KucukDugme, MenuSatiri, MenuAyirac, AcilirKart, RenkDugme, Ayirac, BelgeSekmeleri } from "ortak.slint";
+import { ZekaAraclari } from "zeka.slint";
 
 export struct HtHucre {
     x: length,
@@ -334,6 +335,7 @@ export component HesapTablosu inherits Rectangle {
                 SekmeDugme { metin: "Ana Sayfa"; secili: Tablo.sekme == 0; tiklandi => { Tablo.sekme = 0; } }
                 SekmeDugme { metin: "Formüller"; secili: Tablo.sekme == 1; tiklandi => { Tablo.sekme = 1; } }
                 SekmeDugme { metin: "Görünüm"; secili: Tablo.sekme == 2; tiklandi => { Tablo.sekme = 2; } }
+                SekmeDugme { metin: "Yapay Zekâ"; secili: Tablo.sekme == 3; tiklandi => { Tablo.sekme = 3; } }
                 Rectangle { horizontal-stretch: 1; }
                 KucukDugme { simge: Simge.kaydet; ipucu: "Kaydet (Ctrl+S)"; tiklandi => { Tablo.kaydet(); } }
                 KucukDugme { simge: Simge.geri; ipucu: "Geri al (Ctrl+Z)"; tiklandi => { Tablo.komut("geri"); } }
@@ -350,7 +352,7 @@ export component HesapTablosu inherits Rectangle {
         arac-kaydir := Flickable {
             y: root.belge-boy + root.sekme-boy;
             height: parent.height - root.belge-boy - root.sekme-boy;
-            content-width: max(self.width, Tablo.sekme == 0 ? ana-araclar.preferred-width : Tablo.sekme == 1 ? formul-araclar.preferred-width : gorunum-araclar.preferred-width);
+            content-width: max(self.width, Tablo.sekme == 0 ? ana-araclar.preferred-width : Tablo.sekme == 1 ? formul-araclar.preferred-width : Tablo.sekme == 2 ? gorunum-araclar.preferred-width : zeka-araclar.preferred-width);
             content-height: self.height;
             TouchArea {
                 width: arac-kaydir.content-width;
@@ -433,6 +435,7 @@ export component HesapTablosu inherits Rectangle {
                 }
 
                 // ------------------------------------ Görünüm
+                zeka-araclar := ZekaAraclari { visible: Tablo.sekme == 3; bolum: 1; }
                 gorunum-araclar := HorizontalLayout {
                     visible: Tablo.sekme == 2;
                     padding-left: BacakTema.bosluk;

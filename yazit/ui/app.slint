@@ -16,6 +16,8 @@ import { HesapTablosu, Tablo, HtHucre, HtKutu, HtBaslik, HtIslev } from "tablo.s
 export { Tablo, HtHucre, HtKutu, HtBaslik, HtIslev }
 import { SunumBolumu, SunumArayuz, SnSlayt, SnTutamac, SnIz, SnSekil, SnTema, SnRozet, SnVeriSatiri, SnKatman } from "sunum.slint";
 export { SunumArayuz, SnSlayt, SnTutamac, SnIz, SnSekil, SnTema, SnRozet, SnVeriSatiri, SnKatman }
+import { Zeka, ZkMesaj, ZkSesModeli, ZekaAraclari, ZekaKatmani } from "zeka.slint";
+export { Zeka, ZkMesaj, ZkSesModeli }
 
 export component Uygulama inherits BacakPencere {
     title: Yazit.baslangic ? "Yazıt" : Yazit.bolum == 2 ? (SunumArayuz.degisik ? "• " : "") + SunumArayuz.dosya-adi + " — Yazıt" : Yazit.bolum == 1 ? (Tablo.degisik ? "• " : "") + Tablo.dosya-adi + " — Yazıt" : (root.degisik ? "• " : "") + root.dosya-adi + " — Yazıt";
@@ -650,6 +652,7 @@ export component Uygulama inherits BacakPencere {
                         SekmeDugme { metin: "Kaynakça"; secili: root.sekme == 4 && root.serit-gorunur; tiklandi => { root.sekme-sec(4); } }
                         SekmeDugme { metin: "Koruma"; secili: root.sekme == 5 && root.serit-gorunur; tiklandi => { root.sekme-sec(5); } }
                         SekmeDugme { metin: "Görüntüle"; secili: root.sekme == 6 && root.serit-gorunur; tiklandi => { root.sekme-sec(6); } }
+                        SekmeDugme { metin: "Yapay Zekâ"; secili: root.sekme == 7 && root.serit-gorunur; tiklandi => { root.sekme-sec(7); } }
                         Rectangle { horizontal-stretch: 1; }
                         KucukDugme { simge: Simge.kaydet; ipucu: "Kaydet (Ctrl+S)"; tiklandi => { root.kaydet(); } }
                         KucukDugme { simge: Simge.geri; ipucu: "Geri al (Ctrl+Z)"; tiklandi => { root.komut-ver("geri"); } }
@@ -670,7 +673,7 @@ export component Uygulama inherits BacakPencere {
                     visible: root.serit-gorunur;
                     y: root.belge-boy + root.sekme-boy;
                     height: parent.height - root.belge-boy - root.sekme-boy;
-                    content-width: max(self.width, root.sekme == 0 ? ana-araclar.preferred-width : root.sekme == 1 ? ekle-araclar.preferred-width : root.sekme == 2 ? cizim-araclar.preferred-width : root.sekme == 3 ? tasarim-araclar.preferred-width : root.sekme == 4 ? kaynakca-araclar.preferred-width : root.sekme == 5 ? koruma-araclar.preferred-width : goruntule-araclar.preferred-width);
+                    content-width: max(self.width, root.sekme == 0 ? ana-araclar.preferred-width : root.sekme == 1 ? ekle-araclar.preferred-width : root.sekme == 2 ? cizim-araclar.preferred-width : root.sekme == 3 ? tasarim-araclar.preferred-width : root.sekme == 4 ? kaynakca-araclar.preferred-width : root.sekme == 5 ? koruma-araclar.preferred-width : root.sekme == 6 ? goruntule-araclar.preferred-width : zeka-araclar.preferred-width);
                     content-height: self.height;
 
                     // Fare tekerleği şeridi yatay kaydırır (düğmeler olayı geri çevirir, buraya gelir).
@@ -985,6 +988,8 @@ export component Uygulama inherits BacakPencere {
                             }
                         }
                     }
+                    // ------------------------------------ Yapay Zekâ
+                    zeka-araclar := ZekaAraclari { visible: root.sekme == 7; bolum: 0; }
                     }
                 }
                 // Sağda gizli düğme kaldığını gösteren solma.
@@ -2774,6 +2779,9 @@ export component Uygulama inherits BacakPencere {
 
 
     // ------------------------------------------------ bildiri
+    // ------------------------------------------------ yapay zekâ pencereleri
+    ZekaKatmani { width: root.width; height: root.height; cubuk-altta: root.cubuk-altta; }
+
     if root.bildiri != "": Rectangle {
         x: (parent.width - self.width) / 2;
         y: parent.height - self.height - 44px;

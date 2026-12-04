@@ -198,6 +198,37 @@ sağ tık çoğalt/taşı/gizle/sil menüsünü açar), ortada slayt.
   yakınına (Solma/Nabız), alan/dağılım gibi grafikler sütuna çevrilir; yol animasyonları düşer. SmartArt, EMF/WMF/SVG resim gri kutu olarak görünür,
   açarken ve kaydederken bildirilir (kaydedince düşer). Şekiller ODP'ye kendi yollarıyla yazılır.
 
+## Yapay Zekâ
+
+Her bölümün şeridinde **Yapay Zekâ** sekmesi vardır.
+
+- **Dikte:** konuşma bu bilgisayarda yazıya çevrilir (whisper.cpp; ses hiçbir yere
+  gönderilmez). Yazı imlece, düzenlenen hücreye, seçili yazı kutusuna (yoksa
+  konuşmacı notlarına), açık giriş penceresine ya da soru kutusuna gider. Ses modeli
+  Ayarlar'dan bir kez indirilir (Hızlı 59 MB, **Dengeli 190 MB**, En iyi 574 MB;
+  SHA-256 ile doğrulanır) ve `~/.local/share/yazit/whisper/` altında durur;
+  `/usr/share/yazit/whisper/` altındaki modeller de kullanılır. Kayıt için
+  `pw-record`, `parecord` ya da `arecord`; işlemcide AVX2 gerekir.
+- **Metin:** Özetle, Düzelt, Sadeleştir, Genişlet, Resmî dil, Çevir, Devam et, İstek yaz
+  (seçime; seçim yoksa imlecin paragrafına, Özetle'de bütün belgeye). Sonuç
+  pencerede düzeltilebilir; Değiştir / Altına ekle / Kopyala. **Sunuya dönüştür**
+  belgeden sunu taslağı çıkarır.
+- **Hesap Tablosu:** Formül yaz: "B, C ve D'nin ortalaması 50 ve üstüyse Geçti" gibi
+  bir cümleden etkin hücreye formül (Yazıt'ın formül çözümleyicisiyle doğrulanır).
+- **Sunum:** Konudan sunu (konu + slayt sayısı → maddeli, konuşmacı notlu, geçişli sunu;
+  etkin sekme boşsa onda, değilse yeni sekmede açılır), Not yaz (etkin slayta konuşmacı notu).
+- **Sor:** sağda açılan panelde açık belge, tablo ya da sunu hakkında sohbet; yanıt
+  "Belgeye ekle" ile eklenir.
+
+Sağlayıcılar (Ayarlar): **Ollama** (yerel, ör. `ollama pull qwen3:8b`), **Okul
+sunucusu** (yzsunucu; adres `TAHTA_YZSUNUCU`, `/etc/tahta/yzsunucu` ya da
+`http://yzsunucu.local:8790`), **OpenAI uyumlu** (OpenAI, Gemini, Groq, DeepSeek,
+OpenRouter, Mistral, LM Studio hazır adresleri) ve **Claude**. Ayarlar
+`~/.config/yazit/ayarlar` (`yz-*`), API anahtarları `~/.config/yazit/yz-anahtar-*`
+(0600) dosyalarındadır. Bulut sağlayıcıya ilk gönderimde KVKK uyarısı ve onay
+istenir; şeritte yerel/bulut durumu her zaman görünür. Qwen3 gibi düşünen
+modellerin `<think>` bölümü süzülür. Sistem sertifika deposu kullanılır (MEB ağı).
+
 ## Dokunmatik kullanım
 
 - Office'teki gibi sekmeli şerit: **Ana Sayfa** (dosya, pano, stil, K/İ/A, hizalama,

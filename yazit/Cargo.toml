@@ -30,6 +30,11 @@ base64 = "0.22"
 sha1 = "0.10"
 flate2 = "1"
 argon2 = { version = "0.5", default-features = false, features = ["alloc"] }
+# Yapay zekâ: HTTP istemcisi (sistemin sertifika deposu: okul ağının kökü de geçerli) ve
+# konuşmayı yazıya çeviren whisper.cpp (cihazda çalışır).
+ureq = { version = "3", default-features = false, features = ["rustls", "gzip", "platform-verifier"] }
+serde_json = "1"
+whisper-rs = "0.16"
 
 [build-dependencies]
 bacak-sdk-slint = { path = "../BacakOsSDK/crates/bacak-sdk-slint", features = ["derleme"] }
@@ -45,7 +50,7 @@ maintainer = "Bacak Desktop Project <bilgi@anadolupanteri.org.tr>"
 section = "editors"
 priority = "optional"
 depends = "$auto, libwayland-client0, libwayland-cursor0, libxkbcommon0"
-recommends = "cups-client"
+recommends = "cups-client, pipewire-bin | pulseaudio-utils | alsa-utils"
 assets = [
     ["target/release/yazit", "usr/bin/", "755"],
     ["paket/yazit.desktop", "usr/share/applications/", "644"],
