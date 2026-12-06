@@ -6,7 +6,7 @@ Flatpak ve yerel `.deb` dosyalarıyla çalışır.
 
 ```sh
 cargo build --release
-cargo deb                      # target/debian/kume_0.1.0-1_amd64.deb
+cargo deb                      # target/debian/kume_0.1.0-2_amd64.deb
 kume                           # mağaza
 kume --guncellemeler           # doğrudan Kitaplık › Güncellemeler
 kume ~/İndirilenler/x.deb      # .deb dosyasının detay sayfası
@@ -29,8 +29,8 @@ kume ~/İndirilenler/x.deb      # .deb dosyasının detay sayfası
             kurulum özeti (indirme, disk, ek paketler), izinler
 ```
 
-- Dar ekranda (dikey tablet, < 900 px) alt gezinti çubuğu, genişte sol
-  gezinti rayı. Detay sayfası sağdan kayar; geri düğmesi ya da sol kenardan
+- Gezinti çubuğu her ekranda altta; geniş ekranda düğmeler ortada toplanır.
+  Detay sayfası sağdan kayar; alttaki Geri düğmesi ya da sol kenardan
   sağa kaydırma ile kapanır.
 - Bütün dokunma hedefleri en az 48×48 px; hover, sağ tık ya da pencere
   kenarı gerektiren bir şey yok. Raflar ve çipler yatay kaydırılır.
@@ -96,6 +96,13 @@ hesaplanır.
 
 `/usr/share/kume/secimler.json` (kullanıcı için `~/.config/kume/secimler.json`):
 `editor`, `dokunmatik`, `egitim` listeleri; AppStream kimliği ya da paket adı.
+
+`depo`: AppStream verisi yayımlamayan depolar (Anadolu Panteri) için raf başlığı
+ve uygulama listesi (`paket`, `ad`, `kategori`, `ozet`, `simge`, `masaustu`,
+`anahtarlar`). Listede olup depoda bulunan paketler uygulama kartı olarak
+Keşfet rafında, kategorilerde ve aramada görünür; listede olmayanlar yalnız
+"Tüm paketler" çipiyle bulunur. Kurulu olmayan uygulamanın simgesi diskte
+olmadığından baş harfiyle gösterilir.
 
 ## Geliştirme
 

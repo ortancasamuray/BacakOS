@@ -65,6 +65,10 @@ impl Kategori {
             Kategori::Sistem => "Sistem",
         }
     }
+    /// secimler.json'daki kısa ad: internet, medya, grafik, gelistirme, ofis, egitim, oyun, sistem.
+    pub fn koddan(s: &str) -> Option<Kategori> {
+        KATEGORILER.iter().copied().find(|k| katla(k.ad()) == katla(s))
+    }
     pub fn sira(self) -> usize {
         KATEGORILER.iter().position(|k| *k == self).unwrap_or(0)
     }
@@ -91,6 +95,21 @@ impl Kategori {
             return None;
         })
     }
+}
+
+/// AppStream verisi yayımlamayan bir depodaki uygulamanın elle yazılmış
+/// kaydı (secimler.json "depo"); yoksa paket yalnız düz paket olarak görünür.
+#[derive(Clone, Debug, Default)]
+pub struct EkUygulama {
+    pub paket: String,
+    pub ad: String,
+    pub ozet: String,
+    pub kategori: Option<Kategori>,
+    /// Simge teması adı ya da mutlak yol; boşsa paket adı.
+    pub simge: String,
+    /// .desktop kimliği; boşsa "<paket>.desktop".
+    pub masaustu: String,
+    pub anahtarlar: Vec<String>,
 }
 
 /// Katalogdaki bir uygulama ya da (AppStream kaydı olmayan) paket.
@@ -326,6 +345,45 @@ impl Katalog {
         }
     }
 
+    /// Elle yazılmış depo uygulamalarını ekler; depoda (ya da kurulu) olanların
+    /// sırasını verilen düzende döndürür. AppStream kaydı olan paket yeniden
+    /// eklenmez, var olan kaydı kullanılır.
+    pub fn ek_uygulamalar(&mut self, ek: &[EkUygulama]) -> Vec<usize> {
+        let mut sira = Vec::new();
+        for e in ek {
+            if let Some(&i) = self.paket_uygulama.get(&e.paket) {
+                sira.push(i);
+                continue;
+            }
+            let Some(p) = self.paketler.get(&e.paket).or_else(|| self.kurulu.get(&e.paket)) else { continue };
+            let mut u = Uygulama::paketten(p);
+            u.anahtar = format!("depo:{}", e.paket);
+            u.uygulama_mi = true;
+            if !e.ad.is_empty() {
+                u.ad = e.ad.clone();
+            }
+            if !e.ozet.is_empty() {
+                u.ozet = e.ozet.clone();
+            }
+            u.kategori = e.kategori;
+            let simge = if e.simge.is_empty() { e.paket.clone() } else { e.simge.clone() };
+            if simge.starts_with('/') {
+                u.simge_yerel = Some(PathBuf::from(simge));
+            } else {
+                u.simge_stok = Some(simge);
+            }
+            u.masaustu = Some(if e.masaustu.is_empty() { format!("{}.desktop", e.paket) } else { e.masaustu.clone() });
+            u.anahtarlar = e.anahtarlar.clone();
+            u.dizinle();
+            self.uygulamalar.push(u);
+            let i = self.uygulamalar.len() - 1;
+            self.paket_uygulama.insert(e.paket.clone(), i);
+            self.anahtar_sira.insert(self.uygulamalar[i].anahtar.clone(), i);
+            sira.push(i);
+        }
+        sira
+    }
+
     /// Güncellemeleri (apt simülasyonu + flatpak) yeniden hesaplar.
     pub fn guncellemeleri_bul(&mut self, flatpak_da: bool) {
         let mut v: Vec<Guncelleme> = apt::guncellenebilir()
@@ -351,7 +409,7 @@ impl Katalog {
         if let Some(u) = self.bul(anahtar) {
             return Some(u.clone());
         }
-        let ad = anahtar.strip_prefix("paket:")?;
+        let ad = anahtar.strip_prefix("paket:").or_else(|| anahtar.strip_prefix("depo:"))?;
         if let Some(&i) = self.paket_uygulama.get(ad) {
             return Some(self.uygulamalar[i].clone());
         }

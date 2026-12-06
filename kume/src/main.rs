@@ -13,7 +13,7 @@ use std::rc::Rc;
 use std::time::Duration;
 
 use kume::apt::{self, Eylem, Plan};
-use kume::katalog::{boyut_yazi, katla, Katalog, Kategori, Kaynak, Sonuc, Suzgec, Uygulama, KATEGORILER};
+use kume::katalog::{boyut_yazi, katla, EkUygulama, Katalog, Kategori, Kaynak, Sonuc, Suzgec, Uygulama, KATEGORILER};
 use kume::koruma::{self, Karar};
 use kume::kuyruk::{Hedef, Is, IsTuru, Kuyruk, KuyrukOlayi};
 use kume::protokol::{Asama, Komut};
@@ -58,6 +58,10 @@ struct Secimler {
     editor: Vec<String>,
     dokunmatik: Vec<String>,
     egitim: Vec<String>,
+    /// AppStream yayımlamayan dağıtım deposu: raf başlığı, alt yazı, uygulamalar.
+    depo_ad: String,
+    depo_alt: String,
+    depo: Vec<EkUygulama>,
 }
 
 struct Modeller {
@@ -84,6 +88,8 @@ struct Durum {
     secimler: Secimler,
     m: Modeller,
     gunun: Option<String>,
+    /// Depo rafındaki uygulamaların sırası (secimler.json düzeninde).
+    depo_sira: Vec<usize>,
     ara_zaman: slint::Timer,
     bildirim_zaman: slint::Timer,
     tazele_zaman: slint::Timer,
@@ -307,7 +313,26 @@ fn secimleri_oku() -> Secimler {
     for y in yollar {
         let Some(j) = std::fs::read_to_string(&y).ok().and_then(|m| serde_json::from_str::<serde_json::Value>(&m).ok()) else { continue };
         let liste = |k: &str| j[k].as_array().map(|a| a.iter().filter_map(|x| x.as_str().map(str::to_string)).collect()).unwrap_or_default();
-        return Secimler { editor: liste("editor"), dokunmatik: liste("dokunmatik"), egitim: liste("egitim") };
+        let metin = |v: &serde_json::Value, k: &str| v[k].as_str().unwrap_or("").to_string();
+        let d = &j["depo"];
+        let depo = d["uygulamalar"]
+            .as_array()
+            .map(|a| {
+                a.iter()
+                    .filter(|v| !metin(v, "paket").is_empty())
+                    .map(|v| EkUygulama {
+                        paket: metin(v, "paket"),
+                        ad: metin(v, "ad"),
+                        ozet: metin(v, "ozet"),
+                        kategori: Kategori::koddan(&metin(v, "kategori")),
+                        simge: metin(v, "simge"),
+                        masaustu: metin(v, "masaustu"),
+                        anahtarlar: v["anahtarlar"].as_array().map(|a| a.iter().filter_map(|x| x.as_str().map(str::to_string)).collect()).unwrap_or_default(),
+                    })
+                    .collect()
+            })
+            .unwrap_or_default();
+        return Secimler { editor: liste("editor"), dokunmatik: liste("dokunmatik"), egitim: liste("egitim"), depo_ad: metin(d, "ad"), depo_alt: metin(d, "aciklama"), depo };
     }
     Secimler::default()
 }
@@ -372,6 +397,10 @@ impl Durum {
         }
 
         let mut raflar = Vec::new();
+        if !self.secimler.depo_ad.is_empty() {
+            let (ad, alt) = (self.secimler.depo_ad.clone(), self.secimler.depo_alt.clone());
+            raflar.extend(self.raf(&ad, &alt, self.depo_sira.clone()));
+        }
         let editor: Vec<usize> = self.secimler.editor.clone().iter().filter_map(|id| self.kimlikten(id)).collect();
         raflar.extend(self.raf("Editörün Seçimi", "Ekibimizin önerdikleri", editor));
 
@@ -1200,9 +1229,17 @@ impl Durum {
                 g.set_yukleniyor(true);
             }
         }
-        arka(Katalog::yukle, |d, k| {
+        let ek = self.secimler.depo.clone();
+        arka(
+            move || {
+                let mut k = Katalog::yukle();
+                let sira = k.ek_uygulamalar(&ek);
+                (k, sira)
+            },
+            |d, (k, sira)| {
             let eski_g = std::mem::take(&mut d.k.guncellemeler);
             d.k = k;
+            d.depo_sira = sira;
             d.k.guncellemeler = eski_g;
             d.yuklu = true;
             let Some(ui) = d.ui() else { return };
@@ -1217,7 +1254,8 @@ impl Durum {
                 d.deb_ac(&y);
             }
             d.guncellemeleri_ara();
-        });
+            },
+        );
     }
 
     fn deb_ac(&mut self, y: &Path) {
@@ -1351,6 +1389,7 @@ fn main() -> Result<(), slint::PlatformError> {
             secimler: secimleri_oku(),
             m,
             gunun: None,
+            depo_sira: Vec::new(),
             ara_zaman: slint::Timer::default(),
             bildirim_zaman: slint::Timer::default(),
             tazele_zaman: slint::Timer::default(),

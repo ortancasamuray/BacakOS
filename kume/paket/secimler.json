@@ -1,6 +1,266 @@
 {
-  "_aciklama": "Küme editör seçimleri ve rafları. Dağıtım bu dosyayı değiştirebilir; ~/.config/kume/secimler.json önceliklidir. Kimlikler AppStream kimliği ya da paket adıdır; bulunmayanlar gösterilmez.",
-  "editor": ["org.kde.krita", "com.github.xournalpp.xournalpp", "org.gnome.Maps", "org.inkscape.Inkscape", "org.gimp.GIMP", "org.videolan.VLC", "org.kde.kdenlive", "org.geogebra.GeoGebra", "org.stellarium.Stellarium", "org.audacityteam.Audacity"],
-  "dokunmatik": ["com.github.xournalpp.xournalpp", "org.kde.krita", "onboard", "org.gnome.Maps", "org.kde.okular", "com.github.joseexposito.touche", "org.kde.marble", "org.gnome.Evince", "org.gnome.Calculator", "net.sourceforge.mypaint", "org.gnome.eog", "org.gnome.clocks", "org.kde.kalzium", "org.kde.kstars"],
-  "egitim": ["org.geogebra.GeoGebra", "org.kde.kalzium", "org.stellarium.Stellarium", "org.kde.marble", "org.kde.kgeography", "org.kde.kturtle", "org.kde.step", "org.kde.cantor", "edu.mit.Scratch", "org.tuxpaint.Tuxpaint", "gcompris", "org.kde.gcompris"]
+  "_aciklama": "Küme editör seçimleri ve rafları. Dağıtım bu dosyayı değiştirebilir; ~/.config/kume/secimler.json önceliklidir. Kimlikler AppStream kimliği ya da paket adıdır; bulunmayanlar gösterilmez. \"depo\": AppStream verisi yayımlamayan depolardaki uygulamalar (kategori: internet, medya, grafik, ofis, egitim, oyun, gelistirme, sistem; simge: tema adı ya da mutlak yol, boşsa paket adı; masaustu: boşsa <paket>.desktop).",
+  "editor": [
+    "org.kde.krita",
+    "com.github.xournalpp.xournalpp",
+    "org.gnome.Maps",
+    "org.inkscape.Inkscape",
+    "org.gimp.GIMP",
+    "org.videolan.VLC",
+    "org.kde.kdenlive",
+    "org.geogebra.GeoGebra",
+    "org.stellarium.Stellarium",
+    "org.audacityteam.Audacity"
+  ],
+  "dokunmatik": [
+    "tahta",
+    "ruzgar",
+    "com.github.xournalpp.xournalpp",
+    "org.kde.krita",
+    "onboard",
+    "org.gnome.Maps",
+    "org.kde.okular",
+    "com.github.joseexposito.touche",
+    "org.kde.marble",
+    "org.gnome.Evince",
+    "org.gnome.Calculator",
+    "net.sourceforge.mypaint",
+    "org.gnome.eog",
+    "org.gnome.clocks",
+    "org.kde.kalzium",
+    "org.kde.kstars"
+  ],
+  "egitim": [
+    "tahta",
+    "org.geogebra.GeoGebra",
+    "org.kde.kalzium",
+    "org.stellarium.Stellarium",
+    "org.kde.marble",
+    "org.kde.kgeography",
+    "org.kde.kturtle",
+    "org.kde.step",
+    "org.kde.cantor",
+    "edu.mit.Scratch",
+    "org.tuxpaint.Tuxpaint",
+    "gcompris",
+    "org.kde.gcompris"
+  ],
+  "depo": {
+    "ad": "Anadolu Panteri",
+    "aciklama": "BacakOS deposundan, tahtalar ve okullar için",
+    "uygulamalar": [
+      {
+        "paket": "tahta",
+        "ad": "Tahta",
+        "kategori": "egitim",
+        "ozet": "Etkileşimli tahta: çizim, grafik, kimya, fizik, coğrafya ve yapay zekâ",
+        "anahtarlar": [
+          "whiteboard",
+          "beyaz tahta",
+          "akıllı tahta"
+        ]
+      },
+      {
+        "paket": "yazit",
+        "ad": "Yazıt",
+        "kategori": "ofis",
+        "ozet": "Kelime işlemci, hesap tablosu ve sunum: DOCX, XLSX, PPTX, ODT",
+        "anahtarlar": [
+          "word",
+          "excel",
+          "powerpoint",
+          "ofis"
+        ]
+      },
+      {
+        "paket": "ruzgar",
+        "ad": "Rüzgar",
+        "kategori": "internet",
+        "ozet": "Tahtalar için sekmeli, üzerine yazılabilen web tarayıcısı",
+        "simge": "tr.org.anadolupanteri.Ruzgar",
+        "masaustu": "tr.org.anadolupanteri.Ruzgar.desktop",
+        "anahtarlar": [
+          "browser",
+          "tarayıcı"
+        ]
+      },
+      {
+        "paket": "bacak-belge",
+        "ad": "Belgeler",
+        "kategori": "ofis",
+        "ozet": "PDF, EPUB ve resim görüntüleyici",
+        "anahtarlar": [
+          "pdf",
+          "epub",
+          "resim"
+        ]
+      },
+      {
+        "paket": "altay",
+        "ad": "Altay",
+        "kategori": "sistem",
+        "ozet": "Dokunmatik dostu dosya yöneticisi; SFTP, FTP, WebDAV ve SMB",
+        "anahtarlar": [
+          "dosya",
+          "file manager"
+        ]
+      },
+      {
+        "paket": "kargu-panel",
+        "ad": "Kargu",
+        "kategori": "sistem",
+        "ozet": "Koruma kalkanı: süreç, ağ ve cihaz izleme, yapay zekâ açıklamaları",
+        "anahtarlar": [
+          "güvenlik",
+          "antivirüs"
+        ]
+      },
+      {
+        "paket": "kaptan",
+        "ad": "Kaptan",
+        "kategori": "sistem",
+        "ozet": "Sistem iyileştirici ve izleyici",
+        "anahtarlar": [
+          "stacer",
+          "temizlik"
+        ]
+      },
+      {
+        "paket": "takip-server",
+        "ad": "Takip",
+        "kategori": "egitim",
+        "ozet": "Sınıf yönetimi: öğrenci ekranları, kilitleme ve dosya toplama",
+        "simge": "takip",
+        "masaustu": "takip-dashboard.desktop",
+        "anahtarlar": [
+          "sınıf",
+          "öğretmen"
+        ]
+      },
+      {
+        "paket": "bacakonay-ayar",
+        "ad": "Bacak Onay",
+        "kategori": "sistem",
+        "ozet": "İki adımlı giriş: telefonla QR ve tek kullanımlık kod",
+        "simge": "tr.org.anadolupanteri.BacakOnay",
+        "masaustu": "tr.org.anadolupanteri.BacakOnay.desktop",
+        "anahtarlar": [
+          "totp",
+          "2fa"
+        ]
+      },
+      {
+        "paket": "gece-modu",
+        "ad": "Gece Modu",
+        "kategori": "sistem",
+        "ozet": "Ekran rengini akşamları sıcaklaştırır",
+        "masaustu": "tr.org.gece-modu.desktop"
+      },
+      {
+        "paket": "mycomputer",
+        "ad": "Bilgisayarım",
+        "kategori": "sistem",
+        "ozet": "Bilgisayarın donanım ve sistem bilgileri",
+        "masaustu": "tr.org.mycomputer.desktop"
+      },
+      {
+        "paket": "librewolf",
+        "ad": "LibreWolf",
+        "kategori": "internet",
+        "ozet": "Gizlilik odaklı Firefox tabanlı tarayıcı"
+      },
+      {
+        "paket": "onlyoffice-desktopeditors",
+        "ad": "ONLYOFFICE",
+        "kategori": "ofis",
+        "ozet": "Belge, hesap tablosu ve sunum düzenleyici"
+      },
+      {
+        "paket": "blender",
+        "ad": "Blender",
+        "kategori": "grafik",
+        "ozet": "3B modelleme, animasyon ve görüntü oluşturma"
+      },
+      {
+        "paket": "freecad-main",
+        "ad": "FreeCAD",
+        "kategori": "grafik",
+        "ozet": "Parametrik 3B tasarım",
+        "simge": "org.freecad.FreeCAD",
+        "masaustu": "org.freecad.FreeCAD-main.desktop"
+      },
+      {
+        "paket": "drawpen",
+        "ad": "DrawPen",
+        "kategori": "egitim",
+        "ozet": "Ekranın üzerine çizim ve vurgulama"
+      },
+      {
+        "paket": "dsnote",
+        "ad": "Speech Note",
+        "kategori": "ofis",
+        "ozet": "Çevrimdışı dikte, sesli okuma ve çeviri"
+      },
+      {
+        "paket": "code",
+        "ad": "Visual Studio Code",
+        "kategori": "gelistirme",
+        "ozet": "Kod düzenleyici",
+        "simge": "vscode",
+        "masaustu": "com.microsoft.VSCode.desktop"
+      },
+      {
+        "paket": "rustdesk",
+        "ad": "RustDesk",
+        "kategori": "internet",
+        "ozet": "Uzak masaüstü bağlantısı"
+      },
+      {
+        "paket": "r-quick-share",
+        "ad": "Quick Share",
+        "kategori": "internet",
+        "ozet": "Android telefonlarla kablosuz dosya paylaşımı",
+        "simge": "rquickshare",
+        "masaustu": "RQuickShare.desktop"
+      },
+      {
+        "paket": "muonssh",
+        "ad": "Muon SSH",
+        "kategori": "internet",
+        "ozet": "Grafik SSH ve SFTP istemcisi"
+      },
+      {
+        "paket": "sunshine",
+        "ad": "Sunshine",
+        "kategori": "oyun",
+        "ozet": "Ekran ve oyun yayını sunucusu (Moonlight)",
+        "masaustu": "dev.lizardbyte.app.Sunshine.desktop"
+      },
+      {
+        "paket": "ventoy",
+        "ad": "Ventoy",
+        "kategori": "sistem",
+        "ozet": "Önyüklenebilir USB bellek hazırlama"
+      },
+      {
+        "paket": "winboat",
+        "ad": "WinBoat",
+        "kategori": "sistem",
+        "ozet": "Windows uygulamalarını Linux'ta çalıştırma"
+      },
+      {
+        "paket": "stacer",
+        "ad": "Stacer",
+        "kategori": "sistem",
+        "ozet": "Sistem iyileştirici ve izleyici"
+      },
+      {
+        "paket": "sapan",
+        "ad": "Sapan",
+        "kategori": "sistem",
+        "ozet": "Uygulama başlatıcı",
+        "simge": "/usr/share/icon/sapan.png"
+      }
+    ]
+  }
 }
