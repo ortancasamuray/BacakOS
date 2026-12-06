@@ -8,6 +8,8 @@ pub mod csv;
 pub mod formul;
 pub mod gorunus;
 pub mod hesap;
+pub mod katman;
+pub mod kosul;
 pub mod model;
 pub mod xlsx;
 
@@ -19,7 +21,7 @@ use std::rc::Rc;
 use slint::platform::Key;
 use slint::{Color, ComponentHandle, ModelRc, SharedString, VecModel};
 
-use crate::{HtBaslik, HtHucre, HtIslev, HtKutu, Tablo, Uygulama};
+use crate::{HtBaslik, HtHucre, HtIslev, HtKatman, HtKutu, HtResim, HtSekme, Tablo, Uygulama};
 use model::{sutun_adi, Adres, Aralik, Deger, Dikey, Hucre, Icerik, Kenar, Kenarlar, Kitap, Sayfa, Stil, Yatay, AZAMI_SATIR, AZAMI_SUTUN, SATIR_BOYU, SUTUN_ENI};
 
 /// Şeritteki renkler (ui/tablo.slint TabloRenk ile aynı sıra).
@@ -77,6 +79,8 @@ struct Hal {
     pano: Option<Pano>,
     surukleme: Surukleme,
     boyut_kaydedildi: bool,
+    /// Çizilmiş çizimler: (sayfa, çizim, en, boy) → resim.
+    cizim_resimleri: HashMap<(usize, usize, u32, u32), slint::Image>,
 }
 
 thread_local! {
@@ -141,17 +145,43 @@ impl Hal {
         a
     }
 
+    /// Aralığın içerik pikseli kutusu. Dondurulmuş satır/sütundaki kenar görünüme
+    /// sabitlenir (bölme kaydırılmaz).
     fn kutu(&self, a: Aralik) -> (f32, f32, f32, f32) {
         let s = self.sayfa();
         let o = self.yakinlik;
         let x = s.sutun_x(a.bas.sutun);
         let y = s.satir_y(a.bas.satir);
-        (x * o, y * o, (s.sutun_x(a.son.sutun + 1) - x) * o, (s.satir_y(a.son.satir + 1) - y) * o)
+        let (mut x0, mut y0) = (x * o, y * o);
+        let (mut x1, mut y1) = (s.sutun_x(a.son.sutun + 1) * o, s.satir_y(a.son.satir + 1) * o);
+        let (dy, dx) = s.donuk;
+        let (gx, gy) = (self.gorunum.0, self.gorunum.1);
+        let (fw, fh) = (s.sutun_x(dx) * o, s.satir_y(dy) * o);
+        if a.bas.sutun < dx {
+            x0 += gx;
+            x1 = if a.son.sutun < dx { x1 + gx } else { x1.max(gx + fw) };
+        }
+        if a.bas.satir < dy {
+            y0 += gy;
+            y1 = if a.son.satir < dy { y1 + gy } else { y1.max(gy + fh) };
+        }
+        (x0, y0, x1 - x0, y1 - y0)
+    }
+
+    /// Dondurulmuş bölmelerin boyu (içerik pikseli): (en, boy).
+    fn donuk_boyu(&self) -> (f32, f32) {
+        let s = self.sayfa();
+        (s.sutun_x(s.donuk.1) * self.yakinlik, s.satir_y(s.donuk.0) * self.yakinlik)
     }
 
     /// İçerik koordinatındaki hücre (birleşikse sol üst köşesi).
     fn hucre_at(&self, x: f32, y: f32) -> Adres {
         let s = self.sayfa();
+        let (fw, fh) = self.donuk_boyu();
+        let (gx, gy) = (self.gorunum.0, self.gorunum.1);
+        // Dondurulmuş bölmeye dokunuş: görünüme göre konum.
+        let x = if fw > 0.0 && x - gx < fw { x - gx } else { x };
+        let y = if fh > 0.0 && y - gy < fh { y - gy } else { y };
         let a = Adres::yeni(s.y_satir(y / self.yakinlik), s.x_sutun(x / self.yakinlik));
         s.birlesik_aralik(a).map_or(a, |m| m.bas)
     }
@@ -181,9 +211,353 @@ impl Hal {
     }
 }
 
+/// Ekranda kullanılacak yazı tipi (ölçüsü uyumlu açık eşdeğerler).
+fn ekran_ailesi(ad: Option<&str>) -> &str {
+    match ad.map(str::to_lowercase).as_deref() {
+        None | Some("calibri") | Some("calibri light") => "Carlito",
+        Some("cambria") => "Caladea",
+        Some("arial") | Some("helvetica") | Some("tahoma") | Some("verdana") | Some("segoe ui") => "Liberation Sans",
+        Some("times new roman") | Some("times") => "Liberation Serif",
+        Some("courier new") | Some("courier") | Some("consolas") => "Liberation Mono",
+        Some("arial narrow") => "Liberation Sans Narrow",
+        _ => ad.unwrap_or(""),
+    }
+}
+
+/// Bir katmanın (ana alan ya da dondurulmuş bölme) çizim verisi; konumlar içerik pikseli.
+struct KatmanVeri {
+    hucreler: Vec<HtHucre>,
+    dolgular: Vec<HtKutu>,
+    desenler: Vec<HtResim>,
+    kenarlar: Vec<HtKutu>,
+    cizimler: Vec<HtResim>,
+    dikey: Vec<f32>,
+    yatay: Vec<f32>,
+    pk: (f32, f32, f32, f32),
+}
+
+impl KatmanVeri {
+    fn slint(self) -> HtKatman {
+        HtKatman {
+            hucreler: model(self.hucreler),
+            dolgular: model(self.dolgular),
+            desenler: model(self.desenler),
+            kenarlar: model(self.kenarlar),
+            cizimler: model(self.cizimler),
+            dikey: model(self.dikey),
+            yatay: model(self.yatay),
+            px: self.pk.0,
+            py: self.pk.1,
+            pw: self.pk.2,
+            ph: self.pk.3,
+        }
+    }
+}
+
+type CizimOnbellegi = HashMap<(usize, usize, u32, u32), slint::Image>;
+
+/// Satır r0..=r1, sütun c0..=c1 penceresinin katmanını üretir.
+fn katman_uret(kitap: &Kitap, si: usize, o: f32, (r0, r1, c0, c1): (u32, u32, u32, u32), onbellek: &mut CizimOnbellegi) -> KatmanVeri {
+    let s = &kitap.sayfalar[si];
+    let mut xs = Vec::with_capacity((c1 - c0 + 2) as usize);
+    let mut xx = s.sutun_x(c0);
+    for c in c0..=c1 + 1 {
+        xs.push(xx * o);
+        xx += s.sutun_eni(c);
+    }
+    let mut ys = Vec::with_capacity((r1 - r0 + 2) as usize);
+    let mut yy = s.satir_y(r0);
+    for r in r0..=r1 + 1 {
+        ys.push(yy * o);
+        yy += s.satir_boyu(r);
+    }
+    let px = |c: u32| -> f32 { if c >= c0 && c <= c1 + 1 { xs[(c - c0) as usize] } else { s.sutun_x(c) * o } };
+    let py = |r: u32| -> f32 { if r >= r0 && r <= r1 + 1 { ys[(r - r0) as usize] } else { s.satir_y(r) * o } };
+    let mut hucreler = Vec::new();
+    let mut dolgular = Vec::new();
+    let mut desenler = Vec::new();
+    let mut kenarlar = Vec::new();
+    let mut egik_yazilar: Vec<HtResim> = Vec::new();
+    let kosullar = (!s.kosullu.is_empty()).then(|| kosul::Kosullar::yeni(kitap, si));
+    let pencere = Aralik::iki(Adres::yeni(r0, c0), Adres::yeni(r1, c1));
+    let kenar = |k: Option<Kenar>, x: f32, y: f32, w: f32, h: f32, v: &mut Vec<HtKutu>| {
+        if let Some(k) = k {
+            let t = k.kalinlik as f32;
+            let (x, y, w, h) = if w == 0.0 { (x - (t / 2.0).floor(), y, t, h + 1.0) } else { (x, y - (t / 2.0).floor(), w + 1.0, t) };
+            v.push(HtKutu { x, y, w, h, renk: renk(k.renk) });
+        }
+    };
+    let dolgu_koy = |st: &Stil, ek: Option<u32>, x: f32, y: f32, w: f32, hh: f32, dolgular: &mut Vec<HtKutu>, desenler: &mut Vec<HtResim>| -> bool {
+        if let Some(d) = ek {
+            dolgular.push(HtKutu { x, y, w, h: hh, renk: renk(d) });
+            return true;
+        }
+        if let Some(od) = &st.ozel_dolgu {
+            let (resim, doseme) = katman::dolgu(od, w, hh);
+            desenler.push(HtResim { x, y, w, h: hh, resim, doseme });
+            return true;
+        }
+        if let Some(d) = st.dolgu {
+            dolgular.push(HtKutu { x, y, w, h: hh, renk: renk(d) });
+            return true;
+        }
+        false
+    };
+    // Satır/sütun biçemli boş hücreler: aynı biçemli ardışıklar tek kutu.
+    if !s.sutun_stil.is_empty() || !s.satir_stil.is_empty() {
+        for r in r0..=r1 {
+            if s.satir_boyu(r) <= 0.0 {
+                continue;
+            }
+            let mut c = c0;
+            while c <= c1 {
+                let a = Adres::yeni(r, c);
+                if s.hucreler.contains_key(&a) || s.birlesik_aralik(a).is_some() {
+                    c += 1;
+                    continue;
+                }
+                let st_i = s.bos_stil(a);
+                let mut son = c;
+                while son < c1 {
+                    let b = Adres::yeni(r, son + 1);
+                    if s.hucreler.contains_key(&b) || s.birlesik_aralik(b).is_some() || s.bos_stil(b) != st_i {
+                        break;
+                    }
+                    son += 1;
+                }
+                if st_i != 0 {
+                    let st = kitap.stil(st_i);
+                    let (hx, hy, hw, hh) = (px(c), py(r), px(son + 1) - px(c), py(r + 1) - py(r));
+                    if st.ozel_dolgu.is_some() {
+                        // Desen her hücreye ayrı (degrade hücre boyunca).
+                        for cc in c..=son {
+                            if matches!(st.ozel_dolgu, Some(model::OzelDolgu::Desen { .. })) {
+                                dolgu_koy(st, None, hx, hy, hw, hh, &mut dolgular, &mut desenler);
+                                break;
+                            }
+                            dolgu_koy(st, None, px(cc), hy, px(cc + 1) - px(cc), hh, &mut dolgular, &mut desenler);
+                        }
+                    } else {
+                        dolgu_koy(st, None, hx, hy, hw, hh, &mut dolgular, &mut desenler);
+                    }
+                    if st.kenar != Kenarlar::default() {
+                        for cc in c..=son {
+                            let (x0, w0) = (px(cc), px(cc + 1) - px(cc));
+                            kenar(st.kenar.sol, x0, hy, 0.0, hh, &mut kenarlar);
+                            kenar(st.kenar.sag, x0 + w0, hy, 0.0, hh, &mut kenarlar);
+                            kenar(st.kenar.ust, x0, hy, w0, 0.0, &mut kenarlar);
+                            kenar(st.kenar.alt, x0, hy + hh, w0, 0.0, &mut kenarlar);
+                        }
+                    }
+                }
+                c = son + 1;
+            }
+        }
+    }
+    // Çizilecek hücreler: penceredeki dolu hücreler + penceriyle kesişen birleşiklerin köşesi.
+    let mut adresler: Vec<Adres> = Vec::new();
+    let alan = (r1 - r0 + 1) as usize * (c1 - c0 + 1) as usize;
+    if alan <= s.hucreler.len() * 2 {
+        for a in pencere.hucreler() {
+            if s.hucreler.contains_key(&a) {
+                adresler.push(a);
+            }
+        }
+    } else {
+        adresler.extend(s.hucreler.keys().copied().filter(|a| pencere.icinde(*a)));
+    }
+    for m in &s.birlesik {
+        if m.kesisir(&pencere) && !adresler.contains(&m.bas) {
+            adresler.push(m.bas);
+        }
+    }
+    let bos_mu = |a: Adres| s.hucre(a).is_none_or(|h| matches!(h.icerik, Icerik::Bos)) && s.birlesik_aralik(a).is_none();
+    for a in adresler {
+        let birlesik = s.birlesik_aralik(a);
+        if birlesik.is_some_and(|m| m.bas != a) {
+            continue;
+        }
+        let ar = birlesik.unwrap_or(Aralik::tek(a));
+        let (hx, hy) = (px(ar.bas.sutun), py(ar.bas.satir));
+        let (hw, hh) = (px(ar.son.sutun + 1) - hx, py(ar.son.satir + 1) - hy);
+        if hw <= 0.0 || hh <= 0.0 {
+            continue;
+        }
+        let hc = s.hucre(a).cloned().unwrap_or_else(|| Hucre { icerik: Icerik::Bos, stil: s.bos_stil(a) });
+        let st = kitap.stil(hc.stil);
+        let fark = kosullar.as_ref().and_then(|k| k.fark(a));
+        if !dolgu_koy(st, fark.as_ref().and_then(|f| f.dolgu), hx, hy, hw, hh, &mut dolgular, &mut desenler) && birlesik.is_some() {
+            dolgular.push(HtKutu { x: hx + 1.0, y: hy + 1.0, w: hw - 1.0, h: hh - 1.0, renk: renk(0xffffff) });
+        }
+        kenar(st.kenar.sol, hx, hy, 0.0, hh, &mut kenarlar);
+        kenar(st.kenar.sag, hx + hw, hy, 0.0, hh, &mut kenarlar);
+        kenar(st.kenar.ust, hx, hy, hw, 0.0, &mut kenarlar);
+        kenar(st.kenar.alt, hx, hy + hh, hw, 0.0, &mut kenarlar);
+        // Veri çubuğu: dolgunun üstünde, yazının altında.
+        if let Some((b0, b1, r)) = kosullar.as_ref().and_then(|k| k.cubuk(a)) {
+            let ic = (hw - 2.0 * o).max(0.0);
+            let (bx, bw, by, bh) = (hx + o + b0 * ic, (b1 - b0) * ic, hy + 2.0 * o, (hh - 4.0 * o).max(1.0));
+            if bw >= 1.0 {
+                desenler.push(HtResim { x: bx, y: by, w: bw, h: bh, resim: katman::veri_cubugu(r, bw, bh), doseme: false });
+            }
+        }
+        let deger = kitap.deger(si, a);
+        let sayi_kodu = fark.as_ref().and_then(|f| f.sayi.clone()).unwrap_or_else(|| st.sayi.clone());
+        let g = gorunus::bicimle(&deger, &sayi_kodu);
+        if g.metin.is_empty() {
+            continue;
+        }
+        let yatay = match st.yatay {
+            Yatay::Sol => 0,
+            Yatay::Orta | Yatay::Iki => 1,
+            Yatay::Sag => 2,
+            Yatay::Genel => match deger {
+                Deger::Sayi(_) => 2,
+                Deger::Mantik(_) | Deger::Hata(_) => 1,
+                _ => 0,
+            },
+        };
+        let kalin = fark.as_ref().and_then(|f| f.kalin).unwrap_or(st.kalin);
+        let mut boyut = st.boyut as f32 / 10.0 * 96.0 / 72.0 * o;
+        let girinti = st.girinti as f32 * 3.0 * 7.0 * o;
+        let karakter = g.metin.chars().count() as f32;
+        let tahmini = |boyut: f32| {
+            // Kısa metinde kaba tahmin yeter; sığmayabilecekse ölçülür.
+            let kaba = karakter * boyut * 0.62;
+            if kaba + 6.0 * o + girinti < hw * 0.8 {
+                kaba * 0.85 + 6.0 * o + girinti
+            } else {
+                crate::duzen::olc(&g.metin, boyut, kalin) * 0.9 + 6.0 * o + girinti
+            }
+        };
+        // Sığdır: metin hücreye sığana dek küçülür.
+        if st.sigdir && !st.kaydir && tahmini(boyut) > hw {
+            let olcum = tahmini(boyut);
+            boyut = (boyut * (hw / olcum)).max(4.0 * o);
+        }
+        // Taşan metin boş komşu hücrelere uzar.
+        let (mut x0, mut x1) = (hx, hx + hw);
+        if birlesik.is_none() && !st.kaydir && !st.sigdir && matches!(deger, Deger::Metin(_)) {
+            let tahmini = tahmini(boyut);
+            if yatay == 0 && tahmini > hw {
+                let mut c = a.sutun + 1;
+                while c < AZAMI_SUTUN && x1 - hx < tahmini && c <= a.sutun + 30 && bos_mu(Adres::yeni(a.satir, c)) {
+                    x1 = px(c + 1);
+                    c += 1;
+                }
+            } else if yatay == 2 && tahmini > hw {
+                let mut c = a.sutun;
+                while c > 0 && x1 - x0 < tahmini && c + 30 > a.sutun && bos_mu(Adres::yeni(a.satir, c - 1)) {
+                    c -= 1;
+                    x0 = px(c);
+                }
+            } else if yatay == 1 && tahmini > hw {
+                let pay = (tahmini - hw) / 2.0;
+                let mut c = a.sutun;
+                while c > 0 && hx - x0 < pay && c + 15 > a.sutun && bos_mu(Adres::yeni(a.satir, c - 1)) {
+                    c -= 1;
+                    x0 = px(c);
+                }
+                let mut c = a.sutun + 1;
+                while c < AZAMI_SUTUN && x1 - (hx + hw) < pay && c <= a.sutun + 15 && bos_mu(Adres::yeni(a.satir, c)) {
+                    x1 = px(c + 1);
+                    c += 1;
+                }
+                // Ortalı taşma iki yana eşit: kısa kalan yan kadar.
+                let (sol, sag) = (hx - x0, x1 - hx - hw);
+                let m = sol.min(sag);
+                x0 = hx - m;
+                x1 = hx + hw + m;
+            }
+        }
+        let yazi_rengi = fark.as_ref().and_then(|f| f.renk).or(g.renk).or(st.renk).unwrap_or(0);
+        let italik = fark.as_ref().and_then(|f| f.italik).unwrap_or(st.italik);
+        let alti = fark.as_ref().and_then(|f| f.alti).unwrap_or(st.alti);
+        let ustu = fark.as_ref().and_then(|f| f.ustu).unwrap_or(st.ustu);
+        let aile = ekran_ailesi(st.aile.as_deref());
+        let mut metin = g.metin;
+        let mut yatay = yatay;
+        if st.aci == 255 {
+            // Dikey yığılı: harfler alt alta, ortalı.
+            metin = metin.chars().map(String::from).collect::<Vec<_>>().join("\n");
+            yatay = 1;
+            x0 = hx;
+            x1 = hx + hw;
+        } else if st.aci != 0 {
+            let bit = u8::from(kalin) | u8::from(italik) << 1 | u8::from(alti) << 2 | u8::from(ustu) << 3;
+            if let Some((resim, w, h)) = katman::egik_yazi(&metin, boyut, yazi_rengi, bit, st.aci, aile) {
+                let p = 3.0 * o;
+                let x = match yatay {
+                    0 => hx + p + girinti,
+                    1 => hx + (hw - w) / 2.0,
+                    _ => hx + hw - p - w,
+                };
+                let y = match st.dikey {
+                    Dikey::Ust => hy + p,
+                    Dikey::Orta => hy + (hh - h) / 2.0,
+                    Dikey::Alt => hy + hh - p - h,
+                };
+                egik_yazilar.push(HtResim { x, y, w, h, resim, doseme: false });
+            }
+            continue;
+        }
+        hucreler.push(HtHucre {
+            x: x0,
+            y: hy,
+            w: x1 - x0,
+            h: hh,
+            metin: metin.into(),
+            renk: renk(yazi_rengi),
+            kalin,
+            italik,
+            alti,
+            ustu,
+            boyut,
+            aile: aile.into(),
+            yatay,
+            dikey: match st.dikey {
+                Dikey::Ust => 0,
+                Dikey::Orta => 1,
+                Dikey::Alt => 2,
+            },
+            kaydir: st.kaydir,
+            girinti,
+        });
+    }
+    // Çizimler: görünüm penceresiyle kesişenler.
+    let (wx0, wy0, wx1, wy1) = (xs[0], ys[0], xs[xs.len() - 1], ys[ys.len() - 1]);
+    // Eğik yazılar hücre yazısı katmanında; çizimler onların üstünde.
+    let mut cizim_listesi = egik_yazilar;
+    const PAY: f32 = 6.0;
+    for (i, c) in s.cizimler.iter().enumerate() {
+        let (cx, cy, cw, ch) = s.capa_kutusu(&c.capa);
+        let (cx, cy, cw, ch) = (cx * o, cy * o, cw * o, ch * o);
+        if cw < 1.0 || ch < 1.0 || cx > wx1 || cy > wy1 || cx + cw < wx0 || cy + ch < wy0 {
+            continue;
+        }
+        let (pay_x, pay_y) = katman::pay(c, cw, ch, PAY * o);
+        let anahtar = (si, i, cw.round() as u32, ch.round() as u32);
+        let resim = match onbellek.get(&anahtar) {
+            Some(r) => Some(r.clone()),
+            None => {
+                let r = katman::cizim(c, cw, ch, (pay_x, pay_y));
+                if let Some(r) = &r {
+                    onbellek.insert(anahtar, r.clone());
+                }
+                r
+            }
+        };
+        if let Some(resim) = resim {
+            cizim_listesi.push(HtResim { x: cx - pay_x, y: cy - pay_y, w: cw + 2.0 * pay_x, h: ch + 2.0 * pay_y, resim, doseme: false });
+        }
+    }
+    let pk = (xs[0], ys[0], xs[xs.len() - 1] - xs[0], ys[ys.len() - 1] - ys[0]);
+    KatmanVeri { hucreler, dolgular, desenler, kenarlar, cizimler: cizim_listesi, dikey: xs, yatay: ys, pk }
+}
+
 /// Görünür pencereyi yeniden hesaplar ve modeli doldurur.
 fn ciz(ui: &Uygulama) {
-    let (hucreler, dolgular, kenarlar, dik, yat, pk, en, boy) = hal(|h| {
+    let (ana, ust, sol, kose, donuk, en, boy) = hal(|h| {
         let (x, y, w, gh) = h.gorunum;
         let o = h.yakinlik;
         let s = h.sayfa();
@@ -199,146 +573,34 @@ fn ciz(ui: &Uygulama) {
         let c0 = s.x_sutun(((x - w * 0.5) / o).max(0.0));
         let c1 = s.x_sutun((x + w * 1.5) / o).min(h.sutun_say - 1);
         h.pencere = (r0, r1, c0, c1);
-        let s = h.sayfa();
         let si = h.kitap.etkin;
-        let mut xs = Vec::with_capacity((c1 - c0 + 2) as usize);
-        let mut xx = s.sutun_x(c0);
-        for c in c0..=c1 + 1 {
-            xs.push(xx * o);
-            xx += s.sutun_eni(c);
+        if h.cizim_resimleri.len() > 400 {
+            h.cizim_resimleri.clear();
         }
-        let mut ys = Vec::with_capacity((r1 - r0 + 2) as usize);
-        let mut yy = s.satir_y(r0);
-        for r in r0..=r1 + 1 {
-            ys.push(yy * o);
-            yy += s.satir_boyu(r);
-        }
-        let px = |c: u32| -> f32 { if c >= c0 && c <= c1 + 1 { xs[(c - c0) as usize] } else { s.sutun_x(c) * o } };
-        let py = |r: u32| -> f32 { if r >= r0 && r <= r1 + 1 { ys[(r - r0) as usize] } else { s.satir_y(r) * o } };
-        let mut hucreler = Vec::new();
-        let mut dolgular = Vec::new();
-        let mut kenarlar = Vec::new();
-        let pencere = Aralik::iki(Adres::yeni(r0, c0), Adres::yeni(r1, c1));
-        // Çizilecek hücreler: penceredeki dolu hücreler + penceriyle kesişen birleşiklerin köşesi.
-        let mut adresler: Vec<Adres> = Vec::new();
-        let alan = (r1 - r0 + 1) as usize * (c1 - c0 + 1) as usize;
-        if alan <= s.hucreler.len() * 2 {
-            for a in pencere.hucreler() {
-                if s.hucreler.contains_key(&a) {
-                    adresler.push(a);
-                }
-            }
-        } else {
-            adresler.extend(s.hucreler.keys().copied().filter(|a| pencere.icinde(*a)));
-        }
-        for m in &s.birlesik {
-            if m.kesisir(&pencere) && !adresler.contains(&m.bas) {
-                adresler.push(m.bas);
-            }
-        }
-        let bos_mu = |a: Adres| s.hucre(a).is_none_or(|h| matches!(h.icerik, Icerik::Bos)) && s.birlesik_aralik(a).is_none();
-        for a in adresler {
-            let birlesik = s.birlesik_aralik(a);
-            if birlesik.is_some_and(|m| m.bas != a) {
-                continue;
-            }
-            let ar = birlesik.unwrap_or(Aralik::tek(a));
-            let (hx, hy) = (px(ar.bas.sutun), py(ar.bas.satir));
-            let (hw, hh) = (px(ar.son.sutun + 1) - hx, py(ar.son.satir + 1) - hy);
-            let hc = s.hucre(a).cloned().unwrap_or_default();
-            let st = h.kitap.stil(hc.stil);
-            match st.dolgu {
-                Some(d) => dolgular.push(HtKutu { x: hx, y: hy, w: hw, h: hh, renk: renk(d) }),
-                None if birlesik.is_some() => dolgular.push(HtKutu { x: hx + 1.0, y: hy + 1.0, w: hw - 1.0, h: hh - 1.0, renk: renk(0xffffff) }),
-                None => {}
-            }
-            let kenar = |k: Option<Kenar>, x: f32, y: f32, w: f32, h: f32, v: &mut Vec<HtKutu>| {
-                if let Some(k) = k {
-                    let t = k.kalinlik as f32;
-                    let (x, y, w, h) = if w == 0.0 { (x - (t / 2.0).floor(), y, t, h + 1.0) } else { (x, y - (t / 2.0).floor(), w + 1.0, t) };
-                    v.push(HtKutu { x, y, w, h, renk: renk(k.renk) });
-                }
-            };
-            kenar(st.kenar.sol, hx, hy, 0.0, hh, &mut kenarlar);
-            kenar(st.kenar.sag, hx + hw, hy, 0.0, hh, &mut kenarlar);
-            kenar(st.kenar.ust, hx, hy, hw, 0.0, &mut kenarlar);
-            kenar(st.kenar.alt, hx, hy + hh, hw, 0.0, &mut kenarlar);
-            let deger = h.kitap.deger(si, a);
-            let g = gorunus::bicimle(&deger, &st.sayi);
-            if g.metin.is_empty() {
-                continue;
-            }
-            let yatay = match st.yatay {
-                Yatay::Sol => 0,
-                Yatay::Orta | Yatay::Iki => 1,
-                Yatay::Sag => 2,
-                Yatay::Genel => match deger {
-                    Deger::Sayi(_) => 2,
-                    Deger::Mantik(_) | Deger::Hata(_) => 1,
-                    _ => 0,
-                },
-            };
-            // Taşan metin boş komşu hücrelere uzar.
-            let (mut x0, mut x1) = (hx, hx + hw);
-            if birlesik.is_none() && !st.kaydir && matches!(deger, Deger::Metin(_)) {
-                let tahmini = g.metin.chars().count() as f32 * st.boyut as f32 / 10.0 * 1.333 * o * 0.56 + 6.0 * o;
-                if yatay == 0 && tahmini > hw {
-                    let mut c = a.sutun + 1;
-                    while c < AZAMI_SUTUN && x1 - hx < tahmini && c <= a.sutun + 30 && bos_mu(Adres::yeni(a.satir, c)) {
-                        x1 = px(c + 1);
-                        c += 1;
-                    }
-                } else if yatay == 2 && tahmini > hw {
-                    let mut c = a.sutun;
-                    while c > 0 && x1 - x0 < tahmini && c + 30 > a.sutun && bos_mu(Adres::yeni(a.satir, c - 1)) {
-                        c -= 1;
-                        x0 = px(c);
-                    }
-                }
-            }
-            hucreler.push(HtHucre {
-                x: x0,
-                y: hy,
-                w: x1 - x0,
-                h: hh,
-                metin: g.metin.into(),
-                renk: renk(g.renk.or(st.renk).unwrap_or(0)),
-                kalin: st.kalin,
-                italik: st.italik,
-                alti: st.alti,
-                ustu: st.ustu,
-                boyut: st.boyut as f32 / 10.0 * 96.0 / 72.0 * o,
-                aile: st.aile.as_deref().unwrap_or("").into(),
-                yatay,
-                dikey: match st.dikey {
-                    Dikey::Ust => 0,
-                    Dikey::Orta => 1,
-                    Dikey::Alt => 2,
-                },
-                kaydir: st.kaydir,
-            });
-        }
-        let pk = (xs[0], ys[0], xs[xs.len() - 1] - xs[0], ys[ys.len() - 1] - ys[0]);
+        let ana = katman_uret(&h.kitap, si, o, (r0, r1, c0, c1), &mut h.cizim_resimleri);
+        let (dy, dx) = h.sayfa().donuk;
+        let ust = (dy > 0).then(|| katman_uret(&h.kitap, si, o, (0, dy - 1, c0, c1), &mut h.cizim_resimleri));
+        let sol = (dx > 0).then(|| katman_uret(&h.kitap, si, o, (r0, r1, 0, dx - 1), &mut h.cizim_resimleri));
+        let kose = (dy > 0 && dx > 0).then(|| katman_uret(&h.kitap, si, o, (0, dy - 1, 0, dx - 1), &mut h.cizim_resimleri));
+        let s = h.sayfa();
+        let donuk = (s.sutun_x(dx) * o, s.satir_y(dy) * o);
         let en = s.sutun_x(h.sutun_say) * o;
         let boy = s.satir_y(h.satir_say) * o;
-        (hucreler, dolgular, kenarlar, xs, ys, pk, en, boy)
+        (ana, ust, sol, kose, donuk, en, boy)
     });
     let g = t(ui);
     g.set_icerik_en(en);
     g.set_icerik_boy(boy);
-    g.set_pencere_x(pk.0);
-    g.set_pencere_y(pk.1);
-    g.set_pencere_w(pk.2);
-    g.set_pencere_h(pk.3);
-    g.set_dikey_cizgiler(model(dik));
-    g.set_yatay_cizgiler(model(yat));
-    g.set_dolgular(model(dolgular));
-    g.set_kenarlar(model(kenarlar));
-    g.set_hucreler(model(hucreler));
+    g.set_ana(ana.slint());
+    let bos = || HtKatman::default();
+    g.set_ust(ust.map_or_else(bos, KatmanVeri::slint));
+    g.set_sol(sol.map_or_else(bos, KatmanVeri::slint));
+    g.set_kose(kose.map_or_else(bos, KatmanVeri::slint));
+    g.set_donuk_w(donuk.0);
+    g.set_donuk_h(donuk.1);
     secimi_goster(ui);
 }
 
-/// Seçim kutuları, başlıklar, formül çubuğu, şerit durumu ve özet.
 fn secimi_goster(ui: &Uygulama) {
     let g = t(ui);
     let duzende = hal(|h| h.duzen.is_some());
@@ -348,18 +610,36 @@ fn secimi_goster(ui: &Uygulama) {
         let (r0, r1, c0, c1) = h.pencere;
         let s = h.sayfa();
         let o = h.yakinlik;
+        let (dy, dx) = s.donuk;
         let mut sutunlar = Vec::new();
         let mut x = s.sutun_x(c0) * o;
         for c in c0..=c1 {
             let w = s.sutun_eni(c) * o;
-            sutunlar.push(HtBaslik { konum: x, boy: w, ad: sutun_adi(c).into(), secili: (sec.bas.sutun..=sec.son.sutun).contains(&c) });
+            if c >= dx {
+                sutunlar.push(HtBaslik { konum: x, boy: w, ad: sutun_adi(c).into(), secili: (sec.bas.sutun..=sec.son.sutun).contains(&c), sabit: false });
+            }
+            x += w;
+        }
+        // Dondurulmuş sütunların başlıkları görünüme sabit, en üstte.
+        let mut x = 0.0;
+        for c in 0..dx {
+            let w = s.sutun_eni(c) * o;
+            sutunlar.push(HtBaslik { konum: x, boy: w, ad: sutun_adi(c).into(), secili: (sec.bas.sutun..=sec.son.sutun).contains(&c), sabit: true });
             x += w;
         }
         let mut satirlar = Vec::new();
         let mut y = s.satir_y(r0) * o;
         for r in r0..=r1 {
             let w = s.satir_boyu(r) * o;
-            satirlar.push(HtBaslik { konum: y, boy: w, ad: (r + 1).to_string().into(), secili: (sec.bas.satir..=sec.son.satir).contains(&r) });
+            if r >= dy {
+                satirlar.push(HtBaslik { konum: y, boy: w, ad: (r + 1).to_string().into(), secili: (sec.bas.satir..=sec.son.satir).contains(&r), sabit: false });
+            }
+            y += w;
+        }
+        let mut y = 0.0;
+        for r in 0..dy {
+            let w = s.satir_boyu(r) * o;
+            satirlar.push(HtBaslik { konum: y, boy: w, ad: (r + 1).to_string().into(), secili: (sec.bas.satir..=sec.son.satir).contains(&r), sabit: true });
             y += w;
         }
         let ad = if sec == etkin_ar {
@@ -445,6 +725,81 @@ fn secimi_goster(ui: &Uygulama) {
     g.set_b_dolgu(st.dolgu.map_or(Color::from_argb_u8(0, 0, 0, 0), renk));
     g.set_ozet(ozet.into());
     g.set_pano_kutu(pano.unwrap_or(HtKutu { x: 0.0, y: 0.0, w: 0.0, h: 0.0, renk: Color::default() }));
+    // Doğrulama listesi düğmesi
+    let liste = hal(|h| liste_degerleri(h));
+    let bos = HtKutu { x: 0.0, y: 0.0, w: 0.0, h: 0.0, renk: Color::default() };
+    match liste {
+        Some(v) if tek => {
+            let o = hal(|h| h.yakinlik);
+            let k = (etkin.3).clamp(18.0 * o, 30.0 * o);
+            g.set_liste_dugme(HtKutu { x: etkin.0 + etkin.2 + 1.0, y: etkin.1 + etkin.3 - k, w: k, h: k, renk: Color::default() });
+            g.set_liste(model(v.iter().map(|d| SharedString::from(gorunus::bicimle(d, "").metin)).collect()));
+        }
+        _ => {
+            g.set_liste_dugme(bos);
+            g.set_liste(model(Vec::new()));
+        }
+    }
+}
+
+/// Etkin hücrenin doğrulama listesi (açılır listesi olan bir "list" kuralı varsa).
+fn liste_degerleri(h: &Hal) -> Option<Vec<Deger>> {
+    let s = h.sayfa();
+    let a = h.imlec;
+    let d = s.dogrulama.iter().find(|d| &*d.tur == "list" && d.acilir && d.araliklar.iter().any(|r| r.icinde(a)))?;
+    let mut v: Vec<Deger> = if let Some(e) = &d.formul {
+        h.kitap.ifade_listesi(h.kitap.etkin, a, e)
+    } else {
+        d.liste.iter().map(|m| match gorunus::sayi_tani(m) {
+            Some((n, _)) => Deger::Sayi(n),
+            None => Deger::Metin(m.clone()),
+        }).collect()
+    };
+    v.retain(|d| !matches!(d, Deger::Bos) && !matches!(d, Deger::Metin(m) if m.trim().is_empty()));
+    (!v.is_empty()).then_some(v)
+}
+
+fn liste_sec(ui: &Uygulama, i: usize) {
+    let ok = hal(|h| {
+        let Some(d) = liste_degerleri(h).and_then(|v| v.into_iter().nth(i)) else { return false };
+        let icerik = match d {
+            Deger::Sayi(n) => Icerik::Sayi(n),
+            Deger::Metin(m) => Icerik::Metin(m),
+            Deger::Mantik(b) => Icerik::Mantik(b),
+            Deger::Hata(e) => Icerik::Hata(e),
+            Deger::Bos => Icerik::Bos,
+        };
+        h.geri_kaydet();
+        let a = h.imlec;
+        hucreye_yaz(h, a, icerik, None);
+        true
+    });
+    if ok {
+        degisti(ui);
+    }
+}
+
+/// Noktadaki bağlantılı çizimin hedefi (üstteki önce).
+fn cizim_baglantisi(h: &Hal, x: f32, y: f32) -> Option<Rc<str>> {
+    let s = h.sayfa();
+    let (x, y) = (x / h.yakinlik, y / h.yakinlik);
+    s.cizimler.iter().rev().find_map(|c| {
+        let (cx, cy, cw, ch) = s.capa_kutusu(&c.capa);
+        (x >= cx && y >= cy && x <= cx + cw && y <= cy + ch).then(|| c.baglanti.clone()).flatten()
+    })
+}
+
+/// "#Sayfa!A1" kitap içinde gider, öbürleri tarayıcıda açılır.
+fn baglantiya_git(ui: &Uygulama, hedef: &str) {
+    if let Some(ic) = hedef.strip_prefix('#') {
+        ad_git(ui, ic);
+    } else if hedef.starts_with("http://") || hedef.starts_with("https://") || hedef.starts_with("mailto:") {
+        if let Err(e) = std::process::Command::new("xdg-open").arg(hedef).spawn() {
+            crate::bildir(ui, format!("Bağlantı açılamadı: {e}"));
+        }
+    } else {
+        crate::bildir(ui, format!("Bağlantı: {hedef}"));
+    }
 }
 
 fn sayi_bicimi_adi(k: &str) -> &'static str {
@@ -468,9 +823,48 @@ fn sayi_bicimi_adi(k: &str) -> &'static str {
 const UZUN_TARIH: &str = "d mmmm yyyy dddd";
 
 fn sayfalari_goster(ui: &Uygulama) {
-    let (adlar, etkin) = hal(|h| (h.kitap.sayfalar.iter().map(|s| SharedString::from(s.ad.as_str())).collect::<Vec<_>>(), h.kitap.etkin));
+    let (adlar, sekmeler, etkin, kilavuz) = hal(|h| {
+        let adlar = h.kitap.sayfalar.iter().map(|s| SharedString::from(s.ad.as_str())).collect::<Vec<_>>();
+        let sekmeler = h
+            .kitap
+            .sayfalar
+            .iter()
+            .enumerate()
+            .filter(|(i, s)| s.gizli == 0 || *i == h.kitap.etkin)
+            .map(|(i, s)| HtSekme { ad: s.ad.as_str().into(), renk: renk(s.sekme_rengi.unwrap_or(0)), renkli: s.sekme_rengi.is_some(), sira: i as i32 })
+            .collect::<Vec<_>>();
+        (adlar, sekmeler, h.kitap.etkin, h.sayfa().kilavuz)
+    });
     t(ui).set_sayfalar(model(adlar));
+    t(ui).set_sekmeler(model(sekmeler));
     t(ui).set_etkin_sayfa(etkin as i32);
+    t(ui).set_kilavuz(kilavuz);
+}
+
+/// Sayfanın açılıştaki sol üst hücresine kaydırır.
+fn sol_uste_git(ui: &Uygulama) {
+    let (x, y) = hal(|h| {
+        let s = h.sayfa();
+        let (x, y) = (s.sutun_x(s.sol_ust.sutun) * h.yakinlik, s.satir_y(s.sol_ust.satir) * h.yakinlik);
+        h.gorunum.0 = x;
+        h.gorunum.1 = y;
+        (x, y)
+    });
+    ciz(ui);
+    t(ui).set_kx(-x);
+    t(ui).set_ky(-y);
+}
+
+/// Etkin sayfanın görünüm durumunu (kaydırma, kılavuz) sayfaya yazar.
+fn gorunumu_sakla(ui: &Uygulama) {
+    let kilavuz = t(ui).get_kilavuz();
+    hal(|h| {
+        let (x, y) = (h.gorunum.0 / h.yakinlik, h.gorunum.1 / h.yakinlik);
+        let s = h.sayfa_mut();
+        let a = Adres::yeni(s.y_satir(y + 0.5), s.x_sutun(x + 0.5));
+        s.sol_ust = a;
+        s.kilavuz = kilavuz;
+    });
 }
 
 fn durumu_goster(ui: &Uygulama) {
@@ -493,25 +887,32 @@ fn degisti(ui: &Uygulama) {
 
 /// Etkin hücre görünür alana gelsin.
 fn gorunur_yap(ui: &Uygulama, a: Adres) {
-    let (x, y, w, hh, gx, gy, gw, gh) = hal(|h| {
+    let (x, y, w, hh, gx, gy, gw, gh, fw, fh, dsut, dsat) = hal(|h| {
         let (x, y, w, hh) = h.kutu(Aralik::tek(a));
         let (gx, gy, gw, gh) = h.gorunum;
-        (x, y, w, hh, gx, gy, gw, gh)
+        let (fw, fh) = h.donuk_boyu();
+        let (dy, dx) = h.sayfa().donuk;
+        (x, y, w, hh, gx, gy, gw, gh, fw, fh, a.sutun < dx, a.satir < dy)
     });
     if gw <= 0.0 {
         return;
     }
     let mut nx = gx;
     let mut ny = gy;
-    if x < gx {
-        nx = x;
-    } else if x + w > gx + gw {
-        nx = (x + w - gw).min(x);
+    // Dondurulmuş bölmedeki hücre hep görünür; öbürleri bölmenin altında kalmamalı.
+    if !dsut {
+        if x < gx + fw {
+            nx = (x - fw).max(0.0);
+        } else if x + w > gx + gw {
+            nx = (x + w - gw).min(x - fw).max(0.0);
+        }
     }
-    if y < gy {
-        ny = y;
-    } else if y + hh > gy + gh {
-        ny = (y + hh - gh).min(y);
+    if !dsat {
+        if y < gy + fh {
+            ny = (y - fh).max(0.0);
+        } else if y + hh > gy + gh {
+            ny = (y + hh - gh).min(y - fh).max(0.0);
+        }
     }
     if nx != gx || ny != gy {
         hal(|h| {
@@ -723,6 +1124,15 @@ fn bas(ui: &Uygulama, x: f32, y: f32, shift: bool, sag: bool) {
     if shift {
         let i = hal(|h| h.imlec);
         sec(ui, i, a);
+        return;
+    }
+    if let Some(hedef) = hal(|h| cizim_baglantisi(h, x, y)) {
+        baglantiya_git(ui, &hedef);
+        return;
+    }
+    if let Some(hedef) = hal(|h| h.sayfa().kopruler.get(&a).cloned()) {
+        sec(ui, a, a);
+        baglantiya_git(ui, &hedef);
         return;
     }
     let yeniden = hal(|h| h.imlec == a && h.secim() == h.sayfa().birlesik_aralik(a).unwrap_or(Aralik::tek(a)));
@@ -1794,6 +2204,7 @@ fn sayfa_sec(ui: &Uygulama, i: usize) {
     if hal(|h| h.duzen.is_some()) && !duzen_bitir(ui, 5) {
         return;
     }
+    gorunumu_sakla(ui);
     let ok = hal(|h| {
         if i >= h.kitap.sayfalar.len() {
             return false;
@@ -1807,15 +2218,7 @@ fn sayfa_sec(ui: &Uygulama, i: usize) {
     });
     if ok {
         sayfalari_goster(ui);
-        hal(|h| {
-            h.gorunum.0 = 0.0;
-            h.gorunum.1 = 0.0;
-        });
-        ciz(ui);
-        t(ui).set_kx(0.0);
-        t(ui).set_ky(0.0);
-        let a = hal(|h| h.imlec);
-        gorunur_yap(ui, a);
+        sol_uste_git(ui);
     }
 }
 
@@ -2080,15 +2483,12 @@ fn kitap_yukle(ui: &Uygulama, kitap: Kitap, yol: Option<PathBuf>) {
         h.uc = h.imlec;
         h.satir_say = 0;
         h.sutun_say = 0;
-        h.gorunum.0 = 0.0;
-        h.gorunum.1 = 0.0;
+        h.cizim_resimleri.clear();
     });
     let g = t(ui);
     g.set_duzenleniyor(false);
     sayfalari_goster(ui);
-    ciz(ui);
-    g.set_kx(0.0);
-    g.set_ky(0.0);
+    sol_uste_git(ui);
     durumu_goster(ui);
 }
 
@@ -2125,6 +2525,7 @@ pub fn sakla(ui: &Uygulama) -> Kayit {
     if hal(|h| h.duzen.is_some()) && !duzen_bitir(ui, 5) {
         duzen_bitir(ui, 0);
     }
+    gorunumu_sakla(ui);
     hal(|h| Kayit {
         kitap: std::mem::replace(&mut h.kitap, Kitap::yeni()),
         yol: h.yol.take(),
@@ -2195,6 +2596,7 @@ pub fn yola_kaydet(ui: &Uygulama, mut yol: PathBuf) -> bool {
         yol.set_extension("xlsx");
     }
     let uzanti = yol.extension().and_then(|e| e.to_str()).map(str::to_lowercase).unwrap_or_default();
+    gorunumu_sakla(ui);
     let sonuc: Result<Option<&str>, String> = hal(|h| {
         if uzanti == "csv" || uzanti == "tsv" {
             std::fs::write(&yol, csv::yaz(&h.kitap)).map_err(|e| e.to_string())?;
@@ -2255,6 +2657,7 @@ pub fn kur(ui: &Uygulama) {
             pano: None,
             surukleme: Surukleme::Yok,
             boyut_kaydedildi: false,
+            cizim_resimleri: HashMap::new(),
         })
     });
     let g = t(ui);
@@ -2281,6 +2684,9 @@ pub fn kur(ui: &Uygulama) {
         });
         if yeniden {
             ciz(&ui);
+        } else if hal(|h| h.sayfa().donuk != (0, 0)) {
+            // Dondurulmuş bölmedeki seçim görünüme sabit: kutusu yenilenir.
+            secimi_goster(&ui);
         }
     });
     bagla!(on_bas, |ui, x: f32, y: f32, shift: bool, sag: bool| bas(&ui, x, y, shift, sag));
@@ -2414,6 +2820,7 @@ pub fn kur(ui: &Uygulama) {
     bagla!(on_islev_ekle, |ui, ad: SharedString| islev_ekle(&ui, &ad));
     bagla!(on_yapistir, |ui, m: SharedString| yapistir(&ui, &m));
     bagla!(on_sayfa_sec, |ui, i: i32| sayfa_sec(&ui, i.max(0) as usize));
+    bagla!(on_liste_sec, |ui, i: i32| liste_sec(&ui, i.max(0) as usize));
     bagla!(on_sayfa_ekle, |ui| sayfa_ekle(&ui));
     bagla!(on_sayfa_adlandir, |ui, i: i32, ad: SharedString| sayfa_adlandir(&ui, i.max(0) as usize, &ad));
     bagla!(on_sayfa_sil, |ui, i: i32| sayfa_sil(&ui, i.max(0) as usize));

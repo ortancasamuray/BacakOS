@@ -51,6 +51,21 @@ impl Kitap {
         }
     }
 
+    /// `hucre`deymiş gibi bir ifadeyi hesaplar (koşullu biçim, doğrulama).
+    pub fn ifade_degeri(&self, sayfa: usize, hucre: Adres, e: &Ifade) -> Deger {
+        Hesap { kitap: self, sayfa, hucre }.skaler(e)
+    }
+
+    /// İfadenin değerleri düz liste olarak (aralık ya da dizi; doğrulama listesi).
+    pub fn ifade_listesi(&self, sayfa: usize, hucre: Adres, e: &Ifade) -> Vec<Deger> {
+        let h = Hesap { kitap: self, sayfa, hucre };
+        match h.arg(e) {
+            Arg::A(s, ar) => ar.hucreler().take(5000).map(|a| self.deger(s, a)).collect(),
+            Arg::Dizi(d) => d.iter().flatten().cloned().collect(),
+            Arg::D(d) => vec![d],
+        }
+    }
+
     /// Bütün formülleri baştan hesaplar (satır sırasıyla; zincirler derinleşmesin).
     pub fn yeniden_hesapla(&self) {
         self.onbellek.borrow_mut().clear();

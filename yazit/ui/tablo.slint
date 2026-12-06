@@ -28,6 +28,25 @@ export struct HtHucre {
     // 0 üst, 1 orta, 2 alt
     dikey: int,
     kaydir: bool,
+    girinti: length,
+}
+
+// Desen/degrade dolgusu ya da çizim (şekil, resim, grafik).
+export struct HtResim {
+    x: length,
+    y: length,
+    w: length,
+    h: length,
+    resim: image,
+    doseme: bool,
+}
+
+
+export struct HtSekme {
+    ad: string,
+    renk: color,
+    renkli: bool,
+    sira: int,
 }
 
 export struct HtKutu {
@@ -38,11 +57,27 @@ export struct HtKutu {
     renk: color,
 }
 
+export struct HtKatman {
+    hucreler: [HtHucre],
+    dolgular: [HtKutu],
+    desenler: [HtResim],
+    kenarlar: [HtKutu],
+    cizimler: [HtResim],
+    dikey: [length],
+    yatay: [length],
+    px: length,
+    py: length,
+    pw: length,
+    ph: length,
+}
+
 export struct HtBaslik {
     konum: length,
     boy: length,
     ad: string,
     secili: bool,
+    // Dondurulmuş satır/sütun: kaydırılmaz.
+    sabit: bool,
 }
 
 export struct HtIslev {
@@ -52,15 +87,16 @@ export struct HtIslev {
 
 export global Tablo {
     // ---- görünüm (içerik koordinatları)
-    in property <[HtHucre]> hucreler;
-    in property <[HtKutu]> dolgular;
-    in property <[HtKutu]> kenarlar;
-    in property <[length]> dikey-cizgiler;
-    in property <[length]> yatay-cizgiler;
-    in property <length> pencere-x;
-    in property <length> pencere-y;
-    in property <length> pencere-w;
-    in property <length> pencere-h;
+    in property <HtKatman> ana;
+    // Dondurulmuş bölmeler ve boyları (içerik pikseli; 0 = yok).
+    in property <HtKatman> ust;
+    in property <HtKatman> sol;
+    in property <HtKatman> kose;
+    in property <length> donuk-w;
+    in property <length> donuk-h;
+    // Doğrulama listesi: etkin hücredeki açılır düğme (w = 0 yok) ve değerler.
+    in property <HtKutu> liste-dugme;
+    in property <[string]> liste;
     in property <[HtBaslik]> sutunlar;
     in property <[HtBaslik]> satirlar;
     in property <length> icerik-en: 2000px;
@@ -97,6 +133,8 @@ export global Tablo {
     in-out property <string> ad-kutusu;
     // ---- sayfalar
     in property <[string]> sayfalar;
+    // Görünen sekmeler (gizli sayfalar yok); sira kitaptaki sıra.
+    in property <[HtSekme]> sekmeler;
     in property <int> etkin-sayfa;
     // ---- durum çubuğu
     in property <string> ozet;
@@ -143,6 +181,7 @@ export global Tablo {
     callback islev-ekle(string);
     callback yapistir(string);
     callback sayfa-sec(int);
+    callback liste-sec(int);
     callback sayfa-ekle();
     callback sayfa-adlandir(int, string);
     callback sayfa-sil(int);
@@ -165,6 +204,8 @@ global TabloRenk {
 component SayfaSekmesi inherits Rectangle {
     in property <string> metin;
     in property <bool> secili;
+    in property <bool> renkli;
+    in property <color> renk;
     callback tiklandi();
     height: 36px;
     min-width: max(72px, yazi.preferred-width + 28px);
@@ -180,6 +221,14 @@ component SayfaSekmesi inherits Rectangle {
         font-weight: root.secili ? 700 : 400;
         horizontal-alignment: center;
         vertical-alignment: center;
+    }
+    if root.renkli: Rectangle {
+        y: 2px;
+        x: 6px;
+        width: parent.width - 12px;
+        height: 4px;
+        border-radius: 2px;
+        background: root.renk;
     }
     if root.secili: Rectangle {
         y: parent.height - 3px;
@@ -242,6 +291,103 @@ component CubukGirdi inherits Rectangle {
     }
 }
 
+// Izgaranın bir katmanı: kılavuz çizgileri, dolgular, kenarlar, hücre yazıları, çizimler.
+// Ana alan ve dondurulmuş bölmeler (üst, sol, köşe) aynı bileşeni kullanır.
+component IzgaraKatmani inherits Rectangle {
+    in property <HtKatman> k;
+    // Kılavuz çizgileri
+    if Tablo.kilavuz: Rectangle {
+        for x in root.k.dikey: Rectangle {
+            x: x;
+            y: root.k.py;
+            width: 1px;
+            height: root.k.ph;
+            background: #dadcdf;
+        }
+        for y in root.k.yatay: Rectangle {
+            x: root.k.px;
+            y: y;
+            width: root.k.pw;
+            height: 1px;
+            background: #dadcdf;
+        }
+    }
+    for k in root.k.dolgular: Rectangle {
+        x: k.x;
+        y: k.y;
+        width: k.w;
+        height: k.h;
+        background: k.renk;
+    }
+    for d in root.k.desenler: Image {
+        x: d.x;
+        y: d.y;
+        width: d.w;
+        height: d.h;
+        source: d.resim;
+        image-fit: fill;
+        horizontal-tiling: d.doseme ? ImageTiling.repeat : ImageTiling.none;
+        vertical-tiling: d.doseme ? ImageTiling.repeat : ImageTiling.none;
+    }
+    for k in root.k.kenarlar: Rectangle {
+        x: k.x;
+        y: k.y;
+        width: k.w;
+        height: k.h;
+        background: k.renk;
+    }
+    for h in root.k.hucreler: Rectangle {
+        x: h.x;
+        y: h.y;
+        width: h.w;
+        height: h.h;
+        clip: true;
+        // Sığmayan metin hizalamaya göre taşar (sağa hizalıda sonu görünür).
+        Text {
+            property <length> ic-en: parent.width - 6px * Tablo.yakinlik - h.girinti;
+            property <length> tam-en: h.kaydir ? self.ic-en : max(self.ic-en, self.min-width);
+            x: h.yatay == 0 || h.kaydir ? 3px * Tablo.yakinlik + (h.yatay == 2 ? 0px : h.girinti) : h.yatay == 1 ? (parent.width - self.tam-en) / 2 : parent.width - 3px * Tablo.yakinlik - h.girinti - self.tam-en;
+            y: 1px;
+            width: self.tam-en;
+            height: parent.height - 2px;
+            text: h.metin;
+            color: h.renk;
+            font-size: h.boyut;
+            font-weight: h.kalin ? 700 : 400;
+            font-italic: h.italik;
+            font-family: h.aile;
+            wrap: h.kaydir ? word-wrap : no-wrap;
+            horizontal-alignment: h.yatay == 0 ? left : h.yatay == 1 ? center : right;
+            vertical-alignment: h.dikey == 0 ? top : h.dikey == 1 ? center : bottom;
+        }
+        if h.alti: Rectangle {
+            x: h.yatay == 0 ? 3px : h.yatay == 1 ? (parent.width - min(parent.width - 6px, h.metin.character-count * h.boyut * 0.52)) / 2 : parent.width - 3px - min(parent.width - 6px, h.metin.character-count * h.boyut * 0.52);
+            y: h.dikey == 2 ? parent.height - 3px : h.dikey == 1 ? (parent.height + h.boyut) / 2 : h.boyut * 1.25;
+            width: min(parent.width - 6px, h.metin.character-count * h.boyut * 0.52);
+            height: max(1px, h.boyut / 14);
+            background: h.renk;
+        }
+        if h.ustu: Rectangle {
+            x: h.yatay == 0 ? 3px : h.yatay == 1 ? (parent.width - min(parent.width - 6px, h.metin.character-count * h.boyut * 0.52)) / 2 : parent.width - 3px - min(parent.width - 6px, h.metin.character-count * h.boyut * 0.52);
+            y: h.dikey == 2 ? parent.height - h.boyut * 0.6 : h.dikey == 1 ? parent.height / 2 : h.boyut * 0.7;
+            width: min(parent.width - 6px, h.metin.character-count * h.boyut * 0.52);
+            height: max(1px, h.boyut / 14);
+            background: h.renk;
+        }
+    }
+
+    // Çizimler (şekil, resim, grafik)
+    for c in root.k.cizimler: Image {
+        x: c.x;
+        y: c.y;
+        width: c.w;
+        height: c.h;
+        source: c.resim;
+        image-fit: fill;
+    }
+
+}
+
 export component HesapTablosu inherits Rectangle {
     in property <bool> cubuk-altta;
     callback cubuk-konum(bool);
@@ -253,11 +399,38 @@ export component HesapTablosu inherits Rectangle {
     property <length> cubuk-boy: root.belge-boy + root.sekme-boy + root.serit-boy;
     property <length> formul-boy: 52px;
     property <length> sekmeler-boy: 44px;
+
+    property <length> etkin-sekme-x;
+    property <length> etkin-sekme-w;
+    function sekme-bildir(secili: bool, x: length, w: length) {
+        if (secili) {
+            root.etkin-sekme-x = x;
+            root.etkin-sekme-w = w;
+            sekme-zamanlayici.running = false;
+            sekme-zamanlayici.running = true;
+        }
+    }
+    sekme-zamanlayici := Timer {
+        interval: 40ms;
+        running: false;
+        triggered => {
+            self.running = false;
+            if (sekme-kaydir.width > 0) {
+                if (root.etkin-sekme-x + sekme-kaydir.content-x < 0) {
+                    sekme-kaydir.content-x = min(0px, -root.etkin-sekme-x + 8px);
+                } else if (root.etkin-sekme-x + root.etkin-sekme-w + sekme-kaydir.content-x > sekme-kaydir.width) {
+                    sekme-kaydir.content-x = max(sekme-kaydir.width - sekme-kaydir.content-width, sekme-kaydir.width - root.etkin-sekme-x - root.etkin-sekme-w - 8px);
+                }
+            }
+        }
+    }
     property <length> durum-boy: 28px;
     property <length> izgara-y: (root.cubuk-altta ? 0px : root.cubuk-boy) + root.formul-boy;
     property <length> izgara-h: root.height - root.cubuk-boy - root.formul-boy - root.sekmeler-boy - root.durum-boy;
 
     property <length> sayfa-menu-x;
+    property <length> liste-x;
+    property <length> liste-y;
     property <length> baglam-x;
     property <length> baglam-y;
     init => { izgara-odak.focus(); }
@@ -535,9 +708,9 @@ export component HesapTablosu inherits Rectangle {
             background: #f3f3f3;
             clip: true;
             for b[i] in Tablo.sutunlar: Rectangle {
-                x: b.konum + Tablo.kx;
+                x: b.sabit ? b.konum : b.konum + Tablo.kx;
                 width: b.boy;
-                background: b.secili ? #d3e3f8 : transparent;
+                background: b.secili ? #d3e3f8 : #f3f3f3;
                 Rectangle { x: parent.width - 1px; width: 1px; background: #c8c8c8; }
                 Rectangle { y: parent.height - (b.secili ? 3px : 1px); height: b.secili ? 3px : 1px; background: b.secili ? BacakTema.vurgu : #c8c8c8; }
                 Text {
@@ -587,9 +760,9 @@ export component HesapTablosu inherits Rectangle {
             background: #f3f3f3;
             clip: true;
             for b[i] in Tablo.satirlar: Rectangle {
-                y: b.konum + Tablo.ky;
+                y: b.sabit ? b.konum : b.konum + Tablo.ky;
                 height: b.boy;
-                background: b.secili ? #d3e3f8 : transparent;
+                background: b.secili ? #d3e3f8 : #f3f3f3;
                 Rectangle { y: parent.height - 1px; height: 1px; background: #c8c8c8; }
                 Rectangle { x: parent.width - (b.secili ? 3px : 1px); width: b.secili ? 3px : 1px; background: b.secili ? BacakTema.vurgu : #c8c8c8; }
                 Text {
@@ -675,75 +848,38 @@ export component HesapTablosu inherits Rectangle {
                 width: Tablo.icerik-en;
                 height: Tablo.icerik-boy;
 
-                // Kılavuz çizgileri
-                if Tablo.kilavuz: Rectangle {
-                    for x in Tablo.dikey-cizgiler: Rectangle {
-                        x: x;
-                        y: Tablo.pencere-y;
-                        width: 1px;
-                        height: Tablo.pencere-h;
-                        background: #dadcdf;
-                    }
-                    for y in Tablo.yatay-cizgiler: Rectangle {
-                        x: Tablo.pencere-x;
-                        y: y;
-                        width: Tablo.pencere-w;
-                        height: 1px;
-                        background: #dadcdf;
-                    }
-                }
-                for k in Tablo.dolgular: Rectangle {
-                    x: k.x;
-                    y: k.y;
-                    width: k.w;
-                    height: k.h;
-                    background: k.renk;
-                }
-                for k in Tablo.kenarlar: Rectangle {
-                    x: k.x;
-                    y: k.y;
-                    width: k.w;
-                    height: k.h;
-                    background: k.renk;
-                }
-                for h in Tablo.hucreler: Rectangle {
-                    x: h.x;
-                    y: h.y;
-                    width: h.w;
-                    height: h.h;
+                IzgaraKatmani { k: Tablo.ana; }
+                // Dondurulmuş bölmeler: görünümün üstüne/soluna sabit, altlarını örter.
+                if Tablo.donuk-h > 0: Rectangle {
+                    x: 0;
+                    y: -Tablo.ky;
+                    width: Tablo.icerik-en;
+                    height: Tablo.donuk-h;
                     clip: true;
-                    // Sığmayan metin hizalamaya göre taşar (sağa hizalıda sonu görünür).
-                    Text {
-                        property <length> ic-en: parent.width - 6px * Tablo.yakinlik;
-                        property <length> tam-en: h.kaydir ? self.ic-en : max(self.ic-en, self.min-width);
-                        x: h.yatay == 0 || h.kaydir ? 3px * Tablo.yakinlik : h.yatay == 1 ? (parent.width - self.tam-en) / 2 : parent.width - 3px * Tablo.yakinlik - self.tam-en;
-                        y: 1px;
-                        width: self.tam-en;
-                        height: parent.height - 2px;
-                        text: h.metin;
-                        color: h.renk;
-                        font-size: h.boyut;
-                        font-weight: h.kalin ? 700 : 400;
-                        font-italic: h.italik;
-                        font-family: h.aile;
-                        wrap: h.kaydir ? word-wrap : no-wrap;
-                        horizontal-alignment: h.yatay == 0 ? left : h.yatay == 1 ? center : right;
-                        vertical-alignment: h.dikey == 0 ? top : h.dikey == 1 ? center : bottom;
-                    }
-                    if h.alti: Rectangle {
-                        x: h.yatay == 0 ? 3px : h.yatay == 1 ? (parent.width - min(parent.width - 6px, h.metin.character-count * h.boyut * 0.52)) / 2 : parent.width - 3px - min(parent.width - 6px, h.metin.character-count * h.boyut * 0.52);
-                        y: h.dikey == 2 ? parent.height - 3px : h.dikey == 1 ? (parent.height + h.boyut) / 2 : h.boyut * 1.25;
-                        width: min(parent.width - 6px, h.metin.character-count * h.boyut * 0.52);
-                        height: max(1px, h.boyut / 14);
-                        background: h.renk;
-                    }
-                    if h.ustu: Rectangle {
-                        x: h.yatay == 0 ? 3px : h.yatay == 1 ? (parent.width - min(parent.width - 6px, h.metin.character-count * h.boyut * 0.52)) / 2 : parent.width - 3px - min(parent.width - 6px, h.metin.character-count * h.boyut * 0.52);
-                        y: h.dikey == 2 ? parent.height - h.boyut * 0.6 : h.dikey == 1 ? parent.height / 2 : h.boyut * 0.7;
-                        width: min(parent.width - 6px, h.metin.character-count * h.boyut * 0.52);
-                        height: max(1px, h.boyut / 14);
-                        background: h.renk;
-                    }
+                    background: #ffffff;
+                    IzgaraKatmani { k: Tablo.ust; }
+                    Rectangle { y: parent.height - 1px; height: 1px; background: #9aa3ae; }
+                }
+                if Tablo.donuk-w > 0: Rectangle {
+                    x: -Tablo.kx;
+                    y: 0;
+                    width: Tablo.donuk-w;
+                    height: Tablo.icerik-boy;
+                    clip: true;
+                    background: #ffffff;
+                    IzgaraKatmani { k: Tablo.sol; }
+                    Rectangle { x: parent.width - 1px; width: 1px; background: #9aa3ae; }
+                }
+                if Tablo.donuk-h > 0 && Tablo.donuk-w > 0: Rectangle {
+                    x: -Tablo.kx;
+                    y: -Tablo.ky;
+                    width: Tablo.donuk-w;
+                    height: Tablo.donuk-h;
+                    clip: true;
+                    background: #ffffff;
+                    IzgaraKatmani { k: Tablo.kose; }
+                    Rectangle { y: parent.height - 1px; height: 1px; background: #9aa3ae; }
+                    Rectangle { x: parent.width - 1px; width: 1px; background: #9aa3ae; }
                 }
 
                 // Kesilen/kopyalanan aralık
@@ -804,6 +940,31 @@ export component HesapTablosu inherits Rectangle {
                         if (self.pressed) { Tablo.surukle(self.mouse-x, self.mouse-y); }
                     }
                     double-clicked => { Tablo.cift(self.mouse-x, self.mouse-y); }
+                }
+
+                // Doğrulama listesi düğmesi (etkin hücrenin sağında)
+                if Tablo.liste-dugme.w > 0 && !Tablo.duzenleniyor: Rectangle {
+                    x: Tablo.liste-dugme.x;
+                    y: Tablo.liste-dugme.y;
+                    width: Tablo.liste-dugme.w;
+                    height: Tablo.liste-dugme.h;
+                    background: liste-dokunus.pressed ? #d0d7e2 : #f3f4f6;
+                    border-width: 1px;
+                    border-color: #9aa3ae;
+                    Text {
+                        text: "▾";
+                        color: #374151;
+                        font-size: min(parent.height * 0.7, 20px);
+                        horizontal-alignment: center;
+                        vertical-alignment: center;
+                    }
+                    liste-dokunus := TouchArea {
+                        clicked => {
+                            root.liste-x = self.absolute-position.x - root.absolute-position.x + self.width;
+                            root.liste-y = self.absolute-position.y - root.absolute-position.y + self.height;
+                            liste-menu.show();
+                        }
+                    }
                 }
 
                 // Hücrede düzenleme kutusu
@@ -911,15 +1072,23 @@ export component HesapTablosu inherits Rectangle {
                 sekme-satiri := HorizontalLayout {
                     spacing: 4px;
                     alignment: start;
-                    for s[i] in Tablo.sayfalar: SayfaSekmesi {
-                        metin: s;
-                        secili: i == Tablo.etkin-sayfa;
+                    for s in Tablo.sekmeler: SayfaSekmesi {
+                        metin: s.ad;
+                        renkli: s.renkli;
+                        renk: s.renk;
+                        secili: s.sira == Tablo.etkin-sayfa;
+                        // Etkin sekme (bağlantıyla geçişte de) görünür alana kayar; yerleşim
+                        // bitince (zamanlayıcıyla) uygulanır.
+                        init => { root.sekme-bildir(self.secili, self.x, self.width); }
+                        changed secili => { root.sekme-bildir(self.secili, self.x, self.width); }
+                        changed x => { root.sekme-bildir(self.secili, self.x, self.width); }
+                        changed width => { root.sekme-bildir(self.secili, self.x, self.width); }
                         tiklandi => {
-                            if (i == Tablo.etkin-sayfa) {
+                            if (s.sira == Tablo.etkin-sayfa) {
                                 root.sayfa-menu-x = self.absolute-position.x - root.absolute-position.x;
                                 sayfa-menu.show();
                             } else {
-                                Tablo.sayfa-sec(i);
+                                Tablo.sayfa-sec(s.sira);
                                 izgara-odak.focus();
                             }
                         }
@@ -1162,6 +1331,41 @@ export component HesapTablosu inherits Rectangle {
                                 Tablo.islev-ekle(f.ad);
                                 islev-menu.close();
                             }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    liste-menu := PopupWindow {
+        width: 280px;
+        height: min(Tablo.liste.length * 44px + 8px, 360px);
+        x: max(4px, min(root.liste-x - self.width, root.width - self.width - 4px));
+        y: root.liste-y + self.height + 4px > root.height ? max(4px, root.liste-y - self.height - 40px) : root.liste-y + 2px;
+        AcilirKart {
+            ListView {
+                x: 4px;
+                y: 4px;
+                width: parent.width - 8px;
+                height: parent.height - 8px;
+                for d[i] in Tablo.liste: Rectangle {
+                    height: 44px;
+                    background: liste-satir.has-hover ? BacakTema.yuzey2 : transparent;
+                    border-radius: 6px;
+                    Text {
+                        x: 12px;
+                        width: parent.width - 24px;
+                        text: d;
+                        color: BacakTema.metin;
+                        vertical-alignment: center;
+                        overflow: elide;
+                    }
+                    liste-satir := TouchArea {
+                        clicked => {
+                            Tablo.liste-sec(i);
+                            liste-menu.close();
+                            izgara-odak.focus();
                         }
                     }
                 }

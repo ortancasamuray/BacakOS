@@ -468,7 +468,7 @@ impl Okuyucu<'_> {
         for (i, (a, v)) in adlar.into_iter().zip(degerler).enumerate() {
             let o = st.coz("chart", seri_dugumleri.get(i).and_then(|s| oz(*s, "style-name")));
             let rk = if tur == GrafikTur::Cizgi { o.get("g:stroke-color").or(o.get("g:fill-color")) } else { o.get("g:fill-color") };
-            seriler.push(Seri { ad: a, degerler: v, renk: rk.and_then(|r| renk(r)).unwrap_or(GRAFIK_RENKLERI[i % GRAFIK_RENKLERI.len()]) });
+            seriler.push(Seri { ad: a, degerler: v, renk: rk.and_then(|r| renk(r)).unwrap_or(GRAFIK_RENKLERI[i % GRAFIK_RENKLERI.len()]), tur: None });
         }
         let mut dilim_renkleri = Vec::new();
         if let Some(s0) = seri_dugumleri.first() {

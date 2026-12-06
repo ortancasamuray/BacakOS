@@ -1,6 +1,6 @@
 # Yazıt — geliştirme durumu
 
-Son güncelleme: 2026-12-05
+Son güncelleme: 2026-12-06
 
 ## Nereden geldi
 
@@ -240,6 +240,43 @@ Euro-Office'teki Tasarım sekmesi örnek alındı.
   text/plain); ZIP açıklaması büyüyünce (~500 bayt) LibreOffice belgeyi açmıyor. Açarken
   doğrulanır; Yazıt'ın kaynak paketinden eski imza ayıklanır. Şifreleme imzadan sonra.
 
+## Hesap Tablosu, XLSX uyumluluğu (0.1.0-26)
+
+Örnek: `Bilisimle-Kisisel-Gelir-Gider-Borc-Takip-Programi-v2026-1.xlsx` (47 sayfa, şekiller,
+simgeler, grafik, koşullu biçim, açılır listeler); ölçüt Euro-Office görünüşü.
+
+- Okuma: sütun eni Excel gibi (`w*7` piksel, `baseColWidth`), desenli (18 desen) ve degrade
+  (doğrusal/yol) dolgular, `dxf` farkları, girinti, sığdır, metin açısı (okunur, çizilmez),
+  satır/sütun biçemi, sekme rengi, gizli sayfa, kılavuz çizgisi kapalı, sol üst hücre,
+  etkin bölmenin seçimi, köprüler, çizimler (`xl/drawings`: şekil, resim, grafik; DrawingML
+  `sunum::pptx::XlsxPaket` ile, çizim `sunum::ciz` ile). Grafik çerçevesinin boyu 0'sa
+  çapa kutusuna ölçeklenir.
+- `kosul.rs`: koşullu biçim (değer, formül, metin, boş/hata, ortalama, ilk n, yinelenen,
+  renk ölçeği). `katman.rs`: desen/degrade/çizim resimleri, önbellekli.
+- Doğrulama listeleri: seçili hücrede açılır düğme + liste. Şekil/hücre köprüsü
+  (`#Sayfa!A1` → sayfaya git, URL → `xdg-open`).
+- Dondurulmuş bölmeler: `IzgaraKatmani` bileşeni ana alan + üst/sol/köşe bölmesinde;
+  başlıklar `sabit`, dokunuş ve görünür yapma bölmeyi hesaba katar.
+- Kaydetme özgün paketi korur (`yaz_korumali`): yalnız hücreler, `cols`, birleşikler,
+  görünüm, `styles.xml`'e eklenen yeni biçemler (değişmemiş biçem kendi `xf`'iyle; kilit
+  korunur), paylaşılan metinler (zengin metin özgün XML'iyle), sayfa listesi ve tanımlı
+  adların sayfa sırası yeniden yazılır; `calcChain` silinir, `fullCalcOnLoad`. Çizim,
+  grafik, koşullu biçim, doğrulama, koruma… olduğu gibi kalır. Yeni dosyada eski yazıcı.
+- Doğrulandı: değiştirmeden kaydetmede `styles.xml` bayt bayt aynı, hücre biçem eşlemesi
+  birebir, 24 321 formül yeniden okununca aynı sonuç (`formul_karsilastir`); düzenleyip
+  kaydetme (biçem, yeni/silinen/adı değişen sayfa, `duzenleyip_kaydet`) Euro-Office'te açıldı.
+- Birleşik grafik: `Seri.tur` (grafikten farklıysa); sütun seriler önce, çizgiler üstte.
+  Seri rengi degradeden (orta renk) ya da temanın accentN'inden.
+- Metin açısı: 1–180 açılar `katman::egik_yazi` (yazı resmi döndürülür, önbellekli),
+  255 harfler alt alta. Veri çubuğu: `Kosullar::cubuk`, en kısa %10 en uzun %90, eksi
+  değerde sıfır ekseni ve kırmızı; renkten açığa degrade.
+- Şekil degradesi: `Nesne.degrade` (`sunum::model::Degrade`), doğrusal/merkezden; şeklin
+  kendi `gradFill`'i ya da temanın `fillRef` dolgu stili (`phClr` = stil rengi). Sunum
+  bölümünde de çizilir; kaydederken `dolgu` (ortalama/stil rengi) yazılır.
+- Sekme çubuğu etkin sekmeye kayar (yerleşimden sonra, zamanlayıcıyla).
+- Eksikler: otomatik süzgeç (`autoFilter`) düğmeleri ve süzme yok; ikincil değer ekseni
+  yok (birleşik grafik tek eksende).
+
 ## Yapay Zekâ (0.1.0-25)
 
 - `src/zeka/`: `saglayici.rs` (Ollama `/api/chat` NDJSON + `think:false`; OpenAI uyumlu SSE;
@@ -372,7 +409,7 @@ Euro-Office'teki Tasarım sekmesi örnek alındı.
   özeti, kalın/dolgu, sütun boyutlama, işlev listesi, aşağı doldur, xlsx kaydet/aç gidiş-dönüş,
   sayfa ekleme/menü, Metin ⇄ Hesap Tablosu geçişi, geri al. Excel/LibreOffice Calc ile açma
   denenmedi (yerelde Calc yok); XML geçerliliği denetlendi.
-- Sıradaki: ODS, dondurulmuş bölme gösterimi, parolalı XLSX, grafikler.
+- Sıradaki: ODS, parolalı XLSX.
 
 ## Dosya penceresi (0.1.0-18)
 

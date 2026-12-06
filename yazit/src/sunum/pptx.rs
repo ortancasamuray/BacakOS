@@ -119,10 +119,12 @@ struct Tema {
     baslik_font: Option<Rc<str>>,
     govde_font: Option<Rc<str>>,
     cizgi_kalinliklari: Vec<i64>,
+    /// Temanın XML'i: `fillRef` dolgu stilleri (degradeler) gerektiğinde buradan okunur.
+    xml: Rc<str>,
 }
 
 fn tema_oku(x: &str) -> Tema {
-    let mut t = Tema::default();
+    let mut t = Tema { xml: x.into(), ..Tema::default() };
     let Ok(d) = Document::parse(x) else { return t };
     if let Some(cs) = d.descendants().find(|n| n.tag_name().name() == "clrScheme") {
         for c in cs.children().filter(Node::is_element) {
@@ -274,6 +276,8 @@ struct Baglam<'a> {
     uyarilar: &'a mut Vec<String>,
     /// Okunan her nesnenin `cNvPr id`si (çıktıyla aynı sırada; animasyon hedefleri için).
     kimlikler: Vec<u32>,
+    /// Son `dolgu` çağrısının degradesi.
+    son_degrade: Option<Rc<Degrade>>,
 }
 
 /// Elemanın kendi `cNvPr id`si.
@@ -434,6 +438,11 @@ fn zamanlama_oku(kok: Node) -> Vec<(u32, Anim)> {
 impl Baglam<'_> {
     fn renk(&self, n: Node, ph: Option<u32>) -> Option<u32> {
         temel_renk(n, &self.tema.renkler, self.harita, ph)
+    }
+
+    /// Temanın `i`. vurgu rengi (accent1–6, döngülü): grafik serilerinin varsayılanı.
+    fn vurgu(&self, i: usize) -> Option<u32> {
+        self.tema.renkler.get(&format!("accent{}", i % 6 + 1)).copied()
     }
 
     fn font(&self, ad: &str) -> Option<Rc<str>> {
@@ -679,12 +688,35 @@ impl Baglam<'_> {
         Resim::yeni(bayt.clone())
     }
 
+    /// `a:gradFill` → degrade.
+    fn degrade(&self, c: Node) -> Option<Degrade> {
+        self.degrade_ph(c, None)
+    }
+
+    /// `ph`: tema stilinin yer tutucu rengi (`phClr`).
+    fn degrade_ph(&self, c: Node, ph: Option<u32>) -> Option<Degrade> {
+        let mut duraklar: Vec<(f64, u32)> = c
+            .descendants()
+            .filter(|n| n.tag_name().name() == "gs")
+            .filter_map(|g| Some((sayi::<f64>(g, "pos").unwrap_or(0.0) / 100_000.0, self.renk(g, ph)?)))
+            .collect();
+        if duraklar.is_empty() {
+            return None;
+        }
+        duraklar.sort_by(|a, b| a.0.total_cmp(&b.0));
+        let yol = cocuk(c, "path").is_some();
+        let aci = cocuk(c, "lin").and_then(|l| sayi::<f64>(l, "ang")).unwrap_or(if yol { 0.0 } else { 5_400_000.0 }) / 60_000.0;
+        Some(Degrade { aci, yol, duraklar })
+    }
+
     fn dolgu(&mut self, p: &ParcaBaglami, sppr: Node, stil_dolgu: Option<u32>) -> (Option<u32>, Option<Rc<Resim>>, bool) {
+        self.son_degrade = None;
         for c in sppr.children().filter(Node::is_element) {
             match c.tag_name().name() {
                 "noFill" => return (None, None, true),
                 "solidFill" => return (self.renk(c, None), None, true),
                 "gradFill" => {
+                    self.son_degrade = self.degrade(c).map(Rc::new);
                     // İlk ve son durağın ortalaması.
                     let duraklar: Vec<u32> = c.descendants().filter(|n| n.tag_name().name() == "gs").filter_map(|g| self.renk(g, None)).collect();
                     let r = match (duraklar.first(), duraklar.last()) {
@@ -718,6 +750,19 @@ impl Baglam<'_> {
             Some(r) => Some((r, w)),
             None => stil.map(|(r, _)| (r, w)),
         }
+    }
+
+    /// `p:style` `fillRef` temanın degrade dolgu stilini gösteriyorsa o degrade.
+    fn stil_degradesi(&self, sp: Node, ph: u32) -> Option<Degrade> {
+        let f = cocuk(cocuk(sp, "style")?, "fillRef")?;
+        let idx = sayi::<usize>(f, "idx")?;
+        if !(1..1000).contains(&idx) {
+            return None;
+        }
+        let d = Document::parse(&self.tema.xml).ok()?;
+        let liste = d.descendants().find(|n| n.tag_name().name() == "fillStyleLst")?;
+        let st = liste.children().filter(Node::is_element).nth(idx - 1)?;
+        (st.tag_name().name() == "gradFill").then(|| self.degrade_ph(st, Some(ph))).flatten()
     }
 
     /// `p:style` başvuruları: (dolgu, çizgi, yazı rengi).
@@ -907,9 +952,14 @@ impl Baglam<'_> {
         } else {
             Tur::Sekil(geo.as_str().into())
         };
-        let (dolgu, dolgu_resmi, _) = self.dolgu(p, sppr, stil_dolgu);
+        let (dolgu, dolgu_resmi, acik) = self.dolgu(p, sppr, stil_dolgu);
+        let mut degrade = self.son_degrade.take();
+        if !acik && dolgu.is_some() {
+            degrade = self.stil_degradesi(sp, dolgu.unwrap_or(0)).map(Rc::new);
+        }
         let cizgi = self.cizgi(sppr, stil_cizgi.or(if cizgi_mi { Some((0, 12_700)) } else { None }));
         let mut n = Nesne::yeni(tur, x, y, w, h);
+        n.degrade = degrade;
         n.don = don;
         n.yatay_cevir = yc;
         n.dikey_cevir = dc;
@@ -1086,21 +1136,27 @@ impl Baglam<'_> {
         let kok = d.root_element();
         let chart = cocuk(kok, "chart")?;
         let alan = cocuk(chart, "plotArea")?;
-        let (tur, govde) = alan.children().filter(Node::is_element).find_map(|c| {
-            let t = match c.tag_name().name() {
-                "barChart" | "bar3DChart" => {
-                    if cocuk(c, "barDir").and_then(|b| b.attribute("val")) == Some("bar") {
-                        GrafikTur::Cubuk
-                    } else {
-                        GrafikTur::Sutun
+        // Birleşik grafik: her tür öğesi kendi serilerini getirir; ilki grafiğin türü.
+        let govdeler: Vec<(GrafikTur, Node)> = alan
+            .children()
+            .filter(Node::is_element)
+            .filter_map(|c| {
+                let t = match c.tag_name().name() {
+                    "barChart" | "bar3DChart" => {
+                        if cocuk(c, "barDir").and_then(|b| b.attribute("val")) == Some("bar") {
+                            GrafikTur::Cubuk
+                        } else {
+                            GrafikTur::Sutun
+                        }
                     }
-                }
-                "lineChart" | "line3DChart" | "areaChart" | "area3DChart" | "scatterChart" | "radarChart" | "stockChart" => GrafikTur::Cizgi,
-                "pieChart" | "pie3DChart" | "doughnutChart" | "ofPieChart" => GrafikTur::Pasta,
-                _ => return None,
-            };
-            Some((t, c))
-        })?;
+                    "lineChart" | "line3DChart" | "areaChart" | "area3DChart" | "scatterChart" | "radarChart" | "stockChart" => GrafikTur::Cizgi,
+                    "pieChart" | "pie3DChart" | "doughnutChart" | "ofPieChart" => GrafikTur::Pasta,
+                    _ => return None,
+                };
+                Some((t, c))
+            })
+            .collect();
+        let tur = govdeler.first()?.0;
         let noktalar = |n: Option<Node>| -> Vec<String> {
             let Some(n) = n else { return Vec::new() };
             let say = n.descendants().find(|d| d.tag_name().name() == "ptCount").and_then(|c| sayi::<usize>(c, "val")).unwrap_or(0);
@@ -1120,13 +1176,16 @@ impl Baglam<'_> {
         let mut seriler = Vec::new();
         let mut kategoriler = Vec::new();
         let mut dilim_renkleri = Vec::new();
-        for (si, ser) in cocuklar(govde, "ser").enumerate() {
+        let tum_seriler: Vec<(GrafikTur, Node)> = govdeler.iter().flat_map(|(t, g)| cocuklar(*g, "ser").map(move |s| (*t, s))).collect();
+        for (si, (seri_turu, ser)) in tum_seriler.into_iter().enumerate() {
             let ad = cocuk(ser, "tx").map(|t| t.descendants().filter(|n| matches!(n.tag_name().name(), "v" | "t")).filter_map(|n| n.text()).collect::<String>()).unwrap_or_else(|| format!("Seri {}", si + 1));
             let sppr = cocuk(ser, "spPr");
+            // Düz renk, degradenin orta rengi ya da çizgi rengi.
             let renk = sppr
-                .and_then(|s| cocuk(s, "solidFill").or_else(|| cocuk(s, "ln").and_then(|l| cocuk(l, "solidFill"))))
-                .and_then(|f| self.renk(f, None))
-                .unwrap_or(GRAFIK_RENKLERI[si % GRAFIK_RENKLERI.len()]);
+                .and_then(|s| {
+                    cocuk(s, "solidFill").and_then(|f| self.renk(f, None)).or_else(|| cocuk(s, "gradFill").and_then(|g| self.degrade(g)).map(|d| d.renk(0.5))).or_else(|| cocuk(s, "ln").and_then(|l| cocuk(l, "solidFill")).and_then(|f| self.renk(f, None)))
+                })
+                .unwrap_or_else(|| self.vurgu(si).unwrap_or(GRAFIK_RENKLERI[si % GRAFIK_RENKLERI.len()]));
             if kategoriler.is_empty() {
                 kategoriler = noktalar(cocuk(ser, "cat"));
             }
@@ -1149,7 +1208,7 @@ impl Baglam<'_> {
                     }
                 }
             }
-            seriler.push(Seri { ad, degerler, renk });
+            seriler.push(Seri { ad, degerler, renk, tur: (seri_turu != tur).then_some(seri_turu) });
         }
         if kategoriler.is_empty() {
             let n = seriler.iter().map(|s| s.degerler.len()).max().unwrap_or(0);
@@ -1226,6 +1285,199 @@ fn ozel_yol(g: Node) -> Option<String> {
     (!y.0.is_empty()).then(|| y.svg())
 }
 
+// ---------------------------------------------------------------- XLSX çizimleri
+
+/// XLSX çizim bağlantı noktası: (sütun, sütun içi EMU, satır, satır içi EMU).
+pub type XlsxNokta = (u32, i64, u32, i64);
+
+#[derive(Debug, Clone)]
+pub enum XlsxCapa {
+    Iki(XlsxNokta, XlsxNokta),
+    Tek(XlsxNokta, i64, i64),
+    Mutlak(i64, i64, i64, i64),
+}
+
+/// Çizim parçasındaki bir bağlantının öğeleri: nesneler (0, 0, en, boy) kutusuna taşınmış.
+pub struct XlsxCizim {
+    pub capa: XlsxCapa,
+    pub en: i64,
+    pub boy: i64,
+    pub nesneler: Vec<Nesne>,
+    pub baglanti: Option<String>,
+    /// Dosyada boyut yoktu (grafik çerçevesi): kutu çapadan alınmalı.
+    pub boyutsuz: bool,
+}
+
+/// Paylaşılan paket: bir kez açılır, sayfaların çizimleri ondan okunur.
+pub struct XlsxPaket {
+    paket: Paket,
+    tema: Tema,
+}
+
+impl XlsxPaket {
+    pub fn yeni(dosyalar: HashMap<String, Vec<u8>>) -> XlsxPaket {
+        let paket = Paket { dosyalar };
+        let tema = paket
+            .iliskiler("xl/workbook.xml")
+            .values()
+            .find(|(_, t)| t == "theme")
+            .and_then(|(h, _)| paket.metin(h))
+            .map(|x| tema_oku(&x))
+            .unwrap_or_default();
+        XlsxPaket { paket, tema }
+    }
+
+    pub fn dosyalar(self) -> HashMap<String, Vec<u8>> {
+        self.paket.dosyalar
+    }
+
+    pub fn dosyalar_ref(&self) -> &HashMap<String, Vec<u8>> {
+        &self.paket.dosyalar
+    }
+
+    /// `parca` (ör. xl/drawings/drawing1.xml) içindeki görünür çizimler.
+    pub fn cizimler(&self, parca: &str, uyarilar: &mut Vec<String>) -> Vec<XlsxCizim> {
+        let Some(x) = self.paket.metin(parca) else { return Vec::new() };
+        let Ok(d) = Document::parse(&x) else { return Vec::new() };
+        let harita = HashMap::new();
+        // Köprüler (dış bağlantılar dahil).
+        let (dizin, ad) = parca.rsplit_once('/').unwrap_or(("", parca));
+        let mut kopruler: HashMap<String, String> = HashMap::new();
+        if let Some(rx) = self.paket.metin(&format!("{dizin}/_rels/{ad}.rels")) {
+            if let Ok(rd) = Document::parse(&rx) {
+                for r in rd.descendants().filter(|n| n.tag_name().name() == "Relationship") {
+                    if r.attribute("Type").is_some_and(|t| t.ends_with("/hyperlink")) {
+                        if let (Some(id), Some(h)) = (r.attribute("Id"), r.attribute("Target")) {
+                            kopruler.insert(id.to_string(), h.to_string());
+                        }
+                    }
+                }
+            }
+        }
+        let mut b = Baglam { paket: &self.paket, tema: &self.tema, harita: &harita, uyarilar, kimlikler: Vec::new(), son_degrade: None };
+        let mut ana_stiller = AnaStiller { baslik: Default::default(), govde: Default::default(), diger: Default::default(), varsayilan: Default::default() };
+        for d in ana_stiller.varsayilan.iter_mut() {
+            d.punto = Some(1100);
+            d.renk = self.tema.renkler.get("dk1").copied();
+            d.font = self.tema.govde_font.clone();
+        }
+        let pb = ParcaBaglami { parca, rels: self.paket.iliskiler(parca), yerlesim: &[], ana: &[], ana_stiller: &ana_stiller };
+        let _ = pb.parca;
+        let nokta = |n: Option<Node>| -> Option<XlsxNokta> {
+            let n = n?;
+            let v = |a: &str| cocuk(n, a).and_then(|c| c.text()).and_then(|t| t.trim().parse::<i64>().ok()).unwrap_or(0);
+            Some((v("col").max(0) as u32, v("colOff"), v("row").max(0) as u32, v("rowOff")))
+        };
+        let mut v = Vec::new();
+        for capa in d.root_element().children().filter(Node::is_element) {
+            let tur = capa.tag_name().name();
+            let ext = cocuk(capa, "ext").map(|e| (sayi::<i64>(e, "cx").unwrap_or(0), sayi::<i64>(e, "cy").unwrap_or(0)));
+            let c = match tur {
+                "twoCellAnchor" => match (nokta(cocuk(capa, "from")), nokta(cocuk(capa, "to"))) {
+                    (Some(a), Some(z)) => XlsxCapa::Iki(a, z),
+                    _ => continue,
+                },
+                "oneCellAnchor" => match (nokta(cocuk(capa, "from")), ext) {
+                    (Some(a), Some((cx, cy))) => XlsxCapa::Tek(a, cx, cy),
+                    _ => continue,
+                },
+                "absoluteAnchor" => {
+                    let pos = cocuk(capa, "pos");
+                    let (cx, cy) = ext.unwrap_or((0, 0));
+                    XlsxCapa::Mutlak(pos.and_then(|p| sayi(p, "x")).unwrap_or(0), pos.and_then(|p| sayi(p, "y")).unwrap_or(0), cx, cy)
+                }
+                _ => continue,
+            };
+            // Bağlantının asıl öğesi (AlternateContent ise Choice/Fallback içinden).
+            let mut ust = capa.children().filter(Node::is_element).find(|n| matches!(n.tag_name().name(), "sp" | "pic" | "grpSp" | "graphicFrame" | "cxnSp" | "AlternateContent"));
+            if let Some(ac) = ust.filter(|n| n.tag_name().name() == "AlternateContent") {
+                let ic = ac.children().filter(Node::is_element).find(|n| n.tag_name().name() == "Fallback").or_else(|| ac.children().filter(Node::is_element).find(|n| n.tag_name().name() == "Choice"));
+                ust = ic.and_then(|i| i.children().filter(Node::is_element).find(|n| matches!(n.tag_name().name(), "sp" | "pic" | "grpSp" | "graphicFrame" | "cxnSp")));
+            }
+            let Some(ust) = ust else { continue };
+            let cnv = ust.descendants().find(|n| n.tag_name().name() == "cNvPr");
+            if cnv.and_then(|n| bool_ozn(n, "hidden")).unwrap_or(false) {
+                continue;
+            }
+            let baglanti = cnv.and_then(|n| cocuk(n, "hlinkClick")).and_then(|h| r_kimlik(h, "id")).and_then(|r| kopruler.get(r).cloned());
+            let xf = match ust.tag_name().name() {
+                "grpSp" => cocuk(ust, "grpSpPr").and_then(|g| cocuk(g, "xfrm")),
+                "graphicFrame" => cocuk(ust, "xfrm"),
+                _ => cocuk(ust, "spPr").and_then(|g| cocuk(g, "xfrm")),
+            };
+            let kutu = xf.and_then(xfrm_oku).map(|(x, y, w, h, ..)| (x, y, w, h)).filter(|k| k.2 > 0 && k.3 > 0);
+            // Tek öğeyi kendi ağacından okumak için geçici bir ebeveyn yok: öğenin ebeveyni üzerinde
+            // yalnız bu öğeyi işleyen küçük bir döngü.
+            let mut nesneler = Vec::new();
+            b.tek_oge(&pb, ust, &mut nesneler);
+            if nesneler.is_empty() {
+                continue;
+            }
+            const BIRIM: i64 = 1_000_000;
+            let (kx, ky, kw, kh) = match kutu {
+                Some(k) => k,
+                None if nesneler.len() == 1 => {
+                    let n = &mut nesneler[0];
+                    (n.x, n.y, n.en.max(1), n.boy.max(1))
+                }
+                None => {
+                    let x0 = nesneler.iter().map(|n| n.x).min().unwrap_or(0);
+                    let y0 = nesneler.iter().map(|n| n.y).min().unwrap_or(0);
+                    let x1 = nesneler.iter().map(|n| n.x + n.en).max().unwrap_or(1);
+                    let y1 = nesneler.iter().map(|n| n.y + n.boy).max().unwrap_or(1);
+                    (x0, y0, (x1 - x0).max(1), (y1 - y0).max(1))
+                }
+            };
+            let boyutsuz = kw <= 1 && kh <= 1;
+            let (kw, kh) = if boyutsuz { (BIRIM, BIRIM) } else { (kw, kh) };
+            for n in &mut nesneler {
+                n.x -= kx;
+                n.y -= ky;
+                if n.en <= 0 && n.boy <= 0 {
+                    n.en = kw;
+                    n.boy = kh;
+                }
+            }
+            v.push(XlsxCizim { capa: c, en: kw, boy: kh, nesneler, baglanti, boyutsuz });
+        }
+        v
+    }
+}
+
+impl Baglam<'_> {
+    /// Tek DrawingML öğesini (sp, pic, grpSp, graphicFrame, cxnSp) okur.
+    fn tek_oge(&mut self, p: &ParcaBaglami, oge: Node, cikti: &mut Vec<Nesne>) {
+        match oge.tag_name().name() {
+            "sp" | "cxnSp" => {
+                if let Some(n) = self.sekil(p, oge, true) {
+                    cikti.push(n);
+                }
+            }
+            "pic" => {
+                if let Some(n) = self.resim(p, oge) {
+                    cikti.push(n);
+                }
+            }
+            "graphicFrame" => {
+                if let Some(n) = self.cerceve(p, oge) {
+                    cikti.push(n);
+                }
+            }
+            "grpSp" => {
+                let Some(x) = cocuk(oge, "grpSpPr").and_then(|g| cocuk(g, "xfrm")) else { return };
+                let (ox, oy, ew, eh, ..) = xfrm_oku(x).unwrap_or((0, 0, 1, 1, 0.0, false, false));
+                let (cx, cy) = cocuk(x, "chOff").map_or((ox, oy), |n| (sayi(n, "x").unwrap_or(0), sayi(n, "y").unwrap_or(0)));
+                let (cw, chh) = cocuk(x, "chExt").map_or((ew, eh), |n| (sayi(n, "cx").unwrap_or(1), sayi(n, "cy").unwrap_or(1)));
+                let sx = if cw == 0 { 1.0 } else { ew as f64 / cw as f64 };
+                let sy = if chh == 0 { 1.0 } else { eh as f64 / chh as f64 };
+                let d = Donusum { sx, sy, tx: ox as f64 - cx as f64 * sx, ty: oy as f64 - cy as f64 * sy };
+                self.agac(p, oge, d, true, cikti);
+            }
+            _ => {}
+        }
+    }
+}
+
 // ---------------------------------------------------------------- okuma
 
 pub fn oku(bayt: &[u8]) -> Result<Okuma, String> {
@@ -1273,7 +1525,7 @@ pub fn oku(bayt: &[u8]) -> Result<Okuma, String> {
                 harita.insert(a.name().to_string(), a.value().to_string());
             }
         }
-        let mut b = Baglam { paket: &paket, tema: &tema, harita: &harita, uyarilar: &mut uyarilar, kimlikler: Vec::new() };
+        let mut b = Baglam { paket: &paket, tema: &tema, harita: &harita, uyarilar: &mut uyarilar, kimlikler: Vec::new(), son_degrade: None };
         // Ana stiller
         let mut ana_stiller = AnaStiller { baslik: Default::default(), govde: Default::default(), diger: Default::default(), varsayilan: Default::default() };
         for d in ana_stiller.varsayilan.iter_mut() {

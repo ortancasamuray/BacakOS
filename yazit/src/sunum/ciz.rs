@@ -87,6 +87,46 @@ impl Tuval {
         }
     }
 
+    /// Yolu degradeyle doldurur; degrade (x, y, w, h) kutusuna göre, `don` derece döner.
+    #[allow(clippy::too_many_arguments)]
+    pub fn yol_degrade(&mut self, yol: &Yol, d: &super::model::Degrade, x: f64, y: f64, w: f64, h: f64, don: f64) {
+        let s = yol.svg();
+        if s.is_empty() || w <= 0.0 || h <= 0.0 {
+            return;
+        }
+        let (m, sol, ust, en, boy) = duzen::yol_maskesi(&s, 1.0, None);
+        let (cx, cy) = (x + w / 2.0, y + h / 2.0);
+        let (ds, dc) = (-don.to_radians()).sin_cos();
+        let (as_, ac) = d.aci.to_radians().sin_cos();
+        // Doğrusal: kutunun köşelerinin degrade yönündeki izdüşüm aralığı.
+        let iz = |u: f64, v: f64| u * ac + v * as_;
+        let koseler = [iz(-w / 2.0, -h / 2.0), iz(w / 2.0, -h / 2.0), iz(-w / 2.0, h / 2.0), iz(w / 2.0, h / 2.0)];
+        let (mn, mx) = koseler.iter().fold((f64::MAX, f64::MIN), |(a, b), &v| (a.min(v), b.max(v)));
+        for my in 0..boy as i32 {
+            let ty = ust + my;
+            if ty < 0 || ty >= self.boy as i32 {
+                continue;
+            }
+            for mxx in 0..en as i32 {
+                let a = m[my as usize * en as usize + mxx as usize] as u32;
+                if a == 0 {
+                    continue;
+                }
+                let tx = sol + mxx;
+                // Şeklin kendi (dönmemiş) eksenine geri çevir.
+                let (px, py) = (tx as f64 + 0.5 - cx, ty as f64 + 0.5 - cy);
+                let (u, v) = (px * dc - py * ds, px * ds + py * dc);
+                let t = if d.yol {
+                    // Merkezden kenara: elips uzaklığı.
+                    ((u / (w / 2.0)).powi(2) + (v / (h / 2.0)).powi(2)).sqrt().min(1.0)
+                } else {
+                    (iz(u, v) - mn) / (mx - mn).max(1e-6)
+                };
+                self.karistir(tx, ty, d.renk(t), a);
+            }
+        }
+    }
+
     /// Kaynağı (önceden çarpılmış) tam sayı konumuna olduğu gibi koyar.
     fn yapistir(&mut self, k: &Tuval, x: i32, y: i32) {
         for ky in 0..k.boy as i32 {
@@ -411,6 +451,15 @@ pub fn yazi_boyu(y: &Yazi, en: i64) -> i64 {
     ((t.boy as f64 + y.bosluk[3] as f64 * k) / k).round() as i64
 }
 
+/// Tek satır yazının resmi (piksel boyu, biçim, yazı ailesi).
+#[allow(clippy::too_many_arguments)]
+pub fn yazi_resmi(metin: &str, boy: f32, renk: u32, kalin: bool, italik: bool, alti: bool, ustu: bool, aile: Option<&str>) -> Tuval {
+    let d = ZenginDilim { metin, boy: boy.max(4.0), renk, kalin, italik, alti, ustu, aile };
+    let z = duzen::zengin_diz(std::slice::from_ref(&d), belge::Hiza::Sol, None, 1.15, 1.0);
+    let (w, h, v) = z.piksel();
+    Tuval { en: w, boy: h, veri: v }
+}
+
 /// Tek satırlık etiket; `en` verilirse o genişlikte sarar.
 fn etiket(metin: &str, boy: f64, renk: u32, kalin: bool, en: Option<f64>, hiza: belge::Hiza) -> Tuval {
     let d = ZenginDilim { metin, boy: boy.max(4.0) as f32, renk, kalin, italik: false, alti: false, ustu: false, aile: None };
@@ -588,18 +637,22 @@ fn grafik_ciz(t: &mut Tuval, g: &Grafik, x: f64, y: f64, w: f64, h: f64, k: f64)
             t.yapistir(&e, (px + c as f64 * grup).round() as i32, (py + ph + 4.0 * pt).round() as i32);
         }
     }
-    if g.tur == GrafikTur::Sutun {
-        let cubuk = grup * 0.7 / ns as f64;
+    // Birleşik grafikte sütun seriler önce, çizgi seriler üstte.
+    let seri_turu = |s: &super::model::Seri| s.tur.unwrap_or(g.tur);
+    let sutunlar: Vec<&super::model::Seri> = g.seriler.iter().filter(|s| matches!(seri_turu(s), GrafikTur::Sutun | GrafikTur::Cubuk)).collect();
+    if !sutunlar.is_empty() {
+        let cubuk = grup * 0.7 / sutunlar.len() as f64;
         for c in 0..n {
-            for (si, s) in g.seriler.iter().enumerate() {
+            for (si, s) in sutunlar.iter().enumerate() {
                 let v = s.degerler.get(c).copied().unwrap_or(0.0);
                 let (a, b) = (yd(0.0f64.max(alt)), yd(v));
                 let cx = px + c as f64 * grup + grup * 0.15 + si as f64 * cubuk;
                 t.dikdortgen(cx, a.min(b), cubuk, (b - a).abs(), s.renk, 255);
             }
         }
-    } else {
-        for s in &g.seriler {
+    }
+    {
+        for s in g.seriler.iter().filter(|s| !matches!(seri_turu(s), GrafikTur::Sutun | GrafikTur::Cubuk)) {
             let mut yol = Yol::default();
             let noktalar: Vec<(f64, f64)> = (0..n).map(|c| (px + (c as f64 + 0.5) * grup, yd(s.degerler.get(c).copied().unwrap_or(0.0)))).collect();
             for (i, (a, b)) in noktalar.iter().enumerate() {
@@ -642,7 +695,9 @@ fn nesne_ciz(t: &mut Tuval, n: &Nesne, k: f64, sec: &Secenek, yazi_gizli: bool) 
                 _ => unreachable!(),
             };
             let yol = yerel.donustur(&yerles);
-            if let Some(d) = n.dolgu {
+            if let Some(dg) = &n.degrade {
+                t.yol_degrade(&yol, dg, x, y, w, h, n.don);
+            } else if let Some(d) = n.dolgu {
                 t.yol(&yol, None, d, 255);
             }
             if let (Some((r, _)), Some(c)) = (n.cizgi, cizgi_px) {
@@ -759,6 +814,16 @@ fn nesne_ciz(t: &mut Tuval, n: &Nesne, k: f64, sec: &Secenek, yazi_gizli: bool) 
             t.resim(&yt, [0.0, 0.0, tw, th], x, y, tw, th, n.don, false, false);
         }
     }
+}
+
+/// Nesneleri saydam `en`×`boy` tuvale çizer (`k` piksel/EMU; konumlar tuvale göre).
+/// Hesap tablosunun çizim katmanı bunu kullanır.
+pub fn nesneler_tuvali(nesneler: &[Nesne], en: u32, boy: u32, k: f64) -> Tuval {
+    let mut t = Tuval::yeni(en.max(1), boy.max(1));
+    for n in nesneler {
+        nesne_ciz(&mut t, n, k, &Secenek::default(), false);
+    }
+    t
 }
 
 /// `i`. slaytı `en_px` genişliğinde çizer.

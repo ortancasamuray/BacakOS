@@ -1391,6 +1391,7 @@ fn veri_bitir(ui: &Uygulama, kabul: bool) {
                 ad: ad.clone(),
                 degerler: v.iter().skip(1).map(|r| r.get(si + 1).map_or(0.0, |s| sayi(s))).collect(),
                 renk: eski.seriler.get(si).map_or(GRAFIK_RENKLERI[si % GRAFIK_RENKLERI.len()], |s| s.renk),
+                tur: eski.seriler.get(si).and_then(|s| s.tur),
             })
             .collect();
         gr.baslik = baslik.trim().to_string();

@@ -238,6 +238,24 @@ pub struct Kenarlar {
     pub alt: Option<Kenar>,
 }
 
+/// Düz renk dışındaki dolgular.
+#[derive(Clone, Debug, PartialEq, Eq, Hash)]
+pub enum OzelDolgu {
+    /// Excel deseni (`DESENLER` sırası), ön ve arka renk.
+    Desen { tur: u8, on: u32, arka: u32 },
+    /// Doğrusal degrade: açı (derece, saat yönünde, 0 = soldan sağa) ve
+    /// duraklar (binde konum, renk).
+    Dogrusal { aci: u16, duraklar: Rc<[(u16, u32)]> },
+    /// Yol degradesi: iç dikdörtgen (sol, üst, sağ, alt; binde) içten dışa.
+    Yol { kutu: [u16; 4], duraklar: Rc<[(u16, u32)]> },
+}
+
+/// SpreadsheetML desen adları (`OzelDolgu::Desen::tur` sırası).
+pub const DESENLER: [&str; 18] = [
+    "solid", "mediumGray", "darkGray", "lightGray", "darkHorizontal", "darkVertical", "darkDown", "darkUp", "darkGrid", "darkTrellis", "lightHorizontal", "lightVertical", "lightDown", "lightUp", "lightGrid",
+    "lightTrellis", "gray125", "gray0625",
+];
+
 /// Hücre biçemi. Kitapta tekil tutulur, hücre sırasını saklar.
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]
 pub struct Stil {
@@ -257,6 +275,17 @@ pub struct Stil {
     /// Sayı biçimi kodu (Excel söz dizimi); boş = Genel.
     pub sayi: Rc<str>,
     pub kenar: Kenarlar,
+    /// Desen ya da degrade (varsa `dolgu`nun önüne geçer).
+    pub ozel_dolgu: Option<OzelDolgu>,
+    /// Girinti düzeyi (her düzey 3 karakter eni).
+    pub girinti: u8,
+    /// Sığmayan metni küçült.
+    pub sigdir: bool,
+    /// Metin açısı: 0–90 saat tersine, 91–180 saat yönünde (90 + derece), 255 dikey.
+    pub aci: u8,
+    /// Okunan dosyadaki cellXfs sırası: modelin tutmadığı özellikler (hücre
+    /// kilidi, kesik kenar…) kaydederken oradan korunur.
+    pub kaynak: Option<u32>,
 }
 
 impl Default for Stil {
@@ -275,6 +304,11 @@ impl Default for Stil {
             kaydir: false,
             sayi: Rc::from(""),
             kenar: Kenarlar::default(),
+            ozel_dolgu: None,
+            girinti: 0,
+            sigdir: false,
+            aci: 0,
+            kaynak: None,
         }
     }
 }
@@ -299,6 +333,24 @@ pub struct Sayfa {
     pub donuk: (u32, u32),
     /// Etkin hücre (sayfalar arasında geçerken hatırlanır).
     pub imlec: Adres,
+    /// Açılışta görünen sol üst hücre (`topLeftCell`).
+    pub sol_ust: Adres,
+    /// 0 görünür, 1 gizli, 2 çok gizli (yalnız makroyla açılır).
+    pub gizli: u8,
+    pub sekme_rengi: Option<u32>,
+    /// Kılavuz çizgileri gösterilsin mi.
+    pub kilavuz: bool,
+    /// Boş hücrelerin biçemi: sütun aralıkları (ilk, son, stil) ve satırlar.
+    pub sutun_stil: Vec<(u32, u32, u32)>,
+    pub satir_stil: BTreeMap<u32, u32>,
+    /// Çizim katmanı: şekiller, resimler, grafikler.
+    pub cizimler: Vec<Cizim>,
+    pub kosullu: Vec<Kosullu>,
+    pub dogrulama: Vec<Dogrulama>,
+    /// Hücre köprüleri: adres → hedef ("#Sayfa!A1" ya da URL).
+    pub kopruler: HashMap<Adres, Rc<str>>,
+    /// Okunan dosyadaki özgün parça (kaydederken korunacak bölümler için).
+    pub ozgun: Option<Rc<OzgunSayfa>>,
     /// Kullanılan alanın sağ alt köşesi (önbellek; `None` boş sayfa).
     kullanilan: RefCell<Option<Option<Adres>>>,
 }
@@ -313,6 +365,17 @@ impl Sayfa {
             birlesik: Vec::new(),
             donuk: (0, 0),
             imlec: Adres::default(),
+            sol_ust: Adres::default(),
+            gizli: 0,
+            sekme_rengi: None,
+            kilavuz: true,
+            sutun_stil: Vec::new(),
+            satir_stil: BTreeMap::new(),
+            cizimler: Vec::new(),
+            kosullu: Vec::new(),
+            dogrulama: Vec::new(),
+            kopruler: HashMap::new(),
+            ozgun: None,
             kullanilan: RefCell::new(None),
         }
     }
@@ -395,10 +458,133 @@ impl Sayfa {
         konumdaki(y, SATIR_BOYU, &self.satir_boy, AZAMI_SATIR)
     }
 
+    /// Boş hücrenin biçemi (satır biçemi, yoksa sütun biçemi).
+    pub fn bos_stil(&self, a: Adres) -> u32 {
+        if let Some(&s) = self.satir_stil.get(&a.satir) {
+            return s;
+        }
+        self.sutun_stil.iter().find(|(b, s, _)| (*b..=*s).contains(&a.sutun)).map_or(0, |x| x.2)
+    }
+
     /// Hücreyi içine alan birleşik aralık.
     pub fn birlesik_aralik(&self, a: Adres) -> Option<Aralik> {
         self.birlesik.iter().copied().find(|b| b.icinde(a))
     }
+}
+
+/// Çizimin hücrelere bağlanışı (konumlar piksel, %100).
+#[derive(Clone, Debug, PartialEq)]
+pub enum Capa {
+    /// İki köşe: (sütun, sütun içi px, satır, satır içi px).
+    Iki { bas: (u32, f32, u32, f32), son: (u32, f32, u32, f32) },
+    /// Sol üst köşe ve boyut.
+    Tek { bas: (u32, f32, u32, f32), en: f32, boy: f32 },
+    Mutlak { x: f32, y: f32, en: f32, boy: f32 },
+}
+
+/// Sayfadaki bir çizim. `nesneler` sunum modelinde, kutusu (0, 0, en, boy) EMU.
+#[derive(Clone, Debug)]
+pub struct Cizim {
+    pub capa: Capa,
+    pub en: i64,
+    pub boy: i64,
+    pub nesneler: Rc<Vec<crate::sunum::model::Nesne>>,
+    /// Tıklanınca gidilecek yer ("#Sayfa!A1" ya da URL).
+    pub baglanti: Option<Rc<str>>,
+}
+
+impl Sayfa {
+    /// Çizimin kutusu (piksel, %100).
+    pub fn capa_kutusu(&self, c: &Capa) -> (f32, f32, f32, f32) {
+        let nokta = |(sc, sx, sr, sy): (u32, f32, u32, f32)| (self.sutun_x(sc) + sx.min(self.sutun_eni(sc)), self.satir_y(sr) + sy.min(self.satir_boyu(sr)));
+        match *c {
+            Capa::Iki { bas, son } => {
+                let (x0, y0) = nokta(bas);
+                let (x1, y1) = nokta(son);
+                (x0, y0, (x1 - x0).max(0.0), (y1 - y0).max(0.0))
+            }
+            Capa::Tek { bas, en, boy } => {
+                let (x0, y0) = nokta(bas);
+                (x0, y0, en, boy)
+            }
+            Capa::Mutlak { x, y, en, boy } => (x, y, en, boy),
+        }
+    }
+}
+
+/// Koşullu biçimin uyguladığı fark.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Fark {
+    pub dolgu: Option<u32>,
+    pub renk: Option<u32>,
+    pub kalin: Option<bool>,
+    pub italik: Option<bool>,
+    pub alti: Option<bool>,
+    pub ustu: Option<bool>,
+    pub sayi: Option<Rc<str>>,
+}
+
+#[derive(Clone, Debug)]
+pub enum KosulTuru {
+    /// cellIs: işleç (between, equal, greaterThan…) ve bir ya da iki formül.
+    Deger { islec: Rc<str>, f1: Option<Rc<Ifade>>, f2: Option<Rc<Ifade>> },
+    /// expression: formül (aralığın sol üst hücresine göre).
+    Formul(Rc<Ifade>),
+    /// containsText/notContainsText/beginsWith/endsWith: metin.
+    Metin { tur: Rc<str>, metin: Rc<str> },
+    /// containsBlanks / notContainsBlanks / containsErrors / notContainsErrors.
+    Bos { tur: Rc<str> },
+    /// aboveAverage: üstünde mi, eşit dahil mi, std sapma.
+    Ortalama { ustunde: bool, esit: bool, sapma: u32 },
+    /// top10: en büyük/küçük n (yüzde ise %).
+    Ilk { alt: bool, yuzde: bool, n: u32 },
+    /// duplicateValues / uniqueValues.
+    Yinelenen { tekil: bool },
+    /// colorScale: (değer türü, renk) noktaları.
+    RenkOlcegi(Vec<u32>),
+    /// dataBar: renk.
+    VeriCubugu(u32),
+    Bilinmeyen,
+}
+
+#[derive(Clone, Debug)]
+pub struct Kosullu {
+    pub araliklar: Vec<Aralik>,
+    pub oncelik: i32,
+    pub dur: bool,
+    pub tur: KosulTuru,
+    pub fark: Fark,
+}
+
+/// Veri doğrulama (şimdilik açılır liste gösterimi için).
+#[derive(Clone, Debug)]
+pub struct Dogrulama {
+    pub araliklar: Vec<Aralik>,
+    /// "list", "whole"…
+    pub tur: Rc<str>,
+    /// Liste için: sabit değerler ya da aralık formülü.
+    pub formul: Option<Rc<Ifade>>,
+    pub liste: Vec<Rc<str>>,
+    pub acilir: bool,
+}
+
+/// Okunan sayfanın özgün XML'i ve parça yolu.
+#[derive(Debug)]
+pub struct OzgunSayfa {
+    pub yol: String,
+    pub xml: String,
+}
+
+/// Okunan paketin tamamı (kaydederken yeniden üretilmeyen parçalar korunur).
+#[derive(Debug, Default)]
+pub struct OzgunPaket {
+    pub dosyalar: Vec<(String, Vec<u8>)>,
+    /// Özgün cellXfs biçemleri (kaynak alanı boş), sırasıyla.
+    pub stiller: Vec<Stil>,
+    /// Paylaşılan metin → özgün `<si>` XML'i (zengin metin korunur).
+    pub metinler: HashMap<Rc<str>, String>,
+    /// Sayfa parça yolu → workbook ilişki kimliği.
+    pub sayfa_rid: HashMap<String, String>,
 }
 
 /// Varsayılan boy ve istisnalarla verilen eksende konumun düştüğü sıra.
@@ -432,6 +618,8 @@ pub struct Kitap {
     stil_sira: HashMap<Stil, u32>,
     /// Hesaplanmış formül değerleri; her değişiklikte yenilenir.
     pub onbellek: RefCell<HashMap<(usize, Adres), Deger>>,
+    /// Açılan XLSX paketi (yoksa sıfırdan yazılır).
+    pub ozgun: Option<Rc<OzgunPaket>>,
 }
 
 impl Default for Kitap {
@@ -442,7 +630,7 @@ impl Default for Kitap {
 
 impl Kitap {
     pub fn yeni() -> Kitap {
-        let mut k = Kitap { sayfalar: vec![Sayfa::yeni("Sayfa1")], etkin: 0, stiller: Vec::new(), stil_sira: HashMap::new(), onbellek: RefCell::default() };
+        let mut k = Kitap { sayfalar: vec![Sayfa::yeni("Sayfa1")], etkin: 0, stiller: Vec::new(), stil_sira: HashMap::new(), onbellek: RefCell::default(), ozgun: None };
         k.stil_ekle(Stil::default());
         k
     }

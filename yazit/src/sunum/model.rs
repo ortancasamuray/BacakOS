@@ -261,12 +261,46 @@ pub struct Nesne {
     pub dikey_cevir: bool,
     pub tur: Tur,
     pub dolgu: Option<u32>,
+    /// Degrade dolgu (varsa `dolgu` ortalama rengi tutar; kaydederken o yazılır).
+    pub degrade: Option<Rc<Degrade>>,
     /// (renk, kalınlık EMU).
     pub cizgi: Option<(u32, i64)>,
     pub yazi: Option<Yazi>,
     pub yer: Option<YerTutucu>,
     /// Animasyonlar (sınıf başına en çok bir).
     pub animler: Vec<Anim>,
+}
+
+/// Degrade dolgu: doğrusal (açı saat yönünde, 0 = soldan sağa) ya da merkezden yayılan.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Degrade {
+    pub aci: f64,
+    pub yol: bool,
+    /// (konum 0–1, renk), konuma göre sıralı.
+    pub duraklar: Vec<(f64, u32)>,
+}
+
+impl Degrade {
+    /// `t` (0–1) konumundaki renk.
+    pub fn renk(&self, t: f64) -> u32 {
+        let d = &self.duraklar;
+        if d.is_empty() {
+            return 0;
+        }
+        let t = t.clamp(0.0, 1.0);
+        if t <= d[0].0 {
+            return d[0].1;
+        }
+        for w in d.windows(2) {
+            let ((p0, a), (p1, b)) = (w[0], w[1]);
+            if t <= p1 {
+                let k = if p1 > p0 { (t - p0) / (p1 - p0) } else { 1.0 };
+                let c = |s: u32| ((((a >> s) & 255) as f64 * (1.0 - k) + ((b >> s) & 255) as f64 * k).round() as u32) << s;
+                return c(16) | c(8) | c(0);
+            }
+        }
+        d[d.len() - 1].1
+    }
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -596,6 +630,8 @@ pub struct Seri {
     pub ad: String,
     pub degerler: Vec<f64>,
     pub renk: u32,
+    /// Birleşik grafikte serinin kendi türü (yoksa grafiğinki).
+    pub tur: Option<GrafikTur>,
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -617,12 +653,12 @@ impl Grafik {
     pub fn ornek(tur: GrafikTur, yazi_rengi: u32) -> Grafik {
         let kategoriler: Vec<String> = ["1. dönem", "2. dönem", "3. dönem", "4. dönem"].iter().map(|s| s.to_string()).collect();
         let seriler = if tur == GrafikTur::Pasta {
-            vec![Seri { ad: "Satış".into(), degerler: vec![8.2, 3.2, 1.4, 1.2], renk: GRAFIK_RENKLERI[0] }]
+            vec![Seri { ad: "Satış".into(), degerler: vec![8.2, 3.2, 1.4, 1.2], renk: GRAFIK_RENKLERI[0], tur: None }]
         } else {
             vec![
-                Seri { ad: "Seri 1".into(), degerler: vec![4.3, 2.5, 3.5, 4.5], renk: GRAFIK_RENKLERI[0] },
-                Seri { ad: "Seri 2".into(), degerler: vec![2.4, 4.4, 1.8, 2.8], renk: GRAFIK_RENKLERI[1] },
-                Seri { ad: "Seri 3".into(), degerler: vec![2.0, 2.0, 3.0, 5.0], renk: GRAFIK_RENKLERI[2] },
+                Seri { ad: "Seri 1".into(), degerler: vec![4.3, 2.5, 3.5, 4.5], renk: GRAFIK_RENKLERI[0], tur: None },
+                Seri { ad: "Seri 2".into(), degerler: vec![2.4, 4.4, 1.8, 2.8], renk: GRAFIK_RENKLERI[1], tur: None },
+                Seri { ad: "Seri 3".into(), degerler: vec![2.0, 2.0, 3.0, 5.0], renk: GRAFIK_RENKLERI[2], tur: None },
             ]
         };
         Grafik { tur, baslik: String::new(), kategoriler, seriler, dilim_renkleri: Vec::new(), gosterge: true, yazi_rengi }
@@ -666,7 +702,7 @@ impl Hucre {
 
 impl Nesne {
     pub fn yeni(tur: Tur, x: i64, y: i64, en: i64, boy: i64) -> Self {
-        Nesne { x, y, en, boy, don: 0.0, yatay_cevir: false, dikey_cevir: false, tur, dolgu: None, cizgi: None, yazi: None, yer: None, animler: Vec::new() }
+        Nesne { x, y, en, boy, don: 0.0, yatay_cevir: false, dikey_cevir: false, tur, dolgu: None, degrade: None, cizgi: None, yazi: None, yer: None, animler: Vec::new() }
     }
 
     pub fn yazi_alabilir(&self) -> bool {
