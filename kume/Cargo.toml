@@ -36,3 +36,20 @@ bacak-sdk-slint = { path = "../BacakOsSDK/crates/bacak-sdk-slint", features = ["
 [profile.release]
 lto = "thin"
 strip = true
+
+# `cargo deb` → target/debian/kume_0.1.0-1_amd64.deb
+[package.metadata.deb]
+revision = "1"
+maintainer = "Bacak Desktop Project <bilgi@anadolupanteri.org.tr>"
+section = "admin"
+priority = "optional"
+depends = "$auto, apt, pkexec | policykit-1, libwayland-client0, libwayland-cursor0, libxkbcommon0"
+recommends = "appstream, flatpak"
+assets = [
+    ["target/release/kume", "usr/bin/", "755"],
+    ["target/release/kume-yardimci", "usr/libexec/kume/", "755"],
+    ["paket/org.bacakos.kume.policy", "usr/share/polkit-1/actions/", "644"],
+    ["paket/kume.desktop", "usr/share/applications/", "644"],
+    ["paket/kume.svg", "usr/share/icons/hicolor/scalable/apps/", "644"],
+    ["paket/secimler.json", "usr/share/kume/", "644"],
+]

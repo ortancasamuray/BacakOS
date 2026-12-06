@@ -1,0 +1,6 @@
+{
+  "_aciklama": "Küme editör seçimleri ve rafları. Dağıtım bu dosyayı değiştirebilir; ~/.config/kume/secimler.json önceliklidir. Kimlikler AppStream kimliği ya da paket adıdır; bulunmayanlar gösterilmez.",
+  "editor": ["org.kde.krita", "com.github.xournalpp.xournalpp", "org.gnome.Maps", "org.inkscape.Inkscape", "org.gimp.GIMP", "org.videolan.VLC", "org.kde.kdenlive", "org.geogebra.GeoGebra", "org.stellarium.Stellarium", "org.audacityteam.Audacity"],
+  "dokunmatik": ["com.github.xournalpp.xournalpp", "org.kde.krita", "onboard", "org.gnome.Maps", "org.kde.okular", "com.github.joseexposito.touche", "org.kde.marble", "org.gnome.Evince", "org.gnome.Calculator", "net.sourceforge.mypaint", "org.gnome.eog", "org.gnome.clocks", "org.kde.kalzium", "org.kde.kstars"],
+  "egitim": ["org.geogebra.GeoGebra", "org.kde.kalzium", "org.stellarium.Stellarium", "org.kde.marble", "org.kde.kgeography", "org.kde.kturtle", "org.kde.step", "org.kde.cantor", "edu.mit.Scratch", "org.tuxpaint.Tuxpaint", "gcompris", "org.kde.gcompris"]
+}

@@ -1,0 +1,21 @@
+[Desktop Entry]
+Type=Application
+Name=Küme
+Name[tr]=Küme
+GenericName=App Store
+GenericName[tr]=Uygulama Mağazası
+Comment=Find, install and update applications
+Comment[tr]=Uygulama bul, kur ve güncelle
+Exec=kume %f
+Icon=kume
+Terminal=false
+Categories=System;PackageManager;Settings;
+MimeType=application/vnd.debian.binary-package;application/x-deb;
+Keywords=apt;deb;flatpak;paket;uygulama;mağaza;kur;güncelle;store;install;
+StartupWMClass=kume
+Actions=guncellemeler;
+
+[Desktop Action guncellemeler]
+Name=Updates
+Name[tr]=Güncellemeler
+Exec=kume --guncellemeler
