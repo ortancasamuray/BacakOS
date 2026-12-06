@@ -111,17 +111,25 @@ struct Yardimci {
 }
 
 impl Yardimci {
-    fn baslat() -> Result<Yardimci, String> {
+    /// `yerel`: tek bir yerel .deb için ayrı, yetkisi tutulmayan yardımcı
+    /// (`--yerel`, Polkit eylemi org.bacakos.kume.yerel).
+    fn baslat(yerel: bool) -> Result<Yardimci, String> {
         let yol = yardimci_yolu();
         // KUME_DENEME=1: yetkisiz deneme kipi (apt-get -s ile sahte ilerleme).
         let deneme = std::env::var_os("KUME_DENEME").is_some();
         let mut c = if deneme {
             let mut c = Command::new(&yol);
+            if yerel {
+                c.arg("--yerel");
+            }
             c.arg("--deneme");
             c
         } else {
             let mut c = Command::new("pkexec");
             c.arg(&yol);
+            if yerel {
+                c.arg("--yerel");
+            }
             c
         };
         let mut surec = c
@@ -212,11 +220,23 @@ fn isci(o: Arc<Ortak>, olay: impl Fn(KuyrukOlayi)) {
     }
 }
 
-fn apt_isi(yardimci: &mut Option<Yardimci>, is: &Is, k: &Komut, olay: &impl Fn(KuyrukOlayi)) -> Result<(), String> {
-    if yardimci.is_none() {
+fn apt_isi(ortak: &mut Option<Yardimci>, is: &Is, k: &Komut, olay: &impl Fn(KuyrukOlayi)) -> Result<(), String> {
+    // Yerel .deb her seferinde ayrı yetki ister; ortak yardımcı kullanılmaz.
+    if matches!(k, Komut::Deb(_)) {
         olay(KuyrukOlayi::Ilerleme { no: is.no, asama: Asama::Hazirlaniyor, yuzde: 0.0, hiz: 0.0, metin: "Yetki bekleniyor".into() });
-        *yardimci = Some(Yardimci::baslat()?);
+        let mut tek = Some(Yardimci::baslat(true)?);
+        let sonuc = komut_calistir(&mut tek, is, k, olay);
+        tek.take().map(Yardimci::kapat);
+        return sonuc;
     }
+    if ortak.is_none() {
+        olay(KuyrukOlayi::Ilerleme { no: is.no, asama: Asama::Hazirlaniyor, yuzde: 0.0, hiz: 0.0, metin: "Yetki bekleniyor".into() });
+        *ortak = Some(Yardimci::baslat(false)?);
+    }
+    komut_calistir(ortak, is, k, olay)
+}
+
+fn komut_calistir(yardimci: &mut Option<Yardimci>, is: &Is, k: &Komut, olay: &impl Fn(KuyrukOlayi)) -> Result<(), String> {
     let y = yardimci.as_mut().unwrap();
     if writeln!(y.girdi, "{}", k.satir()).and_then(|_| y.girdi.flush()).is_err() {
         yardimci.take().map(Yardimci::kapat);

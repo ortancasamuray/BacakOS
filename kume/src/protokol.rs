@@ -25,6 +25,12 @@ pub enum Komut {
     Deb(PathBuf),
 }
 
+/// .deb yolu protokol satırında olduğu gibi taşınabilir mi: mutlak, UTF-8
+/// ve denetim karakteri (satır sonu dahil) içermiyor.
+pub fn deb_yolu_tasinabilir(y: &std::path::Path) -> bool {
+    y.is_absolute() && y.to_str().is_some_and(|s| !s.chars().any(char::is_control))
+}
+
 impl Komut {
     pub fn satir(&self) -> String {
         match self {
@@ -62,7 +68,7 @@ impl Komut {
             "DEB" => {
                 let y = PathBuf::from(kalan);
                 let dosya = std::fs::metadata(&y).map(|m| m.is_file()).unwrap_or(false);
-                if !y.is_absolute() || !kalan.ends_with(".deb") || !dosya {
+                if !deb_yolu_tasinabilir(&y) || !kalan.ends_with(".deb") || !dosya {
                     return Err("geçersiz .deb yolu".into());
                 }
                 Ok(Komut::Deb(y))

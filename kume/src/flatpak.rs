@@ -67,67 +67,163 @@ pub fn guncellemeler() -> Vec<(String, String)> {
         .collect()
 }
 
+/// Korumalı alanı aşabilecek izin satırlarının öneki.
+pub const DIKKAT: &str = "Dikkat: ";
+
 /// İzin özeti (Türkçe satırlar): kurulu uygulama için `flatpak info`,
-/// değilse önbellekteki uzak meta veri.
-pub fn izinler(kimlik: &str, uzak: &str, kurulu: bool) -> Vec<String> {
+/// değilse önbellekteki uzak meta veri. Okunamazsa hata döner; çağıran
+/// bunu "izin yok" diye göstermemelidir.
+pub fn izinler(kimlik: &str, uzak: &str, kurulu: bool) -> Result<Vec<String>, String> {
     let o = if kurulu {
-        Command::new("flatpak").args(["info", "--show-permissions", kimlik]).output()
+        Command::new("flatpak").args(["info", "--show-permissions", "--", kimlik]).output()
     } else {
-        Command::new("flatpak").args(["remote-info", "--show-metadata", uzak, kimlik]).output()
-    };
-    let Ok(o) = o else { return Vec::new() };
-    izin_ozeti(&String::from_utf8_lossy(&o.stdout))
+        Command::new("flatpak").args(["remote-info", "--show-metadata", "--", uzak, kimlik]).output()
+    }
+    .map_err(|e| format!("flatpak çalıştırılamadı: {e}"))?;
+    if !o.status.success() {
+        let e = String::from_utf8_lossy(&o.stderr);
+        return Err(e.lines().rev().find(|l| !l.trim().is_empty()).unwrap_or("flatpak hata verdi").trim().to_string());
+    }
+    let meta = String::from_utf8_lossy(&o.stdout);
+    if !kurulu && !meta.contains("[Application]") {
+        return Err("uygulama meta verisi bulunamadı".into());
+    }
+    Ok(izin_ozeti(&meta))
 }
 
+/// Güncellemeyle gelecek, kurulu sürümde olmayan izinler.
+pub fn yeni_izinler(kimlik: &str, uzak: &str) -> Result<Vec<String>, String> {
+    let simdi = izinler(kimlik, uzak, true)?;
+    Ok(izinler(kimlik, uzak, false)?.into_iter().filter(|i| !simdi.contains(i)).collect())
+}
+
+/// Meta verideki izinleri Türkçe satırlara çevirir. Varsayılan olarak
+/// reddeder: tanınmayan her girdi olduğu gibi gösterilir; korumalı alanı
+/// aşabilecekler `DIKKAT` önekini alır.
 pub fn izin_ozeti(meta: &str) -> Vec<String> {
-    let mut v = Vec::new();
-    let mut bolum = "";
+    let mut v: Vec<String> = Vec::new();
+    let mut bolum = String::new();
     for satir in meta.lines() {
         let s = satir.trim();
-        if s.starts_with('[') {
-            bolum = s;
+        if s.is_empty() || s.starts_with('#') {
             continue;
         }
-        if bolum != "[Context]" {
-            if bolum == "[Session Bus Policy]" && s.starts_with("org.freedesktop.Flatpak=talk") {
-                v.push("Sandbox dışında komut çalıştırabilir".into());
-            }
+        if s.starts_with('[') {
+            bolum = s.to_string();
             continue;
         }
         let Some((k, deger)) = s.split_once('=') else { continue };
-        for d in deger.split(';').filter(|d| !d.is_empty()) {
-            // "home:ro" gibi kipler bir yana.
-            let d = d.split(':').next().unwrap_or(d);
-            let m = match (k, d) {
-                ("shared", "network") => "Ağ erişimi",
-                ("sockets", "x11") | ("sockets", "fallback-x11") => "X11 ekranı (diğer pencereleri görebilir)",
-                ("sockets", "pulseaudio") => "Ses (hoparlör ve mikrofon)",
-                ("sockets", "cups") => "Yazıcılar",
-                ("sockets", "ssh-auth") => "SSH anahtarları",
-                ("devices", "all") => "Tüm aygıtlar (kamera, USB…)",
-                ("devices", "dri") => "Ekran kartı hızlandırması",
-                ("devices", "kvm") => "Sanallaştırma",
-                ("filesystems", "host") | ("filesystems", "host-os") => "Tüm dosyalar",
-                ("filesystems", "home") => "Ev dizinindeki tüm dosyalar",
-                ("filesystems", f) if f.starts_with("xdg-download") => "İndirilenler klasörü",
-                ("filesystems", f) if f.starts_with("xdg-documents") => "Belgeler klasörü",
-                ("filesystems", f) if f.starts_with("xdg-pictures") => "Resimler klasörü",
-                ("filesystems", f) if f.starts_with("xdg-music") => "Müzik klasörü",
-                ("filesystems", f) if f.starts_with("xdg-videos") => "Videolar klasörü",
-                ("filesystems", f) if f.starts_with("/media") || f.starts_with("/run/media") => "Takılı diskler",
-                _ => continue,
-            };
-            if !v.iter().any(|x| x == m) {
-                v.push(m.to_string());
+        let (k, deger) = (k.trim(), deger.trim());
+        let yeni: Vec<String> = match bolum.as_str() {
+            "[Context]" => deger.split(';').filter(|d| !d.is_empty() && !d.starts_with('!')).filter_map(|d| baglam(k, d)).collect(),
+            "[Session Bus Policy]" => oturum_veriyolu(k, deger).into_iter().collect(),
+            "[System Bus Policy]" if deger != "none" => vec![format!("{DIKKAT}sistem hizmetiyle konuşur: {k}")],
+            _ => Vec::new(),
+        };
+        for m in yeni {
+            if !v.contains(&m) {
+                v.push(m);
             }
         }
     }
     v
 }
 
+fn baglam(k: &str, d: &str) -> Option<String> {
+    let (yol, kip) = d.split_once(':').unwrap_or((d, ""));
+    let ro = kip == "ro";
+    let ek = if ro { " (salt okunur)" } else { "" };
+    let sabit = |m: &str| Some(m.to_string());
+    match k {
+        "shared" => match d {
+            "network" => sabit("Ağ erişimi"),
+            "ipc" => None,
+            _ => Some(format!("Paylaşım: {d}")),
+        },
+        "sockets" => match d {
+            "x11" | "fallback-x11" => sabit("X11 ekranı (diğer pencereleri görebilir)"),
+            "wayland" | "inherit-wayland-socket" => None,
+            "pulseaudio" => sabit("Ses (hoparlör ve mikrofon)"),
+            "cups" => sabit("Yazıcılar"),
+            "ssh-auth" => sabit("SSH anahtarları"),
+            "gpg-agent" => sabit("GPG anahtarları"),
+            "pcsc" => sabit("Akıllı kart okuyucular"),
+            "session-bus" => Some(format!("{DIKKAT}oturum veri yoluna (D-Bus) tam erişim; korumalı alanın dışına çıkabilir")),
+            "system-bus" => Some(format!("{DIKKAT}sistem veri yoluna (D-Bus) tam erişim")),
+            _ => Some(format!("Soket: {d}")),
+        },
+        "devices" => match d {
+            "all" => sabit("Tüm aygıtlar (kamera, USB…)"),
+            "dri" => sabit("Ekran kartı hızlandırması"),
+            "kvm" => sabit("Sanallaştırma"),
+            "input" => sabit("Giriş aygıtları (klavye, fare…)"),
+            "usb" => sabit("USB aygıtları"),
+            "shm" => None,
+            _ => Some(format!("Aygıt: {d}")),
+        },
+        "features" => match d {
+            "devel" => Some(format!("{DIKKAT}geliştirici kipi: diğer süreçleri izleyebilir")),
+            "multiarch" | "per-app-dev-shm" => None,
+            "bluetooth" => sabit("Bluetooth"),
+            _ => Some(format!("Özellik: {d}")),
+        },
+        "filesystems" => Some(dosya_sistemi(yol, ro, ek)),
+        "persistent" => None,
+        _ => Some(format!("Diğer izin: {k}={d}")),
+    }
+}
+
+fn dosya_sistemi(yol: &str, ro: bool, ek: &str) -> String {
+    let klasor = |ad: &str| format!("{ad} klasörü{ek}");
+    let ilk = yol.split('/').next().unwrap_or(yol);
+    match ilk {
+        "host" if yol == "host" => {
+            if ro { "Tüm dosyalar (salt okunur)".into() } else { format!("{DIKKAT}tüm dosyalara yazabilir; korumalı alanın dışına çıkabilir") }
+        }
+        "home" | "~" if yol == "home" || yol == "~" => {
+            if ro { "Ev dizinindeki tüm dosyalar (salt okunur)".into() } else { format!("{DIKKAT}ev dizinindeki tüm dosyalara yazabilir (başlangıç betikleri dahil)") }
+        }
+        "host-os" => format!("Sistem programları (/usr){ek}"),
+        "host-etc" => format!("Sistem ayarları (/etc){ek}"),
+        "xdg-download" => klasor("İndirilenler"),
+        "xdg-documents" => klasor("Belgeler"),
+        "xdg-pictures" => klasor("Resimler"),
+        "xdg-music" => klasor("Müzik"),
+        "xdg-videos" => klasor("Videolar"),
+        "xdg-desktop" => klasor("Masaüstü"),
+        "xdg-public-share" => klasor("Ortak"),
+        "xdg-templates" => klasor("Şablonlar"),
+        _ if yol.starts_with("/media") || yol.starts_with("/run/media") => format!("Takılı diskler{ek}"),
+        _ if yol == "xdg-run/pipewire-0" => "Ekran ve ses yakalama (PipeWire)".into(),
+        _ if ro => format!("Dosyaları okuyabilir: {yol}"),
+        _ => format!("{DIKKAT}dosyalara yazabilir: {yol}"),
+    }
+}
+
+fn oturum_veriyolu(ad: &str, kip: &str) -> Option<String> {
+    const TEHLIKELI: [&str; 7] = [
+        "org.freedesktop.systemd1",
+        "org.freedesktop.secrets",
+        "org.freedesktop.impl.portal.PermissionStore",
+        "org.gnome.keyring",
+        "org.kde.kwalletd",
+        "ca.desrt.dconf",
+        "org.freedesktop.DBus",
+    ];
+    const OLAGAN: [&str; 6] = ["org.freedesktop.portal.", "org.freedesktop.Notifications", "org.kde.StatusNotifierWatcher", "com.canonical.AppMenu.Registrar", "org.freedesktop.ScreenSaver", "org.mpris.MediaPlayer2"];
+    match kip {
+        "none" | "see" => None,
+        _ if ad.starts_with("org.freedesktop.Flatpak") => Some(format!("{DIKKAT}korumalı alanın dışında komut çalıştırabilir")),
+        _ if TEHLIKELI.iter().any(|t| ad.starts_with(t)) => Some(format!("{DIKKAT}oturum hizmetiyle konuşur: {ad}")),
+        _ if OLAGAN.iter().any(|t| ad.starts_with(t)) => None,
+        "own" => Some(format!("D-Bus hizmeti sunar: {ad}")),
+        _ => Some(format!("Başka bir uygulamayla konuşur: {ad}")),
+    }
+}
+
 /// Uzak depodaki bilgi: (indirme, kurulu boy, çalışma ortamı).
 pub fn boyutlar(kimlik: &str, uzak: &str) -> Option<(u64, u64, String)> {
-    let o = Command::new("flatpak").args(["remote-info", uzak, kimlik]).env("LC_ALL", "C.UTF-8").output().ok()?;
+    let o = Command::new("flatpak").args(["remote-info", "--", uzak, kimlik]).env("LC_ALL", "C.UTF-8").output().ok()?;
     let s = String::from_utf8_lossy(&o.stdout);
     let al = |k: &str| s.lines().find_map(|l| l.trim().strip_prefix(k)).map(|v| v.trim().to_string());
     Some((
@@ -158,7 +254,22 @@ mod testler {
     fn izin() {
         let m = "[Application]\nname=x\n\n[Context]\nshared=network;ipc;\nsockets=x11;wayland;pulseaudio;\ndevices=dri;\nfilesystems=xdg-download;home:ro;\n";
         let v = izin_ozeti(m);
-        assert_eq!(v, ["Ağ erişimi", "X11 ekranı (diğer pencereleri görebilir)", "Ses (hoparlör ve mikrofon)", "Ekran kartı hızlandırması", "İndirilenler klasörü", "Ev dizinindeki tüm dosyalar"]);
+        assert_eq!(v, ["Ağ erişimi", "X11 ekranı (diğer pencereleri görebilir)", "Ses (hoparlör ve mikrofon)", "Ekran kartı hızlandırması", "İndirilenler klasörü", "Ev dizinindeki tüm dosyalar (salt okunur)"]);
         assert_eq!(boy_coz("12.5 MB"), Some(12_500_000));
+    }
+
+    #[test]
+    fn tehlikeli_izinler_gizlenmez() {
+        let m = "[Application]\nname=x\n\n[Context]\nsockets=wayland;session-bus;\nfilesystems=xdg-config/autostart;~/.bashrc;home;xdg-config/kdeglobals:ro;host-etc;\nfeatures=devel;\nfoo=bar;\n\n[Session Bus Policy]\norg.freedesktop.systemd1=talk\norg.freedesktop.portal.Desktop=talk\norg.example.Other=talk\n\n[System Bus Policy]\norg.freedesktop.login1=talk\n";
+        let v = izin_ozeti(m);
+        let dikkat = v.iter().filter(|x| x.starts_with(DIKKAT)).count();
+        assert_eq!(dikkat, 7, "{v:?}");
+        assert!(v.contains(&"Dosyaları okuyabilir: xdg-config/kdeglobals".to_string()));
+        assert!(v.contains(&"Sistem ayarları (/etc)".to_string()));
+        assert!(v.contains(&"Diğer izin: foo=bar".to_string()));
+        assert!(v.contains(&"Başka bir uygulamayla konuşur: org.example.Other".to_string()));
+        assert!(!v.iter().any(|x| x.contains("portal")));
+        // "!" ile kaldırılan izin listelenmez.
+        assert!(izin_ozeti("[Context]\nsockets=!x11;\n").is_empty());
     }
 }

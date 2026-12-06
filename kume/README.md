@@ -74,10 +74,24 @@ kume ~/İndirilenler/x.deb      # .deb dosyasının detay sayfası
 ### Güvenlik
 
 - Arayüz hiçbir zaman kök olarak çalışmaz. Yalnız `kume-yardimci`
-  `pkexec` ile yükseltilir (`org.bacakos.kume.yonet`, `auth_admin_keep`).
+  `pkexec` ile yükseltilir. Depo işlemleri `org.bacakos.kume.yonet`
+  (`auth_admin_keep`) ile; imzasız yerel `.deb` ise ayrı bir yardımcı
+  süreçte `kume-yardimci --yerel` olarak `org.bacakos.kume.yerel`
+  (`auth_admin`, yetki tutulmaz) ile kurulur: `--yerel` kipi tek bir `DEB`
+  komutu işleyip çıkar, olağan kip `DEB` komutunu reddeder. Böylece tutulan
+  yetkiyle aynı oturumdaki başka bir süreç kök olarak paket kuramaz.
+- Arayüz `PR_SET_DUMPABLE` ile kendini korur: aynı kullanıcının başka
+  süreçleri `/proc/<pid>/fd` üzerinden yardımcının stdin borusunu açamaz.
 - Yardımcı yalnız `apt-get`'i sabit seçeneklerle çağırır. Paket adları
   Debian kurallarına göre doğrulanır (`-o …` gibi seçenek sokulamaz), `.deb`
-  yolu mutlak ve var olan bir dosya olmalı.
+  yolu mutlak, var olan bir dosya olmalı ve denetim karakteri içermemeli.
+- Flatpak izin özeti varsayılan olarak reddeder: tanınmayan her izin
+  olduğu gibi gösterilir, korumalı alanı aşabilecekler (oturum/sistem veri
+  yolu, ev dizinine ya da ayar dosyalarına yazma, geliştirici kipi…)
+  "Dikkat" ile işaretlenir. İzinler okunamazsa kurulum yapılmaz; raftaki
+  Kur düğmesi Flatpak için önce detay sayfasını açar. `flatpak update -y`
+  yeni izinleri sessizce kabul ettiğinden, izni artan güncellemeler için
+  önce onay istenir.
 - Her işten önce yardımcı planı yeniden simüle eder: temel paketleri
   kaldıracak plan hiçbir koşulda çalışmaz, korunan paketler için arayüzden
   açık onay (`KALDIR!`) gerekir. Arayüz aynı denetimi kuyruğa almadan önce

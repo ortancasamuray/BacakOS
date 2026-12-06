@@ -16,7 +16,7 @@ use kume::apt::{self, Eylem, Plan};
 use kume::katalog::{boyut_yazi, katla, EkUygulama, Katalog, Kategori, Kaynak, Sonuc, Suzgec, Uygulama, KATEGORILER};
 use kume::koruma::{self, Karar};
 use kume::kuyruk::{Hedef, Is, IsTuru, Kuyruk, KuyrukOlayi};
-use kume::protokol::{Asama, Komut};
+use kume::protokol::{self, Asama, Komut};
 use kume::{deb822, flatpak, gecmis};
 use slint::{Color, ComponentHandle, Model, ModelRc, SharedString, VecModel};
 
@@ -43,6 +43,8 @@ struct Detay {
     boyut: Option<String>,
     plan: Option<Plan>,
     karar: Option<Karar>,
+    /// Flatpak izin özeti: kurulum yalnız bu başarıyla okunup gösterildiyse yapılır.
+    flatpak_izin: Option<Result<Vec<String>, String>>,
     ekranlar: Vec<String>,
 }
 
@@ -51,6 +53,8 @@ enum Bekleyen {
     Kur { anahtar: String, indirme: u64 },
     Kaldir { anahtar: String, onayli: bool },
     TumunuGuncelle { indirme: u64 },
+    /// İzinleri artan ya da okunamayan Flatpak güncellemeleri: (anahtar, ad, kimlik).
+    FlatpakGuncelle(Vec<(String, String, String)>),
 }
 
 #[derive(Default)]
@@ -696,7 +700,7 @@ impl Durum {
         g.set_d_korunan(false);
         g.set_d_engel(false);
         g.set_d_hesaplaniyor(true);
-        self.detay = Some(Detay { anahtar: u.anahtar.clone(), u: u.clone(), boyut: None, plan: None, karar: None, ekranlar });
+        self.detay = Some(Detay { anahtar: u.anahtar.clone(), u: u.clone(), boyut: None, plan: None, karar: None, flatpak_izin: None, ekranlar });
         self.detay_tazele();
         g.set_detay_acik(true);
         self.detay_hesapla();
@@ -739,7 +743,7 @@ impl Durum {
         let kurulu = self.k.kurulu_mu(&u);
         enum Sonuc {
             Apt { plan: Result<Plan, String>, surum: (String, String) },
-            Flatpak { boy: Option<(u64, u64, String)>, izin: Vec<String> },
+            Flatpak { boy: Option<(u64, u64, String)>, izin: Result<Vec<String>, String> },
         }
         let u2 = u.clone();
         arka(
@@ -787,11 +791,26 @@ impl Durum {
                             let surum = ortam.rsplit('/').next().unwrap_or("");
                             ozet.push(format!("Çalışma ortamı: {ad} {surum} (kurulu değilse o da indirilir)"));
                         }
-                        izin.push("Korumalı alanda (sandbox) çalışır; erişimi aşağıdakilerle sınırlıdır:".into());
-                        if iz.is_empty() {
-                            izin.push("Özel bir izin istemiyor".into());
+                        match &iz {
+                            Err(e) => {
+                                izin.push("İzinler okunamadı.".into());
+                                uyari = format!("Uygulamanın izinleri okunamadı ({e}); izinleri görülmeden kurulum yapılmaz.");
+                            }
+                            Ok(iz) => {
+                                let dikkat = iz.iter().any(|x| x.starts_with(flatpak::DIKKAT));
+                                izin.push(if dikkat { "Korumalı alanda (sandbox) çalışır, ancak bazı izinleri bu sınırı aşar:" } else { "Korumalı alanda (sandbox) çalışır; erişimi aşağıdakilerle sınırlıdır:" }.into());
+                                if iz.is_empty() {
+                                    izin.push("Özel bir izin istemiyor".into());
+                                }
+                                izin.extend(iz.iter().cloned());
+                                if dikkat {
+                                    uyari = "Bu uygulama korumalı alanın dışına çıkabilecek izinler istiyor (\"Dikkat\" ile işaretli). Yalnız güvendiğiniz uygulamaları kurun.".into();
+                                }
+                            }
                         }
-                        izin.extend(iz);
+                        if let Some(x) = d.detay.as_mut() {
+                            x.flatpak_izin = Some(iz);
+                        }
                     }
                     Sonuc::Apt { plan, surum: (kurulu_s, aday) } => {
                         if !aday.is_empty() || !kurulu_s.is_empty() {
@@ -928,7 +947,7 @@ impl Durum {
                 self.kartlari_tazele();
             }
             "guncelle" => match &u.kaynak {
-                Some(Kaynak::Flatpak(_)) => self.ekle(&u.anahtar, &u.ad, IsTuru::Guncelle, Hedef::Flatpak(vec!["update".into(), "-y".into(), "--noninteractive".into(), u.paket.clone()]), 0),
+                Some(Kaynak::Flatpak(r)) => self.flatpak_guncelle(vec![(u.anahtar.clone(), u.ad.clone(), u.paket.clone(), r.clone())]),
                 _ => {
                     let indirme = self.k.paketler.get(&u.paket).map(|p| p.boyut).unwrap_or(0);
                     self.ekle(&u.anahtar, &u.ad, IsTuru::Guncelle, Hedef::Apt(Komut::Yukselt(vec![u.paket.clone()])), indirme);
@@ -936,8 +955,18 @@ impl Durum {
             },
             "kur" => match &u.kaynak {
                 Some(Kaynak::Flatpak(r)) => {
-                    let hedef = Hedef::Flatpak(vec!["install".into(), "-y".into(), "--noninteractive".into(), r.clone(), u.paket.clone()]);
-                    self.ekle(&u.anahtar, &u.ad, IsTuru::Kur, hedef, 0);
+                    // flatpak -y --noninteractive kendi izin listesini göstermez:
+                    // kurulum yalnız detay sayfasında izinler okunup gösterildiyse yapılır.
+                    let izin = self.detay.as_ref().filter(|x| x.anahtar == u.anahtar).map(|x| x.flatpak_izin.as_ref().map(|i| i.is_ok()));
+                    match izin {
+                        Some(Some(true)) => {
+                            let hedef = Hedef::Flatpak(vec!["install".into(), "-y".into(), "--noninteractive".into(), "--".into(), r.clone(), u.paket.clone()]);
+                            self.ekle(&u.anahtar, &u.ad, IsTuru::Kur, hedef, 0);
+                        }
+                        Some(Some(false)) => self.bildir("İzinler okunamadığı için kurulum yapılmadı.", true),
+                        Some(None) => self.bildir("İzinler hesaplanıyor; biraz sonra yeniden deneyin.", false),
+                        None => self.detay_ac(&u.anahtar),
+                    }
                 }
                 _ => {
                     // Detay sayfasında hesaplanmış plan varsa onu kullan.
@@ -1045,13 +1074,62 @@ impl Durum {
             Bekleyen::Kaldir { anahtar, onayli } => {
                 let Some(u) = self.uygulama(&anahtar).map(|u| self.etkin(u)) else { return };
                 let hedef = match &u.kaynak {
-                    Some(Kaynak::Flatpak(_)) => Hedef::Flatpak(vec!["uninstall".into(), "-y".into(), "--noninteractive".into(), u.paket.clone()]),
+                    Some(Kaynak::Flatpak(_)) => Hedef::Flatpak(vec!["uninstall".into(), "-y".into(), "--noninteractive".into(), "--".into(), u.paket.clone()]),
                     _ => Hedef::Apt(Komut::Kaldir { paketler: vec![u.paket.clone()], onayli }),
                 };
                 self.ekle(&u.anahtar, &u.ad, IsTuru::Kaldir, hedef, 0);
             }
             Bekleyen::TumunuGuncelle { indirme } => self.tumunu_ekle(indirme),
+            Bekleyen::FlatpakGuncelle(isler) => {
+                for (anahtar, ad, id) in isler {
+                    self.flatpak_guncelleme_ekle(&anahtar, &ad, id);
+                }
+            }
         }
+    }
+
+    fn flatpak_guncelleme_ekle(&mut self, anahtar: &str, ad: &str, id: String) {
+        self.ekle(anahtar, ad, IsTuru::Guncelle, Hedef::Flatpak(vec!["update".into(), "-y".into(), "--noninteractive".into(), "--".into(), id]), 0);
+    }
+
+    /// Flatpak güncellemeleri: `update -y` yeni izinleri sessizce kabul eder;
+    /// izni artan ya da okunamayanlar için önce onay alınır.
+    fn flatpak_guncelle(&mut self, isler: Vec<(String, String, String, String)>) {
+        if isler.is_empty() {
+            return;
+        }
+        arka(
+            move || {
+                isler
+                    .into_iter()
+                    .map(|(anahtar, ad, id, uzak)| {
+                        let yeni = if uzak.is_empty() { Err("depo bilinmiyor".to_string()) } else { flatpak::yeni_izinler(&id, &uzak) };
+                        (anahtar, ad, id, yeni)
+                    })
+                    .collect::<Vec<_>>()
+            },
+            |d, sonuc| {
+                let mut sor = Vec::new();
+                let mut metin = Vec::new();
+                for (anahtar, ad, id, yeni) in sonuc {
+                    match yeni {
+                        Ok(y) if y.is_empty() => d.flatpak_guncelleme_ekle(&anahtar, &ad, id),
+                        Ok(y) => {
+                            metin.push(format!("{ad}: {}", y.join("; ")));
+                            sor.push((anahtar, ad, id));
+                        }
+                        Err(e) => {
+                            metin.push(format!("{ad}: izinler okunamadı ({e})"));
+                            sor.push((anahtar, ad, id));
+                        }
+                    }
+                }
+                if !sor.is_empty() {
+                    let tehlike = metin.iter().any(|m| m.contains(flatpak::DIKKAT) || m.contains("okunamadı"));
+                    d.onay_sor(Bekleyen::FlatpakGuncelle(sor), "Yeni izinler", &format!("Güncelleme yeni izinler istiyor:\n{}", metin.join("\n")), "Yine de güncelle", tehlike);
+                }
+            },
+        );
     }
 
     fn tumunu_guncelle(&mut self) {
@@ -1081,16 +1159,18 @@ impl Durum {
         if self.k.guncellemeler.iter().any(|g| g.kaynak == Kaynak::Apt) {
             self.ekle(TUMU, "Sistem güncellemeleri", IsTuru::Guncelle, Hedef::Apt(Komut::TumunuYukselt), indirme);
         }
-        let fp: Vec<(String, String)> = self
+        let fp: Vec<(String, String, String, String)> = self
             .k
             .guncellemeler
             .iter()
-            .filter(|g| matches!(g.kaynak, Kaynak::Flatpak(_)))
-            .map(|g| (g.paket.clone(), self.k.uygulama(&format!("flatpak:{}", g.paket)).map(|u| u.ad).unwrap_or_else(|| g.paket.clone())))
+            .filter_map(|g| {
+                let Kaynak::Flatpak(uzak) = &g.kaynak else { return None };
+                let anahtar = format!("flatpak:{}", g.paket);
+                let ad = self.k.uygulama(&anahtar).map(|u| u.ad).unwrap_or_else(|| g.paket.clone());
+                Some((anahtar, ad, g.paket.clone(), uzak.clone()))
+            })
             .collect();
-        for (id, ad) in fp {
-            self.ekle(&format!("flatpak:{id}"), &ad, IsTuru::Guncelle, Hedef::Flatpak(vec!["update".into(), "-y".into(), "--noninteractive".into(), id]), 0);
-        }
+        self.flatpak_guncelle(fp);
     }
 
     fn kuyruk_olayi(&mut self, o: KuyrukOlayi) {
@@ -1260,6 +1340,12 @@ impl Durum {
 
     fn deb_ac(&mut self, y: &Path) {
         let y = y.canonicalize().unwrap_or_else(|_| y.to_path_buf());
+        // Yardımcı protokolü satır tabanlı: denetim karakteri ya da UTF-8 dışı
+        // bayt içeren yol tek bir komut olarak taşınamaz.
+        if !protokol::deb_yolu_tasinabilir(&y) {
+            self.bildir("Bu dosyanın adı desteklenmeyen karakterler içeriyor; yeniden adlandırıp tekrar deneyin.", true);
+            return;
+        }
         let yol = y.clone();
         arka(
             move || deb_bilgisi(&yol),
@@ -1297,7 +1383,7 @@ fn deb_bilgisi(y: &Path) -> Option<Uygulama> {
 
 fn ac(u: &Uygulama) {
     let r = if u.flatpak_mi() {
-        std::process::Command::new("flatpak").args(["run", &u.paket]).stdin(std::process::Stdio::null()).spawn().map(|_| ())
+        std::process::Command::new("flatpak").args(["run", "--", &u.paket]).stdin(std::process::Stdio::null()).spawn().map(|_| ())
     } else if let Some(a) = u.masaustu.as_deref().and_then(bacak_sdk::masaustu::uygulama) {
         a.baslat(&[]).map(|_| ())
     } else {
@@ -1341,6 +1427,11 @@ fn deb_dosyalari() -> Vec<DebDosyasi> {
 // ------------------------------------------------------------------ main
 
 fn main() -> Result<(), slint::PlatformError> {
+    // Aynı kullanıcının başka süreçleri /proc/<pid>/fd üzerinden yetkili
+    // yardımcının stdin borusunu açıp komut yazamasın.
+    unsafe {
+        libc::prctl(libc::PR_SET_DUMPABLE, 0, 0, 0, 0);
+    }
     let _ = slint::set_xdg_app_id("kume");
     let argumanlar: Vec<String> = std::env::args().skip(1).collect();
     let ui = KumePenceresi::new()?;

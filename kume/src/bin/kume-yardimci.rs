@@ -5,6 +5,11 @@
 //! yazar. Temel sistem paketlerini kaldıracak planları çalıştırmaz.
 //!
 //! `--deneme`: yetkisiz deneme kipi; `apt-get -s` planından sahte ilerleme üretir.
+//!
+//! `--yerel`: yerel `.deb` kipi. Ayrı Polkit eylemiyle (`org.bacakos.kume.yerel`,
+//! yetki tutulmaz) başlatılır, yalnız tek bir `DEB` komutu işler ve çıkar.
+//! Olağan kip (`org.bacakos.kume.yonet`, yetki birkaç dakika tutulur) `DEB`
+//! komutunu reddeder: tutulan yetkiyle imzasız paket kök olarak kurulamaz.
 
 use std::io::{BufRead, BufReader, Read, Write};
 use std::os::fd::{FromRawFd, RawFd};
@@ -25,6 +30,7 @@ fn yaz(o: Olay) {
 
 fn main() {
     let deneme = std::env::args().any(|a| a == "--deneme");
+    let yerel = std::env::args().nth(1).as_deref() == Some("--yerel");
     if !deneme && unsafe { libc::geteuid() } != 0 {
         eprintln!("kume-yardimci: kök yetkisi gerekiyor (pkexec ile çalıştırın)");
         std::process::exit(1);
@@ -39,6 +45,9 @@ fn main() {
             continue;
         }
         let sonuc = match Komut::coz(&satir) {
+            Ok(k @ Komut::Deb(_)) if yerel => calistir(&k, deneme),
+            Ok(Komut::Deb(_)) => Err("Yerel paketler ayrı yetkilendirme ister.".into()),
+            Ok(_) if yerel => Err("Bu kipte yalnız yerel paket kurulabilir.".into()),
             Ok(k) => calistir(&k, deneme),
             Err(e) => Err(format!("Geçersiz istek: {e}")),
         };
@@ -46,6 +55,10 @@ fn main() {
             Ok(()) => Olay::Bitti,
             Err(e) => Olay::Hata(e),
         });
+        if yerel {
+            // Tek komut: yetki bir sonraki satıra taşınmaz.
+            break;
+        }
     }
 }
 
