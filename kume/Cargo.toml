@@ -1,0 +1,38 @@
+[package]
+name        = "kume"
+version     = "0.1.0"
+edition     = "2021"
+description = "Küme — dokunmatik dostu uygulama mağazası ve paket yöneticisi (APT, Flatpak, .deb)"
+license     = "GPL-3.0-or-later"
+authors     = ["Bacak Desktop Project <bilgi@anadolupanteri.org.tr>"]
+
+[lib]
+name = "kume"
+path = "src/lib.rs"
+
+[[bin]]
+name = "kume"
+path = "src/main.rs"
+
+# pkexec ile kök olarak çalışan küçük yardımcı: yalnız apt-get'i, doğrulanmış
+# paket adlarıyla çağırır.
+[[bin]]
+name = "kume-yardimci"
+path = "src/bin/kume-yardimci.rs"
+
+[dependencies]
+bacak-sdk       = { path = "../BacakOsSDK/crates/bacak-sdk" }
+bacak-sdk-slint = { path = "../BacakOsSDK/crates/bacak-sdk-slint" }
+slint = { version = "1.19", default-features = false, features = ["compat-1-2", "std", "backend-winit", "backend-winit-wayland", "backend-winit-x11", "renderer-femtovg", "renderer-software", "image-default-formats", "unstable-winit-030"] }
+flate2    = "1"
+roxmltree = "0.21"
+libc      = "0.2"
+serde_json = "1"
+ureq = { version = "3", default-features = false, features = ["rustls", "gzip", "platform-verifier"] }
+
+[build-dependencies]
+bacak-sdk-slint = { path = "../BacakOsSDK/crates/bacak-sdk-slint", features = ["derleme"] }
+
+[profile.release]
+lto = "thin"
+strip = true
