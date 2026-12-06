@@ -5,10 +5,10 @@
 //   Kategoriler ── büyük kartlar → kategori listesi
 //   Ara ── anlık arama + süzgeç çipleri
 //   Kitaplık ── Güncellemeler / Kurulu / Kuyruk / Geçmiş
-//   Herhangi bir kart → Detay (sağdan kayar; geri düğmesi ya da soldan kaydırma)
+//   Herhangi bir kart → Detay (sağdan kayar; alttaki Geri düğmesi ya da soldan kaydırma)
 //
-// Dar ekranda (dikey tablet) alt gezinti çubuğu, genişte (tahta, yatay tablet)
-// sol gezinti rayı. Tüm dokunma hedefleri en az 48 px.
+// Gezinti her ekranda altta (genişte düğmeler ortada). Tüm dokunma hedefleri
+// en az 48 px.
 
 import { BacakTema, BacakPencere } from "@bacak";
 import { ListView } from "std-widgets.slint";
@@ -721,24 +721,36 @@ component KategorilerSayfasi inherits Rectangle {
     }
     if Kume.kategori-acik: VerticalLayout {
         HorizontalLayout {
-            height: 56px;
-            padding-left: 4px;
-            spacing: 4px;
-            SimgeDugme {
-                y: 4px;
-                yol: Yol.geri;
-                tiklandi => { Kume.kategori-acik = false; }
-            }
+            padding-left: 20px;
             Text {
-                text: Kume.kategori-adi;
-                color: BacakTema.metin;
-                font-size: 20px;
-                font-weight: 600;
-                vertical-alignment: center;
+            height: 56px;
+            text: Kume.kategori-adi;
+            color: BacakTema.metin;
+            font-size: 20px;
+            font-weight: 600;
+            vertical-alignment: center;
             }
         }
         ListView {
             for k in Kume.kategori-kartlari: SatirKart { kart: k; }
+        }
+        // Geri düğmesi altta (detay sayfasıyla aynı).
+        Rectangle {
+            height: 68px;
+            background: BacakTema.yuzey;
+            Rectangle { height: 1px; y: 0; background: BacakTema.cizgi; }
+            HorizontalLayout {
+                padding-left: 12px;
+                padding-right: 12px;
+                padding-top: 10px;
+                padding-bottom: 10px;
+                Dugme {
+                    metin: "Geri";
+                    yol: Yol.geri;
+                    tiklandi => { Kume.kategori-acik = false; }
+                }
+                Rectangle { horizontal-stretch: 1; }
+            }
         }
     }
 }
@@ -1136,33 +1148,44 @@ component BilgiKutusu inherits VerticalLayout {
 component DetaySayfasi inherits Rectangle {
     background: BacakTema.arka;
     property <bool> genis: self.width > 760px;
-    // Üst çubuk
-    ust := HorizontalLayout {
-        y: 0;
-        height: 60px;
-        padding-left: 6px;
-        padding-right: 6px;
-        SimgeDugme {
-            y: 6px;
-            yol: Yol.geri;
-            tiklandi => { Kume.geri(); }
-        }
-        Text {
-            text: kaydir.content-y < -140px ? Kume.d.ad : "";
-            color: BacakTema.metin;
-            font-size: 18px;
-            font-weight: 600;
-            vertical-alignment: center;
-            overflow: elide;
-            horizontal-stretch: 1;
+    // Alt çubuk: geri düğmesi parmağın erişebileceği yerde, altta.
+    property <length> cubuk: 68px;
+    Rectangle {
+        x: 0;
+        y: root.height - root.cubuk;
+        width: root.width;
+        height: root.cubuk;
+        background: BacakTema.yuzey;
+        Rectangle { height: 1px; y: 0; background: BacakTema.cizgi; }
+        HorizontalLayout {
+            padding-left: 12px;
+            padding-right: 12px;
+            padding-top: 10px;
+            padding-bottom: 10px;
+            spacing: 12px;
+            Dugme {
+                metin: "Geri";
+                yol: Yol.geri;
+                tiklandi => { Kume.geri(); }
+            }
+            Text {
+                text: kaydir.content-y < -140px ? Kume.d.ad : "";
+                color: BacakTema.metin;
+                font-size: 18px;
+                font-weight: 600;
+                vertical-alignment: center;
+                overflow: elide;
+                horizontal-stretch: 1;
+            }
         }
     }
     kaydir := Flickable {
-        y: 60px;
-        height: parent.height - 60px;
+        y: 0;
+        height: parent.height - root.cubuk;
         content-height: icerik.preferred-height;
         icerik := VerticalLayout {
             width: kaydir.width;
+            padding-top: 20px;
             padding-left: root.genis ? 40px : 20px;
             padding-right: root.genis ? 40px : 20px;
             padding-bottom: 32px;
@@ -1754,9 +1777,9 @@ export component KumePenceresi inherits BacakPencere {
     min-height: 480px;
     icon: @image-url("../paket/kume.svg");
 
-    property <bool> genis: self.width >= 900px;
-    property <length> ray: genis ? 96px : 0px;
-    property <length> alt: genis ? 0px : 76px;
+    property <length> ray: 0px;
+    property <length> alt: 76px;
+    property <length> oge: min(self.width / 4, 180px);
     property <length> ust-boy: 64px;
     property <int> rozet: Kume.guncellemeler.length;
 
@@ -1865,8 +1888,8 @@ export component KumePenceresi inherits BacakPencere {
         if !Kume.yukleniyor && Kume.sayfa == 3: KitaplikSayfasi { }
     }
 
-    // Gezinti: dar ekranda altta, genişte solda.
-    if !root.genis: Rectangle {
+    // Gezinti her zaman altta; geniş ekranda düğmeler ortada toplanır.
+    Rectangle {
         x: 0;
         y: root.height - root.alt;
         height: root.alt;
@@ -1874,26 +1897,11 @@ export component KumePenceresi inherits BacakPencere {
         Rectangle { height: 1px; y: 0; background: BacakTema.cizgi; }
         HorizontalLayout {
             padding-top: 4px;
-            GezintiOgesi { metin: "Keşfet"; yol: Yol.kesfet; secili: Kume.sayfa == 0; horizontal-stretch: 1; tiklandi => { root.git(0); } }
-            GezintiOgesi { metin: "Kategoriler"; yol: Yol.kategoriler; secili: Kume.sayfa == 1; horizontal-stretch: 1; tiklandi => { root.git(1); } }
-            GezintiOgesi { metin: "Ara"; yol: Yol.ara; secili: Kume.sayfa == 2; horizontal-stretch: 1; tiklandi => { root.git(2); } }
-            GezintiOgesi { metin: "Kitaplık"; yol: Yol.kitaplik; secili: Kume.sayfa == 3; rozet: root.rozet; horizontal-stretch: 1; tiklandi => { root.git(3); } }
-        }
-    }
-    if root.genis: Rectangle {
-        x: 0;
-        y: 0;
-        width: root.ray;
-        background: BacakTema.yuzey;
-        Rectangle { width: 1px; x: parent.width - 1px; background: BacakTema.cizgi; }
-        VerticalLayout {
-            padding-top: 80px;
-            spacing: 16px;
-            alignment: start;
-            GezintiOgesi { metin: "Keşfet"; yol: Yol.kesfet; secili: Kume.sayfa == 0; tiklandi => { root.git(0); } }
-            GezintiOgesi { metin: "Kategoriler"; yol: Yol.kategoriler; secili: Kume.sayfa == 1; tiklandi => { root.git(1); } }
-            GezintiOgesi { metin: "Ara"; yol: Yol.ara; secili: Kume.sayfa == 2; tiklandi => { root.git(2); } }
-            GezintiOgesi { metin: "Kitaplık"; yol: Yol.kitaplik; secili: Kume.sayfa == 3; rozet: root.rozet; tiklandi => { root.git(3); } }
+            alignment: center;
+            GezintiOgesi { metin: "Keşfet"; yol: Yol.kesfet; secili: Kume.sayfa == 0; width: root.oge; tiklandi => { root.git(0); } }
+            GezintiOgesi { metin: "Kategoriler"; yol: Yol.kategoriler; secili: Kume.sayfa == 1; width: root.oge; tiklandi => { root.git(1); } }
+            GezintiOgesi { metin: "Ara"; yol: Yol.ara; secili: Kume.sayfa == 2; width: root.oge; tiklandi => { root.git(2); } }
+            GezintiOgesi { metin: "Kitaplık"; yol: Yol.kitaplik; secili: Kume.sayfa == 3; rozet: root.rozet; width: root.oge; tiklandi => { root.git(3); } }
         }
     }
 
