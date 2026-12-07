@@ -204,6 +204,12 @@ pub fn configure(config: &Config, cancel: &Cancel, on: &mut Reporter) -> Result<
     // ISO.
     let purge = format!("apt-get purge -y {LIVE_PACKAGES}");
     cmd::chroot(TARGET, "sh", &["-c", &purge], cancel)?;
+
+    // The installer itself is live-medium only too: an installed system has
+    // nothing to install, and its "BacakOS Kur" launcher would only invite
+    // repartitioning the running disk. Nothing depends on it, so dpkg alone
+    // removes it; dpkg also succeeds if it is not in the image at all.
+    cmd::chroot(TARGET, "dpkg", &["--purge", "kur"], cancel)?;
     on(0.85, "");
 
     std::fs::remove_file(format!("{TARGET}/etc/machine-id")).ok();
