@@ -268,6 +268,30 @@ impl SurecIzleyici {
     }
 }
 
+/// `pkexec [seçenekler] <program>`: süreç gerçekten /usr/bin/pkexec mi ve
+/// program root'a ait, başkalarınca yazılamayan bir sistem dosyası mı.
+fn pkexec_sistem_programi(s: &Surec) -> bool {
+    use std::os::unix::fs::MetadataExt;
+    if s.kimlik_uyusmaz || s.exe_sahip != Some(0) || !matches!(s.yol.as_str(), "/usr/bin/pkexec" | "/bin/pkexec") {
+        return false;
+    }
+    let mut a = s.argv.iter().skip(1);
+    let program = loop {
+        match a.next().map(String::as_str) {
+            Some("--user" | "-u") => {
+                a.next();
+            }
+            Some(x) if x.starts_with("--") => {}
+            Some(x) => break x,
+            None => return false,
+        }
+    };
+    if !program.starts_with('/') || !proc::sistem_yolu_mu(program) || program.contains("/../") || proc::kabuk_mu(program) || proc::yorumlayici_mi(program) {
+        return false;
+    }
+    std::fs::metadata(program).is_ok_and(|m| m.is_file() && m.uid() == 0 && m.mode() & 0o022 == 0)
+}
+
 /// exec anındaki saf değerlendirme (test edilebilir). `None` = sessiz.
 pub fn exec_degerlendir(s: &Surec, izin: &Izinler) -> Option<Olay> {
     let mut isaretler: Vec<&'static str> = Vec::new();
@@ -293,6 +317,19 @@ pub fn exec_degerlendir(s: &Surec, izin: &Izinler) -> Option<Olay> {
     }
     // Modül yükleme aşağıda argümanlara bakılarak ayrıca değerlendirilir (-r hariç).
     isaretler.extend(tara::komut_isaretleri(&s.komut).into_iter().filter(|i| *i != "modul_yukleme"));
+    // pkexec'in kendisi root'a ait bir sistem programını (paket yöneticisi
+    // yardımcısı vb.) çalıştırıyorsa yetki kararını Polkit verir: argv'deki
+    // "pkexec" kalıbı burada saldırı sayılmaz. Kabuk/yorumlayıcı hariç.
+    if s.ad == "pkexec" {
+        if s.argv.is_empty() {
+            // argc == 0 (CVE-2021-4034 "pwnkit" biçimi).
+            if !isaretler.contains(&"yetki_yukseltme") {
+                isaretler.push("yetki_yukseltme");
+            }
+        } else if pkexec_sistem_programi(s) {
+            isaretler.retain(|i| *i != "yetki_yukseltme");
+        }
+    }
 
     // Yorumlayıcıyla çalıştırılan betik dosyası: `bash /tmp/x.sh`, `python3 ~/İndirilenler/a.py`,
     // `cd /tmp; bash x.sh`, `ld-linux-x86-64.so.2 /tmp/x`. Argv metnine değil, yorumlayıcının
@@ -600,6 +637,23 @@ mod tests {
         assert!(o.var_mi("yol_kimlik_uyusmaz"));
         assert!(!o.var_mi("izinli"));
         assert!(crate::kural::degerlendir(&o).skor >= 60);
+    }
+
+    #[test]
+    fn pkexec_sistem_yardimcisi_sessiz() {
+        let i = Izinler::default();
+        // Polkit'in onayladığı root'a ait sistem programı: alarm yok.
+        assert!(exec_degerlendir(&surec("/usr/bin/pkexec", &["pkexec", "/usr/bin/true"]), &i).is_none());
+        assert!(exec_degerlendir(&surec("/usr/bin/pkexec", &["pkexec", "--disable-internal-agent", "/usr/bin/true", "--x"]), &i).is_none());
+        // Kabuk, geçici dizin ya da göreli yol: işaretlenir.
+        for argv in [&["pkexec", "/usr/bin/bash", "-c", "id"][..], &["pkexec", "/tmp/x"], &["pkexec", "true"]] {
+            let o = exec_degerlendir(&surec("/usr/bin/pkexec", argv), &i).unwrap_or_else(|| panic!("{argv:?}"));
+            assert!(o.var_mi("yetki_yukseltme"), "{argv:?}");
+        }
+        // argc == 0 (pwnkit).
+        assert!(exec_degerlendir(&surec("/usr/bin/pkexec", &[]), &i).unwrap().var_mi("yetki_yukseltme"));
+        // Başka bir süreç adı altında "pkexec" geçen komut eskisi gibi.
+        assert!(exec_degerlendir(&surec("/usr/bin/bash", &["bash", "-c", "pkexec /usr/bin/true"]), &i).unwrap().var_mi("yetki_yukseltme"));
     }
 
     #[test]
