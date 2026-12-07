@@ -353,7 +353,49 @@ yapılan yeniden başlatmada `authorized_default` açılmaz. "Cihazı
 etkinleştir" eylemi olaydaki cihaz kimliğine bağlıdır: porta başka bir
 cihaz takılmışsa reddedilir.
 
-## 8. Test: olayları canlandırma
+## 8. Merkezî yönetim (Uzak Yönetim)
+
+Kargu iki kipte çalışır. Kip, `kargu.conf`, panel (Ayarlar → Merkezî
+yönetim) ya da `kargu politika kip …` ile seçilir:
+
+```ini
+calisma_kipi = bagimsiz   # varsayılan: tek başına, hiçbir olay makineden çıkmaz
+calisma_kipi = istemci    # olaylar Uzak Yönetim sunucusuna iletilir
+uzak_eylem = koruyucu     # hayir | koruyucu | hepsi
+```
+
+İstemci kipinde ayrı bir ağ istemcisi yoktur. Makine Uzak Yönetim'e
+kayıtlıysa (`uzakyonetim-ajan kaydol …`), ajan kargud'un soketine
+`{"istek":"uzak_abone"}` ile bağlanır ve olayları mevcut mTLS
+bağlantısından sunucuya gönderir. Kayıt, sertifika ve yönetici girişi
+Uzak Yönetim'in kendi düzenekleridir. Olaylar sunucunun web panelinde
+**Kargu** sekmesinde tüm makineler için birlikte listelenir. Sunucu her
+makinenin canlı durumunu, portlarını, cihazlarını ve karantinasını
+sorgulayabilir.
+
+| `uzak_eylem` | Sunucunun isteyebileceği eylemler |
+|---|---|
+| `hayir` | yok (yalnız izleme) |
+| `koruyucu` | süreci sonlandır, cihazı engelle, karantinaya al |
+| `hepsi` | ek olarak cihaza izin ver, izin listesine ekle |
+
+Karar kargud'dadır, ajan ya da sunucu bunu genişletemez:
+
+* `uzak_abone` yalnız root'a ve yalnız `istemci` kipinde açılır.
+  `bagimsiz` kipte reddedilir.
+* Sunucudan gelen eylem `"uzak": true` ile işaretlenir. kargud bu eylemi
+  `calisma_kipi` ve `uzak_eylem` ile süzer ve günlüğe `merkez` olarak
+  yazar.
+* Sunucu da yalnız istemci kipini bildiren makineden olay saklar. Olaylar
+  30 gün ya da makine başına 5000 kayıt tutulur. Makine filodan
+  çıkarılınca olayları da silinir. Her uzak eylem sunucunun denetim
+  kaydına yazılır.
+
+Olay kayıtlarında süreç yolları, kullanıcı adları ve dosya adları vardır.
+İstemci kipini açmak bu bilgilerin sunucuda saklanması demektir (KVKK).
+Bu yüzden kip varsayılan olarak `bagimsiz`tır ve panel açarken onay ister.
+
+## 9. Test: olayları canlandırma
 
 Bir terminalde `kargu izle` çalışırken başka bir terminalde aşağıdakileri
 deneyin.
@@ -386,7 +428,7 @@ eylem hedeflerinin kuraldan gelmesini, uevent/proc connector
 ayrıştırmasını, `/proc/net` ayrıştırmasını, sıkıştırmayı ve fanotify
 kararlarını doğrular.
 
-## 9. Varsayımlar ve sınırlar
+## 10. Varsayımlar ve sınırlar
 
 * **ASN/ülke bilgisi yok:** Çevrimdışı bir GeoIP veri tabanı paketlenmedi.
   "Olağan dışı hedef" kavramı şu üç işaretle anlatılır: genel internet,

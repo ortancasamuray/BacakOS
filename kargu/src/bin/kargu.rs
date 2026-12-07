@@ -35,6 +35,8 @@ EYLEMLER (root ya da yönetici grubu)
   kargu politika                           geçerli politikalar
   kargu politika usb|calistirma uyar|engelle
   kargu politika yz evet|hayir | model <ad> | esik <0-100>
+  kargu politika kip bagimsiz|istemci       tek başına / Uzak Yönetim sunucusuna bağlı
+  kargu politika uzak_eylem hayir|koruyucu|hepsi
   kargu sertlestir                         önerilen sysctl profilini uygula (kalıcı)
 
 ARAÇLAR
@@ -688,6 +690,8 @@ fn politika(c: &Cikti, ne: Option<&str>, deger: Option<&str>) -> i32 {
             println!("usb          {}", a.usb_politika.ad());
             println!("calistirma   {}", a.calistirma_politikasi.ad());
             println!("yz           {}  (model {}, eşik {}, {} ms)", if a.yz_etkin { "evet" } else { "hayir" }, a.yz_model, a.yz_esik, a.yz_zaman_asimi_ms);
+            println!("kip          {}", a.calisma_kipi.ad());
+            println!("uzak_eylem   {}", a.uzak_eylem.ad());
             return 0;
         }
         (Some("usb"), Some(d)) => ("usb_politika", d),
@@ -695,7 +699,11 @@ fn politika(c: &Cikti, ne: Option<&str>, deger: Option<&str>) -> i32 {
         (Some("yz"), Some(d)) => ("yz_etkin", d),
         (Some("model"), Some(d)) => ("yz_model", d),
         (Some("esik") | Some("eşik"), Some(d)) => ("yz_esik", d),
-        _ => return hata("kullanım: kargu politika usb|calistirma uyar|engelle | yz evet|hayir | model <ad> | esik <sayı>"),
+        (Some("kip"), Some(d)) => ("calisma_kipi", d),
+        (Some("uzak_eylem"), Some(d)) => ("uzak_eylem", d),
+        _ => return hata(
+            "kullanım: kargu politika usb|calistirma uyar|engelle | yz evet|hayir | model <ad> | esik <sayı> | kip bagimsiz|istemci | uzak_eylem hayir|koruyucu|hepsi",
+        ),
     };
     basit(c.ayar, json!({"istek": "ayar", "anahtar": anahtar, "deger": deger}))
 }
@@ -722,6 +730,18 @@ fn durum(c: &Cikti) -> i32 {
     println!("  Son 24 saat: {} kritik · {} yüksek · {} orta · {} düşük · {} bilgi · {} tekrar bastırıldı",
         kritik, yuksek, sayi("orta"), sayi("düşük"), sayi("bilgi"), v.pointer("/sayaclar/bastirilan").and_then(Value::as_u64).unwrap_or(0));
     println!("  Politika: USB {} · çalıştırma {}", str_al(&v, "/politika/usb"), str_al(&v, "/politika/calistirma"));
+    match str_al(&v, "/merkez/kip") {
+        "istemci" => println!(
+            "  Merkez: istemci — {} · sunucu eylemleri: {}",
+            if v.pointer("/merkez/iletiliyor").and_then(Value::as_bool) == Some(true) {
+                "olaylar Uzak Yönetim sunucusuna iletiliyor"
+            } else {
+                "iletilmiyor (uzakyonetim-ajan kayıtlı ve çalışıyor mu?)"
+            },
+            str_al(&v, "/merkez/uzak_eylem")
+        ),
+        _ => println!("  Merkez: bağımsız — olaylar makineden çıkmaz"),
+    }
     let yz = &v["yz"];
     if yz["etkin"].as_bool() == Some(true) {
         println!("  YZ: {} · devre {} · {} başarılı / {} başarısız{}", str_al(yz, "/model"), str_al(yz, "/devre"),

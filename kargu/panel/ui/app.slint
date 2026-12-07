@@ -315,6 +315,9 @@ export component Uygulama inherits BacakPencere {
     in-out property <bool> calistirma-engelle;
     in-out property <bool> yz-etkin;
     in-out property <string> yz-model;
+    in-out property <bool> merkez-istemci;
+    in-out property <bool> merkez-eylem;
+    in property <string> merkez-durum;
     in property <int> yeni-onemli;
 
     // Olaylar
@@ -472,7 +475,26 @@ export component Uygulama inherits BacakPencere {
                         spacing: BacakTema.dolgu;
                         BacakKart {
                             horizontal-stretch: 1;
-                            Bolum { text: "YAPAY ZEKÂ"; }
+                            Bolum { text: "MERKEZÎ YÖNETİM"; }
+                    BacakKart {
+                        BacakAnahtar {
+                            metin: "Olayları Uzak Yönetim sunucusuna gönder";
+                            acik <=> root.merkez-istemci;
+                            etkin: root.yonetim;
+                            degisti(v) => { root.politika("calisma_kipi", v ? "istemci" : "bagimsiz"); }
+                        }
+                        BacakMetin { soluk: true; text: root.merkez-durum; }
+                        if root.merkez-istemci: Rectangle { height: 1px; background: BacakTema.cizgi; }
+                        if root.merkez-istemci: BacakAnahtar {
+                            metin: "Sunucu koruyucu eylem yapabilsin";
+                            acik <=> root.merkez-eylem;
+                            etkin: root.yonetim;
+                            degisti(v) => { root.politika("uzak_eylem", v ? "koruyucu" : "hayir"); }
+                        }
+                        if root.merkez-istemci: BacakMetin { soluk: true; text: "Açıkken sunucu yöneticisi bu makinede süreci sonlandırabilir, USB cihazını engelleyebilir ve dosyayı karantinaya alabilir. İzin veren eylemler (cihaza izin, izin listesi) yalnız kargu.conf'ta 'uzak_eylem = hepsi' ile açılır."; }
+                    }
+
+                    Bolum { text: "YAPAY ZEKÂ"; }
                             HorizontalLayout {
                                 spacing: 10px;
                                 Rectangle {

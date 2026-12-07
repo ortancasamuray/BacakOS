@@ -29,8 +29,76 @@ impl Politika {
     }
 }
 
+/// Kargu tek başına mı çalışır, yoksa olaylarını bir merkeze mi gönderir?
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum CalismaKipi {
+    /// Yalnız bu makine: hiçbir olay makineden çıkmaz.
+    Bagimsiz,
+    /// Uzak Yönetim ajanı (`uzakyonetim-ajan`) olayları kayıtlı olduğu
+    /// sunucuya iletir; sunucu `uzak_eylem` izin verdiği eylemleri isteyebilir.
+    Istemci,
+}
+
+impl CalismaKipi {
+    pub fn ayristir(d: &str) -> Option<Self> {
+        match d {
+            "bagimsiz" | "bağımsız" => Some(CalismaKipi::Bagimsiz),
+            "istemci" => Some(CalismaKipi::Istemci),
+            _ => None,
+        }
+    }
+    pub fn ad(self) -> &'static str {
+        match self {
+            CalismaKipi::Bagimsiz => "bagimsiz",
+            CalismaKipi::Istemci => "istemci",
+        }
+    }
+}
+
+/// İstemci kipinde sunucunun isteyebileceği eylemler.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum UzakEylem {
+    /// Sunucu yalnız izler.
+    Hayir,
+    /// Korumayı yalnız artıran eylemler: süreci sonlandır, cihazı engelle, karantina.
+    Koruyucu,
+    /// Ek olarak izin veren eylemler: cihaza izin ver, izin listesine ekle.
+    Hepsi,
+}
+
+impl UzakEylem {
+    pub fn ayristir(d: &str) -> Option<Self> {
+        match d {
+            "hayir" | "hayır" => Some(UzakEylem::Hayir),
+            "koruyucu" => Some(UzakEylem::Koruyucu),
+            "hepsi" => Some(UzakEylem::Hepsi),
+            _ => None,
+        }
+    }
+    pub fn ad(self) -> &'static str {
+        match self {
+            UzakEylem::Hayir => "hayir",
+            UzakEylem::Koruyucu => "koruyucu",
+            UzakEylem::Hepsi => "hepsi",
+        }
+    }
+    /// Sunucudan gelen bu eyleme izin var mı?
+    pub fn izin_verir(self, e: crate::kural::EylemTuru) -> bool {
+        use crate::kural::EylemTuru::*;
+        match self {
+            UzakEylem::Hayir => false,
+            UzakEylem::Koruyucu => matches!(e, SureciSonlandir | CihaziEngelle | Karantina),
+            UzakEylem::Hepsi => matches!(e, SureciSonlandir | CihaziEngelle | Karantina | CihazaIzinVer | IzinListesineEkle),
+        }
+    }
+}
+
 #[derive(Clone, Debug)]
 pub struct Ayar {
+    // --- Merkezî yönetim ---
+    pub calisma_kipi: CalismaKipi,
+    pub uzak_eylem: UzakEylem,
+
     // --- YZ ---
     /// `hayir` → YZ hiç denenmez, yalnız kural motoru.
     pub yz_etkin: bool,
@@ -82,6 +150,8 @@ pub struct Ayar {
 impl Default for Ayar {
     fn default() -> Self {
         Ayar {
+            calisma_kipi: CalismaKipi::Bagimsiz,
+            uzak_eylem: UzakEylem::Koruyucu,
             yz_etkin: true,
             yz_adres: "127.0.0.1:11434".into(),
             yz_model: "qwen2.5:3b".into(),
@@ -140,6 +210,12 @@ impl Ayar {
             };
             let pol = |d: &str| Politika::ayristir(d).ok_or_else(|| hata("uyar/engelle bekleniyor"));
             match k.trim() {
+                "calisma_kipi" => {
+                    a.calisma_kipi = CalismaKipi::ayristir(&d).ok_or_else(|| hata("bagimsiz/istemci bekleniyor"))?
+                }
+                "uzak_eylem" => {
+                    a.uzak_eylem = UzakEylem::ayristir(&d).ok_or_else(|| hata("hayir/koruyucu/hepsi bekleniyor"))?
+                }
                 "yz_etkin" => a.yz_etkin = evet(&d)?,
                 "yz_adres" => a.yz_adres = d,
                 "yz_model" => a.yz_model = d,
@@ -200,6 +276,23 @@ mod tests {
         assert!(Ayar::ayristir("usb_politika = engel").is_err());
         assert!(Ayar::ayristir("bilinmez = 1").is_err());
         assert!(Ayar::ayristir("yz_esik = çok").is_err());
+    }
+
+    #[test]
+    fn calisma_kipi_ve_uzak_eylem() {
+        use crate::kural::EylemTuru;
+        let a = Ayar::ayristir("").unwrap();
+        assert_eq!(a.calisma_kipi, CalismaKipi::Bagimsiz, "varsayılan tek başına");
+        let a = Ayar::ayristir("calisma_kipi = istemci\nuzak_eylem = hayir").unwrap();
+        assert_eq!(a.calisma_kipi, CalismaKipi::Istemci);
+        assert!(!a.uzak_eylem.izin_verir(EylemTuru::SureciSonlandir));
+        assert!(UzakEylem::Koruyucu.izin_verir(EylemTuru::Karantina));
+        assert!(!UzakEylem::Koruyucu.izin_verir(EylemTuru::IzinListesineEkle));
+        assert!(!UzakEylem::Koruyucu.izin_verir(EylemTuru::CihazaIzinVer));
+        assert!(UzakEylem::Hepsi.izin_verir(EylemTuru::CihazaIzinVer));
+        assert!(!UzakEylem::Hepsi.izin_verir(EylemTuru::SertlikUygula));
+        assert!(Ayar::ayristir("calisma_kipi = sunucu").is_err());
+        assert!(Ayar::ayristir("uzak_eylem = belki").is_err());
     }
 
     #[test]

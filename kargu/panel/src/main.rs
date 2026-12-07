@@ -365,6 +365,19 @@ fn durumu_yansit(ui: &Uygulama, v: &Value) {
     );
     ui.set_usb_engelle(s(v, "/politika/usb") == "engelle");
     ui.set_calistirma_engelle(s(v, "/politika/calistirma") == "engelle");
+    let istemci = s(v, "/merkez/kip") == "istemci";
+    ui.set_merkez_istemci(istemci);
+    ui.set_merkez_eylem(s(v, "/merkez/uzak_eylem") != "hayir");
+    ui.set_merkez_durum(
+        if !istemci {
+            "Kapalı: Kargu yalnız bu makinede çalışır, hiçbir olay makineden çıkmaz.".to_string()
+        } else if v.pointer("/merkez/iletiliyor").and_then(Value::as_bool) == Some(true) {
+            "Olaylar bu makinenin kayıtlı olduğu Uzak Yönetim sunucusuna iletiliyor.".to_string()
+        } else {
+            "Açık ama iletilmiyor: makine Uzak Yönetim'e kayıtlı ve uzakyonetim-ajan servisi çalışıyor olmalı.".to_string()
+        }
+        .into(),
+    );
     ui.set_yonetim(v.pointer("/yetki/yonetim").and_then(Value::as_bool) == Some(true));
     ui.set_yonetici_grubu(s(v, "/yetki/yonetici_grubu").into());
     let yz = &v["yz"];
@@ -743,6 +756,12 @@ fn geri_cagirmalar(ui: &Uygulama, b: Baglam) {
             "calistirma_politikasi" => "Çalıştırmalar için yalnız uyarılacak.",
             "yz_etkin" if deger == "evet" => "Önemli olaylar yerel YZ ile açıklanacak.",
             "yz_etkin" => "YZ kapatılacak; yalnız kural motoru çalışacak.",
+            "calisma_kipi" if deger == "istemci" => {
+                "Olaylar (süreç, dosya ve cihaz adları dahil) bu makinenin kayıtlı olduğu Uzak Yönetim sunucusuna gönderilecek ve orada saklanacak."
+            }
+            "calisma_kipi" => "Kargu bağımsız çalışacak; olaylar artık sunucuya gönderilmeyecek.",
+            "uzak_eylem" if deger == "koruyucu" => "Sunucu yöneticisi bu makinede süreci sonlandırabilecek, cihaz engelleyebilecek ve karantinaya alabilecek.",
+            "uzak_eylem" => "Sunucu yalnız izleyebilecek; eylem isteyemeyecek.",
             _ => "Ayar değişecek.",
         };
         onay_iste(

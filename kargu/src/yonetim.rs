@@ -185,7 +185,8 @@ pub fn karantina_sil(durum: &str, ad: &str) -> Result<String, String> {
 // --------------------------------------------------------------------- ayar
 
 /// Panelden değiştirilebilen ayarlar (diğerleri yalnız dosyadan).
-pub const DEGISEBILIR: &[&str] = &["usb_politika", "calistirma_politikasi", "yz_etkin", "yz_model", "yz_esik"];
+pub const DEGISEBILIR: &[&str] =
+    &["usb_politika", "calistirma_politikasi", "yz_etkin", "yz_model", "yz_esik", "calisma_kipi", "uzak_eylem"];
 
 /// `anahtar = değer` satırını değiştirir ya da sona ekler; sonucu doğrular.
 pub fn ayar_yaz(metin: &str, anahtar: &str, deger: &str) -> Result<String, String> {

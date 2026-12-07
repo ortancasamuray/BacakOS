@@ -9,8 +9,13 @@
 //! İstekler: `{"istek":"abone"}`, `{"istek":"son_olaylar","adet":50}`,
 //! `{"istek":"portlar"}`, `{"istek":"durum"}`,
 //! `{"istek":"eylem","eylem":"sureci_sonlandir","hedef":"1234"}`.
+//!
+//! Merkezî yönetim (`calisma_kipi = istemci`): Uzak Yönetim ajanı (root)
+//! `{"istek":"uzak_abone"}` ile olay akışını alıp kayıtlı sunucuya iletir;
+//! sunucunun istediği eylemler `"uzak": true` ile gelir ve `uzak_eylem`
+//! ayarına göre süzülür. `bagimsiz` kipte ikisi de reddedilir.
 
-use crate::ayar::Ayar;
+use crate::ayar::{Ayar, CalismaKipi};
 use crate::izin::Izinler;
 use crate::kural::EylemTuru;
 use serde_json::{json, Value};
@@ -48,6 +53,8 @@ pub struct Paylasim {
     bastirilan: AtomicU64,
     yz_kuyruk_dolu: AtomicU64,
     yayinlanan: AtomicU64,
+    /// Olayları merkeze ileten açık `uzak_abone` bağlantıları.
+    uzak_abone: AtomicU64,
     istemci: Mutex<Yuvalar>,
 }
 
@@ -100,6 +107,7 @@ impl Paylasim {
             bastirilan: AtomicU64::new(0),
             yz_kuyruk_dolu: AtomicU64::new(0),
             yayinlanan: AtomicU64::new(0),
+            uzak_abone: AtomicU64::new(0),
             istemci: Mutex::new(Yuvalar::default()),
         })
     }
@@ -179,6 +187,11 @@ impl Paylasim {
             "calisma_suresi_sn": self.baslangic.elapsed().as_secs(),
             "yz": *self.yz.lock().unwrap(),
             "politika": {"usb": self.ayar.usb_politika.ad(), "calistirma": self.ayar.calistirma_politikasi.ad()},
+            "merkez": {
+                "kip": self.ayar.calisma_kipi.ad(),
+                "uzak_eylem": self.ayar.uzak_eylem.ad(),
+                "iletiliyor": self.uzak_abone.load(Ordering::Relaxed) > 0,
+            },
             "sayaclar": {
                 "yayinlanan": self.yayinlanan.load(Ordering::Relaxed),
                 "bastirilan": self.bastirilan.load(Ordering::Relaxed),
@@ -381,6 +394,26 @@ fn istemci(p: &Arc<Paylasim>, akis: UnixStream, (pid, uid): (i32, u32), yetki: Y
                 let v: Vec<Value> = s.iter().rev().take(n).rev().map(|(_, v)| v.clone()).collect();
                 json!({"tur": "son_olaylar", "liste": v})
             }
+            "uzak_abone" if uid != 0 => json!({"tur": "hata", "mesaj": "uzak_abone yalnız root (Uzak Yönetim ajanı) içindir"}),
+            "uzak_abone" if p.ayar.calisma_kipi != CalismaKipi::Istemci => {
+                json!({"tur": "hata", "mesaj": "Kargu bağımsız çalışıyor (calisma_kipi = bagimsiz); olaylar makineden çıkmaz"})
+            }
+            "uzak_abone" => {
+                let (tx, rx) = sync_channel::<String>(1024);
+                p.aboneler.lock().unwrap().push(tx);
+                if !yanit(&mut yazici, json!({"tur": "tamam", "mesaj": "merkeze olay akışı başladı"})) {
+                    return;
+                }
+                p.uzak_abone.fetch_add(1, Ordering::Relaxed);
+                eprintln!("kargud: olaylar merkeze iletiliyor (pid {pid})");
+                for s in rx {
+                    if writeln!(yazici, "{s}").is_err() {
+                        break;
+                    }
+                }
+                p.uzak_abone.fetch_sub(1, Ordering::Relaxed);
+                return;
+            }
             "abone" => {
                 let (tx, rx) = sync_channel::<String>(1024);
                 p.aboneler.lock().unwrap().push(tx);
@@ -400,11 +433,18 @@ fn istemci(p: &Arc<Paylasim>, akis: UnixStream, (pid, uid): (i32, u32), yetki: Y
                 } else {
                     let e = istek.get("eylem").and_then(Value::as_str).and_then(EylemTuru::koddan);
                     let h = istek.get("hedef").and_then(Value::as_str).unwrap_or("");
+                    let uzak = istek.get("uzak").and_then(Value::as_bool) == Some(true);
                     match e {
                         None => json!({"tur": "hata", "mesaj": "bilinmeyen eylem"}),
+                        Some(e) if uzak && uzak_eylem_reddi(&p.ayar, e).is_some() => {
+                            let m = uzak_eylem_reddi(&p.ayar, e).unwrap_or_default();
+                            eprintln!("kargud: uzak eylem reddedildi {} {h}: {m}", e.kod());
+                            json!({"tur": "hata", "mesaj": m})
+                        }
                         Some(e) => {
                             let r = crate::eylem::calistir(&p.ayar, e, h);
-                            eprintln!("kargud: eylem {} {h} (uid {uid}, pid {pid}): {r:?}", e.kod());
+                            let kim = if uzak { "merkez" } else { "yerel" };
+                            eprintln!("kargud: eylem {} {h} ({kim}, uid {uid}, pid {pid}): {r:?}", e.kod());
                             if r.is_ok() && e == EylemTuru::IzinListesineEkle {
                                 if let Ok(mut i) = p.izinler.write() {
                                     *i = Izinler::oku(&p.ayar.izin_dosyasi);
@@ -424,6 +464,21 @@ fn istemci(p: &Arc<Paylasim>, akis: UnixStream, (pid, uid): (i32, u32), yetki: Y
             return;
         }
     }
+}
+
+/// Sunucudan gelen eylem neden yapılmaz? `None`: yapılabilir.
+pub fn uzak_eylem_reddi(a: &Ayar, e: EylemTuru) -> Option<String> {
+    if a.calisma_kipi != CalismaKipi::Istemci {
+        return Some("Kargu bağımsız çalışıyor; sunucu eylem isteyemez".into());
+    }
+    if !a.uzak_eylem.izin_verir(e) {
+        return Some(format!(
+            "bu makinenin yerel ayarı (uzak_eylem = {}) sunucunun '{}' istemesine izin vermiyor",
+            a.uzak_eylem.ad(),
+            e.kod()
+        ));
+    }
+    None
 }
 
 fn sonuc_json(r: Result<String, String>) -> Value {
@@ -510,6 +565,17 @@ pub fn istek(soket: &str, v: Value) -> Result<Value, String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn uzak_eylem_yerel_ayara_uyar() {
+        let mut a = Ayar::default();
+        assert!(uzak_eylem_reddi(&a, EylemTuru::SureciSonlandir).is_some(), "bağımsız kipte hiçbir uzak eylem yok");
+        a.calisma_kipi = CalismaKipi::Istemci;
+        assert!(uzak_eylem_reddi(&a, EylemTuru::SureciSonlandir).is_none());
+        assert!(uzak_eylem_reddi(&a, EylemTuru::IzinListesineEkle).is_some(), "koruyucu izin vermez");
+        a.uzak_eylem = crate::ayar::UzakEylem::Hayir;
+        assert!(uzak_eylem_reddi(&a, EylemTuru::Karantina).is_some());
+    }
 
     #[test]
     fn yetkiler() {
