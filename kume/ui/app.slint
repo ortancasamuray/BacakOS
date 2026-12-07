@@ -151,6 +151,8 @@ export global Kume {
     in property <[DebDosyasi]> deb-dosyalari;
     in-out property <bool> deb-acik: false;
     in property <int> is-sayisi: 0;
+    // Bir güncelleme sırada ya da sürüyor: Tümünü Güncelle kapalı.
+    in property <bool> guncelleme-suruyor: false;
     in property <float> toplam-ilerleme: 0;
     in property <string> calisan-metin;
 
@@ -1025,8 +1027,9 @@ component KitaplikSayfasi inherits VerticalLayout {
                 tiklandi => { Kume.liste-yenile(); }
             }
             if Kume.guncellemeler.length > 0: Dugme {
-                metin: "Tümünü Güncelle";
+                metin: Kume.guncelleme-suruyor ? "Güncelleniyor…" : "Tümünü Güncelle";
                 birincil: true;
+                etkin: !Kume.guncelleme-suruyor;
                 tiklandi => { Kume.tumunu-guncelle(); }
             }
         }

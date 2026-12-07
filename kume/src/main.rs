@@ -576,6 +576,7 @@ impl Durum {
             .collect();
         self.m.isler.set_vec(satirlar);
         g.set_is_sayisi(self.isler.len() as i32);
+        g.set_guncelleme_suruyor(self.isler.iter().any(|c| c.is.anahtar == TUMU || c.is.tur == IsTuru::Guncelle));
         match self.isler.iter().find(|c| c.calisiyor) {
             Some(c) => {
                 g.set_calisan_metin(format!("{} · {}%", c.is.ad, c.yuzde.round()).into());
@@ -1133,6 +1134,9 @@ impl Durum {
     }
 
     fn tumunu_guncelle(&mut self) {
+        if self.isler.iter().any(|c| c.is.anahtar == TUMU) {
+            return;
+        }
         let apt_var = self.k.guncellemeler.iter().any(|g| g.kaynak == Kaynak::Apt);
         let indirme: u64 = self.k.guncellemeler.iter().filter(|g| g.kaynak == Kaynak::Apt).filter_map(|g| self.k.paketler.get(&g.paket)).map(|p| p.boyut).sum();
         if !apt_var {
@@ -1225,7 +1229,13 @@ impl Durum {
                         IsTuru::Guncelle => "güncellendi",
                         IsTuru::Yenile => "yenilendi",
                     };
-                    self.bildir(format!("{} {fiil}.", c.is.ad), false);
+                    let metin = if c.is.anahtar == TUMU {
+                        let n = self.k.guncellemeler.iter().filter(|g| g.kaynak == Kaynak::Apt).count();
+                        if n > 0 { format!("Sistem güncellendi ({n} paket).") } else { "Sistem güncellendi.".into() }
+                    } else {
+                        format!("{} {fiil}.", c.is.ad)
+                    };
+                    self.bildir(metin, false);
                 } else {
                     self.bildir(format!("{}: {ileti}", c.is.ad), true);
                 }
