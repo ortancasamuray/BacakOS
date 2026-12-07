@@ -21,7 +21,7 @@ use rustls::{RootCertStore, ServerConfig};
 use tokio::net::TcpListener;
 use tokio::sync::{mpsc, oneshot, Notify};
 use tokio_rustls::TlsAcceptor;
-use uzy_proto::{read_frame, read_frame_max, write_frame, AgentMsg, Command, Payload, ServerMsg, MAX_FIRST_FRAME};
+use uzy_proto::{read_frame, read_frame_max, write_frame, AgentMsg, Command, Payload, ServerMsg, KARGU_BATCH, MAX_FIRST_FRAME};
 
 use crate::ca::fingerprint_der;
 use crate::files;
@@ -76,7 +76,7 @@ impl Agents {
     pub async fn broadcast_settings(&self, interval: u32) {
         let txs: Vec<_> = self.map.lock().unwrap().values().map(|c| c.tx.clone()).collect();
         for tx in txs {
-            let _ = tx.send(ServerMsg::Ayarlar { ekran_araligi_sn: interval }).await;
+            let _ = tx.send(ServerMsg::Ayarlar { ekran_araligi_sn: interval, kargu: true }).await;
         }
     }
 
@@ -181,6 +181,7 @@ async fn handle(app: Arc<App>, tls: tokio_rustls::server::TlsStream<tokio::net::
             let policy = serde_json::to_string(&hello.politika).unwrap_or_default();
             let name: String = hello.makine_adi.chars().filter(|c| !c.is_control()).take(64).collect();
             app.db.touch_machine(&id, &name, &hello.isletim_sistemi, &hello.ajan_surumu, &policy);
+            app.db.set_kargu(&id, hello.kargu.as_ref());
             log::info!("ajan bağlandı: {name} ({id}) {peer}");
             session(app, id, rd, wr).await
         }
@@ -254,7 +255,7 @@ where
     let keepalive = tokio::spawn(async move {
         loop {
             let interval = ka_app.db.screenshot_interval();
-            if ka_tx.send(ServerMsg::Ayarlar { ekran_araligi_sn: interval }).await.is_err() {
+            if ka_tx.send(ServerMsg::Ayarlar { ekran_araligi_sn: interval, kargu: true }).await.is_err() {
                 break;
             }
             tokio::time::sleep(Duration::from_secs(45)).await;
@@ -289,6 +290,18 @@ where
                     log::warn!("{id}: ekran kaydedilemedi: {e}");
                 }
             }
+            AgentMsg::KarguDurum { bilgi } => {
+                log::info!("{id}: Kargu {}", bilgi.as_ref().map_or("yok", |b| b.kip.as_str()));
+                app.db.set_kargu(&id, bilgi.as_ref());
+            }
+            AgentMsg::KarguOlaylar { liste } if liste.len() > KARGU_BATCH => break Err("protokol ihlali".to_string()),
+            // Only from a machine whose Kargu says it is a client, and still in the fleet.
+            AgentMsg::KarguOlaylar { liste } => match app.db.kargu(&id) {
+                Some(k) if k.client() => {
+                    app.db.kargu_ekle(&id, &liste);
+                }
+                _ => log::warn!("{id}: Kargu istemci kipinde değilken gelen olaylar atıldı"),
+            },
             _ => break Err("protokol ihlali".to_string()),
         }
     };

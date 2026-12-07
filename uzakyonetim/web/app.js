@@ -123,18 +123,28 @@ $("cikis").addEventListener("click", async () => {
 
 document.querySelectorAll(".sekme").forEach((b) => b.addEventListener("click", () => {
   document.querySelectorAll(".sekme").forEach((x) => x.classList.toggle("etkin", x === b));
-  for (const s of ["makineler", "denetim", "ayarlar"]) $(`sekme-${s}`).hidden = s !== b.dataset.sekme;
+  for (const s of ["makineler", "kargu", "denetim", "ayarlar"]) $(`sekme-${s}`).hidden = s !== b.dataset.sekme;
+  if (b.dataset.sekme === "kargu") loadKargu();
   if (b.dataset.sekme === "denetim") loadAudit();
   if (b.dataset.sekme === "ayarlar") { loadSettings(); loadAdmins(); }
 }));
 
 // ---- machines grid ---------------------------------------------------------
 
+let machines = [];
+let karguSummary = {};
+
 async function loadMachines() {
   let list;
   try { list = await api("GET", "/api/makineler"); } catch (_) { return; }
+  try { karguSummary = await api("GET", "/api/kargu/ozet"); } catch (_) { karguSummary = {}; }
+  machines = list;
   $("bos-filo").hidden = list.length > 0;
   $("izgara").replaceChildren(...list.map(machineCard));
+  const total = Object.values(karguSummary).reduce((a, n) => a + n, 0);
+  $("kargu-sayac").hidden = total === 0;
+  $("kargu-sayac").textContent = String(total);
+  fillMachineFilter();
 }
 
 function screenImg(m, cls = "ekran") {
@@ -149,6 +159,9 @@ function machineCard(m) {
     title: canAddUser(m) ? "Bu bilgisayarda yeni oturum hesabı aç (Bacak Onay ile)" : "Makine çevrimdışı ya da yerel politikası hesap açmayı kapatıyor",
     onclick: (e) => { e.stopPropagation(); openUsers(m, true); },
   }, "+ Kullanıcı ekle");
+  const kargu = karguClient(m)
+    ? el("button", { onclick: (e) => { e.stopPropagation(); openKargu(m); } }, "Kargu")
+    : null;
   return el("div", { class: `makine${m.iptal ? " iptal" : ""}`, onclick: () => openScreen(m) },
     screenImg(m),
     el("div", { class: "makine-bilgi" },
@@ -157,7 +170,171 @@ function machineCard(m) {
         m.cevrimici ? "Çevrimiçi" : `Son görülme: ${ago(m.son_gorulme)}`,
         " · ", m.son_ekran ? (m.son_ekran_oturum ? `Oturum: ${m.son_ekran_oturum}` : "Giriş ekranı") : "—"),
       el("div", { class: "soluk kucuk" }, m.isletim_sistemi || ""),
-      el("div", { class: "satir" }, add, users)));
+      karguLine(m),
+      el("div", { class: "satir" }, add, users, kargu)));
+}
+
+// ---- Kargu -------------------------------------------------------------------
+
+const karguClient = (m) => m.kargu?.kip === "istemci";
+const ACTION_NAMES = {
+  sureci_sonlandir: "Süreci sonlandır", cihazi_engelle: "Cihazı engelle", karantina: "Karantinaya al",
+  cihaza_izin_ver: "Cihaza izin ver", izin_listesine_ekle: "İzin listesine ekle",
+};
+const PROTECTIVE = ["sureci_sonlandir", "cihazi_engelle", "karantina"];
+/** Whether the machine's own Kargu setting lets the server ask for this action. */
+function actionAllowed(m, action) {
+  if (!m || !karguClient(m) || !m.cevrimici) return false;
+  if (m.kargu.uzak_eylem === "hepsi") return action in ACTION_NAMES;
+  return m.kargu.uzak_eylem === "koruyucu" && PROTECTIVE.includes(action);
+}
+const onemBadge = (o) => el("span", { class: `rozet onem-${o}` }, o);
+
+function karguLine(m) {
+  if (!m.kargu) return null;
+  if (!karguClient(m)) return el("div", { class: "soluk kucuk" }, "Kargu: bağımsız (olaylar makinede kalır)");
+  const n = karguSummary[m.id] || 0;
+  return el("div", { class: "kucuk" }, "Kargu: ",
+    n ? el("span", { class: "rozet onem-kritik" }, `${n} önemli olay (24 sa)`) : el("span", { class: "soluk" }, "son 24 saatte önemli olay yok"));
+}
+
+function fillMachineFilter() {
+  const sel = $("kargu-makine");
+  const cur = sel.value;
+  sel.replaceChildren(el("option", { value: "" }, "Tüm makineler"),
+    ...machines.filter((m) => m.kargu).map((m) => el("option", { value: m.id }, m.ad)));
+  sel.value = machines.some((m) => m.id === cur) ? cur : "";
+}
+
+function eventRows(rows, showMachine = true) {
+  return rows.map((r) => el("tr", { class: "tikla", onclick: () => openKarguEvent(r) },
+    el("td", { class: "kucuk" }, fmtTime(Math.floor(r.zaman_ms / 1000))),
+    showMachine ? el("td", {}, r.makine_ad) : null,
+    el("td", {}, onemBadge(r.onem), el("span", { class: "soluk kucuk" }, ` ${r.skor}`)),
+    el("td", {}, r.baslik, el("div", { class: "soluk kucuk" }, r.tur)),
+    el("td", { class: "kucuk" }, r.ozne)));
+}
+
+async function loadKargu() {
+  const q = new URLSearchParams({ onem: $("kargu-onem").value, adet: "300" });
+  if ($("kargu-makine").value) q.set("makine", $("kargu-makine").value);
+  try {
+    const rows = await api("GET", `/api/kargu/olaylar?${q}`);
+    $("kargu-bos").hidden = rows.length > 0;
+    $("kargu-satirlari").replaceChildren(...eventRows(rows));
+  } catch (_) { /* 401 handled */ }
+}
+$("kargu-yenile").addEventListener("click", loadKargu);
+$("kargu-makine").addEventListener("change", loadKargu);
+$("kargu-onem").addEventListener("change", loadKargu);
+
+async function runAction(m, action, target, status) {
+  if (!confirm(`${m.ad}: ${ACTION_NAMES[action]} — ${target}\nEylem makinede hemen uygulanır ve denetim kaydına yazılır.`)) return;
+  status.textContent = "Uygulanıyor…";
+  status.className = "soluk";
+  try {
+    const r = await api("POST", `/api/makineler/${m.id}/kargu/eylem`, { eylem: action, hedef: target });
+    status.textContent = `✓ ${r.mesaj || "tamam"}`;
+  } catch (e) {
+    status.textContent = e.message;
+    status.className = "hata";
+  }
+}
+
+function actionButton(m, action, target, status, label) {
+  if (!actionAllowed(m, action)) return null;
+  return el("button", { class: action === "sureci_sonlandir" || action === "karantina" ? "tehlike" : "",
+    onclick: () => runAction(m, action, target, status) }, label || ACTION_NAMES[action]);
+}
+
+/** One event: assessment, reason, suggested actions (as far as the machine allows) and raw data. */
+function openKarguEvent(r) {
+  const m = machines.find((x) => x.id === r.makine);
+  const o = r.kayit?.olay || {};
+  const d = r.kayit?.degerlendirme || {};
+  const status = el("p", { class: "soluk" });
+  const steps = (d.adimlar || []).filter((a) => a.eylem in ACTION_NAMES && a.hedef);
+  const blocked = steps.length && !steps.some((a) => actionAllowed(m, a.eylem));
+  openDialog(
+    header(`${r.makine_ad} — ${o.baslik || r.tur}`, m && karguClient(m) ? el("button", { onclick: () => openKargu(m) }, "Makinenin Kargu'su") : null),
+    el("p", {}, onemBadge(r.onem), ` skor ${r.skor} · ${fmtTime(Math.floor(r.zaman_ms / 1000))} · ${d.kaynak === "yz" ? `YZ (${d.model || "?"})` : "kural motoru"}`),
+    d.ozet ? el("p", {}, d.ozet) : null,
+    d.neden ? el("p", { class: "soluk" }, d.neden) : null,
+    steps.length ? el("h3", {}, "Önerilen adımlar") : null,
+    ...steps.map((a) => el("div", { class: "satir" },
+      actionButton(m, a.eylem, a.hedef, status),
+      el("span", { class: "kucuk" }, a.aciklama || ""), el("span", { class: "soluk kucuk" }, a.hedef))),
+    blocked ? el("p", { class: "uyari kucuk" }, m?.cevrimici === false
+      ? "Makine çevrimdışı."
+      : `Bu makinenin yerel Kargu ayarı (uzak_eylem = ${m?.kargu?.uzak_eylem || "?"}) bu eylemleri sunucuya açmıyor.`) : null,
+    status,
+    el("h3", {}, "Ayrıntı"),
+    el("pre", { class: "veri" }, JSON.stringify({ tur: o.tur, ozne: o.ozne, veri: o.veri, isaretler: o.isaretler }, null, 2)));
+}
+
+/** A machine's Kargu: live status, ports, devices, quarantine and its events. */
+function openKargu(m) {
+  const body = el("div");
+  const status = el("p", { class: "soluk" });
+  const views = { olaylar: "Olaylar", durum: "Durum", portlar: "Portlar", cihazlar: "Cihazlar", karantina: "Karantina" };
+  const buttons = Object.entries(views).map(([k, v]) => el("button", { onclick: () => show(k) }, v));
+  async function show(view) {
+    buttons.forEach((b, i) => b.classList.toggle("birincil", Object.keys(views)[i] === view));
+    status.textContent = "";
+    body.replaceChildren(el("p", { class: "soluk" }, "Yükleniyor…"));
+    try {
+      if (view === "olaylar") {
+        const rows = await api("GET", `/api/kargu/olaylar?${new URLSearchParams({ makine: m.id, adet: "200" })}`);
+        body.replaceChildren(rows.length
+          ? el("table", { class: "tablo" }, el("tbody", {}, eventRows(rows, false)))
+          : el("p", { class: "soluk" }, "Kayıtlı olay yok."));
+        return;
+      }
+      const v = await api("GET", `/api/makineler/${m.id}/kargu/sorgu/${view}`);
+      body.replaceChildren(renderView(m, view, v, status));
+    } catch (e) {
+      body.replaceChildren(el("p", { class: "hata" }, e.message));
+    }
+  }
+  const allowed = { hayir: "yalnız izleme", koruyucu: "koruyucu eylemler", hepsi: "tüm eylemler" }[m.kargu?.uzak_eylem] || "?";
+  openDialog(header(`${m.ad} — Kargu`, el("button", { onclick: () => openScreen(m) }, "Ekran")),
+    el("p", { class: "soluk kucuk" }, `Kargu ${m.kargu?.surum || ""} · istemci kipi · sunucuya izin verilen: ${allowed}`),
+    el("div", { class: "satir" }, ...buttons), status, body);
+  show("olaylar");
+}
+
+function renderView(m, view, v, status) {
+  const table = (head, rows) => rows.length
+    ? el("table", { class: "tablo" }, el("thead", {}, el("tr", {}, ...head.map((h) => el("th", {}, h)))), el("tbody", {}, rows))
+    : el("p", { class: "soluk" }, "Kayıt yok.");
+  if (view === "durum") {
+    const n = v.son_24_saat?.onem || {};
+    return el("div", {},
+      el("p", {}, `Kargu ${v.surum} · ${Math.floor((v.calisma_suresi_sn || 0) / 3600)} saattir çalışıyor`),
+      el("p", {}, `Son 24 saat: ${n.kritik || 0} kritik · ${n["yüksek"] || 0} yüksek · ${n.orta || 0} orta`),
+      el("p", {}, `Politika: USB ${v.politika?.usb} · çalıştırma ${v.politika?.calistirma}`),
+      el("p", {}, `Sertlik: ${v.sertlik?.uygun}/${v.sertlik?.toplam} ayar uygun · YZ: ${v.yz_ayar?.etkin ? v.yz_ayar.model : "kapalı"}`));
+  }
+  if (view === "portlar") {
+    const list = (v.liste || []).filter((p) => p.dinliyor || p.durum === "KURULU" || p.durum === "BAĞLI");
+    return table(["Proto", "Yerel", "Uzak", "Durum", "Süreç", ""], list.map((p) => el("tr", {},
+      el("td", {}, p.proto), el("td", {}, p.yerel), el("td", {}, p.dinliyor ? "—" : p.uzak), el("td", {}, p.durum),
+      el("td", {}, p.surec ? `${p.surec.ad} (${p.surec.pid}) · ${p.surec.kullanici}` : "—"),
+      // Not the agent itself: that would only cut this very connection.
+      el("td", {}, p.surec && p.surec.baslangic != null && p.surec.yol !== "/usr/bin/uzakyonetim-ajan"
+        ? actionButton(m, "sureci_sonlandir", `${p.surec.pid}:${p.surec.baslangic}`, status, "Sonlandır") : null))));
+  }
+  if (view === "cihazlar") {
+    return table(["Cihaz", "Kimlik", "Veri yolu", "Durum", ""], (v.liste || []).map((c) => el("tr", {},
+      el("td", {}, c.ad, el("div", { class: "soluk kucuk" }, (c.siniflar || []).join(", "))),
+      el("td", {}, c.kimlik), el("td", {}, c.veri_yolu),
+      el("td", {}, c.yetkili ? "etkin" : el("span", { class: "hata" }, "engelli"), c.izinli ? el("span", { class: "rozet" }, " izinli") : null),
+      el("td", {}, c.yetkili ? actionButton(m, "cihazi_engelle", c.veri_yolu, status, "Engelle")
+        : actionButton(m, "cihaza_izin_ver", c.veri_yolu, status, "İzin ver")))));
+  }
+  return table(["Dosya", "Kaynak", "Zaman", "Boyut"], (v.liste || []).map((k) => el("tr", {},
+    el("td", {}, k.ad), el("td", { class: "kucuk" }, k.kaynak), el("td", { class: "kucuk" }, fmtTime(Math.floor((k.zaman_ms || 0) / 1000))),
+    el("td", { class: "kucuk" }, `${Math.round((k.boy || 0) / 1024)} KiB`))));
 }
 
 /** A new account can be opened only on a reachable machine whose local policy allows it. */

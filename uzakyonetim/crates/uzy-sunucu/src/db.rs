@@ -33,7 +33,30 @@ pub struct Machine {
     pub politika: serde_json::Value,
     pub son_ekran: i64,
     pub son_ekran_oturum: Option<String>,
+    /// The machine's Kargu as last reported (`None`: not installed/running).
+    pub kargu: Option<uzy_proto::KarguInfo>,
 }
+
+/// One stored Kargu event, as the panel lists it.
+#[derive(Serialize)]
+pub struct KarguRow {
+    pub no: i64,
+    pub makine: String,
+    pub makine_ad: String,
+    pub zaman_ms: i64,
+    pub onem: String,
+    pub skor: i64,
+    pub tur: String,
+    pub baslik: String,
+    pub ozne: String,
+    pub kayit: serde_json::Value,
+}
+
+/// Kargu severities, lowest first (index = stored rank).
+pub const KARGU_ONEM: [&str; 5] = ["bilgi", "düşük", "orta", "yüksek", "kritik"];
+/// Kept per machine; older events are dropped.
+const KARGU_PER_MACHINE: i64 = 5000;
+const KARGU_KEEP_MS: i64 = 30 * 24 * 3600 * 1000;
 
 #[derive(Serialize)]
 pub struct AuditRow {
@@ -62,6 +85,12 @@ CREATE TABLE IF NOT EXISTS denetim (
     id INTEGER PRIMARY KEY AUTOINCREMENT, zaman INTEGER NOT NULL, yonetici TEXT NOT NULL,
     makine TEXT NOT NULL, islem TEXT NOT NULL, ayrinti TEXT NOT NULL, sonuc TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS ayarlar (anahtar TEXT PRIMARY KEY, deger TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS kargu_olaylar (
+    no INTEGER PRIMARY KEY AUTOINCREMENT, makine TEXT NOT NULL, olay_id INTEGER NOT NULL,
+    zaman_ms INTEGER NOT NULL, onem INTEGER NOT NULL, skor INTEGER NOT NULL, tur TEXT NOT NULL,
+    baslik TEXT NOT NULL, ozne TEXT NOT NULL, kayit TEXT NOT NULL,
+    UNIQUE (makine, olay_id, zaman_ms));
+CREATE INDEX IF NOT EXISTS kargu_zaman ON kargu_olaylar (zaman_ms);
 ";
 
 impl Db {
@@ -74,6 +103,14 @@ impl Db {
         }
         c.execute_batch("PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON;").map_err(|e| e.to_string())?;
         c.execute_batch(SCHEMA).map_err(|e| e.to_string())?;
+        // Databases from before Kargu support.
+        let has_kargu: bool = c
+            .prepare("SELECT 1 FROM pragma_table_info('makineler') WHERE name='kargu'")
+            .and_then(|mut st| st.exists([]))
+            .map_err(|e| e.to_string())?;
+        if !has_kargu {
+            c.execute_batch("ALTER TABLE makineler ADD COLUMN kargu TEXT").map_err(|e| e.to_string())?;
+        }
         Ok(Db(Mutex::new(c)))
     }
 
@@ -257,7 +294,7 @@ impl Db {
         let mut st = c
             .prepare(
                 "SELECT id, ad, iptal, kayit_zamani, son_gorulme, isletim_sistemi, ajan_surumu, politika,
-                        son_ekran, son_ekran_oturum FROM makineler ORDER BY iptal, ad",
+                        son_ekran, son_ekran_oturum, kargu FROM makineler ORDER BY iptal, ad",
             )
             .unwrap();
         st.query_map([], |r| {
@@ -272,10 +309,104 @@ impl Db {
                 politika: serde_json::from_str(&r.get::<_, String>(7)?).unwrap_or_default(),
                 son_ekran: r.get(8)?,
                 son_ekran_oturum: r.get(9)?,
+                kargu: r.get::<_, Option<String>>(10)?.and_then(|k| serde_json::from_str(&k).ok()),
             })
         })
         .map(|rows| rows.filter_map(Result::ok).collect())
         .unwrap_or_default()
+    }
+
+    // --- Kargu ---
+
+    pub fn set_kargu(&self, id: &str, info: Option<&uzy_proto::KarguInfo>) {
+        let v = info.map(|i| serde_json::to_string(i).unwrap_or_default());
+        let _ = self.c().execute("UPDATE makineler SET kargu=?2 WHERE id=?1", params![id, v]);
+    }
+
+    pub fn kargu(&self, id: &str) -> Option<uzy_proto::KarguInfo> {
+        self.c()
+            .query_row("SELECT kargu FROM makineler WHERE id=?1 AND iptal=0", params![id], |r| r.get::<_, Option<String>>(0))
+            .optional()
+            .ok()
+            .flatten()
+            .flatten()
+            .and_then(|k| serde_json::from_str(&k).ok())
+    }
+
+    /// Stores valid records from `id` (re-sent ones update the stored copy:
+    /// an AI re-assessment arrives as `guncelleme` with the same event).
+    /// Returns how many were accepted.
+    pub fn kargu_ekle(&self, id: &str, list: &[serde_json::Value]) -> usize {
+        let now_ms = now() * 1000;
+        let mut c = self.c();
+        let Ok(tx) = c.transaction() else { return 0 };
+        let mut n = 0;
+        for rec in list {
+            let Some(r) = kargu_check(rec, now_ms) else { continue };
+            let ok = tx.execute(
+                "INSERT INTO kargu_olaylar (makine, olay_id, zaman_ms, onem, skor, tur, baslik, ozne, kayit)
+                 VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)
+                 ON CONFLICT (makine, olay_id, zaman_ms) DO UPDATE SET onem=?4, skor=?5, baslik=?7, kayit=?9",
+                params![id, r.0, r.1, r.2, r.3, r.4, r.5, r.6, rec.to_string()],
+            );
+            n += ok.is_ok() as usize;
+        }
+        let _ = tx.execute(
+            "DELETE FROM kargu_olaylar WHERE makine=?1 AND (zaman_ms < ?2 OR no NOT IN
+               (SELECT no FROM kargu_olaylar WHERE makine=?1 ORDER BY zaman_ms DESC LIMIT ?3))",
+            params![id, now_ms - KARGU_KEEP_MS, KARGU_PER_MACHINE],
+        );
+        if tx.commit().is_err() {
+            return 0;
+        }
+        n
+    }
+
+    /// Newest first. `machine`: only that one; `min_rank`: index in [`KARGU_ONEM`].
+    pub fn kargu_olaylar(&self, machine: Option<&str>, min_rank: i64, limit: i64) -> Vec<KarguRow> {
+        let c = self.c();
+        let Ok(mut st) = c.prepare(
+            "SELECT k.no, k.makine, m.ad, k.zaman_ms, k.onem, k.skor, k.tur, k.baslik, k.ozne, k.kayit
+             FROM kargu_olaylar k JOIN makineler m ON m.id = k.makine
+             WHERE m.iptal = 0 AND k.onem >= ?1 AND (?2 IS NULL OR k.makine = ?2)
+             ORDER BY k.zaman_ms DESC, k.no DESC LIMIT ?3",
+        ) else {
+            return Vec::new();
+        };
+        st.query_map(params![min_rank, machine, limit], |r| {
+            Ok(KarguRow {
+                no: r.get(0)?,
+                makine: r.get(1)?,
+                makine_ad: r.get(2)?,
+                zaman_ms: r.get(3)?,
+                onem: KARGU_ONEM.get(r.get::<_, i64>(4)? as usize).unwrap_or(&"bilgi").to_string(),
+                skor: r.get(5)?,
+                tur: r.get(6)?,
+                baslik: r.get(7)?,
+                ozne: r.get(8)?,
+                kayit: serde_json::from_str(&r.get::<_, String>(9)?).unwrap_or_default(),
+            })
+        })
+        .map(|rows| rows.filter_map(Result::ok).collect())
+        .unwrap_or_default()
+    }
+
+    /// Per machine: (id, critical+high in the last 24 h).
+    pub fn kargu_ozet(&self) -> Vec<(String, i64)> {
+        let c = self.c();
+        let Ok(mut st) = c.prepare("SELECT makine, COUNT(*) FROM kargu_olaylar WHERE onem >= 3 AND zaman_ms >= ?1 GROUP BY makine")
+        else {
+            return Vec::new();
+        };
+        st.query_map(params![(now() - 86400) * 1000], |r| Ok((r.get(0)?, r.get(1)?)))
+            .map(|rows| rows.filter_map(Result::ok).collect())
+            .unwrap_or_default()
+    }
+
+    /// A machine leaving the fleet takes its Kargu history with it.
+    pub fn kargu_unut(&self, id: &str) {
+        let _ = self.c().execute("DELETE FROM kargu_olaylar WHERE makine=?1", params![id]);
+        let _ = self.c().execute("UPDATE makineler SET kargu=NULL WHERE id=?1", params![id]);
     }
 
     // --- audit ---
@@ -331,6 +462,40 @@ impl Db {
     }
 }
 
+fn short(v: Option<&serde_json::Value>, max: usize) -> String {
+    v.and_then(|v| v.as_str()).unwrap_or("").chars().filter(|c| !c.is_control()).take(max).collect()
+}
+
+/// `(olay_id, zaman_ms, onem rank, skor, tur, baslik, ozne)` of a well-formed
+/// record, `None` otherwise.
+#[allow(clippy::type_complexity)]
+fn kargu_check(rec: &serde_json::Value, now_ms: i64) -> Option<(i64, i64, i64, i64, String, String, String)> {
+    if !matches!(rec.get("tur").and_then(|t| t.as_str()), Some("olay" | "guncelleme")) {
+        return None;
+    }
+    if rec.to_string().len() > uzy_proto::KARGU_RECORD_MAX {
+        return None;
+    }
+    let o = rec.get("olay")?;
+    let d = rec.get("degerlendirme")?;
+    let id = i64::try_from(o.get("id")?.as_u64()?).ok()?;
+    // A machine's clock may run ahead; never let it pin an event to the top.
+    let at = i64::try_from(o.get("zaman_ms")?.as_u64()?).ok()?.min(now_ms + 60_000);
+    let onem = d.get("onem")?.as_str()?;
+    let rank = KARGU_ONEM.iter().position(|k| *k == onem)? as i64;
+    let skor = d.get("skor")?.as_u64()?.min(100) as i64;
+    let tur = short(o.get("tur"), 48);
+    if tur.is_empty() {
+        return None;
+    }
+    // The assessment's summary reads better than the raw title when present.
+    let mut baslik = short(d.get("ozet"), 300);
+    if baslik.is_empty() {
+        baslik = short(o.get("baslik"), 300);
+    }
+    Some((id, at, rank, skor, tur, baslik, short(o.get("ozne"), 300)))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -345,6 +510,41 @@ mod tests {
         db.add_token("h2", -1, "admin").unwrap();
         assert!(!db.consume_token("h2"), "süresi dolmuş jeton reddedilmeli");
         assert!(!db.consume_token("yok"));
+    }
+
+    fn kayit(id: u64, onem: &str, ozet: &str) -> serde_json::Value {
+        serde_json::json!({"tur": "olay", "olay": {"id": id, "zaman_ms": now() * 1000, "tur": "ters_kabuk",
+            "ozne": "pid 5", "baslik": "b"}, "degerlendirme": {"onem": onem, "skor": 90, "ozet": ozet}})
+    }
+
+    #[test]
+    fn kargu_events_are_validated_deduplicated_and_forgotten() {
+        let dir = tempfile::tempdir().unwrap();
+        let db = Db::open(&dir.path().join("t.db")).unwrap();
+        db.add_machine("m1", "lab-01", "fp1").unwrap();
+        let bad = [
+            serde_json::json!({"tur": "durum"}),
+            kayit(2, "felaket", "x"),
+            serde_json::json!({"tur": "olay", "olay": {"id": 3}}),
+        ];
+        assert_eq!(db.kargu_ekle("m1", &bad), 0);
+        assert_eq!(db.kargu_ekle("m1", &[kayit(1, "yüksek", "ilk")]), 1);
+        // Same event re-sent (backfill, or the AI's re-assessment): one row, updated.
+        let mut again = kayit(1, "kritik", "YZ: ters kabuk");
+        again["tur"] = "guncelleme".into();
+        assert_eq!(db.kargu_ekle("m1", &[again]), 1);
+        let rows = db.kargu_olaylar(None, 0, 10);
+        assert_eq!(rows.len(), 1);
+        assert_eq!((rows[0].onem.as_str(), rows[0].baslik.as_str()), ("kritik", "YZ: ters kabuk"));
+        assert!(db.kargu_olaylar(Some("m1"), 4, 10).len() == 1 && db.kargu_olaylar(None, 4, 10).len() == 1);
+        assert_eq!(db.kargu_ozet(), vec![("m1".to_string(), 1)]);
+        // Older than the retention window: dropped on the next batch.
+        let mut old = kayit(9, "orta", "eski");
+        old["olay"]["zaman_ms"] = 1_000.into();
+        db.kargu_ekle("m1", &[old]);
+        assert_eq!(db.kargu_olaylar(None, 0, 10).len(), 1);
+        db.kargu_unut("m1");
+        assert!(db.kargu_olaylar(None, 0, 10).is_empty());
     }
 
     #[test]

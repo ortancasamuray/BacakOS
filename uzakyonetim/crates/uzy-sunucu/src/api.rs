@@ -5,7 +5,7 @@
 use std::sync::Arc;
 use std::time::Duration;
 
-use axum::extract::{Path, State};
+use axum::extract::{Path, Query, State};
 use axum::http::header;
 use axum::response::{IntoResponse, Response};
 use axum::routing::{get, post};
@@ -34,6 +34,10 @@ pub fn routes() -> Router<Arc<App>> {
         .route("/api/makineler/{id}/bacakonay/onayla", post(totp_confirm))
         .route("/api/makineler/{id}/bacakonay/kaldir", post(totp_remove))
         .route("/api/makineler/{id}/iptal", post(revoke))
+        .route("/api/kargu/olaylar", get(kargu_events))
+        .route("/api/kargu/ozet", get(kargu_summary))
+        .route("/api/makineler/{id}/kargu/sorgu/{sorgu}", get(kargu_query))
+        .route("/api/makineler/{id}/kargu/eylem", post(kargu_action))
 }
 
 fn check_id(id: &str) -> Result<(), ApiError> {
@@ -244,6 +248,83 @@ async fn revoke(State(app): State<Arc<App>>, admin: Admin, Path(id): Path<String
     }
     app.agents.disconnect(&id);
     gateway::forget_screens(&app, &id);
+    app.db.kargu_unut(&id);
     app.db.audit(&admin.name, &id, "makine_iptal", "", "tamam");
     Ok(Json(json!({ "tamam": true })))
+}
+
+// ---- Kargu ------------------------------------------------------------------
+
+#[derive(Deserialize)]
+struct KarguFilter {
+    makine: Option<String>,
+    onem: Option<String>,
+    adet: Option<i64>,
+}
+
+async fn kargu_events(State(app): State<Arc<App>>, _a: Admin, Query(f): Query<KarguFilter>) -> ApiResult {
+    let machine = f.makine.filter(|m| !m.is_empty());
+    if let Some(m) = &machine {
+        check_id(m)?;
+    }
+    let rank = f
+        .onem
+        .as_deref()
+        .and_then(|o| crate::db::KARGU_ONEM.iter().position(|k| *k == o))
+        .unwrap_or(0) as i64;
+    let rows = app.db.kargu_olaylar(machine.as_deref(), rank, f.adet.unwrap_or(200).clamp(1, 1000));
+    Ok(Json(json!(rows)))
+}
+
+/// Critical/high events per machine in the last 24 h (for the cards).
+async fn kargu_summary(State(app): State<Arc<App>>, _a: Admin) -> ApiResult {
+    let m: serde_json::Map<String, serde_json::Value> =
+        app.db.kargu_ozet().into_iter().map(|(id, n)| (id, json!(n))).collect();
+    Ok(Json(serde_json::Value::Object(m)))
+}
+
+/// Kargu commands go only to a machine whose Kargu reported client mode: an
+/// older agent would drop the connection on an unknown command.
+fn kargu_ready(app: &App, id: &str) -> Result<(), ApiError> {
+    check_id(id)?;
+    match app.db.kargu(id) {
+        None => Err(bad("bu makinede Kargu yok ya da ajan Kargu desteği olmayan eski bir sürüm")),
+        Some(k) if !k.client() => Err(bad("bu makinede Kargu bağımsız çalışıyor; yerel yönetici 'Olayları sunucuya gönder'i açmalı")),
+        Some(_) => Ok(()),
+    }
+}
+
+async fn kargu_query(State(app): State<Arc<App>>, _a: Admin, Path((id, sorgu)): Path<(String, String)>) -> ApiResult {
+    if !uzy_proto::KARGU_QUERIES.contains(&sorgu.as_str()) {
+        return Err(bad("bilinmeyen sorgu"));
+    }
+    kargu_ready(&app, &id)?;
+    // Read-only: not audited per call.
+    match app.agents.call(&id, Command::KarguSorgu { sorgu }, CALL_TIMEOUT).await {
+        Ok(Payload::Kargu { veri }) => Ok(Json(veri)),
+        Ok(_) => Err(bad("beklenmeyen yanıt")),
+        Err(e) => Err(ApiError(axum::http::StatusCode::BAD_GATEWAY, e)),
+    }
+}
+
+#[derive(Deserialize)]
+struct KarguActionReq {
+    eylem: String,
+    hedef: String,
+}
+
+async fn kargu_action(State(app): State<Arc<App>>, admin: Admin, Path(id): Path<String>, Json(req): Json<KarguActionReq>) -> ApiResult {
+    if !uzy_proto::KARGU_ACTIONS.contains(&req.eylem.as_str()) {
+        return Err(bad("bu eylem sunucudan istenemez"));
+    }
+    if req.hedef.is_empty() || req.hedef.len() > 4096 || req.hedef.chars().any(char::is_control) {
+        return Err(bad("geçersiz hedef"));
+    }
+    kargu_ready(&app, &id)?;
+    let detail: String = format!("{} {}", req.eylem, req.hedef).chars().take(300).collect();
+    let cmd = Command::KarguEylem { eylem: req.eylem, hedef: req.hedef };
+    match call(&app, &admin.name, &id, "kargu_eylem", &detail, cmd).await? {
+        Payload::Kargu { veri } => Ok(Json(json!({ "mesaj": veri.get("mesaj").cloned().unwrap_or_default() }))),
+        _ => Err(bad("beklenmeyen yanıt")),
+    }
 }

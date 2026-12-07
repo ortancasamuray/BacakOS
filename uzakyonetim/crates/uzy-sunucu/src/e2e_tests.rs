@@ -9,7 +9,7 @@ mod ajan_tls;
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
-use uzy_proto::{read_frame, write_frame, AgentMsg, Command, Hello, Payload, Policy, ServerMsg, UserInfo};
+use uzy_proto::{read_frame, write_frame, AgentMsg, Command, Hello, KarguInfo, Payload, Policy, ServerMsg, UserInfo};
 
 use crate::{auth, ca, db, files, gateway, App, Config};
 
@@ -79,13 +79,81 @@ async fn enroll(f: &Fixture, fp: &str, jeton: &str, csr_pem: &str) -> Result<Ser
 }
 
 fn hello() -> AgentMsg {
+    hello_kargu(None)
+}
+
+fn hello_kargu(kargu: Option<KarguInfo>) -> AgentMsg {
     AgentMsg::Merhaba(Hello {
         protokol: 1,
         makine_adi: "lab-01".into(),
         isletim_sistemi: "BacakOS".into(),
         ajan_surumu: "test".into(),
         politika: Policy::default(),
+        kargu,
     })
+}
+
+fn kargu_rec(id: u64) -> serde_json::Value {
+    serde_json::json!({"tur": "olay", "olay": {"id": id, "zaman_ms": db::now() * 1000, "tur": "ters_kabuk", "ozne": "pid 9",
+        "baslik": "Ters kabuk"}, "degerlendirme": {"onem": "kritik", "skor": 95, "ozet": "Ters kabuk"}})
+}
+
+/// Kargu events are stored only while the machine's Kargu says it is a
+/// client; a standalone switch stops storage even if the agent keeps sending.
+#[tokio::test]
+async fn kargu_events_follow_the_machines_mode() {
+    let f = start().await;
+    let (key, csr_pem) = csr();
+    let jeton = token(&f.app);
+    let ServerMsg::KayitTamam { sertifika_pem, ca_pem, makine_id } = enroll(&f, &f.app.ca_fp, &jeton, &csr_pem).await.unwrap()
+    else {
+        panic!("kayıt reddedildi")
+    };
+    let mut c = ajan_tls::connect_mtls(&f.addr, ca_pem.as_bytes(), sertifika_pem.as_bytes(), key.serialize_pem().as_bytes())
+        .await
+        .unwrap();
+    let client = KarguInfo { kip: "istemci".into(), uzak_eylem: "koruyucu".into(), surum: "0.1.0".into() };
+    write_frame(&mut c, &hello_kargu(Some(client))).await.unwrap();
+    let first: ServerMsg = read_frame(&mut c).await.unwrap().unwrap();
+    assert!(matches!(first, ServerMsg::Ayarlar { kargu: true, .. }), "sunucu Kargu desteğini duyurmalı");
+
+    write_frame(&mut c, &AgentMsg::KarguOlaylar { liste: vec![kargu_rec(1), kargu_rec(2)] }).await.unwrap();
+    let wait = |n: usize| {
+        let app = f.app.clone();
+        async move {
+            for _ in 0..100 {
+                if app.db.kargu_olaylar(None, 0, 10).len() == n {
+                    return true;
+                }
+                tokio::time::sleep(Duration::from_millis(20)).await;
+            }
+            false
+        }
+    };
+    assert!(wait(2).await);
+
+    // Local admin switched to standalone: later events are dropped.
+    let standalone = KarguInfo { kip: "bagimsiz".into(), uzak_eylem: "koruyucu".into(), surum: "0.1.0".into() };
+    write_frame(&mut c, &AgentMsg::KarguDurum { bilgi: Some(standalone) }).await.unwrap();
+    write_frame(&mut c, &AgentMsg::KarguOlaylar { liste: vec![kargu_rec(3)] }).await.unwrap();
+    tokio::time::sleep(Duration::from_millis(200)).await;
+    assert_eq!(f.app.db.kargu_olaylar(None, 0, 10).len(), 2);
+    assert!(!f.app.db.kargu(&makine_id).unwrap().client());
+
+    // An oversized batch is a protocol violation.
+    let big = vec![kargu_rec(4); uzy_proto::KARGU_BATCH + 1];
+    write_frame(&mut c, &AgentMsg::KarguOlaylar { liste: big }).await.unwrap();
+    let mut closed = false;
+    for _ in 0..50 {
+        match tokio::time::timeout(Duration::from_millis(100), read_frame::<_, ServerMsg>(&mut c)).await {
+            Ok(Ok(None)) | Ok(Err(_)) => {
+                closed = true;
+                break;
+            }
+            _ => {}
+        }
+    }
+    assert!(closed, "büyük toplu gönderimde bağlantı kapanmalı");
 }
 
 #[tokio::test]

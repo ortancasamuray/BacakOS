@@ -8,6 +8,7 @@
 //! ```
 
 mod config;
+mod kargu;
 mod ops;
 mod screen;
 mod tls;
@@ -204,12 +205,14 @@ async fn session(addr: &str, pending: Arc<ops::PendingTotp>) -> Result<(), Strin
             }
         }
     });
+    let kargu_info = tokio::task::spawn_blocking(kargu::info).await.ok().flatten();
     let hello = Hello {
         protokol: PROTOCOL_VERSION,
         makine_adi: std::fs::read_to_string("/etc/hostname").unwrap_or_default().trim().to_string(),
         isletim_sistemi: os_release(),
         ajan_surumu: env!("CARGO_PKG_VERSION").into(),
         politika: policy,
+        kargu: kargu_info.clone(),
     };
     tx.send(AgentMsg::Merhaba(hello)).await.map_err(|e| e.to_string())?;
     log::info!("{addr} sunucusuna bağlanıldı");
@@ -248,6 +251,10 @@ async fn session(addr: &str, pending: Arc<ops::PendingTotp>) -> Result<(), Strin
         }
     });
 
+    // Kargu forwarding starts once the server says it understands it.
+    let kargu_stop = Arc::new(std::sync::atomic::AtomicBool::new(false));
+    let mut kargu_started = false;
+
     let result = loop {
         let msg: Option<ServerMsg> = match read_frame(&mut rd).await {
             Ok(m) => m,
@@ -255,7 +262,12 @@ async fn session(addr: &str, pending: Arc<ops::PendingTotp>) -> Result<(), Strin
         };
         let Some(msg) = msg else { break Ok(()) };
         match msg {
-            ServerMsg::Ayarlar { ekran_araligi_sn } => {
+            ServerMsg::Ayarlar { ekran_araligi_sn, kargu: kargu_ok } => {
+                if kargu_ok && !kargu_started {
+                    kargu_started = true;
+                    let (tx, stop, last) = (tx.clone(), kargu_stop.clone(), kargu_info.clone());
+                    std::thread::spawn(move || kargu::forward(tx, stop, last));
+                }
                 // The server re-sends settings as a keepalive; only a real
                 // change may re-arm the screenshot timer.
                 let new = if ekran_araligi_sn == 0 { 0 } else { ekran_araligi_sn.clamp(10, 3600) };
@@ -272,6 +284,7 @@ async fn session(addr: &str, pending: Arc<ops::PendingTotp>) -> Result<(), Strin
             _ => {}
         }
     };
+    kargu_stop.store(true, std::sync::atomic::Ordering::Relaxed);
     shooter.abort();
     writer.abort();
     result
@@ -301,6 +314,9 @@ async fn execute(cmd: Command, policy: uzy_proto::Policy, pending: &ops::Pending
             Ok(Payload::Ekran(shot))
         }
         Command::EkranAl => denied("ekran izleme"),
+        // Kargu's own config (calisma_kipi, uzak_eylem) decides; see kargu.rs.
+        Command::KarguSorgu { sorgu } => kargu::query(sorgu).await,
+        Command::KarguEylem { eylem, hedef } => kargu::action(eylem, hedef).await,
     }
 }
 

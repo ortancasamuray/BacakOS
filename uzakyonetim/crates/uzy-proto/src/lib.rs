@@ -35,7 +35,43 @@ pub enum AgentMsg {
     Merhaba(Hello),
     Yanit { id: u64, sonuc: Result<Payload, String> },
     Ekran(Screenshot),
+    /// Kargu's mode on this machine changed (kargud restarted with another
+    /// `calisma_kipi`, was installed or removed). Sent only to a server that
+    /// announced Kargu support in [`ServerMsg::Ayarlar`].
+    KarguDurum { bilgi: Option<KarguInfo> },
+    /// Kargu event records (`{"tur":"olay"|"guncelleme","olay":…,
+    /// "degerlendirme":…}`), at most [`KARGU_BATCH`] per frame. Only while
+    /// the machine's Kargu runs with `calisma_kipi = istemci`.
+    KarguOlaylar { liste: Vec<serde_json::Value> },
 }
+
+/// Most Kargu records in one frame.
+pub const KARGU_BATCH: usize = 100;
+/// Largest single Kargu record (serialized) the agent forwards and the
+/// server stores.
+pub const KARGU_RECORD_MAX: usize = 32 * 1024;
+
+/// The machine's Kargu (HIDS), as its local configuration states it.
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+pub struct KarguInfo {
+    /// `bagimsiz` (standalone: nothing leaves the machine) or `istemci`.
+    pub kip: String,
+    /// Which actions the server may request: `hayir` | `koruyucu` | `hepsi`.
+    pub uzak_eylem: String,
+    pub surum: String,
+}
+
+impl KarguInfo {
+    pub fn client(&self) -> bool {
+        self.kip == "istemci"
+    }
+}
+
+/// Read-only Kargu queries the server may make.
+pub const KARGU_QUERIES: &[&str] = &["durum", "portlar", "cihazlar", "karantina", "son_olaylar"];
+/// Kargu actions a server may request at all; the machine's `uzak_eylem`
+/// narrows this further (kargud enforces it).
+pub const KARGU_ACTIONS: &[&str] = &["sureci_sonlandir", "cihazi_engelle", "karantina", "cihaza_izin_ver", "izin_listesine_ekle"];
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Hello {
@@ -44,6 +80,9 @@ pub struct Hello {
     pub isletim_sistemi: String,
     pub ajan_surumu: String,
     pub politika: Policy,
+    /// `None`: Kargu is not installed / not running (or an older agent).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub kargu: Option<KarguInfo>,
 }
 
 /// What this machine's local admin allows (`/etc/uzakyonetim/politika.toml`).
@@ -84,7 +123,13 @@ pub enum ServerMsg {
     KayitTamam { sertifika_pem: String, ca_pem: String, makine_id: String },
     KayitRed { neden: String },
     /// Answer to [`AgentMsg::Merhaba`] and on every settings change.
-    Ayarlar { ekran_araligi_sn: u32 },
+    /// `kargu`: this server accepts [`AgentMsg::KarguDurum`] and
+    /// [`AgentMsg::KarguOlaylar`] (older servers drop a connection that sends them).
+    Ayarlar {
+        ekran_araligi_sn: u32,
+        #[serde(default)]
+        kargu: bool,
+    },
     Komut { id: u64, komut: Command },
 }
 
@@ -111,12 +156,19 @@ pub enum Command {
     BacakonayOnayla { kullanici: String, kod: String },
     BacakonayKaldir { kullanici: String },
     EkranAl,
+    /// One of [`KARGU_QUERIES`]; sent only to an agent whose `Merhaba`
+    /// reported Kargu in client mode.
+    KarguSorgu { sorgu: String },
+    /// One of [`KARGU_ACTIONS`] on `hedef` (pid, USB bus id, file path…).
+    KarguEylem { eylem: String, hedef: String },
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(tag = "tur", rename_all = "snake_case")]
 pub enum Payload {
     Tamam,
+    /// kargud's answer to a [`Command::KarguSorgu`] / [`Command::KarguEylem`].
+    Kargu { veri: serde_json::Value },
     Kullanicilar { liste: Vec<UserInfo> },
     OtpUri { uri: String },
     Ekran(Screenshot),
@@ -195,6 +247,20 @@ mod tests {
         // Agents before account deletion don't send `hesap_silme`.
         let p: Policy = serde_json::from_str(r#"{"hesap_acma":false,"bacakonay":true,"ekran_izleme":true}"#).unwrap();
         assert!(!p.hesap_acma && p.hesap_silme);
+    }
+
+    #[test]
+    fn older_peers_without_kargu() {
+        // Server before Kargu: no `kargu` in Ayarlar → agent must not send Kargu frames.
+        let m: ServerMsg = serde_json::from_str(r#"{"tur":"ayarlar","ekran_araligi_sn":60}"#).unwrap();
+        assert!(matches!(m, ServerMsg::Ayarlar { kargu: false, .. }));
+        // Agent before Kargu: Hello without the field.
+        let h: Hello = serde_json::from_str(
+            r#"{"protokol":1,"makine_adi":"a","isletim_sistemi":"b","ajan_surumu":"c",
+                "politika":{"hesap_acma":true,"bacakonay":true,"ekran_izleme":true}}"#,
+        )
+        .unwrap();
+        assert!(h.kargu.is_none());
     }
 
     #[tokio::test]

@@ -45,6 +45,7 @@
     <strong>Uzak Yönetim</strong>
     <nav>
       <button data-sekme="makineler" class="sekme etkin">Makineler</button>
+      <button data-sekme="kargu" class="sekme">Kargu <span id="kargu-sayac" class="rozet onem-kritik" hidden></span></button>
       <button data-sekme="denetim" class="sekme">Denetim kaydı</button>
       <button data-sekme="ayarlar" class="sekme">Ayarlar</button>
     </nav>
@@ -57,6 +58,24 @@
   <section id="sekme-makineler" class="icerik">
     <p id="bos-filo" class="soluk" hidden>Henüz makine yok. "+ Makine ekle" ile bir katılım kodu oluşturun.</p>
     <div id="izgara" class="izgara"></div>
+  </section>
+
+  <section id="sekme-kargu" class="icerik" hidden>
+    <div class="satir suzgec">
+      <label>Makine<select id="kargu-makine"><option value="">Tüm makineler</option></select></label>
+      <label>En az önem<select id="kargu-onem">
+        <option value="bilgi">Hepsi</option>
+        <option value="düşük">Düşük</option>
+        <option value="orta" selected>Orta</option>
+        <option value="yüksek">Yüksek</option>
+        <option value="kritik">Kritik</option>
+      </select></label>
+      <button id="kargu-yenile">Yenile</button>
+    </div>
+    <p class="soluk kucuk">Kargu koruma kalkanının olayları. Yalnız yerel yöneticinin Kargu panelinde "Olayları Uzak Yönetim sunucusuna gönder"i açtığı makinelerden gelir; bağımsız çalışan makinelerin olayları makineden çıkmaz. 30 gün saklanır.</p>
+    <p id="kargu-bos" class="soluk" hidden>Bu süzgeçle olay yok.</p>
+    <table class="tablo"><thead><tr><th>Zaman</th><th>Makine</th><th>Önem</th><th>Olay</th><th>Özne</th></tr></thead>
+    <tbody id="kargu-satirlari"></tbody></table>
   </section>
 
   <section id="sekme-denetim" class="icerik" hidden>

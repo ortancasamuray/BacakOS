@@ -63,3 +63,11 @@ dialog::backdrop { background: rgba(2, 10, 16, .7); }
 .kod-kutu { font-family: "DejaVu Sans Mono", monospace; background: var(--gece); border: 1px solid var(--cizgi); border-radius: 8px; padding: 10px; word-break: break-all; user-select: all; }
 .satir { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .uyari { border-left: 3px solid var(--pas); padding: 6px 10px; background: rgba(217, 108, 45, .08); }
+.rozet.onem-kritik { background: #b3261e; border-color: #ff8a80; color: #fff; }
+.rozet.onem-yüksek { border-color: var(--pas); color: var(--pas); }
+.rozet.onem-orta { border-color: #e6c35c; color: #e6c35c; }
+.rozet.onem-düşük, .rozet.onem-bilgi { color: var(--soluk); }
+.suzgec label { margin: 0 0 8px; min-width: 180px; }
+.tablo tr.tikla { cursor: pointer; }
+.tablo tr.tikla:hover td { background: var(--kart2); }
+pre.veri { background: var(--gece); border: 1px solid var(--cizgi); border-radius: 8px; padding: 10px; font-size: 12px; overflow: auto; max-height: 280px; white-space: pre-wrap; word-break: break-all; }

@@ -9,6 +9,10 @@ Manage BacakOS computers on different networks from one web panel:
   person scans it with their phone).
 - **Screen monitoring:** periodic screenshots (30 s – 1 h); while monitoring is
   on, the machine shows a visible **"İzleniyor"** (being monitored) badge.
+- **Kargu events:** security events from machines whose Kargu (HIDS) runs in
+  client mode are gathered in the **Kargu** tab. It has live port, device and
+  quarantine views. Where the machine's local setting allows it, the panel can
+  also kill a process, block a device or quarantine a file.
 - **Audit log:** who did what, when, on which machine.
 
 Agents dial **out** to the server (mTLS on 8444), so the machines' networks need
@@ -23,6 +27,7 @@ no open ports; only the server's 8444 (agents) and 8443 (panel) must be reachabl
 | Unauthorised panel login | Argon2id password **and** mandatory Bacak Onay code (no replay). 5 failures per IP or user → 15 min lock. A forgotten password is reset with the Bacak Onay code alone ("Parolamı unuttum"): it only sets a new password and ends the old sessions, 3 failures → 15 min lock. Server-side sessions (30 min idle / 8 h max), `HttpOnly; Secure; SameSite=Strict` cookie, CSRF token on every state change, strict CSP. |
 | Compromised server | The agent runs **no arbitrary commands** — only: list users, create account (never in `sudo`), delete account (never admins or system accounts; removes the home directory), Bacak Onay begin/confirm/remove (never for admins — the server sees the QR, so it could otherwise swap an admin's second factor for a secret it knows), screenshot. Before enrollment the first frame is capped at 64 KiB. `/etc/uzakyonetim/politika.toml` on each machine can switch any of these off. |
 | Secret leakage | Bacak Onay secrets are generated **on the agent**, shown once as a QR, never stored on the server, and only activated after the phone returns a valid code. Passwords reach `chpasswd` via stdin, never argv. |
+| Kargu data collected without consent | Kargu runs **standalone** by default and its events never leave the machine. The agent can forward them only after the machine's local admin sets `calisma_kipi = istemci`. kargud enforces this: `uzak_abone` is refused in standalone mode. The actions a server may request come from a fixed list. kargud decides which of them run, according to the machine's `uzak_eylem` setting. The server stores events only from machines that report client mode. Events are kept for 30 days and deleted when the machine leaves the fleet. |
 | Stolen machine | **"Filodan çıkar"** revokes its certificate and closes its open connection at once (pushed screenshots stop too). |
 | Covert monitoring | Visible "İzleniyor" badge drawn by the compositor while monitoring is on; systemd removes it whenever the agent stops. The badge is part of the screenshots too. An **on-demand** screenshot from the panel is never silent either: the agent raises the badge, waits for it to appear, then captures, and the badge stays for another minute. Screenshots an agent pushes while monitoring is off are dropped by the server. |
 

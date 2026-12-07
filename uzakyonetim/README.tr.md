@@ -8,6 +8,10 @@ Farklı ağlardaki BacakOS bilgisayarlarını tek bir web panelinden yönetir:
   iki adımlı giriş kaydını yapar (QR panelde gösterilir, kişi telefonla okutur).
 - **Ekran izleme:** belirlenen aralıkla (30 sn – 1 sa) ekran görüntüsü alır;
   izleme açıkken makinenin ekranında **"İzleniyor"** göstergesi görünür.
+- **Kargu olayları:** Kargu'nun istemci kipinde çalıştığı makinelerin güvenlik
+  olayları **Kargu** sekmesinde toplanır. Canlı port, cihaz ve karantina
+  görünümleri vardır. Makinenin yerel ayarı izin veriyorsa süreç sonlandırma,
+  cihaz engelleme ve karantina gibi eylemler de yapılabilir.
 - **Denetim kaydı:** kim, ne zaman, hangi makinede ne yaptı.
 
 ```
@@ -33,6 +37,7 @@ erişilebilir olmalıdır.
 | Panele yetkisiz giriş | Argon2id parola **ve** zorunlu Bacak Onay kodu (tekrar kullanılamaz). IP ve kullanıcı başına 5 hatada 15 dk kilit. Unutulan parola yalnızca Bacak Onay koduyla yenilenir ("Parolamı unuttum"): bu yol sadece yeni parola belirletir ve eski oturumları kapatır, 3 hatada 15 dk kilit. Sunucu tarafı oturum (30 dk hareketsizlik / 8 sa üst sınır), `HttpOnly; Secure; SameSite=Strict` çerez, her değiştirici istekte CSRF jetonu, sıkı CSP. |
 | Sunucunun ele geçirilmesi | Ajan **keyfi komut çalıştırmaz**; yalnızca sabit işlemler: kullanıcı listele, hesap aç (asla `sudo` grubuna değil), hesap sil (yönetici ve sistem hesapları asla; ev dizini de silinir), Bacak Onay başlat/onayla/kaldır (yöneticilerin kaydına asla dokunmaz — sunucu QR'ı gördüğü için aksi halde bir yöneticinin ikinci adımını kendi bildiği bir anahtarla değiştirebilirdi), ekran al. Kayıt öncesi bağlantıda ilk çerçeve 64 KiB ile sınırlı. Her makinede `/etc/uzakyonetim/politika.toml` bu işlemleri tek tek kapatabilir. |
 | Gizli anahtarların sızması | Bacak Onay anahtarı **ajanda** üretilir, QR panelde bir kez gösterilir, sunucuda saklanmaz; telefon doğru kodu gönderene kadar etkinleşmez. Parolalar `chpasswd`'ye stdin'den verilir (argv'de görünmez). |
+| Kargu verisinin izinsiz toplanması | Kargu varsayılan olarak **bağımsız** çalışır ve olaylar makineden çıkmaz. Olayları ajan ancak makinenin yerel yöneticisi `calisma_kipi = istemci` seçtiğinde iletebilir. Bunu kargud denetler: `uzak_abone` bağımsız kipte reddedilir. Sunucunun isteyebileceği eylemler sabit bir listededir. Hangilerinin yapılacağına makinedeki `uzak_eylem` ayarına göre kargud karar verir. Sunucu da yalnız istemci kipini bildiren makinenin olaylarını saklar; olaylar 30 gün tutulur ve makine filodan çıkınca silinir. |
 | Ele geçen/çalınan makine | Panelden **"Filodan çıkar"**: sertifika iptal edilir, açık bağlantı o anda kapatılır (gelen ekran görüntüleri de durur), bir daha bağlanamaz. |
 | Gizli izleme | İzleme açıkken ekranda "İzleniyor" göstergesi (compositor çizer, ajan durunca systemd göstergeyi kaldırır). Göstergenin kendisi ekran görüntüsünde de görünür. Panelden **anlık** istenen görüntü de sessiz değildir: ajan önce göstergeyi açar, belirmesini bekler, sonra görüntüyü alır ve gösterge 1 dakika daha kalır. İzleme kapalıyken ajanın kendiliğinden gönderdiği görüntüleri sunucu atar. |
 
@@ -102,6 +107,13 @@ ekleyebilirsiniz). Genel geçer bir sertifika (ör. Let's Encrypt) için
   telefonunda Bacak Onay → **QR tara** ile okutur, uygulamadaki kodu panele
   girersiniz → kayıt etkinleşir. Kişi artık Turan giriş ekranında parolasından
   sonra kodu girer.
+
+- **Kargu** sekmesi: tüm makinelerin olayları, önem süzgeci. Bir olaya
+  tıklanınca açıklama, önerilen adımlar ve ham veri görünür. Makine kartındaki
+  **Kargu** düğmesi o makinenin canlı durumunu, portlarını, cihazlarını ve
+  karantinasını gösterir. Makinede Kargu'yu istemci kipine almak için yerel
+  yönetici Kargu paneli → Ayarlar → **Olayları Uzak Yönetim sunucusuna gönder**'i
+  açar (ya da `sudo kargu politika kip istemci` komutunu çalıştırır).
 
 ## Derleme ve test
 
