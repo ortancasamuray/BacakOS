@@ -222,6 +222,15 @@ pub fn configure(config: &Config, cancel: &Cancel, on: &mut Reporter) -> Result<
     std::fs::remove_file(format!("{TARGET}/etc/machine-id")).ok();
     cmd::chroot(TARGET, "systemd-machine-id-setup", &[], cancel)?;
 
+    // live-build's 8050 hook strips the SSH host keys from the image so no two
+    // machines share them, and live-config regenerates them on each live boot.
+    // live-config is gone now: without fresh keys sshd refuses to start and
+    // the installed machine rejects every SSH connection. `-A` creates only
+    // the missing key types.
+    if std::path::Path::new(&format!("{TARGET}/usr/bin/ssh-keygen")).exists() {
+        cmd::chroot(TARGET, "ssh-keygen", &["-A"], cancel)?;
+    }
+
     // `/etc/bacak-display-manager.conf` is baked into the squashfs by
     // config/includes.chroot solely to autologin the live medium's "insan"
     // user (see the file's own header comment). Left on an installed system,
