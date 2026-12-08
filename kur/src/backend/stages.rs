@@ -20,8 +20,10 @@ use super::timezone;
 /// Packages the running live image needs but an installed system must not
 /// keep: they only make sense while booted from `/run/live/medium`, and their
 /// initramfs hooks/units would otherwise try to run against a normal disk
-/// boot.
-const LIVE_PACKAGES: &str = "live-boot live-config live-tools";
+/// boot. Their backends and docs go with them (purging live-boot/live-config
+/// leaves those behind), and rsync, which only live-boot pulls in.
+const LIVE_PACKAGES: &str = "live-boot live-boot-initramfs-tools live-boot-doc \
+     live-config live-config-systemd live-config-doc live-tools rsync";
 
 pub fn partition(config: &Config, cancel: &Cancel, on: &mut Reporter) -> Result<()> {
     if !config.plan.needs_partitioning() {
@@ -202,7 +204,12 @@ pub fn configure(config: &Config, cancel: &Cancel, on: &mut Reporter) -> Result<
     // system — the former would try to run its live-medium hooks on the next
     // boot, the latter would be identical across every install made from this
     // ISO.
-    let purge = format!("apt-get purge -y {LIVE_PACKAGES}");
+    // Only the installed ones are named: the image has no apt lists, so apt
+    // would fail the whole install on a package the ISO happens to lack.
+    let purge = format!(
+        "apt-get purge -y $(dpkg-query -W -f='${{db:Status-Abbrev}} ${{Package}}\\n' \
+         {LIVE_PACKAGES} 2>/dev/null | awk '/^ii/ {{print $2}}')"
+    );
     cmd::chroot(TARGET, "sh", &["-c", &purge], cancel)?;
 
     // The installer itself is live-medium only too: an installed system has
