@@ -275,6 +275,18 @@ impl Tarayici {
             }
         });
         let w = Rc::downgrade(self);
+        let odak = gtk::EventControllerFocus::new();
+        odak.connect_leave(move |_| {
+            let w = w.clone();
+            // Odak tamamen çıktıktan sonra: yazılıp bırakılan adres sayfanınkine döner.
+            glib::idle_add_local_once(move || {
+                if let Some(t) = w.upgrade() {
+                    t.cubugu_guncelle();
+                }
+            });
+        });
+        self.adres.add_controller(odak);
+        let w = Rc::downgrade(self);
         yeni.connect_clicked(move |_| {
             if let Some(t) = w.upgrade() {
                 t.yeni_sekme(adres::ANASAYFA);
@@ -614,7 +626,11 @@ impl Tarayici {
 
     fn cubugu_guncelle(&self) {
         let Some(s) = self.etkin_sekme() else { return };
-        if !self.adres.has_focus() || s.web.is_loading() {
+        // Kullanıcı adres kutusunda yazarken sayfa (ör. yeni sekmenin ana
+        // sayfası) yüklense bile yazdığının üzerine yazma; odak gidince
+        // adres yeniden sayfanınkine döner. GTK4'te odak Entry'nin içindeki
+        // metin alanındadır: has_focus() değil FOCUS_WITHIN bakılır.
+        if !self.adres.state_flags().contains(gtk::StateFlags::FOCUS_WITHIN) {
             self.adres.set_text(&s.web.uri().map(|u| u.to_string()).unwrap_or_default());
         }
         self.geri.set_sensitive(s.web.can_go_back());
