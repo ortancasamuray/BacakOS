@@ -10,8 +10,8 @@ use bacak_sdk::Istemci;
 slint::include_modules!();
 
 fn main() -> Result<(), slint::PlatformError> {
-    let _ = slint::set_xdg_app_id("bacak-merhaba");
     let ui = Uygulama::new()?;
+    let _ = slint::set_xdg_app_id("bacak-merhaba"); // bileşenden sonra: önce çağrılırsa etkisiz
     bacak_sdk_slint::tema_bagla!(ui, BacakTema);
 
     let durum = match Istemci::baglan().and_then(|mut c| c.surum()) {
