@@ -1442,9 +1442,13 @@ fn main() -> Result<(), slint::PlatformError> {
     unsafe {
         libc::prctl(libc::PR_SET_DUMPABLE, 0, 0, 0, 0);
     }
-    let _ = slint::set_xdg_app_id("kume");
     let argumanlar: Vec<String> = std::env::args().skip(1).collect();
     let ui = KumePenceresi::new()?;
+    // Platform bağlamı ancak ilk bileşenle kurulur: daha önce çağrılırsa
+    // set_xdg_app_id sessizce hata döner ve pencere app_id'siz açılır.
+    // Süreç dökülemez (PR_SET_DUMPABLE=0) olduğundan kompozitör adı
+    // /proc/<pid>/exe'den de okuyamaz; rıhtımda genel simge çıkıyordu.
+    let _ = slint::set_xdg_app_id("kume");
     bacak_sdk_slint::tema_bagla!(ui, BacakTema);
 
     let m = Modeller {
