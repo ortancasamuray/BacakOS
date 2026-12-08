@@ -555,6 +555,15 @@ export component Uygulama inherits BacakPencere {
         return false;
     }
 
+    // Sayfaya dokunuş: girdi zaten odaktaysa focus() hiçbir şey göndermez;
+    // kullanıcı ekran klavyesini kapattıysa dokunuş onu geri açmalı. Odağı
+    // bırakıp yeniden almak metin girişini kapatıp açar, kompozitör de
+    // klavyeyi yeniden gösterir (açıksa kapanma gecikmesi iptal olur).
+    function klavye-iste() {
+        if (girdi.has-focus) { girdi.clear-focus(); }
+        girdi.focus();
+    }
+
     function komut-ver(k: string) {
         if (k == "yapistir") {
             root.yapistir-yap();
@@ -1032,7 +1041,7 @@ export component Uygulama inherits BacakPencere {
                         mouse-cursor: text;
                         clicked => {
                             root.sona-git();
-                            girdi.focus();
+                            root.klavye-iste();
                         }
                     }
 
@@ -1126,11 +1135,11 @@ export component Uygulama inherits BacakPencere {
                                 pointer-event(e) => {
                                     if (e.kind == PointerEventKind.down && e.button == PointerEventButton.left) {
                                         root.tikla-satir(i);
-                                        girdi.focus();
+                                        root.klavye-iste();
                                     }
                                     if (e.kind == PointerEventKind.down && e.button == PointerEventButton.right) {
                                         if (root.imlec-sira != i) { root.tikla-satir(i); }
-                                        girdi.focus();
+                                        root.klavye-iste();
                                         root.baglam-menu-ac(self.absolute-position.x + self.mouse-x, self.absolute-position.y + self.mouse-y, false);
                                     }
                                 }
@@ -1466,11 +1475,11 @@ export component Uygulama inherits BacakPencere {
                                     pointer-event(e) => {
                                         if (e.kind == PointerEventKind.down && e.button == PointerEventButton.left) {
                                             root.bas(i, self.mouse-x / 1px, self.mouse-y / 1px, e.modifiers.shift);
-                                            girdi.focus();
+                                            root.klavye-iste();
                                         }
                                         if (e.kind == PointerEventKind.down && e.button == PointerEventButton.right) {
                                             root.sag-tik(i, self.mouse-x / 1px, self.mouse-y / 1px);
-                                            girdi.focus();
+                                            root.klavye-iste();
                                             root.baglam-menu-ac(self.absolute-position.x + self.mouse-x, self.absolute-position.y + self.mouse-y, false);
                                         }
                                     }
