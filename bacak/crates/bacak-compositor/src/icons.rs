@@ -239,7 +239,7 @@ pub fn list_desktop_apps() -> Vec<(String, String, u8)> {
             apps.push((id.to_string(), name, mask));
         }
     }
-    apps.sort_by(|a, b| a.1.to_lowercase().cmp(&b.1.to_lowercase()));
+    apps.sort_by_cached_key(|a| crate::text::turkish_sort_key(&a.1));
     apps
 }
 

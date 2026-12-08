@@ -240,6 +240,12 @@ pub fn export_to_session(vars: &[&str]) {
         }
         Ok(s) => tracing::warn!(?vars, code = ?s.code(),
             "dbus-update-activation-environment exited non-zero"),
+        // With our global `SIGCHLD = SIG_IGN` (see [`init`]) the kernel reaps
+        // the child itself and wait() fails with ECHILD: the tool *did* run,
+        // only its exit status is unreadable. Not "unavailable".
+        Err(e) if e.raw_os_error() == Some(libc::ECHILD) => {
+            tracing::info!(?vars, "exported env to D-Bus/systemd activation environment (exit status unreadable)");
+        }
         Err(e) => tracing::warn!(?e,
             "dbus-update-activation-environment unavailable; D-Bus-activated apps \
              (e.g. mate-terminal) may not see DISPLAY/WAYLAND_DISPLAY"),

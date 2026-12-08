@@ -469,3 +469,40 @@ mod wrap_tests {
         assert_eq!(wrap_two("Uzunbirkelimeadı", 6.0, w), ("Uzunbirkelimeadı".into(), None));
     }
 }
+
+/// Sort key that orders names the Turkish way: case-insensitive (`I`→`ı`,
+/// `İ`→`i`) and with ç ğ ı ö ş ü right after c g h o s u, instead of after
+/// `z` as plain code-point order puts them ("Çizim" was listed after "Zar").
+/// Ties fall back to the original string so the order stays total.
+pub fn turkish_sort_key(s: &str) -> (Vec<u32>, String) {
+    const ALFABE: &str = "abcçdefgğhıijklmnoöprsştuüvwxyz";
+    let key = s
+        .chars()
+        .flat_map(|c| -> Vec<char> {
+            match c {
+                'I' => vec!['ı'],
+                'İ' => vec!['i'],
+                c => c.to_lowercase().collect(),
+            }
+        })
+        .map(|c| match ALFABE.chars().position(|a| a == c) {
+            // Letters first-class: digits/punctuation (< 'a') sort before them,
+            // other scripts after, both by code point.
+            Some(i) => 0x60 + i as u32,
+            None if (c as u32) < 0x60 => c as u32,
+            None => 0x1_0000 + c as u32,
+        })
+        .collect();
+    (key, s.to_string())
+}
+
+#[cfg(test)]
+mod turkish_sort_tests {
+    use super::turkish_sort_key as k;
+    #[test]
+    fn turkish_order() {
+        let mut v = vec!["Zar", "Çizim", "Cetvel", "İletki", "Işık", "Ödev", "Oyun", "şema", "Sınav", "Ütü", "Uzay", "2048"];
+        v.sort_by_key(|s| k(s));
+        assert_eq!(v, ["2048", "Cetvel", "Çizim", "Işık", "İletki", "Oyun", "Ödev", "Sınav", "şema", "Uzay", "Ütü", "Zar"]);
+    }
+}

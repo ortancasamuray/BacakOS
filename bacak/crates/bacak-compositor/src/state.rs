@@ -1146,6 +1146,10 @@ pub struct BacakState {
 
     /// In-flight single-finger drag-scroll of the apps menu grid.
     pub apps_menu_drag: Option<AppsMenuDrag>,
+    /// The OSK was opened by the apps-menu search bar: closing the menu
+    /// (launch, dismiss) closes the keyboard too, else it stayed up over the
+    /// freshly launched app.
+    pub apps_menu_osk: bool,
     /// Touch slot that owns that drag, so its motion/up route to the
     /// grid scroll instead of the gesture aggregator / a client.
     pub apps_menu_touch_slot: Option<i32>,
@@ -1686,6 +1690,7 @@ impl BacakState {
             osk_touch_slot: None,
             osk_pointer_down: false,
             apps_menu_drag: None,
+            apps_menu_osk: false,
             apps_menu_touch_slot: None,
             touch_pointer_slot: None,
             title_touch_slot: None,
@@ -3486,7 +3491,7 @@ impl BacakState {
         });
         // Panels are mutually exclusive with the other full overlays.
         self.close_selection_menu();
-        self.apps_menu = None;
+        self.drop_apps_menu();
         self.control_center = None;
         self.text_panel = Some(TextPanel {
             output: out,
@@ -4647,7 +4652,7 @@ impl BacakState {
     pub fn apps_menu_left_press(&mut self, px: f32, py: f32) -> bool {
         let Some(menu) = self.apps_menu.as_ref() else { return false };
         if !menu.panel.contains(px, py) {
-            self.apps_menu = None; // click outside → dismiss
+            self.drop_apps_menu(); // click outside → dismiss
             return true;
         }
         // A category row → switch tabs (re-filters, keeps the menu open).
@@ -4680,6 +4685,7 @@ impl BacakState {
                 let _ = self.osk.confirm_open();
                 self.apply_osk_xkb();
                 self.osk_dirty = true;
+                self.apps_menu_osk = true;
             }
             // Rebuild the menu layout accounting for the now-visible keyboard.
             let osk_h = self.current_osk_h();
@@ -4702,7 +4708,7 @@ impl BacakState {
             }
         }
         if let Some(app) = launch {
-            self.apps_menu = None;
+            self.drop_apps_menu();
             self.run_dock_menu_action(DockMenuAction::Launch(app));
         }
         // Otherwise keep the menu open (search bar / sidebar / gap click).
@@ -4718,7 +4724,7 @@ impl BacakState {
     pub fn apps_menu_touch_down(&mut self, px: f32, py: f32) -> AppsTouch {
         let Some(menu) = self.apps_menu.as_ref() else { return AppsTouch::None };
         if !menu.panel.contains(px, py) {
-            self.apps_menu = None; // outside → dismiss
+            self.drop_apps_menu(); // outside → dismiss
             return AppsTouch::Consumed;
         }
         for (i, tab) in menu.cats.iter().enumerate() {
@@ -4758,6 +4764,7 @@ impl BacakState {
                 let _ = self.osk.confirm_open();
                 self.apply_osk_xkb();
                 self.osk_dirty = true;
+                self.apps_menu_osk = true;
             }
             let osk_h = self.current_osk_h();
             if osk_h > 0.0 {
@@ -4831,7 +4838,7 @@ impl BacakState {
             }
         }
         if let Some(app) = launch {
-            self.apps_menu = None;
+            self.drop_apps_menu();
             self.run_dock_menu_action(DockMenuAction::Launch(app));
             return true;
         }
@@ -4843,9 +4850,18 @@ impl BacakState {
         self.apps_menu_drag = None;
     }
 
+    /// Tear the apps menu down; if its search bar opened the OSK, close it too.
+    pub fn drop_apps_menu(&mut self) {
+        self.apps_menu = None;
+        if std::mem::take(&mut self.apps_menu_osk) {
+            self.osk_hide();
+            self.osk_dirty = true;
+        }
+    }
+
     /// Close the applications menu if open (Escape, focus change, etc.).
     pub fn close_apps_menu(&mut self) {
-        self.apps_menu = None;
+        self.drop_apps_menu();
         self.apps_menu_drag = None;
     }
 
@@ -4869,7 +4885,7 @@ impl BacakState {
     /// row (shut down / restart / log out).
     fn open_control_center(&mut self, out: OutputId) {
         // The dock overlays are mutually exclusive.
-        self.apps_menu = None;
+        self.drop_apps_menu();
         self.wifi_panel = None;
         self.uzakel_panel = None;
         self.remote_desktop_panel = None;
@@ -5341,7 +5357,7 @@ impl BacakState {
     /// the scanned network list. Reflects the current radio state — it does NOT
     /// force the radio on; the header switch does that.
     fn open_wifi_panel(&mut self, out: OutputId) {
-        self.apps_menu = None;
+        self.drop_apps_menu();
         if crate::controls::wifi_enabled() {
             self.wifi_start_scan(out);
         } else {
@@ -6869,7 +6885,7 @@ impl BacakState {
 
     /// Build the screenshot options dialog (scope + delay), centred on `out`.
     fn open_shot_dialog(&mut self, out: OutputId) {
-        self.apps_menu = None;
+        self.drop_apps_menu();
         self.control_center = None;
         self.close_overview();
         let bounds = self
@@ -7288,7 +7304,7 @@ impl BacakState {
     /// nothing is showing.
     fn open_overview(&mut self, out: OutputId) {
         // Mutually exclusive with the other dock overlays.
-        self.apps_menu = None;
+        self.drop_apps_menu();
         self.control_center = None;
         self.wifi_panel = None;
         self.uzakel_panel = None;
@@ -9648,7 +9664,7 @@ impl BacakState {
 
     pub fn open_desktop_settings(&mut self, out: OutputId) {
         tracing::info!("open_desktop_settings: output={:?} text={}", out, self.text.is_some());
-        self.apps_menu = None;
+        self.drop_apps_menu();
         self.wifi_panel = None;
         self.uzakel_panel = None;
         self.remote_desktop_panel = None;
@@ -10958,9 +10974,9 @@ impl BacakState {
                 others.push((name, path));
             }
         }
-        dirs.sort_by(|a, b| a.0.to_lowercase().cmp(&b.0.to_lowercase()));
-        images.sort_by(|a, b| a.0.to_lowercase().cmp(&b.0.to_lowercase()));
-        others.sort_by(|a, b| a.0.to_lowercase().cmp(&b.0.to_lowercase()));
+        dirs.sort_by_cached_key(|a| crate::text::turkish_sort_key(&a.0));
+        images.sort_by_cached_key(|a| crate::text::turkish_sort_key(&a.0));
+        others.sort_by_cached_key(|a| crate::text::turkish_sort_key(&a.0));
 
         for (name, path) in dirs {
             entries.push(FbEntry {
