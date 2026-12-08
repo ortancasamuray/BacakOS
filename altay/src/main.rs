@@ -2037,6 +2037,18 @@ fn show_listing_location(ui: &MainWindow, state: &Rc<RefCell<AppState>>, dir: &s
     let dir = &dir.to_path_buf();
     ui.set_current_path(SharedString::from(dir.to_string_lossy().to_string()));
     ui.set_active_root_path(SharedString::from(active_root(&state.borrow(), dir)));
+    // Kenar çubuğundaki kategori vurgusu gösterilen klasörü izlesin: Ev'e,
+    // yukarıya ya da bir klasöre geçince eski kategori (ör. İndirilenler)
+    // seçili kalıyordu. Klasör bir kategorinin XDG klasörüyse o vurgulanır.
+    let home = state.borrow().sandbox.home().into_path_buf();
+    let cat = ["images", "audio", "videos", "docs", "downloads"]
+        .into_iter()
+        .find(|c| {
+            let d = xdg_dir_for_category(c, &home);
+            d != home && d == *dir
+        })
+        .unwrap_or("");
+    ui.set_active_category(SharedString::from(cat));
     set_breadcrumbs(ui, state, dir);
     ui.set_in_trash(false);
     ui.set_in_archive(false);
