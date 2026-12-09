@@ -585,6 +585,8 @@ fn onizleme(s: &HazirSayfa, (en, boy): (u32, u32)) -> Option<slint::SharedPixelB
 fn uret(g: &Girdi) -> Vec<HazirSayfa> {
     let koyu = duzen::koyu_mu();
     duzen::koyu_ayarla(false);
+    // Yazım hatası çizgileri kâğıda çıkmaz.
+    let imla = crate::imla::gecici_kapat(true);
     let topla = |toplam| {
         let mut v = Vec::new();
         sayfala(g, toplam, |t| v.push(HazirSayfa { akis: sikistir(&t) }));
@@ -595,6 +597,7 @@ fn uret(g: &Girdi) -> Vec<HazirSayfa> {
         v = topla(v.len());
     }
     duzen::koyu_ayarla(koyu);
+    crate::imla::gecici_kapat(imla);
     v
 }
 

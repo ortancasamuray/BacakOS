@@ -210,6 +210,8 @@ pub struct Dizim {
     bos: bool,
     /// Metnin bayt uzunluğu.
     uzunluk: usize,
+    /// Yazım hatalı kelimeler (bayt aralıkları): altı kırmızı dalgalı.
+    pub dalgalar: Vec<std::ops::Range<usize>>,
 }
 
 /// Paragrafı `en` (mantıksal piksel) genişliğe dizer. `yakinlik` sayfa
@@ -310,7 +312,7 @@ pub fn diz(p: &Paragraf, g: Gorunus, en: f32, yakinlik: f32, ekran: f32) -> Dizi
     };
     layout.align(hiza, AlignmentOptions::default());
     let boy = layout.height() / ekran;
-    Dizim { layout, ekran, en, boy: boy.max(1.0), bos, uzunluk: p.metin.len() }
+    Dizim { layout, ekran, en, boy: boy.max(1.0), bos, uzunluk: p.metin.len(), dalgalar: Vec::new() }
 }
 
 /// Mantıksal piksel dikdörtgen.
@@ -443,8 +445,36 @@ impl Dizim {
         let mut tuval = Tuval { en, boy, veri: vec![0u8; (en * boy * 4) as usize] };
         if !self.bos {
             araclar(|a| self.ciz_icine(a, &mut tuval));
+            self.dalga_ciz(&mut tuval);
         }
         (en, boy, tuval.veri)
+    }
+
+    /// Yazım hatalarının altına kırmızı dalgalı çizgi.
+    fn dalga_ciz(&self, t: &mut Tuval) {
+        const KIRMIZI: [u8; 4] = [0xE0, 0x24, 0x24, 0xFF];
+        let k = self.ekran.max(1.0);
+        for r in &self.dalgalar {
+            let (a, b) = (self.bayt(r.start), self.bayt(r.end));
+            if a >= b {
+                continue;
+            }
+            let s = Selection::new(
+                Cursor::from_byte_index(&self.layout, a, Affinity::Downstream),
+                Cursor::from_byte_index(&self.layout, b, Affinity::Upstream),
+            );
+            for (kutu, _) in s.geometry(&self.layout) {
+                // Satır kutusunun altına yakın, iki piksel genlikli dalga.
+                let taban = kutu.y1 as f32 - 3.0 * k;
+                let mut x = kutu.x0 as f32;
+                while x < kutu.x1 as f32 {
+                    let faz = ((x - kutu.x0 as f32) / k) as usize % 4;
+                    let y = taban - [0.0, 0.8, 1.6, 0.8][faz] * k;
+                    t.dikdortgen(x, y, k, k, KIRMIZI);
+                    x += k;
+                }
+            }
+        }
     }
 
     fn ciz_icine(&self, a: &mut Araclar, t: &mut Tuval) {
@@ -550,7 +580,7 @@ pub fn duz_diz(y: &DuzYazi, en: Option<f32>, ekran: f32) -> Dizim {
     };
     layout.align(hiza, AlignmentOptions::default());
     let boy = layout.height() / ekran;
-    Dizim { layout, ekran, en, boy: boy.max(1.0), bos, uzunluk: metin.len() }
+    Dizim { layout, ekran, en, boy: boy.max(1.0), bos, uzunluk: metin.len(), dalgalar: Vec::new() }
 }
 
 /// Çok biçimli yazının bir parçası (slayt yazıları). Renk olduğu gibi
@@ -615,7 +645,7 @@ pub fn zengin_diz(dilimler: &[ZenginDilim], hiza: Hiza, en: Option<f32>, satir: 
     layout.align(hiza, AlignmentOptions::default());
     let boy = layout.height() / ekran;
     let uzunluk = metin.len();
-    Dizim { layout, ekran, en, boy: boy.max(1.0), bos, uzunluk }
+    Dizim { layout, ekran, en, boy: boy.max(1.0), bos, uzunluk, dalgalar: Vec::new() }
 }
 
 /// SVG yolunu `olcek` ile büyütüp alfa maskesi olarak çizer: (maske, sol, üst,

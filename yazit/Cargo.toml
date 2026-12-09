@@ -9,6 +9,7 @@ authors     = ["Bacak Desktop Project <bilgi@anadolupanteri.org.tr>"]
 [dependencies]
 bacak-sdk       = { path = "../BacakOsSDK/crates/bacak-sdk" }
 bacak-sdk-slint = { path = "../BacakOsSDK/crates/bacak-sdk-slint" }
+spellbook = "0.4"
 slint = { version = "1.19", default-features = false, features = ["compat-1-2", "std", "backend-winit", "backend-winit-wayland", "renderer-software", "unstable-winit-030"] }
 zip       = { version = "0.6", default-features = false, features = ["deflate"] }
 roxmltree = "0.21"
@@ -50,7 +51,7 @@ maintainer = "Bacak Desktop Project <bilgi@anadolupanteri.org.tr>"
 section = "editors"
 priority = "optional"
 depends = "$auto, libwayland-client0, libwayland-cursor0, libxkbcommon0"
-recommends = "cups-client, pipewire-bin | pulseaudio-utils | alsa-utils"
+recommends = "hunspell-tr, cups-client, pipewire-bin | pulseaudio-utils | alsa-utils"
 assets = [
     ["target/release/yazit", "usr/bin/", "755"],
     ["paket/yazit.desktop", "usr/share/applications/", "644"],

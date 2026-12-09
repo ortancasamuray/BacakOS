@@ -792,7 +792,15 @@ pub fn diz(t: &Tablo, en: f32, yakinlik: f32, ekran: f32) -> Yerlesim {
             let son = (c + h.yayilim()).min(t.sutunlar.len());
             let w = sutun_x[son] - sutun_x[c.min(son)];
             let ic = (w - 2.0 * pay_yan).max(4.0);
-            let dizimler: Vec<duzen::Dizim> = h.paragraflar.iter().map(|p| duzen::diz(p, hucre_gorunusu(p), ic, yakinlik, ekran)).collect();
+            let dizimler: Vec<duzen::Dizim> = h
+                .paragraflar
+                .iter()
+                .map(|p| {
+                    let mut d = duzen::diz(p, hucre_gorunusu(p), ic, yakinlik, ekran);
+                    d.dalgalar = crate::imla::hatalar(p);
+                    d
+                })
+                .collect();
             let boy: f32 = dizimler.iter().map(|d| d.boy).sum();
             satir.push(Some((boy + 2.0 * pay_ust, dizimler)));
         }

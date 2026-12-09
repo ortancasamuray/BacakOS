@@ -5,6 +5,7 @@ mod belge;
 mod cizelge;
 mod sayfala;
 mod izleme;
+mod imla;
 mod denklem;
 mod docx;
 mod odt;
@@ -212,7 +213,9 @@ pub(crate) fn dizim_kur(p: &Paragraf, yakinlik: f32, ekran: f32) -> Option<duzen
     let soluk = p.stil == Stil::Alinti || p.tur == Tur::Blok;
     let boy = if p.tur == Tur::Blok { 15.0 * 0.85 } else { duzen::stil_boyu(p.stil) };
     let g = duzen::Gorunus { boy, renk: if soluk { 0x595959 } else { 0x1a1c22 } };
-    Some(duzen::diz(p, g, metin_eni(p) * yakinlik, yakinlik, ekran))
+    let mut d = duzen::diz(p, g, metin_eni(p) * yakinlik, yakinlik, ekran);
+    d.dalgalar = imla::hatalar(p);
+    Some(d)
 }
 
 /// Durumdaki `i` paragrafının Slint görünüşü.
@@ -991,6 +994,7 @@ fn main() -> Result<(), slint::PlatformError> {
     bagla!(on_bas, |ui, i: i32, x: f32, y: f32, shift: bool| yazim::bas(&ui, i, x, y, shift));
     bagla!(on_surukle, |ui, i: i32, x: f32, y: f32| yazim::surukle(&ui, i, x, y));
     bagla!(on_cift_tik, |ui, i: i32, x: f32, y: f32| yazim::cift_tik(&ui, i, x, y));
+    bagla!(on_imla, |ui, k: SharedString| imla::komut(&ui, &k));
     bagla!(on_sag_tik, |ui, i: i32, x: f32, y: f32| yazim::sag_tik(&ui, i, x, y));
     bagla!(on_tikla_satir, |ui, i: i32| yazim::tikla_satir(&ui, i));
     bagla!(on_hucre_sec, |ui, i: i32, r: i32, k: i32| cizelge::sec(&ui, i, r, k));
@@ -1114,6 +1118,7 @@ fn main() -> Result<(), slint::PlatformError> {
     bagla!(on_dp_vazgec, |ui| dosya_penceresi::vazgec(&ui));
     bagla!(on_soru_cevap, |ui, cevap: i32| soru_cevap(&ui, cevap));
     uzun_bas::bagla(&ui);
+    imla::baslat(&ui);
     ui.set_cubuk_altta(ayarlar::cubuk_altta());
     bagla!(on_cubuk_konum, |ui, altta: bool| {
         if let Err(e) = ayarlar::cubuk_kaydet(altta) {

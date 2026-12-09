@@ -9,11 +9,16 @@ use std::path::PathBuf;
 const CUBUK: &str = "arac-cubugu";
 
 fn dosya() -> Option<PathBuf> {
+    yol("ayarlar")
+}
+
+/// Ayar klasöründeki bir dosya (`$XDG_CONFIG_HOME/yazit/<ad>`).
+pub fn yol(ad: &str) -> Option<PathBuf> {
     let kok = std::env::var_os("XDG_CONFIG_HOME")
         .filter(|v| !v.is_empty())
         .map(PathBuf::from)
         .or_else(|| std::env::var_os("HOME").map(|h| PathBuf::from(h).join(".config")))?;
-    Some(kok.join("yazit").join("ayarlar"))
+    Some(kok.join("yazit").join(ad))
 }
 
 /// BacakOS oturumunda mıyız: compositor'ın Wayland soketi ya da sürüm dosyası.

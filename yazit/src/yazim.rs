@@ -605,7 +605,11 @@ pub fn komut(ui: &Uygulama, k: &str) {
                     }
                 }
             }
+            if k == "menu-kelime" {
+                crate::imla::menu_hazirla(ui);
+            }
         }
+        "menu" => crate::imla::menu_hazirla(ui),
         _ => {}
     }
 }
@@ -768,13 +772,16 @@ pub fn metin_koy(ui: &Uygulama, metin: &str, satirlar: bool, korumalida_yeni: bo
         b += parca.len();
     }
     let ek = onceki.len();
+    let tek_harf = metin.chars().count() == 1 && !metin.starts_with(char::is_whitespace);
+    // Yazılmakta olan kelime bitene kadar yazım hatası sayılmaz.
+    crate::imla::yaziliyor(tek_harf.then(|| (p.metin.clone(), b)));
     onceki.push(p);
     aralik_degistir(i, i, onceki);
+    crate::imla::yaziliyor(None);
     durum(|d| {
         d.imlec = Konum { p: i + ek, b };
         d.capa = d.imlec;
     });
-    let tek_harf = metin.chars().count() == 1 && !metin.starts_with(char::is_whitespace);
     bitti(ui, tek_harf);
 }
 

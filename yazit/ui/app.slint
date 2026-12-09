@@ -161,6 +161,11 @@ export component Uygulama inherits BacakPencere {
     in property <string> yazar;
     in property <bool> yorum-goster: true;
     in property <[YorumKart]> yorumlar;
+    // Yazım denetimi.
+    in property <bool> imla-acik: true;
+    in property <string> imla-kelime;
+    in property <[string]> imla-oneriler;
+    callback imla(string);
     callback izleme(string);
     property <bool> kartlar-gorunur: root.yorum-goster && root.yorumlar.length > 0;
     callback sona-git();
@@ -498,6 +503,7 @@ export component Uygulama inherits BacakPencere {
     property <length> menu-genislik: 300px;
     property <length> menu-boy: root.menu-sayfa == 0
         ? 2 * 6px + 56px + 4 * 9px + 8 * 48px + (root.ap.tur != 0 ? 48px + 9px : 0px) + (root.ap.blok == 4 ? 48px : 0px) + (root.imlecte-kopru ? 2 * 48px + 9px : 0px)
+            + (root.imla-kelime != "" ? (max(1, root.imla-oneriler.length) + 2) * 48px + 9px : 0px)
         : 2 * 6px + 56px + 9px + 7 * 48px;
 
     // Pencere koordinatında (x, y) bağlam menüsünü açar. `kelime`: seçim yoksa
@@ -534,6 +540,11 @@ export component Uygulama inherits BacakPencere {
     function menu-blok-sil() {
         root.blok-sil(root.aktif);
         root.menu-kapat();
+    }
+
+    function menu-imla(k: string) {
+        root.menu-kapat();
+        root.imla(k);
     }
 
     function menu-komut(k: string) {
@@ -1076,6 +1087,9 @@ export component Uygulama inherits BacakPencere {
                         AracDugme { simge: Simge.yorum-sil; metin: "Yorumu sil"; ipucu: "İmleçteki ya da seçili yorumu sil"; tiklandi => { root.izleme("yorum-sil"); } }
                         AracDugme { simge: Simge.sil; metin: "Tüm yorumları sil"; tiklandi => { root.izleme("yorumlari-sil"); } }
                         AracDugme { simge: Simge.yorumlar; metin: "Yorumları göster"; secili: root.yorum-goster; tiklandi => { root.izleme("yorumlar"); } }
+                        Ayirac { }
+                        AracDugme { simge: Simge.imla; metin: "Yazım denetimi"; secili: root.imla-acik; tiklandi => { root.imla("ac"); } }
+                        AracDugme { simge: Simge.duzelt; metin: "Sonraki hata"; tiklandi => { root.imla("sonraki"); } }
                         Ayirac { y: (parent.height - self.height) / 2; }
                         AracDugme { simge: Simge.kisiler; metin: root.yazar; ipucu: "Değişiklik ve yorumlarda görünen ad"; tiklandi => { root.izleme("yazar"); } }
                     }
@@ -3092,6 +3106,20 @@ export component Uygulama inherits BacakPencere {
                 }
                 MenuAyirac { }
 
+                if root.menu-sayfa == 0 && root.imla-kelime != "": VerticalLayout {
+                    for o[n] in root.imla-oneriler: MenuSatiri {
+                        simge: Simge.duzelt;
+                        metin: o;
+                        tiklandi => { root.menu-imla("oneri:" + n); }
+                    }
+                    if root.imla-oneriler.length == 0: MenuSatiri {
+                        simge: Simge.duzelt;
+                        metin: "Öneri yok";
+                    }
+                    MenuSatiri { simge: Simge.gizle; metin: "Yok say"; tiklandi => { root.menu-imla("yoksay"); } }
+                    MenuSatiri { simge: Simge.sozluge-ekle; metin: "Sözlüğe ekle"; tiklandi => { root.menu-imla("ekle"); } }
+                    MenuAyirac { }
+                }
                 if root.menu-sayfa == 0: VerticalLayout {
                     if root.ap.tur == 1: MenuSatiri {
                         simge: Simge.kilit-ac;
