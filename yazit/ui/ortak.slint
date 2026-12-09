@@ -59,6 +59,14 @@ export struct SatirYeri {
     boy: float,
 }
 
+// Sayfalama: paragrafın önündeki boşluk (sonraki sayfaya iter) ve
+// paragrafın içinde, `bolme-y` satırından başlayarak eklenen sayfa arası.
+export struct SayfaEk {
+    ust: float,
+    bolme-y: float,
+    bolme-ek: float,
+}
+
 // Metin tablosunda hücrenin yeri (mantıksal piksel, yakınlık dahil).
 export struct HucreYeri {
     x: float,

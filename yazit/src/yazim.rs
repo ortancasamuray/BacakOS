@@ -518,7 +518,7 @@ pub fn surukle(ui: &Uygulama, i: i32, x: f32, y: f32) {
                 let mutlak = sy + y;
                 if let Some(k) = d.yerler.iter().position(|&(a, h)| mutlak >= a && mutlak < a + h) {
                     j = k;
-                    yy = mutlak - d.yerler[k].0;
+                    yy = crate::sayfala::geri(k, mutlak - d.yerler[k].0);
                 } else if mutlak < 0.0 {
                     (j, yy) = (0, 0.0);
                 } else {

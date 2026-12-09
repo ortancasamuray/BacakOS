@@ -351,11 +351,13 @@ pub fn bilgileri_goster(ui: &Uygulama) {
     ui.set_ust_hiza(h);
     ui.set_ust_no(n);
     ui.set_ust_no_hiza(nh);
+    ui.set_ust_no_bicim(ust.bicim.min(3) as i32);
     let (m, h, n, nh) = goster(&alt);
     ui.set_alt_metin(m);
     ui.set_alt_hiza(h);
     ui.set_alt_no(n);
     ui.set_alt_no_hiza(nh);
+    ui.set_alt_no_bicim(alt.bicim.min(3) as i32);
 }
 
 fn bilgi_duzenle(ui: &Uygulama, ust: bool) {

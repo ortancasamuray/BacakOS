@@ -3,6 +3,7 @@
 mod ayarlar;
 mod belge;
 mod cizelge;
+mod sayfala;
 mod denklem;
 mod docx;
 mod odt;
@@ -94,6 +95,8 @@ struct Durum {
     dizimler: Vec<Option<duzen::Dizim>>,
     /// Satırların sütundaki yeri (y, boy; mantıksal piksel): sürükleyerek seçim.
     yerler: Vec<(f32, f32)>,
+    /// Satırların sayfalamasız boyu (sayfalama bunu kullanır).
+    dogal: Vec<f32>,
     yakinlik: f32,
     ekran: f32,
     imlec: Konum,
@@ -918,6 +921,7 @@ fn main() -> Result<(), slint::PlatformError> {
             paragraflar: Vec::new(),
             dizimler: Vec::new(),
             yerler: Vec::new(),
+            dogal: Vec::new(),
             yakinlik: 1.0,
             ekran: 1.0,
             imlec: Konum::default(),
@@ -974,18 +978,27 @@ fn main() -> Result<(), slint::PlatformError> {
     bagla!(on_sona_git, |ui| yazim::sona_git(&ui));
     bagla!(on_komut, |ui, k: SharedString| yazim::komut(&ui, &k));
     bagla!(on_olcek_degisti, |ui, _olcek: f32| olcegi_denetle(&ui));
-    ui.on_satir_yeri(|i, y, h| {
+    ui.on_satir_yeri(|i, y, h, dogal| {
         let Ok(i) = usize::try_from(i) else { return };
         durum(|d| {
-            if d.yerler.len() < d.paragraflar.len() {
-                d.yerler.resize(d.paragraflar.len(), (0.0, 0.0));
+            let n = d.paragraflar.len();
+            if d.yerler.len() < n {
+                d.yerler.resize(n, (0.0, 0.0));
+            }
+            if d.dogal.len() != n {
+                d.dogal.resize(n, 0.0);
             }
             if let Some(yer) = d.yerler.get_mut(i) {
                 *yer = (y, h);
             }
+            if let Some(b) = d.dogal.get_mut(i) {
+                *b = dogal;
+            }
         });
         cizim::yenile_iste();
+        sayfala::iste();
     });
+    sayfala::kur(&ui);
     cizim::kur(&ui);
     bagla!(on_tasarim, |ui, tur: SharedString, deger: i32| tasarim::uygula(&ui, &tur, deger));
     bagla!(on_bul_ac, |ui| bul::ac(&ui));

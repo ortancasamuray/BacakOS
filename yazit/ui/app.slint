@@ -10,8 +10,8 @@ import { ScrollView, LineEdit, TextEdit, ListView } from "std-widgets.slint";
 
 export { BacakTema }
 
-import { HucreYeri, CizimParca, CizimYazi, CizgiVeri, SecimKutu, SutunAlani, SatirYeri, ParagrafVeri, BaslikVeri, KisiVeri, DpYer, DpOge, NotVeri, Aralik, Kagit, Simge, AracDugme, SekmeDugme, KucukDugme, SeritDugme, MenuSatiri, MenuAyirac, AcilirKart, GaleriSatiri, RenkDugme, KalinlikDugme, BulDugme, DpYerDugme, DpSatir, SecenekCipi, AralikKutusu, Ayirac, Yazit, BelgeSekmesi, BelgeSekmeleri, BaslangicKarti } from "ortak.slint";
-export { HucreYeri, CizimParca, CizimYazi, CizgiVeri, SecimKutu, SutunAlani, SatirYeri, ParagrafVeri, BaslikVeri, KisiVeri, DpYer, DpOge, NotVeri, Aralik, Kagit, Simge, Yazit, BelgeSekmesi }
+import { SayfaEk, HucreYeri, CizimParca, CizimYazi, CizgiVeri, SecimKutu, SutunAlani, SatirYeri, ParagrafVeri, BaslikVeri, KisiVeri, DpYer, DpOge, NotVeri, Aralik, Kagit, Simge, AracDugme, SekmeDugme, KucukDugme, SeritDugme, MenuSatiri, MenuAyirac, AcilirKart, GaleriSatiri, RenkDugme, KalinlikDugme, BulDugme, DpYerDugme, DpSatir, SecenekCipi, AralikKutusu, Ayirac, Yazit, BelgeSekmesi, BelgeSekmeleri, BaslangicKarti } from "ortak.slint";
+export { SayfaEk, HucreYeri, CizimParca, CizimYazi, CizgiVeri, SecimKutu, SutunAlani, SatirYeri, ParagrafVeri, BaslikVeri, KisiVeri, DpYer, DpOge, NotVeri, Aralik, Kagit, Simge, Yazit, BelgeSekmesi }
 import { HesapTablosu, Tablo, HtHucre, HtKutu, HtBaslik, HtIslev } from "tablo.slint";
 export { Tablo, HtHucre, HtKutu, HtBaslik, HtIslev }
 import { SunumBolumu, SunumArayuz, SnSlayt, SnTutamac, SnIz, SnSekil, SnTema, SnRozet, SnVeriSatiri, SnKatman } from "sunum.slint";
@@ -161,7 +161,29 @@ export component Uygulama inherits BacakPencere {
     callback komut(string);
     callback olcek-degisti(float);
     // Satırın sütundaki yeri (sürükleyerek seçim için).
-    callback satir-yeri(int, float, float);
+    // Paragrafın yeri: sıra, y, görünen boy, sayfalamasız boy (Rust sayfalar).
+    callback satir-yeri(int, float, float, float);
+    // Sayfalama (Rust hesaplar): paragraf başına boşluklar ve sayfa sayısı.
+    in property <[SayfaEk]> sayfa-ekleri;
+    in property <int> sayfa-sayisi: 1;
+    // Sayfa numarası biçimi (0 "1", 1 "Sayfa 1", 2 "Sayfa 1 / N", 3 "- 1 -").
+    in property <int> ust-no-bicim;
+    in property <int> alt-no-bicim;
+    // Sayfalar arasındaki boşluk (yakınlıktan bağımsız).
+    out property <length> sayfa-arasi: 24px;
+    pure function no-yaz(bicim: int, k: int) -> string {
+        bicim == 1 ? "Sayfa " + (k + 1) : bicim == 2 ? "Sayfa " + (k + 1) + " / " + root.sayfa-sayisi : bicim == 3 ? "- " + (k + 1) + " -" : "" + (k + 1)
+    }
+    // Bölünen paragrafta, `y` noktasının ekrandaki yeri (bölmeden sonrası iner).
+    pure function kay(i: int, y: float) -> float {
+        root.sayfa-ekleri[i].bolme-ek > 0 && y >= root.sayfa-ekleri[i].bolme-y ? y + root.sayfa-ekleri[i].bolme-ek : y
+    }
+    // Ekrandaki y'den paragraf içi y (sayfa arasına basılırsa önceki satır).
+    pure function geri(i: int, y: float) -> float {
+        root.sayfa-ekleri[i].bolme-ek <= 0 || y < root.sayfa-ekleri[i].bolme-y ? y
+            : y < root.sayfa-ekleri[i].bolme-y + root.sayfa-ekleri[i].bolme-ek ? max(0, root.sayfa-ekleri[i].bolme-y - 1)
+            : y - root.sayfa-ekleri[i].bolme-ek
+    }
 
     // Çizim sekmesi: 0 seç (yazma), 1 kalem, 2 fosforlu kalem, 3 silgi.
     in-out property <int> cizim-araci: 0;
@@ -1083,16 +1105,28 @@ export component Uygulama inherits BacakPencere {
                 changed visible-height => { root.goster(root.imlec-sayfa-y, root.imlec-boy); }
                 content-width: max(self.visible-width, root.sayfa-genislik + 64px);
                 content-height: sayfa.height + 64px;
+                property <length> adim: root.sayfa-yuk + root.sayfa-arasi;
 
                 sayfa := Rectangle {
                     x: (kaydirma.content-width - self.width) / 2;
                     y: 32px;
                     width: root.sayfa-genislik;
-                    height: max(root.sayfa-yuk, sutun.preferred-height, root.cizim-alt * 1px + root.kenar-alt);
-                    background: Kagit.koyu ? Kagit.zemin : root.sayfa-rengi;
-                    drop-shadow-blur: 12px;
-                    drop-shadow-color: #00000040;
-                    drop-shadow-offset-y: 2px;
+                    // Sayfalar alt alta; aralarında boşluk. Sayfalanmayan
+                    // taşma (dipnotlar, çizim) için sayfa eklenir.
+                    property <int> sayi: max(root.sayfa-sayisi,
+                        floor(max(sutun.preferred-height - root.kenar-alt, root.cizim-alt * 1px) / kaydirma.adim) + 1);
+                    height: self.sayi * kaydirma.adim - root.sayfa-arasi;
+
+                    for k in sayfa.sayi: Rectangle {
+                        x: 0;
+                        y: k * kaydirma.adim;
+                        width: parent.width;
+                        height: root.sayfa-yuk;
+                        background: Kagit.koyu ? Kagit.zemin : root.sayfa-rengi;
+                        drop-shadow-blur: 12px;
+                        drop-shadow-color: #00000040;
+                        drop-shadow-offset-y: 2px;
+                    }
 
                     // Boş alana tıklayınca son paragrafa git.
                     TouchArea {
@@ -1103,31 +1137,31 @@ export component Uygulama inherits BacakPencere {
                         }
                     }
 
-                    // Üst ve alt bilgi (Yazıt sayfalamaz: sayfanın üstünde ve en altında).
-                    if root.ust-metin != "" || root.ust-no != "": Rectangle {
+                    // Üst ve alt bilgi: her sayfada.
+                    for k in ((root.ust-metin != "" || root.ust-no != "") ? sayfa.sayi : 0): Rectangle {
                         x: root.kenar;
-                        y: root.kenar-ust * 0.35;
+                        y: k * kaydirma.adim + root.kenar-ust * 0.35;
                         width: parent.width - root.kenar - root.kenar-sag;
                         height: 24px * root.olcek;
                         Text { width: parent.width; text: root.ust-metin; color: Kagit.soluk; font-size: 12px * root.olcek; horizontal-alignment: root.ust-hiza == 1 ? center : root.ust-hiza == 2 ? right : left; vertical-alignment: center; }
-                        Text { width: parent.width; text: root.ust-no; color: Kagit.soluk; font-size: 12px * root.olcek; horizontal-alignment: root.ust-no-hiza == 1 ? center : root.ust-no-hiza == 2 ? right : left; vertical-alignment: center; }
+                        Text { width: parent.width; text: root.ust-no == "" ? "" : root.no-yaz(root.ust-no-bicim, k); color: Kagit.soluk; font-size: 12px * root.olcek; horizontal-alignment: root.ust-no-hiza == 1 ? center : root.ust-no-hiza == 2 ? right : left; vertical-alignment: center; }
                         TouchArea { clicked => { root.bilgi-duzenle(true); } }
                     }
-                    if root.alt-metin != "" || root.alt-no != "": Rectangle {
+                    for k in ((root.alt-metin != "" || root.alt-no != "") ? sayfa.sayi : 0): Rectangle {
                         x: root.kenar;
-                        y: parent.height - root.kenar-alt * 0.35 - self.height;
+                        y: k * kaydirma.adim + root.sayfa-yuk - root.kenar-alt * 0.35 - self.height;
                         width: parent.width - root.kenar - root.kenar-sag;
                         height: 24px * root.olcek;
                         Text { width: parent.width; text: root.alt-metin; color: Kagit.soluk; font-size: 12px * root.olcek; horizontal-alignment: root.alt-hiza == 1 ? center : root.alt-hiza == 2 ? right : left; vertical-alignment: center; }
-                        Text { width: parent.width; text: root.alt-no; color: Kagit.soluk; font-size: 12px * root.olcek; horizontal-alignment: root.alt-no-hiza == 1 ? center : root.alt-no-hiza == 2 ? right : left; vertical-alignment: center; }
+                        Text { width: parent.width; text: root.alt-no == "" ? "" : root.no-yaz(root.alt-no-bicim, k); color: Kagit.soluk; font-size: 12px * root.olcek; horizontal-alignment: root.alt-no-hiza == 1 ? center : root.alt-no-hiza == 2 ? right : left; vertical-alignment: center; }
                         TouchArea { clicked => { root.bilgi-duzenle(false); } }
                     }
 
                     // Filigran: metnin arkasında, her sayfa boyunda bir kez.
                     // Glif dış hatlarından yol (yazılım çizicisi yazıyı döndüremez).
-                    for k in (root.filigran != "" ? max(1, ceil(sayfa.height / root.sayfa-yuk)) : 0): Path {
+                    for k in (root.filigran != "" ? sayfa.sayi : 0): Path {
                         x: 0;
-                        y: k * root.sayfa-yuk;
+                        y: k * kaydirma.adim;
                         width: parent.width;
                         height: root.sayfa-yuk;
                         viewbox-x: 0;
@@ -1145,7 +1179,7 @@ export component Uygulama inherits BacakPencere {
                         x: sa.x * 1px * root.olcek;
                         y: root.kenar-ust;
                         width: sa.en * 1px * root.olcek;
-                        height: parent.height - root.kenar-ust - root.kenar-alt;
+                        height: root.sayfa-yuk - root.kenar-ust - root.kenar-alt;
                         border-width: 1px;
                         border-color: #c9ced8;
                         border-radius: 4px * root.olcek;
@@ -1172,7 +1206,12 @@ export component Uygulama inherits BacakPencere {
                         alignment: start;
                         height: self.preferred-height;
 
-                        for p[i] in root.paragraflar: satir := Rectangle {
+                        for p[i] in root.paragraflar: sarici := VerticalLayout {
+                        padding-top: root.sayfa-ekleri[i].ust * 1px;
+                        init => { root.satir-yeri(i, (self.y + satir.y) / 1px, satir.height / 1px, satir.height / 1px - root.sayfa-ekleri[i].bolme-ek); }
+                        changed y => { root.satir-yeri(i, (self.y + satir.y) / 1px, satir.height / 1px, satir.height / 1px - root.sayfa-ekleri[i].bolme-ek); }
+                        changed height => { root.satir-yeri(i, (self.y + satir.y) / 1px, satir.height / 1px, satir.height / 1px - root.sayfa-ekleri[i].bolme-ek); }
+                        satir := Rectangle {
                             // Korumalı içerik (tablo, resimli paragraf…) hafif zeminle ayrılır;
                             // Yazıt'ın kendisi çizdiği bloklar (resim, sayfa sonu, çizgi) seçilince çerçevelenir.
                             property <bool> kutulu: p.tur == 1 || (p.tur == 2 && p.blok == 0);
@@ -1184,9 +1223,6 @@ export component Uygulama inherits BacakPencere {
                             border-width: (p.tur == 2 && p.blok == 0) ? 1px : (self.cizili && self.secili) ? 2px : 0px;
                             border-color: self.cizili ? Kagit.vurgu : #d5dae3;
                             // Sürükleyerek seçimde parmağın hangi paragrafta olduğunu Rust bilsin.
-                            init => { root.satir-yeri(i, self.y / 1px, self.height / 1px); }
-                            changed y => { root.satir-yeri(i, self.y / 1px, self.height / 1px); }
-                            changed height => { root.satir-yeri(i, self.y / 1px, self.height / 1px); }
                             // Kısa/boş satırlara ve bloklara parmakla isabet: satırın tamamı dokunma alanı.
                             TouchArea {
                                 mouse-cursor: text;
@@ -1207,7 +1243,7 @@ export component Uygulama inherits BacakPencere {
                             property <int> imlec-istek: root.imlec-surum;
                             changed imlec-istek => {
                                 if (root.imlec-sira == i) {
-                                    root.goster(sayfa.y + sutun.y + satir.y + govde-satir.y + metin-alani.y + root.imlec-y * 1px,
+                                    root.goster(sayfa.y + sutun.y + sarici.y + satir.y + govde-satir.y + metin-alani.y + root.kay(i, root.imlec-y) * 1px,
                                                 max(root.imlec-h * 1px, 16px) + 6px);
                                 }
                             }
@@ -1272,18 +1308,37 @@ export component Uygulama inherits BacakPencere {
 
                             // Tablo: Rust'ın çizdiği resim, hücrelere dokunma alanları ve
                             // seçili hücrenin üstünde yazı kutusu.
-                            if p.blok == 5: Rectangle {
-                                height: p.metin-boy * 1px + 2px;
-                                Image {
-                                    x: 0;
+                            if p.blok == 5: tablo-alani := Rectangle {
+                                property <float> by: root.sayfa-ekleri[i].bolme-y;
+                                property <float> ek: root.sayfa-ekleri[i].bolme-ek;
+                                height: (p.metin-boy + self.ek) * 1px + 2px;
+                                Rectangle {
                                     y: 0;
-                                    width: self.source.width * 1phx;
-                                    height: self.source.height * 1phx;
-                                    source: p.goruntu;
+                                    height: parent.ek > 0 ? parent.by * 1px + 1px : parent.height;
+                                    clip: true;
+                                    Image {
+                                        x: 0;
+                                        y: 0;
+                                        width: self.source.width * 1phx;
+                                        height: self.source.height * 1phx;
+                                        source: p.goruntu;
+                                    }
+                                }
+                                if self.ek > 0: Rectangle {
+                                    y: (parent.by + parent.ek) * 1px;
+                                    height: (p.metin-boy - parent.by) * 1px + 2px;
+                                    clip: true;
+                                    Image {
+                                        x: 0;
+                                        y: -tablo-alani.by * 1px;
+                                        width: self.source.width * 1phx;
+                                        height: self.source.height * 1phx;
+                                        source: p.goruntu;
+                                    }
                                 }
                                 for h in p.hucreler: TouchArea {
                                     x: h.x * 1px;
-                                    y: h.y * 1px;
+                                    y: root.kay(i, h.y) * 1px;
                                     width: h.en * 1px;
                                     height: h.boy * 1px;
                                     mouse-cursor: text;
@@ -1291,7 +1346,7 @@ export component Uygulama inherits BacakPencere {
                                 }
                                 if root.tablo-par == i: Rectangle {
                                     x: root.hucre-x * 1px;
-                                    y: root.hucre-y * 1px;
+                                    y: root.kay(i, root.hucre-y) * 1px;
                                     width: root.hucre-en * 1px + 1px;
                                     height: max(root.hucre-boy * 1px, hucre-girdi.preferred-height + 6px * root.olcek) + 1px;
                                     background: root.hucre-dolgu;
@@ -1547,35 +1602,55 @@ export component Uygulama inherits BacakPencere {
 
                             metin-alani := Rectangle {
                                 width: p.metin-en * 1px;
-                                height: satir.cizili || p.blok == 5 ? 0px : p.metin-boy * 1px;
+                                property <float> by: root.sayfa-ekleri[i].bolme-y;
+                                property <float> ek: root.sayfa-ekleri[i].bolme-ek;
+                                height: satir.cizili || p.blok == 5 ? 0px : (p.metin-boy + self.ek) * 1px;
                                 horizontal-stretch: 0;
                                 visible: !satir.cizili && p.blok != 5;
                                 for k in p.bulunanlar: Rectangle {
                                     x: k.x * 1px;
-                                    y: k.y * 1px;
+                                    y: root.kay(i, k.y) * 1px;
                                     width: k.en * 1px;
                                     height: k.boy * 1px;
                                     background: #ffd54f99;
                                 }
                                 for k in p.secimler: Rectangle {
                                     x: k.x * 1px;
-                                    y: k.y * 1px;
+                                    y: root.kay(i, k.y) * 1px;
                                     width: k.en * 1px;
                                     height: k.boy * 1px;
                                     background: Kagit.vurgu.transparentize(65%);
                                 }
-                                Image {
-                                    width: parent.width;
-                                    height: parent.height;
-                                    source: p.goruntu;
-                                    image-fit: fill;
+                                Rectangle {
+                                    y: 0;
+                                    height: parent.ek > 0 ? parent.by * 1px : parent.height;
+                                    clip: true;
+                                    Image {
+                                        y: 0;
+                                        width: parent.width;
+                                        height: p.metin-boy * 1px;
+                                        source: p.goruntu;
+                                        image-fit: fill;
+                                    }
+                                }
+                                if self.ek > 0: Rectangle {
+                                    y: (parent.by + parent.ek) * 1px;
+                                    height: (p.metin-boy - parent.by) * 1px;
+                                    clip: true;
+                                    Image {
+                                        y: -metin-alani.by * 1px;
+                                        width: parent.width;
+                                        height: p.metin-boy * 1px;
+                                        source: p.goruntu;
+                                        image-fit: fill;
+                                    }
                                 }
                                 // Satır numaraları sol kenar boşluğunda.
                                 Rectangle {
                                     visible: root.satir-no;
                                     for sy[k] in p.satirlar: Text {
                                         x: root.kenar - 34px * root.olcek - (metin-alani.absolute-position.x - sayfa.absolute-position.x);
-                                        y: sy.y * 1px;
+                                        y: root.kay(i, sy.y) * 1px;
                                         width: 26px * root.olcek;
                                         height: sy.boy * 1px;
                                         text: p.satir-ilk + k;
@@ -1587,7 +1662,7 @@ export component Uygulama inherits BacakPencere {
                                 }
                                 if root.imlec-sira == i && root.odakta && root.imlec-yanik && !root.secim-var: Rectangle {
                                     x: root.imlec-x * 1px;
-                                    y: root.imlec-y * 1px;
+                                    y: root.kay(i, root.imlec-y) * 1px;
                                     width: max(1.5px, 2px * root.olcek);
                                     height: root.imlec-h * 1px;
                                     background: Kagit.metin;
@@ -1596,25 +1671,26 @@ export component Uygulama inherits BacakPencere {
                                     mouse-cursor: text;
                                     pointer-event(e) => {
                                         if (e.kind == PointerEventKind.down && e.button == PointerEventButton.left) {
-                                            root.bas(i, self.mouse-x / 1px, self.mouse-y / 1px, e.modifiers.shift);
+                                            root.bas(i, self.mouse-x / 1px, root.geri(i, self.mouse-y / 1px), e.modifiers.shift);
                                             root.klavye-iste();
                                         }
                                         if (e.kind == PointerEventKind.down && e.button == PointerEventButton.right) {
-                                            root.sag-tik(i, self.mouse-x / 1px, self.mouse-y / 1px);
+                                            root.sag-tik(i, self.mouse-x / 1px, root.geri(i, self.mouse-y / 1px));
                                             root.klavye-iste();
                                             root.baglam-menu-ac(self.absolute-position.x + self.mouse-x, self.absolute-position.y + self.mouse-y, false);
                                         }
                                     }
                                     moved => {
-                                        if (self.pressed) { root.surukle(i, self.mouse-x / 1px, self.mouse-y / 1px); }
+                                        if (self.pressed) { root.surukle(i, self.mouse-x / 1px, root.geri(i, self.mouse-y / 1px)); }
                                     }
-                                    double-clicked => { root.cift-tik(i, self.mouse-x / 1px, self.mouse-y / 1px); }
+                                    double-clicked => { root.cift-tik(i, self.mouse-x / 1px, root.geri(i, self.mouse-y / 1px)); }
                                 }
                             }
                             }
                             }
                         }
-                        // Dipnotlar ve son notlar (Yazıt sayfalamaz: belgenin sonunda).
+                        }
+                        // Dipnotlar ve son notlar (belgenin sonunda).
                         if root.notlar.length > 0: VerticalLayout {
                             padding-top: 18px * root.olcek;
                             spacing: 2px * root.olcek;

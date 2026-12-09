@@ -42,6 +42,7 @@ pub fn goster(ui: &Uygulama) {
     ui.set_kenar_sag_px(px(s.sag));
     ui.set_kenar_ust_px(px(s.ust));
     ui.set_kenar_alt_px(px(s.alt));
+    crate::sayfala::iste();
     ui.set_sayfa_rengi(renk(s.renk.unwrap_or(0xFFFFFF)));
     ui.set_sayfa_renk_sira(s.renk.and_then(|r| SAYFA_RENKLERI.iter().position(|x| *x == r)).map_or(-1, |i| i as i32));
     ui.set_satir_no(s.satir_no);

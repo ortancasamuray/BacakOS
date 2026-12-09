@@ -890,7 +890,7 @@ impl Bilgi {
         self.metin.trim().is_empty() && self.numara.is_none() && self.filigran.is_none()
     }
 
-    /// Ekranda numaranın görünüşü (Yazıt sayfalamaz: 1. sayfa).
+    /// Numaranın 1. sayfadaki görünüşü (menüde seçili biçim).
     pub fn numara_metni(&self) -> String {
         if self.numara.is_none() {
             return String::new();
