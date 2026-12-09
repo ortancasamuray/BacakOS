@@ -148,7 +148,7 @@ struct Olcu {
     satir_no: bool,
 }
 
-fn blok(p: &Paragraf, o: &Olcu, satir_sayaci: &mut i32) -> Blok {
+fn blok(p: &Paragraf, etiket: Option<&str>, o: &Olcu, satir_sayaci: &mut i32) -> Blok {
     let en_px = (o.sayfa_en * S).round() as u32;
     if p.tur == Tur::Blok && p.blok == BlokTuru::SayfaSonu {
         return Blok { tuval: Tuval::yeni(en_px, 0, 0), kesimler: Vec::new(), sayfa_sonu: true };
@@ -214,11 +214,15 @@ fn blok(p: &Paragraf, o: &Olcu, satir_sayaci: &mut i32) -> Blok {
                 isler.push((satir_y, Box::new(move |t| t.dizim(&d, hx * S, satir_y * S, 255))));
                 x += harf_en + 8.0;
             }
-            if p.stil == Stil::Madde {
-                let d = duzen::duz_diz(&yazi("•", duzen::stil_boyu(Stil::Normal), 0x1a1c22, Hiza::Sol), None, S);
-                let mx = x + 16.0 - d.en;
-                isler.push((satir_y, Box::new(move |t| t.dizim(&d, mx * S, satir_y * S, 255))));
-                x += 16.0 + 8.0;
+            if let (Some(l), Some(e)) = (p.liste_bilgisi(), etiket) {
+                x += l.duzey.min(crate::liste::EN_COK_DUZEY) as f32 * crate::liste::DUZEY_GIRINTISI;
+                let en = crate::liste::etiket_eni(l);
+                let d = duzen::duz_diz(&yazi(e, duzen::stil_boyu(Stil::Normal), 0x1a1c22, Hiza::Sol), None, S);
+                let mx = x + en - d.en;
+                // İlk satırın ortasında (satır aralığı büyükse de).
+                let my = satir_y + (z.satirlar().first().map_or(d.boy, |s| s.1) - d.boy).max(0.0) / 2.0;
+                isler.push((satir_y, Box::new(move |t| t.dizim(&d, mx * S, my * S, 255))));
+                x += en + 8.0;
             }
             let satirlar = z.satirlar();
             // Büyük harfin yanındaki satırlar bölünmesin.
@@ -509,7 +513,8 @@ fn sayfala(g: &Girdi, toplam: usize, mut bitti: impl FnMut(Tuval)) -> usize {
     let mut y = 0u32;
     let mut sayac = 1;
     let not_blok = (!g.notlar.is_empty()).then(|| notlar_blok(&g.notlar, &o));
-    let bloklar = g.paragraflar.iter().map(|p| (Some(p), blok(p, &o, &mut sayac))).chain(not_blok.map(|b| (None, b)));
+    let etiketler = crate::liste::etiketler(&g.paragraflar);
+    let bloklar = g.paragraflar.iter().zip(etiketler).map(|(p, e)| (Some(p), blok(p, e.as_deref(), &o, &mut sayac))).chain(not_blok.map(|b| (None, b)));
     for (p, b) in bloklar {
         if b.sayfa_sonu {
             bitir(std::mem::replace(&mut tuval, yeni_sayfa()));

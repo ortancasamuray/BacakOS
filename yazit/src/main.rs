@@ -6,6 +6,7 @@ mod cizelge;
 mod sayfala;
 mod izleme;
 mod imla;
+mod liste;
 mod denklem;
 mod docx;
 mod odt;
@@ -96,6 +97,8 @@ struct Durum {
     paragraflar: Vec<Paragraf>,
     /// Metin paragraflarının dizimi (blokta `None`).
     dizimler: Vec<Option<duzen::Dizim>>,
+    /// Liste etiketleri ("2.", "•"); `liste::etiketleri_yenile` günceller.
+    etiketler: Vec<Option<String>>,
     /// Satırların sütundaki yeri (y, boy; mantıksal piksel): sürükleyerek seçim.
     yerler: Vec<(f32, f32)>,
     /// Satırların sayfalamasız boyu (sayfalama bunu kullanır).
@@ -179,9 +182,7 @@ pub(crate) fn metin_eni(p: &Paragraf) -> f32 {
     if p.stil == Stil::Alinti {
         en -= 32.0 + 3.0 + 8.0;
     }
-    if p.stil == Stil::Madde {
-        en -= 16.0 + 8.0;
-    }
+    en -= liste::sol_pay(p);
     if p.buyuk != 0 && !p.harf.is_empty() {
         en -= harf_eni(p) + 8.0;
     }
@@ -272,6 +273,14 @@ fn veriye(d: &Durum, i: usize) -> ParagrafVeri {
         satirlar: ModelRc::new(VecModel::from(satirlar)),
         satir_ilk,
         girinti_sol: tasarim::etkin(p).0.max(0) as f32 / belge::TWIP,
+        isaret: d.etiketler.get(i).cloned().flatten().unwrap_or_default().into(),
+        liste_sema: p.liste_bilgisi().map_or(-1, |l| l.sema as i32),
+        satir_kat: match p.aralik.satir {
+            Some(belge::Satir::Kat(k)) => ((k * 100 + 120) / 240) as i32,
+            _ => 0,
+        },
+        isaret_en: p.liste_bilgisi().map_or(16.0, liste::etiket_eni),
+        liste_girinti: p.liste_bilgisi().map_or(0.0, |l| l.duzey.min(liste::EN_COK_DUZEY) as f32 * liste::DUZEY_GIRINTISI),
         bosluk_once: tasarim::etkin(p).2 as f32 / belge::TWIP,
         bosluk_sonra: tasarim::etkin(p).3 as f32 / belge::TWIP,
         hucreler: ModelRc::new(VecModel::from(hucreler)),
@@ -341,6 +350,9 @@ fn araya(i: usize, mut p: Paragraf) {
         let z = dizim_kur(&p, d.yakinlik, d.ekran);
         d.paragraflar.insert(i, p);
         d.dizimler.insert(i, z);
+        if i <= d.etiketler.len() {
+            d.etiketler.insert(i, None);
+        }
         if i <= d.yerler.len() {
             d.yerler.insert(i, (0.0, 0.0));
         }
@@ -354,6 +366,9 @@ fn kaldir(i: usize) {
     let m = durum(|d| {
         d.paragraflar.remove(i);
         d.dizimler.remove(i);
+        if i < d.etiketler.len() {
+            d.etiketler.remove(i);
+        }
         if i < d.yerler.len() {
             d.yerler.remove(i);
         }
@@ -376,6 +391,7 @@ fn hepsini_koy(mut liste: Vec<Paragraf>) {
     let (m, satirlar) = durum(|d| {
         d.dizimler = liste.iter().map(|p| dizim_kur(p, d.yakinlik, d.ekran)).collect();
         d.paragraflar = liste;
+        d.etiketler = liste::etiketler(&d.paragraflar);
         d.yerler.clear();
         d.secili.clear();
         let n = d.paragraflar.len();
@@ -940,6 +956,7 @@ fn main() -> Result<(), slint::PlatformError> {
             model: satirlar,
             paragraflar: Vec::new(),
             dizimler: Vec::new(),
+            etiketler: Vec::new(),
             yerler: Vec::new(),
             dogal: Vec::new(),
             yakinlik: 1.0,
@@ -995,6 +1012,9 @@ fn main() -> Result<(), slint::PlatformError> {
     bagla!(on_surukle, |ui, i: i32, x: f32, y: f32| yazim::surukle(&ui, i, x, y));
     bagla!(on_cift_tik, |ui, i: i32, x: f32, y: f32| yazim::cift_tik(&ui, i, x, y));
     bagla!(on_imla, |ui, k: SharedString| imla::komut(&ui, &k));
+    bagla!(on_liste, |ui, k: SharedString| liste::komut(&ui, &k));
+    ui.set_liste_ornekleri(ModelRc::new(VecModel::from(liste::ornekler())));
+    ui.set_liste_semalari(ModelRc::new(VecModel::from(liste::SEMALAR.iter().map(|s| SharedString::from(*s)).collect::<Vec<_>>())));
     bagla!(on_sag_tik, |ui, i: i32, x: f32, y: f32| yazim::sag_tik(&ui, i, x, y));
     bagla!(on_tikla_satir, |ui, i: i32| yazim::tikla_satir(&ui, i));
     bagla!(on_hucre_sec, |ui, i: i32, r: i32, k: i32| cizelge::sec(&ui, i, r, k));

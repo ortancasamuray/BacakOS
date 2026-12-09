@@ -374,6 +374,10 @@ export component Uygulama inherits BacakPencere {
     callback kr-kisi-sil(int);
     callback filigran-ozel();
     callback bicim(string, int);
+    // Listeler: "madde", "sema:N", "artir", "azalt".
+    callback liste(string);
+    in property <[string]> liste-semalari;
+    in property <[string]> liste-ornekleri;
     callback yeni();
     callback ac();
     callback kaydet();
@@ -831,7 +835,11 @@ export component Uygulama inherits BacakPencere {
                         AracDugme { simge: Simge.orta; metin: "Ortala"; ipucu: "Ortala (Ctrl+E)"; secili: root.ap.hiza == 1; tiklandi => { root.bicim("hiza", 1); } }
                         AracDugme { simge: Simge.saga; metin: "Sağa"; ipucu: "Sağa yasla (Ctrl+R)"; secili: root.ap.hiza == 2; tiklandi => { root.bicim("hiza", 2); } }
                         AracDugme { simge: Simge.iki-yana; metin: "İki yana"; ipucu: "İki yana yasla (Ctrl+J)"; secili: root.ap.hiza == 3; tiklandi => { root.bicim("hiza", 3); } }
-                        AracDugme { simge: Simge.madde; metin: "Madde"; ipucu: "Madde işareti"; secili: root.ap.stil == 5; tiklandi => { root.bicim("stil", 5); } }
+                        AracDugme { simge: Simge.madde; metin: "Madde"; ipucu: "Madde işareti"; secili: root.ap.liste-sema == 0; tiklandi => { root.liste("madde"); } }
+                        numara-dugme := AracDugme { simge: Simge.numarali; metin: "Numara ▾"; ipucu: "Numaralı ve çok düzeyli liste"; secili: root.ap.liste-sema > 0; tiklandi => { numara-menu.show(); } }
+                        AracDugme { simge: Simge.girinti-azalt; metin: "Düzey"; ipucu: "Liste düzeyini azalt (Shift+Tab)"; tiklandi => { root.liste("azalt"); } }
+                        AracDugme { simge: Simge.girinti-artir; metin: "Düzey"; ipucu: "Liste düzeyini artır (Tab)"; tiklandi => { root.liste("artir"); } }
+                        satir-dugme := AracDugme { simge: Simge.satir-araligi; metin: "Satır aralığı ▾"; ipucu: "Satır aralığı"; tiklandi => { satir-menu.show(); } }
                         Ayirac { y: (parent.height - self.height) / 2; }
 
                         AracDugme { simge: Simge.uzaklas; metin: "Uzaklaştır"; ipucu: "Uzaklaştır (Ctrl+-)"; tiklandi => { root.yakinlastir(-0.1); } }
@@ -1622,7 +1630,7 @@ export component Uygulama inherits BacakPencere {
                             govde-satir := HorizontalLayout {
                                 padding-top: p.bosluk-once * 1px * root.olcek;
                                 padding-bottom: p.bosluk-sonra * 1px * root.olcek;
-                                padding-left: ((p.stil == 4 ? 32px : 0px) + p.girinti-sol * 1px) * root.olcek;
+                                padding-left: ((p.stil == 4 ? 32px : 0px) + (p.girinti-sol + p.liste-girinti) * 1px) * root.olcek;
                                 spacing: 8px * root.olcek;
 
                             if p.stil == 4: Rectangle {
@@ -1640,12 +1648,19 @@ export component Uygulama inherits BacakPencere {
                                 horizontal-stretch: 0;
                                 width: p.harf-en * 1px * root.olcek;
                             }
-                            if p.stil == 5: Text {
-                                text: "•";
-                                width: 16px * root.olcek;
-                                font-size: root.yazi-boyu(0);
-                                color: Kagit.metin;
-                                horizontal-alignment: right;
+                            // Etiket ilk satırın ortasında (satır aralığı büyüyünce de).
+                            if p.stil == 5: Rectangle {
+                                width: p.isaret-en * 1px * root.olcek;
+                                Text {
+                                    y: 0;
+                                    width: parent.width;
+                                    height: p.satirlar.length > 0 ? p.satirlar[0].boy * 1px : self.preferred-height;
+                                    text: p.isaret;
+                                    font-size: root.yazi-boyu(0);
+                                    color: Kagit.metin;
+                                    horizontal-alignment: right;
+                                    vertical-alignment: center;
+                                }
                             }
 
                             metin-alani := Rectangle {
@@ -2868,6 +2883,62 @@ export component Uygulama inherits BacakPencere {
                             height: parent.height * (1 - 2 * root.kenar-ust-oran[n]);
                             border-width: 1px;
                             border-color: Kagit.vurgu;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    satir-menu := PopupWindow {
+        width: 200px;
+        height: 6 * 48px + 8px;
+        x: max(4px, min(satir-dugme.absolute-position.x, root.width - self.width - 4px));
+        y: root.acilir-y(self.height);
+        AcilirKart {
+            VerticalLayout {
+                padding: 4px;
+                for k in [100, 115, 150, 200, 250, 300]: MenuSatiri {
+                    metin: (k == 100 ? "1,0" : k == 115 ? "1,15" : k == 150 ? "1,5" : k == 200 ? "2,0" : k == 250 ? "2,5" : "3,0") + (k == 100 ? "  (tek)" : k == 200 ? "  (çift)" : "");
+                    secili: root.ap.satir-kat == k;
+                    tiklandi => {
+                        root.aralik("satir", k);
+                        satir-menu.close();
+                    }
+                }
+            }
+        }
+    }
+
+    numara-menu := PopupWindow {
+        width: 260px;
+        height: (root.liste-semalari.length - 1) * 52px + 8px;
+        x: max(4px, min(numara-dugme.absolute-position.x, root.width - self.width - 4px));
+        y: root.acilir-y(self.height);
+        AcilirKart {
+            VerticalLayout {
+                padding: 4px;
+                for ad[n] in root.liste-semalari: GaleriSatiri {
+                    visible: n > 0;
+                    height: n > 0 ? 52px : 0px;
+                    metin: ad;
+                    alt-metin: n == 6 ? "Hukuki: üst numaralar da yazılır" : "Tab ile alt düzey";
+                    secili: root.ap.liste-sema == n;
+                    tiklandi => { root.liste("sema:" + n); }
+                    Rectangle {
+                        x: 10px;
+                        y: 5px;
+                        width: 34px;
+                        height: 42px;
+                        background: #ffffff;
+                        border-width: 1px;
+                        border-color: #9ca3af;
+                        Text {
+                            x: 3px;
+                            y: 1px;
+                            text: root.liste-ornekleri[n];
+                            font-size: 8px;
+                            color: #374151;
                         }
                     }
                 }

@@ -232,7 +232,7 @@ pub fn diz(p: &Paragraf, g: Gorunus, en: f32, yakinlik: f32, ekran: f32) -> Dizi
         let mut b = a.dizim.ranged_builder(&mut a.font, metin, olcek, true);
         let ilk = p.dilimler.first().map(|d| d.bicim.clone()).unwrap_or_default();
         b.push_default(StyleProperty::FontSize(g.boy));
-        b.push_default(StyleProperty::LineHeight(LineHeight::FontSizeRelative(SATIR)));
+        b.push_default(StyleProperty::LineHeight(LineHeight::FontSizeRelative(crate::belge::Satir::katsayi(p.aralik.satir, SATIR, g.boy))));
         b.push_default(StyleProperty::Brush(Firca { renk: yazi_rengi(g.renk), vurgu: [0; 4] }));
         b.push_default(FontFamily::Source(aile(ilk.yazi_tipi.as_deref()).into()));
         let araliklar: Vec<_> = if bos {

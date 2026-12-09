@@ -18,7 +18,7 @@ use std::rc::Rc;
 use roxmltree::{Document, Node};
 
 use crate::belge::{
-    Alan, AlanTuru, Aralik, Belge, Bicim, Bilgi, BlokTuru, Dikey, Dilim, Filigran, Hiza, Iz, IzTuru, Kaynak, Kopru, Nesne, Ozgun, Paragraf, Resim, Sayfa, Stil, Sutun, Tur,
+    Alan, AlanTuru, Aralik, Belge, Bicim, Bilgi, BlokTuru, Dikey, Dilim, Filigran, Hiza, Iz, IzTuru, Kaynak, Kopru, Nesne, Ozgun, Paragraf, Resim, Satir, Sayfa, Stil, Sutun, Tur,
     VURGULAR,
 };
 use crate::{denklem, nesne};
@@ -1170,6 +1170,14 @@ fn aralik_oku(ppr: Node) -> Aralik {
     if let Some(n) = cocuk(ppr, "spacing") {
         a.once = tam(&n, "before").map(|v| v.max(0) as u32);
         a.sonra = tam(&n, "after").map(|v| v.max(0) as u32);
+        a.satir = tam(&n, "line").map(|v| {
+            let v = v.max(0) as u32;
+            match w_attr(&n, "lineRule") {
+                Some("exact") => Satir::Tam(v),
+                Some("atLeast") => Satir::EnAz(v),
+                _ => Satir::Kat(v),
+            }
+        });
     }
     a
 }
@@ -1229,6 +1237,24 @@ fn aralik_ogeleri(ppr: &[(String, String)], once: Aralik, a: Aralik, kaldir: &mu
         &[
             (once.once != a.once, "w:before", &["w:beforeAutospacing", "w:beforeLines"], a.once.map(|v| v.to_string())),
             (once.sonra != a.sonra, "w:after", &["w:afterAutospacing", "w:afterLines"], a.sonra.map(|v| v.to_string())),
+            (
+                once.satir != a.satir,
+                "w:line",
+                &[],
+                a.satir.map(|s| match s {
+                    Satir::Kat(v) | Satir::Tam(v) | Satir::EnAz(v) => v.to_string(),
+                }),
+            ),
+            (
+                once.satir != a.satir,
+                "w:lineRule",
+                &[],
+                a.satir.map(|s| match s {
+                    Satir::Kat(_) => "auto",
+                    Satir::Tam(_) => "exact",
+                    Satir::EnAz(_) => "atLeast",
+                }.to_string()),
+            ),
         ],
         kaldir,
         ekle,
@@ -1247,6 +1273,8 @@ pub struct Baglam {
     /// Gövdedeki yorum aralıkları (kimlik, başlangıç, bitiş; bayt): ilk
     /// paragrafta bir kez çıkarılır.
     yorum_araliklari: std::cell::RefCell<Option<Vec<(u32, usize, usize)>>>,
+    /// numbering.xml: numId → Yazıt liste şeması.
+    pub numaralar: HashMap<u32, u8>,
 }
 
 /// `w:ins`/`w:del` öğesinden iz.
@@ -1293,6 +1321,7 @@ impl Baglam {
     fn paketten(parcalar: &[(String, Vec<u8>)]) -> Baglam {
         let mut b = Baglam::default();
         let metin = |ad: &str| parcalar.iter().find(|(a, _)| a == ad).map(|(_, x)| String::from_utf8_lossy(x).into_owned());
+        b.numaralar = metin("word/numbering.xml").map(|x| numara_semalari(&x)).unwrap_or_default();
         if let Some(r) = metin("word/_rels/document.xml.rels") {
             if let Ok(doc) = Document::parse(&r) {
                 for n in doc.descendants().filter(|n| n.tag_name().name() == "Relationship") {
@@ -1445,6 +1474,15 @@ fn paragraf_oku(p: Node, kaynak: &str, adlar: &HashMap<String, String>, bag: &Ba
     if let Some(ppr) = cocuk(p, "pPr") {
         ozgun.ppr = cocuk_listesi(ppr, kaynak).into_iter().filter(|(ad, _)| ad != "pPrChange").collect();
         (par.stil, par.hiza) = stil_hiza(ppr);
+        if let (Stil::Madde, Some(np)) = (par.stil, cocuk(ppr, "numPr")) {
+            let sayi = |ad: &str| cocuk(np, ad).and_then(|n| w_attr(&n, "val")).and_then(|v| v.parse::<u32>().ok());
+            let grup = sayi("numId").unwrap_or(0);
+            if let Some(&sema) = bag.numaralar.get(&grup) {
+                let duzey = sayi("ilvl").unwrap_or(0).min(crate::liste::EN_COK_DUZEY as u32) as u8;
+                // Madde işaretleri sayılmaz: hepsi tek grup.
+                par.liste = Some(crate::belge::Liste { sema, duzey, grup: if sema == 0 { 0 } else { grup } });
+            }
+        }
         par.par_izi = cocuk(ppr, "pPrChange").map(|d| {
             let (stil, hiza) = cocuk(d, "pPr").map_or((Stil::Normal, Hiza::Sol), stil_hiza);
             Rc::new(crate::belge::ParIzi {
@@ -2039,7 +2077,7 @@ fn yaz_yeni<Y: Write + Seek>(belge: &Belge, yazici: Y) -> Result<(), Hata> {
         ("_rels/.rels", KOK_ILISKILER.into()),
         ("word/_rels/document.xml.rels", kapanistan_once(BELGE_ILISKILER, &iliskiler)),
         ("word/styles.xml", STILLER.into()),
-        ("word/numbering.xml", numaralar_xml(0, 1)),
+        ("word/numbering.xml", numaralar_xml(&ids.numara_tanimlari())),
         ("word/document.xml", govde),
     ];
     dosyalar.extend(not_dosyalari);
@@ -2083,6 +2121,11 @@ struct StilKimlik {
     eksik: HashSet<Stil>,
     madde: bool,
     num_id: u32,
+    /// Belgenin numbering.xml'indeki listeler (numId → şema) ve Yazıt'ın
+    /// açtığı yeni listeler (şema, grup, numId); ilk boş soyut kimlik.
+    belge_numaralari: HashMap<u32, u8>,
+    yeni_numaralar: Vec<(u8, u32, u32)>,
+    soyut_id: u32,
     /// Yazılan kalem izi sayısı (docPr kimliği).
     murekkep: u32,
     /// Yeni köprü ilişkileri (kimlik, adres) ve kimlik öneki.
@@ -2151,6 +2194,9 @@ impl StilKimlik {
             eksik: HashSet::new(),
             madde: false,
             num_id: 1,
+            belge_numaralari: HashMap::new(),
+            yeni_numaralar: Vec::new(),
+            soyut_id: 0,
             murekkep: 0,
             kopru_iliskileri: Vec::new(),
             zaman: std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_nanos() as u64),
@@ -2330,6 +2376,42 @@ impl StilKimlik {
             }
         }
         StilKimlik { var, eksik: HashSet::new(), madde: false, num_id, ..StilKimlik::bos() }
+    }
+
+    /// Liste paragrafının (numId, ilvl) değerleri; yeni liste gerekirse not edilir.
+    fn numara(&mut self, l: crate::belge::Liste) -> (u32, u8) {
+        self.madde = true;
+        if self.belge_numaralari.get(&l.grup) == Some(&l.sema) {
+            return (l.grup, l.duzey);
+        }
+        if l.sema == 0 {
+            return (self.num_id, l.duzey);
+        }
+        let num = match self.yeni_numaralar.iter().find(|(s, g, _)| *s == l.sema && *g == l.grup) {
+            Some(&(_, _, n)) => n,
+            None => {
+                let n = self.num_id + 1 + self.yeni_numaralar.len() as u32;
+                self.yeni_numaralar.push((l.sema, l.grup, n));
+                n
+            }
+        };
+        (num, l.duzey)
+    }
+
+    /// Yazılacak numara tanımları: (soyut tanımlar, w:num öğeleri).
+    fn numara_tanimlari(&self) -> (String, String) {
+        let mut soyut = soyut_tanim(self.soyut_id, 0);
+        let mut num = format!(r#"<w:num xmlns:w="{W}" w:numId="{}"><w:abstractNumId w:val="{}"/></w:num>"#, self.num_id, self.soyut_id);
+        let mut semalar: Vec<u8> = self.yeni_numaralar.iter().map(|x| x.0).collect();
+        semalar.sort();
+        semalar.dedup();
+        for s in &semalar {
+            soyut.push_str(&soyut_tanim(self.soyut_id + *s as u32, *s));
+        }
+        for (s, _, n) in &self.yeni_numaralar {
+            num.push_str(&format!(r#"<w:num xmlns:w="{W}" w:numId="{n}"><w:abstractNumId w:val="{}"/></w:num>"#, self.soyut_id + *s as u32));
+        }
+        (soyut, num)
     }
 
     fn id(&mut self, stil: Stil) -> Option<String> {
@@ -2586,7 +2668,7 @@ fn paragraf_xml(p: &Paragraf, o: Option<&Ozgun>, ids: &mut StilKimlik, yer_imler
     p.duzelt();
     let p = &p;
     // Paragraf özellikleri: değişmediyse özgünü olduğu gibi.
-    let stil_degisti = o.is_none_or(|o| o.imza.stil != p.stil);
+    let stil_degisti = o.is_none_or(|o| o.imza.stil != p.stil || o.imza.liste != p.liste_bilgisi());
     let hiza_degisti = o.is_none_or(|o| o.imza.hiza != p.hiza);
     let bos = Vec::new();
     let ppr_ozgun = o.map_or(&bos, |o| &o.ppr);
@@ -2604,8 +2686,9 @@ fn paragraf_xml(p: &Paragraf, o: Option<&Ozgun>, ids: &mut StilKimlik, yer_imler
             kacir(&id, &mut e);
             ekle.push(("pStyle", format!(r#"<w:pStyle w:val="{e}"/>"#)));
         }
-        if p.stil == Stil::Madde {
-            ekle.push(("numPr", format!(r#"<w:numPr><w:ilvl w:val="0"/><w:numId w:val="{}"/></w:numPr>"#, ids.num_id)));
+        if let Some(l) = p.liste_bilgisi() {
+            let (num, ilvl) = ids.numara(l);
+            ekle.push(("numPr", format!(r#"<w:numPr><w:ilvl w:val="{ilvl}"/><w:numId w:val="{num}"/></w:numPr>"#)));
         }
     }
     if hiza_degisti {
@@ -2941,6 +3024,8 @@ fn yaz_korumali<Y: Write + Seek>(belge: &Belge, k: &Kaynak, yazici: Y) -> Result
     // Yeni madde listesi için boş numara kimlikleri.
     let (soyut_id, num_id) = numaralar.as_deref().map_or((0, 1), bos_numara_kimlikleri);
     let mut ids = StilKimlik::belgeden(stiller.as_deref().unwrap_or(""), num_id);
+    ids.soyut_id = soyut_id;
+    ids.belge_numaralari = numaralar.as_deref().map(numara_semalari).unwrap_or_default();
     let (ekler, basvuru) = ek_parcalar(belge, false);
     ids.not_sayaci = [sonraki_not_kimligi(metin("word/footnotes.xml").as_deref()), sonraki_not_kimligi(metin("word/endnotes.xml").as_deref())];
     let govde = korumali_govde(belge, k, &mut ids, &basvuru);
@@ -2984,12 +3069,12 @@ fn yaz_korumali<Y: Write + Seek>(belge: &Belge, k: &Kaynak, yazici: Y) -> Result
     if ids.madde {
         match &numaralar {
             Some(n) => {
-                if let Some(yeni) = numara_ekle(n, soyut_id, num_id) {
+                if let Some(yeni) = numara_ekle(n, &ids.numara_tanimlari()) {
                     degisen.insert("word/numbering.xml", yeni);
                 }
             }
             None => {
-                yeni_parcalar.push(("word/numbering.xml", numaralar_xml(soyut_id, num_id)));
+                yeni_parcalar.push(("word/numbering.xml", numaralar_xml(&ids.numara_tanimlari())));
                 tur_ekle.push(r#"<Override PartName="/word/numbering.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.numbering+xml"/>"#);
                 iliski_ekle.push(r#"<Relationship Id="rIdYazitNumara" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/numbering" Target="numbering.xml"/>"#);
             }
@@ -3115,14 +3200,71 @@ fn bos_numara_kimlikleri(xml: &str) -> (u32, u32) {
     (en_buyuk("abstractNum", "abstractNumId"), en_buyuk("num", "numId").max(1))
 }
 
-const NUMARA_SOYUT: &str = r#"<w:multiLevelType w:val="singleLevel"/><w:lvl w:ilvl="0"><w:start w:val="1"/><w:numFmt w:val="bullet"/><w:lvlText w:val="•"/><w:lvlJc w:val="left"/><w:pPr><w:ind w:left="720" w:hanging="360"/></w:pPr></w:lvl>"#;
+/// Yazıt liste şemasının dokuz düzeyli Word tanımı.
+fn soyut_tanim(id: u32, sema: u8) -> String {
+    use crate::liste::{duzey_bicimi, hukuki, Tur, MADDELER};
+    let mut x = format!(r#"<w:abstractNum xmlns:w="{W}" w:abstractNumId="{id}"><w:multiLevelType w:val="hybridMultilevel"/>"#);
+    for d in 0..9u8 {
+        let (tur, ayrac) = duzey_bicimi(sema, d);
+        let metin = if tur == Tur::Madde {
+            MADDELER[d as usize % 3].to_string()
+        } else if hukuki(sema) {
+            (1..=d + 1).map(|k| format!("%{k}.")).collect()
+        } else {
+            format!("%{}{ayrac}", d + 1)
+        };
+        let sol = 720 + 360 * d as u32;
+        x.push_str(&format!(
+            r#"<w:lvl w:ilvl="{d}"><w:start w:val="1"/><w:numFmt w:val="{}"/><w:lvlText w:val="{metin}"/><w:lvlJc w:val="left"/><w:pPr><w:ind w:left="{sol}" w:hanging="360"/></w:pPr></w:lvl>"#,
+            tur.word()
+        ));
+    }
+    x.push_str("</w:abstractNum>");
+    x
+}
 
-/// Belgenin numbering.xml'ine madde listesi tanımı ekler: soyut tanımlar
+/// numbering.xml'deki listelerin Yazıt şeması (numId → şema): ilk iki
+/// düzeyin biçimine ve metnine göre en yakın şema.
+fn numara_semalari(xml: &str) -> HashMap<u32, u8> {
+    let Ok(doc) = Document::parse(xml) else { return HashMap::new() };
+    let kok = doc.root_element();
+    let mut soyutlar: HashMap<&str, u8> = HashMap::new();
+    for a in kok.children().filter(|c| w(c, "abstractNum")) {
+        let Some(id) = w_attr(&a, "abstractNumId") else { continue };
+        let duzey = |n: &str| {
+            a.children().find(|c| w(c, "lvl") && w_attr(c, "ilvl") == Some(n)).map(|l| {
+                let al = |ad: &str| cocuk(l, ad).and_then(|c| w_attr(&c, "val")).unwrap_or("").to_string();
+                (al("numFmt"), al("lvlText"))
+            })
+        };
+        let (b0, m0) = duzey("0").unwrap_or_default();
+        let (_, m1) = duzey("1").unwrap_or_default();
+        let sema = match b0.as_str() {
+            "bullet" | "none" | "" => 0,
+            _ if m1.contains("%1") => 6,
+            "lowerLetter" => 3,
+            "upperLetter" => 4,
+            "upperRoman" => 5,
+            _ if m0.ends_with(')') => 2,
+            _ => 1,
+        };
+        soyutlar.insert(id, sema);
+    }
+    kok.children()
+        .filter(|c| w(c, "num"))
+        .filter_map(|n| {
+            let id = w_attr(&n, "numId")?.parse::<u32>().ok()?;
+            let soyut = cocuk(n, "abstractNumId").and_then(|c| w_attr(&c, "val"))?;
+            Some((id, *soyutlar.get(soyut)?))
+        })
+        .collect()
+}
+
+/// Belgenin numbering.xml'ine liste tanımları ekler: soyut tanımlar
 /// şema gereği w:num öğelerinden önce gelir.
-fn numara_ekle(xml: &str, soyut_id: u32, num_id: u32) -> Option<String> {
+fn numara_ekle(xml: &str, (soyut, num): &(String, String)) -> Option<String> {
     let doc = Document::parse(xml).ok()?;
-    let soyut = format!(r#"<w:abstractNum xmlns:w="{W}" w:abstractNumId="{soyut_id}">{NUMARA_SOYUT}</w:abstractNum>"#);
-    let num = format!(r#"<w:num xmlns:w="{W}" w:numId="{num_id}"><w:abstractNumId w:val="{soyut_id}"/></w:num>"#);
+    let (soyut, num) = (soyut.clone(), num.clone());
     let kok = doc.root_element();
     let ilk_num = kok.children().find(|c| w(c, "num") || w(c, "numIdMacAtCleanup")).map(|c| c.range().start);
     let son_num = kok.children().rfind(|c| w(c, "num")).map(|c| c.range().end);
@@ -3137,10 +3279,10 @@ fn numara_ekle(xml: &str, soyut_id: u32, num_id: u32) -> Option<String> {
     }
 }
 
-fn numaralar_xml(soyut_id: u32, num_id: u32) -> String {
+fn numaralar_xml((soyut, num): &(String, String)) -> String {
     format!(
         r#"<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<w:numbering xmlns:w="{W}"><w:abstractNum w:abstractNumId="{soyut_id}">{NUMARA_SOYUT}</w:abstractNum><w:num w:numId="{num_id}"><w:abstractNumId w:val="{soyut_id}"/></w:num></w:numbering>"#
+<w:numbering xmlns:w="{W}">{soyut}{num}</w:numbering>"#
     )
 }
 
@@ -3803,7 +3945,7 @@ mod tests {
         use crate::belge::{Aralik, Sutun};
         let govde = r#"<w:p><w:pPr><w:spacing w:before="100" w:beforeAutospacing="1" w:line="360" w:lineRule="auto"/><w:ind w:start="720" w:hanging="360"/></w:pPr><w:r><w:t>asılı</w:t></w:r></w:p><w:p><w:r><w:t>sade</w:t></w:r></w:p><w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:cols w:num="2" w:space="567" w:sep="1"/></w:sectPr>"#;
         let mut b = ac_bayt(paket(govde, &[]));
-        assert_eq!(b.paragraflar[0].aralik, Aralik { sol: Some(720), sag: None, once: Some(100), sonra: None });
+        assert_eq!(b.paragraflar[0].aralik, Aralik { sol: Some(720), sag: None, once: Some(100), sonra: None, satir: Some(crate::belge::Satir::Kat(360)) });
         assert_eq!(b.sayfa.sutun, Sutun { sayi: 2, bosluk: 567, enler: Vec::new() });
         // Sütunlar değişmeden başka sayfa ayarı değişince özgün w:cols (ayırıcı) kalır.
         b.sayfa.satir_no = true;
@@ -3818,7 +3960,7 @@ mod tests {
         assert!(x.contains(r#"<w:pPr><w:spacing w:after="0"/><w:ind w:right="567"/></w:pPr>"#), "{x}");
         assert!(x.contains(r#"<w:cols w:num="2" w:space="567" w:sep="1"/>"#), "{x}");
         let geri = ac_bayt(kaydet_bayt(&b));
-        assert_eq!(geri.paragraflar[1].aralik, Aralik { sol: None, sag: Some(567), once: None, sonra: Some(0) });
+        assert_eq!(geri.paragraflar[1].aralik, Aralik { sol: None, sag: Some(567), once: None, sonra: Some(0), satir: None });
         // Değeri öntanıma döndürmek özelliği kaldırır.
         let mut g = geri;
         g.paragraflar[1].aralik = Aralik::default();
@@ -4199,5 +4341,46 @@ mod tests {
             assert_eq!(b3.gorunen(), b2.gorunen(), "{yol}");
             std::fs::write(format!("/tmp/claude-1000/-home-os5-Dev-bacakos/8b0f204f-b7ac-44bc-89ec-0dc65f7b2537/scratchpad/duzenlenmis-{}.docx", b.paragraflar.len()), kaydet_bayt(&b2)).unwrap();
         }
+    }
+
+    #[test]
+    fn cok_duzeyli_liste_gidis_donus() {
+        use crate::belge::Liste;
+        let lp = |m: &str, sema, duzey, grup| Paragraf { stil: Stil::Madde, liste: Some(Liste { sema, duzey, grup }), ..Paragraf::yeni(m) };
+        let b = Belge::yeni(vec![lp("bir", 1, 0, 1), lp("alt", 1, 1, 1), Paragraf::yeni("ara"), lp("iki", 1, 0, 1), lp("h", 6, 0, 2), lp("h2", 6, 2, 2), lp("m", 0, 1, 0)]);
+        let cikti = kaydet_bayt(&b);
+        let n = String::from_utf8(parca(&cikti, "word/numbering.xml").unwrap()).unwrap();
+        assert!(n.contains(r#"w:lvlText w:val="%1.%2.%3.""#), "{n}");
+        let b2 = ac_bayt(cikti.clone());
+        let ls: Vec<_> = b2.paragraflar.iter().map(|p| p.liste_bilgisi().map(|l| (l.sema, l.duzey))).collect();
+        assert_eq!(ls, [Some((1, 0)), Some((1, 1)), None, Some((1, 0)), Some((6, 0)), Some((6, 2)), Some((0, 1))]);
+        let e = crate::liste::etiketler(&b2.paragraflar);
+        assert_eq!(e[3].as_deref(), Some("2."));
+        assert_eq!(e[5].as_deref(), Some("1.1.1."));
+        // Düzenlenmeden yeniden kayıtta (korumalı yol) numaralar korunur.
+        let b3 = ac_bayt(kaydet_bayt(&b2));
+        assert_eq!(crate::liste::etiketler(&b3.paragraflar), e);
+        // Düzey değişince yeniden yazılır.
+        let mut b4 = b3.clone();
+        b4.paragraflar[1].liste = Some(Liste { duzey: 0, ..b4.paragraflar[1].liste.unwrap() });
+        let b5 = ac_bayt(kaydet_bayt(&b4));
+        assert_eq!(crate::liste::etiketler(&b5.paragraflar)[1].as_deref(), Some("2."));
+    }
+
+    #[test]
+    fn satir_araligi_gidis_donus() {
+        use crate::belge::{Aralik, Satir};
+        let ap = |m: &str, s| Paragraf { aralik: Aralik { satir: Some(s), ..Aralik::default() }, ..Paragraf::yeni(m) };
+        let b = Belge::yeni(vec![ap("kat", Satir::Kat(276)), ap("tam", Satir::Tam(400)), ap("enaz", Satir::EnAz(320)), Paragraf::yeni("yok")]);
+        let b2 = ac_bayt(kaydet_bayt(&b));
+        let s: Vec<_> = b2.paragraflar.iter().map(|p| p.aralik.satir).collect();
+        assert_eq!(s, [Some(Satir::Kat(276)), Some(Satir::Tam(400)), Some(Satir::EnAz(320)), None]);
+        // Korumalı yolda değiştirme: kural ve değer birlikte yazılır.
+        let mut b3 = b2.clone();
+        b3.paragraflar[1].aralik.satir = Some(Satir::Kat(480));
+        b3.paragraflar[0].aralik.satir = None;
+        let b4 = ac_bayt(kaydet_bayt(&b3));
+        assert_eq!(b4.paragraflar[1].aralik.satir, Some(Satir::Kat(480)));
+        assert_eq!(b4.paragraflar[0].aralik.satir, None);
     }
 }

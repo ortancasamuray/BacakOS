@@ -132,6 +132,14 @@ export struct ParagrafVeri {
     girinti-sol: float,
     bosluk-once: float,
     bosluk-sonra: float,
+    // Liste etiketi ("•", "2.", "b)"), etiket sütununun eni ve düzey girintisi.
+    isaret: string,
+    isaret-en: float,
+    // Liste şeması (-1 liste değil, 0 madde, 1.. numaralı).
+    liste-sema: int,
+    // Satır aralığı, tek satırın yüzde katı (0: belgedeki stil ya da tam/en az).
+    satir-kat: int,
+    liste-girinti: float,
     // Tablo bloğu (blok 5): görünen hücrelerin yeri.
     hucreler: [HucreYeri],
 }
@@ -271,6 +279,10 @@ export global Simge {
     out property <image> tumu: @image-url("simge/tumu.svg");
     out property <image> stil: @image-url("simge/stil.svg");
     out property <image> madde: @image-url("simge/madde.svg");
+    out property <image> numarali: @image-url("simge/numarali.svg");
+    out property <image> satir-araligi: @image-url("simge/satir-araligi.svg");
+    out property <image> girinti-artir: @image-url("simge/girinti-artir.svg");
+    out property <image> girinti-azalt: @image-url("simge/girinti-azalt.svg");
     out property <image> sola: @image-url("simge/sola.svg");
     out property <image> orta: @image-url("simge/orta.svg");
     out property <image> saga: @image-url("simge/saga.svg");

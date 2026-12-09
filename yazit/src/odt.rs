@@ -18,7 +18,7 @@ use roxmltree::{Document, Node};
 
 use crate::belge::{
     Alan, AlanTuru, Aralik, Belge, Bicim, Bilgi, BlokTuru, Dikey, Dilim, Filigran, Hiza, Kopru, Not, OdfHam, Paragraf, Resim, Sayfa, Stil,
-    Sutun, Tur, YeniResim, NUMARA_BICIMLERI, TWIP, VURGULAR,
+    Liste, Satir, Sutun, Tur, YeniResim, NUMARA_BICIMLERI, TWIP, VURGULAR,
 };
 use crate::cizim::Cizgi;
 use crate::nesne::Nesne;
@@ -173,6 +173,35 @@ struct Stiller {
     sayfa_sutunlari: HashMap<String, (u8, Option<String>)>,
     /// Otomatik stillerin XML'i (aile, ad) → XML (özgün öğeler için).
     ham: HashMap<String, String>,
+    /// Liste stili adı → Yazıt liste şeması.
+    liste_semalari: HashMap<String, u8>,
+}
+
+/// text:list-style öğesinden en yakın Yazıt şeması.
+fn liste_semasi(n: Node) -> u8 {
+    let duzey = |k: &str| n.children().find(|c| c.is_element() && c.attribute((TEXT, "level")) == Some(k));
+    let Some(d1) = duzey("1") else { return 0 };
+    if !d1.has_tag_name((TEXT, "list-level-style-number")) {
+        return 0;
+    }
+    if duzey("2").and_then(|d| d.attribute((TEXT, "display-levels"))).and_then(|v| v.parse::<u8>().ok()).unwrap_or(1) > 1 {
+        return 6;
+    }
+    match d1.attribute((STYLE, "num-format")).unwrap_or("1") {
+        "a" => 3,
+        "A" => 4,
+        "I" => 5,
+        _ if d1.attribute((STYLE, "num-suffix")) == Some(")") => 2,
+        _ => 1,
+    }
+}
+
+/// Okurken listeler: grup sayacı, xml:id ve stile göre son grup (devam eden numaralama).
+#[derive(Default)]
+struct ListeOku {
+    sayac: u32,
+    kimlikler: HashMap<String, u32>,
+    son: HashMap<String, u32>,
 }
 
 fn ozellikler(n: Node) -> HashMap<String, String> {
@@ -253,6 +282,9 @@ impl Stiller {
         }
         // Liste stilleri de otomatik olabilir (ham XML gerekli).
         for n in kok.descendants().filter(|n| n.has_tag_name((TEXT, "list-style"))) {
+            if let Some(a) = n.attribute((STYLE, "name")) {
+                self.liste_semalari.insert(a.to_string(), liste_semasi(n));
+            }
             if let (true, Some(a)) = (otomatik, n.attribute((STYLE, "name"))) {
                 self.ham.insert(a.to_string(), kaynak[n.range()].to_string());
             }
@@ -381,6 +413,7 @@ struct Okuyucu<'a> {
     kaynak: &'a str,
     resim_sira: u32,
     iz: IzDurumu,
+    lo: ListeOku,
 }
 
 /// Okurken izlenen değişiklikler ve yorumlar.
@@ -821,6 +854,12 @@ impl<'a> Okuyucu<'a> {
             aralik.sag = p.get("margin-right").and_then(|v| twip(v)).filter(|v| *v != 0);
             aralik.once = p.get("margin-top").and_then(|v| twip(v)).map(|v| v.max(0) as u32);
             aralik.sonra = p.get("margin-bottom").and_then(|v| twip(v)).map(|v| v.max(0) as u32);
+            aralik.satir = match (p.get("line-height"), p.get("line-height-at-least")) {
+                (Some(v), _) if v.ends_with('%') => v.trim_end_matches('%').parse::<f32>().ok().map(|y| Satir::Kat((y * 2.4).round() as u32)),
+                (Some(v), _) => twip(v).map(|t| Satir::Tam(t.max(0) as u32)),
+                (None, Some(v)) => twip(v).map(|t| Satir::EnAz(t.max(0) as u32)),
+                _ => None,
+            };
             cizgi = p.get("border-bottom").is_some_and(|v| v != "none") && p.get("border-top").is_none_or(|v| v == "none") && p.get("border").is_none();
         }
         let mut taban = Bicim::default();
@@ -889,14 +928,42 @@ impl<'a> Okuyucu<'a> {
         cikti.push(p);
     }
 
-    fn liste(&mut self, n: Node, cikti: &mut Vec<Paragraf>) {
+    /// En üst listede şema ve grup belirlenir; iç listeler düzeyi artırır.
+    fn liste(&mut self, n: Node, cikti: &mut Vec<Paragraf>, ust: Option<Liste>) {
+        let l = match ust {
+            Some(u) => Liste { duzey: (u.duzey + 1).min(crate::liste::EN_COK_DUZEY), ..u },
+            None => {
+                let stil = n.attribute((TEXT, "style-name")).unwrap_or("").to_string();
+                let sema = self.st.liste_semalari.get(&stil).copied().unwrap_or(0);
+                let devam = n
+                    .attribute((TEXT, "continue-list"))
+                    .and_then(|k| self.lo.kimlikler.get(k).copied())
+                    .or_else(|| (n.attribute((TEXT, "continue-numbering")) == Some("true")).then(|| self.lo.son.get(&stil).copied()).flatten());
+                let grup = if sema == 0 {
+                    0
+                } else {
+                    devam.unwrap_or_else(|| {
+                        self.lo.sayac += 1;
+                        self.lo.sayac
+                    })
+                };
+                if let Some(k) = n.attribute(("http://www.w3.org/XML/1998/namespace", "id")) {
+                    self.lo.kimlikler.insert(k.to_string(), grup);
+                }
+                self.lo.son.insert(stil, grup);
+                Liste { sema, duzey: 0, grup }
+            }
+        };
         for oge in n.children().filter(|c| c.has_tag_name((TEXT, "list-item")) || c.has_tag_name((TEXT, "list-header"))) {
             let madde = oge.has_tag_name((TEXT, "list-item"));
             for c in oge.children().filter(|c| c.is_element()) {
                 if ozel_mi(&c, TEXT, "p") || ozel_mi(&c, TEXT, "h") {
                     self.paragraf(c, madde, cikti);
+                    if let Some(p) = cikti.last_mut().filter(|p| madde && p.stil == Stil::Madde) {
+                        p.liste = Some(l);
+                    }
                 } else if ozel_mi(&c, TEXT, "list") {
-                    self.liste(c, cikti);
+                    self.liste(c, cikti, Some(l));
                 } else {
                     self.govde_ogesi(c, cikti);
                 }
@@ -950,7 +1017,7 @@ impl<'a> Okuyucu<'a> {
         let ns = c.tag_name().namespace();
         match (ns, c.tag_name().name()) {
             (Some(TEXT), "p" | "h") => self.paragraf(c, false, cikti),
-            (Some(TEXT), "list") => self.liste(c, cikti),
+            (Some(TEXT), "list") => self.liste(c, cikti, None),
             (Some(TABLE), "table") => cikti.push(self.tablo(c)),
             (Some(TEXT), "table-of-content") => cikti.push(self.dizin(c, crate::kaynakca::ICINDEKILER)),
             (Some(TEXT), "illustration-index" | "table-index") => cikti.push(self.dizin(c, crate::kaynakca::FIGURLER)),
@@ -1244,7 +1311,7 @@ pub fn oku<R: Read + Seek>(okuyucu: R) -> Result<Belge, Hata> {
         }
     }
 
-    let mut ok = Okuyucu { st, dosyalar: &dosyalar, turler, kaynak: &icerik, resim_sira: 0, iz: IzDurumu::default() };
+    let mut ok = Okuyucu { st, dosyalar: &dosyalar, turler, kaynak: &icerik, resim_sira: 0, iz: IzDurumu::default(), lo: ListeOku::default() };
     let govde = icerik_doc
         .root_element()
         .descendants()
@@ -1291,7 +1358,7 @@ pub fn oku<R: Read + Seek>(okuyucu: R) -> Result<Belge, Hata> {
             for c in d.root_element().children().filter(|c| c.is_element()) {
                 bst.oku(c, &stiller, c.has_tag_name((OFFICE, "automatic-styles")));
             }
-            let mut bo = Okuyucu { st: bst, dosyalar: &dosyalar, turler: ok.turler.clone(), kaynak: &stiller, resim_sira: 0, iz: IzDurumu::default() };
+            let mut bo = Okuyucu { st: bst, dosyalar: &dosyalar, turler: ok.turler.clone(), kaynak: &stiller, resim_sira: 0, iz: IzDurumu::default(), lo: ListeOku::default() };
             if let Some(u) = ana.children().find(|c| c.has_tag_name((STYLE, "header"))) {
                 belge.ust = bilgi_oku(&mut bo, u);
             }
@@ -1742,6 +1809,12 @@ impl<'a> Yazici<'a> {
         if let Some(s) = a.sonra {
             v.push(format!(r#"fo:margin-bottom="{}""#, cm(s as f32)));
         }
+        match a.satir {
+            Some(Satir::Kat(k)) => v.push(format!(r#"fo:line-height="{}%""#, (k as f32 / 2.4).round())),
+            Some(Satir::Tam(t)) => v.push(format!(r#"fo:line-height="{}""#, cm(t as f32))),
+            Some(Satir::EnAz(t)) => v.push(format!(r#"style:line-height-at-least="{}""#, cm(t as f32))),
+            None => {}
+        }
         if kirma {
             v.push(r#"fo:break-before="page""#.into());
         }
@@ -2071,12 +2144,24 @@ impl<'a> Yazici<'a> {
     fn govde(&mut self) -> String {
         let mut x = String::new();
         let mut kirma = false;
-        let mut liste_acik = false;
-        for p in &self.belge.paragraflar {
-            let madde = p.tur != Tur::Blok && p.stil == Stil::Madde;
-            if liste_acik && !madde {
+        // Açık listeler (her biri için öğe açık mı) ve açık listenin şema/grubu.
+        let mut yigin: Vec<bool> = Vec::new();
+        let mut acik: Option<(u8, u32)> = None;
+        // Grubun son liste kimliği: araya giren paragraftan sonra numara sürer.
+        let mut kimlikler: HashMap<u32, String> = HashMap::new();
+        let kapat = |yigin: &mut Vec<bool>, x: &mut String| {
+            while let Some(oge) = yigin.pop() {
+                if oge {
+                    x.push_str("</text:list-item>");
+                }
                 x.push_str("</text:list>");
-                liste_acik = false;
+            }
+        };
+        for p in &self.belge.paragraflar {
+            let l = if p.tur == Tur::Blok { None } else { p.liste_bilgisi() };
+            if acik.is_some() && l.map(|l| (l.sema, l.grup)) != acik {
+                kapat(&mut yigin, &mut x);
+                acik = None;
             }
             if p.tur == Tur::Blok {
                 if p.blok == BlokTuru::SayfaSonu {
@@ -2087,27 +2172,79 @@ impl<'a> Yazici<'a> {
                 kirma = false;
                 continue;
             }
-            if madde {
-                if !liste_acik {
-                    x.push_str(r#"<text:list text:style-name="YzMadde">"#);
-                    liste_acik = true;
+            if let Some(l) = l {
+                let d = l.duzey.min(crate::liste::EN_COK_DUZEY) as usize;
+                while yigin.len() > d + 1 {
+                    if yigin.pop() == Some(true) {
+                        x.push_str("</text:list-item>");
+                    }
+                    x.push_str("</text:list>");
+                }
+                if yigin.len() == d + 1 && yigin[d] {
+                    x.push_str("</text:list-item>");
+                    yigin[d] = false;
+                }
+                while yigin.len() < d + 1 {
+                    if yigin.is_empty() {
+                        let kimlik = format!("yzl{}_{}", l.grup, kimlikler.len());
+                        let devam = match kimlikler.get(&l.grup) {
+                            Some(k) if l.sema != 0 => format!(r#" text:continue-list="{k}""#),
+                            _ => String::new(),
+                        };
+                        x.push_str(&format!(r#"<text:list xml:id="{kimlik}" text:style-name="YzListe{}"{devam}>"#, l.sema));
+                        kimlikler.insert(l.grup, kimlik);
+                        acik = Some((l.sema, l.grup));
+                    } else {
+                        if let Some(oge) = yigin.last_mut().filter(|o| !**o) {
+                            x.push_str("<text:list-item>");
+                            *oge = true;
+                        }
+                        x.push_str("<text:list>");
+                    }
+                    yigin.push(false);
                 }
                 x.push_str("<text:list-item>");
+                yigin[d] = true;
                 self.paragraf_yaz(p, kirma, &mut x);
-                x.push_str("</text:list-item>");
             } else {
                 self.paragraf_yaz(p, kirma, &mut x);
             }
             kirma = false;
         }
-        if liste_acik {
-            x.push_str("</text:list>");
-        }
+        kapat(&mut yigin, &mut x);
         if kirma {
             x.push_str(&format!(r#"<text:p text:style-name="{}"/>"#, sayfa_sonu_stili()));
         }
         x
     }
+}
+
+/// Yazıt liste şemalarının ODF liste stilleri (YzListe0…).
+fn liste_stilleri() -> String {
+    use crate::liste::{duzey_bicimi, hukuki, Tur, MADDELER, SEMALAR};
+    let mut x = String::new();
+    for s in 0..SEMALAR.len() as u8 {
+        x.push_str(&format!(r#"<text:list-style style:name="YzListe{s}">"#));
+        for d in 0..9u8 {
+            let (tur, ayrac) = duzey_bicimi(s, d);
+            let sol = 0.635 * (d as f32 + 1.0);
+            let ozellik = format!(
+                r#"<style:list-level-properties text:list-level-position-and-space-mode="label-alignment"><style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="{sol:.3}cm" fo:text-indent="-0.635cm" fo:margin-left="{sol:.3}cm"/></style:list-level-properties>"#
+            );
+            if tur == Tur::Madde {
+                x.push_str(&format!(r#"<text:list-level-style-bullet text:level="{}" text:bullet-char="{}">{ozellik}</text:list-level-style-bullet>"#, d + 1, MADDELER[d as usize % 3]));
+            } else {
+                let goster = if hukuki(s) { format!(r#" text:display-levels="{}""#, d + 1) } else { String::new() };
+                x.push_str(&format!(
+                    r#"<text:list-level-style-number text:level="{}" style:num-format="{}" style:num-suffix="{ayrac}"{goster}>{ozellik}</text:list-level-style-number>"#,
+                    d + 1,
+                    tur.odf()
+                ));
+            }
+        }
+        x.push_str("</text:list-style>");
+    }
+    x
 }
 
 fn kok_ad_alanlari() -> String {
@@ -2120,7 +2257,6 @@ const SABIT_OTOMATIK: &str = concat!(
     r#"<style:style style:name="YzTablo" style:family="table"><style:table-properties style:width="17cm" table:align="margins" fo:margin-top="0.2cm" fo:margin-bottom="0.2cm"/></style:style>"#,
     r#"<style:style style:name="YzSutun" style:family="table-column"/>"#,
     r#"<style:style style:name="YzHucre" style:family="table-cell"><style:table-cell-properties fo:padding="0.1cm" fo:border="0.5pt solid #000000"/></style:style>"#,
-    r#"<text:list-style style:name="YzMadde"><text:list-level-style-bullet text:level="1" text:bullet-char="•"><style:list-level-properties text:list-level-position-and-space-mode="label-alignment"><style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="0.635cm" fo:text-indent="-0.635cm" fo:margin-left="0.635cm"/></style:list-level-properties></text:list-level-style-bullet><text:list-level-style-bullet text:level="2" text:bullet-char="◦"><style:list-level-properties text:list-level-position-and-space-mode="label-alignment"><style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="1.27cm" fo:text-indent="-0.635cm" fo:margin-left="1.27cm"/></style:list-level-properties></text:list-level-style-bullet></text:list-style>"#,
 );
 
 /// Ortak stiller: Yazıt'ın ekrandaki görünüşüne yakın.
@@ -2359,9 +2495,10 @@ fn paket(belge: &Belge) -> (Vec<Dosya>, Vec<&'static str>) {
         }
     }
     let icerik = format!(
-        r#"<?xml version="1.0" encoding="UTF-8"?><office:document-content{} office:version="1.3"><office:automatic-styles>{}{}</office:automatic-styles><office:body><office:text>{}<text:sequence-decls>{}</text:sequence-decls>{}</office:text></office:body></office:document-content>"#,
+        r#"<?xml version="1.0" encoding="UTF-8"?><office:document-content{} office:version="1.3"><office:automatic-styles>{}{}{}</office:automatic-styles><office:body><office:text>{}<text:sequence-decls>{}</text:sequence-decls>{}</office:text></office:body></office:document-content>"#,
         kok_ad_alanlari(),
         SABIT_OTOMATIK,
+        liste_stilleri(),
         y.otomatik.concat(),
         izler,
         diziler,
@@ -2444,7 +2581,7 @@ mod testler {
         let mut p = Paragraf::yeni("Düz  metin\tsekme ");
         p.dilimler = vec![Dilim { uzunluk: 5, bicim: Bicim::default() }, Dilim { uzunluk: p.metin.len() - 5, bicim: kalin.clone() }];
         p.hiza = Hiza::IkiYana;
-        p.aralik = Aralik { sol: Some(567), sag: None, once: Some(240), sonra: Some(120) };
+        p.aralik = Aralik { sol: Some(567), sag: None, once: Some(240), sonra: Some(120), satir: None };
         let belge = Belge::yeni(vec![
             Paragraf { metin: "Başlık".into(), stil: Stil::Baslik1, ..Paragraf::yeni("Başlık") },
             p,
@@ -2610,5 +2747,25 @@ mod testler {
         assert!(b2.yorumlar[0].cozuldu);
         assert_eq!(b2.yorumlar[1].ust, Some(b2.yorumlar[0].kimlik));
         assert_eq!(b2.yorumlar[1].metin, "tamam");
+    }
+
+    #[test]
+    fn cok_duzeyli_liste_odt_gidis_donus() {
+        use crate::belge::Liste;
+        let lp = |m: &str, sema, duzey, grup| Paragraf { stil: Stil::Madde, liste: Some(Liste { sema, duzey, grup }), ..Paragraf::yeni(m) };
+        let b = Belge::yeni(vec![lp("bir", 2, 0, 1), lp("alt", 2, 2, 1), lp("alt2", 2, 1, 1), Paragraf::yeni("ara"), lp("iki", 2, 0, 1), lp("A", 4, 0, 2), lp("m", 0, 1, 0)]);
+        let b2 = gidis_donus(&b);
+        let ls: Vec<_> = b2.paragraflar.iter().map(|p| p.liste_bilgisi().map(|l| (l.sema, l.duzey))).collect();
+        assert_eq!(ls, [Some((2, 0)), Some((2, 2)), Some((2, 1)), None, Some((2, 0)), Some((4, 0)), Some((0, 1))]);
+        assert_eq!(crate::liste::etiketler(&b2.paragraflar), crate::liste::etiketler(&b.paragraflar));
+    }
+
+    #[test]
+    fn satir_araligi_odt_gidis_donus() {
+        use crate::belge::{Aralik, Satir};
+        let ap = |m: &str, s| Paragraf { aralik: Aralik { satir: Some(s), ..Aralik::default() }, ..Paragraf::yeni(m) };
+        let b = Belge::yeni(vec![ap("kat", Satir::Kat(360)), ap("tam", Satir::Tam(400)), ap("enaz", Satir::EnAz(320)), Paragraf::yeni("yok")]);
+        let s: Vec<_> = gidis_donus(&b).paragraflar.iter().map(|p| p.aralik.satir).collect();
+        assert_eq!(s, [Some(Satir::Kat(360)), Some(Satir::Tam(400)), Some(Satir::EnAz(320)), None]);
     }
 }

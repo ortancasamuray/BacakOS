@@ -252,6 +252,18 @@ fn adimla(deger: f32, adim: f32, yon: i32) -> f32 {
 pub fn aralik_degistir(ui: &Uygulama, tur: &str, yon: i32) {
     let (i, c) = crate::yazim::konum();
     let (a, b) = crate::yazim::sirala(i, c);
+    if tur == "satir" {
+        // Satır aralığı: `yon` tek satırın yüzde katı (115 = 1,15).
+        let yeni = Some(crate::belge::Satir::Kat((yon.clamp(25, 1000) as u32 * 240 + 50) / 100));
+        for k in a.p..=b.p {
+            let Some((_, mut p)) = crate::satir(k as i32) else { continue };
+            if p.duz_mu() && p.aralik.satir != yeni {
+                p.aralik.satir = yeni;
+                crate::koy(k, p);
+            }
+        }
+        return crate::yazim::bitti(ui, false);
+    }
     let alan = durum(|d| d.sayfa.metin_eni() * TWIP) as i32;
     let mut degisti = false;
     for k in a.p..=b.p {

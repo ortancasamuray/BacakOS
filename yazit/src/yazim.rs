@@ -349,8 +349,14 @@ pub fn tus(ui: &Uygulama, metin: &str, shift: bool, ctrl: bool) -> bool {
         } else {
             enter(ui);
         }
-    } else if tus_mu(c, Key::Tab) && !ctrl {
-        metin_koy(ui, "\t", false, false);
+    } else if (tus_mu(c, Key::Tab) || tus_mu(c, Key::Backtab)) && !ctrl {
+        // Liste paragrafında (başında ya da seçimle) Tab düzeyi değiştirir.
+        let geri = shift || tus_mu(c, Key::Backtab);
+        let (k, cp) = konum();
+        let liste_basi = k.b == 0 || k.p != cp.p;
+        if !(liste_basi && crate::liste::duzey_degistir(ui, !geri)) && !geri {
+            metin_koy(ui, "\t", false, false);
+        }
     } else if tus_mu(c, Key::Escape) {
         let (i, c) = konum();
         if i == c {
@@ -853,6 +859,9 @@ fn parcalari_koy(ui: &Uygulama, parcalar: Vec<Paragraf>) {
 fn enter(ui: &Uygulama) {
     secimi_sil_ic(ui);
     let (k, _) = konum();
+    if crate::liste::listeden_cik(ui, k, true) {
+        return;
+    }
     let Some((i, p)) = satir(k.p as i32) else { return };
     if !p.duz_mu() {
         // Korumalı içerik bölünmez: ardına boş paragraf açılır (tablodan sonra yazmak için).
@@ -908,6 +917,10 @@ fn geri_sil(ui: &Uygulama, ctrl: bool) {
             d.capa = d.imlec;
         });
         return bitti(ui, !ctrl);
+    }
+    // Liste başında: önce düzey, sonra liste kalkar.
+    if crate::liste::listeden_cik(ui, k, false) {
+        return;
     }
     if i > 0 {
         yukari_birlestir(ui, i);

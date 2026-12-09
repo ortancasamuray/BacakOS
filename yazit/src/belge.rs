@@ -375,6 +375,17 @@ pub struct Imza {
     pub yer_imleri: Vec<String>,
     pub isaret: Option<Rc<Iz>>,
     pub par_izi: Option<Rc<ParIzi>>,
+    pub liste: Option<Liste>,
+}
+
+/// Liste paragrafı (stil `Madde`): şema 0 madde işareti, 1.. numara
+/// şemaları ([`crate::liste::SEMALAR`]); düzey 0–8; aynı gruptaki
+/// paragraflar birlikte numaralanır (Word'deki w:numId).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Hash)]
+pub struct Liste {
+    pub sema: u8,
+    pub duzey: u8,
+    pub grup: u32,
 }
 
 /// Paragraf girintileri ve aralıkları (twip). `None`: belgedeki stilden
@@ -385,6 +396,31 @@ pub struct Aralik {
     pub sag: Option<i32>,
     pub once: Option<u32>,
     pub sonra: Option<u32>,
+    pub satir: Option<Satir>,
+}
+
+/// Satır aralığı (Word w:spacing w:line/w:lineRule).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Satir {
+    /// Tek satırın katı, 240'ta (276 = 1,15).
+    Kat(u32),
+    /// Tam yükseklik (twip).
+    Tam(u32),
+    /// En az (twip).
+    EnAz(u32),
+}
+
+impl Satir {
+    /// Yazı boyuna göre satır yüksekliği katsayısı (`tek`: tek satırın katsayısı).
+    pub fn katsayi(s: Option<Satir>, tek: f32, boy_px: f32) -> f32 {
+        let px = |tw: u32| tw as f32 / 15.0 / boy_px.max(1.0);
+        match s {
+            None => tek,
+            Some(Satir::Kat(k)) => tek * k.clamp(60, 2400) as f32 / 240.0,
+            Some(Satir::Tam(tw)) => px(tw).max(0.3),
+            Some(Satir::EnAz(tw)) => px(tw).max(tek),
+        }
+    }
 }
 
 /// DOCX'teki özgün öğe. XML parçaları belgenin kök öğesindeki ad alanı
@@ -443,6 +479,8 @@ pub struct Paragraf {
     pub isaret: Option<Rc<Iz>>,
     /// İzlenen stil/hizalama değişikliği.
     pub par_izi: Option<Rc<ParIzi>>,
+    /// Liste ayrıntısı (yalnız stil `Madde` iken anlamlı; yoksa düz madde).
+    pub liste: Option<Liste>,
 }
 
 /// ODT'deki özgün öğe ve ihtiyaç duyduğu otomatik stiller, paket dosyaları.
@@ -729,6 +767,7 @@ impl Paragraf {
             yer_imleri: self.yer_imleri.clone(),
             isaret: self.isaret.clone(),
             par_izi: self.par_izi.clone(),
+            liste: self.liste_bilgisi(),
         }
     }
 
@@ -849,6 +888,11 @@ impl Paragraf {
     /// Bu paragrafın ardından Enter ile açılan paragrafın biçimi: başlıktan
     /// sonra normal metin gelir, madde listesi sürer. Özgün paragraf
     /// özellikleri (girinti, aralık, yazı tipi) yeni paragrafa da geçer.
+    /// Liste paragrafıysa liste bilgisi (düz madde için varsayılan).
+    pub fn liste_bilgisi(&self) -> Option<Liste> {
+        (self.stil == Stil::Madde).then(|| self.liste.unwrap_or_default())
+    }
+
     pub fn ardil(&self) -> Paragraf {
         if !self.duz_mu() {
             return Paragraf::default();
@@ -880,6 +924,7 @@ impl Paragraf {
             tablo: None,
             isaret: None,
             par_izi: None,
+            liste: if stil == Stil::Madde { self.liste } else { None },
         }
     }
 }
@@ -1160,9 +1205,12 @@ impl Belge {
 
     pub fn duz_metin(&self) -> String {
         let mut s = String::new();
-        for p in &self.paragraflar {
-            if p.stil == Stil::Madde {
-                s.push_str("• ");
+        let etiketler = crate::liste::etiketler(&self.paragraflar);
+        for (p, e) in self.paragraflar.iter().zip(etiketler) {
+            if let Some(e) = e {
+                s.push_str(&"\t".repeat(p.liste_bilgisi().map_or(0, |l| l.duzey as usize)));
+                s.push_str(&e);
+                s.push(' ');
             }
             s.push_str(&p.harf);
             // Silinmiş (izlenen) metin düz metne girmez.
