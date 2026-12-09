@@ -10,8 +10,8 @@ import { ScrollView, LineEdit, TextEdit, ListView } from "std-widgets.slint";
 
 export { BacakTema }
 
-import { CizimParca, CizimYazi, CizgiVeri, SecimKutu, SutunAlani, SatirYeri, ParagrafVeri, BaslikVeri, KisiVeri, DpYer, DpOge, NotVeri, Aralik, Kagit, Simge, AracDugme, SekmeDugme, KucukDugme, SeritDugme, MenuSatiri, MenuAyirac, AcilirKart, GaleriSatiri, RenkDugme, KalinlikDugme, BulDugme, DpYerDugme, DpSatir, SecenekCipi, AralikKutusu, Ayirac, Yazit, BelgeSekmesi, BelgeSekmeleri, BaslangicKarti } from "ortak.slint";
-export { CizimParca, CizimYazi, CizgiVeri, SecimKutu, SutunAlani, SatirYeri, ParagrafVeri, BaslikVeri, KisiVeri, DpYer, DpOge, NotVeri, Aralik, Kagit, Simge, Yazit, BelgeSekmesi }
+import { HucreYeri, CizimParca, CizimYazi, CizgiVeri, SecimKutu, SutunAlani, SatirYeri, ParagrafVeri, BaslikVeri, KisiVeri, DpYer, DpOge, NotVeri, Aralik, Kagit, Simge, AracDugme, SekmeDugme, KucukDugme, SeritDugme, MenuSatiri, MenuAyirac, AcilirKart, GaleriSatiri, RenkDugme, KalinlikDugme, BulDugme, DpYerDugme, DpSatir, SecenekCipi, AralikKutusu, Ayirac, Yazit, BelgeSekmesi, BelgeSekmeleri, BaslangicKarti } from "ortak.slint";
+export { HucreYeri, CizimParca, CizimYazi, CizgiVeri, SecimKutu, SutunAlani, SatirYeri, ParagrafVeri, BaslikVeri, KisiVeri, DpYer, DpOge, NotVeri, Aralik, Kagit, Simge, Yazit, BelgeSekmesi }
 import { HesapTablosu, Tablo, HtHucre, HtKutu, HtBaslik, HtIslev } from "tablo.slint";
 export { Tablo, HtHucre, HtKutu, HtBaslik, HtIslev }
 import { SunumBolumu, SunumArayuz, SnSlayt, SnTutamac, SnIz, SnSekil, SnTema, SnRozet, SnVeriSatiri, SnKatman } from "sunum.slint";
@@ -133,6 +133,29 @@ export component Uygulama inherits BacakPencere {
     callback sag-tik(int, float, float);
     // Satırın metin dışı yerine (blok, kenar) dokunuldu.
     callback tikla-satir(int);
+    // Metin tablosu: imleç tablodaysa Tablo sekmesi görünür; seçili hücrenin
+    // üstünde yazı kutusu açılır (tablo-par >= 0).
+    in property <bool> tablo-secili: false;
+    in property <bool> tablo-baslik: false;
+    in property <int> tablo-kenar: 0;
+    in property <int> tablo-par: -1;
+    in property <float> hucre-x;
+    in property <float> hucre-y;
+    in property <float> hucre-en;
+    in property <float> hucre-boy;
+    in property <int> hucre-satir;
+    in property <int> hucre-no;
+    in property <string> hucre-metin;
+    in property <float> hucre-punto: 15;
+    in property <bool> hucre-kalin;
+    in property <int> hucre-hiza;
+    in property <color> hucre-dolgu: white;
+    in property <int> hucre-surum;
+    callback hucre-sec(int, int, int);
+    callback hucre-yaz(string);
+    callback hucre-bitir();
+    callback hucre-gec(bool);
+    callback tablo(string);
     callback sona-git();
     // kes, kopyala, tumu, geri, yinele, menu, menu-kelime, kelime
     callback komut(string);
@@ -662,6 +685,7 @@ export component Uygulama inherits BacakPencere {
                         SekmeDugme { metin: "Koruma"; secili: root.sekme == 5 && root.serit-gorunur; tiklandi => { root.sekme-sec(5); } }
                         SekmeDugme { metin: "Görüntüle"; secili: root.sekme == 6 && root.serit-gorunur; tiklandi => { root.sekme-sec(6); } }
                         SekmeDugme { metin: "Yapay Zekâ"; secili: root.sekme == 7 && root.serit-gorunur; tiklandi => { root.sekme-sec(7); } }
+                        if root.tablo-secili: SekmeDugme { metin: "Tablo"; secili: root.sekme == 8 && root.serit-gorunur; tiklandi => { root.sekme-sec(8); } }
                         Rectangle { horizontal-stretch: 1; }
                         KucukDugme { simge: Simge.kaydet; ipucu: "Kaydet (Ctrl+S)"; tiklandi => { root.kaydet(); } }
                         KucukDugme { simge: Simge.geri; ipucu: "Geri al (Ctrl+Z)"; tiklandi => { root.komut-ver("geri"); } }
@@ -682,7 +706,7 @@ export component Uygulama inherits BacakPencere {
                     visible: root.serit-gorunur;
                     y: root.belge-boy + root.sekme-boy;
                     height: parent.height - root.belge-boy - root.sekme-boy;
-                    content-width: max(self.width, root.sekme == 0 ? ana-araclar.preferred-width : root.sekme == 1 ? ekle-araclar.preferred-width : root.sekme == 2 ? cizim-araclar.preferred-width : root.sekme == 3 ? tasarim-araclar.preferred-width : root.sekme == 4 ? kaynakca-araclar.preferred-width : root.sekme == 5 ? koruma-araclar.preferred-width : root.sekme == 6 ? goruntule-araclar.preferred-width : zeka-araclar.preferred-width);
+                    content-width: max(self.width, root.sekme == 0 ? ana-araclar.preferred-width : root.sekme == 1 ? ekle-araclar.preferred-width : root.sekme == 2 ? cizim-araclar.preferred-width : root.sekme == 3 ? tasarim-araclar.preferred-width : root.sekme == 4 ? kaynakca-araclar.preferred-width : root.sekme == 5 ? koruma-araclar.preferred-width : root.sekme == 6 ? goruntule-araclar.preferred-width : root.sekme == 8 ? tablo-araclar.preferred-width : zeka-araclar.preferred-width);
                     content-height: self.height;
 
                     // Fare tekerleği şeridi yatay kaydırır (düğmeler olayı geri çevirir, buraya gelir).
@@ -784,6 +808,7 @@ export component Uygulama inherits BacakPencere {
                         spacing: 2px;
                         alignment: start;
 
+                        tablo-dugme := AracDugme { simge: Simge.tablo; metin: "Tablo ▾"; ipucu: "Tablo ekle"; tiklandi => { root.tablo-secim-r = 0; root.tablo-secim-c = 0; tablo-menu.show(); } }
                         AracDugme { simge: Simge.resim; metin: "Resim"; ipucu: "Dosyadan resim ekle"; tiklandi => { root.resim-ekle(); } }
                         sekil-dugme := AracDugme { simge: Simge.sekil; metin: "Şekil ▾"; ipucu: "Şekil ekle"; tiklandi => { sekil-menu.show(); } }
                         grafik-dugme := AracDugme { simge: Simge.grafik; metin: "Grafik ▾"; ipucu: "Grafik ekle"; tiklandi => { grafik-menu.show(); } }
@@ -999,6 +1024,39 @@ export component Uygulama inherits BacakPencere {
                     }
                     // ------------------------------------ Yapay Zekâ
                     zeka-araclar := ZekaAraclari { visible: root.sekme == 7; bolum: 0; }
+
+                    // ------------------------------------ Tablo (imleç tablodayken)
+                    tablo-araclar := HorizontalLayout {
+                        visible: root.sekme == 8;
+                        padding-left: BacakTema.bosluk;
+                        padding-right: BacakTema.bosluk;
+                        padding-top: 5px;
+                        padding-bottom: 5px;
+                        spacing: 2px;
+                        alignment: start;
+                        AracDugme { simge: Simge.satir-ekle; metin: "Üste satır"; tiklandi => { root.tablo("satir-ust"); } }
+                        AracDugme { simge: Simge.satir-ekle; metin: "Alta satır"; tiklandi => { root.tablo("satir-alt"); } }
+                        AracDugme { simge: Simge.sutun-ekle; metin: "Sola sütun"; tiklandi => { root.tablo("sutun-sol"); } }
+                        AracDugme { simge: Simge.sutun-ekle; metin: "Sağa sütun"; tiklandi => { root.tablo("sutun-sag"); } }
+                        Ayirac { y: (parent.height - self.height) / 2; }
+                        AracDugme { simge: Simge.satir-sil; metin: "Satırı sil"; tiklandi => { root.tablo("satir-sil"); } }
+                        AracDugme { simge: Simge.sutun-sil; metin: "Sütunu sil"; tiklandi => { root.tablo("sutun-sil"); } }
+                        AracDugme { simge: Simge.sil; metin: "Tabloyu sil"; tiklandi => { root.tablo("sil"); } }
+                        Ayirac { y: (parent.height - self.height) / 2; }
+                        AracDugme { simge: Simge.birlestir; metin: "Sağdakiyle birleştir"; tiklandi => { root.tablo("birlestir-sag"); } }
+                        AracDugme { simge: Simge.birlestir; metin: "Alttakiyle birleştir"; tiklandi => { root.tablo("birlestir-alt"); } }
+                        AracDugme { simge: Simge.kaydir; metin: "Birleşimi çöz"; tiklandi => { root.tablo("coz"); } }
+                        Ayirac { y: (parent.height - self.height) / 2; }
+                        hucre-renk-dugme := AracDugme { simge: Simge.dolgu; metin: "Hücre rengi ▾"; ipucu: "Seçili hücrenin dolgusu"; tiklandi => { hucre-renk-menu.show(); } }
+                        tablo-kenar-dugme := AracDugme { simge: Simge.kenarlik; metin: "Kenarlık ▾"; ipucu: "Tablonun çizgileri"; tiklandi => { tablo-kenar-menu.show(); } }
+                        AracDugme { simge: Simge.stil; metin: "Başlık satırı"; secili: root.tablo-baslik; ipucu: "İlk satır zeminli ve kalın; her sayfada yinelenir"; tiklandi => { root.tablo("baslik"); } }
+                        Ayirac { y: (parent.height - self.height) / 2; }
+                        AracDugme { harf: "⇤⇥"; metin: "Sütunu daralt"; tiklandi => { root.tablo("daralt"); } }
+                        AracDugme { harf: "⇠⇢"; metin: "Sütunu genişlet"; tiklandi => { root.tablo("genislet"); } }
+                        AracDugme { simge: Simge.sutunlar; metin: "Sütunları eşitle"; tiklandi => { root.tablo("esitle"); } }
+                        Ayirac { y: (parent.height - self.height) / 2; }
+                        AracDugme { simge: Simge.dosyadan-metin; metin: "Tabloyu metne"; ipucu: "Her satır bir paragraf olur, hücreler sekmeyle ayrılır"; tiklandi => { root.tablo("metne"); } }
+                    }
                     }
                 }
                 // Sağda gizli düğme kaldığını gösteren solma.
@@ -1118,7 +1176,7 @@ export component Uygulama inherits BacakPencere {
                             // Korumalı içerik (tablo, resimli paragraf…) hafif zeminle ayrılır;
                             // Yazıt'ın kendisi çizdiği bloklar (resim, sayfa sonu, çizgi) seçilince çerçevelenir.
                             property <bool> kutulu: p.tur == 1 || (p.tur == 2 && p.blok == 0);
-                            property <bool> cizili: p.tur == 2 && p.blok != 0;
+                            property <bool> cizili: p.tur == 2 && p.blok != 0 && p.blok != 5;
                             property <bool> secili: root.imlec-sira == i && root.odakta;
                             background: (self.cizili && p.secimler.length > 0) ? Kagit.vurgu.transparentize(80%)
                                 : (p.tur == 2 && p.blok == 0) ? (Kagit.koyu ? #2b2f36 : #eef1f6) : p.tur == 1 ? (Kagit.koyu ? #272a30 : #f4f6fa) : transparent;
@@ -1209,6 +1267,70 @@ export component Uygulama inherits BacakPencere {
                                     font-size: 11px * root.olcek;
                                     vertical-alignment: center;
                                     overflow: elide;
+                                }
+                            }
+
+                            // Tablo: Rust'ın çizdiği resim, hücrelere dokunma alanları ve
+                            // seçili hücrenin üstünde yazı kutusu.
+                            if p.blok == 5: Rectangle {
+                                height: p.metin-boy * 1px + 2px;
+                                Image {
+                                    x: 0;
+                                    y: 0;
+                                    width: self.source.width * 1phx;
+                                    height: self.source.height * 1phx;
+                                    source: p.goruntu;
+                                }
+                                for h in p.hucreler: TouchArea {
+                                    x: h.x * 1px;
+                                    y: h.y * 1px;
+                                    width: h.en * 1px;
+                                    height: h.boy * 1px;
+                                    mouse-cursor: text;
+                                    clicked => { root.hucre-sec(i, h.satir, h.hucre); }
+                                }
+                                if root.tablo-par == i: Rectangle {
+                                    x: root.hucre-x * 1px;
+                                    y: root.hucre-y * 1px;
+                                    width: root.hucre-en * 1px + 1px;
+                                    height: max(root.hucre-boy * 1px, hucre-girdi.preferred-height + 6px * root.olcek) + 1px;
+                                    background: root.hucre-dolgu;
+                                    border-width: 2px;
+                                    border-color: Kagit.vurgu;
+                                    property <int> surum: root.hucre-surum;
+                                    changed surum => {
+                                        hucre-girdi.text = root.hucre-metin;
+                                        hucre-girdi.focus();
+                                    }
+                                    init => {
+                                        hucre-girdi.text = root.hucre-metin;
+                                        hucre-girdi.focus();
+                                    }
+                                    hucre-girdi := TextInput {
+                                        x: 7.2px * root.olcek;
+                                        y: 3px * root.olcek;
+                                        width: parent.width - 14.4px * root.olcek;
+                                        height: max(self.preferred-height, parent.height - 6px * root.olcek);
+                                        single-line: false;
+                                        wrap: word-wrap;
+                                        color: Kagit.metin;
+                                        selection-background-color: Kagit.vurgu.transparentize(60%);
+                                        font-size: root.hucre-punto * root.olcek * 1px;
+                                        font-weight: root.hucre-kalin ? 700 : 400;
+                                        horizontal-alignment: root.hucre-hiza == 1 ? center : root.hucre-hiza == 2 ? right : left;
+                                        edited => { root.hucre-yaz(self.text); }
+                                        key-pressed(e) => {
+                                            if (e.text == Key.Tab) {
+                                                root.hucre-gec(!e.modifiers.shift);
+                                                return accept;
+                                            }
+                                            if (e.text == Key.Escape) {
+                                                root.hucre-bitir();
+                                                return accept;
+                                            }
+                                            reject
+                                        }
+                                    }
                                 }
                             }
 
@@ -1425,9 +1547,9 @@ export component Uygulama inherits BacakPencere {
 
                             metin-alani := Rectangle {
                                 width: p.metin-en * 1px;
-                                height: satir.cizili ? 0px : p.metin-boy * 1px;
+                                height: satir.cizili || p.blok == 5 ? 0px : p.metin-boy * 1px;
                                 horizontal-stretch: 0;
-                                visible: !satir.cizili;
+                                visible: !satir.cizili && p.blok != 5;
                                 for k in p.bulunanlar: Rectangle {
                                     x: k.x * 1px;
                                     y: k.y * 1px;
@@ -2095,6 +2217,105 @@ export component Uygulama inherits BacakPencere {
                     simge: n == 3 ? Simge.saat : Simge.tarih;
                     metin: t;
                     tiklandi => { root.metin-ekle(t); }
+                }
+            }
+        }
+    }
+
+    // Tablo ekle: ızgaradan boyut seçilir (dokunarak ya da sürükleyerek).
+    in-out property <int> tablo-secim-r: 0;
+    in-out property <int> tablo-secim-c: 0;
+    tablo-menu := PopupWindow {
+        property <length> kare: 36px;
+        width: 8 * self.kare + 16px;
+        height: 6 * self.kare + 16px + 3 * 48px + 10px;
+        x: max(4px, min(tablo-dugme.absolute-position.x, root.width - self.width - 4px));
+        y: root.acilir-y(self.height);
+        close-policy: close-on-click-outside;
+        AcilirKart {
+            VerticalLayout {
+                padding: 8px;
+                spacing: 4px;
+                Text {
+                    height: 22px;
+                    text: root.tablo-secim-r > 0 ? root.tablo-secim-r + " satır × " + root.tablo-secim-c + " sütun" : "Boyutu seçin";
+                    color: BacakTema.metin;
+                    font-size: BacakTema.yazi;
+                    horizontal-alignment: center;
+                }
+                izgara := Rectangle {
+                    height: 6 * tablo-menu.kare;
+                    for n in 48: Rectangle {
+                        property <int> rr: floor(n / 8) + 1;
+                        property <int> cc: mod(n, 8) + 1;
+                        x: (cc - 1) * tablo-menu.kare + 2px;
+                        y: (rr - 1) * tablo-menu.kare + 2px;
+                        width: tablo-menu.kare - 4px;
+                        height: tablo-menu.kare - 4px;
+                        border-radius: 3px;
+                        border-width: 1px;
+                        border-color: rr <= root.tablo-secim-r && cc <= root.tablo-secim-c ? Kagit.vurgu : BacakTema.cizgi;
+                        background: rr <= root.tablo-secim-r && cc <= root.tablo-secim-c ? Kagit.vurgu.transparentize(70%) : BacakTema.yuzey;
+                    }
+                    TouchArea {
+                        function sec(x: length, y: length) {
+                            root.tablo-secim-c = max(1, min(8, ceil(x / tablo-menu.kare)));
+                            root.tablo-secim-r = max(1, min(6, ceil(y / tablo-menu.kare)));
+                        }
+                        moved => { self.sec(self.mouse-x, self.mouse-y); }
+                        pointer-event(e) => {
+                            if (e.kind == PointerEventKind.down) {
+                                self.sec(self.mouse-x, self.mouse-y);
+                            }
+                        }
+                        clicked => {
+                            self.sec(self.mouse-x, self.mouse-y);
+                            root.tablo("ekle:" + root.tablo-secim-r + "x" + root.tablo-secim-c);
+                            tablo-menu.close();
+                        }
+                    }
+                }
+                MenuAyirac { }
+                MenuSatiri { simge: Simge.tablo; metin: "Büyük tablo (10 × 4)"; tiklandi => { root.tablo("ekle:10x4"); } }
+                MenuSatiri { simge: Simge.dosyadan-metin; metin: "Seçili metni tabloya dönüştür"; tiklandi => { root.tablo("metinden"); } }
+            }
+        }
+    }
+
+    hucre-renk-menu := PopupWindow {
+        width: 4 * 48px + 16px;
+        height: 48px + 9px + 2 * 62px + 8px;
+        x: max(4px, min(hucre-renk-dugme.absolute-position.x - root.absolute-position.x, root.width - self.width - 4px));
+        y: root.acilir-y(self.height);
+        AcilirKart {
+            VerticalLayout {
+                padding: 4px;
+                MenuSatiri { simge: Simge.bos; metin: "Dolgu yok"; tiklandi => { root.tablo("dolgu:"); } }
+                MenuAyirac { }
+                for satir[yy] in 2: HorizontalLayout {
+                    padding-left: 4px;
+                    for r[xx] in 4: RenkDugme {
+                        renk: [#E7EEF8, #DEEBF7, #E2F0D9, #FFF2CC, #FBE5D6, #F2F2F2, #D9D9D9, #FCE4EC][yy * 4 + xx];
+                        ad: ["Açık mavi", "Mavi", "Yeşil", "Sarı", "Turuncu", "Açık gri", "Gri", "Pembe"][yy * 4 + xx];
+                        tiklandi => { root.tablo("dolgu:" + ["E7EEF8", "DEEBF7", "E2F0D9", "FFF2CC", "FBE5D6", "F2F2F2", "D9D9D9", "FCE4EC"][yy * 4 + xx]); }
+                    }
+                }
+            }
+        }
+    }
+
+    tablo-kenar-menu := PopupWindow {
+        width: 260px;
+        height: 4 * 48px + 8px;
+        x: max(4px, min(tablo-kenar-dugme.absolute-position.x - root.absolute-position.x, root.width - self.width - 4px));
+        y: root.acilir-y(self.height);
+        AcilirKart {
+            VerticalLayout {
+                padding: 4px;
+                for t[n] in ["Bütün çizgiler", "Yalnız dış çerçeve", "Yalnız yatay çizgiler", "Çizgisiz"]: MenuSatiri {
+                    simge: root.tablo-kenar == n ? Simge.tamam : Simge.bos;
+                    metin: t;
+                    tiklandi => { root.tablo("kenar:" + n); }
                 }
             }
         }

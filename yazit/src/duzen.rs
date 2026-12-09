@@ -146,6 +146,11 @@ fn yazi_rengi(rgb: u32) -> [u8; 4] {
 }
 
 /// Vurgu (arka) rengi: koyu belgede koyulaşır, açık yazı okunur kalır.
+/// Zemin rengi (koyu belgede koyulaştırılmış), önceden çarpılmamış RGBA.
+pub fn zemin_rgba(rgb: u32) -> [u8; 4] {
+    zemin_rengi(rgb)
+}
+
 fn zemin_rengi(rgb: u32) -> [u8; 4] {
     if !koyu_mu() {
         return rgba(rgb);

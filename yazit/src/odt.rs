@@ -777,6 +777,20 @@ impl<'a> Okuyucu<'a> {
     fn tablo(&mut self, n: Node) -> Paragraf {
         let satirlar = tablo_hucreleri(n);
         let sutun = satirlar.iter().map(Vec::len).max().unwrap_or(0);
+        // Birleşik hücresiz, iç içe tablosuz tablo düzenlenebilir; değişmezse özgünüyle yazılır.
+        let duz = !n.descendants().skip(1).any(|d| {
+            d.has_tag_name((TABLE, "table")) || d.attribute((TABLE, "number-columns-spanned")).is_some() || d.attribute((TABLE, "number-rows-spanned")).is_some()
+        }) && !satirlar.is_empty();
+        if duz {
+            let mut t = crate::cizelge::Tablo::metinden(&satirlar, crate::cizelge::varsayilan_en());
+            t.okunan_kenarlik = Some(t.kenarlik);
+            t.baslik = n.children().any(|c| c.has_tag_name((TABLE, "table-header-rows")));
+            t.degisti = false;
+            let mut p = crate::cizelge::paragraf(t);
+            p.ozgun = vec![Rc::new(crate::belge::Ozgun { ham: tablo_docx(&satirlar), ..Default::default() })];
+            p.odf = self.ham(n);
+            return p;
+        }
         let mut p = Paragraf::yeni_blok(BlokTuru::Genel, tablo_docx(&satirlar), None);
         p.etiket = format!("Tablo · {}×{}", satirlar.len(), sutun);
         p.metin = onizleme(satirlar.iter().flatten().flat_map(|h| h.lines()));
@@ -1591,6 +1605,88 @@ impl<'a> Yazici<'a> {
         x.push_str("</table:table>");
     }
 
+    /// Otomatik stil (aile, özellik XML'i); aynısı bir kez yazılır.
+    fn o_stil(&mut self, aile: &str, ozellik: &str) -> String {
+        let anahtar = format!("@{aile}|{ozellik}");
+        if let Some(a) = self.p_adlari.get(&anahtar) {
+            return a.clone();
+        }
+        let ad = format!("YzO{}", self.p_adlari.len() + 1);
+        self.otomatik.push(format!(r#"<style:style style:name="{ad}" style:family="{aile}">{ozellik}</style:style>"#));
+        self.p_adlari.insert(anahtar, ad.clone());
+        ad
+    }
+
+    /// Yazıt tablosu: sütun genişlikleri, birleşimler, dolgular ve kenarlıklar.
+    fn tablo_yaz(&mut self, t: &crate::cizelge::Tablo, x: &mut String) {
+        use crate::cizelge::{Birlesim, Kenarlik};
+        self.tablo_sayac += 1;
+        let cm = |twip: u32| twip as f32 / 567.0;
+        let toplam: u32 = t.sutunlar.iter().sum();
+        let ts = self.o_stil("table", &format!(r#"<style:table-properties style:width="{:.3}cm" table:align="left" fo:margin-top="0.2cm" fo:margin-bottom="0.2cm"/>"#, cm(toplam)));
+        x.push_str(&format!(r#"<table:table table:name="Tablo{}" table:style-name="{ts}">"#, self.tablo_sayac));
+        for w in &t.sutunlar {
+            let cs = self.o_stil("table-column", &format!(r#"<style:table-column-properties style:column-width="{:.3}cm"/>"#, cm(*w)));
+            x.push_str(&format!(r#"<table:table-column table:style-name="{cs}"/>"#));
+        }
+        let n_satir = t.satirlar.len();
+        let n_sutun = t.sutun_sayisi();
+        let cizgi = "0.5pt solid #000000";
+        for (r, satir) in t.satirlar.iter().enumerate() {
+            if t.baslik && r == 0 {
+                x.push_str("<table:table-header-rows>");
+            }
+            x.push_str("<table:table-row>");
+            let baslar = t.baslangiclar(r);
+            for (k, h) in satir.hucreler.iter().enumerate() {
+                let span = h.yayilim.max(1) as usize;
+                if h.dikey == Birlesim::Devam {
+                    for _ in 0..span {
+                        x.push_str("<table:covered-table-cell/>");
+                    }
+                    continue;
+                }
+                let c = baslar[k];
+                let son_r = if h.dikey == Birlesim::Bas { t.birlesim_sonu(r, k) } else { r };
+                let (ust, alt, sol, sag) = (r == 0, son_r + 1 == n_satir, c == 0, c + span == n_sutun);
+                let kenar = |var: bool| if var { cizgi } else { "none" };
+                let mut oz = match t.kenarlik {
+                    Kenarlik::Hepsi => format!(r#"fo:border="{cizgi}""#),
+                    Kenarlik::Dis => format!(r#"fo:border-top="{}" fo:border-bottom="{}" fo:border-left="{}" fo:border-right="{}""#, kenar(ust), kenar(alt), kenar(sol), kenar(sag)),
+                    Kenarlik::Yatay => format!(r#"fo:border-top="{cizgi}" fo:border-bottom="{cizgi}" fo:border-left="none" fo:border-right="none""#),
+                    Kenarlik::Yok => r#"fo:border="none""#.to_string(),
+                };
+                if let Some(d) = h.dolgu {
+                    oz.push_str(&format!(r##" fo:background-color="#{d:06x}""##));
+                }
+                let hs = self.o_stil("table-cell", &format!(r#"<style:table-cell-properties fo:padding="0.1cm" {oz}/>"#));
+                x.push_str(&format!(r#"<table:table-cell table:style-name="{hs}" office:value-type="string""#));
+                if span > 1 {
+                    x.push_str(&format!(r#" table:number-columns-spanned="{span}""#));
+                }
+                if son_r > r {
+                    x.push_str(&format!(r#" table:number-rows-spanned="{}""#, son_r - r + 1));
+                }
+                x.push('>');
+                for p in &h.paragraflar {
+                    self.paragraf_yaz(p, false, x);
+                }
+                if h.paragraflar.is_empty() {
+                    x.push_str(r#"<text:p text:style-name="Standard"/>"#);
+                }
+                x.push_str("</table:table-cell>");
+                for _ in 1..span {
+                    x.push_str("<table:covered-table-cell/>");
+                }
+            }
+            x.push_str("</table:table-row>");
+            if t.baslik && r == 0 {
+                x.push_str("</table:table-header-rows>");
+            }
+        }
+        x.push_str("</table:table>");
+    }
+
     fn dizin_yaz(&mut self, p: &Paragraf, x: &mut String) {
         let figur = p.etiket == crate::kaynakca::FIGURLER;
         let satirlar: Vec<&str> = p.metin.lines().skip(1).filter(|s| !s.trim().is_empty()).collect();
@@ -1677,6 +1773,17 @@ impl<'a> Yazici<'a> {
                 }
             }
             BlokTuru::Nesne => self.nesne_yaz(p, kirma, x),
+            BlokTuru::Tablo => {
+                if kirma {
+                    x.push_str(&format!(r#"<text:p text:style-name="{}"/>"#, sayfa_sonu_stili()));
+                }
+                match (&p.odf, &p.tablo) {
+                    (Some(h), Some(t)) if !t.degisti => self.ham_ekle(&h.clone(), x),
+                    (_, Some(t)) => self.tablo_yaz(&t.clone(), x),
+                    (Some(h), None) => self.ham_ekle(&h.clone(), x),
+                    (None, None) => {}
+                }
+            }
             BlokTuru::SayfaSonu => {}
             BlokTuru::Genel => {
                 if kirma {
@@ -2144,5 +2251,30 @@ mod testler {
         // ODT'den gelen tablo ODT'ye olduğu gibi yazılır.
         let g2 = gidis_donus(&g);
         assert_eq!(g2.paragraflar[0].odf.as_ref().unwrap().xml, t.odf.as_ref().unwrap().xml);
+    }
+
+    #[test]
+    fn tablo_odt_gidis_donus() {
+        let mut t = crate::cizelge::Tablo::yeni(2, 3, 9000);
+        t.hucre_metni_koy(0, 0, "Başlık");
+        t.hucre_metni_koy(1, 2, "son");
+        t.birlestir_sag(0, 1);
+        t.baslik_koy(true);
+        let b = Belge::yeni(vec![crate::cizelge::paragraf(t), Paragraf::yeni("metin")]);
+        let mut c = std::io::Cursor::new(Vec::new());
+        yaz(&b, &mut c).unwrap();
+        let b2 = oku(std::io::Cursor::new(c.into_inner())).unwrap();
+        // Birleşik hücreli tablo ODT'den düzenlenemez blok olarak gelir; metni korunur.
+        assert_eq!(b2.paragraflar[0].tur, Tur::Blok);
+        assert!(b2.paragraflar[0].metin.contains("Başlık") && b2.paragraflar[0].metin.contains("son"), "{}", b2.paragraflar[0].metin);
+        // Birleşimsiz tablo düzenlenebilir döner.
+        let mut d = crate::cizelge::Tablo::yeni(2, 2, 6000);
+        d.hucre_metni_koy(1, 1, "d");
+        let b = Belge::yeni(vec![crate::cizelge::paragraf(d)]);
+        let mut c = std::io::Cursor::new(Vec::new());
+        yaz(&b, &mut c).unwrap();
+        let b3 = oku(std::io::Cursor::new(c.into_inner())).unwrap();
+        let t3 = b3.paragraflar[0].tablo.as_ref().expect("düzenlenebilir");
+        assert_eq!(t3.hucre(1, 1).unwrap().metin(), "d");
     }
 }

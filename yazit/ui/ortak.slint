@@ -59,6 +59,16 @@ export struct SatirYeri {
     boy: float,
 }
 
+// Metin tablosunda hücrenin yeri (mantıksal piksel, yakınlık dahil).
+export struct HucreYeri {
+    x: float,
+    y: float,
+    en: float,
+    boy: float,
+    satir: int,
+    hucre: int,
+}
+
 export struct ParagrafVeri {
     // 0 Normal, 1-3 Başlık, 4 Alıntı, 5 Madde
     stil: int,
@@ -101,6 +111,8 @@ export struct ParagrafVeri {
     girinti-sol: float,
     bosluk-once: float,
     bosluk-sonra: float,
+    // Tablo bloğu (blok 5): görünen hücrelerin yeri.
+    hucreler: [HucreYeri],
 }
 
 // Gezinti panelindeki başlık.

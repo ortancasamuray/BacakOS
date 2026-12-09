@@ -62,6 +62,7 @@ pub fn imlec_koy(ui: &Uygulama, k: Konum, uzat: bool) {
 /// İmleci, seçim kutularını ve araç çubuğu durumunu Slint'e verir.
 pub fn imleci_goster(ui: &Uygulama) {
     crate::gorunum::basliklari_guncelle(ui);
+    crate::cizelge::imlec_degisti(ui);
     struct Gosterim {
         m: std::rc::Rc<VecModel<crate::ParagrafVeri>>,
         satirlar: Vec<(usize, Vec<crate::SecimKutu>)>,

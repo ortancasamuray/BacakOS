@@ -2,6 +2,7 @@
 
 mod ayarlar;
 mod belge;
+mod cizelge;
 mod denklem;
 mod docx;
 mod odt;
@@ -137,6 +138,8 @@ struct Durum {
     koruma_degisti: bool,
     /// Kaydedilmemiş değişiklik sorusu hangi bölüm için.
     soru_tur: sekme::Tur,
+    /// Seçili tablo hücresi: (paragraf, satır, hücre).
+    hucre: Option<(usize, usize, usize)>,
 }
 
 thread_local! {
@@ -206,12 +209,22 @@ fn veriye(d: &Durum, i: usize) -> ParagrafVeri {
         None => (slint::Image::default(), 0.0, 0.0),
     };
     let g = ekle::gorunum(p.nesne.as_deref());
-    let (goruntu, metin_en, metin_boy, satirlar) = match d.dizimler.get(i).and_then(Option::as_ref) {
-        Some(z) => {
+    let mut hucreler = Vec::new();
+    let (goruntu, metin_en, metin_boy, satirlar) = match (d.dizimler.get(i).and_then(Option::as_ref), &p.tablo) {
+        (_, Some(t)) if p.blok == BlokTuru::Tablo => {
+            let y = cizelge::diz(t, metin_eni(p), d.yakinlik, d.ekran);
+            hucreler = y
+                .kutular
+                .iter()
+                .map(|k| HucreYeri { x: k.x, y: k.y, en: k.en, boy: k.boy, satir: k.satir as i32, hucre: k.hucre as i32 })
+                .collect();
+            (y.ciz(t), y.en, y.boy, Vec::new())
+        }
+        (Some(z), _) => {
             let satirlar = if p.tur == Tur::Blok { Vec::new() } else { z.satirlar().into_iter().map(|(y, boy)| SatirYeri { y, boy }).collect() };
             (z.ciz(), z.en, z.boy, satirlar)
         }
-        None => (slint::Image::default(), 0.0, 0.0, Vec::new()),
+        (None, _) => (slint::Image::default(), 0.0, 0.0, Vec::new()),
     };
     // Sürekli satır numaralamasında ilk numara: önceki satırlar + 1.
     let satir_ilk = 1 + d.paragraflar[..i].iter().zip(&d.dizimler).map(|(p, z)| tasarim::numarali_satir(p, z.as_ref())).sum::<i32>();
@@ -244,6 +257,7 @@ fn veriye(d: &Durum, i: usize) -> ParagrafVeri {
         girinti_sol: tasarim::etkin(p).0.max(0) as f32 / belge::TWIP,
         bosluk_once: tasarim::etkin(p).2 as f32 / belge::TWIP,
         bosluk_sonra: tasarim::etkin(p).3 as f32 / belge::TWIP,
+        hucreler: ModelRc::new(VecModel::from(hucreler)),
     }
 }
 
@@ -926,6 +940,7 @@ fn main() -> Result<(), slint::PlatformError> {
             alt: Bilgi::default(),
             sayfa: belge::Sayfa::default(),
             duzenlenen: None,
+            hucre: None,
             bul: bul::Bul::default(),
             sifre: dosya::Sifre::Yok,
             imzala: false,
@@ -951,6 +966,11 @@ fn main() -> Result<(), slint::PlatformError> {
     bagla!(on_cift_tik, |ui, i: i32, x: f32, y: f32| yazim::cift_tik(&ui, i, x, y));
     bagla!(on_sag_tik, |ui, i: i32, x: f32, y: f32| yazim::sag_tik(&ui, i, x, y));
     bagla!(on_tikla_satir, |ui, i: i32| yazim::tikla_satir(&ui, i));
+    bagla!(on_hucre_sec, |ui, i: i32, r: i32, k: i32| cizelge::sec(&ui, i, r, k));
+    bagla!(on_hucre_yaz, |ui, metin: SharedString| cizelge::yaz(&ui, &metin));
+    bagla!(on_hucre_bitir, |ui| cizelge::bitir(&ui));
+    bagla!(on_hucre_gec, |ui, ileri: bool| cizelge::gec(&ui, ileri));
+    bagla!(on_tablo, |ui, k: SharedString| cizelge::komut(&ui, &k));
     bagla!(on_sona_git, |ui| yazim::sona_git(&ui));
     bagla!(on_komut, |ui, k: SharedString| yazim::komut(&ui, &k));
     bagla!(on_olcek_degisti, |ui, _olcek: f32| olcegi_denetle(&ui));

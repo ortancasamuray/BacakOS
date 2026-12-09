@@ -102,6 +102,8 @@ pub enum BlokTuru {
     Resim,
     /// Şekil, grafik, denklem, form denetimi… ([`Nesne`]).
     Nesne,
+    /// Yazıt'ın düzenlediği tablo ([`crate::cizelge::Tablo`]).
+    Tablo,
 }
 
 impl BlokTuru {
@@ -112,6 +114,7 @@ impl BlokTuru {
             BlokTuru::Cizgi => 2,
             BlokTuru::Resim => 3,
             BlokTuru::Nesne => 4,
+            BlokTuru::Tablo => 5,
         }
     }
 
@@ -121,6 +124,7 @@ impl BlokTuru {
             2 => BlokTuru::Cizgi,
             3 => BlokTuru::Resim,
             4 => BlokTuru::Nesne,
+            5 => BlokTuru::Tablo,
             _ => BlokTuru::Genel,
         }
     }
@@ -349,6 +353,8 @@ pub struct Paragraf {
     /// ODT'den gelen, Yazıt'ın gösteremediği öğe (tablo, içindekiler,
     /// çizim): ODT'ye kaydederken olduğu gibi yazılır.
     pub odf: Option<Rc<OdfHam>>,
+    /// Düzenlenebilir tablo (blok `Tablo`).
+    pub tablo: Option<Rc<crate::cizelge::Tablo>>,
 }
 
 /// ODT'deki özgün öğe ve ihtiyaç duyduğu otomatik stiller, paket dosyaları.
@@ -604,6 +610,7 @@ impl Paragraf {
             BlokTuru::Cizgi => "Yatay çizgi",
             BlokTuru::Resim => "Resim",
             BlokTuru::Nesne => "Nesne",
+            BlokTuru::Tablo => "Tablo",
             BlokTuru::Genel => "Blok",
         };
         Paragraf {
@@ -682,6 +689,7 @@ impl Paragraf {
             aralik: if self.stil.baslik_mi() { Aralik::default() } else { self.aralik },
             yer_imleri: Vec::new(),
             odf: None,
+            tablo: None,
         }
     }
 }

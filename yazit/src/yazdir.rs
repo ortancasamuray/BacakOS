@@ -153,6 +153,18 @@ fn blok(p: &Paragraf, o: &Olcu, satir_sayaci: &mut i32) -> Blok {
     if p.tur == Tur::Blok && p.blok == BlokTuru::SayfaSonu {
         return Blok { tuval: Tuval::yeni(en_px, 0, 0), kesimler: Vec::new(), sayfa_sonu: true };
     }
+    if let (BlokTuru::Tablo, Some(t)) = (p.blok, &p.tablo) {
+        // Tablo satır aralarından bölünebilir.
+        let y = crate::cizelge::diz(t, o.alan, 1.0, S);
+        let (en, boy, v) = y.piksel(t, false);
+        let toplam = boy + (8.0 * S) as u32;
+        let mut tuval = Tuval::yeni(en_px, toplam, 0);
+        tuval.yapistir((en, boy, &v), (o.sol * S).round() as i32, 0, 0, boy, 255);
+        let mut kesimler: Vec<u32> = y.satir_kesimleri(t).iter().map(|k| k.round() as u32 + 1).filter(|k| *k > 0 && *k < toplam).collect();
+        kesimler.push(toplam);
+        kesimler.dedup();
+        return Blok { tuval, kesimler, sayfa_sonu: false };
+    }
     let kutulu = p.tur == Tur::Kilitli || (p.tur == Tur::Blok && p.blok == BlokTuru::Genel);
     let cizili = p.tur == Tur::Blok && p.blok != BlokTuru::Genel;
     let pay = if kutulu || cizili { 8.0 } else { 0.0 };

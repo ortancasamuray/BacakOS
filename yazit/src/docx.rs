@@ -322,6 +322,10 @@ pub fn oku_xml_ile(govde: &str, stiller: &str, bag: &Baglam) -> Result<Belge, Ha
             paragraflar.push(p);
         } else if w(c, "sectPr") && sira == cocuklar.len() - 1 {
             govde_son = ham.to_string();
+        } else if let Some(t) = w(c, "tbl").then(|| tablo_oku(*c, govde, &stil_adlari, bag)).flatten() {
+            let mut p = crate::cizelge::paragraf(t);
+            p.ozgun = vec![Rc::new(Ozgun { ham: ham.to_string(), onceki: std::mem::take(&mut gorunmez), ..Default::default() })];
+            paragraflar.push(p);
         } else if let Some((etiket, metin)) = blok_tanimi(*c) {
             let ozgun = Ozgun { ham: ham.to_string(), onceki: std::mem::take(&mut gorunmez), ..Default::default() };
             paragraflar.push(Paragraf {
@@ -684,6 +688,197 @@ fn blok_tanimi(n: Node) -> Option<(String, String)> {
         return Some(("Korunan içerik".into(), m));
     }
     None
+}
+
+/// Düzenlenebilir tablo: hücrelerde yalnız düz paragraflar varsa (iç içe
+/// tablo, içerik denetimi, resimli/korumalı paragraf yoksa).
+fn tablo_oku(tbl: Node, kaynak: &str, adlar: &HashMap<String, String>, bag: &Baglam) -> Option<crate::cizelge::Tablo> {
+    use crate::cizelge::{Birlesim, Hucre, Kenarlik, Satir, Tablo};
+    let mut t = Tablo::default();
+    let mut stilli = false;
+    let mut kenar: Option<Kenarlik> = None;
+    for c in tbl.children().filter(|c| c.is_element()) {
+        if w(&c, "tblPr") {
+            t.ozgun_pr = cocuk_listesi(c, kaynak);
+            stilli = cocuk(c, "tblStyle").is_some();
+            kenar = cocuk(c, "tblBorders").map(|b| {
+                let var = |ad: &str| cocuk(b, ad).and_then(|n| w_attr(&n, "val")).is_some_and(|v| !matches!(v, "nil" | "none"));
+                let dis = var("top") || var("bottom") || var("left") || var("start");
+                match (var("insideH"), var("insideV"), dis) {
+                    (true, true, _) => Kenarlik::Hepsi,
+                    (true, false, _) => Kenarlik::Yatay,
+                    (false, false, true) => Kenarlik::Dis,
+                    _ => Kenarlik::Yok,
+                }
+            });
+        } else if w(&c, "tblGrid") {
+            t.sutunlar = c.children().filter(|g| w(g, "gridCol")).map(|g| w_attr(&g, "w").and_then(|v| v.parse::<f32>().ok()).unwrap_or(1440.0).max(1.0) as u32).collect();
+        } else if w(&c, "tr") {
+            let mut satir = Satir::default();
+            for h in c.children().filter(|h| h.is_element()) {
+                if w(&h, "trPr") {
+                    satir.ozgun_pr = cocuk_listesi(h, kaynak);
+                } else if w(&h, "tblPrEx") {
+                    return None;
+                } else if w(&h, "tc") {
+                    let mut hucre = Hucre { yayilim: 1, ..Default::default() };
+                    for e in h.children().filter(|e| e.is_element()) {
+                        if w(&e, "tcPr") {
+                            hucre.ozgun_pr = cocuk_listesi(e, kaynak);
+                            hucre.yayilim = cocuk(e, "gridSpan").and_then(|g| w_attr(&g, "val")).and_then(|v| v.parse().ok()).unwrap_or(1).max(1);
+                            if let Some(v) = cocuk(e, "vMerge") {
+                                hucre.dikey = if w_attr(&v, "val") == Some("restart") { Birlesim::Bas } else { Birlesim::Devam };
+                            }
+                            if cocuk(e, "hMerge").is_some() {
+                                return None;
+                            }
+                            hucre.dolgu = cocuk(e, "shd").and_then(|d| w_attr(&d, "fill")).filter(|f| *f != "auto").and_then(onaltilik);
+                        } else if w(&e, "p") {
+                            let p = paragraf_oku(e, kaynak, adlar, bag);
+                            if !p.duz_mu() || p.buyuk != 0 {
+                                return None;
+                            }
+                            hucre.paragraflar.push(p);
+                        } else {
+                            return None;
+                        }
+                    }
+                    satir.hucreler.push(hucre);
+                } else {
+                    return None;
+                }
+            }
+            if satir.hucreler.is_empty() {
+                return None;
+            }
+            t.satirlar.push(satir);
+        } else if !matches!(c.tag_name().name(), "bookmarkStart" | "bookmarkEnd") {
+            return None;
+        }
+    }
+    if t.satirlar.is_empty() {
+        return None;
+    }
+    t.baslik = t.satirlar[0].ozgun_pr.iter().any(|(ad, x)| ad == "tblHeader" && !x.contains("w:val=\"0\"") && !x.contains("w:val=\"false\""));
+    t.kenarlik = kenar.unwrap_or(if stilli { Kenarlik::Hepsi } else { Kenarlik::Yok });
+    t.okunan_kenarlik = Some(t.kenarlik);
+    t.duzelt();
+    t.degisti = false;
+    Some(t)
+}
+
+const TBLPR_SIRA: &[&str] = &[
+    "tblStyle", "tblpPr", "tblOverlap", "bidiVisual", "tblStyleRowBandSize", "tblStyleColBandSize", "tblW", "jc",
+    "tblCellSpacing", "tblInd", "tblBorders", "shd", "tblLayout", "tblCellMar", "tblLook", "tblCaption", "tblDescription", "tblPrChange",
+];
+const TRPR_SIRA: &[&str] = &[
+    "cnfStyle", "divId", "gridBefore", "gridAfter", "wBefore", "wAfter", "cantSplit", "trHeight", "tblHeader", "tblCellSpacing", "jc",
+    "hidden", "ins", "del", "trPrChange",
+];
+const TCPR_SIRA: &[&str] = &[
+    "cnfStyle", "tcW", "gridSpan", "hMerge", "vMerge", "tcBorders", "shd", "noWrap", "tcMar", "textDirection", "tcFitText", "vAlign",
+    "hideMark", "headers", "cellIns", "cellDel", "cellMerge", "tcPrChange",
+];
+
+fn kenarlik_xml(k: crate::cizelge::Kenarlik) -> String {
+    use crate::cizelge::Kenarlik;
+    let (dis, ic_y, ic_d) = match k {
+        Kenarlik::Hepsi => (true, true, true),
+        Kenarlik::Dis => (true, false, false),
+        Kenarlik::Yatay => (true, true, false),
+        Kenarlik::Yok => (false, false, false),
+    };
+    let oge = |ad: &str, var: bool| {
+        if var {
+            format!(r#"<w:{ad} w:val="single" w:sz="4" w:space="0" w:color="auto"/>"#)
+        } else {
+            format!(r#"<w:{ad} w:val="nil"/>"#)
+        }
+    };
+    let yatay_dis = dis;
+    let dikey_dis = dis && k != Kenarlik::Yatay;
+    format!(
+        "<w:tblBorders>{}{}{}{}{}{}</w:tblBorders>",
+        oge("top", yatay_dis),
+        oge("left", dikey_dis),
+        oge("bottom", yatay_dis),
+        oge("right", dikey_dis),
+        oge("insideH", ic_y),
+        oge("insideV", ic_d)
+    )
+}
+
+fn liste_yaz(liste: &[(String, String)], x: &mut String) {
+    liste.iter().for_each(|(_, e)| x.push_str(e));
+}
+
+/// Tablonun `w:tbl` XML'i. Hücre paragrafları değişmediyse özgün XML'iyle.
+fn tablo_xml(t: &crate::cizelge::Tablo, ids: &mut StilKimlik, x: &mut String) {
+    use crate::cizelge::Birlesim;
+    x.push_str("<w:tbl><w:tblPr>");
+    let mut kaldir: Vec<&str> = Vec::new();
+    let mut ekle: Vec<(&str, String)> = Vec::new();
+    if t.ozgun_pr.is_empty() {
+        ekle.push(("tblW", r#"<w:tblW w:w="0" w:type="auto"/>"#.into()));
+        ekle.push(("tblLook", r#"<w:tblLook w:val="04A0" w:firstRow="1" w:lastRow="0" w:firstColumn="1" w:lastColumn="0" w:noHBand="0" w:noVBand="1"/>"#.into()));
+    }
+    if t.okunan_kenarlik != Some(t.kenarlik) {
+        kaldir.push("tblBorders");
+        ekle.push(("tblBorders", kenarlik_xml(t.kenarlik)));
+    }
+    liste_yaz(&ozellik_duzenle(&t.ozgun_pr, &kaldir, ekle, TBLPR_SIRA), x);
+    x.push_str("</w:tblPr><w:tblGrid>");
+    for w in &t.sutunlar {
+        x.push_str(&format!(r#"<w:gridCol w:w="{w}"/>"#));
+    }
+    x.push_str("</w:tblGrid>");
+    let mut kullanilan: HashSet<*const Ozgun> = HashSet::new();
+    for (r, satir) in t.satirlar.iter().enumerate() {
+        x.push_str("<w:tr>");
+        let baslik = t.baslik && r == 0;
+        let ekle_tr: Vec<(&str, String)> = if baslik { vec![("tblHeader", "<w:tblHeader/>".into())] } else { Vec::new() };
+        let trpr = ozellik_duzenle(&satir.ozgun_pr, &["tblHeader"], ekle_tr, TRPR_SIRA);
+        if !trpr.is_empty() {
+            x.push_str("<w:trPr>");
+            liste_yaz(&trpr, x);
+            x.push_str("</w:trPr>");
+        }
+        let baslar = t.baslangiclar(r);
+        for (k, h) in satir.hucreler.iter().enumerate() {
+            let c = baslar[k];
+            let en: u32 = t.sutunlar.iter().skip(c).take(h.yayilim.max(1) as usize).sum();
+            let mut ekle_tc: Vec<(&str, String)> = vec![("tcW", format!(r#"<w:tcW w:w="{en}" w:type="dxa"/>"#))];
+            if h.yayilim > 1 {
+                ekle_tc.push(("gridSpan", format!(r#"<w:gridSpan w:val="{}"/>"#, h.yayilim)));
+            }
+            match h.dikey {
+                Birlesim::Bas => ekle_tc.push(("vMerge", r#"<w:vMerge w:val="restart"/>"#.into())),
+                Birlesim::Devam => ekle_tc.push(("vMerge", "<w:vMerge/>".into())),
+                Birlesim::Yok => {}
+            }
+            if let Some(d) = h.dolgu {
+                ekle_tc.push(("shd", format!(r#"<w:shd w:val="clear" w:color="auto" w:fill="{d:06X}"/>"#)));
+            }
+            let tcpr = ozellik_duzenle(&h.ozgun_pr, &["tcW", "gridSpan", "hMerge", "vMerge", "shd"], ekle_tc, TCPR_SIRA);
+            x.push_str("<w:tc><w:tcPr>");
+            liste_yaz(&tcpr, x);
+            x.push_str("</w:tcPr>");
+            let bos = [crate::belge::Paragraf::default()];
+            let paragraflar: &[crate::belge::Paragraf] = if h.paragraflar.is_empty() || h.dikey == Birlesim::Devam { &bos } else { &h.paragraflar };
+            for p in paragraflar {
+                match p.ozgun.first() {
+                    Some(o) if p.imza() == o.imza && kullanilan.insert(imlec(o)) => {
+                        o.onceki.iter().for_each(|e| x.push_str(e));
+                        x.push_str(&o.ham);
+                    }
+                    o => paragraf_xml(p, o.map(|o| &**o), ids, false, x),
+                }
+            }
+            x.push_str("</w:tc>");
+        }
+        x.push_str("</w:tr>");
+    }
+    x.push_str("</w:tbl>");
 }
 
 /// Bloğun metni: paragraflar ve hücreler " · " ile, en çok ~300 karakter.
@@ -2114,6 +2309,9 @@ fn govde_ve_kimlikler(belge: &Belge, basvuru: &[(&str, Option<String>)]) -> (Str
     let mut ids = StilKimlik::standart();
     for p in &belge.paragraflar {
         match (p.tur, p.ozgun.first()) {
+            (Tur::Blok, _) if p.tablo.as_ref().is_some_and(|t| t.degisti || p.ozgun.is_empty()) => {
+                tablo_xml(p.tablo.as_deref().expect("tablo"), &mut ids, &mut x)
+            }
             // Yazıt'ın eklediği blok (resim, sayfa sonu…) kendi XML'iyle.
             (Tur::Blok, Some(o)) => x.push_str(&o.ham),
             (Tur::Blok, None) => {}
@@ -2154,7 +2352,7 @@ fn korumali_govde(belge: &Belge, k: &Kaynak, ids: &mut StilKimlik, basvuru: &[(&
         .iter()
         .map(|p| {
             let Some(o) = p.ozgun.first() else { return false };
-            let uygun = p.tur == Tur::Blok || p.imza() == o.imza;
+            let uygun = (p.tur == Tur::Blok && !p.tablo.as_ref().is_some_and(|t| t.degisti)) || (p.tur != Tur::Blok && p.imza() == o.imza);
             uygun && birebir_ozgun.insert(imlec(o))
         })
         .collect();
@@ -2177,7 +2375,9 @@ fn korumali_govde(belge: &Belge, k: &Kaynak, ids: &mut StilKimlik, basvuru: &[(&
             artik_yer_imi(ek, &mut x, true);
         }
         let Some(o) = p.ozgun.first() else {
-            if p.tur != Tur::Blok {
+            if let Some(t) = &p.tablo {
+                tablo_xml(t, ids, &mut x);
+            } else if p.tur != Tur::Blok {
                 paragraf_xml(p, None, ids, false, &mut x);
             }
             continue;
@@ -2187,6 +2387,9 @@ fn korumali_govde(belge: &Belge, k: &Kaynak, ids: &mut StilKimlik, basvuru: &[(&
             o.onceki.iter().for_each(|e| x.push_str(e));
             x.push_str(&o.on_ham);
             x.push_str(&o.ham);
+        } else if let Some(t) = &p.tablo {
+            artik_yer_imi(o, &mut x, false);
+            tablo_xml(t, ids, &mut x);
         } else if p.tur != Tur::Blok {
             let yer_imleri = artik_yer_imi(o, &mut x, false);
             paragraf_xml(p, Some(o), ids, yer_imleri, &mut x);
@@ -2591,6 +2794,83 @@ mod tests {
         let d = Document::parse(xml).unwrap();
         let body = d.descendants().find(|n| w(n, "body")).unwrap();
         body.children().filter(|c| c.is_element()).map(|c| xml[c.range()].to_string()).collect()
+    }
+
+    // ------------------------------------------------ tablo
+
+    const TABLO: &str = concat!(
+        r#"<w:tbl><w:tblPr><w:tblStyle w:val="TableGrid"/><w:tblW w:w="0" w:type="auto"/><w:tblLook w:val="04A0"/></w:tblPr>"#,
+        r#"<w:tblGrid><w:gridCol w:w="3000"/><w:gridCol w:w="3000"/><w:gridCol w:w="3000"/></w:tblGrid>"#,
+        r#"<w:tr><w:trPr><w:tblHeader/></w:trPr><w:tc><w:tcPr><w:tcW w:w="6000" w:type="dxa"/><w:gridSpan w:val="2"/><w:shd w:val="clear" w:color="auto" w:fill="FFF2CC"/></w:tcPr><w:p><w:r><w:rPr><w:b/></w:rPr><w:t>Ad</w:t></w:r></w:p></w:tc>"#,
+        r#"<w:tc><w:tcPr><w:tcW w:w="3000" w:type="dxa"/><w:vMerge w:val="restart"/><w:vAlign w:val="center"/></w:tcPr><w:p><w:r><w:t>Not</w:t></w:r></w:p></w:tc></w:tr>"#,
+        r#"<w:tr><w:tc><w:tcPr><w:tcW w:w="3000" w:type="dxa"/></w:tcPr><w:p><w:r><w:t>Ali</w:t></w:r></w:p></w:tc><w:tc><w:tcPr><w:tcW w:w="3000" w:type="dxa"/></w:tcPr><w:p><w:r><w:t>Veli</w:t></w:r></w:p></w:tc>"#,
+        r#"<w:tc><w:tcPr><w:tcW w:w="3000" w:type="dxa"/><w:vMerge/></w:tcPr><w:p/></w:tc></w:tr></w:tbl>"#,
+        r#"<w:p><w:r><w:t>Son</w:t></w:r></w:p>"#,
+    );
+
+    #[test]
+    fn tablo_okunur_degismeyen_birebir() {
+        use crate::cizelge::{Birlesim, Kenarlik};
+        let girdi = paket(TABLO, &[]);
+        let b = ac_bayt(girdi.clone());
+        let p = &b.paragraflar[0];
+        assert_eq!(p.blok, BlokTuru::Tablo);
+        let t = p.tablo.as_ref().unwrap();
+        assert_eq!(t.sutunlar, vec![3000; 3]);
+        assert!(t.baslik);
+        assert_eq!(t.kenarlik, Kenarlik::Hepsi);
+        assert_eq!((t.satirlar[0].hucreler[0].yayilim, t.satirlar[0].hucreler[0].dolgu), (2, Some(0xFFF2CC)));
+        assert_eq!(t.satirlar[0].hucreler[1].dikey, Birlesim::Bas);
+        assert_eq!(t.satirlar[1].hucreler[2].dikey, Birlesim::Devam);
+        assert_eq!(p.metin, "Ad · Not · Ali · Veli");
+        // Değişmeyen tablo özgün XML'iyle yazılır.
+        let cikti = kaydet_bayt(&b);
+        assert_eq!(govde_ogeleri(&parca_metin(&cikti, "word/document.xml"))[0], govde_ogeleri(&parca_metin(&girdi, "word/document.xml"))[0]);
+    }
+
+    #[test]
+    fn tablo_duzenlenip_yazilir() {
+        use crate::cizelge::{Birlesim, Kenarlik};
+        let mut b = ac_bayt(paket(TABLO, &[]));
+        let mut t = b.paragraflar[0].tablo.as_deref().cloned().unwrap();
+        assert!(t.hucre_metni_koy(1, 0, "Ayşe\nYılmaz"));
+        t.satir_ekle(1, true);
+        t.kenarlik_koy(Kenarlik::Yatay);
+        crate::cizelge::guncelle(&mut b.paragraflar[0], t);
+        let cikti = kaydet_bayt(&b);
+        let xml = parca_metin(&cikti, "word/document.xml");
+        assert!(xml.contains(r#"<w:insideV w:val="nil"/>"#), "{xml}");
+        assert!(xml.contains("<w:vAlign w:val=\"center\"/>"), "bilinmeyen hücre özelliği korunur");
+        assert!(xml.contains("<w:b/>"), "dokunulmayan hücre birebir");
+        let b2 = ac_bayt(cikti);
+        let t2 = b2.paragraflar[0].tablo.as_ref().unwrap();
+        assert_eq!(t2.satirlar.len(), 3);
+        assert_eq!(t2.kenarlik, Kenarlik::Yatay);
+        assert_eq!(t2.hucre(1, 0).unwrap().metin(), "Ayşe\nYılmaz");
+        // Alta eklenen satır dikey birleşime katıldı.
+        assert_eq!(t2.satirlar[2].hucreler[2].dikey, Birlesim::Devam);
+        assert!(t2.baslik);
+        assert_eq!(b2.paragraflar[1].metin, "Son");
+    }
+
+    #[test]
+    fn yeni_tablo_yeni_belgede() {
+        let mut t = crate::cizelge::Tablo::yeni(2, 2, 6000);
+        t.hucre_metni_koy(0, 0, "x");
+        t.birlestir_sag(1, 0);
+        let b = Belge::yeni(vec![crate::cizelge::paragraf(t), Paragraf::yeni("son")]);
+        let b2 = ac_bayt(kaydet_bayt(&b));
+        let t2 = b2.paragraflar[0].tablo.as_ref().unwrap();
+        assert_eq!(t2.satirlar[1].hucreler.len(), 1);
+        assert_eq!(t2.satirlar[1].hucreler[0].yayilim, 2);
+        assert_eq!(t2.hucre(0, 0).unwrap().metin(), "x");
+    }
+
+    #[test]
+    fn karmasik_tablo_korunur() {
+        let ic_ice = r#"<w:tbl><w:tr><w:tc><w:tbl><w:tr><w:tc><w:p/></w:tc></w:tr></w:tbl><w:p/></w:tc></w:tr></w:tbl>"#;
+        let b = ac_bayt(paket(ic_ice, &[]));
+        assert_eq!(b.paragraflar[0].blok, BlokTuru::Genel);
     }
 
     const ZENGIN: &str = concat!(
@@ -3002,7 +3282,7 @@ mod tests {
 
     fn eklenen_bloklar_dogrula(cikti: &[u8]) {
         let b = ac_bayt(cikti.to_vec());
-        let bloklar: Vec<_> = b.paragraflar.iter().filter(|p| p.blok != BlokTuru::Genel).map(|p| p.blok).collect();
+        let bloklar: Vec<_> = b.paragraflar.iter().filter(|p| !matches!(p.blok, BlokTuru::Genel | BlokTuru::Tablo)).map(|p| p.blok).collect();
         assert_eq!(bloklar, [BlokTuru::Resim, BlokTuru::SayfaSonu, BlokTuru::Cizgi]);
         let r = b.paragraflar.iter().find_map(|p| p.resim.clone()).unwrap();
         assert_eq!((r.veri.as_slice(), r.en.round(), r.boy.round()), (PNG, 200.0, 100.0));
