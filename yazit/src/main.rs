@@ -4,6 +4,7 @@ mod ayarlar;
 mod belge;
 mod cizelge;
 mod sayfala;
+mod izleme;
 mod denklem;
 mod docx;
 mod odt;
@@ -83,6 +84,7 @@ struct Anlik {
     sayfa: belge::Sayfa,
     ust: Bilgi,
     alt: Bilgi,
+    yorumlar: Vec<belge::Yorum>,
     imlec: Konum,
     capa: Konum,
 }
@@ -139,6 +141,15 @@ struct Durum {
     /// Word belge koruması (varsa belge salt okunur).
     koruma: Option<ofis_sifre::Koruma>,
     koruma_degisti: bool,
+    /// Değişiklik izleme açık.
+    izle: bool,
+    /// Değişikliklerin ve yorumların yazarı.
+    yazar: String,
+    /// Bu izleme oturumunun (ekleme, silme) izleri: ardışık yazılanlar birleşsin.
+    oturum_izi: Option<(Rc<belge::Iz>, Rc<belge::Iz>)>,
+    yorumlar: Vec<belge::Yorum>,
+    yorum_secili: Option<u32>,
+    yorum_goster: bool,
     /// Kaydedilmemiş değişiklik sorusu hangi bölüm için.
     soru_tur: sekme::Tur,
     /// Seçili tablo hücresi: (paragraf, satır, hücre).
@@ -416,6 +427,7 @@ fn belge_al() -> Belge {
     b.kaynak = durum(|d| d.kaynak.clone());
     (b.ust, b.alt, b.sayfa) = durum(|d| (d.ust.clone(), d.alt.clone(), d.sayfa.clone()));
     (b.koruma, b.koruma_degisti) = durum(|d| (d.koruma.clone(), d.koruma_degisti));
+    (b.yorumlar, b.izle) = durum(|d| (d.yorumlar.clone(), d.izle));
     b
 }
 
@@ -483,6 +495,10 @@ fn belge_yukle(ui: &Uygulama, belge: Belge, yol: Option<PathBuf>) {
         d.sayfa = belge.sayfa.clone();
         d.koruma = belge.koruma.clone();
         d.koruma_degisti = false;
+        d.yorumlar = belge.yorumlar.clone();
+        d.izle = belge.izle;
+        d.oturum_izi = None;
+        d.yorum_secili = None;
         d.sifre = dosya::Sifre::Yok;
         d.imzala = false;
         d.imlec = Konum::default();
@@ -493,6 +509,7 @@ fn belge_yukle(ui: &Uygulama, belge: Belge, yol: Option<PathBuf>) {
         d.yazi_bicimi = None;
     });
     ekle::bilgileri_goster(ui);
+    izleme::goster(ui);
     // Yazı alanı önce: paragraflar doğru enle dizilsin.
     tasarim::goster(ui);
     hepsini_koy(belge.paragraflar.clone());
@@ -950,6 +967,12 @@ fn main() -> Result<(), slint::PlatformError> {
             imzala: false,
             koruma: None,
             koruma_degisti: false,
+            izle: false,
+            yazar: izleme::varsayilan_yazar(),
+            oturum_izi: None,
+            yorumlar: Vec::new(),
+            yorum_secili: None,
+            yorum_goster: true,
             soru_tur: sekme::Tur::Metin,
         })
     });
@@ -999,6 +1022,8 @@ fn main() -> Result<(), slint::PlatformError> {
         sayfala::iste();
     });
     sayfala::kur(&ui);
+    bagla!(on_izleme, |ui, k: SharedString| izleme::komut(&ui, &k));
+    izleme::goster(&ui);
     cizim::kur(&ui);
     bagla!(on_tasarim, |ui, tur: SharedString, deger: i32| tasarim::uygula(&ui, &tur, deger));
     bagla!(on_bul_ac, |ui| bul::ac(&ui));

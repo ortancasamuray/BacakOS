@@ -165,7 +165,15 @@ pub(crate) fn konum() -> (Konum, Konum) {
 // ---------------------------------------------------------------- geri alma
 
 fn anlik(d: &crate::Durum) -> Anlik {
-    Anlik { paragraflar: d.paragraflar.clone(), sayfa: d.sayfa.clone(), ust: d.ust.clone(), alt: d.alt.clone(), imlec: d.imlec, capa: d.capa }
+    Anlik {
+        paragraflar: d.paragraflar.clone(),
+        sayfa: d.sayfa.clone(),
+        ust: d.ust.clone(),
+        alt: d.alt.clone(),
+        yorumlar: d.yorumlar.clone(),
+        imlec: d.imlec,
+        capa: d.capa,
+    }
 }
 
 const GERI_SINIRI: usize = 200;
@@ -205,8 +213,10 @@ fn anliga_don(ui: &Uygulama, a: Anlik) {
         d.ust = a.ust.clone();
         d.alt = a.alt.clone();
         d.sayfa = a.sayfa.clone();
+        d.yorumlar = a.yorumlar.clone();
     });
     crate::tasarim::goster(ui);
+    crate::izleme::kartlari_guncelle(ui);
     fark_koy(a.paragraflar);
     durum(|d| {
         d.imlec = a.imlec;
@@ -614,7 +624,7 @@ pub(crate) fn bitti(ui: &Uygulama, yazi: bool) {
 }
 
 /// `bas..=son` paragraflarını `yeniler` ile değiştirir.
-fn aralik_degistir(bas: usize, son: usize, yeniler: Vec<Paragraf>) {
+pub(crate) fn aralik_degistir(bas: usize, son: usize, yeniler: Vec<Paragraf>) {
     let ortak = (son + 1 - bas).min(yeniler.len());
     let mut it = yeniler.into_iter();
     for k in 0..ortak {
@@ -637,6 +647,14 @@ fn secimi_sil_ic(ui: &Uygulama) -> bool {
     let (a, b) = sirala(i, c);
     if a == b {
         return false;
+    }
+    if let Some((_, silme)) = crate::izleme::izler() {
+        let imlec = crate::izleme::secimi_isaretle(a, b, &silme);
+        durum(|d| {
+            d.imlec = imlec;
+            d.capa = imlec;
+        });
+        return true;
     }
     let (ilk, son) = (satir(a.p as i32).map(|x| x.1).unwrap_or_default(), satir(b.p as i32).map(|x| x.1).unwrap_or_default());
     if a.p == b.p {
@@ -735,12 +753,13 @@ pub fn metin_koy(ui: &Uygulama, metin: &str, satirlar: bool, korumalida_yeni: bo
         b = 0;
         araya(i, p.clone());
     }
-    let bicim = durum(|d| d.yazi_bicimi.take()).unwrap_or_else(|| p.yazma_bicimi(b));
+    let bicim = crate::izleme::yazma_bicimi(durum(|d| d.yazi_bicimi.take()).unwrap_or_else(|| p.yazma_bicimi(b)));
     let mut onceki: Vec<Paragraf> = Vec::new();
     let parcalar: Vec<&str> = if satirlar { metin.split('\n').collect() } else { vec![metin.as_str()] };
     for (n, parca) in parcalar.iter().enumerate() {
         if n > 0 {
-            let (ilk, ikinci) = belge::bol(&p, b);
+            let (mut ilk, ikinci) = belge::bol(&p, b);
+            ilk.isaret = crate::izleme::izler().map(|(e, _)| e).or(ilk.isaret);
             onceki.push(ilk);
             p = ikinci;
             b = 0;
@@ -774,6 +793,11 @@ pub fn yaz(ui: &Uygulama, metin: &str) {
 
 /// Biçimli paragraf parçalarını imlece koyar (Yazıt içi yapıştırma).
 fn parcalari_koy(ui: &Uygulama, parcalar: Vec<Paragraf>) {
+    if crate::izleme::izler().is_some() {
+        // İzlemede yapıştırılan metin "eklendi" olarak girer.
+        let duz = parcalar.iter().map(|p| p.metin.as_str()).collect::<Vec<_>>().join("\n");
+        return metin_koy(ui, &duz, true, false);
+    }
     let sildi = secimi_sil_ic(ui);
     let (k, _) = konum();
     let Some((mut i, mut p)) = satir(k.p as i32) else { return };
@@ -832,7 +856,11 @@ fn enter(ui: &Uygulama) {
         });
         return bitti(ui, false);
     }
-    let (ilk, mut ikinci) = belge::bol(&p, k.b);
+    let (mut ilk, mut ikinci) = belge::bol(&p, k.b);
+    if let Some((ekleme, _)) = crate::izleme::izler() {
+        // İzlenen yeni paragraf sonu.
+        ilk.isaret = Some(ekleme);
+    }
     if let Some(bc) = durum(|d| d.yazi_bicimi.clone()).filter(|_| ikinci.metin.is_empty()) {
         ikinci.dilimler = vec![belge::Dilim { uzunluk: 0, bicim: bc }];
     }
@@ -849,6 +877,9 @@ fn enter(ui: &Uygulama) {
 fn geri_sil(ui: &Uygulama, ctrl: bool) {
     if secimi_sil_ic(ui) {
         return bitti(ui, false);
+    }
+    if crate::izleme::karakter_isaretle(ui, true, ctrl) {
+        return;
     }
     let (k, _) = konum();
     let Some((i, mut p)) = satir(k.p as i32) else { return };
@@ -880,6 +911,9 @@ fn geri_sil(ui: &Uygulama, ctrl: bool) {
 fn ileri_sil(ui: &Uygulama, ctrl: bool) {
     if secimi_sil_ic(ui) {
         return bitti(ui, false);
+    }
+    if crate::izleme::karakter_isaretle(ui, false, ctrl) {
+        return;
     }
     let (k, _) = konum();
     let Some((i, mut p)) = satir(k.p as i32) else { return };
@@ -992,11 +1026,13 @@ pub fn bicimle(ui: &Uygulama, tur: &str, deger: i32) {
                 if !p.duz_mu() {
                     continue;
                 }
+                crate::izleme::paragraf_degisecek(&mut p);
                 if tur == "stil" {
                     p.stil = yeni_stil;
                 } else {
                     p.hiza = belge::Hiza::sira_ile(deger);
                 }
+                crate::izleme::paragraf_degisti(&mut p);
                 koy(k, p);
             }
             bitti(ui, false);
@@ -1037,7 +1073,7 @@ pub fn bicimle(ui: &Uygulama, tur: &str, deger: i32) {
                     continue;
                 }
                 let stil = p.stil;
-                p.bicim_uygula(r, &|bc| ayarla(bc, !hepsi, stil));
+                crate::izleme::bicim_degistir(&mut p, r, &|bc| ayarla(bc, !hepsi, stil));
                 koy(k, p);
             }
             bitti(ui, false);

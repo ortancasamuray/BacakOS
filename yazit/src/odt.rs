@@ -380,6 +380,27 @@ struct Okuyucu<'a> {
     turler: HashMap<String, String>,
     kaynak: &'a str,
     resim_sira: u32,
+    iz: IzDurumu,
+}
+
+/// Okurken izlenen değişiklikler ve yorumlar.
+#[derive(Default)]
+struct IzDurumu {
+    /// text:changed-region kimliği → (tür, iz, silinen metin).
+    bolgeler: HashMap<String, (Option<crate::belge::IzTuru>, Rc<crate::belge::Iz>, String)>,
+    /// Açık eklemeler (change-start … change-end).
+    acik: Vec<(String, Rc<crate::belge::Iz>)>,
+    /// Açık biçim değişiklikleri.
+    acik_bicim: Vec<(String, Rc<crate::belge::Iz>)>,
+    yorumlar: Vec<crate::belge::Yorum>,
+    /// office:name → yorum kimliği.
+    adlar: HashMap<String, u32>,
+    /// Aralıklı açık yorum (annotation … annotation-end).
+    acik_yorum: Option<(String, u32)>,
+    /// Aralıksız yorum: ardından gelen yazıya bağlanır.
+    nokta_yorum: Option<u32>,
+    /// Yanıt → üstünün adı (üst yanıttan sonra da gelebilir).
+    ust_adlari: Vec<(u32, String)>,
 }
 
 /// Paragraf içeriğini toplarken.
@@ -431,6 +452,85 @@ fn duz_metin(n: Node) -> String {
 }
 
 impl<'a> Okuyucu<'a> {
+    /// Yazının etkin biçimi: açık ekleme, biçim değişikliği ve yorum.
+    fn etkin(&mut self, b: &Bicim) -> Bicim {
+        let mut e = b.clone();
+        if let Some((_, iz)) = self.iz.acik.last() {
+            e.iz = Some(iz.clone());
+        }
+        if let Some((_, iz)) = self.iz.acik_bicim.last() {
+            // ODF önceki biçimi saklamaz: ret biçimi değiştirmez.
+            e.bicim_izi = Some(Rc::new(crate::belge::BicimIzi { yazar: iz.yazar.clone(), tarih: iz.tarih.clone(), onceki: b.temiz() }));
+        }
+        e.yorum = self.iz.acik_yorum.as_ref().map(|(_, k)| *k).or_else(|| self.iz.nokta_yorum.take());
+        e
+    }
+
+    /// text:tracked-changes bölgeleri.
+    fn degisiklikleri_oku(&mut self, n: Node) {
+        for bolge in n.children().filter(|c| c.has_tag_name((TEXT, "changed-region"))) {
+            let Some(id) = bolge.attribute((TEXT, "id")).or_else(|| bolge.attribute(("http://www.w3.org/XML/1998/namespace", "id"))) else { continue };
+            let Some(oge) = bolge.children().find(|c| c.is_element()) else { continue };
+            let tur = match oge.tag_name().name() {
+                "insertion" => Some(crate::belge::IzTuru::Ekleme),
+                "deletion" => Some(crate::belge::IzTuru::Silme),
+                "format-change" => None,
+                _ => continue,
+            };
+            let bilgi = oge.children().find(|c| c.has_tag_name((OFFICE, "change-info")));
+            let alan = |ad: &str| bilgi.and_then(|b| b.children().find(|c| c.tag_name().name() == ad)).map(duz_metin).unwrap_or_default();
+            let mut tarih = alan("date");
+            if !tarih.is_empty() && !tarih.ends_with('Z') && !tarih[10.min(tarih.len())..].contains(['+', '-']) {
+                tarih.push('Z');
+            }
+            let silinen: String = oge.children().filter(|c| ozel_mi(c, TEXT, "p") || ozel_mi(c, TEXT, "h")).map(duz_metin).collect();
+            let iz = crate::belge::Iz::yeni(tur.unwrap_or(crate::belge::IzTuru::Ekleme), &alan("creator"), &tarih);
+            self.iz.bolgeler.insert(id.to_string(), (tur, iz, silinen));
+        }
+    }
+
+    /// office:annotation: yorum ya da yanıt.
+    fn yorum_oku(&mut self, c: Node) {
+        const LOEXT: &str = "urn:org:documentfoundation:names:experimental:office:xmlns:loext:1.0";
+        let alan = |ad: &str| c.children().find(|d| d.tag_name().name() == ad).map(duz_metin).unwrap_or_default();
+        let metin = c.children().filter(|d| ozel_mi(d, TEXT, "p") || ozel_mi(d, TEXT, "h")).map(duz_metin).collect::<Vec<_>>().join("\n");
+        let kimlik = self.iz.yorumlar.iter().map(|y| y.kimlik + 1).max().unwrap_or(0);
+        let ad = c.attribute((OFFICE, "name")).map(str::to_string);
+        let ust_adi = c.attribute((LOEXT, "parent-name")).map(str::to_string);
+        let mut tarih = alan("date");
+        if !tarih.is_empty() && !tarih.ends_with('Z') {
+            tarih.push('Z');
+        }
+        let yazar = alan("creator");
+        let bas_harf = {
+            let b = alan("creator-initials");
+            if b.is_empty() { yazar.split_whitespace().filter_map(|k| k.chars().next()).flat_map(char::to_uppercase).take(3).collect() } else { b }
+        };
+        self.iz.yorumlar.push(crate::belge::Yorum {
+            kimlik,
+            yazar,
+            bas_harf,
+            tarih,
+            metin,
+            cozuldu: c.attribute((LOEXT, "resolved")) == Some("true"),
+            ..Default::default()
+        });
+        if let Some(a) = &ad {
+            self.iz.adlar.insert(a.clone(), kimlik);
+        }
+        if let Some(u) = ust_adi {
+            self.iz.ust_adlari.push((kimlik, u));
+            return;
+        }
+        let aralikli = ad.as_ref().is_some_and(|a| {
+            c.document().descendants().any(|d| ozel_mi(&d, OFFICE, "annotation-end") && d.attribute((OFFICE, "name")) == Some(a.as_str()))
+        });
+        match ad {
+            Some(a) if aralikli => self.iz.acik_yorum = Some((a, kimlik)),
+            _ => self.iz.nokta_yorum = Some(kimlik),
+        }
+    }
+
     /// Satır içi öğeleri gezer.
     fn icerik(&mut self, n: Node, b: &Bicim, stil: Stil, t: &mut Toplanan) {
         for c in n.children() {
@@ -447,7 +547,7 @@ impl<'a> Okuyucu<'a> {
                     onceki_bosluk = ch == ' ';
                     s.push(ch);
                 }
-                t.ekle(&s, b);
+                t.ekle(&s, &self.etkin(b));
                 continue;
             }
             if !c.is_element() {
@@ -459,10 +559,10 @@ impl<'a> Okuyucu<'a> {
                 match ad {
                     "s" => {
                         let k = c.attribute((TEXT, "c")).and_then(|v| v.parse().ok()).unwrap_or(1usize);
-                        t.ekle(&" ".repeat(k.min(1000)), b);
+                        t.ekle(&" ".repeat(k.min(1000)), &self.etkin(b));
                     }
-                    "tab" => t.ekle("\t", b),
-                    "line-break" => t.ekle("\n", b),
+                    "tab" => t.ekle("\t", &self.etkin(b)),
+                    "line-break" => t.ekle("\n", &self.etkin(b)),
                     "span" => {
                         let mut yb = b.clone();
                         if let Some(sa) = c.attribute((TEXT, "style-name")) {
@@ -489,26 +589,48 @@ impl<'a> Okuyucu<'a> {
                         let mut yb = b.clone();
                         yb.dikey = Dikey::Ust;
                         yb.alan = Some(Alan::yeni(AlanTuru::Not(Not { son, metin, ..Default::default() })));
-                        t.ekle(&no, &yb);
+                        t.ekle(&no, &self.etkin(&yb));
                     }
                     "sequence" => {
                         let mut yb = b.clone();
                         let etiket = c.attribute((TEXT, "name")).unwrap_or("Şekil").to_string();
                         yb.alan = Some(Alan::yeni(AlanTuru::Sira { etiket, kod: String::new() }));
-                        t.ekle(&duz_metin(c), &yb);
+                        t.ekle(&duz_metin(c), &self.etkin(&yb));
                     }
                     "bookmark-ref" | "reference-ref" | "sequence-ref" => {
                         let mut yb = b.clone();
                         let yer_imi = c.attribute((TEXT, "ref-name")).unwrap_or("").to_string();
                         yb.alan = Some(Alan::yeni(AlanTuru::Basvuru { yer_imi, kod: String::new() }));
-                        t.ekle(&duz_metin(c), &yb);
+                        t.ekle(&duz_metin(c), &self.etkin(&yb));
                     }
                     "bookmark" | "bookmark-start" => {
                         if let Some(a) = c.attribute((TEXT, "name")) {
                             t.yer_imleri.push(a.to_string());
                         }
                     }
-                    "bookmark-end" | "soft-page-break" | "change-start" | "change-end" | "change" | "reference-mark-end" => {}
+                    "change-start" => {
+                        let id = c.attribute((TEXT, "change-id")).unwrap_or("").to_string();
+                        match self.iz.bolgeler.get(&id).cloned() {
+                            Some((Some(crate::belge::IzTuru::Ekleme), iz, _)) => self.iz.acik.push((id, iz)),
+                            Some((None, iz, _)) => self.iz.acik_bicim.push((id, iz)),
+                            _ => {}
+                        }
+                    }
+                    "change-end" => {
+                        let id = c.attribute((TEXT, "change-id")).unwrap_or("");
+                        self.iz.acik.retain(|(k, _)| k != id);
+                        self.iz.acik_bicim.retain(|(k, _)| k != id);
+                    }
+                    "change" => {
+                        let id = c.attribute((TEXT, "change-id")).unwrap_or("");
+                        if let Some((Some(crate::belge::IzTuru::Silme), iz, metin)) = self.iz.bolgeler.get(id).cloned() {
+                            let mut yb = b.clone();
+                            yb.iz = Some(iz);
+                            yb.yorum = self.iz.acik_yorum.as_ref().map(|(_, k)| *k);
+                            t.ekle(&metin, &yb);
+                        }
+                    }
+                    "bookmark-end" | "soft-page-break" | "reference-mark-end" => {}
                     _ => self.icerik(c, b, stil, t),
                 }
             } else if ns == Some(DRAW) && ad == "frame" && c.children().any(|d| d.has_tag_name((DRAW, "image"))) {
@@ -519,6 +641,12 @@ impl<'a> Okuyucu<'a> {
             } else if ns == Some(DRAW) {
                 self.cizim(c, t);
             } else if ns == Some(OFFICE) && ad == "annotation" {
+                self.yorum_oku(c);
+            } else if ns == Some(OFFICE) && ad == "annotation-end" {
+                let ad = c.attribute((OFFICE, "name")).unwrap_or("");
+                if self.iz.acik_yorum.as_ref().is_some_and(|(a, _)| a == ad) {
+                    self.iz.acik_yorum = None;
+                }
             } else {
                 self.icerik(c, b, stil, t);
             }
@@ -744,6 +872,8 @@ impl<'a> Okuyucu<'a> {
             t.dilimler.push(Dilim { uzunluk: 0, bicim: taban });
         }
         let mut p = Paragraf { metin: t.metin, stil, hiza, dilimler: t.dilimler, aralik, yer_imleri: t.yer_imleri, murekkep: t.murekkep, ..Default::default() };
+        // Paragraf sonunda açık kalan ekleme: paragraf sonu da eklenmiş.
+        p.isaret = self.iz.acik.last().map(|(_, iz)| iz.clone());
         p.duzelt();
         // Büyük harf (drop cap): ilk harf(ler) ayrılır.
         if let Some(uzunluk) = self.st.zincir("paragraph", stil_adi).iter().find_map(|(_, b)| b.damla.clone()) {
@@ -1114,17 +1244,29 @@ pub fn oku<R: Read + Seek>(okuyucu: R) -> Result<Belge, Hata> {
         }
     }
 
-    let mut ok = Okuyucu { st, dosyalar: &dosyalar, turler, kaynak: &icerik, resim_sira: 0 };
+    let mut ok = Okuyucu { st, dosyalar: &dosyalar, turler, kaynak: &icerik, resim_sira: 0, iz: IzDurumu::default() };
     let govde = icerik_doc
         .root_element()
         .descendants()
         .find(|n| n.has_tag_name((OFFICE, "text")))
         .ok_or_else(|| Hata::Bicim("Bu bir metin belgesi değil (office:text yok).".into()))?;
+    let izler = govde.children().find(|c| c.has_tag_name((TEXT, "tracked-changes")));
+    if let Some(n) = izler {
+        ok.degisiklikleri_oku(n);
+    }
     let mut paragraflar = Vec::new();
     for c in govde.children() {
         ok.govde_ogesi(c, &mut paragraflar);
     }
     let mut belge = Belge::yeni(paragraflar);
+    belge.izle = izler.is_some_and(|n| n.attribute((TEXT, "track-changes")) != Some("false"));
+    belge.yorumlar = std::mem::take(&mut ok.iz.yorumlar);
+    for (kimlik, ad) in std::mem::take(&mut ok.iz.ust_adlari) {
+        let ust = ok.iz.adlar.get(&ad).copied().filter(|u| *u != kimlik);
+        if let Some(y) = belge.yorumlar.iter_mut().find(|y| y.kimlik == kimlik) {
+            y.ust = ust;
+        }
+    }
 
     // Sayfa düzeni, üst/alt bilgi: ilk ana sayfa.
     if let Some(d) = &stil_doc {
@@ -1149,7 +1291,7 @@ pub fn oku<R: Read + Seek>(okuyucu: R) -> Result<Belge, Hata> {
             for c in d.root_element().children().filter(|c| c.is_element()) {
                 bst.oku(c, &stiller, c.has_tag_name((OFFICE, "automatic-styles")));
             }
-            let mut bo = Okuyucu { st: bst, dosyalar: &dosyalar, turler: ok.turler.clone(), kaynak: &stiller, resim_sira: 0 };
+            let mut bo = Okuyucu { st: bst, dosyalar: &dosyalar, turler: ok.turler.clone(), kaynak: &stiller, resim_sira: 0, iz: IzDurumu::default() };
             if let Some(u) = ana.children().find(|c| c.has_tag_name((STYLE, "header"))) {
                 belge.ust = bilgi_oku(&mut bo, u);
             }
@@ -1219,6 +1361,21 @@ struct Yazici<'a> {
     diziler: Vec<String>,
     /// Kaydedilemeyen içerik (uyarı için).
     kayip: HashSet<&'static str>,
+    /// İzlenen değişikliklerin bölgeleri (text:changed-region).
+    degisiklikler: Vec<String>,
+    /// Yazılan yorumlar (annotation adı tekrarlanmasın).
+    yorum_yazilan: HashSet<u32>,
+    /// Eklenen paragraf sonunun bitişi: sonraki paragrafın başında yazılır.
+    bekleyen_son: Option<usize>,
+}
+
+fn degisiklik_bilgisi(iz: &crate::belge::Iz) -> String {
+    bilgi(&iz.yazar, &iz.tarih)
+}
+
+fn bilgi(yazar: &str, tarih: &str) -> String {
+    let tarih = if tarih.is_empty() { "1970-01-01T00:00:00".to_string() } else { tarih.trim_end_matches('Z').to_string() };
+    format!("<office:change-info><dc:creator>{}</dc:creator><dc:date>{}</dc:date></office:change-info>", kacir(yazar), kacir(&tarih))
 }
 
 fn sayfa_sonu_stili() -> &'static str {
@@ -1404,14 +1561,52 @@ impl<'a> Yazici<'a> {
         x.push_str("</text:note-body></text:note>");
     }
 
+    /// Biçim değişikliği bölgesi; numarası döner.
+    fn bicim_bolgesi(&mut self, yazar: &str, tarih: &str) -> usize {
+        let no = self.degisiklikler.len() + 1;
+        self.degisiklikler.push(format!(
+            r#"<text:changed-region xml:id="ct{no}" text:id="ct{no}"><text:format-change>{}</text:format-change></text:changed-region>"#,
+            bilgi(yazar, tarih)
+        ));
+        no
+    }
+
     fn satirlar_yaz(&mut self, p: &Paragraf, x: &mut String) {
+        if let Some(no) = self.bekleyen_son.take() {
+            x.push_str(&format!(r#"<text:change-end text:change-id="ct{no}"/>"#));
+        }
+        let par_bicimi = p.par_izi.as_ref().map(|iz| self.bicim_bolgesi(&iz.yazar, &iz.tarih));
+        if let Some(no) = par_bicimi {
+            x.push_str(&format!(r#"<text:change-start text:change-id="ct{no}"/>"#));
+        }
+        self.satirlar_yaz_ic(p, x);
+        if let Some(no) = par_bicimi {
+            x.push_str(&format!(r#"<text:change-end text:change-id="ct{no}"/>"#));
+        }
+        if let Some(iz) = p.isaret.as_ref().filter(|i| i.tur == crate::belge::IzTuru::Ekleme) {
+            // Eklenen paragraf sonu: bu paragrafın sonundan sonrakinin başına.
+            let no = self.degisiklikler.len() + 1;
+            self.degisiklikler.push(format!(
+                r#"<text:changed-region xml:id="ct{no}" text:id="ct{no}"><text:insertion>{}</text:insertion></text:changed-region>"#,
+                degisiklik_bilgisi(iz)
+            ));
+            x.push_str(&format!(r#"<text:change-start text:change-id="ct{no}"/>"#));
+            self.bekleyen_son = Some(no);
+        }
+    }
+
+    fn satirlar_yaz_ic(&mut self, p: &Paragraf, x: &mut String) {
         let mut onceki = false;
         if !p.harf.is_empty() {
             Self::metin_yaz(&p.harf, x, &mut onceki);
         }
+        let mut acik_yorum: Option<u32> = None;
         for (r, b) in p.araliklar() {
             if r.is_empty() {
                 continue;
+            }
+            if acik_yorum.is_some() && b.yorum != acik_yorum {
+                x.push_str(&format!(r#"<office:annotation-end office:name="yz{}"/>"#, acik_yorum.take().unwrap_or_default()));
             }
             let parca = &p.metin[r];
             if let Some(a) = &b.alan {
@@ -1437,6 +1632,70 @@ impl<'a> Yazici<'a> {
                     }
                 }
             }
+            // Yorum: aralığın başında not, paragraftaki son parçasında bitiş.
+            let yorum = b.yorum.and_then(|k| self.belge.yorumlar.iter().find(|y| y.kimlik == k));
+            if let Some(y) = yorum {
+                if self.yorum_yazilan.insert(y.kimlik) {
+                    acik_yorum = Some(y.kimlik);
+                    x.push_str(&format!(
+                        r#"<office:annotation office:name="yz{}"{}><dc:creator>{}</dc:creator><dc:date>{}</dc:date>"#,
+                        y.kimlik,
+                        if y.cozuldu { r#" loext:resolved="true""# } else { "" },
+                        kacir(&y.yazar),
+                        kacir(y.tarih.trim_end_matches('Z'))
+                    ));
+                    for satir in y.metin.split('\n') {
+                        x.push_str(&format!("<text:p>{}</text:p>", kacir(satir)));
+                    }
+                    x.push_str("</office:annotation>");
+                    // Yanıtlar: aynı yerde, üstüne bağlı notlar.
+                    let yanitlar: Vec<_> = self.belge.yorumlar.iter().filter(|z| z.ust == Some(y.kimlik)).collect();
+                    for z in yanitlar {
+                        x.push_str(&format!(
+                            r#"<office:annotation office:name="yz{}" loext:parent-name="yz{}"{}><dc:creator>{}</dc:creator><dc:date>{}</dc:date>"#,
+                            z.kimlik,
+                            y.kimlik,
+                            if z.cozuldu { r#" loext:resolved="true""# } else { "" },
+                            kacir(&z.yazar),
+                            kacir(z.tarih.trim_end_matches('Z'))
+                        ));
+                        for satir in z.metin.split('\n') {
+                            x.push_str(&format!("<text:p>{}</text:p>", kacir(satir)));
+                        }
+                        x.push_str("</office:annotation>");
+                    }
+                }
+            }
+            // İzlenen değişiklik: eklenen metin işaretler arasında, silinen
+            // metin bölgede saklanır.
+            if let Some(iz) = &b.iz {
+                let no = self.degisiklikler.len() + 1;
+                match iz.tur {
+                    crate::belge::IzTuru::Silme => {
+                        self.degisiklikler.push(format!(
+                            r#"<text:changed-region xml:id="ct{no}" text:id="ct{no}"><text:deletion>{}<text:p>{}</text:p></text:deletion></text:changed-region>"#,
+                            degisiklik_bilgisi(iz),
+                            kacir(parca)
+                        ));
+                        x.push_str(&format!(r#"<text:change text:change-id="ct{no}"/>"#));
+                        onceki = false;
+                        continue;
+                    }
+                    crate::belge::IzTuru::Ekleme => {
+                        self.degisiklikler.push(format!(
+                            r#"<text:changed-region xml:id="ct{no}" text:id="ct{no}"><text:insertion>{}</text:insertion></text:changed-region>"#,
+                            degisiklik_bilgisi(iz)
+                        ));
+                        x.push_str(&format!(r#"<text:change-start text:change-id="ct{no}"/>"#));
+                    }
+                }
+            }
+            let mut ekleme_no = b.iz.as_ref().filter(|i| i.tur == crate::belge::IzTuru::Ekleme).map(|_| self.degisiklikler.len());
+            if let (None, Some(iz)) = (&b.iz, &b.bicim_izi) {
+                let no = self.bicim_bolgesi(&iz.yazar, &iz.tarih);
+                x.push_str(&format!(r#"<text:change-start text:change-id="ct{no}"/>"#));
+                ekleme_no = Some(no);
+            }
             let ozellik = Self::yazi_ozellikleri(b);
             if let Some(k) = &b.kopru {
                 let hedef = if k.adres.is_empty() { format!("#{}", k.yer_imi) } else { k.adres.clone() };
@@ -1453,6 +1712,12 @@ impl<'a> Yazici<'a> {
             if b.kopru.is_some() {
                 x.push_str("</text:a>");
             }
+            if let Some(no) = ekleme_no {
+                x.push_str(&format!(r#"<text:change-end text:change-id="ct{no}"/>"#));
+            }
+        }
+        if let Some(k) = acik_yorum {
+            x.push_str(&format!(r#"<office:annotation-end office:name="yz{k}"/>"#));
         }
     }
 
@@ -2076,8 +2341,16 @@ fn paket(belge: &Belge) -> (Vec<Dosya>, Vec<&'static str>) {
         tablo_sayac: 0,
         diziler: Vec::new(),
         kayip: HashSet::new(),
+        degisiklikler: Vec::new(),
+        yorum_yazilan: HashSet::new(),
+        bekleyen_son: None,
     };
     let govde = y.govde();
+    let izler = if y.degisiklikler.is_empty() && !belge.izle {
+        String::new()
+    } else {
+        format!(r#"<text:tracked-changes text:track-changes="{}">{}</text:tracked-changes>"#, belge.izle, y.degisiklikler.concat())
+    };
     let (stil_xml, bilgi_dosyalari) = stiller_xml(belge);
     let mut diziler = String::new();
     for d in ["Illustration", "Table", "Text", "Drawing", "Figure"].iter().map(|s| s.to_string()).chain(y.diziler.iter().cloned()) {
@@ -2086,10 +2359,11 @@ fn paket(belge: &Belge) -> (Vec<Dosya>, Vec<&'static str>) {
         }
     }
     let icerik = format!(
-        r#"<?xml version="1.0" encoding="UTF-8"?><office:document-content{} office:version="1.3"><office:automatic-styles>{}{}</office:automatic-styles><office:body><office:text><text:sequence-decls>{}</text:sequence-decls>{}</office:text></office:body></office:document-content>"#,
+        r#"<?xml version="1.0" encoding="UTF-8"?><office:document-content{} office:version="1.3"><office:automatic-styles>{}{}</office:automatic-styles><office:body><office:text>{}<text:sequence-decls>{}</text:sequence-decls>{}</office:text></office:body></office:document-content>"#,
         kok_ad_alanlari(),
         SABIT_OTOMATIK,
         y.otomatik.concat(),
+        izler,
         diziler,
         govde
     );
@@ -2276,5 +2550,65 @@ mod testler {
         let b3 = oku(std::io::Cursor::new(c.into_inner())).unwrap();
         let t3 = b3.paragraflar[0].tablo.as_ref().expect("düzenlenebilir");
         assert_eq!(t3.hucre(1, 1).unwrap().metin(), "d");
+    }
+
+    #[test]
+    fn izler_ve_yorumlar_odt() {
+        use crate::belge::{Iz, IzTuru, Yorum};
+        let mut p = Paragraf::yeni("eski yeni metin");
+        p.bicim_uygula(0..5, &|b| b.iz = Some(Iz::yeni(IzTuru::Silme, "Ali", "2026-12-09T00:00:00Z")));
+        p.bicim_uygula(5..9, &|b| b.iz = Some(Iz::yeni(IzTuru::Ekleme, "Ali", "2026-12-09T00:00:00Z")));
+        p.bicim_uygula(10..15, &|b| b.yorum = Some(1));
+        let mut b = Belge::yeni(vec![p]);
+        b.yorumlar.push(Yorum { kimlik: 1, yazar: "Veli".into(), metin: "bak".into(), ..Default::default() });
+        b.izle = true;
+        let mut c = std::io::Cursor::new(Vec::new());
+        yaz(&b, &mut c).unwrap();
+        let mut z = zip::ZipArchive::new(std::io::Cursor::new(c.into_inner())).unwrap();
+        let mut icerik = String::new();
+        std::io::Read::read_to_string(&mut z.by_name("content.xml").unwrap(), &mut icerik).unwrap();
+        roxmltree::Document::parse(&icerik).unwrap();
+        assert!(icerik.contains(r#"text:track-changes="true""#));
+        assert!(icerik.contains("<text:deletion>") && icerik.contains("<text:p>eski </text:p>"));
+        assert!(icerik.contains("<text:change-start") && icerik.contains("<text:change-end"));
+        assert!(icerik.contains(r#"<office:annotation office:name="yz1">"#) && icerik.contains(r#"<office:annotation-end office:name="yz1"/>"#));
+    }
+
+    #[test]
+    fn izler_ve_yorumlar_odt_gidis_donus() {
+        use crate::belge::{BicimIzi, Iz, IzTuru, Yorum};
+        let mut p = Paragraf::yeni("eski yeni metin kalın");
+        p.bicim_uygula(0..5, &|b| b.iz = Some(Iz::yeni(IzTuru::Silme, "Ali", "2026-12-09T00:00:00Z")));
+        p.bicim_uygula(5..9, &|b| b.iz = Some(Iz::yeni(IzTuru::Ekleme, "Ali", "2026-12-09T00:00:00Z")));
+        p.bicim_uygula(10..15, &|b| b.yorum = Some(1));
+        let k = p.metin.find("kalın").unwrap();
+        p.bicim_uygula(k..p.metin.len(), &|b| {
+            b.kalin = Some(true);
+            b.bicim_izi = Some(Rc::new(BicimIzi { yazar: "Ali".into(), tarih: "2026-12-09T00:00:00Z".into(), onceki: Bicim::default() }));
+        });
+        p.isaret = Some(Iz::yeni(IzTuru::Ekleme, "Ali", "2026-12-09T00:00:00Z"));
+        let mut b = Belge::yeni(vec![p, Paragraf::yeni("ikinci")]);
+        b.yorumlar.push(Yorum { kimlik: 1, yazar: "Veli".into(), tarih: "2026-12-09T00:00:00Z".into(), metin: "bak".into(), cozuldu: true, ..Default::default() });
+        b.yorumlar.push(Yorum { kimlik: 2, yazar: "Ali".into(), tarih: "2026-12-09T00:00:00Z".into(), metin: "tamam".into(), ust: Some(1), ..Default::default() });
+        b.izle = true;
+        let mut c = std::io::Cursor::new(Vec::new());
+        yaz(&b, &mut c).unwrap();
+        let b2 = oku(std::io::Cursor::new(c.into_inner())).unwrap();
+        assert!(b2.izle);
+        let p2 = &b2.paragraflar[0];
+        assert_eq!(p2.metin, "eski yeni metin kalın");
+        assert_eq!(p2.gorunen_metin(), "yeni metin kalın");
+        let iz_turu = |b: usize| p2.iz_konumda(b).map(|i| i.tur);
+        assert_eq!(iz_turu(0), Some(IzTuru::Silme));
+        assert_eq!(iz_turu(5), Some(IzTuru::Ekleme));
+        assert_eq!(iz_turu(10), None);
+        assert!(p2.araliklar().any(|(r, b)| r.start == 10 && b.yorum.is_some()));
+        assert!(p2.araliklar().any(|(r, b)| r.start == k && b.bicim_izi.is_some()));
+        assert!(p2.isaret.as_ref().is_some_and(|i| i.tur == IzTuru::Ekleme));
+        assert!(b2.paragraflar[1].iz_konumda(0).is_none());
+        assert_eq!(b2.yorumlar.len(), 2);
+        assert!(b2.yorumlar[0].cozuldu);
+        assert_eq!(b2.yorumlar[1].ust, Some(b2.yorumlar[0].kimlik));
+        assert_eq!(b2.yorumlar[1].metin, "tamam");
     }
 }

@@ -196,6 +196,88 @@ pub struct Bicim {
     /// Satır içi alan (dipnot başvurusu, numara, çapraz referans): metni
     /// Yazıt günceller, tek parça silinir.
     pub alan: Option<Rc<Alan>>,
+    /// Değişiklik izleme: eklenen ya da silinen (silinen metin üstü çizili
+    /// görünür, kabul edilince gider).
+    pub iz: Option<Rc<Iz>>,
+    /// Bağlı olduğu yorumun kimliği ([`Yorum::kimlik`]).
+    pub yorum: Option<u32>,
+    /// İzlenen biçim değişikliği: önceki biçim (DOCX `w:rPrChange`).
+    pub bicim_izi: Option<Rc<BicimIzi>>,
+}
+
+/// İzlenen biçim değişikliği.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct BicimIzi {
+    pub yazar: String,
+    pub tarih: String,
+    /// Değişiklikten önceki biçim (izsiz).
+    pub onceki: Bicim,
+}
+
+/// İzlenen paragraf biçimi değişikliği: önceki stil ve hizalama (`w:pPrChange`).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ParIzi {
+    pub yazar: String,
+    pub tarih: String,
+    pub stil: Stil,
+    pub hiza: Hiza,
+    /// Okunan `w:pPrChange` öğesi (birebir yazılır).
+    pub ham: Option<String>,
+}
+
+impl Bicim {
+    /// İz, yorum ve biçim izi çıkarılmış hali (biçim karşılaştırması).
+    pub fn temiz(&self) -> Bicim {
+        Bicim { iz: None, yorum: None, bicim_izi: None, ..self.clone() }
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum IzTuru {
+    Ekleme,
+    Silme,
+}
+
+/// İzlenen değişiklik (DOCX `w:ins`/`w:del`).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Iz {
+    pub tur: IzTuru,
+    pub yazar: String,
+    /// ISO 8601 (`2026-12-09T10:00:00Z`); bilinmiyorsa boş.
+    pub tarih: String,
+    /// Okunan `w:id` (yazarken korunur).
+    pub kimlik: Option<String>,
+}
+
+impl Iz {
+    pub fn yeni(tur: IzTuru, yazar: &str, tarih: &str) -> Rc<Iz> {
+        Rc::new(Iz { tur, yazar: yazar.to_string(), tarih: tarih.to_string(), kimlik: None })
+    }
+}
+
+/// Yorum (DOCX `w:comment`).
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct Yorum {
+    pub kimlik: u32,
+    pub yazar: String,
+    pub bas_harf: String,
+    pub tarih: String,
+    pub metin: String,
+    /// Okunan `w:comment` öğesi: metin değişmediyse birebir yazılır.
+    pub ozgun: Option<(String, String)>,
+    /// Yanıtladığı yorum (yanıtın metne kendi bağı yoktur).
+    pub ust: Option<u32>,
+    /// Çözüldü olarak işaretlendi.
+    pub cozuldu: bool,
+    /// Yorumun son paragrafının `w14:paraId`'si (yanıt/çözüldü bağı).
+    pub para_id: Option<String>,
+}
+
+impl Yorum {
+    /// Okunduğundan beri değişmedi.
+    pub fn ozgun_xml(&self) -> Option<&str> {
+        self.ozgun.as_ref().filter(|(m, _)| *m == self.metin).map(|(_, x)| x.as_str())
+    }
 }
 
 /// Köprü: `adres` doluysa dış adres, değilse belgedeki `yer_imi`.
@@ -291,6 +373,8 @@ pub struct Imza {
     pub murekkep: Vec<Rc<Cizgi>>,
     pub aralik: Aralik,
     pub yer_imleri: Vec<String>,
+    pub isaret: Option<Rc<Iz>>,
+    pub par_izi: Option<Rc<ParIzi>>,
 }
 
 /// Paragraf girintileri ve aralıkları (twip). `None`: belgedeki stilden
@@ -355,6 +439,10 @@ pub struct Paragraf {
     pub odf: Option<Rc<OdfHam>>,
     /// Düzenlenebilir tablo (blok `Tablo`).
     pub tablo: Option<Rc<crate::cizelge::Tablo>>,
+    /// Paragraf işareti izlenen değişiklik (eklenen/silinen paragraf sonu).
+    pub isaret: Option<Rc<Iz>>,
+    /// İzlenen stil/hizalama değişikliği.
+    pub par_izi: Option<Rc<ParIzi>>,
 }
 
 /// ODT'deki özgün öğe ve ihtiyaç duyduğu otomatik stiller, paket dosyaları.
@@ -639,7 +727,107 @@ impl Paragraf {
             murekkep: self.murekkep.clone(),
             aralik: self.aralik,
             yer_imleri: self.yer_imleri.clone(),
+            isaret: self.isaret.clone(),
+            par_izi: self.par_izi.clone(),
         }
+    }
+
+    /// `bayt`taki karakterin izi (soldaki değil, sağdaki karakter).
+    pub fn iz_konumda(&self, bayt: usize) -> Option<&Rc<Iz>> {
+        self.araliklar().find(|(r, _)| bayt >= r.start && bayt < r.end).and_then(|(_, b)| b.iz.as_ref())
+    }
+
+    /// İzli silme: aralıktaki metin silindi diye işaretlenir; `yazar`ın
+    /// izlenen eklemesi gerçekten silinir. Aralığın yeni sonunu döndürür.
+    pub fn izli_sil(&mut self, r: std::ops::Range<usize>, silme: &Rc<Iz>) -> usize {
+        let (a, b) = self.alana_genislet(r);
+        if a >= b {
+            return b;
+        }
+        let parcalar: Vec<(std::ops::Range<usize>, Option<Rc<Iz>>)> = self
+            .araliklar()
+            .filter(|(d, _)| d.start < b && d.end > a)
+            .map(|(d, bc)| (d.start.max(a)..d.end.min(b), bc.iz.clone()))
+            .collect();
+        let mut son = b;
+        for (d, iz) in parcalar.into_iter().rev() {
+            match iz {
+                Some(i) if i.tur == IzTuru::Ekleme && i.yazar == silme.yazar => {
+                    son -= d.len();
+                    self.aralik_sil(d);
+                }
+                Some(i) if i.tur == IzTuru::Silme => {}
+                _ => self.bicim_uygula(d, &|bc| bc.iz = Some(silme.clone())),
+            }
+        }
+        son
+    }
+
+    /// Aralıktaki izleri kabul eder (`kabul`) ya da reddeder. Değiştiyse `true`.
+    pub fn izleri_coz(&mut self, r: std::ops::Range<usize>, kabul: bool) -> bool {
+        let parcalar: Vec<(std::ops::Range<usize>, IzTuru)> = self
+            .araliklar()
+            .filter(|(d, bc)| d.start < r.end.max(r.start + 1) && d.end > r.start && bc.iz.is_some())
+            .map(|(d, bc)| (d, bc.iz.as_ref().map(|i| i.tur).expect("iz")))
+            .collect();
+        // Önce biçim izleri (silmeler aralıkları kaydırmadan).
+        let son = r.end.max(r.start + 1).min(self.metin.len());
+        let bicimli = self.araliklar().any(|(d, bc)| d.start < son && d.end > r.start && bc.bicim_izi.is_some());
+        if bicimli {
+            if kabul {
+                self.bicim_uygula(r.start..son, &|bc| bc.bicim_izi = None);
+            } else {
+                self.bicim_uygula(r.start..son, &|bc| {
+                    if let Some(iz) = bc.bicim_izi.take() {
+                        let mut eski = iz.onceki.clone();
+                        eski.iz = bc.iz.take();
+                        eski.yorum = bc.yorum;
+                        eski.kopru = bc.kopru.take();
+                        eski.alan = bc.alan.take();
+                        *bc = eski;
+                    }
+                });
+            }
+        }
+        for (d, tur) in parcalar.iter().rev() {
+            if (tur == &IzTuru::Ekleme) == kabul {
+                self.bicim_uygula(d.clone(), &|bc| bc.iz = None);
+            } else {
+                self.aralik_sil(d.clone());
+            }
+        }
+        !parcalar.is_empty() || bicimli
+    }
+
+    /// Paragraf biçimi izini çözer (ret önceki stile/hizaya döndürür).
+    pub fn par_izi_coz(&mut self, kabul: bool) -> bool {
+        let Some(iz) = self.par_izi.take() else { return false };
+        if !kabul {
+            self.stil = iz.stil;
+            self.hiza = iz.hiza;
+        }
+        true
+    }
+
+    /// Paragrafta izlenen değişiklik var mı.
+    pub fn izli_mi(&self) -> bool {
+        self.isaret.is_some() || self.par_izi.is_some() || self.dilimler.iter().any(|d| d.bicim.iz.is_some() || d.bicim.bicim_izi.is_some())
+    }
+
+    /// Silinmiş (üstü çizili kalan) metin var mı.
+    fn silinmis_var(&self) -> bool {
+        self.dilimler.iter().any(|d| d.bicim.iz.as_ref().is_some_and(|i| i.tur == IzTuru::Silme))
+    }
+
+    /// Silinmiş metin çıkarılmış hali (düz metin dışa aktarımı, sayım).
+    pub fn gorunen_metin(&self) -> String {
+        if !self.silinmis_var() {
+            return self.metin.clone();
+        }
+        self.araliklar()
+            .filter(|(_, b)| !b.iz.as_ref().is_some_and(|i| i.tur == IzTuru::Silme))
+            .map(|(r, _)| &self.metin[r])
+            .collect()
     }
 
     /// Yazıt'ta eklenen nesne bloğu.
@@ -690,6 +878,8 @@ impl Paragraf {
             yer_imleri: Vec::new(),
             odf: None,
             tablo: None,
+            isaret: None,
+            par_izi: None,
         }
     }
 }
@@ -911,12 +1101,15 @@ pub struct Belge {
     pub koruma: Option<crate::ofis_sifre::Koruma>,
     /// Koruma Yazıt'ta değişti: kayıtta ayarlar yeniden yazılır.
     pub koruma_degisti: bool,
+    pub yorumlar: Vec<Yorum>,
+    /// Değişiklik izleme açık (DOCX `w:trackRevisions`).
+    pub izle: bool,
 }
 
 impl Default for Belge {
     /// Boş belge bile bir paragraf içerir: imlecin duracağı yer.
     fn default() -> Self {
-        Belge { paragraflar: vec![Paragraf::default()], kaynak: None, ust: Bilgi::default(), alt: Bilgi::default(), sayfa: Sayfa::default(), koruma: None, koruma_degisti: false }
+        Belge { paragraflar: vec![Paragraf::default()], kaynak: None, ust: Bilgi::default(), alt: Bilgi::default(), sayfa: Sayfa::default(), koruma: None, koruma_degisti: false, yorumlar: Vec::new(), izle: false }
     }
 }
 
@@ -925,7 +1118,7 @@ impl Belge {
         if paragraflar.is_empty() {
             paragraflar.push(Paragraf::default());
         }
-        Belge { paragraflar, kaynak: None, ust: Bilgi::default(), alt: Bilgi::default(), sayfa: Sayfa::default(), koruma: None, koruma_degisti: false }
+        Belge { paragraflar, kaynak: None, ust: Bilgi::default(), alt: Bilgi::default(), sayfa: Sayfa::default(), koruma: None, koruma_degisti: false, yorumlar: Vec::new(), izle: false }
     }
 
     /// Görünen içerik (testlerde özgün XML'siz karşılaştırma için).
@@ -972,7 +1165,8 @@ impl Belge {
                 s.push_str("• ");
             }
             s.push_str(&p.harf);
-            s.push_str(&p.metin);
+            // Silinmiş (izlenen) metin düz metne girmez.
+            s.push_str(&p.gorunen_metin());
             if let Some(n) = &p.nesne {
                 s.push_str(&n.duz_metin());
             }
@@ -991,8 +1185,9 @@ impl Belge {
 pub fn sayac(paragraflar: &[Paragraf]) -> Sayac {
     let mut sayac = Sayac::default();
     for p in paragraflar {
-        sayac.karakter += p.harf.chars().count() + p.metin.chars().count();
-        sayac.kelime += format!("{}{}", p.harf, p.metin).split_whitespace().count();
+        let metin = if p.izli_mi() { p.gorunen_metin() } else { p.metin.clone() };
+        sayac.karakter += p.harf.chars().count() + metin.chars().count();
+        sayac.kelime += format!("{}{}", p.harf, metin).split_whitespace().count();
     }
     sayac
 }
@@ -1030,7 +1225,9 @@ pub fn bol(p: &Paragraf, bayt: usize) -> (Paragraf, Paragraf) {
         // Sonda Enter: yeni paragraf ardıl biçimiyle (başlıktan sonra normal).
         ikinci.dilimler = ardil.dilimler.clone();
     }
-    let ikinci = Paragraf { metin: ikinci.metin, dilimler: ikinci.dilimler, ..ardil };
+    // Özgün paragraf işareti ikinci yarıda kalır.
+    ilk.isaret = None;
+    let ikinci = Paragraf { metin: ikinci.metin, dilimler: ikinci.dilimler, isaret: p.isaret.clone(), ..ardil };
     (ilk, ikinci)
 }
 
@@ -1054,6 +1251,8 @@ pub fn birlestir(ust: &Paragraf, alt: &Paragraf) -> (Paragraf, usize) {
     // Alttakinin izlerini çağıran üstün konumuna göre kaydırmış olmalı.
     p.murekkep = ust.murekkep.iter().chain(alt.murekkep.iter()).cloned().collect();
     p.yer_imleri = ust.yer_imleri.iter().chain(alt.yer_imleri.iter()).cloned().collect();
+    // Birleşen paragrafın işareti alttakinin işaretidir.
+    p.isaret = alt.isaret.clone();
     (p, ek_yeri)
 }
 
@@ -1220,6 +1419,35 @@ pub fn alanlari_guncelle(paragraflar: &mut [Paragraf]) -> Vec<(usize, Vec<(usize
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn izli_silme_ve_kabul_ret() {
+        let silme = Iz::yeni(IzTuru::Silme, "Ayşe", "2026-12-09T10:00:00Z");
+        let ekleme = Iz::yeni(IzTuru::Ekleme, "Ayşe", "2026-12-09T10:00:00Z");
+        let mut p = Paragraf::yeni("bir iki üç");
+        // Kendi eklemesi gerçekten silinir, öbürü işaretlenir.
+        p.araya(4, "yeni ", &Bicim { iz: Some(ekleme.clone()), ..Default::default() });
+        assert_eq!(p.metin, "bir yeni iki üç");
+        let son = p.izli_sil(4..12, &silme);
+        assert_eq!(p.metin, "bir iki üç");
+        assert_eq!(son, 7);
+        assert_eq!(p.iz_konumda(4).map(|i| i.tur), Some(IzTuru::Silme));
+        assert_eq!(p.gorunen_metin(), "bir  üç");
+        assert!(p.izli_mi());
+        let mut kabul = p.clone();
+        assert!(kabul.izleri_coz(0..kabul.metin.len(), true));
+        assert_eq!(kabul.metin, "bir  üç");
+        let mut ret = p.clone();
+        assert!(ret.izleri_coz(0..ret.metin.len(), false));
+        assert_eq!(ret.metin, "bir iki üç");
+        assert!(!ret.izli_mi());
+        // Başka yazarın eklemesi silinmez, işaretlenir.
+        let mut q = Paragraf::yeni("ab");
+        q.araya(1, "X", &Bicim { iz: Some(Iz::yeni(IzTuru::Ekleme, "Ali", "")), ..Default::default() });
+        q.izli_sil(1..2, &silme);
+        assert_eq!(q.metin, "aXb");
+        assert_eq!(q.iz_konumda(1).map(|i| i.tur), Some(IzTuru::Silme));
+    }
+
     use super::*;
 
     #[test]

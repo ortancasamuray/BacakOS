@@ -67,6 +67,19 @@ export struct SayfaEk {
     bolme-ek: float,
 }
 
+// Sayfanın sağındaki yorum kartı (y: sayfa koordinatı, mantıksal piksel).
+export struct YorumKart {
+    kimlik: int,
+    yazar: string,
+    tarih: string,
+    metin: string,
+    y: float,
+    secili: bool,
+    // Bir yorumun yanıtı (üstünün altında, içeride).
+    yanit: bool,
+    cozuldu: bool,
+}
+
 // Metin tablosunda hücrenin yeri (mantıksal piksel, yakınlık dahil).
 export struct HucreYeri {
     x: float,
@@ -300,6 +313,12 @@ export global Simge {
     out property <image> cevir-yatay: @image-url("simge/cevir-yatay.svg");
     out property <image> cevir-dikey: @image-url("simge/cevir-dikey.svg");
     out property <image> gizle: @image-url("simge/gizle.svg");
+    out property <image> izle: @image-url("simge/izle.svg");
+    out property <image> yorum: @image-url("simge/yorum.svg");
+    out property <image> yorum-sil: @image-url("simge/yorum-sil.svg");
+    out property <image> yorumlar: @image-url("simge/yorumlar.svg");
+    out property <image> kabul-tumu: @image-url("simge/kabul-tumu.svg");
+    out property <image> reddet-tumu: @image-url("simge/reddet-tumu.svg");
     out property <image> dondur-saga: @image-url("simge/dondur-saga.svg");
     out property <image> slayt: @image-url("simge/slayt.svg");
     out property <image> slayt-cogalt: @image-url("simge/slayt-cogalt.svg");

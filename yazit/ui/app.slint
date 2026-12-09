@@ -10,8 +10,8 @@ import { ScrollView, LineEdit, TextEdit, ListView } from "std-widgets.slint";
 
 export { BacakTema }
 
-import { SayfaEk, HucreYeri, CizimParca, CizimYazi, CizgiVeri, SecimKutu, SutunAlani, SatirYeri, ParagrafVeri, BaslikVeri, KisiVeri, DpYer, DpOge, NotVeri, Aralik, Kagit, Simge, AracDugme, SekmeDugme, KucukDugme, SeritDugme, MenuSatiri, MenuAyirac, AcilirKart, GaleriSatiri, RenkDugme, KalinlikDugme, BulDugme, DpYerDugme, DpSatir, SecenekCipi, AralikKutusu, Ayirac, Yazit, BelgeSekmesi, BelgeSekmeleri, BaslangicKarti } from "ortak.slint";
-export { SayfaEk, HucreYeri, CizimParca, CizimYazi, CizgiVeri, SecimKutu, SutunAlani, SatirYeri, ParagrafVeri, BaslikVeri, KisiVeri, DpYer, DpOge, NotVeri, Aralik, Kagit, Simge, Yazit, BelgeSekmesi }
+import { YorumKart, SayfaEk, HucreYeri, CizimParca, CizimYazi, CizgiVeri, SecimKutu, SutunAlani, SatirYeri, ParagrafVeri, BaslikVeri, KisiVeri, DpYer, DpOge, NotVeri, Aralik, Kagit, Simge, AracDugme, SekmeDugme, KucukDugme, SeritDugme, MenuSatiri, MenuAyirac, AcilirKart, GaleriSatiri, RenkDugme, KalinlikDugme, BulDugme, DpYerDugme, DpSatir, SecenekCipi, AralikKutusu, Ayirac, Yazit, BelgeSekmesi, BelgeSekmeleri, BaslangicKarti } from "ortak.slint";
+export { YorumKart, SayfaEk, HucreYeri, CizimParca, CizimYazi, CizgiVeri, SecimKutu, SutunAlani, SatirYeri, ParagrafVeri, BaslikVeri, KisiVeri, DpYer, DpOge, NotVeri, Aralik, Kagit, Simge, Yazit, BelgeSekmesi }
 import { HesapTablosu, Tablo, HtHucre, HtKutu, HtBaslik, HtIslev } from "tablo.slint";
 export { Tablo, HtHucre, HtKutu, HtBaslik, HtIslev }
 import { SunumBolumu, SunumArayuz, SnSlayt, SnTutamac, SnIz, SnSekil, SnTema, SnRozet, SnVeriSatiri, SnKatman } from "sunum.slint";
@@ -68,7 +68,7 @@ export component Uygulama inherits BacakPencere {
     property <length> cetvel-boy: root.cetvel ? 26px : 0px;
     property <length> gezinti-en: root.gezinti ? min(300px, root.width * 0.4) : 0px;
     property <length> durum-boy: root.durum-cubugu ? 28px : 0px;
-    property <float> sigan: max(0.3, (root.width - root.gezinti-en - 48px) / (root.sayfa-en * 1px));
+    property <float> sigan: max(0.3, (root.width - root.gezinti-en - 48px - (root.kartlar-gorunur ? 296px : 0px)) / (root.sayfa-en * 1px));
     property <float> sigan-sayfa: max(0.2, (root.height - root.cubuk-boy - root.durum-boy - root.cetvel-boy - 64px) / (root.sayfa-boy * 1px));
     out property <float> olcek: root.width <= 0 ? root.yakinlik
         : root.sigdirma == 1 ? min(3.0, root.sigan)
@@ -156,6 +156,13 @@ export component Uygulama inherits BacakPencere {
     callback hucre-bitir();
     callback hucre-gec(bool);
     callback tablo(string);
+    // Gözden Geçir: değişiklik izleme ve yorumlar.
+    in property <bool> izle;
+    in property <string> yazar;
+    in property <bool> yorum-goster: true;
+    in property <[YorumKart]> yorumlar;
+    callback izleme(string);
+    property <bool> kartlar-gorunur: root.yorum-goster && root.yorumlar.length > 0;
     callback sona-git();
     // kes, kopyala, tumu, geri, yinele, menu, menu-kelime, kelime
     callback komut(string);
@@ -704,6 +711,7 @@ export component Uygulama inherits BacakPencere {
                         SekmeDugme { metin: "Çizim"; secili: root.sekme == 2 && root.serit-gorunur; tiklandi => { root.sekme-sec(2); } }
                         SekmeDugme { metin: "Tasarım"; secili: root.sekme == 3 && root.serit-gorunur; tiklandi => { root.sekme-sec(3); } }
                         SekmeDugme { metin: "Kaynakça"; secili: root.sekme == 4 && root.serit-gorunur; tiklandi => { root.sekme-sec(4); } }
+                        SekmeDugme { metin: "Gözden Geçir"; secili: root.sekme == 9 && root.serit-gorunur; tiklandi => { root.sekme-sec(9); } }
                         SekmeDugme { metin: "Koruma"; secili: root.sekme == 5 && root.serit-gorunur; tiklandi => { root.sekme-sec(5); } }
                         SekmeDugme { metin: "Görüntüle"; secili: root.sekme == 6 && root.serit-gorunur; tiklandi => { root.sekme-sec(6); } }
                         SekmeDugme { metin: "Yapay Zekâ"; secili: root.sekme == 7 && root.serit-gorunur; tiklandi => { root.sekme-sec(7); } }
@@ -728,7 +736,7 @@ export component Uygulama inherits BacakPencere {
                     visible: root.serit-gorunur;
                     y: root.belge-boy + root.sekme-boy;
                     height: parent.height - root.belge-boy - root.sekme-boy;
-                    content-width: max(self.width, root.sekme == 0 ? ana-araclar.preferred-width : root.sekme == 1 ? ekle-araclar.preferred-width : root.sekme == 2 ? cizim-araclar.preferred-width : root.sekme == 3 ? tasarim-araclar.preferred-width : root.sekme == 4 ? kaynakca-araclar.preferred-width : root.sekme == 5 ? koruma-araclar.preferred-width : root.sekme == 6 ? goruntule-araclar.preferred-width : root.sekme == 8 ? tablo-araclar.preferred-width : zeka-araclar.preferred-width);
+                    content-width: max(self.width, root.sekme == 0 ? ana-araclar.preferred-width : root.sekme == 1 ? ekle-araclar.preferred-width : root.sekme == 2 ? cizim-araclar.preferred-width : root.sekme == 3 ? tasarim-araclar.preferred-width : root.sekme == 4 ? kaynakca-araclar.preferred-width : root.sekme == 5 ? koruma-araclar.preferred-width : root.sekme == 6 ? goruntule-araclar.preferred-width : root.sekme == 8 ? tablo-araclar.preferred-width : root.sekme == 9 ? gozden-araclar.preferred-width : zeka-araclar.preferred-width);
                     content-height: self.height;
 
                     // Fare tekerleği şeridi yatay kaydırır (düğmeler olayı geri çevirir, buraya gelir).
@@ -1047,6 +1055,31 @@ export component Uygulama inherits BacakPencere {
                     // ------------------------------------ Yapay Zekâ
                     zeka-araclar := ZekaAraclari { visible: root.sekme == 7; bolum: 0; }
 
+                    // ------------------------------------ Gözden Geçir
+                    gozden-araclar := HorizontalLayout {
+                        visible: root.sekme == 9;
+                        padding-left: BacakTema.bosluk;
+                        padding-right: BacakTema.bosluk;
+                        padding-top: 5px;
+                        padding-bottom: 5px;
+                        spacing: 2px;
+                        alignment: start;
+                        AracDugme { simge: Simge.izle; metin: "Değişiklikleri izle"; secili: root.izle; ipucu: "Açıkken yazılan ve silinen metin işaretlenir"; tiklandi => { root.izleme("izle"); } }
+                        AracDugme { simge: Simge.onceki; metin: "Önceki"; ipucu: "Önceki değişikliği seç"; tiklandi => { root.izleme("onceki"); } }
+                        AracDugme { simge: Simge.sonraki; metin: "Sonraki"; ipucu: "Sonraki değişikliği seç"; tiklandi => { root.izleme("sonraki"); } }
+                        AracDugme { simge: Simge.tamam; metin: "Kabul et"; ipucu: "Seçili (ya da imleçteki) değişikliği kabul et"; tiklandi => { root.izleme("kabul"); } }
+                        AracDugme { simge: Simge.capraz; metin: "Reddet"; ipucu: "Seçili (ya da imleçteki) değişikliği geri çevir"; tiklandi => { root.izleme("reddet"); } }
+                        AracDugme { simge: Simge.kabul-tumu; metin: "Tümünü kabul et"; tiklandi => { root.izleme("hepsini-kabul"); } }
+                        AracDugme { simge: Simge.reddet-tumu; metin: "Tümünü reddet"; tiklandi => { root.izleme("hepsini-reddet"); } }
+                        Ayirac { y: (parent.height - self.height) / 2; }
+                        AracDugme { simge: Simge.yorum; metin: "Yorum ekle"; ipucu: "Seçili metne yorum"; tiklandi => { root.izleme("yorum"); } }
+                        AracDugme { simge: Simge.yorum-sil; metin: "Yorumu sil"; ipucu: "İmleçteki ya da seçili yorumu sil"; tiklandi => { root.izleme("yorum-sil"); } }
+                        AracDugme { simge: Simge.sil; metin: "Tüm yorumları sil"; tiklandi => { root.izleme("yorumlari-sil"); } }
+                        AracDugme { simge: Simge.yorumlar; metin: "Yorumları göster"; secili: root.yorum-goster; tiklandi => { root.izleme("yorumlar"); } }
+                        Ayirac { y: (parent.height - self.height) / 2; }
+                        AracDugme { simge: Simge.kisiler; metin: root.yazar; ipucu: "Değişiklik ve yorumlarda görünen ad"; tiklandi => { root.izleme("yazar"); } }
+                    }
+
                     // ------------------------------------ Tablo (imleç tablodayken)
                     tablo-araclar := HorizontalLayout {
                         visible: root.sekme == 8;
@@ -1103,12 +1136,13 @@ export component Uygulama inherits BacakPencere {
                 y: (root.cubuk-altta ? 0 : root.cubuk-boy) + root.cetvel-boy;
                 height: parent.height - root.cubuk-boy - root.durum-boy - root.cetvel-boy;
                 changed visible-height => { root.goster(root.imlec-sayfa-y, root.imlec-boy); }
-                content-width: max(self.visible-width, root.sayfa-genislik + 64px);
+                property <length> kart-payi: root.kartlar-gorunur ? 296px : 0px;
+                content-width: max(self.visible-width, root.sayfa-genislik + 64px + self.kart-payi);
                 content-height: sayfa.height + 64px;
                 property <length> adim: root.sayfa-yuk + root.sayfa-arasi;
 
                 sayfa := Rectangle {
-                    x: (kaydirma.content-width - self.width) / 2;
+                    x: (kaydirma.content-width - self.width - kaydirma.kart-payi) / 2;
                     y: 32px;
                     width: root.sayfa-genislik;
                     // Sayfalar alt alta; aralarında boşluk. Sayfalanmayan
@@ -1773,6 +1807,41 @@ export component Uygulama inherits BacakPencere {
                             kaydirma.content-y = max(min(0px, kaydirma.content-y + e.delta-y), kaydirma.height - kaydirma.content-height);
                             kaydirma.content-x = max(min(0px, kaydirma.content-x + e.delta-x), kaydirma.width - kaydirma.content-width);
                             accept
+                        }
+                    }
+                }
+
+                // Yorum kartları: sayfanın sağında, yorumun başladığı satır hizasında.
+                for k in (root.kartlar-gorunur ? root.yorumlar : []): Rectangle {
+                    x: sayfa.x + sayfa.width + (k.yanit ? 36px : 16px);
+                    y: sayfa.y + k.y * 1px;
+                    width: k.yanit ? 244px : 264px;
+                    opacity: k.cozuldu && !k.secili ? 0.6 : 1;
+                    height: kart-icerik.preferred-height;
+                    border-radius: 8px;
+                    background: BacakTema.yuzey;
+                    border-width: k.secili ? 2px : 1px;
+                    border-color: k.secili ? Kagit.vurgu : BacakTema.cizgi;
+                    drop-shadow-blur: 6px;
+                    drop-shadow-color: #00000030;
+                    TouchArea { clicked => { root.izleme("sec:" + k.kimlik); } }
+                    kart-icerik := VerticalLayout {
+                        padding: 10px;
+                        spacing: 4px;
+                        HorizontalLayout {
+                            spacing: 6px;
+                            Text { text: k.yazar; color: BacakTema.metin; font-size: 13px; font-weight: 700; overflow: elide; horizontal-stretch: 1; }
+                            Text { text: k.tarih; color: BacakTema.soluk; font-size: 11px; vertical-alignment: center; }
+                        }
+                        if k.cozuldu: Text { text: "Çözüldü"; color: Kagit.vurgu; font-size: 11px; font-weight: 600; }
+                        Text { text: k.metin; color: BacakTema.metin; font-size: 13px; wrap: word-wrap; }
+                        if k.secili: HorizontalLayout {
+                            alignment: end;
+                            spacing: 2px;
+                            if !k.yanit: AracDugme { simge: Simge.yorum; metin: "Yanıtla"; tiklandi => { root.izleme("yanitla:" + k.kimlik); } }
+                            if !k.yanit: AracDugme { simge: Simge.onay; metin: "Çözüldü"; secili: k.cozuldu; tiklandi => { root.izleme("coz:" + k.kimlik); } }
+                            AracDugme { simge: Simge.duzenle; metin: "Düzenle"; tiklandi => { root.izleme("duzenle:" + k.kimlik); } }
+                            AracDugme { simge: Simge.sil; metin: "Sil"; tiklandi => { root.izleme("sil:" + k.kimlik); } }
                         }
                     }
                 }

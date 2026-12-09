@@ -18,7 +18,7 @@ use std::rc::Rc;
 use roxmltree::{Document, Node};
 
 use crate::belge::{
-    Alan, AlanTuru, Aralik, Belge, Bicim, Bilgi, BlokTuru, Dikey, Dilim, Filigran, Hiza, Kaynak, Kopru, Nesne, Ozgun, Paragraf, Resim, Sayfa, Stil, Sutun, Tur,
+    Alan, AlanTuru, Aralik, Belge, Bicim, Bilgi, BlokTuru, Dikey, Dilim, Filigran, Hiza, Iz, IzTuru, Kaynak, Kopru, Nesne, Ozgun, Paragraf, Resim, Sayfa, Stil, Sutun, Tur,
     VURGULAR,
 };
 use crate::{denklem, nesne};
@@ -98,7 +98,9 @@ pub fn oku<R: Read + Seek>(okuyucu: R) -> Result<Belge, Hata> {
     resimleri_bagla(&mut belge, &parcalar);
     if let Some(a) = metin("word/settings.xml") {
         belge.koruma = koruma_oku(&a);
+        belge.izle = Document::parse(&a).is_ok_and(|d| d.root_element().children().any(|c| w(&c, "trackRevisions") && w_attr(&c, "val").is_none_or(|v| v != "false" && v != "0")));
     }
+    belge.yorumlar = bag.yorumlar.clone();
     if let Some(k) = belge.kaynak.as_mut() {
         let mut parcalar = parcalar;
         crate::kuantum::imzayi_ayikla(&mut parcalar);
@@ -610,6 +612,161 @@ fn ayarlara_koruma(ayarlar: &str, koruma: Option<&crate::ofis_sifre::Koruma>) ->
     Some(format!("{}{}{}", &s[..yer], oge, &s[yer..]))
 }
 
+/// settings.xml'de değişiklik izleme açık mı.
+fn izleme_ayari(ayarlar: &str) -> bool {
+    Document::parse(ayarlar).is_ok_and(|d| d.root_element().children().any(|c| w(&c, "trackRevisions") && w_attr(&c, "val").is_none_or(|v| v != "false" && v != "0")))
+}
+
+/// settings.xml'de `w:trackRevisions` açılır ya da kaldırılır.
+fn ayarlara_izleme(ayarlar: &str, acik: bool) -> Option<String> {
+    let doc = Document::parse(ayarlar).ok()?;
+    let kok = doc.root_element();
+    let mut s = ayarlar.to_string();
+    if let Some(eski) = kok.children().find(|c| w(c, "trackRevisions")) {
+        s.replace_range(eski.range(), "");
+    }
+    if !acik {
+        return Some(s);
+    }
+    let doc = Document::parse(&s).ok()?;
+    let kok = doc.root_element();
+    let once = &KORUMADAN_ONCE[..31];
+    let yer = match kok.children().filter(|c| c.is_element()).find(|c| !once.contains(&c.tag_name().name())) {
+        Some(c) => c.range().start,
+        None => s.rfind("</")?,
+    };
+    let oge = if kok.lookup_prefix(W) == Some("w") { "<w:trackRevisions/>".to_string() } else { format!(r#"<w:trackRevisions xmlns:w="{W}"/>"#) };
+    Some(format!("{}{}{}", &s[..yer], oge, &s[yer..]))
+}
+
+const YORUM_TURU: &str = r#"<Override PartName="/word/comments.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.comments+xml"/>"#;
+const YORUM_ILISKISI: &str = r#"<Relationship Id="rIdYazitYorum" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/comments" Target="comments.xml"/>"#;
+
+const YANIT_TURU: &str = r#"<Override PartName="/word/commentsExtended.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.commentsExtended+xml"/>"#;
+const YANIT_ILISKISI: &str = r#"<Relationship Id="rIdYazitYanit" Type="http://schemas.microsoft.com/office/2011/relationships/commentsExtended" Target="commentsExtended.xml"/>"#;
+const W14: &str = "http://schemas.microsoft.com/office/word/2010/wordml";
+
+/// Yorumun son paragrafının kimliği (`w14:paraId`); okunmadıysa üretilir.
+fn para_kimligi(y: &crate::belge::Yorum) -> String {
+    y.para_id.clone().unwrap_or_else(|| format!("{:08X}", 0x5A00_0000u32 + y.kimlik))
+}
+
+/// Yanıtı ya da çözüldü bilgisi olan yorum (commentsExtended gerekir).
+fn genisletilmis(belge: &Belge, y: &crate::belge::Yorum) -> bool {
+    y.ust.is_some() || y.cozuldu || belge.yorumlar.iter().any(|z| z.ust == Some(y.kimlik))
+}
+
+/// Birebir yazılabilecek özgün `w:comment` (paraId gerekip yoksa yeniden yazılır).
+fn yorum_birebir<'a>(belge: &Belge, y: &'a crate::belge::Yorum) -> Option<&'a str> {
+    y.ozgun_xml().filter(|_| y.para_id.is_some() || !genisletilmis(belge, y))
+}
+
+/// Yazılacak commentsExtended.xml (yanıt bağları, çözüldü). Değişiklik yoksa `None`.
+fn yanit_parcasi(belge: &Belge, ozgun: Option<&str>, kullanilan: &HashSet<u32>) -> Option<String> {
+    let liste: Vec<&crate::belge::Yorum> = belge.yorumlar.iter().filter(|y| kullanilan.contains(&y.kimlik)).collect();
+    let ust_kimligi = |y: &crate::belge::Yorum| y.ust.and_then(|u| liste.iter().find(|z| z.kimlik == u)).map(|z| para_kimligi(z));
+    let yeni: Vec<(String, Option<String>, bool)> = liste
+        .iter()
+        .filter(|y| y.para_id.is_some() || genisletilmis(belge, y))
+        .map(|y| (para_kimligi(y), ust_kimligi(y), y.cozuldu))
+        .collect();
+    match ozgun {
+        Some(o) => {
+            let doc = Document::parse(o).ok()?;
+            let oz = |n: &Node, ad: &str| n.attributes().find(|a| a.name() == ad).map(|a| a.value().to_string());
+            let eski: Vec<(String, Option<String>, bool)> = doc
+                .descendants()
+                .filter(|n| n.tag_name().name() == "commentEx")
+                .filter_map(|n| Some((oz(&n, "paraId")?, oz(&n, "paraIdParent"), oz(&n, "done").is_some_and(|v| v == "1" || v == "true"))))
+                .filter(|(pid, ..)| yeni.iter().any(|(y, ..)| y == pid) || liste.iter().any(|y| y.para_id.as_deref() == Some(pid.as_str())))
+                .collect();
+            if eski == yeni {
+                return None;
+            }
+        }
+        None if yeni.iter().all(|(_, u, d)| u.is_none() && !d) => return None,
+        None => {}
+    }
+    let mut x = String::from(r#"<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w15:commentsEx xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:w15="http://schemas.microsoft.com/office/word/2012/wordml" mc:Ignorable="w15">"#);
+    for (pid, ust, bitti) in yeni {
+        x.push_str(&format!(r#"<w15:commentEx w15:paraId="{pid}""#));
+        if let Some(u) = ust {
+            x.push_str(&format!(r#" w15:paraIdParent="{u}""#));
+        }
+        x.push_str(&format!(r#" w15:done="{}"/>"#, if bitti { 1 } else { 0 }));
+    }
+    x.push_str("</w15:commentsEx>");
+    Some(x)
+}
+
+/// Yazılacak comments.xml: belgede başvurulan yorumlar. Değişiklik yoksa `None`.
+fn yorum_parcasi(belge: &Belge, ozgun: Option<&str>, kullanilan: &HashSet<u32>) -> Option<String> {
+    let liste: Vec<&crate::belge::Yorum> = belge.yorumlar.iter().filter(|y| kullanilan.contains(&y.kimlik)).collect();
+    let (bas, ozgun_ids): (String, Vec<u32>) = match ozgun {
+        Some(o) => {
+            let doc = Document::parse(o).ok()?;
+            let kok = doc.root_element();
+            let ilk = kok.children().find(|c| c.is_element()).map(|c| c.range().start);
+            let bas = match ilk {
+                Some(i) => o[..i].to_string(),
+                None => {
+                    // Boş kök (<w:comments/> ya da <w:comments></w:comments>).
+                    let t = o[..kok.range().end].trim_end().to_string();
+                    let t = t.strip_suffix("</w:comments>").map(str::to_string).unwrap_or(t);
+                    t.strip_suffix("/>").map(|x| format!("{x}>")).unwrap_or(t)
+                }
+            };
+            let ids = kok.children().filter(|c| w(c, "comment")).filter_map(|c| w_attr(&c, "id")?.parse().ok()).collect();
+            (bas, ids)
+        }
+        None => {
+            if liste.is_empty() {
+                return None;
+            }
+            (format!(r#"<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:comments xmlns:w="{W}">"#), Vec::new())
+        }
+    };
+    let degismedi = liste.len() == ozgun_ids.len()
+        && liste.iter().zip(&ozgun_ids).all(|(y, id)| y.kimlik == *id && yorum_birebir(belge, y).is_some());
+    if ozgun.is_some() && degismedi {
+        return None;
+    }
+    let mut x = bas;
+    for y in liste {
+        match yorum_birebir(belge, y) {
+            Some(o) => x.push_str(o),
+            None => {
+                x.push_str(&format!(r#"<w:comment w:id="{}" w:author=""#, y.kimlik));
+                kacir(&y.yazar, &mut x);
+                x.push_str(r#"" w:date=""#);
+                kacir(&y.tarih, &mut x);
+                x.push_str(r#"" w:initials=""#);
+                kacir(&y.bas_harf, &mut x);
+                x.push_str(r#"">"#);
+                let satirlar: Vec<&str> = y.metin.split('\n').collect();
+                for (n, satir) in satirlar.iter().enumerate() {
+                    if n + 1 == satirlar.len() {
+                        x.push_str(&format!(r#"<w:p xmlns:w14="{W14}" w14:paraId="{}">"#, para_kimligi(y)));
+                    } else {
+                        x.push_str("<w:p>");
+                    }
+                    if n == 0 {
+                        x.push_str("<w:r><w:annotationRef/></w:r>");
+                    }
+                    x.push_str(r#"<w:r><w:t xml:space="preserve">"#);
+                    kacir(satir, &mut x);
+                    x.push_str("</w:t></w:r></w:p>");
+                }
+                x.push_str("</w:comment>");
+            }
+        }
+    }
+    x.push_str("</w:comments>");
+    Some(x)
+}
+
 /// "w:document …" gibi bir açılış etiketinde öğe adının uzunluğu.
 fn kok_etiket_uzunlugu(s: &str) -> usize {
     s.find(|c: char| c.is_whitespace() || c == '>' || c == '/').unwrap_or(s.len())
@@ -735,7 +892,7 @@ fn tablo_oku(tbl: Node, kaynak: &str, adlar: &HashMap<String, String>, bag: &Bag
                             hucre.dolgu = cocuk(e, "shd").and_then(|d| w_attr(&d, "fill")).filter(|f| *f != "auto").and_then(onaltilik);
                         } else if w(&e, "p") {
                             let p = paragraf_oku(e, kaynak, adlar, bag);
-                            if !p.duz_mu() || p.buyuk != 0 {
+                            if !p.duz_mu() || p.buyuk != 0 || p.dilimler.iter().any(|d| d.bicim.yorum.is_some()) {
                                 return None;
                             }
                             hucre.paragraflar.push(p);
@@ -918,8 +1075,16 @@ fn onaltilik(v: &str) -> Option<u32> {
 fn bicim_oku(rpr: Node, kaynak: &str) -> Bicim {
     let ac = |ad| acik_mi(cocuk(rpr, ad));
     let deger = |ad| cocuk(rpr, ad).and_then(|n| w_attr(&n, "val"));
-    let liste = cocuk_listesi(rpr, kaynak);
+    let liste: Vec<(String, String)> = cocuk_listesi(rpr, kaynak).into_iter().filter(|(ad, _)| ad != "rPrChange").collect();
+    let bicim_izi = cocuk(rpr, "rPrChange").map(|d| {
+        Rc::new(crate::belge::BicimIzi {
+            yazar: w_attr(&d, "author").unwrap_or("").to_string(),
+            tarih: w_attr(&d, "date").unwrap_or("").to_string(),
+            onceki: cocuk(d, "rPr").map(|i| bicim_oku(i, kaynak)).unwrap_or_default(),
+        })
+    });
     Bicim {
+        bicim_izi,
         kalin: ac("b"),
         italik: ac("i"),
         alti: deger("u").is_some_and(|v| v != "none") || cocuk(rpr, "u").is_some_and(|n| w_attr(&n, "val").is_none()),
@@ -957,11 +1122,11 @@ fn satir_ogesi_nedeni(c: Node) -> Option<&'static str> {
         "fldChar" | "instrText" | "delInstrText" => Some("alan"),
         "footnoteReference" | "endnoteReference" | "footnoteRef" | "endnoteRef" | "separator"
         | "continuationSeparator" => Some("dipnot"),
-        "commentReference" | "annotationRef" => Some("yorum"),
+        "commentReference" | "delText" => None,
+        "annotationRef" => Some("yorum"),
         "sym" => Some("simge"),
         "ptab" => Some("konumlu sekme"),
         "ruby" => Some("ruby metni"),
-        "delText" => Some("değişiklik izleme"),
         _ => Some("korunan içerik"),
     }
 }
@@ -1077,9 +1242,54 @@ pub struct Baglam {
     pub adresler: HashMap<String, String>,
     /// (son not mu, kimlik) → (düz metin, özgün öğe).
     pub notlar: HashMap<(bool, i32), (String, Rc<str>)>,
+    /// comments.xml'deki yorumlar.
+    pub yorumlar: Vec<crate::belge::Yorum>,
+    /// Gövdedeki yorum aralıkları (kimlik, başlangıç, bitiş; bayt): ilk
+    /// paragrafta bir kez çıkarılır.
+    yorum_araliklari: std::cell::RefCell<Option<Vec<(u32, usize, usize)>>>,
+}
+
+/// `w:ins`/`w:del` öğesinden iz.
+fn iz_oku(n: Node, tur: IzTuru) -> Rc<Iz> {
+    Rc::new(Iz {
+        tur,
+        yazar: w_attr(&n, "author").unwrap_or("").to_string(),
+        tarih: w_attr(&n, "date").unwrap_or("").to_string(),
+        kimlik: w_attr(&n, "id").map(str::to_string),
+    })
 }
 
 impl Baglam {
+    /// Belgedeki yorum aralıkları (bilinen yorumlar), bir kez hesaplanır.
+    fn yorum_araliklari_al(&self, p: Node) -> Vec<(u32, usize, usize)> {
+        if self.yorumlar.is_empty() {
+            return Vec::new();
+        }
+        self.yorum_araliklari
+            .borrow_mut()
+            .get_or_insert_with(|| {
+                let mut baslar: HashMap<u32, usize> = HashMap::new();
+                let mut v = Vec::new();
+                for n in p.document().descendants() {
+                    let id = || w_attr(&n, "id").and_then(|v| v.parse::<u32>().ok());
+                    if w(&n, "commentRangeStart") {
+                        if let Some(id) = id() {
+                            baslar.insert(id, n.range().end);
+                        }
+                    } else if w(&n, "commentRangeEnd") {
+                        if let Some((id, a)) = id().and_then(|id| baslar.remove(&id).map(|a| (id, a))) {
+                            // Yanıtların aralığı üst yorumunkiyle aynıdır; bağ üsttedir.
+                            if self.yorumlar.iter().any(|y| y.kimlik == id && y.ust.is_none()) {
+                                v.push((id, a, n.range().start));
+                            }
+                        }
+                    }
+                }
+                v.sort_by_key(|x| x.1);
+                v
+            })
+            .clone()
+    }
     fn paketten(parcalar: &[(String, Vec<u8>)]) -> Baglam {
         let mut b = Baglam::default();
         let metin = |ad: &str| parcalar.iter().find(|(a, _)| a == ad).map(|(_, x)| String::from_utf8_lossy(x).into_owned());
@@ -1116,6 +1326,61 @@ impl Baglam {
                     .collect();
                 let duz = satirlar.join("\n").trim_start().to_string();
                 b.notlar.insert((son, id), (duz, Rc::from(&x[n.range()])));
+            }
+        }
+        if let Some(x) = metin("word/comments.xml") {
+            if let Ok(doc) = Document::parse(&x) {
+                for n in doc.root_element().children().filter(|c| w(c, "comment")) {
+                    let Some(kimlik) = w_attr(&n, "id").and_then(|v| v.parse::<u32>().ok()) else { continue };
+                    let metin = n
+                        .children()
+                        .filter(|c| w(c, "p"))
+                        .map(|p| {
+                            let mut s = String::new();
+                            for d in p.descendants() {
+                                if w(&d, "t") {
+                                    s.push_str(d.text().unwrap_or(""));
+                                } else if w(&d, "tab") {
+                                    s.push('\t');
+                                }
+                            }
+                            s
+                        })
+                        .collect::<Vec<_>>()
+                        .join("\n");
+                    let para_id = n
+                        .children()
+                        .rfind(|c| w(c, "p"))
+                        .and_then(|p| p.attributes().find(|a| a.name() == "paraId").map(|a| a.value().to_string()));
+                    b.yorumlar.push(crate::belge::Yorum {
+                        kimlik,
+                        yazar: w_attr(&n, "author").unwrap_or("").to_string(),
+                        bas_harf: w_attr(&n, "initials").unwrap_or("").to_string(),
+                        tarih: w_attr(&n, "date").unwrap_or("").to_string(),
+                        ozgun: Some((metin.clone(), x[n.range()].to_string())),
+                        metin,
+                        para_id,
+                        ..Default::default()
+                    });
+                }
+            }
+        }
+        // Yanıtlar ve çözüldü bilgisi (Word 2013+ `commentsExtended.xml`).
+        if let Some(x) = metin("word/commentsExtended.xml") {
+            if let Ok(doc) = Document::parse(&x) {
+                let ozellik = |n: &Node, ad: &str| n.attributes().find(|a| a.name() == ad).map(|a| a.value().to_string());
+                let kimlik_bul = |yorumlar: &[crate::belge::Yorum], pid: &str| {
+                    yorumlar.iter().find(|y| y.para_id.as_deref() == Some(pid)).map(|y| y.kimlik)
+                };
+                for n in doc.descendants().filter(|c| c.tag_name().name() == "commentEx") {
+                    let Some(pid) = ozellik(&n, "paraId") else { continue };
+                    let ust = ozellik(&n, "paraIdParent").and_then(|u| kimlik_bul(&b.yorumlar, &u));
+                    let bitti = ozellik(&n, "done").is_some_and(|v| v == "1" || v == "true");
+                    if let Some(y) = b.yorumlar.iter_mut().find(|y| y.para_id.as_deref() == Some(pid.as_str())) {
+                        y.ust = ust.filter(|u| *u != y.kimlik);
+                        y.cozuldu = bitti;
+                    }
+                }
             }
         }
         b
@@ -1164,22 +1429,42 @@ fn paragraf_oku(p: Node, kaynak: &str, adlar: &HashMap<String, String>, bag: &Ba
         }
     };
 
-    if let Some(ppr) = cocuk(p, "pPr") {
-        ozgun.ppr = cocuk_listesi(ppr, kaynak);
-        if let Some(id) = cocuk(ppr, "pStyle").and_then(|n| w_attr(&n, "val")) {
-            par.stil = stil_coz(id, adlar);
+    let stil_hiza = |ppr: Node| {
+        let mut stil = cocuk(ppr, "pStyle").and_then(|n| w_attr(&n, "val")).map_or(Stil::Normal, |id| stil_coz(id, adlar));
+        if cocuk(ppr, "numPr").is_some() && !stil.baslik_mi() {
+            stil = Stil::Madde;
         }
-        if cocuk(ppr, "numPr").is_some() && !par.stil.baslik_mi() {
-            par.stil = Stil::Madde;
-        }
-        par.hiza = match cocuk(ppr, "jc").and_then(|n| w_attr(&n, "val")) {
+        let hiza = match cocuk(ppr, "jc").and_then(|n| w_attr(&n, "val")) {
             Some("center") => Hiza::Orta,
             Some("right" | "end") => Hiza::Sag,
             Some("both" | "distribute") => Hiza::IkiYana,
             _ => Hiza::Sol,
         };
+        (stil, hiza)
+    };
+    if let Some(ppr) = cocuk(p, "pPr") {
+        ozgun.ppr = cocuk_listesi(ppr, kaynak).into_iter().filter(|(ad, _)| ad != "pPrChange").collect();
+        (par.stil, par.hiza) = stil_hiza(ppr);
+        par.par_izi = cocuk(ppr, "pPrChange").map(|d| {
+            let (stil, hiza) = cocuk(d, "pPr").map_or((Stil::Normal, Hiza::Sol), stil_hiza);
+            Rc::new(crate::belge::ParIzi {
+                yazar: w_attr(&d, "author").unwrap_or("").to_string(),
+                tarih: w_attr(&d, "date").unwrap_or("").to_string(),
+                stil,
+                hiza,
+                ham: Some(kaynak[d.range()].to_string()),
+            })
+        });
         par.aralik = aralik_oku(ppr);
+        if let Some(rpr) = cocuk(ppr, "rPr") {
+            par.isaret = cocuk(rpr, "ins").map(|n| iz_oku(n, IzTuru::Ekleme)).or_else(|| cocuk(rpr, "del").map(|n| iz_oku(n, IzTuru::Silme)));
+            if cocuk(rpr, "moveFrom").is_some() || cocuk(rpr, "moveTo").is_some() {
+                neden("değişiklik izleme");
+            }
+        }
     }
+    let yorum_araliklari = bag.yorum_araliklari_al(p);
+    let mut izler: HashMap<roxmltree::NodeId, Rc<Iz>> = HashMap::new();
     // Paragrafın içinde açılıp kapanan yer imleri Yazıt'ın olur; öbürleri
     // (paragraflara yayılan) özgün öğe olarak kalır.
     let kapananlar: HashSet<&str> = p.children().filter(|c| w(c, "bookmarkEnd")).filter_map(|c| w_attr(&c, "id")).collect();
@@ -1208,6 +1493,17 @@ fn paragraf_oku(p: Node, kaynak: &str, adlar: &HashMap<String, String>, bag: &Ba
             if w_attr(&c, "instr").and_then(alan_kodu).is_none() || !c.descendants().any(|d| w(&d, "r")) {
                 neden("alan");
             }
+        } else if w(&c, "ins") || w(&c, "del") {
+            // Yalnız satırları saran izlenen değişiklik düzenlenebilir.
+            let sade = c.children().filter(|x| x.is_element()).all(|x| w(&x, "r") || w(&x, "commentRangeStart") || w(&x, "commentRangeEnd"));
+            if !sade || c.descendants().any(|d| w(&d, "fldChar") || w(&d, "instrText") || w(&d, "delInstrText")) {
+                neden("değişiklik izleme");
+            }
+        } else if w(&c, "commentRangeStart") || w(&c, "commentRangeEnd") {
+            let id = w_attr(&c, "id").and_then(|v| v.parse::<u32>().ok());
+            if !id.is_some_and(|id| bag.yorumlar.iter().any(|y| y.kimlik == id)) {
+                neden("yorum");
+            }
         } else if let Some(n) = paragraf_ogesi_nedeni(c) {
             neden(n);
         }
@@ -1227,6 +1523,12 @@ fn paragraf_oku(p: Node, kaynak: &str, adlar: &HashMap<String, String>, bag: &Ba
         let onceki = metin.len();
         let ust = |ad: &str| r.ancestors().skip(1).take_while(|a| *a != p).find(|a| w(a, ad));
         let kopru = ust("hyperlink").and_then(|h| kopruler.entry(h.id()).or_insert_with(|| kopru_oku(h, bag)).clone());
+        let iz = ust("ins")
+            .map(|n| (n, IzTuru::Ekleme))
+            .or_else(|| ust("del").map(|n| (n, IzTuru::Silme)))
+            .map(|(n, tur)| izler.entry(n.id()).or_insert_with(|| iz_oku(n, tur)).clone());
+        let konum = r.range().start;
+        let yorum = yorum_araliklari.iter().rev().find(|(_, a, b)| *a <= konum && konum < *b).map(|(k, _, _)| *k);
         let mut alan = ust("fldSimple").and_then(|f| {
             basit_alanlar.entry(f.id()).or_insert_with(|| w_attr(&f, "instr").and_then(alan_kodu).map(Alan::yeni)).clone()
         });
@@ -1299,7 +1601,7 @@ fn paragraf_oku(p: Node, kaynak: &str, adlar: &HashMap<String, String>, bag: &Ba
                 neden(n);
             }
             match c.tag_name().name() {
-                "t" if w(&c, "t") => metin.push_str(c.text().unwrap_or("")),
+                "t" | "delText" if w(&c, "t") || w(&c, "delText") => metin.push_str(c.text().unwrap_or("")),
                 "tab" if w(&c, "tab") => metin.push('\t'),
                 "br" | "cr" if w(&c, "br") || w(&c, "cr") => metin.push('\n'),
                 "noBreakHyphen" => metin.push('\u{2011}'),
@@ -1309,6 +1611,8 @@ fn paragraf_oku(p: Node, kaynak: &str, adlar: &HashMap<String, String>, bag: &Ba
         }
         let mut bicim = cocuk(r, "rPr").map(|n| bicim_oku(n, kaynak)).unwrap_or_default();
         bicim.kopru = kopru;
+        bicim.iz = iz;
+        bicim.yorum = yorum;
         if let Some(n) = not {
             // Dipnot başvurusu: numarası sonra verilir; üst simge görünür.
             metin.truncate(onceki);
@@ -1424,7 +1728,7 @@ fn satirlari_gez<'a, 'i>(n: Node<'a, 'i>, f: &mut impl FnMut(Node<'a, 'i>)) {
             f(c);
         } else if w(&c, "hyperlink") || w(&c, "ins") || w(&c, "smartTag") || w(&c, "fldSimple")
             || w(&c, "sdt") || w(&c, "sdtContent") || w(&c, "customXml") || w(&c, "bdo") || w(&c, "dir")
-            || w(&c, "moveTo")
+            || w(&c, "moveTo") || w(&c, "del")
         {
             satirlari_gez(c, f);
         }
@@ -1714,6 +2018,16 @@ fn yaz_yeni<Y: Write + Seek>(belge: &Belge, yazici: Y) -> Result<(), Hata> {
             not_dosyalari.push((ad, x));
         }
     }
+    let yorumlar = yorum_parcasi(belge, None, &ids.yorum_acik);
+    if yorumlar.is_some() {
+        iliskiler.push_str(YORUM_ILISKISI);
+        turler.push(YORUM_TURU.into());
+    }
+    let yanitlar = yorumlar.as_ref().and_then(|_| yanit_parcasi(belge, None, &ids.yorum_acik));
+    if yanitlar.is_some() {
+        iliskiler.push_str(YANIT_ILISKISI);
+        turler.push(YANIT_TURU.into());
+    }
     let ayarlar = yeni_ayarlar(belge);
     if ayarlar.is_some() {
         iliskiler.push_str(r#"<Relationship Id="rIdAyar" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/settings" Target="settings.xml"/>"#);
@@ -1731,6 +2045,12 @@ fn yaz_yeni<Y: Write + Seek>(belge: &Belge, yazici: Y) -> Result<(), Hata> {
     dosyalar.extend(not_dosyalari);
     if let Some(a) = ayarlar {
         dosyalar.push(("word/settings.xml", a));
+    }
+    if let Some(y) = yorumlar {
+        dosyalar.push(("word/comments.xml", y));
+    }
+    if let Some(y) = yanitlar {
+        dosyalar.push(("word/commentsExtended.xml", y));
     }
     for (ad, icerik) in dosyalar {
         zip.start_file(ad, secenek())?;
@@ -1775,9 +2095,56 @@ struct StilKimlik {
     notlar: Vec<(bool, i32, Option<String>)>,
     /// Yazıt'ın yazdığı yer imi sayısı (w:id).
     yer_imi: u32,
+    /// Yazılan izlenen değişiklik sayısı (yeni w:id).
+    iz: u32,
+    /// Yorumlar: belgede bilinenler, son göründükleri paragraf, aralığı
+    /// açılanlar/kapananlar ve yazılan paragrafın sırası.
+    yorum_var: HashSet<u32>,
+    yorum_son: HashMap<u32, usize>,
+    yorum_acik: HashSet<u32>,
+    yorum_kapali: HashSet<u32>,
+    /// Üst yorum → yanıtları (aralık işaretleri üstünkiyle birlikte yazılır).
+    yanitlar: HashMap<u32, Vec<u32>>,
+    par_sira: usize,
 }
 
 impl StilKimlik {
+    /// Yorum aralıklarını yazmak için belgeyi tanır.
+    fn yorum_hazirla(&mut self, belge: &Belge) {
+        self.yorum_var = belge.yorumlar.iter().map(|y| y.kimlik).collect();
+        self.yanitlar.clear();
+        for y in &belge.yorumlar {
+            if let Some(u) = y.ust.filter(|u| self.yorum_var.contains(u)) {
+                self.yanitlar.entry(u).or_default().push(y.kimlik);
+            }
+        }
+        for (i, p) in belge.paragraflar.iter().enumerate() {
+            for d in &p.dilimler {
+                if let Some(k) = d.bicim.yorum {
+                    self.yorum_son.insert(k, i);
+                }
+            }
+        }
+    }
+
+    /// Birebir yazılan XML'deki yorum işaretleri (yeniden yazılmasınlar).
+    fn ham_tara(&mut self, ham: &str) {
+        if !ham.contains("comment") {
+            return;
+        }
+        for (oge, kume) in [("commentRangeStart", 0), ("commentReference", 0), ("commentRangeEnd", 1)] {
+            for (i, _) in ham.match_indices(oge) {
+                let etiket = &ham[i..ham[i..].find('>').map_or(ham.len(), |e| i + e)];
+                let Some(id) = etiket.split("id=\"").nth(1).and_then(|s| s.split('"').next()).and_then(|v| v.parse::<u32>().ok()) else { continue };
+                if kume == 0 {
+                    self.yorum_acik.insert(id);
+                } else {
+                    self.yorum_kapali.insert(id);
+                }
+            }
+        }
+    }
+
     fn bos() -> Self {
         StilKimlik {
             var: HashMap::new(),
@@ -1791,6 +2158,13 @@ impl StilKimlik {
             not_kullanilan: HashSet::new(),
             notlar: Vec::new(),
             yer_imi: 0,
+            iz: 0,
+            yorum_var: HashSet::new(),
+            yorum_son: HashMap::new(),
+            yorum_acik: HashSet::new(),
+            yorum_kapali: HashSet::new(),
+            yanitlar: HashMap::new(),
+            par_sira: 0,
         }
     }
 
@@ -2015,7 +2389,35 @@ fn ozellik_duzenle(
 
 /// Karakter biçiminin `w:rPr` çocukları. Özgün özelliklerden modelin
 /// değiştirmediği öğeler olduğu gibi kalır (tema yazı tipi, `w:bCs`…).
+/// İzlenen değişiklik öğesinin `w:id`, `w:author`, `w:date` öznitelikleri.
+fn iz_oznitelikleri(yazar: &str, tarih: &str) -> String {
+    use std::sync::atomic::{AtomicU32, Ordering};
+    static SIRA: AtomicU32 = AtomicU32::new(0x7800_0000);
+    let mut x = format!(r#" w:id="{}" w:author=""#, SIRA.fetch_add(1, Ordering::Relaxed));
+    kacir(yazar, &mut x);
+    x.push('"');
+    if !tarih.is_empty() {
+        x.push_str(r#" w:date=""#);
+        kacir(tarih, &mut x);
+        x.push('"');
+    }
+    x
+}
+
 fn rpr_listesi(b: &Bicim) -> Vec<(String, String)> {
+    let mut liste = rpr_listesi_ic(b);
+    if let Some(iz) = &b.bicim_izi {
+        // Önceki biçim: `w:rPrChange` rPr'nin son çocuğu.
+        let mut e = format!("<w:rPrChange{}><w:rPr>", iz_oznitelikleri(&iz.yazar, &iz.tarih));
+        rpr_listesi_ic(&iz.onceki).iter().for_each(|(_, x)| e.push_str(x));
+        e.push_str("</w:rPr></w:rPrChange>");
+        liste.retain(|(ad, _)| ad != "rPrChange");
+        liste.push(("rPrChange".into(), e));
+    }
+    liste
+}
+
+fn rpr_listesi_ic(b: &Bicim) -> Vec<(String, String)> {
     let bos = Vec::new();
     let ozgun = b.ozgun.as_deref().unwrap_or(&bos);
     // Özgünün kendi okunuşu: hangi alanın değiştiği buna göre anlaşılır.
@@ -2217,7 +2619,55 @@ fn paragraf_xml(p: &Paragraf, o: Option<&Ozgun>, ids: &mut StilKimlik, yer_imler
     }
     let once = o.map_or_else(Aralik::default, |o| o.imza.aralik);
     aralik_ogeleri(ppr_ozgun, once, p.aralik, &mut kaldir, &mut ekle);
-    let ppr = ozellik_duzenle(ppr_ozgun, &kaldir, ekle, PPR_SIRA);
+    if let Some(iz) = &p.par_izi {
+        // Önceki paragraf biçimi.
+        let e = iz.ham.clone().unwrap_or_else(|| {
+            let mut e = format!("<w:pPrChange{}><w:pPr>", iz_oznitelikleri(&iz.yazar, &iz.tarih));
+            if let Some(id) = ids.id(iz.stil) {
+                e.push_str(r#"<w:pStyle w:val=""#);
+                kacir(&id, &mut e);
+                e.push_str(r#""/>"#);
+            }
+            if iz.stil == Stil::Madde {
+                e.push_str(&format!(r#"<w:numPr><w:ilvl w:val="0"/><w:numId w:val="{}"/></w:numPr>"#, ids.num_id));
+            }
+            match iz.hiza {
+                Hiza::Sol => {}
+                Hiza::Orta => e.push_str(r#"<w:jc w:val="center"/>"#),
+                Hiza::Sag => e.push_str(r#"<w:jc w:val="right"/>"#),
+                Hiza::IkiYana => e.push_str(r#"<w:jc w:val="both"/>"#),
+            }
+            e.push_str("</w:pPr></w:pPrChange>");
+            e
+        });
+        ekle.push(("pPrChange", e));
+    }
+    let mut ppr = ozellik_duzenle(ppr_ozgun, &kaldir, ekle, PPR_SIRA);
+    let isaret_ozgun = o.and_then(|o| o.imza.isaret.clone());
+    if p.isaret != isaret_ozgun {
+        // Paragraf işaretinin izi değişti: eskisi çıkar, yenisi rPr'nin başına.
+        for (ad, xml) in &mut ppr {
+            if ad == "rPr" {
+                for etiket in ["<w:ins ", "<w:del "] {
+                    if let Some(i) = xml.find(etiket) {
+                        if let Some(son) = xml[i..].find("/>") {
+                            xml.replace_range(i..i + son + 2, "");
+                        }
+                    }
+                }
+            }
+        }
+        ppr.retain(|(ad, xml)| ad != "rPr" || xml.trim_end_matches(' ') != "<w:rPr></w:rPr>");
+        if let Some(iz) = &p.isaret {
+            let ad = if iz.tur == IzTuru::Ekleme { "ins" } else { "del" };
+            let oge = format!("<w:{ad}{}/>", iz_oznitelikleri(&iz.yazar, &iz.tarih));
+            match ppr.iter_mut().find(|(a, _)| a == "rPr") {
+                Some((_, xml)) if xml.starts_with("<w:rPr>") => xml.insert_str(7, &oge),
+                Some((_, xml)) => *xml = format!("<w:rPr>{oge}</w:rPr>"),
+                None => ppr = ozellik_duzenle(&ppr, &[], vec![("rPr", format!("<w:rPr>{oge}</w:rPr>"))], PPR_SIRA),
+            }
+        }
+    }
 
     if p.buyuk != 0 && !p.harf.is_empty() {
         x.push_str(&format!(
@@ -2277,10 +2727,53 @@ fn paragraf_xml(p: &Paragraf, o: Option<&Ozgun>, ids: &mut StilKimlik, yer_imler
             }
             x.push_str(r#" w:history="1">"#);
         }
-        for (r, bicim) in &parcalar[k..son] {
-            parca_xml(&p.metin[r.clone()], bicim, ids, x);
+        for j in k..son {
+            let (r, bicim) = &parcalar[j];
+            let yorum = bicim.yorum.filter(|n| ids.yorum_var.contains(n));
+            if let Some(n) = yorum {
+                if ids.yorum_acik.insert(n) {
+                    x.push_str(&format!(r#"<w:commentRangeStart w:id="{n}"/>"#));
+                    for y in ids.yanitlar.get(&n).cloned().unwrap_or_default() {
+                        ids.yorum_acik.insert(y);
+                        x.push_str(&format!(r#"<w:commentRangeStart w:id="{y}"/>"#));
+                    }
+                }
+            }
+            match &bicim.iz {
+                Some(iz) => {
+                    ids.iz += 1;
+                    let ad = if iz.tur == IzTuru::Ekleme { "ins" } else { "del" };
+                    x.push_str(&format!(r#"<w:{ad} w:id="{}" w:author=""#, 0x7000_0000u32 + ids.iz));
+                    kacir(&iz.yazar, x);
+                    x.push('"');
+                    if !iz.tarih.is_empty() {
+                        x.push_str(r#" w:date=""#);
+                        kacir(&iz.tarih, x);
+                        x.push('"');
+                    }
+                    x.push('>');
+                    let mut ic = String::new();
+                    parca_xml(&p.metin[r.clone()], bicim, ids, &mut ic);
+                    if iz.tur == IzTuru::Silme {
+                        ic = ic.replace("<w:t ", "<w:delText ").replace("<w:t>", "<w:delText>").replace("</w:t>", "</w:delText>");
+                    }
+                    x.push_str(&ic);
+                    x.push_str(&format!("</w:{ad}>"));
+                }
+                None => parca_xml(&p.metin[r.clone()], bicim, ids, x),
+            }
             if kapsam == Some(r.end) {
                 imleri_kapat(x);
+            }
+            if let Some(n) = yorum {
+                let devam = parcalar.get(j + 1).is_some_and(|(_, b)| b.yorum == Some(n));
+                if !devam && ids.yorum_son.get(&n) == Some(&ids.par_sira) && ids.yorum_kapali.insert(n) {
+                    x.push_str(&format!(r#"<w:commentRangeEnd w:id="{n}"/><w:r><w:commentReference w:id="{n}"/></w:r>"#));
+                    for y in ids.yanitlar.get(&n).cloned().unwrap_or_default() {
+                        ids.yorum_kapali.insert(y);
+                        x.push_str(&format!(r#"<w:commentRangeEnd w:id="{y}"/><w:r><w:commentReference w:id="{y}"/></w:r>"#));
+                    }
+                }
             }
         }
         if kopru.is_some() {
@@ -2307,13 +2800,18 @@ fn govde_ve_kimlikler(belge: &Belge, basvuru: &[(&str, Option<String>)]) -> (Str
     }
     x.push_str("<w:body>");
     let mut ids = StilKimlik::standart();
-    for p in &belge.paragraflar {
+    ids.yorum_hazirla(belge);
+    for (sira, p) in belge.paragraflar.iter().enumerate() {
+        ids.par_sira = sira;
         match (p.tur, p.ozgun.first()) {
             (Tur::Blok, _) if p.tablo.as_ref().is_some_and(|t| t.degisti || p.ozgun.is_empty()) => {
                 tablo_xml(p.tablo.as_deref().expect("tablo"), &mut ids, &mut x)
             }
             // Yazıt'ın eklediği blok (resim, sayfa sonu…) kendi XML'iyle.
-            (Tur::Blok, Some(o)) => x.push_str(&o.ham),
+            (Tur::Blok, Some(o)) => {
+                ids.ham_tara(&o.ham);
+                x.push_str(&o.ham)
+            }
             (Tur::Blok, None) => {}
             _ => paragraf_xml(p, None, &mut ids, false, &mut x),
         }
@@ -2329,6 +2827,22 @@ fn govde_ve_kimlikler(belge: &Belge, basvuru: &[(&str, Option<String>)]) -> (Str
     x.push_str("</w:sectPr>");
     x.push_str("</w:body></w:document>");
     (x, ids)
+}
+
+/// Birebir yazılacak paragrafın yorum işaretleri modelle tutarlı mı: eklenen
+/// yanıtın işareti eksik ya da silinen yanıtınki fazla değil.
+fn yanitlar_tutarli(belge: &Belge, p: &Paragraf, ham: &str) -> bool {
+    if p.tur != Tur::Duz || !ham.contains("comment") {
+        return true;
+    }
+    let isaretli = |id: u32| ham.contains(&format!(r#"commentRangeStart w:id="{id}""#)) || ham.contains(&format!(r#"commentReference w:id="{id}""#));
+    let ustler: HashSet<u32> = p.dilimler.iter().filter_map(|d| d.bicim.yorum).collect();
+    let eksik = belge.yorumlar.iter().any(|y| y.ust.is_some_and(|u| ustler.contains(&u) && isaretli(u)) && !isaretli(y.kimlik));
+    let fazla = ham.match_indices(r#"commentReference w:id=""#).any(|(i, e)| {
+        let bas = i + e.len();
+        ham[bas..].split('"').next().and_then(|v| v.parse::<u32>().ok()).is_some_and(|id| !belge.yorumlar.iter().any(|y| y.kimlik == id))
+    });
+    !eksik && !fazla
 }
 
 fn imlec(o: &Rc<Ozgun>) -> *const Ozgun {
@@ -2353,13 +2867,15 @@ fn korumali_govde(belge: &Belge, k: &Kaynak, ids: &mut StilKimlik, basvuru: &[(&
         .map(|p| {
             let Some(o) = p.ozgun.first() else { return false };
             let uygun = (p.tur == Tur::Blok && !p.tablo.as_ref().is_some_and(|t| t.degisti)) || (p.tur != Tur::Blok && p.imza() == o.imza);
-            uygun && birebir_ozgun.insert(imlec(o))
+            uygun && yanitlar_tutarli(belge, p, &o.ham) && birebir_ozgun.insert(imlec(o))
         })
         .collect();
 
     // 2. geçiş. Bir özgünün görünmez öğeleri ve yer imleri bir kez yazılır.
     let mut aktarilan: HashSet<*const Ozgun> = HashSet::new();
-    for (p, &bire) in belge.paragraflar.iter().zip(&birebir) {
+    ids.yorum_hazirla(belge);
+    for (sira, (p, &bire)) in belge.paragraflar.iter().zip(&birebir).enumerate() {
+        ids.par_sira = sira;
         // Sahipsiz kalan (birebir yazılmayacak) özgünlerin artıkları.
         let mut artik_yer_imi = |o: &Rc<Ozgun>, x: &mut String, yer_imi: bool| {
             if birebir_ozgun.contains(&imlec(o)) || !aktarilan.insert(imlec(o)) {
@@ -2384,7 +2900,12 @@ fn korumali_govde(belge: &Belge, k: &Kaynak, ids: &mut StilKimlik, basvuru: &[(&
         };
         if bire {
             aktarilan.insert(imlec(o));
-            o.onceki.iter().for_each(|e| x.push_str(e));
+            o.onceki.iter().for_each(|e| {
+                ids.ham_tara(e);
+                x.push_str(e)
+            });
+            ids.ham_tara(&o.on_ham);
+            ids.ham_tara(&o.ham);
             x.push_str(&o.on_ham);
             x.push_str(&o.ham);
         } else if let Some(t) = &p.tablo {
@@ -2474,11 +2995,51 @@ fn yaz_korumali<Y: Write + Seek>(belge: &Belge, k: &Kaynak, yazici: Y) -> Result
             }
         }
     }
+    // Üst/alt bilgideki ve notlardaki yorumlar da başvurulmuş sayılır.
+    for (ad, icerik) in &k.parcalar {
+        if ["word/header", "word/footer", "word/footnotes", "word/endnotes"].iter().any(|b| ad.starts_with(b)) {
+            ids.ham_tara(&String::from_utf8_lossy(icerik));
+        }
+    }
+    match metin("word/comments.xml") {
+        Some(o) => {
+            if let Some(y) = yorum_parcasi(belge, Some(&o), &ids.yorum_acik) {
+                degisen.insert("word/comments.xml", y);
+            }
+        }
+        None => {
+            if let Some(y) = yorum_parcasi(belge, None, &ids.yorum_acik) {
+                yeni_parcalar.push(("word/comments.xml", y));
+                tur_ekle.push(YORUM_TURU);
+                iliski_ekle.push(YORUM_ILISKISI);
+            }
+        }
+    }
+    match metin("word/commentsExtended.xml") {
+        Some(o) => {
+            if let Some(y) = yanit_parcasi(belge, Some(&o), &ids.yorum_acik) {
+                degisen.insert("word/commentsExtended.xml", y);
+            }
+        }
+        None => {
+            if let Some(y) = yanit_parcasi(belge, None, &ids.yorum_acik) {
+                yeni_parcalar.push(("word/commentsExtended.xml", y));
+                tur_ekle.push(YANIT_TURU);
+                iliski_ekle.push(YANIT_ILISKISI);
+            }
+        }
+    }
     let zemin = belge.sayfa.degisti && belge.sayfa.renk.is_some();
-    if zemin || belge.koruma_degisti {
+    let izle_farkli = metin("word/settings.xml").map_or(belge.izle, |a| izleme_ayari(&a) != belge.izle);
+    if zemin || belge.koruma_degisti || izle_farkli {
         match metin("word/settings.xml") {
             Some(a) => {
                 let mut yeni = a.clone();
+                if izle_farkli {
+                    if let Some(y) = ayarlara_izleme(&yeni, belge.izle) {
+                        yeni = y;
+                    }
+                }
                 if zemin {
                     if let Some(y) = ayarlara_zemin(&yeni) {
                         yeni = y;
@@ -2493,7 +3054,7 @@ fn yaz_korumali<Y: Write + Seek>(belge: &Belge, k: &Kaynak, yazici: Y) -> Result
                     degisen.insert("word/settings.xml", yeni);
                 }
             }
-            None if !zemin && belge.koruma.is_none() => {}
+            None if !zemin && belge.koruma.is_none() && !belge.izle => {}
             None => {
                 yeni_parcalar.push(("word/settings.xml", yeni_ayarlar(belge).unwrap_or_else(|| AYARLAR_ZEMINLI.into())));
                 tur_ekle.push(AYARLAR_TURU);
@@ -2611,12 +3172,15 @@ const AYARLAR_ZEMINLI: &str = r#"<?xml version="1.0" encoding="UTF-8" standalone
 /// Yeni belgenin ayarları (gerekmiyorsa `None`).
 fn yeni_ayarlar(belge: &Belge) -> Option<String> {
     let zemin = belge.sayfa.renk.is_some();
-    if !zemin && belge.koruma.is_none() {
+    if !zemin && belge.koruma.is_none() && !belge.izle {
         return None;
     }
     let mut ic = String::new();
     if zemin {
         ic.push_str("<w:displayBackgroundShape/>");
+    }
+    if belge.izle {
+        ic.push_str("<w:trackRevisions/>");
     }
     if let Some(k) = &belge.koruma {
         ic.push_str(&k.xml());
@@ -2700,10 +3264,12 @@ mod tests {
         let p = &b.paragraflar;
         assert_eq!(p.len(), 5);
         assert_eq!((p[0].metin.as_str(), p[0].stil), ("Bölüm", Stil::Baslik2));
-        assert_eq!(p[1].metin, "yarı düz bağ");
+        // İzlenen silme metinde kalır (üstü çizili görünür).
+        assert_eq!(p[1].metin, "yarı düz bağsilinen");
+        assert_eq!(p[1].gorunen_metin(), "yarı düz bağ");
         // Satır biçimleri ayrı dilimler.
         let k: Vec<_> = p[1].araliklar().map(|(r, b)| (&p[1].metin[r], b.kalin)).collect();
-        assert_eq!(k, vec![("yarı ", Some(true)), ("düz", None), (" bağ", Some(true))]);
+        assert_eq!(k, vec![("yarı ", Some(true)), ("düz", None), (" bağ", Some(true)), ("silinen", None)]);
         assert_eq!(p[2].metin, "tam & kalın");
         assert_eq!((p[2].dilimler[0].bicim.kalin, p[2].dilimler[0].bicim.italik), (Some(true), Some(false)));
         assert_eq!(p[3].metin, "hücre");
@@ -2796,6 +3362,156 @@ mod tests {
         body.children().filter(|c| c.is_element()).map(|c| xml[c.range()].to_string()).collect()
     }
 
+    // ------------------------------------------------ değişiklik izleme, yorumlar
+
+    const IZLI: &str = concat!(
+        r#"<w:p><w:r><w:t xml:space="preserve">Sınav </w:t></w:r><w:ins w:id="1" w:author="Ali" w:date="2026-01-02T03:04:05Z"><w:r><w:t>yarın</w:t></w:r></w:ins>"#,
+        r#"<w:del w:id="2" w:author="Ali" w:date="2026-01-02T03:04:05Z"><w:r><w:delText>bugün</w:delText></w:r></w:del><w:r><w:t xml:space="preserve"> saat </w:t></w:r>"#,
+        r#"<w:commentRangeStart w:id="0"/><w:r><w:t>10</w:t></w:r><w:commentRangeEnd w:id="0"/><w:r><w:commentReference w:id="0"/></w:r></w:p>"#,
+        r#"<w:p><w:r><w:t>İkinci</w:t></w:r></w:p>"#,
+    );
+    const YORUMLAR: &str = r#"<w:comments xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:comment w:id="0" w:author="Veli" w:date="2026-01-03T00:00:00Z" w:initials="V"><w:p><w:r><w:annotationRef/></w:r><w:r><w:t>Saat kesin mi?</w:t></w:r></w:p></w:comment></w:comments>"#;
+
+    #[test]
+    fn izli_ve_yorumlu_paragraf_duzenlenebilir() {
+        let girdi = paket(IZLI, &[("word/comments.xml", YORUMLAR)]);
+        let b = ac_bayt(girdi.clone());
+        let p = &b.paragraflar[0];
+        assert_eq!(p.tur, Tur::Duz, "{}", p.etiket);
+        assert_eq!(p.metin, "Sınav yarınbugün saat 10");
+        let iz = |b: usize| p.iz_konumda(b).map(|i| (i.tur, i.yazar.clone()));
+        assert_eq!(iz(p.metin.find("yarın").unwrap()), Some((IzTuru::Ekleme, "Ali".into())));
+        assert_eq!(iz(p.metin.find("bugün").unwrap()), Some((IzTuru::Silme, "Ali".into())));
+        assert_eq!(iz(0), None);
+        let yorumlu: String = p.araliklar().filter(|(_, b)| b.yorum == Some(0)).map(|(r, _)| &p.metin[r]).collect();
+        assert_eq!(yorumlu, "10");
+        assert_eq!(b.yorumlar.len(), 1);
+        assert_eq!((b.yorumlar[0].yazar.as_str(), b.yorumlar[0].metin.as_str()), ("Veli", "Saat kesin mi?"));
+        // Değişmeyen belge birebir; comments.xml yeniden yazılmaz.
+        let cikti = kaydet_bayt(&b);
+        assert_eq!(govde_ogeleri(&parca_metin(&cikti, "word/document.xml")), govde_ogeleri(&parca_metin(&girdi, "word/document.xml")));
+        assert_eq!(parca_metin(&cikti, "word/comments.xml"), YORUMLAR);
+    }
+
+    #[test]
+    fn izli_paragraf_duzenlenince_yeniden_yazilir() {
+        let mut b = ac_bayt(paket(IZLI, &[("word/comments.xml", YORUMLAR)]));
+        let mut p = b.paragraflar[0].clone();
+        p.araya(0, "Not: ", &Bicim { iz: Some(Iz::yeni(IzTuru::Ekleme, "Ayşe", "2026-12-09T00:00:00Z")), ..Default::default() });
+        b.paragraflar[0] = p;
+        b.izle = true;
+        let cikti = kaydet_bayt(&b);
+        let xml = parca_metin(&cikti, "word/document.xml");
+        assert!(xml.contains(r#"w:author="Ayşe""#) && xml.contains("<w:delText"), "{xml}");
+        assert_eq!(xml.matches("commentRangeStart").count(), 1);
+        assert_eq!(xml.matches("commentRangeEnd").count(), 1);
+        assert!(parca_metin(&cikti, "word/settings.xml").contains("trackRevisions"));
+        let b2 = ac_bayt(cikti);
+        let p2 = &b2.paragraflar[0];
+        assert_eq!(p2.metin, "Not: Sınav yarınbugün saat 10");
+        assert_eq!(p2.iz_konumda(0).map(|i| i.yazar.as_str()), Some("Ayşe"));
+        assert_eq!(p2.iz_konumda(p2.metin.find("bugün").unwrap()).map(|i| i.tur), Some(IzTuru::Silme));
+        assert!(b2.izle);
+        assert_eq!(b2.yorumlar.len(), 1);
+    }
+
+    #[test]
+    fn yeni_yorum_ve_silinen_yorum() {
+        // Yeni belgede yorum: comments.xml, ilişki ve içerik türü eklenir.
+        let mut p = Paragraf::yeni("merhaba dünya");
+        p.bicim_uygula(0..7, &|b| b.yorum = Some(3));
+        let mut b = Belge::yeni(vec![p, Paragraf::yeni("son")]);
+        b.yorumlar.push(crate::belge::Yorum { kimlik: 3, yazar: "Ayşe".into(), bas_harf: "A".into(), tarih: "2026-12-09T00:00:00Z".into(), metin: "iki\nsatır".into(), ozgun: None, ..Default::default() });
+        let cikti = kaydet_bayt(&b);
+        assert!(parca_metin(&cikti, "[Content_Types].xml").contains("comments+xml"));
+        assert!(parca_metin(&cikti, "word/_rels/document.xml.rels").contains("comments.xml"));
+        let b2 = ac_bayt(cikti);
+        assert_eq!(b2.yorumlar[0].metin, "iki\nsatır");
+        let p2 = &b2.paragraflar[0];
+        assert_eq!(p2.araliklar().find(|(_, b)| b.yorum.is_some()).map(|(r, _)| r), Some(0..7));
+        // Korumalı belgede yorum kaldırılınca comments.xml'den de çıkar.
+        let mut b = ac_bayt(paket(IZLI, &[("word/comments.xml", YORUMLAR)]));
+        let mut p = b.paragraflar[0].clone();
+        let n = p.metin.len();
+        p.bicim_uygula(0..n, &|b| b.yorum = None);
+        b.paragraflar[0] = p;
+        b.yorumlar.clear();
+        let cikti = kaydet_bayt(&b);
+        assert!(!parca_metin(&cikti, "word/document.xml").contains("comment"));
+        assert!(!parca_metin(&cikti, "word/comments.xml").contains("w:comment "));
+    }
+
+    #[test]
+    fn yanit_ve_cozuldu_gidis_donus() {
+        let mut p = Paragraf::yeni("merhaba dünya");
+        p.bicim_uygula(0..7, &|b| b.yorum = Some(0));
+        let mut b = Belge::yeni(vec![p]);
+        let y = |kimlik, ust, metin: &str| crate::belge::Yorum { kimlik, yazar: "Ayşe".into(), bas_harf: "A".into(), tarih: "2026-12-09T00:00:00Z".into(), metin: metin.into(), ust, ..Default::default() };
+        b.yorumlar.push(crate::belge::Yorum { cozuldu: true, ..y(0, None, "soru") });
+        b.yorumlar.push(y(1, Some(0), "yanıt"));
+        let cikti = kaydet_bayt(&b);
+        let govde = parca_metin(&cikti, "word/document.xml");
+        assert_eq!(govde.matches("commentReference").count(), 2);
+        let ext = parca_metin(&cikti, "word/commentsExtended.xml");
+        roxmltree::Document::parse(&ext).unwrap();
+        roxmltree::Document::parse(&parca_metin(&cikti, "word/comments.xml")).unwrap();
+        assert!(ext.contains("paraIdParent") && ext.contains(r#"w15:done="1""#));
+        assert!(parca_metin(&cikti, "[Content_Types].xml").contains("commentsExtended+xml"));
+        let b2 = ac_bayt(cikti);
+        assert_eq!(b2.yorumlar.len(), 2);
+        assert!(b2.yorumlar[0].cozuldu && b2.yorumlar[0].ust.is_none());
+        assert_eq!(b2.yorumlar[1].ust, Some(0));
+        // Yanıtın aralığı üstünün bağını ezmez.
+        assert_eq!(b2.paragraflar[0].araliklar().find(|(_, b)| b.yorum.is_some()).map(|(_, b)| b.yorum), Some(Some(0)));
+        // Korumalı yazımda yeni yanıt: paragraf yeniden yazılır, işaretleri eklenir.
+        let mut b3 = b2.clone();
+        b3.yorumlar.push(y(2, Some(0), "ikinci yanıt"));
+        let cikti = kaydet_bayt(&b3);
+        assert_eq!(parca_metin(&cikti, "word/document.xml").matches("commentReference").count(), 3);
+        let b4 = ac_bayt(cikti);
+        assert_eq!(b4.yorumlar.iter().filter(|y| y.ust == Some(0)).count(), 2);
+        // Değişmeyen belge: commentsExtended yeniden yazılmaz.
+        let ilk = kaydet_bayt(&b2);
+        let tekrar = kaydet_bayt(&ac_bayt(ilk.clone()));
+        assert_eq!(parca_metin(&ilk, "word/commentsExtended.xml"), parca_metin(&tekrar, "word/commentsExtended.xml"));
+    }
+
+    #[test]
+    fn bicim_ve_paragraf_izi_gidis_donus() {
+        use crate::belge::{BicimIzi, Iz, IzTuru, ParIzi};
+        let mut p = Paragraf::yeni("kalın oldu");
+        p.bicim_uygula(0..5, &|b| {
+            b.kalin = Some(true);
+            b.bicim_izi = Some(Rc::new(BicimIzi { yazar: "Ali".into(), tarih: "2026-12-09T00:00:00Z".into(), onceki: Bicim::default() }));
+        });
+        p.hiza = Hiza::Orta;
+        p.par_izi = Some(Rc::new(ParIzi { yazar: "Ali".into(), tarih: "2026-12-09T00:00:00Z".into(), stil: Stil::Normal, hiza: Hiza::Sol, ham: None }));
+        p.isaret = Some(Iz::yeni(IzTuru::Ekleme, "Ali", "2026-12-09T00:00:00Z"));
+        let b = Belge::yeni(vec![p, Paragraf::yeni("ikinci")]);
+        let cikti = kaydet_bayt(&b);
+        let govde = parca_metin(&cikti, "word/document.xml");
+        roxmltree::Document::parse(&govde).unwrap();
+        assert!(govde.contains("<w:rPrChange") && govde.contains("<w:pPrChange"));
+        assert!(govde.contains("<w:pPr><w:jc") || govde.contains("<w:jc"));
+        let b2 = ac_bayt(cikti);
+        let p2 = &b2.paragraflar[0];
+        assert!(p2.par_izi.as_ref().is_some_and(|i| i.hiza == Hiza::Sol));
+        assert!(p2.isaret.as_ref().is_some_and(|i| i.tur == IzTuru::Ekleme));
+        assert!(p2.araliklar().next().is_some_and(|(_, b)| b.bicim_izi.is_some() && b.kalin == Some(true)));
+        // Ret: kalınlık ve hiza eski haline, iz kalkar.
+        let mut p3 = p2.clone();
+        assert!(p3.izleri_coz(0..p3.metin.len(), false));
+        assert!(p3.par_izi_coz(false));
+        assert_eq!(p3.hiza, Hiza::Sol);
+        assert!(p3.dilimler.iter().all(|d| d.bicim.kalin != Some(true) && d.bicim.bicim_izi.is_none()));
+        // Korumalı yazımda: iz çözülünce rPrChange/pPrChange gider.
+        let mut b3 = b2.clone();
+        b3.paragraflar[0] = p3;
+        b3.paragraflar[0].isaret = None;
+        let govde = parca_metin(&kaydet_bayt(&b3), "word/document.xml");
+        assert!(!govde.contains("rPrChange") && !govde.contains("pPrChange") && !govde.contains("<w:ins "));
+    }
+
     // ------------------------------------------------ tablo
 
     const TABLO: &str = concat!(
@@ -2807,6 +3523,27 @@ mod tests {
         r#"<w:tc><w:tcPr><w:tcW w:w="3000" w:type="dxa"/><w:vMerge/></w:tcPr><w:p/></w:tc></w:tr></w:tbl>"#,
         r#"<w:p><w:r><w:t>Son</w:t></w:r></w:p>"#,
     );
+
+    #[test]
+    fn izli_tablo_hucresi_duzenlenebilir() {
+        let tablo = concat!(
+            r#"<w:tbl><w:tblPr><w:tblW w:w="0" w:type="auto"/></w:tblPr><w:tblGrid><w:gridCol w:w="4000"/></w:tblGrid>"#,
+            r#"<w:tr><w:tc><w:p><w:r><w:t>elma </w:t></w:r><w:del w:id="1" w:author="Ali" w:date="2026-12-09T00:00:00Z"><w:r><w:delText>armut</w:delText></w:r></w:del>"#,
+            r#"<w:ins w:id="2" w:author="Ali" w:date="2026-12-09T00:00:00Z"><w:r><w:t>kiraz</w:t></w:r></w:ins></w:p></w:tc></w:tr></w:tbl>"#
+        );
+        let b = ac_bayt(paket(tablo, &[]));
+        let t = b.paragraflar[0].tablo.as_ref().expect("tablo düzenlenebilir");
+        let h = &t.satirlar[0].hucreler[0];
+        assert!(h.izli_mi());
+        assert_eq!(h.gorunen_metin(), "elma kiraz");
+        // Hücre değişince izler yeniden yazılır.
+        let mut b2 = b.clone();
+        let mut t2 = (**t).clone();
+        t2.hucre_metni_izli(0, 0, "elma kiraz!", None);
+        crate::cizelge::guncelle(&mut b2.paragraflar[0], t2);
+        let govde = parca_metin(&kaydet_bayt(&b2), "word/document.xml");
+        assert!(govde.contains("<w:del ") && govde.contains("<w:ins ") && govde.contains("armut"));
+    }
 
     #[test]
     fn tablo_okunur_degismeyen_birebir() {

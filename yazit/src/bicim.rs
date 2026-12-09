@@ -136,7 +136,7 @@ fn uygula(ui: &Uygulama, durumu: Option<&dyn Fn(&Bicim) -> bool>, ayarla: &dyn F
                     continue;
                 }
                 let stil = p.stil;
-                p.bicim_uygula(r, &|bc| ayarla(bc, stil, ac));
+                crate::izleme::bicim_degistir(&mut p, r, &|bc| ayarla(bc, stil, ac));
                 crate::koy(k, p);
             }
             bitti(ui, false);

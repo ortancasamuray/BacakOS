@@ -147,6 +147,16 @@ fn yazi_rengi(rgb: u32) -> [u8; 4] {
 
 /// Vurgu (arka) rengi: koyu belgede koyulaşır, açık yazı okunur kalır.
 /// Zemin rengi (koyu belgede koyulaştırılmış), önceden çarpılmamış RGBA.
+/// Yorumlu metnin zemini.
+pub const YORUM_ZEMINI: u32 = 0xFFF1B8;
+
+/// İzlenen değişiklikte yazarın rengi (ad özetinden, okunaklı koyu tonlar).
+pub fn yazar_rengi(yazar: &str) -> u32 {
+    const RENKLER: [u32; 8] = [0xC0392B, 0x1F6FB2, 0x2E7D32, 0x8E44AD, 0xB9770E, 0x00838F, 0xAD1457, 0x5D4037];
+    let h = yazar.bytes().fold(5381u32, |h, b| h.wrapping_mul(33) ^ b as u32);
+    RENKLER[h as usize % RENKLER.len()]
+}
+
 pub fn zemin_rgba(rgb: u32) -> [u8; 4] {
     zemin_rengi(rgb)
 }
@@ -208,7 +218,14 @@ pub fn diz(p: &Paragraf, g: Gorunus, en: f32, yakinlik: f32, ekran: f32) -> Dizi
     let olcek = yakinlik * ekran;
     // Boş paragrafta da bir satır olsun (imleç yüksekliği): görünmez boşluk.
     let bos = p.metin.is_empty();
-    let metin: &str = if bos { "\u{200b}" } else { &p.metin };
+    // İzlenen paragraf sonu: sonda yazarın renginde ¶.
+    let mut metin = String::from(if bos { "\u{200b}" } else { &p.metin });
+    let pilcrow = p.isaret.as_ref().map(|iz| {
+        let bas = metin.len();
+        metin.push('¶');
+        (bas..metin.len(), iz.clone())
+    });
+    let metin: &str = &metin;
     let mut layout = araclar(|a| {
         let mut b = a.dizim.ranged_builder(&mut a.font, metin, olcek, true);
         let ilk = p.dilimler.first().map(|d| d.bicim.clone()).unwrap_or_default();
@@ -247,16 +264,38 @@ pub fn diz(p: &Paragraf, g: Gorunus, en: f32, yakinlik: f32, ekran: f32) -> Dizi
             }
             // Köprü: rengi yoksa mavi ve altı çizili.
             let kopru = bc.kopru.is_some() && bc.renk.is_none();
-            if bc.alti || kopru {
+            // İzlenen değişiklik: yazarın renginde, eklenen altı, silinen üstü çizili.
+            let iz = bc.iz.as_ref();
+            let iz_rengi = iz.map(|i| yazar_rengi(&i.yazar));
+            if bc.alti || kopru || iz.is_some_and(|i| i.tur == crate::belge::IzTuru::Ekleme) {
                 b.push(StyleProperty::Underline(true), r.clone());
             }
-            if bc.ustu {
+            if bc.ustu || iz.is_some_and(|i| i.tur == crate::belge::IzTuru::Silme) {
                 b.push(StyleProperty::Strikethrough(true), r.clone());
             }
-            let vurgu = bc.vurgu.and_then(|v| VURGULAR.get(v as usize)).map_or([0; 4], |(_, rgb, _)| zemin_rengi(*rgb));
-            let renk = yazi_rengi(bc.renk.or(kopru.then_some(0x0563C1)).unwrap_or(g.renk));
-            if vurgu[3] != 0 || bc.renk.is_some() || kopru {
+            let mut vurgu = bc.vurgu.and_then(|v| VURGULAR.get(v as usize)).map_or([0; 4], |(_, rgb, _)| zemin_rengi(*rgb));
+            if vurgu[3] == 0 && bc.yorum.is_some() {
+                vurgu = zemin_rengi(YORUM_ZEMINI);
+            }
+            let renk = yazi_rengi(iz_rengi.or(bc.renk).or(kopru.then_some(0x0563C1)).unwrap_or(g.renk));
+            if vurgu[3] != 0 || bc.renk.is_some() || kopru || iz.is_some() {
                 b.push(StyleProperty::Brush(Firca { renk, vurgu }), r.clone());
+            }
+            if bc.bicim_izi.is_some() && iz.is_none() {
+                // Biçimi değişen metin: yazarın renginde, altı çizili.
+                let renk = bc.bicim_izi.as_ref().map(|i| yazar_rengi(&i.yazar)).unwrap_or(g.renk);
+                b.push(StyleProperty::Underline(true), r.clone());
+                b.push(StyleProperty::UnderlineBrush(Some(Firca { renk: yazi_rengi(renk), vurgu: [0; 4] })), r.clone());
+            }
+        }
+        if let Some((r, iz)) = pilcrow {
+            let renk = yazi_rengi(yazar_rengi(&iz.yazar));
+            b.push(StyleProperty::Brush(Firca { renk, vurgu: [0; 4] }), r.clone());
+            b.push(StyleProperty::FontWeight(FontWeight::NORMAL), r.clone());
+            b.push(StyleProperty::FontStyle(FontStyle::Normal), r.clone());
+            b.push(StyleProperty::Underline(false), r.clone());
+            if iz.tur == crate::belge::IzTuru::Silme {
+                b.push(StyleProperty::Strikethrough(true), r);
             }
         }
         b.build(metin)
@@ -324,7 +363,7 @@ impl Dizim {
         if self.bos {
             return 0;
         }
-        Cursor::from_point(&self.layout, x * self.ekran, y * self.ekran).index()
+        Cursor::from_point(&self.layout, x * self.ekran, y * self.ekran).index().min(self.uzunluk)
     }
 
     /// Seçim kutuları (bayt aralığı).
@@ -365,7 +404,7 @@ impl Dizim {
         let l = self.layout.lines().nth(hedef)?;
         let m = l.metrics();
         let y = (m.block_min_coord + m.block_max_coord) / 2.0;
-        Some(Cursor::from_point(&self.layout, x * self.ekran, y).index())
+        Some(Cursor::from_point(&self.layout, x * self.ekran, y).index().min(self.uzunluk))
     }
 
     /// İlk/son satırın `x` hizasındaki konumu (komşu paragraftan gelince).
@@ -377,7 +416,7 @@ impl Dizim {
             return 0;
         };
         let m = l.metrics();
-        Cursor::from_point(&self.layout, x * self.ekran, (m.block_min_coord + m.block_max_coord) / 2.0).index()
+        Cursor::from_point(&self.layout, x * self.ekran, (m.block_min_coord + m.block_max_coord) / 2.0).index().min(self.uzunluk)
     }
 
     /// İmlecin satırının başı/sonu.
@@ -387,7 +426,7 @@ impl Dizim {
         }
         let s = Selection::from_byte_index(&self.layout, self.bayt(bayt), Affinity::Downstream);
         let s = if sona { s.line_end(&self.layout, false) } else { s.line_start(&self.layout, false) };
-        s.focus().index()
+        s.focus().index().min(self.uzunluk)
     }
 
     /// Paragrafı fiziksel pikselde çizer (önceden çarpılmış RGBA).

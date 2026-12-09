@@ -110,6 +110,14 @@ pub fn geri(i: usize, y: f32) -> f32 {
     })
 }
 
+/// Bölünen `i` paragrafında içerik y'sinin ekrandaki yeri.
+pub fn kay(i: usize, y: f32) -> f32 {
+    MODEL.with(|m| match m.row_data(i) {
+        Some(e) if e.bolme_ek > 0.0 && y >= e.bolme_y => y + e.bolme_ek,
+        _ => y,
+    })
+}
+
 fn yenile() {
     let Some(ui) = UI.with(|u| u.borrow().as_ref().and_then(|z| z.upgrade())) else { return };
     let olcek = ui.get_olcek();
@@ -164,6 +172,7 @@ fn yenile() {
         }
     });
     ui.set_sayfa_sayisi(sayi as i32);
+    crate::izleme::kartlari_guncelle(&ui);
 }
 
 #[cfg(test)]

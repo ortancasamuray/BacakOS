@@ -12,7 +12,7 @@
 
 use std::rc::Rc;
 
-use crate::belge::{Bicim, BlokTuru, Dilim, Paragraf, Tur, TWIP};
+use crate::belge::{Bicim, BlokTuru, Dilim, Iz, IzTuru, Paragraf, Tur, TWIP};
 use crate::duzen;
 
 /// Dikey birleşimdeki yer.
@@ -86,6 +86,15 @@ impl Hucre {
 
     fn bos_mu(&self) -> bool {
         self.paragraflar.iter().all(|p| p.metin.trim().is_empty())
+    }
+
+    /// Silinmiş metin çıkarılmış yazı (düzenleme kutusunda görünen).
+    pub fn gorunen_metin(&self) -> String {
+        self.paragraflar.iter().map(|p| p.gorunen_metin()).collect::<Vec<_>>().join("\n")
+    }
+
+    pub fn izli_mi(&self) -> bool {
+        self.paragraflar.iter().any(|p| p.izli_mi())
     }
 }
 
@@ -512,6 +521,47 @@ impl Tablo {
         true
     }
 
+    /// Hücre yazısını izli değiştirir (izleme açık ya da hücrede iz var):
+    /// görünen yazıyla fark işaretlenir. `izler` yoksa fark doğrudan uygulanır.
+    pub fn hucre_metni_izli(&mut self, r: usize, k: usize, metin: &str, izler: Option<&(Rc<Iz>, Rc<Iz>)>) -> bool {
+        let Some(h) = self.satirlar.get_mut(r).and_then(|s| s.hucreler.get_mut(k)) else { return false };
+        if h.gorunen_metin() == metin {
+            return false;
+        }
+        h.paragraflar = izli_duzenle(&h.paragraflar, metin, izler);
+        self.degisti = true;
+        true
+    }
+
+    pub fn izli_mi(&self) -> bool {
+        self.satirlar.iter().flat_map(|s| &s.hucreler).any(Hucre::izli_mi)
+    }
+
+    /// Hücrelerdeki bütün izleri kabul/ret eder.
+    pub fn izleri_coz(&mut self, kabul: bool) -> bool {
+        let mut degisti = false;
+        for h in self.satirlar.iter_mut().flat_map(|s| s.hucreler.iter_mut()) {
+            for p in &mut h.paragraflar {
+                let n = p.metin.len();
+                degisti |= p.izleri_coz(0..n, kabul);
+                degisti |= p.par_izi_coz(kabul);
+            }
+            for i in (0..h.paragraflar.len()).rev() {
+                let Some(iz) = h.paragraflar[i].isaret.take() else { continue };
+                degisti = true;
+                if (iz.tur == IzTuru::Silme) == kabul && i + 1 < h.paragraflar.len() {
+                    let sonraki = h.paragraflar.remove(i + 1);
+                    h.paragraflar[i].sona_ekle(&sonraki);
+                    h.paragraflar[i].isaret = sonraki.isaret.clone();
+                }
+            }
+        }
+        if degisti {
+            self.degisti = true;
+        }
+        degisti
+    }
+
     /// Tablonun düz metni: hücreler sekmeyle, satırlar satır sonuyla.
     pub fn duz_metin(&self) -> Vec<String> {
         self.satirlar
@@ -576,6 +626,97 @@ pub fn metinden(eski: &[Paragraf], metin: &str) -> Vec<Paragraf> {
             None => Paragraf::yeni(satir),
         })
         .collect()
+}
+
+/// Görünen konum (silinmemiş yazıda bayt) → paragraftaki bayt. `sonra`:
+/// sınırdaki silinmiş metnin ardına.
+fn gorunenden(p: &Paragraf, mut kalan: usize, sonra: bool) -> usize {
+    for (r, bc) in p.araliklar() {
+        if bc.iz.as_ref().is_some_and(|i| i.tur == IzTuru::Silme) {
+            continue;
+        }
+        if kalan < r.len() || (!sonra && kalan == r.len()) {
+            return r.start + kalan;
+        }
+        kalan -= r.len();
+    }
+    p.metin.len()
+}
+
+/// Hücre paragraflarında görünen yazıdaki fark: ortak baş ve son dışında
+/// kalan eski yazı silinir (izliyse işaretlenir), yenisi eklenir.
+pub fn izli_duzenle(eski: &[Paragraf], yeni: &str, izler: Option<&(Rc<Iz>, Rc<Iz>)>) -> Vec<Paragraf> {
+    let mut ps: Vec<Paragraf> = if eski.is_empty() { vec![Paragraf::default()] } else { eski.to_vec() };
+    let gorunen: Vec<String> = ps.iter().map(|p| p.gorunen_metin()).collect();
+    let v = gorunen.join("\n");
+    let bas = v.chars().zip(yeni.chars()).take_while(|(a, b)| a == b).map(|(a, _)| a.len_utf8()).sum::<usize>();
+    let son = v[bas..].chars().rev().zip(yeni[bas..].chars().rev()).take_while(|(a, b)| a == b).map(|(a, _)| a.len_utf8()).sum::<usize>();
+    let (v_son, y_son) = (v.len() - son, yeni.len() - son);
+    // Görünen yazıdaki konum → (paragraf, bayt).
+    let konum = |ps: &[Paragraf], mut off: usize, sonra: bool| -> (usize, usize) {
+        for (k, g) in gorunen.iter().enumerate() {
+            if off <= g.len() {
+                return (k, gorunenden(&ps[k], off, sonra));
+            }
+            off -= g.len() + 1;
+        }
+        let k = ps.len() - 1;
+        (k, ps[k].metin.len())
+    };
+    let (mut ip, mut ib) = konum(&ps, bas, true);
+    if v_son > bas {
+        let (ap, ab) = konum(&ps, bas, false);
+        let (bp, bb) = konum(&ps, v_son, false);
+        match izler {
+            Some((_, silme)) => {
+                #[allow(clippy::needless_range_loop)]
+                for k in ap..=bp {
+                    let s = if k == ap { ab } else { 0 };
+                    let e = if k == bp { bb } else { ps[k].metin.len() };
+                    let yeni_son = ps[k].izli_sil(s..e, silme);
+                    if k == bp {
+                        (ip, ib) = (k, yeni_son);
+                    }
+                    if k < bp {
+                        ps[k].isaret = Some(silme.clone());
+                    }
+                }
+            }
+            None => {
+                for k in (ap..=bp).rev() {
+                    let s = if k == ap { ab } else { 0 };
+                    let e = if k == bp { bb } else { ps[k].metin.len() };
+                    ps[k].aralik_sil(s..e);
+                }
+                for k in (ap..bp).rev() {
+                    let alt = ps.remove(k + 1);
+                    ps[k].sona_ekle(&alt);
+                    ps[k].isaret = alt.isaret.clone();
+                }
+                (ip, ib) = (ap, ab);
+            }
+        }
+    }
+    let eklenen = &yeni[bas..y_son];
+    for (n, parca) in eklenen.split('\n').enumerate() {
+        if n > 0 {
+            let (mut ilk, ikinci) = crate::belge::bol(&ps[ip], ib);
+            if let Some((ekleme, _)) = izler {
+                ilk.isaret = Some(ekleme.clone());
+            }
+            ps[ip] = ilk;
+            ps.insert(ip + 1, ikinci);
+            (ip, ib) = (ip + 1, 0);
+        }
+        if !parca.is_empty() {
+            let mut bicim = ps[ip].yazma_bicimi(ib);
+            bicim.iz = izler.map(|(e, _)| e.clone());
+            bicim.bicim_izi = None;
+            ps[ip].araya(ib, parca, &bicim);
+            ib += parca.len();
+        }
+    }
+    ps
 }
 
 /// Tablo bloğu paragrafı.
@@ -958,7 +1099,7 @@ fn hucre_goster(ui: &Uygulama, yaziyi_koy: bool) {
     if yaziyi_koy {
         let h = &t.satirlar[r].hucreler[k];
         let p0 = h.paragraflar.first();
-        ui.set_hucre_metin(h.metin().into());
+        ui.set_hucre_metin(h.gorunen_metin().into());
         ui.set_hucre_punto(p0.map_or(15.0, |p| p.dilimler.first().and_then(|d| d.bicim.punto).map_or(duzen::stil_boyu(p.stil), |v| v as f32 * 2.0 / 3.0)));
         ui.set_hucre_kalin(p0.is_some_and(|p| p.dilimler.first().is_some_and(|d| d.bicim.kalin_mi(p.stil))));
         ui.set_hucre_hiza(p0.map_or(0, |p| p.hiza.sira()));
@@ -995,7 +1136,10 @@ pub fn yaz(ui: &Uygulama, metin: &str) {
     let Some((i, r, k)) = durum(|d| d.hucre) else { return };
     let Some(mut p) = durum(|d| d.paragraflar.get(i).cloned()) else { return };
     let Some(mut t) = p.tablo.as_deref().cloned() else { return };
-    if !t.hucre_metni_koy(r, k, metin) {
+    let izler = crate::izleme::izler();
+    let izli = izler.is_some() || t.hucre(r, k).is_some_and(Hucre::izli_mi);
+    let degisti = if izli { t.hucre_metni_izli(r, k, metin, izler.as_ref()) } else { t.hucre_metni_koy(r, k, metin) };
+    if !degisti {
         return;
     }
     guncelle(&mut p, t);
@@ -1298,5 +1442,55 @@ mod tests {
         let dar = diz(&t, 100.0, 1.0, 1.0);
         assert!((dar.en - 100.0).abs() < 0.5);
         assert!(dar.boy > y.boy, "sarılan yazı satırı uzatır");
+    }
+}
+
+#[cfg(test)]
+mod izli_testler {
+    use super::*;
+
+    fn izler() -> (Rc<Iz>, Rc<Iz>) {
+        (Iz::yeni(IzTuru::Ekleme, "Ayşe", "2026-12-09T00:00:00Z"), Iz::yeni(IzTuru::Silme, "Ayşe", "2026-12-09T00:00:00Z"))
+    }
+
+    #[test]
+    fn hucrede_izli_duzenleme() {
+        let iz = izler();
+        let eski = vec![Paragraf::yeni("elma armut")];
+        let ps = izli_duzenle(&eski, "elma kiraz", Some(&iz));
+        assert_eq!(ps.len(), 1);
+        assert_eq!(ps[0].metin, "elma armutkiraz");
+        assert_eq!(ps[0].gorunen_metin(), "elma kiraz");
+        // İkinci düzenleme: görünen yazıya göre; kendi eklediği gerçekten gider.
+        let ps = izli_duzenle(&ps, "elma kivi", Some(&iz));
+        assert_eq!(ps[0].gorunen_metin(), "elma kivi");
+        assert_eq!(ps[0].metin, "elma armutkivi");
+        // Yeni satır: eklenen paragraf sonu.
+        let ps = izli_duzenle(&ps, "elma kivi\nüzüm", Some(&iz));
+        assert_eq!(ps.len(), 2);
+        assert!(ps[0].isaret.as_ref().is_some_and(|i| i.tur == IzTuru::Ekleme));
+        assert_eq!(ps[1].gorunen_metin(), "üzüm");
+        // Kabul: silinen gider, işaretler kalkar.
+        let mut t = Tablo::yeni(1, 1, 9000);
+        t.satirlar[0].hucreler[0].paragraflar = ps;
+        assert!(t.izli_mi());
+        assert!(t.izleri_coz(true));
+        assert!(!t.izli_mi());
+        assert_eq!(t.satirlar[0].hucreler[0].metin(), "elma kivi\nüzüm");
+    }
+
+    #[test]
+    fn hucrede_izsiz_duzenleme_izleri_korur() {
+        let iz = izler();
+        let ps = izli_duzenle(&[Paragraf::yeni("bir iki")], "bir üç", Some(&iz));
+        // İzleme kapalıyken düzenleme: eski izler kalır, yeni yazı izsiz.
+        let ps = izli_duzenle(&ps, "bir üç dört", None);
+        assert_eq!(ps[0].gorunen_metin(), "bir üç dört");
+        assert!(ps[0].izli_mi());
+        // Ret: eski yazıya döner.
+        let mut t = Tablo::yeni(1, 1, 9000);
+        t.satirlar[0].hucreler[0].paragraflar = ps;
+        t.izleri_coz(false);
+        assert_eq!(t.satirlar[0].hucreler[0].metin(), "bir iki dört");
     }
 }

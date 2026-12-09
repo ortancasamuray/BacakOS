@@ -25,6 +25,12 @@ pub enum Duzen {
     ListeDeger(usize),
     /// Tasarım sekmesinden özel filigran metni.
     Filigran,
+    /// Yeni (None) ya da var olan yorumun metni.
+    Yorum(Option<u32>),
+    /// Yoruma yanıt (üst yorumun kimliği).
+    Yanit(u32),
+    /// Değişiklik ve yorum yazarının adı.
+    Yazar,
 }
 
 /// Slint modeline giden görünüm.
@@ -326,6 +332,9 @@ fn dz_tamam(ui: &Uygulama) {
             bilgi_degisti(ui);
         }
         Duzen::Filigran => crate::tasarim::filigran_koy(ui, &metin),
+        Duzen::Yorum(k) => crate::izleme::yorum_yazildi(ui, k, &metin),
+        Duzen::Yanit(k) => crate::izleme::yanit_yazildi(ui, k, &metin),
+        Duzen::Yazar => crate::izleme::yazar_koy(ui, &metin),
         Duzen::ListeDeger(i) => {
             if let Some(Nesne::Liste { kutu, etiket, secenekler, .. }) = nesne(i) {
                 nesne_guncelle(ui, i, Nesne::Liste { kutu, etiket, secenekler, secili: metin.trim().to_string() });
@@ -380,6 +389,15 @@ fn bilgi_duzenle(ui: &Uygulama, ust: bool) {
             boyut: -1,
             ..Default::default()
         },
+    );
+}
+
+/// Tek metin kutulu pencere (yorum, yazar adı).
+pub fn metin_sor(ui: &Uygulama, duzen: Duzen, baslik: &'static str, ipucu: &str, etiket: &'static str, metin: String) {
+    pencere_ac(
+        ui,
+        duzen,
+        Pencere { baslik, ipucu: ipucu.into(), metin_etiket: etiket, metin, cok: matches!(duzen, Duzen::Yorum(_) | Duzen::Yanit(_)), renk: -1, boyut: -1, hiza: -1, ..Default::default() },
     );
 }
 
