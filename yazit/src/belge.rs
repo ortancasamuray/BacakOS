@@ -376,7 +376,27 @@ pub struct Imza {
     pub isaret: Option<Rc<Iz>>,
     pub par_izi: Option<Rc<ParIzi>>,
     pub liste: Option<Liste>,
+    pub kenarlik: Option<Kenarlik>,
 }
+
+/// Paragraf kenarlığı ve gölgelendirmesi (Word w:pBdr, w:shd). Aynı
+/// kenarlıklı ardışık paragraflar tek kutuda birleşir.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Hash)]
+pub struct Kenarlik {
+    /// Bit 0 üst, 1 alt, 2 sol, 3 sağ.
+    pub kenarlar: u8,
+    /// 0xRRGGBB
+    pub renk: u32,
+    /// Çizgi kalınlığı, punto/8 (Word w:sz; 4 = 0,5 pt).
+    pub kalinlik: u8,
+    /// Dolgu rengi.
+    pub golge: Option<u32>,
+}
+
+pub const UST: u8 = 1;
+pub const ALT: u8 = 2;
+pub const SOL: u8 = 4;
+pub const SAG: u8 = 8;
 
 /// Liste paragrafı (stil `Madde`): şema 0 madde işareti, 1.. numara
 /// şemaları ([`crate::liste::SEMALAR`]); düzey 0–8; aynı gruptaki
@@ -481,6 +501,7 @@ pub struct Paragraf {
     pub par_izi: Option<Rc<ParIzi>>,
     /// Liste ayrıntısı (yalnız stil `Madde` iken anlamlı; yoksa düz madde).
     pub liste: Option<Liste>,
+    pub kenarlik: Option<Kenarlik>,
 }
 
 /// ODT'deki özgün öğe ve ihtiyaç duyduğu otomatik stiller, paket dosyaları.
@@ -768,6 +789,7 @@ impl Paragraf {
             isaret: self.isaret.clone(),
             par_izi: self.par_izi.clone(),
             liste: self.liste_bilgisi(),
+            kenarlik: self.kenarlik,
         }
     }
 
@@ -925,6 +947,7 @@ impl Paragraf {
             isaret: None,
             par_izi: None,
             liste: if stil == Stil::Madde { self.liste } else { None },
+            kenarlik: if self.stil.baslik_mi() { None } else { self.kenarlik },
         }
     }
 }

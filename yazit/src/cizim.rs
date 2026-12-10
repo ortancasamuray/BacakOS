@@ -292,6 +292,7 @@ pub fn yenile_iste() {
 
 fn yenile() {
     crate::liste::etiketleri_yenile();
+    crate::kenarlik::yenile();
     let Some(ui) = UI.with(|u| u.borrow().as_ref().and_then(|z| z.upgrade())) else { return };
     crate::tasarim::numaralari_yenile(&ui);
     let olcek = ui.get_olcek();

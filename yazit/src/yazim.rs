@@ -316,6 +316,10 @@ pub fn tus(ui: &Uygulama, metin: &str, shift: bool, ctrl: bool) -> bool {
                 tumunu_sec(ui);
                 return true;
             }
+            '*' => {
+                ui.invoke_isaretler();
+                return true;
+            }
             'z' => {
                 if shift {
                     yinele(ui)
@@ -358,6 +362,9 @@ pub fn tus(ui: &Uygulama, metin: &str, shift: bool, ctrl: bool) -> bool {
             metin_koy(ui, "\t", false, false);
         }
     } else if tus_mu(c, Key::Escape) {
+        if crate::boyaci::vazgec(ui) {
+            return true;
+        }
         let (i, c) = konum();
         if i == c {
             return false;

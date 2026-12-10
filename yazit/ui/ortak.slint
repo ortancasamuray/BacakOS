@@ -139,6 +139,13 @@ export struct ParagrafVeri {
     liste-sema: int,
     // Satır aralığı, tek satırın yüzde katı (0: belgedeki stil ya da tam/en az).
     satir-kat: int,
+    // Kenarlık kutusu: bit 0–3 çizilecek kenarlar (üst, alt, sol, sağ), 16 üstle
+    // birleşik, 32 altla birleşik, 64 kenarlık/gölge var.
+    kenar: int,
+    kenar-renk: color,
+    kenar-kalin: float,
+    golge: color,
+    girinti-sag: float,
     liste-girinti: float,
     // Tablo bloğu (blok 5): görünen hücrelerin yeri.
     hucreler: [HucreYeri],
@@ -281,6 +288,9 @@ export global Simge {
     out property <image> madde: @image-url("simge/madde.svg");
     out property <image> numarali: @image-url("simge/numarali.svg");
     out property <image> satir-araligi: @image-url("simge/satir-araligi.svg");
+    out property <image> golge: @image-url("simge/golge.svg");
+    out property <image> isaretler: @image-url("simge/isaretler.svg");
+    out property <image> bicim-boyacisi: @image-url("simge/bicim-boyacisi.svg");
     out property <image> girinti-artir: @image-url("simge/girinti-artir.svg");
     out property <image> girinti-azalt: @image-url("simge/girinti-azalt.svg");
     out property <image> sola: @image-url("simge/sola.svg");

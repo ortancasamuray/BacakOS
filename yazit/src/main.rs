@@ -7,6 +7,8 @@ mod sayfala;
 mod izleme;
 mod imla;
 mod liste;
+mod kenarlik;
+mod boyaci;
 mod denklem;
 mod docx;
 mod odt;
@@ -99,6 +101,8 @@ struct Durum {
     dizimler: Vec<Option<duzen::Dizim>>,
     /// Liste etiketleri ("2.", "•"); `liste::etiketleri_yenile` günceller.
     etiketler: Vec<Option<String>>,
+    /// Kenarlık kutusu bayrakları; `kenarlik::yenile` günceller.
+    kenar_bayraklari: Vec<i32>,
     /// Satırların sütundaki yeri (y, boy; mantıksal piksel): sürükleyerek seçim.
     yerler: Vec<(f32, f32)>,
     /// Satırların sayfalamasız boyu (sayfalama bunu kullanır).
@@ -275,6 +279,11 @@ fn veriye(d: &Durum, i: usize) -> ParagrafVeri {
         girinti_sol: tasarim::etkin(p).0.max(0) as f32 / belge::TWIP,
         isaret: d.etiketler.get(i).cloned().flatten().unwrap_or_default().into(),
         liste_sema: p.liste_bilgisi().map_or(-1, |l| l.sema as i32),
+        kenar: d.kenar_bayraklari.get(i).copied().unwrap_or(0),
+        kenar_renk: p.kenarlik.map_or(slint::Color::from_argb_u8(0, 0, 0, 0), |k| slint::Color::from_rgb_u8((k.renk >> 16) as u8, (k.renk >> 8) as u8, k.renk as u8)),
+        kenar_kalin: p.kenarlik.as_ref().map_or(1.0, kenarlik::kalinlik_px),
+        golge: p.kenarlik.and_then(|k| k.golge).map_or(slint::Color::from_argb_u8(0, 0, 0, 0), |g| slint::Color::from_rgb_u8((g >> 16) as u8, (g >> 8) as u8, g as u8)),
+        girinti_sag: tasarim::etkin(p).1.max(0) as f32 / belge::TWIP,
         satir_kat: match p.aralik.satir {
             Some(belge::Satir::Kat(k)) => ((k * 100 + 120) / 240) as i32,
             _ => 0,
@@ -353,6 +362,9 @@ fn araya(i: usize, mut p: Paragraf) {
         if i <= d.etiketler.len() {
             d.etiketler.insert(i, None);
         }
+        if i <= d.kenar_bayraklari.len() {
+            d.kenar_bayraklari.insert(i, 0);
+        }
         if i <= d.yerler.len() {
             d.yerler.insert(i, (0.0, 0.0));
         }
@@ -368,6 +380,9 @@ fn kaldir(i: usize) {
         d.dizimler.remove(i);
         if i < d.etiketler.len() {
             d.etiketler.remove(i);
+        }
+        if i < d.kenar_bayraklari.len() {
+            d.kenar_bayraklari.remove(i);
         }
         if i < d.yerler.len() {
             d.yerler.remove(i);
@@ -392,6 +407,7 @@ fn hepsini_koy(mut liste: Vec<Paragraf>) {
         d.dizimler = liste.iter().map(|p| dizim_kur(p, d.yakinlik, d.ekran)).collect();
         d.paragraflar = liste;
         d.etiketler = liste::etiketler(&d.paragraflar);
+        d.kenar_bayraklari = kenarlik::bayraklar(&d.paragraflar);
         d.yerler.clear();
         d.secili.clear();
         let n = d.paragraflar.len();
@@ -957,6 +973,7 @@ fn main() -> Result<(), slint::PlatformError> {
             paragraflar: Vec::new(),
             dizimler: Vec::new(),
             etiketler: Vec::new(),
+            kenar_bayraklari: Vec::new(),
             yerler: Vec::new(),
             dogal: Vec::new(),
             yakinlik: 1.0,
@@ -1013,6 +1030,18 @@ fn main() -> Result<(), slint::PlatformError> {
     bagla!(on_cift_tik, |ui, i: i32, x: f32, y: f32| yazim::cift_tik(&ui, i, x, y));
     bagla!(on_imla, |ui, k: SharedString| imla::komut(&ui, &k));
     bagla!(on_liste, |ui, k: SharedString| liste::komut(&ui, &k));
+    bagla!(on_boyaci, |ui| boyaci::al(&ui));
+    bagla!(on_isaretler, |ui| {
+        let acik = !duzen::isaretler_acik();
+        duzen::isaretler_ayarla(acik);
+        ui.set_isaretler_acik(acik);
+        let _ = ayarlar::yaz("bicim-isaretleri", if acik { "1" } else { "0" });
+        yeniden_diz();
+    });
+    duzen::isaretler_ayarla(ayarlar::bayrak("bicim-isaretleri", false));
+    ui.set_isaretler_acik(duzen::isaretler_acik());
+    bagla!(on_birak, |ui| boyaci::birak(&ui));
+    bagla!(on_kenar_komut, |ui, k: SharedString| kenarlik::komut(&ui, &k));
     ui.set_liste_ornekleri(ModelRc::new(VecModel::from(liste::ornekler())));
     ui.set_liste_semalari(ModelRc::new(VecModel::from(liste::SEMALAR.iter().map(|s| SharedString::from(*s)).collect::<Vec<_>>())));
     bagla!(on_sag_tik, |ui, i: i32, x: f32, y: f32| yazim::sag_tik(&ui, i, x, y));

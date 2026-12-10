@@ -196,6 +196,41 @@ fn liste_semasi(n: Node) -> u8 {
     }
 }
 
+/// fo:border… ve fo:background-color paragraf kenarlığına.
+fn kenarlik_oku(p: &HashMap<String, String>) -> Option<crate::belge::Kenarlik> {
+    use crate::belge::{ALT, SAG, SOL, UST};
+    let mut k = crate::belge::Kenarlik { kalinlik: 4, ..Default::default() };
+    let oku = |k: &mut crate::belge::Kenarlik, v: &str, bit: u8| {
+        if v == "none" || v.is_empty() {
+            return;
+        }
+        k.kenarlar |= bit;
+        for t in v.split_whitespace() {
+            if let Some(h) = t.strip_prefix('#') {
+                k.renk = u32::from_str_radix(h, 16).unwrap_or(0);
+            } else if let Some(pt) = t.strip_suffix("pt").and_then(|x| x.parse::<f32>().ok()) {
+                k.kalinlik = (pt * 8.0).round().clamp(2.0, 96.0) as u8;
+            } else if let Some(px) = px(t).filter(|_| t.ends_with("cm") || t.ends_with("mm") || t.ends_with("in")) {
+                k.kalinlik = (px * 0.75 * 8.0).round().clamp(2.0, 96.0) as u8;
+            }
+        }
+    };
+    if let Some(v) = p.get("border") {
+        oku(&mut k, v, UST | ALT | SOL | SAG);
+    }
+    for (ad, bit) in [("border-top", UST), ("border-bottom", ALT), ("border-left", SOL), ("border-right", SAG)] {
+        if let Some(v) = p.get(ad) {
+            if v == "none" {
+                k.kenarlar &= !bit;
+            } else {
+                oku(&mut k, v, bit);
+            }
+        }
+    }
+    k.golge = p.get("background-color").and_then(|v| v.strip_prefix('#')).and_then(|h| u32::from_str_radix(h, 16).ok());
+    (k.kenarlar != 0 || k.golge.is_some()).then_some(k)
+}
+
 /// Okurken listeler: grup sayacı, xml:id ve stile göre son grup (devam eden numaralama).
 #[derive(Default)]
 struct ListeOku {
@@ -848,6 +883,7 @@ impl<'a> Okuyucu<'a> {
         // Girinti ve aralık yalnız doğrudan biçimden (otomatik stil).
         let mut aralik = Aralik::default();
         let mut cizgi = false;
+        let mut kenarlik = None;
         if let Some(b) = self.st.bul("paragraph", stil_adi).filter(|b| b.otomatik) {
             let p = &b.paragraf;
             aralik.sol = p.get("margin-left").and_then(|v| twip(v)).filter(|v| *v != 0);
@@ -861,6 +897,7 @@ impl<'a> Okuyucu<'a> {
                 _ => None,
             };
             cizgi = p.get("border-bottom").is_some_and(|v| v != "none") && p.get("border-top").is_none_or(|v| v == "none") && p.get("border").is_none();
+            kenarlik = kenarlik_oku(p);
         }
         let mut taban = Bicim::default();
         zincir_uygula(&mut taban, &self.st, "paragraph", stil_adi, stil, true);
@@ -910,7 +947,7 @@ impl<'a> Okuyucu<'a> {
         if t.dilimler.is_empty() {
             t.dilimler.push(Dilim { uzunluk: 0, bicim: taban });
         }
-        let mut p = Paragraf { metin: t.metin, stil, hiza, dilimler: t.dilimler, aralik, yer_imleri: t.yer_imleri, murekkep: t.murekkep, ..Default::default() };
+        let mut p = Paragraf { metin: t.metin, stil, hiza, dilimler: t.dilimler, aralik, kenarlik, yer_imleri: t.yer_imleri, murekkep: t.murekkep, ..Default::default() };
         // Paragraf sonunda açık kalan ekleme: paragraf sonu da eklenmiş.
         p.isaret = self.iz.acik.last().map(|(_, iz)| iz.clone());
         p.duzelt();
@@ -1808,6 +1845,19 @@ impl<'a> Yazici<'a> {
         }
         if let Some(s) = a.sonra {
             v.push(format!(r#"fo:margin-bottom="{}""#, cm(s as f32)));
+        }
+        if let Some(k) = p.kenarlik {
+            use crate::belge::{ALT, SAG, SOL, UST};
+            let cizgi = format!("{:.2}pt solid #{:06X}", k.kalinlik as f32 / 8.0, k.renk);
+            for (ad, bit) in [("top", UST), ("bottom", ALT), ("left", SOL), ("right", SAG)] {
+                v.push(format!(r#"fo:border-{ad}="{}""#, if k.kenarlar & bit != 0 { cizgi.as_str() } else { "none" }));
+            }
+            if k.kenarlar != 0 {
+                v.push(r#"fo:padding="0.05cm""#.into());
+            }
+            if let Some(g) = k.golge {
+                v.push(format!(r##"fo:background-color="#{g:06X}""##));
+            }
         }
         match a.satir {
             Some(Satir::Kat(k)) => v.push(format!(r#"fo:line-height="{}%""#, (k as f32 / 2.4).round())),
@@ -2767,5 +2817,15 @@ mod testler {
         let b = Belge::yeni(vec![ap("kat", Satir::Kat(360)), ap("tam", Satir::Tam(400)), ap("enaz", Satir::EnAz(320)), Paragraf::yeni("yok")]);
         let s: Vec<_> = gidis_donus(&b).paragraflar.iter().map(|p| p.aralik.satir).collect();
         assert_eq!(s, [Some(Satir::Kat(360)), Some(Satir::Tam(400)), Some(Satir::EnAz(320)), None]);
+    }
+
+    #[test]
+    fn kenarlik_odt_gidis_donus() {
+        use crate::belge::{Kenarlik, ALT, SOL};
+        let k = Kenarlik { kenarlar: 15, renk: 0x1F4E79, kalinlik: 8, golge: Some(0xFFF2CC) };
+        let kp = |m: &str, k| Paragraf { kenarlik: Some(k), ..Paragraf::yeni(m) };
+        let b = Belge::yeni(vec![kp("kutu", k), kp("sol", Kenarlik { kenarlar: SOL | ALT, golge: None, ..k }), Paragraf::yeni("yok"), kp("gölge", Kenarlik { kenarlar: 0, renk: 0, kalinlik: 4, golge: Some(0xFFF2CC) })]);
+        let ks: Vec<_> = gidis_donus(&b).paragraflar.iter().map(|p| p.kenarlik).collect();
+        assert_eq!(ks, b.paragraflar.iter().map(|p| p.kenarlik).collect::<Vec<_>>());
     }
 }

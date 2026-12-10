@@ -148,7 +148,7 @@ struct Olcu {
     satir_no: bool,
 }
 
-fn blok(p: &Paragraf, etiket: Option<&str>, o: &Olcu, satir_sayaci: &mut i32) -> Blok {
+fn blok(p: &Paragraf, etiket: Option<&str>, kenar: i32, o: &Olcu, satir_sayaci: &mut i32) -> Blok {
     let en_px = (o.sayfa_en * S).round() as u32;
     if p.tur == Tur::Blok && p.blok == BlokTuru::SayfaSonu {
         return Blok { tuval: Tuval::yeni(en_px, 0, 0), kesimler: Vec::new(), sayfa_sonu: true };
@@ -169,8 +169,9 @@ fn blok(p: &Paragraf, etiket: Option<&str>, o: &Olcu, satir_sayaci: &mut i32) ->
     let cizili = p.tur == Tur::Blok && p.blok != BlokTuru::Genel;
     let pay = if kutulu || cizili { 8.0 } else { 0.0 };
     let pay_ust = if kutulu || cizili { 4.0 } else { 0.0 };
-    let (girinti, _, once, sonra) = crate::tasarim::etkin(p);
+    let (girinti, sag_girinti, once, sonra) = crate::tasarim::etkin(p);
     let (girinti, once, sonra) = (girinti.max(0) as f32 / TWIP, once as f32 / TWIP, sonra as f32 / TWIP);
+    let sag_girinti = sag_girinti.max(0) as f32 / TWIP;
     let ic_x = o.sol + pay;
     let ic_en = o.alan - 2.0 * pay;
 
@@ -244,7 +245,35 @@ fn blok(p: &Paragraf, etiket: Option<&str>, o: &Olcu, satir_sayaci: &mut i32) ->
             y += satir_boy;
         }
     }
+    let metin_alti = y;
     y += sonra;
+
+    // Kenarlık ve gölge (metnin altında): birleşik kenarda boşluk da kutuda.
+    if let (Some(k), true) = (p.kenarlik, kenar & crate::kenarlik::VAR != 0) {
+        let x0 = o.sol + girinti - 4.0;
+        let x1 = o.sol + o.alan - sag_girinti + 4.0;
+        let y0 = if kenar & crate::kenarlik::UST_BIRLESIK != 0 { 0.0 } else { (pay_ust + once - 4.0).max(0.0) };
+        let y1 = if kenar & crate::kenarlik::ALT_BIRLESIK != 0 { y } else { metin_alti + 4.0 };
+        y = y.max(y1);
+        let c = crate::kenarlik::kalinlik_px(&k);
+        let mut kutu: Isler = Vec::new();
+        if let Some(g) = k.golge {
+            kutu.push((y0, Box::new(move |t| t.dikdortgen(x0 * S, y0 * S, (x1 - x0) * S, (y1 - y0) * S, g, 255))));
+        }
+        let r = k.renk;
+        for (bit, (cx, cy, cw, ch)) in [
+            (1, (x0, y0, x1 - x0, c)),
+            (2, (x0, y1 - c, x1 - x0, c)),
+            (4, (x0, y0, c, y1 - y0)),
+            (8, (x1 - c, y0, c, y1 - y0)),
+        ] {
+            if kenar & bit != 0 {
+                kutu.push((cy, Box::new(move |t| t.dikdortgen(cx * S, cy * S, cw * S, ch * S, r, 255))));
+            }
+        }
+        kutu.append(&mut isler);
+        isler = kutu;
+    }
 
     let boy = (y * S).ceil().max(1.0) as u32;
     let mut tuval = Tuval::yeni(en_px, boy, 0);
@@ -514,7 +543,8 @@ fn sayfala(g: &Girdi, toplam: usize, mut bitti: impl FnMut(Tuval)) -> usize {
     let mut sayac = 1;
     let not_blok = (!g.notlar.is_empty()).then(|| notlar_blok(&g.notlar, &o));
     let etiketler = crate::liste::etiketler(&g.paragraflar);
-    let bloklar = g.paragraflar.iter().zip(etiketler).map(|(p, e)| (Some(p), blok(p, e.as_deref(), &o, &mut sayac))).chain(not_blok.map(|b| (None, b)));
+    let kenarlar = crate::kenarlik::bayraklar(&g.paragraflar);
+    let bloklar = g.paragraflar.iter().zip(etiketler).zip(kenarlar).map(|((p, e), k)| (Some(p), blok(p, e.as_deref(), k, &o, &mut sayac))).chain(not_blok.map(|b| (None, b)));
     for (p, b) in bloklar {
         if b.sayfa_sonu {
             bitir(std::mem::replace(&mut tuval, yeni_sayfa()));
@@ -592,6 +622,8 @@ fn uret(g: &Girdi) -> Vec<HazirSayfa> {
     duzen::koyu_ayarla(false);
     // Yazım hatası çizgileri kâğıda çıkmaz.
     let imla = crate::imla::gecici_kapat(true);
+    let isaretler = duzen::isaretler_acik();
+    duzen::isaretler_ayarla(false);
     let topla = |toplam| {
         let mut v = Vec::new();
         sayfala(g, toplam, |t| v.push(HazirSayfa { akis: sikistir(&t) }));
@@ -603,6 +635,7 @@ fn uret(g: &Girdi) -> Vec<HazirSayfa> {
     }
     duzen::koyu_ayarla(koyu);
     crate::imla::gecici_kapat(imla);
+    duzen::isaretler_ayarla(isaretler);
     v
 }
 

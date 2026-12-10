@@ -1067,6 +1067,28 @@ fn acik_mi(n: Option<Node>) -> Option<bool> {
     Some(!matches!(w_attr(&n, "val"), Some("0" | "false" | "off" | "none")))
 }
 
+/// w:pBdr ve w:shd.
+fn kenarlik_oku(ppr: Node) -> Option<crate::belge::Kenarlik> {
+    let mut k = crate::belge::Kenarlik { kalinlik: 4, ..Default::default() };
+    if let Some(b) = cocuk(ppr, "pBdr") {
+        for (ad, bit) in [("top", crate::belge::UST), ("bottom", crate::belge::ALT), ("left", crate::belge::SOL), ("right", crate::belge::SAG)] {
+            let Some(n) = cocuk(b, ad).or_else(|| cocuk(b, if ad == "left" { "start" } else if ad == "right" { "end" } else { ad })) else { continue };
+            if matches!(w_attr(&n, "val"), None | Some("nil" | "none")) {
+                continue;
+            }
+            k.kenarlar |= bit;
+            if let Some(s) = w_attr(&n, "sz").and_then(|v| v.parse::<u32>().ok()) {
+                k.kalinlik = s.clamp(2, 96) as u8;
+            }
+            if let Some(r) = w_attr(&n, "color").and_then(onaltilik) {
+                k.renk = r;
+            }
+        }
+    }
+    k.golge = cocuk(ppr, "shd").and_then(|n| w_attr(&n, "fill")).and_then(onaltilik);
+    (k.kenarlar != 0 || k.golge.is_some()).then_some(k)
+}
+
 fn onaltilik(v: &str) -> Option<u32> {
     (v.len() == 6).then(|| u32::from_str_radix(v, 16).ok()).flatten()
 }
@@ -1494,6 +1516,7 @@ fn paragraf_oku(p: Node, kaynak: &str, adlar: &HashMap<String, String>, bag: &Ba
             })
         });
         par.aralik = aralik_oku(ppr);
+        par.kenarlik = kenarlik_oku(ppr);
         if let Some(rpr) = cocuk(ppr, "rPr") {
             par.isaret = cocuk(rpr, "ins").map(|n| iz_oku(n, IzTuru::Ekleme)).or_else(|| cocuk(rpr, "del").map(|n| iz_oku(n, IzTuru::Silme)));
             if cocuk(rpr, "moveFrom").is_some() || cocuk(rpr, "moveTo").is_some() {
@@ -1693,8 +1716,7 @@ fn paragraf_oku(p: Node, kaynak: &str, adlar: &HashMap<String, String>, bag: &Ba
             })
     } else if nedenler == ["formül"] {
         denklem::oku(p).map(|d| (BlokTuru::Nesne, None, Some(Nesne::Denklem(d))))
-    } else if nedenler.is_empty() && cocuk(p, "pPr").and_then(|n| cocuk(n, "pBdr")).and_then(|n| cocuk(n, "bottom")).is_some()
-    {
+    } else if nedenler.is_empty() && par.kenarlik.is_some_and(|k| k.kenarlar == crate::belge::ALT && k.golge.is_none()) {
         Some((BlokTuru::Cizgi, None, None))
     } else {
         None
@@ -2674,6 +2696,23 @@ fn paragraf_xml(p: &Paragraf, o: Option<&Ozgun>, ids: &mut StilKimlik, yer_imler
     let ppr_ozgun = o.map_or(&bos, |o| &o.ppr);
     let mut kaldir: Vec<&str> = Vec::new();
     let mut ekle: Vec<(&str, String)> = Vec::new();
+    if o.is_none_or(|o| o.imza.kenarlik != p.kenarlik) {
+        kaldir.extend(["pBdr", "shd"]);
+        if let Some(k) = p.kenarlik {
+            let mut e = String::new();
+            for (ad, bit) in [("top", crate::belge::UST), ("left", crate::belge::SOL), ("bottom", crate::belge::ALT), ("right", crate::belge::SAG)] {
+                if k.kenarlar & bit != 0 {
+                    e.push_str(&format!(r#"<w:{ad} w:val="single" w:sz="{}" w:space="{}" w:color="{:06X}"/>"#, k.kalinlik, if bit & (crate::belge::SOL | crate::belge::SAG) != 0 { 4 } else { 1 }, k.renk));
+                }
+            }
+            if !e.is_empty() {
+                ekle.push(("pBdr", format!("<w:pBdr>{e}</w:pBdr>")));
+            }
+            if let Some(g) = k.golge {
+                ekle.push(("shd", format!(r#"<w:shd w:val="clear" w:color="auto" w:fill="{g:06X}"/>"#)));
+            }
+        }
+    }
     if !yer_imleri {
         // Bölüm sonu yalnız özgünü ilk yazan paragrafta kalır (bölünen
         // paragrafın iki yarısı da taşımasın).
@@ -4382,5 +4421,23 @@ mod tests {
         let b4 = ac_bayt(kaydet_bayt(&b3));
         assert_eq!(b4.paragraflar[1].aralik.satir, Some(Satir::Kat(480)));
         assert_eq!(b4.paragraflar[0].aralik.satir, None);
+    }
+
+    #[test]
+    fn kenarlik_gidis_donus() {
+        use crate::belge::{Kenarlik, ALT, UST};
+        let k = Kenarlik { kenarlar: 15, renk: 0x1F4E79, kalinlik: 8, golge: Some(0xFFF2CC) };
+        let kp = |m: &str, k| Paragraf { kenarlik: Some(k), ..Paragraf::yeni(m) };
+        let b = Belge::yeni(vec![kp("kutu", k), kp("kutu2", k), kp("alt", Kenarlik { kenarlar: UST | ALT, golge: None, ..k }), Paragraf::yeni("yok"), kp("gölge", Kenarlik { kenarlar: 0, renk: 0, kalinlik: 4, golge: Some(0xFFF2CC) })]);
+        let cikti = kaydet_bayt(&b);
+        let x = parca_metin(&cikti, "word/document.xml");
+        assert!(x.contains(r#"<w:pBdr><w:top w:val="single" w:sz="8" w:space="1" w:color="1F4E79"/>"#), "{x}");
+        let b2 = ac_bayt(cikti);
+        let ks: Vec<_> = b2.paragraflar.iter().map(|p| p.kenarlik).collect();
+        assert_eq!(ks, b.paragraflar.iter().map(|p| p.kenarlik).collect::<Vec<_>>());
+        // Korumalı yolda kaldırma.
+        let mut b3 = b2.clone();
+        b3.paragraflar[0].kenarlik = None;
+        assert_eq!(ac_bayt(kaydet_bayt(&b3)).paragraflar[0].kenarlik, None);
     }
 }

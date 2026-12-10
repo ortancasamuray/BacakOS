@@ -376,6 +376,15 @@ export component Uygulama inherits BacakPencere {
     callback bicim(string, int);
     // Listeler: "madde", "sema:N", "artir", "azalt".
     callback liste(string);
+    // Paragraf kenarlığı: "ust", "alt", "sol", "sag", "dis", "yok", "golge:RRGGBB".
+    callback kenar-komut(string);
+    // Biçim boyacısı: düğme biçimi alır; açıkken dokunma/sürükleme bitince uygulanır.
+    callback boyaci();
+    // Biçimlendirme işaretlerini göster/gizle (¶).
+    callback isaretler();
+    in property <bool> isaretler-acik: false;
+    callback birak();
+    in property <bool> boyaci-acik: false;
     in property <[string]> liste-semalari;
     in property <[string]> liste-ornekleri;
     callback yeni();
@@ -828,6 +837,8 @@ export component Uygulama inherits BacakPencere {
                             tiklandi => { vurgu-menu.show(); }
                         }
                         harf-dugme := AracDugme { harf: "Aa"; metin: "Büyük/küçük ▾"; ipucu: "Büyük/küçük harf değiştir"; tiklandi => { harf-menu.show(); } }
+                        AracDugme { simge: Simge.isaretler; metin: "Göster/Gizle"; ipucu: "Biçimlendirme işaretleri ¶ (Ctrl+*)"; secili: root.isaretler-acik; tiklandi => { root.isaretler(); } }
+                        AracDugme { simge: Simge.bicim-boyacisi; metin: "Biçim boyacısı"; ipucu: "Biçimi kopyala, sonra uygulanacak metni seç"; secili: root.boyaci-acik; tiklandi => { root.boyaci(); } }
                         AracDugme { simge: Simge.bicim-temizle; metin: "Biçimi temizle"; ipucu: "Karakter biçimini kaldır (Ctrl+Boşluk)"; tiklandi => { root.karakter("temizle", 0); } }
                         Ayirac { y: (parent.height - self.height) / 2; }
 
@@ -839,6 +850,8 @@ export component Uygulama inherits BacakPencere {
                         numara-dugme := AracDugme { simge: Simge.numarali; metin: "Numara ▾"; ipucu: "Numaralı ve çok düzeyli liste"; secili: root.ap.liste-sema > 0; tiklandi => { numara-menu.show(); } }
                         AracDugme { simge: Simge.girinti-azalt; metin: "Düzey"; ipucu: "Liste düzeyini azalt (Shift+Tab)"; tiklandi => { root.liste("azalt"); } }
                         AracDugme { simge: Simge.girinti-artir; metin: "Düzey"; ipucu: "Liste düzeyini artır (Tab)"; tiklandi => { root.liste("artir"); } }
+                        kenarlik-dugme := AracDugme { simge: Simge.kenarlik; metin: "Kenarlık ▾"; ipucu: "Paragraf kenarlığı"; secili: Math.mod(root.ap.kenar, 16) != 0; tiklandi => { kenarlik-menu.show(); } }
+                        golge-dugme := AracDugme { simge: Simge.golge; metin: "Gölge ▾"; ipucu: "Paragraf gölgelendirmesi"; secili: root.ap.golge.alpha > 0; tiklandi => { golge-menu.show(); } }
                         satir-dugme := AracDugme { simge: Simge.satir-araligi; metin: "Satır aralığı ▾"; ipucu: "Satır aralığı"; tiklandi => { satir-menu.show(); } }
                         Ayirac { y: (parent.height - self.height) / 2; }
 
@@ -1336,6 +1349,23 @@ export component Uygulama inherits BacakPencere {
                                 }
                             }
 
+                            // Paragraf kenarlığı ve gölgesi: ardışık aynı kutular birleşir.
+                            if p.kenar >= 64: Rectangle {
+                                property <length> k: max(1px, p.kenar-kalin * 1px * root.olcek);
+                                property <length> pay: 4px * root.olcek;
+                                property <bool> ust-b: Math.mod(p.kenar, 32) >= 16;
+                                property <bool> alt-b: Math.mod(p.kenar, 64) >= 32;
+                                x: (p.girinti-sol * 1px - 4px) * root.olcek;
+                                width: parent.width - self.x - (p.girinti-sag * 1px - 4px) * root.olcek;
+                                y: self.ust-b ? 0px : p.bosluk-once * 1px * root.olcek - self.pay;
+                                height: (self.alt-b ? parent.height : parent.height - p.bosluk-sonra * 1px * root.olcek + self.pay) - self.y;
+                                background: p.golge;
+                                if Math.mod(p.kenar, 2) == 1: Rectangle { x: 0; y: 0; width: parent.width; height: parent.k; background: p.kenar-renk; }
+                                if Math.mod(p.kenar, 4) >= 2: Rectangle { x: 0; y: parent.height - parent.k; width: parent.width; height: parent.k; background: p.kenar-renk; }
+                                if Math.mod(p.kenar, 8) >= 4: Rectangle { x: 0; y: 0; width: parent.k; height: parent.height; background: p.kenar-renk; }
+                                if Math.mod(p.kenar, 16) >= 8: Rectangle { x: parent.width - parent.k; y: 0; width: parent.k; height: parent.height; background: p.kenar-renk; }
+                            }
+
                             VerticalLayout {
                                 padding-left: (satir.kutulu || satir.cizili ? 8px : 0px) * root.olcek;
                                 padding-right: (satir.kutulu || satir.cizili ? 8px : 0px) * root.olcek;
@@ -1731,8 +1761,11 @@ export component Uygulama inherits BacakPencere {
                                     background: Kagit.metin;
                                 }
                                 metin-dokunus := TouchArea {
-                                    mouse-cursor: text;
+                                    mouse-cursor: root.boyaci-acik ? MouseCursor.copy : MouseCursor.text;
                                     pointer-event(e) => {
+                                        if (e.kind == PointerEventKind.up && e.button == PointerEventButton.left && root.boyaci-acik) {
+                                            root.birak();
+                                        }
                                         if (e.kind == PointerEventKind.down && e.button == PointerEventButton.left) {
                                             root.bas(i, self.mouse-x / 1px, root.geri(i, self.mouse-y / 1px), e.modifiers.shift);
                                             root.klavye-iste();
@@ -2883,6 +2916,61 @@ export component Uygulama inherits BacakPencere {
                             height: parent.height * (1 - 2 * root.kenar-ust-oran[n]);
                             border-width: 1px;
                             border-color: Kagit.vurgu;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    kenarlik-menu := PopupWindow {
+        width: 240px;
+        height: 6 * 48px + 9px + 8px;
+        x: max(4px, min(kenarlik-dugme.absolute-position.x, root.width - self.width - 4px));
+        y: root.acilir-y(self.height);
+        AcilirKart {
+            VerticalLayout {
+                padding: 4px;
+                for k[n] in ["dis", "ust", "alt", "sol", "sag"]: MenuSatiri {
+                    simge: Simge.kenarlik;
+                    metin: ["Dış kenarlıklar", "Üst kenarlık", "Alt kenarlık", "Sol kenarlık", "Sağ kenarlık"][n];
+                    secili: n == 0 ? Math.mod(root.ap.kenar, 16) == 15 && root.ap.kenar >= 64 : root.ap.kenar >= 64 && Math.mod(Math.floor(Math.mod(root.ap.kenar, 16) / [1, 1, 2, 4, 8][n]), 2) == 1;
+                    tiklandi => {
+                        root.kenar-komut(k);
+                        kenarlik-menu.close();
+                    }
+                }
+                MenuAyirac { }
+                MenuSatiri {
+                    simge: Simge.bos;
+                    metin: "Kenarlık ve gölge yok";
+                    tiklandi => {
+                        root.kenar-komut("yok");
+                        kenarlik-menu.close();
+                    }
+                }
+            }
+        }
+    }
+
+    golge-menu := PopupWindow {
+        width: 4 * 48px + 16px;
+        height: 48px + 9px + 2 * 62px + 8px;
+        x: max(4px, min(golge-dugme.absolute-position.x, root.width - self.width - 4px));
+        y: root.acilir-y(self.height);
+        AcilirKart {
+            VerticalLayout {
+                padding: 4px;
+                MenuSatiri { simge: Simge.bos; metin: "Gölge yok"; tiklandi => { root.kenar-komut("golge:"); golge-menu.close(); } }
+                MenuAyirac { }
+                for satir[yy] in 2: HorizontalLayout {
+                    padding-left: 4px;
+                    for r[xx] in 4: RenkDugme {
+                        renk: [#E7EEF8, #DEEBF7, #E2F0D9, #FFF2CC, #FBE5D6, #F2F2F2, #D9D9D9, #FCE4EC][yy * 4 + xx];
+                        ad: ["Açık mavi", "Mavi", "Yeşil", "Sarı", "Turuncu", "Açık gri", "Gri", "Pembe"][yy * 4 + xx];
+                        tiklandi => {
+                            root.kenar-komut("golge:" + ["E7EEF8", "DEEBF7", "E2F0D9", "FFF2CC", "FBE5D6", "F2F2F2", "D9D9D9", "FCE4EC"][yy * 4 + xx]);
+                            golge-menu.close();
                         }
                     }
                 }
