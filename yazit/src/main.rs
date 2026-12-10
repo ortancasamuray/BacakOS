@@ -8,7 +8,9 @@ mod izleme;
 mod imla;
 mod liste;
 mod kenarlik;
+mod birlestir;
 mod boyaci;
+mod sablon;
 mod denklem;
 mod docx;
 mod odt;
@@ -79,6 +81,8 @@ enum YolModu {
     SunumResim,
     /// Sunum: slayt arka plan resmi.
     SunumArka,
+    /// Adres mektup: veri dosyası (.xlsx, .csv).
+    BirlestirVeri,
 }
 
 /// Belge bir anlık görüntüsü (geri al).
@@ -736,6 +740,10 @@ fn yoldan_ac(ui: &Uygulama, yol: PathBuf) {
 }
 
 fn acilisi_yukle(ui: &Uygulama, a: dosya::Acilis, yol: PathBuf) {
+    if sablon::sablon_dosyasi_mi(&yol) {
+        // Şablon: adsız yeni belge (özgün dosyanın üzerine yazılmaz).
+        return sekme::yeni_belgeyle(ui, a.belge);
+    }
     sekme::yer_ac(ui, sekme::Tur::Metin);
     belge_yukle(ui, a.belge, Some(yol));
     koruma::acildi(ui, a.sifre, a.imza, a.eksik_alicilar);
@@ -764,6 +772,12 @@ fn yola_kaydet(ui: &Uygulama, mut yol: PathBuf) {
                 bildir(ui, format!("Kaydedildi; bu biçimde saklanamayanlar: {}.", kayip.join(", ")));
             }
             koruma::kaydedildi(ui);
+            if sablon::sablon_dosyasi_mi(&yol) {
+                sablon::listele(ui);
+                if kayip.is_empty() {
+                    bildir(ui, "Şablon kaydedildi: başlangıç ekranında “Şablondan başla” altında.");
+                }
+            }
             ui.set_dosya_adi(dosya::ad(&yol).into());
             durum(|d| d.yol = Some(yol));
             degisik_yap(ui, false);
@@ -948,6 +962,7 @@ fn yol_secildi(ui: &Uygulama, mod_: YolModu, yol: PathBuf) {
         YolModu::AnahtarAl => koruma::kisi_ekle_yoldan(ui, &yol),
         YolModu::AnahtarVer => koruma::anahtar_ver_yola(ui, &yol),
         YolModu::Pdf => yazdir::pdf_yola(ui, &yol),
+        YolModu::BirlestirVeri => birlestir::veri_yukle(ui, &yol),
     }
 }
 
@@ -1031,6 +1046,13 @@ fn main() -> Result<(), slint::PlatformError> {
     bagla!(on_imla, |ui, k: SharedString| imla::komut(&ui, &k));
     bagla!(on_liste, |ui, k: SharedString| liste::komut(&ui, &k));
     bagla!(on_boyaci, |ui| boyaci::al(&ui));
+    bagla!(on_sablon, |ui, n: i32| sablon::ac(&ui, n));
+    bagla!(on_adres_mektup, |ui, k: SharedString| birlestir::komut(&ui, &k));
+    bagla!(on_sablon_kaydet, |ui| {
+        let (yol, ad) = sablon::kaydet_oner();
+        dosya_penceresi::ac(&ui, YolModu::Kaydet, Some(yol), &ad);
+    });
+    sablon::listele(&ui);
     bagla!(on_isaretler, |ui| {
         let acik = !duzen::isaretler_acik();
         duzen::isaretler_ayarla(acik);

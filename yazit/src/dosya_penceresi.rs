@@ -16,7 +16,7 @@ use crate::{DpOge, DpYer, Uygulama, YolModu};
 /// Dosya adı yazılabilen (kaydetme) pencerede seçilebilecek biçimler: (etiket, uzantı).
 fn bicimler(mod_: YolModu) -> &'static [(&'static str, &'static str)] {
     match mod_ {
-        YolModu::Kaydet => &[("Word belgesi (.docx)", "docx"), ("OpenDocument metni (.odt)", "odt"), ("Düz metin (.txt)", "txt")],
+        YolModu::Kaydet => &[("Word belgesi (.docx)", "docx"), ("OpenDocument metni (.odt)", "odt"), ("Düz metin (.txt)", "txt"), ("Word şablonu (.dotx)", "dotx")],
         YolModu::Pdf => &[("PDF (.pdf)", "pdf")],
         YolModu::AnahtarVer => &[("Yazıt açık anahtarı (.yazit-anahtar)", "yazit-anahtar")],
         YolModu::TabloKaydet => &[("Excel çalışma kitabı (.xlsx)", "xlsx"), ("CSV, noktalı virgüllü (.csv)", "csv")],
@@ -29,10 +29,11 @@ fn bicimler(mod_: YolModu) -> &'static [(&'static str, &'static str)] {
 /// Açarken listelenen dosya uzantıları.
 fn acilanlar(mod_: YolModu) -> &'static [&'static str] {
     match mod_ {
-        YolModu::Ac => &["docx", "odt", "txt", "text", "md", "xlsx", "xlsm", "csv", "tsv", "pptx", "odp"],
+        YolModu::Ac => &["docx", "odt", "dotx", "ott", "txt", "text", "md", "xlsx", "xlsm", "csv", "tsv", "pptx", "odp"],
         YolModu::Metin => &["docx", "odt", "txt", "text", "md"],
         YolModu::Resim | YolModu::SunumResim | YolModu::SunumArka => &["png", "jpg", "jpeg", "gif", "bmp"],
         YolModu::AnahtarAl => &["yazit-anahtar"],
+        YolModu::BirlestirVeri => &["xlsx", "xlsm", "csv", "tsv"],
         _ => &[],
     }
 }
@@ -44,6 +45,7 @@ fn baslik(mod_: YolModu) -> &'static str {
         YolModu::Resim | YolModu::SunumResim => "Resim ekle",
         YolModu::SunumArka => "Arka plan resmi",
         YolModu::Metin => "Dosyadan metin",
+        YolModu::BirlestirVeri => "Adres mektup: veri dosyası (ilk satır alan adları)",
         YolModu::AnahtarAl => "Kişi ekle: açık anahtar dosyası",
         YolModu::AnahtarVer => "Açık anahtarı dışa aktar",
         YolModu::Pdf | YolModu::SunumPdf => "PDF olarak kaydet",
@@ -79,7 +81,7 @@ fn ev() -> PathBuf {
 }
 
 /// `~/.config/user-dirs.dirs`'ten kullanıcı klasörü (Belgeler, Masaüstü…).
-fn kullanici_dizini(anahtar: &str, varsayilan: &str) -> PathBuf {
+pub fn kullanici_dizini(anahtar: &str, varsayilan: &str) -> PathBuf {
     let ev = ev();
     let ayar = std::env::var_os("XDG_CONFIG_HOME").map(PathBuf::from).unwrap_or_else(|| ev.join(".config")).join("user-dirs.dirs");
     if let Ok(m) = std::fs::read_to_string(ayar) {
@@ -381,7 +383,7 @@ mod testler {
     #[test]
     fn bicim_listeleri() {
         assert!(kaydetme_mi(YolModu::Kaydet) && kaydetme_mi(YolModu::Pdf) && !kaydetme_mi(YolModu::Ac));
-        assert_eq!(bicimler(YolModu::Kaydet).iter().map(|(_, e)| *e).collect::<Vec<_>>(), ["docx", "odt", "txt"]);
+        assert_eq!(bicimler(YolModu::Kaydet).iter().map(|(_, e)| *e).collect::<Vec<_>>(), ["docx", "odt", "txt", "dotx"]);
         assert!(acilanlar(YolModu::Ac).contains(&"odt"));
     }
 }

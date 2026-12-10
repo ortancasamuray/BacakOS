@@ -264,6 +264,22 @@ pub fn yer_ac(ui: &Uygulama, tur: Tur) {
 }
 
 /// Boş yeni belge sekmesi (başlangıç ekranı ve Yeni düğmeleri).
+/// Verilen belgeyle (şablondan) yeni, adsız metin sekmesi.
+pub fn yeni_belgeyle(ui: &Uygulama, b: belge::Belge) {
+    if !bos_mu() {
+        etkini_sakla(ui);
+        let e = etkin();
+        liste(|l| l.insert(e + 1, Sekme { tur: Tur::Metin, kayit: None }));
+        etkin_yap(e + 1);
+        ui.global::<Yazit>().set_baslangic(false);
+        ui.global::<Yazit>().set_bolum(bolum(Tur::Metin));
+    } else {
+        yer_ac(ui, Tur::Metin);
+    }
+    crate::belge_yukle(ui, b, None);
+    goster(ui);
+}
+
 pub fn yeni(ui: &Uygulama, tur: Tur) {
     // Boş sekme yeniden kullanılmasın: Yeni her zaman yeni sekmedir.
     if !bos_mu() {

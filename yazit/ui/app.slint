@@ -380,6 +380,16 @@ export component Uygulama inherits BacakPencere {
     callback kenar-komut(string);
     // Biçim boyacısı: düğme biçimi alır; açıkken dokunma/sürükleme bitince uygulanır.
     callback boyaci();
+    // Şablonlar: başlangıç ekranındaki liste; seçilen şablondan yeni belge.
+    in property <[string]> sablon-adlari;
+    in property <[string]> sablon-aciklamalari;
+    callback sablon(int);
+    callback sablon-kaydet();
+    // Adres mektup: veri dosyası adı, kayıt sayısı, alan adları.
+    in property <string> ab-dosya;
+    in property <int> ab-sayi;
+    in property <[string]> ab-alanlar;
+    callback adres-mektup(string);
     // Biçimlendirme işaretlerini göster/gizle (¶).
     callback isaretler();
     in property <bool> isaretler-acik: false;
@@ -785,6 +795,7 @@ export component Uygulama inherits BacakPencere {
                         AracDugme { simge: Simge.yeni; metin: "Yeni"; ipucu: "Yeni belge (Ctrl+N)"; tiklandi => { root.yeni(); } }
                         AracDugme { simge: Simge.ac; metin: "Aç"; ipucu: "Aç (Ctrl+O)"; tiklandi => { root.ac(); } }
                         AracDugme { simge: Simge.farkli; metin: "Farklı kaydet"; ipucu: "Farklı kaydet (Ctrl+Shift+S)"; tiklandi => { root.farkli-kaydet(); } }
+                        AracDugme { simge: Simge.sablon; metin: "Şablon olarak kaydet"; ipucu: "Belgeyi Şablonlar klasörüne .dotx olarak kaydet"; tiklandi => { root.sablon-kaydet(); } }
                         AracDugme { simge: Simge.yazdir; metin: "Yazdır"; ipucu: "Yazdır ya da PDF olarak kaydet (Ctrl+P)"; tiklandi => { root.yazdir("ac"); } }
                         Ayirac { y: (parent.height - self.height) / 2; }
 
@@ -1012,6 +1023,8 @@ export component Uygulama inherits BacakPencere {
                         AracDugme { simge: Simge.resim-yazisi; metin: "Resim yazısı"; ipucu: "Numaralı yazı: Şekil 1, Tablo 1…"; tiklandi => { root.kaynakca("resim-yazisi"); } }
                         AracDugme { simge: Simge.capraz; metin: "Çapraz referans"; ipucu: "Başlık, şekil ya da yer imine başvuru"; tiklandi => { root.kaynakca("capraz"); } }
                         figurler-dugme := AracDugme { simge: Simge.figurler; metin: "Figürler tablosu ▾"; ipucu: "Resim yazılarının listesi"; tiklandi => { figurler-menu.show(); } }
+                        Ayirac { y: (parent.height - self.height) / 2; }
+                        adres-dugme := AracDugme { simge: Simge.adres-mektup; metin: "Adres mektup ▾"; ipucu: "Excel/CSV listesinden her kişiye ayrı sayfa (veli mektubu, karne notu…)"; secili: root.ab-sayi > 0; tiklandi => { adres-menu.show(); } }
                     }
                     // ------------------------------------ Koruma
                     koruma-araclar := HorizontalLayout {
@@ -2333,6 +2346,38 @@ export component Uygulama inherits BacakPencere {
                     tiklandi => { Yazit.yeni-sekme(2); }
                 }
             }
+            Text {
+                text: "Şablondan başla";
+                color: BacakTema.soluk;
+                font-size: 16px;
+                horizontal-alignment: center;
+            }
+            // Altışar sütun: yerleşik şablonlar ve Şablonlar klasöründekiler.
+            VerticalLayout {
+                alignment: center;
+                spacing: 10px;
+                for sira[s] in Math.ceil(root.sablon-adlari.length / 6): HorizontalLayout {
+                    alignment: center;
+                    spacing: 10px;
+                    for ad[k] in root.sablon-adlari: Rectangle {
+                        property <int> n: k;
+                        visible: Math.floor(k / 6) == s;
+                        width: self.visible ? 150px : 0px;
+                        height: 64px;
+                        border-radius: 10px;
+                        background: sablon-dokunus.pressed ? BacakTema.vurgu.transparentize(55%) : sablon-dokunus.has-hover ? BacakTema.yuzey2 : BacakTema.yuzey2.transparentize(40%);
+                        border-width: 1px;
+                        border-color: BacakTema.cizgi;
+                        VerticalLayout {
+                            padding: 8px;
+                            alignment: center;
+                            Text { text: ad; color: BacakTema.metin; font-size: 15px; font-weight: 600; horizontal-alignment: center; overflow: elide; }
+                            Text { text: root.sablon-aciklamalari[k]; color: BacakTema.soluk; font-size: 12px; horizontal-alignment: center; overflow: elide; }
+                        }
+                        sablon-dokunus := TouchArea { clicked => { root.sablon(parent.n); } }
+                    }
+                }
+            }
             HorizontalLayout {
                 alignment: center;
                 spacing: BacakTema.bosluk;
@@ -2973,6 +3018,46 @@ export component Uygulama inherits BacakPencere {
                             golge-menu.close();
                         }
                     }
+                }
+            }
+        }
+    }
+
+    adres-menu := PopupWindow {
+        width: 320px;
+        height: (root.ab-sayi > 0 ? 3 + root.ab-alanlar.length : 1) * 48px + (root.ab-sayi > 0 ? 30px : 0px) + 8px;
+        x: max(4px, min(adres-dugme.absolute-position.x, root.width - self.width - 4px));
+        y: root.acilir-y(self.height);
+        AcilirKart {
+            VerticalLayout {
+                padding: 4px;
+                MenuSatiri {
+                    metin: root.ab-sayi > 0 ? "Veri: " + root.ab-dosya + " (" + root.ab-sayi + " kayıt)…" : "Veri dosyası seç (XLSX, CSV)…";
+                    tiklandi => { root.adres-mektup("veri"); adres-menu.close(); }
+                }
+                Text {
+                    visible: root.ab-sayi > 0;
+                    height: root.ab-sayi > 0 ? 30px : 0px;
+                    text: "   Alan ekle (imlece «Alan»):";
+                    color: BacakTema.soluk;
+                    font-size: 13px;
+                    vertical-alignment: center;
+                }
+                for ad[i] in root.ab-alanlar: MenuSatiri {
+                    metin: "«" + ad + "»";
+                    tiklandi => { root.adres-mektup("alan:" + i); adres-menu.close(); }
+                }
+                MenuSatiri {
+                    visible: root.ab-sayi > 0;
+                    height: root.ab-sayi > 0 ? 48px : 0px;
+                    metin: "Birleştir: yeni belgede " + root.ab-sayi + " sayfa";
+                    tiklandi => { root.adres-mektup("birlestir"); adres-menu.close(); }
+                }
+                MenuSatiri {
+                    visible: root.ab-sayi > 0;
+                    height: root.ab-sayi > 0 ? 48px : 0px;
+                    metin: "Veriyi kaldır";
+                    tiklandi => { root.adres-mektup("kaldir"); adres-menu.close(); }
                 }
             }
         }

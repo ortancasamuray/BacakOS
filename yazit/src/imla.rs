@@ -47,7 +47,7 @@ fn ile<T>(f: impl FnOnce(&mut Durum) -> T) -> T {
 }
 
 /// Türkçe küçük harf (I → ı, İ → i).
-fn kucuk(k: &str) -> String {
+pub fn kucuk(k: &str) -> String {
     k.chars()
         .map(|c| match c {
             'I' => 'ı',

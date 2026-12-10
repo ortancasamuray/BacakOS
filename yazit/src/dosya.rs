@@ -109,6 +109,37 @@ pub fn ac(yol: &Path, parola: Option<&str>) -> Result<Acilis, AcHata> {
     Ok(Acilis { belge, sifre, eksik_alicilar: eksik, imza })
 }
 
+const BELGE_TURU: &str = "wordprocessingml.document.main+xml";
+const SABLON_TURU: &str = "wordprocessingml.template.main+xml";
+
+/// [Content_Types].xml'de ana belgenin türünü şablon/belge yapar (öbür parçalar aynen).
+fn icerik_turu_ayarla(paket: Vec<u8>, sablon: bool) -> Result<Vec<u8>, String> {
+    let (eski, yeni) = if sablon { (BELGE_TURU, SABLON_TURU) } else { (SABLON_TURU, BELGE_TURU) };
+    let mut z = zip::ZipArchive::new(Cursor::new(&paket)).map_err(|e| e.to_string())?;
+    let turler = {
+        let mut f = z.by_name("[Content_Types].xml").map_err(|e| e.to_string())?;
+        let mut s = String::new();
+        std::io::Read::read_to_string(&mut f, &mut s).map_err(|e| e.to_string())?;
+        s
+    };
+    if !turler.contains(eski) {
+        return Ok(paket);
+    }
+    let mut cikti = zip::ZipWriter::new(Cursor::new(Vec::new()));
+    for i in 0..z.len() {
+        let f = z.by_index(i).map_err(|e| e.to_string())?;
+        if f.name() == "[Content_Types].xml" {
+            let ad = f.name().to_string();
+            drop(f);
+            cikti.start_file(ad, zip::write::FileOptions::default().compression_method(zip::CompressionMethod::Deflated)).map_err(|e| e.to_string())?;
+            cikti.write_all(turler.replace(eski, yeni).as_bytes()).map_err(|e| e.to_string())?;
+        } else {
+            cikti.raw_copy_file(f).map_err(|e| e.to_string())?;
+        }
+    }
+    Ok(cikti.finish().map_err(|e| e.to_string())?.into_inner())
+}
+
 /// Önce yanına geçici dosya yazar, sonra yerine taşır: yarıda kalan kayıt
 /// eski belgeyi bozmaz. İmza şifrelemeden önce atılır (açan doğrular).
 /// Kayıt biçimine aktarılamayan içerik türleri döner (ODT'de kalem izleri…).
@@ -145,7 +176,9 @@ pub fn kaydet(belge: &Belge, yol: &Path, sifre: &Sifre, imzala: bool) -> Result<
             }
             let mut t = Cursor::new(Vec::new());
             docx::yaz(belge, &mut t).map_err(|e| hata(&e))?;
-            let mut paket = t.into_inner();
+            // Şablon ile belge yalnız ana parçanın içerik türünde ayrılır.
+            let sablon = yol.extension().is_some_and(|e| e.eq_ignore_ascii_case("dotx"));
+            let mut paket = icerik_turu_ayarla(t.into_inner(), sablon).map_err(|e| hata(&e))?;
             if imzala {
                 let ben = kuantum::kendi_anahtarim().ok_or_else(|| hata(&"imzalamak için önce Koruma sekmesinden anahtar oluşturun"))?;
                 paket = kuantum::imzala(&paket, &ben).map_err(|e| hata(&e))?;
@@ -239,5 +272,31 @@ mod tests {
             let s = parola.map_or(Sifre::Yok, Sifre::Parola);
             println!("kayıp: {:?}", kaydet(b, Path::new(&c), &s, false).unwrap());
         }
+    }
+}
+
+#[cfg(test)]
+mod sablon_testleri {
+    #[test]
+    fn dotx_sablon_turuyle_kaydedilir_belge_olarak_doner() {
+        let k = std::env::temp_dir().join(format!("yazit-sablon-{}", std::process::id()));
+        std::fs::create_dir_all(&k).unwrap();
+        let b = crate::sablon::yerlesik(0);
+        let s = k.join("dilekce.dotx");
+        super::kaydet(&b, &s, &super::Sifre::Yok, false).unwrap();
+        let tur = |yol: &std::path::Path| {
+            let mut z = zip::ZipArchive::new(std::fs::File::open(yol).unwrap()).unwrap();
+            let mut x = String::new();
+            std::io::Read::read_to_string(&mut z.by_name("[Content_Types].xml").unwrap(), &mut x).unwrap();
+            x
+        };
+        assert!(tur(&s).contains(super::SABLON_TURU));
+        // Şablondan açılan belge .docx kaydedilince yine belge türünde.
+        let a = super::ac(&s, None).unwrap();
+        assert_eq!(crate::sablon::grupsuz(&a.belge).gorunen(), crate::sablon::grupsuz(&b).gorunen());
+        let d = k.join("dilekce.docx");
+        super::kaydet(&a.belge, &d, &super::Sifre::Yok, false).unwrap();
+        assert!(tur(&d).contains(super::BELGE_TURU) && !tur(&d).contains(super::SABLON_TURU));
+        let _ = std::fs::remove_dir_all(&k);
     }
 }
