@@ -19,7 +19,7 @@ fn bicimler(mod_: YolModu) -> &'static [(&'static str, &'static str)] {
         YolModu::Kaydet => &[("Word belgesi (.docx)", "docx"), ("OpenDocument metni (.odt)", "odt"), ("Düz metin (.txt)", "txt"), ("Word şablonu (.dotx)", "dotx")],
         YolModu::Pdf => &[("PDF (.pdf)", "pdf")],
         YolModu::AnahtarVer => &[("Yazıt açık anahtarı (.yazit-anahtar)", "yazit-anahtar")],
-        YolModu::TabloKaydet => &[("Excel çalışma kitabı (.xlsx)", "xlsx"), ("CSV, noktalı virgüllü (.csv)", "csv")],
+        YolModu::TabloKaydet => &[("Excel çalışma kitabı (.xlsx)", "xlsx"), ("OpenDocument hesap tablosu (.ods)", "ods"), ("CSV, noktalı virgüllü (.csv)", "csv")],
         YolModu::SunumKaydet => &[("PowerPoint sunusu (.pptx)", "pptx"), ("OpenDocument sunusu (.odp)", "odp")],
         YolModu::SunumPdf => &[("PDF (.pdf)", "pdf")],
         _ => &[],
@@ -29,11 +29,11 @@ fn bicimler(mod_: YolModu) -> &'static [(&'static str, &'static str)] {
 /// Açarken listelenen dosya uzantıları.
 fn acilanlar(mod_: YolModu) -> &'static [&'static str] {
     match mod_ {
-        YolModu::Ac => &["docx", "odt", "dotx", "ott", "txt", "text", "md", "xlsx", "xlsm", "csv", "tsv", "pptx", "odp"],
+        YolModu::Ac => &["docx", "odt", "dotx", "ott", "txt", "text", "md", "xlsx", "xlsm", "ods", "csv", "tsv", "pptx", "odp"],
         YolModu::Metin => &["docx", "odt", "txt", "text", "md"],
         YolModu::Resim | YolModu::SunumResim | YolModu::SunumArka | YolModu::TabloResim => &["png", "jpg", "jpeg", "gif", "bmp"],
         YolModu::AnahtarAl => &["yazit-anahtar"],
-        YolModu::BirlestirVeri => &["xlsx", "xlsm", "csv", "tsv"],
+        YolModu::BirlestirVeri => &["xlsx", "xlsm", "ods", "csv", "tsv"],
         _ => &[],
     }
 }

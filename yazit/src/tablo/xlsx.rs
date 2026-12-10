@@ -746,6 +746,40 @@ fn sayfa_oku(x: &str, ad: &str, yol: &str, o: &Ortam, uyarilar: &mut Vec<String>
     if let Some(af) = ana(kok, "autoFilter") {
         s.suzgec = super::suzgec::oku(af, x);
     }
+    // Yorumlar: yanıtlı yorumlar (yeni Excel) önce, sonra klasik notlar.
+    {
+        let mut kisiler = HashMap::new();
+        for (y, _) in o.dosyalar.iter().filter(|(y, _)| y.starts_with("xl/persons/") && y.ends_with(".xml")) {
+            if let Some(x) = metin_al(o.dosyalar, y) {
+                kisiler.extend(super::yorum::kisiler_oku(&x));
+            }
+        }
+        for (h, tur, dis) in rels.values() {
+            if *dis {
+                continue;
+            }
+            if tur == "threadedComment" || tur == "threadedComments" {
+                if let Some(x) = metin_al(o.dosyalar, h) {
+                    s.yorumlar.extend(super::yorum::yanitli_oku(&x, &kisiler));
+                }
+            }
+        }
+        for (h, tur, dis) in rels.values() {
+            if !*dis && tur == "comments" {
+                if let Some(x) = metin_al(o.dosyalar, h) {
+                    for (a, y) in super::yorum::xlsx_oku(&x) {
+                        s.yorumlar.entry(a).or_insert(y);
+                    }
+                }
+            }
+        }
+    }
+    // Mini grafikler
+    if let Some(el) = ana(kok, "extLst") {
+        for e in el.children().filter(|c| c.is_element() && c.attribute("uri") == Some(super::mini::URI)) {
+            s.mini.extend(super::mini::oku(e, &|n| renk(n, o.tema)));
+        }
+    }
     // Çizimler
     if let Some(cz) = ana(kok, "drawing").and_then(r_id).and_then(|r| rels.get(r)) {
         for c in o.cizim.cizimler(&cz.0, uyarilar) {
@@ -1300,6 +1334,7 @@ fn sayfa_yaz(k: &Kitap, si: usize, xf: &[u32], metinler: &mut Metinler) -> Strin
     o.push_str(&merge_xml(s));
     o.push_str(&super::dogrulama::xml(s));
     o.push_str(&duzen_xml(&s.duzen).concat());
+    o.push_str(&super::mini::extlst_xml(s, None));
     o.push_str("</worksheet>");
     o
 }
@@ -1342,6 +1377,9 @@ fn sayfa_yamala(k: &Kitap, si: usize, xml: &str, xf: &[u32], metinler: &mut Meti
         }
         None => {}
     };
+    if s.mini_degisti {
+        koy("extLst", super::mini::extlst_xml(s, bul("extLst").map(|n| (n, xml))));
+    }
     koy("dimension", dimension(s));
     koy("cols", cols_xml(s, xf));
     koy("sheetData", sheetdata_xml(k, si, xf, metinler));
@@ -1492,6 +1530,8 @@ fn yaz_sifirdan<Y: Write + Seek>(k: &Kitap, yazici: Y) -> Sonuc<()> {
         let yol = format!("xl/worksheets/sheet{}.xml", i + 1);
         let (xml, turler) = cizimleri_bagla(k, i, &yol, sayfa_yaz(k, i, &xf, &mut metinler), &mut ekler, &mut ek_sira);
         ek_turler.extend(turler);
+        let (xml, turler) = yorumlari_bagla(k, i, &yol, xml, &mut ekler, &mut ek_sira, true);
+        ek_turler.extend(turler);
         ek_turler.extend(pivotlari_bagla(k, i, &yol, &mut ekler, &mut ek_sira, &mut py));
         parcalar.push((yol, xml));
     }
@@ -1622,6 +1662,8 @@ fn yaz_korumali<Y: Write + Seek>(k: &Kitap, oz: &OzgunPaket, yazici: Y) -> Sonuc
                 let xml = sayfa_yamala(k, i, &o.xml, &xf, &mut metinler).unwrap_or_else(|| sayfa_yaz(k, i, &xf, &mut metinler));
                 let (xml, turler) = cizimleri_bagla(k, i, &o.yol, xml, &mut dosyalar, &mut sira);
                 yeni_tur.extend(turler);
+                let (xml, turler) = yorumlari_bagla(k, i, &o.yol, xml, &mut dosyalar, &mut sira, false);
+                yeni_tur.extend(turler);
                 yeni_tur.extend(pivotlari_bagla(k, i, &o.yol, &mut dosyalar, &mut sira, &mut py));
                 dosyalar.insert(o.yol.clone(), xml.into_bytes());
                 (o.yol.clone(), oz.sayfa_rid.get(&o.yol).cloned().unwrap_or_default(), id.clone())
@@ -1641,6 +1683,8 @@ fn yaz_korumali<Y: Write + Seek>(k: &Kitap, oz: &OzgunPaket, yazici: Y) -> Sonuc
                 let xml = sayfa_yaz(k, i, &xf, &mut metinler);
                 sira.push(yol.clone());
                 let (xml, turler) = cizimleri_bagla(k, i, &yol, xml, &mut dosyalar, &mut sira);
+                yeni_tur.extend(turler);
+                let (xml, turler) = yorumlari_bagla(k, i, &yol, xml, &mut dosyalar, &mut sira, true);
                 yeni_tur.extend(turler);
                 yeni_tur.extend(pivotlari_bagla(k, i, &yol, &mut dosyalar, &mut sira, &mut py));
                 dosyalar.insert(yol.clone(), xml.into_bytes());
@@ -2036,6 +2080,86 @@ struct PivotYazimi {
     onbellekler: Vec<(u32, String)>,
     /// Yerini yenisi alan tabloların önbellekleri.
     eski_onbellekler: Vec<String>,
+}
+
+/// Sayfanın yorum parçalarını yazar. `yeniden`: yeni pakette (ya da yeni sayfada) hep
+/// yazılır; özgün sayfada yalnız yorumlar değiştiyse eski parçalar değiştirilir.
+fn yorumlari_bagla(k: &Kitap, si: usize, sayfa_yolu: &str, mut xml: String, d: &mut Dosyalar, sira: &mut Vec<String>, yeniden: bool) -> (String, Vec<String>) {
+    use super::yorum;
+    let s = &k.sayfalar[si];
+    let mut turler = Vec::new();
+    if (yeniden && s.yorumlar.is_empty()) || (!yeniden && !s.yorum_degisti) {
+        return (xml, turler);
+    }
+    let (sd, sa) = sayfa_yolu.rsplit_once('/').unwrap_or(("", sayfa_yolu));
+    let srels = format!("{sd}/_rels/{sa}.rels");
+    let rels = iliskiler(d, sayfa_yolu);
+    let mut silinecek: Vec<String> = Vec::new();
+    let parca_sil = |d: &mut Dosyalar, sira: &mut Vec<String>, h: &str| {
+        d.remove(h);
+        sira.retain(|a| a != h);
+    };
+    for (rid, (h, tur, dis)) in &rels {
+        if !*dis && matches!(tur.as_str(), "comments" | "threadedComment" | "threadedComments") {
+            silinecek.push(rid.clone());
+            parca_sil(d, sira, h);
+        }
+    }
+    // Eski VML: yalnız notlarsa kalkar; başka şekiller (denetimler) varsa notlar ayıklanır.
+    let mut korunan_vml: Option<(String, String)> = None;
+    let eski_lid = Document::parse(&xml).ok().and_then(|doc| doc.root_element().children().find(|n| n.has_tag_name((ANA, "legacyDrawing"))).map(|n| (r_id(n).map(str::to_string), n.range())));
+    if let Some((Some(lid), aralik)) = eski_lid {
+        if let Some((h, _, false)) = rels.get(&lid) {
+            match metin_al(d, h).and_then(|x| yorum::vml_ayikla(&x)) {
+                Some(kalan) => korunan_vml = Some((h.clone(), kalan)),
+                None => {
+                    silinecek.push(lid.clone());
+                    let h = h.clone();
+                    parca_sil(d, sira, &h);
+                    xml.replace_range(aralik, "");
+                }
+            }
+        }
+    }
+    if !silinecek.is_empty() {
+        if let Some(x) = metin_al(d, &srels) {
+            if let Ok(rd) = Document::parse(&x) {
+                let mut o = String::from("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\">");
+                for r in rd.root_element().children().filter(Node::is_element) {
+                    if !silinecek.iter().any(|s| Some(s.as_str()) == r.attribute("Id")) {
+                        o.push_str(&x[r.range()]);
+                    }
+                }
+                o.push_str("</Relationships>");
+                d.insert(srels.clone(), o.into_bytes());
+            }
+        }
+    }
+    if s.yorumlar.is_empty() {
+        if let Some((y, kalan)) = korunan_vml {
+            d.insert(y, kalan.into_bytes());
+        }
+        return (xml, turler);
+    }
+    let cyol = bos_yol(d, |n| format!("xl/comments{n}.xml"));
+    d.insert(cyol.clone(), yorum::xlsx_yaz(s).into_bytes());
+    sira.push(cyol.clone());
+    iliski_ekle(d, sira, &srels, &format!("<Relationship Id=\"rIdYztYorum\" Type=\"{R}/comments\" Target=\"../{}\"/>", cyol.trim_start_matches("xl/")));
+    turler.push(format!("<Override PartName=\"/{cyol}\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.comments+xml\"/>"));
+    match korunan_vml {
+        Some((y, kalan)) => {
+            d.insert(y, yorum::vml_ekle(&kalan, s).into_bytes());
+        }
+        None => {
+            let vyol = bos_yol(d, |n| format!("xl/drawings/vmlDrawing{n}.vml"));
+            d.insert(vyol.clone(), yorum::vml_yaz(s, si as u32 + 1).into_bytes());
+            sira.push(vyol.clone());
+            iliski_ekle(d, sira, &srels, &format!("<Relationship Id=\"rIdYztVml\" Type=\"{R}/vmlDrawing\" Target=\"../{}\"/>", vyol.trim_start_matches("xl/")));
+            xml = oge_ekle(&xml, "legacyDrawing", &format!("<legacyDrawing xmlns:r=\"{R}\" r:id=\"rIdYztVml\"/>"));
+            turler.push(format!("<Override PartName=\"/{vyol}\" ContentType=\"application/vnd.openxmlformats-officedocument.vmlDrawing\"/>"));
+        }
+    }
+    (xml, turler)
 }
 
 fn pivotlari_bagla(k: &Kitap, si: usize, sayfa_yolu: &str, d: &mut Dosyalar, sira: &mut Vec<String>, py: &mut PivotYazimi) -> Vec<String> {

@@ -59,6 +59,8 @@ pub fn dosyadan(yol: &Path) -> Result<Veri, String> {
     let uzanti = yol.extension().and_then(|e| e.to_str()).map(str::to_lowercase).unwrap_or_default();
     let kitap = if matches!(uzanti.as_str(), "csv" | "tsv" | "txt") {
         crate::tablo::csv::oku(&bayt, &ad)
+    } else if uzanti == "ods" {
+        crate::tablo::ods::oku(&bayt).map_err(|e| format!("{ad} okunamadı: {e}"))?.0
     } else {
         crate::tablo::xlsx::oku(&bayt).map_err(|e| format!("{ad} okunamadı: {e}"))?.kitap
     };

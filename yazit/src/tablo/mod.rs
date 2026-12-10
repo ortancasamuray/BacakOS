@@ -13,10 +13,14 @@ pub mod kosul;
 pub mod model;
 mod adlar;
 mod baski;
+mod bul;
 mod dogrulama;
 mod hedef;
+mod mini;
 mod nesne;
+pub mod ods;
 pub mod pivot;
+mod yorum;
 pub use nesne::resim_ekle_yoldan;
 mod suzgec;
 pub mod xlsx;
@@ -384,6 +388,24 @@ fn katman_uret(kitap: &Kitap, si: usize, o: f32, (r0, r1, c0, c1): (u32, u32, u3
         }
     }
     let bos_mu = |a: Adres| s.hucre(a).is_none_or(|h| matches!(h.icerik, Icerik::Bos)) && s.birlesik_aralik(a).is_none();
+    // Yorum işaretleri (sağ üst köşede kırmızı üçgen).
+    for a in s.yorumlar.keys().filter(|a| pencere.icinde(**a)) {
+        let ar = s.birlesik_aralik(*a).unwrap_or(Aralik::tek(*a));
+        let (hx, hy) = (px(ar.son.sutun + 1), py(ar.bas.satir));
+        let b = 7.0 * o;
+        desenler.push(HtResim { x: hx - b, y: hy + 1.0, w: b, h: b, resim: yorum::isaret(b), doseme: false });
+    }
+    // Mini grafikler: dolgunun üstünde, yazının altında.
+    for g in &s.mini {
+        for m in g.ogeler.iter().filter(|m| pencere.icinde(m.konum)) {
+            let ar = s.birlesik_aralik(m.konum).unwrap_or(Aralik::tek(m.konum));
+            let (hx, hy) = (px(ar.bas.sutun), py(ar.bas.satir));
+            let (hw, hh) = (px(ar.son.sutun + 1) - hx, py(ar.son.satir + 1) - hy);
+            if let Some(resim) = mini::resim(g, &mini::degerler(kitap, si, m), hw, hh, o) {
+                desenler.push(HtResim { x: hx, y: hy, w: hw, h: hh, resim, doseme: false });
+            }
+        }
+    }
     for a in adresler {
         let birlesik = s.birlesik_aralik(a);
         if birlesik.is_some_and(|m| m.bas != a) {
@@ -774,6 +796,8 @@ fn secimi_goster(ui: &Uygulama) {
     g.set_cizim_secim(hal(|h| nesne::secim_kutusu(h)));
     baski::goster(ui);
     dogrulama::goster(ui);
+    bul::goster(ui);
+    yorum::goster(ui);
 }
 
 /// Etkin hücrenin doğrulama listesi (açılır listesi olan bir "list" kuralı varsa).
@@ -1310,6 +1334,8 @@ fn tus(ui: &Uygulama, metin: &str, shift: bool, ctrl: bool, alt: bool) -> bool {
             's' => kaydet(ui),
             'o' => ac(ui),
             'p' => baski::yazdir(ui),
+            'f' => bul::ac(ui, false),
+            'h' => bul::ac(ui, true),
             _ if tus_mu(c, Key::Home) => sec(ui, Adres::default(), Adres::default()),
             _ if tus_mu(c, Key::End) => {
                 let k = hal(|h| h.sayfa().kullanilan().unwrap_or_default());
@@ -1388,6 +1414,8 @@ fn tus(ui: &Uygulama, metin: &str, shift: bool, ctrl: bool, alt: bool) -> bool {
     } else if tus_mu(c, Key::Backspace) {
         komut(ui, "temizle");
         duzen_basla(ui, true, Some(String::new()), false);
+    } else if tus_mu(c, Key::F2) && shift {
+        yorum::ac(ui);
     } else if tus_mu(c, Key::F2) {
         duzen_basla(ui, false, None, false);
     } else if tus_mu(c, Key::Escape) {
@@ -1457,6 +1485,15 @@ fn komut(ui: &Uygulama, k: &str) {
         "adlar" => return adlar::ac(ui, false),
         "dogrulama" => return dogrulama::ac(ui),
         "hedef-ara" => return hedef::ac(ui),
+        "yorum" => return yorum::ac(ui),
+        "yorum-sil" => return yorum::sil(ui),
+        "bul" => return bul::ac(ui, false),
+        "bul-kapat" => return bul::kapat(ui),
+        "bul-degistir" => return bul::ac(ui, true),
+        "mini-cizgi" => return mini::ac(ui, 0),
+        "mini-sutun" => return mini::ac(ui, 1),
+        "mini-kk" => return mini::ac(ui, 2),
+        "mini-kaldir" => return mini::kaldir(ui),
         "dv-daire" => return dogrulama::daire(ui, true),
         "dv-daire-temizle" => return dogrulama::daire(ui, false),
         "pivot-yenile" => return pivot::yenile(ui),
@@ -1793,6 +1830,14 @@ fn yapi(satir: bool, konum: u32, adet: i64) {
                 }
             }
             if bu {
+                let eski = std::mem::take(&mut s.yorumlar);
+                for (a, y) in eski {
+                    let yeni = if satir { tasi(a.satir).map(|r| Adres::yeni(r, a.sutun)) } else { tasi(a.sutun).map(|k| Adres::yeni(a.satir, k)) };
+                    if let Some(b) = yeni {
+                        s.yorumlar.insert(b, y);
+                    }
+                }
+                s.yorum_degisti = true;
                 let boylar = if satir { &mut s.satir_boy } else { &mut s.sutun_en };
                 let eski = std::mem::take(boylar);
                 for (k, v) in eski {
@@ -2370,6 +2415,7 @@ fn sayfa_adlandir(ui: &Uygulama, i: usize, ad: &str) {
             }
         }
         adlar::sayfa_adi_degisti(&mut h.kitap, &eski, ad);
+        mini::sayfa_adi_degisti(&mut h.kitap, &eski, ad);
         Ok(())
     });
     match sonuc {
@@ -2564,7 +2610,7 @@ pub(crate) fn zeka_dikte(ui: &Uygulama, metin: &str) {
 }
 
 pub fn tablo_dosyasi_mi(yol: &Path) -> bool {
-    matches!(yol.extension().and_then(|e| e.to_str()).map(str::to_lowercase).as_deref(), Some("xlsx" | "xlsm" | "csv" | "tsv"))
+    matches!(yol.extension().and_then(|e| e.to_str()).map(str::to_lowercase).as_deref(), Some("xlsx" | "xlsm" | "csv" | "tsv" | "ods"))
 }
 
 pub fn degisik_mi() -> bool {
@@ -2690,6 +2736,8 @@ pub fn yoldan_ac(ui: &Uygulama, yol: PathBuf) {
         let ad = yol.file_stem().map(|s| s.to_string_lossy().chars().take(31).collect::<String>()).unwrap_or_else(|| "Sayfa1".into());
         let ad = if sayfa_adi_gecerli(&ad).is_ok() { ad } else { "Sayfa1".into() };
         Ok((csv::oku(&bayt, &ad), Vec::new()))
+    } else if uzanti == "ods" || ods::ods_mu(&bayt) {
+        ods::oku(&bayt)
     } else if crate::ofis_sifre::sifreli_mi(&bayt) {
         Err("Bu çalışma kitabı parolayla şifreli; parolalı Excel dosyaları henüz açılamıyor.".to_string())
     } else {
@@ -2717,10 +2765,16 @@ pub fn yola_kaydet(ui: &Uygulama, mut yol: PathBuf) -> bool {
     }
     let uzanti = yol.extension().and_then(|e| e.to_str()).map(str::to_lowercase).unwrap_or_default();
     gorunumu_sakla(ui);
-    let sonuc: Result<Option<&str>, String> = hal(|h| {
+    let sonuc: Result<Option<String>, String> = hal(|h| {
         if uzanti == "csv" || uzanti == "tsv" {
             std::fs::write(&yol, csv::yaz(&h.kitap)).map_err(|e| e.to_string())?;
-            Ok((h.kitap.sayfalar.len() > 1 || h.kitap.stiller.len() > 1 || h.sayfa().hucreler.values().any(|c| matches!(c.icerik, Icerik::Formul(_)))).then_some("CSV yalnız etkin sayfanın görünen değerlerini saklar (formül, biçim ve diğer sayfalar yok)"))
+            Ok((h.kitap.sayfalar.len() > 1 || h.kitap.stiller.len() > 1 || h.sayfa().hucreler.values().any(|c| matches!(c.icerik, Icerik::Formul(_)))).then(|| "CSV yalnız etkin sayfanın görünen değerlerini saklar (formül, biçim ve diğer sayfalar yok)".to_string()))
+        } else if uzanti == "ods" {
+            let gecici = yol.with_extension("ods.yazit-gecici");
+            let f = std::fs::File::create(&gecici).map_err(|e| e.to_string())?;
+            let kayip = ods::yaz(&h.kitap, std::io::BufWriter::new(f))?;
+            std::fs::rename(&gecici, &yol).map_err(|e| e.to_string())?;
+            Ok((!kayip.is_empty()).then(|| format!("ODS'ye aktarılmayanlar: {}", kayip.join(", "))))
         } else {
             let gecici = yol.with_extension("xlsx.yazit-gecici");
             let f = std::fs::File::create(&gecici).map_err(|e| e.to_string())?;
@@ -2954,6 +3008,14 @@ pub fn kur(ui: &Uygulama) {
     bagla!(on_pivot_vazgec, |ui| pivot::vazgec(&ui));
     bagla!(on_dv_tamam, |ui| dogrulama::tamam(&ui));
     bagla!(on_ha_bul, |ui| hedef::bul(&ui));
+    bagla!(on_yr_kaydet, |ui| yorum::kaydet(&ui));
+    bagla!(on_tb_ara, |ui| bul::goster(&ui));
+    bagla!(on_tb_git, |ui, y: i32| bul::git(&ui, y));
+    bagla!(on_tb_degistir_bir, |ui| bul::degistir(&ui));
+    bagla!(on_tb_tumunu, |ui| bul::tumunu(&ui));
+    bagla!(on_tb_kapat, |ui| bul::kapat(&ui));
+    bagla!(on_mg_tamam, |ui| mini::tamam(&ui));
+    bagla!(on_mg_kaldir, |ui| mini::kaldir(&ui));
     bagla!(on_tad_sec, |ui, i: i32| adlar::sec_(&ui, i.max(0) as usize));
     bagla!(on_tad_kaydet, |ui| adlar::kaydet(&ui));
     bagla!(on_tad_sil, |ui, i: i32| adlar::sil(&ui, i.max(0) as usize));

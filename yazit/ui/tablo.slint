@@ -6,7 +6,7 @@
 // (mouse-drag-pan-enabled: false); dokunmatikte seçim köşedeki tutamaçla büyütülür.
 
 import { BacakTema, BacakDugme, BacakBaslik, BacakMetin } from "@bacak";
-import { ListView } from "std-widgets.slint";
+import { ListView, TextEdit } from "std-widgets.slint";
 import { Simge, AracDugme, SekmeDugme, KucukDugme, MenuSatiri, MenuAyirac, AcilirKart, RenkDugme, Ayirac, BelgeSekmeleri, GrafikKarti } from "ortak.slint";
 import { ZekaAraclari } from "zeka.slint";
 
@@ -270,11 +270,53 @@ export global Tablo {
     in-out property <string> dv-hata-ileti;
     callback dv-tamam();
     // Hedef arama penceresi
+    // Yorumlar
+    in property <bool> yr-kart;
+    in property <string> yr-kart-yazar;
+    in property <string> yr-kart-metin;
+    in property <length> yr-kart-x;
+    in property <length> yr-kart-y;
+    in-out property <bool> yr-acik;
+    in-out property <bool> yr-var;
+    in-out property <string> yr-hucre;
+    in-out property <string> yr-metin;
+    callback yr-kaydet();
     in-out property <bool> ha-acik;
     in-out property <string> ha-hedef;
     in-out property <string> ha-deger;
     in-out property <string> ha-degisen;
     callback ha-bul();
+    // Bul ve değiştir çubuğu
+    in-out property <bool> tb-acik;
+    in-out property <bool> tb-degistir;
+    in-out property <string> tb-aranan;
+    in-out property <string> tb-yeni;
+    in property <string> tb-durum;
+    in-out property <bool> tb-bk;
+    in-out property <bool> tb-tum;
+    in-out property <bool> tb-kitap;
+    in-out property <bool> tb-formul;
+    in-out property <int> tb-odak;
+    in property <[HtKutu]> tb-kutular;
+    callback tb-ara();
+    callback tb-git(int);
+    callback tb-degistir-bir();
+    callback tb-tumunu();
+    callback tb-kapat();
+    // Mini grafik penceresi
+    in-out property <bool> mg-acik;
+    in-out property <bool> mg-duzen;
+    in-out property <int> mg-tur;
+    in-out property <string> mg-veri;
+    in-out property <string> mg-konum;
+    in-out property <bool> mg-isaret;
+    in-out property <bool> mg-yuksek;
+    in-out property <bool> mg-dusuk;
+    in-out property <bool> mg-ilk;
+    in-out property <bool> mg-son;
+    in-out property <bool> mg-negatif;
+    callback mg-tamam();
+    callback mg-kaldir();
     // Adlar penceresi
     in-out property <bool> tad-acik;
     in property <[HtAd]> tad-liste;
@@ -748,6 +790,13 @@ export component HesapTablosu inherits Rectangle {
                     grafik-dugme := AracDugme { simge: Simge.grafik; metin: "Grafik ▾"; ipucu: "Seçili verilerden grafik"; tiklandi => { grafik-menu.show(); } }
                     AracDugme { simge: Simge.resim; metin: "Resim"; ipucu: "Dosyadan resim ekle"; tiklandi => { Tablo.komut("resim"); } }
                     Ayirac { }
+                    AracDugme { simge: Simge.mini-cizgi; metin: "Çizgi"; ipucu: "Hücre içinde mini çizgi grafik"; tiklandi => { Tablo.komut("mini-cizgi"); } }
+                    AracDugme { simge: Simge.mini-sutun; metin: "Sütun"; ipucu: "Hücre içinde mini sütun grafik"; tiklandi => { Tablo.komut("mini-sutun"); } }
+                    AracDugme { simge: Simge.mini-kk; metin: "Kazanç/Kayıp"; ipucu: "Hücre içinde artı/eksi grafiği"; tiklandi => { Tablo.komut("mini-kk"); } }
+                    Ayirac { }
+                    AracDugme { simge: Simge.yorum; metin: "Yorum"; ipucu: "Hücreye yorum ekle ya da düzenle (Shift+F2)"; tiklandi => { Tablo.komut("yorum"); } }
+                    AracDugme { simge: Simge.yorum-sil; metin: "Yorumu sil"; ipucu: "Seçimdeki yorumları sil"; tiklandi => { Tablo.komut("yorum-sil"); } }
+                    Ayirac { }
                     AracDugme { simge: Simge.cizim-sil; metin: "Çizimi sil"; ipucu: "Seçili grafiği ya da resmi sil (Delete)"; tiklandi => { Tablo.komut("cizim-sil"); } }
                 }
 
@@ -795,6 +844,7 @@ export component HesapTablosu inherits Rectangle {
                     AracDugme { simge: Simge.dogrulama; metin: "Veri doğrulama"; ipucu: "Seçime izin verilen değerleri belirle"; tiklandi => { Tablo.komut("dogrulama"); } }
                     AracDugme { simge: Simge.daire; metin: "Geçersizleri işaretle"; ipucu: "Kurala uymayan hücreleri daire içine al"; secili: Tablo.dv-daireler.length > 0; tiklandi => { Tablo.komut(Tablo.dv-daireler.length > 0 ? "dv-daire-temizle" : "dv-daire"); } }
                     Ayirac { }
+                    AracDugme { simge: Simge.bul; metin: "Bul"; ipucu: "Bul ve değiştir (Ctrl+F, Ctrl+H)"; secili: Tablo.tb-acik; tiklandi => { Tablo.komut(Tablo.tb-acik ? "bul-kapat" : "bul"); } }
                     AracDugme { simge: Simge.hedef; metin: "Hedef ara"; ipucu: "Formülün istenen sonucu vermesi için giriş değerini bul"; tiklandi => { Tablo.komut("hedef-ara"); } }
                     AracDugme { simge: Simge.pivot; metin: "Pivot tablo"; ipucu: "Seçili veriyi özetle (pivot içindeyken düzenler)"; tiklandi => { Tablo.komut("pivot"); } }
                     AracDugme { simge: Simge.yenile-ok; metin: "Pivotları yenile"; ipucu: "Kaynak verideki değişiklikleri pivot tablolara yansıt"; tiklandi => { Tablo.komut("pivot-yenile"); } }
@@ -1162,6 +1212,36 @@ export component HesapTablosu inherits Rectangle {
                     }
                 }
 
+                // İmleçteki hücrenin yorumu
+                if Tablo.yr-kart && !Tablo.yr-acik: Rectangle {
+                    x: Tablo.yr-kart-x;
+                    y: Tablo.yr-kart-y;
+                    width: 220px;
+                    height: yr-kart-ic.preferred-height;
+                    background: #fff8c4;
+                    border-width: 1px;
+                    border-color: #c9b458;
+                    border-radius: 4px;
+                    drop-shadow-blur: 6px;
+                    drop-shadow-color: #00000040;
+                    yr-kart-ic := VerticalLayout {
+                        padding: 8px;
+                        spacing: 2px;
+                        if Tablo.yr-kart-yazar != "": Text { text: Tablo.yr-kart-yazar; font-weight: 700; color: #3a3a3a; font-size: 12px; }
+                        Text { text: Tablo.yr-kart-metin; color: #222222; font-size: 12px; wrap: word-wrap; }
+                    }
+                    TouchArea { clicked => { Tablo.komut("yorum"); } }
+                }
+                // Bul eşleşmeleri
+                for d in Tablo.tb-kutular: Rectangle {
+                    x: d.x;
+                    y: d.y;
+                    width: d.w;
+                    height: d.h;
+                    background: d.renk.transparentize(65%);
+                    border-width: 2px;
+                    border-color: d.renk;
+                }
                 // Geçersiz veri daireleri
                 for d in Tablo.dv-daireler: Rectangle {
                     x: d.x;
@@ -1827,6 +1907,141 @@ export component HesapTablosu inherits Rectangle {
     }
 
     // Sayfa adı penceresi
+    tb-cubuk := Rectangle {
+        visible: Tablo.tb-acik;
+        x: parent.width - self.width - 16px;
+        y: root.izgara-y + 8px;
+        width: min(parent.width - 24px, 620px);
+        height: tb-kart.preferred-height;
+        changed visible => { if (self.visible) { tb-girdi.odakla(); } }
+        property <int> odak: Tablo.tb-odak;
+        changed odak => { tb-girdi.odakla(); }
+        tb-kart := Rectangle {
+            background: BacakTema.yuzey;
+            border-radius: BacakTema.yaricap;
+            border-width: 1px;
+            border-color: BacakTema.cizgi;
+            drop-shadow-blur: 12px;
+            drop-shadow-color: #00000060;
+            VerticalLayout {
+                padding: 8px;
+                spacing: 6px;
+                HorizontalLayout {
+                    spacing: 6px;
+                    tb-girdi := CubukGirdi {
+                        ipucu: "Bul";
+                        text <=> Tablo.tb-aranan;
+                        degisti => { Tablo.tb-ara(); }
+                        kabul => { Tablo.tb-git(1); }
+                        vazgec => { Tablo.tb-kapat(); izgara-odak.focus(); }
+                    }
+                    Text { text: Tablo.tb-durum; vertical-alignment: center; color: Tablo.tb-durum == "Bulunamadı" ? #ef6b6b : BacakTema.soluk; min-width: 70px; }
+                    PivotCip { metin: "▲"; secili: false; tiklandi => { Tablo.tb-git(-1); } }
+                    PivotCip { metin: "▼"; secili: false; tiklandi => { Tablo.tb-git(1); } }
+                    PivotCip { metin: "⇄"; secili: Tablo.tb-degistir; tiklandi => { Tablo.tb-degistir = !Tablo.tb-degistir; } }
+                    PivotCip { metin: "✕"; secili: false; tiklandi => { Tablo.tb-kapat(); izgara-odak.focus(); } }
+                }
+                if Tablo.tb-degistir: HorizontalLayout {
+                    spacing: 6px;
+                    CubukGirdi { ipucu: "Yerine"; text <=> Tablo.tb-yeni; kabul => { Tablo.tb-degistir-bir(); } vazgec => { Tablo.tb-kapat(); izgara-odak.focus(); } }
+                    BacakDugme { metin: "Değiştir"; tiklandi => { Tablo.tb-degistir-bir(); } }
+                    BacakDugme { metin: "Tümünü"; birincil: true; tiklandi => { Tablo.tb-tumunu(); } }
+                }
+                HorizontalLayout {
+                    spacing: 6px;
+                    alignment: start;
+                    PivotCip { metin: "Değerler"; secili: !Tablo.tb-formul; tiklandi => { Tablo.tb-formul = false; Tablo.tb-ara(); } }
+                    PivotCip { metin: "Formüller"; secili: Tablo.tb-formul; tiklandi => { Tablo.tb-formul = true; Tablo.tb-ara(); } }
+                    PivotCip { metin: "Bütün kitap"; secili: Tablo.tb-kitap; tiklandi => { Tablo.tb-kitap = !Tablo.tb-kitap; Tablo.tb-ara(); } }
+                    PivotCip { metin: "Aa"; secili: Tablo.tb-bk; tiklandi => { Tablo.tb-bk = !Tablo.tb-bk; Tablo.tb-ara(); } }
+                    PivotCip { metin: "Tüm hücre"; secili: Tablo.tb-tum; tiklandi => { Tablo.tb-tum = !Tablo.tb-tum; Tablo.tb-ara(); } }
+                }
+            }
+        }
+    }
+
+    mg-penceresi := Rectangle {
+        visible: Tablo.mg-acik;
+        background: #00000080;
+        TouchArea { }
+        Rectangle {
+            width: min(parent.width - 32px, 520px);
+            height: mg-kutu.preferred-height;
+            background: BacakTema.yuzey;
+            border-radius: BacakTema.yaricap;
+            mg-kutu := VerticalLayout {
+                padding: BacakTema.dolgu;
+                spacing: BacakTema.bosluk;
+                BacakBaslik { text: Tablo.mg-duzen ? "Mini grafiği düzenle" : "Mini grafik ekle"; }
+                Text { text: Tablo.mg-duzen ? "Değişiklik bu gruptaki bütün mini grafiklere uygulanır." : "Her konum hücresine verinin bir satırı (ya da sütunu) çizilir."; color: BacakTema.soluk; wrap: word-wrap; }
+                HorizontalLayout {
+                    spacing: 6px;
+                    alignment: start;
+                    PivotCip { metin: "Çizgi"; secili: Tablo.mg-tur == 0; tiklandi => { Tablo.mg-tur = 0; } }
+                    PivotCip { metin: "Sütun"; secili: Tablo.mg-tur == 1; tiklandi => { Tablo.mg-tur = 1; } }
+                    PivotCip { metin: "Kazanç/Kayıp"; secili: Tablo.mg-tur == 2; tiklandi => { Tablo.mg-tur = 2; } }
+                }
+                if !Tablo.mg-duzen: Text { text: "Veri aralığı"; color: BacakTema.soluk; }
+                if !Tablo.mg-duzen: CubukGirdi { ipucu: "ör. B2:F7"; text <=> Tablo.mg-veri; }
+                if !Tablo.mg-duzen: Text { text: "Konum (mini grafiklerin hücreleri)"; color: BacakTema.soluk; }
+                if !Tablo.mg-duzen: CubukGirdi { ipucu: "ör. G2:G7"; text <=> Tablo.mg-konum; kabul => { Tablo.mg-tamam(); } }
+                Text { text: "Vurgulanacak noktalar"; color: BacakTema.soluk; }
+                HorizontalLayout {
+                    spacing: 6px;
+                    alignment: start;
+                    PivotCip { metin: "En yüksek"; secili: Tablo.mg-yuksek; tiklandi => { Tablo.mg-yuksek = !Tablo.mg-yuksek; } }
+                    PivotCip { metin: "En düşük"; secili: Tablo.mg-dusuk; tiklandi => { Tablo.mg-dusuk = !Tablo.mg-dusuk; } }
+                    PivotCip { metin: "Negatif"; secili: Tablo.mg-negatif; tiklandi => { Tablo.mg-negatif = !Tablo.mg-negatif; } }
+                }
+                HorizontalLayout {
+                    spacing: 6px;
+                    alignment: start;
+                    PivotCip { metin: "İlk"; secili: Tablo.mg-ilk; tiklandi => { Tablo.mg-ilk = !Tablo.mg-ilk; } }
+                    PivotCip { metin: "Son"; secili: Tablo.mg-son; tiklandi => { Tablo.mg-son = !Tablo.mg-son; } }
+                    if Tablo.mg-tur == 0: PivotCip { metin: "Bütün noktalar"; secili: Tablo.mg-isaret; tiklandi => { Tablo.mg-isaret = !Tablo.mg-isaret; } }
+                }
+                HorizontalLayout {
+                    spacing: BacakTema.bosluk;
+                    BacakDugme { metin: Tablo.mg-duzen ? "Grubu kaldır" : "Seçimdekileri kaldır"; tiklandi => { Tablo.mg-kaldir(); izgara-odak.focus(); } }
+                    Rectangle { horizontal-stretch: 1; }
+                    BacakDugme { metin: "Vazgeç"; tiklandi => { Tablo.mg-acik = false; izgara-odak.focus(); } }
+                    BacakDugme { metin: Tablo.mg-duzen ? "Uygula" : "Ekle"; birincil: true; tiklandi => { Tablo.mg-tamam(); izgara-odak.focus(); } }
+                }
+            }
+        }
+    }
+
+    yr-penceresi := Rectangle {
+        visible: Tablo.yr-acik;
+        background: #00000080;
+        changed visible => { if (self.visible) { yr-girdi.focus(); } }
+        TouchArea { }
+        Rectangle {
+            width: min(parent.width - 32px, 460px);
+            height: yr-kutu.preferred-height;
+            background: BacakTema.yuzey;
+            border-radius: BacakTema.yaricap;
+            yr-kutu := VerticalLayout {
+                padding: BacakTema.dolgu;
+                spacing: BacakTema.bosluk;
+                BacakBaslik { text: (Tablo.yr-var ? "Yorumu düzenle — " : "Yorum ekle — ") + Tablo.yr-hucre; }
+                yr-girdi := TextEdit {
+                    height: 140px;
+                    text <=> Tablo.yr-metin;
+                    wrap: word-wrap;
+                    placeholder-text: "Yorumunuzu yazın";
+                }
+                HorizontalLayout {
+                    spacing: BacakTema.bosluk;
+                    if Tablo.yr-var: BacakDugme { metin: "Sil"; tiklandi => { Tablo.komut("yorum-sil"); izgara-odak.focus(); } }
+                    Rectangle { }
+                    BacakDugme { metin: "Vazgeç"; tiklandi => { Tablo.yr-acik = false; izgara-odak.focus(); } }
+                    BacakDugme { metin: "Kaydet"; birincil: true; tiklandi => { Tablo.yr-kaydet(); izgara-odak.focus(); } }
+                }
+            }
+        }
+    }
+
     ha-penceresi := Rectangle {
         visible: Tablo.ha-acik;
         background: #00000080;

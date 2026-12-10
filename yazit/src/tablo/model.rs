@@ -357,6 +357,12 @@ pub struct Sayfa {
     pub pivotlar: Vec<Pivot>,
     /// Doğrulama kuralları değişti (kaydederken yeniden yazılır).
     pub dogrulama_degisti: bool,
+    /// Mini grafik grupları (sparkline).
+    pub mini: Vec<MiniGrup>,
+    pub mini_degisti: bool,
+    /// Hücre yorumları (Excel notları).
+    pub yorumlar: BTreeMap<Adres, Yorum>,
+    pub yorum_degisti: bool,
     /// Okunan dosyadaki özgün parça (kaydederken korunacak bölümler için).
     pub ozgun: Option<Rc<OzgunSayfa>>,
     /// Kullanılan alanın sağ alt köşesi (önbellek; `None` boş sayfa).
@@ -386,6 +392,10 @@ impl Sayfa {
             suzgec: None,
             duzen: SayfaDuzeni::default(),
             pivotlar: Vec::new(),
+            mini: Vec::new(),
+            mini_degisti: false,
+            yorumlar: BTreeMap::new(),
+            yorum_degisti: false,
             dogrulama_degisti: false,
             ozgun: None,
             kullanilan: RefCell::new(None),
@@ -823,6 +833,101 @@ pub struct Kitap {
     pub ozgun: Option<Rc<OzgunPaket>>,
     /// Tanımlı adlar (yazdırma adları dışında).
     pub adlar: Vec<TanimliAd>,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Default)]
+pub enum MiniTur {
+    #[default]
+    Cizgi,
+    Sutun,
+    KazancKayip,
+}
+
+/// Mini grafiğin hücresi ve veri başvurusu.
+#[derive(Clone, Debug)]
+pub struct MiniOge {
+    pub konum: Adres,
+    /// XLSX formül metni (`Sayfa1!B2:F2`).
+    pub formul: String,
+    pub ifade: Option<Rc<Ifade>>,
+}
+
+impl MiniOge {
+    pub fn yeni(konum: Adres, formul: &str) -> MiniOge {
+        MiniOge { konum, formul: formul.to_string(), ifade: super::formul::coz(formul, false).ok().map(Rc::new) }
+    }
+}
+
+/// Aynı biçimi paylaşan mini grafikler (Excel `sparklineGroup`).
+#[derive(Clone, Debug)]
+pub struct MiniGrup {
+    pub tur: MiniTur,
+    pub renk: u32,
+    pub negatif_rengi: u32,
+    pub eksen_rengi: u32,
+    pub isaret_rengi: u32,
+    pub ilk_rengi: u32,
+    pub son_rengi: u32,
+    pub yuksek_rengi: u32,
+    pub dusuk_rengi: u32,
+    pub isaretler: bool,
+    pub yuksek: bool,
+    pub dusuk: bool,
+    pub ilk: bool,
+    pub son: bool,
+    pub negatif: bool,
+    pub eksen: bool,
+    /// Çizgi kalınlığı (punto).
+    pub cizgi_eni: f32,
+    pub ogeler: Vec<MiniOge>,
+    /// Dosyadaki özgün grup XML'i (değişmediyse).
+    pub ozgun: Option<Rc<str>>,
+}
+
+impl Default for MiniGrup {
+    fn default() -> MiniGrup {
+        // Excel'in varsayılan mini grafik renkleri.
+        MiniGrup {
+            tur: MiniTur::Cizgi,
+            renk: 0x376092,
+            negatif_rengi: 0xD00000,
+            eksen_rengi: 0x000000,
+            isaret_rengi: 0xD00000,
+            ilk_rengi: 0xD00000,
+            son_rengi: 0xD00000,
+            yuksek_rengi: 0xD00000,
+            dusuk_rengi: 0xD00000,
+            isaretler: false,
+            yuksek: false,
+            dusuk: false,
+            ilk: false,
+            son: false,
+            negatif: false,
+            eksen: false,
+            cizgi_eni: 0.75,
+            ogeler: Vec::new(),
+            ozgun: None,
+        }
+    }
+}
+
+impl MiniGrup {
+    /// Çizimi etkileyen biçim (resim önbelleği anahtarı).
+    pub fn bicim(&self) -> (MiniTur, [u32; 8], [bool; 7], u32) {
+        (
+            self.tur,
+            [self.renk, self.negatif_rengi, self.eksen_rengi, self.isaret_rengi, self.ilk_rengi, self.son_rengi, self.yuksek_rengi, self.dusuk_rengi],
+            [self.isaretler, self.yuksek, self.dusuk, self.ilk, self.son, self.negatif, self.eksen],
+            (self.cizgi_eni * 100.0) as u32,
+        )
+    }
+}
+
+/// Hücre yorumu.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Yorum {
+    pub yazar: String,
+    pub metin: String,
 }
 
 /// Tanımlı ad: `ad` → formül (çoğunlukla bir aralık başvurusu).

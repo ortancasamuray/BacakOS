@@ -762,6 +762,214 @@ fn yaz_ic(e: &Ifade, yerel: bool, s: &mut String) {
     }
 }
 
+// ------------------------------------------------------------------ ODF (ODS)
+
+fn odf_sayfa(s: &Option<Rc<str>>) -> String {
+    match s {
+        None => String::new(),
+        Some(a) if a.chars().all(|c| c.is_alphanumeric() || c == '_') => format!("${a}"),
+        Some(a) => format!("$'{}'", a.replace('\'', "''")),
+    }
+}
+
+fn odf_hucre(b: &Basv) -> String {
+    format!(".{}", basv_yaz(b))
+}
+
+/// ODF başvurusu, köşeli parantez olmadan (`$Sayfa1.A1:.B2`).
+pub fn odf_aralik(e: &Ifade) -> Option<String> {
+    match e {
+        Ifade::Basv(b) => Some(format!("{}{}", odf_sayfa(&b.sayfa), odf_hucre(b))),
+        Ifade::Aralik(a, b, tur) => {
+            let (mut a, mut b) = (a.clone(), b.clone());
+            match tur {
+                AralikTuru::Hucre => {}
+                AralikTuru::Sutun => {
+                    a.satir = 0;
+                    b.satir = AZAMI_SATIR - 1;
+                }
+                AralikTuru::Satir => {
+                    a.sutun = 0;
+                    b.sutun = AZAMI_SUTUN - 1;
+                }
+            }
+            Some(format!("{}{}:{}", odf_sayfa(&a.sayfa), odf_hucre(&a), odf_hucre(&b)))
+        }
+        Ifade::Parantez(x) => odf_aralik(x),
+        _ => None,
+    }
+}
+
+/// İfadeyi ODF (OpenFormula) söz dizimiyle yazar: `SUM([.A1:.B2];1)`.
+pub fn yaz_odf(e: &Ifade) -> String {
+    let mut s = String::new();
+    odf_ic(e, &mut s);
+    s
+}
+
+fn odf_ic(e: &Ifade, s: &mut String) {
+    match e {
+        Ifade::Basv(_) | Ifade::Aralik(..) => {
+            s.push('[');
+            s.push_str(&odf_aralik(e).unwrap_or_default());
+            s.push(']');
+        }
+        Ifade::Mantik(b) => s.push_str(if *b { "TRUE()" } else { "FALSE()" }),
+        Ifade::Eksi(x) => {
+            s.push('-');
+            odf_ic(x, s);
+        }
+        Ifade::Arti(x) => {
+            s.push('+');
+            odf_ic(x, s);
+        }
+        Ifade::Yuzde(x) => {
+            odf_ic(x, s);
+            s.push('%');
+        }
+        Ifade::Ikili(op, a, b) => {
+            odf_ic(a, s);
+            s.push_str(op.metin());
+            odf_ic(b, s);
+        }
+        Ifade::Islev(sira, ad, arglar) => {
+            match sira {
+                Some(i) => s.push_str(ISLEVLER[*i].en),
+                None => s.push_str(ad),
+            }
+            s.push('(');
+            for (k, a) in arglar.iter().enumerate() {
+                if k > 0 {
+                    s.push(';');
+                }
+                odf_ic(a, s);
+            }
+            s.push(')');
+        }
+        Ifade::Parantez(x) => {
+            s.push('(');
+            odf_ic(x, s);
+            s.push(')');
+        }
+        _ => yaz_ic(e, false, s),
+    }
+}
+
+/// ODF formül metnini (`of:=SUM([.A1:.B2];1)`) dosya söz dizimine çevirir (`SUM(A1:B2,1)`).
+pub fn odf_den(f: &str) -> String {
+    let f = f.trim();
+    // Ad alanı öneki (of:, oooc:, msoxl:) ve baştaki =.
+    let f = match f.split_once(':') {
+        Some((on, geri)) if !on.contains(['=', '[', '(', '"']) => geri,
+        _ => f,
+    };
+    let f = f.strip_prefix('=').unwrap_or(f);
+    let mut o = String::with_capacity(f.len());
+    let mut k = f.chars().peekable();
+    while let Some(c) = k.next() {
+        match c {
+            '"' => {
+                o.push('"');
+                while let Some(d) = k.next() {
+                    o.push(d);
+                    if d == '"' {
+                        if k.peek() == Some(&'"') {
+                            o.push(k.next().unwrap_or('"'));
+                        } else {
+                            break;
+                        }
+                    }
+                }
+            }
+            '[' => {
+                let mut ic = String::new();
+                let mut tirnak = false;
+                for d in k.by_ref() {
+                    if d == '\'' {
+                        tirnak = !tirnak;
+                    }
+                    if d == ']' && !tirnak {
+                        break;
+                    }
+                    ic.push(d);
+                }
+                o.push_str(&odf_basvuru(&ic));
+            }
+            ';' => o.push(','),
+            _ => o.push(c),
+        }
+    }
+    // Yeni Excel işlevlerinin ODF adları; TRUE()/FALSE() mantık değeri.
+    tirnak_disi(&o, |p| p.replace("COM.MICROSOFT.", "").replace("ORG.OPENOFFICE.", "").replace("TRUE()", "TRUE").replace("FALSE()", "FALSE"))
+}
+
+/// Metnin çift tırnak dışındaki parçalarına `f` uygular.
+fn tirnak_disi(m: &str, f: impl Fn(&str) -> String) -> String {
+    let mut o = String::with_capacity(m.len());
+    for (i, p) in m.split('"').enumerate() {
+        if i > 0 {
+            o.push('"');
+        }
+        if i % 2 == 0 {
+            o.push_str(&f(p));
+        } else {
+            o.push_str(p);
+        }
+    }
+    o
+}
+
+/// `$Sayfa1.$A$1:.B2` → `Sayfa1!$A$1:B2`.
+pub fn odf_basvuru(ic: &str) -> String {
+    // ':' tırnak dışında böler.
+    let mut parcalar = vec![String::new()];
+    let mut tirnak = false;
+    for c in ic.chars() {
+        if c == '\'' {
+            tirnak = !tirnak;
+        }
+        if c == ':' && !tirnak {
+            parcalar.push(String::new());
+        } else if let Some(p) = parcalar.last_mut() {
+            p.push(c);
+        }
+    }
+    let mut sayfa: Option<String> = None;
+    let mut hucreler = Vec::new();
+    for p in &parcalar {
+        // Sayfa ile hücre arasındaki son '.' (tırnak dışında).
+        let mut nokta = None;
+        let mut tirnak = false;
+        for (i, c) in p.char_indices() {
+            if c == '\'' {
+                tirnak = !tirnak;
+            }
+            if c == '.' && !tirnak {
+                nokta = Some(i);
+            }
+        }
+        let (s, h) = match nokta {
+            Some(i) => (&p[..i], &p[i + 1..]),
+            None => ("", p.as_str()),
+        };
+        let s = s.trim_start_matches('$');
+        if !s.is_empty() && sayfa.is_none() {
+            sayfa = Some(s.to_string());
+        }
+        if h.contains("#REF") || s.contains("#REF") {
+            return "#REF!".into();
+        }
+        hucreler.push(h.to_string());
+    }
+    let on = match sayfa {
+        None => String::new(),
+        Some(s) if s.starts_with('\'') => format!("{s}!"),
+        Some(s) if s.chars().all(|c| c.is_alphanumeric() || c == '_') && !s.chars().next().is_some_and(|c| c.is_ascii_digit()) => format!("{s}!"),
+        Some(s) => format!("'{}'!", s.replace('\'', "''")),
+    };
+    format!("{on}{}", hucreler.join(":"))
+}
+
 // ------------------------------------------------------------------ kaydırma
 
 /// Kopyalarken/doldururken: `$` olmayan başvurular (dr, dc) kadar kayar.

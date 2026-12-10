@@ -215,7 +215,7 @@ fn duz_metin(b: &str) -> String {
     s
 }
 
-fn tarih_bicimi_mi(b: &str) -> bool {
+pub(crate) fn tarih_bicimi_mi(b: &str) -> bool {
     let mut tirnak = false;
     let mut k = b.chars();
     while let Some(c) = k.next() {
