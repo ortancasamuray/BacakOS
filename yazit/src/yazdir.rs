@@ -33,14 +33,14 @@ const ONIZLEME_BOY: u32 = 640;
 type Maske = (Vec<u8>, i32, i32, u32, u32);
 
 /// Önceden çarpılmış RGBA tuval (baskı pikseli).
-struct Tuval {
-    en: u32,
-    boy: u32,
-    veri: Vec<u8>,
+pub(crate) struct Tuval {
+    pub en: u32,
+    pub boy: u32,
+    pub veri: Vec<u8>,
 }
 
 impl Tuval {
-    fn yeni(en: u32, boy: u32, dolu: u8) -> Self {
+    pub(crate) fn yeni(en: u32, boy: u32, dolu: u8) -> Self {
         Tuval { en, boy, veri: vec![dolu; (en as usize) * (boy as usize) * 4] }
     }
 
@@ -58,7 +58,7 @@ impl Tuval {
         self.veri[i + 3] = (alfa + self.veri[i + 3] as u32 * ters / 255) as u8;
     }
 
-    fn dikdortgen(&mut self, x: f32, y: f32, en: f32, boy: f32, rgb: u32, alfa: u32) {
+    pub(crate) fn dikdortgen(&mut self, x: f32, y: f32, en: f32, boy: f32, rgb: u32, alfa: u32) {
         let (x0, y0) = (x.round() as i32, y.round() as i32);
         let x1 = (x + en).round().max(x0 as f32 + 1.0) as i32;
         let y1 = (y + boy).round().max(y0 as f32 + 1.0) as i32;
@@ -83,6 +83,34 @@ impl Tuval {
 
     /// Önceden çarpılmış RGBA kaynağın `y0..y1` satırlarını (x, y)'ye koyar;
     /// `alfa` bütün kaynağı saydamlaştırır (gölge için).
+    /// Kutuya kırparak yapıştırır: (x0, y0, x1, y1) hedef pikseli.
+    pub(crate) fn yapistir_kutu(&mut self, k: (u32, u32, &[u8]), x: i32, y: i32, kutu: (i32, i32, i32, i32)) {
+        let (ken, kboy, kv) = k;
+        let (x0, y0, x1, y1) = (kutu.0.max(0), kutu.1.max(0), kutu.2.min(self.en as i32), kutu.3.min(self.boy as i32));
+        for ky in 0..kboy as i32 {
+            let ty = y + ky;
+            if ty < y0 || ty >= y1 {
+                continue;
+            }
+            for kx in 0..ken as i32 {
+                let tx = x + kx;
+                if tx < x0 || tx >= x1 {
+                    continue;
+                }
+                let i = ((ky as usize) * (ken as usize) + kx as usize) * 4;
+                let a = kv[i + 3] as u32;
+                if a == 0 {
+                    continue;
+                }
+                let j = ((ty as usize) * (self.en as usize) + tx as usize) * 4;
+                let ters = 255 - a;
+                for c in 0..3 {
+                    self.veri[j + c] = (kv[i + c] as u32 + self.veri[j + c] as u32 * ters / 255).min(255) as u8;
+                }
+            }
+        }
+    }
+
     fn yapistir(&mut self, k: (u32, u32, &[u8]), x: i32, y: i32, y0: u32, y1: u32, alfa: u32) {
         let (ken, kboy, kv) = k;
         for ky in y0..y1.min(kboy) {
@@ -614,7 +642,7 @@ fn murekkep(t: &mut Tuval, p: &Paragraf, sol: f32, ust_px: f32) {
     }
 }
 
-fn sikistir(t: &Tuval) -> Vec<u8> {
+pub(crate) fn sikistir(t: &Tuval) -> Vec<u8> {
     let mut rgb = Vec::with_capacity(t.veri.len() / 4 * 3);
     for px in t.veri.as_chunks::<4>().0 {
         rgb.extend_from_slice(&px[..3]);
@@ -783,6 +811,21 @@ fn onizleme_goster(ui: &Uygulama, sira: i32) {
 }
 
 fn ac(ui: &Uygulama) {
+    let baslik = baslik();
+    ac_ile(ui, baslik, |ui| {
+        use slint::Model;
+        let notlar = ui.get_notlar().iter().map(|n| (n.no.to_string(), n.metin.to_string(), n.son)).collect();
+        let g = durum(|d| Girdi { paragraflar: d.paragraflar.clone(), notlar, sayfa: d.sayfa.clone(), ust: d.ust.clone(), alt: d.alt.clone() });
+        let px_t = |t: u32| t as f32 / TWIP;
+        let px = ((px_t(g.sayfa.en) * S).round() as u32, (px_t(g.sayfa.boy) * S).round() as u32);
+        let pt = (g.sayfa.en as f32 / 20.0, g.sayfa.boy as f32 / 20.0);
+        (uret(&g), pt, px)
+    });
+}
+
+/// Yazdırma penceresini açar; sayfalar pencere çizildikten sonra `uret` ile üretilir
+/// (sayfalar, sayfa ölçüsü punto, resim ölçüsü piksel).
+pub(crate) fn ac_ile(ui: &Uygulama, baslik: String, uret: impl FnOnce(&Uygulama) -> (Vec<HazirSayfa>, (f32, f32), (u32, u32)) + 'static) {
     ui.set_yz_hazir(false);
     ui.set_yz_hata("".into());
     ui.set_yz_kopya(1);
@@ -823,16 +866,14 @@ fn ac(ui: &Uygulama) {
     let zayif = ui.as_weak();
     slint::Timer::single_shot(Duration::from_millis(60), move || {
         let Some(ui) = zayif.upgrade() else { return };
-        use slint::Model;
-        let notlar = ui.get_notlar().iter().map(|n| (n.no.to_string(), n.metin.to_string(), n.son)).collect();
-        let g = durum(|d| Girdi { paragraflar: d.paragraflar.clone(), notlar, sayfa: d.sayfa.clone(), ust: d.ust.clone(), alt: d.alt.clone() });
-        let px_t = |t: u32| t as f32 / TWIP;
-        let px = ((px_t(g.sayfa.en) * S).round() as u32, (px_t(g.sayfa.boy) * S).round() as u32);
-        let pt = (g.sayfa.en as f32 / 20.0, g.sayfa.boy as f32 / 20.0);
-        let sayfalar = uret(&g);
+        let (sayfalar, pt, px) = uret(&ui);
+        if sayfalar.is_empty() {
+            ui.set_yz_acik(false);
+            return bildir(&ui, "Yazdırılacak bir şey yok.");
+        }
         let toplam = sayfalar.len();
         let yazicilar = YAZICILAR.with(|y| y.borrow().clone());
-        HAL.with(|h| *h.borrow_mut() = Some(Hal { sayfalar, pt, px, baslik: baslik(), yazicilar }));
+        HAL.with(|h| *h.borrow_mut() = Some(Hal { sayfalar, pt, px, baslik, yazicilar }));
         ui.set_yz_toplam(toplam as i32);
         onizleme_goster(&ui, 0);
         ui.set_yz_hazir(true);
@@ -910,7 +951,7 @@ pub fn pdf_yola(ui: &Uygulama, yol: &Path) {
 
 /// Dosya seçicide önerilen ad: belge adı .pdf ile.
 pub fn onerilen_pdf_adi() -> String {
-    let ad = baslik();
+    let ad = HAL.with(|h| h.borrow().as_ref().map(|h| h.baslik.clone())).unwrap_or_else(baslik);
     match ad.rsplit_once('.') {
         Some((govde, _)) if !govde.is_empty() => format!("{govde}.pdf"),
         _ => format!("{ad}.pdf"),

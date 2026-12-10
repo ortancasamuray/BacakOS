@@ -119,6 +119,15 @@ export global Tablo {
     in property <bool> suzgec-tumu;
     // Seçili (eklenmiş) grafik ya da resim; w = 0 ise yok.
     in property <HtKutu> cizim-secim;
+    // Sayfa düzeni: sınır çizgileri (w ya da h 0) ve araç durumu.
+    in property <[HtKutu]> sayfa-cizgileri;
+    in property <bool> sd-yatay;
+    in property <bool> sd-kilavuz;
+    in property <bool> sd-ortala;
+    in property <bool> sd-alan;
+    in property <bool> sd-tekrar;
+    in property <string> sd-kagit: "A4";
+    in property <string> sd-olcek: "%100";
     in property <[HtBaslik]> sutunlar;
     in property <[HtBaslik]> satirlar;
     in property <length> icerik-en: 2000px;
@@ -535,6 +544,7 @@ export component HesapTablosu inherits Rectangle {
                 spacing: 2px;
                 SekmeDugme { metin: "Ana Sayfa"; secili: Tablo.sekme == 0; tiklandi => { Tablo.sekme = 0; } }
                 SekmeDugme { metin: "Ekle"; secili: Tablo.sekme == 5; tiklandi => { Tablo.sekme = 5; } }
+                SekmeDugme { metin: "Sayfa Düzeni"; secili: Tablo.sekme == 6; tiklandi => { Tablo.sekme = 6; } }
                 SekmeDugme { metin: "Formüller"; secili: Tablo.sekme == 1; tiklandi => { Tablo.sekme = 1; } }
                 SekmeDugme { metin: "Görünüm"; secili: Tablo.sekme == 2; tiklandi => { Tablo.sekme = 2; } }
                 SekmeDugme { metin: "Veri"; secili: Tablo.sekme == 4; tiklandi => { Tablo.sekme = 4; } }
@@ -555,7 +565,7 @@ export component HesapTablosu inherits Rectangle {
         arac-kaydir := Flickable {
             y: root.belge-boy + root.sekme-boy;
             height: parent.height - root.belge-boy - root.sekme-boy;
-            content-width: max(self.width, Tablo.sekme == 0 ? ana-araclar.preferred-width : Tablo.sekme == 1 ? formul-araclar.preferred-width : Tablo.sekme == 2 ? gorunum-araclar.preferred-width : Tablo.sekme == 4 ? veri-araclar.preferred-width : Tablo.sekme == 5 ? ekle-araclar.preferred-width : zeka-araclar.preferred-width);
+            content-width: max(self.width, Tablo.sekme == 0 ? ana-araclar.preferred-width : Tablo.sekme == 1 ? formul-araclar.preferred-width : Tablo.sekme == 2 ? gorunum-araclar.preferred-width : Tablo.sekme == 4 ? veri-araclar.preferred-width : Tablo.sekme == 5 ? ekle-araclar.preferred-width : Tablo.sekme == 6 ? duzen-araclar.preferred-width : zeka-araclar.preferred-width);
             content-height: self.height;
             TouchArea {
                 width: arac-kaydir.content-width;
@@ -653,6 +663,32 @@ export component HesapTablosu inherits Rectangle {
                     AracDugme { simge: Simge.resim; metin: "Resim"; ipucu: "Dosyadan resim ekle"; tiklandi => { Tablo.komut("resim"); } }
                     Ayirac { }
                     AracDugme { simge: Simge.cizim-sil; metin: "Çizimi sil"; ipucu: "Seçili grafiği ya da resmi sil (Delete)"; tiklandi => { Tablo.komut("cizim-sil"); } }
+                }
+
+                // ------------------------------------ Sayfa Düzeni
+                duzen-araclar := HorizontalLayout {
+                    visible: Tablo.sekme == 6;
+                    padding-left: BacakTema.bosluk;
+                    padding-right: BacakTema.bosluk;
+                    padding-top: 5px;
+                    padding-bottom: 5px;
+                    spacing: 2px;
+                    alignment: start;
+                    AracDugme { simge: Simge.yazdir; metin: "Yazdır"; ipucu: "Önizleme, yazıcı, PDF (Ctrl+P)"; tiklandi => { Tablo.komut("yazdir"); } }
+                    Ayirac { }
+                    sd-kenar-dugme := AracDugme { simge: Simge.kenar; metin: "Kenarlar ▾"; tiklandi => { sd-kenar-menu.show(); } }
+                    AracDugme { simge: Simge.dikey-sayfa; metin: "Dikey"; secili: !Tablo.sd-yatay; tiklandi => { Tablo.komut("sd-yon:0"); } }
+                    AracDugme { simge: Simge.yatay-sayfa; metin: "Yatay"; secili: Tablo.sd-yatay; tiklandi => { Tablo.komut("sd-yon:1"); } }
+                    sd-kagit-dugme := AracDugme { harf: Tablo.sd-kagit; metin: "Kâğıt ▾"; tiklandi => { sd-kagit-menu.show(); } }
+                    sd-olcek-dugme := AracDugme { simge: Simge.sigdir; metin: Tablo.sd-olcek + " ▾"; ipucu: "Ölçek ve sayfaya sığdırma"; tiklandi => { sd-olcek-menu.show(); } }
+                    Ayirac { }
+                    AracDugme { simge: Simge.yazdirma-alani; metin: "Yazdırma alanı"; ipucu: "Seçimi yazdırma alanı yap (tek hücrede kaldırır)"; secili: Tablo.sd-alan; tiklandi => { Tablo.komut("sd-alan"); } }
+                    AracDugme { simge: Simge.baslik-yinele; metin: "Başlıkları yinele"; ipucu: "Seçili satırlar her sayfada basılır"; secili: Tablo.sd-tekrar; tiklandi => { Tablo.komut(Tablo.sd-tekrar ? "sd-tekrar-temizle" : "sd-tekrar"); } }
+                    AracDugme { simge: Simge.kilavuz; metin: "Kılavuzu yazdır"; secili: Tablo.sd-kilavuz; tiklandi => { Tablo.komut("sd-kilavuz"); } }
+                    AracDugme { simge: Simge.orta; metin: "Yatay ortala"; ipucu: "Tabloyu sayfada ortala"; secili: Tablo.sd-ortala; tiklandi => { Tablo.komut("sd-ortala"); } }
+                    Ayirac { }
+                    sd-ust-dugme := AracDugme { simge: Simge.ust-bilgi; metin: "Üst bilgi ▾"; tiklandi => { root.sd-bilgi-ust = true; sd-bilgi-menu.show(); } }
+                    sd-alt-dugme := AracDugme { simge: Simge.alt-bilgi; metin: "Alt bilgi ▾"; tiklandi => { root.sd-bilgi-ust = false; sd-bilgi-menu.show(); } }
                 }
 
                 // ------------------------------------ Veri
@@ -1030,6 +1066,21 @@ export component HesapTablosu inherits Rectangle {
                             root.liste-y = self.absolute-position.y - root.absolute-position.y + self.height;
                             liste-menu.show();
                         }
+                    }
+                }
+
+                // Sayfa sınırları (kesikli)
+                for c in Tablo.sayfa-cizgileri: Rectangle {
+                    x: c.x;
+                    y: c.y;
+                    width: max(c.w, 1px);
+                    height: max(c.h, 1px);
+                    for k[i] in c.w > 0 ? floor(c.w / 8px) : floor(c.h / 8px): Rectangle {
+                        x: c.w > 0 ? i * 8px : 0;
+                        y: c.w > 0 ? 0 : i * 8px;
+                        width: c.w > 0 ? 4px : 1px;
+                        height: c.w > 0 ? 1px : 4px;
+                        background: c.renk;
                     }
                 }
 
@@ -1471,6 +1522,77 @@ export component HesapTablosu inherits Rectangle {
                             izgara-odak.focus();
                         }
                     }
+                }
+            }
+        }
+    }
+
+    property <bool> sd-bilgi-ust: true;
+    sd-kenar-menu := PopupWindow {
+        width: 300px;
+        height: 3 * 48px + 8px;
+        x: max(4px, min(sd-kenar-dugme.absolute-position.x - root.absolute-position.x, root.width - self.width - 4px));
+        y: sd-kenar-dugme.absolute-position.y - root.absolute-position.y + sd-kenar-dugme.height + 4px;
+        AcilirKart {
+            VerticalLayout {
+                padding: 4px;
+                MenuSatiri { simge: Simge.kenar; metin: "Normal (1,9 / 1,8 cm)"; tiklandi => { Tablo.komut("sd-kenar:0"); } }
+                MenuSatiri { simge: Simge.kenar; metin: "Dar (0,6 / 1,9 cm)"; tiklandi => { Tablo.komut("sd-kenar:1"); } }
+                MenuSatiri { simge: Simge.kenar; metin: "Geniş (2,5 cm)"; tiklandi => { Tablo.komut("sd-kenar:2"); } }
+            }
+        }
+    }
+
+    sd-kagit-menu := PopupWindow {
+        width: 260px;
+        height: 5 * 48px + 8px;
+        x: max(4px, min(sd-kagit-dugme.absolute-position.x - root.absolute-position.x, root.width - self.width - 4px));
+        y: sd-kagit-dugme.absolute-position.y - root.absolute-position.y + sd-kagit-dugme.height + 4px;
+        AcilirKart {
+            VerticalLayout {
+                padding: 4px;
+                for k in [{ ad: "A4 (21 × 29,7 cm)", kod: 9 }, { ad: "A3 (29,7 × 42 cm)", kod: 8 }, { ad: "A5 (14,8 × 21 cm)", kod: 11 }, { ad: "Letter", kod: 1 }, { ad: "Legal", kod: 5 }]: MenuSatiri {
+                    simge: Simge.dikey-sayfa;
+                    metin: k.ad;
+                    tiklandi => { Tablo.komut("sd-kagit:" + k.kod); }
+                }
+            }
+        }
+    }
+
+    sd-olcek-menu := PopupWindow {
+        width: 320px;
+        height: 3 * 48px + 9px + 5 * 48px + 8px;
+        x: max(4px, min(sd-olcek-dugme.absolute-position.x - root.absolute-position.x, root.width - self.width - 4px));
+        y: sd-olcek-dugme.absolute-position.y - root.absolute-position.y + sd-olcek-dugme.height + 4px;
+        AcilirKart {
+            VerticalLayout {
+                padding: 4px;
+                MenuSatiri { simge: Simge.sigdir; metin: "Sayfayı tek sayfaya sığdır"; tiklandi => { Tablo.komut("sd-olcek:-1"); } }
+                MenuSatiri { simge: Simge.sutunlar; metin: "Tüm sütunları bir sayfaya sığdır"; tiklandi => { Tablo.komut("sd-olcek:-2"); } }
+                MenuSatiri { simge: Simge.sigdir; metin: "Tüm satırları bir sayfaya sığdır"; tiklandi => { Tablo.komut("sd-olcek:-3"); } }
+                MenuAyirac { }
+                for o in [50, 75, 100, 125, 150]: MenuSatiri {
+                    simge: Simge.yuzde100;
+                    metin: "%" + o;
+                    tiklandi => { Tablo.komut("sd-olcek:" + o); }
+                }
+            }
+        }
+    }
+
+    sd-bilgi-menu := PopupWindow {
+        width: 320px;
+        height: 6 * 48px + 8px;
+        x: max(4px, min((root.sd-bilgi-ust ? sd-ust-dugme.absolute-position.x : sd-alt-dugme.absolute-position.x) - root.absolute-position.x, root.width - self.width - 4px));
+        y: sd-ust-dugme.absolute-position.y - root.absolute-position.y + sd-ust-dugme.height + 4px;
+        AcilirKart {
+            VerticalLayout {
+                padding: 4px;
+                for m[i] in ["Yok", "Sayfa 1 / 3", "Sayfa adı", "Dosya adı", "Sayfa adı · tarih", "Dosya adı · sayfa no"]: MenuSatiri {
+                    simge: root.sd-bilgi-ust ? Simge.ust-bilgi : Simge.alt-bilgi;
+                    metin: m;
+                    tiklandi => { Tablo.komut((root.sd-bilgi-ust ? "sd-ust:" : "sd-alt:") + i); }
                 }
             }
         }

@@ -451,6 +451,20 @@ pub fn oku(bayt: &[u8]) -> Sonuc<Okuma> {
         sayfa.ozgun = Some(Rc::new(OzgunSayfa { yol: yol.clone(), xml: x }));
         kitap.sayfalar.push(sayfa);
     }
+    // Yazdırma alanı ve yinelenen satırlar (sayfaya bağlı tanımlı adlar).
+    if let Some(dn) = ana(d.root_element(), "definedNames") {
+        let adlar: Vec<&str> = ana(d.root_element(), "sheets").map(|s| hepsi(s, "sheet").map(|n| n.attribute("name").unwrap_or("")).collect()).unwrap_or_default();
+        for n in hepsi(dn, "definedName") {
+            let Some(sayfa) = n.attribute("localSheetId").and_then(|v| v.parse::<usize>().ok()).and_then(|i| adlar.get(i)) else { continue };
+            let Some(s) = kitap.sayfalar.iter_mut().find(|s| s.ad == *sayfa) else { continue };
+            let m = n.text().unwrap_or("");
+            match n.attribute("name") {
+                Some("_xlnm.Print_Area") => s.duzen.alan = basvuru_araligi(m),
+                Some("_xlnm.Print_Titles") => s.duzen.tekrar = satir_basvurusu(m),
+                _ => {}
+            }
+        }
+    }
     if kitap.sayfalar.is_empty() {
         kitap.sayfalar.push(Sayfa::yeni("Sayfa1"));
     }
@@ -708,6 +722,7 @@ fn sayfa_oku(x: &str, ad: &str, yol: &str, o: &Ortam, uyarilar: &mut Vec<String>
             }
         }
     }
+    duzen_oku(kok, &mut s.duzen);
     // Otomatik süzgeç
     if let Some(af) = ana(kok, "autoFilter") {
         s.suzgec = super::suzgec::oku(af, x);
@@ -1236,8 +1251,11 @@ fn dimension(s: &Sayfa) -> String {
 fn sayfa_yaz(k: &Kitap, si: usize, xf: &[u32], metinler: &mut Metinler) -> String {
     let s = &k.sayfalar[si];
     let mut o = format!("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<worksheet xmlns=\"{ANA}\" xmlns:r=\"{R}\">");
-    if let Some(r) = s.sekme_rengi {
-        o.push_str(&format!("<sheetPr><tabColor rgb=\"{}\"/></sheetPr>", rgb(r)));
+    let sigdir = if s.duzen.sigdir.is_some() { "<pageSetUpPr fitToPage=\"1\"/>" } else { "" };
+    match s.sekme_rengi {
+        Some(r) => o.push_str(&format!("<sheetPr><tabColor rgb=\"{}\"/>{sigdir}</sheetPr>", rgb(r))),
+        None if !sigdir.is_empty() => o.push_str(&format!("<sheetPr>{sigdir}</sheetPr>")),
+        None => {}
     }
     o.push_str(&dimension(s));
     o.push_str("<sheetViews><sheetView workbookViewId=\"0\"");
@@ -1261,7 +1279,8 @@ fn sayfa_yaz(k: &Kitap, si: usize, xf: &[u32], metinler: &mut Metinler) -> Strin
     o.push_str(&sheetdata_xml(k, si, xf, metinler));
     o.push_str(&super::suzgec::xml(s));
     o.push_str(&merge_xml(s));
-    o.push_str("<pageMargins left=\"0.7\" right=\"0.7\" top=\"0.75\" bottom=\"0.75\" header=\"0.3\" footer=\"0.3\"/></worksheet>");
+    o.push_str(&duzen_xml(&s.duzen).concat());
+    o.push_str("</worksheet>");
     o
 }
 
@@ -1308,6 +1327,35 @@ fn sayfa_yamala(k: &Kitap, si: usize, xml: &str, xf: &[u32], metinler: &mut Meti
     koy("sheetData", sheetdata_xml(k, si, xf, metinler));
     koy("autoFilter", super::suzgec::xml(s));
     koy("mergeCells", merge_xml(s));
+    if s.duzen.degisti {
+        let [secenek, kenar, kurulum, bilgi] = duzen_xml(&s.duzen);
+        koy("printOptions", secenek);
+        koy("pageMargins", kenar);
+        koy("pageSetup", kurulum);
+        koy("headerFooter", bilgi);
+        // Sayfaya sığdır: sheetPr/pageSetUpPr.
+        let sigdir = if s.duzen.sigdir.is_some() { "<pageSetUpPr fitToPage=\"1\"/>" } else { "" };
+        match bul("sheetPr") {
+            Some(pr) => {
+                if let Some(eski) = pr.children().find(|n| n.tag_name().name() == "pageSetUpPr") {
+                    degisim.push((eski.range().start, eski.range().end, sigdir.to_string()));
+                } else if !sigdir.is_empty() {
+                    let govde = &xml[pr.range()];
+                    if govde.ends_with("/>") {
+                        degisim.push((pr.range().end - 2, pr.range().end, format!(">{sigdir}</sheetPr>")));
+                    } else {
+                        let p = pr.range().start + govde.rfind("</").unwrap_or(govde.len());
+                        degisim.push((p, p, sigdir.to_string()));
+                    }
+                }
+            }
+            None if !sigdir.is_empty() => {
+                let p = yer("sheetPr");
+                degisim.push((p, p, format!("<sheetPr>{sigdir}</sheetPr>")));
+            }
+            None => {}
+        }
+    }
     // Sekme rengi
     if let Some(pr) = bul("sheetPr") {
         let tc = hepsi(pr, "tabColor").next();
@@ -1445,7 +1493,12 @@ fn yaz_sifirdan<Y: Write + Seek>(k: &Kitap, yazici: Y) -> Sonuc<()> {
         tur.push_str(&format!("<Override PartName=\"/xl/worksheets/sheet{}.xml\" ContentType=\"{SAYFA_TURU}\"/>", i + 1));
     }
     let n = k.sayfalar.len();
-    cw.push_str("</sheets><calcPr calcId=\"191029\" fullCalcOnLoad=\"1\"/></workbook>");
+    cw.push_str("</sheets>");
+    let adlar = yazdirma_adlari(k);
+    if !adlar.is_empty() {
+        cw.push_str(&format!("<definedNames>{adlar}</definedNames>"));
+    }
+    cw.push_str("<calcPr calcId=\"191029\" fullCalcOnLoad=\"1\"/></workbook>");
     rels.push_str(&format!(
         "<Relationship Id=\"rId{}\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles\" Target=\"styles.xml\"/><Relationship Id=\"rId{}\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/sharedStrings\" Target=\"sharedStrings.xml\"/></Relationships>",
         n + 1,
@@ -1619,10 +1672,15 @@ fn yaz_korumali<Y: Write + Seek>(k: &Kitap, oz: &OzgunPaket, yazici: Y) -> Sonuc
         let kapanis = if govde[..son].ends_with("/>") { "/>" } else { ">" };
         degisim.push((r.start, r.start + son, format!("{etiket}{kapanis}")));
     }
+    let adlar = yazdirma_adlari(k);
     if let Some(dn) = ana(kok, "definedNames") {
         let mut o = String::from("<definedNames>");
         for n in hepsi(dn, "definedName") {
             let ham = &wb[n.range()];
+            // Yazdırma adları modelden yeniden yazılır.
+            if n.attribute("localSheetId").is_some() && matches!(n.attribute("name"), Some("_xlnm.Print_Area" | "_xlnm.Print_Titles")) {
+                continue;
+            }
             match n.attribute("localSheetId").and_then(|v| v.parse::<usize>().ok()) {
                 Some(eski) => {
                     let Some(yeni) = eski_sira_yeni.get(&eski) else { continue };
@@ -1631,8 +1689,13 @@ fn yaz_korumali<Y: Write + Seek>(k: &Kitap, oz: &OzgunPaket, yazici: Y) -> Sonuc
                 None => o.push_str(ham),
             }
         }
+        o.push_str(&adlar);
         o.push_str("</definedNames>");
         degisim.push((dn.range().start, dn.range().end, if o == "<definedNames></definedNames>" { String::new() } else { o }));
+    } else if !adlar.is_empty() {
+        if let Some(sh) = ana(kok, "sheets") {
+            degisim.push((sh.range().end, sh.range().end, format!("<definedNames>{adlar}</definedNames>")));
+        }
     }
     match ana(kok, "calcPr") {
         Some(cp) => {
@@ -1862,6 +1925,120 @@ fn cizimleri_bagla(k: &Kitap, si: usize, sayfa_yolu: &str, mut xml: String, d: &
         iliski_ekle(d, sira, &srels, &format!("<Relationship Id=\"rIdYztCizim\" Type=\"{R}/drawing\" Target=\"../drawings/{ca}\"/>"));
     }
     (xml, turler)
+}
+
+// ------------------------------------------------------------------ sayfa düzeni
+
+/// Sayfanın yazdırma öğelerini okur.
+fn duzen_oku(kok: Node, d: &mut super::model::SayfaDuzeni) {
+    let sayi = |n: Node, ad: &str| n.attribute(ad).and_then(|v| v.parse::<f32>().ok());
+    if let Some(m) = ana(kok, "pageMargins") {
+        for (i, ad) in ["left", "right", "top", "bottom", "header", "footer"].iter().enumerate() {
+            if let Some(v) = sayi(m, ad) {
+                d.kenar[i] = v.clamp(0.0, 10.0);
+            }
+        }
+    }
+    let ps = ana(kok, "pageSetup");
+    if let Some(p) = ps {
+        d.yatay = p.attribute("orientation") == Some("landscape");
+        if let Some(k) = sayi(p, "paperSize") {
+            d.kagit = k as u32;
+        }
+        if let Some(o) = sayi(p, "scale") {
+            d.olcek = (o as u32).clamp(10, 400);
+        }
+    }
+    if ana(kok, "sheetPr").and_then(|p| ana(p, "pageSetUpPr")).is_some_and(|p| evet(p.attribute("fitToPage"))) {
+        let al = |ad| ps.and_then(|p| sayi(p, ad)).map_or(1, |v| v as u32);
+        d.sigdir = Some((al("fitToWidth"), al("fitToHeight")));
+    }
+    if let Some(po) = ana(kok, "printOptions") {
+        d.kilavuz = evet(po.attribute("gridLines"));
+        d.ortala_yatay = evet(po.attribute("horizontalCentered"));
+        d.ortala_dikey = evet(po.attribute("verticalCentered"));
+    }
+    if let Some(hf) = ana(kok, "headerFooter") {
+        d.ust_bilgi = ana(hf, "oddHeader").and_then(|n| n.text()).unwrap_or("").to_string();
+        d.alt_bilgi = ana(hf, "oddFooter").and_then(|n| n.text()).unwrap_or("").to_string();
+    }
+}
+
+/// (printOptions, pageMargins, pageSetup, headerFooter) öğeleri.
+fn duzen_xml(d: &super::model::SayfaDuzeni) -> [String; 4] {
+    let s = |v: f32| formul::sayi_yaz((v as f64 * 1000.0).round() / 1000.0, false);
+    let secenek = if d.kilavuz || d.ortala_yatay || d.ortala_dikey {
+        let mut o = String::from("<printOptions");
+        if d.ortala_yatay {
+            o.push_str(" horizontalCentered=\"1\"");
+        }
+        if d.ortala_dikey {
+            o.push_str(" verticalCentered=\"1\"");
+        }
+        if d.kilavuz {
+            o.push_str(" gridLines=\"1\"");
+        }
+        o.push_str("/>");
+        o
+    } else {
+        String::new()
+    };
+    let k = &d.kenar;
+    let kenar = format!("<pageMargins left=\"{}\" right=\"{}\" top=\"{}\" bottom=\"{}\" header=\"{}\" footer=\"{}\"/>", s(k[0]), s(k[1]), s(k[2]), s(k[3]), s(k[4]), s(k[5]));
+    let mut kurulum = format!("<pageSetup paperSize=\"{}\" orientation=\"{}\"", d.kagit, if d.yatay { "landscape" } else { "portrait" });
+    if d.olcek != 100 {
+        kurulum.push_str(&format!(" scale=\"{}\"", d.olcek));
+    }
+    if let Some((w, h)) = d.sigdir {
+        kurulum.push_str(&format!(" fitToWidth=\"{w}\" fitToHeight=\"{h}\""));
+    }
+    kurulum.push_str("/>");
+    let bilgi = if d.ust_bilgi.is_empty() && d.alt_bilgi.is_empty() {
+        String::new()
+    } else {
+        let mut o = String::from("<headerFooter>");
+        if !d.ust_bilgi.is_empty() {
+            o.push_str(&format!("<oddHeader>{}</oddHeader>", xml_kac(&d.ust_bilgi)));
+        }
+        if !d.alt_bilgi.is_empty() {
+            o.push_str(&format!("<oddFooter>{}</oddFooter>", xml_kac(&d.alt_bilgi)));
+        }
+        o.push_str("</headerFooter>");
+        o
+    };
+    [secenek, kenar, kurulum, bilgi]
+}
+
+/// `'Sayfa'!$A$1:$C$9` → aralık (ilk parça).
+fn basvuru_araligi(m: &str) -> Option<Aralik> {
+    let p = m.split(',').next()?;
+    let a = p.rsplit_once('!').map_or(p, |(_, a)| a).replace('$', "");
+    Aralik::coz(&a)
+}
+
+/// `'Sayfa'!$1:$2` → satırlar (0 tabanlı).
+fn satir_basvurusu(m: &str) -> Option<(u32, u32)> {
+    m.split(',').find_map(|p| {
+        let a = p.rsplit_once('!').map_or(p, |(_, a)| a).replace('$', "");
+        let (x, y) = a.split_once(':')?;
+        let (x, y): (u32, u32) = (x.parse().ok()?, y.parse().ok()?);
+        (x >= 1 && y >= x).then(|| (x - 1, y - 1))
+    })
+}
+
+/// Yazdırma alanı ve yinelenen satırların tanımlı adları.
+fn yazdirma_adlari(k: &Kitap) -> String {
+    let mut o = String::new();
+    for (i, s) in k.sayfalar.iter().enumerate() {
+        let ad = format!("'{}'", s.ad.replace('\'', "''"));
+        if let Some(a) = s.duzen.alan {
+            o.push_str(&format!("<definedName name=\"_xlnm.Print_Area\" localSheetId=\"{i}\">{}</definedName>", xml_kac(&format!("{ad}!{}:{}", mutlak(a.bas), mutlak(a.son)))));
+        }
+        if let Some((b, son)) = s.duzen.tekrar {
+            o.push_str(&format!("<definedName name=\"_xlnm.Print_Titles\" localSheetId=\"{i}\">{}</definedName>", xml_kac(&format!("{ad}!${}:${}", b + 1, son + 1))));
+        }
+    }
+    o
 }
 
 #[cfg(test)]

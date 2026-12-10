@@ -351,6 +351,8 @@ pub struct Sayfa {
     pub kopruler: HashMap<Adres, Rc<str>>,
     /// Otomatik süzgeç (başlık satırındaki ▾ düğmeleri).
     pub suzgec: Option<Suzgec>,
+    /// Yazdırma ayarları.
+    pub duzen: SayfaDuzeni,
     /// Okunan dosyadaki özgün parça (kaydederken korunacak bölümler için).
     pub ozgun: Option<Rc<OzgunSayfa>>,
     /// Kullanılan alanın sağ alt köşesi (önbellek; `None` boş sayfa).
@@ -378,6 +380,7 @@ impl Sayfa {
             dogrulama: Vec::new(),
             kopruler: HashMap::new(),
             suzgec: None,
+            duzen: SayfaDuzeni::default(),
             ozgun: None,
             kullanilan: RefCell::new(None),
         }
@@ -589,6 +592,71 @@ pub struct Dogrulama {
 }
 
 /// Okunan sayfanın özgün XML'i ve parça yolu.
+/// Yazdırma ayarları (XLSX `pageMargins`, `pageSetup`, `printOptions`, `headerFooter`,
+/// `_xlnm.Print_Area`, `_xlnm.Print_Titles`).
+#[derive(Clone, Debug, PartialEq)]
+pub struct SayfaDuzeni {
+    /// İnç: sol, sağ, üst, alt, üst bilgi, alt bilgi.
+    pub kenar: [f32; 6],
+    pub yatay: bool,
+    /// Excel kâğıt kodu: 9 A4, 8 A3, 11 A5, 1 Letter, 5 Legal.
+    pub kagit: u32,
+    /// Yüzde (10–400).
+    pub olcek: u32,
+    /// Sayfaya sığdır: (en sayfa, boy sayfa); 0 serbest.
+    pub sigdir: Option<(u32, u32)>,
+    pub kilavuz: bool,
+    pub ortala_yatay: bool,
+    pub ortala_dikey: bool,
+    /// Yazdırma alanı.
+    pub alan: Option<Aralik>,
+    /// Her sayfada yinelenen satırlar (ilk, son).
+    pub tekrar: Option<(u32, u32)>,
+    /// Excel üst/alt bilgi kodları (&L &C &R, &P &N &D &T &A &F).
+    pub ust_bilgi: String,
+    pub alt_bilgi: String,
+    /// Kullanıcı değiştirdi (yoksa özgün öğeler olduğu gibi kalır).
+    pub degisti: bool,
+}
+
+impl Default for SayfaDuzeni {
+    fn default() -> Self {
+        SayfaDuzeni {
+            kenar: [0.7, 0.7, 0.75, 0.75, 0.3, 0.3],
+            yatay: false,
+            kagit: 9,
+            olcek: 100,
+            sigdir: None,
+            kilavuz: false,
+            ortala_yatay: false,
+            ortala_dikey: false,
+            alan: None,
+            tekrar: None,
+            ust_bilgi: String::new(),
+            alt_bilgi: String::new(),
+            degisti: false,
+        }
+    }
+}
+
+impl SayfaDuzeni {
+    /// Kâğıdın inç ölçüsü (yöne göre).
+    pub fn kagit_inc(&self) -> (f32, f32) {
+        let (en, boy) = match self.kagit {
+            8 => (11.69, 16.54),
+            11 => (5.83, 8.27),
+            1 => (8.5, 11.0),
+            5 => (8.5, 14.0),
+            _ => (8.27, 11.69),
+        };
+        if self.yatay {
+            (boy, en)
+        } else {
+            (en, boy)
+        }
+    }
+}
+
 /// Otomatik süzgeç: alanın ilk satırı başlıktır.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Suzgec {

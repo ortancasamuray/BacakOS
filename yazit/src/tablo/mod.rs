@@ -11,6 +11,7 @@ pub mod hesap;
 pub mod katman;
 pub mod kosul;
 pub mod model;
+mod baski;
 mod nesne;
 pub use nesne::resim_ekle_yoldan;
 mod suzgec;
@@ -749,6 +750,7 @@ fn secimi_goster(ui: &Uygulama) {
     }
     g.set_suzgec_dugmeler(model(hal(|h| suzgec::dugmeler(h))));
     g.set_cizim_secim(hal(|h| nesne::secim_kutusu(h)));
+    baski::goster(ui);
 }
 
 /// Etkin hücrenin doğrulama listesi (açılır listesi olan bir "list" kuralı varsa).
@@ -1268,6 +1270,7 @@ fn tus(ui: &Uygulama, metin: &str, shift: bool, ctrl: bool, alt: bool) -> bool {
             'r' => komut(ui, "doldur-saga"),
             's' => kaydet(ui),
             'o' => ac(ui),
+            'p' => baski::yazdir(ui),
             _ if tus_mu(c, Key::Home) => sec(ui, Adres::default(), Adres::default()),
             _ if tus_mu(c, Key::End) => {
                 let k = hal(|h| h.sayfa().kullanilan().unwrap_or_default());
@@ -1409,6 +1412,8 @@ fn komut(ui: &Uygulama, k: &str) {
             return;
         }
         "suz" => return suzgec::ac_kapat(ui),
+        "yazdir" => return baski::yazdir(ui),
+        _ if ad.starts_with("sd-") => return baski::ayarla(ui, ad, deger),
         "resim" => return crate::secici_ac(ui, crate::YolModu::TabloResim),
         "cizim-sil" => {
             if !nesne::sil(ui) {
