@@ -634,8 +634,18 @@ pub struct Seri {
     pub tur: Option<GrafikTur>,
 }
 
-#[derive(Clone, Debug, PartialEq)]
+/// Dosyadaki grafiğin hücre başvuruları (`c:f`); hesap tablosunda değerler bunlardan yenilenir.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct GrafikBaglari {
+    pub kategori: Option<String>,
+    /// Seri sırasıyla (ad başvurusu, değer başvurusu).
+    pub seriler: Vec<(Option<String>, Option<String>)>,
+}
+
+#[derive(Clone, Debug)]
 pub struct Grafik {
+    /// Karşılaştırmada yok sayılır (yalnız yenileme bilgisi).
+    pub baglar: Option<Rc<GrafikBaglari>>,
     pub tur: GrafikTur,
     pub baslik: String,
     pub kategoriler: Vec<String>,
@@ -649,6 +659,12 @@ pub struct Grafik {
 /// Office'in varsayılan grafik renkleri.
 pub const GRAFIK_RENKLERI: [u32; 6] = [0x4472C4, 0xED7D31, 0xA5A5A5, 0xFFC000, 0x5B9BD5, 0x70AD47];
 
+impl PartialEq for Grafik {
+    fn eq(&self, o: &Grafik) -> bool {
+        self.tur == o.tur && self.baslik == o.baslik && self.kategoriler == o.kategoriler && self.seriler == o.seriler && self.dilim_renkleri == o.dilim_renkleri && self.gosterge == o.gosterge && self.yazi_rengi == o.yazi_rengi
+    }
+}
+
 impl Grafik {
     pub fn ornek(tur: GrafikTur, yazi_rengi: u32) -> Grafik {
         let kategoriler: Vec<String> = ["1. dönem", "2. dönem", "3. dönem", "4. dönem"].iter().map(|s| s.to_string()).collect();
@@ -661,7 +677,7 @@ impl Grafik {
                 Seri { ad: "Seri 3".into(), degerler: vec![2.0, 2.0, 3.0, 5.0], renk: GRAFIK_RENKLERI[2], tur: None },
             ]
         };
-        Grafik { tur, baslik: String::new(), kategoriler, seriler, dilim_renkleri: Vec::new(), gosterge: true, yazi_rengi }
+        Grafik { baglar: None, tur, baslik: String::new(), kategoriler, seriler, dilim_renkleri: Vec::new(), gosterge: true, yazi_rengi }
     }
 
     /// Pasta dilimi rengi.

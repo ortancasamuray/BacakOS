@@ -490,7 +490,7 @@ impl Okuyucu<'_> {
             .find(|n| ad(*n) == "axis")
             .and_then(|a| st.coz("chart", oz(a, "style-name")).get("t:color").and_then(|r| renk(r)))
             .unwrap_or(0x595959);
-        let mut g = Grafik { tur, baslik, kategoriler, seriler, dilim_renkleri, gosterge: ch.children().any(|n| ad(n) == "legend"), yazi_rengi };
+        let mut g = Grafik { baglar: None, tur, baslik, kategoriler, seriler, dilim_renkleri, gosterge: ch.children().any(|n| ad(n) == "legend"), yazi_rengi };
         g.duzelt();
         Some(g)
     }

@@ -40,7 +40,7 @@ pub fn grafik_kur(k: &Kitap, si: usize, veri: Aralik, baslikli: bool, kategorili
         })
         .collect();
     let baslik = if seriler.len() == 1 && baslikli { seriler[0].ad.clone() } else { String::new() };
-    Grafik { tur, baslik, gosterge: seriler.len() > 1 || tur == GrafikTur::Pasta, kategoriler, seriler, dilim_renkleri: Vec::new(), yazi_rengi: 0x404040 }
+    Grafik { baglar: None, tur, baslik, gosterge: seriler.len() > 1 || tur == GrafikTur::Pasta, kategoriler, seriler, dilim_renkleri: Vec::new(), yazi_rengi: 0x404040 }
 }
 
 /// Seçimden (tek hücrede geçerli bölgeden) grafik verisinin düzeni.
@@ -127,6 +127,20 @@ pub fn grafikleri_yenile(k: &mut Kitap) -> bool {
     for si in 0..k.sayfalar.len() {
         for i in 0..k.sayfalar[si].cizimler.len() {
             let c = &k.sayfalar[si].cizimler[i];
+            if c.yeni.is_none() {
+                // Dosyadan gelen grafikler: başvurularından yenilenir.
+                let mut nesneler: Option<Vec<_>> = None;
+                for (j, n) in c.nesneler.iter().enumerate() {
+                    let Tur::Grafik(g) = &n.tur else { continue };
+                    let Some(yeni) = bagli_grafik(k, si, g) else { continue };
+                    nesneler.get_or_insert_with(|| (*c.nesneler).clone())[j].tur = Tur::Grafik(Rc::new(yeni));
+                }
+                if let Some(v) = nesneler {
+                    k.sayfalar[si].cizimler[i].nesneler = Rc::new(v);
+                    degisti = true;
+                }
+                continue;
+            }
             let Some(YeniCizim::Grafik { veri, baslikli, kategorili }) = c.yeni else { continue };
             let Some(Tur::Grafik(eski)) = c.nesneler.first().map(|n| &n.tur) else { continue };
             let mut yeni = grafik_kur(k, si, veri, baslikli, kategorili, eski.tur);
@@ -142,6 +156,37 @@ pub fn grafikleri_yenile(k: &mut Kitap) -> bool {
         }
     }
     degisti
+}
+
+/// Başvurunun hücreleri (sayfa, aralık); `Sayfa!$A$1:$A$5` biçimi.
+fn basvuru_hucreleri(k: &Kitap, si: usize, f: &str) -> Option<(usize, Vec<Adres>)> {
+    let e = formul::coz(f, false).ok()?;
+    let (s, a) = k.ifade_araligi(si, &e)?;
+    Some((s, a.hucreler().take(10_000).collect()))
+}
+
+/// Dosyadan gelen grafiğin değerleri başvurularından; değişmediyse `None`.
+fn bagli_grafik(k: &Kitap, si: usize, g: &Grafik) -> Option<Grafik> {
+    let b = g.baglar.as_ref()?;
+    let mut yeni = g.clone();
+    if let Some((s, h)) = b.kategori.as_deref().and_then(|f| basvuru_hucreleri(k, si, f)) {
+        yeni.kategoriler = h.into_iter().map(|a| super::suzgec::gorunen(k, s, a)).collect();
+    }
+    for (seri, (ad, deger)) in yeni.seriler.iter_mut().zip(&b.seriler) {
+        if let Some((s, h)) = ad.as_deref().and_then(|f| basvuru_hucreleri(k, si, f)) {
+            let m: Vec<String> = h.into_iter().map(|a| super::suzgec::gorunen(k, s, a)).collect();
+            seri.ad = m.join(" ");
+        }
+        if let Some((s, h)) = deger.as_deref().and_then(|f| basvuru_hucreleri(k, si, f)) {
+            seri.degerler = h.into_iter().map(|a| sayi(k, s, a).unwrap_or(0.0)).collect();
+        }
+    }
+    let n = yeni.seriler.iter().map(|s| s.degerler.len()).max().unwrap_or(0);
+    if yeni.kategoriler.len() < n {
+        let eksik = yeni.kategoriler.len() + 1..=n;
+        yeni.kategoriler.extend(eksik.map(|i| i.to_string()));
+    }
+    (yeni != *g).then_some(yeni)
 }
 
 /// Noktadaki eklenmiş çizim (üstteki önce). Dosyadan gelenler seçilmez.

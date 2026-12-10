@@ -432,6 +432,24 @@ fn katman_uret(kitap: &Kitap, si: usize, o: f32, (r0, r1, c0, c1): (u32, u32, u3
         let kalin = fark.as_ref().and_then(|f| f.kalin).unwrap_or(st.kalin);
         let mut boyut = st.boyut as f32 / 10.0 * 96.0 / 72.0 * o;
         let girinti = st.girinti as f32 * 3.0 * 7.0 * o;
+        // Sığmayan sayı taşmaz: Genel biçimde basamak azalır, olmazsa ### (Excel gibi).
+        let mut g = g;
+        if let Deger::Sayi(n) = deger {
+            let kaba = g.metin.chars().count() as f32 * boyut * 0.62 + 6.0 * o + girinti;
+            if !st.sigdir && !st.kaydir && st.aci == 0 && kaba >= hw * 0.8 {
+                let sigar = |m: &str| crate::duzen::olc(m, boyut, kalin) * 0.9 + 6.0 * o + girinti <= hw;
+                if !sigar(&g.metin) {
+                    let genel = sayi_kodu.trim().is_empty() || sayi_kodu.eq_ignore_ascii_case("general");
+                    g.metin = genel.then(|| gorunus::genel_sigan(n, sigar)).flatten().unwrap_or_else(|| {
+                        let mut m = "#".repeat(((hw - 6.0 * o) / (boyut * 0.55)).max(1.0) as usize);
+                        while m.len() > 1 && !sigar(&m) {
+                            m.pop();
+                        }
+                        m
+                    });
+                }
+            }
+        }
         let karakter = g.metin.chars().count() as f32;
         let tahmini = |boyut: f32| {
             // Kısa metinde kaba tahmin yeter; sığmayabilecekse ölçülür.

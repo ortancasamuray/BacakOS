@@ -295,6 +295,36 @@ pub fn genel(n: f64) -> String {
     s.replace('.', ",")
 }
 
+/// Genel biçim, `sigar` olana dek daha az basamakla; hiç sığmazsa `None`.
+pub fn genel_sigan(n: f64, sigar: impl Fn(&str) -> bool) -> Option<String> {
+    let a = n.abs();
+    if (1e-9..1e11).contains(&a) {
+        let basamak = a.log10().floor() as i32 + 1;
+        for ondalik in (0..=(10 - basamak).clamp(0, 10) as usize).rev() {
+            let s = format!("{:.*}", ondalik, n);
+            let s = if s.contains('.') { s.trim_end_matches('0').trim_end_matches('.').to_string() } else { s };
+            if s == "0" || s == "-0" {
+                break;
+            }
+            let s = s.replace('.', ",");
+            if sigar(&s) {
+                return Some(s);
+            }
+        }
+    }
+    for ondalik in (0..=5).rev() {
+        let s = format!("{:.*E}", ondalik, n);
+        let (m, e) = s.split_once('E').unwrap_or((&s, "0"));
+        let m = if m.contains('.') { m.trim_end_matches('0').trim_end_matches('.') } else { m };
+        let e: i32 = e.parse().unwrap_or(0);
+        let s = format!("{}E{}{:02}", m.replace('.', ","), if e < 0 { '-' } else { '+' }, e.abs());
+        if sigar(&s) {
+            return Some(s);
+        }
+    }
+    None
+}
+
 /// Sayı deseni: 0, #, ?, ., ,, %, E+00, kesir; sabit metinler başta ve sonda.
 fn sayi_desen(n: f64, b: &str) -> String {
     // Öğelere ayır: yer tutucu bölgesi ve sabitler.
@@ -856,6 +886,17 @@ fn genel_tam(n: f64) -> String {
 
 #[cfg(test)]
 mod testler {
+
+    #[test]
+    fn genel_sigan_basamak_azaltir() {
+        let en = |k: usize| move |m: &str| m.chars().count() <= k;
+        assert_eq!(genel_sigan(83.333333333, en(5)).as_deref(), Some("83,33"));
+        assert_eq!(genel_sigan(83.333333333, en(2)).as_deref(), Some("83"));
+        assert_eq!(genel_sigan(123456789.0, en(7)).as_deref(), Some("1,2E+08"));
+        assert_eq!(genel_sigan(0.000123, en(6)).as_deref(), Some("0,0001"));
+        assert_eq!(genel_sigan(123456.0, en(1)), None);
+    }
+
     use super::*;
 
     fn b(n: f64, k: &str) -> String {

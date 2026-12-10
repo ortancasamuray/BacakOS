@@ -1193,6 +1193,8 @@ impl Baglam<'_> {
         let mut seriler = Vec::new();
         let mut kategoriler = Vec::new();
         let mut dilim_renkleri = Vec::new();
+        let mut baglar = GrafikBaglari::default();
+        let formul = |n: Option<Node>| n.and_then(|n| n.descendants().find(|d| d.tag_name().name() == "f")).and_then(|f| f.text()).map(|t| t.trim().to_string()).filter(|t| !t.is_empty());
         let tum_seriler: Vec<(GrafikTur, Node)> = govdeler.iter().flat_map(|(t, g)| cocuklar(*g, "ser").map(move |s| (*t, s))).collect();
         for (si, (seri_turu, ser)) in tum_seriler.into_iter().enumerate() {
             let ad = cocuk(ser, "tx").map(|t| t.descendants().filter(|n| matches!(n.tag_name().name(), "v" | "t")).filter_map(|n| n.text()).collect::<String>()).unwrap_or_else(|| format!("Seri {}", si + 1));
@@ -1206,6 +1208,10 @@ impl Baglam<'_> {
             if kategoriler.is_empty() {
                 kategoriler = noktalar(cocuk(ser, "cat"));
             }
+            if baglar.kategori.is_none() {
+                baglar.kategori = formul(cocuk(ser, "cat"));
+            }
+            baglar.seriler.push((formul(cocuk(ser, "tx")), formul(cocuk(ser, "val"))));
             let degerler: Vec<f64> = noktalar(cocuk(ser, "val")).iter().map(|s| s.trim().parse().unwrap_or(0.0)).collect();
             if si == 0 {
                 for dpt in cocuklar(ser, "dPt") {
@@ -1244,7 +1250,8 @@ impl Baglam<'_> {
             .and_then(|r| cocuk(r, "solidFill"))
             .and_then(|f| self.renk(f, None))
             .unwrap_or(0x595959);
-        let mut g = Grafik { tur, baslik, kategoriler, seriler, dilim_renkleri, gosterge: cocuk(chart, "legend").is_some(), yazi_rengi };
+        let baglar = baglar.seriler.iter().any(|(_, v)| v.is_some()).then(|| Rc::new(baglar));
+        let mut g = Grafik { baglar, tur, baslik, kategoriler, seriler, dilim_renkleri, gosterge: cocuk(chart, "legend").is_some(), yazi_rengi };
         g.duzelt();
         Some(g)
     }
