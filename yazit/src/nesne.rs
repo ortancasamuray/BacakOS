@@ -97,6 +97,27 @@ pub enum Nesne {
     Onay { isaretli: bool, etiket: String },
     /// `kutu`: açılan kutu (listede olmayan değer de yazılabilir).
     Liste { kutu: bool, etiket: String, secenekler: Vec<String>, secili: String },
+    /// Doldurulacak metin alanı (`w:text`) ya da tarih (`w:date`, gg.aa.yyyy).
+    Alan { tarih: bool, etiket: String, deger: String },
+}
+
+/// Boş alanda görünen yönerge.
+pub fn alan_yonergesi(tarih: bool) -> &'static str {
+    if tarih {
+        "Tarih seçmek için dokunun"
+    } else {
+        "Metin yazmak için dokunun"
+    }
+}
+
+/// "gg.aa.yyyy" → ISO tarih (Word `w:fullDate`).
+pub fn iso_tarih(t: &str) -> Option<String> {
+    let mut p = t.trim().split(['.', '/', '-']);
+    let (g, a, y): (u32, u32, i32) = (p.next()?.parse().ok()?, p.next()?.parse().ok()?, p.next()?.parse().ok()?);
+    if p.next().is_some() || !(1..=31).contains(&g) || !(1..=12).contains(&a) || !(1000..=9999).contains(&y) {
+        return None;
+    }
+    Some(format!("{y:04}-{a:02}-{g:02}T00:00:00Z"))
 }
 
 impl Nesne {
@@ -112,6 +133,8 @@ impl Nesne {
             Nesne::Onay { .. } => "Onay kutusu",
             Nesne::Liste { kutu: false, .. } => "Açılır liste",
             Nesne::Liste { kutu: true, .. } => "Açılan kutu",
+            Nesne::Alan { tarih: false, .. } => "Metin alanı",
+            Nesne::Alan { tarih: true, .. } => "Tarih alanı",
         }
     }
 }
@@ -125,6 +148,8 @@ impl Nesne {
             Nesne::Denklem(d) => denklem::gorunum(d),
             Nesne::Onay { isaretli, etiket } => format!("{} {etiket}", if *isaretli { '☒' } else { '☐' }),
             Nesne::Liste { etiket, secili, .. } => format!("{etiket}: {secili}"),
+            Nesne::Alan { etiket, deger, .. } if etiket.is_empty() => deger.clone(),
+            Nesne::Alan { etiket, deger, .. } => format!("{etiket}: {deger}"),
         }
     }
 }
@@ -931,6 +956,24 @@ impl Nesne {
                     kac(gosterilen)
                 )
             }
+            Nesne::Alan { tarih, etiket, deger } => {
+                let etiket_xml =
+                    if etiket.is_empty() { String::new() } else { format!(r#"<w:r><w:t xml:space="preserve">{}: </w:t></w:r>"#, kac(etiket)) };
+                let tur = if *tarih {
+                    let tam = iso_tarih(deger).map(|t| format!(r#" w:fullDate="{t}""#)).unwrap_or_default();
+                    format!(r#"<w:date{tam}><w:dateFormat w:val="dd.MM.yyyy"/><w:lid w:val="tr-TR"/><w:storeMappedDataAs w:val="dateTime"/><w:calendar w:val="gregorian"/></w:date>"#)
+                } else {
+                    "<w:text/>".to_string()
+                };
+                let bos = deger.trim().is_empty();
+                let gosterilen = if bos { alan_yonergesi(*tarih) } else { deger.as_str() };
+                format!(
+                    r#"<w:p>{etiket_xml}<w:sdt><w:sdtPr><w:alias w:val="{}"/>{}{tur}</w:sdtPr><w:sdtContent><w:r><w:t xml:space="preserve">{}</w:t></w:r></w:sdtContent></w:sdt></w:p>"#,
+                    kac(etiket),
+                    if bos { "<w:showingPlcHdr/>" } else { "" },
+                    kac(gosterilen)
+                )
+            }
         }
     }
 }
@@ -1043,13 +1086,19 @@ pub fn form_oku(p: Node) -> Option<Nesne> {
             .is_some_and(|v| v == "1" || v == "true");
         return Some(Nesne::Onay { isaretli, etiket });
     }
+    let yer_tutucu = pr.children().any(|c| ns(&c, W_NS, "showingPlcHdr"));
+    for (ad, tarih) in [("text", false), ("date", true)] {
+        if pr.children().any(|c| ns(&c, W_NS, ad)) {
+            let deger = if yer_tutucu { String::new() } else { duz_metin(icerik).trim().to_string() };
+            return Some(Nesne::Alan { tarih, etiket, deger });
+        }
+    }
     let liste = pr.children().find(|c| ns(c, W_NS, "dropDownList") || ns(c, W_NS, "comboBox"))?;
     let secenekler: Vec<String> = liste
         .children()
         .filter(|c| ns(c, W_NS, "listItem"))
         .filter_map(|c| c.attribute((W_NS, "displayText")).or_else(|| c.attribute((W_NS, "value"))).map(str::to_string))
         .collect();
-    let yer_tutucu = pr.children().any(|c| ns(&c, W_NS, "showingPlcHdr"));
     let secili = if yer_tutucu { String::new() } else { duz_metin(icerik) };
     Some(Nesne::Liste { kutu: liste.tag_name().name() == "comboBox", etiket, secenekler, secili })
 }
@@ -1087,6 +1136,9 @@ mod tests {
             Nesne::Onay { isaretli: true, etiket: "Kabul ediyorum".into() },
             Nesne::Liste { kutu: false, etiket: "Sınıf".into(), secenekler: vec!["9-A".into(), "9-B".into()], secili: "9-B".into() },
             Nesne::Liste { kutu: true, etiket: "Ders".into(), secenekler: vec!["Fizik".into()], secili: String::new() },
+            Nesne::Alan { tarih: false, etiket: "Adı Soyadı".into(), deger: "Ayşe Yılmaz".into() },
+            Nesne::Alan { tarih: false, etiket: "Okul".into(), deger: String::new() },
+            Nesne::Alan { tarih: true, etiket: "Tarih".into(), deger: "10.12.2026".into() },
         ];
         for n in ornekler {
             let xml = paragraf(&n.xml(1));

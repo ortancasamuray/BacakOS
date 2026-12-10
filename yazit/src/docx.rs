@@ -4425,6 +4425,8 @@ mod tests {
             Nesne::Onay { isaretli: true, etiket: "Okudum".into() },
             Nesne::Liste { kutu: false, etiket: "Sınıf".into(), secenekler: vec!["9-A".into(), "9-B".into()], secili: "9-B".into() },
             Nesne::Liste { kutu: true, etiket: "Ders".into(), secenekler: vec!["Fizik".into()], secili: "Kimya".into() },
+            Nesne::Alan { tarih: false, etiket: "Okul".into(), deger: "Atatürk Ortaokulu".into() },
+            Nesne::Alan { tarih: true, etiket: "Tarih".into(), deger: String::new() },
         ];
         nesneler
             .into_iter()

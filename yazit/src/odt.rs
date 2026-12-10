@@ -2129,8 +2129,8 @@ impl<'a> Yazici<'a> {
             Some(Nesne::Onay { isaretli, etiket }) => {
                 x.push_str(&format!(r#"<text:p text:style-name="{ust}">{} {}</text:p>"#, if *isaretli { "☑" } else { "☐" }, kacir(etiket)));
             }
-            Some(Nesne::Liste { etiket, secili, .. }) => {
-                let m = if etiket.is_empty() { secili.clone() } else { format!("{etiket}: {secili}") };
+            Some(n @ (Nesne::Liste { .. } | Nesne::Alan { .. })) => {
+                let m = n.duz_metin();
                 x.push_str(&format!(r#"<text:p text:style-name="{ust}">{}</text:p>"#, kacir(&m)));
             }
             None => {}

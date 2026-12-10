@@ -465,6 +465,9 @@ export component Uygulama inherits BacakPencere {
     callback onay-ekle();
     // true: açılan kutu
     callback liste-ekle(bool);
+    // Metin (false) ya da tarih (true) alanı; dokununca doldurulur.
+    callback alan-ekle(bool);
+    callback alan-doldur(int);
     callback nesne-duzenle(int);
     callback onay-degistir(int);
     callback liste-sec(int, string);
@@ -918,6 +921,8 @@ export component Uygulama inherits BacakPencere {
                         AracDugme { simge: Simge.onay; metin: "Onay kutusu"; ipucu: "İşaretlenebilir kutu"; tiklandi => { root.onay-ekle(); } }
                         AracDugme { simge: Simge.liste; metin: "Açılır liste"; ipucu: "Seçeneklerden biri seçilir"; tiklandi => { root.liste-ekle(false); } }
                         AracDugme { simge: Simge.acilan-kutu; metin: "Açılan kutu"; ipucu: "Seçenek seçilir ya da yazılır"; tiklandi => { root.liste-ekle(true); } }
+                        AracDugme { simge: Simge.metin-alani; metin: "Metin alanı"; ipucu: "Doldurulacak kutu (ad, okul…)"; tiklandi => { root.alan-ekle(false); } }
+                        AracDugme { simge: Simge.tarih-alani; metin: "Tarih alanı"; ipucu: "Doldurulacak tarih (gg.aa.yyyy)"; tiklandi => { root.alan-ekle(true); } }
                     }
 
                     // ------------------------------------ Çizim
@@ -1688,6 +1693,48 @@ export component Uygulama inherits BacakPencere {
                                         clicked => {
                                             root.tikla-satir(i);
                                             root.liste-ac(i, self.absolute-position.x, self.absolute-position.y - 4px, self.absolute-position.y + self.height + 4px);
+                                        }
+                                    }
+                                }
+                            }
+
+                            // Metin/tarih alanı: etiket ve doldurulacak kutu.
+                            if p.blok == 4 && p.nesne-tur == 4: HorizontalLayout {
+                                spacing: 10px * root.olcek;
+                                alignment: start;
+                                if p.nesne-metin != "": Text {
+                                    text: p.nesne-metin + ":";
+                                    color: Kagit.metin;
+                                    font-size: root.yazi-boyu(0);
+                                    vertical-alignment: center;
+                                }
+                                Rectangle {
+                                    min-width: max(220px * root.olcek, alan-yazi.preferred-width + 48px * root.olcek);
+                                    height: 36px * root.olcek;
+                                    border-width: 1px;
+                                    border-color: #8a8f98;
+                                    border-radius: 4px;
+                                    background: Kagit.koyu ? #2b2f36 : #f6f7f9;
+                                    alan-yazi := Text {
+                                        x: 10px * root.olcek;
+                                        text: p.nesne-deger;
+                                        color: p.nesne-deger == "Metin yazmak için dokunun" || p.nesne-deger == "Tarih seçmek için dokunun" ? Kagit.soluk : Kagit.metin;
+                                        font-size: root.yazi-boyu(0);
+                                        vertical-alignment: center;
+                                        height: parent.height;
+                                    }
+                                    if p.isaretli: Image {
+                                        x: parent.width - 28px * root.olcek;
+                                        width: 20px * root.olcek;
+                                        height: 20px * root.olcek;
+                                        y: (parent.height - self.height) / 2;
+                                        source: Simge.tarih-alani;
+                                        colorize: Kagit.soluk;
+                                    }
+                                    TouchArea {
+                                        clicked => {
+                                            root.tikla-satir(i);
+                                            root.alan-doldur(i);
                                         }
                                     }
                                 }

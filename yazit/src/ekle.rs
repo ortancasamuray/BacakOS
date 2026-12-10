@@ -118,6 +118,12 @@ pub fn gorunum(n: Option<&Nesne>) -> Gorunum {
             g.deger = if secili.is_empty() { "Bir öğe seçin".into() } else { secili.clone() };
             g.secenekler = secenekler.iter().map(|s| s.as_str().into()).collect();
         }
+        Some(Nesne::Alan { tarih, etiket, deger }) => {
+            g.tur = 4;
+            g.metin = etiket.clone();
+            g.deger = if deger.is_empty() { nesne::alan_yonergesi(*tarih).into() } else { deger.clone() };
+            g.isaretli = *tarih;
+        }
     }
     g
 }
@@ -253,6 +259,13 @@ fn duzenle_ac(ui: &Uygulama, i: usize) {
             liste: secenekler.join("\n"),
             ..yok
         },
+        Nesne::Alan { tarih, etiket, .. } => Pencere {
+            baslik: if tarih { "Tarih alanı" } else { "Metin alanı" },
+            ipucu: "Alanın önündeki yazı. Alanı doldurmak için kutusuna dokunun.".into(),
+            metin_etiket: "Etiket",
+            metin: etiket,
+            ..yok
+        },
     };
     pencere_ac(ui, Duzen::Nesne(i), p);
 }
@@ -313,6 +326,7 @@ fn dz_tamam(ui: &Uygulama) {
                     let secili = if kutu || secenekler.contains(&secili) { secili } else { String::new() };
                     Nesne::Liste { kutu, etiket: metin.trim().to_string(), secenekler, secili }
                 }
+                Nesne::Alan { tarih, deger, .. } => Nesne::Alan { tarih, etiket: metin.trim().to_string(), deger },
             };
             nesne_guncelle(ui, i, yeni);
             ardina_odakla(ui, i);
@@ -335,11 +349,25 @@ fn dz_tamam(ui: &Uygulama) {
         Duzen::Yorum(k) => crate::izleme::yorum_yazildi(ui, k, &metin),
         Duzen::Yanit(k) => crate::izleme::yanit_yazildi(ui, k, &metin),
         Duzen::Yazar => crate::izleme::yazar_koy(ui, &metin),
-        Duzen::ListeDeger(i) => {
-            if let Some(Nesne::Liste { kutu, etiket, secenekler, .. }) = nesne(i) {
+        Duzen::ListeDeger(i) => match nesne(i) {
+            Some(Nesne::Liste { kutu, etiket, secenekler, .. }) => {
                 nesne_guncelle(ui, i, Nesne::Liste { kutu, etiket, secenekler, secili: metin.trim().to_string() });
             }
-        }
+            Some(Nesne::Alan { tarih, etiket, .. }) => {
+                let mut deger = metin.trim().replace('\n', " ");
+                if tarih && !deger.is_empty() {
+                    match nesne::iso_tarih(&deger) {
+                        Some(iso) => deger = format!("{}.{}.{}", &iso[8..10], &iso[5..7], &iso[..4]),
+                        None => {
+                            bildir(ui, "Tarih gg.aa.yyyy biçiminde olmalı (örnek: 10.12.2026).");
+                            return;
+                        }
+                    }
+                }
+                nesne_guncelle(ui, i, Nesne::Alan { tarih, etiket, deger });
+            }
+            _ => {}
+        },
     }
 }
 
@@ -665,6 +693,27 @@ pub fn bagla(ui: &Uygulama) {
         }
     });
     bag!(on_onay_ekle, |ui| nesne_koy(&ui, Nesne::Onay { isaretli: false, etiket: "Seçenek".into() }, true));
+    bag!(on_alan_ekle, |ui, tarih: bool| {
+        nesne_koy(&ui, Nesne::Alan { tarih, etiket: if tarih { "Tarih" } else { "Adı Soyadı" }.into(), deger: String::new() }, true);
+    });
+    bag!(on_alan_doldur, |ui, i: i32| {
+        let Some(Nesne::Alan { tarih, deger, .. }) = nesne(i.max(0) as usize) else { return };
+        let deger = if tarih && deger.is_empty() { bugun() } else { deger };
+        pencere_ac(
+            &ui,
+            Duzen::ListeDeger(i as usize),
+            Pencere {
+                baslik: if tarih { "Tarih" } else { "Alanı doldur" },
+                ipucu: if tarih { "gg.aa.yyyy biçiminde (örnek: 10.12.2026)." } else { "" }.into(),
+                metin_etiket: "Değer",
+                metin: deger,
+                renk: -1,
+                boyut: -1,
+                hiza: -1,
+                ..Default::default()
+            },
+        );
+    });
     bag!(on_liste_ekle, |ui, kutu: bool| {
         let secenekler = ["Birinci seçenek", "İkinci seçenek", "Üçüncü seçenek"].map(String::from).to_vec();
         nesne_koy(&ui, Nesne::Liste { kutu, etiket: "Seçim".into(), secenekler, secili: String::new() }, true);
@@ -709,4 +758,9 @@ pub fn bagla(ui: &Uygulama) {
             ardina_odakla(&ui, i);
         }
     });
+}
+
+/// Bugünün tarihi (gg.aa.yyyy, yerel saat).
+fn bugun() -> String {
+    std::process::Command::new("date").arg("+%d.%m.%Y").output().ok().map(|o| String::from_utf8_lossy(&o.stdout).trim().to_string()).filter(|s| s.len() == 10).unwrap_or_default()
 }

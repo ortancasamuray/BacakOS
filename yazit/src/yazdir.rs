@@ -404,7 +404,12 @@ fn nesne_isi(p: &Paragraf, ic_x: f32, ic_en: f32, y: f32, isler: &mut Isler) -> 
             isler.push((ty, Box::new(move |t| t.dizim(&z, (ic_x + kutu + 10.0) * S, ty * S, 255))));
             boy
         }
-        Some(Nesne::Liste { etiket, secili, .. }) => {
+        Some(n @ (Nesne::Liste { .. } | Nesne::Alan { .. })) => {
+            let (etiket, secili) = match n {
+                Nesne::Liste { etiket, secili, .. } => (etiket, secili.clone()),
+                Nesne::Alan { etiket, deger, .. } => (etiket, if deger.is_empty() { "……………………".to_string() } else { deger.clone() }),
+                _ => unreachable!(),
+            };
             let metin = if etiket.is_empty() { secili.clone() } else { format!("{etiket}: {secili}") };
             let z = duzen::duz_diz(&yazi(&metin, normal, 0x1a1c22, Hiza::Sol), Some(ic_en), S);
             let boy = z.boy;
