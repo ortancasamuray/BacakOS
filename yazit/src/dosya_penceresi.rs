@@ -31,7 +31,7 @@ fn acilanlar(mod_: YolModu) -> &'static [&'static str] {
     match mod_ {
         YolModu::Ac => &["docx", "odt", "dotx", "ott", "txt", "text", "md", "xlsx", "xlsm", "csv", "tsv", "pptx", "odp"],
         YolModu::Metin => &["docx", "odt", "txt", "text", "md"],
-        YolModu::Resim | YolModu::SunumResim | YolModu::SunumArka => &["png", "jpg", "jpeg", "gif", "bmp"],
+        YolModu::Resim | YolModu::SunumResim | YolModu::SunumArka | YolModu::TabloResim => &["png", "jpg", "jpeg", "gif", "bmp"],
         YolModu::AnahtarAl => &["yazit-anahtar"],
         YolModu::BirlestirVeri => &["xlsx", "xlsm", "csv", "tsv"],
         _ => &[],
@@ -42,7 +42,7 @@ fn baslik(mod_: YolModu) -> &'static str {
     match mod_ {
         YolModu::Ac => "Belge aç",
         YolModu::Kaydet | YolModu::TabloKaydet | YolModu::SunumKaydet => "Farklı kaydet",
-        YolModu::Resim | YolModu::SunumResim => "Resim ekle",
+        YolModu::Resim | YolModu::SunumResim | YolModu::TabloResim => "Resim ekle",
         YolModu::SunumArka => "Arka plan resmi",
         YolModu::Metin => "Dosyadan metin",
         YolModu::BirlestirVeri => "Adres mektup: veri dosyası (ilk satır alan adları)",
@@ -155,7 +155,7 @@ pub fn ac(ui: &Uygulama, mod_: YolModu, belge_yolu: Option<PathBuf>, onerilen_ad
         .filter(|k| k.is_dir())
         .or_else(|| SON.with(|s| s.borrow().clone()).filter(|k| k.is_dir()))
         .or_else(|| {
-            let d = if matches!(mod_, YolModu::Resim | YolModu::SunumResim | YolModu::SunumArka) { kullanici_dizini("PICTURES", "Resimler") } else { kullanici_dizini("DOCUMENTS", "Belgeler") };
+            let d = if matches!(mod_, YolModu::Resim | YolModu::SunumResim | YolModu::SunumArka | YolModu::TabloResim) { kullanici_dizini("PICTURES", "Resimler") } else { kullanici_dizini("DOCUMENTS", "Belgeler") };
             d.is_dir().then_some(d)
         })
         .unwrap_or_else(ev);

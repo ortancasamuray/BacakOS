@@ -11,6 +11,8 @@ pub mod hesap;
 pub mod katman;
 pub mod kosul;
 pub mod model;
+mod nesne;
+pub use nesne::resim_ekle_yoldan;
 mod suzgec;
 pub mod xlsx;
 
@@ -60,6 +62,8 @@ enum Surukleme {
     Yok,
     Secim { surdu: bool, yeniden: bool },
     Basv,
+    /// Eklenen çizimi taşıma: (sıra, başlangıç noktası, başlangıç çapası, geri kaydı alındı mı).
+    Cizim(usize, (f32, f32), model::Capa, bool),
 }
 
 struct Hal {
@@ -82,6 +86,8 @@ struct Hal {
     boyut_kaydedildi: bool,
     /// Çizilmiş çizimler: (sayfa, çizim, en, boy) → resim.
     cizim_resimleri: HashMap<(usize, usize, u32, u32), slint::Image>,
+    /// Seçili (eklenmiş) çizim.
+    secili_cizim: Option<usize>,
 }
 
 thread_local! {
@@ -742,6 +748,7 @@ fn secimi_goster(ui: &Uygulama) {
         }
     }
     g.set_suzgec_dugmeler(model(hal(|h| suzgec::dugmeler(h))));
+    g.set_cizim_secim(hal(|h| nesne::secim_kutusu(h)));
 }
 
 /// Etkin hücrenin doğrulama listesi (açılır listesi olan bir "list" kuralı varsa).
@@ -881,6 +888,9 @@ fn degisti(ui: &Uygulama) {
     hal(|h| {
         h.kitap.sayfalar.iter().for_each(Sayfa::degisti);
         h.kitap.yeniden_hesapla();
+        if nesne::grafikleri_yenile(&mut h.kitap) {
+            h.cizim_resimleri.clear();
+        }
         h.degisik = true;
     });
     ciz(ui);
@@ -1128,6 +1138,18 @@ fn bas(ui: &Uygulama, x: f32, y: f32, shift: bool, sag: bool) {
         sec(ui, i, a);
         return;
     }
+    if let Some(i) = hal(|h| nesne::cizim_at(h, x, y)) {
+        hal(|h| {
+            h.secili_cizim = Some(i);
+            let c = h.sayfa().cizimler[i].capa.clone();
+            h.surukleme = Surukleme::Cizim(i, (x, y), c, false);
+        });
+        secimi_goster(ui);
+        return;
+    }
+    if hal(|h| h.secili_cizim.take()).is_some() {
+        secimi_goster(ui);
+    }
     if let Some(hedef) = hal(|h| cizim_baglantisi(h, x, y)) {
         baglantiya_git(ui, &hedef);
         return;
@@ -1163,6 +1185,19 @@ fn surukle(ui: &Uygulama, x: f32, y: f32) {
                 return;
             }
             basv_koy(ui, a);
+        }
+        Surukleme::Cizim(i, (x0, y0), bas, kayitli) => {
+            hal(|h| {
+                if !kayitli {
+                    h.geri_kaydet();
+                }
+                let o = h.yakinlik;
+                nesne::tasi(h, i, &bas, (x - x0) / o, (y - y0) / o);
+                h.degisik = true;
+                h.surukleme = Surukleme::Cizim(i, (x0, y0), bas, true);
+            });
+            ciz(ui);
+            durumu_goster(ui);
         }
         Surukleme::Yok => {}
     }
@@ -1305,7 +1340,9 @@ fn tus(ui: &Uygulama, metin: &str, shift: bool, ctrl: bool, alt: bool) -> bool {
     } else if tus_mu(c, Key::Tab) {
         tasi(ui, if shift { 4 } else { 2 });
     } else if tus_mu(c, Key::Delete) {
-        komut(ui, "temizle");
+        if !nesne::sil(ui) {
+            komut(ui, "temizle");
+        }
     } else if tus_mu(c, Key::Backspace) {
         komut(ui, "temizle");
         duzen_basla(ui, true, Some(String::new()), false);
@@ -1372,6 +1409,13 @@ fn komut(ui: &Uygulama, k: &str) {
             return;
         }
         "suz" => return suzgec::ac_kapat(ui),
+        "resim" => return crate::secici_ac(ui, crate::YolModu::TabloResim),
+        "cizim-sil" => {
+            if !nesne::sil(ui) {
+                crate::bildir(ui, "Silmek için eklediğiniz bir grafiğe ya da resme dokunun.");
+            }
+            return;
+        }
         "suzgec-temizle" => return suzgec::temizle(ui),
         "satir-gizle" | "satir-goster" | "sutun-gizle" | "sutun-goster" => {
             return suzgec::gizle(ui, ad.starts_with("satir"), ad.ends_with("goster"));
@@ -2673,6 +2717,7 @@ pub fn kur(ui: &Uygulama) {
             surukleme: Surukleme::Yok,
             boyut_kaydedildi: false,
             cizim_resimleri: HashMap::new(),
+            secili_cizim: None,
         })
     });
     let g = t(ui);
@@ -2836,6 +2881,7 @@ pub fn kur(ui: &Uygulama) {
     bagla!(on_yapistir, |ui, m: SharedString| yapistir(&ui, &m));
     bagla!(on_sayfa_sec, |ui, i: i32| sayfa_sec(&ui, i.max(0) as usize));
     bagla!(on_liste_sec, |ui, i: i32| liste_sec(&ui, i.max(0) as usize));
+    bagla!(on_grafik_ekle, |ui, tur: i32| nesne::grafik_ekle(&ui, tur));
     bagla!(on_suzgec_ac, |ui, c: i32| suzgec::pencere_ac(&ui, c.max(0) as u32));
     bagla!(on_suzgec_isaret, |ui, i: i32| suzgec::isaretle(&ui, i.max(0) as usize));
     bagla!(on_suzgec_hepsi, |ui| suzgec::tumunu_isaretle(&ui));

@@ -736,7 +736,7 @@ fn sayfa_oku(x: &str, ad: &str, yol: &str, o: &Ortam, uyarilar: &mut Vec<String>
                 en = yen;
                 boy = yboy;
             }
-            s.cizimler.push(Cizim { capa, en, boy, nesneler: Rc::new(nesneler), baglanti: c.baglanti.map(|b| Rc::from(b.as_str())) });
+            s.cizimler.push(Cizim { capa, en, boy, nesneler: Rc::new(nesneler), baglanti: c.baglanti.map(|b| Rc::from(b.as_str())), yeni: None });
         }
     }
     s.degisti();
@@ -1413,8 +1413,14 @@ fn yaz_sifirdan<Y: Write + Seek>(k: &Kitap, yazici: Y) -> Sonuc<()> {
     let mut parcalar: Vec<(String, String)> = Vec::new();
     let mut metinler = Metinler { liste: Vec::new(), sozluk: HashMap::new(), zengin: None, sayac: 0 };
     let xf: Vec<u32> = (0..k.stiller.len() as u32).collect();
+    let mut ekler: Dosyalar = HashMap::new();
+    let mut ek_sira: Vec<String> = Vec::new();
+    let mut ek_turler: Vec<String> = Vec::new();
     for i in 0..k.sayfalar.len() {
-        parcalar.push((format!("xl/worksheets/sheet{}.xml", i + 1), sayfa_yaz(k, i, &xf, &mut metinler)));
+        let yol = format!("xl/worksheets/sheet{}.xml", i + 1);
+        let (xml, turler) = cizimleri_bagla(k, i, &yol, sayfa_yaz(k, i, &xf, &mut metinler), &mut ekler, &mut ek_sira);
+        ek_turler.extend(turler);
+        parcalar.push((yol, xml));
     }
     parcalar.push(("xl/sharedStrings.xml".into(), metinler.xml()));
     parcalar.push(("xl/styles.xml".into(), stiller_yaz(k)));
@@ -1445,6 +1451,7 @@ fn yaz_sifirdan<Y: Write + Seek>(k: &Kitap, yazici: Y) -> Sonuc<()> {
         n + 1,
         n + 2
     ));
+    tur.push_str(&ek_turler.concat());
     tur.push_str("</Types>");
     let simdi = chrono::Utc::now().format("%Y-%m-%dT%H:%M:%SZ");
     let cekirdek = format!(
@@ -1461,7 +1468,9 @@ fn yaz_sifirdan<Y: Write + Seek>(k: &Kitap, yazici: Y) -> Sonuc<()> {
         ("xl/_rels/workbook.xml.rels".into(), rels),
     ];
     hepsi_.extend(parcalar);
-    zip_yaz(yazici, hepsi_.into_iter().map(|(a, b)| (a, b.into_bytes())).collect())
+    let mut hepsi_: Vec<(String, Vec<u8>)> = hepsi_.into_iter().map(|(a, b)| (a, b.into_bytes())).collect();
+    hepsi_.extend(ek_sira.into_iter().filter_map(|y| ekler.remove(&y).map(|b| (y, b))));
+    zip_yaz(yazici, hepsi_)
 }
 
 const SAYFA_TURU: &str = "application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml";
@@ -1520,6 +1529,8 @@ fn yaz_korumali<Y: Write + Seek>(k: &Kitap, oz: &OzgunPaket, yazici: Y) -> Sonuc
                 let (id, eski) = &ozgun_sayfalar[&o.yol];
                 eski_sira_yeni.insert(*eski, i);
                 let xml = sayfa_yamala(k, i, &o.xml, &xf, &mut metinler).unwrap_or_else(|| sayfa_yaz(k, i, &xf, &mut metinler));
+                let (xml, turler) = cizimleri_bagla(k, i, &o.yol, xml, &mut dosyalar, &mut sira);
+                yeni_tur.extend(turler);
                 dosyalar.insert(o.yol.clone(), xml.into_bytes());
                 (o.yol.clone(), oz.sayfa_rid.get(&o.yol).cloned().unwrap_or_default(), id.clone())
             }
@@ -1535,8 +1546,11 @@ fn yaz_korumali<Y: Write + Seek>(k: &Kitap, oz: &OzgunPaket, yazici: Y) -> Sonuc
                 azami_rid += 1;
                 azami_id += 1;
                 let rid = format!("rId{azami_rid}");
-                dosyalar.insert(yol.clone(), sayfa_yaz(k, i, &xf, &mut metinler).into_bytes());
+                let xml = sayfa_yaz(k, i, &xf, &mut metinler);
                 sira.push(yol.clone());
+                let (xml, turler) = cizimleri_bagla(k, i, &yol, xml, &mut dosyalar, &mut sira);
+                yeni_tur.extend(turler);
+                dosyalar.insert(yol.clone(), xml.into_bytes());
                 yeni_rels.push((rid.clone(), format!("worksheets/sheet{n}.xml")));
                 yeni_tur.push(format!("<Override PartName=\"/{yol}\" ContentType=\"{SAYFA_TURU}\"/>"));
                 (yol, rid, azami_id.to_string())
@@ -1687,6 +1701,167 @@ fn yaz_korumali<Y: Write + Seek>(k: &Kitap, oz: &OzgunPaket, yazici: Y) -> Sonuc
     }
     let parcalar: Vec<(String, Vec<u8>)> = sira.into_iter().filter_map(|a| dosyalar.remove(&a).map(|b| (a, b))).collect();
     zip_yaz(yazici, parcalar)
+}
+
+// ------------------------------------------------------------------ eklenen çizimler
+
+const CIZIM_TURU: &str = "application/vnd.openxmlformats-officedocument.drawing+xml";
+const GRAFIK_TURU: &str = "application/vnd.openxmlformats-officedocument.drawingml.chart+xml";
+const XDR: &str = "http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing";
+const A_NS: &str = "http://schemas.openxmlformats.org/drawingml/2006/main";
+
+fn bos_yol(d: &Dosyalar, kalip: impl Fn(u32) -> String) -> String {
+    (1..).map(kalip).find(|y| !d.contains_key(y)).unwrap_or_default()
+}
+
+/// `$A$2` biçiminde mutlak başvuru.
+fn mutlak(a: Adres) -> String {
+    let s = a.a1();
+    let i = s.find(|c: char| c.is_ascii_digit()).unwrap_or(s.len());
+    format!("${}${}", &s[..i], &s[i..])
+}
+
+fn sayfa_basvurusu(ad: &str, bas: Adres, son: Adres) -> String {
+    let ad = format!("'{}'", ad.replace('\'', "''"));
+    if bas == son {
+        format!("{ad}!{}", mutlak(bas))
+    } else {
+        format!("{ad}!{}:{}", mutlak(bas), mutlak(son))
+    }
+}
+
+/// Kökün altında `ad` öğesini CT_Worksheet sırasındaki yerine koyar.
+fn oge_ekle(xml: &str, ad: &str, oge: &str) -> String {
+    let Ok(d) = Document::parse_with_options(xml, roxmltree::ParsingOptions { allow_dtd: false, nodes_limit: u32::MAX, ..Default::default() }) else { return xml.to_string() };
+    let kok = d.root_element();
+    let i = SAYFA_SIRASI.iter().position(|x| *x == ad).unwrap_or(0);
+    let konum = kok
+        .children()
+        .filter(Node::is_element)
+        .find(|n| SAYFA_SIRASI.iter().position(|x| *x == n.tag_name().name()).is_some_and(|j| j > i))
+        .map(|n| n.range().start)
+        .unwrap_or_else(|| xml[..kok.range().end].rfind("</").unwrap_or(kok.range().end));
+    format!("{}{oge}{}", &xml[..konum], &xml[konum..])
+}
+
+/// İlişki dosyasına kayıt ekler (yoksa oluşturur).
+fn iliski_ekle(d: &mut Dosyalar, sira: &mut Vec<String>, yol: &str, kayit: &str) {
+    let x = metin_al(d, yol).unwrap_or_default();
+    let yeni = match x.rfind("</Relationships>") {
+        Some(p) => format!("{}{kayit}{}", &x[..p], &x[p..]),
+        None => {
+            sira.push(yol.to_string());
+            format!("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\">{kayit}</Relationships>")
+        }
+    };
+    d.insert(yol.to_string(), yeni.into_bytes());
+}
+
+/// Yazıt'ta eklenen grafik ve resimleri pakete yazar ve sayfaya bağlar.
+/// Sayfada çizim parçası varsa yeniler onun sonuna eklenir. (Yeni sayfa XML'i, yeni içerik türleri.)
+fn cizimleri_bagla(k: &Kitap, si: usize, sayfa_yolu: &str, mut xml: String, d: &mut Dosyalar, sira: &mut Vec<String>) -> (String, Vec<String>) {
+    use crate::sunum::model::Tur;
+    use crate::sunum::pptx::{grafik_xml, GrafikKaynak};
+    use super::model::YeniCizim;
+    let s = &k.sayfalar[si];
+    if !s.cizimler.iter().any(|c| c.yeni.is_some()) {
+        return (xml, Vec::new());
+    }
+    let mut turler = Vec::new();
+    let (sd, sa) = sayfa_yolu.rsplit_once('/').unwrap_or(("", sayfa_yolu));
+    let srels = format!("{sd}/_rels/{sa}.rels");
+    let mevcut = Document::parse(&xml)
+        .ok()
+        .and_then(|doc| doc.root_element().children().find(|n| n.has_tag_name((ANA, "drawing"))).and_then(r_id).map(str::to_string))
+        .and_then(|rid| iliskiler(d, sayfa_yolu).get(&rid).map(|(h, ..)| h.clone()))
+        .filter(|y| d.contains_key(y));
+    let cizim_yolu = mevcut.clone().unwrap_or_else(|| bos_yol(d, |n| format!("xl/drawings/drawing{n}.xml")));
+    let (cd, ca) = cizim_yolu.rsplit_once('/').unwrap_or(("", &cizim_yolu));
+    let crels = format!("{cd}/_rels/{ca}.rels");
+    let eski_rels = metin_al(d, &crels).unwrap_or_default();
+    let mut rid_no = 0;
+    let mut yeni_rid = || loop {
+        rid_no += 1;
+        let r = format!("rIdYzt{rid_no}");
+        if !eski_rels.contains(&format!("\"{r}\"")) {
+            break r;
+        }
+    };
+    let mut kayitlar = String::new();
+    let mut capalar = String::new();
+    for (i, c) in s.cizimler.iter().enumerate().filter(|(_, c)| c.yeni.is_some()) {
+        let rid = yeni_rid();
+        let kimlik = 5000 + i;
+        let govde = match (c.yeni, c.nesneler.first().map(|n| &n.tur)) {
+            (Some(YeniCizim::Grafik { veri, baslikli, kategorili }), Some(Tur::Grafik(g))) => {
+                let ilk_satir = veri.bas.satir + u32::from(baslikli);
+                let kaynak = GrafikKaynak {
+                    kategori: kategorili.then(|| sayfa_basvurusu(&s.ad, Adres::yeni(ilk_satir, veri.bas.sutun), Adres::yeni(veri.son.satir, veri.bas.sutun))),
+                    seriler: super::nesne::seri_sutunlari(k, si, veri, baslikli, kategorili)
+                        .into_iter()
+                        .map(|c| {
+                            (
+                                baslikli.then(|| sayfa_basvurusu(&s.ad, Adres::yeni(veri.bas.satir, c), Adres::yeni(veri.bas.satir, c))),
+                                sayfa_basvurusu(&s.ad, Adres::yeni(ilk_satir, c), Adres::yeni(veri.son.satir, c)),
+                            )
+                        })
+                        .collect(),
+                };
+                let yol = bos_yol(d, |n| format!("xl/charts/chart{n}.xml"));
+                d.insert(yol.clone(), grafik_xml(g, Some(&kaynak)).into_bytes());
+                sira.push(yol.clone());
+                turler.push(format!("<Override PartName=\"/{yol}\" ContentType=\"{GRAFIK_TURU}\"/>"));
+                kayitlar.push_str(&format!("<Relationship Id=\"{rid}\" Type=\"{R}/chart\" Target=\"../charts/{}\"/>", yol.rsplit('/').next().unwrap_or("")));
+                format!(
+                    r#"<xdr:graphicFrame macro=""><xdr:nvGraphicFramePr><xdr:cNvPr id="{kimlik}" name="Grafik {kimlik}"/><xdr:cNvGraphicFramePr/></xdr:nvGraphicFramePr><xdr:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/></xdr:xfrm><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/chart"><c:chart xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart" r:id="{rid}"/></a:graphicData></a:graphic></xdr:graphicFrame>"#
+                )
+            }
+            (_, Some(Tur::Resim(r, _))) => {
+                let uzanti = if r.uzanti == "jpeg" { "jpeg" } else { r.uzanti.as_str() };
+                let yol = bos_yol(d, |n| format!("xl/media/yazit-resim{n}.{uzanti}"));
+                d.insert(yol.clone(), r.bayt.clone());
+                sira.push(yol.clone());
+                turler.push(format!("<Override PartName=\"/{yol}\" ContentType=\"image/{uzanti}\"/>"));
+                kayitlar.push_str(&format!("<Relationship Id=\"{rid}\" Type=\"{R}/image\" Target=\"../media/{}\"/>", yol.rsplit('/').next().unwrap_or("")));
+                format!(
+                    r#"<xdr:pic><xdr:nvPicPr><xdr:cNvPr id="{kimlik}" name="Resim {kimlik}"/><xdr:cNvPicPr><a:picLocks noChangeAspect="1"/></xdr:cNvPicPr></xdr:nvPicPr><xdr:blipFill><a:blip r:embed="{rid}"/><a:stretch><a:fillRect/></a:stretch></xdr:blipFill><xdr:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="{}" cy="{}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></xdr:spPr></xdr:pic>"#,
+                    c.en, c.boy
+                )
+            }
+            _ => continue,
+        };
+        let (x, y, w, h) = s.capa_kutusu(&c.capa);
+        let nokta = |etiket: &str, (sc, sx, sr, sy): (u32, f32, u32, f32)| {
+            format!(
+                "<xdr:{etiket}><xdr:col>{sc}</xdr:col><xdr:colOff>{}</xdr:colOff><xdr:row>{sr}</xdr:row><xdr:rowOff>{}</xdr:rowOff></xdr:{etiket}>",
+                (sx * EMU_PX) as i64,
+                (sy * EMU_PX) as i64
+            )
+        };
+        capalar.push_str(&format!(
+            r#"<xdr:twoCellAnchor editAs="oneCell" xmlns:xdr="{XDR}" xmlns:a="{A_NS}" xmlns:r="{R}">{}{}{govde}<xdr:clientData/></xdr:twoCellAnchor>"#,
+            nokta("from", s.nokta_capasi(x, y)),
+            nokta("to", s.nokta_capasi(x + w, y + h))
+        ));
+    }
+    let cizim = match mevcut.as_ref().and_then(|y| metin_al(d, y)) {
+        Some(x) => match x.rfind("</") {
+            Some(p) => format!("{}{capalar}{}", &x[..p], &x[p..]),
+            None => x,
+        },
+        None => {
+            sira.push(cizim_yolu.clone());
+            turler.push(format!("<Override PartName=\"/{cizim_yolu}\" ContentType=\"{CIZIM_TURU}\"/>"));
+            format!("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<xdr:wsDr xmlns:xdr=\"{XDR}\" xmlns:a=\"{A_NS}\">{capalar}</xdr:wsDr>")
+        }
+    };
+    d.insert(cizim_yolu.clone(), cizim.into_bytes());
+    iliski_ekle(d, sira, &crels, &kayitlar);
+    if mevcut.is_none() {
+        xml = oge_ekle(&xml, "drawing", &format!("<drawing xmlns:r=\"{R}\" r:id=\"rIdYztCizim\"/>"));
+        iliski_ekle(d, sira, &srels, &format!("<Relationship Id=\"rIdYztCizim\" Type=\"{R}/drawing\" Target=\"../drawings/{ca}\"/>"));
+    }
+    (xml, turler)
 }
 
 #[cfg(test)]

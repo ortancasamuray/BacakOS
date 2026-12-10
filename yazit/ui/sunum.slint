@@ -7,7 +7,7 @@
 
 import { BacakTema, BacakDugme, BacakBaslik } from "@bacak";
 import { ListView } from "std-widgets.slint";
-import { Simge, AracDugme, SekmeDugme, KucukDugme, MenuSatiri, MenuAyirac, AcilirKart, RenkDugme, Ayirac, BelgeSekmeleri } from "ortak.slint";
+import { Simge, AracDugme, SekmeDugme, KucukDugme, MenuSatiri, MenuAyirac, AcilirKart, RenkDugme, Ayirac, BelgeSekmeleri, GrafikKarti } from "ortak.slint";
 import { ZekaAraclari } from "zeka.slint";
 
 export struct SnSlayt {
@@ -419,79 +419,6 @@ component GecisKarti inherits Rectangle {
     }
 }
 
-// Grafik türü kartı (Ekle > Grafik).
-component GrafikKarti inherits Rectangle {
-    in property <int> tur;
-    in property <string> ad;
-    in property <bool> secili;
-    callback tiklandi();
-    width: 96px;
-    height: 88px;
-    border-radius: BacakTema.yaricap-kucuk;
-    background: dokunus.pressed ? BacakTema.vurgu.transparentize(55%) : root.secili ? BacakTema.vurgu.transparentize(70%) : dokunus.has-hover ? BacakTema.yuzey2 : transparent;
-    accessible-role: button;
-    accessible-label: root.ad;
-    Rectangle {
-        x: 18px;
-        y: 8px;
-        width: 60px;
-        height: 48px;
-        if root.tur == 0: HorizontalLayout {
-            alignment: center;
-            spacing: 4px;
-            for h in [0.6, 0.9, 0.45, 0.75]: Rectangle {
-                width: 10px;
-                Rectangle { y: parent.height * (1 - h); height: parent.height * h; background: #4472c4; }
-            }
-        }
-        if root.tur == 1: VerticalLayout {
-            alignment: center;
-            spacing: 4px;
-            for h in [0.6, 0.9, 0.45, 0.75]: Rectangle {
-                height: 8px;
-                Rectangle { x: 0; width: parent.width * h; background: #ed7d31; }
-            }
-        }
-        if root.tur == 2: Path {
-            width: parent.width;
-            height: parent.height;
-            viewbox-width: 60;
-            viewbox-height: 48;
-            commands: "M 2 40 L 18 22 L 32 30 L 46 10 L 58 16";
-            stroke: #70ad47;
-            stroke-width: 3px;
-            fill: transparent;
-        }
-        if root.tur == 3: Path {
-            width: parent.width;
-            height: parent.height;
-            viewbox-width: 60;
-            viewbox-height: 48;
-            commands: "M 30 24 L 30 2 A 22 22 0 1 1 9.1 30.8 Z";
-            fill: #4472c4;
-        }
-        if root.tur == 3: Path {
-            width: parent.width;
-            height: parent.height;
-            viewbox-width: 60;
-            viewbox-height: 48;
-            commands: "M 30 24 L 9.1 30.8 A 22 22 0 0 1 30 2 Z";
-            fill: #ffc000;
-        }
-    }
-    Text {
-        y: 60px;
-        height: 24px;
-        text: root.ad;
-        color: BacakTema.metin;
-        font-size: BacakTema.yazi-kucuk;
-        horizontal-alignment: center;
-    }
-    dokunus := TouchArea {
-        mouse-cursor: pointer;
-        clicked => { root.tiklandi(); }
-    }
-}
 
 // Sunum kipindeki yuvarlak düğme.
 component SunumDugmesi inherits Rectangle {

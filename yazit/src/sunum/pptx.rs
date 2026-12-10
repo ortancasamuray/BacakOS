@@ -1112,7 +1112,10 @@ impl Baglam<'_> {
             Tur::Tablo(Rc::new(Tablo { sutunlar, satirlar, kenar }))
         } else if uri.ends_with("/chart") {
             match self.grafik_oku(p, veri) {
-                Some(g) => Tur::Grafik(Rc::new(g)),
+                Some(g) => {
+                    let (dolgu, cizgi) = self.grafik_zemini(p, veri);
+                    return Some(Nesne { dolgu, cizgi, ..Nesne::yeni(Tur::Grafik(Rc::new(g)), x, y, w, h) });
+                }
                 None => {
                     self.uyarilar.push("grafik".into());
                     Tur::Bilinmeyen("Grafik — okunamadı".into())
@@ -1126,6 +1129,20 @@ impl Baglam<'_> {
             Tur::Bilinmeyen("Gömülü nesne".into())
         };
         Some(Nesne::yeni(tur, x, y, w, h))
+    }
+
+    /// Grafik alanının düz zemin rengi ve çerçevesi (`c:chartSpace/c:spPr`, yalnız RGB).
+    fn grafik_zemini(&self, p: &ParcaBaglami, veri: Node) -> Zemin {
+        let oku = || -> Option<Zemin> {
+            let rid = veri.children().find(|c| c.tag_name().name() == "chart").and_then(|c| r_kimlik(c, "id"))?;
+            let x = self.paket.metin(&p.rels.get(rid)?.0)?;
+            let d = Document::parse(&x).ok()?;
+            let sp = cocuk(d.root_element(), "spPr")?;
+            let rgb = |n: Node| cocuk(n, "solidFill").and_then(|f| cocuk(f, "srgbClr")).and_then(|c| c.attribute("val")).and_then(|v| u32::from_str_radix(v, 16).ok());
+            let cizgi = cocuk(sp, "ln").and_then(|ln| rgb(ln).map(|r| (r, sayi::<i64>(ln, "w").unwrap_or(9525))));
+            Some((rgb(sp), cizgi))
+        };
+        oku().unwrap_or((None, None))
     }
 
     fn grafik_oku(&mut self, p: &ParcaBaglami, veri: Node) -> Option<Grafik> {
@@ -1781,6 +1798,9 @@ impl Medya {
     }
 }
 
+/// Grafik zemini: dolgu ve (çizgi rengi, kalınlık EMU).
+type Zemin = (Option<u32>, Option<(u32, i64)>);
+
 /// Bir slaydın ilişkisi: (kimlik, tür, hedef).
 type Iliski = (String, String, String);
 
@@ -1797,24 +1817,42 @@ fn yazi_ozellikleri(boy: u32, renk: u32, kalin: bool) -> String {
 }
 
 /// `c:chartSpace` belgesi (veriler önbellekte; düzenleme için gömülü kitaba başvurur).
-fn grafik_xml(g: &Grafik) -> String {
+/// Grafiğin hücre başvuruları (hesap tablosundaki grafik için).
+pub struct GrafikKaynak {
+    pub kategori: Option<String>,
+    /// Seri adı hücresi (yoksa ad düz yazılır) ve değer aralığı.
+    pub seriler: Vec<(Option<String>, String)>,
+}
+
+pub fn grafik_xml(g: &Grafik, kaynak: Option<&GrafikKaynak>) -> String {
     let n = g.kategoriler.len();
     let srgb = |r: u32| format!(r#"<a:srgbClr val="{r:06X}"/>"#);
-    let kategori = {
-        let mut s = format!(r#"<c:cat><c:strRef><c:f>Sayfa1!$A$2:$A${}</c:f><c:strCache><c:ptCount val="{n}"/>"#, n + 1);
+    let kategori_ref = match kaynak {
+        Some(k) => k.kategori.clone(),
+        None => Some(format!("Sayfa1!$A$2:$A${}", n + 1)),
+    };
+    let kategori = if let Some(f) = kategori_ref {
+        let mut s = format!(r#"<c:cat><c:strRef><c:f>{}</c:f><c:strCache><c:ptCount val="{n}"/>"#, kac(&f));
         for (i, k) in g.kategoriler.iter().enumerate() {
             s.push_str(&format!(r#"<c:pt idx="{i}"><c:v>{}</c:v></c:pt>"#, kac(k)));
         }
         s.push_str("</c:strCache></c:strRef></c:cat>");
         s
+    } else {
+        String::new()
     };
     let mut seriler = String::new();
     for (si, sr) in g.seriler.iter().enumerate() {
         let h = sutun_harfi(si + 1);
-        seriler.push_str(&format!(
-            r#"<c:ser><c:idx val="{si}"/><c:order val="{si}"/><c:tx><c:strRef><c:f>Sayfa1!${h}$1</c:f><c:strCache><c:ptCount val="1"/><c:pt idx="0"><c:v>{}</c:v></c:pt></c:strCache></c:strRef></c:tx>"#,
-            kac(&sr.ad)
-        ));
+        let (ad_ref, deger_ref) = match kaynak {
+            Some(k) => k.seriler.get(si).cloned().unwrap_or((None, String::new())),
+            None => (Some(format!("Sayfa1!${h}$1")), format!("Sayfa1!${h}$2:${h}${}", n + 1)),
+        };
+        let tx = match ad_ref {
+            Some(f) => format!(r#"<c:strRef><c:f>{}</c:f><c:strCache><c:ptCount val="1"/><c:pt idx="0"><c:v>{}</c:v></c:pt></c:strCache></c:strRef>"#, kac(&f), kac(&sr.ad)),
+            None => format!("<c:v>{}</c:v>", kac(&sr.ad)),
+        };
+        seriler.push_str(&format!(r#"<c:ser><c:idx val="{si}"/><c:order val="{si}"/><c:tx>{tx}</c:tx>"#));
         match g.tur {
             GrafikTur::Cizgi => seriler.push_str(&format!(
                 r#"<c:spPr><a:ln w="28575" cap="rnd"><a:solidFill>{0}</a:solidFill><a:round/></a:ln></c:spPr><c:marker><c:symbol val="circle"/><c:size val="5"/><c:spPr><a:solidFill>{0}</a:solidFill><a:ln><a:noFill/></a:ln></c:spPr></c:marker>"#,
@@ -1831,7 +1869,7 @@ fn grafik_xml(g: &Grafik) -> String {
             _ => seriler.push_str(&format!(r#"<c:spPr><a:solidFill>{}</a:solidFill></c:spPr><c:invertIfNegative val="0"/>"#, srgb(sr.renk))),
         }
         seriler.push_str(&kategori);
-        seriler.push_str(&format!(r#"<c:val><c:numRef><c:f>Sayfa1!${h}$2:${h}${}</c:f><c:numCache><c:formatCode>General</c:formatCode><c:ptCount val="{n}"/>"#, n + 1));
+        seriler.push_str(&format!(r#"<c:val><c:numRef><c:f>{}</c:f><c:numCache><c:formatCode>General</c:formatCode><c:ptCount val="{n}"/>"#, kac(&deger_ref)));
         for (i, v) in sr.degerler.iter().enumerate().take(n) {
             seriler.push_str(&format!(r#"<c:pt idx="{i}"><c:v>{v}</c:v></c:pt>"#));
         }
@@ -1869,8 +1907,15 @@ fn grafik_xml(g: &Grafik) -> String {
     };
     let gosterge = if g.gosterge { format!(r#"<c:legend><c:legendPos val="b"/><c:overlay val="0"/>{}</c:legend>"#, yazi_ozellikleri(1200, g.yazi_rengi, false)) } else { String::new() };
     format!(
-        r#"{XML_BAS}<c:chartSpace xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><c:date1904 val="0"/><c:lang val="tr-TR"/><c:roundedCorners val="0"/><c:chart>{baslik}<c:plotArea><c:layout/>{govde}<c:spPr><a:noFill/><a:ln><a:noFill/></a:ln></c:spPr></c:plotArea>{gosterge}<c:plotVisOnly val="1"/><c:dispBlanksAs val="gap"/></c:chart><c:spPr><a:noFill/><a:ln><a:noFill/></a:ln></c:spPr>{}<c:externalData r:id="rId1"><c:autoUpdate val="0"/></c:externalData></c:chartSpace>"#,
-        yazi_ozellikleri(1200, g.yazi_rengi, false)
+        r#"{XML_BAS}<c:chartSpace xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><c:date1904 val="0"/><c:lang val="tr-TR"/><c:roundedCorners val="0"/><c:chart>{baslik}<c:plotArea><c:layout/>{govde}<c:spPr><a:noFill/><a:ln><a:noFill/></a:ln></c:spPr></c:plotArea>{gosterge}<c:plotVisOnly val="1"/><c:dispBlanksAs val="gap"/></c:chart>{}{}{}</c:chartSpace>"#,
+        // Hesap tablosundaki grafik beyaz zeminli ve ince çerçeveli.
+        if kaynak.is_some() {
+            r#"<c:spPr><a:solidFill><a:srgbClr val="FFFFFF"/></a:solidFill><a:ln w="9525"><a:solidFill><a:srgbClr val="D9D9D9"/></a:solidFill></a:ln></c:spPr>"#
+        } else {
+            r#"<c:spPr><a:noFill/><a:ln><a:noFill/></a:ln></c:spPr>"#
+        },
+        yazi_ozellikleri(1200, g.yazi_rengi, false),
+        if kaynak.is_some() { "" } else { r#"<c:externalData r:id="rId1"><c:autoUpdate val="0"/></c:externalData>"# }
     )
 }
 
@@ -2364,7 +2409,7 @@ pub fn yaz<W: Write + Seek>(sun: &Sunum, w: W) -> Result<Vec<String>, String> {
     }
     for (i, g) in grafikler.iter().enumerate() {
         let no = i + 1;
-        koy(&mut z, &format!("ppt/charts/chart{no}.xml"), grafik_xml(g).as_bytes())?;
+        koy(&mut z, &format!("ppt/charts/chart{no}.xml"), grafik_xml(g, None).as_bytes())?;
         koy(&mut z, &format!("ppt/embeddings/Microsoft_Excel_Worksheet{no}.xlsx"), &grafik_kitabi(g))?;
         koy(
             &mut z,

@@ -426,6 +426,13 @@ impl Sayfa {
         k
     }
 
+    /// Piksel noktanın çapası: (sütun, sütun içi px, satır, satır içi px).
+    pub fn nokta_capasi(&self, x: f32, y: f32) -> (u32, f32, u32, f32) {
+        let c = konumdaki(x, SUTUN_ENI, &self.sutun_en, AZAMI_SUTUN);
+        let r = konumdaki(y, SATIR_BOYU, &self.satir_boy, AZAMI_SATIR);
+        (c, (x - self.sutun_x(c)).max(0.0), r, (y - self.satir_y(r)).max(0.0))
+    }
+
     pub fn sutun_eni(&self, c: u32) -> f32 {
         self.sutun_en.get(&c).copied().unwrap_or(SUTUN_ENI)
     }
@@ -494,6 +501,16 @@ pub struct Cizim {
     pub nesneler: Rc<Vec<crate::sunum::model::Nesne>>,
     /// Tıklanınca gidilecek yer ("#Sayfa!A1" ya da URL).
     pub baglanti: Option<Rc<str>>,
+    /// Yazıt'ta eklendi (kaydederken yeni çizim parçası yazılır); dosyadan gelenler `None`.
+    pub yeni: Option<YeniCizim>,
+}
+
+/// Yazıt'ta eklenen çizimin kaynağı.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum YeniCizim {
+    /// Hücrelerden grafik: veri aralığı, ilk satır seri adı mı, ilk sütun kategori mi.
+    Grafik { veri: Aralik, baslikli: bool, kategorili: bool },
+    Resim,
 }
 
 impl Sayfa {

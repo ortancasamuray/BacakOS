@@ -764,6 +764,16 @@ fn nesne_ciz(t: &mut Tuval, n: &Nesne, k: f64, sec: &Secenek, yazi_gizli: bool) 
             return;
         }
         Tur::Grafik(gr) => {
+            // Grafik alanının zemini ve çerçevesi (hesap tablosundaki grafikte beyaz).
+            if let Some(d) = n.dolgu {
+                t.dikdortgen(x, y, w, h, d, 255);
+            }
+            if let Some((r, _)) = n.cizgi {
+                t.dikdortgen(x, y, w, 1.0, r, 255);
+                t.dikdortgen(x, y + h - 1.0, w, 1.0, r, 255);
+                t.dikdortgen(x, y, 1.0, h, r, 255);
+                t.dikdortgen(x + w - 1.0, y, 1.0, h, r, 255);
+            }
             grafik_ciz(t, gr, x, y, w, h, k);
             return;
         }

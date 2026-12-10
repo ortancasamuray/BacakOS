@@ -7,7 +7,7 @@
 
 import { BacakTema, BacakDugme, BacakBaslik, BacakMetin } from "@bacak";
 import { ListView } from "std-widgets.slint";
-import { Simge, AracDugme, SekmeDugme, KucukDugme, MenuSatiri, MenuAyirac, AcilirKart, RenkDugme, Ayirac, BelgeSekmeleri } from "ortak.slint";
+import { Simge, AracDugme, SekmeDugme, KucukDugme, MenuSatiri, MenuAyirac, AcilirKart, RenkDugme, Ayirac, BelgeSekmeleri, GrafikKarti } from "ortak.slint";
 import { ZekaAraclari } from "zeka.slint";
 
 export struct HtHucre {
@@ -117,6 +117,8 @@ export global Tablo {
     in property <[HtSecenek]> suzgec-ogeler;
     in property <string> suzgec-baslik;
     in property <bool> suzgec-tumu;
+    // Seçili (eklenmiş) grafik ya da resim; w = 0 ise yok.
+    in property <HtKutu> cizim-secim;
     in property <[HtBaslik]> sutunlar;
     in property <[HtBaslik]> satirlar;
     in property <length> icerik-en: 2000px;
@@ -203,6 +205,7 @@ export global Tablo {
     callback sayfa-sec(int);
     callback liste-sec(int);
     callback suzgec-ac(int);
+    callback grafik-ekle(int);
     callback suzgec-isaret(int);
     callback suzgec-hepsi();
     callback suzgec-tamam();
@@ -531,6 +534,7 @@ export component HesapTablosu inherits Rectangle {
                 padding-top: 3px;
                 spacing: 2px;
                 SekmeDugme { metin: "Ana Sayfa"; secili: Tablo.sekme == 0; tiklandi => { Tablo.sekme = 0; } }
+                SekmeDugme { metin: "Ekle"; secili: Tablo.sekme == 5; tiklandi => { Tablo.sekme = 5; } }
                 SekmeDugme { metin: "Formüller"; secili: Tablo.sekme == 1; tiklandi => { Tablo.sekme = 1; } }
                 SekmeDugme { metin: "Görünüm"; secili: Tablo.sekme == 2; tiklandi => { Tablo.sekme = 2; } }
                 SekmeDugme { metin: "Veri"; secili: Tablo.sekme == 4; tiklandi => { Tablo.sekme = 4; } }
@@ -551,7 +555,7 @@ export component HesapTablosu inherits Rectangle {
         arac-kaydir := Flickable {
             y: root.belge-boy + root.sekme-boy;
             height: parent.height - root.belge-boy - root.sekme-boy;
-            content-width: max(self.width, Tablo.sekme == 0 ? ana-araclar.preferred-width : Tablo.sekme == 1 ? formul-araclar.preferred-width : Tablo.sekme == 2 ? gorunum-araclar.preferred-width : Tablo.sekme == 4 ? veri-araclar.preferred-width : zeka-araclar.preferred-width);
+            content-width: max(self.width, Tablo.sekme == 0 ? ana-araclar.preferred-width : Tablo.sekme == 1 ? formul-araclar.preferred-width : Tablo.sekme == 2 ? gorunum-araclar.preferred-width : Tablo.sekme == 4 ? veri-araclar.preferred-width : Tablo.sekme == 5 ? ekle-araclar.preferred-width : zeka-araclar.preferred-width);
             content-height: self.height;
             TouchArea {
                 width: arac-kaydir.content-width;
@@ -635,6 +639,21 @@ export component HesapTablosu inherits Rectangle {
 
                 // ------------------------------------ Görünüm
                 zeka-araclar := ZekaAraclari { visible: Tablo.sekme == 3; bolum: 1; }
+
+                // ------------------------------------ Ekle
+                ekle-araclar := HorizontalLayout {
+                    visible: Tablo.sekme == 5;
+                    padding-left: BacakTema.bosluk;
+                    padding-right: BacakTema.bosluk;
+                    padding-top: 5px;
+                    padding-bottom: 5px;
+                    spacing: 2px;
+                    alignment: start;
+                    grafik-dugme := AracDugme { simge: Simge.grafik; metin: "Grafik ▾"; ipucu: "Seçili verilerden grafik"; tiklandi => { grafik-menu.show(); } }
+                    AracDugme { simge: Simge.resim; metin: "Resim"; ipucu: "Dosyadan resim ekle"; tiklandi => { Tablo.komut("resim"); } }
+                    Ayirac { }
+                    AracDugme { simge: Simge.cizim-sil; metin: "Çizimi sil"; ipucu: "Seçili grafiği ya da resmi sil (Delete)"; tiklandi => { Tablo.komut("cizim-sil"); } }
+                }
 
                 // ------------------------------------ Veri
                 veri-araclar := HorizontalLayout {
@@ -1012,6 +1031,17 @@ export component HesapTablosu inherits Rectangle {
                             liste-menu.show();
                         }
                     }
+                }
+
+                // Seçili çizim
+                if Tablo.cizim-secim.w > 0: Rectangle {
+                    x: Tablo.cizim-secim.x - 2px;
+                    y: Tablo.cizim-secim.y - 2px;
+                    width: Tablo.cizim-secim.w + 4px;
+                    height: Tablo.cizim-secim.h + 4px;
+                    border-width: 2px;
+                    border-color: Tablo.cizim-secim.renk;
+                    background: transparent;
                 }
 
                 // Süzgeç düğmeleri (başlık satırı)
@@ -1441,6 +1471,23 @@ export component HesapTablosu inherits Rectangle {
                             izgara-odak.focus();
                         }
                     }
+                }
+            }
+        }
+    }
+
+    grafik-menu := PopupWindow {
+        width: 4 * 96px + 16px;
+        height: 88px + 16px;
+        x: max(4px, min(grafik-dugme.absolute-position.x - root.absolute-position.x, root.width - self.width - 4px));
+        y: grafik-dugme.absolute-position.y - root.absolute-position.y + grafik-dugme.height + 4px;
+        AcilirKart {
+            HorizontalLayout {
+                padding: 8px;
+                for t[i] in ["Sütun", "Çubuk", "Çizgi", "Pasta"]: GrafikKarti {
+                    tur: i;
+                    ad: t;
+                    tiklandi => { Tablo.grafik-ekle(i); grafik-menu.close(); }
                 }
             }
         }
