@@ -80,6 +80,22 @@ export struct HtBaslik {
     sabit: bool,
 }
 
+// Süzgeç başlığındaki ▾ düğmesi (içerik pikseli).
+export struct HtSuzDugme {
+    x: length,
+    y: length,
+    w: length,
+    h: length,
+    sutun: int,
+    // Sütunda süzgeç koşulu var.
+    etkin: bool,
+}
+
+export struct HtSecenek {
+    metin: string,
+    secili: bool,
+}
+
 export struct HtIslev {
     ad: string,
     aciklama: string,
@@ -97,6 +113,10 @@ export global Tablo {
     // Doğrulama listesi: etkin hücredeki açılır düğme (w = 0 yok) ve değerler.
     in property <HtKutu> liste-dugme;
     in property <[string]> liste;
+    in property <[HtSuzDugme]> suzgec-dugmeler;
+    in property <[HtSecenek]> suzgec-ogeler;
+    in property <string> suzgec-baslik;
+    in property <bool> suzgec-tumu;
     in property <[HtBaslik]> sutunlar;
     in property <[HtBaslik]> satirlar;
     in property <length> icerik-en: 2000px;
@@ -182,6 +202,11 @@ export global Tablo {
     callback yapistir(string);
     callback sayfa-sec(int);
     callback liste-sec(int);
+    callback suzgec-ac(int);
+    callback suzgec-isaret(int);
+    callback suzgec-hepsi();
+    callback suzgec-tamam();
+    callback suzgec-sirala(bool);
     callback sayfa-ekle();
     callback sayfa-adlandir(int, string);
     callback sayfa-sil(int);
@@ -508,6 +533,7 @@ export component HesapTablosu inherits Rectangle {
                 SekmeDugme { metin: "Ana Sayfa"; secili: Tablo.sekme == 0; tiklandi => { Tablo.sekme = 0; } }
                 SekmeDugme { metin: "Formüller"; secili: Tablo.sekme == 1; tiklandi => { Tablo.sekme = 1; } }
                 SekmeDugme { metin: "Görünüm"; secili: Tablo.sekme == 2; tiklandi => { Tablo.sekme = 2; } }
+                SekmeDugme { metin: "Veri"; secili: Tablo.sekme == 4; tiklandi => { Tablo.sekme = 4; } }
                 SekmeDugme { metin: "Yapay Zekâ"; secili: Tablo.sekme == 3; tiklandi => { Tablo.sekme = 3; } }
                 Rectangle { horizontal-stretch: 1; }
                 KucukDugme { simge: Simge.kaydet; ipucu: "Kaydet (Ctrl+S)"; tiklandi => { Tablo.kaydet(); } }
@@ -525,7 +551,7 @@ export component HesapTablosu inherits Rectangle {
         arac-kaydir := Flickable {
             y: root.belge-boy + root.sekme-boy;
             height: parent.height - root.belge-boy - root.sekme-boy;
-            content-width: max(self.width, Tablo.sekme == 0 ? ana-araclar.preferred-width : Tablo.sekme == 1 ? formul-araclar.preferred-width : Tablo.sekme == 2 ? gorunum-araclar.preferred-width : zeka-araclar.preferred-width);
+            content-width: max(self.width, Tablo.sekme == 0 ? ana-araclar.preferred-width : Tablo.sekme == 1 ? formul-araclar.preferred-width : Tablo.sekme == 2 ? gorunum-araclar.preferred-width : Tablo.sekme == 4 ? veri-araclar.preferred-width : zeka-araclar.preferred-width);
             content-height: self.height;
             TouchArea {
                 width: arac-kaydir.content-width;
@@ -609,6 +635,27 @@ export component HesapTablosu inherits Rectangle {
 
                 // ------------------------------------ Görünüm
                 zeka-araclar := ZekaAraclari { visible: Tablo.sekme == 3; bolum: 1; }
+
+                // ------------------------------------ Veri
+                veri-araclar := HorizontalLayout {
+                    visible: Tablo.sekme == 4;
+                    padding-left: BacakTema.bosluk;
+                    padding-right: BacakTema.bosluk;
+                    padding-top: 5px;
+                    padding-bottom: 5px;
+                    spacing: 2px;
+                    alignment: start;
+                    AracDugme { simge: Simge.sirala-az; metin: "A → Z"; ipucu: "Artan sırala"; tiklandi => { Tablo.komut("sirala-az"); } }
+                    AracDugme { simge: Simge.sirala-za; metin: "Z → A"; ipucu: "Azalan sırala"; tiklandi => { Tablo.komut("sirala-za"); } }
+                    Ayirac { }
+                    AracDugme { simge: Simge.suz; metin: "Süz"; ipucu: "Başlık satırına süzgeç düğmeleri koy / kaldır"; secili: Tablo.suzgec-dugmeler.length > 0; tiklandi => { Tablo.komut("suz"); } }
+                    AracDugme { simge: Simge.suz-temizle; metin: "Süzgeci temizle"; ipucu: "Tüm satırları yeniden göster"; tiklandi => { Tablo.komut("suzgec-temizle"); } }
+                    Ayirac { }
+                    AracDugme { simge: Simge.gizle; metin: "Satırları gizle"; tiklandi => { Tablo.komut("satir-gizle"); } }
+                    AracDugme { simge: Simge.goster; metin: "Satırları göster"; ipucu: "Seçimdeki gizli satırları aç"; tiklandi => { Tablo.komut("satir-goster"); } }
+                    AracDugme { simge: Simge.gizle; metin: "Sütunları gizle"; tiklandi => { Tablo.komut("sutun-gizle"); } }
+                    AracDugme { simge: Simge.goster; metin: "Sütunları göster"; ipucu: "Seçimdeki gizli sütunları aç"; tiklandi => { Tablo.komut("sutun-goster"); } }
+                }
                 gorunum-araclar := HorizontalLayout {
                     visible: Tablo.sekme == 2;
                     padding-left: BacakTema.bosluk;
@@ -963,6 +1010,32 @@ export component HesapTablosu inherits Rectangle {
                             root.liste-x = self.absolute-position.x - root.absolute-position.x + self.width;
                             root.liste-y = self.absolute-position.y - root.absolute-position.y + self.height;
                             liste-menu.show();
+                        }
+                    }
+                }
+
+                // Süzgeç düğmeleri (başlık satırı)
+                for d in Tablo.suzgec-dugmeler: Rectangle {
+                    x: d.x;
+                    y: d.y;
+                    width: d.w;
+                    height: d.h;
+                    background: suz-dokunus.pressed ? #d0d7e2 : d.etkin ? #dbeafe : #f3f4f6;
+                    border-width: 1px;
+                    border-color: d.etkin ? #1f7ae0 : #9aa3ae;
+                    border-radius: 2px;
+                    Image {
+                        width: parent.width * 0.75;
+                        height: parent.height * 0.75;
+                        source: d.etkin ? Simge.suz : Simge.asagi-ok;
+                        colorize: d.etkin ? #1f7ae0 : #374151;
+                    }
+                    suz-dokunus := TouchArea {
+                        clicked => {
+                            Tablo.suzgec-ac(d.sutun);
+                            root.liste-x = self.absolute-position.x - root.absolute-position.x + self.width;
+                            root.liste-y = self.absolute-position.y - root.absolute-position.y + self.height;
+                            suzgec-menu.show();
                         }
                     }
                 }
@@ -1368,6 +1441,49 @@ export component HesapTablosu inherits Rectangle {
                             izgara-odak.focus();
                         }
                     }
+                }
+            }
+        }
+    }
+
+    suzgec-menu := PopupWindow {
+        width: 300px;
+        height: min(Tablo.suzgec-ogeler.length * 44px, 300px) + 2 * 48px + 44px + 9px + 64px + 16px;
+        x: max(4px, min(root.liste-x - self.width, root.width - self.width - 4px));
+        y: root.liste-y + self.height + 4px > root.height ? max(4px, root.height - self.height - 4px) : root.liste-y + 2px;
+        close-policy: close-on-click-outside;
+        AcilirKart {
+            VerticalLayout {
+                padding: 8px;
+                spacing: 0px;
+                MenuSatiri { simge: Simge.sirala-az; metin: "A → Z sırala"; tiklandi => { Tablo.suzgec-sirala(true); suzgec-menu.close(); } }
+                MenuSatiri { simge: Simge.sirala-za; metin: "Z → A sırala"; tiklandi => { Tablo.suzgec-sirala(false); suzgec-menu.close(); } }
+                MenuAyirac { }
+                Rectangle {
+                    height: 44px;
+                    background: tumu-dokunus.has-hover ? BacakTema.yuzey2 : transparent;
+                    border-radius: 6px;
+                    Image { x: 12px; width: 22px; height: 22px; source: Tablo.suzgec-tumu ? Simge.onay : Simge.kutu-bos; colorize: BacakTema.metin; }
+                    Text { x: 46px; text: "(Tümünü seç)"; color: BacakTema.metin; vertical-alignment: center; font-weight: 600; }
+                    tumu-dokunus := TouchArea { clicked => { Tablo.suzgec-hepsi(); } }
+                }
+                ListView {
+                    height: min(Tablo.suzgec-ogeler.length * 44px, 300px);
+                    for o[i] in Tablo.suzgec-ogeler: Rectangle {
+                        height: 44px;
+                        background: oge-dokunus.has-hover ? BacakTema.yuzey2 : transparent;
+                        border-radius: 6px;
+                        Image { x: 12px; width: 22px; height: 22px; source: o.secili ? Simge.onay : Simge.kutu-bos; colorize: BacakTema.metin; }
+                        Text { x: 46px; width: parent.width - 54px; text: o.metin; color: BacakTema.metin; vertical-alignment: center; overflow: elide; }
+                        oge-dokunus := TouchArea { clicked => { Tablo.suzgec-isaret(i); } }
+                    }
+                }
+                HorizontalLayout {
+                    padding-top: 12px;
+                    spacing: 8px;
+                    alignment: end;
+                    BacakDugme { metin: "Vazgeç"; tiklandi => { suzgec-menu.close(); } }
+                    BacakDugme { metin: "Tamam"; birincil: true; tiklandi => { Tablo.suzgec-tamam(); suzgec-menu.close(); izgara-odak.focus(); } }
                 }
             }
         }

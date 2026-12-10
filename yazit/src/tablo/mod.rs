@@ -11,6 +11,7 @@ pub mod hesap;
 pub mod katman;
 pub mod kosul;
 pub mod model;
+mod suzgec;
 pub mod xlsx;
 
 use std::cell::RefCell;
@@ -615,7 +616,7 @@ fn secimi_goster(ui: &Uygulama) {
         let mut x = s.sutun_x(c0) * o;
         for c in c0..=c1 {
             let w = s.sutun_eni(c) * o;
-            if c >= dx {
+            if c >= dx && w > 0.0 {
                 sutunlar.push(HtBaslik { konum: x, boy: w, ad: sutun_adi(c).into(), secili: (sec.bas.sutun..=sec.son.sutun).contains(&c), sabit: false });
             }
             x += w;
@@ -631,7 +632,7 @@ fn secimi_goster(ui: &Uygulama) {
         let mut y = s.satir_y(r0) * o;
         for r in r0..=r1 {
             let w = s.satir_boyu(r) * o;
-            if r >= dy {
+            if r >= dy && w > 0.0 {
                 satirlar.push(HtBaslik { konum: y, boy: w, ad: (r + 1).to_string().into(), secili: (sec.bas.satir..=sec.son.satir).contains(&r), sabit: false });
             }
             y += w;
@@ -740,6 +741,7 @@ fn secimi_goster(ui: &Uygulama) {
             g.set_liste(model(Vec::new()));
         }
     }
+    g.set_suzgec_dugmeler(model(hal(|h| suzgec::dugmeler(h))));
 }
 
 /// Etkin hücrenin doğrulama listesi (açılır listesi olan bir "list" kuralı varsa).
@@ -1369,6 +1371,11 @@ fn komut(ui: &Uygulama, k: &str) {
             oto_toplam(ui, deger);
             return;
         }
+        "suz" => return suzgec::ac_kapat(ui),
+        "suzgec-temizle" => return suzgec::temizle(ui),
+        "satir-gizle" | "satir-goster" | "sutun-gizle" | "sutun-goster" => {
+            return suzgec::gizle(ui, ad.starts_with("satir"), ad.ends_with("goster"));
+        }
         _ => {}
     }
     // Buradan sonrası kitabı değiştirir.
@@ -1770,6 +1777,14 @@ fn sirala(artan: bool) -> Result<(), String> {
         } else {
             (sec, false)
         };
+        let anahtar = h.imlec.sutun;
+        sirala_alan(h, alan, baslikli, anahtar, artan)
+    })
+}
+
+/// Aralığın satırlarını `anahtar` sütununa göre sıralar (`baslikli`: ilk satır kalır).
+fn sirala_alan(h: &mut Hal, alan: Aralik, baslikli: bool, anahtar: u32, artan: bool) -> Result<(), String> {
+    {
         if h.sayfa().birlesik.iter().any(|m| m.kesisir(&alan)) {
             return Err("Birleştirilmiş hücre içeren aralık sıralanamaz.".to_string());
         }
@@ -1777,7 +1792,7 @@ fn sirala(artan: bool) -> Result<(), String> {
         if bas > alan.son.satir {
             return Ok(());
         }
-        let anahtar = h.imlec.sutun.clamp(alan.bas.sutun, alan.son.sutun);
+        let anahtar = anahtar.clamp(alan.bas.sutun, alan.son.sutun);
         let si = h.kitap.etkin;
         let mut satirlar: Vec<(u32, Deger)> = (bas..=alan.son.satir).map(|r| (r, h.kitap.deger(si, Adres::yeni(r, anahtar)))).collect();
         satirlar.sort_by(|a, b| match (&a.1, &b.1) {
@@ -1809,7 +1824,7 @@ fn sirala(artan: bool) -> Result<(), String> {
         s.hucreler.extend(yeni);
         s.degisti();
         Ok(())
-    })
+    }
 }
 
 /// Türkçe ay ve gün adları (seri doldurma).
@@ -2821,6 +2836,11 @@ pub fn kur(ui: &Uygulama) {
     bagla!(on_yapistir, |ui, m: SharedString| yapistir(&ui, &m));
     bagla!(on_sayfa_sec, |ui, i: i32| sayfa_sec(&ui, i.max(0) as usize));
     bagla!(on_liste_sec, |ui, i: i32| liste_sec(&ui, i.max(0) as usize));
+    bagla!(on_suzgec_ac, |ui, c: i32| suzgec::pencere_ac(&ui, c.max(0) as u32));
+    bagla!(on_suzgec_isaret, |ui, i: i32| suzgec::isaretle(&ui, i.max(0) as usize));
+    bagla!(on_suzgec_hepsi, |ui| suzgec::tumunu_isaretle(&ui));
+    bagla!(on_suzgec_tamam, |ui| suzgec::tamam(&ui));
+    bagla!(on_suzgec_sirala, |ui, artan: bool| suzgec::sirala(&ui, artan));
     bagla!(on_sayfa_ekle, |ui| sayfa_ekle(&ui));
     bagla!(on_sayfa_adlandir, |ui, i: i32, ad: SharedString| sayfa_adlandir(&ui, i.max(0) as usize, &ad));
     bagla!(on_sayfa_sil, |ui, i: i32| sayfa_sil(&ui, i.max(0) as usize));

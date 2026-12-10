@@ -10,7 +10,7 @@ use super::formul;
 use super::gorunus;
 use super::model::{Adres, Aralik, Capa, Cizim, Deger, Dikey, Dogrulama, Fark, Hata, Hucre, Icerik, Kenar, Kenarlar, Kitap, KosulTuru, Kosullu, OzelDolgu, OzgunPaket, OzgunSayfa, Sayfa, Stil, Yatay, DESENLER, SATIR_BOYU, SUTUN_ENI};
 
-const ANA: &str = "http://schemas.openxmlformats.org/spreadsheetml/2006/main";
+pub const ANA: &str = "http://schemas.openxmlformats.org/spreadsheetml/2006/main";
 const R: &str = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
 
 pub type Sonuc<T> = Result<T, String>;
@@ -708,6 +708,10 @@ fn sayfa_oku(x: &str, ad: &str, yol: &str, o: &Ortam, uyarilar: &mut Vec<String>
             }
         }
     }
+    // Otomatik süzgeç
+    if let Some(af) = ana(kok, "autoFilter") {
+        s.suzgec = super::suzgec::oku(af, x);
+    }
     // Çizimler
     if let Some(cz) = ana(kok, "drawing").and_then(r_id).and_then(|r| rels.get(r)) {
         for c in o.cizim.cizimler(&cz.0, uyarilar) {
@@ -1255,6 +1259,7 @@ fn sayfa_yaz(k: &Kitap, si: usize, xf: &[u32], metinler: &mut Metinler) -> Strin
     o.push_str("<sheetFormatPr defaultRowHeight=\"15\"/>");
     o.push_str(&cols_xml(s, xf));
     o.push_str(&sheetdata_xml(k, si, xf, metinler));
+    o.push_str(&super::suzgec::xml(s));
     o.push_str(&merge_xml(s));
     o.push_str("<pageMargins left=\"0.7\" right=\"0.7\" top=\"0.75\" bottom=\"0.75\" header=\"0.3\" footer=\"0.3\"/></worksheet>");
     o
@@ -1301,6 +1306,7 @@ fn sayfa_yamala(k: &Kitap, si: usize, xml: &str, xf: &[u32], metinler: &mut Meti
     koy("dimension", dimension(s));
     koy("cols", cols_xml(s, xf));
     koy("sheetData", sheetdata_xml(k, si, xf, metinler));
+    koy("autoFilter", super::suzgec::xml(s));
     koy("mergeCells", merge_xml(s));
     // Sekme rengi
     if let Some(pr) = bul("sheetPr") {

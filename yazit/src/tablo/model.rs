@@ -349,6 +349,8 @@ pub struct Sayfa {
     pub dogrulama: Vec<Dogrulama>,
     /// Hücre köprüleri: adres → hedef ("#Sayfa!A1" ya da URL).
     pub kopruler: HashMap<Adres, Rc<str>>,
+    /// Otomatik süzgeç (başlık satırındaki ▾ düğmeleri).
+    pub suzgec: Option<Suzgec>,
     /// Okunan dosyadaki özgün parça (kaydederken korunacak bölümler için).
     pub ozgun: Option<Rc<OzgunSayfa>>,
     /// Kullanılan alanın sağ alt köşesi (önbellek; `None` boş sayfa).
@@ -375,6 +377,7 @@ impl Sayfa {
             kosullu: Vec::new(),
             dogrulama: Vec::new(),
             kopruler: HashMap::new(),
+            suzgec: None,
             ozgun: None,
             kullanilan: RefCell::new(None),
         }
@@ -569,6 +572,18 @@ pub struct Dogrulama {
 }
 
 /// Okunan sayfanın özgün XML'i ve parça yolu.
+/// Otomatik süzgeç: alanın ilk satırı başlıktır.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Suzgec {
+    pub alan: Aralik,
+    /// Sütun ofseti → görünmesine izin verilen değerler (görünen metin; "" boş).
+    pub sutunlar: BTreeMap<u32, Vec<String>>,
+    /// Anlaşılmayan sütun koşulları (özel, ilk 10, renk…): ham `filterColumn`.
+    pub diger: BTreeMap<u32, String>,
+    /// Süzgecin gizlediği satırların önceki özel boyları.
+    pub eski_boy: BTreeMap<u32, f32>,
+}
+
 #[derive(Debug)]
 pub struct OzgunSayfa {
     pub yol: String,
