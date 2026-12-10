@@ -56,6 +56,14 @@ impl Kitap {
         Hesap { kitap: self, sayfa, hucre }.skaler(e)
     }
 
+    /// İfade bir aralık başvurusuysa (sayfa, aralık).
+    pub fn ifade_araligi(&self, sayfa: usize, e: &Ifade) -> Option<(usize, Aralik)> {
+        match (Hesap { kitap: self, sayfa, hucre: Adres::default() }).arg(e) {
+            Arg::A(s, a) => Some((s, a)),
+            _ => None,
+        }
+    }
+
     /// İfadenin değerleri düz liste olarak (aralık ya da dizi; doğrulama listesi).
     pub fn ifade_listesi(&self, sayfa: usize, hucre: Adres, e: &Ifade) -> Vec<Deger> {
         let h = Hesap { kitap: self, sayfa, hucre };
@@ -450,7 +458,17 @@ impl<'a> Hesap<'a> {
             Ifade::Metin(m) => Arg::D(Deger::Metin(m.clone())),
             Ifade::Mantik(b) => Arg::D(Deger::Mantik(*b)),
             Ifade::Hata(h) => Arg::D(Deger::Hata(*h)),
-            Ifade::Ad(_) => Arg::D(Deger::Hata(Hata::Ad)),
+            Ifade::Ad(ad) => {
+                let Some(e) = self.kitap.ad_bul(ad, self.sayfa).and_then(|t| t.ifade.clone()) else { return Arg::D(Deger::Hata(Hata::Ad)) };
+                let derinlik = DERINLIK.with(|d| d.get());
+                if derinlik > 64 + AZAMI_DERINLIK {
+                    return Arg::D(Deger::Hata(Hata::Dongu));
+                }
+                DERINLIK.with(|d| d.set(derinlik + 20));
+                let a = self.arg(&e);
+                DERINLIK.with(|d| d.set(derinlik));
+                a
+            }
         }
     }
 

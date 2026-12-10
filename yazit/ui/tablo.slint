@@ -91,6 +91,12 @@ export struct HtSuzDugme {
     etkin: bool,
 }
 
+export struct HtAd {
+    ad: string,
+    kapsam: string,
+    basvuru: string,
+}
+
 export struct HtPivotAlan {
     ad: string,
     // 0 yok, 1 satır, 2 sütun, 3 değer
@@ -263,6 +269,17 @@ export global Tablo {
     in-out property <string> dv-hata-baslik;
     in-out property <string> dv-hata-ileti;
     callback dv-tamam();
+    // Adlar penceresi
+    in-out property <bool> tad-acik;
+    in property <[HtAd]> tad-liste;
+    in-out property <string> tad-ad;
+    in-out property <string> tad-basvuru;
+    in-out property <bool> tad-sayfa;
+    in-out property <int> tad-secili: -1;
+    callback tad-sec(int);
+    callback tad-kaydet();
+    callback tad-sil(int);
+    callback tad-git(int);
     callback dv-temizle();
     // Giriş iletisi kartı ve geçersiz veri daireleri (içerik pikseli)
     in property <bool> dv-ipucu-gorunur;
@@ -705,6 +722,9 @@ export component HesapTablosu inherits Rectangle {
                     AracDugme { simge: Simge.tarih; metin: "Tarih ve saat"; tiklandi => { root.islev-ac(4); } }
                     AracDugme { simge: Simge.bul; metin: "Arama"; tiklandi => { root.islev-ac(5); } }
                     AracDugme { simge: Simge.tumu; metin: "Tüm işlevler"; tiklandi => { root.islev-ac(6); } }
+                    Ayirac { }
+                    AracDugme { simge: Simge.ad-tanimla; metin: "Ad tanımla"; ipucu: "Seçime formüllerde kullanılacak bir ad ver"; tiklandi => { Tablo.komut("ad-tanimla"); } }
+                    AracDugme { simge: Simge.adlar; metin: "Adlar"; ipucu: "Tanımlı adları gör, düzenle, sil"; tiklandi => { Tablo.komut("adlar"); } }
                 }
 
                 // ------------------------------------ Görünüm
@@ -1800,6 +1820,62 @@ export component HesapTablosu inherits Rectangle {
     }
 
     // Sayfa adı penceresi
+    tad-penceresi := Rectangle {
+        visible: Tablo.tad-acik;
+        background: #00000080;
+        TouchArea { }
+        Rectangle {
+            width: min(parent.width - 32px, 680px);
+            height: min(parent.height - 32px, tad-kutu.preferred-height);
+            background: BacakTema.yuzey;
+            border-radius: BacakTema.yaricap;
+            tad-kutu := VerticalLayout {
+                padding: BacakTema.dolgu;
+                spacing: BacakTema.bosluk;
+                BacakBaslik { text: "Tanımlı adlar"; }
+                Text { text: "Formüllerde başvuru yerine ad kullanılabilir: =TOPLA(Notlar). Ad kutusuna yeni bir ad yazmak da seçimi o adla tanımlar."; color: BacakTema.soluk; wrap: word-wrap; }
+                HorizontalLayout {
+                    spacing: BacakTema.bosluk;
+                    CubukGirdi { width: 190px; ipucu: "Ad"; text <=> Tablo.tad-ad; }
+                    CubukGirdi { ipucu: "Başvuru (=Sayfa1!$A$1:$A$10)"; text <=> Tablo.tad-basvuru; kabul => { Tablo.tad-kaydet(); } }
+                }
+                HorizontalLayout {
+                    spacing: 6px;
+                    PivotCip { metin: "Bütün kitap"; secili: !Tablo.tad-sayfa; tiklandi => { Tablo.tad-sayfa = false; } }
+                    PivotCip { metin: "Yalnız bu sayfa"; secili: Tablo.tad-sayfa; tiklandi => { Tablo.tad-sayfa = true; } }
+                    Rectangle { horizontal-stretch: 1; }
+                    BacakDugme { metin: Tablo.tad-secili >= 0 ? "Güncelle" : "Ekle"; birincil: true; tiklandi => { Tablo.tad-kaydet(); } }
+                }
+                if Tablo.tad-liste.length == 0: Text { text: "Henüz tanımlı ad yok."; color: BacakTema.soluk; }
+                ListView {
+                    height: min(Tablo.tad-liste.length * 52px, 260px);
+                    for a[i] in Tablo.tad-liste: Rectangle {
+                        height: 52px;
+                        border-radius: 6px;
+                        background: Tablo.tad-secili == i ? BacakTema.vurgu.transparentize(75%) : tad-dokunus.has-hover ? BacakTema.yuzey2 : transparent;
+                        tad-dokunus := TouchArea { clicked => { Tablo.tad-sec(i); } }
+                        HorizontalLayout {
+                            padding-left: 8px;
+                            spacing: 8px;
+                            VerticalLayout {
+                                alignment: center;
+                                horizontal-stretch: 1;
+                                Text { text: a.ad; color: BacakTema.metin; font-weight: 600; overflow: elide; }
+                                Text { text: a.basvuru + " · " + a.kapsam; color: BacakTema.soluk; overflow: elide; }
+                            }
+                            VerticalLayout { alignment: center; PivotCip { metin: "Git"; secili: false; tiklandi => { Tablo.tad-git(i); } } }
+                            VerticalLayout { alignment: center; PivotCip { metin: "Sil"; secili: false; tiklandi => { Tablo.tad-sil(i); } } }
+                        }
+                    }
+                }
+                HorizontalLayout {
+                    alignment: end;
+                    BacakDugme { metin: "Kapat"; tiklandi => { Tablo.tad-acik = false; izgara-odak.focus(); } }
+                }
+            }
+        }
+    }
+
     dv-penceresi := Rectangle {
         visible: Tablo.dv-acik;
         background: #00000080;

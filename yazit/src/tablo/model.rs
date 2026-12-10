@@ -821,6 +821,34 @@ pub struct Kitap {
     pub onbellek: RefCell<HashMap<(usize, Adres), Deger>>,
     /// Açılan XLSX paketi (yoksa sıfırdan yazılır).
     pub ozgun: Option<Rc<OzgunPaket>>,
+    /// Tanımlı adlar (yazdırma adları dışında).
+    pub adlar: Vec<TanimliAd>,
+}
+
+/// Tanımlı ad: `ad` → formül (çoğunlukla bir aralık başvurusu).
+#[derive(Clone, Debug)]
+pub struct TanimliAd {
+    pub ad: String,
+    /// Sayfaya özel adın sayfası; `None` bütün kitap.
+    pub kapsam: Option<String>,
+    /// XLSX formül metni (`=` olmadan, İngilizce).
+    pub formul: String,
+    pub ifade: Option<Rc<Ifade>>,
+    pub gizli: bool,
+    pub yorum: String,
+}
+
+impl TanimliAd {
+    pub fn yeni(ad: impl Into<String>, kapsam: Option<String>, formul: impl Into<String>) -> TanimliAd {
+        let formul = formul.into();
+        let ifade = super::formul::coz(&formul, false).ok().map(Rc::new);
+        TanimliAd { ad: ad.into(), kapsam, formul, ifade, gizli: false, yorum: String::new() }
+    }
+}
+
+/// Ad karşılaştırması büyük/küçük harf duyarsız.
+pub fn ad_esit(a: &str, b: &str) -> bool {
+    a.chars().count() == b.chars().count() && a.chars().zip(b.chars()).all(|(x, y)| x == y || x.to_uppercase().eq(y.to_uppercase()))
 }
 
 impl Default for Kitap {
@@ -831,7 +859,7 @@ impl Default for Kitap {
 
 impl Kitap {
     pub fn yeni() -> Kitap {
-        let mut k = Kitap { sayfalar: vec![Sayfa::yeni("Sayfa1")], etkin: 0, stiller: Vec::new(), stil_sira: HashMap::new(), onbellek: RefCell::default(), ozgun: None };
+        let mut k = Kitap { sayfalar: vec![Sayfa::yeni("Sayfa1")], etkin: 0, stiller: Vec::new(), stil_sira: HashMap::new(), onbellek: RefCell::default(), ozgun: None, adlar: Vec::new() };
         k.stil_ekle(Stil::default());
         k
     }
@@ -857,6 +885,15 @@ impl Kitap {
     }
 
     /// "Sayfa2", "Sayfa3"… içinden boş ad.
+    /// Sayfada geçerli tanımlı ad (sayfaya özel olan önce).
+    pub fn ad_bul(&self, ad: &str, sayfa: usize) -> Option<&TanimliAd> {
+        let sayfa_adi = self.sayfalar.get(sayfa).map(|s| s.ad.as_str());
+        self.adlar
+            .iter()
+            .find(|t| ad_esit(&t.ad, ad) && t.kapsam.is_some() && t.kapsam.as_deref() == sayfa_adi)
+            .or_else(|| self.adlar.iter().find(|t| ad_esit(&t.ad, ad) && t.kapsam.is_none()))
+    }
+
     pub fn yeni_sayfa_adi(&self) -> String {
         (1..).map(|n| format!("Sayfa{n}")).find(|a| self.sayfa_bul(a).is_none()).unwrap_or_default()
     }

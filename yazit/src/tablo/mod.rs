@@ -11,6 +11,7 @@ pub mod hesap;
 pub mod katman;
 pub mod kosul;
 pub mod model;
+mod adlar;
 mod baski;
 mod dogrulama;
 mod nesne;
@@ -713,7 +714,7 @@ fn secimi_goster(ui: &Uygulama) {
     g.set_tek_hucre(tek);
     g.set_sutunlar(model(sutunlar));
     g.set_satirlar(model(satirlar));
-    g.set_ad_kutusu(ad.into());
+    g.set_ad_kutusu(hal(|h| adlar::secim_adi(h)).unwrap_or(ad).into());
     if !duzende {
         g.set_duzen_metni(girdi.into());
     }
@@ -1433,6 +1434,8 @@ fn komut(ui: &Uygulama, k: &str) {
         "suz" => return suzgec::ac_kapat(ui),
         "yazdir" => return baski::yazdir(ui),
         "pivot" => return pivot::ac(ui),
+        "ad-tanimla" => return adlar::ac(ui, true),
+        "adlar" => return adlar::ac(ui, false),
         "dogrulama" => return dogrulama::ac(ui),
         "dv-daire" => return dogrulama::daire(ui, true),
         "dv-daire-temizle" => return dogrulama::daire(ui, false),
@@ -2346,6 +2349,7 @@ fn sayfa_adlandir(ui: &Uygulama, i: usize, ad: &str) {
                 p.yeni = true;
             }
         }
+        adlar::sayfa_adi_degisti(&mut h.kitap, &eski, ad);
         Ok(())
     });
     match sonuc {
@@ -2376,6 +2380,7 @@ fn sayfa_sil(ui: &Uygulama, i: usize) {
         }
         h.geri_kaydet();
         let ad = h.kitap.sayfalar.remove(i).ad;
+        adlar::sayfa_silindi(&mut h.kitap, &ad);
         for s in &mut h.kitap.sayfalar {
             for c in s.hucreler.values_mut() {
                 if let Icerik::Formul(e) = &c.icerik {
@@ -2413,6 +2418,9 @@ fn sayfa_tasi(ui: &Uygulama, i: i32, j: i32) {
 
 fn ad_git(ui: &Uygulama, metin: &str) {
     let m = metin.trim();
+    if adlar::ad_kutusu(ui, m) {
+        return;
+    }
     let (sayfa, ref_) = match m.rsplit_once('!') {
         Some((s, r)) => (Some(s.trim_matches('\'')), r),
         None => (None, m),
@@ -2925,6 +2933,10 @@ pub fn kur(ui: &Uygulama) {
     bagla!(on_pivot_tamam, |ui| pivot::tamam(&ui));
     bagla!(on_pivot_vazgec, |ui| pivot::vazgec(&ui));
     bagla!(on_dv_tamam, |ui| dogrulama::tamam(&ui));
+    bagla!(on_tad_sec, |ui, i: i32| adlar::sec_(&ui, i.max(0) as usize));
+    bagla!(on_tad_kaydet, |ui| adlar::kaydet(&ui));
+    bagla!(on_tad_sil, |ui, i: i32| adlar::sil(&ui, i.max(0) as usize));
+    bagla!(on_tad_git, |ui, i: i32| adlar::git(&ui, i.max(0) as usize));
     bagla!(on_dv_temizle, |ui| dogrulama::temizle(&ui));
     bagla!(on_sayfa_ekle, |ui| sayfa_ekle(&ui));
     bagla!(on_sayfa_adlandir, |ui, i: i32, ad: SharedString| sayfa_adlandir(&ui, i.max(0) as usize, &ad));

@@ -456,6 +456,15 @@ pub fn oku(bayt: &[u8]) -> Sonuc<Okuma> {
     if let Some(dn) = ana(d.root_element(), "definedNames") {
         let adlar: Vec<&str> = ana(d.root_element(), "sheets").map(|s| hepsi(s, "sheet").map(|n| n.attribute("name").unwrap_or("")).collect()).unwrap_or_default();
         for n in hepsi(dn, "definedName") {
+            let ad = n.attribute("name").unwrap_or("");
+            if !ad.is_empty() && !ad.starts_with("_xlnm.") {
+                let kapsam = n.attribute("localSheetId").and_then(|v| v.parse::<usize>().ok()).and_then(|i| adlar.get(i)).map(|s| s.to_string());
+                let mut t = super::model::TanimliAd::yeni(ad, kapsam, n.text().unwrap_or("").trim());
+                t.gizli = evet(n.attribute("hidden"));
+                t.yorum = n.attribute("comment").unwrap_or("").to_string();
+                kitap.adlar.push(t);
+                continue;
+            }
             let Some(sayfa) = n.attribute("localSheetId").and_then(|v| v.parse::<usize>().ok()).and_then(|i| adlar.get(i)) else { continue };
             let Some(s) = kitap.sayfalar.iter_mut().find(|s| s.ad == *sayfa) else { continue };
             let m = n.text().unwrap_or("");
@@ -1715,8 +1724,11 @@ fn yaz_korumali<Y: Write + Seek>(k: &Kitap, oz: &OzgunPaket, yazici: Y) -> Sonuc
         let mut o = String::from("<definedNames>");
         for n in hepsi(dn, "definedName") {
             let ham = &wb[n.range()];
-            // Yazdırma adları modelden yeniden yazılır.
+            // Kullanıcı adları ve yazdırma adları modelden yeniden yazılır.
             if n.attribute("localSheetId").is_some() && matches!(n.attribute("name"), Some("_xlnm.Print_Area" | "_xlnm.Print_Titles")) {
+                continue;
+            }
+            if !n.attribute("name").unwrap_or("").starts_with("_xlnm.") {
                 continue;
             }
             match n.attribute("localSheetId").and_then(|v| v.parse::<usize>().ok()) {
@@ -2195,9 +2207,21 @@ fn satir_basvurusu(m: &str) -> Option<(u32, u32)> {
     })
 }
 
-/// Yazdırma alanı ve yinelenen satırların tanımlı adları.
+/// Tanımlı adlar (kullanıcı adları, yazdırma alanı ve yinelenen satırlar).
 fn yazdirma_adlari(k: &Kitap) -> String {
     let mut o = String::new();
+    for t in &k.adlar {
+        let yerel = match &t.kapsam {
+            Some(s) => match k.sayfa_bul(s) {
+                Some(i) => format!(" localSheetId=\"{i}\""),
+                None => continue,
+            },
+            None => String::new(),
+        };
+        let gizli = if t.gizli { " hidden=\"1\"" } else { "" };
+        let yorum = if t.yorum.is_empty() { String::new() } else { format!(" comment=\"{}\"", xml_kac(&t.yorum)) };
+        o.push_str(&format!("<definedName name=\"{}\"{yerel}{gizli}{yorum}>{}</definedName>", xml_kac(&t.ad), xml_kac(&t.formul)));
+    }
     for (i, s) in k.sayfalar.iter().enumerate() {
         let ad = format!("'{}'", s.ad.replace('\'', "''"));
         if let Some(a) = s.duzen.alan {
