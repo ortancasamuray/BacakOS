@@ -10,6 +10,7 @@ mod liste;
 mod kenarlik;
 mod birlestir;
 mod bolum;
+mod heceleme;
 mod boyaci;
 mod sablon;
 mod denklem;
@@ -468,6 +469,7 @@ fn belge_al() -> Belge {
     (b.ust, b.alt, b.sayfa) = durum(|d| (d.ust.clone(), d.alt.clone(), d.sayfa.clone()));
     (b.koruma, b.koruma_degisti) = durum(|d| (d.koruma.clone(), d.koruma_degisti));
     (b.yorumlar, b.izle) = durum(|d| (d.yorumlar.clone(), d.izle));
+    b.heceleme = heceleme::acik();
     b
 }
 
@@ -539,6 +541,7 @@ fn belge_yukle(ui: &Uygulama, mut belge: Belge, yol: Option<PathBuf>) {
         d.koruma_degisti = false;
         d.yorumlar = belge.yorumlar.clone();
         d.izle = belge.izle;
+        heceleme::ayarla(belge.heceleme);
         d.oturum_izi = None;
         d.yorum_secili = None;
         d.sifre = dosya::Sifre::Yok;
@@ -1062,6 +1065,14 @@ fn main() -> Result<(), slint::PlatformError> {
         ui.set_isaretler_acik(acik);
         let _ = ayarlar::yaz("bicim-isaretleri", if acik { "1" } else { "0" });
         yeniden_diz();
+    });
+    bagla!(on_heceleme, |ui| {
+        let acik = !heceleme::acik();
+        heceleme::ayarla(acik);
+        ui.set_heceleme_acik(acik);
+        yeniden_diz();
+        degisik_yap(&ui, true);
+        bildir(&ui, if acik { "Otomatik heceleme açık: satır sonundaki kelimeler hecesinden bölünür." } else { "Otomatik heceleme kapalı." });
     });
     duzen::isaretler_ayarla(ayarlar::bayrak("bicim-isaretleri", false));
     ui.set_isaretler_acik(duzen::isaretler_acik());

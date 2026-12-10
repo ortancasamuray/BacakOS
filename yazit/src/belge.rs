@@ -1225,12 +1225,14 @@ pub struct Belge {
     pub yorumlar: Vec<Yorum>,
     /// Değişiklik izleme açık (DOCX `w:trackRevisions`).
     pub izle: bool,
+    /// Otomatik heceleme (DOCX `w:autoHyphenation`, ODT `fo:hyphenate`).
+    pub heceleme: bool,
 }
 
 impl Default for Belge {
     /// Boş belge bile bir paragraf içerir: imlecin duracağı yer.
     fn default() -> Self {
-        Belge { paragraflar: vec![Paragraf::default()], kaynak: None, ust: Bilgi::default(), alt: Bilgi::default(), sayfa: Sayfa::default(), koruma: None, koruma_degisti: false, yorumlar: Vec::new(), izle: false }
+        Belge { paragraflar: vec![Paragraf::default()], kaynak: None, ust: Bilgi::default(), alt: Bilgi::default(), sayfa: Sayfa::default(), koruma: None, koruma_degisti: false, yorumlar: Vec::new(), izle: false, heceleme: false }
     }
 }
 
@@ -1239,7 +1241,7 @@ impl Belge {
         if paragraflar.is_empty() {
             paragraflar.push(Paragraf::default());
         }
-        Belge { paragraflar, kaynak: None, ust: Bilgi::default(), alt: Bilgi::default(), sayfa: Sayfa::default(), koruma: None, koruma_degisti: false, yorumlar: Vec::new(), izle: false }
+        Belge { paragraflar, kaynak: None, ust: Bilgi::default(), alt: Bilgi::default(), sayfa: Sayfa::default(), koruma: None, koruma_degisti: false, yorumlar: Vec::new(), izle: false, heceleme: false }
     }
 
     /// Görünen içerik (testlerde özgün XML'siz karşılaştırma için).

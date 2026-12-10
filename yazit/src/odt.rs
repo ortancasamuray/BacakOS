@@ -1364,6 +1364,9 @@ pub fn oku<R: Read + Seek>(okuyucu: R) -> Result<Belge, Hata> {
     }
     let mut belge = Belge::yeni(paragraflar);
     belge.izle = izler.is_some_and(|n| n.attribute((TEXT, "track-changes")) != Some("false"));
+    // Heceleme: öntanımlı ya da Standard paragraf stilinde fo:hyphenate.
+    let hece = |b: &StilBilgi| b.yazi.get("hyphenate").map(String::as_str) == Some("true");
+    belge.heceleme = ok.st.varsayilan.get("paragraph").is_some_and(hece) || ok.st.harita.get(&("paragraph".to_string(), "Standard".to_string())).is_some_and(hece);
     belge.yorumlar = std::mem::take(&mut ok.iz.yorumlar);
     for (kimlik, ad) in std::mem::take(&mut ok.iz.ust_adlari) {
         let ust = ok.iz.adlar.get(&ad).copied().filter(|u| *u != kimlik);
@@ -2491,7 +2494,7 @@ fn stiller_xml(belge: &Belge) -> (String, Vec<Dosya>) {
             r#"<office:master-styles><style:master-page style:name="Standard" style:page-layout-name="YzSayfa">{}{}</style:master-page></office:master-styles></office:document-styles>"#
         ),
         kok_ad_alanlari(),
-        ORTAK_STILLER,
+        if belge.heceleme { ORTAK_STILLER.replacen(r#" fo:language="tr""#, r#" fo:hyphenate="true" fo:language="tr""#, 1) } else { ORTAK_STILLER.to_string() },
         satir_no,
         cm(s.en as f32),
         cm(s.boy as f32),

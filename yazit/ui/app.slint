@@ -225,6 +225,8 @@ export component Uygulama inherits BacakPencere {
     in property <color> sayfa-rengi: #ffffff;
     in property <int> sayfa-renk-sira: -1;
     in property <bool> satir-no: false;
+    in property <bool> heceleme-acik: false;
+    callback heceleme();
     in property <bool> yatay: false;
     in property <int> boyut-sira: 0;
     in property <int> kenar-sira: 0;
@@ -1000,6 +1002,7 @@ export component Uygulama inherits BacakPencere {
                         AralikKutusu { baslik: "Sonrasında boşluk"; deger: root.ar-sonra; etkin: root.ar-etkin; azalt => { root.aralik("sonra", -1); } artir => { root.aralik("sonra", 1); } }
                         Ayirac { y: (parent.height - self.height) / 2; }
                         AracDugme { simge: Simge.satir-no; metin: "Satır numaraları"; ipucu: "Satırları kenarda numarala"; secili: root.satir-no; tiklandi => { root.tasarim("satir-no", 0); } }
+                        AracDugme { simge: Simge.heceleme; metin: "Heceleme"; ipucu: "Otomatik heceleme: satır sonunda kelimeyi hecesinden böl"; secili: root.heceleme-acik; tiklandi => { root.heceleme(); } }
                         Ayirac { y: (parent.height - self.height) / 2; }
                         filigran-dugme := AracDugme { simge: Simge.filigran; metin: "Filigran ▾"; ipucu: "Sayfanın arkasında soluk yazı"; secili: root.filigran != ""; tiklandi => { filigran-menu.show(); } }
                         renk-dugme := AracDugme { simge: Simge.sayfa-rengi; metin: "Sayfa rengi ▾"; ipucu: "Sayfanın zemin rengi"; secili: root.sayfa-renk-sira >= 0; tiklandi => { renk-menu.show(); } }

@@ -216,6 +216,9 @@ pub struct Dizim {
     isaretler: Vec<(usize, char)>,
     /// Boş paragrafta ¶ çizilecek (izlenen ya da işaretler açık).
     isaretli_bos: bool,
+    /// Hecelemede konan yumuşak tirelerin özgün bayt konumları
+    /// ([`crate::heceleme::ice`]); boşsa dizim metni paragraf metnidir.
+    tireler: Vec<usize>,
 }
 
 static ISARETLER: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
@@ -237,8 +240,15 @@ pub fn diz(p: &Paragraf, g: Gorunus, en: f32, yakinlik: f32, ekran: f32) -> Dizi
     let olcek = yakinlik * ekran;
     // Boş paragrafta da bir satır olsun (imleç yüksekliği): görünmez boşluk.
     let bos = p.metin.is_empty();
+    // Heceleme: kelimelere yumuşak tire (yalnız dizimde; konumlar eşlenir).
+    let (tireli, tireler) = if !bos && p.tur == crate::belge::Tur::Duz && crate::heceleme::acik() {
+        crate::heceleme::tirele(&p.metin)
+    } else {
+        (String::new(), Vec::new())
+    };
+    let ic = |b: usize| crate::heceleme::ice(&tireler, b);
     // İzlenen paragraf sonu: sonda yazarın renginde ¶.
-    let mut metin = String::from(if bos { "\u{200b}" } else { &p.metin });
+    let mut metin = String::from(if bos { "\u{200b}" } else if tireler.is_empty() { &p.metin } else { &tireli });
     let goster = isaretler_acik() && p.tur != crate::belge::Tur::Blok;
     let pilcrow = p.isaret.as_ref().map(|iz| Some(iz.clone())).or(goster.then_some(None)).map(|iz| {
         let bas = metin.len();
@@ -247,13 +257,15 @@ pub fn diz(p: &Paragraf, g: Gorunus, en: f32, yakinlik: f32, ekran: f32) -> Dizi
     });
     // Sekme glifi yok: aynı uzunlukta boşluk yazılır, harf aralığıyla
     // sonraki sekme durağına uzatılır (bayt konumları değişmez).
-    let sekmeler: Vec<usize> = p.metin.match_indices('\t').map(|(i, _)| i).collect();
+    let sekmeler: Vec<usize> = p.metin.match_indices('\t').map(|(i, _)| ic(i)).collect();
     if !sekmeler.is_empty() {
         metin = metin.replace('\t', " ");
     }
     let pilcrow_var = pilcrow.is_some();
     let metin: &str = &metin;
-    let fiz_en = (en * ekran).max(1.0);
+    // Hecelenen paragrafta satır sonundaki tireye yer kalır.
+    let tire_payi = if tireler.is_empty() { 0.0 } else { 0.4 * g.boy * olcek };
+    let fiz_en = (en * ekran - tire_payi).max(1.0);
     let yap = |ekler: &[(usize, f32)]| araclar(|a| {
         let mut b = a.dizim.ranged_builder(&mut a.font, metin, olcek, true);
         let ilk = p.dilimler.first().map(|d| d.bicim.clone()).unwrap_or_default();
@@ -264,7 +276,7 @@ pub fn diz(p: &Paragraf, g: Gorunus, en: f32, yakinlik: f32, ekran: f32) -> Dizi
         let araliklar: Vec<_> = if bos {
             vec![(0..metin.len(), ilk)]
         } else {
-            p.araliklar().map(|(r, b)| (r, b.clone())).collect()
+            p.araliklar().map(|(r, b)| (ic(r.start)..ic(r.end), b.clone())).collect()
         };
         for (r, bc) in araliklar {
             if r.is_empty() {
@@ -366,8 +378,8 @@ pub fn diz(p: &Paragraf, g: Gorunus, en: f32, yakinlik: f32, ekran: f32) -> Dizi
     };
     layout.align(hiza, AlignmentOptions::default());
     let boy = layout.height() / ekran;
-    let isaretler = if goster { p.metin.char_indices().filter(|(_, c)| matches!(c, ' ' | '\u{a0}' | '\t' | '\n')).collect() } else { Vec::new() };
-    Dizim { layout, ekran, en, boy: boy.max(1.0), bos, uzunluk: p.metin.len(), dalgalar: Vec::new(), isaretler, isaretli_bos: bos && pilcrow_var }
+    let isaretler = if goster { p.metin.char_indices().filter(|(_, c)| matches!(c, ' ' | '\u{a0}' | '\t' | '\n')).map(|(i, c)| (ic(i), c)).collect() } else { Vec::new() };
+    Dizim { layout, ekran, en, boy: boy.max(1.0), bos, uzunluk: p.metin.len(), dalgalar: Vec::new(), isaretler, isaretli_bos: bos && pilcrow_var, tireler }
 }
 
 /// Mantıksal piksel dikdörtgen.
@@ -380,12 +392,18 @@ pub struct Kutu {
 }
 
 impl Dizim {
+    /// Özgün bayt konumunun dizim metnindeki yeri.
     fn bayt(&self, b: usize) -> usize {
         if self.bos {
             0
         } else {
-            b.min(self.uzunluk)
+            crate::heceleme::ice(&self.tireler, b.min(self.uzunluk))
         }
+    }
+
+    /// Dizim metnindeki konumun özgün bayt karşılığı.
+    fn ozgun(&self, i: usize) -> usize {
+        crate::heceleme::disa(&self.tireler, i).min(self.uzunluk)
     }
 
     /// İmlecin kutusu (`bayt` konumunda).
@@ -420,7 +438,7 @@ impl Dizim {
         if self.bos {
             return 0;
         }
-        Cursor::from_point(&self.layout, x * self.ekran, y * self.ekran).index().min(self.uzunluk)
+        self.ozgun(Cursor::from_point(&self.layout, x * self.ekran, y * self.ekran).index())
     }
 
     /// Seçim kutuları (bayt aralığı).
@@ -461,7 +479,7 @@ impl Dizim {
         let l = self.layout.lines().nth(hedef)?;
         let m = l.metrics();
         let y = (m.block_min_coord + m.block_max_coord) / 2.0;
-        Some(Cursor::from_point(&self.layout, x * self.ekran, y).index().min(self.uzunluk))
+        Some(self.ozgun(Cursor::from_point(&self.layout, x * self.ekran, y).index()))
     }
 
     /// İlk/son satırın `x` hizasındaki konumu (komşu paragraftan gelince).
@@ -473,7 +491,7 @@ impl Dizim {
             return 0;
         };
         let m = l.metrics();
-        Cursor::from_point(&self.layout, x * self.ekran, (m.block_min_coord + m.block_max_coord) / 2.0).index().min(self.uzunluk)
+        self.ozgun(Cursor::from_point(&self.layout, x * self.ekran, (m.block_min_coord + m.block_max_coord) / 2.0).index())
     }
 
     /// İmlecin satırının başı/sonu.
@@ -483,7 +501,7 @@ impl Dizim {
         }
         let s = Selection::from_byte_index(&self.layout, self.bayt(bayt), Affinity::Downstream);
         let s = if sona { s.line_end(&self.layout, false) } else { s.line_start(&self.layout, false) };
-        s.focus().index().min(self.uzunluk)
+        self.ozgun(s.focus().index())
     }
 
     /// Paragrafı fiziksel pikselde çizer (önceden çarpılmış RGBA).
@@ -570,8 +588,19 @@ impl Dizim {
     }
 
     fn ciz_icine(&self, a: &mut Araclar, t: &mut Tuval) {
+        let tl = crate::heceleme::TIRE.len_utf8();
         for line in self.layout.lines() {
             let m = line.metrics();
+            // Yumuşak tireden bölünen satırın sonuna tire.
+            let son = line.text_range().end;
+            if self.tireler.iter().enumerate().any(|(k, &o)| o + tl * k + tl == son) {
+                let son_run = line.items().filter_map(|i| if let PositionedLayoutItem::GlyphRun(g) = i { Some(g) } else { None }).last();
+                if let Some(gr) = son_run {
+                    let boy = gr.run().font_size();
+                    let x = gr.offset() + gr.advance();
+                    t.dikdortgen(x + boy * 0.04, gr.baseline() - boy * 0.3, boy * 0.3, (boy * 0.07).max(1.0), gr.style().brush.renk);
+                }
+            }
             for item in line.items() {
                 let PositionedLayoutItem::GlyphRun(gr) = item else { continue };
                 let stil = gr.style();
@@ -672,7 +701,7 @@ pub fn duz_diz(y: &DuzYazi, en: Option<f32>, ekran: f32) -> Dizim {
     };
     layout.align(hiza, AlignmentOptions::default());
     let boy = layout.height() / ekran;
-    Dizim { layout, ekran, en, boy: boy.max(1.0), bos, uzunluk: metin.len(), dalgalar: Vec::new(), isaretler: Vec::new(), isaretli_bos: false }
+    Dizim { layout, ekran, en, boy: boy.max(1.0), bos, uzunluk: metin.len(), dalgalar: Vec::new(), isaretler: Vec::new(), isaretli_bos: false, tireler: Vec::new() }
 }
 
 /// Çok biçimli yazının bir parçası (slayt yazıları). Renk olduğu gibi
@@ -737,7 +766,7 @@ pub fn zengin_diz(dilimler: &[ZenginDilim], hiza: Hiza, en: Option<f32>, satir: 
     layout.align(hiza, AlignmentOptions::default());
     let boy = layout.height() / ekran;
     let uzunluk = metin.len();
-    Dizim { layout, ekran, en, boy: boy.max(1.0), bos, uzunluk, dalgalar: Vec::new(), isaretler: Vec::new(), isaretli_bos: false }
+    Dizim { layout, ekran, en, boy: boy.max(1.0), bos, uzunluk, dalgalar: Vec::new(), isaretler: Vec::new(), isaretli_bos: false, tireler: Vec::new() }
 }
 
 /// SVG yolunu `olcek` ile büyütüp alfa maskesi olarak çizer: (maske, sol, üst,
@@ -916,6 +945,28 @@ mod tests {
 
     use super::*;
     use crate::belge::{Bicim, Dilim};
+
+    #[test]
+    fn heceleme_satiri_boler_konumlar_ozgun_kalir() {
+        let g = super::Gorunus { boy: 15.0, renk: 0 };
+        let m = "öğretmenlerimizden arkadaşlarımıza";
+        let p = crate::belge::Paragraf::yeni(m);
+        crate::heceleme::ayarla(false);
+        let duz = super::diz(&p, g, 120.0, 1.0, 1.0);
+        crate::heceleme::ayarla(true);
+        let tireli = super::diz(&p, g, 120.0, 1.0, 1.0);
+        crate::heceleme::ayarla(false);
+        // Hecelenince ilk satıra kelimenin bir kısmı sığar.
+        assert!(duz.satir_ucu(0, true) >= "öğretmenlerimizden".len());
+        let uc = tireli.satir_ucu(0, true);
+        assert!(uc > 0 && uc < "öğretmenlerimizden".len(), "{uc}");
+        assert!(m.is_char_boundary(uc));
+        // İmleç ve nokta eşlemesi özgün baytlarla.
+        let b = m.find("arka").unwrap();
+        let k = tireli.imlec(b);
+        assert_eq!(tireli.noktadan(k.x + 0.5, k.y + k.boy / 2.0), b);
+        assert_eq!(tireli.secim(0, m.len()).len(), tireli.satir_sayisi());
+    }
 
     fn g() -> Gorunus {
         Gorunus { boy: 15.0, renk: 0x1a1c22 }

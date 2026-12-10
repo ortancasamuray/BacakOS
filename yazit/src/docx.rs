@@ -98,7 +98,8 @@ pub fn oku<R: Read + Seek>(okuyucu: R) -> Result<Belge, Hata> {
     resimleri_bagla(&mut belge, &parcalar);
     if let Some(a) = metin("word/settings.xml") {
         belge.koruma = koruma_oku(&a);
-        belge.izle = Document::parse(&a).is_ok_and(|d| d.root_element().children().any(|c| w(&c, "trackRevisions") && w_attr(&c, "val").is_none_or(|v| v != "false" && v != "0")));
+        belge.izle = izleme_ayari(&a);
+        belge.heceleme = ayar_acik(&a, "autoHyphenation");
     }
     belge.yorumlar = bag.yorumlar.clone();
     if let Some(k) = belge.kaynak.as_mut() {
@@ -706,7 +707,38 @@ fn ayarlara_koruma(ayarlar: &str, koruma: Option<&crate::ofis_sifre::Koruma>) ->
 
 /// settings.xml'de değişiklik izleme açık mı.
 fn izleme_ayari(ayarlar: &str) -> bool {
-    Document::parse(ayarlar).is_ok_and(|d| d.root_element().children().any(|c| w(&c, "trackRevisions") && w_attr(&c, "val").is_none_or(|v| v != "false" && v != "0")))
+    ayar_acik(ayarlar, "trackRevisions")
+}
+
+/// settings.xml'de açık/kapalı bir ayar (`w:val` yoksa açık).
+fn ayar_acik(ayarlar: &str, ad: &str) -> bool {
+    Document::parse(ayarlar).is_ok_and(|d| d.root_element().children().any(|c| w(&c, ad) && w_attr(&c, "val").is_none_or(|v| v != "false" && v != "0")))
+}
+
+/// `w:autoHyphenation`'dan önce gelebilen öğeler (şema sırası).
+fn hecelemeden_once(ad: &str) -> bool {
+    KORUMADAN_ONCE.contains(&ad) || matches!(ad, "documentProtection" | "autoFormatOverride" | "styleLockTheme" | "styleLockQFSet" | "defaultTabStop")
+}
+
+/// settings.xml'de `w:autoHyphenation` açılır ya da kaldırılır.
+fn ayarlara_heceleme(ayarlar: &str, acik: bool) -> Option<String> {
+    let doc = Document::parse(ayarlar).ok()?;
+    let kok = doc.root_element();
+    let mut s = ayarlar.to_string();
+    if let Some(eski) = kok.children().find(|c| w(c, "autoHyphenation")) {
+        s.replace_range(eski.range(), "");
+    }
+    if !acik {
+        return Some(s);
+    }
+    let doc = Document::parse(&s).ok()?;
+    let kok = doc.root_element();
+    let yer = match kok.children().filter(|c| c.is_element()).find(|c| !hecelemeden_once(c.tag_name().name())) {
+        Some(c) => c.range().start,
+        None => s.rfind("</")?,
+    };
+    let oge = if kok.lookup_prefix(W) == Some("w") { "<w:autoHyphenation/>".to_string() } else { format!(r#"<w:autoHyphenation xmlns:w="{W}"/>"#) };
+    Some(format!("{}{}{}", &s[..yer], oge, &s[yer..]))
 }
 
 /// settings.xml'de `w:trackRevisions` açılır ya da kaldırılır.
@@ -3266,10 +3298,16 @@ fn yaz_korumali<Y: Write + Seek>(belge: &Belge, k: &Kaynak, yazici: Y) -> Result
     }
     let zemin = belge.sayfa.degisti && belge.sayfa.renk.is_some();
     let izle_farkli = metin("word/settings.xml").map_or(belge.izle, |a| izleme_ayari(&a) != belge.izle);
-    if zemin || belge.koruma_degisti || izle_farkli {
+    let hece_farkli = metin("word/settings.xml").map_or(belge.heceleme, |a| ayar_acik(&a, "autoHyphenation") != belge.heceleme);
+    if zemin || belge.koruma_degisti || izle_farkli || hece_farkli {
         match metin("word/settings.xml") {
             Some(a) => {
                 let mut yeni = a.clone();
+                if hece_farkli {
+                    if let Some(y) = ayarlara_heceleme(&yeni, belge.heceleme) {
+                        yeni = y;
+                    }
+                }
                 if izle_farkli {
                     if let Some(y) = ayarlara_izleme(&yeni, belge.izle) {
                         yeni = y;
@@ -3289,7 +3327,7 @@ fn yaz_korumali<Y: Write + Seek>(belge: &Belge, k: &Kaynak, yazici: Y) -> Result
                     degisen.insert("word/settings.xml", yeni);
                 }
             }
-            None if !zemin && belge.koruma.is_none() && !belge.izle => {}
+            None if !zemin && belge.koruma.is_none() && !belge.izle && !belge.heceleme => {}
             None => {
                 yeni_parcalar.push(("word/settings.xml", yeni_ayarlar(belge).unwrap_or_else(|| AYARLAR_ZEMINLI.into())));
                 tur_ekle.push(AYARLAR_TURU);
@@ -3464,7 +3502,7 @@ const AYARLAR_ZEMINLI: &str = r#"<?xml version="1.0" encoding="UTF-8" standalone
 /// Yeni belgenin ayarları (gerekmiyorsa `None`).
 fn yeni_ayarlar(belge: &Belge) -> Option<String> {
     let zemin = belge.sayfa.renk.is_some();
-    if !zemin && belge.koruma.is_none() && !belge.izle {
+    if !zemin && belge.koruma.is_none() && !belge.izle && !belge.heceleme {
         return None;
     }
     let mut ic = String::new();
@@ -3476,6 +3514,9 @@ fn yeni_ayarlar(belge: &Belge) -> Option<String> {
     }
     if let Some(k) = &belge.koruma {
         ic.push_str(&k.xml());
+    }
+    if belge.heceleme {
+        ic.push_str("<w:autoHyphenation/>");
     }
     Some(format!(
         r#"<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
