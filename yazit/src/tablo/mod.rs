@@ -13,6 +13,7 @@ pub mod kosul;
 pub mod model;
 mod baski;
 mod nesne;
+pub mod pivot;
 pub use nesne::resim_ekle_yoldan;
 mod suzgec;
 pub mod xlsx;
@@ -1413,6 +1414,8 @@ fn komut(ui: &Uygulama, k: &str) {
         }
         "suz" => return suzgec::ac_kapat(ui),
         "yazdir" => return baski::yazdir(ui),
+        "pivot" => return pivot::ac(ui),
+        "pivot-yenile" => return pivot::yenile(ui),
         _ if ad.starts_with("sd-") => return baski::ayarla(ui, ad, deger),
         "resim" => return crate::secici_ac(ui, crate::YolModu::TabloResim),
         "cizim-sil" => {
@@ -2317,6 +2320,10 @@ fn sayfa_adlandir(ui: &Uygulama, i: usize, ad: &str) {
                     c.icerik = Icerik::Formul(Rc::new(formul::sayfa_adi_degistir(e, &eski, ad)));
                 }
             }
+            for p in s.pivotlar.iter_mut().filter(|p| p.kaynak_sayfa == eski) {
+                p.kaynak_sayfa = ad.to_string();
+                p.yeni = true;
+            }
         }
         Ok(())
     });
@@ -2892,6 +2899,10 @@ pub fn kur(ui: &Uygulama) {
     bagla!(on_suzgec_hepsi, |ui| suzgec::tumunu_isaretle(&ui));
     bagla!(on_suzgec_tamam, |ui| suzgec::tamam(&ui));
     bagla!(on_suzgec_sirala, |ui, artan: bool| suzgec::sirala(&ui, artan));
+    bagla!(on_pivot_rol, |ui, i: i32, r: i32| pivot::rol(&ui, i.max(0) as usize, r.clamp(0, 3) as u8));
+    bagla!(on_pivot_toplama, |ui, i: i32| pivot::toplama(&ui, i.max(0) as usize));
+    bagla!(on_pivot_tamam, |ui| pivot::tamam(&ui));
+    bagla!(on_pivot_vazgec, |ui| pivot::vazgec(&ui));
     bagla!(on_sayfa_ekle, |ui| sayfa_ekle(&ui));
     bagla!(on_sayfa_adlandir, |ui, i: i32, ad: SharedString| sayfa_adlandir(&ui, i.max(0) as usize, &ad));
     bagla!(on_sayfa_sil, |ui, i: i32| sayfa_sil(&ui, i.max(0) as usize));

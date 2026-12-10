@@ -451,6 +451,7 @@ pub fn oku(bayt: &[u8]) -> Sonuc<Okuma> {
         sayfa.ozgun = Some(Rc::new(OzgunSayfa { yol: yol.clone(), xml: x }));
         kitap.sayfalar.push(sayfa);
     }
+    pivotlari_oku(&mut kitap, dosyalar_ref);
     // Yazdırma alanı ve yinelenen satırlar (sayfaya bağlı tanımlı adlar).
     if let Some(dn) = ana(d.root_element(), "definedNames") {
         let adlar: Vec<&str> = ana(d.root_element(), "sheets").map(|s| hepsi(s, "sheet").map(|n| n.attribute("name").unwrap_or("")).collect()).unwrap_or_default();
@@ -1464,10 +1465,12 @@ fn yaz_sifirdan<Y: Write + Seek>(k: &Kitap, yazici: Y) -> Sonuc<()> {
     let mut ekler: Dosyalar = HashMap::new();
     let mut ek_sira: Vec<String> = Vec::new();
     let mut ek_turler: Vec<String> = Vec::new();
+    let mut py = PivotYazimi { sonraki_id: 1, ..Default::default() };
     for i in 0..k.sayfalar.len() {
         let yol = format!("xl/worksheets/sheet{}.xml", i + 1);
         let (xml, turler) = cizimleri_bagla(k, i, &yol, sayfa_yaz(k, i, &xf, &mut metinler), &mut ekler, &mut ek_sira);
         ek_turler.extend(turler);
+        ek_turler.extend(pivotlari_bagla(k, i, &yol, &mut ekler, &mut ek_sira, &mut py));
         parcalar.push((yol, xml));
     }
     parcalar.push(("xl/sharedStrings.xml".into(), metinler.xml()));
@@ -1498,7 +1501,16 @@ fn yaz_sifirdan<Y: Write + Seek>(k: &Kitap, yazici: Y) -> Sonuc<()> {
     if !adlar.is_empty() {
         cw.push_str(&format!("<definedNames>{adlar}</definedNames>"));
     }
-    cw.push_str("<calcPr calcId=\"191029\" fullCalcOnLoad=\"1\"/></workbook>");
+    cw.push_str("<calcPr calcId=\"191029\" fullCalcOnLoad=\"1\"/>");
+    if !py.onbellekler.is_empty() {
+        cw.push_str("<pivotCaches>");
+        for (id, yol) in &py.onbellekler {
+            cw.push_str(&format!("<pivotCache cacheId=\"{id}\" r:id=\"rIdPv{id}\"/>"));
+            rels.push_str(&format!("<Relationship Id=\"rIdPv{id}\" Type=\"{R}/pivotCacheDefinition\" Target=\"{}\"/>", yol.trim_start_matches("xl/")));
+        }
+        cw.push_str("</pivotCaches>");
+    }
+    cw.push_str("</workbook>");
     rels.push_str(&format!(
         "<Relationship Id=\"rId{}\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles\" Target=\"styles.xml\"/><Relationship Id=\"rId{}\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/sharedStrings\" Target=\"sharedStrings.xml\"/></Relationships>",
         n + 1,
@@ -1570,6 +1582,10 @@ fn yaz_korumali<Y: Write + Seek>(k: &Kitap, oz: &OzgunPaket, yazici: Y) -> Sonuc
         }
     }
     let mut yeni_rels: Vec<(String, String)> = Vec::new(); // (rId, hedef)
+    let mut py = PivotYazimi {
+        sonraki_id: ana(wd.root_element(), "pivotCaches").map_or(0, |pc| hepsi(pc, "pivotCache").filter_map(|n| n.attribute("cacheId")?.parse::<u32>().ok()).max().unwrap_or(0)) + 1,
+        ..Default::default()
+    };
     let mut sayfa_satirlari = String::new();
     let mut kullanilan_yollar: Vec<String> = Vec::new();
     let mut eski_sira_yeni: HashMap<usize, usize> = HashMap::new();
@@ -1584,6 +1600,7 @@ fn yaz_korumali<Y: Write + Seek>(k: &Kitap, oz: &OzgunPaket, yazici: Y) -> Sonuc
                 let xml = sayfa_yamala(k, i, &o.xml, &xf, &mut metinler).unwrap_or_else(|| sayfa_yaz(k, i, &xf, &mut metinler));
                 let (xml, turler) = cizimleri_bagla(k, i, &o.yol, xml, &mut dosyalar, &mut sira);
                 yeni_tur.extend(turler);
+                yeni_tur.extend(pivotlari_bagla(k, i, &o.yol, &mut dosyalar, &mut sira, &mut py));
                 dosyalar.insert(o.yol.clone(), xml.into_bytes());
                 (o.yol.clone(), oz.sayfa_rid.get(&o.yol).cloned().unwrap_or_default(), id.clone())
             }
@@ -1603,6 +1620,7 @@ fn yaz_korumali<Y: Write + Seek>(k: &Kitap, oz: &OzgunPaket, yazici: Y) -> Sonuc
                 sira.push(yol.clone());
                 let (xml, turler) = cizimleri_bagla(k, i, &yol, xml, &mut dosyalar, &mut sira);
                 yeni_tur.extend(turler);
+                yeni_tur.extend(pivotlari_bagla(k, i, &yol, &mut dosyalar, &mut sira, &mut py));
                 dosyalar.insert(yol.clone(), xml.into_bytes());
                 yeni_rels.push((rid.clone(), format!("worksheets/sheet{n}.xml")));
                 yeni_tur.push(format!("<Override PartName=\"/{yol}\" ContentType=\"{SAYFA_TURU}\"/>"));
@@ -1623,6 +1641,13 @@ fn yaz_korumali<Y: Write + Seek>(k: &Kitap, oz: &OzgunPaket, yazici: Y) -> Sonuc
     // Hesap zinciri artık geçersiz.
     if let Some(cc) = tur_yolu("calcChain") {
         kaldirilan.push(cc);
+    }
+    // Yerini yenisi alan pivotların artık hiçbir tablonun kullanmadığı önbellekleri.
+    let tablolar: Vec<String> = dosyalar.keys().filter(|y| y.contains("pivotTables/") && y.ends_with(".xml") && !y.contains("/_rels/")).cloned().collect();
+    let kullanilan_onbellek: Vec<String> = tablolar.iter().flat_map(|t| iliskiler(&dosyalar, t).into_values().filter(|(_, tt, _)| tt == "pivotCacheDefinition").map(|(h, ..)| h)).collect();
+    for c in py.eski_onbellekler.iter().filter(|c| !kullanilan_onbellek.contains(c)) {
+        kaldirilan.extend(iliskiler(&dosyalar, c).into_values().filter(|(_, t, dis)| !dis && t == "pivotCacheRecords").map(|(h, ..)| h));
+        kaldirilan.push(c.clone());
     }
     for y in &kaldirilan {
         dosyalar.remove(y);
@@ -1714,6 +1739,38 @@ fn yaz_korumali<Y: Write + Seek>(k: &Kitap, oz: &OzgunPaket, yazici: Y) -> Sonuc
             }
         }
     }
+    // Yeni pivot önbellekleri: workbook'ta pivotCaches (calcPr, oleSize, customWorkbookViews'ten sonra).
+    let pc_eski = ana(kok, "pivotCaches");
+    if !py.onbellekler.is_empty() || pc_eski.is_some() {
+        let mut kayit = String::new();
+        if let Some(pc) = pc_eski {
+            for n in hepsi(pc, "pivotCache") {
+                if r_id(n).and_then(|r| wrels.get(r)).is_some_and(|(h, _, dis)| !dis && kaldirilan.contains(h)) {
+                    continue;
+                }
+                kayit.push_str(&wb[n.range()]);
+            }
+        }
+        for (id, yol) in &py.onbellekler {
+            azami_rid += 1;
+            let rid = format!("rId{azami_rid}");
+            kayit.push_str(&format!("<pivotCache cacheId=\"{id}\" r:id=\"{rid}\"/>"));
+            let hedef = match yol.strip_prefix(&format!("{calisma_dizini}/")) {
+                Some(g) if !calisma_dizini.is_empty() => g.to_string(),
+                _ => format!("/{yol}"),
+            };
+            yeni_rels.push((rid, hedef));
+        }
+        match pc_eski {
+            Some(pc) => degisim.push((pc.range().start, pc.range().end, if kayit.is_empty() { String::new() } else { format!("<pivotCaches>{kayit}</pivotCaches>") })),
+            None => {
+                let sonra = ["customWorkbookViews", "oleSize", "calcPr"].iter().find_map(|a| ana(kok, a)).or_else(|| ana(kok, "definedNames")).or_else(|| ana(kok, "sheets"));
+                if let Some(n) = sonra {
+                    degisim.push((n.range().end, n.range().end, format!("<pivotCaches>{kayit}</pivotCaches>")));
+                }
+            }
+        }
+    }
     degisim.sort_by_key(|x| x.0);
     let mut yeni_wb = String::with_capacity(wb.len() + 1024);
     let mut i = 0;
@@ -1741,7 +1798,13 @@ fn yaz_korumali<Y: Write + Seek>(k: &Kitap, oz: &OzgunPaket, yazici: Y) -> Sonuc
         }
     }
     for (rid, hedef) in &yeni_rels {
-        let tur = if hedef.starts_with("worksheets/") { SAYFA_ILISKISI.to_string() } else { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/sharedStrings".to_string() };
+        let tur = if hedef.starts_with("worksheets/") {
+            SAYFA_ILISKISI.to_string()
+        } else if hedef.contains("pivotCache/") {
+            format!("{R}/pivotCacheDefinition")
+        } else {
+            "http://schemas.openxmlformats.org/officeDocument/2006/relationships/sharedStrings".to_string()
+        };
         yeni_rx.push_str(&format!("<Relationship Id=\"{rid}\" Type=\"{tur}\" Target=\"{hedef}\"/>"));
     }
     yeni_rx.push_str("</Relationships>");
@@ -1751,8 +1814,14 @@ fn yaz_korumali<Y: Write + Seek>(k: &Kitap, oz: &OzgunPaket, yazici: Y) -> Sonuc
     if let Some(ct) = metin(&dosyalar, "[Content_Types].xml") {
         if let Ok(cd) = Document::parse(&ct) {
             let mut o = String::from("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\">");
+            // Yeni eklenenler aynı parçanın eski kaydının yerini alır.
+            let yeni_parcalar: Vec<String> = yeni_tur.iter().filter_map(|t| t.split("PartName=\"").nth(1)?.split('"').next().map(str::to_string)).collect();
             for n in cd.root_element().children().filter(Node::is_element) {
-                if n.attribute("PartName").is_some_and(|p| kaldirilan.iter().any(|y| p.trim_start_matches('/') == y)) {
+                if n.attribute("PartName").is_some_and(|p| yeni_parcalar.iter().any(|y| y == p)) {
+                    continue;
+                }
+                // Silinen parçaların (sayfalar, yerini yenisi alan pivotlar) türü de çıkar.
+                if n.attribute("PartName").is_some_and(|p| kaldirilan.iter().any(|y| p.trim_start_matches('/') == y) || !dosyalar.contains_key(p.trim_start_matches('/'))) {
                     continue;
                 }
                 o.push_str(&ct[n.range()]);
@@ -1925,6 +1994,93 @@ fn cizimleri_bagla(k: &Kitap, si: usize, sayfa_yolu: &str, mut xml: String, d: &
         iliski_ekle(d, sira, &srels, &format!("<Relationship Id=\"rIdYztCizim\" Type=\"{R}/drawing\" Target=\"../drawings/{ca}\"/>"));
     }
     (xml, turler)
+}
+
+// ------------------------------------------------------------------ pivot tablolar
+
+const PIVOT_TABLO_TURU: &str = "application/vnd.openxmlformats-officedocument.spreadsheetml.pivotTable+xml";
+const PIVOT_ONBELLEK_TURU: &str = "application/vnd.openxmlformats-officedocument.spreadsheetml.pivotCacheDefinition+xml";
+
+/// Yazıt'ta oluşturulan ya da yeniden yazılan pivotları pakete yazar ve sayfaya bağlar;
+/// yerini aldıkları özgün parçalar çıkar. `onbellekler`e (cacheId, xl/ altındaki yol) eklenir.
+/// Kaydetme boyunca pivot önbellek kayıtları.
+#[derive(Default)]
+struct PivotYazimi {
+    sonraki_id: u32,
+    /// Yeni önbellekler: (cacheId, yol).
+    onbellekler: Vec<(u32, String)>,
+    /// Yerini yenisi alan tabloların önbellekleri.
+    eski_onbellekler: Vec<String>,
+}
+
+fn pivotlari_bagla(k: &Kitap, si: usize, sayfa_yolu: &str, d: &mut Dosyalar, sira: &mut Vec<String>, py: &mut PivotYazimi) -> Vec<String> {
+    use super::pivot;
+    let s = &k.sayfalar[si];
+    let mut turler = Vec::new();
+    if !s.pivotlar.iter().any(|p| p.yeni) {
+        return turler;
+    }
+    let (sd, sa) = sayfa_yolu.rsplit_once('/').unwrap_or(("", sayfa_yolu));
+    let srels = format!("{sd}/_rels/{sa}.rels");
+    let eskiler: Vec<String> = s.pivotlar.iter().filter(|p| p.yeni).filter_map(|p| p.ozgun_yol.clone()).collect();
+    if !eskiler.is_empty() {
+        let silinecek: Vec<String> = iliskiler(d, sayfa_yolu).into_iter().filter(|(_, (h, _, dis))| !dis && eskiler.contains(h)).map(|(r, _)| r).collect();
+        if let Some(x) = metin_al(d, &srels) {
+            if let Ok(rd) = Document::parse(&x) {
+                let mut o = String::from("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\">");
+                for r in rd.root_element().children().filter(Node::is_element) {
+                    if !silinecek.iter().any(|s| Some(s.as_str()) == r.attribute("Id")) {
+                        o.push_str(&x[r.range()]);
+                    }
+                }
+                o.push_str("</Relationships>");
+                d.insert(srels.clone(), o.into_bytes());
+            }
+        }
+        for y in &eskiler {
+            py.eski_onbellekler.extend(iliskiler(d, y).into_values().filter(|(_, t, dis)| !dis && t == "pivotCacheDefinition").map(|(h, ..)| h));
+            let (yd, ya) = y.rsplit_once('/').unwrap_or(("", y));
+            let yr = format!("{yd}/_rels/{ya}.rels");
+            d.remove(y);
+            d.remove(&yr);
+            sira.retain(|a| a != y && *a != yr);
+        }
+    }
+    for p in s.pivotlar.iter().filter(|p| p.yeni && p.alan.is_some()) {
+        let id = py.sonraki_id;
+        let (Some(oxml), Some(txml)) = (pivot::xlsx_onbellek(k, p), pivot::xlsx_tablo(k, p, id)) else { continue };
+        py.sonraki_id += 1;
+        let oyol = bos_yol(d, |n| format!("xl/pivotCache/pivotCacheDefinition{n}.xml"));
+        d.insert(oyol.clone(), oxml.into_bytes());
+        sira.push(oyol.clone());
+        let tyol = bos_yol(d, |n| format!("xl/pivotTables/pivotTable{n}.xml"));
+        d.insert(tyol.clone(), txml.into_bytes());
+        sira.push(tyol.clone());
+        let oad = oyol.rsplit('/').next().unwrap_or("");
+        let tad = tyol.rsplit('/').next().unwrap_or("");
+        iliski_ekle(d, sira, &format!("xl/pivotTables/_rels/{tad}.rels"), &format!("<Relationship Id=\"rId1\" Type=\"{R}/pivotCacheDefinition\" Target=\"../pivotCache/{oad}\"/>"));
+        iliski_ekle(d, sira, &srels, &format!("<Relationship Id=\"rIdYztPv{id}\" Type=\"{R}/pivotTable\" Target=\"../pivotTables/{tad}\"/>"));
+        turler.push(format!("<Override PartName=\"/{oyol}\" ContentType=\"{PIVOT_ONBELLEK_TURU}\"/>"));
+        turler.push(format!("<Override PartName=\"/{tyol}\" ContentType=\"{PIVOT_TABLO_TURU}\"/>"));
+        py.onbellekler.push((id, oyol));
+    }
+    turler
+}
+
+/// Kitaptaki sayfaların pivot tablolarını okur.
+fn pivotlari_oku(kitap: &mut Kitap, d: &Dosyalar) {
+    for s in kitap.sayfalar.iter_mut() {
+        let Some(oz) = s.ozgun.clone() else { continue };
+        let mut hedefler: Vec<String> = iliskiler(d, &oz.yol).into_values().filter(|(_, t, dis)| !dis && t == "pivotTable").map(|(h, ..)| h).collect();
+        hedefler.sort();
+        for h in hedefler {
+            let Some(tx) = metin_al(d, &h) else { continue };
+            let Some(cx) = iliskiler(d, &h).into_values().find(|(_, t, _)| t == "pivotCacheDefinition").and_then(|(c, ..)| metin_al(d, &c)) else { continue };
+            if let Some(p) = super::pivot::xlsx_oku(&tx, &cx, &s.ad, &h) {
+                s.pivotlar.push(p);
+            }
+        }
+    }
 }
 
 // ------------------------------------------------------------------ sayfa düzeni

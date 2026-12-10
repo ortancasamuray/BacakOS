@@ -353,6 +353,8 @@ pub struct Sayfa {
     pub suzgec: Option<Suzgec>,
     /// Yazdırma ayarları.
     pub duzen: SayfaDuzeni,
+    /// Bu sayfadaki pivot tablolar.
+    pub pivotlar: Vec<Pivot>,
     /// Okunan dosyadaki özgün parça (kaydederken korunacak bölümler için).
     pub ozgun: Option<Rc<OzgunSayfa>>,
     /// Kullanılan alanın sağ alt köşesi (önbellek; `None` boş sayfa).
@@ -381,6 +383,7 @@ impl Sayfa {
             kopruler: HashMap::new(),
             suzgec: None,
             duzen: SayfaDuzeni::default(),
+            pivotlar: Vec::new(),
             ozgun: None,
             kullanilan: RefCell::new(None),
         }
@@ -592,6 +595,71 @@ pub struct Dogrulama {
 }
 
 /// Okunan sayfanın özgün XML'i ve parça yolu.
+/// Pivot tablo değer alanının özetleme işlevi.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Toplama {
+    Toplam,
+    Say,
+    Ortalama,
+    EnBuyuk,
+    EnKucuk,
+}
+
+impl Toplama {
+    pub const HEPSI: [Toplama; 5] = [Toplama::Toplam, Toplama::Say, Toplama::Ortalama, Toplama::EnBuyuk, Toplama::EnKucuk];
+
+    pub fn ad(self) -> &'static str {
+        match self {
+            Toplama::Toplam => "Toplam",
+            Toplama::Say => "Say",
+            Toplama::Ortalama => "Ortalama",
+            Toplama::EnBuyuk => "En büyük",
+            Toplama::EnKucuk => "En küçük",
+        }
+    }
+
+    /// XLSX `dataField/@subtotal`.
+    pub fn xlsx(self) -> &'static str {
+        match self {
+            Toplama::Toplam => "sum",
+            Toplama::Say => "count",
+            Toplama::Ortalama => "average",
+            Toplama::EnBuyuk => "max",
+            Toplama::EnKucuk => "min",
+        }
+    }
+
+    pub fn xlsx_oku(s: &str) -> Toplama {
+        match s {
+            "count" | "countNums" => Toplama::Say,
+            "average" => Toplama::Ortalama,
+            "max" => Toplama::EnBuyuk,
+            "min" => Toplama::EnKucuk,
+            _ => Toplama::Toplam,
+        }
+    }
+}
+
+/// Pivot tablo: kaynak aralığın (ilk satır başlık) alanları satır, sütun ve
+/// değer olarak özetlenir; sonuç bu sayfada `hedef`ten başlayarak yazılır.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Pivot {
+    pub ad: String,
+    pub kaynak_sayfa: String,
+    pub kaynak: Aralik,
+    pub hedef: Adres,
+    /// Alan sırası (kaynaktaki sütun farkı).
+    pub satirlar: Vec<u32>,
+    pub sutun: Option<u32>,
+    pub degerler: Vec<(u32, Toplama)>,
+    /// Son yazılan alan (yenilerken temizlenir).
+    pub alan: Option<Aralik>,
+    /// Yazıt'ta oluşturuldu ya da yeniden yazıldı: tanımı kaydederken üretilir.
+    pub yeni: bool,
+    /// Dosyadan okunduysa pivotTable parçasının yolu.
+    pub ozgun_yol: Option<String>,
+}
+
 /// Yazdırma ayarları (XLSX `pageMargins`, `pageSetup`, `printOptions`, `headerFooter`,
 /// `_xlnm.Print_Area`, `_xlnm.Print_Titles`).
 #[derive(Clone, Debug, PartialEq)]

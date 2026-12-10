@@ -91,6 +91,34 @@ export struct HtSuzDugme {
     etkin: bool,
 }
 
+export struct HtPivotAlan {
+    ad: string,
+    // 0 yok, 1 satır, 2 sütun, 3 değer
+    rol: int,
+    toplama: string,
+    // Satır alanı sırası (1, 2); 0 değil.
+    sira: int,
+}
+
+component PivotCip inherits Rectangle {
+    in property <string> metin;
+    in property <bool> secili;
+    callback tiklandi();
+    width: cip-yazi.preferred-width + 24px;
+    height: 36px;
+    border-radius: 18px;
+    background: self.secili ? BacakTema.vurgu : cip-dokunus.has-hover ? BacakTema.yuzey2 : transparent;
+    border-width: 1px;
+    border-color: self.secili ? BacakTema.vurgu : BacakTema.cizgi;
+    cip-yazi := Text {
+        text: root.metin;
+        color: root.secili ? BacakTema.vurgu-metin : BacakTema.metin;
+        vertical-alignment: center;
+        horizontal-alignment: center;
+    }
+    cip-dokunus := TouchArea { clicked => { root.tiklandi(); } }
+}
+
 export struct HtSecenek {
     metin: string,
     secili: bool,
@@ -214,6 +242,15 @@ export global Tablo {
     callback sayfa-sec(int);
     callback liste-sec(int);
     callback suzgec-ac(int);
+    // Pivot tablo penceresi
+    in property <bool> pivot-acik;
+    in property <[HtPivotAlan]> pivot-alanlar;
+    in property <string> pivot-kaynak;
+    in property <bool> pivot-duzenle;
+    callback pivot-rol(int, int);
+    callback pivot-toplama(int);
+    callback pivot-tamam();
+    callback pivot-vazgec();
     callback grafik-ekle(int);
     callback suzgec-isaret(int);
     callback suzgec-hepsi();
@@ -705,6 +742,9 @@ export component HesapTablosu inherits Rectangle {
                     Ayirac { }
                     AracDugme { simge: Simge.suz; metin: "Süz"; ipucu: "Başlık satırına süzgeç düğmeleri koy / kaldır"; secili: Tablo.suzgec-dugmeler.length > 0; tiklandi => { Tablo.komut("suz"); } }
                     AracDugme { simge: Simge.suz-temizle; metin: "Süzgeci temizle"; ipucu: "Tüm satırları yeniden göster"; tiklandi => { Tablo.komut("suzgec-temizle"); } }
+                    Ayirac { }
+                    AracDugme { simge: Simge.pivot; metin: "Pivot tablo"; ipucu: "Seçili veriyi özetle (pivot içindeyken düzenler)"; tiklandi => { Tablo.komut("pivot"); } }
+                    AracDugme { simge: Simge.yenile-ok; metin: "Pivotları yenile"; ipucu: "Kaynak verideki değişiklikleri pivot tablolara yansıt"; tiklandi => { Tablo.komut("pivot-yenile"); } }
                     Ayirac { }
                     AracDugme { simge: Simge.gizle; metin: "Satırları gizle"; tiklandi => { Tablo.komut("satir-gizle"); } }
                     AracDugme { simge: Simge.goster; metin: "Satırları göster"; ipucu: "Seçimdeki gizli satırları aç"; tiklandi => { Tablo.komut("satir-goster"); } }
@@ -1705,6 +1745,64 @@ export component HesapTablosu inherits Rectangle {
     }
 
     // Sayfa adı penceresi
+    pivot-penceresi := Rectangle {
+        visible: Tablo.pivot-acik;
+        background: #00000080;
+        TouchArea { }
+        Rectangle {
+            width: min(parent.width - 32px, 620px);
+            height: min(parent.height - 32px, pivot-kutu.preferred-height);
+            background: BacakTema.yuzey;
+            border-radius: BacakTema.yaricap;
+            pivot-kutu := VerticalLayout {
+                padding: BacakTema.dolgu;
+                spacing: BacakTema.bosluk;
+                BacakBaslik { text: Tablo.pivot-duzenle ? "Pivot tabloyu düzenle" : "Pivot tablo"; }
+                Text { text: "Kaynak: " + Tablo.pivot-kaynak + " · Satır ve sütun alanları gruplar, değer alanları özetlenir. Özetleme işlevini değiştirmek için değer düğmesindeki ada dokunun."; color: BacakTema.soluk; wrap: word-wrap; }
+                ListView {
+                    min-height: min(Tablo.pivot-alanlar.length * 48px, 300px);
+                    for a[i] in Tablo.pivot-alanlar: Rectangle {
+                        height: 48px;
+                        HorizontalLayout {
+                            spacing: 6px;
+                            alignment: stretch;
+                            Text {
+                                text: a.ad;
+                                color: BacakTema.metin;
+                                vertical-alignment: center;
+                                overflow: elide;
+                                min-width: 80px;
+                                horizontal-stretch: 1;
+                            }
+                            VerticalLayout {
+                                alignment: center;
+                                PivotCip { width: 84px; metin: a.sira > 0 ? "Satır " + a.sira : "Satır"; secili: a.rol == 1; tiklandi => { Tablo.pivot-rol(i, 1); } }
+                            }
+                            VerticalLayout {
+                                alignment: center;
+                                PivotCip { width: 76px; metin: "Sütun"; secili: a.rol == 2; tiklandi => { Tablo.pivot-rol(i, 2); } }
+                            }
+                            VerticalLayout {
+                                alignment: center;
+                                PivotCip { width: 76px; metin: "Değer"; secili: a.rol == 3; tiklandi => { Tablo.pivot-rol(i, 3); } }
+                            }
+                            Rectangle {
+                                width: 124px;
+                                if a.rol == 3: PivotCip { width: parent.width; metin: a.toplama + " ▾"; secili: false; tiklandi => { Tablo.pivot-toplama(i); } }
+                            }
+                        }
+                    }
+                }
+                HorizontalLayout {
+                    alignment: end;
+                    spacing: BacakTema.bosluk;
+                    BacakDugme { metin: "Vazgeç"; tiklandi => { Tablo.pivot-vazgec(); izgara-odak.focus(); } }
+                    BacakDugme { metin: Tablo.pivot-duzenle ? "Güncelle" : "Oluştur"; birincil: true; tiklandi => { Tablo.pivot-tamam(); izgara-odak.focus(); } }
+                }
+            }
+        }
+    }
+
     ad-penceresi := Rectangle {
         in-out property <bool> acik: false;
         in-out property <string> ad;
