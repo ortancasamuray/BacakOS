@@ -355,6 +355,8 @@ pub struct Sayfa {
     pub duzen: SayfaDuzeni,
     /// Bu sayfadaki pivot tablolar.
     pub pivotlar: Vec<Pivot>,
+    /// Doğrulama kuralları değişti (kaydederken yeniden yazılır).
+    pub dogrulama_degisti: bool,
     /// Okunan dosyadaki özgün parça (kaydederken korunacak bölümler için).
     pub ozgun: Option<Rc<OzgunSayfa>>,
     /// Kullanılan alanın sağ alt köşesi (önbellek; `None` boş sayfa).
@@ -384,6 +386,7 @@ impl Sayfa {
             suzgec: None,
             duzen: SayfaDuzeni::default(),
             pivotlar: Vec::new(),
+            dogrulama_degisti: false,
             ozgun: None,
             kullanilan: RefCell::new(None),
         }
@@ -582,19 +585,48 @@ pub struct Kosullu {
     pub fark: Fark,
 }
 
-/// Veri doğrulama (şimdilik açılır liste gösterimi için).
-#[derive(Clone, Debug)]
+/// Veri doğrulama kuralı (XLSX `dataValidation`).
+#[derive(Clone, Debug, Default)]
 pub struct Dogrulama {
     pub araliklar: Vec<Aralik>,
-    /// "list", "whole"…
+    /// "list", "whole", "decimal", "date", "time", "textLength", "custom" ya da "none".
     pub tur: Rc<str>,
-    /// Liste için: sabit değerler ya da aralık formülü.
+    /// "between", "notBetween", "equal", "notEqual", "greaterThan", "lessThan",
+    /// "greaterThanOrEqual", "lessThanOrEqual".
+    pub islec: Rc<str>,
+    /// XLSX formül metinleri (`=` olmadan, İngilizce).
+    pub f1: String,
+    pub f2: String,
+    /// Liste için: sabit değerler ya da aralık formülü (`f1`den türer).
     pub formul: Option<Rc<Ifade>>,
     pub liste: Vec<Rc<str>>,
     pub acilir: bool,
+    pub bos_izin: bool,
+    pub giris_goster: bool,
+    pub giris_baslik: String,
+    pub giris_ileti: String,
+    pub hata_goster: bool,
+    /// "stop", "warning", "information".
+    pub hata_turu: Rc<str>,
+    pub hata_baslik: String,
+    pub hata_ileti: String,
 }
 
-/// Okunan sayfanın özgün XML'i ve parça yolu.
+impl Dogrulama {
+    /// `f1`den liste değerlerini ya da liste formülünü çıkarır.
+    pub fn liste_kur(&mut self) {
+        self.liste.clear();
+        self.formul = None;
+        if &*self.tur == "list" {
+            if let Some(ic) = self.f1.strip_prefix('"').and_then(|m| m.strip_suffix('"')) {
+                self.liste = ic.split(',').map(|p| Rc::from(p.trim())).collect();
+            } else {
+                self.formul = super::formul::coz(&self.f1, false).ok().map(Rc::new);
+            }
+        }
+    }
+}
+
 /// Pivot tablo değer alanının özetleme işlevi.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Toplama {
@@ -737,6 +769,7 @@ pub struct Suzgec {
     pub eski_boy: BTreeMap<u32, f32>,
 }
 
+/// Okunan sayfanın özgün XML'i ve parça yolu.
 #[derive(Debug)]
 pub struct OzgunSayfa {
     pub yol: String,

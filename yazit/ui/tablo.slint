@@ -248,6 +248,29 @@ export global Tablo {
     in property <string> pivot-kaynak;
     in property <bool> pivot-duzenle;
     callback pivot-rol(int, int);
+    // Veri doğrulama penceresi (alanlar Rust'tan doldurulur, Tamam'da okunur)
+    in-out property <bool> dv-acik;
+    in property <string> dv-aralik;
+    in-out property <int> dv-tur;
+    in-out property <int> dv-islec;
+    in-out property <string> dv-deger1;
+    in-out property <string> dv-deger2;
+    in-out property <bool> dv-bos: true;
+    in-out property <bool> dv-acilir: true;
+    in-out property <string> dv-giris-baslik;
+    in-out property <string> dv-giris-ileti;
+    in-out property <int> dv-hata-turu;
+    in-out property <string> dv-hata-baslik;
+    in-out property <string> dv-hata-ileti;
+    callback dv-tamam();
+    callback dv-temizle();
+    // Giriş iletisi kartı ve geçersiz veri daireleri (içerik pikseli)
+    in property <bool> dv-ipucu-gorunur;
+    in property <length> dv-ipucu-x;
+    in property <length> dv-ipucu-y;
+    in property <string> dv-ipucu-baslik;
+    in property <string> dv-ipucu-ileti;
+    in property <[HtKutu]> dv-daireler;
     callback pivot-toplama(int);
     callback pivot-tamam();
     callback pivot-vazgec();
@@ -743,6 +766,9 @@ export component HesapTablosu inherits Rectangle {
                     AracDugme { simge: Simge.suz; metin: "Süz"; ipucu: "Başlık satırına süzgeç düğmeleri koy / kaldır"; secili: Tablo.suzgec-dugmeler.length > 0; tiklandi => { Tablo.komut("suz"); } }
                     AracDugme { simge: Simge.suz-temizle; metin: "Süzgeci temizle"; ipucu: "Tüm satırları yeniden göster"; tiklandi => { Tablo.komut("suzgec-temizle"); } }
                     Ayirac { }
+                    AracDugme { simge: Simge.dogrulama; metin: "Veri doğrulama"; ipucu: "Seçime izin verilen değerleri belirle"; tiklandi => { Tablo.komut("dogrulama"); } }
+                    AracDugme { simge: Simge.daire; metin: "Geçersizleri işaretle"; ipucu: "Kurala uymayan hücreleri daire içine al"; secili: Tablo.dv-daireler.length > 0; tiklandi => { Tablo.komut(Tablo.dv-daireler.length > 0 ? "dv-daire-temizle" : "dv-daire"); } }
+                    Ayirac { }
                     AracDugme { simge: Simge.pivot; metin: "Pivot tablo"; ipucu: "Seçili veriyi özetle (pivot içindeyken düzenler)"; tiklandi => { Tablo.komut("pivot"); } }
                     AracDugme { simge: Simge.yenile-ok; metin: "Pivotları yenile"; ipucu: "Kaynak verideki değişiklikleri pivot tablolara yansıt"; tiklandi => { Tablo.komut("pivot-yenile"); } }
                     Ayirac { }
@@ -1109,6 +1135,35 @@ export component HesapTablosu inherits Rectangle {
                     }
                 }
 
+                // Geçersiz veri daireleri
+                for d in Tablo.dv-daireler: Rectangle {
+                    x: d.x;
+                    y: d.y;
+                    width: d.w;
+                    height: d.h;
+                    border-radius: min(self.width, self.height) / 2;
+                    border-width: 2px;
+                    border-color: d.renk;
+                }
+                // Giriş iletisi
+                if Tablo.dv-ipucu-gorunur: Rectangle {
+                    x: Tablo.dv-ipucu-x;
+                    y: Tablo.dv-ipucu-y;
+                    width: min(280px, max(140px, dv-ipucu-kutu.preferred-width));
+                    height: dv-ipucu-kutu.preferred-height;
+                    background: #fffbe6;
+                    border-width: 1px;
+                    border-color: #c9b458;
+                    border-radius: 4px;
+                    drop-shadow-blur: 6px;
+                    drop-shadow-color: #00000040;
+                    dv-ipucu-kutu := VerticalLayout {
+                        padding: 8px;
+                        spacing: 2px;
+                        if Tablo.dv-ipucu-baslik != "": Text { text: Tablo.dv-ipucu-baslik; color: #1a1c22; font-weight: 700; wrap: word-wrap; }
+                        Text { text: Tablo.dv-ipucu-ileti; color: #1a1c22; wrap: word-wrap; }
+                    }
+                }
                 // Sayfa sınırları (kesikli)
                 for c in Tablo.sayfa-cizgileri: Rectangle {
                     x: c.x;
@@ -1745,6 +1800,120 @@ export component HesapTablosu inherits Rectangle {
     }
 
     // Sayfa adı penceresi
+    dv-penceresi := Rectangle {
+        visible: Tablo.dv-acik;
+        background: #00000080;
+        TouchArea { }
+        Rectangle {
+            width: min(parent.width - 32px, 680px);
+            height: min(parent.height - 32px, dv-kutu.preferred-height + 3 * BacakTema.dolgu);
+            background: BacakTema.yuzey;
+            border-radius: BacakTema.yaricap;
+            clip: true;
+            Flickable {
+                content-height: dv-kutu.preferred-height + 3 * BacakTema.dolgu;
+                dv-kutu := VerticalLayout {
+                    x: BacakTema.dolgu;
+                    y: BacakTema.dolgu;
+                    width: parent.width - 2 * BacakTema.dolgu;
+                    height: self.preferred-height;
+                    spacing: BacakTema.bosluk;
+                    BacakBaslik { text: "Veri doğrulama · " + Tablo.dv-aralik; }
+                    Text { text: "İzin verilen"; color: BacakTema.soluk; }
+                    HorizontalLayout {
+                        spacing: 6px;
+                        alignment: start;
+                        for t[i] in ["Her değer", "Tam sayı", "Ondalık", "Liste"]: PivotCip {
+                            metin: t;
+                            secili: Tablo.dv-tur == i;
+                            tiklandi => { Tablo.dv-tur = i; }
+                        }
+                    }
+                    HorizontalLayout {
+                        spacing: 6px;
+                        alignment: start;
+                        for t[i] in ["Tarih", "Saat", "Metin uzunluğu", "Özel"]: PivotCip {
+                            metin: t;
+                            secili: Tablo.dv-tur == i + 4;
+                            tiklandi => { Tablo.dv-tur = i + 4; }
+                        }
+                    }
+                    if Tablo.dv-tur != 0 && Tablo.dv-tur != 3 && Tablo.dv-tur != 7: HorizontalLayout {
+                        spacing: 6px;
+                        alignment: start;
+                        for t[i] in ["arasında", "arasında değil", "eşit", "eşit değil"]: PivotCip {
+                            metin: t;
+                            secili: Tablo.dv-islec == i;
+                            tiklandi => { Tablo.dv-islec = i; }
+                        }
+                    }
+                    if Tablo.dv-tur != 0 && Tablo.dv-tur != 3 && Tablo.dv-tur != 7: HorizontalLayout {
+                        spacing: 6px;
+                        alignment: start;
+                        for t[i] in ["büyük", "küçük", "büyük/eşit", "küçük/eşit"]: PivotCip {
+                            metin: t;
+                            secili: Tablo.dv-islec == i + 4;
+                            tiklandi => { Tablo.dv-islec = i + 4; }
+                        }
+                    }
+                    if Tablo.dv-tur != 0: HorizontalLayout {
+                        spacing: BacakTema.bosluk;
+                        VerticalLayout {
+                            spacing: 4px;
+                            alignment: start;
+                            Text {
+                                color: BacakTema.soluk;
+                                text: Tablo.dv-tur == 3 ? "Kaynak: değerleri ; ile ayırın ya da aralık girin (=$A$1:$A$10)" : Tablo.dv-tur == 7 ? "Formül (DOĞRU olan değerler kabul edilir), ör. =A1>0" : (Tablo.dv-islec <= 1 ? "En küçük" : "Değer") + (Tablo.dv-tur == 4 ? " (gg.aa.yyyy ya da =formül)" : Tablo.dv-tur == 5 ? " (ss:dd ya da =formül)" : " (sayı ya da =formül)");
+                                overflow: elide;
+                            }
+                            CubukGirdi { text <=> Tablo.dv-deger1; }
+                        }
+                        if Tablo.dv-islec <= 1 && Tablo.dv-tur != 3 && Tablo.dv-tur != 7: VerticalLayout {
+                            spacing: 4px;
+                            alignment: start;
+                            Text { text: "En büyük"; color: BacakTema.soluk; }
+                            CubukGirdi { text <=> Tablo.dv-deger2; }
+                        }
+                    }
+                    HorizontalLayout {
+                        spacing: 6px;
+                        alignment: start;
+                        PivotCip { metin: "Boş hücrelere izin ver"; secili: Tablo.dv-bos; tiklandi => { Tablo.dv-bos = !Tablo.dv-bos; } }
+                        if Tablo.dv-tur == 3: PivotCip { metin: "Açılır liste göster"; secili: Tablo.dv-acilir; tiklandi => { Tablo.dv-acilir = !Tablo.dv-acilir; } }
+                    }
+                    Text { text: "Giriş iletisi (hücre seçilince gösterilir)"; color: BacakTema.soluk; }
+                    HorizontalLayout {
+                        spacing: BacakTema.bosluk;
+                        CubukGirdi { width: 200px; ipucu: "Başlık"; text <=> Tablo.dv-giris-baslik; }
+                        CubukGirdi { ipucu: "İleti"; text <=> Tablo.dv-giris-ileti; }
+                    }
+                    Text { text: "Hata uyarısı (kurala uymayan değer girilince)"; color: BacakTema.soluk; }
+                    HorizontalLayout {
+                        spacing: 6px;
+                        alignment: start;
+                        for t[i] in ["Durdur", "Uyarı", "Bilgi"]: PivotCip {
+                            metin: t;
+                            secili: Tablo.dv-hata-turu == i;
+                            tiklandi => { Tablo.dv-hata-turu = i; }
+                        }
+                    }
+                    HorizontalLayout {
+                        spacing: BacakTema.bosluk;
+                        CubukGirdi { width: 200px; ipucu: "Başlık"; text <=> Tablo.dv-hata-baslik; }
+                        CubukGirdi { ipucu: "İleti (boşsa kural açıklanır)"; text <=> Tablo.dv-hata-ileti; }
+                    }
+                    HorizontalLayout {
+                        spacing: BacakTema.bosluk;
+                        BacakDugme { metin: "Tümünü temizle"; tiklandi => { Tablo.dv-temizle(); izgara-odak.focus(); } }
+                        Rectangle { horizontal-stretch: 1; }
+                        BacakDugme { metin: "Vazgeç"; tiklandi => { Tablo.dv-acik = false; izgara-odak.focus(); } }
+                        BacakDugme { metin: "Tamam"; birincil: true; tiklandi => { Tablo.dv-tamam(); izgara-odak.focus(); } }
+                    }
+                }
+            }
+        }
+    }
+
     pivot-penceresi := Rectangle {
         visible: Tablo.pivot-acik;
         background: #00000080;

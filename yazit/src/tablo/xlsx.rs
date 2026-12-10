@@ -694,18 +694,27 @@ fn sayfa_oku(x: &str, ad: &str, yol: &str, o: &Ortam, uyarilar: &mut Vec<String>
     if let Some(dv) = ana(kok, "dataValidations") {
         for n in hepsi(dv, "dataValidation") {
             let araliklar = sqref(n.attribute("sqref").unwrap_or(""));
-            let tur = n.attribute("type").unwrap_or("none");
-            let f1 = ana(n, "formula1").and_then(|f| f.text()).unwrap_or("").trim().to_string();
-            let mut liste = Vec::new();
-            let mut formul_ = None;
-            if tur == "list" {
-                if let Some(ic) = f1.strip_prefix('"').and_then(|m| m.strip_suffix('"')) {
-                    liste = ic.split(',').map(|p| Rc::from(p.trim())).collect();
-                } else {
-                    formul_ = formul::coz(&f1, false).ok().map(Rc::new);
-                }
-            }
-            s.dogrulama.push(Dogrulama { araliklar, tur: Rc::from(tur), formul: formul_, liste, acilir: !evet(n.attribute("showDropDown")) });
+            let metin = |a: &str| ana(n, a).and_then(|f| f.text()).unwrap_or("").trim().to_string();
+            let nit = |a: &str| n.attribute(a).unwrap_or("").to_string();
+            let mut d = Dogrulama {
+                araliklar,
+                tur: Rc::from(n.attribute("type").unwrap_or("none")),
+                islec: Rc::from(n.attribute("operator").unwrap_or("between")),
+                f1: metin("formula1"),
+                f2: metin("formula2"),
+                acilir: !evet(n.attribute("showDropDown")),
+                bos_izin: evet(n.attribute("allowBlank")),
+                giris_goster: evet(n.attribute("showInputMessage")),
+                giris_baslik: nit("promptTitle"),
+                giris_ileti: nit("prompt"),
+                hata_goster: evet(n.attribute("showErrorMessage")),
+                hata_turu: Rc::from(n.attribute("errorStyle").unwrap_or("stop")),
+                hata_baslik: nit("errorTitle"),
+                hata_ileti: nit("error"),
+                ..Default::default()
+            };
+            d.liste_kur();
+            s.dogrulama.push(d);
         }
     }
     // Köprüler
@@ -1280,6 +1289,7 @@ fn sayfa_yaz(k: &Kitap, si: usize, xf: &[u32], metinler: &mut Metinler) -> Strin
     o.push_str(&sheetdata_xml(k, si, xf, metinler));
     o.push_str(&super::suzgec::xml(s));
     o.push_str(&merge_xml(s));
+    o.push_str(&super::dogrulama::xml(s));
     o.push_str(&duzen_xml(&s.duzen).concat());
     o.push_str("</worksheet>");
     o
@@ -1328,6 +1338,9 @@ fn sayfa_yamala(k: &Kitap, si: usize, xml: &str, xf: &[u32], metinler: &mut Meti
     koy("sheetData", sheetdata_xml(k, si, xf, metinler));
     koy("autoFilter", super::suzgec::xml(s));
     koy("mergeCells", merge_xml(s));
+    if s.dogrulama_degisti {
+        koy("dataValidations", super::dogrulama::xml(s));
+    }
     if s.duzen.degisti {
         let [secenek, kenar, kurulum, bilgi] = duzen_xml(&s.duzen);
         koy("printOptions", secenek);

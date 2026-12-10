@@ -12,6 +12,7 @@ pub mod katman;
 pub mod kosul;
 pub mod model;
 mod baski;
+mod dogrulama;
 mod nesne;
 pub mod pivot;
 pub use nesne::resim_ekle_yoldan;
@@ -752,6 +753,7 @@ fn secimi_goster(ui: &Uygulama) {
     g.set_suzgec_dugmeler(model(hal(|h| suzgec::dugmeler(h))));
     g.set_cizim_secim(hal(|h| nesne::secim_kutusu(h)));
     baski::goster(ui);
+    dogrulama::goster(ui);
 }
 
 /// Etkin hücrenin doğrulama listesi (açılır listesi olan bir "list" kuralı varsa).
@@ -759,15 +761,7 @@ fn liste_degerleri(h: &Hal) -> Option<Vec<Deger>> {
     let s = h.sayfa();
     let a = h.imlec;
     let d = s.dogrulama.iter().find(|d| &*d.tur == "list" && d.acilir && d.araliklar.iter().any(|r| r.icinde(a)))?;
-    let mut v: Vec<Deger> = if let Some(e) = &d.formul {
-        h.kitap.ifade_listesi(h.kitap.etkin, a, e)
-    } else {
-        d.liste.iter().map(|m| match gorunus::sayi_tani(m) {
-            Some((n, _)) => Deger::Sayi(n),
-            None => Deger::Metin(m.clone()),
-        }).collect()
-    };
-    v.retain(|d| !matches!(d, Deger::Bos) && !matches!(d, Deger::Metin(m) if m.trim().is_empty()));
+    let v = dogrulama::liste(&h.kitap, h.kitap.etkin, d, a);
     (!v.is_empty()).then_some(v)
 }
 
@@ -1028,6 +1022,30 @@ fn duzen_bitir(ui: &Uygulama, yon: i32) -> bool {
                 return false;
             }
         };
+        // Veri doğrulama (seçimi doldururken ilk hücreye göre).
+        let denetim = hal(|h| {
+            let si = h.kitap.etkin;
+            let a = h.imlec;
+            let deger = match &icerik {
+                Icerik::Formul(e) => h.kitap.ifade_degeri(si, a, e),
+                Icerik::Bos => Deger::Bos,
+                Icerik::Sayi(n) => Deger::Sayi(*n),
+                Icerik::Metin(m) => Deger::Metin(m.clone()),
+                Icerik::Mantik(b) => Deger::Mantik(*b),
+                Icerik::Hata(e) => Deger::Hata(*e),
+            };
+            dogrulama::denetle(&h.kitap, si, a, &deger)
+        });
+        let uyari = match denetim {
+            Ok(u) => u,
+            Err(e) => {
+                crate::bildir(ui, e);
+                return false;
+            }
+        };
+        if let Some(u) = uyari {
+            crate::bildir(ui, u);
+        }
         hal(|h| {
             h.geri_kaydet();
             let a = h.imlec;
@@ -1415,6 +1433,9 @@ fn komut(ui: &Uygulama, k: &str) {
         "suz" => return suzgec::ac_kapat(ui),
         "yazdir" => return baski::yazdir(ui),
         "pivot" => return pivot::ac(ui),
+        "dogrulama" => return dogrulama::ac(ui),
+        "dv-daire" => return dogrulama::daire(ui, true),
+        "dv-daire-temizle" => return dogrulama::daire(ui, false),
         "pivot-yenile" => return pivot::yenile(ui),
         _ if ad.starts_with("sd-") => return baski::ayarla(ui, ad, deger),
         "resim" => return crate::secici_ac(ui, crate::YolModu::TabloResim),
@@ -2903,6 +2924,8 @@ pub fn kur(ui: &Uygulama) {
     bagla!(on_pivot_toplama, |ui, i: i32| pivot::toplama(&ui, i.max(0) as usize));
     bagla!(on_pivot_tamam, |ui| pivot::tamam(&ui));
     bagla!(on_pivot_vazgec, |ui| pivot::vazgec(&ui));
+    bagla!(on_dv_tamam, |ui| dogrulama::tamam(&ui));
+    bagla!(on_dv_temizle, |ui| dogrulama::temizle(&ui));
     bagla!(on_sayfa_ekle, |ui| sayfa_ekle(&ui));
     bagla!(on_sayfa_adlandir, |ui, i: i32, ad: SharedString| sayfa_adlandir(&ui, i.max(0) as usize, &ad));
     bagla!(on_sayfa_sil, |ui, i: i32| sayfa_sil(&ui, i.max(0) as usize));
