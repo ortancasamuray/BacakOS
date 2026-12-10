@@ -14,6 +14,7 @@ pub mod model;
 mod adlar;
 mod baski;
 mod dogrulama;
+mod hedef;
 mod nesne;
 pub mod pivot;
 pub use nesne::resim_ekle_yoldan;
@@ -1437,6 +1438,7 @@ fn komut(ui: &Uygulama, k: &str) {
         "ad-tanimla" => return adlar::ac(ui, true),
         "adlar" => return adlar::ac(ui, false),
         "dogrulama" => return dogrulama::ac(ui),
+        "hedef-ara" => return hedef::ac(ui),
         "dv-daire" => return dogrulama::daire(ui, true),
         "dv-daire-temizle" => return dogrulama::daire(ui, false),
         "pivot-yenile" => return pivot::yenile(ui),
@@ -2933,6 +2935,7 @@ pub fn kur(ui: &Uygulama) {
     bagla!(on_pivot_tamam, |ui| pivot::tamam(&ui));
     bagla!(on_pivot_vazgec, |ui| pivot::vazgec(&ui));
     bagla!(on_dv_tamam, |ui| dogrulama::tamam(&ui));
+    bagla!(on_ha_bul, |ui| hedef::bul(&ui));
     bagla!(on_tad_sec, |ui, i: i32| adlar::sec_(&ui, i.max(0) as usize));
     bagla!(on_tad_kaydet, |ui| adlar::kaydet(&ui));
     bagla!(on_tad_sil, |ui, i: i32| adlar::sil(&ui, i.max(0) as usize));

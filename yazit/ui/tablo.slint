@@ -269,6 +269,12 @@ export global Tablo {
     in-out property <string> dv-hata-baslik;
     in-out property <string> dv-hata-ileti;
     callback dv-tamam();
+    // Hedef arama penceresi
+    in-out property <bool> ha-acik;
+    in-out property <string> ha-hedef;
+    in-out property <string> ha-deger;
+    in-out property <string> ha-degisen;
+    callback ha-bul();
     // Adlar penceresi
     in-out property <bool> tad-acik;
     in property <[HtAd]> tad-liste;
@@ -789,6 +795,7 @@ export component HesapTablosu inherits Rectangle {
                     AracDugme { simge: Simge.dogrulama; metin: "Veri doğrulama"; ipucu: "Seçime izin verilen değerleri belirle"; tiklandi => { Tablo.komut("dogrulama"); } }
                     AracDugme { simge: Simge.daire; metin: "Geçersizleri işaretle"; ipucu: "Kurala uymayan hücreleri daire içine al"; secili: Tablo.dv-daireler.length > 0; tiklandi => { Tablo.komut(Tablo.dv-daireler.length > 0 ? "dv-daire-temizle" : "dv-daire"); } }
                     Ayirac { }
+                    AracDugme { simge: Simge.hedef; metin: "Hedef ara"; ipucu: "Formülün istenen sonucu vermesi için giriş değerini bul"; tiklandi => { Tablo.komut("hedef-ara"); } }
                     AracDugme { simge: Simge.pivot; metin: "Pivot tablo"; ipucu: "Seçili veriyi özetle (pivot içindeyken düzenler)"; tiklandi => { Tablo.komut("pivot"); } }
                     AracDugme { simge: Simge.yenile-ok; metin: "Pivotları yenile"; ipucu: "Kaynak verideki değişiklikleri pivot tablolara yansıt"; tiklandi => { Tablo.komut("pivot-yenile"); } }
                     Ayirac { }
@@ -1820,6 +1827,36 @@ export component HesapTablosu inherits Rectangle {
     }
 
     // Sayfa adı penceresi
+    ha-penceresi := Rectangle {
+        visible: Tablo.ha-acik;
+        background: #00000080;
+        TouchArea { }
+        Rectangle {
+            width: min(parent.width - 32px, 460px);
+            height: ha-kutu.preferred-height;
+            background: BacakTema.yuzey;
+            border-radius: BacakTema.yaricap;
+            ha-kutu := VerticalLayout {
+                padding: BacakTema.dolgu;
+                spacing: BacakTema.bosluk;
+                BacakBaslik { text: "Hedef ara"; }
+                Text { text: "Formül hücresinin istenen değeri vermesi için değişecek hücrenin değeri bulunur."; color: BacakTema.soluk; wrap: word-wrap; }
+                Text { text: "Formül hücresi"; color: BacakTema.soluk; }
+                CubukGirdi { ipucu: "ör. C10"; text <=> Tablo.ha-hedef; }
+                Text { text: "İstenen değer"; color: BacakTema.soluk; }
+                CubukGirdi { ipucu: "ör. 85"; text <=> Tablo.ha-deger; }
+                Text { text: "Değişecek hücre"; color: BacakTema.soluk; }
+                CubukGirdi { ipucu: "ör. B4"; text <=> Tablo.ha-degisen; kabul => { Tablo.ha-bul(); } }
+                HorizontalLayout {
+                    alignment: end;
+                    spacing: BacakTema.bosluk;
+                    BacakDugme { metin: "Vazgeç"; tiklandi => { Tablo.ha-acik = false; izgara-odak.focus(); } }
+                    BacakDugme { metin: "Bul"; birincil: true; tiklandi => { Tablo.ha-bul(); izgara-odak.focus(); } }
+                }
+            }
+        }
+    }
+
     tad-penceresi := Rectangle {
         visible: Tablo.tad-acik;
         background: #00000080;
