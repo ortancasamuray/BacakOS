@@ -137,6 +137,7 @@ fn yenile() {
         }
         let ilk_ust = MODEL.with(|m| m.row_data(0).map_or(0.0, |e| e.ust));
         let bas = d.yerler[0].0 - ilk_ust;
+        let gecisler = crate::bolum::gecisler(&d.paragraflar, d.sayfa.tur);
         let g = (0..n)
             .map(|i| {
                 let p = &d.paragraflar[i];
@@ -151,7 +152,7 @@ fn yenile() {
                     }
                     _ => Vec::new(),
                 };
-                Girdi { boy: d.dogal[i], kesimler, sonra_yeni: p.tur == Tur::Blok && p.blok == BlokTuru::SayfaSonu }
+                Girdi { boy: d.dogal[i], kesimler, sonra_yeni: (p.tur == Tur::Blok && p.blok == BlokTuru::SayfaSonu) || gecisler[i].is_some_and(|g| g.yeni_sayfa()) }
             })
             .collect::<Vec<_>>();
         Some((bas, g))

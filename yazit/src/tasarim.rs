@@ -91,32 +91,16 @@ pub fn filigran_yolu(s: &crate::belge::Sayfa, f: &crate::belge::Filigran) -> Str
 
 /// Şeritteki seçim. `deger` menüdeki sıra (-1: kaldır).
 pub fn uygula(ui: &Uygulama, tur: &str, deger: i32) {
+    // Sayfa düzeni imlecin bölümüne uygulanır (son bölümde belgenin sayfası).
+    if matches!(tur, "kenar" | "yon" | "boyut" | "satir-no" | "sutun") && crate::bolum::etkin_sayfayi_degistir(ui, &|s| sayfaya(s, tur, deger)) {
+        ui.set_odak_surum(ui.get_odak_surum() + 1);
+        return;
+    }
     let degisti = durum(|d| {
         let once = (d.sayfa.clone(), d.ust.filigran.clone());
         let s = &mut d.sayfa;
+        sayfaya(s, tur, deger);
         match tur {
-            "kenar" => {
-                if let Some((_, _, k)) = KENARLAR.get(deger as usize) {
-                    [s.ust, s.alt, s.sol, s.sag] = *k;
-                }
-            }
-            "yon" => {
-                let yatay = deger == 1;
-                if yatay != s.yatay() {
-                    std::mem::swap(&mut s.en, &mut s.boy);
-                }
-            }
-            "boyut" => {
-                if let Some((_, _, en, boy)) = BOYUTLAR.get(deger as usize) {
-                    let yatay = s.yatay();
-                    (s.en, s.boy) = if yatay { (*boy, *en) } else { (*en, *boy) };
-                }
-            }
-            // Cetvelden sürüklenen kenar (twip); yazı alanı en az 2 cm kalır.
-            "kenar-sol" => s.sol = (deger.max(0) as u32).min(s.en.saturating_sub(s.sag + 1134)),
-            "kenar-sag" => s.sag = (deger.max(0) as u32).min(s.en.saturating_sub(s.sol + 1134)),
-            "satir-no" => s.satir_no = !s.satir_no,
-            "sutun" => s.sutun = Sutun::hazir(deger.max(0) as usize, s.alan()),
             "renk" => s.renk = SAYFA_RENKLERI.get(deger as usize).copied(),
             "filigran" => {
                 let capraz = d.ust.filigran.as_ref().is_none_or(|f| f.capraz);
@@ -142,6 +126,35 @@ pub fn uygula(ui: &Uygulama, tur: &str, deger: i32) {
     }
     // Menü kapanınca odak yazıya dönsün (Ctrl+Z, yazma).
     ui.set_odak_surum(ui.get_odak_surum() + 1);
+}
+
+/// Sayfa düzeni seçimini sayfaya uygular.
+fn sayfaya(s: &mut Sayfa, tur: &str, deger: i32) {
+    match tur {
+        "kenar" => {
+            if let Some((_, _, k)) = KENARLAR.get(deger as usize) {
+                [s.ust, s.alt, s.sol, s.sag] = *k;
+            }
+        }
+        "yon" => {
+            let yatay = deger == 1;
+            if yatay != s.yatay() {
+                std::mem::swap(&mut s.en, &mut s.boy);
+            }
+        }
+        "boyut" => {
+            if let Some((_, _, en, boy)) = BOYUTLAR.get(deger as usize) {
+                let yatay = s.yatay();
+                (s.en, s.boy) = if yatay { (*boy, *en) } else { (*en, *boy) };
+            }
+        }
+        // Cetvelden sürüklenen kenar (twip); yazı alanı en az 2 cm kalır.
+        "kenar-sol" => s.sol = (deger.max(0) as u32).min(s.en.saturating_sub(s.sag + 1134)),
+        "kenar-sag" => s.sag = (deger.max(0) as u32).min(s.en.saturating_sub(s.sol + 1134)),
+        "satir-no" => s.satir_no = !s.satir_no,
+        "sutun" => s.sutun = Sutun::hazir(deger.max(0) as usize, s.alan()),
+        _ => {}
+    }
 }
 
 /// Özel filigran metni (boşsa kaldırılır).

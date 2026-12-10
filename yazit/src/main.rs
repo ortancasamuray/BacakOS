@@ -9,6 +9,7 @@ mod imla;
 mod liste;
 mod kenarlik;
 mod birlestir;
+mod bolum;
 mod boyaci;
 mod sablon;
 mod denklem;
@@ -526,7 +527,9 @@ fn bildir(ui: &Uygulama, metin: impl Into<SharedString>) {
     });
 }
 
-fn belge_yukle(ui: &Uygulama, belge: Belge, yol: Option<PathBuf>) {
+fn belge_yukle(ui: &Uygulama, mut belge: Belge, yol: Option<PathBuf>) {
+    let son = belge.sayfa.tur;
+    bolum::etiketleri_yenile(&mut belge.paragraflar, son);
     durum(|d| {
         d.kaynak = belge.kaynak.clone();
         d.ust = belge.ust.clone();
@@ -1156,6 +1159,7 @@ fn main() -> Result<(), slint::PlatformError> {
     });
     bagla!(on_bicim, |ui, tur: SharedString, deger: i32| yazim::bicimle(&ui, &tur, deger));
     bagla!(on_blok_ekle, |ui, tur: i32| blok_ekle(&ui, tur));
+    bagla!(on_bolum_ekle, |ui, tur: i32| bolum::ekle(&ui, belge::BolumTuru::HEPSI[tur.clamp(0, 3) as usize]));
     bagla!(on_resim_ekle, |ui| secici_ac(&ui, YolModu::Resim));
     bagla!(on_metin_ekle, |ui, ek: SharedString| {
         yazim::metin_koy(&ui, &ek, false, true);

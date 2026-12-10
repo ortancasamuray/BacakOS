@@ -544,8 +544,23 @@ fn sayfala(g: &Girdi, toplam: usize, mut bitti: impl FnMut(Tuval)) -> usize {
     let not_blok = (!g.notlar.is_empty()).then(|| notlar_blok(&g.notlar, &o));
     let etiketler = crate::liste::etiketler(&g.paragraflar);
     let kenarlar = crate::kenarlik::bayraklar(&g.paragraflar);
-    let bloklar = g.paragraflar.iter().zip(etiketler).zip(kenarlar).map(|((p, e), k)| (Some(p), blok(p, e.as_deref(), k, &o, &mut sayac))).chain(not_blok.map(|b| (None, b)));
+    let gecisler = crate::bolum::gecisler(&g.paragraflar, s.tur);
+    let bloklar = g
+        .paragraflar
+        .iter()
+        .zip(etiketler)
+        .zip(kenarlar)
+        .zip(gecisler)
+        .map(|(((p, e), k), gecis)| match gecis {
+            // Bölüm sonu: sonraki bölüm yeni sayfada başlıyorsa sayfa sonu gibi.
+            Some(t) => (Some(p), Blok { tuval: Tuval::yeni((o.sayfa_en * S).round() as u32, 0, 0), kesimler: Vec::new(), sayfa_sonu: t.yeni_sayfa() }),
+            None => (Some(p), blok(p, e.as_deref(), k, &o, &mut sayac)),
+        })
+        .chain(not_blok.map(|b| (None, b)));
     for (p, b) in bloklar {
+        if p.is_some_and(crate::bolum::bolum_mu) && !b.sayfa_sonu {
+            continue;
+        }
         if b.sayfa_sonu {
             bitir(std::mem::replace(&mut tuval, yeni_sayfa()));
             y = 0;

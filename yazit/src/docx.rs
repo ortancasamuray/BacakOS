@@ -18,7 +18,7 @@ use std::rc::Rc;
 use roxmltree::{Document, Node};
 
 use crate::belge::{
-    Alan, AlanTuru, Aralik, Belge, Bicim, Bilgi, BlokTuru, Dikey, Dilim, Filigran, Hiza, Iz, IzTuru, Kaynak, Kopru, Nesne, Ozgun, Paragraf, Resim, Satir, Sayfa, Stil, Sutun, Tur,
+    Alan, AlanTuru, Aralik, Belge, Bicim, Bilgi, BlokTuru, BolumTuru, Dikey, Dilim, Filigran, Hiza, Iz, IzTuru, Kaynak, Kopru, Nesne, Ozgun, Paragraf, Resim, Satir, Sayfa, Stil, Sutun, Tur,
     VURGULAR,
 };
 use crate::{denklem, nesne};
@@ -290,6 +290,8 @@ pub fn oku_xml_ile(govde: &str, stiller: &str, bag: &Baglam) -> Result<Belge, Ha
     for (sira, c) in cocuklar.iter().enumerate() {
         let ham = &govde[c.range()];
         if w(c, "p") {
+            // Paragraf sonundaki bölüm sonu ayrı blok olur; yazarken geri girer.
+            let bolum = cocuk(*c, "pPr").and_then(|n| cocuk(n, "sectPr")).map(|n| n.range());
             let mut p = paragraf_oku(*c, govde, &stil_adlari, bag);
             if let Some(o) = p.ozgun.first_mut() {
                 Rc::get_mut(o).expect("yeni özgün").onceki = std::mem::take(&mut gorunmez);
@@ -317,8 +319,21 @@ pub fn oku_xml_ile(govde: &str, stiller: &str, bag: &Baglam) -> Result<Belge, Ha
                     _ => None,
                 });
             let harf_uygun = p.duz_mu() && (1..=3).contains(&p.metin.chars().count()) && !p.metin.contains('\n');
-            if let (Some(tur), true, true) = (buyuk, harf_uygun, cocuklar.get(sira + 1).is_some_and(|n| w(n, "p"))) {
+            if let (Some(tur), true, true, None) = (buyuk, harf_uygun, cocuklar.get(sira + 1).is_some_and(|n| w(n, "p")), &bolum) {
                 bekleyen_harf = Some((p, tur));
+                continue;
+            }
+            if let Some(r) = bolum {
+                let sect = &govde[r.clone()];
+                let (bas, son) = (r.start - c.range().start, r.end - c.range().start);
+                if let Some(o) = p.ozgun.first_mut().and_then(Rc::get_mut) {
+                    if o.ham.get(bas..son) == Some(sect) {
+                        o.ham.replace_range(bas..son, "");
+                    }
+                    o.ppr.retain(|(ad, _)| ad != "sectPr");
+                }
+                paragraflar.push(p);
+                paragraflar.push(crate::bolum::blok(sect.to_string()));
                 continue;
             }
             paragraflar.push(p);
@@ -378,6 +393,7 @@ fn sayfa_oku(kok: Node, bolum: Option<Node>) -> Sayfa {
         if let Some(n) = cocuk(b, "cols") {
             s.sutun = sutun_oku(n);
         }
+        s.tur = cocuk(b, "type").and_then(|n| w_attr(&n, "val").map(BolumTuru::wordden)).unwrap_or_default();
     }
     s.renk = kok.children().find(|c| w(c, "background")).and_then(|n| w_attr(&n, "color")).and_then(onaltilik);
     s
@@ -431,7 +447,11 @@ fn sayfa_ogeleri(s: &Sayfa, ozgun_kenar: Option<&str>) -> Vec<(&'static str, Str
             .unwrap_or_else(|| varsayilan.to_string())
     };
     let yon = if s.yatay() { r#" w:orient="landscape""# } else { "" };
-    let mut v = vec![
+    let mut v = Vec::new();
+    if s.tur != BolumTuru::SonrakiSayfa {
+        v.push(("type", format!(r#"<w:type w:val="{}"/>"#, s.tur.word())));
+    }
+    v.extend([
         ("pgSz", format!(r#"<w:pgSz w:w="{}" w:h="{}"{yon}/>"#, s.en, s.boy)),
         (
             "pgMar",
@@ -446,7 +466,7 @@ fn sayfa_ogeleri(s: &Sayfa, ozgun_kenar: Option<&str>) -> Vec<(&'static str, Str
                 ek("gutter", "0")
             ),
         ),
-    ];
+    ]);
     if s.satir_no {
         v.push(("lnNumType", r#"<w:lnNumType w:countBy="1" w:restart="continuous"/>"#.to_string()));
     }
@@ -517,6 +537,13 @@ fn bolum_sayfasi(govde_son: &str, govde_bas: &str, s: &Sayfa) -> String {
     } else {
         kaldir.push("lnNumType");
     }
+    let tur = cocuk(bolum, "type").and_then(|n| w_attr(&n, "val").map(BolumTuru::wordden)).unwrap_or_default();
+    if tur == s.tur {
+        // Tür değişmedi: özgünü (nextColumn vb.) kalır.
+        ekle.retain(|(ad, _)| *ad != "type");
+    } else {
+        kaldir.push("type");
+    }
     if cocuk(bolum, "cols").map(sutun_oku) == Some(s.sutun.clone()) {
         // Sütunlar değişmedi: özgünü (ayırıcı çizgi vb.) kalır.
         ekle.retain(|(ad, _)| *ad != "cols");
@@ -536,6 +563,71 @@ fn bolum_sayfasi(govde_son: &str, govde_bas: &str, s: &Sayfa) -> String {
     }
     let ic: String = yeni.into_iter().map(|(_, x)| x).collect();
     format!("{}{acilis}{ic}</w:sectPr>{}", &govde_son[..b], &govde_son[e..])
+}
+
+/// Bölüm XML'i ayrıştırılırken kullanılan ad alanları.
+const BOLUM_AD_ALANLARI: &str = r#"<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" xmlns:w15="http://schemas.microsoft.com/office/word/2012/wordml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006">"#;
+
+/// Bölüm sonu bloğunun `w:sectPr`'sinden sayfa özellikleri.
+pub fn bolum_oku(sectpr: &str) -> Sayfa {
+    let xml = format!("{BOLUM_AD_ALANLARI}{sectpr}</w:document>");
+    let Ok(doc) = Document::parse(&xml) else { return Sayfa::default() };
+    let b = doc.root_element().children().find(|c| w(c, "sectPr"));
+    sayfa_oku(doc.root_element(), b)
+}
+
+/// `w:sectPr`'nin sayfa özelliklerini değiştirir (başvurular ve bilinmeyenler kalır).
+pub fn bolum_yaz(sectpr: &str, s: &Sayfa) -> String {
+    if sectpr.trim().is_empty() {
+        let ic: String = sayfa_ogeleri(s, None).into_iter().map(|(_, x)| x).collect();
+        return format!("<w:sectPr>{ic}</w:sectPr>");
+    }
+    bolum_sayfasi(sectpr, BOLUM_AD_ALANLARI, s)
+}
+
+/// Gövde sonundaki (son bölümün) `w:sectPr`'si.
+pub fn son_bolum(govde_son: &str) -> Option<String> {
+    let b = govde_son.find("<w:sectPr")?;
+    let acilis = govde_son[b..].find('>').map(|i| b + i + 1)?;
+    if govde_son[..acilis].ends_with("/>") {
+        return Some(govde_son[b..acilis].to_string());
+    }
+    let e = govde_son[b..].find("</w:sectPr>").map(|i| b + i + "</w:sectPr>".len())?;
+    Some(govde_son[b..e].to_string())
+}
+
+/// Paragraf XML'inin `w:pPr`'sine bölüm özelliklerini koyar (`w:pPrChange`'den önce).
+fn ppr_icine(p: &str, sect: &str) -> Option<String> {
+    let b = p.match_indices("<w:p").map(|(i, _)| i).find(|&i| matches!(p.as_bytes().get(i + 4), Some(b'>' | b' ' | b'/')))?;
+    let ac_son = p[b..].find('>').map(|i| b + i + 1)?;
+    if p[..ac_son].ends_with("/>") {
+        let acilis = &p[b..ac_son - 2];
+        return Some(format!("{}{acilis}><w:pPr>{sect}</w:pPr></w:p>{}", &p[..b], &p[ac_son..]));
+    }
+    let geri = &p[ac_son..];
+    if let Some(kalan) = geri.strip_prefix("<w:pPr/>") {
+        return Some(format!("{}<w:pPr>{sect}</w:pPr>{kalan}", &p[..ac_son]));
+    }
+    if !(geri.starts_with("<w:pPr>") || geri.starts_with("<w:pPr ")) {
+        return Some(format!("{}<w:pPr>{sect}</w:pPr>{geri}", &p[..ac_son]));
+    }
+    let kapanis = ac_son + geri.find("</w:pPr>")?;
+    let yer = p[ac_son..kapanis].find("<w:pPrChange").map_or(kapanis, |i| ac_son + i);
+    Some(format!("{}{sect}{}", &p[..yer], &p[yer..]))
+}
+
+/// Bölüm sonu bloğunu yazar: önceki öğe paragrafsa (`p_bas`'tan başlayan)
+/// onun `w:pPr`'sine girer, değilse boş paragraf olur.
+fn bolum_sonu_yaz(x: &mut String, p_bas: Option<usize>, sect: &str, basvuru: &[(&str, Option<String>)]) {
+    let sect = if basvuru.iter().any(|(_, k)| k.is_some()) { bolum_duzenle(sect, basvuru) } else { sect.to_string() };
+    if let Some(b) = p_bas.filter(|&b| b < x.len() && (x.ends_with("</w:p>") || x.ends_with("/>"))) {
+        if let Some(yeni) = ppr_icine(&x[b..], &sect) {
+            x.truncate(b);
+            x.push_str(&yeni);
+            return;
+        }
+    }
+    x.push_str(&format!("<w:p><w:pPr>{sect}</w:pPr></w:p>"));
 }
 
 /// Sayfa rengini (`w:background`) gövde başına koyar ya da kaldırır.
@@ -2923,8 +3015,15 @@ fn govde_ve_kimlikler(belge: &Belge, basvuru: &[(&str, Option<String>)]) -> (Str
     x.push_str("<w:body>");
     let mut ids = StilKimlik::standart();
     ids.yorum_hazirla(belge);
+    let mut p_bas: Option<usize> = None;
     for (sira, p) in belge.paragraflar.iter().enumerate() {
         ids.par_sira = sira;
+        if p.blok == BlokTuru::BolumSonu && p.tur == Tur::Blok {
+            let sect = p.ozgun.first().map_or("", |o| o.ham.as_str());
+            bolum_sonu_yaz(&mut x, p_bas.take(), sect, basvuru);
+            continue;
+        }
+        p_bas = (p.tablo.is_none()).then_some(x.len());
         match (p.tur, p.ozgun.first()) {
             (Tur::Blok, _) if p.tablo.as_ref().is_some_and(|t| t.degisti || p.ozgun.is_empty()) => {
                 tablo_xml(p.tablo.as_deref().expect("tablo"), &mut ids, &mut x)
@@ -2996,8 +3095,15 @@ fn korumali_govde(belge: &Belge, k: &Kaynak, ids: &mut StilKimlik, basvuru: &[(&
     // 2. geçiş. Bir özgünün görünmez öğeleri ve yer imleri bir kez yazılır.
     let mut aktarilan: HashSet<*const Ozgun> = HashSet::new();
     ids.yorum_hazirla(belge);
+    let mut p_bas: Option<usize> = None;
     for (sira, (p, &bire)) in belge.paragraflar.iter().zip(&birebir).enumerate() {
         ids.par_sira = sira;
+        if p.blok == BlokTuru::BolumSonu && p.tur == Tur::Blok {
+            let sect = p.ozgun.first().map_or("", |o| o.ham.as_str());
+            bolum_sonu_yaz(&mut x, p_bas.take(), sect, basvuru);
+            continue;
+        }
+        p_bas = None;
         // Sahipsiz kalan (birebir yazılmayacak) özgünlerin artıkları.
         let mut artik_yer_imi = |o: &Rc<Ozgun>, x: &mut String, yer_imi: bool| {
             if birebir_ozgun.contains(&imlec(o)) || !aktarilan.insert(imlec(o)) {
@@ -3016,6 +3122,7 @@ fn korumali_govde(belge: &Belge, k: &Kaynak, ids: &mut StilKimlik, basvuru: &[(&
             if let Some(t) = &p.tablo {
                 tablo_xml(t, ids, &mut x);
             } else if p.tur != Tur::Blok {
+                p_bas = Some(x.len());
                 paragraf_xml(p, None, ids, false, &mut x);
             }
             continue;
@@ -3029,12 +3136,16 @@ fn korumali_govde(belge: &Belge, k: &Kaynak, ids: &mut StilKimlik, basvuru: &[(&
             ids.ham_tara(&o.on_ham);
             ids.ham_tara(&o.ham);
             x.push_str(&o.on_ham);
+            if p.tablo.is_none() {
+                p_bas = Some(x.len());
+            }
             x.push_str(&o.ham);
         } else if let Some(t) = &p.tablo {
             artik_yer_imi(o, &mut x, false);
             tablo_xml(t, ids, &mut x);
         } else if p.tur != Tur::Blok {
             let yer_imleri = artik_yer_imi(o, &mut x, false);
+            p_bas = Some(x.len());
             paragraf_xml(p, Some(o), ids, yer_imleri, &mut x);
         }
     }
@@ -3947,6 +4058,27 @@ mod tests {
         let geri = ac_bayt(bayt);
         assert_eq!(Sayfa { degisti: false, ..b.sayfa.clone() }, geri.sayfa);
         assert_eq!(geri.ust.filigran, Some(Filigran { metin: "TASLAK".into(), capraz: true }));
+    }
+
+    #[test]
+    fn ara_bolum_birebir_korunur_ve_degisince_yazilir() {
+        let govde = r#"<w:p><w:pPr><w:jc w:val="center"/><w:sectPr><w:pgSz w:w="16838" w:h="11906" w:orient="landscape"/><w:cols w:space="708"/></w:sectPr></w:pPr><w:r><w:t>yatay</w:t></w:r></w:p><w:p><w:r><w:t>dikey</w:t></w:r></w:p><w:sectPr><w:type w:val="nextPage"/><w:pgSz w:w="11906" w:h="16838"/></w:sectPr>"#;
+        let b = ac_bayt(paket(govde, &[]));
+        assert_eq!(b.paragraflar.len(), 3);
+        assert!(crate::bolum::bolum_mu(&b.paragraflar[1]));
+        assert_eq!(b.paragraflar[0].metin, "yatay");
+        assert!(crate::bolum::sayfasi(&b.paragraflar[1]).yatay());
+        let ayni = parca_metin(&kaydet_bayt(&b), "word/document.xml");
+        assert!(ayni.contains(govde), "{ayni}");
+        // Paragraf değişince bölüm sonu yeniden yazılan paragrafa girer.
+        let mut b2 = b.clone();
+        b2.paragraflar[0].araya(5, " sayfa", &Bicim::default());
+        let x = parca_metin(&kaydet_bayt(&b2), "word/document.xml");
+        assert_eq!(x.matches("<w:sectPr").count(), 2, "{x}");
+        let geri = ac_bayt(kaydet_bayt(&b2));
+        assert_eq!(geri.paragraflar[0].metin, "yatay sayfa");
+        assert!(crate::bolum::bolum_mu(&geri.paragraflar[1]));
+        assert_eq!(geri.paragraflar[0].hiza, Hiza::Orta);
     }
 
     #[test]

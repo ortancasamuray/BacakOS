@@ -420,6 +420,8 @@ export component Uygulama inherits BacakPencere {
     in-out property <int> capa-bayt: 0;
     // 1 sayfa sonu, 2 yatay çizgi
     callback blok-ekle(int);
+    // Bölüm sonu: 0 sonraki sayfa, 1 sürekli, 2 çift sayfa, 3 tek sayfa.
+    callback bolum-ekle(int);
     callback resim-ekle();
     callback metin-ekle(string);
     callback blok-sil(int);
@@ -887,6 +889,7 @@ export component Uygulama inherits BacakPencere {
                         grafik-dugme := AracDugme { simge: Simge.grafik; metin: "Grafik ▾"; ipucu: "Grafik ekle"; tiklandi => { grafik-menu.show(); } }
                         Ayirac { y: (parent.height - self.height) / 2; }
                         AracDugme { simge: Simge.sayfa-sonu; metin: "Sayfa sonu"; ipucu: "Sonraki metin yeni sayfada başlar"; tiklandi => { root.blok-ekle(1); } }
+                        bolum-dugme := AracDugme { simge: Simge.bolum-sonu; metin: "Bölüm sonu ▾"; ipucu: "Yeni bölüm: kendi yönü, kenarları ve sütunları olur"; tiklandi => { bolum-menu.show(); } }
                         AracDugme { simge: Simge.cizgi; metin: "Yatay çizgi"; ipucu: "Yatay çizgi ekle"; tiklandi => { root.blok-ekle(2); } }
                         Ayirac { y: (parent.height - self.height) / 2; }
                         AracDugme { simge: Simge.ust-bilgi; metin: "Üst bilgi"; ipucu: "Her sayfanın üstündeki yazı"; tiklandi => { root.bilgi-duzenle(true); } }
@@ -1498,6 +1501,23 @@ export component Uygulama inherits BacakPencere {
                                     background: Kagit.zemin;
                                     ss-yazi := Text {
                                         text: "Sayfa sonu";
+                                        color: Kagit.soluk;
+                                        font-size: 11px * root.olcek;
+                                        vertical-alignment: center;
+                                    }
+                                }
+                            }
+                            // Bölüm sonu: çift çizgi, ortasında türü ve bölümün düzeni.
+                            if p.blok == 6: Rectangle {
+                                height: 30px * root.olcek;
+                                Rectangle { y: parent.height / 2 - 2px; height: 1px; background: Kagit.soluk; }
+                                Rectangle { y: parent.height / 2 + 1px; height: 1px; background: Kagit.soluk; }
+                                Rectangle {
+                                    x: (parent.width - self.width) / 2;
+                                    width: bs-yazi.preferred-width + 16px * root.olcek;
+                                    background: Kagit.zemin;
+                                    bs-yazi := Text {
+                                        text: p.etiket;
                                         color: Kagit.soluk;
                                         font-size: 11px * root.olcek;
                                         vertical-alignment: center;
@@ -3018,6 +3038,22 @@ export component Uygulama inherits BacakPencere {
                             golge-menu.close();
                         }
                     }
+                }
+            }
+        }
+    }
+
+    bolum-menu := PopupWindow {
+        width: 300px;
+        height: 4 * 48px + 8px;
+        x: max(4px, min(bolum-dugme.absolute-position.x, root.width - self.width - 4px));
+        y: root.acilir-y(self.height);
+        AcilirKart {
+            VerticalLayout {
+                padding: 4px;
+                for ad[i] in ["Sonraki sayfa", "Sürekli (aynı sayfada)", "Çift sayfa", "Tek sayfa"]: MenuSatiri {
+                    metin: ad;
+                    tiklandi => { root.bolum-ekle(i); bolum-menu.close(); }
                 }
             }
         }

@@ -2172,7 +2172,7 @@ impl<'a> Yazici<'a> {
                     (None, None) => {}
                 }
             }
-            BlokTuru::SayfaSonu => {}
+            BlokTuru::SayfaSonu | BlokTuru::BolumSonu => {}
             BlokTuru::Genel => {
                 if kirma {
                     x.push_str(&format!(r#"<text:p text:style-name="{}"/>"#, sayfa_sonu_stili()));
@@ -2207,7 +2207,16 @@ impl<'a> Yazici<'a> {
                 x.push_str("</text:list>");
             }
         };
-        for p in &self.belge.paragraflar {
+        // Bölüm sonu ODT'de sayfa sonu olur (bölümün kendi sayfa ayarı yazılmaz).
+        let gecisler = crate::bolum::gecisler(&self.belge.paragraflar, self.belge.sayfa.tur);
+        for (sira, p) in self.belge.paragraflar.iter().enumerate() {
+            if let Some(g) = gecisler[sira] {
+                kirma |= g.yeni_sayfa();
+                if crate::bolum::sayfasi(p) != (Sayfa { tur: crate::bolum::sayfasi(p).tur, degisti: false, renk: None, ..self.belge.sayfa.clone() }) {
+                    self.kayip.insert("bölümlerin ayrı sayfa düzeni");
+                }
+                continue;
+            }
             let l = if p.tur == Tur::Blok { None } else { p.liste_bilgisi() };
             if acik.is_some() && l.map(|l| (l.sema, l.grup)) != acik {
                 kapat(&mut yigin, &mut x);

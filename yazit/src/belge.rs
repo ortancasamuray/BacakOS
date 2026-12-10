@@ -104,6 +104,54 @@ pub enum BlokTuru {
     Nesne,
     /// Yazıt'ın düzenlediği tablo ([`crate::cizelge::Tablo`]).
     Tablo,
+    /// Bölüm sonu: özgün XML'i önceki bölümün `w:sectPr`'si ([`crate::bolum`]).
+    BolumSonu,
+}
+
+/// Bölümün nasıl başladığı (`w:type`).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum BolumTuru {
+    #[default]
+    SonrakiSayfa,
+    Surekli,
+    CiftSayfa,
+    TekSayfa,
+}
+
+impl BolumTuru {
+    pub const HEPSI: [BolumTuru; 4] = [BolumTuru::SonrakiSayfa, BolumTuru::Surekli, BolumTuru::CiftSayfa, BolumTuru::TekSayfa];
+
+    pub fn word(self) -> &'static str {
+        match self {
+            BolumTuru::SonrakiSayfa => "nextPage",
+            BolumTuru::Surekli => "continuous",
+            BolumTuru::CiftSayfa => "evenPage",
+            BolumTuru::TekSayfa => "oddPage",
+        }
+    }
+
+    /// `nextColumn` sürekli sayılır (sütun sonu gibi; sayfa açmaz).
+    pub fn wordden(s: &str) -> BolumTuru {
+        match s {
+            "continuous" | "nextColumn" => BolumTuru::Surekli,
+            "evenPage" => BolumTuru::CiftSayfa,
+            "oddPage" => BolumTuru::TekSayfa,
+            _ => BolumTuru::SonrakiSayfa,
+        }
+    }
+
+    pub fn ad(self) -> &'static str {
+        match self {
+            BolumTuru::SonrakiSayfa => "Sonraki sayfa",
+            BolumTuru::Surekli => "Sürekli",
+            BolumTuru::CiftSayfa => "Çift sayfa",
+            BolumTuru::TekSayfa => "Tek sayfa",
+        }
+    }
+
+    pub fn yeni_sayfa(self) -> bool {
+        self != BolumTuru::Surekli
+    }
 }
 
 impl BlokTuru {
@@ -115,6 +163,7 @@ impl BlokTuru {
             BlokTuru::Resim => 3,
             BlokTuru::Nesne => 4,
             BlokTuru::Tablo => 5,
+            BlokTuru::BolumSonu => 6,
         }
     }
 
@@ -125,6 +174,7 @@ impl BlokTuru {
             3 => BlokTuru::Resim,
             4 => BlokTuru::Nesne,
             5 => BlokTuru::Tablo,
+            6 => BlokTuru::BolumSonu,
             _ => BlokTuru::Genel,
         }
     }
@@ -758,6 +808,7 @@ impl Paragraf {
             BlokTuru::Resim => "Resim",
             BlokTuru::Nesne => "Nesne",
             BlokTuru::Tablo => "Tablo",
+            BlokTuru::BolumSonu => "Bölüm sonu",
             BlokTuru::Genel => "Blok",
         };
         Paragraf {
@@ -1011,6 +1062,8 @@ pub struct Sayfa {
     /// Sayfa rengi (0xRRGGBB).
     pub renk: Option<u32>,
     pub sutun: Sutun,
+    /// Bölümün başlangıcı (son bölümde: önceki bölüm sonundan sonra).
+    pub tur: BolumTuru,
     /// Yazıt'ta değiştirildi: kayıtta bölüm özellikleri yeniden yazılır.
     pub degisti: bool,
 }
@@ -1018,7 +1071,7 @@ pub struct Sayfa {
 impl Default for Sayfa {
     /// A4, 2,5 cm kenar boşlukları.
     fn default() -> Self {
-        Sayfa { en: 11906, boy: 16838, ust: 1417, alt: 1417, sol: 1417, sag: 1417, satir_no: false, renk: None, sutun: Sutun::default(), degisti: false }
+        Sayfa { en: 11906, boy: 16838, ust: 1417, alt: 1417, sol: 1417, sag: 1417, satir_no: false, renk: None, sutun: Sutun::default(), tur: BolumTuru::SonrakiSayfa, degisti: false }
     }
 }
 
