@@ -46,7 +46,7 @@ strip = true
 
 # `cargo deb` → target/debian/yazit_0.1.0-26_amd64.deb
 [package.metadata.deb]
-revision = "45"
+revision = "46"
 maintainer = "Bacak Desktop Project <bilgi@anadolupanteri.org.tr>"
 section = "editors"
 priority = "optional"
