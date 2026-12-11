@@ -7,7 +7,8 @@ use std::cell::RefCell;
 use std::collections::HashMap;
 use std::rc::{Rc, Weak};
 
-use super::model::{Arka, Dikey, Grafik, GrafikTur, Hiza, Nesne, Resim, Sunum, Tur, Yazi, YerTutucu, EMU_PT};
+use super::model::{parlaklik, Arka, Denklem, Dikey, Grafik, GrafikTur, Hiza, Medya, Nesne, Resim, Slayt, Sunum, Tur, Yazi, YerTutucu, EMU_PT};
+use crate::denklem::{self as dk, D};
 use super::sekil::{self, Yol};
 use crate::belge;
 use crate::duzen::{self, ZenginDilim};
@@ -128,7 +129,7 @@ impl Tuval {
     }
 
     /// Kaynağı (önceden çarpılmış) tam sayı konumuna olduğu gibi koyar.
-    fn yapistir(&mut self, k: &Tuval, x: i32, y: i32) {
+    pub(crate) fn yapistir(&mut self, k: &Tuval, x: i32, y: i32) {
         for ky in 0..k.boy as i32 {
             for kx in 0..k.en as i32 {
                 let i = (ky as usize * k.en as usize + kx as usize) * 4;
@@ -777,6 +778,35 @@ fn nesne_ciz(t: &mut Tuval, n: &Nesne, k: f64, sec: &Secenek, yazi_gizli: bool) 
             grafik_ciz(t, gr, x, y, w, h, k);
             return;
         }
+        Tur::Grup(_) => {
+            for c in n.grup_cocuklari() {
+                nesne_ciz(t, &c, k, &Secenek { ipucu: false, ..*sec }, false);
+            }
+            return;
+        }
+        Tur::Medya(m) => {
+            medya_ciz(t, m, x, y, w, h, n.don, &yerles);
+            if let (Some((r, _)), Some(c)) = (n.cizgi, cizgi_px) {
+                t.yol(&sekil::yol("rect", w, h).donustur(&yerles), Some(c), r, 255);
+            }
+            return;
+        }
+        Tur::Denklem(d) => {
+            if let Some(dl) = &n.dolgu {
+                t.yol(&sekil::yol("rect", w, h).donustur(&yerles), None, *dl, 255);
+            }
+            let boy = d.punto as f64 / 100.0 * EMU_PT * k;
+            let mut kt = denklem_tuvali(&d.metin, boy, d.renk);
+            // Kutuya sığmıyorsa küçült.
+            let oran = (w / kt.t.en.max(1) as f64).min(h / kt.t.boy.max(1) as f64);
+            if oran < 0.98 {
+                kt = denklem_tuvali(&d.metin, boy * oran.max(0.05), d.renk);
+            }
+            let (tw, th) = (kt.t.en as f64, kt.t.boy as f64);
+            let (cx, cy) = (x + w / 2.0, y + h / 2.0);
+            t.resim(&kt.t, [0.0, 0.0, tw, th], cx - tw / 2.0, cy - th / 2.0, tw, th, n.don, false, false);
+            return;
+        }
         Tur::Bilinmeyen(ad) => {
             t.dikdortgen(x, y, w, h, 0xF3F4F6, 255);
             kesik_cerceve(t, x, y, w, h);
@@ -862,13 +892,285 @@ pub fn ciz(s: &Sunum, i: usize, en_px: u32, sec: &Secenek) -> Tuval {
             }
         }
     }
+    if !sl.asil_gizle {
+        for n in s.asil.nesneler.iter().filter(|n| n.yer.is_none()) {
+            nesne_ciz(&mut t, n, k, &Secenek::default(), false);
+        }
+    }
     for (ni, n) in sl.nesneler.iter().enumerate() {
         if sec.saklanan.contains(&ni) {
             continue;
         }
         nesne_ciz(&mut t, n, k, sec, sec.gizle == Some(ni));
     }
+    altbilgi_ciz(&mut t, s, i, k);
     t
+}
+
+/// Başlık slaytı: alt başlık yer tutucusu olan slayt.
+pub fn baslik_slayti(sl: &Slayt) -> bool {
+    sl.nesneler.iter().any(|n| n.yer == Some(YerTutucu::AltBaslik))
+}
+
+/// Alt bilgi kutuları (sol tarih, orta metin, sağ numara): (x, y, en, boy) EMU.
+pub fn altbilgi_kutulari(en: i64, boy: i64) -> [(i64, i64, i64, i64); 3] {
+    let (y, h) = (boy * 92 / 100, boy * 6 / 100);
+    let k = en / 16;
+    [(k, y, en * 7 / 32, h), (en * 11 / 32, y, en * 10 / 32, h), (en - k - en * 7 / 32, y, en * 7 / 32, h)]
+}
+
+/// Alt bilginin bugünkü tarih yazısı.
+pub fn bugun() -> String {
+    chrono::Local::now().format("%d.%m.%Y").to_string()
+}
+
+/// Slaytın alt bilgi yazıları: (tarih, metin, numara).
+pub fn altbilgi_metinleri(s: &Sunum, i: usize) -> [Option<String>; 3] {
+    let a = &s.altbilgi;
+    let Some(sl) = s.slaytlar.get(i) else { return [None, None, None] };
+    if !a.var() || (a.baslikta_gizle && baslik_slayti(sl)) {
+        return [None, None, None];
+    }
+    [
+        a.tarih.then(|| if a.tarih_metni.trim().is_empty() { bugun() } else { a.tarih_metni.clone() }),
+        (a.altbilgi && !a.metin.trim().is_empty()).then(|| a.metin.clone()),
+        a.numara.then(|| (i + 1).to_string()),
+    ]
+}
+
+/// Alt bilgi yazısının rengi: koyu zeminde açık gri.
+pub fn altbilgi_rengi(sl: &Slayt) -> u32 {
+    match &sl.arka {
+        Arka::Renk(r) if parlaklik(*r) < 0.5 => 0xD1D5DB,
+        _ => 0x6B7280,
+    }
+}
+
+fn altbilgi_ciz(t: &mut Tuval, s: &Sunum, i: usize, k: f64) {
+    let metinler = altbilgi_metinleri(s, i);
+    if metinler.iter().all(Option::is_none) {
+        return;
+    }
+    let renk = altbilgi_rengi(&s.slaytlar[i]);
+    let kutular = altbilgi_kutulari(s.en, s.boy);
+    let boy = 12.0 * EMU_PT * k;
+    for (j, m) in metinler.iter().enumerate() {
+        let Some(m) = m else { continue };
+        let (x, y, w, h) = kutular[j];
+        let (x, y, w, h) = (x as f64 * k, y as f64 * k, w as f64 * k, h as f64 * k);
+        let hiza = [belge::Hiza::Sol, belge::Hiza::Orta, belge::Hiza::Sag][j];
+        let e = etiket(m, boy, renk, false, Some(w), hiza);
+        t.yapistir(&e, x.round() as i32, (y + (h - e.boy as f64) / 2.0).round() as i32);
+    }
+}
+
+// ---------------------------------------------------------------- medya
+
+#[allow(clippy::too_many_arguments)]
+fn medya_ciz(t: &mut Tuval, m: &Medya, x: f64, y: f64, w: f64, h: f64, don: f64, yerles: &impl Fn(f64, f64) -> (f64, f64)) {
+    let poster = m.poster.as_ref().and_then(cozulmus);
+    match &poster {
+        Some(img) => {
+            let (iw, ih) = (img.en as f64, img.boy as f64);
+            t.resim(img, [0.0, 0.0, iw, ih], x, y, w, h, don, false, false);
+        }
+        None => {
+            let zemin = if m.video { 0x111827 } else { 0xE5E7EB };
+            t.yol(&sekil::yol("roundRect", w, h).donustur(yerles), None, zemin, 255);
+        }
+    }
+    // Ortada oynat düğmesi; seste nota.
+    let r = (w.min(h) * 0.22).clamp(4.0, 60.0);
+    let (cx, cy) = yerles(w / 2.0, h / 2.0);
+    let daire = daire(cx, cy, r);
+    t.yol(&daire, None, 0x000000, 110);
+    let mut uc = Yol::default();
+    uc.0.push(sekil::Komut::M(cx - r * 0.32, cy - r * 0.5));
+    uc.0.push(sekil::Komut::L(cx + r * 0.55, cy));
+    uc.0.push(sekil::Komut::L(cx - r * 0.32, cy + r * 0.5));
+    uc.0.push(sekil::Komut::Z);
+    t.yol(&uc, None, 0xFFFFFF, 255);
+    if !m.video && poster.is_none() {
+        let e = etiket("♪", r * 1.1, 0x374151, true, None, belge::Hiza::Sol);
+        t.yapistir(&e, (x + 6.0).round() as i32, (y + 2.0).round() as i32);
+    }
+}
+
+// ---------------------------------------------------------------- denklem
+
+/// Dizilmiş denklem parçası: tuval ve taban çizgisinin üstten uzaklığı.
+pub struct DKutu {
+    pub t: Tuval,
+    pub taban: f64,
+}
+
+fn dk_metin(m: &str, boy: f64, renk: u32, italik: bool) -> DKutu {
+    let t = yazi_resmi(m, boy as f32, renk, false, italik, false, false, Some("DejaVu Serif"));
+    let taban = t.boy as f64 * 0.78;
+    DKutu { t, taban }
+}
+
+fn dk_bos(en: f64, boy: f64) -> DKutu {
+    DKutu { t: Tuval::yeni(en.ceil().max(1.0) as u32, 1), taban: 0.0 }.yukseklik(boy)
+}
+
+impl DKutu {
+    fn yukseklik(self, boy: f64) -> DKutu {
+        let mut t = Tuval::yeni(self.t.en, (boy * 1.1).ceil().max(1.0) as u32);
+        t.yapistir(&self.t, 0, 0);
+        DKutu { t, taban: boy * 0.86 }
+    }
+}
+
+/// Parçaları taban çizgisinde yan yana dizer.
+fn dk_yatay(v: Vec<DKutu>) -> DKutu {
+    if v.is_empty() {
+        return DKutu { t: Tuval::yeni(1, 1), taban: 1.0 };
+    }
+    let ust = v.iter().map(|k| k.taban).fold(0.0, f64::max);
+    let alt = v.iter().map(|k| k.t.boy as f64 - k.taban).fold(0.0, f64::max);
+    let en: u32 = v.iter().map(|k| k.t.en).sum();
+    let mut t = Tuval::yeni(en.max(1), (ust + alt).ceil().max(1.0) as u32);
+    let mut x = 0;
+    for k in &v {
+        t.yapistir(&k.t, x, (ust - k.taban).round() as i32);
+        x += k.t.en as i32;
+    }
+    DKutu { t, taban: ust }
+}
+
+fn dk_dizi(v: &[D], boy: f64, renk: u32) -> DKutu {
+    let mut parcalar = Vec::new();
+    for d in v {
+        match d {
+            D::Metin(m) => {
+                let m = m.replace('-', "−").replace('*', "·");
+                if matches!(m.as_str(), "=" | "+" | "−" | "±" | "×" | "÷" | "<" | ">" | "≤" | "≥" | "≠" | "≈" | "·" | "→") {
+                    // İkili işleç: iki yanında boşluk (baştaki eksi bitişik).
+                    let bas = parcalar.is_empty();
+                    if !bas {
+                        parcalar.push(dk_bos(boy * 0.22, boy));
+                    }
+                    parcalar.push(dk_metin(&m, boy, renk, false));
+                    if !bas {
+                        parcalar.push(dk_bos(boy * 0.22, boy));
+                    }
+                } else {
+                    // Tek harfli değişkenler italik.
+                    let italik = m.chars().count() == 1 && m.chars().all(|c| c.is_ascii_alphabetic());
+                    parcalar.push(dk_metin(&m, boy, renk, italik));
+                }
+            }
+            d => parcalar.push(dk_dugum(d, boy, renk)),
+        }
+    }
+    dk_yatay(parcalar)
+}
+
+fn dk_dugum(d: &D, boy: f64, renk: u32) -> DKutu {
+    match d {
+        D::Metin(_) => dk_dizi(std::slice::from_ref(d), boy, renk),
+        D::Grup(v) => dk_dizi(v, boy, renk),
+        D::Parantez(v) => {
+            let ic = dk_dizi(v, boy, renk);
+            let h = ic.t.boy as f64;
+            // Parantezler içeriğin boyuna uzar.
+            let pb = (h / 1.15).max(boy);
+            let sol = dk_metin("(", pb, renk, false);
+            let sag = dk_metin(")", pb, renk, false);
+            let hiza = |p: DKutu| -> DKutu {
+                let orta = p.t.boy as f64 / 2.0;
+                DKutu { taban: ic.taban - h / 2.0 + orta, t: p.t }
+            };
+            let (sol, sag) = (hiza(sol), hiza(sag));
+            dk_yatay(vec![sol, ic, sag])
+        }
+        D::Kesir(a, b) => {
+            let k = boy * 0.92;
+            let (pay, payda) = (dk_dizi(&dk::ic(a), k, renk), dk_dizi(&dk::ic(b), k, renk));
+            let pad = boy * 0.15;
+            let en = pay.t.en.max(payda.t.en) as f64 + 2.0 * pad;
+            let kal = (boy * 0.06).max(1.0);
+            let ara = boy * 0.12;
+            let cy = pay.t.boy as f64 + ara;
+            let h = cy + kal + ara + payda.t.boy as f64;
+            let mut t = Tuval::yeni(en.ceil() as u32, h.ceil().max(1.0) as u32);
+            t.yapistir(&pay.t, ((en - pay.t.en as f64) / 2.0).round() as i32, 0);
+            t.dikdortgen(pad * 0.5, cy, en - pad, kal, renk, 255);
+            t.yapistir(&payda.t, ((en - payda.t.en as f64) / 2.0).round() as i32, (cy + kal + ara).round() as i32);
+            DKutu { t, taban: cy + kal / 2.0 + boy * 0.28 }
+        }
+        D::Ust(g, u) => {
+            if let D::Alt(g2, a) = g.as_ref() {
+                let govde = dk_dugum(g2, boy, renk);
+                let (us, al) = (dk_dizi(&dk::ic(u), boy * 0.65, renk), dk_dizi(&dk::ic(a), boy * 0.65, renk));
+                return dk_ust_alt(govde, Some(us), Some(al), boy);
+            }
+            let govde = dk_dugum(g, boy, renk);
+            let us = dk_dizi(&dk::ic(u), boy * 0.65, renk);
+            dk_ust_alt(govde, Some(us), None, boy)
+        }
+        D::Alt(g, a) => {
+            let govde = dk_dugum(g, boy, renk);
+            let al = dk_dizi(&dk::ic(a), boy * 0.65, renk);
+            dk_ust_alt(govde, None, Some(al), boy)
+        }
+        D::Kok(k) => {
+            let ic = dk_dizi(&dk::ic(k), boy, renk);
+            let (iw, ih) = (ic.t.en as f64, ic.t.boy as f64);
+            let pay = boy * 0.12;
+            let isaret = boy * 0.55;
+            let kal = (boy * 0.06).max(1.0);
+            let h = ih + pay + kal;
+            let en = isaret + iw + pay;
+            let mut t = Tuval::yeni(en.ceil() as u32, (h + kal).ceil() as u32);
+            let mut y = Yol::default();
+            y.0.push(sekil::Komut::M(0.0, h * 0.62));
+            y.0.push(sekil::Komut::L(isaret * 0.25, h * 0.55));
+            y.0.push(sekil::Komut::L(isaret * 0.55, h - kal));
+            y.0.push(sekil::Komut::L(isaret * 0.92, kal / 2.0));
+            y.0.push(sekil::Komut::L(en, kal / 2.0));
+            t.yol(&y, Some(kal), renk, 255);
+            t.yapistir(&ic.t, isaret.round() as i32, (pay + kal).round() as i32);
+            DKutu { t, taban: ic.taban + pay + kal }
+        }
+    }
+}
+
+fn dk_ust_alt(govde: DKutu, us: Option<DKutu>, al: Option<DKutu>, boy: f64) -> DKutu {
+    let gw = govde.t.en as f64;
+    let sag = us.as_ref().map_or(0, |k| k.t.en).max(al.as_ref().map_or(0, |k| k.t.en)) as f64;
+    // Üst simgenin tabanı gövde tabanından 0,45 boy yukarıda; alt simgeninki 0,25 aşağıda.
+    let us_taban = govde.taban - boy * 0.45;
+    let al_taban = govde.taban + boy * 0.25;
+    let ust = us.as_ref().map_or(0.0, |k| (k.taban - us_taban).max(0.0));
+    let alt_son = al.as_ref().map_or(govde.t.boy as f64, |k| (al_taban + k.t.boy as f64 - k.taban).max(govde.t.boy as f64));
+    let h = ust + alt_son;
+    let mut t = Tuval::yeni((gw + sag + boy * 0.05).ceil() as u32, h.ceil().max(1.0) as u32);
+    t.yapistir(&govde.t, 0, ust.round() as i32);
+    if let Some(k) = &us {
+        t.yapistir(&k.t, gw.round() as i32, (ust + us_taban - k.taban).round() as i32);
+    }
+    if let Some(k) = &al {
+        t.yapistir(&k.t, gw.round() as i32, (ust + al_taban - k.taban).round() as i32);
+    }
+    DKutu { t, taban: ust + govde.taban }
+}
+
+/// Denklemin resmi (`boy` piksel yazı boyu).
+pub fn denklem_tuvali(metin: &str, boy: f64, renk: u32) -> DKutu {
+    let boy = boy.max(3.0);
+    if metin.trim().is_empty() {
+        return dk_metin("Denklem", boy, 0x9CA3AF, true);
+    }
+    dk_dizi(&dk::agac(metin), boy, renk)
+}
+
+/// Denklemin doğal ölçüsü (EMU).
+pub fn denklem_olcusu(d: &Denklem) -> (i64, i64) {
+    let k = 96.0 / 914_400.0;
+    let t = denklem_tuvali(&d.metin, d.punto as f64 / 100.0 * EMU_PT * k, d.renk);
+    (((t.t.en as f64 + 8.0) / k).round() as i64, ((t.t.boy as f64 + 8.0) / k).round() as i64)
 }
 
 #[cfg(test)]

@@ -10,7 +10,7 @@ use roxmltree::Node;
 pub const M_NS: &str = "http://schemas.openxmlformats.org/officeDocument/2006/math";
 
 #[derive(Debug, Clone, PartialEq)]
-enum D {
+pub(crate) enum D {
     Metin(String),
     /// Görünmez gruplama: `{…}`
     Grup(Vec<D>),
@@ -104,12 +104,17 @@ fn kesirleri_kur(ogeler: Vec<D>) -> Vec<D> {
     cikti
 }
 
+/// Doğrusal yazımın ağacı (çizim için).
+pub(crate) fn agac(s: &str) -> Vec<D> {
+    coz(s)
+}
+
 fn coz(s: &str) -> Vec<D> {
     Cozucu { c: s.chars().collect(), i: 0 }.dizi(None)
 }
 
 /// Kesir payı, üs, kök içi: dış parantez yazılmaz.
-fn ic(d: &D) -> Vec<D> {
+pub(crate) fn ic(d: &D) -> Vec<D> {
     match d {
         D::Parantez(v) | D::Grup(v) => v.clone(),
         d => vec![d.clone()],
@@ -290,6 +295,136 @@ pub fn gorunum(dogrusal: &str) -> String {
     goster_dizi(&coz(dogrusal))
 }
 
+// ---------------------------------------------------------------- MathML (ODF formülü)
+
+fn mathml_metin(t: &str, x: &mut String) {
+    let t = t.replace('-', "−").replace('*', "·");
+    let mut it = t.chars().peekable();
+    while let Some(c) = it.next() {
+        if c.is_ascii_digit() {
+            let mut s = c.to_string();
+            while let Some(&n) = it.peek() {
+                if n.is_ascii_digit() || n == '.' || n == ',' {
+                    s.push(n);
+                    it.next();
+                } else {
+                    break;
+                }
+            }
+            x.push_str("<mn>");
+            kacir(&s, x);
+            x.push_str("</mn>");
+        } else if c.is_alphabetic() {
+            x.push_str("<mi>");
+            kacir(&c.to_string(), x);
+            x.push_str("</mi>");
+        } else if !c.is_whitespace() {
+            x.push_str("<mo>");
+            kacir(&c.to_string(), x);
+            x.push_str("</mo>");
+        }
+    }
+}
+
+fn mathml_dizi(v: &[D], x: &mut String) {
+    x.push_str("<mrow>");
+    for d in v {
+        mathml(d, x);
+    }
+    x.push_str("</mrow>");
+}
+
+fn mathml(d: &D, x: &mut String) {
+    match d {
+        D::Metin(t) => mathml_metin(t, x),
+        D::Grup(v) => mathml_dizi(v, x),
+        D::Parantez(v) => {
+            x.push_str(r#"<mrow><mo fence="true" stretchy="true">(</mo>"#);
+            mathml_dizi(v, x);
+            x.push_str(r#"<mo fence="true" stretchy="true">)</mo></mrow>"#);
+        }
+        D::Kesir(a, b) => {
+            x.push_str("<mfrac>");
+            mathml_dizi(&ic(a), x);
+            mathml_dizi(&ic(b), x);
+            x.push_str("</mfrac>");
+        }
+        D::Ust(t, u) => {
+            if let D::Alt(t2, a) = t.as_ref() {
+                x.push_str("<msubsup>");
+                mathml(t2, x);
+                mathml_dizi(&ic(a), x);
+                mathml_dizi(&ic(u), x);
+                x.push_str("</msubsup>");
+            } else {
+                x.push_str("<msup>");
+                mathml(t, x);
+                mathml_dizi(&ic(u), x);
+                x.push_str("</msup>");
+            }
+        }
+        D::Alt(t, a) => {
+            x.push_str("<msub>");
+            mathml(t, x);
+            mathml_dizi(&ic(a), x);
+            x.push_str("</msub>");
+        }
+        D::Kok(k) => {
+            x.push_str("<msqrt>");
+            mathml_dizi(&ic(k), x);
+            x.push_str("</msqrt>");
+        }
+    }
+}
+
+pub const MATHML_NS: &str = "http://www.w3.org/1998/Math/MathML";
+
+/// ODF formül nesnesinin `content.xml`'i (LibreOffice Math açar).
+pub fn mathml_belge(dogrusal: &str) -> String {
+    let mut x = String::new();
+    mathml_dizi(&coz(dogrusal), &mut x);
+    let mut ann = String::new();
+    kacir(dogrusal, &mut ann);
+    format!(
+        r#"<?xml version="1.0" encoding="UTF-8"?><math xmlns="{MATHML_NS}" display="block"><semantics>{x}<annotation encoding="Yazit">{ann}</annotation></semantics></math>"#
+    )
+}
+
+fn mathml_dugum(n: Node) -> String {
+    if !n.is_element() {
+        return String::new();
+    }
+    let cocuklar: Vec<Node> = n.children().filter(Node::is_element).collect();
+    let alt = |i: usize| cocuklar.get(i).map(|c| mathml_dugum(*c)).unwrap_or_default();
+    match n.tag_name().name() {
+        "mi" | "mn" | "mo" | "mtext" | "ms" => {
+            let t: String = n.descendants().filter(|d| d.is_text()).filter_map(|d| d.text()).collect();
+            t.trim().replace('−', "-")
+        }
+        "mfrac" => format!("{}/{}", sar(alt(0)), sar(alt(1))),
+        "msup" => format!("{}^{}", alt(0), sar(alt(1))),
+        "msub" => format!("{}_{}", alt(0), sar(alt(1))),
+        "msubsup" => format!("{}_{}^{}", alt(0), sar(alt(1)), sar(alt(2))),
+        "msqrt" => format!("√{}", sar(cocuklar.iter().map(|c| mathml_dugum(*c)).collect())),
+        "mroot" => format!("√{}", sar(alt(0))),
+        "mfenced" => {
+            let bas = n.attribute("open").unwrap_or("(");
+            let son = n.attribute("close").unwrap_or(")");
+            format!("{bas}{}{son}", cocuklar.iter().map(|c| mathml_dugum(*c)).collect::<Vec<_>>().join(","))
+        }
+        "annotation" | "annotation-xml" => String::new(),
+        _ => cocuklar.iter().map(|c| mathml_dugum(*c)).collect(),
+    }
+}
+
+/// MathML'den doğrusal yazım (Yazıt'ın kendi açıklaması varsa o).
+pub fn mathml_oku(math: Node) -> String {
+    if let Some(a) = math.descendants().find(|d| d.tag_name().name() == "annotation" && d.attribute("encoding") == Some("Yazit")) {
+        return a.text().unwrap_or("").to_string();
+    }
+    mathml_dugum(math).trim().to_string()
+}
+
 // ---------------------------------------------------------------- okuma
 
 fn m(n: &Node, ad: &str) -> bool {
@@ -387,6 +522,20 @@ mod tests {
         assert_eq!(gorunum("x=(-b±√(b^2-4ac))/(2a)"), "x = (−b ± √(b² − 4ac)) / (2a)");
         assert_eq!(gorunum("a^2+b^2=c^2"), "a² + b² = c²");
         assert_eq!(gorunum("Σ_(i=1)^n i"), "Σᵢ₌₁ⁿi");
+    }
+
+    #[test]
+    fn mathml_gidis_donus() {
+        for (_, d) in HAZIR {
+            let x = mathml_belge(d);
+            let doc = roxmltree::Document::parse(&x).unwrap();
+            assert_eq!(mathml_oku(doc.root_element()), *d);
+            // Açıklamasız (LibreOffice'in kendi yazdığı) MathML de aynı ağacı verir.
+            let yalin = x.split("<annotation").next().unwrap().to_string() + "</semantics></math>";
+            let doc = roxmltree::Document::parse(&yalin).unwrap();
+            let geri = mathml_oku(doc.root_element());
+            assert_eq!(omml_yaz(&geri), omml_yaz(d), "{d} → {geri}");
+        }
     }
 
     #[test]

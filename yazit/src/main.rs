@@ -85,6 +85,8 @@ enum YolModu {
     TabloResim,
     /// Sunum: slayt arka plan resmi.
     SunumArka,
+    /// Sunum: ses ya da video ekle.
+    SunumMedya,
     /// Adres mektup: veri dosyası (.xlsx, .csv).
     BirlestirVeri,
 }
@@ -936,7 +938,7 @@ fn secici_ac(ui: &Uygulama, mod_: YolModu) {
         sunum::yol()
     } else if tablo {
         tablo::yol()
-    } else if matches!(mod_, YolModu::SunumResim | YolModu::SunumArka | YolModu::TabloResim) {
+    } else if matches!(mod_, YolModu::SunumResim | YolModu::SunumArka | YolModu::TabloResim | YolModu::SunumMedya) {
         None
     } else {
         durum(|d| d.yol.clone())
@@ -963,6 +965,7 @@ fn yol_secildi(ui: &Uygulama, mod_: YolModu, yol: PathBuf) {
         YolModu::SunumResim => sunum::resim_ekle_yoldan(ui, &yol),
         YolModu::TabloResim => tablo::resim_ekle_yoldan(ui, &yol),
         YolModu::SunumArka => sunum::arka_resmi_yoldan(ui, &yol),
+        YolModu::SunumMedya => sunum::medya_ekle_yoldan(ui, &yol),
         YolModu::Ac => yoldan_ac(ui, yol),
         YolModu::TabloKaydet => tablo_yola_kaydet(ui, yol),
         YolModu::Kaydet => yola_kaydet(ui, yol),

@@ -16,11 +16,61 @@ pub struct Sunum {
     pub en: i64,
     pub boy: i64,
     pub slaytlar: Vec<Slayt>,
+    /// Asıl slayt: süs nesneleri (yer tutucusu olmayanlar) her slaydın arkasında
+    /// çizilir; yer tutucuları başlık/içerik biçiminin kaynağıdır.
+    pub asil: Slayt,
+    pub altbilgi: AltBilgi,
 }
 
 impl Default for Sunum {
     fn default() -> Self {
-        Sunum { en: GENIS.0, boy: GENIS.1, slaytlar: Vec::new() }
+        Sunum { en: GENIS.0, boy: GENIS.1, slaytlar: Vec::new(), asil: Slayt::default(), altbilgi: AltBilgi::default() }
+    }
+}
+
+/// Üst/alt bilgi: tarih, alt bilgi metni ve slayt numarası (her slaytta çizilir).
+#[derive(Clone, Debug, PartialEq, Default)]
+pub struct AltBilgi {
+    pub tarih: bool,
+    /// Sabit tarih metni; boşsa sunulduğu günün tarihi.
+    pub tarih_metni: String,
+    pub altbilgi: bool,
+    pub metin: String,
+    pub numara: bool,
+    /// Başlık slaytında (ilk yer tutucusu başlık + alt başlık olan) gösterilmez.
+    pub baslikta_gizle: bool,
+}
+
+impl AltBilgi {
+    pub fn var(&self) -> bool {
+        self.tarih || (self.altbilgi && !self.metin.trim().is_empty()) || self.numara
+    }
+}
+
+/// Bağlantı hedefi (nesneye ya da yazıya bağlı).
+#[derive(Clone, Debug, PartialEq)]
+pub enum Kopru {
+    Adres(Rc<str>),
+    /// 0'dan başlayan slayt sırası.
+    Slayt(usize),
+    Ilk,
+    Onceki,
+    Sonraki,
+    Son,
+}
+
+impl Kopru {
+    /// Sunumda bulunulan slayttan gidilecek slayt (adres değilse).
+    pub fn hedef(&self, simdi: usize, n: usize) -> Option<usize> {
+        let son = n.checked_sub(1)?;
+        Some(match self {
+            Kopru::Adres(_) => return None,
+            Kopru::Slayt(k) => (*k).min(son),
+            Kopru::Ilk => 0,
+            Kopru::Onceki => simdi.saturating_sub(1),
+            Kopru::Sonraki => (simdi + 1).min(son),
+            Kopru::Son => son,
+        })
     }
 }
 
@@ -35,6 +85,8 @@ pub struct Slayt {
     pub gecis: Option<Gecis>,
     /// Bu kadar ms sonra kendiliğinden ilerler (tıklama da çalışır).
     pub otomatik: Option<u32>,
+    /// Asıl slaydın süs nesneleri bu slaytta çizilmez.
+    pub asil_gizle: bool,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -269,6 +321,8 @@ pub struct Nesne {
     pub yer: Option<YerTutucu>,
     /// Animasyonlar (sınıf başına en çok bir).
     pub animler: Vec<Anim>,
+    /// Sunumda dokununca gidilen bağlantı.
+    pub kopru: Option<Kopru>,
 }
 
 /// Degrade dolgu: doğrusal (açı saat yönünde, 0 = soldan sağa) ya da merkezden yayılan.
@@ -317,8 +371,90 @@ pub enum Tur {
     Tablo(Rc<Tablo>),
     /// Sütun, çubuk, çizgi ya da pasta grafiği.
     Grafik(Rc<Grafik>),
+    /// Gruplanmış nesneler: çocuklar `ic` kutusuna göre konumlu (PPTX chOff/chExt);
+    /// grubun kutusu (x, y, en, boy) onları bu kutuya ölçekler.
+    Grup(Rc<Grup>),
+    /// Ses ya da video.
+    Medya(Rc<Medya>),
+    /// Denklem (doğrusal yazım, `crate::denklem`).
+    Denklem(Rc<Denklem>),
     /// Yazıt'ın gösteremediği nesne (grafik, SmartArt…): yalnız etiket.
     Bilinmeyen(Rc<str>),
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct Grup {
+    /// Çocukların koordinat kutusu (x, y, en, boy).
+    pub ic: (i64, i64, i64, i64),
+    pub cocuklar: Vec<Nesne>,
+}
+
+impl Grup {
+    /// Nesnelerden grup: iç kutu çocukların çevresi.
+    pub fn kur(cocuklar: Vec<Nesne>) -> (Grup, (i64, i64, i64, i64)) {
+        let kutular: Vec<(f64, f64, f64, f64)> = cocuklar.iter().map(Nesne::cevre).collect();
+        let x0 = kutular.iter().map(|k| k.0).fold(f64::MAX, f64::min);
+        let y0 = kutular.iter().map(|k| k.1).fold(f64::MAX, f64::min);
+        let x1 = kutular.iter().map(|k| k.2).fold(f64::MIN, f64::max);
+        let y1 = kutular.iter().map(|k| k.3).fold(f64::MIN, f64::max);
+        let k = (x0.round() as i64, y0.round() as i64, ((x1 - x0).round() as i64).max(1), ((y1 - y0).round() as i64).max(1));
+        (Grup { ic: k, cocuklar }, k)
+    }
+}
+
+/// Medya dosyası; `poster` düzenlemede ve oynamadan önce gösterilen kare.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Medya {
+    /// Dosyanın baytları (paylaşılır: ayar değişince kopyalanmaz).
+    pub bayt: Rc<[u8]>,
+    /// "mp4", "webm", "mp3", "ogg", "wav", "m4a"…
+    pub uzanti: String,
+    pub video: bool,
+    pub poster: Option<Rc<Resim>>,
+    /// Slayt açılınca kendiliğinden başlar.
+    pub oto: bool,
+    /// Bitince baştan.
+    pub dongu: bool,
+}
+
+impl Medya {
+    pub fn mime(&self) -> String {
+        let u = self.uzanti.as_str();
+        match (self.video, u) {
+            (true, "mp4" | "m4v") => "video/mp4".into(),
+            (true, "webm") => "video/webm".into(),
+            (true, "ogv" | "ogg") => "video/ogg".into(),
+            (true, "mov") => "video/quicktime".into(),
+            (true, "avi") => "video/x-msvideo".into(),
+            (true, "mkv") => "video/x-matroska".into(),
+            (true, "wmv") => "video/x-ms-wmv".into(),
+            (true, _) => format!("video/{u}"),
+            (false, "mp3") => "audio/mpeg".into(),
+            (false, "m4a" | "aac") => "audio/mp4".into(),
+            (false, "ogg" | "oga" | "opus") => "audio/ogg".into(),
+            (false, "wav") => "audio/wav".into(),
+            (false, "flac") => "audio/flac".into(),
+            (false, "wma") => "audio/x-ms-wma".into(),
+            (false, _) => format!("audio/{u}"),
+        }
+    }
+
+    /// Uzantıdan tür: (video mu) ya da tanınmıyorsa None.
+    pub fn tur_bul(uzanti: &str) -> Option<bool> {
+        match uzanti.to_lowercase().as_str() {
+            "mp4" | "m4v" | "webm" | "ogv" | "mov" | "avi" | "mkv" | "wmv" | "mpg" | "mpeg" => Some(true),
+            "mp3" | "m4a" | "aac" | "ogg" | "oga" | "opus" | "wav" | "flac" | "wma" => Some(false),
+            _ => None,
+        }
+    }
+}
+
+/// Denklem: doğrusal yazım, punto (yüzde) ve renk.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Denklem {
+    pub metin: String,
+    pub punto: u32,
+    pub renk: u32,
 }
 
 #[derive(Clone, Debug, PartialEq, Default)]
@@ -718,7 +854,56 @@ impl Hucre {
 
 impl Nesne {
     pub fn yeni(tur: Tur, x: i64, y: i64, en: i64, boy: i64) -> Self {
-        Nesne { x, y, en, boy, don: 0.0, yatay_cevir: false, dikey_cevir: false, tur, dolgu: None, degrade: None, cizgi: None, yazi: None, yer: None, animler: Vec::new() }
+        Nesne { x, y, en, boy, don: 0.0, yatay_cevir: false, dikey_cevir: false, tur, dolgu: None, degrade: None, cizgi: None, yazi: None, yer: None, animler: Vec::new(), kopru: None }
+    }
+
+    /// Döndürülmüş kutunun eksenlere hizalı çevresi (x0, y0, x1, y1).
+    pub fn cevre(&self) -> (f64, f64, f64, f64) {
+        let (w, h) = (self.en as f64, self.boy as f64);
+        let (cx, cy) = (self.x as f64 + w / 2.0, self.y as f64 + h / 2.0);
+        let (s, c) = self.don.to_radians().sin_cos();
+        let (ew, eh) = ((w * c).abs() + (h * s).abs(), (w * s).abs() + (h * c).abs());
+        (cx - ew / 2.0, cy - eh / 2.0, cx + ew / 2.0, cy + eh / 2.0)
+    }
+
+    /// Grubun çocukları slayt koordinatlarında (grubun ölçeği ve dönüşü uygulanmış).
+    pub fn grup_cocuklari(&self) -> Vec<Nesne> {
+        let Tur::Grup(g) = &self.tur else { return Vec::new() };
+        let (ix, iy, iw, ih) = g.ic;
+        let sx = self.en as f64 / iw.max(1) as f64;
+        let sy = self.boy as f64 / ih.max(1) as f64;
+        let (gcx, gcy) = (self.x as f64 + self.en as f64 / 2.0, self.y as f64 + self.boy as f64 / 2.0);
+        let (s, c) = self.don.to_radians().sin_cos();
+        g.cocuklar
+            .iter()
+            .map(|n| {
+                let mut m = n.clone();
+                let nx = self.x as f64 + (n.x - ix) as f64 * sx;
+                let ny = self.y as f64 + (n.y - iy) as f64 * sy;
+                let (nw, nh) = (n.en as f64 * sx, n.boy as f64 * sy);
+                // Merkez grubun merkezi çevresinde döner.
+                let (mx, my) = (nx + nw / 2.0 - gcx, ny + nh / 2.0 - gcy);
+                let (rx, ry) = (gcx + mx * c - my * s, gcy + mx * s + my * c);
+                m.x = (rx - nw / 2.0).round() as i64;
+                m.y = (ry - nh / 2.0).round() as i64;
+                m.en = nw.round() as i64;
+                m.boy = nh.round() as i64;
+                m.don = (n.don + self.don).rem_euclid(360.0);
+                // Yazı da grupla birlikte ölçeklenir.
+                let k = sx.min(sy);
+                if (k - 1.0).abs() > 1e-3 {
+                    if let Some(y) = m.yazi.as_mut() {
+                        y.olcek *= k;
+                    }
+                }
+                m
+            })
+            .collect()
+    }
+
+    /// Nesnedeki ilk bağlantı (nesnenin kendisi, yoksa yazısındaki).
+    pub fn ilk_kopru(&self) -> Option<&Kopru> {
+        self.kopru.as_ref().or_else(|| self.yazi.as_ref().and_then(|y| y.paragraflar.iter().flat_map(|p| p.dilimler.iter()).find_map(|d| d.bicim.kopru.as_ref())))
     }
 
     pub fn yazi_alabilir(&self) -> bool {
@@ -830,11 +1015,13 @@ pub struct Bicim {
     pub ustu: bool,
     pub renk: u32,
     pub yazi_tipi: Option<Rc<str>>,
+    /// Yazıya bağlı bağlantı.
+    pub kopru: Option<Kopru>,
 }
 
 impl Default for Bicim {
     fn default() -> Self {
-        Bicim { punto: 1800, kalin: false, italik: false, alti: false, ustu: false, renk: 0x000000, yazi_tipi: None }
+        Bicim { punto: 1800, kalin: false, italik: false, alti: false, ustu: false, renk: 0x000000, yazi_tipi: None, kopru: None }
     }
 }
 
@@ -925,7 +1112,49 @@ impl Sunum {
         let mut s = Sunum::default();
         let ilk = s.yeni_slayt(Yerlesim::BaslikSlayti, &TEMALAR[0]);
         s.slaytlar.push(ilk);
+        s.asil_kur();
         s
+    }
+
+    /// Asıl slaytta başlık ve içerik yer tutucusu yoksa ekler: biçimleri ilk
+    /// slaytlardaki yer tutuculardan (yoksa beyaz temadan), arka planı ilk slayttan.
+    pub fn asil_kur(&mut self) {
+        let mut ornek = self.yeni_slayt(Yerlesim::BaslikVeIcerik, &TEMALAR[0]);
+        let bicim_bul = |yer: &[YerTutucu]| -> Option<(Bicim, Hiza)> {
+            self.slaytlar.iter().flat_map(|s| s.nesneler.iter()).find(|n| n.yer.is_some_and(|y| yer.contains(&y)) && n.yazi.is_some()).map(|n| {
+                let p = &n.yazi.as_ref().unwrap().paragraflar[0];
+                (Bicim { kopru: None, ..p.bicim().clone() }, p.hiza)
+            })
+        };
+        let baslik = bicim_bul(&[YerTutucu::Baslik]);
+        let govde = bicim_bul(&[YerTutucu::Icerik]);
+        for n in &mut ornek.nesneler {
+            let kaynak = if n.yer == Some(YerTutucu::Baslik) { baslik.as_ref() } else { govde.as_ref() };
+            if let (Some((b, hz)), Some(y)) = (kaynak, n.yazi.as_mut()) {
+                let p = &mut y.paragraflar[0];
+                p.bos_bicim = b.clone();
+                if n.yer == Some(YerTutucu::Baslik) {
+                    p.hiza = *hz;
+                }
+            }
+        }
+        if self.asil == Slayt::default() {
+            if let Some(ilk) = self.slaytlar.first() {
+                self.asil.arka = ilk.arka.clone();
+            }
+        }
+        for yer in [YerTutucu::Baslik, YerTutucu::Icerik] {
+            if !self.asil.nesneler.iter().any(|n| n.yer == Some(yer)) {
+                if let Some(n) = ornek.nesneler.iter().find(|n| n.yer == Some(yer)) {
+                    self.asil.nesneler.push(n.clone());
+                }
+            }
+        }
+    }
+
+    /// Asıl slaydın yer tutucusu.
+    pub fn asil_yeri(&self, yer: YerTutucu) -> Option<&Nesne> {
+        self.asil.nesneler.iter().find(|n| n.yer == Some(yer))
     }
 
     /// Slaytın başlığı.

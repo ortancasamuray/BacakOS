@@ -4,9 +4,11 @@
 //! Sunu modeli `model`de; slaytlar `ciz` ile resim olarak çizilir. Etkin
 //! sekmenin sunusu `HAL`dadır; öbür sekmeler `Kayit` olarak saklanır.
 
+pub mod bul;
 pub mod ciz;
 pub mod model;
 pub mod odp;
+pub mod oynatici;
 pub mod pptx;
 pub mod sekil;
 
@@ -18,7 +20,7 @@ use std::rc::Rc;
 use slint::platform::Key;
 use slint::{Color, ComponentHandle, Model, ModelRc, SharedString, VecModel};
 
-use crate::{SnIz, SnKatman, SnRozet, SnSekil, SnSlayt, SnTema, SnTutamac, SnVeriSatiri, SunumArayuz, Uygulama};
+use crate::{SnIz, SnKatman, SnMedya, SnRozet, SnSekil, SnSlayt, SnTema, SnTutamac, SnVeriSatiri, SunumArayuz, Uygulama};
 use ciz::Secenek;
 use model::*;
 
@@ -36,8 +38,21 @@ struct Anlik {
 enum Surukleme {
     Yok,
     /// `hucre_idi`: tabloda dokunulan hücre zaten etkindi (bırakınca yazılır).
-    Tasi { ilk: (f64, f64), eski: Nesne, oynadi: bool, secili_idi: bool, hucre_idi: bool },
+    /// `digerleri`: çoklu seçimde birlikte taşınan öbür nesneler.
+    Tasi { ilk: (f64, f64), eski: Nesne, oynadi: bool, secili_idi: bool, hucre_idi: bool, digerleri: Vec<(usize, Nesne)> },
     Boyut { tur: i32, eski: Nesne, oynadi: bool },
+    /// Boş yerden sürüklenen seçim çerçevesi (piksel).
+    Cerceve { ilk: (f32, f32), son: (f32, f32) },
+}
+
+/// Asıl slayt düzenlenirken saklanan slaytlar ve geri alma geçmişi.
+struct AsilKip {
+    slaytlar: Vec<Slayt>,
+    etkin: usize,
+    eski: Slayt,
+    geri: Vec<Anlik>,
+    ileri: Vec<Anlik>,
+    once: Anlik,
 }
 
 struct Duzen {
@@ -88,6 +103,10 @@ struct Sunus {
     /// İlk çizimden sonra slayt hazırlığı (kendiliğinden oynayan adım, zamanlayıcı) yapılacak.
     ilk: bool,
     katman_model: Rc<VecModel<SnKatman>>,
+    /// Oynayan ses/videolar (nesne sırası) ve görüntüleri; `medya_slayt`: hangi slaytın.
+    oynaticilar: Vec<(usize, oynatici::Oynatici)>,
+    medya_model: Rc<VecModel<SnMedya>>,
+    medya_slayt: Option<usize>,
     bitti: bool,
     alan: (f32, f32, f32, f32),
     izler: HashMap<usize, Vec<Iz>>,
@@ -126,12 +145,19 @@ struct Hal {
     veri_nesne: Option<usize>,
     /// Animasyonlar sekmesinde düzenlenen sınıf.
     anim_sinif: AnimSinif,
+    /// Çoklu seçimde öbür seçili nesneler (`secim` de içinde olabilir).
+    ekler: Vec<usize>,
+    asil_kip: Option<AsilKip>,
+    /// Denklem penceresinde düzenlenen nesne (yoksa yeni denklem).
+    dk_nesne: Option<usize>,
 }
 
 thread_local! {
     static HAL: RefCell<Option<Hal>> = const { RefCell::new(None) };
     /// Sunumda geçiş ve animasyon kareleri.
     static ZAMAN: slint::Timer = slint::Timer::default();
+    /// Sunumda video kareleri.
+    static MEDYA_ZAMAN: slint::Timer = slint::Timer::default();
 }
 
 fn sinif_no(s: AnimSinif) -> usize {
@@ -238,6 +264,20 @@ impl Hal {
     fn secili_mut(&mut self) -> Option<&mut Nesne> {
         let i = self.secim?;
         self.slayt_mut().nesneler.get_mut(i)
+    }
+
+    /// Seçili nesnelerin sıraları (küçükten büyüğe).
+    fn secililer(&self) -> Vec<usize> {
+        let n = self.slayt().nesneler.len();
+        let mut v: Vec<usize> = self.secim.into_iter().chain(self.ekler.iter().copied()).filter(|i| *i < n).collect();
+        v.sort_unstable();
+        v.dedup();
+        v
+    }
+
+    fn secimi_birak(&mut self) {
+        self.secim = None;
+        self.ekler.clear();
     }
 
     /// Piksel/EMU oranı.
@@ -352,6 +392,20 @@ fn ciz(ui: &Uygulama) {
     secimi_goster(ui);
 }
 
+/// Nesnenin (döndürülmüş) kutusu, alan pikselinde yol olarak.
+fn kutu_yolu(h: &Hal, n: &Nesne) -> String {
+    let (w, hh) = (n.en as f64, n.boy as f64);
+    let f = sekil::yerlestir(n.x as f64, n.y as f64, w, hh, n.don, false, false);
+    let mut yol = String::new();
+    for (i, (lx, ly)) in [(0.0, 0.0), (w, 0.0), (w, hh), (0.0, hh)].iter().enumerate() {
+        let p = f(*lx, *ly);
+        let (x, y) = h.px(p.0, p.1);
+        yol.push_str(&format!("{} {x} {y} ", if i == 0 { "M" } else { "L" }));
+    }
+    yol.push('Z');
+    yol
+}
+
 fn secimi_goster(ui: &Uygulama) {
     let a = g(ui);
     let bilgi = hal(|h| {
@@ -400,10 +454,24 @@ fn secimi_goster(ui: &Uygulama) {
                 hucre_yol.push('Z');
             }
         }
+        let sec = h.secililer();
+        if sec.len() > 1 {
+            // Çoklu seçim: her nesnenin çerçevesi, tutamaç yok.
+            yol = sec.iter().map(|&i| kutu_yolu(h, &h.slayt().nesneler[i])).collect::<Vec<_>>().join(" ");
+            tut.clear();
+        }
         Some((n, yol, tut, hucre_yol, h.hucre))
     });
     rozetleri_goster(ui);
     a.set_secili(bilgi.is_some());
+    let medya = bilgi.as_ref().and_then(|b| if let Tur::Medya(m) = &b.0.tur { Some(m.clone()) } else { None });
+    a.set_medya_secili(medya.is_some());
+    a.set_medya_oto(medya.as_ref().is_some_and(|m| m.oto));
+    a.set_medya_dongu(medya.as_ref().is_some_and(|m| m.dongu));
+    a.set_b_kopru(bilgi.as_ref().is_some_and(|b| b.0.ilk_kopru().is_some()));
+    if a.get_sekme() == 9 && medya.is_none() {
+        a.set_sekme(0);
+    }
     let tablo = bilgi.as_ref().is_some_and(|b| matches!(b.0.tur, Tur::Tablo(_)));
     let grafik = bilgi.as_ref().and_then(|b| if let Tur::Grafik(gr) = &b.0.tur { Some(gr.clone()) } else { None });
     a.set_tablo_secili(tablo);
@@ -424,6 +492,7 @@ fn secimi_goster(ui: &Uygulama) {
     a.set_hucre_yol(bilgi.as_ref().map(|b| b.3.clone()).unwrap_or_default().into());
     let Some((n, yol, tut, _, hucre)) = bilgi else {
         a.set_yazi_var(false);
+        a.set_denklem_secili(false);
         a.set_b_kalin(false);
         a.set_b_italik(false);
         a.set_b_alti(false);
@@ -450,6 +519,7 @@ fn secimi_goster(ui: &Uygulama) {
         m.set_vec(tut);
     }
     a.set_yazi_var(n.yazi_alabilir() || tablo);
+    a.set_denklem_secili(matches!(n.tur, Tur::Denklem(_)));
     let bos = Color::from_argb_u8(0, 0, 0, 0);
     a.set_b_dolgu(n.dolgu.map_or(bos, renk));
     a.set_b_cizgi(n.cizgi.map_or(bos, |c| renk(c.0)));
@@ -464,6 +534,11 @@ fn secimi_goster(ui: &Uygulama) {
         }
         _ => n.yazi.clone(),
     };
+    if let Tur::Denklem(d) = &n.tur {
+        a.set_b_boyut(((d.punto as f64 / 100.0).round() as u32).to_string().into());
+        a.set_b_renk(renk(d.renk));
+        return;
+    }
     match &yazi {
         Some(y) => {
             let dilimler: Vec<&Bicim> = y.paragraflar.iter().flat_map(|p| if p.dilimler.is_empty() { vec![&p.bos_bicim] } else { p.dilimler.iter().map(|d| &d.bicim).collect() }).collect();
@@ -479,6 +554,7 @@ fn secimi_goster(ui: &Uygulama) {
                 Hiza::Sag => 2,
                 Hiza::IkiYana => 3,
             });
+            a.set_b_aralik(p0.aralik as f32);
             let b0 = p0.bicim();
             let punto = (b0.punto as f64 / 100.0 * y.olcek).round() as u32;
             a.set_b_boyut(punto.to_string().into());
@@ -492,6 +568,7 @@ fn secimi_goster(ui: &Uygulama) {
             a.set_b_alti(false);
             a.set_b_ustu(false);
             a.set_b_hiza(-1);
+            a.set_b_aralik(0.0);
             a.set_b_boyut("".into());
             a.set_b_renk(bos);
             a.set_b_madde(false);
@@ -635,15 +712,38 @@ fn hepsini_yenile(ui: &Uygulama) {
 
 // ---------------------------------------------------------------- dokunma
 
-fn bas(ui: &Uygulama, x: f32, y: f32) {
+fn bas(ui: &Uygulama, x: f32, y: f32, ek: bool) {
     if hal(|h| h.duzen.is_some()) {
         duzen_bitir(ui, true);
     }
     hal(|h| {
         let bulunan = h.nesne_at(x, y);
+        if ek {
+            // Shift/Ctrl ile dokunma: nesneyi seçime ekler ya da çıkarır.
+            if let Some(i) = bulunan {
+                let mut v = h.secililer();
+                match v.iter().position(|k| *k == i) {
+                    Some(p) => {
+                        v.remove(p);
+                    }
+                    None => v.push(i),
+                }
+                h.secim = v.last().copied();
+                h.ekler = v;
+                h.hucre = None;
+            }
+            h.surukleme = Surukleme::Yok;
+            return;
+        }
         match bulunan {
             Some(i) => {
-                let secili_idi = h.secim == Some(i);
+                let sec = h.secililer();
+                let coklu = sec.len() > 1 && sec.contains(&i);
+                if !coklu {
+                    h.ekler.clear();
+                }
+                let digerleri: Vec<(usize, Nesne)> = if coklu { sec.iter().filter(|k| **k != i).map(|&k| (k, h.slayt().nesneler[k].clone())).collect() } else { Vec::new() };
+                let secili_idi = h.secim == Some(i) && !coklu;
                 if !secili_idi {
                     h.hucre = None;
                 }
@@ -659,12 +759,12 @@ fn bas(ui: &Uygulama, x: f32, y: f32) {
                         h.hucre = yeni;
                     }
                 }
-                h.surukleme = Surukleme::Tasi { ilk: h.emu(x, y), eski, oynadi: false, secili_idi, hucre_idi };
+                h.surukleme = Surukleme::Tasi { ilk: h.emu(x, y), eski, oynadi: false, secili_idi, hucre_idi, digerleri };
             }
             None => {
-                h.secim = None;
+                h.secimi_birak();
                 h.hucre = None;
-                h.surukleme = Surukleme::Yok;
+                h.surukleme = Surukleme::Cerceve { ilk: (x, y), son: (x, y) };
             }
         }
     });
@@ -760,21 +860,30 @@ fn surukle(ui: &Uygulama, x: f32, y: f32) {
         let p = h.emu(x, y);
         let k = h.k();
         let en_kucuk = h.sunum.en as f64 / 200.0;
+        if let Surukleme::Cerceve { son, .. } = &mut h.surukleme {
+            *son = (x, y);
+            return true;
+        }
         let Some(i) = h.secim else { return false };
         let ilk_hareket;
+        let mut tasinan: Vec<(usize, Nesne)> = Vec::new();
         let yeni = match &mut h.surukleme {
-            Surukleme::Yok => return false,
-            Surukleme::Tasi { ilk, eski, oynadi, .. } => {
+            Surukleme::Yok | Surukleme::Cerceve { .. } => return false,
+            Surukleme::Tasi { ilk, eski, oynadi, digerleri, .. } => {
                 let (dx, dy) = (p.0 - ilk.0, p.1 - ilk.1);
                 if !*oynadi && (dx * k).hypot(dy * k) < 5.0 {
                     return false;
                 }
                 ilk_hareket = !*oynadi;
                 *oynadi = true;
-                let mut n = eski.clone();
-                n.x = (eski.x as f64 + dx).round() as i64;
-                n.y = (eski.y as f64 + dy).round() as i64;
-                n
+                let kaydir = |e: &Nesne| {
+                    let mut n = e.clone();
+                    n.x = (e.x as f64 + dx).round() as i64;
+                    n.y = (e.y as f64 + dy).round() as i64;
+                    n
+                };
+                tasinan = digerleri.iter().map(|(k, e)| (*k, kaydir(e))).collect();
+                kaydir(eski)
             }
             Surukleme::Boyut { tur, eski, oynadi } => {
                 ilk_hareket = !*oynadi;
@@ -791,37 +900,76 @@ fn surukle(ui: &Uygulama, x: f32, y: f32) {
         if ilk_hareket {
             // Geri alma kaydı sürüklemeden önceki hal.
             let mut a = h.anlik();
-            let eski = match &h.surukleme {
-                Surukleme::Tasi { eski, .. } | Surukleme::Boyut { eski, .. } => eski.clone(),
-                Surukleme::Yok => unreachable!(),
+            let (eski, digerleri) = match &h.surukleme {
+                Surukleme::Tasi { eski, digerleri, .. } => (eski.clone(), digerleri.clone()),
+                Surukleme::Boyut { eski, .. } => (eski.clone(), Vec::new()),
+                _ => unreachable!(),
             };
             let e = a.etkin;
-            if let Some(n) = a.sunum.slaytlar[e].nesneler.get_mut(i) {
-                *n = eski;
+            for (k, n) in std::iter::once((i, eski)).chain(digerleri) {
+                if let Some(m) = a.sunum.slaytlar[e].nesneler.get_mut(k) {
+                    *m = n;
+                }
             }
             h.kaydet_geri(a);
         }
         if let Some(n) = h.slayt_mut().nesneler.get_mut(i) {
             *n = yeni;
         }
+        for (k, n) in tasinan {
+            if let Some(m) = h.slayt_mut().nesneler.get_mut(k) {
+                *m = n;
+            }
+        }
         true
     });
     if ciz_gerek {
+        if let Some((x0, y0, x1, y1)) = hal(|h| if let Surukleme::Cerceve { ilk, son } = h.surukleme { Some((ilk.0, ilk.1, son.0, son.1)) } else { None }) {
+            let a = g(ui);
+            a.set_cerceve_x(x0.min(x1));
+            a.set_cerceve_y(y0.min(y1));
+            a.set_cerceve_w((x1 - x0).abs());
+            a.set_cerceve_h((y1 - y0).abs());
+            a.set_cerceve_var((x1 - x0).abs() > 4.0 || (y1 - y0).abs() > 4.0);
+            return;
+        }
         ciz(ui);
     }
 }
 
 fn birak(ui: &Uygulama) {
-    let (duzenle, oynadi) = hal(|h| {
+    g(ui).set_cerceve_var(false);
+    let (duzenle, oynadi, secim_degisti) = hal(|h| {
         let s = std::mem::replace(&mut h.surukleme, Surukleme::Yok);
         match s {
-            Surukleme::Tasi { oynadi: false, secili_idi: true, hucre_idi, .. } => (h.secili().is_some_and(|n| n.yazi_alabilir() || (matches!(n.tur, Tur::Tablo(_)) && hucre_idi)), false),
-            Surukleme::Tasi { oynadi, .. } | Surukleme::Boyut { oynadi, .. } => (false, oynadi),
-            Surukleme::Yok => (false, false),
+            Surukleme::Tasi { oynadi: false, secili_idi: true, hucre_idi, .. } => (h.secili().is_some_and(|n| n.yazi_alabilir() || matches!(n.tur, Tur::Denklem(_)) || (matches!(n.tur, Tur::Tablo(_)) && hucre_idi)), false, false),
+            Surukleme::Tasi { oynadi: false, digerleri, .. } if !digerleri.is_empty() => {
+                // Çoklu seçimde kımıldamadan dokunulan nesne tek başına seçili kalır.
+                h.ekler.clear();
+                (false, false, true)
+            }
+            Surukleme::Tasi { oynadi, .. } | Surukleme::Boyut { oynadi, .. } => (false, oynadi, false),
+            Surukleme::Cerceve { ilk, son } => {
+                // Çerçevenin tümüyle içine giren nesneler seçilir.
+                let (a, b) = (h.emu(ilk.0.min(son.0), ilk.1.min(son.1)), h.emu(ilk.0.max(son.0), ilk.1.max(son.1)));
+                if (son.0 - ilk.0).abs() < 4.0 && (son.1 - ilk.1).abs() < 4.0 {
+                    return (false, false, false);
+                }
+                let v: Vec<usize> = h.slayt().nesneler.iter().enumerate().filter(|(_, n)| {
+                    let c = n.cevre();
+                    c.0 >= a.0 && c.1 >= a.1 && c.2 <= b.0 && c.3 <= b.1
+                }).map(|(i, _)| i).collect();
+                h.secim = v.last().copied();
+                h.ekler = v;
+                (false, false, true)
+            }
+            Surukleme::Yok => (false, false, false),
         }
     });
     if oynadi {
         yenile(ui);
+    } else if secim_degisti {
+        secimi_goster(ui);
     }
     if duzenle {
         let i = hal(|h| h.secim);
@@ -834,6 +982,9 @@ fn birak(ui: &Uygulama) {
 // ---------------------------------------------------------------- yazı düzenleme
 
 fn duzen_basla(ui: &Uygulama, i: usize, ek: Option<&str>) {
+    if hal(|h| h.slayt().nesneler.get(i).is_some_and(|n| matches!(n.tur, Tur::Denklem(_)))) {
+        return dk_ac(ui, Some(i));
+    }
     let bilgi = hal(|h| {
         let k = h.k();
         let anlik = h.anlik();
@@ -969,6 +1120,18 @@ fn yaziya_uygula(ui: &Uygulama, f: impl Fn(&mut Yazi)) {
         duzen_bitir(ui, true);
     }
     let oldu = hal(|h| {
+        let sec = h.secililer();
+        if sec.len() > 1 {
+            let yazili: Vec<usize> = sec.into_iter().filter(|&i| h.slayt().nesneler[i].yazi_alabilir()).collect();
+            if yazili.is_empty() {
+                return false;
+            }
+            h.degisecek();
+            for i in yazili {
+                f(h.slayt_mut().nesneler[i].yazi.get_or_insert_with(Yazi::default));
+            }
+            return true;
+        }
         let tablo = h.secili().is_some_and(|n| matches!(n.tur, Tur::Tablo(_)));
         if !tablo && !h.secili().is_some_and(|n| n.yazi_alabilir()) {
             return false;
@@ -1033,6 +1196,15 @@ fn ac_kapa(ui: &Uygulama, oku: fn(&Bicim) -> bool, yaz: fn(&mut Bicim, bool)) {
 }
 
 fn boyut_degistir(ui: &Uygulama, f: impl Fn(u32) -> u32) {
+    if hal(|h| h.secili().is_some_and(|n| matches!(n.tur, Tur::Denklem(_)))) {
+        return nesneye_uygula(ui, |n| {
+            if let Tur::Denklem(d) = &mut n.tur {
+                let d = Rc::make_mut(d);
+                d.punto = f(d.punto).clamp(600, 40_000);
+                denklem_boyutla(n);
+            }
+        });
+    }
     yaziya_uygula(ui, |y| {
         let o = y.olcek;
         y.olcek = 1.0;
@@ -1066,11 +1238,14 @@ fn nesneye_uygula(ui: &Uygulama, mut f: impl FnMut(&mut Nesne)) {
         duzen_bitir(ui, true);
     }
     let oldu = hal(|h| {
-        if h.secili().is_none() {
+        let sec = h.secililer();
+        if sec.is_empty() {
             return false;
         }
         h.degisecek();
-        f(h.secili_mut().unwrap());
+        for i in sec {
+            f(&mut h.slayt_mut().nesneler[i]);
+        }
         true
     });
     if oldu {
@@ -1083,6 +1258,11 @@ fn nesneye_uygula(ui: &Uygulama, mut f: impl FnMut(&mut Nesne)) {
 fn renk_sec(ui: &Uygulama, hedef: i32, c: Color) {
     let r = renkten(c);
     match hedef {
+        0 if hal(|h| h.secili().is_some_and(|n| matches!(n.tur, Tur::Denklem(_)))) => nesneye_uygula(ui, |n| {
+            if let Tur::Denklem(d) = &mut n.tur {
+                Rc::make_mut(d).renk = r.unwrap_or(0);
+            }
+        }),
         0 => yaziya_uygula(ui, |y| bicimlere(y, |b| b.renk = r.unwrap_or(0))),
         1 | 4 if hal(|h| h.secili().is_some_and(|n| matches!(n.tur, Tur::Tablo(_)))) => {
             let hucre = hal(|h| h.hucre);
@@ -1105,11 +1285,15 @@ fn renk_sec(ui: &Uygulama, hedef: i32, c: Color) {
             }
         }),
         1 => nesneye_uygula(ui, |n| {
-            if !matches!(n.tur, Tur::Cizgi | Tur::Tablo(_) | Tur::Grafik(_)) {
+            if !matches!(n.tur, Tur::Cizgi | Tur::Tablo(_) | Tur::Grafik(_) | Tur::Grup(_) | Tur::Medya(_)) {
                 n.dolgu = r;
             }
         }),
-        2 => nesneye_uygula(ui, |n| n.cizgi = r.map(|r| (r, n.cizgi.map_or(19_050, |c| c.1)))),
+        2 => nesneye_uygula(ui, |n| {
+            if !matches!(n.tur, Tur::Grup(_)) {
+                n.cizgi = r.map(|r| (r, n.cizgi.map_or(19_050, |c| c.1)));
+            }
+        }),
         3 => {
             hal(|h| {
                 h.degisecek();
@@ -1132,6 +1316,7 @@ fn ekle(ui: &Uygulama, n: Nesne, duzenle: bool) {
         h.slayt_mut().nesneler.push(n);
         let i = h.slayt().nesneler.len() - 1;
         h.secim = Some(i);
+        h.ekler.clear();
         i
     });
     yenile(ui);
@@ -1541,7 +1726,7 @@ fn slayt_sec(ui: &Uygulama, i: usize) {
     }
     hal(|h| {
         h.etkin = i.min(h.sunum.slaytlar.len().saturating_sub(1));
-        h.secim = None;
+        h.secimi_birak();
         h.hucre = None;
         h.not_kayitli = false;
     });
@@ -1550,25 +1735,48 @@ fn slayt_sec(ui: &Uygulama, i: usize) {
 }
 
 fn yeni_slayt(ui: &Uygulama, tur: usize) {
+    if asil_kipte(ui) {
+        return;
+    }
     if hal(|h| h.duzen.is_some()) {
         duzen_bitir(ui, true);
     }
     hal(|h| {
         let y = [Yerlesim::BaslikSlayti, Yerlesim::BaslikVeIcerik, Yerlesim::YalnizBaslik, Yerlesim::IkiIcerik, Yerlesim::Bos][tur.min(4)];
         let mut s = h.sunum.yeni_slayt(y, &TEMALAR[h.tema]);
-        // Etkin slaytın görünüşü (arka plan, yazı renkleri ve yazı tipi) sürsün.
+        // Arka plan etkin slayttan; yer tutucuların biçimi asıl slayttan (yoksa etkin slayttan).
         if !h.sunum.slaytlar.is_empty() {
             let simdiki = h.slayt().clone();
             s.arka = simdiki.arka.clone();
-            let renk_bul = |yer: &[YerTutucu]| simdiki.nesneler.iter().find(|n| n.yer.is_some_and(|y| yer.contains(&y))).and_then(|n| n.yazi.as_ref()).map(|y| y.paragraflar[0].bicim().clone());
-            let baslik = renk_bul(&[YerTutucu::Baslik]);
-            let govde = renk_bul(&[YerTutucu::Icerik, YerTutucu::AltBaslik]);
+            let asil = &h.sunum.asil;
+            let bicim_bul = |sl: &Slayt, yer: &[YerTutucu]| sl.nesneler.iter().find(|n| n.yer.is_some_and(|y| yer.contains(&y))).and_then(|n| n.yazi.as_ref()).map(|y| y.paragraflar[0].bicim().clone());
+            let baslik = bicim_bul(asil, &[YerTutucu::Baslik]).or_else(|| bicim_bul(&simdiki, &[YerTutucu::Baslik]));
+            let govde = bicim_bul(asil, &[YerTutucu::Icerik]).or_else(|| bicim_bul(&simdiki, &[YerTutucu::Icerik, YerTutucu::AltBaslik]));
+            let asil_mi = asil.nesneler.iter().any(|n| n.yer.is_some());
             for n in &mut s.nesneler {
                 let kaynak = if n.yer == Some(YerTutucu::Baslik) { baslik.as_ref() } else { govde.as_ref() };
-                if let (Some(k), Some(y)) = (kaynak, n.yazi.as_mut()) {
-                    bicimlere(y, |b| {
+                // Asıl slayttaki yer ve boy, yerleşimi aynı olan kutulara.
+                let ayni_yer = match n.yer {
+                    Some(YerTutucu::Baslik) => y != Yerlesim::BaslikSlayti,
+                    Some(YerTutucu::Icerik) => y == Yerlesim::BaslikVeIcerik,
+                    _ => false,
+                };
+                if ayni_yer {
+                    if let Some(a) = asil.nesneler.iter().find(|m| m.yer == n.yer) {
+                        (n.x, n.y, n.en, n.boy) = (a.x, a.y, a.en, a.boy);
+                    }
+                }
+                if let (Some(k), Some(yz)) = (kaynak, n.yazi.as_mut()) {
+                    bicimlere(yz, |b| {
                         b.renk = k.renk;
                         b.yazi_tipi = k.yazi_tipi.clone();
+                        if asil_mi {
+                            b.kalin = k.kalin;
+                            b.italik = k.italik;
+                            if ayni_yer {
+                                b.punto = k.punto;
+                            }
+                        }
                     });
                 }
             }
@@ -1586,6 +1794,9 @@ fn yeni_slayt(ui: &Uygulama, tur: usize) {
 }
 
 fn slayt_islem(ui: &Uygulama, ne: &str) {
+    if asil_kipte(ui) {
+        return;
+    }
     if hal(|h| h.duzen.is_some()) {
         duzen_bitir(ui, true);
     }
@@ -1628,6 +1839,9 @@ fn slayt_islem(ui: &Uygulama, ne: &str) {
 }
 
 fn slayt_tasi(ui: &Uygulama, i: usize, j: usize) {
+    if asil_kipte(ui) {
+        return;
+    }
     let oldu = hal(|h| {
         let n = h.sunum.slaytlar.len();
         if i >= n || j >= n || i == j {
@@ -1657,7 +1871,7 @@ fn tema_uygula(ui: &Uygulama, t: usize) {
     hal(|h| {
         h.degisecek();
         h.tema = t;
-        for s in &mut h.sunum.slaytlar {
+        for s in h.sunum.slaytlar.iter_mut().chain(std::iter::once(&mut h.sunum.asil)) {
             s.arka = Arka::Renk(tema.arka);
             for n in &mut s.nesneler {
                 let dolgusuz = n.dolgu.is_none() && !matches!(n.tur, Tur::Resim(..) | Tur::Tablo(_));
@@ -1679,6 +1893,9 @@ fn tema_uygula(ui: &Uygulama, t: usize) {
                 if let Tur::Grafik(gr) = &mut n.tur {
                     Rc::make_mut(gr).yazi_rengi = if parlaklik(tema.arka) < 0.5 { tema.yazi } else { 0x404040 };
                 }
+                if let Tur::Denklem(d) = &mut n.tur {
+                    Rc::make_mut(d).renk = tema.yazi;
+                }
             }
         }
     });
@@ -1698,7 +1915,7 @@ fn arka_tumune(ui: &Uygulama) {
 
 /// Slayt boyutunu değiştirir; içerik orantılı küçülüp ortalanır.
 fn oran(ui: &Uygulama, (nw, nh): (i64, i64)) {
-    if hal(|h| h.sunum.en == nw && h.sunum.boy == nh) {
+    if hal(|h| h.sunum.en == nw && h.sunum.boy == nh) || asil_kipte(ui) {
         return;
     }
     hal(|h| {
@@ -1706,7 +1923,7 @@ fn oran(ui: &Uygulama, (nw, nh): (i64, i64)) {
         let (ow, oh) = (h.sunum.en as f64, h.sunum.boy as f64);
         let k = (nw as f64 / ow).min(nh as f64 / oh);
         let (ox, oy) = ((nw as f64 - ow * k) / 2.0, (nh as f64 - oh * k) / 2.0);
-        for s in &mut h.sunum.slaytlar {
+        for s in h.sunum.slaytlar.iter_mut().chain(std::iter::once(&mut h.sunum.asil)) {
             for n in &mut s.nesneler {
                 n.x = (n.x as f64 * k + ox).round() as i64;
                 n.y = (n.y as f64 * k + oy).round() as i64;
@@ -1735,12 +1952,17 @@ fn oran(ui: &Uygulama, (nw, nh): (i64, i64)) {
 
 fn kopyala(ui: &Uygulama, kes: bool) {
     let oldu = hal(|h| {
-        let Some(n) = h.secili().cloned() else { return false };
-        h.pano = vec![n];
+        let sec = h.secililer();
+        if sec.is_empty() {
+            return false;
+        }
+        h.pano = sec.iter().map(|&i| h.slayt().nesneler[i].clone()).collect();
         if kes {
             h.degisecek();
-            let i = h.secim.take().unwrap();
-            h.slayt_mut().nesneler.remove(i);
+            for &i in sec.iter().rev() {
+                h.slayt_mut().nesneler.remove(i);
+            }
+            h.secimi_birak();
         }
         true
     });
@@ -1767,8 +1989,11 @@ fn yapistir(ui: &Uygulama) {
                 n.y += kaydir;
             }
         }
+        let bas = h.slayt().nesneler.len();
         h.slayt_mut().nesneler.extend(yeni);
-        h.secim = Some(h.slayt().nesneler.len() - 1);
+        let son = h.slayt().nesneler.len();
+        h.ekler = (bas..son).collect();
+        h.secim = Some(son - 1);
         true
     });
     if oldu {
@@ -1778,9 +2003,15 @@ fn yapistir(ui: &Uygulama) {
 
 fn sil(ui: &Uygulama) {
     let oldu = hal(|h| {
-        let Some(i) = h.secim.take() else { return false };
+        let sec = h.secililer();
+        if sec.is_empty() {
+            return false;
+        }
         h.degisecek();
-        h.slayt_mut().nesneler.remove(i);
+        for &i in sec.iter().rev() {
+            h.slayt_mut().nesneler.remove(i);
+        }
+        h.secimi_birak();
         true
     });
     if oldu {
@@ -1798,6 +2029,7 @@ fn cogalt(ui: &Uygulama) {
         n.yer = None;
         h.slayt_mut().nesneler.push(n);
         h.secim = Some(h.slayt().nesneler.len() - 1);
+        h.ekler.clear();
         true
     });
     if oldu {
@@ -1809,6 +2041,7 @@ fn katman(ui: &Uygulama, one: bool) {
     let oldu = hal(|h| {
         let Some(i) = h.secim else { return false };
         h.degisecek();
+        h.ekler.clear();
         let s = h.slayt_mut();
         let n = s.nesneler.remove(i);
         if one {
@@ -1840,6 +2073,7 @@ fn geri_al(ui: &Uygulama, ileri: bool) {
         h.sunum = a.sunum;
         h.etkin = a.etkin;
         h.secim = a.secim;
+        h.ekler.clear();
         h.degisik = true;
         true
     });
@@ -1850,18 +2084,591 @@ fn geri_al(ui: &Uygulama, ileri: bool) {
 
 fn kaydir(ui: &Uygulama, dx: i64, dy: i64) {
     let oldu = hal(|h| {
-        if h.secim.is_none() {
+        let sec = h.secililer();
+        if sec.is_empty() {
             return false;
         }
         h.degisecek();
-        let n = h.secili_mut().unwrap();
-        n.x += dx;
-        n.y += dy;
+        for i in sec {
+            let n = &mut h.slayt_mut().nesneler[i];
+            n.x += dx;
+            n.y += dy;
+        }
         true
     });
     if oldu {
         yenile(ui);
     }
+}
+
+// ---------------------------------------------------------------- gruplama
+
+fn gruplandir(ui: &Uygulama) {
+    if hal(|h| h.duzen.is_some()) {
+        duzen_bitir(ui, true);
+    }
+    let oldu = hal(|h| {
+        let v = h.secililer();
+        if v.len() < 2 {
+            return false;
+        }
+        h.degisecek();
+        let s = h.slayt_mut();
+        let mut cocuklar: Vec<Nesne> = v.iter().rev().map(|&i| s.nesneler.remove(i)).collect();
+        cocuklar.reverse();
+        // Animasyon ve bağlantı grubun olur.
+        let animler = cocuklar.iter().find(|n| !n.animler.is_empty()).map(|n| n.animler.clone()).unwrap_or_default();
+        let kopru = cocuklar.iter().find_map(|n| n.kopru.clone());
+        for c in &mut cocuklar {
+            c.animler.clear();
+            c.kopru = None;
+            c.yer = None;
+        }
+        let (gr, (x, y, w, hh)) = Grup::kur(cocuklar);
+        let mut n = Nesne::yeni(Tur::Grup(Rc::new(gr)), x, y, w, hh);
+        n.animler = animler;
+        n.kopru = kopru;
+        let yer = v[v.len() - 1] + 1 - v.len();
+        s.nesneler.insert(yer, n);
+        h.secim = Some(yer);
+        h.ekler.clear();
+        true
+    });
+    if oldu {
+        yenile(ui);
+    } else {
+        crate::bildir(ui, "Gruplamak için en az iki nesne seçin: Shift ile dokunun ya da boş yerden çerçeve çizin.");
+    }
+}
+
+fn grubu_coz(ui: &Uygulama) {
+    let oldu = hal(|h| {
+        let i = h.secim?;
+        let n = h.slayt().nesneler.get(i)?.clone();
+        if !matches!(n.tur, Tur::Grup(_)) {
+            return None;
+        }
+        h.degisecek();
+        let mut cocuklar = n.grup_cocuklari();
+        if let Some(ilk) = cocuklar.first_mut() {
+            ilk.animler = n.animler.clone();
+        }
+        for c in &mut cocuklar {
+            if c.kopru.is_none() {
+                c.kopru = n.kopru.clone();
+            }
+        }
+        let k = cocuklar.len();
+        let s = h.slayt_mut();
+        s.nesneler.splice(i..=i, cocuklar);
+        h.ekler = (i..i + k).collect();
+        h.secim = Some(i + k - 1);
+        Some(())
+    });
+    if oldu.is_some() {
+        yenile(ui);
+    } else {
+        crate::bildir(ui, "Önce bir grup seçin.");
+    }
+}
+
+// ---------------------------------------------------------------- köprü
+
+fn kp_ac(ui: &Uygulama) {
+    if hal(|h| h.duzen.is_some()) {
+        duzen_bitir(ui, true);
+    }
+    let Some(k) = hal(|h| h.secili().map(|n| n.ilk_kopru().cloned())) else {
+        crate::bildir(ui, "Önce bağlantı verilecek nesneyi seçin.");
+        return;
+    };
+    let a = g(ui);
+    let (tur, adres, slayt) = match &k {
+        None => (0, String::new(), 1),
+        Some(Kopru::Adres(s)) => (0, s.to_string(), 1),
+        Some(Kopru::Slayt(i)) => (1, String::new(), *i as i32 + 1),
+        Some(Kopru::Ilk) => (2, String::new(), 1),
+        Some(Kopru::Onceki) => (3, String::new(), 1),
+        Some(Kopru::Sonraki) => (4, String::new(), 1),
+        Some(Kopru::Son) => (5, String::new(), 1),
+    };
+    a.set_kp_tur(tur);
+    a.set_kp_adres(adres.into());
+    a.set_kp_slayt(slayt);
+    a.set_kp_var(k.is_some());
+    a.set_kp_acik(true);
+}
+
+/// 0 iptal, 1 tamam, 2 bağlantıyı kaldır.
+fn kp_bitir(ui: &Uygulama, ne: i32) {
+    let a = g(ui);
+    a.set_kp_acik(false);
+    if ne == 0 {
+        return;
+    }
+    let k = if ne == 2 {
+        None
+    } else {
+        let n = hal(|h| h.sunum.slaytlar.len());
+        match a.get_kp_tur() {
+            0 => {
+                let mut adres = a.get_kp_adres().trim().to_string();
+                if adres.is_empty() {
+                    crate::bildir(ui, "Bağlantı adresi boş.");
+                    return;
+                }
+                if !adres.contains(':') {
+                    adres = if adres.contains('@') { format!("mailto:{adres}") } else { format!("https://{adres}") };
+                }
+                Some(Kopru::Adres(adres.into()))
+            }
+            1 => Some(Kopru::Slayt((a.get_kp_slayt().max(1) as usize - 1).min(n.saturating_sub(1)))),
+            2 => Some(Kopru::Ilk),
+            3 => Some(Kopru::Onceki),
+            4 => Some(Kopru::Sonraki),
+            _ => Some(Kopru::Son),
+        }
+    };
+    nesneye_uygula(ui, |n| {
+        n.kopru = k.clone();
+        if k.is_none() {
+            if let Some(y) = n.yazi.as_mut() {
+                bicimlere(y, |b| b.kopru = None);
+            }
+        }
+    });
+}
+
+/// Sunumda bağlantıyı izler: adres tarayıcıda açılır, slayt bağlantısı o slayta gider.
+fn kopru_git(ui: &Uygulama, k: Kopru) {
+    if let Kopru::Adres(a) = &k {
+        let izinli = ["http://", "https://", "mailto:", "ftp://"].iter().any(|o| a.to_lowercase().starts_with(o));
+        if !izinli {
+            crate::bildir(ui, format!("Bu bağlantı güvenlik için açılmadı: {a}"));
+            return;
+        }
+        if let Err(e) = std::process::Command::new("xdg-open").arg(&**a).spawn() {
+            crate::bildir(ui, format!("Bağlantı açılamadı: {e}"));
+        }
+        return;
+    }
+    sun_durdur(ui);
+    let gitti = hal(|h| {
+        let n = h.sunum.slaytlar.len();
+        let s = h.sun.as_mut()?;
+        let t = k.hedef(s.i, n)?;
+        s.i = t;
+        s.adim = 0;
+        s.bitti = false;
+        Some(())
+    });
+    if gitti.is_some() {
+        sun_ciz(ui);
+        slayt_hazir(ui);
+    }
+}
+
+// ---------------------------------------------------------------- üst/alt bilgi
+
+fn ab_ac(ui: &Uygulama) {
+    let ab = hal(|h| h.sunum.altbilgi.clone());
+    let a = g(ui);
+    a.set_ab_tarih(ab.tarih);
+    a.set_ab_sabit(!ab.tarih_metni.is_empty());
+    a.set_ab_tarih_metni(if ab.tarih_metni.is_empty() { ciz::bugun() } else { ab.tarih_metni.clone() }.into());
+    a.set_ab_altbilgi(ab.altbilgi);
+    a.set_ab_metin(ab.metin.into());
+    a.set_ab_numara(ab.numara);
+    a.set_ab_baslik(ab.baslikta_gizle);
+    a.set_ab_acik(true);
+}
+
+fn ab_bitir(ui: &Uygulama, kabul: bool) {
+    let a = g(ui);
+    a.set_ab_acik(false);
+    if !kabul {
+        return;
+    }
+    let yeni = AltBilgi {
+        tarih: a.get_ab_tarih(),
+        tarih_metni: if a.get_ab_sabit() { a.get_ab_tarih_metni().trim().to_string() } else { String::new() },
+        altbilgi: a.get_ab_altbilgi(),
+        metin: a.get_ab_metin().to_string(),
+        numara: a.get_ab_numara(),
+        baslikta_gizle: a.get_ab_baslik(),
+    };
+    let degisti = hal(|h| {
+        if h.sunum.altbilgi == yeni {
+            return false;
+        }
+        h.degisecek();
+        h.sunum.altbilgi = yeni;
+        true
+    });
+    if degisti {
+        hepsini_yenile(ui);
+    }
+}
+
+// ---------------------------------------------------------------- denklem
+
+/// Denklemin kutusunu doğal ölçüsüne getirir (merkezi yerinde kalır).
+fn denklem_boyutla(n: &mut Nesne) {
+    let Tur::Denklem(d) = &n.tur else { return };
+    let (w, hh) = ciz::denklem_olcusu(d);
+    n.x += (n.en - w) / 2;
+    n.y += (n.boy - hh) / 2;
+    n.en = w;
+    n.boy = hh;
+}
+
+fn dk_ac(ui: &Uygulama, i: Option<usize>) {
+    if hal(|h| h.duzen.is_some()) {
+        duzen_bitir(ui, true);
+    }
+    let metin = hal(|h| {
+        h.dk_nesne = i;
+        i.and_then(|i| h.slayt().nesneler.get(i)).and_then(|n| if let Tur::Denklem(d) = &n.tur { Some(d.metin.clone()) } else { None })
+    });
+    let a = g(ui);
+    a.set_dk_hazir(ModelRc::new(VecModel::from(crate::denklem::HAZIR.iter().map(|(ad, m)| SharedString::from(format!("{ad}:  {m}"))).collect::<Vec<_>>())));
+    a.set_dk_metin(metin.unwrap_or_default().into());
+    dk_onizle(ui);
+    a.set_dk_acik(true);
+}
+
+fn dk_onizle(ui: &Uygulama) {
+    let a = g(ui);
+    let o = olcek(ui);
+    let t = ciz::denklem_tuvali(&a.get_dk_metin(), 34.0 * o as f64, 0x111827);
+    a.set_dk_onizleme(t.t.slint());
+}
+
+fn dk_bitir(ui: &Uygulama, kabul: bool) {
+    let a = g(ui);
+    a.set_dk_acik(false);
+    let metin = a.get_dk_metin().trim().to_string();
+    let i = hal(|h| h.dk_nesne.take());
+    if !kabul || metin.is_empty() {
+        return;
+    }
+    match i {
+        Some(i) => {
+            let eski = hal(|h| h.slayt().nesneler.get(i).and_then(|n| if let Tur::Denklem(d) = &n.tur { Some(d.metin.clone()) } else { None }));
+            if eski.is_none_or(|e| e == metin) {
+                return;
+            }
+            hal(|h| {
+                h.secim = Some(i);
+                h.ekler.clear();
+            });
+            nesneye_uygula(ui, |n| {
+                if let Tur::Denklem(d) = &mut n.tur {
+                    Rc::make_mut(d).metin = metin.clone();
+                    denklem_boyutla(n);
+                }
+            });
+        }
+        None => {
+            let n = hal(|h| {
+                let renk = h.yazi_rengi();
+                let d = Denklem { metin, punto: 2800, renk };
+                let (w, hh) = ciz::denklem_olcusu(&d);
+                Nesne::yeni(Tur::Denklem(Rc::new(d)), (h.sunum.en - w) / 2, (h.sunum.boy - hh) / 2, w, hh)
+            });
+            ekle(ui, n, false);
+        }
+    }
+}
+
+// ---------------------------------------------------------------- ses ve video
+
+pub fn medya_ekle_yoldan(ui: &Uygulama, yol: &Path) {
+    let uzanti = yol.extension().and_then(|e| e.to_str()).map(str::to_lowercase).unwrap_or_default();
+    let Some(video) = Medya::tur_bul(&uzanti) else {
+        crate::bildir(ui, format!("{} ses ya da video olarak tanınmadı (MP4, WebM, MOV, MP3, OGG, WAV…).", crate::dosya::ad(yol)));
+        return;
+    };
+    let bayt = match std::fs::read(yol) {
+        Ok(b) => b,
+        Err(e) => {
+            crate::bildir(ui, format!("{} açılamadı: {e}", crate::dosya::ad(yol)));
+            return;
+        }
+    };
+    // Poster: videonun bir karesi (sunuda oynamadan önce görünür).
+    let kare = if video { oynatici::ilk_kare(yol) } else { None };
+    let olcu = kare.as_ref().map(|k| (k.en, k.boy));
+    let poster = kare.and_then(|k| {
+        let r = image::RgbaImage::from_raw(k.en, k.boy, k.veri)?;
+        let mut png = Vec::new();
+        image::DynamicImage::ImageRgba8(r).write_to(&mut std::io::Cursor::new(&mut png), image::ImageFormat::Png).ok()?;
+        Resim::yeni(png)
+    });
+    let m = Medya { bayt: bayt.into(), uzanti, video, poster, oto: false, dongu: false };
+    let n = hal(|h| {
+        let (w, hh) = (h.sunum.en as f64, h.sunum.boy as f64);
+        let (rw, rh) = if video {
+            let (pw, ph) = olcu.unwrap_or((16, 9));
+            let k = (w * 0.6 / pw as f64).min(hh * 0.6 / ph as f64);
+            (pw as f64 * k, ph as f64 * k)
+        } else {
+            (w / 10.0, w / 10.0)
+        };
+        Nesne::yeni(Tur::Medya(Rc::new(m)), ((w - rw) / 2.0) as i64, ((hh - rh) / 2.0) as i64, rw as i64, rh as i64)
+    });
+    ekle(ui, n, false);
+    g(ui).set_sekme(9);
+    secimi_goster(ui);
+    if video && olcu.is_none() {
+        crate::bildir(ui, "Videonun karesi alınamadı; sunarken oynatmak için GStreamer eklentileri (gstreamer1.0-libav) gerekebilir.");
+    }
+}
+
+fn medya_ayarla(ui: &Uygulama, f: impl Fn(&mut Medya)) {
+    nesneye_uygula(ui, |n| {
+        if let Tur::Medya(m) = &mut n.tur {
+            f(Rc::make_mut(m));
+        }
+    });
+}
+
+/// Sunumda dokunulan, bağlantısı olan ya da ses/video olan görünür nesne.
+fn sun_dokunulan(h: &Hal, x: f32, y: f32) -> Option<(usize, Nesne)> {
+    let s = h.sun.as_ref()?;
+    let sl = h.sunum.slaytlar.get(s.i)?;
+    let k = s.alan.2 as f64 / h.sunum.en.max(1) as f64;
+    let (ex, ey) = ((x - s.alan.0) as f64 / k, (y - s.alan.1) as f64 / k);
+    let gor = sl.gorunurluk(s.adim);
+    sl.nesneler.iter().enumerate().rev().find(|(i, n)| gor.get(*i).copied().unwrap_or(true) && icinde(n, ex, ey, 0.0) && (n.ilk_kopru().is_some() || matches!(n.tur, Tur::Medya(_)))).map(|(i, n)| (i, n.clone()))
+}
+
+/// Ses/videoyu başlatır ya da duraklatır.
+fn sun_medya(ui: &Uygulama, i: usize) {
+    let r = hal(|h| {
+        let (en, boy) = (h.sunum.en.max(1) as f32, h.sunum.boy.max(1) as f32);
+        let s = h.sun.as_mut()?;
+        if let Some((_, o)) = s.oynaticilar.iter_mut().find(|(k, _)| *k == i) {
+            if o.oynuyor() {
+                o.duraklat();
+            } else {
+                o.oynat();
+            }
+            return Some(Ok(()));
+        }
+        let n = h.sunum.slaytlar.get(s.i)?.nesneler.get(i)?;
+        let Tur::Medya(m) = &n.tur else { return None };
+        match oynatici::Oynatici::yeni(m) {
+            Ok(mut o) => {
+                o.oynat();
+                s.oynaticilar.push((i, o));
+                s.medya_model.push(SnMedya { resim: slint::Image::default(), gorunur: false, x: n.x as f32 / en, y: n.y as f32 / boy, w: n.en as f32 / en, h: n.boy as f32 / boy });
+                Some(Ok(()))
+            }
+            Err(e) => Some(Err(e)),
+        }
+    });
+    match r {
+        Some(Ok(())) => {
+            let zayif = ui.as_weak();
+            MEDYA_ZAMAN.with(|z| {
+                if !z.running() {
+                    z.start(slint::TimerMode::Repeated, std::time::Duration::from_millis(30), move || {
+                        if let Some(ui) = zayif.upgrade() {
+                            medya_kare(&ui);
+                        }
+                    });
+                }
+            });
+        }
+        Some(Err(e)) => crate::bildir(ui, format!("Oynatılamadı: {e}")),
+        None => {}
+    }
+}
+
+/// Oynayanların son karelerini ekrana koyar.
+fn medya_kare(ui: &Uygulama) {
+    let (devam, hatalar) = hal(|h| {
+        let Some(s) = h.sun.as_mut() else { return (false, Vec::new()) };
+        let mut hatalar = Vec::new();
+        for (k, (_, o)) in s.oynaticilar.iter_mut().enumerate() {
+            if let Some(e) = o.yokla() {
+                hatalar.push(e);
+            }
+            if let Some(kare) = o.kare_al() {
+                let buf = slint::SharedPixelBuffer::<slint::Rgba8Pixel>::clone_from_slice(&kare.veri, kare.en, kare.boy);
+                if let Some(mut satir) = s.medya_model.row_data(k) {
+                    satir.resim = slint::Image::from_rgba8(buf);
+                    satir.gorunur = true;
+                    s.medya_model.set_row_data(k, satir);
+                }
+            }
+        }
+        (!s.oynaticilar.is_empty(), hatalar)
+    });
+    if !devam {
+        MEDYA_ZAMAN.with(|z| z.stop());
+    }
+    if let Some(e) = hatalar.first() {
+        crate::bildir(ui, format!("Oynatma hatası: {e}"));
+    }
+}
+
+/// Slayt değiştiyse oynayanlar durur.
+fn medya_slayt_degisti(h: &mut Hal) {
+    let Some(s) = h.sun.as_mut() else { return };
+    if s.medya_slayt != Some(s.i) {
+        s.oynaticilar.clear();
+        s.medya_model.set_vec(Vec::new());
+        s.medya_slayt = Some(s.i);
+    }
+}
+
+/// Slayt açılınca kendiliğinden başlayan ses/videolar.
+fn medya_oto(ui: &Uygulama) {
+    let baslat: Vec<usize> = hal(|h| {
+        let Some(s) = h.sun.as_ref() else { return Vec::new() };
+        let Some(sl) = h.sunum.slaytlar.get(s.i) else { return Vec::new() };
+        let gor = sl.gorunurluk(s.adim);
+        sl.nesneler.iter().enumerate().filter(|(i, n)| matches!(&n.tur, Tur::Medya(m) if m.oto) && gor.get(*i).copied().unwrap_or(true) && !s.oynaticilar.iter().any(|(k, _)| k == i)).map(|(i, _)| i).collect()
+    });
+    for i in baslat {
+        sun_medya(ui, i);
+    }
+}
+
+// ---------------------------------------------------------------- asıl slayt
+
+fn asil_ac_kapa(ui: &Uygulama) {
+    if hal(|h| h.asil_kip.is_some()) {
+        asil_kapat(ui);
+        return;
+    }
+    if hal(|h| h.duzen.is_some()) {
+        duzen_bitir(ui, true);
+    }
+    hal(|h| {
+        let once = h.anlik();
+        let mut asil = h.sunum.asil.clone();
+        for n in &mut asil.nesneler {
+            if let (Some(yer), Some(y)) = (n.yer, n.yazi.as_mut()) {
+                let ornek = if yer == YerTutucu::Baslik { "Asıl başlık stilini düzenlemek için dokunun" } else { "Asıl metin stilini düzenleyin" };
+                y.paragraflar.truncate(1);
+                let p = &mut y.paragraflar[0];
+                let b = p.bicim().clone();
+                p.dilimler = vec![Dilim { metin: ornek.into(), bicim: b }];
+            }
+        }
+        let kip = AsilKip { slaytlar: std::mem::take(&mut h.sunum.slaytlar), etkin: h.etkin, eski: std::mem::take(&mut h.sunum.asil), geri: std::mem::take(&mut h.geri), ileri: std::mem::take(&mut h.ileri), once };
+        h.sunum.slaytlar = vec![asil];
+        h.etkin = 0;
+        h.secimi_birak();
+        h.hucre = None;
+        h.asil_kip = Some(kip);
+    });
+    g(ui).set_asil_kip(true);
+    hepsini_yenile(ui);
+    crate::bildir(ui, "Asıl slayt: arka plan, süsler ve başlık/metin biçimi bütün slaytlara uygulanır.");
+}
+
+/// Asıl slayt düzenlemesini bitirir; değişiklikler slaytlara yayılır. Açık değilse false.
+fn asil_kapat(ui: &Uygulama) -> bool {
+    if hal(|h| h.asil_kip.is_none()) {
+        return false;
+    }
+    if hal(|h| h.duzen.is_some()) {
+        duzen_bitir(ui, true);
+    }
+    hal(|h| {
+        let Some(kip) = h.asil_kip.take() else { return };
+        let mut yeni = h.sunum.slaytlar.pop().unwrap_or_default();
+        for n in &mut yeni.nesneler {
+            if n.yer.is_some() {
+                if let Some(y) = n.yazi.as_mut() {
+                    y.paragraflar.truncate(1);
+                    let p = &mut y.paragraflar[0];
+                    if let Some(d) = p.dilimler.first() {
+                        p.bos_bicim = d.bicim.clone();
+                    }
+                    p.dilimler.clear();
+                }
+            }
+        }
+        let eski = kip.eski;
+        let mut slaytlar = kip.slaytlar;
+        h.geri = kip.geri;
+        h.ileri = kip.ileri;
+        if yeni != eski {
+            asil_yay(&eski, &yeni, &mut slaytlar);
+            h.sunum.slaytlar = slaytlar;
+            h.sunum.asil = yeni;
+            h.kaydet_geri(kip.once);
+        } else {
+            h.sunum.slaytlar = slaytlar;
+            h.sunum.asil = eski;
+        }
+        h.etkin = kip.etkin.min(h.sunum.slaytlar.len().saturating_sub(1));
+        h.secimi_birak();
+    });
+    g(ui).set_asil_kip(false);
+    hepsini_yenile(ui);
+    true
+}
+
+/// Asıl slayttaki değişiklikleri slaytlara uygular: eski asıl arka planını taşıyan
+/// slaytlar yenisini alır; yer tutucularda değişen biçim alanları (eski değerde
+/// kalmışsa) ve eski yerinde duran kutunun yeri güncellenir.
+fn asil_yay(eski: &Slayt, yeni: &Slayt, slaytlar: &mut [Slayt]) {
+    for sl in slaytlar.iter_mut() {
+        if sl.arka == eski.arka {
+            sl.arka = yeni.arka.clone();
+        }
+        for yer in [YerTutucu::Baslik, YerTutucu::Icerik] {
+            let bul = |s: &Slayt| s.nesneler.iter().find(|n| n.yer == Some(yer)).cloned();
+            let (Some(o), Some(y)) = (bul(eski), bul(yeni)) else { continue };
+            let ilk = |n: &Nesne| n.yazi.as_ref().map(|y| (y.paragraflar[0].bicim().clone(), y.paragraflar[0].hiza));
+            let (Some((ob, oh)), Some((yb, yh))) = (ilk(&o), ilk(&y)) else { continue };
+            let hedefler: Vec<YerTutucu> = if yer == YerTutucu::Icerik { vec![YerTutucu::Icerik, YerTutucu::AltBaslik] } else { vec![yer] };
+            for n in sl.nesneler.iter_mut().filter(|n| n.yer.is_some_and(|k| hedefler.contains(&k))) {
+                if n.yer == Some(yer) && (n.x, n.y, n.en, n.boy) == (o.x, o.y, o.en, o.boy) {
+                    (n.x, n.y, n.en, n.boy) = (y.x, y.y, y.en, y.boy);
+                }
+                let Some(yz) = n.yazi.as_mut() else { continue };
+                bicimlere(yz, |b| {
+                    if ob.renk != yb.renk && b.renk == ob.renk {
+                        b.renk = yb.renk;
+                    }
+                    if ob.yazi_tipi != yb.yazi_tipi && b.yazi_tipi == ob.yazi_tipi {
+                        b.yazi_tipi = yb.yazi_tipi.clone();
+                    }
+                    if ob.punto != yb.punto && b.punto == ob.punto && n.yer == Some(yer) {
+                        b.punto = yb.punto;
+                    }
+                    if ob.kalin != yb.kalin && b.kalin == ob.kalin {
+                        b.kalin = yb.kalin;
+                    }
+                    if ob.italik != yb.italik && b.italik == ob.italik {
+                        b.italik = yb.italik;
+                    }
+                });
+                if oh != yh && n.yer == Some(yer) {
+                    for p in &mut yz.paragraflar {
+                        if p.hiza == oh {
+                            p.hiza = yh;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+fn asil_kipte(ui: &Uygulama) -> bool {
+    let kipte = hal(|h| h.asil_kip.is_some());
+    if kipte {
+        crate::bildir(ui, "Asıl slayt düzenleniyor; önce “Asıl slaytı kapat”a dokunun.");
+    }
+    kipte
 }
 
 // ---------------------------------------------------------------- komutlar
@@ -1873,6 +2680,41 @@ fn komut(ui: &Uygulama, k: &str) {
     if let Some(n) = k.strip_prefix("hiza:").and_then(|v| v.parse::<u8>().ok()) {
         let hz = [Hiza::Sol, Hiza::Orta, Hiza::Sag, Hiza::IkiYana][n.min(3) as usize];
         return yaziya_uygula(ui, |y| y.paragraflar.iter_mut().for_each(|p| p.hiza = hz));
+    }
+    if let Some(a) = k.strip_prefix("aralik:").and_then(|v| v.parse::<f64>().ok()) {
+        return yaziya_uygula(ui, |y| y.paragraflar.iter_mut().for_each(|p| p.aralik = a.clamp(0.5, 5.0)));
+    }
+    if let Some(pt) = k.strip_prefix("once:").and_then(|v| v.parse::<f64>().ok()) {
+        return yaziya_uygula(ui, |y| y.paragraflar.iter_mut().for_each(|p| p.once += (pt * EMU_PT) as i64));
+    }
+    if let Some(pt) = k.strip_prefix("sonra:").and_then(|v| v.parse::<f64>().ok()) {
+        return yaziya_uygula(ui, |y| y.paragraflar.iter_mut().for_each(|p| p.sonra += (pt * EMU_PT) as i64));
+    }
+    if let Some(yon) = k.strip_prefix("hizala:") {
+        // Tek nesne slayta, çoklu seçim birbirine (ortak çevreye) göre hizalanır.
+        let kutu = hal(|h| {
+            let sec = h.secililer();
+            if sec.len() > 1 {
+                let c: Vec<_> = sec.iter().map(|&i| h.slayt().nesneler[i].cevre()).collect();
+                (c.iter().map(|k| k.0).fold(f64::MAX, f64::min), c.iter().map(|k| k.1).fold(f64::MAX, f64::min), c.iter().map(|k| k.2).fold(f64::MIN, f64::max), c.iter().map(|k| k.3).fold(f64::MIN, f64::max))
+            } else {
+                (0.0, 0.0, h.sunum.en as f64, h.sunum.boy as f64)
+            }
+        });
+        let yon = yon.to_string();
+        return nesneye_uygula(ui, move |n| {
+            let c = n.cevre();
+            let (dx, dy) = match yon.as_str() {
+                "sol" => (kutu.0 - c.0, 0.0),
+                "orta" => ((kutu.0 + kutu.2) / 2.0 - (c.0 + c.2) / 2.0, 0.0),
+                "sag" => (kutu.2 - c.2, 0.0),
+                "ust" => (0.0, kutu.1 - c.1),
+                "dorta" => (0.0, (kutu.1 + kutu.3) / 2.0 - (c.1 + c.3) / 2.0),
+                _ => (0.0, kutu.3 - c.3),
+            };
+            n.x += dx.round() as i64;
+            n.y += dy.round() as i64;
+        });
     }
     if let Some(p) = k.strip_prefix("sekil:") {
         return sekil_ekle(ui, p);
@@ -1956,8 +2798,25 @@ fn komut(ui: &Uygulama, k: &str) {
         "buyut" => boyut_degistir(ui, |p| BOYUTLAR.iter().map(|b| b * 100).find(|b| *b > p).unwrap_or(p + 1200)),
         "kucult" => boyut_degistir(ui, |p| BOYUTLAR.iter().rev().map(|b| b * 100).find(|b| *b < p).unwrap_or(p.saturating_sub(100))),
         "madde" => madde_yap(ui, '•'),
+        "bul" => bul::ac(ui, false),
+        "bul-kapat" => bul::kapat(ui),
+        "bosluk-yok" => yaziya_uygula(ui, |y| {
+            y.paragraflar.iter_mut().for_each(|p| {
+                p.once = 0;
+                p.sonra = 0;
+            })
+        }),
         "numara" => madde_yap(ui, '#'),
         "metin-kutusu" => metin_kutusu(ui),
+        "grupla" => gruplandir(ui),
+        "grup-coz" => grubu_coz(ui),
+        "kopru" => kp_ac(ui),
+        "altbilgi" => ab_ac(ui),
+        "denklem" => dk_ac(ui, None),
+        "video" | "ses" => crate::secici_ac(ui, crate::YolModu::SunumMedya),
+        "medya-oto" => medya_ayarla(ui, |m| m.oto = !m.oto),
+        "medya-dongu" => medya_ayarla(ui, |m| m.dongu = !m.dongu),
+        "asil" => asil_ac_kapa(ui),
         "cizgi" => cizgi_ekle(ui),
         "resim" => crate::secici_ac(ui, crate::YolModu::SunumResim),
         "arka-resim" => crate::secici_ac(ui, crate::YolModu::SunumArka),
@@ -2007,6 +2866,7 @@ fn komut(ui: &Uygulama, k: &str) {
             if hal(|h| h.duzen.is_some()) {
                 duzen_bitir(ui, true);
             }
+            asil_kapat(ui);
             crate::secici_ac(ui, crate::YolModu::SunumPdf)
         }
         "basla" => basla(ui, 0),
@@ -2046,11 +2906,24 @@ fn tus(ui: &Uygulama, metin: &str, shift: bool, ctrl: bool) -> bool {
             's' => crate::sunum_kaydet(ui),
             'o' => crate::secici_ac(ui, crate::YolModu::Ac),
             'm' => yeni_slayt(ui, 1),
+            'a' => {
+                hal(|h| {
+                    let n = h.slayt().nesneler.len();
+                    h.ekler = (0..n).collect();
+                    h.secim = n.checked_sub(1);
+                });
+                secimi_goster(ui);
+            }
+            'g' if shift => grubu_coz(ui),
+            'g' => gruplandir(ui),
+            'k' => kp_ac(ui),
+            'f' => bul::ac(ui, false),
+            'h' => bul::ac(ui, true),
             _ => return false,
         }
         return true;
     }
-    let (adim, secili) = hal(|h| (if shift { h.sunum.en / 20 } else { h.sunum.en / 200 }, h.secim.is_some()));
+    let (adim, secili) = hal(|h| (if shift { h.sunum.en / 20 } else { h.sunum.en / 200 }, !h.secililer().is_empty()));
     // Tabloda oklar ve Tab hücreler arasında gezer (birleşimler atlanır).
     let tablo = hal(|h| h.secili().and_then(|n| if let Tur::Tablo(t) = &n.tur { Some(t.clone()) } else { None }));
     if let (Some(t), Some((hr, hc))) = (tablo, hal(|h| h.hucre)) {
@@ -2102,7 +2975,7 @@ fn tus(ui: &Uygulama, metin: &str, shift: bool, ctrl: bool) -> bool {
         let e = if shift { hal(|h| h.etkin) } else { 0 };
         basla(ui, e);
     } else if tus_mu(c, Key::Escape) {
-        hal(|h| h.secim = None);
+        hal(Hal::secimi_birak);
         secimi_goster(ui);
     } else if tus_mu(c, Key::LeftArrow) && secili {
         kaydir(ui, -adim, 0);
@@ -2123,6 +2996,7 @@ fn tus(ui: &Uygulama, metin: &str, shift: bool, ctrl: bool) -> bool {
     } else if tus_mu(c, Key::Tab) {
         hal(|h| {
             let n = h.slayt().nesneler.len();
+            h.ekler.clear();
             if n > 0 {
                 h.secim = Some(match h.secim {
                     Some(i) if shift => (i + n - 1) % n,
@@ -2163,6 +3037,7 @@ fn basla(ui: &Uygulama, from: usize) {
     if hal(|h| h.duzen.is_some()) {
         duzen_bitir(ui, true);
     }
+    asil_kapat(ui);
     let Some(i) = hal(|h| gosterilen(&h.sunum, from, true).or_else(|| gosterilen(&h.sunum, 0, true))) else {
         crate::bildir(ui, "Gösterilecek slayt yok (hepsi gizli).");
         return;
@@ -2175,6 +3050,9 @@ fn basla(ui: &Uygulama, from: usize) {
             bekle: None,
             ilk: true,
             katman_model: Rc::new(VecModel::default()),
+            oynaticilar: Vec::new(),
+            medya_model: Rc::new(VecModel::default()),
+            medya_slayt: None,
             bitti: false,
             alan: (0.0, 0.0, 1.0, 1.0),
             izler: HashMap::new(),
@@ -2189,12 +3067,13 @@ fn basla(ui: &Uygulama, from: usize) {
     a.set_kalem(false);
     a.set_bitti(false);
     a.set_sun_gecis(-1);
-    let (m, km) = hal(|h| {
+    let (m, km, mm) = hal(|h| {
         let s = h.sun.as_ref().unwrap();
-        (s.model.clone(), s.katman_model.clone())
+        (s.model.clone(), s.katman_model.clone(), s.medya_model.clone())
     });
     a.set_murekkep(ModelRc::from(m));
     a.set_katmanlar(ModelRc::from(km));
+    a.set_medyalar(ModelRc::from(mm));
     a.set_sunuyor(true);
     ui.window().set_fullscreen(true);
 }
@@ -2230,6 +3109,7 @@ fn iz_yolu(iz: &Iz) -> String {
 fn sun_ciz(ui: &Uygulama) {
     let o = olcek(ui);
     let Some((resim, alan, bitti, sayac, izler, model, notlar)) = hal(|h| {
+        medya_slayt_degisti(h);
         let s = h.sun.as_ref()?;
         let sl = h.sunum.slaytlar.get(s.i)?;
         let gorunur = sl.gorunurluk(s.adim);
@@ -2393,6 +3273,7 @@ fn slayt_hazir(ui: &Uygulama) {
     } else {
         bekle_kur(ui);
     }
+    medya_oto(ui);
 }
 
 /// Slaytın otomatik ilerleme süresi varsa sayaç kurulur.
@@ -2585,6 +3466,7 @@ fn sun_geri(ui: &Uygulama) {
 
 fn sun_cik(ui: &Uygulama) {
     ZAMAN.with(|z| z.stop());
+    MEDYA_ZAMAN.with(|z| z.stop());
     let son = hal(|h| h.sun.take().map(|s| s.i));
     let a = g(ui);
     a.set_sunuyor(false);
@@ -2645,32 +3527,48 @@ fn sun_surukle(_ui: &Uygulama, x: f32, y: f32) {
 }
 
 fn sun_birak(ui: &Uygulama, x: f32, y: f32) {
+    enum Ne {
+        Cik,
+        Ileri,
+        Geri,
+        Medya(usize),
+        Kopru(Kopru),
+    }
     let ne = hal(|h| {
+        let dokunulan = sun_dokunulan(h, x, y);
         let s = h.sun.as_mut()?;
         if s.ciziyor {
             s.ciziyor = false;
             return None;
         }
         if s.bitti {
-            return Some(0);
+            return Some(Ne::Cik);
         }
         let (dx, dy) = (x - s.bas.0, y - s.bas.1);
         if dx < -60.0 && dx.abs() > dy.abs() {
-            Some(1)
+            Some(Ne::Ileri)
         } else if dx > 60.0 && dx.abs() > dy.abs() {
-            Some(-1)
+            Some(Ne::Geri)
         } else if dx.abs() < 24.0 && dy.abs() < 24.0 {
+            // Ses/video ya da bağlantılı nesneye dokunma ilerletmez.
+            match dokunulan {
+                Some((i, n)) if matches!(n.tur, Tur::Medya(_)) => return Some(Ne::Medya(i)),
+                Some((_, n)) => return n.ilk_kopru().cloned().map(Ne::Kopru),
+                None => {}
+            }
             let w = s.alan.0 * 2.0 + s.alan.2;
-            Some(if x < w * 0.25 { -1 } else { 1 })
+            Some(if x < w * 0.25 { Ne::Geri } else { Ne::Ileri })
         } else {
             None
         }
     });
     match ne {
-        Some(0) => sun_cik(ui),
-        Some(1) => sun_ileri(ui),
-        Some(-1) => sun_geri(ui),
-        _ => {}
+        Some(Ne::Cik) => sun_cik(ui),
+        Some(Ne::Ileri) => sun_ileri(ui),
+        Some(Ne::Geri) => sun_geri(ui),
+        Some(Ne::Medya(i)) => sun_medya(ui, i),
+        Some(Ne::Kopru(k)) => kopru_git(ui, k),
+        None => {}
     }
 }
 
@@ -2914,7 +3812,8 @@ fn sunum_yukle(ui: &Uygulama, s: Sunum, yol: Option<PathBuf>) {
         h.yol = yol;
         h.degisik = false;
         h.etkin = 0;
-        h.secim = None;
+        h.secimi_birak();
+        h.asil_kip = None;
         h.geri.clear();
         h.ileri.clear();
         h.duzen = None;
@@ -2956,6 +3855,7 @@ pub fn sakla(ui: &Uygulama) -> Kayit {
     if hal(|h| h.duzen.is_some()) {
         duzen_bitir(ui, true);
     }
+    asil_kapat(ui);
     hal(|h| Kayit {
         sunum: std::mem::take(&mut h.sunum),
         yol: h.yol.take(),
@@ -3014,6 +3914,7 @@ pub fn yola_kaydet(ui: &Uygulama, mut yol: PathBuf) -> bool {
     if hal(|h| h.duzen.is_some()) {
         duzen_bitir(ui, true);
     }
+    asil_kapat(ui);
     if !sunum_dosyasi_mi(&yol) {
         yol.set_extension("pptx");
     }
@@ -3086,6 +3987,9 @@ pub fn kur(ui: &Uygulama) {
             veri: Vec::new(),
             veri_nesne: None,
             anim_sinif: AnimSinif::Giris,
+            ekler: Vec::new(),
+            asil_kip: None,
+            dk_nesne: None,
         })
     });
     let a = g(ui);
@@ -3118,7 +4022,17 @@ pub fn kur(ui: &Uygulama) {
             ciz(&ui);
         }
     });
-    bagla!(on_bas, |ui, x: f32, y: f32, _sag: bool| bas(&ui, x, y));
+    bagla!(on_bas, |ui, x: f32, y: f32, _sag: bool, ek: bool| bas(&ui, x, y, ek));
+    bagla!(on_kp_bitir, |ui, ne: i32| kp_bitir(&ui, ne));
+    bagla!(on_ab_bitir, |ui, k: bool| ab_bitir(&ui, k));
+    bagla!(on_dk_yaz, |ui| dk_onizle(&ui));
+    bagla!(on_dk_hazir_sec, |ui, i: i32| {
+        if let Some((_, m)) = crate::denklem::HAZIR.get(i.max(0) as usize) {
+            g(&ui).set_dk_metin((*m).into());
+            dk_onizle(&ui);
+        }
+    });
+    bagla!(on_dk_bitir, |ui, k: bool| dk_bitir(&ui, k));
     bagla!(on_surukle, |ui, x: f32, y: f32| surukle(&ui, x, y));
     bagla!(on_birak, |ui| birak(&ui));
     bagla!(on_cift, |ui, x: f32, y: f32| {
@@ -3147,6 +4061,11 @@ pub fn kur(ui: &Uygulama) {
     bagla!(on_slayt_tasi, |ui, i: i32, j: i32| slayt_tasi(&ui, i.max(0) as usize, j.max(0) as usize));
     bagla!(on_duzen_bitir, |ui, k: bool| duzen_bitir(&ui, k));
     bagla!(on_komut, |ui, k: SharedString| komut(&ui, &k));
+    bagla!(on_sb_ara, |ui| bul::ara(&ui));
+    bagla!(on_sb_git, |ui, y: i32| bul::git(&ui, y));
+    bagla!(on_sb_degistir_bir, |ui| bul::degistir_bir(&ui));
+    bagla!(on_sb_tumunu, |ui| bul::tumunu(&ui));
+    bagla!(on_sb_kapat, |ui| bul::kapat(&ui));
     bagla!(on_renk_sec, |ui, hedef: i32, c: Color| renk_sec(&ui, hedef, c));
     bagla!(on_sunum_gorunum, |ui, w: f32, hh: f32| sun_gorunum(&ui, w, hh));
     bagla!(on_sunum_bas, |ui, x: f32, y: f32| sun_bas(&ui, x, y));
@@ -3190,6 +4109,36 @@ pub fn kur(ui: &Uygulama) {
 #[cfg(test)]
 mod testler {
     use super::*;
+
+    #[test]
+    fn asil_degisikligi_yayilir() {
+        let mut s = Sunum::yeni();
+        let ikinci = s.yeni_slayt(Yerlesim::BaslikVeIcerik, &TEMALAR[0]);
+        s.slaytlar.push(ikinci);
+        s.asil_kur();
+        let eski = s.asil.clone();
+        let mut yeni = eski.clone();
+        yeni.arka = Arka::Renk(0x102030);
+        let baslik = yeni.nesneler.iter_mut().find(|n| n.yer == Some(YerTutucu::Baslik)).unwrap();
+        let eski_renk = baslik.yazi.as_ref().unwrap().paragraflar[0].bicim().renk;
+        baslik.yazi.as_mut().unwrap().paragraflar[0].bos_bicim.renk = 0xFF0000;
+        baslik.y += 100_000;
+        // İkinci slaytın başlığına kullanıcı kendi rengini vermiş.
+        let b2 = s.slaytlar[1].nesneler.iter_mut().find(|n| n.yer == Some(YerTutucu::Baslik)).unwrap();
+        b2.yazi.as_mut().unwrap().paragraflar[0].bos_bicim.renk = 0x00FF00;
+        let o = eski.nesneler.iter().find(|n| n.yer == Some(YerTutucu::Baslik)).unwrap().clone();
+        let mut slaytlar = s.slaytlar.clone();
+        asil_yay(&eski, &yeni, &mut slaytlar);
+        assert!(slaytlar.iter().all(|sl| sl.arka == Arka::Renk(0x102030)));
+        let renk = |sl: &Slayt| sl.nesneler.iter().find(|n| n.yer == Some(YerTutucu::Baslik)).unwrap().yazi.as_ref().unwrap().paragraflar[0].bicim().renk;
+        assert_eq!(renk(&slaytlar[0]), if renk(&s.slaytlar[0]) == eski_renk { 0xFF0000 } else { renk(&s.slaytlar[0]) });
+        assert_eq!(renk(&slaytlar[1]), 0x00FF00);
+        // Eski yerinde duran başlık kutusu yeni yere taşınır.
+        let b = slaytlar[1].nesneler.iter().find(|n| n.yer == Some(YerTutucu::Baslik)).unwrap();
+        if (b.x, b.en) == (o.x, o.en) && s.slaytlar[1].nesneler.iter().any(|n| n.yer == Some(YerTutucu::Baslik) && n.y == o.y) {
+            assert_eq!(b.y, o.y + 100_000);
+        }
+    }
 
     #[test]
     fn metin_paragraflari() {

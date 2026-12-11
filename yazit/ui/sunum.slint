@@ -7,7 +7,7 @@
 
 import { BacakTema, BacakDugme, BacakBaslik } from "@bacak";
 import { ListView } from "std-widgets.slint";
-import { Simge, AracDugme, SekmeDugme, KucukDugme, MenuSatiri, MenuAyirac, AcilirKart, RenkDugme, Ayirac, BelgeSekmeleri, GrafikKarti } from "ortak.slint";
+import { Simge, AracDugme, SekmeDugme, KucukDugme, MenuSatiri, MenuAyirac, AcilirKart, RenkDugme, Ayirac, BelgeSekmeleri, GrafikKarti, PivotCip, CubukGirdi } from "ortak.slint";
 import { ZekaAraclari } from "zeka.slint";
 
 export struct SnSlayt {
@@ -40,6 +40,16 @@ export struct SnKatman {
 // Grafik veri penceresinin bir satırı (0. satır seri adları, 0. sütun kategoriler).
 export struct SnVeriSatiri {
     hucreler: [string],
+}
+
+// Sunumda oynayan videonun son karesi ve slayttaki yeri (slayt oranı).
+export struct SnMedya {
+    resim: image,
+    gorunur: bool,
+    x: float,
+    y: float,
+    w: float,
+    h: float,
 }
 
 export struct SnTutamac {
@@ -131,6 +141,7 @@ export global SunumArayuz {
     in property <bool> b-alti;
     in property <bool> b-ustu;
     in property <int> b-hiza: -1;
+    in property <float> b-aralik: 0;
     in property <string> b-boyut: "";
     in property <color> b-renk: transparent;
     in property <color> b-dolgu: transparent;
@@ -166,8 +177,48 @@ export global SunumArayuz {
     in property <string> sunum-notlari;
     in-out property <bool> not-goster: false;
 
+    // Çoklu seçim çerçevesi (boş yerden sürükleme)
+    in property <bool> cerceve-var;
+    in property <length> cerceve-x;
+    in property <length> cerceve-y;
+    in property <length> cerceve-w;
+    in property <length> cerceve-h;
+    in property <bool> medya-secili;
+    in property <bool> medya-oto;
+    in property <bool> medya-dongu;
+    in property <bool> denklem-secili;
+    in property <bool> b-kopru;
+    in property <bool> asil-kip;
+    in property <[SnMedya]> medyalar;
+    // Köprü penceresi: tür 0 adres, 1 slayt, 2 ilk, 3 önceki, 4 sonraki, 5 son
+    in-out property <bool> kp-acik;
+    in-out property <int> kp-tur;
+    in-out property <string> kp-adres;
+    in-out property <int> kp-slayt: 1;
+    in property <bool> kp-var;
+    // Üst/alt bilgi penceresi
+    in-out property <bool> ab-acik;
+    in-out property <bool> ab-tarih;
+    in-out property <bool> ab-sabit;
+    in-out property <string> ab-tarih-metni;
+    in-out property <bool> ab-altbilgi;
+    in-out property <string> ab-metin;
+    in-out property <bool> ab-numara;
+    in-out property <bool> ab-baslik;
+    // Denklem penceresi
+    in-out property <bool> dk-acik;
+    in-out property <string> dk-metin;
+    in property <image> dk-onizleme;
+    in property <[string]> dk-hazir;
+    callback kp-bitir(int);
+    callback ab-bitir(bool);
+    callback dk-yaz();
+    callback dk-hazir-sec(int);
+    callback dk-bitir(bool);
+
     callback gorunum(length, length);
-    callback bas(length, length, bool);
+    // x, y, sağ tuş, Shift/Ctrl (seçime ekle)
+    callback bas(length, length, bool, bool);
     callback surukle(length, length);
     callback birak();
     callback cift(length, length);
@@ -188,6 +239,20 @@ export global SunumArayuz {
     callback kaydet();
     callback farkli-kaydet();
     callback notlar-yaz(string);
+    // Bul/Değiştir
+    in-out property <bool> sb-acik;
+    in-out property <bool> sb-degistir;
+    in-out property <string> sb-aranan;
+    in-out property <string> sb-yeni;
+    in property <string> sb-durum;
+    in-out property <bool> sb-bk;
+    in-out property <bool> sb-tam;
+    in-out property <int> sb-odak;
+    callback sb-ara();
+    callback sb-git(int);
+    callback sb-degistir-bir();
+    callback sb-tumunu();
+    callback sb-kapat();
     callback notlar-bitti();
     callback veri-yaz(int, int, string);
     callback veri-bitir(bool);
@@ -485,6 +550,10 @@ export component SunumBolumu inherits Rectangle {
     changed veri-acik => {
         if (!self.veri-acik) { odak.focus(); }
     }
+    property <bool> pencere-acik: SunumArayuz.kp-acik || SunumArayuz.ab-acik || SunumArayuz.dk-acik;
+    changed pencere-acik => {
+        if (!self.pencere-acik) { odak.focus(); }
+    }
 
     function acilir-y(boy: length) -> length {
         return root.cubuk-altta ? root.height - root.durum-boy - root.cubuk-boy - boy - 4px : root.cubuk-boy + 4px;
@@ -527,6 +596,7 @@ export component SunumBolumu inherits Rectangle {
                 SekmeDugme { metin: "Yapay Zekâ"; secili: SunumArayuz.sekme == 8; tiklandi => { SunumArayuz.sekme = 8; } }
                 if SunumArayuz.tablo-secili: SekmeDugme { metin: "Tablo"; secili: SunumArayuz.sekme == 6; tiklandi => { SunumArayuz.sekme = 6; } }
                 if SunumArayuz.grafik-secili: SekmeDugme { metin: "Grafik"; secili: SunumArayuz.sekme == 7; tiklandi => { SunumArayuz.sekme = 7; } }
+                if SunumArayuz.medya-secili: SekmeDugme { metin: "Medya"; secili: SunumArayuz.sekme == 9; tiklandi => { SunumArayuz.sekme = 9; } }
                 Rectangle { horizontal-stretch: 1; }
                 KucukDugme { simge: Simge.oynat; ipucu: "Sunmaya başla (F5)"; tiklandi => { SunumArayuz.komut("basla"); } }
                 KucukDugme { simge: Simge.kaydet; ipucu: "Kaydet (Ctrl+S)"; tiklandi => { SunumArayuz.kaydet(); } }
@@ -553,6 +623,7 @@ export component SunumBolumu inherits Rectangle {
                 SunumArayuz.sekme == 6 ? tablo-araclar.preferred-width :
                 SunumArayuz.sekme == 7 ? grafik-araclar.preferred-width :
                 SunumArayuz.sekme == 8 ? zeka-araclar.preferred-width :
+                SunumArayuz.sekme == 9 ? medya-araclar.preferred-width :
                 gosteri-araclar.preferred-width);
             content-height: self.height;
             TouchArea {
@@ -577,6 +648,7 @@ export component SunumBolumu inherits Rectangle {
                     AracDugme { simge: Simge.farkli; metin: "Farklı kaydet"; tiklandi => { SunumArayuz.farkli-kaydet(); } }
                     AracDugme { simge: Simge.yazdir; metin: "PDF"; ipucu: "PDF olarak kaydet"; tiklandi => { SunumArayuz.komut("pdf"); } }
                     Ayirac { }
+                    AracDugme { simge: Simge.bul; metin: "Bul"; ipucu: "Bul ve değiştir (Ctrl+F, Ctrl+H)"; secili: SunumArayuz.sb-acik; tiklandi => { SunumArayuz.komut(SunumArayuz.sb-acik ? "bul-kapat" : "bul"); } }
                     AracDugme { simge: Simge.kes; metin: "Kes"; ipucu: "Kes (Ctrl+X)"; tiklandi => { SunumArayuz.komut("kes"); } }
                     AracDugme { simge: Simge.kopyala; metin: "Kopyala"; ipucu: "Kopyala (Ctrl+C)"; tiklandi => { SunumArayuz.komut("kopyala"); } }
                     AracDugme { simge: Simge.yapistir; metin: "Yapıştır"; ipucu: "Yapıştır (Ctrl+V)"; tiklandi => { SunumArayuz.komut("yapistir"); } }
@@ -596,16 +668,20 @@ export component SunumBolumu inherits Rectangle {
                     AracDugme { simge: Simge.orta; metin: "Ortala"; secili: SunumArayuz.b-hiza == 1; tiklandi => { SunumArayuz.komut("hiza:1"); } }
                     AracDugme { simge: Simge.saga; metin: "Sağa"; secili: SunumArayuz.b-hiza == 2; tiklandi => { SunumArayuz.komut("hiza:2"); } }
                     AracDugme { simge: Simge.iki-yana; metin: "İki yana"; secili: SunumArayuz.b-hiza == 3; tiklandi => { SunumArayuz.komut("hiza:3"); } }
+                    aralik-dugme := AracDugme { simge: Simge.satir-araligi; metin: "Aralık ▾"; ipucu: "Satır aralığı ve paragraf boşluğu"; tiklandi => { aralik-menu.show(); } }
                     AracDugme { simge: Simge.madde; metin: "Madde"; secili: SunumArayuz.b-madde; ipucu: "Madde imleri"; tiklandi => { SunumArayuz.komut("madde"); } }
                     AracDugme { harf: "1."; metin: "Numara"; secili: SunumArayuz.b-numara; ipucu: "Numaralı liste"; tiklandi => { SunumArayuz.komut("numara"); } }
                     Ayirac { }
                     dolgu-dugme := AracDugme { simge: Simge.dolgu; serit: SunumArayuz.b-dolgu; metin: "Dolgu ▾"; ipucu: "Şekil dolgu rengi"; tiklandi => { dolgu-menu.show(); } }
                     cizgi-dugme := AracDugme { simge: Simge.kalem; serit: SunumArayuz.b-cizgi; metin: "Çizgi ▾"; ipucu: "Şekil çizgisi"; tiklandi => { cizgi-menu.show(); } }
+                    hizala-dugme := AracDugme { simge: Simge.hizala; metin: "Hizala ▾"; ipucu: "Nesneyi slayta göre hizala"; tiklandi => { hizala-menu.show(); } }
                     AracDugme { simge: Simge.one-getir; metin: "Öne getir"; tiklandi => { SunumArayuz.komut("one"); } }
                     AracDugme { simge: Simge.arkaya-gonder; metin: "Arkaya gönder"; tiklandi => { SunumArayuz.komut("arkaya"); } }
                     AracDugme { simge: Simge.dondur-saga; metin: "Döndür"; ipucu: "90° sağa döndür"; tiklandi => { SunumArayuz.komut("don90"); } }
                     AracDugme { simge: Simge.cevir-yatay; metin: "Yatay çevir"; tiklandi => { SunumArayuz.komut("cevir-yatay"); } }
                     AracDugme { simge: Simge.cevir-dikey; metin: "Dikey çevir"; tiklandi => { SunumArayuz.komut("cevir-dikey"); } }
+                    AracDugme { simge: Simge.grupla; metin: "Grupla"; ipucu: "Seçili nesneleri grupla (Ctrl+G). Shift ile dokunarak ya da boş yerden çerçeve çizerek birden çok nesne seçilir."; tiklandi => { SunumArayuz.komut("grupla"); } }
+                    AracDugme { simge: Simge.grup-coz; metin: "Grubu çöz"; ipucu: "Grubu çöz (Ctrl+Shift+G)"; tiklandi => { SunumArayuz.komut("grup-coz"); } }
                     AracDugme { simge: Simge.kopyala; metin: "Çoğalt"; ipucu: "Nesneyi çoğalt (Ctrl+D)"; tiklandi => { SunumArayuz.komut("cogalt"); } }
                     AracDugme { simge: Simge.sil; metin: "Sil"; ipucu: "Nesneyi sil (Delete)"; tiklandi => { SunumArayuz.komut("sil"); } }
                 }
@@ -628,6 +704,13 @@ export component SunumBolumu inherits Rectangle {
                     AracDugme { simge: Simge.resim; metin: "Resim"; ipucu: "Dosyadan resim ekle"; tiklandi => { SunumArayuz.komut("resim"); } }
                     tablo-dugme := AracDugme { simge: Simge.tablo; metin: "Tablo ▾"; tiklandi => { tablo-menu.show(); } }
                     grafik-dugme := AracDugme { simge: Simge.grafik; metin: "Grafik ▾"; tiklandi => { grafik-menu.show(); } }
+                    AracDugme { simge: Simge.denklem; metin: "Denklem"; ipucu: "Denklem ekle (kesir, üs, kök)"; tiklandi => { SunumArayuz.komut("denklem"); } }
+                    Ayirac { }
+                    AracDugme { simge: Simge.video; metin: "Video"; ipucu: "Dosyadan video ekle (MP4, WebM, MOV…)"; tiklandi => { SunumArayuz.komut("video"); } }
+                    AracDugme { simge: Simge.ses; metin: "Ses"; ipucu: "Dosyadan ses ekle (MP3, OGG, WAV…)"; tiklandi => { SunumArayuz.komut("ses"); } }
+                    Ayirac { }
+                    AracDugme { simge: Simge.kopru; metin: "Bağlantı"; secili: SunumArayuz.b-kopru; ipucu: "Seçili nesneye bağlantı: web adresi ya da slayt (Ctrl+K)"; tiklandi => { SunumArayuz.komut("kopru"); } }
+                    AracDugme { simge: Simge.alt-bilgi; metin: "Üst/Alt bilgi"; ipucu: "Tarih, alt bilgi metni ve slayt numarası"; tiklandi => { SunumArayuz.komut("altbilgi"); } }
                 }
 
                 // ------------------------------------ Geçişler
@@ -749,6 +832,21 @@ export component SunumBolumu inherits Rectangle {
                     AracDugme { simge: Simge.liste; metin: "Gösterge"; secili: SunumArayuz.grafik-gosterge; ipucu: "Seri adlarını göster/gizle"; tiklandi => { SunumArayuz.komut("grafik-gosterge"); } }
                 }
 
+                // ------------------------------------ Medya (ses/video seçiliyken)
+                medya-araclar := HorizontalLayout {
+                    visible: SunumArayuz.sekme == 9;
+                    padding-left: BacakTema.bosluk;
+                    padding-right: BacakTema.bosluk;
+                    padding-top: 5px;
+                    padding-bottom: 5px;
+                    spacing: 2px;
+                    alignment: start;
+                    AracDugme { simge: Simge.oynat; metin: "Kendiliğinden"; secili: SunumArayuz.medya-oto; ipucu: "Slayt açılınca kendiliğinden başlasın (değilse dokununca)"; tiklandi => { SunumArayuz.komut("medya-oto"); } }
+                    AracDugme { simge: Simge.dongu; metin: "Döngü"; secili: SunumArayuz.medya-dongu; ipucu: "Bitince baştan başlasın"; tiklandi => { SunumArayuz.komut("medya-dongu"); } }
+                    Ayirac { }
+                    AracDugme { simge: Simge.sonraki; metin: "Önizle"; ipucu: "Bu slayttan sun; oynatmak için videoya dokunun"; tiklandi => { SunumArayuz.komut("buradan"); } }
+                }
+
                 // ------------------------------------ Tasarım
                 tasarim-araclar := HorizontalLayout {
                     visible: SunumArayuz.sekme == 2;
@@ -769,6 +867,8 @@ export component SunumBolumu inherits Rectangle {
                     Ayirac { }
                     AracDugme { harf: "16:9"; metin: "Geniş"; secili: SunumArayuz.genis; ipucu: "Slayt boyutu 16:9"; tiklandi => { SunumArayuz.komut("oran:169"); } }
                     AracDugme { harf: "4:3"; metin: "Standart"; secili: !SunumArayuz.genis; ipucu: "Slayt boyutu 4:3"; tiklandi => { SunumArayuz.komut("oran:43"); } }
+                    Ayirac { }
+                    AracDugme { simge: Simge.asil-slayt; metin: SunumArayuz.asil-kip ? "Asıl slaytı kapat" : "Asıl slayt"; secili: SunumArayuz.asil-kip; ipucu: "Bütün slaytların arka planını, süslerini ve başlık/metin biçimini birlikte düzenle"; tiklandi => { SunumArayuz.komut("asil"); } }
                 }
 
                 // ------------------------------------ Slayt Gösterisi
@@ -943,7 +1043,7 @@ export component SunumBolumu inherits Rectangle {
             mouse-cursor: default;
             pointer-event(e) => {
                 if (e.kind == PointerEventKind.down && (e.button == PointerEventButton.left || e.button == PointerEventButton.right)) {
-                    SunumArayuz.bas(self.mouse-x, self.mouse-y, e.button == PointerEventButton.right);
+                    SunumArayuz.bas(self.mouse-x, self.mouse-y, e.button == PointerEventButton.right, e.modifiers.shift || e.modifiers.control);
                     if (!SunumArayuz.duzenleniyor) { odak.focus(); }
                 }
                 if (e.kind == PointerEventKind.up) { SunumArayuz.birak(); }
@@ -952,6 +1052,43 @@ export component SunumBolumu inherits Rectangle {
                 if (self.pressed) { SunumArayuz.surukle(self.mouse-x, self.mouse-y); }
             }
             double-clicked => { SunumArayuz.cift(self.mouse-x, self.mouse-y); }
+        }
+
+        // Boş yerden sürüklenen çoklu seçim çerçevesi
+        if SunumArayuz.cerceve-var: Rectangle {
+            x: SunumArayuz.cerceve-x;
+            y: SunumArayuz.cerceve-y;
+            width: SunumArayuz.cerceve-w;
+            height: SunumArayuz.cerceve-h;
+            background: #1f7ae020;
+            border-width: 1px;
+            border-color: #1f7ae0;
+        }
+        // Asıl slayt düzenlenirken üstte bilgi ve kapatma düğmesi
+        if SunumArayuz.asil-kip: Rectangle {
+            x: (parent.width - self.width) / 2;
+            y: 6px;
+            width: asil-satir.preferred-width;
+            height: 40px;
+            border-radius: 20px;
+            background: #1f2937e0;
+            asil-satir := HorizontalLayout {
+                padding-left: 16px;
+                padding-right: 4px;
+                spacing: 10px;
+                Text { text: "Asıl slayt düzenleniyor"; color: #ffffff; vertical-alignment: center; }
+                Rectangle {
+                    width: asil-kapat-yazi.preferred-width + 24px;
+                    y: 4px;
+                    height: 32px;
+                    border-radius: 16px;
+                    background: asil-kapat.pressed ? #1559a8 : #1f7ae0;
+                    accessible-role: button;
+                    accessible-label: "Asıl slaytı kapat";
+                    asil-kapat-yazi := Text { text: "Kapat"; color: #ffffff; }
+                    asil-kapat := TouchArea { clicked => { SunumArayuz.komut("asil"); } }
+                }
+            }
         }
 
         // Seçim çerçevesi (Rust döndürülmüş yolu verir)
@@ -1279,6 +1416,96 @@ export component SunumBolumu inherits Rectangle {
         RenkPaleti { hedef: 1; yok-metni: "Dolgu yok"; secili-renk: SunumArayuz.b-dolgu; secildi => { dolgu-menu.close(); } }
     }
 
+    sb-cubuk := Rectangle {
+        visible: SunumArayuz.sb-acik && !SunumArayuz.sunuyor;
+        x: parent.width - self.width - 16px;
+        y: root.govde-y + 8px;
+        width: min(parent.width - 24px, 560px);
+        height: sb-kart.preferred-height;
+        changed visible => { if (self.visible) { sb-girdi.odakla(); } }
+        property <int> odak: SunumArayuz.sb-odak;
+        changed odak => { sb-girdi.odakla(); }
+        sb-kart := Rectangle {
+            background: BacakTema.yuzey;
+            border-radius: BacakTema.yaricap;
+            border-width: 1px;
+            border-color: BacakTema.cizgi;
+            drop-shadow-blur: 12px;
+            drop-shadow-color: #00000060;
+            VerticalLayout {
+                padding: 8px;
+                spacing: 6px;
+                HorizontalLayout {
+                    spacing: 6px;
+                    sb-girdi := CubukGirdi {
+                        ipucu: "Bul";
+                        text <=> SunumArayuz.sb-aranan;
+                        degisti => { SunumArayuz.sb-ara(); }
+                        kabul => { SunumArayuz.sb-git(1); }
+                        vazgec => { SunumArayuz.sb-kapat(); }
+                    }
+                    Text { text: SunumArayuz.sb-durum; vertical-alignment: center; color: SunumArayuz.sb-durum == "Bulunamadı" ? #ef6b6b : BacakTema.soluk; min-width: 70px; }
+                    PivotCip { metin: "▲"; secili: false; tiklandi => { SunumArayuz.sb-git(-1); } }
+                    PivotCip { metin: "▼"; secili: false; tiklandi => { SunumArayuz.sb-git(1); } }
+                    PivotCip { metin: "⇄"; secili: SunumArayuz.sb-degistir; tiklandi => { SunumArayuz.sb-degistir = !SunumArayuz.sb-degistir; } }
+                    PivotCip { metin: "✕"; secili: false; tiklandi => { SunumArayuz.sb-kapat(); } }
+                }
+                if SunumArayuz.sb-degistir: HorizontalLayout {
+                    spacing: 6px;
+                    CubukGirdi { ipucu: "Yerine"; text <=> SunumArayuz.sb-yeni; kabul => { SunumArayuz.sb-degistir-bir(); } vazgec => { SunumArayuz.sb-kapat(); } }
+                    BacakDugme { metin: "Değiştir"; tiklandi => { SunumArayuz.sb-degistir-bir(); } }
+                    BacakDugme { metin: "Tümünü"; birincil: true; tiklandi => { SunumArayuz.sb-tumunu(); } }
+                }
+                HorizontalLayout {
+                    spacing: 6px;
+                    alignment: start;
+                    PivotCip { metin: "Aa"; secili: SunumArayuz.sb-bk; tiklandi => { SunumArayuz.sb-bk = !SunumArayuz.sb-bk; SunumArayuz.sb-ara(); } }
+                    PivotCip { metin: "Tam sözcük"; secili: SunumArayuz.sb-tam; tiklandi => { SunumArayuz.sb-tam = !SunumArayuz.sb-tam; SunumArayuz.sb-ara(); } }
+                }
+            }
+        }
+    }
+
+    aralik-menu := PopupWindow {
+        width: 320px;
+        height: 9 * 48px + 9px + 16px;
+        x: max(4px, min(aralik-dugme.absolute-position.x - root.absolute-position.x, root.width - self.width - 4px));
+        y: root.acilir-y(self.height);
+        AcilirKart {
+            VerticalLayout {
+                padding: 8px;
+                for a in [1.0, 1.15, 1.5, 2.0, 2.5, 3.0]: MenuSatiri {
+                    metin: a == 1.0 ? "1,0 (tek)" : a == 1.15 ? "1,15" : a == 1.5 ? "1,5" : a == 2.0 ? "2,0 (çift)" : a == 2.5 ? "2,5" : "3,0";
+                    secili: abs(SunumArayuz.b-aralik - a) < 0.01;
+                    tiklandi => { SunumArayuz.komut("aralik:" + a); aralik-menu.close(); }
+                }
+                MenuAyirac { }
+                MenuSatiri { metin: "Paragraf öncesine 6 nk ekle"; tiklandi => { SunumArayuz.komut("once:6"); aralik-menu.close(); } }
+                MenuSatiri { metin: "Paragraf sonrasına 6 nk ekle"; tiklandi => { SunumArayuz.komut("sonra:6"); aralik-menu.close(); } }
+                MenuSatiri { metin: "Paragraf boşluklarını kaldır"; tiklandi => { SunumArayuz.komut("bosluk-yok"); aralik-menu.close(); } }
+            }
+        }
+    }
+
+    hizala-menu := PopupWindow {
+        width: 260px;
+        height: 6 * 48px + 9px + 16px;
+        x: max(4px, min(hizala-dugme.absolute-position.x - root.absolute-position.x, root.width - self.width - 4px));
+        y: root.acilir-y(self.height);
+        AcilirKart {
+            VerticalLayout {
+                padding: 8px;
+                MenuSatiri { metin: "Sola hizala"; tiklandi => { SunumArayuz.komut("hizala:sol"); hizala-menu.close(); } }
+                MenuSatiri { metin: "Yatayda ortala"; tiklandi => { SunumArayuz.komut("hizala:orta"); hizala-menu.close(); } }
+                MenuSatiri { metin: "Sağa hizala"; tiklandi => { SunumArayuz.komut("hizala:sag"); hizala-menu.close(); } }
+                MenuAyirac { }
+                MenuSatiri { metin: "Üste hizala"; tiklandi => { SunumArayuz.komut("hizala:ust"); hizala-menu.close(); } }
+                MenuSatiri { metin: "Dikeyde ortala"; tiklandi => { SunumArayuz.komut("hizala:dorta"); hizala-menu.close(); } }
+                MenuSatiri { metin: "Alta hizala"; tiklandi => { SunumArayuz.komut("hizala:alt"); hizala-menu.close(); } }
+            }
+        }
+    }
+
     cizgi-menu := PopupWindow {
         width: 6 * 48px + 16px;
         height: 48px + 9px + 4 * 62px + 8px + 9px + 52px;
@@ -1536,6 +1763,184 @@ export component SunumBolumu inherits Rectangle {
         }
     }
 
+    // ------------------------------------------------ köprü penceresi
+    if SunumArayuz.kp-acik: Rectangle {
+        background: #00000080;
+        TouchArea { }
+        Rectangle {
+            width: min(root.width - 24px, 560px);
+            height: kp-icerik.preferred-height;
+            border-radius: BacakTema.yaricap;
+            background: BacakTema.yuzey;
+            drop-shadow-blur: 16px;
+            drop-shadow-color: #00000080;
+            kp-icerik := VerticalLayout {
+                padding: 16px;
+                spacing: 6px;
+                Text { text: "Bağlantı"; color: BacakTema.metin; font-size: 18px; font-weight: 700; }
+                Text { text: "Sunarken nesneye dokununca açılır."; color: BacakTema.soluk; font-size: BacakTema.yazi-kucuk; }
+                MenuSatiri { simge: SunumArayuz.kp-tur == 0 ? Simge.tamam : Simge.kutu-bos; metin: "Web adresi ya da e-posta"; tiklandi => { SunumArayuz.kp-tur = 0; } }
+                if SunumArayuz.kp-tur == 0: CubukGirdi {
+                    text <=> SunumArayuz.kp-adres;
+                    ipucu: "https://… ya da ad@okul.k12.tr";
+                    kabul => { SunumArayuz.kp-bitir(1); }
+                    vazgec => { SunumArayuz.kp-bitir(0); }
+                }
+                HorizontalLayout {
+                    spacing: 8px;
+                    MenuSatiri { horizontal-stretch: 1; simge: SunumArayuz.kp-tur == 1 ? Simge.tamam : Simge.kutu-bos; metin: "Bu sunudaki slayt"; tiklandi => { SunumArayuz.kp-tur = 1; } }
+                    if SunumArayuz.kp-tur == 1: SayiAyari {
+                        ad: "Slayt";
+                        deger: SunumArayuz.kp-slayt;
+                        azalt => { SunumArayuz.kp-slayt = max(1, SunumArayuz.kp-slayt - 1); }
+                        arttir => { SunumArayuz.kp-slayt = min(SunumArayuz.slaytlar.length, SunumArayuz.kp-slayt + 1); }
+                    }
+                }
+                for ad[i] in ["İlk slayt", "Önceki slayt", "Sonraki slayt", "Son slayt"]: MenuSatiri {
+                    simge: SunumArayuz.kp-tur == i + 2 ? Simge.tamam : Simge.kutu-bos;
+                    metin: ad;
+                    tiklandi => { SunumArayuz.kp-tur = i + 2; }
+                }
+                HorizontalLayout {
+                    spacing: 8px;
+                    height: 44px;
+                    if SunumArayuz.kp-var: BacakDugme { metin: "Bağlantıyı kaldır"; tiklandi => { SunumArayuz.kp-bitir(2); } }
+                    Rectangle { horizontal-stretch: 1; }
+                    BacakDugme { metin: "İptal"; tiklandi => { SunumArayuz.kp-bitir(0); } }
+                    BacakDugme { metin: "Tamam"; birincil: true; tiklandi => { SunumArayuz.kp-bitir(1); } }
+                }
+            }
+        }
+    }
+
+    // ------------------------------------------------ üst/alt bilgi penceresi
+    if SunumArayuz.ab-acik: Rectangle {
+        background: #00000080;
+        TouchArea { }
+        Rectangle {
+            width: min(root.width - 24px, 560px);
+            height: ab-icerik.preferred-height;
+            border-radius: BacakTema.yaricap;
+            background: BacakTema.yuzey;
+            drop-shadow-blur: 16px;
+            drop-shadow-color: #00000080;
+            ab-icerik := VerticalLayout {
+                padding: 16px;
+                spacing: 6px;
+                Text { text: "Üst ve alt bilgi"; color: BacakTema.metin; font-size: 18px; font-weight: 700; }
+                Text { text: "Bütün slaytların altında gösterilir."; color: BacakTema.soluk; font-size: BacakTema.yazi-kucuk; }
+                MenuSatiri { simge: SunumArayuz.ab-tarih ? Simge.tamam : Simge.kutu-bos; metin: "Tarih"; tiklandi => { SunumArayuz.ab-tarih = !SunumArayuz.ab-tarih; } }
+                if SunumArayuz.ab-tarih: HorizontalLayout {
+                    padding-left: 36px;
+                    spacing: 8px;
+                    MenuSatiri { width: 200px; simge: !SunumArayuz.ab-sabit ? Simge.tamam : Simge.kutu-bos; metin: "Sunulduğu gün"; tiklandi => { SunumArayuz.ab-sabit = false; } }
+                    MenuSatiri { width: 110px; simge: SunumArayuz.ab-sabit ? Simge.tamam : Simge.kutu-bos; metin: "Sabit"; tiklandi => { SunumArayuz.ab-sabit = true; } }
+                    if SunumArayuz.ab-sabit: CubukGirdi { y: 4px; text <=> SunumArayuz.ab-tarih-metni; }
+                }
+                MenuSatiri { simge: SunumArayuz.ab-altbilgi ? Simge.tamam : Simge.kutu-bos; metin: "Alt bilgi"; tiklandi => { SunumArayuz.ab-altbilgi = !SunumArayuz.ab-altbilgi; } }
+                if SunumArayuz.ab-altbilgi: HorizontalLayout {
+                    padding-left: 36px;
+                    CubukGirdi { text <=> SunumArayuz.ab-metin; ipucu: "Okul adı, ders ya da konu"; kabul => { SunumArayuz.ab-bitir(true); } }
+                }
+                MenuSatiri { simge: SunumArayuz.ab-numara ? Simge.tamam : Simge.kutu-bos; metin: "Slayt numarası"; tiklandi => { SunumArayuz.ab-numara = !SunumArayuz.ab-numara; } }
+                MenuSatiri { simge: SunumArayuz.ab-baslik ? Simge.tamam : Simge.kutu-bos; metin: "Başlık slaytında gösterme"; tiklandi => { SunumArayuz.ab-baslik = !SunumArayuz.ab-baslik; } }
+                HorizontalLayout {
+                    spacing: 8px;
+                    height: 44px;
+                    Rectangle { horizontal-stretch: 1; }
+                    BacakDugme { metin: "İptal"; tiklandi => { SunumArayuz.ab-bitir(false); } }
+                    BacakDugme { metin: "Uygula"; birincil: true; tiklandi => { SunumArayuz.ab-bitir(true); } }
+                }
+            }
+        }
+    }
+
+    // ------------------------------------------------ denklem penceresi
+    if SunumArayuz.dk-acik: Rectangle {
+        background: #00000080;
+        TouchArea { }
+        Rectangle {
+            width: min(root.width - 24px, 680px);
+            height: min(root.height - 24px, dk-icerik.preferred-height);
+            border-radius: BacakTema.yaricap;
+            background: BacakTema.yuzey;
+            drop-shadow-blur: 16px;
+            drop-shadow-color: #00000080;
+            dk-icerik := VerticalLayout {
+                padding: 16px;
+                spacing: 8px;
+                Text { text: "Denklem"; color: BacakTema.metin; font-size: 18px; font-weight: 700; }
+                Text {
+                    text: "Yazım: a/b kesir, x^2 üs, x_1 alt simge, √(x) kök, (…) gruplar. Örnek: x=(-b±√(b^2-4ac))/(2a)";
+                    color: BacakTema.soluk;
+                    font-size: BacakTema.yazi-kucuk;
+                    wrap: word-wrap;
+                }
+                dk-girdi := CubukGirdi {
+                    text <=> SunumArayuz.dk-metin;
+                    ipucu: "Denklemi yazın";
+                    degisti => { SunumArayuz.dk-yaz(); }
+                    kabul => { SunumArayuz.dk-bitir(true); }
+                    vazgec => { SunumArayuz.dk-bitir(false); }
+                    init => { self.odakla(); }
+                }
+                HorizontalLayout {
+                    height: 44px;
+                    spacing: 4px;
+                    for k in ["π", "±", "×", "÷", "√", "≤", "≥", "≠", "∞", "α", "β", "θ", "Σ", "Δ", "°"]: Rectangle {
+                        width: 38px;
+                        border-radius: 6px;
+                        background: dkd.pressed ? BacakTema.vurgu.transparentize(55%) : dkd.has-hover ? BacakTema.yuzey2 : BacakTema.arka;
+                        accessible-role: button;
+                        accessible-label: k;
+                        Text { text: k; color: BacakTema.metin; font-size: 18px; }
+                        dkd := TouchArea {
+                            clicked => {
+                                SunumArayuz.dk-metin += k;
+                                SunumArayuz.dk-yaz();
+                                dk-girdi.odakla();
+                            }
+                        }
+                    }
+                }
+                Rectangle {
+                    height: 110px;
+                    border-radius: 6px;
+                    background: #ffffff;
+                    border-width: 1px;
+                    border-color: BacakTema.cizgi;
+                    clip: true;
+                    Image {
+                        width: min(parent.width - 16px, self.source.width * 1px);
+                        height: min(parent.height - 16px, self.source.height * 1px);
+                        source: SunumArayuz.dk-onizleme;
+                        image-fit: contain;
+                    }
+                }
+                Text { text: "Hazır denklemler"; color: BacakTema.soluk; font-size: BacakTema.yazi-kucuk; }
+                Flickable {
+                    height: min(4 * 44px, SunumArayuz.dk-hazir.length * 44px);
+                    content-height: SunumArayuz.dk-hazir.length * 44px;
+                    VerticalLayout {
+                        for d[i] in SunumArayuz.dk-hazir: MenuSatiri {
+                            height: 44px;
+                            simge: Simge.denklem;
+                            metin: d;
+                            tiklandi => { SunumArayuz.dk-hazir-sec(i); }
+                        }
+                    }
+                }
+                HorizontalLayout {
+                    spacing: 8px;
+                    height: 44px;
+                    Rectangle { horizontal-stretch: 1; }
+                    BacakDugme { metin: "İptal"; tiklandi => { SunumArayuz.dk-bitir(false); } }
+                    BacakDugme { metin: "Tamam"; birincil: true; tiklandi => { SunumArayuz.dk-bitir(true); } }
+                }
+            }
+        }
+    }
+
     // ------------------------------------------------ sunum kipi
     if SunumArayuz.sunuyor: sunum := Rectangle {
         background: #000000;
@@ -1592,6 +1997,21 @@ export component SunumBolumu inherits Rectangle {
                 opacity: k.opaklik;
                 source: k.resim;
                 image-fit: fill;
+            }
+            // Oynayan videolar
+            for m in SunumArayuz.medyalar: Rectangle {
+                visible: m.gorunur && gt < 0;
+                x: parent.width * m.x;
+                y: parent.height * m.y;
+                width: parent.width * m.w;
+                height: parent.height * m.h;
+                background: #000000;
+                Image {
+                    width: parent.width;
+                    height: parent.height;
+                    source: m.resim;
+                    image-fit: contain;
+                }
             }
         }
         if !SunumArayuz.bitti: Rectangle {

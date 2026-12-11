@@ -300,6 +300,13 @@ export global Simge {
     out property <image> girinti-artir: @image-url("simge/girinti-artir.svg");
     out property <image> girinti-azalt: @image-url("simge/girinti-azalt.svg");
     out property <image> sola: @image-url("simge/sola.svg");
+    out property <image> hizala: @image-url("simge/hizala.svg");
+    out property <image> grupla: @image-url("simge/grupla.svg");
+    out property <image> grup-coz: @image-url("simge/grup-coz.svg");
+    out property <image> video: @image-url("simge/video.svg");
+    out property <image> ses: @image-url("simge/ses.svg");
+    out property <image> asil-slayt: @image-url("simge/asil-slayt.svg");
+    out property <image> dongu: @image-url("simge/dongu.svg");
     out property <image> orta: @image-url("simge/orta.svg");
     out property <image> saga: @image-url("simge/saga.svg");
     out property <image> iki-yana: @image-url("simge/iki-yana.svg");
@@ -1225,5 +1232,72 @@ export component GrafikKarti inherits Rectangle {
     dokunus := TouchArea {
         mouse-cursor: pointer;
         clicked => { root.tiklandi(); }
+    }
+}
+
+// Seçenek çipi (aç/kapa).
+export component PivotCip inherits Rectangle {
+    in property <string> metin;
+    in property <bool> secili;
+    callback tiklandi();
+    width: cip-yazi.preferred-width + 24px;
+    height: 36px;
+    border-radius: 18px;
+    background: self.secili ? BacakTema.vurgu : cip-dokunus.has-hover ? BacakTema.yuzey2 : transparent;
+    border-width: 1px;
+    border-color: self.secili ? BacakTema.vurgu : BacakTema.cizgi;
+    cip-yazi := Text {
+        text: root.metin;
+        color: root.secili ? BacakTema.vurgu-metin : BacakTema.metin;
+        vertical-alignment: center;
+        horizontal-alignment: center;
+    }
+    cip-dokunus := TouchArea { clicked => { root.tiklandi(); } }
+}
+
+// Çubuktaki tek satırlık yazı kutusu.
+export component CubukGirdi inherits Rectangle {
+    in-out property <string> text;
+    in property <string> ipucu;
+    in property <bool> etkin-cerceve;
+    callback kabul();
+    callback vazgec();
+    callback odaklandi();
+    callback degisti();
+    out property <bool> odakta: girdi.has-focus;
+    public function odakla() { girdi.focus(); }
+    height: 40px;
+    border-radius: BacakTema.yaricap-kucuk;
+    background: BacakTema.yuzey;
+    border-width: girdi.has-focus || root.etkin-cerceve ? 2px : 1px;
+    border-color: girdi.has-focus || root.etkin-cerceve ? BacakTema.vurgu : BacakTema.cizgi;
+    clip: true;
+    girdi := TextInput {
+        x: 10px;
+        width: parent.width - 20px;
+        height: parent.height;
+        vertical-alignment: center;
+        single-line: true;
+        text <=> root.text;
+        color: BacakTema.metin;
+        changed has-focus => {
+            if (self.has-focus) { root.odaklandi(); }
+        }
+        edited => { root.degisti(); }
+        accepted => { root.kabul(); }
+        key-pressed(e) => {
+            if (e.text == Key.Escape) {
+                root.vazgec();
+                return accept;
+            }
+            return reject;
+        }
+    }
+    if root.text == "" && !girdi.has-focus: Text {
+        x: 10px;
+        height: parent.height;
+        vertical-alignment: center;
+        text: root.ipucu;
+        color: BacakTema.soluk;
     }
 }
