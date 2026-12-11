@@ -49,12 +49,12 @@ strip = true
 
 # `cargo deb` → target/debian/yazit_0.1.0-26_amd64.deb
 [package.metadata.deb]
-revision = "50"
+revision = "52"
 maintainer = "Bacak Desktop Project <bilgi@anadolupanteri.org.tr>"
 section = "editors"
 priority = "optional"
-depends = "$auto, libwayland-client0, libwayland-cursor0, libxkbcommon0"
-recommends = "hunspell-tr, cups-client, pipewire-bin | pulseaudio-utils | alsa-utils"
+depends = "$auto, libwayland-client0, libwayland-cursor0, libxkbcommon0, gstreamer1.0-plugins-base"
+recommends = "hunspell-tr, cups-client, pipewire-bin | pulseaudio-utils | alsa-utils, gstreamer1.0-plugins-good, gstreamer1.0-libav, gstreamer1.0-pipewire | gstreamer1.0-pulseaudio | gstreamer1.0-alsa"
 assets = [
     ["target/release/yazit", "usr/bin/", "755"],
     ["paket/yazit.desktop", "usr/share/applications/", "644"],
