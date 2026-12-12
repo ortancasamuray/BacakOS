@@ -92,6 +92,11 @@ pub struct Window {
     /// alert accent while this is `true`.
     #[serde(default)]
     pub urgent: bool,
+    /// State before minimizing, restored when the window comes back
+    /// (a fullscreen Tahta must return fullscreen, or the dock stays
+    /// drawn over it).
+    #[serde(skip)]
+    pub pre_minimize: Option<WinState>,
 }
 
 /// Reserved-area struts for a single output. The dock contributes a
@@ -641,6 +646,7 @@ impl WindowManager {
             z: z as u32,
             focused: false,
             urgent: false,
+            pre_minimize: None,
         };
         self.inner.windows.write().insert(id, w);
         self.focus(id).ok();
@@ -889,6 +895,9 @@ impl WindowManager {
     pub fn minimize(&self, id: WindowId) -> Result<()> {
         let mut g = self.inner.windows.write();
         let w = g.get_mut(&id).ok_or(WmError::NotFound(id))?;
+        if !matches!(w.state, WinState::Minimized) {
+            w.pre_minimize = Some(w.state);
+        }
         w.state = WinState::Minimized;
         w.focused = false;
         Ok(())
@@ -902,6 +911,19 @@ impl WindowManager {
         let w = g.get_mut(&id).ok_or(WmError::NotFound(id))?;
         w.geom = bounds;
         w.state = WinState::Fullscreen;
+        Ok(())
+    }
+
+    /// Leave fullscreen: back to floating (the caller restores the geometry).
+    pub fn unfullscreen(&self, id: WindowId) -> Result<()> {
+        let mut g = self.inner.windows.write();
+        let w = g.get_mut(&id).ok_or(WmError::NotFound(id))?;
+        if matches!(w.state, WinState::Fullscreen) {
+            w.state = WinState::Floating;
+        }
+        if w.pre_minimize == Some(WinState::Fullscreen) {
+            w.pre_minimize = Some(WinState::Floating);
+        }
         Ok(())
     }
 
@@ -959,7 +981,7 @@ impl WindowManager {
         w.urgent = false;
         w.z = z;
         if matches!(w.state, WinState::Minimized) {
-            w.state = WinState::Floating;
+            w.state = w.pre_minimize.take().unwrap_or(WinState::Floating);
         }
         Ok(())
     }
@@ -1317,6 +1339,22 @@ mod tests {
         assert_eq!(wm.hit_test(700.0, 200.0), None);
         // Void below outputs.
         assert_eq!(wm.hit_test(2000.0, 2000.0), None);
+    }
+
+    #[test]
+    fn restoring_a_minimized_window_keeps_fullscreen() {
+        let wm = WindowManager::new(screen());
+        let id = wm.open("tahta", "Tahta", Rect::new(0.0, 0.0, 100.0, 100.0));
+        wm.fullscreen(id, Rect::new(0.0, 0.0, 1440.0, 900.0)).unwrap();
+        wm.minimize(id).unwrap();
+        wm.focus(id).unwrap();
+        assert_eq!(wm.get(id).unwrap().state, WinState::Fullscreen);
+        // After leaving fullscreen a later minimize/restore floats.
+        wm.unfullscreen(id).unwrap();
+        assert_eq!(wm.get(id).unwrap().state, WinState::Floating);
+        wm.minimize(id).unwrap();
+        wm.focus(id).unwrap();
+        assert_eq!(wm.get(id).unwrap().state, WinState::Floating);
     }
 
     #[test]

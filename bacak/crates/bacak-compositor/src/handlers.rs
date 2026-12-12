@@ -762,6 +762,7 @@ impl XdgShellHandler for BacakState {
     fn unfullscreen_request(&mut self, surface: ToplevelSurface) {
         let Some(id) = self.window_for(surface.wl_surface()) else { return };
         let restore = self.maximize_restore.remove(&id);
+        let _ = self.wm.unfullscreen(id);
         surface.with_pending_state(|s| {
             s.states.unset(xdg_toplevel::State::Fullscreen);
             s.size = restore.map(|r| (r.w as i32, r.h as i32).into());
