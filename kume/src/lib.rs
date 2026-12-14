@@ -5,11 +5,13 @@
 //! - [`koruma`]: kritik paket koruması
 //! - [`kuyruk`]: arka planda sıralı işler, `pkexec kume-yardimci`
 //! - [`protokol`]: arayüz ↔ yardımcı satır protokolü
+//! - [`depo_izle`]: depo değişince paket listelerini yenileme denetimi
 //! - [`flatpak`], [`appstream`], [`deb822`], [`gecmis`]
 
 pub mod appstream;
 pub mod apt;
 pub mod deb822;
+pub mod depo_izle;
 pub mod flatpak;
 pub mod gecmis;
 pub mod katalog;

@@ -100,6 +100,9 @@ struct Durum {
     ara_zaman: slint::Timer,
     bildirim_zaman: slint::Timer,
     tazele_zaman: slint::Timer,
+    /// Depo değişikliği denetimi (`DEPO_DENETIM` aralıkla).
+    depo_zaman: slint::Timer,
+    depo_denetim_suruyor: bool,
     acilabilir: HashMap<String, bool>,
     /// Açılışta istenen .deb dosyası (katalog yüklenince açılır).
     acilacak_deb: Option<PathBuf>,
@@ -314,28 +317,25 @@ fn karistir<T>(v: &mut [T], tohum: u64) {
     }
 }
 
-/// Küme'nin son liste yenileme zamanının kaydı (apt liste dosyalarına
-/// sunucunun tarihini yazdığı için onların zamanı kullanılamaz).
-fn yenileme_damgasi() -> Option<PathBuf> {
-    let c = std::env::var_os("XDG_CACHE_HOME").map(PathBuf::from).or_else(|| std::env::var_os("HOME").map(|h| PathBuf::from(h).join(".cache")))?;
-    Some(c.join("kume/liste-yenileme"))
-}
+/// Depo değişikliği denetim aralığı (Küme açıkken).
+const DEPO_DENETIM: Duration = Duration::from_secs(180);
 
-/// Paket listeleri `sure` içinde Küme tarafından yenilendi mi.
-fn listeler_taze(sure: std::time::Duration) -> bool {
-    yenileme_damgasi()
-        .and_then(|y| std::fs::metadata(y).ok()?.modified().ok())
-        .and_then(|t| t.elapsed().ok())
-        .is_some_and(|g| g < sure)
-}
-
-fn listeler_yenilendi() {
-    if let Some(y) = yenileme_damgasi() {
-        if let Some(d) = y.parent() {
-            let _ = std::fs::create_dir_all(d);
-        }
-        let _ = std::fs::write(y, b"");
+/// Bu `InRelease` için yenileme zaten denendi mi; denenmediyse kaydeder.
+/// apt yeni listeyi alamazsa (ör. önbellek, imza) yerel kopya farklı kalır:
+/// aynı uzak sürüm için her denetimde yeniden `apt-get update` çalışmasın.
+fn denenmis_surum(url: &str, uzak: &[u8]) -> bool {
+    use std::hash::{Hash, Hasher};
+    static DENENEN: std::sync::Mutex<Vec<(String, u64)>> = std::sync::Mutex::new(Vec::new());
+    let mut h = std::collections::hash_map::DefaultHasher::new();
+    uzak.hash(&mut h);
+    let ozet = h.finish();
+    let mut v = DENENEN.lock().unwrap_or_else(|e| e.into_inner());
+    if v.iter().any(|(u, o)| u == url && *o == ozet) {
+        return true;
     }
+    v.retain(|(u, _)| u != url);
+    v.push((url.to_string(), ozet));
+    false
 }
 
 /// AppStream yayımlamayan depodaki uygulamaların Küme paketiyle gelen simgeleri
@@ -1296,15 +1296,51 @@ impl Durum {
         }
     }
 
-    /// Açılışta depolardan yeni paket listelerini alır (parolasız Polkit
-    /// eylemi `org.bacakos.kume.yenile`); listeler değişince katalog yeniden
-    /// yüklenir. Listeler son 10 dakikada yenilendiyse atlanır.
-    fn acilista_listeleri_yenile(&mut self) {
-        if listeler_taze(std::time::Duration::from_secs(600)) {
+    /// Dağıtım deposu değiştiyse paket listelerini yeniler (parolasız Polkit
+    /// eylemi `org.bacakos.kume.yenile`) ve katalogu yeniden yükler.
+    ///
+    /// Süreye bakılmaz: depodaki `InRelease` (birkaç KB, yetkisiz indirilir)
+    /// yereldeki kopyadan farklıysa yenilenir, aynıysa hiçbir şey yapılmaz.
+    /// Açılışta ve Küme açıkken `DEPO_DENETIM` aralıklarla çalışır; böylece
+    /// depoya yüklenen uygulama, Küme açık olsa bile birkaç dakikada rafa gelir.
+    /// Yerel `InRelease` hiç yoksa (liste hiç inmemiş) açılışta bir kez yenilenir.
+    fn depoyu_denetle(&mut self, acilis: bool) {
+        if self.depo_denetim_suruyor || !self.isler.is_empty() || self.guncelleme_suruyor {
             return;
         }
+        let kaynak = self.secimler.depo_kaynak.clone();
+        if kaynak.is_empty() {
+            return;
+        }
+        self.depo_denetim_suruyor = true;
         arka(
-            || {
+            move || -> Result<bool, String> {
+                let izlenen = kume::depo_izle::izlenenler(Path::new("/var/lib/apt/lists"), Path::new("/etc/apt"), &kaynak);
+                let gerek = if izlenen.is_empty() {
+                    acilis
+                } else {
+                    let ajan = ureq::Agent::config_builder()
+                        .timeout_global(Some(Duration::from_secs(15)))
+                        .user_agent("Kume/0.1")
+                        .build()
+                        .new_agent();
+                    let mut gerek = false;
+                    for iz in &izlenen {
+                        let uzak = match ajan.get(&iz.url).call() {
+                            Ok(mut y) => y.body_mut().with_config().limit(1024 * 1024).read_to_vec().map_err(|e| e.to_string()),
+                            Err(e) => Err(e.to_string()),
+                        };
+                        // Ağ yoksa sessizce geçilir; sonraki denetimde yeniden denenir.
+                        let Ok(uzak) = uzak else { continue };
+                        if kume::depo_izle::farkli(&iz.yerel, &uzak) && !denenmis_surum(&iz.url, &uzak) {
+                            gerek = true;
+                        }
+                    }
+                    gerek
+                };
+                if !gerek {
+                    return Ok(false);
+                }
                 let yol = kume::kuyruk::yardimci_yolu();
                 let mut c = if std::env::var_os("KUME_DENEME").is_some() {
                     let mut c = std::process::Command::new(&yol);
@@ -1317,10 +1353,7 @@ impl Durum {
                 };
                 let o = c.stdin(std::process::Stdio::null()).stderr(std::process::Stdio::null()).output();
                 match o {
-                    Ok(o) if o.status.success() => {
-                        listeler_yenilendi();
-                        Ok(())
-                    }
+                    Ok(o) if o.status.success() => Ok(true),
                     Ok(o) => Err(String::from_utf8_lossy(&o.stdout).lines().filter_map(protokol::Olay::coz).find_map(|x| match x {
                         protokol::Olay::Hata(m) => Some(m),
                         _ => None,
@@ -1328,11 +1361,14 @@ impl Durum {
                     Err(e) => Err(e.to_string()),
                 }
             },
-            |d, r| match r {
-                // Kullanıcının başlattığı bir iş sürüyorsa katalog o iş bitince yenilenir.
-                Ok(()) if d.isler.is_empty() => d.katalogu_yukle(),
-                Ok(()) => {}
-                Err(e) => eprintln!("kume: paket listeleri yenilenemedi: {e}"),
+            |d, r| {
+                d.depo_denetim_suruyor = false;
+                match r {
+                    // Kullanıcının başlattığı bir iş sürüyorsa katalog o iş bitince yenilenir.
+                    Ok(true) if d.isler.is_empty() => d.katalogu_yukle(),
+                    Ok(_) => {}
+                    Err(e) => eprintln!("kume: paket listeleri yenilenemedi: {e}"),
+                }
             },
         );
     }
@@ -1589,6 +1625,8 @@ fn main() -> Result<(), slint::PlatformError> {
             ara_zaman: slint::Timer::default(),
             bildirim_zaman: slint::Timer::default(),
             tazele_zaman: slint::Timer::default(),
+            depo_zaman: slint::Timer::default(),
+            depo_denetim_suruyor: false,
             acilabilir: HashMap::new(),
             acilacak_deb,
             guncelleme_suruyor: false,
@@ -1718,7 +1756,8 @@ fn main() -> Result<(), slint::PlatformError> {
     ile(|d| {
         d.gecmisi_goster();
         d.katalogu_yukle();
-        d.acilista_listeleri_yenile();
+        d.depoyu_denetle(true);
+        d.depo_zaman.start(slint::TimerMode::Repeated, DEPO_DENETIM, || ile(|d| d.depoyu_denetle(false)));
     });
     ui.run()
 }
