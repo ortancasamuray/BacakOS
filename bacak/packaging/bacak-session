@@ -18,14 +18,29 @@ systemctl --user is-active --quiet pipewire || \
 # gives it nothing to render into — it exits (crashes) instantly. So this
 # waits for the socket in a backgrounded subshell, which survives the `exec`
 # below since it is a separate process, not this one.
+#
+# The compositor's socket is `wayland-bacak-0`, not the default `wayland-0`,
+# and this subshell does not inherit the WAYLAND_DISPLAY the compositor sets
+# for its own children: GTK then finds no display and lxpolkit exits with
+# "cannot open display". So the socket's name is passed explicitly, and the
+# agent is restarted if it dies early (up to 5 times).
 (
-    for _ in $(seq 1 50); do
-        ls "${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"/wayland-* >/dev/null 2>&1 && break
+    calisma="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+    soket=""
+    for _ in $(seq 1 100); do
+        for s in "$calisma"/wayland-bacak-* "$calisma"/wayland-*; do
+            [ -S "$s" ] && { soket=$(basename "$s"); break; }
+        done
+        [ -n "$soket" ] && break
         sleep 0.2
     done
-    if command -v lxpolkit >/dev/null 2>&1 && ! pgrep -x lxpolkit >/dev/null 2>&1; then
-        lxpolkit &
-    fi
+    command -v lxpolkit >/dev/null 2>&1 || exit 0
+    [ -n "$soket" ] || exit 0
+    for _ in 1 2 3 4 5; do
+        pgrep -x -u "$(id -u)" lxpolkit >/dev/null 2>&1 && exit 0
+        WAYLAND_DISPLAY="$soket" GDK_BACKEND=wayland lxpolkit
+        sleep 2
+    done
 ) &
 
 exec /usr/bin/bacak-compositor "$@"
