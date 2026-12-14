@@ -10,7 +10,7 @@ use std::io::{BufRead, BufReader, Read, Write};
 use std::path::PathBuf;
 use std::process::{Child, ChildStdin, ChildStdout, Command, Stdio};
 use std::sync::{Arc, Condvar, Mutex};
-use std::time::Instant;
+use std::time::{Duration, Instant};
 
 use crate::protokol::{Asama, Komut, Olay};
 
@@ -133,9 +133,30 @@ impl Yardimci {
         let mut surec = c
             .stdin(Stdio::piped())
             .stdout(Stdio::piped())
-            .stderr(Stdio::inherit())
+            .stderr(Stdio::piped())
             .spawn()
             .map_err(|e| format!("Yetkili yardımcı başlatılamadı: {e}"))?;
+        // pkexec'in hata satırı nedeni söyler (araç yok / iptal / yetkisiz);
+        // çıkış kodu üçünde de 127'dir. Çıktı yine Küme'nin stderr'ine aktarılır.
+        let hata_metni = Arc::new(Mutex::new(String::new()));
+        {
+            let mut err = surec.stderr.take().unwrap();
+            let hata_metni = hata_metni.clone();
+            std::thread::spawn(move || {
+                let mut tampon = [0u8; 1024];
+                while let Ok(n) = err.read(&mut tampon) {
+                    if n == 0 {
+                        break;
+                    }
+                    let parca = String::from_utf8_lossy(&tampon[..n]);
+                    eprint!("{parca}");
+                    let mut h = hata_metni.lock().unwrap_or_else(|e| e.into_inner());
+                    if h.len() < 4096 {
+                        h.push_str(&parca);
+                    }
+                }
+            });
+        }
         let girdi = surec.stdin.take().unwrap();
         let mut cikti = BufReader::new(surec.stdout.take().unwrap());
         let mut satir = String::new();
@@ -144,11 +165,10 @@ impl Yardimci {
             satir.clear();
             if cikti.read_line(&mut satir).unwrap_or(0) == 0 {
                 let kod = surec.wait().ok().and_then(|s| s.code());
-                return Err(match kod {
-                    Some(126) => "Yetki verilmedi: parola sorusu iptal edildi.".into(),
-                    Some(127) => "Yetkilendirme yapılamadı (Polkit kimlik doğrulama aracı çalışmıyor olabilir).".into(),
-                    _ => "Yetkili yardımcı başlatılamadı.".into(),
-                });
+                // stderr okuyucusunun son satırı alması için kısa bekleme.
+                std::thread::sleep(Duration::from_millis(50));
+                let metin = hata_metni.lock().map(|h| h.clone()).unwrap_or_default();
+                return Err(yetki_hatasi(kod, &metin));
             }
             if Olay::coz(&satir) == Some(Olay::Hazir) {
                 break;
@@ -160,6 +180,23 @@ impl Yardimci {
     fn kapat(mut self) {
         drop(self.girdi);
         let _ = self.surec.wait();
+    }
+}
+
+/// pkexec başarısızlığının kullanıcıya iletisi. pkexec araç yokken, pencere
+/// iptal edilince ve parola yanlışken hep 127 döndürür; neden hata satırındadır
+/// (lxpolkit iptali "Request dismissed" değil "Not authorized" olarak bildirir).
+fn yetki_hatasi(kod: Option<i32>, stderr: &str) -> String {
+    if stderr.contains("No authentication agent") {
+        "Yetkilendirme yapılamadı: Polkit kimlik doğrulama aracı çalışmıyor.".into()
+    } else if kod == Some(126) || stderr.contains("dismissed") {
+        "Yetki verilmedi: parola sorusu iptal edildi.".into()
+    } else if stderr.contains("Not authorized") {
+        "Yetki verilmedi: parola sorusu iptal edildi ya da parola doğrulanamadı.".into()
+    } else if kod == Some(127) {
+        "Yetki verilmedi.".into()
+    } else {
+        "Yetkili yardımcı başlatılamadı.".into()
     }
 }
 
@@ -330,6 +367,16 @@ fn yuzde_bul(s: &str) -> Option<f32> {
 #[cfg(test)]
 mod testler {
     use super::*;
+
+    #[test]
+    fn yetki_iletileri() {
+        let e = "Error executing command as another user: ";
+        assert!(yetki_hatasi(Some(127), &format!("{e}No authentication agent found.\n")).contains("aracı çalışmıyor"));
+        assert!(yetki_hatasi(Some(127), &format!("{e}Request dismissed\n")).contains("iptal"));
+        assert!(yetki_hatasi(Some(126), "").contains("iptal"));
+        assert!(yetki_hatasi(Some(127), &format!("{e}Not authorized\n")).contains("doğrulanamadı"));
+        assert_eq!(yetki_hatasi(Some(1), ""), "Yetkili yardımcı başlatılamadı.");
+    }
 
     #[test]
     fn yuzde() {
