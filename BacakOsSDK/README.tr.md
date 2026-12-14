@@ -16,8 +16,7 @@ Ayrıca: [`sablon/`](sablon) + [`araclar/yeni-uygulama.sh`](araclar/yeni-uygulam
 (yeni uygulama iskeleti) ve [`ornekler/merhaba`](ornekler/merhaba) (her
 özelliği kullanan örnek).
 
-Lisans: **MIT OR Apache-2.0** (BacakOS'un geri kalanı GPL-3.0-or-later'dır; SDK,
-kapalı kaynak uygulamalar da kullanabilsin diye serbest lisanslıdır).
+Lisans: **GPL-3.0-or-later** (BacakOS'un geri kalanıyla aynı).
 
 ## Hızlı başlangıç
 

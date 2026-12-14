@@ -16,8 +16,7 @@ Plus: [`sablon/`](sablon) + [`araclar/yeni-uygulama.sh`](araclar/yeni-uygulama.s
 (new-app skeleton) and [`ornekler/merhaba`](ornekler/merhaba) (an example using
 every feature).
 
-Licence: **MIT OR Apache-2.0** (the rest of BacakOS is GPL-3.0-or-later; the SDK
-is permissive so closed-source applications can use it too).
+Licence: **GPL-3.0-or-later** (same as the rest of BacakOS).
 
 ## Quick start
 
