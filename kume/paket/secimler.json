@@ -233,6 +233,13 @@
         "ozet": "Belge, hesap tablosu ve sunum düzenleyici"
       },
       {
+        "paket": "ulak",
+        "ad": "Ulak",
+        "kategori": "internet",
+        "ozet": "Grafik arayüzlü SSH istemcisi: terminal, SFTP, sunucu izleme",
+        "anahtarlar": ["ssh", "sftp", "terminal", "sunucu", "uzak"]
+      },
+      {
         "paket": "nextcloud-office-nextcloudoffice",
         "ad": "Nextcloud Office",
         "kategori": "ofis",

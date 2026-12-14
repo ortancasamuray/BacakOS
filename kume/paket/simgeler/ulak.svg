@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <!-- Arka plan gradyanı -->
+    <linearGradient id="bg" x1="0" y1="0" x2="256" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0%"   stop-color="#1c2040"/>
+      <stop offset="100%" stop-color="#080b18"/>
+    </linearGradient>
+
+    <!-- Sol halka rengi (parlak cyan) — userSpaceOnUse ile tuval koordinatlarında gradient -->
+    <linearGradient id="g1" x1="128" y1="82" x2="128" y2="174" gradientUnits="userSpaceOnUse">
+      <stop offset="0%"   stop-color="#80f6ff"/>
+      <stop offset="40%"  stop-color="#00d8f0"/>
+      <stop offset="100%" stop-color="#005f70"/>
+    </linearGradient>
+
+    <!-- Sağ halka rengi (biraz daha koyu ton) -->
+    <linearGradient id="g2" x1="128" y1="82" x2="128" y2="174" gradientUnits="userSpaceOnUse">
+      <stop offset="0%"   stop-color="#60eeff"/>
+      <stop offset="40%"  stop-color="#00bcd4"/>
+      <stop offset="100%" stop-color="#004e60"/>
+    </linearGradient>
+
+    <!-- Parlama filtresi -->
+    <filter id="glow" x="-45%" y="-45%" width="190%" height="190%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- İç içe geçiş için kırpma: üst yarı (y < 128) -->
+    <clipPath id="up">
+      <rect x="0" y="0"   width="256" height="128"/>
+    </clipPath>
+    <!-- İç içe geçiş için kırpma: alt yarı (y ≥ 128) -->
+    <clipPath id="dn">
+      <rect x="0" y="128" width="256" height="128"/>
+    </clipPath>
+  </defs>
+
+  <!-- ── Arka plan ─────────────────────────────────────────────────── -->
+  <rect width="256" height="256" rx="52" ry="52" fill="url(#bg)"/>
+  <rect x="2" y="2" width="252" height="252" rx="51" ry="51"
+        fill="none" stroke="#1e2448" stroke-width="1.5"/>
+
+  <!--
+    HALKALAR
+    Halka 1 (sol):  cx=93  cy=128  rx=72  ry=32  rotate(-32  93 128)
+    Halka 2 (sağ):  cx=163 cy=128  rx=72  ry=32  rotate( 32 163 128)
+
+    Her halka 3 katman:
+      1) Gölge çizgisi — 26 px koyu, derinlik/kenar efekti
+      2) Renkli çizgi  — 18 px gradient, glow ile
+      3) Işıltı çizgisi — 6 px beyaz, %18 opaklık, 3D boru görünümü
+
+    İç içe geçiş katmanlaması (arkadan öne):
+      A) Halka 2 tam (arka)
+      B) Halka 1 tam (orta — Halka 2'nin önünde)
+      C) Halka 2'nin ALT yarısı tekrar (ön — Halka 1'in alt kısmının önünde)
+    Bu sıralama: üst örtüşme bölgesinde Halka 1, alt bölgede Halka 2 öndedir.
+  -->
+
+  <!-- ═══ KATMAN A: Halka 2 tam (arka) ═══ -->
+  <ellipse cx="163" cy="128" rx="72" ry="32"
+           transform="rotate(32 163 128)"
+           fill="none" stroke="#04070f" stroke-width="26"/>
+  <ellipse cx="163" cy="128" rx="72" ry="32"
+           transform="rotate(32 163 128)"
+           fill="none" stroke="url(#g2)" stroke-width="18"
+           filter="url(#glow)"/>
+  <ellipse cx="163" cy="128" rx="72" ry="32"
+           transform="rotate(32 163 128)"
+           fill="none" stroke="white" stroke-width="6" opacity="0.17"/>
+
+  <!-- ═══ KATMAN B: Halka 1 tam (orta) ═══ -->
+  <ellipse cx="93" cy="128" rx="72" ry="32"
+           transform="rotate(-32 93 128)"
+           fill="none" stroke="#04070f" stroke-width="26"/>
+  <ellipse cx="93" cy="128" rx="72" ry="32"
+           transform="rotate(-32 93 128)"
+           fill="none" stroke="url(#g1)" stroke-width="18"
+           filter="url(#glow)"/>
+  <ellipse cx="93" cy="128" rx="72" ry="32"
+           transform="rotate(-32 93 128)"
+           fill="none" stroke="white" stroke-width="6" opacity="0.17"/>
+
+  <!-- ═══ KATMAN C: Halka 2 alt yarısı (ön) ═══ -->
+  <ellipse cx="163" cy="128" rx="72" ry="32"
+           transform="rotate(32 163 128)"
+           fill="none" stroke="#04070f" stroke-width="26"
+           clip-path="url(#dn)"/>
+  <ellipse cx="163" cy="128" rx="72" ry="32"
+           transform="rotate(32 163 128)"
+           fill="none" stroke="url(#g2)" stroke-width="18"
+           clip-path="url(#dn)" filter="url(#glow)"/>
+  <ellipse cx="163" cy="128" rx="72" ry="32"
+           transform="rotate(32 163 128)"
+           fill="none" stroke="white" stroke-width="6" opacity="0.17"
+           clip-path="url(#dn)"/>
+</svg>

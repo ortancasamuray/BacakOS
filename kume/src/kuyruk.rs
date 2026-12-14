@@ -111,25 +111,23 @@ struct Yardimci {
 }
 
 impl Yardimci {
-    /// `yerel`: tek bir yerel .deb için ayrı, yetkisi tutulmayan yardımcı
-    /// (`--yerel`, Polkit eylemi org.bacakos.kume.yerel).
-    fn baslat(yerel: bool) -> Result<Yardimci, String> {
+    /// Kip: `None` ortak yardımcı (org.bacakos.kume.yonet); `Some("--yerel")`
+    /// tek bir yerel .deb için yetkisi tutulmayan yardımcı
+    /// (org.bacakos.kume.yerel); `Some("--yenile")` yalnız paket listelerini
+    /// yenileyen, etkin oturumda parolasız yardımcı (org.bacakos.kume.yenile).
+    fn baslat(kip: Option<&str>) -> Result<Yardimci, String> {
         let yol = yardimci_yolu();
         // KUME_DENEME=1: yetkisiz deneme kipi (apt-get -s ile sahte ilerleme).
         let deneme = std::env::var_os("KUME_DENEME").is_some();
         let mut c = if deneme {
             let mut c = Command::new(&yol);
-            if yerel {
-                c.arg("--yerel");
-            }
+            c.args(kip);
             c.arg("--deneme");
             c
         } else {
             let mut c = Command::new("pkexec");
             c.arg(&yol);
-            if yerel {
-                c.arg("--yerel");
-            }
+            c.args(kip);
             c
         };
         let mut surec = c
@@ -224,14 +222,22 @@ fn apt_isi(ortak: &mut Option<Yardimci>, is: &Is, k: &Komut, olay: &impl Fn(Kuyr
     // Yerel .deb her seferinde ayrı yetki ister; ortak yardımcı kullanılmaz.
     if matches!(k, Komut::Deb(_)) {
         olay(KuyrukOlayi::Ilerleme { no: is.no, asama: Asama::Hazirlaniyor, yuzde: 0.0, hiz: 0.0, metin: "Yetki bekleniyor".into() });
-        let mut tek = Some(Yardimci::baslat(true)?);
+        let mut tek = Some(Yardimci::baslat(Some("--yerel"))?);
         let sonuc = komut_calistir(&mut tek, is, k, olay);
+        tek.take().map(Yardimci::kapat);
+        return sonuc;
+    }
+    // Liste yenileme parola istemez: ortak yardımcı yoksa ayrı, parolasız
+    // `--yenile` yardımcısı (komutu kendisi çalıştırır, stdin okumaz).
+    if matches!(k, Komut::Yenile) && ortak.is_none() {
+        let mut tek = Some(Yardimci::baslat(Some("--yenile"))?);
+        let sonuc = olaylari_oku(&mut tek, is, olay);
         tek.take().map(Yardimci::kapat);
         return sonuc;
     }
     if ortak.is_none() {
         olay(KuyrukOlayi::Ilerleme { no: is.no, asama: Asama::Hazirlaniyor, yuzde: 0.0, hiz: 0.0, metin: "Yetki bekleniyor".into() });
-        *ortak = Some(Yardimci::baslat(false)?);
+        *ortak = Some(Yardimci::baslat(None)?);
     }
     komut_calistir(ortak, is, k, olay)
 }
@@ -242,6 +248,12 @@ fn komut_calistir(yardimci: &mut Option<Yardimci>, is: &Is, k: &Komut, olay: &im
         yardimci.take().map(Yardimci::kapat);
         return Err("Yetkili yardımcıya ulaşılamadı.".into());
     }
+    olaylari_oku(yardimci, is, olay)
+}
+
+/// Yardımcının ilerleme satırlarını iş bitene dek okur.
+fn olaylari_oku(yardimci: &mut Option<Yardimci>, is: &Is, olay: &impl Fn(KuyrukOlayi)) -> Result<(), String> {
+    let y = yardimci.as_mut().unwrap();
     let mut hiz = HizOlcer { son: None, hiz: 0.0 };
     let mut satir = String::new();
     loop {
