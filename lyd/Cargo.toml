@@ -1,0 +1,40 @@
+[package]
+name = "lyd"
+version = "0.1.0"
+edition = "2021"
+description = "Lazer Yansıtma Düellosu: dokunmatik tahtalar için iki kişilik ayna ve açı oyunu"
+license = "MIT OR Apache-2.0"
+
+[[bin]]
+name = "lyd"
+path = "src/main.rs"
+
+[dependencies]
+winit = "0.30"
+softbuffer = "0.4"
+tiny-skia = "0.11"
+fontdue = "0.9"
+fastrand = "2"
+rodio = { version = "0.20", default-features = false }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+
+[package.metadata.deb]
+revision = "3"
+maintainer = "Bacak Desktop Project <bilgi@anadolupanteri.org.tr>"
+copyright  = "2026, Bacak Desktop Project"
+section    = "games"
+priority   = "optional"
+extended-description = "BacakOS için iki kişilik geometri oyunu. Etkileşimli tahtada sol yarı 1. oyuncuya, sağ yarı 2. oyuncuya ayrılır; oyuncular aynalarını parmaklarıyla döndürüp lazerlerini karşıdaki kristale yansıtır. Gelme ve yansıma açıları, yüzey normali ve iletki canlı gösterilir."
+depends    = "$auto, libwayland-client0, libxkbcommon0, fonts-dejavu-core, pipewire-alsa | libasound2-plugins"
+suggests   = "espeak-ng"
+assets = [
+    ["target/release/lyd", "usr/bin/", "755"],
+    ["desktop/lyd.desktop", "usr/share/applications/", "644"],
+    ["icons/hicolor/scalable/apps/lyd.svg", "usr/share/icons/hicolor/scalable/apps/", "644"],
+    ["assets/ses/*.wav", "usr/share/lyd/ses/", "644"],
+]
