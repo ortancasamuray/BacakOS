@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Uzay Gemisi
+Name[tr]=Uzay Gemisi
+GenericName=Koordinat Savaşı
+GenericName[tr]=Koordinat Savaşı
+Comment=İki kişilik, dokunmatik tahta için kartezyen koordinat düzlemi oyunu
+Comment[tr]=İki kişilik, dokunmatik tahta için kartezyen koordinat düzlemi oyunu
+Exec=uzaygemisi
+Icon=uzaygemisi
+Categories=Game;Education;Math;
+Keywords=koordinat;kartezyen;düzlem;eksen;bölge;simetri;öteleme;analitik geometri;matematik;uzay;oyun;tahta;
+StartupNotify=true
+StartupWMClass=uzaygemisi
