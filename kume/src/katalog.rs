@@ -112,6 +112,19 @@ pub struct EkUygulama {
     pub anahtarlar: Vec<String>,
 }
 
+/// Dağıtım deposundaki uygulama olmayan paketler: hata ayıklama, geliştirme,
+/// kitaplık, eklenti ve secimler.json'daki "haric" listesi (`*` ile biten önek).
+fn uygulama_degil(ad: &str, haric: &[String]) -> bool {
+    ad.ends_with("-dbgsym")
+        || ad.ends_with("-dev")
+        || ad.ends_with("-dbg")
+        || ad.starts_with("lib")
+        || haric.iter().any(|h| match h.strip_suffix('*') {
+            Some(on) => ad.starts_with(on),
+            None => ad == h,
+        })
+}
+
 /// Katalogdaki bir uygulama ya da (AppStream kaydı olmayan) paket.
 #[derive(Clone, Debug, Default)]
 pub struct Uygulama {
@@ -348,9 +361,21 @@ impl Katalog {
     /// Elle yazılmış depo uygulamalarını ekler; depoda (ya da kurulu) olanların
     /// sırasını verilen düzende döndürür. AppStream kaydı olan paket yeniden
     /// eklenmez, var olan kaydı kullanılır.
-    pub fn ek_uygulamalar(&mut self, ek: &[EkUygulama]) -> Vec<usize> {
+    pub fn ek_uygulamalar(&mut self, ek: &[EkUygulama], kaynak: &str, haric: &[String]) -> Vec<usize> {
         let mut sira = Vec::new();
-        for e in ek {
+        // secimler.json'da yazılmamış, depoya sonradan eklenmiş paketler de rafta
+        // görünsün: listedeki her ad (uygulama olmayanlar hariç) varsayılanlarla eklenir.
+        let mut tum: Vec<EkUygulama> = ek.to_vec();
+        if !kaynak.is_empty() {
+            let bilinen: HashSet<&str> = ek.iter().map(|e| e.paket.as_str()).collect();
+            for ad in deb822::listedeki_adlar("/var/lib/apt/lists", &deb822::yerel_mimari(), kaynak) {
+                if bilinen.contains(ad.as_str()) || uygulama_degil(&ad, haric) {
+                    continue;
+                }
+                tum.push(EkUygulama { paket: ad, ..Default::default() });
+            }
+        }
+        for e in &tum {
             if let Some(&i) = self.paket_uygulama.get(&e.paket) {
                 sira.push(i);
                 continue;
@@ -365,7 +390,9 @@ impl Katalog {
             if !e.ozet.is_empty() {
                 u.ozet = e.ozet.clone();
             }
-            u.kategori = e.kategori;
+            if e.kategori.is_some() {
+                u.kategori = e.kategori;
+            }
             let simge = if e.simge.is_empty() { e.paket.clone() } else { e.simge.clone() };
             if simge.starts_with('/') {
                 u.simge_yerel = Some(PathBuf::from(simge));

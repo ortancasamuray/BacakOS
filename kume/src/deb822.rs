@@ -155,6 +155,32 @@ pub fn depo_paketleri(dizin: &str, mimari: &str) -> HashMap<String, Paket> {
     m
 }
 
+/// Adında `icerir` geçen apt listelerindeki (yerel mimari) paket adları,
+/// sıralı ve tekil. Dağıtım deposunun tüm paketlerini bulmak için.
+pub fn listedeki_adlar(dizin: &str, mimari: &str, icerir: &str) -> Vec<String> {
+    let ek = format!("_binary-{mimari}_Packages");
+    let mut adlar = std::collections::BTreeSet::new();
+    let Ok(rd) = std::fs::read_dir(dizin) else { return Vec::new() };
+    for y in rd.flatten().map(|e| e.path()) {
+        let Some(n) = y.file_name().and_then(|n| n.to_str()) else { continue };
+        if !n.contains(icerir) || !(n.ends_with(&ek) || n.ends_with(&(ek.clone() + ".gz"))) {
+            continue;
+        }
+        let Ok(dosya) = std::fs::File::open(&y) else { continue };
+        let ekle = |p: Paket| {
+            if !p.ad.is_empty() {
+                adlar.insert(p.ad);
+            }
+        };
+        if n.ends_with(".gz") {
+            oku(flate2::read::GzDecoder::new(dosya), ekle);
+        } else {
+            oku(dosya, ekle);
+        }
+    }
+    adlar.into_iter().collect()
+}
+
 /// dpkg veritabanında kurulu paketler: ad → kayıt.
 pub fn kurulu_paketler(yol: &str) -> HashMap<String, Paket> {
     let mut m = HashMap::new();

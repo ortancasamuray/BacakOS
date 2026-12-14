@@ -48,6 +48,14 @@
   "depo": {
     "ad": "Anadolu Panteri",
     "aciklama": "BacakOS deposundan, tahtalar ve okullar için",
+    "kaynak": "anadolupanteri",
+    "haric": [
+      "bacak-cli", "bacak-compositor", "bacak-desktop-defaults", "bacak-display-manager",
+      "bacak-grub-theme", "bacak-guncel", "bacak-icons", "bacak-plymouth-theme", "bacak-plugin-*",
+      "bacak-epub", "bacak-pdf", "bacak-resim", "bacakonay", "bacakos",
+      "eta-touchdrv", "kargu", "kume", "kur", "meb-sertifika", "ocs-url",
+      "takip-agent", "apdashboard", "xfdashboard", "xfce4-control-panel", "uzakel-daemon", "uzakyonetim-ajan", "uzakyonetim-sunucu", "yzsunucu"
+    ],
     "uygulamalar": [
       {
         "paket": "tahta",
@@ -138,6 +146,34 @@
         ]
       },
       {
+        "paket": "cto",
+        "ad": "Çarpım Dövüşü",
+        "kategori": "egitim",
+        "ozet": "İki kişilik çarpım tablosu dövüş oyunu",
+        "anahtarlar": ["çarpım tablosu", "matematik", "oyun"]
+      },
+      {
+        "paket": "lyd",
+        "ad": "Lazer Düellosu",
+        "kategori": "egitim",
+        "ozet": "İki kişilik ayna ve yansıma açısı oyunu",
+        "anahtarlar": ["lazer", "yansıma", "açı", "fizik", "oyun"]
+      },
+      {
+        "paket": "pdo",
+        "ad": "Pisagor Köprüsü",
+        "kategori": "egitim",
+        "ozet": "İki kişilik Pisagor bağıntısı köprü yarışı",
+        "anahtarlar": ["pisagor", "üçgen", "matematik", "oyun"]
+      },
+      {
+        "paket": "alansavunmasi",
+        "ad": "Alan Savunması",
+        "kategori": "egitim",
+        "ozet": "İki kişilik alan ve çevre kale oyunu",
+        "anahtarlar": ["alan", "çevre", "matematik", "oyun"]
+      },
+      {
         "paket": "bacakonay-ayar",
         "ad": "Bacak Onay",
         "kategori": "sistem",
@@ -174,6 +210,13 @@
         "ad": "ONLYOFFICE",
         "kategori": "ofis",
         "ozet": "Belge, hesap tablosu ve sunum düzenleyici"
+      },
+      {
+        "paket": "nextcloud-office-nextcloudoffice",
+        "ad": "Nextcloud Office",
+        "kategori": "ofis",
+        "ozet": "Belge, hesap tablosu, sunum ve PDF düzenleyici",
+        "anahtarlar": ["nextcloud", "ofis", "pdf"]
       },
       {
         "paket": "blender",
@@ -259,7 +302,7 @@
         "ad": "Sapan",
         "kategori": "sistem",
         "ozet": "Uygulama başlatıcı",
-        "simge": "/usr/share/icon/sapan.png"
+        "simge": "sapan"
       }
     ]
   }

@@ -66,6 +66,9 @@ struct Secimler {
     depo_ad: String,
     depo_alt: String,
     depo: Vec<EkUygulama>,
+    /// apt liste dosyası adında geçen parça (depodaki tüm paketler için).
+    depo_kaynak: String,
+    depo_haric: Vec<String>,
 }
 
 struct Modeller {
@@ -197,6 +200,10 @@ impl Durum {
             if let Some(i) = bacak_sdk::simge::bul(s, 128).and_then(|y| medya::yerel(&y)) {
                 return Some(i);
             }
+            // Temada yoksa (paket kurulu değil): Küme ile gelen simge.
+            if let Some(i) = yedek_simge(s).and_then(|y| medya::yerel(&y)) {
+                return Some(i);
+            }
         }
         if let Some(url) = &u.simge_uzak {
             if let Some(i) = medya::uzak(url) {
@@ -307,6 +314,40 @@ fn karistir<T>(v: &mut [T], tohum: u64) {
     }
 }
 
+/// Küme'nin son liste yenileme zamanının kaydı (apt liste dosyalarına
+/// sunucunun tarihini yazdığı için onların zamanı kullanılamaz).
+fn yenileme_damgasi() -> Option<PathBuf> {
+    let c = std::env::var_os("XDG_CACHE_HOME").map(PathBuf::from).or_else(|| std::env::var_os("HOME").map(|h| PathBuf::from(h).join(".cache")))?;
+    Some(c.join("kume/liste-yenileme"))
+}
+
+/// Paket listeleri `sure` içinde Küme tarafından yenilendi mi.
+fn listeler_taze(sure: std::time::Duration) -> bool {
+    yenileme_damgasi()
+        .and_then(|y| std::fs::metadata(y).ok()?.modified().ok())
+        .and_then(|t| t.elapsed().ok())
+        .is_some_and(|g| g < sure)
+}
+
+fn listeler_yenilendi() {
+    if let Some(y) = yenileme_damgasi() {
+        if let Some(d) = y.parent() {
+            let _ = std::fs::create_dir_all(d);
+        }
+        let _ = std::fs::write(y, b"");
+    }
+}
+
+/// AppStream yayımlamayan depodaki uygulamaların Küme paketiyle gelen simgeleri
+/// (`/usr/share/kume/simgeler/<ad>.svg|png`): uygulama kurulmadan da görünsün.
+fn yedek_simge(ad: &str) -> Option<PathBuf> {
+    if ad.is_empty() || ad.contains('/') {
+        return None;
+    }
+    let dizinler = [PathBuf::from("/usr/share/kume/simgeler"), PathBuf::from(concat!(env!("CARGO_MANIFEST_DIR"), "/paket/simgeler"))];
+    dizinler.iter().flat_map(|d| ["svg", "png"].map(|u| d.join(format!("{ad}.{u}")))).find(|y| y.is_file())
+}
+
 fn secimleri_oku() -> Secimler {
     let mut yollar = Vec::new();
     if let Some(c) = std::env::var_os("XDG_CONFIG_HOME").map(PathBuf::from).or_else(|| std::env::var_os("HOME").map(|h| PathBuf::from(h).join(".config"))) {
@@ -336,7 +377,10 @@ fn secimleri_oku() -> Secimler {
                     .collect()
             })
             .unwrap_or_default();
-        return Secimler { editor: liste("editor"), dokunmatik: liste("dokunmatik"), egitim: liste("egitim"), depo_ad: metin(d, "ad"), depo_alt: metin(d, "aciklama"), depo };
+        return Secimler { editor: liste("editor"), dokunmatik: liste("dokunmatik"), egitim: liste("egitim"), depo_ad: metin(d, "ad"), depo_alt: metin(d, "aciklama"), depo,
+            depo_kaynak: metin(d, "kaynak"),
+            depo_haric: d["haric"].as_array().map(|a| a.iter().filter_map(|x| x.as_str().map(str::to_string)).collect()).unwrap_or_default(),
+        };
     }
     Secimler::default()
 }
@@ -362,8 +406,13 @@ impl Durum {
     }
 
     fn raf(&mut self, baslik: &str, alt: &str, siralar: Vec<usize>) -> Option<Raf> {
+        self.raf_sinirli(baslik, alt, siralar, 18)
+    }
+
+    /// `sinir` kart en çok; dağıtım deposu rafı sınırsızdır (sonradan eklenenler sonda kalır).
+    fn raf_sinirli(&mut self, baslik: &str, alt: &str, siralar: Vec<usize>, sinir: usize) -> Option<Raf> {
         let mut gorulen = std::collections::HashSet::new();
-        let siralar: Vec<usize> = siralar.into_iter().filter(|i| gorulen.insert(*i)).take(18).collect();
+        let siralar: Vec<usize> = siralar.into_iter().filter(|i| gorulen.insert(*i)).take(sinir).collect();
         if siralar.len() < 3 {
             return None;
         }
@@ -403,7 +452,7 @@ impl Durum {
         let mut raflar = Vec::new();
         if !self.secimler.depo_ad.is_empty() {
             let (ad, alt) = (self.secimler.depo_ad.clone(), self.secimler.depo_alt.clone());
-            raflar.extend(self.raf(&ad, &alt, self.depo_sira.clone()));
+            raflar.extend(self.raf_sinirli(&ad, &alt, self.depo_sira.clone(), usize::MAX));
         }
         let editor: Vec<usize> = self.secimler.editor.clone().iter().filter_map(|id| self.kimlikten(id)).collect();
         raflar.extend(self.raf("Editörün Seçimi", "Ekibimizin önerdikleri", editor));
@@ -1247,6 +1296,47 @@ impl Durum {
         }
     }
 
+    /// Açılışta depolardan yeni paket listelerini alır (parolasız Polkit
+    /// eylemi `org.bacakos.kume.yenile`); listeler değişince katalog yeniden
+    /// yüklenir. Listeler son 10 dakikada yenilendiyse atlanır.
+    fn acilista_listeleri_yenile(&mut self) {
+        if listeler_taze(std::time::Duration::from_secs(600)) {
+            return;
+        }
+        arka(
+            || {
+                let yol = kume::kuyruk::yardimci_yolu();
+                let mut c = if std::env::var_os("KUME_DENEME").is_some() {
+                    let mut c = std::process::Command::new(&yol);
+                    c.args(["--yenile", "--deneme"]);
+                    c
+                } else {
+                    let mut c = std::process::Command::new("pkexec");
+                    c.arg(&yol).arg("--yenile");
+                    c
+                };
+                let o = c.stdin(std::process::Stdio::null()).stderr(std::process::Stdio::null()).output();
+                match o {
+                    Ok(o) if o.status.success() => {
+                        listeler_yenilendi();
+                        Ok(())
+                    }
+                    Ok(o) => Err(String::from_utf8_lossy(&o.stdout).lines().filter_map(protokol::Olay::coz).find_map(|x| match x {
+                        protokol::Olay::Hata(m) => Some(m),
+                        _ => None,
+                    }).unwrap_or_else(|| format!("çıkış kodu {:?}", o.status.code()))),
+                    Err(e) => Err(e.to_string()),
+                }
+            },
+            |d, r| match r {
+                // Kullanıcının başlattığı bir iş sürüyorsa katalog o iş bitince yenilenir.
+                Ok(()) if d.isler.is_empty() => d.katalogu_yukle(),
+                Ok(()) => {}
+                Err(e) => eprintln!("kume: paket listeleri yenilenemedi: {e}"),
+            },
+        );
+    }
+
     /// Kurulu paketleri (ve kuyruk boşsa güncellemeleri) yeniden okur.
     fn durumu_yenile(&mut self, katalog_da: bool) {
         let bos = self.isler.is_empty();
@@ -1320,10 +1410,11 @@ impl Durum {
             }
         }
         let ek = self.secimler.depo.clone();
+        let (kaynak, haric) = (self.secimler.depo_kaynak.clone(), self.secimler.depo_haric.clone());
         arka(
             move || {
                 let mut k = Katalog::yukle();
-                let sira = k.ek_uygulamalar(&ek);
+                let sira = k.ek_uygulamalar(&ek, &kaynak, &haric);
                 (k, sira)
             },
             |d, (k, sira)| {
@@ -1627,6 +1718,7 @@ fn main() -> Result<(), slint::PlatformError> {
     ile(|d| {
         d.gecmisi_goster();
         d.katalogu_yukle();
+        d.acilista_listeleri_yenile();
     });
     ui.run()
 }

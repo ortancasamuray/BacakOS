@@ -4,6 +4,10 @@
 //! yalnız `apt-get`'i sabit seçeneklerle çağırır ve ilerlemeyi stdout'a
 //! yazar. Temel sistem paketlerini kaldıracak planları çalıştırmaz.
 //!
+//! `--yenile`: yalnız paket listelerini yeniler (`apt-get update`) ve çıkar.
+//! Ayrı Polkit eylemiyle (`org.bacakos.kume.yenile`) etkin oturumda parolasız
+//! başlatılır; Küme açılışta depolardaki yeni paketleri bununla alır.
+//!
 //! `--deneme`: yetkisiz deneme kipi; `apt-get -s` planından sahte ilerleme üretir.
 //!
 //! `--yerel`: yerel `.deb` kipi. Ayrı Polkit eylemiyle (`org.bacakos.kume.yerel`,
@@ -31,6 +35,7 @@ fn yaz(o: Olay) {
 fn main() {
     let deneme = std::env::args().any(|a| a == "--deneme");
     let yerel = std::env::args().nth(1).as_deref() == Some("--yerel");
+    let yenile = std::env::args().nth(1).as_deref() == Some("--yenile");
     if !deneme && unsafe { libc::geteuid() } != 0 {
         eprintln!("kume-yardimci: kök yetkisi gerekiyor (pkexec ile çalıştırın)");
         std::process::exit(1);
@@ -38,6 +43,15 @@ fn main() {
     // pkexec ortamı temizler; yine de PATH'i sabitle.
     std::env::set_var("PATH", "/usr/sbin:/usr/bin:/sbin:/bin");
     yaz(Olay::Hazir);
+    if yenile {
+        // stdin okunmaz: bu kip başka hiçbir komutu çalıştıramaz.
+        let r = calistir(&Komut::Yenile, deneme);
+        yaz(match &r {
+            Ok(()) => Olay::Bitti,
+            Err(e) => Olay::Hata(e.clone()),
+        });
+        std::process::exit(if r.is_ok() { 0 } else { 1 });
+    }
     let stdin = std::io::stdin();
     for satir in stdin.lock().lines() {
         let Ok(satir) = satir else { break };
