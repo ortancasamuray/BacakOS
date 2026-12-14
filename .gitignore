@@ -37,3 +37,12 @@ turan/vmrun/overlay.qcow2
 turan/vmrun/diag.log
 turan/vmrun/host.log
 turan/vmrun/serial.log
+
+# Oyunlar ayrı git depoları (Forgejo os/<oyun>, GitHub ortancasamuray/<oyun>)
+/cto/
+/lyd/
+/pdo/
+/alansavunmasi/
+/pizza/
+/uzaygemisi/
+/terazibuyucu/
