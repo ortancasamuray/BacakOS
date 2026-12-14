@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Pisagor Köprüsü
+Name[tr]=Pisagor Köprüsü
+GenericName=Pisagor yarışı
+GenericName[tr]=Pisagor yarışı
+Comment=İki kişilik, dokunmatik tahta için dik üçgen ve Pisagor bağıntısı yarışı
+Comment[tr]=İki kişilik, dokunmatik tahta için dik üçgen ve Pisagor bağıntısı yarışı
+Exec=pdo
+Icon=pdo
+Categories=Game;Education;Math;
+Keywords=pisagor;dik üçgen;hipotenüs;karekök;geometri;matematik;köprü;yarış;oyun;tahta;
+StartupNotify=true
+StartupWMClass=pdo

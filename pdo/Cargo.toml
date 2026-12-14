@@ -1,0 +1,40 @@
+[package]
+name = "pdo"
+version = "0.1.0"
+edition = "2021"
+description = "Pisagor Köprüsü: dokunmatik tahtalar için iki kişilik Pisagor yarışı"
+license = "MIT OR Apache-2.0"
+
+[[bin]]
+name = "pdo"
+path = "src/main.rs"
+
+[dependencies]
+winit = "0.30"
+softbuffer = "0.4"
+tiny-skia = "0.11"
+fontdue = "0.9"
+fastrand = "2"
+rodio = { version = "0.20", default-features = false }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+
+[package.metadata.deb]
+revision = "1"
+maintainer = "Bacak Desktop Project <bilgi@anadolupanteri.org.tr>"
+copyright  = "2026, Bacak Desktop Project"
+section    = "games"
+priority   = "optional"
+extended-description = "BacakOS için iki kişilik matematik yarışı. Etkileşimli tahtada ekran ikiye bölünür; her oyuncu aracını uçurumdan uçuruma geçirmek için dik üçgenin eksik kenarına uyan çelik kirişi seçer. Kısa kiriş yetişmez, uzun kiriş kırılır; hızlı ve hatasız geçişler turbo açar. Kolay, Orta (ters soru) ve Usta (köklü ifadeler) modları ile kare alanları ipucu vardır."
+depends    = "$auto, libwayland-client0, libxkbcommon0, fonts-dejavu-core, pipewire-alsa | libasound2-plugins"
+suggests   = "espeak-ng"
+assets = [
+    ["target/release/pdo", "usr/bin/", "755"],
+    ["desktop/pdo.desktop", "usr/share/applications/", "644"],
+    ["icons/hicolor/scalable/apps/pdo.svg", "usr/share/icons/hicolor/scalable/apps/", "644"],
+    ["assets/ses/*.wav", "usr/share/pdo/ses/", "644"],
+]
