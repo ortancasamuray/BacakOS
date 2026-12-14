@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Alan Savunması
+Name[tr]=Alan Savunması
+GenericName=Kale İnşası
+GenericName[tr]=Kale İnşası
+Comment=İki kişilik, dokunmatik tahta için alan, çevre ve kale savaşı oyunu
+Comment[tr]=İki kişilik, dokunmatik tahta için alan, çevre ve kale savaşı oyunu
+Exec=alansavunmasi
+Icon=alansavunmasi
+Categories=Game;Education;Math;
+Keywords=alan;çevre;dikdörtgen;kare;birim kare;üçgen;geometri;matematik;kale;oyun;tahta;
+StartupNotify=true
+StartupWMClass=alansavunmasi
