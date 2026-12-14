@@ -1,0 +1,40 @@
+[package]
+name = "terazibuyucu"
+version = "0.1.0"
+edition = "2021"
+description = "Terazi Büyücüsü: dokunmatik tahtalar için iki kişilik denklem dengesi oyunu"
+license = "MIT OR Apache-2.0"
+
+[[bin]]
+name = "terazibuyucu"
+path = "src/main.rs"
+
+[dependencies]
+winit = "0.30"
+softbuffer = "0.4"
+tiny-skia = "0.11"
+fontdue = "0.9"
+fastrand = "2"
+rodio = { version = "0.20", default-features = false }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+
+[package.metadata.deb]
+revision = "3"
+maintainer = "Bacak Desktop Project <bilgi@anadolupanteri.org.tr>"
+copyright  = "2026, Bacak Desktop Project"
+section    = "games"
+priority   = "optional"
+extended-description = "BacakOS için iki kişilik birinci dereceden denklem oyunu. Etkileşimli tahtada ekran ikiye bölünür; her oyuncunun kendi iki kefeli terazisi vardır: x kutuları, 1 birimlik taşlar ve -1 çeken balonlar. Oyuncu her iki kefeye aynı işlemi uygulayan düğmelerle (-1, -2, -3, -x, +1, +2, +3, ÷2, ÷3) x kutusunu yalnız bırakır; terazi hamle sırasında eğilip yeniden dengeye gelir. Çözüm +100 puan; olmayan ağırlığı çıkarmak ya da eşit bölünmeyeni bölmek geçersizdir ve 1 saniye bekletir. Kolay (tek adımlı), Orta (iki adımlı) ve Usta (iki tarafta x) modları; 90 ya da 120 saniyelik maçlar."
+depends    = "$auto, libwayland-client0, libxkbcommon0, fonts-dejavu-core, pipewire-alsa | libasound2-plugins"
+suggests   = "espeak-ng"
+assets = [
+    ["target/release/terazibuyucu", "usr/bin/", "755"],
+    ["desktop/terazibuyucu.desktop", "usr/share/applications/", "644"],
+    ["icons/hicolor/scalable/apps/terazibuyucu.svg", "usr/share/icons/hicolor/scalable/apps/", "644"],
+    ["assets/ses/*.wav", "usr/share/terazibuyucu/ses/", "644"],
+]
