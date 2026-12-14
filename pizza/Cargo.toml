@@ -1,0 +1,40 @@
+[package]
+name = "pizza"
+version = "0.1.0"
+edition = "2021"
+description = "Pizza / İksir Ustası: dokunmatik tahtalar için iki kişilik kesirler oyunu"
+license = "MIT OR Apache-2.0"
+
+[[bin]]
+name = "pizza"
+path = "src/main.rs"
+
+[dependencies]
+winit = "0.30"
+softbuffer = "0.4"
+tiny-skia = "0.11"
+fontdue = "0.9"
+fastrand = "2"
+rodio = { version = "0.20", default-features = false }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+
+[package.metadata.deb]
+revision = "4"
+maintainer = "Bacak Desktop Project <bilgi@anadolupanteri.org.tr>"
+copyright  = "2026, Bacak Desktop Project"
+section    = "games"
+priority   = "optional"
+extended-description = "BacakOS için iki kişilik kesirler oyunu. Etkileşimli tahtada ekran ikiye bölünür; her oyuncu müşterinin istediği kesri (3/4 pizza, 1/2 + 1/4 iksir) kendi tepsisinde paydayı seçip dilimleri doldurarak hazırlar ve servis eder. Denk kesirler kabul edilir; üst üste 3 doğru servis Usta Şef modunu (1,5 kat puan) açar, yanlış servis 1,5 saniye bekletir. Kolay (basit kesirler), Orta (denk kesirler) ve Usta (toplama, bileşik kesirler) modları; pizza ya da iksir teması; 90 ya da 120 saniyelik maçlar."
+depends    = "$auto, libwayland-client0, libxkbcommon0, fonts-dejavu-core, pipewire-alsa | libasound2-plugins"
+suggests   = "espeak-ng"
+assets = [
+    ["target/release/pizza", "usr/bin/", "755"],
+    ["desktop/pizza.desktop", "usr/share/applications/", "644"],
+    ["icons/hicolor/scalable/apps/pizza.svg", "usr/share/icons/hicolor/scalable/apps/", "644"],
+    ["assets/ses/*.wav", "usr/share/pizza/ses/", "644"],
+]
