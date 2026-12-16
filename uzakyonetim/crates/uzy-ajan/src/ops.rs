@@ -35,7 +35,7 @@ impl PendingTotp {
     }
 }
 
-struct Passwd {
+pub(crate) struct Passwd {
     name: String,
     uid: u32,
     gecos: String,
@@ -80,7 +80,7 @@ fn admin_members() -> Vec<String> {
 /// desk: otherwise whoever controls the server could remove an admin's second
 /// factor, or replace it with a secret it knows (it sees the enrollment QR
 /// and can confirm the code itself). Same line as account deletion.
-fn not_admin(user: &str) -> Result<(), String> {
+pub(crate) fn not_admin(user: &str) -> Result<(), String> {
     if admin_members().iter().any(|m| m == user) {
         return Err(format!(
             "{user} bu makinede yönetici; Bacak Onay kaydını panelden değil, kendi masaüstünden \
@@ -90,7 +90,7 @@ fn not_admin(user: &str) -> Result<(), String> {
     Ok(())
 }
 
-fn human_user(name: &str) -> Result<Passwd, String> {
+pub(crate) fn human_user(name: &str) -> Result<Passwd, String> {
     if !valid_username(name) {
         return Err(format!("geçersiz kullanıcı adı: {name}"));
     }
@@ -221,6 +221,72 @@ pub async fn delete_account(pending: &PendingTotp, user: &str) -> Result<Payload
     Ok(Payload::Tamam)
 }
 
+/// Bilgisayarın adını değiştirir (systemd-hostnamed) ve `/etc/hosts`'taki
+/// `127.0.1.1` satırını yeni ada çevirir (yoksa ekler), ki `sudo` gibi
+/// araçlar adı çözebilsin.
+pub async fn set_hostname(new: &str) -> Result<Payload, String> {
+    if !uzy_proto::valid_hostname(new) {
+        return Err("geçersiz bilgisayar adı".into());
+    }
+    let old = hostname();
+    run("hostnamectl", &["set-hostname", "--", new], None).await?;
+    let hosts = std::fs::read_to_string("/etc/hosts").unwrap_or_default();
+    let updated = hosts_with(&hosts, &old, new);
+    if updated != hosts {
+        if let Err(e) = write_hosts(&updated) {
+            log::warn!("/etc/hosts güncellenemedi: {e}");
+        }
+    }
+    log::info!("bilgisayar adı değişti: {old} → {new}");
+    Ok(Payload::Tamam)
+}
+
+fn hosts_with(hosts: &str, old: &str, new: &str) -> String {
+    let mut found = false;
+    let mut out: Vec<String> = hosts
+        .lines()
+        .map(|l| {
+            let mut f = l.split_whitespace();
+            if f.next() != Some("127.0.1.1") {
+                return l.to_string();
+            }
+            found = true;
+            let names: Vec<&str> = f.take_while(|w| !w.starts_with('#')).collect();
+            let mut keep: Vec<String> = vec![new.to_string()];
+            for n in names {
+                // Eski ad ve onun alan adlı biçimi (eski.yerel) çıkar.
+                let base = n.split('.').next().unwrap_or(n);
+                if !base.eq_ignore_ascii_case(old) && !n.eq_ignore_ascii_case(new) {
+                    keep.push(n.to_string());
+                }
+            }
+            format!("127.0.1.1\t{}", keep.join(" "))
+        })
+        .collect();
+    if !found {
+        out.push(format!("127.0.1.1\t{new}"));
+    }
+    let mut s = out.join("\n");
+    s.push('\n');
+    s
+}
+
+fn write_hosts(body: &str) -> std::io::Result<()> {
+    use std::io::Write;
+    use std::os::unix::fs::OpenOptionsExt;
+    let tmp = "/etc/.hosts.uzakyonetim.tmp";
+    let r = (|| {
+        let mut f = std::fs::OpenOptions::new().write(true).create(true).truncate(true).mode(0o644).open(tmp)?;
+        f.write_all(body.as_bytes())?;
+        f.sync_all()?;
+        std::fs::rename(tmp, "/etc/hosts")
+    })();
+    if r.is_err() {
+        let _ = std::fs::remove_file(tmp);
+    }
+    r
+}
+
 fn hostname() -> String {
     std::fs::read_to_string("/etc/hostname").map(|s| s.trim().to_string()).unwrap_or_else(|_| "bacakos".into())
 }
@@ -274,6 +340,17 @@ pub fn totp_remove(user: &str) -> Result<Payload, String> {
 
 #[cfg(test)]
 mod tests {
+
+    #[test]
+    fn hosts_dosyasi_yeni_ada_gecer() {
+        let h = "127.0.0.1\tlocalhost\n127.0.1.1\teski eski.okul diger\n::1 localhost ip6-localhost\n";
+        assert_eq!(
+            hosts_with(h, "eski", "yeni"),
+            "127.0.0.1\tlocalhost\n127.0.1.1\tyeni diger\n::1 localhost ip6-localhost\n"
+        );
+        assert_eq!(hosts_with("127.0.0.1 localhost\n", "eski", "yeni"), "127.0.0.1 localhost\n127.0.1.1\tyeni\n");
+    }
+
     use super::*;
 
     /// A line break in the password must be refused before any command

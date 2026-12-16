@@ -17,6 +17,7 @@ mod ca;
 mod db;
 mod files;
 mod gateway;
+mod pins;
 mod web;
 
 #[cfg(test)]

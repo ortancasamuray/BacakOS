@@ -45,6 +45,7 @@
     <strong>Uzak Yönetim</strong>
     <nav>
       <button data-sekme="makineler" class="sekme etkin">Makineler</button>
+      <button data-sekme="pinler" class="sekme">Giriş PIN'leri</button>
       <button data-sekme="kargu" class="sekme">Kargu <span id="kargu-sayac" class="rozet onem-kritik" hidden></span></button>
       <button data-sekme="denetim" class="sekme">Denetim kaydı</button>
       <button data-sekme="ayarlar" class="sekme">Ayarlar</button>
@@ -58,6 +59,12 @@
   <section id="sekme-makineler" class="icerik">
     <p id="bos-filo" class="soluk" hidden>Henüz makine yok. "+ Makine ekle" ile bir katılım kodu oluşturun.</p>
     <div id="izgara" class="izgara"></div>
+  </section>
+
+  <section id="sekme-pinler" class="icerik" hidden>
+    <p class="soluk kucuk">Öğretmenlerin Turan giriş ekranında (Öğretmen → PIN ile Giriş) kullandığı PIN'ler. Burada tanımlanan PIN filodaki bütün makinelerde geçerlidir; her giriş hangi öğretmenin PIN'iyle ve hangi makinede yapıldığıyla birlikte kaydedilir (90 gün).</p>
+    <p id="pin-not" class="soluk"></p>
+    <div id="pin-icerik"><p class="soluk">Yükleniyor…</p></div>
   </section>
 
   <section id="sekme-kargu" class="icerik" hidden>

@@ -43,7 +43,14 @@ pub enum AgentMsg {
     /// "degerlendirme":…}`), at most [`KARGU_BATCH`] per frame. Only while
     /// the machine's Kargu runs with `calisma_kipi = istemci`.
     KarguOlaylar { liste: Vec<serde_json::Value> },
+    /// Turan PIN giriş günlüğünden yeni satırlar, en çok [`PIN_LOG_BATCH`].
+    /// Yalnız [`ServerMsg::Ayarlar`]'da `giris_pin` bildiren sunucuya ve
+    /// yerel politika `giris_pin` açıkken gönderilir.
+    PinGirisleri { liste: Vec<PinGiris> },
 }
+
+/// Bir çerçevedeki en çok PIN giriş satırı.
+pub const PIN_LOG_BATCH: usize = 200;
 
 /// Most Kargu records in one frame.
 pub const KARGU_BATCH: usize = 100;
@@ -94,11 +101,19 @@ pub struct Policy {
     pub hesap_silme: bool,
     pub bacakonay: bool,
     pub ekran_izleme: bool,
+    /// Filonun Turan giriş PIN'leri (öğretmen PIN'leri) bu makinede geçerli
+    /// olabilir. Bu alanı göndermeyen eski ajanlar PIN komutunu tanımaz → `false`.
+    #[serde(default)]
+    pub giris_pin: bool,
+    /// Panelden bilgisayarın adı (hostname) değiştirilebilir. Eski ajanlar
+    /// bu komutu tanımaz → `false`.
+    #[serde(default)]
+    pub bilgisayar_adi: bool,
 }
 
 impl Default for Policy {
     fn default() -> Self {
-        Policy { hesap_acma: true, hesap_silme: true, bacakonay: true, ekran_izleme: true }
+        Policy { hesap_acma: true, hesap_silme: true, bacakonay: true, ekran_izleme: true, giris_pin: true, bilgisayar_adi: true }
     }
 }
 
@@ -129,6 +144,14 @@ pub enum ServerMsg {
         ekran_araligi_sn: u32,
         #[serde(default)]
         kargu: bool,
+        /// Bu sunucu [`AgentMsg::PinGirisleri`] kabul eder.
+        #[serde(default)]
+        giris_pin: bool,
+        /// Sunucudaki bu makinenin en yeni PIN girişi (Unix sn): ajan bundan
+        /// eski satırları yeniden göndermez. Yalnız bağlantının ilk
+        /// `Ayarlar`'ında; sonrakilerde `None`.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        pin_imleci: Option<u64>,
     },
     Komut { id: u64, komut: Command },
 }
@@ -161,6 +184,75 @@ pub enum Command {
     KarguSorgu { sorgu: String },
     /// One of [`KARGU_ACTIONS`] on `hedef` (pid, USB bus id, file path…).
     KarguEylem { eylem: String, hedef: String },
+    /// Filonun bütün giriş PIN'leri (yalnız özetleri). Ajan makinedeki PIN
+    /// deposunu bu listeyle **değiştirir**: sunucu tek kaynaktır, silinen PIN
+    /// makineden de kalkar. Yalnız `politika.giris_pin` bildiren ajana gider.
+    PinEsitle { liste: Vec<PinKaydi> },
+    /// Bilgisayarın adını (hostname) değiştir; `/etc/hosts` da güncellenir.
+    BilgisayarAdi { ad: String },
+}
+
+/// Filoda en çok giriş PIN'i.
+pub const PIN_MAX_ENTRIES: usize = 500;
+/// PIN uzunluğu (rakam). Turan ve masaüstündeki kişisel PIN ile aynı.
+pub const PIN_LEN: std::ops::RangeInclusive<usize> = 6..=8;
+
+/// PIN: 6–8 rakam.
+pub fn valid_pin(pin: &str) -> bool {
+    PIN_LEN.contains(&pin.len()) && pin.bytes().all(|b| b.is_ascii_digit())
+}
+
+/// Bilgisayar adı (RFC 1123 tek etiket): 1–63 karakter, İngilizce harf, rakam
+/// ve `-`; `-` ile başlamaz/bitmez, yalnız rakamdan oluşmaz.
+pub fn valid_hostname(s: &str) -> bool {
+    (1..=63).contains(&s.len())
+        && s.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'-')
+        && !s.starts_with('-')
+        && !s.ends_with('-')
+        && !s.bytes().all(|b| b.is_ascii_digit())
+}
+
+/// Öğretmen adı: boş değil, en çok 64 karakter, kontrol karakteri yok.
+pub fn valid_teacher_name(name: &str) -> bool {
+    let n = name.trim();
+    !n.is_empty() && n.chars().count() <= 64 && !n.chars().any(char::is_control)
+}
+
+/// Filonun bir giriş PIN'i. `ozet`: `v1:<tur>:<tuz hex>:<özet hex>` (tuzlu,
+/// yinelenmiş SHA-256); PIN'in kendisi sunucuda da makinede de saklanmaz.
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+pub struct PinKaydi {
+    pub id: String,
+    /// Öğretmenin adı.
+    pub ad: String,
+    /// PIN'in açtığı yerel hesap (her makinede bu adla).
+    pub kullanici: String,
+    pub ozet: String,
+    pub olusturma: u64,
+    pub degisiklik: u64,
+}
+
+/// Bir makinede uygulanamayan PIN ve nedeni (hesap yok, yönetici…).
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+pub struct PinAtlanan {
+    pub id: String,
+    pub neden: String,
+}
+
+/// Turan'ın PIN giriş günlüğünden bir satır.
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+pub struct PinGiris {
+    pub zaman: u64,
+    pub kullanici: String,
+    /// Öğretmen PIN'inin kimliği, `kisisel` (hesabın kendi PIN'i) ya da boş
+    /// (tutmayan deneme).
+    #[serde(default)]
+    pub pin: String,
+    /// Öğretmenin adı (tutmayan denemede boş).
+    #[serde(default)]
+    pub ad: String,
+    /// `basarili` | `yanlis` | `kilitli`
+    pub sonuc: String,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -172,6 +264,8 @@ pub enum Payload {
     Kullanicilar { liste: Vec<UserInfo> },
     OtpUri { uri: String },
     Ekran(Screenshot),
+    /// [`Command::PinEsitle`]'nin sonucu.
+    PinDurum { uygulanan: u32, atlanan: Vec<PinAtlanan> },
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
@@ -247,13 +341,15 @@ mod tests {
         // Agents before account deletion don't send `hesap_silme`.
         let p: Policy = serde_json::from_str(r#"{"hesap_acma":false,"bacakonay":true,"ekran_izleme":true}"#).unwrap();
         assert!(!p.hesap_acma && p.hesap_silme);
+        // ...nor `giris_pin`: such an agent can't take PIN commands.
+        assert!(!p.giris_pin);
     }
 
     #[test]
     fn older_peers_without_kargu() {
         // Server before Kargu: no `kargu` in Ayarlar → agent must not send Kargu frames.
         let m: ServerMsg = serde_json::from_str(r#"{"tur":"ayarlar","ekran_araligi_sn":60}"#).unwrap();
-        assert!(matches!(m, ServerMsg::Ayarlar { kargu: false, .. }));
+        assert!(matches!(m, ServerMsg::Ayarlar { kargu: false, giris_pin: false, pin_imleci: None, .. }));
         // Agent before Kargu: Hello without the field.
         let h: Hello = serde_json::from_str(
             r#"{"protokol":1,"makine_adi":"a","isletim_sistemi":"b","ajan_surumu":"c",
@@ -261,6 +357,24 @@ mod tests {
         )
         .unwrap();
         assert!(h.kargu.is_none());
+    }
+
+    #[test]
+    fn hostnames() {
+        for ok in ["bacakos", "BacakOS", "tahta-12", "a", "lab01-sinif3"] {
+            assert!(valid_hostname(ok), "{ok}");
+        }
+        for bad in ["", "-a", "a-", "tahta 1", "tahta.okul", "ş", "123", &"a".repeat(64)] {
+            assert!(!valid_hostname(bad), "{bad}");
+        }
+    }
+
+    #[test]
+    fn pins_and_names() {
+        assert!(valid_pin("123456") && valid_pin("12345678"));
+        assert!(!valid_pin("12345") && !valid_pin("123456789") && !valid_pin("12345a") && !valid_pin(""));
+        assert!(valid_teacher_name("Ayşe Yılmaz"));
+        assert!(!valid_teacher_name("  ") && !valid_teacher_name("a\nb") && !valid_teacher_name(&"x".repeat(65)));
     }
 
     #[tokio::test]

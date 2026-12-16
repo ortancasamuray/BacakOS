@@ -21,7 +21,9 @@ use rustls::{RootCertStore, ServerConfig};
 use tokio::net::TcpListener;
 use tokio::sync::{mpsc, oneshot, Notify};
 use tokio_rustls::TlsAcceptor;
-use uzy_proto::{read_frame, read_frame_max, write_frame, AgentMsg, Command, Payload, ServerMsg, KARGU_BATCH, MAX_FIRST_FRAME};
+use uzy_proto::{
+    read_frame, read_frame_max, write_frame, AgentMsg, Command, Payload, ServerMsg, KARGU_BATCH, MAX_FIRST_FRAME, PIN_LOG_BATCH,
+};
 
 use crate::ca::fingerprint_der;
 use crate::files;
@@ -76,7 +78,9 @@ impl Agents {
     pub async fn broadcast_settings(&self, interval: u32) {
         let txs: Vec<_> = self.map.lock().unwrap().values().map(|c| c.tx.clone()).collect();
         for tx in txs {
-            let _ = tx.send(ServerMsg::Ayarlar { ekran_araligi_sn: interval, kargu: true }).await;
+            let _ = tx
+                .send(ServerMsg::Ayarlar { ekran_araligi_sn: interval, kargu: true, giris_pin: true, pin_imleci: None })
+                .await;
         }
     }
 
@@ -252,15 +256,25 @@ where
     // Settings now and every 45 s (doubles as a NAT keepalive).
     let ka_app = app.clone();
     let ka_tx = tx.clone();
+    let ka_id = id.clone();
     let keepalive = tokio::spawn(async move {
+        // Yalnız ilk Ayarlar PIN günlüğü imlecini taşır.
+        let mut cursor = Some(ka_app.db.pin_imleci(&ka_id).unwrap_or(0));
         loop {
             let interval = ka_app.db.screenshot_interval();
-            if ka_tx.send(ServerMsg::Ayarlar { ekran_araligi_sn: interval, kargu: true }).await.is_err() {
+            let msg = ServerMsg::Ayarlar { ekran_araligi_sn: interval, kargu: true, giris_pin: true, pin_imleci: cursor.take() };
+            if ka_tx.send(msg).await.is_err() {
                 break;
             }
             tokio::time::sleep(Duration::from_secs(45)).await;
         }
     });
+    // Filonun giriş PIN'leri bağlanan makineye (çevrimdışıyken değişmiş olabilir).
+    // Hiç PIN yoksa ve makine daha önce eşitlenmemişse gönderilecek bir şey yok.
+    if crate::pins::supported(&app, &id) && (!app.db.pins().is_empty() || app.db.pin_sync(&id).is_some()) {
+        let (app, id) = (app.clone(), id.clone());
+        tokio::spawn(async move { crate::pins::push_one(&app, &id).await });
+    }
 
     let result = loop {
         let read = tokio::select! {
@@ -295,6 +309,14 @@ where
                 app.db.set_kargu(&id, bilgi.as_ref());
             }
             AgentMsg::KarguOlaylar { liste } if liste.len() > KARGU_BATCH => break Err("protokol ihlali".to_string()),
+            AgentMsg::PinGirisleri { liste } if liste.len() > PIN_LOG_BATCH => break Err("protokol ihlali".to_string()),
+            AgentMsg::PinGirisleri { liste } => {
+                if crate::pins::supported(&app, &id) {
+                    app.db.pin_girisleri_ekle(&id, &liste);
+                } else {
+                    log::warn!("{id}: giriş PIN'i desteklemeyen makineden gelen PIN girişleri atıldı");
+                }
+            }
             // Only from a machine whose Kargu says it is a client, and still in the fleet.
             AgentMsg::KarguOlaylar { liste } => match app.db.kargu(&id) {
                 Some(k) if k.client() => {

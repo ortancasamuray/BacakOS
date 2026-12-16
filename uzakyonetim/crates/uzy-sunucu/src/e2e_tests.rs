@@ -350,3 +350,74 @@ async fn removing_a_machine_removes_its_screens() {
     assert!(gateway::store_screenshot(&f.app, "00000000000000aa", &shot).is_err());
     assert!(!dir.exists());
 }
+
+/// Filonun PIN'leri: bağlanan makineye tam liste gider, sonucu saklanır;
+/// makinenin PIN girişleri sunucuda filo geneline eklenir ve ilk Ayarlar
+/// bir sonraki bağlantıda imleci taşır.
+#[tokio::test]
+async fn fleet_pins_reach_a_connecting_machine_and_logins_come_back() {
+    let f = start().await;
+    let (key, csr_pem) = csr();
+    let jeton = token(&f.app);
+    let ServerMsg::KayitTamam { sertifika_pem, ca_pem, makine_id } = enroll(&f, &f.app.ca_fp, &jeton, &csr_pem).await.unwrap()
+    else {
+        panic!("kayıt reddedildi")
+    };
+    let k = uzy_proto::PinKaydi {
+        id: crate::pins::new_id(),
+        ad: "Ayşe".into(),
+        kullanici: "ogretmen".into(),
+        ozet: crate::pins::hash_pin("135790"),
+        olusturma: 1,
+        degisiklik: 1,
+    };
+    f.app.db.pin_put(&k).unwrap();
+
+    let key_pem = key.serialize_pem();
+    let connect = || ajan_tls::connect_mtls(&f.addr, ca_pem.as_bytes(), sertifika_pem.as_bytes(), key_pem.as_bytes());
+    let mut c = connect().await.unwrap();
+    write_frame(&mut c, &hello()).await.unwrap();
+    let ServerMsg::Ayarlar { giris_pin: true, pin_imleci: Some(0), .. } = read_frame(&mut c).await.unwrap().unwrap() else {
+        panic!("ilk Ayarlar PIN desteğini ve imleci taşımalı")
+    };
+    let ServerMsg::Komut { id: req, komut: Command::PinEsitle { liste } } = read_frame(&mut c).await.unwrap().unwrap() else {
+        panic!("bağlanan makineye PIN listesi gitmeli")
+    };
+    assert_eq!(liste, vec![k.clone()]);
+    let atlanan = vec![uzy_proto::PinAtlanan { id: "x".into(), neden: "yok".into() }];
+    write_frame(&mut c, &AgentMsg::Yanit { id: req, sonuc: Ok(Payload::PinDurum { uygulanan: 1, atlanan }) }).await.unwrap();
+    let now = db::now() as u64;
+    let giris = uzy_proto::PinGiris {
+        zaman: now,
+        kullanici: "ogretmen".into(),
+        pin: k.id.clone(),
+        ad: "Ayşe".into(),
+        sonuc: "basarili".into(),
+    };
+    // Aynı satır iki kez gelse de bir kez saklanır.
+    write_frame(&mut c, &AgentMsg::PinGirisleri { liste: vec![giris.clone(), giris.clone()] }).await.unwrap();
+    for _ in 0..100 {
+        if f.app.db.pin_sync(&makine_id).is_some() && !f.app.db.pin_girisleri(None, 10).is_empty() {
+            break;
+        }
+        tokio::time::sleep(Duration::from_millis(20)).await;
+    }
+    let s = f.app.db.pin_sync(&makine_id).expect("eşitleme kaydı");
+    assert_eq!(s.uygulanan, 1);
+    let g = f.app.db.pin_girisleri(Some(&k.id), 10);
+    assert_eq!(g.len(), 1);
+    assert_eq!(g[0].makine_ad, "lab-01");
+    drop(c);
+
+    // Yeniden bağlanınca imleç sunucudaki son girişten başlar.
+    for _ in 0..100 {
+        if !f.app.agents.online(&makine_id) {
+            break;
+        }
+        tokio::time::sleep(Duration::from_millis(20)).await;
+    }
+    let mut c = connect().await.unwrap();
+    write_frame(&mut c, &hello()).await.unwrap();
+    let ServerMsg::Ayarlar { pin_imleci, .. } = read_frame(&mut c).await.unwrap().unwrap() else { panic!() };
+    assert_eq!(pin_imleci, Some(now));
+}

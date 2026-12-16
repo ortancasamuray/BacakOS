@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-//! Machine endpoints: list, screenshots, accounts (create/delete), Bacak Onay, revoke.
+//! Machine endpoints: list, screenshots, accounts (create/delete), Bacak Onay,
+//! Turan login PINs (teacher PINs), revoke.
 //! Every state change is written to the audit log.
 
 use std::sync::Arc;
@@ -34,6 +35,11 @@ pub fn routes() -> Router<Arc<App>> {
         .route("/api/makineler/{id}/bacakonay/onayla", post(totp_confirm))
         .route("/api/makineler/{id}/bacakonay/kaldir", post(totp_remove))
         .route("/api/makineler/{id}/iptal", post(revoke))
+        .route("/api/makineler/{id}/ad", post(rename))
+        .route("/api/pinler", get(pins))
+        .route("/api/pinler/kaydet", post(pin_save))
+        .route("/api/pinler/sil", post(pin_remove))
+        .route("/api/pinler/esitle", post(pin_sync_now))
         .route("/api/kargu/olaylar", get(kargu_events))
         .route("/api/kargu/ozet", get(kargu_summary))
         .route("/api/makineler/{id}/kargu/sorgu/{sorgu}", get(kargu_query))
@@ -241,6 +247,28 @@ async fn totp_remove(State(app): State<Arc<App>>, admin: Admin, Path(id): Path<S
     Ok(Json(json!({ "tamam": true })))
 }
 
+#[derive(Deserialize)]
+struct RenameReq {
+    ad: String,
+}
+
+/// Bilgisayarın adını (hostname) makinede değiştirir; panelde de hemen görünür.
+async fn rename(State(app): State<Arc<App>>, admin: Admin, Path(id): Path<String>, Json(req): Json<RenameReq>) -> ApiResult {
+    check_id(&id)?;
+    let new = req.ad.trim().to_string();
+    if !uzy_proto::valid_hostname(&new) {
+        return Err(bad("bilgisayar adı 1–63 karakter olmalı: İngilizce harf, rakam ve '-'; '-' ile başlayıp bitemez, Türkçe harf, boşluk ve nokta olmaz"));
+    }
+    let m = app.db.machines().into_iter().find(|m| m.id == id && !m.iptal).ok_or(bad("makine bulunamadı"))?;
+    if m.politika.get("bilgisayar_adi").and_then(|v| v.as_bool()) != Some(true) {
+        return Err(bad("bu makine ad değiştirmeyi desteklemiyor (eski ajan ya da yerel politika kapalı)"));
+    }
+    let detail = format!("{} → {new}", m.ad.chars().take(64).collect::<String>());
+    call(&app, &admin.name, &id, "ad_degistir", &detail, Command::BilgisayarAdi { ad: new.clone() }).await?;
+    app.db.rename(&id, &new);
+    Ok(Json(json!({ "tamam": true, "ad": new })))
+}
+
 async fn revoke(State(app): State<Arc<App>>, admin: Admin, Path(id): Path<String>) -> ApiResult {
     check_id(&id)?;
     if !app.db.revoke(&id) {
@@ -327,4 +355,156 @@ async fn kargu_action(State(app): State<Arc<App>>, admin: Admin, Path(id): Path<
         Payload::Kargu { veri } => Ok(Json(json!({ "mesaj": veri.get("mesaj").cloned().unwrap_or_default() }))),
         _ => Err(bad("beklenmeyen yanıt")),
     }
+}
+
+// ---- Turan giriş PIN'leri (filo) ----------------------------------------------
+
+/// PIN'ler, makinelerdeki durum ve filo genelinde son PIN girişleri.
+async fn pins(State(app): State<Arc<App>>, _a: Admin) -> ApiResult {
+    let liste: Vec<_> = app
+        .db
+        .pins()
+        .into_iter()
+        .map(|k| {
+            let son = app.db.pin_girisleri(Some(&k.id), 1).into_iter().next();
+            json!({
+                "id": k.id, "ad": k.ad, "kullanici": k.kullanici,
+                "olusturma": k.olusturma, "degisiklik": k.degisiklik,
+                "son_kullanim": son.map(|g| json!({ "zaman": g.zaman, "makine": g.makine_ad })),
+            })
+        })
+        .collect();
+    let makineler: Vec<_> = app
+        .db
+        .machines()
+        .into_iter()
+        .filter(|m| !m.iptal)
+        .map(|m| {
+            json!({
+                "id": m.id, "ad": m.ad, "cevrimici": app.agents.online(&m.id),
+                "destek": crate::pins::supported(&app, &m.id),
+                "esitleme": app.db.pin_sync(&m.id),
+            })
+        })
+        .collect();
+    Ok(Json(json!({ "liste": liste, "makineler": makineler, "gecmis": app.db.pin_girisleri(None, 200) })))
+}
+
+fn check_pin_id(id: &str) -> Result<(), ApiError> {
+    if id.len() == 16 && id.bytes().all(|b| b.is_ascii_hexdigit()) {
+        Ok(())
+    } else {
+        Err(bad("geçersiz PIN kimliği"))
+    }
+}
+
+#[derive(Deserialize)]
+struct PinReq {
+    #[serde(default)]
+    id: Option<String>,
+    ad: String,
+    kullanici: String,
+    #[serde(default)]
+    pin: Option<String>,
+}
+
+/// Değişiklik kaydedilir, sonra çevrimiçi makinelere dağıtılır (yanıt
+/// dağıtımı beklemez; durum PIN listesinde görünür).
+async fn pin_save(State(app): State<Arc<App>>, admin: Admin, Json(req): Json<PinReq>) -> ApiResult {
+    check_user(&req.kullanici)?;
+    let pin_id = req.id.filter(|i| !i.is_empty());
+    if let Some(i) = &pin_id {
+        check_pin_id(i)?;
+    }
+    let ad = req.ad.trim().to_string();
+    if !uzy_proto::valid_teacher_name(&ad) {
+        return Err(bad("öğretmen adı 1–64 karakter olmalı"));
+    }
+    let pin = req.pin.filter(|p| !p.is_empty()).map(zeroize::Zeroizing::new);
+    if let Some(p) = &pin {
+        if !uzy_proto::valid_pin(p) {
+            return Err(bad("PIN 6–8 rakam olmalı"));
+        }
+    }
+    let all = app.db.pins();
+    let old = match &pin_id {
+        Some(i) => Some(all.iter().find(|k| &k.id == i).cloned().ok_or(bad("PIN bulunamadı (silinmiş olabilir)"))?),
+        None => None,
+    };
+    if old.is_none() && pin.is_none() {
+        return Err(bad("yeni öğretmen için PIN gerekli"));
+    }
+    if old.is_none() && all.len() >= uzy_proto::PIN_MAX_ENTRIES {
+        return Err(bad(format!("filoda en çok {} giriş PIN'i olabilir", uzy_proto::PIN_MAX_ENTRIES)));
+    }
+    let others: Vec<_> = all.iter().filter(|k| Some(&k.id) != pin_id.as_ref() && k.kullanici == req.kullanici).cloned().collect();
+    if others.iter().any(|k| k.ad == ad) {
+        return Err(bad(format!("{} hesabında \"{ad}\" adlı bir PIN zaten var", req.kullanici)));
+    }
+    // PIN değişmeden hesap değişirse de yeni hesaptakilerle çakışmamalı.
+    let ozet = match (&pin, &old) {
+        (Some(p), _) => {
+            let p = p.clone();
+            let others = others.clone();
+            // Özetleme ve karşılaştırma CPU işi (100 000 tur): çalışanı tıkamasın.
+            tokio::task::spawn_blocking(move || {
+                if others.iter().any(|k| crate::pins::verify(&k.ozet, &p)) {
+                    Err("bu PIN bu hesapta başka bir öğretmende kullanılıyor; başka bir PIN seçin")
+                } else {
+                    Ok(crate::pins::hash_pin(&p))
+                }
+            })
+            .await
+            .map_err(|e| bad(e.to_string()))?
+            .map_err(bad)?
+        }
+        (None, Some(o)) => {
+            if o.kullanici != req.kullanici && others.iter().any(|k| k.ozet == o.ozet) {
+                return Err(bad("bu PIN yeni hesapta başka bir öğretmende kullanılıyor"));
+            }
+            o.ozet.clone()
+        }
+        (None, None) => unreachable!(),
+    };
+    let t = crate::db::now() as u64;
+    let k = uzy_proto::PinKaydi {
+        id: pin_id.clone().unwrap_or_else(crate::pins::new_id),
+        ad: ad.clone(),
+        kullanici: req.kullanici.clone(),
+        ozet,
+        olusturma: old.as_ref().map(|o| o.olusturma).unwrap_or(t),
+        degisiklik: t,
+    };
+    app.db.pin_put(&k).map_err(bad)?;
+    // Denetim kaydına PIN değil, yalnız kim/hangi hesap ve PIN'in değişip değişmediği.
+    let (action, detail) = match &old {
+        None => ("pin_ekle", format!("{ad} → {}", req.kullanici)),
+        Some(_) => ("pin_degistir", format!("{ad} → {}{}", req.kullanici, if pin.is_some() { " (yeni PIN)" } else { "" })),
+    };
+    app.db.audit(&admin.name, "filo", action, &detail.chars().take(200).collect::<String>(), "tamam");
+    let a = app.clone();
+    tokio::spawn(async move { crate::pins::push_all(&a).await });
+    Ok(Json(json!({ "tamam": true, "id": k.id })))
+}
+
+#[derive(Deserialize)]
+struct PinRemoveReq {
+    id: String,
+}
+
+async fn pin_remove(State(app): State<Arc<App>>, admin: Admin, Json(req): Json<PinRemoveReq>) -> ApiResult {
+    check_pin_id(&req.id)?;
+    let ad = app.db.pins().into_iter().find(|k| k.id == req.id).map(|k| format!("{} → {}", k.ad, k.kullanici));
+    let Some(ad) = ad else { return Err(bad("PIN bulunamadı (silinmiş olabilir)")) };
+    app.db.pin_delete(&req.id);
+    app.db.audit(&admin.name, "filo", "pin_sil", &ad, "tamam");
+    let a = app.clone();
+    tokio::spawn(async move { crate::pins::push_all(&a).await });
+    Ok(Json(json!({ "tamam": true })))
+}
+
+/// Elle "şimdi eşitle": dağıtımın bitmesini bekler.
+async fn pin_sync_now(State(app): State<Arc<App>>, _a: Admin) -> ApiResult {
+    crate::pins::push_all(&app).await;
+    Ok(Json(json!({ "tamam": true })))
 }

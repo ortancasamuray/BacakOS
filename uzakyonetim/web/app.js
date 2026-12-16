@@ -123,7 +123,8 @@ $("cikis").addEventListener("click", async () => {
 
 document.querySelectorAll(".sekme").forEach((b) => b.addEventListener("click", () => {
   document.querySelectorAll(".sekme").forEach((x) => x.classList.toggle("etkin", x === b));
-  for (const s of ["makineler", "kargu", "denetim", "ayarlar"]) $(`sekme-${s}`).hidden = s !== b.dataset.sekme;
+  for (const s of ["makineler", "pinler", "kargu", "denetim", "ayarlar"]) $(`sekme-${s}`).hidden = s !== b.dataset.sekme;
+  if (b.dataset.sekme === "pinler") loadPins();
   if (b.dataset.sekme === "kargu") loadKargu();
   if (b.dataset.sekme === "denetim") loadAudit();
   if (b.dataset.sekme === "ayarlar") { loadSettings(); loadAdmins(); }
@@ -150,6 +151,38 @@ async function loadMachines() {
 function screenImg(m, cls = "ekran") {
   if (!m.son_ekran) return el("div", { class: cls }, "Görüntü yok");
   return el("img", { class: cls, alt: `${m.ad} ekranı`, src: `/api/makineler/${m.id}/ekran?t=${m.son_ekran}` });
+}
+
+const canRename = (m) => m.cevrimici && !m.iptal && m.politika?.bilgisayar_adi === true;
+
+/** Rename the computer (hostname) on the machine itself. */
+function openRename(m) {
+  const err = el("p", { class: "hata" });
+  const input = el("input", { name: "ad", required: true, maxlength: 63, value: m.ad, pattern: "[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?", autocomplete: "off" });
+  const form = el("form", { class: "kart" },
+    el("label", {}, "Yeni bilgisayar adı", input),
+    el("p", { class: "soluk kucuk" },
+      "İngilizce harf, rakam ve kısa çizgi; Türkçe harf, boşluk ve nokta olmaz (ör. tahta-12, Lab1-Sinif3). ",
+      "Ad makinede hemen değişir; açık oturumlardaki bazı uygulamalar için oturumu kapatıp açmak ya da yeniden başlatmak gerekebilir."),
+    err,
+    el("div", { class: "satir" },
+      el("button", { class: "birincil", type: "submit" }, "Adı değiştir"),
+      el("button", { type: "button", onclick: () => openScreen(m) }, "Vazgeç")));
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    err.textContent = "";
+    const ad = input.value.trim();
+    if (ad === m.ad) { err.textContent = "Ad aynı."; return; }
+    try {
+      const r = await api("POST", `/api/makineler/${m.id}/ad`, { ad });
+      m.ad = r.ad;
+      loadMachines();
+      openScreen(m);
+    } catch (ex) { err.textContent = ex.message; }
+  });
+  openDialog(header(`${m.ad} — Bilgisayar adı`), form);
+  input.focus();
+  input.select();
 }
 
 function machineCard(m) {
@@ -364,13 +397,16 @@ async function openScreen(m) {
     } catch (e) { status.textContent = e.message; shoot.disabled = false; }
   } }, "Şimdi ekran al");
   const users = el("button", { disabled: !m.cevrimici || m.iptal, onclick: () => openUsers(m) }, "Kullanıcılar");
+  const rename = m.politika?.bilgisayar_adi === true
+    ? el("button", { disabled: !canRename(m), title: "Bilgisayarın adını (hostname) değiştir", onclick: () => openRename(m) }, "Adı değiştir")
+    : null;
   const revoke = el("button", { class: "tehlike", disabled: m.iptal, onclick: async () => {
     if (!confirm(`${m.ad} filodan çıkarılsın mı? Ajanın sertifikası iptal edilir; yeniden eklemek için yeni katılım kodu gerekir.`)) return;
     try { await api("POST", `/api/makineler/${m.id}/iptal`); closeDialog(); loadMachines(); } catch (e) { status.textContent = e.message; }
   } }, "Filodan çıkar");
 
   openDialog(
-    header(`${m.ad} — Ekran`, shoot, users, revoke),
+    header(`${m.ad} — Ekran`, shoot, users, rename, revoke),
     big, history, status,
     el("p", { class: "soluk kucuk" }, `${m.isletim_sistemi || ""} · ajan ${m.ajan_surumu || "?"} · kayıt ${fmtTime(m.kayit_zamani)}`),
     policyLine(m.politika));
@@ -401,7 +437,7 @@ function openUsers(m, focusNew = false) {
 
 function policyLine(p) {
   if (!p || p.hesap_acma === undefined) return null;
-  const off = [["hesap_acma", "hesap açma"], ["hesap_silme", "hesap silme"], ["bacakonay", "Bacak Onay"], ["ekran_izleme", "ekran izleme"]]
+  const off = [["hesap_acma", "hesap açma"], ["hesap_silme", "hesap silme"], ["bacakonay", "Bacak Onay"], ["ekran_izleme", "ekran izleme"], ["bilgisayar_adi", "bilgisayar adı"]]
     .filter(([k]) => p[k] === false).map(([, v]) => v);
   return off.length ? el("p", { class: "uyari kucuk" }, `Bu makinenin yerel politikası kapalı tutuyor: ${off.join(", ")}`) : null;
 }
@@ -489,6 +525,114 @@ function showQr(m, user, r) {
     el("p", { class: "uyari kucuk" }, "Bu QR bir kez gösterilir ve sunucuda saklanmaz. 10 dakika içinde onaylanmazsa geçersiz olur."),
     el("label", {}, "Doğrulama kodu", code), msg, ok);
   code.focus();
+}
+
+// ---- Turan giriş PIN'leri (filo) ------------------------------------------------
+
+const PIN_RESULT = { basarili: "giriş yaptı", yanlis: "yanlış PIN", kilitli: "kilitliyken denedi" };
+let pinState = { liste: [], makineler: [], gecmis: [] };
+
+/** Fleet PINs: one definition, valid on every machine where the account exists. */
+async function loadPins(note) {
+  const box = $("pin-icerik");
+  if (note !== undefined) $("pin-not").textContent = note;
+  try {
+    pinState = await api("GET", "/api/pinler");
+  } catch (e) {
+    box.replaceChildren(el("p", { class: "hata" }, e.message));
+    return;
+  }
+  const names = Object.fromEntries(pinState.liste.map((p) => [p.id, p.ad]));
+  const rows = pinState.liste.map((p) => el("tr", {},
+    el("td", {}, p.ad, el("div", { class: "soluk kucuk" }, `hesap: ${p.kullanici}`)),
+    el("td", { class: "kucuk" }, p.son_kullanim
+      ? [`${fmtTime(p.son_kullanim.zaman)}`, el("div", { class: "soluk" }, p.son_kullanim.makine)]
+      : el("span", { class: "soluk" }, "hiç kullanılmadı")),
+    el("td", { class: "kucuk soluk" }, fmtTime(p.degisiklik)),
+    el("td", { class: "satir" },
+      el("button", { onclick: () => $("pin-form-yeri").replaceChildren(pinForm(p)) }, "Değiştir"),
+      el("button", { class: "tehlike", onclick: () => removePin(p) }, "Sil"))));
+  const machineRows = pinState.makineler.map((m) => {
+    const s = m.esitleme;
+    let state;
+    if (!m.destek) state = el("span", { class: "soluk" }, "desteklemiyor (eski ajan ya da yerel politika kapalı)");
+    else if (!s) state = el("span", { class: "soluk" }, m.cevrimici ? "henüz eşitlenmedi" : "bağlanınca eşitlenecek");
+    else if (s.hata) state = el("span", { class: "hata" }, s.hata);
+    else state = [`${s.uygulanan} PIN geçerli · ${fmtTime(s.zaman)}`,
+      ...(s.atlanan || []).map((a) => el("div", { class: "uyari kucuk" }, `${names[a.id] || a.id}: ${a.neden}`))];
+    return el("tr", {},
+      el("td", {}, el("span", { class: `nokta${m.cevrimici ? " acik" : ""}` }), " ", m.ad),
+      el("td", { class: "kucuk" }, state));
+  });
+  box.replaceChildren(
+    el("div", { class: "iki-sutun" },
+      el("div", {},
+        rows.length
+          ? el("table", { class: "tablo" },
+            el("thead", {}, el("tr", {}, el("th", {}, "Öğretmen"), el("th", {}, "Son giriş"), el("th", {}, "Değişiklik"), el("th", {}))),
+            el("tbody", {}, rows))
+          : el("p", { class: "soluk" }, "Henüz giriş PIN'i yok."),
+        el("h3", {}, "Makinelerde durum"),
+        el("table", { class: "tablo" }, el("tbody", {}, machineRows)),
+        el("div", { class: "satir" }, el("button", { onclick: async (e) => {
+          e.target.disabled = true;
+          try { await api("POST", "/api/pinler/esitle"); await loadPins("✓ Çevrimiçi makineler eşitlendi."); }
+          catch (ex) { $("pin-not").textContent = ex.message; e.target.disabled = false; }
+        } }, "Şimdi eşitle"))),
+      el("div", { id: "pin-form-yeri" }, pinForm(null))),
+    el("h3", {}, "Son PIN girişleri (filo)"),
+    pinState.gecmis.length
+      ? el("table", { class: "tablo" }, el("tbody", {}, pinState.gecmis.map((g) => el("tr", {},
+        el("td", { class: "kucuk" }, fmtTime(g.zaman)),
+        el("td", {}, g.makine_ad),
+        el("td", {}, g.ad || (g.pin === "kisisel" ? "kişisel PIN" : "—"), el("div", { class: "soluk kucuk" }, g.kullanici)),
+        el("td", {}, g.sonuc === "basarili" ? el("span", { class: "rozet onay" }, PIN_RESULT[g.sonuc])
+          : el("span", { class: "rozet onem-yüksek" }, PIN_RESULT[g.sonuc] || g.sonuc))))))
+      : el("p", { class: "soluk" }, "Henüz PIN ile giriş yok."));
+}
+
+/** Add (p = null) or change a fleet PIN. When changing, an empty PIN keeps the old one. */
+function pinForm(p) {
+  const err = el("p", { class: "hata" });
+  const pinAttrs = { type: "password", inputmode: "numeric", pattern: "[0-9]{6,8}", minlength: 6, maxlength: 8, autocomplete: "new-password" };
+  const form = el("form", { class: "kart", autocomplete: "off" },
+    el("h3", {}, p ? `${p.ad} — değiştir` : "Yeni giriş PIN'i"),
+    el("label", {}, "Öğretmenin adı", el("input", { name: "ad", required: true, maxlength: 64, value: p?.ad || "", placeholder: "Ayşe Yılmaz" })),
+    el("label", {}, "Açılacak hesap (her makinede bu adla)",
+      el("input", { name: "kullanici", required: true, pattern: "[a-z_][a-z0-9_-]{0,31}", value: p?.kullanici || "", placeholder: "ogretmen" })),
+    el("label", {}, p ? "Yeni PIN (boş: değişmez)" : "PIN (6–8 rakam)", el("input", { name: "pin", required: !p, ...pinAttrs })),
+    el("label", {}, "PIN (tekrar)", el("input", { name: "pin2", required: !p, ...pinAttrs })),
+    el("p", { class: "soluk kucuk" },
+      "PIN filodaki bütün makinelerde geçerlidir: o hesabın bulunduğu her makinenin Turan giriş ekranında Öğretmen → PIN ile Giriş. ",
+      "Hesabın olmadığı ya da yönetici (sudo) olduğu makinede uygulanmaz. Aynı hesapta iki öğretmen aynı PIN'i kullanamaz. ",
+      "PIN yalnız özet olarak saklanır."),
+    err,
+    el("div", { class: "satir" },
+      el("button", { class: "birincil", type: "submit" }, p ? "Kaydet" : "PIN'i tanımla"),
+      p ? el("button", { type: "button", onclick: () => form.replaceWith(pinForm(null)) }, "Vazgeç") : null));
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const f = new FormData(form);
+    err.textContent = "";
+    if (f.get("pin") !== f.get("pin2")) { err.textContent = "PIN'ler aynı değil"; return; }
+    const body = { ad: f.get("ad").trim(), kullanici: f.get("kullanici").trim(), pin: f.get("pin") || null };
+    if (p) body.id = p.id;
+    try {
+      await api("POST", "/api/pinler/kaydet", body);
+      await loadPins(`✓ ${body.ad} için PIN ${p ? "güncellendi" : "tanımlandı"}; çevrimiçi makinelere gönderiliyor.`);
+      setTimeout(() => loadPins(), 3000);
+    } catch (ex) { err.textContent = ex.message; }
+  });
+  return form;
+}
+
+async function removePin(p) {
+  if (!confirm(`${p.ad} öğretmeninin giriş PIN'i bütün filodan silinsin mi?`)) return;
+  try {
+    await api("POST", "/api/pinler/sil", { id: p.id });
+    await loadPins(`✓ ${p.ad} için PIN silindi; makinelerden kaldırılıyor.`);
+    setTimeout(() => loadPins(), 3000);
+  } catch (e) { alert(e.message); }
 }
 
 // ---- add machine -----------------------------------------------------------

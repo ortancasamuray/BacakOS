@@ -9,6 +9,7 @@
 
 mod config;
 mod kargu;
+mod pin;
 mod ops;
 mod screen;
 mod tls;
@@ -144,11 +145,13 @@ fn status() -> Result<(), String> {
     let p = config::policy();
     let yn = |b: bool| if b { "izinli" } else { "KAPALI" };
     println!(
-        "Yerel politika : hesap açma {}, hesap silme {}, Bacak Onay {}, ekran izleme {}",
+        "Yerel politika : hesap açma {}, hesap silme {}, Bacak Onay {}, ekran izleme {}, giriş PIN'i {}, bilgisayar adı {}",
         yn(p.hesap_acma),
         yn(p.hesap_silme),
         yn(p.bacakonay),
-        yn(p.ekran_izleme)
+        yn(p.ekran_izleme),
+        yn(p.giris_pin),
+        yn(p.bilgisayar_adi)
     );
     Ok(())
 }
@@ -159,6 +162,9 @@ async fn run_forever() -> Result<(), String> {
     )
     .map_err(|e| e.to_string())?;
     let pending = Arc::new(ops::PendingTotp::new());
+    if !config::policy().giris_pin {
+        pin::remove_store();
+    }
     let mut backoff = 5u64;
     let shutdown = async {
         let mut term = tokio::signal::unix::signal(tokio::signal::unix::SignalKind::terminate()).unwrap();
@@ -254,6 +260,9 @@ async fn session(addr: &str, pending: Arc<ops::PendingTotp>) -> Result<(), Strin
     // Kargu forwarding starts once the server says it understands it.
     let kargu_stop = Arc::new(std::sync::atomic::AtomicBool::new(false));
     let mut kargu_started = false;
+    // PIN günlüğü iletimi de; yerel politika kapalıysa hiç.
+    let pin_stop = Arc::new(std::sync::atomic::AtomicBool::new(false));
+    let mut pin_started = false;
 
     let result = loop {
         let msg: Option<ServerMsg> = match read_frame(&mut rd).await {
@@ -262,7 +271,13 @@ async fn session(addr: &str, pending: Arc<ops::PendingTotp>) -> Result<(), Strin
         };
         let Some(msg) = msg else { break Ok(()) };
         match msg {
-            ServerMsg::Ayarlar { ekran_araligi_sn, kargu: kargu_ok } => {
+            ServerMsg::Ayarlar { ekran_araligi_sn, kargu: kargu_ok, giris_pin, pin_imleci } => {
+                if giris_pin && policy.giris_pin && !pin_started {
+                    pin_started = true;
+                    let (tx, stop) = (tx.clone(), pin_stop.clone());
+                    let cursor = pin_imleci.unwrap_or(0);
+                    std::thread::spawn(move || pin::forward(tx, stop, cursor));
+                }
                 if kargu_ok && !kargu_started {
                     kargu_started = true;
                     let (tx, stop, last) = (tx.clone(), kargu_stop.clone(), kargu_info.clone());
@@ -285,6 +300,7 @@ async fn session(addr: &str, pending: Arc<ops::PendingTotp>) -> Result<(), Strin
         }
     };
     kargu_stop.store(true, std::sync::atomic::Ordering::Relaxed);
+    pin_stop.store(true, std::sync::atomic::Ordering::Relaxed);
     shooter.abort();
     writer.abort();
     result
@@ -317,6 +333,12 @@ async fn execute(cmd: Command, policy: uzy_proto::Policy, pending: &ops::Pending
         // Kargu's own config (calisma_kipi, uzak_eylem) decides; see kargu.rs.
         Command::KarguSorgu { sorgu } => kargu::query(sorgu).await,
         Command::KarguEylem { eylem, hedef } => kargu::action(eylem, hedef).await,
+        Command::PinEsitle { liste } if policy.giris_pin => {
+            tokio::task::spawn_blocking(move || pin::apply(liste)).await.map_err(|e| e.to_string())?
+        }
+        Command::PinEsitle { .. } => denied("giriş PIN'i"),
+        Command::BilgisayarAdi { ad } if policy.bilgisayar_adi => ops::set_hostname(&ad).await,
+        Command::BilgisayarAdi { .. } => denied("bilgisayar adı değiştirme"),
     }
 }
 

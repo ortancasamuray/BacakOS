@@ -91,7 +91,43 @@ CREATE TABLE IF NOT EXISTS kargu_olaylar (
     baslik TEXT NOT NULL, ozne TEXT NOT NULL, kayit TEXT NOT NULL,
     UNIQUE (makine, olay_id, zaman_ms));
 CREATE INDEX IF NOT EXISTS kargu_zaman ON kargu_olaylar (zaman_ms);
+CREATE TABLE IF NOT EXISTS giris_pinleri (
+    id TEXT PRIMARY KEY, ad TEXT NOT NULL, kullanici TEXT NOT NULL, ozet TEXT NOT NULL,
+    olusturma INTEGER NOT NULL, degisiklik INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS pin_girisleri (
+    no INTEGER PRIMARY KEY AUTOINCREMENT, makine TEXT NOT NULL, zaman INTEGER NOT NULL,
+    kullanici TEXT NOT NULL, pin TEXT NOT NULL, ad TEXT NOT NULL, sonuc TEXT NOT NULL,
+    UNIQUE (makine, zaman, kullanici, pin, sonuc));
+CREATE INDEX IF NOT EXISTS pin_girisleri_zaman ON pin_girisleri (zaman);
+CREATE TABLE IF NOT EXISTS pin_esitleme (
+    makine TEXT PRIMARY KEY, zaman INTEGER NOT NULL, uygulanan INTEGER NOT NULL,
+    atlanan TEXT NOT NULL, hata TEXT);
 ";
+
+/// PIN giriş kayıtları bu kadar gün / bu kadar satır tutulur.
+const PIN_LOG_KEEP_SECS: i64 = 90 * 24 * 3600;
+const PIN_LOG_MAX_ROWS: i64 = 50_000;
+
+/// Filo genelinde bir PIN girişi (panel için).
+#[derive(Serialize)]
+pub struct PinGirisRow {
+    pub zaman: i64,
+    pub makine: String,
+    pub makine_ad: String,
+    pub kullanici: String,
+    pub pin: String,
+    pub ad: String,
+    pub sonuc: String,
+}
+
+/// Bir makinedeki son eşitlemenin sonucu.
+#[derive(Serialize, Clone)]
+pub struct PinSync {
+    pub zaman: i64,
+    pub uygulanan: i64,
+    pub atlanan: serde_json::Value,
+    pub hata: Option<String>,
+}
 
 impl Db {
     pub fn open(path: &Path) -> Result<Db, String> {
@@ -285,6 +321,10 @@ impl Db {
         st.query_map([], |r| r.get(0)).unwrap().filter_map(Result::ok).collect()
     }
 
+    pub fn rename(&self, id: &str, name: &str) {
+        let _ = self.c().execute("UPDATE makineler SET ad=?2 WHERE id=?1", params![id, name]);
+    }
+
     pub fn revoke(&self, id: &str) -> bool {
         self.c().execute("UPDATE makineler SET iptal=1 WHERE id=?1", params![id]).map(|n| n == 1).unwrap_or(false)
     }
@@ -404,8 +444,131 @@ impl Db {
     }
 
     /// A machine leaving the fleet takes its Kargu history with it.
+    // --- giriş PIN'leri ---
+
+    pub fn pins(&self) -> Vec<uzy_proto::PinKaydi> {
+        let c = self.c();
+        let Ok(mut st) = c.prepare("SELECT id, ad, kullanici, ozet, olusturma, degisiklik FROM giris_pinleri ORDER BY ad")
+        else {
+            return Vec::new();
+        };
+        st.query_map([], |r| {
+            Ok(uzy_proto::PinKaydi {
+                id: r.get(0)?,
+                ad: r.get(1)?,
+                kullanici: r.get(2)?,
+                ozet: r.get(3)?,
+                olusturma: r.get::<_, i64>(4)? as u64,
+                degisiklik: r.get::<_, i64>(5)? as u64,
+            })
+        })
+        .map(|it| it.filter_map(Result::ok).collect())
+        .unwrap_or_default()
+    }
+
+    pub fn pin_put(&self, k: &uzy_proto::PinKaydi) -> Result<(), String> {
+        self.c()
+            .execute(
+                "INSERT INTO giris_pinleri (id, ad, kullanici, ozet, olusturma, degisiklik) VALUES (?1, ?2, ?3, ?4, ?5, ?6)
+                 ON CONFLICT(id) DO UPDATE SET ad=?2, kullanici=?3, ozet=?4, degisiklik=?6",
+                params![k.id, k.ad, k.kullanici, k.ozet, k.olusturma as i64, k.degisiklik as i64],
+            )
+            .map(|_| ())
+            .map_err(|e| e.to_string())
+    }
+
+    pub fn pin_delete(&self, id: &str) -> bool {
+        self.c().execute("DELETE FROM giris_pinleri WHERE id=?1", params![id]).map(|n| n == 1).unwrap_or(false)
+    }
+
+    pub fn pin_girisleri_ekle(&self, machine: &str, list: &[uzy_proto::PinGiris]) {
+        let now = now();
+        let mut c = self.c();
+        let Ok(tx) = c.transaction() else { return };
+        for g in list {
+            // Geleceğe ya da çok eskiye tarihlenmiş satırlar (bozuk saat) alınmaz.
+            let z = g.zaman as i64;
+            if z > now + 3600 || z < now - PIN_LOG_KEEP_SECS {
+                continue;
+            }
+            let _ = tx.execute(
+                "INSERT OR IGNORE INTO pin_girisleri (makine, zaman, kullanici, pin, ad, sonuc) VALUES (?1, ?2, ?3, ?4, ?5, ?6)",
+                params![machine, z, g.kullanici, g.pin, g.ad, g.sonuc],
+            );
+        }
+        let _ = tx.execute(
+            "DELETE FROM pin_girisleri WHERE zaman < ?1 OR no NOT IN
+               (SELECT no FROM pin_girisleri ORDER BY zaman DESC, no DESC LIMIT ?2)",
+            params![now - PIN_LOG_KEEP_SECS, PIN_LOG_MAX_ROWS],
+        );
+        let _ = tx.commit();
+    }
+
+    /// Bu makineden gelmiş en yeni PIN girişi (ajanın iletime başlayacağı yer).
+    pub fn pin_imleci(&self, machine: &str) -> Option<u64> {
+        self.c()
+            .query_row("SELECT MAX(zaman) FROM pin_girisleri WHERE makine=?1", params![machine], |r| r.get::<_, Option<i64>>(0))
+            .ok()
+            .flatten()
+            .map(|z| z as u64)
+    }
+
+    /// Yeniden eskiye; `pin`: yalnız o PIN'in başarılı girişleri.
+    pub fn pin_girisleri(&self, pin: Option<&str>, limit: i64) -> Vec<PinGirisRow> {
+        let c = self.c();
+        let Ok(mut st) = c.prepare(
+            "SELECT g.zaman, g.makine, COALESCE(m.ad, g.makine), g.kullanici, g.pin, g.ad, g.sonuc
+             FROM pin_girisleri g LEFT JOIN makineler m ON m.id = g.makine
+             WHERE (?1 IS NULL OR (g.pin = ?1 AND g.sonuc = 'basarili'))
+             ORDER BY g.zaman DESC, g.no DESC LIMIT ?2",
+        ) else {
+            return Vec::new();
+        };
+        st.query_map(params![pin, limit], |r| {
+            Ok(PinGirisRow {
+                zaman: r.get(0)?,
+                makine: r.get(1)?,
+                makine_ad: r.get(2)?,
+                kullanici: r.get(3)?,
+                pin: r.get(4)?,
+                ad: r.get(5)?,
+                sonuc: r.get(6)?,
+            })
+        })
+        .map(|it| it.filter_map(Result::ok).collect())
+        .unwrap_or_default()
+    }
+
+    pub fn pin_sync_set(&self, machine: &str, uygulanan: i64, atlanan: &serde_json::Value, hata: Option<&str>) {
+        let _ = self.c().execute(
+            "INSERT INTO pin_esitleme (makine, zaman, uygulanan, atlanan, hata) VALUES (?1, ?2, ?3, ?4, ?5)
+             ON CONFLICT(makine) DO UPDATE SET zaman=?2, uygulanan=?3, atlanan=?4, hata=?5",
+            params![machine, now(), uygulanan, atlanan.to_string(), hata],
+        );
+    }
+
+    pub fn pin_sync(&self, machine: &str) -> Option<PinSync> {
+        self.c()
+            .query_row(
+                "SELECT zaman, uygulanan, atlanan, hata FROM pin_esitleme WHERE makine=?1",
+                params![machine],
+                |r| {
+                    Ok(PinSync {
+                        zaman: r.get(0)?,
+                        uygulanan: r.get(1)?,
+                        atlanan: serde_json::from_str(&r.get::<_, String>(2)?).unwrap_or_default(),
+                        hata: r.get(3)?,
+                    })
+                },
+            )
+            .optional()
+            .ok()
+            .flatten()
+    }
+
     pub fn kargu_unut(&self, id: &str) {
         let _ = self.c().execute("DELETE FROM kargu_olaylar WHERE makine=?1", params![id]);
+        let _ = self.c().execute("DELETE FROM pin_esitleme WHERE makine=?1", params![id]);
         let _ = self.c().execute("UPDATE makineler SET kargu=NULL WHERE id=?1", params![id]);
     }
 

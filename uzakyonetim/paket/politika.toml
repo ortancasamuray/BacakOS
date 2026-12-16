@@ -14,3 +14,11 @@ bacakonay = true
 
 # Ekran görüntüsü alınabilir. Açıkken ekranda "İzleniyor" göstergesi görünür.
 ekran_izleme = true
+
+# Panelden Turan giriş PIN'leri (öğretmen PIN'leri) tanımlanabilir,
+# değiştirilebilir, silinebilir; son PIN girişleri görülebilir.
+# Yönetici (sudo) hesaplarına PIN tanımlanamaz.
+giris_pin = true
+
+# Panelden bu bilgisayarın adı (hostname) değiştirilebilir.
+bilgisayar_adi = true

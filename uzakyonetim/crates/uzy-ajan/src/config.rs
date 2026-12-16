@@ -59,6 +59,8 @@ pub fn policy() -> Policy {
             "hesap_silme" => p.hesap_silme = on,
             "bacakonay" => p.bacakonay = on,
             "ekran_izleme" => p.ekran_izleme = on,
+            "giris_pin" => p.giris_pin = on,
+            "bilgisayar_adi" => p.bilgisayar_adi = on,
             _ => {}
         }
     }
