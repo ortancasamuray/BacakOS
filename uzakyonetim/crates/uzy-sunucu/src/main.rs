@@ -73,14 +73,73 @@ impl App {
         (id.len() == 16 && id.bytes().all(|b| b.is_ascii_hexdigit())).then(|| self.data.join("ekranlar").join(id))
     }
 
-    pub fn join_address(&self) -> String {
-        let host = self.cfg.adresler.first().cloned().unwrap_or_default();
+    /// Agent-gate address written into a join code. Prefers the host the admin
+    /// reached the panel at (the `Host` header), since that one is evidently
+    /// reachable on the network; it must be one of `adresler`, as the agent
+    /// checks the server certificate against it. Otherwise the first of
+    /// `adresler` currently assigned to this machine, so a stale IP left first
+    /// in the list (DHCP changed it) is skipped; else simply the first.
+    pub fn join_address(&self, panel_host: Option<&str>) -> String {
+        let host = pick_join_host(&self.cfg.adresler, panel_host, &local_ips());
         if host.contains(':') {
             format!("[{host}]:{}", self.cfg.ajan_portu)
         } else {
             format!("{host}:{}", self.cfg.ajan_portu)
         }
     }
+}
+
+/// See [`App::join_address`].
+fn pick_join_host(adresler: &[String], panel_host: Option<&str>, local: &[std::net::IpAddr]) -> String {
+    let assigned = |a: &&String| a.parse::<std::net::IpAddr>().is_ok_and(|ip| local.contains(&ip));
+    panel_host
+        .map(strip_port)
+        .and_then(|h| adresler.iter().find(|a| a.eq_ignore_ascii_case(h)))
+        .or_else(|| adresler.iter().find(assigned))
+        .or_else(|| adresler.first())
+        .cloned()
+        .unwrap_or_default()
+}
+
+/// `host[:port]` / `[v6][:port]` → host.
+fn strip_port(h: &str) -> &str {
+    let h = h.trim();
+    if let Some(rest) = h.strip_prefix('[') {
+        return rest.split(']').next().unwrap_or(rest);
+    }
+    match h.rsplit_once(':') {
+        Some((host, port)) if !host.contains(':') && port.bytes().all(|b| b.is_ascii_digit()) => host,
+        _ => h,
+    }
+}
+
+/// IP addresses currently assigned to this machine's interfaces.
+fn local_ips() -> Vec<std::net::IpAddr> {
+    let mut out = Vec::new();
+    let mut head: *mut libc::ifaddrs = std::ptr::null_mut();
+    if unsafe { libc::getifaddrs(&mut head) } != 0 {
+        return out;
+    }
+    let mut cur = head;
+    while !cur.is_null() {
+        let ifa = unsafe { &*cur };
+        if !ifa.ifa_addr.is_null() {
+            match unsafe { (*ifa.ifa_addr).sa_family } as i32 {
+                libc::AF_INET => {
+                    let sa = unsafe { &*(ifa.ifa_addr as *const libc::sockaddr_in) };
+                    out.push(std::net::Ipv4Addr::from(u32::from_be(sa.sin_addr.s_addr)).into());
+                }
+                libc::AF_INET6 => {
+                    let sa = unsafe { &*(ifa.ifa_addr as *const libc::sockaddr_in6) };
+                    out.push(std::net::Ipv6Addr::from(sa.sin6_addr.s6_addr).into());
+                }
+                _ => {}
+            }
+        }
+        cur = ifa.ifa_next;
+    }
+    unsafe { libc::freeifaddrs(head) };
+    out
 }
 
 const USAGE: &str = "\
@@ -286,5 +345,34 @@ async fn serve() -> Result<(), String> {
         r = panel => r.map_err(|e| e.to_string()),
         r = gw => r.map_err(|e| e.to_string())?.map_err(|e| e.to_string()),
         _ = tokio::signal::ctrl_c() => Ok(()),
+    }
+}
+
+#[cfg(test)]
+mod join_tests {
+    use super::{pick_join_host, strip_port};
+
+    #[test]
+    fn strips_port() {
+        assert_eq!(strip_port("192.168.1.132:8443"), "192.168.1.132");
+        assert_eq!(strip_port("192.168.1.132"), "192.168.1.132");
+        assert_eq!(strip_port("ogretmen-pc:8443"), "ogretmen-pc");
+        assert_eq!(strip_port("[fe80::1]:8443"), "fe80::1");
+        assert_eq!(strip_port("fe80::1"), "fe80::1");
+    }
+
+    #[test]
+    fn join_host_follows_the_panel_then_the_live_address() {
+        let adresler: Vec<String> = ["192.168.1.131", "192.168.1.132", "ogretmen-pc"].map(String::from).into();
+        let local = ["127.0.0.1".parse().unwrap(), "192.168.1.132".parse().unwrap()];
+        // Panel opened at a listed address: that one, whatever the order.
+        assert_eq!(pick_join_host(&adresler, Some("ogretmen-pc:8443"), &local), "ogretmen-pc");
+        assert_eq!(pick_join_host(&adresler, Some("192.168.1.131:8443"), &local), "192.168.1.131");
+        // Not in the certificate (localhost, unknown name): the address this
+        // machine has now, not the stale first entry.
+        assert_eq!(pick_join_host(&adresler, Some("localhost:8443"), &local), "192.168.1.132");
+        assert_eq!(pick_join_host(&adresler, None, &local), "192.168.1.132");
+        // Nothing listed is assigned here: the first, as before.
+        assert_eq!(pick_join_host(&adresler, Some("localhost"), &[]), "192.168.1.131");
     }
 }

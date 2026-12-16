@@ -260,11 +260,17 @@ fn default_ttl() -> i64 {
 
 /// One-time join code: `uzy1.<base64url {s, j, f}>`. Only the token's hash
 /// is stored; the code itself is shown to the admin once.
-async fn join_code(State(app): State<Arc<App>>, admin: Admin, Json(req): Json<JoinReq>) -> ApiResult {
+async fn join_code(
+    State(app): State<Arc<App>>,
+    admin: Admin,
+    headers: HeaderMap,
+    Json(req): Json<JoinReq>,
+) -> ApiResult {
     let ttl = req.gecerlilik_dk.clamp(5, 24 * 60);
     let token = files::random_token();
     app.db.add_token(&files::sha256_hex(&token), ttl * 60, &admin.name).map_err(bad)?;
-    let body = json!({ "s": app.join_address(), "j": token, "f": app.ca_fp });
+    let panel_host = headers.get(header::HOST).and_then(|v| v.to_str().ok());
+    let body = json!({ "s": app.join_address(panel_host), "j": token, "f": app.ca_fp });
     let code = format!(
         "uzy1.{}",
         base64::engine::general_purpose::URL_SAFE_NO_PAD.encode(serde_json::to_vec(&body).unwrap())
