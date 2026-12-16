@@ -112,6 +112,8 @@ fn handle(stream: UnixStream) {
                 eprintln!("[mock-daemon] ListUsers");
                 send(&Response::Users {
                     users: demo_users(),
+                    pin_users: None,
+                    qr_users: None,
                 });
             }
             Request::ListSessions => {

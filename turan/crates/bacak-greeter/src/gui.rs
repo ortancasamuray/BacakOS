@@ -35,12 +35,16 @@ enum Cmd {
     StartSession(String),
     StartStudent(String),
     Power(PowerAction),
+    /// Hesapları ve PIN/QR durumunu yeniden iste (Öğretmen ekranına girerken).
+    RefreshUsers,
 }
 
 /// Events the worker sends to the UI.
 enum Evt {
     Connected(Welcome),
     Users(Vec<User>),
+    /// Yenilenen hesaplar + PIN'i / Bacak Onay kaydı olanlar.
+    UsersRefreshed(Vec<User>, Option<Vec<String>>, Option<Vec<String>>),
     Sessions(Vec<Session>),
     Prompt { message: String, echo: bool },
     Info(String),
@@ -132,6 +136,12 @@ fn worker(cmd_rx: Receiver<Cmd>, evt_tx: Sender<Evt>) {
                     let _ = evt_tx.send(Evt::Error(e.to_string()));
                 }
             }
+            Cmd::RefreshUsers => match client.refresh_users() {
+                Ok((users, pin, qr)) => {
+                    let _ = evt_tx.send(Evt::UsersRefreshed(users, pin, qr));
+                }
+                Err(e) => log::warn!("hesap listesi yenilenemedi: {e}"),
+            },
             // Stray secret/cancel outside an auth flow: ignore.
             Cmd::Secret(_) | Cmd::Cancel => {}
         }
@@ -376,6 +386,15 @@ impl GreeterApp {
                         }
                     }
                     self.users = users;
+                }
+                Evt::UsersRefreshed(users, pin, qr) => {
+                    self.users = users;
+                    if let Some(pin) = pin {
+                        self.pin_users = pin;
+                    }
+                    if let Some(qr) = qr {
+                        self.qr_users = qr;
+                    }
                 }
                 Evt::Sessions(sessions) => {
                     if self.selected_session.is_empty() {
@@ -914,6 +933,8 @@ impl GreeterApp {
         let accent = ui.visuals().selection.bg_fill;
         ui.add_space(8.0);
         if Self::big_button(ui, w, 96.0, t.teacher, accent) {
+            // Giriş ekranı açıkken Uzak Yönetim hesap açmış / PIN eşitlemiş olabilir.
+            let _ = self.cmd_tx.send(Cmd::RefreshUsers);
             self.teacher = true;
             self.password_form = false;
             self.error.clear();

@@ -164,6 +164,14 @@ pub enum Response {
     },
     Users {
         users: Vec<User>,
+        /// Giriş PIN'i olan kullanıcılar, şu an (Welcome'daki liste giriş
+        /// ekranı açıkken eskir: Uzak Yönetim PIN eşitler, hesap açar).
+        /// `None`: eski daemon göndermedi, greeter eldekini korur.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        pin_users: Option<Vec<String>>,
+        /// Bacak Onay'a kayıtlı kullanıcılar, şu an (`None`: bilinmiyor).
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        qr_users: Option<Vec<String>>,
     },
     Sessions {
         sessions: Vec<Session>,

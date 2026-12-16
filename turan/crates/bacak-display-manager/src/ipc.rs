@@ -215,7 +215,11 @@ impl GreeterServer {
                     let users = PasswdProvider::default()
                         .login_capable_users()
                         .unwrap_or_default();
-                    conn.write_response(&Response::Users { users })?;
+                    conn.write_response(&Response::Users {
+                        users,
+                        pin_users: Some(crate::student::pin_users()),
+                        qr_users: Some(crate::student::qr_users()),
+                    })?;
                 }
                 Request::ListSessions => {
                     let sessions = sessions::discover(

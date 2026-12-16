@@ -131,7 +131,20 @@ impl GreeterClient {
     pub fn list_users(&mut self) -> Result<Vec<User>> {
         self.send(&Request::ListUsers)?;
         match self.recv()? {
-            Response::Users { users } => Ok(users),
+            Response::Users { users, .. } => Ok(users),
+            other => Err(GreeterError::Protocol(format!(
+                "expected Users, got {other:?}"
+            ))),
+        }
+    }
+
+    /// Users plus who can log in with a PIN / Bacak Onay QR right now.
+    /// `None` PIN/QR lists from an older daemon that does not send them.
+    #[allow(clippy::type_complexity)]
+    pub fn refresh_users(&mut self) -> Result<(Vec<User>, Option<Vec<String>>, Option<Vec<String>>)> {
+        self.send(&Request::ListUsers)?;
+        match self.recv()? {
+            Response::Users { users, pin_users, qr_users } => Ok((users, pin_users, qr_users)),
             other => Err(GreeterError::Protocol(format!(
                 "expected Users, got {other:?}"
             ))),

@@ -58,6 +58,8 @@ fn scripted_daemon(listener: UnixListener) {
                 home: "/home/ayse".into(),
                 shell: "/bin/bash".into(),
             }],
+            pin_users: None,
+            qr_users: None,
         },
     );
 
