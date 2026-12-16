@@ -62,8 +62,14 @@ pub fn spawn_startup() {
 /// [`crate::icons::resolve_exec`]). Returns whether the child started.
 /// Never panics; an empty argv or a spawn error just yields `false`.
 pub fn spawn_detached(argv: &[String]) -> bool {
+    spawn_detached_pid(argv).is_some()
+}
+
+/// [`spawn_detached`], returning the child's PID (Öğrenci Modu records the
+/// `bwrap` roots to recognise sandboxed clients).
+pub fn spawn_detached_pid(argv: &[String]) -> Option<u32> {
     let Some((prog, args)) = argv.split_first() else {
-        return false;
+        return None;
     };
     let mut cmd = Command::new(prog);
     cmd.args(args).stdin(Stdio::null());
@@ -76,6 +82,8 @@ pub fn spawn_detached(argv: &[String]) -> bool {
             .unwrap_or_else(|| "C.UTF-8".to_string());
         cmd.env("LANG", lang);
     }
+    // Yalnız compositor'a yönelik (öğrenci girişi); uygulamalara geçmesin.
+    cmd.env_remove(crate::student::START_ENV);
     // Pure Wayland session, no X server. Steer toolkits that default to
     // X11 toward the Wayland backend so they don't die with "cannot open
     // display" / "could not load the Qt platform plugin xcb". GTK and
@@ -197,10 +205,10 @@ pub fn spawn_detached(argv: &[String]) -> bool {
         });
     }
     match cmd.spawn() {
-        Ok(_) => true,
+        Ok(child) => Some(child.id()),
         Err(e) => {
             tracing::warn!(?e, prog, "pinned-app launch failed");
-            false
+            None
         }
     }
 }

@@ -19,6 +19,9 @@ parking_lot = { workspace = true }
 tracing     = { workspace = true }
 anyhow      = { workspace = true }
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+# Öğrenci Modu: politika dosyası (TOML) ve PIN özeti.
+toml        = "1"
+sha2        = "0.10"
 
 # Smithay runtime — heavy build; enabled via the `runtime` feature so a plain
 # `cargo check` on the workspace stays fast. Flip the feature when you want a
@@ -144,7 +147,8 @@ to host the greeter and user sessions."""
 # libudev1, libsystemd0, libgudev-1.0-0, libwacom9, libcap2, libevdev2 …
 # libegl1 + libgl1-mesa-dri are dlopen'd by Mesa at runtime (not in ldd).
 # xwayland is spawned by the compositor for X11 application support.
-depends = "$auto, xkb-data, fonts-dejavu-core | fonts-dejavu, libegl1, libgl1-mesa-dri, xwayland"
+# bubblewrap: Öğrenci Modu uygulamaları bwrap korumalı alanında çalışır.
+depends = "$auto, xkb-data, fonts-dejavu-core | fonts-dejavu, libegl1, libgl1-mesa-dri, xwayland, bubblewrap"
 # lxpolkit: bacak-session starts it as the session's polkit auth agent.
 # Without it, pkexec (kur-baslat and anything else needing root) has nowhere
 # to show its prompt and fails silently — soft dependency since the session
@@ -159,4 +163,7 @@ assets = [
     ["../../packaging/changelog.Debian.gz", "usr/share/doc/bacak-compositor/changelog.Debian.gz", "644"],
     # Wayland session entry: makes the Bacak session visible in any display manager.
     ["../../packaging/bacak.desktop", "usr/share/wayland-sessions/bacak.desktop", "644"],
+    # Öğrenci Modu politikası (yönetici düzenler; conffile).
+    ["../../packaging/student-policy.toml", "etc/bacakos/student-policy.toml", "644"],
 ]
+conf-files = ["/etc/bacakos/student-policy.toml"]

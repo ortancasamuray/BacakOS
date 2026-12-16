@@ -1837,7 +1837,7 @@ fn win_logo_buffer(px: u32) -> Option<(MemoryRenderBuffer, f32)> {
 
 /// Blit a pre-rasterised label buffer at logical top-left `(lx, ly)`.
 #[allow(clippy::too_many_arguments)]
-fn cc_blit_label(
+pub(crate) fn cc_blit_label(
     out: &mut Vec<BacakElements>,
     renderer: &mut GlesRenderer,
     lbl: &Option<(MemoryRenderBuffer, usize, usize)>,

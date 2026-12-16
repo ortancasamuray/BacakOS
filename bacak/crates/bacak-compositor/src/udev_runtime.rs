@@ -2634,6 +2634,20 @@ fn forward_libinput_event(
                             }
                         }
 
+                        // Öğrenci Modu PIN ekranı açıkken klavye ona gider
+                        // (rakamlar, Sil, Enter, Esc); hiçbir tuş istemciye geçmez.
+                        if state.student.pad.is_some() {
+                            if key_state == KeyState::Pressed {
+                                if let Some(k) = keysym
+                                    .raw_latin_sym_or_raw_current_sym()
+                                    .and_then(|s| crate::plugins::student::key_for_keysym(s.raw()))
+                                {
+                                    state.student_pad_key(k);
+                                }
+                            }
+                            return FilterResult::Intercept(());
+                        }
+
                         if key_state != KeyState::Pressed {
                             return FilterResult::Forward;
                         }
@@ -2702,6 +2716,11 @@ fn forward_libinput_event(
                         {
                             const KEY_PRINT: u32 = 0xff61;
                             if raw == KEY_PRINT {
+                                // Öğrenci Modu: ekran görüntüsü öğretmenin
+                                // Resimler klasörüne yazılırdı; kapalı.
+                                if state.student.active {
+                                    return FilterResult::Intercept(());
+                                }
                                 if mods.alt {
                                     // Alt+PrintScreen → window-pick mode (click a
                                     // window to capture it). Output resolved at click.

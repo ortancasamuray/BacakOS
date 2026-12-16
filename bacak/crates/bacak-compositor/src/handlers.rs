@@ -426,6 +426,13 @@ impl XdgShellHandler for BacakState {
         let geom = Rect::new(120.0, 120.0, 640.0, 480.0);
         let id = self.wm.open(app, title, geom);
         self.windows.insert(wl_surface.clone(), id);
+        // Öğrenci Modu: öğretmen süreçlerinin penceresi mühürlenir, korumalı
+        // alanda izinsiz bir programın penceresi süreciyle kapatılır.
+        let pid = wl_surface
+            .client()
+            .and_then(|c| c.get_credentials(&self.display_handle).ok())
+            .map(|cr| cr.pid as u32);
+        let sealed = self.student_gate_window(id, pid);
 
         // Transient/dialog handling: if the client set a parent
         // (`xdg_toplevel.set_parent`), record child→parent so we can center the
@@ -446,6 +453,9 @@ impl XdgShellHandler for BacakState {
             s.states.set(xdg_toplevel::State::Activated);
         });
         surface.send_configure();
+        if sealed {
+            return;
+        }
 
         // Advertise the window to external taskbars (ext-foreign-toplevel-list).
         // Title/app_id are filled in later commits via `set_meta`, so start
@@ -1159,6 +1169,17 @@ impl smithay::wayland::shell::wlr_layer::WlrLayerShellHandler for BacakState {
             tracing::warn!("layer surface with no resolvable output; dropping");
             return;
         };
+        {
+            let pid = surface
+                .wl_surface()
+                .client()
+                .and_then(|c| c.get_credentials(&self.display_handle).ok())
+                .map(|cr| cr.pid as u32);
+            if self.student_blocks_layer(pid) {
+                tracing::warn!(?pid, namespace, "öğrenci modu: katman yüzeyi reddedildi");
+                return;
+            }
+        }
         let ls = smithay::desktop::LayerSurface::new(surface, namespace);
         {
             let mut map = smithay::desktop::layer_map_for_output(&output);

@@ -259,6 +259,8 @@ impl BacakState {
         let id = self.wm.open(app, title, geom);
         self.windows.insert(wl, id);
         self.x11_windows.insert(id, surface.clone());
+        // Öğrenci Modu: korumalı alanda X11 yok; X11 pencereleri öğretmenindir.
+        let sealed = self.student.active && self.student_seal_window(id);
         let _ = surface.set_activated(true);
 
         // Transient/modal dialog: if this X11 window is `WM_TRANSIENT_FOR`
@@ -300,6 +302,9 @@ impl BacakState {
             let _ = surface.configure(Some(rect_to_x11(win.geom)));
         }
 
+        if sealed {
+            return;
+        }
         let s = self.surface_for_window(id);
         self.set_keyboard_focus(s);
 
@@ -317,6 +322,9 @@ impl BacakState {
 
     /// Track an override-redirect surface for drawing. Never enters the WM.
     pub fn map_x11_override(&mut self, surface: X11Surface) {
+        if self.student.active {
+            return; // öğretmenin X11 menüleri/ipuçları öğrenci modunda çizilmez
+        }
         let xid = surface.window_id();
         if !self.x11_override.iter().any(|s| s.window_id() == xid) {
             self.x11_override.push(surface);

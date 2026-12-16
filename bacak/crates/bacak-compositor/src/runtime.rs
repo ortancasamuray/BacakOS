@@ -544,6 +544,18 @@ fn forward_input(
                             (KeyState::Released, false) => {}
                         }
                     }
+                    // Öğrenci Modu PIN ekranı (udev ile aynı).
+                    if state.student.pad.is_some() {
+                        if key_state == KeyState::Pressed {
+                            if let Some(k) = keysym
+                                .raw_latin_sym_or_raw_current_sym()
+                                .and_then(|s| crate::plugins::student::key_for_keysym(s.raw()))
+                            {
+                                state.student_pad_key(k);
+                            }
+                        }
+                        return FilterResult::Intercept(());
+                    }
                     // Key-press only; releases and everything not handled below
                     // falls through to the focused client. Parity with udev.
                     if key_state != KeyState::Pressed {

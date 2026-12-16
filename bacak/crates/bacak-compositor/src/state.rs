@@ -399,7 +399,7 @@ fn cc_text_colors(dark: bool) -> ([u8; 3], [u8; 3]) {
     (ink(CC_LABEL_DARK), ink(SUB))
 }
 
-fn cc_rasterize(
+pub(crate) fn cc_rasterize(
     text: Option<&TextRenderer>,
     s: &str,
     px: f32,
@@ -1100,6 +1100,8 @@ pub struct BacakState {
     /// "Uzak Masaüstü" (Remote Desktop) panel, if open (tapping the Control
     /// Center's tile) — see `remote_desktop.rs`.
     pub remote_desktop_panel: Option<crate::remote_desktop::RemoteDesktopPanel>,
+    /// Öğrenci Modu (kısıtlı kip) durumu — see `plugins/student.rs`.
+    pub student: crate::plugins::student::StudentState,
     /// Receiver for the background Wi-Fi connect thread's result. `Some` only
     /// while a connect is in flight; drained in [`Self::tick_animations`].
     pub wifi_rx: Option<std::sync::mpsc::Receiver<WifiMsg>>,
@@ -1676,6 +1678,7 @@ impl BacakState {
             mic_panel: None,
             uzakel_panel: None,
             remote_desktop_panel: None,
+            student: Default::default(),
             wifi_rx: None,
             desktop_settings: None,
             ds_rx: None,
@@ -1719,6 +1722,8 @@ impl BacakState {
         // Reserve the dock's bottom strut before anything else can
         // touch struts, so the OSK save/restore composes on top of it.
         s.apply_dock_strut();
+        // Öğrenci Modu açıkken kapandıysak öyle başla.
+        s.student_restore_at_startup();
         // Bring the workspace topology back the way the user left it.
         s.restore_session();
         s
@@ -1761,7 +1766,7 @@ impl BacakState {
         };
         let windows = self
             .wm
-            .all_windows()
+            .all_windows_with_sealed()
             .into_iter()
             .map(|w| {
                 // Workspace slot = position of this window's workspace
@@ -2382,7 +2387,8 @@ impl BacakState {
         //    = last in the ascending list) running window of that app
         //    so clicking foregrounds it; with none running it's a pure
         //    launcher slot.
-        for app in &self.config.dock_pinned {
+        let pins = if self.student.active { &self.student.dock } else { &self.config.dock_pinned };
+        for app in pins {
             let win = wins
                 .iter()
                 .rev()
@@ -2435,12 +2441,15 @@ impl BacakState {
             window: None,
             pinned: false,
         });
-        entries.push(DockEntry {
-            rect: Rect::new(0.0, 0.0, 0.0, 0.0),
-            app: SCREENSHOT_BUTTON_APP.to_string(),
-            window: None,
-            pinned: false,
-        });
+        // Öğrenci Modu: ekran görüntüsü öğretmenin klasörüne yazılırdı; yok.
+        if !self.student.active {
+            entries.push(DockEntry {
+                rect: Rect::new(0.0, 0.0, 0.0, 0.0),
+                app: SCREENSHOT_BUTTON_APP.to_string(),
+                window: None,
+                pinned: false,
+            });
+        }
         entries.push(DockEntry {
             rect: Rect::new(0.0, 0.0, 0.0, 0.0),
             app: SETTINGS_BUTTON_APP.to_string(),
@@ -2460,30 +2469,31 @@ impl BacakState {
         let run = n * side + (n - 1.0).max(0.0) * gap;
         let b = o.bounds;
         let step = side + gap;
-        // Visual slot remap: the four trailing sentinel entries are
-        // apps (slot 0, leading edge), then the regular pinned/running
-        // tiles in slots 1..n-3, then recents, screenshot, settings in
-        // the last three slots (trailing edge). Entry *order* is untouched
-        // so all index-based click/drag math still sees pins as the first
-        // `dock_pinned.len()` entries.
+        // Visual slot remap: the trailing sentinel entries are apps
+        // (slot 0, leading edge), then the regular pinned/running tiles in
+        // slots 1.., then recents, screenshot (absent in Öğrenci Modu),
+        // settings in the last slots (trailing edge). Entry *order* is
+        // untouched so all index-based click/drag math still sees pins as
+        // the first `dock_pinned.len()` entries.
         let count = entries.len();
-        let settings_idx   = count.saturating_sub(1);
-        let screenshot_idx = count.saturating_sub(2);
-        let recents_idx    = count.saturating_sub(3);
-        let apps_idx       = count.saturating_sub(4);
-        let slot = |i: usize| {
-            if i == apps_idx {
-                0
-            } else if i == recents_idx {
-                count - 3
-            } else if i == screenshot_idx {
-                count - 2
-            } else if i == settings_idx {
-                count - 1
-            } else {
-                i + 1
-            }
-        };
+        let trailing: Vec<&str> = [RECENTS_BUTTON_APP, SCREENSHOT_BUTTON_APP, SETTINGS_BUTTON_APP]
+            .into_iter()
+            .filter(|a| entries.iter().any(|e| e.app == *a))
+            .collect();
+        let slots: Vec<usize> = entries
+            .iter()
+            .enumerate()
+            .map(|(i, e)| {
+                if e.app == APPS_BUTTON_APP {
+                    0
+                } else if let Some(k) = trailing.iter().position(|a| e.app == *a) {
+                    count - trailing.len() + k
+                } else {
+                    i + 1
+                }
+            })
+            .collect();
+        let slot = |i: usize| slots[i];
         // Centre the tile row along the dock's long axis: start it half the
         // leftover space in from the leading edge, so the bar sits centred on
         // the screen (clamped to `pad` so a too-wide row still starts on-screen).
@@ -2999,6 +3009,10 @@ impl BacakState {
             return true;
         }
 
+        // Öğrenci Modu: sabitlemeler değiştirilemez.
+        if self.student.active {
+            return true;
+        }
         // Drag committed: where did it land?
         let panel = self.dock_panel_rect_for(d.output);
         let on_panel = panel.is_some_and(|p| {
@@ -4419,7 +4433,10 @@ impl BacakState {
         self.uzakel_panel = None;
         self.remote_desktop_panel = None;
         self.close_overview();
-        let all = crate::icons::list_desktop_apps();
+        let mut all = crate::icons::list_desktop_apps();
+        if self.student.active {
+            all.retain(|(id, _, _)| self.student.apps.contains(id));
+        }
         if all.is_empty() {
             return;
         }
@@ -4940,8 +4957,9 @@ impl BacakState {
         // sections once it has its own package).
         let remote_desktop_on = true;
 
+        let student = self.student.active;
         let mut states = Vec::new();
-        if net_on {
+        if net_on && !student {
             states.extend([CcAction::WifiToggle, CcAction::EthernetSettings]);
         }
         states.push(CcAction::DarkToggle);
@@ -4949,26 +4967,32 @@ impl BacakState {
         if aud_on {
             sliders.extend([CcAction::Volume, CcAction::MicVolume]);
         }
-        let mut shortcuts = vec![CcAction::Screenshot];
-        if ds_on {
+        // Öğrenci Modu: yalnız görünüm/ses ayarları ve öğretmen moduna dönüş.
+        let mut shortcuts = if student { Vec::new() } else { vec![CcAction::Screenshot] };
+        if ds_on && !student {
             shortcuts.push(CcAction::DesktopSettings);
         }
-        if uzakel_on {
+        if uzakel_on && !student {
             shortcuts.push(CcAction::UzakelConnect);
         }
-        if remote_desktop_on {
+        if remote_desktop_on && !student {
             shortcuts.push(CcAction::RemoteDesktopConnect);
         }
-        if bacakonay_on {
+        if bacakonay_on && !student {
             shortcuts.push(CcAction::BacakOnay);
         }
+        if student {
+            shortcuts.push(CcAction::StudentLogout);
+        }
+        // No power row in Öğrenci Modu.
+        let pr_rows = if student { 0.0 } else { 1.0 };
         // Height of `n` cells laid out two per row.
         let grid_h = |n: usize, h: f32| {
             let rows = n.div_ceil(2) as f32;
             rows * h + (rows - 1.0).max(0.0) * GAP
         };
         let panel_h = PAD + CH + GAP + grid_h(states.len(), TL) + GAP + sliders.len() as f32 * (SL + GAP)
-            + grid_h(shortcuts.len(), SC) + GAP + PR + PAD;
+            + grid_h(shortcuts.len(), SC) + GAP + PR * pr_rows + PAD;
 
         // The layout above is designed for a 1080-px-tall logical output.
         // Scale it with the output height (so a 4K panel at 1× doesn't get a
@@ -5071,6 +5095,7 @@ impl BacakState {
                 CcAction::DesktopSettings => "Masaüstü Ayarları",
                 CcAction::UzakelConnect => "Uzakel",
                 CcAction::BacakOnay => "Bacak Onay",
+                CcAction::StudentLogout => "Çıkış (Öğrenci Modunu Kapat)",
                 _ => "Uzak Masaüstü",
             };
             CcTile {
@@ -5083,7 +5108,8 @@ impl BacakState {
         };
         y = grid(&mut tiles, &shortcuts, y, sc, &shortcut);
 
-        // --- Power row ---
+        // --- Power row (not in Öğrenci Modu) ---
+        if !student {
         tiles.push(CcTile {
             rect: Rect::new(cx, y, btn_w, pr),
             action: CcAction::PowerOff,
@@ -5106,6 +5132,7 @@ impl BacakState {
             label: cc_rasterize(text, "Çıkış", z(13.0), LABEL, bw),
             sub: None,
         });
+        }
 
         let clock = cc_rasterize(text, &clock_text, z(14.0), LABEL, (inner) as usize);
 
@@ -6789,6 +6816,10 @@ impl BacakState {
                 self.control_center = None;
                 self.launch_app(crate::plugins::control_center::BACAKONAY_APP);
             }
+            CcAction::StudentLogout => {
+                tracing::info!("öğrenci oturumu kapatılıyor");
+                crate::controls::logout();
+            }
             // A power button acts on the second tap only.
             _ if power && !confirmed => self.cc_set_armed(Some(action)),
             CcAction::PowerOff => crate::controls::power_off(),
@@ -7143,7 +7174,10 @@ impl BacakState {
                     return Some(Yanit::err(m.id, "başlık boş olamaz"));
                 }
                 let Some(out) = self.pointer_output() else { return Some(Yanit::err(m.id, "ekran yok")) };
-                self.show_toast(out, &baslik, &ayrinti);
+                // Öğrenci Modu: öğretmen uygulamalarının bildirimleri gizli kalır.
+                if !self.student.active {
+                    self.show_toast(out, &baslik, &ayrinti);
+                }
                 *redraw = true;
                 Yanit::ok(m.id, None)
             }
@@ -7797,6 +7831,7 @@ impl BacakState {
                     self.pending_launches.insert(app, Instant::now());
                 }
             }
+            DockMenuAction::Pin(_) | DockMenuAction::Unpin(_) if self.student.active => {}
             DockMenuAction::Pin(app) => {
                 if !self.config.dock_pinned.iter().any(|p| p == &app) {
                     self.config.dock_pinned.push(app);
@@ -8033,6 +8068,9 @@ impl BacakState {
     /// by the double chord-press gesture; a no-op (logged) if none is
     /// installed.
     pub fn launch_terminal(&self) {
+        if self.student.active {
+            return;
+        }
         match crate::icons::terminal_emulator() {
             Some(term) => {
                 crate::launcher::spawn_detached(&[term]);
@@ -8503,7 +8541,10 @@ impl BacakState {
     /// path that calls this for a pinned tile whose app isn't running
     /// yet is wired in Phase 2 — for now this is the tested, callable
     /// engine with no UI trigger.
-    pub fn launch_app(&self, app_id: &str) -> bool {
+    pub fn launch_app(&mut self, app_id: &str) -> bool {
+        if self.student.active {
+            return self.student_launch(app_id);
+        }
         match crate::icons::resolve_launch(app_id) {
             Some(argv) => crate::launcher::spawn_detached(&argv),
             None => {
@@ -9873,6 +9914,26 @@ impl BacakState {
         });
         y += ROW_H + GAP;
 
+        // Turan'da "PIN ile Giriş" için kullanılan PIN (kullanıcının kendi
+        // dosyası; root yetkisi gerekmez).
+        let has_pin = crate::student::load_pin().is_some();
+        rows.push(DsRow {
+            rect: Rect::new(0.0, y, inner, ROW_H),
+            action: DsAction::LoginPin,
+            label: ds_rasterize(
+                text,
+                if has_pin { "Giriş PIN'ini Değiştir" } else { "Giriş PIN'i Belirle" },
+                15.0,
+                LABEL,
+                iw / 2,
+            ),
+            value_label: ds_rasterize(text, if has_pin { "Belirlenmiş" } else { "Yok" }, 12.0, SUB, iw / 2),
+            swatch: None,
+            is_toggle: false,
+            toggled: false,
+        });
+        y += ROW_H + GAP;
+
         self.ds_assemble_panel(out, bounds, rows, y, "Masaüstü Ayarları");
     }
 
@@ -10353,6 +10414,13 @@ impl BacakState {
             DsAction::EditHostname => self.ds_require_auth(DsAction::EditHostname),
             DsAction::ToggleAutoLogin => self.ds_require_auth(DsAction::ToggleAutoLogin),
             DsAction::ChangePassword => self.ds_require_auth(DsAction::ChangePassword),
+            DsAction::LoginPin => {
+                let out = self.desktop_settings.as_ref().map(|ds| ds.output);
+                self.close_desktop_settings();
+                if let Some(out) = out {
+                    self.student_pin_setup(out);
+                }
+            }
         }
         true
     }

@@ -47,6 +47,7 @@ pub mod overview;
 pub mod remote_desktop;
 pub mod screenshot;
 pub mod selection;
+pub mod student;
 pub mod uzakel;
 
 pub use ctx::PluginCtx;
@@ -148,6 +149,7 @@ pub trait Plugin: Sync {
 /// The registered shell plugins. Order here is irrelevant — [`render_overlays`]
 /// layers them by `z()` — but it's the one place to add/remove a feature.
 pub static PLUGINS: &[&dyn Plugin] = &[
+    &student::StudentPlugin,
     &selection::SelectionPlugin,
     &overview::OverviewPlugin,
     &onboarding::OnboardingPlugin,

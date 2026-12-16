@@ -42,6 +42,8 @@ pub enum CcAction {
     RemoteDesktopConnect,
     /// Launch the Bacak Onay window (two-step login on/off, pairing QR).
     BacakOnay,
+    /// Öğrenci oturumunda: PIN sormadan oturumu kapat (Turan'a dön).
+    StudentLogout,
 }
 
 /// The Bacak Onay window's app id (`.desktop` name), from the

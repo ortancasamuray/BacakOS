@@ -215,6 +215,8 @@ pub enum WmError {
     NoOutput(OutputId),
     #[error("cannot remove the only remaining output")]
     LastOutput,
+    #[error("window is sealed (Öğrenci Modu): {0}")]
+    Sealed(WindowId),
 }
 
 pub type Result<T> = std::result::Result<T, WmError>;
@@ -293,6 +295,9 @@ struct WmInner {
     /// Layers let an edge swap on one contributor (e.g. dock) not
     /// trample another's still-live reservation (e.g. OSK).
     strut_layers: RwLock<HashMap<OutputId, HashMap<String, Struts>>>,
+    /// Öğrenci Modu'nda mühürlenen pencereler: hiçbir listede, çizimde,
+    /// isabet testinde görünmez, odak alamaz. Mod kapanınca açılır.
+    sealed: RwLock<std::collections::HashSet<WindowId>>,
 }
 
 impl WindowManager {
@@ -696,6 +701,7 @@ impl WindowManager {
     }
 
     pub fn close(&self, id: WindowId) -> Result<()> {
+        self.inner.sealed.write().remove(&id);
         self.inner
             .windows
             .write()
@@ -733,8 +739,9 @@ impl WindowManager {
 
     pub fn list_active(&self) -> Vec<Window> {
         let ws = self.active_workspace();
+        let sealed = self.inner.sealed.read();
         let g = self.inner.windows.read();
-        let mut v: Vec<Window> = g.values().filter(|w| w.workspace == ws).cloned().collect();
+        let mut v: Vec<Window> = g.values().filter(|w| w.workspace == ws && !sealed.contains(&w.id)).cloned().collect();
         v.sort_by_key(|w| w.z);
         v
     }
@@ -745,19 +752,62 @@ impl WindowManager {
     /// workspace's windows even after its output stopped marking it
     /// active.
     pub fn windows_on_workspace(&self, ws: WorkspaceId) -> Vec<Window> {
+        let sealed = self.inner.sealed.read();
         let g = self.inner.windows.read();
-        let mut v: Vec<Window> = g.values().filter(|w| w.workspace == ws).cloned().collect();
+        let mut v: Vec<Window> = g.values().filter(|w| w.workspace == ws && !sealed.contains(&w.id)).cloned().collect();
         v.sort_by_key(|w| w.z);
         v
     }
 
-    /// Every window, all workspaces/outputs, ascending z. Used by
-    /// session persistence to snapshot the full layout.
+    /// Every window, all workspaces/outputs, ascending z (sealed windows
+    /// excluded — see [`all_windows_with_sealed`](Self::all_windows_with_sealed)).
     pub fn all_windows(&self) -> Vec<Window> {
+        let sealed = self.inner.sealed.read();
+        let g = self.inner.windows.read();
+        let mut v: Vec<Window> = g.values().filter(|w| !sealed.contains(&w.id)).cloned().collect();
+        v.sort_by_key(|w| w.z);
+        v
+    }
+
+    /// Every window including sealed ones. Used by session persistence to
+    /// snapshot the full layout.
+    pub fn all_windows_with_sealed(&self) -> Vec<Window> {
         let g = self.inner.windows.read();
         let mut v: Vec<Window> = g.values().cloned().collect();
         v.sort_by_key(|w| w.z);
         v
+    }
+
+    // ----- Öğrenci Modu: sealing --------------------------------------
+
+    /// Seal `id`: it vanishes from every list, draw and hit test and loses
+    /// focus. Returns whether it was newly sealed.
+    pub fn seal(&self, id: WindowId) -> bool {
+        if !self.inner.windows.read().contains_key(&id) {
+            return false;
+        }
+        let new = self.inner.sealed.write().insert(id);
+        if let Some(w) = self.inner.windows.write().get_mut(&id) {
+            w.focused = false;
+        }
+        new
+    }
+
+    /// Seal every current window (entering Öğrenci Modu). Returns the ids.
+    pub fn seal_all(&self) -> Vec<WindowId> {
+        let ids: Vec<WindowId> = self.inner.windows.read().keys().copied().collect();
+        ids.into_iter().filter(|&id| self.seal(id)).collect()
+    }
+
+    /// Unseal everything (leaving Öğrenci Modu). Returns the ids.
+    pub fn unseal_all(&self) -> Vec<WindowId> {
+        let ids: Vec<WindowId> = self.inner.sealed.write().drain().collect();
+        let live = self.inner.windows.read();
+        ids.into_iter().filter(|id| live.contains_key(id)).collect()
+    }
+
+    pub fn is_sealed(&self, id: WindowId) -> bool {
+        self.inner.sealed.read().contains(&id)
     }
 
     /// All windows whose workspace is currently active on *some* output.
@@ -766,10 +816,11 @@ impl WindowManager {
     pub fn list_visible(&self) -> Vec<Window> {
         let active: std::collections::HashSet<WorkspaceId> =
             self.inner.active_per_output.read().values().copied().collect();
+        let sealed = self.inner.sealed.read();
         let g = self.inner.windows.read();
         let mut v: Vec<Window> = g
             .values()
-            .filter(|w| active.contains(&w.workspace))
+            .filter(|w| active.contains(&w.workspace) && !sealed.contains(&w.id))
             .cloned()
             .collect();
         v.sort_by_key(|w| w.z);
@@ -784,9 +835,10 @@ impl WindowManager {
     pub fn hit_test(&self, x: f32, y: f32) -> Option<WindowId> {
         let output = self.output_at(x, y)?;
         let ws = self.active_workspace_on(output)?;
+        let sealed = self.inner.sealed.read();
         let g = self.inner.windows.read();
         g.values()
-            .filter(|w| w.workspace == ws)
+            .filter(|w| w.workspace == ws && !sealed.contains(&w.id))
             .filter(|w| !matches!(w.state, WinState::Minimized))
             .filter(|w| w.geom.contains(x, y))
             .max_by_key(|w| w.z)
@@ -932,9 +984,10 @@ impl WindowManager {
     /// is moved or closed so keyboard input never falls into a void
     /// the user can't escape from with a click.
     pub fn next_focus_candidate(&self, ws: WorkspaceId) -> Option<WindowId> {
+        let sealed = self.inner.sealed.read();
         let g = self.inner.windows.read();
         g.values()
-            .filter(|w| w.workspace == ws)
+            .filter(|w| w.workspace == ws && !sealed.contains(&w.id))
             .filter(|w| !matches!(w.state, WinState::Minimized))
             .max_by_key(|w| w.z)
             .map(|w| w.id)
@@ -945,9 +998,10 @@ impl WindowManager {
     /// "most recently used before it was hidden" pick for a
     /// keyboard-driven un-minimise.
     pub fn topmost_minimized_on(&self, ws: WorkspaceId) -> Option<WindowId> {
+        let sealed = self.inner.sealed.read();
         let g = self.inner.windows.read();
         g.values()
-            .filter(|w| w.workspace == ws)
+            .filter(|w| w.workspace == ws && !sealed.contains(&w.id))
             .filter(|w| matches!(w.state, WinState::Minimized))
             .max_by_key(|w| w.z)
             .map(|w| w.id)
@@ -966,6 +1020,9 @@ impl WindowManager {
     }
 
     pub fn focus(&self, id: WindowId) -> Result<()> {
+        if self.is_sealed(id) {
+            return Err(WmError::Sealed(id));
+        }
         let z = self.next_z() as u32;
         let mut g = self.inner.windows.write();
         if !g.contains_key(&id) {
@@ -1502,5 +1559,30 @@ mod tests {
         let ids: Vec<WindowId> = wm.list_visible().iter().map(|w| w.id).collect();
         assert!(ids.contains(&a));
         assert!(ids.contains(&b));
+    }
+
+    #[test]
+    fn sealed_windows_vanish_and_return() {
+        let wm = WindowManager::new(Monitor { work_area: Rect::new(0.0, 0.0, 1920.0, 1080.0) });
+        let a = wm.open("ogretmen", "Gizli", Rect::new(0.0, 0.0, 400.0, 300.0));
+        let b = wm.open("tahta", "Tahta", Rect::new(500.0, 0.0, 400.0, 300.0));
+        let mut sealed = wm.seal_all();
+        sealed.sort();
+        assert_eq!(sealed, [a, b]);
+        assert!(wm.seal_all().is_empty(), "ikinci kez mühürlenmez");
+        assert!(wm.all_windows().is_empty() && wm.list_visible().is_empty() && wm.list_active().is_empty());
+        assert_eq!(wm.hit_test(100.0, 100.0), None);
+        assert!(matches!(wm.focus(a), Err(WmError::Sealed(_))));
+        assert_eq!(wm.all_windows_with_sealed().len(), 2);
+        // öğrenci penceresi mühürsüz açılır
+        let c = wm.open("cto", "Çarpım", Rect::new(0.0, 0.0, 400.0, 300.0));
+        assert_eq!(wm.list_visible().iter().map(|w| w.id).collect::<Vec<_>>(), [c]);
+        assert_eq!(wm.hit_test(100.0, 100.0), Some(c));
+        wm.close(b).unwrap();
+        let mut back = wm.unseal_all();
+        back.sort();
+        assert_eq!(back, [a]);
+        assert!(wm.focus(a).is_ok());
+        assert_eq!(wm.all_windows().len(), 2);
     }
 }

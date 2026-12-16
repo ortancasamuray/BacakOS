@@ -1,0 +1,47 @@
+# BacakOS Öğrenci Modu politikası
+#
+# Öğrenci Modu, Turan giriş ekranındaki "Öğrenci" düğmesiyle parolasız açılır;
+# Denetim Merkezi → "Çıkış (Öğrenci Modunu Kapat)" ile kapanır ve giriş ekranına
+# dönülür. Açıkken:
+#   * rıhtım ve uygulama menüsü yalnız aşağıdaki uygulamaları gösterir,
+#   * her uygulama bubblewrap (bwrap) içinde çalışır: öğretmenin ev dizini,
+#     takılı diskler, /tmp ve sistem D-Bus'ı (ağ ayarı, paket kurma,
+#     kapatma) görünmez; ev dizini geçicidir, mod kapanınca silinir,
+#   * öğretmenin açık pencereleri gizlenir, mod kapanınca geri gelir,
+#   * listede olmayan bir program pencere açarsa kapatılır.
+#
+# Değişiklik bir sonraki "Öğrenci Modu" açılışında geçerli olur.
+
+# İzin verilen uygulamaların .desktop kimlikleri
+# (/usr/share/applications/<kimlik>.desktop). Kurulu olmayanlar yok sayılır.
+apps = [
+    # eğitim oyunları
+    "cto",
+    "lyd",
+    "pdo",
+    "alansavunmasi",
+    "pizza",
+    "uzaygemisi",
+    "terazibuyucu",
+    # çizim tahtası, belge görüntüleyici, tarayıcı
+    "tahta",
+    "bacak-belge",
+    "tr.org.anadolupanteri.Ruzgar",
+    # hesap makineleri (hangisi kuruluysa)
+    "org.gnome.Calculator",
+    "gnome-calculator",
+    "galculator",
+    "org.kde.kcalc",
+    "qalculate-gtk",
+]
+
+# İzinli uygulamaların pencere açan yardımcı programları (tam yol).
+# Uygulamaların kendi programlarını buraya yazmak gerekmez.
+extra_executables = []
+
+# Öğrencinin dosya kaydedebildiği paylaşılan klasör. "~" öğretmenin ev
+# dizinidir; korumalı alanda ~/Ders olarak görünür. Boş ("") ise yok.
+shared_folder = "~/Ders"
+
+# Öğrenci uygulamalarının internet erişimi.
+network = true

@@ -58,6 +58,8 @@ pub enum DsAction {
     IconThemeAuto,
     /// Return from a list page to the main settings page.
     BackToMain,
+    /// Turan girişi için PIN belirle/değiştir (dokunmatik PIN penceresi).
+    LoginPin,
     /// Root auth required: change the system hostname.
     EditHostname,
     /// Root auth required: toggle auto-login for the session user.

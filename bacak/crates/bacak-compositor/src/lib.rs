@@ -22,6 +22,7 @@ pub mod emoji;
 pub mod text_input;
 pub mod gestures;
 pub mod wm;
+pub mod student;
 
 #[cfg(feature = "runtime")]
 pub mod text;

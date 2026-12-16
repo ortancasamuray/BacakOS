@@ -375,6 +375,25 @@ pub fn resolve_exec(app_id: &str) -> Option<Vec<String>> {
 /// is meaningless for a curses UI). Prefers the Wayland-native `foot`,
 /// falling back through common emulators; if none is installed the bare
 /// command is returned rather than failing outright.
+/// Öğrenci Modu için: `Terminal=true` girdileri terminal emülatörüyle
+/// sarmalandığından reddedilir; `None` = kurulu değil ya da terminal uygulaması.
+pub fn resolve_gui_exec(app_id: &str) -> Option<Vec<String>> {
+    let desktop = find_desktop_file(app_id)?;
+    if desktop_entry_value(&desktop, "Terminal").as_deref() == Some("true") {
+        return None;
+    }
+    let argv = parse_exec(&desktop_entry_value(&desktop, "Exec")?);
+    (!argv.is_empty()).then_some(argv)
+}
+
+/// `.desktop` girdisinin `Categories` alanında `Game` var mı (Öğrenci
+/// Modunda oyunlar rıhtımda değil, yalnız uygulama menüsünde gösterilir).
+pub fn is_game(app_id: &str) -> bool {
+    find_desktop_file(app_id)
+        .and_then(|d| desktop_entry_value(&d, "Categories"))
+        .is_some_and(|c| c.split(';').any(|k| k.trim() == "Game"))
+}
+
 pub fn resolve_launch(app_id: &str) -> Option<Vec<String>> {
     let desktop = find_desktop_file(app_id)?;
     let raw = desktop_entry_value(&desktop, "Exec")?;
