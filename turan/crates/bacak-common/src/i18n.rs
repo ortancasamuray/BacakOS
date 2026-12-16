@@ -47,6 +47,18 @@ pub struct Ui {
     pub password_expired: &'static str,
     pub password_change_failed: &'static str,
     pub account_unavailable: &'static str,
+    // Öğrenci Modu ve parolasız öğretmen girişi.
+    pub student_mode: &'static str,
+    pub pin_login: &'static str,
+    pub qr_login: &'static str,
+    pub or_password: &'static str,
+    pub teacher: &'static str,
+    pub student: &'static str,
+    pub back: &'static str,
+    pub password_login: &'static str,
+    pub qr_not_enrolled: &'static str,
+    pub pin_title: &'static str,
+    pub qr_title: &'static str,
 }
 
 impl Language {
@@ -86,6 +98,17 @@ static TR: Ui = Ui {
     password_expired: "Parolanızın süresi dolmuş.",
     password_change_failed: "Parola değiştirilemedi; yeniden giriş yapıp tekrar deneyin.",
     account_unavailable: "Bu hesap şu anda kullanılamıyor.",
+    student_mode: "Öğrenci Modu",
+    pin_login: "PIN ile Giriş",
+    qr_login: "QR ile Giriş",
+    or_password: "ya da parolayla:",
+    teacher: "Öğretmen",
+    student: "Öğrenci",
+    back: "‹ Geri",
+    password_login: "Parolayla giriş (PIN belirlemek için)",
+    qr_not_enrolled: "Bu hesap Bacak Onay'a kayıtlı değil. PIN ile girin ya da oturumda Denetim Merkezi → Bacak Onay ile telefonu kaydedin.",
+    pin_title: "Giriş PIN'inizi girin",
+    qr_title: "Telefondaki Bacak Onay'da \"QR ile giriş\" ile okutun ya da kodu girin",
 };
 
 static EN: Ui = Ui {
@@ -115,4 +138,15 @@ static EN: Ui = Ui {
     password_expired: "Your password has expired.",
     password_change_failed: "The password could not be changed; log in again and retry.",
     account_unavailable: "This account is currently unavailable.",
+    student_mode: "Student mode",
+    pin_login: "Log in with PIN",
+    qr_login: "Log in with QR",
+    or_password: "or with a password:",
+    teacher: "Teacher",
+    student: "Student",
+    back: "‹ Back",
+    password_login: "Log in with a password (to set a PIN)",
+    qr_not_enrolled: "This account is not enrolled in Bacak Onay. Use the PIN, or enroll the phone in Control Center → Bacak Onay.",
+    pin_title: "Enter your login PIN",
+    qr_title: "Scan with \"QR login\" in the Bacak Onay app, or type the code",
 };

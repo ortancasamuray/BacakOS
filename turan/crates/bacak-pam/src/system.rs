@@ -219,6 +219,7 @@ extern "C" fn conversation_trampoline(
 /// Production authenticator backed by the real PAM stack.
 pub struct SystemAuthenticator {
     tty: String,
+    service: String,
     handle: *mut ffi::PamHandle,
     session_open: bool,
 }
@@ -231,8 +232,15 @@ unsafe impl Send for SystemAuthenticator {}
 impl SystemAuthenticator {
     /// `tty` is the seat's VT (e.g. `tty1`); exposed to PAM modules via PAM_TTY.
     pub fn new(tty: impl Into<String>) -> Self {
+        Self::with_service(tty, crate::PAM_SERVICE)
+    }
+
+    /// A different PAM service, e.g. `bacak-qr` (Bacak Onay QR as the only
+    /// factor).
+    pub fn with_service(tty: impl Into<String>, service: impl Into<String>) -> Self {
         Self {
             tty: tty.into(),
+            service: service.into(),
             handle: ptr::null_mut(),
             session_open: false,
         }
@@ -276,7 +284,7 @@ impl Authenticator for SystemAuthenticator {
         username: &str,
         conv: &mut dyn Conversation,
     ) -> AuthResult<AuthedUser> {
-        let service = CString::new(crate::PAM_SERVICE).map_err(|_| AuthError::Aborted)?;
+        let service = CString::new(self.service.as_str()).map_err(|_| AuthError::Aborted)?;
         let user_c = CString::new(username).map_err(|_| AuthError::Aborted)?;
 
         let mut state = ConvState { conv };

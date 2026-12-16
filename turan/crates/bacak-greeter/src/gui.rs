@@ -17,7 +17,7 @@
 //! a socket it shows a clear error state instead of crashing.
 
 use bacak_common::config::{ColorMode, KeyboardMode};
-use bacak_common::ipc::{GreeterPolicy, Secret};
+use bacak_common::ipc::{AuthMethod, GreeterPolicy, Secret};
 use bacak_common::power::PowerAction;
 use bacak_common::sessions::Session;
 use bacak_common::users::User;
@@ -29,10 +29,11 @@ use std::time::Duration;
 
 /// Commands the UI sends to the worker.
 enum Cmd {
-    StartAuth(String),
+    StartAuth(String, AuthMethod),
     Secret(Secret),
     Cancel,
     StartSession(String),
+    StartStudent(String),
     Power(PowerAction),
 }
 
@@ -107,11 +108,20 @@ fn worker(cmd_rx: Receiver<Cmd>, evt_tx: Sender<Evt>) {
 
     while let Ok(cmd) = cmd_rx.recv() {
         match cmd {
-            Cmd::StartAuth(user) => run_auth(&mut client, &evt_tx, &cmd_rx, user),
+            Cmd::StartAuth(user, method) => run_auth(&mut client, &evt_tx, &cmd_rx, user, method),
             Cmd::StartSession(id) => match client.start_session(&id) {
                 Ok(()) => {
                     let _ = evt_tx.send(Evt::SessionStarting);
                     return; // greeter hands over; worker is done
+                }
+                Err(e) => {
+                    let _ = evt_tx.send(Evt::Error(e.to_string()));
+                }
+            },
+            Cmd::StartStudent(user) => match client.start_student_session(&user) {
+                Ok(()) => {
+                    let _ = evt_tx.send(Evt::SessionStarting);
+                    return;
                 }
                 Err(e) => {
                     let _ = evt_tx.send(Evt::Error(e.to_string()));
@@ -134,8 +144,9 @@ fn run_auth(
     evt_tx: &Sender<Evt>,
     cmd_rx: &Receiver<Cmd>,
     user: String,
+    method: AuthMethod,
 ) {
-    let mut step = match client.start_auth(&user) {
+    let mut step = match client.start_auth_with(&user, method) {
         Ok(s) => s,
         Err(e) => {
             let _ = evt_tx.send(Evt::AuthFail(e.to_string()));
@@ -274,6 +285,36 @@ struct GreeterApp {
     qr_istegi: bool,
     /// The phone QR shown beside the Bacak Onay code prompt.
     telefon: Option<(telefon_onayi::Oturum, egui::TextureHandle)>,
+    /// "Öğrenci Modu" düğmesi (daemon'dan).
+    student_enabled: bool,
+    /// Giriş PIN'i belirlemiş / Bacak Onay'a kayıtlı kullanıcılar (daemon'dan).
+    pin_users: Vec<String>,
+    qr_users: Vec<String>,
+    /// Öğretmen ekranı açık (ilk ekran: yalnız Öğretmen / Öğrenci düğmeleri).
+    teacher: bool,
+    /// Parolayla giriş formu açık (PIN'i/QR'ı olmayan hesap, ilk kurulum).
+    password_form: bool,
+    /// The method of the auth in progress (PIN/QR prompts get the keypad).
+    method: AuthMethod,
+    /// Rakam tuşlarının yerleşimi: her soru ekranında ve her basışta karıştırılır.
+    keypad_digits: [u8; 10],
+    /// Bir rakama basıldıktan sonra bu ana dek bütün rakam tuşları `*` gösterir
+    /// (omzun üstünden bakan, basılan tuşu göremesin).
+    keypad_hide_until: Option<std::time::Instant>,
+}
+
+/// 0–9'u rastgele sıralar (Fisher–Yates, işletim sistemi rastgeleliğiyle).
+fn shuffled_digits() -> [u8; 10] {
+    let mut d = [0u8, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+    let mut rnd = [0u8; 40];
+    if getrandom::fill(&mut rnd).is_err() {
+        return d;
+    }
+    for i in (1..10).rev() {
+        let r = u32::from_le_bytes(rnd[i * 4..i * 4 + 4].try_into().unwrap());
+        d.swap(i, (r % (i as u32 + 1)) as usize);
+    }
+    d
 }
 
 impl GreeterApp {
@@ -299,6 +340,14 @@ impl GreeterApp {
             osk_shift: false,
             qr_istegi: false,
             telefon: None,
+            student_enabled: false,
+            pin_users: Vec::new(),
+            keypad_digits: shuffled_digits(),
+            keypad_hide_until: None,
+            teacher: false,
+            password_form: false,
+            qr_users: Vec::new(),
+            method: AuthMethod::Password,
         }
     }
 
@@ -314,6 +363,9 @@ impl GreeterApp {
                         self.selected_session = s;
                     }
                     self.policy = w.policy;
+                    self.student_enabled = w.student_enabled;
+                    self.pin_users = w.pin_users;
+                    self.qr_users = w.qr_users;
                     self.apply_appearance(ctx);
                     self.phase = Phase::Login;
                 }
@@ -344,6 +396,8 @@ impl GreeterApp {
                         self.prompt_label = message;
                         self.secret_mask = !echo;
                         self.secret.clear();
+                        self.keypad_digits = shuffled_digits();
+                        self.keypad_hide_until = None;
                         self.phase = Phase::Prompting;
                         if qr {
                             self.telefon = telefon_onayi::Oturum::baslat(&self.selected_user).and_then(|o| {
@@ -383,7 +437,7 @@ impl GreeterApp {
                 }
                 Evt::Error(msg) => {
                     self.error = msg;
-                    if self.phase == Phase::Authenticating {
+                    if matches!(self.phase, Phase::Authenticating | Phase::Starting) {
                         self.phase = Phase::Login;
                     }
                 }
@@ -614,7 +668,39 @@ impl GreeterApp {
         // drop); the buffer is left empty.
         self.pending_secret = Some(Secret::new(std::mem::take(&mut self.secret)));
         self.phase = Phase::Authenticating;
-        let _ = self.cmd_tx.send(Cmd::StartAuth(self.selected_user.clone()));
+        self.method = AuthMethod::Password;
+        let _ = self.cmd_tx.send(Cmd::StartAuth(self.selected_user.clone(), AuthMethod::Password));
+    }
+
+    /// "PIN ile Giriş" / "QR ile Giriş": parolasız öğretmen girişi. Daemon
+    /// PIN'i (ya da QR'dan gelen Bacak Onay kodunu) sorar; ekranda dokunmatik
+    /// rakam tuşları çıkar.
+    fn submit_method(&mut self, method: AuthMethod) {
+        if self.selected_user.is_empty() {
+            self.error = self.t().choose_user.into();
+            return;
+        }
+        self.error.clear();
+        self.info.clear();
+        self.secret.clear();
+        self.pending_secret = None;
+        self.osk_open = false;
+        self.osk_shift = false;
+        self.method = method;
+        self.phase = Phase::Authenticating;
+        let _ = self.cmd_tx.send(Cmd::StartAuth(self.selected_user.clone(), method));
+    }
+
+    /// "Öğrenci Modu": seçili hesabın oturumunu parolasız, öğrenci modunda aç
+    /// (yönetici ayarda bir hesap belirlediyse daemon onu kullanır).
+    fn submit_student(&mut self) {
+        let user = self.selected_user.clone();
+        self.error.clear();
+        self.info.clear();
+        self.secret.clear();
+        self.osk_open = false;
+        self.phase = Phase::Starting;
+        let _ = self.cmd_tx.send(Cmd::StartStudent(user));
     }
 
     fn submit_prompt(&mut self) {
@@ -677,7 +763,20 @@ impl eframe::App for GreeterApp {
         });
 
         // On-screen keyboard sits above the power bar, only while typing.
-        if self.osk_active() && matches!(self.phase, Phase::Login | Phase::Prompting) {
+        // PIN/QR prompts have their own keypad; no letter keyboard there.
+        let keypad = self.phase == Phase::Prompting
+            && (self.method != AuthMethod::Password || self.telefon.is_some());
+        // Login screens need typing only for the password form or a manual
+        // username; the role/PIN/QR buttons don't.
+        let typing = match self.phase {
+            Phase::Login => {
+                self.teacher
+                    && (self.password_form
+                        || !(self.policy.greeter.show_user_list && !self.users.is_empty()))
+            }
+            _ => true,
+        };
+        if self.osk_active() && !keypad && typing && matches!(self.phase, Phase::Login | Phase::Prompting) {
             egui::TopBottomPanel::bottom("osk").show(ctx, |ui| {
                 self.view_osk(ui);
             });
@@ -691,7 +790,10 @@ impl eframe::App for GreeterApp {
             const PAD: f32 = 28.0;
             let form_w = FORM_W.min(ui.available_width() - 32.0 - PAD * 2.0);
             let card_w = form_w + PAD * 2.0;
-            let top = ((ui.available_height() - 480.0) * 0.4).max(16.0);
+            // The PIN/QR keypad screen is tall: start it near the top.
+            let tall = self.phase == Phase::Prompting
+                && (self.method != AuthMethod::Password || self.telefon.is_some());
+            let top = if tall { 8.0 } else { ((ui.available_height() - 480.0) * 0.4).max(16.0) };
             ui.add_space(top);
 
             ui.vertical_centered(|ui| {
@@ -787,13 +889,71 @@ impl GreeterApp {
         });
     }
 
+    /// A big, touch-friendly full-width button.
+    fn big_button(ui: &mut egui::Ui, w: f32, h: f32, text: &str, fill: egui::Color32) -> bool {
+        // Yazı düğme yüksekliğiyle büyür (dokunmatik tahtada uzaktan okunsun).
+        let size = (h * 0.32).clamp(18.0, 30.0);
+        let b = egui::Button::new(egui::RichText::new(text).size(size).strong().color(egui::Color32::WHITE))
+            .fill(fill)
+            .rounding(10.0);
+        ui.add_sized([w, h], b).clicked()
+    }
+
     fn view_login(&mut self, ui: &mut egui::Ui) {
+        if self.teacher {
+            self.view_teacher(ui);
+        } else {
+            self.view_choose_role(ui);
+        }
+    }
+
+    /// İlk ekran: yalnız "Öğretmen" ve "Öğrenci" düğmeleri.
+    fn view_choose_role(&mut self, ui: &mut egui::Ui) {
+        let t = self.t();
+        let w = ui.available_width();
+        let accent = ui.visuals().selection.bg_fill;
+        ui.add_space(8.0);
+        if Self::big_button(ui, w, 96.0, t.teacher, accent) {
+            self.teacher = true;
+            self.password_form = false;
+            self.error.clear();
+        }
+        if self.student_enabled {
+            ui.add_space(16.0);
+            if Self::big_button(ui, w, 96.0, t.student, egui::Color32::from_rgb(33, 158, 92)) {
+                self.error.clear();
+                self.submit_student();
+            }
+        }
+        ui.add_space(8.0);
+    }
+
+    /// Öğretmen ekranı: hesap seçimi + "PIN ile Giriş" / "QR ile Giriş".
+    fn view_teacher(&mut self, ui: &mut egui::Ui) {
         let t = self.t();
         let show_list = self.policy.greeter.show_user_list && !self.users.is_empty();
         let w = ui.available_width();
+        let accent = ui.visuals().selection.bg_fill;
 
-        // User list — full-width rows, tidy and touch-friendly.
-        if show_list {
+        let back = egui::Button::new(egui::RichText::new(t.back).size(18.0)).rounding(10.0);
+        if ui.add_sized([120.0, 44.0], back).clicked() {
+            self.teacher = false;
+            self.password_form = false;
+            self.secret.clear();
+            self.osk_open = false;
+            self.error.clear();
+            return;
+        }
+        ui.add_space(10.0);
+
+        // Hatırlanan son kullanıcı artık yoksa (silinmiş, gizlenmiş) listede
+        // görünen hesap yerine onunla giriş denenmesin.
+        if show_list && !self.users.iter().any(|u| u.name == self.selected_user) {
+            self.selected_user = if self.users.len() == 1 { self.users[0].name.clone() } else { String::new() };
+        }
+
+        // Hesap: birden çok kullanıcı varsa büyük satırlarla seçilir.
+        if show_list && self.users.len() > 1 {
             let users: Vec<(String, String)> = self
                 .users
                 .iter()
@@ -803,8 +963,8 @@ impl GreeterApp {
                 let selected = self.selected_user == name;
                 if ui
                     .add_sized(
-                        [w, 44.0],
-                        egui::SelectableLabel::new(selected, display.as_str()),
+                        [w, 52.0],
+                        egui::SelectableLabel::new(selected, egui::RichText::new(display.as_str()).size(19.0)),
                     )
                     .clicked()
                 {
@@ -812,12 +972,11 @@ impl GreeterApp {
                 }
             }
             ui.add_space(12.0);
-        }
-
-        // Manual username entry. Shown when the admin allows it, or as a
-        // fallback when there is no user list to pick from (otherwise there
-        // would be no way to choose an account).
-        if self.policy.greeter.allow_manual_login || !show_list {
+        } else if show_list {
+            let name = self.users[0].display_name().to_string();
+            ui.vertical_centered(|ui| ui.label(egui::RichText::new(name).size(24.0).strong()));
+            ui.add_space(12.0);
+        } else {
             ui.label(t.user);
             let r = ui.add_sized(
                 [w, 34.0],
@@ -826,68 +985,140 @@ impl GreeterApp {
             if r.has_focus() {
                 self.note_focus(Field::User);
             }
-            ui.add_space(8.0);
+            ui.add_space(12.0);
         }
 
-        // Password field.
-        ui.label(t.password);
-        let resp = ui.add_sized(
-            [w, 34.0],
-            egui::TextEdit::singleline(&mut self.secret)
-                .password(true)
-                .hint_text(t.password_hint),
-        );
-        let secret_id = resp.id;
-        if resp.has_focus() {
-            self.note_focus(Field::Secret);
+        let user_ok = !self.selected_user.is_empty();
+        if Self::big_button(ui, w, 72.0, t.pin_login, accent) && user_ok {
+            self.submit_method(AuthMethod::Pin);
         }
-        let entered = resp.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter));
         ui.add_space(12.0);
+        if Self::big_button(ui, w, 72.0, t.qr_login, egui::Color32::from_rgb(110, 84, 200)) && user_ok {
+            if self.qr_users.contains(&self.selected_user) {
+                self.submit_method(AuthMethod::Qr);
+            } else {
+                self.error = t.qr_not_enrolled.into();
+            }
+        }
 
-        // Session selector — full width.
-        ui.label(t.session);
-        let current = self
-            .sessions
-            .iter()
-            .find(|s| s.id == self.selected_session)
-            .map(|s| s.name.clone())
-            .unwrap_or_else(|| "Default".into());
-        egui::ComboBox::from_id_salt("session")
-            .selected_text(current)
-            .width(w)
-            .show_ui(ui, |ui| {
-                let sessions: Vec<(String, String)> = self
-                    .sessions
-                    .iter()
-                    .map(|s| (s.id.clone(), s.name.clone()))
-                    .collect();
-                for (id, name) in sessions {
-                    ui.selectable_value(&mut self.selected_session, id, name);
+        // Parola yalnız ilk kurulum içindir: giriş PIN'i olmayan hesapta
+        // (PIN, oturum içinde Denetim Merkezi'nden belirlenir).
+        let has_pin = self.pin_users.contains(&self.selected_user);
+        if user_ok && !has_pin {
+            ui.add_space(14.0);
+            if !self.password_form {
+                if ui.add(egui::Button::new(egui::RichText::new(t.password_login).weak()).frame(false)).clicked() {
+                    self.password_form = true;
+                }
+            } else {
+                ui.label(t.password);
+                let resp = ui.add_sized(
+                    [w, 34.0],
+                    egui::TextEdit::singleline(&mut self.secret)
+                        .password(true)
+                        .hint_text(t.password_hint),
+                );
+                let secret_id = resp.id;
+                if resp.has_focus() {
+                    self.note_focus(Field::Secret);
+                }
+                let entered = resp.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter));
+                ui.add_space(8.0);
+                let login = egui::Button::new(egui::RichText::new(t.log_in).strong().color(egui::Color32::WHITE))
+                    .fill(accent);
+                if ui.add_sized([w, 44.0], login).clicked() || entered {
+                    self.submit_login();
+                }
+                // Never let egui retain a plaintext password in its undo history.
+                Self::wipe_undoer(ui.ctx(), secret_id);
+            }
+        }
+    }
+
+    /// Touch keypad for PIN / Bacak Onay code entry: 1–9, Sil, 0, Tamam.
+    fn view_keypad(&mut self, ui: &mut egui::Ui, w: f32) {
+        let gap = 10.0;
+        let kw = (w - 2.0 * gap) / 3.0;
+        let kh = 58.0;
+        let now = std::time::Instant::now();
+        let hidden = match self.keypad_hide_until {
+            Some(t) if now < t => {
+                ui.ctx().request_repaint_after(t - now);
+                true
+            }
+            _ => false,
+        };
+        let d = self.keypad_digits.map(|n| char::from(b'0' + n).to_string());
+        let rows: [[&str; 3]; 4] = [
+            [&d[0], &d[1], &d[2]],
+            [&d[3], &d[4], &d[5]],
+            [&d[6], &d[7], &d[8]],
+            ["Sil", &d[9], "Tamam"],
+        ];
+        for row in rows {
+            ui.horizontal(|ui| {
+                ui.spacing_mut().item_spacing.x = gap;
+                for key in row {
+                    let (fill, size) = match key {
+                        "Tamam" => (egui::Color32::from_rgb(33, 158, 92), 20.0),
+                        "Sil" => (ui.visuals().widgets.inactive.bg_fill, 20.0),
+                        _ => (ui.visuals().widgets.inactive.bg_fill.gamma_multiply(1.6), 28.0),
+                    };
+                    let label = if hidden && key.len() == 1 { "*" } else { key };
+                    let b = egui::Button::new(egui::RichText::new(label).size(size).strong()).fill(fill).rounding(10.0);
+                    if ui.add_sized([kw, kh], b).clicked() {
+                        match key {
+                            "Sil" => {
+                                self.secret.pop();
+                            }
+                            "Tamam" => self.submit_prompt(),
+                            digit => {
+                                if self.secret.len() < 12 {
+                                    self.secret.push_str(digit);
+                                }
+                                // Her basışta yeni yerleşim: parmak izi/leke
+                                // ve omuz üstünden bakış PIN'i ele vermesin.
+                                self.keypad_digits = shuffled_digits();
+                                self.keypad_hide_until = Some(now + std::time::Duration::from_millis(400));
+                                ui.ctx().request_repaint();
+                            }
+                        }
+                    }
                 }
             });
-        ui.add_space(16.0);
-
-        // Log in — full-width, accent-filled primary button.
-        let accent = ui.visuals().selection.bg_fill;
-        let login = egui::Button::new(
-            egui::RichText::new(t.log_in).strong().color(egui::Color32::WHITE),
-        )
-        .fill(accent);
-        if ui.add_sized([w, 44.0], login).clicked() || entered {
-            self.submit_login();
+            ui.add_space(gap - ui.spacing().item_spacing.y);
         }
-
-        // Never let egui retain a plaintext password in its undo history.
-        Self::wipe_undoer(ui.ctx(), secret_id);
     }
 
     fn view_prompt(&mut self, ui: &mut egui::Ui) {
         let t = self.t();
         let w = ui.available_width();
-        ui.label(&self.prompt_label);
+        // Digits only: PIN, or a Bacak Onay code (QR shown) — also when it is
+        // the second step of a password login.
+        let keypad = self.method != AuthMethod::Password || self.telefon.is_some();
+        let title = match self.method {
+            AuthMethod::Pin => t.pin_title.to_string(),
+            AuthMethod::Qr => t.qr_title.to_string(),
+            AuthMethod::Password => self.prompt_label.clone(),
+        };
+        ui.label(egui::RichText::new(title).size(if keypad { 18.0 } else { 14.0 }));
+        ui.add_space(6.0);
+
+        // QR first (Bacak Onay): the phone answers the prompt by itself.
+        if let Some((_, doku)) = &self.telefon {
+            ui.vertical_centered(|ui| {
+                let kenar = (w * 0.7).min(240.0);
+                ui.add(egui::Image::new(egui::load::SizedTexture::new(doku.id(), [kenar, kenar])));
+            });
+            ui.add_space(10.0);
+        }
+
         let resp = ui.add_sized(
-            [w, 34.0],
-            egui::TextEdit::singleline(&mut self.secret).password(self.secret_mask),
+            [w, if keypad { 44.0 } else { 34.0 }],
+            egui::TextEdit::singleline(&mut self.secret)
+                .password(self.secret_mask)
+                .font(if keypad { egui::TextStyle::Heading } else { egui::TextStyle::Body })
+                .horizontal_align(if keypad { egui::Align::Center } else { egui::Align::Min }),
         );
         let secret_id = resp.id;
         if resp.has_focus() {
@@ -895,35 +1126,25 @@ impl GreeterApp {
         }
         let entered = resp.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter));
         ui.add_space(12.0);
-        ui.horizontal(|ui| {
-            let bw = (w - 8.0) / 2.0;
-            if ui
-                .add_sized([bw, 42.0], egui::Button::new(t.submit))
-                .clicked()
-                || entered
-            {
-                self.submit_prompt();
-            }
-            if ui
-                .add_sized([bw, 42.0], egui::Button::new(t.cancel))
-                .clicked()
-            {
-                let _ = self.cmd_tx.send(Cmd::Cancel);
-                self.phase = Phase::Login;
-                self.secret.clear();
-                self.osk_open = false;
-                self.telefon = None;
-            }
-        });
+        if entered {
+            self.submit_prompt();
+        }
 
-        if let Some((_, doku)) = &self.telefon {
-            ui.add_space(16.0);
-            ui.vertical_centered(|ui| {
-                ui.label("ya da telefondaki Bacak Onay'da \"QR ile giriş\" ile okutun:");
-                ui.add_space(6.0);
-                let kenar = (w * 0.62).min(240.0);
-                ui.add(egui::Image::new(egui::load::SizedTexture::new(doku.id(), [kenar, kenar])));
-            });
+        if keypad {
+            self.view_keypad(ui, w);
+        } else if ui.add_sized([w, 42.0], egui::Button::new(t.submit)).clicked() {
+            self.submit_prompt();
+        }
+        ui.add_space(6.0);
+        let cancel = egui::Button::new(egui::RichText::new(t.cancel).size(18.0).color(egui::Color32::WHITE))
+            .fill(egui::Color32::from_rgb(150, 50, 50))
+            .rounding(10.0);
+        if ui.add_sized([w, if keypad { 56.0 } else { 42.0 }], cancel).clicked() {
+            let _ = self.cmd_tx.send(Cmd::Cancel);
+            self.phase = Phase::Login;
+            self.secret.clear();
+            self.osk_open = false;
+            self.telefon = None;
         }
 
         // Never let egui retain a plaintext secret in its undo history.

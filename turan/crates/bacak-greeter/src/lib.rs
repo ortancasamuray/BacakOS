@@ -6,7 +6,7 @@
 //! drives the same client. Keeping the protocol logic here (and out of the GUI)
 //! means it can be unit-tested without a display.
 
-use bacak_common::ipc::{GreeterPolicy, Request, Response, Secret, PROTOCOL_VERSION};
+use bacak_common::ipc::{AuthMethod, GreeterPolicy, Request, Response, Secret, PROTOCOL_VERSION};
 use bacak_common::power::PowerAction;
 use bacak_common::sessions::Session;
 use bacak_common::users::User;
@@ -50,6 +50,12 @@ pub struct Welcome {
     pub last_session: Option<String>,
     /// Admin policy the frontend must honour (from the daemon's config).
     pub policy: GreeterPolicy,
+    /// Whether to offer the "Öğrenci Modu" button.
+    pub student_enabled: bool,
+    /// Users with a login PIN ("PIN ile Giriş").
+    pub pin_users: Vec<String>,
+    /// Users enrolled in Bacak Onay ("QR ile Giriş").
+    pub qr_users: Vec<String>,
 }
 
 /// One step the frontend must act on while authenticating.
@@ -94,6 +100,9 @@ impl GreeterClient {
                 last_user,
                 last_session,
                 policy,
+                student_enabled,
+                pin_users,
+                qr_users,
             } => {
                 if protocol != PROTOCOL_VERSION {
                     return Err(GreeterError::Protocol(format!(
@@ -107,6 +116,9 @@ impl GreeterClient {
                         last_user,
                         last_session,
                         policy,
+                        student_enabled,
+                        pin_users,
+                        qr_users,
                     },
                 ))
             }
@@ -139,8 +151,14 @@ impl GreeterClient {
     /// Begin authentication. The frontend then loops calling [`Self::next_step`]
     /// and answering prompts with [`Self::answer`] until a `Done` step.
     pub fn start_auth(&mut self, username: &str) -> Result<AuthStep> {
+        self.start_auth_with(username, AuthMethod::Password)
+    }
+
+    /// [`Self::start_auth`] with a chosen method (password, PIN or QR).
+    pub fn start_auth_with(&mut self, username: &str, method: AuthMethod) -> Result<AuthStep> {
         self.send(&Request::StartAuth {
             username: username.to_string(),
+            method,
         })?;
         self.next_step()
     }
@@ -197,6 +215,20 @@ impl GreeterClient {
     pub fn start_session(&mut self, session_id: &str) -> Result<()> {
         self.send(&Request::StartSession {
             session_id: session_id.to_string(),
+        })?;
+        match self.recv()? {
+            Response::SessionStarting => Ok(()),
+            Response::Error { message } => Err(GreeterError::Protocol(message)),
+            other => Err(GreeterError::Protocol(format!(
+                "expected SessionStarting, got {other:?}"
+            ))),
+        }
+    }
+
+    /// Öğrenci Modu: `username`'in oturumunu parolasız, öğrenci modunda başlat.
+    pub fn start_student_session(&mut self, username: &str) -> Result<()> {
+        self.send(&Request::StartStudentSession {
+            username: username.to_string(),
         })?;
         match self.recv()? {
             Response::SessionStarting => Ok(()),

@@ -17,6 +17,7 @@ mod ipc;
 mod launch;
 mod power;
 mod seat;
+mod student;
 
 use bacak_common::config::Config;
 use std::process::ExitCode;
@@ -80,13 +81,13 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
         launch::reap(greeter, greeter_uid);
 
         match outcome {
-            ipc::Outcome::StartSession { user, session, env } => {
+            ipc::Outcome::StartSession { user, session, env, pam_service } => {
                 // Open the user's logind session in the child's pre_exec via the
                 // `bacak-display-manager` PAM service (same verified mechanism as
                 // autologin), so the user's compositor becomes the session leader
                 // and is granted the seat. Auth already happened; this opens the
                 // session only (acct_mgmt + setcred + open_session).
-                launch::run_session(&config, &user, &session, env, Some("bacak-display-manager"))?;
+                launch::run_session(&config, &user, &session, env, Some(pam_service))?;
                 if seat::system_stopping() {
                     log::info!("session for '{user}' ended; system is shutting down, exiting");
                     return Ok(());

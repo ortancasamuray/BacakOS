@@ -14,13 +14,15 @@
 
 use crate::ipc::{self, Conn, Outcome};
 use bacak_common::config::{Config, Language};
-use bacak_common::ipc::{Response, Secret};
+use bacak_common::ipc::{AuthMethod, Response, Secret};
 use bacak_common::sessions;
 use bacak_pam::{AuthError, AuthResult, Authenticator, Conversation, Prompt};
 
 /// Per-greeter authentication state, reset between attempts.
 pub struct AuthSlot {
     authed_user: Option<String>,
+    /// How `authed_user` was authenticated (picks the session's PAM service).
+    method: AuthMethod,
     authenticator: Option<Box<dyn Authenticator>>,
     default_session: String,
     language: Language,
@@ -30,6 +32,7 @@ impl AuthSlot {
     pub fn new(config: &Config) -> Self {
         Self {
             authed_user: None,
+            method: AuthMethod::Password,
             authenticator: None,
             default_session: config.sessions.default_session.clone(),
             language: config.greeter.language,
@@ -48,11 +51,13 @@ impl AuthSlot {
     pub fn begin(
         &mut self,
         username: &str,
+        method: AuthMethod,
         conn: &mut Conn,
     ) -> Result<(), Box<dyn std::error::Error>> {
         self.reset();
+        self.method = method;
 
-        let mut authenticator = build_authenticator();
+        let mut authenticator = build_authenticator(method);
         let result = {
             let mut conv = IpcConversation { conn, language: self.language };
             authenticator.authenticate(username, &mut conv)
@@ -130,7 +135,15 @@ impl AuthSlot {
 
         conn.write_response(&Response::SessionStarting)?;
         log::info!("starting session '{}' for '{}'", session.id, user);
-        Ok(Some(Outcome::StartSession { user, session, env }))
+        // A password login opens its session through the full stack; PIN and
+        // QR logins authenticated elsewhere, so the session is opened by the
+        // prompt-less autologin service (account + session management only).
+        let pam_service = match self.method {
+            AuthMethod::Password => "bacak-display-manager",
+            AuthMethod::Pin | AuthMethod::Qr => crate::student::SESSION_PAM_SERVICE,
+        };
+        log::info!("'{user}' giriş yöntemi: {:?}", self.method);
+        Ok(Some(Outcome::StartSession { user, session, env, pam_service }))
     }
 }
 
@@ -220,7 +233,10 @@ fn display_auth_error(e: &AuthError, lang: Language) -> String {
 }
 
 #[cfg(not(feature = "system-pam"))]
-fn build_authenticator() -> Box<dyn Authenticator> {
+fn build_authenticator(method: AuthMethod) -> Box<dyn Authenticator> {
+    if method == AuthMethod::Pin {
+        return Box::new(crate::student::PinAuthenticator);
+    }
     // DEV ONLY: accepts the password "bacak" for whatever username is entered,
     // so the greeter UI can be exercised without a real PAM stack. The daemon
     // logs a loud warning at startup for non-system-pam builds.
@@ -258,13 +274,20 @@ impl Authenticator for MockSeeded {
 }
 
 #[cfg(feature = "system-pam")]
-fn build_authenticator() -> Box<dyn Authenticator> {
+fn build_authenticator(method: AuthMethod) -> Box<dyn Authenticator> {
     // Real PAM. `tty` should be the seat VT; resolved from the environment the
     // service sets (`XDG_VTNR`). See systemd/bacak-display-manager.service.
     let tty = std::env::var("XDG_VTNR")
         .map(|n| format!("tty{n}"))
         .unwrap_or_else(|_| "tty1".into());
-    Box::new(bacak_pam::system::SystemAuthenticator::new(tty))
+    match method {
+        AuthMethod::Password => Box::new(bacak_pam::system::SystemAuthenticator::new(tty)),
+        AuthMethod::Qr => Box::new(bacak_pam::system::SystemAuthenticator::with_service(
+            tty,
+            crate::student::QR_PAM_SERVICE,
+        )),
+        AuthMethod::Pin => Box::new(crate::student::PinAuthenticator),
+    }
 }
 
 #[cfg(test)]

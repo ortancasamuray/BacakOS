@@ -103,6 +103,9 @@ fn handle(stream: UnixStream) {
                     last_user: Some("ayse".into()),
                     last_session: Some("bacak".into()),
                     policy: bacak_common::ipc::GreeterPolicy::default(),
+                    student_enabled: false,
+            pin_users: Vec::new(),
+            qr_users: Vec::new(),
                 });
             }
             Request::ListUsers => {
@@ -117,7 +120,7 @@ fn handle(stream: UnixStream) {
                     sessions: demo_sessions(),
                 });
             }
-            Request::StartAuth { username } => {
+            Request::StartAuth { username, .. } => {
                 eprintln!("[mock-daemon] StartAuth({username})");
                 send(&Response::AuthPrompt {
                     message: "Password: ".into(),
@@ -139,6 +142,10 @@ fn handle(stream: UnixStream) {
             Request::CancelAuth => eprintln!("[mock-daemon] CancelAuth"),
             Request::StartSession { session_id } => {
                 eprintln!("[mock-daemon] StartSession({session_id})");
+                send(&Response::SessionStarting);
+            }
+            Request::StartStudentSession { username } => {
+                eprintln!("[mock-daemon] StartStudentSession({username})");
                 send(&Response::SessionStarting);
             }
             Request::Power { action } => {

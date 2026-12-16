@@ -23,6 +23,7 @@ env_logger = { workspace = true }
 nix = { workspace = true }
 serde = { workspace = true }
 serde_json = "1"
+sha2 = "0.10"
 
 # ---------------------------------------------------------------------------
 # Debian packaging (cargo-deb). Builds a single binary package `bacak-display-
@@ -60,6 +61,7 @@ conf-files = [
     "/etc/pam.d/bacak-display-manager",
     "/etc/pam.d/bacak-autologin",
     "/etc/pam.d/bacak-greeter",
+    "/etc/pam.d/bacak-qr",
     "/etc/bacak-display-manager/weston-greeter.ini",
 ]
 assets = [
@@ -77,6 +79,7 @@ assets = [
     ["../../pam/bacak-display-manager", "etc/pam.d/bacak-display-manager", "644"],
     ["../../pam/bacak-autologin", "etc/pam.d/bacak-autologin", "644"],
     ["../../pam/bacak-greeter", "etc/pam.d/bacak-greeter", "644"],
+    ["../../pam/bacak-qr", "etc/pam.d/bacak-qr", "644"],
     ["../../systemd/bacak-display-manager.service", "usr/lib/systemd/system/bacak-display-manager.service", "644"],
     ["../../README.md", "usr/share/doc/bacak-display-manager/README.md", "644"],
     ["../../docs/*.md", "usr/share/doc/bacak-display-manager/", "644"],

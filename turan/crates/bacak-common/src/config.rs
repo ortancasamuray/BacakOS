@@ -24,6 +24,7 @@ pub struct Config {
     pub accessibility: Accessibility,
     pub power: Power,
     pub sessions: Sessions,
+    pub student_mode: StudentMode,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -274,6 +275,24 @@ impl Default for Sessions {
     }
 }
 
+/// Öğrenci Modu: greeter'da "Öğrenci Modu" düğmesi. Oturum **parola
+/// sorulmadan** açılır ama baştan sona öğrenci modundadır (yalnız izinli
+/// uygulamalar, korumalı alanda; öğretmen dosyaları görünmez). Çıkış oturumu
+/// kapatır. `enabled = false` düğmeyi kaldırır.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(default, deny_unknown_fields)]
+pub struct StudentMode {
+    pub enabled: bool,
+    /// Öğrenci oturumunun açılacağı hesap; boşsa greeter'da seçili kullanıcı.
+    pub user: Option<String>,
+}
+
+impl Default for StudentMode {
+    fn default() -> Self {
+        Self { enabled: true, user: None }
+    }
+}
+
 impl Config {
     /// Load the config from `path`. A missing file is **not** an error — it
     /// yields defaults, so the daemon always has a usable configuration.
@@ -306,6 +325,13 @@ mod tests {
         assert!(c.greeter.show_user_list);
         assert_eq!(c.theme.mode, ColorMode::Dark);
         assert_eq!(c.sessions.wayland_dirs.len(), 1);
+        assert!(c.student_mode.enabled);
+    }
+
+    #[test]
+    fn student_mode_can_be_disabled() {
+        let c: Config = toml::from_str("[student_mode]\nenabled = false\n").unwrap();
+        assert!(!c.student_mode.enabled);
     }
 
     #[test]

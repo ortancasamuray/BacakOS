@@ -39,6 +39,9 @@ fn scripted_daemon(listener: UnixListener) {
             last_user: Some("ayse".into()),
             last_session: Some("bacak".into()),
             policy: bacak_common::ipc::GreeterPolicy::default(),
+            student_enabled: false,
+            pin_users: Vec::new(),
+            qr_users: Vec::new(),
         },
     );
 
@@ -60,7 +63,7 @@ fn scripted_daemon(listener: UnixListener) {
 
     // Auth: one masked prompt, correct answer, success.
     match recv(&mut reader) {
-        Request::StartAuth { username } => assert_eq!(username, "ayse"),
+        Request::StartAuth { username, .. } => assert_eq!(username, "ayse"),
         other => panic!("expected StartAuth, got {other:?}"),
     }
     send(
@@ -156,6 +159,9 @@ fn cancelling_daemon(listener: UnixListener) {
             last_user: None,
             last_session: None,
             policy: bacak_common::ipc::GreeterPolicy::default(),
+            student_enabled: false,
+            pin_users: Vec::new(),
+            qr_users: Vec::new(),
         },
     );
 

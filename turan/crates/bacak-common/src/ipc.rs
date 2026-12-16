@@ -93,6 +93,19 @@ pub struct GreeterPolicy {
     pub keyboard: VirtualKeyboard,
 }
 
+/// How the greeter wants a user authenticated.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum AuthMethod {
+    /// The full PAM stack (`bacak-display-manager`): password (+ Bacak Onay).
+    #[default]
+    Password,
+    /// The teacher's login PIN (set in the session, verified by the daemon).
+    Pin,
+    /// Bacak Onay code from the phone via QR only (`bacak-qr` PAM service).
+    Qr,
+}
+
 /// Messages the greeter sends to the daemon.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(tag = "type", rename_all = "snake_case")]
@@ -104,7 +117,11 @@ pub enum Request {
     /// Ask for the list of discovered sessions.
     ListSessions,
     /// Begin a PAM conversation for `username`.
-    StartAuth { username: String },
+    StartAuth {
+        username: String,
+        #[serde(default)]
+        method: AuthMethod,
+    },
     /// Reply to a PAM prompt (a password, PIN, or other secret).
     ///
     /// Carried in a [`Secret`] wrapper: redacted in any `Debug`/log output and
@@ -114,6 +131,9 @@ pub enum Request {
     CancelAuth,
     /// After a successful auth, launch this session for the authed user.
     StartSession { session_id: String },
+    /// Öğrenci Modu: `username`'in (ya da ayardaki hesabın) oturumunu
+    /// parolasız, öğrenci modunda aç.
+    StartStudentSession { username: String },
     /// Request a power action (subject to config + polkit).
     Power { action: PowerAction },
 }
@@ -132,6 +152,15 @@ pub enum Response {
         last_session: Option<String>,
         /// Admin policy the greeter must honour (visibility, power, theme, a11y).
         policy: GreeterPolicy,
+        /// "Öğrenci Modu" düğmesi gösterilsin mi.
+        #[serde(default)]
+        student_enabled: bool,
+        /// Giriş PIN'i belirlemiş kullanıcılar ("PIN ile Giriş").
+        #[serde(default)]
+        pin_users: Vec<String>,
+        /// Bacak Onay'a kayıtlı kullanıcılar ("QR ile Giriş").
+        #[serde(default)]
+        qr_users: Vec<String>,
     },
     Users {
         users: Vec<User>,

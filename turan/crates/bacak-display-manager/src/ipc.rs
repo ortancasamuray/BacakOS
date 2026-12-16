@@ -31,6 +31,9 @@ pub enum Outcome {
         user: String,
         session: sessions::Session,
         env: Vec<(String, String)>,
+        /// PAM service that opens the logind session (`bacak-display-manager`
+        /// after a password login, `bacak-autologin` for Öğrenci Modu).
+        pam_service: &'static str,
     },
     PowerActionTaken,
     GreeterExited,
@@ -165,12 +168,17 @@ impl GreeterServer {
                     .greeter
                     .remember_last_user
                     .then(|| read_last("user"))
-                    .flatten();
+                    .flatten()
+                    // Silinmiş hesabı önerme: greeter onunla giriş denerdi.
+                    .filter(|u| nix::unistd::User::from_name(u).ok().flatten().is_some());
                 let last_session = config
                     .greeter
                     .remember_last_session
                     .then(|| read_last("session"))
                     .flatten();
+                let pin_users = crate::student::pin_users();
+                let qr_users = crate::student::qr_users();
+                log::debug!("greeter: PIN ile giriş {pin_users:?}, QR ile giriş {qr_users:?}");
                 conn.write_response(&Response::Welcome {
                     protocol: PROTOCOL_VERSION,
                     touchscreen: has_touchscreen(),
@@ -183,6 +191,9 @@ impl GreeterServer {
                         accessibility: config.accessibility.clone(),
                         keyboard: config.keyboard.clone(),
                     },
+                    student_enabled: config.student_mode.enabled,
+                    pin_users,
+                    qr_users,
                 })?;
             }
             other => {
@@ -213,8 +224,8 @@ impl GreeterServer {
                     );
                     conn.write_response(&Response::Sessions { sessions })?;
                 }
-                Request::StartAuth { username } => {
-                    auth.begin(&username, &mut conn)?;
+                Request::StartAuth { username, method } => {
+                    auth.begin(&username, method, &mut conn)?;
                 }
                 Request::AuthResponse { .. } | Request::CancelAuth => {
                     // Only meaningful inside an auth flow, which consumes its
@@ -226,6 +237,35 @@ impl GreeterServer {
                         Some(outcome) => return Ok(outcome),
                         None => { /* error already reported to greeter */ }
                     }
+                }
+                Request::StartStudentSession { username } => {
+                    auth.reset();
+                    let Some(username) = crate::student::student_user(config, &username) else {
+                        log::warn!("öğrenci girişi reddedildi: '{username}'");
+                        conn.write_response(&Response::Error {
+                            message: "Öğrenci Modu açılamadı (kapalı ya da hesap yok).".into(),
+                        })?;
+                        continue;
+                    };
+                    let sessions = sessions::discover(
+                        &config.sessions.wayland_dirs,
+                        &config.sessions.xsession_dirs,
+                    );
+                    let wanted = &config.sessions.default_session;
+                    let Some(session) = sessions.into_iter().find(|s| &s.id == wanted) else {
+                        conn.write_response(&Response::Error {
+                            message: format!("unknown session '{wanted}'"),
+                        })?;
+                        continue;
+                    };
+                    conn.write_response(&Response::SessionStarting)?;
+                    log::info!("öğrenci modu oturumu başlatılıyor: '{username}' ({})", session.id);
+                    return Ok(Outcome::StartSession {
+                        user: username,
+                        session,
+                        env: vec![(crate::student::START_ENV.into(), "1".into())],
+                        pam_service: crate::student::SESSION_PAM_SERVICE,
+                    });
                 }
                 Request::Power { action } => {
                     if power::handle(config, action, &mut conn)? {
