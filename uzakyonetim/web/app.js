@@ -153,10 +153,25 @@ function screenImg(m, cls = "ekran") {
   return el("img", { class: cls, alt: `${m.ad} ekranı`, src: `/api/makineler/${m.id}/ekran?t=${m.son_ekran}` });
 }
 
-const canRename = (m) => m.cevrimici && !m.iptal && m.politika?.bilgisayar_adi === true;
+/** "Adı değiştir" button; when unusable it stays visible, saying why.
+ *  `fromCard`: on a machine card (don't open the screen window too; come
+ *  back to the list, not to the screen window). */
+function renameButton(m, fromCard = false) {
+  const why = m.iptal ? "Makine filodan çıkarılmış"
+    : !m.cevrimici ? "Makine çevrimdışı"
+    : m.politika?.bilgisayar_adi === undefined ? "Ajan bu özelliği desteklemiyor (uzakyonetim-ajan 0.1.0-14 ve sonrası gerekir)"
+    : m.politika.bilgisayar_adi !== true ? "Makinenin yerel politikası ad değiştirmeyi kapatıyor"
+    : "";
+  return el("button", {
+    disabled: why !== "",
+    title: why || "Bilgisayarın adını (hostname) değiştir",
+    onclick: (e) => { if (fromCard) e.stopPropagation(); openRename(m, fromCard); },
+  }, "Adı değiştir");
+}
 
 /** Rename the computer (hostname) on the machine itself. */
-function openRename(m) {
+function openRename(m, fromCard = false) {
+  const back = () => (fromCard ? closeDialog() : openScreen(m));
   const err = el("p", { class: "hata" });
   const input = el("input", { name: "ad", required: true, maxlength: 63, value: m.ad, pattern: "[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?", autocomplete: "off" });
   const form = el("form", { class: "kart" },
@@ -167,7 +182,7 @@ function openRename(m) {
     err,
     el("div", { class: "satir" },
       el("button", { class: "birincil", type: "submit" }, "Adı değiştir"),
-      el("button", { type: "button", onclick: () => openScreen(m) }, "Vazgeç")));
+      el("button", { type: "button", onclick: back }, "Vazgeç")));
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     err.textContent = "";
@@ -177,7 +192,7 @@ function openRename(m) {
       const r = await api("POST", `/api/makineler/${m.id}/ad`, { ad });
       m.ad = r.ad;
       loadMachines();
-      openScreen(m);
+      back();
     } catch (ex) { err.textContent = ex.message; }
   });
   openDialog(header(`${m.ad} — Bilgisayar adı`), form);
@@ -195,6 +210,7 @@ function machineCard(m) {
   const kargu = karguClient(m)
     ? el("button", { onclick: (e) => { e.stopPropagation(); openKargu(m); } }, "Kargu")
     : null;
+  const rename = m.iptal ? null : renameButton(m, true);
   return el("div", { class: `makine${m.iptal ? " iptal" : ""}`, onclick: () => openScreen(m) },
     screenImg(m),
     el("div", { class: "makine-bilgi" },
@@ -204,7 +220,7 @@ function machineCard(m) {
         " · ", m.son_ekran ? (m.son_ekran_oturum ? `Oturum: ${m.son_ekran_oturum}` : "Giriş ekranı") : "—"),
       el("div", { class: "soluk kucuk" }, m.isletim_sistemi || ""),
       karguLine(m),
-      el("div", { class: "satir" }, add, users, kargu)));
+      el("div", { class: "satir" }, add, users, rename, kargu)));
 }
 
 // ---- Kargu -------------------------------------------------------------------
@@ -397,9 +413,7 @@ async function openScreen(m) {
     } catch (e) { status.textContent = e.message; shoot.disabled = false; }
   } }, "Şimdi ekran al");
   const users = el("button", { disabled: !m.cevrimici || m.iptal, onclick: () => openUsers(m) }, "Kullanıcılar");
-  const rename = m.politika?.bilgisayar_adi === true
-    ? el("button", { disabled: !canRename(m), title: "Bilgisayarın adını (hostname) değiştir", onclick: () => openRename(m) }, "Adı değiştir")
-    : null;
+  const rename = m.iptal ? null : renameButton(m);
   const revoke = el("button", { class: "tehlike", disabled: m.iptal, onclick: async () => {
     if (!confirm(`${m.ad} filodan çıkarılsın mı? Ajanın sertifikası iptal edilir; yeniden eklemek için yeni katılım kodu gerekir.`)) return;
     try { await api("POST", `/api/makineler/${m.id}/iptal`); closeDialog(); loadMachines(); } catch (e) { status.textContent = e.message; }
