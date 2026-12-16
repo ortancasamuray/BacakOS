@@ -86,6 +86,22 @@ fn yes() -> bool {
     true
 }
 
+fn default_wifi() -> Vec<String> {
+    vec!["FATIH".to_string()]
+}
+
+/// Ağ adlarını karşılaştırmak için: boşluk kırpılır, büyük/küçük harf ve
+/// Türkçe İ/ı/I/i farkı yok sayılır ("FATİH" = "Fatih" = "fatıh").
+fn fold_ssid(s: &str) -> String {
+    s.trim()
+        .chars()
+        .flat_map(|c| match c {
+            'İ' | 'I' | 'ı' => vec!['i'],
+            c => c.to_lowercase().collect(),
+        })
+        .collect()
+}
+
 /// `/etc/bacakos/student-policy.toml`.
 #[derive(Debug, Clone, PartialEq, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -105,11 +121,23 @@ pub struct Policy {
     /// Öğrenci uygulamalarının internet erişimi.
     #[serde(default = "yes")]
     pub network: bool,
+    /// Öğrenci modunda bağlanılabilen kablosuz ağların adları (SSID, tam ad;
+    /// büyük/küçük harf ve İ/ı farkı gözetilmez). Başka bir ağa bağlıysa
+    /// koparılır, kayıtlı bir izinli ağ görünüyorsa ona bağlanılır. Boş liste:
+    /// kısıt yok. Kablolu bağlantıya dokunulmaz.
+    #[serde(default = "default_wifi")]
+    pub wifi_networks: Vec<String>,
 }
 
 impl Default for Policy {
     fn default() -> Self {
-        Self { apps: default_apps(), extra_executables: Vec::new(), shared_folder: default_shared(), network: true }
+        Self {
+            apps: default_apps(),
+            extra_executables: Vec::new(),
+            shared_folder: default_shared(),
+            network: true,
+            wifi_networks: default_wifi(),
+        }
     }
 }
 
@@ -135,6 +163,12 @@ impl Policy {
         self.apps.iter().any(|a| a == app_id)
     }
 
+    /// `ssid` adlı kablosuz ağa öğrenci modunda bağlanılabilir mi?
+    pub fn allows_wifi(&self, ssid: &str) -> bool {
+        let ssid = fold_ssid(ssid);
+        self.wifi_networks.is_empty() || self.wifi_networks.iter().any(|w| fold_ssid(w) == ssid)
+    }
+
     /// Paylaşılan klasörün gerçek yolu (`~` → `home`).
     pub fn shared_path(&self, home: &Path) -> Option<PathBuf> {
         let s = self.shared_folder.trim();
@@ -147,6 +181,14 @@ impl Policy {
             None => PathBuf::from(s),
         })
     }
+}
+
+/// Öğrenci oturumunun kablosuz bağlantıyı kopardığını gösteren işaret
+/// (öğretmenin ev dizininde). Varsa Çıkış'ta ya da (oturum çöktüyse) bir
+/// sonraki öğretmen oturumunda bağlantı NetworkManager'a geri bırakılır.
+pub fn wifi_marker_path() -> Option<PathBuf> {
+    let home = std::env::var_os("HOME")?;
+    Some(PathBuf::from(home).join(".local/state/bacak/ogrenci-wifi"))
 }
 
 // ───────────────────────── PIN ─────────────────────────
@@ -410,6 +452,21 @@ pub fn prune_dead(roots: &mut HashSet<u32>) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn yalniz_izinli_kablosuz_ag() {
+        let d = Policy::default();
+        for ok in ["FATIH", "FATİH", "fatih", "Fatih", " fatıh "] {
+            assert!(d.allows_wifi(ok), "{ok}");
+        }
+        for no in ["Samm", "Fatih'in iPhone'u", "FATIH-misafir", "MEB", ""] {
+            assert!(!d.allows_wifi(no), "{no}");
+        }
+        let p = Policy::parse(r#"wifi_networks = ["MEB_FATIH", "eduroam"]"#).unwrap();
+        assert!(p.allows_wifi("meb_fatih") && p.allows_wifi("EDUROAM") && !p.allows_wifi("FATIH"));
+        let serbest = Policy::parse("wifi_networks = []").unwrap();
+        assert!(serbest.allows_wifi("Samm"), "boş liste: kısıt yok");
+    }
 
     #[test]
     fn politika_varsayilan_ve_dosya() {

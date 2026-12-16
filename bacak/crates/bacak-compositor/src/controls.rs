@@ -1097,6 +1097,77 @@ pub fn logout() {
     }
 }
 
+// ----- Öğrenci Modu: yalnız izinli kablosuz ağ ----------------------------
+
+/// Kablosuz bekçinin bir turda yaptığı.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum WifiGuard {
+    /// Kablosuz aygıt yok ya da NetworkManager yönetmiyor.
+    Unmanaged,
+    /// İzinli bir ağa bağlı.
+    Allowed,
+    /// İzinsiz ağdan koparıldı (SSID).
+    Disconnected(String),
+    /// Kayıtlı izinli ağa bağlanma denendi (SSID, başarılı mı).
+    Connected(String, bool),
+    /// Bağlı değil; izinli ağ görünmüyor ya da kayıtlı değil.
+    Idle,
+}
+
+/// Kayıtlı Wi-Fi profilleri: (UUID, SSID).
+fn nm_wifi_profiles() -> Vec<(String, String)> {
+    let Some(out) = capture(NMCLI, &["-t", "-f", "UUID,TYPE", "connection", "show"]) else {
+        return Vec::new();
+    };
+    out.lines()
+        .map(nm_terse_fields)
+        .filter(|f| f.len() >= 2 && f[1] == "802-11-wireless")
+        .filter_map(|f| {
+            let ssid = capture(NMCLI, &["-t", "-g", "802-11-wireless.ssid", "connection", "show", "uuid", &f[0]])?;
+            let ssid = nm_terse_fields(&ssid).join(":");
+            (!ssid.is_empty()).then(|| (f[0].clone(), ssid))
+        })
+        .collect()
+}
+
+/// Öğrenci Modu bekçisinin bir turu: bağlı ağ `allowed` değilse aygıtı
+/// koparır (NetworkManager o aygıtta kendiliğinden yeniden bağlanmaz); bağlı
+/// değilse ve `try_connect` ise görünen, kayıtlı bir izinli ağa bağlanır.
+/// Bloklar (nmcli) — arka plan iş parçacığında çağrılır.
+pub fn student_wifi_tick(allowed: &dyn Fn(&str) -> bool, try_connect: bool) -> WifiGuard {
+    let Some(dev) = wifi_device_sysfs() else { return WifiGuard::Unmanaged };
+    if !nm_manages(&dev) {
+        return WifiGuard::Unmanaged;
+    }
+    let nets = nm_wifi_list(&dev, false);
+    if let Some(a) = nets.iter().find(|n| n.active) {
+        if allowed(&a.ssid) {
+            return WifiGuard::Allowed;
+        }
+        run_logged(NMCLI, &["device", "disconnect", &dev]);
+        return WifiGuard::Disconnected(a.ssid.clone());
+    }
+    if !try_connect || !nets.iter().any(|n| allowed(&n.ssid)) {
+        return WifiGuard::Idle;
+    }
+    let visible = |ssid: &str| nets.iter().any(|n| n.ssid == ssid);
+    let Some((uuid, ssid)) = nm_wifi_profiles().into_iter().find(|(_, s)| allowed(s) && visible(s)) else {
+        return WifiGuard::Idle;
+    };
+    let _ = capture_both(NMCLI, &["--wait", "30", "connection", "up", "uuid", &uuid, "ifname", &dev]);
+    let ok = nm_connected(&dev) && wifi_ssid().is_some_and(|s| allowed(&s));
+    WifiGuard::Connected(ssid, ok)
+}
+
+/// Bekçinin kopardığı kablosuz aygıtı NetworkManager'ın kendi seçimine geri
+/// bırakır (kendiliğinden bağlanma yeniden açılır). Beklemez.
+pub fn wifi_release_to_autoconnect() {
+    let Some(dev) = wifi_device_sysfs() else { return };
+    if nm_manages(&dev) {
+        let _ = capture_both(NMCLI, &["--wait", "0", "device", "connect", &dev]);
+    }
+}
+
 // ----- Clock -----------------------------------------------------------
 
 /// Localised "HH:MM · Weekday DD Month" header line, via `date(1)` so we

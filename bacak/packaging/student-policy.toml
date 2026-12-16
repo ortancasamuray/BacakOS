@@ -8,7 +8,8 @@
 #     takılı diskler, /tmp ve sistem D-Bus'ı (ağ ayarı, paket kurma,
 #     kapatma) görünmez; ev dizini geçicidir, mod kapanınca silinir,
 #   * öğretmenin açık pencereleri gizlenir, mod kapanınca geri gelir,
-#   * listede olmayan bir program pencere açarsa kapatılır.
+#   * listede olmayan bir program pencere açarsa kapatılır,
+#   * yalnız aşağıdaki kablosuz ağlara (varsayılan FATİH) bağlı kalınır.
 #
 # Değişiklik bir sonraki "Öğrenci Modu" açılışında geçerli olur.
 
@@ -45,3 +46,11 @@ shared_folder = "~/Ders"
 
 # Öğrenci uygulamalarının internet erişimi.
 network = true
+
+# Öğrenci modunda bağlanılabilen kablosuz ağların adları (SSID, tam ad;
+# büyük/küçük harf ve İ/ı farkı gözetilmez: "FATIH" = "FATİH" = "fatih").
+# Başka bir ağa bağlıysa bağlantı koparılır; kayıtlı bir izinli ağ
+# görünüyorsa ona bağlanılır. Öğretmen bu ağı kendi oturumunda bir kez
+# kaydetmiş olmalıdır (öğrenci Wi-Fi ayarlarını göremez). Çıkışta Wi-Fi
+# eski haline döner. Kablolu bağlantıya dokunulmaz. Boş liste ([]): kısıt yok.
+wifi_networks = ["FATIH"]

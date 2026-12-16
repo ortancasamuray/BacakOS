@@ -6818,6 +6818,7 @@ impl BacakState {
             }
             CcAction::StudentLogout => {
                 tracing::info!("öğrenci oturumu kapatılıyor");
+                crate::plugins::student::student_wifi_release(false);
                 crate::controls::logout();
             }
             // A power button acts on the second tap only.

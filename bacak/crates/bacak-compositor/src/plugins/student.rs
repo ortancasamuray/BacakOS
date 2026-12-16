@@ -234,6 +234,11 @@ impl BacakState {
             self.student.active = true;
             self.wm.seal_all();
             tracing::info!("oturum Turan'dan öğrenci modunda açıldı");
+            start_wifi_guard(self.student.policy.clone());
+        } else {
+            // Önceki öğrenci oturumu Çıkış'a uğramadan bittiyse kopardığı
+            // kablosuz bağlantıyı geri bırak.
+            student_wifi_release(true);
         }
     }
 
@@ -579,5 +584,78 @@ mod tests {
         assert_eq!(key_for_keysym(0xff0d), Some(PadKey::Ok));
         assert_eq!(key_for_keysym(0xff1b), Some(PadKey::Cancel));
         assert_eq!(key_for_keysym(0x61), None);
+    }
+}
+
+// ───────────────────────── kablosuz ağ bekçisi ─────────────────────────
+
+/// Öğrenci oturumu boyunca yalnız politikadaki kablosuz ağlara
+/// (`wifi_networks`, varsayılan FATİH) bağlı kalınmasını sağlar: 5 sn'de bir
+/// bakar, izinsiz ağı koparır, kayıtlı izinli ağ görünüyorsa (en çok dakikada
+/// bir) ona bağlanır. Öğrenci Denetim Merkezi'nde Wi-Fi ayarı göremez;
+/// öğretmen FATİH ağını kendi oturumunda bir kez kaydetmiş olmalıdır.
+fn start_wifi_guard(policy: Policy) {
+    if policy.wifi_networks.is_empty() {
+        return;
+    }
+    tracing::info!(aglar = ?policy.wifi_networks, "öğrenci modu: yalnız izinli kablosuz ağlar");
+    let spawned = std::thread::Builder::new().name("ogrenci-wifi".into()).spawn(move || {
+        use crate::controls::{student_wifi_tick, WifiGuard};
+        let allowed = |ssid: &str| policy.allows_wifi(ssid);
+        let mut last_try: Option<std::time::Instant> = None;
+        let mut last = None;
+        loop {
+            let try_connect = last_try.is_none_or(|t| t.elapsed() >= std::time::Duration::from_secs(60));
+            let r = student_wifi_tick(&allowed, try_connect);
+            match &r {
+                WifiGuard::Disconnected(ssid) => {
+                    tracing::warn!(ssid, "öğrenci modu: izinsiz kablosuz ağdan koparıldı");
+                    mark_wifi_taken();
+                }
+                WifiGuard::Connected(ssid, ok) => {
+                    last_try = Some(std::time::Instant::now());
+                    tracing::info!(ssid, ok, "öğrenci modu: izinli kablosuz ağa bağlanma");
+                    mark_wifi_taken();
+                }
+                WifiGuard::Unmanaged if last.as_ref() != Some(&r) => {
+                    tracing::warn!("öğrenci modu: kablosuz aygıt NetworkManager'da değil; ağ kısıtı uygulanamıyor");
+                }
+                _ => {}
+            }
+            last = Some(r);
+            std::thread::sleep(std::time::Duration::from_secs(5));
+        }
+    });
+    if let Err(e) = spawned {
+        tracing::error!(error = %e, "kablosuz ağ bekçisi başlatılamadı");
+    }
+}
+
+/// Bekçi aygıta dokundu: Çıkış'ta / sonraki öğretmen oturumunda geri bırakılacak.
+fn mark_wifi_taken() {
+    if let Some(p) = student::wifi_marker_path() {
+        if let Some(dir) = p.parent() {
+            let _ = std::fs::create_dir_all(dir);
+        }
+        let _ = std::fs::write(&p, b"");
+    }
+}
+
+/// Bekçinin aldığı kablosuz aygıtı NetworkManager'ın kendiliğinden
+/// bağlanmasına geri bırakır (işaret varsa). `background`: açılışta
+/// compositor'ı bekletmemek için ayrı iş parçacığında.
+pub fn student_wifi_release(background: bool) {
+    let Some(p) = student::wifi_marker_path() else { return };
+    if !p.exists() {
+        return;
+    }
+    let _ = std::fs::remove_file(&p);
+    tracing::info!("öğrenci modunun kopardığı kablosuz bağlantı geri bırakılıyor");
+    if background {
+        let _ = std::thread::Builder::new()
+            .name("ogrenci-wifi-birak".into())
+            .spawn(crate::controls::wifi_release_to_autoconnect);
+    } else {
+        crate::controls::wifi_release_to_autoconnect();
     }
 }
