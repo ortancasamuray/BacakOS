@@ -14,7 +14,7 @@ use axum::{Json, Router};
 use base64::Engine;
 use serde::Deserialize;
 use serde_json::json;
-use uzy_proto::{valid_username, Command, Payload};
+use uzy_proto::{valid_username, Command, Ipv4Ayar, Payload};
 
 use crate::web::{bad, Admin, ApiError, ApiResult};
 use crate::{gateway, App};
@@ -36,6 +36,7 @@ pub fn routes() -> Router<Arc<App>> {
         .route("/api/makineler/{id}/bacakonay/kaldir", post(totp_remove))
         .route("/api/makineler/{id}/iptal", post(revoke))
         .route("/api/makineler/{id}/ad", post(rename))
+        .route("/api/makineler/{id}/ag", get(network).post(set_network))
         .route("/api/pinler", get(pins))
         .route("/api/pinler/kaydet", post(pin_save))
         .route("/api/pinler/sil", post(pin_remove))
@@ -267,6 +268,57 @@ async fn rename(State(app): State<Arc<App>>, admin: Admin, Path(id): Path<String
     call(&app, &admin.name, &id, "ad_degistir", &detail, Command::BilgisayarAdi { ad: new.clone() }).await?;
     app.db.rename(&id, &new);
     Ok(Json(json!({ "tamam": true, "ad": new })))
+}
+
+fn supports_network(app: &App, id: &str) -> Result<crate::db::Machine, ApiError> {
+    let m = app.db.machines().into_iter().find(|m| m.id == id && !m.iptal).ok_or(bad("makine bulunamadı"))?;
+    if m.politika.get("ag_ayari").and_then(|v| v.as_bool()) != Some(true) {
+        return Err(bad("bu makine ağ ayarını desteklemiyor (eski ajan ya da yerel politika kapalı)"));
+    }
+    Ok(m)
+}
+
+/// Makinenin Ethernet / Wi-Fi bağlantıları ve IPv4 ayarları (salt okunur).
+async fn network(State(app): State<Arc<App>>, _a: Admin, Path(id): Path<String>) -> ApiResult {
+    check_id(&id)?;
+    supports_network(&app, &id)?;
+    match app.agents.call(&id, Command::AgBilgisi, CALL_TIMEOUT).await {
+        Ok(Payload::Ag { baglantilar, son }) => Ok(Json(json!({ "baglantilar": baglantilar, "son": son }))),
+        Ok(_) => Err(bad("beklenmeyen yanıt")),
+        Err(e) => Err(ApiError(axum::http::StatusCode::BAD_GATEWAY, e)),
+    }
+}
+
+#[derive(Deserialize)]
+struct NetworkReq {
+    uuid: String,
+    /// Bağlantının adı (yalnız denetim kaydı için).
+    #[serde(default)]
+    ad: String,
+    ipv4: Ipv4Ayar,
+}
+
+/// Bir bağlantıya statik IP ya da DHCP. Ajan önce yanıt verir, sonra uygular;
+/// sunucuya ulaşamazsa kendisi geri alır (bkz. `uzy-ajan/src/ag.rs`).
+async fn set_network(State(app): State<Arc<App>>, admin: Admin, Path(id): Path<String>, Json(req): Json<NetworkReq>) -> ApiResult {
+    check_id(&id)?;
+    req.ipv4.check().map_err(bad)?;
+    if req.uuid.len() != 36 || !req.uuid.bytes().all(|b| b.is_ascii_hexdigit() || b == b'-') {
+        return Err(bad("bağlantı kimliği geçersiz"));
+    }
+    supports_network(&app, &id)?;
+    let name: String = req.ad.chars().filter(|c| !c.is_control()).take(64).collect();
+    let detail = match &req.ipv4 {
+        Ipv4Ayar::Dhcp => format!("{name}: DHCP"),
+        Ipv4Ayar::Statik { adres, gecit, dns } => {
+            format!("{name}: statik {adres}, ağ geçidi {}, DNS {}", if gecit.is_empty() { "—" } else { gecit }, if dns.is_empty() { "—".into() } else { dns.join(" ") })
+        }
+    };
+    let cmd = Command::AgAyarla { uuid: req.uuid, ipv4: req.ipv4 };
+    match call(&app, &admin.name, &id, "ag_ayari", &detail, cmd).await? {
+        Payload::AgUygulaniyor { etkin } => Ok(Json(json!({ "tamam": true, "etkin": etkin, "geri_alma_sn": uzy_proto::AG_GERI_ALMA_SN }))),
+        _ => Err(bad("beklenmeyen yanıt")),
+    }
 }
 
 async fn revoke(State(app): State<Arc<App>>, admin: Admin, Path(id): Path<String>) -> ApiResult {

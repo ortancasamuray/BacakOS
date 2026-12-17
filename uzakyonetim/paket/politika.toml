@@ -22,3 +22,7 @@ giris_pin = true
 
 # Panelden bu bilgisayarın adı (hostname) değiştirilebilir.
 bilgisayar_adi = true
+
+# Panelden Ethernet / Wi-Fi bağlantılarına statik IP ya da DHCP verilebilir.
+# Yeni ayarla 60 sn içinde sunucuya ulaşılamazsa eski ayara kendiliğinden dönülür.
+ag_ayari = true

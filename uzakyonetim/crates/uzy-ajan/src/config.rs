@@ -61,6 +61,7 @@ pub fn policy() -> Policy {
             "ekran_izleme" => p.ekran_izleme = on,
             "giris_pin" => p.giris_pin = on,
             "bilgisayar_adi" => p.bilgisayar_adi = on,
+            "ag_ayari" => p.ag_ayari = on,
             _ => {}
         }
     }

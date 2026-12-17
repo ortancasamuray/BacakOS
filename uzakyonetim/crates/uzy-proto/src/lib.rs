@@ -109,11 +109,23 @@ pub struct Policy {
     /// bu komutu tanımaz → `false`.
     #[serde(default)]
     pub bilgisayar_adi: bool,
+    /// Panelden ağ bağlantılarının IPv4 ayarı (statik IP / DHCP)
+    /// değiştirilebilir. Eski ajanlar bu komutu tanımaz → `false`.
+    #[serde(default)]
+    pub ag_ayari: bool,
 }
 
 impl Default for Policy {
     fn default() -> Self {
-        Policy { hesap_acma: true, hesap_silme: true, bacakonay: true, ekran_izleme: true, giris_pin: true, bilgisayar_adi: true }
+        Policy {
+            hesap_acma: true,
+            hesap_silme: true,
+            bacakonay: true,
+            ekran_izleme: true,
+            giris_pin: true,
+            bilgisayar_adi: true,
+            ag_ayari: true,
+        }
     }
 }
 
@@ -190,6 +202,119 @@ pub enum Command {
     PinEsitle { liste: Vec<PinKaydi> },
     /// Bilgisayarın adını (hostname) değiştir; `/etc/hosts` da güncellenir.
     BilgisayarAdi { ad: String },
+    /// Ethernet / Wi-Fi bağlantılarını ve IPv4 ayarlarını listele.
+    AgBilgisi,
+    /// `uuid` bağlantısının IPv4 ayarını değiştir. Bağlantı etkinse ajan önce
+    /// yanıt verir, sonra uygular; [`AG_GERI_ALMA_SN`] içinde sunucuya
+    /// ulaşamazsa eski ayara kendiliğinden döner.
+    AgAyarla { uuid: String, ipv4: Ipv4Ayar },
+}
+
+/// Yeni ağ ayarıyla sunucuya bu kadar saniyede ulaşılamazsa geri alınır.
+pub const AG_GERI_ALMA_SN: u64 = 60;
+
+/// Bir bağlantının IPv4 ayarı.
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(tag = "yontem", rename_all = "snake_case")]
+pub enum Ipv4Ayar {
+    /// Adres DHCP'den.
+    Dhcp,
+    /// Elle: `adres` "192.168.1.50/24" biçiminde; `gecit` boş olabilir.
+    Statik {
+        adres: String,
+        #[serde(default)]
+        gecit: String,
+        #[serde(default)]
+        dns: Vec<String>,
+    },
+}
+
+impl Ipv4Ayar {
+    /// Alanları denetler (ajan da sunucu da).
+    pub fn check(&self) -> Result<(), String> {
+        let Ipv4Ayar::Statik { adres, gecit, dns } = self else { return Ok(()) };
+        let (ip, prefix) = parse_ipv4_cidr(adres)
+            .ok_or("IP adresi 192.168.1.50/24 biçiminde olmalı (ağ öneki 8–32)")?;
+        if !usable_host(ip) {
+            return Err("bu IP adresi bir bilgisayara verilemez".into());
+        }
+        if prefix < 31 {
+            let mask = u32::MAX << (32 - prefix);
+            let (a, net) = (u32::from(ip), u32::from(ip) & mask);
+            if a == net || a == net | !mask {
+                return Err("IP adresi ağın kendi adresi ya da yayın adresi olamaz".into());
+            }
+        }
+        if !gecit.is_empty() {
+            let g: std::net::Ipv4Addr = gecit.parse().map_err(|_| "ağ geçidi geçersiz")?;
+            if !usable_host(g) {
+                return Err("ağ geçidi geçersiz".into());
+            }
+            let mask = if prefix == 0 { 0 } else { u32::MAX << (32 - prefix) };
+            if u32::from(g) & mask != u32::from(ip) & mask {
+                return Err("ağ geçidi IP adresiyle aynı ağda olmalı".into());
+            }
+            if g == ip {
+                return Err("ağ geçidi bilgisayarın kendi adresi olamaz".into());
+            }
+        }
+        if dns.len() > 3 {
+            return Err("en çok 3 DNS sunucusu".into());
+        }
+        for d in dns {
+            let d: std::net::Ipv4Addr = d.parse().map_err(|_| format!("DNS sunucusu geçersiz: {d}"))?;
+            if d.is_unspecified() || d.is_broadcast() || d.is_multicast() {
+                return Err(format!("DNS sunucusu geçersiz: {d}"));
+            }
+        }
+        Ok(())
+    }
+}
+
+/// "a.b.c.d/n" → (adres, önek); önek 8–32.
+pub fn parse_ipv4_cidr(s: &str) -> Option<(std::net::Ipv4Addr, u8)> {
+    let (ip, prefix) = s.trim().split_once('/')?;
+    let prefix: u8 = prefix.parse().ok()?;
+    ((8..=32).contains(&prefix)).then_some(())?;
+    Some((ip.parse().ok()?, prefix))
+}
+
+fn usable_host(ip: std::net::Ipv4Addr) -> bool {
+    !(ip.is_unspecified() || ip.is_loopback() || ip.is_broadcast() || ip.is_multicast() || ip.is_link_local())
+}
+
+/// Bir NetworkManager bağlantısı (Ethernet ya da Wi-Fi profili).
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+pub struct AgBaglanti {
+    pub uuid: String,
+    pub ad: String,
+    /// `ethernet` | `wifi`
+    pub tur: String,
+    /// Etkinse aygıt (enp2s0…), değilse boş.
+    pub aygit: String,
+    pub etkin: bool,
+    /// `auto` (DHCP) | `manual` (statik) | NetworkManager'ın başka bir yöntemi.
+    pub yontem: String,
+    /// Ayarlanan (statik) adresler, "a.b.c.d/n".
+    pub adresler: Vec<String>,
+    pub gecit: String,
+    pub dns: Vec<String>,
+    /// Şu an aygıtta olan adresler (DHCP'den gelen de).
+    pub gecerli_adresler: Vec<String>,
+    pub gecerli_gecit: String,
+    /// Sunucuya bu bağlantı üzerinden ulaşılıyor.
+    pub sunucu_yolu: bool,
+}
+
+/// Son ağ değişikliğinin sonucu (ajan belleğinde, panelde gösterilir).
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+pub struct AgSonuc {
+    pub zaman: u64,
+    pub baglanti: String,
+    /// `uygulaniyor` | `uygulandi` | `geri_alindi` | `hata`
+    pub durum: String,
+    #[serde(default)]
+    pub ayrinti: String,
 }
 
 /// Filoda en çok giriş PIN'i.
@@ -266,6 +391,11 @@ pub enum Payload {
     Ekran(Screenshot),
     /// [`Command::PinEsitle`]'nin sonucu.
     PinDurum { uygulanan: u32, atlanan: Vec<PinAtlanan> },
+    /// [`Command::AgBilgisi`]'nin yanıtı.
+    Ag { baglantilar: Vec<AgBaglanti>, son: Option<AgSonuc> },
+    /// [`Command::AgAyarla`]: kaydedildi; `etkin` ise birazdan uygulanacak
+    /// (bağlantı kısa süre kopabilir), [`AG_GERI_ALMA_SN`] sn'de geri alma.
+    AgUygulaniyor { etkin: bool },
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
@@ -367,6 +497,41 @@ mod tests {
         for bad in ["", "-a", "a-", "tahta 1", "tahta.okul", "ş", "123", &"a".repeat(64)] {
             assert!(!valid_hostname(bad), "{bad}");
         }
+    }
+
+    #[test]
+    fn ipv4_settings() {
+        let st = |a: &str, g: &str, d: &[&str]| Ipv4Ayar::Statik {
+            adres: a.into(),
+            gecit: g.into(),
+            dns: d.iter().map(|s| s.to_string()).collect(),
+        };
+        assert!(Ipv4Ayar::Dhcp.check().is_ok());
+        assert!(st("192.168.1.50/24", "192.168.1.1", &["192.168.1.1", "8.8.8.8"]).check().is_ok());
+        assert!(st("10.0.5.7/16", "", &[]).check().is_ok());
+        assert!(st("192.168.1.50/32", "", &[]).check().is_ok());
+        for (a, g, d) in [
+            ("192.168.1.50", "", vec![]),            // önek yok
+            ("192.168.1.50/33", "", vec![]),         // önek büyük
+            ("192.168.1.50/4", "", vec![]),          // önek küçük
+            ("192.168.1.0/24", "", vec![]),          // ağ adresi
+            ("192.168.1.255/24", "", vec![]),        // yayın
+            ("127.0.0.5/8", "", vec![]),             // geri döngü
+            ("169.254.3.4/16", "", vec![]),          // link-local
+            ("300.1.1.1/24", "", vec![]),
+            ("192.168.1.50/24", "192.168.2.1", vec![]), // geçit başka ağda
+            ("192.168.1.50/24", "192.168.1.50", vec![]),
+            ("192.168.1.50/24", "x", vec![]),
+            ("192.168.1.50/24", "", vec!["1.1.1"]),
+            ("192.168.1.50/24", "", vec!["1.1.1.1", "8.8.8.8", "9.9.9.9", "1.0.0.1"]),
+        ] {
+            assert!(st(a, g, &d).check().is_err(), "{a} {g} {d:?}");
+        }
+        // JSON biçimi (panel ↔ sunucu ↔ ajan).
+        let j = serde_json::to_string(&Command::AgAyarla { uuid: "u".into(), ipv4: Ipv4Ayar::Dhcp }).unwrap();
+        assert_eq!(j, r#"{"islem":"ag_ayarla","uuid":"u","ipv4":{"yontem":"dhcp"}}"#);
+        let p: Policy = serde_json::from_str(r#"{"hesap_acma":true,"bacakonay":true,"ekran_izleme":true}"#).unwrap();
+        assert!(!p.ag_ayari, "eski ajan ağ komutunu tanımaz");
     }
 
     #[test]

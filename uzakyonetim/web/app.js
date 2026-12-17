@@ -153,10 +153,8 @@ function screenImg(m, cls = "ekran") {
   return el("img", { class: cls, alt: `${m.ad} ekranı`, src: `/api/makineler/${m.id}/ekran?t=${m.son_ekran}` });
 }
 
-/** "Adı değiştir" button; when unusable it stays visible, saying why.
- *  `fromCard`: on a machine card (don't open the screen window too; come
- *  back to the list, not to the screen window). */
-function renameButton(m, fromCard = false) {
+/** "Adı değiştir" button; when unusable it stays visible, saying why. */
+function renameButton(m) {
   const why = m.iptal ? "Makine filodan çıkarılmış"
     : !m.cevrimici ? "Makine çevrimdışı"
     : m.politika?.bilgisayar_adi === undefined ? "Ajan bu özelliği desteklemiyor (uzakyonetim-ajan 0.1.0-14 ve sonrası gerekir)"
@@ -165,13 +163,13 @@ function renameButton(m, fromCard = false) {
   return el("button", {
     disabled: why !== "",
     title: why || "Bilgisayarın adını (hostname) değiştir",
-    onclick: (e) => { if (fromCard) e.stopPropagation(); openRename(m, fromCard); },
+    onclick: () => openRename(m),
   }, "Adı değiştir");
 }
 
 /** Rename the computer (hostname) on the machine itself. */
-function openRename(m, fromCard = false) {
-  const back = () => (fromCard ? closeDialog() : openScreen(m));
+function openRename(m) {
+  const back = () => openScreen(m);
   const err = el("p", { class: "hata" });
   const input = el("input", { name: "ad", required: true, maxlength: 63, value: m.ad, pattern: "[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?", autocomplete: "off" });
   const form = el("form", { class: "kart" },
@@ -200,6 +198,118 @@ function openRename(m, fromCard = false) {
   input.select();
 }
 
+// ---- Ağ ayarı (statik IP / DHCP) ------------------------------------------------
+
+/** "Ağ" button; like "Adı değiştir", visible but disabled (with the reason). */
+function networkButton(m) {
+  const why = m.iptal ? "Makine filodan çıkarılmış"
+    : !m.cevrimici ? "Makine çevrimdışı"
+    : m.politika?.ag_ayari === undefined ? "Ajan bu özelliği desteklemiyor (uzakyonetim-ajan 0.1.0-15 ve sonrası gerekir)"
+    : m.politika.ag_ayari !== true ? "Makinenin yerel politikası ağ ayarını kapatıyor"
+    : "";
+  return el("button", {
+    disabled: why !== "",
+    title: why || "Ethernet / Wi-Fi bağlantılarına statik IP ya da DHCP",
+    onclick: () => openNetwork(m),
+  }, "IP değiştir");
+}
+
+const NET_STATUS = {
+  uygulaniyor: ["Uygulanıyor", ""], uygulandi: ["Uygulandı", "onay"],
+  geri_alindi: ["Geri alındı", "yonetici"], hata: ["Hata", "onem-kritik"],
+};
+
+/** Network window: the machine's connections and their IPv4 settings. */
+async function openNetwork(m) {
+  const box = el("div", {}, el("p", { class: "soluk" }, "Bağlantılar yükleniyor…"));
+  openDialog(header(`${m.ad} — IP ayarı`, el("button", { onclick: () => openNetwork(m) }, "Yenile"),
+    el("button", { onclick: () => openScreen(m) }, "Geri")), box);
+  let r;
+  try { r = await api("GET", `/api/makineler/${m.id}/ag`); }
+  catch (e) { box.replaceChildren(el("p", { class: "hata" }, e.message)); return; }
+  const parts = [];
+  if (r.son) {
+    const [label, cls] = NET_STATUS[r.son.durum] || [r.son.durum, ""];
+    parts.push(el("p", { class: r.son.durum === "geri_alindi" || r.son.durum === "hata" ? "uyari" : "soluk kucuk" },
+      "Son değişiklik (", fmtTime(r.son.zaman), "): ", el("span", { class: `rozet ${cls}` }, label), ` ${r.son.baglanti} — ${r.son.ayrinti}`));
+  }
+  if (!r.baglantilar.length) parts.push(el("p", { class: "soluk" }, "Ethernet ya da Wi-Fi bağlantısı yok."));
+  for (const c of r.baglantilar) parts.push(connectionCard(m, c));
+  box.replaceChildren(...parts);
+}
+
+function connectionCard(m, c) {
+  const method = c.yontem === "manual" ? `Statik: ${c.adresler.join(", ") || "—"}${c.gecit ? ` · ağ geçidi ${c.gecit}` : ""}`
+    : c.yontem === "auto" ? "DHCP (otomatik)" : `Yöntem: ${c.yontem}`;
+  const now = c.etkin
+    ? `Şu an: ${c.gecerli_adresler.join(", ") || "adres yok"}${c.gecerli_gecit ? ` · ağ geçidi ${c.gecerli_gecit}` : ""}`
+    : "Etkin değil";
+  const form = el("div");
+  const card = el("div", { class: "kart" },
+    el("div", { class: "satir" },
+      el("strong", {}, c.ad),
+      el("span", { class: "rozet" }, c.tur === "wifi" ? "Wi-Fi" : "Ethernet"),
+      c.aygit ? el("span", { class: "soluk kucuk" }, c.aygit) : null,
+      c.sunucu_yolu ? el("span", { class: "rozet onay", title: "Ajan sunucuya bu bağlantıdan ulaşıyor" }, "sunucu bağlantısı") : null),
+    el("div", { class: "soluk kucuk" }, now),
+    el("div", { class: "soluk kucuk" }, method, c.dns.length ? ` · DNS ${c.dns.join(", ")}` : ""),
+    el("div", { class: "satir" }, el("button", { onclick: () => form.replaceChildren(networkForm(m, c)) }, "Düzenle")),
+    form);
+  return card;
+}
+
+function networkForm(m, c) {
+  const statik = c.yontem === "manual";
+  // DHCP'den geçerken bugünkü adres iyi bir başlangıç değeridir.
+  const adres = (statik ? c.adresler[0] : c.gecerli_adresler[0]) || "";
+  const gecit = (statik ? c.gecit : c.gecerli_gecit) || "";
+  const err = el("p", { class: "hata" });
+  const ipIn = el("input", { name: "adres", value: adres, placeholder: "192.168.1.50/24", autocomplete: "off" });
+  const gwIn = el("input", { name: "gecit", value: gecit, placeholder: "192.168.1.1", autocomplete: "off" });
+  const dnsIn = el("input", { name: "dns", value: c.dns.join(" "), placeholder: "192.168.1.1 8.8.8.8", autocomplete: "off" });
+  const fields = el("div", {},
+    el("label", {}, "IP adresi / ağ öneki", ipIn),
+    el("label", {}, "Ağ geçidi (boş bırakılabilir)", gwIn),
+    el("label", {}, "DNS sunucuları (boşlukla ayırın, en çok 3)", dnsIn));
+  const radio = (value, text, checked) => el("label", { class: "satir" },
+    el("input", { type: "radio", name: `yontem-${c.uuid}`, value, checked, onchange: () => { fields.hidden = value === "dhcp"; } }), ` ${text}`);
+  fields.hidden = !statik;
+  const form = el("form", { autocomplete: "off" },
+    radio("dhcp", "Otomatik (DHCP)", !statik),
+    radio("statik", "Statik IP", statik),
+    fields,
+    c.sunucu_yolu
+      ? el("p", { class: "uyari kucuk" },
+          "Bu bağlantı sunucuyla iletişimde kullanılıyor: adres değişince makine kısa süre çevrimdışı görünür. ",
+          "Yeni ayarla 60 saniye içinde sunucuya ulaşamazsa makine eski ayara kendiliğinden döner.")
+      : el("p", { class: "soluk kucuk" }, c.etkin
+          ? "Bağlantı kısa süre kopup yeniden kurulur. Sunucuya ulaşılamazsa eski ayara dönülür."
+          : "Bağlantı şu an etkin değil: ayar kaydedilir, bir sonraki bağlanmada geçerli olur."),
+    err,
+    el("div", { class: "satir" },
+      el("button", { class: "birincil", type: "submit" }, "Uygula"),
+      el("button", { type: "button", onclick: () => form.remove() }, "Vazgeç")));
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    err.textContent = "";
+    const dhcp = form.querySelector(`input[name="yontem-${c.uuid}"]:checked`).value === "dhcp";
+    const ipv4 = dhcp ? { yontem: "dhcp" } : {
+      yontem: "statik", adres: ipIn.value.trim(), gecit: gwIn.value.trim(),
+      dns: dnsIn.value.split(/[\s,]+/).filter(Boolean),
+    };
+    const what = dhcp ? "DHCP" : `statik ${ipv4.adres}`;
+    if (c.sunucu_yolu && !confirm(`${m.ad} — "${c.ad}" bağlantısı ${what} olarak ayarlansın mı?\n\nMakine kısa süre çevrimdışı görünecek; sunucuya ulaşamazsa 60 sn içinde eski ayara döner.`)) return;
+    try {
+      const r = await api("POST", `/api/makineler/${m.id}/ag`, { uuid: c.uuid, ad: c.ad, ipv4 });
+      form.replaceChildren(el("p", { class: "soluk" }, r.etkin
+        ? `Gönderildi: ${what}. Makine birkaç saniye içinde uygular; ${r.geri_alma_sn} sn içinde sunucuya ulaşamazsa eski ayara döner. Sonucu görmek için yaklaşık bir dakika sonra "Yenile"ye basın.`
+        : `Kaydedildi: ${what} (bağlantı etkin olunca geçerli).`));
+      if (!r.etkin) setTimeout(() => { if (form.isConnected) openNetwork(m); }, 1200);
+    } catch (ex) { err.textContent = ex.message; }
+  });
+  return form;
+}
+
 function machineCard(m) {
   const users = el("button", { disabled: !m.cevrimici || m.iptal, onclick: (e) => { e.stopPropagation(); openUsers(m); } }, "Kullanıcılar");
   const add = el("button", {
@@ -210,7 +320,6 @@ function machineCard(m) {
   const kargu = karguClient(m)
     ? el("button", { onclick: (e) => { e.stopPropagation(); openKargu(m); } }, "Kargu")
     : null;
-  const rename = m.iptal ? null : renameButton(m, true);
   return el("div", { class: `makine${m.iptal ? " iptal" : ""}`, onclick: () => openScreen(m) },
     screenImg(m),
     el("div", { class: "makine-bilgi" },
@@ -220,7 +329,7 @@ function machineCard(m) {
         " · ", m.son_ekran ? (m.son_ekran_oturum ? `Oturum: ${m.son_ekran_oturum}` : "Giriş ekranı") : "—"),
       el("div", { class: "soluk kucuk" }, m.isletim_sistemi || ""),
       karguLine(m),
-      el("div", { class: "satir" }, add, users, rename, kargu)));
+      el("div", { class: "satir" }, add, users, kargu)));
 }
 
 // ---- Kargu -------------------------------------------------------------------
@@ -413,14 +522,14 @@ async function openScreen(m) {
     } catch (e) { status.textContent = e.message; shoot.disabled = false; }
   } }, "Şimdi ekran al");
   const users = el("button", { disabled: !m.cevrimici || m.iptal, onclick: () => openUsers(m) }, "Kullanıcılar");
-  const rename = m.iptal ? null : renameButton(m);
   const revoke = el("button", { class: "tehlike", disabled: m.iptal, onclick: async () => {
     if (!confirm(`${m.ad} filodan çıkarılsın mı? Ajanın sertifikası iptal edilir; yeniden eklemek için yeni katılım kodu gerekir.`)) return;
     try { await api("POST", `/api/makineler/${m.id}/iptal`); closeDialog(); loadMachines(); } catch (e) { status.textContent = e.message; }
   } }, "Filodan çıkar");
 
   openDialog(
-    header(`${m.ad} — Ekran`, shoot, users, rename, revoke),
+    header(`${m.ad} — Ekran`, shoot, users, revoke),
+    m.iptal ? null : computerBox(m),
     big, history, status,
     el("p", { class: "soluk kucuk" }, `${m.isletim_sistemi || ""} · ajan ${m.ajan_surumu || "?"} · kayıt ${fmtTime(m.kayit_zamani)}`),
     policyLine(m.politika));
@@ -432,6 +541,31 @@ async function openScreen(m) {
       big = img;
     } }, new Date(t * 1000).toLocaleTimeString("tr-TR"))));
   }).catch(() => {});
+}
+
+/** Machine window: the computer's name and IP addresses, each with its change button. */
+function computerBox(m) {
+  const ips = el("span", {}, "—");
+  if (m.cevrimici && m.politika?.ag_ayari === true) {
+    ips.textContent = "yükleniyor…";
+    api("GET", `/api/makineler/${m.id}/ag`).then((r) => {
+      const active = r.baglantilar.filter((c) => c.etkin && c.gecerli_adresler.length);
+      ips.replaceChildren(...(active.length ? active.map((c, i) => el("span", {},
+        i ? " · " : "",
+        el("strong", {}, c.gecerli_adresler.map((a) => a.split("/")[0]).join(", ")),
+        el("span", { class: "soluk kucuk" }, ` ${c.tur === "wifi" ? "Wi-Fi" : "Ethernet"}${c.yontem === "manual" ? ", statik" : c.yontem === "auto" ? ", DHCP" : ""}`)))
+        : ["adres yok"]));
+    }).catch((e) => { ips.textContent = e.message; });
+  } else if (!m.cevrimici) {
+    ips.textContent = "makine çevrimdışı";
+  } else {
+    ips.textContent = "ajan bildirmiyor (uzakyonetim-ajan 0.1.0-15 ve sonrası)";
+  }
+  const row = (label, value, button) => el("div", { class: "satir bilgisayar-satir" },
+    el("span", { class: "soluk etiket" }, label), el("span", { class: "deger" }, value), button);
+  return el("div", { class: "kart bilgisayar" },
+    row("Bilgisayar adı", el("strong", {}, m.ad), renameButton(m)),
+    row("IP adresi", ips, networkButton(m)));
 }
 
 /** Users window: accounts on the machine, Bacak Onay, new account. */
@@ -451,7 +585,7 @@ function openUsers(m, focusNew = false) {
 
 function policyLine(p) {
   if (!p || p.hesap_acma === undefined) return null;
-  const off = [["hesap_acma", "hesap açma"], ["hesap_silme", "hesap silme"], ["bacakonay", "Bacak Onay"], ["ekran_izleme", "ekran izleme"], ["bilgisayar_adi", "bilgisayar adı"]]
+  const off = [["hesap_acma", "hesap açma"], ["hesap_silme", "hesap silme"], ["bacakonay", "Bacak Onay"], ["ekran_izleme", "ekran izleme"], ["bilgisayar_adi", "bilgisayar adı"], ["ag_ayari", "ağ ayarı"]]
     .filter(([k]) => p[k] === false).map(([, v]) => v);
   return off.length ? el("p", { class: "uyari kucuk" }, `Bu makinenin yerel politikası kapalı tutuyor: ${off.join(", ")}`) : null;
 }

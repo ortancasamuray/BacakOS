@@ -7,6 +7,7 @@
 //! sudo uzakyonetim-ajan durum
 //! ```
 
+mod ag;
 mod config;
 mod kargu;
 mod pin;
@@ -145,13 +146,14 @@ fn status() -> Result<(), String> {
     let p = config::policy();
     let yn = |b: bool| if b { "izinli" } else { "KAPALI" };
     println!(
-        "Yerel politika : hesap açma {}, hesap silme {}, Bacak Onay {}, ekran izleme {}, giriş PIN'i {}, bilgisayar adı {}",
+        "Yerel politika : hesap açma {}, hesap silme {}, Bacak Onay {}, ekran izleme {}, giriş PIN'i {}, bilgisayar adı {}, ağ ayarı {}",
         yn(p.hesap_acma),
         yn(p.hesap_silme),
         yn(p.bacakonay),
         yn(p.ekran_izleme),
         yn(p.giris_pin),
-        yn(p.bilgisayar_adi)
+        yn(p.bilgisayar_adi),
+        yn(p.ag_ayari)
     );
     Ok(())
 }
@@ -265,9 +267,15 @@ async fn session(addr: &str, pending: Arc<ops::PendingTotp>) -> Result<(), Strin
     let mut pin_started = false;
 
     let result = loop {
-        let msg: Option<ServerMsg> = match read_frame(&mut rd).await {
-            Ok(m) => m,
-            Err(e) => break Err(e.to_string()),
+        let msg: Option<ServerMsg> = tokio::select! {
+            r = read_frame(&mut rd) => match r {
+                Ok(m) => m,
+                Err(e) => break Err(e.to_string()),
+            },
+            _ = ag::reconnect_signal().notified() => {
+                log::info!("ağ ayarı değişti; sunucuya yeniden bağlanılıyor");
+                break Ok(());
+            }
         };
         let Some(msg) = msg else { break Ok(()) };
         match msg {
@@ -339,6 +347,9 @@ async fn execute(cmd: Command, policy: uzy_proto::Policy, pending: &ops::Pending
         Command::PinEsitle { .. } => denied("giriş PIN'i"),
         Command::BilgisayarAdi { ad } if policy.bilgisayar_adi => ops::set_hostname(&ad).await,
         Command::BilgisayarAdi { .. } => denied("bilgisayar adı değiştirme"),
+        Command::AgBilgisi if policy.ag_ayari => ag::info().await,
+        Command::AgAyarla { uuid, ipv4 } if policy.ag_ayari => ag::set(uuid, ipv4).await,
+        Command::AgBilgisi | Command::AgAyarla { .. } => denied("ağ ayarı"),
     }
 }
 
