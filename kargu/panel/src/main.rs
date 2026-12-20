@@ -106,6 +106,9 @@ fn akis_baslat(zayif: slint::Weak<Uygulama>, b: Baglam) {
     });
 }
 
+/// Paketin kurduğu kullanım kılavuzu (deb ve Arch paketinde aynı yer).
+const KILAVUZ: &str = "/usr/share/doc/kargu/kargu-kullanim-kilavuzu.html";
+
 fn yoklama_baslat(zayif: slint::Weak<Uygulama>, b: Baglam, yenile: mpsc::Receiver<()>) {
     std::thread::spawn(move || loop {
         let durum = ipc::istek(&b.soket, json!({"istek": "durum"}));
@@ -362,6 +365,10 @@ fn durumu_yansit(ui: &Uygulama, v: &Value) {
             pol("/politika/calistirma")
         )
         .into(),
+    );
+    ui.set_servis_surum(s(v, "/surum").into());
+    ui.set_kip_metni(
+        if s(v, "/merkez/kip") == "istemci" { "Uzak Yönetim'e bağlı" } else { "bağımsız (yalnız bu makine)" }.into(),
     );
     ui.set_usb_engelle(s(v, "/politika/usb") == "engelle");
     ui.set_calistirma_engelle(s(v, "/politika/calistirma") == "engelle");
@@ -783,6 +790,15 @@ fn geri_cagirmalar(ui: &Uygulama, b: Baglam) {
     });
 
     ui.on_koyu_degisti(bacak_sdk_slint::koyu_mod_ayarla);
+    ui.set_panel_surum(env!("CARGO_PKG_VERSION").into());
+    let zk = ui.as_weak();
+    ui.on_kilavuz_ac(move || {
+        let yol = std::path::Path::new(KILAVUZ);
+        let sonuc = if yol.exists() { bacak_sdk::mime::ac(yol) } else { Err(std::io::ErrorKind::NotFound.into()) };
+        if let (Err(e), Some(ui)) = (sonuc, zk.upgrade()) {
+            bildir(&ui, &format!("Kılavuz açılamadı ({KILAVUZ}): {e}"), true);
+        }
+    });
 
     let zayif = ui.as_weak();
     let bb = b.clone();

@@ -1,7 +1,7 @@
 // Kargu paneli — koruma kalkanının insan arabirimi.
 //
 // Sayfalar: 0 Genel bakış · 1 Olaylar · 2 Ağ · 3 Cihazlar · 4 İzinler ·
-// 5 Karantina · 6 Ayarlar. Veri Rust tarafından kargud soketinden gelir;
+// 5 Karantina · 6 Ayarlar · 7 Hakkında. Veri Rust tarafından kargud soketinden gelir;
 // bu dosya yalnız görünüm ve kullanıcı niyetini (callback) tanımlar.
 
 import { BacakTema, BacakPencere, BacakBaslik, BacakMetin, BacakDugme, BacakKart, BacakAnahtar } from "@bacak";
@@ -319,6 +319,10 @@ export component Uygulama inherits BacakPencere {
     in-out property <bool> merkez-eylem;
     in property <string> merkez-durum;
     in property <int> yeni-onemli;
+    // Hakkında
+    in property <string> panel-surum;
+    in property <string> servis-surum;
+    in property <string> kip-metni;
 
     // Olaylar
     in property <[OlaySatir]> olaylar;
@@ -363,6 +367,7 @@ export component Uygulama inherits BacakPencere {
     callback politika(string, string);
     callback sertlestir();
     callback koyu-degisti(bool);
+    callback kilavuz-ac();
     callback onay-ver();
     callback onay-iptal();
 
@@ -376,6 +381,7 @@ export component Uygulama inherits BacakPencere {
         { ad: "İzinler", simge: "✓" },
         { ad: "Karantina", simge: "⊘" },
         { ad: "Ayarlar", simge: "⚙" },
+        { ad: "Hakkında", simge: "ℹ" },
     ];
 
     function git(i: int) {
@@ -949,6 +955,79 @@ export component Uygulama inherits BacakPencere {
                     Bolum { text: "GÖRÜNÜM"; }
                     BacakKart {
                         BacakAnahtar { metin: "Koyu mod (tüm masaüstü)"; acik <=> BacakTema.koyu; degisti(v) => { root.koyu-degisti(v); } }
+                    }
+                }
+            }
+
+            // 7 — Hakkında
+            if root.sayfa == 7: kaydir6 := ScrollView {
+                VerticalLayout {
+                    width: kaydir6.visible-width;
+                    padding: BacakTema.dolgu;
+                    spacing: BacakTema.dolgu;
+                    alignment: start;
+                    HorizontalLayout {
+                        spacing: 18px;
+                        alignment: start;
+                        Kalkan { seviye: 0; width: 72px; height: 80px; }
+                        VerticalLayout {
+                            alignment: center;
+                            spacing: 2px;
+                            Text { text: "Kargu"; font-size: 30px; font-weight: 800; color: BacakTema.metin; }
+                            Text { text: "Koruma kalkanı · saldırı tespit sistemi (HIDS)"; color: BacakTema.soluk; }
+                        }
+                    }
+
+                    Bolum { text: "SÜRÜM"; }
+                    BacakKart {
+                        for r in [
+                            { ad: "Panel", deger: root.panel-surum },
+                            { ad: "Servis (kargud)", deger: root.bagli ? root.servis-surum : "bağlantı yok" },
+                            { ad: "Çalışma kipi", deger: root.kip-metni },
+                            { ad: "Yapay zekâ", deger: root.yz-etkin ? "açık · " + root.yz-model : "kapalı (kural motoru)" },
+                        ]: HorizontalLayout {
+                            Text { text: r.ad; color: BacakTema.soluk; width: 170px; vertical-alignment: center; }
+                            Text { text: r.deger; color: BacakTema.metin; font-weight: 600; horizontal-stretch: 1; overflow: elide; vertical-alignment: center; }
+                        }
+                    }
+
+                    Bolum { text: "NE YAPAR"; }
+                    BacakKart {
+                        BacakMetin { text: "Kargu bu bilgisayarı sürekli izler ve şüpheli davranışları anında bildirir:"; }
+                        for m in [
+                            "Geçici dizinlerden çalıştırılan programlar, curl | sh ve ters kabuk girişimleri",
+                            "ptrace ile süreç enjeksiyonu, LD_PRELOAD ve çekirdek modülü yükleme",
+                            "Yeni dinleyen portlar, yeni dış bağlantılar ve ani trafik sıçramaları",
+                            "Takılan USB cihazları (BadUSB dahil) ve izin listesi",
+                            "Çekirdek güvenlik (sysctl) ayarlarındaki zayıflıklar",
+                        ]: HorizontalLayout {
+                            spacing: 10px;
+                            Text { text: "•"; color: BacakTema.vurgu; width: 12px; }
+                            BacakMetin { text: m; horizontal-stretch: 1; }
+                        }
+                        BacakMetin { soluk: true; text: "Her olay önem derecesiyle birlikte Türkçe açıklanır ve önerilen adımlar (süreci sonlandır, karantinaya al, izin ver) tek tıkla uygulanabilir."; }
+                    }
+
+                    Bolum { text: "GİZLİLİK"; }
+                    BacakKart {
+                        BacakMetin { text: root.merkez-istemci
+                            ? "Olaylar bu makinede tutulur ve okulun Uzak Yönetim sunucusuna da gönderilir."
+                            : "Olaylar yalnızca bu makinede tutulur; hiçbir veri dışarı gönderilmez."; }
+                        BacakMetin { soluk: true; text: "Yapay zekâ açıklamaları yerel Ollama ile üretilir; YZ yoksa kural motoru kesintisiz çalışır."; }
+                    }
+
+                    Bolum { text: "BELGELER VE LİSANS"; }
+                    BacakKart {
+                        HorizontalLayout {
+                            spacing: BacakTema.bosluk;
+                            VerticalLayout {
+                                horizontal-stretch: 1;
+                                alignment: center;
+                                BacakMetin { text: "Geliştiren: Anadolu Panteri · anadolupanteri.org.tr"; }
+                                BacakMetin { soluk: true; text: "Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri altında dağıtılır."; }
+                            }
+                            BacakDugme { metin: "Kullanım kılavuzunu aç"; birincil: true; tiklandi => { root.kilavuz-ac(); } }
+                        }
                     }
                 }
             }
