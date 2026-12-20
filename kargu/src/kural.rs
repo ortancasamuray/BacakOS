@@ -346,7 +346,7 @@ fn adimlar(o: &Olay, skor: u8) -> Vec<Adim> {
             aciklama: match o.tur {
                 Tur::TrafikSicramasi => "`kargu portlar` ile en çok bağlantısı olan süreci bulun".into(),
                 Tur::CekirdekModulu => "`modinfo` ile modülün kaynağını doğrulayın; tanımıyorsanız yeniden başlatın".into(),
-                Tur::KalkanDurumu => "Kargu dosyalarını paket sürümüyle karşılaştırın (dpkg --verify kargu)".into(),
+                Tur::KalkanDurumu => format!("Kargu dosyalarını paket sürümüyle karşılaştırın ({})", paket_dogrulama()),
                 _ => "Süreç ağacını ve dosyanın kaynağını inceleyin".into(),
             },
         });
@@ -399,6 +399,15 @@ pub fn buyuk_harfle(s: &str) -> String {
     }
 }
 
+/// Kurulu paketi doğrulama komutu: Arch/ArchMan'da pacman, Debian'da dpkg.
+fn paket_dogrulama() -> &'static str {
+    if std::path::Path::new("/usr/bin/pacman").exists() && !std::path::Path::new("/usr/bin/dpkg").exists() {
+        "pacman -Qkk kargu"
+    } else {
+        "dpkg --verify kargu"
+    }
+}
+
 fn varsayilan_neden(t: Tur) -> &'static str {
     match t {
         Tur::YeniDinleyenPort => "Yeni dinlenen port saldırı yüzeyini büyütür; beklemediğiniz bir servisse arka kapı olabilir.",
@@ -411,6 +420,7 @@ fn varsayilan_neden(t: Tur) -> &'static str {
         Tur::PtraceEnjeksiyon => "ptrace ile başka sürecin belleği okunup kod enjekte edilebilir.",
         Tur::LdPreload => "LD_PRELOAD ile programlara gizlice kod yüklenebilir.",
         Tur::SertlikSapmasi => "Önerilen çekirdek güvenlik ayarlarından sapma istismarı kolaylaştırır.",
+        Tur::KalkanDurumu => "Kargu'nun kendi durum bildirimi.",
         _ => "Bu davranış bilinen saldırı tekniklerine benziyor.",
     }
 }

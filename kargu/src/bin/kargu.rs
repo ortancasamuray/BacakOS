@@ -49,7 +49,7 @@ ARAÇLAR
                                            izinler, karantina: ham JSON çıktısı
 
 Olay akışı için kullanıcının 'kargu' grubunda olması gerekir:
-  sudo adduser $USER kargu   (sonra oturumu kapatıp açın)";
+  sudo gpasswd -a $USER kargu (sonra oturumu kapatıp açın)";
 
 struct Renk(bool);
 impl Renk {

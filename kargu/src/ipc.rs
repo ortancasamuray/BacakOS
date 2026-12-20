@@ -536,7 +536,7 @@ pub fn erisim_ipucu(grup: &str) -> String {
         }
         ErisimDurumu::UyeDegil => {
             let ad = crate::proc::kullanici_adi(unsafe { libc::getuid() });
-            format!("'{grup}' grubunda değilsiniz: sudo adduser {ad} {grup}, ardından oturumu kapatıp açın.")
+            format!("'{grup}' grubunda değilsiniz: sudo gpasswd -a {ad} {grup}, ardından oturumu kapatıp açın.")
         }
     }
 }
