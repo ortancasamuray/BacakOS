@@ -38,6 +38,8 @@ default = []
 # Run straight on DRM/KMS with no compositor (live ISO, tty target).
 # Build with: cargo build --release --no-default-features --features kms
 kms = ["slint/backend-linuxkms-noseat"]
+# X11 desktops (ArchMan's Xfce live session). Arch package builds with it.
+x11 = ["slint/backend-winit-x11"]
 
 [build-dependencies]
 slint-build = "1.8"

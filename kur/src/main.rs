@@ -74,6 +74,7 @@ fn main() -> Result<()> {
 
     let ui = MainWindow::new()?;
     ui.global::<Theme>().set_dark(true);
+    ui.set_product_name(backend::distro::product_name().into());
 
     let locales = locale::list_locales();
     let keymaps = locale::list_keymaps()?;

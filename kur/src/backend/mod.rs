@@ -9,6 +9,7 @@
 
 pub mod cmd;
 pub mod disk;
+pub mod distro;
 pub mod install;
 pub mod locale;
 pub mod medium;

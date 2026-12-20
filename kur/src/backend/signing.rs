@@ -64,7 +64,8 @@ pub fn secure_boot_enabled() -> bool {
 /// The MokManager code for this install, or `None` when no enrolment will be
 /// needed (BIOS install, or Secure Boot off).
 pub fn enroll_code_for(uefi: bool) -> Option<String> {
-    (uefi && secure_boot_enabled()).then(random_code)
+    // Arch images boot without shim, so there is no MOK list to enroll into.
+    (uefi && !super::distro::is_arch() && secure_boot_enabled()).then(random_code)
 }
 
 /// Eight random digits from the kernel CSPRNG, grouped "1234 5678" only on
@@ -119,6 +120,13 @@ fn parse_status(text: &str) -> Vec<DkmsEntry> {
 
 pub fn sign_modules(config: &Config, cancel: &Cancel, on: &mut Reporter) -> Result<()> {
     ENROLL_QUEUED.store(false, Ordering::SeqCst);
+
+    // Arch kernels are not signed for Secure Boot and the image has no shim:
+    // signing DKMS modules would not make the machine boot with SB on.
+    if super::distro::is_arch() {
+        on(1.0, "Arch tabanlı sistem: modül imzalama yok (Secure Boot kapalı olmalı).");
+        return Ok(());
+    }
 
     // No DKMS in the target, nothing to sign. (A dry run never extracted a
     // target, so it always lands here.)

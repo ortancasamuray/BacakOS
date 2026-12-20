@@ -7,10 +7,11 @@
 # Doğrudan çalıştırmayın: /usr/bin/kur-baslat kullanın.
 #
 # Argümanlar, sudo'nun sildiği görüntü değişkenleri:
-#   $1 WAYLAND_DISPLAY   $2 XDG_RUNTIME_DIR   $3 DISPLAY
+#   $1 WAYLAND_DISPLAY   $2 XDG_RUNTIME_DIR   $3 DISPLAY   $4 XAUTHORITY
 #
 # root, kullanıcının /run/user/<uid> dizinindeki Wayland soketini dosya izinleri
-# ne olursa olsun açabilir; taşınması gereken tek şey soketin adresidir.
+# ne olursa olsun açabilir; taşınması gereken tek şey soketin adresidir. X11
+# oturumunda (ArchMan Xfce) aynı şey yetki çerezi dosyası için geçerlidir.
 set -eu
 
 if [ -n "${1-}" ]; then
@@ -24,6 +25,10 @@ fi
 if [ -n "${3-}" ]; then
     DISPLAY="$3"
     export DISPLAY
+fi
+if [ -n "${4-}" ] && [ -f "$4" ]; then
+    XAUTHORITY="$4"
+    export XAUTHORITY
 fi
 
 exec /usr/bin/kur

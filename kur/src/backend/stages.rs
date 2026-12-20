@@ -12,6 +12,7 @@ use anyhow::{Context, Result};
 
 use super::cmd::{self, Cancel};
 use super::disk;
+use super::distro;
 use super::install::{Config, Reporter, TARGET};
 use super::medium;
 use super::plan::{Plan, Role};
@@ -88,7 +89,7 @@ pub fn format(config: &Config, cancel: &Cancel, on: &mut Reporter) -> Result<()>
     for (index, (device, role)) in targets.iter().enumerate() {
         match role {
             Role::Esp => cmd::run("mkfs.vfat", &["-F", "32", "-n", "ESP", device], cancel)?,
-            Role::Root => cmd::run("mkfs.ext4", &["-F", "-L", "bacakos", device], cancel)?,
+            Role::Root => cmd::run("mkfs.ext4", &["-F", "-L", &distro::product_id().to_lowercase(), device], cancel)?,
             Role::Swap => cmd::run("mkswap", &["-L", "swap", device], cancel)?,
             // `to_format` never yields this; GRUB owns its raw sectors.
             Role::BiosBoot => continue,
@@ -170,17 +171,24 @@ pub fn configure(config: &Config, cancel: &Cancel, on: &mut Reporter) -> Result<
     write_file(&format!("{TARGET}/etc/fstab"), &render_fstab(&config.plan)?)?;
     on(0.4, "");
 
-    // Locale: enable the chosen line, then regenerate. `locales` is part of
-    // the squashfs's desktop task, so `locale-gen` exists.
+    // Locale: enable the chosen line, then regenerate. `locales` (Debian) /
+    // `glibc` (Arch) is in the image, so `locale-gen` exists.
     write_file(&format!("{TARGET}/etc/locale.gen"), &format!("{} UTF-8\n", config.locale))?;
-    write_file(&format!("{TARGET}/etc/default/locale"), &format!("LANG={}\n", config.locale))?;
+    if distro::is_arch() {
+        write_file(&format!("{TARGET}/etc/locale.conf"), &format!("LANG={}\n", config.locale))?;
+    } else {
+        write_file(&format!("{TARGET}/etc/default/locale"), &format!("LANG={}\n", config.locale))?;
+    }
     cmd::chroot(TARGET, "locale-gen", &[], cancel)?;
     on(0.55, "");
 
     // /etc/timezone and /etc/localtime must agree, or tzdata's maintainer
-    // script silently reverts the zone on the next upgrade.
-    for (path, contents) in timezone::files_for(&config.timezone) {
-        write_file(&format!("{TARGET}{path}"), &contents)?;
+    // script silently reverts the zone on the next upgrade. Arch has no
+    // /etc/timezone; the symlink alone is the setting.
+    if !distro::is_arch() {
+        for (path, contents) in timezone::files_for(&config.timezone) {
+            write_file(&format!("{TARGET}{path}"), &contents)?;
+        }
     }
     cmd::chroot(
         TARGET,
@@ -190,15 +198,75 @@ pub fn configure(config: &Config, cancel: &Cancel, on: &mut Reporter) -> Result<
     )?;
     on(0.7, "");
 
-    write_file(
-        &format!("{TARGET}/etc/default/keyboard"),
-        &format!(
-            "XKBMODEL=\"pc105\"\nXKBLAYOUT=\"{}\"\nXKBVARIANT=\"\"\nXKBOPTIONS=\"\"\n",
-            config.keymap
-        ),
-    )?;
+    if distro::is_arch() {
+        // What `localectl set-keymap` / `set-x11-keymap` would write; localed
+        // cannot be reached from a chroot.
+        write_file(
+            &format!("{TARGET}/etc/vconsole.conf"),
+            &format!("KEYMAP={}\n", distro::console_keymap(&config.keymap)),
+        )?;
+        write_file(
+            &format!("{TARGET}/etc/X11/xorg.conf.d/00-keyboard.conf"),
+            &format!(
+                "# kur tarafından oluşturuldu\nSection \"InputClass\"\n        Identifier \"system-keyboard\"\n        \
+                 MatchIsKeyboard \"on\"\n        Option \"XkbLayout\" \"{}\"\nEndSection\n",
+                config.keymap
+            ),
+        )?;
+    } else {
+        write_file(
+            &format!("{TARGET}/etc/default/keyboard"),
+            &format!(
+                "XKBMODEL=\"pc105\"\nXKBLAYOUT=\"{}\"\nXKBVARIANT=\"\"\nXKBOPTIONS=\"\"\n",
+                config.keymap
+            ),
+        )?;
+    }
     on(0.75, "");
 
+    if distro::is_arch() {
+        strip_archiso(cancel, on)?;
+    } else {
+        strip_live_boot(cancel)?;
+    }
+    on(0.85, "");
+
+    std::fs::remove_file(format!("{TARGET}/etc/machine-id")).ok();
+    cmd::chroot(TARGET, "systemd-machine-id-setup", &[], cancel)?;
+
+    // live-build's 8050 hook (and archiso's build) strips the SSH host keys
+    // from the image so no two machines share them, and the live system
+    // regenerates them on each boot. That is gone now: without fresh keys
+    // sshd refuses to start and the installed machine rejects every SSH
+    // connection. `-A` creates only the missing key types.
+    if std::path::Path::new(&format!("{TARGET}/usr/bin/ssh-keygen")).exists() {
+        cmd::chroot(TARGET, "ssh-keygen", &["-A"], cancel)?;
+    }
+
+    // `/etc/bacak-display-manager.conf` is baked into the squashfs by
+    // config/includes.chroot solely to autologin the live medium's "insan"
+    // user (see the file's own header comment). Left on an installed system,
+    // BDM tries to autologin a user that was never created and crash-loops
+    // until systemd rate-limits it — the machine boots to a blank screen
+    // with nothing but a blinking cursor. The .deb never installs this file,
+    // so on a real install BDM falls back to its compiled-in defaults, which
+    // don't autologin.
+    std::fs::remove_file(format!("{TARGET}/etc/bacak-display-manager.conf")).ok();
+    on(0.92, "");
+
+    // Regenerate the initramfs now that the live medium's hooks are gone, so
+    // it stops looking for the live medium on every future boot.
+    if distro::is_arch() {
+        cmd::chroot(TARGET, "mkinitcpio", &["-P"], cancel)?;
+    } else {
+        cmd::chroot(TARGET, "update-initramfs", &["-u"], cancel)?;
+    }
+    on(1.0, "");
+    Ok(())
+}
+
+/// Debian/live-build: drop live-boot's packages and the installer itself.
+fn strip_live_boot(cancel: &Cancel) -> Result<()> {
     // The squashfs is a live image: it carries live-boot's own packages and a
     // machine-id baked in at build time. Neither belongs on an installed
     // system — the former would try to run its live-medium hooks on the next
@@ -217,36 +285,215 @@ pub fn configure(config: &Config, cancel: &Cancel, on: &mut Reporter) -> Result<
     // repartitioning the running disk. Nothing depends on it, so dpkg alone
     // removes it; dpkg also succeeds if it is not in the image at all.
     cmd::chroot(TARGET, "dpkg", &["--purge", "kur"], cancel)?;
-    on(0.85, "");
+    Ok(())
+}
 
-    std::fs::remove_file(format!("{TARGET}/etc/machine-id")).ok();
-    cmd::chroot(TARGET, "systemd-machine-id-setup", &[], cancel)?;
+/// Packages of an archiso image that only serve the live medium. Only the
+/// installed ones are removed.
+const ARCHISO_PACKAGES: &str = "calamares archiso mkinitcpio-archiso kur";
 
-    // live-build's 8050 hook strips the SSH host keys from the image so no two
-    // machines share them, and live-config regenerates them on each live boot.
-    // live-config is gone now: without fresh keys sshd refuses to start and
-    // the installed machine rejects every SSH connection. `-A` creates only
-    // the missing key types.
-    if std::path::Path::new(&format!("{TARGET}/usr/bin/ssh-keygen")).exists() {
-        cmd::chroot(TARGET, "ssh-keygen", &["-A"], cancel)?;
+/// Files an archiso image (ArchMan's included) ships for the live session
+/// only. Several are outright dangerous on an installed system: root logs in
+/// on tty1 without a password, every wheel member gets passwordless sudo,
+/// sshd accepts root password logins, and polkit lets anyone start the
+/// installer.
+const ARCHISO_FILES: &[&str] = &[
+    "/etc/mkinitcpio.conf.d/archiso.conf",
+    "/etc/mkinitcpio.d/archiso.conf",
+    "/etc/systemd/system/getty@tty1.service.d/autologin.conf",
+    "/etc/sudoers.d/g_wheel",
+    "/etc/polkit-1/rules.d/49-nopasswd-calamares.rules",
+    "/etc/ssh/sshd_config.d/10-archiso.conf",
+    "/etc/systemd/resolved.conf.d/archiso.conf",
+    "/root/.automated_script.sh",
+    "/root/.zlogin",
+];
+
+/// Live-only units: pacman-init + the gnupg tmpfs regenerate the pacman
+/// keyring on every boot (an installed system keeps one), the others pick a
+/// mirror, unmute ALSA and start the screen reader for the live session.
+const ARCHISO_UNITS: &[&str] = &[
+    "pacman-init.service",
+    "etc-pacman.d-gnupg.mount",
+    "choose-mirror.service",
+    "livecd-alsa-unmuter.service",
+    "livecd-talk.service",
+];
+
+/// Arch/archiso: turn the unpacked live image into an installed system —
+/// what ArchMan's own Calamares does, plus the live-session leftovers it
+/// forgets (see [`ARCHISO_FILES`]).
+fn strip_archiso(cancel: &Cancel, on: &mut Reporter) -> Result<()> {
+    // mkarchiso empties /boot inside the image (the kernel lives on the ISO
+    // instead). Arch's kernel packages also keep the kernel in
+    // /usr/lib/modules/<ver>/vmlinuz with the package name in `pkgbase` —
+    // exactly what mkinitcpio's install hook copies to /boot.
+    install_kernels()?;
+
+    // A tmpfs keyring means the image's /etc/pacman.d/gnupg is empty.
+    let keyring_was_tmpfs = unit_exists("etc-pacman.d-gnupg.mount");
+
+    for path in ARCHISO_FILES {
+        remove_path(path);
+    }
+    std::fs::remove_dir(format!("{TARGET}/etc/systemd/system/getty@tty1.service.d")).ok();
+    for unit in ARCHISO_UNITS {
+        remove_unit(unit);
+    }
+    disable_dm_autologin()?;
+    on(0.78, "Canlı ortam ayarları temizlendi.");
+
+    // The image's own users (liveuser) only exist for the live session.
+    for user in image_users() {
+        on(0.79, &format!("canlı ortam kullanıcısı siliniyor: {user}"));
+        // userdel exits non-zero on harmless warnings (no mail spool), so the
+        // home directory is removed here as well.
+        let _ = cmd::chroot(TARGET, "userdel", &["--remove", &user], cancel);
+        if !cmd::is_dry_run() {
+            std::fs::remove_dir_all(format!("{TARGET}/home/{user}")).ok();
+        }
     }
 
-    // `/etc/bacak-display-manager.conf` is baked into the squashfs by
-    // config/includes.chroot solely to autologin the live medium's "insan"
-    // user (see the file's own header comment). Left on an installed system,
-    // BDM tries to autologin a user that was never created and crash-loops
-    // until systemd rate-limits it — the machine boots to a blank screen
-    // with nothing but a blinking cursor. The .deb never installs this file,
-    // so on a real install BDM falls back to its compiled-in defaults, which
-    // don't autologin.
-    std::fs::remove_file(format!("{TARGET}/etc/bacak-display-manager.conf")).ok();
-    on(0.92, "");
+    let remove = format!(
+        "p=$(pacman -Qq {ARCHISO_PACKAGES} 2>/dev/null); [ -z \"$p\" ] || pacman -Rdd --noconfirm $p"
+    );
+    cmd::chroot(TARGET, "sh", &["-c", &remove], cancel)?;
+    on(0.81, "");
 
-    // Regenerate the initramfs now that live-boot's hooks are gone, so it
-    // stops looking for `/run/live/medium` on every future boot.
-    cmd::chroot(TARGET, "update-initramfs", &["-u"], cancel)?;
-    on(1.0, "");
+    if keyring_was_tmpfs {
+        on(0.82, "pacman anahtarlığı oluşturuluyor…");
+        cmd::chroot(TARGET, "pacman-key", &["--init"], cancel)?;
+        cmd::chroot(TARGET, "pacman-key", &["--populate"], cancel)?;
+        // pacman-key leaves a gpg-agent running inside the chroot, which
+        // would keep the target busy at unmount time.
+        let _ = cmd::chroot(TARGET, "gpgconf", &["--homedir", "/etc/pacman.d/gnupg", "--kill", "all"], cancel);
+    }
+
+    // ArchMan's installer disables this one before grub-mkconfig; follow it.
+    let bootnext = format!("{TARGET}/etc/grub.d/31_efi_bootnext");
+    if !cmd::is_dry_run() && std::path::Path::new(&bootnext).exists() {
+        use std::os::unix::fs::PermissionsExt;
+        std::fs::set_permissions(&bootnext, std::fs::Permissions::from_mode(0o644)).ok();
+    }
     Ok(())
+}
+
+fn install_kernels() -> Result<()> {
+    if cmd::is_dry_run() {
+        log::info!("[dry-run] /usr/lib/modules/*/vmlinuz → /boot");
+        return Ok(());
+    }
+    let modules = format!("{TARGET}/usr/lib/modules");
+    let mut found = false;
+    for entry in std::fs::read_dir(&modules).with_context(|| format!("{modules} okunamadı"))?.flatten() {
+        let dir = entry.path();
+        let (Ok(pkgbase), true) = (std::fs::read_to_string(dir.join("pkgbase")), dir.join("vmlinuz").exists())
+        else {
+            continue;
+        };
+        let pkgbase = pkgbase.trim();
+        if pkgbase.is_empty() || pkgbase.contains('/') {
+            continue;
+        }
+        let dest = format!("{TARGET}/boot/vmlinuz-{pkgbase}");
+        std::fs::create_dir_all(format!("{TARGET}/boot")).ok();
+        std::fs::copy(dir.join("vmlinuz"), &dest).with_context(|| format!("{dest} yazılamadı"))?;
+        found = true;
+    }
+    if !found {
+        anyhow::bail!("kalıpta çekirdek yok ({modules}/*/vmlinuz)");
+    }
+    Ok(())
+}
+
+fn unit_exists(unit: &str) -> bool {
+    std::path::Path::new(&format!("{TARGET}/etc/systemd/system/{unit}")).exists()
+}
+
+/// Remove a unit file and every `*.wants`/`*.requires` link to it.
+fn remove_unit(unit: &str) {
+    if cmd::is_dry_run() {
+        log::info!("[dry-run] birim siliniyor: {unit}");
+        return;
+    }
+    let base = format!("{TARGET}/etc/systemd/system");
+    std::fs::remove_file(format!("{base}/{unit}")).ok();
+    if let Ok(entries) = std::fs::read_dir(&base) {
+        for entry in entries.flatten() {
+            if entry.file_type().is_ok_and(|t| t.is_dir()) {
+                std::fs::remove_file(entry.path().join(unit)).ok();
+            }
+        }
+    }
+}
+
+fn remove_path(path: &str) {
+    if cmd::is_dry_run() {
+        log::info!("[dry-run] siliniyor: {path}");
+        return;
+    }
+    std::fs::remove_file(format!("{TARGET}{path}")).ok();
+}
+
+/// Regular accounts (UID 1000–59999) baked into the image: on a live image
+/// these are only ever the live session's user.
+fn image_users() -> Vec<String> {
+    if cmd::is_dry_run() {
+        return Vec::new();
+    }
+    let passwd = std::fs::read_to_string(format!("{TARGET}/etc/passwd")).unwrap_or_default();
+    passwd_regular_users(&passwd)
+}
+
+fn passwd_regular_users(passwd: &str) -> Vec<String> {
+    passwd
+        .lines()
+        .filter_map(|line| {
+            let mut f = line.split(':');
+            let name = f.next()?;
+            let uid: u32 = f.nth(1)?.parse().ok()?;
+            let safe = !name.is_empty() && name.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'-' || b == b'_');
+            ((1000..60000).contains(&uid) && safe).then(|| name.to_string())
+        })
+        .collect()
+}
+
+/// Drop the display manager's autologin into the (now deleted) live user.
+/// SDDM: `User=` under `[Autologin]`; LightDM: `autologin-user=`.
+fn disable_dm_autologin() -> Result<()> {
+    if cmd::is_dry_run() {
+        return Ok(());
+    }
+    let mut files = vec![format!("{TARGET}/etc/sddm.conf"), format!("{TARGET}/etc/lightdm/lightdm.conf")];
+    if let Ok(entries) = std::fs::read_dir(format!("{TARGET}/etc/sddm.conf.d")) {
+        files.extend(entries.flatten().map(|e| e.path().to_string_lossy().into_owned()));
+    }
+    for file in files {
+        let Ok(text) = std::fs::read_to_string(&file) else { continue };
+        let cleaned = strip_autologin(&text);
+        if cleaned != text {
+            std::fs::write(&file, cleaned).with_context(|| format!("{file} yazılamadı"))?;
+        }
+    }
+    Ok(())
+}
+
+fn strip_autologin(text: &str) -> String {
+    let mut section = String::new();
+    let mut out = String::new();
+    for line in text.lines() {
+        let t = line.trim();
+        if t.starts_with('[') {
+            section = t.to_ascii_lowercase();
+        }
+        let sddm_user = section == "[autologin]" && t.starts_with("User=");
+        let lightdm_user = t.starts_with("autologin-user=");
+        if !(sddm_user || lightdm_user) {
+            out.push_str(line);
+            out.push('\n');
+        }
+    }
+    out
 }
 
 pub fn account(config: &Config, cancel: &Cancel, on: &mut Reporter) -> Result<()> {
@@ -256,11 +503,23 @@ pub fn account(config: &Config, cancel: &Cancel, on: &mut Reporter) -> Result<()
     // outright on an unknown one.
     let etc_group = std::fs::read_to_string(format!("{TARGET}/etc/group")).unwrap_or_default();
     let have: Vec<&str> = etc_group.lines().filter_map(|l| l.split(':').next()).collect();
-    let groups = ["sudo", "audio", "video", "plugdev", "netdev"]
-        .into_iter()
-        .filter(|g| *g == "sudo" || have.contains(g))
+    // Arch: `wheel` is the admin group, plus the device groups ArchMan's
+    // own installer gives its first user.
+    let (admin, extra): (&str, &[&str]) = if distro::is_arch() {
+        ("wheel", &["audio", "video", "storage", "optical", "network", "power", "scanner", "lp", "sys", "rfkill", "users"])
+    } else {
+        ("sudo", &["audio", "video", "plugdev", "netdev"])
+    };
+    let groups = std::iter::once(admin)
+        .chain(extra.iter().copied().filter(|g| have.contains(g)))
         .collect::<Vec<_>>()
         .join(",");
+    // ArchMan's users get zsh, like its live user; fall back to bash.
+    let shell = if distro::is_arch() && std::path::Path::new(&format!("{TARGET}/usr/bin/zsh")).exists() {
+        "/usr/bin/zsh"
+    } else {
+        "/bin/bash"
+    };
 
     cmd::chroot(
         TARGET,
@@ -268,13 +527,25 @@ pub fn account(config: &Config, cancel: &Cancel, on: &mut Reporter) -> Result<()
         &[
             "--create-home",
             "--shell",
-            "/bin/bash",
+            shell,
             "--groups",
             &groups,
             &account.username,
         ],
         cancel,
     )?;
+    if distro::is_arch() {
+        // Arch's stock sudoers leaves %wheel commented out; the image's
+        // passwordless g_wheel was removed in `configure`.
+        write_file(&format!("{TARGET}/etc/sudoers.d/10-kur"), "%wheel ALL=(ALL:ALL) ALL\n")?;
+        if !cmd::is_dry_run() {
+            use std::os::unix::fs::PermissionsExt;
+            std::fs::set_permissions(
+                format!("{TARGET}/etc/sudoers.d/10-kur"),
+                std::fs::Permissions::from_mode(0o440),
+            )?;
+        }
+    }
     on(0.4, "");
 
     // Passwords go over stdin, never argv. See `cmd::run_with_stdin`.
@@ -313,7 +584,8 @@ pub fn bootloader(config: &Config, cancel: &Cancel, on: &mut Reporter) -> Result
         // 32-bit UEFI on a 64-bit CPU needs the i386-efi GRUB (from
         // grub-efi-ia32-bin in the squashfs); the kernel itself stays amd64.
         let target = if disk::is_uefi_32bit() { "--target=i386-efi" } else { "--target=x86_64-efi" };
-        let mut args = vec![target, "--efi-directory=/boot/efi", "--bootloader-id=BacakOS"];
+        let bootloader_id = format!("--bootloader-id={}", distro::product_id());
+        let mut args = vec![target, "--efi-directory=/boot/efi", bootloader_id.as_str()];
 
         // `--removable` also installs to the firmware-agnostic fallback path
         // (\EFI\BOOT\BOOTX64.EFI, or BOOTIA32.EFI for i386-efi) and skips the
@@ -331,7 +603,11 @@ pub fn bootloader(config: &Config, cancel: &Cancel, on: &mut Reporter) -> Result
     }
     on(0.95, "");
 
-    cmd::chroot(TARGET, "update-grub", &[], cancel)?;
+    if distro::is_arch() {
+        cmd::chroot(TARGET, "grub-mkconfig", &["-o", "/boot/grub/grub.cfg"], cancel)?;
+    } else {
+        cmd::chroot(TARGET, "update-grub", &[], cancel)?;
+    }
     on(1.0, "");
     Ok(())
 }
@@ -438,3 +714,21 @@ fn write_file(path: &str, contents: &str) -> Result<()> {
     std::fs::write(path, contents).with_context(|| format!("{path} yazılamadı"))
 }
 
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn autologin_lines_are_dropped_only_where_they_belong() {
+        let sddm = "[Autologin]\nUser=liveuser\nSession=xfce\n\n[Users]\nUser=keep\n";
+        assert_eq!(strip_autologin(sddm), "[Autologin]\nSession=xfce\n\n[Users]\nUser=keep\n");
+        assert_eq!(strip_autologin("[Seat:*]\nautologin-user=live\n"), "[Seat:*]\n");
+    }
+
+    #[test]
+    fn only_regular_image_users_are_live_users() {
+        let passwd = "root:x:0:0::/root:/bin/bash\nliveuser:x:1000:985::/home/liveuser:/usr/bin/zsh\n\
+                      nobody:x:65534:65534::/:/usr/bin/nologin\nbad/name:x:1001:1::/:/bin/sh\n";
+        assert_eq!(passwd_regular_users(passwd), vec!["liveuser".to_string()]);
+    }
+}

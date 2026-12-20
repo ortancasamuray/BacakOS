@@ -12,7 +12,7 @@
 # parolasız `sudo` yetkisine sahiptir (live-boot'un standart kurulumu; fiziksel
 # olarak ortamı önyükleyen kişi zaten tam yetkilidir), o yüzden `sudo` üzerinden
 # geçiyoruz. `sudo` da ortam değişkenlerini sıfırlar; bu yüzden bu betik
-# WAYLAND_DISPLAY/XDG_RUNTIME_DIR/DISPLAY'i argüman olarak geçirir ve root
+# WAYLAND_DISPLAY/XDG_RUNTIME_DIR/DISPLAY/XAUTHORITY'yi argüman olarak geçirir ve root
 # tarafındaki /usr/libexec/kur-root onları geri kurar.
 set -eu
 
@@ -29,4 +29,5 @@ fi
 exec sudo /usr/libexec/kur-root \
     "${WAYLAND_DISPLAY-}" \
     "${XDG_RUNTIME_DIR-}" \
-    "${DISPLAY-}"
+    "${DISPLAY-}" \
+    "${XAUTHORITY:-${HOME-}/.Xauthority}"

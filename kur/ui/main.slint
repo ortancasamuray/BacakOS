@@ -15,7 +15,8 @@ import {
 export { Theme, StepModel, DiskModel, PartitionModel, SegmentModel, GapModel, PlannedCreateModel }
 
 export component MainWindow inherits Window {
-    title: "BacakOS Kurulum";
+    in property <string> product-name: "BacakOS";
+    title: root.product-name + " Kurulum";
     preferred-width: 1280px;
     preferred-height: 800px;
     min-width: 960px;
@@ -103,7 +104,7 @@ export component MainWindow inherits Window {
                 spacing: 6px;
 
                 Text {
-                    text: "BacakOS";
+                    text: root.product-name;
                     color: Theme.text;
                     font-size: 26px;
                     font-weight: 800;

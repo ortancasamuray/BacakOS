@@ -108,7 +108,9 @@ impl LsblkNode {
         let mounted_at_live = self
             .mountpoint
             .as_deref()
-            .is_some_and(|m| m == "/" || m.starts_with("/run/live"));
+            .is_some_and(|m| {
+                m == "/" || super::distro::live_mount_prefixes().iter().any(|p| m.starts_with(p))
+            });
 
         mounted_at_live || self.children.iter().any(LsblkNode::hosts_live_system)
     }
