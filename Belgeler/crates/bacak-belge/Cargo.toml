@@ -30,7 +30,7 @@ copyright  = "2026, Bacak Desktop Project"
 section    = "utils"
 priority   = "optional"
 extended-description = "Bacak OS birleşik belge ve resim görüntüleyici: PDF (MuPDF, parolalı belgeler dahil), EPUB ve JPEG/PNG/GIF/WebP/BMP/TIFF/ICO/QOI. PDF sayfalarına ve resimlere kalem/fosforlu notlar alınır; notlar belge başına kaydedilir."
-depends    = "$auto, libwayland-client0, libwayland-cursor0, libwayland-egl1, libxkbcommon0, libegl1, libgl1, libmupdf25.1"
+depends    = "$auto, libwayland-client0, libwayland-cursor0, libwayland-egl1, libxkbcommon0, libegl1, libgl1"
 assets = [
     ["target/release/bacak-belge", "usr/bin/", "755"],
     ["../../desktop/bacak-belge.desktop", "usr/share/applications/", "644"],
