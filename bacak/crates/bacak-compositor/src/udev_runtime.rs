@@ -56,7 +56,7 @@ use smithay::backend::renderer::gles::{GlesRenderer, GlesTexture};
 use smithay::backend::renderer::{Bind, Color32F, Offscreen};
 use smithay::backend::session::libseat::LibSeatSession;
 use smithay::backend::session::{Event as SessionEvent, Session};
-use smithay::backend::udev::{primary_gpu, UdevBackend, UdevEvent};
+use smithay::backend::udev::{all_gpus, primary_gpu, UdevBackend, UdevEvent};
 use smithay::input::keyboard::{FilterResult, KeyboardHandle, XkbConfig};
 use smithay::input::pointer::{ButtonEvent, MotionEvent, PointerHandle};
 use smithay::input::touch::{DownEvent, MotionEvent as TouchMotionEvent, TouchHandle, UpEvent};
@@ -296,9 +296,7 @@ pub fn run() -> Result<()> {
     let session_notifier = wait_until_session_active(&session, session_notifier)?;
 
     // ---- 2. find + open primary GPU ------------------------------------
-    let gpu_path: PathBuf = primary_gpu(&seat_name)
-        .map_err(|e| anyhow!("udev primary_gpu lookup failed: {e}"))?
-        .context("no DRM devices found on this seat")?;
+    let gpu_path: PathBuf = select_kms_gpu(&seat_name)?;
     info!(gpu = %gpu_path.display(), "primary GPU selected");
 
     // ---- 3. DrmDevice + scan resources ---------------------------------
@@ -919,6 +917,61 @@ pub fn run() -> Result<()> {
 // Setup helpers
 // ---------------------------------------------------------------------------
 
+/// Picks the DRM device that drives the displays.
+///
+/// udev's "primary GPU" is not always a display controller: on SoCs such as
+/// i.MX8M the GPU (etnaviv, render-only, no connectors) and the display
+/// controller (imx-dcss, KMS) are separate cards, and the render-only one may
+/// come first. KMS on it fails with "Operation not supported". Prefer the
+/// primary GPU only if it has connectors, otherwise the first card that has
+/// them; Mesa's kmsro driver then renders on the separate GPU via GBM.
+/// `BACAK_DRM_DEVICE=/dev/dri/cardN` overrides the choice.
+fn select_kms_gpu(seat_name: &str) -> Result<PathBuf> {
+    if let Some(p) = std::env::var_os("BACAK_DRM_DEVICE") {
+        let p = PathBuf::from(p);
+        info!(gpu = %p.display(), "DRM device taken from BACAK_DRM_DEVICE");
+        return Ok(p);
+    }
+    let primary =
+        primary_gpu(seat_name).map_err(|e| anyhow!("udev primary_gpu lookup failed: {e}"))?;
+    let mut candidates: Vec<PathBuf> = primary.iter().cloned().collect();
+    for p in all_gpus(seat_name).map_err(|e| anyhow!("udev all_gpus lookup failed: {e}"))? {
+        if !candidates.contains(&p) {
+            candidates.push(p);
+        }
+    }
+    if let Some(kms) = candidates.iter().find(|p| has_connectors(p)) {
+        if primary.as_ref() != Some(kms) {
+            info!(
+                gpu = %kms.display(),
+                "primary GPU has no connectors; using the display controller instead"
+            );
+        }
+        return Ok(kms.clone());
+    }
+    primary
+        .or_else(|| candidates.into_iter().next())
+        .context("no DRM devices found on this seat")
+}
+
+/// True if the card exposes at least one connector in sysfs
+/// (`/sys/class/drm/cardN-<connector>`); render-only GPUs have none.
+fn has_connectors(dev: &std::path::Path) -> bool {
+    let Some(card) = dev.file_name().and_then(|n| n.to_str()) else {
+        return false;
+    };
+    let prefix = format!("{card}-");
+    std::fs::read_dir("/sys/class/drm")
+        .map(|rd| {
+            rd.flatten().any(|e| {
+                e.file_name()
+                    .to_str()
+                    .is_some_and(|n| n.starts_with(&prefix))
+            })
+        })
+        .unwrap_or(false)
+}
+
 /// Open a path through the seat manager — this is how libseat hands us an fd
 /// without requiring root or a setuid wrapper. The flag argument is ignored
 /// by `LibSeatSession::open` (libseat always opens RW) but the trait still
@@ -950,8 +1003,10 @@ fn open_drm_with_retry(
     DrmDeviceFd,
     smithay::backend::drm::DrmDeviceNotifier,
 )> {
-    const ATTEMPTS: u32 = 15;
-    const DELAY: std::time::Duration = std::time::Duration::from_millis(300);
+    // Same ~4.5 s window as before, polled finely: at boot the device usually
+    // frees up within a few tens of ms, and a 300 ms step wasted most of it.
+    const ATTEMPTS: u32 = 90;
+    const DELAY: std::time::Duration = std::time::Duration::from_millis(50);
 
     let mut last_err = anyhow!("DRM acquisition never attempted");
     for attempt in 1..=ATTEMPTS {
@@ -969,12 +1024,14 @@ fn open_drm_with_retry(
                 return Ok(acquired);
             }
             Err(e) => {
-                warn!(
-                    attempt,
-                    max = ATTEMPTS,
-                    error = %e,
-                    "DRM device unavailable; retrying"
-                );
+                if attempt == 1 || attempt % 20 == 0 {
+                    warn!(
+                        attempt,
+                        max = ATTEMPTS,
+                        error = %e,
+                        "DRM device unavailable; retrying"
+                    );
+                }
                 // Identify the blocker once (not on every retry).
                 if attempt == 1 {
                     log_drm_device_holders(gpu_path);
