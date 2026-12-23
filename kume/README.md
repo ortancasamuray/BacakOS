@@ -126,7 +126,8 @@ KUME_DENEME=1 KUME_YARDIMCI=$PWD/target/release/kume-yardimci ./target/release/k
 cargo test
 ```
 
-AppStream verisi yoksa (`appstream` paketi kurulu değil) Keşfet bir uyarı
-gösterir; arama "Tüm paketler" çipiyle yine çalışır. Debian medya sunucusu
+`appstream` paketi Küme'nin bağımlılığıdır. Yine de AppStream verisi yoksa
+Keşfet bir uyarı ve düğme gösterir: paket eksikse kurup listeyi yeniler, paket
+kuruluysa yalnız listeyi yeniler. Arama "Tüm paketler" çipiyle yine çalışır. Debian medya sunucusu
 yeniden üretilip yerel DEP-11 verisindeki adresler eskidiğinde, simge ve ekran
 görüntüleri sunucunun dizin listesinden güncel karma ve en yakın boyla bulunur.

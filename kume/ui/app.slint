@@ -113,6 +113,9 @@ export global Kume {
     in property <bool> yukleniyor: true;
     in property <string> yukleme-metni: "Katalog yükleniyor…";
     in property <bool> appstream-yok: false;
+    // Paket kurulu ama veri yok: yalnız liste yenilenir.
+    in property <bool> appstream-kurulu: false;
+    in property <bool> appstream-suruyor: false;
 
     // Keşfet
     in property <bool> gunun-var: false;
@@ -204,6 +207,7 @@ export global Kume {
     callback tumunu-guncelle();
     callback guncellemeleri-ara();
     callback liste-yenile();
+    callback appstream-kur();
     callback is-iptal(int);
     callback onay-yanit(bool);
     callback kaynak-sec(int);
@@ -570,21 +574,37 @@ component KesfetSayfasi inherits Flickable {
         spacing: 22px;
 
         if Kume.appstream-yok: Rectangle {
-            height: 72px;
+            height: 88px;
             HorizontalLayout {
                 padding-left: 20px;
                 padding-right: 20px;
                 Rectangle {
                     border-radius: 14px;
                     background: BacakTema.uyari.transparentize(85%);
-                    Text {
-                        x: 16px;
-                        width: parent.width - 32px;
-                        text: "Uygulama bilgileri (AppStream) bulunamadı. 'appstream' paketini kurup paket listesini yenileyin; şimdilik paketler adlarıyla listeleniyor.";
-                        color: BacakTema.metin;
-                        wrap: word-wrap;
-                        font-size: 14px;
-                        vertical-alignment: center;
+                    HorizontalLayout {
+                        padding-left: 16px;
+                        padding-right: 16px;
+                        spacing: 16px;
+                        Text {
+                            horizontal-stretch: 1;
+                            text: Kume.appstream-kurulu
+                                ? "Uygulama bilgileri henüz indirilmemiş. Paket listesini yenileyin; şimdilik paketler adlarıyla listeleniyor."
+                                : "Uygulama bilgileri (AppStream) bulunamadı. Şimdilik paketler adlarıyla listeleniyor.";
+                            color: BacakTema.metin;
+                            wrap: word-wrap;
+                            font-size: 14px;
+                            vertical-alignment: center;
+                        }
+                        VerticalLayout {
+                            alignment: center;
+                            Dugme {
+                                metin: Kume.appstream-suruyor ? "Bekleyin…" : Kume.appstream-kurulu ? "Yenile" : "Kur";
+                                yol: Kume.appstream-kurulu ? Yol.yenile : Yol.indir;
+                                birincil: true;
+                                etkin: !Kume.appstream-suruyor;
+                                tiklandi => { Kume.appstream-kur(); }
+                            }
+                        }
                     }
                 }
             }

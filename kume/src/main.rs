@@ -26,6 +26,8 @@ slint::include_modules!();
 const TUMU: &str = "*tumu*";
 /// "Paket listesini yenile" işinin anahtarı.
 const LISTE: &str = "*liste*";
+/// Uyarı çubuğundan `appstream` kurma işinin anahtarı.
+const APPSTREAM: &str = "*appstream*";
 
 struct CalisanIs {
     is: Is,
@@ -626,6 +628,7 @@ impl Durum {
         self.m.isler.set_vec(satirlar);
         g.set_is_sayisi(self.isler.len() as i32);
         g.set_guncelleme_suruyor(self.isler.iter().any(|c| c.is.anahtar == TUMU || c.is.tur == IsTuru::Guncelle));
+        g.set_appstream_suruyor(self.isler.iter().any(|c| c.is.anahtar == APPSTREAM || c.is.anahtar == LISTE));
         match self.isler.iter().find(|c| c.calisiyor) {
             Some(c) => {
                 g.set_calisan_metin(format!("{} · {}%", c.is.ad, c.yuzde.round()).into());
@@ -969,6 +972,32 @@ impl Durum {
         self.kartlari_tazele();
     }
 
+    /// Paket listesini yeniler (sırada zaten varsa bir şey yapmaz).
+    fn liste_yenile(&mut self) {
+        if !self.isler.iter().any(|c| c.is.anahtar == LISTE) {
+            self.ekle(LISTE, "Paket listesi", IsTuru::Yenile, Hedef::Apt(Komut::Yenile), 0);
+        }
+    }
+
+    /// Uyarı çubuğundaki düğme: `appstream` paketini kurar; bitince liste
+    /// yenilenir (DEP-11 verisi ancak paket kuruluyken iner). Paket zaten
+    /// kuruluysa yalnız liste yenilenir.
+    fn appstream_kur(&mut self) {
+        if self.isler.iter().any(|c| c.is.anahtar == APPSTREAM) {
+            return;
+        }
+        if self.k.kurulu.contains_key("appstream") {
+            self.liste_yenile();
+            return;
+        }
+        // Paket listesi hiç inmemişse kurulum paketi bulamaz.
+        let indirme = self.k.paketler.get("appstream").map(|p| p.boyut);
+        if indirme.is_none() {
+            self.liste_yenile();
+        }
+        self.ekle(APPSTREAM, "Uygulama bilgileri", IsTuru::Kur, Hedef::Apt(Komut::Kur(vec!["appstream".into()])), indirme.unwrap_or(0));
+    }
+
     fn onay_sor(&mut self, b: Bekleyen, baslik: &str, metin: &str, dugme: &str, tehlike: bool) {
         self.bekleyen = Some(b);
         let Some(ui) = self.ui() else { return };
@@ -1290,6 +1319,9 @@ impl Durum {
                 }
                 self.isleri_goster();
                 self.acilabilir.clear();
+                if c.is.anahtar == APPSTREAM && basarili {
+                    self.liste_yenile();
+                }
                 let yenile = c.is.anahtar == LISTE;
                 self.durumu_yenile(yenile);
             }
@@ -1385,6 +1417,9 @@ impl Durum {
             move |d, (kurulu, fp)| {
                 d.k.kurulu = kurulu;
                 d.k.flatpak_kurulu = fp;
+                if let Some(ui) = d.ui() {
+                    ui.global::<Kume>().set_appstream_kurulu(d.k.kurulu.contains_key("appstream"));
+                }
                 // Kurulan/kaldırılan paketlerin güncellemesi düşer.
                 let k = &d.k;
                 let kalan: Vec<_> = k.guncellemeler.iter().filter(|g| match &g.kaynak {
@@ -1463,6 +1498,7 @@ impl Durum {
             let g = ui.global::<Kume>();
             g.set_flatpak_var(d.k.flatpak_var);
             g.set_appstream_yok(!d.k.appstream_var);
+            g.set_appstream_kurulu(d.k.kurulu.contains_key("appstream"));
             d.kesfeti_kur();
             d.kurululari_kur();
             ara_calistir(d);
@@ -1708,13 +1744,8 @@ fn main() -> Result<(), slint::PlatformError> {
     });
     g.on_tumunu_guncelle(|| ile(|d| d.tumunu_guncelle()));
     g.on_guncellemeleri_ara(|| ile(|d| d.guncellemeleri_ara()));
-    g.on_liste_yenile(|| {
-        ile(|d| {
-            if !d.isler.iter().any(|c| c.is.anahtar == LISTE) {
-                d.ekle(LISTE, "Paket listesi", IsTuru::Yenile, Hedef::Apt(Komut::Yenile), 0);
-            }
-        })
-    });
+    g.on_liste_yenile(|| ile(|d| d.liste_yenile()));
+    g.on_appstream_kur(|| ile(|d| d.appstream_kur()));
     g.on_is_iptal(|no| {
         ile(move |d| {
             if d.kuyruk.iptal(no as u64) {
