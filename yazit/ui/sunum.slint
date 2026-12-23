@@ -9,6 +9,7 @@ import { BacakTema, BacakDugme, BacakBaslik } from "@bacak";
 import { ListView } from "std-widgets.slint";
 import { Simge, AracDugme, SekmeDugme, KucukDugme, MenuSatiri, MenuAyirac, AcilirKart, RenkDugme, Ayirac, BelgeSekmeleri, GrafikKarti, PivotCip, CubukGirdi } from "ortak.slint";
 import { ZekaAraclari } from "zeka.slint";
+import { Takvim } from "takvim.slint";
 
 export struct SnSlayt {
     resim: image,
@@ -559,6 +560,9 @@ export component SunumBolumu inherits Rectangle {
         return root.cubuk-altta ? root.height - root.durum-boy - root.cubuk-boy - boy - 4px : root.cubuk-boy + 4px;
     }
 
+    // Takvim penceresi kapanınca klavye geri gelsin.
+    property <int> takvim-odak: Takvim.odak-surum;
+    changed takvim-odak => { odak.focus(); }
     odak := FocusScope {
         x: 0;
         y: 0;
@@ -705,6 +709,7 @@ export component SunumBolumu inherits Rectangle {
                     tablo-dugme := AracDugme { simge: Simge.tablo; metin: "Tablo ▾"; tiklandi => { tablo-menu.show(); } }
                     grafik-dugme := AracDugme { simge: Simge.grafik; metin: "Grafik ▾"; tiklandi => { grafik-menu.show(); } }
                     AracDugme { simge: Simge.denklem; metin: "Denklem"; ipucu: "Denklem ekle (kesir, üs, kök)"; tiklandi => { SunumArayuz.komut("denklem"); } }
+                    AracDugme { simge: Simge.takvim; metin: "Takvim"; ipucu: "Sonsuz takvim: tarih seç ya da ayı tablo olarak ekle"; tiklandi => { Takvim.ac(); } }
                     Ayirac { }
                     AracDugme { simge: Simge.video; metin: "Video"; ipucu: "Dosyadan video ekle (MP4, WebM, MOV…)"; tiklandi => { SunumArayuz.komut("video"); } }
                     AracDugme { simge: Simge.ses; metin: "Ses"; ipucu: "Dosyadan ses ekle (MP3, OGG, WAV…)"; tiklandi => { SunumArayuz.komut("ses"); } }

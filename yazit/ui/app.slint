@@ -18,6 +18,8 @@ import { SunumBolumu, SunumArayuz, SnSlayt, SnTutamac, SnIz, SnSekil, SnTema, Sn
 export { SunumArayuz, SnSlayt, SnTutamac, SnIz, SnSekil, SnTema, SnRozet, SnVeriSatiri, SnKatman }
 import { Zeka, ZkMesaj, ZkSesModeli, ZekaAraclari, ZekaKatmani } from "zeka.slint";
 export { Zeka, ZkMesaj, ZkSesModeli }
+import { Takvim, TkGun, TakvimKatmani } from "takvim.slint";
+export { Takvim, TkGun }
 
 export component Uygulama inherits BacakPencere {
     title: Yazit.baslangic ? "Yazıt" : Yazit.bolum == 2 ? (SunumArayuz.degisik ? "• " : "") + SunumArayuz.dosya-adi + " — Yazıt" : Yazit.bolum == 1 ? (Tablo.degisik ? "• " : "") + Tablo.dosya-adi + " — Yazıt" : (root.degisik ? "• " : "") + root.dosya-adi + " — Yazıt";
@@ -914,6 +916,7 @@ export component Uygulama inherits BacakPencere {
                                 tarih-menu.show();
                             }
                         }
+                        AracDugme { simge: Simge.takvim; metin: "Takvim"; ipucu: "Sonsuz takvim: tarih seç ya da ayı tablo olarak ekle"; tiklandi => { Takvim.ac(); } }
                         Ayirac { y: (parent.height - self.height) / 2; }
                         denklem-dugme := AracDugme { simge: Simge.denklem; metin: "Denklem ▾"; ipucu: "Matematik denklemi ekle"; tiklandi => { denklem-menu.show(); } }
                         simge-dugme := AracDugme { simge: Simge.simge; metin: "Simge ▾"; ipucu: "Özel karakter ekle"; tiklandi => { simge-menu.show(); } }
@@ -3514,6 +3517,7 @@ export component Uygulama inherits BacakPencere {
     // ------------------------------------------------ bildiri
     // ------------------------------------------------ yapay zekâ pencereleri
     ZekaKatmani { width: root.width; height: root.height; cubuk-altta: root.cubuk-altta; }
+    TakvimKatmani { width: root.width; height: root.height; }
 
     if root.bildiri != "": Rectangle {
         x: (parent.width - self.width) / 2;

@@ -9,6 +9,7 @@ import { BacakTema, BacakDugme, BacakBaslik, BacakMetin } from "@bacak";
 import { ListView, TextEdit } from "std-widgets.slint";
 import { Simge, AracDugme, SekmeDugme, KucukDugme, MenuSatiri, MenuAyirac, AcilirKart, RenkDugme, Ayirac, BelgeSekmeleri, GrafikKarti, PivotCip, CubukGirdi } from "ortak.slint";
 import { ZekaAraclari } from "zeka.slint";
+import { Takvim } from "takvim.slint";
 
 export struct HtHucre {
     x: length,
@@ -529,6 +530,9 @@ export component HesapTablosu inherits Rectangle {
     property <length> liste-y;
     property <length> baglam-x;
     property <length> baglam-y;
+    // Takvim penceresi kapanınca klavye geri gelsin.
+    property <int> takvim-odak: Takvim.odak-surum;
+    changed takvim-odak => { izgara-odak.focus(); }
     init => { izgara-odak.focus(); }
 
     // Düzenleme bitince klavye yeniden ızgaraya.
@@ -723,6 +727,7 @@ export component HesapTablosu inherits Rectangle {
                     alignment: start;
                     grafik-dugme := AracDugme { simge: Simge.grafik; metin: "Grafik ▾"; ipucu: "Seçili verilerden grafik"; tiklandi => { grafik-menu.show(); } }
                     AracDugme { simge: Simge.resim; metin: "Resim"; ipucu: "Dosyadan resim ekle"; tiklandi => { Tablo.komut("resim"); } }
+                    AracDugme { simge: Simge.takvim; metin: "Takvim"; ipucu: "Sonsuz takvim: tarih seç ya da kendini yenileyen takvim sayfası ekle"; tiklandi => { Takvim.ac(); } }
                     Ayirac { }
                     AracDugme { simge: Simge.mini-cizgi; metin: "Çizgi"; ipucu: "Hücre içinde mini çizgi grafik"; tiklandi => { Tablo.komut("mini-cizgi"); } }
                     AracDugme { simge: Simge.mini-sutun; metin: "Sütun"; ipucu: "Hücre içinde mini sütun grafik"; tiklandi => { Tablo.komut("mini-sutun"); } }

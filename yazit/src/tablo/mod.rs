@@ -23,6 +23,7 @@ pub mod pivot;
 mod yorum;
 pub use nesne::resim_ekle_yoldan;
 mod suzgec;
+pub mod takvim;
 pub mod xlsx;
 
 use std::cell::RefCell;

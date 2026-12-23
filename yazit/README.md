@@ -75,6 +75,10 @@ BacakOS'un native kelime işlemcisi: Rust + Slint + BacakOsSDK. DesktopEditors'�
 - **Dosyadan metin**: başka bir DOCX/ODT/TXT'nin paragrafları imlecin olduğu yere
   (biçim, resim ve nesnelerle; tablolar alınmaz).
 - **Tarih ve saat**: "02.12.2026", "2 Aralık 2026", gün adıyla, saat, tarih+saat.
+- **Takvim** (sonsuz takvim; Hesap Tablosu ve Sunum'un Ekle sekmesinde de var): 1–9999
+  yılları arasında ay/yıl düğmeleriyle, kaydırarak ya da yıl yazarak gezilir. Seçilen gün üç
+  yazılıştan biriyle imlecin yerine, hücreye (gerçek tarih değeri) ya da slayta yazılır;
+  görünen ay Metin ve Sunum'da tablo olarak eklenir ("Not yeri" günlere yazı payı bırakır).
 - **Denklem**: 8 hazır formül (daire alanı, Pisagor, ikinci derece kökleri…) ya da
   kendiniz: `x=(-b±√(b^2-4ac))/(2a)`; pencerede sembol düğmeleri. DOCX'te Word
   denklemi (OMML); açılan belgelerdeki denklemler de bu yazımla düzenlenebilir.
@@ -133,6 +137,9 @@ dosyayı ayrı sekmede açar.
   dolgu, hizalama, metni kaydır, birleştir, sayı biçimleri (para ₺, yüzde, tarih …), ondalık,
   kenarlıklar, satır/sütun ekle-sil, otomatik toplam, doldur (aşağı, sağa, seri: 1-2-3,
   Ocak-Şubat, Öğrenci 1-2), sırala, temizle.
+- **Sonsuz takvim sayfası** (Ekle → Takvim → Aylık/Yıllık takvim): sarı hücredeki yıl (1901–9998)
+  ya da ay değişince günler formüllerle yenilenir; XLSX ve ODS'te de formüllü kalır, tek sayfaya
+  sığacak biçimde yazdırılır.
 - **Formüller** sekmesi: kategorilere göre işlev listesi ve açıklamaları.
 - **Görünüm**: yakınlaştırma, kılavuz çizgileri, sütunları sığdır.
 - **Sayfalar**: alttaki sekmeler; etkin sekmeye yeniden dokunmak adlandır/taşı/sil menüsünü açar.

@@ -35,6 +35,7 @@ mod uzun_bas;
 mod yazim;
 mod yazdir;
 mod tablo;
+mod takvim;
 mod sekme;
 mod sunum;
 mod zeka;
@@ -710,9 +711,7 @@ fn resim_ekle_yoldan(ui: &Uygulama, yol: &Path) {
     }
 }
 
-const AYLAR: [&str; 12] =
-    ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
-const GUNLER: [&str; 7] = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"];
+use tablo::gorunus::{AYLAR, GUNLER};
 
 fn tarih_secenekleri() -> Vec<SharedString> {
     use chrono::{Datelike, Timelike};
@@ -990,6 +989,7 @@ fn main() -> Result<(), slint::PlatformError> {
     sunum::kur(&ui);
     sekme::kur(&ui);
     zeka::kur(&ui);
+    takvim::kur(&ui);
 
     let satirlar = Rc::new(VecModel::<ParagrafVeri>::default());
     ui.set_paragraflar(ModelRc::from(satirlar.clone()));

@@ -1,0 +1,189 @@
+// Sonsuz takvim penceresi: üç bölümün Ekle sekmesinden açılır. Oklarla,
+// parmakla kaydırarak ya da yıl yazarak sınırsız gezilir; düğmeler altta
+// (akıllı tahtada üste el yetişmez).
+
+import { BacakTema, BacakDugme } from "@bacak";
+import { PivotCip, CubukGirdi, Yazit } from "ortak.slint";
+
+export struct TkGun {
+    gun: int,
+    bu-ay: bool,
+    bugun: bool,
+    hafta-sonu: bool,
+    secili: bool,
+}
+
+export global Takvim {
+    in-out property <bool> acik: false;
+    in property <string> baslik;
+    in property <[TkGun]> gunler;
+    in property <[int]> hafta-no;
+    in property <string> secili-metin;
+    in property <string> secili-bilgi;
+    /// Seçili günün üç yazılışı ve seçili olanı.
+    in property <[string]> bicimler;
+    in-out property <int> bicim: 1;
+    /// Metin bölümü: gün hücrelerinde not yazacak yer.
+    in-out property <bool> genis: false;
+    in-out property <string> yil;
+    /// Artınca hesap tablosu/sunum klavye odağını geri alır.
+    in-out property <int> odak-surum: 0;
+    callback ac();
+    callback kapat();
+    callback ay-kaydir(int);
+    callback gun-kaydir(int);
+    callback sec(int);
+    callback bugune-git();
+    callback yila-git(string);
+    callback koy(string);
+}
+
+component GunDugmesi inherits Rectangle {
+    in property <TkGun> g;
+    callback tiklandi();
+    border-radius: BacakTema.yaricap-kucuk;
+    background: g.secili ? BacakTema.vurgu : ta.pressed ? BacakTema.vurgu.transparentize(55%) : ta.has-hover ? BacakTema.yuzey2 : transparent;
+    border-width: g.bugun ? 2px : 0px;
+    border-color: BacakTema.vurgu;
+    accessible-role: button;
+    accessible-label: g.gun;
+    accessible-action-default => { root.tiklandi(); }
+    Text {
+        text: g.gun;
+        font-size: 17px;
+        font-weight: g.bugun || g.secili ? 700 : 400;
+        color: g.secili ? BacakTema.vurgu-metin : g.hafta-sonu ? BacakTema.tehlike : BacakTema.metin;
+        opacity: g.bu-ay || g.secili ? 1 : 0.4;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+    }
+    ta := TouchArea { clicked => { root.tiklandi(); } }
+}
+
+component Pencere inherits Rectangle {
+    // Kısa pencerede (ekran klavyesi açıkken) günler sıkışır.
+    property <length> gun-boy: max(30px, min(46px, (root.height - 330px) / 6));
+    background: #00000080;
+    init => { odak.focus(); }
+    TouchArea { }
+    odak := FocusScope {
+        key-pressed(e) => {
+            if (e.text == Key.Escape) { Takvim.kapat(); return accept; }
+            if (e.text == Key.LeftArrow) { Takvim.gun-kaydir(-1); return accept; }
+            if (e.text == Key.RightArrow) { Takvim.gun-kaydir(1); return accept; }
+            if (e.text == Key.UpArrow) { Takvim.gun-kaydir(-7); return accept; }
+            if (e.text == Key.DownArrow) { Takvim.gun-kaydir(7); return accept; }
+            if (e.text == Key.PageUp) { Takvim.ay-kaydir(-1); return accept; }
+            if (e.text == Key.PageDown) { Takvim.ay-kaydir(1); return accept; }
+            if (e.text == Key.Return) { Takvim.koy("tarih"); return accept; }
+            return accept;
+        }
+    }
+    Rectangle {
+        width: min(parent.width - 24px, 580px);
+        height: min(parent.height - 16px, kutu.preferred-height);
+        background: BacakTema.yuzey;
+        border-radius: BacakTema.yaricap;
+        clip: true;
+        kutu := VerticalLayout {
+            padding: 14px;
+            spacing: 8px;
+            Text {
+                text: Takvim.baslik;
+                color: BacakTema.metin;
+                font-size: 22px;
+                font-weight: 700;
+                horizontal-alignment: center;
+            }
+            SwipeGestureHandler {
+                handle-swipe-left: true;
+                handle-swipe-right: true;
+                handle-swipe-up: true;
+                handle-swipe-down: true;
+                swiped => {
+                    if (abs((self.current-position.x - self.pressed-position.x) / 1px) > abs((self.current-position.y - self.pressed-position.y) / 1px)) {
+                        Takvim.ay-kaydir(self.current-position.x < self.pressed-position.x ? 1 : -1);
+                    } else {
+                        Takvim.ay-kaydir(self.current-position.y < self.pressed-position.y ? 1 : -1);
+                    }
+                }
+                height: 26px + 6 * root.gun-boy;
+                property <length> no-en: 34px;
+                property <length> sutun: (self.width - self.no-en) / 7;
+                for ad[k] in ["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"]: Text {
+                    x: parent.no-en + k * parent.sutun;
+                    y: 0;
+                    width: parent.sutun;
+                    height: 26px;
+                    text: ad;
+                    color: k >= 5 ? BacakTema.tehlike : BacakTema.soluk;
+                    font-weight: 600;
+                    horizontal-alignment: center;
+                    vertical-alignment: center;
+                }
+                // Hafta numarası (ISO: yılın ilk perşembesinin haftası 1).
+                for n[k] in Takvim.hafta-no: Text {
+                    x: 0;
+                    y: 26px + k * root.gun-boy;
+                    width: parent.no-en;
+                    height: root.gun-boy;
+                    text: n;
+                    color: BacakTema.soluk;
+                    font-size: 12px;
+                    horizontal-alignment: center;
+                    vertical-alignment: center;
+                }
+                for g[k] in Takvim.gunler: GunDugmesi {
+                    x: parent.no-en + mod(k, 7) * parent.sutun + 1px;
+                    y: 26px + floor(k / 7) * root.gun-boy + 1px;
+                    width: parent.sutun - 2px;
+                    height: root.gun-boy - 2px;
+                    g: g;
+                    tiklandi => { Takvim.sec(k); }
+                }
+            }
+            HorizontalLayout {
+                spacing: 4px;
+                BacakDugme { metin: "«"; accessible-label: "Önceki yıl"; tiklandi => { Takvim.ay-kaydir(-12); } }
+                BacakDugme { metin: "‹"; accessible-label: "Önceki ay"; tiklandi => { Takvim.ay-kaydir(-1); } }
+                BacakDugme { metin: "Bugün"; tiklandi => { Takvim.bugune-git(); } }
+                BacakDugme { metin: "›"; accessible-label: "Sonraki ay"; tiklandi => { Takvim.ay-kaydir(1); } }
+                BacakDugme { metin: "»"; accessible-label: "Sonraki yıl"; tiklandi => { Takvim.ay-kaydir(12); } }
+                Rectangle { horizontal-stretch: 1; }
+                CubukGirdi {
+                    width: 100px;
+                    height: 44px;
+                    ipucu: "Yıl";
+                    text <=> Takvim.yil;
+                    kabul => { Takvim.yila-git(Takvim.yil); odak.focus(); }
+                    vazgec => { odak.focus(); }
+                }
+                BacakDugme { metin: "Git"; etkin: Takvim.yil != ""; tiklandi => { Takvim.yila-git(Takvim.yil); odak.focus(); } }
+            }
+            HorizontalLayout {
+                spacing: 8px;
+                Text { text: Takvim.secili-metin; color: BacakTema.metin; font-weight: 600; font-size: 15px; vertical-alignment: center; }
+                Text { horizontal-stretch: 1; text: Takvim.secili-bilgi; color: BacakTema.soluk; font-size: 14px; vertical-alignment: center; overflow: elide; }
+                if Yazit.bolum == 0: PivotCip { metin: "Not yeri"; secili: Takvim.genis; tiklandi => { Takvim.genis = !Takvim.genis; } }
+            }
+            HorizontalLayout {
+                spacing: 6px;
+                alignment: start;
+                for b[k] in Takvim.bicimler: PivotCip { metin: b; secili: Takvim.bicim == k; tiklandi => { Takvim.bicim = k; } }
+            }
+            HorizontalLayout {
+                spacing: BacakTema.bosluk;
+                BacakDugme { metin: "Kapat"; tiklandi => { Takvim.kapat(); } }
+                Rectangle { horizontal-stretch: 1; }
+                if Yazit.bolum != 1: BacakDugme { metin: "Ayı tablo ekle"; tiklandi => { Takvim.koy("ay"); } }
+                if Yazit.bolum == 1: BacakDugme { metin: "Aylık takvim"; tiklandi => { Takvim.koy("sonsuz-ay"); } }
+                if Yazit.bolum == 1: BacakDugme { metin: "Yıllık takvim"; tiklandi => { Takvim.koy("sonsuz-yil"); } }
+                BacakDugme { metin: "Tarihi yaz"; birincil: true; tiklandi => { Takvim.koy("tarih"); } }
+            }
+        }
+    }
+}
+
+export component TakvimKatmani inherits Rectangle {
+    if Takvim.acik: Pencere { width: root.width; height: root.height; }
+}

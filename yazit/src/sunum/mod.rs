@@ -1376,6 +1376,47 @@ fn tablo_ekle(ui: &Uygulama, satir: usize, sutun: usize) {
     secimi_goster(ui);
 }
 
+/// Takvim penceresinden ay tablosu: birleşik başlık, gün adları, haftalar.
+pub(crate) fn takvim_ekle(ui: &Uygulama, baslik: &str, satirlar: &[[String; 7]]) {
+    let n = hal(|h| {
+        let (w, hh) = (h.sunum.en, h.sunum.boy);
+        let (en, boy) = (w * 7 / 10, hh * 7 / 10);
+        let mut t = Tablo::yeni(satirlar.len() + 1, 7, en, boy, &TEMALAR[h.tema], h.yazi_tipi());
+        for (r, (_, hucreler)) in t.satirlar.iter_mut().enumerate() {
+            for (c, hucre) in hucreler.iter_mut().enumerate() {
+                let metin = match r {
+                    0 if c == 0 => baslik,
+                    0 => "",
+                    _ => &satirlar[r - 1][c],
+                };
+                for p in &mut hucre.yazi.paragraflar {
+                    p.hiza = Hiza::Orta;
+                    p.bos_bicim.kalin = r <= 1;
+                }
+                metni_yaz(&mut hucre.yazi, metin);
+                if r == 0 {
+                    hucre.birlesik = (c == 0).then_some((1, 7));
+                    hucre.ortulu = c > 0;
+                }
+            }
+        }
+        h.hucre = Some((0, 0));
+        Nesne::yeni(Tur::Tablo(Rc::new(t)), (w - en) / 2, (hh - boy) / 2, en, boy)
+    });
+    ekle(ui, n, false);
+    g(ui).set_sekme(6);
+    secimi_goster(ui);
+}
+
+/// Takvimden tarih: düzenlenen ya da seçili yazıya, yoksa yeni metin kutusuna.
+pub(crate) fn takvim_tarih(ui: &Uygulama, metin: &str) {
+    let yazi_var = hal(|h| h.duzen.is_some() || h.secim.is_some_and(|i| h.slayt().nesneler.get(i).is_some_and(|n| n.yazi_alabilir() || matches!(n.tur, Tur::Tablo(_)))));
+    if !yazi_var {
+        metin_kutusu(ui);
+    }
+    zeka_dikte(ui, metin);
+}
+
 fn grafik_ekle(ui: &Uygulama, tur: usize) {
     let tur = [GrafikTur::Sutun, GrafikTur::Cubuk, GrafikTur::Cizgi, GrafikTur::Pasta][tur.min(3)];
     let n = hal(|h| {
