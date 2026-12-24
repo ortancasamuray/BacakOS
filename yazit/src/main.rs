@@ -29,6 +29,7 @@ mod koruma;
 mod kuantum;
 mod kaynakca;
 mod duzen;
+mod eimza;
 mod ekle;
 mod nesne;
 mod dosya_penceresi;
@@ -757,6 +758,7 @@ fn acilisi_yukle(ui: &Uygulama, a: dosya::Acilis, yol: PathBuf) {
     sekme::yer_ac(ui, sekme::Tur::Metin);
     belge_yukle(ui, a.belge, Some(yol));
     koruma::acildi(ui, a.sifre, a.imza, a.eksik_alicilar);
+    koruma::eimza_koy(ui, a.eimza);
     if let Some(b) = a.bilgi {
         bildir(ui, b);
     }

@@ -8,6 +8,7 @@ use std::rc::Rc;
 use slint::{ComponentHandle, ModelRc, SharedString, VecModel};
 
 use crate::dosya::{self, Sifre};
+use crate::eimza::{self, Iptal};
 use crate::kuantum::{self, AcikAnahtar, ImzaDurumu};
 use crate::ofis_sifre::Koruma;
 use crate::{bildir, durum, KisiVeri, Uygulama, YolModu};
@@ -22,6 +23,7 @@ enum Pencere {
     KorumaKaldir,
     AnahtarOlustur,
     Anahtarim,
+    EImza,
 }
 
 /// Anahtar oluşturulunca yapılacak iş.
@@ -39,7 +41,12 @@ struct Hal {
     sonra: Option<Sonra>,
     /// Açılan belgedeki imza (kayıttan sonra yenilenir).
     imza: Option<ImzaDurumu>,
+    /// Açılan UYAP evrakının e-imzaları.
+    eimza: Vec<eimza::Imza>,
 }
+
+/// Belgenin imza bilgisi: Yazıt imzası ve UYAP e-imzaları.
+pub type Imzalar = (Option<ImzaDurumu>, Vec<eimza::Imza>);
 
 thread_local! {
     static HAL: RefCell<Hal> = RefCell::new(Hal::default());
@@ -125,7 +132,7 @@ pub fn goster(ui: &Uygulama) {
     );
     ui.set_k_korumali(korumali.is_some());
     ui.set_k_imzala(imzala);
-    let imza = hal(|h| h.imza.clone());
+    let (imza, eimzalar) = hal(|h| (h.imza.clone(), h.eimza.clone()));
     let mut metin = match &imza {
         Some(i) if i.gecerli => format!("İmzalı: {} · {}", i.imzalayan.ad, i.tarih),
         Some(_) => "İMZA GEÇERSİZ: belge imzadan sonra değiştirilmiş".to_string(),
@@ -134,25 +141,44 @@ pub fn goster(ui: &Uygulama) {
     if imzala && !imza.as_ref().is_some_and(|i| i.gecerli) {
         metin = "Kaydedince imzalanacak (ML-DSA-65)".to_string();
     }
-    ui.set_k_imza_gecerli(imza.as_ref().is_some_and(|i| i.gecerli));
-    ui.set_k_imza_gecersiz(imza.as_ref().is_some_and(|i| !i.gecerli));
+    ui.set_k_eimza_var(!eimzalar.is_empty());
+    if !eimzalar.is_empty() && !imzala {
+        // Uzun ad listesi şeridi taşırmasın; adlar ayrıntı penceresinde.
+        metin = match eimzalar.len() {
+            1 => eimza::ozet(&eimzalar),
+            n if eimzalar.iter().all(eimza::Imza::gecerli) => format!("{n} e-imza, hepsi geçerli"),
+            n if eimzalar.iter().any(eimza::gecersiz) => format!("{n} e-imza, GEÇERSİZ olan var"),
+            n => format!("{n} e-imza, kesinleşmeyen var"),
+        };
+    }
+    ui.set_k_imza_gecerli(imza.as_ref().is_some_and(|i| i.gecerli) || (!eimzalar.is_empty() && eimzalar.iter().all(eimza::Imza::gecerli)));
+    ui.set_k_imza_gecersiz(imza.as_ref().is_some_and(|i| !i.gecerli) || eimzalar.iter().any(eimza::gecersiz));
     ui.set_k_imza_durumu(metin.into());
 }
 
 /// Sekme değişirken belgenin imza bilgisi saklanır / geri konur.
-pub fn imza_al() -> Option<ImzaDurumu> {
-    hal(|h| h.imza.take())
+pub fn imza_al() -> Imzalar {
+    hal(|h| (h.imza.take(), std::mem::take(&mut h.eimza)))
 }
 
-pub fn imza_koy(ui: &Uygulama, imza: Option<ImzaDurumu>) {
-    hal(|h| h.imza = imza);
+pub fn imza_koy(ui: &Uygulama, imza: Imzalar) {
+    hal(|h| (h.imza, h.eimza) = imza);
     goster(ui);
+}
+
+pub fn eimza_koy(ui: &Uygulama, v: Vec<eimza::Imza>) {
+    let gecersiz = v.iter().any(eimza::gecersiz);
+    hal(|h| h.eimza = v);
+    goster(ui);
+    if gecersiz {
+        // Geçip giden ileti gözden kaçabilir.
+        eimza_ac(ui);
+    }
 }
 
 /// Yeni ya da açılmış belge: imza bilgisi silinir.
 pub fn sifirla(ui: &Uygulama) {
-    hal(|h| h.imza = None);
-    goster(ui);
+    imza_koy(ui, Imzalar::default());
 }
 
 /// Belge açıldıktan sonra: şifre kaydedilirken korunur, imza gösterilir.
@@ -182,8 +208,9 @@ pub fn acildi(ui: &Uygulama, sifre: Sifre, imza: Option<ImzaDurumu>, eksik: Vec<
     }
 }
 
-/// Başarılı kayıttan sonra: imzalandıysa imza bilgisi yenilenir.
+/// Başarılı kayıttan sonra: imzalandıysa imza bilgisi yenilenir; e-imza özgün evrakta kalır.
 pub fn kaydedildi(ui: &Uygulama) {
+    hal(|h| h.eimza.clear());
     if durum(|d| d.imzala) {
         if let Some(ben) = kuantum::kendi_anahtarim() {
             let tarih = chrono::Local::now().format("%Y-%m-%d %H:%M").to_string();
@@ -234,6 +261,7 @@ pub fn islem(ui: &Uygulama, ne: &str) {
         "koruma-kaldir" => koruma_kaldir_ac(ui),
         "imzala" => imzala_degistir(ui),
         "anahtarim" => anahtarim_ac(ui),
+        "e-imzalar" => eimza_ac(ui),
         "kisiler" => {
             kisileri_yukle(false);
             ac(
@@ -251,6 +279,63 @@ pub fn islem(ui: &Uygulama, ne: &str) {
         }
         _ => {}
     }
+}
+
+fn eimza_bilgisi() -> String {
+    hal(|h| h.eimza.iter().map(eimza::Imza::ayrinti).collect::<Vec<_>>().join("\n\n"))
+}
+
+fn eimza_ac(ui: &Uygulama) {
+    let denetlenir = hal(|h| h.eimza.iter().any(|i| i.sonuc == eimza::Sonuc::Gecerli && i.iptal == Iptal::Denetlenmedi));
+    ac(
+        ui,
+        Pencere::EImza,
+        Kurulum {
+            baslik: "E-imzalar",
+            ipucu: "Açılan özgün evrakın imzaları; Yazıt'ta yaptığınız değişiklikleri kapsamaz. Bilgi amaçlıdır, resmî doğrulama yerine geçmez.".into(),
+            bilgi: eimza_bilgisi(),
+            tamam: "Kapat",
+            ek1: if denetlenir { IPTAL_DUGMESI } else { "" },
+            ..Default::default()
+        },
+    );
+}
+
+const IPTAL_DUGMESI: &str = "İptal durumunu denetle";
+
+/// Sertifika makamının iptal listesini indirir ve sonucu pencereye yazar.
+fn iptal_denetle(ui: &Uygulama) {
+    let asil = hal(|h| h.eimza.clone());
+    ui.set_kr_ek1(SharedString::new());
+    ui.set_kr_bilgi(format!("{}\n\nİptal listesi indiriliyor…", eimza_bilgisi()).into());
+    let zayif = ui.as_weak();
+    std::thread::spawn(move || {
+        let mut yeni = asil.clone();
+        eimza::iptal_denetle(&mut yeni, liste_indir);
+        let _ = zayif.upgrade_in_event_loop(move |ui| {
+            // Bu arada başka belgeye geçildiyse sonuç ona yazılmaz.
+            if !hal(|h| if h.eimza == asil { h.eimza = yeni; true } else { false }) {
+                return;
+            }
+            goster(&ui);
+            if matches!(hal(|h| h.pencere.clone()), Some(Pencere::EImza)) {
+                ui.set_kr_bilgi(eimza_bilgisi().into());
+                if hal(|h| h.eimza.iter().any(|i| matches!(i.iptal, Iptal::Hata(_)))) {
+                    ui.set_kr_ek1("Yeniden dene".into());
+                }
+            }
+        });
+    });
+}
+
+fn liste_indir(adres: &str) -> Result<Vec<u8>, String> {
+    let ag: ureq::Agent = ureq::Agent::config_builder()
+        .timeout_global(Some(std::time::Duration::from_secs(40)))
+        .tls_config(ureq::tls::TlsConfig::builder().root_certs(ureq::tls::RootCerts::PlatformVerifier).build())
+        .build()
+        .into();
+    let hata = |_| "iptal listesi indirilemedi, internet bağlantısını denetleyin".to_string();
+    ag.get(adres).call().map_err(hata)?.into_body().into_with_config().limit(64 << 20).read_to_vec().map_err(hata)
 }
 
 fn kisiye_ozel_ac(ui: &Uygulama) {
@@ -461,6 +546,7 @@ pub fn ek(ui: &Uygulama, n: i32) {
     match (p, n) {
         (Some(Pencere::KisiyeOzel | Pencere::Kisiler), 1) => crate::secici_ac(ui, YolModu::AnahtarAl),
         (Some(Pencere::Anahtarim), 1) => crate::secici_ac(ui, YolModu::AnahtarVer),
+        (Some(Pencere::EImza), 1) => iptal_denetle(ui),
         _ => {}
     }
 }
@@ -517,7 +603,7 @@ pub fn tamam(ui: &Uygulama) {
             goster(ui);
             bildir(ui, format!("Kaydedince belge size ve seçtiğiniz {n} kişiye özel şifrelenecek."));
         }
-        Pencere::Kisiler | Pencere::Anahtarim => kapat(ui),
+        Pencere::Kisiler | Pencere::Anahtarim | Pencere::EImza => kapat(ui),
         Pencere::Koru => {
             if p1 != p2 {
                 return hata(ui, "Parolalar aynı değil.");

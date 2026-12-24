@@ -42,7 +42,11 @@ BacakOS'un native kelime işlemcisi: Rust + Slint + BacakOsSDK. DesktopEditors'�
 - `.udf` açılır ve görüntülenir: yazı biçimleri, hizalar, girintiler, sekme durakları, listeler,
   tablolar, resimler (satır içi e-imza simgesi dahil), sayfa sonu, üst/alt bilgi ve sayfa numarası.
 - Yalnız okunur: Kaydet, özgün evraka dokunmadan Word, ODT ya da düz metin olarak kaydettirir.
-- E-imza (`sign.sgn`) doğrulanmaz; arka plan resmi ve üst/alt bilgideki resimler gösterilmez.
+- E-imza (`sign.sgn`) denetlenir: evrak imzadan sonra değişmiş mi, imza ve Kamu SM nitelikli
+  sertifikası (sürüm 5–7) tutuyor mu, sertifika imza tarihinde geçerli mi. Koruma sekmesindeki
+  **E-imzalar** imzalayanları gösterir; **İptal durumunu denetle** makamın iptal listesini indirir.
+  Diğer makamların sertifikaları "kesinleşmedi" görünür. Bilgi amaçlıdır; evrak imzalanamaz.
+- Arka plan resmi ve üst/alt bilgideki resimler gösterilmez.
 
 ## ODT (OpenDocument metni)
 

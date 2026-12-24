@@ -12,7 +12,7 @@ use slint::{ComponentHandle, ModelRc, SharedString, VecModel};
 
 use crate::belge::{self, Bilgi, Kaynak, Paragraf};
 use crate::yazim::Konum;
-use crate::{dosya, durum, kuantum, ofis_sifre, sunum, tablo, Anlik, BelgeSekmesi, Uygulama, Yazit};
+use crate::{dosya, durum, ofis_sifre, sunum, tablo, Anlik, BelgeSekmesi, Uygulama, Yazit};
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Tur {
@@ -48,7 +48,7 @@ pub struct MetinKayit {
     imzala: bool,
     koruma: Option<ofis_sifre::Koruma>,
     koruma_degisti: bool,
-    imza: Option<kuantum::ImzaDurumu>,
+    imza: crate::koruma::Imzalar,
 }
 
 enum Kayit {

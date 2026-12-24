@@ -351,6 +351,7 @@ export component Uygulama inherits BacakPencere {
     in property <bool> k-sifreli: false;
     in property <bool> k-korumali: false;
     in property <bool> k-imzala: false;
+    in property <bool> k-eimza-var: false;
     // Koruma penceresi (Rust doldurur).
     in-out property <bool> kr-acik: false;
     in property <string> kr-baslik;
@@ -1061,6 +1062,7 @@ export component Uygulama inherits BacakPencere {
                         if root.k-korumali: AracDugme { simge: Simge.kalkan-kaldir; metin: "Korumayı kaldır"; ipucu: "Belgeyi yeniden düzenlenebilir yap"; tiklandi => { root.koruma("koruma-kaldir"); } }
                         Ayirac { y: (parent.height - self.height) / 2; }
                         AracDugme { simge: Simge.imza; metin: "Kaydederken imzala"; ipucu: "Sayısal imza (ML-DSA-65): belgenin değişmediğini ve kimden geldiğini gösterir"; secili: root.k-imzala; tiklandi => { root.koruma("imzala"); } }
+                        if root.k-eimza-var: AracDugme { simge: Simge.imza; metin: "E-imzalar"; ipucu: "UYAP evrakını kimlerin imzaladığı ve imzaların geçerliliği"; tiklandi => { root.koruma("e-imzalar"); } }
                         AracDugme { simge: Simge.anahtar; metin: "Anahtarım"; ipucu: "Kendi anahtarınız: oluşturun, açık anahtarınızı paylaşın"; tiklandi => { root.koruma("anahtarim"); } }
                         AracDugme { simge: Simge.kisiler; metin: "Kişiler"; ipucu: "Başkalarının açık anahtarları"; tiklandi => { root.koruma("kisiler"); } }
                         Ayirac { y: (parent.height - self.height) / 2; }
@@ -3667,12 +3669,13 @@ export component Uygulama inherits BacakPencere {
                         tiklandi => { root.kr-secenek = k; }
                     }
                 }
-                if root.kr-bilgi != "": Rectangle {
-                    background: BacakTema.yuzey2;
-                    border-radius: BacakTema.yaricap-kucuk;
-                    height: bilgi-yazi.preferred-height + 20px;
+                if root.kr-bilgi != "": Flickable {
+                    height: min(bilgi-yazi.preferred-height + 20px, max(120px, root.height - 340px));
+                    viewport-height: bilgi-yazi.preferred-height + 20px;
+                    Rectangle { background: BacakTema.yuzey2; border-radius: BacakTema.yaricap-kucuk; }
                     bilgi-yazi := Text {
                         x: 10px;
+                        y: 10px;
                         width: parent.width - 20px;
                         text: root.kr-bilgi;
                         color: BacakTema.metin;

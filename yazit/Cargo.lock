@@ -6475,6 +6475,7 @@ dependencies = [
  "ml-dsa",
  "ml-kem",
  "parley",
+ "ring",
  "roxmltree",
  "serde_json",
  "sha1",

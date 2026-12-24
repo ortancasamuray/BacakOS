@@ -488,6 +488,17 @@ simgeler, grafik, koşullu biçim, açılır listeler); ölçüt Euro-Office gö
   tablo sütunları (oran sayılır, yazı alanını doldurur). Gerçek tablolu evrakla denenmedi.
 - `paket/yazit-udf.xml` `.udf` için `application/x-uyap-udf` türünü tanımlar.
 
+## E-imza denetimi (0.1.0-55)
+
+- `src/eimza/`: CMS/CAdES-BES (paralel, seri, ayrık ya da içerikli), `ring` ile RSA PKCS#1 ve
+  ECDSA P-256/P-384. `der.rs` küçük ASN.1 okuyucudur.
+- Güven: yalnız gömülü üç NESHS alt kökünün doğrudan verdiği sertifikalar (`neshs-v*.der`,
+  sertifikalar.kamusm.gov.tr; kökleriyle OpenSSL'de doğrulandı). Yeni sürüm çıkınca eklenmeli.
+- İmza tarihi beyandır; zaman damgası (CAdES-T ve üstü), RSA-PSS, SHA-1 ve OCSP desteklenmez.
+  İptal yalnız imzalayanın sertifikası için, istenince, CRL ile denetlenir.
+- Sertifikadaki T.C. kimlik numarası gösterilmez.
+- Test verisi sahtedir: `test-veri/eimza/uret.sh`.
+
 ## Sınırlar / sıradaki işler
 
 - Sıradaki: dokunmatik seçim tutamaçları.

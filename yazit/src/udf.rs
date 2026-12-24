@@ -3,7 +3,7 @@
 //! Zip içinde `content.xml`: bütün metin tek CDATA havuzundadır; `elements`
 //! altındaki öğeler bu metni konum ve uzunlukla (UTF-16 birimi, Java) gösterir.
 //! Ölçüler punto, renkler işaretli ARGB, sekme durakları Swing'in `TabStop`
-//! değerleridir. Biçim yalnız okunur; `sign.sgn` (e-imza) doğrulanmaz.
+//! değerleridir. Biçim yalnız okunur; `sign.sgn` (e-imza) `eimza` ile denetlenir.
 
 use std::collections::HashMap;
 use std::io::{Cursor, Read};
@@ -15,6 +15,7 @@ use roxmltree::{Document, Node};
 use crate::belge::{
     Alan, AlanTuru, Aralik, Belge, Bicim, BlokTuru, Dikey, Dilim, Durak, DurakTuru, Hiza, Liste, Paragraf, Resim, Satir, Sayfa, Stil, YeniResim, RESIM_KARAKTERI, VURGULAR,
 };
+use crate::eimza;
 use crate::cizelge::{self, Birlesim, Hucre, Kenarlik, Tablo};
 
 /// Sıkıştırma bombasına karşı üst sınır.
@@ -40,8 +41,8 @@ pub fn udf_mi(bayt: &[u8]) -> bool {
     })
 }
 
-/// Belge ve açılınca gösterilecek ileti.
-pub fn oku(bayt: &[u8]) -> Result<(Belge, String), String> {
+/// Belge, e-imzaları ve açılınca gösterilecek ileti.
+pub fn oku(bayt: &[u8]) -> Result<(Belge, Vec<eimza::Imza>, String), String> {
     // Eski evrak sıkıştırılmamış XML de olabilir.
     let ham = match parca(bayt, "content.xml") {
         Some(v) => v,
@@ -50,14 +51,15 @@ pub fn oku(bayt: &[u8]) -> Result<(Belge, String), String> {
     };
     let mut o = xml_oku(&String::from_utf8_lossy(&ham))?;
     let mut ileti = String::from("UYAP evrakı açıldı; özgün dosya değiştirilmez.");
-    if parca(bayt, "sign.sgn").is_some() {
-        ileti.push_str(" E-imzası var, Yazıt imzayı doğrulamaz.");
+    let imzalar = parca(bayt, "sign.sgn").map(|s| eimza::dogrula(&s, &ham)).unwrap_or_default();
+    if !imzalar.is_empty() {
+        ileti.push_str(&format!(" {}. Ayrıntı: Koruma sekmesi, E-imzalar.", eimza::ozet(&imzalar)));
     }
     o.eksikler.dedup();
     if !o.eksikler.is_empty() {
         ileti.push_str(&format!(" Gösterilemeyen: {}.", o.eksikler.join(", ")));
     }
-    Ok((o.belge, ileti))
+    Ok((o.belge, imzalar, ileti))
 }
 
 struct Okunan {
@@ -628,7 +630,8 @@ mod testler {
         std::fs::write(&yol, &v).unwrap();
         let a = crate::dosya::ac(&yol, None).unwrap();
         assert_eq!(a.belge.paragraflar[0].metin, "merhaba");
-        assert!(a.bilgi.unwrap().contains("E-imza"));
+        assert!(a.bilgi.unwrap().contains("E-İMZA GEÇERSİZ"));
+        assert!(a.eimza.len() == 1 && !a.eimza[0].gecerli());
         assert!(crate::dosya::kaydet(&a.belge, &yol, &crate::dosya::Sifre::Yok, false).is_err());
         assert_eq!(std::fs::read(&yol).unwrap(), v);
         std::fs::remove_file(&yol).unwrap();
