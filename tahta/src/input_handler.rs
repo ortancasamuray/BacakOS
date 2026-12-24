@@ -497,6 +497,8 @@ pub struct InputHandler {
     picture_selection: Option<(usize, usize)>,
     /// The "Aç" panel, while open (modal, see `opener.rs`).
     opener: Option<crate::opener::Opener>,
+    /// The "Hakkında" card is open (modal, see `about.rs`).
+    about_open: bool,
     /// Page images being made on their own thread — a PDF picked in the
     /// "Aç" panel (a long document takes seconds) or the screen grab —
     /// picked up by `tick`.
@@ -625,6 +627,7 @@ impl InputHandler {
             crop_pick: false,
             picture_selection: None,
             opener: None,
+            about_open: false,
             loading: None,
             zone_enabled: false,
             zone_pens: [
@@ -1241,6 +1244,10 @@ impl InputHandler {
                     None => Some(crate::opener::Opener::new()),
                 };
             }
+            ToolbarAction::ToggleAbout => {
+                self.about_open = !self.about_open;
+                self.opener = None;
+            }
             ToolbarAction::ExportPdf => {
                 let now = self.last_input_at.unwrap_or(0.0);
                 let message = match crate::pdf_export::export_to_pdf(&self.pages, self.screen_size) {
@@ -1305,6 +1312,13 @@ impl InputHandler {
                 self.apply_radial_action(action, zone);
             }
             self.close_radial_menu();
+            self.sessions.insert(id, PointerSession { role: PointerRole::Palm, start_pos: position, start_time: now });
+            return;
+        }
+
+        // So is the "Hakkında" card: its button or a touch outside closes it.
+        if self.about_open {
+            self.about_open = !crate::about::closes(self.screen_size, position);
             self.sessions.insert(id, PointerSession { role: PointerRole::Palm, start_pos: position, start_time: now });
             return;
         }
@@ -3724,6 +3738,7 @@ impl InputHandler {
             new_board_armed: self.new_board_armed_until.is_some(),
             delete_page_armed: self.delete_page_armed_until.is_some(),
             opener_visible: self.opener.is_some(),
+            about_visible: self.about_open,
         };
         if self.toolbar_visible {
             self.toolbar.render(&toolbar_state, &mut normal_v, &mut normal_i);
@@ -3859,6 +3874,9 @@ impl InputHandler {
 
         if let Some(opener) = &self.opener {
             opener.render(self.screen_size, &self.font_atlas, &mut normal_v, &mut normal_i, &mut glyph_v, &mut glyph_i);
+        }
+        if self.about_open {
+            crate::about::render(self.screen_size, &self.font_atlas, &mut normal_v, &mut normal_i, &mut glyph_v, &mut glyph_i);
         }
         katman.push((normal_i.len(), glyph_i.len()));
 

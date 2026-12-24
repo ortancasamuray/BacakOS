@@ -134,6 +134,8 @@ pub enum ToolbarAction {
     /// Shows/hides the "Aç" panel: a PDF from the usual folders or a USB
     /// stick, or the backup board (see `opener.rs`).
     OpenFile,
+    /// Shows/hides the "Hakkında" card (see `about.rs`).
+    ToggleAbout,
 }
 
 /// What the toolbar needs to know to draw each button's current-state
@@ -190,6 +192,7 @@ pub struct ToolbarState {
     /// Same for "Bu sayfayı sil".
     pub delete_page_armed: bool,
     pub opener_visible: bool,
+    pub about_visible: bool,
 }
 
 // Scaled down toward the dock's ~36px icon / ~10px gap proportions
@@ -273,6 +276,7 @@ const ENTRIES: &[Entry] = &[
         ToolbarAction::DeletePage,
         ToolbarAction::NewBoard,
         ToolbarAction::OpenFile,
+        ToolbarAction::ToggleAbout,
     ]),
     Entry::Direct(ToolbarAction::MinimizeToDesktop),
 ];
@@ -297,6 +301,7 @@ pub struct Toolbar {
     /// Page count, for hit-testing the page dots (set by `set_page_count`
     /// before each touch is routed).
     page_count: usize,
+    screen_width: f32,
 }
 
 impl Toolbar {
@@ -316,7 +321,7 @@ impl Toolbar {
             })
             .collect();
 
-        Self { bar_rect: (bar_top_left, Vec2::new(bar_w, bar_h)), button_rects, open_group: None, page_count: 1 }
+        Self { bar_rect: (bar_top_left, Vec2::new(bar_w, bar_h)), button_rects, open_group: None, page_count: 1, screen_width: screen_size.x }
     }
 
     pub fn set_page_count(&mut self, count: usize) {
@@ -417,7 +422,9 @@ impl Toolbar {
         let w = row_content_width(actions.len()) + BAR_MARGIN * 2.0;
         let h = BUTTON_SIZE + BAR_MARGIN * 2.0;
         let cx = trigger_pos.x + trigger_size.x / 2.0;
-        let top_left = Vec2::new(cx - w / 2.0, self.bar_rect.0.y - FLYOUT_GAP - h);
+        // Centered on its button, but never past the screen's edges.
+        let x = (cx - w / 2.0).min(self.screen_width - w - FLYOUT_GAP).max(FLYOUT_GAP);
+        let top_left = Vec2::new(x, self.bar_rect.0.y - FLYOUT_GAP - h);
         (top_left, Vec2::new(w, h))
     }
 
@@ -592,6 +599,7 @@ fn is_active(action: ToolbarAction, state: &ToolbarState) -> bool {
         ToolbarAction::NewBoard => state.new_board_armed,
         ToolbarAction::DeletePage => state.delete_page_armed,
         ToolbarAction::OpenFile => state.opener_visible,
+        ToolbarAction::ToggleAbout => state.about_visible,
         _ => false,
     }
 }
@@ -659,6 +667,7 @@ fn action_label(action: ToolbarAction, state: &ToolbarState) -> &'static str {
         ToolbarAction::MinimizeToDesktop => "Masaüstüne dön",
         ToolbarAction::NewBoard => "Yeni tahta",
         ToolbarAction::OpenFile => "Aç",
+        ToolbarAction::ToggleAbout => "Hakkında",
     }
 }
 
@@ -1333,6 +1342,15 @@ fn draw_glyph(
             push_line(center + Vec2::new(r * 0.4, 0.0), center + Vec2::new(-r * 0.4, r), 5.0, COLOR_GLYPH, out_vertices, out_indices);
             push_line(center + Vec2::new(-r * 0.55, -r), center + Vec2::new(-r * 0.55, r), 3.0, COLOR_GLYPH, out_vertices, out_indices);
         }
+        ToolbarAction::ToggleAbout => {
+            // The usual "i" in a ring.
+            for i in 0..24 {
+                let at = |k: i32| Vec2::from_angle(k as f32 / 24.0 * std::f32::consts::TAU) * r;
+                push_line(center + at(i), center + at(i + 1), 2.5, COLOR_GLYPH, out_vertices, out_indices);
+            }
+            push_circle(center + Vec2::new(0.0, -r * 0.45), 2.4, COLOR_GLYPH, 10, out_vertices, out_indices);
+            push_line(center + Vec2::new(0.0, -r * 0.1), center + Vec2::new(0.0, r * 0.55), 3.5, COLOR_GLYPH, out_vertices, out_indices);
+        }
         ToolbarAction::MinimizeToDesktop => {
             // Classic "minimize" glyph: a downward chevron over a
             // baseline, reading as "send this window down and away".
@@ -1399,5 +1417,16 @@ mod tests {
         let (cpos, csize) = bar.flyout_child_rects(gi)[k];
         assert_eq!(bar.hit_test(cpos + csize / 2.0), Some(ToolbarAction::DeletePage));
         assert!(bar.has_open_group());
+    }
+
+    #[test]
+    fn flyouts_stay_on_a_narrow_screen() {
+        let screen = Vec2::new(1280.0, 800.0);
+        let bar = Toolbar::layout(screen);
+        for gi in 0..ENTRIES.len() {
+            for (pos, size) in bar.flyout_child_rects(gi) {
+                assert!(pos.x >= 0.0 && pos.x + size.x <= screen.x, "group {gi}");
+            }
+        }
     }
 }

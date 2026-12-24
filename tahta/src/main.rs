@@ -1,6 +1,7 @@
 //! Tahta — ultra-low-latency GPU-accelerated whiteboard engine for
 //! interactive flat panels.
 
+mod about;
 mod app;
 mod ask;
 mod atom;
