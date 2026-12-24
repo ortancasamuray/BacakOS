@@ -37,6 +37,8 @@ window { background: #1f2229; color: #e8eaf0; }
 .ileti.hata { color: #f87171; }
 .ileti.iyi { color: #4ade80; }
 .anahtar { font-family: monospace; font-size: 14px; color: #aab2c4; }
+.surum { color: #8ab4ff; font-size: 16px; }
+button.baglanti { background: none; color: #8ab4ff; min-height: 44px; }
 button { min-height: 52px; font-size: 17px; border-radius: 12px; border: none; box-shadow: none;
          background: #353a45; color: #e8eaf0; }
 button:hover { background: #434957; }
@@ -126,6 +128,61 @@ fn etiket(metin: &str, sinif: &str) -> gtk::Label {
     l
 }
 
+/// `"0.1.0-2"`: the crate version and the Debian revision.
+fn surum() -> String {
+    let revizyon = include_str!("../Cargo.toml").lines().find_map(|s| {
+        let (ad, deger) = s.split_once('=')?;
+        (ad.trim() == "revision").then(|| deger.trim().trim_matches('"'))
+    });
+    format!("{}-{}", env!("CARGO_PKG_VERSION"), revizyon.unwrap_or("0"))
+}
+
+/// The "Hakkında" page; its button goes back to the page it was opened from.
+fn hakkinda_sayfasi(pencere: &gtk::ApplicationWindow, yigin: &gtk::Stack, donus: &Rc<Cell<&'static str>>) -> gtk::Box {
+    let p = sayfa();
+    let simge = gtk::Image::from_icon_name(UYGULAMA_KIMLIGI);
+    simge.set_pixel_size(88);
+    p.append(&simge);
+    p.append(&etiket("Bacak Onay", "baslik"));
+    p.append(&etiket(&format!("Sürüm {}", surum()), "surum"));
+    p.append(&etiket("Telefonla iki adımlı giriş ayarı.", ""));
+    p.append(&etiket("Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri.", "aciklama"));
+    for b in ["github.com/ortancasamuray/BacakOS", "www.anadolupanteri.org.tr"] {
+        let d = dugme(b, "baglanti");
+        let w = pencere.downgrade();
+        d.connect_clicked(move |_| {
+            gtk::UriLauncher::new(&format!("https://{b}")).launch(w.upgrade().as_ref(), gio::Cancellable::NONE, |s| {
+                if let Err(e) = s {
+                    eprintln!("bacakonay-ayar: adres açılamadı: {e}");
+                }
+            });
+        });
+        p.append(&d);
+    }
+    let kapat = dugme("Kapat", "ana");
+    let (y, donus) = (yigin.downgrade(), donus.clone());
+    kapat.connect_clicked(move |_| {
+        if let Some(y) = y.upgrade() {
+            y.set_visible_child_name(donus.get());
+        }
+    });
+    p.append(&kapat);
+    p
+}
+
+/// A "Hakkında" button for the page named `sayfa`.
+fn hakkinda_dugmesi(yigin: &gtk::Stack, sayfa: &'static str, donus: &Rc<Cell<&'static str>>) -> gtk::Button {
+    let d = dugme("Hakkında", "");
+    let (y, donus) = (yigin.downgrade(), donus.clone());
+    d.connect_clicked(move |_| {
+        donus.set(sayfa);
+        if let Some(y) = y.upgrade() {
+            y.set_visible_child_name("hakkinda");
+        }
+    });
+    d
+}
+
 fn dugme(metin: &str, sinif: &str) -> gtk::Button {
     let d = gtk::Button::with_label(metin);
     if !sinif.is_empty() {
@@ -182,6 +239,9 @@ impl Pencere {
             .build();
         let yigin = gtk::Stack::builder().transition_type(gtk::StackTransitionType::Crossfade).build();
 
+        // The page "Hakkında" was opened from.
+        let donus = Rc::new(Cell::new("parola"));
+
         // 1. Administrator password.
         let p1 = sayfa();
         p1.append(&etiket("Bacak Onay", "baslik"));
@@ -198,6 +258,7 @@ impl Pencere {
         p1.append(&parola_dugme);
         let parola_ileti = etiket("", "ileti");
         p1.append(&parola_ileti);
+        p1.append(&hakkinda_dugmesi(&yigin, "parola", &donus));
         yigin.add_named(&p1, Some("parola"));
 
         // 2. Status.
@@ -215,6 +276,7 @@ impl Pencere {
         p2.append(&durum_ileti);
         let kapat = dugme("Kapat", "");
         kapat.set_margin_top(12);
+        p2.append(&hakkinda_dugmesi(&yigin, "durum", &donus));
         p2.append(&kapat);
         yigin.add_named(&p2, Some("durum"));
 
@@ -254,6 +316,7 @@ impl Pencere {
         sag.append(&esle_ileti);
         p3.append(&sag);
         yigin.add_named(&p3, Some("esle"));
+        yigin.add_named(&hakkinda_sayfasi(&pencere, &yigin, &donus), Some("hakkinda"));
 
         // Scrolls when the on-screen keyboard shrinks the window.
         let kaydir = gtk::ScrolledWindow::builder()
