@@ -63,6 +63,13 @@ const STIL: &str = r#"
 .indirme-adi { font-size: 17px; font-weight: bold; }
 .indirme-durumu { font-size: 14px; color: #aab0bd; }
 .pano-menu button { min-height: 56px; min-width: 56px; padding: 0 18px; font-size: 18px; }
+.hakkinda { background: #2a2e37; color: #f2f4f8; border: 1px solid #434957; border-radius: 18px; padding: 24px 28px; }
+.hakkinda button { background: #3b82f6; color: white; border: none; box-shadow: none; min-height: 52px; font-size: 18px; border-radius: 12px; }
+.hakkinda button.hakkinda-baglanti { background: none; color: #8ab4ff; min-height: 44px; padding: 0; }
+.hakkinda-ad { font-size: 26px; font-weight: bold; }
+.hakkinda-surum { font-size: 17px; color: #8ab4ff; }
+.hakkinda-metin { font-size: 17px; }
+.hakkinda-soluk { font-size: 14px; color: #aab0bd; }
 .bildirim { background: rgba(31, 34, 41, 0.94); color: #f2f4f8; border-radius: 22px; padding: 12px 22px; font-size: 18px; }
 "#;
 
@@ -222,8 +229,10 @@ impl Tarayici {
         let cizim_dugmesi = gtk::ToggleButton::builder().label("✎  Çiz").tooltip_text("Sayfanın üzerine yaz ve çiz").build();
         let adres_kopyala = gtk::Button::from_icon_name("edit-copy-symbolic");
         adres_kopyala.set_tooltip_text(Some("Sayfanın adresini kopyala"));
+        let bilgi = gtk::Button::from_icon_name("help-about-symbolic");
+        bilgi.set_tooltip_text(Some("Rüzgar hakkında"));
         let alt_satir = gtk::Box::new(gtk::Orientation::Horizontal, 6);
-        for w in [geri.upcast_ref::<gtk::Widget>(), ileri.upcast_ref(), yenile.upcast_ref(), ev.upcast_ref(), adres.upcast_ref(), adres_kopyala.upcast_ref(), cizim_dugmesi.upcast_ref()] {
+        for w in [geri.upcast_ref::<gtk::Widget>(), ileri.upcast_ref(), yenile.upcast_ref(), ev.upcast_ref(), adres.upcast_ref(), adres_kopyala.upcast_ref(), cizim_dugmesi.upcast_ref(), bilgi.upcast_ref()] {
             alt_satir.append(w);
         }
         let alt = gtk::Box::new(gtk::Orientation::Vertical, 0);
@@ -260,6 +269,14 @@ impl Tarayici {
             kalinlik_dugmeleri: RefCell::default(),
         });
         t.araclari_kur();
+        let w = Rc::downgrade(&t);
+        let hakkinda = crate::hakkinda::kart(move |adres| {
+            if let Some(t) = w.upgrade() {
+                t.yeni_sekme(adres);
+            }
+        });
+        katman.add_overlay(&hakkinda);
+        bilgi.connect_clicked(move |_| hakkinda.set_visible(!hakkinda.is_visible()));
         t.baglantilari_kur(&yeni, &ev, &adres_kopyala);
         t.cizimi_kur();
         t

@@ -4,6 +4,7 @@
 
 mod adres;
 mod cizim;
+mod hakkinda;
 mod indir;
 mod pano;
 mod pencere;
