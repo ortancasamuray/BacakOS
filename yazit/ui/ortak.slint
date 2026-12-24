@@ -396,6 +396,7 @@ export global Simge {
     out property <image> gonder: @image-url("simge/gonder.svg");
     out property <image> dur: @image-url("simge/dur.svg");
     out property <image> indir: @image-url("simge/indir.svg");
+    out property <image> bilgi: @image-url("simge/bilgi.svg");
 }
 
 // Araç çubuğu düğmesi: üstte simge, altında adı. Dokunmatikte yalnız simge
@@ -1000,6 +1001,10 @@ export global Yazit {
     in-out property <int> bolum: 0;
     /// Dosyasız açılışta (ya da + ile) Metin / Hesap Tablosu seçim ekranı.
     in-out property <bool> baslangic: false;
+    /// Hakkında penceresi açık.
+    in-out property <bool> hakkinda: false;
+    in property <string> surum;
+    callback baglanti-ac(string);
     in property <[BelgeSekmesi]> sekmeler;
     in property <int> etkin-sekme;
     callback sekme-sec(int);
@@ -1111,6 +1116,24 @@ export component BelgeSekmeleri inherits Rectangle {
             yeni-dokunus := TouchArea {
                 mouse-cursor: pointer;
                 clicked => { Yazit.baslangic = true; }
+            }
+        }
+        hakkinda-dugme := Rectangle {
+            width: 42px;
+            height: 38px;
+            border-radius: BacakTema.yaricap-kucuk;
+            background: hakkinda-dokunus.pressed ? BacakTema.vurgu.transparentize(55%) : hakkinda-dokunus.has-hover ? BacakTema.yuzey2 : transparent;
+            accessible-role: button;
+            accessible-label: "Yazıt hakkında";
+            Image {
+                width: 20px;
+                height: 20px;
+                source: Simge.bilgi;
+                colorize: BacakTema.metin;
+            }
+            hakkinda-dokunus := TouchArea {
+                mouse-cursor: pointer;
+                clicked => { Yazit.hakkinda = true; }
             }
         }
     }

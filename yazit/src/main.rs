@@ -1274,6 +1274,8 @@ fn main() -> Result<(), slint::PlatformError> {
             sekme::goster(&ui);
         }
     }
+    ui.global::<Yazit>().set_surum(bacak_sdk_slint::bacak_sdk::surum!().into());
+    ui.global::<Yazit>().on_baglanti_ac(|a| bacak_sdk_slint::bacak_sdk::hakkinda::adres_ac(&a));
     // Dosyasız açılış (ya da hiçbiri açılamadı): önce Metin mi Hesap Tablosu mu seçilir.
     if sekme::bos_mu() {
         ui.global::<Yazit>().set_baslangic(true);

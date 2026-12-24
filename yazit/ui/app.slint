@@ -5,7 +5,7 @@
 // TextInput (`girdi`) alır (ekran klavyesi ve giriş yöntemi onunla çalışır);
 // tuşlar `tus`, yazılan metin `yaz` ile Rust'a gider.
 
-import { BacakTema, BacakPencere, BacakDugme, BacakKart, BacakBaslik, BacakMetin } from "@bacak";
+import { BacakTema, BacakPencere, BacakDugme, BacakKart, BacakBaslik, BacakMetin, BacakHakkinda } from "@bacak";
 import { ScrollView, LineEdit, TextEdit, ListView } from "std-widgets.slint";
 
 export { BacakTema }
@@ -2469,6 +2469,10 @@ export component Uygulama inherits BacakPencere {
                     metin: "Dosya aç";
                     tiklandi => { root.ac(); }
                 }
+                BacakDugme {
+                    metin: "Hakkında";
+                    tiklandi => { Yazit.hakkinda = true; }
+                }
             }
         }
     }
@@ -3671,7 +3675,7 @@ export component Uygulama inherits BacakPencere {
                 }
                 if root.kr-bilgi != "": Flickable {
                     height: min(bilgi-yazi.preferred-height + 20px, max(120px, root.height - 340px));
-                    viewport-height: bilgi-yazi.preferred-height + 20px;
+                    content-height: bilgi-yazi.preferred-height + 20px;
                     Rectangle { background: BacakTema.yuzey2; border-radius: BacakTema.yaricap-kucuk; }
                     bilgi-yazi := Text {
                         x: 10px;
@@ -4197,6 +4201,22 @@ export component Uygulama inherits BacakPencere {
                 BacakDugme { metin: "Vazgeç"; tiklandi => { root.soru-cevap(2); } }
                 BacakDugme { metin: "Kaydetme"; tehlike: true; tiklandi => { root.soru-cevap(1); } }
                 BacakDugme { metin: "Kaydet"; birincil: true; tiklandi => { root.soru-cevap(0); } }
+            }
+        }
+    }
+
+    // ------------------------------------------------ Hakkında
+    if Yazit.hakkinda: BacakHakkinda {
+        simge: @image-url("../paket/yazit.svg");
+        ad: "Yazıt";
+        surum: Yazit.surum;
+        aciklama: "Kelime işlemci, hesap tablosu ve sunum: dokunmatik tahtalar için belge düzenleyici.";
+        baglanti(a) => { Yazit.baglanti-ac(a); }
+        kapat => {
+            Yazit.hakkinda = false;
+            // Klavye, pencereyi açmadan önceki bölüme döner.
+            if (!Yazit.baslangic) {
+                if (Yazit.bolum == 0) { root.odak-surum += 1; } else { Takvim.odak-surum += 1; }
             }
         }
     }
