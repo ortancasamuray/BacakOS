@@ -736,6 +736,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     }
     {
         let ui_w = ui.as_weak();
+        ui.set_app_version(bacak_sdk::surum!().into());
+        ui.on_open_link(|a| bacak_sdk::hakkinda::adres_ac(&a));
         ui.on_set_language(move |lang| {
             if let Some(ui) = ui_w.upgrade() {
                 apply_language(&ui, lang.as_str());
@@ -3596,6 +3598,8 @@ fn apply_language(ui: &MainWindow, lang: &str) {
     t!(set_move_to_trash, "Move to Trash", "Çöpe taşı", "Mover a la papelera");
     t!(set_rename_title, "Rename", "Yeniden adlandır", "Renombrar");
     t!(set_settings, "Settings", "Ayarlar", "Ajustes");
+    t!(set_about, "ABOUT", "HAKKINDA", "ACERCA DE");
+    t!(set_about_desc, "BacakOS file manager — GPL-3.0", "BacakOS dosya yöneticisi — GPL-3.0", "Gestor de archivos de BacakOS — GPL-3.0");
     t!(set_show_hidden, "Show hidden files", "Gizli dosyaları göster", "Mostrar archivos ocultos");
     t!(set_dark_mode, "Dark mode", "Koyu tema", "Modo oscuro");
     t!(set_default_view, "Default view", "Varsayılan görünüm", "Vista predeterminada");

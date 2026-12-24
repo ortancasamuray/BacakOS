@@ -152,6 +152,7 @@ export global Icons {
     out property <image> usb: @image-url("icons/usb.svg");
     out property <image> drive: @image-url("icons/drive.svg");
     out property <image> alert: @image-url("icons/alert.svg");
+    out property <image> settings: @image-url("icons/settings.svg");
 }
 
 // ---- Localization -----------------------------------------------------------
@@ -197,6 +198,8 @@ export global L {
     in property <string> move-to-trash: "Çöpe Taşı";
     in property <string> rename-title: "Yeniden Adlandır";
     in property <string> settings: "Ayarlar";
+    in property <string> about: "HAKKINDA";
+    in property <string> about-desc: "BacakOS dosya yöneticisi — GPL-3.0";
     in property <string> show-hidden: "Gizli dosyaları göster";
     in property <string> dark-mode: "Karanlık mod";
     in property <string> default-view: "Varsayılan görünüm";
@@ -898,6 +901,8 @@ export component MainWindow inherits Window {
     callback select-all();
     callback clear-selection();
     in-out property <bool> show-settings: false;
+    in property <string> app-version;
+    callback open-link(string);
     in-out property <bool> show-hidden-pref: false;
     in-out property <string> lang: "tr";
     callback set-show-hidden(bool);
@@ -1724,6 +1729,11 @@ export component MainWindow inherits Window {
                             width: 44px; height: 44px;
                             clicked => { root.grid-scale = clamp(root.grid-scale + 0.1, 0.6, 2.2); }
                         }
+                        IconButton {
+                            icon: Icons.settings; tip: L.settings;
+                            width: 44px; height: 44px;
+                            clicked => { root.show-settings = true; }
+                        }
                     }
                 }
             }
@@ -1762,7 +1772,7 @@ export component MainWindow inherits Window {
         background: #00000099;
         TouchArea {}
         Rectangle {
-            width: 440px; height: 420px;
+            width: 440px; height: min(470px, parent.height - 16px);
             x: (parent.width - self.width) / 2;
             y: (parent.height - self.height) / 2;
             background: Theme.surface;
@@ -1786,6 +1796,36 @@ export component MainWindow inherits Window {
                     Button { text: "English"; primary: root.lang == "en"; clicked => { root.set-language("en"); } }
                     Button { text: "Türkçe";  primary: root.lang == "tr"; clicked => { root.set-language("tr"); } }
                     Button { text: "Español"; primary: root.lang == "es"; clicked => { root.set-language("es"); } }
+                }
+                Text { text: L.about; color: Theme.text-dim; font-size: 12px; }
+                HorizontalLayout {
+                    spacing: 14px;
+                    VerticalLayout {
+                        alignment: start;
+                        Image { source: @image-url("../assets/altay-128.png"); width: 48px; height: 48px; }
+                    }
+                    VerticalLayout {
+                        horizontal-stretch: 1;
+                        spacing: 2px;
+                        Text { text: "Altay " + root.app-version; color: Theme.text; font-size: 15px; font-weight: 600; }
+                        Text { text: L.about-desc; color: Theme.text-dim; font-size: 12px; wrap: word-wrap; }
+                        for link in ["github.com/ortancasamuray/BacakOS", "www.anadolupanteri.org.tr"]: Rectangle {
+                            height: 34px;
+                            Text {
+                                x: 0;
+                                height: parent.height;
+                                text: link;
+                                color: Theme.accent;
+                                opacity: link-ta.has-hover ? 0.75 : 1;
+                                font-size: 13px;
+                                vertical-alignment: center;
+                            }
+                            link-ta := TouchArea {
+                                mouse-cursor: pointer;
+                                clicked => { root.open-link("https://" + link); }
+                            }
+                        }
+                    }
                 }
                 Rectangle { vertical-stretch: 1; }
                 HorizontalLayout {
