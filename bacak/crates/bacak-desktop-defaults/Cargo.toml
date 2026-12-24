@@ -11,7 +11,7 @@ repository  = { workspace = true }
 path = "src/lib.rs"
 
 [package.metadata.deb]
-revision = "8"
+revision = "9"
 maintainer = "Bacak Desktop Project <bilgi@anadolupanteri.org.tr>"
 copyright  = "2026, Bacak Desktop Project"
 section    = "x11"
@@ -25,7 +25,8 @@ kağıdı, BacakOS ikon teması, ve Firefox anasayfası www.eba.gov.tr.
 her yeni kullanıcının ev dizinine kopyalar. Firefox anasayfası ise
 /etc/firefox/policies.json ile sistem geneli (tüm profiller, yeni
 kullanıcılar dahil) ayarlanır. Web bağlantıları sistem genelinde
-Rüzgar ile açılır (/etc/xdg/mimeapps.list). BacakOS Bluetooth desteği
+Rüzgar, ofis belgeleri (docx, odt, xlsx, ods, csv, pptx, odp, udf)
+Yazıt ile açılır (/etc/xdg/mimeapps.list). BacakOS Bluetooth desteği
 içermez: Bluetooth çekirdek modülleri /etc/modprobe.d ile engellenir, Bluetooth
 paketlerinin yeniden kurulması /etc/apt/preferences.d ile önlenir."""
 depends = "bacak-icons (>= 0.1.0)"
