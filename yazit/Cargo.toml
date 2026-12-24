@@ -59,4 +59,5 @@ assets = [
     ["target/release/yazit", "usr/bin/", "755"],
     ["paket/yazit.desktop", "usr/share/applications/", "644"],
     ["paket/yazit.svg", "usr/share/icons/hicolor/scalable/apps/", "644"],
+    ["paket/yazit-udf.xml", "usr/share/mime/packages/", "644"],
 ]

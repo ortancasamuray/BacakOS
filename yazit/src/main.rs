@@ -16,6 +16,7 @@ mod sablon;
 mod denklem;
 mod docx;
 mod odt;
+mod udf;
 mod odt_sifre;
 mod dosya;
 mod cizim;
@@ -202,8 +203,8 @@ pub(crate) fn metin_eni(p: &Paragraf) -> f32 {
         en -= harf_eni(p) + 8.0;
     }
     if p.duz_mu() {
-        let (sol, sag, ..) = tasarim::etkin(p);
-        en -= (sol.max(0) + sag.max(0)) as f32 / belge::TWIP;
+        let (_, sag, ..) = tasarim::etkin(p);
+        en -= (p.kutu_sol() + sag.max(0)) as f32 / belge::TWIP;
     }
     en.max(40.0)
 }
@@ -287,7 +288,7 @@ fn veriye(d: &Durum, i: usize) -> ParagrafVeri {
         secenekler: ModelRc::new(VecModel::from(g.secenekler)),
         satirlar: ModelRc::new(VecModel::from(satirlar)),
         satir_ilk,
-        girinti_sol: tasarim::etkin(p).0.max(0) as f32 / belge::TWIP,
+        girinti_sol: p.kutu_sol() as f32 / belge::TWIP,
         isaret: d.etiketler.get(i).cloned().flatten().unwrap_or_default().into(),
         liste_sema: p.liste_bilgisi().map_or(-1, |l| l.sema as i32),
         kenar: d.kenar_bayraklari.get(i).copied().unwrap_or(0),
@@ -756,11 +757,19 @@ fn acilisi_yukle(ui: &Uygulama, a: dosya::Acilis, yol: PathBuf) {
     sekme::yer_ac(ui, sekme::Tur::Metin);
     belge_yukle(ui, a.belge, Some(yol));
     koruma::acildi(ui, a.sifre, a.imza, a.eksik_alicilar);
+    if let Some(b) = a.bilgi {
+        bildir(ui, b);
+    }
 }
 
 /// Kaydeder; yol yoksa önce sorar. Başarılı kayıttan sonra bekleyen eylemi yapar.
 fn kaydet(ui: &Uygulama) {
     match durum(|d| d.yol.clone()) {
+        // UDF yalnız okunur: özgün evrak değişmesin diye başka biçimde kaydedilir.
+        Some(yol) if dosya::Bicim::yoldan(&yol) == dosya::Bicim::Udf => {
+            bildir(ui, "UYAP evrakının (.udf) üzerine yazılmaz: Word, ODT ya da düz metin olarak kaydedin.");
+            secici_ac(ui, YolModu::Kaydet);
+        }
         Some(yol) => yola_kaydet(ui, yol),
         None => secici_ac(ui, YolModu::Kaydet),
     }
@@ -946,6 +955,9 @@ fn secici_ac(ui: &Uygulama, mod_: YolModu) {
         YolModu::TabloKaydet => tablo::onerilen_ad(),
         YolModu::SunumKaydet => sunum::onerilen_ad(),
         YolModu::SunumPdf => sunum::onerilen_pdf_adi(),
+        YolModu::Kaydet if belge_yolu.as_deref().is_some_and(|y| dosya::Bicim::yoldan(y) == dosya::Bicim::Udf) => {
+            belge_yolu.as_deref().map(|y| dosya::ad(&y.with_extension("docx"))).unwrap_or_default()
+        }
         YolModu::Kaydet => belge_yolu.as_deref().map(dosya::ad).unwrap_or_else(|| "Adsız belge.docx".into()),
         YolModu::Pdf => yazdir::onerilen_pdf_adi(),
         YolModu::AnahtarVer => koruma::onerilen_anahtar_adi(),

@@ -18,7 +18,7 @@ use roxmltree::{Document, Node};
 
 use crate::belge::{
     Alan, AlanTuru, Aralik, Belge, Bicim, Bilgi, BlokTuru, Dikey, Dilim, Filigran, Hiza, Kopru, Not, OdfHam, Paragraf, Resim, Sayfa, Stil,
-    Liste, Satir, Sutun, Tur, YeniResim, NUMARA_BICIMLERI, TWIP, VURGULAR,
+    Durak, DurakTuru, Liste, Satir, Sutun, Tur, YeniResim, NUMARA_BICIMLERI, TWIP, VURGULAR,
 };
 use crate::cizim::Cizgi;
 use crate::nesne::Nesne;
@@ -158,6 +158,8 @@ struct StilBilgi {
     sutun_sayisi: Option<u8>,
     sutun_araligi: Option<String>,
     damla: Option<String>,
+    /// Sekme durakları (sol girintiden, twip).
+    duraklar: Vec<Durak>,
     otomatik: bool,
 }
 
@@ -287,6 +289,18 @@ impl Stiller {
                 match c.tag_name().name() {
                     "paragraph-properties" => {
                         b.paragraf = ozellikler(c);
+                        b.duraklar = c
+                            .descendants()
+                            .filter(|d| d.has_tag_name((STYLE, "tab-stop")))
+                            .filter_map(|d| {
+                                let tur = match d.attribute((STYLE, "type")) {
+                                    Some("center") => DurakTuru::Orta,
+                                    Some("right" | "char") => DurakTuru::Sag,
+                                    _ => DurakTuru::Sol,
+                                };
+                                Some(Durak { konum: twip(d.attribute((STYLE, "position"))?)?, tur })
+                            })
+                            .collect();
                         if let Some(d) = c.children().find(|d| d.has_tag_name((STYLE, "drop-cap"))) {
                             b.damla = Some(d.attribute((STYLE, "length")).unwrap_or("1").to_string());
                         }
@@ -883,11 +897,14 @@ impl<'a> Okuyucu<'a> {
         // Girinti ve aralık yalnız doğrudan biçimden (otomatik stil).
         let mut aralik = Aralik::default();
         let mut cizgi = false;
+        let mut duraklar = Vec::new();
         let mut kenarlik = None;
         if let Some(b) = self.st.bul("paragraph", stil_adi).filter(|b| b.otomatik) {
             let p = &b.paragraf;
             aralik.sol = p.get("margin-left").and_then(|v| twip(v)).filter(|v| *v != 0);
             aralik.sag = p.get("margin-right").and_then(|v| twip(v)).filter(|v| *v != 0);
+            aralik.ilk = p.get("text-indent").and_then(|v| twip(v)).filter(|v| *v != 0);
+            duraklar = b.duraklar.iter().map(|d| Durak { konum: d.konum + aralik.sol.unwrap_or(0), tur: d.tur }).collect();
             aralik.once = p.get("margin-top").and_then(|v| twip(v)).map(|v| v.max(0) as u32);
             aralik.sonra = p.get("margin-bottom").and_then(|v| twip(v)).map(|v| v.max(0) as u32);
             aralik.satir = match (p.get("line-height"), p.get("line-height-at-least")) {
@@ -947,7 +964,7 @@ impl<'a> Okuyucu<'a> {
         if t.dilimler.is_empty() {
             t.dilimler.push(Dilim { uzunluk: 0, bicim: taban });
         }
-        let mut p = Paragraf { metin: t.metin, stil, hiza, dilimler: t.dilimler, aralik, kenarlik, yer_imleri: t.yer_imleri, murekkep: t.murekkep, ..Default::default() };
+        let mut p = Paragraf { metin: t.metin, stil, hiza, dilimler: t.dilimler, aralik, duraklar, kenarlik, yer_imleri: t.yer_imleri, murekkep: t.murekkep, ..Default::default() };
         // Paragraf sonunda açık kalan ekleme: paragraf sonu da eklenmiş.
         p.isaret = self.iz.acik.last().map(|(_, iz)| iz.clone());
         p.duzelt();
@@ -1723,6 +1740,13 @@ impl<'a> Yazici<'a> {
                         onceki = false;
                         continue;
                     }
+                    AlanTuru::Resim(r) => {
+                        if let Some(yol) = self.resim_yolu(r) {
+                            self.cerceve(&yol, r.en, r.boy, x);
+                        }
+                        onceki = false;
+                        continue;
+                    }
                     AlanTuru::Sira { etiket, .. } => {
                         if !self.diziler.contains(etiket) {
                             self.diziler.push(etiket.clone());
@@ -1843,6 +1867,9 @@ impl<'a> Yazici<'a> {
         if let Some(s) = a.sag {
             v.push(format!(r#"fo:margin-right="{}""#, cm(s as f32)));
         }
+        if let Some(s) = a.ilk {
+            v.push(format!(r#"fo:text-indent="{}""#, cm(s as f32)));
+        }
         if let Some(s) = a.once {
             v.push(format!(r#"fo:margin-top="{}""#, cm(s as f32)));
         }
@@ -1876,10 +1903,28 @@ impl<'a> Yazici<'a> {
         }
         let damla = (p.buyuk != 0 && !p.harf.is_empty())
             .then(|| format!(r#"<style:drop-cap style:lines="3" style:length="{}" style:distance="0.1cm"/>"#, p.harf.chars().count()));
-        if v.is_empty() && damla.is_none() {
+        // ODF'de duraklar paragrafın sol girintisinden ölçülür.
+        let duraklar = (!p.duraklar.is_empty()).then(|| {
+            let ic: String = p
+                .duraklar
+                .iter()
+                .map(|d| {
+                    let tur = match d.tur {
+                        DurakTuru::Sol => "left",
+                        DurakTuru::Orta => "center",
+                        DurakTuru::Sag => "right",
+                    };
+                    format!(r#"<style:tab-stop style:position="{}" style:type="{tur}"/>"#, cm((d.konum - a.sol.unwrap_or(0)) as f32))
+                })
+                .collect();
+            format!("<style:tab-stops>{ic}</style:tab-stops>")
+        });
+        // Şema sırası: önce duraklar, sonra büyük harf.
+        let icerik = (duraklar.is_some() || damla.is_some()).then(|| format!("{}{}", duraklar.unwrap_or_default(), damla.unwrap_or_default()));
+        if v.is_empty() && icerik.is_none() {
             return String::new();
         }
-        match damla {
+        match icerik {
             Some(d) => format!("<style:paragraph-properties {}>{d}</style:paragraph-properties>", v.join(" ")),
             None => format!("<style:paragraph-properties {}/>", v.join(" ")),
         }
@@ -2643,7 +2688,8 @@ mod testler {
         let mut p = Paragraf::yeni("Düz  metin\tsekme ");
         p.dilimler = vec![Dilim { uzunluk: 5, bicim: Bicim::default() }, Dilim { uzunluk: p.metin.len() - 5, bicim: kalin.clone() }];
         p.hiza = Hiza::IkiYana;
-        p.aralik = Aralik { sol: Some(567), sag: None, once: Some(240), sonra: Some(120), satir: None };
+        p.aralik = Aralik { sol: Some(567), sag: None, once: Some(240), sonra: Some(120), satir: None, ilk: Some(-300) };
+        p.duraklar = vec![Durak { konum: 1134, tur: DurakTuru::Sol }, Durak { konum: 5670, tur: DurakTuru::Orta }];
         let belge = Belge::yeni(vec![
             Paragraf { metin: "Başlık".into(), stil: Stil::Baslik1, ..Paragraf::yeni("Başlık") },
             p,
@@ -2660,6 +2706,7 @@ mod testler {
         assert_eq!(ozet(&geri), ozet(&belge));
         assert_eq!(geri.paragraflar[1].dilimler, belge.paragraflar[1].dilimler);
         assert_eq!(geri.paragraflar[1].aralik, belge.paragraflar[1].aralik);
+        assert_eq!(geri.paragraflar[1].duraklar, belge.paragraflar[1].duraklar);
         assert_eq!(geri.paragraflar[8].dilimler, belge.paragraflar[8].dilimler);
     }
 

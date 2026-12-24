@@ -486,6 +486,9 @@ export component Uygulama inherits BacakPencere {
     in property <string> ust-metin;
     in property <int> ust-hiza;
     in property <string> ust-no;
+    // Göründüğü ilk sayfa (0: hepsi).
+    in property <int> ust-ilk;
+    in property <int> alt-ilk;
     in property <int> ust-no-hiza;
     in property <string> alt-metin;
     in property <int> alt-hiza;
@@ -1235,6 +1238,7 @@ export component Uygulama inherits BacakPencere {
 
                     // Üst ve alt bilgi: her sayfada.
                     for k in ((root.ust-metin != "" || root.ust-no != "") ? sayfa.sayi : 0): Rectangle {
+                        visible: k + 1 >= root.ust-ilk;
                         x: root.kenar;
                         y: k * kaydirma.adim + root.kenar-ust * 0.35;
                         width: parent.width - root.kenar - root.kenar-sag;
@@ -1244,6 +1248,7 @@ export component Uygulama inherits BacakPencere {
                         TouchArea { clicked => { root.bilgi-duzenle(true); } }
                     }
                     for k in ((root.alt-metin != "" || root.alt-no != "") ? sayfa.sayi : 0): Rectangle {
+                        visible: k + 1 >= root.alt-ilk;
                         x: root.kenar;
                         y: k * kaydirma.adim + root.sayfa-yuk - root.kenar-alt * 0.35 - self.height;
                         width: parent.width - root.kenar - root.kenar-sag;

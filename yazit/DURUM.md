@@ -476,6 +476,18 @@ simgeler, grafik, koşullu biçim, açılır listeler); ölçüt Euro-Office gö
 - Durum çubuğu gizlenebilir; şerit sabit değilse sekmeye dokununca açılır, imleç güncellenince
   (komut ya da belgeye dokunma) kapanır. Seçimler `~/.config/yazit/ayarlar`'da.
 
+## UYAP evrakı (0.1.0-54)
+
+- `src/udf.rs`: `content.xml` tek metin havuzu + konum/uzunluk (UTF-16). Biçimin resmî belgesi
+  yok; örnek evrak, UDF-Toolkit'in Docs.md'si ve Swing davranışı esas alındı. Sekme hizası
+  Swing'in `TabStop` değerleridir (1 sağ, 2 orta; Docs.md tersini yazar).
+- Modele eklenenler (DOCX ve ODT'de de okunup yazılır): `Aralik.ilk` (ilk satır/asılı girinti),
+  `Paragraf.duraklar` (sekme durakları). `AlanTuru::Resim` (satır içi resim) yazılır ama DOCX'ten
+  okununca paragraf eskisi gibi korumalı olur. `Bilgi.ilk_sayfa` (Word `w:titlePg`) ODT'ye geçmez.
+- Tahmin olanlar: sayfa numarasının yeri (`pageNumber-spec` belgelenmemiş, ortada gösterilir),
+  tablo sütunları (oran sayılır, yazı alanını doldurur). Gerçek tablolu evrakla denenmedi.
+- `paket/yazit-udf.xml` `.udf` için `application/x-uyap-udf` türünü tanımlar.
+
 ## Sınırlar / sıradaki işler
 
 - Sıradaki: dokunmatik seçim tutamaçları.

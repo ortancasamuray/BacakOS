@@ -18,7 +18,7 @@ use std::rc::Rc;
 use roxmltree::{Document, Node};
 
 use crate::belge::{
-    Alan, AlanTuru, Aralik, Belge, Bicim, Bilgi, BlokTuru, BolumTuru, Dikey, Dilim, Filigran, Hiza, Iz, IzTuru, Kaynak, Kopru, Nesne, Ozgun, Paragraf, Resim, Satir, Sayfa, Stil, Sutun, Tur,
+    Alan, AlanTuru, Aralik, Belge, Bicim, Bilgi, BlokTuru, BolumTuru, Dikey, Dilim, Durak, DurakTuru, Filigran, Hiza, Iz, IzTuru, Kaynak, Kopru, Nesne, Ozgun, Paragraf, Resim, Satir, Sayfa, Stil, Sutun, Tur,
     VURGULAR,
 };
 use crate::{denklem, nesne};
@@ -67,6 +67,11 @@ impl From<roxmltree::Error> for Hata {
 /// Sıkıştırma bombasına karşı parça başına ve toplam üst sınır.
 const PARCA_SINIRI: u64 = 256 << 20;
 const TOPLAM_SINIR: u64 = 1 << 30;
+
+/// Paket bir Word belgesi mi.
+pub fn docx_mi(bayt: &[u8]) -> bool {
+    zip::ZipArchive::new(std::io::Cursor::new(bayt)).is_ok_and(|mut z| z.by_name("word/document.xml").is_ok())
+}
 
 pub fn oku<R: Read + Seek>(okuyucu: R) -> Result<Belge, Hata> {
     let mut zip = zip::ZipArchive::new(okuyucu)?;
@@ -194,6 +199,10 @@ fn bilgileri_oku(belge: &mut Belge, parcalar: &[(String, Vec<u8>)], hedef: &dyn 
             }
         }
         bilgi.metin = metinler.join(" ");
+        // İlk sayfa farklı ve onun kendi bilgisi yok: ikinci sayfadan başlar.
+        if k.govde_son.contains("<w:titlePg/>") && !basvurular(&k.govde_son, etiket).iter().any(|(tur, _)| tur == "first") {
+            bilgi.ilk_sayfa = 2;
+        }
         if ust {
             belge.ust = bilgi;
         } else {
@@ -1312,6 +1321,7 @@ fn aralik_oku(ppr: Node) -> Aralik {
     if let Some(n) = cocuk(ppr, "ind") {
         a.sol = tam(&n, "left").or_else(|| tam(&n, "start"));
         a.sag = tam(&n, "right").or_else(|| tam(&n, "end"));
+        a.ilk = tam(&n, "hanging").filter(|v| *v > 0).map(|v| -v).or_else(|| tam(&n, "firstLine").filter(|v| *v > 0));
     }
     if let Some(n) = cocuk(ppr, "spacing") {
         a.once = tam(&n, "before").map(|v| v.max(0) as u32);
@@ -1326,6 +1336,41 @@ fn aralik_oku(ppr: Node) -> Aralik {
         });
     }
     a
+}
+
+/// `w:tabs`: silinen (`clear`) ve çizgi (`bar`) durakları atlanır.
+fn duraklar_oku(ppr: Node) -> Vec<Durak> {
+    let Some(n) = cocuk(ppr, "tabs") else { return Vec::new() };
+    let mut v: Vec<Durak> = n
+        .children()
+        .filter(|c| w(c, "tab"))
+        .filter_map(|c| {
+            let tur = match w_attr(&c, "val")? {
+                "left" | "start" | "num" => DurakTuru::Sol,
+                "center" => DurakTuru::Orta,
+                "right" | "end" | "decimal" => DurakTuru::Sag,
+                _ => return None,
+            };
+            Some(Durak { konum: w_attr(&c, "pos")?.parse().ok()?, tur })
+        })
+        .collect();
+    v.sort_by_key(|d| d.konum);
+    v
+}
+
+fn duraklar_xml(v: &[Durak]) -> String {
+    let ic: String = v
+        .iter()
+        .map(|d| {
+            let tur = match d.tur {
+                DurakTuru::Sol => "left",
+                DurakTuru::Orta => "center",
+                DurakTuru::Sag => "right",
+            };
+            format!(r#"<w:tab w:val="{tur}" w:pos="{}"/>"#, d.konum)
+        })
+        .collect();
+    format!("<w:tabs>{ic}</w:tabs>")
 }
 
 /// Boş öğede (`<w:ind w:left="1"/>`) bir özelliği koyar ya da kaldırır.
@@ -1374,6 +1419,8 @@ fn aralik_ogeleri(ppr: &[(String, String)], once: Aralik, a: Aralik, kaldir: &mu
         &[
             (once.sol != a.sol, "w:left", &["w:start"], a.sol.map(|v| v.to_string())),
             (once.sag != a.sag, "w:right", &["w:end"], a.sag.map(|v| v.to_string())),
+            (once.ilk != a.ilk, "w:firstLine", &["w:firstLineChars"], a.ilk.filter(|v| *v > 0).map(|v| v.to_string())),
+            (once.ilk != a.ilk, "w:hanging", &["w:hangingChars"], a.ilk.filter(|v| *v < 0).map(|v| (-v).to_string())),
         ],
         kaldir,
         ekle,
@@ -1640,6 +1687,7 @@ fn paragraf_oku(p: Node, kaynak: &str, adlar: &HashMap<String, String>, bag: &Ba
             })
         });
         par.aralik = aralik_oku(ppr);
+        par.duraklar = duraklar_oku(ppr);
         par.kenarlik = kenarlik_oku(ppr);
         if let Some(rpr) = cocuk(ppr, "rPr") {
             par.isaret = cocuk(rpr, "ins").map(|n| iz_oku(n, IzTuru::Ekleme)).or_else(|| cocuk(rpr, "del").map(|n| iz_oku(n, IzTuru::Silme)));
@@ -1935,10 +1983,17 @@ fn secenek() -> zip::write::FileOptions {
 /// Yazıt'ta eklenen (pakete henüz girmemiş) resimler; aynı resim bir kez.
 fn yeni_resimler(belge: &Belge) -> Vec<&Resim> {
     let mut gorulen = HashSet::new();
+    let hucredekiler = belge.paragraflar.iter().filter_map(|p| p.tablo.as_deref()).flat_map(|t| &t.satirlar).flat_map(|s| &s.hucreler).flat_map(|h| &h.paragraflar);
     belge
         .paragraflar
         .iter()
-        .filter_map(|p| p.resim.as_deref())
+        .chain(hucredekiler)
+        .flat_map(|p| {
+            p.resim.as_deref().into_iter().chain(p.dilimler.iter().filter_map(|d| match d.bicim.alan.as_deref().map(|a| &a.tur) {
+                Some(AlanTuru::Resim(r)) => Some(&**r),
+                _ => None,
+            }))
+        })
         .filter(|r| r.yeni.is_some() && gorulen.insert(r.kimlik.clone()))
         .collect()
 }
@@ -2753,6 +2808,12 @@ fn parca_xml(metin: &str, bicim: &Bicim, ids: &mut StilKimlik, x: &mut String) {
             x.push_str("</w:rPr>");
             x.push_str(&format!(r#"<w:{} w:id="{id}"/></w:r>"#, if n.son { "endnoteReference" } else { "footnoteReference" }));
         }
+        AlanTuru::Resim(r) => {
+            let p = resim_xml(&r.kimlik, 7000 + alan.kimlik as u32, "Resim", r.en, r.boy);
+            if let (Some(b), Some(s)) = (p.find("<w:r>"), p.rfind("</w:p>")) {
+                x.push_str(&p[b..s]);
+            }
+        }
         AlanTuru::Sira { etiket, kod } | AlanTuru::Basvuru { yer_imi: etiket, kod } => {
             let kod = if kod.is_empty() {
                 match &alan.tur {
@@ -2865,6 +2926,9 @@ fn paragraf_xml(p: &Paragraf, o: Option<&Ozgun>, ids: &mut StilKimlik, yer_imler
     }
     let once = o.map_or_else(Aralik::default, |o| o.imza.aralik);
     aralik_ogeleri(ppr_ozgun, once, p.aralik, &mut kaldir, &mut ekle);
+    if !p.duraklar.is_empty() && !ppr_ozgun.iter().any(|(ad, _)| ad == "tabs") {
+        ekle.push(("tabs", duraklar_xml(&p.duraklar)));
+    }
     if let Some(iz) = &p.par_izi {
         // Önceki paragraf biçimi.
         let e = iz.ham.clone().unwrap_or_else(|| {
@@ -3070,13 +3134,22 @@ fn govde_ve_kimlikler(belge: &Belge, basvuru: &[(&str, Option<String>)]) -> (Str
         }
     }
     // A4, 2,5 cm kenar boşlukları.
+    let ilk_farkli = [&belge.ust, &belge.alt].iter().any(|b| b.ilk_sayfa > 1 && !b.bos_mu());
     x.push_str("<w:sectPr>");
     for (etiket, kimlik) in basvuru {
         if let Some(k) = kimlik {
             x.push_str(&format!(r#"<w:{etiket} xmlns:r="{R_NS}" w:type="default" r:id="{k}"/>"#));
+            // İlk sayfa farklıysa (`w:titlePg`) ilk sayfada da görünen bilgi ayrıca bağlanır.
+            let b = if *etiket == "headerReference" { &belge.ust } else { &belge.alt };
+            if ilk_farkli && b.ilk_sayfa < 2 {
+                x.push_str(&format!(r#"<w:{etiket} xmlns:r="{R_NS}" w:type="first" r:id="{k}"/>"#));
+            }
         }
     }
     sayfa_ogeleri(&belge.sayfa, None).iter().for_each(|(_, e)| x.push_str(e));
+    if ilk_farkli {
+        x.push_str("<w:titlePg/>");
+    }
     x.push_str("</w:sectPr>");
     x.push_str("</w:body></w:document>");
     (x, ids)
@@ -4157,7 +4230,7 @@ mod tests {
         use crate::belge::{Aralik, Sutun};
         let govde = r#"<w:p><w:pPr><w:spacing w:before="100" w:beforeAutospacing="1" w:line="360" w:lineRule="auto"/><w:ind w:start="720" w:hanging="360"/></w:pPr><w:r><w:t>asılı</w:t></w:r></w:p><w:p><w:r><w:t>sade</w:t></w:r></w:p><w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:cols w:num="2" w:space="567" w:sep="1"/></w:sectPr>"#;
         let mut b = ac_bayt(paket(govde, &[]));
-        assert_eq!(b.paragraflar[0].aralik, Aralik { sol: Some(720), sag: None, once: Some(100), sonra: None, satir: Some(crate::belge::Satir::Kat(360)) });
+        assert_eq!(b.paragraflar[0].aralik, Aralik { ilk: Some(-360), sol: Some(720), sag: None, once: Some(100), sonra: None, satir: Some(crate::belge::Satir::Kat(360)) });
         assert_eq!(b.sayfa.sutun, Sutun { sayi: 2, bosluk: 567, enler: Vec::new() });
         // Sütunlar değişmeden başka sayfa ayarı değişince özgün w:cols (ayırıcı) kalır.
         b.sayfa.satir_no = true;
@@ -4172,7 +4245,7 @@ mod tests {
         assert!(x.contains(r#"<w:pPr><w:spacing w:after="0"/><w:ind w:right="567"/></w:pPr>"#), "{x}");
         assert!(x.contains(r#"<w:cols w:num="2" w:space="567" w:sep="1"/>"#), "{x}");
         let geri = ac_bayt(kaydet_bayt(&b));
-        assert_eq!(geri.paragraflar[1].aralik, Aralik { sol: None, sag: Some(567), once: None, sonra: Some(0), satir: None });
+        assert_eq!(geri.paragraflar[1].aralik, Aralik { sol: None, sag: Some(567), once: None, sonra: Some(0), satir: None, ilk: None });
         // Değeri öntanıma döndürmek özelliği kaldırır.
         let mut g = geri;
         g.paragraflar[1].aralik = Aralik::default();

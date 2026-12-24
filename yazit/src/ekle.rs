@@ -389,12 +389,14 @@ pub fn bilgileri_goster(ui: &Uygulama) {
     ui.set_ust_no(n);
     ui.set_ust_no_hiza(nh);
     ui.set_ust_no_bicim(ust.bicim.min(3) as i32);
+    ui.set_ust_ilk(ust.ilk_sayfa as i32);
     let (m, h, n, nh) = goster(&alt);
     ui.set_alt_metin(m);
     ui.set_alt_hiza(h);
     ui.set_alt_no(n);
     ui.set_alt_no_hiza(nh);
     ui.set_alt_no_bicim(alt.bicim.min(3) as i32);
+    ui.set_alt_ilk(alt.ilk_sayfa as i32);
 }
 
 fn bilgi_duzenle(ui: &Uygulama, ust: bool) {
@@ -576,6 +578,8 @@ pub fn dosyadan_metin(ui: &Uygulama, yol: &Path) {
                     metin: p.metin,
                     stil: p.stil,
                     hiza: p.hiza,
+                    aralik: p.aralik,
+                    duraklar: p.duraklar,
                     // Karakter biçimi kalır; başka paketin özgün satır özellikleri
                     // (stil başvurusu…) bu belgede anlamsız olabilir.
                     dilimler: p

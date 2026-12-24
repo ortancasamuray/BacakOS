@@ -197,8 +197,8 @@ fn blok(p: &Paragraf, etiket: Option<&str>, kenar: i32, o: &Olcu, satir_sayaci: 
     let cizili = p.tur == Tur::Blok && p.blok != BlokTuru::Genel;
     let pay = if kutulu || cizili { 8.0 } else { 0.0 };
     let pay_ust = if kutulu || cizili { 4.0 } else { 0.0 };
-    let (girinti, sag_girinti, once, sonra) = crate::tasarim::etkin(p);
-    let (girinti, once, sonra) = (girinti.max(0) as f32 / TWIP, once as f32 / TWIP, sonra as f32 / TWIP);
+    let (_, sag_girinti, once, sonra) = crate::tasarim::etkin(p);
+    let (girinti, once, sonra) = (p.kutu_sol() as f32 / TWIP, once as f32 / TWIP, sonra as f32 / TWIP);
     let sag_girinti = sag_girinti.max(0) as f32 / TWIP;
     let ic_x = o.sol + pay;
     let ic_en = o.alan - 2.0 * pay;
@@ -554,6 +554,9 @@ fn sayfala(g: &Girdi, toplam: usize, mut bitti: impl FnMut(Tuval)) -> usize {
         no.set(no.get() + 1);
         let no = no.get();
         for (b, alt) in [(&g.ust, false), (&g.alt, true)] {
+            if no < b.ilk_sayfa as usize {
+                continue;
+            }
             let n = numara(b, no, toplam);
             if b.metin.is_empty() && n.is_empty() {
                 continue;

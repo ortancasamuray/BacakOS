@@ -194,6 +194,17 @@ pub struct Resim {
     pub yeni: Option<YeniResim>,
 }
 
+// Boyutlar NaN olmaz.
+impl Eq for Resim {}
+
+impl Resim {
+    /// En çok `en` genişliğe orantılı küçültülmüş boyut.
+    pub fn sigdir(&self, en: f32) -> (f32, f32) {
+        let k = (en / self.en.max(1.0)).min(1.0);
+        (self.en * k, self.boy * k)
+    }
+}
+
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct YeniResim {
     /// `word/media/` altındaki ad.
@@ -355,7 +366,11 @@ pub enum AlanTuru {
     Sira { etiket: String, kod: String },
     /// Çapraz referans (`REF yer_imi`).
     Basvuru { yer_imi: String, kod: String },
+    /// Satır içi küçük resim (metindeki karşılığı [`RESIM_KARAKTERI`]).
+    Resim(Rc<Resim>),
 }
+
+pub const RESIM_KARAKTERI: char = '\u{fffc}';
 
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct Not {
@@ -467,6 +482,25 @@ pub struct Aralik {
     pub once: Option<u32>,
     pub sonra: Option<u32>,
     pub satir: Option<Satir>,
+    /// İlk satır girintisi; eksi değer asılı girinti (ilk satır soldan taşar).
+    pub ilk: Option<i32>,
+}
+
+/// Sekme durağının hizası.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum DurakTuru {
+    #[default]
+    Sol,
+    Orta,
+    /// Ondalık durak da böyle hizalanır.
+    Sag,
+}
+
+/// Sekme durağı (DOCX `w:tab`); konum yazı alanının solundan, twip.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub struct Durak {
+    pub konum: i32,
+    pub tur: DurakTuru,
 }
 
 /// Satır aralığı (Word w:spacing w:line/w:lineRule).
@@ -552,6 +586,8 @@ pub struct Paragraf {
     /// Liste ayrıntısı (yalnız stil `Madde` iken anlamlı; yoksa düz madde).
     pub liste: Option<Liste>,
     pub kenarlik: Option<Kenarlik>,
+    /// Sekme durakları, konuma göre sıralı (boşsa 1,27 cm'de bir).
+    pub duraklar: Vec<Durak>,
 }
 
 /// ODT'deki özgün öğe ve ihtiyaç duyduğu otomatik stiller, paket dosyaları.
@@ -999,6 +1035,26 @@ impl Paragraf {
             par_izi: None,
             liste: if stil == Stil::Madde { self.liste } else { None },
             kenarlik: if self.stil.baslik_mi() { None } else { self.kenarlik },
+            duraklar: if self.stil.baslik_mi() { Vec::new() } else { self.duraklar.clone() },
+        }
+    }
+
+    /// Yazının kutusunun sol girintisi (twip): asılı girintide ilk satırın başı.
+    pub fn kutu_sol(&self) -> i32 {
+        let sol = self.aralik.sol.unwrap_or(0).max(0);
+        // Liste paragrafında asılı girinti etiketin yeridir; onu Yazıt çizer.
+        if self.stil == Stil::Madde { sol } else { (sol + self.aralik.ilk.unwrap_or(0).min(0)).max(0) }
+    }
+
+    /// Kutu içindeki satır girintisi (twip): artı ilk satırda, eksi öbür satırlarda.
+    pub fn satir_girintisi(&self) -> i32 {
+        if self.stil == Stil::Madde {
+            return 0;
+        }
+        match self.aralik.ilk.unwrap_or(0) {
+            i if i > 0 => i,
+            i if i < 0 => self.kutu_sol() - self.aralik.sol.unwrap_or(0).max(0),
+            _ => 0,
         }
     }
 }
@@ -1031,7 +1087,10 @@ pub struct Bilgi {
     /// Yazıt'ta değiştirildi: kayıtta yeniden yazılır (yoksa özgünü kalır).
     pub degisti: bool,
     /// Filigran (Word'deki gibi üst bilginin içinde, her sayfada).
-    pub filigran: Option<Filigran>,    /// ODT'den açıldıysa özgün üst/alt bilgi (resim, şekil, tablo dahil):
+    pub filigran: Option<Filigran>,
+    /// Göründüğü ilk sayfa (0 ya da 1: hepsi; 2: ilk sayfada yok, Word `w:titlePg`).
+    pub ilk_sayfa: u32,
+    /// ODT'den açıldıysa özgün üst/alt bilgi (resim, şekil, tablo dahil):
     /// değiştirilmedikçe ODT'ye olduğu gibi yazılır.
     pub odf: Option<Rc<OdfHam>>,
 }
@@ -1292,7 +1351,7 @@ impl Belge {
             }
             s.push_str(&p.harf);
             // Silinmiş (izlenen) metin düz metne girmez.
-            s.push_str(&p.gorunen_metin());
+            s.push_str(&p.gorunen_metin().replace(RESIM_KARAKTERI, ""));
             if let Some(n) = &p.nesne {
                 s.push_str(&n.duz_metin());
             }
@@ -1480,7 +1539,7 @@ pub fn alanlari_guncelle(paragraflar: &mut [Paragraf]) -> Vec<(usize, Vec<(usize
                     *n += 1;
                     (kod.is_empty() || sira_basit(kod)).then(|| n.to_string())
                 }
-                AlanTuru::Basvuru { .. } => None,
+                AlanTuru::Basvuru { .. } | AlanTuru::Resim(_) => None,
             }));
         }
         yeni.push(v);

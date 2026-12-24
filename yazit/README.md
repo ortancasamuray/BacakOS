@@ -37,6 +37,13 @@ BacakOS'un native kelime işlemcisi: Rust + Slint + BacakOsSDK. DesktopEditors'�
 - **Korumalı düzenleme**: açılan DOCX'te Yazıt'ın gösteremediği hiçbir şey kayıtta
   kaybolmaz (aşağıya bakın)
 
+## UDF (UYAP evrakı)
+
+- `.udf` açılır ve görüntülenir: yazı biçimleri, hizalar, girintiler, sekme durakları, listeler,
+  tablolar, resimler (satır içi e-imza simgesi dahil), sayfa sonu, üst/alt bilgi ve sayfa numarası.
+- Yalnız okunur: Kaydet, özgün evraka dokunmadan Word, ODT ya da düz metin olarak kaydettirir.
+- E-imza (`sign.sgn`) doğrulanmaz; arka plan resmi ve üst/alt bilgideki resimler gösterilmez.
+
 ## ODT (OpenDocument metni)
 
 - `.odt` açılır ve kaydedilir; biçim dosyanın içeriğinden anlaşılır. Paragraflar, başlıklar,

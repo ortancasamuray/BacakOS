@@ -5,13 +5,15 @@ use std::io::{Cursor, Write};
 use std::path::{Path, PathBuf};
 
 use crate::belge::Belge;
-use crate::{docx, kuantum, odt, odt_sifre, ofis_sifre};
+use crate::{docx, kuantum, odt, odt_sifre, ofis_sifre, udf};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Bicim {
     Docx,
     Odt,
     Metin,
+    /// UYAP evrakı: yalnız açılır.
+    Udf,
 }
 
 impl Bicim {
@@ -19,6 +21,7 @@ impl Bicim {
         match yol.extension().and_then(|e| e.to_str()).map(str::to_lowercase).as_deref() {
             Some("txt" | "text" | "md") => Bicim::Metin,
             Some("odt") => Bicim::Odt,
+            Some("udf") => Bicim::Udf,
             _ => Bicim::Docx,
         }
     }
@@ -41,6 +44,8 @@ pub struct Acilis {
     /// Kişiye özel belgede anahtarı bende olmayan alıcılar.
     pub eksik_alicilar: Vec<String>,
     pub imza: Option<kuantum::ImzaDurumu>,
+    /// Açılınca gösterilecek ileti (UYAP evrakı).
+    pub bilgi: Option<String>,
 }
 
 #[derive(Debug)]
@@ -64,7 +69,7 @@ impl std::fmt::Display for AcHata {
 pub fn ac(yol: &Path, parola: Option<&str>) -> Result<Acilis, AcHata> {
     let hata = |e: &dyn std::fmt::Display| AcHata::Diger(format!("{} açılamadı: {e}", ad(yol)));
     let bayt = std::fs::read(yol).map_err(|e| hata(&e))?;
-    let duz = |belge| Acilis { belge, sifre: Sifre::Yok, eksik_alicilar: Vec::new(), imza: None };
+    let duz = |belge| Acilis { belge, sifre: Sifre::Yok, eksik_alicilar: Vec::new(), imza: None, bilgi: None };
     if Bicim::yoldan(yol) == Bicim::Metin && !ofis_sifre::sifreli_mi(&bayt) && !kuantum::kisiye_ozel_mi(&bayt) {
         return Ok(duz(Belge::duz_metinden(&String::from_utf8_lossy(&bayt))));
     }
@@ -102,11 +107,15 @@ pub fn ac(yol: &Path, parola: Option<&str>) -> Result<Acilis, AcHata> {
     // Biçim içerikten anlaşılır (uzantı yanıltıcı olabilir).
     if odt::odt_mi(&paket) {
         let belge = odt::oku(Cursor::new(paket)).map_err(|e| hata(&e))?;
-        return Ok(Acilis { belge, sifre, eksik_alicilar: eksik, imza: None });
+        return Ok(Acilis { belge, sifre, eksik_alicilar: eksik, imza: None, bilgi: None });
+    }
+    if udf::udf_mi(&paket) || (Bicim::yoldan(yol) == Bicim::Udf && !docx::docx_mi(&paket)) {
+        let (belge, bilgi) = udf::oku(&paket).map_err(|e| hata(&e))?;
+        return Ok(Acilis { belge, sifre, eksik_alicilar: eksik, imza: None, bilgi: Some(bilgi) });
     }
     let imza = kuantum::imza_dogrula(&paket);
     let belge = docx::oku(Cursor::new(paket)).map_err(|e| hata(&e))?;
-    Ok(Acilis { belge, sifre, eksik_alicilar: eksik, imza })
+    Ok(Acilis { belge, sifre, eksik_alicilar: eksik, imza, bilgi: None })
 }
 
 const BELGE_TURU: &str = "wordprocessingml.document.main+xml";
@@ -147,6 +156,7 @@ pub fn kaydet(belge: &Belge, yol: &Path, sifre: &Sifre, imzala: bool) -> Result<
     let hata = |e: &dyn std::fmt::Display| format!("{} kaydedilemedi: {e}", ad(yol));
     let mut kayip = Vec::new();
     let bayt = match Bicim::yoldan(yol) {
+        Bicim::Udf => return Err(hata(&"UYAP evrakı (.udf) yazılamaz; .docx, .odt ya da .txt seçin")),
         Bicim::Metin => {
             if *sifre != Sifre::Yok || imzala {
                 return Err(hata(&"şifreleme ve imza düz metinde olmaz; .docx ya da .odt seçin"));

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="application/x-uyap-udf">
+    <comment>UYAP document</comment>
+    <comment xml:lang="tr">UYAP evrakı</comment>
+    <sub-class-of type="application/zip"/>
+    <generic-icon name="x-office-document"/>
+    <glob pattern="*.udf" weight="60"/>
+  </mime-type>
+</mime-info>

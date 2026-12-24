@@ -29,8 +29,8 @@ fn bicimler(mod_: YolModu) -> &'static [(&'static str, &'static str)] {
 /// Açarken listelenen dosya uzantıları.
 fn acilanlar(mod_: YolModu) -> &'static [&'static str] {
     match mod_ {
-        YolModu::Ac => &["docx", "odt", "dotx", "ott", "txt", "text", "md", "xlsx", "xlsm", "ods", "csv", "tsv", "pptx", "odp"],
-        YolModu::Metin => &["docx", "odt", "txt", "text", "md"],
+        YolModu::Ac => &["docx", "odt", "dotx", "ott", "txt", "text", "md", "xlsx", "xlsm", "ods", "csv", "tsv", "pptx", "odp", "udf"],
+        YolModu::Metin => &["docx", "odt", "udf", "txt", "text", "md"],
         YolModu::Resim | YolModu::SunumResim | YolModu::SunumArka | YolModu::TabloResim => &["png", "jpg", "jpeg", "gif", "bmp"],
         YolModu::SunumMedya => &["mp4", "m4v", "webm", "ogv", "mov", "avi", "mkv", "wmv", "mpg", "mpeg", "mp3", "m4a", "aac", "ogg", "oga", "opus", "wav", "flac", "wma"],
         YolModu::AnahtarAl => &["yazit-anahtar"],

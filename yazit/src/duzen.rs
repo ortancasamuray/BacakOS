@@ -19,7 +19,7 @@ use swash::scale::image::Content;
 use swash::scale::{Render, ScaleContext, Source, StrikeWith};
 use swash::zeno::{Angle, Format, Transform, Vector};
 
-use crate::belge::{Dikey, Hiza, Paragraf, Stil, VURGULAR};
+use crate::belge::{Dikey, DurakTuru, Hiza, Paragraf, Stil, VURGULAR};
 
 /// Glif ve süs rengi; `vurgu` saydam değilse arkası boyanır.
 #[derive(Clone, Copy, PartialEq, Default, Debug)]
@@ -219,6 +219,8 @@ pub struct Dizim {
     /// Hecelemede konan yumuşak tirelerin özgün bayt konumları
     /// ([`crate::heceleme::ice`]); boşsa dizim metni paragraf metnidir.
     tireler: Vec<usize>,
+    /// Satır içi resimler: dizim metnindeki yeri ve resim.
+    resimler: Vec<(usize, std::rc::Rc<crate::belge::Resim>)>,
 }
 
 static ISARETLER: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
@@ -261,16 +263,30 @@ pub fn diz(p: &Paragraf, g: Gorunus, en: f32, yakinlik: f32, ekran: f32) -> Dizi
     if !sekmeler.is_empty() {
         metin = metin.replace('\t', " ");
     }
+    // Satır içi resim: yerinde aynı uzunlukta (3 bayt), bölünmez boşluk.
+    let resimler: Vec<_> = p
+        .araliklar()
+        .filter_map(|(r, b)| match b.alan.as_deref().map(|a| &a.tur) {
+            Some(crate::belge::AlanTuru::Resim(x)) if p.metin[r.clone()].starts_with(crate::belge::RESIM_KARAKTERI) => Some((ic(r.start), x.clone())),
+            _ => None,
+        })
+        .collect();
+    for (i, _) in &resimler {
+        metin.replace_range(*i..*i + 3, "\u{2007}");
+    }
+    // Resim satıra sığacak kadar küçültülür (mantıksal piksel, yakınlık 1).
+    let resim_boyutu = |r: &crate::belge::Resim| r.sigdir(en / yakinlik);
     let pilcrow_var = pilcrow.is_some();
     let metin: &str = &metin;
     // Hecelenen paragrafta satır sonundaki tireye yer kalır.
     let tire_payi = if tireler.is_empty() { 0.0 } else { 0.4 * g.boy * olcek };
     let fiz_en = (en * ekran - tire_payi).max(1.0);
-    let yap = |ekler: &[(usize, f32)]| araclar(|a| {
+    let katsayi = crate::belge::Satir::katsayi(p.aralik.satir, SATIR, g.boy);
+    let yap = |ekler: &[(usize, usize, f32)]| araclar(|a| {
         let mut b = a.dizim.ranged_builder(&mut a.font, metin, olcek, true);
         let ilk = p.dilimler.first().map(|d| d.bicim.clone()).unwrap_or_default();
         b.push_default(StyleProperty::FontSize(g.boy));
-        b.push_default(StyleProperty::LineHeight(LineHeight::FontSizeRelative(crate::belge::Satir::katsayi(p.aralik.satir, SATIR, g.boy))));
+        b.push_default(StyleProperty::LineHeight(LineHeight::FontSizeRelative(katsayi)));
         b.push_default(StyleProperty::Brush(Firca { renk: yazi_rengi(g.renk), vurgu: [0; 4] }));
         b.push_default(FontFamily::Source(aile(ilk.yazi_tipi.as_deref()).into()));
         let araliklar: Vec<_> = if bos {
@@ -293,6 +309,10 @@ pub fn diz(p: &Paragraf, g: Gorunus, en: f32, yakinlik: f32, ekran: f32) -> Dizi
                     }),
                     r.clone(),
                 );
+            }
+            // Satır resme göre yükselir.
+            if let Some((_, x)) = resimler.iter().find(|(i, _)| *i == r.start) {
+                boy = boy.max(resim_boyutu(x).1 / katsayi * 1.12);
             }
             b.push(StyleProperty::FontSize(boy), r.clone());
             b.push(FontFamily::Source(aile(bc.yazi_tipi.as_deref()).into()), r.clone());
@@ -339,19 +359,48 @@ pub fn diz(p: &Paragraf, g: Gorunus, en: f32, yakinlik: f32, ekran: f32) -> Dizi
                 b.push(StyleProperty::Strikethrough(true), r);
             }
         }
-        for &(i, w) in ekler {
-            b.push(StyleProperty::LetterSpacing(w), i..i + 1);
+        for &(i, n, w) in ekler {
+            b.push(StyleProperty::LetterSpacing(w), i..i + n);
         }
         b.build(metin)
     });
+    // İlk satır ya da asılı girinti (dar hücrede yazıya yer kalsın).
+    let girinti = p.satir_girintisi() as f32 / crate::belge::TWIP * olcek;
+    let bol = |layout: &mut Layout<Firca>| {
+        if girinti != 0.0 {
+            layout.set_text_indent(girinti.abs().min(fiz_en * 0.7), parley::IndentOptions { hanging: girinti < 0.0, ..Default::default() });
+        }
+        layout.break_all_lines(Some(fiz_en));
+    };
+    let kutu = |layout: &Layout<Firca>, a: usize, b: usize| {
+        Selection::new(Cursor::from_byte_index(layout, a, Affinity::Downstream), Cursor::from_byte_index(layout, b, Affinity::Upstream)).geometry(layout).into_iter().next().map(|(k, _)| k)
+    };
     let mut layout = yap(&[]);
-    layout.break_all_lines(Some(fiz_en));
+    bol(&mut layout);
+    let mut ekler: Vec<(usize, usize, f32)> = Vec::new();
+    if !resimler.is_empty() {
+        for (i, r) in &resimler {
+            if let Some(k) = kutu(&layout, *i, i + 3) {
+                ekler.push((*i, 3, resim_boyutu(r).0 - (k.x1 - k.x0) as f32 / olcek));
+            }
+        }
+        layout = yap(&ekler);
+        bol(&mut layout);
+    }
     if !sekmeler.is_empty() {
         // Durak: 1,27 cm (Word öntanımı); satır içinde önceki sekmelerin kayması eklenir.
         let durak = 0.5 * 96.0 * olcek;
-        let mut ekler = Vec::new();
+        // Satır başlarının girintisi ölçülere girsin.
+        layout.align(Alignment::Start, AlignmentOptions::default());
+        // Paragrafın durakları yazı alanının solundan ölçülür; asılı girinti de duraktır.
+        let kutu_sol = p.kutu_sol() as f32 / crate::belge::TWIP * olcek;
+        let mut duraklar: Vec<(f32, DurakTuru)> = p.duraklar.iter().map(|d| (d.konum as f32 / crate::belge::TWIP * olcek - kutu_sol, d.tur)).collect();
+        if girinti < 0.0 {
+            duraklar.push((-girinti, DurakTuru::Sol));
+            duraklar.sort_by(|a, b| a.0.total_cmp(&b.0));
+        }
         let (mut satir_y, mut kayma) = (f64::NAN, 0.0f32);
-        for &i in &sekmeler {
+        for (sira, &i) in sekmeler.iter().enumerate() {
             let s = Selection::new(Cursor::from_byte_index(&layout, i, Affinity::Downstream), Cursor::from_byte_index(&layout, i + 1, Affinity::Upstream));
             let Some((k, _)) = s.geometry(&layout).into_iter().next() else { continue };
             if k.y0 != satir_y {
@@ -359,16 +408,29 @@ pub fn diz(p: &Paragraf, g: Gorunus, en: f32, yakinlik: f32, ekran: f32) -> Dizi
             }
             let x = k.x0 as f32 + kayma;
             let bosluk = (k.x1 - k.x0) as f32;
-            let mut hedef = ((x / durak).floor() + 1.0) * durak;
-            if hedef - x < bosluk * 0.5 {
-                hedef += durak;
-            }
+            let hedef = match duraklar.iter().find(|(k, _)| *k > x + 0.5) {
+                Some((k, DurakTuru::Sol)) => *k,
+                Some((k, tur)) => {
+                    // Sonraki sekmeye ya da satır sonuna kadarki yazı durağa ortalanır/dayanır.
+                    let son = metin[i + 1..].find('\n').map_or(metin.len(), |j| i + 1 + j).min(sekmeler.get(sira + 1).copied().unwrap_or(usize::MAX));
+                    let w = if son > i + 1 { kutu(&layout, i + 1, son).filter(|k| k.y0 == satir_y).map_or(0.0, |k| (k.x1 - k.x0) as f32) } else { 0.0 };
+                    k - if *tur == DurakTuru::Orta { w / 2.0 } else { w }
+                }
+                None => {
+                    let x = x + kutu_sol;
+                    let mut hedef = ((x / durak).floor() + 1.0) * durak;
+                    if hedef - x < bosluk * 0.5 {
+                        hedef += durak;
+                    }
+                    hedef - kutu_sol
+                }
+            };
             let ek = (hedef - x - bosluk).max(0.0);
             kayma += ek;
-            ekler.push((i, ek / olcek));
+            ekler.push((i, 1, ek / olcek));
         }
         layout = yap(&ekler);
-        layout.break_all_lines(Some(fiz_en));
+        bol(&mut layout);
     }
     let hiza = match p.hiza {
         Hiza::Sol => Alignment::Start,
@@ -379,7 +441,7 @@ pub fn diz(p: &Paragraf, g: Gorunus, en: f32, yakinlik: f32, ekran: f32) -> Dizi
     layout.align(hiza, AlignmentOptions::default());
     let boy = layout.height() / ekran;
     let isaretler = if goster { p.metin.char_indices().filter(|(_, c)| matches!(c, ' ' | '\u{a0}' | '\t' | '\n')).map(|(i, c)| (ic(i), c)).collect() } else { Vec::new() };
-    Dizim { layout, ekran, en, boy: boy.max(1.0), bos, uzunluk: p.metin.len(), dalgalar: Vec::new(), isaretler, isaretli_bos: bos && pilcrow_var, tireler }
+    Dizim { layout, ekran, en, boy: boy.max(1.0), bos, uzunluk: p.metin.len(), dalgalar: Vec::new(), isaretler, isaretli_bos: bos && pilcrow_var, tireler, resimler }
 }
 
 /// Mantıksal piksel dikdörtgen.
@@ -518,6 +580,7 @@ impl Dizim {
         let mut tuval = Tuval { en, boy, veri: vec![0u8; (en * boy * 4) as usize] };
         if !self.bos || self.isaretli_bos {
             araclar(|a| self.ciz_icine(a, &mut tuval));
+            self.resim_ciz(&mut tuval);
             self.dalga_ciz(&mut tuval);
             self.isaret_ciz(&mut tuval);
         }
@@ -583,6 +646,25 @@ impl Dizim {
                     t.dikdortgen(x, y, k, k, KIRMIZI);
                     x += k;
                 }
+            }
+        }
+    }
+
+    /// Satır içi resimler: altları satırın taban çizgisinde.
+    fn resim_ciz(&self, t: &mut Tuval) {
+        for (i, r) in &self.resimler {
+            let s = Selection::new(Cursor::from_byte_index(&self.layout, *i, Affinity::Downstream), Cursor::from_byte_index(&self.layout, i + 3, Affinity::Upstream));
+            let Some((k, _)) = s.geometry(&self.layout).into_iter().next() else { continue };
+            let Some(satir) = self.layout.lines().find(|l| l.text_range().contains(i)) else { continue };
+            let Ok(img) = image::load_from_memory(&r.veri) else { continue };
+            let en = (k.x1 - k.x0) as f32;
+            let boy = en * r.boy / r.en.max(1.0);
+            let (gen, yuk) = ((en.round() as u32).clamp(1, 8000), (boy.round() as u32).clamp(1, 8000));
+            let img = image::imageops::resize(&img.to_rgba8(), gen, yuk, image::imageops::FilterType::Triangle);
+            let (x0, y0) = (k.x0.round() as i32, (satir.metrics().baseline - boy).round() as i32);
+            for (x, y, p) in img.enumerate_pixels() {
+                let [r, g, b, a] = p.0;
+                t.karistir(x0 + x as i32, y0 + y as i32, [r, g, b, 255], a);
             }
         }
     }
@@ -701,7 +783,7 @@ pub fn duz_diz(y: &DuzYazi, en: Option<f32>, ekran: f32) -> Dizim {
     };
     layout.align(hiza, AlignmentOptions::default());
     let boy = layout.height() / ekran;
-    Dizim { layout, ekran, en, boy: boy.max(1.0), bos, uzunluk: metin.len(), dalgalar: Vec::new(), isaretler: Vec::new(), isaretli_bos: false, tireler: Vec::new() }
+    Dizim { layout, ekran, en, boy: boy.max(1.0), bos, uzunluk: metin.len(), dalgalar: Vec::new(), isaretler: Vec::new(), isaretli_bos: false, tireler: Vec::new(), resimler: Vec::new() }
 }
 
 /// Çok biçimli yazının bir parçası (slayt yazıları). Renk olduğu gibi
@@ -766,7 +848,7 @@ pub fn zengin_diz(dilimler: &[ZenginDilim], hiza: Hiza, en: Option<f32>, satir: 
     layout.align(hiza, AlignmentOptions::default());
     let boy = layout.height() / ekran;
     let uzunluk = metin.len();
-    Dizim { layout, ekran, en, boy: boy.max(1.0), bos, uzunluk, dalgalar: Vec::new(), isaretler: Vec::new(), isaretli_bos: false, tireler: Vec::new() }
+    Dizim { layout, ekran, en, boy: boy.max(1.0), bos, uzunluk, dalgalar: Vec::new(), isaretler: Vec::new(), isaretli_bos: false, tireler: Vec::new(), resimler: Vec::new() }
 }
 
 /// SVG yolunu `olcek` ile büyütüp alfa maskesi olarak çizer: (maske, sol, üst,
