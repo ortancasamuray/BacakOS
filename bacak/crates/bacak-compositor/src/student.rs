@@ -62,6 +62,7 @@ fn default_apps() -> Vec<String> {
         "pizza",
         "uzaygemisi",
         "terazibuyucu",
+        "topla",
         // çizim tahtası, belge görüntüleyici, tarayıcı
         "tahta",
         "bacak-belge",
