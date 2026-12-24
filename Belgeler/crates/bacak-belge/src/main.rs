@@ -49,6 +49,8 @@ fn main() -> Result<()> {
     // its button switches it for this window only.
     ui.set_dark_mode(bacak_sdk::Gorunum::load().koyu);
     ui.on_dosya_yoneticisi(dosya_yoneticisini_ac);
+    ui.set_surum(bacak_sdk::surum!().into());
+    ui.on_baglanti_ac(|a| bacak_sdk::hakkinda::adres_ac(&a));
 
     // Dock/menu launches pass no file: still show a window, never exit.
     let Some(arg) = std::env::args_os().nth(1).map(PathBuf::from) else {

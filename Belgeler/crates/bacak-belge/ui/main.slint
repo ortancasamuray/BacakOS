@@ -52,7 +52,31 @@ component RenkKutusu inherits Rectangle {
     TouchArea { clicked => { root.secildi(root.renk); } }
 }
 
+/// Round "i": opens the Hakkında card.
+component BilgiDugmesi inherits Rectangle {
+    in property <color> yazi: #d0d0d8;
+    callback tiklandi();
+    width: 40px;
+    height: 40px;
+    border-radius: 6px;
+    background: bilgi-dokunma.pressed ? #3a3a52 : bilgi-dokunma.has-hover ? #2e2e44 : transparent;
+    accessible-role: button;
+    accessible-label: "Hakkında";
+    Rectangle {
+        width: 22px;
+        height: 22px;
+        border-radius: 11px;
+        border-width: 2px;
+        border-color: root.yazi;
+        Text { text: "i"; color: root.yazi; font-size: 13px; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; }
+    }
+    bilgi-dokunma := TouchArea { clicked => { root.tiklandi(); } }
+}
+
 export component AppWindow inherits Window {
+    in-out property <bool> hakkinda: false;
+    in property <string> surum;
+    callback baglanti-ac(string);
     title: filename == "" ? "Bacak Belge Görüntüleyici" : filename + " — Bacak Belge";
     preferred-width: 1100px;
     preferred-height: 800px;
@@ -393,6 +417,11 @@ export component AppWindow inherits Window {
                             primary: true;
                             clicked => { root.dosya-yoneticisi(); }
                         }
+                        Rectangle { width: 12px; }
+                        Button {
+                            text: "Hakkında";
+                            clicked => { root.hakkinda = true; }
+                        }
                     }
                 }
             }
@@ -492,6 +521,49 @@ export component AppWindow inherits Window {
                         font-size: 12px;
                         vertical-alignment: center;
                     }
+                    BilgiDugmesi { yazi: mode == "epub" ? root.epub-fg : #d0d0d8; tiklandi => { root.hakkinda = true; } }
+                }
+            }
+        }
+    }
+
+    // ── About ──────────────────────────────────────────────────────────────
+    if root.hakkinda: Rectangle {
+        background: #00000099;
+        TouchArea { }
+        Rectangle {
+            width: min(parent.width - 32px, 480px);
+            height: kart.preferred-height;
+            background: #262636;
+            border-radius: 14px;
+            border-width: 1px;
+            border-color: #44445c;
+            kart := VerticalLayout {
+                padding: 22px;
+                spacing: 16px;
+                HorizontalLayout {
+                    spacing: 18px;
+                    VerticalLayout {
+                        alignment: start;
+                        Image { source: @image-url("../../../icons/hicolor/scalable/apps/bacak-belge.svg"); width: 72px; height: 72px; }
+                    }
+                    VerticalLayout {
+                        horizontal-stretch: 1;
+                        spacing: 6px;
+                        Text { text: "Bacak Belge"; color: #ffffff; font-size: 24px; font-weight: 700; }
+                        Text { text: "Sürüm " + root.surum; color: #8fb4ff; font-size: 15px; }
+                        Text { text: "PDF, EPUB ve resim görüntüleyici."; color: #e0e0e8; font-size: 15px; wrap: word-wrap; }
+                        Text { text: "Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri."; color: #a8a8b4; font-size: 13px; wrap: word-wrap; }
+                        for b in ["github.com/ortancasamuray/BacakOS", "www.anadolupanteri.org.tr"]: Rectangle {
+                            height: 38px;
+                            Text { x: 0; height: parent.height; text: b; color: #8fb4ff; font-size: 15px; vertical-alignment: center; opacity: b-dokunma.has-hover ? 0.75 : 1; }
+                            b-dokunma := TouchArea { mouse-cursor: pointer; clicked => { root.baglanti-ac("https://" + b); } }
+                        }
+                    }
+                }
+                HorizontalLayout {
+                    alignment: center;
+                    Button { text: "Kapat"; primary: true; min-width: 140px; min-height: 44px; clicked => { root.hakkinda = false; } }
                 }
             }
         }
