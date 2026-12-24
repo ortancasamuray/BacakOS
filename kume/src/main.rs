@@ -1613,6 +1613,8 @@ fn main() -> Result<(), slint::PlatformError> {
     // /proc/<pid>/exe'den de okuyamaz; rıhtımda genel simge çıkıyordu.
     let _ = slint::set_xdg_app_id("kume");
     bacak_sdk_slint::tema_bagla!(ui, BacakTema);
+    ui.global::<Kume>().set_surum(bacak_sdk_slint::bacak_sdk::surum!().into());
+    ui.global::<Kume>().on_baglanti_ac(|a| bacak_sdk_slint::bacak_sdk::hakkinda::adres_ac(&a));
 
     let m = Modeller {
         raflar: Vec::new(),
