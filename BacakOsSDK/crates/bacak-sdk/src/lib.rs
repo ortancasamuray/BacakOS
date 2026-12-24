@@ -3,6 +3,7 @@
 //! What every BacakOS application needs and used to re-implement:
 //!
 //! * [`gorunum`] — the desktop-wide dark mode: read it, follow changes, set it.
+//! * [`hakkinda`] — the packaged version and links for an "Hakkında" page.
 //! * [`renk`] — the BacakOS colour palette for both modes.
 //! * [`masaustu`] — `.desktop` entries: list/find applications, build their
 //!   command line, launch them (terminal apps inside a terminal).
@@ -17,6 +18,7 @@
 //! Slint applications also get theme-aware widgets from `bacak-sdk-slint`.
 
 pub mod gorunum;
+pub mod hakkinda;
 pub mod ipc;
 pub mod masaustu;
 pub mod mime;

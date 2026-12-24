@@ -171,3 +171,82 @@ export component BacakAnahtar inherits Rectangle {
         }
     }
 }
+
+// Dokunulabilir web adresi (Hakkında penceresi).
+component BacakBaglanti inherits Rectangle {
+    in property <string> metin;
+    callback tiklandi();
+    height: 40px;
+    min-width: etiket.preferred-width;
+    accessible-role: button;
+    accessible-label: metin;
+    accessible-action-default => { tiklandi(); }
+    etiket := Text {
+        x: 0;
+        width: parent.width;
+        height: parent.height;
+        text: root.metin;
+        color: BacakTema.vurgu;
+        opacity: dokunus.pressed || dokunus.has-hover ? 0.7 : 1;
+        font-size: BacakTema.yazi;
+        vertical-alignment: center;
+        overflow: elide;
+    }
+    dokunus := TouchArea {
+        mouse-cursor: pointer;
+        clicked => { root.tiklandi(); }
+    }
+}
+
+// "Hakkında" penceresi: pencereyi karartır, ortada uygulama kartı gösterir.
+// Pencerenin en üst katmanına `if acik: BacakHakkinda { … }` diye konur;
+// `baglanti` tam adresi verir (Rust: `bacak_sdk::hakkinda::adres_ac`).
+export component BacakHakkinda inherits Rectangle {
+    in property <image> simge;
+    in property <string> ad;
+    in property <string> surum;
+    in property <string> aciklama;
+    // Lisans satırından sonra gösterilen ek bilgi (kaynaklar, teşekkür).
+    in property <string> ek;
+    in property <string> depo: "github.com/ortancasamuray/BacakOS";
+    callback baglanti(string);
+    callback kapat();
+
+    background: #00000080;
+    TouchArea { }
+    klavye := FocusScope {
+        init => { self.focus(); }
+        capture-key-pressed(event) => {
+            if (event.text == Key.Escape || event.text == Key.Return) { root.kapat(); }
+            return accept;
+        }
+        BacakKart {
+            width: min(parent.width - 48px, 520px);
+            height: min(self.preferred-height, parent.height - 32px);
+            x: (parent.width - self.width) / 2;
+            y: (parent.height - self.height) / 2;
+            HorizontalLayout {
+                spacing: 20px;
+                VerticalLayout {
+                    alignment: start;
+                    Image { source: root.simge; width: 80px; height: 80px; image-fit: contain; }
+                }
+                VerticalLayout {
+                    horizontal-stretch: 1;
+                    spacing: 6px;
+                    Text { text: root.ad; color: BacakTema.metin; font-size: 26px; font-weight: 700; wrap: word-wrap; }
+                    Text { text: "Sürüm " + root.surum; color: BacakTema.vurgu; font-size: BacakTema.yazi; font-weight: 600; }
+                    BacakMetin { text: root.aciklama; }
+                    BacakMetin { text: "Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri."; soluk: true; }
+                    if root.ek != "": BacakMetin { text: root.ek; soluk: true; }
+                    BacakBaglanti { metin: root.depo; tiklandi => { root.baglanti("https://" + root.depo); } }
+                    BacakBaglanti { metin: "www.anadolupanteri.org.tr"; tiklandi => { root.baglanti("https://www.anadolupanteri.org.tr"); } }
+                }
+            }
+            HorizontalLayout {
+                alignment: center;
+                BacakDugme { metin: "Kapat"; birincil: true; min-width: 160px; tiklandi => { root.kapat(); } }
+            }
+        }
+    }
+}
