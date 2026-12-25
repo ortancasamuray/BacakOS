@@ -1,0 +1,1341 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: de\n"
+
+msgid "YZ"
+msgstr "KI"
+
+msgid "Kargu"
+msgstr "Kargu"
+
+msgid "Kargu servisine bağlanılıyor…"
+msgstr "Verbindung zum Kargu-Dienst…"
+
+msgid "Onayla"
+msgstr "Bestätigen"
+
+msgid "Genel bakış"
+msgstr "Übersicht"
+
+msgid "Olaylar"
+msgstr "Ereignisse"
+
+msgid "Ağ"
+msgstr "Netzwerk"
+
+msgid "Cihazlar"
+msgstr "Geräte"
+
+msgid "İzinler"
+msgstr "Berechtigungen"
+
+msgid "Karantina"
+msgstr "Quarantäne"
+
+msgid "Ayarlar"
+msgstr "Einstellungen"
+
+msgid "Hakkında"
+msgstr "Über"
+
+msgid "Güvende"
+msgstr "Sicher"
+
+msgid "Dikkat"
+msgstr "Achtung"
+
+msgid "Tehdit"
+msgstr "Bedrohung"
+
+msgid "Bağlantı yok"
+msgstr "Keine Verbindung"
+
+msgid "Yönetici yetkisi"
+msgstr "Administratorrechte"
+
+msgid "Yalnız izleme yetkisi"
+msgstr "Nur Leserechte"
+
+msgid "Servis bağlantısı yok"
+msgstr "Keine Verbindung zum Dienst"
+
+msgid "Olayları incele"
+msgstr "Ereignisse ansehen"
+
+msgid "SON 24 SAAT"
+msgstr "LETZTE 24 STUNDEN"
+
+msgid "Kritik"
+msgstr "Kritisch"
+
+msgid "Yüksek"
+msgstr "Hoch"
+
+msgid "Orta"
+msgstr "Mittel"
+
+msgid "Birleştirilen tekrar"
+msgstr "Zusammengefasste Wiederholungen"
+
+msgid "MERKEZÎ YÖNETİM"
+msgstr "ZENTRALE VERWALTUNG"
+
+msgid "Olayları Uzak Yönetim sunucusuna gönder"
+msgstr "Ereignisse an den Fernverwaltungsserver senden"
+
+msgid "Sunucu koruyucu eylem yapabilsin"
+msgstr "Server darf Schutzmaßnahmen ausführen"
+
+msgid "Açıkken sunucu yöneticisi bu makinede süreci sonlandırabilir, USB cihazını engelleyebilir ve dosyayı karantinaya alabilir. İzin veren eylemler (cihaza izin, izin listesi) yalnız kargu.conf'ta 'uzak_eylem = hepsi' ile açılır."
+msgstr "Wenn aktiv, kann der Serveradministrator auf diesem Rechner Prozesse beenden, USB-Geräte sperren und Dateien in Quarantäne verschieben. Erlaubende Aktionen (Gerät zulassen, Positivliste) gibt es nur mit 'uzak_eylem = hepsi' in kargu.conf."
+
+msgid "YAPAY ZEKÂ"
+msgstr "KÜNSTLICHE INTELLIGENZ"
+
+msgid "SİSTEM SERTLİĞİ"
+msgstr "SYSTEMHÄRTUNG"
+
+msgid "önerilen çekirdek ayarı uygun"
+msgstr "empfohlene Kernel-Einstellungen erfüllt"
+
+msgid "Sertleştir"
+msgstr "Härten"
+
+msgid "Ayrıntı"
+msgstr "Einzelheiten"
+
+msgid "SON ÖNEMLİ OLAYLAR"
+msgstr "LETZTE WICHTIGE EREIGNISSE"
+
+msgid "Yüksek ya da kritik önemde olay yok."
+msgstr "Keine Ereignisse mit hoher oder kritischer Stufe."
+
+msgid "Ara: süreç, dosya, IP…"
+msgstr "Suchen: Prozess, Datei, IP…"
+
+msgid "Tümü"
+msgstr "Alle"
+
+msgid "Önemli"
+msgstr "Wichtig"
+
+msgid "Cihaz"
+msgstr "Gerät"
+
+msgid "Süreç"
+msgstr "Prozess"
+
+msgid "Dosya"
+msgstr "Datei"
+
+msgid "Sistem"
+msgstr "System"
+
+msgid "Bu süzgeçte olay yok."
+msgstr "Keine Ereignisse für diesen Filter."
+
+msgid "← Liste"
+msgstr "← Liste"
+
+msgid "NE OLDU?"
+msgstr "WAS IST PASSIERT?"
+
+msgid "NEDEN ÖNEMLİ?"
+msgstr "WARUM IST DAS WICHTIG?"
+
+msgid "NE YAPABİLİRSİNİZ?"
+msgstr "WAS KÖNNEN SIE TUN?"
+
+msgid "Eylemler için yönetici ('{}') grubunda olmanız gerekir."
+msgstr "Für Aktionen müssen Sie in der Administratorgruppe ('{}') sein."
+
+msgid "YZ'ye yeniden sor"
+msgstr "KI erneut fragen"
+
+msgid "YZ'ye sor"
+msgstr "KI fragen"
+
+msgid "TEKNİK AYRINTI"
+msgstr "TECHNISCHE DETAILS"
+
+msgid "Açık portlar ve bağlantılar"
+msgstr "Offene Ports und Verbindungen"
+
+msgid "Bağlantılar"
+msgstr "Verbindungen"
+
+msgid "Ara: port, süreç…"
+msgstr "Suchen: Port, Prozess…"
+
+msgid "PROTO"
+msgstr "PROTO"
+
+msgid "YEREL"
+msgstr "LOKAL"
+
+msgid "UZAK"
+msgstr "ENTFERNT"
+
+msgid "SÜREÇ"
+msgstr "PROZESS"
+
+msgid "KULLANICI"
+msgstr "BENUTZER"
+
+msgid "  (PID {})"
+msgstr "  (PID {})"
+
+msgid "Sonlandır"
+msgstr "Beenden"
+
+msgid "USB cihazları"
+msgstr "USB-Geräte"
+
+msgid "Politika: izin listesinde olmayan yeni cihazlar engellenir."
+msgstr "Richtlinie: Neue Geräte, die nicht auf der Positivliste stehen, werden gesperrt."
+
+msgid "Politika: yeni cihazlar için uyarılır, engellenmez. Ayarlar'dan değiştirebilirsiniz."
+msgstr "Richtlinie: Bei neuen Geräten wird gewarnt, nicht gesperrt. Änderbar in den Einstellungen."
+
+msgid "Takılı USB cihazı yok."
+msgstr "Keine USB-Geräte angeschlossen."
+
+msgid "Engelli"
+msgstr "Gesperrt"
+
+msgid "Güvenilir"
+msgstr "Vertrauenswürdig"
+
+msgid "Tanınmıyor"
+msgstr "Unbekannt"
+
+msgid "{} · veri yolu {} · {}"
+msgstr "{} · Bus {} · {}"
+
+msgid "Güven"
+msgstr "Vertrauen"
+
+msgid "Etkinleştir"
+msgstr "Aktivieren"
+
+msgid "Engelle"
+msgstr "Sperren"
+
+msgid "İzin listesi"
+msgstr "Positivliste"
+
+msgid "Buradaki cihaz, süreç, port ve dosyalar için uyarı verilmez; engelle politikasında izin verilir."
+msgstr "Für die hier aufgeführten Geräte, Prozesse, Ports und Dateien gibt es keine Warnungen; die Sperrrichtlinie lässt sie zu."
+
+msgid "vid:pid:seri  (ör. 046d:c52b:*)"
+msgstr "vid:pid:serial  (z. B. 046d:c52b:*)"
+
+msgid "sha256 özeti (64 karakter)"
+msgstr "sha256-Prüfsumme (64 Zeichen)"
+
+msgid "Ekle"
+msgstr "Hinzufügen"
+
+msgid "Kaldır"
+msgstr "Entfernen"
+
+msgid "Karantinadaki dosyalar çalıştırılamaz ve okunamaz. Geri yüklenen dosyanın çalıştırma izni kaldırılır."
+msgstr "Dateien in Quarantäne können weder ausgeführt noch gelesen werden. Eine wiederhergestellte Datei verliert ihr Ausführungsrecht."
+
+msgid "Karantina boş."
+msgstr "Die Quarantäne ist leer."
+
+msgid "Geri yükle"
+msgstr "Wiederherstellen"
+
+msgid "Kalıcı sil"
+msgstr "Endgültig löschen"
+
+msgid "Ayarları değiştirmek için yönetici ('{}') grubunda olmanız gerekir."
+msgstr "Zum Ändern der Einstellungen müssen Sie in der Administratorgruppe ('{}') sein."
+
+msgid "KORUMA POLİTİKASI"
+msgstr "SCHUTZRICHTLINIE"
+
+msgid "Tanınmayan USB cihazlarını engelle"
+msgstr "Unbekannte USB-Geräte sperren"
+
+msgid "Açıkken izin listesinde olmayan yeni cihaz (klavye taklidi yapan BadUSB dahil) yetkisiz kalır; Cihazlar sayfasından etkinleştirebilirsiniz."
+msgstr "Wenn aktiv, bleibt ein neues Gerät, das nicht auf der Positivliste steht (auch BadUSB, das sich als Tastatur ausgibt), gesperrt; aktivieren können Sie es auf der Seite Geräte."
+
+msgid "Geçici dizinlerden çalıştırmayı engelle"
+msgstr "Ausführen aus temporären Ordnern sperren"
+
+msgid "/tmp, /dev/shm ve İndirilenler'deki programlar ile ters kabuk / curl|sh içeren betikler çalıştırılamaz. Güvendiğiniz dosyaya izin listesinden izin verin."
+msgstr "Programme in /tmp, /dev/shm und Downloads sowie Skripte mit Reverse Shell / curl|sh können nicht ausgeführt werden. Dateien, denen Sie vertrauen, erlauben Sie über die Positivliste."
+
+msgid "Olayları yerel YZ ile açıkla (Ollama)"
+msgstr "Ereignisse mit lokaler KI erklären (Ollama)"
+
+msgid "Model"
+msgstr "Modell"
+
+msgid "Kaydet"
+msgstr "Speichern"
+
+msgid "YZ yanıt vermezse ya da süre dolarsa kural motoru kesintisiz çalışır. Telemetri bu makineden çıkmaz."
+msgstr "Antwortet die KI nicht oder zu spät, arbeitet die Regel-Engine ohne Unterbrechung weiter. Telemetrie verlässt diesen Rechner nicht."
+
+msgid "{} / {} ayar uygun"
+msgstr "{} / {} Einstellungen erfüllt"
+
+msgid "Önerilen profili uygula"
+msgstr "Empfohlenes Profil anwenden"
+
+msgid "GÖRÜNÜM"
+msgstr "DARSTELLUNG"
+
+msgid "Koyu mod (tüm masaüstü)"
+msgstr "Dunkler Modus (ganzer Desktop)"
+
+msgid "Dil"
+msgstr "Sprache"
+
+msgid "Değiştir"
+msgstr "Ändern"
+
+msgid "Koruma kalkanı · saldırı tespit sistemi (HIDS)"
+msgstr "Schutzschild · Angriffserkennungssystem (HIDS)"
+
+msgid "SÜRÜM"
+msgstr "VERSION"
+
+msgid "Panel"
+msgstr "Panel"
+
+msgid "Servis (kargud)"
+msgstr "Dienst (kargud)"
+
+msgid "bağlantı yok"
+msgstr "keine Verbindung"
+
+msgid "Çalışma kipi"
+msgstr "Betriebsart"
+
+msgid "Yapay zekâ"
+msgstr "Künstliche Intelligenz"
+
+msgid "açık · {}"
+msgstr "an · {}"
+
+msgid "kapalı (kural motoru)"
+msgstr "aus (Regel-Engine)"
+
+msgid "NE YAPAR"
+msgstr "WAS ES TUT"
+
+msgid "Kargu bu bilgisayarı sürekli izler ve şüpheli davranışları anında bildirir:"
+msgstr "Kargu überwacht diesen Rechner ständig und meldet verdächtiges Verhalten sofort:"
+
+msgid "Geçici dizinlerden çalıştırılan programlar, curl | sh ve ters kabuk girişimleri"
+msgstr "Aus temporären Ordnern gestartete Programme, Versuche mit curl | sh und Reverse Shell"
+
+msgid "ptrace ile süreç enjeksiyonu, LD_PRELOAD ve çekirdek modülü yükleme"
+msgstr "Prozessinjektion mit ptrace, LD_PRELOAD und Laden von Kernel-Modulen"
+
+msgid "Yeni dinleyen portlar, yeni dış bağlantılar ve ani trafik sıçramaları"
+msgstr "Neue lauschende Ports, neue Verbindungen nach außen und plötzliche Datenspitzen"
+
+msgid "Takılan USB cihazları (BadUSB dahil) ve izin listesi"
+msgstr "Angeschlossene USB-Geräte (auch BadUSB) und die Positivliste"
+
+msgid "Çekirdek güvenlik (sysctl) ayarlarındaki zayıflıklar"
+msgstr "Schwächen in den Kernel-Sicherheitseinstellungen (sysctl)"
+
+msgid "Her olay önem derecesiyle birlikte Türkçe açıklanır ve önerilen adımlar (süreci sonlandır, karantinaya al, izin ver) tek tıkla uygulanabilir."
+msgstr "Jedes Ereignis wird mit seiner Stufe verständlich erklärt; die empfohlenen Schritte (Prozess beenden, Quarantäne, erlauben) genügen mit einem Tippen."
+
+msgid "GİZLİLİK"
+msgstr "DATENSCHUTZ"
+
+msgid "Olaylar bu makinede tutulur ve okulun Uzak Yönetim sunucusuna da gönderilir."
+msgstr "Ereignisse bleiben auf diesem Rechner und werden auch an den Fernverwaltungsserver der Schule gesendet."
+
+msgid "Olaylar yalnızca bu makinede tutulur; hiçbir veri dışarı gönderilmez."
+msgstr "Ereignisse bleiben nur auf diesem Rechner; es werden keine Daten nach außen gesendet."
+
+msgid "Yapay zekâ açıklamaları yerel Ollama ile üretilir; YZ yoksa kural motoru kesintisiz çalışır."
+msgstr "KI-Erklärungen erzeugt das lokale Ollama; ohne KI arbeitet die Regel-Engine ohne Unterbrechung weiter."
+
+msgid "BELGELER VE LİSANS"
+msgstr "DOKUMENTE UND LIZENZ"
+
+msgid "Geliştiren: Anadolu Panteri · anadolupanteri.org.tr"
+msgstr "Entwickelt von: Anadolu Panteri · anadolupanteri.org.tr"
+
+msgid "Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri altında dağıtılır."
+msgstr "Freie Software, veröffentlicht unter der GNU GPL 3.0 oder später."
+
+msgid "Kullanım kılavuzunu aç"
+msgstr "Benutzerhandbuch öffnen"
+
+msgid "Vazgeç"
+msgstr "Abbrechen"
+
+msgid "Kargu'ya erişim izni yok"
+msgstr "Keine Zugriffsberechtigung für Kargu"
+
+msgid "Kargu servisine ulaşılamıyor"
+msgstr "Kargu-Dienst nicht erreichbar"
+
+msgid "Süreci sonlandır"
+msgstr "Prozess beenden"
+
+msgid "Cihazı engelle"
+msgstr "Gerät blockieren"
+
+msgid "Cihazı etkinleştir"
+msgstr "Gerät aktivieren"
+
+msgid "Karantinaya al"
+msgstr "In Quarantäne"
+
+msgid "İzin listesine ekle"
+msgstr "Zur Positivliste hinzufügen"
+
+msgid "Önerilen sertliği uygula"
+msgstr "Empfohlene Härtung anwenden"
+
+msgid "tür: {}\nözne: {}\nişaretler: {}\n\n{}"
+msgstr "Art: {}\nGegenstand: {}\nAnzeichen: {}\n\n{}"
+
+msgid "YZ açıklaması ({}, {} ms)"
+msgstr "KI-Erklärung ({}, {} ms)"
+
+msgid "Kural motoru"
+msgstr "Regel-Engine"
+
+msgid "Son 24 saatte {} kritik olay"
+msgstr "{} kritische Ereignisse in den letzten 24 Stunden"
+
+msgid "Son 24 saatte {} önemli olay"
+msgstr "{} wichtige Ereignisse in den letzten 24 Stunden"
+
+msgid "Bilgisayarınız korunuyor"
+msgstr "Ihr Rechner ist geschützt"
+
+msgid "{} gün {} saat"
+msgstr "{} T {} Std."
+
+msgid "{} saat {} dk"
+msgstr "{} Std. {} min"
+
+msgid "engelle"
+msgstr "sperren"
+
+msgid "uyar"
+msgstr "warnen"
+
+msgid "Kargu {} · {} çalışıyor · USB: {} · çalıştırma: {}"
+msgstr "Kargu {} · läuft seit {} · USB: {} · Ausführung: {}"
+
+msgid "Uzak Yönetim'e bağlı"
+msgstr "mit der Fernverwaltung verbunden"
+
+msgid "bağımsız (yalnız bu makine)"
+msgstr "eigenständig (nur dieser Rechner)"
+
+msgid "Kapalı: Kargu yalnız bu makinede çalışır, hiçbir olay makineden çıkmaz."
+msgstr "Aus: Kargu arbeitet nur auf diesem Rechner, kein Ereignis verlässt ihn."
+
+msgid "Olaylar bu makinenin kayıtlı olduğu Uzak Yönetim sunucusuna iletiliyor."
+msgstr "Ereignisse werden an den Fernverwaltungsserver gesendet, bei dem dieser Rechner registriert ist."
+
+msgid "Açık ama iletilmiyor: makine Uzak Yönetim'e kayıtlı ve uzakyonetim-ajan servisi çalışıyor olmalı."
+msgstr "An, aber es wird nicht gesendet: Der Rechner muss bei der Fernverwaltung registriert sein und der Dienst uzakyonetim-ajan muss laufen."
+
+msgid "Şu an yanıt vermiyor ({}); kural motoru çalışıyor."
+msgstr "Antwortet gerade nicht ({}); die Regel-Engine arbeitet."
+
+msgid "{} olay açıklandı."
+msgstr "{} Ereignisse erklärt."
+
+msgid "Hazır; önemli olaylar Türkçe açıklanacak."
+msgstr "Bereit; wichtige Ereignisse werden erklärt."
+
+msgid "Kapalı"
+msgstr "Aus"
+
+msgid "Olaylar yalnız kural motoruyla değerlendiriliyor."
+msgstr "Ereignisse werden nur von der Regel-Engine bewertet."
+
+msgid "Hem klavye hem depolama gibi davranıyor: BadUSB olabilir."
+msgstr "Verhält sich als Tastatur und als Speicher: Es könnte BadUSB sein."
+
+msgid "Ağ adaptörü: trafik bu cihaz üzerinden çıkabilir."
+msgstr "Netzwerkadapter: Daten können über dieses Gerät nach außen gehen."
+
+msgid "Klavye/fare sınıfı: tanımıyorsanız tuş enjekte edebilir."
+msgstr "Klasse Tastatur/Maus: Ist es Ihnen unbekannt, kann es Tastendrücke einschleusen."
+
+msgid "Geçersiz hedef: {}"
+msgstr "Ungültiges Ziel: {}"
+
+msgid "USB {} portunda artık cihaz yok."
+msgstr "Am USB-Anschluss {} ist kein Gerät mehr."
+
+msgid "USB {} portunda artık başka bir cihaz var: {} ({}). Olaydaki cihaz değil; işlem reddedilecek."
+msgstr "Am USB-Anschluss {} ist jetzt ein anderes Gerät: {} ({}). Es ist nicht das Gerät aus dem Ereignis; die Aktion wird abgelehnt."
+
+msgid "PID {} artık çalışmıyor."
+msgstr "PID {} läuft nicht mehr."
+
+msgid "PID {} artık başka bir sürece ait ({}); olaydaki süreç sona ermiş. İşlem reddedilecek."
+msgstr "PID {} gehört jetzt zu einem anderen Prozess ({}); der Prozess aus dem Ereignis ist beendet. Die Aktion wird abgelehnt."
+
+msgid "{} (PID {}, kullanıcı {}) sonlandırılacak. Kaydedilmemiş işi varsa kaybolur; açtığı portlar ve bağlantılar kapanır."
+msgstr "{} (PID {}, Benutzer {}) wird beendet. Nicht gespeicherte Arbeit geht verloren; geöffnete Ports und Verbindungen werden geschlossen."
+
+msgid "Süreç sonlandırılsın mı?"
+msgstr "Prozess beenden?"
+
+msgid "Dosya karantinaya alınsın mı?"
+msgstr "Datei in Quarantäne verschieben?"
+
+msgid "{}\n\nDosya taşınır ve çalıştırılamaz hale gelir. Karantina sayfasından geri yükleyebilirsiniz."
+msgstr "{}\n\nDie Datei wird verschoben und kann nicht mehr ausgeführt werden. Wiederherstellen können Sie sie auf der Seite Quarantäne."
+
+msgid "Cihaz devre dışı bırakılsın mı?"
+msgstr "Gerät deaktivieren?"
+
+msgid "hemen çalışmayı bırakır."
+msgstr "funktioniert sofort nicht mehr."
+
+msgid "Cihaz etkinleştirilsin mi?"
+msgstr "Gerät aktivieren?"
+
+msgid "etkinleştirilecek. Klavye/fare gibi davranan tanımadığınız bir cihaz tuş vuruşu gönderebilir."
+msgstr "wird aktiviert. Ein unbekanntes Gerät, das sich als Tastatur/Maus ausgibt, kann Tastendrücke senden."
+
+msgid "Emin misiniz?"
+msgstr "Sind Sie sicher?"
+
+msgid "USB {} hemen çalışmayı bırakır. Klavyeniz ya da farenizse bu cihazla geri alamazsınız."
+msgstr "USB {} funktioniert sofort nicht mehr. Ist es Ihre Tastatur oder Maus, können Sie das damit nicht rückgängig machen."
+
+msgid "İzin kaldırılsın mı?"
+msgstr "Erlaubnis entfernen?"
+
+msgid "{} {}\n\nBundan sonra bu öğe için yeniden uyarı verilir."
+msgstr "{} {}\n\nAb jetzt wird für diesen Eintrag wieder gewarnt."
+
+msgid "Dosya geri yüklensin mi?"
+msgstr "Datei wiederherstellen?"
+
+msgid "{}\n\nYalnız güvendiğiniz dosyaları geri yükleyin; çalıştırma izni kaldırılmış olarak döner."
+msgstr "{}\n\nStellen Sie nur Dateien wieder her, denen Sie vertrauen; sie kommen ohne Ausführungsrecht zurück."
+
+msgid "Kalıcı olarak silinsin mi?"
+msgstr "Endgültig löschen?"
+
+msgid "{}\n\nBu işlem geri alınamaz."
+msgstr "{}\n\nDas kann nicht rückgängig gemacht werden."
+
+msgid "Sil"
+msgstr "Löschen"
+
+msgid "Tanınmayan USB cihazları engellenecek."
+msgstr "Unbekannte USB-Geräte werden gesperrt."
+
+msgid "Yeni USB cihazları için yalnız uyarılacak."
+msgstr "Bei neuen USB-Geräten wird nur gewarnt."
+
+msgid "Geçici dizinlerden ve tehlikeli betiklerin çalıştırılması engellenecek."
+msgstr "Das Ausführen aus temporären Ordnern und von gefährlichen Skripten wird gesperrt."
+
+msgid "Çalıştırmalar için yalnız uyarılacak."
+msgstr "Beim Ausführen wird nur gewarnt."
+
+msgid "Önemli olaylar yerel YZ ile açıklanacak."
+msgstr "Wichtige Ereignisse werden mit lokaler KI erklärt."
+
+msgid "YZ kapatılacak; yalnız kural motoru çalışacak."
+msgstr "Die KI wird ausgeschaltet; nur die Regel-Engine arbeitet."
+
+msgid "Olaylar (süreç, dosya ve cihaz adları dahil) bu makinenin kayıtlı olduğu Uzak Yönetim sunucusuna gönderilecek ve orada saklanacak."
+msgstr "Ereignisse (samt Prozess-, Datei- und Gerätenamen) werden an den Fernverwaltungsserver gesendet, bei dem dieser Rechner registriert ist, und dort gespeichert."
+
+msgid "Kargu bağımsız çalışacak; olaylar artık sunucuya gönderilmeyecek."
+msgstr "Kargu arbeitet eigenständig; Ereignisse werden nicht mehr an den Server gesendet."
+
+msgid "Sunucu yöneticisi bu makinede süreci sonlandırabilecek, cihaz engelleyebilecek ve karantinaya alabilecek."
+msgstr "Der Serveradministrator kann auf diesem Rechner Prozesse beenden, Geräte sperren und Dateien in Quarantäne verschieben."
+
+msgid "Sunucu yalnız izleyebilecek; eylem isteyemeyecek."
+msgstr "Der Server kann nur zusehen und keine Aktionen anfordern."
+
+msgid "Ayar değişecek."
+msgstr "Die Einstellung wird geändert."
+
+msgid "Ayar değiştirilsin mi?"
+msgstr "Einstellung ändern?"
+
+msgid "{}\n\nKargu birkaç saniyeliğine yeniden başlar."
+msgstr "{}\n\nKargu startet neu und ist einige Sekunden weg."
+
+msgid "Önerilen sertlik uygulansın mı?"
+msgstr "Empfohlene Härtung anwenden?"
+
+msgid "Çekirdek güvenlik ayarları (sysctl) şimdi değişir ve /etc/sysctl.d/99-kargu.conf ile kalıcı olur. Chromium/Firefox kum havuzunu bozan ayarlar profilde yoktur."
+msgstr "Die Kernel-Sicherheitseinstellungen (sysctl) ändern sich sofort und bleiben mit /etc/sysctl.d/99-kargu.conf dauerhaft. Einstellungen, die die Sandbox von Chromium/Firefox stören, sind nicht im Profil."
+
+msgid "Uygula"
+msgstr "Anwenden"
+
+msgid "Kılavuz açılamadı ({}): {}"
+msgstr "Handbuch konnte nicht geöffnet werden ({}): {}"
+
+msgid "geçici bir dizinden (/tmp, /dev/shm, /var/tmp) çalışıyor; kötü amaçlı yazılımın tipik yeri"
+msgstr "läuft aus einem temporären Verzeichnis (/tmp, /dev/shm, /var/tmp); typischer Ort für Schadsoftware"
+
+msgid "çalışan dosya diskten silinmiş; iz gizleme belirtisi"
+msgstr "die laufende Datei wurde von der Platte gelöscht; Hinweis auf Spurenverwischung"
+
+msgid "İndirilenler dizininden geliyor"
+msgstr "stammt aus dem Download-Ordner"
+
+msgid "root yetkisiyle çalışıyor"
+msgstr "läuft mit Root-Rechten"
+
+msgid "tüm ağ arayüzlerinde (0.0.0.0/::) dinliyor; ağdaki herkes ulaşabilir"
+msgstr "lauscht auf allen Netzwerkschnittstellen (0.0.0.0/::); jeder im Netz kann zugreifen"
+
+msgid "genel internetteki bir adrese gidiyor"
+msgstr "geht an eine Adresse im öffentlichen Internet"
+
+msgid "olağan dışı bir uzak porta bağlanıyor"
+msgstr "verbindet sich mit einem ungewöhnlichen entfernten Port"
+
+msgid "bu süreç daha önce dış bağlantı kurmamıştı"
+msgstr "dieser Prozess hatte bisher keine Verbindung nach außen"
+
+msgid "bir kabuğun girdi/çıktısı doğrudan ağ soketine bağlı; ters kabuk belirtisi"
+msgstr "Ein-/Ausgabe einer Shell ist direkt mit einem Netzwerk-Socket verbunden; Hinweis auf eine Reverse Shell"
+
+msgid "sürecin girdisi ve çıktısı doğrudan ağ soketine bağlı; uzaktan komut kanalı olabilir"
+msgstr "Ein- und Ausgabe des Prozesses sind direkt mit einem Netzwerk-Socket verbunden; möglicher Fernbefehlskanal"
+
+msgid "kabuk ya da betik yorumlayıcısı"
+msgstr "Shell oder Skriptinterpreter"
+
+msgid "internetten indirilen kod doğrudan kabuğa veriliyor (curl|sh)"
+msgstr "aus dem Internet geladener Code geht direkt an die Shell (curl|sh)"
+
+msgid "gizlenmiş (base64/hex) yük çözülüp çalıştırılıyor"
+msgstr "verschleierte Nutzlast (base64/hex) wird entschlüsselt und ausgeführt"
+
+msgid "/dev/tcp ile ağ bağlantısı; ters kabuk kalıbı"
+msgstr "Netzwerkverbindung über /dev/tcp; Muster einer Reverse Shell"
+
+msgid "bilinen ters kabuk kalıbı (nc -e, socat exec, dup2+pty)"
+msgstr "bekanntes Muster einer Reverse Shell (nc -e, socat exec, dup2+pty)"
+
+msgid "içerik gizlenmiş/karartılmış"
+msgstr "Inhalt verschleiert"
+
+msgid "yetki yükseltme denemesi (setuid, sudoers, shadow)"
+msgstr "Versuch der Rechteausweitung (setuid, sudoers, shadow)"
+
+msgid "kalıcılık kurmaya çalışıyor (cron, systemd, autostart, ssh anahtarı)"
+msgstr "versucht, sich dauerhaft einzunisten (cron, systemd, autostart, SSH-Schlüssel)"
+
+msgid "/etc/ld.so.preload'a dokunuyor; tüm süreçlere kod enjekte edilebilir"
+msgstr "greift auf /etc/ld.so.preload zu; Code lässt sich in alle Prozesse einschleusen"
+
+msgid "LD_PRELOAD ile kitaplık enjeksiyonu"
+msgstr "Bibliotheksinjektion über LD_PRELOAD"
+
+msgid "günlük/geçmiş silerek iz gizliyor"
+msgstr "verwischt Spuren durch Löschen von Protokollen/Verlauf"
+
+msgid "güvenlik denetimlerini kapatmaya çalışıyor"
+msgstr "versucht, Sicherheitsprüfungen abzuschalten"
+
+msgid "çekirdek modülü yüklüyor"
+msgstr "lädt ein Kernelmodul"
+
+msgid "kripto para madencisi izleri"
+msgstr "Spuren eines Kryptominers"
+
+msgid "kurulum paketi/çalıştırılabilir paket"
+msgstr "Installationspaket/ausführbares Paket"
+
+msgid "çalıştırma izni verilmiş"
+msgstr "als ausführbar markiert"
+
+msgid "derlenmiş Linux ikilisi"
+msgstr "kompilierte Linux-Binärdatei"
+
+msgid "uzantısı belge/resim gibi görünüyor ama içi çalıştırılabilir"
+msgstr "Endung sieht nach Dokument/Bild aus, der Inhalt ist aber ausführbar"
+
+msgid "web tarayıcısı bir kabuk/indirici başlattı"
+msgstr "Webbrowser hat eine Shell/einen Downloader gestartet"
+
+msgid "başka bir süreç tarayıcı profiline (parolalar, çerezler) erişiyor"
+msgstr "ein anderer Prozess greift auf das Browserprofil (Passwörter, Cookies) zu"
+
+msgid "tarayıcı eklenti dizini değişti"
+msgstr "Erweiterungsordner des Browsers geändert"
+
+msgid "klavye/fare (HID) sınıfı; tuş vuruşu enjekte edebilir (BadUSB)"
+msgstr "Klasse Tastatur/Maus (HID); kann Tastendrücke einschleusen (BadUSB)"
+
+msgid "aynı cihaz hem klavye hem depolama gibi davranıyor"
+msgstr "dasselbe Gerät tritt als Tastatur und als Speicher auf"
+
+msgid "yığın depolama cihazı"
+msgstr "Massenspeichergerät"
+
+msgid "yeni ağ adaptörü; trafik başka yoldan çıkabilir"
+msgstr "neuer Netzwerkadapter; der Datenverkehr könnte einen anderen Weg nehmen"
+
+msgid "Thunderbolt/PCI cihazı; doğrudan bellek erişimi (DMA) yapabilir"
+msgstr "Thunderbolt/PCI-Gerät; direkter Speicherzugriff (DMA) möglich"
+
+msgid "onaylı cihazlar listesinde değil"
+msgstr "nicht auf der Liste zugelassener Geräte"
+
+msgid "politika gereği yetkisiz bırakıldı"
+msgstr "gemäß Richtlinie ohne Freigabe gelassen"
+
+msgid "Kargu'nun kendisini hedefliyor"
+msgstr "zielt auf Kargu selbst"
+
+msgid "bilinen bir hata ayıklayıcı"
+msgstr "ein bekannter Debugger"
+
+msgid "yalnız kendi alt sürecini izliyor"
+msgstr "überwacht nur den eigenen Kindprozess"
+
+msgid "başka bir kullanıcının sürecine dokunuyor"
+msgstr "greift auf den Prozess eines anderen Benutzers zu"
+
+msgid "sistem çözümleyicisini atlayarak DNS sorgusu"
+msgstr "DNS-Abfrage am Systemauflöser vorbei"
+
+msgid "giden trafik birden arttı"
+msgstr "ausgehender Datenverkehr plötzlich gestiegen"
+
+msgid "güvenli bir ayar zayıflatıldı"
+msgstr "eine sichere Einstellung wurde abgeschwächt"
+
+msgid "Kargu dosyaları değiştirildi"
+msgstr "Kargu-Dateien wurden verändert"
+
+msgid "izin listesinde"
+msgstr "auf der Zulassungsliste"
+
+msgid "gösterdiği yol gerçekte çalışan dosya değil; süreç kendi bağlama ad alanında başka bir dosyayı o yola bağlamış (kimlik gizleme)"
+msgstr "der angezeigte Pfad ist nicht die tatsächlich laufende Datei; der Prozess hat im eigenen Mount-Namensraum eine andere Datei auf diesen Pfad gebunden (Verschleierung)"
+
+msgid "diske yazılmadan bellekten (memfd) çalıştırılıyor; dosyasız kötü amaçlı yazılım tekniği"
+msgstr "läuft aus dem Speicher (memfd), ohne auf die Platte geschrieben zu werden; Technik dateiloser Schadsoftware"
+
+msgid "çekirdek olay kuyruğu taştı; bu sırada oluşan dosya/süreç olayları kaçırılmış olabilir"
+msgstr "Ereigniswarteschlange des Kernels übergelaufen; in dieser Zeit können Datei-/Prozessereignisse verloren gegangen sein"
+
+msgid "bilinmeyen süreç"
+msgstr "unbekannter Prozess"
+
+msgid "{}{} yeni bir port dinlemeye açtı: {}"
+msgstr "{}{} lauscht auf einem neuen Port: {}"
+
+msgid "{}{} dışarıya bağlandı: {}"
+msgstr "{}{} hat sich nach außen verbunden: {}"
+
+msgid "Olası ters kabuk: {}{} → {}"
+msgstr "Mögliche Reverse Shell: {}{} → {}"
+
+msgid "Giden trafik ani yükseldi: {} ({})"
+msgstr "Ausgehender Datenverkehr sprunghaft gestiegen: {} ({})"
+
+msgid "tüm arayüzler"
+msgstr "alle Schnittstellen"
+
+msgid "{}{} sistem dışı bir DNS sunucusuna soruyor: {}"
+msgstr "{}{} fragt einen systemfremden DNS-Server: {}"
+
+msgid "Yeni cihaz takıldı: {} ({})"
+msgstr "Neues Gerät angeschlossen: {} ({})"
+
+msgid "adsız cihaz"
+msgstr "namenloses Gerät"
+
+msgid "Cihaz çıkarıldı: {}"
+msgstr "Gerät entfernt: {}"
+
+msgid "Şüpheli çalıştırma: {}{}"
+msgstr "Verdächtige Ausführung: {}{}"
+
+msgid "Çekirdek modülü yüklendi/yükleniyor: {}"
+msgstr "Kernelmodul geladen/wird geladen: {}"
+
+msgid "{} başka bir sürece bağlandı (ptrace): {}"
+msgstr "{} hat sich an einen anderen Prozess gehängt (ptrace): {}"
+
+msgid "bir süreç"
+msgstr "ein Prozess"
+
+msgid "Kitaplık enjeksiyonu (LD_PRELOAD): {}{}"
+msgstr "Bibliotheksinjektion (LD_PRELOAD): {}{}"
+
+msgid "Riskli dosya oluştu: {}"
+msgstr "Riskante Datei entstanden: {}"
+
+msgid "Tarayıcı riski: {}"
+msgstr "Browserrisiko: {}"
+
+msgid "Çalıştırma engellendi: {}"
+msgstr "Ausführung verhindert: {}"
+
+msgid "Sistem sertliği zayıf: {}"
+msgstr "Schwache Systemhärtung: {}"
+
+msgid "Süreci sonlandır (port kapanır)"
+msgstr "Prozess beenden (Port wird geschlossen)"
+
+msgid "Süreci sonlandır (bağlantı kopar)"
+msgstr "Prozess beenden (Verbindung bricht ab)"
+
+msgid "Tanıdık ve beklenen ise izin listesine ekle"
+msgstr "Falls bekannt und erwartet, zur Zulassungsliste hinzufügen"
+
+msgid "Süreci hemen sonlandır"
+msgstr "Prozess sofort beenden"
+
+msgid "Dosyayı karantinaya al"
+msgstr "Datei in Quarantäne verschieben"
+
+msgid "Dosyayı karantinaya al (çalıştırılamaz hale gelir)"
+msgstr "Datei in Quarantäne verschieben (nicht mehr ausführbar)"
+
+msgid "Güvendiğiniz bir dosyaysa izin ver"
+msgstr "Zulassen, falls Sie der Datei vertrauen"
+
+msgid "Cihazı tanıyorsanız etkinleştir"
+msgstr "Gerät aktivieren, falls Sie es kennen"
+
+msgid "Cihazı devre dışı bırak"
+msgstr "Gerät deaktivieren"
+
+msgid "Bu cihaza kalıcı olarak güven"
+msgstr "Diesem Gerät dauerhaft vertrauen"
+
+msgid "Önerilen sertlik profilini uygula (kargu sertlestir)"
+msgstr "Empfohlenes Härtungsprofil anwenden (kargu sertlestir)"
+
+msgid "`kargu portlar` ile en çok bağlantısı olan süreci bulun"
+msgstr "Mit `kargu portlar` den Prozess mit den meisten Verbindungen suchen"
+
+msgid "`modinfo` ile modülün kaynağını doğrulayın; tanımıyorsanız yeniden başlatın"
+msgstr "Mit `modinfo` die Herkunft des Moduls prüfen; falls unbekannt, neu starten"
+
+msgid "Kargu dosyalarını paket sürümüyle karşılaştırın ({})"
+msgstr "Kargu-Dateien mit der Paketversion vergleichen ({})"
+
+msgid "Süreç ağacını ve dosyanın kaynağını inceleyin"
+msgstr "Prozessbaum und Herkunft der Datei untersuchen"
+
+msgid "Yeni dinlenen port saldırı yüzeyini büyütür; beklemediğiniz bir servisse arka kapı olabilir."
+msgstr "Ein neuer lauschender Port vergrößert die Angriffsfläche; bei einem unerwarteten Dienst kann es eine Hintertür sein."
+
+msgid "Daha önce görülmemiş bir dış bağlantı; veri sızdırma ya da komuta sunucusu olabilir."
+msgstr "Eine bisher nicht gesehene Verbindung nach außen; möglich sind Datenabfluss oder ein Steuerungsserver."
+
+msgid "Ani giden trafik büyük bir veri sızdırmasının belirtisi olabilir."
+msgstr "Plötzlicher ausgehender Datenverkehr kann auf einen großen Datenabfluss hindeuten."
+
+msgid "Sistem çözümleyicisini atlayan DNS, DNS tüneli ya da filtre atlatma olabilir."
+msgstr "DNS am Systemauflöser vorbei kann ein DNS-Tunnel oder eine Filterumgehung sein."
+
+msgid "Tanınmayan donanım kötü amaçlı (BadUSB, ağ adaptörü) olabilir."
+msgstr "Unbekannte Hardware kann bösartig sein (BadUSB, Netzwerkadapter)."
+
+msgid "Bilgi amaçlı."
+msgstr "Nur zur Information."
+
+msgid "Çekirdek modülleri tam yetkiyle çalışır; rootkit'ler bu yolla yüklenir."
+msgstr "Kernelmodule laufen mit vollen Rechten; Rootkits werden auf diesem Weg geladen."
+
+msgid "ptrace ile başka sürecin belleği okunup kod enjekte edilebilir."
+msgstr "Mit ptrace lässt sich der Speicher eines anderen Prozesses lesen und Code einschleusen."
+
+msgid "LD_PRELOAD ile programlara gizlice kod yüklenebilir."
+msgstr "Mit LD_PRELOAD lässt sich heimlich Code in Programme laden."
+
+msgid "Önerilen çekirdek güvenlik ayarlarından sapma istismarı kolaylaştırır."
+msgstr "Abweichungen von den empfohlenen Kernel-Sicherheitseinstellungen erleichtern Angriffe."
+
+msgid "Kargu'nun kendi durum bildirimi."
+msgstr "Statusmeldung von Kargu selbst."
+
+msgid "Bu davranış bilinen saldırı tekniklerine benziyor."
+msgstr "Dieses Verhalten ähnelt bekannten Angriffstechniken."
+
+msgid "çekirdek adreslerini gizler (KASLR atlatmayı zorlaştırır)"
+msgstr "verbirgt Kerneladressen (erschwert das Umgehen von KASLR)"
+
+msgid "dmesg'i yalnız root okur"
+msgstr "nur Root darf dmesg lesen"
+
+msgid "ayrıcalıksız eBPF kapalı (çok sayıda çekirdek açığının giriş yolu)"
+msgstr "eBPF ohne Rechte aus (Einfallstor vieler Kernellücken)"
+
+msgid "BPF JIT sertleştirme (JIT spraying)"
+msgstr "BPF-JIT-Härtung (JIT-Spraying)"
+
+msgid "süreçler yalnız kendi çocuklarını ptrace edebilir"
+msgstr "Prozesse dürfen nur eigene Kindprozesse per ptrace verfolgen"
+
+msgid "perf olaylarını ayrıcalıksızlara kapatır"
+msgstr "sperrt perf-Ereignisse für Benutzer ohne Rechte"
+
+msgid "çalışırken başka çekirdek yüklenemez (yeniden başlatana dek geri alınamaz)"
+msgstr "im laufenden Betrieb lässt sich kein anderer Kernel laden (bis zum Neustart nicht umkehrbar)"
+
+msgid "tty hat disiplini modüllerinin otomatik yüklenmesini kapatır"
+msgstr "schaltet das automatische Laden von TTY-Line-Discipline-Modulen ab"
+
+msgid "yapışkan dizinlerde sembolik bağ saldırılarına karşı"
+msgstr "gegen Symlink-Angriffe in Sticky-Verzeichnissen"
+
+msgid "sabit bağ saldırılarına karşı"
+msgstr "gegen Hardlink-Angriffe"
+
+msgid "/tmp FIFO saldırılarına karşı"
+msgstr "gegen FIFO-Angriffe in /tmp"
+
+msgid "/tmp dosya ele geçirme saldırılarına karşı"
+msgstr "gegen Dateiübernahme in /tmp"
+
+msgid "setuid programlar bellek dökümü bırakmaz"
+msgstr "setuid-Programme hinterlassen kein Speicherabbild"
+
+msgid "SYN taşkınına karşı"
+msgstr "gegen SYN-Fluten"
+
+msgid "sahte kaynak adresli paketleri düşürür"
+msgstr "verwirft Pakete mit gefälschter Quelladresse"
+
+msgid "ICMP yönlendirmeleriyle trafik saptırmaya karşı"
+msgstr "gegen Umleitung des Datenverkehrs per ICMP"
+
+msgid "ICMP yönlendirmeleri (yeni arayüzler)"
+msgstr "ICMP-Umleitungen (neue Schnittstellen)"
+
+msgid "IPv6 ICMP yönlendirmeleri"
+msgstr "IPv6-ICMP-Umleitungen"
+
+msgid "yönlendirici değilse ICMP yönlendirmesi göndermez"
+msgstr "sendet keine ICMP-Umleitungen, wenn kein Router"
+
+msgid "kaynak yönlendirmeli paketleri reddeder"
+msgstr "weist quellgeroutete Pakete ab"
+
+msgid "smurf saldırılarına karşı"
+msgstr "gegen Smurf-Angriffe"
+
+msgid "olanaksız adresli paketleri günlüğe yazar"
+msgstr "protokolliert Pakete mit unmöglichen Adressen"
+
+msgid "{} sertlik ayarı önerilenin altında"
+msgstr "{} Härtungseinstellungen liegen unter der Empfehlung"
+
+msgid "Çekirdek modülü yüklendi: {}"
+msgstr "Kernelmodul geladen: {}"
+
+msgid "Kargu dosyası değişti: {}"
+msgstr "Kargu-Datei geändert: {}"
+
+msgid "Süreç izleme başlatılamadı: {}"
+msgstr "Prozessüberwachung konnte nicht gestartet werden: {}"
+
+msgid "Süreç olayları taştı; çalışan süreçler yeniden taranıyor"
+msgstr "Prozessereignisse übergelaufen; laufende Prozesse werden neu gescannt"
+
+msgid "dinamik bağlayıcıyla"
+msgstr "über den dynamischen Linker"
+
+msgid "{} — {} çalıştırma durduruldu"
+msgstr "{} — Ausführung von {} gestoppt"
+
+msgid "{} çalıştırıldı"
+msgstr "{} ausgeführt"
+
+msgid "{} (dönemsel taramada bulundu)"
+msgstr "{} (bei periodischem Scan gefunden)"
+
+msgid "izleme sınırına ulaşıldı"
+msgstr "Überwachungsgrenze erreicht"
+
+msgid "çekirdek inotify sınırı (fs.inotify.max_user_watches) doldu"
+msgstr "Kernel-inotify-Grenze (fs.inotify.max_user_watches) erreicht"
+
+msgid "Bazı dizinler izlenemiyor: {}"
+msgstr "Einige Ordner können nicht überwacht werden: {}"
+
+msgid "İndirilenler"
+msgstr "Downloads"
+
+msgid "Dosya izleme başlatılamadı"
+msgstr "Dateiüberwachung konnte nicht gestartet werden"
+
+msgid "Dosya olayları taştı; izlenen dizinler yeniden taranıyor"
+msgstr "Dateiereignisse übergelaufen; überwachte Ordner werden neu gescannt"
+
+msgid "İzlenen dizin kayboldu: {} (yeniden oluşursa izlenir)"
+msgstr "Überwachter Ordner verschwunden: {} (wird überwacht, sobald er wieder existiert)"
+
+msgid "/etc/ld.so.preload değişti"
+msgstr "/etc/ld.so.preload geändert"
+
+msgid "tarayıcı"
+msgstr "Browser"
+
+msgid "{} eklentisi {}: {}"
+msgstr "{}-Erweiterung {}: {}"
+
+msgid "{} oluştu"
+msgstr "{} erstellt"
+
+msgid "adsız USB cihazı"
+msgstr "Unbenanntes USB-Gerät"
+
+msgid "ses"
+msgstr "Audio"
+
+msgid "iletişim (CDC)"
+msgstr "Kommunikation (CDC)"
+
+msgid "HID (klavye/fare)"
+msgstr "HID (Tastatur/Maus)"
+
+msgid "görüntü"
+msgstr "Bild"
+
+msgid "yazıcı"
+msgstr "Drucker"
+
+msgid "yığın depolama"
+msgstr "Massenspeicher"
+
+msgid "akıllı kart"
+msgstr "Smartcard"
+
+msgid "video"
+msgstr "Video"
+
+msgid "kablosuz denetleyici"
+msgstr "Drahtlos-Controller"
+
+msgid "çok amaçlı"
+msgstr "Mehrzweck"
+
+msgid "uygulamaya özel"
+msgstr "anwendungsspezifisch"
+
+msgid "üreticiye özel"
+msgstr "herstellerspezifisch"
+
+msgid "diğer"
+msgstr "sonstige"
+
+msgid "Cihaz izleme başlatılamadı: {}"
+msgstr "Geräteüberwachung konnte nicht gestartet werden: {}"
+
+msgid "{} (Kargu başlamadan önce takılmış)"
+msgstr "{} (vor dem Start von Kargu angeschlossen)"
+
+msgid "{} çıkarıldı"
+msgstr "{} entpackt"
+
+msgid "USB cihazı"
+msgstr "USB-Gerät"
+
+msgid "Yeni ağ arayüzü: {}"
+msgstr "Neue Netzwerkschnittstelle: {}"
+
+msgid "ağ arayüzü {}"
+msgstr "Netzwerkschnittstelle {}"
+
+msgid "Yeni {} cihazı"
+msgstr "Neues Gerät: {}"
+
+msgid "{} takıldı"
+msgstr "{} angeschlossen"
+
+msgid "ilk açılışta takılı: {}"
+msgstr "beim ersten Start angeschlossen: {}"
+
+msgid "engelle politikasına geçerken takılı: {}"
+msgstr "beim Wechsel zur Richtlinie „Blockieren“ angeschlossen: {}"
+
+msgid "{} {} portunu dinlemeye açtı"
+msgstr "{} hat Port {} zum Lauschen geöffnet"
+
+msgid "{} girdi/çıktısı {} adresine bağlı"
+msgstr "Ein-/Ausgabe von {} ist mit {} verbunden"
+
+msgid "{} doğrudan {} DNS sunucusuna soruyor"
+msgstr "{} fragt direkt den DNS-Server {}"
+
+msgid "Giden trafik {} (ortalama {})"
+msgstr "Ausgehender Datenverkehr {} (Durchschnitt {})"
+
+msgid "Çalıştırma denetimi başlatılamadı (engelle politikası etkisiz): {}"
+msgstr "Ausführungskontrolle konnte nicht gestartet werden (Richtlinie „Blockieren“ unwirksam): {}"
+
+msgid "Çalıştırma denetimi hiçbir dosya sistemine kurulamadı"
+msgstr "Ausführungskontrolle konnte auf keinem Dateisystem eingerichtet werden"
+
+msgid "Çalıştırma denetimi {} dosya sisteminde etkin ({} süperblok, {} bağlama işareti)"
+msgstr "Ausführungskontrolle auf {} Dateisystemen aktiv ({} Superblocks, {} Mount-Markierungen)"
+
+msgid "Çalıştırma denetimi şu yerlerde yalnız Kargu'nun kendi bağlama ad alanında etkili olabilir: {}"
+msgstr "Die Ausführungskontrolle wirkt hier möglicherweise nur im eigenen Mount-Namensraum von Kargu: {}"
+
+msgid "{} çalıştırılması engellendi"
+msgstr "Ausführung von {} blockiert"
+
+msgid "izin listesine eklendi: {}"
+msgstr "zur Zulassungsliste hinzugefügt: {}"
+
+msgid "sysctl uygulamak için: sudo kargu sertlestir"
+msgstr "Zum Anwenden der sysctl-Werte: sudo kargu sertlestir"
+
+msgid "'incele' elle yapılır"
+msgstr "'incele' erfolgt von Hand"
+
+msgid "başlangıç sayı olmalı"
+msgstr "Startwert muss eine Zahl sein"
+
+msgid "pid sayı olmalı"
+msgstr "PID muss eine Zahl sein"
+
+msgid "bu süreç sonlandırılamaz"
+msgstr "dieser Prozess kann nicht beendet werden"
+
+msgid "süreç yok"
+msgstr "Prozess existiert nicht"
+
+msgid "süreç değişmiş: PID artık başka bir sürece ait; sonlandırılmadı"
+msgstr "Prozess hat sich geändert: Die PID gehört jetzt einem anderen Prozess; nicht beendet"
+
+msgid "systemd sonlandırılamaz"
+msgstr "systemd kann nicht beendet werden"
+
+msgid "{} (PID {}) sonlandırıldı"
+msgstr "{} (PID {}) beendet"
+
+msgid "{} (PID {}) zorla sonlandırıldı (SIGKILL)"
+msgstr "{} (PID {}) zwangsweise beendet (SIGKILL)"
+
+msgid "geçersiz USB veri yolu kimliği"
+msgstr "ungültige USB-Bus-ID"
+
+msgid "bu portta USB cihazı yok"
+msgstr "an diesem Anschluss ist kein USB-Gerät"
+
+msgid "{} portundaki cihaz değişmiş ({}, {}); olaydaki cihaz değil, işlem yapılmadı"
+msgstr "Gerät an Anschluss {} hat gewechselt ({}, {}); nicht das Gerät aus dem Ereignis, nichts unternommen"
+
+msgid "etkinleştirildi"
+msgstr "aktiviert"
+
+msgid "devre dışı bırakıldı"
+msgstr "deaktiviert"
+
+msgid "yalnız /tmp, /var/tmp, /dev/shm, /run/user, /run/lock ve /home altındaki dosyalar karantinaya alınır (mutlak, '..' içermeyen yol)"
+msgstr "nur Dateien unter /tmp, /var/tmp, /dev/shm, /run/user, /run/lock und /home kommen in Quarantäne (absoluter Pfad ohne '..')"
+
+msgid "dosyanın birden çok sabit bağı var; elle inceleyin"
+msgstr "Datei hat mehrere Hardlinks; bitte von Hand prüfen"
+
+msgid "dosya işlem sırasında değişti; karantina iptal edildi"
+msgstr "Datei hat sich währenddessen geändert; Quarantäne abgebrochen"
+
+msgid "{} silinemedi: {}"
+msgstr "{} konnte nicht gelöscht werden: {}"
+
+msgid "yüksek"
+msgstr "hoch"
+
+msgid "yetki yok: '{}' grubuna katılın"
+msgstr "keine Berechtigung: der Gruppe '{}' beitreten"
+
+msgid "geçersiz JSON"
+msgstr "ungültiges JSON"
+
+msgid "#{} son {} olay arasında yok"
+msgstr "#{} ist nicht unter den letzten {} Ereignissen"
+
+msgid "bu işlem için root ya da '{}' grubu gerekli"
+msgstr "hierfür ist root oder die Gruppe '{}' erforderlich"
+
+msgid "{} ayar uygulandı, /etc/sysctl.d/99-kargu.conf yazıldı"
+msgstr "{} Einstellungen angewendet, /etc/sysctl.d/99-kargu.conf geschrieben"
+
+msgid "YZ kapalı (yz_etkin = hayir)"
+msgstr "KI ist aus (yz_etkin = hayir)"
+
+msgid "#{} bulunamadı"
+msgstr "#{} nicht gefunden"
+
+msgid "#{} YZ'ye soruldu; yanıt olay akışında güncelleme olarak gelir"
+msgstr "#{} an die KI gestellt; die Antwort erscheint als Aktualisierung im Ereignisstrom"
+
+msgid "analiz hattı hazır değil"
+msgstr "Analysekette nicht bereit"
+
+msgid "{} = {} kaydedildi; Kargu yeniden başlıyor"
+msgstr "{} = {} gespeichert; Kargu startet neu"
+
+msgid "uzak_abone yalnız root (Uzak Yönetim ajanı) içindir"
+msgstr "uzak_abone ist nur für root (Agent der Fernverwaltung)"
+
+msgid "Kargu bağımsız çalışıyor (calisma_kipi = bagimsiz); olaylar makineden çıkmaz"
+msgstr "Kargu läuft eigenständig (calisma_kipi = bagimsiz); Ereignisse verlassen den Rechner nicht"
+
+msgid "merkeze olay akışı başladı"
+msgstr "Ereignisstrom zur Zentrale gestartet"
+
+msgid "olay akışı başladı"
+msgstr "Ereignisstrom gestartet"
+
+msgid "eylem için root ya da '{}' grubu gerekli"
+msgstr "für die Aktion ist root oder die Gruppe '{}' erforderlich"
+
+msgid "bilinmeyen eylem"
+msgstr "unbekannte Aktion"
+
+msgid "Kargu bağımsız çalışıyor; sunucu eylem isteyemez"
+msgstr "Kargu läuft eigenständig; der Server kann keine Aktion anfordern"
+
+msgid "bu makinenin yerel ayarı (uzak_eylem = {}) sunucunun '{}' istemesine izin vermiyor"
+msgstr "die lokale Einstellung dieses Rechners (uzak_eylem = {}) erlaubt dem Server '{}' nicht"
+
+msgid "'{}' grubundasınız ama soket erişimi reddedildi; soket izinlerini denetleyin."
+msgstr "Sie sind in der Gruppe '{}', aber der Socket-Zugriff wurde verweigert; prüfen Sie die Socket-Rechte."
+
+msgid "'{}' grubuna eklendiniz ama bu oturum eklemeden önce açıldı. Oturumu kapatıp yeniden açın."
+msgstr "Sie wurden zur Gruppe '{}' hinzugefügt, aber diese Sitzung begann vorher. Melden Sie sich ab und wieder an."
+
+msgid "'{}' grubunda değilsiniz: sudo gpasswd -a {} {}, ardından oturumu kapatıp açın."
+msgstr "Sie sind nicht in der Gruppe '{}': sudo gpasswd -a {} {}, danach ab- und wieder anmelden."
+
+msgid "erişim reddedildi — {}"
+msgstr "Zugriff verweigert — {}"
+
+msgid "{}: {} — kargud çalışmıyor olabilir (sudo systemctl status kargud)"
+msgstr "{}: {} — kargud läuft möglicherweise nicht (sudo systemctl status kargud)"
+
+msgid "yanıt: {}"
+msgstr "Antwort: {}"
+
+msgid "izin listesinde yok: {} {}"
+msgstr "nicht in der Zulassungsliste: {} {}"
+
+msgid "izin listesinden çıkarıldı: {} {}"
+msgstr "aus der Zulassungsliste entfernt: {} {}"
+
+msgid "geçersiz ad"
+msgstr "ungültiger Name"
+
+msgid "kaynak yolu kaydı yok"
+msgstr "kein Quellpfad verzeichnet"
+
+msgid "kaynak yolu izinli alanda değil"
+msgstr "Quellpfad liegt nicht im erlaubten Bereich"
+
+msgid "{} zaten var; önce onu taşıyın"
+msgstr "{} existiert bereits; verschieben Sie es zuerst"
+
+msgid "geri yüklendi (çalıştırma izni kaldırıldı): {}"
+msgstr "wiederhergestellt (Ausführungsrecht entfernt): {}"
+
+msgid "kalıcı olarak silindi: {}"
+msgstr "endgültig gelöscht: {}"
+
+msgid "'{}' panelden değiştirilemez"
+msgstr "'{}' kann nicht im Panel geändert werden"
+
+msgid "geçersiz değer"
+msgstr "ungültiger Wert"
+
+msgid "KURULU"
+msgstr "VERBUNDEN"
+
+msgid "SYN_GÖNDERİLDİ"
+msgstr "SYN_GESENDET"
+
+msgid "DİNLİYOR"
+msgstr "LAUSCHT"
+
+msgid "AÇIK"
+msgstr "OFFEN"
+
+msgid "BAĞLI"
+msgstr "GEBUNDEN"
+
+msgid "DİĞER"
+msgstr "SONSTIGE"
+
+msgid "devre açık (YZ geçici olarak atlanıyor)"
+msgstr "Sicherung ausgelöst (KI wird vorübergehend übersprungen)"
+
+msgid "bağlanılamadı: {}"
+msgstr "keine Verbindung: {}"
+
+msgid "zaman aşımı"
+msgstr "Zeitüberschreitung"
+
+msgid "geçersiz yanıt: {}"
+msgstr "ungültige Antwort: {}"
+
+msgid "adres çözülemedi"
+msgstr "Adresse nicht auflösbar"
+
+msgid "{} adresindeki dinleyici beklenen YZ servisine ait değil (sahip uid {})"
+msgstr "der Dienst unter {} gehört nicht zum erwarteten KI-Dienst (Besitzer-UID {})"
+
+msgid "yanıt çok büyük"
+msgstr "Antwort zu groß"
+
+msgid "HTTP başlığı eksik"
+msgstr "HTTP-Header fehlt"
+
+msgid "durum satırı"
+msgstr "Statuszeile"
+
+msgid "içerik JSON değil: {}"
+msgstr "Inhalt ist kein JSON: {}"
+
+msgid "{} (YZ notu, daha düşük risk gördü: {})"
+msgstr "{} (KI-Hinweis, sieht geringeres Risiko: {})"
+
+msgid "KRİTİK"
+msgstr "KRITISCH"
+
+msgid "YÜKSEK"
+msgstr "HOCH"
+
+msgid "ORTA"
+msgstr "MITTEL"
+
+msgid "DÜŞÜK"
+msgstr "NIEDRIG"
+
+msgid "BİLGİ"
+msgstr "INFO"
+
+msgid "Koruma Kalkanı"
+msgstr "Schutzschild"
+
+msgid "Tehditler, ağ, cihazlar ve yapay zekâ açıklamaları"
+msgstr "Bedrohungen, Netzwerk, Geräte und KI-Erklärungen"

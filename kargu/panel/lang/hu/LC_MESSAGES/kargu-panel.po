@@ -1,0 +1,1341 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: hu\n"
+
+msgid "YZ"
+msgstr "MI"
+
+msgid "Kargu"
+msgstr "Kargu"
+
+msgid "Kargu servisine bağlanılıyor…"
+msgstr "Csatlakozás a Kargu szolgáltatáshoz…"
+
+msgid "Onayla"
+msgstr "Megerősítés"
+
+msgid "Genel bakış"
+msgstr "Áttekintés"
+
+msgid "Olaylar"
+msgstr "Események"
+
+msgid "Ağ"
+msgstr "Hálózat"
+
+msgid "Cihazlar"
+msgstr "Eszközök"
+
+msgid "İzinler"
+msgstr "Engedélyek"
+
+msgid "Karantina"
+msgstr "Karantén"
+
+msgid "Ayarlar"
+msgstr "Beállítások"
+
+msgid "Hakkında"
+msgstr "Névjegy"
+
+msgid "Güvende"
+msgstr "Biztonságos"
+
+msgid "Dikkat"
+msgstr "Figyelem"
+
+msgid "Tehdit"
+msgstr "Fenyegetés"
+
+msgid "Bağlantı yok"
+msgstr "Nincs kapcsolat"
+
+msgid "Yönetici yetkisi"
+msgstr "Rendszergazdai jog"
+
+msgid "Yalnız izleme yetkisi"
+msgstr "Csak megtekintés"
+
+msgid "Servis bağlantısı yok"
+msgstr "Nincs kapcsolat a szolgáltatással"
+
+msgid "Olayları incele"
+msgstr "Események megtekintése"
+
+msgid "SON 24 SAAT"
+msgstr "UTOLSÓ 24 ÓRA"
+
+msgid "Kritik"
+msgstr "Kritikus"
+
+msgid "Yüksek"
+msgstr "Magas"
+
+msgid "Orta"
+msgstr "Közepes"
+
+msgid "Birleştirilen tekrar"
+msgstr "Összevont ismétlések"
+
+msgid "MERKEZÎ YÖNETİM"
+msgstr "KÖZPONTI KEZELÉS"
+
+msgid "Olayları Uzak Yönetim sunucusuna gönder"
+msgstr "Események küldése a Távoli kezelés kiszolgálójára"
+
+msgid "Sunucu koruyucu eylem yapabilsin"
+msgstr "A kiszolgáló védelmi műveletet végezhet"
+
+msgid "Açıkken sunucu yöneticisi bu makinede süreci sonlandırabilir, USB cihazını engelleyebilir ve dosyayı karantinaya alabilir. İzin veren eylemler (cihaza izin, izin listesi) yalnız kargu.conf'ta 'uzak_eylem = hepsi' ile açılır."
+msgstr "Bekapcsolva a kiszolgáló rendszergazdája ezen a gépen folyamatokat állíthat le, USB-eszközöket tilthat le és fájlokat tehet karanténba. Az engedélyező műveletek (eszköz, engedélyezési lista) csak 'uzak_eylem = hepsi' esetén élnek a kargu.conf fájlban."
+
+msgid "YAPAY ZEKÂ"
+msgstr "MESTERSÉGES INTELLIGENCIA"
+
+msgid "SİSTEM SERTLİĞİ"
+msgstr "RENDSZER MEGERŐSÍTÉSE"
+
+msgid "önerilen çekirdek ayarı uygun"
+msgstr "ajánlott rendszermag-beállítás rendben"
+
+msgid "Sertleştir"
+msgstr "Megerősítés"
+
+msgid "Ayrıntı"
+msgstr "Részletek"
+
+msgid "SON ÖNEMLİ OLAYLAR"
+msgstr "LEGUTÓBBI FONTOS ESEMÉNYEK"
+
+msgid "Yüksek ya da kritik önemde olay yok."
+msgstr "Nincs magas vagy kritikus szintű esemény."
+
+msgid "Ara: süreç, dosya, IP…"
+msgstr "Keresés: folyamat, fájl, IP…"
+
+msgid "Tümü"
+msgstr "Mind"
+
+msgid "Önemli"
+msgstr "Fontos"
+
+msgid "Cihaz"
+msgstr "Eszköz"
+
+msgid "Süreç"
+msgstr "Folyamat"
+
+msgid "Dosya"
+msgstr "Fájl"
+
+msgid "Sistem"
+msgstr "Rendszer"
+
+msgid "Bu süzgeçte olay yok."
+msgstr "Ehhez a szűrőhöz nincs esemény."
+
+msgid "← Liste"
+msgstr "← Lista"
+
+msgid "NE OLDU?"
+msgstr "MI TÖRTÉNT?"
+
+msgid "NEDEN ÖNEMLİ?"
+msgstr "MIÉRT FONTOS?"
+
+msgid "NE YAPABİLİRSİNİZ?"
+msgstr "MIT TEHET?"
+
+msgid "Eylemler için yönetici ('{}') grubunda olmanız gerekir."
+msgstr "A műveletekhez a rendszergazda ('{}') csoportban kell lennie."
+
+msgid "YZ'ye yeniden sor"
+msgstr "MI kérdezése újra"
+
+msgid "YZ'ye sor"
+msgstr "MI kérdezése"
+
+msgid "TEKNİK AYRINTI"
+msgstr "MŰSZAKI RÉSZLETEK"
+
+msgid "Açık portlar ve bağlantılar"
+msgstr "Nyitott portok és kapcsolatok"
+
+msgid "Bağlantılar"
+msgstr "Kapcsolatok"
+
+msgid "Ara: port, süreç…"
+msgstr "Keresés: port, folyamat…"
+
+msgid "PROTO"
+msgstr "PROTO"
+
+msgid "YEREL"
+msgstr "HELYI"
+
+msgid "UZAK"
+msgstr "TÁVOLI"
+
+msgid "SÜREÇ"
+msgstr "FOLYAMAT"
+
+msgid "KULLANICI"
+msgstr "FELHASZNÁLÓ"
+
+msgid "  (PID {})"
+msgstr "  (PID {})"
+
+msgid "Sonlandır"
+msgstr "Leállítás"
+
+msgid "USB cihazları"
+msgstr "USB-eszközök"
+
+msgid "Politika: izin listesinde olmayan yeni cihazlar engellenir."
+msgstr "Házirend: az engedélyezési listán nem szereplő új eszközök letiltva."
+
+msgid "Politika: yeni cihazlar için uyarılır, engellenmez. Ayarlar'dan değiştirebilirsiniz."
+msgstr "Házirend: az új eszközökről figyelmeztetés jön, tiltás nem. A Beállításokban módosítható."
+
+msgid "Takılı USB cihazı yok."
+msgstr "Nincs csatlakoztatott USB-eszköz."
+
+msgid "Engelli"
+msgstr "Letiltva"
+
+msgid "Güvenilir"
+msgstr "Megbízható"
+
+msgid "Tanınmıyor"
+msgstr "Ismeretlen"
+
+msgid "{} · veri yolu {} · {}"
+msgstr "{} · busz {} · {}"
+
+msgid "Güven"
+msgstr "Megbízom benne"
+
+msgid "Etkinleştir"
+msgstr "Engedélyezés"
+
+msgid "Engelle"
+msgstr "Tiltás"
+
+msgid "İzin listesi"
+msgstr "Engedélyezési lista"
+
+msgid "Buradaki cihaz, süreç, port ve dosyalar için uyarı verilmez; engelle politikasında izin verilir."
+msgstr "Az itt szereplő eszközökről, folyamatokról, portokról és fájlokról nem jön figyelmeztetés; a tiltó házirend átengedi őket."
+
+msgid "vid:pid:seri  (ör. 046d:c52b:*)"
+msgstr "vid:pid:sorozat  (pl. 046d:c52b:*)"
+
+msgid "sha256 özeti (64 karakter)"
+msgstr "sha256-kivonat (64 karakter)"
+
+msgid "Ekle"
+msgstr "Hozzáadás"
+
+msgid "Kaldır"
+msgstr "Eltávolítás"
+
+msgid "Karantinadaki dosyalar çalıştırılamaz ve okunamaz. Geri yüklenen dosyanın çalıştırma izni kaldırılır."
+msgstr "A karanténban lévő fájlok nem futtathatók és nem olvashatók. A visszaállított fájl elveszíti a futtatási jogát."
+
+msgid "Karantina boş."
+msgstr "A karantén üres."
+
+msgid "Geri yükle"
+msgstr "Visszaállítás"
+
+msgid "Kalıcı sil"
+msgstr "Végleges törlés"
+
+msgid "Ayarları değiştirmek için yönetici ('{}') grubunda olmanız gerekir."
+msgstr "A beállítások módosításához a rendszergazda ('{}') csoportban kell lennie."
+
+msgid "KORUMA POLİTİKASI"
+msgstr "VÉDELMI HÁZIREND"
+
+msgid "Tanınmayan USB cihazlarını engelle"
+msgstr "Ismeretlen USB-eszközök tiltása"
+
+msgid "Açıkken izin listesinde olmayan yeni cihaz (klavye taklidi yapan BadUSB dahil) yetkisiz kalır; Cihazlar sayfasından etkinleştirebilirsiniz."
+msgstr "Bekapcsolva az engedélyezési listán nem szereplő új eszköz (a billentyűzetnek álcázott BadUSB is) jogosulatlan marad; az Eszközök oldalon engedélyezheti."
+
+msgid "Geçici dizinlerden çalıştırmayı engelle"
+msgstr "Futtatás tiltása ideiglenes mappákból"
+
+msgid "/tmp, /dev/shm ve İndirilenler'deki programlar ile ters kabuk / curl|sh içeren betikler çalıştırılamaz. Güvendiğiniz dosyaya izin listesinden izin verin."
+msgstr "A /tmp, a /dev/shm és a Letöltések programjai, valamint a fordított héjat / curl|sh-t tartalmazó parancsfájlok nem futtathatók. A megbízható fájlt az engedélyezési listán engedélyezze."
+
+msgid "Olayları yerel YZ ile açıkla (Ollama)"
+msgstr "Események magyarázata helyi MI-vel (Ollama)"
+
+msgid "Model"
+msgstr "Modell"
+
+msgid "Kaydet"
+msgstr "Mentés"
+
+msgid "YZ yanıt vermezse ya da süre dolarsa kural motoru kesintisiz çalışır. Telemetri bu makineden çıkmaz."
+msgstr "Ha az MI nem válaszol, vagy lejár az idő, a szabálymotor megszakítás nélkül dolgozik. A telemetria nem hagyja el ezt a gépet."
+
+msgid "{} / {} ayar uygun"
+msgstr "{} / {} beállítás rendben"
+
+msgid "Önerilen profili uygula"
+msgstr "Ajánlott profil alkalmazása"
+
+msgid "GÖRÜNÜM"
+msgstr "MEGJELENÉS"
+
+msgid "Koyu mod (tüm masaüstü)"
+msgstr "Sötét mód (teljes asztal)"
+
+msgid "Dil"
+msgstr "Nyelv"
+
+msgid "Değiştir"
+msgstr "Módosítás"
+
+msgid "Koruma kalkanı · saldırı tespit sistemi (HIDS)"
+msgstr "Védőpajzs · behatolásérzékelő rendszer (HIDS)"
+
+msgid "SÜRÜM"
+msgstr "VERZIÓ"
+
+msgid "Panel"
+msgstr "Panel"
+
+msgid "Servis (kargud)"
+msgstr "Szolgáltatás (kargud)"
+
+msgid "bağlantı yok"
+msgstr "nincs kapcsolat"
+
+msgid "Çalışma kipi"
+msgstr "Működési mód"
+
+msgid "Yapay zekâ"
+msgstr "Mesterséges intelligencia"
+
+msgid "açık · {}"
+msgstr "be · {}"
+
+msgid "kapalı (kural motoru)"
+msgstr "ki (szabálymotor)"
+
+msgid "NE YAPAR"
+msgstr "MIT CSINÁL"
+
+msgid "Kargu bu bilgisayarı sürekli izler ve şüpheli davranışları anında bildirir:"
+msgstr "A Kargu folyamatosan figyeli ezt a számítógépet, és azonnal jelzi a gyanús viselkedést:"
+
+msgid "Geçici dizinlerden çalıştırılan programlar, curl | sh ve ters kabuk girişimleri"
+msgstr "Ideiglenes mappákból futtatott programok, curl | sh és fordított héj kísérletek"
+
+msgid "ptrace ile süreç enjeksiyonu, LD_PRELOAD ve çekirdek modülü yükleme"
+msgstr "Folyamatba fecskendezés ptrace-szel, LD_PRELOAD és rendszermag-modulok betöltése"
+
+msgid "Yeni dinleyen portlar, yeni dış bağlantılar ve ani trafik sıçramaları"
+msgstr "Új figyelő portok, új külső kapcsolatok és hirtelen forgalmi ugrások"
+
+msgid "Takılan USB cihazları (BadUSB dahil) ve izin listesi"
+msgstr "Csatlakoztatott USB-eszközök (BadUSB is) és az engedélyezési lista"
+
+msgid "Çekirdek güvenlik (sysctl) ayarlarındaki zayıflıklar"
+msgstr "A rendszermag biztonsági (sysctl) beállításainak gyengeségei"
+
+msgid "Her olay önem derecesiyle birlikte Türkçe açıklanır ve önerilen adımlar (süreci sonlandır, karantinaya al, izin ver) tek tıkla uygulanabilir."
+msgstr "Minden eseményt közérthetően, a súlyosságával együtt magyaráz el, a javasolt lépések (folyamat leállítása, karantén, engedélyezés) egy érintéssel végrehajthatók."
+
+msgid "GİZLİLİK"
+msgstr "ADATVÉDELEM"
+
+msgid "Olaylar bu makinede tutulur ve okulun Uzak Yönetim sunucusuna da gönderilir."
+msgstr "Az események ezen a gépen maradnak, és az iskola Távoli kezelés kiszolgálójára is elküldi őket."
+
+msgid "Olaylar yalnızca bu makinede tutulur; hiçbir veri dışarı gönderilmez."
+msgstr "Az események csak ezen a gépen maradnak; semmilyen adat nem megy ki."
+
+msgid "Yapay zekâ açıklamaları yerel Ollama ile üretilir; YZ yoksa kural motoru kesintisiz çalışır."
+msgstr "Az MI magyarázatait a helyi Ollama készíti; MI nélkül a szabálymotor megszakítás nélkül dolgozik."
+
+msgid "BELGELER VE LİSANS"
+msgstr "DOKUMENTUMOK ÉS LICENC"
+
+msgid "Geliştiren: Anadolu Panteri · anadolupanteri.org.tr"
+msgstr "Fejlesztő: Anadolu Panteri · anadolupanteri.org.tr"
+
+msgid "Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri altında dağıtılır."
+msgstr "Szabad szoftver, a GNU GPL 3.0 vagy újabb feltételei szerint."
+
+msgid "Kullanım kılavuzunu aç"
+msgstr "Használati útmutató megnyitása"
+
+msgid "Vazgeç"
+msgstr "Mégse"
+
+msgid "Kargu'ya erişim izni yok"
+msgstr "Nincs hozzáférési joga a Karguhoz"
+
+msgid "Kargu servisine ulaşılamıyor"
+msgstr "A Kargu szolgáltatás nem érhető el"
+
+msgid "Süreci sonlandır"
+msgstr "Folyamat leállítása"
+
+msgid "Cihazı engelle"
+msgstr "Eszköz letiltása"
+
+msgid "Cihazı etkinleştir"
+msgstr "Eszköz engedélyezése"
+
+msgid "Karantinaya al"
+msgstr "Karanténba"
+
+msgid "İzin listesine ekle"
+msgstr "Hozzáadás az engedélyezettekhez"
+
+msgid "Önerilen sertliği uygula"
+msgstr "Ajánlott megerősítés alkalmazása"
+
+msgid "tür: {}\nözne: {}\nişaretler: {}\n\n{}"
+msgstr "típus: {}\ntárgy: {}\njelek: {}\n\n{}"
+
+msgid "YZ açıklaması ({}, {} ms)"
+msgstr "MI-magyarázat ({}, {} ms)"
+
+msgid "Kural motoru"
+msgstr "Szabálymotor"
+
+msgid "Son 24 saatte {} kritik olay"
+msgstr "{} kritikus esemény az utolsó 24 órában"
+
+msgid "Son 24 saatte {} önemli olay"
+msgstr "{} fontos esemény az utolsó 24 órában"
+
+msgid "Bilgisayarınız korunuyor"
+msgstr "A számítógépe védett"
+
+msgid "{} gün {} saat"
+msgstr "{} nap {} óra"
+
+msgid "{} saat {} dk"
+msgstr "{} óra {} perc"
+
+msgid "engelle"
+msgstr "letilt"
+
+msgid "uyar"
+msgstr "figyelmeztet"
+
+msgid "Kargu {} · {} çalışıyor · USB: {} · çalıştırma: {}"
+msgstr "Kargu {} · működik: {} · USB: {} · futtatás: {}"
+
+msgid "Uzak Yönetim'e bağlı"
+msgstr "csatlakozva a Távoli kezeléshez"
+
+msgid "bağımsız (yalnız bu makine)"
+msgstr "önálló (csak ez a gép)"
+
+msgid "Kapalı: Kargu yalnız bu makinede çalışır, hiçbir olay makineden çıkmaz."
+msgstr "Kikapcsolva: a Kargu csak ezen a gépen dolgozik, egy esemény sem hagyja el."
+
+msgid "Olaylar bu makinenin kayıtlı olduğu Uzak Yönetim sunucusuna iletiliyor."
+msgstr "Az események arra a Távoli kezelés kiszolgálóra mennek, ahová ez a gép regisztrálva van."
+
+msgid "Açık ama iletilmiyor: makine Uzak Yönetim'e kayıtlı ve uzakyonetim-ajan servisi çalışıyor olmalı."
+msgstr "Bekapcsolva, de nem továbbít: a gépnek regisztrálva kell lennie a Távoli kezelésben, és az uzakyonetim-ajan szolgáltatásnak futnia kell."
+
+msgid "Şu an yanıt vermiyor ({}); kural motoru çalışıyor."
+msgstr "Most nem válaszol ({}); a szabálymotor dolgozik."
+
+msgid "{} olay açıklandı."
+msgstr "{} esemény elmagyarázva."
+
+msgid "Hazır; önemli olaylar Türkçe açıklanacak."
+msgstr "Kész; a fontos események magyarázatot kapnak."
+
+msgid "Kapalı"
+msgstr "Kikapcsolva"
+
+msgid "Olaylar yalnız kural motoruyla değerlendiriliyor."
+msgstr "Az eseményeket csak a szabálymotor értékeli."
+
+msgid "Hem klavye hem depolama gibi davranıyor: BadUSB olabilir."
+msgstr "Billentyűzetként és tárolóként is viselkedik: BadUSB lehet."
+
+msgid "Ağ adaptörü: trafik bu cihaz üzerinden çıkabilir."
+msgstr "Hálózati adapter: a forgalom ezen az eszközön át mehet ki."
+
+msgid "Klavye/fare sınıfı: tanımıyorsanız tuş enjekte edebilir."
+msgstr "Billentyűzet/egér osztály: ha nem ismeri, billentyűleütéseket küldhet be."
+
+msgid "Geçersiz hedef: {}"
+msgstr "Érvénytelen cél: {}"
+
+msgid "USB {} portunda artık cihaz yok."
+msgstr "A(z) {} USB-porton már nincs eszköz."
+
+msgid "USB {} portunda artık başka bir cihaz var: {} ({}). Olaydaki cihaz değil; işlem reddedilecek."
+msgstr "A(z) {} USB-porton most másik eszköz van: {} ({}). Nem az eseményben szereplő eszköz; a műveletet elutasítjuk."
+
+msgid "PID {} artık çalışmıyor."
+msgstr "A {} PID már nem fut."
+
+msgid "PID {} artık başka bir sürece ait ({}); olaydaki süreç sona ermiş. İşlem reddedilecek."
+msgstr "A {} PID most másik folyamaté ({}); az eseményben szereplő folyamat véget ért. A műveletet elutasítjuk."
+
+msgid "{} (PID {}, kullanıcı {}) sonlandırılacak. Kaydedilmemiş işi varsa kaybolur; açtığı portlar ve bağlantılar kapanır."
+msgstr "{} (PID {}, felhasználó {}) leáll. A nem mentett munka elvész; a portjai és kapcsolatai lezárulnak."
+
+msgid "Süreç sonlandırılsın mı?"
+msgstr "Leállítja a folyamatot?"
+
+msgid "Dosya karantinaya alınsın mı?"
+msgstr "Karanténba helyezi a fájlt?"
+
+msgid "{}\n\nDosya taşınır ve çalıştırılamaz hale gelir. Karantina sayfasından geri yükleyebilirsiniz."
+msgstr "{}\n\nA fájl átkerül, és nem lesz futtatható. A Karantén oldalon visszaállíthatja."
+
+msgid "Cihaz devre dışı bırakılsın mı?"
+msgstr "Letiltja az eszközt?"
+
+msgid "hemen çalışmayı bırakır."
+msgstr "azonnal leáll."
+
+msgid "Cihaz etkinleştirilsin mi?"
+msgstr "Engedélyezi az eszközt?"
+
+msgid "etkinleştirilecek. Klavye/fare gibi davranan tanımadığınız bir cihaz tuş vuruşu gönderebilir."
+msgstr "engedélyezve lesz. Az ismeretlen, billentyűzetként/egérként viselkedő eszköz billentyűleütéseket küldhet."
+
+msgid "Emin misiniz?"
+msgstr "Biztos benne?"
+
+msgid "USB {} hemen çalışmayı bırakır. Klavyeniz ya da farenizse bu cihazla geri alamazsınız."
+msgstr "A(z) {} USB azonnal leáll. Ha ez a billentyűzete vagy egere, ezzel nem tudja visszavonni."
+
+msgid "İzin kaldırılsın mı?"
+msgstr "Megszünteti az engedélyt?"
+
+msgid "{} {}\n\nBundan sonra bu öğe için yeniden uyarı verilir."
+msgstr "{} {}\n\nEzentúl erről az elemről újra figyelmeztetés jön."
+
+msgid "Dosya geri yüklensin mi?"
+msgstr "Visszaállítja a fájlt?"
+
+msgid "{}\n\nYalnız güvendiğiniz dosyaları geri yükleyin; çalıştırma izni kaldırılmış olarak döner."
+msgstr "{}\n\nCsak megbízható fájlt állítson vissza; futtatási jog nélkül kerül vissza."
+
+msgid "Kalıcı olarak silinsin mi?"
+msgstr "Véglegesen törli?"
+
+msgid "{}\n\nBu işlem geri alınamaz."
+msgstr "{}\n\nEz nem vonható vissza."
+
+msgid "Sil"
+msgstr "Törlés"
+
+msgid "Tanınmayan USB cihazları engellenecek."
+msgstr "Az ismeretlen USB-eszközök le lesznek tiltva."
+
+msgid "Yeni USB cihazları için yalnız uyarılacak."
+msgstr "Az új USB-eszközökről csak figyelmeztetés jön."
+
+msgid "Geçici dizinlerden ve tehlikeli betiklerin çalıştırılması engellenecek."
+msgstr "Az ideiglenes mappákból és a veszélyes parancsfájlok futtatása tiltva lesz."
+
+msgid "Çalıştırmalar için yalnız uyarılacak."
+msgstr "A futtatásokról csak figyelmeztetés jön."
+
+msgid "Önemli olaylar yerel YZ ile açıklanacak."
+msgstr "A fontos eseményeket a helyi MI magyarázza el."
+
+msgid "YZ kapatılacak; yalnız kural motoru çalışacak."
+msgstr "Az MI kikapcsol; csak a szabálymotor dolgozik."
+
+msgid "Olaylar (süreç, dosya ve cihaz adları dahil) bu makinenin kayıtlı olduğu Uzak Yönetim sunucusuna gönderilecek ve orada saklanacak."
+msgstr "Az események (a folyamat-, fájl- és eszköznevekkel együtt) arra a Távoli kezelés kiszolgálóra mennek, ahová ez a gép regisztrálva van, és ott tárolódnak."
+
+msgid "Kargu bağımsız çalışacak; olaylar artık sunucuya gönderilmeyecek."
+msgstr "A Kargu önállóan dolgozik; az események már nem mennek a kiszolgálóra."
+
+msgid "Sunucu yöneticisi bu makinede süreci sonlandırabilecek, cihaz engelleyebilecek ve karantinaya alabilecek."
+msgstr "A kiszolgáló rendszergazdája ezen a gépen folyamatokat állíthat le, eszközöket tilthat le és karanténba helyezhet."
+
+msgid "Sunucu yalnız izleyebilecek; eylem isteyemeyecek."
+msgstr "A kiszolgáló csak figyelhet, műveletet nem kérhet."
+
+msgid "Ayar değişecek."
+msgstr "A beállítás megváltozik."
+
+msgid "Ayar değiştirilsin mi?"
+msgstr "Módosítja a beállítást?"
+
+msgid "{}\n\nKargu birkaç saniyeliğine yeniden başlar."
+msgstr "{}\n\nA Kargu néhány másodpercre újraindul."
+
+msgid "Önerilen sertlik uygulansın mı?"
+msgstr "Alkalmazza az ajánlott megerősítést?"
+
+msgid "Çekirdek güvenlik ayarları (sysctl) şimdi değişir ve /etc/sysctl.d/99-kargu.conf ile kalıcı olur. Chromium/Firefox kum havuzunu bozan ayarlar profilde yoktur."
+msgstr "A rendszermag biztonsági (sysctl) beállításai most megváltoznak, és az /etc/sysctl.d/99-kargu.conf révén tartósak lesznek. A Chromium/Firefox homokozóját elrontó beállítás nincs a profilban."
+
+msgid "Uygula"
+msgstr "Alkalmaz"
+
+msgid "Kılavuz açılamadı ({}): {}"
+msgstr "Az útmutató nem nyitható meg ({}): {}"
+
+msgid "geçici bir dizinden (/tmp, /dev/shm, /var/tmp) çalışıyor; kötü amaçlı yazılımın tipik yeri"
+msgstr "ideiglenes mappából fut (/tmp, /dev/shm, /var/tmp); a kártevők jellemző helye"
+
+msgid "çalışan dosya diskten silinmiş; iz gizleme belirtisi"
+msgstr "a futó fájlt törölték a lemezről; nyomeltüntetés jele"
+
+msgid "İndirilenler dizininden geliyor"
+msgstr "a Letöltések mappából származik"
+
+msgid "root yetkisiyle çalışıyor"
+msgstr "root jogosultsággal fut"
+
+msgid "tüm ağ arayüzlerinde (0.0.0.0/::) dinliyor; ağdaki herkes ulaşabilir"
+msgstr "minden hálózati csatolón figyel (0.0.0.0/::); a hálózaton bárki elérheti"
+
+msgid "genel internetteki bir adrese gidiyor"
+msgstr "nyilvános internetes címre megy"
+
+msgid "olağan dışı bir uzak porta bağlanıyor"
+msgstr "szokatlan távoli porthoz csatlakozik"
+
+msgid "bu süreç daha önce dış bağlantı kurmamıştı"
+msgstr "ez a folyamat korábban nem létesített külső kapcsolatot"
+
+msgid "bir kabuğun girdi/çıktısı doğrudan ağ soketine bağlı; ters kabuk belirtisi"
+msgstr "egy héj be-/kimenete közvetlenül hálózati foglalathoz kapcsolódik; fordított héj jele"
+
+msgid "sürecin girdisi ve çıktısı doğrudan ağ soketine bağlı; uzaktan komut kanalı olabilir"
+msgstr "a folyamat be- és kimenete közvetlenül hálózati foglalathoz kapcsolódik; távoli parancscsatorna lehet"
+
+msgid "kabuk ya da betik yorumlayıcısı"
+msgstr "héj vagy parancsfájl-értelmező"
+
+msgid "internetten indirilen kod doğrudan kabuğa veriliyor (curl|sh)"
+msgstr "az internetről letöltött kód közvetlenül a héjba kerül (curl|sh)"
+
+msgid "gizlenmiş (base64/hex) yük çözülüp çalıştırılıyor"
+msgstr "elrejtett tartalom (base64/hex) dekódolása és futtatása"
+
+msgid "/dev/tcp ile ağ bağlantısı; ters kabuk kalıbı"
+msgstr "hálózati kapcsolat /dev/tcp útján; fordított héj mintája"
+
+msgid "bilinen ters kabuk kalıbı (nc -e, socat exec, dup2+pty)"
+msgstr "ismert fordított héj minta (nc -e, socat exec, dup2+pty)"
+
+msgid "içerik gizlenmiş/karartılmış"
+msgstr "elrejtett/összezavart tartalom"
+
+msgid "yetki yükseltme denemesi (setuid, sudoers, shadow)"
+msgstr "jogosultságemelési kísérlet (setuid, sudoers, shadow)"
+
+msgid "kalıcılık kurmaya çalışıyor (cron, systemd, autostart, ssh anahtarı)"
+msgstr "megpróbál tartósan megtelepedni (cron, systemd, autostart, ssh-kulcs)"
+
+msgid "/etc/ld.so.preload'a dokunuyor; tüm süreçlere kod enjekte edilebilir"
+msgstr "hozzányúl ehhez: /etc/ld.so.preload; minden folyamatba kód juttatható"
+
+msgid "LD_PRELOAD ile kitaplık enjeksiyonu"
+msgstr "könyvtárbefecskendezés LD_PRELOAD útján"
+
+msgid "günlük/geçmiş silerek iz gizliyor"
+msgstr "naplók/előzmények törlésével nyomot tüntet el"
+
+msgid "güvenlik denetimlerini kapatmaya çalışıyor"
+msgstr "megpróbálja kikapcsolni a biztonsági ellenőrzéseket"
+
+msgid "çekirdek modülü yüklüyor"
+msgstr "kernelmodult tölt be"
+
+msgid "kripto para madencisi izleri"
+msgstr "kriptobányász nyomai"
+
+msgid "kurulum paketi/çalıştırılabilir paket"
+msgstr "telepítőcsomag/futtatható csomag"
+
+msgid "çalıştırma izni verilmiş"
+msgstr "futtathatóvá tették"
+
+msgid "derlenmiş Linux ikilisi"
+msgstr "lefordított Linux bináris"
+
+msgid "uzantısı belge/resim gibi görünüyor ama içi çalıştırılabilir"
+msgstr "a kiterjesztés dokumentumra/képre utal, de a tartalom futtatható"
+
+msgid "web tarayıcısı bir kabuk/indirici başlattı"
+msgstr "a webböngésző héjat/letöltőt indított"
+
+msgid "başka bir süreç tarayıcı profiline (parolalar, çerezler) erişiyor"
+msgstr "egy másik folyamat hozzáfér a böngészőprofilhoz (jelszavak, sütik)"
+
+msgid "tarayıcı eklenti dizini değişti"
+msgstr "megváltozott a böngésző bővítménymappája"
+
+msgid "klavye/fare (HID) sınıfı; tuş vuruşu enjekte edebilir (BadUSB)"
+msgstr "billentyűzet/egér osztály (HID); billentyűleütéseket küldhet (BadUSB)"
+
+msgid "aynı cihaz hem klavye hem depolama gibi davranıyor"
+msgstr "ugyanaz az eszköz billentyűzetként és tárolóként is viselkedik"
+
+msgid "yığın depolama cihazı"
+msgstr "háttértároló eszköz"
+
+msgid "yeni ağ adaptörü; trafik başka yoldan çıkabilir"
+msgstr "új hálózati csatoló; a forgalom más úton mehet ki"
+
+msgid "Thunderbolt/PCI cihazı; doğrudan bellek erişimi (DMA) yapabilir"
+msgstr "Thunderbolt/PCI eszköz; közvetlen memória-hozzáférésre (DMA) képes"
+
+msgid "onaylı cihazlar listesinde değil"
+msgstr "nincs a jóváhagyott eszközök listáján"
+
+msgid "politika gereği yetkisiz bırakıldı"
+msgstr "a házirend szerint engedély nélkül maradt"
+
+msgid "Kargu'nun kendisini hedefliyor"
+msgstr "magát a Kargut célozza"
+
+msgid "bilinen bir hata ayıklayıcı"
+msgstr "ismert hibakereső"
+
+msgid "yalnız kendi alt sürecini izliyor"
+msgstr "csak a saját gyermekfolyamatát figyeli"
+
+msgid "başka bir kullanıcının sürecine dokunuyor"
+msgstr "egy másik felhasználó folyamatához nyúl"
+
+msgid "sistem çözümleyicisini atlayarak DNS sorgusu"
+msgstr "DNS-lekérdezés a rendszer névfeloldójának megkerülésével"
+
+msgid "giden trafik birden arttı"
+msgstr "hirtelen megnőtt a kimenő forgalom"
+
+msgid "güvenli bir ayar zayıflatıldı"
+msgstr "gyengült egy biztonságos beállítás"
+
+msgid "Kargu dosyaları değiştirildi"
+msgstr "módosultak a Kargu fájljai"
+
+msgid "izin listesinde"
+msgstr "az engedélyezettek listáján van"
+
+msgid "gösterdiği yol gerçekte çalışan dosya değil; süreç kendi bağlama ad alanında başka bir dosyayı o yola bağlamış (kimlik gizleme)"
+msgstr "a mutatott útvonal nem a ténylegesen futó fájl; a folyamat a saját csatolási névterében másik fájlt kötött erre az útvonalra (azonosság elrejtése)"
+
+msgid "diske yazılmadan bellekten (memfd) çalıştırılıyor; dosyasız kötü amaçlı yazılım tekniği"
+msgstr "memóriából (memfd) fut, lemezre írás nélkül; fájl nélküli kártevők technikája"
+
+msgid "çekirdek olay kuyruğu taştı; bu sırada oluşan dosya/süreç olayları kaçırılmış olabilir"
+msgstr "túlcsordult a kernel eseménysora; fájl-/folyamatesemények maradhattak ki"
+
+msgid "bilinmeyen süreç"
+msgstr "ismeretlen folyamat"
+
+msgid "{}{} yeni bir port dinlemeye açtı: {}"
+msgstr "{}{} új porton kezdett figyelni: {}"
+
+msgid "{}{} dışarıya bağlandı: {}"
+msgstr "{}{} kifelé csatlakozott: {}"
+
+msgid "Olası ters kabuk: {}{} → {}"
+msgstr "Lehetséges fordított héj: {}{} → {}"
+
+msgid "Giden trafik ani yükseldi: {} ({})"
+msgstr "Hirtelen megugrott a kimenő forgalom: {} ({})"
+
+msgid "tüm arayüzler"
+msgstr "minden csatoló"
+
+msgid "{}{} sistem dışı bir DNS sunucusuna soruyor: {}"
+msgstr "{}{} nem a rendszer DNS-kiszolgálóját kérdezi: {}"
+
+msgid "Yeni cihaz takıldı: {} ({})"
+msgstr "Új eszközt csatlakoztattak: {} ({})"
+
+msgid "adsız cihaz"
+msgstr "névtelen eszköz"
+
+msgid "Cihaz çıkarıldı: {}"
+msgstr "Eszköz eltávolítva: {}"
+
+msgid "Şüpheli çalıştırma: {}{}"
+msgstr "Gyanús futtatás: {}{}"
+
+msgid "Çekirdek modülü yüklendi/yükleniyor: {}"
+msgstr "Kernelmodul betöltve/betöltés alatt: {}"
+
+msgid "{} başka bir sürece bağlandı (ptrace): {}"
+msgstr "{} másik folyamathoz kapcsolódott (ptrace): {}"
+
+msgid "bir süreç"
+msgstr "egy folyamat"
+
+msgid "Kitaplık enjeksiyonu (LD_PRELOAD): {}{}"
+msgstr "Könyvtárbefecskendezés (LD_PRELOAD): {}{}"
+
+msgid "Riskli dosya oluştu: {}"
+msgstr "Kockázatos fájl jött létre: {}"
+
+msgid "Tarayıcı riski: {}"
+msgstr "Böngészőkockázat: {}"
+
+msgid "Çalıştırma engellendi: {}"
+msgstr "Futtatás megakadályozva: {}"
+
+msgid "Sistem sertliği zayıf: {}"
+msgstr "Gyenge rendszervédelem: {}"
+
+msgid "Süreci sonlandır (port kapanır)"
+msgstr "A folyamat leállítása (a port bezárul)"
+
+msgid "Süreci sonlandır (bağlantı kopar)"
+msgstr "A folyamat leállítása (a kapcsolat megszakad)"
+
+msgid "Tanıdık ve beklenen ise izin listesine ekle"
+msgstr "Ha ismerős és várt, felvétel az engedélyezettek közé"
+
+msgid "Süreci hemen sonlandır"
+msgstr "A folyamat azonnali leállítása"
+
+msgid "Dosyayı karantinaya al"
+msgstr "A fájl karanténba helyezése"
+
+msgid "Dosyayı karantinaya al (çalıştırılamaz hale gelir)"
+msgstr "A fájl karanténba helyezése (nem lesz futtatható)"
+
+msgid "Güvendiğiniz bir dosyaysa izin ver"
+msgstr "Engedélyezés, ha megbízik a fájlban"
+
+msgid "Cihazı tanıyorsanız etkinleştir"
+msgstr "Az eszköz bekapcsolása, ha ismeri"
+
+msgid "Cihazı devre dışı bırak"
+msgstr "Az eszköz kikapcsolása"
+
+msgid "Bu cihaza kalıcı olarak güven"
+msgstr "Az eszköz állandó megbízhatónak jelölése"
+
+msgid "Önerilen sertlik profilini uygula (kargu sertlestir)"
+msgstr "Az ajánlott védelmi profil alkalmazása (kargu sertlestir)"
+
+msgid "`kargu portlar` ile en çok bağlantısı olan süreci bulun"
+msgstr "Keresse meg a legtöbb kapcsolattal rendelkező folyamatot: `kargu portlar`"
+
+msgid "`modinfo` ile modülün kaynağını doğrulayın; tanımıyorsanız yeniden başlatın"
+msgstr "Ellenőrizze a modul eredetét: `modinfo`; ha nem ismeri, indítsa újra a gépet"
+
+msgid "Kargu dosyalarını paket sürümüyle karşılaştırın ({})"
+msgstr "Hasonlítsa össze a Kargu fájljait a csomag verziójával ({})"
+
+msgid "Süreç ağacını ve dosyanın kaynağını inceleyin"
+msgstr "Vizsgálja meg a folyamatfát és a fájl eredetét"
+
+msgid "Yeni dinlenen port saldırı yüzeyini büyütür; beklemediğiniz bir servisse arka kapı olabilir."
+msgstr "Egy új figyelő port növeli a támadási felületet; ha nem várt szolgáltatás, hátsó ajtó lehet."
+
+msgid "Daha önce görülmemiş bir dış bağlantı; veri sızdırma ya da komuta sunucusu olabilir."
+msgstr "Eddig nem látott külső kapcsolat; adatszivárgás vagy vezérlőkiszolgáló lehet."
+
+msgid "Ani giden trafik büyük bir veri sızdırmasının belirtisi olabilir."
+msgstr "A hirtelen kimenő forgalom nagy adatszivárgásra utalhat."
+
+msgid "Sistem çözümleyicisini atlayan DNS, DNS tüneli ya da filtre atlatma olabilir."
+msgstr "A rendszer névfeloldóját megkerülő DNS lehet DNS-alagút vagy a szűrő kikerülése."
+
+msgid "Tanınmayan donanım kötü amaçlı (BadUSB, ağ adaptörü) olabilir."
+msgstr "Az ismeretlen hardver kártékony lehet (BadUSB, hálózati csatoló)."
+
+msgid "Bilgi amaçlı."
+msgstr "Tájékoztatásul."
+
+msgid "Çekirdek modülleri tam yetkiyle çalışır; rootkit'ler bu yolla yüklenir."
+msgstr "A kernelmodulok teljes jogosultsággal futnak; a rootkitek így töltődnek be."
+
+msgid "ptrace ile başka sürecin belleği okunup kod enjekte edilebilir."
+msgstr "A ptrace segítségével másik folyamat memóriája olvasható, és kód juttatható bele."
+
+msgid "LD_PRELOAD ile programlara gizlice kod yüklenebilir."
+msgstr "Az LD_PRELOAD segítségével észrevétlenül tölthető kód a programokba."
+
+msgid "Önerilen çekirdek güvenlik ayarlarından sapma istismarı kolaylaştırır."
+msgstr "Az ajánlott kernelbiztonsági beállításoktól való eltérés megkönnyíti a támadást."
+
+msgid "Kargu'nun kendi durum bildirimi."
+msgstr "A Kargu saját állapotüzenete."
+
+msgid "Bu davranış bilinen saldırı tekniklerine benziyor."
+msgstr "Ez a viselkedés ismert támadási technikákra hasonlít."
+
+msgid "çekirdek adreslerini gizler (KASLR atlatmayı zorlaştırır)"
+msgstr "elrejti a kernelcímeket (nehezíti a KASLR megkerülését)"
+
+msgid "dmesg'i yalnız root okur"
+msgstr "a dmesget csak a root olvashatja"
+
+msgid "ayrıcalıksız eBPF kapalı (çok sayıda çekirdek açığının giriş yolu)"
+msgstr "jogosultság nélküli eBPF kikapcsolva (sok kernelhiba belépési pontja)"
+
+msgid "BPF JIT sertleştirme (JIT spraying)"
+msgstr "BPF JIT megerősítése (JIT spraying)"
+
+msgid "süreçler yalnız kendi çocuklarını ptrace edebilir"
+msgstr "a folyamatok csak a saját gyermekeiken használhatnak ptrace-t"
+
+msgid "perf olaylarını ayrıcalıksızlara kapatır"
+msgstr "lezárja a perf eseményeket a jogosulatlanok elől"
+
+msgid "çalışırken başka çekirdek yüklenemez (yeniden başlatana dek geri alınamaz)"
+msgstr "működés közben más kernel nem tölthető be (újraindításig nem vonható vissza)"
+
+msgid "tty hat disiplini modüllerinin otomatik yüklenmesini kapatır"
+msgstr "kikapcsolja a tty vonalfegyelem-modulok automatikus betöltését"
+
+msgid "yapışkan dizinlerde sembolik bağ saldırılarına karşı"
+msgstr "szimbolikus hivatkozásos támadások ellen a sticky mappákban"
+
+msgid "sabit bağ saldırılarına karşı"
+msgstr "rögzített hivatkozásos támadások ellen"
+
+msgid "/tmp FIFO saldırılarına karşı"
+msgstr "FIFO-támadások ellen a /tmp mappában"
+
+msgid "/tmp dosya ele geçirme saldırılarına karşı"
+msgstr "fájleltérítés ellen a /tmp mappában"
+
+msgid "setuid programlar bellek dökümü bırakmaz"
+msgstr "a setuid programok nem hagynak memóriaképet"
+
+msgid "SYN taşkınına karşı"
+msgstr "SYN-elárasztás ellen"
+
+msgid "sahte kaynak adresli paketleri düşürür"
+msgstr "eldobja a hamis forráscímű csomagokat"
+
+msgid "ICMP yönlendirmeleriyle trafik saptırmaya karşı"
+msgstr "a forgalom ICMP-átirányítással történő eltérítése ellen"
+
+msgid "ICMP yönlendirmeleri (yeni arayüzler)"
+msgstr "ICMP-átirányítások (új csatolók)"
+
+msgid "IPv6 ICMP yönlendirmeleri"
+msgstr "IPv6 ICMP-átirányítások"
+
+msgid "yönlendirici değilse ICMP yönlendirmesi göndermez"
+msgstr "nem küld ICMP-átirányítást, ha nem útválasztó"
+
+msgid "kaynak yönlendirmeli paketleri reddeder"
+msgstr "elutasítja a forrás által irányított csomagokat"
+
+msgid "smurf saldırılarına karşı"
+msgstr "smurf támadások ellen"
+
+msgid "olanaksız adresli paketleri günlüğe yazar"
+msgstr "naplózza a lehetetlen című csomagokat"
+
+msgid "{} sertlik ayarı önerilenin altında"
+msgstr "{} védelmi beállítás az ajánlott alatt van"
+
+msgid "Çekirdek modülü yüklendi: {}"
+msgstr "Kernelmodul betöltve: {}"
+
+msgid "Kargu dosyası değişti: {}"
+msgstr "Kargu-fájl megváltozott: {}"
+
+msgid "Süreç izleme başlatılamadı: {}"
+msgstr "A folyamatfigyelés nem indítható: {}"
+
+msgid "Süreç olayları taştı; çalışan süreçler yeniden taranıyor"
+msgstr "A folyamatesemények túlcsordultak; a futó folyamatok újbóli átvizsgálása"
+
+msgid "dinamik bağlayıcıyla"
+msgstr "a dinamikus linkerrel"
+
+msgid "{} — {} çalıştırma durduruldu"
+msgstr "{} — {} futtatása leállítva"
+
+msgid "{} çalıştırıldı"
+msgstr "{} lefuttatva"
+
+msgid "{} (dönemsel taramada bulundu)"
+msgstr "{} (időszakos vizsgálat találta)"
+
+msgid "izleme sınırına ulaşıldı"
+msgstr "figyelési korlát elérve"
+
+msgid "çekirdek inotify sınırı (fs.inotify.max_user_watches) doldu"
+msgstr "a kernel inotify-korlátja (fs.inotify.max_user_watches) betelt"
+
+msgid "Bazı dizinler izlenemiyor: {}"
+msgstr "Néhány mappa nem figyelhető: {}"
+
+msgid "İndirilenler"
+msgstr "Letöltések"
+
+msgid "Dosya izleme başlatılamadı"
+msgstr "A fájlfigyelés nem indítható"
+
+msgid "Dosya olayları taştı; izlenen dizinler yeniden taranıyor"
+msgstr "A fájlesemények túlcsordultak; a figyelt mappák újbóli átvizsgálása"
+
+msgid "İzlenen dizin kayboldu: {} (yeniden oluşursa izlenir)"
+msgstr "A figyelt mappa eltűnt: {} (ha újra létrejön, figyeli)"
+
+msgid "/etc/ld.so.preload değişti"
+msgstr "/etc/ld.so.preload megváltozott"
+
+msgid "tarayıcı"
+msgstr "böngésző"
+
+msgid "{} eklentisi {}: {}"
+msgstr "{} bővítmény {}: {}"
+
+msgid "{} oluştu"
+msgstr "{} létrejött"
+
+msgid "adsız USB cihazı"
+msgstr "Névtelen USB-eszköz"
+
+msgid "ses"
+msgstr "hang"
+
+msgid "iletişim (CDC)"
+msgstr "kommunikáció (CDC)"
+
+msgid "HID (klavye/fare)"
+msgstr "HID (billentyűzet/egér)"
+
+msgid "görüntü"
+msgstr "kép"
+
+msgid "yazıcı"
+msgstr "nyomtató"
+
+msgid "yığın depolama"
+msgstr "háttértár"
+
+msgid "akıllı kart"
+msgstr "intelligens kártya"
+
+msgid "video"
+msgstr "videó"
+
+msgid "kablosuz denetleyici"
+msgstr "vezeték nélküli vezérlő"
+
+msgid "çok amaçlı"
+msgstr "többcélú"
+
+msgid "uygulamaya özel"
+msgstr "alkalmazásfüggő"
+
+msgid "üreticiye özel"
+msgstr "gyártófüggő"
+
+msgid "diğer"
+msgstr "egyéb"
+
+msgid "Cihaz izleme başlatılamadı: {}"
+msgstr "Az eszközfigyelés nem indítható: {}"
+
+msgid "{} (Kargu başlamadan önce takılmış)"
+msgstr "{} (a Kargu indulása előtt csatlakoztatva)"
+
+msgid "{} çıkarıldı"
+msgstr "{} kicsomagolva"
+
+msgid "USB cihazı"
+msgstr "USB-eszköz"
+
+msgid "Yeni ağ arayüzü: {}"
+msgstr "Új hálózati csatoló: {}"
+
+msgid "ağ arayüzü {}"
+msgstr "hálózati csatoló: {}"
+
+msgid "Yeni {} cihazı"
+msgstr "Új eszköz: {}"
+
+msgid "{} takıldı"
+msgstr "{} csatlakoztatva"
+
+msgid "ilk açılışta takılı: {}"
+msgstr "az első indításkor csatlakoztatva: {}"
+
+msgid "engelle politikasına geçerken takılı: {}"
+msgstr "a tiltó házirendre váltáskor csatlakoztatva: {}"
+
+msgid "{} {} portunu dinlemeye açtı"
+msgstr "{} figyelni kezdte a(z) {} portot"
+
+msgid "{} girdi/çıktısı {} adresine bağlı"
+msgstr "{} be- és kimenete ide kapcsolódik: {}"
+
+msgid "{} doğrudan {} DNS sunucusuna soruyor"
+msgstr "{} közvetlenül kérdezi a(z) {} DNS-kiszolgálót"
+
+msgid "Giden trafik {} (ortalama {})"
+msgstr "Kimenő forgalom: {} (átlag: {})"
+
+msgid "Çalıştırma denetimi başlatılamadı (engelle politikası etkisiz): {}"
+msgstr "A futtatás-ellenőrzés nem indítható (a tiltó házirend hatástalan): {}"
+
+msgid "Çalıştırma denetimi hiçbir dosya sistemine kurulamadı"
+msgstr "A futtatás-ellenőrzés egyetlen fájlrendszerre sem telepíthető"
+
+msgid "Çalıştırma denetimi {} dosya sisteminde etkin ({} süperblok, {} bağlama işareti)"
+msgstr "Futtatás-ellenőrzés aktív {} fájlrendszeren ({} szuperblokk, {} csatolási jelölés)"
+
+msgid "Çalıştırma denetimi şu yerlerde yalnız Kargu'nun kendi bağlama ad alanında etkili olabilir: {}"
+msgstr "A futtatás-ellenőrzés itt talán csak a Kargu saját csatolási névterében hat: {}"
+
+msgid "{} çalıştırılması engellendi"
+msgstr "{} futtatása letiltva"
+
+msgid "izin listesine eklendi: {}"
+msgstr "engedélyezési listához adva: {}"
+
+msgid "sysctl uygulamak için: sudo kargu sertlestir"
+msgstr "A sysctl alkalmazásához: sudo kargu sertlestir"
+
+msgid "'incele' elle yapılır"
+msgstr "az 'incele' kézzel végzendő"
+
+msgid "başlangıç sayı olmalı"
+msgstr "a kezdetnek számnak kell lennie"
+
+msgid "pid sayı olmalı"
+msgstr "a pid csak szám lehet"
+
+msgid "bu süreç sonlandırılamaz"
+msgstr "ez a folyamat nem állítható le"
+
+msgid "süreç yok"
+msgstr "nincs ilyen folyamat"
+
+msgid "süreç değişmiş: PID artık başka bir sürece ait; sonlandırılmadı"
+msgstr "a folyamat megváltozott: a PID már másik folyamaté; nem lett leállítva"
+
+msgid "systemd sonlandırılamaz"
+msgstr "a systemd nem állítható le"
+
+msgid "{} (PID {}) sonlandırıldı"
+msgstr "{} (PID {}) leállítva"
+
+msgid "{} (PID {}) zorla sonlandırıldı (SIGKILL)"
+msgstr "{} (PID {}) kényszerítve leállítva (SIGKILL)"
+
+msgid "geçersiz USB veri yolu kimliği"
+msgstr "érvénytelen USB-buszazonosító"
+
+msgid "bu portta USB cihazı yok"
+msgstr "ezen a porton nincs USB-eszköz"
+
+msgid "{} portundaki cihaz değişmiş ({}, {}); olaydaki cihaz değil, işlem yapılmadı"
+msgstr "a(z) {} port eszköze megváltozott ({}, {}); nem az eseményben szereplő eszköz, nem történt művelet"
+
+msgid "etkinleştirildi"
+msgstr "bekapcsolva"
+
+msgid "devre dışı bırakıldı"
+msgstr "kikapcsolva"
+
+msgid "yalnız /tmp, /var/tmp, /dev/shm, /run/user, /run/lock ve /home altındaki dosyalar karantinaya alınır (mutlak, '..' içermeyen yol)"
+msgstr "csak a /tmp, /var/tmp, /dev/shm, /run/user, /run/lock és /home alatti fájlok kerülnek karanténba (abszolút út '..' nélkül)"
+
+msgid "dosyanın birden çok sabit bağı var; elle inceleyin"
+msgstr "a fájlnak több hard linkje van; vizsgálja meg kézzel"
+
+msgid "dosya işlem sırasında değişti; karantina iptal edildi"
+msgstr "a fájl közben megváltozott; karantén megszakítva"
+
+msgid "{} silinemedi: {}"
+msgstr "{} nem törölhető: {}"
+
+msgid "yüksek"
+msgstr "magas"
+
+msgid "yetki yok: '{}' grubuna katılın"
+msgstr "nincs jogosultság: lépjen be a(z) '{}' csoportba"
+
+msgid "geçersiz JSON"
+msgstr "érvénytelen JSON"
+
+msgid "#{} son {} olay arasında yok"
+msgstr "#{} nincs az utolsó {} esemény között"
+
+msgid "bu işlem için root ya da '{}' grubu gerekli"
+msgstr "ehhez root vagy a(z) '{}' csoport szükséges"
+
+msgid "{} ayar uygulandı, /etc/sysctl.d/99-kargu.conf yazıldı"
+msgstr "{} beállítás alkalmazva, /etc/sysctl.d/99-kargu.conf megírva"
+
+msgid "YZ kapalı (yz_etkin = hayir)"
+msgstr "MI kikapcsolva (yz_etkin = hayir)"
+
+msgid "#{} bulunamadı"
+msgstr "#{} nem található"
+
+msgid "#{} YZ'ye soruldu; yanıt olay akışında güncelleme olarak gelir"
+msgstr "#{} elküldve az MI-nek; a válasz frissítésként érkezik az eseményfolyamba"
+
+msgid "analiz hattı hazır değil"
+msgstr "az elemzőlánc nem áll készen"
+
+msgid "{} = {} kaydedildi; Kargu yeniden başlıyor"
+msgstr "{} = {} mentve; a Kargu újraindul"
+
+msgid "uzak_abone yalnız root (Uzak Yönetim ajanı) içindir"
+msgstr "az uzak_abone csak a rooté (Távoli felügyelet ügynöke)"
+
+msgid "Kargu bağımsız çalışıyor (calisma_kipi = bagimsiz); olaylar makineden çıkmaz"
+msgstr "A Kargu önállóan fut (calisma_kipi = bagimsiz); az események nem hagyják el a gépet"
+
+msgid "merkeze olay akışı başladı"
+msgstr "elindult az eseményfolyam a központ felé"
+
+msgid "olay akışı başladı"
+msgstr "elindult az eseményfolyam"
+
+msgid "eylem için root ya da '{}' grubu gerekli"
+msgstr "a művelethez root vagy a(z) '{}' csoport szükséges"
+
+msgid "bilinmeyen eylem"
+msgstr "ismeretlen művelet"
+
+msgid "Kargu bağımsız çalışıyor; sunucu eylem isteyemez"
+msgstr "A Kargu önállóan fut; a kiszolgáló nem kérhet műveletet"
+
+msgid "bu makinenin yerel ayarı (uzak_eylem = {}) sunucunun '{}' istemesine izin vermiyor"
+msgstr "e gép helyi beállítása (uzak_eylem = {}) nem engedi, hogy a kiszolgáló ezt kérje: '{}'"
+
+msgid "'{}' grubundasınız ama soket erişimi reddedildi; soket izinlerini denetleyin."
+msgstr "Ön a(z) '{}' csoport tagja, de a socket elérése megtagadva; ellenőrizze a jogosultságait."
+
+msgid "'{}' grubuna eklendiniz ama bu oturum eklemeden önce açıldı. Oturumu kapatıp yeniden açın."
+msgstr "Bekerült a(z) '{}' csoportba, de ez a munkamenet korábban indult. Jelentkezzen ki, majd be újra."
+
+msgid "'{}' grubunda değilsiniz: sudo gpasswd -a {} {}, ardından oturumu kapatıp açın."
+msgstr "Ön nem tagja a(z) '{}' csoportnak: sudo gpasswd -a {} {}, majd jelentkezzen ki és be újra."
+
+msgid "erişim reddedildi — {}"
+msgstr "hozzáférés megtagadva — {}"
+
+msgid "{}: {} — kargud çalışmıyor olabilir (sudo systemctl status kargud)"
+msgstr "{}: {} — talán nem fut a kargud (sudo systemctl status kargud)"
+
+msgid "yanıt: {}"
+msgstr "válasz: {}"
+
+msgid "izin listesinde yok: {} {}"
+msgstr "nincs az engedélyezési listán: {} {}"
+
+msgid "izin listesinden çıkarıldı: {} {}"
+msgstr "törölve az engedélyezési listáról: {} {}"
+
+msgid "geçersiz ad"
+msgstr "érvénytelen név"
+
+msgid "kaynak yolu kaydı yok"
+msgstr "nincs feljegyzett forrásútvonal"
+
+msgid "kaynak yolu izinli alanda değil"
+msgstr "a forrásútvonal nem engedélyezett területen van"
+
+msgid "{} zaten var; önce onu taşıyın"
+msgstr "{} már létezik; előbb helyezze át"
+
+msgid "geri yüklendi (çalıştırma izni kaldırıldı): {}"
+msgstr "visszaállítva (futtatási jog elvéve): {}"
+
+msgid "kalıcı olarak silindi: {}"
+msgstr "végleg törölve: {}"
+
+msgid "'{}' panelden değiştirilemez"
+msgstr "'{}' a panelről nem módosítható"
+
+msgid "geçersiz değer"
+msgstr "érvénytelen érték"
+
+msgid "KURULU"
+msgstr "LÉTREJÖTT"
+
+msgid "SYN_GÖNDERİLDİ"
+msgstr "SYN_ELKÜLDVE"
+
+msgid "DİNLİYOR"
+msgstr "FIGYEL"
+
+msgid "AÇIK"
+msgstr "NYITOTT"
+
+msgid "BAĞLI"
+msgstr "KÖTÖTT"
+
+msgid "DİĞER"
+msgstr "EGYÉB"
+
+msgid "devre açık (YZ geçici olarak atlanıyor)"
+msgstr "a megszakító nyitva (az MI átmenetileg kimarad)"
+
+msgid "bağlanılamadı: {}"
+msgstr "nem sikerült csatlakozni: {}"
+
+msgid "zaman aşımı"
+msgstr "időtúllépés"
+
+msgid "geçersiz yanıt: {}"
+msgstr "érvénytelen válasz: {}"
+
+msgid "adres çözülemedi"
+msgstr "a cím nem oldható fel"
+
+msgid "{} adresindeki dinleyici beklenen YZ servisine ait değil (sahip uid {})"
+msgstr "a(z) {} címen nem a várt MI-szolgáltatás fut (tulajdonos uid: {})"
+
+msgid "yanıt çok büyük"
+msgstr "túl nagy válasz"
+
+msgid "HTTP başlığı eksik"
+msgstr "hiányzó HTTP-fejléc"
+
+msgid "durum satırı"
+msgstr "állapotsor"
+
+msgid "içerik JSON değil: {}"
+msgstr "a tartalom nem JSON: {}"
+
+msgid "{} (YZ notu, daha düşük risk gördü: {})"
+msgstr "{} (MI-megjegyzés, kisebb kockázatot lát: {})"
+
+msgid "KRİTİK"
+msgstr "KRITIKUS"
+
+msgid "YÜKSEK"
+msgstr "MAGAS"
+
+msgid "ORTA"
+msgstr "KÖZEPES"
+
+msgid "DÜŞÜK"
+msgstr "ALACSONY"
+
+msgid "BİLGİ"
+msgstr "INFORMÁCIÓ"
+
+msgid "Koruma Kalkanı"
+msgstr "Védőpajzs"
+
+msgid "Tehditler, ağ, cihazlar ve yapay zekâ açıklamaları"
+msgstr "Fenyegetések, hálózat, eszközök és MI-magyarázatok"

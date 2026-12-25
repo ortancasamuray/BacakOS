@@ -1,0 +1,1341 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: ar\n"
+
+msgid "YZ"
+msgstr "الذكاء الاصطناعي"
+
+msgid "Kargu"
+msgstr "Kargu"
+
+msgid "Kargu servisine bağlanılıyor…"
+msgstr "جارٍ الاتصال بخدمة Kargu…"
+
+msgid "Onayla"
+msgstr "تأكيد"
+
+msgid "Genel bakış"
+msgstr "نظرة عامة"
+
+msgid "Olaylar"
+msgstr "الأحداث"
+
+msgid "Ağ"
+msgstr "الشبكة"
+
+msgid "Cihazlar"
+msgstr "الأجهزة"
+
+msgid "İzinler"
+msgstr "الأذونات"
+
+msgid "Karantina"
+msgstr "الحجر"
+
+msgid "Ayarlar"
+msgstr "الإعدادات"
+
+msgid "Hakkında"
+msgstr "حول"
+
+msgid "Güvende"
+msgstr "آمن"
+
+msgid "Dikkat"
+msgstr "تنبيه"
+
+msgid "Tehdit"
+msgstr "تهديد"
+
+msgid "Bağlantı yok"
+msgstr "لا يوجد اتصال"
+
+msgid "Yönetici yetkisi"
+msgstr "صلاحية المدير"
+
+msgid "Yalnız izleme yetkisi"
+msgstr "صلاحية العرض فقط"
+
+msgid "Servis bağlantısı yok"
+msgstr "لا اتصال بالخدمة"
+
+msgid "Olayları incele"
+msgstr "مراجعة الأحداث"
+
+msgid "SON 24 SAAT"
+msgstr "آخر 24 ساعة"
+
+msgid "Kritik"
+msgstr "حرجة"
+
+msgid "Yüksek"
+msgstr "عالية"
+
+msgid "Orta"
+msgstr "متوسط"
+
+msgid "Birleştirilen tekrar"
+msgstr "التكرارات المدمجة"
+
+msgid "MERKEZÎ YÖNETİM"
+msgstr "الإدارة المركزية"
+
+msgid "Olayları Uzak Yönetim sunucusuna gönder"
+msgstr "إرسال الأحداث إلى خادم الإدارة عن بُعد"
+
+msgid "Sunucu koruyucu eylem yapabilsin"
+msgstr "السماح للخادم بإجراءات الحماية"
+
+msgid "Açıkken sunucu yöneticisi bu makinede süreci sonlandırabilir, USB cihazını engelleyebilir ve dosyayı karantinaya alabilir. İzin veren eylemler (cihaza izin, izin listesi) yalnız kargu.conf'ta 'uzak_eylem = hepsi' ile açılır."
+msgstr "عند التفعيل يستطيع مدير الخادم إنهاء العمليات وحظر أجهزة USB وعزل الملفات على هذا الجهاز. إجراءات منح الإذن (السماح لجهاز، قائمة المسموح) لا تُفعّل إلا بوضع 'uzak_eylem = hepsi' في kargu.conf."
+
+msgid "YAPAY ZEKÂ"
+msgstr "الذكاء الاصطناعي"
+
+msgid "SİSTEM SERTLİĞİ"
+msgstr "تحصين النظام"
+
+msgid "önerilen çekirdek ayarı uygun"
+msgstr "من إعدادات النواة الموصى بها مطبّقة"
+
+msgid "Sertleştir"
+msgstr "تحصين"
+
+msgid "Ayrıntı"
+msgstr "التفاصيل"
+
+msgid "SON ÖNEMLİ OLAYLAR"
+msgstr "آخر الأحداث المهمة"
+
+msgid "Yüksek ya da kritik önemde olay yok."
+msgstr "لا أحداث بدرجة عالية أو حرجة."
+
+msgid "Ara: süreç, dosya, IP…"
+msgstr "بحث: عملية، ملف، IP…"
+
+msgid "Tümü"
+msgstr "الكل"
+
+msgid "Önemli"
+msgstr "مهمة"
+
+msgid "Cihaz"
+msgstr "الجهاز"
+
+msgid "Süreç"
+msgstr "العملية"
+
+msgid "Dosya"
+msgstr "ملف"
+
+msgid "Sistem"
+msgstr "النظام"
+
+msgid "Bu süzgeçte olay yok."
+msgstr "لا أحداث في هذه التصفية."
+
+msgid "← Liste"
+msgstr "← القائمة"
+
+msgid "NE OLDU?"
+msgstr "ماذا حدث؟"
+
+msgid "NEDEN ÖNEMLİ?"
+msgstr "لماذا هو مهم؟"
+
+msgid "NE YAPABİLİRSİNİZ?"
+msgstr "ماذا يمكنك أن تفعل؟"
+
+msgid "Eylemler için yönetici ('{}') grubunda olmanız gerekir."
+msgstr "يجب أن تكون في مجموعة المديرين ('{}') لتنفيذ الإجراءات."
+
+msgid "YZ'ye yeniden sor"
+msgstr "اسأل الذكاء الاصطناعي مجددًا"
+
+msgid "YZ'ye sor"
+msgstr "اسأل الذكاء الاصطناعي"
+
+msgid "TEKNİK AYRINTI"
+msgstr "التفاصيل التقنية"
+
+msgid "Açık portlar ve bağlantılar"
+msgstr "المنافذ المفتوحة والاتصالات"
+
+msgid "Bağlantılar"
+msgstr "الاتصالات"
+
+msgid "Ara: port, süreç…"
+msgstr "بحث: منفذ، عملية…"
+
+msgid "PROTO"
+msgstr "PROTO"
+
+msgid "YEREL"
+msgstr "محلي"
+
+msgid "UZAK"
+msgstr "بعيد"
+
+msgid "SÜREÇ"
+msgstr "العملية"
+
+msgid "KULLANICI"
+msgstr "المستخدم"
+
+msgid "  (PID {})"
+msgstr "  (PID {})"
+
+msgid "Sonlandır"
+msgstr "إنهاء"
+
+msgid "USB cihazları"
+msgstr "أجهزة USB"
+
+msgid "Politika: izin listesinde olmayan yeni cihazlar engellenir."
+msgstr "السياسة: تُحظر الأجهزة الجديدة غير المدرجة في قائمة المسموح."
+
+msgid "Politika: yeni cihazlar için uyarılır, engellenmez. Ayarlar'dan değiştirebilirsiniz."
+msgstr "السياسة: يُنبَّه إلى الأجهزة الجديدة ولا تُحظر. يمكنك تغيير ذلك من الإعدادات."
+
+msgid "Takılı USB cihazı yok."
+msgstr "لا توجد أجهزة USB موصولة."
+
+msgid "Engelli"
+msgstr "محظور"
+
+msgid "Güvenilir"
+msgstr "موثوق"
+
+msgid "Tanınmıyor"
+msgstr "غير معروف"
+
+msgid "{} · veri yolu {} · {}"
+msgstr "{} · الناقل {} · {}"
+
+msgid "Güven"
+msgstr "ثقة"
+
+msgid "Etkinleştir"
+msgstr "تفعيل"
+
+msgid "Engelle"
+msgstr "حظر"
+
+msgid "İzin listesi"
+msgstr "قائمة المسموح"
+
+msgid "Buradaki cihaz, süreç, port ve dosyalar için uyarı verilmez; engelle politikasında izin verilir."
+msgstr "لا تُصدر تنبيهات للأجهزة والعمليات والمنافذ والملفات المدرجة هنا؛ وتسمح بها سياسة الحظر."
+
+msgid "vid:pid:seri  (ör. 046d:c52b:*)"
+msgstr "vid:pid:التسلسل  (مثل 046d:c52b:*)"
+
+msgid "sha256 özeti (64 karakter)"
+msgstr "بصمة sha256 ‏(64 حرفًا)"
+
+msgid "Ekle"
+msgstr "إضافة"
+
+msgid "Kaldır"
+msgstr "إزالة"
+
+msgid "Karantinadaki dosyalar çalıştırılamaz ve okunamaz. Geri yüklenen dosyanın çalıştırma izni kaldırılır."
+msgstr "لا يمكن تشغيل الملفات المعزولة أو قراءتها. يفقد الملف المستعاد إذن التشغيل."
+
+msgid "Karantina boş."
+msgstr "العزل فارغ."
+
+msgid "Geri yükle"
+msgstr "استعادة"
+
+msgid "Kalıcı sil"
+msgstr "حذف نهائي"
+
+msgid "Ayarları değiştirmek için yönetici ('{}') grubunda olmanız gerekir."
+msgstr "يجب أن تكون في مجموعة المديرين ('{}') لتغيير الإعدادات."
+
+msgid "KORUMA POLİTİKASI"
+msgstr "سياسة الحماية"
+
+msgid "Tanınmayan USB cihazlarını engelle"
+msgstr "حظر أجهزة USB غير المعروفة"
+
+msgid "Açıkken izin listesinde olmayan yeni cihaz (klavye taklidi yapan BadUSB dahil) yetkisiz kalır; Cihazlar sayfasından etkinleştirebilirsiniz."
+msgstr "عند التفعيل يبقى الجهاز الجديد غير المدرج في قائمة المسموح (ومنه BadUSB المتنكر كلوحة مفاتيح) دون تصريح؛ يمكنك تفعيله من صفحة الأجهزة."
+
+msgid "Geçici dizinlerden çalıştırmayı engelle"
+msgstr "حظر التشغيل من المجلدات المؤقتة"
+
+msgid "/tmp, /dev/shm ve İndirilenler'deki programlar ile ters kabuk / curl|sh içeren betikler çalıştırılamaz. Güvendiğiniz dosyaya izin listesinden izin verin."
+msgstr "لا يمكن تشغيل البرامج في /tmp و/dev/shm والتنزيلات ولا النصوص البرمجية التي تحوي صدفة عكسية / curl|sh. اسمح بالملف الذي تثق به من قائمة المسموح."
+
+msgid "Olayları yerel YZ ile açıkla (Ollama)"
+msgstr "شرح الأحداث بالذكاء الاصطناعي المحلي (Ollama)"
+
+msgid "Model"
+msgstr "النموذج"
+
+msgid "Kaydet"
+msgstr "حفظ"
+
+msgid "YZ yanıt vermezse ya da süre dolarsa kural motoru kesintisiz çalışır. Telemetri bu makineden çıkmaz."
+msgstr "إن لم يُجب الذكاء الاصطناعي أو انتهت المهلة يواصل محرك القواعد عمله دون انقطاع. لا تغادر بيانات القياس هذا الجهاز."
+
+msgid "{} / {} ayar uygun"
+msgstr "{} / {} إعدادات مطبّقة"
+
+msgid "Önerilen profili uygula"
+msgstr "تطبيق الملف الموصى به"
+
+msgid "GÖRÜNÜM"
+msgstr "المظهر"
+
+msgid "Koyu mod (tüm masaüstü)"
+msgstr "الوضع الداكن (سطح المكتب كله)"
+
+msgid "Dil"
+msgstr "اللغة"
+
+msgid "Değiştir"
+msgstr "تغيير"
+
+msgid "Koruma kalkanı · saldırı tespit sistemi (HIDS)"
+msgstr "درع الحماية · نظام كشف التسلل (HIDS)"
+
+msgid "SÜRÜM"
+msgstr "الإصدار"
+
+msgid "Panel"
+msgstr "اللوحة"
+
+msgid "Servis (kargud)"
+msgstr "الخدمة (kargud)"
+
+msgid "bağlantı yok"
+msgstr "لا يوجد اتصال"
+
+msgid "Çalışma kipi"
+msgstr "وضع العمل"
+
+msgid "Yapay zekâ"
+msgstr "الذكاء الاصطناعي"
+
+msgid "açık · {}"
+msgstr "مفعّل · {}"
+
+msgid "kapalı (kural motoru)"
+msgstr "متوقف (محرك القواعد)"
+
+msgid "NE YAPAR"
+msgstr "ماذا يفعل"
+
+msgid "Kargu bu bilgisayarı sürekli izler ve şüpheli davranışları anında bildirir:"
+msgstr "يراقب Kargu هذا الحاسوب باستمرار ويبلّغ فورًا عن السلوك المشبوه:"
+
+msgid "Geçici dizinlerden çalıştırılan programlar, curl | sh ve ters kabuk girişimleri"
+msgstr "البرامج المشغّلة من المجلدات المؤقتة ومحاولات curl | sh والصدفة العكسية"
+
+msgid "ptrace ile süreç enjeksiyonu, LD_PRELOAD ve çekirdek modülü yükleme"
+msgstr "حقن العمليات عبر ptrace وLD_PRELOAD وتحميل وحدات النواة"
+
+msgid "Yeni dinleyen portlar, yeni dış bağlantılar ve ani trafik sıçramaları"
+msgstr "منافذ استماع جديدة واتصالات خارجية جديدة وقفزات مفاجئة في حركة البيانات"
+
+msgid "Takılan USB cihazları (BadUSB dahil) ve izin listesi"
+msgstr "أجهزة USB الموصولة (ومنها BadUSB) وقائمة المسموح"
+
+msgid "Çekirdek güvenlik (sysctl) ayarlarındaki zayıflıklar"
+msgstr "نقاط الضعف في إعدادات أمان النواة (sysctl)"
+
+msgid "Her olay önem derecesiyle birlikte Türkçe açıklanır ve önerilen adımlar (süreci sonlandır, karantinaya al, izin ver) tek tıkla uygulanabilir."
+msgstr "يُشرح كل حدث بوضوح مع درجة خطورته، وتُطبّق الخطوات المقترحة (إنهاء العملية، العزل، السماح) بلمسة واحدة."
+
+msgid "GİZLİLİK"
+msgstr "الخصوصية"
+
+msgid "Olaylar bu makinede tutulur ve okulun Uzak Yönetim sunucusuna da gönderilir."
+msgstr "تُحفظ الأحداث على هذا الجهاز وتُرسل أيضًا إلى خادم الإدارة عن بُعد في المدرسة."
+
+msgid "Olaylar yalnızca bu makinede tutulur; hiçbir veri dışarı gönderilmez."
+msgstr "تُحفظ الأحداث على هذا الجهاز فقط؛ لا تُرسل أي بيانات إلى الخارج."
+
+msgid "Yapay zekâ açıklamaları yerel Ollama ile üretilir; YZ yoksa kural motoru kesintisiz çalışır."
+msgstr "تُنتج شروح الذكاء الاصطناعي بواسطة Ollama المحلي؛ ومن دونه يواصل محرك القواعد عمله دون انقطاع."
+
+msgid "BELGELER VE LİSANS"
+msgstr "المستندات والترخيص"
+
+msgid "Geliştiren: Anadolu Panteri · anadolupanteri.org.tr"
+msgstr "تطوير: Anadolu Panteri · anadolupanteri.org.tr"
+
+msgid "Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri altında dağıtılır."
+msgstr "برنامج حر، يُوزّع بموجب GNU GPL 3.0 أو أحدث."
+
+msgid "Kullanım kılavuzunu aç"
+msgstr "فتح دليل الاستخدام"
+
+msgid "Vazgeç"
+msgstr "إلغاء"
+
+msgid "Kargu'ya erişim izni yok"
+msgstr "لا إذن للوصول إلى Kargu"
+
+msgid "Kargu servisine ulaşılamıyor"
+msgstr "تعذّر الوصول إلى خدمة Kargu"
+
+msgid "Süreci sonlandır"
+msgstr "إنهاء العملية"
+
+msgid "Cihazı engelle"
+msgstr "حظر الجهاز"
+
+msgid "Cihazı etkinleştir"
+msgstr "تفعيل الجهاز"
+
+msgid "Karantinaya al"
+msgstr "نقل إلى الحجر"
+
+msgid "İzin listesine ekle"
+msgstr "إضافة إلى قائمة المسموح"
+
+msgid "Önerilen sertliği uygula"
+msgstr "تطبيق التحصين الموصى به"
+
+msgid "tür: {}\nözne: {}\nişaretler: {}\n\n{}"
+msgstr "النوع: {}\nالموضوع: {}\nالعلامات: {}\n\n{}"
+
+msgid "YZ açıklaması ({}, {} ms)"
+msgstr "شرح الذكاء الاصطناعي ({}، {} م.ث)"
+
+msgid "Kural motoru"
+msgstr "محرك القواعد"
+
+msgid "Son 24 saatte {} kritik olay"
+msgstr "{} أحداث حرجة في آخر 24 ساعة"
+
+msgid "Son 24 saatte {} önemli olay"
+msgstr "{} أحداث مهمة في آخر 24 ساعة"
+
+msgid "Bilgisayarınız korunuyor"
+msgstr "حاسوبك محمي"
+
+msgid "{} gün {} saat"
+msgstr "{} ي {} س"
+
+msgid "{} saat {} dk"
+msgstr "{} س {} د"
+
+msgid "engelle"
+msgstr "منع"
+
+msgid "uyar"
+msgstr "تحذير"
+
+msgid "Kargu {} · {} çalışıyor · USB: {} · çalıştırma: {}"
+msgstr "Kargu {} · يعمل منذ {} · USB: {} · التشغيل: {}"
+
+msgid "Uzak Yönetim'e bağlı"
+msgstr "متصل بالإدارة عن بُعد"
+
+msgid "bağımsız (yalnız bu makine)"
+msgstr "مستقل (هذا الجهاز فقط)"
+
+msgid "Kapalı: Kargu yalnız bu makinede çalışır, hiçbir olay makineden çıkmaz."
+msgstr "متوقف: يعمل Kargu على هذا الجهاز فقط ولا يغادره أي حدث."
+
+msgid "Olaylar bu makinenin kayıtlı olduğu Uzak Yönetim sunucusuna iletiliyor."
+msgstr "تُرسل الأحداث إلى خادم الإدارة عن بُعد المسجّل فيه هذا الجهاز."
+
+msgid "Açık ama iletilmiyor: makine Uzak Yönetim'e kayıtlı ve uzakyonetim-ajan servisi çalışıyor olmalı."
+msgstr "مفعّل لكن لا يُرسل: يجب أن يكون الجهاز مسجّلًا في الإدارة عن بُعد وأن تعمل خدمة uzakyonetim-ajan."
+
+msgid "Şu an yanıt vermiyor ({}); kural motoru çalışıyor."
+msgstr "لا يستجيب الآن ({})؛ محرك القواعد يعمل."
+
+msgid "{} olay açıklandı."
+msgstr "شُرح {} أحداث."
+
+msgid "Hazır; önemli olaylar Türkçe açıklanacak."
+msgstr "جاهز؛ ستُشرح الأحداث المهمة."
+
+msgid "Kapalı"
+msgstr "معطّل"
+
+msgid "Olaylar yalnız kural motoruyla değerlendiriliyor."
+msgstr "تُقيّم الأحداث بمحرك القواعد فقط."
+
+msgid "Hem klavye hem depolama gibi davranıyor: BadUSB olabilir."
+msgstr "يتصرف كلوحة مفاتيح وكوحدة تخزين معًا: قد يكون BadUSB."
+
+msgid "Ağ adaptörü: trafik bu cihaz üzerinden çıkabilir."
+msgstr "محوّل شبكة: قد تخرج البيانات عبر هذا الجهاز."
+
+msgid "Klavye/fare sınıfı: tanımıyorsanız tuş enjekte edebilir."
+msgstr "فئة لوحة مفاتيح/فأرة: إن كنت لا تعرفه فقد يحقن ضغطات مفاتيح."
+
+msgid "Geçersiz hedef: {}"
+msgstr "هدف غير صالح: {}"
+
+msgid "USB {} portunda artık cihaz yok."
+msgstr "لم يعد هناك جهاز على منفذ USB ‏{}."
+
+msgid "USB {} portunda artık başka bir cihaz var: {} ({}). Olaydaki cihaz değil; işlem reddedilecek."
+msgstr "يوجد الآن جهاز آخر على منفذ USB ‏{}: {} ({}). ليس الجهاز المذكور في الحدث؛ سيُرفض الإجراء."
+
+msgid "PID {} artık çalışmıyor."
+msgstr "لم تعد العملية PID {} تعمل."
+
+msgid "PID {} artık başka bir sürece ait ({}); olaydaki süreç sona ermiş. İşlem reddedilecek."
+msgstr "المعرّف PID {} يخص الآن عملية أخرى ({})؛ وانتهت العملية المذكورة في الحدث. سيُرفض الإجراء."
+
+msgid "{} (PID {}, kullanıcı {}) sonlandırılacak. Kaydedilmemiş işi varsa kaybolur; açtığı portlar ve bağlantılar kapanır."
+msgstr "ستُنهى {} (PID {}، المستخدم {}). سيضيع العمل غير المحفوظ؛ وتُغلق منافذها واتصالاتها."
+
+msgid "Süreç sonlandırılsın mı?"
+msgstr "إنهاء العملية؟"
+
+msgid "Dosya karantinaya alınsın mı?"
+msgstr "عزل الملف؟"
+
+msgid "{}\n\nDosya taşınır ve çalıştırılamaz hale gelir. Karantina sayfasından geri yükleyebilirsiniz."
+msgstr "{}\n\nيُنقل الملف ولا يعود قابلًا للتشغيل. يمكنك استعادته من صفحة العزل."
+
+msgid "Cihaz devre dışı bırakılsın mı?"
+msgstr "تعطيل الجهاز؟"
+
+msgid "hemen çalışmayı bırakır."
+msgstr "يتوقف عن العمل فورًا."
+
+msgid "Cihaz etkinleştirilsin mi?"
+msgstr "تفعيل الجهاز؟"
+
+msgid "etkinleştirilecek. Klavye/fare gibi davranan tanımadığınız bir cihaz tuş vuruşu gönderebilir."
+msgstr "سيُفعَّل. الجهاز المجهول الذي يتصرف كلوحة مفاتيح/فأرة قد يرسل ضغطات مفاتيح."
+
+msgid "Emin misiniz?"
+msgstr "هل أنت متأكد؟"
+
+msgid "USB {} hemen çalışmayı bırakır. Klavyeniz ya da farenizse bu cihazla geri alamazsınız."
+msgstr "يتوقف USB {} عن العمل فورًا. إن كان لوحة مفاتيحك أو فأرتك فلن تتمكن من التراجع به."
+
+msgid "İzin kaldırılsın mı?"
+msgstr "إزالة الإذن؟"
+
+msgid "{} {}\n\nBundan sonra bu öğe için yeniden uyarı verilir."
+msgstr "{} {}\n\nمن الآن ستصدر تنبيهات لهذا العنصر مجددًا."
+
+msgid "Dosya geri yüklensin mi?"
+msgstr "استعادة الملف؟"
+
+msgid "{}\n\nYalnız güvendiğiniz dosyaları geri yükleyin; çalıştırma izni kaldırılmış olarak döner."
+msgstr "{}\n\nاستعد فقط الملفات التي تثق بها؛ يعود دون إذن تشغيل."
+
+msgid "Kalıcı olarak silinsin mi?"
+msgstr "حذف نهائي؟"
+
+msgid "{}\n\nBu işlem geri alınamaz."
+msgstr "{}\n\nلا يمكن التراجع عن هذا الإجراء."
+
+msgid "Sil"
+msgstr "حذف"
+
+msgid "Tanınmayan USB cihazları engellenecek."
+msgstr "ستُحظر أجهزة USB غير المعروفة."
+
+msgid "Yeni USB cihazları için yalnız uyarılacak."
+msgstr "سيُكتفى بالتنبيه إلى أجهزة USB الجديدة."
+
+msgid "Geçici dizinlerden ve tehlikeli betiklerin çalıştırılması engellenecek."
+msgstr "سيُحظر التشغيل من المجلدات المؤقتة وتشغيل النصوص البرمجية الخطرة."
+
+msgid "Çalıştırmalar için yalnız uyarılacak."
+msgstr "سيُكتفى بالتنبيه إلى عمليات التشغيل."
+
+msgid "Önemli olaylar yerel YZ ile açıklanacak."
+msgstr "ستُشرح الأحداث المهمة بالذكاء الاصطناعي المحلي."
+
+msgid "YZ kapatılacak; yalnız kural motoru çalışacak."
+msgstr "سيُوقف الذكاء الاصطناعي؛ ويعمل محرك القواعد وحده."
+
+msgid "Olaylar (süreç, dosya ve cihaz adları dahil) bu makinenin kayıtlı olduğu Uzak Yönetim sunucusuna gönderilecek ve orada saklanacak."
+msgstr "ستُرسل الأحداث (مع أسماء العمليات والملفات والأجهزة) إلى خادم الإدارة عن بُعد المسجّل فيه هذا الجهاز وتُحفظ هناك."
+
+msgid "Kargu bağımsız çalışacak; olaylar artık sunucuya gönderilmeyecek."
+msgstr "سيعمل Kargu مستقلًا؛ ولن تُرسل الأحداث إلى الخادم بعد الآن."
+
+msgid "Sunucu yöneticisi bu makinede süreci sonlandırabilecek, cihaz engelleyebilecek ve karantinaya alabilecek."
+msgstr "سيتمكن مدير الخادم من إنهاء العمليات وحظر الأجهزة والعزل على هذا الجهاز."
+
+msgid "Sunucu yalnız izleyebilecek; eylem isteyemeyecek."
+msgstr "سيتمكن الخادم من المشاهدة فقط دون طلب إجراءات."
+
+msgid "Ayar değişecek."
+msgstr "سيتغير الإعداد."
+
+msgid "Ayar değiştirilsin mi?"
+msgstr "تغيير الإعداد؟"
+
+msgid "{}\n\nKargu birkaç saniyeliğine yeniden başlar."
+msgstr "{}\n\nيُعاد تشغيل Kargu لبضع ثوانٍ."
+
+msgid "Önerilen sertlik uygulansın mı?"
+msgstr "تطبيق التحصين الموصى به؟"
+
+msgid "Çekirdek güvenlik ayarları (sysctl) şimdi değişir ve /etc/sysctl.d/99-kargu.conf ile kalıcı olur. Chromium/Firefox kum havuzunu bozan ayarlar profilde yoktur."
+msgstr "تتغير إعدادات أمان النواة (sysctl) الآن وتصبح دائمة عبر /etc/sysctl.d/99-kargu.conf. لا يتضمن الملف إعدادات تُفسد صندوق الحماية في Chromium/Firefox."
+
+msgid "Uygula"
+msgstr "تطبيق"
+
+msgid "Kılavuz açılamadı ({}): {}"
+msgstr "تعذّر فتح الدليل ({}): {}"
+
+msgid "geçici bir dizinden (/tmp, /dev/shm, /var/tmp) çalışıyor; kötü amaçlı yazılımın tipik yeri"
+msgstr "يعمل من مجلد مؤقت (/tmp أو /dev/shm أو /var/tmp)؛ وهو مكان نموذجي للبرمجيات الخبيثة"
+
+msgid "çalışan dosya diskten silinmiş; iz gizleme belirtisi"
+msgstr "الملف المشغَّل محذوف من القرص؛ علامة على إخفاء الأثر"
+
+msgid "İndirilenler dizininden geliyor"
+msgstr "مصدره مجلد التنزيلات"
+
+msgid "root yetkisiyle çalışıyor"
+msgstr "يعمل بصلاحيات root"
+
+msgid "tüm ağ arayüzlerinde (0.0.0.0/::) dinliyor; ağdaki herkes ulaşabilir"
+msgstr "يستمع على جميع واجهات الشبكة (0.0.0.0/::)؛ يمكن لأي شخص على الشبكة الوصول إليه"
+
+msgid "genel internetteki bir adrese gidiyor"
+msgstr "يتصل بعنوان على الإنترنت العام"
+
+msgid "olağan dışı bir uzak porta bağlanıyor"
+msgstr "يتصل بمنفذ بعيد غير معتاد"
+
+msgid "bu süreç daha önce dış bağlantı kurmamıştı"
+msgstr "لم تُجرِ هذه العملية اتصالًا خارجيًا من قبل"
+
+msgid "bir kabuğun girdi/çıktısı doğrudan ağ soketine bağlı; ters kabuk belirtisi"
+msgstr "دخل/خرج صدفة موصول مباشرة بمقبس شبكة؛ علامة على صدفة عكسية"
+
+msgid "sürecin girdisi ve çıktısı doğrudan ağ soketine bağlı; uzaktan komut kanalı olabilir"
+msgstr "دخل العملية وخرجها موصولان مباشرة بمقبس شبكة؛ قد تكون قناة أوامر عن بُعد"
+
+msgid "kabuk ya da betik yorumlayıcısı"
+msgstr "صدفة أو مفسّر نصوص برمجية"
+
+msgid "internetten indirilen kod doğrudan kabuğa veriliyor (curl|sh)"
+msgstr "شيفرة منزّلة من الإنترنت تُمرَّر مباشرة إلى الصدفة (curl|sh)"
+
+msgid "gizlenmiş (base64/hex) yük çözülüp çalıştırılıyor"
+msgstr "يُفك ترميز حمولة مخفية (base64/hex) وتُشغَّل"
+
+msgid "/dev/tcp ile ağ bağlantısı; ters kabuk kalıbı"
+msgstr "اتصال شبكي عبر /dev/tcp؛ نمط صدفة عكسية"
+
+msgid "bilinen ters kabuk kalıbı (nc -e, socat exec, dup2+pty)"
+msgstr "نمط صدفة عكسية معروف (nc -e، ‏socat exec، ‏dup2+pty)"
+
+msgid "içerik gizlenmiş/karartılmış"
+msgstr "المحتوى مخفي/مموّه"
+
+msgid "yetki yükseltme denemesi (setuid, sudoers, shadow)"
+msgstr "محاولة رفع صلاحيات (setuid، ‏sudoers، ‏shadow)"
+
+msgid "kalıcılık kurmaya çalışıyor (cron, systemd, autostart, ssh anahtarı)"
+msgstr "يحاول ترسيخ وجوده (cron، ‏systemd، ‏autostart، مفتاح ssh)"
+
+msgid "/etc/ld.so.preload'a dokunuyor; tüm süreçlere kod enjekte edilebilir"
+msgstr "يعدّل /etc/ld.so.preload؛ يمكن حقن شيفرة في جميع العمليات"
+
+msgid "LD_PRELOAD ile kitaplık enjeksiyonu"
+msgstr "حقن مكتبة عبر LD_PRELOAD"
+
+msgid "günlük/geçmiş silerek iz gizliyor"
+msgstr "يخفي الأثر بحذف السجلات/التاريخ"
+
+msgid "güvenlik denetimlerini kapatmaya çalışıyor"
+msgstr "يحاول تعطيل ضوابط الأمان"
+
+msgid "çekirdek modülü yüklüyor"
+msgstr "يحمّل وحدة نواة"
+
+msgid "kripto para madencisi izleri"
+msgstr "آثار تعدين عملات مشفّرة"
+
+msgid "kurulum paketi/çalıştırılabilir paket"
+msgstr "حزمة تثبيت/حزمة قابلة للتشغيل"
+
+msgid "çalıştırma izni verilmiş"
+msgstr "مُنح إذن التشغيل"
+
+msgid "derlenmiş Linux ikilisi"
+msgstr "ملف Linux ثنائي مُصرَّف"
+
+msgid "uzantısı belge/resim gibi görünüyor ama içi çalıştırılabilir"
+msgstr "امتداده يوحي بمستند/صورة لكن محتواه قابل للتشغيل"
+
+msgid "web tarayıcısı bir kabuk/indirici başlattı"
+msgstr "شغّل متصفح الويب صدفة/أداة تنزيل"
+
+msgid "başka bir süreç tarayıcı profiline (parolalar, çerezler) erişiyor"
+msgstr "عملية أخرى تصل إلى ملف تعريف المتصفح (كلمات المرور، ملفات الارتباط)"
+
+msgid "tarayıcı eklenti dizini değişti"
+msgstr "تغيّر مجلد إضافات المتصفح"
+
+msgid "klavye/fare (HID) sınıfı; tuş vuruşu enjekte edebilir (BadUSB)"
+msgstr "من فئة لوحة المفاتيح/الفأرة (HID)؛ قد يحقن ضغطات مفاتيح (BadUSB)"
+
+msgid "aynı cihaz hem klavye hem depolama gibi davranıyor"
+msgstr "الجهاز نفسه يتصرف كلوحة مفاتيح ووحدة تخزين معًا"
+
+msgid "yığın depolama cihazı"
+msgstr "جهاز تخزين كتلي"
+
+msgid "yeni ağ adaptörü; trafik başka yoldan çıkabilir"
+msgstr "محوّل شبكة جديد؛ قد تخرج البيانات من مسار آخر"
+
+msgid "Thunderbolt/PCI cihazı; doğrudan bellek erişimi (DMA) yapabilir"
+msgstr "جهاز Thunderbolt/PCI؛ يمكنه الوصول المباشر إلى الذاكرة (DMA)"
+
+msgid "onaylı cihazlar listesinde değil"
+msgstr "ليس في قائمة الأجهزة الموثوقة"
+
+msgid "politika gereği yetkisiz bırakıldı"
+msgstr "تُرك دون تصريح بموجب السياسة"
+
+msgid "Kargu'nun kendisini hedefliyor"
+msgstr "يستهدف Kargu نفسه"
+
+msgid "bilinen bir hata ayıklayıcı"
+msgstr "مصحّح أخطاء معروف"
+
+msgid "yalnız kendi alt sürecini izliyor"
+msgstr "يراقب عمليته الفرعية فقط"
+
+msgid "başka bir kullanıcının sürecine dokunuyor"
+msgstr "يمس عملية مستخدم آخر"
+
+msgid "sistem çözümleyicisini atlayarak DNS sorgusu"
+msgstr "استعلام DNS يتجاوز محلّل النظام"
+
+msgid "giden trafik birden arttı"
+msgstr "ازدادت البيانات الصادرة فجأة"
+
+msgid "güvenli bir ayar zayıflatıldı"
+msgstr "أُضعف إعداد آمن"
+
+msgid "Kargu dosyaları değiştirildi"
+msgstr "تغيّرت ملفات Kargu"
+
+msgid "izin listesinde"
+msgstr "في قائمة السماح"
+
+msgid "gösterdiği yol gerçekte çalışan dosya değil; süreç kendi bağlama ad alanında başka bir dosyayı o yola bağlamış (kimlik gizleme)"
+msgstr "المسار المعروض ليس الملف الذي يعمل فعلًا؛ ربطت العملية ملفًا آخر بذلك المسار في فضاء التركيب الخاص بها (إخفاء هوية)"
+
+msgid "diske yazılmadan bellekten (memfd) çalıştırılıyor; dosyasız kötü amaçlı yazılım tekniği"
+msgstr "يعمل من الذاكرة (memfd) دون كتابته على القرص؛ أسلوب برمجيات خبيثة بلا ملفات"
+
+msgid "çekirdek olay kuyruğu taştı; bu sırada oluşan dosya/süreç olayları kaçırılmış olabilir"
+msgstr "فاضت قائمة أحداث النواة؛ ربما فاتت أحداث ملفات/عمليات وقعت في تلك الأثناء"
+
+msgid "bilinmeyen süreç"
+msgstr "عملية مجهولة"
+
+msgid "{}{} yeni bir port dinlemeye açtı: {}"
+msgstr "{}{} بدأ الاستماع على منفذ جديد: {}"
+
+msgid "{}{} dışarıya bağlandı: {}"
+msgstr "{}{} اتصل بالخارج: {}"
+
+msgid "Olası ters kabuk: {}{} → {}"
+msgstr "صدفة عكسية محتملة: {}{} ← {}"
+
+msgid "Giden trafik ani yükseldi: {} ({})"
+msgstr "ارتفاع مفاجئ في البيانات الصادرة: {} ({})"
+
+msgid "tüm arayüzler"
+msgstr "جميع الواجهات"
+
+msgid "{}{} sistem dışı bir DNS sunucusuna soruyor: {}"
+msgstr "{}{} يستعلم من خادم DNS خارج النظام: {}"
+
+msgid "Yeni cihaz takıldı: {} ({})"
+msgstr "وُصّل جهاز جديد: {} ({})"
+
+msgid "adsız cihaz"
+msgstr "جهاز بلا اسم"
+
+msgid "Cihaz çıkarıldı: {}"
+msgstr "أُزيل الجهاز: {}"
+
+msgid "Şüpheli çalıştırma: {}{}"
+msgstr "تشغيل مشبوه: {}{}"
+
+msgid "Çekirdek modülü yüklendi/yükleniyor: {}"
+msgstr "حُمّلت/تُحمَّل وحدة نواة: {}"
+
+msgid "{} başka bir sürece bağlandı (ptrace): {}"
+msgstr "{} ارتبط بعملية أخرى (ptrace): {}"
+
+msgid "bir süreç"
+msgstr "عملية ما"
+
+msgid "Kitaplık enjeksiyonu (LD_PRELOAD): {}{}"
+msgstr "حقن مكتبة (LD_PRELOAD): {}{}"
+
+msgid "Riskli dosya oluştu: {}"
+msgstr "أُنشئ ملف خطِر: {}"
+
+msgid "Tarayıcı riski: {}"
+msgstr "خطر في المتصفح: {}"
+
+msgid "Çalıştırma engellendi: {}"
+msgstr "مُنع التشغيل: {}"
+
+msgid "Sistem sertliği zayıf: {}"
+msgstr "تحصين النظام ضعيف: {}"
+
+msgid "Süreci sonlandır (port kapanır)"
+msgstr "أنهِ العملية (يُغلق المنفذ)"
+
+msgid "Süreci sonlandır (bağlantı kopar)"
+msgstr "أنهِ العملية (ينقطع الاتصال)"
+
+msgid "Tanıdık ve beklenen ise izin listesine ekle"
+msgstr "إن كان معروفًا ومتوقعًا فأضفه إلى قائمة السماح"
+
+msgid "Süreci hemen sonlandır"
+msgstr "أنهِ العملية فورًا"
+
+msgid "Dosyayı karantinaya al"
+msgstr "اعزل الملف"
+
+msgid "Dosyayı karantinaya al (çalıştırılamaz hale gelir)"
+msgstr "اعزل الملف (يصبح غير قابل للتشغيل)"
+
+msgid "Güvendiğiniz bir dosyaysa izin ver"
+msgstr "اسمح به إن كنت تثق بالملف"
+
+msgid "Cihazı tanıyorsanız etkinleştir"
+msgstr "فعّل الجهاز إن كنت تعرفه"
+
+msgid "Cihazı devre dışı bırak"
+msgstr "عطّل الجهاز"
+
+msgid "Bu cihaza kalıcı olarak güven"
+msgstr "ثق بهذا الجهاز دائمًا"
+
+msgid "Önerilen sertlik profilini uygula (kargu sertlestir)"
+msgstr "طبّق ملف التحصين الموصى به (kargu sertlestir)"
+
+msgid "`kargu portlar` ile en çok bağlantısı olan süreci bulun"
+msgstr "اعثر على العملية الأكثر اتصالات عبر `kargu portlar`"
+
+msgid "`modinfo` ile modülün kaynağını doğrulayın; tanımıyorsanız yeniden başlatın"
+msgstr "تحقق من مصدر الوحدة عبر `modinfo`؛ وإن لم تعرفها فأعد التشغيل"
+
+msgid "Kargu dosyalarını paket sürümüyle karşılaştırın ({})"
+msgstr "قارن ملفات Kargu بإصدار الحزمة ({})"
+
+msgid "Süreç ağacını ve dosyanın kaynağını inceleyin"
+msgstr "افحص شجرة العمليات ومصدر الملف"
+
+msgid "Yeni dinlenen port saldırı yüzeyini büyütür; beklemediğiniz bir servisse arka kapı olabilir."
+msgstr "يوسّع منفذ الاستماع الجديد سطح الهجوم؛ وقد يكون بابًا خلفيًا إن لم تكن الخدمة متوقعة."
+
+msgid "Daha önce görülmemiş bir dış bağlantı; veri sızdırma ya da komuta sunucusu olabilir."
+msgstr "اتصال خارجي لم يُشاهد من قبل؛ قد يكون تسريب بيانات أو خادم تحكم."
+
+msgid "Ani giden trafik büyük bir veri sızdırmasının belirtisi olabilir."
+msgstr "قد يدل الارتفاع المفاجئ في البيانات الصادرة على تسريب بيانات كبير."
+
+msgid "Sistem çözümleyicisini atlayan DNS, DNS tüneli ya da filtre atlatma olabilir."
+msgstr "قد يكون DNS الذي يتجاوز محلّل النظام نفق DNS أو تجاوزًا للترشيح."
+
+msgid "Tanınmayan donanım kötü amaçlı (BadUSB, ağ adaptörü) olabilir."
+msgstr "قد يكون العتاد غير المعروف خبيثًا (BadUSB، محوّل شبكة)."
+
+msgid "Bilgi amaçlı."
+msgstr "للعلم فقط."
+
+msgid "Çekirdek modülleri tam yetkiyle çalışır; rootkit'ler bu yolla yüklenir."
+msgstr "تعمل وحدات النواة بصلاحيات كاملة؛ وبهذه الطريقة تُحمَّل برمجيات rootkit."
+
+msgid "ptrace ile başka sürecin belleği okunup kod enjekte edilebilir."
+msgstr "يمكن عبر ptrace قراءة ذاكرة عملية أخرى وحقن شيفرة فيها."
+
+msgid "LD_PRELOAD ile programlara gizlice kod yüklenebilir."
+msgstr "يمكن عبر LD_PRELOAD تحميل شيفرة خفية في البرامج."
+
+msgid "Önerilen çekirdek güvenlik ayarlarından sapma istismarı kolaylaştırır."
+msgstr "الابتعاد عن إعدادات أمان النواة الموصى بها يسهّل الاستغلال."
+
+msgid "Kargu'nun kendi durum bildirimi."
+msgstr "إشعار حالة من Kargu نفسه."
+
+msgid "Bu davranış bilinen saldırı tekniklerine benziyor."
+msgstr "يشبه هذا السلوك أساليب هجوم معروفة."
+
+msgid "çekirdek adreslerini gizler (KASLR atlatmayı zorlaştırır)"
+msgstr "يخفي عناوين النواة (يصعّب تجاوز KASLR)"
+
+msgid "dmesg'i yalnız root okur"
+msgstr "لا يقرأ dmesg إلا root"
+
+msgid "ayrıcalıksız eBPF kapalı (çok sayıda çekirdek açığının giriş yolu)"
+msgstr "يعطّل eBPF لغير ذوي الصلاحيات (مدخل كثير من ثغرات النواة)"
+
+msgid "BPF JIT sertleştirme (JIT spraying)"
+msgstr "تحصين BPF JIT (‏JIT spraying)"
+
+msgid "süreçler yalnız kendi çocuklarını ptrace edebilir"
+msgstr "لا يمكن للعمليات تتبّع (ptrace) إلا عملياتها الفرعية"
+
+msgid "perf olaylarını ayrıcalıksızlara kapatır"
+msgstr "يمنع أحداث perf عن غير ذوي الصلاحيات"
+
+msgid "çalışırken başka çekirdek yüklenemez (yeniden başlatana dek geri alınamaz)"
+msgstr "لا يمكن تحميل نواة أخرى أثناء التشغيل (لا يُتراجع عنه حتى إعادة التشغيل)"
+
+msgid "tty hat disiplini modüllerinin otomatik yüklenmesini kapatır"
+msgstr "يعطّل التحميل التلقائي لوحدات انضباط خط tty"
+
+msgid "yapışkan dizinlerde sembolik bağ saldırılarına karşı"
+msgstr "ضد هجمات الروابط الرمزية في المجلدات اللاصقة"
+
+msgid "sabit bağ saldırılarına karşı"
+msgstr "ضد هجمات الروابط الصلبة"
+
+msgid "/tmp FIFO saldırılarına karşı"
+msgstr "ضد هجمات FIFO في ‎/tmp"
+
+msgid "/tmp dosya ele geçirme saldırılarına karşı"
+msgstr "ضد هجمات الاستيلاء على الملفات في ‎/tmp"
+
+msgid "setuid programlar bellek dökümü bırakmaz"
+msgstr "لا تترك برامج setuid تفريغًا للذاكرة"
+
+msgid "SYN taşkınına karşı"
+msgstr "ضد إغراق SYN"
+
+msgid "sahte kaynak adresli paketleri düşürür"
+msgstr "يُسقط الحزم ذات عنوان المصدر المزيّف"
+
+msgid "ICMP yönlendirmeleriyle trafik saptırmaya karşı"
+msgstr "ضد تحويل البيانات عبر إعادة توجيه ICMP"
+
+msgid "ICMP yönlendirmeleri (yeni arayüzler)"
+msgstr "إعادة توجيه ICMP (الواجهات الجديدة)"
+
+msgid "IPv6 ICMP yönlendirmeleri"
+msgstr "إعادة توجيه ICMP لـ IPv6"
+
+msgid "yönlendirici değilse ICMP yönlendirmesi göndermez"
+msgstr "لا يرسل إعادة توجيه ICMP ما لم يكن موجّهًا"
+
+msgid "kaynak yönlendirmeli paketleri reddeder"
+msgstr "يرفض الحزم ذات التوجيه من المصدر"
+
+msgid "smurf saldırılarına karşı"
+msgstr "ضد هجمات smurf"
+
+msgid "olanaksız adresli paketleri günlüğe yazar"
+msgstr "يسجّل الحزم ذات العناوين المستحيلة"
+
+msgid "{} sertlik ayarı önerilenin altında"
+msgstr "{} إعداد تحصين دون الموصى به"
+
+msgid "Çekirdek modülü yüklendi: {}"
+msgstr "حُمّلت وحدة نواة: {}"
+
+msgid "Kargu dosyası değişti: {}"
+msgstr "تغيّر ملف Kargu: {}"
+
+msgid "Süreç izleme başlatılamadı: {}"
+msgstr "تعذّر بدء مراقبة العمليات: {}"
+
+msgid "Süreç olayları taştı; çalışan süreçler yeniden taranıyor"
+msgstr "فاضت أحداث العمليات؛ يُعاد فحص العمليات الجارية"
+
+msgid "dinamik bağlayıcıyla"
+msgstr "عبر الرابط الديناميكي"
+
+msgid "{} — {} çalıştırma durduruldu"
+msgstr "{} — أُوقف تشغيل {}"
+
+msgid "{} çalıştırıldı"
+msgstr "شُغّل {}"
+
+msgid "{} (dönemsel taramada bulundu)"
+msgstr "{} (عُثر عليه في الفحص الدوري)"
+
+msgid "izleme sınırına ulaşıldı"
+msgstr "بُلغ حد المراقبة"
+
+msgid "çekirdek inotify sınırı (fs.inotify.max_user_watches) doldu"
+msgstr "امتلأ حد inotify في النواة (fs.inotify.max_user_watches)"
+
+msgid "Bazı dizinler izlenemiyor: {}"
+msgstr "لا يمكن مراقبة بعض المجلدات: {}"
+
+msgid "İndirilenler"
+msgstr "التنزيلات"
+
+msgid "Dosya izleme başlatılamadı"
+msgstr "تعذّر بدء مراقبة الملفات"
+
+msgid "Dosya olayları taştı; izlenen dizinler yeniden taranıyor"
+msgstr "فاضت أحداث الملفات؛ يُعاد فحص المجلدات المراقَبة"
+
+msgid "İzlenen dizin kayboldu: {} (yeniden oluşursa izlenir)"
+msgstr "اختفى المجلد المراقَب: {} (سيُراقَب إن أُنشئ من جديد)"
+
+msgid "/etc/ld.so.preload değişti"
+msgstr "تغيّر /etc/ld.so.preload"
+
+msgid "tarayıcı"
+msgstr "المتصفح"
+
+msgid "{} eklentisi {}: {}"
+msgstr "إضافة {} {}: {}"
+
+msgid "{} oluştu"
+msgstr "أُنشئ {}"
+
+msgid "adsız USB cihazı"
+msgstr "جهاز USB بلا اسم"
+
+msgid "ses"
+msgstr "صوت"
+
+msgid "iletişim (CDC)"
+msgstr "اتصالات (CDC)"
+
+msgid "HID (klavye/fare)"
+msgstr "HID (لوحة مفاتيح/فأرة)"
+
+msgid "görüntü"
+msgstr "صورة"
+
+msgid "yazıcı"
+msgstr "طابعة"
+
+msgid "yığın depolama"
+msgstr "تخزين كتلي"
+
+msgid "akıllı kart"
+msgstr "بطاقة ذكية"
+
+msgid "video"
+msgstr "فيديو"
+
+msgid "kablosuz denetleyici"
+msgstr "متحكم لاسلكي"
+
+msgid "çok amaçlı"
+msgstr "متعدد الأغراض"
+
+msgid "uygulamaya özel"
+msgstr "خاص بالتطبيق"
+
+msgid "üreticiye özel"
+msgstr "خاص بالشركة المصنّعة"
+
+msgid "diğer"
+msgstr "أخرى"
+
+msgid "Cihaz izleme başlatılamadı: {}"
+msgstr "تعذّر بدء مراقبة الأجهزة: {}"
+
+msgid "{} (Kargu başlamadan önce takılmış)"
+msgstr "{} (وُصّل قبل بدء Kargu)"
+
+msgid "{} çıkarıldı"
+msgstr "استُخرج {}"
+
+msgid "USB cihazı"
+msgstr "جهاز USB"
+
+msgid "Yeni ağ arayüzü: {}"
+msgstr "واجهة شبكة جديدة: {}"
+
+msgid "ağ arayüzü {}"
+msgstr "واجهة الشبكة {}"
+
+msgid "Yeni {} cihazı"
+msgstr "جهاز جديد: {}"
+
+msgid "{} takıldı"
+msgstr "وُصّل {}"
+
+msgid "ilk açılışta takılı: {}"
+msgstr "موصول عند أول تشغيل: {}"
+
+msgid "engelle politikasına geçerken takılı: {}"
+msgstr "موصول عند الانتقال إلى سياسة الحظر: {}"
+
+msgid "{} {} portunu dinlemeye açtı"
+msgstr "بدأ {} الاستماع على المنفذ {}"
+
+msgid "{} girdi/çıktısı {} adresine bağlı"
+msgstr "دخل/خرج {} موصول بـ {}"
+
+msgid "{} doğrudan {} DNS sunucusuna soruyor"
+msgstr "يستعلم {} مباشرة من خادم DNS ‏{}"
+
+msgid "Giden trafik {} (ortalama {})"
+msgstr "البيانات الصادرة {} (المتوسط {})"
+
+msgid "Çalıştırma denetimi başlatılamadı (engelle politikası etkisiz): {}"
+msgstr "تعذّر بدء مراقبة التشغيل (سياسة الحظر بلا أثر): {}"
+
+msgid "Çalıştırma denetimi hiçbir dosya sistemine kurulamadı"
+msgstr "تعذّر تركيب مراقبة التشغيل على أي نظام ملفات"
+
+msgid "Çalıştırma denetimi {} dosya sisteminde etkin ({} süperblok, {} bağlama işareti)"
+msgstr "مراقبة التشغيل فعّالة على {} من أنظمة الملفات ({} كتلة عليا، {} علامة تركيب)"
+
+msgid "Çalıştırma denetimi şu yerlerde yalnız Kargu'nun kendi bağlama ad alanında etkili olabilir: {}"
+msgstr "قد لا تعمل مراقبة التشغيل إلا في فضاء التركيب الخاص بـ Kargu في: {}"
+
+msgid "{} çalıştırılması engellendi"
+msgstr "مُنع تشغيل {}"
+
+msgid "izin listesine eklendi: {}"
+msgstr "أُضيف إلى قائمة السماح: {}"
+
+msgid "sysctl uygulamak için: sudo kargu sertlestir"
+msgstr "لتطبيق sysctl: sudo kargu sertlestir"
+
+msgid "'incele' elle yapılır"
+msgstr "يُنفَّذ 'incele' يدويًا"
+
+msgid "başlangıç sayı olmalı"
+msgstr "يجب أن تكون البداية رقمًا"
+
+msgid "pid sayı olmalı"
+msgstr "يجب أن يكون pid رقمًا"
+
+msgid "bu süreç sonlandırılamaz"
+msgstr "لا يمكن إنهاء هذه العملية"
+
+msgid "süreç yok"
+msgstr "لا توجد عملية كهذه"
+
+msgid "süreç değişmiş: PID artık başka bir sürece ait; sonlandırılmadı"
+msgstr "تغيّرت العملية: أصبح PID لعملية أخرى؛ لم تُنهَ"
+
+msgid "systemd sonlandırılamaz"
+msgstr "لا يمكن إنهاء systemd"
+
+msgid "{} (PID {}) sonlandırıldı"
+msgstr "أُنهي {} (PID {})"
+
+msgid "{} (PID {}) zorla sonlandırıldı (SIGKILL)"
+msgstr "أُنهي {} (PID {}) قسرًا (SIGKILL)"
+
+msgid "geçersiz USB veri yolu kimliği"
+msgstr "معرّف ناقل USB غير صالح"
+
+msgid "bu portta USB cihazı yok"
+msgstr "لا يوجد جهاز USB في هذا المنفذ"
+
+msgid "{} portundaki cihaz değişmiş ({}, {}); olaydaki cihaz değil, işlem yapılmadı"
+msgstr "تغيّر الجهاز في المنفذ {} ({}، {})؛ ليس الجهاز المذكور في الحدث، ولم يُتخذ إجراء"
+
+msgid "etkinleştirildi"
+msgstr "فُعّل"
+
+msgid "devre dışı bırakıldı"
+msgstr "عُطّل"
+
+msgid "yalnız /tmp, /var/tmp, /dev/shm, /run/user, /run/lock ve /home altındaki dosyalar karantinaya alınır (mutlak, '..' içermeyen yol)"
+msgstr "لا يُعزل إلا ما كان تحت /tmp و/var/tmp و/dev/shm و/run/user و/run/lock و/home (مسار مطلق دون '..')"
+
+msgid "dosyanın birden çok sabit bağı var; elle inceleyin"
+msgstr "للملف عدة روابط صلبة؛ افحصه يدويًا"
+
+msgid "dosya işlem sırasında değişti; karantina iptal edildi"
+msgstr "تغيّر الملف أثناء العملية؛ أُلغي العزل"
+
+msgid "{} silinemedi: {}"
+msgstr "تعذّر حذف {}: {}"
+
+msgid "yüksek"
+msgstr "مرتفع"
+
+msgid "yetki yok: '{}' grubuna katılın"
+msgstr "لا صلاحية: انضم إلى المجموعة '{}'"
+
+msgid "geçersiz JSON"
+msgstr "JSON غير صالح"
+
+msgid "#{} son {} olay arasında yok"
+msgstr "#{} ليس ضمن آخر {} حدثًا"
+
+msgid "bu işlem için root ya da '{}' grubu gerekli"
+msgstr "يلزم لهذا root أو المجموعة '{}'"
+
+msgid "{} ayar uygulandı, /etc/sysctl.d/99-kargu.conf yazıldı"
+msgstr "طُبّق {} إعدادًا وكُتب /etc/sysctl.d/99-kargu.conf"
+
+msgid "YZ kapalı (yz_etkin = hayir)"
+msgstr "الذكاء الاصطناعي معطّل (yz_etkin = hayir)"
+
+msgid "#{} bulunamadı"
+msgstr "لم يُعثر على #{}"
+
+msgid "#{} YZ'ye soruldu; yanıt olay akışında güncelleme olarak gelir"
+msgstr "سُئل الذكاء الاصطناعي عن #{}؛ سيصل الجواب كتحديث في تدفق الأحداث"
+
+msgid "analiz hattı hazır değil"
+msgstr "سلسلة التحليل غير جاهزة"
+
+msgid "{} = {} kaydedildi; Kargu yeniden başlıyor"
+msgstr "حُفظ {} = {}؛ يُعاد تشغيل Kargu"
+
+msgid "uzak_abone yalnız root (Uzak Yönetim ajanı) içindir"
+msgstr "uzak_abone مخصص لـ root فقط (وكيل الإدارة عن بُعد)"
+
+msgid "Kargu bağımsız çalışıyor (calisma_kipi = bagimsiz); olaylar makineden çıkmaz"
+msgstr "Kargu يعمل مستقلًا (calisma_kipi = bagimsiz)؛ لا تغادر الأحداث الجهاز"
+
+msgid "merkeze olay akışı başladı"
+msgstr "بدأ تدفق الأحداث إلى المركز"
+
+msgid "olay akışı başladı"
+msgstr "بدأ تدفق الأحداث"
+
+msgid "eylem için root ya da '{}' grubu gerekli"
+msgstr "يلزم للإجراء root أو المجموعة '{}'"
+
+msgid "bilinmeyen eylem"
+msgstr "إجراء غير معروف"
+
+msgid "Kargu bağımsız çalışıyor; sunucu eylem isteyemez"
+msgstr "Kargu يعمل مستقلًا؛ لا يمكن للخادم طلب إجراء"
+
+msgid "bu makinenin yerel ayarı (uzak_eylem = {}) sunucunun '{}' istemesine izin vermiyor"
+msgstr "الإعداد المحلي لهذا الجهاز (uzak_eylem = {}) لا يسمح للخادم بطلب '{}'"
+
+msgid "'{}' grubundasınız ama soket erişimi reddedildi; soket izinlerini denetleyin."
+msgstr "أنت في المجموعة '{}' لكن رُفض الوصول إلى المقبس؛ تحقق من أذوناته."
+
+msgid "'{}' grubuna eklendiniz ama bu oturum eklemeden önce açıldı. Oturumu kapatıp yeniden açın."
+msgstr "أُضفت إلى المجموعة '{}' لكن هذه الجلسة فُتحت قبل ذلك. سجّل الخروج ثم ادخل من جديد."
+
+msgid "'{}' grubunda değilsiniz: sudo gpasswd -a {} {}, ardından oturumu kapatıp açın."
+msgstr "لست في المجموعة '{}': sudo gpasswd -a {} {}، ثم سجّل الخروج وادخل من جديد."
+
+msgid "erişim reddedildi — {}"
+msgstr "رُفض الوصول — {}"
+
+msgid "{}: {} — kargud çalışmıyor olabilir (sudo systemctl status kargud)"
+msgstr "{}: {} — ربما kargud لا يعمل (sudo systemctl status kargud)"
+
+msgid "yanıt: {}"
+msgstr "الرد: {}"
+
+msgid "izin listesinde yok: {} {}"
+msgstr "ليس في قائمة السماح: {} {}"
+
+msgid "izin listesinden çıkarıldı: {} {}"
+msgstr "أُزيل من قائمة السماح: {} {}"
+
+msgid "geçersiz ad"
+msgstr "اسم غير صالح"
+
+msgid "kaynak yolu kaydı yok"
+msgstr "لا يوجد سجل للمسار الأصلي"
+
+msgid "kaynak yolu izinli alanda değil"
+msgstr "المسار الأصلي خارج المنطقة المسموح بها"
+
+msgid "{} zaten var; önce onu taşıyın"
+msgstr "{} موجود بالفعل؛ انقله أولًا"
+
+msgid "geri yüklendi (çalıştırma izni kaldırıldı): {}"
+msgstr "استُعيد (أُزيل إذن التشغيل): {}"
+
+msgid "kalıcı olarak silindi: {}"
+msgstr "حُذف نهائيًا: {}"
+
+msgid "'{}' panelden değiştirilemez"
+msgstr "لا يمكن تغيير '{}' من اللوحة"
+
+msgid "geçersiz değer"
+msgstr "قيمة غير صالحة"
+
+msgid "KURULU"
+msgstr "متصل"
+
+msgid "SYN_GÖNDERİLDİ"
+msgstr "أُرسل_SYN"
+
+msgid "DİNLİYOR"
+msgstr "يستمع"
+
+msgid "AÇIK"
+msgstr "مفتوح"
+
+msgid "BAĞLI"
+msgstr "مرتبط"
+
+msgid "DİĞER"
+msgstr "أخرى"
+
+msgid "devre açık (YZ geçici olarak atlanıyor)"
+msgstr "القاطع مفتوح (يُتجاوز الذكاء الاصطناعي مؤقتًا)"
+
+msgid "bağlanılamadı: {}"
+msgstr "تعذّر الاتصال: {}"
+
+msgid "zaman aşımı"
+msgstr "انتهت المهلة"
+
+msgid "geçersiz yanıt: {}"
+msgstr "رد غير صالح: {}"
+
+msgid "adres çözülemedi"
+msgstr "تعذّر تحليل العنوان"
+
+msgid "{} adresindeki dinleyici beklenen YZ servisine ait değil (sahip uid {})"
+msgstr "الخدمة على {} ليست خدمة الذكاء الاصطناعي المتوقعة (uid المالك {})"
+
+msgid "yanıt çok büyük"
+msgstr "الرد كبير جدًا"
+
+msgid "HTTP başlığı eksik"
+msgstr "ترويسة HTTP ناقصة"
+
+msgid "durum satırı"
+msgstr "سطر الحالة"
+
+msgid "içerik JSON değil: {}"
+msgstr "المحتوى ليس JSON: {}"
+
+msgid "{} (YZ notu, daha düşük risk gördü: {})"
+msgstr "{} (ملاحظة الذكاء الاصطناعي، يرى خطرًا أقل: {})"
+
+msgid "KRİTİK"
+msgstr "حرج"
+
+msgid "YÜKSEK"
+msgstr "عالٍ"
+
+msgid "ORTA"
+msgstr "متوسط"
+
+msgid "DÜŞÜK"
+msgstr "منخفض"
+
+msgid "BİLGİ"
+msgstr "معلومة"
+
+msgid "Koruma Kalkanı"
+msgstr "درع الحماية"
+
+msgid "Tehditler, ağ, cihazlar ve yapay zekâ açıklamaları"
+msgstr "التهديدات والشبكة والأجهزة وشروح الذكاء الاصطناعي"

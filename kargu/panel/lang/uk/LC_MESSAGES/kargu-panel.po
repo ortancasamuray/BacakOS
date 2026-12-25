@@ -1,0 +1,1341 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: uk\n"
+
+msgid "YZ"
+msgstr "ШІ"
+
+msgid "Kargu"
+msgstr "Kargu"
+
+msgid "Kargu servisine bağlanılıyor…"
+msgstr "Підключення до служби Kargu…"
+
+msgid "Onayla"
+msgstr "Підтвердити"
+
+msgid "Genel bakış"
+msgstr "Огляд"
+
+msgid "Olaylar"
+msgstr "Події"
+
+msgid "Ağ"
+msgstr "Мережа"
+
+msgid "Cihazlar"
+msgstr "Пристрої"
+
+msgid "İzinler"
+msgstr "Дозволи"
+
+msgid "Karantina"
+msgstr "Карантин"
+
+msgid "Ayarlar"
+msgstr "Налаштування"
+
+msgid "Hakkında"
+msgstr "Про програму"
+
+msgid "Güvende"
+msgstr "Захищено"
+
+msgid "Dikkat"
+msgstr "Увага"
+
+msgid "Tehdit"
+msgstr "Загроза"
+
+msgid "Bağlantı yok"
+msgstr "Немає з'єднання"
+
+msgid "Yönetici yetkisi"
+msgstr "Права адміністратора"
+
+msgid "Yalnız izleme yetkisi"
+msgstr "Лише перегляд"
+
+msgid "Servis bağlantısı yok"
+msgstr "Немає зв'язку зі службою"
+
+msgid "Olayları incele"
+msgstr "Переглянути події"
+
+msgid "SON 24 SAAT"
+msgstr "ОСТАННІ 24 ГОДИНИ"
+
+msgid "Kritik"
+msgstr "Критична"
+
+msgid "Yüksek"
+msgstr "Висока"
+
+msgid "Orta"
+msgstr "Середній"
+
+msgid "Birleştirilen tekrar"
+msgstr "Об'єднані повтори"
+
+msgid "MERKEZÎ YÖNETİM"
+msgstr "ЦЕНТРАЛЬНЕ КЕРУВАННЯ"
+
+msgid "Olayları Uzak Yönetim sunucusuna gönder"
+msgstr "Надсилати події на сервер віддаленого керування"
+
+msgid "Sunucu koruyucu eylem yapabilsin"
+msgstr "Дозволити серверу захисні дії"
+
+msgid "Açıkken sunucu yöneticisi bu makinede süreci sonlandırabilir, USB cihazını engelleyebilir ve dosyayı karantinaya alabilir. İzin veren eylemler (cihaza izin, izin listesi) yalnız kargu.conf'ta 'uzak_eylem = hepsi' ile açılır."
+msgstr "Якщо ввімкнено, адміністратор сервера може завершувати процеси, блокувати USB-пристрої та поміщати файли в карантин на цьому комп'ютері. Дозвільні дії (пристрій, список дозволених) вмикаються лише за 'uzak_eylem = hepsi' у kargu.conf."
+
+msgid "YAPAY ZEKÂ"
+msgstr "ШТУЧНИЙ ІНТЕЛЕКТ"
+
+msgid "SİSTEM SERTLİĞİ"
+msgstr "ПОСИЛЕННЯ ЗАХИСТУ СИСТЕМИ"
+
+msgid "önerilen çekirdek ayarı uygun"
+msgstr "рекомендованих налаштувань ядра в порядку"
+
+msgid "Sertleştir"
+msgstr "Посилити"
+
+msgid "Ayrıntı"
+msgstr "Докладно"
+
+msgid "SON ÖNEMLİ OLAYLAR"
+msgstr "ОСТАННІ ВАЖЛИВІ ПОДІЇ"
+
+msgid "Yüksek ya da kritik önemde olay yok."
+msgstr "Немає подій високої чи критичної важливості."
+
+msgid "Ara: süreç, dosya, IP…"
+msgstr "Пошук: процес, файл, IP…"
+
+msgid "Tümü"
+msgstr "Усі"
+
+msgid "Önemli"
+msgstr "Важливі"
+
+msgid "Cihaz"
+msgstr "Пристрій"
+
+msgid "Süreç"
+msgstr "Процес"
+
+msgid "Dosya"
+msgstr "Файл"
+
+msgid "Sistem"
+msgstr "Система"
+
+msgid "Bu süzgeçte olay yok."
+msgstr "Немає подій для цього фільтра."
+
+msgid "← Liste"
+msgstr "← Список"
+
+msgid "NE OLDU?"
+msgstr "ЩО СТАЛОСЯ?"
+
+msgid "NEDEN ÖNEMLİ?"
+msgstr "ЧОМУ ЦЕ ВАЖЛИВО?"
+
+msgid "NE YAPABİLİRSİNİZ?"
+msgstr "ЩО МОЖНА ЗРОБИТИ?"
+
+msgid "Eylemler için yönetici ('{}') grubunda olmanız gerekir."
+msgstr "Для дій потрібно бути в групі адміністраторів ('{}')."
+
+msgid "YZ'ye yeniden sor"
+msgstr "Запитати ШІ ще раз"
+
+msgid "YZ'ye sor"
+msgstr "Запитати ШІ"
+
+msgid "TEKNİK AYRINTI"
+msgstr "ТЕХНІЧНІ ПОДРОБИЦІ"
+
+msgid "Açık portlar ve bağlantılar"
+msgstr "Відкриті порти та з'єднання"
+
+msgid "Bağlantılar"
+msgstr "З'єднання"
+
+msgid "Ara: port, süreç…"
+msgstr "Пошук: порт, процес…"
+
+msgid "PROTO"
+msgstr "PROTO"
+
+msgid "YEREL"
+msgstr "ЛОКАЛЬНИЙ"
+
+msgid "UZAK"
+msgstr "ВІДДАЛЕНИЙ"
+
+msgid "SÜREÇ"
+msgstr "ПРОЦЕС"
+
+msgid "KULLANICI"
+msgstr "КОРИСТУВАЧ"
+
+msgid "  (PID {})"
+msgstr "  (PID {})"
+
+msgid "Sonlandır"
+msgstr "Завершити"
+
+msgid "USB cihazları"
+msgstr "USB-пристрої"
+
+msgid "Politika: izin listesinde olmayan yeni cihazlar engellenir."
+msgstr "Політика: нові пристрої не зі списку дозволених блокуються."
+
+msgid "Politika: yeni cihazlar için uyarılır, engellenmez. Ayarlar'dan değiştirebilirsiniz."
+msgstr "Політика: про нові пристрої надходить попередження, без блокування. Змінюється в налаштуваннях."
+
+msgid "Takılı USB cihazı yok."
+msgstr "Немає підключених USB-пристроїв."
+
+msgid "Engelli"
+msgstr "Заблоковано"
+
+msgid "Güvenilir"
+msgstr "Довірений"
+
+msgid "Tanınmıyor"
+msgstr "Невідомий"
+
+msgid "{} · veri yolu {} · {}"
+msgstr "{} · шина {} · {}"
+
+msgid "Güven"
+msgstr "Довіряти"
+
+msgid "Etkinleştir"
+msgstr "Увімкнути"
+
+msgid "Engelle"
+msgstr "Блокувати"
+
+msgid "İzin listesi"
+msgstr "Список дозволених"
+
+msgid "Buradaki cihaz, süreç, port ve dosyalar için uyarı verilmez; engelle politikasında izin verilir."
+msgstr "Для перелічених тут пристроїв, процесів, портів і файлів попереджень немає; політика блокування їх пропускає."
+
+msgid "vid:pid:seri  (ör. 046d:c52b:*)"
+msgstr "vid:pid:серійний  (напр. 046d:c52b:*)"
+
+msgid "sha256 özeti (64 karakter)"
+msgstr "хеш sha256 (64 символи)"
+
+msgid "Ekle"
+msgstr "Додати"
+
+msgid "Kaldır"
+msgstr "Прибрати"
+
+msgid "Karantinadaki dosyalar çalıştırılamaz ve okunamaz. Geri yüklenen dosyanın çalıştırma izni kaldırılır."
+msgstr "Файли в карантині не можна запустити чи прочитати. Відновлений файл втрачає право на запуск."
+
+msgid "Karantina boş."
+msgstr "Карантин порожній."
+
+msgid "Geri yükle"
+msgstr "Відновити"
+
+msgid "Kalıcı sil"
+msgstr "Видалити назавжди"
+
+msgid "Ayarları değiştirmek için yönetici ('{}') grubunda olmanız gerekir."
+msgstr "Щоб змінювати налаштування, потрібно бути в групі адміністраторів ('{}')."
+
+msgid "KORUMA POLİTİKASI"
+msgstr "ПОЛІТИКА ЗАХИСТУ"
+
+msgid "Tanınmayan USB cihazlarını engelle"
+msgstr "Блокувати невідомі USB-пристрої"
+
+msgid "Açıkken izin listesinde olmayan yeni cihaz (klavye taklidi yapan BadUSB dahil) yetkisiz kalır; Cihazlar sayfasından etkinleştirebilirsiniz."
+msgstr "Якщо ввімкнено, новий пристрій не зі списку дозволених (зокрема BadUSB під виглядом клавіатури) лишається неавторизованим; увімкнути його можна на сторінці «Пристрої»."
+
+msgid "Geçici dizinlerden çalıştırmayı engelle"
+msgstr "Блокувати запуск із тимчасових тек"
+
+msgid "/tmp, /dev/shm ve İndirilenler'deki programlar ile ters kabuk / curl|sh içeren betikler çalıştırılamaz. Güvendiğiniz dosyaya izin listesinden izin verin."
+msgstr "Програми з /tmp, /dev/shm і «Завантажень», а також скрипти зі зворотною оболонкою / curl|sh не запустяться. Довірений файл дозвольте через список дозволених."
+
+msgid "Olayları yerel YZ ile açıkla (Ollama)"
+msgstr "Пояснювати події локальним ШІ (Ollama)"
+
+msgid "Model"
+msgstr "Модель"
+
+msgid "Kaydet"
+msgstr "Зберегти"
+
+msgid "YZ yanıt vermezse ya da süre dolarsa kural motoru kesintisiz çalışır. Telemetri bu makineden çıkmaz."
+msgstr "Якщо ШІ не відповідає або час вийшов, рушій правил працює без перерви. Телеметрія не залишає цей комп'ютер."
+
+msgid "{} / {} ayar uygun"
+msgstr "{} / {} налаштувань у порядку"
+
+msgid "Önerilen profili uygula"
+msgstr "Застосувати рекомендований профіль"
+
+msgid "GÖRÜNÜM"
+msgstr "ВИГЛЯД"
+
+msgid "Koyu mod (tüm masaüstü)"
+msgstr "Темний режим (увесь робочий стіл)"
+
+msgid "Dil"
+msgstr "Мова"
+
+msgid "Değiştir"
+msgstr "Змінити"
+
+msgid "Koruma kalkanı · saldırı tespit sistemi (HIDS)"
+msgstr "Захисний щит · система виявлення вторгнень (HIDS)"
+
+msgid "SÜRÜM"
+msgstr "ВЕРСІЯ"
+
+msgid "Panel"
+msgstr "Панель"
+
+msgid "Servis (kargud)"
+msgstr "Служба (kargud)"
+
+msgid "bağlantı yok"
+msgstr "немає з'єднання"
+
+msgid "Çalışma kipi"
+msgstr "Режим роботи"
+
+msgid "Yapay zekâ"
+msgstr "Штучний інтелект"
+
+msgid "açık · {}"
+msgstr "увімкнено · {}"
+
+msgid "kapalı (kural motoru)"
+msgstr "вимкнено (рушій правил)"
+
+msgid "NE YAPAR"
+msgstr "ЩО ВІН РОБИТЬ"
+
+msgid "Kargu bu bilgisayarı sürekli izler ve şüpheli davranışları anında bildirir:"
+msgstr "Kargu постійно стежить за цим комп'ютером і одразу повідомляє про підозрілу поведінку:"
+
+msgid "Geçici dizinlerden çalıştırılan programlar, curl | sh ve ters kabuk girişimleri"
+msgstr "Програми, запущені з тимчасових тек, спроби curl | sh і зворотної оболонки"
+
+msgid "ptrace ile süreç enjeksiyonu, LD_PRELOAD ve çekirdek modülü yükleme"
+msgstr "Втручання в процеси через ptrace, LD_PRELOAD і завантаження модулів ядра"
+
+msgid "Yeni dinleyen portlar, yeni dış bağlantılar ve ani trafik sıçramaları"
+msgstr "Нові порти прослуховування, нові зовнішні з'єднання та різкі сплески трафіку"
+
+msgid "Takılan USB cihazları (BadUSB dahil) ve izin listesi"
+msgstr "Підключені USB-пристрої (зокрема BadUSB) і список дозволених"
+
+msgid "Çekirdek güvenlik (sysctl) ayarlarındaki zayıflıklar"
+msgstr "Слабкі місця в налаштуваннях безпеки ядра (sysctl)"
+
+msgid "Her olay önem derecesiyle birlikte Türkçe açıklanır ve önerilen adımlar (süreci sonlandır, karantinaya al, izin ver) tek tıkla uygulanabilir."
+msgstr "Кожну подію зрозуміло пояснено із зазначенням важливості, а запропоновані кроки (завершити процес, у карантин, дозволити) виконуються одним дотиком."
+
+msgid "GİZLİLİK"
+msgstr "КОНФІДЕНЦІЙНІСТЬ"
+
+msgid "Olaylar bu makinede tutulur ve okulun Uzak Yönetim sunucusuna da gönderilir."
+msgstr "Події зберігаються на цьому комп'ютері й також надсилаються на шкільний сервер віддаленого керування."
+
+msgid "Olaylar yalnızca bu makinede tutulur; hiçbir veri dışarı gönderilmez."
+msgstr "Події зберігаються лише на цьому комп'ютері; жодні дані назовні не надсилаються."
+
+msgid "Yapay zekâ açıklamaları yerel Ollama ile üretilir; YZ yoksa kural motoru kesintisiz çalışır."
+msgstr "Пояснення ШІ створює локальна Ollama; без ШІ рушій правил працює без перерви."
+
+msgid "BELGELER VE LİSANS"
+msgstr "ДОКУМЕНТИ ТА ЛІЦЕНЗІЯ"
+
+msgid "Geliştiren: Anadolu Panteri · anadolupanteri.org.tr"
+msgstr "Розробник: Anadolu Panteri · anadolupanteri.org.tr"
+
+msgid "Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri altında dağıtılır."
+msgstr "Вільне ПЗ, поширюється за GNU GPL 3.0 або новішою версією."
+
+msgid "Kullanım kılavuzunu aç"
+msgstr "Відкрити посібник"
+
+msgid "Vazgeç"
+msgstr "Скасувати"
+
+msgid "Kargu'ya erişim izni yok"
+msgstr "Немає доступу до Kargu"
+
+msgid "Kargu servisine ulaşılamıyor"
+msgstr "Служба Kargu недоступна"
+
+msgid "Süreci sonlandır"
+msgstr "Завершити процес"
+
+msgid "Cihazı engelle"
+msgstr "Заблокувати пристрій"
+
+msgid "Cihazı etkinleştir"
+msgstr "Увімкнути пристрій"
+
+msgid "Karantinaya al"
+msgstr "Помістити в карантин"
+
+msgid "İzin listesine ekle"
+msgstr "Додати до списку дозволених"
+
+msgid "Önerilen sertliği uygula"
+msgstr "Застосувати рекомендоване посилення"
+
+msgid "tür: {}\nözne: {}\nişaretler: {}\n\n{}"
+msgstr "вид: {}\nоб'єкт: {}\nознаки: {}\n\n{}"
+
+msgid "YZ açıklaması ({}, {} ms)"
+msgstr "Пояснення ШІ ({}, {} мс)"
+
+msgid "Kural motoru"
+msgstr "Рушій правил"
+
+msgid "Son 24 saatte {} kritik olay"
+msgstr "Критичних подій за останні 24 години: {}"
+
+msgid "Son 24 saatte {} önemli olay"
+msgstr "Важливих подій за останні 24 години: {}"
+
+msgid "Bilgisayarınız korunuyor"
+msgstr "Ваш комп'ютер захищено"
+
+msgid "{} gün {} saat"
+msgstr "{} д {} год"
+
+msgid "{} saat {} dk"
+msgstr "{} год {} хв"
+
+msgid "engelle"
+msgstr "блокувати"
+
+msgid "uyar"
+msgstr "попереджати"
+
+msgid "Kargu {} · {} çalışıyor · USB: {} · çalıştırma: {}"
+msgstr "Kargu {} · працює {} · USB: {} · запуск: {}"
+
+msgid "Uzak Yönetim'e bağlı"
+msgstr "підключено до віддаленого керування"
+
+msgid "bağımsız (yalnız bu makine)"
+msgstr "автономно (лише цей комп'ютер)"
+
+msgid "Kapalı: Kargu yalnız bu makinede çalışır, hiçbir olay makineden çıkmaz."
+msgstr "Вимкнено: Kargu працює лише на цьому комп'ютері, події його не залишають."
+
+msgid "Olaylar bu makinenin kayıtlı olduğu Uzak Yönetim sunucusuna iletiliyor."
+msgstr "Події передаються на сервер віддаленого керування, де зареєстровано цей комп'ютер."
+
+msgid "Açık ama iletilmiyor: makine Uzak Yönetim'e kayıtlı ve uzakyonetim-ajan servisi çalışıyor olmalı."
+msgstr "Увімкнено, але не передається: комп'ютер має бути зареєстрований у віддаленому керуванні, а служба uzakyonetim-ajan — працювати."
+
+msgid "Şu an yanıt vermiyor ({}); kural motoru çalışıyor."
+msgstr "Зараз не відповідає ({}); працює рушій правил."
+
+msgid "{} olay açıklandı."
+msgstr "Пояснено подій: {}."
+
+msgid "Hazır; önemli olaylar Türkçe açıklanacak."
+msgstr "Готово; важливі події буде пояснено."
+
+msgid "Kapalı"
+msgstr "Вимкнено"
+
+msgid "Olaylar yalnız kural motoruyla değerlendiriliyor."
+msgstr "Події оцінює лише рушій правил."
+
+msgid "Hem klavye hem depolama gibi davranıyor: BadUSB olabilir."
+msgstr "Поводиться і як клавіатура, і як накопичувач: можливо, це BadUSB."
+
+msgid "Ağ adaptörü: trafik bu cihaz üzerinden çıkabilir."
+msgstr "Мережевий адаптер: трафік може йти через цей пристрій."
+
+msgid "Klavye/fare sınıfı: tanımıyorsanız tuş enjekte edebilir."
+msgstr "Клас клавіатура/миша: якщо він вам незнайомий, він може вводити натискання клавіш."
+
+msgid "Geçersiz hedef: {}"
+msgstr "Неприпустима ціль: {}"
+
+msgid "USB {} portunda artık cihaz yok."
+msgstr "На USB-порту {} більше немає пристрою."
+
+msgid "USB {} portunda artık başka bir cihaz var: {} ({}). Olaydaki cihaz değil; işlem reddedilecek."
+msgstr "На USB-порту {} тепер інший пристрій: {} ({}). Це не пристрій із події; дію буде відхилено."
+
+msgid "PID {} artık çalışmıyor."
+msgstr "PID {} більше не виконується."
+
+msgid "PID {} artık başka bir sürece ait ({}); olaydaki süreç sona ermiş. İşlem reddedilecek."
+msgstr "PID {} тепер належить іншому процесу ({}); процес із події завершився. Дію буде відхилено."
+
+msgid "{} (PID {}, kullanıcı {}) sonlandırılacak. Kaydedilmemiş işi varsa kaybolur; açtığı portlar ve bağlantılar kapanır."
+msgstr "{} (PID {}, користувач {}) буде завершено. Незбережена робота зникне; його порти та з'єднання закриються."
+
+msgid "Süreç sonlandırılsın mı?"
+msgstr "Завершити процес?"
+
+msgid "Dosya karantinaya alınsın mı?"
+msgstr "Помістити файл у карантин?"
+
+msgid "{}\n\nDosya taşınır ve çalıştırılamaz hale gelir. Karantina sayfasından geri yükleyebilirsiniz."
+msgstr "{}\n\nФайл буде переміщено, і він не зможе запускатися. Відновити його можна на сторінці «Карантин»."
+
+msgid "Cihaz devre dışı bırakılsın mı?"
+msgstr "Вимкнути пристрій?"
+
+msgid "hemen çalışmayı bırakır."
+msgstr "одразу перестане працювати."
+
+msgid "Cihaz etkinleştirilsin mi?"
+msgstr "Увімкнути пристрій?"
+
+msgid "etkinleştirilecek. Klavye/fare gibi davranan tanımadığınız bir cihaz tuş vuruşu gönderebilir."
+msgstr "буде ввімкнено. Незнайомий пристрій, що діє як клавіатура/миша, може надсилати натискання клавіш."
+
+msgid "Emin misiniz?"
+msgstr "Ви впевнені?"
+
+msgid "USB {} hemen çalışmayı bırakır. Klavyeniz ya da farenizse bu cihazla geri alamazsınız."
+msgstr "USB {} одразу перестане працювати. Якщо це ваша клавіатура чи миша, скасувати це з її допомогою не можна."
+
+msgid "İzin kaldırılsın mı?"
+msgstr "Прибрати дозвіл?"
+
+msgid "{} {}\n\nBundan sonra bu öğe için yeniden uyarı verilir."
+msgstr "{} {}\n\nВідтепер для цього елемента знову будуть попередження."
+
+msgid "Dosya geri yüklensin mi?"
+msgstr "Відновити файл?"
+
+msgid "{}\n\nYalnız güvendiğiniz dosyaları geri yükleyin; çalıştırma izni kaldırılmış olarak döner."
+msgstr "{}\n\nВідновлюйте лише довірені файли; файл повернеться без права на запуск."
+
+msgid "Kalıcı olarak silinsin mi?"
+msgstr "Видалити назавжди?"
+
+msgid "{}\n\nBu işlem geri alınamaz."
+msgstr "{}\n\nЦю дію не можна скасувати."
+
+msgid "Sil"
+msgstr "Видалити"
+
+msgid "Tanınmayan USB cihazları engellenecek."
+msgstr "Невідомі USB-пристрої буде заблоковано."
+
+msgid "Yeni USB cihazları için yalnız uyarılacak."
+msgstr "Про нові USB-пристрої буде лише попередження."
+
+msgid "Geçici dizinlerden ve tehlikeli betiklerin çalıştırılması engellenecek."
+msgstr "Запуск із тимчасових тек і запуск небезпечних скриптів буде заблоковано."
+
+msgid "Çalıştırmalar için yalnız uyarılacak."
+msgstr "Про запуски буде лише попередження."
+
+msgid "Önemli olaylar yerel YZ ile açıklanacak."
+msgstr "Важливі події пояснюватиме локальний ШІ."
+
+msgid "YZ kapatılacak; yalnız kural motoru çalışacak."
+msgstr "ШІ буде вимкнено; працюватиме лише рушій правил."
+
+msgid "Olaylar (süreç, dosya ve cihaz adları dahil) bu makinenin kayıtlı olduğu Uzak Yönetim sunucusuna gönderilecek ve orada saklanacak."
+msgstr "Події (з іменами процесів, файлів і пристроїв) надсилатимуться на сервер віддаленого керування, де зареєстровано цей комп'ютер, і зберігатимуться там."
+
+msgid "Kargu bağımsız çalışacak; olaylar artık sunucuya gönderilmeyecek."
+msgstr "Kargu працюватиме автономно; події більше не надсилатимуться на сервер."
+
+msgid "Sunucu yöneticisi bu makinede süreci sonlandırabilecek, cihaz engelleyebilecek ve karantinaya alabilecek."
+msgstr "Адміністратор сервера зможе завершувати процеси, блокувати пристрої та поміщати файли в карантин на цьому комп'ютері."
+
+msgid "Sunucu yalnız izleyebilecek; eylem isteyemeyecek."
+msgstr "Сервер зможе лише спостерігати, без запиту дій."
+
+msgid "Ayar değişecek."
+msgstr "Налаштування зміниться."
+
+msgid "Ayar değiştirilsin mi?"
+msgstr "Змінити налаштування?"
+
+msgid "{}\n\nKargu birkaç saniyeliğine yeniden başlar."
+msgstr "{}\n\nKargu перезапуститься за кілька секунд."
+
+msgid "Önerilen sertlik uygulansın mı?"
+msgstr "Застосувати рекомендоване посилення?"
+
+msgid "Çekirdek güvenlik ayarları (sysctl) şimdi değişir ve /etc/sysctl.d/99-kargu.conf ile kalıcı olur. Chromium/Firefox kum havuzunu bozan ayarlar profilde yoktur."
+msgstr "Налаштування безпеки ядра (sysctl) зміняться зараз і збережуться в /etc/sysctl.d/99-kargu.conf. Налаштувань, що ламають пісочницю Chromium/Firefox, у профілі немає."
+
+msgid "Uygula"
+msgstr "Застосувати"
+
+msgid "Kılavuz açılamadı ({}): {}"
+msgstr "Не вдалося відкрити посібник ({}): {}"
+
+msgid "geçici bir dizinden (/tmp, /dev/shm, /var/tmp) çalışıyor; kötü amaçlı yazılımın tipik yeri"
+msgstr "запущено з тимчасового каталогу (/tmp, /dev/shm, /var/tmp); типове місце шкідливих програм"
+
+msgid "çalışan dosya diskten silinmiş; iz gizleme belirtisi"
+msgstr "файл, що працює, вилучено з диска; ознака приховування слідів"
+
+msgid "İndirilenler dizininden geliyor"
+msgstr "походить з каталогу завантажень"
+
+msgid "root yetkisiyle çalışıyor"
+msgstr "працює з правами root"
+
+msgid "tüm ağ arayüzlerinde (0.0.0.0/::) dinliyor; ağdaki herkes ulaşabilir"
+msgstr "слухає на всіх мережевих інтерфейсах (0.0.0.0/::); доступний усім у мережі"
+
+msgid "genel internetteki bir adrese gidiyor"
+msgstr "іде на адресу у відкритому інтернеті"
+
+msgid "olağan dışı bir uzak porta bağlanıyor"
+msgstr "з'єднується з незвичним віддаленим портом"
+
+msgid "bu süreç daha önce dış bağlantı kurmamıştı"
+msgstr "раніше цей процес не встановлював зовнішніх з'єднань"
+
+msgid "bir kabuğun girdi/çıktısı doğrudan ağ soketine bağlı; ters kabuk belirtisi"
+msgstr "введення/виведення оболонки напряму пов'язано з мережевим сокетом; ознака зворотної оболонки"
+
+msgid "sürecin girdisi ve çıktısı doğrudan ağ soketine bağlı; uzaktan komut kanalı olabilir"
+msgstr "введення й виведення процесу напряму пов'язано з мережевим сокетом; можливий канал віддалених команд"
+
+msgid "kabuk ya da betik yorumlayıcısı"
+msgstr "оболонка або інтерпретатор сценаріїв"
+
+msgid "internetten indirilen kod doğrudan kabuğa veriliyor (curl|sh)"
+msgstr "код з інтернету передається прямо в оболонку (curl|sh)"
+
+msgid "gizlenmiş (base64/hex) yük çözülüp çalıştırılıyor"
+msgstr "приховане навантаження (base64/hex) розкодовується й виконується"
+
+msgid "/dev/tcp ile ağ bağlantısı; ters kabuk kalıbı"
+msgstr "мережеве з'єднання через /dev/tcp; шаблон зворотної оболонки"
+
+msgid "bilinen ters kabuk kalıbı (nc -e, socat exec, dup2+pty)"
+msgstr "відомий шаблон зворотної оболонки (nc -e, socat exec, dup2+pty)"
+
+msgid "içerik gizlenmiş/karartılmış"
+msgstr "вміст приховано/заплутано"
+
+msgid "yetki yükseltme denemesi (setuid, sudoers, shadow)"
+msgstr "спроба підвищення прав (setuid, sudoers, shadow)"
+
+msgid "kalıcılık kurmaya çalışıyor (cron, systemd, autostart, ssh anahtarı)"
+msgstr "намагається закріпитися (cron, systemd, autostart, ключ ssh)"
+
+msgid "/etc/ld.so.preload'a dokunuyor; tüm süreçlere kod enjekte edilebilir"
+msgstr "чіпає /etc/ld.so.preload; код можна вставити в усі процеси"
+
+msgid "LD_PRELOAD ile kitaplık enjeksiyonu"
+msgstr "вставлення бібліотеки через LD_PRELOAD"
+
+msgid "günlük/geçmiş silerek iz gizliyor"
+msgstr "приховує сліди, вилучаючи журнали/історію"
+
+msgid "güvenlik denetimlerini kapatmaya çalışıyor"
+msgstr "намагається вимкнути засоби захисту"
+
+msgid "çekirdek modülü yüklüyor"
+msgstr "завантажує модуль ядра"
+
+msgid "kripto para madencisi izleri"
+msgstr "сліди майнера криптовалют"
+
+msgid "kurulum paketi/çalıştırılabilir paket"
+msgstr "пакунок установлення/виконуваний пакунок"
+
+msgid "çalıştırma izni verilmiş"
+msgstr "дозволено виконання"
+
+msgid "derlenmiş Linux ikilisi"
+msgstr "скомпільований двійковий файл Linux"
+
+msgid "uzantısı belge/resim gibi görünüyor ama içi çalıştırılabilir"
+msgstr "розширення як у документа/зображення, але вміст виконуваний"
+
+msgid "web tarayıcısı bir kabuk/indirici başlattı"
+msgstr "веббраузер запустив оболонку/завантажувач"
+
+msgid "başka bir süreç tarayıcı profiline (parolalar, çerezler) erişiyor"
+msgstr "інший процес звертається до профілю браузера (паролі, cookie)"
+
+msgid "tarayıcı eklenti dizini değişti"
+msgstr "каталог розширень браузера змінився"
+
+msgid "klavye/fare (HID) sınıfı; tuş vuruşu enjekte edebilir (BadUSB)"
+msgstr "клас клавіатура/миша (HID); може підставляти натискання (BadUSB)"
+
+msgid "aynı cihaz hem klavye hem depolama gibi davranıyor"
+msgstr "той самий пристрій поводиться і як клавіатура, і як накопичувач"
+
+msgid "yığın depolama cihazı"
+msgstr "запам'ятовувальний пристрій"
+
+msgid "yeni ağ adaptörü; trafik başka yoldan çıkabilir"
+msgstr "новий мережевий адаптер; трафік може піти іншим шляхом"
+
+msgid "Thunderbolt/PCI cihazı; doğrudan bellek erişimi (DMA) yapabilir"
+msgstr "пристрій Thunderbolt/PCI; можливий прямий доступ до пам'яті (DMA)"
+
+msgid "onaylı cihazlar listesinde değil"
+msgstr "немає в списку схвалених пристроїв"
+
+msgid "politika gereği yetkisiz bırakıldı"
+msgstr "залишено без дозволу згідно з політикою"
+
+msgid "Kargu'nun kendisini hedefliyor"
+msgstr "націлений на сам Kargu"
+
+msgid "bilinen bir hata ayıklayıcı"
+msgstr "відомий зневаджувач"
+
+msgid "yalnız kendi alt sürecini izliyor"
+msgstr "стежить лише за власним дочірнім процесом"
+
+msgid "başka bir kullanıcının sürecine dokunuyor"
+msgstr "чіпає процес іншого користувача"
+
+msgid "sistem çözümleyicisini atlayarak DNS sorgusu"
+msgstr "запит DNS в обхід системного розв'язувача"
+
+msgid "giden trafik birden arttı"
+msgstr "вихідний трафік раптово зріс"
+
+msgid "güvenli bir ayar zayıflatıldı"
+msgstr "послаблено безпечне налаштування"
+
+msgid "Kargu dosyaları değiştirildi"
+msgstr "файли Kargu змінено"
+
+msgid "izin listesinde"
+msgstr "у списку дозволених"
+
+msgid "gösterdiği yol gerçekte çalışan dosya değil; süreç kendi bağlama ad alanında başka bir dosyayı o yola bağlamış (kimlik gizleme)"
+msgstr "показаний шлях — не той файл, що працює насправді; процес у власному просторі монтування прив'язав до цього шляху інший файл (приховування особи)"
+
+msgid "diske yazılmadan bellekten (memfd) çalıştırılıyor; dosyasız kötü amaçlı yazılım tekniği"
+msgstr "виконується з пам'яті (memfd) без запису на диск; прийом безфайлових шкідливих програм"
+
+msgid "çekirdek olay kuyruğu taştı; bu sırada oluşan dosya/süreç olayları kaçırılmış olabilir"
+msgstr "черга подій ядра переповнилася; події файлів/процесів могли бути пропущені"
+
+msgid "bilinmeyen süreç"
+msgstr "невідомий процес"
+
+msgid "{}{} yeni bir port dinlemeye açtı: {}"
+msgstr "{}{} почав слухати новий порт: {}"
+
+msgid "{}{} dışarıya bağlandı: {}"
+msgstr "{}{} з'єднався назовні: {}"
+
+msgid "Olası ters kabuk: {}{} → {}"
+msgstr "Можлива зворотна оболонка: {}{} → {}"
+
+msgid "Giden trafik ani yükseldi: {} ({})"
+msgstr "Різке зростання вихідного трафіку: {} ({})"
+
+msgid "tüm arayüzler"
+msgstr "усі інтерфейси"
+
+msgid "{}{} sistem dışı bir DNS sunucusuna soruyor: {}"
+msgstr "{}{} звертається до несистемного сервера DNS: {}"
+
+msgid "Yeni cihaz takıldı: {} ({})"
+msgstr "Під'єднано новий пристрій: {} ({})"
+
+msgid "adsız cihaz"
+msgstr "безіменний пристрій"
+
+msgid "Cihaz çıkarıldı: {}"
+msgstr "Пристрій вийнято: {}"
+
+msgid "Şüpheli çalıştırma: {}{}"
+msgstr "Підозрілий запуск: {}{}"
+
+msgid "Çekirdek modülü yüklendi/yükleniyor: {}"
+msgstr "Модуль ядра завантажено/завантажується: {}"
+
+msgid "{} başka bir sürece bağlandı (ptrace): {}"
+msgstr "{} під'єднався до іншого процесу (ptrace): {}"
+
+msgid "bir süreç"
+msgstr "процес"
+
+msgid "Kitaplık enjeksiyonu (LD_PRELOAD): {}{}"
+msgstr "Вставлення бібліотеки (LD_PRELOAD): {}{}"
+
+msgid "Riskli dosya oluştu: {}"
+msgstr "З'явився небезпечний файл: {}"
+
+msgid "Tarayıcı riski: {}"
+msgstr "Ризик браузера: {}"
+
+msgid "Çalıştırma engellendi: {}"
+msgstr "Запуск відвернено: {}"
+
+msgid "Sistem sertliği zayıf: {}"
+msgstr "Слабкий захист системи: {}"
+
+msgid "Süreci sonlandır (port kapanır)"
+msgstr "Завершити процес (порт закриється)"
+
+msgid "Süreci sonlandır (bağlantı kopar)"
+msgstr "Завершити процес (з'єднання перерветься)"
+
+msgid "Tanıdık ve beklenen ise izin listesine ekle"
+msgstr "Якщо він знайомий і очікуваний, додати до списку дозволених"
+
+msgid "Süreci hemen sonlandır"
+msgstr "Негайно завершити процес"
+
+msgid "Dosyayı karantinaya al"
+msgstr "Помістити файл у карантин"
+
+msgid "Dosyayı karantinaya al (çalıştırılamaz hale gelir)"
+msgstr "Помістити файл у карантин (стане невиконуваним)"
+
+msgid "Güvendiğiniz bir dosyaysa izin ver"
+msgstr "Дозволити, якщо довіряєте файлу"
+
+msgid "Cihazı tanıyorsanız etkinleştir"
+msgstr "Увімкнути пристрій, якщо він вам знайомий"
+
+msgid "Cihazı devre dışı bırak"
+msgstr "Вимкнути пристрій"
+
+msgid "Bu cihaza kalıcı olarak güven"
+msgstr "Завжди довіряти цьому пристрою"
+
+msgid "Önerilen sertlik profilini uygula (kargu sertlestir)"
+msgstr "Застосувати рекомендований профіль захисту (kargu sertlestir)"
+
+msgid "`kargu portlar` ile en çok bağlantısı olan süreci bulun"
+msgstr "Знайдіть процес із найбільшою кількістю з'єднань: `kargu portlar`"
+
+msgid "`modinfo` ile modülün kaynağını doğrulayın; tanımıyorsanız yeniden başlatın"
+msgstr "Перевірте походження модуля через `modinfo`; якщо не знаєте його, перезавантажте комп'ютер"
+
+msgid "Kargu dosyalarını paket sürümüyle karşılaştırın ({})"
+msgstr "Порівняйте файли Kargu з версією пакунка ({})"
+
+msgid "Süreç ağacını ve dosyanın kaynağını inceleyin"
+msgstr "Огляньте дерево процесів і походження файлу"
+
+msgid "Yeni dinlenen port saldırı yüzeyini büyütür; beklemediğiniz bir servisse arka kapı olabilir."
+msgstr "Новий порт, що слухає, розширює поверхню атаки; якщо служби не чекали, це може бути чорний хід."
+
+msgid "Daha önce görülmemiş bir dış bağlantı; veri sızdırma ya da komuta sunucusu olabilir."
+msgstr "Раніше не бачене зовнішнє з'єднання; можливий витік даних або командний сервер."
+
+msgid "Ani giden trafik büyük bir veri sızdırmasının belirtisi olabilir."
+msgstr "Раптовий вихідний трафік може означати великий витік даних."
+
+msgid "Sistem çözümleyicisini atlayan DNS, DNS tüneli ya da filtre atlatma olabilir."
+msgstr "DNS в обхід системного розв'язувача може бути тунелем DNS або обходом фільтра."
+
+msgid "Tanınmayan donanım kötü amaçlı (BadUSB, ağ adaptörü) olabilir."
+msgstr "Невідоме обладнання може бути шкідливим (BadUSB, мережевий адаптер)."
+
+msgid "Bilgi amaçlı."
+msgstr "Для відома."
+
+msgid "Çekirdek modülleri tam yetkiyle çalışır; rootkit'ler bu yolla yüklenir."
+msgstr "Модулі ядра працюють з повними правами; так завантажуються руткіти."
+
+msgid "ptrace ile başka sürecin belleği okunup kod enjekte edilebilir."
+msgstr "Через ptrace можна читати пам'ять іншого процесу й вставляти код."
+
+msgid "LD_PRELOAD ile programlara gizlice kod yüklenebilir."
+msgstr "Через LD_PRELOAD можна непомітно завантажити код у програми."
+
+msgid "Önerilen çekirdek güvenlik ayarlarından sapma istismarı kolaylaştırır."
+msgstr "Відхилення від рекомендованих налаштувань безпеки ядра полегшує злам."
+
+msgid "Kargu'nun kendi durum bildirimi."
+msgstr "Повідомлення про стан самого Kargu."
+
+msgid "Bu davranış bilinen saldırı tekniklerine benziyor."
+msgstr "Ця поведінка схожа на відомі прийоми атак."
+
+msgid "çekirdek adreslerini gizler (KASLR atlatmayı zorlaştırır)"
+msgstr "приховує адреси ядра (ускладнює обхід KASLR)"
+
+msgid "dmesg'i yalnız root okur"
+msgstr "dmesg читає лише root"
+
+msgid "ayrıcalıksız eBPF kapalı (çok sayıda çekirdek açığının giriş yolu)"
+msgstr "eBPF без прав вимкнено (шлях до багатьох вразливостей ядра)"
+
+msgid "BPF JIT sertleştirme (JIT spraying)"
+msgstr "захист BPF JIT (JIT spraying)"
+
+msgid "süreçler yalnız kendi çocuklarını ptrace edebilir"
+msgstr "процеси можуть застосовувати ptrace лише до своїх нащадків"
+
+msgid "perf olaylarını ayrıcalıksızlara kapatır"
+msgstr "закриває події perf для користувачів без прав"
+
+msgid "çalışırken başka çekirdek yüklenemez (yeniden başlatana dek geri alınamaz)"
+msgstr "під час роботи не можна завантажити інше ядро (незворотно до перезавантаження)"
+
+msgid "tty hat disiplini modüllerinin otomatik yüklenmesini kapatır"
+msgstr "вимикає автозавантаження модулів дисципліни лінії tty"
+
+msgid "yapışkan dizinlerde sembolik bağ saldırılarına karşı"
+msgstr "від атак із символічними посиланнями в sticky-каталогах"
+
+msgid "sabit bağ saldırılarına karşı"
+msgstr "від атак із жорсткими посиланнями"
+
+msgid "/tmp FIFO saldırılarına karşı"
+msgstr "від атак FIFO в /tmp"
+
+msgid "/tmp dosya ele geçirme saldırılarına karşı"
+msgstr "від захоплення файлів у /tmp"
+
+msgid "setuid programlar bellek dökümü bırakmaz"
+msgstr "програми setuid не залишають дампів пам'яті"
+
+msgid "SYN taşkınına karşı"
+msgstr "від SYN-флуду"
+
+msgid "sahte kaynak adresli paketleri düşürür"
+msgstr "відкидає пакети з підробленою адресою джерела"
+
+msgid "ICMP yönlendirmeleriyle trafik saptırmaya karşı"
+msgstr "від відведення трафіку через переспрямування ICMP"
+
+msgid "ICMP yönlendirmeleri (yeni arayüzler)"
+msgstr "переспрямування ICMP (нові інтерфейси)"
+
+msgid "IPv6 ICMP yönlendirmeleri"
+msgstr "переспрямування ICMP IPv6"
+
+msgid "yönlendirici değilse ICMP yönlendirmesi göndermez"
+msgstr "не надсилає переспрямувань ICMP, якщо це не маршрутизатор"
+
+msgid "kaynak yönlendirmeli paketleri reddeder"
+msgstr "відхиляє пакети з маршрутизацією від джерела"
+
+msgid "smurf saldırılarına karşı"
+msgstr "від атак smurf"
+
+msgid "olanaksız adresli paketleri günlüğe yazar"
+msgstr "записує пакети з неможливими адресами"
+
+msgid "{} sertlik ayarı önerilenin altında"
+msgstr "Параметрів захисту нижче рекомендованого: {}"
+
+msgid "Çekirdek modülü yüklendi: {}"
+msgstr "Завантажено модуль ядра: {}"
+
+msgid "Kargu dosyası değişti: {}"
+msgstr "Змінено файл Kargu: {}"
+
+msgid "Süreç izleme başlatılamadı: {}"
+msgstr "Не вдалося запустити спостереження за процесами: {}"
+
+msgid "Süreç olayları taştı; çalışan süreçler yeniden taranıyor"
+msgstr "Події процесів переповнилися; запущені процеси перевіряються заново"
+
+msgid "dinamik bağlayıcıyla"
+msgstr "через динамічний компонувальник"
+
+msgid "{} — {} çalıştırma durduruldu"
+msgstr "{} — запуск {} зупинено"
+
+msgid "{} çalıştırıldı"
+msgstr "{} запущено"
+
+msgid "{} (dönemsel taramada bulundu)"
+msgstr "{} (знайдено під час періодичної перевірки)"
+
+msgid "izleme sınırına ulaşıldı"
+msgstr "досягнуто межі спостереження"
+
+msgid "çekirdek inotify sınırı (fs.inotify.max_user_watches) doldu"
+msgstr "вичерпано межу inotify ядра (fs.inotify.max_user_watches)"
+
+msgid "Bazı dizinler izlenemiyor: {}"
+msgstr "За деякими теками не можна спостерігати: {}"
+
+msgid "İndirilenler"
+msgstr "Завантаження"
+
+msgid "Dosya izleme başlatılamadı"
+msgstr "Не вдалося запустити спостереження за файлами"
+
+msgid "Dosya olayları taştı; izlenen dizinler yeniden taranıyor"
+msgstr "Події файлів переповнилися; теки під спостереженням перевіряються заново"
+
+msgid "İzlenen dizin kayboldu: {} (yeniden oluşursa izlenir)"
+msgstr "Тека під спостереженням зникла: {} (спостерігатиметься, якщо з'явиться знову)"
+
+msgid "/etc/ld.so.preload değişti"
+msgstr "/etc/ld.so.preload змінено"
+
+msgid "tarayıcı"
+msgstr "браузер"
+
+msgid "{} eklentisi {}: {}"
+msgstr "Розширення {} {}: {}"
+
+msgid "{} oluştu"
+msgstr "{} створено"
+
+msgid "adsız USB cihazı"
+msgstr "USB-пристрій без назви"
+
+msgid "ses"
+msgstr "звук"
+
+msgid "iletişim (CDC)"
+msgstr "зв'язок (CDC)"
+
+msgid "HID (klavye/fare)"
+msgstr "HID (клавіатура/миша)"
+
+msgid "görüntü"
+msgstr "зображення"
+
+msgid "yazıcı"
+msgstr "принтер"
+
+msgid "yığın depolama"
+msgstr "накопичувач"
+
+msgid "akıllı kart"
+msgstr "смарт-картка"
+
+msgid "video"
+msgstr "відео"
+
+msgid "kablosuz denetleyici"
+msgstr "бездротовий контролер"
+
+msgid "çok amaçlı"
+msgstr "багатоцільовий"
+
+msgid "uygulamaya özel"
+msgstr "залежить від застосунку"
+
+msgid "üreticiye özel"
+msgstr "залежить від виробника"
+
+msgid "diğer"
+msgstr "інше"
+
+msgid "Cihaz izleme başlatılamadı: {}"
+msgstr "Не вдалося запустити спостереження за пристроями: {}"
+
+msgid "{} (Kargu başlamadan önce takılmış)"
+msgstr "{} (під'єднано до запуску Kargu)"
+
+msgid "{} çıkarıldı"
+msgstr "{} розпаковано"
+
+msgid "USB cihazı"
+msgstr "USB-пристрій"
+
+msgid "Yeni ağ arayüzü: {}"
+msgstr "Новий мережевий інтерфейс: {}"
+
+msgid "ağ arayüzü {}"
+msgstr "мережевий інтерфейс {}"
+
+msgid "Yeni {} cihazı"
+msgstr "Новий пристрій: {}"
+
+msgid "{} takıldı"
+msgstr "{} під'єднано"
+
+msgid "ilk açılışta takılı: {}"
+msgstr "під'єднано під час першого запуску: {}"
+
+msgid "engelle politikasına geçerken takılı: {}"
+msgstr "під'єднано під час переходу до політики блокування: {}"
+
+msgid "{} {} portunu dinlemeye açtı"
+msgstr "{} почав слухати порт {}"
+
+msgid "{} girdi/çıktısı {} adresine bağlı"
+msgstr "Введення-виведення {} пов'язане з {}"
+
+msgid "{} doğrudan {} DNS sunucusuna soruyor"
+msgstr "{} безпосередньо звертається до DNS-сервера {}"
+
+msgid "Giden trafik {} (ortalama {})"
+msgstr "Вихідний трафік {} (середнє {})"
+
+msgid "Çalıştırma denetimi başlatılamadı (engelle politikası etkisiz): {}"
+msgstr "Не вдалося запустити контроль запуску (політика блокування не діє): {}"
+
+msgid "Çalıştırma denetimi hiçbir dosya sistemine kurulamadı"
+msgstr "Контроль запуску не вдалося встановити на жодну файлову систему"
+
+msgid "Çalıştırma denetimi {} dosya sisteminde etkin ({} süperblok, {} bağlama işareti)"
+msgstr "Контроль запуску діє на файлових системах: {} (суперблоків {}, позначок монтування {})"
+
+msgid "Çalıştırma denetimi şu yerlerde yalnız Kargu'nun kendi bağlama ad alanında etkili olabilir: {}"
+msgstr "Контроль запуску може діяти лише у власному просторі монтування Kargu для: {}"
+
+msgid "{} çalıştırılması engellendi"
+msgstr "Запуск {} заблоковано"
+
+msgid "izin listesine eklendi: {}"
+msgstr "додано до списку дозволених: {}"
+
+msgid "sysctl uygulamak için: sudo kargu sertlestir"
+msgstr "Щоб застосувати sysctl: sudo kargu sertlestir"
+
+msgid "'incele' elle yapılır"
+msgstr "'incele' виконується вручну"
+
+msgid "başlangıç sayı olmalı"
+msgstr "початок має бути числом"
+
+msgid "pid sayı olmalı"
+msgstr "pid має бути числом"
+
+msgid "bu süreç sonlandırılamaz"
+msgstr "цей процес не можна завершити"
+
+msgid "süreç yok"
+msgstr "процесу немає"
+
+msgid "süreç değişmiş: PID artık başka bir sürece ait; sonlandırılmadı"
+msgstr "процес змінився: PID тепер належить іншому процесу; не завершено"
+
+msgid "systemd sonlandırılamaz"
+msgstr "systemd не можна завершити"
+
+msgid "{} (PID {}) sonlandırıldı"
+msgstr "{} (PID {}) завершено"
+
+msgid "{} (PID {}) zorla sonlandırıldı (SIGKILL)"
+msgstr "{} (PID {}) завершено примусово (SIGKILL)"
+
+msgid "geçersiz USB veri yolu kimliği"
+msgstr "неприпустимий ідентифікатор шини USB"
+
+msgid "bu portta USB cihazı yok"
+msgstr "у цьому порту немає USB-пристрою"
+
+msgid "{} portundaki cihaz değişmiş ({}, {}); olaydaki cihaz değil, işlem yapılmadı"
+msgstr "пристрій у порту {} змінився ({}, {}); це не той, що в події, нічого не зроблено"
+
+msgid "etkinleştirildi"
+msgstr "увімкнено"
+
+msgid "devre dışı bırakıldı"
+msgstr "вимкнено"
+
+msgid "yalnız /tmp, /var/tmp, /dev/shm, /run/user, /run/lock ve /home altındaki dosyalar karantinaya alınır (mutlak, '..' içermeyen yol)"
+msgstr "до карантину потрапляють лише файли з /tmp, /var/tmp, /dev/shm, /run/user, /run/lock і /home (абсолютний шлях без '..')"
+
+msgid "dosyanın birden çok sabit bağı var; elle inceleyin"
+msgstr "файл має кілька жорстких посилань; перевірте вручну"
+
+msgid "dosya işlem sırasında değişti; karantina iptal edildi"
+msgstr "файл змінився під час операції; карантин скасовано"
+
+msgid "{} silinemedi: {}"
+msgstr "не вдалося видалити {}: {}"
+
+msgid "yüksek"
+msgstr "висока"
+
+msgid "yetki yok: '{}' grubuna katılın"
+msgstr "немає прав: приєднайтеся до групи '{}'"
+
+msgid "geçersiz JSON"
+msgstr "неприпустимий JSON"
+
+msgid "#{} son {} olay arasında yok"
+msgstr "#{} немає серед останніх {} подій"
+
+msgid "bu işlem için root ya da '{}' grubu gerekli"
+msgstr "для цього потрібен root або група '{}'"
+
+msgid "{} ayar uygulandı, /etc/sysctl.d/99-kargu.conf yazıldı"
+msgstr "Застосовано параметрів: {}, записано /etc/sysctl.d/99-kargu.conf"
+
+msgid "YZ kapalı (yz_etkin = hayir)"
+msgstr "ШІ вимкнено (yz_etkin = hayir)"
+
+msgid "#{} bulunamadı"
+msgstr "#{} не знайдено"
+
+msgid "#{} YZ'ye soruldu; yanıt olay akışında güncelleme olarak gelir"
+msgstr "#{} надіслано ШІ; відповідь надійде оновленням у потоці подій"
+
+msgid "analiz hattı hazır değil"
+msgstr "конвеєр аналізу не готовий"
+
+msgid "{} = {} kaydedildi; Kargu yeniden başlıyor"
+msgstr "{} = {} збережено; Kargu перезапускається"
+
+msgid "uzak_abone yalnız root (Uzak Yönetim ajanı) içindir"
+msgstr "uzak_abone лише для root (агент Віддаленого керування)"
+
+msgid "Kargu bağımsız çalışıyor (calisma_kipi = bagimsiz); olaylar makineden çıkmaz"
+msgstr "Kargu працює автономно (calisma_kipi = bagimsiz); події не залишають машину"
+
+msgid "merkeze olay akışı başladı"
+msgstr "потік подій до центру запущено"
+
+msgid "olay akışı başladı"
+msgstr "потік подій запущено"
+
+msgid "eylem için root ya da '{}' grubu gerekli"
+msgstr "для дії потрібен root або група '{}'"
+
+msgid "bilinmeyen eylem"
+msgstr "невідома дія"
+
+msgid "Kargu bağımsız çalışıyor; sunucu eylem isteyemez"
+msgstr "Kargu працює автономно; сервер не може просити про дії"
+
+msgid "bu makinenin yerel ayarı (uzak_eylem = {}) sunucunun '{}' istemesine izin vermiyor"
+msgstr "місцеве налаштування цієї машини (uzak_eylem = {}) не дозволяє серверу просити '{}'"
+
+msgid "'{}' grubundasınız ama soket erişimi reddedildi; soket izinlerini denetleyin."
+msgstr "Ви в групі '{}', але доступ до сокета відхилено; перевірте права сокета."
+
+msgid "'{}' grubuna eklendiniz ama bu oturum eklemeden önce açıldı. Oturumu kapatıp yeniden açın."
+msgstr "Вас додано до групи '{}', але цей сеанс почато раніше. Вийдіть і ввійдіть знову."
+
+msgid "'{}' grubunda değilsiniz: sudo gpasswd -a {} {}, ardından oturumu kapatıp açın."
+msgstr "Ви не в групі '{}': sudo gpasswd -a {} {}, потім вийдіть і ввійдіть знову."
+
+msgid "erişim reddedildi — {}"
+msgstr "доступ заборонено — {}"
+
+msgid "{}: {} — kargud çalışmıyor olabilir (sudo systemctl status kargud)"
+msgstr "{}: {} — можливо, kargud не запущено (sudo systemctl status kargud)"
+
+msgid "yanıt: {}"
+msgstr "відповідь: {}"
+
+msgid "izin listesinde yok: {} {}"
+msgstr "немає у списку дозволених: {} {}"
+
+msgid "izin listesinden çıkarıldı: {} {}"
+msgstr "вилучено зі списку дозволених: {} {}"
+
+msgid "geçersiz ad"
+msgstr "неприпустиме ім'я"
+
+msgid "kaynak yolu kaydı yok"
+msgstr "вихідний шлях не записано"
+
+msgid "kaynak yolu izinli alanda değil"
+msgstr "вихідний шлях поза дозволеною областю"
+
+msgid "{} zaten var; önce onu taşıyın"
+msgstr "{} уже існує; спершу перемістіть його"
+
+msgid "geri yüklendi (çalıştırma izni kaldırıldı): {}"
+msgstr "відновлено (право на запуск знято): {}"
+
+msgid "kalıcı olarak silindi: {}"
+msgstr "видалено назавжди: {}"
+
+msgid "'{}' panelden değiştirilemez"
+msgstr "'{}' не можна змінити з панелі"
+
+msgid "geçersiz değer"
+msgstr "неприпустиме значення"
+
+msgid "KURULU"
+msgstr "ВСТАНОВЛЕНО"
+
+msgid "SYN_GÖNDERİLDİ"
+msgstr "SYN_НАДІСЛАНО"
+
+msgid "DİNLİYOR"
+msgstr "СЛУХАЄ"
+
+msgid "AÇIK"
+msgstr "ВІДКРИТО"
+
+msgid "BAĞLI"
+msgstr "ПРИВ'ЯЗАНО"
+
+msgid "DİĞER"
+msgstr "ІНШЕ"
+
+msgid "devre açık (YZ geçici olarak atlanıyor)"
+msgstr "запобіжник спрацював (ШІ тимчасово пропускається)"
+
+msgid "bağlanılamadı: {}"
+msgstr "не вдалося під'єднатися: {}"
+
+msgid "zaman aşımı"
+msgstr "час очікування минув"
+
+msgid "geçersiz yanıt: {}"
+msgstr "неприпустима відповідь: {}"
+
+msgid "adres çözülemedi"
+msgstr "адресу не знайдено"
+
+msgid "{} adresindeki dinleyici beklenen YZ servisine ait değil (sahip uid {})"
+msgstr "служба за адресою {} не є очікуваною службою ШІ (uid власника {})"
+
+msgid "yanıt çok büyük"
+msgstr "відповідь завелика"
+
+msgid "HTTP başlığı eksik"
+msgstr "немає заголовка HTTP"
+
+msgid "durum satırı"
+msgstr "рядок стану"
+
+msgid "içerik JSON değil: {}"
+msgstr "вміст не JSON: {}"
+
+msgid "{} (YZ notu, daha düşük risk gördü: {})"
+msgstr "{} (примітка ШІ, ризик оцінено нижче: {})"
+
+msgid "KRİTİK"
+msgstr "КРИТИЧНО"
+
+msgid "YÜKSEK"
+msgstr "ВИСОКИЙ"
+
+msgid "ORTA"
+msgstr "СЕРЕДНЬО"
+
+msgid "DÜŞÜK"
+msgstr "НИЗЬКИЙ"
+
+msgid "BİLGİ"
+msgstr "ВІДОМОСТІ"
+
+msgid "Koruma Kalkanı"
+msgstr "Захисний щит"
+
+msgid "Tehditler, ağ, cihazlar ve yapay zekâ açıklamaları"
+msgstr "Загрози, мережа, пристрої та пояснення ШІ"

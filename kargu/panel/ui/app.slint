@@ -4,10 +4,10 @@
 // 5 Karantina · 6 Ayarlar · 7 Hakkında. Veri Rust tarafından kargud soketinden gelir;
 // bu dosya yalnız görünüm ve kullanıcı niyetini (callback) tanımlar.
 
-import { BacakTema, BacakPencere, BacakBaslik, BacakMetin, BacakDugme, BacakKart, BacakAnahtar } from "@bacak";
+import { BacakDil, BacakDilSecici, BacakTema, BacakPencere, BacakBaslik, BacakMetin, BacakDugme, BacakKart, BacakAnahtar } from "@bacak";
 import { ScrollView, ListView, LineEdit, ComboBox } from "std-widgets.slint";
 
-export { BacakTema }
+export { BacakDil, BacakTema }
 
 export struct Adim {
     eylem: string,
@@ -269,7 +269,7 @@ component OlaySatiri inherits Rectangle {
                 Hap { metin: root.olay.onem-ad; renk: Renkler.onem(root.olay.onem); }
                 Text { text: root.olay.kategori; color: BacakTema.soluk; font-size: BacakTema.yazi-kucuk; vertical-alignment: center; }
                 Rectangle { horizontal-stretch: 1; }
-                if root.olay.yz: Hap { metin: "YZ"; renk: BacakTema.vurgu; dolu: false; }
+                if root.olay.yz: Hap { metin: @tr("YZ"); renk: BacakTema.vurgu; dolu: false; }
                 Text { text: root.olay.saat; color: BacakTema.soluk; font-size: BacakTema.yazi-kucuk; vertical-alignment: center; }
             }
             Text {
@@ -288,7 +288,8 @@ component OlaySatiri inherits Rectangle {
 // --------------------------------------------------------------- ana pencere
 
 export component Uygulama inherits BacakPencere {
-    title: "Kargu";
+    property <bool> dil-acik: false;
+    title: @tr("Kargu");
     preferred-width: 1280px;
     preferred-height: 780px;
     min-width: 720px;
@@ -300,7 +301,7 @@ export component Uygulama inherits BacakPencere {
     in property <bool> yonetim;
     in property <string> yonetici-grubu: "sudo";
     in property <int> durum-seviye: 3;
-    in property <string> durum-baslik: "Kargu servisine bağlanılıyor…";
+    in property <string> durum-baslik: @tr("Kargu servisine bağlanılıyor…");
     in property <string> durum-alt;
     in property <int> sayi-kritik;
     in property <int> sayi-yuksek;
@@ -347,7 +348,7 @@ export component Uygulama inherits BacakPencere {
     in property <bool> onay-acik;
     in property <string> onay-baslik;
     in property <string> onay-metin;
-    in property <string> onay-dugme: "Onayla";
+    in property <string> onay-dugme: @tr("Onayla");
 
     callback sayfa-degisti(int);
     callback olay-sec(int);
@@ -374,14 +375,14 @@ export component Uygulama inherits BacakPencere {
     // kenar çubuğu 236 + liste en az ~540 + ayrıntı 420
     property <bool> dar: self.width < 1200px;
     property <[{ad: string, simge: string}]> sayfalar: [
-        { ad: "Genel bakış", simge: "◉" },
-        { ad: "Olaylar", simge: "≡" },
-        { ad: "Ağ", simge: "⇄" },
-        { ad: "Cihazlar", simge: "⏚" },
-        { ad: "İzinler", simge: "✓" },
-        { ad: "Karantina", simge: "⊘" },
-        { ad: "Ayarlar", simge: "⚙" },
-        { ad: "Hakkında", simge: "ℹ" },
+        { ad: @tr("Genel bakış"), simge: "◉" },
+        { ad: @tr("Olaylar"), simge: "≡" },
+        { ad: @tr("Ağ"), simge: "⇄" },
+        { ad: @tr("Cihazlar"), simge: "⏚" },
+        { ad: @tr("İzinler"), simge: "✓" },
+        { ad: @tr("Karantina"), simge: "⊘" },
+        { ad: @tr("Ayarlar"), simge: "⚙" },
+        { ad: @tr("Hakkında"), simge: "ℹ" },
     ];
 
     function git(i: int) {
@@ -408,9 +409,9 @@ export component Uygulama inherits BacakPencere {
                     Kalkan { seviye: root.durum-seviye; }
                     VerticalLayout {
                         alignment: center;
-                        Text { text: "Kargu"; font-size: 22px; font-weight: 800; color: BacakTema.metin; }
+                        Text { text: @tr("Kargu"); font-size: 22px; font-weight: 800; color: BacakTema.metin; }
                         Text {
-                            text: root.durum-seviye == 0 ? "Güvende" : root.durum-seviye == 1 ? "Dikkat" : root.durum-seviye == 2 ? "Tehdit" : "Bağlantı yok";
+                            text: root.durum-seviye == 0 ? @tr("Güvende") : root.durum-seviye == 1 ? @tr("Dikkat") : root.durum-seviye == 2 ? @tr("Tehdit") : @tr("Bağlantı yok");
                             color: Renkler.seviye(root.durum-seviye);
                             font-size: BacakTema.yazi-kucuk;
                             font-weight: 700;
@@ -426,7 +427,7 @@ export component Uygulama inherits BacakPencere {
                 }
                 Rectangle { vertical-stretch: 1; }
                 Text {
-                    text: root.bagli ? (root.yonetim ? "Yönetici yetkisi" : "Yalnız izleme yetkisi") : "Servis bağlantısı yok";
+                    text: root.bagli ? (root.yonetim ? @tr("Yönetici yetkisi") : @tr("Yalnız izleme yetkisi")) : @tr("Servis bağlantısı yok");
                     color: BacakTema.soluk;
                     font-size: 12px;
                     wrap: word-wrap;
@@ -463,28 +464,28 @@ export component Uygulama inherits BacakPencere {
                             }
                             if root.sayi-kritik + root.sayi-yuksek > 0: VerticalLayout {
                                 alignment: center;
-                                BacakDugme { metin: "Olayları incele"; birincil: true; tiklandi => { root.suzgec = 1; root.suzgec-degisti(); root.git(1); } }
+                                BacakDugme { metin: @tr("Olayları incele"); birincil: true; tiklandi => { root.suzgec = 1; root.suzgec-degisti(); root.git(1); } }
                             }
                         }
                     }
 
-                    Bolum { text: "SON 24 SAAT"; }
+                    Bolum { text: @tr("SON 24 SAAT"); }
                     HorizontalLayout {
                         spacing: BacakTema.dolgu;
-                        IstatKart { baslik: "Kritik"; sayi: root.sayi-kritik; renk: Renkler.onem(4); }
-                        IstatKart { baslik: "Yüksek"; sayi: root.sayi-yuksek; renk: Renkler.onem(3); }
-                        IstatKart { baslik: "Orta"; sayi: root.sayi-orta; renk: Renkler.onem(2); }
-                        IstatKart { baslik: "Birleştirilen tekrar"; sayi: root.sayi-bastirilan; renk: BacakTema.soluk; }
+                        IstatKart { baslik: @tr("Kritik"); sayi: root.sayi-kritik; renk: Renkler.onem(4); }
+                        IstatKart { baslik: @tr("Yüksek"); sayi: root.sayi-yuksek; renk: Renkler.onem(3); }
+                        IstatKart { baslik: @tr("Orta"); sayi: root.sayi-orta; renk: Renkler.onem(2); }
+                        IstatKart { baslik: @tr("Birleştirilen tekrar"); sayi: root.sayi-bastirilan; renk: BacakTema.soluk; }
                     }
 
                     HorizontalLayout {
                         spacing: BacakTema.dolgu;
                         BacakKart {
                             horizontal-stretch: 1;
-                            Bolum { text: "MERKEZÎ YÖNETİM"; }
+                            Bolum { text: @tr("MERKEZÎ YÖNETİM"); }
                     BacakKart {
                         BacakAnahtar {
-                            metin: "Olayları Uzak Yönetim sunucusuna gönder";
+                            metin: @tr("Olayları Uzak Yönetim sunucusuna gönder");
                             acik <=> root.merkez-istemci;
                             etkin: root.yonetim;
                             degisti(v) => { root.politika("calisma_kipi", v ? "istemci" : "bagimsiz"); }
@@ -492,15 +493,15 @@ export component Uygulama inherits BacakPencere {
                         BacakMetin { soluk: true; text: root.merkez-durum; }
                         if root.merkez-istemci: Rectangle { height: 1px; background: BacakTema.cizgi; }
                         if root.merkez-istemci: BacakAnahtar {
-                            metin: "Sunucu koruyucu eylem yapabilsin";
+                            metin: @tr("Sunucu koruyucu eylem yapabilsin");
                             acik <=> root.merkez-eylem;
                             etkin: root.yonetim;
                             degisti(v) => { root.politika("uzak_eylem", v ? "koruyucu" : "hayir"); }
                         }
-                        if root.merkez-istemci: BacakMetin { soluk: true; text: "Açıkken sunucu yöneticisi bu makinede süreci sonlandırabilir, USB cihazını engelleyebilir ve dosyayı karantinaya alabilir. İzin veren eylemler (cihaza izin, izin listesi) yalnız kargu.conf'ta 'uzak_eylem = hepsi' ile açılır."; }
+                        if root.merkez-istemci: BacakMetin { soluk: true; text: @tr("Açıkken sunucu yöneticisi bu makinede süreci sonlandırabilir, USB cihazını engelleyebilir ve dosyayı karantinaya alabilir. İzin veren eylemler (cihaza izin, izin listesi) yalnız kargu.conf'ta 'uzak_eylem = hepsi' ile açılır."); }
                     }
 
-                    Bolum { text: "YAPAY ZEKÂ"; }
+                    Bolum { text: @tr("YAPAY ZEKÂ"); }
                             HorizontalLayout {
                                 spacing: 10px;
                                 Rectangle {
@@ -516,7 +517,7 @@ export component Uygulama inherits BacakPencere {
                         }
                         BacakKart {
                             horizontal-stretch: 1;
-                            Bolum { text: "SİSTEM SERTLİĞİ"; }
+                            Bolum { text: @tr("SİSTEM SERTLİĞİ"); }
                             HorizontalLayout {
                                 spacing: 10px;
                                 Text {
@@ -525,7 +526,7 @@ export component Uygulama inherits BacakPencere {
                                     font-weight: 700;
                                     color: root.sertlik-uygun == root.sertlik-toplam ? BacakTema.basari : BacakTema.uyari;
                                 }
-                                Text { text: "önerilen çekirdek ayarı uygun"; color: BacakTema.soluk; vertical-alignment: center; }
+                                Text { text: @tr("önerilen çekirdek ayarı uygun"); color: BacakTema.soluk; vertical-alignment: center; }
                             }
                             // İlerleme çubuğu
                             Rectangle {
@@ -542,15 +543,15 @@ export component Uygulama inherits BacakPencere {
                             if root.sertlik-uygun < root.sertlik-toplam: HorizontalLayout {
                                 alignment: start;
                                 spacing: BacakTema.bosluk;
-                                BacakDugme { metin: "Sertleştir"; etkin: root.yonetim; tiklandi => { root.sertlestir(); } }
-                                BacakDugme { metin: "Ayrıntı"; tiklandi => { root.git(6); } }
+                                BacakDugme { metin: @tr("Sertleştir"); etkin: root.yonetim; tiklandi => { root.sertlestir(); } }
+                                BacakDugme { metin: @tr("Ayrıntı"); tiklandi => { root.git(6); } }
                             }
                         }
                     }
 
-                    Bolum { text: "SON ÖNEMLİ OLAYLAR"; }
+                    Bolum { text: @tr("SON ÖNEMLİ OLAYLAR"); }
                     BacakKart {
-                        if root.onemli-olaylar.length == 0: BacakMetin { soluk: true; text: "Yüksek ya da kritik önemde olay yok."; }
+                        if root.onemli-olaylar.length == 0: BacakMetin { soluk: true; text: @tr("Yüksek ya da kritik önemde olay yok."); }
                         for o in root.onemli-olaylar: OlaySatiri {
                             olay: o;
                             tiklandi => { root.git(1); root.olay-sec(o.id); }
@@ -568,11 +569,11 @@ export component Uygulama inherits BacakPencere {
                     spacing: BacakTema.bosluk;
                     HorizontalLayout {
                         spacing: BacakTema.bosluk;
-                        BacakBaslik { text: "Olaylar"; vertical-alignment: center; }
+                        BacakBaslik { text: @tr("Olaylar"); vertical-alignment: center; }
                         Rectangle { horizontal-stretch: 1; }
                         LineEdit {
                             width: 240px;
-                            placeholder-text: "Ara: süreç, dosya, IP…";
+                            placeholder-text: @tr("Ara: süreç, dosya, IP…");
                             text <=> root.arama;
                             edited => { root.suzgec-degisti(); }
                         }
@@ -580,7 +581,7 @@ export component Uygulama inherits BacakPencere {
                     HorizontalLayout {
                         spacing: 6px;
                         alignment: start;
-                        for c[i] in ["Tümü", "Önemli", "Ağ", "Cihaz", "Süreç", "Dosya", "Sistem"]: Cip {
+                        for c[i] in [@tr("Tümü"), @tr("Önemli"), @tr("Ağ"), @tr("Cihaz"), @tr("Süreç"), @tr("Dosya"), @tr("Sistem")]: Cip {
                             metin: c;
                             secili: root.suzgec == i;
                             tiklandi => { root.suzgec = i; root.suzgec-degisti(); }
@@ -588,7 +589,7 @@ export component Uygulama inherits BacakPencere {
                     }
                     if root.olaylar.length == 0: Rectangle {
                         vertical-stretch: 1;
-                        BacakMetin { soluk: true; text: "Bu süzgeçte olay yok."; horizontal-alignment: center; }
+                        BacakMetin { soluk: true; text: @tr("Bu süzgeçte olay yok."); horizontal-alignment: center; }
                     }
                     if root.olaylar.length > 0: ListView {
                         vertical-stretch: 1;
@@ -617,7 +618,7 @@ export component Uygulama inherits BacakPencere {
                             alignment: start;
                             HorizontalLayout {
                                 spacing: 8px;
-                                if root.dar: BacakDugme { metin: "← Liste"; tiklandi => { root.secimi-kaldir(); } }
+                                if root.dar: BacakDugme { metin: @tr("← Liste"); tiklandi => { root.secimi-kaldir(); } }
                                 Hap { metin: root.secili-olay.onem-ad + " · " + root.secili-olay.skor; renk: Renkler.onem(root.secili-olay.onem); y: (parent.height - self.height) / 2; }
                                 Text { text: root.secili-olay.kategori + " · #" + root.secili-olay.id; color: BacakTema.soluk; vertical-alignment: center; }
                                 Rectangle { horizontal-stretch: 1; }
@@ -631,13 +632,13 @@ export component Uygulama inherits BacakPencere {
                             }
                             Text { text: root.secili-olay.saat + " · " + root.secili-olay.kaynak; color: BacakTema.soluk; font-size: BacakTema.yazi-kucuk; }
 
-                            Bolum { text: "NE OLDU?"; }
+                            Bolum { text: @tr("NE OLDU?"); }
                             Text { text: root.secili-olay.ozet; color: BacakTema.metin; font-size: 17px; font-weight: 600; wrap: word-wrap; }
 
-                            Bolum { text: "NEDEN ÖNEMLİ?"; }
+                            Bolum { text: @tr("NEDEN ÖNEMLİ?"); }
                             BacakMetin { text: root.secili-olay.neden; }
 
-                            Bolum { text: "NE YAPABİLİRSİNİZ?"; }
+                            Bolum { text: @tr("NE YAPABİLİRSİNİZ?"); }
                             for a in root.secili-olay.adimlar: VerticalLayout {
                                 spacing: 6px;
                                 if a.calisir: BacakDugme {
@@ -651,19 +652,19 @@ export component Uygulama inherits BacakPencere {
                             }
                             if !root.yonetim: BacakMetin {
                                 soluk: true;
-                                text: "Eylemler için yönetici ('" + root.yonetici-grubu + "') grubunda olmanız gerekir.";
+                                text: @tr("Eylemler için yönetici ('{}') grubunda olmanız gerekir.", root.yonetici-grubu);
                             }
 
                             HorizontalLayout {
                                 alignment: start;
                                 BacakDugme {
-                                    metin: root.secili-olay.yz ? "YZ'ye yeniden sor" : "YZ'ye sor";
+                                    metin: root.secili-olay.yz ? @tr("YZ'ye yeniden sor") : @tr("YZ'ye sor");
                                     etkin: root.yonetim && root.yz-etkin;
                                     tiklandi => { root.yz-sor(root.secili-olay.id); }
                                 }
                             }
 
-                            Bolum { text: "TEKNİK AYRINTI"; }
+                            Bolum { text: @tr("TEKNİK AYRINTI"); }
                             Rectangle {
                                 background: BacakTema.yuzey2;
                                 border-radius: BacakTema.yaricap-kucuk;
@@ -689,17 +690,17 @@ export component Uygulama inherits BacakPencere {
                 spacing: BacakTema.bosluk;
                 HorizontalLayout {
                     spacing: BacakTema.dolgu;
-                    BacakBaslik { text: "Açık portlar ve bağlantılar"; vertical-alignment: center; }
+                    BacakBaslik { text: @tr("Açık portlar ve bağlantılar"); vertical-alignment: center; }
                     Rectangle { horizontal-stretch: 1; }
                     BacakAnahtar {
-                        metin: "Bağlantılar";
+                        metin: @tr("Bağlantılar");
                         width: 170px;
                         acik <=> root.baglantilar-goster;
                         degisti => { root.port-suzgec(); }
                     }
                     LineEdit {
                         width: 220px;
-                        placeholder-text: "Ara: port, süreç…";
+                        placeholder-text: @tr("Ara: port, süreç…");
                         text <=> root.port-arama;
                         edited => { root.port-suzgec(); }
                     }
@@ -710,11 +711,11 @@ export component Uygulama inherits BacakPencere {
                         padding-left: 12px;
                         padding-right: 12px;
                         spacing: 10px;
-                        Text { text: "PROTO"; width: 52px; color: BacakTema.soluk; font-size: 12px; font-weight: 700; vertical-alignment: center; }
-                        Text { text: "YEREL"; width: 190px; color: BacakTema.soluk; font-size: 12px; font-weight: 700; vertical-alignment: center; }
-                        if root.baglantilar-goster: Text { text: "UZAK"; width: 190px; color: BacakTema.soluk; font-size: 12px; font-weight: 700; vertical-alignment: center; }
-                        Text { text: "SÜREÇ"; horizontal-stretch: 1; color: BacakTema.soluk; font-size: 12px; font-weight: 700; vertical-alignment: center; }
-                        Text { text: "KULLANICI"; width: 100px; color: BacakTema.soluk; font-size: 12px; font-weight: 700; vertical-alignment: center; }
+                        Text { text: @tr("PROTO"); width: 52px; color: BacakTema.soluk; font-size: 12px; font-weight: 700; vertical-alignment: center; }
+                        Text { text: @tr("YEREL"); width: 190px; color: BacakTema.soluk; font-size: 12px; font-weight: 700; vertical-alignment: center; }
+                        if root.baglantilar-goster: Text { text: @tr("UZAK"); width: 190px; color: BacakTema.soluk; font-size: 12px; font-weight: 700; vertical-alignment: center; }
+                        Text { text: @tr("SÜREÇ"); horizontal-stretch: 1; color: BacakTema.soluk; font-size: 12px; font-weight: 700; vertical-alignment: center; }
+                        Text { text: @tr("KULLANICI"); width: 100px; color: BacakTema.soluk; font-size: 12px; font-weight: 700; vertical-alignment: center; }
                         Rectangle { width: 120px; }
                     }
                 }
@@ -739,7 +740,7 @@ export component Uygulama inherits BacakPencere {
                             VerticalLayout {
                                 horizontal-stretch: 1;
                                 alignment: center;
-                                Text { text: p.surec + (p.pid > 0 ? "  (PID " + p.pid + ")" : ""); color: BacakTema.metin; overflow: elide; }
+                                Text { text: p.surec + (p.pid > 0 ? @tr("  (PID {})", p.pid) : ""); color: BacakTema.metin; overflow: elide; }
                                 Text { text: p.komut; color: BacakTema.soluk; font-size: 12px; overflow: elide; }
                             }
                             Text { text: p.kullanici; width: 100px; color: BacakTema.soluk; vertical-alignment: center; overflow: elide; }
@@ -747,7 +748,7 @@ export component Uygulama inherits BacakPencere {
                                 width: 120px;
                                 alignment: center;
                                 if p.pid > 0: BacakDugme {
-                                    metin: "Sonlandır";
+                                    metin: @tr("Sonlandır");
                                     tehlike: true;
                                     etkin: root.yonetim;
                                     tiklandi => { root.port-sonlandir(p.hedef, p.surec); }
@@ -765,14 +766,14 @@ export component Uygulama inherits BacakPencere {
                     padding: BacakTema.dolgu;
                     spacing: BacakTema.dolgu;
                     alignment: start;
-                    BacakBaslik { text: "USB cihazları"; }
+                    BacakBaslik { text: @tr("USB cihazları"); }
                     BacakMetin {
                         soluk: true;
                         text: root.usb-engelle
-                            ? "Politika: izin listesinde olmayan yeni cihazlar engellenir."
-                            : "Politika: yeni cihazlar için uyarılır, engellenmez. Ayarlar'dan değiştirebilirsiniz.";
+                            ? @tr("Politika: izin listesinde olmayan yeni cihazlar engellenir.")
+                            : @tr("Politika: yeni cihazlar için uyarılır, engellenmez. Ayarlar'dan değiştirebilirsiniz.");
                     }
-                    if root.cihazlar.length == 0: BacakMetin { soluk: true; text: "Takılı USB cihazı yok."; }
+                    if root.cihazlar.length == 0: BacakMetin { soluk: true; text: @tr("Takılı USB cihazı yok."); }
                     for c in root.cihazlar: BacakKart {
                         HorizontalLayout {
                             spacing: BacakTema.dolgu;
@@ -783,21 +784,21 @@ export component Uygulama inherits BacakPencere {
                                     spacing: 8px;
                                     Text { text: c.ad; font-weight: 700; color: BacakTema.metin; vertical-alignment: center; overflow: elide; }
                                     Hap {
-                                        metin: !c.yetkili ? "Engelli" : c.izinli ? "Güvenilir" : "Tanınmıyor";
+                                        metin: !c.yetkili ? @tr("Engelli") : c.izinli ? @tr("Güvenilir") : @tr("Tanınmıyor");
                                         renk: !c.yetkili ? BacakTema.tehlike : c.izinli ? BacakTema.basari : BacakTema.uyari;
                                         y: (parent.height - self.height) / 2;
                                     }
                                     Rectangle { horizontal-stretch: 1; }
                                 }
-                                Text { text: c.kimlik + " · veri yolu " + c.veri-yolu + " · " + c.siniflar; color: BacakTema.soluk; font-size: BacakTema.yazi-kucuk; overflow: elide; }
+                                Text { text: @tr("{} · veri yolu {} · {}", c.kimlik, c.veri-yolu, c.siniflar); color: BacakTema.soluk; font-size: BacakTema.yazi-kucuk; overflow: elide; }
                                 if c.uyari != "": Text { text: c.uyari; color: BacakTema.uyari; font-size: BacakTema.yazi-kucuk; wrap: word-wrap; }
                             }
                             HorizontalLayout {
                                 spacing: BacakTema.bosluk;
                                 alignment: end;
-                                if !c.izinli: BacakDugme { metin: "Güven"; birincil: true; etkin: root.yonetim; tiklandi => { root.cihaz-guven(c.izin-anahtari, c.ad); } }
-                                if !c.yetkili: BacakDugme { metin: "Etkinleştir"; etkin: root.yonetim; tiklandi => { root.cihaz-izin(c.veri-yolu); } }
-                                if c.yetkili: BacakDugme { metin: "Engelle"; tehlike: true; etkin: root.yonetim; tiklandi => { root.cihaz-engelle(c.veri-yolu); } }
+                                if !c.izinli: BacakDugme { metin: @tr("Güven"); birincil: true; etkin: root.yonetim; tiklandi => { root.cihaz-guven(c.izin-anahtari, c.ad); } }
+                                if !c.yetkili: BacakDugme { metin: @tr("Etkinleştir"); etkin: root.yonetim; tiklandi => { root.cihaz-izin(c.veri-yolu); } }
+                                if c.yetkili: BacakDugme { metin: @tr("Engelle"); tehlike: true; etkin: root.yonetim; tiklandi => { root.cihaz-engelle(c.veri-yolu); } }
                             }
                         }
                     }
@@ -808,8 +809,8 @@ export component Uygulama inherits BacakPencere {
             if root.sayfa == 4: VerticalLayout {
                 padding: BacakTema.dolgu;
                 spacing: BacakTema.bosluk;
-                BacakBaslik { text: "İzin listesi"; }
-                BacakMetin { soluk: true; text: "Buradaki cihaz, süreç, port ve dosyalar için uyarı verilmez; engelle politikasında izin verilir."; }
+                BacakBaslik { text: @tr("İzin listesi"); }
+                BacakMetin { soluk: true; text: @tr("Buradaki cihaz, süreç, port ve dosyalar için uyarı verilmez; engelle politikasında izin verilir."); }
                 BacakKart {
                     HorizontalLayout {
                         spacing: BacakTema.bosluk;
@@ -820,13 +821,13 @@ export component Uygulama inherits BacakPencere {
                         }
                         deger-gir := LineEdit {
                             horizontal-stretch: 1;
-                            placeholder-text: tur-sec.current-value == "cihaz" ? "vid:pid:seri  (ör. 046d:c52b:*)"
+                            placeholder-text: tur-sec.current-value == "cihaz" ? @tr("vid:pid:seri  (ör. 046d:c52b:*)")
                                 : tur-sec.current-value == "port" ? "tcp:8080:/usr/bin/uygulama"
-                                : tur-sec.current-value == "dosya" ? "sha256 özeti (64 karakter)"
+                                : tur-sec.current-value == "dosya" ? @tr("sha256 özeti (64 karakter)")
                                 : "/mutlak/yol";
                         }
                         BacakDugme {
-                            metin: "Ekle";
+                            metin: @tr("Ekle");
                             birincil: true;
                             etkin: root.yonetim && deger-gir.text != "";
                             tiklandi => { root.izin-ekle(tur-sec.current-value, deger-gir.text); deger-gir.text = ""; }
@@ -850,7 +851,7 @@ export component Uygulama inherits BacakPencere {
                             }
                             VerticalLayout {
                                 alignment: center;
-                                BacakDugme { metin: "Kaldır"; tehlike: true; etkin: root.yonetim; tiklandi => { root.izin-sil(z.tur, z.deger); } }
+                                BacakDugme { metin: @tr("Kaldır"); tehlike: true; etkin: root.yonetim; tiklandi => { root.izin-sil(z.tur, z.deger); } }
                             }
                         }
                         Rectangle { y: parent.height - 1px; height: 1px; background: BacakTema.cizgi; }
@@ -865,9 +866,9 @@ export component Uygulama inherits BacakPencere {
                     padding: BacakTema.dolgu;
                     spacing: BacakTema.bosluk;
                     alignment: start;
-                    BacakBaslik { text: "Karantina"; }
-                    BacakMetin { soluk: true; text: "Karantinadaki dosyalar çalıştırılamaz ve okunamaz. Geri yüklenen dosyanın çalıştırma izni kaldırılır."; }
-                    if root.karantina.length == 0: BacakKart { BacakMetin { soluk: true; text: "Karantina boş."; } }
+                    BacakBaslik { text: @tr("Karantina"); }
+                    BacakMetin { soluk: true; text: @tr("Karantinadaki dosyalar çalıştırılamaz ve okunamaz. Geri yüklenen dosyanın çalıştırma izni kaldırılır."); }
+                    if root.karantina.length == 0: BacakKart { BacakMetin { soluk: true; text: @tr("Karantina boş."); } }
                     for k in root.karantina: BacakKart {
                         HorizontalLayout {
                             spacing: BacakTema.dolgu;
@@ -879,8 +880,8 @@ export component Uygulama inherits BacakPencere {
                             }
                             HorizontalLayout {
                                 spacing: BacakTema.bosluk;
-                                BacakDugme { metin: "Geri yükle"; etkin: root.yonetim; tiklandi => { root.karantina-geri(k.ad, k.kaynak); } }
-                                BacakDugme { metin: "Kalıcı sil"; tehlike: true; etkin: root.yonetim; tiklandi => { root.karantina-sil(k.ad); } }
+                                BacakDugme { metin: @tr("Geri yükle"); etkin: root.yonetim; tiklandi => { root.karantina-geri(k.ad, k.kaynak); } }
+                                BacakDugme { metin: @tr("Kalıcı sil"); tehlike: true; etkin: root.yonetim; tiklandi => { root.karantina-sil(k.ad); } }
                             }
                         }
                     }
@@ -894,51 +895,51 @@ export component Uygulama inherits BacakPencere {
                     padding: BacakTema.dolgu;
                     spacing: BacakTema.dolgu;
                     alignment: start;
-                    BacakBaslik { text: "Ayarlar"; }
-                    if !root.yonetim: BacakMetin { soluk: true; text: "Ayarları değiştirmek için yönetici ('" + root.yonetici-grubu + "') grubunda olmanız gerekir."; }
+                    BacakBaslik { text: @tr("Ayarlar"); }
+                    if !root.yonetim: BacakMetin { soluk: true; text: @tr("Ayarları değiştirmek için yönetici ('{}') grubunda olmanız gerekir.", root.yonetici-grubu); }
 
-                    Bolum { text: "KORUMA POLİTİKASI"; }
+                    Bolum { text: @tr("KORUMA POLİTİKASI"); }
                     BacakKart {
                         BacakAnahtar {
-                            metin: "Tanınmayan USB cihazlarını engelle";
+                            metin: @tr("Tanınmayan USB cihazlarını engelle");
                             acik <=> root.usb-engelle;
                             etkin: root.yonetim;
                             degisti(v) => { root.politika("usb_politika", v ? "engelle" : "uyar"); }
                         }
-                        BacakMetin { soluk: true; text: "Açıkken izin listesinde olmayan yeni cihaz (klavye taklidi yapan BadUSB dahil) yetkisiz kalır; Cihazlar sayfasından etkinleştirebilirsiniz."; }
+                        BacakMetin { soluk: true; text: @tr("Açıkken izin listesinde olmayan yeni cihaz (klavye taklidi yapan BadUSB dahil) yetkisiz kalır; Cihazlar sayfasından etkinleştirebilirsiniz."); }
                         Rectangle { height: 1px; background: BacakTema.cizgi; }
                         BacakAnahtar {
-                            metin: "Geçici dizinlerden çalıştırmayı engelle";
+                            metin: @tr("Geçici dizinlerden çalıştırmayı engelle");
                             acik <=> root.calistirma-engelle;
                             etkin: root.yonetim;
                             degisti(v) => { root.politika("calistirma_politikasi", v ? "engelle" : "uyar"); }
                         }
-                        BacakMetin { soluk: true; text: "/tmp, /dev/shm ve İndirilenler'deki programlar ile ters kabuk / curl|sh içeren betikler çalıştırılamaz. Güvendiğiniz dosyaya izin listesinden izin verin."; }
+                        BacakMetin { soluk: true; text: @tr("/tmp, /dev/shm ve İndirilenler'deki programlar ile ters kabuk / curl|sh içeren betikler çalıştırılamaz. Güvendiğiniz dosyaya izin listesinden izin verin."); }
                     }
 
-                    Bolum { text: "YAPAY ZEKÂ"; }
+                    Bolum { text: @tr("YAPAY ZEKÂ"); }
                     BacakKart {
                         BacakAnahtar {
-                            metin: "Olayları yerel YZ ile açıkla (Ollama)";
+                            metin: @tr("Olayları yerel YZ ile açıkla (Ollama)");
                             acik <=> root.yz-etkin;
                             etkin: root.yonetim;
                             degisti(v) => { root.politika("yz_etkin", v ? "evet" : "hayir"); }
                         }
                         HorizontalLayout {
                             spacing: BacakTema.bosluk;
-                            Text { text: "Model"; color: BacakTema.metin; vertical-alignment: center; width: 70px; }
+                            Text { text: @tr("Model"); color: BacakTema.metin; vertical-alignment: center; width: 70px; }
                             model-gir := LineEdit { text <=> root.yz-model; horizontal-stretch: 1; enabled: root.yonetim; }
-                            BacakDugme { metin: "Kaydet"; etkin: root.yonetim; tiklandi => { root.politika("yz_model", model-gir.text); } }
+                            BacakDugme { metin: @tr("Kaydet"); etkin: root.yonetim; tiklandi => { root.politika("yz_model", model-gir.text); } }
                         }
-                        BacakMetin { soluk: true; text: "YZ yanıt vermezse ya da süre dolarsa kural motoru kesintisiz çalışır. Telemetri bu makineden çıkmaz."; }
+                        BacakMetin { soluk: true; text: @tr("YZ yanıt vermezse ya da süre dolarsa kural motoru kesintisiz çalışır. Telemetri bu makineden çıkmaz."); }
                     }
 
-                    Bolum { text: "SİSTEM SERTLİĞİ"; }
+                    Bolum { text: @tr("SİSTEM SERTLİĞİ"); }
                     BacakKart {
                         HorizontalLayout {
-                            BacakMetin { text: root.sertlik-uygun + " / " + root.sertlik-toplam + " ayar uygun"; vertical-alignment: center; }
+                            BacakMetin { text: @tr("{} / {} ayar uygun", root.sertlik-uygun, root.sertlik-toplam); vertical-alignment: center; }
                             Rectangle { horizontal-stretch: 1; }
-                            BacakDugme { metin: "Önerilen profili uygula"; birincil: true; etkin: root.yonetim && root.sertlik-uygun < root.sertlik-toplam; tiklandi => { root.sertlestir(); } }
+                            BacakDugme { metin: @tr("Önerilen profili uygula"); birincil: true; etkin: root.yonetim && root.sertlik-uygun < root.sertlik-toplam; tiklandi => { root.sertlestir(); } }
                         }
                         for s in root.sertlik: HorizontalLayout {
                             spacing: 10px;
@@ -952,9 +953,14 @@ export component Uygulama inherits BacakPencere {
                         }
                     }
 
-                    Bolum { text: "GÖRÜNÜM"; }
+                    Bolum { text: @tr("GÖRÜNÜM"); }
                     BacakKart {
-                        BacakAnahtar { metin: "Koyu mod (tüm masaüstü)"; acik <=> BacakTema.koyu; degisti(v) => { root.koyu-degisti(v); } }
+                        BacakAnahtar { metin: @tr("Koyu mod (tüm masaüstü)"); acik <=> BacakTema.koyu; degisti(v) => { root.koyu-degisti(v); } }
+                        HorizontalLayout {
+                            spacing: BacakTema.bosluk;
+                            BacakMetin { text: @tr("Dil") + (BacakDil.etkin == "" ? "" : ": " + BacakDil.etkin); horizontal-stretch: 1; vertical-alignment: center; }
+                            BacakDugme { metin: @tr("Değiştir"); tiklandi => { root.dil-acik = true; } }
+                        }
                     }
                 }
             }
@@ -973,60 +979,60 @@ export component Uygulama inherits BacakPencere {
                         VerticalLayout {
                             alignment: center;
                             spacing: 2px;
-                            Text { text: "Kargu"; font-size: 30px; font-weight: 800; color: BacakTema.metin; }
-                            Text { text: "Koruma kalkanı · saldırı tespit sistemi (HIDS)"; color: BacakTema.soluk; }
+                            Text { text: @tr("Kargu"); font-size: 30px; font-weight: 800; color: BacakTema.metin; }
+                            Text { text: @tr("Koruma kalkanı · saldırı tespit sistemi (HIDS)"); color: BacakTema.soluk; }
                         }
                     }
 
-                    Bolum { text: "SÜRÜM"; }
+                    Bolum { text: @tr("SÜRÜM"); }
                     BacakKart {
                         for r in [
-                            { ad: "Panel", deger: root.panel-surum },
-                            { ad: "Servis (kargud)", deger: root.bagli ? root.servis-surum : "bağlantı yok" },
-                            { ad: "Çalışma kipi", deger: root.kip-metni },
-                            { ad: "Yapay zekâ", deger: root.yz-etkin ? "açık · " + root.yz-model : "kapalı (kural motoru)" },
+                            { ad: @tr("Panel"), deger: root.panel-surum },
+                            { ad: @tr("Servis (kargud)"), deger: root.bagli ? root.servis-surum : @tr("bağlantı yok") },
+                            { ad: @tr("Çalışma kipi"), deger: root.kip-metni },
+                            { ad: @tr("Yapay zekâ"), deger: root.yz-etkin ? @tr("açık · {}", root.yz-model) : @tr("kapalı (kural motoru)") },
                         ]: HorizontalLayout {
                             Text { text: r.ad; color: BacakTema.soluk; width: 170px; vertical-alignment: center; }
                             Text { text: r.deger; color: BacakTema.metin; font-weight: 600; horizontal-stretch: 1; overflow: elide; vertical-alignment: center; }
                         }
                     }
 
-                    Bolum { text: "NE YAPAR"; }
+                    Bolum { text: @tr("NE YAPAR"); }
                     BacakKart {
-                        BacakMetin { text: "Kargu bu bilgisayarı sürekli izler ve şüpheli davranışları anında bildirir:"; }
+                        BacakMetin { text: @tr("Kargu bu bilgisayarı sürekli izler ve şüpheli davranışları anında bildirir:"); }
                         for m in [
-                            "Geçici dizinlerden çalıştırılan programlar, curl | sh ve ters kabuk girişimleri",
-                            "ptrace ile süreç enjeksiyonu, LD_PRELOAD ve çekirdek modülü yükleme",
-                            "Yeni dinleyen portlar, yeni dış bağlantılar ve ani trafik sıçramaları",
-                            "Takılan USB cihazları (BadUSB dahil) ve izin listesi",
-                            "Çekirdek güvenlik (sysctl) ayarlarındaki zayıflıklar",
+                            @tr("Geçici dizinlerden çalıştırılan programlar, curl | sh ve ters kabuk girişimleri"),
+                            @tr("ptrace ile süreç enjeksiyonu, LD_PRELOAD ve çekirdek modülü yükleme"),
+                            @tr("Yeni dinleyen portlar, yeni dış bağlantılar ve ani trafik sıçramaları"),
+                            @tr("Takılan USB cihazları (BadUSB dahil) ve izin listesi"),
+                            @tr("Çekirdek güvenlik (sysctl) ayarlarındaki zayıflıklar"),
                         ]: HorizontalLayout {
                             spacing: 10px;
                             Text { text: "•"; color: BacakTema.vurgu; width: 12px; }
                             BacakMetin { text: m; horizontal-stretch: 1; }
                         }
-                        BacakMetin { soluk: true; text: "Her olay önem derecesiyle birlikte Türkçe açıklanır ve önerilen adımlar (süreci sonlandır, karantinaya al, izin ver) tek tıkla uygulanabilir."; }
+                        BacakMetin { soluk: true; text: @tr("Her olay önem derecesiyle birlikte Türkçe açıklanır ve önerilen adımlar (süreci sonlandır, karantinaya al, izin ver) tek tıkla uygulanabilir."); }
                     }
 
-                    Bolum { text: "GİZLİLİK"; }
+                    Bolum { text: @tr("GİZLİLİK"); }
                     BacakKart {
                         BacakMetin { text: root.merkez-istemci
-                            ? "Olaylar bu makinede tutulur ve okulun Uzak Yönetim sunucusuna da gönderilir."
-                            : "Olaylar yalnızca bu makinede tutulur; hiçbir veri dışarı gönderilmez."; }
-                        BacakMetin { soluk: true; text: "Yapay zekâ açıklamaları yerel Ollama ile üretilir; YZ yoksa kural motoru kesintisiz çalışır."; }
+                            ? @tr("Olaylar bu makinede tutulur ve okulun Uzak Yönetim sunucusuna da gönderilir.")
+                            : @tr("Olaylar yalnızca bu makinede tutulur; hiçbir veri dışarı gönderilmez."); }
+                        BacakMetin { soluk: true; text: @tr("Yapay zekâ açıklamaları yerel Ollama ile üretilir; YZ yoksa kural motoru kesintisiz çalışır."); }
                     }
 
-                    Bolum { text: "BELGELER VE LİSANS"; }
+                    Bolum { text: @tr("BELGELER VE LİSANS"); }
                     BacakKart {
                         HorizontalLayout {
                             spacing: BacakTema.bosluk;
                             VerticalLayout {
                                 horizontal-stretch: 1;
                                 alignment: center;
-                                BacakMetin { text: "Geliştiren: Anadolu Panteri · anadolupanteri.org.tr"; }
-                                BacakMetin { soluk: true; text: "Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri altında dağıtılır."; }
+                                BacakMetin { text: @tr("Geliştiren: Anadolu Panteri · anadolupanteri.org.tr"); }
+                                BacakMetin { soluk: true; text: @tr("Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri altında dağıtılır."); }
                             }
-                            BacakDugme { metin: "Kullanım kılavuzunu aç"; birincil: true; tiklandi => { root.kilavuz-ac(); } }
+                            BacakDugme { metin: @tr("Kullanım kılavuzunu aç"); birincil: true; tiklandi => { root.kilavuz-ac(); } }
                         }
                     }
                 }
@@ -1074,10 +1080,17 @@ export component Uygulama inherits BacakPencere {
                 HorizontalLayout {
                     alignment: end;
                     spacing: BacakTema.bosluk;
-                    BacakDugme { metin: "Vazgeç"; tiklandi => { root.onay-iptal(); } }
+                    BacakDugme { metin: @tr("Vazgeç"); tiklandi => { root.onay-iptal(); } }
                     BacakDugme { metin: root.onay-dugme; tehlike: true; tiklandi => { root.onay-ver(); } }
                 }
             }
         }
+    }
+
+    // Dil listesi (Ayarlar → Görünüm)
+    if root.dil-acik: Rectangle {
+        background: #000000a0;
+        TouchArea { }
+        BacakDilSecici { kapat => { root.dil-acik = false; } }
     }
 }

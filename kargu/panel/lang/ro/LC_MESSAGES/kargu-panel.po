@@ -1,0 +1,1341 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: ro\n"
+
+msgid "YZ"
+msgstr "IA"
+
+msgid "Kargu"
+msgstr "Kargu"
+
+msgid "Kargu servisine bağlanılıyor…"
+msgstr "Conectare la serviciul Kargu…"
+
+msgid "Onayla"
+msgstr "Confirmă"
+
+msgid "Genel bakış"
+msgstr "Prezentare generală"
+
+msgid "Olaylar"
+msgstr "Evenimente"
+
+msgid "Ağ"
+msgstr "Rețea"
+
+msgid "Cihazlar"
+msgstr "Dispozitive"
+
+msgid "İzinler"
+msgstr "Permisiuni"
+
+msgid "Karantina"
+msgstr "Carantină"
+
+msgid "Ayarlar"
+msgstr "Setări"
+
+msgid "Hakkında"
+msgstr "Despre"
+
+msgid "Güvende"
+msgstr "În siguranță"
+
+msgid "Dikkat"
+msgstr "Atenție"
+
+msgid "Tehdit"
+msgstr "Amenințare"
+
+msgid "Bağlantı yok"
+msgstr "Fără conexiune"
+
+msgid "Yönetici yetkisi"
+msgstr "Drepturi de administrator"
+
+msgid "Yalnız izleme yetkisi"
+msgstr "Doar vizualizare"
+
+msgid "Servis bağlantısı yok"
+msgstr "Fără conexiune la serviciu"
+
+msgid "Olayları incele"
+msgstr "Verifică evenimentele"
+
+msgid "SON 24 SAAT"
+msgstr "ULTIMELE 24 DE ORE"
+
+msgid "Kritik"
+msgstr "Critică"
+
+msgid "Yüksek"
+msgstr "Ridicată"
+
+msgid "Orta"
+msgstr "Mediu"
+
+msgid "Birleştirilen tekrar"
+msgstr "Repetări grupate"
+
+msgid "MERKEZÎ YÖNETİM"
+msgstr "ADMINISTRARE CENTRALĂ"
+
+msgid "Olayları Uzak Yönetim sunucusuna gönder"
+msgstr "Trimite evenimentele la serverul de Administrare la distanță"
+
+msgid "Sunucu koruyucu eylem yapabilsin"
+msgstr "Permite serverului acțiuni de protecție"
+
+msgid "Açıkken sunucu yöneticisi bu makinede süreci sonlandırabilir, USB cihazını engelleyebilir ve dosyayı karantinaya alabilir. İzin veren eylemler (cihaza izin, izin listesi) yalnız kargu.conf'ta 'uzak_eylem = hepsi' ile açılır."
+msgstr "Când este activat, administratorul serverului poate opri procese, bloca dispozitive USB și pune fișiere în carantină pe acest calculator. Acțiunile care acordă permisiuni (dispozitiv, lista permisă) se activează doar cu 'uzak_eylem = hepsi' în kargu.conf."
+
+msgid "YAPAY ZEKÂ"
+msgstr "INTELIGENȚĂ ARTIFICIALĂ"
+
+msgid "SİSTEM SERTLİĞİ"
+msgstr "ÎNTĂRIREA SISTEMULUI"
+
+msgid "önerilen çekirdek ayarı uygun"
+msgstr "setări recomandate ale nucleului în regulă"
+
+msgid "Sertleştir"
+msgstr "Întărește"
+
+msgid "Ayrıntı"
+msgstr "Detalii"
+
+msgid "SON ÖNEMLİ OLAYLAR"
+msgstr "ULTIMELE EVENIMENTE IMPORTANTE"
+
+msgid "Yüksek ya da kritik önemde olay yok."
+msgstr "Niciun eveniment de gravitate ridicată sau critică."
+
+msgid "Ara: süreç, dosya, IP…"
+msgstr "Caută: proces, fișier, IP…"
+
+msgid "Tümü"
+msgstr "Toate"
+
+msgid "Önemli"
+msgstr "Importante"
+
+msgid "Cihaz"
+msgstr "Dispozitiv"
+
+msgid "Süreç"
+msgstr "Proces"
+
+msgid "Dosya"
+msgstr "Fișier"
+
+msgid "Sistem"
+msgstr "Sistem"
+
+msgid "Bu süzgeçte olay yok."
+msgstr "Niciun eveniment pentru acest filtru."
+
+msgid "← Liste"
+msgstr "← Listă"
+
+msgid "NE OLDU?"
+msgstr "CE S-A ÎNTÂMPLAT?"
+
+msgid "NEDEN ÖNEMLİ?"
+msgstr "DE CE ESTE IMPORTANT?"
+
+msgid "NE YAPABİLİRSİNİZ?"
+msgstr "CE PUTEȚI FACE?"
+
+msgid "Eylemler için yönetici ('{}') grubunda olmanız gerekir."
+msgstr "Pentru acțiuni trebuie să fiți în grupul administratorilor ('{}')."
+
+msgid "YZ'ye yeniden sor"
+msgstr "Întreabă din nou IA"
+
+msgid "YZ'ye sor"
+msgstr "Întreabă IA"
+
+msgid "TEKNİK AYRINTI"
+msgstr "DETALII TEHNICE"
+
+msgid "Açık portlar ve bağlantılar"
+msgstr "Porturi deschise și conexiuni"
+
+msgid "Bağlantılar"
+msgstr "Conexiuni"
+
+msgid "Ara: port, süreç…"
+msgstr "Caută: port, proces…"
+
+msgid "PROTO"
+msgstr "PROTO"
+
+msgid "YEREL"
+msgstr "LOCAL"
+
+msgid "UZAK"
+msgstr "LA DISTANȚĂ"
+
+msgid "SÜREÇ"
+msgstr "PROCES"
+
+msgid "KULLANICI"
+msgstr "UTILIZATOR"
+
+msgid "  (PID {})"
+msgstr "  (PID {})"
+
+msgid "Sonlandır"
+msgstr "Termină"
+
+msgid "USB cihazları"
+msgstr "Dispozitive USB"
+
+msgid "Politika: izin listesinde olmayan yeni cihazlar engellenir."
+msgstr "Politică: dispozitivele noi care nu sunt pe lista permisă sunt blocate."
+
+msgid "Politika: yeni cihazlar için uyarılır, engellenmez. Ayarlar'dan değiştirebilirsiniz."
+msgstr "Politică: pentru dispozitivele noi apare un avertisment, nu se blochează. Se poate schimba din Setări."
+
+msgid "Takılı USB cihazı yok."
+msgstr "Niciun dispozitiv USB conectat."
+
+msgid "Engelli"
+msgstr "Blocat"
+
+msgid "Güvenilir"
+msgstr "De încredere"
+
+msgid "Tanınmıyor"
+msgstr "Necunoscut"
+
+msgid "{} · veri yolu {} · {}"
+msgstr "{} · magistrala {} · {}"
+
+msgid "Güven"
+msgstr "Acordă încredere"
+
+msgid "Etkinleştir"
+msgstr "Activează"
+
+msgid "Engelle"
+msgstr "Blochează"
+
+msgid "İzin listesi"
+msgstr "Lista permisă"
+
+msgid "Buradaki cihaz, süreç, port ve dosyalar için uyarı verilmez; engelle politikasında izin verilir."
+msgstr "Nu există avertismente pentru dispozitivele, procesele, porturile și fișierele de aici; politica de blocare le lasă să treacă."
+
+msgid "vid:pid:seri  (ör. 046d:c52b:*)"
+msgstr "vid:pid:serie  (ex. 046d:c52b:*)"
+
+msgid "sha256 özeti (64 karakter)"
+msgstr "amprentă sha256 (64 de caractere)"
+
+msgid "Ekle"
+msgstr "Adaugă"
+
+msgid "Kaldır"
+msgstr "Elimină"
+
+msgid "Karantinadaki dosyalar çalıştırılamaz ve okunamaz. Geri yüklenen dosyanın çalıştırma izni kaldırılır."
+msgstr "Fișierele din carantină nu pot fi rulate sau citite. Un fișier restaurat își pierde dreptul de execuție."
+
+msgid "Karantina boş."
+msgstr "Carantina este goală."
+
+msgid "Geri yükle"
+msgstr "Restaurează"
+
+msgid "Kalıcı sil"
+msgstr "Șterge definitiv"
+
+msgid "Ayarları değiştirmek için yönetici ('{}') grubunda olmanız gerekir."
+msgstr "Pentru a schimba setările trebuie să fiți în grupul administratorilor ('{}')."
+
+msgid "KORUMA POLİTİKASI"
+msgstr "POLITICA DE PROTECȚIE"
+
+msgid "Tanınmayan USB cihazlarını engelle"
+msgstr "Blochează dispozitivele USB necunoscute"
+
+msgid "Açıkken izin listesinde olmayan yeni cihaz (klavye taklidi yapan BadUSB dahil) yetkisiz kalır; Cihazlar sayfasından etkinleştirebilirsiniz."
+msgstr "Când este activată, un dispozitiv nou care nu este pe lista permisă (inclusiv un BadUSB care se dă drept tastatură) rămâne neautorizat; îl puteți activa din pagina Dispozitive."
+
+msgid "Geçici dizinlerden çalıştırmayı engelle"
+msgstr "Blochează rularea din dosare temporare"
+
+msgid "/tmp, /dev/shm ve İndirilenler'deki programlar ile ters kabuk / curl|sh içeren betikler çalıştırılamaz. Güvendiğiniz dosyaya izin listesinden izin verin."
+msgstr "Programele din /tmp, /dev/shm și Descărcări și scripturile cu shell invers / curl|sh nu pot fi rulate. Permiteți fișierele de încredere din lista permisă."
+
+msgid "Olayları yerel YZ ile açıkla (Ollama)"
+msgstr "Explică evenimentele cu IA locală (Ollama)"
+
+msgid "Model"
+msgstr "Model"
+
+msgid "Kaydet"
+msgstr "Salvează"
+
+msgid "YZ yanıt vermezse ya da süre dolarsa kural motoru kesintisiz çalışır. Telemetri bu makineden çıkmaz."
+msgstr "Dacă IA nu răspunde sau timpul expiră, motorul de reguli continuă fără întrerupere. Telemetria nu părăsește acest calculator."
+
+msgid "{} / {} ayar uygun"
+msgstr "{} / {} setări în regulă"
+
+msgid "Önerilen profili uygula"
+msgstr "Aplică profilul recomandat"
+
+msgid "GÖRÜNÜM"
+msgstr "ASPECT"
+
+msgid "Koyu mod (tüm masaüstü)"
+msgstr "Mod întunecat (tot desktopul)"
+
+msgid "Dil"
+msgstr "Limbă"
+
+msgid "Değiştir"
+msgstr "Modifică"
+
+msgid "Koruma kalkanı · saldırı tespit sistemi (HIDS)"
+msgstr "Scut de protecție · sistem de detectare a intruziunilor (HIDS)"
+
+msgid "SÜRÜM"
+msgstr "VERSIUNE"
+
+msgid "Panel"
+msgstr "Panou"
+
+msgid "Servis (kargud)"
+msgstr "Serviciu (kargud)"
+
+msgid "bağlantı yok"
+msgstr "fără conexiune"
+
+msgid "Çalışma kipi"
+msgstr "Mod de lucru"
+
+msgid "Yapay zekâ"
+msgstr "Inteligență artificială"
+
+msgid "açık · {}"
+msgstr "pornită · {}"
+
+msgid "kapalı (kural motoru)"
+msgstr "oprită (motor de reguli)"
+
+msgid "NE YAPAR"
+msgstr "CE FACE"
+
+msgid "Kargu bu bilgisayarı sürekli izler ve şüpheli davranışları anında bildirir:"
+msgstr "Kargu supraveghează permanent acest calculator și anunță imediat comportamentele suspecte:"
+
+msgid "Geçici dizinlerden çalıştırılan programlar, curl | sh ve ters kabuk girişimleri"
+msgstr "Programe rulate din dosare temporare, încercări de curl | sh și shell invers"
+
+msgid "ptrace ile süreç enjeksiyonu, LD_PRELOAD ve çekirdek modülü yükleme"
+msgstr "Injectare în procese cu ptrace, LD_PRELOAD și încărcare de module ale nucleului"
+
+msgid "Yeni dinleyen portlar, yeni dış bağlantılar ve ani trafik sıçramaları"
+msgstr "Porturi noi în ascultare, conexiuni externe noi și creșteri bruște de trafic"
+
+msgid "Takılan USB cihazları (BadUSB dahil) ve izin listesi"
+msgstr "Dispozitivele USB conectate (inclusiv BadUSB) și lista permisă"
+
+msgid "Çekirdek güvenlik (sysctl) ayarlarındaki zayıflıklar"
+msgstr "Slăbiciuni în setările de securitate ale nucleului (sysctl)"
+
+msgid "Her olay önem derecesiyle birlikte Türkçe açıklanır ve önerilen adımlar (süreci sonlandır, karantinaya al, izin ver) tek tıkla uygulanabilir."
+msgstr "Fiecare eveniment este explicat clar, împreună cu gravitatea lui, iar pașii sugerați (oprește procesul, carantină, permite) se aplică cu o atingere."
+
+msgid "GİZLİLİK"
+msgstr "CONFIDENȚIALITATE"
+
+msgid "Olaylar bu makinede tutulur ve okulun Uzak Yönetim sunucusuna da gönderilir."
+msgstr "Evenimentele se păstrează pe acest calculator și se trimit și la serverul de Administrare la distanță al școlii."
+
+msgid "Olaylar yalnızca bu makinede tutulur; hiçbir veri dışarı gönderilmez."
+msgstr "Evenimentele se păstrează doar pe acest calculator; nu se trimit date în afară."
+
+msgid "Yapay zekâ açıklamaları yerel Ollama ile üretilir; YZ yoksa kural motoru kesintisiz çalışır."
+msgstr "Explicațiile IA sunt produse de Ollama local; fără IA, motorul de reguli continuă fără întrerupere."
+
+msgid "BELGELER VE LİSANS"
+msgstr "DOCUMENTE ȘI LICENȚĂ"
+
+msgid "Geliştiren: Anadolu Panteri · anadolupanteri.org.tr"
+msgstr "Dezvoltat de: Anadolu Panteri · anadolupanteri.org.tr"
+
+msgid "Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri altında dağıtılır."
+msgstr "Software liber, publicat sub GNU GPL 3.0 sau ulterioară."
+
+msgid "Kullanım kılavuzunu aç"
+msgstr "Deschide ghidul de utilizare"
+
+msgid "Vazgeç"
+msgstr "Anulează"
+
+msgid "Kargu'ya erişim izni yok"
+msgstr "Fără permisiune de acces la Kargu"
+
+msgid "Kargu servisine ulaşılamıyor"
+msgstr "Serviciul Kargu nu poate fi contactat"
+
+msgid "Süreci sonlandır"
+msgstr "Oprește procesul"
+
+msgid "Cihazı engelle"
+msgstr "Blochează dispozitivul"
+
+msgid "Cihazı etkinleştir"
+msgstr "Activează dispozitivul"
+
+msgid "Karantinaya al"
+msgstr "Pune în carantină"
+
+msgid "İzin listesine ekle"
+msgstr "Adaugă la lista permisă"
+
+msgid "Önerilen sertliği uygula"
+msgstr "Aplică întărirea recomandată"
+
+msgid "tür: {}\nözne: {}\nişaretler: {}\n\n{}"
+msgstr "tip: {}\nsubiect: {}\nindicii: {}\n\n{}"
+
+msgid "YZ açıklaması ({}, {} ms)"
+msgstr "Explicația IA ({}, {} ms)"
+
+msgid "Kural motoru"
+msgstr "Motor de reguli"
+
+msgid "Son 24 saatte {} kritik olay"
+msgstr "{} evenimente critice în ultimele 24 de ore"
+
+msgid "Son 24 saatte {} önemli olay"
+msgstr "{} evenimente importante în ultimele 24 de ore"
+
+msgid "Bilgisayarınız korunuyor"
+msgstr "Calculatorul este protejat"
+
+msgid "{} gün {} saat"
+msgstr "{} z {} h"
+
+msgid "{} saat {} dk"
+msgstr "{} h {} min"
+
+msgid "engelle"
+msgstr "blochează"
+
+msgid "uyar"
+msgstr "avertizează"
+
+msgid "Kargu {} · {} çalışıyor · USB: {} · çalıştırma: {}"
+msgstr "Kargu {} · rulează de {} · USB: {} · rulare: {}"
+
+msgid "Uzak Yönetim'e bağlı"
+msgstr "conectat la Administrarea la distanță"
+
+msgid "bağımsız (yalnız bu makine)"
+msgstr "independent (doar acest calculator)"
+
+msgid "Kapalı: Kargu yalnız bu makinede çalışır, hiçbir olay makineden çıkmaz."
+msgstr "Oprit: Kargu lucrează doar pe acest calculator, niciun eveniment nu iese din el."
+
+msgid "Olaylar bu makinenin kayıtlı olduğu Uzak Yönetim sunucusuna iletiliyor."
+msgstr "Evenimentele se transmit serverului de Administrare la distanță la care este înregistrat acest calculator."
+
+msgid "Açık ama iletilmiyor: makine Uzak Yönetim'e kayıtlı ve uzakyonetim-ajan servisi çalışıyor olmalı."
+msgstr "Pornit, dar nu se transmite: calculatorul trebuie să fie înregistrat la Administrarea la distanță și serviciul uzakyonetim-ajan să ruleze."
+
+msgid "Şu an yanıt vermiyor ({}); kural motoru çalışıyor."
+msgstr "Acum nu răspunde ({}); lucrează motorul de reguli."
+
+msgid "{} olay açıklandı."
+msgstr "{} evenimente explicate."
+
+msgid "Hazır; önemli olaylar Türkçe açıklanacak."
+msgstr "Gata; evenimentele importante vor fi explicate."
+
+msgid "Kapalı"
+msgstr "Oprit"
+
+msgid "Olaylar yalnız kural motoruyla değerlendiriliyor."
+msgstr "Evenimentele sunt evaluate doar de motorul de reguli."
+
+msgid "Hem klavye hem depolama gibi davranıyor: BadUSB olabilir."
+msgstr "Se comportă și ca tastatură, și ca stocare: poate fi BadUSB."
+
+msgid "Ağ adaptörü: trafik bu cihaz üzerinden çıkabilir."
+msgstr "Adaptor de rețea: traficul poate ieși prin acest dispozitiv."
+
+msgid "Klavye/fare sınıfı: tanımıyorsanız tuş enjekte edebilir."
+msgstr "Clasa tastatură/mouse: dacă nu îl recunoașteți, poate introduce apăsări de taste."
+
+msgid "Geçersiz hedef: {}"
+msgstr "Țintă nevalidă: {}"
+
+msgid "USB {} portunda artık cihaz yok."
+msgstr "Pe portul USB {} nu mai este niciun dispozitiv."
+
+msgid "USB {} portunda artık başka bir cihaz var: {} ({}). Olaydaki cihaz değil; işlem reddedilecek."
+msgstr "Pe portul USB {} este acum alt dispozitiv: {} ({}). Nu este cel din eveniment; acțiunea va fi refuzată."
+
+msgid "PID {} artık çalışmıyor."
+msgstr "PID {} nu mai rulează."
+
+msgid "PID {} artık başka bir sürece ait ({}); olaydaki süreç sona ermiş. İşlem reddedilecek."
+msgstr "PID {} aparține acum altui proces ({}); procesul din eveniment s-a încheiat. Acțiunea va fi refuzată."
+
+msgid "{} (PID {}, kullanıcı {}) sonlandırılacak. Kaydedilmemiş işi varsa kaybolur; açtığı portlar ve bağlantılar kapanır."
+msgstr "{} (PID {}, utilizator {}) va fi oprit. Munca nesalvată se pierde; porturile și conexiunile lui se închid."
+
+msgid "Süreç sonlandırılsın mı?"
+msgstr "Opriți procesul?"
+
+msgid "Dosya karantinaya alınsın mı?"
+msgstr "Puneți fișierul în carantină?"
+
+msgid "{}\n\nDosya taşınır ve çalıştırılamaz hale gelir. Karantina sayfasından geri yükleyebilirsiniz."
+msgstr "{}\n\nFișierul este mutat și nu mai poate fi rulat. Îl puteți restaura din pagina Carantină."
+
+msgid "Cihaz devre dışı bırakılsın mı?"
+msgstr "Dezactivați dispozitivul?"
+
+msgid "hemen çalışmayı bırakır."
+msgstr "încetează imediat să funcționeze."
+
+msgid "Cihaz etkinleştirilsin mi?"
+msgstr "Activați dispozitivul?"
+
+msgid "etkinleştirilecek. Klavye/fare gibi davranan tanımadığınız bir cihaz tuş vuruşu gönderebilir."
+msgstr "va fi activat. Un dispozitiv necunoscut care se comportă ca tastatură/mouse poate trimite apăsări de taste."
+
+msgid "Emin misiniz?"
+msgstr "Sigur?"
+
+msgid "USB {} hemen çalışmayı bırakır. Klavyeniz ya da farenizse bu cihazla geri alamazsınız."
+msgstr "USB {} încetează imediat să funcționeze. Dacă este tastatura sau mouse-ul dvs., nu puteți anula cu el."
+
+msgid "İzin kaldırılsın mı?"
+msgstr "Eliminați permisiunea?"
+
+msgid "{} {}\n\nBundan sonra bu öğe için yeniden uyarı verilir."
+msgstr "{} {}\n\nDe acum vor apărea din nou avertismente pentru acest element."
+
+msgid "Dosya geri yüklensin mi?"
+msgstr "Restaurați fișierul?"
+
+msgid "{}\n\nYalnız güvendiğiniz dosyaları geri yükleyin; çalıştırma izni kaldırılmış olarak döner."
+msgstr "{}\n\nRestaurați doar fișiere de încredere; revine fără drept de execuție."
+
+msgid "Kalıcı olarak silinsin mi?"
+msgstr "Ștergeți definitiv?"
+
+msgid "{}\n\nBu işlem geri alınamaz."
+msgstr "{}\n\nAceastă acțiune nu poate fi anulată."
+
+msgid "Sil"
+msgstr "Șterge"
+
+msgid "Tanınmayan USB cihazları engellenecek."
+msgstr "Dispozitivele USB necunoscute vor fi blocate."
+
+msgid "Yeni USB cihazları için yalnız uyarılacak."
+msgstr "Pentru dispozitivele USB noi va apărea doar un avertisment."
+
+msgid "Geçici dizinlerden ve tehlikeli betiklerin çalıştırılması engellenecek."
+msgstr "Va fi blocată rularea din dosare temporare și a scripturilor periculoase."
+
+msgid "Çalıştırmalar için yalnız uyarılacak."
+msgstr "Pentru rulări va apărea doar un avertisment."
+
+msgid "Önemli olaylar yerel YZ ile açıklanacak."
+msgstr "Evenimentele importante vor fi explicate cu IA locală."
+
+msgid "YZ kapatılacak; yalnız kural motoru çalışacak."
+msgstr "IA va fi oprită; va lucra doar motorul de reguli."
+
+msgid "Olaylar (süreç, dosya ve cihaz adları dahil) bu makinenin kayıtlı olduğu Uzak Yönetim sunucusuna gönderilecek ve orada saklanacak."
+msgstr "Evenimentele (cu numele proceselor, fișierelor și dispozitivelor) vor fi trimise la serverul de Administrare la distanță la care este înregistrat acest calculator și păstrate acolo."
+
+msgid "Kargu bağımsız çalışacak; olaylar artık sunucuya gönderilmeyecek."
+msgstr "Kargu va lucra independent; evenimentele nu se mai trimit la server."
+
+msgid "Sunucu yöneticisi bu makinede süreci sonlandırabilecek, cihaz engelleyebilecek ve karantinaya alabilecek."
+msgstr "Administratorul serverului va putea opri procese, bloca dispozitive și pune fișiere în carantină pe acest calculator."
+
+msgid "Sunucu yalnız izleyebilecek; eylem isteyemeyecek."
+msgstr "Serverul va putea doar să observe, fără să ceară acțiuni."
+
+msgid "Ayar değişecek."
+msgstr "Setarea se va schimba."
+
+msgid "Ayar değiştirilsin mi?"
+msgstr "Schimbați setarea?"
+
+msgid "{}\n\nKargu birkaç saniyeliğine yeniden başlar."
+msgstr "{}\n\nKargu repornește pentru câteva secunde."
+
+msgid "Önerilen sertlik uygulansın mı?"
+msgstr "Aplicați întărirea recomandată?"
+
+msgid "Çekirdek güvenlik ayarları (sysctl) şimdi değişir ve /etc/sysctl.d/99-kargu.conf ile kalıcı olur. Chromium/Firefox kum havuzunu bozan ayarlar profilde yoktur."
+msgstr "Setările de securitate ale nucleului (sysctl) se schimbă acum și rămân permanente prin /etc/sysctl.d/99-kargu.conf. Profilul nu conține setări care strică sandboxul Chromium/Firefox."
+
+msgid "Uygula"
+msgstr "Aplică"
+
+msgid "Kılavuz açılamadı ({}): {}"
+msgstr "Ghidul nu a putut fi deschis ({}): {}"
+
+msgid "geçici bir dizinden (/tmp, /dev/shm, /var/tmp) çalışıyor; kötü amaçlı yazılımın tipik yeri"
+msgstr "rulează dintr-un dosar temporar (/tmp, /dev/shm, /var/tmp); loc tipic pentru programe malițioase"
+
+msgid "çalışan dosya diskten silinmiş; iz gizleme belirtisi"
+msgstr "fișierul care rulează a fost șters de pe disc; semn de ascundere a urmelor"
+
+msgid "İndirilenler dizininden geliyor"
+msgstr "provine din dosarul Descărcări"
+
+msgid "root yetkisiyle çalışıyor"
+msgstr "rulează cu drepturi root"
+
+msgid "tüm ağ arayüzlerinde (0.0.0.0/::) dinliyor; ağdaki herkes ulaşabilir"
+msgstr "ascultă pe toate interfețele de rețea (0.0.0.0/::); accesibil oricui din rețea"
+
+msgid "genel internetteki bir adrese gidiyor"
+msgstr "merge la o adresă din internetul public"
+
+msgid "olağan dışı bir uzak porta bağlanıyor"
+msgstr "se conectează la un port la distanță neobișnuit"
+
+msgid "bu süreç daha önce dış bağlantı kurmamıştı"
+msgstr "acest proces nu mai făcuse conexiuni externe"
+
+msgid "bir kabuğun girdi/çıktısı doğrudan ağ soketine bağlı; ters kabuk belirtisi"
+msgstr "intrarea/ieșirea unui shell este legată direct la un soclu de rețea; semn de shell invers"
+
+msgid "sürecin girdisi ve çıktısı doğrudan ağ soketine bağlı; uzaktan komut kanalı olabilir"
+msgstr "intrarea și ieșirea procesului sunt legate direct la un soclu de rețea; poate fi un canal de comandă la distanță"
+
+msgid "kabuk ya da betik yorumlayıcısı"
+msgstr "shell sau interpretor de scripturi"
+
+msgid "internetten indirilen kod doğrudan kabuğa veriliyor (curl|sh)"
+msgstr "cod descărcat de pe internet dat direct shell-ului (curl|sh)"
+
+msgid "gizlenmiş (base64/hex) yük çözülüp çalıştırılıyor"
+msgstr "o sarcină ascunsă (base64/hex) este decodată și rulată"
+
+msgid "/dev/tcp ile ağ bağlantısı; ters kabuk kalıbı"
+msgstr "conexiune de rețea prin /dev/tcp; tipar de shell invers"
+
+msgid "bilinen ters kabuk kalıbı (nc -e, socat exec, dup2+pty)"
+msgstr "tipar cunoscut de shell invers (nc -e, socat exec, dup2+pty)"
+
+msgid "içerik gizlenmiş/karartılmış"
+msgstr "conținut ascuns/ofuscat"
+
+msgid "yetki yükseltme denemesi (setuid, sudoers, shadow)"
+msgstr "încercare de ridicare a drepturilor (setuid, sudoers, shadow)"
+
+msgid "kalıcılık kurmaya çalışıyor (cron, systemd, autostart, ssh anahtarı)"
+msgstr "încearcă să se instaleze durabil (cron, systemd, autostart, cheie ssh)"
+
+msgid "/etc/ld.so.preload'a dokunuyor; tüm süreçlere kod enjekte edilebilir"
+msgstr "umblă la /etc/ld.so.preload; se poate injecta cod în toate procesele"
+
+msgid "LD_PRELOAD ile kitaplık enjeksiyonu"
+msgstr "injectare de bibliotecă prin LD_PRELOAD"
+
+msgid "günlük/geçmiş silerek iz gizliyor"
+msgstr "ascunde urmele ștergând jurnale/istoric"
+
+msgid "güvenlik denetimlerini kapatmaya çalışıyor"
+msgstr "încearcă să oprească verificările de securitate"
+
+msgid "çekirdek modülü yüklüyor"
+msgstr "încarcă un modul al nucleului"
+
+msgid "kripto para madencisi izleri"
+msgstr "urme de miner de criptomonede"
+
+msgid "kurulum paketi/çalıştırılabilir paket"
+msgstr "pachet de instalare/pachet executabil"
+
+msgid "çalıştırma izni verilmiş"
+msgstr "i s-a dat drept de executare"
+
+msgid "derlenmiş Linux ikilisi"
+msgstr "binar Linux compilat"
+
+msgid "uzantısı belge/resim gibi görünüyor ama içi çalıştırılabilir"
+msgstr "extensia pare de document/imagine, dar conținutul e executabil"
+
+msgid "web tarayıcısı bir kabuk/indirici başlattı"
+msgstr "browserul a pornit un shell/descărcător"
+
+msgid "başka bir süreç tarayıcı profiline (parolalar, çerezler) erişiyor"
+msgstr "alt proces accesează profilul browserului (parole, cookie-uri)"
+
+msgid "tarayıcı eklenti dizini değişti"
+msgstr "dosarul extensiilor browserului s-a schimbat"
+
+msgid "klavye/fare (HID) sınıfı; tuş vuruşu enjekte edebilir (BadUSB)"
+msgstr "clasă tastatură/mouse (HID); poate injecta apăsări de taste (BadUSB)"
+
+msgid "aynı cihaz hem klavye hem depolama gibi davranıyor"
+msgstr "același dispozitiv se comportă ca tastatură și ca stocare"
+
+msgid "yığın depolama cihazı"
+msgstr "dispozitiv de stocare în masă"
+
+msgid "yeni ağ adaptörü; trafik başka yoldan çıkabilir"
+msgstr "adaptor de rețea nou; traficul poate ieși pe altă cale"
+
+msgid "Thunderbolt/PCI cihazı; doğrudan bellek erişimi (DMA) yapabilir"
+msgstr "dispozitiv Thunderbolt/PCI; poate accesa direct memoria (DMA)"
+
+msgid "onaylı cihazlar listesinde değil"
+msgstr "nu este pe lista dispozitivelor aprobate"
+
+msgid "politika gereği yetkisiz bırakıldı"
+msgstr "lăsat neautorizat conform politicii"
+
+msgid "Kargu'nun kendisini hedefliyor"
+msgstr "vizează chiar Kargu"
+
+msgid "bilinen bir hata ayıklayıcı"
+msgstr "un depanator cunoscut"
+
+msgid "yalnız kendi alt sürecini izliyor"
+msgstr "urmărește doar propriul proces copil"
+
+msgid "başka bir kullanıcının sürecine dokunuyor"
+msgstr "umblă la procesul altui utilizator"
+
+msgid "sistem çözümleyicisini atlayarak DNS sorgusu"
+msgstr "interogare DNS care ocolește rezolvatorul sistemului"
+
+msgid "giden trafik birden arttı"
+msgstr "traficul de ieșire a crescut brusc"
+
+msgid "güvenli bir ayar zayıflatıldı"
+msgstr "o setare sigură a fost slăbită"
+
+msgid "Kargu dosyaları değiştirildi"
+msgstr "fișierele Kargu au fost modificate"
+
+msgid "izin listesinde"
+msgstr "pe lista permisă"
+
+msgid "gösterdiği yol gerçekte çalışan dosya değil; süreç kendi bağlama ad alanında başka bir dosyayı o yola bağlamış (kimlik gizleme)"
+msgstr "calea afișată nu este fișierul care rulează de fapt; procesul a montat alt fișier pe acea cale în propriul spațiu de montare (ascunderea identității)"
+
+msgid "diske yazılmadan bellekten (memfd) çalıştırılıyor; dosyasız kötü amaçlı yazılım tekniği"
+msgstr "rulează din memorie (memfd) fără a fi scris pe disc; tehnică de program malițios fără fișiere"
+
+msgid "çekirdek olay kuyruğu taştı; bu sırada oluşan dosya/süreç olayları kaçırılmış olabilir"
+msgstr "coada de evenimente a nucleului s-a umplut; unele evenimente de fișiere/procese pot fi pierdute"
+
+msgid "bilinmeyen süreç"
+msgstr "proces necunoscut"
+
+msgid "{}{} yeni bir port dinlemeye açtı: {}"
+msgstr "{}{} a deschis un port nou în ascultare: {}"
+
+msgid "{}{} dışarıya bağlandı: {}"
+msgstr "{}{} s-a conectat în exterior: {}"
+
+msgid "Olası ters kabuk: {}{} → {}"
+msgstr "Posibil shell invers: {}{} → {}"
+
+msgid "Giden trafik ani yükseldi: {} ({})"
+msgstr "Creștere bruscă a traficului de ieșire: {} ({})"
+
+msgid "tüm arayüzler"
+msgstr "toate interfețele"
+
+msgid "{}{} sistem dışı bir DNS sunucusuna soruyor: {}"
+msgstr "{}{} întreabă un server DNS din afara sistemului: {}"
+
+msgid "Yeni cihaz takıldı: {} ({})"
+msgstr "Dispozitiv nou conectat: {} ({})"
+
+msgid "adsız cihaz"
+msgstr "dispozitiv fără nume"
+
+msgid "Cihaz çıkarıldı: {}"
+msgstr "Dispozitiv scos: {}"
+
+msgid "Şüpheli çalıştırma: {}{}"
+msgstr "Executare suspectă: {}{}"
+
+msgid "Çekirdek modülü yüklendi/yükleniyor: {}"
+msgstr "Modul al nucleului încărcat/în curs de încărcare: {}"
+
+msgid "{} başka bir sürece bağlandı (ptrace): {}"
+msgstr "{} s-a atașat la alt proces (ptrace): {}"
+
+msgid "bir süreç"
+msgstr "un proces"
+
+msgid "Kitaplık enjeksiyonu (LD_PRELOAD): {}{}"
+msgstr "Injectare de bibliotecă (LD_PRELOAD): {}{}"
+
+msgid "Riskli dosya oluştu: {}"
+msgstr "A apărut un fișier riscant: {}"
+
+msgid "Tarayıcı riski: {}"
+msgstr "Risc de browser: {}"
+
+msgid "Çalıştırma engellendi: {}"
+msgstr "Executare împiedicată: {}"
+
+msgid "Sistem sertliği zayıf: {}"
+msgstr "Întărirea sistemului este slabă: {}"
+
+msgid "Süreci sonlandır (port kapanır)"
+msgstr "Termină procesul (portul se închide)"
+
+msgid "Süreci sonlandır (bağlantı kopar)"
+msgstr "Termină procesul (conexiunea se întrerupe)"
+
+msgid "Tanıdık ve beklenen ise izin listesine ekle"
+msgstr "Dacă e cunoscut și așteptat, adăugați-l la lista permisă"
+
+msgid "Süreci hemen sonlandır"
+msgstr "Termină imediat procesul"
+
+msgid "Dosyayı karantinaya al"
+msgstr "Pune fișierul în carantină"
+
+msgid "Dosyayı karantinaya al (çalıştırılamaz hale gelir)"
+msgstr "Pune fișierul în carantină (nu mai poate fi executat)"
+
+msgid "Güvendiğiniz bir dosyaysa izin ver"
+msgstr "Permiteți dacă aveți încredere în fișier"
+
+msgid "Cihazı tanıyorsanız etkinleştir"
+msgstr "Activați dispozitivul dacă îl cunoașteți"
+
+msgid "Cihazı devre dışı bırak"
+msgstr "Dezactivează dispozitivul"
+
+msgid "Bu cihaza kalıcı olarak güven"
+msgstr "Ai mereu încredere în acest dispozitiv"
+
+msgid "Önerilen sertlik profilini uygula (kargu sertlestir)"
+msgstr "Aplică profilul de întărire recomandat (kargu sertlestir)"
+
+msgid "`kargu portlar` ile en çok bağlantısı olan süreci bulun"
+msgstr "Găsiți cu `kargu portlar` procesul cu cele mai multe conexiuni"
+
+msgid "`modinfo` ile modülün kaynağını doğrulayın; tanımıyorsanız yeniden başlatın"
+msgstr "Verificați originea modulului cu `modinfo`; dacă nu îl cunoașteți, reporniți"
+
+msgid "Kargu dosyalarını paket sürümüyle karşılaştırın ({})"
+msgstr "Comparați fișierele Kargu cu versiunea din pachet ({})"
+
+msgid "Süreç ağacını ve dosyanın kaynağını inceleyin"
+msgstr "Examinați arborele de procese și originea fișierului"
+
+msgid "Yeni dinlenen port saldırı yüzeyini büyütür; beklemediğiniz bir servisse arka kapı olabilir."
+msgstr "Un port nou în ascultare mărește suprafața de atac; dacă nu așteptați serviciul, poate fi o ușă din spate."
+
+msgid "Daha önce görülmemiş bir dış bağlantı; veri sızdırma ya da komuta sunucusu olabilir."
+msgstr "Conexiune externă nemaivăzută; poate fi scurgere de date sau un server de comandă."
+
+msgid "Ani giden trafik büyük bir veri sızdırmasının belirtisi olabilir."
+msgstr "Un trafic brusc de ieșire poate indica o scurgere mare de date."
+
+msgid "Sistem çözümleyicisini atlayan DNS, DNS tüneli ya da filtre atlatma olabilir."
+msgstr "Un DNS care ocolește rezolvatorul sistemului poate fi tunel DNS sau ocolirea filtrului."
+
+msgid "Tanınmayan donanım kötü amaçlı (BadUSB, ağ adaptörü) olabilir."
+msgstr "Hardware necunoscut poate fi malițios (BadUSB, adaptor de rețea)."
+
+msgid "Bilgi amaçlı."
+msgstr "Cu titlu informativ."
+
+msgid "Çekirdek modülleri tam yetkiyle çalışır; rootkit'ler bu yolla yüklenir."
+msgstr "Modulele nucleului rulează cu drepturi depline; rootkiturile se încarcă pe această cale."
+
+msgid "ptrace ile başka sürecin belleği okunup kod enjekte edilebilir."
+msgstr "Cu ptrace se poate citi memoria altui proces și se poate injecta cod."
+
+msgid "LD_PRELOAD ile programlara gizlice kod yüklenebilir."
+msgstr "Cu LD_PRELOAD se poate încărca pe ascuns cod în programe."
+
+msgid "Önerilen çekirdek güvenlik ayarlarından sapma istismarı kolaylaştırır."
+msgstr "Abaterea de la setările de securitate recomandate ale nucleului ușurează atacurile."
+
+msgid "Kargu'nun kendi durum bildirimi."
+msgstr "Mesaj de stare al Kargu însuși."
+
+msgid "Bu davranış bilinen saldırı tekniklerine benziyor."
+msgstr "Acest comportament seamănă cu tehnici de atac cunoscute."
+
+msgid "çekirdek adreslerini gizler (KASLR atlatmayı zorlaştırır)"
+msgstr "ascunde adresele nucleului (îngreunează ocolirea KASLR)"
+
+msgid "dmesg'i yalnız root okur"
+msgstr "doar root poate citi dmesg"
+
+msgid "ayrıcalıksız eBPF kapalı (çok sayıda çekirdek açığının giriş yolu)"
+msgstr "eBPF fără privilegii oprit (poarta multor vulnerabilități ale nucleului)"
+
+msgid "BPF JIT sertleştirme (JIT spraying)"
+msgstr "întărirea BPF JIT (JIT spraying)"
+
+msgid "süreçler yalnız kendi çocuklarını ptrace edebilir"
+msgstr "procesele pot folosi ptrace doar pe propriii copii"
+
+msgid "perf olaylarını ayrıcalıksızlara kapatır"
+msgstr "închide evenimentele perf pentru utilizatorii fără privilegii"
+
+msgid "çalışırken başka çekirdek yüklenemez (yeniden başlatana dek geri alınamaz)"
+msgstr "nu se poate încărca alt nucleu în timpul funcționării (ireversibil până la repornire)"
+
+msgid "tty hat disiplini modüllerinin otomatik yüklenmesini kapatır"
+msgstr "oprește încărcarea automată a modulelor de disciplină de linie tty"
+
+msgid "yapışkan dizinlerde sembolik bağ saldırılarına karşı"
+msgstr "împotriva atacurilor cu legături simbolice în dosare sticky"
+
+msgid "sabit bağ saldırılarına karşı"
+msgstr "împotriva atacurilor cu legături fizice"
+
+msgid "/tmp FIFO saldırılarına karşı"
+msgstr "împotriva atacurilor FIFO în /tmp"
+
+msgid "/tmp dosya ele geçirme saldırılarına karşı"
+msgstr "împotriva acaparării fișierelor în /tmp"
+
+msgid "setuid programlar bellek dökümü bırakmaz"
+msgstr "programele setuid nu lasă imagini de memorie"
+
+msgid "SYN taşkınına karşı"
+msgstr "împotriva inundării SYN"
+
+msgid "sahte kaynak adresli paketleri düşürür"
+msgstr "aruncă pachetele cu adresă sursă falsă"
+
+msgid "ICMP yönlendirmeleriyle trafik saptırmaya karşı"
+msgstr "împotriva devierii traficului prin redirecționări ICMP"
+
+msgid "ICMP yönlendirmeleri (yeni arayüzler)"
+msgstr "redirecționări ICMP (interfețe noi)"
+
+msgid "IPv6 ICMP yönlendirmeleri"
+msgstr "redirecționări ICMP IPv6"
+
+msgid "yönlendirici değilse ICMP yönlendirmesi göndermez"
+msgstr "nu trimite redirecționări ICMP dacă nu este router"
+
+msgid "kaynak yönlendirmeli paketleri reddeder"
+msgstr "respinge pachetele cu rutare de la sursă"
+
+msgid "smurf saldırılarına karşı"
+msgstr "împotriva atacurilor smurf"
+
+msgid "olanaksız adresli paketleri günlüğe yazar"
+msgstr "înregistrează pachetele cu adrese imposibile"
+
+msgid "{} sertlik ayarı önerilenin altında"
+msgstr "{} setări de întărire sub nivelul recomandat"
+
+msgid "Çekirdek modülü yüklendi: {}"
+msgstr "Modul de kernel încărcat: {}"
+
+msgid "Kargu dosyası değişti: {}"
+msgstr "Fișier Kargu modificat: {}"
+
+msgid "Süreç izleme başlatılamadı: {}"
+msgstr "Supravegherea proceselor nu a putut porni: {}"
+
+msgid "Süreç olayları taştı; çalışan süreçler yeniden taranıyor"
+msgstr "Evenimentele de proces au depășit limita; procesele active sunt scanate din nou"
+
+msgid "dinamik bağlayıcıyla"
+msgstr "prin linkerul dinamic"
+
+msgid "{} — {} çalıştırma durduruldu"
+msgstr "{} — executarea {} a fost oprită"
+
+msgid "{} çalıştırıldı"
+msgstr "{} a fost executat"
+
+msgid "{} (dönemsel taramada bulundu)"
+msgstr "{} (găsit la scanarea periodică)"
+
+msgid "izleme sınırına ulaşıldı"
+msgstr "limita de supraveghere a fost atinsă"
+
+msgid "çekirdek inotify sınırı (fs.inotify.max_user_watches) doldu"
+msgstr "limita inotify a kernelului (fs.inotify.max_user_watches) s-a epuizat"
+
+msgid "Bazı dizinler izlenemiyor: {}"
+msgstr "Unele dosare nu pot fi supravegheate: {}"
+
+msgid "İndirilenler"
+msgstr "Descărcări"
+
+msgid "Dosya izleme başlatılamadı"
+msgstr "Supravegherea fișierelor nu a putut porni"
+
+msgid "Dosya olayları taştı; izlenen dizinler yeniden taranıyor"
+msgstr "Evenimentele de fișiere au depășit limita; dosarele supravegheate sunt scanate din nou"
+
+msgid "İzlenen dizin kayboldu: {} (yeniden oluşursa izlenir)"
+msgstr "Dosarul supravegheat a dispărut: {} (va fi supravegheat dacă reapare)"
+
+msgid "/etc/ld.so.preload değişti"
+msgstr "/etc/ld.so.preload s-a modificat"
+
+msgid "tarayıcı"
+msgstr "browser"
+
+msgid "{} eklentisi {}: {}"
+msgstr "Extensie {} {}: {}"
+
+msgid "{} oluştu"
+msgstr "{} a fost creat"
+
+msgid "adsız USB cihazı"
+msgstr "Dispozitiv USB fără nume"
+
+msgid "ses"
+msgstr "audio"
+
+msgid "iletişim (CDC)"
+msgstr "comunicație (CDC)"
+
+msgid "HID (klavye/fare)"
+msgstr "HID (tastatură/mouse)"
+
+msgid "görüntü"
+msgstr "imagine"
+
+msgid "yazıcı"
+msgstr "imprimantă"
+
+msgid "yığın depolama"
+msgstr "stocare în masă"
+
+msgid "akıllı kart"
+msgstr "card inteligent"
+
+msgid "video"
+msgstr "video"
+
+msgid "kablosuz denetleyici"
+msgstr "controler wireless"
+
+msgid "çok amaçlı"
+msgstr "multifuncțional"
+
+msgid "uygulamaya özel"
+msgstr "specific aplicației"
+
+msgid "üreticiye özel"
+msgstr "specific producătorului"
+
+msgid "diğer"
+msgstr "altul"
+
+msgid "Cihaz izleme başlatılamadı: {}"
+msgstr "Supravegherea dispozitivelor nu a putut porni: {}"
+
+msgid "{} (Kargu başlamadan önce takılmış)"
+msgstr "{} (conectat înainte de pornirea Kargu)"
+
+msgid "{} çıkarıldı"
+msgstr "{} extras"
+
+msgid "USB cihazı"
+msgstr "Dispozitiv USB"
+
+msgid "Yeni ağ arayüzü: {}"
+msgstr "Interfață de rețea nouă: {}"
+
+msgid "ağ arayüzü {}"
+msgstr "interfața de rețea {}"
+
+msgid "Yeni {} cihazı"
+msgstr "Dispozitiv nou: {}"
+
+msgid "{} takıldı"
+msgstr "{} conectat"
+
+msgid "ilk açılışta takılı: {}"
+msgstr "conectat la prima pornire: {}"
+
+msgid "engelle politikasına geçerken takılı: {}"
+msgstr "conectat la trecerea la politica de blocare: {}"
+
+msgid "{} {} portunu dinlemeye açtı"
+msgstr "{} ascultă acum pe portul {}"
+
+msgid "{} girdi/çıktısı {} adresine bağlı"
+msgstr "Intrarea/ieșirea lui {} este legată de {}"
+
+msgid "{} doğrudan {} DNS sunucusuna soruyor"
+msgstr "{} interoghează direct serverul DNS {}"
+
+msgid "Giden trafik {} (ortalama {})"
+msgstr "Trafic de ieșire {} (medie {})"
+
+msgid "Çalıştırma denetimi başlatılamadı (engelle politikası etkisiz): {}"
+msgstr "Controlul executării nu a putut porni (politica de blocare nu are efect): {}"
+
+msgid "Çalıştırma denetimi hiçbir dosya sistemine kurulamadı"
+msgstr "Controlul executării nu a putut fi instalat pe niciun sistem de fișiere"
+
+msgid "Çalıştırma denetimi {} dosya sisteminde etkin ({} süperblok, {} bağlama işareti)"
+msgstr "Control al executării activ pe {} sisteme de fișiere ({} superblocuri, {} marcaje de montare)"
+
+msgid "Çalıştırma denetimi şu yerlerde yalnız Kargu'nun kendi bağlama ad alanında etkili olabilir: {}"
+msgstr "Controlul executării s-ar putea să acționeze doar în spațiul de montare propriu al Kargu pentru: {}"
+
+msgid "{} çalıştırılması engellendi"
+msgstr "Executarea {} a fost blocată"
+
+msgid "izin listesine eklendi: {}"
+msgstr "adăugat în lista permisă: {}"
+
+msgid "sysctl uygulamak için: sudo kargu sertlestir"
+msgstr "Pentru aplicarea sysctl: sudo kargu sertlestir"
+
+msgid "'incele' elle yapılır"
+msgstr "'incele' se face manual"
+
+msgid "başlangıç sayı olmalı"
+msgstr "începutul trebuie să fie un număr"
+
+msgid "pid sayı olmalı"
+msgstr "pid trebuie să fie un număr"
+
+msgid "bu süreç sonlandırılamaz"
+msgstr "acest proces nu poate fi încheiat"
+
+msgid "süreç yok"
+msgstr "procesul nu există"
+
+msgid "süreç değişmiş: PID artık başka bir sürece ait; sonlandırılmadı"
+msgstr "procesul s-a schimbat: PID-ul aparține acum altui proces; nu a fost încheiat"
+
+msgid "systemd sonlandırılamaz"
+msgstr "systemd nu poate fi încheiat"
+
+msgid "{} (PID {}) sonlandırıldı"
+msgstr "{} (PID {}) încheiat"
+
+msgid "{} (PID {}) zorla sonlandırıldı (SIGKILL)"
+msgstr "{} (PID {}) încheiat forțat (SIGKILL)"
+
+msgid "geçersiz USB veri yolu kimliği"
+msgstr "identificator de magistrală USB nevalid"
+
+msgid "bu portta USB cihazı yok"
+msgstr "nu există dispozitiv USB pe acest port"
+
+msgid "{} portundaki cihaz değişmiş ({}, {}); olaydaki cihaz değil, işlem yapılmadı"
+msgstr "dispozitivul de pe portul {} s-a schimbat ({}, {}); nu este cel din eveniment, nu s-a făcut nimic"
+
+msgid "etkinleştirildi"
+msgstr "activat"
+
+msgid "devre dışı bırakıldı"
+msgstr "dezactivat"
+
+msgid "yalnız /tmp, /var/tmp, /dev/shm, /run/user, /run/lock ve /home altındaki dosyalar karantinaya alınır (mutlak, '..' içermeyen yol)"
+msgstr "în carantină ajung doar fișierele din /tmp, /var/tmp, /dev/shm, /run/user, /run/lock și /home (cale absolută fără '..')"
+
+msgid "dosyanın birden çok sabit bağı var; elle inceleyin"
+msgstr "fișierul are mai multe legături fizice; verificați-l manual"
+
+msgid "dosya işlem sırasında değişti; karantina iptal edildi"
+msgstr "fișierul s-a schimbat în timpul operației; carantina a fost anulată"
+
+msgid "{} silinemedi: {}"
+msgstr "{} nu a putut fi șters: {}"
+
+msgid "yüksek"
+msgstr "ridicată"
+
+msgid "yetki yok: '{}' grubuna katılın"
+msgstr "fără permisiune: intrați în grupul '{}'"
+
+msgid "geçersiz JSON"
+msgstr "JSON nevalid"
+
+msgid "#{} son {} olay arasında yok"
+msgstr "#{} nu este printre ultimele {} evenimente"
+
+msgid "bu işlem için root ya da '{}' grubu gerekli"
+msgstr "este nevoie de root sau de grupul '{}'"
+
+msgid "{} ayar uygulandı, /etc/sysctl.d/99-kargu.conf yazıldı"
+msgstr "{} setări aplicate, /etc/sysctl.d/99-kargu.conf scris"
+
+msgid "YZ kapalı (yz_etkin = hayir)"
+msgstr "IA este oprită (yz_etkin = hayir)"
+
+msgid "#{} bulunamadı"
+msgstr "#{} nu a fost găsit"
+
+msgid "#{} YZ'ye soruldu; yanıt olay akışında güncelleme olarak gelir"
+msgstr "#{} a fost trimis la IA; răspunsul va veni ca actualizare în fluxul de evenimente"
+
+msgid "analiz hattı hazır değil"
+msgstr "lanțul de analiză nu este gata"
+
+msgid "{} = {} kaydedildi; Kargu yeniden başlıyor"
+msgstr "{} = {} salvat; Kargu repornește"
+
+msgid "uzak_abone yalnız root (Uzak Yönetim ajanı) içindir"
+msgstr "uzak_abone este doar pentru root (agentul Administrării la distanță)"
+
+msgid "Kargu bağımsız çalışıyor (calisma_kipi = bagimsiz); olaylar makineden çıkmaz"
+msgstr "Kargu rulează independent (calisma_kipi = bagimsiz); evenimentele nu părăsesc calculatorul"
+
+msgid "merkeze olay akışı başladı"
+msgstr "fluxul de evenimente către centru a început"
+
+msgid "olay akışı başladı"
+msgstr "fluxul de evenimente a început"
+
+msgid "eylem için root ya da '{}' grubu gerekli"
+msgstr "pentru acțiune este nevoie de root sau de grupul '{}'"
+
+msgid "bilinmeyen eylem"
+msgstr "acțiune necunoscută"
+
+msgid "Kargu bağımsız çalışıyor; sunucu eylem isteyemez"
+msgstr "Kargu rulează independent; serverul nu poate cere acțiuni"
+
+msgid "bu makinenin yerel ayarı (uzak_eylem = {}) sunucunun '{}' istemesine izin vermiyor"
+msgstr "setarea locală a acestui calculator (uzak_eylem = {}) nu permite serverului să ceară '{}'"
+
+msgid "'{}' grubundasınız ama soket erişimi reddedildi; soket izinlerini denetleyin."
+msgstr "Sunteți în grupul '{}', dar accesul la socket a fost refuzat; verificați permisiunile."
+
+msgid "'{}' grubuna eklendiniz ama bu oturum eklemeden önce açıldı. Oturumu kapatıp yeniden açın."
+msgstr "Ați fost adăugat în grupul '{}', dar această sesiune a fost deschisă înainte. Deconectați-vă și conectați-vă din nou."
+
+msgid "'{}' grubunda değilsiniz: sudo gpasswd -a {} {}, ardından oturumu kapatıp açın."
+msgstr "Nu sunteți în grupul '{}': sudo gpasswd -a {} {}, apoi deconectați-vă și conectați-vă din nou."
+
+msgid "erişim reddedildi — {}"
+msgstr "acces refuzat — {}"
+
+msgid "{}: {} — kargud çalışmıyor olabilir (sudo systemctl status kargud)"
+msgstr "{}: {} — este posibil ca kargud să nu ruleze (sudo systemctl status kargud)"
+
+msgid "yanıt: {}"
+msgstr "răspuns: {}"
+
+msgid "izin listesinde yok: {} {}"
+msgstr "nu este în lista permisă: {} {}"
+
+msgid "izin listesinden çıkarıldı: {} {}"
+msgstr "scos din lista permisă: {} {}"
+
+msgid "geçersiz ad"
+msgstr "nume nevalid"
+
+msgid "kaynak yolu kaydı yok"
+msgstr "calea sursă nu este înregistrată"
+
+msgid "kaynak yolu izinli alanda değil"
+msgstr "calea sursă este în afara zonei permise"
+
+msgid "{} zaten var; önce onu taşıyın"
+msgstr "{} există deja; mutați-l mai întâi"
+
+msgid "geri yüklendi (çalıştırma izni kaldırıldı): {}"
+msgstr "restaurat (dreptul de executare eliminat): {}"
+
+msgid "kalıcı olarak silindi: {}"
+msgstr "șters definitiv: {}"
+
+msgid "'{}' panelden değiştirilemez"
+msgstr "'{}' nu poate fi schimbat din panou"
+
+msgid "geçersiz değer"
+msgstr "valoare nevalidă"
+
+msgid "KURULU"
+msgstr "STABILITĂ"
+
+msgid "SYN_GÖNDERİLDİ"
+msgstr "SYN_TRIMIS"
+
+msgid "DİNLİYOR"
+msgstr "ASCULTĂ"
+
+msgid "AÇIK"
+msgstr "DESCHIS"
+
+msgid "BAĞLI"
+msgstr "LEGAT"
+
+msgid "DİĞER"
+msgstr "ALTUL"
+
+msgid "devre açık (YZ geçici olarak atlanıyor)"
+msgstr "circuit deschis (IA este omisă temporar)"
+
+msgid "bağlanılamadı: {}"
+msgstr "conectare nereușită: {}"
+
+msgid "zaman aşımı"
+msgstr "timp expirat"
+
+msgid "geçersiz yanıt: {}"
+msgstr "răspuns nevalid: {}"
+
+msgid "adres çözülemedi"
+msgstr "adresa nu a putut fi rezolvată"
+
+msgid "{} adresindeki dinleyici beklenen YZ servisine ait değil (sahip uid {})"
+msgstr "serviciul de la {} nu este serviciul IA așteptat (uid proprietar {})"
+
+msgid "yanıt çok büyük"
+msgstr "răspuns prea mare"
+
+msgid "HTTP başlığı eksik"
+msgstr "lipsește antetul HTTP"
+
+msgid "durum satırı"
+msgstr "linia de stare"
+
+msgid "içerik JSON değil: {}"
+msgstr "conținutul nu este JSON: {}"
+
+msgid "{} (YZ notu, daha düşük risk gördü: {})"
+msgstr "{} (notă IA, vede un risc mai mic: {})"
+
+msgid "KRİTİK"
+msgstr "CRITIC"
+
+msgid "YÜKSEK"
+msgstr "RIDICAT"
+
+msgid "ORTA"
+msgstr "MEDIU"
+
+msgid "DÜŞÜK"
+msgstr "SCĂZUT"
+
+msgid "BİLGİ"
+msgstr "INFORMAȚIE"
+
+msgid "Koruma Kalkanı"
+msgstr "Scut de protecție"
+
+msgid "Tehditler, ağ, cihazlar ve yapay zekâ açıklamaları"
+msgstr "Amenințări, rețea, dispozitive și explicații IA"

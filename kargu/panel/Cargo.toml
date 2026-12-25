@@ -25,6 +25,8 @@ section = "admin"
 priority = "optional"
 # winit pencere kütüphanelerini çalışırken dlopen ile açar; $auto bunları görmez.
 depends = "$auto, kargu (>= 0.1.0), libwayland-client0, libwayland-cursor0, libxkbcommon0"
+# Korece harfler; öteki yazılar DejaVu, FreeFont ve Droid ile çizilir.
+recommends = "fonts-nanum"
 extended-description = """\
 Kargu koruma kalkanının grafik arayüzü: koruma durumu, canlı olay akışı,
 kural motoru ve yapay zekâ açıklamaları, önerilen eylemler (süreç

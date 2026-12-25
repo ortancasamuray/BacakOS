@@ -1,0 +1,1341 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: vi\n"
+
+msgid "YZ"
+msgstr "AI"
+
+msgid "Kargu"
+msgstr "Kargu"
+
+msgid "Kargu servisine bağlanılıyor…"
+msgstr "Đang kết nối dịch vụ Kargu…"
+
+msgid "Onayla"
+msgstr "Xác nhận"
+
+msgid "Genel bakış"
+msgstr "Tổng quan"
+
+msgid "Olaylar"
+msgstr "Sự kiện"
+
+msgid "Ağ"
+msgstr "Mạng"
+
+msgid "Cihazlar"
+msgstr "Thiết bị"
+
+msgid "İzinler"
+msgstr "Quyền"
+
+msgid "Karantina"
+msgstr "Khu cách ly"
+
+msgid "Ayarlar"
+msgstr "Thiết lập"
+
+msgid "Hakkında"
+msgstr "Giới thiệu"
+
+msgid "Güvende"
+msgstr "An toàn"
+
+msgid "Dikkat"
+msgstr "Chú ý"
+
+msgid "Tehdit"
+msgstr "Mối đe dọa"
+
+msgid "Bağlantı yok"
+msgstr "Không có kết nối"
+
+msgid "Yönetici yetkisi"
+msgstr "Quyền quản trị"
+
+msgid "Yalnız izleme yetkisi"
+msgstr "Chỉ được xem"
+
+msgid "Servis bağlantısı yok"
+msgstr "Không kết nối được với dịch vụ"
+
+msgid "Olayları incele"
+msgstr "Xem các sự kiện"
+
+msgid "SON 24 SAAT"
+msgstr "24 GIỜ QUA"
+
+msgid "Kritik"
+msgstr "Nghiêm trọng"
+
+msgid "Yüksek"
+msgstr "Cao"
+
+msgid "Orta"
+msgstr "Vừa"
+
+msgid "Birleştirilen tekrar"
+msgstr "Lần lặp đã gộp"
+
+msgid "MERKEZÎ YÖNETİM"
+msgstr "QUẢN LÝ TẬP TRUNG"
+
+msgid "Olayları Uzak Yönetim sunucusuna gönder"
+msgstr "Gửi sự kiện tới máy chủ Quản lý từ xa"
+
+msgid "Sunucu koruyucu eylem yapabilsin"
+msgstr "Cho phép máy chủ thực hiện hành động bảo vệ"
+
+msgid "Açıkken sunucu yöneticisi bu makinede süreci sonlandırabilir, USB cihazını engelleyebilir ve dosyayı karantinaya alabilir. İzin veren eylemler (cihaza izin, izin listesi) yalnız kargu.conf'ta 'uzak_eylem = hepsi' ile açılır."
+msgstr "Khi bật, quản trị viên máy chủ có thể kết thúc tiến trình, chặn thiết bị USB và cách ly tệp trên máy này. Các hành động cấp quyền (cho phép thiết bị, danh sách cho phép) chỉ bật được bằng 'uzak_eylem = hepsi' trong kargu.conf."
+
+msgid "YAPAY ZEKÂ"
+msgstr "TRÍ TUỆ NHÂN TẠO"
+
+msgid "SİSTEM SERTLİĞİ"
+msgstr "GIA CỐ HỆ THỐNG"
+
+msgid "önerilen çekirdek ayarı uygun"
+msgstr "thiết lập nhân khuyến nghị đạt yêu cầu"
+
+msgid "Sertleştir"
+msgstr "Gia cố"
+
+msgid "Ayrıntı"
+msgstr "Chi tiết"
+
+msgid "SON ÖNEMLİ OLAYLAR"
+msgstr "SỰ KIỆN QUAN TRỌNG GẦN ĐÂY"
+
+msgid "Yüksek ya da kritik önemde olay yok."
+msgstr "Không có sự kiện mức cao hoặc nghiêm trọng."
+
+msgid "Ara: süreç, dosya, IP…"
+msgstr "Tìm: tiến trình, tệp, IP…"
+
+msgid "Tümü"
+msgstr "Tất cả"
+
+msgid "Önemli"
+msgstr "Quan trọng"
+
+msgid "Cihaz"
+msgstr "Thiết bị"
+
+msgid "Süreç"
+msgstr "Tiến trình"
+
+msgid "Dosya"
+msgstr "Tệp"
+
+msgid "Sistem"
+msgstr "Hệ thống"
+
+msgid "Bu süzgeçte olay yok."
+msgstr "Không có sự kiện nào khớp bộ lọc."
+
+msgid "← Liste"
+msgstr "← Danh sách"
+
+msgid "NE OLDU?"
+msgstr "CHUYỆN GÌ ĐÃ XẢY RA?"
+
+msgid "NEDEN ÖNEMLİ?"
+msgstr "VÌ SAO QUAN TRỌNG?"
+
+msgid "NE YAPABİLİRSİNİZ?"
+msgstr "BẠN CÓ THỂ LÀM GÌ?"
+
+msgid "Eylemler için yönetici ('{}') grubunda olmanız gerekir."
+msgstr "Bạn phải thuộc nhóm quản trị ('{}') để thao tác."
+
+msgid "YZ'ye yeniden sor"
+msgstr "Hỏi lại AI"
+
+msgid "YZ'ye sor"
+msgstr "Hỏi AI"
+
+msgid "TEKNİK AYRINTI"
+msgstr "CHI TIẾT KỸ THUẬT"
+
+msgid "Açık portlar ve bağlantılar"
+msgstr "Cổng mở và kết nối"
+
+msgid "Bağlantılar"
+msgstr "Kết nối"
+
+msgid "Ara: port, süreç…"
+msgstr "Tìm: cổng, tiến trình…"
+
+msgid "PROTO"
+msgstr "PROTO"
+
+msgid "YEREL"
+msgstr "CỤC BỘ"
+
+msgid "UZAK"
+msgstr "TỪ XA"
+
+msgid "SÜREÇ"
+msgstr "TIẾN TRÌNH"
+
+msgid "KULLANICI"
+msgstr "NGƯỜI DÙNG"
+
+msgid "  (PID {})"
+msgstr "  (PID {})"
+
+msgid "Sonlandır"
+msgstr "Kết thúc"
+
+msgid "USB cihazları"
+msgstr "Thiết bị USB"
+
+msgid "Politika: izin listesinde olmayan yeni cihazlar engellenir."
+msgstr "Chính sách: thiết bị mới không có trong danh sách cho phép sẽ bị chặn."
+
+msgid "Politika: yeni cihazlar için uyarılır, engellenmez. Ayarlar'dan değiştirebilirsiniz."
+msgstr "Chính sách: chỉ cảnh báo về thiết bị mới, không chặn. Có thể đổi trong Cài đặt."
+
+msgid "Takılı USB cihazı yok."
+msgstr "Không có thiết bị USB nào đang cắm."
+
+msgid "Engelli"
+msgstr "Bị chặn"
+
+msgid "Güvenilir"
+msgstr "Tin cậy"
+
+msgid "Tanınmıyor"
+msgstr "Không rõ"
+
+msgid "{} · veri yolu {} · {}"
+msgstr "{} · bus {} · {}"
+
+msgid "Güven"
+msgstr "Tin cậy"
+
+msgid "Etkinleştir"
+msgstr "Bật"
+
+msgid "Engelle"
+msgstr "Chặn"
+
+msgid "İzin listesi"
+msgstr "Danh sách cho phép"
+
+msgid "Buradaki cihaz, süreç, port ve dosyalar için uyarı verilmez; engelle politikasında izin verilir."
+msgstr "Không cảnh báo về thiết bị, tiến trình, cổng và tệp ở đây; chính sách chặn cũng cho chúng qua."
+
+msgid "vid:pid:seri  (ör. 046d:c52b:*)"
+msgstr "vid:pid:sê-ri  (vd. 046d:c52b:*)"
+
+msgid "sha256 özeti (64 karakter)"
+msgstr "mã băm sha256 (64 ký tự)"
+
+msgid "Ekle"
+msgstr "Thêm"
+
+msgid "Kaldır"
+msgstr "Gỡ bỏ"
+
+msgid "Karantinadaki dosyalar çalıştırılamaz ve okunamaz. Geri yüklenen dosyanın çalıştırma izni kaldırılır."
+msgstr "Tệp bị cách ly không thể chạy hay đọc. Tệp được khôi phục sẽ mất quyền thực thi."
+
+msgid "Karantina boş."
+msgstr "Khu cách ly trống."
+
+msgid "Geri yükle"
+msgstr "Khôi phục"
+
+msgid "Kalıcı sil"
+msgstr "Xóa vĩnh viễn"
+
+msgid "Ayarları değiştirmek için yönetici ('{}') grubunda olmanız gerekir."
+msgstr "Bạn phải thuộc nhóm quản trị ('{}') để đổi cài đặt."
+
+msgid "KORUMA POLİTİKASI"
+msgstr "CHÍNH SÁCH BẢO VỆ"
+
+msgid "Tanınmayan USB cihazlarını engelle"
+msgstr "Chặn thiết bị USB lạ"
+
+msgid "Açıkken izin listesinde olmayan yeni cihaz (klavye taklidi yapan BadUSB dahil) yetkisiz kalır; Cihazlar sayfasından etkinleştirebilirsiniz."
+msgstr "Khi bật, thiết bị mới không có trong danh sách cho phép (kể cả BadUSB giả bàn phím) sẽ không được cấp quyền; bạn có thể bật nó ở trang Thiết bị."
+
+msgid "Geçici dizinlerden çalıştırmayı engelle"
+msgstr "Chặn chạy từ thư mục tạm"
+
+msgid "/tmp, /dev/shm ve İndirilenler'deki programlar ile ters kabuk / curl|sh içeren betikler çalıştırılamaz. Güvendiğiniz dosyaya izin listesinden izin verin."
+msgstr "Không thể chạy chương trình trong /tmp, /dev/shm và Tải xuống cũng như tập lệnh có shell ngược / curl|sh. Hãy cho phép tệp tin cậy từ danh sách cho phép."
+
+msgid "Olayları yerel YZ ile açıkla (Ollama)"
+msgstr "Giải thích sự kiện bằng AI cục bộ (Ollama)"
+
+msgid "Model"
+msgstr "Mô hình"
+
+msgid "Kaydet"
+msgstr "Lưu"
+
+msgid "YZ yanıt vermezse ya da süre dolarsa kural motoru kesintisiz çalışır. Telemetri bu makineden çıkmaz."
+msgstr "Nếu AI không trả lời hoặc hết giờ, bộ luật vẫn chạy không gián đoạn. Dữ liệu đo từ xa không rời khỏi máy này."
+
+msgid "{} / {} ayar uygun"
+msgstr "{} / {} thiết lập đạt yêu cầu"
+
+msgid "Önerilen profili uygula"
+msgstr "Áp dụng hồ sơ khuyến nghị"
+
+msgid "GÖRÜNÜM"
+msgstr "GIAO DIỆN"
+
+msgid "Koyu mod (tüm masaüstü)"
+msgstr "Chế độ tối (toàn bộ màn hình nền)"
+
+msgid "Dil"
+msgstr "Ngôn ngữ"
+
+msgid "Değiştir"
+msgstr "Thay đổi"
+
+msgid "Koruma kalkanı · saldırı tespit sistemi (HIDS)"
+msgstr "Lá chắn bảo vệ · hệ thống phát hiện xâm nhập (HIDS)"
+
+msgid "SÜRÜM"
+msgstr "PHIÊN BẢN"
+
+msgid "Panel"
+msgstr "Bảng điều khiển"
+
+msgid "Servis (kargud)"
+msgstr "Dịch vụ (kargud)"
+
+msgid "bağlantı yok"
+msgstr "không có kết nối"
+
+msgid "Çalışma kipi"
+msgstr "Chế độ hoạt động"
+
+msgid "Yapay zekâ"
+msgstr "Trí tuệ nhân tạo"
+
+msgid "açık · {}"
+msgstr "bật · {}"
+
+msgid "kapalı (kural motoru)"
+msgstr "tắt (bộ luật)"
+
+msgid "NE YAPAR"
+msgstr "KARGU LÀM GÌ"
+
+msgid "Kargu bu bilgisayarı sürekli izler ve şüpheli davranışları anında bildirir:"
+msgstr "Kargu liên tục theo dõi máy tính này và báo ngay hành vi đáng ngờ:"
+
+msgid "Geçici dizinlerden çalıştırılan programlar, curl | sh ve ters kabuk girişimleri"
+msgstr "Chương trình chạy từ thư mục tạm, các lần thử curl | sh và shell ngược"
+
+msgid "ptrace ile süreç enjeksiyonu, LD_PRELOAD ve çekirdek modülü yükleme"
+msgstr "Chèn vào tiến trình bằng ptrace, LD_PRELOAD và nạp mô-đun nhân"
+
+msgid "Yeni dinleyen portlar, yeni dış bağlantılar ve ani trafik sıçramaları"
+msgstr "Cổng lắng nghe mới, kết nối ra ngoài mới và lưu lượng tăng đột ngột"
+
+msgid "Takılan USB cihazları (BadUSB dahil) ve izin listesi"
+msgstr "Thiết bị USB đang cắm (kể cả BadUSB) và danh sách cho phép"
+
+msgid "Çekirdek güvenlik (sysctl) ayarlarındaki zayıflıklar"
+msgstr "Điểm yếu trong thiết lập bảo mật của nhân (sysctl)"
+
+msgid "Her olay önem derecesiyle birlikte Türkçe açıklanır ve önerilen adımlar (süreci sonlandır, karantinaya al, izin ver) tek tıkla uygulanabilir."
+msgstr "Mỗi sự kiện được giải thích rõ ràng cùng mức độ nghiêm trọng, và các bước gợi ý (kết thúc tiến trình, cách ly, cho phép) chỉ cần một lần chạm."
+
+msgid "GİZLİLİK"
+msgstr "QUYỀN RIÊNG TƯ"
+
+msgid "Olaylar bu makinede tutulur ve okulun Uzak Yönetim sunucusuna da gönderilir."
+msgstr "Sự kiện được lưu trên máy này và cũng được gửi tới máy chủ Quản lý từ xa của trường."
+
+msgid "Olaylar yalnızca bu makinede tutulur; hiçbir veri dışarı gönderilmez."
+msgstr "Sự kiện chỉ được lưu trên máy này; không có dữ liệu nào gửi ra ngoài."
+
+msgid "Yapay zekâ açıklamaları yerel Ollama ile üretilir; YZ yoksa kural motoru kesintisiz çalışır."
+msgstr "Lời giải thích AI do Ollama cục bộ tạo ra; không có AI, bộ luật vẫn chạy không gián đoạn."
+
+msgid "BELGELER VE LİSANS"
+msgstr "TÀI LIỆU VÀ GIẤY PHÉP"
+
+msgid "Geliştiren: Anadolu Panteri · anadolupanteri.org.tr"
+msgstr "Phát triển bởi: Anadolu Panteri · anadolupanteri.org.tr"
+
+msgid "Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri altında dağıtılır."
+msgstr "Phần mềm tự do, phát hành theo GNU GPL 3.0 hoặc mới hơn."
+
+msgid "Kullanım kılavuzunu aç"
+msgstr "Mở hướng dẫn sử dụng"
+
+msgid "Vazgeç"
+msgstr "Hủy"
+
+msgid "Kargu'ya erişim izni yok"
+msgstr "Không có quyền truy cập Kargu"
+
+msgid "Kargu servisine ulaşılamıyor"
+msgstr "Không kết nối được dịch vụ Kargu"
+
+msgid "Süreci sonlandır"
+msgstr "Kết thúc tiến trình"
+
+msgid "Cihazı engelle"
+msgstr "Chặn thiết bị"
+
+msgid "Cihazı etkinleştir"
+msgstr "Bật thiết bị"
+
+msgid "Karantinaya al"
+msgstr "Cách ly"
+
+msgid "İzin listesine ekle"
+msgstr "Thêm vào danh sách cho phép"
+
+msgid "Önerilen sertliği uygula"
+msgstr "Áp dụng gia cố khuyến nghị"
+
+msgid "tür: {}\nözne: {}\nişaretler: {}\n\n{}"
+msgstr "loại: {}\nđối tượng: {}\ndấu hiệu: {}\n\n{}"
+
+msgid "YZ açıklaması ({}, {} ms)"
+msgstr "AI giải thích ({}, {} ms)"
+
+msgid "Kural motoru"
+msgstr "Bộ luật"
+
+msgid "Son 24 saatte {} kritik olay"
+msgstr "{} sự kiện nghiêm trọng trong 24 giờ qua"
+
+msgid "Son 24 saatte {} önemli olay"
+msgstr "{} sự kiện quan trọng trong 24 giờ qua"
+
+msgid "Bilgisayarınız korunuyor"
+msgstr "Máy tính của bạn được bảo vệ"
+
+msgid "{} gün {} saat"
+msgstr "{} ngày {} giờ"
+
+msgid "{} saat {} dk"
+msgstr "{} giờ {} phút"
+
+msgid "engelle"
+msgstr "chặn"
+
+msgid "uyar"
+msgstr "cảnh báo"
+
+msgid "Kargu {} · {} çalışıyor · USB: {} · çalıştırma: {}"
+msgstr "Kargu {} · đã chạy {} · USB: {} · thực thi: {}"
+
+msgid "Uzak Yönetim'e bağlı"
+msgstr "đã kết nối Quản lý từ xa"
+
+msgid "bağımsız (yalnız bu makine)"
+msgstr "độc lập (chỉ máy này)"
+
+msgid "Kapalı: Kargu yalnız bu makinede çalışır, hiçbir olay makineden çıkmaz."
+msgstr "Tắt: Kargu chỉ hoạt động trên máy này, không sự kiện nào rời khỏi máy."
+
+msgid "Olaylar bu makinenin kayıtlı olduğu Uzak Yönetim sunucusuna iletiliyor."
+msgstr "Sự kiện được chuyển tới máy chủ Quản lý từ xa mà máy này đã đăng ký."
+
+msgid "Açık ama iletilmiyor: makine Uzak Yönetim'e kayıtlı ve uzakyonetim-ajan servisi çalışıyor olmalı."
+msgstr "Bật nhưng không gửi được: máy phải đăng ký với Quản lý từ xa và dịch vụ uzakyonetim-ajan phải đang chạy."
+
+msgid "Şu an yanıt vermiyor ({}); kural motoru çalışıyor."
+msgstr "Hiện không trả lời ({}); bộ luật đang hoạt động."
+
+msgid "{} olay açıklandı."
+msgstr "Đã giải thích {} sự kiện."
+
+msgid "Hazır; önemli olaylar Türkçe açıklanacak."
+msgstr "Sẵn sàng; các sự kiện quan trọng sẽ được giải thích."
+
+msgid "Kapalı"
+msgstr "Tắt"
+
+msgid "Olaylar yalnız kural motoruyla değerlendiriliyor."
+msgstr "Sự kiện chỉ được đánh giá bằng bộ luật."
+
+msgid "Hem klavye hem depolama gibi davranıyor: BadUSB olabilir."
+msgstr "Hoạt động vừa như bàn phím vừa như ổ lưu trữ: có thể là BadUSB."
+
+msgid "Ağ adaptörü: trafik bu cihaz üzerinden çıkabilir."
+msgstr "Bộ điều hợp mạng: lưu lượng có thể đi ra qua thiết bị này."
+
+msgid "Klavye/fare sınıfı: tanımıyorsanız tuş enjekte edebilir."
+msgstr "Loại bàn phím/chuột: nếu bạn không nhận ra, nó có thể chèn phím bấm."
+
+msgid "Geçersiz hedef: {}"
+msgstr "Đích không hợp lệ: {}"
+
+msgid "USB {} portunda artık cihaz yok."
+msgstr "Cổng USB {} không còn thiết bị nào."
+
+msgid "USB {} portunda artık başka bir cihaz var: {} ({}). Olaydaki cihaz değil; işlem reddedilecek."
+msgstr "Cổng USB {} giờ có thiết bị khác: {} ({}). Đó không phải thiết bị trong sự kiện; thao tác sẽ bị từ chối."
+
+msgid "PID {} artık çalışmıyor."
+msgstr "PID {} không còn chạy."
+
+msgid "PID {} artık başka bir sürece ait ({}); olaydaki süreç sona ermiş. İşlem reddedilecek."
+msgstr "PID {} giờ thuộc tiến trình khác ({}); tiến trình trong sự kiện đã kết thúc. Thao tác sẽ bị từ chối."
+
+msgid "{} (PID {}, kullanıcı {}) sonlandırılacak. Kaydedilmemiş işi varsa kaybolur; açtığı portlar ve bağlantılar kapanır."
+msgstr "{} (PID {}, người dùng {}) sẽ bị kết thúc. Công việc chưa lưu sẽ mất; các cổng và kết nối của nó sẽ đóng."
+
+msgid "Süreç sonlandırılsın mı?"
+msgstr "Kết thúc tiến trình?"
+
+msgid "Dosya karantinaya alınsın mı?"
+msgstr "Cách ly tệp?"
+
+msgid "{}\n\nDosya taşınır ve çalıştırılamaz hale gelir. Karantina sayfasından geri yükleyebilirsiniz."
+msgstr "{}\n\nTệp được chuyển đi và không chạy được nữa. Bạn có thể khôi phục từ trang Cách ly."
+
+msgid "Cihaz devre dışı bırakılsın mı?"
+msgstr "Tắt thiết bị?"
+
+msgid "hemen çalışmayı bırakır."
+msgstr "ngừng hoạt động ngay."
+
+msgid "Cihaz etkinleştirilsin mi?"
+msgstr "Bật thiết bị?"
+
+msgid "etkinleştirilecek. Klavye/fare gibi davranan tanımadığınız bir cihaz tuş vuruşu gönderebilir."
+msgstr "sẽ được bật. Thiết bị lạ hoạt động như bàn phím/chuột có thể gửi phím bấm."
+
+msgid "Emin misiniz?"
+msgstr "Bạn có chắc không?"
+
+msgid "USB {} hemen çalışmayı bırakır. Klavyeniz ya da farenizse bu cihazla geri alamazsınız."
+msgstr "USB {} ngừng hoạt động ngay. Nếu đó là bàn phím hay chuột của bạn, bạn không thể dùng nó để hoàn tác."
+
+msgid "İzin kaldırılsın mı?"
+msgstr "Gỡ quyền?"
+
+msgid "{} {}\n\nBundan sonra bu öğe için yeniden uyarı verilir."
+msgstr "{} {}\n\nTừ giờ mục này sẽ lại được cảnh báo."
+
+msgid "Dosya geri yüklensin mi?"
+msgstr "Khôi phục tệp?"
+
+msgid "{}\n\nYalnız güvendiğiniz dosyaları geri yükleyin; çalıştırma izni kaldırılmış olarak döner."
+msgstr "{}\n\nChỉ khôi phục tệp bạn tin cậy; tệp trở lại mà không có quyền thực thi."
+
+msgid "Kalıcı olarak silinsin mi?"
+msgstr "Xóa vĩnh viễn?"
+
+msgid "{}\n\nBu işlem geri alınamaz."
+msgstr "{}\n\nKhông thể hoàn tác thao tác này."
+
+msgid "Sil"
+msgstr "Xóa"
+
+msgid "Tanınmayan USB cihazları engellenecek."
+msgstr "Thiết bị USB lạ sẽ bị chặn."
+
+msgid "Yeni USB cihazları için yalnız uyarılacak."
+msgstr "Thiết bị USB mới sẽ chỉ được cảnh báo."
+
+msgid "Geçici dizinlerden ve tehlikeli betiklerin çalıştırılması engellenecek."
+msgstr "Việc chạy từ thư mục tạm và chạy tập lệnh nguy hiểm sẽ bị chặn."
+
+msgid "Çalıştırmalar için yalnız uyarılacak."
+msgstr "Việc chạy chương trình sẽ chỉ được cảnh báo."
+
+msgid "Önemli olaylar yerel YZ ile açıklanacak."
+msgstr "Sự kiện quan trọng sẽ được giải thích bằng AI cục bộ."
+
+msgid "YZ kapatılacak; yalnız kural motoru çalışacak."
+msgstr "AI sẽ tắt; chỉ bộ luật hoạt động."
+
+msgid "Olaylar (süreç, dosya ve cihaz adları dahil) bu makinenin kayıtlı olduğu Uzak Yönetim sunucusuna gönderilecek ve orada saklanacak."
+msgstr "Sự kiện (gồm tên tiến trình, tệp và thiết bị) sẽ được gửi tới máy chủ Quản lý từ xa mà máy này đã đăng ký và lưu ở đó."
+
+msgid "Kargu bağımsız çalışacak; olaylar artık sunucuya gönderilmeyecek."
+msgstr "Kargu sẽ hoạt động độc lập; sự kiện không còn được gửi tới máy chủ."
+
+msgid "Sunucu yöneticisi bu makinede süreci sonlandırabilecek, cihaz engelleyebilecek ve karantinaya alabilecek."
+msgstr "Quản trị viên máy chủ sẽ có thể kết thúc tiến trình, chặn thiết bị và cách ly tệp trên máy này."
+
+msgid "Sunucu yalnız izleyebilecek; eylem isteyemeyecek."
+msgstr "Máy chủ sẽ chỉ được xem, không thể yêu cầu thao tác."
+
+msgid "Ayar değişecek."
+msgstr "Cài đặt sẽ thay đổi."
+
+msgid "Ayar değiştirilsin mi?"
+msgstr "Đổi cài đặt?"
+
+msgid "{}\n\nKargu birkaç saniyeliğine yeniden başlar."
+msgstr "{}\n\nKargu khởi động lại trong vài giây."
+
+msgid "Önerilen sertlik uygulansın mı?"
+msgstr "Áp dụng gia cố khuyến nghị?"
+
+msgid "Çekirdek güvenlik ayarları (sysctl) şimdi değişir ve /etc/sysctl.d/99-kargu.conf ile kalıcı olur. Chromium/Firefox kum havuzunu bozan ayarlar profilde yoktur."
+msgstr "Thiết lập bảo mật của nhân (sysctl) thay đổi ngay và được giữ lâu dài qua /etc/sysctl.d/99-kargu.conf. Hồ sơ không có thiết lập làm hỏng sandbox của Chromium/Firefox."
+
+msgid "Uygula"
+msgstr "Áp dụng"
+
+msgid "Kılavuz açılamadı ({}): {}"
+msgstr "Không mở được hướng dẫn ({}): {}"
+
+msgid "geçici bir dizinden (/tmp, /dev/shm, /var/tmp) çalışıyor; kötü amaçlı yazılımın tipik yeri"
+msgstr "chạy từ thư mục tạm (/tmp, /dev/shm, /var/tmp); nơi mã độc thường dùng"
+
+msgid "çalışan dosya diskten silinmiş; iz gizleme belirtisi"
+msgstr "tệp đang chạy đã bị xóa khỏi đĩa; dấu hiệu xóa dấu vết"
+
+msgid "İndirilenler dizininden geliyor"
+msgstr "đến từ thư mục Tải xuống"
+
+msgid "root yetkisiyle çalışıyor"
+msgstr "chạy với quyền root"
+
+msgid "tüm ağ arayüzlerinde (0.0.0.0/::) dinliyor; ağdaki herkes ulaşabilir"
+msgstr "lắng nghe trên mọi giao diện mạng (0.0.0.0/::); ai trong mạng cũng truy cập được"
+
+msgid "genel internetteki bir adrese gidiyor"
+msgstr "đi tới một địa chỉ trên internet công cộng"
+
+msgid "olağan dışı bir uzak porta bağlanıyor"
+msgstr "kết nối tới cổng từ xa bất thường"
+
+msgid "bu süreç daha önce dış bağlantı kurmamıştı"
+msgstr "tiến trình này trước đây chưa từng kết nối ra ngoài"
+
+msgid "bir kabuğun girdi/çıktısı doğrudan ağ soketine bağlı; ters kabuk belirtisi"
+msgstr "đầu vào/ra của một shell nối trực tiếp với socket mạng; dấu hiệu shell ngược"
+
+msgid "sürecin girdisi ve çıktısı doğrudan ağ soketine bağlı; uzaktan komut kanalı olabilir"
+msgstr "đầu vào và đầu ra của tiến trình nối trực tiếp với socket mạng; có thể là kênh lệnh từ xa"
+
+msgid "kabuk ya da betik yorumlayıcısı"
+msgstr "shell hoặc trình thông dịch tập lệnh"
+
+msgid "internetten indirilen kod doğrudan kabuğa veriliyor (curl|sh)"
+msgstr "mã tải từ internet được đưa thẳng vào shell (curl|sh)"
+
+msgid "gizlenmiş (base64/hex) yük çözülüp çalıştırılıyor"
+msgstr "nội dung ẩn (base64/hex) được giải mã và chạy"
+
+msgid "/dev/tcp ile ağ bağlantısı; ters kabuk kalıbı"
+msgstr "kết nối mạng qua /dev/tcp; mẫu shell ngược"
+
+msgid "bilinen ters kabuk kalıbı (nc -e, socat exec, dup2+pty)"
+msgstr "mẫu shell ngược đã biết (nc -e, socat exec, dup2+pty)"
+
+msgid "içerik gizlenmiş/karartılmış"
+msgstr "nội dung bị ẩn/làm rối"
+
+msgid "yetki yükseltme denemesi (setuid, sudoers, shadow)"
+msgstr "cố nâng quyền (setuid, sudoers, shadow)"
+
+msgid "kalıcılık kurmaya çalışıyor (cron, systemd, autostart, ssh anahtarı)"
+msgstr "cố bám trụ lâu dài (cron, systemd, autostart, khóa ssh)"
+
+msgid "/etc/ld.so.preload'a dokunuyor; tüm süreçlere kod enjekte edilebilir"
+msgstr "chạm vào /etc/ld.so.preload; có thể chèn mã vào mọi tiến trình"
+
+msgid "LD_PRELOAD ile kitaplık enjeksiyonu"
+msgstr "chèn thư viện bằng LD_PRELOAD"
+
+msgid "günlük/geçmiş silerek iz gizliyor"
+msgstr "xóa nhật ký/lịch sử để che dấu vết"
+
+msgid "güvenlik denetimlerini kapatmaya çalışıyor"
+msgstr "cố tắt các kiểm soát bảo mật"
+
+msgid "çekirdek modülü yüklüyor"
+msgstr "nạp mô-đun nhân"
+
+msgid "kripto para madencisi izleri"
+msgstr "dấu vết đào tiền mã hóa"
+
+msgid "kurulum paketi/çalıştırılabilir paket"
+msgstr "gói cài đặt/gói thực thi"
+
+msgid "çalıştırma izni verilmiş"
+msgstr "đã được cấp quyền chạy"
+
+msgid "derlenmiş Linux ikilisi"
+msgstr "tệp nhị phân Linux đã biên dịch"
+
+msgid "uzantısı belge/resim gibi görünüyor ama içi çalıştırılabilir"
+msgstr "đuôi tệp giống tài liệu/hình ảnh nhưng nội dung là mã thực thi"
+
+msgid "web tarayıcısı bir kabuk/indirici başlattı"
+msgstr "trình duyệt web đã khởi chạy shell/trình tải"
+
+msgid "başka bir süreç tarayıcı profiline (parolalar, çerezler) erişiyor"
+msgstr "tiến trình khác truy cập hồ sơ trình duyệt (mật khẩu, cookie)"
+
+msgid "tarayıcı eklenti dizini değişti"
+msgstr "thư mục tiện ích của trình duyệt đã thay đổi"
+
+msgid "klavye/fare (HID) sınıfı; tuş vuruşu enjekte edebilir (BadUSB)"
+msgstr "lớp bàn phím/chuột (HID); có thể chèn phím bấm (BadUSB)"
+
+msgid "aynı cihaz hem klavye hem depolama gibi davranıyor"
+msgstr "cùng một thiết bị vừa là bàn phím vừa là bộ nhớ"
+
+msgid "yığın depolama cihazı"
+msgstr "thiết bị lưu trữ"
+
+msgid "yeni ağ adaptörü; trafik başka yoldan çıkabilir"
+msgstr "bộ điều hợp mạng mới; lưu lượng có thể đi đường khác"
+
+msgid "Thunderbolt/PCI cihazı; doğrudan bellek erişimi (DMA) yapabilir"
+msgstr "thiết bị Thunderbolt/PCI; có thể truy cập trực tiếp bộ nhớ (DMA)"
+
+msgid "onaylı cihazlar listesinde değil"
+msgstr "không có trong danh sách thiết bị đã duyệt"
+
+msgid "politika gereği yetkisiz bırakıldı"
+msgstr "bị để không được phép theo chính sách"
+
+msgid "Kargu'nun kendisini hedefliyor"
+msgstr "nhắm vào chính Kargu"
+
+msgid "bilinen bir hata ayıklayıcı"
+msgstr "trình gỡ lỗi đã biết"
+
+msgid "yalnız kendi alt sürecini izliyor"
+msgstr "chỉ theo dõi tiến trình con của mình"
+
+msgid "başka bir kullanıcının sürecine dokunuyor"
+msgstr "chạm vào tiến trình của người dùng khác"
+
+msgid "sistem çözümleyicisini atlayarak DNS sorgusu"
+msgstr "truy vấn DNS bỏ qua bộ phân giải của hệ thống"
+
+msgid "giden trafik birden arttı"
+msgstr "lưu lượng đi ra tăng đột ngột"
+
+msgid "güvenli bir ayar zayıflatıldı"
+msgstr "một thiết lập an toàn đã bị làm yếu"
+
+msgid "Kargu dosyaları değiştirildi"
+msgstr "các tệp của Kargu đã bị thay đổi"
+
+msgid "izin listesinde"
+msgstr "có trong danh sách cho phép"
+
+msgid "gösterdiği yol gerçekte çalışan dosya değil; süreç kendi bağlama ad alanında başka bir dosyayı o yola bağlamış (kimlik gizleme)"
+msgstr "đường dẫn hiển thị không phải tệp thực sự chạy; tiến trình đã gắn tệp khác vào đường dẫn đó trong không gian gắn kết riêng (che giấu danh tính)"
+
+msgid "diske yazılmadan bellekten (memfd) çalıştırılıyor; dosyasız kötü amaçlı yazılım tekniği"
+msgstr "chạy từ bộ nhớ (memfd) mà không ghi ra đĩa; kỹ thuật của mã độc không tệp"
+
+msgid "çekirdek olay kuyruğu taştı; bu sırada oluşan dosya/süreç olayları kaçırılmış olabilir"
+msgstr "hàng đợi sự kiện của nhân bị tràn; có thể đã bỏ sót sự kiện tệp/tiến trình"
+
+msgid "bilinmeyen süreç"
+msgstr "tiến trình không rõ"
+
+msgid "{}{} yeni bir port dinlemeye açtı: {}"
+msgstr "{}{} bắt đầu lắng nghe cổng mới: {}"
+
+msgid "{}{} dışarıya bağlandı: {}"
+msgstr "{}{} đã kết nối ra ngoài: {}"
+
+msgid "Olası ters kabuk: {}{} → {}"
+msgstr "Có thể là shell ngược: {}{} → {}"
+
+msgid "Giden trafik ani yükseldi: {} ({})"
+msgstr "Lưu lượng đi ra tăng vọt: {} ({})"
+
+msgid "tüm arayüzler"
+msgstr "mọi giao diện"
+
+msgid "{}{} sistem dışı bir DNS sunucusuna soruyor: {}"
+msgstr "{}{} hỏi máy chủ DNS ngoài hệ thống: {}"
+
+msgid "Yeni cihaz takıldı: {} ({})"
+msgstr "Đã cắm thiết bị mới: {} ({})"
+
+msgid "adsız cihaz"
+msgstr "thiết bị không tên"
+
+msgid "Cihaz çıkarıldı: {}"
+msgstr "Đã rút thiết bị: {}"
+
+msgid "Şüpheli çalıştırma: {}{}"
+msgstr "Thực thi đáng ngờ: {}{}"
+
+msgid "Çekirdek modülü yüklendi/yükleniyor: {}"
+msgstr "Mô-đun nhân đã nạp/đang nạp: {}"
+
+msgid "{} başka bir sürece bağlandı (ptrace): {}"
+msgstr "{} đã gắn vào tiến trình khác (ptrace): {}"
+
+msgid "bir süreç"
+msgstr "một tiến trình"
+
+msgid "Kitaplık enjeksiyonu (LD_PRELOAD): {}{}"
+msgstr "Chèn thư viện (LD_PRELOAD): {}{}"
+
+msgid "Riskli dosya oluştu: {}"
+msgstr "Xuất hiện tệp nguy hiểm: {}"
+
+msgid "Tarayıcı riski: {}"
+msgstr "Rủi ro trình duyệt: {}"
+
+msgid "Çalıştırma engellendi: {}"
+msgstr "Đã ngăn thực thi: {}"
+
+msgid "Sistem sertliği zayıf: {}"
+msgstr "Gia cố hệ thống yếu: {}"
+
+msgid "Süreci sonlandır (port kapanır)"
+msgstr "Kết thúc tiến trình (cổng sẽ đóng)"
+
+msgid "Süreci sonlandır (bağlantı kopar)"
+msgstr "Kết thúc tiến trình (kết nối sẽ ngắt)"
+
+msgid "Tanıdık ve beklenen ise izin listesine ekle"
+msgstr "Nếu quen thuộc và đã dự kiến, hãy thêm vào danh sách cho phép"
+
+msgid "Süreci hemen sonlandır"
+msgstr "Kết thúc tiến trình ngay"
+
+msgid "Dosyayı karantinaya al"
+msgstr "Cách ly tệp"
+
+msgid "Dosyayı karantinaya al (çalıştırılamaz hale gelir)"
+msgstr "Cách ly tệp (không chạy được nữa)"
+
+msgid "Güvendiğiniz bir dosyaysa izin ver"
+msgstr "Cho phép nếu bạn tin tệp này"
+
+msgid "Cihazı tanıyorsanız etkinleştir"
+msgstr "Bật thiết bị nếu bạn biết nó"
+
+msgid "Cihazı devre dışı bırak"
+msgstr "Tắt thiết bị"
+
+msgid "Bu cihaza kalıcı olarak güven"
+msgstr "Luôn tin thiết bị này"
+
+msgid "Önerilen sertlik profilini uygula (kargu sertlestir)"
+msgstr "Áp dụng hồ sơ gia cố được đề xuất (kargu sertlestir)"
+
+msgid "`kargu portlar` ile en çok bağlantısı olan süreci bulun"
+msgstr "Dùng `kargu portlar` để tìm tiến trình có nhiều kết nối nhất"
+
+msgid "`modinfo` ile modülün kaynağını doğrulayın; tanımıyorsanız yeniden başlatın"
+msgstr "Kiểm tra nguồn mô-đun bằng `modinfo`; nếu không biết, hãy khởi động lại"
+
+msgid "Kargu dosyalarını paket sürümüyle karşılaştırın ({})"
+msgstr "So sánh các tệp của Kargu với phiên bản trong gói ({})"
+
+msgid "Süreç ağacını ve dosyanın kaynağını inceleyin"
+msgstr "Xem cây tiến trình và nguồn gốc tệp"
+
+msgid "Yeni dinlenen port saldırı yüzeyini büyütür; beklemediğiniz bir servisse arka kapı olabilir."
+msgstr "Cổng lắng nghe mới làm tăng bề mặt tấn công; nếu bạn không trông đợi dịch vụ này, đó có thể là cửa hậu."
+
+msgid "Daha önce görülmemiş bir dış bağlantı; veri sızdırma ya da komuta sunucusu olabilir."
+msgstr "Kết nối ra ngoài chưa từng thấy; có thể là rò rỉ dữ liệu hoặc máy chủ điều khiển."
+
+msgid "Ani giden trafik büyük bir veri sızdırmasının belirtisi olabilir."
+msgstr "Lưu lượng đi ra đột ngột có thể là dấu hiệu rò rỉ dữ liệu lớn."
+
+msgid "Sistem çözümleyicisini atlayan DNS, DNS tüneli ya da filtre atlatma olabilir."
+msgstr "DNS bỏ qua bộ phân giải của hệ thống có thể là đường hầm DNS hoặc né bộ lọc."
+
+msgid "Tanınmayan donanım kötü amaçlı (BadUSB, ağ adaptörü) olabilir."
+msgstr "Phần cứng lạ có thể độc hại (BadUSB, bộ điều hợp mạng)."
+
+msgid "Bilgi amaçlı."
+msgstr "Để tham khảo."
+
+msgid "Çekirdek modülleri tam yetkiyle çalışır; rootkit'ler bu yolla yüklenir."
+msgstr "Mô-đun nhân chạy với toàn quyền; rootkit được nạp theo cách này."
+
+msgid "ptrace ile başka sürecin belleği okunup kod enjekte edilebilir."
+msgstr "Bằng ptrace có thể đọc bộ nhớ của tiến trình khác và chèn mã."
+
+msgid "LD_PRELOAD ile programlara gizlice kod yüklenebilir."
+msgstr "Bằng LD_PRELOAD có thể lén nạp mã vào chương trình."
+
+msgid "Önerilen çekirdek güvenlik ayarlarından sapma istismarı kolaylaştırır."
+msgstr "Lệch khỏi thiết lập bảo mật nhân được đề xuất sẽ dễ bị khai thác hơn."
+
+msgid "Kargu'nun kendi durum bildirimi."
+msgstr "Thông báo trạng thái của chính Kargu."
+
+msgid "Bu davranış bilinen saldırı tekniklerine benziyor."
+msgstr "Hành vi này giống các kỹ thuật tấn công đã biết."
+
+msgid "çekirdek adreslerini gizler (KASLR atlatmayı zorlaştırır)"
+msgstr "ẩn địa chỉ nhân (khó vượt qua KASLR hơn)"
+
+msgid "dmesg'i yalnız root okur"
+msgstr "chỉ root đọc được dmesg"
+
+msgid "ayrıcalıksız eBPF kapalı (çok sayıda çekirdek açığının giriş yolu)"
+msgstr "tắt eBPF không đặc quyền (lối vào của nhiều lỗ hổng nhân)"
+
+msgid "BPF JIT sertleştirme (JIT spraying)"
+msgstr "gia cố BPF JIT (JIT spraying)"
+
+msgid "süreçler yalnız kendi çocuklarını ptrace edebilir"
+msgstr "tiến trình chỉ được dùng ptrace với tiến trình con của mình"
+
+msgid "perf olaylarını ayrıcalıksızlara kapatır"
+msgstr "đóng sự kiện perf với người dùng không đặc quyền"
+
+msgid "çalışırken başka çekirdek yüklenemez (yeniden başlatana dek geri alınamaz)"
+msgstr "không nạp được nhân khác khi đang chạy (không thể hoàn tác đến khi khởi động lại)"
+
+msgid "tty hat disiplini modüllerinin otomatik yüklenmesini kapatır"
+msgstr "tắt tự động nạp mô-đun quy tắc dòng tty"
+
+msgid "yapışkan dizinlerde sembolik bağ saldırılarına karşı"
+msgstr "chống tấn công liên kết tượng trưng trong thư mục sticky"
+
+msgid "sabit bağ saldırılarına karşı"
+msgstr "chống tấn công liên kết cứng"
+
+msgid "/tmp FIFO saldırılarına karşı"
+msgstr "chống tấn công FIFO trong /tmp"
+
+msgid "/tmp dosya ele geçirme saldırılarına karşı"
+msgstr "chống chiếm đoạt tệp trong /tmp"
+
+msgid "setuid programlar bellek dökümü bırakmaz"
+msgstr "chương trình setuid không để lại bản kết xuất bộ nhớ"
+
+msgid "SYN taşkınına karşı"
+msgstr "chống tràn ngập SYN"
+
+msgid "sahte kaynak adresli paketleri düşürür"
+msgstr "loại gói có địa chỉ nguồn giả"
+
+msgid "ICMP yönlendirmeleriyle trafik saptırmaya karşı"
+msgstr "chống chuyển hướng lưu lượng qua ICMP"
+
+msgid "ICMP yönlendirmeleri (yeni arayüzler)"
+msgstr "chuyển hướng ICMP (giao diện mới)"
+
+msgid "IPv6 ICMP yönlendirmeleri"
+msgstr "chuyển hướng ICMP IPv6"
+
+msgid "yönlendirici değilse ICMP yönlendirmesi göndermez"
+msgstr "không gửi chuyển hướng ICMP nếu không phải bộ định tuyến"
+
+msgid "kaynak yönlendirmeli paketleri reddeder"
+msgstr "từ chối gói định tuyến theo nguồn"
+
+msgid "smurf saldırılarına karşı"
+msgstr "chống tấn công smurf"
+
+msgid "olanaksız adresli paketleri günlüğe yazar"
+msgstr "ghi nhật ký các gói có địa chỉ bất khả"
+
+msgid "{} sertlik ayarı önerilenin altında"
+msgstr "{} thiết lập gia cố dưới mức đề xuất"
+
+msgid "Çekirdek modülü yüklendi: {}"
+msgstr "Đã nạp mô-đun nhân: {}"
+
+msgid "Kargu dosyası değişti: {}"
+msgstr "Tệp Kargu đã thay đổi: {}"
+
+msgid "Süreç izleme başlatılamadı: {}"
+msgstr "Không thể bắt đầu theo dõi tiến trình: {}"
+
+msgid "Süreç olayları taştı; çalışan süreçler yeniden taranıyor"
+msgstr "Sự kiện tiến trình bị tràn; đang quét lại các tiến trình đang chạy"
+
+msgid "dinamik bağlayıcıyla"
+msgstr "qua trình liên kết động"
+
+msgid "{} — {} çalıştırma durduruldu"
+msgstr "{} — đã dừng chạy {}"
+
+msgid "{} çalıştırıldı"
+msgstr "Đã chạy {}"
+
+msgid "{} (dönemsel taramada bulundu)"
+msgstr "{} (tìm thấy khi quét định kỳ)"
+
+msgid "izleme sınırına ulaşıldı"
+msgstr "đã đạt giới hạn theo dõi"
+
+msgid "çekirdek inotify sınırı (fs.inotify.max_user_watches) doldu"
+msgstr "đã hết giới hạn inotify của nhân (fs.inotify.max_user_watches)"
+
+msgid "Bazı dizinler izlenemiyor: {}"
+msgstr "Không thể theo dõi một số thư mục: {}"
+
+msgid "İndirilenler"
+msgstr "Tải xuống"
+
+msgid "Dosya izleme başlatılamadı"
+msgstr "Không thể bắt đầu theo dõi tệp"
+
+msgid "Dosya olayları taştı; izlenen dizinler yeniden taranıyor"
+msgstr "Sự kiện tệp bị tràn; đang quét lại các thư mục theo dõi"
+
+msgid "İzlenen dizin kayboldu: {} (yeniden oluşursa izlenir)"
+msgstr "Thư mục theo dõi đã biến mất: {} (sẽ theo dõi nếu được tạo lại)"
+
+msgid "/etc/ld.so.preload değişti"
+msgstr "/etc/ld.so.preload đã thay đổi"
+
+msgid "tarayıcı"
+msgstr "trình duyệt"
+
+msgid "{} eklentisi {}: {}"
+msgstr "Tiện ích {} {}: {}"
+
+msgid "{} oluştu"
+msgstr "Đã tạo {}"
+
+msgid "adsız USB cihazı"
+msgstr "Thiết bị USB không tên"
+
+msgid "ses"
+msgstr "âm thanh"
+
+msgid "iletişim (CDC)"
+msgstr "truyền thông (CDC)"
+
+msgid "HID (klavye/fare)"
+msgstr "HID (bàn phím/chuột)"
+
+msgid "görüntü"
+msgstr "hình ảnh"
+
+msgid "yazıcı"
+msgstr "máy in"
+
+msgid "yığın depolama"
+msgstr "lưu trữ khối"
+
+msgid "akıllı kart"
+msgstr "thẻ thông minh"
+
+msgid "video"
+msgstr "video"
+
+msgid "kablosuz denetleyici"
+msgstr "bộ điều khiển không dây"
+
+msgid "çok amaçlı"
+msgstr "đa năng"
+
+msgid "uygulamaya özel"
+msgstr "riêng cho ứng dụng"
+
+msgid "üreticiye özel"
+msgstr "riêng của nhà sản xuất"
+
+msgid "diğer"
+msgstr "khác"
+
+msgid "Cihaz izleme başlatılamadı: {}"
+msgstr "Không thể bắt đầu theo dõi thiết bị: {}"
+
+msgid "{} (Kargu başlamadan önce takılmış)"
+msgstr "{} (đã cắm trước khi Kargu khởi động)"
+
+msgid "{} çıkarıldı"
+msgstr "Đã giải nén {}"
+
+msgid "USB cihazı"
+msgstr "Thiết bị USB"
+
+msgid "Yeni ağ arayüzü: {}"
+msgstr "Giao diện mạng mới: {}"
+
+msgid "ağ arayüzü {}"
+msgstr "giao diện mạng {}"
+
+msgid "Yeni {} cihazı"
+msgstr "Thiết bị mới: {}"
+
+msgid "{} takıldı"
+msgstr "Đã cắm {}"
+
+msgid "ilk açılışta takılı: {}"
+msgstr "đã cắm khi khởi động lần đầu: {}"
+
+msgid "engelle politikasına geçerken takılı: {}"
+msgstr "đã cắm khi chuyển sang chính sách chặn: {}"
+
+msgid "{} {} portunu dinlemeye açtı"
+msgstr "{} đã mở cổng {} để lắng nghe"
+
+msgid "{} girdi/çıktısı {} adresine bağlı"
+msgstr "Đầu vào/ra của {} nối với {}"
+
+msgid "{} doğrudan {} DNS sunucusuna soruyor"
+msgstr "{} hỏi trực tiếp máy chủ DNS {}"
+
+msgid "Giden trafik {} (ortalama {})"
+msgstr "Lưu lượng ra {} (trung bình {})"
+
+msgid "Çalıştırma denetimi başlatılamadı (engelle politikası etkisiz): {}"
+msgstr "Không thể bắt đầu kiểm soát thực thi (chính sách chặn không có hiệu lực): {}"
+
+msgid "Çalıştırma denetimi hiçbir dosya sistemine kurulamadı"
+msgstr "Không thể đặt kiểm soát thực thi trên hệ thống tệp nào"
+
+msgid "Çalıştırma denetimi {} dosya sisteminde etkin ({} süperblok, {} bağlama işareti)"
+msgstr "Kiểm soát thực thi hoạt động trên {} hệ thống tệp ({} siêu khối, {} dấu gắn kết)"
+
+msgid "Çalıştırma denetimi şu yerlerde yalnız Kargu'nun kendi bağlama ad alanında etkili olabilir: {}"
+msgstr "Kiểm soát thực thi có thể chỉ có hiệu lực trong không gian gắn kết riêng của Kargu tại: {}"
+
+msgid "{} çalıştırılması engellendi"
+msgstr "Đã chặn chạy {}"
+
+msgid "izin listesine eklendi: {}"
+msgstr "đã thêm vào danh sách cho phép: {}"
+
+msgid "sysctl uygulamak için: sudo kargu sertlestir"
+msgstr "Để áp dụng sysctl: sudo kargu sertlestir"
+
+msgid "'incele' elle yapılır"
+msgstr "'incele' phải làm bằng tay"
+
+msgid "başlangıç sayı olmalı"
+msgstr "điểm bắt đầu phải là số"
+
+msgid "pid sayı olmalı"
+msgstr "pid phải là số"
+
+msgid "bu süreç sonlandırılamaz"
+msgstr "không thể kết thúc tiến trình này"
+
+msgid "süreç yok"
+msgstr "không có tiến trình"
+
+msgid "süreç değişmiş: PID artık başka bir sürece ait; sonlandırılmadı"
+msgstr "tiến trình đã thay đổi: PID nay thuộc tiến trình khác; không kết thúc"
+
+msgid "systemd sonlandırılamaz"
+msgstr "không thể kết thúc systemd"
+
+msgid "{} (PID {}) sonlandırıldı"
+msgstr "Đã kết thúc {} (PID {})"
+
+msgid "{} (PID {}) zorla sonlandırıldı (SIGKILL)"
+msgstr "Đã buộc kết thúc {} (PID {}) (SIGKILL)"
+
+msgid "geçersiz USB veri yolu kimliği"
+msgstr "mã bus USB không hợp lệ"
+
+msgid "bu portta USB cihazı yok"
+msgstr "không có thiết bị USB ở cổng này"
+
+msgid "{} portundaki cihaz değişmiş ({}, {}); olaydaki cihaz değil, işlem yapılmadı"
+msgstr "thiết bị ở cổng {} đã đổi ({}, {}); không phải thiết bị trong sự kiện, không làm gì"
+
+msgid "etkinleştirildi"
+msgstr "đã bật"
+
+msgid "devre dışı bırakıldı"
+msgstr "đã tắt"
+
+msgid "yalnız /tmp, /var/tmp, /dev/shm, /run/user, /run/lock ve /home altındaki dosyalar karantinaya alınır (mutlak, '..' içermeyen yol)"
+msgstr "chỉ cách ly tệp trong /tmp, /var/tmp, /dev/shm, /run/user, /run/lock và /home (đường dẫn tuyệt đối, không chứa '..')"
+
+msgid "dosyanın birden çok sabit bağı var; elle inceleyin"
+msgstr "tệp có nhiều liên kết cứng; hãy kiểm tra bằng tay"
+
+msgid "dosya işlem sırasında değişti; karantina iptal edildi"
+msgstr "tệp đã thay đổi trong lúc xử lý; đã hủy cách ly"
+
+msgid "{} silinemedi: {}"
+msgstr "không thể xóa {}: {}"
+
+msgid "yüksek"
+msgstr "cao"
+
+msgid "yetki yok: '{}' grubuna katılın"
+msgstr "không có quyền: hãy vào nhóm '{}'"
+
+msgid "geçersiz JSON"
+msgstr "JSON không hợp lệ"
+
+msgid "#{} son {} olay arasında yok"
+msgstr "#{} không nằm trong {} sự kiện gần nhất"
+
+msgid "bu işlem için root ya da '{}' grubu gerekli"
+msgstr "việc này cần root hoặc nhóm '{}'"
+
+msgid "{} ayar uygulandı, /etc/sysctl.d/99-kargu.conf yazıldı"
+msgstr "Đã áp dụng {} thiết lập, đã ghi /etc/sysctl.d/99-kargu.conf"
+
+msgid "YZ kapalı (yz_etkin = hayir)"
+msgstr "AI đang tắt (yz_etkin = hayir)"
+
+msgid "#{} bulunamadı"
+msgstr "không tìm thấy #{}"
+
+msgid "#{} YZ'ye soruldu; yanıt olay akışında güncelleme olarak gelir"
+msgstr "Đã hỏi AI về #{}; câu trả lời sẽ đến dưới dạng cập nhật trong luồng sự kiện"
+
+msgid "analiz hattı hazır değil"
+msgstr "chuỗi phân tích chưa sẵn sàng"
+
+msgid "{} = {} kaydedildi; Kargu yeniden başlıyor"
+msgstr "Đã lưu {} = {}; Kargu đang khởi động lại"
+
+msgid "uzak_abone yalnız root (Uzak Yönetim ajanı) içindir"
+msgstr "uzak_abone chỉ dành cho root (tác tử Quản lý từ xa)"
+
+msgid "Kargu bağımsız çalışıyor (calisma_kipi = bagimsiz); olaylar makineden çıkmaz"
+msgstr "Kargu chạy độc lập (calisma_kipi = bagimsiz); sự kiện không rời khỏi máy"
+
+msgid "merkeze olay akışı başladı"
+msgstr "đã bắt đầu luồng sự kiện tới trung tâm"
+
+msgid "olay akışı başladı"
+msgstr "đã bắt đầu luồng sự kiện"
+
+msgid "eylem için root ya da '{}' grubu gerekli"
+msgstr "hành động cần root hoặc nhóm '{}'"
+
+msgid "bilinmeyen eylem"
+msgstr "hành động không rõ"
+
+msgid "Kargu bağımsız çalışıyor; sunucu eylem isteyemez"
+msgstr "Kargu chạy độc lập; máy chủ không thể yêu cầu hành động"
+
+msgid "bu makinenin yerel ayarı (uzak_eylem = {}) sunucunun '{}' istemesine izin vermiyor"
+msgstr "thiết lập cục bộ của máy này (uzak_eylem = {}) không cho máy chủ yêu cầu '{}'"
+
+msgid "'{}' grubundasınız ama soket erişimi reddedildi; soket izinlerini denetleyin."
+msgstr "Bạn ở trong nhóm '{}' nhưng bị từ chối truy cập socket; hãy kiểm tra quyền của socket."
+
+msgid "'{}' grubuna eklendiniz ama bu oturum eklemeden önce açıldı. Oturumu kapatıp yeniden açın."
+msgstr "Bạn đã được thêm vào nhóm '{}' nhưng phiên này mở trước đó. Hãy đăng xuất rồi đăng nhập lại."
+
+msgid "'{}' grubunda değilsiniz: sudo gpasswd -a {} {}, ardından oturumu kapatıp açın."
+msgstr "Bạn không ở trong nhóm '{}': sudo gpasswd -a {} {}, sau đó đăng xuất rồi đăng nhập lại."
+
+msgid "erişim reddedildi — {}"
+msgstr "truy cập bị từ chối — {}"
+
+msgid "{}: {} — kargud çalışmıyor olabilir (sudo systemctl status kargud)"
+msgstr "{}: {} — có thể kargud không chạy (sudo systemctl status kargud)"
+
+msgid "yanıt: {}"
+msgstr "phản hồi: {}"
+
+msgid "izin listesinde yok: {} {}"
+msgstr "không có trong danh sách cho phép: {} {}"
+
+msgid "izin listesinden çıkarıldı: {} {}"
+msgstr "đã bỏ khỏi danh sách cho phép: {} {}"
+
+msgid "geçersiz ad"
+msgstr "tên không hợp lệ"
+
+msgid "kaynak yolu kaydı yok"
+msgstr "không có bản ghi đường dẫn gốc"
+
+msgid "kaynak yolu izinli alanda değil"
+msgstr "đường dẫn gốc nằm ngoài vùng cho phép"
+
+msgid "{} zaten var; önce onu taşıyın"
+msgstr "{} đã tồn tại; hãy di chuyển nó trước"
+
+msgid "geri yüklendi (çalıştırma izni kaldırıldı): {}"
+msgstr "đã khôi phục (đã bỏ quyền chạy): {}"
+
+msgid "kalıcı olarak silindi: {}"
+msgstr "đã xóa vĩnh viễn: {}"
+
+msgid "'{}' panelden değiştirilemez"
+msgstr "không thể đổi '{}' từ bảng điều khiển"
+
+msgid "geçersiz değer"
+msgstr "giá trị không hợp lệ"
+
+msgid "KURULU"
+msgstr "ĐÃ KẾT NỐI"
+
+msgid "SYN_GÖNDERİLDİ"
+msgstr "ĐÃ_GỬI_SYN"
+
+msgid "DİNLİYOR"
+msgstr "ĐANG LẮNG NGHE"
+
+msgid "AÇIK"
+msgstr "MỞ"
+
+msgid "BAĞLI"
+msgstr "ĐÃ GẮN"
+
+msgid "DİĞER"
+msgstr "KHÁC"
+
+msgid "devre açık (YZ geçici olarak atlanıyor)"
+msgstr "cầu dao mở (tạm bỏ qua AI)"
+
+msgid "bağlanılamadı: {}"
+msgstr "không thể kết nối: {}"
+
+msgid "zaman aşımı"
+msgstr "hết thời gian chờ"
+
+msgid "geçersiz yanıt: {}"
+msgstr "phản hồi không hợp lệ: {}"
+
+msgid "adres çözülemedi"
+msgstr "không phân giải được địa chỉ"
+
+msgid "{} adresindeki dinleyici beklenen YZ servisine ait değil (sahip uid {})"
+msgstr "dịch vụ tại {} không phải dịch vụ AI mong đợi (uid chủ sở hữu {})"
+
+msgid "yanıt çok büyük"
+msgstr "phản hồi quá lớn"
+
+msgid "HTTP başlığı eksik"
+msgstr "thiếu phần đầu HTTP"
+
+msgid "durum satırı"
+msgstr "dòng trạng thái"
+
+msgid "içerik JSON değil: {}"
+msgstr "nội dung không phải JSON: {}"
+
+msgid "{} (YZ notu, daha düşük risk gördü: {})"
+msgstr "{} (ghi chú AI, thấy rủi ro thấp hơn: {})"
+
+msgid "KRİTİK"
+msgstr "NGHIÊM TRỌNG"
+
+msgid "YÜKSEK"
+msgstr "CAO"
+
+msgid "ORTA"
+msgstr "VỪA"
+
+msgid "DÜŞÜK"
+msgstr "THẤP"
+
+msgid "BİLGİ"
+msgstr "THÔNG TIN"
+
+msgid "Koruma Kalkanı"
+msgstr "Lá chắn bảo vệ"
+
+msgid "Tehditler, ağ, cihazlar ve yapay zekâ açıklamaları"
+msgstr "Mối đe dọa, mạng, thiết bị và giải thích của AI"

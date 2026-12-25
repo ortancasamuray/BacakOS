@@ -1,0 +1,1341 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: cs\n"
+
+msgid "YZ"
+msgstr "AI"
+
+msgid "Kargu"
+msgstr "Kargu"
+
+msgid "Kargu servisine bağlanılıyor…"
+msgstr "Připojování ke službě Kargu…"
+
+msgid "Onayla"
+msgstr "Potvrdit"
+
+msgid "Genel bakış"
+msgstr "Přehled"
+
+msgid "Olaylar"
+msgstr "Události"
+
+msgid "Ağ"
+msgstr "Síť"
+
+msgid "Cihazlar"
+msgstr "Zařízení"
+
+msgid "İzinler"
+msgstr "Oprávnění"
+
+msgid "Karantina"
+msgstr "Karanténa"
+
+msgid "Ayarlar"
+msgstr "Nastavení"
+
+msgid "Hakkında"
+msgstr "O aplikaci"
+
+msgid "Güvende"
+msgstr "V bezpečí"
+
+msgid "Dikkat"
+msgstr "Pozor"
+
+msgid "Tehdit"
+msgstr "Hrozba"
+
+msgid "Bağlantı yok"
+msgstr "Bez připojení"
+
+msgid "Yönetici yetkisi"
+msgstr "Práva správce"
+
+msgid "Yalnız izleme yetkisi"
+msgstr "Pouze prohlížení"
+
+msgid "Servis bağlantısı yok"
+msgstr "Není spojení se službou"
+
+msgid "Olayları incele"
+msgstr "Projít události"
+
+msgid "SON 24 SAAT"
+msgstr "POSLEDNÍCH 24 HODIN"
+
+msgid "Kritik"
+msgstr "Kritická"
+
+msgid "Yüksek"
+msgstr "Vysoká"
+
+msgid "Orta"
+msgstr "Střední"
+
+msgid "Birleştirilen tekrar"
+msgstr "Sloučená opakování"
+
+msgid "MERKEZÎ YÖNETİM"
+msgstr "CENTRÁLNÍ SPRÁVA"
+
+msgid "Olayları Uzak Yönetim sunucusuna gönder"
+msgstr "Posílat události na server Vzdálené správy"
+
+msgid "Sunucu koruyucu eylem yapabilsin"
+msgstr "Povolit serveru ochranné akce"
+
+msgid "Açıkken sunucu yöneticisi bu makinede süreci sonlandırabilir, USB cihazını engelleyebilir ve dosyayı karantinaya alabilir. İzin veren eylemler (cihaza izin, izin listesi) yalnız kargu.conf'ta 'uzak_eylem = hepsi' ile açılır."
+msgstr "Je-li zapnuto, správce serveru může na tomto počítači ukončovat procesy, blokovat zařízení USB a dávat soubory do karantény. Povolovací akce (zařízení, seznam povolených) fungují jen s 'uzak_eylem = hepsi' v kargu.conf."
+
+msgid "YAPAY ZEKÂ"
+msgstr "UMĚLÁ INTELIGENCE"
+
+msgid "SİSTEM SERTLİĞİ"
+msgstr "ZABEZPEČENÍ SYSTÉMU"
+
+msgid "önerilen çekirdek ayarı uygun"
+msgstr "doporučených nastavení jádra v pořádku"
+
+msgid "Sertleştir"
+msgstr "Zabezpečit"
+
+msgid "Ayrıntı"
+msgstr "Podrobnosti"
+
+msgid "SON ÖNEMLİ OLAYLAR"
+msgstr "POSLEDNÍ DŮLEŽITÉ UDÁLOSTI"
+
+msgid "Yüksek ya da kritik önemde olay yok."
+msgstr "Žádné události s vysokou nebo kritickou závažností."
+
+msgid "Ara: süreç, dosya, IP…"
+msgstr "Hledat: proces, soubor, IP…"
+
+msgid "Tümü"
+msgstr "Vše"
+
+msgid "Önemli"
+msgstr "Důležité"
+
+msgid "Cihaz"
+msgstr "Zařízení"
+
+msgid "Süreç"
+msgstr "Proces"
+
+msgid "Dosya"
+msgstr "Soubor"
+
+msgid "Sistem"
+msgstr "Systém"
+
+msgid "Bu süzgeçte olay yok."
+msgstr "Tomuto filtru neodpovídá žádná událost."
+
+msgid "← Liste"
+msgstr "← Seznam"
+
+msgid "NE OLDU?"
+msgstr "CO SE STALO?"
+
+msgid "NEDEN ÖNEMLİ?"
+msgstr "PROČ JE TO DŮLEŽITÉ?"
+
+msgid "NE YAPABİLİRSİNİZ?"
+msgstr "CO MŮŽETE UDĚLAT?"
+
+msgid "Eylemler için yönetici ('{}') grubunda olmanız gerekir."
+msgstr "Pro akce musíte být ve skupině správců ('{}')."
+
+msgid "YZ'ye yeniden sor"
+msgstr "Zeptat se AI znovu"
+
+msgid "YZ'ye sor"
+msgstr "Zeptat se AI"
+
+msgid "TEKNİK AYRINTI"
+msgstr "TECHNICKÉ PODROBNOSTI"
+
+msgid "Açık portlar ve bağlantılar"
+msgstr "Otevřené porty a spojení"
+
+msgid "Bağlantılar"
+msgstr "Spojení"
+
+msgid "Ara: port, süreç…"
+msgstr "Hledat: port, proces…"
+
+msgid "PROTO"
+msgstr "PROTO"
+
+msgid "YEREL"
+msgstr "MÍSTNÍ"
+
+msgid "UZAK"
+msgstr "VZDÁLENÝ"
+
+msgid "SÜREÇ"
+msgstr "PROCES"
+
+msgid "KULLANICI"
+msgstr "UŽIVATEL"
+
+msgid "  (PID {})"
+msgstr "  (PID {})"
+
+msgid "Sonlandır"
+msgstr "Ukončit"
+
+msgid "USB cihazları"
+msgstr "Zařízení USB"
+
+msgid "Politika: izin listesinde olmayan yeni cihazlar engellenir."
+msgstr "Zásada: nová zařízení mimo seznam povolených se blokují."
+
+msgid "Politika: yeni cihazlar için uyarılır, engellenmez. Ayarlar'dan değiştirebilirsiniz."
+msgstr "Zásada: na nová zařízení se upozorní, neblokují se. Lze změnit v Nastavení."
+
+msgid "Takılı USB cihazı yok."
+msgstr "Není připojeno žádné zařízení USB."
+
+msgid "Engelli"
+msgstr "Blokováno"
+
+msgid "Güvenilir"
+msgstr "Důvěryhodné"
+
+msgid "Tanınmıyor"
+msgstr "Neznámé"
+
+msgid "{} · veri yolu {} · {}"
+msgstr "{} · sběrnice {} · {}"
+
+msgid "Güven"
+msgstr "Důvěřovat"
+
+msgid "Etkinleştir"
+msgstr "Povolit"
+
+msgid "Engelle"
+msgstr "Blokovat"
+
+msgid "İzin listesi"
+msgstr "Seznam povolených"
+
+msgid "Buradaki cihaz, süreç, port ve dosyalar için uyarı verilmez; engelle politikasında izin verilir."
+msgstr "Na zde uvedená zařízení, procesy, porty a soubory se neupozorňuje; zásada blokování je propustí."
+
+msgid "vid:pid:seri  (ör. 046d:c52b:*)"
+msgstr "vid:pid:sériové  (např. 046d:c52b:*)"
+
+msgid "sha256 özeti (64 karakter)"
+msgstr "otisk sha256 (64 znaků)"
+
+msgid "Ekle"
+msgstr "Přidat"
+
+msgid "Kaldır"
+msgstr "Odebrat"
+
+msgid "Karantinadaki dosyalar çalıştırılamaz ve okunamaz. Geri yüklenen dosyanın çalıştırma izni kaldırılır."
+msgstr "Soubory v karanténě nelze spustit ani číst. Obnovený soubor ztratí právo ke spuštění."
+
+msgid "Karantina boş."
+msgstr "Karanténa je prázdná."
+
+msgid "Geri yükle"
+msgstr "Obnovit"
+
+msgid "Kalıcı sil"
+msgstr "Trvale smazat"
+
+msgid "Ayarları değiştirmek için yönetici ('{}') grubunda olmanız gerekir."
+msgstr "Pro změnu nastavení musíte být ve skupině správců ('{}')."
+
+msgid "KORUMA POLİTİKASI"
+msgstr "ZÁSADY OCHRANY"
+
+msgid "Tanınmayan USB cihazlarını engelle"
+msgstr "Blokovat neznámá zařízení USB"
+
+msgid "Açıkken izin listesinde olmayan yeni cihaz (klavye taklidi yapan BadUSB dahil) yetkisiz kalır; Cihazlar sayfasından etkinleştirebilirsiniz."
+msgstr "Je-li zapnuto, nové zařízení mimo seznam povolených (i BadUSB vydávající se za klávesnici) zůstane neautorizované; povolit ho můžete na stránce Zařízení."
+
+msgid "Geçici dizinlerden çalıştırmayı engelle"
+msgstr "Blokovat spouštění z dočasných složek"
+
+msgid "/tmp, /dev/shm ve İndirilenler'deki programlar ile ters kabuk / curl|sh içeren betikler çalıştırılamaz. Güvendiğiniz dosyaya izin listesinden izin verin."
+msgstr "Programy z /tmp, /dev/shm a Stažených a skripty s reverzním shellem / curl|sh nelze spustit. Důvěryhodný soubor povolte v seznamu povolených."
+
+msgid "Olayları yerel YZ ile açıkla (Ollama)"
+msgstr "Vysvětlovat události místní AI (Ollama)"
+
+msgid "Model"
+msgstr "Model"
+
+msgid "Kaydet"
+msgstr "Uložit"
+
+msgid "YZ yanıt vermezse ya da süre dolarsa kural motoru kesintisiz çalışır. Telemetri bu makineden çıkmaz."
+msgstr "Když AI neodpoví nebo vyprší čas, jádro pravidel pracuje bez přerušení. Telemetrie tento počítač neopouští."
+
+msgid "{} / {} ayar uygun"
+msgstr "{} / {} nastavení v pořádku"
+
+msgid "Önerilen profili uygula"
+msgstr "Použít doporučený profil"
+
+msgid "GÖRÜNÜM"
+msgstr "VZHLED"
+
+msgid "Koyu mod (tüm masaüstü)"
+msgstr "Tmavý režim (celá plocha)"
+
+msgid "Dil"
+msgstr "Jazyk"
+
+msgid "Değiştir"
+msgstr "Změnit"
+
+msgid "Koruma kalkanı · saldırı tespit sistemi (HIDS)"
+msgstr "Ochranný štít · systém detekce průniků (HIDS)"
+
+msgid "SÜRÜM"
+msgstr "VERZE"
+
+msgid "Panel"
+msgstr "Panel"
+
+msgid "Servis (kargud)"
+msgstr "Služba (kargud)"
+
+msgid "bağlantı yok"
+msgstr "bez spojení"
+
+msgid "Çalışma kipi"
+msgstr "Provozní režim"
+
+msgid "Yapay zekâ"
+msgstr "Umělá inteligence"
+
+msgid "açık · {}"
+msgstr "zapnuta · {}"
+
+msgid "kapalı (kural motoru)"
+msgstr "vypnuta (jádro pravidel)"
+
+msgid "NE YAPAR"
+msgstr "CO DĚLÁ"
+
+msgid "Kargu bu bilgisayarı sürekli izler ve şüpheli davranışları anında bildirir:"
+msgstr "Kargu tento počítač stále sleduje a podezřelé chování ihned hlásí:"
+
+msgid "Geçici dizinlerden çalıştırılan programlar, curl | sh ve ters kabuk girişimleri"
+msgstr "Programy spuštěné z dočasných složek, pokusy o curl | sh a reverzní shell"
+
+msgid "ptrace ile süreç enjeksiyonu, LD_PRELOAD ve çekirdek modülü yükleme"
+msgstr "Vkládání do procesů přes ptrace, LD_PRELOAD a načítání modulů jádra"
+
+msgid "Yeni dinleyen portlar, yeni dış bağlantılar ve ani trafik sıçramaları"
+msgstr "Nové naslouchající porty, nová vnější spojení a náhlé skoky provozu"
+
+msgid "Takılan USB cihazları (BadUSB dahil) ve izin listesi"
+msgstr "Připojená zařízení USB (včetně BadUSB) a seznam povolených"
+
+msgid "Çekirdek güvenlik (sysctl) ayarlarındaki zayıflıklar"
+msgstr "Slabiny v bezpečnostních nastaveních jádra (sysctl)"
+
+msgid "Her olay önem derecesiyle birlikte Türkçe açıklanır ve önerilen adımlar (süreci sonlandır, karantinaya al, izin ver) tek tıkla uygulanabilir."
+msgstr "Každá událost je srozumitelně vysvětlena i se závažností a navržené kroky (ukončit proces, karanténa, povolit) provedete jedním klepnutím."
+
+msgid "GİZLİLİK"
+msgstr "SOUKROMÍ"
+
+msgid "Olaylar bu makinede tutulur ve okulun Uzak Yönetim sunucusuna da gönderilir."
+msgstr "Události zůstávají na tomto počítači a posílají se i na školní server Vzdálené správy."
+
+msgid "Olaylar yalnızca bu makinede tutulur; hiçbir veri dışarı gönderilmez."
+msgstr "Události zůstávají jen na tomto počítači; žádná data se neposílají ven."
+
+msgid "Yapay zekâ açıklamaları yerel Ollama ile üretilir; YZ yoksa kural motoru kesintisiz çalışır."
+msgstr "Vysvětlení AI vytváří místní Ollama; bez AI jádro pravidel pracuje bez přerušení."
+
+msgid "BELGELER VE LİSANS"
+msgstr "DOKUMENTY A LICENCE"
+
+msgid "Geliştiren: Anadolu Panteri · anadolupanteri.org.tr"
+msgstr "Vyvinul: Anadolu Panteri · anadolupanteri.org.tr"
+
+msgid "Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri altında dağıtılır."
+msgstr "Svobodný software, vydaný pod GNU GPL 3.0 nebo novější."
+
+msgid "Kullanım kılavuzunu aç"
+msgstr "Otevřít uživatelskou příručku"
+
+msgid "Vazgeç"
+msgstr "Zrušit"
+
+msgid "Kargu'ya erişim izni yok"
+msgstr "Chybí oprávnění k přístupu ke Kargu"
+
+msgid "Kargu servisine ulaşılamıyor"
+msgstr "Služba Kargu není dostupná"
+
+msgid "Süreci sonlandır"
+msgstr "Ukončit proces"
+
+msgid "Cihazı engelle"
+msgstr "Zablokovat zařízení"
+
+msgid "Cihazı etkinleştir"
+msgstr "Povolit zařízení"
+
+msgid "Karantinaya al"
+msgstr "Do karantény"
+
+msgid "İzin listesine ekle"
+msgstr "Přidat na seznam povolených"
+
+msgid "Önerilen sertliği uygula"
+msgstr "Použít doporučené zabezpečení"
+
+msgid "tür: {}\nözne: {}\nişaretler: {}\n\n{}"
+msgstr "druh: {}\npředmět: {}\nznaky: {}\n\n{}"
+
+msgid "YZ açıklaması ({}, {} ms)"
+msgstr "Vysvětlení AI ({}, {} ms)"
+
+msgid "Kural motoru"
+msgstr "Jádro pravidel"
+
+msgid "Son 24 saatte {} kritik olay"
+msgstr "Kritické události za posledních 24 hodin: {}"
+
+msgid "Son 24 saatte {} önemli olay"
+msgstr "Důležité události za posledních 24 hodin: {}"
+
+msgid "Bilgisayarınız korunuyor"
+msgstr "Váš počítač je chráněn"
+
+msgid "{} gün {} saat"
+msgstr "{} d {} h"
+
+msgid "{} saat {} dk"
+msgstr "{} h {} min"
+
+msgid "engelle"
+msgstr "blokovat"
+
+msgid "uyar"
+msgstr "varovat"
+
+msgid "Kargu {} · {} çalışıyor · USB: {} · çalıştırma: {}"
+msgstr "Kargu {} · běží {} · USB: {} · spouštění: {}"
+
+msgid "Uzak Yönetim'e bağlı"
+msgstr "připojeno ke Vzdálené správě"
+
+msgid "bağımsız (yalnız bu makine)"
+msgstr "samostatně (jen tento počítač)"
+
+msgid "Kapalı: Kargu yalnız bu makinede çalışır, hiçbir olay makineden çıkmaz."
+msgstr "Vypnuto: Kargu pracuje jen na tomto počítači, žádná událost ho neopustí."
+
+msgid "Olaylar bu makinenin kayıtlı olduğu Uzak Yönetim sunucusuna iletiliyor."
+msgstr "Události se předávají serveru Vzdálené správy, kde je tento počítač registrován."
+
+msgid "Açık ama iletilmiyor: makine Uzak Yönetim'e kayıtlı ve uzakyonetim-ajan servisi çalışıyor olmalı."
+msgstr "Zapnuto, ale nepředává se: počítač musí být registrován ve Vzdálené správě a musí běžet služba uzakyonetim-ajan."
+
+msgid "Şu an yanıt vermiyor ({}); kural motoru çalışıyor."
+msgstr "Teď neodpovídá ({}); pracuje jádro pravidel."
+
+msgid "{} olay açıklandı."
+msgstr "Vysvětlené události: {}."
+
+msgid "Hazır; önemli olaylar Türkçe açıklanacak."
+msgstr "Připraveno; důležité události budou vysvětleny."
+
+msgid "Kapalı"
+msgstr "Vypnuto"
+
+msgid "Olaylar yalnız kural motoruyla değerlendiriliyor."
+msgstr "Události vyhodnocuje jen jádro pravidel."
+
+msgid "Hem klavye hem depolama gibi davranıyor: BadUSB olabilir."
+msgstr "Chová se jako klávesnice i jako úložiště: může to být BadUSB."
+
+msgid "Ağ adaptörü: trafik bu cihaz üzerinden çıkabilir."
+msgstr "Síťový adaptér: provoz může odcházet přes toto zařízení."
+
+msgid "Klavye/fare sınıfı: tanımıyorsanız tuş enjekte edebilir."
+msgstr "Třída klávesnice/myš: pokud ho neznáte, může podvrhnout stisky kláves."
+
+msgid "Geçersiz hedef: {}"
+msgstr "Neplatný cíl: {}"
+
+msgid "USB {} portunda artık cihaz yok."
+msgstr "Na portu USB {} už není žádné zařízení."
+
+msgid "USB {} portunda artık başka bir cihaz var: {} ({}). Olaydaki cihaz değil; işlem reddedilecek."
+msgstr "Na portu USB {} je teď jiné zařízení: {} ({}). Není to zařízení z události; akce bude odmítnuta."
+
+msgid "PID {} artık çalışmıyor."
+msgstr "PID {} už neběží."
+
+msgid "PID {} artık başka bir sürece ait ({}); olaydaki süreç sona ermiş. İşlem reddedilecek."
+msgstr "PID {} teď patří jinému procesu ({}); proces z události skončil. Akce bude odmítnuta."
+
+msgid "{} (PID {}, kullanıcı {}) sonlandırılacak. Kaydedilmemiş işi varsa kaybolur; açtığı portlar ve bağlantılar kapanır."
+msgstr "{} (PID {}, uživatel {}) bude ukončen. Neuložená práce se ztratí; jeho porty a spojení se zavřou."
+
+msgid "Süreç sonlandırılsın mı?"
+msgstr "Ukončit proces?"
+
+msgid "Dosya karantinaya alınsın mı?"
+msgstr "Dát soubor do karantény?"
+
+msgid "{}\n\nDosya taşınır ve çalıştırılamaz hale gelir. Karantina sayfasından geri yükleyebilirsiniz."
+msgstr "{}\n\nSoubor se přesune a nepůjde spustit. Obnovit ho můžete na stránce Karanténa."
+
+msgid "Cihaz devre dışı bırakılsın mı?"
+msgstr "Zakázat zařízení?"
+
+msgid "hemen çalışmayı bırakır."
+msgstr "ihned přestane fungovat."
+
+msgid "Cihaz etkinleştirilsin mi?"
+msgstr "Povolit zařízení?"
+
+msgid "etkinleştirilecek. Klavye/fare gibi davranan tanımadığınız bir cihaz tuş vuruşu gönderebilir."
+msgstr "bude povoleno. Neznámé zařízení chovající se jako klávesnice/myš může posílat stisky kláves."
+
+msgid "Emin misiniz?"
+msgstr "Opravdu?"
+
+msgid "USB {} hemen çalışmayı bırakır. Klavyeniz ya da farenizse bu cihazla geri alamazsınız."
+msgstr "USB {} ihned přestane fungovat. Je-li to vaše klávesnice nebo myš, s ní to už nevrátíte."
+
+msgid "İzin kaldırılsın mı?"
+msgstr "Odebrat povolení?"
+
+msgid "{} {}\n\nBundan sonra bu öğe için yeniden uyarı verilir."
+msgstr "{} {}\n\nOdteď se na tuto položku bude znovu upozorňovat."
+
+msgid "Dosya geri yüklensin mi?"
+msgstr "Obnovit soubor?"
+
+msgid "{}\n\nYalnız güvendiğiniz dosyaları geri yükleyin; çalıştırma izni kaldırılmış olarak döner."
+msgstr "{}\n\nObnovujte jen důvěryhodné soubory; soubor se vrátí bez práva ke spuštění."
+
+msgid "Kalıcı olarak silinsin mi?"
+msgstr "Trvale smazat?"
+
+msgid "{}\n\nBu işlem geri alınamaz."
+msgstr "{}\n\nTuto akci nelze vzít zpět."
+
+msgid "Sil"
+msgstr "Smazat"
+
+msgid "Tanınmayan USB cihazları engellenecek."
+msgstr "Neznámá zařízení USB budou blokována."
+
+msgid "Yeni USB cihazları için yalnız uyarılacak."
+msgstr "Na nová zařízení USB se jen upozorní."
+
+msgid "Geçici dizinlerden ve tehlikeli betiklerin çalıştırılması engellenecek."
+msgstr "Spouštění z dočasných složek a spouštění nebezpečných skriptů bude blokováno."
+
+msgid "Çalıştırmalar için yalnız uyarılacak."
+msgstr "Na spouštění se jen upozorní."
+
+msgid "Önemli olaylar yerel YZ ile açıklanacak."
+msgstr "Důležité události vysvětlí místní AI."
+
+msgid "YZ kapatılacak; yalnız kural motoru çalışacak."
+msgstr "AI se vypne; poběží jen jádro pravidel."
+
+msgid "Olaylar (süreç, dosya ve cihaz adları dahil) bu makinenin kayıtlı olduğu Uzak Yönetim sunucusuna gönderilecek ve orada saklanacak."
+msgstr "Události (včetně názvů procesů, souborů a zařízení) se budou posílat na server Vzdálené správy, kde je tento počítač registrován, a tam se ukládat."
+
+msgid "Kargu bağımsız çalışacak; olaylar artık sunucuya gönderilmeyecek."
+msgstr "Kargu bude pracovat samostatně; události se už nebudou posílat na server."
+
+msgid "Sunucu yöneticisi bu makinede süreci sonlandırabilecek, cihaz engelleyebilecek ve karantinaya alabilecek."
+msgstr "Správce serveru bude moci na tomto počítači ukončovat procesy, blokovat zařízení a dávat soubory do karantény."
+
+msgid "Sunucu yalnız izleyebilecek; eylem isteyemeyecek."
+msgstr "Server bude moci jen sledovat, bez žádostí o akce."
+
+msgid "Ayar değişecek."
+msgstr "Nastavení se změní."
+
+msgid "Ayar değiştirilsin mi?"
+msgstr "Změnit nastavení?"
+
+msgid "{}\n\nKargu birkaç saniyeliğine yeniden başlar."
+msgstr "{}\n\nKargu se na několik sekund restartuje."
+
+msgid "Önerilen sertlik uygulansın mı?"
+msgstr "Použít doporučené zabezpečení?"
+
+msgid "Çekirdek güvenlik ayarları (sysctl) şimdi değişir ve /etc/sysctl.d/99-kargu.conf ile kalıcı olur. Chromium/Firefox kum havuzunu bozan ayarlar profilde yoktur."
+msgstr "Bezpečnostní nastavení jádra (sysctl) se změní hned a zůstanou trvale v /etc/sysctl.d/99-kargu.conf. Nastavení, která rozbíjejí sandbox Chromia/Firefoxu, v profilu nejsou."
+
+msgid "Uygula"
+msgstr "Použít"
+
+msgid "Kılavuz açılamadı ({}): {}"
+msgstr "Příručku nelze otevřít ({}): {}"
+
+msgid "geçici bir dizinden (/tmp, /dev/shm, /var/tmp) çalışıyor; kötü amaçlı yazılımın tipik yeri"
+msgstr "běží z dočasné složky (/tmp, /dev/shm, /var/tmp); typické místo škodlivého softwaru"
+
+msgid "çalışan dosya diskten silinmiş; iz gizleme belirtisi"
+msgstr "běžící soubor byl smazán z disku; známka zahlazování stop"
+
+msgid "İndirilenler dizininden geliyor"
+msgstr "pochází ze složky Stažené"
+
+msgid "root yetkisiyle çalışıyor"
+msgstr "běží s právy root"
+
+msgid "tüm ağ arayüzlerinde (0.0.0.0/::) dinliyor; ağdaki herkes ulaşabilir"
+msgstr "naslouchá na všech síťových rozhraních (0.0.0.0/::); přístupné komukoli v síti"
+
+msgid "genel internetteki bir adrese gidiyor"
+msgstr "míří na adresu ve veřejném internetu"
+
+msgid "olağan dışı bir uzak porta bağlanıyor"
+msgstr "připojuje se k neobvyklému vzdálenému portu"
+
+msgid "bu süreç daha önce dış bağlantı kurmamıştı"
+msgstr "tento proces dosud nenavázal spojení ven"
+
+msgid "bir kabuğun girdi/çıktısı doğrudan ağ soketine bağlı; ters kabuk belirtisi"
+msgstr "vstup/výstup shellu je přímo spojen se síťovým soketem; známka reverzního shellu"
+
+msgid "sürecin girdisi ve çıktısı doğrudan ağ soketine bağlı; uzaktan komut kanalı olabilir"
+msgstr "vstup a výstup procesu jsou přímo spojeny se síťovým soketem; může jít o kanál vzdálených příkazů"
+
+msgid "kabuk ya da betik yorumlayıcısı"
+msgstr "shell nebo interpret skriptů"
+
+msgid "internetten indirilen kod doğrudan kabuğa veriliyor (curl|sh)"
+msgstr "kód stažený z internetu jde přímo do shellu (curl|sh)"
+
+msgid "gizlenmiş (base64/hex) yük çözülüp çalıştırılıyor"
+msgstr "skrytý obsah (base64/hex) se dekóduje a spouští"
+
+msgid "/dev/tcp ile ağ bağlantısı; ters kabuk kalıbı"
+msgstr "síťové spojení přes /dev/tcp; vzor reverzního shellu"
+
+msgid "bilinen ters kabuk kalıbı (nc -e, socat exec, dup2+pty)"
+msgstr "známý vzor reverzního shellu (nc -e, socat exec, dup2+pty)"
+
+msgid "içerik gizlenmiş/karartılmış"
+msgstr "obsah je skrytý/zastřený"
+
+msgid "yetki yükseltme denemesi (setuid, sudoers, shadow)"
+msgstr "pokus o zvýšení oprávnění (setuid, sudoers, shadow)"
+
+msgid "kalıcılık kurmaya çalışıyor (cron, systemd, autostart, ssh anahtarı)"
+msgstr "snaží se trvale usadit (cron, systemd, autostart, klíč ssh)"
+
+msgid "/etc/ld.so.preload'a dokunuyor; tüm süreçlere kod enjekte edilebilir"
+msgstr "sahá na /etc/ld.so.preload; kód lze vložit do všech procesů"
+
+msgid "LD_PRELOAD ile kitaplık enjeksiyonu"
+msgstr "vložení knihovny přes LD_PRELOAD"
+
+msgid "günlük/geçmiş silerek iz gizliyor"
+msgstr "zahlazuje stopy mazáním záznamů/historie"
+
+msgid "güvenlik denetimlerini kapatmaya çalışıyor"
+msgstr "snaží se vypnout bezpečnostní kontroly"
+
+msgid "çekirdek modülü yüklüyor"
+msgstr "načítá modul jádra"
+
+msgid "kripto para madencisi izleri"
+msgstr "stopy těžby kryptoměn"
+
+msgid "kurulum paketi/çalıştırılabilir paket"
+msgstr "instalační/spustitelný balíček"
+
+msgid "çalıştırma izni verilmiş"
+msgstr "má povoleno spuštění"
+
+msgid "derlenmiş Linux ikilisi"
+msgstr "zkompilovaný binární soubor Linuxu"
+
+msgid "uzantısı belge/resim gibi görünüyor ama içi çalıştırılabilir"
+msgstr "přípona vypadá jako dokument/obrázek, ale obsah je spustitelný"
+
+msgid "web tarayıcısı bir kabuk/indirici başlattı"
+msgstr "webový prohlížeč spustil shell/stahovací program"
+
+msgid "başka bir süreç tarayıcı profiline (parolalar, çerezler) erişiyor"
+msgstr "jiný proces přistupuje k profilu prohlížeče (hesla, cookies)"
+
+msgid "tarayıcı eklenti dizini değişti"
+msgstr "změnila se složka rozšíření prohlížeče"
+
+msgid "klavye/fare (HID) sınıfı; tuş vuruşu enjekte edebilir (BadUSB)"
+msgstr "třída klávesnice/myš (HID); může vkládat stisky kláves (BadUSB)"
+
+msgid "aynı cihaz hem klavye hem depolama gibi davranıyor"
+msgstr "totéž zařízení se chová jako klávesnice i jako úložiště"
+
+msgid "yığın depolama cihazı"
+msgstr "velkokapacitní úložiště"
+
+msgid "yeni ağ adaptörü; trafik başka yoldan çıkabilir"
+msgstr "nový síťový adaptér; provoz může jít jinou cestou"
+
+msgid "Thunderbolt/PCI cihazı; doğrudan bellek erişimi (DMA) yapabilir"
+msgstr "zařízení Thunderbolt/PCI; může přistupovat přímo k paměti (DMA)"
+
+msgid "onaylı cihazlar listesinde değil"
+msgstr "není na seznamu schválených zařízení"
+
+msgid "politika gereği yetkisiz bırakıldı"
+msgstr "podle zásad ponecháno bez povolení"
+
+msgid "Kargu'nun kendisini hedefliyor"
+msgstr "míří na samotné Kargu"
+
+msgid "bilinen bir hata ayıklayıcı"
+msgstr "známý ladicí nástroj"
+
+msgid "yalnız kendi alt sürecini izliyor"
+msgstr "sleduje jen vlastní podřízený proces"
+
+msgid "başka bir kullanıcının sürecine dokunuyor"
+msgstr "sahá na proces jiného uživatele"
+
+msgid "sistem çözümleyicisini atlayarak DNS sorgusu"
+msgstr "dotaz DNS mimo systémový překladač"
+
+msgid "giden trafik birden arttı"
+msgstr "odchozí provoz náhle vzrostl"
+
+msgid "güvenli bir ayar zayıflatıldı"
+msgstr "bezpečné nastavení bylo oslabeno"
+
+msgid "Kargu dosyaları değiştirildi"
+msgstr "soubory Kargu byly změněny"
+
+msgid "izin listesinde"
+msgstr "na seznamu povolených"
+
+msgid "gösterdiği yol gerçekte çalışan dosya değil; süreç kendi bağlama ad alanında başka bir dosyayı o yola bağlamış (kimlik gizleme)"
+msgstr "zobrazená cesta není skutečně běžící soubor; proces ve vlastním jmenném prostoru připojení navázal na tuto cestu jiný soubor (skrývání identity)"
+
+msgid "diske yazılmadan bellekten (memfd) çalıştırılıyor; dosyasız kötü amaçlı yazılım tekniği"
+msgstr "běží z paměti (memfd) bez zápisu na disk; technika bezsouborového škodlivého softwaru"
+
+msgid "çekirdek olay kuyruğu taştı; bu sırada oluşan dosya/süreç olayları kaçırılmış olabilir"
+msgstr "fronta událostí jádra přetekla; události souborů/procesů mohly být zmeškány"
+
+msgid "bilinmeyen süreç"
+msgstr "neznámý proces"
+
+msgid "{}{} yeni bir port dinlemeye açtı: {}"
+msgstr "{}{} začal naslouchat na novém portu: {}"
+
+msgid "{}{} dışarıya bağlandı: {}"
+msgstr "{}{} se připojil ven: {}"
+
+msgid "Olası ters kabuk: {}{} → {}"
+msgstr "Možný reverzní shell: {}{} → {}"
+
+msgid "Giden trafik ani yükseldi: {} ({})"
+msgstr "Náhlý nárůst odchozího provozu: {} ({})"
+
+msgid "tüm arayüzler"
+msgstr "všechna rozhraní"
+
+msgid "{}{} sistem dışı bir DNS sunucusuna soruyor: {}"
+msgstr "{}{} se ptá nesystémového serveru DNS: {}"
+
+msgid "Yeni cihaz takıldı: {} ({})"
+msgstr "Připojeno nové zařízení: {} ({})"
+
+msgid "adsız cihaz"
+msgstr "nepojmenované zařízení"
+
+msgid "Cihaz çıkarıldı: {}"
+msgstr "Zařízení odebráno: {}"
+
+msgid "Şüpheli çalıştırma: {}{}"
+msgstr "Podezřelé spuštění: {}{}"
+
+msgid "Çekirdek modülü yüklendi/yükleniyor: {}"
+msgstr "Modul jádra načten/načítá se: {}"
+
+msgid "{} başka bir sürece bağlandı (ptrace): {}"
+msgstr "{} se připojil k jinému procesu (ptrace): {}"
+
+msgid "bir süreç"
+msgstr "proces"
+
+msgid "Kitaplık enjeksiyonu (LD_PRELOAD): {}{}"
+msgstr "Vložení knihovny (LD_PRELOAD): {}{}"
+
+msgid "Riskli dosya oluştu: {}"
+msgstr "Vznikl rizikový soubor: {}"
+
+msgid "Tarayıcı riski: {}"
+msgstr "Riziko prohlížeče: {}"
+
+msgid "Çalıştırma engellendi: {}"
+msgstr "Spuštění zabráněno: {}"
+
+msgid "Sistem sertliği zayıf: {}"
+msgstr "Slabé zabezpečení systému: {}"
+
+msgid "Süreci sonlandır (port kapanır)"
+msgstr "Ukončit proces (port se uzavře)"
+
+msgid "Süreci sonlandır (bağlantı kopar)"
+msgstr "Ukončit proces (spojení se přeruší)"
+
+msgid "Tanıdık ve beklenen ise izin listesine ekle"
+msgstr "Pokud ho znáte a očekáváte, přidat na seznam povolených"
+
+msgid "Süreci hemen sonlandır"
+msgstr "Ihned ukončit proces"
+
+msgid "Dosyayı karantinaya al"
+msgstr "Přesunout soubor do karantény"
+
+msgid "Dosyayı karantinaya al (çalıştırılamaz hale gelir)"
+msgstr "Přesunout soubor do karantény (nepůjde spustit)"
+
+msgid "Güvendiğiniz bir dosyaysa izin ver"
+msgstr "Povolit, pokud souboru důvěřujete"
+
+msgid "Cihazı tanıyorsanız etkinleştir"
+msgstr "Zapnout zařízení, pokud ho znáte"
+
+msgid "Cihazı devre dışı bırak"
+msgstr "Vypnout zařízení"
+
+msgid "Bu cihaza kalıcı olarak güven"
+msgstr "Vždy důvěřovat tomuto zařízení"
+
+msgid "Önerilen sertlik profilini uygula (kargu sertlestir)"
+msgstr "Použít doporučený profil zabezpečení (kargu sertlestir)"
+
+msgid "`kargu portlar` ile en çok bağlantısı olan süreci bulun"
+msgstr "Pomocí `kargu portlar` najděte proces s nejvíce spojeními"
+
+msgid "`modinfo` ile modülün kaynağını doğrulayın; tanımıyorsanız yeniden başlatın"
+msgstr "Ověřte původ modulu pomocí `modinfo`; pokud ho neznáte, restartujte"
+
+msgid "Kargu dosyalarını paket sürümüyle karşılaştırın ({})"
+msgstr "Porovnejte soubory Kargu s verzí z balíčku ({})"
+
+msgid "Süreç ağacını ve dosyanın kaynağını inceleyin"
+msgstr "Prozkoumejte strom procesů a původ souboru"
+
+msgid "Yeni dinlenen port saldırı yüzeyini büyütür; beklemediğiniz bir servisse arka kapı olabilir."
+msgstr "Nový naslouchající port zvětšuje plochu útoku; pokud službu nečekáte, může jít o zadní vrátka."
+
+msgid "Daha önce görülmemiş bir dış bağlantı; veri sızdırma ya da komuta sunucusu olabilir."
+msgstr "Dosud neviděné spojení ven; může jít o únik dat nebo řídicí server."
+
+msgid "Ani giden trafik büyük bir veri sızdırmasının belirtisi olabilir."
+msgstr "Náhlý odchozí provoz může znamenat velký únik dat."
+
+msgid "Sistem çözümleyicisini atlayan DNS, DNS tüneli ya da filtre atlatma olabilir."
+msgstr "DNS mimo systémový překladač může být tunel DNS nebo obcházení filtru."
+
+msgid "Tanınmayan donanım kötü amaçlı (BadUSB, ağ adaptörü) olabilir."
+msgstr "Neznámý hardware může být škodlivý (BadUSB, síťový adaptér)."
+
+msgid "Bilgi amaçlı."
+msgstr "Pro informaci."
+
+msgid "Çekirdek modülleri tam yetkiyle çalışır; rootkit'ler bu yolla yüklenir."
+msgstr "Moduly jádra běží s plnými právy; tudy se načítají rootkity."
+
+msgid "ptrace ile başka sürecin belleği okunup kod enjekte edilebilir."
+msgstr "Pomocí ptrace lze číst paměť jiného procesu a vkládat kód."
+
+msgid "LD_PRELOAD ile programlara gizlice kod yüklenebilir."
+msgstr "Pomocí LD_PRELOAD lze do programů nepozorovaně načíst kód."
+
+msgid "Önerilen çekirdek güvenlik ayarlarından sapma istismarı kolaylaştırır."
+msgstr "Odchylka od doporučených bezpečnostních nastavení jádra usnadňuje zneužití."
+
+msgid "Kargu'nun kendi durum bildirimi."
+msgstr "Stavové hlášení samotného Kargu."
+
+msgid "Bu davranış bilinen saldırı tekniklerine benziyor."
+msgstr "Toto chování připomíná známé techniky útoku."
+
+msgid "çekirdek adreslerini gizler (KASLR atlatmayı zorlaştırır)"
+msgstr "skrývá adresy jádra (ztěžuje obejití KASLR)"
+
+msgid "dmesg'i yalnız root okur"
+msgstr "dmesg smí číst jen root"
+
+msgid "ayrıcalıksız eBPF kapalı (çok sayıda çekirdek açığının giriş yolu)"
+msgstr "neprivilegované eBPF vypnuto (vstup k mnoha chybám jádra)"
+
+msgid "BPF JIT sertleştirme (JIT spraying)"
+msgstr "zpevnění BPF JIT (JIT spraying)"
+
+msgid "süreçler yalnız kendi çocuklarını ptrace edebilir"
+msgstr "procesy smějí ptrace používat jen na vlastní potomky"
+
+msgid "perf olaylarını ayrıcalıksızlara kapatır"
+msgstr "uzavírá události perf neprivilegovaným uživatelům"
+
+msgid "çalışırken başka çekirdek yüklenemez (yeniden başlatana dek geri alınamaz)"
+msgstr "za běhu nelze načíst jiné jádro (nevratné do restartu)"
+
+msgid "tty hat disiplini modüllerinin otomatik yüklenmesini kapatır"
+msgstr "vypíná automatické načítání modulů linkové disciplíny tty"
+
+msgid "yapışkan dizinlerde sembolik bağ saldırılarına karşı"
+msgstr "proti útokům symbolickými odkazy ve složkách sticky"
+
+msgid "sabit bağ saldırılarına karşı"
+msgstr "proti útokům pevnými odkazy"
+
+msgid "/tmp FIFO saldırılarına karşı"
+msgstr "proti útokům FIFO v /tmp"
+
+msgid "/tmp dosya ele geçirme saldırılarına karşı"
+msgstr "proti převzetí souborů v /tmp"
+
+msgid "setuid programlar bellek dökümü bırakmaz"
+msgstr "programy setuid nezanechávají výpis paměti"
+
+msgid "SYN taşkınına karşı"
+msgstr "proti záplavě SYN"
+
+msgid "sahte kaynak adresli paketleri düşürür"
+msgstr "zahazuje pakety s falešnou zdrojovou adresou"
+
+msgid "ICMP yönlendirmeleriyle trafik saptırmaya karşı"
+msgstr "proti odklonění provozu přesměrováním ICMP"
+
+msgid "ICMP yönlendirmeleri (yeni arayüzler)"
+msgstr "přesměrování ICMP (nová rozhraní)"
+
+msgid "IPv6 ICMP yönlendirmeleri"
+msgstr "přesměrování ICMP IPv6"
+
+msgid "yönlendirici değilse ICMP yönlendirmesi göndermez"
+msgstr "neposílá přesměrování ICMP, pokud není směrovač"
+
+msgid "kaynak yönlendirmeli paketleri reddeder"
+msgstr "odmítá pakety se zdrojovým směrováním"
+
+msgid "smurf saldırılarına karşı"
+msgstr "proti útokům smurf"
+
+msgid "olanaksız adresli paketleri günlüğe yazar"
+msgstr "zaznamenává pakety s nemožnými adresami"
+
+msgid "{} sertlik ayarı önerilenin altında"
+msgstr "Nastavení zabezpečení pod doporučenou úrovní: {}"
+
+msgid "Çekirdek modülü yüklendi: {}"
+msgstr "Načten modul jádra: {}"
+
+msgid "Kargu dosyası değişti: {}"
+msgstr "Změněn soubor Kargu: {}"
+
+msgid "Süreç izleme başlatılamadı: {}"
+msgstr "Sledování procesů se nepodařilo spustit: {}"
+
+msgid "Süreç olayları taştı; çalışan süreçler yeniden taranıyor"
+msgstr "Události procesů přetekly; běžící procesy se prohledávají znovu"
+
+msgid "dinamik bağlayıcıyla"
+msgstr "přes dynamický linker"
+
+msgid "{} — {} çalıştırma durduruldu"
+msgstr "{} — spuštění {} zastaveno"
+
+msgid "{} çalıştırıldı"
+msgstr "Spuštěno: {}"
+
+msgid "{} (dönemsel taramada bulundu)"
+msgstr "{} (nalezeno při pravidelné kontrole)"
+
+msgid "izleme sınırına ulaşıldı"
+msgstr "dosažen limit sledování"
+
+msgid "çekirdek inotify sınırı (fs.inotify.max_user_watches) doldu"
+msgstr "vyčerpán limit inotify jádra (fs.inotify.max_user_watches)"
+
+msgid "Bazı dizinler izlenemiyor: {}"
+msgstr "Některé složky nelze sledovat: {}"
+
+msgid "İndirilenler"
+msgstr "Stažené"
+
+msgid "Dosya izleme başlatılamadı"
+msgstr "Sledování souborů se nepodařilo spustit"
+
+msgid "Dosya olayları taştı; izlenen dizinler yeniden taranıyor"
+msgstr "Události souborů přetekly; sledované složky se prohledávají znovu"
+
+msgid "İzlenen dizin kayboldu: {} (yeniden oluşursa izlenir)"
+msgstr "Sledovaná složka zmizela: {} (bude sledována, až znovu vznikne)"
+
+msgid "/etc/ld.so.preload değişti"
+msgstr "/etc/ld.so.preload změněn"
+
+msgid "tarayıcı"
+msgstr "prohlížeč"
+
+msgid "{} eklentisi {}: {}"
+msgstr "Rozšíření {} {}: {}"
+
+msgid "{} oluştu"
+msgstr "Vytvořeno: {}"
+
+msgid "adsız USB cihazı"
+msgstr "Bezejmenné zařízení USB"
+
+msgid "ses"
+msgstr "zvuk"
+
+msgid "iletişim (CDC)"
+msgstr "komunikace (CDC)"
+
+msgid "HID (klavye/fare)"
+msgstr "HID (klávesnice/myš)"
+
+msgid "görüntü"
+msgstr "obraz"
+
+msgid "yazıcı"
+msgstr "tiskárna"
+
+msgid "yığın depolama"
+msgstr "velkokapacitní úložiště"
+
+msgid "akıllı kart"
+msgstr "čipová karta"
+
+msgid "video"
+msgstr "video"
+
+msgid "kablosuz denetleyici"
+msgstr "bezdrátový řadič"
+
+msgid "çok amaçlı"
+msgstr "víceúčelové"
+
+msgid "uygulamaya özel"
+msgstr "závislé na aplikaci"
+
+msgid "üreticiye özel"
+msgstr "závislé na výrobci"
+
+msgid "diğer"
+msgstr "jiné"
+
+msgid "Cihaz izleme başlatılamadı: {}"
+msgstr "Sledování zařízení se nepodařilo spustit: {}"
+
+msgid "{} (Kargu başlamadan önce takılmış)"
+msgstr "{} (připojeno před spuštěním Kargu)"
+
+msgid "{} çıkarıldı"
+msgstr "{} rozbalen"
+
+msgid "USB cihazı"
+msgstr "Zařízení USB"
+
+msgid "Yeni ağ arayüzü: {}"
+msgstr "Nové síťové rozhraní: {}"
+
+msgid "ağ arayüzü {}"
+msgstr "síťové rozhraní {}"
+
+msgid "Yeni {} cihazı"
+msgstr "Nové zařízení: {}"
+
+msgid "{} takıldı"
+msgstr "Připojeno: {}"
+
+msgid "ilk açılışta takılı: {}"
+msgstr "připojeno při prvním spuštění: {}"
+
+msgid "engelle politikasına geçerken takılı: {}"
+msgstr "připojeno při přechodu na zásadu blokování: {}"
+
+msgid "{} {} portunu dinlemeye açtı"
+msgstr "{} začal naslouchat na portu {}"
+
+msgid "{} girdi/çıktısı {} adresine bağlı"
+msgstr "Vstup/výstup {} je spojen s {}"
+
+msgid "{} doğrudan {} DNS sunucusuna soruyor"
+msgstr "{} se přímo ptá serveru DNS {}"
+
+msgid "Giden trafik {} (ortalama {})"
+msgstr "Odchozí provoz {} (průměr {})"
+
+msgid "Çalıştırma denetimi başlatılamadı (engelle politikası etkisiz): {}"
+msgstr "Kontrolu spouštění se nepodařilo zapnout (zásada blokování neúčinkuje): {}"
+
+msgid "Çalıştırma denetimi hiçbir dosya sistemine kurulamadı"
+msgstr "Kontrolu spouštění se nepodařilo zavést na žádném souborovém systému"
+
+msgid "Çalıştırma denetimi {} dosya sisteminde etkin ({} süperblok, {} bağlama işareti)"
+msgstr "Kontrola spouštění působí na souborových systémech: {} (superbloky: {}, značky připojení: {})"
+
+msgid "Çalıştırma denetimi şu yerlerde yalnız Kargu'nun kendi bağlama ad alanında etkili olabilir: {}"
+msgstr "Kontrola spouštění může působit jen ve vlastním prostoru připojení Kargu pro: {}"
+
+msgid "{} çalıştırılması engellendi"
+msgstr "Spuštění {} zablokováno"
+
+msgid "izin listesine eklendi: {}"
+msgstr "přidáno na seznam povolených: {}"
+
+msgid "sysctl uygulamak için: sudo kargu sertlestir"
+msgstr "Použití sysctl: sudo kargu sertlestir"
+
+msgid "'incele' elle yapılır"
+msgstr "'incele' se provádí ručně"
+
+msgid "başlangıç sayı olmalı"
+msgstr "začátek musí být číslo"
+
+msgid "pid sayı olmalı"
+msgstr "pid musí být číslo"
+
+msgid "bu süreç sonlandırılamaz"
+msgstr "tento proces nelze ukončit"
+
+msgid "süreç yok"
+msgstr "proces neexistuje"
+
+msgid "süreç değişmiş: PID artık başka bir sürece ait; sonlandırılmadı"
+msgstr "proces se změnil: PID teď patří jinému procesu; neukončeno"
+
+msgid "systemd sonlandırılamaz"
+msgstr "systemd nelze ukončit"
+
+msgid "{} (PID {}) sonlandırıldı"
+msgstr "{} (PID {}) ukončen"
+
+msgid "{} (PID {}) zorla sonlandırıldı (SIGKILL)"
+msgstr "{} (PID {}) ukončen násilně (SIGKILL)"
+
+msgid "geçersiz USB veri yolu kimliği"
+msgstr "neplatný identifikátor sběrnice USB"
+
+msgid "bu portta USB cihazı yok"
+msgstr "na tomto portu není zařízení USB"
+
+msgid "{} portundaki cihaz değişmiş ({}, {}); olaydaki cihaz değil, işlem yapılmadı"
+msgstr "zařízení na portu {} se změnilo ({}, {}); není to zařízení z události, nic se neprovedlo"
+
+msgid "etkinleştirildi"
+msgstr "zapnuto"
+
+msgid "devre dışı bırakıldı"
+msgstr "vypnuto"
+
+msgid "yalnız /tmp, /var/tmp, /dev/shm, /run/user, /run/lock ve /home altındaki dosyalar karantinaya alınır (mutlak, '..' içermeyen yol)"
+msgstr "do karantény jdou jen soubory z /tmp, /var/tmp, /dev/shm, /run/user, /run/lock a /home (absolutní cesta bez '..')"
+
+msgid "dosyanın birden çok sabit bağı var; elle inceleyin"
+msgstr "soubor má více pevných odkazů; prohlédněte ho ručně"
+
+msgid "dosya işlem sırasında değişti; karantina iptal edildi"
+msgstr "soubor se během operace změnil; karanténa zrušena"
+
+msgid "{} silinemedi: {}"
+msgstr "{} nelze smazat: {}"
+
+msgid "yüksek"
+msgstr "vysoká"
+
+msgid "yetki yok: '{}' grubuna katılın"
+msgstr "chybí oprávnění: přidejte se do skupiny '{}'"
+
+msgid "geçersiz JSON"
+msgstr "neplatný JSON"
+
+msgid "#{} son {} olay arasında yok"
+msgstr "#{} není mezi posledními {} událostmi"
+
+msgid "bu işlem için root ya da '{}' grubu gerekli"
+msgstr "k tomu je třeba root nebo skupina '{}'"
+
+msgid "{} ayar uygulandı, /etc/sysctl.d/99-kargu.conf yazıldı"
+msgstr "Použito nastavení: {}, zapsáno /etc/sysctl.d/99-kargu.conf"
+
+msgid "YZ kapalı (yz_etkin = hayir)"
+msgstr "UI je vypnutá (yz_etkin = hayir)"
+
+msgid "#{} bulunamadı"
+msgstr "#{} nenalezeno"
+
+msgid "#{} YZ'ye soruldu; yanıt olay akışında güncelleme olarak gelir"
+msgstr "#{} předáno UI; odpověď přijde jako aktualizace v proudu událostí"
+
+msgid "analiz hattı hazır değil"
+msgstr "řetězec analýzy není připraven"
+
+msgid "{} = {} kaydedildi; Kargu yeniden başlıyor"
+msgstr "{} = {} uloženo; Kargu se restartuje"
+
+msgid "uzak_abone yalnız root (Uzak Yönetim ajanı) içindir"
+msgstr "uzak_abone je jen pro root (agent Vzdálené správy)"
+
+msgid "Kargu bağımsız çalışıyor (calisma_kipi = bagimsiz); olaylar makineden çıkmaz"
+msgstr "Kargu běží samostatně (calisma_kipi = bagimsiz); události neopouštějí počítač"
+
+msgid "merkeze olay akışı başladı"
+msgstr "proud událostí do centrály spuštěn"
+
+msgid "olay akışı başladı"
+msgstr "proud událostí spuštěn"
+
+msgid "eylem için root ya da '{}' grubu gerekli"
+msgstr "k akci je třeba root nebo skupina '{}'"
+
+msgid "bilinmeyen eylem"
+msgstr "neznámá akce"
+
+msgid "Kargu bağımsız çalışıyor; sunucu eylem isteyemez"
+msgstr "Kargu běží samostatně; server nemůže žádat o akce"
+
+msgid "bu makinenin yerel ayarı (uzak_eylem = {}) sunucunun '{}' istemesine izin vermiyor"
+msgstr "místní nastavení tohoto počítače (uzak_eylem = {}) nedovoluje serveru žádat '{}'"
+
+msgid "'{}' grubundasınız ama soket erişimi reddedildi; soket izinlerini denetleyin."
+msgstr "Jste ve skupině '{}', ale přístup k soketu byl odepřen; zkontrolujte jeho oprávnění."
+
+msgid "'{}' grubuna eklendiniz ama bu oturum eklemeden önce açıldı. Oturumu kapatıp yeniden açın."
+msgstr "Byli jste přidáni do skupiny '{}', ale tato relace začala dříve. Odhlaste se a znovu přihlaste."
+
+msgid "'{}' grubunda değilsiniz: sudo gpasswd -a {} {}, ardından oturumu kapatıp açın."
+msgstr "Nejste ve skupině '{}': sudo gpasswd -a {} {}, poté se odhlaste a znovu přihlaste."
+
+msgid "erişim reddedildi — {}"
+msgstr "přístup odepřen — {}"
+
+msgid "{}: {} — kargud çalışmıyor olabilir (sudo systemctl status kargud)"
+msgstr "{}: {} — kargud možná neběží (sudo systemctl status kargud)"
+
+msgid "yanıt: {}"
+msgstr "odpověď: {}"
+
+msgid "izin listesinde yok: {} {}"
+msgstr "není na seznamu povolených: {} {}"
+
+msgid "izin listesinden çıkarıldı: {} {}"
+msgstr "odebráno ze seznamu povolených: {} {}"
+
+msgid "geçersiz ad"
+msgstr "neplatný název"
+
+msgid "kaynak yolu kaydı yok"
+msgstr "zdrojová cesta není zaznamenána"
+
+msgid "kaynak yolu izinli alanda değil"
+msgstr "zdrojová cesta je mimo povolenou oblast"
+
+msgid "{} zaten var; önce onu taşıyın"
+msgstr "{} už existuje; nejprve ho přesuňte"
+
+msgid "geri yüklendi (çalıştırma izni kaldırıldı): {}"
+msgstr "obnoveno (právo spouštění odebráno): {}"
+
+msgid "kalıcı olarak silindi: {}"
+msgstr "trvale smazáno: {}"
+
+msgid "'{}' panelden değiştirilemez"
+msgstr "'{}' nelze změnit z panelu"
+
+msgid "geçersiz değer"
+msgstr "neplatná hodnota"
+
+msgid "KURULU"
+msgstr "NAVÁZÁNO"
+
+msgid "SYN_GÖNDERİLDİ"
+msgstr "SYN_ODESLÁN"
+
+msgid "DİNLİYOR"
+msgstr "NASLOUCHÁ"
+
+msgid "AÇIK"
+msgstr "OTEVŘENO"
+
+msgid "BAĞLI"
+msgstr "SVÁZÁNO"
+
+msgid "DİĞER"
+msgstr "JINÉ"
+
+msgid "devre açık (YZ geçici olarak atlanıyor)"
+msgstr "pojistka sepnula (UI se dočasně přeskakuje)"
+
+msgid "bağlanılamadı: {}"
+msgstr "nelze se připojit: {}"
+
+msgid "zaman aşımı"
+msgstr "časový limit vypršel"
+
+msgid "geçersiz yanıt: {}"
+msgstr "neplatná odpověď: {}"
+
+msgid "adres çözülemedi"
+msgstr "adresu nelze přeložit"
+
+msgid "{} adresindeki dinleyici beklenen YZ servisine ait değil (sahip uid {})"
+msgstr "služba na adrese {} není očekávaná služba UI (uid vlastníka {})"
+
+msgid "yanıt çok büyük"
+msgstr "odpověď je příliš velká"
+
+msgid "HTTP başlığı eksik"
+msgstr "chybí hlavička HTTP"
+
+msgid "durum satırı"
+msgstr "stavový řádek"
+
+msgid "içerik JSON değil: {}"
+msgstr "obsah není JSON: {}"
+
+msgid "{} (YZ notu, daha düşük risk gördü: {})"
+msgstr "{} (poznámka UI, vidí nižší riziko: {})"
+
+msgid "KRİTİK"
+msgstr "KRITICKÁ"
+
+msgid "YÜKSEK"
+msgstr "VYSOKÁ"
+
+msgid "ORTA"
+msgstr "STŘEDNÍ"
+
+msgid "DÜŞÜK"
+msgstr "NÍZKÁ"
+
+msgid "BİLGİ"
+msgstr "INFORMACE"
+
+msgid "Koruma Kalkanı"
+msgstr "Ochranný štít"
+
+msgid "Tehditler, ağ, cihazlar ve yapay zekâ açıklamaları"
+msgstr "Hrozby, síť, zařízení a vysvětlení AI"

@@ -1,0 +1,1341 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: hi\n"
+
+msgid "YZ"
+msgstr "AI"
+
+msgid "Kargu"
+msgstr "Kargu"
+
+msgid "Kargu servisine bağlanılıyor…"
+msgstr "Kargu सेवा से जुड़ रहे हैं…"
+
+msgid "Onayla"
+msgstr "पुष्टि करें"
+
+msgid "Genel bakış"
+msgstr "अवलोकन"
+
+msgid "Olaylar"
+msgstr "घटनाएँ"
+
+msgid "Ağ"
+msgstr "नेटवर्क"
+
+msgid "Cihazlar"
+msgstr "उपकरण"
+
+msgid "İzinler"
+msgstr "अनुमतियाँ"
+
+msgid "Karantina"
+msgstr "संगरोध"
+
+msgid "Ayarlar"
+msgstr "सेटिंग"
+
+msgid "Hakkında"
+msgstr "परिचय"
+
+msgid "Güvende"
+msgstr "सुरक्षित"
+
+msgid "Dikkat"
+msgstr "सावधान"
+
+msgid "Tehdit"
+msgstr "ख़तरा"
+
+msgid "Bağlantı yok"
+msgstr "कनेक्शन नहीं"
+
+msgid "Yönetici yetkisi"
+msgstr "व्यवस्थापक अधिकार"
+
+msgid "Yalnız izleme yetkisi"
+msgstr "केवल देखने का अधिकार"
+
+msgid "Servis bağlantısı yok"
+msgstr "सेवा से कनेक्शन नहीं"
+
+msgid "Olayları incele"
+msgstr "घटनाएँ देखें"
+
+msgid "SON 24 SAAT"
+msgstr "पिछले 24 घंटे"
+
+msgid "Kritik"
+msgstr "गंभीर"
+
+msgid "Yüksek"
+msgstr "उच्च"
+
+msgid "Orta"
+msgstr "मध्यम"
+
+msgid "Birleştirilen tekrar"
+msgstr "मिलाए गए दोहराव"
+
+msgid "MERKEZÎ YÖNETİM"
+msgstr "केंद्रीय प्रबंधन"
+
+msgid "Olayları Uzak Yönetim sunucusuna gönder"
+msgstr "घटनाएँ दूरस्थ प्रबंधन सर्वर को भेजें"
+
+msgid "Sunucu koruyucu eylem yapabilsin"
+msgstr "सर्वर को सुरक्षा कार्रवाई करने दें"
+
+msgid "Açıkken sunucu yöneticisi bu makinede süreci sonlandırabilir, USB cihazını engelleyebilir ve dosyayı karantinaya alabilir. İzin veren eylemler (cihaza izin, izin listesi) yalnız kargu.conf'ta 'uzak_eylem = hepsi' ile açılır."
+msgstr "चालू होने पर सर्वर व्यवस्थापक इस मशीन पर प्रोसेस समाप्त, USB उपकरण अवरुद्ध और फ़ाइलें क्वारंटीन कर सकता है। अनुमति देने वाली कार्रवाइयाँ (उपकरण, अनुमति सूची) केवल kargu.conf में 'uzak_eylem = hepsi' से चालू होती हैं।"
+
+msgid "YAPAY ZEKÂ"
+msgstr "कृत्रिम बुद्धिमत्ता"
+
+msgid "SİSTEM SERTLİĞİ"
+msgstr "सिस्टम सुदृढ़ीकरण"
+
+msgid "önerilen çekirdek ayarı uygun"
+msgstr "सुझाई गई कर्नेल सेटिंग ठीक हैं"
+
+msgid "Sertleştir"
+msgstr "सुदृढ़ करें"
+
+msgid "Ayrıntı"
+msgstr "विवरण"
+
+msgid "SON ÖNEMLİ OLAYLAR"
+msgstr "हाल की महत्वपूर्ण घटनाएँ"
+
+msgid "Yüksek ya da kritik önemde olay yok."
+msgstr "उच्च या गंभीर स्तर की कोई घटना नहीं।"
+
+msgid "Ara: süreç, dosya, IP…"
+msgstr "खोजें: प्रोसेस, फ़ाइल, IP…"
+
+msgid "Tümü"
+msgstr "सभी"
+
+msgid "Önemli"
+msgstr "महत्वपूर्ण"
+
+msgid "Cihaz"
+msgstr "डिवाइस"
+
+msgid "Süreç"
+msgstr "प्रक्रिया"
+
+msgid "Dosya"
+msgstr "फ़ाइल"
+
+msgid "Sistem"
+msgstr "सिस्टम"
+
+msgid "Bu süzgeçte olay yok."
+msgstr "इस फ़िल्टर में कोई घटना नहीं।"
+
+msgid "← Liste"
+msgstr "← सूची"
+
+msgid "NE OLDU?"
+msgstr "क्या हुआ?"
+
+msgid "NEDEN ÖNEMLİ?"
+msgstr "यह महत्वपूर्ण क्यों है?"
+
+msgid "NE YAPABİLİRSİNİZ?"
+msgstr "आप क्या कर सकते हैं?"
+
+msgid "Eylemler için yönetici ('{}') grubunda olmanız gerekir."
+msgstr "कार्रवाई के लिए आपको व्यवस्थापक ('{}') समूह में होना होगा।"
+
+msgid "YZ'ye yeniden sor"
+msgstr "AI से फिर पूछें"
+
+msgid "YZ'ye sor"
+msgstr "AI से पूछें"
+
+msgid "TEKNİK AYRINTI"
+msgstr "तकनीकी विवरण"
+
+msgid "Açık portlar ve bağlantılar"
+msgstr "खुले पोर्ट और कनेक्शन"
+
+msgid "Bağlantılar"
+msgstr "कनेक्शन"
+
+msgid "Ara: port, süreç…"
+msgstr "खोजें: पोर्ट, प्रोसेस…"
+
+msgid "PROTO"
+msgstr "PROTO"
+
+msgid "YEREL"
+msgstr "स्थानीय"
+
+msgid "UZAK"
+msgstr "दूरस्थ"
+
+msgid "SÜREÇ"
+msgstr "प्रोसेस"
+
+msgid "KULLANICI"
+msgstr "उपयोगकर्ता"
+
+msgid "  (PID {})"
+msgstr "  (PID {})"
+
+msgid "Sonlandır"
+msgstr "समाप्त करें"
+
+msgid "USB cihazları"
+msgstr "USB उपकरण"
+
+msgid "Politika: izin listesinde olmayan yeni cihazlar engellenir."
+msgstr "नीति: अनुमति सूची में न होने वाले नए उपकरण अवरुद्ध होते हैं।"
+
+msgid "Politika: yeni cihazlar için uyarılır, engellenmez. Ayarlar'dan değiştirebilirsiniz."
+msgstr "नीति: नए उपकरणों पर चेतावनी मिलती है, रोक नहीं। सेटिंग में बदल सकते हैं।"
+
+msgid "Takılı USB cihazı yok."
+msgstr "कोई USB उपकरण नहीं लगा है।"
+
+msgid "Engelli"
+msgstr "अवरुद्ध"
+
+msgid "Güvenilir"
+msgstr "विश्वसनीय"
+
+msgid "Tanınmıyor"
+msgstr "अज्ञात"
+
+msgid "{} · veri yolu {} · {}"
+msgstr "{} · बस {} · {}"
+
+msgid "Güven"
+msgstr "भरोसा करें"
+
+msgid "Etkinleştir"
+msgstr "चालू करें"
+
+msgid "Engelle"
+msgstr "रोकें"
+
+msgid "İzin listesi"
+msgstr "अनुमति सूची"
+
+msgid "Buradaki cihaz, süreç, port ve dosyalar için uyarı verilmez; engelle politikasında izin verilir."
+msgstr "यहाँ के उपकरणों, प्रोसेस, पोर्ट और फ़ाइलों पर चेतावनी नहीं दी जाती; रोक नीति इन्हें जाने देती है।"
+
+msgid "vid:pid:seri  (ör. 046d:c52b:*)"
+msgstr "vid:pid:सीरियल  (जैसे 046d:c52b:*)"
+
+msgid "sha256 özeti (64 karakter)"
+msgstr "sha256 सार (64 अक्षर)"
+
+msgid "Ekle"
+msgstr "जोड़ें"
+
+msgid "Kaldır"
+msgstr "हटाएँ"
+
+msgid "Karantinadaki dosyalar çalıştırılamaz ve okunamaz. Geri yüklenen dosyanın çalıştırma izni kaldırılır."
+msgstr "क्वारंटीन की फ़ाइलें न चल सकती हैं न पढ़ी जा सकती हैं। लौटाई गई फ़ाइल का चलाने का अधिकार हट जाता है।"
+
+msgid "Karantina boş."
+msgstr "क्वारंटीन ख़ाली है।"
+
+msgid "Geri yükle"
+msgstr "लौटाएँ"
+
+msgid "Kalıcı sil"
+msgstr "हमेशा के लिए मिटाएँ"
+
+msgid "Ayarları değiştirmek için yönetici ('{}') grubunda olmanız gerekir."
+msgstr "सेटिंग बदलने के लिए आपको व्यवस्थापक ('{}') समूह में होना होगा।"
+
+msgid "KORUMA POLİTİKASI"
+msgstr "सुरक्षा नीति"
+
+msgid "Tanınmayan USB cihazlarını engelle"
+msgstr "अज्ञात USB उपकरण रोकें"
+
+msgid "Açıkken izin listesinde olmayan yeni cihaz (klavye taklidi yapan BadUSB dahil) yetkisiz kalır; Cihazlar sayfasından etkinleştirebilirsiniz."
+msgstr "चालू होने पर अनुमति सूची में न होने वाला नया उपकरण (कीबोर्ड बनने वाला BadUSB भी) अनधिकृत रहता है; उसे उपकरण पृष्ठ से चालू कर सकते हैं।"
+
+msgid "Geçici dizinlerden çalıştırmayı engelle"
+msgstr "अस्थायी फ़ोल्डरों से चलाना रोकें"
+
+msgid "/tmp, /dev/shm ve İndirilenler'deki programlar ile ters kabuk / curl|sh içeren betikler çalıştırılamaz. Güvendiğiniz dosyaya izin listesinden izin verin."
+msgstr "/tmp, /dev/shm और डाउनलोड के प्रोग्राम तथा रिवर्स शेल / curl|sh वाली स्क्रिप्ट नहीं चल सकतीं। भरोसे की फ़ाइल को अनुमति सूची से अनुमति दें।"
+
+msgid "Olayları yerel YZ ile açıkla (Ollama)"
+msgstr "घटनाएँ स्थानीय AI से समझाएँ (Ollama)"
+
+msgid "Model"
+msgstr "मॉडल"
+
+msgid "Kaydet"
+msgstr "सहेजें"
+
+msgid "YZ yanıt vermezse ya da süre dolarsa kural motoru kesintisiz çalışır. Telemetri bu makineden çıkmaz."
+msgstr "AI उत्तर न दे या समय समाप्त हो जाए तो नियम इंजन बिना रुके काम करता है। टेलीमेट्री इस मशीन से बाहर नहीं जाती।"
+
+msgid "{} / {} ayar uygun"
+msgstr "{} / {} सेटिंग ठीक"
+
+msgid "Önerilen profili uygula"
+msgstr "सुझाई गई प्रोफ़ाइल लागू करें"
+
+msgid "GÖRÜNÜM"
+msgstr "रूप"
+
+msgid "Koyu mod (tüm masaüstü)"
+msgstr "डार्क मोड (पूरा डेस्कटॉप)"
+
+msgid "Dil"
+msgstr "भाषा"
+
+msgid "Değiştir"
+msgstr "बदलें"
+
+msgid "Koruma kalkanı · saldırı tespit sistemi (HIDS)"
+msgstr "सुरक्षा कवच · घुसपैठ पहचान प्रणाली (HIDS)"
+
+msgid "SÜRÜM"
+msgstr "संस्करण"
+
+msgid "Panel"
+msgstr "पैनल"
+
+msgid "Servis (kargud)"
+msgstr "सेवा (kargud)"
+
+msgid "bağlantı yok"
+msgstr "कनेक्शन नहीं"
+
+msgid "Çalışma kipi"
+msgstr "काम का मोड"
+
+msgid "Yapay zekâ"
+msgstr "कृत्रिम बुद्धिमत्ता"
+
+msgid "açık · {}"
+msgstr "चालू · {}"
+
+msgid "kapalı (kural motoru)"
+msgstr "बंद (नियम इंजन)"
+
+msgid "NE YAPAR"
+msgstr "यह क्या करता है"
+
+msgid "Kargu bu bilgisayarı sürekli izler ve şüpheli davranışları anında bildirir:"
+msgstr "Kargu इस कंप्यूटर पर लगातार नज़र रखता है और संदिग्ध व्यवहार तुरंत बताता है:"
+
+msgid "Geçici dizinlerden çalıştırılan programlar, curl | sh ve ters kabuk girişimleri"
+msgstr "अस्थायी फ़ोल्डरों से चले प्रोग्राम, curl | sh और रिवर्स शेल की कोशिशें"
+
+msgid "ptrace ile süreç enjeksiyonu, LD_PRELOAD ve çekirdek modülü yükleme"
+msgstr "ptrace से प्रोसेस इंजेक्शन, LD_PRELOAD और कर्नेल मॉड्यूल लोड करना"
+
+msgid "Yeni dinleyen portlar, yeni dış bağlantılar ve ani trafik sıçramaları"
+msgstr "नए सुनने वाले पोर्ट, नए बाहरी कनेक्शन और ट्रैफ़िक में अचानक उछाल"
+
+msgid "Takılan USB cihazları (BadUSB dahil) ve izin listesi"
+msgstr "लगे हुए USB उपकरण (BadUSB सहित) और अनुमति सूची"
+
+msgid "Çekirdek güvenlik (sysctl) ayarlarındaki zayıflıklar"
+msgstr "कर्नेल सुरक्षा (sysctl) सेटिंग की कमज़ोरियाँ"
+
+msgid "Her olay önem derecesiyle birlikte Türkçe açıklanır ve önerilen adımlar (süreci sonlandır, karantinaya al, izin ver) tek tıkla uygulanabilir."
+msgstr "हर घटना उसकी गंभीरता के साथ सरल भाषा में समझाई जाती है, और सुझाए गए क़दम (प्रोसेस समाप्त, क्वारंटीन, अनुमति) एक स्पर्श में लागू होते हैं।"
+
+msgid "GİZLİLİK"
+msgstr "गोपनीयता"
+
+msgid "Olaylar bu makinede tutulur ve okulun Uzak Yönetim sunucusuna da gönderilir."
+msgstr "घटनाएँ इस मशीन पर रखी जाती हैं और स्कूल के दूरस्थ प्रबंधन सर्वर को भी भेजी जाती हैं।"
+
+msgid "Olaylar yalnızca bu makinede tutulur; hiçbir veri dışarı gönderilmez."
+msgstr "घटनाएँ केवल इस मशीन पर रखी जाती हैं; कोई डेटा बाहर नहीं भेजा जाता।"
+
+msgid "Yapay zekâ açıklamaları yerel Ollama ile üretilir; YZ yoksa kural motoru kesintisiz çalışır."
+msgstr "AI की व्याख्या स्थानीय Ollama बनाता है; AI न होने पर नियम इंजन बिना रुके काम करता है।"
+
+msgid "BELGELER VE LİSANS"
+msgstr "दस्तावेज़ और लाइसेंस"
+
+msgid "Geliştiren: Anadolu Panteri · anadolupanteri.org.tr"
+msgstr "निर्माता: Anadolu Panteri · anadolupanteri.org.tr"
+
+msgid "Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri altında dağıtılır."
+msgstr "मुक्त सॉफ़्टवेयर, GNU GPL 3.0 या बाद के संस्करण के तहत।"
+
+msgid "Kullanım kılavuzunu aç"
+msgstr "उपयोग पुस्तिका खोलें"
+
+msgid "Vazgeç"
+msgstr "रद्द करें"
+
+msgid "Kargu'ya erişim izni yok"
+msgstr "Kargu तक पहुँच की अनुमति नहीं"
+
+msgid "Kargu servisine ulaşılamıyor"
+msgstr "Kargu सेवा तक नहीं पहुँच सके"
+
+msgid "Süreci sonlandır"
+msgstr "प्रक्रिया समाप्त करें"
+
+msgid "Cihazı engelle"
+msgstr "उपकरण रोकें"
+
+msgid "Cihazı etkinleştir"
+msgstr "उपकरण चालू करें"
+
+msgid "Karantinaya al"
+msgstr "संगरोध में रखें"
+
+msgid "İzin listesine ekle"
+msgstr "अनुमति सूची में जोड़ें"
+
+msgid "Önerilen sertliği uygula"
+msgstr "सुझाया गया सुदृढ़ीकरण लागू करें"
+
+msgid "tür: {}\nözne: {}\nişaretler: {}\n\n{}"
+msgstr "प्रकार: {}\nविषय: {}\nसंकेत: {}\n\n{}"
+
+msgid "YZ açıklaması ({}, {} ms)"
+msgstr "AI व्याख्या ({}, {} ms)"
+
+msgid "Kural motoru"
+msgstr "नियम इंजन"
+
+msgid "Son 24 saatte {} kritik olay"
+msgstr "पिछले 24 घंटों में {} गंभीर घटनाएँ"
+
+msgid "Son 24 saatte {} önemli olay"
+msgstr "पिछले 24 घंटों में {} महत्वपूर्ण घटनाएँ"
+
+msgid "Bilgisayarınız korunuyor"
+msgstr "आपका कंप्यूटर सुरक्षित है"
+
+msgid "{} gün {} saat"
+msgstr "{} दिन {} घंटे"
+
+msgid "{} saat {} dk"
+msgstr "{} घंटे {} मिनट"
+
+msgid "engelle"
+msgstr "रोकें"
+
+msgid "uyar"
+msgstr "चेतावनी"
+
+msgid "Kargu {} · {} çalışıyor · USB: {} · çalıştırma: {}"
+msgstr "Kargu {} · {} से चालू · USB: {} · चलाना: {}"
+
+msgid "Uzak Yönetim'e bağlı"
+msgstr "दूरस्थ प्रबंधन से जुड़ा"
+
+msgid "bağımsız (yalnız bu makine)"
+msgstr "स्वतंत्र (केवल यह मशीन)"
+
+msgid "Kapalı: Kargu yalnız bu makinede çalışır, hiçbir olay makineden çıkmaz."
+msgstr "बंद: Kargu केवल इस मशीन पर काम करता है, कोई घटना बाहर नहीं जाती।"
+
+msgid "Olaylar bu makinenin kayıtlı olduğu Uzak Yönetim sunucusuna iletiliyor."
+msgstr "घटनाएँ उस दूरस्थ प्रबंधन सर्वर को भेजी जाती हैं जहाँ यह मशीन पंजीकृत है।"
+
+msgid "Açık ama iletilmiyor: makine Uzak Yönetim'e kayıtlı ve uzakyonetim-ajan servisi çalışıyor olmalı."
+msgstr "चालू है पर भेजा नहीं जा रहा: मशीन दूरस्थ प्रबंधन में पंजीकृत हो और uzakyonetim-ajan सेवा चल रही हो।"
+
+msgid "Şu an yanıt vermiyor ({}); kural motoru çalışıyor."
+msgstr "अभी उत्तर नहीं दे रहा ({}); नियम इंजन काम कर रहा है।"
+
+msgid "{} olay açıklandı."
+msgstr "{} घटनाएँ समझाई गईं।"
+
+msgid "Hazır; önemli olaylar Türkçe açıklanacak."
+msgstr "तैयार; महत्वपूर्ण घटनाएँ समझाई जाएँगी।"
+
+msgid "Kapalı"
+msgstr "बंद"
+
+msgid "Olaylar yalnız kural motoruyla değerlendiriliyor."
+msgstr "घटनाओं का आकलन केवल नियम इंजन करता है।"
+
+msgid "Hem klavye hem depolama gibi davranıyor: BadUSB olabilir."
+msgstr "कीबोर्ड और स्टोरेज दोनों जैसा व्यवहार: BadUSB हो सकता है।"
+
+msgid "Ağ adaptörü: trafik bu cihaz üzerinden çıkabilir."
+msgstr "नेटवर्क एडाप्टर: ट्रैफ़िक इस उपकरण से बाहर जा सकता है।"
+
+msgid "Klavye/fare sınıfı: tanımıyorsanız tuş enjekte edebilir."
+msgstr "कीबोर्ड/माउस वर्ग: अगर आप इसे नहीं पहचानते तो यह कुंजियाँ डाल सकता है।"
+
+msgid "Geçersiz hedef: {}"
+msgstr "अमान्य लक्ष्य: {}"
+
+msgid "USB {} portunda artık cihaz yok."
+msgstr "USB पोर्ट {} पर अब कोई उपकरण नहीं है।"
+
+msgid "USB {} portunda artık başka bir cihaz var: {} ({}). Olaydaki cihaz değil; işlem reddedilecek."
+msgstr "USB पोर्ट {} पर अब दूसरा उपकरण है: {} ({})। यह घटना वाला उपकरण नहीं है; कार्रवाई अस्वीकार होगी।"
+
+msgid "PID {} artık çalışmıyor."
+msgstr "PID {} अब नहीं चल रहा।"
+
+msgid "PID {} artık başka bir sürece ait ({}); olaydaki süreç sona ermiş. İşlem reddedilecek."
+msgstr "PID {} अब दूसरे प्रोसेस ({}) का है; घटना वाला प्रोसेस समाप्त हो चुका है। कार्रवाई अस्वीकार होगी।"
+
+msgid "{} (PID {}, kullanıcı {}) sonlandırılacak. Kaydedilmemiş işi varsa kaybolur; açtığı portlar ve bağlantılar kapanır."
+msgstr "{} (PID {}, उपयोगकर्ता {}) समाप्त होगा। न सहेजा गया काम खो जाएगा; उसके पोर्ट और कनेक्शन बंद होंगे।"
+
+msgid "Süreç sonlandırılsın mı?"
+msgstr "प्रोसेस समाप्त करें?"
+
+msgid "Dosya karantinaya alınsın mı?"
+msgstr "फ़ाइल क्वारंटीन करें?"
+
+msgid "{}\n\nDosya taşınır ve çalıştırılamaz hale gelir. Karantina sayfasından geri yükleyebilirsiniz."
+msgstr "{}\n\nफ़ाइल हटाई जाएगी और फिर नहीं चल सकेगी। उसे क्वारंटीन पृष्ठ से लौटा सकते हैं।"
+
+msgid "Cihaz devre dışı bırakılsın mı?"
+msgstr "उपकरण बंद करें?"
+
+msgid "hemen çalışmayı bırakır."
+msgstr "तुरंत काम करना बंद कर देगा।"
+
+msgid "Cihaz etkinleştirilsin mi?"
+msgstr "उपकरण चालू करें?"
+
+msgid "etkinleştirilecek. Klavye/fare gibi davranan tanımadığınız bir cihaz tuş vuruşu gönderebilir."
+msgstr "चालू होगा। कीबोर्ड/माउस जैसा व्यवहार करने वाला अनजान उपकरण कुंजियाँ भेज सकता है।"
+
+msgid "Emin misiniz?"
+msgstr "क्या आपको यक़ीन है?"
+
+msgid "USB {} hemen çalışmayı bırakır. Klavyeniz ya da farenizse bu cihazla geri alamazsınız."
+msgstr "USB {} तुरंत काम करना बंद कर देगा। अगर यह आपका कीबोर्ड या माउस है तो इससे वापस नहीं कर पाएँगे।"
+
+msgid "İzin kaldırılsın mı?"
+msgstr "अनुमति हटाएँ?"
+
+msgid "{} {}\n\nBundan sonra bu öğe için yeniden uyarı verilir."
+msgstr "{} {}\n\nअब से इस चीज़ पर फिर चेतावनी दी जाएगी।"
+
+msgid "Dosya geri yüklensin mi?"
+msgstr "फ़ाइल लौटाएँ?"
+
+msgid "{}\n\nYalnız güvendiğiniz dosyaları geri yükleyin; çalıştırma izni kaldırılmış olarak döner."
+msgstr "{}\n\nकेवल भरोसे की फ़ाइलें लौटाएँ; वह चलाने के अधिकार के बिना लौटती है।"
+
+msgid "Kalıcı olarak silinsin mi?"
+msgstr "हमेशा के लिए मिटाएँ?"
+
+msgid "{}\n\nBu işlem geri alınamaz."
+msgstr "{}\n\nइसे वापस नहीं किया जा सकता।"
+
+msgid "Sil"
+msgstr "मिटाएँ"
+
+msgid "Tanınmayan USB cihazları engellenecek."
+msgstr "अज्ञात USB उपकरण रोके जाएँगे।"
+
+msgid "Yeni USB cihazları için yalnız uyarılacak."
+msgstr "नए USB उपकरणों पर केवल चेतावनी दी जाएगी।"
+
+msgid "Geçici dizinlerden ve tehlikeli betiklerin çalıştırılması engellenecek."
+msgstr "अस्थायी फ़ोल्डरों से चलाना और ख़तरनाक स्क्रिप्ट चलाना रोका जाएगा।"
+
+msgid "Çalıştırmalar için yalnız uyarılacak."
+msgstr "चलाने पर केवल चेतावनी दी जाएगी।"
+
+msgid "Önemli olaylar yerel YZ ile açıklanacak."
+msgstr "महत्वपूर्ण घटनाएँ स्थानीय AI से समझाई जाएँगी।"
+
+msgid "YZ kapatılacak; yalnız kural motoru çalışacak."
+msgstr "AI बंद होगा; केवल नियम इंजन चलेगा।"
+
+msgid "Olaylar (süreç, dosya ve cihaz adları dahil) bu makinenin kayıtlı olduğu Uzak Yönetim sunucusuna gönderilecek ve orada saklanacak."
+msgstr "घटनाएँ (प्रोसेस, फ़ाइल और उपकरण के नाम सहित) उस दूरस्थ प्रबंधन सर्वर को भेजी और वहीं रखी जाएँगी जहाँ यह मशीन पंजीकृत है।"
+
+msgid "Kargu bağımsız çalışacak; olaylar artık sunucuya gönderilmeyecek."
+msgstr "Kargu स्वतंत्र रूप से काम करेगा; घटनाएँ अब सर्वर को नहीं भेजी जाएँगी।"
+
+msgid "Sunucu yöneticisi bu makinede süreci sonlandırabilecek, cihaz engelleyebilecek ve karantinaya alabilecek."
+msgstr "सर्वर व्यवस्थापक इस मशीन पर प्रोसेस समाप्त, उपकरण अवरुद्ध और क्वारंटीन कर सकेगा।"
+
+msgid "Sunucu yalnız izleyebilecek; eylem isteyemeyecek."
+msgstr "सर्वर केवल देख सकेगा; कार्रवाई नहीं माँग सकेगा।"
+
+msgid "Ayar değişecek."
+msgstr "सेटिंग बदलेगी।"
+
+msgid "Ayar değiştirilsin mi?"
+msgstr "सेटिंग बदलें?"
+
+msgid "{}\n\nKargu birkaç saniyeliğine yeniden başlar."
+msgstr "{}\n\nKargu कुछ सेकंड के लिए फिर से शुरू होगा।"
+
+msgid "Önerilen sertlik uygulansın mı?"
+msgstr "सुझाया गया सुदृढ़ीकरण लागू करें?"
+
+msgid "Çekirdek güvenlik ayarları (sysctl) şimdi değişir ve /etc/sysctl.d/99-kargu.conf ile kalıcı olur. Chromium/Firefox kum havuzunu bozan ayarlar profilde yoktur."
+msgstr "कर्नेल सुरक्षा सेटिंग (sysctl) अभी बदलेंगी और /etc/sysctl.d/99-kargu.conf से स्थायी रहेंगी। Chromium/Firefox का सैंडबॉक्स बिगाड़ने वाली सेटिंग प्रोफ़ाइल में नहीं हैं।"
+
+msgid "Uygula"
+msgstr "लागू करें"
+
+msgid "Kılavuz açılamadı ({}): {}"
+msgstr "पुस्तिका नहीं खुली ({}): {}"
+
+msgid "geçici bir dizinden (/tmp, /dev/shm, /var/tmp) çalışıyor; kötü amaçlı yazılımın tipik yeri"
+msgstr "अस्थायी फ़ोल्डर (/tmp, /dev/shm, /var/tmp) से चल रहा है; दुर्भावनापूर्ण सॉफ़्टवेयर की आम जगह"
+
+msgid "çalışan dosya diskten silinmiş; iz gizleme belirtisi"
+msgstr "चल रही फ़ाइल डिस्क से मिटाई जा चुकी है; निशान छिपाने का संकेत"
+
+msgid "İndirilenler dizininden geliyor"
+msgstr "डाउनलोड फ़ोल्डर से आया है"
+
+msgid "root yetkisiyle çalışıyor"
+msgstr "root अधिकार से चल रहा है"
+
+msgid "tüm ağ arayüzlerinde (0.0.0.0/::) dinliyor; ağdaki herkes ulaşabilir"
+msgstr "सभी नेटवर्क इंटरफ़ेस (0.0.0.0/::) पर सुन रहा है; नेटवर्क पर कोई भी पहुँच सकता है"
+
+msgid "genel internetteki bir adrese gidiyor"
+msgstr "सार्वजनिक इंटरनेट के पते पर जा रहा है"
+
+msgid "olağan dışı bir uzak porta bağlanıyor"
+msgstr "असामान्य दूरस्थ पोर्ट से जुड़ रहा है"
+
+msgid "bu süreç daha önce dış bağlantı kurmamıştı"
+msgstr "इस प्रक्रिया ने पहले बाहरी कनेक्शन नहीं बनाया था"
+
+msgid "bir kabuğun girdi/çıktısı doğrudan ağ soketine bağlı; ters kabuk belirtisi"
+msgstr "किसी शेल का इनपुट/आउटपुट सीधे नेटवर्क सॉकेट से जुड़ा है; रिवर्स शेल का संकेत"
+
+msgid "sürecin girdisi ve çıktısı doğrudan ağ soketine bağlı; uzaktan komut kanalı olabilir"
+msgstr "प्रक्रिया का इनपुट और आउटपुट सीधे नेटवर्क सॉकेट से जुड़े हैं; दूरस्थ कमांड चैनल हो सकता है"
+
+msgid "kabuk ya da betik yorumlayıcısı"
+msgstr "शेल या स्क्रिप्ट इंटरप्रेटर"
+
+msgid "internetten indirilen kod doğrudan kabuğa veriliyor (curl|sh)"
+msgstr "इंटरनेट से उतारा कोड सीधे शेल को दिया जा रहा है (curl|sh)"
+
+msgid "gizlenmiş (base64/hex) yük çözülüp çalıştırılıyor"
+msgstr "छिपा (base64/hex) पेलोड खोलकर चलाया जा रहा है"
+
+msgid "/dev/tcp ile ağ bağlantısı; ters kabuk kalıbı"
+msgstr "/dev/tcp से नेटवर्क कनेक्शन; रिवर्स शेल का ढाँचा"
+
+msgid "bilinen ters kabuk kalıbı (nc -e, socat exec, dup2+pty)"
+msgstr "ज्ञात रिवर्स शेल ढाँचा (nc -e, socat exec, dup2+pty)"
+
+msgid "içerik gizlenmiş/karartılmış"
+msgstr "सामग्री छिपाई/धुँधली की गई है"
+
+msgid "yetki yükseltme denemesi (setuid, sudoers, shadow)"
+msgstr "अधिकार बढ़ाने का प्रयास (setuid, sudoers, shadow)"
+
+msgid "kalıcılık kurmaya çalışıyor (cron, systemd, autostart, ssh anahtarı)"
+msgstr "स्थायी होने की कोशिश (cron, systemd, autostart, ssh कुंजी)"
+
+msgid "/etc/ld.so.preload'a dokunuyor; tüm süreçlere kod enjekte edilebilir"
+msgstr "/etc/ld.so.preload को छू रहा है; सभी प्रक्रियाओं में कोड डाला जा सकता है"
+
+msgid "LD_PRELOAD ile kitaplık enjeksiyonu"
+msgstr "LD_PRELOAD से लाइब्रेरी डालना"
+
+msgid "günlük/geçmiş silerek iz gizliyor"
+msgstr "लॉग/इतिहास मिटाकर निशान छिपा रहा है"
+
+msgid "güvenlik denetimlerini kapatmaya çalışıyor"
+msgstr "सुरक्षा नियंत्रण बंद करने की कोशिश कर रहा है"
+
+msgid "çekirdek modülü yüklüyor"
+msgstr "कर्नेल मॉड्यूल लोड कर रहा है"
+
+msgid "kripto para madencisi izleri"
+msgstr "क्रिप्टो माइनर के निशान"
+
+msgid "kurulum paketi/çalıştırılabilir paket"
+msgstr "इंस्टॉल पैकेज/चलने योग्य पैकेज"
+
+msgid "çalıştırma izni verilmiş"
+msgstr "चलाने की अनुमति दी गई"
+
+msgid "derlenmiş Linux ikilisi"
+msgstr "कंपाइल की गई Linux बाइनरी"
+
+msgid "uzantısı belge/resim gibi görünüyor ama içi çalıştırılabilir"
+msgstr "एक्सटेंशन दस्तावेज़/चित्र जैसा है पर भीतर चलने योग्य है"
+
+msgid "web tarayıcısı bir kabuk/indirici başlattı"
+msgstr "वेब ब्राउज़र ने शेल/डाउनलोडर चलाया"
+
+msgid "başka bir süreç tarayıcı profiline (parolalar, çerezler) erişiyor"
+msgstr "दूसरी प्रक्रिया ब्राउज़र प्रोफ़ाइल (पासवर्ड, कुकी) तक पहुँच रही है"
+
+msgid "tarayıcı eklenti dizini değişti"
+msgstr "ब्राउज़र का एक्सटेंशन फ़ोल्डर बदला"
+
+msgid "klavye/fare (HID) sınıfı; tuş vuruşu enjekte edebilir (BadUSB)"
+msgstr "कीबोर्ड/माउस (HID) वर्ग; कुंजी दबाव डाल सकता है (BadUSB)"
+
+msgid "aynı cihaz hem klavye hem depolama gibi davranıyor"
+msgstr "एक ही डिवाइस कीबोर्ड और स्टोरेज दोनों बन रहा है"
+
+msgid "yığın depolama cihazı"
+msgstr "मास स्टोरेज डिवाइस"
+
+msgid "yeni ağ adaptörü; trafik başka yoldan çıkabilir"
+msgstr "नया नेटवर्क एडॉप्टर; ट्रैफ़िक दूसरे रास्ते से निकल सकता है"
+
+msgid "Thunderbolt/PCI cihazı; doğrudan bellek erişimi (DMA) yapabilir"
+msgstr "Thunderbolt/PCI डिवाइस; सीधे मेमोरी तक पहुँच (DMA) सकता है"
+
+msgid "onaylı cihazlar listesinde değil"
+msgstr "स्वीकृत डिवाइसों की सूची में नहीं"
+
+msgid "politika gereği yetkisiz bırakıldı"
+msgstr "नीति के अनुसार अनधिकृत रखा गया"
+
+msgid "Kargu'nun kendisini hedefliyor"
+msgstr "Kargu को ही निशाना बना रहा है"
+
+msgid "bilinen bir hata ayıklayıcı"
+msgstr "ज्ञात डिबगर"
+
+msgid "yalnız kendi alt sürecini izliyor"
+msgstr "केवल अपनी उप-प्रक्रिया देख रहा है"
+
+msgid "başka bir kullanıcının sürecine dokunuyor"
+msgstr "दूसरे उपयोगकर्ता की प्रक्रिया को छू रहा है"
+
+msgid "sistem çözümleyicisini atlayarak DNS sorgusu"
+msgstr "सिस्टम रिज़ॉल्वर को छोड़कर DNS पूछताछ"
+
+msgid "giden trafik birden arttı"
+msgstr "बाहर जाता ट्रैफ़िक अचानक बढ़ा"
+
+msgid "güvenli bir ayar zayıflatıldı"
+msgstr "एक सुरक्षित सेटिंग कमज़ोर की गई"
+
+msgid "Kargu dosyaları değiştirildi"
+msgstr "Kargu की फ़ाइलें बदली गईं"
+
+msgid "izin listesinde"
+msgstr "अनुमति सूची में"
+
+msgid "gösterdiği yol gerçekte çalışan dosya değil; süreç kendi bağlama ad alanında başka bir dosyayı o yola bağlamış (kimlik gizleme)"
+msgstr "दिखाया गया पथ असल में चल रही फ़ाइल नहीं है; प्रक्रिया ने अपने माउंट नेमस्पेस में दूसरी फ़ाइल उस पथ पर जोड़ी है (पहचान छिपाना)"
+
+msgid "diske yazılmadan bellekten (memfd) çalıştırılıyor; dosyasız kötü amaçlı yazılım tekniği"
+msgstr "डिस्क पर लिखे बिना मेमोरी (memfd) से चल रहा है; फ़ाइल-रहित मैलवेयर की तकनीक"
+
+msgid "çekirdek olay kuyruğu taştı; bu sırada oluşan dosya/süreç olayları kaçırılmış olabilir"
+msgstr "कर्नेल घटना कतार भर गई; इस बीच की फ़ाइल/प्रक्रिया घटनाएँ छूट गई हो सकती हैं"
+
+msgid "bilinmeyen süreç"
+msgstr "अज्ञात प्रक्रिया"
+
+msgid "{}{} yeni bir port dinlemeye açtı: {}"
+msgstr "{}{} ने नए पोर्ट पर सुनना शुरू किया: {}"
+
+msgid "{}{} dışarıya bağlandı: {}"
+msgstr "{}{} बाहर जुड़ा: {}"
+
+msgid "Olası ters kabuk: {}{} → {}"
+msgstr "संभावित रिवर्स शेल: {}{} → {}"
+
+msgid "Giden trafik ani yükseldi: {} ({})"
+msgstr "बाहर जाता ट्रैफ़िक अचानक चढ़ा: {} ({})"
+
+msgid "tüm arayüzler"
+msgstr "सभी इंटरफ़ेस"
+
+msgid "{}{} sistem dışı bir DNS sunucusuna soruyor: {}"
+msgstr "{}{} सिस्टम से बाहर के DNS सर्वर से पूछ रहा है: {}"
+
+msgid "Yeni cihaz takıldı: {} ({})"
+msgstr "नया डिवाइस लगा: {} ({})"
+
+msgid "adsız cihaz"
+msgstr "बेनाम डिवाइस"
+
+msgid "Cihaz çıkarıldı: {}"
+msgstr "डिवाइस निकाला गया: {}"
+
+msgid "Şüpheli çalıştırma: {}{}"
+msgstr "संदिग्ध निष्पादन: {}{}"
+
+msgid "Çekirdek modülü yüklendi/yükleniyor: {}"
+msgstr "कर्नेल मॉड्यूल लोड हुआ/हो रहा है: {}"
+
+msgid "{} başka bir sürece bağlandı (ptrace): {}"
+msgstr "{} दूसरी प्रक्रिया से जुड़ा (ptrace): {}"
+
+msgid "bir süreç"
+msgstr "कोई प्रक्रिया"
+
+msgid "Kitaplık enjeksiyonu (LD_PRELOAD): {}{}"
+msgstr "लाइब्रेरी डालना (LD_PRELOAD): {}{}"
+
+msgid "Riskli dosya oluştu: {}"
+msgstr "जोखिम भरी फ़ाइल बनी: {}"
+
+msgid "Tarayıcı riski: {}"
+msgstr "ब्राउज़र जोखिम: {}"
+
+msgid "Çalıştırma engellendi: {}"
+msgstr "निष्पादन रोका गया: {}"
+
+msgid "Sistem sertliği zayıf: {}"
+msgstr "सिस्टम सुदृढ़ता कमज़ोर: {}"
+
+msgid "Süreci sonlandır (port kapanır)"
+msgstr "प्रक्रिया समाप्त करें (पोर्ट बंद होगा)"
+
+msgid "Süreci sonlandır (bağlantı kopar)"
+msgstr "प्रक्रिया समाप्त करें (कनेक्शन टूटेगा)"
+
+msgid "Tanıdık ve beklenen ise izin listesine ekle"
+msgstr "परिचित और अपेक्षित हो तो अनुमति सूची में जोड़ें"
+
+msgid "Süreci hemen sonlandır"
+msgstr "प्रक्रिया तुरंत समाप्त करें"
+
+msgid "Dosyayı karantinaya al"
+msgstr "फ़ाइल क्वारंटीन में डालें"
+
+msgid "Dosyayı karantinaya al (çalıştırılamaz hale gelir)"
+msgstr "फ़ाइल क्वारंटीन में डालें (नहीं चल सकेगी)"
+
+msgid "Güvendiğiniz bir dosyaysa izin ver"
+msgstr "भरोसे की फ़ाइल हो तो अनुमति दें"
+
+msgid "Cihazı tanıyorsanız etkinleştir"
+msgstr "डिवाइस पहचानते हों तो चालू करें"
+
+msgid "Cihazı devre dışı bırak"
+msgstr "डिवाइस बंद करें"
+
+msgid "Bu cihaza kalıcı olarak güven"
+msgstr "इस डिवाइस पर हमेशा भरोसा करें"
+
+msgid "Önerilen sertlik profilini uygula (kargu sertlestir)"
+msgstr "अनुशंसित सुदृढ़ता प्रोफ़ाइल लागू करें (kargu sertlestir)"
+
+msgid "`kargu portlar` ile en çok bağlantısı olan süreci bulun"
+msgstr "`kargu portlar` से सबसे अधिक कनेक्शन वाली प्रक्रिया खोजें"
+
+msgid "`modinfo` ile modülün kaynağını doğrulayın; tanımıyorsanız yeniden başlatın"
+msgstr "`modinfo` से मॉड्यूल का स्रोत जाँचें; न पहचानें तो पुनः आरंभ करें"
+
+msgid "Kargu dosyalarını paket sürümüyle karşılaştırın ({})"
+msgstr "Kargu की फ़ाइलें पैकेज संस्करण से मिलाएँ ({})"
+
+msgid "Süreç ağacını ve dosyanın kaynağını inceleyin"
+msgstr "प्रक्रिया वृक्ष और फ़ाइल का स्रोत जाँचें"
+
+msgid "Yeni dinlenen port saldırı yüzeyini büyütür; beklemediğiniz bir servisse arka kapı olabilir."
+msgstr "नया सुनता पोर्ट हमले की सतह बढ़ाता है; अनपेक्षित सेवा हो तो पिछला दरवाज़ा हो सकता है।"
+
+msgid "Daha önce görülmemiş bir dış bağlantı; veri sızdırma ya da komuta sunucusu olabilir."
+msgstr "पहले न देखा गया बाहरी कनेक्शन; डेटा चोरी या कमांड सर्वर हो सकता है।"
+
+msgid "Ani giden trafik büyük bir veri sızdırmasının belirtisi olabilir."
+msgstr "अचानक बाहर जाता ट्रैफ़िक बड़ी डेटा चोरी का संकेत हो सकता है।"
+
+msgid "Sistem çözümleyicisini atlayan DNS, DNS tüneli ya da filtre atlatma olabilir."
+msgstr "सिस्टम रिज़ॉल्वर को छोड़ने वाला DNS, DNS टनल या फ़िल्टर से बचाव हो सकता है।"
+
+msgid "Tanınmayan donanım kötü amaçlı (BadUSB, ağ adaptörü) olabilir."
+msgstr "अनजान हार्डवेयर दुर्भावनापूर्ण (BadUSB, नेटवर्क एडॉप्टर) हो सकता है।"
+
+msgid "Bilgi amaçlı."
+msgstr "केवल जानकारी के लिए।"
+
+msgid "Çekirdek modülleri tam yetkiyle çalışır; rootkit'ler bu yolla yüklenir."
+msgstr "कर्नेल मॉड्यूल पूरे अधिकार से चलते हैं; rootkit इसी तरह लोड होते हैं।"
+
+msgid "ptrace ile başka sürecin belleği okunup kod enjekte edilebilir."
+msgstr "ptrace से दूसरी प्रक्रिया की मेमोरी पढ़ी और उसमें कोड डाला जा सकता है।"
+
+msgid "LD_PRELOAD ile programlara gizlice kod yüklenebilir."
+msgstr "LD_PRELOAD से प्रोग्रामों में चुपके से कोड लोड हो सकता है।"
+
+msgid "Önerilen çekirdek güvenlik ayarlarından sapma istismarı kolaylaştırır."
+msgstr "अनुशंसित कर्नेल सुरक्षा सेटिंग से हटना शोषण आसान करता है।"
+
+msgid "Kargu'nun kendi durum bildirimi."
+msgstr "Kargu की अपनी स्थिति सूचना।"
+
+msgid "Bu davranış bilinen saldırı tekniklerine benziyor."
+msgstr "यह व्यवहार ज्ञात हमला तकनीकों जैसा है।"
+
+msgid "çekirdek adreslerini gizler (KASLR atlatmayı zorlaştırır)"
+msgstr "कर्नेल पते छिपाता है (KASLR से बचना कठिन करता है)"
+
+msgid "dmesg'i yalnız root okur"
+msgstr "dmesg केवल root पढ़ सकता है"
+
+msgid "ayrıcalıksız eBPF kapalı (çok sayıda çekirdek açığının giriş yolu)"
+msgstr "बिना अधिकार eBPF बंद (कई कर्नेल खामियों का प्रवेश द्वार)"
+
+msgid "BPF JIT sertleştirme (JIT spraying)"
+msgstr "BPF JIT सुदृढ़ीकरण (JIT spraying)"
+
+msgid "süreçler yalnız kendi çocuklarını ptrace edebilir"
+msgstr "प्रक्रियाएँ केवल अपनी उप-प्रक्रियाओं पर ptrace कर सकती हैं"
+
+msgid "perf olaylarını ayrıcalıksızlara kapatır"
+msgstr "perf घटनाएँ बिना अधिकार वालों के लिए बंद करता है"
+
+msgid "çalışırken başka çekirdek yüklenemez (yeniden başlatana dek geri alınamaz)"
+msgstr "चलते समय दूसरा कर्नेल लोड नहीं हो सकता (पुनः आरंभ तक वापस नहीं होता)"
+
+msgid "tty hat disiplini modüllerinin otomatik yüklenmesini kapatır"
+msgstr "tty लाइन डिसिप्लिन मॉड्यूल का स्वतः लोड होना बंद करता है"
+
+msgid "yapışkan dizinlerde sembolik bağ saldırılarına karşı"
+msgstr "स्टिकी फ़ोल्डरों में सिंबॉलिक लिंक हमलों के विरुद्ध"
+
+msgid "sabit bağ saldırılarına karşı"
+msgstr "हार्ड लिंक हमलों के विरुद्ध"
+
+msgid "/tmp FIFO saldırılarına karşı"
+msgstr "/tmp FIFO हमलों के विरुद्ध"
+
+msgid "/tmp dosya ele geçirme saldırılarına karşı"
+msgstr "/tmp फ़ाइल हथियाने के हमलों के विरुद्ध"
+
+msgid "setuid programlar bellek dökümü bırakmaz"
+msgstr "setuid प्रोग्राम मेमोरी डंप नहीं छोड़ते"
+
+msgid "SYN taşkınına karşı"
+msgstr "SYN बाढ़ के विरुद्ध"
+
+msgid "sahte kaynak adresli paketleri düşürür"
+msgstr "नकली स्रोत पते वाले पैकेट गिराता है"
+
+msgid "ICMP yönlendirmeleriyle trafik saptırmaya karşı"
+msgstr "ICMP रीडायरेक्ट से ट्रैफ़िक मोड़ने के विरुद्ध"
+
+msgid "ICMP yönlendirmeleri (yeni arayüzler)"
+msgstr "ICMP रीडायरेक्ट (नए इंटरफ़ेस)"
+
+msgid "IPv6 ICMP yönlendirmeleri"
+msgstr "IPv6 ICMP रीडायरेक्ट"
+
+msgid "yönlendirici değilse ICMP yönlendirmesi göndermez"
+msgstr "राउटर न हो तो ICMP रीडायरेक्ट नहीं भेजता"
+
+msgid "kaynak yönlendirmeli paketleri reddeder"
+msgstr "सोर्स-रूटेड पैकेट अस्वीकार करता है"
+
+msgid "smurf saldırılarına karşı"
+msgstr "smurf हमलों के विरुद्ध"
+
+msgid "olanaksız adresli paketleri günlüğe yazar"
+msgstr "असंभव पते वाले पैकेट लॉग करता है"
+
+msgid "{} sertlik ayarı önerilenin altında"
+msgstr "{} सुदृढ़ता सेटिंग अनुशंसित से नीचे"
+
+msgid "Çekirdek modülü yüklendi: {}"
+msgstr "कर्नेल मॉड्यूल लोड हुआ: {}"
+
+msgid "Kargu dosyası değişti: {}"
+msgstr "Kargu की फ़ाइल बदली: {}"
+
+msgid "Süreç izleme başlatılamadı: {}"
+msgstr "प्रक्रिया निगरानी शुरू नहीं हो सकी: {}"
+
+msgid "Süreç olayları taştı; çalışan süreçler yeniden taranıyor"
+msgstr "प्रक्रिया घटनाएँ भर गईं; चल रही प्रक्रियाएँ फिर जाँची जा रही हैं"
+
+msgid "dinamik bağlayıcıyla"
+msgstr "डायनेमिक लिंकर से"
+
+msgid "{} — {} çalıştırma durduruldu"
+msgstr "{} — {} का निष्पादन रोका गया"
+
+msgid "{} çalıştırıldı"
+msgstr "{} चलाया गया"
+
+msgid "{} (dönemsel taramada bulundu)"
+msgstr "{} (नियमित जाँच में मिला)"
+
+msgid "izleme sınırına ulaşıldı"
+msgstr "निगरानी सीमा पूरी हुई"
+
+msgid "çekirdek inotify sınırı (fs.inotify.max_user_watches) doldu"
+msgstr "कर्नेल की inotify सीमा (fs.inotify.max_user_watches) भर गई"
+
+msgid "Bazı dizinler izlenemiyor: {}"
+msgstr "कुछ फ़ोल्डरों की निगरानी नहीं हो सकती: {}"
+
+msgid "İndirilenler"
+msgstr "डाउनलोड"
+
+msgid "Dosya izleme başlatılamadı"
+msgstr "फ़ाइल निगरानी शुरू नहीं हो सकी"
+
+msgid "Dosya olayları taştı; izlenen dizinler yeniden taranıyor"
+msgstr "फ़ाइल घटनाएँ भर गईं; निगरानी वाले फ़ोल्डर फिर जाँचे जा रहे हैं"
+
+msgid "İzlenen dizin kayboldu: {} (yeniden oluşursa izlenir)"
+msgstr "निगरानी वाला फ़ोल्डर ग़ायब हुआ: {} (फिर बनने पर निगरानी होगी)"
+
+msgid "/etc/ld.so.preload değişti"
+msgstr "/etc/ld.so.preload बदला"
+
+msgid "tarayıcı"
+msgstr "ब्राउज़र"
+
+msgid "{} eklentisi {}: {}"
+msgstr "{} एक्सटेंशन {}: {}"
+
+msgid "{} oluştu"
+msgstr "{} बना"
+
+msgid "adsız USB cihazı"
+msgstr "बेनाम USB डिवाइस"
+
+msgid "ses"
+msgstr "ध्वनि"
+
+msgid "iletişim (CDC)"
+msgstr "संचार (CDC)"
+
+msgid "HID (klavye/fare)"
+msgstr "HID (कीबोर्ड/माउस)"
+
+msgid "görüntü"
+msgstr "चित्र"
+
+msgid "yazıcı"
+msgstr "प्रिंटर"
+
+msgid "yığın depolama"
+msgstr "मास स्टोरेज"
+
+msgid "akıllı kart"
+msgstr "स्मार्ट कार्ड"
+
+msgid "video"
+msgstr "वीडियो"
+
+msgid "kablosuz denetleyici"
+msgstr "वायरलेस कंट्रोलर"
+
+msgid "çok amaçlı"
+msgstr "बहुउद्देशीय"
+
+msgid "uygulamaya özel"
+msgstr "ऐप-विशिष्ट"
+
+msgid "üreticiye özel"
+msgstr "निर्माता-विशिष्ट"
+
+msgid "diğer"
+msgstr "अन्य"
+
+msgid "Cihaz izleme başlatılamadı: {}"
+msgstr "डिवाइस निगरानी शुरू नहीं हो सकी: {}"
+
+msgid "{} (Kargu başlamadan önce takılmış)"
+msgstr "{} (Kargu शुरू होने से पहले लगा हुआ)"
+
+msgid "{} çıkarıldı"
+msgstr "{} निकाला गया"
+
+msgid "USB cihazı"
+msgstr "USB डिवाइस"
+
+msgid "Yeni ağ arayüzü: {}"
+msgstr "नया नेटवर्क इंटरफ़ेस: {}"
+
+msgid "ağ arayüzü {}"
+msgstr "नेटवर्क इंटरफ़ेस {}"
+
+msgid "Yeni {} cihazı"
+msgstr "नया डिवाइस: {}"
+
+msgid "{} takıldı"
+msgstr "{} लगाया गया"
+
+msgid "ilk açılışta takılı: {}"
+msgstr "पहली शुरुआत पर लगा हुआ: {}"
+
+msgid "engelle politikasına geçerken takılı: {}"
+msgstr "रोकने की नीति पर जाते समय लगा हुआ: {}"
+
+msgid "{} {} portunu dinlemeye açtı"
+msgstr "{} ने पोर्ट {} पर सुनना शुरू किया"
+
+msgid "{} girdi/çıktısı {} adresine bağlı"
+msgstr "{} का इनपुट/आउटपुट {} से जुड़ा है"
+
+msgid "{} doğrudan {} DNS sunucusuna soruyor"
+msgstr "{} सीधे DNS सर्वर {} से पूछ रहा है"
+
+msgid "Giden trafik {} (ortalama {})"
+msgstr "बाहर जाता ट्रैफ़िक {} (औसत {})"
+
+msgid "Çalıştırma denetimi başlatılamadı (engelle politikası etkisiz): {}"
+msgstr "निष्पादन नियंत्रण शुरू नहीं हो सका (रोकने की नीति निष्प्रभावी): {}"
+
+msgid "Çalıştırma denetimi hiçbir dosya sistemine kurulamadı"
+msgstr "निष्पादन नियंत्रण किसी फ़ाइल सिस्टम पर नहीं लग सका"
+
+msgid "Çalıştırma denetimi {} dosya sisteminde etkin ({} süperblok, {} bağlama işareti)"
+msgstr "निष्पादन नियंत्रण {} फ़ाइल सिस्टम पर सक्रिय ({} सुपरब्लॉक, {} माउंट चिह्न)"
+
+msgid "Çalıştırma denetimi şu yerlerde yalnız Kargu'nun kendi bağlama ad alanında etkili olabilir: {}"
+msgstr "इन जगहों पर निष्पादन नियंत्रण शायद केवल Kargu के अपने माउंट नेमस्पेस में असर करे: {}"
+
+msgid "{} çalıştırılması engellendi"
+msgstr "{} का निष्पादन रोका गया"
+
+msgid "izin listesine eklendi: {}"
+msgstr "अनुमति सूची में जोड़ा गया: {}"
+
+msgid "sysctl uygulamak için: sudo kargu sertlestir"
+msgstr "sysctl लागू करने के लिए: sudo kargu sertlestir"
+
+msgid "'incele' elle yapılır"
+msgstr "'incele' हाथ से किया जाता है"
+
+msgid "başlangıç sayı olmalı"
+msgstr "शुरुआत संख्या होनी चाहिए"
+
+msgid "pid sayı olmalı"
+msgstr "pid संख्या होनी चाहिए"
+
+msgid "bu süreç sonlandırılamaz"
+msgstr "यह प्रक्रिया समाप्त नहीं की जा सकती"
+
+msgid "süreç yok"
+msgstr "प्रक्रिया नहीं है"
+
+msgid "süreç değişmiş: PID artık başka bir sürece ait; sonlandırılmadı"
+msgstr "प्रक्रिया बदल गई: PID अब दूसरी प्रक्रिया का है; समाप्त नहीं की गई"
+
+msgid "systemd sonlandırılamaz"
+msgstr "systemd समाप्त नहीं किया जा सकता"
+
+msgid "{} (PID {}) sonlandırıldı"
+msgstr "{} (PID {}) समाप्त किया गया"
+
+msgid "{} (PID {}) zorla sonlandırıldı (SIGKILL)"
+msgstr "{} (PID {}) ज़बरन समाप्त किया गया (SIGKILL)"
+
+msgid "geçersiz USB veri yolu kimliği"
+msgstr "अमान्य USB बस पहचान"
+
+msgid "bu portta USB cihazı yok"
+msgstr "इस पोर्ट पर USB डिवाइस नहीं है"
+
+msgid "{} portundaki cihaz değişmiş ({}, {}); olaydaki cihaz değil, işlem yapılmadı"
+msgstr "पोर्ट {} का डिवाइस बदल गया ({}, {}); घटना वाला डिवाइस नहीं है, कुछ नहीं किया गया"
+
+msgid "etkinleştirildi"
+msgstr "चालू किया गया"
+
+msgid "devre dışı bırakıldı"
+msgstr "बंद किया गया"
+
+msgid "yalnız /tmp, /var/tmp, /dev/shm, /run/user, /run/lock ve /home altındaki dosyalar karantinaya alınır (mutlak, '..' içermeyen yol)"
+msgstr "केवल /tmp, /var/tmp, /dev/shm, /run/user, /run/lock और /home की फ़ाइलें क्वारंटीन होती हैं (पूर्ण पथ, '..' के बिना)"
+
+msgid "dosyanın birden çok sabit bağı var; elle inceleyin"
+msgstr "फ़ाइल के एक से अधिक हार्ड लिंक हैं; हाथ से जाँचें"
+
+msgid "dosya işlem sırasında değişti; karantina iptal edildi"
+msgstr "काम के दौरान फ़ाइल बदल गई; क्वारंटीन रद्द"
+
+msgid "{} silinemedi: {}"
+msgstr "{} नहीं हटाया जा सका: {}"
+
+msgid "yüksek"
+msgstr "उच्च"
+
+msgid "yetki yok: '{}' grubuna katılın"
+msgstr "अनुमति नहीं: '{}' समूह में शामिल हों"
+
+msgid "geçersiz JSON"
+msgstr "अमान्य JSON"
+
+msgid "#{} son {} olay arasında yok"
+msgstr "#{} पिछली {} घटनाओं में नहीं है"
+
+msgid "bu işlem için root ya da '{}' grubu gerekli"
+msgstr "इसके लिए root या '{}' समूह चाहिए"
+
+msgid "{} ayar uygulandı, /etc/sysctl.d/99-kargu.conf yazıldı"
+msgstr "{} सेटिंग लागू हुईं, /etc/sysctl.d/99-kargu.conf लिखी गई"
+
+msgid "YZ kapalı (yz_etkin = hayir)"
+msgstr "AI बंद है (yz_etkin = hayir)"
+
+msgid "#{} bulunamadı"
+msgstr "#{} नहीं मिला"
+
+msgid "#{} YZ'ye soruldu; yanıt olay akışında güncelleme olarak gelir"
+msgstr "#{} के बारे में AI से पूछा गया; उत्तर घटना धारा में अपडेट के रूप में आएगा"
+
+msgid "analiz hattı hazır değil"
+msgstr "विश्लेषण श्रृंखला तैयार नहीं"
+
+msgid "{} = {} kaydedildi; Kargu yeniden başlıyor"
+msgstr "{} = {} सहेजा गया; Kargu फिर शुरू हो रहा है"
+
+msgid "uzak_abone yalnız root (Uzak Yönetim ajanı) içindir"
+msgstr "uzak_abone केवल root (दूरस्थ प्रबंधन एजेंट) के लिए है"
+
+msgid "Kargu bağımsız çalışıyor (calisma_kipi = bagimsiz); olaylar makineden çıkmaz"
+msgstr "Kargu स्वतंत्र चल रहा है (calisma_kipi = bagimsiz); घटनाएँ मशीन से बाहर नहीं जातीं"
+
+msgid "merkeze olay akışı başladı"
+msgstr "केंद्र को घटना धारा शुरू हुई"
+
+msgid "olay akışı başladı"
+msgstr "घटना धारा शुरू हुई"
+
+msgid "eylem için root ya da '{}' grubu gerekli"
+msgstr "कार्रवाई के लिए root या '{}' समूह चाहिए"
+
+msgid "bilinmeyen eylem"
+msgstr "अज्ञात कार्रवाई"
+
+msgid "Kargu bağımsız çalışıyor; sunucu eylem isteyemez"
+msgstr "Kargu स्वतंत्र चल रहा है; सर्वर कार्रवाई नहीं माँग सकता"
+
+msgid "bu makinenin yerel ayarı (uzak_eylem = {}) sunucunun '{}' istemesine izin vermiyor"
+msgstr "इस मशीन की स्थानीय सेटिंग (uzak_eylem = {}) सर्वर को '{}' माँगने नहीं देती"
+
+msgid "'{}' grubundasınız ama soket erişimi reddedildi; soket izinlerini denetleyin."
+msgstr "आप '{}' समूह में हैं पर सॉकेट तक पहुँच अस्वीकृत हुई; सॉकेट अनुमतियाँ जाँचें।"
+
+msgid "'{}' grubuna eklendiniz ama bu oturum eklemeden önce açıldı. Oturumu kapatıp yeniden açın."
+msgstr "आपको '{}' समूह में जोड़ा गया पर यह सत्र उससे पहले खुला था। लॉगआउट करके फिर लॉगिन करें।"
+
+msgid "'{}' grubunda değilsiniz: sudo gpasswd -a {} {}, ardından oturumu kapatıp açın."
+msgstr "आप '{}' समूह में नहीं हैं: sudo gpasswd -a {} {}, फिर लॉगआउट करके दोबारा लॉगिन करें।"
+
+msgid "erişim reddedildi — {}"
+msgstr "पहुँच अस्वीकृत — {}"
+
+msgid "{}: {} — kargud çalışmıyor olabilir (sudo systemctl status kargud)"
+msgstr "{}: {} — शायद kargud नहीं चल रहा (sudo systemctl status kargud)"
+
+msgid "yanıt: {}"
+msgstr "उत्तर: {}"
+
+msgid "izin listesinde yok: {} {}"
+msgstr "अनुमति सूची में नहीं: {} {}"
+
+msgid "izin listesinden çıkarıldı: {} {}"
+msgstr "अनुमति सूची से हटाया गया: {} {}"
+
+msgid "geçersiz ad"
+msgstr "अमान्य नाम"
+
+msgid "kaynak yolu kaydı yok"
+msgstr "मूल पथ का रिकॉर्ड नहीं"
+
+msgid "kaynak yolu izinli alanda değil"
+msgstr "मूल पथ अनुमत क्षेत्र में नहीं है"
+
+msgid "{} zaten var; önce onu taşıyın"
+msgstr "{} पहले से है; पहले उसे हटाकर रखें"
+
+msgid "geri yüklendi (çalıştırma izni kaldırıldı): {}"
+msgstr "लौटाया गया (चलाने की अनुमति हटाई गई): {}"
+
+msgid "kalıcı olarak silindi: {}"
+msgstr "स्थायी रूप से हटाया गया: {}"
+
+msgid "'{}' panelden değiştirilemez"
+msgstr "'{}' पैनल से नहीं बदला जा सकता"
+
+msgid "geçersiz değer"
+msgstr "अमान्य मान"
+
+msgid "KURULU"
+msgstr "स्थापित"
+
+msgid "SYN_GÖNDERİLDİ"
+msgstr "SYN_भेजा"
+
+msgid "DİNLİYOR"
+msgstr "सुन रहा है"
+
+msgid "AÇIK"
+msgstr "खुला"
+
+msgid "BAĞLI"
+msgstr "बँधा"
+
+msgid "DİĞER"
+msgstr "अन्य"
+
+msgid "devre açık (YZ geçici olarak atlanıyor)"
+msgstr "सर्किट खुला है (AI कुछ समय के लिए छोड़ा जा रहा है)"
+
+msgid "bağlanılamadı: {}"
+msgstr "नहीं जुड़ सका: {}"
+
+msgid "zaman aşımı"
+msgstr "समय समाप्त"
+
+msgid "geçersiz yanıt: {}"
+msgstr "अमान्य उत्तर: {}"
+
+msgid "adres çözülemedi"
+msgstr "पता नहीं मिल सका"
+
+msgid "{} adresindeki dinleyici beklenen YZ servisine ait değil (sahip uid {})"
+msgstr "{} पर चल रही सेवा अपेक्षित AI सेवा नहीं है (स्वामी uid {})"
+
+msgid "yanıt çok büyük"
+msgstr "उत्तर बहुत बड़ा है"
+
+msgid "HTTP başlığı eksik"
+msgstr "HTTP हेडर नहीं है"
+
+msgid "durum satırı"
+msgstr "स्थिति पंक्ति"
+
+msgid "içerik JSON değil: {}"
+msgstr "सामग्री JSON नहीं है: {}"
+
+msgid "{} (YZ notu, daha düşük risk gördü: {})"
+msgstr "{} (AI टिप्पणी, जोखिम कम माना: {})"
+
+msgid "KRİTİK"
+msgstr "गंभीर"
+
+msgid "YÜKSEK"
+msgstr "उच्च"
+
+msgid "ORTA"
+msgstr "मध्यम"
+
+msgid "DÜŞÜK"
+msgstr "निम्न"
+
+msgid "BİLGİ"
+msgstr "जानकारी"
+
+msgid "Koruma Kalkanı"
+msgstr "सुरक्षा कवच"
+
+msgid "Tehditler, ağ, cihazlar ve yapay zekâ açıklamaları"
+msgstr "ख़तरे, नेटवर्क, उपकरण और AI व्याख्याएँ"

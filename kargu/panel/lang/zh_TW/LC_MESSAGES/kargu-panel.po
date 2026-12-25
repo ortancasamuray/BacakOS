@@ -1,0 +1,1341 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: zh_TW\n"
+
+msgid "YZ"
+msgstr "AI"
+
+msgid "Kargu"
+msgstr "Kargu"
+
+msgid "Kargu servisine bağlanılıyor…"
+msgstr "正在連線至 Kargu 服務…"
+
+msgid "Onayla"
+msgstr "確認"
+
+msgid "Genel bakış"
+msgstr "總覽"
+
+msgid "Olaylar"
+msgstr "事件"
+
+msgid "Ağ"
+msgstr "網路"
+
+msgid "Cihazlar"
+msgstr "裝置"
+
+msgid "İzinler"
+msgstr "權限"
+
+msgid "Karantina"
+msgstr "隔離區"
+
+msgid "Ayarlar"
+msgstr "設定"
+
+msgid "Hakkında"
+msgstr "關於"
+
+msgid "Güvende"
+msgstr "安全"
+
+msgid "Dikkat"
+msgstr "注意"
+
+msgid "Tehdit"
+msgstr "威脅"
+
+msgid "Bağlantı yok"
+msgstr "無連線"
+
+msgid "Yönetici yetkisi"
+msgstr "管理員權限"
+
+msgid "Yalnız izleme yetkisi"
+msgstr "僅檢視權限"
+
+msgid "Servis bağlantısı yok"
+msgstr "未連線至服務"
+
+msgid "Olayları incele"
+msgstr "檢視事件"
+
+msgid "SON 24 SAAT"
+msgstr "最近 24 小時"
+
+msgid "Kritik"
+msgstr "嚴重"
+
+msgid "Yüksek"
+msgstr "高"
+
+msgid "Orta"
+msgstr "中"
+
+msgid "Birleştirilen tekrar"
+msgstr "已合併的重複"
+
+msgid "MERKEZÎ YÖNETİM"
+msgstr "集中管理"
+
+msgid "Olayları Uzak Yönetim sunucusuna gönder"
+msgstr "將事件傳送到遠端管理伺服器"
+
+msgid "Sunucu koruyucu eylem yapabilsin"
+msgstr "允許伺服器執行保護動作"
+
+msgid "Açıkken sunucu yöneticisi bu makinede süreci sonlandırabilir, USB cihazını engelleyebilir ve dosyayı karantinaya alabilir. İzin veren eylemler (cihaza izin, izin listesi) yalnız kargu.conf'ta 'uzak_eylem = hepsi' ile açılır."
+msgstr "開啟後，伺服器管理員可在本機結束處理程序、封鎖 USB 裝置並隔離檔案。授予權限的動作（允許裝置、允許清單）只有在 kargu.conf 中設定 'uzak_eylem = hepsi' 才會開啟。"
+
+msgid "YAPAY ZEKÂ"
+msgstr "人工智慧"
+
+msgid "SİSTEM SERTLİĞİ"
+msgstr "系統強化"
+
+msgid "önerilen çekirdek ayarı uygun"
+msgstr "項建議核心設定已就緒"
+
+msgid "Sertleştir"
+msgstr "強化"
+
+msgid "Ayrıntı"
+msgstr "詳細資訊"
+
+msgid "SON ÖNEMLİ OLAYLAR"
+msgstr "最近的重要事件"
+
+msgid "Yüksek ya da kritik önemde olay yok."
+msgstr "沒有高或嚴重等級的事件。"
+
+msgid "Ara: süreç, dosya, IP…"
+msgstr "搜尋：處理程序、檔案、IP…"
+
+msgid "Tümü"
+msgstr "全部"
+
+msgid "Önemli"
+msgstr "重要"
+
+msgid "Cihaz"
+msgstr "裝置"
+
+msgid "Süreç"
+msgstr "程序"
+
+msgid "Dosya"
+msgstr "檔案"
+
+msgid "Sistem"
+msgstr "系統"
+
+msgid "Bu süzgeçte olay yok."
+msgstr "沒有符合此篩選的事件。"
+
+msgid "← Liste"
+msgstr "← 清單"
+
+msgid "NE OLDU?"
+msgstr "發生了什麼？"
+
+msgid "NEDEN ÖNEMLİ?"
+msgstr "為什麼重要？"
+
+msgid "NE YAPABİLİRSİNİZ?"
+msgstr "您可以做什麼？"
+
+msgid "Eylemler için yönetici ('{}') grubunda olmanız gerekir."
+msgstr "執行動作需要屬於管理員（'{}'）群組。"
+
+msgid "YZ'ye yeniden sor"
+msgstr "再次詢問 AI"
+
+msgid "YZ'ye sor"
+msgstr "詢問 AI"
+
+msgid "TEKNİK AYRINTI"
+msgstr "技術細節"
+
+msgid "Açık portlar ve bağlantılar"
+msgstr "開放連接埠和連線"
+
+msgid "Bağlantılar"
+msgstr "連線"
+
+msgid "Ara: port, süreç…"
+msgstr "搜尋：連接埠、處理程序…"
+
+msgid "PROTO"
+msgstr "PROTO"
+
+msgid "YEREL"
+msgstr "本機"
+
+msgid "UZAK"
+msgstr "遠端"
+
+msgid "SÜREÇ"
+msgstr "處理程序"
+
+msgid "KULLANICI"
+msgstr "使用者"
+
+msgid "  (PID {})"
+msgstr "  (PID {})"
+
+msgid "Sonlandır"
+msgstr "結束"
+
+msgid "USB cihazları"
+msgstr "USB 裝置"
+
+msgid "Politika: izin listesinde olmayan yeni cihazlar engellenir."
+msgstr "政策：不在允許清單中的新裝置會被封鎖。"
+
+msgid "Politika: yeni cihazlar için uyarılır, engellenmez. Ayarlar'dan değiştirebilirsiniz."
+msgstr "政策：對新裝置只警告，不封鎖。可在設定中變更。"
+
+msgid "Takılı USB cihazı yok."
+msgstr "沒有連接 USB 裝置。"
+
+msgid "Engelli"
+msgstr "已封鎖"
+
+msgid "Güvenilir"
+msgstr "受信任"
+
+msgid "Tanınmıyor"
+msgstr "未知"
+
+msgid "{} · veri yolu {} · {}"
+msgstr "{} · 匯流排 {} · {}"
+
+msgid "Güven"
+msgstr "信任"
+
+msgid "Etkinleştir"
+msgstr "啟用"
+
+msgid "Engelle"
+msgstr "阻止"
+
+msgid "İzin listesi"
+msgstr "允許清單"
+
+msgid "Buradaki cihaz, süreç, port ve dosyalar için uyarı verilmez; engelle politikasında izin verilir."
+msgstr "對此處的裝置、處理程序、連接埠和檔案不發出警告；封鎖政策也會放行。"
+
+msgid "vid:pid:seri  (ör. 046d:c52b:*)"
+msgstr "vid:pid:序號  （例如 046d:c52b:*）"
+
+msgid "sha256 özeti (64 karakter)"
+msgstr "sha256 摘要（64 個字元）"
+
+msgid "Ekle"
+msgstr "新增"
+
+msgid "Kaldır"
+msgstr "移除"
+
+msgid "Karantinadaki dosyalar çalıştırılamaz ve okunamaz. Geri yüklenen dosyanın çalıştırma izni kaldırılır."
+msgstr "隔離的檔案無法執行或讀取。還原的檔案會失去執行權限。"
+
+msgid "Karantina boş."
+msgstr "隔離區是空的。"
+
+msgid "Geri yükle"
+msgstr "還原"
+
+msgid "Kalıcı sil"
+msgstr "永久刪除"
+
+msgid "Ayarları değiştirmek için yönetici ('{}') grubunda olmanız gerekir."
+msgstr "變更設定需要屬於管理員（'{}'）群組。"
+
+msgid "KORUMA POLİTİKASI"
+msgstr "防護政策"
+
+msgid "Tanınmayan USB cihazlarını engelle"
+msgstr "封鎖未知 USB 裝置"
+
+msgid "Açıkken izin listesinde olmayan yeni cihaz (klavye taklidi yapan BadUSB dahil) yetkisiz kalır; Cihazlar sayfasından etkinleştirebilirsiniz."
+msgstr "開啟後，不在允許清單中的新裝置（包括偽裝成鍵盤的 BadUSB）將保持未授權；可在「裝置」頁面啟用。"
+
+msgid "Geçici dizinlerden çalıştırmayı engelle"
+msgstr "封鎖從暫存資料夾執行"
+
+msgid "/tmp, /dev/shm ve İndirilenler'deki programlar ile ters kabuk / curl|sh içeren betikler çalıştırılamaz. Güvendiğiniz dosyaya izin listesinden izin verin."
+msgstr "/tmp、/dev/shm 和「下載」中的程式以及含反向 shell / curl|sh 的指令稿無法執行。請在允許清單中放行您信任的檔案。"
+
+msgid "Olayları yerel YZ ile açıkla (Ollama)"
+msgstr "用本機 AI 解釋事件（Ollama）"
+
+msgid "Model"
+msgstr "模型"
+
+msgid "Kaydet"
+msgstr "儲存"
+
+msgid "YZ yanıt vermezse ya da süre dolarsa kural motoru kesintisiz çalışır. Telemetri bu makineden çıkmaz."
+msgstr "AI 無回應或逾時時，規則引擎會不間斷運作。遙測資料不會離開本機。"
+
+msgid "{} / {} ayar uygun"
+msgstr "{} / {} 項設定已就緒"
+
+msgid "Önerilen profili uygula"
+msgstr "套用建議設定檔"
+
+msgid "GÖRÜNÜM"
+msgstr "外觀"
+
+msgid "Koyu mod (tüm masaüstü)"
+msgstr "深色模式（整個桌面）"
+
+msgid "Dil"
+msgstr "語言"
+
+msgid "Değiştir"
+msgstr "更改"
+
+msgid "Koruma kalkanı · saldırı tespit sistemi (HIDS)"
+msgstr "防護盾 · 入侵偵測系統（HIDS）"
+
+msgid "SÜRÜM"
+msgstr "版本"
+
+msgid "Panel"
+msgstr "面板"
+
+msgid "Servis (kargud)"
+msgstr "服務（kargud）"
+
+msgid "bağlantı yok"
+msgstr "無連線"
+
+msgid "Çalışma kipi"
+msgstr "運作模式"
+
+msgid "Yapay zekâ"
+msgstr "人工智慧"
+
+msgid "açık · {}"
+msgstr "開啟 · {}"
+
+msgid "kapalı (kural motoru)"
+msgstr "關閉（規則引擎）"
+
+msgid "NE YAPAR"
+msgstr "功能"
+
+msgid "Kargu bu bilgisayarı sürekli izler ve şüpheli davranışları anında bildirir:"
+msgstr "Kargu 持續監視這台電腦，並立即回報可疑行為："
+
+msgid "Geçici dizinlerden çalıştırılan programlar, curl | sh ve ters kabuk girişimleri"
+msgstr "從暫存資料夾執行的程式、curl | sh 和反向 shell 嘗試"
+
+msgid "ptrace ile süreç enjeksiyonu, LD_PRELOAD ve çekirdek modülü yükleme"
+msgstr "透過 ptrace 注入處理程序、LD_PRELOAD 和載入核心模組"
+
+msgid "Yeni dinleyen portlar, yeni dış bağlantılar ve ani trafik sıçramaları"
+msgstr "新的監聽連接埠、新的外部連線和突然的流量激增"
+
+msgid "Takılan USB cihazları (BadUSB dahil) ve izin listesi"
+msgstr "已連接的 USB 裝置（包括 BadUSB）和允許清單"
+
+msgid "Çekirdek güvenlik (sysctl) ayarlarındaki zayıflıklar"
+msgstr "核心安全（sysctl）設定中的弱點"
+
+msgid "Her olay önem derecesiyle birlikte Türkçe açıklanır ve önerilen adımlar (süreci sonlandır, karantinaya al, izin ver) tek tıkla uygulanabilir."
+msgstr "每個事件都會連同嚴重程度一起用淺白的語言解釋，建議的步驟（結束處理程序、隔離、允許）一觸即可執行。"
+
+msgid "GİZLİLİK"
+msgstr "隱私權"
+
+msgid "Olaylar bu makinede tutulur ve okulun Uzak Yönetim sunucusuna da gönderilir."
+msgstr "事件保存在本機，同時也會傳送到學校的遠端管理伺服器。"
+
+msgid "Olaylar yalnızca bu makinede tutulur; hiçbir veri dışarı gönderilmez."
+msgstr "事件只保存在本機；不向外傳送任何資料。"
+
+msgid "Yapay zekâ açıklamaları yerel Ollama ile üretilir; YZ yoksa kural motoru kesintisiz çalışır."
+msgstr "AI 解釋由本機 Ollama 產生；沒有 AI 時規則引擎也會不間斷運作。"
+
+msgid "BELGELER VE LİSANS"
+msgstr "文件與授權"
+
+msgid "Geliştiren: Anadolu Panteri · anadolupanteri.org.tr"
+msgstr "開發：Anadolu Panteri · anadolupanteri.org.tr"
+
+msgid "Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri altında dağıtılır."
+msgstr "自由軟體，依 GNU GPL 3.0 或更新版本發行。"
+
+msgid "Kullanım kılavuzunu aç"
+msgstr "開啟使用指南"
+
+msgid "Vazgeç"
+msgstr "取消"
+
+msgid "Kargu'ya erişim izni yok"
+msgstr "沒有存取 Kargu 的權限"
+
+msgid "Kargu servisine ulaşılamıyor"
+msgstr "無法連線至 Kargu 服務"
+
+msgid "Süreci sonlandır"
+msgstr "結束程序"
+
+msgid "Cihazı engelle"
+msgstr "阻止裝置"
+
+msgid "Cihazı etkinleştir"
+msgstr "啟用裝置"
+
+msgid "Karantinaya al"
+msgstr "隔離"
+
+msgid "İzin listesine ekle"
+msgstr "新增到允許列表"
+
+msgid "Önerilen sertliği uygula"
+msgstr "套用建議強化"
+
+msgid "tür: {}\nözne: {}\nişaretler: {}\n\n{}"
+msgstr "類型：{}\n對象：{}\n跡象：{}\n\n{}"
+
+msgid "YZ açıklaması ({}, {} ms)"
+msgstr "AI 解釋（{}，{} 毫秒）"
+
+msgid "Kural motoru"
+msgstr "規則引擎"
+
+msgid "Son 24 saatte {} kritik olay"
+msgstr "最近 24 小時有 {} 個嚴重事件"
+
+msgid "Son 24 saatte {} önemli olay"
+msgstr "最近 24 小時有 {} 個重要事件"
+
+msgid "Bilgisayarınız korunuyor"
+msgstr "您的電腦受到保護"
+
+msgid "{} gün {} saat"
+msgstr "{} 天 {} 小時"
+
+msgid "{} saat {} dk"
+msgstr "{} 小時 {} 分鐘"
+
+msgid "engelle"
+msgstr "封鎖"
+
+msgid "uyar"
+msgstr "警告"
+
+msgid "Kargu {} · {} çalışıyor · USB: {} · çalıştırma: {}"
+msgstr "Kargu {} · 已執行 {} · USB：{} · 執行：{}"
+
+msgid "Uzak Yönetim'e bağlı"
+msgstr "已連線至遠端管理"
+
+msgid "bağımsız (yalnız bu makine)"
+msgstr "獨立（僅本機）"
+
+msgid "Kapalı: Kargu yalnız bu makinede çalışır, hiçbir olay makineden çıkmaz."
+msgstr "關閉：Kargu 只在本機運作，事件不會離開本機。"
+
+msgid "Olaylar bu makinenin kayıtlı olduğu Uzak Yönetim sunucusuna iletiliyor."
+msgstr "事件會轉送到本機註冊的遠端管理伺服器。"
+
+msgid "Açık ama iletilmiyor: makine Uzak Yönetim'e kayıtlı ve uzakyonetim-ajan servisi çalışıyor olmalı."
+msgstr "已開啟但未轉送：本機必須已在遠端管理中註冊，且 uzakyonetim-ajan 服務必須在執行。"
+
+msgid "Şu an yanıt vermiyor ({}); kural motoru çalışıyor."
+msgstr "目前無回應（{}）；規則引擎正在運作。"
+
+msgid "{} olay açıklandı."
+msgstr "已解釋 {} 個事件。"
+
+msgid "Hazır; önemli olaylar Türkçe açıklanacak."
+msgstr "就緒；將解釋重要事件。"
+
+msgid "Kapalı"
+msgstr "關閉"
+
+msgid "Olaylar yalnız kural motoruyla değerlendiriliyor."
+msgstr "事件只由規則引擎評估。"
+
+msgid "Hem klavye hem depolama gibi davranıyor: BadUSB olabilir."
+msgstr "同時表現為鍵盤和儲存裝置：可能是 BadUSB。"
+
+msgid "Ağ adaptörü: trafik bu cihaz üzerinden çıkabilir."
+msgstr "網路介面卡：流量可能透過此裝置傳出。"
+
+msgid "Klavye/fare sınıfı: tanımıyorsanız tuş enjekte edebilir."
+msgstr "鍵盤/滑鼠類：如果您不認得它，它可能注入按鍵。"
+
+msgid "Geçersiz hedef: {}"
+msgstr "無效目標：{}"
+
+msgid "USB {} portunda artık cihaz yok."
+msgstr "USB 連接埠 {} 上已沒有裝置。"
+
+msgid "USB {} portunda artık başka bir cihaz var: {} ({}). Olaydaki cihaz değil; işlem reddedilecek."
+msgstr "USB 連接埠 {} 上現在是另一個裝置：{}（{}）。它不是事件中的裝置；動作將被拒絕。"
+
+msgid "PID {} artık çalışmıyor."
+msgstr "PID {} 已不再執行。"
+
+msgid "PID {} artık başka bir sürece ait ({}); olaydaki süreç sona ermiş. İşlem reddedilecek."
+msgstr "PID {} 現在屬於另一個處理程序（{}）；事件中的處理程序已結束。動作將被拒絕。"
+
+msgid "{} (PID {}, kullanıcı {}) sonlandırılacak. Kaydedilmemiş işi varsa kaybolur; açtığı portlar ve bağlantılar kapanır."
+msgstr "將結束 {}（PID {}，使用者 {}）。未儲存的工作會遺失；它開啟的連接埠和連線會關閉。"
+
+msgid "Süreç sonlandırılsın mı?"
+msgstr "要結束處理程序嗎？"
+
+msgid "Dosya karantinaya alınsın mı?"
+msgstr "要隔離檔案嗎？"
+
+msgid "{}\n\nDosya taşınır ve çalıştırılamaz hale gelir. Karantina sayfasından geri yükleyebilirsiniz."
+msgstr "{}\n\n檔案將被移走且無法再執行。您可以在「隔離區」頁面還原它。"
+
+msgid "Cihaz devre dışı bırakılsın mı?"
+msgstr "要停用裝置嗎？"
+
+msgid "hemen çalışmayı bırakır."
+msgstr "將立即停止運作。"
+
+msgid "Cihaz etkinleştirilsin mi?"
+msgstr "要啟用裝置嗎？"
+
+msgid "etkinleştirilecek. Klavye/fare gibi davranan tanımadığınız bir cihaz tuş vuruşu gönderebilir."
+msgstr "將被啟用。表現為鍵盤/滑鼠的未知裝置可能傳送按鍵。"
+
+msgid "Emin misiniz?"
+msgstr "確定嗎？"
+
+msgid "USB {} hemen çalışmayı bırakır. Klavyeniz ya da farenizse bu cihazla geri alamazsınız."
+msgstr "USB {} 將立即停止運作。如果它是您的鍵盤或滑鼠，您將無法用它復原。"
+
+msgid "İzin kaldırılsın mı?"
+msgstr "要移除許可嗎？"
+
+msgid "{} {}\n\nBundan sonra bu öğe için yeniden uyarı verilir."
+msgstr "{} {}\n\n今後會再次對此項目發出警告。"
+
+msgid "Dosya geri yüklensin mi?"
+msgstr "要還原檔案嗎？"
+
+msgid "{}\n\nYalnız güvendiğiniz dosyaları geri yükleyin; çalıştırma izni kaldırılmış olarak döner."
+msgstr "{}\n\n只還原您信任的檔案；還原後沒有執行權限。"
+
+msgid "Kalıcı olarak silinsin mi?"
+msgstr "要永久刪除嗎？"
+
+msgid "{}\n\nBu işlem geri alınamaz."
+msgstr "{}\n\n此動作無法復原。"
+
+msgid "Sil"
+msgstr "刪除"
+
+msgid "Tanınmayan USB cihazları engellenecek."
+msgstr "將封鎖未知 USB 裝置。"
+
+msgid "Yeni USB cihazları için yalnız uyarılacak."
+msgstr "對新 USB 裝置將只發出警告。"
+
+msgid "Geçici dizinlerden ve tehlikeli betiklerin çalıştırılması engellenecek."
+msgstr "將封鎖從暫存資料夾執行以及執行危險指令稿。"
+
+msgid "Çalıştırmalar için yalnız uyarılacak."
+msgstr "對執行將只發出警告。"
+
+msgid "Önemli olaylar yerel YZ ile açıklanacak."
+msgstr "將用本機 AI 解釋重要事件。"
+
+msgid "YZ kapatılacak; yalnız kural motoru çalışacak."
+msgstr "將關閉 AI；只有規則引擎運作。"
+
+msgid "Olaylar (süreç, dosya ve cihaz adları dahil) bu makinenin kayıtlı olduğu Uzak Yönetim sunucusuna gönderilecek ve orada saklanacak."
+msgstr "事件（包括處理程序、檔案和裝置名稱）將傳送到本機註冊的遠端管理伺服器並保存在那裡。"
+
+msgid "Kargu bağımsız çalışacak; olaylar artık sunucuya gönderilmeyecek."
+msgstr "Kargu 將獨立運作；事件不再傳送到伺服器。"
+
+msgid "Sunucu yöneticisi bu makinede süreci sonlandırabilecek, cihaz engelleyebilecek ve karantinaya alabilecek."
+msgstr "伺服器管理員將能在本機結束處理程序、封鎖裝置並進行隔離。"
+
+msgid "Sunucu yalnız izleyebilecek; eylem isteyemeyecek."
+msgstr "伺服器只能檢視，不能要求動作。"
+
+msgid "Ayar değişecek."
+msgstr "設定將變更。"
+
+msgid "Ayar değiştirilsin mi?"
+msgstr "要變更設定嗎？"
+
+msgid "{}\n\nKargu birkaç saniyeliğine yeniden başlar."
+msgstr "{}\n\nKargu 會重新啟動幾秒鐘。"
+
+msgid "Önerilen sertlik uygulansın mı?"
+msgstr "要套用建議強化嗎？"
+
+msgid "Çekirdek güvenlik ayarları (sysctl) şimdi değişir ve /etc/sysctl.d/99-kargu.conf ile kalıcı olur. Chromium/Firefox kum havuzunu bozan ayarlar profilde yoktur."
+msgstr "核心安全設定（sysctl）將立即變更，並透過 /etc/sysctl.d/99-kargu.conf 永久保留。設定檔中不含會破壞 Chromium/Firefox 沙箱的設定。"
+
+msgid "Uygula"
+msgstr "應用"
+
+msgid "Kılavuz açılamadı ({}): {}"
+msgstr "無法開啟指南（{}）：{}"
+
+msgid "geçici bir dizinden (/tmp, /dev/shm, /var/tmp) çalışıyor; kötü amaçlı yazılımın tipik yeri"
+msgstr "從臨時目錄（/tmp、/dev/shm、/var/tmp）執行；惡意軟體的典型位置"
+
+msgid "çalışan dosya diskten silinmiş; iz gizleme belirtisi"
+msgstr "正在執行的檔案已從磁碟刪除；掩蓋痕跡的跡象"
+
+msgid "İndirilenler dizininden geliyor"
+msgstr "來自下載資料夾"
+
+msgid "root yetkisiyle çalışıyor"
+msgstr "以 root 許可權執行"
+
+msgid "tüm ağ arayüzlerinde (0.0.0.0/::) dinliyor; ağdaki herkes ulaşabilir"
+msgstr "在所有網路介面（0.0.0.0/::）上監聽；網路中的任何人都可訪問"
+
+msgid "genel internetteki bir adrese gidiyor"
+msgstr "連向公共網際網路上的地址"
+
+msgid "olağan dışı bir uzak porta bağlanıyor"
+msgstr "連線到不常見的遠端埠"
+
+msgid "bu süreç daha önce dış bağlantı kurmamıştı"
+msgstr "此程序以前從未建立外部連線"
+
+msgid "bir kabuğun girdi/çıktısı doğrudan ağ soketine bağlı; ters kabuk belirtisi"
+msgstr "shell 的輸入/輸出直接連到網路套接字；反向 shell 的跡象"
+
+msgid "sürecin girdisi ve çıktısı doğrudan ağ soketine bağlı; uzaktan komut kanalı olabilir"
+msgstr "程序的輸入和輸出直接連到網路套接字；可能是遠端命令通道"
+
+msgid "kabuk ya da betik yorumlayıcısı"
+msgstr "shell 或指令碼直譯器"
+
+msgid "internetten indirilen kod doğrudan kabuğa veriliyor (curl|sh)"
+msgstr "從網際網路下載的代碼直接交給 shell（curl|sh）"
+
+msgid "gizlenmiş (base64/hex) yük çözülüp çalıştırılıyor"
+msgstr "解碼並執行隱藏的（base64/hex）內容"
+
+msgid "/dev/tcp ile ağ bağlantısı; ters kabuk kalıbı"
+msgstr "透過 /dev/tcp 建立網路連線；反向 shell 模式"
+
+msgid "bilinen ters kabuk kalıbı (nc -e, socat exec, dup2+pty)"
+msgstr "已知的反向 shell 模式（nc -e、socat exec、dup2+pty）"
+
+msgid "içerik gizlenmiş/karartılmış"
+msgstr "內容被隱藏/混淆"
+
+msgid "yetki yükseltme denemesi (setuid, sudoers, shadow)"
+msgstr "嘗試提升許可權（setuid、sudoers、shadow）"
+
+msgid "kalıcılık kurmaya çalışıyor (cron, systemd, autostart, ssh anahtarı)"
+msgstr "嘗試長期駐留（cron、systemd、autostart、ssh 金鑰）"
+
+msgid "/etc/ld.so.preload'a dokunuyor; tüm süreçlere kod enjekte edilebilir"
+msgstr "改動 /etc/ld.so.preload；可向所有程序注入代碼"
+
+msgid "LD_PRELOAD ile kitaplık enjeksiyonu"
+msgstr "透過 LD_PRELOAD 注入庫"
+
+msgid "günlük/geçmiş silerek iz gizliyor"
+msgstr "透過刪除日誌/歷史掩蓋痕跡"
+
+msgid "güvenlik denetimlerini kapatmaya çalışıyor"
+msgstr "嘗試關閉安全控制"
+
+msgid "çekirdek modülü yüklüyor"
+msgstr "載入核心模組"
+
+msgid "kripto para madencisi izleri"
+msgstr "加密貨幣挖礦痕跡"
+
+msgid "kurulum paketi/çalıştırılabilir paket"
+msgstr "安裝包/可執行包"
+
+msgid "çalıştırma izni verilmiş"
+msgstr "已賦予執行許可權"
+
+msgid "derlenmiş Linux ikilisi"
+msgstr "已編譯的 Linux 二進位制檔案"
+
+msgid "uzantısı belge/resim gibi görünüyor ama içi çalıştırılabilir"
+msgstr "副檔名像文件/圖片，但內容可執行"
+
+msgid "web tarayıcısı bir kabuk/indirici başlattı"
+msgstr "網頁瀏覽器啟動了 shell/下載程式"
+
+msgid "başka bir süreç tarayıcı profiline (parolalar, çerezler) erişiyor"
+msgstr "另一個程序訪問瀏覽器配置（密碼、Cookie）"
+
+msgid "tarayıcı eklenti dizini değişti"
+msgstr "瀏覽器擴充套件目錄已更改"
+
+msgid "klavye/fare (HID) sınıfı; tuş vuruşu enjekte edebilir (BadUSB)"
+msgstr "鍵盤/滑鼠類（HID）；可注入按鍵（BadUSB）"
+
+msgid "aynı cihaz hem klavye hem depolama gibi davranıyor"
+msgstr "同一裝置既像鍵盤又像儲存裝置"
+
+msgid "yığın depolama cihazı"
+msgstr "大容量儲存裝置"
+
+msgid "yeni ağ adaptörü; trafik başka yoldan çıkabilir"
+msgstr "新的網路介面卡；流量可能走其他路徑"
+
+msgid "Thunderbolt/PCI cihazı; doğrudan bellek erişimi (DMA) yapabilir"
+msgstr "Thunderbolt/PCI 裝置；可直接訪問記憶體（DMA）"
+
+msgid "onaylı cihazlar listesinde değil"
+msgstr "不在已批准裝置列表中"
+
+msgid "politika gereği yetkisiz bırakıldı"
+msgstr "根據策略保持未授權"
+
+msgid "Kargu'nun kendisini hedefliyor"
+msgstr "目標是 Kargu 本身"
+
+msgid "bilinen bir hata ayıklayıcı"
+msgstr "已知的偵錯程式"
+
+msgid "yalnız kendi alt sürecini izliyor"
+msgstr "僅跟蹤自己的子程序"
+
+msgid "başka bir kullanıcının sürecine dokunuyor"
+msgstr "觸碰其他使用者的程序"
+
+msgid "sistem çözümleyicisini atlayarak DNS sorgusu"
+msgstr "繞過系統解析器的 DNS 查詢"
+
+msgid "giden trafik birden arttı"
+msgstr "傳出流量突然增加"
+
+msgid "güvenli bir ayar zayıflatıldı"
+msgstr "某項安全設定被削弱"
+
+msgid "Kargu dosyaları değiştirildi"
+msgstr "Kargu 的檔案被更改"
+
+msgid "izin listesinde"
+msgstr "在允許列表中"
+
+msgid "gösterdiği yol gerçekte çalışan dosya değil; süreç kendi bağlama ad alanında başka bir dosyayı o yola bağlamış (kimlik gizleme)"
+msgstr "顯示的路徑並不是實際執行的檔案；程序在自己的掛載名稱空間中把另一個檔案繫結到了該路徑（隱藏身份）"
+
+msgid "diske yazılmadan bellekten (memfd) çalıştırılıyor; dosyasız kötü amaçlı yazılım tekniği"
+msgstr "從記憶體（memfd）執行而未寫入磁碟；無檔案惡意軟體的手法"
+
+msgid "çekirdek olay kuyruğu taştı; bu sırada oluşan dosya/süreç olayları kaçırılmış olabilir"
+msgstr "核心事件佇列溢位；期間可能漏掉了檔案/程序事件"
+
+msgid "bilinmeyen süreç"
+msgstr "未知程序"
+
+msgid "{}{} yeni bir port dinlemeye açtı: {}"
+msgstr "{}{} 開始監聽新埠：{}"
+
+msgid "{}{} dışarıya bağlandı: {}"
+msgstr "{}{} 連線到外部：{}"
+
+msgid "Olası ters kabuk: {}{} → {}"
+msgstr "可能的反向 shell：{}{} → {}"
+
+msgid "Giden trafik ani yükseldi: {} ({})"
+msgstr "傳出流量驟增：{}（{}）"
+
+msgid "tüm arayüzler"
+msgstr "所有介面"
+
+msgid "{}{} sistem dışı bir DNS sunucusuna soruyor: {}"
+msgstr "{}{} 正在查詢系統之外的 DNS 伺服器：{}"
+
+msgid "Yeni cihaz takıldı: {} ({})"
+msgstr "插入了新裝置：{}（{}）"
+
+msgid "adsız cihaz"
+msgstr "未命名裝置"
+
+msgid "Cihaz çıkarıldı: {}"
+msgstr "裝置已移除：{}"
+
+msgid "Şüpheli çalıştırma: {}{}"
+msgstr "可疑的執行：{}{}"
+
+msgid "Çekirdek modülü yüklendi/yükleniyor: {}"
+msgstr "核心模組已載入/正在載入：{}"
+
+msgid "{} başka bir sürece bağlandı (ptrace): {}"
+msgstr "{} 附加到另一個程序（ptrace）：{}"
+
+msgid "bir süreç"
+msgstr "某個程序"
+
+msgid "Kitaplık enjeksiyonu (LD_PRELOAD): {}{}"
+msgstr "庫注入（LD_PRELOAD）：{}{}"
+
+msgid "Riskli dosya oluştu: {}"
+msgstr "出現有風險的檔案：{}"
+
+msgid "Tarayıcı riski: {}"
+msgstr "瀏覽器風險：{}"
+
+msgid "Çalıştırma engellendi: {}"
+msgstr "已阻止執行：{}"
+
+msgid "Sistem sertliği zayıf: {}"
+msgstr "系統加固薄弱：{}"
+
+msgid "Süreci sonlandır (port kapanır)"
+msgstr "結束程序（埠將關閉）"
+
+msgid "Süreci sonlandır (bağlantı kopar)"
+msgstr "結束程序（連線將斷開）"
+
+msgid "Tanıdık ve beklenen ise izin listesine ekle"
+msgstr "如果認識且在預期之內，請加入允許列表"
+
+msgid "Süreci hemen sonlandır"
+msgstr "立即結束程序"
+
+msgid "Dosyayı karantinaya al"
+msgstr "隔離檔案"
+
+msgid "Dosyayı karantinaya al (çalıştırılamaz hale gelir)"
+msgstr "隔離檔案（將無法執行）"
+
+msgid "Güvendiğiniz bir dosyaysa izin ver"
+msgstr "如果信任該檔案則允許"
+
+msgid "Cihazı tanıyorsanız etkinleştir"
+msgstr "如果認識該裝置則啟用"
+
+msgid "Cihazı devre dışı bırak"
+msgstr "停用裝置"
+
+msgid "Bu cihaza kalıcı olarak güven"
+msgstr "始終信任此裝置"
+
+msgid "Önerilen sertlik profilini uygula (kargu sertlestir)"
+msgstr "應用建議的加固配置（kargu sertlestir）"
+
+msgid "`kargu portlar` ile en çok bağlantısı olan süreci bulun"
+msgstr "用 `kargu portlar` 查詢連線最多的程序"
+
+msgid "`modinfo` ile modülün kaynağını doğrulayın; tanımıyorsanız yeniden başlatın"
+msgstr "用 `modinfo` 核實模組來源；如不認識，請重新啟動"
+
+msgid "Kargu dosyalarını paket sürümüyle karşılaştırın ({})"
+msgstr "將 Kargu 的檔案與軟體套件版本比較（{}）"
+
+msgid "Süreç ağacını ve dosyanın kaynağını inceleyin"
+msgstr "檢查程序樹和檔案來源"
+
+msgid "Yeni dinlenen port saldırı yüzeyini büyütür; beklemediğiniz bir servisse arka kapı olabilir."
+msgstr "新的監聽埠會擴大攻擊面；如果不是預期的服務，可能是後門。"
+
+msgid "Daha önce görülmemiş bir dış bağlantı; veri sızdırma ya da komuta sunucusu olabilir."
+msgstr "從未見過的外部連線；可能是資料洩露或控制伺服器。"
+
+msgid "Ani giden trafik büyük bir veri sızdırmasının belirtisi olabilir."
+msgstr "突然的傳出流量可能是大量資料洩露的跡象。"
+
+msgid "Sistem çözümleyicisini atlayan DNS, DNS tüneli ya da filtre atlatma olabilir."
+msgstr "繞過系統解析器的 DNS 可能是 DNS 隧道或規避過濾。"
+
+msgid "Tanınmayan donanım kötü amaçlı (BadUSB, ağ adaptörü) olabilir."
+msgstr "不認識的硬體可能是惡意的（BadUSB、網路介面卡）。"
+
+msgid "Bilgi amaçlı."
+msgstr "僅供參考。"
+
+msgid "Çekirdek modülleri tam yetkiyle çalışır; rootkit'ler bu yolla yüklenir."
+msgstr "核心模組以完全許可權執行；rootkit 就是這樣載入的。"
+
+msgid "ptrace ile başka sürecin belleği okunup kod enjekte edilebilir."
+msgstr "透過 ptrace 可以讀取其他程序的記憶體並注入代碼。"
+
+msgid "LD_PRELOAD ile programlara gizlice kod yüklenebilir."
+msgstr "透過 LD_PRELOAD 可以悄悄向程式載入代碼。"
+
+msgid "Önerilen çekirdek güvenlik ayarlarından sapma istismarı kolaylaştırır."
+msgstr "偏離建議的核心安全設定會使攻擊更容易。"
+
+msgid "Kargu'nun kendi durum bildirimi."
+msgstr "Kargu 自身的狀態通知。"
+
+msgid "Bu davranış bilinen saldırı tekniklerine benziyor."
+msgstr "此行為與已知的攻擊手法相似。"
+
+msgid "çekirdek adreslerini gizler (KASLR atlatmayı zorlaştırır)"
+msgstr "隱藏核心地址（增加繞過 KASLR 的難度）"
+
+msgid "dmesg'i yalnız root okur"
+msgstr "只有 root 可以讀取 dmesg"
+
+msgid "ayrıcalıksız eBPF kapalı (çok sayıda çekirdek açığının giriş yolu)"
+msgstr "關閉非特權 eBPF（許多核心漏洞的入口）"
+
+msgid "BPF JIT sertleştirme (JIT spraying)"
+msgstr "BPF JIT 加固（JIT spraying）"
+
+msgid "süreçler yalnız kendi çocuklarını ptrace edebilir"
+msgstr "程序只能對自己的子程序使用 ptrace"
+
+msgid "perf olaylarını ayrıcalıksızlara kapatır"
+msgstr "對非特權使用者關閉 perf 事件"
+
+msgid "çalışırken başka çekirdek yüklenemez (yeniden başlatana dek geri alınamaz)"
+msgstr "執行時無法載入其他核心（重新啟動前不可撤消）"
+
+msgid "tty hat disiplini modüllerinin otomatik yüklenmesini kapatır"
+msgstr "關閉 tty 線路規程模組的自動載入"
+
+msgid "yapışkan dizinlerde sembolik bağ saldırılarına karşı"
+msgstr "防範粘滯目錄中的符號連結攻擊"
+
+msgid "sabit bağ saldırılarına karşı"
+msgstr "防範硬連結攻擊"
+
+msgid "/tmp FIFO saldırılarına karşı"
+msgstr "防範 /tmp 中的 FIFO 攻擊"
+
+msgid "/tmp dosya ele geçirme saldırılarına karşı"
+msgstr "防範 /tmp 中的檔案劫持"
+
+msgid "setuid programlar bellek dökümü bırakmaz"
+msgstr "setuid 程式不留下記憶體轉儲"
+
+msgid "SYN taşkınına karşı"
+msgstr "防範 SYN 洪泛"
+
+msgid "sahte kaynak adresli paketleri düşürür"
+msgstr "丟棄源地址偽造的資料包"
+
+msgid "ICMP yönlendirmeleriyle trafik saptırmaya karşı"
+msgstr "防範透過 ICMP 重定向劫持流量"
+
+msgid "ICMP yönlendirmeleri (yeni arayüzler)"
+msgstr "ICMP 重定向（新介面）"
+
+msgid "IPv6 ICMP yönlendirmeleri"
+msgstr "IPv6 ICMP 重定向"
+
+msgid "yönlendirici değilse ICMP yönlendirmesi göndermez"
+msgstr "不是路由器時不傳送 ICMP 重定向"
+
+msgid "kaynak yönlendirmeli paketleri reddeder"
+msgstr "拒絕源路由資料包"
+
+msgid "smurf saldırılarına karşı"
+msgstr "防範 smurf 攻擊"
+
+msgid "olanaksız adresli paketleri günlüğe yazar"
+msgstr "記錄地址不可能存在的資料包"
+
+msgid "{} sertlik ayarı önerilenin altında"
+msgstr "{} 項加固設定低於建議值"
+
+msgid "Çekirdek modülü yüklendi: {}"
+msgstr "已載入核心模組：{}"
+
+msgid "Kargu dosyası değişti: {}"
+msgstr "Kargu 檔案已變更：{}"
+
+msgid "Süreç izleme başlatılamadı: {}"
+msgstr "無法啟動行程監視：{}"
+
+msgid "Süreç olayları taştı; çalışan süreçler yeniden taranıyor"
+msgstr "行程事件溢位；正在重新掃描執行中的行程"
+
+msgid "dinamik bağlayıcıyla"
+msgstr "透過動態連結器"
+
+msgid "{} — {} çalıştırma durduruldu"
+msgstr "{} — 已停止執行 {}"
+
+msgid "{} çalıştırıldı"
+msgstr "已執行 {}"
+
+msgid "{} (dönemsel taramada bulundu)"
+msgstr "{}（定期掃描時發現）"
+
+msgid "izleme sınırına ulaşıldı"
+msgstr "已達監視上限"
+
+msgid "çekirdek inotify sınırı (fs.inotify.max_user_watches) doldu"
+msgstr "核心 inotify 上限（fs.inotify.max_user_watches）已滿"
+
+msgid "Bazı dizinler izlenemiyor: {}"
+msgstr "部分資料夾無法監視：{}"
+
+msgid "İndirilenler"
+msgstr "下載"
+
+msgid "Dosya izleme başlatılamadı"
+msgstr "無法啟動檔案監視"
+
+msgid "Dosya olayları taştı; izlenen dizinler yeniden taranıyor"
+msgstr "檔案事件溢位；正在重新掃描受監視的資料夾"
+
+msgid "İzlenen dizin kayboldu: {} (yeniden oluşursa izlenir)"
+msgstr "受監視的資料夾消失：{}（重新建立後將繼續監視）"
+
+msgid "/etc/ld.so.preload değişti"
+msgstr "/etc/ld.so.preload 已變更"
+
+msgid "tarayıcı"
+msgstr "瀏覽器"
+
+msgid "{} eklentisi {}: {}"
+msgstr "{} 擴充功能 {}：{}"
+
+msgid "{} oluştu"
+msgstr "已建立 {}"
+
+msgid "adsız USB cihazı"
+msgstr "未命名 USB 裝置"
+
+msgid "ses"
+msgstr "音訊"
+
+msgid "iletişim (CDC)"
+msgstr "通訊 (CDC)"
+
+msgid "HID (klavye/fare)"
+msgstr "HID（鍵盤/滑鼠）"
+
+msgid "görüntü"
+msgstr "影像"
+
+msgid "yazıcı"
+msgstr "印表機"
+
+msgid "yığın depolama"
+msgstr "大量儲存裝置"
+
+msgid "akıllı kart"
+msgstr "智慧卡"
+
+msgid "video"
+msgstr "影片"
+
+msgid "kablosuz denetleyici"
+msgstr "無線控制器"
+
+msgid "çok amaçlı"
+msgstr "多用途"
+
+msgid "uygulamaya özel"
+msgstr "應用程式專用"
+
+msgid "üreticiye özel"
+msgstr "廠商專用"
+
+msgid "diğer"
+msgstr "其他"
+
+msgid "Cihaz izleme başlatılamadı: {}"
+msgstr "無法啟動裝置監視：{}"
+
+msgid "{} (Kargu başlamadan önce takılmış)"
+msgstr "{}（在 Kargu 啟動前已插入）"
+
+msgid "{} çıkarıldı"
+msgstr "已解壓 {}"
+
+msgid "USB cihazı"
+msgstr "USB 裝置"
+
+msgid "Yeni ağ arayüzü: {}"
+msgstr "新網路介面：{}"
+
+msgid "ağ arayüzü {}"
+msgstr "網路介面 {}"
+
+msgid "Yeni {} cihazı"
+msgstr "新裝置：{}"
+
+msgid "{} takıldı"
+msgstr "已插入 {}"
+
+msgid "ilk açılışta takılı: {}"
+msgstr "首次啟動時已插入：{}"
+
+msgid "engelle politikasına geçerken takılı: {}"
+msgstr "切換到封鎖原則時已插入：{}"
+
+msgid "{} {} portunu dinlemeye açtı"
+msgstr "{} 開始監聽連接埠 {}"
+
+msgid "{} girdi/çıktısı {} adresine bağlı"
+msgstr "{} 的輸入/輸出連接到 {}"
+
+msgid "{} doğrudan {} DNS sunucusuna soruyor"
+msgstr "{} 直接查詢 DNS 伺服器 {}"
+
+msgid "Giden trafik {} (ortalama {})"
+msgstr "傳出流量 {}（平均 {}）"
+
+msgid "Çalıştırma denetimi başlatılamadı (engelle politikası etkisiz): {}"
+msgstr "無法啟動執行控制（封鎖原則無效）：{}"
+
+msgid "Çalıştırma denetimi hiçbir dosya sistemine kurulamadı"
+msgstr "無法在任何檔案系統上設定執行控制"
+
+msgid "Çalıştırma denetimi {} dosya sisteminde etkin ({} süperblok, {} bağlama işareti)"
+msgstr "執行控制已在 {} 個檔案系統上生效（{} 個超級區塊，{} 個掛載標記）"
+
+msgid "Çalıştırma denetimi şu yerlerde yalnız Kargu'nun kendi bağlama ad alanında etkili olabilir: {}"
+msgstr "在以下位置，執行控制可能僅在 Kargu 自己的掛載命名空間內有效：{}"
+
+msgid "{} çalıştırılması engellendi"
+msgstr "已封鎖執行 {}"
+
+msgid "izin listesine eklendi: {}"
+msgstr "已加入允許清單：{}"
+
+msgid "sysctl uygulamak için: sudo kargu sertlestir"
+msgstr "套用 sysctl：sudo kargu sertlestir"
+
+msgid "'incele' elle yapılır"
+msgstr "'incele' 需手動進行"
+
+msgid "başlangıç sayı olmalı"
+msgstr "起始值必須是數字"
+
+msgid "pid sayı olmalı"
+msgstr "pid 必須是數字"
+
+msgid "bu süreç sonlandırılamaz"
+msgstr "無法結束此行程"
+
+msgid "süreç yok"
+msgstr "行程不存在"
+
+msgid "süreç değişmiş: PID artık başka bir sürece ait; sonlandırılmadı"
+msgstr "行程已改變：該 PID 現屬於另一個行程；未結束"
+
+msgid "systemd sonlandırılamaz"
+msgstr "無法結束 systemd"
+
+msgid "{} (PID {}) sonlandırıldı"
+msgstr "已結束 {} (PID {})"
+
+msgid "{} (PID {}) zorla sonlandırıldı (SIGKILL)"
+msgstr "已強制結束 {} (PID {}) (SIGKILL)"
+
+msgid "geçersiz USB veri yolu kimliği"
+msgstr "USB 匯流排識別碼無效"
+
+msgid "bu portta USB cihazı yok"
+msgstr "此連接埠沒有 USB 裝置"
+
+msgid "{} portundaki cihaz değişmiş ({}, {}); olaydaki cihaz değil, işlem yapılmadı"
+msgstr "連接埠 {} 的裝置已改變（{}，{}）；不是事件中的裝置，未執行動作"
+
+msgid "etkinleştirildi"
+msgstr "已啟用"
+
+msgid "devre dışı bırakıldı"
+msgstr "已停用"
+
+msgid "yalnız /tmp, /var/tmp, /dev/shm, /run/user, /run/lock ve /home altındaki dosyalar karantinaya alınır (mutlak, '..' içermeyen yol)"
+msgstr "僅隔離 /tmp、/var/tmp、/dev/shm、/run/user、/run/lock 和 /home 下的檔案（不含 '..' 的絕對路徑）"
+
+msgid "dosyanın birden çok sabit bağı var; elle inceleyin"
+msgstr "此檔案有多個硬連結；請手動檢查"
+
+msgid "dosya işlem sırasında değişti; karantina iptal edildi"
+msgstr "檔案在操作期間變更；已取消隔離"
+
+msgid "{} silinemedi: {}"
+msgstr "無法刪除 {}：{}"
+
+msgid "yüksek"
+msgstr "高"
+
+msgid "yetki yok: '{}' grubuna katılın"
+msgstr "沒有權限：請加入 '{}' 群組"
+
+msgid "geçersiz JSON"
+msgstr "JSON 無效"
+
+msgid "#{} son {} olay arasında yok"
+msgstr "#{} 不在最近 {} 個事件中"
+
+msgid "bu işlem için root ya da '{}' grubu gerekli"
+msgstr "此操作需要 root 或 '{}' 群組"
+
+msgid "{} ayar uygulandı, /etc/sysctl.d/99-kargu.conf yazıldı"
+msgstr "已套用 {} 項設定，已寫入 /etc/sysctl.d/99-kargu.conf"
+
+msgid "YZ kapalı (yz_etkin = hayir)"
+msgstr "AI 已關閉 (yz_etkin = hayir)"
+
+msgid "#{} bulunamadı"
+msgstr "找不到 #{}"
+
+msgid "#{} YZ'ye soruldu; yanıt olay akışında güncelleme olarak gelir"
+msgstr "已就 #{} 詢問 AI；答覆將以更新形式出現在事件流中"
+
+msgid "analiz hattı hazır değil"
+msgstr "分析管線尚未就緒"
+
+msgid "{} = {} kaydedildi; Kargu yeniden başlıyor"
+msgstr "已儲存 {} = {}；Kargu 正在重新啟動"
+
+msgid "uzak_abone yalnız root (Uzak Yönetim ajanı) içindir"
+msgstr "uzak_abone 僅供 root（遠端管理代理程式）使用"
+
+msgid "Kargu bağımsız çalışıyor (calisma_kipi = bagimsiz); olaylar makineden çıkmaz"
+msgstr "Kargu 獨立執行 (calisma_kipi = bagimsiz)；事件不會離開本機"
+
+msgid "merkeze olay akışı başladı"
+msgstr "已開始向中心傳送事件流"
+
+msgid "olay akışı başladı"
+msgstr "事件流已開始"
+
+msgid "eylem için root ya da '{}' grubu gerekli"
+msgstr "此動作需要 root 或 '{}' 群組"
+
+msgid "bilinmeyen eylem"
+msgstr "未知動作"
+
+msgid "Kargu bağımsız çalışıyor; sunucu eylem isteyemez"
+msgstr "Kargu 獨立執行；伺服器無法要求動作"
+
+msgid "bu makinenin yerel ayarı (uzak_eylem = {}) sunucunun '{}' istemesine izin vermiyor"
+msgstr "本機的本地設定 (uzak_eylem = {}) 不允許伺服器要求 '{}'"
+
+msgid "'{}' grubundasınız ama soket erişimi reddedildi; soket izinlerini denetleyin."
+msgstr "您在 '{}' 群組中，但通訊端存取遭拒；請檢查通訊端權限。"
+
+msgid "'{}' grubuna eklendiniz ama bu oturum eklemeden önce açıldı. Oturumu kapatıp yeniden açın."
+msgstr "您已被加入 '{}' 群組，但此工作階段在此之前開啟。請登出後重新登入。"
+
+msgid "'{}' grubunda değilsiniz: sudo gpasswd -a {} {}, ardından oturumu kapatıp açın."
+msgstr "您不在 '{}' 群組中：sudo gpasswd -a {} {}，然後登出並重新登入。"
+
+msgid "erişim reddedildi — {}"
+msgstr "存取遭拒 — {}"
+
+msgid "{}: {} — kargud çalışmıyor olabilir (sudo systemctl status kargud)"
+msgstr "{}：{} — kargud 可能未執行 (sudo systemctl status kargud)"
+
+msgid "yanıt: {}"
+msgstr "回應：{}"
+
+msgid "izin listesinde yok: {} {}"
+msgstr "不在允許清單中：{} {}"
+
+msgid "izin listesinden çıkarıldı: {} {}"
+msgstr "已從允許清單移除：{} {}"
+
+msgid "geçersiz ad"
+msgstr "名稱無效"
+
+msgid "kaynak yolu kaydı yok"
+msgstr "沒有來源路徑記錄"
+
+msgid "kaynak yolu izinli alanda değil"
+msgstr "來源路徑不在允許的區域內"
+
+msgid "{} zaten var; önce onu taşıyın"
+msgstr "{} 已存在；請先移走它"
+
+msgid "geri yüklendi (çalıştırma izni kaldırıldı): {}"
+msgstr "已還原（已移除執行權限）：{}"
+
+msgid "kalıcı olarak silindi: {}"
+msgstr "已永久刪除：{}"
+
+msgid "'{}' panelden değiştirilemez"
+msgstr "無法從面板變更 '{}'"
+
+msgid "geçersiz değer"
+msgstr "值無效"
+
+msgid "KURULU"
+msgstr "已建立"
+
+msgid "SYN_GÖNDERİLDİ"
+msgstr "SYN_已送出"
+
+msgid "DİNLİYOR"
+msgstr "監聽中"
+
+msgid "AÇIK"
+msgstr "開啟"
+
+msgid "BAĞLI"
+msgstr "已繫結"
+
+msgid "DİĞER"
+msgstr "其他"
+
+msgid "devre açık (YZ geçici olarak atlanıyor)"
+msgstr "斷路器已開啟（暫時略過 AI）"
+
+msgid "bağlanılamadı: {}"
+msgstr "無法連線：{}"
+
+msgid "zaman aşımı"
+msgstr "逾時"
+
+msgid "geçersiz yanıt: {}"
+msgstr "回應無效：{}"
+
+msgid "adres çözülemedi"
+msgstr "無法解析位址"
+
+msgid "{} adresindeki dinleyici beklenen YZ servisine ait değil (sahip uid {})"
+msgstr "{} 上的服務不是預期的 AI 服務（擁有者 uid {}）"
+
+msgid "yanıt çok büyük"
+msgstr "回應過大"
+
+msgid "HTTP başlığı eksik"
+msgstr "缺少 HTTP 標頭"
+
+msgid "durum satırı"
+msgstr "狀態列"
+
+msgid "içerik JSON değil: {}"
+msgstr "內容不是 JSON：{}"
+
+msgid "{} (YZ notu, daha düşük risk gördü: {})"
+msgstr "{}（AI 備註，認為風險較低：{}）"
+
+msgid "KRİTİK"
+msgstr "嚴重"
+
+msgid "YÜKSEK"
+msgstr "高"
+
+msgid "ORTA"
+msgstr "中等"
+
+msgid "DÜŞÜK"
+msgstr "低"
+
+msgid "BİLGİ"
+msgstr "資訊"
+
+msgid "Koruma Kalkanı"
+msgstr "防護盾"
+
+msgid "Tehditler, ağ, cihazlar ve yapay zekâ açıklamaları"
+msgstr "威脅、網路、裝置和 AI 解釋"
