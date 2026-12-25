@@ -1,0 +1,7005 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: vi\n"
+
+msgid "Oturum Yöneticisi"
+msgstr "Trình quản lý phiên"
+
+msgid "Kullanıcı"
+msgstr "Người dùng"
+
+msgid "Parola"
+msgstr "Mật khẩu"
+
+msgid "Oturum"
+msgstr "Phiên"
+
+msgid "Giriş yap"
+msgstr "Đăng nhập"
+
+msgid "kullanıcı adı"
+msgstr "tên người dùng"
+
+msgid "Gönder"
+msgstr "Gửi"
+
+msgid "İptal"
+msgstr "Hủy"
+
+msgid "Kapat"
+msgstr "Đóng"
+
+msgid "Yeniden başlat"
+msgstr "Khởi động lại"
+
+msgid "Uyku"
+msgstr "Ngủ"
+
+msgid "Hazırda beklet"
+msgstr "Ngủ đông"
+
+msgid "Görüntü yöneticisine bağlanılıyor…"
+msgstr "Đang kết nối trình quản lý màn hình…"
+
+msgid "Oturum başlatılıyor…"
+msgstr "Đang bắt đầu phiên…"
+
+msgid "Kimlik doğrulanıyor…"
+msgstr "Đang xác thực…"
+
+msgid "Ekran klavyesi açık"
+msgstr "Bàn phím ảo đang bật"
+
+msgid "Boşluk"
+msgstr "Dấu cách"
+
+msgid "Sil"
+msgstr "Xóa"
+
+msgid "Bir kullanıcı seçin."
+msgstr "Hãy chọn một người dùng."
+
+msgid "Kimlik doğrulama başarısız."
+msgstr "Đăng nhập không thành công."
+
+msgid "Parolanızın süresi dolmuş."
+msgstr "Mật khẩu của bạn đã hết hạn."
+
+msgid "Parola değiştirilemedi; yeniden giriş yapıp tekrar deneyin."
+msgstr "Không đổi được mật khẩu; hãy đăng nhập lại rồi thử lại."
+
+msgid "Bu hesap şu anda kullanılamıyor."
+msgstr "Tài khoản này hiện không dùng được."
+
+msgid "Öğrenci Modu"
+msgstr "Chế độ học sinh"
+
+msgid "PIN ile Giriş"
+msgstr "Đăng nhập bằng PIN"
+
+msgid "QR ile Giriş"
+msgstr "Đăng nhập bằng QR"
+
+msgid "ya da parolayla:"
+msgstr "hoặc bằng mật khẩu:"
+
+msgid "Öğretmen"
+msgstr "Giáo viên"
+
+msgid "Öğrenci"
+msgstr "Học sinh"
+
+msgid "‹ Geri"
+msgstr "‹ Quay lại"
+
+msgid "Parolayla giriş (PIN belirlemek için)"
+msgstr "Đăng nhập bằng mật khẩu (để đặt PIN)"
+
+msgid "Bu hesap Bacak Onay'a kayıtlı değil. PIN ile girin ya da oturumda Denetim Merkezi → Bacak Onay ile telefonu kaydedin."
+msgstr "Tài khoản này chưa đăng ký với Bacak Onay. Hãy đăng nhập bằng PIN hoặc đăng ký điện thoại trong phiên tại Trung tâm điều khiển → Bacak Onay."
+
+msgid "Giriş PIN'inizi girin"
+msgstr "Nhập PIN đăng nhập"
+
+msgid "Telefondaki Bacak Onay'da \"QR ile giriş\" ile okutun ya da kodu girin"
+msgstr "Quét bằng \"Đăng nhập bằng QR\" trong Bacak Onay trên điện thoại, hoặc nhập mã"
+
+msgid "QR'ın süresi doldu — yenilemek için dokunun"
+msgstr "Mã QR đã hết hạn — chạm để làm mới"
+
+msgid "Şu anki parolanız (yöneticinin verdiği ilk parola)"
+msgstr "Mật khẩu hiện tại (mật khẩu đầu tiên do quản trị viên cấp)"
+
+msgid "Yeni parola"
+msgstr "Mật khẩu mới"
+
+msgid "Yeni parolayı tekrar girin"
+msgstr "Nhập lại mật khẩu mới"
+
+msgid "İlk girişiniz: yöneticinin verdiği parolayı kendi parolanızla değiştirin."
+msgstr "Lần đăng nhập đầu tiên: hãy thay mật khẩu của quản trị viên bằng mật khẩu của bạn."
+
+msgid "Parolanızın süresi doldu; yeni bir parola belirleyin."
+msgstr "Mật khẩu của bạn đã hết hạn; hãy đặt mật khẩu mới."
+
+msgid "Parolalar eşleşmiyor."
+msgstr "Các mật khẩu không khớp."
+
+msgid "Yeni parola eskisiyle aynı olamaz."
+msgstr "Mật khẩu mới không được trùng mật khẩu cũ."
+
+msgid "Parola girilmedi."
+msgstr "Chưa nhập mật khẩu."
+
+msgid "Bu uzunlukta parola kabul edilmiyor."
+msgstr "Không chấp nhận mật khẩu có độ dài này."
+
+msgid "Bu parola daha önce kullanılmış; başka bir parola seçin."
+msgstr "Mật khẩu này đã từng được dùng; hãy chọn mật khẩu khác."
+
+msgid "Parola değiştirilemedi."
+msgstr "Không đổi được mật khẩu."
+
+msgid "Çok fazla yanlış deneme. {} sn bekleyin."
+msgstr "Sai quá nhiều lần. Hãy đợi {} giây."
+
+msgid "Bu hesap için giriş PIN'i yok. Parolayla girip Masaüstü Ayarları → \"Giriş PIN'i Belirle\" ile belirleyin."
+msgstr "Tài khoản này không có PIN đăng nhập. Hãy đăng nhập bằng mật khẩu và đặt PIN tại Cài đặt màn hình nền → \"Đặt PIN đăng nhập\"."
+
+msgid "PIN en az {} haneli olmalı. Parolayla girip Masaüstü Ayarları → \"Giriş PIN'ini Değiştir\" ile yenileyin."
+msgstr "PIN phải có ít nhất {} chữ số. Hãy đăng nhập bằng mật khẩu và đổi PIN tại Cài đặt màn hình nền → \"Đổi PIN đăng nhập\"."
+
+msgid "Yanlış PIN. {} sn bekleyin."
+msgstr "Sai PIN. Hãy đợi {} giây."
+
+msgid "Yanlış PIN."
+msgstr "Sai PIN."
+
+msgid "{} Kurulum"
+msgstr "Cài đặt {}"
+
+msgid "sürüm 0.1.0"
+msgstr "phiên bản 0.1.0"
+
+msgid "‹  Geri"
+msgstr "‹  Quay lại"
+
+msgid "İleri  ›"
+msgstr "Tiếp  ›"
+
+msgid "Dil ve Klavye"
+msgstr "Ngôn ngữ và bàn phím"
+
+msgid "Kurulum ve kurulacak sistem bu ayarları kullanacak. Klavye düzeni dile göre önerilir; isterseniz değiştirin."
+msgstr "Trình cài đặt và hệ thống được cài sẽ dùng các thiết lập này. Bố cục bàn phím được gợi ý theo ngôn ngữ; bạn có thể thay đổi."
+
+msgid "Sistem dili"
+msgstr "Ngôn ngữ hệ thống"
+
+msgid "Klavye düzeni"
+msgstr "Bố cục bàn phím"
+
+msgid "Saat Dilimi"
+msgstr "Múi giờ"
+
+msgid "Sistem saati bu dilime göre ayarlanacak. Listeyi parmağınızla kaydırın ya da arayın."
+msgstr "Đồng hồ hệ thống sẽ theo múi giờ này. Cuộn danh sách bằng ngón tay hoặc tìm kiếm."
+
+msgid "Ara — örn. Istanbul"
+msgstr "Tìm — ví dụ: Istanbul"
+
+msgid "Temizle"
+msgstr "Xóa sạch"
+
+msgid "Seçili: {}"
+msgstr "Đã chọn: {}"
+
+msgid "Boyut"
+msgstr "Kích thước"
+
+msgid "Ekle"
+msgstr "Thêm"
+
+msgid "Disk Bölümleme"
+msgstr "Phân vùng ổ đĩa"
+
+msgid "Var olan bölümlere görev atayın. Yalnızca biçimlendirmeyi açtığınız bölümler silinir."
+msgstr "Gán vai trò cho các phân vùng hiện có. Chỉ những phân vùng bạn đánh dấu định dạng mới bị xóa."
+
+msgid "Otomatik kurulum seçili diski tamamen siler ve GPT + ESP + ext4 kök düzeni oluşturur."
+msgstr "Cài đặt tự động sẽ xóa toàn bộ ổ đĩa đã chọn và tạo GPT + ESP + phân vùng gốc ext4."
+
+msgid "{} — kurulum ortamı, kullanılamaz"
+msgstr "{} — phương tiện cài đặt, không dùng được"
+
+msgid " — çıkarılabilir"
+msgstr " — tháo rời được"
+
+msgid "Seçili diskte bölüm yok. Bir disk seçin."
+msgstr "Ổ đĩa đã chọn không có phân vùng nào. Hãy chọn ổ đĩa."
+
+msgid "Biçimlendir"
+msgstr "Định dạng"
+
+msgid "Boş alanlar — yeni bölüm oluşturun"
+msgstr "Vùng trống — tạo phân vùng mới"
+
+msgid "Planlanan yeni bölümler"
+msgstr "Các phân vùng mới dự kiến"
+
+msgid "Kaldır"
+msgstr "Gỡ bỏ"
+
+msgid "Elle bölümleme (ileri düzey)"
+msgstr "Phân vùng thủ công (nâng cao)"
+
+msgid "Kullanıcı ve Sistem"
+msgstr "Người dùng và hệ thống"
+
+msgid "Yönetici yetkisi (sudo) bu kullanıcıya verilecek. Alana dokununca ekran klavyesi açılır."
+msgstr "Người dùng này sẽ có quyền quản trị (sudo). Bàn phím ảo mở ra khi bạn chạm vào ô nhập."
+
+msgid "Kullanıcı adı"
+msgstr "Tên người dùng"
+
+msgid "Bilgisayar adı"
+msgstr "Tên máy tính"
+
+msgid "Çok zayıf"
+msgstr "Rất yếu"
+
+msgid "Zayıf"
+msgstr "Yếu"
+
+msgid "İyi"
+msgstr "Tốt"
+
+msgid "Güçlü"
+msgstr "Mạnh"
+
+msgid "Parola (tekrar)"
+msgstr "Mật khẩu (nhập lại)"
+
+msgid "Parolalar eşleşiyor"
+msgstr "Các mật khẩu khớp nhau"
+
+msgid "Parolalar eşleşmiyor"
+msgstr "Các mật khẩu không khớp nhau"
+
+msgid "Giriş PIN'i (6–8 rakam)"
+msgstr "PIN đăng nhập (6–8 chữ số)"
+
+msgid "Giriş ekranında Öğretmen → PIN ile Giriş"
+msgstr "Trên màn hình đăng nhập: Giáo viên → Đăng nhập bằng PIN"
+
+msgid "PIN (tekrar)"
+msgstr "PIN (nhập lại)"
+
+msgid "PIN'ler eşleşiyor"
+msgstr "Các mã PIN khớp nhau"
+
+msgid "PIN'ler eşleşmiyor"
+msgstr "Các mã PIN không khớp nhau"
+
+msgid "root parolası kullanıcı parolasıyla aynı olsun"
+msgstr "dùng mật khẩu người dùng cho cả root"
+
+msgid "Kurulum Tamamlandı"
+msgstr "Cài đặt hoàn tất"
+
+msgid "Kurulum Başarısız"
+msgstr "Cài đặt không thành công"
+
+msgid "Kuruluyor…"
+msgstr "Đang cài đặt…"
+
+msgid "Özet"
+msgstr "Tóm tắt"
+
+msgid "Kurulum ortamını çıkarıp yeniden başlatabilirsiniz."
+msgstr "Bạn có thể tháo phương tiện cài đặt và khởi động lại."
+
+msgid "Başlamadan önce seçimlerinizi gözden geçirin. Bu işlem geri alınamaz."
+msgstr "Hãy xem lại các lựa chọn trước khi bắt đầu. Không thể hoàn tác thao tác này."
+
+msgid "İlk açılışta bir adım kaldı (Secure Boot)"
+msgstr "Còn một bước ở lần khởi động đầu tiên (Secure Boot)"
+
+msgid "Dokunmatik sürücünün yüklenebilmesi için bu makinenin anahtarı onaylanmalı. Klavye gerekir.\n1. Yeniden başlatınca gelen mavi ekranda 10 saniye içinde bir tuşa basın.\n2. \"Enroll MOK\" → \"Continue\" → \"Yes\" seçin, yandaki kodu yazın, sonra \"Reboot\".\nEkran geçilirse kayıt sonradan istenebilir: sudo mokutil --import /var/lib/dkms/mok.pub"
+msgstr "Để nạp trình điều khiển cảm ứng, phải chấp thuận khóa của máy này. Cần có bàn phím.\n1. Sau khi khởi động lại, nhấn một phím trong vòng 10 giây trên màn hình xanh.\n2. Chọn \"Enroll MOK\" → \"Continue\" → \"Yes\", gõ mã bên cạnh, rồi \"Reboot\".\nNếu lỡ màn hình đó, bạn có thể yêu cầu lại sau: sudo mokutil --import /var/lib/dkms/mok.pub"
+
+msgid "Kod"
+msgstr "Mã"
+
+msgid "Kurulum yarıda kesilirse disk kullanılamaz durumda kalır."
+msgstr "Nếu việc cài đặt bị gián đoạn, ổ đĩa sẽ không dùng được."
+
+msgid "Yeniden Dene"
+msgstr "Thử lại"
+
+msgid "Kurulumu Başlat"
+msgstr "Bắt đầu cài đặt"
+
+msgid "Devam et"
+msgstr "Tiếp tục"
+
+msgid "Evet, iptal et"
+msgstr "Có, hủy"
+
+msgid "Yeniden Başlat"
+msgstr "Khởi động lại"
+
+msgid "Gizle"
+msgstr "Ẩn"
+
+msgid "Göster"
+msgstr "Hiện"
+
+msgid "Bölümleme"
+msgstr "Phân vùng"
+
+msgid "Kurulum"
+msgstr "Cài đặt"
+
+msgid "Dil: {}"
+msgstr "Ngôn ngữ: {}"
+
+msgid "Klavye: {}"
+msgstr "Bàn phím: {}"
+
+msgid "Saat dilimi: {}"
+msgstr "Múi giờ: {}"
+
+msgid "Bilgisayar adı: {}"
+msgstr "Tên máy tính: {}"
+
+msgid "Kullanıcı: {}"
+msgstr "Người dùng: {}"
+
+msgid "Önyükleme: {}"
+msgstr "Khởi động: {}"
+
+msgid "BIOS (eski)"
+msgstr "BIOS (cũ)"
+
+msgid "⚠ Yukarıda biçimlendirilecek olarak işaretlenen bölümlerdeki TÜM veriler silinecek."
+msgstr "⚠ TOÀN BỘ dữ liệu trên các phân vùng được đánh dấu định dạng ở trên sẽ bị xóa."
+
+msgid "İptal ediliyor…"
+msgstr "Đang hủy…"
+
+msgid "Kurulum başarısız: {}"
+msgstr "Cài đặt không thành công: {}"
+
+msgid "Boş alan — {}"
+msgstr "Vùng trống — {}"
+
+msgid "{} — {} (boş alanda #{})"
+msgstr "{} — {} (trong vùng trống số {})"
+
+msgid "Hedef disk: {}"
+msgstr "Ổ đĩa đích: {}"
+
+msgid "Düzen: otomatik (disk tamamen silinecek)"
+msgstr "Bố cục: tự động (xóa toàn bộ ổ đĩa)"
+
+msgid "kalan alan"
+msgstr "phần còn lại"
+
+msgid "Düzen: elle (yalnızca seçilen bölümler değişecek)"
+msgstr "Bố cục: thủ công (chỉ các phân vùng đã chọn thay đổi)"
+
+msgid "biçimlendirilecek → {}"
+msgstr "sẽ định dạng → {}"
+
+msgid "korunacak"
+msgstr "giữ nguyên"
+
+msgid "silinecek"
+msgstr "sẽ xóa"
+
+msgid "yeni bölüm → {}"
+msgstr "phân vùng mới → {}"
+
+msgid "Kullanma"
+msgstr "Không dùng"
+
+msgid "Kök dizin (/)"
+msgstr "Gốc (/)"
+
+msgid "Takas"
+msgstr "Hoán đổi"
+
+msgid "kurulum kullanıcı tarafından iptal edildi"
+msgstr "người dùng đã hủy cài đặt"
+
+msgid "`{}` başlatılamadı"
+msgstr "không khởi chạy được `{}`"
+
+msgid "alt sürecin çıktısı okunamadı"
+msgstr "không đọc được đầu ra của tiến trình con"
+
+msgid "alt süreç beklenemedi"
+msgstr "không chờ được tiến trình con"
+
+msgid "stderr thread paniği"
+msgstr "luồng stderr bị lỗi"
+
+msgid "`{}` başarısız oldu ({}):\n{}"
+msgstr "`{}` thất bại ({}):\n{}"
+
+msgid "`{}` başarısız oldu ({}): {}"
+msgstr "`{}` thất bại ({}): {}"
+
+msgid "çıktı geçerli UTF-8 değil"
+msgstr "đầu ra không phải UTF-8 hợp lệ"
+
+msgid "`{}` girdisine yazılamadı"
+msgstr "không ghi được vào đầu vào của `{}`"
+
+msgid "biçimlendirilmemiş"
+msgstr "chưa định dạng"
+
+msgid "lsblk çalıştırılamadı — util-linux kurulu mu?"
+msgstr "không chạy được lsblk — đã cài util-linux chưa?"
+
+msgid "lsblk çıktısı ayrıştırılamadı"
+msgstr "không phân tích được đầu ra của lsblk"
+
+msgid "Bilinmeyen aygıt"
+msgstr "Thiết bị không rõ"
+
+msgid "sfdisk çıktısı ayrıştırılamadı"
+msgstr "không phân tích được đầu ra của sfdisk"
+
+msgid "Disk bölümleniyor…"
+msgstr "Đang phân vùng ổ đĩa…"
+
+msgid "Dosya sistemleri oluşturuluyor…"
+msgstr "Đang tạo hệ thống tệp…"
+
+msgid "Hedef bağlanıyor…"
+msgstr "Đang gắn đích…"
+
+msgid "Taban sistem kuruluyor…"
+msgstr "Đang cài hệ thống cơ sở…"
+
+msgid "Sistem yapılandırılıyor…"
+msgstr "Đang cấu hình hệ thống…"
+
+msgid "Çekirdek modülleri imzalanıyor…"
+msgstr "Đang ký các mô-đun nhân…"
+
+msgid "Kullanıcı oluşturuluyor…"
+msgstr "Đang tạo người dùng…"
+
+msgid "Önyükleyici kuruluyor…"
+msgstr "Đang cài trình nạp khởi động…"
+
+msgid "Temizleniyor…"
+msgstr "Đang dọn dẹp…"
+
+msgid "aşama başarısız: {}"
+msgstr "bước thất bại: {}"
+
+msgid "{} altında squashfs bulunamadı — canlı ortamdan mı çalıştırılıyor?"
+msgstr "không tìm thấy squashfs trong {} — có đang chạy từ hệ thống live không?"
+
+msgid "Arch tabanlı sistem: modül imzalama yok (Secure Boot kapalı olmalı)."
+msgstr "Hệ thống dựa trên Arch: không ký mô-đun (phải tắt Secure Boot)."
+
+msgid "dkms yok: imzalanacak modül yok."
+msgstr "không có dkms: không có mô-đun nào để ký."
+
+msgid "kalıptan gelen {} silindi"
+msgstr "đã xóa {} khỏi ảnh hệ thống"
+
+msgid "dkms status okunamadı"
+msgstr "không đọc được trạng thái dkms"
+
+msgid "Kurulu DKMS modülü yok."
+msgstr "Không có mô-đun DKMS nào được cài."
+
+msgid "dkms yeni imzalama anahtarı üretmedi ({} yok)"
+msgstr "dkms không tạo khóa ký mới (thiếu {})"
+
+msgid "Modüller bu makineye özel anahtarla imzalandı."
+msgstr "Các mô-đun đã được ký bằng khóa riêng của máy này."
+
+msgid "Secure Boot: anahtar MOK kaydı için sıraya alındı."
+msgstr "Secure Boot: khóa đang chờ đăng ký MOK."
+
+msgid "UYARI: MOK kaydı istenemedi ({}). Kurulumdan sonra: sudo mokutil --import {}"
+msgstr "CẢNH BÁO: không yêu cầu được đăng ký MOK ({}). Sau khi cài đặt: sudo mokutil --import {}"
+
+msgid "Elle bölümleme: bölüm tablosu korunuyor."
+msgstr "Phân vùng thủ công: giữ nguyên bảng phân vùng."
+
+msgid "{}: {} hazır"
+msgstr "{}: {} đã sẵn sàng"
+
+msgid "kök bölüm planda yok"
+msgstr "kế hoạch không có phân vùng gốc"
+
+msgid "Canlı ortam ayarları temizlendi."
+msgstr "Đã dọn các thiết lập của hệ thống live."
+
+msgid "canlı ortam kullanıcısı siliniyor: {}"
+msgstr "đang xóa người dùng live: {}"
+
+msgid "pacman anahtarlığı oluşturuluyor…"
+msgstr "đang tạo chùm khóa pacman…"
+
+msgid "{} okunamadı"
+msgstr "không đọc được {}"
+
+msgid "{} yazılamadı"
+msgstr "không ghi được {}"
+
+msgid "kalıpta çekirdek yok ({}/*/vmlinuz)"
+msgstr "ảnh hệ thống không có nhân ({}/*/vmlinuz)"
+
+msgid "/etc/passwd okunamadı"
+msgstr "không đọc được /etc/passwd"
+
+msgid "{} /etc/passwd içinde yok"
+msgstr "{} không có trong /etc/passwd"
+
+msgid "{} oluşturulamadı"
+msgstr "không tạo được {}"
+
+msgid "{} için UUID okunamadı"
+msgstr "không đọc được UUID của {}"
+
+msgid "{} okunamadı — tzdata kurulu mu?"
+msgstr "không đọc được {} — đã cài tzdata chưa?"
+
+msgid "EFI Sistem Bölümü"
+msgstr "Phân vùng hệ thống EFI"
+
+msgid "BIOS önyükleme bölümü"
+msgstr "Phân vùng khởi động BIOS"
+
+msgid "Takas alanı"
+msgstr "Vùng hoán đổi"
+
+msgid "biçimlendirilmez"
+msgstr "không định dạng"
+
+msgid "{} kurulum için uygun değil (en az {} gerekli)"
+msgstr "{} không phù hợp để cài đặt (cần ít nhất {})"
+
+msgid "BacakOS Kur"
+msgstr "Trình cài đặt BacakOS"
+
+msgid "Sistem Yükleyici"
+msgstr "Trình cài đặt hệ thống"
+
+msgid "BacakOS'u sabit diske kurar"
+msgstr "Cài BacakOS vào ổ cứng"
+
+msgid "Vazgeç"
+msgstr "Hủy"
+
+msgid "Sürüm {}"
+msgstr "Phiên bản {}"
+
+msgid "Telefonla iki adımlı giriş ayarı."
+msgstr "Đăng nhập hai bước bằng điện thoại."
+
+msgid "Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri."
+msgstr "Phần mềm tự do: GNU GPL 3.0 trở lên."
+
+msgid "Hakkında"
+msgstr "Giới thiệu"
+
+msgid "İki adımlı giriş: giriş ekranında paroladan sonra telefonunuzdaki Bacak Onay uygulamasının ürettiği 6 haneli kod da sorulur. Parolanız ele geçse bile telefonunuz olmadan oturum açılamaz."
+msgstr "Đăng nhập hai bước: sau mật khẩu, màn hình đăng nhập còn hỏi mã 6 chữ số từ ứng dụng Bacak Onay trên điện thoại. Dù mật khẩu bị đánh cắp, không ai đăng nhập được nếu thiếu điện thoại của bạn."
+
+msgid "Ayarı görmek ve değiştirmek için yönetici parolanızı girin:"
+msgstr "Nhập mật khẩu quản trị để xem và thay đổi thiết lập:"
+
+msgid "Devam"
+msgstr "Tiếp tục"
+
+msgid "Telefonu eşle"
+msgstr "Ghép nối điện thoại"
+
+msgid "1. Telefonda Bacak Onay'ı açın, + → QR tara ile soldaki kodu okutun."
+msgstr "1. Mở Bacak Onay trên điện thoại và quét mã bên trái bằng + → Quét QR."
+
+msgid "2. Uygulamada beliren kodu yazın:"
+msgstr "2. Gõ mã hiện trong ứng dụng:"
+
+msgid "Onayla"
+msgstr "Xác nhận"
+
+msgid "Denetleniyor…"
+msgstr "Đang kiểm tra…"
+
+msgid "İki adımlı giriş AÇIK"
+msgstr "Đăng nhập hai bước đang BẬT"
+
+msgid "Girişte paroladan sonra telefondaki kod sorulur. Yeni bir telefona geçtiyseniz yeniden eşleyin; eski telefondaki kayıt geçersiz olur."
+msgstr "Sau mật khẩu sẽ hỏi mã trên điện thoại. Nếu bạn có điện thoại mới, hãy ghép nối lại; mục trên điện thoại cũ sẽ mất hiệu lực."
+
+msgid "Yeni telefonla yeniden eşle"
+msgstr "Ghép nối điện thoại mới"
+
+msgid "İki adımlı girişi kapat"
+msgstr "Tắt đăng nhập hai bước"
+
+msgid "İki adımlı giriş KAPALI"
+msgstr "Đăng nhập hai bước đang TẮT"
+
+msgid "Açmak için telefona Bacak Onay uygulamasını kurun, uygulamada kasayı oluşturun (telefonda ekran kilidi olmalı) ve aşağıdaki düğmeye basın."
+msgstr "Để bật, hãy cài ứng dụng Bacak Onay trên điện thoại, tạo két trong ứng dụng (điện thoại phải có khóa màn hình) rồi nhấn nút bên dưới."
+
+msgid "Telefonu eşle ve aç"
+msgstr "Ghép nối điện thoại và bật"
+
+msgid "Başlatılamadı: {}"
+msgstr "Không khởi động được: {}"
+
+msgid "QR hazırlanıyor…"
+msgstr "Đang chuẩn bị mã QR…"
+
+msgid "QR oluşturulamadı (zaman aşımı). Yeniden deneyin."
+msgstr "Không tạo được mã QR (hết thời gian). Hãy thử lại."
+
+msgid "Kod tutmadı ({}). Telefonun saati otomatik mi? Yeni kodu yazın."
+msgstr "Mã không khớp ({}). Giờ điện thoại có được đặt tự động không? Hãy gõ mã mới."
+
+msgid "✓ Etkin. Bir sonraki girişte paroladan sonra Bacak Onay kodu sorulacak."
+msgstr "✓ Đã bật. Lần đăng nhập tới sẽ hỏi mã Bacak Onay sau mật khẩu."
+
+msgid "Vazgeçildi; hiçbir şey değişmedi."
+msgstr "Đã hủy; không có gì thay đổi."
+
+msgid "3 hatalı deneme; hiçbir şey değişmedi. Yeniden deneyebilirsiniz."
+msgstr "3 lần thử sai; không có gì thay đổi. Bạn có thể thử lại."
+
+msgid "Bu hesapta iki adımlı giriş zaten açık."
+msgstr "Tài khoản này đã bật đăng nhập hai bước."
+
+msgid "QR oluşturulamadı."
+msgstr "Không tạo được mã QR."
+
+msgid "Emin misiniz? Kapatmak için yeniden dokunun"
+msgstr "Bạn chắc chứ? Chạm lần nữa để tắt"
+
+msgid "İki adımlı giriş kapatıldı. Telefondaki kaydı da silebilirsiniz."
+msgstr "Đã tắt đăng nhập hai bước. Bạn cũng có thể xóa mục trên điện thoại."
+
+msgid "İşlem yapılamadı: {}"
+msgstr "Không thực hiện được: {}"
+
+msgid "Parola yanlış ya da bu hesap yönetici (sudo) yetkisine sahip değil."
+msgstr "Mật khẩu sai hoặc tài khoản này không có quyền quản trị (sudo)."
+
+msgid "G/Ç hatası: {}"
+msgstr "Lỗi vào/ra: {}"
+
+msgid "güvensiz kayıt: {}"
+msgstr "mục không an toàn: {}"
+
+msgid "bozuk kayıt: {}"
+msgstr "mục bị hỏng: {}"
+
+msgid "geçersiz kullanıcı adı"
+msgstr "tên người dùng không hợp lệ"
+
+msgid "{} izinleri {} (grup/diğerleri erişememeli)"
+msgstr "{}: quyền {} (nhóm và người khác không được truy cập)"
+
+msgid "{} dizin değil"
+msgstr "{} không phải thư mục"
+
+msgid "{} sembolik bağlantı"
+msgstr "{} là liên kết tượng trưng"
+
+msgid "{} normal dosya değil"
+msgstr "{} không phải tệp thông thường"
+
+msgid "anahtar=değer bekleniyordu"
+msgstr "cần dạng khóa=giá trị"
+
+msgid "secret base32 değil"
+msgstr "secret không phải base32"
+
+msgid "secret 80 bitten kısa"
+msgstr "secret ngắn hơn 80 bit"
+
+msgid "digits 6/8, period 15–300 olmalı"
+msgstr "digits phải là 6/8, period 15–300"
+
+msgid "kullanıcı belirtin (ör. `sudo bacakonay kur ayse`)"
+msgstr "hãy chỉ định người dùng (ví dụ `sudo bacakonay kur ayse`)"
+
+msgid "geçersiz kullanıcı adı: {}"
+msgstr "tên người dùng không hợp lệ: {}"
+
+msgid "sistemde böyle bir kullanıcı yok: {}"
+msgstr "hệ thống không có người dùng này: {}"
+
+msgid "geçersiz hane sayısı: {}"
+msgstr "số chữ số không hợp lệ: {}"
+
+msgid "hane sayısı 6 ya da 8 olmalı"
+msgstr "số chữ số phải là 6 hoặc 8"
+
+msgid "{} zaten kayıtlı. Yeni anahtar eski telefon kaydını geçersiz kılar; emin iseniz `--zorla` ekleyin."
+msgstr "{} đã được đăng ký. Khóa mới sẽ vô hiệu hóa mục trên điện thoại cũ; nếu chắc chắn, hãy thêm `--zorla`."
+
+msgid "kod onayı için etkileşimli terminal gerekli"
+msgstr "cần terminal tương tác để xác nhận mã"
+
+msgid "iptal edildi; hiçbir şey değiştirilmedi"
+msgstr "đã hủy; không có gì thay đổi"
+
+msgid "3 hatalı deneme; hiçbir şey değiştirilmedi"
+msgstr "3 lần thử sai; không có gì thay đổi"
+
+msgid "arayüz kipi yalnız `sudo` ile çalışır"
+msgstr "chế độ giao diện chỉ chạy được với `sudo`"
+
+msgid "{} kayıtlı değil"
+msgstr "{} chưa đăng ký"
+
+msgid "kod geçersiz (saat kayması ya da yanlış kayıt?)"
+msgstr "mã không hợp lệ (đồng hồ lệch hay nhầm mục?)"
+
+msgid "İki adımlı giriş"
+msgstr "Đăng nhập hai bước"
+
+msgid "Giriş ekranında telefondaki kodu da soran iki adımlı doğrulamayı açın veya kapatın"
+msgstr "Bật hoặc tắt xác minh hai bước, yêu cầu thêm mã trên điện thoại khi đăng nhập"
+
+msgid "Dokunmatik tahtalar için, sayfanın üzerine yazılıp çizilebilen web tarayıcısı."
+msgstr "Trình duyệt web cho bảng cảm ứng, cho phép viết và vẽ lên trang."
+
+msgid "Hazırlanıyor…"
+msgstr "Đang chuẩn bị…"
+
+msgid "Aç"
+msgstr "Mở"
+
+msgid "Klasörü aç"
+msgstr "Mở thư mục"
+
+msgid "İptal edildi"
+msgstr "Đã hủy"
+
+msgid "İndirilemedi: {}"
+msgstr "Không tải về được: {}"
+
+msgid "İndirildi · {}"
+msgstr "Đã tải về · {}"
+
+msgid "Bağlantıyı kopyala"
+msgstr "Sao chép liên kết"
+
+msgid "Yeni sekmede aç"
+msgstr "Mở trong thẻ mới"
+
+msgid "Kopyala"
+msgstr "Sao chép"
+
+msgid "Yapıştır"
+msgstr "Dán"
+
+msgid "Tümünü seç"
+msgstr "Chọn tất cả"
+
+msgid "Bağlantı panoya kopyalandı"
+msgstr "Đã sao chép liên kết vào bảng nhớ tạm"
+
+msgid "Panoya kopyalandı"
+msgstr "Đã sao chép vào bảng nhớ tạm"
+
+msgid "Yeni sekme"
+msgstr "Thẻ mới"
+
+msgid "Geri"
+msgstr "Lùi"
+
+msgid "İleri"
+msgstr "Tiến"
+
+msgid "Yenile"
+msgstr "Tải lại"
+
+msgid "Ana sayfa"
+msgstr "Trang chủ"
+
+msgid "Adres yazın ya da arayın"
+msgstr "Nhập địa chỉ hoặc tìm kiếm"
+
+msgid "Çiz"
+msgstr "Vẽ"
+
+msgid "Sayfanın üzerine yaz ve çiz"
+msgstr "Viết và vẽ lên trang"
+
+msgid "Sayfanın adresini kopyala"
+msgstr "Sao chép địa chỉ trang"
+
+msgid "Rüzgar hakkında"
+msgstr "Giới thiệu Rüzgar"
+
+msgid "Adres panoya kopyalandı"
+msgstr "Đã sao chép địa chỉ vào bảng nhớ tạm"
+
+msgid "Sekmeyi kapat"
+msgstr "Đóng thẻ"
+
+msgid "Kalem"
+msgstr "Bút"
+
+msgid "Fosforlu"
+msgstr "Bút dạ quang"
+
+msgid "Silgi"
+msgstr "Tẩy"
+
+msgid "İnce"
+msgstr "Mảnh"
+
+msgid "Orta"
+msgstr "Vừa"
+
+msgid "Kalın"
+msgstr "Đậm"
+
+msgid "Geri al"
+msgstr "Hoàn tác"
+
+msgid "Bitir"
+msgstr "Xong"
+
+msgid "Web Tarayıcısı"
+msgstr "Trình duyệt web"
+
+msgid "Sekmeli, üzerine yazılıp çizilebilen web tarayıcısı"
+msgstr "Trình duyệt web có thẻ, cho phép viết và vẽ"
+
+msgid "Bacak Belge Görüntüleyici"
+msgstr "Trình xem tài liệu Bacak"
+
+msgid "Yükleniyor…"
+msgstr "Đang tải…"
+
+msgid "Bu belge parolayla korunuyor."
+msgstr "Tài liệu này được bảo vệ bằng mật khẩu."
+
+msgid "Belge parolası"
+msgstr "Mật khẩu tài liệu"
+
+msgid "Dosya yöneticisini aç"
+msgstr "Mở trình quản lý tệp"
+
+msgid "Genişliğe sığdır"
+msgstr "Vừa chiều rộng"
+
+msgid "Sayfaya sığdır"
+msgstr "Vừa trang"
+
+msgid "Notları sil"
+msgstr "Xóa ghi chú"
+
+msgid "Açık"
+msgstr "Sáng"
+
+msgid "Koyu"
+msgstr "Tối"
+
+msgid "PDF, EPUB ve resim görüntüleyici."
+msgstr "Trình xem PDF, EPUB và ảnh."
+
+msgid "Açık belge yok. PDF, EPUB ya da resim dosyasını dosya yöneticisinde açın."
+msgstr "Chưa mở tài liệu nào. Hãy mở tệp PDF, EPUB hoặc ảnh trong trình quản lý tệp."
+
+msgid "Bu dosya türü açılamıyor: {}"
+msgstr "Không mở được loại tệp này: {}"
+
+msgid "beklenmeyen renk biçimi"
+msgstr "định dạng màu không mong đợi"
+
+msgid "dosya yolu UTF-8 değil"
+msgstr "đường dẫn tệp không phải UTF-8"
+
+msgid "PDF açılamadı: dosya bozuk ya da PDF değil.\n\n({})"
+msgstr "Không mở được PDF: tệp bị hỏng hoặc không phải PDF.\n\n({})"
+
+msgid "Sayfa {} gösterilemedi: {}"
+msgstr "Không hiển thị được trang {}: {}"
+
+msgid "PDF okunamadı: {}"
+msgstr "Không đọc được PDF: {}"
+
+msgid "Belgede gösterilecek sayfa yok."
+msgstr "Tài liệu không có trang nào để hiển thị."
+
+msgid "Parola yanlış."
+msgstr "Sai mật khẩu."
+
+msgid "Resim açılamadı: {}   {}/{}"
+msgstr "Không mở được ảnh: {}   {}/{}"
+
+msgid "EPUB açılamadı: dosya bozuk ya da EPUB değil.\n\n({})"
+msgstr "Không mở được EPUB: tệp bị hỏng hoặc không phải EPUB.\n\n({})"
+
+msgid "Kitapta okunacak bölüm yok."
+msgstr "Sách không có chương nào để đọc."
+
+msgid "(Bu bölüm okunamadı.)"
+msgstr "(Không đọc được chương này.)"
+
+msgid "Bölüm {}/{}"
+msgstr "Chương {}/{}"
+
+msgid "Genişlik"
+msgstr "Chiều rộng"
+
+msgid "Katalog yükleniyor…"
+msgstr "Đang tải danh mục…"
+
+msgid "Sırada"
+msgstr "Đang chờ"
+
+msgid "Güncelle"
+msgstr "Cập nhật"
+
+msgid "Kurulu"
+msgstr "Đã cài"
+
+msgid "Kur"
+msgstr "Cài đặt"
+
+msgid "Güncelleme var"
+msgstr "Có bản cập nhật"
+
+msgid "Uygulama bilgileri henüz indirilmemiş. Paket listesini yenileyin; şimdilik paketler adlarıyla listeleniyor."
+msgstr "Chưa tải thông tin ứng dụng. Hãy làm mới danh sách gói; tạm thời các gói được liệt kê theo tên."
+
+msgid "Uygulama bilgileri (AppStream) bulunamadı. Şimdilik paketler adlarıyla listeleniyor."
+msgstr "Không tìm thấy thông tin ứng dụng (AppStream). Tạm thời các gói được liệt kê theo tên."
+
+msgid "Bekleyin…"
+msgstr "Vui lòng đợi…"
+
+msgid "GÜNÜN UYGULAMASI"
+msgstr "ỨNG DỤNG TRONG NGÀY"
+
+msgid "Gösterilecek uygulama yok."
+msgstr "Không có ứng dụng nào để hiển thị."
+
+msgid "{} uygulama"
+msgstr "{} ứng dụng"
+
+msgid "Uygulama ya da paket ara"
+msgstr "Tìm ứng dụng hoặc gói"
+
+msgid "Tümü"
+msgstr "Tất cả"
+
+msgid "Tüm paketler"
+msgstr "Tất cả các gói"
+
+msgid "{} — sırada"
+msgstr "{} — đang chờ"
+
+msgid "Güncellemeler"
+msgstr "Cập nhật"
+
+msgid "Kuyruk"
+msgstr "Hàng đợi"
+
+msgid "Geçmiş"
+msgstr "Lịch sử"
+
+msgid "Güncellemeler aranıyor…"
+msgstr "Đang tìm bản cập nhật…"
+
+msgid "Sisteminiz güncel"
+msgstr "Hệ thống đã được cập nhật"
+
+msgid "{} güncelleme hazır"
+msgstr "{} bản cập nhật sẵn sàng"
+
+msgid "Güncelleniyor…"
+msgstr "Đang cập nhật…"
+
+msgid "Tümünü Güncelle"
+msgstr "Cập nhật tất cả"
+
+msgid "{} kurulu uygulama"
+msgstr "{} ứng dụng đã cài"
+
+msgid ".deb dosyası kur"
+msgstr "Cài tệp .deb"
+
+msgid "Kuyrukta iş yok."
+msgstr "Hàng đợi trống."
+
+msgid "Henüz işlem yapılmadı."
+msgstr "Chưa có thao tác nào."
+
+msgid "Kaynak:"
+msgstr "Nguồn:"
+
+msgid "Kaynak"
+msgstr "Nguồn"
+
+msgid "Sürüm"
+msgstr "Phiên bản"
+
+msgid "Sırada bekliyor"
+msgstr "Đang chờ trong hàng đợi"
+
+msgid "Kurulu paket"
+msgstr "Gói đã cài"
+
+msgid "Kurulum özeti"
+msgstr "Tóm tắt cài đặt"
+
+msgid "Bağımlılıklar hesaplanıyor…"
+msgstr "Đang tính các phụ thuộc…"
+
+msgid "Ek paketleri gizle"
+msgstr "Ẩn các gói bổ sung"
+
+msgid "Ek paketleri göster"
+msgstr "Hiện các gói bổ sung"
+
+msgid "İzinler ve erişim"
+msgstr "Quyền và truy cập"
+
+msgid "Paket: {}"
+msgstr "Gói: {}"
+
+msgid "Lisans: {}"
+msgstr "Giấy phép: {}"
+
+msgid ".deb dosyası seç"
+msgstr "Chọn tệp .deb"
+
+msgid "İndirilenler ve ev dizininde .deb dosyası bulunamadı.\nDosya yöneticisinden bir .deb dosyasını Küme ile de açabilirsiniz."
+msgstr "Không tìm thấy tệp .deb trong Tải về hoặc thư mục cá nhân.\nBạn cũng có thể mở tệp .deb bằng Küme từ trình quản lý tệp."
+
+msgid "Keşfet"
+msgstr "Khám phá"
+
+msgid "Kategoriler"
+msgstr "Danh mục"
+
+msgid "Ara"
+msgstr "Tìm kiếm"
+
+msgid "Kitaplık"
+msgstr "Thư viện"
+
+msgid "Dokunmatik uygulama mağazası ve paket yöneticisi (APT, Flatpak, .deb)."
+msgstr "Cửa hàng ứng dụng và trình quản lý gói cảm ứng (APT, Flatpak, .deb)."
+
+msgid "apt-get çalıştırılamadı: {}"
+msgstr "Không chạy được apt-get: {}"
+
+msgid "Başka bir paket işlemi sürüyor (dpkg kilitli). Bitince yeniden deneyin."
+msgstr "Đang có thao tác gói khác (dpkg bị khóa). Hãy thử lại khi thao tác đó xong."
+
+msgid "Paket depoda bulunamadı. Paket listesini yenileyip yeniden deneyin."
+msgstr "Không tìm thấy gói trong kho. Hãy làm mới danh sách gói rồi thử lại."
+
+msgid "Bağımlılıklar karşılanamıyor.{}"
+msgstr "Không đáp ứng được các phụ thuộc.{}"
+
+msgid "Diskte yeterli boş yer yok."
+msgstr "Không đủ dung lượng trống trên ổ đĩa."
+
+msgid "Paketler indirilemedi: ağ bağlantısını denetleyin."
+msgstr "Không tải được các gói: hãy kiểm tra kết nối mạng."
+
+msgid "Önceki bir kurulum yarım kalmış. Önce onarım gerekiyor (dpkg --configure -a)."
+msgstr "Lần cài đặt trước bị dở dang. Trước tiên cần sửa chữa (dpkg --configure -a)."
+
+msgid "Dosya geçerli bir .deb paketi değil."
+msgstr "Tệp không phải là gói .deb hợp lệ."
+
+msgid "Bu işlem temel sistem paketlerini kaldırırdı; engellendi."
+msgstr "Thao tác này sẽ gỡ các gói hệ thống thiết yếu; đã chặn."
+
+msgid "Bilinmeyen hata"
+msgstr "Lỗi không rõ"
+
+msgid "Dikkat: "
+msgstr "Chú ý: "
+
+msgid "flatpak çalıştırılamadı: {}"
+msgstr "Không chạy được flatpak: {}"
+
+msgid "flatpak hata verdi"
+msgstr "flatpak báo lỗi"
+
+msgid "uygulama meta verisi bulunamadı"
+msgstr "không tìm thấy siêu dữ liệu ứng dụng"
+
+msgid "{}sistem hizmetiyle konuşur: {}"
+msgstr "{}giao tiếp với dịch vụ hệ thống: {}"
+
+msgid " (salt okunur)"
+msgstr " (chỉ đọc)"
+
+msgid "Ağ erişimi"
+msgstr "Truy cập mạng"
+
+msgid "Paylaşım: {}"
+msgstr "Chia sẻ: {}"
+
+msgid "X11 ekranı (diğer pencereleri görebilir)"
+msgstr "Màn hình X11 (có thể thấy các cửa sổ khác)"
+
+msgid "Ses (hoparlör ve mikrofon)"
+msgstr "Âm thanh (loa và micrô)"
+
+msgid "Yazıcılar"
+msgstr "Máy in"
+
+msgid "SSH anahtarları"
+msgstr "Khóa SSH"
+
+msgid "GPG anahtarları"
+msgstr "Khóa GPG"
+
+msgid "Akıllı kart okuyucular"
+msgstr "Đầu đọc thẻ thông minh"
+
+msgid "{}oturum veri yoluna (D-Bus) tam erişim; korumalı alanın dışına çıkabilir"
+msgstr "{}toàn quyền truy cập bus phiên (D-Bus); có thể thoát khỏi hộp cát"
+
+msgid "{}sistem veri yoluna (D-Bus) tam erişim"
+msgstr "{}toàn quyền truy cập bus hệ thống (D-Bus)"
+
+msgid "Tüm aygıtlar (kamera, USB…)"
+msgstr "Mọi thiết bị (máy ảnh, USB…)"
+
+msgid "Ekran kartı hızlandırması"
+msgstr "Tăng tốc đồ họa"
+
+msgid "Sanallaştırma"
+msgstr "Ảo hóa"
+
+msgid "Giriş aygıtları (klavye, fare…)"
+msgstr "Thiết bị nhập (bàn phím, chuột…)"
+
+msgid "USB aygıtları"
+msgstr "Thiết bị USB"
+
+msgid "Aygıt: {}"
+msgstr "Thiết bị: {}"
+
+msgid "{}geliştirici kipi: diğer süreçleri izleyebilir"
+msgstr "{}chế độ nhà phát triển: có thể theo dõi các tiến trình khác"
+
+msgid "Özellik: {}"
+msgstr "Tính năng: {}"
+
+msgid "Diğer izin: {}={}"
+msgstr "Quyền khác: {}={}"
+
+msgid "{} klasörü{}"
+msgstr "thư mục {}{}"
+
+msgid "Tüm dosyalar (salt okunur)"
+msgstr "Mọi tệp (chỉ đọc)"
+
+msgid "{}tüm dosyalara yazabilir; korumalı alanın dışına çıkabilir"
+msgstr "{}có thể ghi vào mọi tệp; có thể thoát khỏi hộp cát"
+
+msgid "Ev dizinindeki tüm dosyalar (salt okunur)"
+msgstr "Mọi tệp trong thư mục cá nhân (chỉ đọc)"
+
+msgid "{}ev dizinindeki tüm dosyalara yazabilir (başlangıç betikleri dahil)"
+msgstr "{}có thể ghi vào mọi tệp trong thư mục cá nhân (kể cả tập lệnh khởi động)"
+
+msgid "Sistem programları (/usr){}"
+msgstr "Chương trình hệ thống (/usr){}"
+
+msgid "Sistem ayarları (/etc){}"
+msgstr "Thiết lập hệ thống (/etc){}"
+
+msgid "İndirilenler"
+msgstr "Tải xuống"
+
+msgid "Belgeler"
+msgstr "Tài liệu"
+
+msgid "Resimler"
+msgstr "Hình ảnh"
+
+msgid "Müzik"
+msgstr "Nhạc"
+
+msgid "Videolar"
+msgstr "Video"
+
+msgid "Masaüstü"
+msgstr "Màn hình nền"
+
+msgid "Ortak"
+msgstr "Công cộng"
+
+msgid "Şablonlar"
+msgstr "Mẫu"
+
+msgid "Takılı diskler{}"
+msgstr "Ổ đĩa đã gắn{}"
+
+msgid "Ekran ve ses yakalama (PipeWire)"
+msgstr "Ghi màn hình và âm thanh (PipeWire)"
+
+msgid "Dosyaları okuyabilir: {}"
+msgstr "Có thể đọc tệp: {}"
+
+msgid "{}dosyalara yazabilir: {}"
+msgstr "{}có thể ghi vào tệp: {}"
+
+msgid "{}korumalı alanın dışında komut çalıştırabilir"
+msgstr "{}có thể chạy lệnh ngoài hộp cát"
+
+msgid "{}oturum hizmetiyle konuşur: {}"
+msgstr "{}giao tiếp với dịch vụ phiên: {}"
+
+msgid "D-Bus hizmeti sunar: {}"
+msgstr "Cung cấp dịch vụ D-Bus: {}"
+
+msgid "Başka bir uygulamayla konuşur: {}"
+msgstr "Giao tiếp với ứng dụng khác: {}"
+
+msgid "Oca"
+msgstr "Th1"
+
+msgid "Şub"
+msgstr "Th2"
+
+msgid "Mar"
+msgstr "Th3"
+
+msgid "Nis"
+msgstr "Th4"
+
+msgid "May"
+msgstr "Th5"
+
+msgid "Haz"
+msgstr "Th6"
+
+msgid "Tem"
+msgstr "Th7"
+
+msgid "Ağu"
+msgstr "Th8"
+
+msgid "Eyl"
+msgstr "Th9"
+
+msgid "Eki"
+msgstr "Th10"
+
+msgid "Kas"
+msgstr "Th11"
+
+msgid "İnternet"
+msgstr "Internet"
+
+msgid "Medya"
+msgstr "Đa phương tiện"
+
+msgid "Grafik"
+msgstr "Đồ họa"
+
+msgid "Geliştirme"
+msgstr "Lập trình"
+
+msgid "Ofis"
+msgstr "Văn phòng"
+
+msgid "Eğitim"
+msgstr "Giáo dục"
+
+msgid "Oyun"
+msgstr "Trò chơi"
+
+msgid "Sistem"
+msgstr "Hệ thống"
+
+msgid "Kaldırma"
+msgstr "Gỡ bỏ"
+
+msgid "Güncelleme"
+msgstr "Cập nhật"
+
+msgid "Liste yenileme"
+msgstr "Làm mới danh sách"
+
+msgid "Yetkili yardımcı başlatılamadı: {}"
+msgstr "Không khởi chạy được trình trợ giúp đặc quyền: {}"
+
+msgid "Yetkilendirme yapılamadı: Polkit kimlik doğrulama aracı çalışmıyor."
+msgstr "Không thể cấp quyền: tác nhân xác thực Polkit không chạy."
+
+msgid "Yetki verilmedi: parola sorusu iptal edildi."
+msgstr "Không có quyền: yêu cầu mật khẩu đã bị hủy."
+
+msgid "Yetki verilmedi: parola sorusu iptal edildi ya da parola doğrulanamadı."
+msgstr "Không có quyền: yêu cầu mật khẩu đã bị hủy hoặc không xác minh được mật khẩu."
+
+msgid "Yetki verilmedi."
+msgstr "Không có quyền."
+
+msgid "Yetkili yardımcı başlatılamadı."
+msgstr "Không khởi chạy được trình trợ giúp đặc quyền."
+
+msgid "Yetki bekleniyor"
+msgstr "Đang chờ cấp quyền"
+
+msgid "Yetkili yardımcıya ulaşılamadı."
+msgstr "Không liên lạc được với trình trợ giúp đặc quyền."
+
+msgid "Yetkili yardımcı beklenmedik biçimde kapandı."
+msgstr "Trình trợ giúp đặc quyền đã đóng đột ngột."
+
+msgid "flatpak başarısız oldu"
+msgstr "flatpak thất bại"
+
+msgid "Başka bir paket işlemi bitmeyi bekliyor ({}, {})"
+msgstr "Đang chờ thao tác gói khác hoàn tất ({}, {})"
+
+msgid "Editörün Seçimi"
+msgstr "Lựa chọn của biên tập viên"
+
+msgid "Ekibimizin önerdikleri"
+msgstr "Được nhóm chúng tôi đề xuất"
+
+msgid "Popüler Dokunmatik Araçlar"
+msgstr "Công cụ cảm ứng phổ biến"
+
+msgid "Parmak ve kalemle rahat kullanılanlar"
+msgstr "Dễ dùng bằng ngón tay và bút"
+
+msgid "Fen, matematik, dil ve daha fazlası"
+msgstr "Khoa học, toán, ngôn ngữ và hơn thế nữa"
+
+msgid "Sistem ve Ağ"
+msgstr "Hệ thống và mạng"
+
+msgid "Bakım, güvenlik ve bağlantı araçları"
+msgstr "Công cụ bảo trì, bảo mật và kết nối"
+
+msgid "Yaratıcılık"
+msgstr "Sáng tạo"
+
+msgid "Çizim, fotoğraf, ses ve video"
+msgstr "Vẽ, ảnh, âm thanh và video"
+
+msgid "Ofis ve Verimlilik"
+msgstr "Văn phòng và năng suất"
+
+msgid "Oyunlar"
+msgstr "Trò chơi"
+
+msgid "Flathub'dan"
+msgstr "Từ Flathub"
+
+msgid "Korumalı alanda çalışan Flatpak uygulamaları"
+msgstr "Ứng dụng Flatpak chạy trong hộp cát"
+
+msgid "{} (yeni yapı)"
+msgstr "{} (bản dựng mới)"
+
+msgid "Son denetim: az önce"
+msgstr "Kiểm tra lần cuối: vừa xong"
+
+msgid "{} sistem paketi"
+msgstr "{} gói hệ thống"
+
+msgid "{} iş sırada"
+msgstr "{} tác vụ trong hàng đợi"
+
+msgid "Ad, açıklama ya da paket adıyla arayın; çiplerle daraltın."
+msgstr "Tìm theo tên, mô tả hoặc tên gói; thu hẹp bằng các nhãn."
+
+msgid "Sonuç bulunamadı. \"Tüm paketler\" çipiyle uygulama olmayan paketleri de arayabilirsiniz."
+msgstr "Không có kết quả. Với nhãn \"Mọi gói\", bạn cũng có thể tìm các gói không phải ứng dụng."
+
+msgid "İlk 300 sonuç"
+msgstr "300 kết quả đầu tiên"
+
+msgid "{} sonuç"
+msgstr "{} kết quả"
+
+msgid "İndirilecek: en çok {}"
+msgstr "Cần tải xuống: tối đa {}"
+
+msgid "Diskte kapladığı"
+msgstr "Dung lượng đã dùng"
+
+msgid "Diskte kaplayacak"
+msgstr "Dung lượng cần thiết"
+
+msgid "Çalışma ortamı: {} {} (kurulu değilse o da indirilir)"
+msgstr "Môi trường chạy: {} {} (cũng được tải nếu chưa cài)"
+
+msgid "İzinler okunamadı."
+msgstr "Không đọc được quyền."
+
+msgid "Uygulamanın izinleri okunamadı ({}); izinleri görülmeden kurulum yapılmaz."
+msgstr "Không đọc được quyền của ứng dụng ({}); không cài khi chưa xem được quyền."
+
+msgid "Korumalı alanda (sandbox) çalışır, ancak bazı izinleri bu sınırı aşar:"
+msgstr "Chạy trong hộp cát, nhưng một số quyền vượt quá giới hạn này:"
+
+msgid "Korumalı alanda (sandbox) çalışır; erişimi aşağıdakilerle sınırlıdır:"
+msgstr "Chạy trong hộp cát; quyền truy cập giới hạn ở:"
+
+msgid "Özel bir izin istemiyor"
+msgstr "Không yêu cầu quyền đặc biệt nào"
+
+msgid "Bu uygulama korumalı alanın dışına çıkabilecek izinler istiyor (\"Dikkat\" ile işaretli). Yalnız güvendiğiniz uygulamaları kurun."
+msgstr "Ứng dụng này yêu cầu các quyền cho phép thoát khỏi hộp cát (đánh dấu \"Chú ý\"). Chỉ cài ứng dụng bạn tin tưởng."
+
+msgid "Diskte kapladığı: {}"
+msgstr "Dung lượng đã dùng: {}"
+
+msgid "Kaldırılırsa {} paket daha kaldırılır"
+msgstr "Khi gỡ sẽ gỡ thêm {} gói khác"
+
+msgid "Paket zaten kurulu ya da yapılacak bir şey yok."
+msgstr "Gói đã được cài hoặc không có gì để làm."
+
+msgid "İndirilecek: {}"
+msgstr "Cần tải xuống: {}"
+
+msgid "Diskte kaplayacak: {}"
+msgstr "Dung lượng cần thiết: {}"
+
+msgid "{} ek paket (bağımlılık) kurulacak"
+msgstr "Sẽ cài thêm {} gói (phụ thuộc)"
+
+msgid "{} kurulu paket yükseltilecek"
+msgstr "Sẽ cập nhật {} gói đã cài"
+
+msgid "Kaldırılacak: {}"
+msgstr "Sẽ gỡ: {}"
+
+msgid "Bu paket sistemin temel bir parçası; kaldırılamaz."
+msgstr "Gói này là phần cốt lõi của hệ thống; không thể gỡ."
+
+msgid "Bu kurulum temel sistem paketlerini kaldırırdı ({}); engellendi."
+msgstr "Lần cài này sẽ gỡ các gói cốt lõi của hệ thống ({}); đã chặn."
+
+msgid "Bu işlem {} paketi kaldırır. Devam etmeden önce listeye göz atın."
+msgstr "Thao tác này gỡ {} gói. Hãy xem danh sách trước khi tiếp tục."
+
+msgid "Dikkat: masaüstü ya da paket sistemi için önemli paketler etkilenir ({}). Kaldırmak sistemi kullanılamaz bırakabilir."
+msgstr "Chú ý: ảnh hưởng đến các gói quan trọng cho màn hình nền hoặc hệ thống gói ({}). Gỡ chúng có thể khiến hệ thống không dùng được."
+
+msgid "Yerel dosya: imza denetimi yapılmaz; yalnız güvendiğiniz kaynaklardan kurun."
+msgstr "Tệp cục bộ: không kiểm tra chữ ký; chỉ cài từ nguồn tin cậy."
+
+msgid "Depodan gelir; paketin imzası apt tarafından doğrulanır."
+msgstr "Từ kho; chữ ký gói được apt xác minh."
+
+msgid "Sistem paketi: korumalı alan olmadan, kullanıcının tüm yetkileriyle çalışır."
+msgstr "Gói hệ thống: chạy không có hộp cát, với mọi quyền của người dùng."
+
+msgid "Paket listesi"
+msgstr "Danh sách gói"
+
+msgid "Uygulama bilgileri"
+msgstr "Thông tin ứng dụng"
+
+msgid "İzinler okunamadığı için kurulum yapılmadı."
+msgstr "Không cài vì không đọc được quyền."
+
+msgid "İzinler hesaplanıyor; biraz sonra yeniden deneyin."
+msgstr "Đang tính quyền; hãy thử lại sau giây lát."
+
+msgid "{} kaldırılsın mı?"
+msgstr "Gỡ {}?"
+
+msgid "Uygulama kaldırılacak. Belgeleriniz silinmez."
+msgstr "Ứng dụng sẽ bị gỡ. Tài liệu của bạn không bị xóa."
+
+msgid "{} kaldırılamaz: temel sistem paketleri etkilenir ({})."
+msgstr "Không thể gỡ {}: ảnh hưởng đến các gói cốt lõi của hệ thống ({})."
+
+msgid "{} ile birlikte ona bağlı {} paket daha kaldırılacak:\n{}"
+msgstr "Cùng với {} sẽ gỡ cả {} gói phụ thuộc vào nó:\n{}"
+
+msgid "{} kaldırılacak."
+msgstr "{} sẽ bị gỡ."
+
+msgid "\nBelgeleriniz ve ayarlarınız silinmez."
+msgstr "\nTài liệu và thiết lập của bạn không bị xóa."
+
+msgid "\n\nDİKKAT: {} sistem için önemli. Kaldırmak masaüstünü ya da paket yönetimini bozabilir."
+msgstr "\n\nCHÚ Ý: {} quan trọng với hệ thống. Gỡ nó có thể làm hỏng màn hình nền hoặc việc quản lý gói."
+
+msgid "Yine de kaldır"
+msgstr "Vẫn gỡ"
+
+msgid "{} kurulamaz: temel sistem paketlerini kaldırırdı ({})."
+msgstr "Không thể cài {}: sẽ gỡ các gói cốt lõi của hệ thống ({})."
+
+msgid "{} kurulsun mu?"
+msgstr "Cài {}?"
+
+msgid "Bu kurulum şu paketleri kaldıracak: {}"
+msgstr "Lần cài này sẽ gỡ các gói: {}"
+
+msgid "Çakışma nedeniyle kaldırılacak: {}"
+msgstr "Sẽ gỡ do xung đột: {}"
+
+msgid "depo bilinmiyor"
+msgstr "không rõ kho"
+
+msgid "izinler okunamadı"
+msgstr "không đọc được quyền"
+
+msgid "Yeni izinler"
+msgstr "Quyền mới"
+
+msgid "Güncelleme yeni izinler istiyor:\n{}"
+msgstr "Bản cập nhật yêu cầu quyền mới:\n{}"
+
+msgid "Yine de güncelle"
+msgstr "Vẫn cập nhật"
+
+msgid "Güncelleme temel paketleri kaldırırdı ({}); yapılmadı."
+msgstr "Bản cập nhật sẽ gỡ các gói cốt lõi ({}); đã không thực hiện."
+
+msgid "Tümü güncellensin mi?"
+msgstr "Cập nhật tất cả?"
+
+msgid "Güncelleme şu paketleri kaldıracak: {}"
+msgstr "Bản cập nhật sẽ gỡ các gói: {}"
+
+msgid "Sistem güncellemeleri"
+msgstr "Cập nhật hệ thống"
+
+msgid "kaldırıldı"
+msgstr "đã gỡ"
+
+msgid "güncellendi"
+msgstr "đã cập nhật"
+
+msgid "Sistem güncellendi ({} paket)."
+msgstr "Đã cập nhật hệ thống ({} gói)."
+
+msgid "Sistem güncellendi."
+msgstr "Đã cập nhật hệ thống."
+
+msgid "çıkış kodu {}"
+msgstr "mã thoát {}"
+
+msgid "Bu dosyanın adı desteklenmeyen karakterler içeriyor; yeniden adlandırıp tekrar deneyin."
+msgstr "Tên tệp này có ký tự không được hỗ trợ; hãy đổi tên rồi thử lại."
+
+msgid "{} okunamadı: geçerli bir .deb paketi değil."
+msgstr "Không đọc được {}: không phải gói .deb hợp lệ."
+
+msgid "başlatıcı yok"
+msgstr "không có trình khởi chạy"
+
+msgid "paket adı yok"
+msgstr "không có tên gói"
+
+msgid "geçersiz paket adı: {}"
+msgstr "tên gói không hợp lệ: {}"
+
+msgid "geçersiz .deb yolu"
+msgstr "đường dẫn .deb không hợp lệ"
+
+msgid "Hazırlanıyor"
+msgstr "Đang chuẩn bị"
+
+msgid "İndiriliyor"
+msgstr "Đang tải xuống"
+
+msgid "Paketler açılıyor"
+msgstr "Đang giải nén gói"
+
+msgid "Yapılandırılıyor"
+msgstr "Đang thiết lập"
+
+msgid "Kaldırılıyor"
+msgstr "Đang gỡ"
+
+msgid "Paket listesi yenileniyor"
+msgstr "Đang làm mới danh sách gói"
+
+msgid "Uygulama Mağazası"
+msgstr "Kho ứng dụng"
+
+msgid "Uygulama bul, kur ve güncelle"
+msgstr "Tìm, cài đặt và cập nhật ứng dụng"
+
+msgid "7z çıkarma işlemi başarısız"
+msgstr "giải nén bằng 7z thất bại"
+
+msgid "7z başarısız"
+msgstr "7z thất bại"
+
+msgid "tek dosya sıkıştırıcılar yalnızca bir dosya alır"
+msgstr "trình nén một tệp chỉ nhận một tệp"
+
+msgid "{} başlatılamadı: {}"
+msgstr "không khởi chạy được {}: {}"
+
+msgid "{} başarısız"
+msgstr "{} thất bại"
+
+msgid "compress başlatılamadı: {}"
+msgstr "không khởi chạy được compress: {}"
+
+msgid "Bağlanıyor…"
+msgstr "Đang kết nối…"
+
+msgid "Bağlama başarısız: {}"
+msgstr "Gắn thất bại: {}"
+
+msgid "Çıkarılıyor…"
+msgstr "Đang tháo…"
+
+msgid "Çıkarıldı"
+msgstr "Đã tháo"
+
+msgid "Çıkarma başarısız: {}"
+msgstr "Tháo thất bại: {}"
+
+msgid "Erişim reddedildi: {}"
+msgstr "Truy cập bị từ chối: {}"
+
+msgid "Geçersiz ağ adresi: {}"
+msgstr "Địa chỉ mạng không hợp lệ: {}"
+
+msgid "{} sunucusuna bağlanılıyor…"
+msgstr "Đang kết nối tới máy chủ {}…"
+
+msgid "İçe aktarılan yok"
+msgstr "Không nhập được gì"
+
+msgid "{} öğe içe aktarıldı"
+msgstr "Đã nhập {} mục"
+
+msgid "{}/{} içe aktarıldı — {}"
+msgstr "Đã nhập {}/{} — {}"
+
+msgid "Bu dosya için uygulama bulunamadı"
+msgstr "Không tìm thấy ứng dụng cho tệp này"
+
+msgid "“{}” şununla aç"
+msgstr "Mở “{}” bằng"
+
+msgid "{} ile açılıyor…"
+msgstr "Đang mở bằng {}…"
+
+msgid "Açma başarısız: {}"
+msgstr "Không mở được: {}"
+
+msgid "{} olarak yeniden adlandırıldı"
+msgstr "Đã đổi tên thành {}"
+
+msgid "Yeniden adlandırma başarısız: {}"
+msgstr "Không đổi tên được: {}"
+
+msgid "Yeniden adlandırmak için bir öğe seçin (F2)"
+msgstr "Chọn một mục để đổi tên (F2)"
+
+msgid "NFS paylaşımları için gvfs-backends paketi gerekli"
+msgstr "Chia sẻ NFS cần gói gvfs-backends"
+
+msgid "Sunucu bağlantıyı reddetti (hizmet çalışıyor mu?)"
+msgstr "Máy chủ từ chối kết nối (dịch vụ có đang chạy không?)"
+
+msgid "Sunucu zamanında yanıt vermedi"
+msgstr "Máy chủ không phản hồi kịp thời"
+
+msgid "Sunucuya ulaşılamıyor: {}"
+msgstr "Không liên lạc được với máy chủ: {}"
+
+msgid "Kullanıcı adı ya da parola yanlış"
+msgstr "Sai tên người dùng hoặc mật khẩu"
+
+msgid "Parolayı girin"
+msgstr "Nhập mật khẩu"
+
+msgid "Sunucunun sertifikası kabul edilmedi"
+msgstr "Chứng chỉ của máy chủ không được chấp nhận"
+
+msgid "Sunucuda “{}” adlı paylaşım yok (smb://sunucu/ paylaşımları listeler)"
+msgstr "Trên máy chủ không có chia sẻ “{}” (smb://máy-chủ/ liệt kê các chia sẻ)"
+
+msgid "Sunucu şifreleme (TLS) sunmuyor; şifresiz bağlanmak için ftp:// kullanın"
+msgstr "Máy chủ không hỗ trợ mã hóa (TLS); để kết nối không mã hóa hãy dùng ftp://"
+
+msgid "Sunucunun sertifikası daha önce kabul edilenden farklı — güvenlik için bağlanılmadı (~/.config/altay/known_certs)"
+msgstr "Chứng chỉ của máy chủ khác với chứng chỉ đã chấp nhận trước đây — không kết nối vì lý do bảo mật (~/.config/altay/known_certs)"
+
+msgid "Sunucunun kimlik anahtarı değişmiş — güvenlik için bağlanılmadı (~/.ssh/known_hosts)"
+msgstr "Khóa định danh của máy chủ đã đổi — không kết nối vì lý do bảo mật (~/.ssh/known_hosts)"
+
+msgid "Bağlanılamadı"
+msgstr "Không kết nối được"
+
+msgid "Bağlanılamadı: {}"
+msgstr "Không kết nối được: {}"
+
+msgid "Paylaşım bağlandı ama klasörü bulunamadı"
+msgstr "Đã kết nối chia sẻ nhưng không tìm thấy thư mục"
+
+msgid "Geçersiz adres — smb://sunucu/paylaşım biçiminde yazın"
+msgstr "Địa chỉ không hợp lệ — hãy viết smb://máy-chủ/chia-sẻ"
+
+msgid "{} öğe"
+msgstr "{} mục"
+
+msgid "(görsel çözülemedi)"
+msgstr "(không đọc được hình ảnh)"
+
+msgid "Klasör\n{} öğe\nToplam: {}"
+msgstr "Thư mục\n{} mục\nTổng: {}"
+
+msgid "PDF belgesi\nBoyut: {}\n(önizleme için poppler-utils ya da ghostscript kurun)"
+msgstr "Tài liệu PDF\nKích thước: {}\n(để xem trước, hãy cài poppler-utils hoặc ghostscript)"
+
+msgid "Video\nBoyut: {}\n(önizleme için ffmpegthumbnailer ya da ffmpeg kurun)"
+msgstr "Video\nKích thước: {}\n(để xem trước, hãy cài ffmpegthumbnailer hoặc ffmpeg)"
+
+msgid "Ses dosyası"
+msgstr "Tệp âm thanh"
+
+msgid "Arşiv"
+msgstr "Tệp nén"
+
+msgid "Dosya"
+msgstr "Tệp"
+
+msgid "{}\nBoyut: {}"
+msgstr "{}\nKích thước: {}"
+
+msgid "Önizleme yok: erişim reddedildi"
+msgstr "Không xem trước được: truy cập bị từ chối"
+
+msgid "Bu dosya türü için önizleme yok"
+msgstr "Không có xem trước cho loại tệp này"
+
+msgid "Önizleme yok: dosya okunamadı ({})"
+msgstr "Không xem trước được: không đọc được tệp ({})"
+
+msgid "İzinler okunamadı"
+msgstr "Không đọc được quyền"
+
+msgid "İzinler güncellendi"
+msgstr "Đã cập nhật quyền"
+
+msgid "İzin reddedildi — bu dosya size ait değil. Yönetici olarak'ı kullanın."
+msgstr "Không đủ quyền — tệp này không phải của bạn. Hãy dùng “Với quyền quản trị”."
+
+msgid "chmod başarısız: {}"
+msgstr "chmod thất bại: {}"
+
+msgid "Yükseltilecek bir şey yok"
+msgstr "Không có gì cần làm với quyền cao hơn"
+
+msgid "İzinler güncellendi (yükseltildi)"
+msgstr "Đã cập nhật quyền (với quyền quản trị)"
+
+msgid "Yükseltme başarısız: {}"
+msgstr "Không nâng được quyền: {}"
+
+msgid "{} açılıyor…"
+msgstr "Đang mở {}…"
+
+msgid "Arşiv okunamadı: {}"
+msgstr "Không đọc được tệp nén: {}"
+
+msgid "{} çıkarıldı"
+msgstr "Đã giải nén {}"
+
+msgid "Klasör açılamadı: {}"
+msgstr "Không mở được thư mục: {}"
+
+msgid "indeksli"
+msgstr "theo chỉ mục"
+
+msgid "dosyada"
+msgstr "trong tệp"
+
+msgid "tarandı"
+msgstr "đã quét"
+
+msgid "\"{}\" için {} sonuç ({})"
+msgstr "{1} kết quả cho \"{0}\" ({2})"
+
+msgid "Taranıyor…"
+msgstr "Đang quét…"
+
+msgid "{} arşiv"
+msgstr "{} tệp nén"
+
+msgid "Son dosyalar aranıyor…"
+msgstr "Đang tìm tệp gần đây…"
+
+msgid "{} son dosya (son 30 gün)"
+msgstr "{} tệp gần đây (30 ngày qua)"
+
+msgid "Yeni Klasör"
+msgstr "Thư mục mới"
+
+msgid "Oluşturma başarısız: {}"
+msgstr "Không tạo được: {}"
+
+msgid "Seçim yok"
+msgstr "Chưa chọn gì"
+
+msgid "“{}” kalıcı olarak silinsin mi? Ağ paylaşımlarında çöp yok; geri alınamaz."
+msgstr "Xóa vĩnh viễn “{}”? Chia sẻ mạng không có thùng rác; không thể hoàn tác."
+
+msgid "{} öğe kalıcı olarak silinsin mi? Ağ paylaşımlarında çöp yok; geri alınamaz."
+msgstr "Xóa vĩnh viễn {} mục? Chia sẻ mạng không có thùng rác; không thể hoàn tác."
+
+msgid "Kalıcı olarak sil"
+msgstr "Xóa vĩnh viễn"
+
+msgid "“{}” çöpe taşınsın mı?"
+msgstr "Chuyển “{}” vào thùng rác?"
+
+msgid "{} öğe çöpe taşınsın mı?"
+msgstr "Chuyển {} mục vào thùng rác?"
+
+msgid "Çöpe taşı"
+msgstr "Chuyển vào thùng rác"
+
+msgid "{} öğe çöpe taşındı"
+msgstr "Đã chuyển {} mục vào thùng rác"
+
+msgid "Çöpe atma başarısız: {}"
+msgstr "Không chuyển được vào thùng rác: {}"
+
+msgid "Siliniyor…"
+msgstr "Đang xóa…"
+
+msgid "{} öğe silindi"
+msgstr "Đã xóa {} mục"
+
+msgid "Silme başarısız: {}"
+msgstr "Không xóa được: {}"
+
+msgid "{} öğe geri yüklendi"
+msgstr "Đã khôi phục {} mục"
+
+msgid "Geri alma başarısız: {}"
+msgstr "Không hoàn tác được: {}"
+
+msgid "Sıkıştırılacak öğeleri seçin"
+msgstr "Chọn các mục cần nén"
+
+msgid "Bir dosya adı girin (\"/\" içeremez)."
+msgstr "Nhập tên tệp (không có \"/\")."
+
+msgid "“{}” zaten var; başka bir ad seçin."
+msgstr "“{}” đã tồn tại; hãy chọn tên khác."
+
+msgid "Sıkıştırılıyor…"
+msgstr "Đang nén…"
+
+msgid "Sıkıştırma iptal edildi"
+msgstr "Đã hủy nén"
+
+msgid "{} öğe sıkıştırıldı → {}"
+msgstr "Đã nén {} mục → {}"
+
+msgid "Sıkıştırma başarısız: {}"
+msgstr "Nén thất bại: {}"
+
+msgid "güvensiz arşiv öğesi, çıkarma durduruldu"
+msgstr "mục không an toàn trong tệp nén, đã dừng giải nén"
+
+msgid "arşiv parola korumalı"
+msgstr "tệp nén được bảo vệ bằng mật khẩu"
+
+msgid "desteklenmeyen arşiv biçimi"
+msgstr "định dạng nén không được hỗ trợ"
+
+msgid "diskte yer kalmadı"
+msgstr "ổ đĩa hết dung lượng"
+
+msgid "disk kotası doldu"
+msgstr "hết hạn mức ổ đĩa"
+
+msgid "disk salt okunur"
+msgstr "ổ đĩa chỉ đọc"
+
+msgid "dosya bu disk için çok büyük"
+msgstr "tệp quá lớn đối với ổ đĩa này"
+
+msgid "izin yok"
+msgstr "không có quyền"
+
+msgid "dosya bulunamadı"
+msgstr "không tìm thấy tệp"
+
+msgid "Arşiv seçilmedi"
+msgstr "Chưa chọn tệp nén"
+
+msgid "{} arşiv çıkarıldı"
+msgstr "Đã giải nén {} tệp nén"
+
+msgid "{}/{} çıkarıldı — {}: {}"
+msgstr "Đã giải nén {}/{} — {}: {}"
+
+msgid "Yapılacak bir şey yok (aynı konum)"
+msgstr "Không có gì để làm (cùng vị trí)"
+
+msgid "{} öğe taşınıyor → {} (#{})"
+msgstr "Đang chuyển {} mục → {} (số {})"
+
+msgid "{} öğe kesildi (sistem panosuna da) — Bir klasöre yapıştırın"
+msgstr "Đã cắt {} mục (cả vào bảng tạm hệ thống) — hãy dán vào một thư mục"
+
+msgid "{} öğe kesildi — Bir klasöre yapıştırın"
+msgstr "Đã cắt {} mục — hãy dán vào một thư mục"
+
+msgid "{} öğe kopyalandı (sistem panosuna da) — Bir klasöre yapıştırın"
+msgstr "Đã sao chép {} mục (cả vào bảng tạm hệ thống) — hãy dán vào một thư mục"
+
+msgid "{} öğe kopyalandı — Bir klasöre yapıştırın"
+msgstr "Đã sao chép {} mục — hãy dán vào một thư mục"
+
+msgid "Pano boş"
+msgstr "Bảng tạm trống"
+
+msgid "Aktarım #{} başladı"
+msgstr "Đã bắt đầu lượt truyền số {}"
+
+msgid "Geri yüklenecek öğeleri seçin"
+msgstr "Chọn các mục cần khôi phục"
+
+msgid "{} öğe geri yüklendi; aynı yerden silinmiş {} eski kopya çöpte kaldı"
+msgstr "Đã khôi phục {} mục; {} bản cũ bị xóa từ cùng vị trí vẫn ở trong thùng rác"
+
+msgid "Geri yükleme başarısız: {}"
+msgstr "Không khôi phục được: {}"
+
+msgid "Çöpü boşalt"
+msgstr "Dọn thùng rác"
+
+msgid "Çöpteki tüm öğeler kalıcı olarak silinecek. Bu işlem geri alınamaz."
+msgstr "Mọi mục trong thùng rác sẽ bị xóa vĩnh viễn. Không thể hoàn tác."
+
+msgid "Çöp boşaltıldı"
+msgstr "Đã dọn thùng rác"
+
+msgid "Boşaltma başarısız: {}"
+msgstr "Không dọn được: {}"
+
+msgid "Sertifika kaydedilemedi: {}"
+msgstr "Không lưu được chứng chỉ: {}"
+
+msgid "{} sunucusunun sertifikası tanınmış bir yetkiliyle doğrulanamadı (sunucunun kendi sertifikası olabilir).\n\nSHA-256:\n{}\n\nYalnızca sunucunun yöneticisi bu parmak izini doğruluyorsa güvenin."
+msgstr "Không xác minh được chứng chỉ của máy chủ {} với tổ chức được công nhận (có thể là chứng chỉ riêng của máy chủ).\n\nSHA-256:\n{}\n\nChỉ tin cậy nếu quản trị viên máy chủ xác nhận dấu vân tay này."
+
+msgid "Sertifika doğrulanamadı"
+msgstr "Chứng chỉ chưa được xác minh"
+
+msgid "Güven ve bağlan"
+msgstr "Tin cậy và kết nối"
+
+msgid "Çöp"
+msgstr "Thùng rác"
+
+msgid "Çöp — {} öğe"
+msgstr "Thùng rác — {} mục"
+
+msgid "Klasörün bulunduğu aygıt kaldırıldı"
+msgstr "Thiết bị chứa thư mục này đã được tháo"
+
+msgid "USB Depolama"
+msgstr "Bộ nhớ USB"
+
+msgid " dosya"
+msgstr " tệp"
+
+msgid "Bağlan"
+msgstr "Kết nối"
+
+msgid "İçe Aktar…"
+msgstr "Nhập…"
+
+msgid "Önizleme"
+msgstr "Xem trước"
+
+msgid "Önizleme ✓"
+msgstr "Xem trước ✓"
+
+msgid "Ara…"
+msgstr "Tìm…"
+
+msgid "Dosyalarda ara…"
+msgstr "Tìm trong tệp…"
+
+msgid "Dosya içinde"
+msgstr "Trong tệp"
+
+msgid "YERLER"
+msgstr "VỊ TRÍ"
+
+msgid "AYGITLAR"
+msgstr "THIẾT BỊ"
+
+msgid "AĞ"
+msgstr "MẠNG"
+
+msgid "İzinler: "
+msgstr "Quyền: "
+
+msgid "Çalıştırma iznini değiştir"
+msgstr "Đổi quyền thực thi"
+
+msgid "Yönetici olarak"
+msgstr "Với quyền quản trị"
+
+msgid "Aktarımlar"
+msgstr "Lượt truyền"
+
+msgid "Bitenleri temizle"
+msgstr "Xóa mục đã xong"
+
+msgid "Sunucuya bağlan"
+msgstr "Kết nối tới máy chủ"
+
+msgid "Adres"
+msgstr "Địa chỉ"
+
+msgid "Kullanıcı adı (isteğe bağlı)"
+msgstr "Tên người dùng (tùy chọn)"
+
+msgid "smb://sunucu/paylaşım"
+msgstr "smb://máy-chủ/chia-sẻ"
+
+msgid "Yol veya smb://sunucu/paylaşım"
+msgstr "Đường dẫn hoặc smb://máy-chủ/chia-sẻ"
+
+msgid "Parolayı anahtarlıkta sakla"
+msgstr "Lưu mật khẩu vào chùm khóa"
+
+msgid "Kes"
+msgstr "Cắt"
+
+msgid "Sıkıştır"
+msgstr "Nén"
+
+msgid "Derleme çıktılarını ve önbellekleri hariç tut"
+msgstr "Bỏ qua tệp biên dịch và bộ nhớ đệm"
+
+msgid "Ek olarak hariç tut"
+msgstr "Bỏ qua thêm"
+
+msgid "örn. *.img, .git"
+msgstr "vd: *.img, .git"
+
+msgid "Arşiv adı"
+msgstr "Tên tệp nén"
+
+msgid "Yeniden adlandır…"
+msgstr "Đổi tên…"
+
+msgid "Buraya çıkar"
+msgstr "Giải nén tại đây"
+
+msgid "Yeniden adlandır"
+msgstr "Đổi tên"
+
+msgid "Ayarlar"
+msgstr "Thiết lập"
+
+msgid "HAKKINDA"
+msgstr "GIỚI THIỆU"
+
+msgid "BacakOS dosya yöneticisi — GPL-3.0"
+msgstr "Trình quản lý tệp của BacakOS — GPL-3.0"
+
+msgid "Gizli dosyaları göster"
+msgstr "Hiện tệp ẩn"
+
+msgid "Koyu tema"
+msgstr "Giao diện tối"
+
+msgid "Varsayılan görünüm"
+msgstr "Kiểu xem mặc định"
+
+msgid "Dil"
+msgstr "Ngôn ngữ"
+
+msgid "Birlikte Aç…"
+msgstr "Mở bằng…"
+
+msgid "Varsayılan yap"
+msgstr "Đặt làm mặc định"
+
+msgid "Seç"
+msgstr "Chọn"
+
+msgid "Üst"
+msgstr "Lên trên"
+
+msgid "Ana dizin"
+msgstr "Thư mục cá nhân"
+
+msgid "Yakınlaştır"
+msgstr "Phóng to"
+
+msgid "Uzaklaştır"
+msgstr "Thu nhỏ"
+
+msgid "Duraklat"
+msgstr "Tạm dừng"
+
+msgid "Çıkar"
+msgstr "Tháo"
+
+msgid "Yolu düzenle"
+msgstr "Sửa đường dẫn"
+
+msgid "Son Dosyalar"
+msgstr "Tệp gần đây"
+
+msgid "KATEGORİLER"
+msgstr "DANH MỤC"
+
+msgid "Görseller"
+msgstr "Hình ảnh"
+
+msgid "Ses"
+msgstr "Âm thanh"
+
+msgid "Arşivler"
+msgstr "Tệp nén"
+
+msgid "Tür"
+msgstr "Loại"
+
+msgid "Tarih"
+msgstr "Ngày"
+
+msgid "Taşı"
+msgstr "Di chuyển"
+
+msgid "Daha Fazla"
+msgstr "Thêm"
+
+msgid "Çıkart"
+msgstr "Giải nén"
+
+msgid "Geri Yükle"
+msgstr "Khôi phục"
+
+msgid "Çöpü Boşalt"
+msgstr "Dọn thùng rác"
+
+msgid "Dahili Depolama"
+msgstr "Bộ nhớ trong"
+
+msgid "Klasör"
+msgstr "Thư mục"
+
+msgid "MP3 sesi"
+msgstr "Âm thanh MP3"
+
+msgid "FLAC sesi"
+msgstr "Âm thanh FLAC"
+
+msgid "OGG sesi"
+msgstr "Âm thanh OGG"
+
+msgid "WAV sesi"
+msgstr "Âm thanh WAV"
+
+msgid "AAC sesi"
+msgstr "Âm thanh AAC"
+
+msgid "M4A sesi"
+msgstr "Âm thanh M4A"
+
+msgid "Opus sesi"
+msgstr "Âm thanh Opus"
+
+msgid "MP4 videosu"
+msgstr "Video MP4"
+
+msgid "MKV videosu"
+msgstr "Video MKV"
+
+msgid "AVI videosu"
+msgstr "Video AVI"
+
+msgid "MOV videosu"
+msgstr "Video MOV"
+
+msgid "WebM videosu"
+msgstr "Video WebM"
+
+msgid "JPEG görüntüsü"
+msgstr "Ảnh JPEG"
+
+msgid "PNG görüntüsü"
+msgstr "Ảnh PNG"
+
+msgid "GIF görüntüsü"
+msgstr "Ảnh GIF"
+
+msgid "WebP görüntüsü"
+msgstr "Ảnh WebP"
+
+msgid "SVG görüntüsü"
+msgstr "Ảnh SVG"
+
+msgid "PDF belgesi"
+msgstr "Tài liệu PDF"
+
+msgid "Word belgesi"
+msgstr "Tài liệu Word"
+
+msgid "Excel çalışma sayfası"
+msgstr "Bảng tính Excel"
+
+msgid "Sunum"
+msgstr "Bài trình chiếu"
+
+msgid "ZIP arşivi"
+msgstr "Tệp nén ZIP"
+
+msgid "7-Zip arşivi"
+msgstr "Tệp nén 7-Zip"
+
+msgid "RAR arşivi"
+msgstr "Tệp nén RAR"
+
+msgid "Debian paketi"
+msgstr "Gói Debian"
+
+msgid "RPM paketi"
+msgstr "Gói RPM"
+
+msgid "Metin dosyası"
+msgstr "Tệp văn bản"
+
+msgid "Günlük dosyası"
+msgstr "Tệp nhật ký"
+
+msgid "Kabuk betiği"
+msgstr "Tập lệnh shell"
+
+msgid "Rust kaynağı"
+msgstr "Mã nguồn Rust"
+
+msgid "Python betiği"
+msgstr "Tập lệnh Python"
+
+msgid "HTML belgesi"
+msgstr "Tài liệu HTML"
+
+msgid "CSS dosyası"
+msgstr "Tệp CSS"
+
+msgid "JSON verisi"
+msgstr "Dữ liệu JSON"
+
+msgid "XML belgesi"
+msgstr "Tài liệu XML"
+
+msgid "Yapılandırma dosyası"
+msgstr "Tệp cấu hình"
+
+msgid "Dosya Yöneticisi"
+msgstr "Trình quản lý tệp"
+
+msgid "Modern, dokunmatik dostu, korumalı dosya yöneticisi"
+msgstr "Trình quản lý tệp hiện đại, thân thiện cảm ứng và được bảo vệ"
+
+msgid "Bağlantı bekleniyor…"
+msgstr "Đang chờ kết nối…"
+
+msgid "Öğretmen Ekranı"
+msgstr "Màn hình giáo viên"
+
+msgid "Öğretmen ekranı bekleniyor…"
+msgstr "Đang chờ màn hình giáo viên…"
+
+msgid "Öğretmeniniz dosya istiyor."
+msgstr "Giáo viên yêu cầu tệp."
+
+msgid "{} bayt"
+msgstr "{} byte"
+
+msgid "✓  {} öğretmene gönderildi"
+msgstr "✓  Đã gửi {} cho giáo viên"
+
+msgid "bilinmeyen hata"
+msgstr "lỗi không rõ"
+
+msgid "✗  {}: klasör gönderilemez, içindeki dosyaları seçin"
+msgstr "✗  {}: không gửi được thư mục, hãy chọn các tệp bên trong"
+
+msgid "✗  {}: dosya bulunamadı"
+msgstr "✗  {}: không tìm thấy tệp"
+
+msgid "⏳  {} ({}) gönderiliyor…"
+msgstr "⏳  đang gửi {} ({})…"
+
+msgid "Panoda dosya yok: dosya yöneticisinde dosyayı seçip Ctrl+C ile kopyalayın, sonra burada Ctrl+V'ye basın"
+msgstr "Không có tệp trong bảng tạm: hãy chọn tệp trong trình quản lý tệp, sao chép bằng Ctrl+C rồi nhấn Ctrl+V tại đây"
+
+msgid "Gönderilecek dosyaları seçin"
+msgstr "Chọn tệp để gửi"
+
+msgid "Öğretmene Dosya Gönder"
+msgstr "Gửi tệp cho giáo viên"
+
+msgid "📂  Dosyaları buraya sürükleyip bırakın"
+msgstr "📂  Kéo và thả tệp vào đây"
+
+msgid "ya da dosya yöneticisinde kopyalayıp (Ctrl+C) burada yapıştırın (Ctrl+V)"
+msgstr "hoặc sao chép trong trình quản lý tệp (Ctrl+C) rồi dán vào đây (Ctrl+V)"
+
+msgid "Dosya Seç…"
+msgstr "Chọn tệp…"
+
+msgid "Gönderilenler"
+msgstr "Tệp đã gửi"
+
+msgid "Ekran öğretmen tarafından kilitlendi"
+msgstr "Giáo viên đã khóa màn hình"
+
+msgid "Lütfen öğretmeninizi dinleyin."
+msgstr "Hãy chú ý nghe giáo viên."
+
+msgid "Öğretmen Mesajı"
+msgstr "Tin nhắn từ giáo viên"
+
+msgid "Öğretmenden dosya geldi: {}\nKonum: {}"
+msgstr "Tệp từ giáo viên: {}\nVị trí: {}"
+
+msgid "Öğretmenden dosya geldi"
+msgstr "Tệp từ giáo viên"
+
+msgid "Öğretmene gönderilecek dosyaları seçin"
+msgstr "Chọn các tệp để gửi cho giáo viên"
+
+msgid "Öğretmen sunucusu bulunamadı"
+msgstr "Không tìm thấy máy chủ của giáo viên"
+
+msgid "{}: dosya bulunamadı"
+msgstr "{}: không tìm thấy tệp"
+
+msgid "{}: dosya çok büyük (en çok {} MB)"
+msgstr "{}: tệp quá lớn (tối đa {} MB)"
+
+msgid "{}: okunamadı: {}"
+msgstr "{}: không đọc được: {}"
+
+msgid "{}: gönderilemedi: {}"
+msgstr "{}: không gửi được: {}"
+
+msgid "bulunamadı"
+msgstr "không tìm thấy"
+
+msgid "yapılandırma"
+msgstr "cấu hình"
+
+msgid "otomatik keşif"
+msgstr "tự động dò tìm"
+
+msgid "Kimlik"
+msgstr "Danh tính"
+
+msgid "Bilgisayar"
+msgstr "Máy tính"
+
+msgid "Sunucu"
+msgstr "Máy chủ"
+
+msgid "Bağlantı"
+msgstr "Kết nối"
+
+msgid "erişilebilir"
+msgstr "truy cập được"
+
+msgid "ERİŞİLEMİYOR"
+msgstr "KHÔNG TRUY CẬP ĐƯỢC"
+
+msgid "Anahtar"
+msgstr "Khóa"
+
+msgid "yok"
+msgstr "không có"
+
+msgid "etkin"
+msgstr "đang bật"
+
+msgid "Ekran yakalama"
+msgstr "Chụp màn hình"
+
+msgid "Yardım istiyorum"
+msgstr "Em cần giúp đỡ"
+
+msgid "Yardım isteği öğretmene iletildi."
+msgstr "Yêu cầu giúp đỡ đã được gửi tới giáo viên."
+
+msgid "Sunucu hatası: HTTP {}"
+msgstr "Lỗi máy chủ: HTTP {}"
+
+msgid "Gönderilemedi: {}"
+msgstr "Không gửi được: {}"
+
+msgid "Öğretmenden Yardım İste"
+msgstr "Nhờ giáo viên giúp đỡ"
+
+msgid "Mesajınız (isteğe bağlı):"
+msgstr "Tin nhắn của bạn (tùy chọn):"
+
+msgid "Yardım isteğiniz öğretmene iletildi."
+msgstr "Yêu cầu giúp đỡ của bạn đã được gửi tới giáo viên."
+
+msgid "Yardım isteği gönderilemedi: {}"
+msgstr "Không gửi được yêu cầu giúp đỡ: {}"
+
+msgid "Öğretmen Sunucusu"
+msgstr "Máy chủ giáo viên"
+
+msgid "Öğretmen bilgisayarının adresi (ör. 192.168.1.10:8080). Boş bırakılırsa ağda otomatik aranır."
+msgstr "Địa chỉ máy tính giáo viên (vd: 192.168.1.10:8080). Nếu để trống, hệ thống tự tìm trong mạng."
+
+msgid "Öğretmen sunucusu (boş = otomatik)"
+msgstr "Máy chủ giáo viên (trống = tự động)"
+
+msgid "tüm bilgisayar"
+msgstr "toàn bộ máy tính"
+
+msgid "yalnızca bu kullanıcı"
+msgstr "chỉ người dùng này"
+
+msgid "Sunucu ayarı kaydedildi ({}): {}"
+msgstr "Đã lưu thiết lập máy chủ ({}): {}"
+
+msgid "Parmak Kaldır"
+msgstr "Giơ tay"
+
+msgid "Sunucu Ayarla"
+msgstr "Đặt máy chủ"
+
+msgid "Takip Öğrenci İstemcisi"
+msgstr "Takip dành cho học sinh"
+
+msgid "Laboratuvar Öğrenci Ajanı"
+msgstr "Tác nhân học sinh cho phòng máy"
+
+msgid "Öğretmenden yardım isteyin veya laboratuvar bağlantı durumunu görün"
+msgstr "Nhờ giáo viên giúp đỡ hoặc xem trạng thái kết nối"
+
+msgid "Parmak Kaldır (Öğretmenden Yardım İste)"
+msgstr "Giơ tay (nhờ giáo viên giúp đỡ)"
+
+msgid "Parmak kaldırın: isteğiniz öğretmenin Takip panelinde görünür"
+msgstr "Giơ tay: yêu cầu của bạn hiện trong bảng Takip của giáo viên"
+
+msgid "Seçim yoksa komutlar <strong>tüm çevrimiçi</strong> bilgisayarlara gider"
+msgstr "Nếu không chọn, lệnh được gửi tới <strong>mọi máy tính trực tuyến</strong>"
+
+msgid "Sunucuda ajan paketi bulunamadı. Öğretmen bilgisayarında <code>make deb</code> çalıştırın ya da takip-server paketini kurun."
+msgstr "Không tìm thấy gói tác nhân trên máy chủ. Hãy chạy <code>make deb</code> trên máy giáo viên hoặc cài gói takip-server."
+
+msgid "Ajan zaten kuruluysa başka bir şey yapmaya gerek yok: öğrenciler bu sunucuyu yerel ağda kendiliğinden bulur. Öğrenci kendi bilgisayarında da uygulama menüsündeki <strong>Takip Öğrenci İstemcisi → Sunucu Ayarla</strong> ile adresi elle girebilir."
+msgstr "Nếu tác nhân đã được cài thì không cần làm gì thêm: máy học sinh tự tìm thấy máy chủ này trong mạng nội bộ. Cũng có thể nhập địa chỉ trên máy học sinh qua menu ứng dụng <strong>Takip dành cho học sinh → Đặt máy chủ</strong>."
+
+msgid "Anahtar etkinken yalnızca bu sunucu öğrencilere komut gönderebilir ve yalnızca anahtarlı öğrenciler bağlanabilir. Anahtar, o anda <strong>çevrimiçi</strong> olan bütün öğrencilere otomatik dağıtılır; çevrimdışı olanlara yukarıdaki kurulum komutuyla yeniden kurulum gerekir."
+msgstr "Khi khóa được bật, chỉ máy chủ này gửi được lệnh cho học sinh và chỉ học sinh có khóa mới kết nối được. Khóa được tự động phát cho mọi học sinh <strong>trực tuyến</strong> lúc đó; máy ngoại tuyến phải cài lại bằng lệnh ở trên."
+
+msgid "Lütfen dosyanızı öğretmene gönderin."
+msgstr "Hãy gửi tệp của bạn cho giáo viên."
+
+msgid "Seçili bilgisayarların tam çözünürlüklü ekran görüntüsünü al"
+msgstr "Chụp màn hình các máy đã chọn ở độ phân giải đầy đủ"
+
+msgid "Tüm ekranınızı öğrencilerin ekranında tam ekran gösterir"
+msgstr "Hiện toàn bộ màn hình của bạn ở chế độ toàn màn hình trên máy học sinh"
+
+msgid "Seçeceğiniz tek bir pencereyi öğrencilerin ekranında tam ekran gösterir"
+msgstr "Hiện một cửa sổ bạn chọn ở chế độ toàn màn hình trên máy học sinh"
+
+msgid "Öğrenci kullanıcılar Xfce panelini, masaüstünü ve oturum ayarlarını değiştiremez (sudo grubu etkilenmez)"
+msgstr "Người dùng học sinh không đổi được bảng Xfce, màn hình nền và thiết lập phiên (không ảnh hưởng nhóm sudo)"
+
+msgid "Öğrencilerde dosya teslim penceresi açar; gelen dosyalar cihaz adına göre klasörlenir"
+msgstr "Mở cửa sổ nộp tệp trên máy học sinh; tệp nhận được xếp vào thư mục theo tên thiết bị"
+
+msgid "Öğrenci kurulumu, güvenlik duvarı ve güvenlik anahtarı"
+msgstr "Cài đặt cho học sinh, tường lửa và khóa bảo mật"
+
+msgid "Kullanma kılavuzu"
+msgstr "Hướng dẫn sử dụng"
+
+msgid "Bilgisayar veya öğrenci ara..."
+msgstr "Tìm máy tính hoặc học sinh..."
+
+msgid "Sınav süreniz 10 dakika içinde sona erecektir."
+msgstr "Thời gian làm bài sẽ hết sau 10 phút."
+
+msgid "ls -la ~/Masaüstü"
+msgstr "ls -la ~/Desktop"
+
+msgid "~/Masaüstü"
+msgstr "~/Desktop"
+
+msgid "Tarayıcı tam ekranından Esc'yi basılı tutarak da çıkabilirsiniz"
+msgstr "Bạn cũng có thể thoát toàn màn hình của trình duyệt bằng cách giữ phím Esc"
+
+msgid "Takip Master — Sınıf Yönetimi"
+msgstr "Takip Master — Quản lý lớp học"
+
+msgid "Anlık Görüntü"
+msgstr "Ảnh chụp"
+
+msgid "Canlı İzle"
+msgstr "Xem trực tiếp"
+
+msgid "Uzaktan Kontrol"
+msgstr "Điều khiển từ xa"
+
+msgid "Ekran Sunumu"
+msgstr "Trình chiếu màn hình"
+
+msgid "Pencere Sunumu"
+msgstr "Trình chiếu cửa sổ"
+
+msgid "Ekranı Kilitle"
+msgstr "Khóa màn hình"
+
+msgid "Kilidi Aç"
+msgstr "Mở khóa"
+
+msgid "İnterneti Kes"
+msgstr "Ngắt internet"
+
+msgid "İnterneti Aç"
+msgstr "Mở internet"
+
+msgid "Öğrenciyi Kısıtla"
+msgstr "Hạn chế học sinh"
+
+msgid "Kısıtlamayı Kaldır"
+msgstr "Bỏ hạn chế"
+
+msgid "Mesaj Gönder"
+msgstr "Gửi tin nhắn"
+
+msgid "Komut Çalıştır"
+msgstr "Chạy lệnh"
+
+msgid "Site Aç"
+msgstr "Mở trang"
+
+msgid "Dosya Gönder"
+msgstr "Gửi tệp"
+
+msgid "Dosya Al"
+msgstr "Thu tệp"
+
+msgid "Oturumu Kapat"
+msgstr "Đăng xuất"
+
+msgid "Kılavuz"
+msgstr "Hướng dẫn"
+
+msgid "Bilgisayarlar"
+msgstr "Máy tính"
+
+msgid "Tümünü Seç"
+msgstr "Chọn tất cả"
+
+msgid "Seçimi Temizle"
+msgstr "Bỏ chọn"
+
+msgid "Komut Sonuçları"
+msgstr "Kết quả lệnh"
+
+msgid "İşlem Günlüğü"
+msgstr "Nhật ký thao tác"
+
+msgid "[Takip Master] Panel hazır."
+msgstr "[Takip Master] Bảng điều khiển sẵn sàng."
+
+msgid "0 Çevrimiçi | 0 Seçili"
+msgstr "0 trực tuyến | 0 đã chọn"
+
+msgid "Sunucu: …"
+msgstr "Máy chủ: …"
+
+msgid "Ekran Boyutu:"
+msgstr "Kích thước màn hình:"
+
+msgid "Anlık Görüntü Al"
+msgstr "Chụp ảnh"
+
+msgid "Mesaj Gönder…"
+msgstr "Gửi tin nhắn…"
+
+msgid "Komut Çalıştır…"
+msgstr "Chạy lệnh…"
+
+msgid "Site Aç…"
+msgstr "Mở trang…"
+
+msgid "Dosya Gönder…"
+msgstr "Gửi tệp…"
+
+msgid "Dosya Al…"
+msgstr "Thu tệp…"
+
+msgid "Parmak Kaldırmayı Temizle"
+msgstr "Hạ tay"
+
+msgid "Bilgisayarı Kapat"
+msgstr "Tắt máy tính"
+
+msgid "Listeden Kaldır (çevrimdışı)"
+msgstr "Xóa khỏi danh sách (ngoại tuyến)"
+
+msgid "Öğrencilere Mesaj Gönder"
+msgstr "Gửi tin nhắn cho học sinh"
+
+msgid "Başlık"
+msgstr "Tiêu đề"
+
+msgid "Mesaj (öğrenci ekranında pencere olarak gösterilir; Ctrl+Enter ile gönder)"
+msgstr "Tin nhắn (hiện trong cửa sổ trên màn hình học sinh; gửi bằng Ctrl+Enter)"
+
+msgid "Komut / Betik Çalıştır"
+msgstr "Chạy lệnh / tập lệnh"
+
+msgid "Hazır komutlar"
+msgstr "Lệnh có sẵn"
+
+msgid "— seçin —"
+msgstr "— hãy chọn —"
+
+msgid "Sistem durumu (uptime, bellek, disk)"
+msgstr "Trạng thái hệ thống (uptime, bộ nhớ, ổ đĩa)"
+
+msgid "En çok işlemci kullanan süreçler"
+msgstr "Tiến trình dùng CPU nhiều nhất"
+
+msgid "Tarayıcıları kapat"
+msgstr "Đóng trình duyệt"
+
+msgid "Web sitesi aç (örnek)"
+msgstr "Mở trang web (ví dụ)"
+
+msgid "IP adresleri"
+msgstr "Địa chỉ IP"
+
+msgid "Sistemi güncelle (root)"
+msgstr "Cập nhật hệ thống (root)"
+
+msgid "Bash komutu"
+msgstr "Lệnh Bash"
+
+msgid "root olarak çalıştır (sistem ajanı gerekir)"
+msgstr "chạy với quyền root (cần tác nhân hệ thống)"
+
+msgid "Zaman aşımı"
+msgstr "Thời gian chờ"
+
+msgid "Çalıştır"
+msgstr "Chạy"
+
+msgid "Öğrencilerde Web Sitesi Aç"
+msgstr "Mở trang web trên máy học sinh"
+
+msgid "Öğrencilerden Dosya Al"
+msgstr "Thu tệp từ học sinh"
+
+msgid "Öğrencinin penceresinde görünecek mesaj"
+msgstr "Tin nhắn hiện trong cửa sổ của học sinh"
+
+msgid "Öğrencilerde Pencereyi Aç"
+msgstr "Mở cửa sổ trên máy học sinh"
+
+msgid "Pencereyi Kapat"
+msgstr "Đóng cửa sổ"
+
+msgid "Toplanan dosyalar"
+msgstr "Tệp đã thu"
+
+msgid "Öğrencideki hedef klasör (boş = Masaüstü)"
+msgstr "Thư mục đích trên máy học sinh (trống = Màn hình nền)"
+
+msgid "Kurulum ve Bağlantı"
+msgstr "Cài đặt và kết nối"
+
+msgid "1. Ağ / Güvenlik Duvarı"
+msgstr "1. Mạng / Tường lửa"
+
+msgid "Kontrol ediliyor…"
+msgstr "Đang kiểm tra…"
+
+msgid "Güvenlik Duvarını Düzelt"
+msgstr "Sửa tường lửa"
+
+msgid "Yeniden Test Et"
+msgstr "Kiểm tra lại"
+
+msgid "2. Öğrenci bilgisayarlarına kurulum"
+msgstr "2. Cài đặt trên máy học sinh"
+
+msgid "Her öğrenci bilgisayarında bir kez, terminalde çalıştırın. Ajan paketi bu bilgisayardan indirilir, sunucu adresi ve güvenlik anahtarı otomatik ayarlanır:"
+msgstr "Chạy một lần trong terminal trên từng máy học sinh. Gói tác nhân được tải từ máy này; địa chỉ máy chủ và khóa bảo mật được đặt tự động:"
+
+msgid "3. Güvenlik anahtarı"
+msgstr "3. Khóa bảo mật"
+
+msgid "Anahtar Oluştur ve Dağıt"
+msgstr "Tạo và phát khóa"
+
+msgid "Anahtarı Kapat"
+msgstr "Tắt khóa"
+
+msgid "Henüz sonuç yok."
+msgstr "Chưa có kết quả."
+
+msgid "Görüntüleyici"
+msgstr "Trình xem"
+
+msgid "Metin Yaz…"
+msgstr "Nhập văn bản…"
+
+msgid "Mesaj…"
+msgstr "Tin nhắn…"
+
+msgid "Tam Ekran"
+msgstr "Toàn màn hình"
+
+msgid "İndir"
+msgstr "Tải xuống"
+
+msgid "Görüntü bekleniyor…"
+msgstr "Đang chờ hình ảnh…"
+
+msgid "Anlık Görüntüler"
+msgstr "Ảnh chụp màn hình"
+
+msgid "{} Çevrimiçi | {} Seçili"
+msgstr "{} trực tuyến | {} đã chọn"
+
+msgid "<strong>{}</strong> bilgisayar seçili — komutlar yalnızca bunlara gider"
+msgstr "Đã chọn <strong>{}</strong> máy tính — lệnh chỉ gửi tới các máy này"
+
+msgid "Seçim yok — komutlar <strong>tüm çevrimiçi ({})</strong> bilgisayarlara gider"
+msgstr "Chưa chọn — lệnh gửi tới <strong>mọi máy tính trực tuyến ({})</strong>"
+
+msgid "Bağlı öğrenci bilgisayarı yok"
+msgstr "Không có máy học sinh nào kết nối"
+
+msgid "Öğrenci bilgisayarlarında <strong>takip-agent</strong> çalıştığında burada otomatik belirir. Ajanlar sunucuyu yerel ağda kendiliğinden bulur (UDP {})."
+msgstr "Khi <strong>takip-agent</strong> chạy trên máy học sinh, các máy tự hiện ở đây. Tác nhân tự tìm máy chủ trong mạng nội bộ (UDP {})."
+
+msgid "Bu sunucunun adres(ler)i:"
+msgstr "Địa chỉ của máy chủ này:"
+
+msgid "Kurulum ve Bağlantı Ayarlarını Aç"
+msgstr "Mở thiết lập cài đặt và kết nối"
+
+msgid "Sistem ajanı (root)"
+msgstr "Tác nhân hệ thống (root)"
+
+msgid "çalışıyor"
+msgstr "đang chạy"
+
+msgid "Son hata"
+msgstr "Lỗi gần nhất"
+
+msgid "YARDIM"
+msgstr "TRỢ GIÚP"
+
+msgid "KİLİTLİ"
+msgstr "ĐÃ KHÓA"
+
+msgid "AĞ KESİK"
+msgstr "ĐÃ NGẮT MẠNG"
+
+msgid "Öğrenci kısıtlaması açık (Xfce kiosk)"
+msgstr "Đang hạn chế học sinh (Xfce kiosk)"
+
+msgid "KISITLI"
+msgstr "HẠN CHẾ"
+
+msgid "Ajan sürümü {}, sunucu {}. Güncellemek için Kurulum penceresindeki komutu bu bilgisayarda çalıştırın."
+msgstr "Phiên bản tác nhân {}, máy chủ {}. Để cập nhật, hãy chạy lệnh trong cửa sổ Cài đặt trên máy này."
+
+msgid "Önizleme bekleniyor…"
+msgstr "Đang chờ xem trước…"
+
+msgid "Ekran yakalama aracı yok"
+msgstr "Không có công cụ chụp màn hình"
+
+msgid "Kullanıcı oturumu açık değil"
+msgstr "Không có phiên người dùng nào mở"
+
+msgid "Çevrimdışı"
+msgstr "Ngoại tuyến"
+
+msgid "Çevrimiçi bilgisayar yok"
+msgstr "Không có máy tính trực tuyến"
+
+msgid "Komut kuyruğa alındı: {} ({} hedef)"
+msgstr "Lệnh đã vào hàng đợi: {} ({} máy đích)"
+
+msgid "Sistem ajanı (root) çalışmayan {} bilgisayar atlandı"
+msgstr "Đã bỏ qua {} máy không chạy tác nhân hệ thống (root)"
+
+msgid "Hata: {}"
+msgstr "Lỗi: {}"
+
+msgid "{} bilgisayarın oturumu kapatılacak. Emin misiniz?"
+msgstr "{} máy tính sẽ bị đăng xuất. Bạn có chắc không?"
+
+msgid "{} bilgisayar yeniden başlatılacak. Emin misiniz?"
+msgstr "{} máy tính sẽ khởi động lại. Bạn có chắc không?"
+
+msgid "{} bilgisayar kapatılacak. Emin misiniz?"
+msgstr "{} máy tính sẽ bị tắt. Bạn có chắc không?"
+
+msgid "{} seçili bilgisayar"
+msgstr "{} máy tính đã chọn"
+
+msgid "tüm çevrimiçi bilgisayarlar"
+msgstr "mọi máy tính trực tuyến"
+
+msgid "Mesaj Gönder → {}"
+msgstr "Gửi tin nhắn → {}"
+
+msgid "Mesaj metnini alttaki kutuya yazın"
+msgstr "Nhập nội dung tin nhắn vào ô bên dưới"
+
+msgid "Mesaj gönderilemedi: seçili bilgisayarlarda açık kullanıcı oturumu yok"
+msgstr "Không gửi được tin nhắn: các máy đã chọn không có phiên người dùng nào mở"
+
+msgid "Mesaj gönderildi ({} bilgisayar)"
+msgstr "Đã gửi tin nhắn ({} máy tính)"
+
+msgid "Adres http:// veya https:// ile başlamalı"
+msgstr "Địa chỉ phải bắt đầu bằng http:// hoặc https://"
+
+msgid "Öğrencilerden Dosya Al → {}"
+msgstr "Thu tệp từ học sinh → {}"
+
+msgid "Dosya teslim penceresi açılıyor ({} bilgisayar)"
+msgstr "Đang mở cửa sổ nộp tệp ({} máy tính)"
+
+msgid "Dosya teslim pencereleri kapatılıyor"
+msgstr "Đang đóng các cửa sổ nộp tệp"
+
+msgid "Sunucudaki klasör: {} (her cihaz için ayrı alt klasör)"
+msgstr "Thư mục trên máy chủ: {} (mỗi thiết bị một thư mục con)"
+
+msgid "Henüz dosya gelmedi."
+msgstr "Chưa có tệp nào được gửi tới."
+
+msgid "{} dosya"
+msgstr "{} tệp"
+
+msgid "Liste alınamadı: {}"
+msgstr "Không lấy được danh sách: {}"
+
+msgid "{} silinsin mi?"
+msgstr "Xóa {}?"
+
+msgid "Dosya seçin"
+msgstr "Hãy chọn tệp"
+
+msgid "Yükleniyor: {} ({} MB)…"
+msgstr "Đang tải lên: {} ({} MB)…"
+
+msgid "yükleme başarısız"
+msgstr "tải lên thất bại"
+
+msgid "Bekleniyor…"
+msgstr "Đang chờ…"
+
+msgid "{}: ekran görüntüsü alındı"
+msgstr "{}: đã chụp màn hình"
+
+msgid "Önce bir bilgisayar seçin"
+msgstr "Hãy chọn một máy tính trước"
+
+msgid "Uzaktan kontrol için öğrenci bilgisayarında sistem ajanı (takip-system-agent) çalışmalı; salt izleme açılıyor"
+msgstr "Để điều khiển từ xa, tác nhân hệ thống (takip-system-agent) phải chạy trên máy học sinh; chỉ mở chế độ xem"
+
+msgid "Canlı İzleme"
+msgstr "Xem trực tiếp"
+
+msgid "Fare: taşıma, sol/sağ/orta tık, sürükleme ve tekerlek öğrenciye gider. Klavye: bu pencere açıkken basılan tuşlar (Ctrl/Alt kısayolları dahil) öğrencide yazılır."
+msgstr "Chuột: di chuyển, nhấp trái/phải/giữa, kéo và cuộn được gửi tới học sinh. Bàn phím: các phím nhấn khi cửa sổ này mở (kể cả phím tắt Ctrl/Alt) được gõ trên máy học sinh."
+
+msgid "Görüntü yaklaşık saniyede 2 kare yenilenir."
+msgstr "Hình ảnh được làm mới khoảng 2 lần mỗi giây."
+
+msgid "Sunucuya ulaşılamıyor — yeniden bağlanılıyor…"
+msgstr "Không truy cập được máy chủ — đang kết nối lại…"
+
+msgid "Öğrenciden görüntü gelmiyor ({} sn) — bağlantı bekleniyor…"
+msgstr "Không có hình từ học sinh ({} giây) — đang chờ kết nối…"
+
+msgid "Pencere"
+msgstr "Cửa sổ"
+
+msgid "Öğrenci bilgisayarına yazılacak metin:"
+msgstr "Văn bản cần gõ trên máy học sinh:"
+
+msgid "Tarayıcı ekran paylaşımını desteklemiyor (paneli http://127.0.0.1:8080 adresinden açın)"
+msgstr "Trình duyệt không hỗ trợ chia sẻ màn hình (hãy mở bảng điều khiển từ http://127.0.0.1:8080)"
+
+msgid "Ekran paylaşımı iptal edildi: {}"
+msgstr "Đã hủy chia sẻ màn hình: {}"
+
+msgid "Ekran yayını başladı"
+msgstr "Đã bắt đầu phát màn hình"
+
+msgid "Ekran yayını durduruldu"
+msgstr "Đã dừng phát màn hình"
+
+msgid "İpucu: bu komut yönetici yetkisi istiyor. <strong>root olarak çalıştır</strong> kutusunu işaretleyip yeniden deneyin."
+msgstr "Mẹo: lệnh này cần quyền quản trị. Hãy đánh dấu <strong>chạy với quyền root</strong> rồi thử lại."
+
+msgid "{}: uzaktan kontrol → {}"
+msgstr "{}: điều khiển từ xa → {}"
+
+msgid "hata"
+msgstr "lỗi"
+
+msgid "HATA"
+msgstr "LỖI"
+
+msgid "{}: dosya teslim edildi ({})"
+msgstr "{}: đã nộp tệp ({})"
+
+msgid "Dosya geldi: {}/{}"
+msgstr "Đã nhận tệp: {}/{}"
+
+msgid "Yardım istiyor"
+msgstr "Cần giúp đỡ"
+
+msgid "Bağlandı: {} ({})"
+msgstr "Đã kết nối: {} ({})"
+
+msgid "Sunucuya ulaşılamıyor!"
+msgstr "Không truy cập được máy chủ!"
+
+msgid "Sunucu: {}"
+msgstr "Máy chủ: {}"
+
+msgid "anahtar etkin"
+msgstr "khóa đang bật"
+
+msgid "ağ engelli"
+msgstr "mạng bị chặn"
+
+msgid "Hazır"
+msgstr "Sẵn sàng"
+
+msgid "Sorun var"
+msgstr "Có vấn đề"
+
+msgid "Bu bilgisayarın yerel ağ adresi bulunamadı."
+msgstr "Không tìm thấy địa chỉ mạng nội bộ của máy này."
+
+msgid "Güvenlik anahtarı etkin."
+msgstr "Khóa bảo mật đang bật."
+
+msgid "Anahtar yok: ağdaki herhangi bir bilgisayar öğretmen sunucusu gibi davranabilir."
+msgstr "Không có khóa: bất kỳ máy nào trong mạng cũng có thể giả làm máy chủ giáo viên."
+
+msgid "Anahtarı Yenile ve Dağıt"
+msgstr "Làm mới và phát khóa"
+
+msgid "Kopyalandı ✓"
+msgstr "Đã sao chép ✓"
+
+msgid "Yönetici parolası bekleniyor…"
+msgstr "Đang chờ mật khẩu quản trị…"
+
+msgid "Güvenlik duvarı: {}"
+msgstr "Tường lửa: {}"
+
+msgid "Yeni güvenlik anahtarı oluşturulup {} çevrimiçi bilgisayara dağıtılacak. Şu an çevrimdışı olan bilgisayarlar bağlanamayacak ve yeniden kurulum komutu gerekecek. Devam edilsin mi?"
+msgstr "Khóa bảo mật mới sẽ được tạo và phát cho {} máy trực tuyến. Các máy đang ngoại tuyến sẽ không kết nối được và cần chạy lại lệnh cài đặt. Tiếp tục?"
+
+msgid "Güvenlik anahtarı kapatılacak ({} çevrimiçi bilgisayardan da kaldırılacak). Devam edilsin mi?"
+msgstr "Khóa bảo mật sẽ bị tắt (và gỡ khỏi {} máy trực tuyến). Tiếp tục?"
+
+msgid "Anahtar {} bilgisayara gönderildi; birkaç saniye içinde etkinleşecek."
+msgstr "Đã gửi khóa tới {} máy; khóa sẽ có hiệu lực sau vài giây."
+
+msgid "Öğretmen ekranı"
+msgstr "Màn hình giáo viên"
+
+msgid "Öğretmen ekran yayını sona erdi."
+msgstr "Giáo viên đã ngừng phát màn hình."
+
+msgid "Takip öğretmen paneline yalnızca sunucunun çalıştığı bilgisayardan erişilebilir.\nUzaktan erişim için sunucuyu TAKIP_DASHBOARD_REMOTE=1 ile başlatın.\n"
+msgstr "Chỉ có thể mở bảng Takip từ máy đang chạy máy chủ.\nĐể truy cập từ xa, hãy khởi chạy máy chủ với TAKIP_DASHBOARD_REMOTE=1.\n"
+
+msgid "Ağ bağlantısı hazır: öğrenciler bu bilgisayarı bulabilir."
+msgstr "Mạng sẵn sàng: học sinh có thể tìm thấy máy này."
+
+msgid "Bu bilgisayar bir yerel ağa bağlı görünmüyor."
+msgstr "Có vẻ máy này không kết nối với mạng nội bộ nào."
+
+msgid "{} güvenlik duvarı öğrencilerden gelen bağlantıları engelliyor (tcp/{} ve udp/{}). Paneldeki \"Güvenlik Duvarını Düzelt\" düğmesini kullanın."
+msgstr "Tường lửa {} chặn kết nối từ học sinh (tcp/{} và udp/{}). Hãy dùng nút \"Sửa tường lửa\" trong bảng điều khiển."
+
+msgid "Keşif paketi alınamadı; bir güvenlik duvarı udp/{} portunu engelliyor olabilir."
+msgstr "Không nhận được gói dò tìm; có thể tường lửa đang chặn cổng udp/{}."
+
+msgid "Sunucu arka plan servisi olarak çalışıyor; yönetici parolası istenemiyor. Terminalde çalıştırın: sudo ufw allow {}/tcp && sudo ufw allow {}/udp"
+msgstr "Máy chủ chạy như dịch vụ nền; không thể hỏi mật khẩu quản trị. Hãy chạy trong terminal: sudo ufw allow {}/tcp && sudo ufw allow {}/udp"
+
+msgid "Güvenlik duvarı kuralları eklendi."
+msgstr "Đã thêm quy tắc tường lửa."
+
+msgid "{} çalıştırılamadı: {}"
+msgstr "Không chạy được {}: {}"
+
+msgid "{} klasör değil"
+msgstr "{} không phải thư mục"
+
+msgid "klasör oluşturulamadı: {}"
+msgstr "không tạo được thư mục: {}"
+
+msgid "Keşif: {} yanıt verdi ama anahtar uyuşmuyor, yok sayılıyor"
+msgstr "Dò tìm: {} đã trả lời nhưng khóa không khớp, bỏ qua"
+
+msgid "{} gönderilemedi: {}"
+msgstr "Không gửi được {}: {}"
+
+msgid "Sunum görüntüleyicisi kapatılmış; yeniden açıldı"
+msgstr "Trình xem trình chiếu đã bị đóng; đã mở lại"
+
+msgid "{}\n…(çıktı kısaltıldı)"
+msgstr "{}\n…(đã rút gọn đầu ra)"
+
+msgid "Ekran yakalama yöntemi: {}"
+msgstr "Cách chụp màn hình: {}"
+
+msgid "UYARI: Çalışan bir ekran yakalama yöntemi bulunamadı (Wayland'de grim / spectacle / gnome-screenshot; X11'de ffmpeg / imagemagick gerekir)"
+msgstr "CẢNH BÁO: không tìm thấy cách chụp màn hình nào hoạt động (Wayland: grim / spectacle / gnome-screenshot; X11: ffmpeg / imagemagick)"
+
+msgid "Öğretmen sunucusu yerel ağda aranıyor (udp/{})..."
+msgstr "Đang tìm máy chủ giáo viên trong mạng nội bộ (udp/{})..."
+
+msgid "UDP keşif yanıtsız; yerel alt ağ tcp/{} taranıyor..."
+msgstr "Không có phản hồi UDP; đang quét mạng con nội bộ trên tcp/{}..."
+
+msgid "Öğretmen sunucusu bulundu: {}"
+msgstr "Đã tìm thấy máy chủ giáo viên: {}"
+
+msgid "Sunucu bulunamadı; 5 sn sonra tekrar denenecek. (Elle ayar: /etc/takip/agent.conf içine SERVER=ip:8080)"
+msgstr "Không tìm thấy máy chủ; thử lại sau 5 giây. (Đặt thủ công: SERVER=ip:8080 trong /etc/takip/agent.conf)"
+
+msgid "UYARI: {} sunucu kimliği doğrulanamadı (anahtar uyuşmuyor); bağlantı reddedildi"
+msgstr "CẢNH BÁO: không xác minh được danh tính máy chủ {} (khóa không khớp); đã từ chối kết nối"
+
+msgid "Sunucuya bağlandı: {} (kimlik: {}, rol: {})"
+msgstr "Đã kết nối máy chủ: {} (danh tính: {}, vai trò: {})"
+
+msgid "Geçersiz sunucu yanıtı: {}"
+msgstr "Phản hồi máy chủ không hợp lệ: {}"
+
+msgid "Sunucu {} beklenmeyen yanıt verdi: HTTP {} {}"
+msgstr "Máy chủ {} trả lời bất thường: HTTP {} {}"
+
+msgid "Anahtar uyuşmuyor: /etc/takip/key dosyası öğretmen ve öğrencide aynı olmalı"
+msgstr "Khóa không khớp: tệp /etc/takip/key phải giống nhau ở máy giáo viên và học sinh"
+
+msgid "Sunucuya ulaşılamıyor ({}): {}"
+msgstr "Không truy cập được máy chủ ({}): {}"
+
+msgid "Komut alındı: {} ({})"
+msgstr "Đã nhận lệnh: {} ({})"
+
+msgid "mesaj gösterildi"
+msgstr "đã hiện tin nhắn"
+
+msgid "mesaj gösterilemedi (zenity/notify-send yok)"
+msgstr "không hiện được tin nhắn (thiếu zenity/notify-send)"
+
+msgid "zaman aşımı ({} sn)"
+msgstr "hết thời gian chờ ({} giây)"
+
+msgid "bash başlatılamadı"
+msgstr "không khởi chạy được bash"
+
+msgid "ekran görüntüsü alındı"
+msgstr "đã chụp màn hình"
+
+msgid "ekran görüntüsü alınamadı (yakalama aracı yok veya Wayland izni verilmedi)"
+msgstr "không chụp được màn hình (thiếu công cụ hoặc không được Wayland cho phép)"
+
+msgid "adres açıldı"
+msgstr "đã mở địa chỉ"
+
+msgid "geçersiz adres veya xdg-open yok"
+msgstr "địa chỉ không hợp lệ hoặc thiếu xdg-open"
+
+msgid "{} başlatılıyor"
+msgstr "đang khởi chạy {}"
+
+msgid "güvenlik anahtarı kaydedildi"
+msgstr "đã lưu khóa bảo mật"
+
+msgid "güvenlik anahtarı kaldırıldı"
+msgstr "đã gỡ khóa bảo mật"
+
+msgid "anahtar dosyası yazılamadı: {}"
+msgstr "không ghi được tệp khóa: {}"
+
+msgid "kilit kaldırıldı"
+msgstr "đã bỏ khóa màn hình"
+
+msgid "oturum kilidi açıldı"
+msgstr "đã mở khóa phiên"
+
+msgid "kilit zaten açık"
+msgstr "đã mở khóa từ trước"
+
+msgid "ekran kilitlendi (kilit katmanı)"
+msgstr "đã khóa màn hình (lớp khóa)"
+
+msgid "kilitleme başarısız (python3-gi ya da ekran koruyucu yok)"
+msgstr "khóa thất bại (thiếu python3-gi hoặc trình bảo vệ màn hình)"
+
+msgid "geçersiz dosya kimliği"
+msgstr "mã tệp không hợp lệ"
+
+msgid "indirme hatası HTTP {}"
+msgstr "lỗi tải xuống HTTP {}"
+
+msgid "indirme hatası: {}"
+msgstr "lỗi tải xuống: {}"
+
+msgid "yazılamadı: {}"
+msgstr "không ghi được: {}"
+
+msgid "dosya teslim penceresi kapatıldı"
+msgstr "đã đóng cửa sổ nộp tệp"
+
+msgid "dosya teslim penceresi açıldı"
+msgstr "đã mở cửa sổ nộp tệp"
+
+msgid "dosya seçme penceresi açıldı (zenity)"
+msgstr "đã mở cửa sổ chọn tệp (zenity)"
+
+msgid "pencere açılamadı (python3-gi veya zenity gerekli)"
+msgstr "không mở được cửa sổ (cần python3-gi hoặc zenity)"
+
+msgid "yayın görüntüleyici kapatıldı"
+msgstr "đã đóng trình xem phát sóng"
+
+msgid "yayın açıldı (yerel görüntüleyici, tam ekran)"
+msgstr "đã mở phát sóng (trình xem cục bộ, toàn màn hình)"
+
+msgid "yayın açıldı ({})"
+msgstr "đã mở phát sóng ({})"
+
+msgid "yayın varsayılan tarayıcıda açıldı"
+msgstr "đã mở phát sóng trong trình duyệt mặc định"
+
+msgid "tarayıcı bulunamadı"
+msgstr "không tìm thấy trình duyệt"
+
+msgid "girdi gönderilemedi: {}"
+msgstr "không gửi được đầu vào: {}"
+
+msgid "bilinmeyen tuş: {}"
+msgstr "phím không rõ: {}"
+
+msgid "'{}' karakteri öğrencinin klavye düzeninde ({}) yok"
+msgstr "ký tự '{}' không có trong bố cục bàn phím của học sinh ({})"
+
+msgid "öğrencinin klavye düzeninde ({}) olmayan karakterler atlandı: {}"
+msgstr "đã bỏ qua các ký tự không có trong bố cục bàn phím của học sinh ({}): {}"
+
+msgid "uzaktan kontrol için öğrenci bilgisayarında takip-system-agent servisi (uinput) çalışmalı; X11'de xdotool da olur"
+msgstr "để điều khiển từ xa, dịch vụ takip-system-agent (uinput) phải chạy trên máy học sinh; trên X11 cũng có thể dùng xdotool"
+
+msgid "internet erişimi açıldı"
+msgstr "đã mở truy cập internet"
+
+msgid "internet erişimi kesildi (nftables)"
+msgstr "đã ngắt truy cập internet (nftables)"
+
+msgid "nftables hatası: {}"
+msgstr "lỗi nftables: {}"
+
+msgid "root yetkisi gerekiyor: öğrenci bilgisayarında takip-system-agent servisi çalışmalı"
+msgstr "cần quyền root: dịch vụ takip-system-agent phải chạy trên máy học sinh"
+
+msgid "internet erişimi açıldı (iptables)"
+msgstr "đã mở truy cập internet (iptables)"
+
+msgid "root yetkisi gerekiyor: takip-system-agent servisi çalışmalı"
+msgstr "cần quyền root: dịch vụ takip-system-agent phải đang chạy"
+
+msgid "internet erişimi kesildi (iptables)"
+msgstr "đã ngắt truy cập internet (iptables)"
+
+msgid "nftables / iptables bulunamadı"
+msgstr "không tìm thấy nftables / iptables"
+
+msgid "eski kiosk dosyası yedeklenemedi: {}"
+msgstr "không sao lưu được tệp kiosk cũ: {}"
+
+msgid "{} (takip-agent yazdı; panelden kaldırılır)\n{}"
+msgstr "{} (do takip-agent ghi; gỡ từ bảng điều khiển)\n{}"
+
+msgid "{} yazılamadı: {}"
+msgstr "không ghi được {}: {}"
+
+msgid "öğrenci kısıtlaması açıldı (Xfce kiosk){}; masaüstü menüsü bir sonraki girişte kısıtlanır"
+msgstr "đã bật hạn chế học sinh (Xfce kiosk){}; menu màn hình nền sẽ bị hạn chế từ lần đăng nhập sau"
+
+msgid "öğrenci kısıtlaması kaldırıldı{}"
+msgstr "đã bỏ hạn chế học sinh{}"
+
+msgid "yeniden başlatma başarısız"
+msgstr "khởi động lại thất bại"
+
+msgid "kapatma başarısız"
+msgstr "tắt máy thất bại"
+
+msgid "oturum kapatılamadı"
+msgstr "không đăng xuất được"
+
+msgid "bilinmeyen güç işlemi: {}"
+msgstr "thao tác nguồn không rõ: {}"
+
+msgid "Başka bir takip-agent ({}) çalışıyor, bitmesi bekleniyor"
+msgstr "Một takip-agent khác ({}) đang chạy, đang chờ nó kết thúc"
+
+msgid "Grafik oturum bulundu: WAYLAND_DISPLAY={} DISPLAY={} masaüstü={}"
+msgstr "Đã tìm thấy phiên đồ họa: WAYLAND_DISPLAY={} DISPLAY={} màn hình nền={}"
+
+msgid "Grafik oturum sona erdi, çıkılıyor"
+msgstr "Phiên đồ họa đã kết thúc, đang thoát"
+
+msgid "Başlatıldı {} — kimlik: {}, rol: {}, sunucu: {}{}"
+msgstr "Đã khởi động {} — danh tính: {}, vai trò: {}, máy chủ: {}{}"
+
+msgid "Takip Öğretmen Paneli"
+msgstr "Bảng giáo viên Takip"
+
+msgid "Laboratuvar Yönetim Sistemi"
+msgstr "Hệ thống quản lý phòng máy"
+
+msgid "Wayland Linux laboratuvar bilgisayarlarını izleyin ve yönetin"
+msgstr "Theo dõi và quản lý các máy Linux Wayland trong phòng máy"
+
+msgid "Tüm Öğrenci Ekranlarını Kilitle"
+msgstr "Khóa màn hình của mọi học sinh"
+
+msgid "Sınıf İnternetini Kes (nftables)"
+msgstr "Ngắt internet của lớp (nftables)"
+
+msgid "Tüm Kısıtlamaları Kaldır"
+msgstr "Bỏ mọi hạn chế"
+
+msgid "{} ekranı"
+msgstr "màn hình {}"
+
+msgid "Oturum sona erdi"
+msgstr "Phiên đã hết hạn"
+
+msgid "Hata {}"
+msgstr "Lỗi {}"
+
+msgid "hiç"
+msgstr "chưa bao giờ"
+
+msgid "{} sn önce"
+msgstr "{} giây trước"
+
+msgid "{} dk önce"
+msgstr "{} phút trước"
+
+msgid "{} sa önce"
+msgstr "{} giờ trước"
+
+msgid "Yeni parolalar aynı değil."
+msgstr "Hai mật khẩu mới không giống nhau."
+
+msgid "Görüntü yok"
+msgstr "Không có hình ảnh"
+
+msgid "Makine filodan çıkarılmış"
+msgstr "Máy đã bị xóa khỏi nhóm máy"
+
+msgid "Makine çevrimdışı"
+msgstr "Máy đang ngoại tuyến"
+
+msgid "Ajan bu özelliği desteklemiyor (uzakyonetim-ajan 0.1.0-14 ve sonrası gerekir)"
+msgstr "Tác nhân không hỗ trợ tính năng này (cần uzakyonetim-ajan 0.1.0-14 trở lên)"
+
+msgid "Makinenin yerel politikası ad değiştirmeyi kapatıyor"
+msgstr "Chính sách cục bộ của máy không cho phép đổi tên"
+
+msgid "Bilgisayarın adını (hostname) değiştir"
+msgstr "Đổi tên máy tính (hostname)"
+
+msgid "Adı değiştir"
+msgstr "Đổi tên"
+
+msgid "Yeni bilgisayar adı"
+msgstr "Tên máy tính mới"
+
+msgid "İngilizce harf, rakam ve kısa çizgi; Türkçe harf, boşluk ve nokta olmaz (ör. tahta-12, Lab1-Sinif3). "
+msgstr "Chữ cái tiếng Anh, chữ số và gạch nối; không dùng chữ Thổ Nhĩ Kỳ, dấu cách hay dấu chấm (vd: tahta-12, Lab1-Lop3). "
+
+msgid "Ad makinede hemen değişir; açık oturumlardaki bazı uygulamalar için oturumu kapatıp açmak ya da yeniden başlatmak gerekebilir."
+msgstr "Tên trên máy đổi ngay; một số ứng dụng trong phiên đang mở có thể cần đăng nhập lại hoặc khởi động lại."
+
+msgid "Ad aynı."
+msgstr "Tên không thay đổi."
+
+msgid "{} — Bilgisayar adı"
+msgstr "{} — Tên máy tính"
+
+msgid "Ajan bu özelliği desteklemiyor (uzakyonetim-ajan 0.1.0-15 ve sonrası gerekir)"
+msgstr "Tác nhân không hỗ trợ tính năng này (cần uzakyonetim-ajan 0.1.0-15 trở lên)"
+
+msgid "Makinenin yerel politikası ağ ayarını kapatıyor"
+msgstr "Chính sách cục bộ của máy không cho phép thiết lập mạng"
+
+msgid "Ethernet / Wi-Fi bağlantılarına statik IP ya da DHCP"
+msgstr "IP tĩnh hoặc DHCP cho kết nối Ethernet / Wi-Fi"
+
+msgid "IP değiştir"
+msgstr "Đổi IP"
+
+msgid "Uygulanıyor"
+msgstr "Đang áp dụng"
+
+msgid "Uygulandı"
+msgstr "Đã áp dụng"
+
+msgid "Geri alındı"
+msgstr "Đã hoàn lại"
+
+msgid "Hata"
+msgstr "Lỗi"
+
+msgid "Bağlantılar yükleniyor…"
+msgstr "Đang tải các kết nối…"
+
+msgid "{} — IP ayarı"
+msgstr "{} — Thiết lập IP"
+
+msgid "Son değişiklik ({}): "
+msgstr "Thay đổi gần nhất ({}): "
+
+msgid "Ethernet ya da Wi-Fi bağlantısı yok."
+msgstr "Không có kết nối Ethernet hoặc Wi-Fi."
+
+msgid "ağ geçidi {}"
+msgstr "cổng mạng {}"
+
+msgid "Statik: {}"
+msgstr "Tĩnh: {}"
+
+msgid "DHCP (otomatik)"
+msgstr "DHCP (tự động)"
+
+msgid "Yöntem: {}"
+msgstr "Cách thức: {}"
+
+msgid "Şu an: {}"
+msgstr "Hiện tại: {}"
+
+msgid "adres yok"
+msgstr "không có địa chỉ"
+
+msgid "Etkin değil"
+msgstr "Không hoạt động"
+
+msgid "Ajan sunucuya bu bağlantıdan ulaşıyor"
+msgstr "Tác nhân kết nối tới máy chủ qua kết nối này"
+
+msgid "sunucu bağlantısı"
+msgstr "kết nối máy chủ"
+
+msgid "Düzenle"
+msgstr "Sửa"
+
+msgid "IP adresi / ağ öneki"
+msgstr "Địa chỉ IP / tiền tố mạng"
+
+msgid "Ağ geçidi (boş bırakılabilir)"
+msgstr "Cổng mạng (có thể để trống)"
+
+msgid "DNS sunucuları (boşlukla ayırın, en çok 3)"
+msgstr "Máy chủ DNS (cách nhau bằng dấu cách, tối đa 3)"
+
+msgid "Otomatik (DHCP)"
+msgstr "Tự động (DHCP)"
+
+msgid "Statik IP"
+msgstr "IP tĩnh"
+
+msgid "Bu bağlantı sunucuyla iletişimde kullanılıyor: adres değişince makine kısa süre çevrimdışı görünür. "
+msgstr "Kết nối này dùng để liên lạc với máy chủ: khi đổi địa chỉ, máy sẽ hiện ngoại tuyến trong chốc lát. "
+
+msgid "Yeni ayarla 60 saniye içinde sunucuya ulaşamazsa makine eski ayara kendiliğinden döner."
+msgstr "Nếu với thiết lập mới không tới được máy chủ trong 60 giây, máy tự quay về thiết lập cũ."
+
+msgid "Bağlantı kısa süre kopup yeniden kurulur. Sunucuya ulaşılamazsa eski ayara dönülür."
+msgstr "Kết nối sẽ ngắt trong chốc lát rồi được lập lại. Nếu không tới được máy chủ, sẽ quay về thiết lập cũ."
+
+msgid "Bağlantı şu an etkin değil: ayar kaydedilir, bir sonraki bağlanmada geçerli olur."
+msgstr "Kết nối hiện không hoạt động: thiết lập được lưu và có hiệu lực ở lần kết nối sau."
+
+msgid "Uygula"
+msgstr "Áp dụng"
+
+msgid "statik {}"
+msgstr "tĩnh {}"
+
+msgid "{} — \"{}\" bağlantısı {} olarak ayarlansın mı?\n\nMakine kısa süre çevrimdışı görünecek; sunucuya ulaşamazsa 60 sn içinde eski ayara döner."
+msgstr "{} — đặt kết nối \"{}\" thành {}?\n\nMáy sẽ hiện ngoại tuyến trong chốc lát; nếu không tới được máy chủ, máy quay về thiết lập cũ trong 60 giây."
+
+msgid "Gönderildi: {}. Makine birkaç saniye içinde uygular; {} sn içinde sunucuya ulaşamazsa eski ayara döner. Sonucu görmek için yaklaşık bir dakika sonra \"Yenile\"ye basın."
+msgstr "Đã gửi: {}. Máy áp dụng trong vài giây; nếu không tới được máy chủ trong {} giây, máy quay về thiết lập cũ. Để xem kết quả, hãy nhấn \"Làm mới\" sau khoảng một phút."
+
+msgid "Kaydedildi: {} (bağlantı etkin olunca geçerli)."
+msgstr "Đã lưu: {} (có hiệu lực khi kết nối hoạt động)."
+
+msgid "Kullanıcılar"
+msgstr "Người dùng"
+
+msgid "Bu bilgisayarda yeni oturum hesabı aç (Bacak Onay ile)"
+msgstr "Tạo tài khoản mới trên máy này (bằng Bacak Onay)"
+
+msgid "Makine çevrimdışı ya da yerel politikası hesap açmayı kapatıyor"
+msgstr "Máy ngoại tuyến hoặc chính sách cục bộ không cho phép tạo tài khoản"
+
+msgid "+ Kullanıcı ekle"
+msgstr "+ Thêm người dùng"
+
+msgid "iptal"
+msgstr "hủy"
+
+msgid "Çevrimiçi"
+msgstr "Trực tuyến"
+
+msgid "Son görülme: {}"
+msgstr "Thấy lần cuối: {}"
+
+msgid "Oturum: {}"
+msgstr "Phiên: {}"
+
+msgid "Giriş ekranı"
+msgstr "Màn hình đăng nhập"
+
+msgid "Süreci sonlandır"
+msgstr "Kết thúc tiến trình"
+
+msgid "Cihazı engelle"
+msgstr "Chặn thiết bị"
+
+msgid "Karantinaya al"
+msgstr "Cách ly"
+
+msgid "Cihaza izin ver"
+msgstr "Cho phép thiết bị"
+
+msgid "İzin listesine ekle"
+msgstr "Thêm vào danh sách cho phép"
+
+msgid "Kargu: bağımsız (olaylar makinede kalır)"
+msgstr "Kargu: độc lập (sự kiện lưu trên máy)"
+
+msgid "{} önemli olay (24 sa)"
+msgstr "{} sự kiện quan trọng (24 giờ)"
+
+msgid "son 24 saatte önemli olay yok"
+msgstr "không có sự kiện quan trọng trong 24 giờ qua"
+
+msgid "Tüm makineler"
+msgstr "Tất cả máy"
+
+msgid "{}: {} — {}\nEylem makinede hemen uygulanır ve denetim kaydına yazılır."
+msgstr "{}: {} — {}\nHành động được áp dụng ngay trên máy và ghi vào nhật ký kiểm toán."
+
+msgid "Uygulanıyor…"
+msgstr "Đang áp dụng…"
+
+msgid "Makinenin Kargu'su"
+msgstr "Kargu của máy"
+
+msgid "skor {}"
+msgstr "điểm {}"
+
+msgid "YZ ({})"
+msgstr "AI ({})"
+
+msgid "kural motoru"
+msgstr "bộ quy tắc"
+
+msgid "Önerilen adımlar"
+msgstr "Các bước đề xuất"
+
+msgid "Makine çevrimdışı."
+msgstr "Máy đang ngoại tuyến."
+
+msgid "Bu makinenin yerel Kargu ayarı (uzak_eylem = {}) bu eylemleri sunucuya açmıyor."
+msgstr "Thiết lập Kargu cục bộ của máy này (uzak_eylem = {}) không mở các hành động này cho máy chủ."
+
+msgid "Ayrıntı"
+msgstr "Chi tiết"
+
+msgid "Olaylar"
+msgstr "Sự kiện"
+
+msgid "Durum"
+msgstr "Trạng thái"
+
+msgid "Portlar"
+msgstr "Cổng"
+
+msgid "Cihazlar"
+msgstr "Thiết bị"
+
+msgid "Karantina"
+msgstr "Khu cách ly"
+
+msgid "Kayıtlı olay yok."
+msgstr "Không có sự kiện nào được ghi."
+
+msgid "yalnız izleme"
+msgstr "chỉ theo dõi"
+
+msgid "koruyucu eylemler"
+msgstr "hành động bảo vệ"
+
+msgid "tüm eylemler"
+msgstr "mọi hành động"
+
+msgid "Ekran"
+msgstr "Màn hình"
+
+msgid "Kargu {} · istemci kipi · sunucuya izin verilen: {}"
+msgstr "Kargu {} · chế độ máy khách · máy chủ được phép: {}"
+
+msgid "Kayıt yok."
+msgstr "Không có bản ghi."
+
+msgid "Kargu {} · {} saattir çalışıyor"
+msgstr "Kargu {} · đã chạy {} giờ"
+
+msgid "Son 24 saat: {} kritik · {} yüksek · {} orta"
+msgstr "24 giờ qua: {} nghiêm trọng · {} cao · {} trung bình"
+
+msgid "Politika: USB {} · çalıştırma {}"
+msgstr "Chính sách: USB {} · thực thi {}"
+
+msgid "Sertlik: {}/{} ayar uygun · YZ: {}"
+msgstr "Gia cố: {}/{} thiết lập đạt · AI: {}"
+
+msgid "kapalı"
+msgstr "tắt"
+
+msgid "Proto"
+msgstr "Giao thức"
+
+msgid "Yerel"
+msgstr "Cục bộ"
+
+msgid "Uzak"
+msgstr "Từ xa"
+
+msgid "Süreç"
+msgstr "Tiến trình"
+
+msgid "Sonlandır"
+msgstr "Kết thúc"
+
+msgid "Cihaz"
+msgstr "Thiết bị"
+
+msgid "Veri yolu"
+msgstr "Bus"
+
+msgid "Engelle"
+msgstr "Chặn"
+
+msgid "İzin ver"
+msgstr "Cho phép"
+
+msgid "Zaman"
+msgstr "Thời gian"
+
+msgid "Şimdi ekran al"
+msgstr "Chụp màn hình ngay"
+
+msgid "{} filodan çıkarılsın mı? Ajanın sertifikası iptal edilir; yeniden eklemek için yeni katılım kodu gerekir."
+msgstr "Xóa {} khỏi nhóm máy? Chứng chỉ của tác nhân sẽ bị thu hồi; muốn thêm lại cần mã tham gia mới."
+
+msgid "Filodan çıkar"
+msgstr "Xóa khỏi nhóm máy"
+
+msgid "{} — Ekran"
+msgstr "{} — Màn hình"
+
+msgid "{} · ajan {} · kayıt {}"
+msgstr "{} · tác nhân {} · đăng ký {}"
+
+msgid "geçmiş"
+msgstr "lịch sử"
+
+msgid "yükleniyor…"
+msgstr "đang tải…"
+
+msgid "statik"
+msgstr "tĩnh"
+
+msgid "makine çevrimdışı"
+msgstr "máy ngoại tuyến"
+
+msgid "ajan bildirmiyor (uzakyonetim-ajan 0.1.0-15 ve sonrası)"
+msgstr "tác nhân không báo (uzakyonetim-ajan 0.1.0-15 trở lên)"
+
+msgid "Kullanıcılar yükleniyor…"
+msgstr "Đang tải người dùng…"
+
+msgid "{} — Kullanıcılar"
+msgstr "{} — Người dùng"
+
+msgid "hesap açma"
+msgstr "tạo tài khoản"
+
+msgid "hesap silme"
+msgstr "xóa tài khoản"
+
+msgid "ekran izleme"
+msgstr "theo dõi màn hình"
+
+msgid "bilgisayar adı"
+msgstr "tên máy tính"
+
+msgid "ağ ayarı"
+msgstr "thiết lập mạng"
+
+msgid "Bu makinenin yerel politikası kapalı tutuyor: {}"
+msgstr "Chính sách cục bộ của máy này chặn: {}"
+
+msgid "yalnız parola"
+msgstr "chỉ mật khẩu"
+
+msgid " yönetici"
+msgstr " quản trị viên"
+
+msgid "Bacak Onay kaldır"
+msgstr "Gỡ Bacak Onay"
+
+msgid "Bacak Onay kur"
+msgstr "Thiết lập Bacak Onay"
+
+msgid "Normal kullanıcı yok."
+msgstr "Không có người dùng thường."
+
+msgid "{} için Bacak Onay kaldırılsın mı? Giriş yalnız parolayla yapılır."
+msgstr "Gỡ Bacak Onay của {}? Khi đó chỉ đăng nhập bằng mật khẩu."
+
+msgid "{} hesabı {} makinesinden silinsin mi?\nEv dizini ve içindeki tüm dosyalar da silinir; geri alınamaz."
+msgstr "Xóa tài khoản {} khỏi máy {}?\nThư mục cá nhân và mọi tệp trong đó cũng bị xóa; không thể hoàn tác."
+
+msgid "Yeni hesap"
+msgstr "Tài khoản mới"
+
+msgid "Ad Soyad"
+msgstr "Họ và tên"
+
+msgid "İlk parola (en az 8 karakter)"
+msgstr "Mật khẩu đầu tiên (ít nhất 8 ký tự)"
+
+msgid " Bacak Onay iki adımlı girişi kur"
+msgstr " Thiết lập đăng nhập hai bước Bacak Onay"
+
+msgid " İlk girişte kendi parolasını belirlesin"
+msgstr " Tự đặt mật khẩu ở lần đăng nhập đầu tiên"
+
+msgid "Önerilir: verdiğiniz ilk parola yalnız ilk giriş için geçerli olur, sonrasını siz de bilmezsiniz."
+msgstr "Nên dùng: mật khẩu bạn cấp chỉ có hiệu lực cho lần đăng nhập đầu tiên, về sau chính bạn cũng không biết mật khẩu."
+
+msgid "Hesabı aç"
+msgstr "Tạo tài khoản"
+
+msgid "Telefondaki 6 haneli kod"
+msgstr "Mã 6 chữ số trên điện thoại"
+
+msgid "✓ {}@{} için iki adımlı giriş etkin. Turan giriş ekranı paroladan sonra kodu soracak."
+msgstr "✓ Đã bật đăng nhập hai bước cho {}@{}. Màn hình đăng nhập Turan sẽ hỏi mã sau mật khẩu."
+
+msgid "Kullanıcılara dön"
+msgstr "Quay lại danh sách người dùng"
+
+msgid "Onayla ve etkinleştir"
+msgstr "Xác nhận và bật"
+
+msgid "{}@{} — Bacak Onay kaydı"
+msgstr "{}@{} — đăng ký Bacak Onay"
+
+msgid "Kullanıcı telefonunda Bacak Onay → QR tara ile bu kodu okutsun, ardından uygulamada görünen kodu aşağıya girin."
+msgstr "Người dùng quét mã này trên điện thoại bằng Bacak Onay → Quét QR; sau đó nhập mã hiện trong ứng dụng vào ô bên dưới."
+
+msgid "Bacak Onay QR kodu"
+msgstr "Mã QR Bacak Onay"
+
+msgid "Kamera yoksa elle giriş anahtarı:"
+msgstr "Khóa để nhập bằng tay nếu không có máy ảnh:"
+
+msgid "Bu QR bir kez gösterilir ve sunucuda saklanmaz. 10 dakika içinde onaylanmazsa geçersiz olur."
+msgstr "Mã QR này chỉ hiện một lần và không lưu trên máy chủ. Nếu không xác nhận trong 10 phút, mã sẽ hết hạn."
+
+msgid "Doğrulama kodu"
+msgstr "Mã xác minh"
+
+msgid "giriş yaptı"
+msgstr "đã đăng nhập"
+
+msgid "yanlış PIN"
+msgstr "sai mã PIN"
+
+msgid "kilitliyken denedi"
+msgstr "thử khi đang bị khóa"
+
+msgid "hesap: {}"
+msgstr "tài khoản: {}"
+
+msgid "hiç kullanılmadı"
+msgstr "chưa từng dùng"
+
+msgid "Değiştir"
+msgstr "Thay đổi"
+
+msgid "desteklemiyor (eski ajan ya da yerel politika kapalı)"
+msgstr "không hỗ trợ (tác nhân cũ hoặc bị chính sách cục bộ tắt)"
+
+msgid "henüz eşitlenmedi"
+msgstr "chưa đồng bộ"
+
+msgid "bağlanınca eşitlenecek"
+msgstr "sẽ đồng bộ khi kết nối"
+
+msgid "{} PIN geçerli · {}"
+msgstr "{} mã PIN hợp lệ · {}"
+
+msgid "Son giriş"
+msgstr "Lần đăng nhập cuối"
+
+msgid "Değişiklik"
+msgstr "Thay đổi lúc"
+
+msgid "Henüz giriş PIN'i yok."
+msgstr "Chưa có mã PIN đăng nhập."
+
+msgid "Makinelerde durum"
+msgstr "Trạng thái trên các máy"
+
+msgid "✓ Çevrimiçi makineler eşitlendi."
+msgstr "✓ Các máy trực tuyến đã đồng bộ."
+
+msgid "Şimdi eşitle"
+msgstr "Đồng bộ ngay"
+
+msgid "Son PIN girişleri (filo)"
+msgstr "Các lần đăng nhập bằng PIN gần đây (nhóm máy)"
+
+msgid "kişisel PIN"
+msgstr "mã PIN cá nhân"
+
+msgid "Henüz PIN ile giriş yok."
+msgstr "Chưa có lần đăng nhập nào bằng PIN."
+
+msgid "{} — değiştir"
+msgstr "{} — thay đổi"
+
+msgid "Yeni giriş PIN'i"
+msgstr "Mã PIN đăng nhập mới"
+
+msgid "Öğretmenin adı"
+msgstr "Tên giáo viên"
+
+msgid "Açılacak hesap (her makinede bu adla)"
+msgstr "Tài khoản sẽ mở (cùng tên này trên mọi máy)"
+
+msgid "Yeni PIN (boş: değişmez)"
+msgstr "Mã PIN mới (trống: không đổi)"
+
+msgid "PIN filodaki bütün makinelerde geçerlidir: o hesabın bulunduğu her makinenin Turan giriş ekranında Öğretmen → PIN ile Giriş. "
+msgstr "Mã PIN có hiệu lực trên mọi máy trong nhóm: trên màn hình đăng nhập Turan của mỗi máy có tài khoản đó, Giáo viên → Đăng nhập bằng PIN. "
+
+msgid "Hesabın olmadığı ya da yönetici (sudo) olduğu makinede uygulanmaz. Aynı hesapta iki öğretmen aynı PIN'i kullanamaz. "
+msgstr "Không áp dụng ở máy không có tài khoản hoặc tài khoản là quản trị viên (sudo). Hai giáo viên không thể dùng cùng mã PIN trên một tài khoản. "
+
+msgid "PIN yalnız özet olarak saklanır."
+msgstr "Mã PIN chỉ được lưu dưới dạng giá trị băm."
+
+msgid "Kaydet"
+msgstr "Lưu"
+
+msgid "PIN'i tanımla"
+msgstr "Đặt mã PIN"
+
+msgid "PIN'ler aynı değil"
+msgstr "Hai mã PIN không giống nhau"
+
+msgid "✓ {} için PIN güncellendi; çevrimiçi makinelere gönderiliyor."
+msgstr "✓ Đã cập nhật mã PIN của {}; đang gửi tới các máy trực tuyến."
+
+msgid "✓ {} için PIN tanımlandı; çevrimiçi makinelere gönderiliyor."
+msgstr "✓ Đã đặt mã PIN của {}; đang gửi tới các máy trực tuyến."
+
+msgid "{} öğretmeninin giriş PIN'i bütün filodan silinsin mi?"
+msgstr "Xóa mã PIN đăng nhập của giáo viên {} khỏi toàn bộ nhóm máy?"
+
+msgid "✓ {} için PIN silindi; makinelerden kaldırılıyor."
+msgstr "✓ Đã xóa mã PIN của {}; đang gỡ khỏi các máy."
+
+msgid "Elle kopyalayın"
+msgstr "Hãy sao chép bằng tay"
+
+msgid "Komutu kopyala"
+msgstr "Sao chép lệnh"
+
+msgid "Makine ekle"
+msgstr "Thêm máy"
+
+msgid "Eklenecek BacakOS makinesinde (uzakyonetim-ajan kurulu) şu komutu çalıştırın:"
+msgstr "Trên máy BacakOS cần thêm (đã cài uzakyonetim-ajan), hãy chạy lệnh này:"
+
+msgid "Kod tek kullanımlıktır ve {} dakika geçerlidir. Sunucunun CA parmak izini içerir; makine yalnızca bu sunucuya bağlanır."
+msgstr "Mã chỉ dùng một lần và có hiệu lực {} phút. Mã chứa dấu vân tay CA của máy chủ; máy chỉ kết nối tới máy chủ này."
+
+msgid "Ardından makinede: sudo systemctl enable --now uzakyonetim-ajan"
+msgstr "Sau đó trên máy: sudo systemctl enable --now uzakyonetim-ajan"
+
+msgid "Kaydedildi; bağlı makinelere hemen iletildi."
+msgstr "Đã lưu; đã gửi ngay tới các máy đang kết nối."
+
+msgid "{} panel yöneticiliğinden çıkarılsın mı? Panelde açık oturumu hemen kapanır; bilgisayarlardaki hesaplara dokunulmaz."
+msgstr "Gỡ {} khỏi quản trị viên bảng điều khiển? Phiên đang mở trong bảng sẽ đóng ngay; tài khoản trên các máy không bị ảnh hưởng."
+
+msgid "{}, telefonunda Bacak Onay → QR tara ile bu kodu okutsun, ardından uygulamadaki kodu girin."
+msgstr "{} quét mã này trên điện thoại bằng Bacak Onay → Quét QR; sau đó nhập mã trong ứng dụng."
+
+msgid "10 dakika içinde onaylanmazsa geçersiz olur."
+msgstr "Nếu không xác nhận trong 10 phút, mã sẽ hết hạn."
+
+msgid "{} — yeni panel yöneticisi"
+msgstr "{} — quản trị viên bảng mới"
+
+msgid "✓ {} artık panele giriş yapabilir."
+msgstr "✓ {} giờ có thể đăng nhập vào bảng điều khiển."
+
+msgid "Henüz yönetici yok. Paket kurulumunun yazdığı kurulum bağlantısıyla açın."
+msgstr "Chưa có quản trị viên. Hãy mở trang bằng liên kết thiết lập được in ra khi cài gói."
+
+msgid "Bağlantıyı sunucuda görmek için:"
+msgstr "Để xem liên kết trên máy chủ:"
+
+msgid "ve adresin sonuna #kurulum=<jeton> ekleyin."
+msgstr "và thêm #kurulum=<mã thông báo> vào cuối địa chỉ."
+
+msgid "Parola (en az 12 karakter)"
+msgstr "Mật khẩu (ít nhất 12 ký tự)"
+
+msgid "Uzak Yönetim"
+msgstr "Quản lý từ xa"
+
+msgid "BacakOS filo yönetimi"
+msgstr "Quản lý nhóm máy BacakOS"
+
+msgid "Bacak Onay kodu"
+msgstr "Mã Bacak Onay"
+
+msgid "Giriş"
+msgstr "Đăng nhập"
+
+msgid "Parolamı unuttum"
+msgstr "Quên mật khẩu"
+
+msgid "Telefonunuzdaki Bacak Onay koduyla kimliğinizi doğrulayın ve yeni bir parola belirleyin. Panele yeni parola kaydedildikten sonra girilir; eski parolayla açılmış oturumlar kapanır."
+msgstr "Hãy xác minh danh tính bằng mã Bacak Onay trên điện thoại và đặt mật khẩu mới. Bạn vào bảng sau khi lưu mật khẩu mới; các phiên mở bằng mật khẩu cũ sẽ đóng."
+
+msgid "Yeni parola (en az 12 karakter)"
+msgstr "Mật khẩu mới (ít nhất 12 ký tự)"
+
+msgid "Yeni parola (tekrar)"
+msgstr "Mật khẩu mới (nhập lại)"
+
+msgid "Parolayı değiştir ve gir"
+msgstr "Đổi mật khẩu và đăng nhập"
+
+msgid "Girişe dön"
+msgstr "Quay lại đăng nhập"
+
+msgid "İlk kurulum — panel yöneticisini oluşturun"
+msgstr "Thiết lập lần đầu — tạo quản trị viên bảng điều khiển"
+
+msgid "Makineler"
+msgstr "Máy"
+
+msgid "Giriş PIN'leri"
+msgstr "Mã PIN đăng nhập"
+
+msgid "Denetim kaydı"
+msgstr "Nhật ký kiểm toán"
+
+msgid "+ Makine ekle"
+msgstr "+ Thêm máy"
+
+msgid "Çıkış"
+msgstr "Thoát"
+
+msgid "Henüz makine yok. \"+ Makine ekle\" ile bir katılım kodu oluşturun."
+msgstr "Chưa có máy nào. Hãy tạo mã tham gia bằng \"+ Thêm máy\"."
+
+msgid "Öğretmenlerin Turan giriş ekranında (Öğretmen → PIN ile Giriş) kullandığı PIN'ler. Burada tanımlanan PIN filodaki bütün makinelerde geçerlidir; her giriş hangi öğretmenin PIN'iyle ve hangi makinede yapıldığıyla birlikte kaydedilir (90 gün)."
+msgstr "Mã PIN giáo viên dùng trên màn hình đăng nhập Turan (Giáo viên → Đăng nhập bằng PIN). Mã đặt ở đây có hiệu lực trên mọi máy trong nhóm; mỗi lần đăng nhập được ghi kèm giáo viên và máy (90 ngày)."
+
+msgid "Makine"
+msgstr "Máy"
+
+msgid "En az önem"
+msgstr "Mức độ tối thiểu"
+
+msgid "Hepsi"
+msgstr "Tất cả"
+
+msgid "Düşük"
+msgstr "Thấp"
+
+msgid "Yüksek"
+msgstr "Cao"
+
+msgid "Kritik"
+msgstr "Nghiêm trọng"
+
+msgid "Kargu koruma kalkanının olayları. Yalnız yerel yöneticinin Kargu panelinde \"Olayları Uzak Yönetim sunucusuna gönder\"i açtığı makinelerden gelir; bağımsız çalışan makinelerin olayları makineden çıkmaz. 30 gün saklanır."
+msgstr "Sự kiện của lá chắn Kargu. Chỉ đến từ các máy mà quản trị viên tại chỗ đã bật \"Gửi sự kiện tới máy chủ Quản lý từ xa\" trong bảng Kargu; sự kiện của máy độc lập không rời khỏi máy. Lưu 30 ngày."
+
+msgid "Bu süzgeçle olay yok."
+msgstr "Không có sự kiện với bộ lọc này."
+
+msgid "Önem"
+msgstr "Mức độ"
+
+msgid "Olay"
+msgstr "Sự kiện"
+
+msgid "Özne"
+msgstr "Đối tượng"
+
+msgid "Yönetici"
+msgstr "Quản trị viên"
+
+msgid "İşlem"
+msgstr "Thao tác"
+
+msgid "Sonuç"
+msgstr "Kết quả"
+
+msgid "Ekran izleme"
+msgstr "Theo dõi màn hình"
+
+msgid "Ekran görüntüsü aralığı"
+msgstr "Khoảng cách chụp màn hình"
+
+msgid "Kapalı"
+msgstr "Tắt"
+
+msgid "30 saniye"
+msgstr "30 giây"
+
+msgid "1 dakika"
+msgstr "1 phút"
+
+msgid "5 dakika"
+msgstr "5 phút"
+
+msgid "15 dakika"
+msgstr "15 phút"
+
+msgid "1 saat"
+msgstr "1 giờ"
+
+msgid "İzleme açıkken makinelerin ekranında \"İzleniyor\" göstergesi görünür."
+msgstr "Khi bật theo dõi, màn hình các máy hiện dấu hiệu \"Đang được theo dõi\"."
+
+msgid "Panel yöneticileri"
+msgstr "Quản trị viên bảng điều khiển"
+
+msgid "Bu panele giriş yapabilen kişiler. Her biri kendi parolası ve Bacak Onay koduyla girer."
+msgstr "Những người có thể đăng nhập bảng này. Mỗi người dùng mật khẩu riêng và mã Bacak Onay."
+
+msgid "Buradan eklenen kişi bilgisayarlarda hesap açmaz. Bir bilgisayara oturum açacak kullanıcı eklemek için Makineler'de o bilgisayarın kartındaki \"+ Kullanıcı ekle\" düğmesini kullanın."
+msgstr "Người được thêm ở đây không có tài khoản trên các máy. Để thêm người dùng đăng nhập vào một máy tính, hãy dùng nút \"+ Thêm người dùng\" trên thẻ của máy đó trong mục Máy."
+
+msgid "Yeni panel yöneticisi"
+msgstr "Quản trị viên bảng mới"
+
+msgid "nmcli çalıştırılamadı: {}"
+msgstr "không chạy được nmcli: {}"
+
+msgid "bağlantı etkinleşmedi"
+msgstr "kết nối không kích hoạt được"
+
+msgid "statik {}, ağ geçidi {}"
+msgstr "tĩnh {}, cổng mạng {}"
+
+msgid "bağlantı kimliği geçersiz"
+msgstr "mã kết nối không hợp lệ"
+
+msgid "bağlantı bulunamadı (yalnız Ethernet ve Wi-Fi)"
+msgstr "không tìm thấy kết nối (chỉ Ethernet và Wi-Fi)"
+
+msgid "başka bir ağ değişikliği sürüyor; biraz sonra yeniden deneyin"
+msgstr "đang có thay đổi mạng khác; hãy thử lại sau"
+
+msgid "{} (bağlantı etkin değil; bir sonraki bağlanmada geçerli)"
+msgstr "{} (kết nối không hoạt động; có hiệu lực ở lần kết nối sau)"
+
+msgid "yeni ayarla {} sn içinde sunucuya ulaşılamadı"
+msgstr "với thiết lập mới, không tới được máy chủ trong {} giây"
+
+msgid "{}: {}; eski ayara dönüldü"
+msgstr "{}: {}; đã quay về thiết lập cũ"
+
+msgid "{}: {}; eski ayar da kurulamadı: {}"
+msgstr "{}: {}; cũng không khôi phục được thiết lập cũ: {}"
+
+msgid "katılım kodu 'uzy1.' ile başlamalı"
+msgstr "mã tham gia phải bắt đầu bằng 'uzy1.'"
+
+msgid "katılım kodu bozuk"
+msgstr "mã tham gia bị hỏng"
+
+msgid "katılım kodundaki parmak izi geçersiz"
+msgstr "dấu vân tay trong mã tham gia không hợp lệ"
+
+msgid "kargud'a bağlanılamadı: {}"
+msgstr "không kết nối được tới kargud: {}"
+
+msgid "kargud yanıtı: {}"
+msgstr "phản hồi của kargud: {}"
+
+msgid "kargud yanıt vermedi"
+msgstr "kargud không trả lời"
+
+msgid "kargud hata döndürdü"
+msgstr "kargud trả về lỗi"
+
+msgid "bu makinede Kargu çalışmıyor"
+msgstr "Kargu không chạy trên máy này"
+
+msgid "bu makinede Kargu bağımsız çalışıyor (calisma_kipi = bagimsiz)"
+msgstr "Kargu chạy độc lập trên máy này (calisma_kipi = bagimsiz)"
+
+msgid "geçersiz hedef"
+msgstr "đích không hợp lệ"
+
+msgid "kargud bağlantıyı kapattı"
+msgstr "kargud đã đóng kết nối"
+
+msgid "kargud akışı kapandı"
+msgstr "luồng của kargud đã đóng"
+
+msgid "katılım kodu gerekli"
+msgstr "cần có mã tham gia"
+
+msgid "bu makine zaten kayıtlı; yeniden kaydetmek için --zorla ekleyin"
+msgstr "máy này đã đăng ký; thêm --zorla để đăng ký lại"
+
+msgid "sunucu yanıt vermedi"
+msgstr "máy chủ không trả lời"
+
+msgid "sunucu kaydı reddetti: {}"
+msgstr "máy chủ từ chối đăng ký: {}"
+
+msgid "beklenmeyen yanıt"
+msgstr "phản hồi bất ngờ"
+
+msgid "sunucunun gönderdiği CA sabitlenen parmak iziyle eşleşmiyor"
+msgstr "CA do máy chủ gửi không khớp dấu vân tay đã ghim"
+
+msgid "kayıtlı değil — önce `kaydol`"
+msgstr "chưa đăng ký — trước hết `kaydol`"
+
+msgid "bu makinenin yerel politikası {} işlemine izin vermiyor"
+msgstr "chính sách cục bộ của máy này không cho phép thao tác {}"
+
+msgid "giriş PIN'i"
+msgstr "mã PIN đăng nhập"
+
+msgid "bilgisayar adı değiştirme"
+msgstr "đổi tên máy tính"
+
+msgid "video"
+msgstr "video"
+
+msgid "{} bu makinede yönetici; Bacak Onay kaydını panelden değil, kendi masaüstünden (Kontrol Merkezi → Bacak Onay) yönetir"
+msgstr "{} là quản trị viên trên máy này; đăng ký Bacak Onay được quản lý trên màn hình nền của chính họ (Trung tâm điều khiển → Bacak Onay), không phải trong bảng này"
+
+msgid "{} bu makinede normal bir kullanıcı değil"
+msgstr "{} không phải người dùng thường trên máy này"
+
+msgid "parola en az 8 karakter olmalı"
+msgstr "mật khẩu phải có ít nhất 8 ký tự"
+
+msgid "parola kontrol karakteri (satır sonu vb.) içeremez"
+msgstr "mật khẩu không được chứa ký tự điều khiển (xuống dòng, v.v.)"
+
+msgid "bu makinenin giriş ekranı ilk girişte parola değiştirmeyi desteklemiyor (bacak-display-manager {} gerekli); makineyi güncelleyin ya da \"ilk girişte parolasını değiştirsin\" seçeneğini kaldırın"
+msgstr "màn hình đăng nhập của máy này không hỗ trợ đổi mật khẩu ở lần đăng nhập đầu tiên (cần bacak-display-manager {}); hãy cập nhật máy hoặc bỏ chọn \"đổi mật khẩu ở lần đăng nhập đầu tiên\""
+
+msgid "{} bu makinede yönetici; panelden silinemez"
+msgstr "{} là quản trị viên trên máy này; không xóa được từ bảng điều khiển"
+
+msgid "geçersiz bilgisayar adı"
+msgstr "tên máy tính không hợp lệ"
+
+msgid "bekleyen kayıt yok — QR'ı yeniden oluşturun"
+msgstr "không có đăng ký đang chờ — hãy tạo lại mã QR"
+
+msgid "kayıt süresi doldu — QR'ı yeniden oluşturun"
+msgstr "đăng ký đã hết hạn — hãy tạo lại mã QR"
+
+msgid "kod tutmadı — telefonun saatini kontrol edip yeni kodu deneyin"
+msgstr "mã không khớp — hãy kiểm tra giờ trên điện thoại và thử mã mới"
+
+msgid "PIN deposu yazılamadı: {}"
+msgstr "không ghi được kho PIN: {}"
+
+msgid "en çok {} giriş PIN'i"
+msgstr "tối đa {} mã PIN đăng nhập"
+
+msgid "geçersiz kimlik"
+msgstr "mã định danh không hợp lệ"
+
+msgid "geçersiz öğretmen adı"
+msgstr "tên giáo viên không hợp lệ"
+
+msgid "geçersiz PIN özeti"
+msgstr "giá trị băm PIN không hợp lệ"
+
+msgid "bu makinede {} hesabı yok"
+msgstr "không có tài khoản {} trên máy này"
+
+msgid "{} bu makinede yönetici; yönetici hesaplarında PIN ile giriş yok"
+msgstr "{} là quản trị viên trên máy này; tài khoản quản trị không đăng nhập bằng PIN"
+
+msgid "Wayland soketi bulunamadı"
+msgstr "không tìm thấy socket Wayland"
+
+msgid "grim çalıştırılamadı: {}"
+msgstr "không chạy được grim: {}"
+
+msgid "PPM başlığı eksik"
+msgstr "thiếu phần đầu PPM"
+
+msgid "PPM değil (P6 bekleniyordu)"
+msgstr "không phải PPM (cần P6)"
+
+msgid "PPM başlığı bozuk"
+msgstr "phần đầu PPM bị hỏng"
+
+msgid "PPM kısa: {} / {} bayt"
+msgstr "PPM bị thiếu: {} / {} byte"
+
+msgid "sunucunun CA parmak izi katılım koduyla eşleşmiyor"
+msgstr "dấu vân tay CA của máy chủ không khớp mã tham gia"
+
+msgid "geçersiz sunucu adı: {}"
+msgstr "tên máy chủ không hợp lệ: {}"
+
+msgid "özel anahtar okunamadı"
+msgstr "không đọc được khóa riêng"
+
+msgid "{}: bağlantı zaman aşımı"
+msgstr "{}: hết thời gian kết nối"
+
+msgid "IP adresi 192.168.1.50/24 biçiminde olmalı (ağ öneki 8–32)"
+msgstr "địa chỉ IP phải có dạng 192.168.1.50/24 (tiền tố mạng 8–32)"
+
+msgid "IP adresi ağın kendi adresi ya da yayın adresi olamaz"
+msgstr "địa chỉ IP không được là địa chỉ mạng hoặc địa chỉ quảng bá"
+
+msgid "ağ geçidi geçersiz"
+msgstr "cổng mạng không hợp lệ"
+
+msgid "ağ geçidi IP adresiyle aynı ağda olmalı"
+msgstr "cổng mạng phải cùng mạng với địa chỉ IP"
+
+msgid "ağ geçidi bilgisayarın kendi adresi olamaz"
+msgstr "cổng mạng không được là địa chỉ của chính máy tính"
+
+msgid "en çok 3 DNS sunucusu"
+msgstr "tối đa 3 máy chủ DNS"
+
+msgid "DNS sunucusu geçersiz: {}"
+msgstr "máy chủ DNS không hợp lệ: {}"
+
+msgid "çerçeve çok büyük"
+msgstr "khung quá lớn"
+
+msgid "çerçeve sınırı aşıldı"
+msgstr "vượt giới hạn khung"
+
+msgid "yönetici adı küçük harf/rakam/-/_ olmalı, harfle başlamalı (en fazla 32)"
+msgstr "tên quản trị viên: chữ thường/chữ số/-/_, bắt đầu bằng chữ cái (tối đa 32)"
+
+msgid "parola en az 12 karakter olmalı"
+msgstr "mật khẩu phải có ít nhất 12 ký tự"
+
+msgid "kod 6 haneli olmalı"
+msgstr "mã phải có 6 chữ số"
+
+msgid "kod tutmadı ya da QR'ın süresi doldu"
+msgstr "mã không khớp hoặc mã QR đã hết hạn"
+
+msgid "Çok fazla hatalı deneme. 15 dakika sonra tekrar deneyin."
+msgstr "Quá nhiều lần thử sai. Hãy thử lại sau 15 phút."
+
+msgid "kurulum zaten tamamlanmış; giriş yapın"
+msgstr "đã thiết lập xong; hãy đăng nhập"
+
+msgid "Kurulum bağlantısı geçersiz. Paket kurulumunun yazdığı bağlantıyı kullanın (sudo cat /var/lib/uzakyonetim-sunucu/kurulum-jetonu)."
+msgstr "Liên kết thiết lập không hợp lệ. Hãy dùng liên kết được in ra khi cài gói (sudo cat /var/lib/uzakyonetim-sunucu/kurulum-jetonu)."
+
+msgid "{} zaten yönetici"
+msgstr "{} đã là quản trị viên"
+
+msgid "kendi hesabınızı silemezsiniz"
+msgstr "bạn không thể xóa tài khoản của chính mình"
+
+msgid "son yönetici silinemez"
+msgstr "không thể xóa quản trị viên cuối cùng"
+
+msgid "yönetici bulunamadı"
+msgstr "không tìm thấy quản trị viên"
+
+msgid "geçersiz makine kimliği"
+msgstr "mã máy không hợp lệ"
+
+msgid "kullanıcı adı küçük harf/rakam/-/_ olmalı, harfle başlamalı (en fazla 32)"
+msgstr "tên người dùng: chữ thường/chữ số/-/_, bắt đầu bằng chữ cái (tối đa 32)"
+
+msgid "görüntü yok"
+msgstr "không có hình"
+
+msgid "bilgisayar adı 1–63 karakter olmalı: İngilizce harf, rakam ve '-'; '-' ile başlayıp bitemez, Türkçe harf, boşluk ve nokta olmaz"
+msgstr "tên máy tính phải có 1–63 ký tự: chữ cái tiếng Anh, chữ số và '-'; không bắt đầu hay kết thúc bằng '-', không dùng chữ Thổ Nhĩ Kỳ, dấu cách và dấu chấm"
+
+msgid "makine bulunamadı"
+msgstr "không tìm thấy máy"
+
+msgid "bu makine ad değiştirmeyi desteklemiyor (eski ajan ya da yerel politika kapalı)"
+msgstr "máy này không hỗ trợ đổi tên (tác nhân cũ hoặc bị chính sách cục bộ tắt)"
+
+msgid "bu makine ağ ayarını desteklemiyor (eski ajan ya da yerel politika kapalı)"
+msgstr "máy này không hỗ trợ thiết lập mạng (tác nhân cũ hoặc bị chính sách cục bộ tắt)"
+
+msgid "{}: statik {}, ağ geçidi {}, DNS {}"
+msgstr "{}: tĩnh {}, cổng mạng {}, DNS {}"
+
+msgid "bu makinede Kargu yok ya da ajan Kargu desteği olmayan eski bir sürüm"
+msgstr "máy này không có Kargu hoặc tác nhân là bản cũ không hỗ trợ Kargu"
+
+msgid "bu makinede Kargu bağımsız çalışıyor; yerel yönetici 'Olayları sunucuya gönder'i açmalı"
+msgstr "Kargu chạy độc lập trên máy này; quản trị viên tại chỗ phải bật 'Gửi sự kiện tới máy chủ'"
+
+msgid "geçersiz PIN kimliği"
+msgstr "mã định danh PIN không hợp lệ"
+
+msgid "öğretmen adı 1–64 karakter olmalı"
+msgstr "tên giáo viên phải có 1–64 ký tự"
+
+msgid "PIN 6–8 rakam olmalı"
+msgstr "mã PIN phải có 6–8 chữ số"
+
+msgid "PIN bulunamadı (silinmiş olabilir)"
+msgstr "không tìm thấy mã PIN (có thể đã bị xóa)"
+
+msgid "yeni öğretmen için PIN gerekli"
+msgstr "giáo viên mới cần có mã PIN"
+
+msgid "filoda en çok {} giriş PIN'i olabilir"
+msgstr "nhóm máy có tối đa {} mã PIN đăng nhập"
+
+msgid "{} hesabında \"{}\" adlı bir PIN zaten var"
+msgstr "tài khoản {} đã có mã PIN tên \"{}\""
+
+msgid "bu PIN bu hesapta başka bir öğretmende kullanılıyor; başka bir PIN seçin"
+msgstr "giáo viên khác đang dùng mã PIN này trên tài khoản; hãy chọn mã khác"
+
+msgid "bu PIN yeni hesapta başka bir öğretmende kullanılıyor"
+msgstr "giáo viên khác đang dùng mã PIN này trên tài khoản mới"
+
+msgid "Uzak Yönetim CA"
+msgstr "CA Quản lý từ xa"
+
+msgid "ca.key: {} — önce `kurulum`"
+msgstr "ca.key: {} — trước hết `kurulum`"
+
+msgid "geçersiz ad: {}"
+msgstr "tên không hợp lệ: {}"
+
+msgid "düşük"
+msgstr "thấp"
+
+msgid "yüksek"
+msgstr "cao"
+
+msgid "kapandı"
+msgstr "đã đóng"
+
+msgid "makine şu an çevrimdışı"
+msgstr "máy hiện đang ngoại tuyến"
+
+msgid "bağlantı koptu"
+msgstr "mất kết nối"
+
+msgid "makine zamanında yanıt vermedi"
+msgstr "máy không trả lời kịp thời"
+
+msgid "ilk çerçeve gelmedi"
+msgstr "chưa nhận được khung hình đầu tiên"
+
+msgid "bağlantı kapandı"
+msgstr "kết nối đã đóng"
+
+msgid "tanınmayan ya da iptal edilmiş sertifika"
+msgstr "chứng chỉ không nhận ra hoặc đã bị thu hồi"
+
+msgid "katılım kodu geçersiz, kullanılmış ya da süresi dolmuş"
+msgstr "mã tham gia không hợp lệ, đã dùng hoặc hết hạn"
+
+msgid "makine bu arada filodan çıkarıldı"
+msgstr "máy đã bị xóa khỏi nhóm trong lúc đó"
+
+msgid "bağlantı sunucu tarafından kesildi"
+msgstr "máy chủ đã ngắt kết nối"
+
+msgid "ajan sessiz kaldı"
+msgstr "tác nhân im lặng"
+
+msgid "makine filoda değil"
+msgstr "máy không có trong nhóm"
+
+msgid "JPEG değil"
+msgstr "không phải JPEG"
+
+msgid "en az bir --adres gerekli (ajanların sunucuya ulaşacağı ad ya da IP)"
+msgstr "cần ít nhất một --adres (tên hoặc IP để tác nhân tới được máy chủ)"
+
+msgid "yönetici adı gerekli"
+msgstr "cần tên quản trị viên"
+
+msgid "yönetici adı küçük harf/rakam/-/_ olmalı"
+msgstr "tên quản trị viên: chữ thường/chữ số/-/_"
+
+msgid "etkileşimli terminal gerekli"
+msgstr "cần terminal tương tác"
+
+msgid "parolalar eşleşmiyor"
+msgstr "mật khẩu không khớp"
+
+msgid "3 hatalı deneme; yönetici eklenmedi"
+msgstr "3 lần thử sai; chưa thêm quản trị viên"
+
+msgid "ayar.json: {} — önce `kurulum`"
+msgstr "ayar.json: {} — trước hết `kurulum`"
+
+msgid "oturum açılmamış"
+msgstr "chưa đăng nhập"
+
+msgid "CSRF doğrulaması başarısız"
+msgstr "xác minh CSRF thất bại"
+
+msgid "Sunucu meşgul, birkaç saniye sonra tekrar deneyin."
+msgstr "Máy chủ đang bận, hãy thử lại sau vài giây."
+
+msgid "Kullanıcı adı, parola ya da Bacak Onay kodu hatalı."
+msgstr "Sai tên người dùng, mật khẩu hoặc mã Bacak Onay."
+
+msgid "yeni parola en az 12 karakter olmalı"
+msgstr "mật khẩu mới phải có ít nhất 12 ký tự"
+
+msgid "Kullanıcı adı ya da Bacak Onay kodu hatalı."
+msgstr "Sai tên người dùng hoặc mã Bacak Onay."
+
+msgid "aralık 0 (kapalı) ya da 10–3600 sn olmalı"
+msgstr "khoảng cách phải là 0 (tắt) hoặc 10–3600 giây"
+
+msgid "geçici bir dizinden (/tmp, /dev/shm, /var/tmp) çalışıyor; kötü amaçlı yazılımın tipik yeri"
+msgstr "chạy từ thư mục tạm (/tmp, /dev/shm, /var/tmp); nơi mã độc thường dùng"
+
+msgid "çalışan dosya diskten silinmiş; iz gizleme belirtisi"
+msgstr "tệp đang chạy đã bị xóa khỏi đĩa; dấu hiệu xóa dấu vết"
+
+msgid "İndirilenler dizininden geliyor"
+msgstr "đến từ thư mục Tải xuống"
+
+msgid "root yetkisiyle çalışıyor"
+msgstr "chạy với quyền root"
+
+msgid "tüm ağ arayüzlerinde (0.0.0.0/::) dinliyor; ağdaki herkes ulaşabilir"
+msgstr "lắng nghe trên mọi giao diện mạng (0.0.0.0/::); ai trong mạng cũng truy cập được"
+
+msgid "genel internetteki bir adrese gidiyor"
+msgstr "đi tới một địa chỉ trên internet công cộng"
+
+msgid "olağan dışı bir uzak porta bağlanıyor"
+msgstr "kết nối tới cổng từ xa bất thường"
+
+msgid "bu süreç daha önce dış bağlantı kurmamıştı"
+msgstr "tiến trình này trước đây chưa từng kết nối ra ngoài"
+
+msgid "bir kabuğun girdi/çıktısı doğrudan ağ soketine bağlı; ters kabuk belirtisi"
+msgstr "đầu vào/ra của một shell nối trực tiếp với socket mạng; dấu hiệu shell ngược"
+
+msgid "sürecin girdisi ve çıktısı doğrudan ağ soketine bağlı; uzaktan komut kanalı olabilir"
+msgstr "đầu vào và đầu ra của tiến trình nối trực tiếp với socket mạng; có thể là kênh lệnh từ xa"
+
+msgid "kabuk ya da betik yorumlayıcısı"
+msgstr "shell hoặc trình thông dịch tập lệnh"
+
+msgid "internetten indirilen kod doğrudan kabuğa veriliyor (curl|sh)"
+msgstr "mã tải từ internet được đưa thẳng vào shell (curl|sh)"
+
+msgid "gizlenmiş (base64/hex) yük çözülüp çalıştırılıyor"
+msgstr "nội dung ẩn (base64/hex) được giải mã và chạy"
+
+msgid "/dev/tcp ile ağ bağlantısı; ters kabuk kalıbı"
+msgstr "kết nối mạng qua /dev/tcp; mẫu shell ngược"
+
+msgid "bilinen ters kabuk kalıbı (nc -e, socat exec, dup2+pty)"
+msgstr "mẫu shell ngược đã biết (nc -e, socat exec, dup2+pty)"
+
+msgid "içerik gizlenmiş/karartılmış"
+msgstr "nội dung bị ẩn/làm rối"
+
+msgid "yetki yükseltme denemesi (setuid, sudoers, shadow)"
+msgstr "cố nâng quyền (setuid, sudoers, shadow)"
+
+msgid "kalıcılık kurmaya çalışıyor (cron, systemd, autostart, ssh anahtarı)"
+msgstr "cố bám trụ lâu dài (cron, systemd, autostart, khóa ssh)"
+
+msgid "/etc/ld.so.preload'a dokunuyor; tüm süreçlere kod enjekte edilebilir"
+msgstr "chạm vào /etc/ld.so.preload; có thể chèn mã vào mọi tiến trình"
+
+msgid "LD_PRELOAD ile kitaplık enjeksiyonu"
+msgstr "chèn thư viện bằng LD_PRELOAD"
+
+msgid "günlük/geçmiş silerek iz gizliyor"
+msgstr "xóa nhật ký/lịch sử để che dấu vết"
+
+msgid "güvenlik denetimlerini kapatmaya çalışıyor"
+msgstr "cố tắt các kiểm soát bảo mật"
+
+msgid "çekirdek modülü yüklüyor"
+msgstr "nạp mô-đun nhân"
+
+msgid "kripto para madencisi izleri"
+msgstr "dấu vết đào tiền mã hóa"
+
+msgid "kurulum paketi/çalıştırılabilir paket"
+msgstr "gói cài đặt/gói thực thi"
+
+msgid "çalıştırma izni verilmiş"
+msgstr "đã được cấp quyền chạy"
+
+msgid "derlenmiş Linux ikilisi"
+msgstr "tệp nhị phân Linux đã biên dịch"
+
+msgid "uzantısı belge/resim gibi görünüyor ama içi çalıştırılabilir"
+msgstr "đuôi tệp giống tài liệu/hình ảnh nhưng nội dung là mã thực thi"
+
+msgid "web tarayıcısı bir kabuk/indirici başlattı"
+msgstr "trình duyệt web đã khởi chạy shell/trình tải"
+
+msgid "başka bir süreç tarayıcı profiline (parolalar, çerezler) erişiyor"
+msgstr "tiến trình khác truy cập hồ sơ trình duyệt (mật khẩu, cookie)"
+
+msgid "tarayıcı eklenti dizini değişti"
+msgstr "thư mục tiện ích của trình duyệt đã thay đổi"
+
+msgid "klavye/fare (HID) sınıfı; tuş vuruşu enjekte edebilir (BadUSB)"
+msgstr "lớp bàn phím/chuột (HID); có thể chèn phím bấm (BadUSB)"
+
+msgid "aynı cihaz hem klavye hem depolama gibi davranıyor"
+msgstr "cùng một thiết bị vừa là bàn phím vừa là bộ nhớ"
+
+msgid "yığın depolama cihazı"
+msgstr "thiết bị lưu trữ"
+
+msgid "yeni ağ adaptörü; trafik başka yoldan çıkabilir"
+msgstr "bộ điều hợp mạng mới; lưu lượng có thể đi đường khác"
+
+msgid "Thunderbolt/PCI cihazı; doğrudan bellek erişimi (DMA) yapabilir"
+msgstr "thiết bị Thunderbolt/PCI; có thể truy cập trực tiếp bộ nhớ (DMA)"
+
+msgid "onaylı cihazlar listesinde değil"
+msgstr "không có trong danh sách thiết bị đã duyệt"
+
+msgid "politika gereği yetkisiz bırakıldı"
+msgstr "bị để không được phép theo chính sách"
+
+msgid "Kargu'nun kendisini hedefliyor"
+msgstr "nhắm vào chính Kargu"
+
+msgid "bilinen bir hata ayıklayıcı"
+msgstr "trình gỡ lỗi đã biết"
+
+msgid "yalnız kendi alt sürecini izliyor"
+msgstr "chỉ theo dõi tiến trình con của mình"
+
+msgid "başka bir kullanıcının sürecine dokunuyor"
+msgstr "chạm vào tiến trình của người dùng khác"
+
+msgid "sistem çözümleyicisini atlayarak DNS sorgusu"
+msgstr "truy vấn DNS bỏ qua bộ phân giải của hệ thống"
+
+msgid "giden trafik birden arttı"
+msgstr "lưu lượng đi ra tăng đột ngột"
+
+msgid "güvenli bir ayar zayıflatıldı"
+msgstr "một thiết lập an toàn đã bị làm yếu"
+
+msgid "Kargu dosyaları değiştirildi"
+msgstr "các tệp của Kargu đã bị thay đổi"
+
+msgid "izin listesinde"
+msgstr "có trong danh sách cho phép"
+
+msgid "gösterdiği yol gerçekte çalışan dosya değil; süreç kendi bağlama ad alanında başka bir dosyayı o yola bağlamış (kimlik gizleme)"
+msgstr "đường dẫn hiển thị không phải tệp thực sự chạy; tiến trình đã gắn tệp khác vào đường dẫn đó trong không gian gắn kết riêng (che giấu danh tính)"
+
+msgid "diske yazılmadan bellekten (memfd) çalıştırılıyor; dosyasız kötü amaçlı yazılım tekniği"
+msgstr "chạy từ bộ nhớ (memfd) mà không ghi ra đĩa; kỹ thuật của mã độc không tệp"
+
+msgid "çekirdek olay kuyruğu taştı; bu sırada oluşan dosya/süreç olayları kaçırılmış olabilir"
+msgstr "hàng đợi sự kiện của nhân bị tràn; có thể đã bỏ sót sự kiện tệp/tiến trình"
+
+msgid "bilinmeyen süreç"
+msgstr "tiến trình không rõ"
+
+msgid "{}{} yeni bir port dinlemeye açtı: {}"
+msgstr "{}{} bắt đầu lắng nghe cổng mới: {}"
+
+msgid "{}{} dışarıya bağlandı: {}"
+msgstr "{}{} đã kết nối ra ngoài: {}"
+
+msgid "Olası ters kabuk: {}{} → {}"
+msgstr "Có thể là shell ngược: {}{} → {}"
+
+msgid "Giden trafik ani yükseldi: {} ({})"
+msgstr "Lưu lượng đi ra tăng vọt: {} ({})"
+
+msgid "tüm arayüzler"
+msgstr "mọi giao diện"
+
+msgid "{}{} sistem dışı bir DNS sunucusuna soruyor: {}"
+msgstr "{}{} hỏi máy chủ DNS ngoài hệ thống: {}"
+
+msgid "Yeni cihaz takıldı: {} ({})"
+msgstr "Đã cắm thiết bị mới: {} ({})"
+
+msgid "adsız cihaz"
+msgstr "thiết bị không tên"
+
+msgid "Cihaz çıkarıldı: {}"
+msgstr "Đã rút thiết bị: {}"
+
+msgid "Şüpheli çalıştırma: {}{}"
+msgstr "Thực thi đáng ngờ: {}{}"
+
+msgid "Çekirdek modülü yüklendi/yükleniyor: {}"
+msgstr "Mô-đun nhân đã nạp/đang nạp: {}"
+
+msgid "{} başka bir sürece bağlandı (ptrace): {}"
+msgstr "{} đã gắn vào tiến trình khác (ptrace): {}"
+
+msgid "bir süreç"
+msgstr "một tiến trình"
+
+msgid "Kitaplık enjeksiyonu (LD_PRELOAD): {}{}"
+msgstr "Chèn thư viện (LD_PRELOAD): {}{}"
+
+msgid "Riskli dosya oluştu: {}"
+msgstr "Xuất hiện tệp nguy hiểm: {}"
+
+msgid "Tarayıcı riski: {}"
+msgstr "Rủi ro trình duyệt: {}"
+
+msgid "Çalıştırma engellendi: {}"
+msgstr "Đã ngăn thực thi: {}"
+
+msgid "Sistem sertliği zayıf: {}"
+msgstr "Gia cố hệ thống yếu: {}"
+
+msgid "Süreci sonlandır (port kapanır)"
+msgstr "Kết thúc tiến trình (cổng sẽ đóng)"
+
+msgid "Süreci sonlandır (bağlantı kopar)"
+msgstr "Kết thúc tiến trình (kết nối sẽ ngắt)"
+
+msgid "Tanıdık ve beklenen ise izin listesine ekle"
+msgstr "Nếu quen thuộc và đã dự kiến, hãy thêm vào danh sách cho phép"
+
+msgid "Süreci hemen sonlandır"
+msgstr "Kết thúc tiến trình ngay"
+
+msgid "Dosyayı karantinaya al"
+msgstr "Cách ly tệp"
+
+msgid "Dosyayı karantinaya al (çalıştırılamaz hale gelir)"
+msgstr "Cách ly tệp (không chạy được nữa)"
+
+msgid "Güvendiğiniz bir dosyaysa izin ver"
+msgstr "Cho phép nếu bạn tin tệp này"
+
+msgid "Cihazı tanıyorsanız etkinleştir"
+msgstr "Bật thiết bị nếu bạn biết nó"
+
+msgid "Cihazı devre dışı bırak"
+msgstr "Tắt thiết bị"
+
+msgid "Bu cihaza kalıcı olarak güven"
+msgstr "Luôn tin thiết bị này"
+
+msgid "Önerilen sertlik profilini uygula (kargu sertlestir)"
+msgstr "Áp dụng hồ sơ gia cố được đề xuất (kargu sertlestir)"
+
+msgid "`kargu portlar` ile en çok bağlantısı olan süreci bulun"
+msgstr "Dùng `kargu portlar` để tìm tiến trình có nhiều kết nối nhất"
+
+msgid "`modinfo` ile modülün kaynağını doğrulayın; tanımıyorsanız yeniden başlatın"
+msgstr "Kiểm tra nguồn mô-đun bằng `modinfo`; nếu không biết, hãy khởi động lại"
+
+msgid "Kargu dosyalarını paket sürümüyle karşılaştırın ({})"
+msgstr "So sánh các tệp của Kargu với phiên bản trong gói ({})"
+
+msgid "Süreç ağacını ve dosyanın kaynağını inceleyin"
+msgstr "Xem cây tiến trình và nguồn gốc tệp"
+
+msgid "Yeni dinlenen port saldırı yüzeyini büyütür; beklemediğiniz bir servisse arka kapı olabilir."
+msgstr "Cổng lắng nghe mới làm tăng bề mặt tấn công; nếu bạn không trông đợi dịch vụ này, đó có thể là cửa hậu."
+
+msgid "Daha önce görülmemiş bir dış bağlantı; veri sızdırma ya da komuta sunucusu olabilir."
+msgstr "Kết nối ra ngoài chưa từng thấy; có thể là rò rỉ dữ liệu hoặc máy chủ điều khiển."
+
+msgid "Ani giden trafik büyük bir veri sızdırmasının belirtisi olabilir."
+msgstr "Lưu lượng đi ra đột ngột có thể là dấu hiệu rò rỉ dữ liệu lớn."
+
+msgid "Sistem çözümleyicisini atlayan DNS, DNS tüneli ya da filtre atlatma olabilir."
+msgstr "DNS bỏ qua bộ phân giải của hệ thống có thể là đường hầm DNS hoặc né bộ lọc."
+
+msgid "Tanınmayan donanım kötü amaçlı (BadUSB, ağ adaptörü) olabilir."
+msgstr "Phần cứng lạ có thể độc hại (BadUSB, bộ điều hợp mạng)."
+
+msgid "Bilgi amaçlı."
+msgstr "Để tham khảo."
+
+msgid "Çekirdek modülleri tam yetkiyle çalışır; rootkit'ler bu yolla yüklenir."
+msgstr "Mô-đun nhân chạy với toàn quyền; rootkit được nạp theo cách này."
+
+msgid "ptrace ile başka sürecin belleği okunup kod enjekte edilebilir."
+msgstr "Bằng ptrace có thể đọc bộ nhớ của tiến trình khác và chèn mã."
+
+msgid "LD_PRELOAD ile programlara gizlice kod yüklenebilir."
+msgstr "Bằng LD_PRELOAD có thể lén nạp mã vào chương trình."
+
+msgid "Önerilen çekirdek güvenlik ayarlarından sapma istismarı kolaylaştırır."
+msgstr "Lệch khỏi thiết lập bảo mật nhân được đề xuất sẽ dễ bị khai thác hơn."
+
+msgid "Kargu'nun kendi durum bildirimi."
+msgstr "Thông báo trạng thái của chính Kargu."
+
+msgid "Bu davranış bilinen saldırı tekniklerine benziyor."
+msgstr "Hành vi này giống các kỹ thuật tấn công đã biết."
+
+msgid "çekirdek adreslerini gizler (KASLR atlatmayı zorlaştırır)"
+msgstr "ẩn địa chỉ nhân (khó vượt qua KASLR hơn)"
+
+msgid "dmesg'i yalnız root okur"
+msgstr "chỉ root đọc được dmesg"
+
+msgid "ayrıcalıksız eBPF kapalı (çok sayıda çekirdek açığının giriş yolu)"
+msgstr "tắt eBPF không đặc quyền (lối vào của nhiều lỗ hổng nhân)"
+
+msgid "BPF JIT sertleştirme (JIT spraying)"
+msgstr "gia cố BPF JIT (JIT spraying)"
+
+msgid "süreçler yalnız kendi çocuklarını ptrace edebilir"
+msgstr "tiến trình chỉ được dùng ptrace với tiến trình con của mình"
+
+msgid "perf olaylarını ayrıcalıksızlara kapatır"
+msgstr "đóng sự kiện perf với người dùng không đặc quyền"
+
+msgid "çalışırken başka çekirdek yüklenemez (yeniden başlatana dek geri alınamaz)"
+msgstr "không nạp được nhân khác khi đang chạy (không thể hoàn tác đến khi khởi động lại)"
+
+msgid "tty hat disiplini modüllerinin otomatik yüklenmesini kapatır"
+msgstr "tắt tự động nạp mô-đun quy tắc dòng tty"
+
+msgid "yapışkan dizinlerde sembolik bağ saldırılarına karşı"
+msgstr "chống tấn công liên kết tượng trưng trong thư mục sticky"
+
+msgid "sabit bağ saldırılarına karşı"
+msgstr "chống tấn công liên kết cứng"
+
+msgid "/tmp FIFO saldırılarına karşı"
+msgstr "chống tấn công FIFO trong /tmp"
+
+msgid "/tmp dosya ele geçirme saldırılarına karşı"
+msgstr "chống chiếm đoạt tệp trong /tmp"
+
+msgid "setuid programlar bellek dökümü bırakmaz"
+msgstr "chương trình setuid không để lại bản kết xuất bộ nhớ"
+
+msgid "SYN taşkınına karşı"
+msgstr "chống tràn ngập SYN"
+
+msgid "sahte kaynak adresli paketleri düşürür"
+msgstr "loại gói có địa chỉ nguồn giả"
+
+msgid "ICMP yönlendirmeleriyle trafik saptırmaya karşı"
+msgstr "chống chuyển hướng lưu lượng qua ICMP"
+
+msgid "ICMP yönlendirmeleri (yeni arayüzler)"
+msgstr "chuyển hướng ICMP (giao diện mới)"
+
+msgid "IPv6 ICMP yönlendirmeleri"
+msgstr "chuyển hướng ICMP IPv6"
+
+msgid "yönlendirici değilse ICMP yönlendirmesi göndermez"
+msgstr "không gửi chuyển hướng ICMP nếu không phải bộ định tuyến"
+
+msgid "kaynak yönlendirmeli paketleri reddeder"
+msgstr "từ chối gói định tuyến theo nguồn"
+
+msgid "smurf saldırılarına karşı"
+msgstr "chống tấn công smurf"
+
+msgid "olanaksız adresli paketleri günlüğe yazar"
+msgstr "ghi nhật ký các gói có địa chỉ bất khả"
+
+msgid "{} sertlik ayarı önerilenin altında"
+msgstr "{} thiết lập gia cố dưới mức đề xuất"
+
+msgid "Çekirdek modülü yüklendi: {}"
+msgstr "Đã nạp mô-đun nhân: {}"
+
+msgid "Kargu dosyası değişti: {}"
+msgstr "Tệp Kargu đã thay đổi: {}"
+
+msgid "Süreç izleme başlatılamadı: {}"
+msgstr "Không thể bắt đầu theo dõi tiến trình: {}"
+
+msgid "Süreç olayları taştı; çalışan süreçler yeniden taranıyor"
+msgstr "Sự kiện tiến trình bị tràn; đang quét lại các tiến trình đang chạy"
+
+msgid "dinamik bağlayıcıyla"
+msgstr "qua trình liên kết động"
+
+msgid "{} — {} çalıştırma durduruldu"
+msgstr "{} — đã dừng chạy {}"
+
+msgid "{} çalıştırıldı"
+msgstr "Đã chạy {}"
+
+msgid "{} (dönemsel taramada bulundu)"
+msgstr "{} (tìm thấy khi quét định kỳ)"
+
+msgid "izleme sınırına ulaşıldı"
+msgstr "đã đạt giới hạn theo dõi"
+
+msgid "çekirdek inotify sınırı (fs.inotify.max_user_watches) doldu"
+msgstr "đã hết giới hạn inotify của nhân (fs.inotify.max_user_watches)"
+
+msgid "Bazı dizinler izlenemiyor: {}"
+msgstr "Không thể theo dõi một số thư mục: {}"
+
+msgid "Dosya izleme başlatılamadı"
+msgstr "Không thể bắt đầu theo dõi tệp"
+
+msgid "Dosya olayları taştı; izlenen dizinler yeniden taranıyor"
+msgstr "Sự kiện tệp bị tràn; đang quét lại các thư mục theo dõi"
+
+msgid "İzlenen dizin kayboldu: {} (yeniden oluşursa izlenir)"
+msgstr "Thư mục theo dõi đã biến mất: {} (sẽ theo dõi nếu được tạo lại)"
+
+msgid "/etc/ld.so.preload değişti"
+msgstr "/etc/ld.so.preload đã thay đổi"
+
+msgid "tarayıcı"
+msgstr "trình duyệt"
+
+msgid "{} eklentisi {}: {}"
+msgstr "Tiện ích {} {}: {}"
+
+msgid "{} oluştu"
+msgstr "Đã tạo {}"
+
+msgid "adsız USB cihazı"
+msgstr "Thiết bị USB không tên"
+
+msgid "ses"
+msgstr "âm thanh"
+
+msgid "iletişim (CDC)"
+msgstr "truyền thông (CDC)"
+
+msgid "HID (klavye/fare)"
+msgstr "HID (bàn phím/chuột)"
+
+msgid "görüntü"
+msgstr "hình ảnh"
+
+msgid "yazıcı"
+msgstr "máy in"
+
+msgid "yığın depolama"
+msgstr "lưu trữ khối"
+
+msgid "akıllı kart"
+msgstr "thẻ thông minh"
+
+msgid "kablosuz denetleyici"
+msgstr "bộ điều khiển không dây"
+
+msgid "çok amaçlı"
+msgstr "đa năng"
+
+msgid "uygulamaya özel"
+msgstr "riêng cho ứng dụng"
+
+msgid "üreticiye özel"
+msgstr "riêng của nhà sản xuất"
+
+msgid "diğer"
+msgstr "khác"
+
+msgid "Cihaz izleme başlatılamadı: {}"
+msgstr "Không thể bắt đầu theo dõi thiết bị: {}"
+
+msgid "{} (Kargu başlamadan önce takılmış)"
+msgstr "{} (đã cắm trước khi Kargu khởi động)"
+
+msgid "USB cihazı"
+msgstr "Thiết bị USB"
+
+msgid "Yeni ağ arayüzü: {}"
+msgstr "Giao diện mạng mới: {}"
+
+msgid "ağ arayüzü {}"
+msgstr "giao diện mạng {}"
+
+msgid "Yeni {} cihazı"
+msgstr "Thiết bị mới: {}"
+
+msgid "{} takıldı"
+msgstr "Đã cắm {}"
+
+msgid "ilk açılışta takılı: {}"
+msgstr "đã cắm khi khởi động lần đầu: {}"
+
+msgid "engelle politikasına geçerken takılı: {}"
+msgstr "đã cắm khi chuyển sang chính sách chặn: {}"
+
+msgid "{} {} portunu dinlemeye açtı"
+msgstr "{} đã mở cổng {} để lắng nghe"
+
+msgid "{} girdi/çıktısı {} adresine bağlı"
+msgstr "Đầu vào/ra của {} nối với {}"
+
+msgid "{} doğrudan {} DNS sunucusuna soruyor"
+msgstr "{} hỏi trực tiếp máy chủ DNS {}"
+
+msgid "Giden trafik {} (ortalama {})"
+msgstr "Lưu lượng ra {} (trung bình {})"
+
+msgid "Çalıştırma denetimi başlatılamadı (engelle politikası etkisiz): {}"
+msgstr "Không thể bắt đầu kiểm soát thực thi (chính sách chặn không có hiệu lực): {}"
+
+msgid "Çalıştırma denetimi hiçbir dosya sistemine kurulamadı"
+msgstr "Không thể đặt kiểm soát thực thi trên hệ thống tệp nào"
+
+msgid "Çalıştırma denetimi {} dosya sisteminde etkin ({} süperblok, {} bağlama işareti)"
+msgstr "Kiểm soát thực thi hoạt động trên {} hệ thống tệp ({} siêu khối, {} dấu gắn kết)"
+
+msgid "Çalıştırma denetimi şu yerlerde yalnız Kargu'nun kendi bağlama ad alanında etkili olabilir: {}"
+msgstr "Kiểm soát thực thi có thể chỉ có hiệu lực trong không gian gắn kết riêng của Kargu tại: {}"
+
+msgid "{} çalıştırılması engellendi"
+msgstr "Đã chặn chạy {}"
+
+msgid "izin listesine eklendi: {}"
+msgstr "đã thêm vào danh sách cho phép: {}"
+
+msgid "sysctl uygulamak için: sudo kargu sertlestir"
+msgstr "Để áp dụng sysctl: sudo kargu sertlestir"
+
+msgid "'incele' elle yapılır"
+msgstr "'incele' phải làm bằng tay"
+
+msgid "başlangıç sayı olmalı"
+msgstr "điểm bắt đầu phải là số"
+
+msgid "pid sayı olmalı"
+msgstr "pid phải là số"
+
+msgid "bu süreç sonlandırılamaz"
+msgstr "không thể kết thúc tiến trình này"
+
+msgid "süreç yok"
+msgstr "không có tiến trình"
+
+msgid "süreç değişmiş: PID artık başka bir sürece ait; sonlandırılmadı"
+msgstr "tiến trình đã thay đổi: PID nay thuộc tiến trình khác; không kết thúc"
+
+msgid "systemd sonlandırılamaz"
+msgstr "không thể kết thúc systemd"
+
+msgid "{} (PID {}) sonlandırıldı"
+msgstr "Đã kết thúc {} (PID {})"
+
+msgid "{} (PID {}) zorla sonlandırıldı (SIGKILL)"
+msgstr "Đã buộc kết thúc {} (PID {}) (SIGKILL)"
+
+msgid "geçersiz USB veri yolu kimliği"
+msgstr "mã bus USB không hợp lệ"
+
+msgid "bu portta USB cihazı yok"
+msgstr "không có thiết bị USB ở cổng này"
+
+msgid "{} portundaki cihaz değişmiş ({}, {}); olaydaki cihaz değil, işlem yapılmadı"
+msgstr "thiết bị ở cổng {} đã đổi ({}, {}); không phải thiết bị trong sự kiện, không làm gì"
+
+msgid "etkinleştirildi"
+msgstr "đã bật"
+
+msgid "devre dışı bırakıldı"
+msgstr "đã tắt"
+
+msgid "yalnız /tmp, /var/tmp, /dev/shm, /run/user, /run/lock ve /home altındaki dosyalar karantinaya alınır (mutlak, '..' içermeyen yol)"
+msgstr "chỉ cách ly tệp trong /tmp, /var/tmp, /dev/shm, /run/user, /run/lock và /home (đường dẫn tuyệt đối, không chứa '..')"
+
+msgid "dosyanın birden çok sabit bağı var; elle inceleyin"
+msgstr "tệp có nhiều liên kết cứng; hãy kiểm tra bằng tay"
+
+msgid "dosya işlem sırasında değişti; karantina iptal edildi"
+msgstr "tệp đã thay đổi trong lúc xử lý; đã hủy cách ly"
+
+msgid "{} silinemedi: {}"
+msgstr "không thể xóa {}: {}"
+
+msgid "yetki yok: '{}' grubuna katılın"
+msgstr "không có quyền: hãy vào nhóm '{}'"
+
+msgid "geçersiz JSON"
+msgstr "JSON không hợp lệ"
+
+msgid "#{} son {} olay arasında yok"
+msgstr "#{} không nằm trong {} sự kiện gần nhất"
+
+msgid "bu işlem için root ya da '{}' grubu gerekli"
+msgstr "việc này cần root hoặc nhóm '{}'"
+
+msgid "{} ayar uygulandı, /etc/sysctl.d/99-kargu.conf yazıldı"
+msgstr "Đã áp dụng {} thiết lập, đã ghi /etc/sysctl.d/99-kargu.conf"
+
+msgid "YZ kapalı (yz_etkin = hayir)"
+msgstr "AI đang tắt (yz_etkin = hayir)"
+
+msgid "#{} bulunamadı"
+msgstr "không tìm thấy #{}"
+
+msgid "#{} YZ'ye soruldu; yanıt olay akışında güncelleme olarak gelir"
+msgstr "Đã hỏi AI về #{}; câu trả lời sẽ đến dưới dạng cập nhật trong luồng sự kiện"
+
+msgid "analiz hattı hazır değil"
+msgstr "chuỗi phân tích chưa sẵn sàng"
+
+msgid "{} = {} kaydedildi; Kargu yeniden başlıyor"
+msgstr "Đã lưu {} = {}; Kargu đang khởi động lại"
+
+msgid "uzak_abone yalnız root (Uzak Yönetim ajanı) içindir"
+msgstr "uzak_abone chỉ dành cho root (tác tử Quản lý từ xa)"
+
+msgid "Kargu bağımsız çalışıyor (calisma_kipi = bagimsiz); olaylar makineden çıkmaz"
+msgstr "Kargu chạy độc lập (calisma_kipi = bagimsiz); sự kiện không rời khỏi máy"
+
+msgid "merkeze olay akışı başladı"
+msgstr "đã bắt đầu luồng sự kiện tới trung tâm"
+
+msgid "olay akışı başladı"
+msgstr "đã bắt đầu luồng sự kiện"
+
+msgid "eylem için root ya da '{}' grubu gerekli"
+msgstr "hành động cần root hoặc nhóm '{}'"
+
+msgid "bilinmeyen eylem"
+msgstr "hành động không rõ"
+
+msgid "Kargu bağımsız çalışıyor; sunucu eylem isteyemez"
+msgstr "Kargu chạy độc lập; máy chủ không thể yêu cầu hành động"
+
+msgid "bu makinenin yerel ayarı (uzak_eylem = {}) sunucunun '{}' istemesine izin vermiyor"
+msgstr "thiết lập cục bộ của máy này (uzak_eylem = {}) không cho máy chủ yêu cầu '{}'"
+
+msgid "'{}' grubundasınız ama soket erişimi reddedildi; soket izinlerini denetleyin."
+msgstr "Bạn ở trong nhóm '{}' nhưng bị từ chối truy cập socket; hãy kiểm tra quyền của socket."
+
+msgid "'{}' grubuna eklendiniz ama bu oturum eklemeden önce açıldı. Oturumu kapatıp yeniden açın."
+msgstr "Bạn đã được thêm vào nhóm '{}' nhưng phiên này mở trước đó. Hãy đăng xuất rồi đăng nhập lại."
+
+msgid "'{}' grubunda değilsiniz: sudo gpasswd -a {} {}, ardından oturumu kapatıp açın."
+msgstr "Bạn không ở trong nhóm '{}': sudo gpasswd -a {} {}, sau đó đăng xuất rồi đăng nhập lại."
+
+msgid "erişim reddedildi — {}"
+msgstr "truy cập bị từ chối — {}"
+
+msgid "{}: {} — kargud çalışmıyor olabilir (sudo systemctl status kargud)"
+msgstr "{}: {} — có thể kargud không chạy (sudo systemctl status kargud)"
+
+msgid "yanıt: {}"
+msgstr "phản hồi: {}"
+
+msgid "izin listesinde yok: {} {}"
+msgstr "không có trong danh sách cho phép: {} {}"
+
+msgid "izin listesinden çıkarıldı: {} {}"
+msgstr "đã bỏ khỏi danh sách cho phép: {} {}"
+
+msgid "geçersiz ad"
+msgstr "tên không hợp lệ"
+
+msgid "kaynak yolu kaydı yok"
+msgstr "không có bản ghi đường dẫn gốc"
+
+msgid "kaynak yolu izinli alanda değil"
+msgstr "đường dẫn gốc nằm ngoài vùng cho phép"
+
+msgid "{} zaten var; önce onu taşıyın"
+msgstr "{} đã tồn tại; hãy di chuyển nó trước"
+
+msgid "geri yüklendi (çalıştırma izni kaldırıldı): {}"
+msgstr "đã khôi phục (đã bỏ quyền chạy): {}"
+
+msgid "kalıcı olarak silindi: {}"
+msgstr "đã xóa vĩnh viễn: {}"
+
+msgid "'{}' panelden değiştirilemez"
+msgstr "không thể đổi '{}' từ bảng điều khiển"
+
+msgid "geçersiz değer"
+msgstr "giá trị không hợp lệ"
+
+msgid "KURULU"
+msgstr "ĐÃ KẾT NỐI"
+
+msgid "SYN_GÖNDERİLDİ"
+msgstr "ĐÃ_GỬI_SYN"
+
+msgid "DİNLİYOR"
+msgstr "ĐANG LẮNG NGHE"
+
+msgid "AÇIK"
+msgstr "MỞ"
+
+msgid "BAĞLI"
+msgstr "ĐÃ GẮN"
+
+msgid "DİĞER"
+msgstr "KHÁC"
+
+msgid "devre açık (YZ geçici olarak atlanıyor)"
+msgstr "cầu dao mở (tạm bỏ qua AI)"
+
+msgid "bağlanılamadı: {}"
+msgstr "không thể kết nối: {}"
+
+msgid "zaman aşımı"
+msgstr "hết thời gian chờ"
+
+msgid "geçersiz yanıt: {}"
+msgstr "phản hồi không hợp lệ: {}"
+
+msgid "adres çözülemedi"
+msgstr "không phân giải được địa chỉ"
+
+msgid "{} adresindeki dinleyici beklenen YZ servisine ait değil (sahip uid {})"
+msgstr "dịch vụ tại {} không phải dịch vụ AI mong đợi (uid chủ sở hữu {})"
+
+msgid "yanıt çok büyük"
+msgstr "phản hồi quá lớn"
+
+msgid "HTTP başlığı eksik"
+msgstr "thiếu phần đầu HTTP"
+
+msgid "durum satırı"
+msgstr "dòng trạng thái"
+
+msgid "içerik JSON değil: {}"
+msgstr "nội dung không phải JSON: {}"
+
+msgid "{} (YZ notu, daha düşük risk gördü: {})"
+msgstr "{} (ghi chú AI, thấy rủi ro thấp hơn: {})"
+
+msgid "bilgi"
+msgstr "thông tin"
+
+msgid "orta"
+msgstr "trung bình"
+
+msgid "kritik"
+msgstr "nghiêm trọng"
+
+msgid "AĞIR TEKME"
+msgstr "CÚ ĐÁ MẠNH"
+
+msgid "HIZLI YUMRUK"
+msgstr "CÚ ĐẤM NHANH"
+
+msgid "HAFİF VURUŞ"
+msgstr "ĐÒN NHẸ"
+
+msgid "ENERJİ DALGASI"
+msgstr "SÓNG NĂNG LƯỢNG"
+
+msgid "1. OYUNCU"
+msgstr "NGƯỜI CHƠI 1"
+
+msgid "2. OYUNCU"
+msgstr "NGƯỜI CHƠI 2"
+
+msgid "Birinci oyuncu turu aldı"
+msgstr "Người chơi một thắng hiệp này"
+
+msgid "İkinci oyuncu turu aldı"
+msgstr "Người chơi hai thắng hiệp này"
+
+msgid "Berabere!"
+msgstr "Hòa!"
+
+msgid "BLOK!"
+msgstr "ĐỠ!"
+
+msgid "Blok!"
+msgstr "Đỡ!"
+
+msgid "SERSEMLEDİ!"
+msgstr "CHOÁNG!"
+
+msgid "ENERJİ DALGASI!"
+msgstr "SÓNG NĂNG LƯỢNG!"
+
+msgid "Enerji dalgası!"
+msgstr "Sóng năng lượng!"
+
+msgid "Dövüş!"
+msgstr "Đấu!"
+
+msgid "Birinci oyuncu kazandı!"
+msgstr "Người chơi một thắng!"
+
+msgid "İkinci oyuncu kazandı!"
+msgstr "Người chơi hai thắng!"
+
+msgid "SÜRE DOLDU — SIRADAKİ SORU"
+msgstr "HẾT GIỜ — CÂU TIẾP THEO"
+
+msgid "BLOKLANDI  -{}"
+msgstr "ĐÃ ĐỠ  -{}"
+
+msgid "SÜRE BİTTİ!"
+msgstr "HẾT GIỜ!"
+
+msgid "Süre bitti!"
+msgstr "Hết giờ!"
+
+msgid "Çok çalışmalısın!"
+msgstr "Bạn cần luyện tập thêm!"
+
+msgid "TEBRİKLER!"
+msgstr "CHÚC MỪNG!"
+
+msgid "Daha çok çalışmalısın!"
+msgstr "Bạn cần luyện tập nhiều hơn!"
+
+msgid "Çarpım Dövüşü"
+msgstr "Đấu bảng nhân"
+
+msgid "Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri"
+msgstr "Phần mềm tự do: GNU GPL 3.0 trở lên"
+
+msgid "KAPAT"
+msgstr "ĐÓNG"
+
+msgid "KOLAY"
+msgstr "DỄ"
+
+msgid "ORTA"
+msgstr "VỪA"
+
+msgid "USTA"
+msgstr "CAO THỦ"
+
+msgid "1'den 5'e çarpımlar"
+msgstr "Phép nhân từ 1 đến 5"
+
+msgid "6, 7, 8 ve 9'un çarpımları"
+msgstr "Phép nhân với 6, 7, 8 và 9"
+
+msgid "Karışık: tüm tablo"
+msgstr "Hỗn hợp: cả bảng nhân"
+
+msgid "Kalın yazı tipi bulunamadı (fonts-dejavu-core paketi kurulu olmalı)"
+msgstr "Không tìm thấy phông chữ đậm (cần gói fonts-dejavu-core)"
+
+msgid "Birinci tur"
+msgstr "Hiệp một"
+
+msgid "İkinci tur"
+msgstr "Hiệp hai"
+
+msgid "Üçüncü tur"
+msgstr "Hiệp ba"
+
+msgid "Dördüncü tur"
+msgstr "Hiệp bốn"
+
+msgid "Beşinci tur"
+msgstr "Hiệp năm"
+
+msgid "Son tur"
+msgstr "Hiệp cuối"
+
+msgid "Aferin!"
+msgstr "Giỏi lắm!"
+
+msgid "Bravo!"
+msgstr "Hoan hô!"
+
+msgid "Harika!"
+msgstr "Tuyệt vời!"
+
+msgid "Süpersin!"
+msgstr "Bạn thật siêu!"
+
+msgid "Çok güzel!"
+msgstr "Rất tốt!"
+
+msgid "Tebrikler!"
+msgstr "Chúc mừng!"
+
+msgid "Şimşek gibi!"
+msgstr "Nhanh như chớp!"
+
+msgid "Çok hızlısın!"
+msgstr "Bạn nhanh quá!"
+
+msgid "Müthiş refleks!"
+msgstr "Phản xạ tuyệt vời!"
+
+msgid "İşte böyle!"
+msgstr "Đúng thế!"
+
+msgid "Gördün mü, yapabilirsin!"
+msgstr "Thấy chưa, bạn làm được!"
+
+msgid "Durdurulamıyorsun!"
+msgstr "Không ai cản nổi bạn!"
+
+msgid "Seri devam ediyor!"
+msgstr "Chuỗi thắng tiếp tục!"
+
+msgid "Süper güç hazır!"
+msgstr "Siêu năng lực sẵn sàng!"
+
+msgid "SÜPER GÜÇ HAZIR!"
+msgstr "SIÊU NĂNG LỰC SẴN SÀNG!"
+
+msgid "İŞTE BÖYLE!"
+msgstr "ĐÚNG THẾ!"
+
+msgid "YAPABİLİRSİN!"
+msgstr "BẠN LÀM ĐƯỢC!"
+
+msgid "DURDURULAMAZ!"
+msgstr "KHÔNG AI CẢN NỔI!"
+
+msgid "SERİ DEVAM!"
+msgstr "CHUỖI TIẾP TỤC!"
+
+msgid "ŞİMŞEK GİBİ!"
+msgstr "NHANH NHƯ CHỚP!"
+
+msgid "ÇOK HIZLISIN!"
+msgstr "BẠN NHANH QUÁ!"
+
+msgid "MÜTHİŞ REFLEKS!"
+msgstr "PHẢN XẠ TUYỆT VỜI!"
+
+msgid "AFERİN!"
+msgstr "GIỎI LẮM!"
+
+msgid "BRAVO!"
+msgstr "HOAN HÔ!"
+
+msgid "HARİKA!"
+msgstr "TUYỆT VỜI!"
+
+msgid "SÜPERSİN!"
+msgstr "BẠN THẬT SIÊU!"
+
+msgid "ÇOK GÜZEL!"
+msgstr "RẤT TỐT!"
+
+msgid "SES: AÇIK"
+msgstr "ÂM THANH: BẬT"
+
+msgid "SES: KAPALI"
+msgstr "ÂM THANH: TẮT"
+
+msgid "DÖVÜŞ!"
+msgstr "ĐẤU!"
+
+msgid "ÇARPIM DÖVÜŞÜ"
+msgstr "ĐẤU BẢNG NHÂN"
+
+msgid "Çarpım tablosu ile iki kişilik dövüş — dokun ve başla!"
+msgstr "Trận đấu bảng nhân cho hai người — chạm để bắt đầu!"
+
+msgid "ÇIKIŞ"
+msgstr "THOÁT"
+
+msgid "Sol yarı 1. oyuncunun, sağ yarı 2. oyuncunun.  Doğru cevaba ilk dokunan saldırır!"
+msgstr "Nửa trái của người chơi 1, nửa phải của người chơi 2.  Ai chạm đáp án đúng trước sẽ tấn công!"
+
+msgid "1,5 sn altı: AĞIR TEKME  •  1,5–3 sn: HIZLI YUMRUK  •  Rakip 0,5 sn içinde bilirse: BLOK!"
+msgstr "Dưới 1,5 giây: CÚ ĐÁ MẠNH  •  1,5–3 giây: CÚ ĐẤM NHANH  •  Đối thủ đáp đúng trong 0,5 giây: ĐỠ!"
+
+msgid "Yanlış cevap: 1,5 sn sersemleme   •   Üst üste 3 doğru: ÖZEL SALDIRI   •   2 turu alan kazanır"
+msgstr "Sai: choáng 1,5 giây   •   Đúng 3 câu liền: ĐÒN ĐẶC BIỆT   •   Thắng 2 hiệp là thắng trận"
+
+msgid "SÜPER"
+msgstr "SIÊU"
+
+msgid "TUR {}"
+msgstr "HIỆP {}"
+
+msgid "TEKRAR"
+msgstr "LẠI"
+
+msgid "EMİN MİSİN?"
+msgstr "CHẮC CHƯA?"
+
+msgid "MENÜ"
+msgstr "MENU"
+
+msgid "ÇABUK! BLOK İÇİN CEVAPLA"
+msgstr "NHANH! TRẢ LỜI ĐỂ ĐỠ"
+
+msgid "SERSEMLEDİN!"
+msgstr "BẠN BỊ CHOÁNG!"
+
+msgid "DOĞRU!"
+msgstr "ĐÚNG!"
+
+msgid "ÖZEL"
+msgstr "ĐÒN"
+
+msgid "SALDIRI"
+msgstr "ĐẶC BIỆT"
+
+msgid "SON TUR"
+msgstr "HIỆP CUỐI"
+
+msgid "TUR BİTTİ!"
+msgstr "HẾT HIỆP!"
+
+msgid "{} TURU ALDI"
+msgstr "{} THẮNG HIỆP"
+
+msgid "BERABERE!"
+msgstr "HÒA!"
+
+msgid "{} KAZANDI!"
+msgstr "{} THẮNG!"
+
+msgid "Mod: {} ({})"
+msgstr "Chế độ: {} ({})"
+
+msgid "Doğru: {}"
+msgstr "Đúng: {}"
+
+msgid "Yanlış: {}"
+msgstr "Sai: {}"
+
+msgid "Başarı: %{}"
+msgstr "Tỉ lệ đúng: {}%"
+
+msgid "En uzun seri: {}"
+msgstr "Chuỗi dài nhất: {}"
+
+msgid "En hızlı: {} sn"
+msgstr "Nhanh nhất: {} giây"
+
+msgid "En hızlı: —"
+msgstr "Nhanh nhất: —"
+
+msgid "Hiç cevap vermedin!"
+msgstr "Bạn chưa trả lời lần nào!"
+
+msgid "Hiç yanlış yok!"
+msgstr "Không sai câu nào!"
+
+msgid "Tekrar çalış:"
+msgstr "Ôn lại:"
+
+msgid "TEKRAR OYNA"
+msgstr "CHƠI LẠI"
+
+msgid "ANA MENÜ"
+msgstr "MENU CHÍNH"
+
+msgid "Çarpım Tablosu Oyunu"
+msgstr "Trò chơi bảng nhân"
+
+msgid "İki kişilik, dokunmatik tahta için çarpım tablosu dövüş oyunu"
+msgstr "Trò đấu bảng nhân cho hai người trên bảng cảm ứng"
+
+msgid "Hazır!"
+msgstr "Sẵn sàng!"
+
+msgid "Birinci oyuncu vurdu!"
+msgstr "Người chơi một bắn trúng!"
+
+msgid "İkinci oyuncu vurdu!"
+msgstr "Người chơi hai bắn trúng!"
+
+msgid "Gelme açısı, yansıma açısına eşit!"
+msgstr "Góc tới bằng góc phản xạ!"
+
+msgid "Maç sayısı!"
+msgstr "Điểm quyết định!"
+
+msgid "Başla!"
+msgstr "Bắt đầu!"
+
+msgid "Son on saniye!"
+msgstr "Mười giây cuối!"
+
+msgid "Lazer Düellosu"
+msgstr "Đấu laser"
+
+msgid "Temel açılar"
+msgstr "Góc cơ bản"
+
+msgid "Dar ve geniş açılar"
+msgstr "Góc nhọn và góc tù"
+
+msgid "Serbest açı ve normal"
+msgstr "Góc tự do và pháp tuyến"
+
+msgid "Aynalar 15°'lik adımlarla"
+msgstr "Gương quay từng nấc 15°;"
+
+msgid "döner; tek yansıma"
+msgstr "một lần phản xạ"
+
+msgid "5°'lik adımlar; engellerin"
+msgstr "Nấc 5°; ra sau vật cản"
+
+msgid "ardından 2 yansıma"
+msgstr "với 2 lần phản xạ"
+
+msgid "1° hassasiyet, hareketli"
+msgstr "Chính xác 1°, vật cản"
+
+msgid "engeller, yüzey normali"
+msgstr "di động, pháp tuyến"
+
+msgid "Lazer Yansıtma Düellosu"
+msgstr "Đấu phản xạ laser"
+
+msgid "Tam isabet!"
+msgstr "Trúng đích!"
+
+msgid "Harika açı!"
+msgstr "Góc tuyệt đẹp!"
+
+msgid "Mükemmel yansıma!"
+msgstr "Phản xạ hoàn hảo!"
+
+msgid "Süper vuruş!"
+msgstr "Cú bắn siêu hạng!"
+
+msgid "Işık ustası!"
+msgstr "Bậc thầy ánh sáng!"
+
+msgid "MÜKEMMEL YANSIMA!"
+msgstr "PHẢN XẠ HOÀN HẢO!"
+
+msgid "IŞIK USTASI!"
+msgstr "BẬC THẦY ÁNH SÁNG!"
+
+msgid "TAM İSABET!"
+msgstr "TRÚNG ĐÍCH!"
+
+msgid "HARİKA AÇI!"
+msgstr "GÓC TUYỆT ĐẸP!"
+
+msgid "SÜPER VURUŞ!"
+msgstr "CÚ BẮN SIÊU HẠNG!"
+
+msgid "HEDEF"
+msgstr "MỤC TIÊU"
+
+msgid "TUR {} · {} · Işını karşı kristalde yarım saniye tut"
+msgstr "HIỆP {} · {} · Giữ tia nửa giây trên tinh thể đối diện"
+
+msgid "AÇILAR: HEP AÇIK"
+msgstr "GÓC: LUÔN BẬT"
+
+msgid "AÇILAR: AÇIK"
+msgstr "GÓC: BẬT"
+
+msgid "AÇILAR: KAPALI"
+msgstr "GÓC: TẮT"
+
+msgid "Önerilen: {} yansıma"
+msgstr "Gợi ý: {} lần phản xạ"
+
+msgid "Önerilen: mavi {}, turuncu {} yansıma"
+msgstr "Gợi ý: xanh {}, cam {} lần phản xạ"
+
+msgid "{} VURDU!"
+msgstr "{} BẮN TRÚNG!"
+
+msgid "{} yansıma · {} sn"
+msgstr "{} lần phản xạ · {} giây"
+
+msgid "{}. ayna: gelme {}° = yansıma {}°"
+msgstr "Gương {}: góc tới {}° = góc phản xạ {}°"
+
+msgid "Gelme açısı = Yansıma açısı"
+msgstr "Góc tới = góc phản xạ"
+
+msgid "LAZER YANSITMA DÜELLOSU"
+msgstr "ĐẤU PHẢN XẠ LASER"
+
+msgid "Aynanı döndür, ışınını karşıdaki kristale yansıt!"
+msgstr "Xoay gương, phản xạ tia sáng tới tinh thể đối diện!"
+
+msgid "Sol yarı 1. oyuncu (mavi), sağ yarı 2. oyuncu (turuncu) · 5 isabet ya da 2 dakika"
+msgstr "Trái: người chơi 1 (xanh), phải: người chơi 2 (cam) · 5 lần trúng hoặc 2 phút"
+
+msgid "Aynayı halkasından tut ve parmağını çevirerek döndür. İki oyuncu aynı anda oynar."
+msgstr "Nắm vòng của gương và xoay bằng ngón tay. Hai người chơi cùng lúc."
+
+msgid "Açı yardımı düğmesi yüzey normalini ve gelme/yansıma açılarını gösterir."
+msgstr "Nút trợ giúp hiện pháp tuyến cùng góc tới và góc phản xạ."
+
+msgid "Mod: {} ({})  ·  Skor {} – {}"
+msgstr "Chế độ: {} ({})  ·  Tỉ số {} – {}"
+
+msgid "İsabet: {}"
+msgstr "Trúng: {}"
+
+msgid "Toplam yansıma: {}"
+msgstr "Tổng số phản xạ: {}"
+
+msgid "İsabet başına yansıma: {}"
+msgstr "Phản xạ mỗi lần trúng: {}"
+
+msgid "En hızlı isabet: {} sn"
+msgstr "Lần trúng nhanh nhất: {} giây"
+
+msgid "En hızlı isabet: —"
+msgstr "Lần trúng nhanh nhất: —"
+
+msgid "İki kişilik, dokunmatik tahta için ayna, yansıma ve açı oyunu"
+msgstr "Trò chơi gương, phản xạ và góc cho hai người trên bảng cảm ứng"
+
+msgid "Üç"
+msgstr "Ba"
+
+msgid "KİRİŞ KISA KALDI!"
+msgstr "DẦM BỊ NGẮN!"
+
+msgid "Kiriş kısa kaldı!"
+msgstr "Dầm bị ngắn!"
+
+msgid "KİRİŞ ÇOK UZUN!"
+msgstr "DẦM QUÁ DÀI!"
+
+msgid "Kiriş çok uzun!"
+msgstr "Dầm quá dài!"
+
+msgid "İki"
+msgstr "Hai"
+
+msgid "Bir"
+msgstr "Một"
+
+msgid "Son uçurum!"
+msgstr "Vực cuối cùng!"
+
+msgid "Pisagor Köprüsü"
+msgstr "Cầu Pythagoras"
+
+msgid "Özel üçgenler"
+msgstr "Tam giác đặc biệt"
+
+msgid "Büyük üçlüler, ters soru"
+msgstr "Bộ ba lớn, câu hỏi ngược"
+
+msgid "Köklü ifadeler"
+msgstr "Biểu thức chứa căn"
+
+msgid "hipotenüsü bul"
+msgstr "tìm cạnh huyền"
+
+msgid "8-15-17, 7-24-25; bazen"
+msgstr "8-15-17, 7-24-25; đôi khi"
+
+msgid "eksik dik kenarı bul"
+msgstr "tìm cạnh góc vuông còn thiếu"
+
+msgid "√13 gibi kök sonuçlar"
+msgstr "kết quả như √13"
+
+msgid "ve ters sorular"
+msgstr "và câu hỏi ngược"
+
+msgid "Süre {}"
+msgstr "Thời gian {}"
+
+msgid "KOMBO ×{}"
+msgstr "COMBO ×{}"
+
+msgid "Uçurum {}/{}"
+msgstr "Vực {}/{}"
+
+msgid "KARE"
+msgstr "DIỆN TÍCH"
+
+msgid "ALANLARI"
+msgstr "HÌNH VUÔNG"
+
+msgid "KAPALI"
+msgstr "TẮT"
+
+msgid "EMİN"
+msgstr "BẠN"
+
+msgid "MİSİN?"
+msgstr "CHẮC CHƯA?"
+
+msgid "Hazır ol!"
+msgstr "Chuẩn bị!"
+
+msgid "Mod: {} ({})  ·  {} uçurum"
+msgstr "Chế độ: {} ({})  ·  {} vực"
+
+msgid "Süre: {}"
+msgstr "Thời gian: {}"
+
+msgid "Geçilen: {}/{} uçurum"
+msgstr "Đã qua: {}/{} vực"
+
+msgid "Doğru kiriş: {}"
+msgstr "Dầm đúng: {}"
+
+msgid "Yanlış kiriş: {}"
+msgstr "Dầm sai: {}"
+
+msgid "Hiç kiriş seçmedin!"
+msgstr "Bạn chưa chọn dầm nào!"
+
+msgid "Tekrar çalış (verilenler → kiriş):"
+msgstr "Ôn lại (dữ kiện → dầm):"
+
+msgid "PARKUR: {} UÇURUM"
+msgstr "ĐƯỜNG ĐUA: {} VỰC"
+
+msgid "PİSAGOR KÖPRÜSÜ"
+msgstr "CẦU PYTHAGORAS"
+
+msgid "Doğru kirişi seç, köprünü kur, karşıya ilk sen geç!"
+msgstr "Chọn đúng dầm, dựng cầu và sang bờ bên kia trước!"
+
+msgid "Sol yarı 1. oyuncu (mavi), sağ yarı 2. oyuncu (turuncu). Kirişe dokun ya da uçuruma sürükle."
+msgstr "Trái: người chơi 1 (xanh), phải: người chơi 2 (cam). Chạm vào dầm hoặc kéo nó tới vực."
+
+msgid "Kısa ya da uzun kiriş 1,5 saniye kaybettirir; iki hızlı doğru üst üste TURBO açar."
+msgstr "Dầm ngắn hoặc dài mất 1,5 giây; đúng nhanh hai lần liền sẽ bật TURBO."
+
+msgid "Pisagor yarışı"
+msgstr "Cuộc đua Pythagoras"
+
+msgid "İki kişilik, dokunmatik tahta için dik üçgen ve Pisagor bağıntısı yarışı"
+msgstr "Cuộc đua cho hai người trên bảng cảm ứng về tam giác vuông và định lý Pythagoras"
+
+msgid "Hiç servis yapmadın!"
+msgstr "Bạn chưa phục vụ món nào!"
+
+msgid "Daha dikkatli olmalısın!"
+msgstr "Bạn cần cẩn thận hơn!"
+
+msgid "Hiç yanlış yok, daha hızlı olmalısın!"
+msgstr "Không sai, nhưng bạn cần nhanh hơn!"
+
+msgid "Daha hızlı ve daha dikkatli olmalısın!"
+msgstr "Bạn cần nhanh hơn và cẩn thận hơn!"
+
+msgid "{}'lik dilim kilitli!"
+msgstr "Cách chia {} phần bị khóa!"
+
+msgid "Denk bir kesirle hazırla."
+msgstr "Hãy làm bằng phân số bằng nhau."
+
+msgid "{} → {} dilime sığmaz"
+msgstr "{} → không vừa {} miếng"
+
+msgid "Tepsi boşaltıldı."
+msgstr "Đã dọn khay."
+
+msgid "Tepsi boş!"
+msgstr "Khay trống!"
+
+msgid "Önce dilimleri doldur."
+msgstr "Hãy lấp các miếng trước."
+
+msgid "USTA ŞEF!"
+msgstr "BẾP TRƯỞNG!"
+
+msgid "Şimdi her servis ×1,5 puan"
+msgstr "Giờ mỗi lần phục vụ ×1,5 điểm"
+
+msgid "Usta şef!"
+msgstr "Bếp trưởng!"
+
+msgid "{} istendi → {} yapıldı"
+msgstr "Yêu cầu {} → đã làm {}"
+
+msgid "YANLIŞ KESİR!"
+msgstr "SAI PHÂN SỐ!"
+
+msgid "Yanlış kesir!"
+msgstr "Sai phân số!"
+
+msgid "Pizza Ustası"
+msgstr "Bậc thầy pizza"
+
+msgid "Pizza / İksir Ustası"
+msgstr "Bậc thầy pizza / thuốc phép"
+
+msgid "Basit kesirler"
+msgstr "Phân số đơn giản"
+
+msgid "Denk kesirler"
+msgstr "Phân số bằng nhau"
+
+msgid "Toplama ve bileşik"
+msgstr "Phép cộng và hỗn số"
+
+msgid "Paydalar 2, 3, 4"
+msgstr "Mẫu số 2, 3, 4"
+
+msgid "1/2 iste, 8 dilimle yap"
+msgstr "Yêu cầu 1/2, làm bằng 8 miếng"
+
+msgid "Sipariş paydası kilitli"
+msgstr "Khóa mẫu số của đơn"
+
+msgid "İki tepsi"
+msgstr "Hai khay"
+
+msgid "PİZZA"
+msgstr "PIZZA"
+
+msgid "İKSİR"
+msgstr "THUỐC PHÉP"
+
+msgid "BAŞLA!"
+msgstr "BẮT ĐẦU!"
+
+msgid "USTA ŞEF ×1,5"
+msgstr "BẾP TRƯỞNG ×1,5"
+
+msgid "SERİ"
+msgstr "CHUỖI"
+
+msgid "SİPARİŞ {}"
+msgstr "ĐƠN {}"
+
+msgid "TEZGAH"
+msgstr "QUẦY"
+
+msgid "{} tam"
+msgstr "{} nguyên"
+
+msgid "{} tam {}"
+msgstr "{} nguyên {}"
+
+msgid "2 tepsi"
+msgstr "2 khay"
+
+msgid "{}'lik dilim"
+msgstr "{} miếng"
+
+msgid "BÖL"
+msgstr "CẮT"
+
+msgid "TEMİZLE"
+msgstr "DỌN"
+
+msgid "SERVİS ET!"
+msgstr "PHỤC VỤ!"
+
+msgid "Siparişleri oku, hazırlan!"
+msgstr "Đọc đơn và chuẩn bị!"
+
+msgid "Mod: {} ({})  ·  {}  ·  {} sn"
+msgstr "Chế độ: {} ({})  ·  {}  ·  {} giây"
+
+msgid "{} puan"
+msgstr "{} điểm"
+
+msgid "Doğru servis: {}"
+msgstr "Phục vụ đúng: {}"
+
+msgid "Yanlış servis: {}"
+msgstr "Phục vụ sai: {}"
+
+msgid "En uzun seri: {}{}"
+msgstr "Chuỗi dài nhất: {}{}"
+
+msgid "  (Usta Şef!)"
+msgstr "  (Bếp trưởng!)"
+
+msgid "TEMA: {}"
+msgstr "CHỦ ĐỀ: {}"
+
+msgid "SÜRE: {} sn"
+msgstr "THỜI GIAN: {} giây"
+
+msgid "PİZZA USTASI"
+msgstr "BẬC THẦY PIZZA"
+
+msgid "İKSİR USTASI"
+msgstr "BẬC THẦY THUỐC PHÉP"
+
+msgid "Kesir Mutfağı"
+msgstr "Nhà bếp phân số"
+
+msgid "Müşterinin istediği kesri tepsinde hazırla, SERVİS ET!"
+msgstr "Chuẩn bị phân số khách yêu cầu trên khay rồi PHỤC VỤ!"
+
+msgid "1/2 = 2/4 = 4/8     denk kesirler de kabul!"
+msgstr "1/2 = 2/4 = 4/8     phân số bằng nhau cũng được!"
+
+msgid "Sol yarı 1. oyuncu (mavi), sağ yarı 2. oyuncu (turuncu). Paydayı seç, dilimlere dokun ya da parmağını sürükle."
+msgstr "Trái: người chơi 1 (xanh), phải: người chơi 2 (cam). Chọn mẫu số, chạm vào các miếng hoặc kéo ngón tay."
+
+msgid "Doğru servis +100 puan; üst üste 3 doğru = USTA ŞEF, sonraki her doğru ×1,5. Yanlış servis 1,5 sn bekletir."
+msgstr "Phục vụ đúng +100 điểm; đúng 3 lần liền = BẾP TRƯỞNG, sau đó mỗi lần đúng ×1,5. Sai phải chờ 1,5 giây."
+
+msgid "Süre bitince en çok puanı olan kazanır."
+msgstr "Hết giờ, ai nhiều điểm nhất sẽ thắng."
+
+msgid "İki kişilik, dokunmatik tahta için kesirler oyunu (pizza ya da iksir)"
+msgstr "Trò chơi phân số cho hai người trên bảng cảm ứng (pizza hoặc thuốc phép)"
+
+msgid "Yeni görev!"
+msgstr "Nhiệm vụ mới!"
+
+msgid "Önce şekil çiz!"
+msgstr "Hãy vẽ hình trước!"
+
+msgid "Yanlış şekil!"
+msgstr "Sai hình!"
+
+msgid "KRİTİK VURUŞ!"
+msgstr "ĐÒN CHÍ MẠNG!"
+
+msgid "Kritik vuruş!"
+msgstr "Đòn chí mạng!"
+
+msgid "Kale yıkıldı!"
+msgstr "Lâu đài sụp đổ!"
+
+msgid "Alan Savunması"
+msgstr "Phòng thủ diện tích"
+
+msgid "GÖREV {}  ·  {}"
+msgstr "NHIỆM VỤ {}  ·  {}"
+
+msgid "KRİTİK +10"
+msgstr "CHÍ MẠNG +10"
+
+msgid "Alan: {} br²"
+msgstr "Diện tích: {} đv²"
+
+msgid "Alan: {} br²   Çevre: {} br"
+msgstr "Diện tích: {} đv²   Chu vi: {} đv"
+
+msgid "   ({} parça!)"
+msgstr "   ({} mảnh!)"
+
+msgid "Canlı sayaç kapalı: alanı kendin hesapla"
+msgstr "Bộ đếm tắt: tự tính diện tích"
+
+msgid "KİLİTLİ {} sn"
+msgstr "KHÓA {} giây"
+
+msgid "SÜRE DOLDU! Örnek çözüm:"
+msgstr "HẾT GIỜ! Lời giải mẫu:"
+
+msgid "GÖREV {}"
+msgstr "NHIỆM VỤ {}"
+
+msgid "Görev kartını oku!"
+msgstr "Đọc thẻ nhiệm vụ!"
+
+msgid "ARAÇ (değiştir)"
+msgstr "CÔNG CỤ (đổi)"
+
+msgid "ARAÇ"
+msgstr "CÔNG CỤ"
+
+msgid "İNŞA ET / ATEŞLE!"
+msgstr "XÂY / BẮN!"
+
+msgid "KRİTİK −{}"
+msgstr "CHÍ MẠNG −{}"
+
+msgid "Mod: {} ({})  ·  {} görev"
+msgstr "Chế độ: {} ({})  ·  {} nhiệm vụ"
+
+msgid "Kale canı: {} / 100"
+msgstr "Sức bền lâu đài: {} / 100"
+
+msgid "Doğru şekil: {}  (kritik {})"
+msgstr "Hình đúng: {}  (chí mạng {})"
+
+msgid "Yanlış şekil: {}"
+msgstr "Hình sai: {}"
+
+msgid "Hiç şekil göndermedin!"
+msgstr "Bạn chưa gửi hình nào!"
+
+msgid "CANLI SAYAÇ: AÇIK"
+msgstr "BỘ ĐẾM: BẬT"
+
+msgid "CANLI SAYAÇ: KAPALI"
+msgstr "BỘ ĐẾM: TẮT"
+
+msgid "ALAN SAVUNMASI"
+msgstr "PHÒNG THỦ DIỆN TÍCH"
+
+msgid "Kale İnşası"
+msgstr "Xây lâu đài"
+
+msgid "Görevdeki şekli ızgarada çiz, İNŞA ET / ATEŞLE ile rakip kaleyi vur!"
+msgstr "Vẽ hình theo nhiệm vụ rồi bấm XÂY / BẮN để đánh lâu đài đối thủ!"
+
+msgid "Alan = a × b      Çevre = 2 × (a + b)"
+msgstr "Diện tích = a × b      Chu vi = 2 × (a + b)"
+
+msgid "Sol yarı 1. oyuncu (mavi), sağ yarı 2. oyuncu (turuncu). Parmağını sürükle: dikdörtgen tara ya da kare boya."
+msgstr "Trái: người chơi 1 (xanh), phải: người chơi 2 (cam). Kéo ngón tay: quét hình chữ nhật hoặc tô ô vuông."
+
+msgid "Doğru şekil 25 hasar; en kısa çevre/en büyük alan ya da 3 sn altı +10 KRİTİK. Yanlış şekil 1,5 sn kilitler."
+msgstr "Hình đúng gây 25 sát thương; chu vi ngắn nhất/diện tích lớn nhất hoặc dưới 3 giây: +10 CHÍ MẠNG. Sai bị khóa 1,5 giây."
+
+msgid "Temel alan"
+msgstr "Diện tích cơ bản"
+
+msgid "Alan ve çevre ilişkisi"
+msgstr "Diện tích và chu vi"
+
+msgid "Birleşik şekil, dik üçgen"
+msgstr "Hình ghép, tam giác vuông"
+
+msgid "Alanı verilen kare"
+msgstr "Hình vuông và chữ nhật"
+
+msgid "ve dikdörtgenler"
+msgstr "có diện tích cho trước"
+
+msgid "Aynı alan, farklı çevre;"
+msgstr "Cùng diện tích, khác chu vi;"
+
+msgid "en kısa çevre, en büyük alan"
+msgstr "chu vi ngắn nhất, diện tích lớn nhất"
+
+msgid "L, T gibi tek parça şekiller"
+msgstr "Hình liền khối như L, T"
+
+msgid "ve köşeden dik üçgen"
+msgstr "và tam giác vuông"
+
+msgid "DİKDÖRTGEN"
+msgstr "CHỮ NHẬT"
+
+msgid "SERBEST"
+msgstr "TỰ DO"
+
+msgid "DİK ÜÇGEN"
+msgstr "TAM GIÁC VUÔNG"
+
+msgid "Alanı {}"
+msgstr "Diện tích {}:"
+
+msgid "olan bir dikdörtgen çiz"
+msgstr "vẽ một hình chữ nhật"
+
+msgid "olan bir kare çiz"
+msgstr "vẽ một hình vuông"
+
+msgid "Alanı {}, çevresi {} br"
+msgstr "Diện tích {}, chu vi {} đv:"
+
+msgid "olan dikdörtgen çiz"
+msgstr "vẽ hình chữ nhật"
+
+msgid "Alanı {} olan,"
+msgstr "Diện tích {}:"
+
+msgid "çevresi EN KISA dikdörtgen"
+msgstr "hình chữ nhật chu vi NGẮN NHẤT"
+
+msgid "Çevresi {} br olan,"
+msgstr "Chu vi {} đv:"
+
+msgid "alanı EN BÜYÜK dikdörtgen"
+msgstr "hình chữ nhật diện tích LỚN NHẤT"
+
+msgid "olan tek parça şekil"
+msgstr "hình liền một khối"
+
+msgid "Alanı {} olan"
+msgstr "Diện tích {}:"
+
+msgid "bir dik üçgen çiz"
+msgstr "vẽ một tam giác vuông"
+
+msgid "örnek şekil"
+msgstr "hình mẫu"
+
+msgid "Alan {}, istenen {}"
+msgstr "Diện tích {}, cần {}"
+
+msgid "Köşeden köşeye dik üçgen çizmelisin"
+msgstr "Hãy vẽ tam giác vuông từ góc đến góc"
+
+msgid "Birim karelerle şekil çizmelisin"
+msgstr "Hãy vẽ hình bằng các ô đơn vị"
+
+msgid "Şekil kopuk: {} parça"
+msgstr "Hình bị đứt: {} mảnh"
+
+msgid "Bu şekil dikdörtgen değil"
+msgstr "Hình này không phải hình chữ nhật"
+
+msgid "{} × {} kare değil, kenarlar eşit olmalı"
+msgstr "{} × {} không phải hình vuông, các cạnh phải bằng nhau"
+
+msgid "Çevre {} br, istenen {} br"
+msgstr "Chu vi {} đv, cần {} đv"
+
+msgid "Çevre {} br; daha kısası var"
+msgstr "Chu vi {} đv; còn hình ngắn hơn"
+
+msgid "Alan {}; daha büyüğü var"
+msgstr "Diện tích {}; còn hình lớn hơn"
+
+msgid "Şeklin içinde boşluk var"
+msgstr "Có lỗ trống trong hình"
+
+msgid "İki kişilik, dokunmatik tahta için alan, çevre ve kale savaşı oyunu"
+msgstr "Trò chơi diện tích, chu vi và lâu đài cho hai người trên bảng cảm ứng"
+
+msgid "iki kefeden taş"
+msgstr "bớt đá ở hai đĩa"
+
+msgid "iki kefeye taş"
+msgstr "thêm đá vào hai đĩa"
+
+msgid "iki kefeden x"
+msgstr "bớt x ở hai đĩa"
+
+msgid "iki kefeyi böl"
+msgstr "chia cả hai đĩa"
+
+msgid "Sol"
+msgstr "Trái"
+
+msgid "Sağ"
+msgstr "Phải"
+
+msgid "{} kefede taş yok, {} balon var: −{} yapılamaz!"
+msgstr "{}: không có đá, có {} bóng bay: không thể −{}!"
+
+msgid "{} kefede {} taş yok (yalnız {} taş var)!"
+msgstr "{}: không có {} viên đá (chỉ có {})!"
+
+msgid "{} kefede x kutusu yok!"
+msgstr "{}: không có hộp x!"
+
+msgid "x kutusu"
+msgstr "hộp x"
+
+msgid "taş"
+msgstr "viên đá"
+
+msgid "{} kefedeki {} {} {}'{} eşit bölünmez!"
+msgstr "{0}: {1} {2} không chia đều cho {3}!"
+
+msgid "Kefe taşar! Önce çıkarmayı dene."
+msgstr "Đĩa sẽ tràn! Hãy thử trừ trước."
+
+msgid "Bölünecek bir şey yok!"
+msgstr "Không có gì để chia!"
+
+msgid "İpucu: iki kefeden de x çıkar (−x)."
+msgstr "Gợi ý: bớt x ở cả hai đĩa (−x)."
+
+msgid "İpucu: {} balonu dengelemek için iki kefeye de {} taş ekle."
+msgstr "Gợi ý: để cân bằng {} bóng bay, thêm {} viên đá vào cả hai đĩa."
+
+msgid "İpucu: soldaki {} taşı iki kefeden de çıkar."
+msgstr "Gợi ý: bớt {} viên đá bên trái ở cả hai đĩa."
+
+msgid "İpucu: iki kefeyi de {}'{} böl."
+msgstr "Gợi ý: chia cả hai đĩa cho {0}."
+
+msgid "İpucu: x yalnız kaldı!"
+msgstr "Gợi ý: x đã đứng một mình!"
+
+msgid "Tek adımlı"
+msgstr "Một bước"
+
+msgid "İki adımlı"
+msgstr "Hai bước"
+
+msgid "İki tarafta x"
+msgstr "x ở hai vế"
+
+msgid "Hiç hamle yapmadın!"
+msgstr "Bạn chưa đi nước nào!"
+
+msgid "Hiç geçersiz hamle yok!"
+msgstr "Không có nước đi sai nào!"
+
+msgid "Hiç hata yok, daha hızlı olmalısın!"
+msgstr "Không sai, nhưng bạn cần nhanh hơn!"
+
+msgid "{} iken {}"
+msgstr "{} → {}"
+
+msgid "Geçersiz hamle: {}"
+msgstr "Nước đi không hợp lệ: {}"
+
+msgid "Geçersiz hamle!"
+msgstr "Nước đi không hợp lệ!"
+
+msgid "{} adımda, en kısa yoldan!"
+msgstr "{} bước, theo đường ngắn nhất!"
+
+msgid "{} adımda çözdün (en kısası {} adım)"
+msgstr "Giải trong {} bước (ngắn nhất là {})"
+
+msgid "Terazi Büyücüsü"
+msgstr "Phù thủy cân"
+
+msgid "DENGEYİ KUR!"
+msgstr "LẬP LẠI THĂNG BẰNG!"
+
+msgid "ÇÖZÜLEN {}"
+msgstr "ĐÃ GIẢI {}"
+
+msgid "DENKLEM {}"
+msgstr "PHƯƠNG TRÌNH {}"
+
+msgid "DENKLEM {} · {} adım · başta: {}"
+msgstr "PHƯƠNG TRÌNH {} · {} bước · đầu: {}"
+
+msgid "BAŞA DÖN"
+msgstr "LÀM LẠI"
+
+msgid "İki kefeye hep aynı işlemi yap, x'i yalnız bırak!"
+msgstr "Luôn làm như nhau ở cả hai đĩa và để x đứng một mình!"
+
+msgid "Mod: {} ({})  ·  {} sn"
+msgstr "Chế độ: {} ({})  ·  {} giây"
+
+msgid "{} denklem çözüldü"
+msgstr "Đã giải {} phương trình"
+
+msgid "Puan: {}"
+msgstr "Điểm: {}"
+
+msgid "En kısa yoldan çözülen: {}"
+msgstr "Giải theo đường ngắn nhất: {}"
+
+msgid "TERAZİ BÜYÜCÜSÜ"
+msgstr "PHÙ THỦY CÂN"
+
+msgid "Denklem Dengesi"
+msgstr "Cân bằng phương trình"
+
+msgid "Her iki kefeye hep aynı işlemi yap: terazi dengede kalsın, x yalnız kalsın!"
+msgstr "Luôn làm như nhau ở cả hai đĩa: cân giữ thăng bằng, x đứng một mình!"
+
+msgid "x kutusu = bilinmeyen   ·   taş = +1   ·   balon = −1"
+msgstr "hộp x = ẩn số   ·   đá = +1   ·   bóng bay = −1"
+
+msgid "Sol yarı 1. oyuncu (mavi), sağ yarı 2. oyuncu (turuncu). Sol kefede x tek başına kalınca denklem çözülür: +100 puan."
+msgstr "Trái: người chơi 1 (xanh), phải: người chơi 2 (cam). Khi x còn một mình ở đĩa trái là giải xong: +100 điểm."
+
+msgid "Olmayan taşı çıkarmak ya da eşit bölünmeyeni bölmek geçersizdir: terazi sarsılır, 1 sn bekletir."
+msgstr "Bớt đá không có hoặc chia số không chia hết là không hợp lệ: cân rung, chờ 1 giây."
+
+msgid "Süre bitince en çok denklem çözen kazanır."
+msgstr "Hết giờ, ai giải nhiều phương trình nhất sẽ thắng."
+
+msgid "İki kişilik, dokunmatik tahta için birinci dereceden denklem oyunu"
+msgstr "Trò chơi phương trình bậc nhất cho hai người trên bảng cảm ứng"
+
+msgid "1. bölge"
+msgstr "Góc phần tư 1"
+
+msgid "4 bölge, negatifler"
+msgstr "4 góc phần tư, số âm"
+
+msgid "4 bölge, zor şıklar"
+msgstr "4 góc phần tư, đáp án khó"
+
+msgid "Koordinatlar 0 … 6"
+msgstr "Tọa độ 0 … 6"
+
+msgid "3 gemi · 3 şık"
+msgstr "3 tàu · 3 lựa chọn"
+
+msgid "Koordinatlar −5 … 5"
+msgstr "Tọa độ −5 … 5"
+
+msgid "4 gemi · 3 şık"
+msgstr "4 tàu · 3 lựa chọn"
+
+msgid "4 gemi · 4 şık (işaret, yer)"
+msgstr "4 tàu · 4 lựa chọn (dấu, thứ tự)"
+
+msgid "x ile y yer değiştirmiş! Önce x (yatay), sonra y (dikey)."
+msgstr "x và y bị đổi chỗ! x trước (ngang), rồi y (dọc)."
+
+msgid "x doğru, y yanlış."
+msgstr "x đúng, y sai."
+
+msgid "y doğru, x yanlış."
+msgstr "y đúng, x sai."
+
+msgid "İşaretlere dikkat: eksi sol ve aşağı!"
+msgstr "Chú ý dấu: âm là sang trái và xuống dưới!"
+
+msgid "x ve y ikisi de yanlış."
+msgstr "Cả x và y đều sai."
+
+msgid "AMİRAL GEMİSİ"
+msgstr "KỲ HẠM"
+
+msgid "ANA GEMİ"
+msgstr "TÀU MẸ"
+
+msgid "KRUVAZÖR"
+msgstr "TUẦN DƯƠNG HẠM"
+
+msgid "AVCI"
+msgstr "TIÊM KÍCH"
+
+msgid "Filo yok edildi!"
+msgstr "Hạm đội bị tiêu diệt!"
+
+msgid "Hiç atış yapmadın!"
+msgstr "Bạn chưa bắn phát nào!"
+
+msgid "Hiç koordinat hatası yok!"
+msgstr "Không sai tọa độ nào!"
+
+msgid "Koordinatlara daha dikkatli bak!"
+msgstr "Hãy xem tọa độ kỹ hơn!"
+
+msgid "{} noktasına zaten ateş ettin"
+msgstr "Bạn đã bắn vào {} rồi"
+
+msgid "Başka bir noktaya nişan al."
+msgstr "Hãy ngắm điểm khác."
+
+msgid "{} noktası → {} seçildi"
+msgstr "Điểm {} → đã chọn {}"
+
+msgid "Hatalı koordinat! Bu nokta {}"
+msgstr "Sai tọa độ! Điểm này là {}"
+
+msgid "Hatalı koordinat!"
+msgstr "Sai tọa độ!"
+
+msgid "{} boş"
+msgstr "{} trống"
+
+msgid "Burada gemi yok."
+msgstr "Ở đây không có tàu."
+
+msgid "{}  {} İSABET"
+msgstr "{}  {} TRÚNG"
+
+msgid "Geminin devamı yatay ya da dikey komşu noktada!"
+msgstr "Phần còn lại của tàu ở điểm kề ngang hoặc dọc!"
+
+msgid "Düşman filosu yok edildi!"
+msgstr "Hạm đội địch bị tiêu diệt!"
+
+msgid "{} gemi kaldı"
+msgstr "Còn {} tàu"
+
+msgid "{} BATTI!"
+msgstr "{} ĐÃ CHÌM!"
+
+msgid "Gemi batırıldı!"
+msgstr "Đã đánh chìm tàu!"
+
+msgid "Uzay Gemisi"
+msgstr "Tàu vũ trụ"
+
+msgid "Uzay Gemisi Koordinat Savaşı"
+msgstr "Tàu vũ trụ: cuộc chiến tọa độ"
+
+msgid "kalan süre"
+msgstr "thời gian còn lại"
+
+msgid "ATEŞ SERBEST!"
+msgstr "KHAI HỎA!"
+
+msgid "İSABET {}"
+msgstr "TRÚNG {}"
+
+msgid "DÜŞMAN FİLOSU · BATAN {}/{}"
+msgstr "HẠM ĐỘI ĐỊCH · ĐÃ CHÌM {}/{}"
+
+msgid "Bu noktanın koordinatı? Seç ve ateş et!"
+msgstr "Tọa độ của điểm này? Chọn và bắn!"
+
+msgid "RADAR KİLİTLİ"
+msgstr "RADAR BỊ KHÓA"
+
+msgid "Düşman filosu radarında gizli: nişan al, koordinatı seç, ateş et!"
+msgstr "Hạm đội địch ẩn trên radar của bạn: ngắm, chọn tọa độ, bắn!"
+
+msgid "DÜŞMAN FİLOSU YOK EDİLDİ!"
+msgstr "ĐÃ DIỆT HẠM ĐỘI ĐỊCH!"
+
+msgid "Mod: {} ({})  ·  {} dk"
+msgstr "Chế độ: {} ({})  ·  {} phút"
+
+msgid "{}/{} gemi batırdı"
+msgstr "đã đánh chìm {}/{} tàu"
+
+msgid "Puan: {}  ·  İsabet: {}  ·  Boş: {}"
+msgstr "Điểm: {}  ·  Trúng: {}  ·  Trống: {}"
+
+msgid "Koordinat hatası: {}"
+msgstr "Sai tọa độ: {}"
+
+msgid "SÜRE: {} dk"
+msgstr "THỜI GIAN: {} phút"
+
+msgid "UZAY GEMİSİ"
+msgstr "TÀU VŨ TRỤ"
+
+msgid "Koordinat Savaşı"
+msgstr "Cuộc chiến tọa độ"
+
+msgid "(x, y): önce x (yatay), sonra y (dikey)"
+msgstr "(x, y): x trước (ngang), rồi y (dọc)"
+
+msgid "Sol yarı 1. oyuncu (mavi), sağ yarı 2. oyuncu (turuncu); ikiniz aynı anda oynarsınız."
+msgstr "Trái: người chơi 1 (xanh), phải: người chơi 2 (cam); hai bạn chơi cùng lúc."
+
+msgid "Parmağını kesişime koy, kaydırarak düzelt, kaldır; çıkan şıklardan doğru koordinatı seç."
+msgstr "Đặt ngón tay lên giao điểm, trượt để chỉnh, nhấc lên; chọn tọa độ đúng."
+
+msgid "İsabet olunca geminin devamını yatay ya da dikey komşu noktalarda ara (gemiler birbirine değmez)."
+msgstr "Sau khi trúng, tìm phần còn lại của tàu ở các điểm kề ngang hoặc dọc (các tàu không chạm nhau)."
+
+msgid "Yanlış koordinat seçersen radar 1 sn kilitlenir. Düşman filosunu ilk batıran kazanır."
+msgstr "Chọn sai tọa độ thì radar khóa 1 giây. Ai đánh chìm hạm đội địch trước sẽ thắng."
+
+msgid "İki kişilik, dokunmatik tahta için koordinat düzleminde Amiral Battı"
+msgstr "Bắn tàu trên mặt phẳng tọa độ cho hai người trên bảng cảm ứng"
+
+msgid "YZ"
+msgstr "AI"
+
+msgid "Kargu servisine bağlanılıyor…"
+msgstr "Đang kết nối dịch vụ Kargu…"
+
+msgid "Genel bakış"
+msgstr "Tổng quan"
+
+msgid "Ağ"
+msgstr "Mạng"
+
+msgid "İzinler"
+msgstr "Quyền"
+
+msgid "Güvende"
+msgstr "An toàn"
+
+msgid "Dikkat"
+msgstr "Chú ý"
+
+msgid "Tehdit"
+msgstr "Mối đe dọa"
+
+msgid "Bağlantı yok"
+msgstr "Không có kết nối"
+
+msgid "Yönetici yetkisi"
+msgstr "Quyền quản trị"
+
+msgid "Yalnız izleme yetkisi"
+msgstr "Chỉ được xem"
+
+msgid "Servis bağlantısı yok"
+msgstr "Không kết nối được với dịch vụ"
+
+msgid "Olayları incele"
+msgstr "Xem các sự kiện"
+
+msgid "SON 24 SAAT"
+msgstr "24 GIỜ QUA"
+
+msgid "Birleştirilen tekrar"
+msgstr "Lần lặp đã gộp"
+
+msgid "MERKEZÎ YÖNETİM"
+msgstr "QUẢN LÝ TẬP TRUNG"
+
+msgid "Olayları Uzak Yönetim sunucusuna gönder"
+msgstr "Gửi sự kiện tới máy chủ Quản lý từ xa"
+
+msgid "Sunucu koruyucu eylem yapabilsin"
+msgstr "Cho phép máy chủ thực hiện hành động bảo vệ"
+
+msgid "Açıkken sunucu yöneticisi bu makinede süreci sonlandırabilir, USB cihazını engelleyebilir ve dosyayı karantinaya alabilir. İzin veren eylemler (cihaza izin, izin listesi) yalnız kargu.conf'ta 'uzak_eylem = hepsi' ile açılır."
+msgstr "Khi bật, quản trị viên máy chủ có thể kết thúc tiến trình, chặn thiết bị USB và cách ly tệp trên máy này. Các hành động cấp quyền (cho phép thiết bị, danh sách cho phép) chỉ bật được bằng 'uzak_eylem = hepsi' trong kargu.conf."
+
+msgid "YAPAY ZEKÂ"
+msgstr "TRÍ TUỆ NHÂN TẠO"
+
+msgid "SİSTEM SERTLİĞİ"
+msgstr "GIA CỐ HỆ THỐNG"
+
+msgid "önerilen çekirdek ayarı uygun"
+msgstr "thiết lập nhân khuyến nghị đạt yêu cầu"
+
+msgid "Sertleştir"
+msgstr "Gia cố"
+
+msgid "SON ÖNEMLİ OLAYLAR"
+msgstr "SỰ KIỆN QUAN TRỌNG GẦN ĐÂY"
+
+msgid "Yüksek ya da kritik önemde olay yok."
+msgstr "Không có sự kiện mức cao hoặc nghiêm trọng."
+
+msgid "Ara: süreç, dosya, IP…"
+msgstr "Tìm: tiến trình, tệp, IP…"
+
+msgid "Önemli"
+msgstr "Quan trọng"
+
+msgid "Bu süzgeçte olay yok."
+msgstr "Không có sự kiện nào khớp bộ lọc."
+
+msgid "← Liste"
+msgstr "← Danh sách"
+
+msgid "NE OLDU?"
+msgstr "CHUYỆN GÌ ĐÃ XẢY RA?"
+
+msgid "NEDEN ÖNEMLİ?"
+msgstr "VÌ SAO QUAN TRỌNG?"
+
+msgid "NE YAPABİLİRSİNİZ?"
+msgstr "BẠN CÓ THỂ LÀM GÌ?"
+
+msgid "Eylemler için yönetici ('{}') grubunda olmanız gerekir."
+msgstr "Bạn phải thuộc nhóm quản trị ('{}') để thao tác."
+
+msgid "YZ'ye yeniden sor"
+msgstr "Hỏi lại AI"
+
+msgid "YZ'ye sor"
+msgstr "Hỏi AI"
+
+msgid "TEKNİK AYRINTI"
+msgstr "CHI TIẾT KỸ THUẬT"
+
+msgid "Açık portlar ve bağlantılar"
+msgstr "Cổng mở và kết nối"
+
+msgid "Bağlantılar"
+msgstr "Kết nối"
+
+msgid "Ara: port, süreç…"
+msgstr "Tìm: cổng, tiến trình…"
+
+msgid "YEREL"
+msgstr "CỤC BỘ"
+
+msgid "UZAK"
+msgstr "TỪ XA"
+
+msgid "SÜREÇ"
+msgstr "TIẾN TRÌNH"
+
+msgid "KULLANICI"
+msgstr "NGƯỜI DÙNG"
+
+msgid "USB cihazları"
+msgstr "Thiết bị USB"
+
+msgid "Politika: izin listesinde olmayan yeni cihazlar engellenir."
+msgstr "Chính sách: thiết bị mới không có trong danh sách cho phép sẽ bị chặn."
+
+msgid "Politika: yeni cihazlar için uyarılır, engellenmez. Ayarlar'dan değiştirebilirsiniz."
+msgstr "Chính sách: chỉ cảnh báo về thiết bị mới, không chặn. Có thể đổi trong Cài đặt."
+
+msgid "Takılı USB cihazı yok."
+msgstr "Không có thiết bị USB nào đang cắm."
+
+msgid "Engelli"
+msgstr "Bị chặn"
+
+msgid "Güvenilir"
+msgstr "Tin cậy"
+
+msgid "Tanınmıyor"
+msgstr "Không rõ"
+
+msgid "{} · veri yolu {} · {}"
+msgstr "{} · bus {} · {}"
+
+msgid "Güven"
+msgstr "Tin cậy"
+
+msgid "Etkinleştir"
+msgstr "Bật"
+
+msgid "İzin listesi"
+msgstr "Danh sách cho phép"
+
+msgid "Buradaki cihaz, süreç, port ve dosyalar için uyarı verilmez; engelle politikasında izin verilir."
+msgstr "Không cảnh báo về thiết bị, tiến trình, cổng và tệp ở đây; chính sách chặn cũng cho chúng qua."
+
+msgid "vid:pid:seri  (ör. 046d:c52b:*)"
+msgstr "vid:pid:sê-ri  (vd. 046d:c52b:*)"
+
+msgid "sha256 özeti (64 karakter)"
+msgstr "mã băm sha256 (64 ký tự)"
+
+msgid "Karantinadaki dosyalar çalıştırılamaz ve okunamaz. Geri yüklenen dosyanın çalıştırma izni kaldırılır."
+msgstr "Tệp bị cách ly không thể chạy hay đọc. Tệp được khôi phục sẽ mất quyền thực thi."
+
+msgid "Karantina boş."
+msgstr "Khu cách ly trống."
+
+msgid "Geri yükle"
+msgstr "Khôi phục"
+
+msgid "Kalıcı sil"
+msgstr "Xóa vĩnh viễn"
+
+msgid "Ayarları değiştirmek için yönetici ('{}') grubunda olmanız gerekir."
+msgstr "Bạn phải thuộc nhóm quản trị ('{}') để đổi cài đặt."
+
+msgid "KORUMA POLİTİKASI"
+msgstr "CHÍNH SÁCH BẢO VỆ"
+
+msgid "Tanınmayan USB cihazlarını engelle"
+msgstr "Chặn thiết bị USB lạ"
+
+msgid "Açıkken izin listesinde olmayan yeni cihaz (klavye taklidi yapan BadUSB dahil) yetkisiz kalır; Cihazlar sayfasından etkinleştirebilirsiniz."
+msgstr "Khi bật, thiết bị mới không có trong danh sách cho phép (kể cả BadUSB giả bàn phím) sẽ không được cấp quyền; bạn có thể bật nó ở trang Thiết bị."
+
+msgid "Geçici dizinlerden çalıştırmayı engelle"
+msgstr "Chặn chạy từ thư mục tạm"
+
+msgid "/tmp, /dev/shm ve İndirilenler'deki programlar ile ters kabuk / curl|sh içeren betikler çalıştırılamaz. Güvendiğiniz dosyaya izin listesinden izin verin."
+msgstr "Không thể chạy chương trình trong /tmp, /dev/shm và Tải xuống cũng như tập lệnh có shell ngược / curl|sh. Hãy cho phép tệp tin cậy từ danh sách cho phép."
+
+msgid "Olayları yerel YZ ile açıkla (Ollama)"
+msgstr "Giải thích sự kiện bằng AI cục bộ (Ollama)"
+
+msgid "Model"
+msgstr "Mô hình"
+
+msgid "YZ yanıt vermezse ya da süre dolarsa kural motoru kesintisiz çalışır. Telemetri bu makineden çıkmaz."
+msgstr "Nếu AI không trả lời hoặc hết giờ, bộ luật vẫn chạy không gián đoạn. Dữ liệu đo từ xa không rời khỏi máy này."
+
+msgid "{} / {} ayar uygun"
+msgstr "{} / {} thiết lập đạt yêu cầu"
+
+msgid "Önerilen profili uygula"
+msgstr "Áp dụng hồ sơ khuyến nghị"
+
+msgid "GÖRÜNÜM"
+msgstr "GIAO DIỆN"
+
+msgid "Koyu mod (tüm masaüstü)"
+msgstr "Chế độ tối (toàn bộ màn hình nền)"
+
+msgid "Koruma kalkanı · saldırı tespit sistemi (HIDS)"
+msgstr "Lá chắn bảo vệ · hệ thống phát hiện xâm nhập (HIDS)"
+
+msgid "SÜRÜM"
+msgstr "PHIÊN BẢN"
+
+msgid "Panel"
+msgstr "Bảng điều khiển"
+
+msgid "Servis (kargud)"
+msgstr "Dịch vụ (kargud)"
+
+msgid "bağlantı yok"
+msgstr "không có kết nối"
+
+msgid "Çalışma kipi"
+msgstr "Chế độ hoạt động"
+
+msgid "Yapay zekâ"
+msgstr "Trí tuệ nhân tạo"
+
+msgid "açık · {}"
+msgstr "bật · {}"
+
+msgid "kapalı (kural motoru)"
+msgstr "tắt (bộ luật)"
+
+msgid "NE YAPAR"
+msgstr "KARGU LÀM GÌ"
+
+msgid "Kargu bu bilgisayarı sürekli izler ve şüpheli davranışları anında bildirir:"
+msgstr "Kargu liên tục theo dõi máy tính này và báo ngay hành vi đáng ngờ:"
+
+msgid "Geçici dizinlerden çalıştırılan programlar, curl | sh ve ters kabuk girişimleri"
+msgstr "Chương trình chạy từ thư mục tạm, các lần thử curl | sh và shell ngược"
+
+msgid "ptrace ile süreç enjeksiyonu, LD_PRELOAD ve çekirdek modülü yükleme"
+msgstr "Chèn vào tiến trình bằng ptrace, LD_PRELOAD và nạp mô-đun nhân"
+
+msgid "Yeni dinleyen portlar, yeni dış bağlantılar ve ani trafik sıçramaları"
+msgstr "Cổng lắng nghe mới, kết nối ra ngoài mới và lưu lượng tăng đột ngột"
+
+msgid "Takılan USB cihazları (BadUSB dahil) ve izin listesi"
+msgstr "Thiết bị USB đang cắm (kể cả BadUSB) và danh sách cho phép"
+
+msgid "Çekirdek güvenlik (sysctl) ayarlarındaki zayıflıklar"
+msgstr "Điểm yếu trong thiết lập bảo mật của nhân (sysctl)"
+
+msgid "Her olay önem derecesiyle birlikte Türkçe açıklanır ve önerilen adımlar (süreci sonlandır, karantinaya al, izin ver) tek tıkla uygulanabilir."
+msgstr "Mỗi sự kiện được giải thích rõ ràng cùng mức độ nghiêm trọng, và các bước gợi ý (kết thúc tiến trình, cách ly, cho phép) chỉ cần một lần chạm."
+
+msgid "GİZLİLİK"
+msgstr "QUYỀN RIÊNG TƯ"
+
+msgid "Olaylar bu makinede tutulur ve okulun Uzak Yönetim sunucusuna da gönderilir."
+msgstr "Sự kiện được lưu trên máy này và cũng được gửi tới máy chủ Quản lý từ xa của trường."
+
+msgid "Olaylar yalnızca bu makinede tutulur; hiçbir veri dışarı gönderilmez."
+msgstr "Sự kiện chỉ được lưu trên máy này; không có dữ liệu nào gửi ra ngoài."
+
+msgid "Yapay zekâ açıklamaları yerel Ollama ile üretilir; YZ yoksa kural motoru kesintisiz çalışır."
+msgstr "Lời giải thích AI do Ollama cục bộ tạo ra; không có AI, bộ luật vẫn chạy không gián đoạn."
+
+msgid "BELGELER VE LİSANS"
+msgstr "TÀI LIỆU VÀ GIẤY PHÉP"
+
+msgid "Geliştiren: Anadolu Panteri · anadolupanteri.org.tr"
+msgstr "Phát triển bởi: Anadolu Panteri · anadolupanteri.org.tr"
+
+msgid "Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri altında dağıtılır."
+msgstr "Phần mềm tự do, phát hành theo GNU GPL 3.0 hoặc mới hơn."
+
+msgid "Kullanım kılavuzunu aç"
+msgstr "Mở hướng dẫn sử dụng"
+
+msgid "Kargu'ya erişim izni yok"
+msgstr "Không có quyền truy cập Kargu"
+
+msgid "Kargu servisine ulaşılamıyor"
+msgstr "Không kết nối được dịch vụ Kargu"
+
+msgid "Cihazı etkinleştir"
+msgstr "Bật thiết bị"
+
+msgid "Önerilen sertliği uygula"
+msgstr "Áp dụng gia cố khuyến nghị"
+
+msgid "tür: {}\nözne: {}\nişaretler: {}\n\n{}"
+msgstr "loại: {}\nđối tượng: {}\ndấu hiệu: {}\n\n{}"
+
+msgid "YZ açıklaması ({}, {} ms)"
+msgstr "AI giải thích ({}, {} ms)"
+
+msgid "Kural motoru"
+msgstr "Bộ luật"
+
+msgid "Son 24 saatte {} kritik olay"
+msgstr "{} sự kiện nghiêm trọng trong 24 giờ qua"
+
+msgid "Son 24 saatte {} önemli olay"
+msgstr "{} sự kiện quan trọng trong 24 giờ qua"
+
+msgid "Bilgisayarınız korunuyor"
+msgstr "Máy tính của bạn được bảo vệ"
+
+msgid "{} gün {} saat"
+msgstr "{} ngày {} giờ"
+
+msgid "{} saat {} dk"
+msgstr "{} giờ {} phút"
+
+msgid "Kargu {} · {} çalışıyor · USB: {} · çalıştırma: {}"
+msgstr "Kargu {} · đã chạy {} · USB: {} · thực thi: {}"
+
+msgid "Uzak Yönetim'e bağlı"
+msgstr "đã kết nối Quản lý từ xa"
+
+msgid "bağımsız (yalnız bu makine)"
+msgstr "độc lập (chỉ máy này)"
+
+msgid "Kapalı: Kargu yalnız bu makinede çalışır, hiçbir olay makineden çıkmaz."
+msgstr "Tắt: Kargu chỉ hoạt động trên máy này, không sự kiện nào rời khỏi máy."
+
+msgid "Olaylar bu makinenin kayıtlı olduğu Uzak Yönetim sunucusuna iletiliyor."
+msgstr "Sự kiện được chuyển tới máy chủ Quản lý từ xa mà máy này đã đăng ký."
+
+msgid "Açık ama iletilmiyor: makine Uzak Yönetim'e kayıtlı ve uzakyonetim-ajan servisi çalışıyor olmalı."
+msgstr "Bật nhưng không gửi được: máy phải đăng ký với Quản lý từ xa và dịch vụ uzakyonetim-ajan phải đang chạy."
+
+msgid "Şu an yanıt vermiyor ({}); kural motoru çalışıyor."
+msgstr "Hiện không trả lời ({}); bộ luật đang hoạt động."
+
+msgid "{} olay açıklandı."
+msgstr "Đã giải thích {} sự kiện."
+
+msgid "Hazır; önemli olaylar Türkçe açıklanacak."
+msgstr "Sẵn sàng; các sự kiện quan trọng sẽ được giải thích."
+
+msgid "Olaylar yalnız kural motoruyla değerlendiriliyor."
+msgstr "Sự kiện chỉ được đánh giá bằng bộ luật."
+
+msgid "Hem klavye hem depolama gibi davranıyor: BadUSB olabilir."
+msgstr "Hoạt động vừa như bàn phím vừa như ổ lưu trữ: có thể là BadUSB."
+
+msgid "Ağ adaptörü: trafik bu cihaz üzerinden çıkabilir."
+msgstr "Bộ điều hợp mạng: lưu lượng có thể đi ra qua thiết bị này."
+
+msgid "Klavye/fare sınıfı: tanımıyorsanız tuş enjekte edebilir."
+msgstr "Loại bàn phím/chuột: nếu bạn không nhận ra, nó có thể chèn phím bấm."
+
+msgid "Geçersiz hedef: {}"
+msgstr "Đích không hợp lệ: {}"
+
+msgid "USB {} portunda artık cihaz yok."
+msgstr "Cổng USB {} không còn thiết bị nào."
+
+msgid "USB {} portunda artık başka bir cihaz var: {} ({}). Olaydaki cihaz değil; işlem reddedilecek."
+msgstr "Cổng USB {} giờ có thiết bị khác: {} ({}). Đó không phải thiết bị trong sự kiện; thao tác sẽ bị từ chối."
+
+msgid "PID {} artık çalışmıyor."
+msgstr "PID {} không còn chạy."
+
+msgid "PID {} artık başka bir sürece ait ({}); olaydaki süreç sona ermiş. İşlem reddedilecek."
+msgstr "PID {} giờ thuộc tiến trình khác ({}); tiến trình trong sự kiện đã kết thúc. Thao tác sẽ bị từ chối."
+
+msgid "{} (PID {}, kullanıcı {}) sonlandırılacak. Kaydedilmemiş işi varsa kaybolur; açtığı portlar ve bağlantılar kapanır."
+msgstr "{} (PID {}, người dùng {}) sẽ bị kết thúc. Công việc chưa lưu sẽ mất; các cổng và kết nối của nó sẽ đóng."
+
+msgid "Süreç sonlandırılsın mı?"
+msgstr "Kết thúc tiến trình?"
+
+msgid "Dosya karantinaya alınsın mı?"
+msgstr "Cách ly tệp?"
+
+msgid "{}\n\nDosya taşınır ve çalıştırılamaz hale gelir. Karantina sayfasından geri yükleyebilirsiniz."
+msgstr "{}\n\nTệp được chuyển đi và không chạy được nữa. Bạn có thể khôi phục từ trang Cách ly."
+
+msgid "Cihaz devre dışı bırakılsın mı?"
+msgstr "Tắt thiết bị?"
+
+msgid "hemen çalışmayı bırakır."
+msgstr "ngừng hoạt động ngay."
+
+msgid "Cihaz etkinleştirilsin mi?"
+msgstr "Bật thiết bị?"
+
+msgid "etkinleştirilecek. Klavye/fare gibi davranan tanımadığınız bir cihaz tuş vuruşu gönderebilir."
+msgstr "sẽ được bật. Thiết bị lạ hoạt động như bàn phím/chuột có thể gửi phím bấm."
+
+msgid "Emin misiniz?"
+msgstr "Bạn có chắc không?"
+
+msgid "USB {} hemen çalışmayı bırakır. Klavyeniz ya da farenizse bu cihazla geri alamazsınız."
+msgstr "USB {} ngừng hoạt động ngay. Nếu đó là bàn phím hay chuột của bạn, bạn không thể dùng nó để hoàn tác."
+
+msgid "İzin kaldırılsın mı?"
+msgstr "Gỡ quyền?"
+
+msgid "{} {}\n\nBundan sonra bu öğe için yeniden uyarı verilir."
+msgstr "{} {}\n\nTừ giờ mục này sẽ lại được cảnh báo."
+
+msgid "Dosya geri yüklensin mi?"
+msgstr "Khôi phục tệp?"
+
+msgid "{}\n\nYalnız güvendiğiniz dosyaları geri yükleyin; çalıştırma izni kaldırılmış olarak döner."
+msgstr "{}\n\nChỉ khôi phục tệp bạn tin cậy; tệp trở lại mà không có quyền thực thi."
+
+msgid "Kalıcı olarak silinsin mi?"
+msgstr "Xóa vĩnh viễn?"
+
+msgid "{}\n\nBu işlem geri alınamaz."
+msgstr "{}\n\nKhông thể hoàn tác thao tác này."
+
+msgid "Tanınmayan USB cihazları engellenecek."
+msgstr "Thiết bị USB lạ sẽ bị chặn."
+
+msgid "Yeni USB cihazları için yalnız uyarılacak."
+msgstr "Thiết bị USB mới sẽ chỉ được cảnh báo."
+
+msgid "Geçici dizinlerden ve tehlikeli betiklerin çalıştırılması engellenecek."
+msgstr "Việc chạy từ thư mục tạm và chạy tập lệnh nguy hiểm sẽ bị chặn."
+
+msgid "Çalıştırmalar için yalnız uyarılacak."
+msgstr "Việc chạy chương trình sẽ chỉ được cảnh báo."
+
+msgid "Önemli olaylar yerel YZ ile açıklanacak."
+msgstr "Sự kiện quan trọng sẽ được giải thích bằng AI cục bộ."
+
+msgid "YZ kapatılacak; yalnız kural motoru çalışacak."
+msgstr "AI sẽ tắt; chỉ bộ luật hoạt động."
+
+msgid "Olaylar (süreç, dosya ve cihaz adları dahil) bu makinenin kayıtlı olduğu Uzak Yönetim sunucusuna gönderilecek ve orada saklanacak."
+msgstr "Sự kiện (gồm tên tiến trình, tệp và thiết bị) sẽ được gửi tới máy chủ Quản lý từ xa mà máy này đã đăng ký và lưu ở đó."
+
+msgid "Kargu bağımsız çalışacak; olaylar artık sunucuya gönderilmeyecek."
+msgstr "Kargu sẽ hoạt động độc lập; sự kiện không còn được gửi tới máy chủ."
+
+msgid "Sunucu yöneticisi bu makinede süreci sonlandırabilecek, cihaz engelleyebilecek ve karantinaya alabilecek."
+msgstr "Quản trị viên máy chủ sẽ có thể kết thúc tiến trình, chặn thiết bị và cách ly tệp trên máy này."
+
+msgid "Sunucu yalnız izleyebilecek; eylem isteyemeyecek."
+msgstr "Máy chủ sẽ chỉ được xem, không thể yêu cầu thao tác."
+
+msgid "Ayar değişecek."
+msgstr "Cài đặt sẽ thay đổi."
+
+msgid "Ayar değiştirilsin mi?"
+msgstr "Đổi cài đặt?"
+
+msgid "{}\n\nKargu birkaç saniyeliğine yeniden başlar."
+msgstr "{}\n\nKargu khởi động lại trong vài giây."
+
+msgid "Önerilen sertlik uygulansın mı?"
+msgstr "Áp dụng gia cố khuyến nghị?"
+
+msgid "Çekirdek güvenlik ayarları (sysctl) şimdi değişir ve /etc/sysctl.d/99-kargu.conf ile kalıcı olur. Chromium/Firefox kum havuzunu bozan ayarlar profilde yoktur."
+msgstr "Thiết lập bảo mật của nhân (sysctl) thay đổi ngay và được giữ lâu dài qua /etc/sysctl.d/99-kargu.conf. Hồ sơ không có thiết lập làm hỏng sandbox của Chromium/Firefox."
+
+msgid "Kılavuz açılamadı ({}): {}"
+msgstr "Không mở được hướng dẫn ({}): {}"
+
+msgid "KRİTİK"
+msgstr "NGHIÊM TRỌNG"
+
+msgid "YÜKSEK"
+msgstr "CAO"
+
+msgid "DÜŞÜK"
+msgstr "THẤP"
+
+msgid "BİLGİ"
+msgstr "THÔNG TIN"
+
+msgid "Koruma Kalkanı"
+msgstr "Lá chắn bảo vệ"
+
+msgid "Tehditler, ağ, cihazlar ve yapay zekâ açıklamaları"
+msgstr "Mối đe dọa, mạng, thiết bị và giải thích của AI"
+
+msgid "7z bulunamadı — `sudo apt install p7zip-full` komutuyla kurabilirsiniz"
+msgstr "Không tìm thấy 7z — có thể cài bằng `sudo apt install p7zip-full`"
+
+msgid "KARATECİ"
+msgstr "VÕ SĨ KARATE"
+
+msgid "TEKVANDOCU"
+msgstr "VÕ SĨ TAEKWONDO"
+
+msgid "MAVİ KARATECİ"
+msgstr "VÕ SĨ KARATE XANH"
+
+msgid "MAVİ TEKVANDOCU"
+msgstr "VÕ SĨ TAEKWONDO XANH"
+
+msgid "KARAKTERİNİ SEÇ"
+msgstr "CHỌN NHÂN VẬT"
+
+msgid "GERİ"
+msgstr "QUAY LẠI"
+
+msgid "RAKİPTE"
+msgstr "ĐÃ CÓ NGƯỜI CHỌN"
+
+msgid "saniye"
+msgstr "giây"
+
+msgid "kilitli"
+msgstr "bị khóa"
+
+msgid "{}'{}"
+msgstr "{0}"
+
+msgid "{} br²"
+msgstr "{} đv²"
+
+msgid "{},5 br²"
+msgstr "{},5 đv²"
+
+msgid "{} {} sn"
+msgstr "{} {} giây"
+
+msgid "uyar"
+msgstr "cảnh báo"
+
+msgid "engelle"
+msgstr "chặn"

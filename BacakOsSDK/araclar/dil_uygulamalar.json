@@ -1,0 +1,811 @@
+{
+ "cto": {
+  "dizin": "cto",
+  "po": "cto",
+  "kaynak": [
+   "src/*.rs"
+  ],
+  "havuz": true,
+  "haric": [
+   "revision = \\\"",
+   "HOME",
+   "II",
+   "III",
+   "IV",
+   ", 2. oyuncu renk çevrimiyle",
+   ", 1. oyuncu renk çevrimiyle",
+   "CDC veri",
+   "ptrace",
+   "APT",
+   "Flatpak",
+   "Kargu",
+   "Dil / Language: {}",
+   "X11"
+  ],
+  "ek": [
+   "{} {} sn"
+  ],
+  "masaustu": [
+   "**/*.desktop"
+  ],
+  "diller": "src/diller.rs",
+  "tur": "bacak_dil",
+  "kopya": "dil"
+ },
+ "lyd": {
+  "dizin": "lyd",
+  "po": "lyd",
+  "kaynak": [
+   "src/*.rs"
+  ],
+  "havuz": true,
+  "haric": [
+   "revision = \\\"",
+   "HOME",
+   "II",
+   "III",
+   "IV",
+   ", 2. oyuncu renk çevrimiyle",
+   ", 1. oyuncu renk çevrimiyle",
+   "CDC veri",
+   "ptrace",
+   "APT",
+   "Flatpak",
+   "Kargu",
+   "Dil / Language: {}",
+   "X11"
+  ],
+  "ek": [],
+  "masaustu": [
+   "**/*.desktop"
+  ],
+  "diller": "src/diller.rs",
+  "tur": "bacak_dil",
+  "kopya": "dil"
+ },
+ "pdo": {
+  "dizin": "pdo",
+  "po": "pdo",
+  "kaynak": [
+   "src/*.rs"
+  ],
+  "havuz": true,
+  "haric": [
+   "revision = \\\"",
+   "HOME",
+   "II",
+   "III",
+   "IV",
+   ", 2. oyuncu renk çevrimiyle",
+   ", 1. oyuncu renk çevrimiyle",
+   "CDC veri",
+   "ptrace",
+   "APT",
+   "Flatpak",
+   "Kargu",
+   "Dil / Language: {}",
+   "X11"
+  ],
+  "ek": [],
+  "masaustu": [
+   "**/*.desktop"
+  ],
+  "diller": "src/diller.rs",
+  "tur": "bacak_dil",
+  "kopya": "dil"
+ },
+ "pizza": {
+  "dizin": "pizza",
+  "po": "pizza",
+  "kaynak": [
+   "src/*.rs"
+  ],
+  "havuz": true,
+  "haric": [
+   "revision = \\\"",
+   "HOME",
+   "II",
+   "III",
+   "IV",
+   ", 2. oyuncu renk çevrimiyle",
+   ", 1. oyuncu renk çevrimiyle",
+   "CDC veri",
+   "ptrace",
+   "APT",
+   "Flatpak",
+   "Kargu",
+   "Dil / Language: {}",
+   "X11"
+  ],
+  "ek": [
+   "saniye",
+   "kilitli",
+   "{}'{}"
+  ],
+  "masaustu": [
+   "**/*.desktop"
+  ],
+  "diller": "src/diller.rs",
+  "tur": "bacak_dil",
+  "kopya": "dil"
+ },
+ "alansavunmasi": {
+  "dizin": "alansavunmasi",
+  "po": "alansavunmasi",
+  "kaynak": [
+   "src/*.rs"
+  ],
+  "havuz": true,
+  "haric": [
+   "revision = \\\"",
+   "HOME",
+   "II",
+   "III",
+   "IV",
+   ", 2. oyuncu renk çevrimiyle",
+   ", 1. oyuncu renk çevrimiyle",
+   "CDC veri",
+   "ptrace",
+   "APT",
+   "Flatpak",
+   "Kargu",
+   "Dil / Language: {}",
+   "X11"
+  ],
+  "ek": [
+   "{} br²",
+   "{},5 br²"
+  ],
+  "masaustu": [
+   "**/*.desktop"
+  ],
+  "diller": "src/diller.rs",
+  "tur": "bacak_dil",
+  "kopya": "dil"
+ },
+ "terazibuyucu": {
+  "dizin": "terazibuyucu",
+  "po": "terazibuyucu",
+  "kaynak": [
+   "src/*.rs"
+  ],
+  "havuz": true,
+  "haric": [
+   "revision = \\\"",
+   "HOME",
+   "II",
+   "III",
+   "IV",
+   ", 2. oyuncu renk çevrimiyle",
+   ", 1. oyuncu renk çevrimiyle",
+   "CDC veri",
+   "ptrace",
+   "APT",
+   "Flatpak",
+   "Kargu",
+   "Dil / Language: {}",
+   "X11"
+  ],
+  "ek": [
+   "saniye"
+  ],
+  "masaustu": [
+   "**/*.desktop"
+  ],
+  "diller": "src/diller.rs",
+  "tur": "bacak_dil",
+  "kopya": "dil"
+ },
+ "uzaygemisi": {
+  "dizin": "uzaygemisi",
+  "po": "uzaygemisi",
+  "kaynak": [
+   "src/*.rs"
+  ],
+  "havuz": true,
+  "haric": [
+   "revision = \\\"",
+   "HOME",
+   "II",
+   "III",
+   "IV",
+   ", 2. oyuncu renk çevrimiyle",
+   ", 1. oyuncu renk çevrimiyle",
+   "CDC veri",
+   "ptrace",
+   "APT",
+   "Flatpak",
+   "Kargu",
+   "Dil / Language: {}",
+   "X11"
+  ],
+  "ek": [],
+  "masaustu": [
+   "**/*.desktop"
+  ],
+  "diller": "src/diller.rs",
+  "tur": "bacak_dil",
+  "kopya": "dil"
+ },
+ "kume": {
+  "dizin": "kume",
+  "po": "kume",
+  "kaynak": [
+   "ui/*.slint",
+   "src/*.rs",
+   "src/bin/*.rs"
+  ],
+  "sdk": true,
+  "masaustu": [
+   "paket/*.desktop"
+  ],
+  "diller": "src/diller.rs",
+  "haric": [
+   "revision = \\\"",
+   "HOME",
+   "II",
+   "III",
+   "IV",
+   ", 2. oyuncu renk çevrimiyle",
+   ", 1. oyuncu renk çevrimiyle",
+   "CDC veri",
+   "ptrace",
+   "APT",
+   "Flatpak",
+   "Kargu",
+   "Dil / Language: {}",
+   "X11"
+  ]
+ },
+ "kargu-panel": {
+  "dizin": "kargu/panel",
+  "po": "kargu-panel",
+  "kaynak": [
+   "ui/*.slint",
+   "src/*.rs"
+  ],
+  "sdk": false,
+  "gelen": [
+   "../src/kural.rs",
+   "../src/sertlik.rs",
+   "../src/surec.rs",
+   "../src/dosya.rs",
+   "../src/cihaz.rs",
+   "../src/ag.rs",
+   "../src/fanotify.rs",
+   "../src/eylem.rs",
+   "../src/ipc.rs",
+   "../src/yonetim.rs",
+   "../src/portlar.rs",
+   "../src/sikistir.rs",
+   "../src/yz.rs"
+  ],
+  "gelen_ek": [
+   "kripto para madencisi izleri",
+   "genel internetteki bir adrese gidiyor",
+   "Kargu'nun kendisini hedefliyor",
+   "izin listesinde",
+   "Kargu'nun kendi durum bildirimi.",
+   "{tarayici} eklentisi {ne}: {}",
+   "Giden trafik {} (ortalama {})",
+   "izin listesine eklendi: {hedef}",
+   "{hedef} silinemedi: {e}",
+   "HID (klavye/fare)",
+   "CDC veri",
+   "kablosuz denetleyici",
+   "ses",
+   "video",
+   "bilinmeyen eylem",
+   "izin listesinde yok: {tur} {deger}",
+   "KURULU",
+   "SYN_ALINDI"
+  ],
+  "haric": [
+   "revision = \\\"",
+   "HOME",
+   "II",
+   "III",
+   "IV",
+   ", 2. oyuncu renk çevrimiyle",
+   ", 1. oyuncu renk çevrimiyle",
+   "CDC veri",
+   "ptrace",
+   "APT",
+   "Flatpak",
+   "Kargu",
+   "Dil / Language: {}",
+   "X11"
+  ],
+  "ek": [
+   "KRİTİK",
+   "YÜKSEK",
+   "ORTA",
+   "DÜŞÜK",
+   "BİLGİ"
+  ],
+  "masaustu": [
+   "paket/*.desktop"
+  ],
+  "diller": "src/diller.rs"
+ },
+ "yazit": {
+  "dizin": "yazit",
+  "po": "yazit",
+  "kaynak": [
+   "ui/**/*.slint",
+   "src/**/*.rs"
+  ],
+  "sdk": true,
+  "masaustu": [
+   "**/*.desktop"
+  ],
+  "diller": "src/diller.rs",
+  "haric": [
+   "revision = \\\"",
+   "HOME",
+   "II",
+   "III",
+   "IV",
+   ", 2. oyuncu renk çevrimiyle",
+   ", 1. oyuncu renk çevrimiyle",
+   "CDC veri",
+   "ptrace",
+   "APT",
+   "Flatpak",
+   "Kargu",
+   "Dil / Language: {}",
+   "X11"
+  ]
+ },
+ "altay": {
+  "dizin": "altay",
+  "po": "altay",
+  "kaynak": [
+   "ui/**/*.slint",
+   "src/**/*.rs"
+  ],
+  "sdk": false,
+  "masaustu": [
+   "**/*.desktop"
+  ],
+  "diller": "src/diller.rs",
+  "haric": [
+   "revision = \\\"",
+   "HOME",
+   "II",
+   "III",
+   "IV",
+   ", 2. oyuncu renk çevrimiyle",
+   ", 1. oyuncu renk çevrimiyle",
+   "CDC veri",
+   "ptrace",
+   "APT",
+   "Flatpak",
+   "Kargu",
+   "Dil / Language: {}",
+   "X11"
+  ]
+ },
+ "ruzgar": {
+  "dizin": "ruzgar",
+  "po": "ruzgar",
+  "kaynak": [
+   "src/*.rs"
+  ],
+  "masaustu": [
+   "**/*.desktop"
+  ],
+  "diller": "src/diller.rs",
+  "tur": "bacak_dil",
+  "haric": [
+   "revision = \\\"",
+   "HOME",
+   "II",
+   "III",
+   "IV",
+   ", 2. oyuncu renk çevrimiyle",
+   ", 1. oyuncu renk çevrimiyle",
+   "CDC veri",
+   "ptrace",
+   "APT",
+   "Flatpak",
+   "Kargu",
+   "Dil / Language: {}",
+   "X11"
+  ]
+ },
+ "bacak-belge": {
+  "dizin": "Belgeler/crates/bacak-belge",
+  "po": "bacak-belge",
+  "kaynak": [
+   "ui/*.slint",
+   "src/*.rs"
+  ],
+  "sdk": true,
+  "masaustu": [
+   "**/*.desktop"
+  ],
+  "diller": "src/diller.rs",
+  "haric": [
+   "revision = \\\"",
+   "HOME",
+   "II",
+   "III",
+   "IV",
+   ", 2. oyuncu renk çevrimiyle",
+   ", 1. oyuncu renk çevrimiyle",
+   "CDC veri",
+   "ptrace",
+   "APT",
+   "Flatpak",
+   "Kargu",
+   "Dil / Language: {}",
+   "X11"
+  ]
+ },
+ "tahta": {
+  "dizin": "tahta",
+  "po": "tahta",
+  "kaynak": [
+   "src/**/*.rs"
+  ],
+  "havuz": true,
+  "haric": [
+   "revision = \\\"",
+   "HOME",
+   "II",
+   "III",
+   "IV",
+   ", 2. oyuncu renk çevrimiyle",
+   ", 1. oyuncu renk çevrimiyle",
+   "CDC veri",
+   "ptrace",
+   "APT",
+   "Flatpak",
+   "Kargu",
+   "Dil / Language: {}",
+   "X11"
+  ],
+  "masaustu": [
+   "**/*.desktop"
+  ],
+  "diller": "src/diller.rs",
+  "tur": "bacak_dil"
+ },
+ "gunessistemi": {
+  "dizin": "gunessistemi",
+  "po": "gunessistemi",
+  "kaynak": [
+   "src/*.rs"
+  ],
+  "havuz": true,
+  "haric": [
+   "revision = \\\"",
+   "HOME",
+   "II",
+   "III",
+   "IV",
+   ", 2. oyuncu renk çevrimiyle",
+   ", 1. oyuncu renk çevrimiyle",
+   "CDC veri",
+   "ptrace",
+   "APT",
+   "Flatpak",
+   "Kargu",
+   "Dil / Language: {}",
+   "X11"
+  ],
+  "masaustu": [
+   "**/*.desktop"
+  ],
+  "diller": "src/diller.rs",
+  "kopya": "dil",
+  "tur": "bacak_dil"
+ },
+ "vucut": {
+  "dizin": "vucut",
+  "po": "vucut",
+  "kaynak": [
+   "src/*.rs"
+  ],
+  "havuz": true,
+  "haric": [
+   "revision = \\\"",
+   "HOME",
+   "II",
+   "III",
+   "IV",
+   ", 2. oyuncu renk çevrimiyle",
+   ", 1. oyuncu renk çevrimiyle",
+   "CDC veri",
+   "ptrace",
+   "APT",
+   "Flatpak",
+   "Kargu",
+   "Dil / Language: {}",
+   "X11"
+  ],
+  "masaustu": [
+   "**/*.desktop"
+  ],
+  "diller": "src/diller.rs",
+  "kopya": "dil",
+  "tur": "bacak_dil"
+ },
+ "uzakyonetim": {
+  "dizin": "uzakyonetim",
+  "po": "uzakyonetim",
+  "kaynak": [
+   "web/*.js",
+   "web/*.html"
+  ],
+  "gelen": [
+   "crates/*/src/*.rs",
+   "../kargu/src/kural.rs",
+   "../kargu/src/sertlik.rs",
+   "../kargu/src/surec.rs",
+   "../kargu/src/dosya.rs",
+   "../kargu/src/cihaz.rs",
+   "../kargu/src/ag.rs",
+   "../kargu/src/fanotify.rs",
+   "../kargu/src/eylem.rs",
+   "../kargu/src/ipc.rs",
+   "../kargu/src/yonetim.rs",
+   "../kargu/src/portlar.rs",
+   "../kargu/src/sikistir.rs",
+   "../kargu/src/yz.rs"
+  ],
+  "gelen_ek": [
+   "kripto para madencisi izleri",
+   "genel internetteki bir adrese gidiyor",
+   "Kargu'nun kendisini hedefliyor",
+   "izin listesinde",
+   "Kargu'nun kendi durum bildirimi.",
+   "{tarayici} eklentisi {ne}: {}",
+   "Giden trafik {} (ortalama {})",
+   "izin listesine eklendi: {hedef}",
+   "{hedef} silinemedi: {e}",
+   "HID (klavye/fare)",
+   "CDC veri",
+   "kablosuz denetleyici",
+   "ses",
+   "video",
+   "bilinmeyen eylem",
+   "izin listesinde yok: {tur} {deger}",
+   "KURULU",
+   "SYN_ALINDI"
+  ],
+  "ek": [
+   "Dil",
+   "bilgi",
+   "düşük",
+   "orta",
+   "yüksek",
+   "kritik"
+  ],
+  "diller": "crates/uzy-sunucu/src/diller.rs",
+  "tur": "bacak_dil",
+  "haric": [
+   "revision = \\\"",
+   "HOME",
+   "II",
+   "III",
+   "IV",
+   ", 2. oyuncu renk çevrimiyle",
+   ", 1. oyuncu renk çevrimiyle",
+   "CDC veri",
+   "ptrace",
+   "APT",
+   "Flatpak",
+   "Kargu",
+   "Dil / Language: {}",
+   "X11"
+  ]
+ },
+ "takip": {
+  "dizin": "takip",
+  "po": "takip",
+  "kaynak": [
+   "server/web/index.html",
+   "server/web/broadcast.html"
+  ],
+  "gelen": [
+   "native/server/main.rs",
+   "native/agent/main.rs"
+  ],
+  "ek": [
+   "Dil"
+  ],
+  "json": "lang/panel",
+  "diller": "native/server/diller.rs",
+  "masaustu": [
+   "packaging/desktop/takip-dashboard.desktop"
+  ],
+  "haric": [
+   "revision = \\\"",
+   "HOME",
+   "II",
+   "III",
+   "IV",
+   ", 2. oyuncu renk çevrimiyle",
+   ", 1. oyuncu renk çevrimiyle",
+   "CDC veri",
+   "ptrace",
+   "APT",
+   "Flatpak",
+   "Kargu",
+   "Dil / Language: {}",
+   "X11"
+  ]
+ },
+ "takip-ogrenci": {
+  "dizin": "takip",
+  "po": "takip-ogrenci",
+  "kaynak": [
+   "native/agent/*.py",
+   "native/agent/main.rs",
+   "packaging/bin/takip-agent-ctl"
+  ],
+  "json": "lang/ogrenci",
+  "masaustu": [
+   "packaging/desktop/takip-student.desktop",
+   "packaging/desktop/takip-yardim.desktop"
+  ],
+  "haric": [
+   "revision = \\\"",
+   "HOME",
+   "II",
+   "III",
+   "IV",
+   ", 2. oyuncu renk çevrimiyle",
+   ", 1. oyuncu renk çevrimiyle",
+   "CDC veri",
+   "ptrace",
+   "APT",
+   "Flatpak",
+   "Kargu",
+   "Dil / Language: {}",
+   "X11"
+  ]
+ },
+ "bacakonay-ayar": {
+  "dizin": "bacakonay/linux/crates/bacakonay-ayar",
+  "po": "bacakonay-ayar",
+  "kaynak": [
+   "src/*.rs"
+  ],
+  "gelen": [
+   "../bacakonay-core/src/*.rs",
+   "../bacakonay-cli/src/main.rs"
+  ],
+  "tur": "bacak_dil",
+  "diller": "src/diller.rs",
+  "masaustu": [
+   "data/*.desktop"
+  ],
+  "haric": [
+   "revision = \\\"",
+   "HOME",
+   "II",
+   "III",
+   "IV",
+   ", 2. oyuncu renk çevrimiyle",
+   ", 1. oyuncu renk çevrimiyle",
+   "CDC veri",
+   "ptrace",
+   "APT",
+   "Flatpak",
+   "Kargu",
+   "Dil / Language: {}",
+   "X11"
+  ]
+ },
+ "kur": {
+  "dizin": "kur",
+  "po": "kur",
+  "kaynak": [
+   "ui/*.slint",
+   "src/main.rs",
+   "src/pages.rs",
+   "src/backend/plan/mod.rs"
+  ],
+  "gelen": [
+   "src/wizard.rs",
+   "src/backend/*.rs",
+   "src/backend/plan/*.rs"
+  ],
+  "gelen_ek": [
+   "Taban sistem kuruluyor…",
+   "Temizleniyor…",
+   "Kullanma",
+   "Takas",
+   "Sil",
+   "EFI (/boot/efi)"
+  ],
+  "tur": "bacak_dil",
+  "diller": "src/diller.rs",
+  "masaustu": [
+   "kur.desktop"
+  ],
+  "haric": [
+   "Türkçe (Türkiye)",
+   "Français (France)",
+   "Occitan (França)",
+   "Bacak",
+   "Anadolu Panteri",
+   "GiB",
+   "Düzen: otomatik (disk tamamen silinecek)\\n",
+   "Düzen: elle (yalnızca seçilen bölümler değişecek)\\n",
+   "  {}  {}  —  {}  (yeni bölüm → {})\\n",
+   "revision = \\\"",
+   "HOME",
+   "II",
+   "III",
+   "IV",
+   ", 2. oyuncu renk çevrimiyle",
+   ", 1. oyuncu renk çevrimiyle",
+   "CDC veri",
+   "ptrace",
+   "APT",
+   "Flatpak",
+   "Kargu",
+   "Dil / Language: {}",
+   "X11"
+  ],
+  "ek": []
+ },
+ "turan": {
+  "dizin": "turan",
+  "po": "turan",
+  "kaynak": [
+   "crates/bacak-common/src/i18n.rs",
+   "crates/bacak-display-manager/src/auth.rs",
+   "crates/bacak-display-manager/src/student.rs"
+  ],
+  "tur": "bacak_dil",
+  "diller": "crates/bacak-common/src/diller.rs",
+  "haric": [
+   "Current password",
+   "(current) UNIX password",
+   "New password",
+   "Enter new UNIX password",
+   "Retype new password",
+   "Retype new UNIX password",
+   "You are required to change your password immediately (administrator enforced)",
+   "You are required to change your password immediately (password expired)",
+   "You are required to change your password immediately (password aged)",
+   "Sorry, passwords do not match",
+   "Password unchanged",
+   "No password has been supplied",
+   "No password supplied",
+   "You must choose a longer password",
+   "You must choose a shorter password",
+   "Password has been already used. Choose another",
+   "Authentication token manipulation error",
+   "Shift",
+   "Enter",
+   "revision = \\\"",
+   "HOME",
+   "II",
+   "III",
+   "IV",
+   ", 2. oyuncu renk çevrimiyle",
+   ", 1. oyuncu renk çevrimiyle",
+   "CDC veri",
+   "ptrace",
+   "APT",
+   "Flatpak",
+   "Kargu",
+   "Dil / Language: {}",
+   "X11"
+  ]
+ },
+ "bacak-oturum": {
+  "dizin": "turan",
+  "po": null,
+  "kaynak": [],
+  "masaustu": [
+   "sessions/bacak.desktop"
+  ]
+ }
+}

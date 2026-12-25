@@ -137,6 +137,8 @@ export component BacakAnahtar inherits Rectangle {
         color: BacakTema.metin;
         font-size: BacakTema.yazi;
         vertical-alignment: center;
+        // Long translations take a second line.
+        wrap: word-wrap;
         overflow: elide;
     }
 
@@ -198,8 +200,61 @@ component BacakBaglanti inherits Rectangle {
     }
 }
 
+// Bütün BacakOS uygulamalarının ortak dil ayarı. Uygulama bunu dışa aktarır
+// (`export { BacakDil }`) ve Rust'ta `bacak_sdk_slint::dil_bagla!` ile bağlar.
+export global BacakDil {
+    // 0 "Sistem dili", ötekiler dillerin kendi adları.
+    in property <[string]> adlar;
+    in property <int> secili;
+    // Kullanılan dilin adı.
+    in property <string> etkin: "Türkçe";
+    callback sec(int);
+}
+
 // "Hakkında" penceresi: pencereyi karartır, ortada uygulama kartı gösterir.
 // Pencerenin en üst katmanına `if acik: BacakHakkinda { … }` diye konur;
+// Dil seçim kartı: `BacakDil` listesindeki dilleri ızgara olarak gösterir;
+// üst öğesini kaplar, kart ortada durur, seçince ya da Kapat ile `kapat` çağrılır.
+export component BacakDilSecici inherits Rectangle {
+    callback kapat();
+    BacakKart {
+        width: min(parent.width - 32px, 680px);
+        height: min(self.preferred-height, parent.height - 24px);
+        x: (parent.width - self.width) / 2;
+        y: (parent.height - self.height) / 2;
+        izgara := Rectangle {
+            property <int> sutun: max(2, floor(self.width / 150px));
+            property <int> satir: ceil(BacakDil.adlar.length / self.sutun);
+            property <length> en: (self.width + 8px) / self.sutun;
+            property <length> boy: min(52px, self.height / max(1, self.satir));
+            preferred-height: self.satir * 52px;
+            vertical-stretch: 1;
+            for ad[i] in BacakDil.adlar: Rectangle {
+                x: mod(i, izgara.sutun) * izgara.en;
+                y: floor(i / izgara.sutun) * izgara.boy;
+                width: izgara.en - 8px;
+                height: izgara.boy - 8px;
+                border-radius: 10px;
+                background: i == BacakDil.secili ? BacakTema.vurgu : BacakTema.yuzey2;
+                Text {
+                    text: i == 0 ? @tr("Sistem dili") : ad;
+                    color: i == BacakDil.secili ? BacakTema.vurgu-metin : BacakTema.metin;
+                    width: parent.width - 8px;
+                    height: 100%;
+                    horizontal-alignment: center;
+                    vertical-alignment: center;
+                    overflow: elide;
+                }
+                TouchArea { clicked => { BacakDil.sec(i); root.kapat(); } }
+            }
+        }
+        HorizontalLayout {
+            alignment: center;
+            BacakDugme { metin: @tr("Kapat"); min-width: 160px; tiklandi => { root.kapat(); } }
+        }
+    }
+}
+
 // `baglanti` tam adresi verir (Rust: `bacak_sdk::hakkinda::adres_ac`).
 export component BacakHakkinda inherits Rectangle {
     in property <image> simge;
@@ -211,6 +266,7 @@ export component BacakHakkinda inherits Rectangle {
     in property <string> depo: "github.com/ortancasamuray/BacakOS";
     callback baglanti(string);
     callback kapat();
+    property <bool> diller-acik;
 
     background: #00000080;
     TouchArea { }
@@ -220,7 +276,8 @@ export component BacakHakkinda inherits Rectangle {
             if (event.text == Key.Escape || event.text == Key.Return) { root.kapat(); }
             return accept;
         }
-        BacakKart {
+        if root.diller-acik: BacakDilSecici { kapat => { root.diller-acik = false; } }
+        if !root.diller-acik: BacakKart {
             width: min(parent.width - 48px, 520px);
             height: min(self.preferred-height, parent.height - 32px);
             x: (parent.width - self.width) / 2;
@@ -235,9 +292,9 @@ export component BacakHakkinda inherits Rectangle {
                     horizontal-stretch: 1;
                     spacing: 6px;
                     Text { text: root.ad; color: BacakTema.metin; font-size: 26px; font-weight: 700; wrap: word-wrap; }
-                    Text { text: "Sürüm " + root.surum; color: BacakTema.vurgu; font-size: BacakTema.yazi; font-weight: 600; }
+                    Text { text: @tr("Sürüm {}", root.surum); color: BacakTema.vurgu; font-size: BacakTema.yazi; font-weight: 600; }
                     BacakMetin { text: root.aciklama; }
-                    BacakMetin { text: "Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri."; soluk: true; }
+                    BacakMetin { text: @tr("Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri."); soluk: true; }
                     if root.ek != "": BacakMetin { text: root.ek; soluk: true; }
                     BacakBaglanti { metin: root.depo; tiklandi => { root.baglanti("https://" + root.depo); } }
                     BacakBaglanti { metin: "www.anadolupanteri.org.tr"; tiklandi => { root.baglanti("https://www.anadolupanteri.org.tr"); } }
@@ -245,7 +302,9 @@ export component BacakHakkinda inherits Rectangle {
             }
             HorizontalLayout {
                 alignment: center;
-                BacakDugme { metin: "Kapat"; birincil: true; min-width: 160px; tiklandi => { root.kapat(); } }
+                spacing: 12px;
+                if BacakDil.adlar.length > 0: BacakDugme { metin: "Dil / Language: " + BacakDil.etkin; tiklandi => { root.diller-acik = true; } }
+                BacakDugme { metin: @tr("Kapat"); birincil: true; min-width: 160px; tiklandi => { root.kapat(); } }
             }
         }
     }

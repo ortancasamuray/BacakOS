@@ -1,0 +1,7005 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: cs\n"
+
+msgid "Oturum Yöneticisi"
+msgstr "Správce relací"
+
+msgid "Kullanıcı"
+msgstr "Uživatel"
+
+msgid "Parola"
+msgstr "Heslo"
+
+msgid "Oturum"
+msgstr "Relace"
+
+msgid "Giriş yap"
+msgstr "Přihlásit se"
+
+msgid "kullanıcı adı"
+msgstr "uživatelské jméno"
+
+msgid "Gönder"
+msgstr "Odeslat"
+
+msgid "İptal"
+msgstr "Zrušit"
+
+msgid "Kapat"
+msgstr "Zavřít"
+
+msgid "Yeniden başlat"
+msgstr "Restartovat"
+
+msgid "Uyku"
+msgstr "Uspat"
+
+msgid "Hazırda beklet"
+msgstr "Hibernovat"
+
+msgid "Görüntü yöneticisine bağlanılıyor…"
+msgstr "Připojování ke správci zobrazení…"
+
+msgid "Oturum başlatılıyor…"
+msgstr "Spouštění relace…"
+
+msgid "Kimlik doğrulanıyor…"
+msgstr "Ověřování…"
+
+msgid "Ekran klavyesi açık"
+msgstr "Klávesnice na obrazovce zapnuta"
+
+msgid "Boşluk"
+msgstr "Mezerník"
+
+msgid "Sil"
+msgstr "Smazat"
+
+msgid "Bir kullanıcı seçin."
+msgstr "Vyberte uživatele."
+
+msgid "Kimlik doğrulama başarısız."
+msgstr "Přihlášení se nezdařilo."
+
+msgid "Parolanızın süresi dolmuş."
+msgstr "Platnost vašeho hesla vypršela."
+
+msgid "Parola değiştirilemedi; yeniden giriş yapıp tekrar deneyin."
+msgstr "Heslo se nepodařilo změnit; přihlaste se znovu a zkuste to ještě jednou."
+
+msgid "Bu hesap şu anda kullanılamıyor."
+msgstr "Tento účet teď nelze použít."
+
+msgid "Öğrenci Modu"
+msgstr "Žákovský režim"
+
+msgid "PIN ile Giriş"
+msgstr "Přihlásit se PINem"
+
+msgid "QR ile Giriş"
+msgstr "Přihlásit se QR kódem"
+
+msgid "ya da parolayla:"
+msgstr "nebo heslem:"
+
+msgid "Öğretmen"
+msgstr "Učitel"
+
+msgid "Öğrenci"
+msgstr "Žák"
+
+msgid "‹ Geri"
+msgstr "‹ Zpět"
+
+msgid "Parolayla giriş (PIN belirlemek için)"
+msgstr "Přihlásit se heslem (pro nastavení PINu)"
+
+msgid "Bu hesap Bacak Onay'a kayıtlı değil. PIN ile girin ya da oturumda Denetim Merkezi → Bacak Onay ile telefonu kaydedin."
+msgstr "Tento účet není zaregistrován v Bacak Onay. Přihlaste se PINem, nebo telefon zaregistrujte v relaci: Ovládací centrum → Bacak Onay."
+
+msgid "Giriş PIN'inizi girin"
+msgstr "Zadejte přihlašovací PIN"
+
+msgid "Telefondaki Bacak Onay'da \"QR ile giriş\" ile okutun ya da kodu girin"
+msgstr "Naskenujte volbou \"Přihlásit se QR kódem\" v Bacak Onay na telefonu, nebo zadejte kód"
+
+msgid "QR'ın süresi doldu — yenilemek için dokunun"
+msgstr "Platnost QR kódu vypršela — klepnutím obnovíte"
+
+msgid "Şu anki parolanız (yöneticinin verdiği ilk parola)"
+msgstr "Vaše současné heslo (první, od správce)"
+
+msgid "Yeni parola"
+msgstr "Nové heslo"
+
+msgid "Yeni parolayı tekrar girin"
+msgstr "Zadejte nové heslo znovu"
+
+msgid "İlk girişiniz: yöneticinin verdiği parolayı kendi parolanızla değiştirin."
+msgstr "První přihlášení: nahraďte heslo od správce vlastním."
+
+msgid "Parolanızın süresi doldu; yeni bir parola belirleyin."
+msgstr "Platnost vašeho hesla vypršela; nastavte nové."
+
+msgid "Parolalar eşleşmiyor."
+msgstr "Hesla se neshodují."
+
+msgid "Yeni parola eskisiyle aynı olamaz."
+msgstr "Nové heslo nesmí být stejné jako staré."
+
+msgid "Parola girilmedi."
+msgstr "Nebylo zadáno heslo."
+
+msgid "Bu uzunlukta parola kabul edilmiyor."
+msgstr "Heslo této délky není přijato."
+
+msgid "Bu parola daha önce kullanılmış; başka bir parola seçin."
+msgstr "Toto heslo už bylo použito; zvolte jiné."
+
+msgid "Parola değiştirilemedi."
+msgstr "Heslo se nepodařilo změnit."
+
+msgid "Çok fazla yanlış deneme. {} sn bekleyin."
+msgstr "Příliš mnoho chybných pokusů. Počkejte {} s."
+
+msgid "Bu hesap için giriş PIN'i yok. Parolayla girip Masaüstü Ayarları → \"Giriş PIN'i Belirle\" ile belirleyin."
+msgstr "Tento účet nemá přihlašovací PIN. Přihlaste se heslem a nastavte ho: Nastavení plochy → \"Nastavit přihlašovací PIN\"."
+
+msgid "PIN en az {} haneli olmalı. Parolayla girip Masaüstü Ayarları → \"Giriş PIN'ini Değiştir\" ile yenileyin."
+msgstr "PIN musí mít alespoň {} číslic. Přihlaste se heslem a obnovte ho: Nastavení plochy → \"Změnit přihlašovací PIN\"."
+
+msgid "Yanlış PIN. {} sn bekleyin."
+msgstr "Chybný PIN. Počkejte {} s."
+
+msgid "Yanlış PIN."
+msgstr "Chybný PIN."
+
+msgid "{} Kurulum"
+msgstr "Instalace {}"
+
+msgid "sürüm 0.1.0"
+msgstr "verze 0.1.0"
+
+msgid "‹  Geri"
+msgstr "‹  Zpět"
+
+msgid "İleri  ›"
+msgstr "Další  ›"
+
+msgid "Dil ve Klavye"
+msgstr "Jazyk a klávesnice"
+
+msgid "Kurulum ve kurulacak sistem bu ayarları kullanacak. Klavye düzeni dile göre önerilir; isterseniz değiştirin."
+msgstr "Instalátor i nainstalovaný systém použijí tato nastavení. Rozložení klávesnice je navrženo podle jazyka; můžete ho změnit."
+
+msgid "Sistem dili"
+msgstr "Jazyk systému"
+
+msgid "Klavye düzeni"
+msgstr "Rozložení klávesnice"
+
+msgid "Saat Dilimi"
+msgstr "Časové pásmo"
+
+msgid "Sistem saati bu dilime göre ayarlanacak. Listeyi parmağınızla kaydırın ya da arayın."
+msgstr "Systémové hodiny se budou řídit tímto pásmem. Posouvejte seznam prstem, nebo hledejte."
+
+msgid "Ara — örn. Istanbul"
+msgstr "Hledat — např. Istanbul"
+
+msgid "Temizle"
+msgstr "Vymazat"
+
+msgid "Seçili: {}"
+msgstr "Vybráno: {}"
+
+msgid "Boyut"
+msgstr "Velikost"
+
+msgid "Ekle"
+msgstr "Přidat"
+
+msgid "Disk Bölümleme"
+msgstr "Rozdělení disku"
+
+msgid "Var olan bölümlere görev atayın. Yalnızca biçimlendirmeyi açtığınız bölümler silinir."
+msgstr "Přiřaďte úlohy existujícím oddílům. Smažou se jen oddíly označené k formátování."
+
+msgid "Otomatik kurulum seçili diski tamamen siler ve GPT + ESP + ext4 kök düzeni oluşturur."
+msgstr "Automatická instalace smaže celý vybraný disk a vytvoří GPT + ESP + kořen ext4."
+
+msgid "{} — kurulum ortamı, kullanılamaz"
+msgstr "{} — instalační médium, nelze použít"
+
+msgid " — çıkarılabilir"
+msgstr " — vyměnitelný"
+
+msgid "Seçili diskte bölüm yok. Bir disk seçin."
+msgstr "Na vybraném disku nejsou oddíly. Vyberte disk."
+
+msgid "Biçimlendir"
+msgstr "Formátovat"
+
+msgid "Boş alanlar — yeni bölüm oluşturun"
+msgstr "Volné místo — vytvořit nové oddíly"
+
+msgid "Planlanan yeni bölümler"
+msgstr "Plánované nové oddíly"
+
+msgid "Kaldır"
+msgstr "Odebrat"
+
+msgid "Elle bölümleme (ileri düzey)"
+msgstr "Ruční rozdělení (pokročilé)"
+
+msgid "Kullanıcı ve Sistem"
+msgstr "Uživatel a systém"
+
+msgid "Yönetici yetkisi (sudo) bu kullanıcıya verilecek. Alana dokununca ekran klavyesi açılır."
+msgstr "Tento uživatel získá práva správce (sudo). Po klepnutí do pole se otevře klávesnice na obrazovce."
+
+msgid "Kullanıcı adı"
+msgstr "Uživatelské jméno"
+
+msgid "Bilgisayar adı"
+msgstr "Název počítače"
+
+msgid "Çok zayıf"
+msgstr "Velmi slabé"
+
+msgid "Zayıf"
+msgstr "Slabé"
+
+msgid "İyi"
+msgstr "Dobré"
+
+msgid "Güçlü"
+msgstr "Silné"
+
+msgid "Parola (tekrar)"
+msgstr "Heslo (znovu)"
+
+msgid "Parolalar eşleşiyor"
+msgstr "Hesla se shodují"
+
+msgid "Parolalar eşleşmiyor"
+msgstr "Hesla se neshodují"
+
+msgid "Giriş PIN'i (6–8 rakam)"
+msgstr "Přihlašovací PIN (6–8 číslic)"
+
+msgid "Giriş ekranında Öğretmen → PIN ile Giriş"
+msgstr "Na přihlašovací obrazovce Učitel → Přihlásit se PINem"
+
+msgid "PIN (tekrar)"
+msgstr "PIN (znovu)"
+
+msgid "PIN'ler eşleşiyor"
+msgstr "PINy se shodují"
+
+msgid "PIN'ler eşleşmiyor"
+msgstr "PINy se neshodují"
+
+msgid "root parolası kullanıcı parolasıyla aynı olsun"
+msgstr "heslo root stejné jako heslo uživatele"
+
+msgid "Kurulum Tamamlandı"
+msgstr "Instalace dokončena"
+
+msgid "Kurulum Başarısız"
+msgstr "Instalace se nezdařila"
+
+msgid "Kuruluyor…"
+msgstr "Instaluje se…"
+
+msgid "Özet"
+msgstr "Souhrn"
+
+msgid "Kurulum ortamını çıkarıp yeniden başlatabilirsiniz."
+msgstr "Můžete vyjmout instalační médium a restartovat."
+
+msgid "Başlamadan önce seçimlerinizi gözden geçirin. Bu işlem geri alınamaz."
+msgstr "Před začátkem zkontrolujte své volby. Tuto akci nelze vrátit."
+
+msgid "İlk açılışta bir adım kaldı (Secure Boot)"
+msgstr "Při prvním spuštění zbývá jeden krok (Secure Boot)"
+
+msgid "Dokunmatik sürücünün yüklenebilmesi için bu makinenin anahtarı onaylanmalı. Klavye gerekir.\n1. Yeniden başlatınca gelen mavi ekranda 10 saniye içinde bir tuşa basın.\n2. \"Enroll MOK\" → \"Continue\" → \"Yes\" seçin, yandaki kodu yazın, sonra \"Reboot\".\nEkran geçilirse kayıt sonradan istenebilir: sudo mokutil --import /var/lib/dkms/mok.pub"
+msgstr "Aby se načetl ovladač dotyku, musí být schválen klíč tohoto počítače. Je potřeba klávesnice.\n1. Po restartu stiskněte na modré obrazovce do 10 sekund libovolnou klávesu.\n2. Zvolte \"Enroll MOK\" → \"Continue\" → \"Yes\", zadejte kód uvedený vedle a pak \"Reboot\".\nPokud obrazovku propásnete, lze o ni požádat později: sudo mokutil --import /var/lib/dkms/mok.pub"
+
+msgid "Kod"
+msgstr "Kód"
+
+msgid "Kurulum yarıda kesilirse disk kullanılamaz durumda kalır."
+msgstr "Přeruší-li se instalace, disk zůstane nepoužitelný."
+
+msgid "Yeniden Dene"
+msgstr "Zkusit znovu"
+
+msgid "Kurulumu Başlat"
+msgstr "Spustit instalaci"
+
+msgid "Devam et"
+msgstr "Pokračovat"
+
+msgid "Evet, iptal et"
+msgstr "Ano, zrušit"
+
+msgid "Yeniden Başlat"
+msgstr "Restartovat"
+
+msgid "Gizle"
+msgstr "Skrýt"
+
+msgid "Göster"
+msgstr "Zobrazit"
+
+msgid "Bölümleme"
+msgstr "Rozdělení"
+
+msgid "Kurulum"
+msgstr "Instalace"
+
+msgid "Dil: {}"
+msgstr "Jazyk: {}"
+
+msgid "Klavye: {}"
+msgstr "Klávesnice: {}"
+
+msgid "Saat dilimi: {}"
+msgstr "Časové pásmo: {}"
+
+msgid "Bilgisayar adı: {}"
+msgstr "Název počítače: {}"
+
+msgid "Kullanıcı: {}"
+msgstr "Uživatel: {}"
+
+msgid "Önyükleme: {}"
+msgstr "Zavádění: {}"
+
+msgid "BIOS (eski)"
+msgstr "BIOS (starší)"
+
+msgid "⚠ Yukarıda biçimlendirilecek olarak işaretlenen bölümlerdeki TÜM veriler silinecek."
+msgstr "⚠ VŠECHNA data na oddílech označených výše k formátování budou smazána."
+
+msgid "İptal ediliyor…"
+msgstr "Ruší se…"
+
+msgid "Kurulum başarısız: {}"
+msgstr "Instalace se nezdařila: {}"
+
+msgid "Boş alan — {}"
+msgstr "Volné místo — {}"
+
+msgid "{} — {} (boş alanda #{})"
+msgstr "{} — {} (ve volném místě č. {})"
+
+msgid "Hedef disk: {}"
+msgstr "Cílový disk: {}"
+
+msgid "Düzen: otomatik (disk tamamen silinecek)"
+msgstr "Rozvržení: automatické (celý disk bude smazán)"
+
+msgid "kalan alan"
+msgstr "zbývající místo"
+
+msgid "Düzen: elle (yalnızca seçilen bölümler değişecek)"
+msgstr "Rozvržení: ruční (změní se jen vybrané oddíly)"
+
+msgid "biçimlendirilecek → {}"
+msgstr "naformátuje se → {}"
+
+msgid "korunacak"
+msgstr "zachová se"
+
+msgid "silinecek"
+msgstr "smaže se"
+
+msgid "yeni bölüm → {}"
+msgstr "nový oddíl → {}"
+
+msgid "Kullanma"
+msgstr "Nepoužívat"
+
+msgid "Kök dizin (/)"
+msgstr "Kořen (/)"
+
+msgid "Takas"
+msgstr "Odkládací oddíl"
+
+msgid "kurulum kullanıcı tarafından iptal edildi"
+msgstr "instalaci zrušil uživatel"
+
+msgid "`{}` başlatılamadı"
+msgstr "`{}` nelze spustit"
+
+msgid "alt sürecin çıktısı okunamadı"
+msgstr "výstup podprocesu nelze přečíst"
+
+msgid "alt süreç beklenemedi"
+msgstr "na podproces nelze čekat"
+
+msgid "stderr thread paniği"
+msgstr "selhání vlákna stderr"
+
+msgid "`{}` başarısız oldu ({}):\n{}"
+msgstr "`{}` selhalo ({}):\n{}"
+
+msgid "`{}` başarısız oldu ({}): {}"
+msgstr "`{}` selhalo ({}): {}"
+
+msgid "çıktı geçerli UTF-8 değil"
+msgstr "výstup není platné UTF-8"
+
+msgid "`{}` girdisine yazılamadı"
+msgstr "na vstup `{}` nelze zapisovat"
+
+msgid "biçimlendirilmemiş"
+msgstr "nenaformátováno"
+
+msgid "lsblk çalıştırılamadı — util-linux kurulu mu?"
+msgstr "lsblk nelze spustit — je nainstalován util-linux?"
+
+msgid "lsblk çıktısı ayrıştırılamadı"
+msgstr "výstup lsblk nelze zpracovat"
+
+msgid "Bilinmeyen aygıt"
+msgstr "Neznámé zařízení"
+
+msgid "sfdisk çıktısı ayrıştırılamadı"
+msgstr "výstup sfdisk nelze zpracovat"
+
+msgid "Disk bölümleniyor…"
+msgstr "Rozděluje se disk…"
+
+msgid "Dosya sistemleri oluşturuluyor…"
+msgstr "Vytvářejí se systémy souborů…"
+
+msgid "Hedef bağlanıyor…"
+msgstr "Připojuje se cíl…"
+
+msgid "Taban sistem kuruluyor…"
+msgstr "Instaluje se základní systém…"
+
+msgid "Sistem yapılandırılıyor…"
+msgstr "Nastavuje se systém…"
+
+msgid "Çekirdek modülleri imzalanıyor…"
+msgstr "Podepisují se moduly jádra…"
+
+msgid "Kullanıcı oluşturuluyor…"
+msgstr "Vytváří se uživatel…"
+
+msgid "Önyükleyici kuruluyor…"
+msgstr "Instaluje se zavaděč…"
+
+msgid "Temizleniyor…"
+msgstr "Uklízí se…"
+
+msgid "aşama başarısız: {}"
+msgstr "krok selhal: {}"
+
+msgid "{} altında squashfs bulunamadı — canlı ortamdan mı çalıştırılıyor?"
+msgstr "v {} nebyl nalezen squashfs — běží program z live systému?"
+
+msgid "Arch tabanlı sistem: modül imzalama yok (Secure Boot kapalı olmalı)."
+msgstr "Systém založený na Archi: moduly se nepodepisují (Secure Boot musí být vypnutý)."
+
+msgid "dkms yok: imzalanacak modül yok."
+msgstr "chybí dkms: není co podepisovat."
+
+msgid "kalıptan gelen {} silindi"
+msgstr "{} z obrazu smazáno"
+
+msgid "dkms status okunamadı"
+msgstr "stav dkms nelze přečíst"
+
+msgid "Kurulu DKMS modülü yok."
+msgstr "Nejsou nainstalovány žádné moduly DKMS."
+
+msgid "dkms yeni imzalama anahtarı üretmedi ({} yok)"
+msgstr "dkms nevytvořil nový podpisový klíč (chybí {})"
+
+msgid "Modüller bu makineye özel anahtarla imzalandı."
+msgstr "Moduly byly podepsány klíčem vytvořeným pro tento počítač."
+
+msgid "Secure Boot: anahtar MOK kaydı için sıraya alındı."
+msgstr "Secure Boot: klíč čeká na registraci MOK."
+
+msgid "UYARI: MOK kaydı istenemedi ({}). Kurulumdan sonra: sudo mokutil --import {}"
+msgstr "VAROVÁNÍ: o registraci MOK nelze požádat ({}). Po instalaci: sudo mokutil --import {}"
+
+msgid "Elle bölümleme: bölüm tablosu korunuyor."
+msgstr "Ruční rozdělení: tabulka oddílů zůstává zachována."
+
+msgid "{}: {} hazır"
+msgstr "{}: {} připraveno"
+
+msgid "kök bölüm planda yok"
+msgstr "v plánu chybí kořenový oddíl"
+
+msgid "Canlı ortam ayarları temizlendi."
+msgstr "Nastavení live systému odstraněna."
+
+msgid "canlı ortam kullanıcısı siliniyor: {}"
+msgstr "maže se live uživatel: {}"
+
+msgid "pacman anahtarlığı oluşturuluyor…"
+msgstr "vytváří se klíčenka pacmanu…"
+
+msgid "{} okunamadı"
+msgstr "{} nelze přečíst"
+
+msgid "{} yazılamadı"
+msgstr "{} nelze zapsat"
+
+msgid "kalıpta çekirdek yok ({}/*/vmlinuz)"
+msgstr "v obrazu není jádro ({}/*/vmlinuz)"
+
+msgid "/etc/passwd okunamadı"
+msgstr "/etc/passwd nelze přečíst"
+
+msgid "{} /etc/passwd içinde yok"
+msgstr "{} není v /etc/passwd"
+
+msgid "{} oluşturulamadı"
+msgstr "{} nelze vytvořit"
+
+msgid "{} için UUID okunamadı"
+msgstr "UUID pro {} nelze přečíst"
+
+msgid "{} okunamadı — tzdata kurulu mu?"
+msgstr "{} nelze přečíst — je nainstalována tzdata?"
+
+msgid "EFI Sistem Bölümü"
+msgstr "Systémový oddíl EFI"
+
+msgid "BIOS önyükleme bölümü"
+msgstr "Zaváděcí oddíl BIOS"
+
+msgid "Takas alanı"
+msgstr "Odkládací prostor"
+
+msgid "biçimlendirilmez"
+msgstr "neformátuje se"
+
+msgid "{} kurulum için uygun değil (en az {} gerekli)"
+msgstr "{} se nehodí k instalaci (potřeba alespoň {})"
+
+msgid "BacakOS Kur"
+msgstr "Instalátor BacakOS"
+
+msgid "Sistem Yükleyici"
+msgstr "Instalátor systému"
+
+msgid "BacakOS'u sabit diske kurar"
+msgstr "Nainstaluje BacakOS na pevný disk"
+
+msgid "Vazgeç"
+msgstr "Zrušit"
+
+msgid "Sürüm {}"
+msgstr "Verze {}"
+
+msgid "Telefonla iki adımlı giriş ayarı."
+msgstr "Dvoufázové přihlášení s telefonem."
+
+msgid "Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri."
+msgstr "Svobodný software: GNU GPL 3.0 nebo novější."
+
+msgid "Hakkında"
+msgstr "O aplikaci"
+
+msgid "İki adımlı giriş: giriş ekranında paroladan sonra telefonunuzdaki Bacak Onay uygulamasının ürettiği 6 haneli kod da sorulur. Parolanız ele geçse bile telefonunuz olmadan oturum açılamaz."
+msgstr "Dvoufázové přihlášení: po hesle se přihlašovací obrazovka zeptá i na šestimístný kód z aplikace Bacak Onay v telefonu. I když vám heslo ukradnou, bez telefonu se nikdo nepřihlásí."
+
+msgid "Ayarı görmek ve değiştirmek için yönetici parolanızı girin:"
+msgstr "Chcete-li nastavení vidět a změnit, zadejte heslo správce:"
+
+msgid "Devam"
+msgstr "Pokračovat"
+
+msgid "Telefonu eşle"
+msgstr "Spárovat telefon"
+
+msgid "1. Telefonda Bacak Onay'ı açın, + → QR tara ile soldaki kodu okutun."
+msgstr "1. Otevřete v telefonu Bacak Onay a naskenujte kód vlevo: + → Skenovat QR."
+
+msgid "2. Uygulamada beliren kodu yazın:"
+msgstr "2. Zadejte kód zobrazený v aplikaci:"
+
+msgid "Onayla"
+msgstr "Potvrdit"
+
+msgid "Denetleniyor…"
+msgstr "Kontroluje se…"
+
+msgid "İki adımlı giriş AÇIK"
+msgstr "Dvoufázové přihlášení je ZAPNUTO"
+
+msgid "Girişte paroladan sonra telefondaki kod sorulur. Yeni bir telefona geçtiyseniz yeniden eşleyin; eski telefondaki kayıt geçersiz olur."
+msgstr "Po hesle se vyžaduje kód z telefonu. Máte-li nový telefon, spárujte ho znovu; záznam ve starém přestane platit."
+
+msgid "Yeni telefonla yeniden eşle"
+msgstr "Spárovat nový telefon"
+
+msgid "İki adımlı girişi kapat"
+msgstr "Vypnout dvoufázové přihlášení"
+
+msgid "İki adımlı giriş KAPALI"
+msgstr "Dvoufázové přihlášení je VYPNUTO"
+
+msgid "Açmak için telefona Bacak Onay uygulamasını kurun, uygulamada kasayı oluşturun (telefonda ekran kilidi olmalı) ve aşağıdaki düğmeye basın."
+msgstr "Chcete-li ho zapnout, nainstalujte do telefonu aplikaci Bacak Onay, vytvořte v ní trezor (telefon musí mít zámek obrazovky) a stiskněte tlačítko níže."
+
+msgid "Telefonu eşle ve aç"
+msgstr "Spárovat telefon a zapnout"
+
+msgid "Başlatılamadı: {}"
+msgstr "Nelze spustit: {}"
+
+msgid "QR hazırlanıyor…"
+msgstr "Připravuje se QR kód…"
+
+msgid "QR oluşturulamadı (zaman aşımı). Yeniden deneyin."
+msgstr "QR kód se nepodařilo vytvořit (vypršel čas). Zkuste to znovu."
+
+msgid "Kod tutmadı ({}). Telefonun saati otomatik mi? Yeni kodu yazın."
+msgstr "Kód nesouhlasí ({}). Nastavuje se čas telefonu automaticky? Zadejte nový kód."
+
+msgid "✓ Etkin. Bir sonraki girişte paroladan sonra Bacak Onay kodu sorulacak."
+msgstr "✓ Zapnuto. Při dalším přihlášení bude po hesle vyžadován kód Bacak Onay."
+
+msgid "Vazgeçildi; hiçbir şey değişmedi."
+msgstr "Zrušeno; nic se nezměnilo."
+
+msgid "3 hatalı deneme; hiçbir şey değişmedi. Yeniden deneyebilirsiniz."
+msgstr "3 chybné pokusy; nic se nezměnilo. Můžete to zkusit znovu."
+
+msgid "Bu hesapta iki adımlı giriş zaten açık."
+msgstr "Pro tento účet je dvoufázové přihlášení už zapnuto."
+
+msgid "QR oluşturulamadı."
+msgstr "QR kód se nepodařilo vytvořit."
+
+msgid "Emin misiniz? Kapatmak için yeniden dokunun"
+msgstr "Opravdu? Klepněte znovu pro vypnutí"
+
+msgid "İki adımlı giriş kapatıldı. Telefondaki kaydı da silebilirsiniz."
+msgstr "Dvoufázové přihlášení je vypnuto. Můžete smazat i záznam v telefonu."
+
+msgid "İşlem yapılamadı: {}"
+msgstr "Nepodařilo se: {}"
+
+msgid "Parola yanlış ya da bu hesap yönetici (sudo) yetkisine sahip değil."
+msgstr "Heslo je chybné, nebo tento účet nemá práva správce (sudo)."
+
+msgid "G/Ç hatası: {}"
+msgstr "Chyba V/V: {}"
+
+msgid "güvensiz kayıt: {}"
+msgstr "nezabezpečený záznam: {}"
+
+msgid "bozuk kayıt: {}"
+msgstr "poškozený záznam: {}"
+
+msgid "geçersiz kullanıcı adı"
+msgstr "neplatné uživatelské jméno"
+
+msgid "{} izinleri {} (grup/diğerleri erişememeli)"
+msgstr "{}: oprávnění {} (skupina a ostatní nesmějí mít přístup)"
+
+msgid "{} dizin değil"
+msgstr "{} není adresář"
+
+msgid "{} sembolik bağlantı"
+msgstr "{} je symbolický odkaz"
+
+msgid "{} normal dosya değil"
+msgstr "{} není běžný soubor"
+
+msgid "anahtar=değer bekleniyordu"
+msgstr "očekáváno klíč=hodnota"
+
+msgid "secret base32 değil"
+msgstr "secret není base32"
+
+msgid "secret 80 bitten kısa"
+msgstr "secret je kratší než 80 bitů"
+
+msgid "digits 6/8, period 15–300 olmalı"
+msgstr "digits musí být 6/8, period 15–300"
+
+msgid "kullanıcı belirtin (ör. `sudo bacakonay kur ayse`)"
+msgstr "uveďte uživatele (např. `sudo bacakonay kur ayse`)"
+
+msgid "geçersiz kullanıcı adı: {}"
+msgstr "neplatné uživatelské jméno: {}"
+
+msgid "sistemde böyle bir kullanıcı yok: {}"
+msgstr "takový uživatel v systému není: {}"
+
+msgid "geçersiz hane sayısı: {}"
+msgstr "neplatný počet číslic: {}"
+
+msgid "hane sayısı 6 ya da 8 olmalı"
+msgstr "počet číslic musí být 6 nebo 8"
+
+msgid "{} zaten kayıtlı. Yeni anahtar eski telefon kaydını geçersiz kılar; emin iseniz `--zorla` ekleyin."
+msgstr "{} už je zaregistrován. Nový klíč zneplatní záznam ve starém telefonu; jste-li si jisti, přidejte `--zorla`."
+
+msgid "kod onayı için etkileşimli terminal gerekli"
+msgstr "k potvrzení kódu je potřeba interaktivní terminál"
+
+msgid "iptal edildi; hiçbir şey değiştirilmedi"
+msgstr "zrušeno; nic se nezměnilo"
+
+msgid "3 hatalı deneme; hiçbir şey değiştirilmedi"
+msgstr "3 chybné pokusy; nic se nezměnilo"
+
+msgid "arayüz kipi yalnız `sudo` ile çalışır"
+msgstr "režim rozhraní funguje jen se `sudo`"
+
+msgid "{} kayıtlı değil"
+msgstr "{} není zaregistrován"
+
+msgid "kod geçersiz (saat kayması ya da yanlış kayıt?)"
+msgstr "neplatný kód (posunuté hodiny, nebo jiný záznam?)"
+
+msgid "İki adımlı giriş"
+msgstr "Dvoufázové přihlášení"
+
+msgid "Giriş ekranında telefondaki kodu da soran iki adımlı doğrulamayı açın veya kapatın"
+msgstr "Zapněte nebo vypněte dvoufázové ověření, které při přihlášení vyžaduje i kód z telefonu"
+
+msgid "Dokunmatik tahtalar için, sayfanın üzerine yazılıp çizilebilen web tarayıcısı."
+msgstr "Webový prohlížeč pro dotykové tabule, ve kterém lze psát a kreslit přes stránku."
+
+msgid "Hazırlanıyor…"
+msgstr "Připravuje se…"
+
+msgid "Aç"
+msgstr "Otevřít"
+
+msgid "Klasörü aç"
+msgstr "Otevřít složku"
+
+msgid "İptal edildi"
+msgstr "Zrušeno"
+
+msgid "İndirilemedi: {}"
+msgstr "Nelze stáhnout: {}"
+
+msgid "İndirildi · {}"
+msgstr "Staženo · {}"
+
+msgid "Bağlantıyı kopyala"
+msgstr "Kopírovat odkaz"
+
+msgid "Yeni sekmede aç"
+msgstr "Otevřít na nové kartě"
+
+msgid "Kopyala"
+msgstr "Kopírovat"
+
+msgid "Yapıştır"
+msgstr "Vložit"
+
+msgid "Tümünü seç"
+msgstr "Vybrat vše"
+
+msgid "Bağlantı panoya kopyalandı"
+msgstr "Odkaz zkopírován do schránky"
+
+msgid "Panoya kopyalandı"
+msgstr "Zkopírováno do schránky"
+
+msgid "Yeni sekme"
+msgstr "Nová karta"
+
+msgid "Geri"
+msgstr "Zpět"
+
+msgid "İleri"
+msgstr "Vpřed"
+
+msgid "Yenile"
+msgstr "Obnovit"
+
+msgid "Ana sayfa"
+msgstr "Domovská stránka"
+
+msgid "Adres yazın ya da arayın"
+msgstr "Zadejte adresu nebo hledejte"
+
+msgid "Çiz"
+msgstr "Kreslit"
+
+msgid "Sayfanın üzerine yaz ve çiz"
+msgstr "Psát a kreslit přes stránku"
+
+msgid "Sayfanın adresini kopyala"
+msgstr "Kopírovat adresu stránky"
+
+msgid "Rüzgar hakkında"
+msgstr "O aplikaci Rüzgar"
+
+msgid "Adres panoya kopyalandı"
+msgstr "Adresa zkopírována do schránky"
+
+msgid "Sekmeyi kapat"
+msgstr "Zavřít kartu"
+
+msgid "Kalem"
+msgstr "Pero"
+
+msgid "Fosforlu"
+msgstr "Zvýrazňovač"
+
+msgid "Silgi"
+msgstr "Guma"
+
+msgid "İnce"
+msgstr "Tenké"
+
+msgid "Orta"
+msgstr "Střední"
+
+msgid "Kalın"
+msgstr "Tučné"
+
+msgid "Geri al"
+msgstr "Zpět"
+
+msgid "Bitir"
+msgstr "Dokončit"
+
+msgid "Web Tarayıcısı"
+msgstr "Webový prohlížeč"
+
+msgid "Sekmeli, üzerine yazılıp çizilebilen web tarayıcısı"
+msgstr "Webový prohlížeč s kartami, ve kterém lze psát a kreslit"
+
+msgid "Bacak Belge Görüntüleyici"
+msgstr "Prohlížeč dokumentů Bacak"
+
+msgid "Yükleniyor…"
+msgstr "Načítá se…"
+
+msgid "Bu belge parolayla korunuyor."
+msgstr "Tento dokument je chráněn heslem."
+
+msgid "Belge parolası"
+msgstr "Heslo dokumentu"
+
+msgid "Dosya yöneticisini aç"
+msgstr "Otevřít správce souborů"
+
+msgid "Genişliğe sığdır"
+msgstr "Přizpůsobit šířce"
+
+msgid "Sayfaya sığdır"
+msgstr "Přizpůsobit stránce"
+
+msgid "Notları sil"
+msgstr "Smazat poznámky"
+
+msgid "Açık"
+msgstr "Světlý"
+
+msgid "Koyu"
+msgstr "Tmavý"
+
+msgid "PDF, EPUB ve resim görüntüleyici."
+msgstr "Prohlížeč PDF, EPUB a obrázků."
+
+msgid "Açık belge yok. PDF, EPUB ya da resim dosyasını dosya yöneticisinde açın."
+msgstr "Není otevřen žádný dokument. Otevřete PDF, EPUB nebo obrázek ve správci souborů."
+
+msgid "Bu dosya türü açılamıyor: {}"
+msgstr "Tento typ souboru nelze otevřít: {}"
+
+msgid "beklenmeyen renk biçimi"
+msgstr "neočekávaný formát barev"
+
+msgid "dosya yolu UTF-8 değil"
+msgstr "cesta k souboru není v UTF-8"
+
+msgid "PDF açılamadı: dosya bozuk ya da PDF değil.\n\n({})"
+msgstr "PDF nelze otevřít: soubor je poškozený, nebo to není PDF.\n\n({})"
+
+msgid "Sayfa {} gösterilemedi: {}"
+msgstr "Stránku {} nelze zobrazit: {}"
+
+msgid "PDF okunamadı: {}"
+msgstr "PDF nelze přečíst: {}"
+
+msgid "Belgede gösterilecek sayfa yok."
+msgstr "Dokument nemá žádné stránky k zobrazení."
+
+msgid "Parola yanlış."
+msgstr "Chybné heslo."
+
+msgid "Resim açılamadı: {}   {}/{}"
+msgstr "Obrázek nelze otevřít: {}   {}/{}"
+
+msgid "EPUB açılamadı: dosya bozuk ya da EPUB değil.\n\n({})"
+msgstr "EPUB nelze otevřít: soubor je poškozený, nebo to není EPUB.\n\n({})"
+
+msgid "Kitapta okunacak bölüm yok."
+msgstr "Kniha nemá žádné kapitoly ke čtení."
+
+msgid "(Bu bölüm okunamadı.)"
+msgstr "(Tuto kapitolu nelze přečíst.)"
+
+msgid "Bölüm {}/{}"
+msgstr "Kapitola {}/{}"
+
+msgid "Genişlik"
+msgstr "Šířka"
+
+msgid "Katalog yükleniyor…"
+msgstr "Načítá se katalog…"
+
+msgid "Sırada"
+msgstr "Ve frontě"
+
+msgid "Güncelle"
+msgstr "Aktualizovat"
+
+msgid "Kurulu"
+msgstr "Nainstalováno"
+
+msgid "Kur"
+msgstr "Nainstalovat"
+
+msgid "Güncelleme var"
+msgstr "Je dostupná aktualizace"
+
+msgid "Uygulama bilgileri henüz indirilmemiş. Paket listesini yenileyin; şimdilik paketler adlarıyla listeleniyor."
+msgstr "Informace o aplikacích ještě nebyly staženy. Obnovte seznam balíčků; zatím jsou balíčky uvedeny podle názvů."
+
+msgid "Uygulama bilgileri (AppStream) bulunamadı. Şimdilik paketler adlarıyla listeleniyor."
+msgstr "Informace o aplikacích (AppStream) nenalezeny. Balíčky jsou zatím uvedeny podle názvů."
+
+msgid "Bekleyin…"
+msgstr "Počkejte…"
+
+msgid "GÜNÜN UYGULAMASI"
+msgstr "APLIKACE DNE"
+
+msgid "Gösterilecek uygulama yok."
+msgstr "Žádné aplikace k zobrazení."
+
+msgid "{} uygulama"
+msgstr "Aplikace: {}"
+
+msgid "Uygulama ya da paket ara"
+msgstr "Hledat aplikaci nebo balíček"
+
+msgid "Tümü"
+msgstr "Vše"
+
+msgid "Tüm paketler"
+msgstr "Všechny balíčky"
+
+msgid "{} — sırada"
+msgstr "{} — ve frontě"
+
+msgid "Güncellemeler"
+msgstr "Aktualizace"
+
+msgid "Kuyruk"
+msgstr "Fronta"
+
+msgid "Geçmiş"
+msgstr "Historie"
+
+msgid "Güncellemeler aranıyor…"
+msgstr "Hledají se aktualizace…"
+
+msgid "Sisteminiz güncel"
+msgstr "Systém je aktuální"
+
+msgid "{} güncelleme hazır"
+msgstr "Připravené aktualizace: {}"
+
+msgid "Güncelleniyor…"
+msgstr "Aktualizuje se…"
+
+msgid "Tümünü Güncelle"
+msgstr "Aktualizovat vše"
+
+msgid "{} kurulu uygulama"
+msgstr "Nainstalované aplikace: {}"
+
+msgid ".deb dosyası kur"
+msgstr "Nainstalovat soubor .deb"
+
+msgid "Kuyrukta iş yok."
+msgstr "Fronta je prázdná."
+
+msgid "Henüz işlem yapılmadı."
+msgstr "Zatím nebylo nic provedeno."
+
+msgid "Kaynak:"
+msgstr "Zdroj:"
+
+msgid "Kaynak"
+msgstr "Zdroj"
+
+msgid "Sürüm"
+msgstr "Verze"
+
+msgid "Sırada bekliyor"
+msgstr "Čeká ve frontě"
+
+msgid "Kurulu paket"
+msgstr "Nainstalovaný balíček"
+
+msgid "Kurulum özeti"
+msgstr "Souhrn instalace"
+
+msgid "Bağımlılıklar hesaplanıyor…"
+msgstr "Počítají se závislosti…"
+
+msgid "Ek paketleri gizle"
+msgstr "Skrýt další balíčky"
+
+msgid "Ek paketleri göster"
+msgstr "Zobrazit další balíčky"
+
+msgid "İzinler ve erişim"
+msgstr "Oprávnění a přístup"
+
+msgid "Paket: {}"
+msgstr "Balíček: {}"
+
+msgid "Lisans: {}"
+msgstr "Licence: {}"
+
+msgid ".deb dosyası seç"
+msgstr "Vyberte soubor .deb"
+
+msgid "İndirilenler ve ev dizininde .deb dosyası bulunamadı.\nDosya yöneticisinden bir .deb dosyasını Küme ile de açabilirsiniz."
+msgstr "Ve Stažených ani v domovské složce není žádný soubor .deb.\nSoubor .deb můžete v Küme otevřít i ze správce souborů."
+
+msgid "Keşfet"
+msgstr "Objevovat"
+
+msgid "Kategoriler"
+msgstr "Kategorie"
+
+msgid "Ara"
+msgstr "Hledat"
+
+msgid "Kitaplık"
+msgstr "Knihovna"
+
+msgid "Dokunmatik uygulama mağazası ve paket yöneticisi (APT, Flatpak, .deb)."
+msgstr "Dotykový obchod s aplikacemi a správce balíčků (APT, Flatpak, .deb)."
+
+msgid "apt-get çalıştırılamadı: {}"
+msgstr "apt-get nelze spustit: {}"
+
+msgid "Başka bir paket işlemi sürüyor (dpkg kilitli). Bitince yeniden deneyin."
+msgstr "Probíhá jiná operace s balíčky (dpkg je uzamčen). Zkuste to po jejím skončení."
+
+msgid "Paket depoda bulunamadı. Paket listesini yenileyip yeniden deneyin."
+msgstr "Balíček nebyl v repozitáři nalezen. Obnovte seznam balíčků a zkuste to znovu."
+
+msgid "Bağımlılıklar karşılanamıyor.{}"
+msgstr "Závislosti nelze splnit.{}"
+
+msgid "Diskte yeterli boş yer yok."
+msgstr "Na disku není dost volného místa."
+
+msgid "Paketler indirilemedi: ağ bağlantısını denetleyin."
+msgstr "Balíčky nelze stáhnout: zkontrolujte připojení k síti."
+
+msgid "Önceki bir kurulum yarım kalmış. Önce onarım gerekiyor (dpkg --configure -a)."
+msgstr "Předchozí instalace byla přerušena. Nejdřív je třeba ji opravit (dpkg --configure -a)."
+
+msgid "Dosya geçerli bir .deb paketi değil."
+msgstr "Soubor není platný balíček .deb."
+
+msgid "Bu işlem temel sistem paketlerini kaldırırdı; engellendi."
+msgstr "Tím by se odebraly základní balíčky systému; zablokováno."
+
+msgid "Bilinmeyen hata"
+msgstr "Neznámá chyba"
+
+msgid "Dikkat: "
+msgstr "Pozor: "
+
+msgid "flatpak çalıştırılamadı: {}"
+msgstr "flatpak nelze spustit: {}"
+
+msgid "flatpak hata verdi"
+msgstr "flatpak ohlásil chybu"
+
+msgid "uygulama meta verisi bulunamadı"
+msgstr "metadata aplikace nenalezena"
+
+msgid "{}sistem hizmetiyle konuşur: {}"
+msgstr "{}komunikuje se systémovou službou: {}"
+
+msgid " (salt okunur)"
+msgstr " (jen pro čtení)"
+
+msgid "Ağ erişimi"
+msgstr "Přístup k síti"
+
+msgid "Paylaşım: {}"
+msgstr "Sdílení: {}"
+
+msgid "X11 ekranı (diğer pencereleri görebilir)"
+msgstr "Obrazovka X11 (vidí ostatní okna)"
+
+msgid "Ses (hoparlör ve mikrofon)"
+msgstr "Zvuk (reproduktor a mikrofon)"
+
+msgid "Yazıcılar"
+msgstr "Tiskárny"
+
+msgid "SSH anahtarları"
+msgstr "Klíče SSH"
+
+msgid "GPG anahtarları"
+msgstr "Klíče GPG"
+
+msgid "Akıllı kart okuyucular"
+msgstr "Čtečky čipových karet"
+
+msgid "{}oturum veri yoluna (D-Bus) tam erişim; korumalı alanın dışına çıkabilir"
+msgstr "{}plný přístup ke sběrnici relace (D-Bus); může opustit sandbox"
+
+msgid "{}sistem veri yoluna (D-Bus) tam erişim"
+msgstr "{}plný přístup k systémové sběrnici (D-Bus)"
+
+msgid "Tüm aygıtlar (kamera, USB…)"
+msgstr "Všechna zařízení (kamera, USB…)"
+
+msgid "Ekran kartı hızlandırması"
+msgstr "Grafická akcelerace"
+
+msgid "Sanallaştırma"
+msgstr "Virtualizace"
+
+msgid "Giriş aygıtları (klavye, fare…)"
+msgstr "Vstupní zařízení (klávesnice, myš…)"
+
+msgid "USB aygıtları"
+msgstr "Zařízení USB"
+
+msgid "Aygıt: {}"
+msgstr "Zařízení: {}"
+
+msgid "{}geliştirici kipi: diğer süreçleri izleyebilir"
+msgstr "{}režim pro vývojáře: může sledovat ostatní procesy"
+
+msgid "Özellik: {}"
+msgstr "Funkce: {}"
+
+msgid "Diğer izin: {}={}"
+msgstr "Další oprávnění: {}={}"
+
+msgid "{} klasörü{}"
+msgstr "složka {}{}"
+
+msgid "Tüm dosyalar (salt okunur)"
+msgstr "Všechny soubory (jen pro čtení)"
+
+msgid "{}tüm dosyalara yazabilir; korumalı alanın dışına çıkabilir"
+msgstr "{}může zapisovat do všech souborů; může opustit sandbox"
+
+msgid "Ev dizinindeki tüm dosyalar (salt okunur)"
+msgstr "Všechny soubory v domovské složce (jen pro čtení)"
+
+msgid "{}ev dizinindeki tüm dosyalara yazabilir (başlangıç betikleri dahil)"
+msgstr "{}může zapisovat do všech souborů v domovské složce (včetně spouštěcích skriptů)"
+
+msgid "Sistem programları (/usr){}"
+msgstr "Systémové programy (/usr){}"
+
+msgid "Sistem ayarları (/etc){}"
+msgstr "Systémová nastavení (/etc){}"
+
+msgid "İndirilenler"
+msgstr "Stažené"
+
+msgid "Belgeler"
+msgstr "Dokumenty"
+
+msgid "Resimler"
+msgstr "Obrázky"
+
+msgid "Müzik"
+msgstr "Hudba"
+
+msgid "Videolar"
+msgstr "Videa"
+
+msgid "Masaüstü"
+msgstr "Plocha"
+
+msgid "Ortak"
+msgstr "Veřejné"
+
+msgid "Şablonlar"
+msgstr "Šablony"
+
+msgid "Takılı diskler{}"
+msgstr "Připojené disky{}"
+
+msgid "Ekran ve ses yakalama (PipeWire)"
+msgstr "Záznam obrazovky a zvuku (PipeWire)"
+
+msgid "Dosyaları okuyabilir: {}"
+msgstr "Může číst soubory: {}"
+
+msgid "{}dosyalara yazabilir: {}"
+msgstr "{}může zapisovat do souborů: {}"
+
+msgid "{}korumalı alanın dışında komut çalıştırabilir"
+msgstr "{}může spouštět příkazy mimo sandbox"
+
+msgid "{}oturum hizmetiyle konuşur: {}"
+msgstr "{}komunikuje se službou relace: {}"
+
+msgid "D-Bus hizmeti sunar: {}"
+msgstr "Poskytuje službu D-Bus: {}"
+
+msgid "Başka bir uygulamayla konuşur: {}"
+msgstr "Komunikuje s jinou aplikací: {}"
+
+msgid "Oca"
+msgstr "led"
+
+msgid "Şub"
+msgstr "úno"
+
+msgid "Mar"
+msgstr "bře"
+
+msgid "Nis"
+msgstr "dub"
+
+msgid "May"
+msgstr "kvě"
+
+msgid "Haz"
+msgstr "čvn"
+
+msgid "Tem"
+msgstr "čvc"
+
+msgid "Ağu"
+msgstr "srp"
+
+msgid "Eyl"
+msgstr "zář"
+
+msgid "Eki"
+msgstr "říj"
+
+msgid "Kas"
+msgstr "lis"
+
+msgid "İnternet"
+msgstr "Internet"
+
+msgid "Medya"
+msgstr "Multimédia"
+
+msgid "Grafik"
+msgstr "Grafika"
+
+msgid "Geliştirme"
+msgstr "Vývoj"
+
+msgid "Ofis"
+msgstr "Kancelář"
+
+msgid "Eğitim"
+msgstr "Vzdělávání"
+
+msgid "Oyun"
+msgstr "Hry"
+
+msgid "Sistem"
+msgstr "Systém"
+
+msgid "Kaldırma"
+msgstr "Odebrání"
+
+msgid "Güncelleme"
+msgstr "Aktualizace"
+
+msgid "Liste yenileme"
+msgstr "Obnovení seznamu"
+
+msgid "Yetkili yardımcı başlatılamadı: {}"
+msgstr "Nelze spustit privilegovaného pomocníka: {}"
+
+msgid "Yetkilendirme yapılamadı: Polkit kimlik doğrulama aracı çalışmıyor."
+msgstr "Nelze ověřit oprávnění: ověřovací agent Polkit neběží."
+
+msgid "Yetki verilmedi: parola sorusu iptal edildi."
+msgstr "Oprávnění neuděleno: dotaz na heslo byl zrušen."
+
+msgid "Yetki verilmedi: parola sorusu iptal edildi ya da parola doğrulanamadı."
+msgstr "Oprávnění neuděleno: dotaz na heslo byl zrušen, nebo se heslo nepodařilo ověřit."
+
+msgid "Yetki verilmedi."
+msgstr "Oprávnění neuděleno."
+
+msgid "Yetkili yardımcı başlatılamadı."
+msgstr "Nelze spustit privilegovaného pomocníka."
+
+msgid "Yetki bekleniyor"
+msgstr "Čeká se na oprávnění"
+
+msgid "Yetkili yardımcıya ulaşılamadı."
+msgstr "Privilegovaný pomocník není dostupný."
+
+msgid "Yetkili yardımcı beklenmedik biçimde kapandı."
+msgstr "Privilegovaný pomocník se neočekávaně ukončil."
+
+msgid "flatpak başarısız oldu"
+msgstr "flatpak selhal"
+
+msgid "Başka bir paket işlemi bitmeyi bekliyor ({}, {})"
+msgstr "Čeká se na dokončení jiné operace s balíčky ({}, {})"
+
+msgid "Editörün Seçimi"
+msgstr "Výběr redakce"
+
+msgid "Ekibimizin önerdikleri"
+msgstr "Doporučuje náš tým"
+
+msgid "Popüler Dokunmatik Araçlar"
+msgstr "Oblíbené dotykové nástroje"
+
+msgid "Parmak ve kalemle rahat kullanılanlar"
+msgstr "Pohodlné na ovládání prstem i perem"
+
+msgid "Fen, matematik, dil ve daha fazlası"
+msgstr "Přírodní vědy, matematika, jazyky a další"
+
+msgid "Sistem ve Ağ"
+msgstr "Systém a síť"
+
+msgid "Bakım, güvenlik ve bağlantı araçları"
+msgstr "Nástroje pro údržbu, zabezpečení a připojení"
+
+msgid "Yaratıcılık"
+msgstr "Tvořivost"
+
+msgid "Çizim, fotoğraf, ses ve video"
+msgstr "Kreslení, fotografie, zvuk a video"
+
+msgid "Ofis ve Verimlilik"
+msgstr "Kancelář a produktivita"
+
+msgid "Oyunlar"
+msgstr "Hry"
+
+msgid "Flathub'dan"
+msgstr "Z Flathubu"
+
+msgid "Korumalı alanda çalışan Flatpak uygulamaları"
+msgstr "Aplikace Flatpak běžící v sandboxu"
+
+msgid "{} (yeni yapı)"
+msgstr "{} (nové sestavení)"
+
+msgid "Son denetim: az önce"
+msgstr "Poslední kontrola: právě teď"
+
+msgid "{} sistem paketi"
+msgstr "Systémové balíčky: {}"
+
+msgid "{} iş sırada"
+msgstr "Úlohy ve frontě: {}"
+
+msgid "Ad, açıklama ya da paket adıyla arayın; çiplerle daraltın."
+msgstr "Hledejte podle názvu, popisu nebo jména balíčku; upřesněte štítky."
+
+msgid "Sonuç bulunamadı. \"Tüm paketler\" çipiyle uygulama olmayan paketleri de arayabilirsiniz."
+msgstr "Nic nenalezeno. Štítkem \"Všechny balíčky\" lze hledat i balíčky, které nejsou aplikacemi."
+
+msgid "İlk 300 sonuç"
+msgstr "Prvních 300 výsledků"
+
+msgid "{} sonuç"
+msgstr "Výsledky: {}"
+
+msgid "İndirilecek: en çok {}"
+msgstr "Ke stažení: nejvýše {}"
+
+msgid "Diskte kapladığı"
+msgstr "Zabrané místo"
+
+msgid "Diskte kaplayacak"
+msgstr "Potřebné místo"
+
+msgid "Çalışma ortamı: {} {} (kurulu değilse o da indirilir)"
+msgstr "Běhové prostředí: {} {} (stáhne se také, není-li nainstalováno)"
+
+msgid "İzinler okunamadı."
+msgstr "Oprávnění nelze přečíst."
+
+msgid "Uygulamanın izinleri okunamadı ({}); izinleri görülmeden kurulum yapılmaz."
+msgstr "Oprávnění aplikace nelze přečíst ({}); bez jejich zobrazení se neinstaluje."
+
+msgid "Korumalı alanda (sandbox) çalışır, ancak bazı izinleri bu sınırı aşar:"
+msgstr "Běží v sandboxu, některá oprávnění však jeho hranice překračují:"
+
+msgid "Korumalı alanda (sandbox) çalışır; erişimi aşağıdakilerle sınırlıdır:"
+msgstr "Běží v sandboxu; přístup je omezen na:"
+
+msgid "Özel bir izin istemiyor"
+msgstr "Nevyžaduje žádná zvláštní oprávnění"
+
+msgid "Bu uygulama korumalı alanın dışına çıkabilecek izinler istiyor (\"Dikkat\" ile işaretli). Yalnız güvendiğiniz uygulamaları kurun."
+msgstr "Tato aplikace žádá o oprávnění, kterými může opustit sandbox (označena \"Pozor\"). Instalujte jen aplikace, kterým důvěřujete."
+
+msgid "Diskte kapladığı: {}"
+msgstr "Zabrané místo: {}"
+
+msgid "Kaldırılırsa {} paket daha kaldırılır"
+msgstr "Odebráním se odeberou i další balíčky: {}"
+
+msgid "Paket zaten kurulu ya da yapılacak bir şey yok."
+msgstr "Balíček už je nainstalován, nebo není co dělat."
+
+msgid "İndirilecek: {}"
+msgstr "Ke stažení: {}"
+
+msgid "Diskte kaplayacak: {}"
+msgstr "Potřebné místo: {}"
+
+msgid "{} ek paket (bağımlılık) kurulacak"
+msgstr "Nainstalují se další balíčky (závislosti): {}"
+
+msgid "{} kurulu paket yükseltilecek"
+msgstr "Aktualizují se nainstalované balíčky: {}"
+
+msgid "Kaldırılacak: {}"
+msgstr "Odebere se: {}"
+
+msgid "Bu paket sistemin temel bir parçası; kaldırılamaz."
+msgstr "Tento balíček je základní součástí systému; nelze ho odebrat."
+
+msgid "Bu kurulum temel sistem paketlerini kaldırırdı ({}); engellendi."
+msgstr "Tato instalace by odebrala základní balíčky systému ({}); zablokováno."
+
+msgid "Bu işlem {} paketi kaldırır. Devam etmeden önce listeye göz atın."
+msgstr "Tato operace odebere balíčky: {}. Před pokračováním si seznam prohlédněte."
+
+msgid "Dikkat: masaüstü ya da paket sistemi için önemli paketler etkilenir ({}). Kaldırmak sistemi kullanılamaz bırakabilir."
+msgstr "Pozor: týká se to balíčků důležitých pro plochu nebo správu balíčků ({}). Jejich odebrání může systém znefunkčnit."
+
+msgid "Yerel dosya: imza denetimi yapılmaz; yalnız güvendiğiniz kaynaklardan kurun."
+msgstr "Místní soubor: podpis se nekontroluje; instalujte jen z důvěryhodných zdrojů."
+
+msgid "Depodan gelir; paketin imzası apt tarafından doğrulanır."
+msgstr "Z repozitáře; podpis balíčku ověřuje apt."
+
+msgid "Sistem paketi: korumalı alan olmadan, kullanıcının tüm yetkileriyle çalışır."
+msgstr "Systémový balíček: běží bez sandboxu se všemi právy uživatele."
+
+msgid "Paket listesi"
+msgstr "Seznam balíčků"
+
+msgid "Uygulama bilgileri"
+msgstr "Informace o aplikacích"
+
+msgid "İzinler okunamadığı için kurulum yapılmadı."
+msgstr "Neinstalováno, protože oprávnění nelze přečíst."
+
+msgid "İzinler hesaplanıyor; biraz sonra yeniden deneyin."
+msgstr "Zjišťují se oprávnění; zkuste to za chvíli znovu."
+
+msgid "{} kaldırılsın mı?"
+msgstr "Odebrat {}?"
+
+msgid "Uygulama kaldırılacak. Belgeleriniz silinmez."
+msgstr "Aplikace bude odebrána. Vaše dokumenty zůstanou."
+
+msgid "{} kaldırılamaz: temel sistem paketleri etkilenir ({})."
+msgstr "{} nelze odebrat: týká se to základních balíčků systému ({})."
+
+msgid "{} ile birlikte ona bağlı {} paket daha kaldırılacak:\n{}"
+msgstr "Spolu s {} budou odebrány i závislé balíčky ({}):\n{}"
+
+msgid "{} kaldırılacak."
+msgstr "{} bude odebrán."
+
+msgid "\nBelgeleriniz ve ayarlarınız silinmez."
+msgstr "\nVaše dokumenty a nastavení zůstanou."
+
+msgid "\n\nDİKKAT: {} sistem için önemli. Kaldırmak masaüstünü ya da paket yönetimini bozabilir."
+msgstr "\n\nPOZOR: {} je pro systém důležitý. Odebrání může poškodit plochu nebo správu balíčků."
+
+msgid "Yine de kaldır"
+msgstr "Přesto odebrat"
+
+msgid "{} kurulamaz: temel sistem paketlerini kaldırırdı ({})."
+msgstr "{} nelze nainstalovat: odebralo by to základní balíčky systému ({})."
+
+msgid "{} kurulsun mu?"
+msgstr "Nainstalovat {}?"
+
+msgid "Bu kurulum şu paketleri kaldıracak: {}"
+msgstr "Tato instalace odebere balíčky: {}"
+
+msgid "Çakışma nedeniyle kaldırılacak: {}"
+msgstr "Odebere se kvůli konfliktu: {}"
+
+msgid "depo bilinmiyor"
+msgstr "neznámý repozitář"
+
+msgid "izinler okunamadı"
+msgstr "oprávnění nelze přečíst"
+
+msgid "Yeni izinler"
+msgstr "Nová oprávnění"
+
+msgid "Güncelleme yeni izinler istiyor:\n{}"
+msgstr "Aktualizace žádá o nová oprávnění:\n{}"
+
+msgid "Yine de güncelle"
+msgstr "Přesto aktualizovat"
+
+msgid "Güncelleme temel paketleri kaldırırdı ({}); yapılmadı."
+msgstr "Aktualizace by odebrala základní balíčky ({}); neprovedeno."
+
+msgid "Tümü güncellensin mi?"
+msgstr "Aktualizovat vše?"
+
+msgid "Güncelleme şu paketleri kaldıracak: {}"
+msgstr "Aktualizace odebere balíčky: {}"
+
+msgid "Sistem güncellemeleri"
+msgstr "Aktualizace systému"
+
+msgid "kaldırıldı"
+msgstr "odebráno"
+
+msgid "güncellendi"
+msgstr "aktualizováno"
+
+msgid "Sistem güncellendi ({} paket)."
+msgstr "Systém aktualizován (balíčky: {})."
+
+msgid "Sistem güncellendi."
+msgstr "Systém aktualizován."
+
+msgid "çıkış kodu {}"
+msgstr "návratový kód {}"
+
+msgid "Bu dosyanın adı desteklenmeyen karakterler içeriyor; yeniden adlandırıp tekrar deneyin."
+msgstr "Název souboru obsahuje nepodporované znaky; přejmenujte ho a zkuste to znovu."
+
+msgid "{} okunamadı: geçerli bir .deb paketi değil."
+msgstr "{} nelze přečíst: není to platný balíček .deb."
+
+msgid "başlatıcı yok"
+msgstr "chybí spouštěč"
+
+msgid "paket adı yok"
+msgstr "chybí název balíčku"
+
+msgid "geçersiz paket adı: {}"
+msgstr "neplatný název balíčku: {}"
+
+msgid "geçersiz .deb yolu"
+msgstr "neplatná cesta .deb"
+
+msgid "Hazırlanıyor"
+msgstr "Příprava"
+
+msgid "İndiriliyor"
+msgstr "Stahování"
+
+msgid "Paketler açılıyor"
+msgstr "Rozbalování balíčků"
+
+msgid "Yapılandırılıyor"
+msgstr "Nastavování"
+
+msgid "Kaldırılıyor"
+msgstr "Odebírání"
+
+msgid "Paket listesi yenileniyor"
+msgstr "Obnovování seznamu balíčků"
+
+msgid "Uygulama Mağazası"
+msgstr "Obchod s aplikacemi"
+
+msgid "Uygulama bul, kur ve güncelle"
+msgstr "Hledejte, instalujte a aktualizujte aplikace"
+
+msgid "7z çıkarma işlemi başarısız"
+msgstr "rozbalení 7z selhalo"
+
+msgid "7z başarısız"
+msgstr "7z selhal"
+
+msgid "tek dosya sıkıştırıcılar yalnızca bir dosya alır"
+msgstr "kompresory pro jeden soubor přijímají jen jeden soubor"
+
+msgid "{} başlatılamadı: {}"
+msgstr "{} nelze spustit: {}"
+
+msgid "{} başarısız"
+msgstr "{} selhal"
+
+msgid "compress başlatılamadı: {}"
+msgstr "compress nelze spustit: {}"
+
+msgid "Bağlanıyor…"
+msgstr "Připojování…"
+
+msgid "Bağlama başarısız: {}"
+msgstr "Připojení selhalo: {}"
+
+msgid "Çıkarılıyor…"
+msgstr "Vysouvání…"
+
+msgid "Çıkarıldı"
+msgstr "Vysunuto"
+
+msgid "Çıkarma başarısız: {}"
+msgstr "Vysunutí selhalo: {}"
+
+msgid "Erişim reddedildi: {}"
+msgstr "Přístup odepřen: {}"
+
+msgid "Geçersiz ağ adresi: {}"
+msgstr "Neplatná síťová adresa: {}"
+
+msgid "{} sunucusuna bağlanılıyor…"
+msgstr "Připojování k serveru {}…"
+
+msgid "İçe aktarılan yok"
+msgstr "Nic neimportováno"
+
+msgid "{} öğe içe aktarıldı"
+msgstr "Importované položky: {}"
+
+msgid "{}/{} içe aktarıldı — {}"
+msgstr "Importováno {}/{} — {}"
+
+msgid "Bu dosya için uygulama bulunamadı"
+msgstr "Pro tento soubor nebyla nalezena aplikace"
+
+msgid "“{}” şununla aç"
+msgstr "Otevřít „{}“ pomocí"
+
+msgid "{} ile açılıyor…"
+msgstr "Otevírá se v {}…"
+
+msgid "Açma başarısız: {}"
+msgstr "Otevření selhalo: {}"
+
+msgid "{} olarak yeniden adlandırıldı"
+msgstr "Přejmenováno na {}"
+
+msgid "Yeniden adlandırma başarısız: {}"
+msgstr "Přejmenování selhalo: {}"
+
+msgid "Yeniden adlandırmak için bir öğe seçin (F2)"
+msgstr "Vyberte položku k přejmenování (F2)"
+
+msgid "NFS paylaşımları için gvfs-backends paketi gerekli"
+msgstr "Sdílené složky NFS vyžadují balíček gvfs-backends"
+
+msgid "Sunucu bağlantıyı reddetti (hizmet çalışıyor mu?)"
+msgstr "Server odmítl připojení (běží služba?)"
+
+msgid "Sunucu zamanında yanıt vermedi"
+msgstr "Server neodpověděl včas"
+
+msgid "Sunucuya ulaşılamıyor: {}"
+msgstr "Server není dostupný: {}"
+
+msgid "Kullanıcı adı ya da parola yanlış"
+msgstr "Chybné uživatelské jméno nebo heslo"
+
+msgid "Parolayı girin"
+msgstr "Zadejte heslo"
+
+msgid "Sunucunun sertifikası kabul edilmedi"
+msgstr "Certifikát serveru nebyl přijat"
+
+msgid "Sunucuda “{}” adlı paylaşım yok (smb://sunucu/ paylaşımları listeler)"
+msgstr "Na serveru není sdílená složka „{}“ (smb://server/ vypíše sdílené složky)"
+
+msgid "Sunucu şifreleme (TLS) sunmuyor; şifresiz bağlanmak için ftp:// kullanın"
+msgstr "Server nenabízí šifrování (TLS); pro nešifrované připojení použijte ftp://"
+
+msgid "Sunucunun sertifikası daha önce kabul edilenden farklı — güvenlik için bağlanılmadı (~/.config/altay/known_certs)"
+msgstr "Certifikát serveru se liší od dříve přijatého — z bezpečnostních důvodů nepřipojeno (~/.config/altay/known_certs)"
+
+msgid "Sunucunun kimlik anahtarı değişmiş — güvenlik için bağlanılmadı (~/.ssh/known_hosts)"
+msgstr "Klíč serveru se změnil — z bezpečnostních důvodů nepřipojeno (~/.ssh/known_hosts)"
+
+msgid "Bağlanılamadı"
+msgstr "Nelze se připojit"
+
+msgid "Bağlanılamadı: {}"
+msgstr "Nelze se připojit: {}"
+
+msgid "Paylaşım bağlandı ama klasörü bulunamadı"
+msgstr "Sdílená složka připojena, ale nebyla nalezena"
+
+msgid "Geçersiz adres — smb://sunucu/paylaşım biçiminde yazın"
+msgstr "Neplatná adresa — zadejte smb://server/složka"
+
+msgid "{} öğe"
+msgstr "Položky: {}"
+
+msgid "(görsel çözülemedi)"
+msgstr "(obrázek nelze přečíst)"
+
+msgid "Klasör\n{} öğe\nToplam: {}"
+msgstr "Složka\nPoložky: {}\nCelkem: {}"
+
+msgid "PDF belgesi\nBoyut: {}\n(önizleme için poppler-utils ya da ghostscript kurun)"
+msgstr "Dokument PDF\nVelikost: {}\n(pro náhled nainstalujte poppler-utils nebo ghostscript)"
+
+msgid "Video\nBoyut: {}\n(önizleme için ffmpegthumbnailer ya da ffmpeg kurun)"
+msgstr "Video\nVelikost: {}\n(pro náhled nainstalujte ffmpegthumbnailer nebo ffmpeg)"
+
+msgid "Ses dosyası"
+msgstr "Zvukový soubor"
+
+msgid "Arşiv"
+msgstr "Archiv"
+
+msgid "Dosya"
+msgstr "Soubor"
+
+msgid "{}\nBoyut: {}"
+msgstr "{}\nVelikost: {}"
+
+msgid "Önizleme yok: erişim reddedildi"
+msgstr "Bez náhledu: přístup odepřen"
+
+msgid "Bu dosya türü için önizleme yok"
+msgstr "Pro tento typ souboru není náhled"
+
+msgid "Önizleme yok: dosya okunamadı ({})"
+msgstr "Bez náhledu: soubor nelze přečíst ({})"
+
+msgid "İzinler okunamadı"
+msgstr "Oprávnění nelze přečíst"
+
+msgid "İzinler güncellendi"
+msgstr "Oprávnění změněna"
+
+msgid "İzin reddedildi — bu dosya size ait değil. Yönetici olarak'ı kullanın."
+msgstr "Oprávnění odepřeno — tento soubor není váš. Použijte „Jako správce“."
+
+msgid "chmod başarısız: {}"
+msgstr "chmod selhal: {}"
+
+msgid "Yükseltilecek bir şey yok"
+msgstr "Se zvýšenými právy není co dělat"
+
+msgid "İzinler güncellendi (yükseltildi)"
+msgstr "Oprávnění změněna (jako správce)"
+
+msgid "Yükseltme başarısız: {}"
+msgstr "Zvýšení práv selhalo: {}"
+
+msgid "{} açılıyor…"
+msgstr "Otevírá se {}…"
+
+msgid "Arşiv okunamadı: {}"
+msgstr "Archiv nelze přečíst: {}"
+
+msgid "{} çıkarıldı"
+msgstr "{} rozbalen"
+
+msgid "Klasör açılamadı: {}"
+msgstr "Složku nelze otevřít: {}"
+
+msgid "indeksli"
+msgstr "v indexu"
+
+msgid "dosyada"
+msgstr "v souboru"
+
+msgid "tarandı"
+msgstr "prohledáno"
+
+msgid "\"{}\" için {} sonuç ({})"
+msgstr "Výsledky pro \"{0}\": {1} ({2})"
+
+msgid "Taranıyor…"
+msgstr "Prohledává se…"
+
+msgid "{} arşiv"
+msgstr "Archivy: {}"
+
+msgid "Son dosyalar aranıyor…"
+msgstr "Hledají se nedávné soubory…"
+
+msgid "{} son dosya (son 30 gün)"
+msgstr "Nedávné soubory: {} (za 30 dní)"
+
+msgid "Yeni Klasör"
+msgstr "Nová složka"
+
+msgid "Oluşturma başarısız: {}"
+msgstr "Vytvoření selhalo: {}"
+
+msgid "Seçim yok"
+msgstr "Nic není vybráno"
+
+msgid "“{}” kalıcı olarak silinsin mi? Ağ paylaşımlarında çöp yok; geri alınamaz."
+msgstr "Trvale smazat „{}“? Síťové složky nemají koš; nelze vrátit zpět."
+
+msgid "{} öğe kalıcı olarak silinsin mi? Ağ paylaşımlarında çöp yok; geri alınamaz."
+msgstr "Trvale smazat položky ({})? Síťové složky nemají koš; nelze vrátit zpět."
+
+msgid "Kalıcı olarak sil"
+msgstr "Trvale smazat"
+
+msgid "“{}” çöpe taşınsın mı?"
+msgstr "Přesunout „{}“ do koše?"
+
+msgid "{} öğe çöpe taşınsın mı?"
+msgstr "Přesunout položky ({}) do koše?"
+
+msgid "Çöpe taşı"
+msgstr "Přesunout do koše"
+
+msgid "{} öğe çöpe taşındı"
+msgstr "Přesunuto do koše: {}"
+
+msgid "Çöpe atma başarısız: {}"
+msgstr "Přesun do koše selhal: {}"
+
+msgid "Siliniyor…"
+msgstr "Mazání…"
+
+msgid "{} öğe silindi"
+msgstr "Smazané položky: {}"
+
+msgid "Silme başarısız: {}"
+msgstr "Smazání selhalo: {}"
+
+msgid "{} öğe geri yüklendi"
+msgstr "Obnovené položky: {}"
+
+msgid "Geri alma başarısız: {}"
+msgstr "Vrácení selhalo: {}"
+
+msgid "Sıkıştırılacak öğeleri seçin"
+msgstr "Vyberte položky ke komprimaci"
+
+msgid "Bir dosya adı girin (\"/\" içeremez)."
+msgstr "Zadejte název souboru (bez \"/\")."
+
+msgid "“{}” zaten var; başka bir ad seçin."
+msgstr "„{}“ už existuje; zvolte jiný název."
+
+msgid "Sıkıştırılıyor…"
+msgstr "Komprimace…"
+
+msgid "Sıkıştırma iptal edildi"
+msgstr "Komprimace zrušena"
+
+msgid "{} öğe sıkıştırıldı → {}"
+msgstr "Zkomprimované položky: {} → {}"
+
+msgid "Sıkıştırma başarısız: {}"
+msgstr "Komprimace selhala: {}"
+
+msgid "güvensiz arşiv öğesi, çıkarma durduruldu"
+msgstr "nebezpečná položka archivu, rozbalování zastaveno"
+
+msgid "arşiv parola korumalı"
+msgstr "archiv je chráněn heslem"
+
+msgid "desteklenmeyen arşiv biçimi"
+msgstr "nepodporovaný formát archivu"
+
+msgid "diskte yer kalmadı"
+msgstr "na disku není místo"
+
+msgid "disk kotası doldu"
+msgstr "kvóta disku vyčerpána"
+
+msgid "disk salt okunur"
+msgstr "disk je jen pro čtení"
+
+msgid "dosya bu disk için çok büyük"
+msgstr "soubor je pro tento disk příliš velký"
+
+msgid "izin yok"
+msgstr "nemáte oprávnění"
+
+msgid "dosya bulunamadı"
+msgstr "soubor nenalezen"
+
+msgid "Arşiv seçilmedi"
+msgstr "Není vybrán žádný archiv"
+
+msgid "{} arşiv çıkarıldı"
+msgstr "Rozbalené archivy: {}"
+
+msgid "{}/{} çıkarıldı — {}: {}"
+msgstr "Rozbaleno {}/{} — {}: {}"
+
+msgid "Yapılacak bir şey yok (aynı konum)"
+msgstr "Není co dělat (stejné umístění)"
+
+msgid "{} öğe taşınıyor → {} (#{})"
+msgstr "Přesouvání položek: {} → {} (č. {})"
+
+msgid "{} öğe kesildi (sistem panosuna da) — Bir klasöre yapıştırın"
+msgstr "Vyjmuté položky: {} (i do systémové schránky) — vložte je do složky"
+
+msgid "{} öğe kesildi — Bir klasöre yapıştırın"
+msgstr "Vyjmuté položky: {} — vložte je do složky"
+
+msgid "{} öğe kopyalandı (sistem panosuna da) — Bir klasöre yapıştırın"
+msgstr "Zkopírované položky: {} (i do systémové schránky) — vložte je do složky"
+
+msgid "{} öğe kopyalandı — Bir klasöre yapıştırın"
+msgstr "Zkopírované položky: {} — vložte je do složky"
+
+msgid "Pano boş"
+msgstr "Schránka je prázdná"
+
+msgid "Aktarım #{} başladı"
+msgstr "Přenos č. {} zahájen"
+
+msgid "Geri yüklenecek öğeleri seçin"
+msgstr "Vyberte položky k obnovení"
+
+msgid "{} öğe geri yüklendi; aynı yerden silinmiş {} eski kopya çöpte kaldı"
+msgstr "Obnovené položky: {}; starší kopie smazané ze stejného místa zůstaly v koši: {}"
+
+msgid "Geri yükleme başarısız: {}"
+msgstr "Obnovení selhalo: {}"
+
+msgid "Çöpü boşalt"
+msgstr "Vysypat koš"
+
+msgid "Çöpteki tüm öğeler kalıcı olarak silinecek. Bu işlem geri alınamaz."
+msgstr "Všechny položky v koši budou trvale smazány. Nelze vrátit zpět."
+
+msgid "Çöp boşaltıldı"
+msgstr "Koš vysypán"
+
+msgid "Boşaltma başarısız: {}"
+msgstr "Vysypání selhalo: {}"
+
+msgid "Sertifika kaydedilemedi: {}"
+msgstr "Certifikát nelze uložit: {}"
+
+msgid "{} sunucusunun sertifikası tanınmış bir yetkiliyle doğrulanamadı (sunucunun kendi sertifikası olabilir).\n\nSHA-256:\n{}\n\nYalnızca sunucunun yöneticisi bu parmak izini doğruluyorsa güvenin."
+msgstr "Certifikát serveru {} se nepodařilo ověřit u známé autority (může jít o vlastní certifikát serveru).\n\nSHA-256:\n{}\n\nDůvěřujte mu, jen pokud správce serveru tento otisk potvrdí."
+
+msgid "Sertifika doğrulanamadı"
+msgstr "Certifikát neověřen"
+
+msgid "Güven ve bağlan"
+msgstr "Důvěřovat a připojit"
+
+msgid "Çöp"
+msgstr "Koš"
+
+msgid "Çöp — {} öğe"
+msgstr "Koš — položky: {}"
+
+msgid "Klasörün bulunduğu aygıt kaldırıldı"
+msgstr "Zařízení s touto složkou bylo odpojeno"
+
+msgid "USB Depolama"
+msgstr "Úložiště USB"
+
+msgid " dosya"
+msgstr " souborů"
+
+msgid "Bağlan"
+msgstr "Připojit"
+
+msgid "İçe Aktar…"
+msgstr "Importovat…"
+
+msgid "Önizleme"
+msgstr "Náhled"
+
+msgid "Önizleme ✓"
+msgstr "Náhled ✓"
+
+msgid "Ara…"
+msgstr "Hledat…"
+
+msgid "Dosyalarda ara…"
+msgstr "Hledat v souborech…"
+
+msgid "Dosya içinde"
+msgstr "V souborech"
+
+msgid "YERLER"
+msgstr "MÍSTA"
+
+msgid "AYGITLAR"
+msgstr "ZAŘÍZENÍ"
+
+msgid "AĞ"
+msgstr "SÍŤ"
+
+msgid "İzinler: "
+msgstr "Oprávnění: "
+
+msgid "Çalıştırma iznini değiştir"
+msgstr "Změnit právo spouštění"
+
+msgid "Yönetici olarak"
+msgstr "Jako správce"
+
+msgid "Aktarımlar"
+msgstr "Přenosy"
+
+msgid "Bitenleri temizle"
+msgstr "Odstranit dokončené"
+
+msgid "Sunucuya bağlan"
+msgstr "Připojit k serveru"
+
+msgid "Adres"
+msgstr "Adresa"
+
+msgid "Kullanıcı adı (isteğe bağlı)"
+msgstr "Uživatelské jméno (nepovinné)"
+
+msgid "smb://sunucu/paylaşım"
+msgstr "smb://server/složka"
+
+msgid "Yol veya smb://sunucu/paylaşım"
+msgstr "Cesta nebo smb://server/složka"
+
+msgid "Parolayı anahtarlıkta sakla"
+msgstr "Uložit heslo do klíčenky"
+
+msgid "Kes"
+msgstr "Vyjmout"
+
+msgid "Sıkıştır"
+msgstr "Komprimovat"
+
+msgid "Derleme çıktılarını ve önbellekleri hariç tut"
+msgstr "Vynechat výstupy sestavení a mezipaměti"
+
+msgid "Ek olarak hariç tut"
+msgstr "Vynechat také"
+
+msgid "örn. *.img, .git"
+msgstr "např. *.img, .git"
+
+msgid "Arşiv adı"
+msgstr "Název archivu"
+
+msgid "Yeniden adlandır…"
+msgstr "Přejmenovat…"
+
+msgid "Buraya çıkar"
+msgstr "Rozbalit sem"
+
+msgid "Yeniden adlandır"
+msgstr "Přejmenovat"
+
+msgid "Ayarlar"
+msgstr "Nastavení"
+
+msgid "HAKKINDA"
+msgstr "O APLIKACI"
+
+msgid "BacakOS dosya yöneticisi — GPL-3.0"
+msgstr "Správce souborů BacakOS — GPL-3.0"
+
+msgid "Gizli dosyaları göster"
+msgstr "Zobrazit skryté soubory"
+
+msgid "Koyu tema"
+msgstr "Tmavý motiv"
+
+msgid "Varsayılan görünüm"
+msgstr "Výchozí zobrazení"
+
+msgid "Dil"
+msgstr "Jazyk"
+
+msgid "Birlikte Aç…"
+msgstr "Otevřít pomocí…"
+
+msgid "Varsayılan yap"
+msgstr "Nastavit jako výchozí"
+
+msgid "Seç"
+msgstr "Vybrat"
+
+msgid "Üst"
+msgstr "Nahoru"
+
+msgid "Ana dizin"
+msgstr "Domovská složka"
+
+msgid "Yakınlaştır"
+msgstr "Přiblížit"
+
+msgid "Uzaklaştır"
+msgstr "Oddálit"
+
+msgid "Duraklat"
+msgstr "Pozastavit"
+
+msgid "Çıkar"
+msgstr "Vysunout"
+
+msgid "Yolu düzenle"
+msgstr "Upravit cestu"
+
+msgid "Son Dosyalar"
+msgstr "Nedávné soubory"
+
+msgid "KATEGORİLER"
+msgstr "KATEGORIE"
+
+msgid "Görseller"
+msgstr "Obrázky"
+
+msgid "Ses"
+msgstr "Zvuk"
+
+msgid "Arşivler"
+msgstr "Archivy"
+
+msgid "Tür"
+msgstr "Typ"
+
+msgid "Tarih"
+msgstr "Datum"
+
+msgid "Taşı"
+msgstr "Přesunout"
+
+msgid "Daha Fazla"
+msgstr "Více"
+
+msgid "Çıkart"
+msgstr "Rozbalit"
+
+msgid "Geri Yükle"
+msgstr "Obnovit"
+
+msgid "Çöpü Boşalt"
+msgstr "Vysypat koš"
+
+msgid "Dahili Depolama"
+msgstr "Vnitřní úložiště"
+
+msgid "Klasör"
+msgstr "Složka"
+
+msgid "MP3 sesi"
+msgstr "Zvuk MP3"
+
+msgid "FLAC sesi"
+msgstr "Zvuk FLAC"
+
+msgid "OGG sesi"
+msgstr "Zvuk OGG"
+
+msgid "WAV sesi"
+msgstr "Zvuk WAV"
+
+msgid "AAC sesi"
+msgstr "Zvuk AAC"
+
+msgid "M4A sesi"
+msgstr "Zvuk M4A"
+
+msgid "Opus sesi"
+msgstr "Zvuk Opus"
+
+msgid "MP4 videosu"
+msgstr "Video MP4"
+
+msgid "MKV videosu"
+msgstr "Video MKV"
+
+msgid "AVI videosu"
+msgstr "Video AVI"
+
+msgid "MOV videosu"
+msgstr "Video MOV"
+
+msgid "WebM videosu"
+msgstr "Video WebM"
+
+msgid "JPEG görüntüsü"
+msgstr "Obrázek JPEG"
+
+msgid "PNG görüntüsü"
+msgstr "Obrázek PNG"
+
+msgid "GIF görüntüsü"
+msgstr "Obrázek GIF"
+
+msgid "WebP görüntüsü"
+msgstr "Obrázek WebP"
+
+msgid "SVG görüntüsü"
+msgstr "Obrázek SVG"
+
+msgid "PDF belgesi"
+msgstr "Dokument PDF"
+
+msgid "Word belgesi"
+msgstr "Dokument Word"
+
+msgid "Excel çalışma sayfası"
+msgstr "Sešit Excel"
+
+msgid "Sunum"
+msgstr "Prezentace"
+
+msgid "ZIP arşivi"
+msgstr "Archiv ZIP"
+
+msgid "7-Zip arşivi"
+msgstr "Archiv 7-Zip"
+
+msgid "RAR arşivi"
+msgstr "Archiv RAR"
+
+msgid "Debian paketi"
+msgstr "Balíček Debianu"
+
+msgid "RPM paketi"
+msgstr "Balíček RPM"
+
+msgid "Metin dosyası"
+msgstr "Textový soubor"
+
+msgid "Günlük dosyası"
+msgstr "Soubor protokolu"
+
+msgid "Kabuk betiği"
+msgstr "Skript shellu"
+
+msgid "Rust kaynağı"
+msgstr "Zdrojový kód Rust"
+
+msgid "Python betiği"
+msgstr "Skript Pythonu"
+
+msgid "HTML belgesi"
+msgstr "Dokument HTML"
+
+msgid "CSS dosyası"
+msgstr "Soubor CSS"
+
+msgid "JSON verisi"
+msgstr "Data JSON"
+
+msgid "XML belgesi"
+msgstr "Dokument XML"
+
+msgid "Yapılandırma dosyası"
+msgstr "Konfigurační soubor"
+
+msgid "Dosya Yöneticisi"
+msgstr "Správce souborů"
+
+msgid "Modern, dokunmatik dostu, korumalı dosya yöneticisi"
+msgstr "Moderní chráněný správce souborů pro dotykové obrazovky"
+
+msgid "Bağlantı bekleniyor…"
+msgstr "Čeká se na připojení…"
+
+msgid "Öğretmen Ekranı"
+msgstr "Obrazovka učitele"
+
+msgid "Öğretmen ekranı bekleniyor…"
+msgstr "Čeká se na obrazovku učitele…"
+
+msgid "Öğretmeniniz dosya istiyor."
+msgstr "Učitel žádá o soubory."
+
+msgid "{} bayt"
+msgstr "{} bajtů"
+
+msgid "✓  {} öğretmene gönderildi"
+msgstr "✓  {} odesláno učiteli"
+
+msgid "bilinmeyen hata"
+msgstr "neznámá chyba"
+
+msgid "✗  {}: klasör gönderilemez, içindeki dosyaları seçin"
+msgstr "✗  {}: složku nelze odeslat, vyberte soubory v ní"
+
+msgid "✗  {}: dosya bulunamadı"
+msgstr "✗  {}: soubor nenalezen"
+
+msgid "⏳  {} ({}) gönderiliyor…"
+msgstr "⏳  odesílá se {} ({})…"
+
+msgid "Panoda dosya yok: dosya yöneticisinde dosyayı seçip Ctrl+C ile kopyalayın, sonra burada Ctrl+V'ye basın"
+msgstr "Ve schránce není soubor: vyberte soubor ve správci souborů, zkopírujte ho pomocí Ctrl+C a zde stiskněte Ctrl+V"
+
+msgid "Gönderilecek dosyaları seçin"
+msgstr "Vyberte soubory k odeslání"
+
+msgid "Öğretmene Dosya Gönder"
+msgstr "Odeslat soubory učiteli"
+
+msgid "📂  Dosyaları buraya sürükleyip bırakın"
+msgstr "📂  Přetáhněte soubory sem"
+
+msgid "ya da dosya yöneticisinde kopyalayıp (Ctrl+C) burada yapıştırın (Ctrl+V)"
+msgstr "nebo je zkopírujte ve správci souborů (Ctrl+C) a vložte sem (Ctrl+V)"
+
+msgid "Dosya Seç…"
+msgstr "Vybrat soubor…"
+
+msgid "Gönderilenler"
+msgstr "Odeslané soubory"
+
+msgid "Ekran öğretmen tarafından kilitlendi"
+msgstr "Obrazovku zamkl učitel"
+
+msgid "Lütfen öğretmeninizi dinleyin."
+msgstr "Poslouchejte prosím učitele."
+
+msgid "Öğretmen Mesajı"
+msgstr "Zpráva od učitele"
+
+msgid "Öğretmenden dosya geldi: {}\nKonum: {}"
+msgstr "Soubor od učitele: {}\nUmístění: {}"
+
+msgid "Öğretmenden dosya geldi"
+msgstr "Soubor od učitele"
+
+msgid "Öğretmene gönderilecek dosyaları seçin"
+msgstr "Vyberte soubory k odeslání učiteli"
+
+msgid "Öğretmen sunucusu bulunamadı"
+msgstr "Server učitele nenalezen"
+
+msgid "{}: dosya bulunamadı"
+msgstr "{}: soubor nenalezen"
+
+msgid "{}: dosya çok büyük (en çok {} MB)"
+msgstr "{}: soubor je příliš velký (nejvýše {} MB)"
+
+msgid "{}: okunamadı: {}"
+msgstr "{}: nelze přečíst: {}"
+
+msgid "{}: gönderilemedi: {}"
+msgstr "{}: nelze odeslat: {}"
+
+msgid "bulunamadı"
+msgstr "nenalezeno"
+
+msgid "yapılandırma"
+msgstr "konfigurace"
+
+msgid "otomatik keşif"
+msgstr "automatické vyhledání"
+
+msgid "Kimlik"
+msgstr "Identita"
+
+msgid "Bilgisayar"
+msgstr "Počítač"
+
+msgid "Sunucu"
+msgstr "Server"
+
+msgid "Bağlantı"
+msgstr "Připojení"
+
+msgid "erişilebilir"
+msgstr "dostupný"
+
+msgid "ERİŞİLEMİYOR"
+msgstr "NEDOSTUPNÝ"
+
+msgid "Anahtar"
+msgstr "Klíč"
+
+msgid "yok"
+msgstr "žádný"
+
+msgid "etkin"
+msgstr "aktivní"
+
+msgid "Ekran yakalama"
+msgstr "Záznam obrazovky"
+
+msgid "Yardım istiyorum"
+msgstr "Prosím o pomoc"
+
+msgid "Yardım isteği öğretmene iletildi."
+msgstr "Žádost o pomoc byla předána učiteli."
+
+msgid "Sunucu hatası: HTTP {}"
+msgstr "Chyba serveru: HTTP {}"
+
+msgid "Gönderilemedi: {}"
+msgstr "Nelze odeslat: {}"
+
+msgid "Öğretmenden Yardım İste"
+msgstr "Požádat učitele o pomoc"
+
+msgid "Mesajınız (isteğe bağlı):"
+msgstr "Vaše zpráva (nepovinné):"
+
+msgid "Yardım isteğiniz öğretmene iletildi."
+msgstr "Vaše žádost o pomoc byla předána učiteli."
+
+msgid "Yardım isteği gönderilemedi: {}"
+msgstr "Žádost o pomoc nelze odeslat: {}"
+
+msgid "Öğretmen Sunucusu"
+msgstr "Server učitele"
+
+msgid "Öğretmen bilgisayarının adresi (ör. 192.168.1.10:8080). Boş bırakılırsa ağda otomatik aranır."
+msgstr "Adresa počítače učitele (např. 192.168.1.10:8080). Zůstane-li prázdná, hledá se v síti automaticky."
+
+msgid "Öğretmen sunucusu (boş = otomatik)"
+msgstr "Server učitele (prázdné = automaticky)"
+
+msgid "tüm bilgisayar"
+msgstr "celý počítač"
+
+msgid "yalnızca bu kullanıcı"
+msgstr "jen tento uživatel"
+
+msgid "Sunucu ayarı kaydedildi ({}): {}"
+msgstr "Nastavení serveru uloženo ({}): {}"
+
+msgid "Parmak Kaldır"
+msgstr "Přihlásit se"
+
+msgid "Sunucu Ayarla"
+msgstr "Nastavit server"
+
+msgid "Takip Öğrenci İstemcisi"
+msgstr "Žákovský klient Takip"
+
+msgid "Laboratuvar Öğrenci Ajanı"
+msgstr "Žákovský agent pro učebnu"
+
+msgid "Öğretmenden yardım isteyin veya laboratuvar bağlantı durumunu görün"
+msgstr "Požádejte učitele o pomoc nebo si zobrazte stav připojení"
+
+msgid "Parmak Kaldır (Öğretmenden Yardım İste)"
+msgstr "Přihlásit se (požádat učitele o pomoc)"
+
+msgid "Parmak kaldırın: isteğiniz öğretmenin Takip panelinde görünür"
+msgstr "Přihlaste se: žádost se objeví v panelu Takip učitele"
+
+msgid "Seçim yoksa komutlar <strong>tüm çevrimiçi</strong> bilgisayarlara gider"
+msgstr "Bez výběru jdou příkazy na <strong>všechny připojené</strong> počítače"
+
+msgid "Sunucuda ajan paketi bulunamadı. Öğretmen bilgisayarında <code>make deb</code> çalıştırın ya da takip-server paketini kurun."
+msgstr "Na serveru chybí balíček agenta. Spusťte na počítači učitele <code>make deb</code> nebo nainstalujte balíček takip-server."
+
+msgid "Ajan zaten kuruluysa başka bir şey yapmaya gerek yok: öğrenciler bu sunucuyu yerel ağda kendiliğinden bulur. Öğrenci kendi bilgisayarında da uygulama menüsündeki <strong>Takip Öğrenci İstemcisi → Sunucu Ayarla</strong> ile adresi elle girebilir."
+msgstr "Je-li agent už nainstalován, není třeba nic dalšího: žáci tento server v místní síti najdou sami. Adresu lze zadat i na počítači žáka v nabídce aplikací <strong>Žákovský klient Takip → Nastavit server</strong>."
+
+msgid "Anahtar etkinken yalnızca bu sunucu öğrencilere komut gönderebilir ve yalnızca anahtarlı öğrenciler bağlanabilir. Anahtar, o anda <strong>çevrimiçi</strong> olan bütün öğrencilere otomatik dağıtılır; çevrimdışı olanlara yukarıdaki kurulum komutuyla yeniden kurulum gerekir."
+msgstr "Je-li klíč aktivní, může žákům posílat příkazy jen tento server a připojit se mohou jen žáci s klíčem. Klíč se automaticky rozešle všem žákům, kteří jsou právě <strong>připojeni</strong>; na nepřipojených je nutná nová instalace příkazem výše."
+
+msgid "Lütfen dosyanızı öğretmene gönderin."
+msgstr "Pošlete prosím svůj soubor učiteli."
+
+msgid "Seçili bilgisayarların tam çözünürlüklü ekran görüntüsünü al"
+msgstr "Snímek obrazovky vybraných počítačů v plném rozlišení"
+
+msgid "Tüm ekranınızı öğrencilerin ekranında tam ekran gösterir"
+msgstr "Zobrazí celou vaši obrazovku na obrazovkách žáků přes celou plochu"
+
+msgid "Seçeceğiniz tek bir pencereyi öğrencilerin ekranında tam ekran gösterir"
+msgstr "Zobrazí jedno vybrané okno na obrazovkách žáků přes celou plochu"
+
+msgid "Öğrenci kullanıcılar Xfce panelini, masaüstünü ve oturum ayarlarını değiştiremez (sudo grubu etkilenmez)"
+msgstr "Žákovští uživatelé nemohou měnit panel Xfce, plochu ani nastavení relace (skupiny sudo se to netýká)"
+
+msgid "Öğrencilerde dosya teslim penceresi açar; gelen dosyalar cihaz adına göre klasörlenir"
+msgstr "Otevře u žáků okno pro odevzdání; přijaté soubory se třídí do složek podle názvu zařízení"
+
+msgid "Öğrenci kurulumu, güvenlik duvarı ve güvenlik anahtarı"
+msgstr "Instalace u žáků, firewall a bezpečnostní klíč"
+
+msgid "Kullanma kılavuzu"
+msgstr "Návod k použití"
+
+msgid "Bilgisayar veya öğrenci ara..."
+msgstr "Hledat počítač nebo žáka..."
+
+msgid "Sınav süreniz 10 dakika içinde sona erecektir."
+msgstr "Čas zkoušky končí za 10 minut."
+
+msgid "ls -la ~/Masaüstü"
+msgstr "ls -la ~/Plocha"
+
+msgid "~/Masaüstü"
+msgstr "~/Plocha"
+
+msgid "Tarayıcı tam ekranından Esc'yi basılı tutarak da çıkabilirsiniz"
+msgstr "Z celé obrazovky prohlížeče lze odejít i podržením Esc"
+
+msgid "Takip Master — Sınıf Yönetimi"
+msgstr "Takip Master — Správa třídy"
+
+msgid "Anlık Görüntü"
+msgstr "Snímek"
+
+msgid "Canlı İzle"
+msgstr "Sledovat živě"
+
+msgid "Uzaktan Kontrol"
+msgstr "Vzdálené ovládání"
+
+msgid "Ekran Sunumu"
+msgstr "Prezentace obrazovky"
+
+msgid "Pencere Sunumu"
+msgstr "Prezentace okna"
+
+msgid "Ekranı Kilitle"
+msgstr "Zamknout obrazovku"
+
+msgid "Kilidi Aç"
+msgstr "Odemknout"
+
+msgid "İnterneti Kes"
+msgstr "Odpojit internet"
+
+msgid "İnterneti Aç"
+msgstr "Zapnout internet"
+
+msgid "Öğrenciyi Kısıtla"
+msgstr "Omezit žáka"
+
+msgid "Kısıtlamayı Kaldır"
+msgstr "Zrušit omezení"
+
+msgid "Mesaj Gönder"
+msgstr "Poslat zprávu"
+
+msgid "Komut Çalıştır"
+msgstr "Spustit příkaz"
+
+msgid "Site Aç"
+msgstr "Otevřít stránku"
+
+msgid "Dosya Gönder"
+msgstr "Poslat soubor"
+
+msgid "Dosya Al"
+msgstr "Vybrat soubory"
+
+msgid "Oturumu Kapat"
+msgstr "Odhlásit"
+
+msgid "Kılavuz"
+msgstr "Návod"
+
+msgid "Bilgisayarlar"
+msgstr "Počítače"
+
+msgid "Tümünü Seç"
+msgstr "Vybrat vše"
+
+msgid "Seçimi Temizle"
+msgstr "Zrušit výběr"
+
+msgid "Komut Sonuçları"
+msgstr "Výsledky příkazů"
+
+msgid "İşlem Günlüğü"
+msgstr "Protokol operací"
+
+msgid "[Takip Master] Panel hazır."
+msgstr "[Takip Master] Panel připraven."
+
+msgid "0 Çevrimiçi | 0 Seçili"
+msgstr "0 připojeno | 0 vybráno"
+
+msgid "Sunucu: …"
+msgstr "Server: …"
+
+msgid "Ekran Boyutu:"
+msgstr "Velikost obrazovky:"
+
+msgid "Anlık Görüntü Al"
+msgstr "Pořídit snímek"
+
+msgid "Mesaj Gönder…"
+msgstr "Poslat zprávu…"
+
+msgid "Komut Çalıştır…"
+msgstr "Spustit příkaz…"
+
+msgid "Site Aç…"
+msgstr "Otevřít stránku…"
+
+msgid "Dosya Gönder…"
+msgstr "Poslat soubor…"
+
+msgid "Dosya Al…"
+msgstr "Vybrat soubory…"
+
+msgid "Parmak Kaldırmayı Temizle"
+msgstr "Zrušit přihlášení o pomoc"
+
+msgid "Bilgisayarı Kapat"
+msgstr "Vypnout počítač"
+
+msgid "Listeden Kaldır (çevrimdışı)"
+msgstr "Odebrat ze seznamu (nepřipojen)"
+
+msgid "Öğrencilere Mesaj Gönder"
+msgstr "Poslat zprávu žákům"
+
+msgid "Başlık"
+msgstr "Název"
+
+msgid "Mesaj (öğrenci ekranında pencere olarak gösterilir; Ctrl+Enter ile gönder)"
+msgstr "Zpráva (zobrazí se v okně na obrazovce žáka; odešlete Ctrl+Enter)"
+
+msgid "Komut / Betik Çalıştır"
+msgstr "Spustit příkaz / skript"
+
+msgid "Hazır komutlar"
+msgstr "Hotové příkazy"
+
+msgid "— seçin —"
+msgstr "— vyberte —"
+
+msgid "Sistem durumu (uptime, bellek, disk)"
+msgstr "Stav systému (uptime, paměť, disk)"
+
+msgid "En çok işlemci kullanan süreçler"
+msgstr "Procesy nejvíce zatěžující procesor"
+
+msgid "Tarayıcıları kapat"
+msgstr "Zavřít prohlížeče"
+
+msgid "Web sitesi aç (örnek)"
+msgstr "Otevřít web (příklad)"
+
+msgid "IP adresleri"
+msgstr "IP adresy"
+
+msgid "Sistemi güncelle (root)"
+msgstr "Aktualizovat systém (root)"
+
+msgid "Bash komutu"
+msgstr "Příkaz Bash"
+
+msgid "root olarak çalıştır (sistem ajanı gerekir)"
+msgstr "spustit jako root (vyžaduje systémového agenta)"
+
+msgid "Zaman aşımı"
+msgstr "Časový limit"
+
+msgid "Çalıştır"
+msgstr "Spustit"
+
+msgid "Öğrencilerde Web Sitesi Aç"
+msgstr "Otevřít web u žáků"
+
+msgid "Öğrencilerden Dosya Al"
+msgstr "Vybrat soubory od žáků"
+
+msgid "Öğrencinin penceresinde görünecek mesaj"
+msgstr "Zpráva v okně žáka"
+
+msgid "Öğrencilerde Pencereyi Aç"
+msgstr "Otevřít okno u žáků"
+
+msgid "Pencereyi Kapat"
+msgstr "Zavřít okno"
+
+msgid "Toplanan dosyalar"
+msgstr "Vybrané soubory"
+
+msgid "Öğrencideki hedef klasör (boş = Masaüstü)"
+msgstr "Cílová složka u žáka (prázdné = Plocha)"
+
+msgid "Kurulum ve Bağlantı"
+msgstr "Instalace a připojení"
+
+msgid "1. Ağ / Güvenlik Duvarı"
+msgstr "1. Síť / firewall"
+
+msgid "Kontrol ediliyor…"
+msgstr "Kontroluje se…"
+
+msgid "Güvenlik Duvarını Düzelt"
+msgstr "Opravit firewall"
+
+msgid "Yeniden Test Et"
+msgstr "Otestovat znovu"
+
+msgid "2. Öğrenci bilgisayarlarına kurulum"
+msgstr "2. Instalace na počítače žáků"
+
+msgid "Her öğrenci bilgisayarında bir kez, terminalde çalıştırın. Ajan paketi bu bilgisayardan indirilir, sunucu adresi ve güvenlik anahtarı otomatik ayarlanır:"
+msgstr "Spusťte jednou v terminálu na každém počítači žáka. Balíček agenta se stáhne z tohoto počítače, adresa serveru a bezpečnostní klíč se nastaví automaticky:"
+
+msgid "3. Güvenlik anahtarı"
+msgstr "3. Bezpečnostní klíč"
+
+msgid "Anahtar Oluştur ve Dağıt"
+msgstr "Vytvořit a rozeslat klíč"
+
+msgid "Anahtarı Kapat"
+msgstr "Vypnout klíč"
+
+msgid "Henüz sonuç yok."
+msgstr "Zatím žádné výsledky."
+
+msgid "Görüntüleyici"
+msgstr "Prohlížeč obrazu"
+
+msgid "Metin Yaz…"
+msgstr "Napsat text…"
+
+msgid "Mesaj…"
+msgstr "Zpráva…"
+
+msgid "Tam Ekran"
+msgstr "Celá obrazovka"
+
+msgid "İndir"
+msgstr "Stáhnout"
+
+msgid "Görüntü bekleniyor…"
+msgstr "Čeká se na obraz…"
+
+msgid "Anlık Görüntüler"
+msgstr "Snímky"
+
+msgid "{} Çevrimiçi | {} Seçili"
+msgstr "{} připojeno | {} vybráno"
+
+msgid "<strong>{}</strong> bilgisayar seçili — komutlar yalnızca bunlara gider"
+msgstr "Vybrané počítače: <strong>{}</strong> — příkazy jdou jen na ně"
+
+msgid "Seçim yok — komutlar <strong>tüm çevrimiçi ({})</strong> bilgisayarlara gider"
+msgstr "Nic nevybráno — příkazy jdou na <strong>všechny připojené ({})</strong> počítače"
+
+msgid "Bağlı öğrenci bilgisayarı yok"
+msgstr "Žádný připojený počítač žáka"
+
+msgid "Öğrenci bilgisayarlarında <strong>takip-agent</strong> çalıştığında burada otomatik belirir. Ajanlar sunucuyu yerel ağda kendiliğinden bulur (UDP {})."
+msgstr "Jakmile na počítačích žáků běží <strong>takip-agent</strong>, objeví se zde automaticky. Agenti najdou server v místní síti sami (UDP {})."
+
+msgid "Bu sunucunun adres(ler)i:"
+msgstr "Adresy tohoto serveru:"
+
+msgid "Kurulum ve Bağlantı Ayarlarını Aç"
+msgstr "Otevřít nastavení instalace a připojení"
+
+msgid "Sistem ajanı (root)"
+msgstr "Systémový agent (root)"
+
+msgid "çalışıyor"
+msgstr "běží"
+
+msgid "Son hata"
+msgstr "Poslední chyba"
+
+msgid "YARDIM"
+msgstr "POMOC"
+
+msgid "KİLİTLİ"
+msgstr "ZAMČENO"
+
+msgid "AĞ KESİK"
+msgstr "SÍŤ ODPOJENA"
+
+msgid "Öğrenci kısıtlaması açık (Xfce kiosk)"
+msgstr "Omezení žáků zapnuto (kiosk Xfce)"
+
+msgid "KISITLI"
+msgstr "OMEZENO"
+
+msgid "Ajan sürümü {}, sunucu {}. Güncellemek için Kurulum penceresindeki komutu bu bilgisayarda çalıştırın."
+msgstr "Verze agenta {}, serveru {}. Pro aktualizaci spusťte na tomto počítači příkaz z okna Instalace."
+
+msgid "Önizleme bekleniyor…"
+msgstr "Čeká se na náhled…"
+
+msgid "Ekran yakalama aracı yok"
+msgstr "Chybí nástroj pro záznam obrazovky"
+
+msgid "Kullanıcı oturumu açık değil"
+msgstr "Není otevřená relace uživatele"
+
+msgid "Çevrimdışı"
+msgstr "Nepřipojeno"
+
+msgid "Çevrimiçi bilgisayar yok"
+msgstr "Žádný připojený počítač"
+
+msgid "Komut kuyruğa alındı: {} ({} hedef)"
+msgstr "Příkaz ve frontě: {} (cíle: {})"
+
+msgid "Sistem ajanı (root) çalışmayan {} bilgisayar atlandı"
+msgstr "Přeskočeny počítače bez běžícího systémového agenta (root): {}"
+
+msgid "Hata: {}"
+msgstr "Chyba: {}"
+
+msgid "{} bilgisayarın oturumu kapatılacak. Emin misiniz?"
+msgstr "Bude ukončena relace na počítačích: {}. Opravdu?"
+
+msgid "{} bilgisayar yeniden başlatılacak. Emin misiniz?"
+msgstr "Budou restartovány počítače: {}. Opravdu?"
+
+msgid "{} bilgisayar kapatılacak. Emin misiniz?"
+msgstr "Budou vypnuty počítače: {}. Opravdu?"
+
+msgid "{} seçili bilgisayar"
+msgstr "vybrané počítače: {}"
+
+msgid "tüm çevrimiçi bilgisayarlar"
+msgstr "všechny připojené počítače"
+
+msgid "Mesaj Gönder → {}"
+msgstr "Poslat zprávu → {}"
+
+msgid "Mesaj metnini alttaki kutuya yazın"
+msgstr "Napište text zprávy do pole níže"
+
+msgid "Mesaj gönderilemedi: seçili bilgisayarlarda açık kullanıcı oturumu yok"
+msgstr "Zpráva neodeslána: na vybraných počítačích není otevřená relace"
+
+msgid "Mesaj gönderildi ({} bilgisayar)"
+msgstr "Zpráva odeslána (počítače: {})"
+
+msgid "Adres http:// veya https:// ile başlamalı"
+msgstr "Adresa musí začínat http:// nebo https://"
+
+msgid "Öğrencilerden Dosya Al → {}"
+msgstr "Vybrat soubory od žáků → {}"
+
+msgid "Dosya teslim penceresi açılıyor ({} bilgisayar)"
+msgstr "Otevírá se okno pro odevzdání (počítače: {})"
+
+msgid "Dosya teslim pencereleri kapatılıyor"
+msgstr "Okna pro odevzdání se zavírají"
+
+msgid "Sunucudaki klasör: {} (her cihaz için ayrı alt klasör)"
+msgstr "Složka na serveru: {} (podsložka pro každé zařízení)"
+
+msgid "Henüz dosya gelmedi."
+msgstr "Zatím nepřišel žádný soubor."
+
+msgid "{} dosya"
+msgstr "Soubory: {}"
+
+msgid "Liste alınamadı: {}"
+msgstr "Seznam nelze získat: {}"
+
+msgid "{} silinsin mi?"
+msgstr "Smazat {}?"
+
+msgid "Dosya seçin"
+msgstr "Vyberte soubor"
+
+msgid "Yükleniyor: {} ({} MB)…"
+msgstr "Nahrávání: {} ({} MB)…"
+
+msgid "yükleme başarısız"
+msgstr "nahrání selhalo"
+
+msgid "Bekleniyor…"
+msgstr "Čeká se…"
+
+msgid "{}: ekran görüntüsü alındı"
+msgstr "{}: snímek obrazovky pořízen"
+
+msgid "Önce bir bilgisayar seçin"
+msgstr "Nejprve vyberte počítač"
+
+msgid "Uzaktan kontrol için öğrenci bilgisayarında sistem ajanı (takip-system-agent) çalışmalı; salt izleme açılıyor"
+msgstr "Pro vzdálené ovládání musí na počítači žáka běžet systémový agent (takip-system-agent); otevírá se jen sledování"
+
+msgid "Canlı İzleme"
+msgstr "Živé sledování"
+
+msgid "Fare: taşıma, sol/sağ/orta tık, sürükleme ve tekerlek öğrenciye gider. Klavye: bu pencere açıkken basılan tuşlar (Ctrl/Alt kısayolları dahil) öğrencide yazılır."
+msgstr "Myš: pohyb, levé/pravé/prostřední kliknutí, tažení a kolečko jdou žákovi. Klávesnice: klávesy stisknuté při otevřeném okně (i zkratky Ctrl/Alt) se zapíší u žáka."
+
+msgid "Görüntü yaklaşık saniyede 2 kare yenilenir."
+msgstr "Obraz se obnovuje asi 2krát za sekundu."
+
+msgid "Sunucuya ulaşılamıyor — yeniden bağlanılıyor…"
+msgstr "Server nedostupný — připojuje se znovu…"
+
+msgid "Öğrenciden görüntü gelmiyor ({} sn) — bağlantı bekleniyor…"
+msgstr "Od žáka nejde obraz ({} s) — čeká se na připojení…"
+
+msgid "Pencere"
+msgstr "Okno"
+
+msgid "Öğrenci bilgisayarına yazılacak metin:"
+msgstr "Text pro počítač žáka:"
+
+msgid "Tarayıcı ekran paylaşımını desteklemiyor (paneli http://127.0.0.1:8080 adresinden açın)"
+msgstr "Prohlížeč nepodporuje sdílení obrazovky (otevřete panel z http://127.0.0.1:8080)"
+
+msgid "Ekran paylaşımı iptal edildi: {}"
+msgstr "Sdílení obrazovky zrušeno: {}"
+
+msgid "Ekran yayını başladı"
+msgstr "Vysílání obrazovky zahájeno"
+
+msgid "Ekran yayını durduruldu"
+msgstr "Vysílání obrazovky ukončeno"
+
+msgid "İpucu: bu komut yönetici yetkisi istiyor. <strong>root olarak çalıştır</strong> kutusunu işaretleyip yeniden deneyin."
+msgstr "Tip: tento příkaz vyžaduje práva správce. Zaškrtněte <strong>spustit jako root</strong> a zkuste to znovu."
+
+msgid "{}: uzaktan kontrol → {}"
+msgstr "{}: vzdálené ovládání → {}"
+
+msgid "hata"
+msgstr "chyba"
+
+msgid "HATA"
+msgstr "CHYBA"
+
+msgid "{}: dosya teslim edildi ({})"
+msgstr "{}: soubor odevzdán ({})"
+
+msgid "Dosya geldi: {}/{}"
+msgstr "Soubor přijat: {}/{}"
+
+msgid "Yardım istiyor"
+msgstr "Žádá o pomoc"
+
+msgid "Bağlandı: {} ({})"
+msgstr "Připojeno: {} ({})"
+
+msgid "Sunucuya ulaşılamıyor!"
+msgstr "Server nedostupný!"
+
+msgid "Sunucu: {}"
+msgstr "Server: {}"
+
+msgid "anahtar etkin"
+msgstr "klíč aktivní"
+
+msgid "ağ engelli"
+msgstr "síť blokována"
+
+msgid "Hazır"
+msgstr "Připraveno"
+
+msgid "Sorun var"
+msgstr "Vyskytl se problém"
+
+msgid "Bu bilgisayarın yerel ağ adresi bulunamadı."
+msgstr "Adresa tohoto počítače v místní síti nebyla nalezena."
+
+msgid "Güvenlik anahtarı etkin."
+msgstr "Bezpečnostní klíč je aktivní."
+
+msgid "Anahtar yok: ağdaki herhangi bir bilgisayar öğretmen sunucusu gibi davranabilir."
+msgstr "Bez klíče: kterýkoli počítač v síti se může vydávat za server učitele."
+
+msgid "Anahtarı Yenile ve Dağıt"
+msgstr "Obnovit a rozeslat klíč"
+
+msgid "Kopyalandı ✓"
+msgstr "Zkopírováno ✓"
+
+msgid "Yönetici parolası bekleniyor…"
+msgstr "Čeká se na heslo správce…"
+
+msgid "Güvenlik duvarı: {}"
+msgstr "Firewall: {}"
+
+msgid "Yeni güvenlik anahtarı oluşturulup {} çevrimiçi bilgisayara dağıtılacak. Şu an çevrimdışı olan bilgisayarlar bağlanamayacak ve yeniden kurulum komutu gerekecek. Devam edilsin mi?"
+msgstr "Vytvoří se nový bezpečnostní klíč a rozešle se připojeným počítačům ({}). Počítače, které teď nejsou připojeny, se nebudou moci připojit a budou znovu potřebovat instalační příkaz. Pokračovat?"
+
+msgid "Güvenlik anahtarı kapatılacak ({} çevrimiçi bilgisayardan da kaldırılacak). Devam edilsin mi?"
+msgstr "Bezpečnostní klíč bude vypnut (i na připojených počítačích: {}). Pokračovat?"
+
+msgid "Anahtar {} bilgisayara gönderildi; birkaç saniye içinde etkinleşecek."
+msgstr "Klíč odeslán počítačům ({}); začne platit během několika sekund."
+
+msgid "Öğretmen ekranı"
+msgstr "Obrazovka učitele"
+
+msgid "Öğretmen ekran yayını sona erdi."
+msgstr "Vysílání obrazovky učitele skončilo."
+
+msgid "Takip öğretmen paneline yalnızca sunucunun çalıştığı bilgisayardan erişilebilir.\nUzaktan erişim için sunucuyu TAKIP_DASHBOARD_REMOTE=1 ile başlatın.\n"
+msgstr "Panel Takip je dostupný jen na počítači, kde běží server.\nPro vzdálený přístup spusťte server s TAKIP_DASHBOARD_REMOTE=1.\n"
+
+msgid "Ağ bağlantısı hazır: öğrenciler bu bilgisayarı bulabilir."
+msgstr "Síť připravena: žáci mohou tento počítač najít."
+
+msgid "Bu bilgisayar bir yerel ağa bağlı görünmüyor."
+msgstr "Tento počítač zřejmě není připojen k místní síti."
+
+msgid "{} güvenlik duvarı öğrencilerden gelen bağlantıları engelliyor (tcp/{} ve udp/{}). Paneldeki \"Güvenlik Duvarını Düzelt\" düğmesini kullanın."
+msgstr "Firewall {} blokuje připojení žáků (tcp/{} a udp/{}). Použijte v panelu tlačítko \"Opravit firewall\"."
+
+msgid "Keşif paketi alınamadı; bir güvenlik duvarı udp/{} portunu engelliyor olabilir."
+msgstr "Vyhledávací paket nepřišel; port udp/{} možná blokuje firewall."
+
+msgid "Sunucu arka plan servisi olarak çalışıyor; yönetici parolası istenemiyor. Terminalde çalıştırın: sudo ufw allow {}/tcp && sudo ufw allow {}/udp"
+msgstr "Server běží jako služba na pozadí; na heslo správce se nelze zeptat. Spusťte v terminálu: sudo ufw allow {}/tcp && sudo ufw allow {}/udp"
+
+msgid "Güvenlik duvarı kuralları eklendi."
+msgstr "Pravidla firewallu přidána."
+
+msgid "{} çalıştırılamadı: {}"
+msgstr "{} nelze spustit: {}"
+
+msgid "{} klasör değil"
+msgstr "{} není složka"
+
+msgid "klasör oluşturulamadı: {}"
+msgstr "složku nelze vytvořit: {}"
+
+msgid "Keşif: {} yanıt verdi ama anahtar uyuşmuyor, yok sayılıyor"
+msgstr "Vyhledávání: {} odpověděl, ale klíč nesouhlasí; přeskočeno"
+
+msgid "{} gönderilemedi: {}"
+msgstr "{} nelze odeslat: {}"
+
+msgid "Sunum görüntüleyicisi kapatılmış; yeniden açıldı"
+msgstr "Prohlížeč prezentace byl zavřen; znovu otevřen"
+
+msgid "{}\n…(çıktı kısaltıldı)"
+msgstr "{}\n…(výstup zkrácen)"
+
+msgid "Ekran yakalama yöntemi: {}"
+msgstr "Způsob záznamu obrazovky: {}"
+
+msgid "UYARI: Çalışan bir ekran yakalama yöntemi bulunamadı (Wayland'de grim / spectacle / gnome-screenshot; X11'de ffmpeg / imagemagick gerekir)"
+msgstr "UPOZORNĚNÍ: nenalezen funkční způsob záznamu obrazovky (Wayland: grim / spectacle / gnome-screenshot; X11: ffmpeg / imagemagick)"
+
+msgid "Öğretmen sunucusu yerel ağda aranıyor (udp/{})..."
+msgstr "Hledá se server učitele v místní síti (udp/{})..."
+
+msgid "UDP keşif yanıtsız; yerel alt ağ tcp/{} taranıyor..."
+msgstr "Bez odpovědi UDP; prohledává se místní podsíť na tcp/{}..."
+
+msgid "Öğretmen sunucusu bulundu: {}"
+msgstr "Server učitele nalezen: {}"
+
+msgid "Sunucu bulunamadı; 5 sn sonra tekrar denenecek. (Elle ayar: /etc/takip/agent.conf içine SERVER=ip:8080)"
+msgstr "Server nenalezen; další pokus za 5 s. (Ručně: SERVER=ip:8080 v /etc/takip/agent.conf)"
+
+msgid "UYARI: {} sunucu kimliği doğrulanamadı (anahtar uyuşmuyor); bağlantı reddedildi"
+msgstr "UPOZORNĚNÍ: identita serveru {} neověřena (klíč nesouhlasí); připojení odmítnuto"
+
+msgid "Sunucuya bağlandı: {} (kimlik: {}, rol: {})"
+msgstr "Připojeno k serveru: {} (identita: {}, role: {})"
+
+msgid "Geçersiz sunucu yanıtı: {}"
+msgstr "Neplatná odpověď serveru: {}"
+
+msgid "Sunucu {} beklenmeyen yanıt verdi: HTTP {} {}"
+msgstr "Server {} odpověděl neočekávaně: HTTP {} {}"
+
+msgid "Anahtar uyuşmuyor: /etc/takip/key dosyası öğretmen ve öğrencide aynı olmalı"
+msgstr "Klíč nesouhlasí: soubor /etc/takip/key musí být u učitele i žáka stejný"
+
+msgid "Sunucuya ulaşılamıyor ({}): {}"
+msgstr "Server nedostupný ({}): {}"
+
+msgid "Komut alındı: {} ({})"
+msgstr "Příkaz přijat: {} ({})"
+
+msgid "mesaj gösterildi"
+msgstr "zpráva zobrazena"
+
+msgid "mesaj gösterilemedi (zenity/notify-send yok)"
+msgstr "zprávu nelze zobrazit (chybí zenity/notify-send)"
+
+msgid "zaman aşımı ({} sn)"
+msgstr "vypršel čas ({} s)"
+
+msgid "bash başlatılamadı"
+msgstr "bash nelze spustit"
+
+msgid "ekran görüntüsü alındı"
+msgstr "snímek obrazovky pořízen"
+
+msgid "ekran görüntüsü alınamadı (yakalama aracı yok veya Wayland izni verilmedi)"
+msgstr "snímek nelze pořídit (chybí nástroj nebo oprávnění Waylandu)"
+
+msgid "adres açıldı"
+msgstr "adresa otevřena"
+
+msgid "geçersiz adres veya xdg-open yok"
+msgstr "neplatná adresa nebo chybí xdg-open"
+
+msgid "{} başlatılıyor"
+msgstr "spouští se {}"
+
+msgid "güvenlik anahtarı kaydedildi"
+msgstr "bezpečnostní klíč uložen"
+
+msgid "güvenlik anahtarı kaldırıldı"
+msgstr "bezpečnostní klíč odebrán"
+
+msgid "anahtar dosyası yazılamadı: {}"
+msgstr "soubor klíče nelze zapsat: {}"
+
+msgid "kilit kaldırıldı"
+msgstr "zámek zrušen"
+
+msgid "oturum kilidi açıldı"
+msgstr "relace odemčena"
+
+msgid "kilit zaten açık"
+msgstr "už je odemčeno"
+
+msgid "ekran kilitlendi (kilit katmanı)"
+msgstr "obrazovka zamčena (zamykací vrstva)"
+
+msgid "kilitleme başarısız (python3-gi ya da ekran koruyucu yok)"
+msgstr "zamčení selhalo (chybí python3-gi nebo spořič)"
+
+msgid "geçersiz dosya kimliği"
+msgstr "neplatná identita souboru"
+
+msgid "indirme hatası HTTP {}"
+msgstr "chyba stahování HTTP {}"
+
+msgid "indirme hatası: {}"
+msgstr "chyba stahování: {}"
+
+msgid "yazılamadı: {}"
+msgstr "nelze zapsat: {}"
+
+msgid "dosya teslim penceresi kapatıldı"
+msgstr "okno pro odevzdání zavřeno"
+
+msgid "dosya teslim penceresi açıldı"
+msgstr "okno pro odevzdání otevřeno"
+
+msgid "dosya seçme penceresi açıldı (zenity)"
+msgstr "okno pro výběr souborů otevřeno (zenity)"
+
+msgid "pencere açılamadı (python3-gi veya zenity gerekli)"
+msgstr "okno nelze otevřít (je potřeba python3-gi nebo zenity)"
+
+msgid "yayın görüntüleyici kapatıldı"
+msgstr "prohlížeč vysílání zavřen"
+
+msgid "yayın açıldı (yerel görüntüleyici, tam ekran)"
+msgstr "vysílání otevřeno (místní prohlížeč, celá obrazovka)"
+
+msgid "yayın açıldı ({})"
+msgstr "vysílání otevřeno ({})"
+
+msgid "yayın varsayılan tarayıcıda açıldı"
+msgstr "vysílání otevřeno ve výchozím prohlížeči"
+
+msgid "tarayıcı bulunamadı"
+msgstr "prohlížeč nenalezen"
+
+msgid "girdi gönderilemedi: {}"
+msgstr "vstup nelze odeslat: {}"
+
+msgid "bilinmeyen tuş: {}"
+msgstr "neznámá klávesa: {}"
+
+msgid "'{}' karakteri öğrencinin klavye düzeninde ({}) yok"
+msgstr "znak '{}' není v rozložení klávesnice žáka ({})"
+
+msgid "öğrencinin klavye düzeninde ({}) olmayan karakterler atlandı: {}"
+msgstr "přeskočeny znaky, které nejsou v rozložení klávesnice žáka ({}): {}"
+
+msgid "uzaktan kontrol için öğrenci bilgisayarında takip-system-agent servisi (uinput) çalışmalı; X11'de xdotool da olur"
+msgstr "pro vzdálené ovládání musí na počítači žáka běžet služba takip-system-agent (uinput); v X11 stačí i xdotool"
+
+msgid "internet erişimi açıldı"
+msgstr "přístup k internetu povolen"
+
+msgid "internet erişimi kesildi (nftables)"
+msgstr "přístup k internetu odpojen (nftables)"
+
+msgid "nftables hatası: {}"
+msgstr "chyba nftables: {}"
+
+msgid "root yetkisi gerekiyor: öğrenci bilgisayarında takip-system-agent servisi çalışmalı"
+msgstr "jsou potřeba práva root: na počítači žáka musí běžet služba takip-system-agent"
+
+msgid "internet erişimi açıldı (iptables)"
+msgstr "přístup k internetu povolen (iptables)"
+
+msgid "root yetkisi gerekiyor: takip-system-agent servisi çalışmalı"
+msgstr "jsou potřeba práva root: musí běžet služba takip-system-agent"
+
+msgid "internet erişimi kesildi (iptables)"
+msgstr "přístup k internetu odpojen (iptables)"
+
+msgid "nftables / iptables bulunamadı"
+msgstr "nftables / iptables nenalezeno"
+
+msgid "eski kiosk dosyası yedeklenemedi: {}"
+msgstr "starý soubor kiosku nelze zálohovat: {}"
+
+msgid "{} (takip-agent yazdı; panelden kaldırılır)\n{}"
+msgstr "{} (zapsal takip-agent; odebírá se z panelu)\n{}"
+
+msgid "{} yazılamadı: {}"
+msgstr "{} nelze zapsat: {}"
+
+msgid "öğrenci kısıtlaması açıldı (Xfce kiosk){}; masaüstü menüsü bir sonraki girişte kısıtlanır"
+msgstr "omezení žáků zapnuto (kiosk Xfce){}; nabídka plochy se omezí od dalšího přihlášení"
+
+msgid "öğrenci kısıtlaması kaldırıldı{}"
+msgstr "omezení žáků zrušeno{}"
+
+msgid "yeniden başlatma başarısız"
+msgstr "restart selhal"
+
+msgid "kapatma başarısız"
+msgstr "vypnutí selhalo"
+
+msgid "oturum kapatılamadı"
+msgstr "nelze odhlásit"
+
+msgid "bilinmeyen güç işlemi: {}"
+msgstr "neznámá operace napájení: {}"
+
+msgid "Başka bir takip-agent ({}) çalışıyor, bitmesi bekleniyor"
+msgstr "Běží jiný takip-agent ({}), čeká se na jeho konec"
+
+msgid "Grafik oturum bulundu: WAYLAND_DISPLAY={} DISPLAY={} masaüstü={}"
+msgstr "Nalezena grafická relace: WAYLAND_DISPLAY={} DISPLAY={} plocha={}"
+
+msgid "Grafik oturum sona erdi, çıkılıyor"
+msgstr "Grafická relace skončila, ukončuje se"
+
+msgid "Başlatıldı {} — kimlik: {}, rol: {}, sunucu: {}{}"
+msgstr "Spuštěno {} — identita: {}, role: {}, server: {}{}"
+
+msgid "Takip Öğretmen Paneli"
+msgstr "Učitelský panel Takip"
+
+msgid "Laboratuvar Yönetim Sistemi"
+msgstr "Systém správy počítačové učebny"
+
+msgid "Wayland Linux laboratuvar bilgisayarlarını izleyin ve yönetin"
+msgstr "Sledujte a spravujte počítače s Linuxem a Waylandem v učebně"
+
+msgid "Tüm Öğrenci Ekranlarını Kilitle"
+msgstr "Zamknout obrazovky všech žáků"
+
+msgid "Sınıf İnternetini Kes (nftables)"
+msgstr "Odpojit internet třídy (nftables)"
+
+msgid "Tüm Kısıtlamaları Kaldır"
+msgstr "Zrušit všechna omezení"
+
+msgid "{} ekranı"
+msgstr "obrazovka {}"
+
+msgid "Oturum sona erdi"
+msgstr "Relace vypršela"
+
+msgid "Hata {}"
+msgstr "Chyba {}"
+
+msgid "hiç"
+msgstr "nikdy"
+
+msgid "{} sn önce"
+msgstr "před {} s"
+
+msgid "{} dk önce"
+msgstr "před {} min"
+
+msgid "{} sa önce"
+msgstr "před {} h"
+
+msgid "Yeni parolalar aynı değil."
+msgstr "Nová hesla se neshodují."
+
+msgid "Görüntü yok"
+msgstr "Bez obrazu"
+
+msgid "Makine filodan çıkarılmış"
+msgstr "Stroj byl odebrán z flotily"
+
+msgid "Makine çevrimdışı"
+msgstr "Stroj je offline"
+
+msgid "Ajan bu özelliği desteklemiyor (uzakyonetim-ajan 0.1.0-14 ve sonrası gerekir)"
+msgstr "Agent tuto funkci nepodporuje (je třeba uzakyonetim-ajan 0.1.0-14 nebo novější)"
+
+msgid "Makinenin yerel politikası ad değiştirmeyi kapatıyor"
+msgstr "Místní zásady stroje nedovolují změnu názvu"
+
+msgid "Bilgisayarın adını (hostname) değiştir"
+msgstr "Změnit název počítače (hostname)"
+
+msgid "Adı değiştir"
+msgstr "Změnit název"
+
+msgid "Yeni bilgisayar adı"
+msgstr "Nový název počítače"
+
+msgid "İngilizce harf, rakam ve kısa çizgi; Türkçe harf, boşluk ve nokta olmaz (ör. tahta-12, Lab1-Sinif3). "
+msgstr "Anglická písmena, číslice a spojovník; bez tureckých písmen, mezer a teček (např. tahta-12, Lab1-Trida3). "
+
+msgid "Ad makinede hemen değişir; açık oturumlardaki bazı uygulamalar için oturumu kapatıp açmak ya da yeniden başlatmak gerekebilir."
+msgstr "Název se na stroji změní hned; některé aplikace v otevřených relacích mohou vyžadovat nové přihlášení nebo restart."
+
+msgid "Ad aynı."
+msgstr "Název je stejný."
+
+msgid "{} — Bilgisayar adı"
+msgstr "{} — Název počítače"
+
+msgid "Ajan bu özelliği desteklemiyor (uzakyonetim-ajan 0.1.0-15 ve sonrası gerekir)"
+msgstr "Agent tuto funkci nepodporuje (je třeba uzakyonetim-ajan 0.1.0-15 nebo novější)"
+
+msgid "Makinenin yerel politikası ağ ayarını kapatıyor"
+msgstr "Místní zásady stroje nedovolují nastavení sítě"
+
+msgid "Ethernet / Wi-Fi bağlantılarına statik IP ya da DHCP"
+msgstr "Pevná IP nebo DHCP pro připojení Ethernet / Wi-Fi"
+
+msgid "IP değiştir"
+msgstr "Změnit IP"
+
+msgid "Uygulanıyor"
+msgstr "Použije se"
+
+msgid "Uygulandı"
+msgstr "Použito"
+
+msgid "Geri alındı"
+msgstr "Vráceno zpět"
+
+msgid "Hata"
+msgstr "Chyba"
+
+msgid "Bağlantılar yükleniyor…"
+msgstr "Načítají se připojení…"
+
+msgid "{} — IP ayarı"
+msgstr "{} — Nastavení IP"
+
+msgid "Son değişiklik ({}): "
+msgstr "Poslední změna ({}): "
+
+msgid "Ethernet ya da Wi-Fi bağlantısı yok."
+msgstr "Žádné připojení Ethernet ani Wi-Fi."
+
+msgid "ağ geçidi {}"
+msgstr "brána {}"
+
+msgid "Statik: {}"
+msgstr "Pevná: {}"
+
+msgid "DHCP (otomatik)"
+msgstr "DHCP (automaticky)"
+
+msgid "Yöntem: {}"
+msgstr "Způsob: {}"
+
+msgid "Şu an: {}"
+msgstr "Nyní: {}"
+
+msgid "adres yok"
+msgstr "bez adresy"
+
+msgid "Etkin değil"
+msgstr "Neaktivní"
+
+msgid "Ajan sunucuya bu bağlantıdan ulaşıyor"
+msgstr "Agent se k serveru dostává tímto připojením"
+
+msgid "sunucu bağlantısı"
+msgstr "připojení k serveru"
+
+msgid "Düzenle"
+msgstr "Upravit"
+
+msgid "IP adresi / ağ öneki"
+msgstr "IP adresa / síťová předpona"
+
+msgid "Ağ geçidi (boş bırakılabilir)"
+msgstr "Brána (může zůstat prázdná)"
+
+msgid "DNS sunucuları (boşlukla ayırın, en çok 3)"
+msgstr "Servery DNS (oddělené mezerou, nejvýše 3)"
+
+msgid "Otomatik (DHCP)"
+msgstr "Automaticky (DHCP)"
+
+msgid "Statik IP"
+msgstr "Pevná IP"
+
+msgid "Bu bağlantı sunucuyla iletişimde kullanılıyor: adres değişince makine kısa süre çevrimdışı görünür. "
+msgstr "Toto připojení slouží ke komunikaci se serverem: při změně adresy bude stroj krátce offline. "
+
+msgid "Yeni ayarla 60 saniye içinde sunucuya ulaşamazsa makine eski ayara kendiliğinden döner."
+msgstr "Pokud se s novým nastavením nespojí se serverem do 60 sekund, vrátí se stroj sám k původnímu."
+
+msgid "Bağlantı kısa süre kopup yeniden kurulur. Sunucuya ulaşılamazsa eski ayara dönülür."
+msgstr "Připojení se krátce přeruší a obnoví. Není-li server dostupný, vrátí se původní nastavení."
+
+msgid "Bağlantı şu an etkin değil: ayar kaydedilir, bir sonraki bağlanmada geçerli olur."
+msgstr "Připojení teď není aktivní: nastavení se uloží a začne platit při dalším připojení."
+
+msgid "Uygula"
+msgstr "Použít"
+
+msgid "statik {}"
+msgstr "pevná {}"
+
+msgid "{} — \"{}\" bağlantısı {} olarak ayarlansın mı?\n\nMakine kısa süre çevrimdışı görünecek; sunucuya ulaşamazsa 60 sn içinde eski ayara döner."
+msgstr "{} — nastavit připojení \"{}\" na {}?\n\nStroj bude krátce offline; nespojí-li se se serverem, do 60 s se vrátí k původnímu nastavení."
+
+msgid "Gönderildi: {}. Makine birkaç saniye içinde uygular; {} sn içinde sunucuya ulaşamazsa eski ayara döner. Sonucu görmek için yaklaşık bir dakika sonra \"Yenile\"ye basın."
+msgstr "Odesláno: {}. Stroj to použije během několika sekund; nespojí-li se se serverem do {} s, vrátí se k původnímu nastavení. Výsledek uvidíte po stisku \"Obnovit\" asi za minutu."
+
+msgid "Kaydedildi: {} (bağlantı etkin olunca geçerli)."
+msgstr "Uloženo: {} (platí, až bude připojení aktivní)."
+
+msgid "Kullanıcılar"
+msgstr "Uživatelé"
+
+msgid "Bu bilgisayarda yeni oturum hesabı aç (Bacak Onay ile)"
+msgstr "Vytvořit na tomto počítači nový účet (přes Bacak Onay)"
+
+msgid "Makine çevrimdışı ya da yerel politikası hesap açmayı kapatıyor"
+msgstr "Stroj je offline nebo jeho místní zásady nedovolují vytvářet účty"
+
+msgid "+ Kullanıcı ekle"
+msgstr "+ Přidat uživatele"
+
+msgid "iptal"
+msgstr "zrušit"
+
+msgid "Çevrimiçi"
+msgstr "Online"
+
+msgid "Son görülme: {}"
+msgstr "Naposledy viděn: {}"
+
+msgid "Oturum: {}"
+msgstr "Relace: {}"
+
+msgid "Giriş ekranı"
+msgstr "Přihlašovací obrazovka"
+
+msgid "Süreci sonlandır"
+msgstr "Ukončit proces"
+
+msgid "Cihazı engelle"
+msgstr "Zablokovat zařízení"
+
+msgid "Karantinaya al"
+msgstr "Do karantény"
+
+msgid "Cihaza izin ver"
+msgstr "Povolit zařízení"
+
+msgid "İzin listesine ekle"
+msgstr "Přidat na seznam povolených"
+
+msgid "Kargu: bağımsız (olaylar makinede kalır)"
+msgstr "Kargu: samostatný (události zůstávají na stroji)"
+
+msgid "{} önemli olay (24 sa)"
+msgstr "důležité události: {} (24 h)"
+
+msgid "son 24 saatte önemli olay yok"
+msgstr "za posledních 24 hodin žádné důležité události"
+
+msgid "Tüm makineler"
+msgstr "Všechny stroje"
+
+msgid "{}: {} — {}\nEylem makinede hemen uygulanır ve denetim kaydına yazılır."
+msgstr "{}: {} — {}\nAkce se na stroji provede hned a zapíše se do auditního protokolu."
+
+msgid "Uygulanıyor…"
+msgstr "Provádí se…"
+
+msgid "Makinenin Kargu'su"
+msgstr "Kargu stroje"
+
+msgid "skor {}"
+msgstr "skóre {}"
+
+msgid "YZ ({})"
+msgstr "AI ({})"
+
+msgid "kural motoru"
+msgstr "pravidlový systém"
+
+msgid "Önerilen adımlar"
+msgstr "Doporučené kroky"
+
+msgid "Makine çevrimdışı."
+msgstr "Stroj je offline."
+
+msgid "Bu makinenin yerel Kargu ayarı (uzak_eylem = {}) bu eylemleri sunucuya açmıyor."
+msgstr "Místní nastavení Kargu na tomto stroji (uzak_eylem = {}) tyto akce serveru nezpřístupňuje."
+
+msgid "Ayrıntı"
+msgstr "Podrobnosti"
+
+msgid "Olaylar"
+msgstr "Události"
+
+msgid "Durum"
+msgstr "Stav"
+
+msgid "Portlar"
+msgstr "Porty"
+
+msgid "Cihazlar"
+msgstr "Zařízení"
+
+msgid "Karantina"
+msgstr "Karanténa"
+
+msgid "Kayıtlı olay yok."
+msgstr "Žádné zaznamenané události."
+
+msgid "yalnız izleme"
+msgstr "jen sledování"
+
+msgid "koruyucu eylemler"
+msgstr "ochranné akce"
+
+msgid "tüm eylemler"
+msgstr "všechny akce"
+
+msgid "Ekran"
+msgstr "Obrazovka"
+
+msgid "Kargu {} · istemci kipi · sunucuya izin verilen: {}"
+msgstr "Kargu {} · režim klienta · povoleno serveru: {}"
+
+msgid "Kayıt yok."
+msgstr "Žádné záznamy."
+
+msgid "Kargu {} · {} saattir çalışıyor"
+msgstr "Kargu {} · běží {} hodin"
+
+msgid "Son 24 saat: {} kritik · {} yüksek · {} orta"
+msgstr "Posledních 24 hodin: kritické {} · vysoké {} · střední {}"
+
+msgid "Politika: USB {} · çalıştırma {}"
+msgstr "Zásady: USB {} · spouštění {}"
+
+msgid "Sertlik: {}/{} ayar uygun · YZ: {}"
+msgstr "Zabezpečení: {}/{} nastavení v pořádku · UI: {}"
+
+msgid "kapalı"
+msgstr "vypnuta"
+
+msgid "Proto"
+msgstr "Proto"
+
+msgid "Yerel"
+msgstr "Místní"
+
+msgid "Uzak"
+msgstr "Vzdálené"
+
+msgid "Süreç"
+msgstr "Proces"
+
+msgid "Sonlandır"
+msgstr "Ukončit"
+
+msgid "Cihaz"
+msgstr "Zařízení"
+
+msgid "Veri yolu"
+msgstr "Sběrnice"
+
+msgid "Engelle"
+msgstr "Blokovat"
+
+msgid "İzin ver"
+msgstr "Povolit"
+
+msgid "Zaman"
+msgstr "Čas"
+
+msgid "Şimdi ekran al"
+msgstr "Sejmout nyní"
+
+msgid "{} filodan çıkarılsın mı? Ajanın sertifikası iptal edilir; yeniden eklemek için yeni katılım kodu gerekir."
+msgstr "Odebrat {} ze správy? Certifikát agenta bude zneplatněn; k opětovnému přidání bude potřeba nový připojovací kód."
+
+msgid "Filodan çıkar"
+msgstr "Odebrat ze správy"
+
+msgid "{} — Ekran"
+msgstr "{} — Obrazovka"
+
+msgid "{} · ajan {} · kayıt {}"
+msgstr "{} · agent {} · registrace {}"
+
+msgid "geçmiş"
+msgstr "historie"
+
+msgid "yükleniyor…"
+msgstr "načítání…"
+
+msgid "statik"
+msgstr "pevná"
+
+msgid "makine çevrimdışı"
+msgstr "počítač offline"
+
+msgid "ajan bildirmiyor (uzakyonetim-ajan 0.1.0-15 ve sonrası)"
+msgstr "agent to nehlásí (uzakyonetim-ajan 0.1.0-15 a novější)"
+
+msgid "Kullanıcılar yükleniyor…"
+msgstr "Načítání uživatelů…"
+
+msgid "{} — Kullanıcılar"
+msgstr "{} — Uživatelé"
+
+msgid "hesap açma"
+msgstr "vytváření účtů"
+
+msgid "hesap silme"
+msgstr "mazání účtů"
+
+msgid "ekran izleme"
+msgstr "sledování obrazovky"
+
+msgid "bilgisayar adı"
+msgstr "název počítače"
+
+msgid "ağ ayarı"
+msgstr "nastavení sítě"
+
+msgid "Bu makinenin yerel politikası kapalı tutuyor: {}"
+msgstr "Místní zásady tohoto počítače blokují: {}"
+
+msgid "yalnız parola"
+msgstr "pouze heslo"
+
+msgid " yönetici"
+msgstr " správce"
+
+msgid "Bacak Onay kaldır"
+msgstr "Odebrat Bacak Onay"
+
+msgid "Bacak Onay kur"
+msgstr "Nastavit Bacak Onay"
+
+msgid "Normal kullanıcı yok."
+msgstr "Žádní běžní uživatelé."
+
+msgid "{} için Bacak Onay kaldırılsın mı? Giriş yalnız parolayla yapılır."
+msgstr "Odebrat Bacak Onay pro {}? Přihlášení bude jen heslem."
+
+msgid "{} hesabı {} makinesinden silinsin mi?\nEv dizini ve içindeki tüm dosyalar da silinir; geri alınamaz."
+msgstr "Smazat účet {} z počítače {}?\nSmaže se i domovská složka a všechny soubory v ní; nelze vrátit zpět."
+
+msgid "Yeni hesap"
+msgstr "Nový účet"
+
+msgid "Ad Soyad"
+msgstr "Jméno a příjmení"
+
+msgid "İlk parola (en az 8 karakter)"
+msgstr "První heslo (nejméně 8 znaků)"
+
+msgid " Bacak Onay iki adımlı girişi kur"
+msgstr " Nastavit dvoufázové přihlášení Bacak Onay"
+
+msgid " İlk girişte kendi parolasını belirlesin"
+msgstr " Ať si při prvním přihlášení zvolí vlastní heslo"
+
+msgid "Önerilir: verdiğiniz ilk parola yalnız ilk giriş için geçerli olur, sonrasını siz de bilmezsiniz."
+msgstr "Doporučeno: první heslo od vás platí jen pro první přihlášení, další už neznáte ani vy."
+
+msgid "Hesabı aç"
+msgstr "Vytvořit účet"
+
+msgid "Telefondaki 6 haneli kod"
+msgstr "6místný kód z telefonu"
+
+msgid "✓ {}@{} için iki adımlı giriş etkin. Turan giriş ekranı paroladan sonra kodu soracak."
+msgstr "✓ Dvoufázové přihlášení pro {}@{} je aktivní. Přihlašovací obrazovka Turan se po hesle zeptá na kód."
+
+msgid "Kullanıcılara dön"
+msgstr "Zpět na uživatele"
+
+msgid "Onayla ve etkinleştir"
+msgstr "Potvrdit a zapnout"
+
+msgid "{}@{} — Bacak Onay kaydı"
+msgstr "{}@{} — registrace Bacak Onay"
+
+msgid "Kullanıcı telefonunda Bacak Onay → QR tara ile bu kodu okutsun, ardından uygulamada görünen kodu aşağıya girin."
+msgstr "Uživatel naskenuje tento kód telefonem: Bacak Onay → Skenovat QR; potom níže zadejte kód zobrazený v aplikaci."
+
+msgid "Bacak Onay QR kodu"
+msgstr "QR kód Bacak Onay"
+
+msgid "Kamera yoksa elle giriş anahtarı:"
+msgstr "Klíč k ručnímu zadání, pokud není fotoaparát:"
+
+msgid "Bu QR bir kez gösterilir ve sunucuda saklanmaz. 10 dakika içinde onaylanmazsa geçersiz olur."
+msgstr "Tento QR kód se zobrazí jednou a na serveru se neukládá. Bez potvrzení do 10 minut pozbude platnosti."
+
+msgid "Doğrulama kodu"
+msgstr "Ověřovací kód"
+
+msgid "giriş yaptı"
+msgstr "přihlášení"
+
+msgid "yanlış PIN"
+msgstr "chybný PIN"
+
+msgid "kilitliyken denedi"
+msgstr "pokus během uzamčení"
+
+msgid "hesap: {}"
+msgstr "účet: {}"
+
+msgid "hiç kullanılmadı"
+msgstr "nikdy nepoužito"
+
+msgid "Değiştir"
+msgstr "Změnit"
+
+msgid "desteklemiyor (eski ajan ya da yerel politika kapalı)"
+msgstr "nepodporováno (starý agent nebo vypnuto místními zásadami)"
+
+msgid "henüz eşitlenmedi"
+msgstr "zatím nesynchronizováno"
+
+msgid "bağlanınca eşitlenecek"
+msgstr "synchronizuje se po připojení"
+
+msgid "{} PIN geçerli · {}"
+msgstr "Platné PINy: {} · {}"
+
+msgid "Son giriş"
+msgstr "Poslední přihlášení"
+
+msgid "Değişiklik"
+msgstr "Změna"
+
+msgid "Henüz giriş PIN'i yok."
+msgstr "Zatím žádný přihlašovací PIN."
+
+msgid "Makinelerde durum"
+msgstr "Stav na počítačích"
+
+msgid "✓ Çevrimiçi makineler eşitlendi."
+msgstr "✓ Počítače online jsou synchronizovány."
+
+msgid "Şimdi eşitle"
+msgstr "Synchronizovat nyní"
+
+msgid "Son PIN girişleri (filo)"
+msgstr "Poslední přihlášení PINem (správa)"
+
+msgid "kişisel PIN"
+msgstr "osobní PIN"
+
+msgid "Henüz PIN ile giriş yok."
+msgstr "Zatím žádné přihlášení PINem."
+
+msgid "{} — değiştir"
+msgstr "{} — změna"
+
+msgid "Yeni giriş PIN'i"
+msgstr "Nový přihlašovací PIN"
+
+msgid "Öğretmenin adı"
+msgstr "Jméno učitele"
+
+msgid "Açılacak hesap (her makinede bu adla)"
+msgstr "Otevíraný účet (pod tímto názvem na každém počítači)"
+
+msgid "Yeni PIN (boş: değişmez)"
+msgstr "Nový PIN (prázdné: beze změny)"
+
+msgid "PIN filodaki bütün makinelerde geçerlidir: o hesabın bulunduğu her makinenin Turan giriş ekranında Öğretmen → PIN ile Giriş. "
+msgstr "PIN platí na všech spravovaných počítačích: na přihlašovací obrazovce Turan každého počítače s tímto účtem, Učitel → Přihlásit se PINem. "
+
+msgid "Hesabın olmadığı ya da yönetici (sudo) olduğu makinede uygulanmaz. Aynı hesapta iki öğretmen aynı PIN'i kullanamaz. "
+msgstr "Nepoužije se tam, kde účet není nebo je správcovský (sudo). Dva učitelé nemohou v jednom účtu používat stejný PIN. "
+
+msgid "PIN yalnız özet olarak saklanır."
+msgstr "PIN se ukládá jen jako otisk."
+
+msgid "Kaydet"
+msgstr "Uložit"
+
+msgid "PIN'i tanımla"
+msgstr "Nastavit PIN"
+
+msgid "PIN'ler aynı değil"
+msgstr "PINy se neshodují"
+
+msgid "✓ {} için PIN güncellendi; çevrimiçi makinelere gönderiliyor."
+msgstr "✓ PIN pro {} aktualizován; odesílá se na počítače online."
+
+msgid "✓ {} için PIN tanımlandı; çevrimiçi makinelere gönderiliyor."
+msgstr "✓ PIN pro {} nastaven; odesílá se na počítače online."
+
+msgid "{} öğretmeninin giriş PIN'i bütün filodan silinsin mi?"
+msgstr "Smazat přihlašovací PIN učitele {} ze všech počítačů?"
+
+msgid "✓ {} için PIN silindi; makinelerden kaldırılıyor."
+msgstr "✓ PIN pro {} smazán; odebírá se z počítačů."
+
+msgid "Elle kopyalayın"
+msgstr "Zkopírujte ručně"
+
+msgid "Komutu kopyala"
+msgstr "Kopírovat příkaz"
+
+msgid "Makine ekle"
+msgstr "Přidat počítač"
+
+msgid "Eklenecek BacakOS makinesinde (uzakyonetim-ajan kurulu) şu komutu çalıştırın:"
+msgstr "Na přidávaném počítači s BacakOS (s nainstalovaným uzakyonetim-ajan) spusťte tento příkaz:"
+
+msgid "Kod tek kullanımlıktır ve {} dakika geçerlidir. Sunucunun CA parmak izini içerir; makine yalnızca bu sunucuya bağlanır."
+msgstr "Kód je jednorázový a platí {} min. Obsahuje otisk CA serveru; počítač se připojí jen k tomuto serveru."
+
+msgid "Ardından makinede: sudo systemctl enable --now uzakyonetim-ajan"
+msgstr "Potom na počítači: sudo systemctl enable --now uzakyonetim-ajan"
+
+msgid "Kaydedildi; bağlı makinelere hemen iletildi."
+msgstr "Uloženo; ihned předáno připojeným počítačům."
+
+msgid "{} panel yöneticiliğinden çıkarılsın mı? Panelde açık oturumu hemen kapanır; bilgisayarlardaki hesaplara dokunulmaz."
+msgstr "Odebrat {} ze správců panelu? Otevřená relace v panelu se ihned ukončí; účty na počítačích zůstanou beze změny."
+
+msgid "{}, telefonunda Bacak Onay → QR tara ile bu kodu okutsun, ardından uygulamadaki kodu girin."
+msgstr "{} naskenuje tento kód telefonem: Bacak Onay → Skenovat QR; potom zadejte kód z aplikace."
+
+msgid "10 dakika içinde onaylanmazsa geçersiz olur."
+msgstr "Bez potvrzení do 10 minut pozbude platnosti."
+
+msgid "{} — yeni panel yöneticisi"
+msgstr "{} — nový správce panelu"
+
+msgid "✓ {} artık panele giriş yapabilir."
+msgstr "✓ {} se nyní může přihlásit do panelu."
+
+msgid "Henüz yönetici yok. Paket kurulumunun yazdığı kurulum bağlantısıyla açın."
+msgstr "Zatím žádný správce. Otevřete stránku odkazem pro nastavení, který vypsala instalace balíčku."
+
+msgid "Bağlantıyı sunucuda görmek için:"
+msgstr "Odkaz na serveru zobrazíte takto:"
+
+msgid "ve adresin sonuna #kurulum=<jeton> ekleyin."
+msgstr "a na konec adresy přidejte #kurulum=<token>."
+
+msgid "Parola (en az 12 karakter)"
+msgstr "Heslo (nejméně 12 znaků)"
+
+msgid "Uzak Yönetim"
+msgstr "Vzdálená správa"
+
+msgid "BacakOS filo yönetimi"
+msgstr "Správa počítačů BacakOS"
+
+msgid "Bacak Onay kodu"
+msgstr "Kód Bacak Onay"
+
+msgid "Giriş"
+msgstr "Přihlásit se"
+
+msgid "Parolamı unuttum"
+msgstr "Zapomenuté heslo"
+
+msgid "Telefonunuzdaki Bacak Onay koduyla kimliğinizi doğrulayın ve yeni bir parola belirleyin. Panele yeni parola kaydedildikten sonra girilir; eski parolayla açılmış oturumlar kapanır."
+msgstr "Potvrďte totožnost kódem Bacak Onay z telefonu a zvolte nové heslo. Do panelu vstoupíte po jeho uložení; relace otevřené starým heslem se ukončí."
+
+msgid "Yeni parola (en az 12 karakter)"
+msgstr "Nové heslo (nejméně 12 znaků)"
+
+msgid "Yeni parola (tekrar)"
+msgstr "Nové heslo (znovu)"
+
+msgid "Parolayı değiştir ve gir"
+msgstr "Změnit heslo a přihlásit se"
+
+msgid "Girişe dön"
+msgstr "Zpět na přihlášení"
+
+msgid "İlk kurulum — panel yöneticisini oluşturun"
+msgstr "První nastavení — vytvořte správce panelu"
+
+msgid "Makineler"
+msgstr "Počítače"
+
+msgid "Giriş PIN'leri"
+msgstr "Přihlašovací PINy"
+
+msgid "Denetim kaydı"
+msgstr "Záznam auditu"
+
+msgid "+ Makine ekle"
+msgstr "+ Přidat počítač"
+
+msgid "Çıkış"
+msgstr "Odhlásit se"
+
+msgid "Henüz makine yok. \"+ Makine ekle\" ile bir katılım kodu oluşturun."
+msgstr "Zatím žádné počítače. Tlačítkem \"+ Přidat počítač\" vytvořte připojovací kód."
+
+msgid "Öğretmenlerin Turan giriş ekranında (Öğretmen → PIN ile Giriş) kullandığı PIN'ler. Burada tanımlanan PIN filodaki bütün makinelerde geçerlidir; her giriş hangi öğretmenin PIN'iyle ve hangi makinede yapıldığıyla birlikte kaydedilir (90 gün)."
+msgstr "PINy, které učitelé používají na přihlašovací obrazovce Turan (Učitel → Přihlásit se PINem). Zde nastavený PIN platí na všech spravovaných počítačích; každé přihlášení se zaznamená s učitelem a počítačem (90 dní)."
+
+msgid "Makine"
+msgstr "Počítač"
+
+msgid "En az önem"
+msgstr "Nejnižší závažnost"
+
+msgid "Hepsi"
+msgstr "Vše"
+
+msgid "Düşük"
+msgstr "Nízká"
+
+msgid "Yüksek"
+msgstr "Vysoká"
+
+msgid "Kritik"
+msgstr "Kritická"
+
+msgid "Kargu koruma kalkanının olayları. Yalnız yerel yöneticinin Kargu panelinde \"Olayları Uzak Yönetim sunucusuna gönder\"i açtığı makinelerden gelir; bağımsız çalışan makinelerin olayları makineden çıkmaz. 30 gün saklanır."
+msgstr "Události ochranného štítu Kargu. Přicházejí jen z počítačů, kde místní správce v panelu Kargu zapnul \"Odesílat události na server Vzdálené správy\"; události samostatných počítačů je neopouštějí. Uchovávají se 30 dní."
+
+msgid "Bu süzgeçle olay yok."
+msgstr "Tomuto filtru neodpovídají žádné události."
+
+msgid "Önem"
+msgstr "Závažnost"
+
+msgid "Olay"
+msgstr "Událost"
+
+msgid "Özne"
+msgstr "Předmět"
+
+msgid "Yönetici"
+msgstr "Správce"
+
+msgid "İşlem"
+msgstr "Akce"
+
+msgid "Sonuç"
+msgstr "Výsledek"
+
+msgid "Ekran izleme"
+msgstr "Sledování obrazovky"
+
+msgid "Ekran görüntüsü aralığı"
+msgstr "Interval snímků obrazovky"
+
+msgid "Kapalı"
+msgstr "Vypnuto"
+
+msgid "30 saniye"
+msgstr "30 sekund"
+
+msgid "1 dakika"
+msgstr "1 minuta"
+
+msgid "5 dakika"
+msgstr "5 minut"
+
+msgid "15 dakika"
+msgstr "15 minut"
+
+msgid "1 saat"
+msgstr "1 hodina"
+
+msgid "İzleme açıkken makinelerin ekranında \"İzleniyor\" göstergesi görünür."
+msgstr "Při zapnutém sledování je na obrazovkách počítačů vidět označení \"Sledováno\"."
+
+msgid "Panel yöneticileri"
+msgstr "Správci panelu"
+
+msgid "Bu panele giriş yapabilen kişiler. Her biri kendi parolası ve Bacak Onay koduyla girer."
+msgstr "Lidé, kteří se mohou přihlásit do tohoto panelu. Každý má vlastní heslo a kód Bacak Onay."
+
+msgid "Buradan eklenen kişi bilgisayarlarda hesap açmaz. Bir bilgisayara oturum açacak kullanıcı eklemek için Makineler'de o bilgisayarın kartındaki \"+ Kullanıcı ekle\" düğmesini kullanın."
+msgstr "Osoba přidaná zde nedostane účet na počítačích. Chcete-li přidat uživatele, který se bude přihlašovat k počítači, použijte tlačítko \"+ Přidat uživatele\" na kartě daného počítače v části Počítače."
+
+msgid "Yeni panel yöneticisi"
+msgstr "Nový správce panelu"
+
+msgid "nmcli çalıştırılamadı: {}"
+msgstr "nmcli nelze spustit: {}"
+
+msgid "bağlantı etkinleşmedi"
+msgstr "připojení se neaktivovalo"
+
+msgid "statik {}, ağ geçidi {}"
+msgstr "pevná {}, brána {}"
+
+msgid "bağlantı kimliği geçersiz"
+msgstr "neplatný identifikátor připojení"
+
+msgid "bağlantı bulunamadı (yalnız Ethernet ve Wi-Fi)"
+msgstr "připojení nenalezeno (jen Ethernet a Wi-Fi)"
+
+msgid "başka bir ağ değişikliği sürüyor; biraz sonra yeniden deneyin"
+msgstr "probíhá jiná změna sítě; zkuste to později"
+
+msgid "{} (bağlantı etkin değil; bir sonraki bağlanmada geçerli)"
+msgstr "{} (připojení není aktivní; platí od příštího připojení)"
+
+msgid "yeni ayarla {} sn içinde sunucuya ulaşılamadı"
+msgstr "s novým nastavením nebyl server dostupný do {} s"
+
+msgid "{}: {}; eski ayara dönüldü"
+msgstr "{}: {}; obnoveno původní nastavení"
+
+msgid "{}: {}; eski ayar da kurulamadı: {}"
+msgstr "{}: {}; nepodařilo se obnovit ani původní nastavení: {}"
+
+msgid "katılım kodu 'uzy1.' ile başlamalı"
+msgstr "připojovací kód musí začínat 'uzy1.'"
+
+msgid "katılım kodu bozuk"
+msgstr "připojovací kód je poškozený"
+
+msgid "katılım kodundaki parmak izi geçersiz"
+msgstr "neplatný otisk v připojovacím kódu"
+
+msgid "kargud'a bağlanılamadı: {}"
+msgstr "nelze se připojit ke kargud: {}"
+
+msgid "kargud yanıtı: {}"
+msgstr "odpověď kargud: {}"
+
+msgid "kargud yanıt vermedi"
+msgstr "kargud neodpověděl"
+
+msgid "kargud hata döndürdü"
+msgstr "kargud vrátil chybu"
+
+msgid "bu makinede Kargu çalışmıyor"
+msgstr "Kargu na tomto počítači neběží"
+
+msgid "bu makinede Kargu bağımsız çalışıyor (calisma_kipi = bagimsiz)"
+msgstr "Kargu na tomto počítači běží samostatně (calisma_kipi = bagimsiz)"
+
+msgid "geçersiz hedef"
+msgstr "neplatný cíl"
+
+msgid "kargud bağlantıyı kapattı"
+msgstr "kargud ukončil spojení"
+
+msgid "kargud akışı kapandı"
+msgstr "proud kargud ukončen"
+
+msgid "katılım kodu gerekli"
+msgstr "je potřeba připojovací kód"
+
+msgid "bu makine zaten kayıtlı; yeniden kaydetmek için --zorla ekleyin"
+msgstr "tento počítač je již registrován; pro novou registraci přidejte --zorla"
+
+msgid "sunucu yanıt vermedi"
+msgstr "server neodpověděl"
+
+msgid "sunucu kaydı reddetti: {}"
+msgstr "server odmítl registraci: {}"
+
+msgid "beklenmeyen yanıt"
+msgstr "neočekávaná odpověď"
+
+msgid "sunucunun gönderdiği CA sabitlenen parmak iziyle eşleşmiyor"
+msgstr "CA zaslaná serverem neodpovídá připnutému otisku"
+
+msgid "kayıtlı değil — önce `kaydol`"
+msgstr "není registrován — nejprve `kaydol`"
+
+msgid "bu makinenin yerel politikası {} işlemine izin vermiyor"
+msgstr "místní zásady tohoto počítače nepovolují akci {}"
+
+msgid "giriş PIN'i"
+msgstr "přihlašovací PIN"
+
+msgid "bilgisayar adı değiştirme"
+msgstr "změna názvu počítače"
+
+msgid "video"
+msgstr "video"
+
+msgid "{} bu makinede yönetici; Bacak Onay kaydını panelden değil, kendi masaüstünden (Kontrol Merkezi → Bacak Onay) yönetir"
+msgstr "{} je na tomto počítači správce; registraci Bacak Onay spravuje na vlastní ploše (Ovládací centrum → Bacak Onay), ne v panelu"
+
+msgid "{} bu makinede normal bir kullanıcı değil"
+msgstr "{} není na tomto počítači běžný uživatel"
+
+msgid "parola en az 8 karakter olmalı"
+msgstr "heslo musí mít nejméně 8 znaků"
+
+msgid "parola kontrol karakteri (satır sonu vb.) içeremez"
+msgstr "heslo nesmí obsahovat řídicí znaky (nový řádek apod.)"
+
+msgid "bu makinenin giriş ekranı ilk girişte parola değiştirmeyi desteklemiyor (bacak-display-manager {} gerekli); makineyi güncelleyin ya da \"ilk girişte parolasını değiştirsin\" seçeneğini kaldırın"
+msgstr "přihlašovací obrazovka tohoto počítače nepodporuje změnu hesla při prvním přihlášení (je třeba bacak-display-manager {}); aktualizujte počítač nebo vypněte volbu \"změnit heslo při prvním přihlášení\""
+
+msgid "{} bu makinede yönetici; panelden silinemez"
+msgstr "{} je na tomto počítači správce; z panelu nelze smazat"
+
+msgid "geçersiz bilgisayar adı"
+msgstr "neplatný název počítače"
+
+msgid "bekleyen kayıt yok — QR'ı yeniden oluşturun"
+msgstr "žádná čekající registrace — vytvořte QR kód znovu"
+
+msgid "kayıt süresi doldu — QR'ı yeniden oluşturun"
+msgstr "registrace vypršela — vytvořte QR kód znovu"
+
+msgid "kod tutmadı — telefonun saatini kontrol edip yeni kodu deneyin"
+msgstr "kód nesouhlasí — zkontrolujte čas v telefonu a zkuste nový kód"
+
+msgid "PIN deposu yazılamadı: {}"
+msgstr "úložiště PINů nelze zapsat: {}"
+
+msgid "en çok {} giriş PIN'i"
+msgstr "nejvýše {} přihlašovacích PINů"
+
+msgid "geçersiz kimlik"
+msgstr "neplatný identifikátor"
+
+msgid "geçersiz öğretmen adı"
+msgstr "neplatné jméno učitele"
+
+msgid "geçersiz PIN özeti"
+msgstr "neplatný otisk PINu"
+
+msgid "bu makinede {} hesabı yok"
+msgstr "na tomto počítači není účet {}"
+
+msgid "{} bu makinede yönetici; yönetici hesaplarında PIN ile giriş yok"
+msgstr "{} je na tomto počítači správce; správcovské účty nemají přihlášení PINem"
+
+msgid "Wayland soketi bulunamadı"
+msgstr "soket Wayland nenalezen"
+
+msgid "grim çalıştırılamadı: {}"
+msgstr "grim nelze spustit: {}"
+
+msgid "PPM başlığı eksik"
+msgstr "chybí hlavička PPM"
+
+msgid "PPM değil (P6 bekleniyordu)"
+msgstr "není to PPM (očekáváno P6)"
+
+msgid "PPM başlığı bozuk"
+msgstr "hlavička PPM je poškozená"
+
+msgid "PPM kısa: {} / {} bayt"
+msgstr "neúplné PPM: {} / {} bajtů"
+
+msgid "sunucunun CA parmak izi katılım koduyla eşleşmiyor"
+msgstr "otisk CA serveru neodpovídá připojovacímu kódu"
+
+msgid "geçersiz sunucu adı: {}"
+msgstr "neplatný název serveru: {}"
+
+msgid "özel anahtar okunamadı"
+msgstr "soukromý klíč nelze přečíst"
+
+msgid "{}: bağlantı zaman aşımı"
+msgstr "{}: vypršel čas připojení"
+
+msgid "IP adresi 192.168.1.50/24 biçiminde olmalı (ağ öneki 8–32)"
+msgstr "IP adresa musí mít tvar 192.168.1.50/24 (prefix sítě 8–32)"
+
+msgid "IP adresi ağın kendi adresi ya da yayın adresi olamaz"
+msgstr "IP adresa nesmí být adresou sítě ani vysílání"
+
+msgid "ağ geçidi geçersiz"
+msgstr "neplatná brána"
+
+msgid "ağ geçidi IP adresiyle aynı ağda olmalı"
+msgstr "brána musí být ve stejné síti jako IP adresa"
+
+msgid "ağ geçidi bilgisayarın kendi adresi olamaz"
+msgstr "brána nesmí být adresou samotného počítače"
+
+msgid "en çok 3 DNS sunucusu"
+msgstr "nejvýše 3 servery DNS"
+
+msgid "DNS sunucusu geçersiz: {}"
+msgstr "neplatný server DNS: {}"
+
+msgid "çerçeve çok büyük"
+msgstr "příliš velký rámec"
+
+msgid "çerçeve sınırı aşıldı"
+msgstr "překročen limit rámce"
+
+msgid "yönetici adı küçük harf/rakam/-/_ olmalı, harfle başlamalı (en fazla 32)"
+msgstr "jméno správce: malá písmena/číslice/-/_, začíná písmenem (nejvýše 32)"
+
+msgid "parola en az 12 karakter olmalı"
+msgstr "heslo musí mít nejméně 12 znaků"
+
+msgid "kod 6 haneli olmalı"
+msgstr "kód musí mít 6 číslic"
+
+msgid "kod tutmadı ya da QR'ın süresi doldu"
+msgstr "kód nesouhlasí nebo QR kód vypršel"
+
+msgid "Çok fazla hatalı deneme. 15 dakika sonra tekrar deneyin."
+msgstr "Příliš mnoho neúspěšných pokusů. Zkuste to za 15 minut."
+
+msgid "kurulum zaten tamamlanmış; giriş yapın"
+msgstr "nastavení už je hotové; přihlaste se"
+
+msgid "Kurulum bağlantısı geçersiz. Paket kurulumunun yazdığı bağlantıyı kullanın (sudo cat /var/lib/uzakyonetim-sunucu/kurulum-jetonu)."
+msgstr "Neplatný odkaz pro nastavení. Použijte odkaz vypsaný při instalaci balíčku (sudo cat /var/lib/uzakyonetim-sunucu/kurulum-jetonu)."
+
+msgid "{} zaten yönetici"
+msgstr "{} už je správce"
+
+msgid "kendi hesabınızı silemezsiniz"
+msgstr "vlastní účet nelze smazat"
+
+msgid "son yönetici silinemez"
+msgstr "posledního správce nelze smazat"
+
+msgid "yönetici bulunamadı"
+msgstr "správce nenalezen"
+
+msgid "geçersiz makine kimliği"
+msgstr "neplatný identifikátor počítače"
+
+msgid "kullanıcı adı küçük harf/rakam/-/_ olmalı, harfle başlamalı (en fazla 32)"
+msgstr "uživatelské jméno: malá písmena/číslice/-/_, začíná písmenem (nejvýše 32)"
+
+msgid "görüntü yok"
+msgstr "žádný obraz"
+
+msgid "bilgisayar adı 1–63 karakter olmalı: İngilizce harf, rakam ve '-'; '-' ile başlayıp bitemez, Türkçe harf, boşluk ve nokta olmaz"
+msgstr "název počítače musí mít 1–63 znaků: anglická písmena, číslice a '-'; nesmí začínat ani končit '-', bez tureckých písmen, mezer a teček"
+
+msgid "makine bulunamadı"
+msgstr "počítač nenalezen"
+
+msgid "bu makine ad değiştirmeyi desteklemiyor (eski ajan ya da yerel politika kapalı)"
+msgstr "tento počítač nepodporuje změnu názvu (starý agent nebo vypnuto místními zásadami)"
+
+msgid "bu makine ağ ayarını desteklemiyor (eski ajan ya da yerel politika kapalı)"
+msgstr "tento počítač nepodporuje nastavení sítě (starý agent nebo vypnuto místními zásadami)"
+
+msgid "{}: statik {}, ağ geçidi {}, DNS {}"
+msgstr "{}: pevná {}, brána {}, DNS {}"
+
+msgid "bu makinede Kargu yok ya da ajan Kargu desteği olmayan eski bir sürüm"
+msgstr "na tomto počítači není Kargu nebo je agent stará verze bez podpory Kargu"
+
+msgid "bu makinede Kargu bağımsız çalışıyor; yerel yönetici 'Olayları sunucuya gönder'i açmalı"
+msgstr "Kargu na tomto počítači běží samostatně; místní správce musí zapnout 'Odesílat události na server'"
+
+msgid "geçersiz PIN kimliği"
+msgstr "neplatný identifikátor PINu"
+
+msgid "öğretmen adı 1–64 karakter olmalı"
+msgstr "jméno učitele musí mít 1–64 znaků"
+
+msgid "PIN 6–8 rakam olmalı"
+msgstr "PIN musí mít 6–8 číslic"
+
+msgid "PIN bulunamadı (silinmiş olabilir)"
+msgstr "PIN nenalezen (možná byl smazán)"
+
+msgid "yeni öğretmen için PIN gerekli"
+msgstr "nový učitel potřebuje PIN"
+
+msgid "filoda en çok {} giriş PIN'i olabilir"
+msgstr "spravovat lze nejvýše {} přihlašovacích PINů"
+
+msgid "{} hesabında \"{}\" adlı bir PIN zaten var"
+msgstr "účet {} už má PIN s názvem \"{}\""
+
+msgid "bu PIN bu hesapta başka bir öğretmende kullanılıyor; başka bir PIN seçin"
+msgstr "tento PIN v tomto účtu používá jiný učitel; zvolte jiný"
+
+msgid "bu PIN yeni hesapta başka bir öğretmende kullanılıyor"
+msgstr "tento PIN v novém účtu používá jiný učitel"
+
+msgid "Uzak Yönetim CA"
+msgstr "CA Vzdálené správy"
+
+msgid "ca.key: {} — önce `kurulum`"
+msgstr "ca.key: {} — nejprve `kurulum`"
+
+msgid "geçersiz ad: {}"
+msgstr "neplatný název: {}"
+
+msgid "düşük"
+msgstr "nízká"
+
+msgid "yüksek"
+msgstr "vysoká"
+
+msgid "kapandı"
+msgstr "ukončeno"
+
+msgid "makine şu an çevrimdışı"
+msgstr "počítač je nyní offline"
+
+msgid "bağlantı koptu"
+msgstr "spojení přerušeno"
+
+msgid "makine zamanında yanıt vermedi"
+msgstr "počítač neodpověděl včas"
+
+msgid "ilk çerçeve gelmedi"
+msgstr "první snímek nedorazil"
+
+msgid "bağlantı kapandı"
+msgstr "spojení ukončeno"
+
+msgid "tanınmayan ya da iptal edilmiş sertifika"
+msgstr "neznámý nebo zneplatněný certifikát"
+
+msgid "katılım kodu geçersiz, kullanılmış ya da süresi dolmuş"
+msgstr "připojovací kód je neplatný, použitý nebo vypršel"
+
+msgid "makine bu arada filodan çıkarıldı"
+msgstr "počítač byl mezitím odebrán ze správy"
+
+msgid "bağlantı sunucu tarafından kesildi"
+msgstr "spojení přerušil server"
+
+msgid "ajan sessiz kaldı"
+msgstr "agent se odmlčel"
+
+msgid "makine filoda değil"
+msgstr "počítač není ve správě"
+
+msgid "JPEG değil"
+msgstr "není to JPEG"
+
+msgid "en az bir --adres gerekli (ajanların sunucuya ulaşacağı ad ya da IP)"
+msgstr "je potřeba alespoň jeden --adres (název nebo IP, na kterém agenti najdou server)"
+
+msgid "yönetici adı gerekli"
+msgstr "je potřeba jméno správce"
+
+msgid "yönetici adı küçük harf/rakam/-/_ olmalı"
+msgstr "jméno správce: malá písmena/číslice/-/_"
+
+msgid "etkileşimli terminal gerekli"
+msgstr "je potřeba interaktivní terminál"
+
+msgid "parolalar eşleşmiyor"
+msgstr "hesla se neshodují"
+
+msgid "3 hatalı deneme; yönetici eklenmedi"
+msgstr "3 neúspěšné pokusy; správce nepřidán"
+
+msgid "ayar.json: {} — önce `kurulum`"
+msgstr "ayar.json: {} — nejprve `kurulum`"
+
+msgid "oturum açılmamış"
+msgstr "nepřihlášeno"
+
+msgid "CSRF doğrulaması başarısız"
+msgstr "ověření CSRF selhalo"
+
+msgid "Sunucu meşgul, birkaç saniye sonra tekrar deneyin."
+msgstr "Server je zaneprázdněn, zkuste to za několik sekund."
+
+msgid "Kullanıcı adı, parola ya da Bacak Onay kodu hatalı."
+msgstr "Chybné uživatelské jméno, heslo nebo kód Bacak Onay."
+
+msgid "yeni parola en az 12 karakter olmalı"
+msgstr "nové heslo musí mít nejméně 12 znaků"
+
+msgid "Kullanıcı adı ya da Bacak Onay kodu hatalı."
+msgstr "Chybné uživatelské jméno nebo kód Bacak Onay."
+
+msgid "aralık 0 (kapalı) ya da 10–3600 sn olmalı"
+msgstr "interval musí být 0 (vypnuto) nebo 10–3600 s"
+
+msgid "geçici bir dizinden (/tmp, /dev/shm, /var/tmp) çalışıyor; kötü amaçlı yazılımın tipik yeri"
+msgstr "běží z dočasné složky (/tmp, /dev/shm, /var/tmp); typické místo škodlivého softwaru"
+
+msgid "çalışan dosya diskten silinmiş; iz gizleme belirtisi"
+msgstr "běžící soubor byl smazán z disku; známka zahlazování stop"
+
+msgid "İndirilenler dizininden geliyor"
+msgstr "pochází ze složky Stažené"
+
+msgid "root yetkisiyle çalışıyor"
+msgstr "běží s právy root"
+
+msgid "tüm ağ arayüzlerinde (0.0.0.0/::) dinliyor; ağdaki herkes ulaşabilir"
+msgstr "naslouchá na všech síťových rozhraních (0.0.0.0/::); přístupné komukoli v síti"
+
+msgid "genel internetteki bir adrese gidiyor"
+msgstr "míří na adresu ve veřejném internetu"
+
+msgid "olağan dışı bir uzak porta bağlanıyor"
+msgstr "připojuje se k neobvyklému vzdálenému portu"
+
+msgid "bu süreç daha önce dış bağlantı kurmamıştı"
+msgstr "tento proces dosud nenavázal spojení ven"
+
+msgid "bir kabuğun girdi/çıktısı doğrudan ağ soketine bağlı; ters kabuk belirtisi"
+msgstr "vstup/výstup shellu je přímo spojen se síťovým soketem; známka reverzního shellu"
+
+msgid "sürecin girdisi ve çıktısı doğrudan ağ soketine bağlı; uzaktan komut kanalı olabilir"
+msgstr "vstup a výstup procesu jsou přímo spojeny se síťovým soketem; může jít o kanál vzdálených příkazů"
+
+msgid "kabuk ya da betik yorumlayıcısı"
+msgstr "shell nebo interpret skriptů"
+
+msgid "internetten indirilen kod doğrudan kabuğa veriliyor (curl|sh)"
+msgstr "kód stažený z internetu jde přímo do shellu (curl|sh)"
+
+msgid "gizlenmiş (base64/hex) yük çözülüp çalıştırılıyor"
+msgstr "skrytý obsah (base64/hex) se dekóduje a spouští"
+
+msgid "/dev/tcp ile ağ bağlantısı; ters kabuk kalıbı"
+msgstr "síťové spojení přes /dev/tcp; vzor reverzního shellu"
+
+msgid "bilinen ters kabuk kalıbı (nc -e, socat exec, dup2+pty)"
+msgstr "známý vzor reverzního shellu (nc -e, socat exec, dup2+pty)"
+
+msgid "içerik gizlenmiş/karartılmış"
+msgstr "obsah je skrytý/zastřený"
+
+msgid "yetki yükseltme denemesi (setuid, sudoers, shadow)"
+msgstr "pokus o zvýšení oprávnění (setuid, sudoers, shadow)"
+
+msgid "kalıcılık kurmaya çalışıyor (cron, systemd, autostart, ssh anahtarı)"
+msgstr "snaží se trvale usadit (cron, systemd, autostart, klíč ssh)"
+
+msgid "/etc/ld.so.preload'a dokunuyor; tüm süreçlere kod enjekte edilebilir"
+msgstr "sahá na /etc/ld.so.preload; kód lze vložit do všech procesů"
+
+msgid "LD_PRELOAD ile kitaplık enjeksiyonu"
+msgstr "vložení knihovny přes LD_PRELOAD"
+
+msgid "günlük/geçmiş silerek iz gizliyor"
+msgstr "zahlazuje stopy mazáním záznamů/historie"
+
+msgid "güvenlik denetimlerini kapatmaya çalışıyor"
+msgstr "snaží se vypnout bezpečnostní kontroly"
+
+msgid "çekirdek modülü yüklüyor"
+msgstr "načítá modul jádra"
+
+msgid "kripto para madencisi izleri"
+msgstr "stopy těžby kryptoměn"
+
+msgid "kurulum paketi/çalıştırılabilir paket"
+msgstr "instalační/spustitelný balíček"
+
+msgid "çalıştırma izni verilmiş"
+msgstr "má povoleno spuštění"
+
+msgid "derlenmiş Linux ikilisi"
+msgstr "zkompilovaný binární soubor Linuxu"
+
+msgid "uzantısı belge/resim gibi görünüyor ama içi çalıştırılabilir"
+msgstr "přípona vypadá jako dokument/obrázek, ale obsah je spustitelný"
+
+msgid "web tarayıcısı bir kabuk/indirici başlattı"
+msgstr "webový prohlížeč spustil shell/stahovací program"
+
+msgid "başka bir süreç tarayıcı profiline (parolalar, çerezler) erişiyor"
+msgstr "jiný proces přistupuje k profilu prohlížeče (hesla, cookies)"
+
+msgid "tarayıcı eklenti dizini değişti"
+msgstr "změnila se složka rozšíření prohlížeče"
+
+msgid "klavye/fare (HID) sınıfı; tuş vuruşu enjekte edebilir (BadUSB)"
+msgstr "třída klávesnice/myš (HID); může vkládat stisky kláves (BadUSB)"
+
+msgid "aynı cihaz hem klavye hem depolama gibi davranıyor"
+msgstr "totéž zařízení se chová jako klávesnice i jako úložiště"
+
+msgid "yığın depolama cihazı"
+msgstr "velkokapacitní úložiště"
+
+msgid "yeni ağ adaptörü; trafik başka yoldan çıkabilir"
+msgstr "nový síťový adaptér; provoz může jít jinou cestou"
+
+msgid "Thunderbolt/PCI cihazı; doğrudan bellek erişimi (DMA) yapabilir"
+msgstr "zařízení Thunderbolt/PCI; může přistupovat přímo k paměti (DMA)"
+
+msgid "onaylı cihazlar listesinde değil"
+msgstr "není na seznamu schválených zařízení"
+
+msgid "politika gereği yetkisiz bırakıldı"
+msgstr "podle zásad ponecháno bez povolení"
+
+msgid "Kargu'nun kendisini hedefliyor"
+msgstr "míří na samotné Kargu"
+
+msgid "bilinen bir hata ayıklayıcı"
+msgstr "známý ladicí nástroj"
+
+msgid "yalnız kendi alt sürecini izliyor"
+msgstr "sleduje jen vlastní podřízený proces"
+
+msgid "başka bir kullanıcının sürecine dokunuyor"
+msgstr "sahá na proces jiného uživatele"
+
+msgid "sistem çözümleyicisini atlayarak DNS sorgusu"
+msgstr "dotaz DNS mimo systémový překladač"
+
+msgid "giden trafik birden arttı"
+msgstr "odchozí provoz náhle vzrostl"
+
+msgid "güvenli bir ayar zayıflatıldı"
+msgstr "bezpečné nastavení bylo oslabeno"
+
+msgid "Kargu dosyaları değiştirildi"
+msgstr "soubory Kargu byly změněny"
+
+msgid "izin listesinde"
+msgstr "na seznamu povolených"
+
+msgid "gösterdiği yol gerçekte çalışan dosya değil; süreç kendi bağlama ad alanında başka bir dosyayı o yola bağlamış (kimlik gizleme)"
+msgstr "zobrazená cesta není skutečně běžící soubor; proces ve vlastním jmenném prostoru připojení navázal na tuto cestu jiný soubor (skrývání identity)"
+
+msgid "diske yazılmadan bellekten (memfd) çalıştırılıyor; dosyasız kötü amaçlı yazılım tekniği"
+msgstr "běží z paměti (memfd) bez zápisu na disk; technika bezsouborového škodlivého softwaru"
+
+msgid "çekirdek olay kuyruğu taştı; bu sırada oluşan dosya/süreç olayları kaçırılmış olabilir"
+msgstr "fronta událostí jádra přetekla; události souborů/procesů mohly být zmeškány"
+
+msgid "bilinmeyen süreç"
+msgstr "neznámý proces"
+
+msgid "{}{} yeni bir port dinlemeye açtı: {}"
+msgstr "{}{} začal naslouchat na novém portu: {}"
+
+msgid "{}{} dışarıya bağlandı: {}"
+msgstr "{}{} se připojil ven: {}"
+
+msgid "Olası ters kabuk: {}{} → {}"
+msgstr "Možný reverzní shell: {}{} → {}"
+
+msgid "Giden trafik ani yükseldi: {} ({})"
+msgstr "Náhlý nárůst odchozího provozu: {} ({})"
+
+msgid "tüm arayüzler"
+msgstr "všechna rozhraní"
+
+msgid "{}{} sistem dışı bir DNS sunucusuna soruyor: {}"
+msgstr "{}{} se ptá nesystémového serveru DNS: {}"
+
+msgid "Yeni cihaz takıldı: {} ({})"
+msgstr "Připojeno nové zařízení: {} ({})"
+
+msgid "adsız cihaz"
+msgstr "nepojmenované zařízení"
+
+msgid "Cihaz çıkarıldı: {}"
+msgstr "Zařízení odebráno: {}"
+
+msgid "Şüpheli çalıştırma: {}{}"
+msgstr "Podezřelé spuštění: {}{}"
+
+msgid "Çekirdek modülü yüklendi/yükleniyor: {}"
+msgstr "Modul jádra načten/načítá se: {}"
+
+msgid "{} başka bir sürece bağlandı (ptrace): {}"
+msgstr "{} se připojil k jinému procesu (ptrace): {}"
+
+msgid "bir süreç"
+msgstr "proces"
+
+msgid "Kitaplık enjeksiyonu (LD_PRELOAD): {}{}"
+msgstr "Vložení knihovny (LD_PRELOAD): {}{}"
+
+msgid "Riskli dosya oluştu: {}"
+msgstr "Vznikl rizikový soubor: {}"
+
+msgid "Tarayıcı riski: {}"
+msgstr "Riziko prohlížeče: {}"
+
+msgid "Çalıştırma engellendi: {}"
+msgstr "Spuštění zabráněno: {}"
+
+msgid "Sistem sertliği zayıf: {}"
+msgstr "Slabé zabezpečení systému: {}"
+
+msgid "Süreci sonlandır (port kapanır)"
+msgstr "Ukončit proces (port se uzavře)"
+
+msgid "Süreci sonlandır (bağlantı kopar)"
+msgstr "Ukončit proces (spojení se přeruší)"
+
+msgid "Tanıdık ve beklenen ise izin listesine ekle"
+msgstr "Pokud ho znáte a očekáváte, přidat na seznam povolených"
+
+msgid "Süreci hemen sonlandır"
+msgstr "Ihned ukončit proces"
+
+msgid "Dosyayı karantinaya al"
+msgstr "Přesunout soubor do karantény"
+
+msgid "Dosyayı karantinaya al (çalıştırılamaz hale gelir)"
+msgstr "Přesunout soubor do karantény (nepůjde spustit)"
+
+msgid "Güvendiğiniz bir dosyaysa izin ver"
+msgstr "Povolit, pokud souboru důvěřujete"
+
+msgid "Cihazı tanıyorsanız etkinleştir"
+msgstr "Zapnout zařízení, pokud ho znáte"
+
+msgid "Cihazı devre dışı bırak"
+msgstr "Vypnout zařízení"
+
+msgid "Bu cihaza kalıcı olarak güven"
+msgstr "Vždy důvěřovat tomuto zařízení"
+
+msgid "Önerilen sertlik profilini uygula (kargu sertlestir)"
+msgstr "Použít doporučený profil zabezpečení (kargu sertlestir)"
+
+msgid "`kargu portlar` ile en çok bağlantısı olan süreci bulun"
+msgstr "Pomocí `kargu portlar` najděte proces s nejvíce spojeními"
+
+msgid "`modinfo` ile modülün kaynağını doğrulayın; tanımıyorsanız yeniden başlatın"
+msgstr "Ověřte původ modulu pomocí `modinfo`; pokud ho neznáte, restartujte"
+
+msgid "Kargu dosyalarını paket sürümüyle karşılaştırın ({})"
+msgstr "Porovnejte soubory Kargu s verzí z balíčku ({})"
+
+msgid "Süreç ağacını ve dosyanın kaynağını inceleyin"
+msgstr "Prozkoumejte strom procesů a původ souboru"
+
+msgid "Yeni dinlenen port saldırı yüzeyini büyütür; beklemediğiniz bir servisse arka kapı olabilir."
+msgstr "Nový naslouchající port zvětšuje plochu útoku; pokud službu nečekáte, může jít o zadní vrátka."
+
+msgid "Daha önce görülmemiş bir dış bağlantı; veri sızdırma ya da komuta sunucusu olabilir."
+msgstr "Dosud neviděné spojení ven; může jít o únik dat nebo řídicí server."
+
+msgid "Ani giden trafik büyük bir veri sızdırmasının belirtisi olabilir."
+msgstr "Náhlý odchozí provoz může znamenat velký únik dat."
+
+msgid "Sistem çözümleyicisini atlayan DNS, DNS tüneli ya da filtre atlatma olabilir."
+msgstr "DNS mimo systémový překladač může být tunel DNS nebo obcházení filtru."
+
+msgid "Tanınmayan donanım kötü amaçlı (BadUSB, ağ adaptörü) olabilir."
+msgstr "Neznámý hardware může být škodlivý (BadUSB, síťový adaptér)."
+
+msgid "Bilgi amaçlı."
+msgstr "Pro informaci."
+
+msgid "Çekirdek modülleri tam yetkiyle çalışır; rootkit'ler bu yolla yüklenir."
+msgstr "Moduly jádra běží s plnými právy; tudy se načítají rootkity."
+
+msgid "ptrace ile başka sürecin belleği okunup kod enjekte edilebilir."
+msgstr "Pomocí ptrace lze číst paměť jiného procesu a vkládat kód."
+
+msgid "LD_PRELOAD ile programlara gizlice kod yüklenebilir."
+msgstr "Pomocí LD_PRELOAD lze do programů nepozorovaně načíst kód."
+
+msgid "Önerilen çekirdek güvenlik ayarlarından sapma istismarı kolaylaştırır."
+msgstr "Odchylka od doporučených bezpečnostních nastavení jádra usnadňuje zneužití."
+
+msgid "Kargu'nun kendi durum bildirimi."
+msgstr "Stavové hlášení samotného Kargu."
+
+msgid "Bu davranış bilinen saldırı tekniklerine benziyor."
+msgstr "Toto chování připomíná známé techniky útoku."
+
+msgid "çekirdek adreslerini gizler (KASLR atlatmayı zorlaştırır)"
+msgstr "skrývá adresy jádra (ztěžuje obejití KASLR)"
+
+msgid "dmesg'i yalnız root okur"
+msgstr "dmesg smí číst jen root"
+
+msgid "ayrıcalıksız eBPF kapalı (çok sayıda çekirdek açığının giriş yolu)"
+msgstr "neprivilegované eBPF vypnuto (vstup k mnoha chybám jádra)"
+
+msgid "BPF JIT sertleştirme (JIT spraying)"
+msgstr "zpevnění BPF JIT (JIT spraying)"
+
+msgid "süreçler yalnız kendi çocuklarını ptrace edebilir"
+msgstr "procesy smějí ptrace používat jen na vlastní potomky"
+
+msgid "perf olaylarını ayrıcalıksızlara kapatır"
+msgstr "uzavírá události perf neprivilegovaným uživatelům"
+
+msgid "çalışırken başka çekirdek yüklenemez (yeniden başlatana dek geri alınamaz)"
+msgstr "za běhu nelze načíst jiné jádro (nevratné do restartu)"
+
+msgid "tty hat disiplini modüllerinin otomatik yüklenmesini kapatır"
+msgstr "vypíná automatické načítání modulů linkové disciplíny tty"
+
+msgid "yapışkan dizinlerde sembolik bağ saldırılarına karşı"
+msgstr "proti útokům symbolickými odkazy ve složkách sticky"
+
+msgid "sabit bağ saldırılarına karşı"
+msgstr "proti útokům pevnými odkazy"
+
+msgid "/tmp FIFO saldırılarına karşı"
+msgstr "proti útokům FIFO v /tmp"
+
+msgid "/tmp dosya ele geçirme saldırılarına karşı"
+msgstr "proti převzetí souborů v /tmp"
+
+msgid "setuid programlar bellek dökümü bırakmaz"
+msgstr "programy setuid nezanechávají výpis paměti"
+
+msgid "SYN taşkınına karşı"
+msgstr "proti záplavě SYN"
+
+msgid "sahte kaynak adresli paketleri düşürür"
+msgstr "zahazuje pakety s falešnou zdrojovou adresou"
+
+msgid "ICMP yönlendirmeleriyle trafik saptırmaya karşı"
+msgstr "proti odklonění provozu přesměrováním ICMP"
+
+msgid "ICMP yönlendirmeleri (yeni arayüzler)"
+msgstr "přesměrování ICMP (nová rozhraní)"
+
+msgid "IPv6 ICMP yönlendirmeleri"
+msgstr "přesměrování ICMP IPv6"
+
+msgid "yönlendirici değilse ICMP yönlendirmesi göndermez"
+msgstr "neposílá přesměrování ICMP, pokud není směrovač"
+
+msgid "kaynak yönlendirmeli paketleri reddeder"
+msgstr "odmítá pakety se zdrojovým směrováním"
+
+msgid "smurf saldırılarına karşı"
+msgstr "proti útokům smurf"
+
+msgid "olanaksız adresli paketleri günlüğe yazar"
+msgstr "zaznamenává pakety s nemožnými adresami"
+
+msgid "{} sertlik ayarı önerilenin altında"
+msgstr "Nastavení zabezpečení pod doporučenou úrovní: {}"
+
+msgid "Çekirdek modülü yüklendi: {}"
+msgstr "Načten modul jádra: {}"
+
+msgid "Kargu dosyası değişti: {}"
+msgstr "Změněn soubor Kargu: {}"
+
+msgid "Süreç izleme başlatılamadı: {}"
+msgstr "Sledování procesů se nepodařilo spustit: {}"
+
+msgid "Süreç olayları taştı; çalışan süreçler yeniden taranıyor"
+msgstr "Události procesů přetekly; běžící procesy se prohledávají znovu"
+
+msgid "dinamik bağlayıcıyla"
+msgstr "přes dynamický linker"
+
+msgid "{} — {} çalıştırma durduruldu"
+msgstr "{} — spuštění {} zastaveno"
+
+msgid "{} çalıştırıldı"
+msgstr "Spuštěno: {}"
+
+msgid "{} (dönemsel taramada bulundu)"
+msgstr "{} (nalezeno při pravidelné kontrole)"
+
+msgid "izleme sınırına ulaşıldı"
+msgstr "dosažen limit sledování"
+
+msgid "çekirdek inotify sınırı (fs.inotify.max_user_watches) doldu"
+msgstr "vyčerpán limit inotify jádra (fs.inotify.max_user_watches)"
+
+msgid "Bazı dizinler izlenemiyor: {}"
+msgstr "Některé složky nelze sledovat: {}"
+
+msgid "Dosya izleme başlatılamadı"
+msgstr "Sledování souborů se nepodařilo spustit"
+
+msgid "Dosya olayları taştı; izlenen dizinler yeniden taranıyor"
+msgstr "Události souborů přetekly; sledované složky se prohledávají znovu"
+
+msgid "İzlenen dizin kayboldu: {} (yeniden oluşursa izlenir)"
+msgstr "Sledovaná složka zmizela: {} (bude sledována, až znovu vznikne)"
+
+msgid "/etc/ld.so.preload değişti"
+msgstr "/etc/ld.so.preload změněn"
+
+msgid "tarayıcı"
+msgstr "prohlížeč"
+
+msgid "{} eklentisi {}: {}"
+msgstr "Rozšíření {} {}: {}"
+
+msgid "{} oluştu"
+msgstr "Vytvořeno: {}"
+
+msgid "adsız USB cihazı"
+msgstr "Bezejmenné zařízení USB"
+
+msgid "ses"
+msgstr "zvuk"
+
+msgid "iletişim (CDC)"
+msgstr "komunikace (CDC)"
+
+msgid "HID (klavye/fare)"
+msgstr "HID (klávesnice/myš)"
+
+msgid "görüntü"
+msgstr "obraz"
+
+msgid "yazıcı"
+msgstr "tiskárna"
+
+msgid "yığın depolama"
+msgstr "velkokapacitní úložiště"
+
+msgid "akıllı kart"
+msgstr "čipová karta"
+
+msgid "kablosuz denetleyici"
+msgstr "bezdrátový řadič"
+
+msgid "çok amaçlı"
+msgstr "víceúčelové"
+
+msgid "uygulamaya özel"
+msgstr "závislé na aplikaci"
+
+msgid "üreticiye özel"
+msgstr "závislé na výrobci"
+
+msgid "diğer"
+msgstr "jiné"
+
+msgid "Cihaz izleme başlatılamadı: {}"
+msgstr "Sledování zařízení se nepodařilo spustit: {}"
+
+msgid "{} (Kargu başlamadan önce takılmış)"
+msgstr "{} (připojeno před spuštěním Kargu)"
+
+msgid "USB cihazı"
+msgstr "Zařízení USB"
+
+msgid "Yeni ağ arayüzü: {}"
+msgstr "Nové síťové rozhraní: {}"
+
+msgid "ağ arayüzü {}"
+msgstr "síťové rozhraní {}"
+
+msgid "Yeni {} cihazı"
+msgstr "Nové zařízení: {}"
+
+msgid "{} takıldı"
+msgstr "Připojeno: {}"
+
+msgid "ilk açılışta takılı: {}"
+msgstr "připojeno při prvním spuštění: {}"
+
+msgid "engelle politikasına geçerken takılı: {}"
+msgstr "připojeno při přechodu na zásadu blokování: {}"
+
+msgid "{} {} portunu dinlemeye açtı"
+msgstr "{} začal naslouchat na portu {}"
+
+msgid "{} girdi/çıktısı {} adresine bağlı"
+msgstr "Vstup/výstup {} je spojen s {}"
+
+msgid "{} doğrudan {} DNS sunucusuna soruyor"
+msgstr "{} se přímo ptá serveru DNS {}"
+
+msgid "Giden trafik {} (ortalama {})"
+msgstr "Odchozí provoz {} (průměr {})"
+
+msgid "Çalıştırma denetimi başlatılamadı (engelle politikası etkisiz): {}"
+msgstr "Kontrolu spouštění se nepodařilo zapnout (zásada blokování neúčinkuje): {}"
+
+msgid "Çalıştırma denetimi hiçbir dosya sistemine kurulamadı"
+msgstr "Kontrolu spouštění se nepodařilo zavést na žádném souborovém systému"
+
+msgid "Çalıştırma denetimi {} dosya sisteminde etkin ({} süperblok, {} bağlama işareti)"
+msgstr "Kontrola spouštění působí na souborových systémech: {} (superbloky: {}, značky připojení: {})"
+
+msgid "Çalıştırma denetimi şu yerlerde yalnız Kargu'nun kendi bağlama ad alanında etkili olabilir: {}"
+msgstr "Kontrola spouštění může působit jen ve vlastním prostoru připojení Kargu pro: {}"
+
+msgid "{} çalıştırılması engellendi"
+msgstr "Spuštění {} zablokováno"
+
+msgid "izin listesine eklendi: {}"
+msgstr "přidáno na seznam povolených: {}"
+
+msgid "sysctl uygulamak için: sudo kargu sertlestir"
+msgstr "Použití sysctl: sudo kargu sertlestir"
+
+msgid "'incele' elle yapılır"
+msgstr "'incele' se provádí ručně"
+
+msgid "başlangıç sayı olmalı"
+msgstr "začátek musí být číslo"
+
+msgid "pid sayı olmalı"
+msgstr "pid musí být číslo"
+
+msgid "bu süreç sonlandırılamaz"
+msgstr "tento proces nelze ukončit"
+
+msgid "süreç yok"
+msgstr "proces neexistuje"
+
+msgid "süreç değişmiş: PID artık başka bir sürece ait; sonlandırılmadı"
+msgstr "proces se změnil: PID teď patří jinému procesu; neukončeno"
+
+msgid "systemd sonlandırılamaz"
+msgstr "systemd nelze ukončit"
+
+msgid "{} (PID {}) sonlandırıldı"
+msgstr "{} (PID {}) ukončen"
+
+msgid "{} (PID {}) zorla sonlandırıldı (SIGKILL)"
+msgstr "{} (PID {}) ukončen násilně (SIGKILL)"
+
+msgid "geçersiz USB veri yolu kimliği"
+msgstr "neplatný identifikátor sběrnice USB"
+
+msgid "bu portta USB cihazı yok"
+msgstr "na tomto portu není zařízení USB"
+
+msgid "{} portundaki cihaz değişmiş ({}, {}); olaydaki cihaz değil, işlem yapılmadı"
+msgstr "zařízení na portu {} se změnilo ({}, {}); není to zařízení z události, nic se neprovedlo"
+
+msgid "etkinleştirildi"
+msgstr "zapnuto"
+
+msgid "devre dışı bırakıldı"
+msgstr "vypnuto"
+
+msgid "yalnız /tmp, /var/tmp, /dev/shm, /run/user, /run/lock ve /home altındaki dosyalar karantinaya alınır (mutlak, '..' içermeyen yol)"
+msgstr "do karantény jdou jen soubory z /tmp, /var/tmp, /dev/shm, /run/user, /run/lock a /home (absolutní cesta bez '..')"
+
+msgid "dosyanın birden çok sabit bağı var; elle inceleyin"
+msgstr "soubor má více pevných odkazů; prohlédněte ho ručně"
+
+msgid "dosya işlem sırasında değişti; karantina iptal edildi"
+msgstr "soubor se během operace změnil; karanténa zrušena"
+
+msgid "{} silinemedi: {}"
+msgstr "{} nelze smazat: {}"
+
+msgid "yetki yok: '{}' grubuna katılın"
+msgstr "chybí oprávnění: přidejte se do skupiny '{}'"
+
+msgid "geçersiz JSON"
+msgstr "neplatný JSON"
+
+msgid "#{} son {} olay arasında yok"
+msgstr "#{} není mezi posledními {} událostmi"
+
+msgid "bu işlem için root ya da '{}' grubu gerekli"
+msgstr "k tomu je třeba root nebo skupina '{}'"
+
+msgid "{} ayar uygulandı, /etc/sysctl.d/99-kargu.conf yazıldı"
+msgstr "Použito nastavení: {}, zapsáno /etc/sysctl.d/99-kargu.conf"
+
+msgid "YZ kapalı (yz_etkin = hayir)"
+msgstr "UI je vypnutá (yz_etkin = hayir)"
+
+msgid "#{} bulunamadı"
+msgstr "#{} nenalezeno"
+
+msgid "#{} YZ'ye soruldu; yanıt olay akışında güncelleme olarak gelir"
+msgstr "#{} předáno UI; odpověď přijde jako aktualizace v proudu událostí"
+
+msgid "analiz hattı hazır değil"
+msgstr "řetězec analýzy není připraven"
+
+msgid "{} = {} kaydedildi; Kargu yeniden başlıyor"
+msgstr "{} = {} uloženo; Kargu se restartuje"
+
+msgid "uzak_abone yalnız root (Uzak Yönetim ajanı) içindir"
+msgstr "uzak_abone je jen pro root (agent Vzdálené správy)"
+
+msgid "Kargu bağımsız çalışıyor (calisma_kipi = bagimsiz); olaylar makineden çıkmaz"
+msgstr "Kargu běží samostatně (calisma_kipi = bagimsiz); události neopouštějí počítač"
+
+msgid "merkeze olay akışı başladı"
+msgstr "proud událostí do centrály spuštěn"
+
+msgid "olay akışı başladı"
+msgstr "proud událostí spuštěn"
+
+msgid "eylem için root ya da '{}' grubu gerekli"
+msgstr "k akci je třeba root nebo skupina '{}'"
+
+msgid "bilinmeyen eylem"
+msgstr "neznámá akce"
+
+msgid "Kargu bağımsız çalışıyor; sunucu eylem isteyemez"
+msgstr "Kargu běží samostatně; server nemůže žádat o akce"
+
+msgid "bu makinenin yerel ayarı (uzak_eylem = {}) sunucunun '{}' istemesine izin vermiyor"
+msgstr "místní nastavení tohoto počítače (uzak_eylem = {}) nedovoluje serveru žádat '{}'"
+
+msgid "'{}' grubundasınız ama soket erişimi reddedildi; soket izinlerini denetleyin."
+msgstr "Jste ve skupině '{}', ale přístup k soketu byl odepřen; zkontrolujte jeho oprávnění."
+
+msgid "'{}' grubuna eklendiniz ama bu oturum eklemeden önce açıldı. Oturumu kapatıp yeniden açın."
+msgstr "Byli jste přidáni do skupiny '{}', ale tato relace začala dříve. Odhlaste se a znovu přihlaste."
+
+msgid "'{}' grubunda değilsiniz: sudo gpasswd -a {} {}, ardından oturumu kapatıp açın."
+msgstr "Nejste ve skupině '{}': sudo gpasswd -a {} {}, poté se odhlaste a znovu přihlaste."
+
+msgid "erişim reddedildi — {}"
+msgstr "přístup odepřen — {}"
+
+msgid "{}: {} — kargud çalışmıyor olabilir (sudo systemctl status kargud)"
+msgstr "{}: {} — kargud možná neběží (sudo systemctl status kargud)"
+
+msgid "yanıt: {}"
+msgstr "odpověď: {}"
+
+msgid "izin listesinde yok: {} {}"
+msgstr "není na seznamu povolených: {} {}"
+
+msgid "izin listesinden çıkarıldı: {} {}"
+msgstr "odebráno ze seznamu povolených: {} {}"
+
+msgid "geçersiz ad"
+msgstr "neplatný název"
+
+msgid "kaynak yolu kaydı yok"
+msgstr "zdrojová cesta není zaznamenána"
+
+msgid "kaynak yolu izinli alanda değil"
+msgstr "zdrojová cesta je mimo povolenou oblast"
+
+msgid "{} zaten var; önce onu taşıyın"
+msgstr "{} už existuje; nejprve ho přesuňte"
+
+msgid "geri yüklendi (çalıştırma izni kaldırıldı): {}"
+msgstr "obnoveno (právo spouštění odebráno): {}"
+
+msgid "kalıcı olarak silindi: {}"
+msgstr "trvale smazáno: {}"
+
+msgid "'{}' panelden değiştirilemez"
+msgstr "'{}' nelze změnit z panelu"
+
+msgid "geçersiz değer"
+msgstr "neplatná hodnota"
+
+msgid "KURULU"
+msgstr "NAVÁZÁNO"
+
+msgid "SYN_GÖNDERİLDİ"
+msgstr "SYN_ODESLÁN"
+
+msgid "DİNLİYOR"
+msgstr "NASLOUCHÁ"
+
+msgid "AÇIK"
+msgstr "OTEVŘENO"
+
+msgid "BAĞLI"
+msgstr "SVÁZÁNO"
+
+msgid "DİĞER"
+msgstr "JINÉ"
+
+msgid "devre açık (YZ geçici olarak atlanıyor)"
+msgstr "pojistka sepnula (UI se dočasně přeskakuje)"
+
+msgid "bağlanılamadı: {}"
+msgstr "nelze se připojit: {}"
+
+msgid "zaman aşımı"
+msgstr "časový limit vypršel"
+
+msgid "geçersiz yanıt: {}"
+msgstr "neplatná odpověď: {}"
+
+msgid "adres çözülemedi"
+msgstr "adresu nelze přeložit"
+
+msgid "{} adresindeki dinleyici beklenen YZ servisine ait değil (sahip uid {})"
+msgstr "služba na adrese {} není očekávaná služba UI (uid vlastníka {})"
+
+msgid "yanıt çok büyük"
+msgstr "odpověď je příliš velká"
+
+msgid "HTTP başlığı eksik"
+msgstr "chybí hlavička HTTP"
+
+msgid "durum satırı"
+msgstr "stavový řádek"
+
+msgid "içerik JSON değil: {}"
+msgstr "obsah není JSON: {}"
+
+msgid "{} (YZ notu, daha düşük risk gördü: {})"
+msgstr "{} (poznámka UI, vidí nižší riziko: {})"
+
+msgid "bilgi"
+msgstr "informace"
+
+msgid "orta"
+msgstr "střední"
+
+msgid "kritik"
+msgstr "kritické"
+
+msgid "AĞIR TEKME"
+msgstr "SILNÝ KOP"
+
+msgid "HIZLI YUMRUK"
+msgstr "RYCHLÁ RÁNA"
+
+msgid "HAFİF VURUŞ"
+msgstr "LEHKÁ RÁNA"
+
+msgid "ENERJİ DALGASI"
+msgstr "ENERGETICKÁ VLNA"
+
+msgid "1. OYUNCU"
+msgstr "HRÁČ 1"
+
+msgid "2. OYUNCU"
+msgstr "HRÁČ 2"
+
+msgid "Birinci oyuncu turu aldı"
+msgstr "První hráč bere kolo"
+
+msgid "İkinci oyuncu turu aldı"
+msgstr "Druhý hráč bere kolo"
+
+msgid "Berabere!"
+msgstr "Remíza!"
+
+msgid "BLOK!"
+msgstr "BLOK!"
+
+msgid "Blok!"
+msgstr "Blok!"
+
+msgid "SERSEMLEDİ!"
+msgstr "OMRÁČENÍ!"
+
+msgid "ENERJİ DALGASI!"
+msgstr "ENERGETICKÁ VLNA!"
+
+msgid "Enerji dalgası!"
+msgstr "Energetická vlna!"
+
+msgid "Dövüş!"
+msgstr "Boj!"
+
+msgid "Birinci oyuncu kazandı!"
+msgstr "Vyhrál první hráč!"
+
+msgid "İkinci oyuncu kazandı!"
+msgstr "Vyhrál druhý hráč!"
+
+msgid "SÜRE DOLDU — SIRADAKİ SORU"
+msgstr "ČAS VYPRŠEL — DALŠÍ OTÁZKA"
+
+msgid "BLOKLANDI  -{}"
+msgstr "BLOK  -{}"
+
+msgid "SÜRE BİTTİ!"
+msgstr "KONEC ČASU!"
+
+msgid "Süre bitti!"
+msgstr "Konec času!"
+
+msgid "Çok çalışmalısın!"
+msgstr "Musíš víc cvičit!"
+
+msgid "TEBRİKLER!"
+msgstr "GRATULUJEME!"
+
+msgid "Daha çok çalışmalısın!"
+msgstr "Musíš cvičit ještě víc!"
+
+msgid "Çarpım Dövüşü"
+msgstr "Souboj násobilky"
+
+msgid "Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri"
+msgstr "Svobodný software: GNU GPL 3.0 nebo novější"
+
+msgid "KAPAT"
+msgstr "ZAVŘÍT"
+
+msgid "KOLAY"
+msgstr "LEHKÁ"
+
+msgid "ORTA"
+msgstr "STŘEDNÍ"
+
+msgid "USTA"
+msgstr "MISTR"
+
+msgid "1'den 5'e çarpımlar"
+msgstr "Násobení od 1 do 5"
+
+msgid "6, 7, 8 ve 9'un çarpımları"
+msgstr "Násobení 6, 7, 8 a 9"
+
+msgid "Karışık: tüm tablo"
+msgstr "Smíšené: celá násobilka"
+
+msgid "Kalın yazı tipi bulunamadı (fonts-dejavu-core paketi kurulu olmalı)"
+msgstr "Tučné písmo nenalezeno (je třeba balíček fonts-dejavu-core)"
+
+msgid "Birinci tur"
+msgstr "První kolo"
+
+msgid "İkinci tur"
+msgstr "Druhé kolo"
+
+msgid "Üçüncü tur"
+msgstr "Třetí kolo"
+
+msgid "Dördüncü tur"
+msgstr "Čtvrté kolo"
+
+msgid "Beşinci tur"
+msgstr "Páté kolo"
+
+msgid "Son tur"
+msgstr "Poslední kolo"
+
+msgid "Aferin!"
+msgstr "Dobrá práce!"
+
+msgid "Bravo!"
+msgstr "Bravo!"
+
+msgid "Harika!"
+msgstr "Skvělé!"
+
+msgid "Süpersin!"
+msgstr "Jsi super!"
+
+msgid "Çok güzel!"
+msgstr "Moc hezké!"
+
+msgid "Tebrikler!"
+msgstr "Gratulujeme!"
+
+msgid "Şimşek gibi!"
+msgstr "Jako blesk!"
+
+msgid "Çok hızlısın!"
+msgstr "To je rychlost!"
+
+msgid "Müthiş refleks!"
+msgstr "Úžasný postřeh!"
+
+msgid "İşte böyle!"
+msgstr "Přesně tak!"
+
+msgid "Gördün mü, yapabilirsin!"
+msgstr "Vidíš, že to umíš!"
+
+msgid "Durdurulamıyorsun!"
+msgstr "Nejsi k zastavení!"
+
+msgid "Seri devam ediyor!"
+msgstr "Série pokračuje!"
+
+msgid "Süper güç hazır!"
+msgstr "Supersíla připravena!"
+
+msgid "SÜPER GÜÇ HAZIR!"
+msgstr "SUPERSÍLA PŘIPRAVENA!"
+
+msgid "İŞTE BÖYLE!"
+msgstr "PŘESNĚ TAK!"
+
+msgid "YAPABİLİRSİN!"
+msgstr "DOKÁŽEŠ TO!"
+
+msgid "DURDURULAMAZ!"
+msgstr "K NEZASTAVENÍ!"
+
+msgid "SERİ DEVAM!"
+msgstr "SÉRIE POKRAČUJE!"
+
+msgid "ŞİMŞEK GİBİ!"
+msgstr "JAKO BLESK!"
+
+msgid "ÇOK HIZLISIN!"
+msgstr "TO JE RYCHLOST!"
+
+msgid "MÜTHİŞ REFLEKS!"
+msgstr "ÚŽASNÝ POSTŘEH!"
+
+msgid "AFERİN!"
+msgstr "DOBRÁ PRÁCE!"
+
+msgid "BRAVO!"
+msgstr "BRAVO!"
+
+msgid "HARİKA!"
+msgstr "SKVĚLÉ!"
+
+msgid "SÜPERSİN!"
+msgstr "JSI SUPER!"
+
+msgid "ÇOK GÜZEL!"
+msgstr "MOC HEZKÉ!"
+
+msgid "SES: AÇIK"
+msgstr "ZVUK: ZAP."
+
+msgid "SES: KAPALI"
+msgstr "ZVUK: VYP."
+
+msgid "DÖVÜŞ!"
+msgstr "BOJ!"
+
+msgid "ÇARPIM DÖVÜŞÜ"
+msgstr "SOUBOJ NÁSOBILKY"
+
+msgid "Çarpım tablosu ile iki kişilik dövüş — dokun ve başla!"
+msgstr "Souboj dvou hráčů s násobilkou — dotkni se a začni!"
+
+msgid "ÇIKIŞ"
+msgstr "KONEC"
+
+msgid "Sol yarı 1. oyuncunun, sağ yarı 2. oyuncunun.  Doğru cevaba ilk dokunan saldırır!"
+msgstr "Levá půlka patří hráči 1, pravá hráči 2.  Útočí ten, kdo se první dotkne správné odpovědi!"
+
+msgid "1,5 sn altı: AĞIR TEKME  •  1,5–3 sn: HIZLI YUMRUK  •  Rakip 0,5 sn içinde bilirse: BLOK!"
+msgstr "Pod 1,5 s: SILNÝ KOP  •  1,5–3 s: RYCHLÁ RÁNA  •  Když soupeř odpoví do 0,5 s: BLOK!"
+
+msgid "Yanlış cevap: 1,5 sn sersemleme   •   Üst üste 3 doğru: ÖZEL SALDIRI   •   2 turu alan kazanır"
+msgstr "Chyba: omráčení na 1,5 s   •   3 správně za sebou: ZVLÁŠTNÍ ÚTOK   •   Vyhrává, kdo získá 2 kola"
+
+msgid "SÜPER"
+msgstr "SUPER"
+
+msgid "TUR {}"
+msgstr "KOLO {}"
+
+msgid "TEKRAR"
+msgstr "ZNOVU"
+
+msgid "EMİN MİSİN?"
+msgstr "OPRAVDU?"
+
+msgid "MENÜ"
+msgstr "MENU"
+
+msgid "ÇABUK! BLOK İÇİN CEVAPLA"
+msgstr "RYCHLE! ODPOVĚZ PRO BLOK"
+
+msgid "SERSEMLEDİN!"
+msgstr "JSI OMRÁČEN!"
+
+msgid "DOĞRU!"
+msgstr "SPRÁVNĚ!"
+
+msgid "ÖZEL"
+msgstr "ZVLÁŠTNÍ"
+
+msgid "SALDIRI"
+msgstr "ÚTOK"
+
+msgid "SON TUR"
+msgstr "POSLEDNÍ KOLO"
+
+msgid "TUR BİTTİ!"
+msgstr "KONEC KOLA!"
+
+msgid "{} TURU ALDI"
+msgstr "{} BERE KOLO"
+
+msgid "BERABERE!"
+msgstr "REMÍZA!"
+
+msgid "{} KAZANDI!"
+msgstr "{} VYHRÁVÁ!"
+
+msgid "Mod: {} ({})"
+msgstr "Režim: {} ({})"
+
+msgid "Doğru: {}"
+msgstr "Správně: {}"
+
+msgid "Yanlış: {}"
+msgstr "Špatně: {}"
+
+msgid "Başarı: %{}"
+msgstr "Úspěšnost: {} %"
+
+msgid "En uzun seri: {}"
+msgstr "Nejdelší série: {}"
+
+msgid "En hızlı: {} sn"
+msgstr "Nejrychlejší: {} s"
+
+msgid "En hızlı: —"
+msgstr "Nejrychlejší: —"
+
+msgid "Hiç cevap vermedin!"
+msgstr "Žádná odpověď!"
+
+msgid "Hiç yanlış yok!"
+msgstr "Žádná chyba!"
+
+msgid "Tekrar çalış:"
+msgstr "Zopakuj si:"
+
+msgid "TEKRAR OYNA"
+msgstr "HRÁT ZNOVU"
+
+msgid "ANA MENÜ"
+msgstr "HLAVNÍ MENU"
+
+msgid "Çarpım Tablosu Oyunu"
+msgstr "Hra s násobilkou"
+
+msgid "İki kişilik, dokunmatik tahta için çarpım tablosu dövüş oyunu"
+msgstr "Bojová hra s násobilkou pro dva na dotykovou tabuli"
+
+msgid "Hazır!"
+msgstr "Připravit!"
+
+msgid "Birinci oyuncu vurdu!"
+msgstr "Zasáhl první hráč!"
+
+msgid "İkinci oyuncu vurdu!"
+msgstr "Zasáhl druhý hráč!"
+
+msgid "Gelme açısı, yansıma açısına eşit!"
+msgstr "Úhel dopadu se rovná úhlu odrazu!"
+
+msgid "Maç sayısı!"
+msgstr "Rozhodující bod!"
+
+msgid "Başla!"
+msgstr "Teď!"
+
+msgid "Son on saniye!"
+msgstr "Posledních deset sekund!"
+
+msgid "Lazer Düellosu"
+msgstr "Laserový souboj"
+
+msgid "Temel açılar"
+msgstr "Základní úhly"
+
+msgid "Dar ve geniş açılar"
+msgstr "Ostré a tupé úhly"
+
+msgid "Serbest açı ve normal"
+msgstr "Volný úhel a kolmice"
+
+msgid "Aynalar 15°'lik adımlarla"
+msgstr "Zrcadla se otáčejí po 15°;"
+
+msgid "döner; tek yansıma"
+msgstr "jeden odraz"
+
+msgid "5°'lik adımlar; engellerin"
+msgstr "Kroky po 5°; za překážky"
+
+msgid "ardından 2 yansıma"
+msgstr "dvěma odrazy"
+
+msgid "1° hassasiyet, hareketli"
+msgstr "Přesnost 1°, pohyblivé"
+
+msgid "engeller, yüzey normali"
+msgstr "překážky, kolmice"
+
+msgid "Lazer Yansıtma Düellosu"
+msgstr "Souboj laserových odrazů"
+
+msgid "Tam isabet!"
+msgstr "Přesný zásah!"
+
+msgid "Harika açı!"
+msgstr "Skvělý úhel!"
+
+msgid "Mükemmel yansıma!"
+msgstr "Dokonalý odraz!"
+
+msgid "Süper vuruş!"
+msgstr "Super zásah!"
+
+msgid "Işık ustası!"
+msgstr "Mistr světla!"
+
+msgid "MÜKEMMEL YANSIMA!"
+msgstr "DOKONALÝ ODRAZ!"
+
+msgid "IŞIK USTASI!"
+msgstr "MISTR SVĚTLA!"
+
+msgid "TAM İSABET!"
+msgstr "PŘESNÝ ZÁSAH!"
+
+msgid "HARİKA AÇI!"
+msgstr "SKVĚLÝ ÚHEL!"
+
+msgid "SÜPER VURUŞ!"
+msgstr "SUPER ZÁSAH!"
+
+msgid "HEDEF"
+msgstr "CÍL"
+
+msgid "TUR {} · {} · Işını karşı kristalde yarım saniye tut"
+msgstr "KOLO {} · {} · Udrž paprsek půl sekundy na krystalu naproti"
+
+msgid "AÇILAR: HEP AÇIK"
+msgstr "ÚHLY: VŽDY"
+
+msgid "AÇILAR: AÇIK"
+msgstr "ÚHLY: ZAP."
+
+msgid "AÇILAR: KAPALI"
+msgstr "ÚHLY: VYP."
+
+msgid "Önerilen: {} yansıma"
+msgstr "Doporučené odrazy: {}"
+
+msgid "Önerilen: mavi {}, turuncu {} yansıma"
+msgstr "Doporučené odrazy: modrý {}, oranžový {}"
+
+msgid "{} VURDU!"
+msgstr "{} ZASAHUJE!"
+
+msgid "{} yansıma · {} sn"
+msgstr "Odrazy: {} · {} s"
+
+msgid "{}. ayna: gelme {}° = yansıma {}°"
+msgstr "Zrcadlo {}: dopad {}° = odraz {}°"
+
+msgid "Gelme açısı = Yansıma açısı"
+msgstr "Úhel dopadu = úhel odrazu"
+
+msgid "LAZER YANSITMA DÜELLOSU"
+msgstr "SOUBOJ LASEROVÝCH ODRAZŮ"
+
+msgid "Aynanı döndür, ışınını karşıdaki kristale yansıt!"
+msgstr "Otoč zrcadlo a odraz paprsek na krystal naproti!"
+
+msgid "Sol yarı 1. oyuncu (mavi), sağ yarı 2. oyuncu (turuncu) · 5 isabet ya da 2 dakika"
+msgstr "Vlevo hráč 1 (modrý), vpravo hráč 2 (oranžový) · 5 zásahů nebo 2 minuty"
+
+msgid "Aynayı halkasından tut ve parmağını çevirerek döndür. İki oyuncu aynı anda oynar."
+msgstr "Chyť zrcadlo za prstenec a otáčej prstem. Oba hrají zároveň."
+
+msgid "Açı yardımı düğmesi yüzey normalini ve gelme/yansıma açılarını gösterir."
+msgstr "Tlačítko nápovědy ukáže kolmici a úhly dopadu a odrazu."
+
+msgid "Mod: {} ({})  ·  Skor {} – {}"
+msgstr "Režim: {} ({})  ·  Skóre {} – {}"
+
+msgid "İsabet: {}"
+msgstr "Zásahy: {}"
+
+msgid "Toplam yansıma: {}"
+msgstr "Odrazů celkem: {}"
+
+msgid "İsabet başına yansıma: {}"
+msgstr "Odrazů na zásah: {}"
+
+msgid "En hızlı isabet: {} sn"
+msgstr "Nejrychlejší zásah: {} s"
+
+msgid "En hızlı isabet: —"
+msgstr "Nejrychlejší zásah: —"
+
+msgid "İki kişilik, dokunmatik tahta için ayna, yansıma ve açı oyunu"
+msgstr "Hra o zrcadlech, odrazu a úhlech pro dva na dotykovou tabuli"
+
+msgid "Üç"
+msgstr "Tři"
+
+msgid "KİRİŞ KISA KALDI!"
+msgstr "TRÁM JE KRÁTKÝ!"
+
+msgid "Kiriş kısa kaldı!"
+msgstr "Trám je krátký!"
+
+msgid "KİRİŞ ÇOK UZUN!"
+msgstr "TRÁM JE MOC DLOUHÝ!"
+
+msgid "Kiriş çok uzun!"
+msgstr "Trám je moc dlouhý!"
+
+msgid "İki"
+msgstr "Dva"
+
+msgid "Bir"
+msgstr "Jedna"
+
+msgid "Son uçurum!"
+msgstr "Poslední propast!"
+
+msgid "Pisagor Köprüsü"
+msgstr "Pythagorův most"
+
+msgid "Özel üçgenler"
+msgstr "Zvláštní trojúhelníky"
+
+msgid "Büyük üçlüler, ters soru"
+msgstr "Velké trojice, obrácené úlohy"
+
+msgid "Köklü ifadeler"
+msgstr "Výrazy s odmocninami"
+
+msgid "hipotenüsü bul"
+msgstr "najdi přeponu"
+
+msgid "8-15-17, 7-24-25; bazen"
+msgstr "8-15-17, 7-24-25; někdy"
+
+msgid "eksik dik kenarı bul"
+msgstr "najdi chybějící odvěsnu"
+
+msgid "√13 gibi kök sonuçlar"
+msgstr "výsledky jako √13"
+
+msgid "ve ters sorular"
+msgstr "a obrácené úlohy"
+
+msgid "Süre {}"
+msgstr "Čas {}"
+
+msgid "KOMBO ×{}"
+msgstr "KOMBO ×{}"
+
+msgid "Uçurum {}/{}"
+msgstr "Propast {}/{}"
+
+msgid "KARE"
+msgstr "OBSAHY"
+
+msgid "ALANLARI"
+msgstr "ČTVERCŮ"
+
+msgid "KAPALI"
+msgstr "VYP."
+
+msgid "EMİN"
+msgstr "JSI SI"
+
+msgid "MİSİN?"
+msgstr "JISTÝ?"
+
+msgid "Hazır ol!"
+msgstr "Připrav se!"
+
+msgid "Mod: {} ({})  ·  {} uçurum"
+msgstr "Režim: {} ({})  ·  propastí: {}"
+
+msgid "Süre: {}"
+msgstr "Čas: {}"
+
+msgid "Geçilen: {}/{} uçurum"
+msgstr "Překonané propasti: {}/{}"
+
+msgid "Doğru kiriş: {}"
+msgstr "Správné trámy: {}"
+
+msgid "Yanlış kiriş: {}"
+msgstr "Špatné trámy: {}"
+
+msgid "Hiç kiriş seçmedin!"
+msgstr "Žádný trám není vybrán!"
+
+msgid "Tekrar çalış (verilenler → kiriş):"
+msgstr "Zopakuj si (zadání → trám):"
+
+msgid "PARKUR: {} UÇURUM"
+msgstr "TRASA: PROPASTÍ {}"
+
+msgid "PİSAGOR KÖPRÜSÜ"
+msgstr "PYTHAGORŮV MOST"
+
+msgid "Doğru kirişi seç, köprünü kur, karşıya ilk sen geç!"
+msgstr "Vyber správný trám, postav most a přejdi jako první!"
+
+msgid "Sol yarı 1. oyuncu (mavi), sağ yarı 2. oyuncu (turuncu). Kirişe dokun ya da uçuruma sürükle."
+msgstr "Vlevo hráč 1 (modrý), vpravo hráč 2 (oranžový). Dotkni se trámu, nebo ho přetáhni k propasti."
+
+msgid "Kısa ya da uzun kiriş 1,5 saniye kaybettirir; iki hızlı doğru üst üste TURBO açar."
+msgstr "Krátký nebo dlouhý trám stojí 1,5 sekundy; dva rychlé správné za sebou spustí TURBO."
+
+msgid "Pisagor yarışı"
+msgstr "Pythagorův závod"
+
+msgid "İki kişilik, dokunmatik tahta için dik üçgen ve Pisagor bağıntısı yarışı"
+msgstr "Závod pro dva na dotykovou tabuli: pravoúhlý trojúhelník a Pythagorova věta"
+
+msgid "Hiç servis yapmadın!"
+msgstr "Nic nebylo podáno!"
+
+msgid "Daha dikkatli olmalısın!"
+msgstr "Musíš dávat větší pozor!"
+
+msgid "Hiç yanlış yok, daha hızlı olmalısın!"
+msgstr "Žádná chyba, ale chce to rychleji!"
+
+msgid "Daha hızlı ve daha dikkatli olmalısın!"
+msgstr "Chce to rychleji a pozorněji!"
+
+msgid "{}'lik dilim kilitli!"
+msgstr "Dělení na {} je zamčené!"
+
+msgid "Denk bir kesirle hazırla."
+msgstr "Připrav rovný zlomek."
+
+msgid "{} → {} dilime sığmaz"
+msgstr "{} → nejde na {} dílků"
+
+msgid "Tepsi boşaltıldı."
+msgstr "Tác vyprázdněn."
+
+msgid "Tepsi boş!"
+msgstr "Tác je prázdný!"
+
+msgid "Önce dilimleri doldur."
+msgstr "Nejdřív naplň dílky."
+
+msgid "USTA ŞEF!"
+msgstr "ŠÉFKUCHAŘ!"
+
+msgid "Şimdi her servis ×1,5 puan"
+msgstr "Teď se každé podání počítá ×1,5"
+
+msgid "Usta şef!"
+msgstr "Šéfkuchař!"
+
+msgid "{} istendi → {} yapıldı"
+msgstr "Objednáno {} → připraveno {}"
+
+msgid "YANLIŞ KESİR!"
+msgstr "ŠPATNÝ ZLOMEK!"
+
+msgid "Yanlış kesir!"
+msgstr "Špatný zlomek!"
+
+msgid "Pizza Ustası"
+msgstr "Mistr pizzy"
+
+msgid "Pizza / İksir Ustası"
+msgstr "Mistr pizzy / lektvarů"
+
+msgid "Basit kesirler"
+msgstr "Jednoduché zlomky"
+
+msgid "Denk kesirler"
+msgstr "Rovné zlomky"
+
+msgid "Toplama ve bileşik"
+msgstr "Sčítání a smíšená čísla"
+
+msgid "Paydalar 2, 3, 4"
+msgstr "Jmenovatele 2, 3, 4"
+
+msgid "1/2 iste, 8 dilimle yap"
+msgstr "Objednána 1/2, udělej z 8 dílků"
+
+msgid "Sipariş paydası kilitli"
+msgstr "Jmenovatel objednávky zamčen"
+
+msgid "İki tepsi"
+msgstr "Dva tácy"
+
+msgid "PİZZA"
+msgstr "PIZZA"
+
+msgid "İKSİR"
+msgstr "LEKTVAR"
+
+msgid "BAŞLA!"
+msgstr "START!"
+
+msgid "USTA ŞEF ×1,5"
+msgstr "ŠÉFKUCHAŘ ×1,5"
+
+msgid "SERİ"
+msgstr "SÉRIE"
+
+msgid "SİPARİŞ {}"
+msgstr "OBJEDNÁVKA {}"
+
+msgid "TEZGAH"
+msgstr "PULT"
+
+msgid "{} tam"
+msgstr "celé: {}"
+
+msgid "{} tam {}"
+msgstr "{} celé {}"
+
+msgid "2 tepsi"
+msgstr "2 tácy"
+
+msgid "{}'lik dilim"
+msgstr "dílky: {}"
+
+msgid "BÖL"
+msgstr "KRÁJET"
+
+msgid "TEMİZLE"
+msgstr "VYPRÁZDNIT"
+
+msgid "SERVİS ET!"
+msgstr "PODÁVAT!"
+
+msgid "Siparişleri oku, hazırlan!"
+msgstr "Čti objednávky a připrav se!"
+
+msgid "Mod: {} ({})  ·  {}  ·  {} sn"
+msgstr "Režim: {} ({})  ·  {}  ·  {} s"
+
+msgid "{} puan"
+msgstr "Body: {}"
+
+msgid "Doğru servis: {}"
+msgstr "Správně podáno: {}"
+
+msgid "Yanlış servis: {}"
+msgstr "Špatně podáno: {}"
+
+msgid "En uzun seri: {}{}"
+msgstr "Nejdelší série: {}{}"
+
+msgid "  (Usta Şef!)"
+msgstr "  (Šéfkuchař!)"
+
+msgid "TEMA: {}"
+msgstr "MOTIV: {}"
+
+msgid "SÜRE: {} sn"
+msgstr "ČAS: {} s"
+
+msgid "PİZZA USTASI"
+msgstr "MISTR PIZZY"
+
+msgid "İKSİR USTASI"
+msgstr "MISTR LEKTVARŮ"
+
+msgid "Kesir Mutfağı"
+msgstr "Kuchyně zlomků"
+
+msgid "Müşterinin istediği kesri tepsinde hazırla, SERVİS ET!"
+msgstr "Připrav na tácu zlomek, který host chce, a PODÁVEJ!"
+
+msgid "1/2 = 2/4 = 4/8     denk kesirler de kabul!"
+msgstr "1/2 = 2/4 = 4/8     rovné zlomky platí taky!"
+
+msgid "Sol yarı 1. oyuncu (mavi), sağ yarı 2. oyuncu (turuncu). Paydayı seç, dilimlere dokun ya da parmağını sürükle."
+msgstr "Vlevo hráč 1 (modrý), vpravo hráč 2 (oranžový). Vyber jmenovatel, dotýkej se dílků nebo táhni prstem."
+
+msgid "Doğru servis +100 puan; üst üste 3 doğru = USTA ŞEF, sonraki her doğru ×1,5. Yanlış servis 1,5 sn bekletir."
+msgstr "Správné podání +100 bodů; 3 za sebou = ŠÉFKUCHAŘ, pak každé správné ×1,5. Chyba stojí 1,5 s."
+
+msgid "Süre bitince en çok puanı olan kazanır."
+msgstr "Po vypršení času vyhrává ten, kdo má nejvíc bodů."
+
+msgid "İki kişilik, dokunmatik tahta için kesirler oyunu (pizza ya da iksir)"
+msgstr "Hra se zlomky pro dva na dotykovou tabuli (pizza nebo lektvar)"
+
+msgid "Yeni görev!"
+msgstr "Nový úkol!"
+
+msgid "Önce şekil çiz!"
+msgstr "Nejdřív nakresli tvar!"
+
+msgid "Yanlış şekil!"
+msgstr "Špatný tvar!"
+
+msgid "KRİTİK VURUŞ!"
+msgstr "KRITICKÝ ZÁSAH!"
+
+msgid "Kritik vuruş!"
+msgstr "Kritický zásah!"
+
+msgid "Kale yıkıldı!"
+msgstr "Hrad padl!"
+
+msgid "Alan Savunması"
+msgstr "Obrana obsahu"
+
+msgid "GÖREV {}  ·  {}"
+msgstr "ÚKOL {}  ·  {}"
+
+msgid "KRİTİK +10"
+msgstr "KRITICKÝ +10"
+
+msgid "Alan: {} br²"
+msgstr "Obsah: {} j²"
+
+msgid "Alan: {} br²   Çevre: {} br"
+msgstr "Obsah: {} j²   Obvod: {} j"
+
+msgid "   ({} parça!)"
+msgstr "   (částí: {}!)"
+
+msgid "Canlı sayaç kapalı: alanı kendin hesapla"
+msgstr "Počítadlo vypnuto: spočítej obsah sám"
+
+msgid "KİLİTLİ {} sn"
+msgstr "ZAMČENO {} s"
+
+msgid "SÜRE DOLDU! Örnek çözüm:"
+msgstr "KONEC ČASU! Ukázkové řešení:"
+
+msgid "GÖREV {}"
+msgstr "ÚKOL {}"
+
+msgid "Görev kartını oku!"
+msgstr "Přečti si kartu úkolu!"
+
+msgid "ARAÇ (değiştir)"
+msgstr "NÁSTROJ (změnit)"
+
+msgid "ARAÇ"
+msgstr "NÁSTROJ"
+
+msgid "İNŞA ET / ATEŞLE!"
+msgstr "STAVĚT / PAL!"
+
+msgid "KRİTİK −{}"
+msgstr "KRITICKÝ −{}"
+
+msgid "Mod: {} ({})  ·  {} görev"
+msgstr "Režim: {} ({})  ·  úkolů: {}"
+
+msgid "Kale canı: {} / 100"
+msgstr "Život hradu: {} / 100"
+
+msgid "Doğru şekil: {}  (kritik {})"
+msgstr "Správné tvary: {}  (kritické {})"
+
+msgid "Yanlış şekil: {}"
+msgstr "Špatné tvary: {}"
+
+msgid "Hiç şekil göndermedin!"
+msgstr "Žádný tvar nebyl odeslán!"
+
+msgid "CANLI SAYAÇ: AÇIK"
+msgstr "POČÍTADLO: ZAP."
+
+msgid "CANLI SAYAÇ: KAPALI"
+msgstr "POČÍTADLO: VYP."
+
+msgid "ALAN SAVUNMASI"
+msgstr "OBRANA OBSAHU"
+
+msgid "Kale İnşası"
+msgstr "Stavba hradu"
+
+msgid "Görevdeki şekli ızgarada çiz, İNŞA ET / ATEŞLE ile rakip kaleyi vur!"
+msgstr "Nakresli zadaný tvar a tlačítkem STAVĚT / PAL zasáhni soupeřův hrad!"
+
+msgid "Alan = a × b      Çevre = 2 × (a + b)"
+msgstr "Obsah = a × b      Obvod = 2 × (a + b)"
+
+msgid "Sol yarı 1. oyuncu (mavi), sağ yarı 2. oyuncu (turuncu). Parmağını sürükle: dikdörtgen tara ya da kare boya."
+msgstr "Vlevo hráč 1 (modrý), vpravo hráč 2 (oranžový). Táhni prstem: roztáhni obdélník, nebo vybarvi čtverečky."
+
+msgid "Doğru şekil 25 hasar; en kısa çevre/en büyük alan ya da 3 sn altı +10 KRİTİK. Yanlış şekil 1,5 sn kilitler."
+msgstr "Správný tvar 25 poškození; nejkratší obvod/největší obsah nebo do 3 s +10 KRITICKÝ. Špatný tvar zamkne na 1,5 s."
+
+msgid "Temel alan"
+msgstr "Základní obsah"
+
+msgid "Alan ve çevre ilişkisi"
+msgstr "Obsah a obvod"
+
+msgid "Birleşik şekil, dik üçgen"
+msgstr "Složený tvar, trojúhelník"
+
+msgid "Alanı verilen kare"
+msgstr "Čtverce a obdélníky"
+
+msgid "ve dikdörtgenler"
+msgstr "s daným obsahem"
+
+msgid "Aynı alan, farklı çevre;"
+msgstr "Stejný obsah, jiný obvod;"
+
+msgid "en kısa çevre, en büyük alan"
+msgstr "nejkratší obvod, největší obsah"
+
+msgid "L, T gibi tek parça şekiller"
+msgstr "Souvislé tvary jako L, T"
+
+msgid "ve köşeden dik üçgen"
+msgstr "a pravoúhlý trojúhelník"
+
+msgid "DİKDÖRTGEN"
+msgstr "OBDÉLNÍK"
+
+msgid "SERBEST"
+msgstr "VOLNÝ"
+
+msgid "DİK ÜÇGEN"
+msgstr "PRAVOÚHLÝ TROJÚHELNÍK"
+
+msgid "Alanı {}"
+msgstr "Obsah {}:"
+
+msgid "olan bir dikdörtgen çiz"
+msgstr "nakresli obdélník"
+
+msgid "olan bir kare çiz"
+msgstr "nakresli čtverec"
+
+msgid "Alanı {}, çevresi {} br"
+msgstr "Obsah {}, obvod {} j:"
+
+msgid "olan dikdörtgen çiz"
+msgstr "nakresli obdélník"
+
+msgid "Alanı {} olan,"
+msgstr "Obsah {}:"
+
+msgid "çevresi EN KISA dikdörtgen"
+msgstr "obdélník s NEJKRATŠÍM obvodem"
+
+msgid "Çevresi {} br olan,"
+msgstr "Obvod {} j:"
+
+msgid "alanı EN BÜYÜK dikdörtgen"
+msgstr "obdélník s NEJVĚTŠÍM obsahem"
+
+msgid "olan tek parça şekil"
+msgstr "souvislý tvar"
+
+msgid "Alanı {} olan"
+msgstr "Obsah {}:"
+
+msgid "bir dik üçgen çiz"
+msgstr "nakresli pravoúhlý trojúhelník"
+
+msgid "örnek şekil"
+msgstr "ukázkový tvar"
+
+msgid "Alan {}, istenen {}"
+msgstr "Obsah {}, požadován {}"
+
+msgid "Köşeden köşeye dik üçgen çizmelisin"
+msgstr "Nakresli pravoúhlý trojúhelník od rohu k rohu"
+
+msgid "Birim karelerle şekil çizmelisin"
+msgstr "Nakresli tvar z jednotkových čtverečků"
+
+msgid "Şekil kopuk: {} parça"
+msgstr "Tvar je roztržený, částí: {}"
+
+msgid "Bu şekil dikdörtgen değil"
+msgstr "Tento tvar není obdélník"
+
+msgid "{} × {} kare değil, kenarlar eşit olmalı"
+msgstr "{} × {} není čtverec, strany musí být stejné"
+
+msgid "Çevre {} br, istenen {} br"
+msgstr "Obvod {} j, požadován {} j"
+
+msgid "Çevre {} br; daha kısası var"
+msgstr "Obvod {} j; jde to kratší"
+
+msgid "Alan {}; daha büyüğü var"
+msgstr "Obsah {}; jde to větší"
+
+msgid "Şeklin içinde boşluk var"
+msgstr "Uvnitř tvaru je díra"
+
+msgid "İki kişilik, dokunmatik tahta için alan, çevre ve kale savaşı oyunu"
+msgstr "Hra o obsahu, obvodu a hradech pro dva na dotykovou tabuli"
+
+msgid "iki kefeden taş"
+msgstr "kámen z obou misek"
+
+msgid "iki kefeye taş"
+msgstr "kámen na obě misky"
+
+msgid "iki kefeden x"
+msgstr "x z obou misek"
+
+msgid "iki kefeyi böl"
+msgstr "vydělit obě misky"
+
+msgid "Sol"
+msgstr "Vlevo"
+
+msgid "Sağ"
+msgstr "Vpravo"
+
+msgid "{} kefede taş yok, {} balon var: −{} yapılamaz!"
+msgstr "{}: žádné kameny, balonky: {}: −{} nejde!"
+
+msgid "{} kefede {} taş yok (yalnız {} taş var)!"
+msgstr "{}: není tu {} kamenů (jen {})!"
+
+msgid "{} kefede x kutusu yok!"
+msgstr "{}: žádná krabice x!"
+
+msgid "x kutusu"
+msgstr "krabic x"
+
+msgid "taş"
+msgstr "kamenů"
+
+msgid "{} kefedeki {} {} {}'{} eşit bölünmez!"
+msgstr "{0}: {1} {2} nejde dělit {3}!"
+
+msgid "Kefe taşar! Önce çıkarmayı dene."
+msgstr "Miska přeteče! Zkus nejdřív odčítat."
+
+msgid "Bölünecek bir şey yok!"
+msgstr "Není co dělit!"
+
+msgid "İpucu: iki kefeden de x çıkar (−x)."
+msgstr "Rada: seber x z obou misek (−x)."
+
+msgid "İpucu: {} balonu dengelemek için iki kefeye de {} taş ekle."
+msgstr "Rada: na vyvážení balonků ({}) přidej na obě misky kameny ({})."
+
+msgid "İpucu: soldaki {} taşı iki kefeden de çıkar."
+msgstr "Rada: seber z obou misek kameny, které jsou vlevo ({})."
+
+msgid "İpucu: iki kefeyi de {}'{} böl."
+msgstr "Rada: vyděl obě misky číslem {0}."
+
+msgid "İpucu: x yalnız kaldı!"
+msgstr "Rada: x už je samo!"
+
+msgid "Tek adımlı"
+msgstr "Jeden krok"
+
+msgid "İki adımlı"
+msgstr "Dva kroky"
+
+msgid "İki tarafta x"
+msgstr "x na obou stranách"
+
+msgid "Hiç hamle yapmadın!"
+msgstr "Žádný tah!"
+
+msgid "Hiç geçersiz hamle yok!"
+msgstr "Žádný neplatný tah!"
+
+msgid "Hiç hata yok, daha hızlı olmalısın!"
+msgstr "Žádná chyba, ale chce to rychleji!"
+
+msgid "{} iken {}"
+msgstr "{} → {}"
+
+msgid "Geçersiz hamle: {}"
+msgstr "Neplatný tah: {}"
+
+msgid "Geçersiz hamle!"
+msgstr "Neplatný tah!"
+
+msgid "{} adımda, en kısa yoldan!"
+msgstr "Kroků: {} — nejkratší cestou!"
+
+msgid "{} adımda çözdün (en kısası {} adım)"
+msgstr "Vyřešeno, kroků: {} (nejkratší: {})"
+
+msgid "Terazi Büyücüsü"
+msgstr "Kouzelník vah"
+
+msgid "DENGEYİ KUR!"
+msgstr "OBNOV ROVNOVÁHU!"
+
+msgid "ÇÖZÜLEN {}"
+msgstr "VYŘEŠENO {}"
+
+msgid "DENKLEM {}"
+msgstr "ROVNICE {}"
+
+msgid "DENKLEM {} · {} adım · başta: {}"
+msgstr "ROVNICE {} · kroků {} · začátek: {}"
+
+msgid "BAŞA DÖN"
+msgstr "OD ZAČÁTKU"
+
+msgid "İki kefeye hep aynı işlemi yap, x'i yalnız bırak!"
+msgstr "Dělej na obou miskách totéž a nech x samotné!"
+
+msgid "Mod: {} ({})  ·  {} sn"
+msgstr "Režim: {} ({})  ·  {} s"
+
+msgid "{} denklem çözüldü"
+msgstr "Vyřešených rovnic: {}"
+
+msgid "Puan: {}"
+msgstr "Body: {}"
+
+msgid "En kısa yoldan çözülen: {}"
+msgstr "Vyřešeno nejkratší cestou: {}"
+
+msgid "TERAZİ BÜYÜCÜSÜ"
+msgstr "KOUZELNÍK VAH"
+
+msgid "Denklem Dengesi"
+msgstr "Rovnováha rovnic"
+
+msgid "Her iki kefeye hep aynı işlemi yap: terazi dengede kalsın, x yalnız kalsın!"
+msgstr "Dělej na obou miskách totéž: váhy zůstanou v rovnováze a x zůstane samo!"
+
+msgid "x kutusu = bilinmeyen   ·   taş = +1   ·   balon = −1"
+msgstr "krabice x = neznámá   ·   kámen = +1   ·   balonek = −1"
+
+msgid "Sol yarı 1. oyuncu (mavi), sağ yarı 2. oyuncu (turuncu). Sol kefede x tek başına kalınca denklem çözülür: +100 puan."
+msgstr "Vlevo hráč 1 (modrý), vpravo hráč 2 (oranžový). Když na levé misce zůstane samotné x, rovnice je vyřešena: +100 bodů."
+
+msgid "Olmayan taşı çıkarmak ya da eşit bölünmeyeni bölmek geçersizdir: terazi sarsılır, 1 sn bekletir."
+msgstr "Brát kameny, které tam nejsou, nebo dělit nedělitelné neplatí: váhy se zatřesou, 1 s čekání."
+
+msgid "Süre bitince en çok denklem çözen kazanır."
+msgstr "Po vypršení času vyhrává ten, kdo vyřešil nejvíc rovnic."
+
+msgid "İki kişilik, dokunmatik tahta için birinci dereceden denklem oyunu"
+msgstr "Hra s lineárními rovnicemi pro dva na dotykovou tabuli"
+
+msgid "1. bölge"
+msgstr "1. kvadrant"
+
+msgid "4 bölge, negatifler"
+msgstr "4 kvadranty, záporné"
+
+msgid "4 bölge, zor şıklar"
+msgstr "4 kvadranty, těžký výběr"
+
+msgid "Koordinatlar 0 … 6"
+msgstr "Souřadnice 0 … 6"
+
+msgid "3 gemi · 3 şık"
+msgstr "3 lodě · 3 možnosti"
+
+msgid "Koordinatlar −5 … 5"
+msgstr "Souřadnice −5 … 5"
+
+msgid "4 gemi · 3 şık"
+msgstr "4 lodě · 3 možnosti"
+
+msgid "4 gemi · 4 şık (işaret, yer)"
+msgstr "4 lodě · 4 možnosti (znaménko, pořadí)"
+
+msgid "x ile y yer değiştirmiş! Önce x (yatay), sonra y (dikey)."
+msgstr "x a y jsou prohozené! Nejdřív x (vodorovně), pak y (svisle)."
+
+msgid "x doğru, y yanlış."
+msgstr "x správně, y špatně."
+
+msgid "y doğru, x yanlış."
+msgstr "y správně, x špatně."
+
+msgid "İşaretlere dikkat: eksi sol ve aşağı!"
+msgstr "Pozor na znaménka: minus je vlevo a dolů!"
+
+msgid "x ve y ikisi de yanlış."
+msgstr "x i y jsou špatně."
+
+msgid "AMİRAL GEMİSİ"
+msgstr "VLAJKOVÁ LOĎ"
+
+msgid "ANA GEMİ"
+msgstr "MATEŘSKÁ LOĎ"
+
+msgid "KRUVAZÖR"
+msgstr "KŘIŽNÍK"
+
+msgid "AVCI"
+msgstr "STÍHAČ"
+
+msgid "Filo yok edildi!"
+msgstr "Flotila zničena!"
+
+msgid "Hiç atış yapmadın!"
+msgstr "Žádný výstřel!"
+
+msgid "Hiç koordinat hatası yok!"
+msgstr "Žádná chyba v souřadnicích!"
+
+msgid "Koordinatlara daha dikkatli bak!"
+msgstr "Dívej se na souřadnice pozorněji!"
+
+msgid "{} noktasına zaten ateş ettin"
+msgstr "Na {} se už střílelo"
+
+msgid "Başka bir noktaya nişan al."
+msgstr "Zamiř na jiný bod."
+
+msgid "{} noktası → {} seçildi"
+msgstr "Bod {} → vybráno {}"
+
+msgid "Hatalı koordinat! Bu nokta {}"
+msgstr "Špatná souřadnice! Tento bod je {}"
+
+msgid "Hatalı koordinat!"
+msgstr "Špatná souřadnice!"
+
+msgid "{} boş"
+msgstr "{} prázdné"
+
+msgid "Burada gemi yok."
+msgstr "Tady žádná loď není."
+
+msgid "{}  {} İSABET"
+msgstr "{}  {} ZÁSAH"
+
+msgid "Geminin devamı yatay ya da dikey komşu noktada!"
+msgstr "Loď pokračuje v sousedním bodě vodorovně nebo svisle!"
+
+msgid "Düşman filosu yok edildi!"
+msgstr "Nepřátelská flotila zničena!"
+
+msgid "{} gemi kaldı"
+msgstr "Zbývá lodí: {}"
+
+msgid "{} BATTI!"
+msgstr "{} POTOPEN!"
+
+msgid "Gemi batırıldı!"
+msgstr "Loď potopena!"
+
+msgid "Uzay Gemisi"
+msgstr "Vesmírná loď"
+
+msgid "Uzay Gemisi Koordinat Savaşı"
+msgstr "Vesmírná loď: bitva souřadnic"
+
+msgid "kalan süre"
+msgstr "zbývající čas"
+
+msgid "ATEŞ SERBEST!"
+msgstr "PALTE!"
+
+msgid "İSABET {}"
+msgstr "ZÁSAHY {}"
+
+msgid "DÜŞMAN FİLOSU · BATAN {}/{}"
+msgstr "NEPŘÁTELSKÁ FLOTILA · POTOPENO {}/{}"
+
+msgid "Bu noktanın koordinatı? Seç ve ateş et!"
+msgstr "Jakou má bod souřadnici? Vyber a pal!"
+
+msgid "RADAR KİLİTLİ"
+msgstr "RADAR ZAMČEN"
+
+msgid "Düşman filosu radarında gizli: nişan al, koordinatı seç, ateş et!"
+msgstr "Nepřátelská flotila je na tvém radaru skrytá: zamiř, vyber souřadnici, pal!"
+
+msgid "DÜŞMAN FİLOSU YOK EDİLDİ!"
+msgstr "NEPŘÁTELSKÁ FLOTILA ZNIČENA!"
+
+msgid "Mod: {} ({})  ·  {} dk"
+msgstr "Režim: {} ({})  ·  {} min"
+
+msgid "{}/{} gemi batırdı"
+msgstr "potopené lodě: {}/{}"
+
+msgid "Puan: {}  ·  İsabet: {}  ·  Boş: {}"
+msgstr "Body: {}  ·  Zásahy: {}  ·  Prázdné: {}"
+
+msgid "Koordinat hatası: {}"
+msgstr "Chyby v souřadnicích: {}"
+
+msgid "SÜRE: {} dk"
+msgstr "ČAS: {} min"
+
+msgid "UZAY GEMİSİ"
+msgstr "VESMÍRNÁ LOĎ"
+
+msgid "Koordinat Savaşı"
+msgstr "Bitva souřadnic"
+
+msgid "(x, y): önce x (yatay), sonra y (dikey)"
+msgstr "(x, y): nejdřív x (vodorovně), pak y (svisle)"
+
+msgid "Sol yarı 1. oyuncu (mavi), sağ yarı 2. oyuncu (turuncu); ikiniz aynı anda oynarsınız."
+msgstr "Vlevo hráč 1 (modrý), vpravo hráč 2 (oranžový); hrajete současně."
+
+msgid "Parmağını kesişime koy, kaydırarak düzelt, kaldır; çıkan şıklardan doğru koordinatı seç."
+msgstr "Polož prst na průsečík, posunutím uprav, zvedni; vyber správnou souřadnici."
+
+msgid "İsabet olunca geminin devamını yatay ya da dikey komşu noktalarda ara (gemiler birbirine değmez)."
+msgstr "Po zásahu hledej zbytek lodi v sousedních bodech vodorovně nebo svisle (lodě se nedotýkají)."
+
+msgid "Yanlış koordinat seçersen radar 1 sn kilitlenir. Düşman filosunu ilk batıran kazanır."
+msgstr "Při špatné souřadnici je radar 1 s zamčený. Vyhrává, kdo první potopí nepřátelskou flotilu."
+
+msgid "İki kişilik, dokunmatik tahta için koordinat düzleminde Amiral Battı"
+msgstr "Lodě v souřadnicové rovině pro dva na dotykovou tabuli"
+
+msgid "YZ"
+msgstr "AI"
+
+msgid "Kargu servisine bağlanılıyor…"
+msgstr "Připojování ke službě Kargu…"
+
+msgid "Genel bakış"
+msgstr "Přehled"
+
+msgid "Ağ"
+msgstr "Síť"
+
+msgid "İzinler"
+msgstr "Oprávnění"
+
+msgid "Güvende"
+msgstr "V bezpečí"
+
+msgid "Dikkat"
+msgstr "Pozor"
+
+msgid "Tehdit"
+msgstr "Hrozba"
+
+msgid "Bağlantı yok"
+msgstr "Bez připojení"
+
+msgid "Yönetici yetkisi"
+msgstr "Práva správce"
+
+msgid "Yalnız izleme yetkisi"
+msgstr "Pouze prohlížení"
+
+msgid "Servis bağlantısı yok"
+msgstr "Není spojení se službou"
+
+msgid "Olayları incele"
+msgstr "Projít události"
+
+msgid "SON 24 SAAT"
+msgstr "POSLEDNÍCH 24 HODIN"
+
+msgid "Birleştirilen tekrar"
+msgstr "Sloučená opakování"
+
+msgid "MERKEZÎ YÖNETİM"
+msgstr "CENTRÁLNÍ SPRÁVA"
+
+msgid "Olayları Uzak Yönetim sunucusuna gönder"
+msgstr "Posílat události na server Vzdálené správy"
+
+msgid "Sunucu koruyucu eylem yapabilsin"
+msgstr "Povolit serveru ochranné akce"
+
+msgid "Açıkken sunucu yöneticisi bu makinede süreci sonlandırabilir, USB cihazını engelleyebilir ve dosyayı karantinaya alabilir. İzin veren eylemler (cihaza izin, izin listesi) yalnız kargu.conf'ta 'uzak_eylem = hepsi' ile açılır."
+msgstr "Je-li zapnuto, správce serveru může na tomto počítači ukončovat procesy, blokovat zařízení USB a dávat soubory do karantény. Povolovací akce (zařízení, seznam povolených) fungují jen s 'uzak_eylem = hepsi' v kargu.conf."
+
+msgid "YAPAY ZEKÂ"
+msgstr "UMĚLÁ INTELIGENCE"
+
+msgid "SİSTEM SERTLİĞİ"
+msgstr "ZABEZPEČENÍ SYSTÉMU"
+
+msgid "önerilen çekirdek ayarı uygun"
+msgstr "doporučených nastavení jádra v pořádku"
+
+msgid "Sertleştir"
+msgstr "Zabezpečit"
+
+msgid "SON ÖNEMLİ OLAYLAR"
+msgstr "POSLEDNÍ DŮLEŽITÉ UDÁLOSTI"
+
+msgid "Yüksek ya da kritik önemde olay yok."
+msgstr "Žádné události s vysokou nebo kritickou závažností."
+
+msgid "Ara: süreç, dosya, IP…"
+msgstr "Hledat: proces, soubor, IP…"
+
+msgid "Önemli"
+msgstr "Důležité"
+
+msgid "Bu süzgeçte olay yok."
+msgstr "Tomuto filtru neodpovídá žádná událost."
+
+msgid "← Liste"
+msgstr "← Seznam"
+
+msgid "NE OLDU?"
+msgstr "CO SE STALO?"
+
+msgid "NEDEN ÖNEMLİ?"
+msgstr "PROČ JE TO DŮLEŽITÉ?"
+
+msgid "NE YAPABİLİRSİNİZ?"
+msgstr "CO MŮŽETE UDĚLAT?"
+
+msgid "Eylemler için yönetici ('{}') grubunda olmanız gerekir."
+msgstr "Pro akce musíte být ve skupině správců ('{}')."
+
+msgid "YZ'ye yeniden sor"
+msgstr "Zeptat se AI znovu"
+
+msgid "YZ'ye sor"
+msgstr "Zeptat se AI"
+
+msgid "TEKNİK AYRINTI"
+msgstr "TECHNICKÉ PODROBNOSTI"
+
+msgid "Açık portlar ve bağlantılar"
+msgstr "Otevřené porty a spojení"
+
+msgid "Bağlantılar"
+msgstr "Spojení"
+
+msgid "Ara: port, süreç…"
+msgstr "Hledat: port, proces…"
+
+msgid "YEREL"
+msgstr "MÍSTNÍ"
+
+msgid "UZAK"
+msgstr "VZDÁLENÝ"
+
+msgid "SÜREÇ"
+msgstr "PROCES"
+
+msgid "KULLANICI"
+msgstr "UŽIVATEL"
+
+msgid "USB cihazları"
+msgstr "Zařízení USB"
+
+msgid "Politika: izin listesinde olmayan yeni cihazlar engellenir."
+msgstr "Zásada: nová zařízení mimo seznam povolených se blokují."
+
+msgid "Politika: yeni cihazlar için uyarılır, engellenmez. Ayarlar'dan değiştirebilirsiniz."
+msgstr "Zásada: na nová zařízení se upozorní, neblokují se. Lze změnit v Nastavení."
+
+msgid "Takılı USB cihazı yok."
+msgstr "Není připojeno žádné zařízení USB."
+
+msgid "Engelli"
+msgstr "Blokováno"
+
+msgid "Güvenilir"
+msgstr "Důvěryhodné"
+
+msgid "Tanınmıyor"
+msgstr "Neznámé"
+
+msgid "{} · veri yolu {} · {}"
+msgstr "{} · sběrnice {} · {}"
+
+msgid "Güven"
+msgstr "Důvěřovat"
+
+msgid "Etkinleştir"
+msgstr "Povolit"
+
+msgid "İzin listesi"
+msgstr "Seznam povolených"
+
+msgid "Buradaki cihaz, süreç, port ve dosyalar için uyarı verilmez; engelle politikasında izin verilir."
+msgstr "Na zde uvedená zařízení, procesy, porty a soubory se neupozorňuje; zásada blokování je propustí."
+
+msgid "vid:pid:seri  (ör. 046d:c52b:*)"
+msgstr "vid:pid:sériové  (např. 046d:c52b:*)"
+
+msgid "sha256 özeti (64 karakter)"
+msgstr "otisk sha256 (64 znaků)"
+
+msgid "Karantinadaki dosyalar çalıştırılamaz ve okunamaz. Geri yüklenen dosyanın çalıştırma izni kaldırılır."
+msgstr "Soubory v karanténě nelze spustit ani číst. Obnovený soubor ztratí právo ke spuštění."
+
+msgid "Karantina boş."
+msgstr "Karanténa je prázdná."
+
+msgid "Geri yükle"
+msgstr "Obnovit"
+
+msgid "Kalıcı sil"
+msgstr "Trvale smazat"
+
+msgid "Ayarları değiştirmek için yönetici ('{}') grubunda olmanız gerekir."
+msgstr "Pro změnu nastavení musíte být ve skupině správců ('{}')."
+
+msgid "KORUMA POLİTİKASI"
+msgstr "ZÁSADY OCHRANY"
+
+msgid "Tanınmayan USB cihazlarını engelle"
+msgstr "Blokovat neznámá zařízení USB"
+
+msgid "Açıkken izin listesinde olmayan yeni cihaz (klavye taklidi yapan BadUSB dahil) yetkisiz kalır; Cihazlar sayfasından etkinleştirebilirsiniz."
+msgstr "Je-li zapnuto, nové zařízení mimo seznam povolených (i BadUSB vydávající se za klávesnici) zůstane neautorizované; povolit ho můžete na stránce Zařízení."
+
+msgid "Geçici dizinlerden çalıştırmayı engelle"
+msgstr "Blokovat spouštění z dočasných složek"
+
+msgid "/tmp, /dev/shm ve İndirilenler'deki programlar ile ters kabuk / curl|sh içeren betikler çalıştırılamaz. Güvendiğiniz dosyaya izin listesinden izin verin."
+msgstr "Programy z /tmp, /dev/shm a Stažených a skripty s reverzním shellem / curl|sh nelze spustit. Důvěryhodný soubor povolte v seznamu povolených."
+
+msgid "Olayları yerel YZ ile açıkla (Ollama)"
+msgstr "Vysvětlovat události místní AI (Ollama)"
+
+msgid "Model"
+msgstr "Model"
+
+msgid "YZ yanıt vermezse ya da süre dolarsa kural motoru kesintisiz çalışır. Telemetri bu makineden çıkmaz."
+msgstr "Když AI neodpoví nebo vyprší čas, jádro pravidel pracuje bez přerušení. Telemetrie tento počítač neopouští."
+
+msgid "{} / {} ayar uygun"
+msgstr "{} / {} nastavení v pořádku"
+
+msgid "Önerilen profili uygula"
+msgstr "Použít doporučený profil"
+
+msgid "GÖRÜNÜM"
+msgstr "VZHLED"
+
+msgid "Koyu mod (tüm masaüstü)"
+msgstr "Tmavý režim (celá plocha)"
+
+msgid "Koruma kalkanı · saldırı tespit sistemi (HIDS)"
+msgstr "Ochranný štít · systém detekce průniků (HIDS)"
+
+msgid "SÜRÜM"
+msgstr "VERZE"
+
+msgid "Panel"
+msgstr "Panel"
+
+msgid "Servis (kargud)"
+msgstr "Služba (kargud)"
+
+msgid "bağlantı yok"
+msgstr "bez spojení"
+
+msgid "Çalışma kipi"
+msgstr "Provozní režim"
+
+msgid "Yapay zekâ"
+msgstr "Umělá inteligence"
+
+msgid "açık · {}"
+msgstr "zapnuta · {}"
+
+msgid "kapalı (kural motoru)"
+msgstr "vypnuta (jádro pravidel)"
+
+msgid "NE YAPAR"
+msgstr "CO DĚLÁ"
+
+msgid "Kargu bu bilgisayarı sürekli izler ve şüpheli davranışları anında bildirir:"
+msgstr "Kargu tento počítač stále sleduje a podezřelé chování ihned hlásí:"
+
+msgid "Geçici dizinlerden çalıştırılan programlar, curl | sh ve ters kabuk girişimleri"
+msgstr "Programy spuštěné z dočasných složek, pokusy o curl | sh a reverzní shell"
+
+msgid "ptrace ile süreç enjeksiyonu, LD_PRELOAD ve çekirdek modülü yükleme"
+msgstr "Vkládání do procesů přes ptrace, LD_PRELOAD a načítání modulů jádra"
+
+msgid "Yeni dinleyen portlar, yeni dış bağlantılar ve ani trafik sıçramaları"
+msgstr "Nové naslouchající porty, nová vnější spojení a náhlé skoky provozu"
+
+msgid "Takılan USB cihazları (BadUSB dahil) ve izin listesi"
+msgstr "Připojená zařízení USB (včetně BadUSB) a seznam povolených"
+
+msgid "Çekirdek güvenlik (sysctl) ayarlarındaki zayıflıklar"
+msgstr "Slabiny v bezpečnostních nastaveních jádra (sysctl)"
+
+msgid "Her olay önem derecesiyle birlikte Türkçe açıklanır ve önerilen adımlar (süreci sonlandır, karantinaya al, izin ver) tek tıkla uygulanabilir."
+msgstr "Každá událost je srozumitelně vysvětlena i se závažností a navržené kroky (ukončit proces, karanténa, povolit) provedete jedním klepnutím."
+
+msgid "GİZLİLİK"
+msgstr "SOUKROMÍ"
+
+msgid "Olaylar bu makinede tutulur ve okulun Uzak Yönetim sunucusuna da gönderilir."
+msgstr "Události zůstávají na tomto počítači a posílají se i na školní server Vzdálené správy."
+
+msgid "Olaylar yalnızca bu makinede tutulur; hiçbir veri dışarı gönderilmez."
+msgstr "Události zůstávají jen na tomto počítači; žádná data se neposílají ven."
+
+msgid "Yapay zekâ açıklamaları yerel Ollama ile üretilir; YZ yoksa kural motoru kesintisiz çalışır."
+msgstr "Vysvětlení AI vytváří místní Ollama; bez AI jádro pravidel pracuje bez přerušení."
+
+msgid "BELGELER VE LİSANS"
+msgstr "DOKUMENTY A LICENCE"
+
+msgid "Geliştiren: Anadolu Panteri · anadolupanteri.org.tr"
+msgstr "Vyvinul: Anadolu Panteri · anadolupanteri.org.tr"
+
+msgid "Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri altında dağıtılır."
+msgstr "Svobodný software, vydaný pod GNU GPL 3.0 nebo novější."
+
+msgid "Kullanım kılavuzunu aç"
+msgstr "Otevřít uživatelskou příručku"
+
+msgid "Kargu'ya erişim izni yok"
+msgstr "Chybí oprávnění k přístupu ke Kargu"
+
+msgid "Kargu servisine ulaşılamıyor"
+msgstr "Služba Kargu není dostupná"
+
+msgid "Cihazı etkinleştir"
+msgstr "Povolit zařízení"
+
+msgid "Önerilen sertliği uygula"
+msgstr "Použít doporučené zabezpečení"
+
+msgid "tür: {}\nözne: {}\nişaretler: {}\n\n{}"
+msgstr "druh: {}\npředmět: {}\nznaky: {}\n\n{}"
+
+msgid "YZ açıklaması ({}, {} ms)"
+msgstr "Vysvětlení AI ({}, {} ms)"
+
+msgid "Kural motoru"
+msgstr "Jádro pravidel"
+
+msgid "Son 24 saatte {} kritik olay"
+msgstr "Kritické události za posledních 24 hodin: {}"
+
+msgid "Son 24 saatte {} önemli olay"
+msgstr "Důležité události za posledních 24 hodin: {}"
+
+msgid "Bilgisayarınız korunuyor"
+msgstr "Váš počítač je chráněn"
+
+msgid "{} gün {} saat"
+msgstr "{} d {} h"
+
+msgid "{} saat {} dk"
+msgstr "{} h {} min"
+
+msgid "Kargu {} · {} çalışıyor · USB: {} · çalıştırma: {}"
+msgstr "Kargu {} · běží {} · USB: {} · spouštění: {}"
+
+msgid "Uzak Yönetim'e bağlı"
+msgstr "připojeno ke Vzdálené správě"
+
+msgid "bağımsız (yalnız bu makine)"
+msgstr "samostatně (jen tento počítač)"
+
+msgid "Kapalı: Kargu yalnız bu makinede çalışır, hiçbir olay makineden çıkmaz."
+msgstr "Vypnuto: Kargu pracuje jen na tomto počítači, žádná událost ho neopustí."
+
+msgid "Olaylar bu makinenin kayıtlı olduğu Uzak Yönetim sunucusuna iletiliyor."
+msgstr "Události se předávají serveru Vzdálené správy, kde je tento počítač registrován."
+
+msgid "Açık ama iletilmiyor: makine Uzak Yönetim'e kayıtlı ve uzakyonetim-ajan servisi çalışıyor olmalı."
+msgstr "Zapnuto, ale nepředává se: počítač musí být registrován ve Vzdálené správě a musí běžet služba uzakyonetim-ajan."
+
+msgid "Şu an yanıt vermiyor ({}); kural motoru çalışıyor."
+msgstr "Teď neodpovídá ({}); pracuje jádro pravidel."
+
+msgid "{} olay açıklandı."
+msgstr "Vysvětlené události: {}."
+
+msgid "Hazır; önemli olaylar Türkçe açıklanacak."
+msgstr "Připraveno; důležité události budou vysvětleny."
+
+msgid "Olaylar yalnız kural motoruyla değerlendiriliyor."
+msgstr "Události vyhodnocuje jen jádro pravidel."
+
+msgid "Hem klavye hem depolama gibi davranıyor: BadUSB olabilir."
+msgstr "Chová se jako klávesnice i jako úložiště: může to být BadUSB."
+
+msgid "Ağ adaptörü: trafik bu cihaz üzerinden çıkabilir."
+msgstr "Síťový adaptér: provoz může odcházet přes toto zařízení."
+
+msgid "Klavye/fare sınıfı: tanımıyorsanız tuş enjekte edebilir."
+msgstr "Třída klávesnice/myš: pokud ho neznáte, může podvrhnout stisky kláves."
+
+msgid "Geçersiz hedef: {}"
+msgstr "Neplatný cíl: {}"
+
+msgid "USB {} portunda artık cihaz yok."
+msgstr "Na portu USB {} už není žádné zařízení."
+
+msgid "USB {} portunda artık başka bir cihaz var: {} ({}). Olaydaki cihaz değil; işlem reddedilecek."
+msgstr "Na portu USB {} je teď jiné zařízení: {} ({}). Není to zařízení z události; akce bude odmítnuta."
+
+msgid "PID {} artık çalışmıyor."
+msgstr "PID {} už neběží."
+
+msgid "PID {} artık başka bir sürece ait ({}); olaydaki süreç sona ermiş. İşlem reddedilecek."
+msgstr "PID {} teď patří jinému procesu ({}); proces z události skončil. Akce bude odmítnuta."
+
+msgid "{} (PID {}, kullanıcı {}) sonlandırılacak. Kaydedilmemiş işi varsa kaybolur; açtığı portlar ve bağlantılar kapanır."
+msgstr "{} (PID {}, uživatel {}) bude ukončen. Neuložená práce se ztratí; jeho porty a spojení se zavřou."
+
+msgid "Süreç sonlandırılsın mı?"
+msgstr "Ukončit proces?"
+
+msgid "Dosya karantinaya alınsın mı?"
+msgstr "Dát soubor do karantény?"
+
+msgid "{}\n\nDosya taşınır ve çalıştırılamaz hale gelir. Karantina sayfasından geri yükleyebilirsiniz."
+msgstr "{}\n\nSoubor se přesune a nepůjde spustit. Obnovit ho můžete na stránce Karanténa."
+
+msgid "Cihaz devre dışı bırakılsın mı?"
+msgstr "Zakázat zařízení?"
+
+msgid "hemen çalışmayı bırakır."
+msgstr "ihned přestane fungovat."
+
+msgid "Cihaz etkinleştirilsin mi?"
+msgstr "Povolit zařízení?"
+
+msgid "etkinleştirilecek. Klavye/fare gibi davranan tanımadığınız bir cihaz tuş vuruşu gönderebilir."
+msgstr "bude povoleno. Neznámé zařízení chovající se jako klávesnice/myš může posílat stisky kláves."
+
+msgid "Emin misiniz?"
+msgstr "Opravdu?"
+
+msgid "USB {} hemen çalışmayı bırakır. Klavyeniz ya da farenizse bu cihazla geri alamazsınız."
+msgstr "USB {} ihned přestane fungovat. Je-li to vaše klávesnice nebo myš, s ní to už nevrátíte."
+
+msgid "İzin kaldırılsın mı?"
+msgstr "Odebrat povolení?"
+
+msgid "{} {}\n\nBundan sonra bu öğe için yeniden uyarı verilir."
+msgstr "{} {}\n\nOdteď se na tuto položku bude znovu upozorňovat."
+
+msgid "Dosya geri yüklensin mi?"
+msgstr "Obnovit soubor?"
+
+msgid "{}\n\nYalnız güvendiğiniz dosyaları geri yükleyin; çalıştırma izni kaldırılmış olarak döner."
+msgstr "{}\n\nObnovujte jen důvěryhodné soubory; soubor se vrátí bez práva ke spuštění."
+
+msgid "Kalıcı olarak silinsin mi?"
+msgstr "Trvale smazat?"
+
+msgid "{}\n\nBu işlem geri alınamaz."
+msgstr "{}\n\nTuto akci nelze vzít zpět."
+
+msgid "Tanınmayan USB cihazları engellenecek."
+msgstr "Neznámá zařízení USB budou blokována."
+
+msgid "Yeni USB cihazları için yalnız uyarılacak."
+msgstr "Na nová zařízení USB se jen upozorní."
+
+msgid "Geçici dizinlerden ve tehlikeli betiklerin çalıştırılması engellenecek."
+msgstr "Spouštění z dočasných složek a spouštění nebezpečných skriptů bude blokováno."
+
+msgid "Çalıştırmalar için yalnız uyarılacak."
+msgstr "Na spouštění se jen upozorní."
+
+msgid "Önemli olaylar yerel YZ ile açıklanacak."
+msgstr "Důležité události vysvětlí místní AI."
+
+msgid "YZ kapatılacak; yalnız kural motoru çalışacak."
+msgstr "AI se vypne; poběží jen jádro pravidel."
+
+msgid "Olaylar (süreç, dosya ve cihaz adları dahil) bu makinenin kayıtlı olduğu Uzak Yönetim sunucusuna gönderilecek ve orada saklanacak."
+msgstr "Události (včetně názvů procesů, souborů a zařízení) se budou posílat na server Vzdálené správy, kde je tento počítač registrován, a tam se ukládat."
+
+msgid "Kargu bağımsız çalışacak; olaylar artık sunucuya gönderilmeyecek."
+msgstr "Kargu bude pracovat samostatně; události se už nebudou posílat na server."
+
+msgid "Sunucu yöneticisi bu makinede süreci sonlandırabilecek, cihaz engelleyebilecek ve karantinaya alabilecek."
+msgstr "Správce serveru bude moci na tomto počítači ukončovat procesy, blokovat zařízení a dávat soubory do karantény."
+
+msgid "Sunucu yalnız izleyebilecek; eylem isteyemeyecek."
+msgstr "Server bude moci jen sledovat, bez žádostí o akce."
+
+msgid "Ayar değişecek."
+msgstr "Nastavení se změní."
+
+msgid "Ayar değiştirilsin mi?"
+msgstr "Změnit nastavení?"
+
+msgid "{}\n\nKargu birkaç saniyeliğine yeniden başlar."
+msgstr "{}\n\nKargu se na několik sekund restartuje."
+
+msgid "Önerilen sertlik uygulansın mı?"
+msgstr "Použít doporučené zabezpečení?"
+
+msgid "Çekirdek güvenlik ayarları (sysctl) şimdi değişir ve /etc/sysctl.d/99-kargu.conf ile kalıcı olur. Chromium/Firefox kum havuzunu bozan ayarlar profilde yoktur."
+msgstr "Bezpečnostní nastavení jádra (sysctl) se změní hned a zůstanou trvale v /etc/sysctl.d/99-kargu.conf. Nastavení, která rozbíjejí sandbox Chromia/Firefoxu, v profilu nejsou."
+
+msgid "Kılavuz açılamadı ({}): {}"
+msgstr "Příručku nelze otevřít ({}): {}"
+
+msgid "KRİTİK"
+msgstr "KRITICKÁ"
+
+msgid "YÜKSEK"
+msgstr "VYSOKÁ"
+
+msgid "DÜŞÜK"
+msgstr "NÍZKÁ"
+
+msgid "BİLGİ"
+msgstr "INFORMACE"
+
+msgid "Koruma Kalkanı"
+msgstr "Ochranný štít"
+
+msgid "Tehditler, ağ, cihazlar ve yapay zekâ açıklamaları"
+msgstr "Hrozby, síť, zařízení a vysvětlení AI"
+
+msgid "7z bulunamadı — `sudo apt install p7zip-full` komutuyla kurabilirsiniz"
+msgstr "7z nenalezeno — nainstalujete ho příkazem `sudo apt install p7zip-full`"
+
+msgid "KARATECİ"
+msgstr "KARATISTA"
+
+msgid "TEKVANDOCU"
+msgstr "TAEKWONDISTA"
+
+msgid "MAVİ KARATECİ"
+msgstr "MODRÝ KARATISTA"
+
+msgid "MAVİ TEKVANDOCU"
+msgstr "MODRÝ TAEKWONDISTA"
+
+msgid "KARAKTERİNİ SEÇ"
+msgstr "VYBER SI POSTAVU"
+
+msgid "GERİ"
+msgstr "ZPĚT"
+
+msgid "RAKİPTE"
+msgstr "MÁ SOUPEŘ"
+
+msgid "saniye"
+msgstr "sekund"
+
+msgid "kilitli"
+msgstr "zamčeno"
+
+msgid "{}'{}"
+msgstr "{0}"
+
+msgid "{} br²"
+msgstr "{} j²"
+
+msgid "{},5 br²"
+msgstr "{},5 j²"
+
+msgid "{} {} sn"
+msgstr "{} {} s"
+
+msgid "uyar"
+msgstr "varovat"
+
+msgid "engelle"
+msgstr "blokovat"

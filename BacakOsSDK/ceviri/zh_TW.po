@@ -1,0 +1,7005 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: zh_TW\n"
+
+msgid "Oturum Yöneticisi"
+msgstr "工作階段管理器"
+
+msgid "Kullanıcı"
+msgstr "使用者"
+
+msgid "Parola"
+msgstr "密碼"
+
+msgid "Oturum"
+msgstr "工作階段"
+
+msgid "Giriş yap"
+msgstr "登入"
+
+msgid "kullanıcı adı"
+msgstr "使用者名稱"
+
+msgid "Gönder"
+msgstr "傳送"
+
+msgid "İptal"
+msgstr "取消"
+
+msgid "Kapat"
+msgstr "關閉"
+
+msgid "Yeniden başlat"
+msgstr "重新啟動"
+
+msgid "Uyku"
+msgstr "睡眠"
+
+msgid "Hazırda beklet"
+msgstr "休眠"
+
+msgid "Görüntü yöneticisine bağlanılıyor…"
+msgstr "正在連線顯示管理器…"
+
+msgid "Oturum başlatılıyor…"
+msgstr "正在啟動工作階段…"
+
+msgid "Kimlik doğrulanıyor…"
+msgstr "正在驗證身份…"
+
+msgid "Ekran klavyesi açık"
+msgstr "螢幕鍵盤已開啟"
+
+msgid "Boşluk"
+msgstr "空格"
+
+msgid "Sil"
+msgstr "刪除"
+
+msgid "Bir kullanıcı seçin."
+msgstr "請選擇使用者。"
+
+msgid "Kimlik doğrulama başarısız."
+msgstr "身份驗證失敗。"
+
+msgid "Parolanızın süresi dolmuş."
+msgstr "您的密碼已過期。"
+
+msgid "Parola değiştirilemedi; yeniden giriş yapıp tekrar deneyin."
+msgstr "無法更改密碼；請重新登入後再試。"
+
+msgid "Bu hesap şu anda kullanılamıyor."
+msgstr "此帳戶目前無法使用。"
+
+msgid "Öğrenci Modu"
+msgstr "學生模式"
+
+msgid "PIN ile Giriş"
+msgstr "用 PIN 登入"
+
+msgid "QR ile Giriş"
+msgstr "用QR Code登入"
+
+msgid "ya da parolayla:"
+msgstr "或使用密碼："
+
+msgid "Öğretmen"
+msgstr "教師"
+
+msgid "Öğrenci"
+msgstr "學生"
+
+msgid "‹ Geri"
+msgstr "‹ 返回"
+
+msgid "Parolayla giriş (PIN belirlemek için)"
+msgstr "用密碼登入（以設定 PIN）"
+
+msgid "Bu hesap Bacak Onay'a kayıtlı değil. PIN ile girin ya da oturumda Denetim Merkezi → Bacak Onay ile telefonu kaydedin."
+msgstr "此帳戶未在 Bacak Onay 中註冊。請用 PIN 登入，或在工作階段中透過 控制中心 → Bacak Onay 註冊手機。"
+
+msgid "Giriş PIN'inizi girin"
+msgstr "請輸入登入 PIN"
+
+msgid "Telefondaki Bacak Onay'da \"QR ile giriş\" ile okutun ya da kodu girin"
+msgstr "用手機上 Bacak Onay 的\"用QR Code登入\"掃描，或輸入代碼"
+
+msgid "QR'ın süresi doldu — yenilemek için dokunun"
+msgstr "QR Code已過期 — 輕觸重新整理"
+
+msgid "Şu anki parolanız (yöneticinin verdiği ilk parola)"
+msgstr "您目前的密碼（管理員給的初始密碼）"
+
+msgid "Yeni parola"
+msgstr "新密碼"
+
+msgid "Yeni parolayı tekrar girin"
+msgstr "再次輸入新密碼"
+
+msgid "İlk girişiniz: yöneticinin verdiği parolayı kendi parolanızla değiştirin."
+msgstr "首次登入：請把管理員給的密碼換成您自己的密碼。"
+
+msgid "Parolanızın süresi doldu; yeni bir parola belirleyin."
+msgstr "您的密碼已過期；請設定新密碼。"
+
+msgid "Parolalar eşleşmiyor."
+msgstr "兩次輸入的密碼不一致。"
+
+msgid "Yeni parola eskisiyle aynı olamaz."
+msgstr "新密碼不能與舊密碼相同。"
+
+msgid "Parola girilmedi."
+msgstr "未輸入密碼。"
+
+msgid "Bu uzunlukta parola kabul edilmiyor."
+msgstr "不接受這種長度的密碼。"
+
+msgid "Bu parola daha önce kullanılmış; başka bir parola seçin."
+msgstr "此密碼以前用過；請選擇其他密碼。"
+
+msgid "Parola değiştirilemedi."
+msgstr "無法更改密碼。"
+
+msgid "Çok fazla yanlış deneme. {} sn bekleyin."
+msgstr "錯誤次數過多。請等待 {} 秒。"
+
+msgid "Bu hesap için giriş PIN'i yok. Parolayla girip Masaüstü Ayarları → \"Giriş PIN'i Belirle\" ile belirleyin."
+msgstr "此帳戶沒有登入 PIN。請用密碼登入，並在 桌面設定 → \"設定登入 PIN\" 中設定。"
+
+msgid "PIN en az {} haneli olmalı. Parolayla girip Masaüstü Ayarları → \"Giriş PIN'ini Değiştir\" ile yenileyin."
+msgstr "PIN 至少要有 {} 位。請用密碼登入，並在 桌面設定 → \"更改登入 PIN\" 中更新。"
+
+msgid "Yanlış PIN. {} sn bekleyin."
+msgstr "PIN 錯誤。請等待 {} 秒。"
+
+msgid "Yanlış PIN."
+msgstr "PIN 錯誤。"
+
+msgid "{} Kurulum"
+msgstr "安裝 {}"
+
+msgid "sürüm 0.1.0"
+msgstr "版本 0.1.0"
+
+msgid "‹  Geri"
+msgstr "‹  返回"
+
+msgid "İleri  ›"
+msgstr "下一步  ›"
+
+msgid "Dil ve Klavye"
+msgstr "語言和鍵盤"
+
+msgid "Kurulum ve kurulacak sistem bu ayarları kullanacak. Klavye düzeni dile göre önerilir; isterseniz değiştirin."
+msgstr "安裝程式和裝好的系統都會使用這些設定。鍵盤佈局按語言推薦；如有需要可以更改。"
+
+msgid "Sistem dili"
+msgstr "系統語言"
+
+msgid "Klavye düzeni"
+msgstr "鍵盤佈局"
+
+msgid "Saat Dilimi"
+msgstr "時區"
+
+msgid "Sistem saati bu dilime göre ayarlanacak. Listeyi parmağınızla kaydırın ya da arayın."
+msgstr "系統時鐘將使用此時區。用手指滾動列表或搜尋。"
+
+msgid "Ara — örn. Istanbul"
+msgstr "搜尋 — 例如 Istanbul"
+
+msgid "Temizle"
+msgstr "清除"
+
+msgid "Seçili: {}"
+msgstr "已選擇：{}"
+
+msgid "Boyut"
+msgstr "大小"
+
+msgid "Ekle"
+msgstr "新增"
+
+msgid "Disk Bölümleme"
+msgstr "磁碟分割區"
+
+msgid "Var olan bölümlere görev atayın. Yalnızca biçimlendirmeyi açtığınız bölümler silinir."
+msgstr "為現有分割區指定用途。只有標記為格式化的分割區會被清除。"
+
+msgid "Otomatik kurulum seçili diski tamamen siler ve GPT + ESP + ext4 kök düzeni oluşturur."
+msgstr "自動安裝會清除整個所選磁碟，並建立 GPT + ESP + ext4 根分割區。"
+
+msgid "{} — kurulum ortamı, kullanılamaz"
+msgstr "{} — 安裝介質，無法使用"
+
+msgid " — çıkarılabilir"
+msgstr " — 可移動"
+
+msgid "Seçili diskte bölüm yok. Bir disk seçin."
+msgstr "所選磁碟上沒有分割區。請選擇磁碟。"
+
+msgid "Biçimlendir"
+msgstr "格式化"
+
+msgid "Boş alanlar — yeni bölüm oluşturun"
+msgstr "可用空間 — 建立新分割區"
+
+msgid "Planlanan yeni bölümler"
+msgstr "計劃的新分割區"
+
+msgid "Kaldır"
+msgstr "移除"
+
+msgid "Elle bölümleme (ileri düzey)"
+msgstr "手動分割區（高階）"
+
+msgid "Kullanıcı ve Sistem"
+msgstr "使用者和系統"
+
+msgid "Yönetici yetkisi (sudo) bu kullanıcıya verilecek. Alana dokununca ekran klavyesi açılır."
+msgstr "此使用者將獲得管理員許可權 (sudo)。觸控輸入框會開啟螢幕鍵盤。"
+
+msgid "Kullanıcı adı"
+msgstr "使用者名稱"
+
+msgid "Bilgisayar adı"
+msgstr "計算機名稱"
+
+msgid "Çok zayıf"
+msgstr "非常弱"
+
+msgid "Zayıf"
+msgstr "弱"
+
+msgid "İyi"
+msgstr "良好"
+
+msgid "Güçlü"
+msgstr "強"
+
+msgid "Parola (tekrar)"
+msgstr "密碼（再次輸入）"
+
+msgid "Parolalar eşleşiyor"
+msgstr "兩次密碼一致"
+
+msgid "Parolalar eşleşmiyor"
+msgstr "兩次密碼不一致"
+
+msgid "Giriş PIN'i (6–8 rakam)"
+msgstr "登入 PIN（6–8 位數字）"
+
+msgid "Giriş ekranında Öğretmen → PIN ile Giriş"
+msgstr "登入螢幕：教師 → 用 PIN 登入"
+
+msgid "PIN (tekrar)"
+msgstr "PIN（再次輸入）"
+
+msgid "PIN'ler eşleşiyor"
+msgstr "兩次 PIN 一致"
+
+msgid "PIN'ler eşleşmiyor"
+msgstr "兩次 PIN 不一致"
+
+msgid "root parolası kullanıcı parolasıyla aynı olsun"
+msgstr "root 密碼與使用者密碼相同"
+
+msgid "Kurulum Tamamlandı"
+msgstr "安裝完成"
+
+msgid "Kurulum Başarısız"
+msgstr "安裝失敗"
+
+msgid "Kuruluyor…"
+msgstr "正在安裝…"
+
+msgid "Özet"
+msgstr "摘要"
+
+msgid "Kurulum ortamını çıkarıp yeniden başlatabilirsiniz."
+msgstr "您可以取出安裝介質並重新啟動。"
+
+msgid "Başlamadan önce seçimlerinizi gözden geçirin. Bu işlem geri alınamaz."
+msgstr "開始前請檢查您的選擇。此操作無法復原。"
+
+msgid "İlk açılışta bir adım kaldı (Secure Boot)"
+msgstr "首次啟動時還有一步（Secure Boot）"
+
+msgid "Dokunmatik sürücünün yüklenebilmesi için bu makinenin anahtarı onaylanmalı. Klavye gerekir.\n1. Yeniden başlatınca gelen mavi ekranda 10 saniye içinde bir tuşa basın.\n2. \"Enroll MOK\" → \"Continue\" → \"Yes\" seçin, yandaki kodu yazın, sonra \"Reboot\".\nEkran geçilirse kayıt sonradan istenebilir: sudo mokutil --import /var/lib/dkms/mok.pub"
+msgstr "要載入觸控驅動，必須批准本機的金鑰。需要鍵盤。\n1. 重新啟動後，在藍色螢幕上於 10 秒內按任意鍵。\n2. 選擇 \"Enroll MOK\" → \"Continue\" → \"Yes\"，輸入旁邊的代碼，然後選擇 \"Reboot\"。\n如果錯過該螢幕，以後可以重新申請：sudo mokutil --import /var/lib/dkms/mok.pub"
+
+msgid "Kod"
+msgstr "代碼"
+
+msgid "Kurulum yarıda kesilirse disk kullanılamaz durumda kalır."
+msgstr "如果安裝中斷，磁碟將無法使用。"
+
+msgid "Yeniden Dene"
+msgstr "重試"
+
+msgid "Kurulumu Başlat"
+msgstr "開始安裝"
+
+msgid "Devam et"
+msgstr "繼續"
+
+msgid "Evet, iptal et"
+msgstr "是，取消"
+
+msgid "Yeniden Başlat"
+msgstr "重新啟動"
+
+msgid "Gizle"
+msgstr "隱藏"
+
+msgid "Göster"
+msgstr "顯示"
+
+msgid "Bölümleme"
+msgstr "分割區"
+
+msgid "Kurulum"
+msgstr "安裝"
+
+msgid "Dil: {}"
+msgstr "語言：{}"
+
+msgid "Klavye: {}"
+msgstr "鍵盤：{}"
+
+msgid "Saat dilimi: {}"
+msgstr "時區：{}"
+
+msgid "Bilgisayar adı: {}"
+msgstr "計算機名稱：{}"
+
+msgid "Kullanıcı: {}"
+msgstr "使用者：{}"
+
+msgid "Önyükleme: {}"
+msgstr "引導：{}"
+
+msgid "BIOS (eski)"
+msgstr "BIOS（舊式）"
+
+msgid "⚠ Yukarıda biçimlendirilecek olarak işaretlenen bölümlerdeki TÜM veriler silinecek."
+msgstr "⚠ 上面標記為格式化的分割區中的所有資料都將被清除。"
+
+msgid "İptal ediliyor…"
+msgstr "正在取消…"
+
+msgid "Kurulum başarısız: {}"
+msgstr "安裝失敗：{}"
+
+msgid "Boş alan — {}"
+msgstr "可用空間 — {}"
+
+msgid "{} — {} (boş alanda #{})"
+msgstr "{} — {}（位於可用空間 #{}）"
+
+msgid "Hedef disk: {}"
+msgstr "目標磁碟：{}"
+
+msgid "Düzen: otomatik (disk tamamen silinecek)"
+msgstr "佈局：自動（清除整個磁碟）"
+
+msgid "kalan alan"
+msgstr "剩餘空間"
+
+msgid "Düzen: elle (yalnızca seçilen bölümler değişecek)"
+msgstr "佈局：手動（僅更改所選分割區）"
+
+msgid "biçimlendirilecek → {}"
+msgstr "將格式化 → {}"
+
+msgid "korunacak"
+msgstr "保留"
+
+msgid "silinecek"
+msgstr "將刪除"
+
+msgid "yeni bölüm → {}"
+msgstr "新分割區 → {}"
+
+msgid "Kullanma"
+msgstr "不使用"
+
+msgid "Kök dizin (/)"
+msgstr "根目錄 (/)"
+
+msgid "Takas"
+msgstr "交換空間"
+
+msgid "kurulum kullanıcı tarafından iptal edildi"
+msgstr "使用者取消了安裝"
+
+msgid "`{}` başlatılamadı"
+msgstr "無法啟動 `{}`"
+
+msgid "alt sürecin çıktısı okunamadı"
+msgstr "無法讀取子程序的輸出"
+
+msgid "alt süreç beklenemedi"
+msgstr "無法等待子程序"
+
+msgid "stderr thread paniği"
+msgstr "stderr 執行緒崩潰"
+
+msgid "`{}` başarısız oldu ({}):\n{}"
+msgstr "`{}` 失敗（{}）：\n{}"
+
+msgid "`{}` başarısız oldu ({}): {}"
+msgstr "`{}` 失敗（{}）：{}"
+
+msgid "çıktı geçerli UTF-8 değil"
+msgstr "輸出不是有效的 UTF-8"
+
+msgid "`{}` girdisine yazılamadı"
+msgstr "無法寫入 `{}` 的輸入"
+
+msgid "biçimlendirilmemiş"
+msgstr "未格式化"
+
+msgid "lsblk çalıştırılamadı — util-linux kurulu mu?"
+msgstr "無法執行 lsblk — 是否已安裝 util-linux？"
+
+msgid "lsblk çıktısı ayrıştırılamadı"
+msgstr "無法解析 lsblk 的輸出"
+
+msgid "Bilinmeyen aygıt"
+msgstr "未知裝置"
+
+msgid "sfdisk çıktısı ayrıştırılamadı"
+msgstr "無法解析 sfdisk 的輸出"
+
+msgid "Disk bölümleniyor…"
+msgstr "正在給磁碟分割區…"
+
+msgid "Dosya sistemleri oluşturuluyor…"
+msgstr "正在建立檔案系統…"
+
+msgid "Hedef bağlanıyor…"
+msgstr "正在掛載目標…"
+
+msgid "Taban sistem kuruluyor…"
+msgstr "正在安裝基本系統…"
+
+msgid "Sistem yapılandırılıyor…"
+msgstr "正在配置系統…"
+
+msgid "Çekirdek modülleri imzalanıyor…"
+msgstr "正在簽名核心模組…"
+
+msgid "Kullanıcı oluşturuluyor…"
+msgstr "正在建立使用者…"
+
+msgid "Önyükleyici kuruluyor…"
+msgstr "正在安裝載入程式…"
+
+msgid "Temizleniyor…"
+msgstr "正在清理…"
+
+msgid "aşama başarısız: {}"
+msgstr "步驟失敗：{}"
+
+msgid "{} altında squashfs bulunamadı — canlı ortamdan mı çalıştırılıyor?"
+msgstr "在 {} 下找不到 squashfs — 是否從Live 系統執行？"
+
+msgid "Arch tabanlı sistem: modül imzalama yok (Secure Boot kapalı olmalı)."
+msgstr "基於 Arch 的系統：不對模組簽名（必須關閉 Secure Boot）。"
+
+msgid "dkms yok: imzalanacak modül yok."
+msgstr "沒有 dkms：沒有要簽名的模組。"
+
+msgid "kalıptan gelen {} silindi"
+msgstr "已刪除映像中的 {}"
+
+msgid "dkms status okunamadı"
+msgstr "無法讀取 dkms 狀態"
+
+msgid "Kurulu DKMS modülü yok."
+msgstr "未安裝 DKMS 模組。"
+
+msgid "dkms yeni imzalama anahtarı üretmedi ({} yok)"
+msgstr "dkms 沒有生成新的簽名金鑰（缺少 {}）"
+
+msgid "Modüller bu makineye özel anahtarla imzalandı."
+msgstr "模組已用本機專用金鑰簽名。"
+
+msgid "Secure Boot: anahtar MOK kaydı için sıraya alındı."
+msgstr "Secure Boot：金鑰已排隊等待 MOK 註冊。"
+
+msgid "UYARI: MOK kaydı istenemedi ({}). Kurulumdan sonra: sudo mokutil --import {}"
+msgstr "警告：無法申請 MOK 註冊（{}）。安裝後請執行：sudo mokutil --import {}"
+
+msgid "Elle bölümleme: bölüm tablosu korunuyor."
+msgstr "手動分割區：保留分割區表。"
+
+msgid "{}: {} hazır"
+msgstr "{}：{} 已就緒"
+
+msgid "kök bölüm planda yok"
+msgstr "計劃中沒有根分割區"
+
+msgid "Canlı ortam ayarları temizlendi."
+msgstr "已清理Live 系統的設定。"
+
+msgid "canlı ortam kullanıcısı siliniyor: {}"
+msgstr "正在刪除Live 系統使用者：{}"
+
+msgid "pacman anahtarlığı oluşturuluyor…"
+msgstr "正在建立 pacman 金鑰環…"
+
+msgid "{} okunamadı"
+msgstr "無法讀取 {}"
+
+msgid "{} yazılamadı"
+msgstr "無法寫入 {}"
+
+msgid "kalıpta çekirdek yok ({}/*/vmlinuz)"
+msgstr "映像中沒有核心（{}/*/vmlinuz）"
+
+msgid "/etc/passwd okunamadı"
+msgstr "無法讀取 /etc/passwd"
+
+msgid "{} /etc/passwd içinde yok"
+msgstr "{} 不在 /etc/passwd 中"
+
+msgid "{} oluşturulamadı"
+msgstr "無法建立 {}"
+
+msgid "{} için UUID okunamadı"
+msgstr "無法讀取 {} 的 UUID"
+
+msgid "{} okunamadı — tzdata kurulu mu?"
+msgstr "無法讀取 {} — 是否已安裝 tzdata？"
+
+msgid "EFI Sistem Bölümü"
+msgstr "EFI 系統分割區"
+
+msgid "BIOS önyükleme bölümü"
+msgstr "BIOS 引導分割區"
+
+msgid "Takas alanı"
+msgstr "交換空間"
+
+msgid "biçimlendirilmez"
+msgstr "不格式化"
+
+msgid "{} kurulum için uygun değil (en az {} gerekli)"
+msgstr "{} 不適合安裝（至少需要 {}）"
+
+msgid "BacakOS Kur"
+msgstr "BacakOS 安裝程式"
+
+msgid "Sistem Yükleyici"
+msgstr "系統安裝程式"
+
+msgid "BacakOS'u sabit diske kurar"
+msgstr "將 BacakOS 安裝到硬碟"
+
+msgid "Vazgeç"
+msgstr "取消"
+
+msgid "Sürüm {}"
+msgstr "版本 {}"
+
+msgid "Telefonla iki adımlı giriş ayarı."
+msgstr "使用手機進行兩步登入。"
+
+msgid "Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri."
+msgstr "自由軟體：GNU GPL 3.0 或更高版本。"
+
+msgid "Hakkında"
+msgstr "關於"
+
+msgid "İki adımlı giriş: giriş ekranında paroladan sonra telefonunuzdaki Bacak Onay uygulamasının ürettiği 6 haneli kod da sorulur. Parolanız ele geçse bile telefonunuz olmadan oturum açılamaz."
+msgstr "兩步登入：輸入密碼後，登入螢幕還會要求輸入手機上 Bacak Onay 應用生成的 6 位代碼。即使密碼被盜，沒有您的手機也無法登入。"
+
+msgid "Ayarı görmek ve değiştirmek için yönetici parolanızı girin:"
+msgstr "要檢視和更改設定，請輸入管理員密碼："
+
+msgid "Devam"
+msgstr "繼續"
+
+msgid "Telefonu eşle"
+msgstr "配對手機"
+
+msgid "1. Telefonda Bacak Onay'ı açın, + → QR tara ile soldaki kodu okutun."
+msgstr "1. 在手機上開啟 Bacak Onay，用 + → 掃描QR Code 掃描左側的代碼。"
+
+msgid "2. Uygulamada beliren kodu yazın:"
+msgstr "2. 輸入應用中顯示的代碼："
+
+msgid "Onayla"
+msgstr "確認"
+
+msgid "Denetleniyor…"
+msgstr "正在檢查…"
+
+msgid "İki adımlı giriş AÇIK"
+msgstr "兩步登入已開啟"
+
+msgid "Girişte paroladan sonra telefondaki kod sorulur. Yeni bir telefona geçtiyseniz yeniden eşleyin; eski telefondaki kayıt geçersiz olur."
+msgstr "登入時輸入密碼後會要求輸入手機上的代碼。如果換了新手機，請重新配對；舊手機上的記錄將失效。"
+
+msgid "Yeni telefonla yeniden eşle"
+msgstr "與新手機重新配對"
+
+msgid "İki adımlı girişi kapat"
+msgstr "關閉兩步登入"
+
+msgid "İki adımlı giriş KAPALI"
+msgstr "兩步登入已關閉"
+
+msgid "Açmak için telefona Bacak Onay uygulamasını kurun, uygulamada kasayı oluşturun (telefonda ekran kilidi olmalı) ve aşağıdaki düğmeye basın."
+msgstr "要開啟，請在手機上安裝 Bacak Onay 應用，在應用中建立保險庫（手機須有螢幕鎖），然後按下面的按鈕。"
+
+msgid "Telefonu eşle ve aç"
+msgstr "配對手機並開啟"
+
+msgid "Başlatılamadı: {}"
+msgstr "無法啟動：{}"
+
+msgid "QR hazırlanıyor…"
+msgstr "正在準備QR Code…"
+
+msgid "QR oluşturulamadı (zaman aşımı). Yeniden deneyin."
+msgstr "無法生成QR Code（超時）。請重試。"
+
+msgid "Kod tutmadı ({}). Telefonun saati otomatik mi? Yeni kodu yazın."
+msgstr "代碼不匹配（{}）。手機時間是否設為自動？請輸入新代碼。"
+
+msgid "✓ Etkin. Bir sonraki girişte paroladan sonra Bacak Onay kodu sorulacak."
+msgstr "✓ 已啟用。下次登入時，輸入密碼後會要求輸入 Bacak Onay 代碼。"
+
+msgid "Vazgeçildi; hiçbir şey değişmedi."
+msgstr "已取消；沒有任何更改。"
+
+msgid "3 hatalı deneme; hiçbir şey değişmedi. Yeniden deneyebilirsiniz."
+msgstr "3 次嘗試失敗；沒有任何更改。您可以重試。"
+
+msgid "Bu hesapta iki adımlı giriş zaten açık."
+msgstr "此帳戶已開啟兩步登入。"
+
+msgid "QR oluşturulamadı."
+msgstr "無法生成QR Code。"
+
+msgid "Emin misiniz? Kapatmak için yeniden dokunun"
+msgstr "確定嗎？再次輕觸即可關閉"
+
+msgid "İki adımlı giriş kapatıldı. Telefondaki kaydı da silebilirsiniz."
+msgstr "兩步登入已關閉。您也可以刪除手機上的記錄。"
+
+msgid "İşlem yapılamadı: {}"
+msgstr "無法完成操作：{}"
+
+msgid "Parola yanlış ya da bu hesap yönetici (sudo) yetkisine sahip değil."
+msgstr "密碼錯誤，或此帳戶沒有管理員 (sudo) 許可權。"
+
+msgid "G/Ç hatası: {}"
+msgstr "I/O 錯誤：{}"
+
+msgid "güvensiz kayıt: {}"
+msgstr "不安全的記錄：{}"
+
+msgid "bozuk kayıt: {}"
+msgstr "損壞的記錄：{}"
+
+msgid "geçersiz kullanıcı adı"
+msgstr "使用者名稱無效"
+
+msgid "{} izinleri {} (grup/diğerleri erişememeli)"
+msgstr "{} 的許可權為 {}（群組/其他人不得訪問）"
+
+msgid "{} dizin değil"
+msgstr "{} 不是目錄"
+
+msgid "{} sembolik bağlantı"
+msgstr "{} 是符號連結"
+
+msgid "{} normal dosya değil"
+msgstr "{} 不是普通檔案"
+
+msgid "anahtar=değer bekleniyordu"
+msgstr "應為 鍵=值"
+
+msgid "secret base32 değil"
+msgstr "secret 不是 base32"
+
+msgid "secret 80 bitten kısa"
+msgstr "secret 短於 80 位"
+
+msgid "digits 6/8, period 15–300 olmalı"
+msgstr "digits 必須為 6/8，period 為 15–300"
+
+msgid "kullanıcı belirtin (ör. `sudo bacakonay kur ayse`)"
+msgstr "請指定使用者（例如 `sudo bacakonay kur ayse`）"
+
+msgid "geçersiz kullanıcı adı: {}"
+msgstr "使用者名稱無效：{}"
+
+msgid "sistemde böyle bir kullanıcı yok: {}"
+msgstr "系統中沒有此使用者：{}"
+
+msgid "geçersiz hane sayısı: {}"
+msgstr "位數無效：{}"
+
+msgid "hane sayısı 6 ya da 8 olmalı"
+msgstr "位數必須為 6 或 8"
+
+msgid "{} zaten kayıtlı. Yeni anahtar eski telefon kaydını geçersiz kılar; emin iseniz `--zorla` ekleyin."
+msgstr "{} 已註冊。新金鑰會使舊手機記錄失效；如果確定，請加上 `--zorla`。"
+
+msgid "kod onayı için etkileşimli terminal gerekli"
+msgstr "確認代碼需要互動式終端"
+
+msgid "iptal edildi; hiçbir şey değiştirilmedi"
+msgstr "已取消；未作任何更改"
+
+msgid "3 hatalı deneme; hiçbir şey değiştirilmedi"
+msgstr "3 次嘗試失敗；未作任何更改"
+
+msgid "arayüz kipi yalnız `sudo` ile çalışır"
+msgstr "介面模式只能透過 `sudo` 使用"
+
+msgid "{} kayıtlı değil"
+msgstr "{} 未註冊"
+
+msgid "kod geçersiz (saat kayması ya da yanlış kayıt?)"
+msgstr "代碼無效（時鐘偏差或記錄有誤？）"
+
+msgid "İki adımlı giriş"
+msgstr "兩步登入"
+
+msgid "Giriş ekranında telefondaki kodu da soran iki adımlı doğrulamayı açın veya kapatın"
+msgstr "開啟或關閉登入時還要求輸入手機代碼的兩步驗證"
+
+msgid "Dokunmatik tahtalar için, sayfanın üzerine yazılıp çizilebilen web tarayıcısı."
+msgstr "適用於觸控白板的網頁瀏覽器，可以在網頁上書寫和繪圖。"
+
+msgid "Hazırlanıyor…"
+msgstr "正在準備…"
+
+msgid "Aç"
+msgstr "開啟"
+
+msgid "Klasörü aç"
+msgstr "開啟資料夾"
+
+msgid "İptal edildi"
+msgstr "已取消"
+
+msgid "İndirilemedi: {}"
+msgstr "無法下載：{}"
+
+msgid "İndirildi · {}"
+msgstr "已下載 · {}"
+
+msgid "Bağlantıyı kopyala"
+msgstr "複製連結"
+
+msgid "Yeni sekmede aç"
+msgstr "在新分頁中開啟"
+
+msgid "Kopyala"
+msgstr "複製"
+
+msgid "Yapıştır"
+msgstr "貼上"
+
+msgid "Tümünü seç"
+msgstr "全選"
+
+msgid "Bağlantı panoya kopyalandı"
+msgstr "連結已複製到剪貼簿"
+
+msgid "Panoya kopyalandı"
+msgstr "已複製到剪貼簿"
+
+msgid "Yeni sekme"
+msgstr "新分頁"
+
+msgid "Geri"
+msgstr "後退"
+
+msgid "İleri"
+msgstr "前進"
+
+msgid "Yenile"
+msgstr "重新整理"
+
+msgid "Ana sayfa"
+msgstr "首頁"
+
+msgid "Adres yazın ya da arayın"
+msgstr "輸入網址或搜尋"
+
+msgid "Çiz"
+msgstr "繪圖"
+
+msgid "Sayfanın üzerine yaz ve çiz"
+msgstr "在網頁上書寫和繪圖"
+
+msgid "Sayfanın adresini kopyala"
+msgstr "複製網頁地址"
+
+msgid "Rüzgar hakkında"
+msgstr "關於 Rüzgar"
+
+msgid "Adres panoya kopyalandı"
+msgstr "地址已複製到剪貼簿"
+
+msgid "Sekmeyi kapat"
+msgstr "關閉分頁"
+
+msgid "Kalem"
+msgstr "筆"
+
+msgid "Fosforlu"
+msgstr "螢光筆"
+
+msgid "Silgi"
+msgstr "橡皮擦"
+
+msgid "İnce"
+msgstr "細"
+
+msgid "Orta"
+msgstr "中"
+
+msgid "Kalın"
+msgstr "粗"
+
+msgid "Geri al"
+msgstr "復原"
+
+msgid "Bitir"
+msgstr "完成"
+
+msgid "Web Tarayıcısı"
+msgstr "網頁瀏覽器"
+
+msgid "Sekmeli, üzerine yazılıp çizilebilen web tarayıcısı"
+msgstr "帶分頁、可書寫和繪圖的網頁瀏覽器"
+
+msgid "Bacak Belge Görüntüleyici"
+msgstr "Bacak 文件檢視器"
+
+msgid "Yükleniyor…"
+msgstr "正在載入…"
+
+msgid "Bu belge parolayla korunuyor."
+msgstr "此文件受密碼保護。"
+
+msgid "Belge parolası"
+msgstr "文件密碼"
+
+msgid "Dosya yöneticisini aç"
+msgstr "開啟檔案管理器"
+
+msgid "Genişliğe sığdır"
+msgstr "適合寬度"
+
+msgid "Sayfaya sığdır"
+msgstr "適合頁面"
+
+msgid "Notları sil"
+msgstr "刪除筆記"
+
+msgid "Açık"
+msgstr "淺色"
+
+msgid "Koyu"
+msgstr "深色"
+
+msgid "PDF, EPUB ve resim görüntüleyici."
+msgstr "PDF、EPUB 和圖片檢視器。"
+
+msgid "Açık belge yok. PDF, EPUB ya da resim dosyasını dosya yöneticisinde açın."
+msgstr "沒有開啟的文件。請在檔案管理器中開啟 PDF、EPUB 或圖片檔案。"
+
+msgid "Bu dosya türü açılamıyor: {}"
+msgstr "無法開啟此類檔案：{}"
+
+msgid "beklenmeyen renk biçimi"
+msgstr "意外的顏色格式"
+
+msgid "dosya yolu UTF-8 değil"
+msgstr "檔案路徑不是 UTF-8"
+
+msgid "PDF açılamadı: dosya bozuk ya da PDF değil.\n\n({})"
+msgstr "無法開啟 PDF：檔案已損壞或不是 PDF。\n\n({})"
+
+msgid "Sayfa {} gösterilemedi: {}"
+msgstr "無法顯示第 {} 頁：{}"
+
+msgid "PDF okunamadı: {}"
+msgstr "無法讀取 PDF：{}"
+
+msgid "Belgede gösterilecek sayfa yok."
+msgstr "文件中沒有可顯示的頁面。"
+
+msgid "Parola yanlış."
+msgstr "密碼錯誤。"
+
+msgid "Resim açılamadı: {}   {}/{}"
+msgstr "無法開啟圖片：{}   {}/{}"
+
+msgid "EPUB açılamadı: dosya bozuk ya da EPUB değil.\n\n({})"
+msgstr "無法開啟 EPUB：檔案已損壞或不是 EPUB。\n\n({})"
+
+msgid "Kitapta okunacak bölüm yok."
+msgstr "書中沒有可閱讀的章節。"
+
+msgid "(Bu bölüm okunamadı.)"
+msgstr "（無法讀取此章節。）"
+
+msgid "Bölüm {}/{}"
+msgstr "第 {}/{} 章"
+
+msgid "Genişlik"
+msgstr "寬度"
+
+msgid "Katalog yükleniyor…"
+msgstr "正在載入目錄…"
+
+msgid "Sırada"
+msgstr "排隊中"
+
+msgid "Güncelle"
+msgstr "更新"
+
+msgid "Kurulu"
+msgstr "已安裝"
+
+msgid "Kur"
+msgstr "安裝"
+
+msgid "Güncelleme var"
+msgstr "有可用更新"
+
+msgid "Uygulama bilgileri henüz indirilmemiş. Paket listesini yenileyin; şimdilik paketler adlarıyla listeleniyor."
+msgstr "應用資訊尚未下載。請重新整理軟體套件列表；目前按名稱列出軟體套件。"
+
+msgid "Uygulama bilgileri (AppStream) bulunamadı. Şimdilik paketler adlarıyla listeleniyor."
+msgstr "未找到應用資訊 (AppStream)。目前按名稱列出軟體套件。"
+
+msgid "Bekleyin…"
+msgstr "請稍候…"
+
+msgid "GÜNÜN UYGULAMASI"
+msgstr "今日應用"
+
+msgid "Gösterilecek uygulama yok."
+msgstr "沒有可顯示的應用。"
+
+msgid "{} uygulama"
+msgstr "{} 個應用"
+
+msgid "Uygulama ya da paket ara"
+msgstr "搜尋應用或軟體套件"
+
+msgid "Tümü"
+msgstr "全部"
+
+msgid "Tüm paketler"
+msgstr "所有軟體套件"
+
+msgid "{} — sırada"
+msgstr "{} — 排隊中"
+
+msgid "Güncellemeler"
+msgstr "更新"
+
+msgid "Kuyruk"
+msgstr "佇列"
+
+msgid "Geçmiş"
+msgstr "歷史記錄"
+
+msgid "Güncellemeler aranıyor…"
+msgstr "正在查詢更新…"
+
+msgid "Sisteminiz güncel"
+msgstr "您的系統是最新的"
+
+msgid "{} güncelleme hazır"
+msgstr "{} 個更新已就緒"
+
+msgid "Güncelleniyor…"
+msgstr "正在更新…"
+
+msgid "Tümünü Güncelle"
+msgstr "全部更新"
+
+msgid "{} kurulu uygulama"
+msgstr "{} 個已安裝應用"
+
+msgid ".deb dosyası kur"
+msgstr "安裝 .deb 檔案"
+
+msgid "Kuyrukta iş yok."
+msgstr "佇列為空。"
+
+msgid "Henüz işlem yapılmadı."
+msgstr "尚無操作。"
+
+msgid "Kaynak:"
+msgstr "來源："
+
+msgid "Kaynak"
+msgstr "來源"
+
+msgid "Sürüm"
+msgstr "版本"
+
+msgid "Sırada bekliyor"
+msgstr "正在佇列中等待"
+
+msgid "Kurulu paket"
+msgstr "已安裝的軟體套件"
+
+msgid "Kurulum özeti"
+msgstr "安裝摘要"
+
+msgid "Bağımlılıklar hesaplanıyor…"
+msgstr "正在計算依賴關係…"
+
+msgid "Ek paketleri gizle"
+msgstr "隱藏附加軟體套件"
+
+msgid "Ek paketleri göster"
+msgstr "顯示附加軟體套件"
+
+msgid "İzinler ve erişim"
+msgstr "許可權和訪問"
+
+msgid "Paket: {}"
+msgstr "軟體套件：{}"
+
+msgid "Lisans: {}"
+msgstr "許可證：{}"
+
+msgid ".deb dosyası seç"
+msgstr "選擇 .deb 檔案"
+
+msgid "İndirilenler ve ev dizininde .deb dosyası bulunamadı.\nDosya yöneticisinden bir .deb dosyasını Küme ile de açabilirsiniz."
+msgstr "在“下載”和主目錄中找不到 .deb 檔案。\n您也可以在檔案管理器中用 Küme 開啟 .deb 檔案。"
+
+msgid "Keşfet"
+msgstr "發現"
+
+msgid "Kategoriler"
+msgstr "分類"
+
+msgid "Ara"
+msgstr "搜尋"
+
+msgid "Kitaplık"
+msgstr "資料庫"
+
+msgid "Dokunmatik uygulama mağazası ve paket yöneticisi (APT, Flatpak, .deb)."
+msgstr "觸控應用商店和軟體套件管理器（APT、Flatpak、.deb）。"
+
+msgid "apt-get çalıştırılamadı: {}"
+msgstr "無法執行 apt-get：{}"
+
+msgid "Başka bir paket işlemi sürüyor (dpkg kilitli). Bitince yeniden deneyin."
+msgstr "另一個軟體套件操作正在進行（dpkg 已鎖定）。請在其完成後重試。"
+
+msgid "Paket depoda bulunamadı. Paket listesini yenileyip yeniden deneyin."
+msgstr "在軟體源中找不到軟體套件。請重新整理軟體套件列表後重試。"
+
+msgid "Bağımlılıklar karşılanamıyor.{}"
+msgstr "無法滿足依賴關係。{}"
+
+msgid "Diskte yeterli boş yer yok."
+msgstr "磁碟可用空間不足。"
+
+msgid "Paketler indirilemedi: ağ bağlantısını denetleyin."
+msgstr "無法下載軟體套件：請檢查網路連線。"
+
+msgid "Önceki bir kurulum yarım kalmış. Önce onarım gerekiyor (dpkg --configure -a)."
+msgstr "先前的安裝未完成。需要先修復（dpkg --configure -a）。"
+
+msgid "Dosya geçerli bir .deb paketi değil."
+msgstr "該檔案不是有效的 .deb 軟體套件。"
+
+msgid "Bu işlem temel sistem paketlerini kaldırırdı; engellendi."
+msgstr "此操作會移除基本系統軟體套件；已阻止。"
+
+msgid "Bilinmeyen hata"
+msgstr "未知錯誤"
+
+msgid "Dikkat: "
+msgstr "注意： "
+
+msgid "flatpak çalıştırılamadı: {}"
+msgstr "無法執行 flatpak：{}"
+
+msgid "flatpak hata verdi"
+msgstr "flatpak 報告了錯誤"
+
+msgid "uygulama meta verisi bulunamadı"
+msgstr "找不到應用後設資料"
+
+msgid "{}sistem hizmetiyle konuşur: {}"
+msgstr "{}與系統服務通訊：{}"
+
+msgid " (salt okunur)"
+msgstr " （只讀）"
+
+msgid "Ağ erişimi"
+msgstr "網路訪問"
+
+msgid "Paylaşım: {}"
+msgstr "共享：{}"
+
+msgid "X11 ekranı (diğer pencereleri görebilir)"
+msgstr "X11 顯示（可以看到其他視窗）"
+
+msgid "Ses (hoparlör ve mikrofon)"
+msgstr "聲音（揚聲器和麥克風）"
+
+msgid "Yazıcılar"
+msgstr "印表機"
+
+msgid "SSH anahtarları"
+msgstr "SSH 金鑰"
+
+msgid "GPG anahtarları"
+msgstr "GPG 金鑰"
+
+msgid "Akıllı kart okuyucular"
+msgstr "智慧卡讀卡器"
+
+msgid "{}oturum veri yoluna (D-Bus) tam erişim; korumalı alanın dışına çıkabilir"
+msgstr "{}完全訪問工作階段匯流排 (D-Bus)；可以脫離沙盒"
+
+msgid "{}sistem veri yoluna (D-Bus) tam erişim"
+msgstr "{}完全訪問系統匯流排 (D-Bus)"
+
+msgid "Tüm aygıtlar (kamera, USB…)"
+msgstr "所有裝置（攝像頭、USB…）"
+
+msgid "Ekran kartı hızlandırması"
+msgstr "圖形加速"
+
+msgid "Sanallaştırma"
+msgstr "虛擬化"
+
+msgid "Giriş aygıtları (klavye, fare…)"
+msgstr "輸入裝置（鍵盤、滑鼠…）"
+
+msgid "USB aygıtları"
+msgstr "USB 裝置"
+
+msgid "Aygıt: {}"
+msgstr "裝置：{}"
+
+msgid "{}geliştirici kipi: diğer süreçleri izleyebilir"
+msgstr "{}開發者模式：可以監視其他程序"
+
+msgid "Özellik: {}"
+msgstr "功能：{}"
+
+msgid "Diğer izin: {}={}"
+msgstr "其他許可權：{}={}"
+
+msgid "{} klasörü{}"
+msgstr "資料夾 {}{}"
+
+msgid "Tüm dosyalar (salt okunur)"
+msgstr "所有檔案（只讀）"
+
+msgid "{}tüm dosyalara yazabilir; korumalı alanın dışına çıkabilir"
+msgstr "{}可以寫入所有檔案；可以脫離沙盒"
+
+msgid "Ev dizinindeki tüm dosyalar (salt okunur)"
+msgstr "主目錄中的所有檔案（只讀）"
+
+msgid "{}ev dizinindeki tüm dosyalara yazabilir (başlangıç betikleri dahil)"
+msgstr "{}可以寫入主目錄中的所有檔案（包括啟動指令碼）"
+
+msgid "Sistem programları (/usr){}"
+msgstr "系統程式（/usr）{}"
+
+msgid "Sistem ayarları (/etc){}"
+msgstr "系統設定（/etc）{}"
+
+msgid "İndirilenler"
+msgstr "下載"
+
+msgid "Belgeler"
+msgstr "文件"
+
+msgid "Resimler"
+msgstr "圖片"
+
+msgid "Müzik"
+msgstr "音樂"
+
+msgid "Videolar"
+msgstr "影片"
+
+msgid "Masaüstü"
+msgstr "桌面"
+
+msgid "Ortak"
+msgstr "公共"
+
+msgid "Şablonlar"
+msgstr "模板"
+
+msgid "Takılı diskler{}"
+msgstr "已連線的磁碟{}"
+
+msgid "Ekran ve ses yakalama (PipeWire)"
+msgstr "螢幕和聲音捕獲（PipeWire）"
+
+msgid "Dosyaları okuyabilir: {}"
+msgstr "可以讀取檔案：{}"
+
+msgid "{}dosyalara yazabilir: {}"
+msgstr "{}可以寫入檔案：{}"
+
+msgid "{}korumalı alanın dışında komut çalıştırabilir"
+msgstr "{}可以在沙盒外執行命令"
+
+msgid "{}oturum hizmetiyle konuşur: {}"
+msgstr "{}與工作階段服務通訊：{}"
+
+msgid "D-Bus hizmeti sunar: {}"
+msgstr "提供 D-Bus 服務：{}"
+
+msgid "Başka bir uygulamayla konuşur: {}"
+msgstr "與其他應用通訊：{}"
+
+msgid "Oca"
+msgstr "1月"
+
+msgid "Şub"
+msgstr "2月"
+
+msgid "Mar"
+msgstr "3月"
+
+msgid "Nis"
+msgstr "4月"
+
+msgid "May"
+msgstr "5月"
+
+msgid "Haz"
+msgstr "6月"
+
+msgid "Tem"
+msgstr "7月"
+
+msgid "Ağu"
+msgstr "8月"
+
+msgid "Eyl"
+msgstr "9月"
+
+msgid "Eki"
+msgstr "10月"
+
+msgid "Kas"
+msgstr "11月"
+
+msgid "İnternet"
+msgstr "網際網路"
+
+msgid "Medya"
+msgstr "媒體"
+
+msgid "Grafik"
+msgstr "圖形"
+
+msgid "Geliştirme"
+msgstr "開發"
+
+msgid "Ofis"
+msgstr "辦公"
+
+msgid "Eğitim"
+msgstr "教育"
+
+msgid "Oyun"
+msgstr "遊戲"
+
+msgid "Sistem"
+msgstr "系統"
+
+msgid "Kaldırma"
+msgstr "解除安裝"
+
+msgid "Güncelleme"
+msgstr "更新"
+
+msgid "Liste yenileme"
+msgstr "重新整理列表"
+
+msgid "Yetkili yardımcı başlatılamadı: {}"
+msgstr "無法啟動特權助手：{}"
+
+msgid "Yetkilendirme yapılamadı: Polkit kimlik doğrulama aracı çalışmıyor."
+msgstr "無法授權：Polkit 身份驗證代理未執行。"
+
+msgid "Yetki verilmedi: parola sorusu iptal edildi."
+msgstr "未授權：密碼請求已取消。"
+
+msgid "Yetki verilmedi: parola sorusu iptal edildi ya da parola doğrulanamadı."
+msgstr "未授權：密碼請求已取消或密碼無法驗證。"
+
+msgid "Yetki verilmedi."
+msgstr "未授權。"
+
+msgid "Yetkili yardımcı başlatılamadı."
+msgstr "無法啟動特權助手。"
+
+msgid "Yetki bekleniyor"
+msgstr "正在等待授權"
+
+msgid "Yetkili yardımcıya ulaşılamadı."
+msgstr "無法連線特權助手。"
+
+msgid "Yetkili yardımcı beklenmedik biçimde kapandı."
+msgstr "特權助手意外關閉。"
+
+msgid "flatpak başarısız oldu"
+msgstr "flatpak 失敗"
+
+msgid "Başka bir paket işlemi bitmeyi bekliyor ({}, {})"
+msgstr "正在等待另一個軟體套件操作完成（{}，{}）"
+
+msgid "Editörün Seçimi"
+msgstr "編輯精選"
+
+msgid "Ekibimizin önerdikleri"
+msgstr "由我們的團隊推薦"
+
+msgid "Popüler Dokunmatik Araçlar"
+msgstr "熱門觸控工具"
+
+msgid "Parmak ve kalemle rahat kullanılanlar"
+msgstr "手指和觸控筆使用起來都很方便"
+
+msgid "Fen, matematik, dil ve daha fazlası"
+msgstr "科學、數學、語言等"
+
+msgid "Sistem ve Ağ"
+msgstr "系統與網路"
+
+msgid "Bakım, güvenlik ve bağlantı araçları"
+msgstr "維護、安全和連線工具"
+
+msgid "Yaratıcılık"
+msgstr "創意"
+
+msgid "Çizim, fotoğraf, ses ve video"
+msgstr "繪圖、照片、聲音和影片"
+
+msgid "Ofis ve Verimlilik"
+msgstr "辦公與效率"
+
+msgid "Oyunlar"
+msgstr "遊戲"
+
+msgid "Flathub'dan"
+msgstr "來自 Flathub"
+
+msgid "Korumalı alanda çalışan Flatpak uygulamaları"
+msgstr "在沙盒中執行的 Flatpak 應用"
+
+msgid "{} (yeni yapı)"
+msgstr "{}（新構建）"
+
+msgid "Son denetim: az önce"
+msgstr "上次檢查：剛剛"
+
+msgid "{} sistem paketi"
+msgstr "{} 個系統軟體套件"
+
+msgid "{} iş sırada"
+msgstr "{} 個任務排隊中"
+
+msgid "Ad, açıklama ya da paket adıyla arayın; çiplerle daraltın."
+msgstr "按名稱、描述或軟體套件名搜尋；用標籤縮小範圍。"
+
+msgid "Sonuç bulunamadı. \"Tüm paketler\" çipiyle uygulama olmayan paketleri de arayabilirsiniz."
+msgstr "沒有結果。使用“所有軟體套件”標籤還可以搜尋不是應用的軟體套件。"
+
+msgid "İlk 300 sonuç"
+msgstr "前 300 個結果"
+
+msgid "{} sonuç"
+msgstr "{} 個結果"
+
+msgid "İndirilecek: en çok {}"
+msgstr "需下載：最多 {}"
+
+msgid "Diskte kapladığı"
+msgstr "佔用空間"
+
+msgid "Diskte kaplayacak"
+msgstr "所需空間"
+
+msgid "Çalışma ortamı: {} {} (kurulu değilse o da indirilir)"
+msgstr "執行時：{} {}（未安裝時一併下載）"
+
+msgid "İzinler okunamadı."
+msgstr "無法讀取許可權。"
+
+msgid "Uygulamanın izinleri okunamadı ({}); izinleri görülmeden kurulum yapılmaz."
+msgstr "無法讀取應用的許可權（{}）；未檢視許可權前不會安裝。"
+
+msgid "Korumalı alanda (sandbox) çalışır, ancak bazı izinleri bu sınırı aşar:"
+msgstr "在沙盒中執行，但部分許可權超出了這一界限："
+
+msgid "Korumalı alanda (sandbox) çalışır; erişimi aşağıdakilerle sınırlıdır:"
+msgstr "在沙盒中執行；訪問僅限於以下內容："
+
+msgid "Özel bir izin istemiyor"
+msgstr "不需要任何特殊許可權"
+
+msgid "Bu uygulama korumalı alanın dışına çıkabilecek izinler istiyor (\"Dikkat\" ile işaretli). Yalnız güvendiğiniz uygulamaları kurun."
+msgstr "此應用要求可以離開沙盒的許可權（標有“注意”）。請只安裝您信任的應用。"
+
+msgid "Diskte kapladığı: {}"
+msgstr "佔用空間：{}"
+
+msgid "Kaldırılırsa {} paket daha kaldırılır"
+msgstr "解除安裝時還會移除另外 {} 個軟體套件"
+
+msgid "Paket zaten kurulu ya da yapılacak bir şey yok."
+msgstr "軟體套件已安裝，或沒有需要執行的操作。"
+
+msgid "İndirilecek: {}"
+msgstr "需下載：{}"
+
+msgid "Diskte kaplayacak: {}"
+msgstr "所需空間：{}"
+
+msgid "{} ek paket (bağımlılık) kurulacak"
+msgstr "將安裝 {} 個附加軟體套件（依賴項）"
+
+msgid "{} kurulu paket yükseltilecek"
+msgstr "將更新 {} 個已安裝的軟體套件"
+
+msgid "Kaldırılacak: {}"
+msgstr "將移除：{}"
+
+msgid "Bu paket sistemin temel bir parçası; kaldırılamaz."
+msgstr "此軟體套件是系統的核心部分，不能解除安裝。"
+
+msgid "Bu kurulum temel sistem paketlerini kaldırırdı ({}); engellendi."
+msgstr "此安裝會移除系統核心軟體套件（{}）；已阻止。"
+
+msgid "Bu işlem {} paketi kaldırır. Devam etmeden önce listeye göz atın."
+msgstr "此操作會移除 {} 個軟體套件。繼續之前請檢視列表。"
+
+msgid "Dikkat: masaüstü ya da paket sistemi için önemli paketler etkilenir ({}). Kaldırmak sistemi kullanılamaz bırakabilir."
+msgstr "注意：涉及對桌面或軟體套件系統很重要的軟體套件（{}）。移除它們可能導致系統無法使用。"
+
+msgid "Yerel dosya: imza denetimi yapılmaz; yalnız güvendiğiniz kaynaklardan kurun."
+msgstr "本地檔案：不檢查簽名；請只從可信來源安裝。"
+
+msgid "Depodan gelir; paketin imzası apt tarafından doğrulanır."
+msgstr "來自軟體源；軟體套件簽名由 apt 驗證。"
+
+msgid "Sistem paketi: korumalı alan olmadan, kullanıcının tüm yetkileriyle çalışır."
+msgstr "系統軟體套件：不使用沙盒，以使用者的全部許可權執行。"
+
+msgid "Paket listesi"
+msgstr "軟體套件列表"
+
+msgid "Uygulama bilgileri"
+msgstr "應用資訊"
+
+msgid "İzinler okunamadığı için kurulum yapılmadı."
+msgstr "由於無法讀取許可權，未安裝。"
+
+msgid "İzinler hesaplanıyor; biraz sonra yeniden deneyin."
+msgstr "正在計算許可權；請稍後再試。"
+
+msgid "{} kaldırılsın mı?"
+msgstr "解除安裝 {}？"
+
+msgid "Uygulama kaldırılacak. Belgeleriniz silinmez."
+msgstr "將解除安裝此應用。您的文件不會被刪除。"
+
+msgid "{} kaldırılamaz: temel sistem paketleri etkilenir ({})."
+msgstr "無法解除安裝 {}：涉及系統核心軟體套件（{}）。"
+
+msgid "{} ile birlikte ona bağlı {} paket daha kaldırılacak:\n{}"
+msgstr "與 {} 一起，還將移除依賴它的 {} 個軟體套件：\n{}"
+
+msgid "{} kaldırılacak."
+msgstr "將解除安裝 {}。"
+
+msgid "\nBelgeleriniz ve ayarlarınız silinmez."
+msgstr "\n您的文件和設定不會被刪除。"
+
+msgid "\n\nDİKKAT: {} sistem için önemli. Kaldırmak masaüstünü ya da paket yönetimini bozabilir."
+msgstr "\n\n注意：{} 對系統很重要。解除安裝它可能損壞桌面或軟體套件管理。"
+
+msgid "Yine de kaldır"
+msgstr "仍然解除安裝"
+
+msgid "{} kurulamaz: temel sistem paketlerini kaldırırdı ({})."
+msgstr "無法安裝 {}：會移除系統核心軟體套件（{}）。"
+
+msgid "{} kurulsun mu?"
+msgstr "安裝 {}？"
+
+msgid "Bu kurulum şu paketleri kaldıracak: {}"
+msgstr "此安裝將移除以下軟體套件：{}"
+
+msgid "Çakışma nedeniyle kaldırılacak: {}"
+msgstr "因衝突將移除：{}"
+
+msgid "depo bilinmiyor"
+msgstr "未知軟體源"
+
+msgid "izinler okunamadı"
+msgstr "無法讀取許可權"
+
+msgid "Yeni izinler"
+msgstr "新許可權"
+
+msgid "Güncelleme yeni izinler istiyor:\n{}"
+msgstr "此更新要求新的許可權：\n{}"
+
+msgid "Yine de güncelle"
+msgstr "仍然更新"
+
+msgid "Güncelleme temel paketleri kaldırırdı ({}); yapılmadı."
+msgstr "此更新會移除核心軟體套件（{}）；未執行。"
+
+msgid "Tümü güncellensin mi?"
+msgstr "全部更新？"
+
+msgid "Güncelleme şu paketleri kaldıracak: {}"
+msgstr "此更新將移除以下軟體套件：{}"
+
+msgid "Sistem güncellemeleri"
+msgstr "系統更新"
+
+msgid "kaldırıldı"
+msgstr "已移除"
+
+msgid "güncellendi"
+msgstr "已更新"
+
+msgid "Sistem güncellendi ({} paket)."
+msgstr "系統已更新（{} 個軟體套件）。"
+
+msgid "Sistem güncellendi."
+msgstr "系統已更新。"
+
+msgid "çıkış kodu {}"
+msgstr "退出代碼 {}"
+
+msgid "Bu dosyanın adı desteklenmeyen karakterler içeriyor; yeniden adlandırıp tekrar deneyin."
+msgstr "此檔名包含不支援的字元；請重新命名後再試。"
+
+msgid "{} okunamadı: geçerli bir .deb paketi değil."
+msgstr "無法讀取 {}：不是有效的 .deb 軟體套件。"
+
+msgid "başlatıcı yok"
+msgstr "沒有啟動器"
+
+msgid "paket adı yok"
+msgstr "沒有軟體套件名"
+
+msgid "geçersiz paket adı: {}"
+msgstr "無效的軟體套件名：{}"
+
+msgid "geçersiz .deb yolu"
+msgstr "無效的 .deb 路徑"
+
+msgid "Hazırlanıyor"
+msgstr "正在準備"
+
+msgid "İndiriliyor"
+msgstr "正在下載"
+
+msgid "Paketler açılıyor"
+msgstr "正在解包"
+
+msgid "Yapılandırılıyor"
+msgstr "正在配置"
+
+msgid "Kaldırılıyor"
+msgstr "正在解除安裝"
+
+msgid "Paket listesi yenileniyor"
+msgstr "正在重新整理軟體套件列表"
+
+msgid "Uygulama Mağazası"
+msgstr "應用商店"
+
+msgid "Uygulama bul, kur ve güncelle"
+msgstr "查詢、安裝和更新應用"
+
+msgid "7z çıkarma işlemi başarısız"
+msgstr "7z 解壓失敗"
+
+msgid "7z başarısız"
+msgstr "7z 失敗"
+
+msgid "tek dosya sıkıştırıcılar yalnızca bir dosya alır"
+msgstr "單檔案壓縮程式只接受一個檔案"
+
+msgid "{} başlatılamadı: {}"
+msgstr "無法啟動 {}：{}"
+
+msgid "{} başarısız"
+msgstr "{} 失敗"
+
+msgid "compress başlatılamadı: {}"
+msgstr "無法啟動 compress：{}"
+
+msgid "Bağlanıyor…"
+msgstr "正在連線…"
+
+msgid "Bağlama başarısız: {}"
+msgstr "掛載失敗：{}"
+
+msgid "Çıkarılıyor…"
+msgstr "正在彈出…"
+
+msgid "Çıkarıldı"
+msgstr "已彈出"
+
+msgid "Çıkarma başarısız: {}"
+msgstr "彈出失敗：{}"
+
+msgid "Erişim reddedildi: {}"
+msgstr "訪問被拒絕：{}"
+
+msgid "Geçersiz ağ adresi: {}"
+msgstr "無效的網路地址：{}"
+
+msgid "{} sunucusuna bağlanılıyor…"
+msgstr "正在連線伺服器 {}…"
+
+msgid "İçe aktarılan yok"
+msgstr "未匯入任何內容"
+
+msgid "{} öğe içe aktarıldı"
+msgstr "已匯入 {} 項"
+
+msgid "{}/{} içe aktarıldı — {}"
+msgstr "已匯入 {}/{} — {}"
+
+msgid "Bu dosya için uygulama bulunamadı"
+msgstr "未找到可開啟此檔案的應用"
+
+msgid "“{}” şununla aç"
+msgstr "開啟“{}”的方式"
+
+msgid "{} ile açılıyor…"
+msgstr "正在用 {} 開啟…"
+
+msgid "Açma başarısız: {}"
+msgstr "開啟失敗：{}"
+
+msgid "{} olarak yeniden adlandırıldı"
+msgstr "已重新命名為 {}"
+
+msgid "Yeniden adlandırma başarısız: {}"
+msgstr "重新命名失敗：{}"
+
+msgid "Yeniden adlandırmak için bir öğe seçin (F2)"
+msgstr "請選擇要重新命名的專案（F2）"
+
+msgid "NFS paylaşımları için gvfs-backends paketi gerekli"
+msgstr "NFS 共享需要 gvfs-backends 軟體套件"
+
+msgid "Sunucu bağlantıyı reddetti (hizmet çalışıyor mu?)"
+msgstr "伺服器拒絕了連線（服務是否在執行？）"
+
+msgid "Sunucu zamanında yanıt vermedi"
+msgstr "伺服器未及時響應"
+
+msgid "Sunucuya ulaşılamıyor: {}"
+msgstr "無法連線伺服器：{}"
+
+msgid "Kullanıcı adı ya da parola yanlış"
+msgstr "使用者名稱或密碼錯誤"
+
+msgid "Parolayı girin"
+msgstr "請輸入密碼"
+
+msgid "Sunucunun sertifikası kabul edilmedi"
+msgstr "伺服器證書未被接受"
+
+msgid "Sunucuda “{}” adlı paylaşım yok (smb://sunucu/ paylaşımları listeler)"
+msgstr "伺服器上沒有名為“{}”的共享（smb://伺服器/ 會列出共享）"
+
+msgid "Sunucu şifreleme (TLS) sunmuyor; şifresiz bağlanmak için ftp:// kullanın"
+msgstr "伺服器不提供加密（TLS）；如需不加密連線，請使用 ftp://"
+
+msgid "Sunucunun sertifikası daha önce kabul edilenden farklı — güvenlik için bağlanılmadı (~/.config/altay/known_certs)"
+msgstr "伺服器證書與之前接受的不同——出於安全考慮未連線（~/.config/altay/known_certs）"
+
+msgid "Sunucunun kimlik anahtarı değişmiş — güvenlik için bağlanılmadı (~/.ssh/known_hosts)"
+msgstr "伺服器的身份金鑰已更改——出於安全考慮未連線（~/.ssh/known_hosts）"
+
+msgid "Bağlanılamadı"
+msgstr "無法連線"
+
+msgid "Bağlanılamadı: {}"
+msgstr "無法連線：{}"
+
+msgid "Paylaşım bağlandı ama klasörü bulunamadı"
+msgstr "共享已連線，但未找到其資料夾"
+
+msgid "Geçersiz adres — smb://sunucu/paylaşım biçiminde yazın"
+msgstr "無效地址——請寫成 smb://伺服器/共享"
+
+msgid "{} öğe"
+msgstr "{} 項"
+
+msgid "(görsel çözülemedi)"
+msgstr "（無法讀取圖片）"
+
+msgid "Klasör\n{} öğe\nToplam: {}"
+msgstr "資料夾\n{} 項\n合計：{}"
+
+msgid "PDF belgesi\nBoyut: {}\n(önizleme için poppler-utils ya da ghostscript kurun)"
+msgstr "PDF 文件\n大小：{}\n（如需預覽，請安裝 poppler-utils 或 ghostscript）"
+
+msgid "Video\nBoyut: {}\n(önizleme için ffmpegthumbnailer ya da ffmpeg kurun)"
+msgstr "影片\n大小：{}\n（如需預覽，請安裝 ffmpegthumbnailer 或 ffmpeg）"
+
+msgid "Ses dosyası"
+msgstr "音訊檔案"
+
+msgid "Arşiv"
+msgstr "壓縮包"
+
+msgid "Dosya"
+msgstr "檔案"
+
+msgid "{}\nBoyut: {}"
+msgstr "{}\n大小：{}"
+
+msgid "Önizleme yok: erişim reddedildi"
+msgstr "無預覽：訪問被拒絕"
+
+msgid "Bu dosya türü için önizleme yok"
+msgstr "此類檔案沒有預覽"
+
+msgid "Önizleme yok: dosya okunamadı ({})"
+msgstr "無預覽：無法讀取檔案（{}）"
+
+msgid "İzinler okunamadı"
+msgstr "無法讀取許可權"
+
+msgid "İzinler güncellendi"
+msgstr "許可權已更新"
+
+msgid "İzin reddedildi — bu dosya size ait değil. Yönetici olarak'ı kullanın."
+msgstr "許可權被拒絕——此檔案不屬於您。請使用“以管理員身份”。"
+
+msgid "chmod başarısız: {}"
+msgstr "chmod 失敗：{}"
+
+msgid "Yükseltilecek bir şey yok"
+msgstr "沒有需要提升許可權執行的操作"
+
+msgid "İzinler güncellendi (yükseltildi)"
+msgstr "許可權已更新（以管理員身份）"
+
+msgid "Yükseltme başarısız: {}"
+msgstr "提升許可權失敗：{}"
+
+msgid "{} açılıyor…"
+msgstr "正在開啟 {}…"
+
+msgid "Arşiv okunamadı: {}"
+msgstr "無法讀取壓縮包：{}"
+
+msgid "{} çıkarıldı"
+msgstr "已解壓 {}"
+
+msgid "Klasör açılamadı: {}"
+msgstr "無法開啟資料夾：{}"
+
+msgid "indeksli"
+msgstr "來自索引"
+
+msgid "dosyada"
+msgstr "檔案內"
+
+msgid "tarandı"
+msgstr "已掃描"
+
+msgid "\"{}\" için {} sonuç ({})"
+msgstr "“{0}”有 {1} 個結果（{2}）"
+
+msgid "Taranıyor…"
+msgstr "正在掃描…"
+
+msgid "{} arşiv"
+msgstr "{} 個壓縮包"
+
+msgid "Son dosyalar aranıyor…"
+msgstr "正在查詢最近的檔案…"
+
+msgid "{} son dosya (son 30 gün)"
+msgstr "{} 個最近的檔案（最近 30 天）"
+
+msgid "Yeni Klasör"
+msgstr "新建資料夾"
+
+msgid "Oluşturma başarısız: {}"
+msgstr "建立失敗：{}"
+
+msgid "Seçim yok"
+msgstr "未選擇任何內容"
+
+msgid "“{}” kalıcı olarak silinsin mi? Ağ paylaşımlarında çöp yok; geri alınamaz."
+msgstr "永久刪除“{}”？網路共享沒有回收站；此操作無法復原。"
+
+msgid "{} öğe kalıcı olarak silinsin mi? Ağ paylaşımlarında çöp yok; geri alınamaz."
+msgstr "永久刪除 {} 項？網路共享沒有回收站；此操作無法復原。"
+
+msgid "Kalıcı olarak sil"
+msgstr "永久刪除"
+
+msgid "“{}” çöpe taşınsın mı?"
+msgstr "將“{}”移到回收站？"
+
+msgid "{} öğe çöpe taşınsın mı?"
+msgstr "將 {} 項移到回收站？"
+
+msgid "Çöpe taşı"
+msgstr "移到回收站"
+
+msgid "{} öğe çöpe taşındı"
+msgstr "已將 {} 項移到回收站"
+
+msgid "Çöpe atma başarısız: {}"
+msgstr "移到回收站失敗：{}"
+
+msgid "Siliniyor…"
+msgstr "正在刪除…"
+
+msgid "{} öğe silindi"
+msgstr "已刪除 {} 項"
+
+msgid "Silme başarısız: {}"
+msgstr "刪除失敗：{}"
+
+msgid "{} öğe geri yüklendi"
+msgstr "已還原 {} 項"
+
+msgid "Geri alma başarısız: {}"
+msgstr "復原失敗：{}"
+
+msgid "Sıkıştırılacak öğeleri seçin"
+msgstr "請選擇要壓縮的專案"
+
+msgid "Bir dosya adı girin (\"/\" içeremez)."
+msgstr "請輸入檔名（不含“/”）。"
+
+msgid "“{}” zaten var; başka bir ad seçin."
+msgstr "“{}”已存在；請選擇其他名稱。"
+
+msgid "Sıkıştırılıyor…"
+msgstr "正在壓縮…"
+
+msgid "Sıkıştırma iptal edildi"
+msgstr "已取消壓縮"
+
+msgid "{} öğe sıkıştırıldı → {}"
+msgstr "已壓縮 {} 項 → {}"
+
+msgid "Sıkıştırma başarısız: {}"
+msgstr "壓縮失敗：{}"
+
+msgid "güvensiz arşiv öğesi, çıkarma durduruldu"
+msgstr "壓縮包中有不安全的條目，已停止解壓"
+
+msgid "arşiv parola korumalı"
+msgstr "壓縮包受密碼保護"
+
+msgid "desteklenmeyen arşiv biçimi"
+msgstr "不支援的壓縮包格式"
+
+msgid "diskte yer kalmadı"
+msgstr "磁碟空間不足"
+
+msgid "disk kotası doldu"
+msgstr "磁碟配額已用完"
+
+msgid "disk salt okunur"
+msgstr "磁碟為只讀"
+
+msgid "dosya bu disk için çok büyük"
+msgstr "檔案對此磁碟來說太大"
+
+msgid "izin yok"
+msgstr "沒有許可權"
+
+msgid "dosya bulunamadı"
+msgstr "未找到檔案"
+
+msgid "Arşiv seçilmedi"
+msgstr "未選擇壓縮包"
+
+msgid "{} arşiv çıkarıldı"
+msgstr "已解壓 {} 個壓縮包"
+
+msgid "{}/{} çıkarıldı — {}: {}"
+msgstr "已解壓 {}/{} — {}：{}"
+
+msgid "Yapılacak bir şey yok (aynı konum)"
+msgstr "無需操作（位置相同）"
+
+msgid "{} öğe taşınıyor → {} (#{})"
+msgstr "正在移動 {} 項 → {}（第 {} 號）"
+
+msgid "{} öğe kesildi (sistem panosuna da) — Bir klasöre yapıştırın"
+msgstr "已剪下 {} 項（也已放入系統剪貼簿）——請貼上到資料夾中"
+
+msgid "{} öğe kesildi — Bir klasöre yapıştırın"
+msgstr "已剪下 {} 項——請貼上到資料夾中"
+
+msgid "{} öğe kopyalandı (sistem panosuna da) — Bir klasöre yapıştırın"
+msgstr "已複製 {} 項（也已放入系統剪貼簿）——請貼上到資料夾中"
+
+msgid "{} öğe kopyalandı — Bir klasöre yapıştırın"
+msgstr "已複製 {} 項——請貼上到資料夾中"
+
+msgid "Pano boş"
+msgstr "剪貼簿為空"
+
+msgid "Aktarım #{} başladı"
+msgstr "第 {} 號傳輸已開始"
+
+msgid "Geri yüklenecek öğeleri seçin"
+msgstr "請選擇要還原的專案"
+
+msgid "{} öğe geri yüklendi; aynı yerden silinmiş {} eski kopya çöpte kaldı"
+msgstr "已還原 {} 項；從同一位置刪除的 {} 箇舊副本仍在回收站中"
+
+msgid "Geri yükleme başarısız: {}"
+msgstr "還原失敗：{}"
+
+msgid "Çöpü boşalt"
+msgstr "清空回收站"
+
+msgid "Çöpteki tüm öğeler kalıcı olarak silinecek. Bu işlem geri alınamaz."
+msgstr "回收站中的所有專案將被永久刪除。此操作無法復原。"
+
+msgid "Çöp boşaltıldı"
+msgstr "回收站已清空"
+
+msgid "Boşaltma başarısız: {}"
+msgstr "清空失敗：{}"
+
+msgid "Sertifika kaydedilemedi: {}"
+msgstr "無法儲存證書：{}"
+
+msgid "{} sunucusunun sertifikası tanınmış bir yetkiliyle doğrulanamadı (sunucunun kendi sertifikası olabilir).\n\nSHA-256:\n{}\n\nYalnızca sunucunun yöneticisi bu parmak izini doğruluyorsa güvenin."
+msgstr "無法透過公認的機構驗證伺服器 {} 的證書（可能是伺服器的自有證書）。\n\nSHA-256：\n{}\n\n只有在伺服器管理員確認此指紋時才信任它。"
+
+msgid "Sertifika doğrulanamadı"
+msgstr "證書未驗證"
+
+msgid "Güven ve bağlan"
+msgstr "信任並連線"
+
+msgid "Çöp"
+msgstr "回收站"
+
+msgid "Çöp — {} öğe"
+msgstr "回收站 — {} 項"
+
+msgid "Klasörün bulunduğu aygıt kaldırıldı"
+msgstr "包含此資料夾的裝置已移除"
+
+msgid "USB Depolama"
+msgstr "USB 儲存"
+
+msgid " dosya"
+msgstr " 個檔案"
+
+msgid "Bağlan"
+msgstr "連線"
+
+msgid "İçe Aktar…"
+msgstr "匯入…"
+
+msgid "Önizleme"
+msgstr "預覽"
+
+msgid "Önizleme ✓"
+msgstr "預覽 ✓"
+
+msgid "Ara…"
+msgstr "搜尋…"
+
+msgid "Dosyalarda ara…"
+msgstr "在檔案中搜尋…"
+
+msgid "Dosya içinde"
+msgstr "檔案內"
+
+msgid "YERLER"
+msgstr "位置"
+
+msgid "AYGITLAR"
+msgstr "裝置"
+
+msgid "AĞ"
+msgstr "網路"
+
+msgid "İzinler: "
+msgstr "許可權： "
+
+msgid "Çalıştırma iznini değiştir"
+msgstr "更改執行許可權"
+
+msgid "Yönetici olarak"
+msgstr "以管理員身份"
+
+msgid "Aktarımlar"
+msgstr "傳輸"
+
+msgid "Bitenleri temizle"
+msgstr "清除已完成"
+
+msgid "Sunucuya bağlan"
+msgstr "連線到伺服器"
+
+msgid "Adres"
+msgstr "地址"
+
+msgid "Kullanıcı adı (isteğe bağlı)"
+msgstr "使用者名稱（可選）"
+
+msgid "smb://sunucu/paylaşım"
+msgstr "smb://伺服器/共享"
+
+msgid "Yol veya smb://sunucu/paylaşım"
+msgstr "路徑或 smb://伺服器/共享"
+
+msgid "Parolayı anahtarlıkta sakla"
+msgstr "將密碼儲存到金鑰環"
+
+msgid "Kes"
+msgstr "剪下"
+
+msgid "Sıkıştır"
+msgstr "壓縮"
+
+msgid "Derleme çıktılarını ve önbellekleri hariç tut"
+msgstr "排除編譯輸出和快取"
+
+msgid "Ek olarak hariç tut"
+msgstr "另外排除"
+
+msgid "örn. *.img, .git"
+msgstr "例如 *.img, .git"
+
+msgid "Arşiv adı"
+msgstr "壓縮包名稱"
+
+msgid "Yeniden adlandır…"
+msgstr "重新命名…"
+
+msgid "Buraya çıkar"
+msgstr "解壓到此處"
+
+msgid "Yeniden adlandır"
+msgstr "重新命名"
+
+msgid "Ayarlar"
+msgstr "設定"
+
+msgid "HAKKINDA"
+msgstr "關於"
+
+msgid "BacakOS dosya yöneticisi — GPL-3.0"
+msgstr "BacakOS 檔案管理器 — GPL-3.0"
+
+msgid "Gizli dosyaları göster"
+msgstr "顯示隱藏檔案"
+
+msgid "Koyu tema"
+msgstr "深色主題"
+
+msgid "Varsayılan görünüm"
+msgstr "預設檢視"
+
+msgid "Dil"
+msgstr "語言"
+
+msgid "Birlikte Aç…"
+msgstr "開啟方式…"
+
+msgid "Varsayılan yap"
+msgstr "設為預設"
+
+msgid "Seç"
+msgstr "選擇"
+
+msgid "Üst"
+msgstr "向上"
+
+msgid "Ana dizin"
+msgstr "個人資料夾"
+
+msgid "Yakınlaştır"
+msgstr "放大"
+
+msgid "Uzaklaştır"
+msgstr "縮小"
+
+msgid "Duraklat"
+msgstr "暫停"
+
+msgid "Çıkar"
+msgstr "彈出"
+
+msgid "Yolu düzenle"
+msgstr "編輯路徑"
+
+msgid "Son Dosyalar"
+msgstr "最近的檔案"
+
+msgid "KATEGORİLER"
+msgstr "類別"
+
+msgid "Görseller"
+msgstr "圖片"
+
+msgid "Ses"
+msgstr "音訊"
+
+msgid "Arşivler"
+msgstr "壓縮包"
+
+msgid "Tür"
+msgstr "型別"
+
+msgid "Tarih"
+msgstr "日期"
+
+msgid "Taşı"
+msgstr "移動"
+
+msgid "Daha Fazla"
+msgstr "更多"
+
+msgid "Çıkart"
+msgstr "解壓"
+
+msgid "Geri Yükle"
+msgstr "還原"
+
+msgid "Çöpü Boşalt"
+msgstr "清空回收站"
+
+msgid "Dahili Depolama"
+msgstr "內部儲存"
+
+msgid "Klasör"
+msgstr "資料夾"
+
+msgid "MP3 sesi"
+msgstr "MP3 音訊"
+
+msgid "FLAC sesi"
+msgstr "FLAC 音訊"
+
+msgid "OGG sesi"
+msgstr "OGG 音訊"
+
+msgid "WAV sesi"
+msgstr "WAV 音訊"
+
+msgid "AAC sesi"
+msgstr "AAC 音訊"
+
+msgid "M4A sesi"
+msgstr "M4A 音訊"
+
+msgid "Opus sesi"
+msgstr "Opus 音訊"
+
+msgid "MP4 videosu"
+msgstr "MP4 影片"
+
+msgid "MKV videosu"
+msgstr "MKV 影片"
+
+msgid "AVI videosu"
+msgstr "AVI 影片"
+
+msgid "MOV videosu"
+msgstr "MOV 影片"
+
+msgid "WebM videosu"
+msgstr "WebM 影片"
+
+msgid "JPEG görüntüsü"
+msgstr "JPEG 圖片"
+
+msgid "PNG görüntüsü"
+msgstr "PNG 圖片"
+
+msgid "GIF görüntüsü"
+msgstr "GIF 圖片"
+
+msgid "WebP görüntüsü"
+msgstr "WebP 圖片"
+
+msgid "SVG görüntüsü"
+msgstr "SVG 圖片"
+
+msgid "PDF belgesi"
+msgstr "PDF 文件"
+
+msgid "Word belgesi"
+msgstr "Word 文件"
+
+msgid "Excel çalışma sayfası"
+msgstr "Excel 工作簿"
+
+msgid "Sunum"
+msgstr "簡報"
+
+msgid "ZIP arşivi"
+msgstr "ZIP 壓縮包"
+
+msgid "7-Zip arşivi"
+msgstr "7-Zip 壓縮包"
+
+msgid "RAR arşivi"
+msgstr "RAR 壓縮包"
+
+msgid "Debian paketi"
+msgstr "Debian 軟體套件"
+
+msgid "RPM paketi"
+msgstr "RPM 軟體套件"
+
+msgid "Metin dosyası"
+msgstr "文字檔案"
+
+msgid "Günlük dosyası"
+msgstr "日誌檔案"
+
+msgid "Kabuk betiği"
+msgstr "Shell 指令碼"
+
+msgid "Rust kaynağı"
+msgstr "Rust 原始碼"
+
+msgid "Python betiği"
+msgstr "Python 指令碼"
+
+msgid "HTML belgesi"
+msgstr "HTML 文件"
+
+msgid "CSS dosyası"
+msgstr "CSS 檔案"
+
+msgid "JSON verisi"
+msgstr "JSON 資料"
+
+msgid "XML belgesi"
+msgstr "XML 文件"
+
+msgid "Yapılandırma dosyası"
+msgstr "配置檔案"
+
+msgid "Dosya Yöneticisi"
+msgstr "檔案管理器"
+
+msgid "Modern, dokunmatik dostu, korumalı dosya yöneticisi"
+msgstr "現代、觸控友好且受保護的檔案管理器"
+
+msgid "Bağlantı bekleniyor…"
+msgstr "正在等待連線…"
+
+msgid "Öğretmen Ekranı"
+msgstr "教師螢幕"
+
+msgid "Öğretmen ekranı bekleniyor…"
+msgstr "正在等待教師螢幕…"
+
+msgid "Öğretmeniniz dosya istiyor."
+msgstr "老師要求提交檔案。"
+
+msgid "{} bayt"
+msgstr "{} 位元組"
+
+msgid "✓  {} öğretmene gönderildi"
+msgstr "✓  {} 已傳送給老師"
+
+msgid "bilinmeyen hata"
+msgstr "未知錯誤"
+
+msgid "✗  {}: klasör gönderilemez, içindeki dosyaları seçin"
+msgstr "✗  {}：無法傳送資料夾，請選擇其中的檔案"
+
+msgid "✗  {}: dosya bulunamadı"
+msgstr "✗  {}：未找到檔案"
+
+msgid "⏳  {} ({}) gönderiliyor…"
+msgstr "⏳  正在傳送 {}（{}）…"
+
+msgid "Panoda dosya yok: dosya yöneticisinde dosyayı seçip Ctrl+C ile kopyalayın, sonra burada Ctrl+V'ye basın"
+msgstr "剪貼簿中沒有檔案：請在檔案管理器中選中檔案，按 Ctrl+C 複製，然後在此按 Ctrl+V"
+
+msgid "Gönderilecek dosyaları seçin"
+msgstr "選擇要傳送的檔案"
+
+msgid "Öğretmene Dosya Gönder"
+msgstr "向老師傳送檔案"
+
+msgid "📂  Dosyaları buraya sürükleyip bırakın"
+msgstr "📂  將檔案拖放到此處"
+
+msgid "ya da dosya yöneticisinde kopyalayıp (Ctrl+C) burada yapıştırın (Ctrl+V)"
+msgstr "或在檔案管理器中複製（Ctrl+C），然後貼上到此處（Ctrl+V）"
+
+msgid "Dosya Seç…"
+msgstr "選擇檔案…"
+
+msgid "Gönderilenler"
+msgstr "已傳送的檔案"
+
+msgid "Ekran öğretmen tarafından kilitlendi"
+msgstr "老師已鎖定螢幕"
+
+msgid "Lütfen öğretmeninizi dinleyin."
+msgstr "請認真聽老師講課。"
+
+msgid "Öğretmen Mesajı"
+msgstr "老師的訊息"
+
+msgid "Öğretmenden dosya geldi: {}\nKonum: {}"
+msgstr "老師發來的檔案：{}\n位置：{}"
+
+msgid "Öğretmenden dosya geldi"
+msgstr "老師發來的檔案"
+
+msgid "Öğretmene gönderilecek dosyaları seçin"
+msgstr "選擇要傳送給老師的檔案"
+
+msgid "Öğretmen sunucusu bulunamadı"
+msgstr "未找到教師伺服器"
+
+msgid "{}: dosya bulunamadı"
+msgstr "{}：未找到檔案"
+
+msgid "{}: dosya çok büyük (en çok {} MB)"
+msgstr "{}：檔案太大（最多 {} MB）"
+
+msgid "{}: okunamadı: {}"
+msgstr "{}：無法讀取：{}"
+
+msgid "{}: gönderilemedi: {}"
+msgstr "{}：無法傳送：{}"
+
+msgid "bulunamadı"
+msgstr "未找到"
+
+msgid "yapılandırma"
+msgstr "配置"
+
+msgid "otomatik keşif"
+msgstr "自動查詢"
+
+msgid "Kimlik"
+msgstr "身份"
+
+msgid "Bilgisayar"
+msgstr "計算機"
+
+msgid "Sunucu"
+msgstr "伺服器"
+
+msgid "Bağlantı"
+msgstr "連線"
+
+msgid "erişilebilir"
+msgstr "可訪問"
+
+msgid "ERİŞİLEMİYOR"
+msgstr "無法訪問"
+
+msgid "Anahtar"
+msgstr "金鑰"
+
+msgid "yok"
+msgstr "無"
+
+msgid "etkin"
+msgstr "已啟用"
+
+msgid "Ekran yakalama"
+msgstr "螢幕捕獲"
+
+msgid "Yardım istiyorum"
+msgstr "我需要幫助"
+
+msgid "Yardım isteği öğretmene iletildi."
+msgstr "求助請求已傳送給老師。"
+
+msgid "Sunucu hatası: HTTP {}"
+msgstr "伺服器錯誤：HTTP {}"
+
+msgid "Gönderilemedi: {}"
+msgstr "無法傳送：{}"
+
+msgid "Öğretmenden Yardım İste"
+msgstr "向老師求助"
+
+msgid "Mesajınız (isteğe bağlı):"
+msgstr "您的留言（可選）："
+
+msgid "Yardım isteğiniz öğretmene iletildi."
+msgstr "您的求助請求已傳送給老師。"
+
+msgid "Yardım isteği gönderilemedi: {}"
+msgstr "無法傳送求助請求：{}"
+
+msgid "Öğretmen Sunucusu"
+msgstr "教師伺服器"
+
+msgid "Öğretmen bilgisayarının adresi (ör. 192.168.1.10:8080). Boş bırakılırsa ağda otomatik aranır."
+msgstr "教師計算機的地址（例如 192.168.1.10:8080）。留空則在網路中自動查詢。"
+
+msgid "Öğretmen sunucusu (boş = otomatik)"
+msgstr "教師伺服器（留空 = 自動）"
+
+msgid "tüm bilgisayar"
+msgstr "整臺計算機"
+
+msgid "yalnızca bu kullanıcı"
+msgstr "僅此使用者"
+
+msgid "Sunucu ayarı kaydedildi ({}): {}"
+msgstr "伺服器設定已儲存（{}）：{}"
+
+msgid "Parmak Kaldır"
+msgstr "舉手"
+
+msgid "Sunucu Ayarla"
+msgstr "設定伺服器"
+
+msgid "Takip Öğrenci İstemcisi"
+msgstr "Takip 學生客戶端"
+
+msgid "Laboratuvar Öğrenci Ajanı"
+msgstr "機房學生代理"
+
+msgid "Öğretmenden yardım isteyin veya laboratuvar bağlantı durumunu görün"
+msgstr "向老師求助或檢視連線狀態"
+
+msgid "Parmak Kaldır (Öğretmenden Yardım İste)"
+msgstr "舉手（向老師求助）"
+
+msgid "Parmak kaldırın: isteğiniz öğretmenin Takip panelinde görünür"
+msgstr "舉手：您的請求會顯示在老師的 Takip 面板中"
+
+msgid "Seçim yoksa komutlar <strong>tüm çevrimiçi</strong> bilgisayarlara gider"
+msgstr "未選擇時，命令會傳送到<strong>所有線上</strong>計算機"
+
+msgid "Sunucuda ajan paketi bulunamadı. Öğretmen bilgisayarında <code>make deb</code> çalıştırın ya da takip-server paketini kurun."
+msgstr "伺服器上未找到代理軟體套件。請在教師計算機上執行 <code>make deb</code> 或安裝 takip-server 軟體套件。"
+
+msgid "Ajan zaten kuruluysa başka bir şey yapmaya gerek yok: öğrenciler bu sunucuyu yerel ağda kendiliğinden bulur. Öğrenci kendi bilgisayarında da uygulama menüsündeki <strong>Takip Öğrenci İstemcisi → Sunucu Ayarla</strong> ile adresi elle girebilir."
+msgstr "如果代理已安裝，則無需其他操作：學生端會在區域網中自動找到此伺服器。也可以在學生計算機的應用選單中透過 <strong>Takip 學生客戶端 → 設定伺服器</strong> 手動輸入地址。"
+
+msgid "Anahtar etkinken yalnızca bu sunucu öğrencilere komut gönderebilir ve yalnızca anahtarlı öğrenciler bağlanabilir. Anahtar, o anda <strong>çevrimiçi</strong> olan bütün öğrencilere otomatik dağıtılır; çevrimdışı olanlara yukarıdaki kurulum komutuyla yeniden kurulum gerekir."
+msgstr "啟用金鑰後，只有此伺服器可以向學生髮送命令，也只有持有金鑰的學生可以連線。金鑰會自動分發給當時<strong>線上</strong>的所有學生；離線的計算機需要用上面的安裝命令重新安裝。"
+
+msgid "Lütfen dosyanızı öğretmene gönderin."
+msgstr "請把您的檔案傳送給老師。"
+
+msgid "Seçili bilgisayarların tam çözünürlüklü ekran görüntüsünü al"
+msgstr "以完整解析度擷取所選計算機的螢幕"
+
+msgid "Tüm ekranınızı öğrencilerin ekranında tam ekran gösterir"
+msgstr "在學生螢幕上全屏顯示您的整個螢幕"
+
+msgid "Seçeceğiniz tek bir pencereyi öğrencilerin ekranında tam ekran gösterir"
+msgstr "在學生螢幕上全屏顯示您選擇的一個視窗"
+
+msgid "Öğrenci kullanıcılar Xfce panelini, masaüstünü ve oturum ayarlarını değiştiremez (sudo grubu etkilenmez)"
+msgstr "學生使用者無法更改 Xfce 面板、桌面和工作階段設定（不影響 sudo 組）"
+
+msgid "Öğrencilerde dosya teslim penceresi açar; gelen dosyalar cihaz adına göre klasörlenir"
+msgstr "在學生端開啟檔案提交視窗；收到的檔案按裝置名分資料夾儲存"
+
+msgid "Öğrenci kurulumu, güvenlik duvarı ve güvenlik anahtarı"
+msgstr "學生端安裝、防火牆和安全金鑰"
+
+msgid "Kullanma kılavuzu"
+msgstr "使用手冊"
+
+msgid "Bilgisayar veya öğrenci ara..."
+msgstr "搜尋計算機或學生..."
+
+msgid "Sınav süreniz 10 dakika içinde sona erecektir."
+msgstr "您的考試時間將在 10 分鐘後結束。"
+
+msgid "ls -la ~/Masaüstü"
+msgstr "ls -la ~/桌面"
+
+msgid "~/Masaüstü"
+msgstr "~/桌面"
+
+msgid "Tarayıcı tam ekranından Esc'yi basılı tutarak da çıkabilirsiniz"
+msgstr "按住 Esc 也可以退出瀏覽器全屏"
+
+msgid "Takip Master — Sınıf Yönetimi"
+msgstr "Takip Master — 課堂管理"
+
+msgid "Anlık Görüntü"
+msgstr "截圖"
+
+msgid "Canlı İzle"
+msgstr "實時檢視"
+
+msgid "Uzaktan Kontrol"
+msgstr "遠端控制"
+
+msgid "Ekran Sunumu"
+msgstr "螢幕演示"
+
+msgid "Pencere Sunumu"
+msgstr "視窗演示"
+
+msgid "Ekranı Kilitle"
+msgstr "鎖定螢幕"
+
+msgid "Kilidi Aç"
+msgstr "解鎖"
+
+msgid "İnterneti Kes"
+msgstr "斷開網際網路"
+
+msgid "İnterneti Aç"
+msgstr "恢復網際網路"
+
+msgid "Öğrenciyi Kısıtla"
+msgstr "限制學生"
+
+msgid "Kısıtlamayı Kaldır"
+msgstr "解除限制"
+
+msgid "Mesaj Gönder"
+msgstr "傳送訊息"
+
+msgid "Komut Çalıştır"
+msgstr "執行命令"
+
+msgid "Site Aç"
+msgstr "開啟網站"
+
+msgid "Dosya Gönder"
+msgstr "傳送檔案"
+
+msgid "Dosya Al"
+msgstr "收取檔案"
+
+msgid "Oturumu Kapat"
+msgstr "登出"
+
+msgid "Kılavuz"
+msgstr "手冊"
+
+msgid "Bilgisayarlar"
+msgstr "計算機"
+
+msgid "Tümünü Seç"
+msgstr "全選"
+
+msgid "Seçimi Temizle"
+msgstr "清除選擇"
+
+msgid "Komut Sonuçları"
+msgstr "命令結果"
+
+msgid "İşlem Günlüğü"
+msgstr "操作日誌"
+
+msgid "[Takip Master] Panel hazır."
+msgstr "[Takip Master] 面板已就緒。"
+
+msgid "0 Çevrimiçi | 0 Seçili"
+msgstr "0 線上 | 0 已選"
+
+msgid "Sunucu: …"
+msgstr "伺服器：…"
+
+msgid "Ekran Boyutu:"
+msgstr "螢幕大小："
+
+msgid "Anlık Görüntü Al"
+msgstr "截圖"
+
+msgid "Mesaj Gönder…"
+msgstr "傳送訊息…"
+
+msgid "Komut Çalıştır…"
+msgstr "執行命令…"
+
+msgid "Site Aç…"
+msgstr "開啟網站…"
+
+msgid "Dosya Gönder…"
+msgstr "傳送檔案…"
+
+msgid "Dosya Al…"
+msgstr "收取檔案…"
+
+msgid "Parmak Kaldırmayı Temizle"
+msgstr "放下手"
+
+msgid "Bilgisayarı Kapat"
+msgstr "關閉計算機"
+
+msgid "Listeden Kaldır (çevrimdışı)"
+msgstr "從列表移除（離線）"
+
+msgid "Öğrencilere Mesaj Gönder"
+msgstr "向學生髮送訊息"
+
+msgid "Başlık"
+msgstr "標題"
+
+msgid "Mesaj (öğrenci ekranında pencere olarak gösterilir; Ctrl+Enter ile gönder)"
+msgstr "訊息（以視窗形式顯示在學生螢幕上；按 Ctrl+Enter 傳送）"
+
+msgid "Komut / Betik Çalıştır"
+msgstr "執行命令 / 指令碼"
+
+msgid "Hazır komutlar"
+msgstr "預設命令"
+
+msgid "— seçin —"
+msgstr "— 請選擇 —"
+
+msgid "Sistem durumu (uptime, bellek, disk)"
+msgstr "系統狀態（uptime、記憶體、磁碟）"
+
+msgid "En çok işlemci kullanan süreçler"
+msgstr "處理器佔用最高的程序"
+
+msgid "Tarayıcıları kapat"
+msgstr "關閉瀏覽器"
+
+msgid "Web sitesi aç (örnek)"
+msgstr "開啟網站（示例）"
+
+msgid "IP adresleri"
+msgstr "IP 地址"
+
+msgid "Sistemi güncelle (root)"
+msgstr "更新系統（root）"
+
+msgid "Bash komutu"
+msgstr "Bash 命令"
+
+msgid "root olarak çalıştır (sistem ajanı gerekir)"
+msgstr "以 root 執行（需要系統代理）"
+
+msgid "Zaman aşımı"
+msgstr "超時"
+
+msgid "Çalıştır"
+msgstr "執行"
+
+msgid "Öğrencilerde Web Sitesi Aç"
+msgstr "在學生端開啟網站"
+
+msgid "Öğrencilerden Dosya Al"
+msgstr "從學生端收取檔案"
+
+msgid "Öğrencinin penceresinde görünecek mesaj"
+msgstr "顯示在學生視窗中的訊息"
+
+msgid "Öğrencilerde Pencereyi Aç"
+msgstr "在學生端開啟視窗"
+
+msgid "Pencereyi Kapat"
+msgstr "關閉視窗"
+
+msgid "Toplanan dosyalar"
+msgstr "已收取的檔案"
+
+msgid "Öğrencideki hedef klasör (boş = Masaüstü)"
+msgstr "學生端目標資料夾（留空 = 桌面）"
+
+msgid "Kurulum ve Bağlantı"
+msgstr "安裝與連線"
+
+msgid "1. Ağ / Güvenlik Duvarı"
+msgstr "1. 網路 / 防火牆"
+
+msgid "Kontrol ediliyor…"
+msgstr "正在檢查…"
+
+msgid "Güvenlik Duvarını Düzelt"
+msgstr "修復防火牆"
+
+msgid "Yeniden Test Et"
+msgstr "重新測試"
+
+msgid "2. Öğrenci bilgisayarlarına kurulum"
+msgstr "2. 在學生計算機上安裝"
+
+msgid "Her öğrenci bilgisayarında bir kez, terminalde çalıştırın. Ajan paketi bu bilgisayardan indirilir, sunucu adresi ve güvenlik anahtarı otomatik ayarlanır:"
+msgstr "在每臺學生計算機的終端中執行一次。代理軟體套件從本機下載，伺服器地址和安全金鑰自動設定："
+
+msgid "3. Güvenlik anahtarı"
+msgstr "3. 安全金鑰"
+
+msgid "Anahtar Oluştur ve Dağıt"
+msgstr "建立並分發金鑰"
+
+msgid "Anahtarı Kapat"
+msgstr "停用金鑰"
+
+msgid "Henüz sonuç yok."
+msgstr "還沒有結果。"
+
+msgid "Görüntüleyici"
+msgstr "檢視器"
+
+msgid "Metin Yaz…"
+msgstr "輸入文字…"
+
+msgid "Mesaj…"
+msgstr "訊息…"
+
+msgid "Tam Ekran"
+msgstr "全屏"
+
+msgid "İndir"
+msgstr "下載"
+
+msgid "Görüntü bekleniyor…"
+msgstr "正在等待畫面…"
+
+msgid "Anlık Görüntüler"
+msgstr "截圖列表"
+
+msgid "{} Çevrimiçi | {} Seçili"
+msgstr "{} 線上 | {} 已選"
+
+msgid "<strong>{}</strong> bilgisayar seçili — komutlar yalnızca bunlara gider"
+msgstr "已選擇 <strong>{}</strong> 臺計算機——命令只傳送到這些計算機"
+
+msgid "Seçim yok — komutlar <strong>tüm çevrimiçi ({})</strong> bilgisayarlara gider"
+msgstr "未選擇——命令傳送到<strong>所有線上（{}）</strong>計算機"
+
+msgid "Bağlı öğrenci bilgisayarı yok"
+msgstr "沒有已連線的學生計算機"
+
+msgid "Öğrenci bilgisayarlarında <strong>takip-agent</strong> çalıştığında burada otomatik belirir. Ajanlar sunucuyu yerel ağda kendiliğinden bulur (UDP {})."
+msgstr "當學生計算機執行 <strong>takip-agent</strong> 時，會自動顯示在這裡。代理會在區域網中自動找到伺服器（UDP {}）。"
+
+msgid "Bu sunucunun adres(ler)i:"
+msgstr "此伺服器的地址："
+
+msgid "Kurulum ve Bağlantı Ayarlarını Aç"
+msgstr "開啟安裝與連線設定"
+
+msgid "Sistem ajanı (root)"
+msgstr "系統代理（root）"
+
+msgid "çalışıyor"
+msgstr "執行中"
+
+msgid "Son hata"
+msgstr "上次錯誤"
+
+msgid "YARDIM"
+msgstr "求助"
+
+msgid "KİLİTLİ"
+msgstr "已鎖定"
+
+msgid "AĞ KESİK"
+msgstr "網路已斷開"
+
+msgid "Öğrenci kısıtlaması açık (Xfce kiosk)"
+msgstr "學生限制已開啟（Xfce kiosk）"
+
+msgid "KISITLI"
+msgstr "受限"
+
+msgid "Ajan sürümü {}, sunucu {}. Güncellemek için Kurulum penceresindeki komutu bu bilgisayarda çalıştırın."
+msgstr "代理版本 {}，伺服器 {}。如需更新，請在這臺計算機上執行“安裝”視窗中的命令。"
+
+msgid "Önizleme bekleniyor…"
+msgstr "正在等待預覽…"
+
+msgid "Ekran yakalama aracı yok"
+msgstr "沒有螢幕捕獲工具"
+
+msgid "Kullanıcı oturumu açık değil"
+msgstr "沒有開啟的使用者工作階段"
+
+msgid "Çevrimdışı"
+msgstr "離線"
+
+msgid "Çevrimiçi bilgisayar yok"
+msgstr "沒有線上的計算機"
+
+msgid "Komut kuyruğa alındı: {} ({} hedef)"
+msgstr "命令已加入佇列：{}（{} 個目標）"
+
+msgid "Sistem ajanı (root) çalışmayan {} bilgisayar atlandı"
+msgstr "已跳過 {} 臺未執行系統代理（root）的計算機"
+
+msgid "Hata: {}"
+msgstr "錯誤：{}"
+
+msgid "{} bilgisayarın oturumu kapatılacak. Emin misiniz?"
+msgstr "將登出 {} 臺計算機。確定嗎？"
+
+msgid "{} bilgisayar yeniden başlatılacak. Emin misiniz?"
+msgstr "將重新啟動 {} 臺計算機。確定嗎？"
+
+msgid "{} bilgisayar kapatılacak. Emin misiniz?"
+msgstr "將關閉 {} 臺計算機。確定嗎？"
+
+msgid "{} seçili bilgisayar"
+msgstr "{} 臺所選計算機"
+
+msgid "tüm çevrimiçi bilgisayarlar"
+msgstr "所有線上計算機"
+
+msgid "Mesaj Gönder → {}"
+msgstr "傳送訊息 → {}"
+
+msgid "Mesaj metnini alttaki kutuya yazın"
+msgstr "請在下面的框中輸入訊息內容"
+
+msgid "Mesaj gönderilemedi: seçili bilgisayarlarda açık kullanıcı oturumu yok"
+msgstr "訊息未傳送：所選計算機上沒有開啟的使用者工作階段"
+
+msgid "Mesaj gönderildi ({} bilgisayar)"
+msgstr "訊息已傳送（{} 臺計算機）"
+
+msgid "Adres http:// veya https:// ile başlamalı"
+msgstr "地址必須以 http:// 或 https:// 開頭"
+
+msgid "Öğrencilerden Dosya Al → {}"
+msgstr "從學生端收取檔案 → {}"
+
+msgid "Dosya teslim penceresi açılıyor ({} bilgisayar)"
+msgstr "正在開啟提交視窗（{} 臺計算機）"
+
+msgid "Dosya teslim pencereleri kapatılıyor"
+msgstr "正在關閉提交視窗"
+
+msgid "Sunucudaki klasör: {} (her cihaz için ayrı alt klasör)"
+msgstr "伺服器上的資料夾：{}（每臺裝置一個子資料夾）"
+
+msgid "Henüz dosya gelmedi."
+msgstr "還沒有收到檔案。"
+
+msgid "{} dosya"
+msgstr "{} 個檔案"
+
+msgid "Liste alınamadı: {}"
+msgstr "無法獲取列表：{}"
+
+msgid "{} silinsin mi?"
+msgstr "刪除 {}？"
+
+msgid "Dosya seçin"
+msgstr "請選擇檔案"
+
+msgid "Yükleniyor: {} ({} MB)…"
+msgstr "正在上傳：{}（{} MB）…"
+
+msgid "yükleme başarısız"
+msgstr "上傳失敗"
+
+msgid "Bekleniyor…"
+msgstr "正在等待…"
+
+msgid "{}: ekran görüntüsü alındı"
+msgstr "{}：已截圖"
+
+msgid "Önce bir bilgisayar seçin"
+msgstr "請先選擇一臺計算機"
+
+msgid "Uzaktan kontrol için öğrenci bilgisayarında sistem ajanı (takip-system-agent) çalışmalı; salt izleme açılıyor"
+msgstr "遠端控制需要學生計算機上執行系統代理（takip-system-agent）；將以僅檢視方式開啟"
+
+msgid "Canlı İzleme"
+msgstr "實時檢視"
+
+msgid "Fare: taşıma, sol/sağ/orta tık, sürükleme ve tekerlek öğrenciye gider. Klavye: bu pencere açıkken basılan tuşlar (Ctrl/Alt kısayolları dahil) öğrencide yazılır."
+msgstr "滑鼠：移動、左/右/中鍵點選、拖動和滾輪會傳給學生端。鍵盤：此視窗開啟時按下的鍵（包括 Ctrl/Alt 快捷鍵）會輸入到學生端。"
+
+msgid "Görüntü yaklaşık saniyede 2 kare yenilenir."
+msgstr "畫面每秒約重新整理 2 次。"
+
+msgid "Sunucuya ulaşılamıyor — yeniden bağlanılıyor…"
+msgstr "無法訪問伺服器——正在重新連線…"
+
+msgid "Öğrenciden görüntü gelmiyor ({} sn) — bağlantı bekleniyor…"
+msgstr "沒有收到學生端畫面（{} 秒）——正在等待連線…"
+
+msgid "Pencere"
+msgstr "視窗"
+
+msgid "Öğrenci bilgisayarına yazılacak metin:"
+msgstr "要輸入到學生計算機的文字："
+
+msgid "Tarayıcı ekran paylaşımını desteklemiyor (paneli http://127.0.0.1:8080 adresinden açın)"
+msgstr "瀏覽器不支援螢幕共享（請從 http://127.0.0.1:8080 開啟面板）"
+
+msgid "Ekran paylaşımı iptal edildi: {}"
+msgstr "螢幕共享已取消：{}"
+
+msgid "Ekran yayını başladı"
+msgstr "螢幕廣播已開始"
+
+msgid "Ekran yayını durduruldu"
+msgstr "螢幕廣播已停止"
+
+msgid "İpucu: bu komut yönetici yetkisi istiyor. <strong>root olarak çalıştır</strong> kutusunu işaretleyip yeniden deneyin."
+msgstr "提示：此命令需要管理員許可權。請勾選<strong>以 root 執行</strong>後重試。"
+
+msgid "{}: uzaktan kontrol → {}"
+msgstr "{}：遠端控制 → {}"
+
+msgid "hata"
+msgstr "錯誤"
+
+msgid "HATA"
+msgstr "錯誤"
+
+msgid "{}: dosya teslim edildi ({})"
+msgstr "{}：已提交檔案（{}）"
+
+msgid "Dosya geldi: {}/{}"
+msgstr "收到檔案：{}/{}"
+
+msgid "Yardım istiyor"
+msgstr "正在求助"
+
+msgid "Bağlandı: {} ({})"
+msgstr "已連線：{}（{}）"
+
+msgid "Sunucuya ulaşılamıyor!"
+msgstr "無法訪問伺服器！"
+
+msgid "Sunucu: {}"
+msgstr "伺服器：{}"
+
+msgid "anahtar etkin"
+msgstr "金鑰已啟用"
+
+msgid "ağ engelli"
+msgstr "網路被阻止"
+
+msgid "Hazır"
+msgstr "就緒"
+
+msgid "Sorun var"
+msgstr "有問題"
+
+msgid "Bu bilgisayarın yerel ağ adresi bulunamadı."
+msgstr "未找到本機的區域網地址。"
+
+msgid "Güvenlik anahtarı etkin."
+msgstr "安全金鑰已啟用。"
+
+msgid "Anahtar yok: ağdaki herhangi bir bilgisayar öğretmen sunucusu gibi davranabilir."
+msgstr "沒有金鑰：網路中的任何計算機都可能冒充教師伺服器。"
+
+msgid "Anahtarı Yenile ve Dağıt"
+msgstr "更新並分發金鑰"
+
+msgid "Kopyalandı ✓"
+msgstr "已複製 ✓"
+
+msgid "Yönetici parolası bekleniyor…"
+msgstr "正在等待管理員密碼…"
+
+msgid "Güvenlik duvarı: {}"
+msgstr "防火牆：{}"
+
+msgid "Yeni güvenlik anahtarı oluşturulup {} çevrimiçi bilgisayara dağıtılacak. Şu an çevrimdışı olan bilgisayarlar bağlanamayacak ve yeniden kurulum komutu gerekecek. Devam edilsin mi?"
+msgstr "將建立新的安全金鑰並分發給 {} 臺線上計算機。目前離線的計算機將無法連線，需要重新執行安裝命令。是否繼續？"
+
+msgid "Güvenlik anahtarı kapatılacak ({} çevrimiçi bilgisayardan da kaldırılacak). Devam edilsin mi?"
+msgstr "將停用安全金鑰（並從 {} 臺線上計算機上移除）。是否繼續？"
+
+msgid "Anahtar {} bilgisayara gönderildi; birkaç saniye içinde etkinleşecek."
+msgstr "金鑰已傳送到 {} 臺計算機；將在幾秒內生效。"
+
+msgid "Öğretmen ekranı"
+msgstr "教師螢幕"
+
+msgid "Öğretmen ekran yayını sona erdi."
+msgstr "教師螢幕廣播已結束。"
+
+msgid "Takip öğretmen paneline yalnızca sunucunun çalıştığı bilgisayardan erişilebilir.\nUzaktan erişim için sunucuyu TAKIP_DASHBOARD_REMOTE=1 ile başlatın.\n"
+msgstr "只能從執行伺服器的計算機訪問 Takip 面板。\n如需遠端訪問，請使用 TAKIP_DASHBOARD_REMOTE=1 啟動伺服器。\n"
+
+msgid "Ağ bağlantısı hazır: öğrenciler bu bilgisayarı bulabilir."
+msgstr "網路已就緒：學生端可以找到本機。"
+
+msgid "Bu bilgisayar bir yerel ağa bağlı görünmüyor."
+msgstr "本機似乎沒有連線到區域網。"
+
+msgid "{} güvenlik duvarı öğrencilerden gelen bağlantıları engelliyor (tcp/{} ve udp/{}). Paneldeki \"Güvenlik Duvarını Düzelt\" düğmesini kullanın."
+msgstr "防火牆 {} 正在阻止來自學生端的連線（tcp/{} 和 udp/{}）。請使用面板中的“修復防火牆”按鈕。"
+
+msgid "Keşif paketi alınamadı; bir güvenlik duvarı udp/{} portunu engelliyor olabilir."
+msgstr "未收到發現資料包；防火牆可能阻止了 udp/{} 埠。"
+
+msgid "Sunucu arka plan servisi olarak çalışıyor; yönetici parolası istenemiyor. Terminalde çalıştırın: sudo ufw allow {}/tcp && sudo ufw allow {}/udp"
+msgstr "伺服器作為後臺服務執行，無法詢問管理員密碼。請在終端執行：sudo ufw allow {}/tcp && sudo ufw allow {}/udp"
+
+msgid "Güvenlik duvarı kuralları eklendi."
+msgstr "已新增防火牆規則。"
+
+msgid "{} çalıştırılamadı: {}"
+msgstr "無法執行 {}：{}"
+
+msgid "{} klasör değil"
+msgstr "{} 不是資料夾"
+
+msgid "klasör oluşturulamadı: {}"
+msgstr "無法建立資料夾：{}"
+
+msgid "Keşif: {} yanıt verdi ama anahtar uyuşmuyor, yok sayılıyor"
+msgstr "發現：{} 已響應，但金鑰不匹配，已忽略"
+
+msgid "{} gönderilemedi: {}"
+msgstr "無法傳送 {}：{}"
+
+msgid "Sunum görüntüleyicisi kapatılmış; yeniden açıldı"
+msgstr "演示檢視器已被關閉；已重新開啟"
+
+msgid "{}\n…(çıktı kısaltıldı)"
+msgstr "{}\n…（輸出已截短）"
+
+msgid "Ekran yakalama yöntemi: {}"
+msgstr "螢幕捕獲方式：{}"
+
+msgid "UYARI: Çalışan bir ekran yakalama yöntemi bulunamadı (Wayland'de grim / spectacle / gnome-screenshot; X11'de ffmpeg / imagemagick gerekir)"
+msgstr "警告：未找到可用的螢幕捕獲方式（Wayland：grim / spectacle / gnome-screenshot；X11：ffmpeg / imagemagick）"
+
+msgid "Öğretmen sunucusu yerel ağda aranıyor (udp/{})..."
+msgstr "正在區域網中查詢教師伺服器（udp/{}）..."
+
+msgid "UDP keşif yanıtsız; yerel alt ağ tcp/{} taranıyor..."
+msgstr "UDP 無響應；正在掃描本地子網 tcp/{}..."
+
+msgid "Öğretmen sunucusu bulundu: {}"
+msgstr "已找到教師伺服器：{}"
+
+msgid "Sunucu bulunamadı; 5 sn sonra tekrar denenecek. (Elle ayar: /etc/takip/agent.conf içine SERVER=ip:8080)"
+msgstr "未找到伺服器；5 秒後重試。（手動設定：在 /etc/takip/agent.conf 中寫入 SERVER=ip:8080）"
+
+msgid "UYARI: {} sunucu kimliği doğrulanamadı (anahtar uyuşmuyor); bağlantı reddedildi"
+msgstr "警告：無法驗證伺服器 {} 的身份（金鑰不匹配）；已拒絕連線"
+
+msgid "Sunucuya bağlandı: {} (kimlik: {}, rol: {})"
+msgstr "已連線伺服器：{}（身份：{}，角色：{}）"
+
+msgid "Geçersiz sunucu yanıtı: {}"
+msgstr "無效的伺服器響應：{}"
+
+msgid "Sunucu {} beklenmeyen yanıt verdi: HTTP {} {}"
+msgstr "伺服器 {} 返回了意外響應：HTTP {} {}"
+
+msgid "Anahtar uyuşmuyor: /etc/takip/key dosyası öğretmen ve öğrencide aynı olmalı"
+msgstr "金鑰不匹配：教師端和學生端的 /etc/takip/key 檔案必須相同"
+
+msgid "Sunucuya ulaşılamıyor ({}): {}"
+msgstr "無法訪問伺服器（{}）：{}"
+
+msgid "Komut alındı: {} ({})"
+msgstr "收到命令：{}（{}）"
+
+msgid "mesaj gösterildi"
+msgstr "訊息已顯示"
+
+msgid "mesaj gösterilemedi (zenity/notify-send yok)"
+msgstr "無法顯示訊息（缺少 zenity/notify-send）"
+
+msgid "zaman aşımı ({} sn)"
+msgstr "超時（{} 秒）"
+
+msgid "bash başlatılamadı"
+msgstr "無法啟動 bash"
+
+msgid "ekran görüntüsü alındı"
+msgstr "已擷取螢幕"
+
+msgid "ekran görüntüsü alınamadı (yakalama aracı yok veya Wayland izni verilmedi)"
+msgstr "無法擷取螢幕（沒有工具或 Wayland 未授權）"
+
+msgid "adres açıldı"
+msgstr "地址已開啟"
+
+msgid "geçersiz adres veya xdg-open yok"
+msgstr "地址無效或缺少 xdg-open"
+
+msgid "{} başlatılıyor"
+msgstr "正在啟動 {}"
+
+msgid "güvenlik anahtarı kaydedildi"
+msgstr "安全金鑰已儲存"
+
+msgid "güvenlik anahtarı kaldırıldı"
+msgstr "安全金鑰已移除"
+
+msgid "anahtar dosyası yazılamadı: {}"
+msgstr "無法寫入金鑰檔案：{}"
+
+msgid "kilit kaldırıldı"
+msgstr "鎖定已解除"
+
+msgid "oturum kilidi açıldı"
+msgstr "工作階段已解鎖"
+
+msgid "kilit zaten açık"
+msgstr "已處於解鎖狀態"
+
+msgid "ekran kilitlendi (kilit katmanı)"
+msgstr "螢幕已鎖定（鎖定層）"
+
+msgid "kilitleme başarısız (python3-gi ya da ekran koruyucu yok)"
+msgstr "鎖定失敗（缺少 python3-gi 或螢幕保護程式）"
+
+msgid "geçersiz dosya kimliği"
+msgstr "無效的檔案標識"
+
+msgid "indirme hatası HTTP {}"
+msgstr "下載錯誤 HTTP {}"
+
+msgid "indirme hatası: {}"
+msgstr "下載錯誤：{}"
+
+msgid "yazılamadı: {}"
+msgstr "無法寫入：{}"
+
+msgid "dosya teslim penceresi kapatıldı"
+msgstr "提交視窗已關閉"
+
+msgid "dosya teslim penceresi açıldı"
+msgstr "提交視窗已開啟"
+
+msgid "dosya seçme penceresi açıldı (zenity)"
+msgstr "檔案選擇視窗已開啟（zenity）"
+
+msgid "pencere açılamadı (python3-gi veya zenity gerekli)"
+msgstr "無法開啟視窗（需要 python3-gi 或 zenity）"
+
+msgid "yayın görüntüleyici kapatıldı"
+msgstr "廣播檢視器已關閉"
+
+msgid "yayın açıldı (yerel görüntüleyici, tam ekran)"
+msgstr "廣播已開啟（本地檢視器，全屏）"
+
+msgid "yayın açıldı ({})"
+msgstr "廣播已開啟（{}）"
+
+msgid "yayın varsayılan tarayıcıda açıldı"
+msgstr "廣播已在預設瀏覽器中開啟"
+
+msgid "tarayıcı bulunamadı"
+msgstr "未找到瀏覽器"
+
+msgid "girdi gönderilemedi: {}"
+msgstr "無法傳送輸入：{}"
+
+msgid "bilinmeyen tuş: {}"
+msgstr "未知按鍵：{}"
+
+msgid "'{}' karakteri öğrencinin klavye düzeninde ({}) yok"
+msgstr "字元 '{}' 不在學生端的鍵盤佈局（{}）中"
+
+msgid "öğrencinin klavye düzeninde ({}) olmayan karakterler atlandı: {}"
+msgstr "已跳過學生端鍵盤佈局（{}）中沒有的字元：{}"
+
+msgid "uzaktan kontrol için öğrenci bilgisayarında takip-system-agent servisi (uinput) çalışmalı; X11'de xdotool da olur"
+msgstr "遠端控制需要學生計算機上執行 takip-system-agent 服務（uinput）；在 X11 上也可使用 xdotool"
+
+msgid "internet erişimi açıldı"
+msgstr "網際網路訪問已恢復"
+
+msgid "internet erişimi kesildi (nftables)"
+msgstr "網際網路訪問已斷開（nftables）"
+
+msgid "nftables hatası: {}"
+msgstr "nftables 錯誤：{}"
+
+msgid "root yetkisi gerekiyor: öğrenci bilgisayarında takip-system-agent servisi çalışmalı"
+msgstr "需要 root 許可權：學生計算機上必須執行 takip-system-agent 服務"
+
+msgid "internet erişimi açıldı (iptables)"
+msgstr "網際網路訪問已恢復（iptables）"
+
+msgid "root yetkisi gerekiyor: takip-system-agent servisi çalışmalı"
+msgstr "需要 root 許可權：必須執行 takip-system-agent 服務"
+
+msgid "internet erişimi kesildi (iptables)"
+msgstr "網際網路訪問已斷開（iptables）"
+
+msgid "nftables / iptables bulunamadı"
+msgstr "未找到 nftables / iptables"
+
+msgid "eski kiosk dosyası yedeklenemedi: {}"
+msgstr "無法備份舊的 kiosk 檔案：{}"
+
+msgid "{} (takip-agent yazdı; panelden kaldırılır)\n{}"
+msgstr "{}（由 takip-agent 寫入；可從面板移除）\n{}"
+
+msgid "{} yazılamadı: {}"
+msgstr "無法寫入 {}：{}"
+
+msgid "öğrenci kısıtlaması açıldı (Xfce kiosk){}; masaüstü menüsü bir sonraki girişte kısıtlanır"
+msgstr "學生限制已開啟（Xfce kiosk）{}；桌面選單將在下次登入時受限"
+
+msgid "öğrenci kısıtlaması kaldırıldı{}"
+msgstr "學生限制已解除{}"
+
+msgid "yeniden başlatma başarısız"
+msgstr "重新啟動失敗"
+
+msgid "kapatma başarısız"
+msgstr "關機失敗"
+
+msgid "oturum kapatılamadı"
+msgstr "無法登出"
+
+msgid "bilinmeyen güç işlemi: {}"
+msgstr "未知的電源操作：{}"
+
+msgid "Başka bir takip-agent ({}) çalışıyor, bitmesi bekleniyor"
+msgstr "另一個 takip-agent（{}）正在執行，等待其結束"
+
+msgid "Grafik oturum bulundu: WAYLAND_DISPLAY={} DISPLAY={} masaüstü={}"
+msgstr "找到圖形工作階段：WAYLAND_DISPLAY={} DISPLAY={} 桌面={}"
+
+msgid "Grafik oturum sona erdi, çıkılıyor"
+msgstr "圖形工作階段已結束，正在退出"
+
+msgid "Başlatıldı {} — kimlik: {}, rol: {}, sunucu: {}{}"
+msgstr "已啟動 {} — 身份：{}，角色：{}，伺服器：{}{}"
+
+msgid "Takip Öğretmen Paneli"
+msgstr "Takip 教師面板"
+
+msgid "Laboratuvar Yönetim Sistemi"
+msgstr "機房管理系統"
+
+msgid "Wayland Linux laboratuvar bilgisayarlarını izleyin ve yönetin"
+msgstr "檢視和管理使用 Wayland 的 Linux 機房計算機"
+
+msgid "Tüm Öğrenci Ekranlarını Kilitle"
+msgstr "鎖定所有學生螢幕"
+
+msgid "Sınıf İnternetini Kes (nftables)"
+msgstr "斷開全班網際網路（nftables）"
+
+msgid "Tüm Kısıtlamaları Kaldır"
+msgstr "解除所有限制"
+
+msgid "{} ekranı"
+msgstr "{} 的螢幕"
+
+msgid "Oturum sona erdi"
+msgstr "工作階段已結束"
+
+msgid "Hata {}"
+msgstr "錯誤 {}"
+
+msgid "hiç"
+msgstr "從未"
+
+msgid "{} sn önce"
+msgstr "{} 秒前"
+
+msgid "{} dk önce"
+msgstr "{} 分鐘前"
+
+msgid "{} sa önce"
+msgstr "{} 小時前"
+
+msgid "Yeni parolalar aynı değil."
+msgstr "兩次輸入的新密碼不同。"
+
+msgid "Görüntü yok"
+msgstr "沒有畫面"
+
+msgid "Makine filodan çıkarılmış"
+msgstr "計算機已從裝置組中移除"
+
+msgid "Makine çevrimdışı"
+msgstr "計算機離線"
+
+msgid "Ajan bu özelliği desteklemiyor (uzakyonetim-ajan 0.1.0-14 ve sonrası gerekir)"
+msgstr "代理不支援此功能（需要 uzakyonetim-ajan 0.1.0-14 或更高版本）"
+
+msgid "Makinenin yerel politikası ad değiştirmeyi kapatıyor"
+msgstr "計算機的本地策略禁止更改名稱"
+
+msgid "Bilgisayarın adını (hostname) değiştir"
+msgstr "更改計算機名稱（hostname）"
+
+msgid "Adı değiştir"
+msgstr "更改名稱"
+
+msgid "Yeni bilgisayar adı"
+msgstr "新的計算機名稱"
+
+msgid "İngilizce harf, rakam ve kısa çizgi; Türkçe harf, boşluk ve nokta olmaz (ör. tahta-12, Lab1-Sinif3). "
+msgstr "英文字母、數字和連字元；不能有土耳其語字母、空格和點（例如 tahta-12, Lab1-Class3）。 "
+
+msgid "Ad makinede hemen değişir; açık oturumlardaki bazı uygulamalar için oturumu kapatıp açmak ya da yeniden başlatmak gerekebilir."
+msgstr "名稱在計算機上立即更改；已開啟工作階段中的某些應用可能需要登出後重新登入或重新啟動。"
+
+msgid "Ad aynı."
+msgstr "名稱相同。"
+
+msgid "{} — Bilgisayar adı"
+msgstr "{} — 計算機名稱"
+
+msgid "Ajan bu özelliği desteklemiyor (uzakyonetim-ajan 0.1.0-15 ve sonrası gerekir)"
+msgstr "代理不支援此功能（需要 uzakyonetim-ajan 0.1.0-15 或更高版本）"
+
+msgid "Makinenin yerel politikası ağ ayarını kapatıyor"
+msgstr "計算機的本地策略禁止網路設定"
+
+msgid "Ethernet / Wi-Fi bağlantılarına statik IP ya da DHCP"
+msgstr "為乙太網 / Wi-Fi 連線設定靜態 IP 或 DHCP"
+
+msgid "IP değiştir"
+msgstr "更改 IP"
+
+msgid "Uygulanıyor"
+msgstr "正在應用"
+
+msgid "Uygulandı"
+msgstr "已應用"
+
+msgid "Geri alındı"
+msgstr "已撤回"
+
+msgid "Hata"
+msgstr "錯誤"
+
+msgid "Bağlantılar yükleniyor…"
+msgstr "正在載入連線…"
+
+msgid "{} — IP ayarı"
+msgstr "{} — IP 設定"
+
+msgid "Son değişiklik ({}): "
+msgstr "上次更改（{}）： "
+
+msgid "Ethernet ya da Wi-Fi bağlantısı yok."
+msgstr "沒有乙太網或 Wi-Fi 連線。"
+
+msgid "ağ geçidi {}"
+msgstr "閘道器 {}"
+
+msgid "Statik: {}"
+msgstr "靜態：{}"
+
+msgid "DHCP (otomatik)"
+msgstr "DHCP（自動）"
+
+msgid "Yöntem: {}"
+msgstr "方式：{}"
+
+msgid "Şu an: {}"
+msgstr "目前：{}"
+
+msgid "adres yok"
+msgstr "沒有地址"
+
+msgid "Etkin değil"
+msgstr "未啟用"
+
+msgid "Ajan sunucuya bu bağlantıdan ulaşıyor"
+msgstr "代理透過此連線訪問伺服器"
+
+msgid "sunucu bağlantısı"
+msgstr "伺服器連線"
+
+msgid "Düzenle"
+msgstr "編輯"
+
+msgid "IP adresi / ağ öneki"
+msgstr "IP 地址 / 網路字首"
+
+msgid "Ağ geçidi (boş bırakılabilir)"
+msgstr "閘道器（可留空）"
+
+msgid "DNS sunucuları (boşlukla ayırın, en çok 3)"
+msgstr "DNS 伺服器（用空格分隔，最多 3 個）"
+
+msgid "Otomatik (DHCP)"
+msgstr "自動（DHCP）"
+
+msgid "Statik IP"
+msgstr "靜態 IP"
+
+msgid "Bu bağlantı sunucuyla iletişimde kullanılıyor: adres değişince makine kısa süre çevrimdışı görünür. "
+msgstr "此連線用於與伺服器通訊：更改地址後，計算機會短時間顯示為離線。 "
+
+msgid "Yeni ayarla 60 saniye içinde sunucuya ulaşamazsa makine eski ayara kendiliğinden döner."
+msgstr "如果使用新設定在 60 秒內無法訪問伺服器，計算機會自動恢復舊設定。"
+
+msgid "Bağlantı kısa süre kopup yeniden kurulur. Sunucuya ulaşılamazsa eski ayara dönülür."
+msgstr "連線會短暫中斷後重新建立。如果無法訪問伺服器，將恢復舊設定。"
+
+msgid "Bağlantı şu an etkin değil: ayar kaydedilir, bir sonraki bağlanmada geçerli olur."
+msgstr "此連線目前未啟用：設定會儲存，並在下次連線時生效。"
+
+msgid "Uygula"
+msgstr "應用"
+
+msgid "statik {}"
+msgstr "靜態 {}"
+
+msgid "{} — \"{}\" bağlantısı {} olarak ayarlansın mı?\n\nMakine kısa süre çevrimdışı görünecek; sunucuya ulaşamazsa 60 sn içinde eski ayara döner."
+msgstr "{} — 將連線“{}”設定為 {}？\n\n計算機會短時間顯示為離線；如果無法訪問伺服器，將在 60 秒內恢復舊設定。"
+
+msgid "Gönderildi: {}. Makine birkaç saniye içinde uygular; {} sn içinde sunucuya ulaşamazsa eski ayara döner. Sonucu görmek için yaklaşık bir dakika sonra \"Yenile\"ye basın."
+msgstr "已傳送：{}。計算機會在幾秒內應用；如果 {} 秒內無法訪問伺服器，將恢復舊設定。約一分鐘後點選“重新整理”檢視結果。"
+
+msgid "Kaydedildi: {} (bağlantı etkin olunca geçerli)."
+msgstr "已儲存：{}（連線啟用後生效）。"
+
+msgid "Kullanıcılar"
+msgstr "使用者"
+
+msgid "Bu bilgisayarda yeni oturum hesabı aç (Bacak Onay ile)"
+msgstr "在此計算機上新建帳戶（使用 Bacak Onay）"
+
+msgid "Makine çevrimdışı ya da yerel politikası hesap açmayı kapatıyor"
+msgstr "計算機離線，或其本地策略禁止建立帳戶"
+
+msgid "+ Kullanıcı ekle"
+msgstr "+ 新增使用者"
+
+msgid "iptal"
+msgstr "取消"
+
+msgid "Çevrimiçi"
+msgstr "線上"
+
+msgid "Son görülme: {}"
+msgstr "上次線上：{}"
+
+msgid "Oturum: {}"
+msgstr "工作階段：{}"
+
+msgid "Giriş ekranı"
+msgstr "登入螢幕"
+
+msgid "Süreci sonlandır"
+msgstr "結束程序"
+
+msgid "Cihazı engelle"
+msgstr "阻止裝置"
+
+msgid "Karantinaya al"
+msgstr "隔離"
+
+msgid "Cihaza izin ver"
+msgstr "允許裝置"
+
+msgid "İzin listesine ekle"
+msgstr "新增到允許列表"
+
+msgid "Kargu: bağımsız (olaylar makinede kalır)"
+msgstr "Kargu：獨立執行（事件保留在本機）"
+
+msgid "{} önemli olay (24 sa)"
+msgstr "{} 個重要事件（24 小時）"
+
+msgid "son 24 saatte önemli olay yok"
+msgstr "最近 24 小時沒有重要事件"
+
+msgid "Tüm makineler"
+msgstr "所有計算機"
+
+msgid "{}: {} — {}\nEylem makinede hemen uygulanır ve denetim kaydına yazılır."
+msgstr "{}：{} — {}\n操作會立即在計算機上執行，並寫入審計日誌。"
+
+msgid "Uygulanıyor…"
+msgstr "正在應用…"
+
+msgid "Makinenin Kargu'su"
+msgstr "此計算機的 Kargu"
+
+msgid "skor {}"
+msgstr "評分 {}"
+
+msgid "YZ ({})"
+msgstr "AI（{}）"
+
+msgid "kural motoru"
+msgstr "規則引擎"
+
+msgid "Önerilen adımlar"
+msgstr "建議步驟"
+
+msgid "Makine çevrimdışı."
+msgstr "計算機離線。"
+
+msgid "Bu makinenin yerel Kargu ayarı (uzak_eylem = {}) bu eylemleri sunucuya açmıyor."
+msgstr "此計算機的本地 Kargu 設定（uzak_eylem = {}）未向伺服器開放這些操作。"
+
+msgid "Ayrıntı"
+msgstr "詳細資訊"
+
+msgid "Olaylar"
+msgstr "事件"
+
+msgid "Durum"
+msgstr "狀態"
+
+msgid "Portlar"
+msgstr "埠"
+
+msgid "Cihazlar"
+msgstr "裝置"
+
+msgid "Karantina"
+msgstr "隔離區"
+
+msgid "Kayıtlı olay yok."
+msgstr "沒有記錄的事件。"
+
+msgid "yalnız izleme"
+msgstr "僅監視"
+
+msgid "koruyucu eylemler"
+msgstr "保護性操作"
+
+msgid "tüm eylemler"
+msgstr "所有操作"
+
+msgid "Ekran"
+msgstr "螢幕"
+
+msgid "Kargu {} · istemci kipi · sunucuya izin verilen: {}"
+msgstr "Kargu {} · 客戶端模式 · 允許伺服器：{}"
+
+msgid "Kayıt yok."
+msgstr "沒有記錄。"
+
+msgid "Kargu {} · {} saattir çalışıyor"
+msgstr "Kargu {} · 已執行 {} 小時"
+
+msgid "Son 24 saat: {} kritik · {} yüksek · {} orta"
+msgstr "最近 24 小時：{} 嚴重 · {} 高 · {} 中"
+
+msgid "Politika: USB {} · çalıştırma {}"
+msgstr "策略：USB {} · 執行 {}"
+
+msgid "Sertlik: {}/{} ayar uygun · YZ: {}"
+msgstr "加固：{}/{} 項設定達標 · AI：{}"
+
+msgid "kapalı"
+msgstr "關閉"
+
+msgid "Proto"
+msgstr "協議"
+
+msgid "Yerel"
+msgstr "本地"
+
+msgid "Uzak"
+msgstr "遠端"
+
+msgid "Süreç"
+msgstr "程序"
+
+msgid "Sonlandır"
+msgstr "結束"
+
+msgid "Cihaz"
+msgstr "裝置"
+
+msgid "Veri yolu"
+msgstr "匯流排"
+
+msgid "Engelle"
+msgstr "阻止"
+
+msgid "İzin ver"
+msgstr "允許"
+
+msgid "Zaman"
+msgstr "時間"
+
+msgid "Şimdi ekran al"
+msgstr "立即截圖"
+
+msgid "{} filodan çıkarılsın mı? Ajanın sertifikası iptal edilir; yeniden eklemek için yeni katılım kodu gerekir."
+msgstr "將 {} 從裝置組中移除？代理的證書會被吊銷；重新新增需要新的加入代碼。"
+
+msgid "Filodan çıkar"
+msgstr "從裝置組中移除"
+
+msgid "{} — Ekran"
+msgstr "{} — 螢幕"
+
+msgid "{} · ajan {} · kayıt {}"
+msgstr "{} · 代理 {} · 註冊 {}"
+
+msgid "geçmiş"
+msgstr "歷史"
+
+msgid "yükleniyor…"
+msgstr "正在載入…"
+
+msgid "statik"
+msgstr "靜態"
+
+msgid "makine çevrimdışı"
+msgstr "計算機離線"
+
+msgid "ajan bildirmiyor (uzakyonetim-ajan 0.1.0-15 ve sonrası)"
+msgstr "代理未報告（uzakyonetim-ajan 0.1.0-15 及更高版本）"
+
+msgid "Kullanıcılar yükleniyor…"
+msgstr "正在載入使用者…"
+
+msgid "{} — Kullanıcılar"
+msgstr "{} — 使用者"
+
+msgid "hesap açma"
+msgstr "建立帳戶"
+
+msgid "hesap silme"
+msgstr "刪除帳戶"
+
+msgid "ekran izleme"
+msgstr "螢幕監視"
+
+msgid "bilgisayar adı"
+msgstr "計算機名稱"
+
+msgid "ağ ayarı"
+msgstr "網路設定"
+
+msgid "Bu makinenin yerel politikası kapalı tutuyor: {}"
+msgstr "此計算機的本地策略禁止：{}"
+
+msgid "yalnız parola"
+msgstr "僅密碼"
+
+msgid " yönetici"
+msgstr " 管理員"
+
+msgid "Bacak Onay kaldır"
+msgstr "移除 Bacak Onay"
+
+msgid "Bacak Onay kur"
+msgstr "設定 Bacak Onay"
+
+msgid "Normal kullanıcı yok."
+msgstr "沒有普通使用者。"
+
+msgid "{} için Bacak Onay kaldırılsın mı? Giriş yalnız parolayla yapılır."
+msgstr "移除 {} 的 Bacak Onay？之後僅用密碼登入。"
+
+msgid "{} hesabı {} makinesinden silinsin mi?\nEv dizini ve içindeki tüm dosyalar da silinir; geri alınamaz."
+msgstr "將帳戶 {} 從計算機 {} 上刪除？\n主資料夾及其中所有檔案也會被刪除，且無法撤消。"
+
+msgid "Yeni hesap"
+msgstr "新建帳戶"
+
+msgid "Ad Soyad"
+msgstr "姓名"
+
+msgid "İlk parola (en az 8 karakter)"
+msgstr "初始密碼（至少 8 個字元）"
+
+msgid " Bacak Onay iki adımlı girişi kur"
+msgstr " 設定 Bacak Onay 兩步登入"
+
+msgid " İlk girişte kendi parolasını belirlesin"
+msgstr " 首次登入時由使用者自己設定密碼"
+
+msgid "Önerilir: verdiğiniz ilk parola yalnız ilk giriş için geçerli olur, sonrasını siz de bilmezsiniz."
+msgstr "建議：您給出的初始密碼只在首次登入時有效，之後的密碼連您也不知道。"
+
+msgid "Hesabı aç"
+msgstr "建立帳戶"
+
+msgid "Telefondaki 6 haneli kod"
+msgstr "手機上的 6 位代碼"
+
+msgid "✓ {}@{} için iki adımlı giriş etkin. Turan giriş ekranı paroladan sonra kodu soracak."
+msgstr "✓ 已為 {}@{} 啟用兩步登入。Turan 登入螢幕會在密碼之後詢問代碼。"
+
+msgid "Kullanıcılara dön"
+msgstr "返回使用者"
+
+msgid "Onayla ve etkinleştir"
+msgstr "確認並啟用"
+
+msgid "{}@{} — Bacak Onay kaydı"
+msgstr "{}@{} — Bacak Onay 註冊"
+
+msgid "Kullanıcı telefonunda Bacak Onay → QR tara ile bu kodu okutsun, ardından uygulamada görünen kodu aşağıya girin."
+msgstr "請使用者在手機上用 Bacak Onay → 掃描QR Code 掃描此代碼，然後在下面輸入應用中顯示的代碼。"
+
+msgid "Bacak Onay QR kodu"
+msgstr "Bacak Onay QR Code"
+
+msgid "Kamera yoksa elle giriş anahtarı:"
+msgstr "沒有攝像頭時手動輸入的金鑰："
+
+msgid "Bu QR bir kez gösterilir ve sunucuda saklanmaz. 10 dakika içinde onaylanmazsa geçersiz olur."
+msgstr "此QR Code只顯示一次，不儲存在伺服器上。10 分鐘內未確認則失效。"
+
+msgid "Doğrulama kodu"
+msgstr "驗證碼"
+
+msgid "giriş yaptı"
+msgstr "已登入"
+
+msgid "yanlış PIN"
+msgstr "PIN 錯誤"
+
+msgid "kilitliyken denedi"
+msgstr "鎖定期間嘗試"
+
+msgid "hesap: {}"
+msgstr "帳戶：{}"
+
+msgid "hiç kullanılmadı"
+msgstr "從未使用"
+
+msgid "Değiştir"
+msgstr "更改"
+
+msgid "desteklemiyor (eski ajan ya da yerel politika kapalı)"
+msgstr "不支援（代理過舊或被本地策略關閉）"
+
+msgid "henüz eşitlenmedi"
+msgstr "尚未同步"
+
+msgid "bağlanınca eşitlenecek"
+msgstr "連線後同步"
+
+msgid "{} PIN geçerli · {}"
+msgstr "{} 個 PIN 有效 · {}"
+
+msgid "Son giriş"
+msgstr "上次登入"
+
+msgid "Değişiklik"
+msgstr "更改時間"
+
+msgid "Henüz giriş PIN'i yok."
+msgstr "還沒有登入 PIN。"
+
+msgid "Makinelerde durum"
+msgstr "各計算機的狀態"
+
+msgid "✓ Çevrimiçi makineler eşitlendi."
+msgstr "✓ 線上計算機已同步。"
+
+msgid "Şimdi eşitle"
+msgstr "立即同步"
+
+msgid "Son PIN girişleri (filo)"
+msgstr "最近的 PIN 登入（裝置組）"
+
+msgid "kişisel PIN"
+msgstr "個人 PIN"
+
+msgid "Henüz PIN ile giriş yok."
+msgstr "還沒有用 PIN 登入的記錄。"
+
+msgid "{} — değiştir"
+msgstr "{} — 更改"
+
+msgid "Yeni giriş PIN'i"
+msgstr "新的登入 PIN"
+
+msgid "Öğretmenin adı"
+msgstr "教師姓名"
+
+msgid "Açılacak hesap (her makinede bu adla)"
+msgstr "要開啟的帳戶（每臺計算機上都用此名稱）"
+
+msgid "Yeni PIN (boş: değişmez)"
+msgstr "新 PIN（留空：不變）"
+
+msgid "PIN filodaki bütün makinelerde geçerlidir: o hesabın bulunduğu her makinenin Turan giriş ekranında Öğretmen → PIN ile Giriş. "
+msgstr "PIN 在裝置組的所有計算機上有效：在有該帳戶的每臺計算機的 Turan 登入螢幕上選擇 教師 → 用 PIN 登入。 "
+
+msgid "Hesabın olmadığı ya da yönetici (sudo) olduğu makinede uygulanmaz. Aynı hesapta iki öğretmen aynı PIN'i kullanamaz. "
+msgstr "帳戶不存在或為管理員（sudo）的計算機上不生效。同一帳戶中兩位教師不能使用相同的 PIN。 "
+
+msgid "PIN yalnız özet olarak saklanır."
+msgstr "PIN 僅以雜湊值儲存。"
+
+msgid "Kaydet"
+msgstr "儲存"
+
+msgid "PIN'i tanımla"
+msgstr "設定 PIN"
+
+msgid "PIN'ler aynı değil"
+msgstr "兩次 PIN 不同"
+
+msgid "✓ {} için PIN güncellendi; çevrimiçi makinelere gönderiliyor."
+msgstr "✓ 已更新 {} 的 PIN；正在傳送到線上計算機。"
+
+msgid "✓ {} için PIN tanımlandı; çevrimiçi makinelere gönderiliyor."
+msgstr "✓ 已設定 {} 的 PIN；正在傳送到線上計算機。"
+
+msgid "{} öğretmeninin giriş PIN'i bütün filodan silinsin mi?"
+msgstr "從整個裝置組刪除教師 {} 的登入 PIN？"
+
+msgid "✓ {} için PIN silindi; makinelerden kaldırılıyor."
+msgstr "✓ 已刪除 {} 的 PIN；正在從計算機上移除。"
+
+msgid "Elle kopyalayın"
+msgstr "請手動複製"
+
+msgid "Komutu kopyala"
+msgstr "複製命令"
+
+msgid "Makine ekle"
+msgstr "新增計算機"
+
+msgid "Eklenecek BacakOS makinesinde (uzakyonetim-ajan kurulu) şu komutu çalıştırın:"
+msgstr "在要新增的 BacakOS 計算機（已安裝 uzakyonetim-ajan）上執行此命令："
+
+msgid "Kod tek kullanımlıktır ve {} dakika geçerlidir. Sunucunun CA parmak izini içerir; makine yalnızca bu sunucuya bağlanır."
+msgstr "代碼只能使用一次，{} 分鐘內有效。其中包含伺服器的 CA 指紋；計算機只會連線到此伺服器。"
+
+msgid "Ardından makinede: sudo systemctl enable --now uzakyonetim-ajan"
+msgstr "然後在該計算機上：sudo systemctl enable --now uzakyonetim-ajan"
+
+msgid "Kaydedildi; bağlı makinelere hemen iletildi."
+msgstr "已儲存；已立即傳送到已連線的計算機。"
+
+msgid "{} panel yöneticiliğinden çıkarılsın mı? Panelde açık oturumu hemen kapanır; bilgisayarlardaki hesaplara dokunulmaz."
+msgstr "取消 {} 的面板管理員身份？其在面板中開啟的工作階段會立即關閉；計算機上的帳戶不受影響。"
+
+msgid "{}, telefonunda Bacak Onay → QR tara ile bu kodu okutsun, ardından uygulamadaki kodu girin."
+msgstr "請 {} 在手機上用 Bacak Onay → 掃描QR Code 掃描此代碼，然後輸入應用中的代碼。"
+
+msgid "10 dakika içinde onaylanmazsa geçersiz olur."
+msgstr "10 分鐘內未確認則失效。"
+
+msgid "{} — yeni panel yöneticisi"
+msgstr "{} — 新面板管理員"
+
+msgid "✓ {} artık panele giriş yapabilir."
+msgstr "✓ {} 現在可以登入面板。"
+
+msgid "Henüz yönetici yok. Paket kurulumunun yazdığı kurulum bağlantısıyla açın."
+msgstr "還沒有管理員。請用安裝軟體套件時輸出的設定連結開啟。"
+
+msgid "Bağlantıyı sunucuda görmek için:"
+msgstr "在伺服器上檢視連結："
+
+msgid "ve adresin sonuna #kurulum=<jeton> ekleyin."
+msgstr "並在地址末尾加上 #kurulum=<令牌>。"
+
+msgid "Parola (en az 12 karakter)"
+msgstr "密碼（至少 12 個字元）"
+
+msgid "Uzak Yönetim"
+msgstr "遠端管理"
+
+msgid "BacakOS filo yönetimi"
+msgstr "BacakOS 裝置組管理"
+
+msgid "Bacak Onay kodu"
+msgstr "Bacak Onay 代碼"
+
+msgid "Giriş"
+msgstr "登入"
+
+msgid "Parolamı unuttum"
+msgstr "忘記密碼"
+
+msgid "Telefonunuzdaki Bacak Onay koduyla kimliğinizi doğrulayın ve yeni bir parola belirleyin. Panele yeni parola kaydedildikten sonra girilir; eski parolayla açılmış oturumlar kapanır."
+msgstr "請用手機上的 Bacak Onay 代碼驗證身份並設定新密碼。儲存新密碼後即可進入面板；用舊密碼開啟的工作階段會關閉。"
+
+msgid "Yeni parola (en az 12 karakter)"
+msgstr "新密碼（至少 12 個字元）"
+
+msgid "Yeni parola (tekrar)"
+msgstr "新密碼（再次輸入）"
+
+msgid "Parolayı değiştir ve gir"
+msgstr "更改密碼並登入"
+
+msgid "Girişe dön"
+msgstr "返回登入"
+
+msgid "İlk kurulum — panel yöneticisini oluşturun"
+msgstr "首次設定——建立面板管理員"
+
+msgid "Makineler"
+msgstr "計算機列表"
+
+msgid "Giriş PIN'leri"
+msgstr "登入 PIN"
+
+msgid "Denetim kaydı"
+msgstr "審計日誌"
+
+msgid "+ Makine ekle"
+msgstr "+ 新增計算機"
+
+msgid "Çıkış"
+msgstr "退出"
+
+msgid "Henüz makine yok. \"+ Makine ekle\" ile bir katılım kodu oluşturun."
+msgstr "還沒有計算機。請用“+ 新增計算機”建立加入代碼。"
+
+msgid "Öğretmenlerin Turan giriş ekranında (Öğretmen → PIN ile Giriş) kullandığı PIN'ler. Burada tanımlanan PIN filodaki bütün makinelerde geçerlidir; her giriş hangi öğretmenin PIN'iyle ve hangi makinede yapıldığıyla birlikte kaydedilir (90 gün)."
+msgstr "教師在 Turan 登入螢幕（教師 → 用 PIN 登入）使用的 PIN。在此設定的 PIN 在裝置組的所有計算機上有效；每次登入都會連同教師和計算機一起記錄（90 天）。"
+
+msgid "Makine"
+msgstr "計算機"
+
+msgid "En az önem"
+msgstr "最低重要性"
+
+msgid "Hepsi"
+msgstr "全部"
+
+msgid "Düşük"
+msgstr "低"
+
+msgid "Yüksek"
+msgstr "高"
+
+msgid "Kritik"
+msgstr "嚴重"
+
+msgid "Kargu koruma kalkanının olayları. Yalnız yerel yöneticinin Kargu panelinde \"Olayları Uzak Yönetim sunucusuna gönder\"i açtığı makinelerden gelir; bağımsız çalışan makinelerin olayları makineden çıkmaz. 30 gün saklanır."
+msgstr "Kargu 防護盾的事件。僅來自本地管理員在 Kargu 面板中開啟了“將事件傳送到遠端管理伺服器”的計算機；獨立執行的計算機的事件不會離開本機。保留 30 天。"
+
+msgid "Bu süzgeçle olay yok."
+msgstr "此篩選條件下沒有事件。"
+
+msgid "Önem"
+msgstr "重要性"
+
+msgid "Olay"
+msgstr "事件"
+
+msgid "Özne"
+msgstr "物件"
+
+msgid "Yönetici"
+msgstr "管理員"
+
+msgid "İşlem"
+msgstr "操作"
+
+msgid "Sonuç"
+msgstr "結果"
+
+msgid "Ekran izleme"
+msgstr "螢幕監視"
+
+msgid "Ekran görüntüsü aralığı"
+msgstr "截圖間隔"
+
+msgid "Kapalı"
+msgstr "關閉"
+
+msgid "30 saniye"
+msgstr "30 秒"
+
+msgid "1 dakika"
+msgstr "1 分鐘"
+
+msgid "5 dakika"
+msgstr "5 分鐘"
+
+msgid "15 dakika"
+msgstr "15 分鐘"
+
+msgid "1 saat"
+msgstr "1 小時"
+
+msgid "İzleme açıkken makinelerin ekranında \"İzleniyor\" göstergesi görünür."
+msgstr "監視開啟時，計算機螢幕上會顯示“正在被監視”標誌。"
+
+msgid "Panel yöneticileri"
+msgstr "面板管理員"
+
+msgid "Bu panele giriş yapabilen kişiler. Her biri kendi parolası ve Bacak Onay koduyla girer."
+msgstr "可以登入此面板的人員。每人使用自己的密碼和 Bacak Onay 代碼登入。"
+
+msgid "Buradan eklenen kişi bilgisayarlarda hesap açmaz. Bir bilgisayara oturum açacak kullanıcı eklemek için Makineler'de o bilgisayarın kartındaki \"+ Kullanıcı ekle\" düğmesini kullanın."
+msgstr "在此新增的人員不會獲得計算機上的帳戶。要新增登入某臺計算機的使用者，請在“計算機列表”中使用該計算機卡片上的“+ 新增使用者”按鈕。"
+
+msgid "Yeni panel yöneticisi"
+msgstr "新面板管理員"
+
+msgid "nmcli çalıştırılamadı: {}"
+msgstr "無法執行 nmcli：{}"
+
+msgid "bağlantı etkinleşmedi"
+msgstr "連線未能啟用"
+
+msgid "statik {}, ağ geçidi {}"
+msgstr "靜態 {}，閘道器 {}"
+
+msgid "bağlantı kimliği geçersiz"
+msgstr "無效的連線標識"
+
+msgid "bağlantı bulunamadı (yalnız Ethernet ve Wi-Fi)"
+msgstr "未找到連線（僅限乙太網和 Wi-Fi）"
+
+msgid "başka bir ağ değişikliği sürüyor; biraz sonra yeniden deneyin"
+msgstr "正在進行另一項網路更改；請稍後重試"
+
+msgid "{} (bağlantı etkin değil; bir sonraki bağlanmada geçerli)"
+msgstr "{}（連線未啟用；下次連線時生效）"
+
+msgid "yeni ayarla {} sn içinde sunucuya ulaşılamadı"
+msgstr "使用新設定在 {} 秒內無法訪問伺服器"
+
+msgid "{}: {}; eski ayara dönüldü"
+msgstr "{}：{}；已恢復舊設定"
+
+msgid "{}: {}; eski ayar da kurulamadı: {}"
+msgstr "{}：{}；舊設定也無法恢復：{}"
+
+msgid "katılım kodu 'uzy1.' ile başlamalı"
+msgstr "加入代碼必須以 'uzy1.' 開頭"
+
+msgid "katılım kodu bozuk"
+msgstr "加入代碼已損壞"
+
+msgid "katılım kodundaki parmak izi geçersiz"
+msgstr "加入代碼中的指紋無效"
+
+msgid "kargud'a bağlanılamadı: {}"
+msgstr "無法連線 kargud：{}"
+
+msgid "kargud yanıtı: {}"
+msgstr "kargud 響應：{}"
+
+msgid "kargud yanıt vermedi"
+msgstr "kargud 沒有響應"
+
+msgid "kargud hata döndürdü"
+msgstr "kargud 返回錯誤"
+
+msgid "bu makinede Kargu çalışmıyor"
+msgstr "此計算機上未執行 Kargu"
+
+msgid "bu makinede Kargu bağımsız çalışıyor (calisma_kipi = bagimsiz)"
+msgstr "此計算機上的 Kargu 獨立執行（calisma_kipi = bagimsiz）"
+
+msgid "geçersiz hedef"
+msgstr "無效的目標"
+
+msgid "kargud bağlantıyı kapattı"
+msgstr "kargud 關閉了連線"
+
+msgid "kargud akışı kapandı"
+msgstr "kargud 資料流已關閉"
+
+msgid "katılım kodu gerekli"
+msgstr "需要加入代碼"
+
+msgid "bu makine zaten kayıtlı; yeniden kaydetmek için --zorla ekleyin"
+msgstr "此計算機已註冊；如需重新註冊請加上 --zorla"
+
+msgid "sunucu yanıt vermedi"
+msgstr "伺服器沒有響應"
+
+msgid "sunucu kaydı reddetti: {}"
+msgstr "伺服器拒絕註冊：{}"
+
+msgid "beklenmeyen yanıt"
+msgstr "意外的響應"
+
+msgid "sunucunun gönderdiği CA sabitlenen parmak iziyle eşleşmiyor"
+msgstr "伺服器傳送的 CA 與固定的指紋不匹配"
+
+msgid "kayıtlı değil — önce `kaydol`"
+msgstr "未註冊——請先 `kaydol`"
+
+msgid "bu makinenin yerel politikası {} işlemine izin vermiyor"
+msgstr "此計算機的本地策略不允許 {} 操作"
+
+msgid "giriş PIN'i"
+msgstr "登入 PIN"
+
+msgid "bilgisayar adı değiştirme"
+msgstr "更改計算機名稱"
+
+msgid "video"
+msgstr "影片"
+
+msgid "{} bu makinede yönetici; Bacak Onay kaydını panelden değil, kendi masaüstünden (Kontrol Merkezi → Bacak Onay) yönetir"
+msgstr "{} 是此計算機的管理員；其 Bacak Onay 註冊應在自己的桌面（控制中心 → Bacak Onay）管理，而不是在面板中"
+
+msgid "{} bu makinede normal bir kullanıcı değil"
+msgstr "{} 不是此計算機的普通使用者"
+
+msgid "parola en az 8 karakter olmalı"
+msgstr "密碼至少需要 8 個字元"
+
+msgid "parola kontrol karakteri (satır sonu vb.) içeremez"
+msgstr "密碼不能包含控制字元（換行等）"
+
+msgid "bu makinenin giriş ekranı ilk girişte parola değiştirmeyi desteklemiyor (bacak-display-manager {} gerekli); makineyi güncelleyin ya da \"ilk girişte parolasını değiştirsin\" seçeneğini kaldırın"
+msgstr "此計算機的登入螢幕不支援首次登入時更改密碼（需要 bacak-display-manager {}）；請更新計算機或取消“首次登入時更改密碼”選項"
+
+msgid "{} bu makinede yönetici; panelden silinemez"
+msgstr "{} 是此計算機的管理員；無法從面板刪除"
+
+msgid "geçersiz bilgisayar adı"
+msgstr "無效的計算機名稱"
+
+msgid "bekleyen kayıt yok — QR'ı yeniden oluşturun"
+msgstr "沒有待處理的註冊——請重新生成QR Code"
+
+msgid "kayıt süresi doldu — QR'ı yeniden oluşturun"
+msgstr "註冊已過期——請重新生成QR Code"
+
+msgid "kod tutmadı — telefonun saatini kontrol edip yeni kodu deneyin"
+msgstr "代碼不符——請檢查手機時間並嘗試新代碼"
+
+msgid "PIN deposu yazılamadı: {}"
+msgstr "無法寫入 PIN 儲存：{}"
+
+msgid "en çok {} giriş PIN'i"
+msgstr "最多 {} 個登入 PIN"
+
+msgid "geçersiz kimlik"
+msgstr "無效的標識"
+
+msgid "geçersiz öğretmen adı"
+msgstr "無效的教師姓名"
+
+msgid "geçersiz PIN özeti"
+msgstr "無效的 PIN 雜湊值"
+
+msgid "bu makinede {} hesabı yok"
+msgstr "此計算機上沒有帳戶 {}"
+
+msgid "{} bu makinede yönetici; yönetici hesaplarında PIN ile giriş yok"
+msgstr "{} 是此計算機的管理員；管理員帳戶不能用 PIN 登入"
+
+msgid "Wayland soketi bulunamadı"
+msgstr "未找到 Wayland 套接字"
+
+msgid "grim çalıştırılamadı: {}"
+msgstr "無法執行 grim：{}"
+
+msgid "PPM başlığı eksik"
+msgstr "缺少 PPM 檔案頭"
+
+msgid "PPM değil (P6 bekleniyordu)"
+msgstr "不是 PPM（應為 P6）"
+
+msgid "PPM başlığı bozuk"
+msgstr "PPM 檔案頭已損壞"
+
+msgid "PPM kısa: {} / {} bayt"
+msgstr "PPM 不完整：{} / {} 位元組"
+
+msgid "sunucunun CA parmak izi katılım koduyla eşleşmiyor"
+msgstr "伺服器的 CA 指紋與加入代碼不匹配"
+
+msgid "geçersiz sunucu adı: {}"
+msgstr "無效的伺服器名稱：{}"
+
+msgid "özel anahtar okunamadı"
+msgstr "無法讀取私鑰"
+
+msgid "{}: bağlantı zaman aşımı"
+msgstr "{}：連線超時"
+
+msgid "IP adresi 192.168.1.50/24 biçiminde olmalı (ağ öneki 8–32)"
+msgstr "IP 地址必須為 192.168.1.50/24 的形式（網路字首 8–32）"
+
+msgid "IP adresi ağın kendi adresi ya da yayın adresi olamaz"
+msgstr "IP 地址不能是網路地址或廣播地址"
+
+msgid "ağ geçidi geçersiz"
+msgstr "無效的閘道器"
+
+msgid "ağ geçidi IP adresiyle aynı ağda olmalı"
+msgstr "閘道器必須與 IP 地址在同一網路中"
+
+msgid "ağ geçidi bilgisayarın kendi adresi olamaz"
+msgstr "閘道器不能是計算機自己的地址"
+
+msgid "en çok 3 DNS sunucusu"
+msgstr "最多 3 個 DNS 伺服器"
+
+msgid "DNS sunucusu geçersiz: {}"
+msgstr "無效的 DNS 伺服器：{}"
+
+msgid "çerçeve çok büyük"
+msgstr "幀過大"
+
+msgid "çerçeve sınırı aşıldı"
+msgstr "超出幀限制"
+
+msgid "yönetici adı küçük harf/rakam/-/_ olmalı, harfle başlamalı (en fazla 32)"
+msgstr "管理員名稱只能用小寫字母/數字/-/_，並以字母開頭（最多 32 個）"
+
+msgid "parola en az 12 karakter olmalı"
+msgstr "密碼至少需要 12 個字元"
+
+msgid "kod 6 haneli olmalı"
+msgstr "代碼必須為 6 位數字"
+
+msgid "kod tutmadı ya da QR'ın süresi doldu"
+msgstr "代碼不符或QR Code已過期"
+
+msgid "Çok fazla hatalı deneme. 15 dakika sonra tekrar deneyin."
+msgstr "錯誤次數過多。請在 15 分鐘後重試。"
+
+msgid "kurulum zaten tamamlanmış; giriş yapın"
+msgstr "設定已完成；請登入"
+
+msgid "Kurulum bağlantısı geçersiz. Paket kurulumunun yazdığı bağlantıyı kullanın (sudo cat /var/lib/uzakyonetim-sunucu/kurulum-jetonu)."
+msgstr "設定連結無效。請使用安裝軟體套件時輸出的連結（sudo cat /var/lib/uzakyonetim-sunucu/kurulum-jetonu）。"
+
+msgid "{} zaten yönetici"
+msgstr "{} 已是管理員"
+
+msgid "kendi hesabınızı silemezsiniz"
+msgstr "不能刪除自己的帳戶"
+
+msgid "son yönetici silinemez"
+msgstr "不能刪除最後一位管理員"
+
+msgid "yönetici bulunamadı"
+msgstr "未找到管理員"
+
+msgid "geçersiz makine kimliği"
+msgstr "無效的計算機標識"
+
+msgid "kullanıcı adı küçük harf/rakam/-/_ olmalı, harfle başlamalı (en fazla 32)"
+msgstr "使用者名稱只能用小寫字母/數字/-/_，並以字母開頭（最多 32 個）"
+
+msgid "görüntü yok"
+msgstr "沒有畫面"
+
+msgid "bilgisayar adı 1–63 karakter olmalı: İngilizce harf, rakam ve '-'; '-' ile başlayıp bitemez, Türkçe harf, boşluk ve nokta olmaz"
+msgstr "計算機名稱必須為 1–63 個字元：英文字母、數字和 '-'；不能以 '-' 開頭或結尾，不能有土耳其語字母、空格和點"
+
+msgid "makine bulunamadı"
+msgstr "未找到計算機"
+
+msgid "bu makine ad değiştirmeyi desteklemiyor (eski ajan ya da yerel politika kapalı)"
+msgstr "此計算機不支援更改名稱（代理過舊或被本地策略關閉）"
+
+msgid "bu makine ağ ayarını desteklemiyor (eski ajan ya da yerel politika kapalı)"
+msgstr "此計算機不支援網路設定（代理過舊或被本地策略關閉）"
+
+msgid "{}: statik {}, ağ geçidi {}, DNS {}"
+msgstr "{}：靜態 {}，閘道器 {}，DNS {}"
+
+msgid "bu makinede Kargu yok ya da ajan Kargu desteği olmayan eski bir sürüm"
+msgstr "此計算機沒有 Kargu，或代理是不支援 Kargu 的舊版本"
+
+msgid "bu makinede Kargu bağımsız çalışıyor; yerel yönetici 'Olayları sunucuya gönder'i açmalı"
+msgstr "此計算機上的 Kargu 獨立執行；本地管理員必須開啟“將事件傳送到伺服器”"
+
+msgid "geçersiz PIN kimliği"
+msgstr "無效的 PIN 標識"
+
+msgid "öğretmen adı 1–64 karakter olmalı"
+msgstr "教師姓名必須為 1–64 個字元"
+
+msgid "PIN 6–8 rakam olmalı"
+msgstr "PIN 必須為 6–8 位數字"
+
+msgid "PIN bulunamadı (silinmiş olabilir)"
+msgstr "未找到 PIN（可能已刪除）"
+
+msgid "yeni öğretmen için PIN gerekli"
+msgstr "新教師需要 PIN"
+
+msgid "filoda en çok {} giriş PIN'i olabilir"
+msgstr "裝置組中最多可有 {} 個登入 PIN"
+
+msgid "{} hesabında \"{}\" adlı bir PIN zaten var"
+msgstr "帳戶 {} 中已有名為“{}”的 PIN"
+
+msgid "bu PIN bu hesapta başka bir öğretmende kullanılıyor; başka bir PIN seçin"
+msgstr "此帳戶中另一位教師正在使用此 PIN；請選擇其他 PIN"
+
+msgid "bu PIN yeni hesapta başka bir öğretmende kullanılıyor"
+msgstr "新帳戶中另一位教師正在使用此 PIN"
+
+msgid "Uzak Yönetim CA"
+msgstr "遠端管理 CA"
+
+msgid "ca.key: {} — önce `kurulum`"
+msgstr "ca.key：{}——請先 `kurulum`"
+
+msgid "geçersiz ad: {}"
+msgstr "無效的名稱：{}"
+
+msgid "düşük"
+msgstr "低"
+
+msgid "yüksek"
+msgstr "高"
+
+msgid "kapandı"
+msgstr "已關閉"
+
+msgid "makine şu an çevrimdışı"
+msgstr "計算機目前離線"
+
+msgid "bağlantı koptu"
+msgstr "連線已斷開"
+
+msgid "makine zamanında yanıt vermedi"
+msgstr "計算機未及時響應"
+
+msgid "ilk çerçeve gelmedi"
+msgstr "未收到第一幀"
+
+msgid "bağlantı kapandı"
+msgstr "連線已關閉"
+
+msgid "tanınmayan ya da iptal edilmiş sertifika"
+msgstr "無法識別或已吊銷的證書"
+
+msgid "katılım kodu geçersiz, kullanılmış ya da süresi dolmuş"
+msgstr "加入代碼無效、已使用或已過期"
+
+msgid "makine bu arada filodan çıkarıldı"
+msgstr "計算機在此期間已從裝置組中移除"
+
+msgid "bağlantı sunucu tarafından kesildi"
+msgstr "伺服器斷開了連線"
+
+msgid "ajan sessiz kaldı"
+msgstr "代理沒有動靜"
+
+msgid "makine filoda değil"
+msgstr "計算機不在裝置組中"
+
+msgid "JPEG değil"
+msgstr "不是 JPEG"
+
+msgid "en az bir --adres gerekli (ajanların sunucuya ulaşacağı ad ya da IP)"
+msgstr "至少需要一個 --adres（代理訪問伺服器所用的名稱或 IP）"
+
+msgid "yönetici adı gerekli"
+msgstr "需要管理員名稱"
+
+msgid "yönetici adı küçük harf/rakam/-/_ olmalı"
+msgstr "管理員名稱只能用小寫字母/數字/-/_"
+
+msgid "etkileşimli terminal gerekli"
+msgstr "需要互動式終端"
+
+msgid "parolalar eşleşmiyor"
+msgstr "兩次密碼不同"
+
+msgid "3 hatalı deneme; yönetici eklenmedi"
+msgstr "3 次錯誤嘗試；未新增管理員"
+
+msgid "ayar.json: {} — önce `kurulum`"
+msgstr "ayar.json：{}——請先 `kurulum`"
+
+msgid "oturum açılmamış"
+msgstr "未登入"
+
+msgid "CSRF doğrulaması başarısız"
+msgstr "CSRF 驗證失敗"
+
+msgid "Sunucu meşgul, birkaç saniye sonra tekrar deneyin."
+msgstr "伺服器繁忙，請幾秒後重試。"
+
+msgid "Kullanıcı adı, parola ya da Bacak Onay kodu hatalı."
+msgstr "使用者名稱、密碼或 Bacak Onay 代碼錯誤。"
+
+msgid "yeni parola en az 12 karakter olmalı"
+msgstr "新密碼至少需要 12 個字元"
+
+msgid "Kullanıcı adı ya da Bacak Onay kodu hatalı."
+msgstr "使用者名稱或 Bacak Onay 代碼錯誤。"
+
+msgid "aralık 0 (kapalı) ya da 10–3600 sn olmalı"
+msgstr "間隔必須為 0（關閉）或 10–3600 秒"
+
+msgid "geçici bir dizinden (/tmp, /dev/shm, /var/tmp) çalışıyor; kötü amaçlı yazılımın tipik yeri"
+msgstr "從臨時目錄（/tmp、/dev/shm、/var/tmp）執行；惡意軟體的典型位置"
+
+msgid "çalışan dosya diskten silinmiş; iz gizleme belirtisi"
+msgstr "正在執行的檔案已從磁碟刪除；掩蓋痕跡的跡象"
+
+msgid "İndirilenler dizininden geliyor"
+msgstr "來自下載資料夾"
+
+msgid "root yetkisiyle çalışıyor"
+msgstr "以 root 許可權執行"
+
+msgid "tüm ağ arayüzlerinde (0.0.0.0/::) dinliyor; ağdaki herkes ulaşabilir"
+msgstr "在所有網路介面（0.0.0.0/::）上監聽；網路中的任何人都可訪問"
+
+msgid "genel internetteki bir adrese gidiyor"
+msgstr "連向公共網際網路上的地址"
+
+msgid "olağan dışı bir uzak porta bağlanıyor"
+msgstr "連線到不常見的遠端埠"
+
+msgid "bu süreç daha önce dış bağlantı kurmamıştı"
+msgstr "此程序以前從未建立外部連線"
+
+msgid "bir kabuğun girdi/çıktısı doğrudan ağ soketine bağlı; ters kabuk belirtisi"
+msgstr "shell 的輸入/輸出直接連到網路套接字；反向 shell 的跡象"
+
+msgid "sürecin girdisi ve çıktısı doğrudan ağ soketine bağlı; uzaktan komut kanalı olabilir"
+msgstr "程序的輸入和輸出直接連到網路套接字；可能是遠端命令通道"
+
+msgid "kabuk ya da betik yorumlayıcısı"
+msgstr "shell 或指令碼直譯器"
+
+msgid "internetten indirilen kod doğrudan kabuğa veriliyor (curl|sh)"
+msgstr "從網際網路下載的代碼直接交給 shell（curl|sh）"
+
+msgid "gizlenmiş (base64/hex) yük çözülüp çalıştırılıyor"
+msgstr "解碼並執行隱藏的（base64/hex）內容"
+
+msgid "/dev/tcp ile ağ bağlantısı; ters kabuk kalıbı"
+msgstr "透過 /dev/tcp 建立網路連線；反向 shell 模式"
+
+msgid "bilinen ters kabuk kalıbı (nc -e, socat exec, dup2+pty)"
+msgstr "已知的反向 shell 模式（nc -e、socat exec、dup2+pty）"
+
+msgid "içerik gizlenmiş/karartılmış"
+msgstr "內容被隱藏/混淆"
+
+msgid "yetki yükseltme denemesi (setuid, sudoers, shadow)"
+msgstr "嘗試提升許可權（setuid、sudoers、shadow）"
+
+msgid "kalıcılık kurmaya çalışıyor (cron, systemd, autostart, ssh anahtarı)"
+msgstr "嘗試長期駐留（cron、systemd、autostart、ssh 金鑰）"
+
+msgid "/etc/ld.so.preload'a dokunuyor; tüm süreçlere kod enjekte edilebilir"
+msgstr "改動 /etc/ld.so.preload；可向所有程序注入代碼"
+
+msgid "LD_PRELOAD ile kitaplık enjeksiyonu"
+msgstr "透過 LD_PRELOAD 注入庫"
+
+msgid "günlük/geçmiş silerek iz gizliyor"
+msgstr "透過刪除日誌/歷史掩蓋痕跡"
+
+msgid "güvenlik denetimlerini kapatmaya çalışıyor"
+msgstr "嘗試關閉安全控制"
+
+msgid "çekirdek modülü yüklüyor"
+msgstr "載入核心模組"
+
+msgid "kripto para madencisi izleri"
+msgstr "加密貨幣挖礦痕跡"
+
+msgid "kurulum paketi/çalıştırılabilir paket"
+msgstr "安裝包/可執行包"
+
+msgid "çalıştırma izni verilmiş"
+msgstr "已賦予執行許可權"
+
+msgid "derlenmiş Linux ikilisi"
+msgstr "已編譯的 Linux 二進位制檔案"
+
+msgid "uzantısı belge/resim gibi görünüyor ama içi çalıştırılabilir"
+msgstr "副檔名像文件/圖片，但內容可執行"
+
+msgid "web tarayıcısı bir kabuk/indirici başlattı"
+msgstr "網頁瀏覽器啟動了 shell/下載程式"
+
+msgid "başka bir süreç tarayıcı profiline (parolalar, çerezler) erişiyor"
+msgstr "另一個程序訪問瀏覽器配置（密碼、Cookie）"
+
+msgid "tarayıcı eklenti dizini değişti"
+msgstr "瀏覽器擴充套件目錄已更改"
+
+msgid "klavye/fare (HID) sınıfı; tuş vuruşu enjekte edebilir (BadUSB)"
+msgstr "鍵盤/滑鼠類（HID）；可注入按鍵（BadUSB）"
+
+msgid "aynı cihaz hem klavye hem depolama gibi davranıyor"
+msgstr "同一裝置既像鍵盤又像儲存裝置"
+
+msgid "yığın depolama cihazı"
+msgstr "大容量儲存裝置"
+
+msgid "yeni ağ adaptörü; trafik başka yoldan çıkabilir"
+msgstr "新的網路介面卡；流量可能走其他路徑"
+
+msgid "Thunderbolt/PCI cihazı; doğrudan bellek erişimi (DMA) yapabilir"
+msgstr "Thunderbolt/PCI 裝置；可直接訪問記憶體（DMA）"
+
+msgid "onaylı cihazlar listesinde değil"
+msgstr "不在已批准裝置列表中"
+
+msgid "politika gereği yetkisiz bırakıldı"
+msgstr "根據策略保持未授權"
+
+msgid "Kargu'nun kendisini hedefliyor"
+msgstr "目標是 Kargu 本身"
+
+msgid "bilinen bir hata ayıklayıcı"
+msgstr "已知的偵錯程式"
+
+msgid "yalnız kendi alt sürecini izliyor"
+msgstr "僅跟蹤自己的子程序"
+
+msgid "başka bir kullanıcının sürecine dokunuyor"
+msgstr "觸碰其他使用者的程序"
+
+msgid "sistem çözümleyicisini atlayarak DNS sorgusu"
+msgstr "繞過系統解析器的 DNS 查詢"
+
+msgid "giden trafik birden arttı"
+msgstr "傳出流量突然增加"
+
+msgid "güvenli bir ayar zayıflatıldı"
+msgstr "某項安全設定被削弱"
+
+msgid "Kargu dosyaları değiştirildi"
+msgstr "Kargu 的檔案被更改"
+
+msgid "izin listesinde"
+msgstr "在允許列表中"
+
+msgid "gösterdiği yol gerçekte çalışan dosya değil; süreç kendi bağlama ad alanında başka bir dosyayı o yola bağlamış (kimlik gizleme)"
+msgstr "顯示的路徑並不是實際執行的檔案；程序在自己的掛載名稱空間中把另一個檔案繫結到了該路徑（隱藏身份）"
+
+msgid "diske yazılmadan bellekten (memfd) çalıştırılıyor; dosyasız kötü amaçlı yazılım tekniği"
+msgstr "從記憶體（memfd）執行而未寫入磁碟；無檔案惡意軟體的手法"
+
+msgid "çekirdek olay kuyruğu taştı; bu sırada oluşan dosya/süreç olayları kaçırılmış olabilir"
+msgstr "核心事件佇列溢位；期間可能漏掉了檔案/程序事件"
+
+msgid "bilinmeyen süreç"
+msgstr "未知程序"
+
+msgid "{}{} yeni bir port dinlemeye açtı: {}"
+msgstr "{}{} 開始監聽新埠：{}"
+
+msgid "{}{} dışarıya bağlandı: {}"
+msgstr "{}{} 連線到外部：{}"
+
+msgid "Olası ters kabuk: {}{} → {}"
+msgstr "可能的反向 shell：{}{} → {}"
+
+msgid "Giden trafik ani yükseldi: {} ({})"
+msgstr "傳出流量驟增：{}（{}）"
+
+msgid "tüm arayüzler"
+msgstr "所有介面"
+
+msgid "{}{} sistem dışı bir DNS sunucusuna soruyor: {}"
+msgstr "{}{} 正在查詢系統之外的 DNS 伺服器：{}"
+
+msgid "Yeni cihaz takıldı: {} ({})"
+msgstr "插入了新裝置：{}（{}）"
+
+msgid "adsız cihaz"
+msgstr "未命名裝置"
+
+msgid "Cihaz çıkarıldı: {}"
+msgstr "裝置已移除：{}"
+
+msgid "Şüpheli çalıştırma: {}{}"
+msgstr "可疑的執行：{}{}"
+
+msgid "Çekirdek modülü yüklendi/yükleniyor: {}"
+msgstr "核心模組已載入/正在載入：{}"
+
+msgid "{} başka bir sürece bağlandı (ptrace): {}"
+msgstr "{} 附加到另一個程序（ptrace）：{}"
+
+msgid "bir süreç"
+msgstr "某個程序"
+
+msgid "Kitaplık enjeksiyonu (LD_PRELOAD): {}{}"
+msgstr "庫注入（LD_PRELOAD）：{}{}"
+
+msgid "Riskli dosya oluştu: {}"
+msgstr "出現有風險的檔案：{}"
+
+msgid "Tarayıcı riski: {}"
+msgstr "瀏覽器風險：{}"
+
+msgid "Çalıştırma engellendi: {}"
+msgstr "已阻止執行：{}"
+
+msgid "Sistem sertliği zayıf: {}"
+msgstr "系統加固薄弱：{}"
+
+msgid "Süreci sonlandır (port kapanır)"
+msgstr "結束程序（埠將關閉）"
+
+msgid "Süreci sonlandır (bağlantı kopar)"
+msgstr "結束程序（連線將斷開）"
+
+msgid "Tanıdık ve beklenen ise izin listesine ekle"
+msgstr "如果認識且在預期之內，請加入允許列表"
+
+msgid "Süreci hemen sonlandır"
+msgstr "立即結束程序"
+
+msgid "Dosyayı karantinaya al"
+msgstr "隔離檔案"
+
+msgid "Dosyayı karantinaya al (çalıştırılamaz hale gelir)"
+msgstr "隔離檔案（將無法執行）"
+
+msgid "Güvendiğiniz bir dosyaysa izin ver"
+msgstr "如果信任該檔案則允許"
+
+msgid "Cihazı tanıyorsanız etkinleştir"
+msgstr "如果認識該裝置則啟用"
+
+msgid "Cihazı devre dışı bırak"
+msgstr "停用裝置"
+
+msgid "Bu cihaza kalıcı olarak güven"
+msgstr "始終信任此裝置"
+
+msgid "Önerilen sertlik profilini uygula (kargu sertlestir)"
+msgstr "應用建議的加固配置（kargu sertlestir）"
+
+msgid "`kargu portlar` ile en çok bağlantısı olan süreci bulun"
+msgstr "用 `kargu portlar` 查詢連線最多的程序"
+
+msgid "`modinfo` ile modülün kaynağını doğrulayın; tanımıyorsanız yeniden başlatın"
+msgstr "用 `modinfo` 核實模組來源；如不認識，請重新啟動"
+
+msgid "Kargu dosyalarını paket sürümüyle karşılaştırın ({})"
+msgstr "將 Kargu 的檔案與軟體套件版本比較（{}）"
+
+msgid "Süreç ağacını ve dosyanın kaynağını inceleyin"
+msgstr "檢查程序樹和檔案來源"
+
+msgid "Yeni dinlenen port saldırı yüzeyini büyütür; beklemediğiniz bir servisse arka kapı olabilir."
+msgstr "新的監聽埠會擴大攻擊面；如果不是預期的服務，可能是後門。"
+
+msgid "Daha önce görülmemiş bir dış bağlantı; veri sızdırma ya da komuta sunucusu olabilir."
+msgstr "從未見過的外部連線；可能是資料洩露或控制伺服器。"
+
+msgid "Ani giden trafik büyük bir veri sızdırmasının belirtisi olabilir."
+msgstr "突然的傳出流量可能是大量資料洩露的跡象。"
+
+msgid "Sistem çözümleyicisini atlayan DNS, DNS tüneli ya da filtre atlatma olabilir."
+msgstr "繞過系統解析器的 DNS 可能是 DNS 隧道或規避過濾。"
+
+msgid "Tanınmayan donanım kötü amaçlı (BadUSB, ağ adaptörü) olabilir."
+msgstr "不認識的硬體可能是惡意的（BadUSB、網路介面卡）。"
+
+msgid "Bilgi amaçlı."
+msgstr "僅供參考。"
+
+msgid "Çekirdek modülleri tam yetkiyle çalışır; rootkit'ler bu yolla yüklenir."
+msgstr "核心模組以完全許可權執行；rootkit 就是這樣載入的。"
+
+msgid "ptrace ile başka sürecin belleği okunup kod enjekte edilebilir."
+msgstr "透過 ptrace 可以讀取其他程序的記憶體並注入代碼。"
+
+msgid "LD_PRELOAD ile programlara gizlice kod yüklenebilir."
+msgstr "透過 LD_PRELOAD 可以悄悄向程式載入代碼。"
+
+msgid "Önerilen çekirdek güvenlik ayarlarından sapma istismarı kolaylaştırır."
+msgstr "偏離建議的核心安全設定會使攻擊更容易。"
+
+msgid "Kargu'nun kendi durum bildirimi."
+msgstr "Kargu 自身的狀態通知。"
+
+msgid "Bu davranış bilinen saldırı tekniklerine benziyor."
+msgstr "此行為與已知的攻擊手法相似。"
+
+msgid "çekirdek adreslerini gizler (KASLR atlatmayı zorlaştırır)"
+msgstr "隱藏核心地址（增加繞過 KASLR 的難度）"
+
+msgid "dmesg'i yalnız root okur"
+msgstr "只有 root 可以讀取 dmesg"
+
+msgid "ayrıcalıksız eBPF kapalı (çok sayıda çekirdek açığının giriş yolu)"
+msgstr "關閉非特權 eBPF（許多核心漏洞的入口）"
+
+msgid "BPF JIT sertleştirme (JIT spraying)"
+msgstr "BPF JIT 加固（JIT spraying）"
+
+msgid "süreçler yalnız kendi çocuklarını ptrace edebilir"
+msgstr "程序只能對自己的子程序使用 ptrace"
+
+msgid "perf olaylarını ayrıcalıksızlara kapatır"
+msgstr "對非特權使用者關閉 perf 事件"
+
+msgid "çalışırken başka çekirdek yüklenemez (yeniden başlatana dek geri alınamaz)"
+msgstr "執行時無法載入其他核心（重新啟動前不可撤消）"
+
+msgid "tty hat disiplini modüllerinin otomatik yüklenmesini kapatır"
+msgstr "關閉 tty 線路規程模組的自動載入"
+
+msgid "yapışkan dizinlerde sembolik bağ saldırılarına karşı"
+msgstr "防範粘滯目錄中的符號連結攻擊"
+
+msgid "sabit bağ saldırılarına karşı"
+msgstr "防範硬連結攻擊"
+
+msgid "/tmp FIFO saldırılarına karşı"
+msgstr "防範 /tmp 中的 FIFO 攻擊"
+
+msgid "/tmp dosya ele geçirme saldırılarına karşı"
+msgstr "防範 /tmp 中的檔案劫持"
+
+msgid "setuid programlar bellek dökümü bırakmaz"
+msgstr "setuid 程式不留下記憶體轉儲"
+
+msgid "SYN taşkınına karşı"
+msgstr "防範 SYN 洪泛"
+
+msgid "sahte kaynak adresli paketleri düşürür"
+msgstr "丟棄源地址偽造的資料包"
+
+msgid "ICMP yönlendirmeleriyle trafik saptırmaya karşı"
+msgstr "防範透過 ICMP 重定向劫持流量"
+
+msgid "ICMP yönlendirmeleri (yeni arayüzler)"
+msgstr "ICMP 重定向（新介面）"
+
+msgid "IPv6 ICMP yönlendirmeleri"
+msgstr "IPv6 ICMP 重定向"
+
+msgid "yönlendirici değilse ICMP yönlendirmesi göndermez"
+msgstr "不是路由器時不傳送 ICMP 重定向"
+
+msgid "kaynak yönlendirmeli paketleri reddeder"
+msgstr "拒絕源路由資料包"
+
+msgid "smurf saldırılarına karşı"
+msgstr "防範 smurf 攻擊"
+
+msgid "olanaksız adresli paketleri günlüğe yazar"
+msgstr "記錄地址不可能存在的資料包"
+
+msgid "{} sertlik ayarı önerilenin altında"
+msgstr "{} 項加固設定低於建議值"
+
+msgid "Çekirdek modülü yüklendi: {}"
+msgstr "已載入核心模組：{}"
+
+msgid "Kargu dosyası değişti: {}"
+msgstr "Kargu 檔案已變更：{}"
+
+msgid "Süreç izleme başlatılamadı: {}"
+msgstr "無法啟動行程監視：{}"
+
+msgid "Süreç olayları taştı; çalışan süreçler yeniden taranıyor"
+msgstr "行程事件溢位；正在重新掃描執行中的行程"
+
+msgid "dinamik bağlayıcıyla"
+msgstr "透過動態連結器"
+
+msgid "{} — {} çalıştırma durduruldu"
+msgstr "{} — 已停止執行 {}"
+
+msgid "{} çalıştırıldı"
+msgstr "已執行 {}"
+
+msgid "{} (dönemsel taramada bulundu)"
+msgstr "{}（定期掃描時發現）"
+
+msgid "izleme sınırına ulaşıldı"
+msgstr "已達監視上限"
+
+msgid "çekirdek inotify sınırı (fs.inotify.max_user_watches) doldu"
+msgstr "核心 inotify 上限（fs.inotify.max_user_watches）已滿"
+
+msgid "Bazı dizinler izlenemiyor: {}"
+msgstr "部分資料夾無法監視：{}"
+
+msgid "Dosya izleme başlatılamadı"
+msgstr "無法啟動檔案監視"
+
+msgid "Dosya olayları taştı; izlenen dizinler yeniden taranıyor"
+msgstr "檔案事件溢位；正在重新掃描受監視的資料夾"
+
+msgid "İzlenen dizin kayboldu: {} (yeniden oluşursa izlenir)"
+msgstr "受監視的資料夾消失：{}（重新建立後將繼續監視）"
+
+msgid "/etc/ld.so.preload değişti"
+msgstr "/etc/ld.so.preload 已變更"
+
+msgid "tarayıcı"
+msgstr "瀏覽器"
+
+msgid "{} eklentisi {}: {}"
+msgstr "{} 擴充功能 {}：{}"
+
+msgid "{} oluştu"
+msgstr "已建立 {}"
+
+msgid "adsız USB cihazı"
+msgstr "未命名 USB 裝置"
+
+msgid "ses"
+msgstr "音訊"
+
+msgid "iletişim (CDC)"
+msgstr "通訊 (CDC)"
+
+msgid "HID (klavye/fare)"
+msgstr "HID（鍵盤/滑鼠）"
+
+msgid "görüntü"
+msgstr "影像"
+
+msgid "yazıcı"
+msgstr "印表機"
+
+msgid "yığın depolama"
+msgstr "大量儲存裝置"
+
+msgid "akıllı kart"
+msgstr "智慧卡"
+
+msgid "kablosuz denetleyici"
+msgstr "無線控制器"
+
+msgid "çok amaçlı"
+msgstr "多用途"
+
+msgid "uygulamaya özel"
+msgstr "應用程式專用"
+
+msgid "üreticiye özel"
+msgstr "廠商專用"
+
+msgid "diğer"
+msgstr "其他"
+
+msgid "Cihaz izleme başlatılamadı: {}"
+msgstr "無法啟動裝置監視：{}"
+
+msgid "{} (Kargu başlamadan önce takılmış)"
+msgstr "{}（在 Kargu 啟動前已插入）"
+
+msgid "USB cihazı"
+msgstr "USB 裝置"
+
+msgid "Yeni ağ arayüzü: {}"
+msgstr "新網路介面：{}"
+
+msgid "ağ arayüzü {}"
+msgstr "網路介面 {}"
+
+msgid "Yeni {} cihazı"
+msgstr "新裝置：{}"
+
+msgid "{} takıldı"
+msgstr "已插入 {}"
+
+msgid "ilk açılışta takılı: {}"
+msgstr "首次啟動時已插入：{}"
+
+msgid "engelle politikasına geçerken takılı: {}"
+msgstr "切換到封鎖原則時已插入：{}"
+
+msgid "{} {} portunu dinlemeye açtı"
+msgstr "{} 開始監聽連接埠 {}"
+
+msgid "{} girdi/çıktısı {} adresine bağlı"
+msgstr "{} 的輸入/輸出連接到 {}"
+
+msgid "{} doğrudan {} DNS sunucusuna soruyor"
+msgstr "{} 直接查詢 DNS 伺服器 {}"
+
+msgid "Giden trafik {} (ortalama {})"
+msgstr "傳出流量 {}（平均 {}）"
+
+msgid "Çalıştırma denetimi başlatılamadı (engelle politikası etkisiz): {}"
+msgstr "無法啟動執行控制（封鎖原則無效）：{}"
+
+msgid "Çalıştırma denetimi hiçbir dosya sistemine kurulamadı"
+msgstr "無法在任何檔案系統上設定執行控制"
+
+msgid "Çalıştırma denetimi {} dosya sisteminde etkin ({} süperblok, {} bağlama işareti)"
+msgstr "執行控制已在 {} 個檔案系統上生效（{} 個超級區塊，{} 個掛載標記）"
+
+msgid "Çalıştırma denetimi şu yerlerde yalnız Kargu'nun kendi bağlama ad alanında etkili olabilir: {}"
+msgstr "在以下位置，執行控制可能僅在 Kargu 自己的掛載命名空間內有效：{}"
+
+msgid "{} çalıştırılması engellendi"
+msgstr "已封鎖執行 {}"
+
+msgid "izin listesine eklendi: {}"
+msgstr "已加入允許清單：{}"
+
+msgid "sysctl uygulamak için: sudo kargu sertlestir"
+msgstr "套用 sysctl：sudo kargu sertlestir"
+
+msgid "'incele' elle yapılır"
+msgstr "'incele' 需手動進行"
+
+msgid "başlangıç sayı olmalı"
+msgstr "起始值必須是數字"
+
+msgid "pid sayı olmalı"
+msgstr "pid 必須是數字"
+
+msgid "bu süreç sonlandırılamaz"
+msgstr "無法結束此行程"
+
+msgid "süreç yok"
+msgstr "行程不存在"
+
+msgid "süreç değişmiş: PID artık başka bir sürece ait; sonlandırılmadı"
+msgstr "行程已改變：該 PID 現屬於另一個行程；未結束"
+
+msgid "systemd sonlandırılamaz"
+msgstr "無法結束 systemd"
+
+msgid "{} (PID {}) sonlandırıldı"
+msgstr "已結束 {} (PID {})"
+
+msgid "{} (PID {}) zorla sonlandırıldı (SIGKILL)"
+msgstr "已強制結束 {} (PID {}) (SIGKILL)"
+
+msgid "geçersiz USB veri yolu kimliği"
+msgstr "USB 匯流排識別碼無效"
+
+msgid "bu portta USB cihazı yok"
+msgstr "此連接埠沒有 USB 裝置"
+
+msgid "{} portundaki cihaz değişmiş ({}, {}); olaydaki cihaz değil, işlem yapılmadı"
+msgstr "連接埠 {} 的裝置已改變（{}，{}）；不是事件中的裝置，未執行動作"
+
+msgid "etkinleştirildi"
+msgstr "已啟用"
+
+msgid "devre dışı bırakıldı"
+msgstr "已停用"
+
+msgid "yalnız /tmp, /var/tmp, /dev/shm, /run/user, /run/lock ve /home altındaki dosyalar karantinaya alınır (mutlak, '..' içermeyen yol)"
+msgstr "僅隔離 /tmp、/var/tmp、/dev/shm、/run/user、/run/lock 和 /home 下的檔案（不含 '..' 的絕對路徑）"
+
+msgid "dosyanın birden çok sabit bağı var; elle inceleyin"
+msgstr "此檔案有多個硬連結；請手動檢查"
+
+msgid "dosya işlem sırasında değişti; karantina iptal edildi"
+msgstr "檔案在操作期間變更；已取消隔離"
+
+msgid "{} silinemedi: {}"
+msgstr "無法刪除 {}：{}"
+
+msgid "yetki yok: '{}' grubuna katılın"
+msgstr "沒有權限：請加入 '{}' 群組"
+
+msgid "geçersiz JSON"
+msgstr "JSON 無效"
+
+msgid "#{} son {} olay arasında yok"
+msgstr "#{} 不在最近 {} 個事件中"
+
+msgid "bu işlem için root ya da '{}' grubu gerekli"
+msgstr "此操作需要 root 或 '{}' 群組"
+
+msgid "{} ayar uygulandı, /etc/sysctl.d/99-kargu.conf yazıldı"
+msgstr "已套用 {} 項設定，已寫入 /etc/sysctl.d/99-kargu.conf"
+
+msgid "YZ kapalı (yz_etkin = hayir)"
+msgstr "AI 已關閉 (yz_etkin = hayir)"
+
+msgid "#{} bulunamadı"
+msgstr "找不到 #{}"
+
+msgid "#{} YZ'ye soruldu; yanıt olay akışında güncelleme olarak gelir"
+msgstr "已就 #{} 詢問 AI；答覆將以更新形式出現在事件流中"
+
+msgid "analiz hattı hazır değil"
+msgstr "分析管線尚未就緒"
+
+msgid "{} = {} kaydedildi; Kargu yeniden başlıyor"
+msgstr "已儲存 {} = {}；Kargu 正在重新啟動"
+
+msgid "uzak_abone yalnız root (Uzak Yönetim ajanı) içindir"
+msgstr "uzak_abone 僅供 root（遠端管理代理程式）使用"
+
+msgid "Kargu bağımsız çalışıyor (calisma_kipi = bagimsiz); olaylar makineden çıkmaz"
+msgstr "Kargu 獨立執行 (calisma_kipi = bagimsiz)；事件不會離開本機"
+
+msgid "merkeze olay akışı başladı"
+msgstr "已開始向中心傳送事件流"
+
+msgid "olay akışı başladı"
+msgstr "事件流已開始"
+
+msgid "eylem için root ya da '{}' grubu gerekli"
+msgstr "此動作需要 root 或 '{}' 群組"
+
+msgid "bilinmeyen eylem"
+msgstr "未知動作"
+
+msgid "Kargu bağımsız çalışıyor; sunucu eylem isteyemez"
+msgstr "Kargu 獨立執行；伺服器無法要求動作"
+
+msgid "bu makinenin yerel ayarı (uzak_eylem = {}) sunucunun '{}' istemesine izin vermiyor"
+msgstr "本機的本地設定 (uzak_eylem = {}) 不允許伺服器要求 '{}'"
+
+msgid "'{}' grubundasınız ama soket erişimi reddedildi; soket izinlerini denetleyin."
+msgstr "您在 '{}' 群組中，但通訊端存取遭拒；請檢查通訊端權限。"
+
+msgid "'{}' grubuna eklendiniz ama bu oturum eklemeden önce açıldı. Oturumu kapatıp yeniden açın."
+msgstr "您已被加入 '{}' 群組，但此工作階段在此之前開啟。請登出後重新登入。"
+
+msgid "'{}' grubunda değilsiniz: sudo gpasswd -a {} {}, ardından oturumu kapatıp açın."
+msgstr "您不在 '{}' 群組中：sudo gpasswd -a {} {}，然後登出並重新登入。"
+
+msgid "erişim reddedildi — {}"
+msgstr "存取遭拒 — {}"
+
+msgid "{}: {} — kargud çalışmıyor olabilir (sudo systemctl status kargud)"
+msgstr "{}：{} — kargud 可能未執行 (sudo systemctl status kargud)"
+
+msgid "yanıt: {}"
+msgstr "回應：{}"
+
+msgid "izin listesinde yok: {} {}"
+msgstr "不在允許清單中：{} {}"
+
+msgid "izin listesinden çıkarıldı: {} {}"
+msgstr "已從允許清單移除：{} {}"
+
+msgid "geçersiz ad"
+msgstr "名稱無效"
+
+msgid "kaynak yolu kaydı yok"
+msgstr "沒有來源路徑記錄"
+
+msgid "kaynak yolu izinli alanda değil"
+msgstr "來源路徑不在允許的區域內"
+
+msgid "{} zaten var; önce onu taşıyın"
+msgstr "{} 已存在；請先移走它"
+
+msgid "geri yüklendi (çalıştırma izni kaldırıldı): {}"
+msgstr "已還原（已移除執行權限）：{}"
+
+msgid "kalıcı olarak silindi: {}"
+msgstr "已永久刪除：{}"
+
+msgid "'{}' panelden değiştirilemez"
+msgstr "無法從面板變更 '{}'"
+
+msgid "geçersiz değer"
+msgstr "值無效"
+
+msgid "KURULU"
+msgstr "已建立"
+
+msgid "SYN_GÖNDERİLDİ"
+msgstr "SYN_已送出"
+
+msgid "DİNLİYOR"
+msgstr "監聽中"
+
+msgid "AÇIK"
+msgstr "開啟"
+
+msgid "BAĞLI"
+msgstr "已繫結"
+
+msgid "DİĞER"
+msgstr "其他"
+
+msgid "devre açık (YZ geçici olarak atlanıyor)"
+msgstr "斷路器已開啟（暫時略過 AI）"
+
+msgid "bağlanılamadı: {}"
+msgstr "無法連線：{}"
+
+msgid "zaman aşımı"
+msgstr "逾時"
+
+msgid "geçersiz yanıt: {}"
+msgstr "回應無效：{}"
+
+msgid "adres çözülemedi"
+msgstr "無法解析位址"
+
+msgid "{} adresindeki dinleyici beklenen YZ servisine ait değil (sahip uid {})"
+msgstr "{} 上的服務不是預期的 AI 服務（擁有者 uid {}）"
+
+msgid "yanıt çok büyük"
+msgstr "回應過大"
+
+msgid "HTTP başlığı eksik"
+msgstr "缺少 HTTP 標頭"
+
+msgid "durum satırı"
+msgstr "狀態列"
+
+msgid "içerik JSON değil: {}"
+msgstr "內容不是 JSON：{}"
+
+msgid "{} (YZ notu, daha düşük risk gördü: {})"
+msgstr "{}（AI 備註，認為風險較低：{}）"
+
+msgid "bilgi"
+msgstr "資訊"
+
+msgid "orta"
+msgstr "中"
+
+msgid "kritik"
+msgstr "嚴重"
+
+msgid "AĞIR TEKME"
+msgstr "重踢"
+
+msgid "HIZLI YUMRUK"
+msgstr "快拳"
+
+msgid "HAFİF VURUŞ"
+msgstr "輕擊"
+
+msgid "ENERJİ DALGASI"
+msgstr "能量波"
+
+msgid "1. OYUNCU"
+msgstr "玩家 1"
+
+msgid "2. OYUNCU"
+msgstr "玩家 2"
+
+msgid "Birinci oyuncu turu aldı"
+msgstr "玩家一贏得本回合"
+
+msgid "İkinci oyuncu turu aldı"
+msgstr "玩家二贏得本回合"
+
+msgid "Berabere!"
+msgstr "平手！"
+
+msgid "BLOK!"
+msgstr "格擋！"
+
+msgid "Blok!"
+msgstr "格擋！"
+
+msgid "SERSEMLEDİ!"
+msgstr "暈眩！"
+
+msgid "ENERJİ DALGASI!"
+msgstr "能量波！"
+
+msgid "Enerji dalgası!"
+msgstr "能量波！"
+
+msgid "Dövüş!"
+msgstr "開戰！"
+
+msgid "Birinci oyuncu kazandı!"
+msgstr "玩家一獲勝！"
+
+msgid "İkinci oyuncu kazandı!"
+msgstr "玩家二獲勝！"
+
+msgid "SÜRE DOLDU — SIRADAKİ SORU"
+msgstr "時間到 — 下一題"
+
+msgid "BLOKLANDI  -{}"
+msgstr "已格擋  -{}"
+
+msgid "SÜRE BİTTİ!"
+msgstr "時間到！"
+
+msgid "Süre bitti!"
+msgstr "時間到！"
+
+msgid "Çok çalışmalısın!"
+msgstr "還要多練習！"
+
+msgid "TEBRİKLER!"
+msgstr "恭喜！"
+
+msgid "Daha çok çalışmalısın!"
+msgstr "還要多多練習！"
+
+msgid "Çarpım Dövüşü"
+msgstr "乘法對決"
+
+msgid "Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri"
+msgstr "自由軟體：GNU GPL 3.0 或更新版本"
+
+msgid "KAPAT"
+msgstr "關閉"
+
+msgid "KOLAY"
+msgstr "簡單"
+
+msgid "ORTA"
+msgstr "中等"
+
+msgid "USTA"
+msgstr "大師"
+
+msgid "1'den 5'e çarpımlar"
+msgstr "1 到 5 的乘法"
+
+msgid "6, 7, 8 ve 9'un çarpımları"
+msgstr "6、7、8、9 的乘法"
+
+msgid "Karışık: tüm tablo"
+msgstr "混合：整張乘法表"
+
+msgid "Kalın yazı tipi bulunamadı (fonts-dejavu-core paketi kurulu olmalı)"
+msgstr "找不到粗體字型（需要安裝 fonts-dejavu-core 套件）"
+
+msgid "Birinci tur"
+msgstr "第一回合"
+
+msgid "İkinci tur"
+msgstr "第二回合"
+
+msgid "Üçüncü tur"
+msgstr "第三回合"
+
+msgid "Dördüncü tur"
+msgstr "第四回合"
+
+msgid "Beşinci tur"
+msgstr "第五回合"
+
+msgid "Son tur"
+msgstr "最後一回合"
+
+msgid "Aferin!"
+msgstr "做得好！"
+
+msgid "Bravo!"
+msgstr "太棒了！"
+
+msgid "Harika!"
+msgstr "真精彩！"
+
+msgid "Süpersin!"
+msgstr "你真厲害！"
+
+msgid "Çok güzel!"
+msgstr "非常好！"
+
+msgid "Tebrikler!"
+msgstr "恭喜！"
+
+msgid "Şimşek gibi!"
+msgstr "快如閃電！"
+
+msgid "Çok hızlısın!"
+msgstr "你真快！"
+
+msgid "Müthiş refleks!"
+msgstr "反應神速！"
+
+msgid "İşte böyle!"
+msgstr "就是這樣！"
+
+msgid "Gördün mü, yapabilirsin!"
+msgstr "看，你做得到！"
+
+msgid "Durdurulamıyorsun!"
+msgstr "勢不可擋！"
+
+msgid "Seri devam ediyor!"
+msgstr "連勝繼續！"
+
+msgid "Süper güç hazır!"
+msgstr "超能力就緒！"
+
+msgid "SÜPER GÜÇ HAZIR!"
+msgstr "超能力就緒！"
+
+msgid "İŞTE BÖYLE!"
+msgstr "就是這樣！"
+
+msgid "YAPABİLİRSİN!"
+msgstr "你可以的！"
+
+msgid "DURDURULAMAZ!"
+msgstr "勢不可擋！"
+
+msgid "SERİ DEVAM!"
+msgstr "連勝繼續！"
+
+msgid "ŞİMŞEK GİBİ!"
+msgstr "快如閃電！"
+
+msgid "ÇOK HIZLISIN!"
+msgstr "你真快！"
+
+msgid "MÜTHİŞ REFLEKS!"
+msgstr "反應神速！"
+
+msgid "AFERİN!"
+msgstr "做得好！"
+
+msgid "BRAVO!"
+msgstr "太棒了！"
+
+msgid "HARİKA!"
+msgstr "真精彩！"
+
+msgid "SÜPERSİN!"
+msgstr "你真厲害！"
+
+msgid "ÇOK GÜZEL!"
+msgstr "非常好！"
+
+msgid "SES: AÇIK"
+msgstr "聲音：開"
+
+msgid "SES: KAPALI"
+msgstr "聲音：關"
+
+msgid "DÖVÜŞ!"
+msgstr "開戰！"
+
+msgid "ÇARPIM DÖVÜŞÜ"
+msgstr "乘法對決"
+
+msgid "Çarpım tablosu ile iki kişilik dövüş — dokun ve başla!"
+msgstr "雙人乘法表對戰 — 點一下開始！"
+
+msgid "ÇIKIŞ"
+msgstr "離開"
+
+msgid "Sol yarı 1. oyuncunun, sağ yarı 2. oyuncunun.  Doğru cevaba ilk dokunan saldırır!"
+msgstr "左半邊是玩家 1，右半邊是玩家 2。  先點中正確答案的人發動攻擊！"
+
+msgid "1,5 sn altı: AĞIR TEKME  •  1,5–3 sn: HIZLI YUMRUK  •  Rakip 0,5 sn içinde bilirse: BLOK!"
+msgstr "1.5 秒內：重踢  •  1.5–3 秒：快拳  •  對手 0.5 秒內答對：格擋！"
+
+msgid "Yanlış cevap: 1,5 sn sersemleme   •   Üst üste 3 doğru: ÖZEL SALDIRI   •   2 turu alan kazanır"
+msgstr "答錯：暈眩 1.5 秒   •   連續答對 3 題：特殊攻擊   •   先贏 2 回合者獲勝"
+
+msgid "SÜPER"
+msgstr "超級"
+
+msgid "TUR {}"
+msgstr "第 {} 回合"
+
+msgid "TEKRAR"
+msgstr "再來"
+
+msgid "EMİN MİSİN?"
+msgstr "確定嗎？"
+
+msgid "MENÜ"
+msgstr "選單"
+
+msgid "ÇABUK! BLOK İÇİN CEVAPLA"
+msgstr "快！答對即可格擋"
+
+msgid "SERSEMLEDİN!"
+msgstr "你被擊暈了！"
+
+msgid "DOĞRU!"
+msgstr "正確！"
+
+msgid "ÖZEL"
+msgstr "特殊"
+
+msgid "SALDIRI"
+msgstr "攻擊"
+
+msgid "SON TUR"
+msgstr "最後回合"
+
+msgid "TUR BİTTİ!"
+msgstr "回合結束！"
+
+msgid "{} TURU ALDI"
+msgstr "{} 贏得回合"
+
+msgid "BERABERE!"
+msgstr "平手！"
+
+msgid "{} KAZANDI!"
+msgstr "{} 獲勝！"
+
+msgid "Mod: {} ({})"
+msgstr "模式：{}（{}）"
+
+msgid "Doğru: {}"
+msgstr "正確：{}"
+
+msgid "Yanlış: {}"
+msgstr "錯誤：{}"
+
+msgid "Başarı: %{}"
+msgstr "正確率：{}%"
+
+msgid "En uzun seri: {}"
+msgstr "最長連對：{}"
+
+msgid "En hızlı: {} sn"
+msgstr "最快：{} 秒"
+
+msgid "En hızlı: —"
+msgstr "最快：—"
+
+msgid "Hiç cevap vermedin!"
+msgstr "你一題都沒答！"
+
+msgid "Hiç yanlış yok!"
+msgstr "一題都沒錯！"
+
+msgid "Tekrar çalış:"
+msgstr "再練練："
+
+msgid "TEKRAR OYNA"
+msgstr "再玩一次"
+
+msgid "ANA MENÜ"
+msgstr "主選單"
+
+msgid "Çarpım Tablosu Oyunu"
+msgstr "乘法表遊戲"
+
+msgid "İki kişilik, dokunmatik tahta için çarpım tablosu dövüş oyunu"
+msgstr "適用於觸控白板的雙人乘法表對戰遊戲"
+
+msgid "Hazır!"
+msgstr "準備！"
+
+msgid "Birinci oyuncu vurdu!"
+msgstr "玩家一命中！"
+
+msgid "İkinci oyuncu vurdu!"
+msgstr "玩家二命中！"
+
+msgid "Gelme açısı, yansıma açısına eşit!"
+msgstr "入射角等於反射角！"
+
+msgid "Maç sayısı!"
+msgstr "賽點！"
+
+msgid "Başla!"
+msgstr "開始！"
+
+msgid "Son on saniye!"
+msgstr "最後十秒！"
+
+msgid "Lazer Düellosu"
+msgstr "雷射對決"
+
+msgid "Temel açılar"
+msgstr "基本角度"
+
+msgid "Dar ve geniş açılar"
+msgstr "銳角和鈍角"
+
+msgid "Serbest açı ve normal"
+msgstr "任意角與法線"
+
+msgid "Aynalar 15°'lik adımlarla"
+msgstr "鏡子每次轉 15°；"
+
+msgid "döner; tek yansıma"
+msgstr "一次反射"
+
+msgid "5°'lik adımlar; engellerin"
+msgstr "每次 5°；繞過障礙"
+
+msgid "ardından 2 yansıma"
+msgstr "需 2 次反射"
+
+msgid "1° hassasiyet, hareketli"
+msgstr "1° 精度，移動"
+
+msgid "engeller, yüzey normali"
+msgstr "障礙，鏡面法線"
+
+msgid "Lazer Yansıtma Düellosu"
+msgstr "雷射反射對決"
+
+msgid "Tam isabet!"
+msgstr "正中目標！"
+
+msgid "Harika açı!"
+msgstr "角度漂亮！"
+
+msgid "Mükemmel yansıma!"
+msgstr "完美反射！"
+
+msgid "Süper vuruş!"
+msgstr "超級一擊！"
+
+msgid "Işık ustası!"
+msgstr "光之大師！"
+
+msgid "MÜKEMMEL YANSIMA!"
+msgstr "完美反射！"
+
+msgid "IŞIK USTASI!"
+msgstr "光之大師！"
+
+msgid "TAM İSABET!"
+msgstr "正中目標！"
+
+msgid "HARİKA AÇI!"
+msgstr "角度漂亮！"
+
+msgid "SÜPER VURUŞ!"
+msgstr "超級一擊！"
+
+msgid "HEDEF"
+msgstr "目標"
+
+msgid "TUR {} · {} · Işını karşı kristalde yarım saniye tut"
+msgstr "第 {} 回合 · {} · 讓光線在對面水晶上停留半秒"
+
+msgid "AÇILAR: HEP AÇIK"
+msgstr "角度：一律顯示"
+
+msgid "AÇILAR: AÇIK"
+msgstr "角度：開"
+
+msgid "AÇILAR: KAPALI"
+msgstr "角度：關"
+
+msgid "Önerilen: {} yansıma"
+msgstr "建議：{} 次反射"
+
+msgid "Önerilen: mavi {}, turuncu {} yansıma"
+msgstr "建議：藍方 {} 次，橙方 {} 次反射"
+
+msgid "{} VURDU!"
+msgstr "{} 命中！"
+
+msgid "{} yansıma · {} sn"
+msgstr "{} 次反射 · {} 秒"
+
+msgid "{}. ayna: gelme {}° = yansıma {}°"
+msgstr "鏡子 {}：入射 {}° = 反射 {}°"
+
+msgid "Gelme açısı = Yansıma açısı"
+msgstr "入射角 = 反射角"
+
+msgid "LAZER YANSITMA DÜELLOSU"
+msgstr "雷射反射對決"
+
+msgid "Aynanı döndür, ışınını karşıdaki kristale yansıt!"
+msgstr "轉動鏡子，把光線反射到對面的水晶！"
+
+msgid "Sol yarı 1. oyuncu (mavi), sağ yarı 2. oyuncu (turuncu) · 5 isabet ya da 2 dakika"
+msgstr "左側玩家 1（藍），右側玩家 2（橙）· 命中 5 次或 2 分鐘"
+
+msgid "Aynayı halkasından tut ve parmağını çevirerek döndür. İki oyuncu aynı anda oynar."
+msgstr "抓住鏡子的圓環用手指轉動。兩人同時進行。"
+
+msgid "Açı yardımı düğmesi yüzey normalini ve gelme/yansıma açılarını gösterir."
+msgstr "角度輔助按鈕顯示法線、入射角和反射角。"
+
+msgid "Mod: {} ({})  ·  Skor {} – {}"
+msgstr "模式：{}（{}）  ·  比分 {} – {}"
+
+msgid "İsabet: {}"
+msgstr "命中：{}"
+
+msgid "Toplam yansıma: {}"
+msgstr "反射總數：{}"
+
+msgid "İsabet başına yansıma: {}"
+msgstr "每次命中的反射數：{}"
+
+msgid "En hızlı isabet: {} sn"
+msgstr "最快命中：{} 秒"
+
+msgid "En hızlı isabet: —"
+msgstr "最快命中：—"
+
+msgid "İki kişilik, dokunmatik tahta için ayna, yansıma ve açı oyunu"
+msgstr "適用於觸控白板的雙人鏡面反射與角度遊戲"
+
+msgid "Üç"
+msgstr "三"
+
+msgid "KİRİŞ KISA KALDI!"
+msgstr "橫梁太短！"
+
+msgid "Kiriş kısa kaldı!"
+msgstr "橫梁太短！"
+
+msgid "KİRİŞ ÇOK UZUN!"
+msgstr "橫梁太長！"
+
+msgid "Kiriş çok uzun!"
+msgstr "橫梁太長！"
+
+msgid "İki"
+msgstr "二"
+
+msgid "Bir"
+msgstr "一"
+
+msgid "Son uçurum!"
+msgstr "最後一道峽谷！"
+
+msgid "Pisagor Köprüsü"
+msgstr "畢達哥拉斯之橋"
+
+msgid "Özel üçgenler"
+msgstr "特殊三角形"
+
+msgid "Büyük üçlüler, ters soru"
+msgstr "大畢氏三元數，逆向題"
+
+msgid "Köklü ifadeler"
+msgstr "含根號的式子"
+
+msgid "hipotenüsü bul"
+msgstr "求斜邊"
+
+msgid "8-15-17, 7-24-25; bazen"
+msgstr "8-15-17、7-24-25；有時"
+
+msgid "eksik dik kenarı bul"
+msgstr "求缺少的直角邊"
+
+msgid "√13 gibi kök sonuçlar"
+msgstr "√13 這樣的結果"
+
+msgid "ve ters sorular"
+msgstr "以及逆向題"
+
+msgid "Süre {}"
+msgstr "時間 {}"
+
+msgid "KOMBO ×{}"
+msgstr "連擊 ×{}"
+
+msgid "Uçurum {}/{}"
+msgstr "峽谷 {}/{}"
+
+msgid "KARE"
+msgstr "正方形"
+
+msgid "ALANLARI"
+msgstr "面積"
+
+msgid "KAPALI"
+msgstr "關"
+
+msgid "EMİN"
+msgstr "你"
+
+msgid "MİSİN?"
+msgstr "確定嗎？"
+
+msgid "Hazır ol!"
+msgstr "準備好！"
+
+msgid "Mod: {} ({})  ·  {} uçurum"
+msgstr "模式：{}（{}）  ·  {} 道峽谷"
+
+msgid "Süre: {}"
+msgstr "用時：{}"
+
+msgid "Geçilen: {}/{} uçurum"
+msgstr "已越過：{}/{} 道峽谷"
+
+msgid "Doğru kiriş: {}"
+msgstr "正確橫梁：{}"
+
+msgid "Yanlış kiriş: {}"
+msgstr "錯誤橫梁：{}"
+
+msgid "Hiç kiriş seçmedin!"
+msgstr "你沒有選過橫梁！"
+
+msgid "Tekrar çalış (verilenler → kiriş):"
+msgstr "再練練（已知 → 橫梁）："
+
+msgid "PARKUR: {} UÇURUM"
+msgstr "賽道：{} 道峽谷"
+
+msgid "PİSAGOR KÖPRÜSÜ"
+msgstr "畢達哥拉斯之橋"
+
+msgid "Doğru kirişi seç, köprünü kur, karşıya ilk sen geç!"
+msgstr "選對橫梁，搭好橋，搶先到達對岸！"
+
+msgid "Sol yarı 1. oyuncu (mavi), sağ yarı 2. oyuncu (turuncu). Kirişe dokun ya da uçuruma sürükle."
+msgstr "左側玩家 1（藍），右側玩家 2（橙）。點一下橫梁，或把它拖到峽谷。"
+
+msgid "Kısa ya da uzun kiriş 1,5 saniye kaybettirir; iki hızlı doğru üst üste TURBO açar."
+msgstr "橫梁過短或過長損失 1.5 秒；連續兩次快速答對開啟渦輪加速。"
+
+msgid "Pisagor yarışı"
+msgstr "畢達哥拉斯競賽"
+
+msgid "İki kişilik, dokunmatik tahta için dik üçgen ve Pisagor bağıntısı yarışı"
+msgstr "適用於觸控白板的雙人直角三角形與畢氏定理競賽"
+
+msgid "Hiç servis yapmadın!"
+msgstr "你一次都沒上菜！"
+
+msgid "Daha dikkatli olmalısın!"
+msgstr "要更仔細！"
+
+msgid "Hiç yanlış yok, daha hızlı olmalısın!"
+msgstr "沒有錯誤，但要更快！"
+
+msgid "Daha hızlı ve daha dikkatli olmalısın!"
+msgstr "要更快也更仔細！"
+
+msgid "{}'lik dilim kilitli!"
+msgstr "{} 等分已鎖定！"
+
+msgid "Denk bir kesirle hazırla."
+msgstr "用等值分數來做。"
+
+msgid "{} → {} dilime sığmaz"
+msgstr "{} → 無法放進 {} 塊"
+
+msgid "Tepsi boşaltıldı."
+msgstr "托盤已清空。"
+
+msgid "Tepsi boş!"
+msgstr "托盤是空的！"
+
+msgid "Önce dilimleri doldur."
+msgstr "先填滿小塊。"
+
+msgid "USTA ŞEF!"
+msgstr "大廚！"
+
+msgid "Şimdi her servis ×1,5 puan"
+msgstr "現在每次上菜 ×1.5 分"
+
+msgid "Usta şef!"
+msgstr "大廚！"
+
+msgid "{} istendi → {} yapıldı"
+msgstr "要 {} → 做了 {}"
+
+msgid "YANLIŞ KESİR!"
+msgstr "分數不對！"
+
+msgid "Yanlış kesir!"
+msgstr "分數不對！"
+
+msgid "Pizza Ustası"
+msgstr "披薩大師"
+
+msgid "Pizza / İksir Ustası"
+msgstr "披薩 / 魔藥大師"
+
+msgid "Basit kesirler"
+msgstr "簡單分數"
+
+msgid "Denk kesirler"
+msgstr "等值分數"
+
+msgid "Toplama ve bileşik"
+msgstr "加法與帶分數"
+
+msgid "Paydalar 2, 3, 4"
+msgstr "分母 2、3、4"
+
+msgid "1/2 iste, 8 dilimle yap"
+msgstr "要 1/2，用 8 塊來做"
+
+msgid "Sipariş paydası kilitli"
+msgstr "訂單分母已鎖定"
+
+msgid "İki tepsi"
+msgstr "兩個托盤"
+
+msgid "PİZZA"
+msgstr "披薩"
+
+msgid "İKSİR"
+msgstr "魔藥"
+
+msgid "BAŞLA!"
+msgstr "開始！"
+
+msgid "USTA ŞEF ×1,5"
+msgstr "大廚 ×1.5"
+
+msgid "SERİ"
+msgstr "連對"
+
+msgid "SİPARİŞ {}"
+msgstr "訂單 {}"
+
+msgid "TEZGAH"
+msgstr "檯面"
+
+msgid "{} tam"
+msgstr "{} 個整的"
+
+msgid "{} tam {}"
+msgstr "{} 又 {}"
+
+msgid "2 tepsi"
+msgstr "2 個托盤"
+
+msgid "{}'lik dilim"
+msgstr "{} 塊"
+
+msgid "BÖL"
+msgstr "切分"
+
+msgid "TEMİZLE"
+msgstr "清空"
+
+msgid "SERVİS ET!"
+msgstr "上菜！"
+
+msgid "Siparişleri oku, hazırlan!"
+msgstr "看訂單，準備好！"
+
+msgid "Mod: {} ({})  ·  {}  ·  {} sn"
+msgstr "模式：{}（{}）  ·  {}  ·  {} 秒"
+
+msgid "{} puan"
+msgstr "{} 分"
+
+msgid "Doğru servis: {}"
+msgstr "上菜正確：{}"
+
+msgid "Yanlış servis: {}"
+msgstr "上菜錯誤：{}"
+
+msgid "En uzun seri: {}{}"
+msgstr "最長連對：{}{}"
+
+msgid "  (Usta Şef!)"
+msgstr "  （大廚！）"
+
+msgid "TEMA: {}"
+msgstr "主題：{}"
+
+msgid "SÜRE: {} sn"
+msgstr "時間：{} 秒"
+
+msgid "PİZZA USTASI"
+msgstr "披薩大師"
+
+msgid "İKSİR USTASI"
+msgstr "魔藥大師"
+
+msgid "Kesir Mutfağı"
+msgstr "分數廚房"
+
+msgid "Müşterinin istediği kesri tepsinde hazırla, SERVİS ET!"
+msgstr "在托盤上做出顧客要的分數，然後上菜！"
+
+msgid "1/2 = 2/4 = 4/8     denk kesirler de kabul!"
+msgstr "1/2 = 2/4 = 4/8     等值分數也算對！"
+
+msgid "Sol yarı 1. oyuncu (mavi), sağ yarı 2. oyuncu (turuncu). Paydayı seç, dilimlere dokun ya da parmağını sürükle."
+msgstr "左側玩家 1（藍），右側玩家 2（橙）。選擇分母，點小塊或拖動手指。"
+
+msgid "Doğru servis +100 puan; üst üste 3 doğru = USTA ŞEF, sonraki her doğru ×1,5. Yanlış servis 1,5 sn bekletir."
+msgstr "上菜正確 +100 分；連續 3 次正確 = 大廚，之後每次正確 ×1.5。上錯菜等待 1.5 秒。"
+
+msgid "Süre bitince en çok puanı olan kazanır."
+msgstr "時間到時得分最高者獲勝。"
+
+msgid "İki kişilik, dokunmatik tahta için kesirler oyunu (pizza ya da iksir)"
+msgstr "適用於觸控白板的雙人分數遊戲（披薩或魔藥）"
+
+msgid "Yeni görev!"
+msgstr "新任務！"
+
+msgid "Önce şekil çiz!"
+msgstr "先畫圖形！"
+
+msgid "Yanlış şekil!"
+msgstr "圖形不對！"
+
+msgid "KRİTİK VURUŞ!"
+msgstr "爆擊！"
+
+msgid "Kritik vuruş!"
+msgstr "爆擊！"
+
+msgid "Kale yıkıldı!"
+msgstr "城堡倒塌了！"
+
+msgid "Alan Savunması"
+msgstr "面積保衛戰"
+
+msgid "GÖREV {}  ·  {}"
+msgstr "任務 {}  ·  {}"
+
+msgid "KRİTİK +10"
+msgstr "爆擊 +10"
+
+msgid "Alan: {} br²"
+msgstr "面積：{} 單位²"
+
+msgid "Alan: {} br²   Çevre: {} br"
+msgstr "面積：{} 單位²   周長：{} 單位"
+
+msgid "   ({} parça!)"
+msgstr "   （{} 塊！）"
+
+msgid "Canlı sayaç kapalı: alanı kendin hesapla"
+msgstr "即時計數已關：自己算面積"
+
+msgid "KİLİTLİ {} sn"
+msgstr "鎖定 {} 秒"
+
+msgid "SÜRE DOLDU! Örnek çözüm:"
+msgstr "時間到！參考答案："
+
+msgid "GÖREV {}"
+msgstr "任務 {}"
+
+msgid "Görev kartını oku!"
+msgstr "看任務卡！"
+
+msgid "ARAÇ (değiştir)"
+msgstr "工具（更換）"
+
+msgid "ARAÇ"
+msgstr "工具"
+
+msgid "İNŞA ET / ATEŞLE!"
+msgstr "建造 / 開火！"
+
+msgid "KRİTİK −{}"
+msgstr "爆擊 −{}"
+
+msgid "Mod: {} ({})  ·  {} görev"
+msgstr "模式：{}（{}）  ·  {} 個任務"
+
+msgid "Kale canı: {} / 100"
+msgstr "城堡生命：{} / 100"
+
+msgid "Doğru şekil: {}  (kritik {})"
+msgstr "正確圖形：{}  （爆擊 {}）"
+
+msgid "Yanlış şekil: {}"
+msgstr "錯誤圖形：{}"
+
+msgid "Hiç şekil göndermedin!"
+msgstr "你一個圖形都沒送出！"
+
+msgid "CANLI SAYAÇ: AÇIK"
+msgstr "即時計數：開"
+
+msgid "CANLI SAYAÇ: KAPALI"
+msgstr "即時計數：關"
+
+msgid "ALAN SAVUNMASI"
+msgstr "面積保衛戰"
+
+msgid "Kale İnşası"
+msgstr "建造城堡"
+
+msgid "Görevdeki şekli ızgarada çiz, İNŞA ET / ATEŞLE ile rakip kaleyi vur!"
+msgstr "在格線上畫出任務圖形，用「建造 / 開火」擊中對手城堡！"
+
+msgid "Alan = a × b      Çevre = 2 × (a + b)"
+msgstr "面積 = a × b      周長 = 2 × (a + b)"
+
+msgid "Sol yarı 1. oyuncu (mavi), sağ yarı 2. oyuncu (turuncu). Parmağını sürükle: dikdörtgen tara ya da kare boya."
+msgstr "左側玩家 1（藍），右側玩家 2（橙）。拖動手指：拉出長方形或塗方格。"
+
+msgid "Doğru şekil 25 hasar; en kısa çevre/en büyük alan ya da 3 sn altı +10 KRİTİK. Yanlış şekil 1,5 sn kilitler."
+msgstr "圖形正確造成 25 傷害；周長最短/面積最大或 3 秒內完成 +10 爆擊。圖形錯誤鎖定 1.5 秒。"
+
+msgid "Temel alan"
+msgstr "基本面積"
+
+msgid "Alan ve çevre ilişkisi"
+msgstr "面積與周長的關係"
+
+msgid "Birleşik şekil, dik üçgen"
+msgstr "組合圖形、直角三角形"
+
+msgid "Alanı verilen kare"
+msgstr "給定面積的正方形"
+
+msgid "ve dikdörtgenler"
+msgstr "和長方形"
+
+msgid "Aynı alan, farklı çevre;"
+msgstr "面積相同，周長不同；"
+
+msgid "en kısa çevre, en büyük alan"
+msgstr "周長最短，面積最大"
+
+msgid "L, T gibi tek parça şekiller"
+msgstr "L、T 等整塊圖形"
+
+msgid "ve köşeden dik üçgen"
+msgstr "和直角三角形"
+
+msgid "DİKDÖRTGEN"
+msgstr "長方形"
+
+msgid "SERBEST"
+msgstr "自由"
+
+msgid "DİK ÜÇGEN"
+msgstr "直角三角形"
+
+msgid "Alanı {}"
+msgstr "面積 {}："
+
+msgid "olan bir dikdörtgen çiz"
+msgstr "畫一個長方形"
+
+msgid "olan bir kare çiz"
+msgstr "畫一個正方形"
+
+msgid "Alanı {}, çevresi {} br"
+msgstr "面積 {}，周長 {} 單位："
+
+msgid "olan dikdörtgen çiz"
+msgstr "畫出這個長方形"
+
+msgid "Alanı {} olan,"
+msgstr "面積 {}："
+
+msgid "çevresi EN KISA dikdörtgen"
+msgstr "周長最短的長方形"
+
+msgid "Çevresi {} br olan,"
+msgstr "周長 {} 單位："
+
+msgid "alanı EN BÜYÜK dikdörtgen"
+msgstr "面積最大的長方形"
+
+msgid "olan tek parça şekil"
+msgstr "整塊圖形"
+
+msgid "Alanı {} olan"
+msgstr "面積 {}："
+
+msgid "bir dik üçgen çiz"
+msgstr "畫一個直角三角形"
+
+msgid "örnek şekil"
+msgstr "範例圖形"
+
+msgid "Alan {}, istenen {}"
+msgstr "面積 {}，要求 {}"
+
+msgid "Köşeden köşeye dik üçgen çizmelisin"
+msgstr "要從角到角畫直角三角形"
+
+msgid "Birim karelerle şekil çizmelisin"
+msgstr "要用單位方格畫圖形"
+
+msgid "Şekil kopuk: {} parça"
+msgstr "圖形斷開：{} 塊"
+
+msgid "Bu şekil dikdörtgen değil"
+msgstr "這個圖形不是長方形"
+
+msgid "{} × {} kare değil, kenarlar eşit olmalı"
+msgstr "{} × {} 不是正方形，邊長必須相等"
+
+msgid "Çevre {} br, istenen {} br"
+msgstr "周長 {} 單位，要求 {} 單位"
+
+msgid "Çevre {} br; daha kısası var"
+msgstr "周長 {} 單位；還有更短的"
+
+msgid "Alan {}; daha büyüğü var"
+msgstr "面積 {}；還有更大的"
+
+msgid "Şeklin içinde boşluk var"
+msgstr "圖形裡有空洞"
+
+msgid "İki kişilik, dokunmatik tahta için alan, çevre ve kale savaşı oyunu"
+msgstr "適用於觸控白板的雙人面積、周長與城堡遊戲"
+
+msgid "iki kefeden taş"
+msgstr "兩盤各去掉石子"
+
+msgid "iki kefeye taş"
+msgstr "兩盤各加石子"
+
+msgid "iki kefeden x"
+msgstr "兩盤各去掉 x"
+
+msgid "iki kefeyi böl"
+msgstr "兩盤同除"
+
+msgid "Sol"
+msgstr "左"
+
+msgid "Sağ"
+msgstr "右"
+
+msgid "{} kefede taş yok, {} balon var: −{} yapılamaz!"
+msgstr "{}盤沒有石子，有 {} 個氣球：不能 −{}！"
+
+msgid "{} kefede {} taş yok (yalnız {} taş var)!"
+msgstr "{}盤沒有 {} 顆石子（只有 {} 顆）！"
+
+msgid "{} kefede x kutusu yok!"
+msgstr "{}盤沒有 x 盒！"
+
+msgid "x kutusu"
+msgstr "個 x 盒"
+
+msgid "taş"
+msgstr "顆石子"
+
+msgid "{} kefedeki {} {} {}'{} eşit bölünmez!"
+msgstr "{0}盤的 {1} {2}不能被 {3} 整除！"
+
+msgid "Kefe taşar! Önce çıkarmayı dene."
+msgstr "盤子會滿出來！先試試減法。"
+
+msgid "Bölünecek bir şey yok!"
+msgstr "沒有可以除的東西！"
+
+msgid "İpucu: iki kefeden de x çıkar (−x)."
+msgstr "提示：兩盤各去掉 x（−x）。"
+
+msgid "İpucu: {} balonu dengelemek için iki kefeye de {} taş ekle."
+msgstr "提示：要平衡 {} 個氣球，兩盤各加 {} 顆石子。"
+
+msgid "İpucu: soldaki {} taşı iki kefeden de çıkar."
+msgstr "提示：兩盤各去掉左邊的 {} 顆石子。"
+
+msgid "İpucu: iki kefeyi de {}'{} böl."
+msgstr "提示：兩盤同除以 {0}。"
+
+msgid "İpucu: x yalnız kaldı!"
+msgstr "提示：只剩 x 了！"
+
+msgid "Tek adımlı"
+msgstr "一步"
+
+msgid "İki adımlı"
+msgstr "兩步"
+
+msgid "İki tarafta x"
+msgstr "兩邊都有 x"
+
+msgid "Hiç hamle yapmadın!"
+msgstr "你一步都沒走！"
+
+msgid "Hiç geçersiz hamle yok!"
+msgstr "沒有無效操作！"
+
+msgid "Hiç hata yok, daha hızlı olmalısın!"
+msgstr "沒有錯誤，但要更快！"
+
+msgid "{} iken {}"
+msgstr "{} → {}"
+
+msgid "Geçersiz hamle: {}"
+msgstr "無效操作：{}"
+
+msgid "Geçersiz hamle!"
+msgstr "無效操作！"
+
+msgid "{} adımda, en kısa yoldan!"
+msgstr "{} 步，最短路線！"
+
+msgid "{} adımda çözdün (en kısası {} adım)"
+msgstr "用 {} 步解出（最短 {} 步）"
+
+msgid "Terazi Büyücüsü"
+msgstr "天平魔法師"
+
+msgid "DENGEYİ KUR!"
+msgstr "恢復平衡！"
+
+msgid "ÇÖZÜLEN {}"
+msgstr "已解 {}"
+
+msgid "DENKLEM {}"
+msgstr "方程式 {}"
+
+msgid "DENKLEM {} · {} adım · başta: {}"
+msgstr "方程式 {} · {} 步 · 開始：{}"
+
+msgid "BAŞA DÖN"
+msgstr "重來"
+
+msgid "İki kefeye hep aynı işlemi yap, x'i yalnız bırak!"
+msgstr "兩盤始終做同樣的操作，讓 x 單獨留下！"
+
+msgid "Mod: {} ({})  ·  {} sn"
+msgstr "模式：{}（{}）  ·  {} 秒"
+
+msgid "{} denklem çözüldü"
+msgstr "解出 {} 個方程式"
+
+msgid "Puan: {}"
+msgstr "得分：{}"
+
+msgid "En kısa yoldan çözülen: {}"
+msgstr "最短路線解出：{}"
+
+msgid "TERAZİ BÜYÜCÜSÜ"
+msgstr "天平魔法師"
+
+msgid "Denklem Dengesi"
+msgstr "方程式平衡"
+
+msgid "Her iki kefeye hep aynı işlemi yap: terazi dengede kalsın, x yalnız kalsın!"
+msgstr "兩盤始終做同樣的操作：天平保持平衡，x 單獨留下！"
+
+msgid "x kutusu = bilinmeyen   ·   taş = +1   ·   balon = −1"
+msgstr "x 盒 = 未知數   ·   石子 = +1   ·   氣球 = −1"
+
+msgid "Sol yarı 1. oyuncu (mavi), sağ yarı 2. oyuncu (turuncu). Sol kefede x tek başına kalınca denklem çözülür: +100 puan."
+msgstr "左側玩家 1（藍），右側玩家 2（橙）。左盤只剩 x 時方程式解出：+100 分。"
+
+msgid "Olmayan taşı çıkarmak ya da eşit bölünmeyeni bölmek geçersizdir: terazi sarsılır, 1 sn bekletir."
+msgstr "去掉不存在的石子或除不盡都無效：天平晃動，等待 1 秒。"
+
+msgid "Süre bitince en çok denklem çözen kazanır."
+msgstr "時間到時解出方程式最多者獲勝。"
+
+msgid "İki kişilik, dokunmatik tahta için birinci dereceden denklem oyunu"
+msgstr "適用於觸控白板的雙人一次方程式遊戲"
+
+msgid "1. bölge"
+msgstr "第一象限"
+
+msgid "4 bölge, negatifler"
+msgstr "四個象限，負數"
+
+msgid "4 bölge, zor şıklar"
+msgstr "四個象限，選項更難"
+
+msgid "Koordinatlar 0 … 6"
+msgstr "座標 0 … 6"
+
+msgid "3 gemi · 3 şık"
+msgstr "3 艘飛船 · 3 個選項"
+
+msgid "Koordinatlar −5 … 5"
+msgstr "座標 −5 … 5"
+
+msgid "4 gemi · 3 şık"
+msgstr "4 艘飛船 · 3 個選項"
+
+msgid "4 gemi · 4 şık (işaret, yer)"
+msgstr "4 艘飛船 · 4 個選項（符號、順序）"
+
+msgid "x ile y yer değiştirmiş! Önce x (yatay), sonra y (dikey)."
+msgstr "x 和 y 顛倒了！先 x（水平），後 y（垂直）。"
+
+msgid "x doğru, y yanlış."
+msgstr "x 對，y 錯。"
+
+msgid "y doğru, x yanlış."
+msgstr "y 對，x 錯。"
+
+msgid "İşaretlere dikkat: eksi sol ve aşağı!"
+msgstr "注意符號：負數在左邊和下邊！"
+
+msgid "x ve y ikisi de yanlış."
+msgstr "x 和 y 都錯了。"
+
+msgid "AMİRAL GEMİSİ"
+msgstr "旗艦"
+
+msgid "ANA GEMİ"
+msgstr "母艦"
+
+msgid "KRUVAZÖR"
+msgstr "巡洋艦"
+
+msgid "AVCI"
+msgstr "戰鬥機"
+
+msgid "Filo yok edildi!"
+msgstr "艦隊被摧毀！"
+
+msgid "Hiç atış yapmadın!"
+msgstr "你一次都沒開火！"
+
+msgid "Hiç koordinat hatası yok!"
+msgstr "座標零失誤！"
+
+msgid "Koordinatlara daha dikkatli bak!"
+msgstr "更仔細地看座標！"
+
+msgid "{} noktasına zaten ateş ettin"
+msgstr "{} 已經打過了"
+
+msgid "Başka bir noktaya nişan al."
+msgstr "瞄準另一個點。"
+
+msgid "{} noktası → {} seçildi"
+msgstr "點 {} → 選了 {}"
+
+msgid "Hatalı koordinat! Bu nokta {}"
+msgstr "座標錯誤！這個點是 {}"
+
+msgid "Hatalı koordinat!"
+msgstr "座標錯誤！"
+
+msgid "{} boş"
+msgstr "{} 空"
+
+msgid "Burada gemi yok."
+msgstr "這裡沒有飛船。"
+
+msgid "{}  {} İSABET"
+msgstr "{}  {} 命中"
+
+msgid "Geminin devamı yatay ya da dikey komşu noktada!"
+msgstr "飛船的其餘部分在水平或垂直相鄰的點上！"
+
+msgid "Düşman filosu yok edildi!"
+msgstr "敵方艦隊被摧毀！"
+
+msgid "{} gemi kaldı"
+msgstr "還剩 {} 艘飛船"
+
+msgid "{} BATTI!"
+msgstr "{} 已擊沉！"
+
+msgid "Gemi batırıldı!"
+msgstr "飛船被擊沉！"
+
+msgid "Uzay Gemisi"
+msgstr "太空飛船"
+
+msgid "Uzay Gemisi Koordinat Savaşı"
+msgstr "太空飛船座標大戰"
+
+msgid "kalan süre"
+msgstr "剩餘時間"
+
+msgid "ATEŞ SERBEST!"
+msgstr "自由開火！"
+
+msgid "İSABET {}"
+msgstr "命中 {}"
+
+msgid "DÜŞMAN FİLOSU · BATAN {}/{}"
+msgstr "敵方艦隊 · 擊沉 {}/{}"
+
+msgid "Bu noktanın koordinatı? Seç ve ateş et!"
+msgstr "這個點的座標是？選擇並開火！"
+
+msgid "RADAR KİLİTLİ"
+msgstr "雷達鎖定"
+
+msgid "Düşman filosu radarında gizli: nişan al, koordinatı seç, ateş et!"
+msgstr "敵方艦隊隱藏在你的雷達上：瞄準，選座標，開火！"
+
+msgid "DÜŞMAN FİLOSU YOK EDİLDİ!"
+msgstr "敵方艦隊被摧毀！"
+
+msgid "Mod: {} ({})  ·  {} dk"
+msgstr "模式：{}（{}）  ·  {} 分鐘"
+
+msgid "{}/{} gemi batırdı"
+msgstr "擊沉 {}/{} 艘飛船"
+
+msgid "Puan: {}  ·  İsabet: {}  ·  Boş: {}"
+msgstr "得分：{}  ·  命中：{}  ·  落空：{}"
+
+msgid "Koordinat hatası: {}"
+msgstr "座標錯誤：{}"
+
+msgid "SÜRE: {} dk"
+msgstr "時間：{} 分鐘"
+
+msgid "UZAY GEMİSİ"
+msgstr "太空飛船"
+
+msgid "Koordinat Savaşı"
+msgstr "座標大戰"
+
+msgid "(x, y): önce x (yatay), sonra y (dikey)"
+msgstr "(x, y)：先 x（水平），後 y（垂直）"
+
+msgid "Sol yarı 1. oyuncu (mavi), sağ yarı 2. oyuncu (turuncu); ikiniz aynı anda oynarsınız."
+msgstr "左側玩家 1（藍），右側玩家 2（橙）；兩人同時進行。"
+
+msgid "Parmağını kesişime koy, kaydırarak düzelt, kaldır; çıkan şıklardan doğru koordinatı seç."
+msgstr "把手指放在交叉點上，滑動調整後抬起；從選項中選出正確座標。"
+
+msgid "İsabet olunca geminin devamını yatay ya da dikey komşu noktalarda ara (gemiler birbirine değmez)."
+msgstr "命中後，在水平或垂直相鄰的點上尋找飛船其餘部分（飛船互不接觸）。"
+
+msgid "Yanlış koordinat seçersen radar 1 sn kilitlenir. Düşman filosunu ilk batıran kazanır."
+msgstr "選錯座標雷達鎖定 1 秒。先擊沉敵方艦隊者獲勝。"
+
+msgid "İki kişilik, dokunmatik tahta için koordinat düzleminde Amiral Battı"
+msgstr "適用於觸控白板的雙人座標平面海戰遊戲"
+
+msgid "YZ"
+msgstr "AI"
+
+msgid "Kargu servisine bağlanılıyor…"
+msgstr "正在連線至 Kargu 服務…"
+
+msgid "Genel bakış"
+msgstr "總覽"
+
+msgid "Ağ"
+msgstr "網路"
+
+msgid "İzinler"
+msgstr "權限"
+
+msgid "Güvende"
+msgstr "安全"
+
+msgid "Dikkat"
+msgstr "注意"
+
+msgid "Tehdit"
+msgstr "威脅"
+
+msgid "Bağlantı yok"
+msgstr "無連線"
+
+msgid "Yönetici yetkisi"
+msgstr "管理員權限"
+
+msgid "Yalnız izleme yetkisi"
+msgstr "僅檢視權限"
+
+msgid "Servis bağlantısı yok"
+msgstr "未連線至服務"
+
+msgid "Olayları incele"
+msgstr "檢視事件"
+
+msgid "SON 24 SAAT"
+msgstr "最近 24 小時"
+
+msgid "Birleştirilen tekrar"
+msgstr "已合併的重複"
+
+msgid "MERKEZÎ YÖNETİM"
+msgstr "集中管理"
+
+msgid "Olayları Uzak Yönetim sunucusuna gönder"
+msgstr "將事件傳送到遠端管理伺服器"
+
+msgid "Sunucu koruyucu eylem yapabilsin"
+msgstr "允許伺服器執行保護動作"
+
+msgid "Açıkken sunucu yöneticisi bu makinede süreci sonlandırabilir, USB cihazını engelleyebilir ve dosyayı karantinaya alabilir. İzin veren eylemler (cihaza izin, izin listesi) yalnız kargu.conf'ta 'uzak_eylem = hepsi' ile açılır."
+msgstr "開啟後，伺服器管理員可在本機結束處理程序、封鎖 USB 裝置並隔離檔案。授予權限的動作（允許裝置、允許清單）只有在 kargu.conf 中設定 'uzak_eylem = hepsi' 才會開啟。"
+
+msgid "YAPAY ZEKÂ"
+msgstr "人工智慧"
+
+msgid "SİSTEM SERTLİĞİ"
+msgstr "系統強化"
+
+msgid "önerilen çekirdek ayarı uygun"
+msgstr "項建議核心設定已就緒"
+
+msgid "Sertleştir"
+msgstr "強化"
+
+msgid "SON ÖNEMLİ OLAYLAR"
+msgstr "最近的重要事件"
+
+msgid "Yüksek ya da kritik önemde olay yok."
+msgstr "沒有高或嚴重等級的事件。"
+
+msgid "Ara: süreç, dosya, IP…"
+msgstr "搜尋：處理程序、檔案、IP…"
+
+msgid "Önemli"
+msgstr "重要"
+
+msgid "Bu süzgeçte olay yok."
+msgstr "沒有符合此篩選的事件。"
+
+msgid "← Liste"
+msgstr "← 清單"
+
+msgid "NE OLDU?"
+msgstr "發生了什麼？"
+
+msgid "NEDEN ÖNEMLİ?"
+msgstr "為什麼重要？"
+
+msgid "NE YAPABİLİRSİNİZ?"
+msgstr "您可以做什麼？"
+
+msgid "Eylemler için yönetici ('{}') grubunda olmanız gerekir."
+msgstr "執行動作需要屬於管理員（'{}'）群組。"
+
+msgid "YZ'ye yeniden sor"
+msgstr "再次詢問 AI"
+
+msgid "YZ'ye sor"
+msgstr "詢問 AI"
+
+msgid "TEKNİK AYRINTI"
+msgstr "技術細節"
+
+msgid "Açık portlar ve bağlantılar"
+msgstr "開放連接埠和連線"
+
+msgid "Bağlantılar"
+msgstr "連線"
+
+msgid "Ara: port, süreç…"
+msgstr "搜尋：連接埠、處理程序…"
+
+msgid "YEREL"
+msgstr "本機"
+
+msgid "UZAK"
+msgstr "遠端"
+
+msgid "SÜREÇ"
+msgstr "處理程序"
+
+msgid "KULLANICI"
+msgstr "使用者"
+
+msgid "USB cihazları"
+msgstr "USB 裝置"
+
+msgid "Politika: izin listesinde olmayan yeni cihazlar engellenir."
+msgstr "政策：不在允許清單中的新裝置會被封鎖。"
+
+msgid "Politika: yeni cihazlar için uyarılır, engellenmez. Ayarlar'dan değiştirebilirsiniz."
+msgstr "政策：對新裝置只警告，不封鎖。可在設定中變更。"
+
+msgid "Takılı USB cihazı yok."
+msgstr "沒有連接 USB 裝置。"
+
+msgid "Engelli"
+msgstr "已封鎖"
+
+msgid "Güvenilir"
+msgstr "受信任"
+
+msgid "Tanınmıyor"
+msgstr "未知"
+
+msgid "{} · veri yolu {} · {}"
+msgstr "{} · 匯流排 {} · {}"
+
+msgid "Güven"
+msgstr "信任"
+
+msgid "Etkinleştir"
+msgstr "啟用"
+
+msgid "İzin listesi"
+msgstr "允許清單"
+
+msgid "Buradaki cihaz, süreç, port ve dosyalar için uyarı verilmez; engelle politikasında izin verilir."
+msgstr "對此處的裝置、處理程序、連接埠和檔案不發出警告；封鎖政策也會放行。"
+
+msgid "vid:pid:seri  (ör. 046d:c52b:*)"
+msgstr "vid:pid:序號  （例如 046d:c52b:*）"
+
+msgid "sha256 özeti (64 karakter)"
+msgstr "sha256 摘要（64 個字元）"
+
+msgid "Karantinadaki dosyalar çalıştırılamaz ve okunamaz. Geri yüklenen dosyanın çalıştırma izni kaldırılır."
+msgstr "隔離的檔案無法執行或讀取。還原的檔案會失去執行權限。"
+
+msgid "Karantina boş."
+msgstr "隔離區是空的。"
+
+msgid "Geri yükle"
+msgstr "還原"
+
+msgid "Kalıcı sil"
+msgstr "永久刪除"
+
+msgid "Ayarları değiştirmek için yönetici ('{}') grubunda olmanız gerekir."
+msgstr "變更設定需要屬於管理員（'{}'）群組。"
+
+msgid "KORUMA POLİTİKASI"
+msgstr "防護政策"
+
+msgid "Tanınmayan USB cihazlarını engelle"
+msgstr "封鎖未知 USB 裝置"
+
+msgid "Açıkken izin listesinde olmayan yeni cihaz (klavye taklidi yapan BadUSB dahil) yetkisiz kalır; Cihazlar sayfasından etkinleştirebilirsiniz."
+msgstr "開啟後，不在允許清單中的新裝置（包括偽裝成鍵盤的 BadUSB）將保持未授權；可在「裝置」頁面啟用。"
+
+msgid "Geçici dizinlerden çalıştırmayı engelle"
+msgstr "封鎖從暫存資料夾執行"
+
+msgid "/tmp, /dev/shm ve İndirilenler'deki programlar ile ters kabuk / curl|sh içeren betikler çalıştırılamaz. Güvendiğiniz dosyaya izin listesinden izin verin."
+msgstr "/tmp、/dev/shm 和「下載」中的程式以及含反向 shell / curl|sh 的指令稿無法執行。請在允許清單中放行您信任的檔案。"
+
+msgid "Olayları yerel YZ ile açıkla (Ollama)"
+msgstr "用本機 AI 解釋事件（Ollama）"
+
+msgid "Model"
+msgstr "模型"
+
+msgid "YZ yanıt vermezse ya da süre dolarsa kural motoru kesintisiz çalışır. Telemetri bu makineden çıkmaz."
+msgstr "AI 無回應或逾時時，規則引擎會不間斷運作。遙測資料不會離開本機。"
+
+msgid "{} / {} ayar uygun"
+msgstr "{} / {} 項設定已就緒"
+
+msgid "Önerilen profili uygula"
+msgstr "套用建議設定檔"
+
+msgid "GÖRÜNÜM"
+msgstr "外觀"
+
+msgid "Koyu mod (tüm masaüstü)"
+msgstr "深色模式（整個桌面）"
+
+msgid "Koruma kalkanı · saldırı tespit sistemi (HIDS)"
+msgstr "防護盾 · 入侵偵測系統（HIDS）"
+
+msgid "SÜRÜM"
+msgstr "版本"
+
+msgid "Panel"
+msgstr "面板"
+
+msgid "Servis (kargud)"
+msgstr "服務（kargud）"
+
+msgid "bağlantı yok"
+msgstr "無連線"
+
+msgid "Çalışma kipi"
+msgstr "運作模式"
+
+msgid "Yapay zekâ"
+msgstr "人工智慧"
+
+msgid "açık · {}"
+msgstr "開啟 · {}"
+
+msgid "kapalı (kural motoru)"
+msgstr "關閉（規則引擎）"
+
+msgid "NE YAPAR"
+msgstr "功能"
+
+msgid "Kargu bu bilgisayarı sürekli izler ve şüpheli davranışları anında bildirir:"
+msgstr "Kargu 持續監視這台電腦，並立即回報可疑行為："
+
+msgid "Geçici dizinlerden çalıştırılan programlar, curl | sh ve ters kabuk girişimleri"
+msgstr "從暫存資料夾執行的程式、curl | sh 和反向 shell 嘗試"
+
+msgid "ptrace ile süreç enjeksiyonu, LD_PRELOAD ve çekirdek modülü yükleme"
+msgstr "透過 ptrace 注入處理程序、LD_PRELOAD 和載入核心模組"
+
+msgid "Yeni dinleyen portlar, yeni dış bağlantılar ve ani trafik sıçramaları"
+msgstr "新的監聽連接埠、新的外部連線和突然的流量激增"
+
+msgid "Takılan USB cihazları (BadUSB dahil) ve izin listesi"
+msgstr "已連接的 USB 裝置（包括 BadUSB）和允許清單"
+
+msgid "Çekirdek güvenlik (sysctl) ayarlarındaki zayıflıklar"
+msgstr "核心安全（sysctl）設定中的弱點"
+
+msgid "Her olay önem derecesiyle birlikte Türkçe açıklanır ve önerilen adımlar (süreci sonlandır, karantinaya al, izin ver) tek tıkla uygulanabilir."
+msgstr "每個事件都會連同嚴重程度一起用淺白的語言解釋，建議的步驟（結束處理程序、隔離、允許）一觸即可執行。"
+
+msgid "GİZLİLİK"
+msgstr "隱私權"
+
+msgid "Olaylar bu makinede tutulur ve okulun Uzak Yönetim sunucusuna da gönderilir."
+msgstr "事件保存在本機，同時也會傳送到學校的遠端管理伺服器。"
+
+msgid "Olaylar yalnızca bu makinede tutulur; hiçbir veri dışarı gönderilmez."
+msgstr "事件只保存在本機；不向外傳送任何資料。"
+
+msgid "Yapay zekâ açıklamaları yerel Ollama ile üretilir; YZ yoksa kural motoru kesintisiz çalışır."
+msgstr "AI 解釋由本機 Ollama 產生；沒有 AI 時規則引擎也會不間斷運作。"
+
+msgid "BELGELER VE LİSANS"
+msgstr "文件與授權"
+
+msgid "Geliştiren: Anadolu Panteri · anadolupanteri.org.tr"
+msgstr "開發：Anadolu Panteri · anadolupanteri.org.tr"
+
+msgid "Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri altında dağıtılır."
+msgstr "自由軟體，依 GNU GPL 3.0 或更新版本發行。"
+
+msgid "Kullanım kılavuzunu aç"
+msgstr "開啟使用指南"
+
+msgid "Kargu'ya erişim izni yok"
+msgstr "沒有存取 Kargu 的權限"
+
+msgid "Kargu servisine ulaşılamıyor"
+msgstr "無法連線至 Kargu 服務"
+
+msgid "Cihazı etkinleştir"
+msgstr "啟用裝置"
+
+msgid "Önerilen sertliği uygula"
+msgstr "套用建議強化"
+
+msgid "tür: {}\nözne: {}\nişaretler: {}\n\n{}"
+msgstr "類型：{}\n對象：{}\n跡象：{}\n\n{}"
+
+msgid "YZ açıklaması ({}, {} ms)"
+msgstr "AI 解釋（{}，{} 毫秒）"
+
+msgid "Kural motoru"
+msgstr "規則引擎"
+
+msgid "Son 24 saatte {} kritik olay"
+msgstr "最近 24 小時有 {} 個嚴重事件"
+
+msgid "Son 24 saatte {} önemli olay"
+msgstr "最近 24 小時有 {} 個重要事件"
+
+msgid "Bilgisayarınız korunuyor"
+msgstr "您的電腦受到保護"
+
+msgid "{} gün {} saat"
+msgstr "{} 天 {} 小時"
+
+msgid "{} saat {} dk"
+msgstr "{} 小時 {} 分鐘"
+
+msgid "Kargu {} · {} çalışıyor · USB: {} · çalıştırma: {}"
+msgstr "Kargu {} · 已執行 {} · USB：{} · 執行：{}"
+
+msgid "Uzak Yönetim'e bağlı"
+msgstr "已連線至遠端管理"
+
+msgid "bağımsız (yalnız bu makine)"
+msgstr "獨立（僅本機）"
+
+msgid "Kapalı: Kargu yalnız bu makinede çalışır, hiçbir olay makineden çıkmaz."
+msgstr "關閉：Kargu 只在本機運作，事件不會離開本機。"
+
+msgid "Olaylar bu makinenin kayıtlı olduğu Uzak Yönetim sunucusuna iletiliyor."
+msgstr "事件會轉送到本機註冊的遠端管理伺服器。"
+
+msgid "Açık ama iletilmiyor: makine Uzak Yönetim'e kayıtlı ve uzakyonetim-ajan servisi çalışıyor olmalı."
+msgstr "已開啟但未轉送：本機必須已在遠端管理中註冊，且 uzakyonetim-ajan 服務必須在執行。"
+
+msgid "Şu an yanıt vermiyor ({}); kural motoru çalışıyor."
+msgstr "目前無回應（{}）；規則引擎正在運作。"
+
+msgid "{} olay açıklandı."
+msgstr "已解釋 {} 個事件。"
+
+msgid "Hazır; önemli olaylar Türkçe açıklanacak."
+msgstr "就緒；將解釋重要事件。"
+
+msgid "Olaylar yalnız kural motoruyla değerlendiriliyor."
+msgstr "事件只由規則引擎評估。"
+
+msgid "Hem klavye hem depolama gibi davranıyor: BadUSB olabilir."
+msgstr "同時表現為鍵盤和儲存裝置：可能是 BadUSB。"
+
+msgid "Ağ adaptörü: trafik bu cihaz üzerinden çıkabilir."
+msgstr "網路介面卡：流量可能透過此裝置傳出。"
+
+msgid "Klavye/fare sınıfı: tanımıyorsanız tuş enjekte edebilir."
+msgstr "鍵盤/滑鼠類：如果您不認得它，它可能注入按鍵。"
+
+msgid "Geçersiz hedef: {}"
+msgstr "無效目標：{}"
+
+msgid "USB {} portunda artık cihaz yok."
+msgstr "USB 連接埠 {} 上已沒有裝置。"
+
+msgid "USB {} portunda artık başka bir cihaz var: {} ({}). Olaydaki cihaz değil; işlem reddedilecek."
+msgstr "USB 連接埠 {} 上現在是另一個裝置：{}（{}）。它不是事件中的裝置；動作將被拒絕。"
+
+msgid "PID {} artık çalışmıyor."
+msgstr "PID {} 已不再執行。"
+
+msgid "PID {} artık başka bir sürece ait ({}); olaydaki süreç sona ermiş. İşlem reddedilecek."
+msgstr "PID {} 現在屬於另一個處理程序（{}）；事件中的處理程序已結束。動作將被拒絕。"
+
+msgid "{} (PID {}, kullanıcı {}) sonlandırılacak. Kaydedilmemiş işi varsa kaybolur; açtığı portlar ve bağlantılar kapanır."
+msgstr "將結束 {}（PID {}，使用者 {}）。未儲存的工作會遺失；它開啟的連接埠和連線會關閉。"
+
+msgid "Süreç sonlandırılsın mı?"
+msgstr "要結束處理程序嗎？"
+
+msgid "Dosya karantinaya alınsın mı?"
+msgstr "要隔離檔案嗎？"
+
+msgid "{}\n\nDosya taşınır ve çalıştırılamaz hale gelir. Karantina sayfasından geri yükleyebilirsiniz."
+msgstr "{}\n\n檔案將被移走且無法再執行。您可以在「隔離區」頁面還原它。"
+
+msgid "Cihaz devre dışı bırakılsın mı?"
+msgstr "要停用裝置嗎？"
+
+msgid "hemen çalışmayı bırakır."
+msgstr "將立即停止運作。"
+
+msgid "Cihaz etkinleştirilsin mi?"
+msgstr "要啟用裝置嗎？"
+
+msgid "etkinleştirilecek. Klavye/fare gibi davranan tanımadığınız bir cihaz tuş vuruşu gönderebilir."
+msgstr "將被啟用。表現為鍵盤/滑鼠的未知裝置可能傳送按鍵。"
+
+msgid "Emin misiniz?"
+msgstr "確定嗎？"
+
+msgid "USB {} hemen çalışmayı bırakır. Klavyeniz ya da farenizse bu cihazla geri alamazsınız."
+msgstr "USB {} 將立即停止運作。如果它是您的鍵盤或滑鼠，您將無法用它復原。"
+
+msgid "İzin kaldırılsın mı?"
+msgstr "要移除許可嗎？"
+
+msgid "{} {}\n\nBundan sonra bu öğe için yeniden uyarı verilir."
+msgstr "{} {}\n\n今後會再次對此項目發出警告。"
+
+msgid "Dosya geri yüklensin mi?"
+msgstr "要還原檔案嗎？"
+
+msgid "{}\n\nYalnız güvendiğiniz dosyaları geri yükleyin; çalıştırma izni kaldırılmış olarak döner."
+msgstr "{}\n\n只還原您信任的檔案；還原後沒有執行權限。"
+
+msgid "Kalıcı olarak silinsin mi?"
+msgstr "要永久刪除嗎？"
+
+msgid "{}\n\nBu işlem geri alınamaz."
+msgstr "{}\n\n此動作無法復原。"
+
+msgid "Tanınmayan USB cihazları engellenecek."
+msgstr "將封鎖未知 USB 裝置。"
+
+msgid "Yeni USB cihazları için yalnız uyarılacak."
+msgstr "對新 USB 裝置將只發出警告。"
+
+msgid "Geçici dizinlerden ve tehlikeli betiklerin çalıştırılması engellenecek."
+msgstr "將封鎖從暫存資料夾執行以及執行危險指令稿。"
+
+msgid "Çalıştırmalar için yalnız uyarılacak."
+msgstr "對執行將只發出警告。"
+
+msgid "Önemli olaylar yerel YZ ile açıklanacak."
+msgstr "將用本機 AI 解釋重要事件。"
+
+msgid "YZ kapatılacak; yalnız kural motoru çalışacak."
+msgstr "將關閉 AI；只有規則引擎運作。"
+
+msgid "Olaylar (süreç, dosya ve cihaz adları dahil) bu makinenin kayıtlı olduğu Uzak Yönetim sunucusuna gönderilecek ve orada saklanacak."
+msgstr "事件（包括處理程序、檔案和裝置名稱）將傳送到本機註冊的遠端管理伺服器並保存在那裡。"
+
+msgid "Kargu bağımsız çalışacak; olaylar artık sunucuya gönderilmeyecek."
+msgstr "Kargu 將獨立運作；事件不再傳送到伺服器。"
+
+msgid "Sunucu yöneticisi bu makinede süreci sonlandırabilecek, cihaz engelleyebilecek ve karantinaya alabilecek."
+msgstr "伺服器管理員將能在本機結束處理程序、封鎖裝置並進行隔離。"
+
+msgid "Sunucu yalnız izleyebilecek; eylem isteyemeyecek."
+msgstr "伺服器只能檢視，不能要求動作。"
+
+msgid "Ayar değişecek."
+msgstr "設定將變更。"
+
+msgid "Ayar değiştirilsin mi?"
+msgstr "要變更設定嗎？"
+
+msgid "{}\n\nKargu birkaç saniyeliğine yeniden başlar."
+msgstr "{}\n\nKargu 會重新啟動幾秒鐘。"
+
+msgid "Önerilen sertlik uygulansın mı?"
+msgstr "要套用建議強化嗎？"
+
+msgid "Çekirdek güvenlik ayarları (sysctl) şimdi değişir ve /etc/sysctl.d/99-kargu.conf ile kalıcı olur. Chromium/Firefox kum havuzunu bozan ayarlar profilde yoktur."
+msgstr "核心安全設定（sysctl）將立即變更，並透過 /etc/sysctl.d/99-kargu.conf 永久保留。設定檔中不含會破壞 Chromium/Firefox 沙箱的設定。"
+
+msgid "Kılavuz açılamadı ({}): {}"
+msgstr "無法開啟指南（{}）：{}"
+
+msgid "KRİTİK"
+msgstr "嚴重"
+
+msgid "YÜKSEK"
+msgstr "高"
+
+msgid "DÜŞÜK"
+msgstr "低"
+
+msgid "BİLGİ"
+msgstr "資訊"
+
+msgid "Koruma Kalkanı"
+msgstr "防護盾"
+
+msgid "Tehditler, ağ, cihazlar ve yapay zekâ açıklamaları"
+msgstr "威脅、網路、裝置和 AI 解釋"
+
+msgid "7z bulunamadı — `sudo apt install p7zip-full` komutuyla kurabilirsiniz"
+msgstr "找不到 7z — 可用 `sudo apt install p7zip-full` 指令安裝"
+
+msgid "KARATECİ"
+msgstr "空手道選手"
+
+msgid "TEKVANDOCU"
+msgstr "跆拳道選手"
+
+msgid "MAVİ KARATECİ"
+msgstr "藍色空手道選手"
+
+msgid "MAVİ TEKVANDOCU"
+msgstr "藍色跆拳道選手"
+
+msgid "KARAKTERİNİ SEÇ"
+msgstr "選擇你的角色"
+
+msgid "GERİ"
+msgstr "返回"
+
+msgid "RAKİPTE"
+msgstr "對手已選"
+
+msgid "saniye"
+msgstr "秒"
+
+msgid "kilitli"
+msgstr "已鎖定"
+
+msgid "{}'{}"
+msgstr "{0}"
+
+msgid "{} br²"
+msgstr "{} 單位²"
+
+msgid "{},5 br²"
+msgstr "{}.5 單位²"
+
+msgid "{} {} sn"
+msgstr "{} {} 秒"
+
+msgid "uyar"
+msgstr "警告"
+
+msgid "engelle"
+msgstr "封鎖"

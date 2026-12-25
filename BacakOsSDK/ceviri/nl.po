@@ -1,0 +1,7005 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: nl\n"
+
+msgid "Oturum Yöneticisi"
+msgstr "Sessiebeheer"
+
+msgid "Kullanıcı"
+msgstr "Gebruiker"
+
+msgid "Parola"
+msgstr "Wachtwoord"
+
+msgid "Oturum"
+msgstr "Sessie"
+
+msgid "Giriş yap"
+msgstr "Aanmelden"
+
+msgid "kullanıcı adı"
+msgstr "gebruikersnaam"
+
+msgid "Gönder"
+msgstr "Verzenden"
+
+msgid "İptal"
+msgstr "Annuleren"
+
+msgid "Kapat"
+msgstr "Sluiten"
+
+msgid "Yeniden başlat"
+msgstr "Herstarten"
+
+msgid "Uyku"
+msgstr "Slaapstand"
+
+msgid "Hazırda beklet"
+msgstr "Sluimerstand"
+
+msgid "Görüntü yöneticisine bağlanılıyor…"
+msgstr "Verbinden met schermbeheer…"
+
+msgid "Oturum başlatılıyor…"
+msgstr "Sessie wordt gestart…"
+
+msgid "Kimlik doğrulanıyor…"
+msgstr "Aanmelding wordt gecontroleerd…"
+
+msgid "Ekran klavyesi açık"
+msgstr "Schermtoetsenbord aan"
+
+msgid "Boşluk"
+msgstr "Spatie"
+
+msgid "Sil"
+msgstr "Verwijderen"
+
+msgid "Bir kullanıcı seçin."
+msgstr "Kies een gebruiker."
+
+msgid "Kimlik doğrulama başarısız."
+msgstr "Aanmelden mislukt."
+
+msgid "Parolanızın süresi dolmuş."
+msgstr "Je wachtwoord is verlopen."
+
+msgid "Parola değiştirilemedi; yeniden giriş yapıp tekrar deneyin."
+msgstr "Het wachtwoord kon niet worden gewijzigd; meld je opnieuw aan en probeer het nog eens."
+
+msgid "Bu hesap şu anda kullanılamıyor."
+msgstr "Dit account kan nu niet worden gebruikt."
+
+msgid "Öğrenci Modu"
+msgstr "Leerlingmodus"
+
+msgid "PIN ile Giriş"
+msgstr "Aanmelden met pincode"
+
+msgid "QR ile Giriş"
+msgstr "Aanmelden met QR"
+
+msgid "ya da parolayla:"
+msgstr "of met wachtwoord:"
+
+msgid "Öğretmen"
+msgstr "Leraar"
+
+msgid "Öğrenci"
+msgstr "Leerling"
+
+msgid "‹ Geri"
+msgstr "‹ Terug"
+
+msgid "Parolayla giriş (PIN belirlemek için)"
+msgstr "Aanmelden met wachtwoord (om een pincode in te stellen)"
+
+msgid "Bu hesap Bacak Onay'a kayıtlı değil. PIN ile girin ya da oturumda Denetim Merkezi → Bacak Onay ile telefonu kaydedin."
+msgstr "Dit account is niet geregistreerd bij Bacak Onay. Meld je aan met een pincode, of registreer de telefoon in de sessie via Configuratiecentrum → Bacak Onay."
+
+msgid "Giriş PIN'inizi girin"
+msgstr "Voer je pincode in"
+
+msgid "Telefondaki Bacak Onay'da \"QR ile giriş\" ile okutun ya da kodu girin"
+msgstr "Scan met \"Aanmelden met QR\" in Bacak Onay op de telefoon, of voer de code in"
+
+msgid "QR'ın süresi doldu — yenilemek için dokunun"
+msgstr "De QR-code is verlopen — tik om te vernieuwen"
+
+msgid "Şu anki parolanız (yöneticinin verdiği ilk parola)"
+msgstr "Je huidige wachtwoord (het eerste, van de beheerder)"
+
+msgid "Yeni parola"
+msgstr "Nieuw wachtwoord"
+
+msgid "Yeni parolayı tekrar girin"
+msgstr "Voer het nieuwe wachtwoord nog eens in"
+
+msgid "İlk girişiniz: yöneticinin verdiği parolayı kendi parolanızla değiştirin."
+msgstr "Eerste aanmelding: vervang het wachtwoord van de beheerder door je eigen wachtwoord."
+
+msgid "Parolanızın süresi doldu; yeni bir parola belirleyin."
+msgstr "Je wachtwoord is verlopen; stel een nieuw in."
+
+msgid "Parolalar eşleşmiyor."
+msgstr "De wachtwoorden komen niet overeen."
+
+msgid "Yeni parola eskisiyle aynı olamaz."
+msgstr "Het nieuwe wachtwoord mag niet hetzelfde zijn als het oude."
+
+msgid "Parola girilmedi."
+msgstr "Er is geen wachtwoord ingevoerd."
+
+msgid "Bu uzunlukta parola kabul edilmiyor."
+msgstr "Een wachtwoord van deze lengte wordt niet geaccepteerd."
+
+msgid "Bu parola daha önce kullanılmış; başka bir parola seçin."
+msgstr "Dit wachtwoord is al eens gebruikt; kies een ander."
+
+msgid "Parola değiştirilemedi."
+msgstr "Het wachtwoord kon niet worden gewijzigd."
+
+msgid "Çok fazla yanlış deneme. {} sn bekleyin."
+msgstr "Te veel foute pogingen. Wacht {} s."
+
+msgid "Bu hesap için giriş PIN'i yok. Parolayla girip Masaüstü Ayarları → \"Giriş PIN'i Belirle\" ile belirleyin."
+msgstr "Dit account heeft geen pincode. Meld je aan met het wachtwoord en stel er een in via Bureaubladinstellingen → \"Pincode instellen\"."
+
+msgid "PIN en az {} haneli olmalı. Parolayla girip Masaüstü Ayarları → \"Giriş PIN'ini Değiştir\" ile yenileyin."
+msgstr "De pincode moet minstens {} cijfers hebben. Meld je aan met het wachtwoord en vernieuw hem via Bureaubladinstellingen → \"Pincode wijzigen\"."
+
+msgid "Yanlış PIN. {} sn bekleyin."
+msgstr "Foute pincode. Wacht {} s."
+
+msgid "Yanlış PIN."
+msgstr "Foute pincode."
+
+msgid "{} Kurulum"
+msgstr "{} installeren"
+
+msgid "sürüm 0.1.0"
+msgstr "versie 0.1.0"
+
+msgid "‹  Geri"
+msgstr "‹  Terug"
+
+msgid "İleri  ›"
+msgstr "Volgende  ›"
+
+msgid "Dil ve Klavye"
+msgstr "Taal en toetsenbord"
+
+msgid "Kurulum ve kurulacak sistem bu ayarları kullanacak. Klavye düzeni dile göre önerilir; isterseniz değiştirin."
+msgstr "Het installatieprogramma en het geïnstalleerde systeem gebruiken deze instellingen. De toetsenbordindeling wordt voorgesteld op basis van de taal; wijzig hem als je wilt."
+
+msgid "Sistem dili"
+msgstr "Systeemtaal"
+
+msgid "Klavye düzeni"
+msgstr "Toetsenbordindeling"
+
+msgid "Saat Dilimi"
+msgstr "Tijdzone"
+
+msgid "Sistem saati bu dilime göre ayarlanacak. Listeyi parmağınızla kaydırın ya da arayın."
+msgstr "De systeemklok volgt deze zone. Scroll met je vinger door de lijst of zoek."
+
+msgid "Ara — örn. Istanbul"
+msgstr "Zoeken — bijv. Istanbul"
+
+msgid "Temizle"
+msgstr "Wissen"
+
+msgid "Seçili: {}"
+msgstr "Gekozen: {}"
+
+msgid "Boyut"
+msgstr "Grootte"
+
+msgid "Ekle"
+msgstr "Toevoegen"
+
+msgid "Disk Bölümleme"
+msgstr "Schijf partitioneren"
+
+msgid "Var olan bölümlere görev atayın. Yalnızca biçimlendirmeyi açtığınız bölümler silinir."
+msgstr "Geef bestaande partities een taak. Alleen partities die je voor formatteren aanvinkt worden gewist."
+
+msgid "Otomatik kurulum seçili diski tamamen siler ve GPT + ESP + ext4 kök düzeni oluşturur."
+msgstr "Automatisch installeren wist de gekozen schijf helemaal en maakt GPT + ESP + ext4-root aan."
+
+msgid "{} — kurulum ortamı, kullanılamaz"
+msgstr "{} — installatiemedium, niet bruikbaar"
+
+msgid " — çıkarılabilir"
+msgstr " — verwisselbaar"
+
+msgid "Seçili diskte bölüm yok. Bir disk seçin."
+msgstr "Er staan geen partities op de gekozen schijf. Kies een schijf."
+
+msgid "Biçimlendir"
+msgstr "Formatteren"
+
+msgid "Boş alanlar — yeni bölüm oluşturun"
+msgstr "Vrije ruimte — nieuwe partities maken"
+
+msgid "Planlanan yeni bölümler"
+msgstr "Geplande nieuwe partities"
+
+msgid "Kaldır"
+msgstr "Weghalen"
+
+msgid "Elle bölümleme (ileri düzey)"
+msgstr "Handmatig partitioneren (gevorderd)"
+
+msgid "Kullanıcı ve Sistem"
+msgstr "Gebruiker en systeem"
+
+msgid "Yönetici yetkisi (sudo) bu kullanıcıya verilecek. Alana dokununca ekran klavyesi açılır."
+msgstr "Deze gebruiker krijgt beheerdersrechten (sudo). Het schermtoetsenbord opent als je een veld aanraakt."
+
+msgid "Kullanıcı adı"
+msgstr "Gebruikersnaam"
+
+msgid "Bilgisayar adı"
+msgstr "Computernaam"
+
+msgid "Çok zayıf"
+msgstr "Zeer zwak"
+
+msgid "Zayıf"
+msgstr "Zwak"
+
+msgid "İyi"
+msgstr "Goed"
+
+msgid "Güçlü"
+msgstr "Sterk"
+
+msgid "Parola (tekrar)"
+msgstr "Wachtwoord (herhalen)"
+
+msgid "Parolalar eşleşiyor"
+msgstr "De wachtwoorden komen overeen"
+
+msgid "Parolalar eşleşmiyor"
+msgstr "De wachtwoorden komen niet overeen"
+
+msgid "Giriş PIN'i (6–8 rakam)"
+msgstr "Pincode (6–8 cijfers)"
+
+msgid "Giriş ekranında Öğretmen → PIN ile Giriş"
+msgstr "In het aanmeldscherm Leraar → Aanmelden met pincode"
+
+msgid "PIN (tekrar)"
+msgstr "Pincode (herhalen)"
+
+msgid "PIN'ler eşleşiyor"
+msgstr "De pincodes komen overeen"
+
+msgid "PIN'ler eşleşmiyor"
+msgstr "De pincodes komen niet overeen"
+
+msgid "root parolası kullanıcı parolasıyla aynı olsun"
+msgstr "wachtwoord van de gebruiker ook voor root gebruiken"
+
+msgid "Kurulum Tamamlandı"
+msgstr "Installatie voltooid"
+
+msgid "Kurulum Başarısız"
+msgstr "Installatie mislukt"
+
+msgid "Kuruluyor…"
+msgstr "Bezig met installeren…"
+
+msgid "Özet"
+msgstr "Overzicht"
+
+msgid "Kurulum ortamını çıkarıp yeniden başlatabilirsiniz."
+msgstr "Je kunt het installatiemedium verwijderen en herstarten."
+
+msgid "Başlamadan önce seçimlerinizi gözden geçirin. Bu işlem geri alınamaz."
+msgstr "Controleer je keuzes voordat je begint. Dit kan niet ongedaan worden gemaakt."
+
+msgid "İlk açılışta bir adım kaldı (Secure Boot)"
+msgstr "Nog één stap bij de eerste start (Secure Boot)"
+
+msgid "Dokunmatik sürücünün yüklenebilmesi için bu makinenin anahtarı onaylanmalı. Klavye gerekir.\n1. Yeniden başlatınca gelen mavi ekranda 10 saniye içinde bir tuşa basın.\n2. \"Enroll MOK\" → \"Continue\" → \"Yes\" seçin, yandaki kodu yazın, sonra \"Reboot\".\nEkran geçilirse kayıt sonradan istenebilir: sudo mokutil --import /var/lib/dkms/mok.pub"
+msgstr "De sleutel van dit apparaat moet worden goedgekeurd om het aanraakstuurprogramma te laden. Een toetsenbord is nodig.\n1. Druk na het herstarten binnen 10 seconden op een toets in het blauwe scherm.\n2. Kies \"Enroll MOK\" → \"Continue\" → \"Yes\", typ de code hiernaast en kies \"Reboot\".\nMis je het scherm, dan kan het later alsnog: sudo mokutil --import /var/lib/dkms/mok.pub"
+
+msgid "Kod"
+msgstr "Code"
+
+msgid "Kurulum yarıda kesilirse disk kullanılamaz durumda kalır."
+msgstr "Als de installatie wordt onderbroken, is de schijf onbruikbaar."
+
+msgid "Yeniden Dene"
+msgstr "Opnieuw proberen"
+
+msgid "Kurulumu Başlat"
+msgstr "Installatie starten"
+
+msgid "Devam et"
+msgstr "Doorgaan"
+
+msgid "Evet, iptal et"
+msgstr "Ja, annuleren"
+
+msgid "Yeniden Başlat"
+msgstr "Herstarten"
+
+msgid "Gizle"
+msgstr "Verbergen"
+
+msgid "Göster"
+msgstr "Tonen"
+
+msgid "Bölümleme"
+msgstr "Partitionering"
+
+msgid "Kurulum"
+msgstr "Installatie"
+
+msgid "Dil: {}"
+msgstr "Taal: {}"
+
+msgid "Klavye: {}"
+msgstr "Toetsenbord: {}"
+
+msgid "Saat dilimi: {}"
+msgstr "Tijdzone: {}"
+
+msgid "Bilgisayar adı: {}"
+msgstr "Computernaam: {}"
+
+msgid "Kullanıcı: {}"
+msgstr "Gebruiker: {}"
+
+msgid "Önyükleme: {}"
+msgstr "Opstarten: {}"
+
+msgid "BIOS (eski)"
+msgstr "BIOS (oud)"
+
+msgid "⚠ Yukarıda biçimlendirilecek olarak işaretlenen bölümlerdeki TÜM veriler silinecek."
+msgstr "⚠ ALLE gegevens op de partities die hierboven voor formatteren zijn aangevinkt worden gewist."
+
+msgid "İptal ediliyor…"
+msgstr "Bezig met annuleren…"
+
+msgid "Kurulum başarısız: {}"
+msgstr "Installatie mislukt: {}"
+
+msgid "Boş alan — {}"
+msgstr "Vrije ruimte — {}"
+
+msgid "{} — {} (boş alanda #{})"
+msgstr "{} — {} (in vrije ruimte nr. {})"
+
+msgid "Hedef disk: {}"
+msgstr "Doelschijf: {}"
+
+msgid "Düzen: otomatik (disk tamamen silinecek)"
+msgstr "Indeling: automatisch (de schijf wordt helemaal gewist)"
+
+msgid "kalan alan"
+msgstr "resterende ruimte"
+
+msgid "Düzen: elle (yalnızca seçilen bölümler değişecek)"
+msgstr "Indeling: handmatig (alleen de gekozen partities veranderen)"
+
+msgid "biçimlendirilecek → {}"
+msgstr "wordt geformatteerd → {}"
+
+msgid "korunacak"
+msgstr "blijft behouden"
+
+msgid "silinecek"
+msgstr "wordt verwijderd"
+
+msgid "yeni bölüm → {}"
+msgstr "nieuwe partitie → {}"
+
+msgid "Kullanma"
+msgstr "Niet gebruiken"
+
+msgid "Kök dizin (/)"
+msgstr "Root (/)"
+
+msgid "Takas"
+msgstr "Swap"
+
+msgid "kurulum kullanıcı tarafından iptal edildi"
+msgstr "de installatie is door de gebruiker geannuleerd"
+
+msgid "`{}` başlatılamadı"
+msgstr "kan `{}` niet starten"
+
+msgid "alt sürecin çıktısı okunamadı"
+msgstr "kan de uitvoer van het kindproces niet lezen"
+
+msgid "alt süreç beklenemedi"
+msgstr "kan niet op het kindproces wachten"
+
+msgid "stderr thread paniği"
+msgstr "stderr-thread vastgelopen"
+
+msgid "`{}` başarısız oldu ({}):\n{}"
+msgstr "`{}` mislukt ({}):\n{}"
+
+msgid "`{}` başarısız oldu ({}): {}"
+msgstr "`{}` mislukt ({}): {}"
+
+msgid "çıktı geçerli UTF-8 değil"
+msgstr "de uitvoer is geen geldige UTF-8"
+
+msgid "`{}` girdisine yazılamadı"
+msgstr "kan niet naar de invoer van `{}` schrijven"
+
+msgid "biçimlendirilmemiş"
+msgstr "niet geformatteerd"
+
+msgid "lsblk çalıştırılamadı — util-linux kurulu mu?"
+msgstr "kan lsblk niet uitvoeren — is util-linux geïnstalleerd?"
+
+msgid "lsblk çıktısı ayrıştırılamadı"
+msgstr "kan de uitvoer van lsblk niet verwerken"
+
+msgid "Bilinmeyen aygıt"
+msgstr "Onbekend apparaat"
+
+msgid "sfdisk çıktısı ayrıştırılamadı"
+msgstr "kan de uitvoer van sfdisk niet verwerken"
+
+msgid "Disk bölümleniyor…"
+msgstr "Schijf wordt gepartitioneerd…"
+
+msgid "Dosya sistemleri oluşturuluyor…"
+msgstr "Bestandssystemen worden gemaakt…"
+
+msgid "Hedef bağlanıyor…"
+msgstr "Doel wordt aangekoppeld…"
+
+msgid "Taban sistem kuruluyor…"
+msgstr "Basissysteem wordt geïnstalleerd…"
+
+msgid "Sistem yapılandırılıyor…"
+msgstr "Systeem wordt ingesteld…"
+
+msgid "Çekirdek modülleri imzalanıyor…"
+msgstr "Kernelmodules worden ondertekend…"
+
+msgid "Kullanıcı oluşturuluyor…"
+msgstr "Gebruiker wordt gemaakt…"
+
+msgid "Önyükleyici kuruluyor…"
+msgstr "Opstartlader wordt geïnstalleerd…"
+
+msgid "Temizleniyor…"
+msgstr "Opruimen…"
+
+msgid "aşama başarısız: {}"
+msgstr "stap mislukt: {}"
+
+msgid "{} altında squashfs bulunamadı — canlı ortamdan mı çalıştırılıyor?"
+msgstr "geen squashfs gevonden onder {} — draait dit vanaf het livesysteem?"
+
+msgid "Arch tabanlı sistem: modül imzalama yok (Secure Boot kapalı olmalı)."
+msgstr "Systeem op basis van Arch: geen ondertekening van modules (Secure Boot moet uit staan)."
+
+msgid "dkms yok: imzalanacak modül yok."
+msgstr "geen dkms: geen modules om te ondertekenen."
+
+msgid "kalıptan gelen {} silindi"
+msgstr "{} uit de image verwijderd"
+
+msgid "dkms status okunamadı"
+msgstr "kan de dkms-status niet lezen"
+
+msgid "Kurulu DKMS modülü yok."
+msgstr "Er zijn geen DKMS-modules geïnstalleerd."
+
+msgid "dkms yeni imzalama anahtarı üretmedi ({} yok)"
+msgstr "dkms heeft geen nieuwe ondertekeningssleutel gemaakt ({} ontbreekt)"
+
+msgid "Modüller bu makineye özel anahtarla imzalandı."
+msgstr "De modules zijn ondertekend met een eigen sleutel van dit apparaat."
+
+msgid "Secure Boot: anahtar MOK kaydı için sıraya alındı."
+msgstr "Secure Boot: sleutel klaargezet voor MOK-registratie."
+
+msgid "UYARI: MOK kaydı istenemedi ({}). Kurulumdan sonra: sudo mokutil --import {}"
+msgstr "WAARSCHUWING: MOK-registratie kon niet worden aangevraagd ({}). Na de installatie: sudo mokutil --import {}"
+
+msgid "Elle bölümleme: bölüm tablosu korunuyor."
+msgstr "Handmatig partitioneren: de partitietabel blijft behouden."
+
+msgid "{}: {} hazır"
+msgstr "{}: {} gereed"
+
+msgid "kök bölüm planda yok"
+msgstr "geen rootpartitie in het plan"
+
+msgid "Canlı ortam ayarları temizlendi."
+msgstr "Instellingen van het livesysteem opgeruimd."
+
+msgid "canlı ortam kullanıcısı siliniyor: {}"
+msgstr "livegebruiker wordt verwijderd: {}"
+
+msgid "pacman anahtarlığı oluşturuluyor…"
+msgstr "sleutelbos van pacman wordt gemaakt…"
+
+msgid "{} okunamadı"
+msgstr "kan {} niet lezen"
+
+msgid "{} yazılamadı"
+msgstr "kan {} niet schrijven"
+
+msgid "kalıpta çekirdek yok ({}/*/vmlinuz)"
+msgstr "geen kernel in de image ({}/*/vmlinuz)"
+
+msgid "/etc/passwd okunamadı"
+msgstr "kan /etc/passwd niet lezen"
+
+msgid "{} /etc/passwd içinde yok"
+msgstr "{} staat niet in /etc/passwd"
+
+msgid "{} oluşturulamadı"
+msgstr "kan {} niet maken"
+
+msgid "{} için UUID okunamadı"
+msgstr "kan de UUID van {} niet lezen"
+
+msgid "{} okunamadı — tzdata kurulu mu?"
+msgstr "kan {} niet lezen — is tzdata geïnstalleerd?"
+
+msgid "EFI Sistem Bölümü"
+msgstr "EFI-systeempartitie"
+
+msgid "BIOS önyükleme bölümü"
+msgstr "BIOS-opstartpartitie"
+
+msgid "Takas alanı"
+msgstr "Swapruimte"
+
+msgid "biçimlendirilmez"
+msgstr "niet geformatteerd"
+
+msgid "{} kurulum için uygun değil (en az {} gerekli)"
+msgstr "{} is niet geschikt voor de installatie (minstens {} nodig)"
+
+msgid "BacakOS Kur"
+msgstr "BacakOS installeren"
+
+msgid "Sistem Yükleyici"
+msgstr "Systeeminstallatie"
+
+msgid "BacakOS'u sabit diske kurar"
+msgstr "Installeert BacakOS op de harde schijf"
+
+msgid "Vazgeç"
+msgstr "Annuleren"
+
+msgid "Sürüm {}"
+msgstr "Versie {}"
+
+msgid "Telefonla iki adımlı giriş ayarı."
+msgstr "Aanmelden in twee stappen met de telefoon."
+
+msgid "Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri."
+msgstr "Vrije software onder GNU GPL 3.0 of later."
+
+msgid "Hakkında"
+msgstr "Over"
+
+msgid "İki adımlı giriş: giriş ekranında paroladan sonra telefonunuzdaki Bacak Onay uygulamasının ürettiği 6 haneli kod da sorulur. Parolanız ele geçse bile telefonunuz olmadan oturum açılamaz."
+msgstr "Aanmelden in twee stappen: na het wachtwoord vraagt het aanmeldscherm ook de 6-cijferige code van de app Bacak Onay op je telefoon. Zelfs als je wachtwoord gestolen wordt, kan niemand zich zonder je telefoon aanmelden."
+
+msgid "Ayarı görmek ve değiştirmek için yönetici parolanızı girin:"
+msgstr "Voer je beheerderswachtwoord in om de instelling te zien en te wijzigen:"
+
+msgid "Devam"
+msgstr "Doorgaan"
+
+msgid "Telefonu eşle"
+msgstr "Telefoon koppelen"
+
+msgid "1. Telefonda Bacak Onay'ı açın, + → QR tara ile soldaki kodu okutun."
+msgstr "1. Open Bacak Onay op de telefoon en scan de code links met + → QR scannen."
+
+msgid "2. Uygulamada beliren kodu yazın:"
+msgstr "2. Typ de code die de app toont:"
+
+msgid "Onayla"
+msgstr "Bevestigen"
+
+msgid "Denetleniyor…"
+msgstr "Controleren…"
+
+msgid "İki adımlı giriş AÇIK"
+msgstr "Aanmelden in twee stappen staat AAN"
+
+msgid "Girişte paroladan sonra telefondaki kod sorulur. Yeni bir telefona geçtiyseniz yeniden eşleyin; eski telefondaki kayıt geçersiz olur."
+msgstr "Na het wachtwoord wordt de code op de telefoon gevraagd. Heb je een nieuwe telefoon, koppel dan opnieuw; de registratie op de oude vervalt."
+
+msgid "Yeni telefonla yeniden eşle"
+msgstr "Nieuwe telefoon koppelen"
+
+msgid "İki adımlı girişi kapat"
+msgstr "Aanmelden in twee stappen uitzetten"
+
+msgid "İki adımlı giriş KAPALI"
+msgstr "Aanmelden in twee stappen staat UIT"
+
+msgid "Açmak için telefona Bacak Onay uygulamasını kurun, uygulamada kasayı oluşturun (telefonda ekran kilidi olmalı) ve aşağıdaki düğmeye basın."
+msgstr "Installeer om het aan te zetten de app Bacak Onay op de telefoon, maak in de app de kluis aan (de telefoon heeft schermvergrendeling nodig) en druk op de knop hieronder."
+
+msgid "Telefonu eşle ve aç"
+msgstr "Telefoon koppelen en aanzetten"
+
+msgid "Başlatılamadı: {}"
+msgstr "Kon niet starten: {}"
+
+msgid "QR hazırlanıyor…"
+msgstr "QR-code wordt voorbereid…"
+
+msgid "QR oluşturulamadı (zaman aşımı). Yeniden deneyin."
+msgstr "De QR-code kon niet worden gemaakt (time-out). Probeer het opnieuw."
+
+msgid "Kod tutmadı ({}). Telefonun saati otomatik mi? Yeni kodu yazın."
+msgstr "De code klopt niet ({}). Staat de klok van de telefoon op automatisch? Typ de nieuwe code."
+
+msgid "✓ Etkin. Bir sonraki girişte paroladan sonra Bacak Onay kodu sorulacak."
+msgstr "✓ Actief. Bij de volgende aanmelding wordt na het wachtwoord de code van Bacak Onay gevraagd."
+
+msgid "Vazgeçildi; hiçbir şey değişmedi."
+msgstr "Geannuleerd; er is niets veranderd."
+
+msgid "3 hatalı deneme; hiçbir şey değişmedi. Yeniden deneyebilirsiniz."
+msgstr "3 foute pogingen; er is niets veranderd. Je kunt het opnieuw proberen."
+
+msgid "Bu hesapta iki adımlı giriş zaten açık."
+msgstr "Aanmelden in twee stappen staat voor dit account al aan."
+
+msgid "QR oluşturulamadı."
+msgstr "De QR-code kon niet worden gemaakt."
+
+msgid "Emin misiniz? Kapatmak için yeniden dokunun"
+msgstr "Weet je het zeker? Tik nog eens om uit te zetten"
+
+msgid "İki adımlı giriş kapatıldı. Telefondaki kaydı da silebilirsiniz."
+msgstr "Aanmelden in twee stappen is uitgezet. Je kunt ook de registratie op de telefoon verwijderen."
+
+msgid "İşlem yapılamadı: {}"
+msgstr "Niet gelukt: {}"
+
+msgid "Parola yanlış ya da bu hesap yönetici (sudo) yetkisine sahip değil."
+msgstr "Het wachtwoord is fout of dit account heeft geen beheerdersrechten (sudo)."
+
+msgid "G/Ç hatası: {}"
+msgstr "I/O-fout: {}"
+
+msgid "güvensiz kayıt: {}"
+msgstr "onveilige registratie: {}"
+
+msgid "bozuk kayıt: {}"
+msgstr "beschadigde registratie: {}"
+
+msgid "geçersiz kullanıcı adı"
+msgstr "ongeldige gebruikersnaam"
+
+msgid "{} izinleri {} (grup/diğerleri erişememeli)"
+msgstr "{} rechten {} (groep/anderen mogen geen toegang hebben)"
+
+msgid "{} dizin değil"
+msgstr "{} is geen map"
+
+msgid "{} sembolik bağlantı"
+msgstr "{} is een symbolische koppeling"
+
+msgid "{} normal dosya değil"
+msgstr "{} is geen gewoon bestand"
+
+msgid "anahtar=değer bekleniyordu"
+msgstr "sleutel=waarde verwacht"
+
+msgid "secret base32 değil"
+msgstr "secret is geen base32"
+
+msgid "secret 80 bitten kısa"
+msgstr "secret is korter dan 80 bits"
+
+msgid "digits 6/8, period 15–300 olmalı"
+msgstr "digits moet 6/8 zijn, period 15–300"
+
+msgid "kullanıcı belirtin (ör. `sudo bacakonay kur ayse`)"
+msgstr "geef een gebruiker op (bijv. `sudo bacakonay kur ayse`)"
+
+msgid "geçersiz kullanıcı adı: {}"
+msgstr "ongeldige gebruikersnaam: {}"
+
+msgid "sistemde böyle bir kullanıcı yok: {}"
+msgstr "deze gebruiker bestaat niet op het systeem: {}"
+
+msgid "geçersiz hane sayısı: {}"
+msgstr "ongeldig aantal cijfers: {}"
+
+msgid "hane sayısı 6 ya da 8 olmalı"
+msgstr "het aantal cijfers moet 6 of 8 zijn"
+
+msgid "{} zaten kayıtlı. Yeni anahtar eski telefon kaydını geçersiz kılar; emin iseniz `--zorla` ekleyin."
+msgstr "{} is al geregistreerd. Een nieuwe sleutel maakt de oude registratie op de telefoon ongeldig; voeg `--zorla` toe als je het zeker weet."
+
+msgid "kod onayı için etkileşimli terminal gerekli"
+msgstr "voor het bevestigen van de code is een interactieve terminal nodig"
+
+msgid "iptal edildi; hiçbir şey değiştirilmedi"
+msgstr "geannuleerd; er is niets gewijzigd"
+
+msgid "3 hatalı deneme; hiçbir şey değiştirilmedi"
+msgstr "3 foute pogingen; er is niets gewijzigd"
+
+msgid "arayüz kipi yalnız `sudo` ile çalışır"
+msgstr "de interfacemodus werkt alleen met `sudo`"
+
+msgid "{} kayıtlı değil"
+msgstr "{} is niet geregistreerd"
+
+msgid "kod geçersiz (saat kayması ya da yanlış kayıt?)"
+msgstr "ongeldige code (klok loopt af of verkeerde registratie?)"
+
+msgid "İki adımlı giriş"
+msgstr "Aanmelden in twee stappen"
+
+msgid "Giriş ekranında telefondaki kodu da soran iki adımlı doğrulamayı açın veya kapatın"
+msgstr "Zet de controle in twee stappen, die bij het aanmelden ook de code op de telefoon vraagt, aan of uit"
+
+msgid "Dokunmatik tahtalar için, sayfanın üzerine yazılıp çizilebilen web tarayıcısı."
+msgstr "Webbrowser voor aanraakborden waarin je op de pagina kunt schrijven en tekenen."
+
+msgid "Hazırlanıyor…"
+msgstr "Voorbereiden…"
+
+msgid "Aç"
+msgstr "Openen"
+
+msgid "Klasörü aç"
+msgstr "Map openen"
+
+msgid "İptal edildi"
+msgstr "Geannuleerd"
+
+msgid "İndirilemedi: {}"
+msgstr "Downloaden mislukt: {}"
+
+msgid "İndirildi · {}"
+msgstr "Gedownload · {}"
+
+msgid "Bağlantıyı kopyala"
+msgstr "Koppeling kopiëren"
+
+msgid "Yeni sekmede aç"
+msgstr "In nieuw tabblad openen"
+
+msgid "Kopyala"
+msgstr "Kopiëren"
+
+msgid "Yapıştır"
+msgstr "Plakken"
+
+msgid "Tümünü seç"
+msgstr "Alles selecteren"
+
+msgid "Bağlantı panoya kopyalandı"
+msgstr "Koppeling naar klembord gekopieerd"
+
+msgid "Panoya kopyalandı"
+msgstr "Naar klembord gekopieerd"
+
+msgid "Yeni sekme"
+msgstr "Nieuw tabblad"
+
+msgid "Geri"
+msgstr "Terug"
+
+msgid "İleri"
+msgstr "Vooruit"
+
+msgid "Yenile"
+msgstr "Vernieuwen"
+
+msgid "Ana sayfa"
+msgstr "Startpagina"
+
+msgid "Adres yazın ya da arayın"
+msgstr "Typ een adres of zoek"
+
+msgid "Çiz"
+msgstr "Tekenen"
+
+msgid "Sayfanın üzerine yaz ve çiz"
+msgstr "Op de pagina schrijven en tekenen"
+
+msgid "Sayfanın adresini kopyala"
+msgstr "Adres van de pagina kopiëren"
+
+msgid "Rüzgar hakkında"
+msgstr "Over Rüzgar"
+
+msgid "Adres panoya kopyalandı"
+msgstr "Adres naar klembord gekopieerd"
+
+msgid "Sekmeyi kapat"
+msgstr "Tabblad sluiten"
+
+msgid "Kalem"
+msgstr "Pen"
+
+msgid "Fosforlu"
+msgstr "Markeerstift"
+
+msgid "Silgi"
+msgstr "Gum"
+
+msgid "İnce"
+msgstr "Dun"
+
+msgid "Orta"
+msgstr "Middel"
+
+msgid "Kalın"
+msgstr "Vet"
+
+msgid "Geri al"
+msgstr "Ongedaan maken"
+
+msgid "Bitir"
+msgstr "Klaar"
+
+msgid "Web Tarayıcısı"
+msgstr "Webbrowser"
+
+msgid "Sekmeli, üzerine yazılıp çizilebilen web tarayıcısı"
+msgstr "Webbrowser met tabbladen waarin je kunt schrijven en tekenen"
+
+msgid "Bacak Belge Görüntüleyici"
+msgstr "Bacak-documentviewer"
+
+msgid "Yükleniyor…"
+msgstr "Laden…"
+
+msgid "Bu belge parolayla korunuyor."
+msgstr "Dit document is beveiligd met een wachtwoord."
+
+msgid "Belge parolası"
+msgstr "Documentwachtwoord"
+
+msgid "Dosya yöneticisini aç"
+msgstr "Bestandsbeheer openen"
+
+msgid "Genişliğe sığdır"
+msgstr "Aan breedte aanpassen"
+
+msgid "Sayfaya sığdır"
+msgstr "Aan pagina aanpassen"
+
+msgid "Notları sil"
+msgstr "Notities verwijderen"
+
+msgid "Açık"
+msgstr "Licht"
+
+msgid "Koyu"
+msgstr "Donker"
+
+msgid "PDF, EPUB ve resim görüntüleyici."
+msgstr "Viewer voor PDF, EPUB en afbeeldingen."
+
+msgid "Açık belge yok. PDF, EPUB ya da resim dosyasını dosya yöneticisinde açın."
+msgstr "Geen document open. Open een PDF-, EPUB- of afbeeldingsbestand in bestandsbeheer."
+
+msgid "Bu dosya türü açılamıyor: {}"
+msgstr "Dit bestandstype kan niet worden geopend: {}"
+
+msgid "beklenmeyen renk biçimi"
+msgstr "onverwachte kleurindeling"
+
+msgid "dosya yolu UTF-8 değil"
+msgstr "het bestandspad is geen UTF-8"
+
+msgid "PDF açılamadı: dosya bozuk ya da PDF değil.\n\n({})"
+msgstr "Kan de PDF niet openen: het bestand is beschadigd of geen PDF.\n\n({})"
+
+msgid "Sayfa {} gösterilemedi: {}"
+msgstr "Kan pagina {} niet tonen: {}"
+
+msgid "PDF okunamadı: {}"
+msgstr "Kan de PDF niet lezen: {}"
+
+msgid "Belgede gösterilecek sayfa yok."
+msgstr "Het document heeft geen pagina's om te tonen."
+
+msgid "Parola yanlış."
+msgstr "Fout wachtwoord."
+
+msgid "Resim açılamadı: {}   {}/{}"
+msgstr "Kan de afbeelding niet openen: {}   {}/{}"
+
+msgid "EPUB açılamadı: dosya bozuk ya da EPUB değil.\n\n({})"
+msgstr "Kan het EPUB niet openen: het bestand is beschadigd of geen EPUB.\n\n({})"
+
+msgid "Kitapta okunacak bölüm yok."
+msgstr "Het boek heeft geen leesbare hoofdstukken."
+
+msgid "(Bu bölüm okunamadı.)"
+msgstr "(Dit hoofdstuk kon niet worden gelezen.)"
+
+msgid "Bölüm {}/{}"
+msgstr "Hoofdstuk {}/{}"
+
+msgid "Genişlik"
+msgstr "Breedte"
+
+msgid "Katalog yükleniyor…"
+msgstr "Catalogus wordt geladen…"
+
+msgid "Sırada"
+msgstr "In de wachtrij"
+
+msgid "Güncelle"
+msgstr "Bijwerken"
+
+msgid "Kurulu"
+msgstr "Geïnstalleerd"
+
+msgid "Kur"
+msgstr "Installeren"
+
+msgid "Güncelleme var"
+msgstr "Update beschikbaar"
+
+msgid "Uygulama bilgileri henüz indirilmemiş. Paket listesini yenileyin; şimdilik paketler adlarıyla listeleniyor."
+msgstr "De appgegevens zijn nog niet gedownload. Vernieuw de pakketlijst; voorlopig staan pakketten op naam."
+
+msgid "Uygulama bilgileri (AppStream) bulunamadı. Şimdilik paketler adlarıyla listeleniyor."
+msgstr "Appgegevens (AppStream) niet gevonden. Pakketten staan voorlopig op naam."
+
+msgid "Bekleyin…"
+msgstr "Even wachten…"
+
+msgid "GÜNÜN UYGULAMASI"
+msgstr "APP VAN DE DAG"
+
+msgid "Gösterilecek uygulama yok."
+msgstr "Geen apps om te tonen."
+
+msgid "{} uygulama"
+msgstr "{} apps"
+
+msgid "Uygulama ya da paket ara"
+msgstr "Zoek een app of pakket"
+
+msgid "Tümü"
+msgstr "Alles"
+
+msgid "Tüm paketler"
+msgstr "Alle pakketten"
+
+msgid "{} — sırada"
+msgstr "{} — in de wachtrij"
+
+msgid "Güncellemeler"
+msgstr "Updates"
+
+msgid "Kuyruk"
+msgstr "Wachtrij"
+
+msgid "Geçmiş"
+msgstr "Geschiedenis"
+
+msgid "Güncellemeler aranıyor…"
+msgstr "Zoeken naar updates…"
+
+msgid "Sisteminiz güncel"
+msgstr "Je systeem is bijgewerkt"
+
+msgid "{} güncelleme hazır"
+msgstr "{} updates klaar"
+
+msgid "Güncelleniyor…"
+msgstr "Bijwerken…"
+
+msgid "Tümünü Güncelle"
+msgstr "Alles bijwerken"
+
+msgid "{} kurulu uygulama"
+msgstr "{} geïnstalleerde apps"
+
+msgid ".deb dosyası kur"
+msgstr ".deb-bestand installeren"
+
+msgid "Kuyrukta iş yok."
+msgstr "De wachtrij is leeg."
+
+msgid "Henüz işlem yapılmadı."
+msgstr "Nog niets gedaan."
+
+msgid "Kaynak:"
+msgstr "Bron:"
+
+msgid "Kaynak"
+msgstr "Bron"
+
+msgid "Sürüm"
+msgstr "Versie"
+
+msgid "Sırada bekliyor"
+msgstr "Wacht in de rij"
+
+msgid "Kurulu paket"
+msgstr "Geïnstalleerd pakket"
+
+msgid "Kurulum özeti"
+msgstr "Installatieoverzicht"
+
+msgid "Bağımlılıklar hesaplanıyor…"
+msgstr "Afhankelijkheden worden berekend…"
+
+msgid "Ek paketleri gizle"
+msgstr "Extra pakketten verbergen"
+
+msgid "Ek paketleri göster"
+msgstr "Extra pakketten tonen"
+
+msgid "İzinler ve erişim"
+msgstr "Rechten en toegang"
+
+msgid "Paket: {}"
+msgstr "Pakket: {}"
+
+msgid "Lisans: {}"
+msgstr "Licentie: {}"
+
+msgid ".deb dosyası seç"
+msgstr "Kies een .deb-bestand"
+
+msgid "İndirilenler ve ev dizininde .deb dosyası bulunamadı.\nDosya yöneticisinden bir .deb dosyasını Küme ile de açabilirsiniz."
+msgstr "Geen .deb-bestand gevonden in Downloads of de persoonlijke map.\nJe kunt een .deb-bestand ook vanuit bestandsbeheer met Küme openen."
+
+msgid "Keşfet"
+msgstr "Ontdekken"
+
+msgid "Kategoriler"
+msgstr "Categorieën"
+
+msgid "Ara"
+msgstr "Zoeken"
+
+msgid "Kitaplık"
+msgstr "Bibliotheek"
+
+msgid "Dokunmatik uygulama mağazası ve paket yöneticisi (APT, Flatpak, .deb)."
+msgstr "Appwinkel en pakketbeheer voor aanraakschermen (APT, Flatpak, .deb)."
+
+msgid "apt-get çalıştırılamadı: {}"
+msgstr "Kan apt-get niet uitvoeren: {}"
+
+msgid "Başka bir paket işlemi sürüyor (dpkg kilitli). Bitince yeniden deneyin."
+msgstr "Er loopt een andere pakketbewerking (dpkg is vergrendeld). Probeer het daarna opnieuw."
+
+msgid "Paket depoda bulunamadı. Paket listesini yenileyip yeniden deneyin."
+msgstr "Pakket niet gevonden in de pakketbron. Vernieuw de pakketlijst en probeer het opnieuw."
+
+msgid "Bağımlılıklar karşılanamıyor.{}"
+msgstr "Er kan niet aan de afhankelijkheden worden voldaan.{}"
+
+msgid "Diskte yeterli boş yer yok."
+msgstr "Te weinig vrije schijfruimte."
+
+msgid "Paketler indirilemedi: ağ bağlantısını denetleyin."
+msgstr "Kan de pakketten niet downloaden: controleer de netwerkverbinding."
+
+msgid "Önceki bir kurulum yarım kalmış. Önce onarım gerekiyor (dpkg --configure -a)."
+msgstr "Een eerdere installatie is halverwege gestopt en moet eerst worden hersteld (dpkg --configure -a)."
+
+msgid "Dosya geçerli bir .deb paketi değil."
+msgstr "Het bestand is geen geldig .deb-pakket."
+
+msgid "Bu işlem temel sistem paketlerini kaldırırdı; engellendi."
+msgstr "Dit zou essentiële systeempakketten verwijderen; geblokkeerd."
+
+msgid "Bilinmeyen hata"
+msgstr "Onbekende fout"
+
+msgid "Dikkat: "
+msgstr "Let op: "
+
+msgid "flatpak çalıştırılamadı: {}"
+msgstr "Kan flatpak niet uitvoeren: {}"
+
+msgid "flatpak hata verdi"
+msgstr "flatpak meldde een fout"
+
+msgid "uygulama meta verisi bulunamadı"
+msgstr "metagegevens van de app niet gevonden"
+
+msgid "{}sistem hizmetiyle konuşur: {}"
+msgstr "{}praat met een systeemdienst: {}"
+
+msgid " (salt okunur)"
+msgstr " (alleen-lezen)"
+
+msgid "Ağ erişimi"
+msgstr "Netwerktoegang"
+
+msgid "Paylaşım: {}"
+msgstr "Delen: {}"
+
+msgid "X11 ekranı (diğer pencereleri görebilir)"
+msgstr "X11-scherm (kan andere vensters zien)"
+
+msgid "Ses (hoparlör ve mikrofon)"
+msgstr "Geluid (luidspreker en microfoon)"
+
+msgid "Yazıcılar"
+msgstr "Printers"
+
+msgid "SSH anahtarları"
+msgstr "SSH-sleutels"
+
+msgid "GPG anahtarları"
+msgstr "GPG-sleutels"
+
+msgid "Akıllı kart okuyucular"
+msgstr "Smartcardlezers"
+
+msgid "{}oturum veri yoluna (D-Bus) tam erişim; korumalı alanın dışına çıkabilir"
+msgstr "{}volledige toegang tot de sessiebus (D-Bus); kan uit de sandbox komen"
+
+msgid "{}sistem veri yoluna (D-Bus) tam erişim"
+msgstr "{}volledige toegang tot de systeembus (D-Bus)"
+
+msgid "Tüm aygıtlar (kamera, USB…)"
+msgstr "Alle apparaten (camera, USB…)"
+
+msgid "Ekran kartı hızlandırması"
+msgstr "Grafische versnelling"
+
+msgid "Sanallaştırma"
+msgstr "Virtualisatie"
+
+msgid "Giriş aygıtları (klavye, fare…)"
+msgstr "Invoerapparaten (toetsenbord, muis…)"
+
+msgid "USB aygıtları"
+msgstr "USB-apparaten"
+
+msgid "Aygıt: {}"
+msgstr "Apparaat: {}"
+
+msgid "{}geliştirici kipi: diğer süreçleri izleyebilir"
+msgstr "{}ontwikkelaarsmodus: kan andere processen bekijken"
+
+msgid "Özellik: {}"
+msgstr "Functie: {}"
+
+msgid "Diğer izin: {}={}"
+msgstr "Ander recht: {}={}"
+
+msgid "{} klasörü{}"
+msgstr "map {}{}"
+
+msgid "Tüm dosyalar (salt okunur)"
+msgstr "Alle bestanden (alleen-lezen)"
+
+msgid "{}tüm dosyalara yazabilir; korumalı alanın dışına çıkabilir"
+msgstr "{}kan in alle bestanden schrijven; kan uit de sandbox komen"
+
+msgid "Ev dizinindeki tüm dosyalar (salt okunur)"
+msgstr "Alle bestanden in de persoonlijke map (alleen-lezen)"
+
+msgid "{}ev dizinindeki tüm dosyalara yazabilir (başlangıç betikleri dahil)"
+msgstr "{}kan in alle bestanden in de persoonlijke map schrijven (ook opstartscripts)"
+
+msgid "Sistem programları (/usr){}"
+msgstr "Systeemprogramma's (/usr){}"
+
+msgid "Sistem ayarları (/etc){}"
+msgstr "Systeeminstellingen (/etc){}"
+
+msgid "İndirilenler"
+msgstr "Downloads"
+
+msgid "Belgeler"
+msgstr "Documenten"
+
+msgid "Resimler"
+msgstr "Afbeeldingen"
+
+msgid "Müzik"
+msgstr "Muziek"
+
+msgid "Videolar"
+msgstr "Video's"
+
+msgid "Masaüstü"
+msgstr "Bureaublad"
+
+msgid "Ortak"
+msgstr "Openbaar"
+
+msgid "Şablonlar"
+msgstr "Sjablonen"
+
+msgid "Takılı diskler{}"
+msgstr "Aangesloten schijven{}"
+
+msgid "Ekran ve ses yakalama (PipeWire)"
+msgstr "Scherm- en geluidsopname (PipeWire)"
+
+msgid "Dosyaları okuyabilir: {}"
+msgstr "Kan bestanden lezen: {}"
+
+msgid "{}dosyalara yazabilir: {}"
+msgstr "{}kan in bestanden schrijven: {}"
+
+msgid "{}korumalı alanın dışında komut çalıştırabilir"
+msgstr "{}kan opdrachten buiten de sandbox uitvoeren"
+
+msgid "{}oturum hizmetiyle konuşur: {}"
+msgstr "{}praat met een sessiedienst: {}"
+
+msgid "D-Bus hizmeti sunar: {}"
+msgstr "Biedt een D-Bus-dienst aan: {}"
+
+msgid "Başka bir uygulamayla konuşur: {}"
+msgstr "Praat met een andere app: {}"
+
+msgid "Oca"
+msgstr "jan"
+
+msgid "Şub"
+msgstr "feb"
+
+msgid "Mar"
+msgstr "mrt"
+
+msgid "Nis"
+msgstr "apr"
+
+msgid "May"
+msgstr "mei"
+
+msgid "Haz"
+msgstr "jun"
+
+msgid "Tem"
+msgstr "jul"
+
+msgid "Ağu"
+msgstr "aug"
+
+msgid "Eyl"
+msgstr "sep"
+
+msgid "Eki"
+msgstr "okt"
+
+msgid "Kas"
+msgstr "nov"
+
+msgid "İnternet"
+msgstr "Internet"
+
+msgid "Medya"
+msgstr "Media"
+
+msgid "Grafik"
+msgstr "Grafisch"
+
+msgid "Geliştirme"
+msgstr "Ontwikkeling"
+
+msgid "Ofis"
+msgstr "Kantoor"
+
+msgid "Eğitim"
+msgstr "Onderwijs"
+
+msgid "Oyun"
+msgstr "Spellen"
+
+msgid "Sistem"
+msgstr "Systeem"
+
+msgid "Kaldırma"
+msgstr "Verwijderen"
+
+msgid "Güncelleme"
+msgstr "Bijwerken"
+
+msgid "Liste yenileme"
+msgstr "Lijst vernieuwen"
+
+msgid "Yetkili yardımcı başlatılamadı: {}"
+msgstr "Kan het hulpprogramma met rechten niet starten: {}"
+
+msgid "Yetkilendirme yapılamadı: Polkit kimlik doğrulama aracı çalışmıyor."
+msgstr "Machtigen niet mogelijk: de Polkit-authenticatieagent draait niet."
+
+msgid "Yetki verilmedi: parola sorusu iptal edildi."
+msgstr "Geen toestemming: de wachtwoordvraag is geannuleerd."
+
+msgid "Yetki verilmedi: parola sorusu iptal edildi ya da parola doğrulanamadı."
+msgstr "Geen toestemming: de wachtwoordvraag is geannuleerd of het wachtwoord kon niet worden gecontroleerd."
+
+msgid "Yetki verilmedi."
+msgstr "Geen toestemming."
+
+msgid "Yetkili yardımcı başlatılamadı."
+msgstr "Kan het hulpprogramma met rechten niet starten."
+
+msgid "Yetki bekleniyor"
+msgstr "Wachten op toestemming"
+
+msgid "Yetkili yardımcıya ulaşılamadı."
+msgstr "Het hulpprogramma met rechten is niet bereikbaar."
+
+msgid "Yetkili yardımcı beklenmedik biçimde kapandı."
+msgstr "Het hulpprogramma met rechten is onverwacht gestopt."
+
+msgid "flatpak başarısız oldu"
+msgstr "flatpak is mislukt"
+
+msgid "Başka bir paket işlemi bitmeyi bekliyor ({}, {})"
+msgstr "Wacht op een andere pakketbewerking ({}, {})"
+
+msgid "Editörün Seçimi"
+msgstr "Keuze van de redactie"
+
+msgid "Ekibimizin önerdikleri"
+msgstr "Aanbevolen door ons team"
+
+msgid "Popüler Dokunmatik Araçlar"
+msgstr "Populaire aanraakapps"
+
+msgid "Parmak ve kalemle rahat kullanılanlar"
+msgstr "Prettig te gebruiken met vinger en pen"
+
+msgid "Fen, matematik, dil ve daha fazlası"
+msgstr "Natuurwetenschappen, wiskunde, talen en meer"
+
+msgid "Sistem ve Ağ"
+msgstr "Systeem en netwerk"
+
+msgid "Bakım, güvenlik ve bağlantı araçları"
+msgstr "Hulpmiddelen voor onderhoud, beveiliging en verbinding"
+
+msgid "Yaratıcılık"
+msgstr "Creativiteit"
+
+msgid "Çizim, fotoğraf, ses ve video"
+msgstr "Tekenen, foto, geluid en video"
+
+msgid "Ofis ve Verimlilik"
+msgstr "Kantoor en productiviteit"
+
+msgid "Oyunlar"
+msgstr "Spellen"
+
+msgid "Flathub'dan"
+msgstr "Van Flathub"
+
+msgid "Korumalı alanda çalışan Flatpak uygulamaları"
+msgstr "Flatpak-apps die in een sandbox draaien"
+
+msgid "{} (yeni yapı)"
+msgstr "{} (nieuwe build)"
+
+msgid "Son denetim: az önce"
+msgstr "Laatste controle: zojuist"
+
+msgid "{} sistem paketi"
+msgstr "{} systeempakketten"
+
+msgid "{} iş sırada"
+msgstr "{} taken in de wachtrij"
+
+msgid "Ad, açıklama ya da paket adıyla arayın; çiplerle daraltın."
+msgstr "Zoek op naam, beschrijving of pakketnaam; verfijn met de labels."
+
+msgid "Sonuç bulunamadı. \"Tüm paketler\" çipiyle uygulama olmayan paketleri de arayabilirsiniz."
+msgstr "Geen resultaten. Met het label \"Alle pakketten\" kun je ook pakketten zoeken die geen app zijn."
+
+msgid "İlk 300 sonuç"
+msgstr "Eerste 300 resultaten"
+
+msgid "{} sonuç"
+msgstr "{} resultaten"
+
+msgid "İndirilecek: en çok {}"
+msgstr "Te downloaden: hoogstens {}"
+
+msgid "Diskte kapladığı"
+msgstr "Gebruikte schijfruimte"
+
+msgid "Diskte kaplayacak"
+msgstr "Benodigde schijfruimte"
+
+msgid "Çalışma ortamı: {} {} (kurulu değilse o da indirilir)"
+msgstr "Runtime: {} {} (wordt ook gedownload als die niet geïnstalleerd is)"
+
+msgid "İzinler okunamadı."
+msgstr "Kan de rechten niet lezen."
+
+msgid "Uygulamanın izinleri okunamadı ({}); izinleri görülmeden kurulum yapılmaz."
+msgstr "Kan de rechten van de app niet lezen ({}); zonder ze te zien wordt niet geïnstalleerd."
+
+msgid "Korumalı alanda (sandbox) çalışır, ancak bazı izinleri bu sınırı aşar:"
+msgstr "Draait in een sandbox, maar sommige rechten gaan over die grens heen:"
+
+msgid "Korumalı alanda (sandbox) çalışır; erişimi aşağıdakilerle sınırlıdır:"
+msgstr "Draait in een sandbox; de toegang is beperkt tot het volgende:"
+
+msgid "Özel bir izin istemiyor"
+msgstr "Vraagt geen bijzondere rechten"
+
+msgid "Bu uygulama korumalı alanın dışına çıkabilecek izinler istiyor (\"Dikkat\" ile işaretli). Yalnız güvendiğiniz uygulamaları kurun."
+msgstr "Deze app vraagt rechten waarmee hij uit de sandbox kan komen (aangeduid met \"Let op\"). Installeer alleen apps die je vertrouwt."
+
+msgid "Diskte kapladığı: {}"
+msgstr "Gebruikte schijfruimte: {}"
+
+msgid "Kaldırılırsa {} paket daha kaldırılır"
+msgstr "Bij verwijderen worden nog {} pakketten verwijderd"
+
+msgid "Paket zaten kurulu ya da yapılacak bir şey yok."
+msgstr "Het pakket is al geïnstalleerd of er is niets te doen."
+
+msgid "İndirilecek: {}"
+msgstr "Te downloaden: {}"
+
+msgid "Diskte kaplayacak: {}"
+msgstr "Benodigde schijfruimte: {}"
+
+msgid "{} ek paket (bağımlılık) kurulacak"
+msgstr "{} extra pakketten (afhankelijkheden) worden geïnstalleerd"
+
+msgid "{} kurulu paket yükseltilecek"
+msgstr "{} geïnstalleerde pakketten worden bijgewerkt"
+
+msgid "Kaldırılacak: {}"
+msgstr "Te verwijderen: {}"
+
+msgid "Bu paket sistemin temel bir parçası; kaldırılamaz."
+msgstr "Dit pakket is een essentieel onderdeel van het systeem en kan niet worden verwijderd."
+
+msgid "Bu kurulum temel sistem paketlerini kaldırırdı ({}); engellendi."
+msgstr "Deze installatie zou essentiële systeempakketten verwijderen ({}); geblokkeerd."
+
+msgid "Bu işlem {} paketi kaldırır. Devam etmeden önce listeye göz atın."
+msgstr "Deze bewerking verwijdert {} pakketten. Bekijk de lijst voordat je verdergaat."
+
+msgid "Dikkat: masaüstü ya da paket sistemi için önemli paketler etkilenir ({}). Kaldırmak sistemi kullanılamaz bırakabilir."
+msgstr "Let op: dit raakt pakketten die belangrijk zijn voor het bureaublad of het pakketsysteem ({}). Verwijderen kan het systeem onbruikbaar maken."
+
+msgid "Yerel dosya: imza denetimi yapılmaz; yalnız güvendiğiniz kaynaklardan kurun."
+msgstr "Lokaal bestand: de handtekening wordt niet gecontroleerd; installeer alleen uit vertrouwde bronnen."
+
+msgid "Depodan gelir; paketin imzası apt tarafından doğrulanır."
+msgstr "Komt uit de pakketbron; de handtekening van het pakket wordt door apt gecontroleerd."
+
+msgid "Sistem paketi: korumalı alan olmadan, kullanıcının tüm yetkileriyle çalışır."
+msgstr "Systeempakket: draait zonder sandbox, met alle rechten van de gebruiker."
+
+msgid "Paket listesi"
+msgstr "Pakketlijst"
+
+msgid "Uygulama bilgileri"
+msgstr "App-gegevens"
+
+msgid "İzinler okunamadığı için kurulum yapılmadı."
+msgstr "Niet geïnstalleerd omdat de rechten niet gelezen konden worden."
+
+msgid "İzinler hesaplanıyor; biraz sonra yeniden deneyin."
+msgstr "Rechten worden bepaald; probeer het zo meteen opnieuw."
+
+msgid "{} kaldırılsın mı?"
+msgstr "{} verwijderen?"
+
+msgid "Uygulama kaldırılacak. Belgeleriniz silinmez."
+msgstr "De app wordt verwijderd. Je documenten blijven bewaard."
+
+msgid "{} kaldırılamaz: temel sistem paketleri etkilenir ({})."
+msgstr "{} kan niet worden verwijderd: dit raakt essentiële systeempakketten ({})."
+
+msgid "{} ile birlikte ona bağlı {} paket daha kaldırılacak:\n{}"
+msgstr "Samen met {} worden ook {} pakketten verwijderd die ervan afhangen:\n{}"
+
+msgid "{} kaldırılacak."
+msgstr "{} wordt verwijderd."
+
+msgid "\nBelgeleriniz ve ayarlarınız silinmez."
+msgstr "\nJe documenten en instellingen blijven bewaard."
+
+msgid "\n\nDİKKAT: {} sistem için önemli. Kaldırmak masaüstünü ya da paket yönetimini bozabilir."
+msgstr "\n\nLET OP: {} is belangrijk voor het systeem. Verwijderen kan het bureaublad of het pakketbeheer beschadigen."
+
+msgid "Yine de kaldır"
+msgstr "Toch verwijderen"
+
+msgid "{} kurulamaz: temel sistem paketlerini kaldırırdı ({})."
+msgstr "{} kan niet worden geïnstalleerd: het zou essentiële systeempakketten verwijderen ({})."
+
+msgid "{} kurulsun mu?"
+msgstr "{} installeren?"
+
+msgid "Bu kurulum şu paketleri kaldıracak: {}"
+msgstr "Deze installatie verwijdert de volgende pakketten: {}"
+
+msgid "Çakışma nedeniyle kaldırılacak: {}"
+msgstr "Te verwijderen vanwege een conflict: {}"
+
+msgid "depo bilinmiyor"
+msgstr "onbekende pakketbron"
+
+msgid "izinler okunamadı"
+msgstr "kan de rechten niet lezen"
+
+msgid "Yeni izinler"
+msgstr "Nieuwe rechten"
+
+msgid "Güncelleme yeni izinler istiyor:\n{}"
+msgstr "De update vraagt nieuwe rechten:\n{}"
+
+msgid "Yine de güncelle"
+msgstr "Toch bijwerken"
+
+msgid "Güncelleme temel paketleri kaldırırdı ({}); yapılmadı."
+msgstr "De update zou essentiële pakketten hebben verwijderd ({}); niet uitgevoerd."
+
+msgid "Tümü güncellensin mi?"
+msgstr "Alles bijwerken?"
+
+msgid "Güncelleme şu paketleri kaldıracak: {}"
+msgstr "De update verwijdert de volgende pakketten: {}"
+
+msgid "Sistem güncellemeleri"
+msgstr "Systeemupdates"
+
+msgid "kaldırıldı"
+msgstr "verwijderd"
+
+msgid "güncellendi"
+msgstr "bijgewerkt"
+
+msgid "Sistem güncellendi ({} paket)."
+msgstr "Systeem bijgewerkt ({} pakketten)."
+
+msgid "Sistem güncellendi."
+msgstr "Systeem bijgewerkt."
+
+msgid "çıkış kodu {}"
+msgstr "afsluitcode {}"
+
+msgid "Bu dosyanın adı desteklenmeyen karakterler içeriyor; yeniden adlandırıp tekrar deneyin."
+msgstr "De naam van dit bestand bevat niet-ondersteunde tekens; hernoem het en probeer het opnieuw."
+
+msgid "{} okunamadı: geçerli bir .deb paketi değil."
+msgstr "Kan {} niet lezen: geen geldig .deb-pakket."
+
+msgid "başlatıcı yok"
+msgstr "geen starter"
+
+msgid "paket adı yok"
+msgstr "geen pakketnaam"
+
+msgid "geçersiz paket adı: {}"
+msgstr "ongeldige pakketnaam: {}"
+
+msgid "geçersiz .deb yolu"
+msgstr "ongeldig .deb-pad"
+
+msgid "Hazırlanıyor"
+msgstr "Voorbereiden"
+
+msgid "İndiriliyor"
+msgstr "Downloaden"
+
+msgid "Paketler açılıyor"
+msgstr "Pakketten uitpakken"
+
+msgid "Yapılandırılıyor"
+msgstr "Instellen"
+
+msgid "Kaldırılıyor"
+msgstr "Verwijderen"
+
+msgid "Paket listesi yenileniyor"
+msgstr "Pakketlijst vernieuwen"
+
+msgid "Uygulama Mağazası"
+msgstr "Appwinkel"
+
+msgid "Uygulama bul, kur ve güncelle"
+msgstr "Apps zoeken, installeren en bijwerken"
+
+msgid "7z çıkarma işlemi başarısız"
+msgstr "uitpakken met 7z mislukt"
+
+msgid "7z başarısız"
+msgstr "7z mislukt"
+
+msgid "tek dosya sıkıştırıcılar yalnızca bir dosya alır"
+msgstr "inpakprogramma's voor één bestand accepteren maar één bestand"
+
+msgid "{} başlatılamadı: {}"
+msgstr "kan {} niet starten: {}"
+
+msgid "{} başarısız"
+msgstr "{} mislukt"
+
+msgid "compress başlatılamadı: {}"
+msgstr "kan compress niet starten: {}"
+
+msgid "Bağlanıyor…"
+msgstr "Verbinden…"
+
+msgid "Bağlama başarısız: {}"
+msgstr "Aankoppelen mislukt: {}"
+
+msgid "Çıkarılıyor…"
+msgstr "Uitwerpen…"
+
+msgid "Çıkarıldı"
+msgstr "Uitgeworpen"
+
+msgid "Çıkarma başarısız: {}"
+msgstr "Uitwerpen mislukt: {}"
+
+msgid "Erişim reddedildi: {}"
+msgstr "Toegang geweigerd: {}"
+
+msgid "Geçersiz ağ adresi: {}"
+msgstr "Ongeldig netwerkadres: {}"
+
+msgid "{} sunucusuna bağlanılıyor…"
+msgstr "Verbinden met server {}…"
+
+msgid "İçe aktarılan yok"
+msgstr "Niets geïmporteerd"
+
+msgid "{} öğe içe aktarıldı"
+msgstr "{} items geïmporteerd"
+
+msgid "{}/{} içe aktarıldı — {}"
+msgstr "{}/{} geïmporteerd — {}"
+
+msgid "Bu dosya için uygulama bulunamadı"
+msgstr "Geen app gevonden voor dit bestand"
+
+msgid "“{}” şununla aç"
+msgstr "‘{}’ openen met"
+
+msgid "{} ile açılıyor…"
+msgstr "Openen met {}…"
+
+msgid "Açma başarısız: {}"
+msgstr "Openen mislukt: {}"
+
+msgid "{} olarak yeniden adlandırıldı"
+msgstr "Hernoemd naar {}"
+
+msgid "Yeniden adlandırma başarısız: {}"
+msgstr "Hernoemen mislukt: {}"
+
+msgid "Yeniden adlandırmak için bir öğe seçin (F2)"
+msgstr "Selecteer een item om te hernoemen (F2)"
+
+msgid "NFS paylaşımları için gvfs-backends paketi gerekli"
+msgstr "Voor NFS-shares is het pakket gvfs-backends nodig"
+
+msgid "Sunucu bağlantıyı reddetti (hizmet çalışıyor mu?)"
+msgstr "De server weigerde de verbinding (draait de dienst?)"
+
+msgid "Sunucu zamanında yanıt vermedi"
+msgstr "De server antwoordde niet op tijd"
+
+msgid "Sunucuya ulaşılamıyor: {}"
+msgstr "Server niet bereikbaar: {}"
+
+msgid "Kullanıcı adı ya da parola yanlış"
+msgstr "Onjuiste gebruikersnaam of onjuist wachtwoord"
+
+msgid "Parolayı girin"
+msgstr "Voer het wachtwoord in"
+
+msgid "Sunucunun sertifikası kabul edilmedi"
+msgstr "Het certificaat van de server is niet geaccepteerd"
+
+msgid "Sunucuda “{}” adlı paylaşım yok (smb://sunucu/ paylaşımları listeler)"
+msgstr "Er is geen share ‘{}’ op de server (smb://server/ toont de shares)"
+
+msgid "Sunucu şifreleme (TLS) sunmuyor; şifresiz bağlanmak için ftp:// kullanın"
+msgstr "De server biedt geen versleuteling (TLS); gebruik ftp:// om onversleuteld te verbinden"
+
+msgid "Sunucunun sertifikası daha önce kabul edilenden farklı — güvenlik için bağlanılmadı (~/.config/altay/known_certs)"
+msgstr "Het certificaat van de server verschilt van het eerder geaccepteerde — uit veiligheid niet verbonden (~/.config/altay/known_certs)"
+
+msgid "Sunucunun kimlik anahtarı değişmiş — güvenlik için bağlanılmadı (~/.ssh/known_hosts)"
+msgstr "De identiteitssleutel van de server is veranderd — uit veiligheid niet verbonden (~/.ssh/known_hosts)"
+
+msgid "Bağlanılamadı"
+msgstr "Kan niet verbinden"
+
+msgid "Bağlanılamadı: {}"
+msgstr "Kan niet verbinden: {}"
+
+msgid "Paylaşım bağlandı ama klasörü bulunamadı"
+msgstr "Share verbonden, maar de map is niet gevonden"
+
+msgid "Geçersiz adres — smb://sunucu/paylaşım biçiminde yazın"
+msgstr "Ongeldig adres — schrijf smb://server/share"
+
+msgid "{} öğe"
+msgstr "{} items"
+
+msgid "(görsel çözülemedi)"
+msgstr "(afbeelding niet leesbaar)"
+
+msgid "Klasör\n{} öğe\nToplam: {}"
+msgstr "Map\n{} items\nTotaal: {}"
+
+msgid "PDF belgesi\nBoyut: {}\n(önizleme için poppler-utils ya da ghostscript kurun)"
+msgstr "PDF-document\nGrootte: {}\n(installeer poppler-utils of ghostscript voor een voorbeeld)"
+
+msgid "Video\nBoyut: {}\n(önizleme için ffmpegthumbnailer ya da ffmpeg kurun)"
+msgstr "Video\nGrootte: {}\n(installeer ffmpegthumbnailer of ffmpeg voor een voorbeeld)"
+
+msgid "Ses dosyası"
+msgstr "Geluidsbestand"
+
+msgid "Arşiv"
+msgstr "Archief"
+
+msgid "Dosya"
+msgstr "Bestand"
+
+msgid "{}\nBoyut: {}"
+msgstr "{}\nGrootte: {}"
+
+msgid "Önizleme yok: erişim reddedildi"
+msgstr "Geen voorbeeld: toegang geweigerd"
+
+msgid "Bu dosya türü için önizleme yok"
+msgstr "Geen voorbeeld voor dit bestandstype"
+
+msgid "Önizleme yok: dosya okunamadı ({})"
+msgstr "Geen voorbeeld: bestand niet leesbaar ({})"
+
+msgid "İzinler okunamadı"
+msgstr "Kan de rechten niet lezen"
+
+msgid "İzinler güncellendi"
+msgstr "Rechten bijgewerkt"
+
+msgid "İzin reddedildi — bu dosya size ait değil. Yönetici olarak'ı kullanın."
+msgstr "Geen toestemming — dit bestand is niet van jou. Gebruik ‘Als beheerder’."
+
+msgid "chmod başarısız: {}"
+msgstr "chmod mislukt: {}"
+
+msgid "Yükseltilecek bir şey yok"
+msgstr "Niets te doen met verhoogde rechten"
+
+msgid "İzinler güncellendi (yükseltildi)"
+msgstr "Rechten bijgewerkt (als beheerder)"
+
+msgid "Yükseltme başarısız: {}"
+msgstr "Verhogen van rechten mislukt: {}"
+
+msgid "{} açılıyor…"
+msgstr "{} openen…"
+
+msgid "Arşiv okunamadı: {}"
+msgstr "Kan het archief niet lezen: {}"
+
+msgid "{} çıkarıldı"
+msgstr "{} uitgepakt"
+
+msgid "Klasör açılamadı: {}"
+msgstr "Kan de map niet openen: {}"
+
+msgid "indeksli"
+msgstr "geïndexeerd"
+
+msgid "dosyada"
+msgstr "in bestand"
+
+msgid "tarandı"
+msgstr "doorzocht"
+
+msgid "\"{}\" için {} sonuç ({})"
+msgstr "{1} resultaten voor \"{0}\" ({2})"
+
+msgid "Taranıyor…"
+msgstr "Doorzoeken…"
+
+msgid "{} arşiv"
+msgstr "{} archieven"
+
+msgid "Son dosyalar aranıyor…"
+msgstr "Recente bestanden zoeken…"
+
+msgid "{} son dosya (son 30 gün)"
+msgstr "{} recente bestanden (afgelopen 30 dagen)"
+
+msgid "Yeni Klasör"
+msgstr "Nieuwe map"
+
+msgid "Oluşturma başarısız: {}"
+msgstr "Maken mislukt: {}"
+
+msgid "Seçim yok"
+msgstr "Niets geselecteerd"
+
+msgid "“{}” kalıcı olarak silinsin mi? Ağ paylaşımlarında çöp yok; geri alınamaz."
+msgstr "‘{}’ definitief verwijderen? Netwerkshares hebben geen prullenbak; dit kan niet ongedaan worden gemaakt."
+
+msgid "{} öğe kalıcı olarak silinsin mi? Ağ paylaşımlarında çöp yok; geri alınamaz."
+msgstr "{} items definitief verwijderen? Netwerkshares hebben geen prullenbak; dit kan niet ongedaan worden gemaakt."
+
+msgid "Kalıcı olarak sil"
+msgstr "Definitief verwijderen"
+
+msgid "“{}” çöpe taşınsın mı?"
+msgstr "‘{}’ naar de prullenbak verplaatsen?"
+
+msgid "{} öğe çöpe taşınsın mı?"
+msgstr "{} items naar de prullenbak verplaatsen?"
+
+msgid "Çöpe taşı"
+msgstr "Naar prullenbak"
+
+msgid "{} öğe çöpe taşındı"
+msgstr "{} items naar de prullenbak verplaatst"
+
+msgid "Çöpe atma başarısız: {}"
+msgstr "Verplaatsen naar de prullenbak mislukt: {}"
+
+msgid "Siliniyor…"
+msgstr "Verwijderen…"
+
+msgid "{} öğe silindi"
+msgstr "{} items verwijderd"
+
+msgid "Silme başarısız: {}"
+msgstr "Verwijderen mislukt: {}"
+
+msgid "{} öğe geri yüklendi"
+msgstr "{} items teruggezet"
+
+msgid "Geri alma başarısız: {}"
+msgstr "Ongedaan maken mislukt: {}"
+
+msgid "Sıkıştırılacak öğeleri seçin"
+msgstr "Selecteer items om in te pakken"
+
+msgid "Bir dosya adı girin (\"/\" içeremez)."
+msgstr "Voer een bestandsnaam in (zonder \"/\")."
+
+msgid "“{}” zaten var; başka bir ad seçin."
+msgstr "‘{}’ bestaat al; kies een andere naam."
+
+msgid "Sıkıştırılıyor…"
+msgstr "Inpakken…"
+
+msgid "Sıkıştırma iptal edildi"
+msgstr "Inpakken geannuleerd"
+
+msgid "{} öğe sıkıştırıldı → {}"
+msgstr "{} items ingepakt → {}"
+
+msgid "Sıkıştırma başarısız: {}"
+msgstr "Inpakken mislukt: {}"
+
+msgid "güvensiz arşiv öğesi, çıkarma durduruldu"
+msgstr "onveilig item in het archief, uitpakken gestopt"
+
+msgid "arşiv parola korumalı"
+msgstr "het archief is beveiligd met een wachtwoord"
+
+msgid "desteklenmeyen arşiv biçimi"
+msgstr "archiefindeling niet ondersteund"
+
+msgid "diskte yer kalmadı"
+msgstr "geen schijfruimte meer"
+
+msgid "disk kotası doldu"
+msgstr "schijfquotum bereikt"
+
+msgid "disk salt okunur"
+msgstr "de schijf is alleen-lezen"
+
+msgid "dosya bu disk için çok büyük"
+msgstr "het bestand is te groot voor deze schijf"
+
+msgid "izin yok"
+msgstr "geen toestemming"
+
+msgid "dosya bulunamadı"
+msgstr "bestand niet gevonden"
+
+msgid "Arşiv seçilmedi"
+msgstr "Geen archief geselecteerd"
+
+msgid "{} arşiv çıkarıldı"
+msgstr "{} archieven uitgepakt"
+
+msgid "{}/{} çıkarıldı — {}: {}"
+msgstr "{}/{} uitgepakt — {}: {}"
+
+msgid "Yapılacak bir şey yok (aynı konum)"
+msgstr "Niets te doen (zelfde locatie)"
+
+msgid "{} öğe taşınıyor → {} (#{})"
+msgstr "{} items verplaatsen → {} (nr. {})"
+
+msgid "{} öğe kesildi (sistem panosuna da) — Bir klasöre yapıştırın"
+msgstr "{} items geknipt (ook naar het systeemklembord) — plak ze in een map"
+
+msgid "{} öğe kesildi — Bir klasöre yapıştırın"
+msgstr "{} items geknipt — plak ze in een map"
+
+msgid "{} öğe kopyalandı (sistem panosuna da) — Bir klasöre yapıştırın"
+msgstr "{} items gekopieerd (ook naar het systeemklembord) — plak ze in een map"
+
+msgid "{} öğe kopyalandı — Bir klasöre yapıştırın"
+msgstr "{} items gekopieerd — plak ze in een map"
+
+msgid "Pano boş"
+msgstr "Het klembord is leeg"
+
+msgid "Aktarım #{} başladı"
+msgstr "Overdracht nr. {} gestart"
+
+msgid "Geri yüklenecek öğeleri seçin"
+msgstr "Selecteer items om terug te zetten"
+
+msgid "{} öğe geri yüklendi; aynı yerden silinmiş {} eski kopya çöpte kaldı"
+msgstr "{} items teruggezet; {} oude kopieën die op dezelfde plek zijn verwijderd bleven in de prullenbak"
+
+msgid "Geri yükleme başarısız: {}"
+msgstr "Terugzetten mislukt: {}"
+
+msgid "Çöpü boşalt"
+msgstr "Prullenbak legen"
+
+msgid "Çöpteki tüm öğeler kalıcı olarak silinecek. Bu işlem geri alınamaz."
+msgstr "Alle items in de prullenbak worden definitief verwijderd. Dit kan niet ongedaan worden gemaakt."
+
+msgid "Çöp boşaltıldı"
+msgstr "Prullenbak geleegd"
+
+msgid "Boşaltma başarısız: {}"
+msgstr "Legen mislukt: {}"
+
+msgid "Sertifika kaydedilemedi: {}"
+msgstr "Kan het certificaat niet opslaan: {}"
+
+msgid "{} sunucusunun sertifikası tanınmış bir yetkiliyle doğrulanamadı (sunucunun kendi sertifikası olabilir).\n\nSHA-256:\n{}\n\nYalnızca sunucunun yöneticisi bu parmak izini doğruluyorsa güvenin."
+msgstr "Het certificaat van server {} kon niet bij een bekende instantie worden gecontroleerd (het kan het eigen certificaat van de server zijn).\n\nSHA-256:\n{}\n\nVertrouw het alleen als de beheerder van de server deze vingerafdruk bevestigt."
+
+msgid "Sertifika doğrulanamadı"
+msgstr "Certificaat niet gecontroleerd"
+
+msgid "Güven ve bağlan"
+msgstr "Vertrouwen en verbinden"
+
+msgid "Çöp"
+msgstr "Prullenbak"
+
+msgid "Çöp — {} öğe"
+msgstr "Prullenbak — {} items"
+
+msgid "Klasörün bulunduğu aygıt kaldırıldı"
+msgstr "Het apparaat met deze map is verwijderd"
+
+msgid "USB Depolama"
+msgstr "USB-opslag"
+
+msgid " dosya"
+msgstr " bestanden"
+
+msgid "Bağlan"
+msgstr "Verbinden"
+
+msgid "İçe Aktar…"
+msgstr "Importeren…"
+
+msgid "Önizleme"
+msgstr "Voorbeeld"
+
+msgid "Önizleme ✓"
+msgstr "Voorbeeld ✓"
+
+msgid "Ara…"
+msgstr "Zoeken…"
+
+msgid "Dosyalarda ara…"
+msgstr "In bestanden zoeken…"
+
+msgid "Dosya içinde"
+msgstr "In bestanden"
+
+msgid "YERLER"
+msgstr "LOCATIES"
+
+msgid "AYGITLAR"
+msgstr "APPARATEN"
+
+msgid "AĞ"
+msgstr "NETWERK"
+
+msgid "İzinler: "
+msgstr "Rechten: "
+
+msgid "Çalıştırma iznini değiştir"
+msgstr "Uitvoerrecht wijzigen"
+
+msgid "Yönetici olarak"
+msgstr "Als beheerder"
+
+msgid "Aktarımlar"
+msgstr "Overdrachten"
+
+msgid "Bitenleri temizle"
+msgstr "Voltooide wissen"
+
+msgid "Sunucuya bağlan"
+msgstr "Verbinden met server"
+
+msgid "Adres"
+msgstr "Adres"
+
+msgid "Kullanıcı adı (isteğe bağlı)"
+msgstr "Gebruikersnaam (optioneel)"
+
+msgid "smb://sunucu/paylaşım"
+msgstr "smb://server/share"
+
+msgid "Yol veya smb://sunucu/paylaşım"
+msgstr "Pad of smb://server/share"
+
+msgid "Parolayı anahtarlıkta sakla"
+msgstr "Wachtwoord in de sleutelbos bewaren"
+
+msgid "Kes"
+msgstr "Knippen"
+
+msgid "Sıkıştır"
+msgstr "Inpakken"
+
+msgid "Derleme çıktılarını ve önbellekleri hariç tut"
+msgstr "Buildresultaten en caches overslaan"
+
+msgid "Ek olarak hariç tut"
+msgstr "Ook overslaan"
+
+msgid "örn. *.img, .git"
+msgstr "bijv. *.img, .git"
+
+msgid "Arşiv adı"
+msgstr "Archiefnaam"
+
+msgid "Yeniden adlandır…"
+msgstr "Hernoemen…"
+
+msgid "Buraya çıkar"
+msgstr "Hier uitpakken"
+
+msgid "Yeniden adlandır"
+msgstr "Hernoemen"
+
+msgid "Ayarlar"
+msgstr "Instellingen"
+
+msgid "HAKKINDA"
+msgstr "OVER"
+
+msgid "BacakOS dosya yöneticisi — GPL-3.0"
+msgstr "Bestandsbeheer van BacakOS — GPL-3.0"
+
+msgid "Gizli dosyaları göster"
+msgstr "Verborgen bestanden tonen"
+
+msgid "Koyu tema"
+msgstr "Donker thema"
+
+msgid "Varsayılan görünüm"
+msgstr "Standaardweergave"
+
+msgid "Dil"
+msgstr "Taal"
+
+msgid "Birlikte Aç…"
+msgstr "Openen met…"
+
+msgid "Varsayılan yap"
+msgstr "Als standaard instellen"
+
+msgid "Seç"
+msgstr "Kiezen"
+
+msgid "Üst"
+msgstr "Omhoog"
+
+msgid "Ana dizin"
+msgstr "Persoonlijke map"
+
+msgid "Yakınlaştır"
+msgstr "Inzoomen"
+
+msgid "Uzaklaştır"
+msgstr "Uitzoomen"
+
+msgid "Duraklat"
+msgstr "Pauzeren"
+
+msgid "Çıkar"
+msgstr "Uitwerpen"
+
+msgid "Yolu düzenle"
+msgstr "Pad bewerken"
+
+msgid "Son Dosyalar"
+msgstr "Recente bestanden"
+
+msgid "KATEGORİLER"
+msgstr "CATEGORIEËN"
+
+msgid "Görseller"
+msgstr "Afbeeldingen"
+
+msgid "Ses"
+msgstr "Geluid"
+
+msgid "Arşivler"
+msgstr "Archieven"
+
+msgid "Tür"
+msgstr "Type"
+
+msgid "Tarih"
+msgstr "Datum"
+
+msgid "Taşı"
+msgstr "Verplaatsen"
+
+msgid "Daha Fazla"
+msgstr "Meer"
+
+msgid "Çıkart"
+msgstr "Uitpakken"
+
+msgid "Geri Yükle"
+msgstr "Terugzetten"
+
+msgid "Çöpü Boşalt"
+msgstr "Prullenbak legen"
+
+msgid "Dahili Depolama"
+msgstr "Interne opslag"
+
+msgid "Klasör"
+msgstr "Map"
+
+msgid "MP3 sesi"
+msgstr "MP3-audio"
+
+msgid "FLAC sesi"
+msgstr "FLAC-audio"
+
+msgid "OGG sesi"
+msgstr "OGG-audio"
+
+msgid "WAV sesi"
+msgstr "WAV-audio"
+
+msgid "AAC sesi"
+msgstr "AAC-audio"
+
+msgid "M4A sesi"
+msgstr "M4A-audio"
+
+msgid "Opus sesi"
+msgstr "Opus-audio"
+
+msgid "MP4 videosu"
+msgstr "MP4-video"
+
+msgid "MKV videosu"
+msgstr "MKV-video"
+
+msgid "AVI videosu"
+msgstr "AVI-video"
+
+msgid "MOV videosu"
+msgstr "MOV-video"
+
+msgid "WebM videosu"
+msgstr "WebM-video"
+
+msgid "JPEG görüntüsü"
+msgstr "JPEG-afbeelding"
+
+msgid "PNG görüntüsü"
+msgstr "PNG-afbeelding"
+
+msgid "GIF görüntüsü"
+msgstr "GIF-afbeelding"
+
+msgid "WebP görüntüsü"
+msgstr "WebP-afbeelding"
+
+msgid "SVG görüntüsü"
+msgstr "SVG-afbeelding"
+
+msgid "PDF belgesi"
+msgstr "PDF-document"
+
+msgid "Word belgesi"
+msgstr "Word-document"
+
+msgid "Excel çalışma sayfası"
+msgstr "Excel-werkmap"
+
+msgid "Sunum"
+msgstr "Presentatie"
+
+msgid "ZIP arşivi"
+msgstr "ZIP-archief"
+
+msgid "7-Zip arşivi"
+msgstr "7-Zip-archief"
+
+msgid "RAR arşivi"
+msgstr "RAR-archief"
+
+msgid "Debian paketi"
+msgstr "Debian-pakket"
+
+msgid "RPM paketi"
+msgstr "RPM-pakket"
+
+msgid "Metin dosyası"
+msgstr "Tekstbestand"
+
+msgid "Günlük dosyası"
+msgstr "Logbestand"
+
+msgid "Kabuk betiği"
+msgstr "Shellscript"
+
+msgid "Rust kaynağı"
+msgstr "Rust-broncode"
+
+msgid "Python betiği"
+msgstr "Python-script"
+
+msgid "HTML belgesi"
+msgstr "HTML-document"
+
+msgid "CSS dosyası"
+msgstr "CSS-bestand"
+
+msgid "JSON verisi"
+msgstr "JSON-gegevens"
+
+msgid "XML belgesi"
+msgstr "XML-document"
+
+msgid "Yapılandırma dosyası"
+msgstr "Configuratiebestand"
+
+msgid "Dosya Yöneticisi"
+msgstr "Bestandsbeheer"
+
+msgid "Modern, dokunmatik dostu, korumalı dosya yöneticisi"
+msgstr "Modern, aanraakvriendelijk en beveiligd bestandsbeheer"
+
+msgid "Bağlantı bekleniyor…"
+msgstr "Wachten op verbinding…"
+
+msgid "Öğretmen Ekranı"
+msgstr "Scherm van de leraar"
+
+msgid "Öğretmen ekranı bekleniyor…"
+msgstr "Wachten op het scherm van de leraar…"
+
+msgid "Öğretmeniniz dosya istiyor."
+msgstr "Je leraar vraagt om bestanden."
+
+msgid "{} bayt"
+msgstr "{} bytes"
+
+msgid "✓  {} öğretmene gönderildi"
+msgstr "✓  {} naar de leraar verzonden"
+
+msgid "bilinmeyen hata"
+msgstr "onbekende fout"
+
+msgid "✗  {}: klasör gönderilemez, içindeki dosyaları seçin"
+msgstr "✗  {}: een map kan niet worden verzonden, kies de bestanden erin"
+
+msgid "✗  {}: dosya bulunamadı"
+msgstr "✗  {}: bestand niet gevonden"
+
+msgid "⏳  {} ({}) gönderiliyor…"
+msgstr "⏳  {} ({}) verzenden…"
+
+msgid "Panoda dosya yok: dosya yöneticisinde dosyayı seçip Ctrl+C ile kopyalayın, sonra burada Ctrl+V'ye basın"
+msgstr "Geen bestand op het klembord: selecteer het bestand in bestandsbeheer, kopieer het met Ctrl+C en druk hier op Ctrl+V"
+
+msgid "Gönderilecek dosyaları seçin"
+msgstr "Kies bestanden om te verzenden"
+
+msgid "Öğretmene Dosya Gönder"
+msgstr "Bestanden naar de leraar verzenden"
+
+msgid "📂  Dosyaları buraya sürükleyip bırakın"
+msgstr "📂  Sleep de bestanden hierheen"
+
+msgid "ya da dosya yöneticisinde kopyalayıp (Ctrl+C) burada yapıştırın (Ctrl+V)"
+msgstr "of kopieer ze in bestandsbeheer (Ctrl+C) en plak ze hier (Ctrl+V)"
+
+msgid "Dosya Seç…"
+msgstr "Bestand kiezen…"
+
+msgid "Gönderilenler"
+msgstr "Verzonden bestanden"
+
+msgid "Ekran öğretmen tarafından kilitlendi"
+msgstr "Het scherm is door de leraar vergrendeld"
+
+msgid "Lütfen öğretmeninizi dinleyin."
+msgstr "Luister alsjeblieft naar je leraar."
+
+msgid "Öğretmen Mesajı"
+msgstr "Bericht van de leraar"
+
+msgid "Öğretmenden dosya geldi: {}\nKonum: {}"
+msgstr "Bestand van de leraar: {}\nLocatie: {}"
+
+msgid "Öğretmenden dosya geldi"
+msgstr "Bestand van de leraar"
+
+msgid "Öğretmene gönderilecek dosyaları seçin"
+msgstr "Kies de bestanden voor de leraar"
+
+msgid "Öğretmen sunucusu bulunamadı"
+msgstr "Server van de leraar niet gevonden"
+
+msgid "{}: dosya bulunamadı"
+msgstr "{}: bestand niet gevonden"
+
+msgid "{}: dosya çok büyük (en çok {} MB)"
+msgstr "{}: bestand te groot (hoogstens {} MB)"
+
+msgid "{}: okunamadı: {}"
+msgstr "{}: kan niet lezen: {}"
+
+msgid "{}: gönderilemedi: {}"
+msgstr "{}: kan niet verzenden: {}"
+
+msgid "bulunamadı"
+msgstr "niet gevonden"
+
+msgid "yapılandırma"
+msgstr "configuratie"
+
+msgid "otomatik keşif"
+msgstr "automatisch zoeken"
+
+msgid "Kimlik"
+msgstr "Identiteit"
+
+msgid "Bilgisayar"
+msgstr "Computer"
+
+msgid "Sunucu"
+msgstr "Server"
+
+msgid "Bağlantı"
+msgstr "Verbinding"
+
+msgid "erişilebilir"
+msgstr "bereikbaar"
+
+msgid "ERİŞİLEMİYOR"
+msgstr "ONBEREIKBAAR"
+
+msgid "Anahtar"
+msgstr "Sleutel"
+
+msgid "yok"
+msgstr "geen"
+
+msgid "etkin"
+msgstr "actief"
+
+msgid "Ekran yakalama"
+msgstr "Schermopname"
+
+msgid "Yardım istiyorum"
+msgstr "Ik vraag hulp"
+
+msgid "Yardım isteği öğretmene iletildi."
+msgstr "Het hulpverzoek is naar de leraar gestuurd."
+
+msgid "Sunucu hatası: HTTP {}"
+msgstr "Serverfout: HTTP {}"
+
+msgid "Gönderilemedi: {}"
+msgstr "Verzenden mislukt: {}"
+
+msgid "Öğretmenden Yardım İste"
+msgstr "Hulp vragen aan de leraar"
+
+msgid "Mesajınız (isteğe bağlı):"
+msgstr "Je bericht (optioneel):"
+
+msgid "Yardım isteğiniz öğretmene iletildi."
+msgstr "Je hulpverzoek is naar de leraar gestuurd."
+
+msgid "Yardım isteği gönderilemedi: {}"
+msgstr "Hulpverzoek kon niet worden verzonden: {}"
+
+msgid "Öğretmen Sunucusu"
+msgstr "Server van de leraar"
+
+msgid "Öğretmen bilgisayarının adresi (ör. 192.168.1.10:8080). Boş bırakılırsa ağda otomatik aranır."
+msgstr "Adres van de computer van de leraar (bijv. 192.168.1.10:8080). Laat leeg om automatisch in het netwerk te zoeken."
+
+msgid "Öğretmen sunucusu (boş = otomatik)"
+msgstr "Server van de leraar (leeg = automatisch)"
+
+msgid "tüm bilgisayar"
+msgstr "hele computer"
+
+msgid "yalnızca bu kullanıcı"
+msgstr "alleen deze gebruiker"
+
+msgid "Sunucu ayarı kaydedildi ({}): {}"
+msgstr "Serverinstelling opgeslagen ({}): {}"
+
+msgid "Parmak Kaldır"
+msgstr "Hand opsteken"
+
+msgid "Sunucu Ayarla"
+msgstr "Server instellen"
+
+msgid "Takip Öğrenci İstemcisi"
+msgstr "Takip-leerlingclient"
+
+msgid "Laboratuvar Öğrenci Ajanı"
+msgstr "Leerlingagent voor het computerlokaal"
+
+msgid "Öğretmenden yardım isteyin veya laboratuvar bağlantı durumunu görün"
+msgstr "Vraag de leraar om hulp of bekijk de verbindingsstatus"
+
+msgid "Parmak Kaldır (Öğretmenden Yardım İste)"
+msgstr "Hand opsteken (hulp vragen aan de leraar)"
+
+msgid "Parmak kaldırın: isteğiniz öğretmenin Takip panelinde görünür"
+msgstr "Steek je hand op: je verzoek verschijnt in het Takip-paneel van de leraar"
+
+msgid "Seçim yoksa komutlar <strong>tüm çevrimiçi</strong> bilgisayarlara gider"
+msgstr "Zonder selectie gaan opdrachten naar <strong>alle verbonden</strong> computers"
+
+msgid "Sunucuda ajan paketi bulunamadı. Öğretmen bilgisayarında <code>make deb</code> çalıştırın ya da takip-server paketini kurun."
+msgstr "Geen agentpakket op de server gevonden. Voer <code>make deb</code> uit op de computer van de leraar of installeer het pakket takip-server."
+
+msgid "Ajan zaten kuruluysa başka bir şey yapmaya gerek yok: öğrenciler bu sunucuyu yerel ağda kendiliğinden bulur. Öğrenci kendi bilgisayarında da uygulama menüsündeki <strong>Takip Öğrenci İstemcisi → Sunucu Ayarla</strong> ile adresi elle girebilir."
+msgstr "Is de agent al geïnstalleerd, dan hoef je niets te doen: leerlingen vinden deze server vanzelf in het lokale netwerk. Het adres kan ook op de computer van de leerling worden ingevoerd via het toepassingenmenu <strong>Takip-leerlingclient → Server instellen</strong>."
+
+msgid "Anahtar etkinken yalnızca bu sunucu öğrencilere komut gönderebilir ve yalnızca anahtarlı öğrenciler bağlanabilir. Anahtar, o anda <strong>çevrimiçi</strong> olan bütün öğrencilere otomatik dağıtılır; çevrimdışı olanlara yukarıdaki kurulum komutuyla yeniden kurulum gerekir."
+msgstr "Als de sleutel actief is, kan alleen deze server opdrachten naar leerlingen sturen en kunnen alleen leerlingen met de sleutel verbinden. De sleutel wordt automatisch verdeeld aan alle leerlingen die dan <strong>verbonden</strong> zijn; computers zonder verbinding moeten met de opdracht hierboven opnieuw worden geïnstalleerd."
+
+msgid "Lütfen dosyanızı öğretmene gönderin."
+msgstr "Stuur je bestand naar de leraar, alsjeblieft."
+
+msgid "Seçili bilgisayarların tam çözünürlüklü ekran görüntüsünü al"
+msgstr "Schermafdruk van de geselecteerde computers in volledige resolutie maken"
+
+msgid "Tüm ekranınızı öğrencilerin ekranında tam ekran gösterir"
+msgstr "Toont je hele scherm schermvullend bij de leerlingen"
+
+msgid "Seçeceğiniz tek bir pencereyi öğrencilerin ekranında tam ekran gösterir"
+msgstr "Toont één gekozen venster schermvullend bij de leerlingen"
+
+msgid "Öğrenci kullanıcılar Xfce panelini, masaüstünü ve oturum ayarlarını değiştiremez (sudo grubu etkilenmez)"
+msgstr "Leerlinggebruikers kunnen het Xfce-paneel, het bureaublad en de sessie-instellingen niet wijzigen (de groep sudo blijft buiten schot)"
+
+msgid "Öğrencilerde dosya teslim penceresi açar; gelen dosyalar cihaz adına göre klasörlenir"
+msgstr "Opent een inlevervenster bij de leerlingen; ontvangen bestanden komen in mappen per apparaatnaam"
+
+msgid "Öğrenci kurulumu, güvenlik duvarı ve güvenlik anahtarı"
+msgstr "Installatie bij leerlingen, firewall en beveiligingssleutel"
+
+msgid "Kullanma kılavuzu"
+msgstr "Handleiding"
+
+msgid "Bilgisayar veya öğrenci ara..."
+msgstr "Computer of leerling zoeken..."
+
+msgid "Sınav süreniz 10 dakika içinde sona erecektir."
+msgstr "Je examentijd eindigt over 10 minuten."
+
+msgid "ls -la ~/Masaüstü"
+msgstr "ls -la ~/Bureaublad"
+
+msgid "~/Masaüstü"
+msgstr "~/Bureaublad"
+
+msgid "Tarayıcı tam ekranından Esc'yi basılı tutarak da çıkabilirsiniz"
+msgstr "Je kunt het volledig scherm van de browser ook verlaten door Esc ingedrukt te houden"
+
+msgid "Takip Master — Sınıf Yönetimi"
+msgstr "Takip Master — Klassenbeheer"
+
+msgid "Anlık Görüntü"
+msgstr "Momentopname"
+
+msgid "Canlı İzle"
+msgstr "Live bekijken"
+
+msgid "Uzaktan Kontrol"
+msgstr "Besturen op afstand"
+
+msgid "Ekran Sunumu"
+msgstr "Scherm tonen"
+
+msgid "Pencere Sunumu"
+msgstr "Venster tonen"
+
+msgid "Ekranı Kilitle"
+msgstr "Scherm vergrendelen"
+
+msgid "Kilidi Aç"
+msgstr "Ontgrendelen"
+
+msgid "İnterneti Kes"
+msgstr "Internet afsluiten"
+
+msgid "İnterneti Aç"
+msgstr "Internet openen"
+
+msgid "Öğrenciyi Kısıtla"
+msgstr "Leerling beperken"
+
+msgid "Kısıtlamayı Kaldır"
+msgstr "Beperking opheffen"
+
+msgid "Mesaj Gönder"
+msgstr "Bericht sturen"
+
+msgid "Komut Çalıştır"
+msgstr "Opdracht uitvoeren"
+
+msgid "Site Aç"
+msgstr "Site openen"
+
+msgid "Dosya Gönder"
+msgstr "Bestand sturen"
+
+msgid "Dosya Al"
+msgstr "Bestanden ophalen"
+
+msgid "Oturumu Kapat"
+msgstr "Afmelden"
+
+msgid "Kılavuz"
+msgstr "Handleiding"
+
+msgid "Bilgisayarlar"
+msgstr "Computers"
+
+msgid "Tümünü Seç"
+msgstr "Alles selecteren"
+
+msgid "Seçimi Temizle"
+msgstr "Selectie wissen"
+
+msgid "Komut Sonuçları"
+msgstr "Resultaten van opdrachten"
+
+msgid "İşlem Günlüğü"
+msgstr "Logboek"
+
+msgid "[Takip Master] Panel hazır."
+msgstr "[Takip Master] Paneel gereed."
+
+msgid "0 Çevrimiçi | 0 Seçili"
+msgstr "0 verbonden | 0 geselecteerd"
+
+msgid "Sunucu: …"
+msgstr "Server: …"
+
+msgid "Ekran Boyutu:"
+msgstr "Schermgrootte:"
+
+msgid "Anlık Görüntü Al"
+msgstr "Momentopname maken"
+
+msgid "Mesaj Gönder…"
+msgstr "Bericht sturen…"
+
+msgid "Komut Çalıştır…"
+msgstr "Opdracht uitvoeren…"
+
+msgid "Site Aç…"
+msgstr "Site openen…"
+
+msgid "Dosya Gönder…"
+msgstr "Bestand sturen…"
+
+msgid "Dosya Al…"
+msgstr "Bestanden ophalen…"
+
+msgid "Parmak Kaldırmayı Temizle"
+msgstr "Hand laten zakken"
+
+msgid "Bilgisayarı Kapat"
+msgstr "Computer uitschakelen"
+
+msgid "Listeden Kaldır (çevrimdışı)"
+msgstr "Uit de lijst verwijderen (niet verbonden)"
+
+msgid "Öğrencilere Mesaj Gönder"
+msgstr "Bericht naar leerlingen sturen"
+
+msgid "Başlık"
+msgstr "Titel"
+
+msgid "Mesaj (öğrenci ekranında pencere olarak gösterilir; Ctrl+Enter ile gönder)"
+msgstr "Bericht (verschijnt als venster op het scherm van de leerling; verzenden met Ctrl+Enter)"
+
+msgid "Komut / Betik Çalıştır"
+msgstr "Opdracht / script uitvoeren"
+
+msgid "Hazır komutlar"
+msgstr "Kant-en-klare opdrachten"
+
+msgid "— seçin —"
+msgstr "— kies —"
+
+msgid "Sistem durumu (uptime, bellek, disk)"
+msgstr "Systeemstatus (uptime, geheugen, schijf)"
+
+msgid "En çok işlemci kullanan süreçler"
+msgstr "Processen die de processor het meest gebruiken"
+
+msgid "Tarayıcıları kapat"
+msgstr "Browsers sluiten"
+
+msgid "Web sitesi aç (örnek)"
+msgstr "Website openen (voorbeeld)"
+
+msgid "IP adresleri"
+msgstr "IP-adressen"
+
+msgid "Sistemi güncelle (root)"
+msgstr "Systeem bijwerken (root)"
+
+msgid "Bash komutu"
+msgstr "Bash-opdracht"
+
+msgid "root olarak çalıştır (sistem ajanı gerekir)"
+msgstr "uitvoeren als root (systeemagent vereist)"
+
+msgid "Zaman aşımı"
+msgstr "Tijdslimiet"
+
+msgid "Çalıştır"
+msgstr "Uitvoeren"
+
+msgid "Öğrencilerde Web Sitesi Aç"
+msgstr "Website openen bij leerlingen"
+
+msgid "Öğrencilerden Dosya Al"
+msgstr "Bestanden ophalen bij leerlingen"
+
+msgid "Öğrencinin penceresinde görünecek mesaj"
+msgstr "Bericht in het venster van de leerling"
+
+msgid "Öğrencilerde Pencereyi Aç"
+msgstr "Venster openen bij leerlingen"
+
+msgid "Pencereyi Kapat"
+msgstr "Venster sluiten"
+
+msgid "Toplanan dosyalar"
+msgstr "Opgehaalde bestanden"
+
+msgid "Öğrencideki hedef klasör (boş = Masaüstü)"
+msgstr "Doelmap bij de leerling (leeg = Bureaublad)"
+
+msgid "Kurulum ve Bağlantı"
+msgstr "Installatie en verbinding"
+
+msgid "1. Ağ / Güvenlik Duvarı"
+msgstr "1. Netwerk / firewall"
+
+msgid "Kontrol ediliyor…"
+msgstr "Controleren…"
+
+msgid "Güvenlik Duvarını Düzelt"
+msgstr "Firewall herstellen"
+
+msgid "Yeniden Test Et"
+msgstr "Opnieuw testen"
+
+msgid "2. Öğrenci bilgisayarlarına kurulum"
+msgstr "2. Installatie op leerlingcomputers"
+
+msgid "Her öğrenci bilgisayarında bir kez, terminalde çalıştırın. Ajan paketi bu bilgisayardan indirilir, sunucu adresi ve güvenlik anahtarı otomatik ayarlanır:"
+msgstr "Voer dit op elke leerlingcomputer één keer uit in de terminal. Het agentpakket wordt van deze computer gedownload; serveradres en beveiligingssleutel worden automatisch ingesteld:"
+
+msgid "3. Güvenlik anahtarı"
+msgstr "3. Beveiligingssleutel"
+
+msgid "Anahtar Oluştur ve Dağıt"
+msgstr "Sleutel maken en verdelen"
+
+msgid "Anahtarı Kapat"
+msgstr "Sleutel uitschakelen"
+
+msgid "Henüz sonuç yok."
+msgstr "Nog geen resultaten."
+
+msgid "Görüntüleyici"
+msgstr "Weergave"
+
+msgid "Metin Yaz…"
+msgstr "Tekst schrijven…"
+
+msgid "Mesaj…"
+msgstr "Bericht…"
+
+msgid "Tam Ekran"
+msgstr "Volledig scherm"
+
+msgid "İndir"
+msgstr "Downloaden"
+
+msgid "Görüntü bekleniyor…"
+msgstr "Wachten op beeld…"
+
+msgid "Anlık Görüntüler"
+msgstr "Momentopnamen"
+
+msgid "{} Çevrimiçi | {} Seçili"
+msgstr "{} verbonden | {} geselecteerd"
+
+msgid "<strong>{}</strong> bilgisayar seçili — komutlar yalnızca bunlara gider"
+msgstr "<strong>{}</strong> computers geselecteerd — opdrachten gaan alleen daarheen"
+
+msgid "Seçim yok — komutlar <strong>tüm çevrimiçi ({})</strong> bilgisayarlara gider"
+msgstr "Geen selectie — opdrachten gaan naar <strong>alle verbonden ({})</strong> computers"
+
+msgid "Bağlı öğrenci bilgisayarı yok"
+msgstr "Geen leerlingcomputer verbonden"
+
+msgid "Öğrenci bilgisayarlarında <strong>takip-agent</strong> çalıştığında burada otomatik belirir. Ajanlar sunucuyu yerel ağda kendiliğinden bulur (UDP {})."
+msgstr "Zodra <strong>takip-agent</strong> op de leerlingcomputers draait, verschijnen ze hier automatisch. De agents vinden de server vanzelf in het lokale netwerk (UDP {})."
+
+msgid "Bu sunucunun adres(ler)i:"
+msgstr "Adres(sen) van deze server:"
+
+msgid "Kurulum ve Bağlantı Ayarlarını Aç"
+msgstr "Installatie- en verbindingsinstellingen openen"
+
+msgid "Sistem ajanı (root)"
+msgstr "Systeemagent (root)"
+
+msgid "çalışıyor"
+msgstr "actief"
+
+msgid "Son hata"
+msgstr "Laatste fout"
+
+msgid "YARDIM"
+msgstr "HULP"
+
+msgid "KİLİTLİ"
+msgstr "VERGRENDELD"
+
+msgid "AĞ KESİK"
+msgstr "NETWERK AFGESLOTEN"
+
+msgid "Öğrenci kısıtlaması açık (Xfce kiosk)"
+msgstr "Leerlingbeperking actief (Xfce-kiosk)"
+
+msgid "KISITLI"
+msgstr "BEPERKT"
+
+msgid "Ajan sürümü {}, sunucu {}. Güncellemek için Kurulum penceresindeki komutu bu bilgisayarda çalıştırın."
+msgstr "Agentversie {}, server {}. Voer om bij te werken de opdracht uit het installatievenster op deze computer uit."
+
+msgid "Önizleme bekleniyor…"
+msgstr "Wachten op voorbeeld…"
+
+msgid "Ekran yakalama aracı yok"
+msgstr "Geen programma voor schermopname"
+
+msgid "Kullanıcı oturumu açık değil"
+msgstr "Geen gebruikerssessie open"
+
+msgid "Çevrimdışı"
+msgstr "Niet verbonden"
+
+msgid "Çevrimiçi bilgisayar yok"
+msgstr "Geen computer verbonden"
+
+msgid "Komut kuyruğa alındı: {} ({} hedef)"
+msgstr "Opdracht in de wachtrij: {} ({} doelen)"
+
+msgid "Sistem ajanı (root) çalışmayan {} bilgisayar atlandı"
+msgstr "{} computers zonder actieve systeemagent (root) overgeslagen"
+
+msgid "Hata: {}"
+msgstr "Fout: {}"
+
+msgid "{} bilgisayarın oturumu kapatılacak. Emin misiniz?"
+msgstr "{} computers worden afgemeld. Weet je het zeker?"
+
+msgid "{} bilgisayar yeniden başlatılacak. Emin misiniz?"
+msgstr "{} computers worden opnieuw gestart. Weet je het zeker?"
+
+msgid "{} bilgisayar kapatılacak. Emin misiniz?"
+msgstr "{} computers worden uitgeschakeld. Weet je het zeker?"
+
+msgid "{} seçili bilgisayar"
+msgstr "{} geselecteerde computers"
+
+msgid "tüm çevrimiçi bilgisayarlar"
+msgstr "alle verbonden computers"
+
+msgid "Mesaj Gönder → {}"
+msgstr "Bericht sturen → {}"
+
+msgid "Mesaj metnini alttaki kutuya yazın"
+msgstr "Schrijf de tekst van het bericht in het vak hieronder"
+
+msgid "Mesaj gönderilemedi: seçili bilgisayarlarda açık kullanıcı oturumu yok"
+msgstr "Bericht niet verzonden: geen open gebruikerssessie op de geselecteerde computers"
+
+msgid "Mesaj gönderildi ({} bilgisayar)"
+msgstr "Bericht verzonden ({} computers)"
+
+msgid "Adres http:// veya https:// ile başlamalı"
+msgstr "Het adres moet met http:// of https:// beginnen"
+
+msgid "Öğrencilerden Dosya Al → {}"
+msgstr "Bestanden ophalen bij leerlingen → {}"
+
+msgid "Dosya teslim penceresi açılıyor ({} bilgisayar)"
+msgstr "Inlevervenster wordt geopend ({} computers)"
+
+msgid "Dosya teslim pencereleri kapatılıyor"
+msgstr "Inlevervensters worden gesloten"
+
+msgid "Sunucudaki klasör: {} (her cihaz için ayrı alt klasör)"
+msgstr "Map op de server: {} (een submap per apparaat)"
+
+msgid "Henüz dosya gelmedi."
+msgstr "Nog geen bestanden ontvangen."
+
+msgid "{} dosya"
+msgstr "{} bestanden"
+
+msgid "Liste alınamadı: {}"
+msgstr "Kan de lijst niet ophalen: {}"
+
+msgid "{} silinsin mi?"
+msgstr "{} verwijderen?"
+
+msgid "Dosya seçin"
+msgstr "Kies een bestand"
+
+msgid "Yükleniyor: {} ({} MB)…"
+msgstr "Uploaden: {} ({} MB)…"
+
+msgid "yükleme başarısız"
+msgstr "uploaden mislukt"
+
+msgid "Bekleniyor…"
+msgstr "Wachten…"
+
+msgid "{}: ekran görüntüsü alındı"
+msgstr "{}: schermafdruk gemaakt"
+
+msgid "Önce bir bilgisayar seçin"
+msgstr "Selecteer eerst een computer"
+
+msgid "Uzaktan kontrol için öğrenci bilgisayarında sistem ajanı (takip-system-agent) çalışmalı; salt izleme açılıyor"
+msgstr "Voor besturen op afstand moet op de leerlingcomputer de systeemagent (takip-system-agent) draaien; alleen kijken wordt geopend"
+
+msgid "Canlı İzleme"
+msgstr "Live meekijken"
+
+msgid "Fare: taşıma, sol/sağ/orta tık, sürükleme ve tekerlek öğrenciye gider. Klavye: bu pencere açıkken basılan tuşlar (Ctrl/Alt kısayolları dahil) öğrencide yazılır."
+msgstr "Muis: bewegen, links-/rechts-/middenklik, slepen en wiel gaan naar de leerling. Toetsenbord: toetsen die je indrukt terwijl dit venster open is (ook Ctrl/Alt-sneltoetsen) worden bij de leerling ingevoerd."
+
+msgid "Görüntü yaklaşık saniyede 2 kare yenilenir."
+msgstr "Het beeld wordt ongeveer 2 keer per seconde vernieuwd."
+
+msgid "Sunucuya ulaşılamıyor — yeniden bağlanılıyor…"
+msgstr "Server onbereikbaar — opnieuw verbinden…"
+
+msgid "Öğrenciden görüntü gelmiyor ({} sn) — bağlantı bekleniyor…"
+msgstr "Geen beeld van de leerling ({} s) — wachten op verbinding…"
+
+msgid "Pencere"
+msgstr "Venster"
+
+msgid "Öğrenci bilgisayarına yazılacak metin:"
+msgstr "Tekst voor de leerlingcomputer:"
+
+msgid "Tarayıcı ekran paylaşımını desteklemiyor (paneli http://127.0.0.1:8080 adresinden açın)"
+msgstr "De browser ondersteunt geen schermdeling (open het paneel via http://127.0.0.1:8080)"
+
+msgid "Ekran paylaşımı iptal edildi: {}"
+msgstr "Schermdeling geannuleerd: {}"
+
+msgid "Ekran yayını başladı"
+msgstr "Schermuitzending gestart"
+
+msgid "Ekran yayını durduruldu"
+msgstr "Schermuitzending gestopt"
+
+msgid "İpucu: bu komut yönetici yetkisi istiyor. <strong>root olarak çalıştır</strong> kutusunu işaretleyip yeniden deneyin."
+msgstr "Tip: deze opdracht vraagt beheerdersrechten. Vink <strong>uitvoeren als root</strong> aan en probeer het opnieuw."
+
+msgid "{}: uzaktan kontrol → {}"
+msgstr "{}: besturen op afstand → {}"
+
+msgid "hata"
+msgstr "fout"
+
+msgid "HATA"
+msgstr "FOUT"
+
+msgid "{}: dosya teslim edildi ({})"
+msgstr "{}: bestand ingeleverd ({})"
+
+msgid "Dosya geldi: {}/{}"
+msgstr "Bestand ontvangen: {}/{}"
+
+msgid "Yardım istiyor"
+msgstr "Vraagt hulp"
+
+msgid "Bağlandı: {} ({})"
+msgstr "Verbonden: {} ({})"
+
+msgid "Sunucuya ulaşılamıyor!"
+msgstr "Server onbereikbaar!"
+
+msgid "Sunucu: {}"
+msgstr "Server: {}"
+
+msgid "anahtar etkin"
+msgstr "sleutel actief"
+
+msgid "ağ engelli"
+msgstr "netwerk geblokkeerd"
+
+msgid "Hazır"
+msgstr "Gereed"
+
+msgid "Sorun var"
+msgstr "Er is een probleem"
+
+msgid "Bu bilgisayarın yerel ağ adresi bulunamadı."
+msgstr "Het lokale netwerkadres van deze computer is niet gevonden."
+
+msgid "Güvenlik anahtarı etkin."
+msgstr "Beveiligingssleutel actief."
+
+msgid "Anahtar yok: ağdaki herhangi bir bilgisayar öğretmen sunucusu gibi davranabilir."
+msgstr "Geen sleutel: elke computer in het netwerk kan zich voordoen als de server van de leraar."
+
+msgid "Anahtarı Yenile ve Dağıt"
+msgstr "Sleutel vernieuwen en verdelen"
+
+msgid "Kopyalandı ✓"
+msgstr "Gekopieerd ✓"
+
+msgid "Yönetici parolası bekleniyor…"
+msgstr "Wachten op beheerderswachtwoord…"
+
+msgid "Güvenlik duvarı: {}"
+msgstr "Firewall: {}"
+
+msgid "Yeni güvenlik anahtarı oluşturulup {} çevrimiçi bilgisayara dağıtılacak. Şu an çevrimdışı olan bilgisayarlar bağlanamayacak ve yeniden kurulum komutu gerekecek. Devam edilsin mi?"
+msgstr "Er wordt een nieuwe beveiligingssleutel gemaakt en verdeeld aan {} verbonden computers. Computers die nu niet verbonden zijn, kunnen niet meer verbinden en hebben de installatieopdracht opnieuw nodig. Doorgaan?"
+
+msgid "Güvenlik anahtarı kapatılacak ({} çevrimiçi bilgisayardan da kaldırılacak). Devam edilsin mi?"
+msgstr "De beveiligingssleutel wordt uitgeschakeld (en verwijderd van {} verbonden computers). Doorgaan?"
+
+msgid "Anahtar {} bilgisayara gönderildi; birkaç saniye içinde etkinleşecek."
+msgstr "Sleutel naar {} computers gestuurd; hij wordt binnen enkele seconden actief."
+
+msgid "Öğretmen ekranı"
+msgstr "Scherm van de leraar"
+
+msgid "Öğretmen ekran yayını sona erdi."
+msgstr "De schermuitzending van de leraar is beëindigd."
+
+msgid "Takip öğretmen paneline yalnızca sunucunun çalıştığı bilgisayardan erişilebilir.\nUzaktan erişim için sunucuyu TAKIP_DASHBOARD_REMOTE=1 ile başlatın.\n"
+msgstr "Het Takip-paneel is alleen bereikbaar op de computer waarop de server draait.\nStart de server voor toegang op afstand met TAKIP_DASHBOARD_REMOTE=1.\n"
+
+msgid "Ağ bağlantısı hazır: öğrenciler bu bilgisayarı bulabilir."
+msgstr "Netwerk gereed: leerlingen kunnen deze computer vinden."
+
+msgid "Bu bilgisayar bir yerel ağa bağlı görünmüyor."
+msgstr "Deze computer lijkt niet met een lokaal netwerk verbonden."
+
+msgid "{} güvenlik duvarı öğrencilerden gelen bağlantıları engelliyor (tcp/{} ve udp/{}). Paneldeki \"Güvenlik Duvarını Düzelt\" düğmesini kullanın."
+msgstr "De firewall {} blokkeert verbindingen van leerlingen (tcp/{} en udp/{}). Gebruik de knop \"Firewall herstellen\" in het paneel."
+
+msgid "Keşif paketi alınamadı; bir güvenlik duvarı udp/{} portunu engelliyor olabilir."
+msgstr "Geen zoekpakket ontvangen; mogelijk blokkeert een firewall poort udp/{}."
+
+msgid "Sunucu arka plan servisi olarak çalışıyor; yönetici parolası istenemiyor. Terminalde çalıştırın: sudo ufw allow {}/tcp && sudo ufw allow {}/udp"
+msgstr "De server draait als achtergronddienst; het beheerderswachtwoord kan niet worden gevraagd. Voer uit in de terminal: sudo ufw allow {}/tcp && sudo ufw allow {}/udp"
+
+msgid "Güvenlik duvarı kuralları eklendi."
+msgstr "Firewallregels toegevoegd."
+
+msgid "{} çalıştırılamadı: {}"
+msgstr "Kan {} niet uitvoeren: {}"
+
+msgid "{} klasör değil"
+msgstr "{} is geen map"
+
+msgid "klasör oluşturulamadı: {}"
+msgstr "kan de map niet maken: {}"
+
+msgid "Keşif: {} yanıt verdi ama anahtar uyuşmuyor, yok sayılıyor"
+msgstr "Zoeken: {} antwoordde, maar de sleutel klopt niet; genegeerd"
+
+msgid "{} gönderilemedi: {}"
+msgstr "Kan {} niet verzenden: {}"
+
+msgid "Sunum görüntüleyicisi kapatılmış; yeniden açıldı"
+msgstr "De presentatieweergave was gesloten; opnieuw geopend"
+
+msgid "{}\n…(çıktı kısaltıldı)"
+msgstr "{}\n…(uitvoer ingekort)"
+
+msgid "Ekran yakalama yöntemi: {}"
+msgstr "Methode voor schermopname: {}"
+
+msgid "UYARI: Çalışan bir ekran yakalama yöntemi bulunamadı (Wayland'de grim / spectacle / gnome-screenshot; X11'de ffmpeg / imagemagick gerekir)"
+msgstr "WAARSCHUWING: geen werkende methode voor schermopname gevonden (Wayland: grim / spectacle / gnome-screenshot; X11: ffmpeg / imagemagick)"
+
+msgid "Öğretmen sunucusu yerel ağda aranıyor (udp/{})..."
+msgstr "Server van de leraar zoeken in het lokale netwerk (udp/{})..."
+
+msgid "UDP keşif yanıtsız; yerel alt ağ tcp/{} taranıyor..."
+msgstr "Geen antwoord via UDP; lokaal subnet doorzoeken op tcp/{}..."
+
+msgid "Öğretmen sunucusu bulundu: {}"
+msgstr "Server van de leraar gevonden: {}"
+
+msgid "Sunucu bulunamadı; 5 sn sonra tekrar denenecek. (Elle ayar: /etc/takip/agent.conf içine SERVER=ip:8080)"
+msgstr "Server niet gevonden; nieuwe poging over 5 s. (Handmatig: SERVER=ip:8080 in /etc/takip/agent.conf)"
+
+msgid "UYARI: {} sunucu kimliği doğrulanamadı (anahtar uyuşmuyor); bağlantı reddedildi"
+msgstr "WAARSCHUWING: identiteit van server {} niet bevestigd (sleutel klopt niet); verbinding geweigerd"
+
+msgid "Sunucuya bağlandı: {} (kimlik: {}, rol: {})"
+msgstr "Verbonden met server: {} (identiteit: {}, rol: {})"
+
+msgid "Geçersiz sunucu yanıtı: {}"
+msgstr "Ongeldig antwoord van de server: {}"
+
+msgid "Sunucu {} beklenmeyen yanıt verdi: HTTP {} {}"
+msgstr "Server {} gaf een onverwacht antwoord: HTTP {} {}"
+
+msgid "Anahtar uyuşmuyor: /etc/takip/key dosyası öğretmen ve öğrencide aynı olmalı"
+msgstr "Sleutel klopt niet: /etc/takip/key moet bij leraar en leerling gelijk zijn"
+
+msgid "Sunucuya ulaşılamıyor ({}): {}"
+msgstr "Server onbereikbaar ({}): {}"
+
+msgid "Komut alındı: {} ({})"
+msgstr "Opdracht ontvangen: {} ({})"
+
+msgid "mesaj gösterildi"
+msgstr "bericht getoond"
+
+msgid "mesaj gösterilemedi (zenity/notify-send yok)"
+msgstr "bericht kon niet worden getoond (zenity/notify-send ontbreekt)"
+
+msgid "zaman aşımı ({} sn)"
+msgstr "tijd verstreken ({} s)"
+
+msgid "bash başlatılamadı"
+msgstr "kan bash niet starten"
+
+msgid "ekran görüntüsü alındı"
+msgstr "schermafdruk gemaakt"
+
+msgid "ekran görüntüsü alınamadı (yakalama aracı yok veya Wayland izni verilmedi)"
+msgstr "schermafdruk mislukt (geen programma of geen Wayland-toestemming)"
+
+msgid "adres açıldı"
+msgstr "adres geopend"
+
+msgid "geçersiz adres veya xdg-open yok"
+msgstr "ongeldig adres of xdg-open ontbreekt"
+
+msgid "{} başlatılıyor"
+msgstr "{} wordt gestart"
+
+msgid "güvenlik anahtarı kaydedildi"
+msgstr "beveiligingssleutel opgeslagen"
+
+msgid "güvenlik anahtarı kaldırıldı"
+msgstr "beveiligingssleutel verwijderd"
+
+msgid "anahtar dosyası yazılamadı: {}"
+msgstr "kan het sleutelbestand niet schrijven: {}"
+
+msgid "kilit kaldırıldı"
+msgstr "vergrendeling opgeheven"
+
+msgid "oturum kilidi açıldı"
+msgstr "sessie ontgrendeld"
+
+msgid "kilit zaten açık"
+msgstr "al ontgrendeld"
+
+msgid "ekran kilitlendi (kilit katmanı)"
+msgstr "scherm vergrendeld (vergrendellaag)"
+
+msgid "kilitleme başarısız (python3-gi ya da ekran koruyucu yok)"
+msgstr "vergrendelen mislukt (python3-gi of schermbeveiliging ontbreekt)"
+
+msgid "geçersiz dosya kimliği"
+msgstr "ongeldige bestandsidentiteit"
+
+msgid "indirme hatası HTTP {}"
+msgstr "downloadfout HTTP {}"
+
+msgid "indirme hatası: {}"
+msgstr "downloadfout: {}"
+
+msgid "yazılamadı: {}"
+msgstr "kan niet schrijven: {}"
+
+msgid "dosya teslim penceresi kapatıldı"
+msgstr "inlevervenster gesloten"
+
+msgid "dosya teslim penceresi açıldı"
+msgstr "inlevervenster geopend"
+
+msgid "dosya seçme penceresi açıldı (zenity)"
+msgstr "bestandskiezer geopend (zenity)"
+
+msgid "pencere açılamadı (python3-gi veya zenity gerekli)"
+msgstr "kan het venster niet openen (python3-gi of zenity nodig)"
+
+msgid "yayın görüntüleyici kapatıldı"
+msgstr "weergave van de uitzending gesloten"
+
+msgid "yayın açıldı (yerel görüntüleyici, tam ekran)"
+msgstr "uitzending geopend (lokale weergave, volledig scherm)"
+
+msgid "yayın açıldı ({})"
+msgstr "uitzending geopend ({})"
+
+msgid "yayın varsayılan tarayıcıda açıldı"
+msgstr "uitzending geopend in de standaardbrowser"
+
+msgid "tarayıcı bulunamadı"
+msgstr "geen browser gevonden"
+
+msgid "girdi gönderilemedi: {}"
+msgstr "kan de invoer niet verzenden: {}"
+
+msgid "bilinmeyen tuş: {}"
+msgstr "onbekende toets: {}"
+
+msgid "'{}' karakteri öğrencinin klavye düzeninde ({}) yok"
+msgstr "teken '{}' zit niet in de toetsenbordindeling van de leerling ({})"
+
+msgid "öğrencinin klavye düzeninde ({}) olmayan karakterler atlandı: {}"
+msgstr "tekens die niet in de toetsenbordindeling van de leerling ({}) zitten overgeslagen: {}"
+
+msgid "uzaktan kontrol için öğrenci bilgisayarında takip-system-agent servisi (uinput) çalışmalı; X11'de xdotool da olur"
+msgstr "voor besturen op afstand moet de dienst takip-system-agent (uinput) op de leerlingcomputer draaien; onder X11 kan xdotool ook"
+
+msgid "internet erişimi açıldı"
+msgstr "internettoegang geopend"
+
+msgid "internet erişimi kesildi (nftables)"
+msgstr "internettoegang afgesloten (nftables)"
+
+msgid "nftables hatası: {}"
+msgstr "nftables-fout: {}"
+
+msgid "root yetkisi gerekiyor: öğrenci bilgisayarında takip-system-agent servisi çalışmalı"
+msgstr "rootrechten nodig: de dienst takip-system-agent moet op de leerlingcomputer draaien"
+
+msgid "internet erişimi açıldı (iptables)"
+msgstr "internettoegang geopend (iptables)"
+
+msgid "root yetkisi gerekiyor: takip-system-agent servisi çalışmalı"
+msgstr "rootrechten nodig: de dienst takip-system-agent moet draaien"
+
+msgid "internet erişimi kesildi (iptables)"
+msgstr "internettoegang afgesloten (iptables)"
+
+msgid "nftables / iptables bulunamadı"
+msgstr "nftables / iptables niet gevonden"
+
+msgid "eski kiosk dosyası yedeklenemedi: {}"
+msgstr "kan geen back-up maken van het oude kioskbestand: {}"
+
+msgid "{} (takip-agent yazdı; panelden kaldırılır)\n{}"
+msgstr "{} (geschreven door takip-agent; verwijderen via het paneel)\n{}"
+
+msgid "{} yazılamadı: {}"
+msgstr "kan {} niet schrijven: {}"
+
+msgid "öğrenci kısıtlaması açıldı (Xfce kiosk){}; masaüstü menüsü bir sonraki girişte kısıtlanır"
+msgstr "leerlingbeperking ingeschakeld (Xfce-kiosk){}; het bureaubladmenu wordt bij de volgende aanmelding beperkt"
+
+msgid "öğrenci kısıtlaması kaldırıldı{}"
+msgstr "leerlingbeperking opgeheven{}"
+
+msgid "yeniden başlatma başarısız"
+msgstr "opnieuw starten mislukt"
+
+msgid "kapatma başarısız"
+msgstr "uitschakelen mislukt"
+
+msgid "oturum kapatılamadı"
+msgstr "kan niet afmelden"
+
+msgid "bilinmeyen güç işlemi: {}"
+msgstr "onbekende energieactie: {}"
+
+msgid "Başka bir takip-agent ({}) çalışıyor, bitmesi bekleniyor"
+msgstr "Er draait een andere takip-agent ({}), wachten tot die stopt"
+
+msgid "Grafik oturum bulundu: WAYLAND_DISPLAY={} DISPLAY={} masaüstü={}"
+msgstr "Grafische sessie gevonden: WAYLAND_DISPLAY={} DISPLAY={} bureaublad={}"
+
+msgid "Grafik oturum sona erdi, çıkılıyor"
+msgstr "Grafische sessie beëindigd, afsluiten"
+
+msgid "Başlatıldı {} — kimlik: {}, rol: {}, sunucu: {}{}"
+msgstr "Gestart {} — identiteit: {}, rol: {}, server: {}{}"
+
+msgid "Takip Öğretmen Paneli"
+msgstr "Takip-lerarenpaneel"
+
+msgid "Laboratuvar Yönetim Sistemi"
+msgstr "Beheersysteem voor computerlokalen"
+
+msgid "Wayland Linux laboratuvar bilgisayarlarını izleyin ve yönetin"
+msgstr "Bekijk en beheer Linux-computers met Wayland in het lokaal"
+
+msgid "Tüm Öğrenci Ekranlarını Kilitle"
+msgstr "Alle leerlingschermen vergrendelen"
+
+msgid "Sınıf İnternetini Kes (nftables)"
+msgstr "Internet van de klas afsluiten (nftables)"
+
+msgid "Tüm Kısıtlamaları Kaldır"
+msgstr "Alle beperkingen opheffen"
+
+msgid "{} ekranı"
+msgstr "scherm van {}"
+
+msgid "Oturum sona erdi"
+msgstr "Sessie verlopen"
+
+msgid "Hata {}"
+msgstr "Fout {}"
+
+msgid "hiç"
+msgstr "nooit"
+
+msgid "{} sn önce"
+msgstr "{} s geleden"
+
+msgid "{} dk önce"
+msgstr "{} min geleden"
+
+msgid "{} sa önce"
+msgstr "{} u geleden"
+
+msgid "Yeni parolalar aynı değil."
+msgstr "De nieuwe wachtwoorden zijn niet gelijk."
+
+msgid "Görüntü yok"
+msgstr "Geen beeld"
+
+msgid "Makine filodan çıkarılmış"
+msgstr "De machine is uit het machinepark verwijderd"
+
+msgid "Makine çevrimdışı"
+msgstr "De machine is offline"
+
+msgid "Ajan bu özelliği desteklemiyor (uzakyonetim-ajan 0.1.0-14 ve sonrası gerekir)"
+msgstr "De agent ondersteunt deze functie niet (uzakyonetim-ajan 0.1.0-14 of nieuwer nodig)"
+
+msgid "Makinenin yerel politikası ad değiştirmeyi kapatıyor"
+msgstr "Het lokale beleid van de machine staat hernoemen niet toe"
+
+msgid "Bilgisayarın adını (hostname) değiştir"
+msgstr "Computernaam (hostname) wijzigen"
+
+msgid "Adı değiştir"
+msgstr "Naam wijzigen"
+
+msgid "Yeni bilgisayar adı"
+msgstr "Nieuwe computernaam"
+
+msgid "İngilizce harf, rakam ve kısa çizgi; Türkçe harf, boşluk ve nokta olmaz (ör. tahta-12, Lab1-Sinif3). "
+msgstr "Engelse letters, cijfers en koppelteken; geen Turkse letters, spaties of punten (bijv. tahta-12, Lab1-Klas3). "
+
+msgid "Ad makinede hemen değişir; açık oturumlardaki bazı uygulamalar için oturumu kapatıp açmak ya da yeniden başlatmak gerekebilir."
+msgstr "De naam verandert meteen op de machine; voor sommige apps in open sessies kan opnieuw aanmelden of herstarten nodig zijn."
+
+msgid "Ad aynı."
+msgstr "De naam is hetzelfde."
+
+msgid "{} — Bilgisayar adı"
+msgstr "{} — Computernaam"
+
+msgid "Ajan bu özelliği desteklemiyor (uzakyonetim-ajan 0.1.0-15 ve sonrası gerekir)"
+msgstr "De agent ondersteunt deze functie niet (uzakyonetim-ajan 0.1.0-15 of nieuwer nodig)"
+
+msgid "Makinenin yerel politikası ağ ayarını kapatıyor"
+msgstr "Het lokale beleid van de machine staat netwerkinstellingen niet toe"
+
+msgid "Ethernet / Wi-Fi bağlantılarına statik IP ya da DHCP"
+msgstr "Vast IP-adres of DHCP voor ethernet-/wifi-verbindingen"
+
+msgid "IP değiştir"
+msgstr "IP wijzigen"
+
+msgid "Uygulanıyor"
+msgstr "Wordt toegepast"
+
+msgid "Uygulandı"
+msgstr "Toegepast"
+
+msgid "Geri alındı"
+msgstr "Teruggedraaid"
+
+msgid "Hata"
+msgstr "Fout"
+
+msgid "Bağlantılar yükleniyor…"
+msgstr "Verbindingen laden…"
+
+msgid "{} — IP ayarı"
+msgstr "{} — IP-instelling"
+
+msgid "Son değişiklik ({}): "
+msgstr "Laatste wijziging ({}): "
+
+msgid "Ethernet ya da Wi-Fi bağlantısı yok."
+msgstr "Geen ethernet- of wifi-verbinding."
+
+msgid "ağ geçidi {}"
+msgstr "gateway {}"
+
+msgid "Statik: {}"
+msgstr "Vast: {}"
+
+msgid "DHCP (otomatik)"
+msgstr "DHCP (automatisch)"
+
+msgid "Yöntem: {}"
+msgstr "Methode: {}"
+
+msgid "Şu an: {}"
+msgstr "Nu: {}"
+
+msgid "adres yok"
+msgstr "geen adres"
+
+msgid "Etkin değil"
+msgstr "Niet actief"
+
+msgid "Ajan sunucuya bu bağlantıdan ulaşıyor"
+msgstr "De agent bereikt de server via deze verbinding"
+
+msgid "sunucu bağlantısı"
+msgstr "serververbinding"
+
+msgid "Düzenle"
+msgstr "Bewerken"
+
+msgid "IP adresi / ağ öneki"
+msgstr "IP-adres / netwerkprefix"
+
+msgid "Ağ geçidi (boş bırakılabilir)"
+msgstr "Gateway (mag leeg blijven)"
+
+msgid "DNS sunucuları (boşlukla ayırın, en çok 3)"
+msgstr "DNS-servers (gescheiden door spaties, hoogstens 3)"
+
+msgid "Otomatik (DHCP)"
+msgstr "Automatisch (DHCP)"
+
+msgid "Statik IP"
+msgstr "Vast IP-adres"
+
+msgid "Bu bağlantı sunucuyla iletişimde kullanılıyor: adres değişince makine kısa süre çevrimdışı görünür. "
+msgstr "Deze verbinding wordt gebruikt voor contact met de server: bij een adreswijziging lijkt de machine even offline. "
+
+msgid "Yeni ayarla 60 saniye içinde sunucuya ulaşamazsa makine eski ayara kendiliğinden döner."
+msgstr "Bereikt de machine de server met de nieuwe instelling niet binnen 60 seconden, dan gaat hij vanzelf terug naar de oude."
+
+msgid "Bağlantı kısa süre kopup yeniden kurulur. Sunucuya ulaşılamazsa eski ayara dönülür."
+msgstr "De verbinding valt even weg en wordt hersteld. Is de server onbereikbaar, dan geldt weer de oude instelling."
+
+msgid "Bağlantı şu an etkin değil: ayar kaydedilir, bir sonraki bağlanmada geçerli olur."
+msgstr "De verbinding is nu niet actief: de instelling wordt opgeslagen en geldt bij de volgende verbinding."
+
+msgid "Uygula"
+msgstr "Toepassen"
+
+msgid "statik {}"
+msgstr "vast {}"
+
+msgid "{} — \"{}\" bağlantısı {} olarak ayarlansın mı?\n\nMakine kısa süre çevrimdışı görünecek; sunucuya ulaşamazsa 60 sn içinde eski ayara döner."
+msgstr "{} — verbinding \"{}\" instellen op {}?\n\nDe machine lijkt even offline; bereikt hij de server niet, dan gaat hij binnen 60 s terug naar de oude instelling."
+
+msgid "Gönderildi: {}. Makine birkaç saniye içinde uygular; {} sn içinde sunucuya ulaşamazsa eski ayara döner. Sonucu görmek için yaklaşık bir dakika sonra \"Yenile\"ye basın."
+msgstr "Verzonden: {}. De machine past het binnen enkele seconden toe; bereikt hij de server niet binnen {} s, dan geldt weer de oude instelling. Druk over ongeveer een minuut op \"Vernieuwen\" voor het resultaat."
+
+msgid "Kaydedildi: {} (bağlantı etkin olunca geçerli)."
+msgstr "Opgeslagen: {} (geldt zodra de verbinding actief is)."
+
+msgid "Kullanıcılar"
+msgstr "Gebruikers"
+
+msgid "Bu bilgisayarda yeni oturum hesabı aç (Bacak Onay ile)"
+msgstr "Nieuw account op deze computer maken (met Bacak Onay)"
+
+msgid "Makine çevrimdışı ya da yerel politikası hesap açmayı kapatıyor"
+msgstr "De machine is offline of het lokale beleid staat het maken van accounts niet toe"
+
+msgid "+ Kullanıcı ekle"
+msgstr "+ Gebruiker toevoegen"
+
+msgid "iptal"
+msgstr "annuleren"
+
+msgid "Çevrimiçi"
+msgstr "Online"
+
+msgid "Son görülme: {}"
+msgstr "Laatst gezien: {}"
+
+msgid "Oturum: {}"
+msgstr "Sessie: {}"
+
+msgid "Giriş ekranı"
+msgstr "Aanmeldscherm"
+
+msgid "Süreci sonlandır"
+msgstr "Proces beëindigen"
+
+msgid "Cihazı engelle"
+msgstr "Apparaat blokkeren"
+
+msgid "Karantinaya al"
+msgstr "In quarantaine"
+
+msgid "Cihaza izin ver"
+msgstr "Apparaat toestaan"
+
+msgid "İzin listesine ekle"
+msgstr "Aan toegestane lijst toevoegen"
+
+msgid "Kargu: bağımsız (olaylar makinede kalır)"
+msgstr "Kargu: zelfstandig (gebeurtenissen blijven op de machine)"
+
+msgid "{} önemli olay (24 sa)"
+msgstr "{} belangrijke gebeurtenissen (24 u)"
+
+msgid "son 24 saatte önemli olay yok"
+msgstr "geen belangrijke gebeurtenissen in de afgelopen 24 uur"
+
+msgid "Tüm makineler"
+msgstr "Alle machines"
+
+msgid "{}: {} — {}\nEylem makinede hemen uygulanır ve denetim kaydına yazılır."
+msgstr "{}: {} — {}\nDe actie wordt meteen op de machine uitgevoerd en in het controlelogboek vastgelegd."
+
+msgid "Uygulanıyor…"
+msgstr "Toepassen…"
+
+msgid "Makinenin Kargu'su"
+msgstr "Kargu van de machine"
+
+msgid "skor {}"
+msgstr "score {}"
+
+msgid "YZ ({})"
+msgstr "AI ({})"
+
+msgid "kural motoru"
+msgstr "regelsysteem"
+
+msgid "Önerilen adımlar"
+msgstr "Aanbevolen stappen"
+
+msgid "Makine çevrimdışı."
+msgstr "De machine is offline."
+
+msgid "Bu makinenin yerel Kargu ayarı (uzak_eylem = {}) bu eylemleri sunucuya açmıyor."
+msgstr "De lokale Kargu-instelling van deze machine (uzak_eylem = {}) stelt deze acties niet open voor de server."
+
+msgid "Ayrıntı"
+msgstr "Details"
+
+msgid "Olaylar"
+msgstr "Gebeurtenissen"
+
+msgid "Durum"
+msgstr "Status"
+
+msgid "Portlar"
+msgstr "Poorten"
+
+msgid "Cihazlar"
+msgstr "Apparaten"
+
+msgid "Karantina"
+msgstr "Quarantaine"
+
+msgid "Kayıtlı olay yok."
+msgstr "Geen gebeurtenissen vastgelegd."
+
+msgid "yalnız izleme"
+msgstr "alleen bewaken"
+
+msgid "koruyucu eylemler"
+msgstr "beschermende acties"
+
+msgid "tüm eylemler"
+msgstr "alle acties"
+
+msgid "Ekran"
+msgstr "Scherm"
+
+msgid "Kargu {} · istemci kipi · sunucuya izin verilen: {}"
+msgstr "Kargu {} · clientmodus · toegestaan voor de server: {}"
+
+msgid "Kayıt yok."
+msgstr "Geen vermeldingen."
+
+msgid "Kargu {} · {} saattir çalışıyor"
+msgstr "Kargu {} · draait al {} uur"
+
+msgid "Son 24 saat: {} kritik · {} yüksek · {} orta"
+msgstr "Afgelopen 24 uur: {} kritiek · {} hoog · {} middel"
+
+msgid "Politika: USB {} · çalıştırma {}"
+msgstr "Beleid: USB {} · uitvoeren {}"
+
+msgid "Sertlik: {}/{} ayar uygun · YZ: {}"
+msgstr "Beveiliging: {}/{} instellingen in orde · AI: {}"
+
+msgid "kapalı"
+msgstr "uit"
+
+msgid "Proto"
+msgstr "Proto"
+
+msgid "Yerel"
+msgstr "Lokaal"
+
+msgid "Uzak"
+msgstr "Extern"
+
+msgid "Süreç"
+msgstr "Proces"
+
+msgid "Sonlandır"
+msgstr "Beëindigen"
+
+msgid "Cihaz"
+msgstr "Apparaat"
+
+msgid "Veri yolu"
+msgstr "Bus"
+
+msgid "Engelle"
+msgstr "Blokkeren"
+
+msgid "İzin ver"
+msgstr "Toestaan"
+
+msgid "Zaman"
+msgstr "Tijd"
+
+msgid "Şimdi ekran al"
+msgstr "Nu opnemen"
+
+msgid "{} filodan çıkarılsın mı? Ajanın sertifikası iptal edilir; yeniden eklemek için yeni katılım kodu gerekir."
+msgstr "{} uit het machinepark verwijderen? Het certificaat van de agent wordt ingetrokken; om opnieuw toe te voegen is een nieuwe deelnamecode nodig."
+
+msgid "Filodan çıkar"
+msgstr "Uit machinepark verwijderen"
+
+msgid "{} — Ekran"
+msgstr "{} — Scherm"
+
+msgid "{} · ajan {} · kayıt {}"
+msgstr "{} · agent {} · geregistreerd {}"
+
+msgid "geçmiş"
+msgstr "geschiedenis"
+
+msgid "yükleniyor…"
+msgstr "laden…"
+
+msgid "statik"
+msgstr "vast"
+
+msgid "makine çevrimdışı"
+msgstr "machine offline"
+
+msgid "ajan bildirmiyor (uzakyonetim-ajan 0.1.0-15 ve sonrası)"
+msgstr "agent meldt dit niet (uzakyonetim-ajan 0.1.0-15 en later)"
+
+msgid "Kullanıcılar yükleniyor…"
+msgstr "Gebruikers laden…"
+
+msgid "{} — Kullanıcılar"
+msgstr "{} — Gebruikers"
+
+msgid "hesap açma"
+msgstr "account aanmaken"
+
+msgid "hesap silme"
+msgstr "account verwijderen"
+
+msgid "ekran izleme"
+msgstr "schermtoezicht"
+
+msgid "bilgisayar adı"
+msgstr "computernaam"
+
+msgid "ağ ayarı"
+msgstr "netwerkinstelling"
+
+msgid "Bu makinenin yerel politikası kapalı tutuyor: {}"
+msgstr "Het lokale beleid van deze machine blokkeert: {}"
+
+msgid "yalnız parola"
+msgstr "alleen wachtwoord"
+
+msgid " yönetici"
+msgstr " beheerder"
+
+msgid "Bacak Onay kaldır"
+msgstr "Bacak Onay verwijderen"
+
+msgid "Bacak Onay kur"
+msgstr "Bacak Onay instellen"
+
+msgid "Normal kullanıcı yok."
+msgstr "Geen gewone gebruikers."
+
+msgid "{} için Bacak Onay kaldırılsın mı? Giriş yalnız parolayla yapılır."
+msgstr "Bacak Onay voor {} verwijderen? Aanmelden gaat dan alleen met het wachtwoord."
+
+msgid "{} hesabı {} makinesinden silinsin mi?\nEv dizini ve içindeki tüm dosyalar da silinir; geri alınamaz."
+msgstr "Account {} van machine {} verwijderen?\nDe persoonlijke map en alle bestanden daarin worden ook verwijderd; dit kan niet ongedaan worden gemaakt."
+
+msgid "Yeni hesap"
+msgstr "Nieuw account"
+
+msgid "Ad Soyad"
+msgstr "Volledige naam"
+
+msgid "İlk parola (en az 8 karakter)"
+msgstr "Eerste wachtwoord (minstens 8 tekens)"
+
+msgid " Bacak Onay iki adımlı girişi kur"
+msgstr " Aanmelden in twee stappen met Bacak Onay instellen"
+
+msgid " İlk girişte kendi parolasını belirlesin"
+msgstr " Bij de eerste aanmelding een eigen wachtwoord kiezen"
+
+msgid "Önerilir: verdiğiniz ilk parola yalnız ilk giriş için geçerli olur, sonrasını siz de bilmezsiniz."
+msgstr "Aanbevolen: het eerste wachtwoord dat je geeft geldt alleen voor de eerste aanmelding; daarna ken je het zelf ook niet meer."
+
+msgid "Hesabı aç"
+msgstr "Account aanmaken"
+
+msgid "Telefondaki 6 haneli kod"
+msgstr "Code van 6 cijfers op de telefoon"
+
+msgid "✓ {}@{} için iki adımlı giriş etkin. Turan giriş ekranı paroladan sonra kodu soracak."
+msgstr "✓ Aanmelden in twee stappen is actief voor {}@{}. Het aanmeldscherm van Turan vraagt na het wachtwoord om de code."
+
+msgid "Kullanıcılara dön"
+msgstr "Terug naar gebruikers"
+
+msgid "Onayla ve etkinleştir"
+msgstr "Bevestigen en inschakelen"
+
+msgid "{}@{} — Bacak Onay kaydı"
+msgstr "{}@{} — registratie Bacak Onay"
+
+msgid "Kullanıcı telefonunda Bacak Onay → QR tara ile bu kodu okutsun, ardından uygulamada görünen kodu aşağıya girin."
+msgstr "Laat de gebruiker deze code op de telefoon scannen met Bacak Onay → QR scannen; vul daarna hieronder de code in die de app toont."
+
+msgid "Bacak Onay QR kodu"
+msgstr "QR-code van Bacak Onay"
+
+msgid "Kamera yoksa elle giriş anahtarı:"
+msgstr "Sleutel om met de hand in te voeren als er geen camera is:"
+
+msgid "Bu QR bir kez gösterilir ve sunucuda saklanmaz. 10 dakika içinde onaylanmazsa geçersiz olur."
+msgstr "Deze QR-code wordt één keer getoond en niet op de server bewaard. Zonder bevestiging binnen 10 minuten vervalt hij."
+
+msgid "Doğrulama kodu"
+msgstr "Verificatiecode"
+
+msgid "giriş yaptı"
+msgstr "heeft zich aangemeld"
+
+msgid "yanlış PIN"
+msgstr "verkeerde pincode"
+
+msgid "kilitliyken denedi"
+msgstr "poging tijdens vergrendeling"
+
+msgid "hesap: {}"
+msgstr "account: {}"
+
+msgid "hiç kullanılmadı"
+msgstr "nooit gebruikt"
+
+msgid "Değiştir"
+msgstr "Wijzigen"
+
+msgid "desteklemiyor (eski ajan ya da yerel politika kapalı)"
+msgstr "niet ondersteund (oude agent of uitgezet door lokaal beleid)"
+
+msgid "henüz eşitlenmedi"
+msgstr "nog niet gesynchroniseerd"
+
+msgid "bağlanınca eşitlenecek"
+msgstr "wordt bij verbinden gesynchroniseerd"
+
+msgid "{} PIN geçerli · {}"
+msgstr "{} pincodes geldig · {}"
+
+msgid "Son giriş"
+msgstr "Laatste aanmelding"
+
+msgid "Değişiklik"
+msgstr "Wijziging"
+
+msgid "Henüz giriş PIN'i yok."
+msgstr "Nog geen aanmeldpincode."
+
+msgid "Makinelerde durum"
+msgstr "Status op de machines"
+
+msgid "✓ Çevrimiçi makineler eşitlendi."
+msgstr "✓ De online machines zijn gesynchroniseerd."
+
+msgid "Şimdi eşitle"
+msgstr "Nu synchroniseren"
+
+msgid "Son PIN girişleri (filo)"
+msgstr "Laatste aanmeldingen met pincode (machinepark)"
+
+msgid "kişisel PIN"
+msgstr "persoonlijke pincode"
+
+msgid "Henüz PIN ile giriş yok."
+msgstr "Nog geen aanmelding met pincode."
+
+msgid "{} — değiştir"
+msgstr "{} — wijzigen"
+
+msgid "Yeni giriş PIN'i"
+msgstr "Nieuwe aanmeldpincode"
+
+msgid "Öğretmenin adı"
+msgstr "Naam van de leraar"
+
+msgid "Açılacak hesap (her makinede bu adla)"
+msgstr "Te openen account (op elke machine met deze naam)"
+
+msgid "Yeni PIN (boş: değişmez)"
+msgstr "Nieuwe pincode (leeg: ongewijzigd)"
+
+msgid "PIN filodaki bütün makinelerde geçerlidir: o hesabın bulunduğu her makinenin Turan giriş ekranında Öğretmen → PIN ile Giriş. "
+msgstr "De pincode geldt op alle machines in het machinepark: op elke machine met dat account in het aanmeldscherm van Turan, Leraar → Aanmelden met pincode. "
+
+msgid "Hesabın olmadığı ya da yönetici (sudo) olduğu makinede uygulanmaz. Aynı hesapta iki öğretmen aynı PIN'i kullanamaz. "
+msgstr "Niet toegepast als het account ontbreekt of beheerder (sudo) is. Twee leraren kunnen op hetzelfde account niet dezelfde pincode gebruiken. "
+
+msgid "PIN yalnız özet olarak saklanır."
+msgstr "De pincode wordt alleen als hash bewaard."
+
+msgid "Kaydet"
+msgstr "Opslaan"
+
+msgid "PIN'i tanımla"
+msgstr "Pincode instellen"
+
+msgid "PIN'ler aynı değil"
+msgstr "De pincodes zijn niet gelijk"
+
+msgid "✓ {} için PIN güncellendi; çevrimiçi makinelere gönderiliyor."
+msgstr "✓ Pincode van {} bijgewerkt; wordt naar de online machines gestuurd."
+
+msgid "✓ {} için PIN tanımlandı; çevrimiçi makinelere gönderiliyor."
+msgstr "✓ Pincode van {} ingesteld; wordt naar de online machines gestuurd."
+
+msgid "{} öğretmeninin giriş PIN'i bütün filodan silinsin mi?"
+msgstr "De aanmeldpincode van leraar {} uit het hele machinepark verwijderen?"
+
+msgid "✓ {} için PIN silindi; makinelerden kaldırılıyor."
+msgstr "✓ Pincode van {} verwijderd; wordt van de machines gehaald."
+
+msgid "Elle kopyalayın"
+msgstr "Kopieer met de hand"
+
+msgid "Komutu kopyala"
+msgstr "Opdracht kopiëren"
+
+msgid "Makine ekle"
+msgstr "Machine toevoegen"
+
+msgid "Eklenecek BacakOS makinesinde (uzakyonetim-ajan kurulu) şu komutu çalıştırın:"
+msgstr "Voer deze opdracht uit op de toe te voegen BacakOS-machine (met uzakyonetim-ajan geïnstalleerd):"
+
+msgid "Kod tek kullanımlıktır ve {} dakika geçerlidir. Sunucunun CA parmak izini içerir; makine yalnızca bu sunucuya bağlanır."
+msgstr "De code is eenmalig en {} minuten geldig. Hij bevat de CA-vingerafdruk van de server; de machine verbindt alleen met deze server."
+
+msgid "Ardından makinede: sudo systemctl enable --now uzakyonetim-ajan"
+msgstr "Daarna op de machine: sudo systemctl enable --now uzakyonetim-ajan"
+
+msgid "Kaydedildi; bağlı makinelere hemen iletildi."
+msgstr "Opgeslagen; meteen doorgegeven aan de verbonden machines."
+
+msgid "{} panel yöneticiliğinden çıkarılsın mı? Panelde açık oturumu hemen kapanır; bilgisayarlardaki hesaplara dokunulmaz."
+msgstr "{} als paneelbeheerder verwijderen? De open sessie in het paneel wordt meteen gesloten; accounts op de computers blijven ongemoeid."
+
+msgid "{}, telefonunda Bacak Onay → QR tara ile bu kodu okutsun, ardından uygulamadaki kodu girin."
+msgstr "Laat {} deze code op de telefoon scannen met Bacak Onay → QR scannen; vul daarna de code uit de app in."
+
+msgid "10 dakika içinde onaylanmazsa geçersiz olur."
+msgstr "Zonder bevestiging binnen 10 minuten vervalt hij."
+
+msgid "{} — yeni panel yöneticisi"
+msgstr "{} — nieuwe paneelbeheerder"
+
+msgid "✓ {} artık panele giriş yapabilir."
+msgstr "✓ {} kan zich nu bij het paneel aanmelden."
+
+msgid "Henüz yönetici yok. Paket kurulumunun yazdığı kurulum bağlantısıyla açın."
+msgstr "Nog geen beheerder. Open de pagina met de installatielink die bij het installeren van het pakket is getoond."
+
+msgid "Bağlantıyı sunucuda görmek için:"
+msgstr "Zo zie je de link op de server:"
+
+msgid "ve adresin sonuna #kurulum=<jeton> ekleyin."
+msgstr "en zet #kurulum=<token> achter het adres."
+
+msgid "Parola (en az 12 karakter)"
+msgstr "Wachtwoord (minstens 12 tekens)"
+
+msgid "Uzak Yönetim"
+msgstr "Beheer op afstand"
+
+msgid "BacakOS filo yönetimi"
+msgstr "Beheer van BacakOS-machines"
+
+msgid "Bacak Onay kodu"
+msgstr "Bacak Onay-code"
+
+msgid "Giriş"
+msgstr "Aanmelden"
+
+msgid "Parolamı unuttum"
+msgstr "Wachtwoord vergeten"
+
+msgid "Telefonunuzdaki Bacak Onay koduyla kimliğinizi doğrulayın ve yeni bir parola belirleyin. Panele yeni parola kaydedildikten sonra girilir; eski parolayla açılmış oturumlar kapanır."
+msgstr "Bevestig je identiteit met de Bacak Onay-code op je telefoon en kies een nieuw wachtwoord. Je komt in het paneel nadat het is opgeslagen; sessies die met het oude wachtwoord zijn geopend worden gesloten."
+
+msgid "Yeni parola (en az 12 karakter)"
+msgstr "Nieuw wachtwoord (minstens 12 tekens)"
+
+msgid "Yeni parola (tekrar)"
+msgstr "Nieuw wachtwoord (herhalen)"
+
+msgid "Parolayı değiştir ve gir"
+msgstr "Wachtwoord wijzigen en aanmelden"
+
+msgid "Girişe dön"
+msgstr "Terug naar aanmelden"
+
+msgid "İlk kurulum — panel yöneticisini oluşturun"
+msgstr "Eerste installatie — maak de paneelbeheerder aan"
+
+msgid "Makineler"
+msgstr "Machines"
+
+msgid "Giriş PIN'leri"
+msgstr "Aanmeldpincodes"
+
+msgid "Denetim kaydı"
+msgstr "Controlelogboek"
+
+msgid "+ Makine ekle"
+msgstr "+ Machine toevoegen"
+
+msgid "Çıkış"
+msgstr "Afmelden"
+
+msgid "Henüz makine yok. \"+ Makine ekle\" ile bir katılım kodu oluşturun."
+msgstr "Nog geen machines. Maak met \"+ Machine toevoegen\" een deelnamecode."
+
+msgid "Öğretmenlerin Turan giriş ekranında (Öğretmen → PIN ile Giriş) kullandığı PIN'ler. Burada tanımlanan PIN filodaki bütün makinelerde geçerlidir; her giriş hangi öğretmenin PIN'iyle ve hangi makinede yapıldığıyla birlikte kaydedilir (90 gün)."
+msgstr "Pincodes die leraren gebruiken in het aanmeldscherm van Turan (Leraar → Aanmelden met pincode). Een hier ingestelde pincode geldt op alle machines in het machinepark; elke aanmelding wordt met leraar en machine vastgelegd (90 dagen)."
+
+msgid "Makine"
+msgstr "Machine"
+
+msgid "En az önem"
+msgstr "Laagste ernst"
+
+msgid "Hepsi"
+msgstr "Alles"
+
+msgid "Düşük"
+msgstr "Laag"
+
+msgid "Yüksek"
+msgstr "Hoog"
+
+msgid "Kritik"
+msgstr "Kritiek"
+
+msgid "Kargu koruma kalkanının olayları. Yalnız yerel yöneticinin Kargu panelinde \"Olayları Uzak Yönetim sunucusuna gönder\"i açtığı makinelerden gelir; bağımsız çalışan makinelerin olayları makineden çıkmaz. 30 gün saklanır."
+msgstr "Gebeurtenissen van het beschermingsschild Kargu. Ze komen alleen van machines waar de lokale beheerder in het Kargu-paneel \"Gebeurtenissen naar de server Beheer op afstand sturen\" heeft aangezet; die van zelfstandige machines verlaten de machine niet. Bewaard: 30 dagen."
+
+msgid "Bu süzgeçle olay yok."
+msgstr "Geen gebeurtenissen met dit filter."
+
+msgid "Önem"
+msgstr "Ernst"
+
+msgid "Olay"
+msgstr "Gebeurtenis"
+
+msgid "Özne"
+msgstr "Onderwerp"
+
+msgid "Yönetici"
+msgstr "Beheerder"
+
+msgid "İşlem"
+msgstr "Handeling"
+
+msgid "Sonuç"
+msgstr "Resultaat"
+
+msgid "Ekran izleme"
+msgstr "Schermtoezicht"
+
+msgid "Ekran görüntüsü aralığı"
+msgstr "Interval schermopnamen"
+
+msgid "Kapalı"
+msgstr "Uit"
+
+msgid "30 saniye"
+msgstr "30 seconden"
+
+msgid "1 dakika"
+msgstr "1 minuut"
+
+msgid "5 dakika"
+msgstr "5 minuten"
+
+msgid "15 dakika"
+msgstr "15 minuten"
+
+msgid "1 saat"
+msgstr "1 uur"
+
+msgid "İzleme açıkken makinelerin ekranında \"İzleniyor\" göstergesi görünür."
+msgstr "Als toezicht aan staat, tonen de machines op het scherm de melding \"Wordt bekeken\"."
+
+msgid "Panel yöneticileri"
+msgstr "Paneelbeheerders"
+
+msgid "Bu panele giriş yapabilen kişiler. Her biri kendi parolası ve Bacak Onay koduyla girer."
+msgstr "Personen die zich bij dit paneel kunnen aanmelden. Ieder gebruikt een eigen wachtwoord en Bacak Onay-code."
+
+msgid "Buradan eklenen kişi bilgisayarlarda hesap açmaz. Bir bilgisayara oturum açacak kullanıcı eklemek için Makineler'de o bilgisayarın kartındaki \"+ Kullanıcı ekle\" düğmesini kullanın."
+msgstr "Wie je hier toevoegt krijgt geen account op de computers. Gebruik de knop \"+ Gebruiker toevoegen\" op de kaart van een computer onder Machines om een gebruiker voor die computer toe te voegen."
+
+msgid "Yeni panel yöneticisi"
+msgstr "Nieuwe paneelbeheerder"
+
+msgid "nmcli çalıştırılamadı: {}"
+msgstr "nmcli kon niet worden uitgevoerd: {}"
+
+msgid "bağlantı etkinleşmedi"
+msgstr "verbinding werd niet actief"
+
+msgid "statik {}, ağ geçidi {}"
+msgstr "vast {}, gateway {}"
+
+msgid "bağlantı kimliği geçersiz"
+msgstr "ongeldige verbindings-id"
+
+msgid "bağlantı bulunamadı (yalnız Ethernet ve Wi-Fi)"
+msgstr "verbinding niet gevonden (alleen ethernet en wifi)"
+
+msgid "başka bir ağ değişikliği sürüyor; biraz sonra yeniden deneyin"
+msgstr "er loopt een andere netwerkwijziging; probeer het later opnieuw"
+
+msgid "{} (bağlantı etkin değil; bir sonraki bağlanmada geçerli)"
+msgstr "{} (verbinding niet actief; geldt bij de volgende verbinding)"
+
+msgid "yeni ayarla {} sn içinde sunucuya ulaşılamadı"
+msgstr "server met de nieuwe instelling niet binnen {} s bereikbaar"
+
+msgid "{}: {}; eski ayara dönüldü"
+msgstr "{}: {}; vorige instelling hersteld"
+
+msgid "{}: {}; eski ayar da kurulamadı: {}"
+msgstr "{}: {}; ook de vorige instelling kon niet worden hersteld: {}"
+
+msgid "katılım kodu 'uzy1.' ile başlamalı"
+msgstr "de deelnamecode moet met 'uzy1.' beginnen"
+
+msgid "katılım kodu bozuk"
+msgstr "deelnamecode beschadigd"
+
+msgid "katılım kodundaki parmak izi geçersiz"
+msgstr "ongeldige vingerafdruk in de deelnamecode"
+
+msgid "kargud'a bağlanılamadı: {}"
+msgstr "kan geen verbinding maken met kargud: {}"
+
+msgid "kargud yanıtı: {}"
+msgstr "antwoord van kargud: {}"
+
+msgid "kargud yanıt vermedi"
+msgstr "kargud antwoordde niet"
+
+msgid "kargud hata döndürdü"
+msgstr "kargud gaf een fout terug"
+
+msgid "bu makinede Kargu çalışmıyor"
+msgstr "Kargu draait niet op deze machine"
+
+msgid "bu makinede Kargu bağımsız çalışıyor (calisma_kipi = bagimsiz)"
+msgstr "Kargu draait zelfstandig op deze machine (calisma_kipi = bagimsiz)"
+
+msgid "geçersiz hedef"
+msgstr "ongeldig doel"
+
+msgid "kargud bağlantıyı kapattı"
+msgstr "kargud heeft de verbinding gesloten"
+
+msgid "kargud akışı kapandı"
+msgstr "stroom van kargud gesloten"
+
+msgid "katılım kodu gerekli"
+msgstr "deelnamecode vereist"
+
+msgid "bu makine zaten kayıtlı; yeniden kaydetmek için --zorla ekleyin"
+msgstr "deze machine is al geregistreerd; voeg --zorla toe om opnieuw te registreren"
+
+msgid "sunucu yanıt vermedi"
+msgstr "server antwoordde niet"
+
+msgid "sunucu kaydı reddetti: {}"
+msgstr "server weigerde de registratie: {}"
+
+msgid "beklenmeyen yanıt"
+msgstr "onverwacht antwoord"
+
+msgid "sunucunun gönderdiği CA sabitlenen parmak iziyle eşleşmiyor"
+msgstr "de CA van de server komt niet overeen met de vastgelegde vingerafdruk"
+
+msgid "kayıtlı değil — önce `kaydol`"
+msgstr "niet geregistreerd — eerst `kaydol`"
+
+msgid "bu makinenin yerel politikası {} işlemine izin vermiyor"
+msgstr "het lokale beleid van deze machine staat {} niet toe"
+
+msgid "giriş PIN'i"
+msgstr "aanmeldpincode"
+
+msgid "bilgisayar adı değiştirme"
+msgstr "computernaam wijzigen"
+
+msgid "video"
+msgstr "video"
+
+msgid "{} bu makinede yönetici; Bacak Onay kaydını panelden değil, kendi masaüstünden (Kontrol Merkezi → Bacak Onay) yönetir"
+msgstr "{} is beheerder op deze machine en beheert de Bacak Onay-registratie op het eigen bureaublad (Configuratiecentrum → Bacak Onay), niet in het paneel"
+
+msgid "{} bu makinede normal bir kullanıcı değil"
+msgstr "{} is geen gewone gebruiker op deze machine"
+
+msgid "parola en az 8 karakter olmalı"
+msgstr "het wachtwoord moet minstens 8 tekens hebben"
+
+msgid "parola kontrol karakteri (satır sonu vb.) içeremez"
+msgstr "het wachtwoord mag geen besturingstekens (regeleinde e.d.) bevatten"
+
+msgid "bu makinenin giriş ekranı ilk girişte parola değiştirmeyi desteklemiyor (bacak-display-manager {} gerekli); makineyi güncelleyin ya da \"ilk girişte parolasını değiştirsin\" seçeneğini kaldırın"
+msgstr "het aanmeldscherm van deze machine ondersteunt geen wachtwoordwijziging bij de eerste aanmelding (bacak-display-manager {} nodig); werk de machine bij of zet de optie \"wachtwoord bij eerste aanmelding wijzigen\" uit"
+
+msgid "{} bu makinede yönetici; panelden silinemez"
+msgstr "{} is beheerder op deze machine; kan niet vanuit het paneel worden verwijderd"
+
+msgid "geçersiz bilgisayar adı"
+msgstr "ongeldige computernaam"
+
+msgid "bekleyen kayıt yok — QR'ı yeniden oluşturun"
+msgstr "geen registratie in behandeling — maak de QR-code opnieuw"
+
+msgid "kayıt süresi doldu — QR'ı yeniden oluşturun"
+msgstr "registratie verlopen — maak de QR-code opnieuw"
+
+msgid "kod tutmadı — telefonun saatini kontrol edip yeni kodu deneyin"
+msgstr "code onjuist — controleer de tijd op de telefoon en probeer de nieuwe code"
+
+msgid "PIN deposu yazılamadı: {}"
+msgstr "pincodeopslag kon niet worden geschreven: {}"
+
+msgid "en çok {} giriş PIN'i"
+msgstr "hoogstens {} aanmeldpincodes"
+
+msgid "geçersiz kimlik"
+msgstr "ongeldige id"
+
+msgid "geçersiz öğretmen adı"
+msgstr "ongeldige naam van leraar"
+
+msgid "geçersiz PIN özeti"
+msgstr "ongeldige pincodehash"
+
+msgid "bu makinede {} hesabı yok"
+msgstr "account {} bestaat niet op deze machine"
+
+msgid "{} bu makinede yönetici; yönetici hesaplarında PIN ile giriş yok"
+msgstr "{} is beheerder op deze machine; beheerdersaccounts kunnen niet met pincode aanmelden"
+
+msgid "Wayland soketi bulunamadı"
+msgstr "Wayland-socket niet gevonden"
+
+msgid "grim çalıştırılamadı: {}"
+msgstr "grim kon niet worden uitgevoerd: {}"
+
+msgid "PPM başlığı eksik"
+msgstr "PPM-kop ontbreekt"
+
+msgid "PPM değil (P6 bekleniyordu)"
+msgstr "geen PPM (P6 verwacht)"
+
+msgid "PPM başlığı bozuk"
+msgstr "PPM-kop beschadigd"
+
+msgid "PPM kısa: {} / {} bayt"
+msgstr "PPM te kort: {} / {} bytes"
+
+msgid "sunucunun CA parmak izi katılım koduyla eşleşmiyor"
+msgstr "de CA-vingerafdruk van de server komt niet overeen met de deelnamecode"
+
+msgid "geçersiz sunucu adı: {}"
+msgstr "ongeldige servernaam: {}"
+
+msgid "özel anahtar okunamadı"
+msgstr "privésleutel kon niet worden gelezen"
+
+msgid "{}: bağlantı zaman aşımı"
+msgstr "{}: time-out van de verbinding"
+
+msgid "IP adresi 192.168.1.50/24 biçiminde olmalı (ağ öneki 8–32)"
+msgstr "het IP-adres moet de vorm 192.168.1.50/24 hebben (netwerkprefix 8–32)"
+
+msgid "IP adresi ağın kendi adresi ya da yayın adresi olamaz"
+msgstr "het IP-adres mag niet het netwerk- of broadcastadres zijn"
+
+msgid "ağ geçidi geçersiz"
+msgstr "ongeldige gateway"
+
+msgid "ağ geçidi IP adresiyle aynı ağda olmalı"
+msgstr "de gateway moet in hetzelfde netwerk liggen als het IP-adres"
+
+msgid "ağ geçidi bilgisayarın kendi adresi olamaz"
+msgstr "de gateway mag niet het eigen adres van de computer zijn"
+
+msgid "en çok 3 DNS sunucusu"
+msgstr "hoogstens 3 DNS-servers"
+
+msgid "DNS sunucusu geçersiz: {}"
+msgstr "ongeldige DNS-server: {}"
+
+msgid "çerçeve çok büyük"
+msgstr "frame te groot"
+
+msgid "çerçeve sınırı aşıldı"
+msgstr "framelimiet overschreden"
+
+msgid "yönetici adı küçük harf/rakam/-/_ olmalı, harfle başlamalı (en fazla 32)"
+msgstr "de beheerdersnaam moet uit kleine letters/cijfers/-/_ bestaan en met een letter beginnen (hoogstens 32)"
+
+msgid "parola en az 12 karakter olmalı"
+msgstr "het wachtwoord moet minstens 12 tekens hebben"
+
+msgid "kod 6 haneli olmalı"
+msgstr "de code moet 6 cijfers hebben"
+
+msgid "kod tutmadı ya da QR'ın süresi doldu"
+msgstr "code onjuist of QR-code verlopen"
+
+msgid "Çok fazla hatalı deneme. 15 dakika sonra tekrar deneyin."
+msgstr "Te veel mislukte pogingen. Probeer het over 15 minuten opnieuw."
+
+msgid "kurulum zaten tamamlanmış; giriş yapın"
+msgstr "installatie is al voltooid; meld je aan"
+
+msgid "Kurulum bağlantısı geçersiz. Paket kurulumunun yazdığı bağlantıyı kullanın (sudo cat /var/lib/uzakyonetim-sunucu/kurulum-jetonu)."
+msgstr "Ongeldige installatielink. Gebruik de link die bij het installeren van het pakket is getoond (sudo cat /var/lib/uzakyonetim-sunucu/kurulum-jetonu)."
+
+msgid "{} zaten yönetici"
+msgstr "{} is al beheerder"
+
+msgid "kendi hesabınızı silemezsiniz"
+msgstr "je kunt je eigen account niet verwijderen"
+
+msgid "son yönetici silinemez"
+msgstr "de laatste beheerder kan niet worden verwijderd"
+
+msgid "yönetici bulunamadı"
+msgstr "beheerder niet gevonden"
+
+msgid "geçersiz makine kimliği"
+msgstr "ongeldige machine-id"
+
+msgid "kullanıcı adı küçük harf/rakam/-/_ olmalı, harfle başlamalı (en fazla 32)"
+msgstr "de gebruikersnaam moet uit kleine letters/cijfers/-/_ bestaan en met een letter beginnen (hoogstens 32)"
+
+msgid "görüntü yok"
+msgstr "geen beeld"
+
+msgid "bilgisayar adı 1–63 karakter olmalı: İngilizce harf, rakam ve '-'; '-' ile başlayıp bitemez, Türkçe harf, boşluk ve nokta olmaz"
+msgstr "de computernaam moet 1–63 tekens hebben: Engelse letters, cijfers en '-'; niet met '-' beginnen of eindigen, geen Turkse letters, spaties of punten"
+
+msgid "makine bulunamadı"
+msgstr "machine niet gevonden"
+
+msgid "bu makine ad değiştirmeyi desteklemiyor (eski ajan ya da yerel politika kapalı)"
+msgstr "deze machine ondersteunt geen naamswijziging (oude agent of uitgezet door lokaal beleid)"
+
+msgid "bu makine ağ ayarını desteklemiyor (eski ajan ya da yerel politika kapalı)"
+msgstr "deze machine ondersteunt geen netwerkinstelling (oude agent of uitgezet door lokaal beleid)"
+
+msgid "{}: statik {}, ağ geçidi {}, DNS {}"
+msgstr "{}: vast {}, gateway {}, DNS {}"
+
+msgid "bu makinede Kargu yok ya da ajan Kargu desteği olmayan eski bir sürüm"
+msgstr "deze machine heeft geen Kargu, of de agent is een oude versie zonder ondersteuning voor Kargu"
+
+msgid "bu makinede Kargu bağımsız çalışıyor; yerel yönetici 'Olayları sunucuya gönder'i açmalı"
+msgstr "Kargu draait zelfstandig op deze machine; de lokale beheerder moet 'Gebeurtenissen naar de server sturen' aanzetten"
+
+msgid "geçersiz PIN kimliği"
+msgstr "ongeldige pincode-id"
+
+msgid "öğretmen adı 1–64 karakter olmalı"
+msgstr "de naam van de leraar moet 1–64 tekens hebben"
+
+msgid "PIN 6–8 rakam olmalı"
+msgstr "de pincode moet 6–8 cijfers hebben"
+
+msgid "PIN bulunamadı (silinmiş olabilir)"
+msgstr "pincode niet gevonden (mogelijk verwijderd)"
+
+msgid "yeni öğretmen için PIN gerekli"
+msgstr "een nieuwe leraar heeft een pincode nodig"
+
+msgid "filoda en çok {} giriş PIN'i olabilir"
+msgstr "in het machinepark zijn hoogstens {} aanmeldpincodes mogelijk"
+
+msgid "{} hesabında \"{}\" adlı bir PIN zaten var"
+msgstr "account {} heeft al een pincode met de naam \"{}\""
+
+msgid "bu PIN bu hesapta başka bir öğretmende kullanılıyor; başka bir PIN seçin"
+msgstr "deze pincode wordt op dit account door een andere leraar gebruikt; kies een andere"
+
+msgid "bu PIN yeni hesapta başka bir öğretmende kullanılıyor"
+msgstr "deze pincode wordt op het nieuwe account door een andere leraar gebruikt"
+
+msgid "Uzak Yönetim CA"
+msgstr "CA Beheer op afstand"
+
+msgid "ca.key: {} — önce `kurulum`"
+msgstr "ca.key: {} — eerst `kurulum`"
+
+msgid "geçersiz ad: {}"
+msgstr "ongeldige naam: {}"
+
+msgid "düşük"
+msgstr "laag"
+
+msgid "yüksek"
+msgstr "hoog"
+
+msgid "kapandı"
+msgstr "gesloten"
+
+msgid "makine şu an çevrimdışı"
+msgstr "de machine is nu offline"
+
+msgid "bağlantı koptu"
+msgstr "verbinding verbroken"
+
+msgid "makine zamanında yanıt vermedi"
+msgstr "de machine antwoordde niet op tijd"
+
+msgid "ilk çerçeve gelmedi"
+msgstr "het eerste beeld kwam niet aan"
+
+msgid "bağlantı kapandı"
+msgstr "verbinding gesloten"
+
+msgid "tanınmayan ya da iptal edilmiş sertifika"
+msgstr "onbekend of ingetrokken certificaat"
+
+msgid "katılım kodu geçersiz, kullanılmış ya da süresi dolmuş"
+msgstr "deelnamecode ongeldig, al gebruikt of verlopen"
+
+msgid "makine bu arada filodan çıkarıldı"
+msgstr "de machine is intussen uit het machinepark verwijderd"
+
+msgid "bağlantı sunucu tarafından kesildi"
+msgstr "verbinding door de server verbroken"
+
+msgid "ajan sessiz kaldı"
+msgstr "de agent bleef stil"
+
+msgid "makine filoda değil"
+msgstr "de machine zit niet in het machinepark"
+
+msgid "JPEG değil"
+msgstr "geen JPEG"
+
+msgid "en az bir --adres gerekli (ajanların sunucuya ulaşacağı ad ya da IP)"
+msgstr "minstens één --adres nodig (naam of IP waarmee de agents de server bereiken)"
+
+msgid "yönetici adı gerekli"
+msgstr "beheerdersnaam vereist"
+
+msgid "yönetici adı küçük harf/rakam/-/_ olmalı"
+msgstr "de beheerdersnaam moet uit kleine letters/cijfers/-/_ bestaan"
+
+msgid "etkileşimli terminal gerekli"
+msgstr "interactieve terminal vereist"
+
+msgid "parolalar eşleşmiyor"
+msgstr "de wachtwoorden komen niet overeen"
+
+msgid "3 hatalı deneme; yönetici eklenmedi"
+msgstr "3 mislukte pogingen; beheerder niet toegevoegd"
+
+msgid "ayar.json: {} — önce `kurulum`"
+msgstr "ayar.json: {} — eerst `kurulum`"
+
+msgid "oturum açılmamış"
+msgstr "niet aangemeld"
+
+msgid "CSRF doğrulaması başarısız"
+msgstr "CSRF-controle mislukt"
+
+msgid "Sunucu meşgul, birkaç saniye sonra tekrar deneyin."
+msgstr "Server bezet, probeer het over een paar seconden opnieuw."
+
+msgid "Kullanıcı adı, parola ya da Bacak Onay kodu hatalı."
+msgstr "Gebruikersnaam, wachtwoord of Bacak Onay-code onjuist."
+
+msgid "yeni parola en az 12 karakter olmalı"
+msgstr "het nieuwe wachtwoord moet minstens 12 tekens hebben"
+
+msgid "Kullanıcı adı ya da Bacak Onay kodu hatalı."
+msgstr "Gebruikersnaam of Bacak Onay-code onjuist."
+
+msgid "aralık 0 (kapalı) ya da 10–3600 sn olmalı"
+msgstr "het interval moet 0 (uit) of 10–3600 s zijn"
+
+msgid "geçici bir dizinden (/tmp, /dev/shm, /var/tmp) çalışıyor; kötü amaçlı yazılımın tipik yeri"
+msgstr "draait vanuit een tijdelijke map (/tmp, /dev/shm, /var/tmp); typische plek voor malware"
+
+msgid "çalışan dosya diskten silinmiş; iz gizleme belirtisi"
+msgstr "het draaiende bestand is van de schijf gewist; teken van sporen uitwissen"
+
+msgid "İndirilenler dizininden geliyor"
+msgstr "komt uit de map Downloads"
+
+msgid "root yetkisiyle çalışıyor"
+msgstr "draait met rootrechten"
+
+msgid "tüm ağ arayüzlerinde (0.0.0.0/::) dinliyor; ağdaki herkes ulaşabilir"
+msgstr "luistert op alle netwerkinterfaces (0.0.0.0/::); iedereen in het netwerk kan erbij"
+
+msgid "genel internetteki bir adrese gidiyor"
+msgstr "gaat naar een adres op het openbare internet"
+
+msgid "olağan dışı bir uzak porta bağlanıyor"
+msgstr "verbindt met een ongebruikelijke externe poort"
+
+msgid "bu süreç daha önce dış bağlantı kurmamıştı"
+msgstr "dit proces had nog nooit een externe verbinding gemaakt"
+
+msgid "bir kabuğun girdi/çıktısı doğrudan ağ soketine bağlı; ters kabuk belirtisi"
+msgstr "de in-/uitvoer van een shell is rechtstreeks met een netwerksocket verbonden; teken van een reverse shell"
+
+msgid "sürecin girdisi ve çıktısı doğrudan ağ soketine bağlı; uzaktan komut kanalı olabilir"
+msgstr "in- en uitvoer van het proces zijn rechtstreeks met een netwerksocket verbonden; mogelijk een kanaal voor externe opdrachten"
+
+msgid "kabuk ya da betik yorumlayıcısı"
+msgstr "shell of scriptinterpreter"
+
+msgid "internetten indirilen kod doğrudan kabuğa veriliyor (curl|sh)"
+msgstr "van internet gehaalde code gaat rechtstreeks naar de shell (curl|sh)"
+
+msgid "gizlenmiş (base64/hex) yük çözülüp çalıştırılıyor"
+msgstr "een verhulde lading (base64/hex) wordt gedecodeerd en uitgevoerd"
+
+msgid "/dev/tcp ile ağ bağlantısı; ters kabuk kalıbı"
+msgstr "netwerkverbinding via /dev/tcp; patroon van een reverse shell"
+
+msgid "bilinen ters kabuk kalıbı (nc -e, socat exec, dup2+pty)"
+msgstr "bekend patroon van een reverse shell (nc -e, socat exec, dup2+pty)"
+
+msgid "içerik gizlenmiş/karartılmış"
+msgstr "inhoud verhuld"
+
+msgid "yetki yükseltme denemesi (setuid, sudoers, shadow)"
+msgstr "poging tot rechtenverhoging (setuid, sudoers, shadow)"
+
+msgid "kalıcılık kurmaya çalışıyor (cron, systemd, autostart, ssh anahtarı)"
+msgstr "probeert zich blijvend te vestigen (cron, systemd, autostart, ssh-sleutel)"
+
+msgid "/etc/ld.so.preload'a dokunuyor; tüm süreçlere kod enjekte edilebilir"
+msgstr "raakt /etc/ld.so.preload aan; in alle processen kan code worden geïnjecteerd"
+
+msgid "LD_PRELOAD ile kitaplık enjeksiyonu"
+msgstr "bibliotheekinjectie via LD_PRELOAD"
+
+msgid "günlük/geçmiş silerek iz gizliyor"
+msgstr "wist sporen door logboek/geschiedenis te verwijderen"
+
+msgid "güvenlik denetimlerini kapatmaya çalışıyor"
+msgstr "probeert beveiligingscontroles uit te schakelen"
+
+msgid "çekirdek modülü yüklüyor"
+msgstr "laadt een kernelmodule"
+
+msgid "kripto para madencisi izleri"
+msgstr "sporen van een cryptominer"
+
+msgid "kurulum paketi/çalıştırılabilir paket"
+msgstr "installatiepakket/uitvoerbaar pakket"
+
+msgid "çalıştırma izni verilmiş"
+msgstr "uitvoerbaar gemaakt"
+
+msgid "derlenmiş Linux ikilisi"
+msgstr "gecompileerd Linux-programma"
+
+msgid "uzantısı belge/resim gibi görünüyor ama içi çalıştırılabilir"
+msgstr "de extensie lijkt van een document/afbeelding, maar de inhoud is uitvoerbaar"
+
+msgid "web tarayıcısı bir kabuk/indirici başlattı"
+msgstr "de webbrowser heeft een shell/downloader gestart"
+
+msgid "başka bir süreç tarayıcı profiline (parolalar, çerezler) erişiyor"
+msgstr "een ander proces opent het browserprofiel (wachtwoorden, cookies)"
+
+msgid "tarayıcı eklenti dizini değişti"
+msgstr "de extensiemap van de browser is gewijzigd"
+
+msgid "klavye/fare (HID) sınıfı; tuş vuruşu enjekte edebilir (BadUSB)"
+msgstr "klasse toetsenbord/muis (HID); kan toetsaanslagen injecteren (BadUSB)"
+
+msgid "aynı cihaz hem klavye hem depolama gibi davranıyor"
+msgstr "hetzelfde apparaat gedraagt zich als toetsenbord en als opslag"
+
+msgid "yığın depolama cihazı"
+msgstr "apparaat voor massaopslag"
+
+msgid "yeni ağ adaptörü; trafik başka yoldan çıkabilir"
+msgstr "nieuwe netwerkadapter; verkeer kan een andere weg nemen"
+
+msgid "Thunderbolt/PCI cihazı; doğrudan bellek erişimi (DMA) yapabilir"
+msgstr "Thunderbolt/PCI-apparaat; kan rechtstreeks bij het geheugen (DMA)"
+
+msgid "onaylı cihazlar listesinde değil"
+msgstr "staat niet op de lijst met goedgekeurde apparaten"
+
+msgid "politika gereği yetkisiz bırakıldı"
+msgstr "volgens het beleid zonder toestemming gelaten"
+
+msgid "Kargu'nun kendisini hedefliyor"
+msgstr "richt zich op Kargu zelf"
+
+msgid "bilinen bir hata ayıklayıcı"
+msgstr "een bekende debugger"
+
+msgid "yalnız kendi alt sürecini izliyor"
+msgstr "volgt alleen het eigen kindproces"
+
+msgid "başka bir kullanıcının sürecine dokunuyor"
+msgstr "raakt het proces van een andere gebruiker aan"
+
+msgid "sistem çözümleyicisini atlayarak DNS sorgusu"
+msgstr "DNS-verzoek buiten de systeemresolver om"
+
+msgid "giden trafik birden arttı"
+msgstr "uitgaand verkeer plotseling toegenomen"
+
+msgid "güvenli bir ayar zayıflatıldı"
+msgstr "een veilige instelling is afgezwakt"
+
+msgid "Kargu dosyaları değiştirildi"
+msgstr "bestanden van Kargu zijn gewijzigd"
+
+msgid "izin listesinde"
+msgstr "op de lijst met toegestane items"
+
+msgid "gösterdiği yol gerçekte çalışan dosya değil; süreç kendi bağlama ad alanında başka bir dosyayı o yola bağlamış (kimlik gizleme)"
+msgstr "het getoonde pad is niet het bestand dat echt draait; het proces heeft in zijn eigen mountnamespace een ander bestand aan dat pad gekoppeld (identiteit verhullen)"
+
+msgid "diske yazılmadan bellekten (memfd) çalıştırılıyor; dosyasız kötü amaçlı yazılım tekniği"
+msgstr "draait vanuit het geheugen (memfd) zonder naar schijf te zijn geschreven; techniek van bestandsloze malware"
+
+msgid "çekirdek olay kuyruğu taştı; bu sırada oluşan dosya/süreç olayları kaçırılmış olabilir"
+msgstr "de gebeurteniswachtrij van de kernel liep over; bestands-/procesgebeurtenissen kunnen zijn gemist"
+
+msgid "bilinmeyen süreç"
+msgstr "onbekend proces"
+
+msgid "{}{} yeni bir port dinlemeye açtı: {}"
+msgstr "{}{} luistert op een nieuwe poort: {}"
+
+msgid "{}{} dışarıya bağlandı: {}"
+msgstr "{}{} maakte een externe verbinding: {}"
+
+msgid "Olası ters kabuk: {}{} → {}"
+msgstr "Mogelijke reverse shell: {}{} → {}"
+
+msgid "Giden trafik ani yükseldi: {} ({})"
+msgstr "Uitgaand verkeer plotseling gestegen: {} ({})"
+
+msgid "tüm arayüzler"
+msgstr "alle interfaces"
+
+msgid "{}{} sistem dışı bir DNS sunucusuna soruyor: {}"
+msgstr "{}{} vraagt een DNS-server buiten het systeem: {}"
+
+msgid "Yeni cihaz takıldı: {} ({})"
+msgstr "Nieuw apparaat aangesloten: {} ({})"
+
+msgid "adsız cihaz"
+msgstr "naamloos apparaat"
+
+msgid "Cihaz çıkarıldı: {}"
+msgstr "Apparaat verwijderd: {}"
+
+msgid "Şüpheli çalıştırma: {}{}"
+msgstr "Verdachte uitvoering: {}{}"
+
+msgid "Çekirdek modülü yüklendi/yükleniyor: {}"
+msgstr "Kernelmodule geladen/wordt geladen: {}"
+
+msgid "{} başka bir sürece bağlandı (ptrace): {}"
+msgstr "{} koppelde aan een ander proces (ptrace): {}"
+
+msgid "bir süreç"
+msgstr "een proces"
+
+msgid "Kitaplık enjeksiyonu (LD_PRELOAD): {}{}"
+msgstr "Bibliotheekinjectie (LD_PRELOAD): {}{}"
+
+msgid "Riskli dosya oluştu: {}"
+msgstr "Riskant bestand ontstaan: {}"
+
+msgid "Tarayıcı riski: {}"
+msgstr "Browserrisico: {}"
+
+msgid "Çalıştırma engellendi: {}"
+msgstr "Uitvoering tegengehouden: {}"
+
+msgid "Sistem sertliği zayıf: {}"
+msgstr "Zwakke systeembeveiliging: {}"
+
+msgid "Süreci sonlandır (port kapanır)"
+msgstr "Proces beëindigen (poort wordt gesloten)"
+
+msgid "Süreci sonlandır (bağlantı kopar)"
+msgstr "Proces beëindigen (verbinding wordt verbroken)"
+
+msgid "Tanıdık ve beklenen ise izin listesine ekle"
+msgstr "Bekend en verwacht? Voeg toe aan de lijst met toegestane items"
+
+msgid "Süreci hemen sonlandır"
+msgstr "Proces meteen beëindigen"
+
+msgid "Dosyayı karantinaya al"
+msgstr "Bestand in quarantaine plaatsen"
+
+msgid "Dosyayı karantinaya al (çalıştırılamaz hale gelir)"
+msgstr "Bestand in quarantaine plaatsen (niet meer uitvoerbaar)"
+
+msgid "Güvendiğiniz bir dosyaysa izin ver"
+msgstr "Toestaan als je het bestand vertrouwt"
+
+msgid "Cihazı tanıyorsanız etkinleştir"
+msgstr "Apparaat inschakelen als je het kent"
+
+msgid "Cihazı devre dışı bırak"
+msgstr "Apparaat uitschakelen"
+
+msgid "Bu cihaza kalıcı olarak güven"
+msgstr "Dit apparaat altijd vertrouwen"
+
+msgid "Önerilen sertlik profilini uygula (kargu sertlestir)"
+msgstr "Aanbevolen beveiligingsprofiel toepassen (kargu sertlestir)"
+
+msgid "`kargu portlar` ile en çok bağlantısı olan süreci bulun"
+msgstr "Zoek met `kargu portlar` het proces met de meeste verbindingen"
+
+msgid "`modinfo` ile modülün kaynağını doğrulayın; tanımıyorsanız yeniden başlatın"
+msgstr "Controleer de herkomst van de module met `modinfo`; start opnieuw op als je die niet kent"
+
+msgid "Kargu dosyalarını paket sürümüyle karşılaştırın ({})"
+msgstr "Vergelijk de bestanden van Kargu met de pakketversie ({})"
+
+msgid "Süreç ağacını ve dosyanın kaynağını inceleyin"
+msgstr "Bekijk de processtructuur en de herkomst van het bestand"
+
+msgid "Yeni dinlenen port saldırı yüzeyini büyütür; beklemediğiniz bir servisse arka kapı olabilir."
+msgstr "Een nieuwe luisterende poort vergroot het aanvalsoppervlak; verwachtte je de dienst niet, dan kan het een achterdeur zijn."
+
+msgid "Daha önce görülmemiş bir dış bağlantı; veri sızdırma ya da komuta sunucusu olabilir."
+msgstr "Een externe verbinding die nog nooit is gezien; mogelijk een datalek of een commandoserver."
+
+msgid "Ani giden trafik büyük bir veri sızdırmasının belirtisi olabilir."
+msgstr "Plotseling uitgaand verkeer kan op een groot datalek wijzen."
+
+msgid "Sistem çözümleyicisini atlayan DNS, DNS tüneli ya da filtre atlatma olabilir."
+msgstr "DNS buiten de systeemresolver om kan een DNS-tunnel of het omzeilen van filters zijn."
+
+msgid "Tanınmayan donanım kötü amaçlı (BadUSB, ağ adaptörü) olabilir."
+msgstr "Onbekende hardware kan kwaadaardig zijn (BadUSB, netwerkadapter)."
+
+msgid "Bilgi amaçlı."
+msgstr "Ter informatie."
+
+msgid "Çekirdek modülleri tam yetkiyle çalışır; rootkit'ler bu yolla yüklenir."
+msgstr "Kernelmodules draaien met volledige rechten; rootkits worden zo geladen."
+
+msgid "ptrace ile başka sürecin belleği okunup kod enjekte edilebilir."
+msgstr "Met ptrace kan het geheugen van een ander proces worden gelezen en code worden geïnjecteerd."
+
+msgid "LD_PRELOAD ile programlara gizlice kod yüklenebilir."
+msgstr "Met LD_PRELOAD kan ongemerkt code in programma's worden geladen."
+
+msgid "Önerilen çekirdek güvenlik ayarlarından sapma istismarı kolaylaştırır."
+msgstr "Afwijken van de aanbevolen kernelbeveiliging maakt misbruik makkelijker."
+
+msgid "Kargu'nun kendi durum bildirimi."
+msgstr "Statusmelding van Kargu zelf."
+
+msgid "Bu davranış bilinen saldırı tekniklerine benziyor."
+msgstr "Dit gedrag lijkt op bekende aanvalstechnieken."
+
+msgid "çekirdek adreslerini gizler (KASLR atlatmayı zorlaştırır)"
+msgstr "verbergt kerneladressen (maakt het omzeilen van KASLR moeilijker)"
+
+msgid "dmesg'i yalnız root okur"
+msgstr "alleen root kan dmesg lezen"
+
+msgid "ayrıcalıksız eBPF kapalı (çok sayıda çekirdek açığının giriş yolu)"
+msgstr "eBPF zonder rechten uit (toegangsweg van veel kernellekken)"
+
+msgid "BPF JIT sertleştirme (JIT spraying)"
+msgstr "beveiliging van BPF-JIT (JIT spraying)"
+
+msgid "süreçler yalnız kendi çocuklarını ptrace edebilir"
+msgstr "processen mogen ptrace alleen op eigen kindprocessen gebruiken"
+
+msgid "perf olaylarını ayrıcalıksızlara kapatır"
+msgstr "sluit perf-gebeurtenissen af voor gebruikers zonder rechten"
+
+msgid "çalışırken başka çekirdek yüklenemez (yeniden başlatana dek geri alınamaz)"
+msgstr "tijdens het draaien kan geen andere kernel worden geladen (niet terug te draaien tot herstart)"
+
+msgid "tty hat disiplini modüllerinin otomatik yüklenmesini kapatır"
+msgstr "schakelt automatisch laden van tty-lijndisciplinemodules uit"
+
+msgid "yapışkan dizinlerde sembolik bağ saldırılarına karşı"
+msgstr "tegen aanvallen met symbolische koppelingen in sticky mappen"
+
+msgid "sabit bağ saldırılarına karşı"
+msgstr "tegen aanvallen met harde koppelingen"
+
+msgid "/tmp FIFO saldırılarına karşı"
+msgstr "tegen FIFO-aanvallen in /tmp"
+
+msgid "/tmp dosya ele geçirme saldırılarına karşı"
+msgstr "tegen het kapen van bestanden in /tmp"
+
+msgid "setuid programlar bellek dökümü bırakmaz"
+msgstr "setuid-programma's laten geen geheugendump achter"
+
+msgid "SYN taşkınına karşı"
+msgstr "tegen SYN-floods"
+
+msgid "sahte kaynak adresli paketleri düşürür"
+msgstr "gooit pakketten met vervalst bronadres weg"
+
+msgid "ICMP yönlendirmeleriyle trafik saptırmaya karşı"
+msgstr "tegen het omleiden van verkeer via ICMP"
+
+msgid "ICMP yönlendirmeleri (yeni arayüzler)"
+msgstr "ICMP-omleidingen (nieuwe interfaces)"
+
+msgid "IPv6 ICMP yönlendirmeleri"
+msgstr "IPv6-ICMP-omleidingen"
+
+msgid "yönlendirici değilse ICMP yönlendirmesi göndermez"
+msgstr "stuurt geen ICMP-omleiding als het geen router is"
+
+msgid "kaynak yönlendirmeli paketleri reddeder"
+msgstr "weigert pakketten met bronroutering"
+
+msgid "smurf saldırılarına karşı"
+msgstr "tegen smurf-aanvallen"
+
+msgid "olanaksız adresli paketleri günlüğe yazar"
+msgstr "legt pakketten met onmogelijke adressen vast"
+
+msgid "{} sertlik ayarı önerilenin altında"
+msgstr "{} beveiligingsinstellingen onder het aanbevolen niveau"
+
+msgid "Çekirdek modülü yüklendi: {}"
+msgstr "Kernelmodule geladen: {}"
+
+msgid "Kargu dosyası değişti: {}"
+msgstr "Kargu-bestand gewijzigd: {}"
+
+msgid "Süreç izleme başlatılamadı: {}"
+msgstr "Procesbewaking kon niet starten: {}"
+
+msgid "Süreç olayları taştı; çalışan süreçler yeniden taranıyor"
+msgstr "Procesgebeurtenissen overgelopen; lopende processen worden opnieuw gescand"
+
+msgid "dinamik bağlayıcıyla"
+msgstr "via de dynamische linker"
+
+msgid "{} — {} çalıştırma durduruldu"
+msgstr "{} — uitvoeren van {} gestopt"
+
+msgid "{} çalıştırıldı"
+msgstr "{} uitgevoerd"
+
+msgid "{} (dönemsel taramada bulundu)"
+msgstr "{} (gevonden bij periodieke scan)"
+
+msgid "izleme sınırına ulaşıldı"
+msgstr "bewakingslimiet bereikt"
+
+msgid "çekirdek inotify sınırı (fs.inotify.max_user_watches) doldu"
+msgstr "inotify-limiet van de kernel (fs.inotify.max_user_watches) bereikt"
+
+msgid "Bazı dizinler izlenemiyor: {}"
+msgstr "Sommige mappen kunnen niet worden bewaakt: {}"
+
+msgid "Dosya izleme başlatılamadı"
+msgstr "Bestandsbewaking kon niet starten"
+
+msgid "Dosya olayları taştı; izlenen dizinler yeniden taranıyor"
+msgstr "Bestandsgebeurtenissen overgelopen; bewaakte mappen worden opnieuw gescand"
+
+msgid "İzlenen dizin kayboldu: {} (yeniden oluşursa izlenir)"
+msgstr "Bewaakte map verdwenen: {} (wordt bewaakt zodra hij weer bestaat)"
+
+msgid "/etc/ld.so.preload değişti"
+msgstr "/etc/ld.so.preload gewijzigd"
+
+msgid "tarayıcı"
+msgstr "browser"
+
+msgid "{} eklentisi {}: {}"
+msgstr "{}-extensie {}: {}"
+
+msgid "{} oluştu"
+msgstr "{} aangemaakt"
+
+msgid "adsız USB cihazı"
+msgstr "Naamloos USB-apparaat"
+
+msgid "ses"
+msgstr "audio"
+
+msgid "iletişim (CDC)"
+msgstr "communicatie (CDC)"
+
+msgid "HID (klavye/fare)"
+msgstr "HID (toetsenbord/muis)"
+
+msgid "görüntü"
+msgstr "beeld"
+
+msgid "yazıcı"
+msgstr "printer"
+
+msgid "yığın depolama"
+msgstr "massaopslag"
+
+msgid "akıllı kart"
+msgstr "smartcard"
+
+msgid "kablosuz denetleyici"
+msgstr "draadloze controller"
+
+msgid "çok amaçlı"
+msgstr "multifunctioneel"
+
+msgid "uygulamaya özel"
+msgstr "toepassingsspecifiek"
+
+msgid "üreticiye özel"
+msgstr "fabrikantspecifiek"
+
+msgid "diğer"
+msgstr "overig"
+
+msgid "Cihaz izleme başlatılamadı: {}"
+msgstr "Apparaatbewaking kon niet starten: {}"
+
+msgid "{} (Kargu başlamadan önce takılmış)"
+msgstr "{} (aangesloten voordat Kargu startte)"
+
+msgid "USB cihazı"
+msgstr "USB-apparaat"
+
+msgid "Yeni ağ arayüzü: {}"
+msgstr "Nieuwe netwerkinterface: {}"
+
+msgid "ağ arayüzü {}"
+msgstr "netwerkinterface {}"
+
+msgid "Yeni {} cihazı"
+msgstr "Nieuw apparaat: {}"
+
+msgid "{} takıldı"
+msgstr "{} aangesloten"
+
+msgid "ilk açılışta takılı: {}"
+msgstr "aangesloten bij de eerste start: {}"
+
+msgid "engelle politikasına geçerken takılı: {}"
+msgstr "aangesloten bij de overgang naar het blokkeerbeleid: {}"
+
+msgid "{} {} portunu dinlemeye açtı"
+msgstr "{} luistert nu op poort {}"
+
+msgid "{} girdi/çıktısı {} adresine bağlı"
+msgstr "In-/uitvoer van {} is verbonden met {}"
+
+msgid "{} doğrudan {} DNS sunucusuna soruyor"
+msgstr "{} bevraagt rechtstreeks DNS-server {}"
+
+msgid "Giden trafik {} (ortalama {})"
+msgstr "Uitgaand verkeer {} (gemiddeld {})"
+
+msgid "Çalıştırma denetimi başlatılamadı (engelle politikası etkisiz): {}"
+msgstr "Uitvoeringscontrole kon niet starten (blokkeerbeleid werkt niet): {}"
+
+msgid "Çalıştırma denetimi hiçbir dosya sistemine kurulamadı"
+msgstr "Uitvoeringscontrole kon op geen enkel bestandssysteem worden ingesteld"
+
+msgid "Çalıştırma denetimi {} dosya sisteminde etkin ({} süperblok, {} bağlama işareti)"
+msgstr "Uitvoeringscontrole actief op {} bestandssystemen ({} superblokken, {} mountmarkeringen)"
+
+msgid "Çalıştırma denetimi şu yerlerde yalnız Kargu'nun kendi bağlama ad alanında etkili olabilir: {}"
+msgstr "Uitvoeringscontrole werkt hier mogelijk alleen in de eigen mountnaamruimte van Kargu: {}"
+
+msgid "{} çalıştırılması engellendi"
+msgstr "Uitvoeren van {} geblokkeerd"
+
+msgid "izin listesine eklendi: {}"
+msgstr "toegevoegd aan de toestaanlijst: {}"
+
+msgid "sysctl uygulamak için: sudo kargu sertlestir"
+msgstr "Om sysctl toe te passen: sudo kargu sertlestir"
+
+msgid "'incele' elle yapılır"
+msgstr "'incele' gebeurt met de hand"
+
+msgid "başlangıç sayı olmalı"
+msgstr "begin moet een getal zijn"
+
+msgid "pid sayı olmalı"
+msgstr "pid moet een getal zijn"
+
+msgid "bu süreç sonlandırılamaz"
+msgstr "dit proces kan niet worden beëindigd"
+
+msgid "süreç yok"
+msgstr "proces bestaat niet"
+
+msgid "süreç değişmiş: PID artık başka bir sürece ait; sonlandırılmadı"
+msgstr "proces gewijzigd: de PID hoort nu bij een ander proces; niet beëindigd"
+
+msgid "systemd sonlandırılamaz"
+msgstr "systemd kan niet worden beëindigd"
+
+msgid "{} (PID {}) sonlandırıldı"
+msgstr "{} (PID {}) beëindigd"
+
+msgid "{} (PID {}) zorla sonlandırıldı (SIGKILL)"
+msgstr "{} (PID {}) geforceerd beëindigd (SIGKILL)"
+
+msgid "geçersiz USB veri yolu kimliği"
+msgstr "ongeldige USB-bus-id"
+
+msgid "bu portta USB cihazı yok"
+msgstr "geen USB-apparaat op deze poort"
+
+msgid "{} portundaki cihaz değişmiş ({}, {}); olaydaki cihaz değil, işlem yapılmadı"
+msgstr "apparaat op poort {} is gewijzigd ({}, {}); niet dat van de gebeurtenis, niets gedaan"
+
+msgid "etkinleştirildi"
+msgstr "ingeschakeld"
+
+msgid "devre dışı bırakıldı"
+msgstr "uitgeschakeld"
+
+msgid "yalnız /tmp, /var/tmp, /dev/shm, /run/user, /run/lock ve /home altındaki dosyalar karantinaya alınır (mutlak, '..' içermeyen yol)"
+msgstr "alleen bestanden onder /tmp, /var/tmp, /dev/shm, /run/user, /run/lock en /home gaan in quarantaine (absoluut pad zonder '..')"
+
+msgid "dosyanın birden çok sabit bağı var; elle inceleyin"
+msgstr "het bestand heeft meerdere harde koppelingen; bekijk het met de hand"
+
+msgid "dosya işlem sırasında değişti; karantina iptal edildi"
+msgstr "het bestand veranderde tijdens de bewerking; quarantaine geannuleerd"
+
+msgid "{} silinemedi: {}"
+msgstr "{} kon niet worden verwijderd: {}"
+
+msgid "yetki yok: '{}' grubuna katılın"
+msgstr "geen rechten: word lid van de groep '{}'"
+
+msgid "geçersiz JSON"
+msgstr "ongeldige JSON"
+
+msgid "#{} son {} olay arasında yok"
+msgstr "#{} staat niet bij de laatste {} gebeurtenissen"
+
+msgid "bu işlem için root ya da '{}' grubu gerekli"
+msgstr "hiervoor is root of de groep '{}' nodig"
+
+msgid "{} ayar uygulandı, /etc/sysctl.d/99-kargu.conf yazıldı"
+msgstr "{} instellingen toegepast, /etc/sysctl.d/99-kargu.conf geschreven"
+
+msgid "YZ kapalı (yz_etkin = hayir)"
+msgstr "AI staat uit (yz_etkin = hayir)"
+
+msgid "#{} bulunamadı"
+msgstr "#{} niet gevonden"
+
+msgid "#{} YZ'ye soruldu; yanıt olay akışında güncelleme olarak gelir"
+msgstr "#{} aan de AI voorgelegd; het antwoord komt als update in de gebeurtenissenstroom"
+
+msgid "analiz hattı hazır değil"
+msgstr "analyseketen niet gereed"
+
+msgid "{} = {} kaydedildi; Kargu yeniden başlıyor"
+msgstr "{} = {} opgeslagen; Kargu start opnieuw"
+
+msgid "uzak_abone yalnız root (Uzak Yönetim ajanı) içindir"
+msgstr "uzak_abone is alleen voor root (agent van Extern beheer)"
+
+msgid "Kargu bağımsız çalışıyor (calisma_kipi = bagimsiz); olaylar makineden çıkmaz"
+msgstr "Kargu draait zelfstandig (calisma_kipi = bagimsiz); gebeurtenissen verlaten de machine niet"
+
+msgid "merkeze olay akışı başladı"
+msgstr "gebeurtenissenstroom naar de centrale gestart"
+
+msgid "olay akışı başladı"
+msgstr "gebeurtenissenstroom gestart"
+
+msgid "eylem için root ya da '{}' grubu gerekli"
+msgstr "voor de actie is root of de groep '{}' nodig"
+
+msgid "bilinmeyen eylem"
+msgstr "onbekende actie"
+
+msgid "Kargu bağımsız çalışıyor; sunucu eylem isteyemez"
+msgstr "Kargu draait zelfstandig; de server kan geen actie vragen"
+
+msgid "bu makinenin yerel ayarı (uzak_eylem = {}) sunucunun '{}' istemesine izin vermiyor"
+msgstr "de lokale instelling van deze machine (uzak_eylem = {}) staat de server '{}' niet toe"
+
+msgid "'{}' grubundasınız ama soket erişimi reddedildi; soket izinlerini denetleyin."
+msgstr "U zit in de groep '{}' maar toegang tot de socket is geweigerd; controleer de rechten."
+
+msgid "'{}' grubuna eklendiniz ama bu oturum eklemeden önce açıldı. Oturumu kapatıp yeniden açın."
+msgstr "U bent toegevoegd aan de groep '{}', maar deze sessie begon eerder. Meld u af en weer aan."
+
+msgid "'{}' grubunda değilsiniz: sudo gpasswd -a {} {}, ardından oturumu kapatıp açın."
+msgstr "U zit niet in de groep '{}': sudo gpasswd -a {} {}, meld u daarna af en weer aan."
+
+msgid "erişim reddedildi — {}"
+msgstr "toegang geweigerd — {}"
+
+msgid "{}: {} — kargud çalışmıyor olabilir (sudo systemctl status kargud)"
+msgstr "{}: {} — kargud draait mogelijk niet (sudo systemctl status kargud)"
+
+msgid "yanıt: {}"
+msgstr "antwoord: {}"
+
+msgid "izin listesinde yok: {} {}"
+msgstr "niet in de toestaanlijst: {} {}"
+
+msgid "izin listesinden çıkarıldı: {} {}"
+msgstr "verwijderd uit de toestaanlijst: {} {}"
+
+msgid "geçersiz ad"
+msgstr "ongeldige naam"
+
+msgid "kaynak yolu kaydı yok"
+msgstr "geen bronpad vastgelegd"
+
+msgid "kaynak yolu izinli alanda değil"
+msgstr "bronpad ligt niet in het toegestane gebied"
+
+msgid "{} zaten var; önce onu taşıyın"
+msgstr "{} bestaat al; verplaats dat eerst"
+
+msgid "geri yüklendi (çalıştırma izni kaldırıldı): {}"
+msgstr "hersteld (uitvoerrecht verwijderd): {}"
+
+msgid "kalıcı olarak silindi: {}"
+msgstr "definitief verwijderd: {}"
+
+msgid "'{}' panelden değiştirilemez"
+msgstr "'{}' kan niet in het paneel worden gewijzigd"
+
+msgid "geçersiz değer"
+msgstr "ongeldige waarde"
+
+msgid "KURULU"
+msgstr "VERBONDEN"
+
+msgid "SYN_GÖNDERİLDİ"
+msgstr "SYN_VERZONDEN"
+
+msgid "DİNLİYOR"
+msgstr "LUISTERT"
+
+msgid "AÇIK"
+msgstr "OPEN"
+
+msgid "BAĞLI"
+msgstr "GEBONDEN"
+
+msgid "DİĞER"
+msgstr "OVERIG"
+
+msgid "devre açık (YZ geçici olarak atlanıyor)"
+msgstr "stroomonderbreker open (AI wordt tijdelijk overgeslagen)"
+
+msgid "bağlanılamadı: {}"
+msgstr "geen verbinding: {}"
+
+msgid "zaman aşımı"
+msgstr "time-out"
+
+msgid "geçersiz yanıt: {}"
+msgstr "ongeldig antwoord: {}"
+
+msgid "adres çözülemedi"
+msgstr "adres niet gevonden"
+
+msgid "{} adresindeki dinleyici beklenen YZ servisine ait değil (sahip uid {})"
+msgstr "de dienst op {} is niet de verwachte AI-dienst (eigenaar-uid {})"
+
+msgid "yanıt çok büyük"
+msgstr "antwoord te groot"
+
+msgid "HTTP başlığı eksik"
+msgstr "HTTP-header ontbreekt"
+
+msgid "durum satırı"
+msgstr "statusregel"
+
+msgid "içerik JSON değil: {}"
+msgstr "inhoud is geen JSON: {}"
+
+msgid "{} (YZ notu, daha düşük risk gördü: {})"
+msgstr "{} (AI-opmerking, ziet lager risico: {})"
+
+msgid "bilgi"
+msgstr "info"
+
+msgid "orta"
+msgstr "gemiddeld"
+
+msgid "kritik"
+msgstr "kritiek"
+
+msgid "AĞIR TEKME"
+msgstr "ZWARE TRAP"
+
+msgid "HIZLI YUMRUK"
+msgstr "SNELLE STOOT"
+
+msgid "HAFİF VURUŞ"
+msgstr "LICHTE TIK"
+
+msgid "ENERJİ DALGASI"
+msgstr "ENERGIEGOLF"
+
+msgid "1. OYUNCU"
+msgstr "SPELER 1"
+
+msgid "2. OYUNCU"
+msgstr "SPELER 2"
+
+msgid "Birinci oyuncu turu aldı"
+msgstr "Speler één wint de ronde"
+
+msgid "İkinci oyuncu turu aldı"
+msgstr "Speler twee wint de ronde"
+
+msgid "Berabere!"
+msgstr "Gelijkspel!"
+
+msgid "BLOK!"
+msgstr "BLOK!"
+
+msgid "Blok!"
+msgstr "Blok!"
+
+msgid "SERSEMLEDİ!"
+msgstr "VERDOOFD!"
+
+msgid "ENERJİ DALGASI!"
+msgstr "ENERGIEGOLF!"
+
+msgid "Enerji dalgası!"
+msgstr "Energiegolf!"
+
+msgid "Dövüş!"
+msgstr "Vecht!"
+
+msgid "Birinci oyuncu kazandı!"
+msgstr "Speler één wint!"
+
+msgid "İkinci oyuncu kazandı!"
+msgstr "Speler twee wint!"
+
+msgid "SÜRE DOLDU — SIRADAKİ SORU"
+msgstr "TIJD OM — VOLGENDE VRAAG"
+
+msgid "BLOKLANDI  -{}"
+msgstr "GEBLOKT  -{}"
+
+msgid "SÜRE BİTTİ!"
+msgstr "DE TIJD IS OM!"
+
+msgid "Süre bitti!"
+msgstr "De tijd is om!"
+
+msgid "Çok çalışmalısın!"
+msgstr "Je moet meer oefenen!"
+
+msgid "TEBRİKLER!"
+msgstr "GEFELICITEERD!"
+
+msgid "Daha çok çalışmalısın!"
+msgstr "Je moet nog meer oefenen!"
+
+msgid "Çarpım Dövüşü"
+msgstr "Tafelduel"
+
+msgid "Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri"
+msgstr "Vrije software: GNU GPL 3.0 of later"
+
+msgid "KAPAT"
+msgstr "SLUITEN"
+
+msgid "KOLAY"
+msgstr "MAKKELIJK"
+
+msgid "ORTA"
+msgstr "GEMIDDELD"
+
+msgid "USTA"
+msgstr "MEESTER"
+
+msgid "1'den 5'e çarpımlar"
+msgstr "Keersommen van 1 tot 5"
+
+msgid "6, 7, 8 ve 9'un çarpımları"
+msgstr "Keersommen met 6, 7, 8 en 9"
+
+msgid "Karışık: tüm tablo"
+msgstr "Gemengd: alle tafels"
+
+msgid "Kalın yazı tipi bulunamadı (fonts-dejavu-core paketi kurulu olmalı)"
+msgstr "Vet lettertype niet gevonden (pakket fonts-dejavu-core moet geïnstalleerd zijn)"
+
+msgid "Birinci tur"
+msgstr "Ronde één"
+
+msgid "İkinci tur"
+msgstr "Ronde twee"
+
+msgid "Üçüncü tur"
+msgstr "Ronde drie"
+
+msgid "Dördüncü tur"
+msgstr "Ronde vier"
+
+msgid "Beşinci tur"
+msgstr "Ronde vijf"
+
+msgid "Son tur"
+msgstr "Laatste ronde"
+
+msgid "Aferin!"
+msgstr "Goed gedaan!"
+
+msgid "Bravo!"
+msgstr "Bravo!"
+
+msgid "Harika!"
+msgstr "Geweldig!"
+
+msgid "Süpersin!"
+msgstr "Je bent super!"
+
+msgid "Çok güzel!"
+msgstr "Heel mooi!"
+
+msgid "Tebrikler!"
+msgstr "Gefeliciteerd!"
+
+msgid "Şimşek gibi!"
+msgstr "Bliksemsnel!"
+
+msgid "Çok hızlısın!"
+msgstr "Wat ben je snel!"
+
+msgid "Müthiş refleks!"
+msgstr "Wat een reflexen!"
+
+msgid "İşte böyle!"
+msgstr "Zo doe je dat!"
+
+msgid "Gördün mü, yapabilirsin!"
+msgstr "Zie je wel, je kunt het!"
+
+msgid "Durdurulamıyorsun!"
+msgstr "Je bent niet te stoppen!"
+
+msgid "Seri devam ediyor!"
+msgstr "De reeks gaat door!"
+
+msgid "Süper güç hazır!"
+msgstr "Superkracht klaar!"
+
+msgid "SÜPER GÜÇ HAZIR!"
+msgstr "SUPERKRACHT KLAAR!"
+
+msgid "İŞTE BÖYLE!"
+msgstr "ZO DOE JE DAT!"
+
+msgid "YAPABİLİRSİN!"
+msgstr "JE KUNT HET!"
+
+msgid "DURDURULAMAZ!"
+msgstr "NIET TE STOPPEN!"
+
+msgid "SERİ DEVAM!"
+msgstr "REEKS GAAT DOOR!"
+
+msgid "ŞİMŞEK GİBİ!"
+msgstr "BLIKSEMSNEL!"
+
+msgid "ÇOK HIZLISIN!"
+msgstr "WAT BEN JE SNEL!"
+
+msgid "MÜTHİŞ REFLEKS!"
+msgstr "WAT EEN REFLEXEN!"
+
+msgid "AFERİN!"
+msgstr "GOED GEDAAN!"
+
+msgid "BRAVO!"
+msgstr "BRAVO!"
+
+msgid "HARİKA!"
+msgstr "GEWELDIG!"
+
+msgid "SÜPERSİN!"
+msgstr "JE BENT SUPER!"
+
+msgid "ÇOK GÜZEL!"
+msgstr "HEEL MOOI!"
+
+msgid "SES: AÇIK"
+msgstr "GELUID: AAN"
+
+msgid "SES: KAPALI"
+msgstr "GELUID: UIT"
+
+msgid "DÖVÜŞ!"
+msgstr "VECHT!"
+
+msgid "ÇARPIM DÖVÜŞÜ"
+msgstr "TAFELDUEL"
+
+msgid "Çarpım tablosu ile iki kişilik dövüş — dokun ve başla!"
+msgstr "Tafelgevecht voor twee — tik en begin!"
+
+msgid "ÇIKIŞ"
+msgstr "AFSLUITEN"
+
+msgid "Sol yarı 1. oyuncunun, sağ yarı 2. oyuncunun.  Doğru cevaba ilk dokunan saldırır!"
+msgstr "Linkerhelft speler 1, rechterhelft speler 2.  Wie het eerst het goede antwoord aantikt, valt aan!"
+
+msgid "1,5 sn altı: AĞIR TEKME  •  1,5–3 sn: HIZLI YUMRUK  •  Rakip 0,5 sn içinde bilirse: BLOK!"
+msgstr "Onder 1,5 s: ZWARE TRAP  •  1,5–3 s: SNELLE STOOT  •  Weet de ander het binnen 0,5 s: BLOK!"
+
+msgid "Yanlış cevap: 1,5 sn sersemleme   •   Üst üste 3 doğru: ÖZEL SALDIRI   •   2 turu alan kazanır"
+msgstr "Fout: 1,5 s verdoofd   •   3 goed op rij: SPECIALE AANVAL   •   Wie 2 rondes pakt, wint"
+
+msgid "SÜPER"
+msgstr "SUPER"
+
+msgid "TUR {}"
+msgstr "RONDE {}"
+
+msgid "TEKRAR"
+msgstr "OPNIEUW"
+
+msgid "EMİN MİSİN?"
+msgstr "ZEKER?"
+
+msgid "MENÜ"
+msgstr "MENU"
+
+msgid "ÇABUK! BLOK İÇİN CEVAPLA"
+msgstr "SNEL! ANTWOORD OM TE BLOKKEN"
+
+msgid "SERSEMLEDİN!"
+msgstr "JE BENT VERDOOFD!"
+
+msgid "DOĞRU!"
+msgstr "GOED!"
+
+msgid "ÖZEL"
+msgstr "SPECIALE"
+
+msgid "SALDIRI"
+msgstr "AANVAL"
+
+msgid "SON TUR"
+msgstr "LAATSTE RONDE"
+
+msgid "TUR BİTTİ!"
+msgstr "RONDE VOORBIJ!"
+
+msgid "{} TURU ALDI"
+msgstr "{} WINT DE RONDE"
+
+msgid "BERABERE!"
+msgstr "GELIJKSPEL!"
+
+msgid "{} KAZANDI!"
+msgstr "{} WINT!"
+
+msgid "Mod: {} ({})"
+msgstr "Modus: {} ({})"
+
+msgid "Doğru: {}"
+msgstr "Goed: {}"
+
+msgid "Yanlış: {}"
+msgstr "Fout: {}"
+
+msgid "Başarı: %{}"
+msgstr "Score: {}%"
+
+msgid "En uzun seri: {}"
+msgstr "Langste reeks: {}"
+
+msgid "En hızlı: {} sn"
+msgstr "Snelste: {} s"
+
+msgid "En hızlı: —"
+msgstr "Snelste: —"
+
+msgid "Hiç cevap vermedin!"
+msgstr "Je hebt nooit geantwoord!"
+
+msgid "Hiç yanlış yok!"
+msgstr "Geen enkele fout!"
+
+msgid "Tekrar çalış:"
+msgstr "Oefen nog eens:"
+
+msgid "TEKRAR OYNA"
+msgstr "NOG EENS SPELEN"
+
+msgid "ANA MENÜ"
+msgstr "HOOFDMENU"
+
+msgid "Çarpım Tablosu Oyunu"
+msgstr "Tafelspel"
+
+msgid "İki kişilik, dokunmatik tahta için çarpım tablosu dövüş oyunu"
+msgstr "Vechtspel met de tafels voor twee op een touchbord"
+
+msgid "Hazır!"
+msgstr "Klaar!"
+
+msgid "Birinci oyuncu vurdu!"
+msgstr "Speler één raakt!"
+
+msgid "İkinci oyuncu vurdu!"
+msgstr "Speler twee raakt!"
+
+msgid "Gelme açısı, yansıma açısına eşit!"
+msgstr "Hoek van inval is gelijk aan hoek van terugkaatsing!"
+
+msgid "Maç sayısı!"
+msgstr "Matchpoint!"
+
+msgid "Başla!"
+msgstr "Start!"
+
+msgid "Son on saniye!"
+msgstr "Laatste tien seconden!"
+
+msgid "Lazer Düellosu"
+msgstr "Laserduel"
+
+msgid "Temel açılar"
+msgstr "Basishoeken"
+
+msgid "Dar ve geniş açılar"
+msgstr "Scherpe en stompe hoeken"
+
+msgid "Serbest açı ve normal"
+msgstr "Vrije hoek en normaal"
+
+msgid "Aynalar 15°'lik adımlarla"
+msgstr "Spiegels draaien in stappen"
+
+msgid "döner; tek yansıma"
+msgstr "van 15°; één weerkaatsing"
+
+msgid "5°'lik adımlar; engellerin"
+msgstr "Stappen van 5°; achter obstakels"
+
+msgid "ardından 2 yansıma"
+msgstr "met 2 weerkaatsingen"
+
+msgid "1° hassasiyet, hareketli"
+msgstr "1° nauwkeurig, bewegende"
+
+msgid "engeller, yüzey normali"
+msgstr "obstakels, normaal"
+
+msgid "Lazer Yansıtma Düellosu"
+msgstr "Laserspiegelduel"
+
+msgid "Tam isabet!"
+msgstr "Voltreffer!"
+
+msgid "Harika açı!"
+msgstr "Mooie hoek!"
+
+msgid "Mükemmel yansıma!"
+msgstr "Perfecte weerkaatsing!"
+
+msgid "Süper vuruş!"
+msgstr "Superschot!"
+
+msgid "Işık ustası!"
+msgstr "Meester van het licht!"
+
+msgid "MÜKEMMEL YANSIMA!"
+msgstr "PERFECTE WEERKAATSING!"
+
+msgid "IŞIK USTASI!"
+msgstr "MEESTER VAN HET LICHT!"
+
+msgid "TAM İSABET!"
+msgstr "VOLTREFFER!"
+
+msgid "HARİKA AÇI!"
+msgstr "MOOIE HOEK!"
+
+msgid "SÜPER VURUŞ!"
+msgstr "SUPERSCHOT!"
+
+msgid "HEDEF"
+msgstr "DOEL"
+
+msgid "TUR {} · {} · Işını karşı kristalde yarım saniye tut"
+msgstr "RONDE {} · {} · Houd de straal een halve seconde op het kristal aan de overkant"
+
+msgid "AÇILAR: HEP AÇIK"
+msgstr "HOEKEN: ALTIJD AAN"
+
+msgid "AÇILAR: AÇIK"
+msgstr "HOEKEN: AAN"
+
+msgid "AÇILAR: KAPALI"
+msgstr "HOEKEN: UIT"
+
+msgid "Önerilen: {} yansıma"
+msgstr "Aanbevolen: {} weerkaatsingen"
+
+msgid "Önerilen: mavi {}, turuncu {} yansıma"
+msgstr "Aanbevolen: blauw {}, oranje {} weerkaatsingen"
+
+msgid "{} VURDU!"
+msgstr "{} RAAKT!"
+
+msgid "{} yansıma · {} sn"
+msgstr "{} weerkaatsingen · {} s"
+
+msgid "{}. ayna: gelme {}° = yansıma {}°"
+msgstr "Spiegel {}: inval {}° = terugkaatsing {}°"
+
+msgid "Gelme açısı = Yansıma açısı"
+msgstr "Hoek van inval = hoek van terugkaatsing"
+
+msgid "LAZER YANSITMA DÜELLOSU"
+msgstr "LASERSPIEGELDUEL"
+
+msgid "Aynanı döndür, ışınını karşıdaki kristale yansıt!"
+msgstr "Draai je spiegel en kaats de straal naar het kristal aan de overkant!"
+
+msgid "Sol yarı 1. oyuncu (mavi), sağ yarı 2. oyuncu (turuncu) · 5 isabet ya da 2 dakika"
+msgstr "Links speler 1 (blauw), rechts speler 2 (oranje) · 5 treffers of 2 minuten"
+
+msgid "Aynayı halkasından tut ve parmağını çevirerek döndür. İki oyuncu aynı anda oynar."
+msgstr "Pak de spiegel bij de ring en draai hem met je vinger. Beiden spelen tegelijk."
+
+msgid "Açı yardımı düğmesi yüzey normalini ve gelme/yansıma açılarını gösterir."
+msgstr "De hoekhulp toont de normaal en de hoeken van inval en terugkaatsing."
+
+msgid "Mod: {} ({})  ·  Skor {} – {}"
+msgstr "Modus: {} ({})  ·  Stand {} – {}"
+
+msgid "İsabet: {}"
+msgstr "Treffers: {}"
+
+msgid "Toplam yansıma: {}"
+msgstr "Weerkaatsingen totaal: {}"
+
+msgid "İsabet başına yansıma: {}"
+msgstr "Weerkaatsingen per treffer: {}"
+
+msgid "En hızlı isabet: {} sn"
+msgstr "Snelste treffer: {} s"
+
+msgid "En hızlı isabet: —"
+msgstr "Snelste treffer: —"
+
+msgid "İki kişilik, dokunmatik tahta için ayna, yansıma ve açı oyunu"
+msgstr "Spel met spiegels, weerkaatsing en hoeken voor twee op een touchbord"
+
+msgid "Üç"
+msgstr "Drie"
+
+msgid "KİRİŞ KISA KALDI!"
+msgstr "BALK TE KORT!"
+
+msgid "Kiriş kısa kaldı!"
+msgstr "Balk te kort!"
+
+msgid "KİRİŞ ÇOK UZUN!"
+msgstr "BALK TE LANG!"
+
+msgid "Kiriş çok uzun!"
+msgstr "Balk te lang!"
+
+msgid "İki"
+msgstr "Twee"
+
+msgid "Bir"
+msgstr "Eén"
+
+msgid "Son uçurum!"
+msgstr "Laatste kloof!"
+
+msgid "Pisagor Köprüsü"
+msgstr "Brug van Pythagoras"
+
+msgid "Özel üçgenler"
+msgstr "Bijzondere driehoeken"
+
+msgid "Büyük üçlüler, ters soru"
+msgstr "Grote drietallen, omgekeerd"
+
+msgid "Köklü ifadeler"
+msgstr "Worteluitdrukkingen"
+
+msgid "hipotenüsü bul"
+msgstr "vind de schuine zijde"
+
+msgid "8-15-17, 7-24-25; bazen"
+msgstr "8-15-17, 7-24-25; soms"
+
+msgid "eksik dik kenarı bul"
+msgstr "de ontbrekende zijde vinden"
+
+msgid "√13 gibi kök sonuçlar"
+msgstr "wortels zoals √13"
+
+msgid "ve ters sorular"
+msgstr "en omgekeerde vragen"
+
+msgid "Süre {}"
+msgstr "Tijd {}"
+
+msgid "KOMBO ×{}"
+msgstr "COMBO ×{}"
+
+msgid "Uçurum {}/{}"
+msgstr "Kloof {}/{}"
+
+msgid "KARE"
+msgstr "VIERKANT-"
+
+msgid "ALANLARI"
+msgstr "VLAKKEN"
+
+msgid "KAPALI"
+msgstr "UIT"
+
+msgid "EMİN"
+msgstr "WEET JE"
+
+msgid "MİSİN?"
+msgstr "HET ZEKER?"
+
+msgid "Hazır ol!"
+msgstr "Maak je klaar!"
+
+msgid "Mod: {} ({})  ·  {} uçurum"
+msgstr "Modus: {} ({})  ·  {} kloven"
+
+msgid "Süre: {}"
+msgstr "Tijd: {}"
+
+msgid "Geçilen: {}/{} uçurum"
+msgstr "Overgestoken: {}/{} kloven"
+
+msgid "Doğru kiriş: {}"
+msgstr "Goede balken: {}"
+
+msgid "Yanlış kiriş: {}"
+msgstr "Foute balken: {}"
+
+msgid "Hiç kiriş seçmedin!"
+msgstr "Je hebt geen balk gekozen!"
+
+msgid "Tekrar çalış (verilenler → kiriş):"
+msgstr "Oefen nog eens (gegeven → balk):"
+
+msgid "PARKUR: {} UÇURUM"
+msgstr "PARCOURS: {} KLOVEN"
+
+msgid "PİSAGOR KÖPRÜSÜ"
+msgstr "BRUG VAN PYTHAGORAS"
+
+msgid "Doğru kirişi seç, köprünü kur, karşıya ilk sen geç!"
+msgstr "Kies de juiste balk, bouw je brug en steek als eerste over!"
+
+msgid "Sol yarı 1. oyuncu (mavi), sağ yarı 2. oyuncu (turuncu). Kirişe dokun ya da uçuruma sürükle."
+msgstr "Links speler 1 (blauw), rechts speler 2 (oranje). Tik op de balk of sleep hem naar de kloof."
+
+msgid "Kısa ya da uzun kiriş 1,5 saniye kaybettirir; iki hızlı doğru üst üste TURBO açar."
+msgstr "Een te korte of lange balk kost 1,5 seconde; twee snelle goede op rij geven TURBO."
+
+msgid "Pisagor yarışı"
+msgstr "Race van Pythagoras"
+
+msgid "İki kişilik, dokunmatik tahta için dik üçgen ve Pisagor bağıntısı yarışı"
+msgstr "Race voor twee op een touchbord over rechthoekige driehoeken en de stelling van Pythagoras"
+
+msgid "Hiç servis yapmadın!"
+msgstr "Je hebt niets geserveerd!"
+
+msgid "Daha dikkatli olmalısın!"
+msgstr "Je moet beter opletten!"
+
+msgid "Hiç yanlış yok, daha hızlı olmalısın!"
+msgstr "Geen fouten, maar je moet sneller zijn!"
+
+msgid "Daha hızlı ve daha dikkatli olmalısın!"
+msgstr "Je moet sneller zijn en beter opletten!"
+
+msgid "{}'lik dilim kilitli!"
+msgstr "Verdelen in {} is vergrendeld!"
+
+msgid "Denk bir kesirle hazırla."
+msgstr "Maak het met een gelijkwaardige breuk."
+
+msgid "{} → {} dilime sığmaz"
+msgstr "{} → past niet in {} punten"
+
+msgid "Tepsi boşaltıldı."
+msgstr "Dienblad geleegd."
+
+msgid "Tepsi boş!"
+msgstr "Het dienblad is leeg!"
+
+msgid "Önce dilimleri doldur."
+msgstr "Vul eerst de punten."
+
+msgid "USTA ŞEF!"
+msgstr "MEESTERKOK!"
+
+msgid "Şimdi her servis ×1,5 puan"
+msgstr "Nu telt elke portie ×1,5"
+
+msgid "Usta şef!"
+msgstr "Meesterkok!"
+
+msgid "{} istendi → {} yapıldı"
+msgstr "{} besteld → {} gemaakt"
+
+msgid "YANLIŞ KESİR!"
+msgstr "FOUTE BREUK!"
+
+msgid "Yanlış kesir!"
+msgstr "Foute breuk!"
+
+msgid "Pizza Ustası"
+msgstr "Pizzameester"
+
+msgid "Pizza / İksir Ustası"
+msgstr "Pizza- / drankjesmeester"
+
+msgid "Basit kesirler"
+msgstr "Eenvoudige breuken"
+
+msgid "Denk kesirler"
+msgstr "Gelijkwaardige breuken"
+
+msgid "Toplama ve bileşik"
+msgstr "Optellen en gemengde getallen"
+
+msgid "Paydalar 2, 3, 4"
+msgstr "Noemers 2, 3, 4"
+
+msgid "1/2 iste, 8 dilimle yap"
+msgstr "1/2 besteld, maak met 8 punten"
+
+msgid "Sipariş paydası kilitli"
+msgstr "Noemer van bestelling vergrendeld"
+
+msgid "İki tepsi"
+msgstr "Twee dienbladen"
+
+msgid "PİZZA"
+msgstr "PIZZA"
+
+msgid "İKSİR"
+msgstr "TOVERDRANK"
+
+msgid "BAŞLA!"
+msgstr "START!"
+
+msgid "USTA ŞEF ×1,5"
+msgstr "MEESTERKOK ×1,5"
+
+msgid "SERİ"
+msgstr "REEKS"
+
+msgid "SİPARİŞ {}"
+msgstr "BESTELLING {}"
+
+msgid "TEZGAH"
+msgstr "TOONBANK"
+
+msgid "{} tam"
+msgstr "{} hele"
+
+msgid "{} tam {}"
+msgstr "{} hele {}"
+
+msgid "2 tepsi"
+msgstr "2 dienbladen"
+
+msgid "{}'lik dilim"
+msgstr "{} punten"
+
+msgid "BÖL"
+msgstr "SNIJDEN"
+
+msgid "TEMİZLE"
+msgstr "LEGEN"
+
+msgid "SERVİS ET!"
+msgstr "SERVEER!"
+
+msgid "Siparişleri oku, hazırlan!"
+msgstr "Lees de bestellingen en maak je klaar!"
+
+msgid "Mod: {} ({})  ·  {}  ·  {} sn"
+msgstr "Modus: {} ({})  ·  {}  ·  {} s"
+
+msgid "{} puan"
+msgstr "{} punten"
+
+msgid "Doğru servis: {}"
+msgstr "Goed geserveerd: {}"
+
+msgid "Yanlış servis: {}"
+msgstr "Fout geserveerd: {}"
+
+msgid "En uzun seri: {}{}"
+msgstr "Langste reeks: {}{}"
+
+msgid "  (Usta Şef!)"
+msgstr "  (Meesterkok!)"
+
+msgid "TEMA: {}"
+msgstr "THEMA: {}"
+
+msgid "SÜRE: {} sn"
+msgstr "TIJD: {} s"
+
+msgid "PİZZA USTASI"
+msgstr "PIZZAMEESTER"
+
+msgid "İKSİR USTASI"
+msgstr "DRANKJESMEESTER"
+
+msgid "Kesir Mutfağı"
+msgstr "Breukenkeuken"
+
+msgid "Müşterinin istediği kesri tepsinde hazırla, SERVİS ET!"
+msgstr "Maak de bestelde breuk op je dienblad en SERVEER!"
+
+msgid "1/2 = 2/4 = 4/8     denk kesirler de kabul!"
+msgstr "1/2 = 2/4 = 4/8     gelijkwaardige breuken tellen ook!"
+
+msgid "Sol yarı 1. oyuncu (mavi), sağ yarı 2. oyuncu (turuncu). Paydayı seç, dilimlere dokun ya da parmağını sürükle."
+msgstr "Links speler 1 (blauw), rechts speler 2 (oranje). Kies de noemer, tik op de punten of sleep met je vinger."
+
+msgid "Doğru servis +100 puan; üst üste 3 doğru = USTA ŞEF, sonraki her doğru ×1,5. Yanlış servis 1,5 sn bekletir."
+msgstr "Goed geserveerd +100 punten; 3 op rij = MEESTERKOK, daarna telt elke goede ×1,5. Fout kost 1,5 s."
+
+msgid "Süre bitince en çok puanı olan kazanır."
+msgstr "Wie aan het eind de meeste punten heeft, wint."
+
+msgid "İki kişilik, dokunmatik tahta için kesirler oyunu (pizza ya da iksir)"
+msgstr "Breukenspel voor twee op een touchbord (pizza of toverdrank)"
+
+msgid "Yeni görev!"
+msgstr "Nieuwe opdracht!"
+
+msgid "Önce şekil çiz!"
+msgstr "Teken eerst een figuur!"
+
+msgid "Yanlış şekil!"
+msgstr "Foute figuur!"
+
+msgid "KRİTİK VURUŞ!"
+msgstr "VOLTREFFER!"
+
+msgid "Kritik vuruş!"
+msgstr "Voltreffer!"
+
+msgid "Kale yıkıldı!"
+msgstr "Het kasteel is gevallen!"
+
+msgid "Alan Savunması"
+msgstr "Oppervlakteverdediging"
+
+msgid "GÖREV {}  ·  {}"
+msgstr "OPDRACHT {}  ·  {}"
+
+msgid "KRİTİK +10"
+msgstr "VOLTREFFER +10"
+
+msgid "Alan: {} br²"
+msgstr "Oppervlakte: {} e²"
+
+msgid "Alan: {} br²   Çevre: {} br"
+msgstr "Oppervlakte: {} e²   Omtrek: {} e"
+
+msgid "   ({} parça!)"
+msgstr "   ({} stukken!)"
+
+msgid "Canlı sayaç kapalı: alanı kendin hesapla"
+msgstr "Teller uit: bereken zelf de oppervlakte"
+
+msgid "KİLİTLİ {} sn"
+msgstr "VERGRENDELD {} s"
+
+msgid "SÜRE DOLDU! Örnek çözüm:"
+msgstr "TIJD OM! Voorbeeldoplossing:"
+
+msgid "GÖREV {}"
+msgstr "OPDRACHT {}"
+
+msgid "Görev kartını oku!"
+msgstr "Lees de opdrachtkaart!"
+
+msgid "ARAÇ (değiştir)"
+msgstr "GEREEDSCHAP (wijzig)"
+
+msgid "ARAÇ"
+msgstr "GEREEDSCHAP"
+
+msgid "İNŞA ET / ATEŞLE!"
+msgstr "BOUW / VUUR!"
+
+msgid "KRİTİK −{}"
+msgstr "VOLTREFFER −{}"
+
+msgid "Mod: {} ({})  ·  {} görev"
+msgstr "Modus: {} ({})  ·  {} opdrachten"
+
+msgid "Kale canı: {} / 100"
+msgstr "Kasteel: {} / 100"
+
+msgid "Doğru şekil: {}  (kritik {})"
+msgstr "Goede figuren: {}  (voltreffers {})"
+
+msgid "Yanlış şekil: {}"
+msgstr "Foute figuren: {}"
+
+msgid "Hiç şekil göndermedin!"
+msgstr "Je hebt geen figuur ingestuurd!"
+
+msgid "CANLI SAYAÇ: AÇIK"
+msgstr "TELLER: AAN"
+
+msgid "CANLI SAYAÇ: KAPALI"
+msgstr "TELLER: UIT"
+
+msgid "ALAN SAVUNMASI"
+msgstr "OPPERVLAKTEVERDEDIGING"
+
+msgid "Kale İnşası"
+msgstr "Kasteelbouw"
+
+msgid "Görevdeki şekli ızgarada çiz, İNŞA ET / ATEŞLE ile rakip kaleyi vur!"
+msgstr "Teken de gevraagde figuur en raak met BOUW / VUUR het kasteel van de ander!"
+
+msgid "Alan = a × b      Çevre = 2 × (a + b)"
+msgstr "Oppervlakte = a × b      Omtrek = 2 × (a + b)"
+
+msgid "Sol yarı 1. oyuncu (mavi), sağ yarı 2. oyuncu (turuncu). Parmağını sürükle: dikdörtgen tara ya da kare boya."
+msgstr "Links speler 1 (blauw), rechts speler 2 (oranje). Sleep met je vinger: trek een rechthoek of kleur hokjes."
+
+msgid "Doğru şekil 25 hasar; en kısa çevre/en büyük alan ya da 3 sn altı +10 KRİTİK. Yanlış şekil 1,5 sn kilitler."
+msgstr "Goede figuur 25 schade; kortste omtrek/grootste oppervlakte of binnen 3 s +10 VOLTREFFER. Fout blokkeert 1,5 s."
+
+msgid "Temel alan"
+msgstr "Basisoppervlakte"
+
+msgid "Alan ve çevre ilişkisi"
+msgstr "Oppervlakte en omtrek"
+
+msgid "Birleşik şekil, dik üçgen"
+msgstr "Samengesteld, driehoek"
+
+msgid "Alanı verilen kare"
+msgstr "Vierkanten en rechthoeken"
+
+msgid "ve dikdörtgenler"
+msgstr "met gegeven oppervlakte"
+
+msgid "Aynı alan, farklı çevre;"
+msgstr "Zelfde oppervlakte, andere omtrek;"
+
+msgid "en kısa çevre, en büyük alan"
+msgstr "kortste omtrek, grootste oppervlakte"
+
+msgid "L, T gibi tek parça şekiller"
+msgstr "Figuren uit één stuk zoals L, T"
+
+msgid "ve köşeden dik üçgen"
+msgstr "en rechthoekige driehoek"
+
+msgid "DİKDÖRTGEN"
+msgstr "RECHTHOEK"
+
+msgid "SERBEST"
+msgstr "VRIJ"
+
+msgid "DİK ÜÇGEN"
+msgstr "RECHTH. DRIEHOEK"
+
+msgid "Alanı {}"
+msgstr "Oppervlakte {}:"
+
+msgid "olan bir dikdörtgen çiz"
+msgstr "teken een rechthoek"
+
+msgid "olan bir kare çiz"
+msgstr "teken een vierkant"
+
+msgid "Alanı {}, çevresi {} br"
+msgstr "Oppervlakte {}, omtrek {} e:"
+
+msgid "olan dikdörtgen çiz"
+msgstr "teken de rechthoek"
+
+msgid "Alanı {} olan,"
+msgstr "Oppervlakte {}:"
+
+msgid "çevresi EN KISA dikdörtgen"
+msgstr "rechthoek met KORTSTE omtrek"
+
+msgid "Çevresi {} br olan,"
+msgstr "Omtrek {} e:"
+
+msgid "alanı EN BÜYÜK dikdörtgen"
+msgstr "rechthoek met GROOTSTE oppervlakte"
+
+msgid "olan tek parça şekil"
+msgstr "figuur uit één stuk"
+
+msgid "Alanı {} olan"
+msgstr "Oppervlakte {}:"
+
+msgid "bir dik üçgen çiz"
+msgstr "teken een rechthoekige driehoek"
+
+msgid "örnek şekil"
+msgstr "voorbeeldfiguur"
+
+msgid "Alan {}, istenen {}"
+msgstr "Oppervlakte {}, gevraagd {}"
+
+msgid "Köşeden köşeye dik üçgen çizmelisin"
+msgstr "Teken een rechthoekige driehoek van hoek tot hoek"
+
+msgid "Birim karelerle şekil çizmelisin"
+msgstr "Teken de figuur met eenheidshokjes"
+
+msgid "Şekil kopuk: {} parça"
+msgstr "Figuur valt uiteen: {} stukken"
+
+msgid "Bu şekil dikdörtgen değil"
+msgstr "Deze figuur is geen rechthoek"
+
+msgid "{} × {} kare değil, kenarlar eşit olmalı"
+msgstr "{} × {} is geen vierkant, de zijden moeten gelijk zijn"
+
+msgid "Çevre {} br, istenen {} br"
+msgstr "Omtrek {} e, gevraagd {} e"
+
+msgid "Çevre {} br; daha kısası var"
+msgstr "Omtrek {} e; het kan korter"
+
+msgid "Alan {}; daha büyüğü var"
+msgstr "Oppervlakte {}; het kan groter"
+
+msgid "Şeklin içinde boşluk var"
+msgstr "Er zit een gat in de figuur"
+
+msgid "İki kişilik, dokunmatik tahta için alan, çevre ve kale savaşı oyunu"
+msgstr "Spel met oppervlakte, omtrek en kastelen voor twee op een touchbord"
+
+msgid "iki kefeden taş"
+msgstr "steen van beide schalen af"
+
+msgid "iki kefeye taş"
+msgstr "steen op beide schalen"
+
+msgid "iki kefeden x"
+msgstr "x van beide schalen af"
+
+msgid "iki kefeyi böl"
+msgstr "beide schalen delen"
+
+msgid "Sol"
+msgstr "Links"
+
+msgid "Sağ"
+msgstr "Rechts"
+
+msgid "{} kefede taş yok, {} balon var: −{} yapılamaz!"
+msgstr "{}: geen stenen, {} ballonnen: −{} kan niet!"
+
+msgid "{} kefede {} taş yok (yalnız {} taş var)!"
+msgstr "{}: er zijn geen {} stenen (maar {})!"
+
+msgid "{} kefede x kutusu yok!"
+msgstr "{}: geen x-doos!"
+
+msgid "x kutusu"
+msgstr "x-doos"
+
+msgid "taş"
+msgstr "stenen"
+
+msgid "{} kefedeki {} {} {}'{} eşit bölünmez!"
+msgstr "{0}: {1} {2} niet deelbaar door {3}!"
+
+msgid "Kefe taşar! Önce çıkarmayı dene."
+msgstr "De schaal loopt over! Probeer eerst af te trekken."
+
+msgid "Bölünecek bir şey yok!"
+msgstr "Er valt niets te delen!"
+
+msgid "İpucu: iki kefeden de x çıkar (−x)."
+msgstr "Hint: haal x van beide schalen (−x)."
+
+msgid "İpucu: {} balonu dengelemek için iki kefeye de {} taş ekle."
+msgstr "Hint: leg voor {} ballonnen {} stenen op beide schalen."
+
+msgid "İpucu: soldaki {} taşı iki kefeden de çıkar."
+msgstr "Hint: haal de {} stenen links van beide schalen."
+
+msgid "İpucu: iki kefeyi de {}'{} böl."
+msgstr "Hint: deel beide schalen door {0}."
+
+msgid "İpucu: x yalnız kaldı!"
+msgstr "Hint: x staat nu alleen!"
+
+msgid "Tek adımlı"
+msgstr "Eén stap"
+
+msgid "İki adımlı"
+msgstr "Twee stappen"
+
+msgid "İki tarafta x"
+msgstr "x aan beide kanten"
+
+msgid "Hiç hamle yapmadın!"
+msgstr "Je hebt geen zet gedaan!"
+
+msgid "Hiç geçersiz hamle yok!"
+msgstr "Geen enkele ongeldige zet!"
+
+msgid "Hiç hata yok, daha hızlı olmalısın!"
+msgstr "Geen fouten, maar je moet sneller zijn!"
+
+msgid "{} iken {}"
+msgstr "{} → {}"
+
+msgid "Geçersiz hamle: {}"
+msgstr "Ongeldige zet: {}"
+
+msgid "Geçersiz hamle!"
+msgstr "Ongeldige zet!"
+
+msgid "{} adımda, en kısa yoldan!"
+msgstr "In {} stappen, via de kortste weg!"
+
+msgid "{} adımda çözdün (en kısası {} adım)"
+msgstr "Opgelost in {} stappen (kortst: {})"
+
+msgid "Terazi Büyücüsü"
+msgstr "Weegschaaltovenaar"
+
+msgid "DENGEYİ KUR!"
+msgstr "HERSTEL HET EVENWICHT!"
+
+msgid "ÇÖZÜLEN {}"
+msgstr "OPGELOST {}"
+
+msgid "DENKLEM {}"
+msgstr "VERGELIJKING {}"
+
+msgid "DENKLEM {} · {} adım · başta: {}"
+msgstr "VERGELIJKING {} · {} stappen · begin: {}"
+
+msgid "BAŞA DÖN"
+msgstr "OPNIEUW"
+
+msgid "İki kefeye hep aynı işlemi yap, x'i yalnız bırak!"
+msgstr "Doe op beide schalen steeds hetzelfde en zet x alleen!"
+
+msgid "Mod: {} ({})  ·  {} sn"
+msgstr "Modus: {} ({})  ·  {} s"
+
+msgid "{} denklem çözüldü"
+msgstr "{} vergelijkingen opgelost"
+
+msgid "Puan: {}"
+msgstr "Punten: {}"
+
+msgid "En kısa yoldan çözülen: {}"
+msgstr "Via de kortste weg opgelost: {}"
+
+msgid "TERAZİ BÜYÜCÜSÜ"
+msgstr "WEEGSCHAALTOVENAAR"
+
+msgid "Denklem Dengesi"
+msgstr "Vergelijkingsbalans"
+
+msgid "Her iki kefeye hep aynı işlemi yap: terazi dengede kalsın, x yalnız kalsın!"
+msgstr "Doe op beide schalen steeds hetzelfde: de weegschaal blijft in evenwicht en x komt alleen te staan!"
+
+msgid "x kutusu = bilinmeyen   ·   taş = +1   ·   balon = −1"
+msgstr "x-doos = onbekende   ·   steen = +1   ·   ballon = −1"
+
+msgid "Sol yarı 1. oyuncu (mavi), sağ yarı 2. oyuncu (turuncu). Sol kefede x tek başına kalınca denklem çözülür: +100 puan."
+msgstr "Links speler 1 (blauw), rechts speler 2 (oranje). Staat x alleen op de linkerschaal, dan is de vergelijking opgelost: +100 punten."
+
+msgid "Olmayan taşı çıkarmak ya da eşit bölünmeyeni bölmek geçersizdir: terazi sarsılır, 1 sn bekletir."
+msgstr "Stenen weghalen die er niet zijn of delen wat niet deelbaar is, mag niet: de schaal trilt, 1 s wachten."
+
+msgid "Süre bitince en çok denklem çözen kazanır."
+msgstr "Wie aan het eind de meeste vergelijkingen heeft opgelost, wint."
+
+msgid "İki kişilik, dokunmatik tahta için birinci dereceden denklem oyunu"
+msgstr "Spel met eerstegraadsvergelijkingen voor twee op een touchbord"
+
+msgid "1. bölge"
+msgstr "1e kwadrant"
+
+msgid "4 bölge, negatifler"
+msgstr "4 kwadranten, negatief"
+
+msgid "4 bölge, zor şıklar"
+msgstr "4 kwadranten, lastige keuzes"
+
+msgid "Koordinatlar 0 … 6"
+msgstr "Coördinaten 0 … 6"
+
+msgid "3 gemi · 3 şık"
+msgstr "3 schepen · 3 keuzes"
+
+msgid "Koordinatlar −5 … 5"
+msgstr "Coördinaten −5 … 5"
+
+msgid "4 gemi · 3 şık"
+msgstr "4 schepen · 3 keuzes"
+
+msgid "4 gemi · 4 şık (işaret, yer)"
+msgstr "4 schepen · 4 keuzes (teken, volgorde)"
+
+msgid "x ile y yer değiştirmiş! Önce x (yatay), sonra y (dikey)."
+msgstr "x en y zijn verwisseld! Eerst x (horizontaal), dan y (verticaal)."
+
+msgid "x doğru, y yanlış."
+msgstr "x goed, y fout."
+
+msgid "y doğru, x yanlış."
+msgstr "y goed, x fout."
+
+msgid "İşaretlere dikkat: eksi sol ve aşağı!"
+msgstr "Let op de tekens: min is links en omlaag!"
+
+msgid "x ve y ikisi de yanlış."
+msgstr "x en y zijn allebei fout."
+
+msgid "AMİRAL GEMİSİ"
+msgstr "VLAGGENSCHIP"
+
+msgid "ANA GEMİ"
+msgstr "MOEDERSCHIP"
+
+msgid "KRUVAZÖR"
+msgstr "KRUISER"
+
+msgid "AVCI"
+msgstr "JAGER"
+
+msgid "Filo yok edildi!"
+msgstr "Vloot vernietigd!"
+
+msgid "Hiç atış yapmadın!"
+msgstr "Je hebt niet geschoten!"
+
+msgid "Hiç koordinat hatası yok!"
+msgstr "Geen enkele coördinaatfout!"
+
+msgid "Koordinatlara daha dikkatli bak!"
+msgstr "Kijk beter naar de coördinaten!"
+
+msgid "{} noktasına zaten ateş ettin"
+msgstr "Je hebt al op {} geschoten"
+
+msgid "Başka bir noktaya nişan al."
+msgstr "Richt op een ander punt."
+
+msgid "{} noktası → {} seçildi"
+msgstr "Punt {} → {} gekozen"
+
+msgid "Hatalı koordinat! Bu nokta {}"
+msgstr "Foute coördinaat! Dit punt is {}"
+
+msgid "Hatalı koordinat!"
+msgstr "Foute coördinaat!"
+
+msgid "{} boş"
+msgstr "{} leeg"
+
+msgid "Burada gemi yok."
+msgstr "Hier is geen schip."
+
+msgid "{}  {} İSABET"
+msgstr "{}  {} RAAK"
+
+msgid "Geminin devamı yatay ya da dikey komşu noktada!"
+msgstr "De rest van het schip ligt horizontaal of verticaal ernaast!"
+
+msgid "Düşman filosu yok edildi!"
+msgstr "Vijandelijke vloot vernietigd!"
+
+msgid "{} gemi kaldı"
+msgstr "Nog {} schepen"
+
+msgid "{} BATTI!"
+msgstr "{} GEZONKEN!"
+
+msgid "Gemi batırıldı!"
+msgstr "Schip gezonken!"
+
+msgid "Uzay Gemisi"
+msgstr "Ruimteschip"
+
+msgid "Uzay Gemisi Koordinat Savaşı"
+msgstr "Ruimteschip: coördinatenstrijd"
+
+msgid "kalan süre"
+msgstr "resterende tijd"
+
+msgid "ATEŞ SERBEST!"
+msgstr "VUUR VRIJ!"
+
+msgid "İSABET {}"
+msgstr "RAAK {}"
+
+msgid "DÜŞMAN FİLOSU · BATAN {}/{}"
+msgstr "VIJANDELIJKE VLOOT · GEZONKEN {}/{}"
+
+msgid "Bu noktanın koordinatı? Seç ve ateş et!"
+msgstr "De coördinaat van dit punt? Kies en vuur!"
+
+msgid "RADAR KİLİTLİ"
+msgstr "RADAR VERGRENDELD"
+
+msgid "Düşman filosu radarında gizli: nişan al, koordinatı seç, ateş et!"
+msgstr "De vijandelijke vloot zit verborgen op je radar: richt, kies de coördinaat, vuur!"
+
+msgid "DÜŞMAN FİLOSU YOK EDİLDİ!"
+msgstr "VIJANDELIJKE VLOOT VERNIETIGD!"
+
+msgid "Mod: {} ({})  ·  {} dk"
+msgstr "Modus: {} ({})  ·  {} min"
+
+msgid "{}/{} gemi batırdı"
+msgstr "{}/{} schepen gezonken"
+
+msgid "Puan: {}  ·  İsabet: {}  ·  Boş: {}"
+msgstr "Punten: {}  ·  Raak: {}  ·  Leeg: {}"
+
+msgid "Koordinat hatası: {}"
+msgstr "Coördinaatfouten: {}"
+
+msgid "SÜRE: {} dk"
+msgstr "TIJD: {} min"
+
+msgid "UZAY GEMİSİ"
+msgstr "RUIMTESCHIP"
+
+msgid "Koordinat Savaşı"
+msgstr "Coördinatenstrijd"
+
+msgid "(x, y): önce x (yatay), sonra y (dikey)"
+msgstr "(x, y): eerst x (horizontaal), dan y (verticaal)"
+
+msgid "Sol yarı 1. oyuncu (mavi), sağ yarı 2. oyuncu (turuncu); ikiniz aynı anda oynarsınız."
+msgstr "Links speler 1 (blauw), rechts speler 2 (oranje); jullie spelen tegelijk."
+
+msgid "Parmağını kesişime koy, kaydırarak düzelt, kaldır; çıkan şıklardan doğru koordinatı seç."
+msgstr "Zet je vinger op een kruispunt, schuif bij, laat los; kies de juiste coördinaat."
+
+msgid "İsabet olunca geminin devamını yatay ya da dikey komşu noktalarda ara (gemiler birbirine değmez)."
+msgstr "Zoek na een treffer de rest van het schip op horizontale of verticale buurpunten (schepen raken elkaar niet)."
+
+msgid "Yanlış koordinat seçersen radar 1 sn kilitlenir. Düşman filosunu ilk batıran kazanır."
+msgstr "Bij een foute coördinaat is de radar 1 s vergrendeld. Wie de vijandelijke vloot eerst laat zinken, wint."
+
+msgid "İki kişilik, dokunmatik tahta için koordinat düzleminde Amiral Battı"
+msgstr "Zeeslag in het assenstelsel voor twee op een touchbord"
+
+msgid "YZ"
+msgstr "AI"
+
+msgid "Kargu servisine bağlanılıyor…"
+msgstr "Verbinden met de Kargu-dienst…"
+
+msgid "Genel bakış"
+msgstr "Overzicht"
+
+msgid "Ağ"
+msgstr "Netwerk"
+
+msgid "İzinler"
+msgstr "Toestemmingen"
+
+msgid "Güvende"
+msgstr "Veilig"
+
+msgid "Dikkat"
+msgstr "Let op"
+
+msgid "Tehdit"
+msgstr "Dreiging"
+
+msgid "Bağlantı yok"
+msgstr "Geen verbinding"
+
+msgid "Yönetici yetkisi"
+msgstr "Beheerdersrechten"
+
+msgid "Yalnız izleme yetkisi"
+msgstr "Alleen kijken"
+
+msgid "Servis bağlantısı yok"
+msgstr "Geen verbinding met de dienst"
+
+msgid "Olayları incele"
+msgstr "Gebeurtenissen bekijken"
+
+msgid "SON 24 SAAT"
+msgstr "LAATSTE 24 UUR"
+
+msgid "Birleştirilen tekrar"
+msgstr "Samengevoegde herhalingen"
+
+msgid "MERKEZÎ YÖNETİM"
+msgstr "CENTRAAL BEHEER"
+
+msgid "Olayları Uzak Yönetim sunucusuna gönder"
+msgstr "Gebeurtenissen naar de server van Beheer op afstand sturen"
+
+msgid "Sunucu koruyucu eylem yapabilsin"
+msgstr "Server mag beschermende acties uitvoeren"
+
+msgid "Açıkken sunucu yöneticisi bu makinede süreci sonlandırabilir, USB cihazını engelleyebilir ve dosyayı karantinaya alabilir. İzin veren eylemler (cihaza izin, izin listesi) yalnız kargu.conf'ta 'uzak_eylem = hepsi' ile açılır."
+msgstr "Indien aan kan de serverbeheerder op deze computer processen beëindigen, USB-apparaten blokkeren en bestanden in quarantaine plaatsen. Acties die toestemming geven (apparaat, toegestane lijst) werken alleen met 'uzak_eylem = hepsi' in kargu.conf."
+
+msgid "YAPAY ZEKÂ"
+msgstr "KUNSTMATIGE INTELLIGENTIE"
+
+msgid "SİSTEM SERTLİĞİ"
+msgstr "SYSTEEMBEVEILIGING"
+
+msgid "önerilen çekirdek ayarı uygun"
+msgstr "aanbevolen kernelinstellingen in orde"
+
+msgid "Sertleştir"
+msgstr "Versterken"
+
+msgid "SON ÖNEMLİ OLAYLAR"
+msgstr "LAATSTE BELANGRIJKE GEBEURTENISSEN"
+
+msgid "Yüksek ya da kritik önemde olay yok."
+msgstr "Geen gebeurtenissen met hoog of kritiek niveau."
+
+msgid "Ara: süreç, dosya, IP…"
+msgstr "Zoeken: proces, bestand, IP…"
+
+msgid "Önemli"
+msgstr "Belangrijk"
+
+msgid "Bu süzgeçte olay yok."
+msgstr "Geen gebeurtenissen voor dit filter."
+
+msgid "← Liste"
+msgstr "← Lijst"
+
+msgid "NE OLDU?"
+msgstr "WAT IS ER GEBEURD?"
+
+msgid "NEDEN ÖNEMLİ?"
+msgstr "WAAROM IS HET BELANGRIJK?"
+
+msgid "NE YAPABİLİRSİNİZ?"
+msgstr "WAT KUNT U DOEN?"
+
+msgid "Eylemler için yönetici ('{}') grubunda olmanız gerekir."
+msgstr "Voor acties moet u in de beheerdersgroep ('{}') zitten."
+
+msgid "YZ'ye yeniden sor"
+msgstr "Opnieuw aan AI vragen"
+
+msgid "YZ'ye sor"
+msgstr "Aan AI vragen"
+
+msgid "TEKNİK AYRINTI"
+msgstr "TECHNISCHE DETAILS"
+
+msgid "Açık portlar ve bağlantılar"
+msgstr "Open poorten en verbindingen"
+
+msgid "Bağlantılar"
+msgstr "Verbindingen"
+
+msgid "Ara: port, süreç…"
+msgstr "Zoeken: poort, proces…"
+
+msgid "YEREL"
+msgstr "LOKAAL"
+
+msgid "UZAK"
+msgstr "EXTERN"
+
+msgid "SÜREÇ"
+msgstr "PROCES"
+
+msgid "KULLANICI"
+msgstr "GEBRUIKER"
+
+msgid "USB cihazları"
+msgstr "USB-apparaten"
+
+msgid "Politika: izin listesinde olmayan yeni cihazlar engellenir."
+msgstr "Beleid: nieuwe apparaten die niet op de toegestane lijst staan, worden geblokkeerd."
+
+msgid "Politika: yeni cihazlar için uyarılır, engellenmez. Ayarlar'dan değiştirebilirsiniz."
+msgstr "Beleid: voor nieuwe apparaten komt een waarschuwing, geen blokkade. Te wijzigen in Instellingen."
+
+msgid "Takılı USB cihazı yok."
+msgstr "Geen USB-apparaten aangesloten."
+
+msgid "Engelli"
+msgstr "Geblokkeerd"
+
+msgid "Güvenilir"
+msgstr "Vertrouwd"
+
+msgid "Tanınmıyor"
+msgstr "Onbekend"
+
+msgid "{} · veri yolu {} · {}"
+msgstr "{} · bus {} · {}"
+
+msgid "Güven"
+msgstr "Vertrouwen"
+
+msgid "Etkinleştir"
+msgstr "Inschakelen"
+
+msgid "İzin listesi"
+msgstr "Toegestane lijst"
+
+msgid "Buradaki cihaz, süreç, port ve dosyalar için uyarı verilmez; engelle politikasında izin verilir."
+msgstr "Voor de apparaten, processen, poorten en bestanden hier komen geen waarschuwingen; het blokkeerbeleid laat ze door."
+
+msgid "vid:pid:seri  (ör. 046d:c52b:*)"
+msgstr "vid:pid:serie  (bijv. 046d:c52b:*)"
+
+msgid "sha256 özeti (64 karakter)"
+msgstr "sha256-controlesom (64 tekens)"
+
+msgid "Karantinadaki dosyalar çalıştırılamaz ve okunamaz. Geri yüklenen dosyanın çalıştırma izni kaldırılır."
+msgstr "Bestanden in quarantaine kunnen niet worden uitgevoerd of gelezen. Een teruggezet bestand verliest zijn uitvoerrecht."
+
+msgid "Karantina boş."
+msgstr "De quarantaine is leeg."
+
+msgid "Geri yükle"
+msgstr "Terugzetten"
+
+msgid "Kalıcı sil"
+msgstr "Definitief verwijderen"
+
+msgid "Ayarları değiştirmek için yönetici ('{}') grubunda olmanız gerekir."
+msgstr "Om instellingen te wijzigen moet u in de beheerdersgroep ('{}') zitten."
+
+msgid "KORUMA POLİTİKASI"
+msgstr "BESCHERMINGSBELEID"
+
+msgid "Tanınmayan USB cihazlarını engelle"
+msgstr "Onbekende USB-apparaten blokkeren"
+
+msgid "Açıkken izin listesinde olmayan yeni cihaz (klavye taklidi yapan BadUSB dahil) yetkisiz kalır; Cihazlar sayfasından etkinleştirebilirsiniz."
+msgstr "Indien aan blijft een nieuw apparaat dat niet op de toegestane lijst staat (ook BadUSB dat zich als toetsenbord voordoet) geblokkeerd; u kunt het inschakelen op de pagina Apparaten."
+
+msgid "Geçici dizinlerden çalıştırmayı engelle"
+msgstr "Uitvoeren vanuit tijdelijke mappen blokkeren"
+
+msgid "/tmp, /dev/shm ve İndirilenler'deki programlar ile ters kabuk / curl|sh içeren betikler çalıştırılamaz. Güvendiğiniz dosyaya izin listesinden izin verin."
+msgstr "Programma's in /tmp, /dev/shm en Downloads en scripts met een reverse shell / curl|sh kunnen niet worden uitgevoerd. Sta vertrouwde bestanden toe via de toegestane lijst."
+
+msgid "Olayları yerel YZ ile açıkla (Ollama)"
+msgstr "Gebeurtenissen uitleggen met lokale AI (Ollama)"
+
+msgid "Model"
+msgstr "Model"
+
+msgid "YZ yanıt vermezse ya da süre dolarsa kural motoru kesintisiz çalışır. Telemetri bu makineden çıkmaz."
+msgstr "Als de AI niet of te laat antwoordt, werkt de regelmotor zonder onderbreking door. Telemetrie verlaat deze computer niet."
+
+msgid "{} / {} ayar uygun"
+msgstr "{} / {} instellingen in orde"
+
+msgid "Önerilen profili uygula"
+msgstr "Aanbevolen profiel toepassen"
+
+msgid "GÖRÜNÜM"
+msgstr "WEERGAVE"
+
+msgid "Koyu mod (tüm masaüstü)"
+msgstr "Donkere modus (hele bureaublad)"
+
+msgid "Koruma kalkanı · saldırı tespit sistemi (HIDS)"
+msgstr "Beschermend schild · inbraakdetectiesysteem (HIDS)"
+
+msgid "SÜRÜM"
+msgstr "VERSIE"
+
+msgid "Panel"
+msgstr "Paneel"
+
+msgid "Servis (kargud)"
+msgstr "Dienst (kargud)"
+
+msgid "bağlantı yok"
+msgstr "geen verbinding"
+
+msgid "Çalışma kipi"
+msgstr "Werkmodus"
+
+msgid "Yapay zekâ"
+msgstr "Kunstmatige intelligentie"
+
+msgid "açık · {}"
+msgstr "aan · {}"
+
+msgid "kapalı (kural motoru)"
+msgstr "uit (regelmotor)"
+
+msgid "NE YAPAR"
+msgstr "WAT HET DOET"
+
+msgid "Kargu bu bilgisayarı sürekli izler ve şüpheli davranışları anında bildirir:"
+msgstr "Kargu bewaakt deze computer voortdurend en meldt verdacht gedrag meteen:"
+
+msgid "Geçici dizinlerden çalıştırılan programlar, curl | sh ve ters kabuk girişimleri"
+msgstr "Programma's uit tijdelijke mappen, pogingen met curl | sh en reverse shells"
+
+msgid "ptrace ile süreç enjeksiyonu, LD_PRELOAD ve çekirdek modülü yükleme"
+msgstr "Procesinjectie met ptrace, LD_PRELOAD en het laden van kernelmodules"
+
+msgid "Yeni dinleyen portlar, yeni dış bağlantılar ve ani trafik sıçramaları"
+msgstr "Nieuwe luisterende poorten, nieuwe verbindingen naar buiten en plotselinge pieken in verkeer"
+
+msgid "Takılan USB cihazları (BadUSB dahil) ve izin listesi"
+msgstr "Aangesloten USB-apparaten (ook BadUSB) en de toegestane lijst"
+
+msgid "Çekirdek güvenlik (sysctl) ayarlarındaki zayıflıklar"
+msgstr "Zwakke plekken in de beveiligingsinstellingen van de kernel (sysctl)"
+
+msgid "Her olay önem derecesiyle birlikte Türkçe açıklanır ve önerilen adımlar (süreci sonlandır, karantinaya al, izin ver) tek tıkla uygulanabilir."
+msgstr "Elke gebeurtenis wordt duidelijk uitgelegd met het niveau erbij, en de voorgestelde stappen (proces beëindigen, quarantaine, toestaan) voert u met één tik uit."
+
+msgid "GİZLİLİK"
+msgstr "PRIVACY"
+
+msgid "Olaylar bu makinede tutulur ve okulun Uzak Yönetim sunucusuna da gönderilir."
+msgstr "Gebeurtenissen blijven op deze computer en gaan ook naar de server van Beheer op afstand van de school."
+
+msgid "Olaylar yalnızca bu makinede tutulur; hiçbir veri dışarı gönderilmez."
+msgstr "Gebeurtenissen blijven alleen op deze computer; er gaan geen gegevens naar buiten."
+
+msgid "Yapay zekâ açıklamaları yerel Ollama ile üretilir; YZ yoksa kural motoru kesintisiz çalışır."
+msgstr "AI-uitleg komt van lokale Ollama; zonder AI werkt de regelmotor zonder onderbreking door."
+
+msgid "BELGELER VE LİSANS"
+msgstr "DOCUMENTEN EN LICENTIE"
+
+msgid "Geliştiren: Anadolu Panteri · anadolupanteri.org.tr"
+msgstr "Ontwikkeld door: Anadolu Panteri · anadolupanteri.org.tr"
+
+msgid "Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri altında dağıtılır."
+msgstr "Vrije software, uitgebracht onder de GNU GPL 3.0 of later."
+
+msgid "Kullanım kılavuzunu aç"
+msgstr "Gebruikershandleiding openen"
+
+msgid "Kargu'ya erişim izni yok"
+msgstr "Geen toegang tot Kargu"
+
+msgid "Kargu servisine ulaşılamıyor"
+msgstr "Kargu-dienst niet bereikbaar"
+
+msgid "Cihazı etkinleştir"
+msgstr "Apparaat inschakelen"
+
+msgid "Önerilen sertliği uygula"
+msgstr "Aanbevolen versterking toepassen"
+
+msgid "tür: {}\nözne: {}\nişaretler: {}\n\n{}"
+msgstr "soort: {}\nonderwerp: {}\ntekenen: {}\n\n{}"
+
+msgid "YZ açıklaması ({}, {} ms)"
+msgstr "AI-uitleg ({}, {} ms)"
+
+msgid "Kural motoru"
+msgstr "Regelmotor"
+
+msgid "Son 24 saatte {} kritik olay"
+msgstr "{} kritieke gebeurtenissen in de laatste 24 uur"
+
+msgid "Son 24 saatte {} önemli olay"
+msgstr "{} belangrijke gebeurtenissen in de laatste 24 uur"
+
+msgid "Bilgisayarınız korunuyor"
+msgstr "Uw computer is beschermd"
+
+msgid "{} gün {} saat"
+msgstr "{} d {} u"
+
+msgid "{} saat {} dk"
+msgstr "{} u {} min"
+
+msgid "Kargu {} · {} çalışıyor · USB: {} · çalıştırma: {}"
+msgstr "Kargu {} · actief sinds {} · USB: {} · uitvoering: {}"
+
+msgid "Uzak Yönetim'e bağlı"
+msgstr "verbonden met Beheer op afstand"
+
+msgid "bağımsız (yalnız bu makine)"
+msgstr "zelfstandig (alleen deze computer)"
+
+msgid "Kapalı: Kargu yalnız bu makinede çalışır, hiçbir olay makineden çıkmaz."
+msgstr "Uit: Kargu werkt alleen op deze computer, geen gebeurtenis gaat naar buiten."
+
+msgid "Olaylar bu makinenin kayıtlı olduğu Uzak Yönetim sunucusuna iletiliyor."
+msgstr "Gebeurtenissen gaan naar de server van Beheer op afstand waar deze computer is geregistreerd."
+
+msgid "Açık ama iletilmiyor: makine Uzak Yönetim'e kayıtlı ve uzakyonetim-ajan servisi çalışıyor olmalı."
+msgstr "Aan, maar er wordt niets verstuurd: de computer moet bij Beheer op afstand zijn geregistreerd en de dienst uzakyonetim-ajan moet draaien."
+
+msgid "Şu an yanıt vermiyor ({}); kural motoru çalışıyor."
+msgstr "Antwoordt nu niet ({}); de regelmotor werkt."
+
+msgid "{} olay açıklandı."
+msgstr "{} gebeurtenissen uitgelegd."
+
+msgid "Hazır; önemli olaylar Türkçe açıklanacak."
+msgstr "Klaar; belangrijke gebeurtenissen worden uitgelegd."
+
+msgid "Olaylar yalnız kural motoruyla değerlendiriliyor."
+msgstr "Gebeurtenissen worden alleen door de regelmotor beoordeeld."
+
+msgid "Hem klavye hem depolama gibi davranıyor: BadUSB olabilir."
+msgstr "Gedraagt zich als toetsenbord en als opslag: het kan BadUSB zijn."
+
+msgid "Ağ adaptörü: trafik bu cihaz üzerinden çıkabilir."
+msgstr "Netwerkadapter: verkeer kan via dit apparaat naar buiten gaan."
+
+msgid "Klavye/fare sınıfı: tanımıyorsanız tuş enjekte edebilir."
+msgstr "Klasse toetsenbord/muis: als u het niet kent, kan het toetsaanslagen invoeren."
+
+msgid "Geçersiz hedef: {}"
+msgstr "Ongeldig doel: {}"
+
+msgid "USB {} portunda artık cihaz yok."
+msgstr "Er zit geen apparaat meer op USB-poort {}."
+
+msgid "USB {} portunda artık başka bir cihaz var: {} ({}). Olaydaki cihaz değil; işlem reddedilecek."
+msgstr "Op USB-poort {} zit nu een ander apparaat: {} ({}). Het is niet het apparaat uit de gebeurtenis; de actie wordt geweigerd."
+
+msgid "PID {} artık çalışmıyor."
+msgstr "PID {} draait niet meer."
+
+msgid "PID {} artık başka bir sürece ait ({}); olaydaki süreç sona ermiş. İşlem reddedilecek."
+msgstr "PID {} hoort nu bij een ander proces ({}); het proces uit de gebeurtenis is gestopt. De actie wordt geweigerd."
+
+msgid "{} (PID {}, kullanıcı {}) sonlandırılacak. Kaydedilmemiş işi varsa kaybolur; açtığı portlar ve bağlantılar kapanır."
+msgstr "{} (PID {}, gebruiker {}) wordt beëindigd. Niet-opgeslagen werk gaat verloren; de poorten en verbindingen worden gesloten."
+
+msgid "Süreç sonlandırılsın mı?"
+msgstr "Proces beëindigen?"
+
+msgid "Dosya karantinaya alınsın mı?"
+msgstr "Bestand in quarantaine plaatsen?"
+
+msgid "{}\n\nDosya taşınır ve çalıştırılamaz hale gelir. Karantina sayfasından geri yükleyebilirsiniz."
+msgstr "{}\n\nHet bestand wordt verplaatst en kan niet meer worden uitgevoerd. U kunt het terugzetten vanaf de pagina Quarantaine."
+
+msgid "Cihaz devre dışı bırakılsın mı?"
+msgstr "Apparaat uitschakelen?"
+
+msgid "hemen çalışmayı bırakır."
+msgstr "werkt meteen niet meer."
+
+msgid "Cihaz etkinleştirilsin mi?"
+msgstr "Apparaat inschakelen?"
+
+msgid "etkinleştirilecek. Klavye/fare gibi davranan tanımadığınız bir cihaz tuş vuruşu gönderebilir."
+msgstr "wordt ingeschakeld. Een onbekend apparaat dat zich als toetsenbord/muis gedraagt, kan toetsaanslagen versturen."
+
+msgid "Emin misiniz?"
+msgstr "Weet u het zeker?"
+
+msgid "USB {} hemen çalışmayı bırakır. Klavyeniz ya da farenizse bu cihazla geri alamazsınız."
+msgstr "USB {} werkt meteen niet meer. Is het uw toetsenbord of muis, dan kunt u dit er niet mee terugdraaien."
+
+msgid "İzin kaldırılsın mı?"
+msgstr "Toestemming intrekken?"
+
+msgid "{} {}\n\nBundan sonra bu öğe için yeniden uyarı verilir."
+msgstr "{} {}\n\nVanaf nu komen er weer waarschuwingen voor dit item."
+
+msgid "Dosya geri yüklensin mi?"
+msgstr "Bestand terugzetten?"
+
+msgid "{}\n\nYalnız güvendiğiniz dosyaları geri yükleyin; çalıştırma izni kaldırılmış olarak döner."
+msgstr "{}\n\nZet alleen vertrouwde bestanden terug; het komt terug zonder uitvoerrecht."
+
+msgid "Kalıcı olarak silinsin mi?"
+msgstr "Definitief verwijderen?"
+
+msgid "{}\n\nBu işlem geri alınamaz."
+msgstr "{}\n\nDit kan niet ongedaan worden gemaakt."
+
+msgid "Tanınmayan USB cihazları engellenecek."
+msgstr "Onbekende USB-apparaten worden geblokkeerd."
+
+msgid "Yeni USB cihazları için yalnız uyarılacak."
+msgstr "Voor nieuwe USB-apparaten komt alleen een waarschuwing."
+
+msgid "Geçici dizinlerden ve tehlikeli betiklerin çalıştırılması engellenecek."
+msgstr "Uitvoeren vanuit tijdelijke mappen en van gevaarlijke scripts wordt geblokkeerd."
+
+msgid "Çalıştırmalar için yalnız uyarılacak."
+msgstr "Voor uitvoeren komt alleen een waarschuwing."
+
+msgid "Önemli olaylar yerel YZ ile açıklanacak."
+msgstr "Belangrijke gebeurtenissen worden met lokale AI uitgelegd."
+
+msgid "YZ kapatılacak; yalnız kural motoru çalışacak."
+msgstr "De AI wordt uitgeschakeld; alleen de regelmotor werkt."
+
+msgid "Olaylar (süreç, dosya ve cihaz adları dahil) bu makinenin kayıtlı olduğu Uzak Yönetim sunucusuna gönderilecek ve orada saklanacak."
+msgstr "Gebeurtenissen (met namen van processen, bestanden en apparaten) worden naar de server van Beheer op afstand gestuurd waar deze computer is geregistreerd en daar bewaard."
+
+msgid "Kargu bağımsız çalışacak; olaylar artık sunucuya gönderilmeyecek."
+msgstr "Kargu werkt zelfstandig; gebeurtenissen gaan niet meer naar de server."
+
+msgid "Sunucu yöneticisi bu makinede süreci sonlandırabilecek, cihaz engelleyebilecek ve karantinaya alabilecek."
+msgstr "De serverbeheerder kan op deze computer processen beëindigen, apparaten blokkeren en bestanden in quarantaine plaatsen."
+
+msgid "Sunucu yalnız izleyebilecek; eylem isteyemeyecek."
+msgstr "De server kan alleen meekijken en geen acties vragen."
+
+msgid "Ayar değişecek."
+msgstr "De instelling wordt gewijzigd."
+
+msgid "Ayar değiştirilsin mi?"
+msgstr "Instelling wijzigen?"
+
+msgid "{}\n\nKargu birkaç saniyeliğine yeniden başlar."
+msgstr "{}\n\nKargu start opnieuw; dat duurt enkele seconden."
+
+msgid "Önerilen sertlik uygulansın mı?"
+msgstr "Aanbevolen versterking toepassen?"
+
+msgid "Çekirdek güvenlik ayarları (sysctl) şimdi değişir ve /etc/sysctl.d/99-kargu.conf ile kalıcı olur. Chromium/Firefox kum havuzunu bozan ayarlar profilde yoktur."
+msgstr "De beveiligingsinstellingen van de kernel (sysctl) wijzigen nu en blijven behouden via /etc/sysctl.d/99-kargu.conf. Instellingen die de sandbox van Chromium/Firefox breken, zitten niet in het profiel."
+
+msgid "Kılavuz açılamadı ({}): {}"
+msgstr "Kan de handleiding niet openen ({}): {}"
+
+msgid "KRİTİK"
+msgstr "KRITIEK"
+
+msgid "YÜKSEK"
+msgstr "HOOG"
+
+msgid "DÜŞÜK"
+msgstr "LAAG"
+
+msgid "BİLGİ"
+msgstr "INFO"
+
+msgid "Koruma Kalkanı"
+msgstr "Beschermend schild"
+
+msgid "Tehditler, ağ, cihazlar ve yapay zekâ açıklamaları"
+msgstr "Dreigingen, netwerk, apparaten en AI-uitleg"
+
+msgid "7z bulunamadı — `sudo apt install p7zip-full` komutuyla kurabilirsiniz"
+msgstr "7z niet gevonden — installeer het met `sudo apt install p7zip-full`"
+
+msgid "KARATECİ"
+msgstr "KARATEKA"
+
+msgid "TEKVANDOCU"
+msgstr "TAEKWONDOKA"
+
+msgid "MAVİ KARATECİ"
+msgstr "BLAUWE KARATEKA"
+
+msgid "MAVİ TEKVANDOCU"
+msgstr "BLAUWE TAEKWONDOKA"
+
+msgid "KARAKTERİNİ SEÇ"
+msgstr "KIES JE PERSONAGE"
+
+msgid "GERİ"
+msgstr "TERUG"
+
+msgid "RAKİPTE"
+msgstr "BEZET"
+
+msgid "saniye"
+msgstr "seconden"
+
+msgid "kilitli"
+msgstr "vergrendeld"
+
+msgid "{}'{}"
+msgstr "{0}"
+
+msgid "{} br²"
+msgstr "{} e²"
+
+msgid "{},5 br²"
+msgstr "{},5 e²"
+
+msgid "{} {} sn"
+msgstr "{} {} s"
+
+msgid "uyar"
+msgstr "waarschuwen"
+
+msgid "engelle"
+msgstr "blokkeren"

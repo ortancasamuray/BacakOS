@@ -1,0 +1,7005 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: ar\n"
+
+msgid "Oturum Yöneticisi"
+msgstr "مدير الجلسات"
+
+msgid "Kullanıcı"
+msgstr "المستخدم"
+
+msgid "Parola"
+msgstr "كلمة المرور"
+
+msgid "Oturum"
+msgstr "الجلسة"
+
+msgid "Giriş yap"
+msgstr "تسجيل الدخول"
+
+msgid "kullanıcı adı"
+msgstr "اسم المستخدم"
+
+msgid "Gönder"
+msgstr "إرسال"
+
+msgid "İptal"
+msgstr "إلغاء"
+
+msgid "Kapat"
+msgstr "إغلاق"
+
+msgid "Yeniden başlat"
+msgstr "إعادة التشغيل"
+
+msgid "Uyku"
+msgstr "سكون"
+
+msgid "Hazırda beklet"
+msgstr "إسبات"
+
+msgid "Görüntü yöneticisine bağlanılıyor…"
+msgstr "جارٍ الاتصال بمدير العرض…"
+
+msgid "Oturum başlatılıyor…"
+msgstr "جارٍ بدء الجلسة…"
+
+msgid "Kimlik doğrulanıyor…"
+msgstr "جارٍ التحقق من الهوية…"
+
+msgid "Ekran klavyesi açık"
+msgstr "لوحة المفاتيح على الشاشة مفعّلة"
+
+msgid "Boşluk"
+msgstr "مسافة"
+
+msgid "Sil"
+msgstr "حذف"
+
+msgid "Bir kullanıcı seçin."
+msgstr "اختر مستخدمًا."
+
+msgid "Kimlik doğrulama başarısız."
+msgstr "فشل تسجيل الدخول."
+
+msgid "Parolanızın süresi dolmuş."
+msgstr "انتهت صلاحية كلمة مرورك."
+
+msgid "Parola değiştirilemedi; yeniden giriş yapıp tekrar deneyin."
+msgstr "تعذّر تغيير كلمة المرور؛ سجّل الدخول من جديد ثم حاول مرة أخرى."
+
+msgid "Bu hesap şu anda kullanılamıyor."
+msgstr "لا يمكن استخدام هذا الحساب حاليًا."
+
+msgid "Öğrenci Modu"
+msgstr "وضع الطالب"
+
+msgid "PIN ile Giriş"
+msgstr "الدخول برمز PIN"
+
+msgid "QR ile Giriş"
+msgstr "الدخول برمز QR"
+
+msgid "ya da parolayla:"
+msgstr "أو بكلمة المرور:"
+
+msgid "Öğretmen"
+msgstr "معلّم"
+
+msgid "Öğrenci"
+msgstr "طالب"
+
+msgid "‹ Geri"
+msgstr "‹ رجوع"
+
+msgid "Parolayla giriş (PIN belirlemek için)"
+msgstr "الدخول بكلمة المرور (لتعيين رمز PIN)"
+
+msgid "Bu hesap Bacak Onay'a kayıtlı değil. PIN ile girin ya da oturumda Denetim Merkezi → Bacak Onay ile telefonu kaydedin."
+msgstr "هذا الحساب غير مسجَّل في Bacak Onay. ادخل برمز PIN، أو سجّل الهاتف من داخل الجلسة عبر مركز التحكم → Bacak Onay."
+
+msgid "Giriş PIN'inizi girin"
+msgstr "أدخل رمز PIN للدخول"
+
+msgid "Telefondaki Bacak Onay'da \"QR ile giriş\" ile okutun ya da kodu girin"
+msgstr "امسح الرمز بخيار \"الدخول برمز QR\" في Bacak Onay على الهاتف، أو أدخل الرمز"
+
+msgid "QR'ın süresi doldu — yenilemek için dokunun"
+msgstr "انتهت صلاحية رمز QR — المس للتجديد"
+
+msgid "Şu anki parolanız (yöneticinin verdiği ilk parola)"
+msgstr "كلمة مرورك الحالية (الأولى التي أعطاها المدير)"
+
+msgid "Yeni parola"
+msgstr "كلمة مرور جديدة"
+
+msgid "Yeni parolayı tekrar girin"
+msgstr "أدخل كلمة المرور الجديدة مرة أخرى"
+
+msgid "İlk girişiniz: yöneticinin verdiği parolayı kendi parolanızla değiştirin."
+msgstr "أول دخول لك: استبدل كلمة مرور المدير بكلمة مرورك."
+
+msgid "Parolanızın süresi doldu; yeni bir parola belirleyin."
+msgstr "انتهت صلاحية كلمة مرورك؛ عيّن كلمة جديدة."
+
+msgid "Parolalar eşleşmiyor."
+msgstr "كلمتا المرور غير متطابقتين."
+
+msgid "Yeni parola eskisiyle aynı olamaz."
+msgstr "لا يمكن أن تكون كلمة المرور الجديدة مثل القديمة."
+
+msgid "Parola girilmedi."
+msgstr "لم تُدخَل كلمة مرور."
+
+msgid "Bu uzunlukta parola kabul edilmiyor."
+msgstr "لا تُقبل كلمة مرور بهذا الطول."
+
+msgid "Bu parola daha önce kullanılmış; başka bir parola seçin."
+msgstr "استُخدمت كلمة المرور هذه من قبل؛ اختر غيرها."
+
+msgid "Parola değiştirilemedi."
+msgstr "تعذّر تغيير كلمة المرور."
+
+msgid "Çok fazla yanlış deneme. {} sn bekleyin."
+msgstr "محاولات خاطئة كثيرة. انتظر {} ث."
+
+msgid "Bu hesap için giriş PIN'i yok. Parolayla girip Masaüstü Ayarları → \"Giriş PIN'i Belirle\" ile belirleyin."
+msgstr "لا يوجد رمز PIN لهذا الحساب. ادخل بكلمة المرور وعيّنه من إعدادات سطح المكتب → \"تعيين رمز PIN للدخول\"."
+
+msgid "PIN en az {} haneli olmalı. Parolayla girip Masaüstü Ayarları → \"Giriş PIN'ini Değiştir\" ile yenileyin."
+msgstr "يجب أن يتكوّن رمز PIN من {} أرقام على الأقل. ادخل بكلمة المرور وجدّده من إعدادات سطح المكتب → \"تغيير رمز PIN للدخول\"."
+
+msgid "Yanlış PIN. {} sn bekleyin."
+msgstr "رمز PIN خاطئ. انتظر {} ث."
+
+msgid "Yanlış PIN."
+msgstr "رمز PIN خاطئ."
+
+msgid "{} Kurulum"
+msgstr "تثبيت {}"
+
+msgid "sürüm 0.1.0"
+msgstr "الإصدار 0.1.0"
+
+msgid "‹  Geri"
+msgstr "‹  رجوع"
+
+msgid "İleri  ›"
+msgstr "التالي  ›"
+
+msgid "Dil ve Klavye"
+msgstr "اللغة ولوحة المفاتيح"
+
+msgid "Kurulum ve kurulacak sistem bu ayarları kullanacak. Klavye düzeni dile göre önerilir; isterseniz değiştirin."
+msgstr "سيستخدم برنامج التثبيت والنظام المثبَّت هذه الإعدادات. يُقترح تخطيط لوحة المفاتيح حسب اللغة؛ ويمكنك تغييره."
+
+msgid "Sistem dili"
+msgstr "لغة النظام"
+
+msgid "Klavye düzeni"
+msgstr "تخطيط لوحة المفاتيح"
+
+msgid "Saat Dilimi"
+msgstr "المنطقة الزمنية"
+
+msgid "Sistem saati bu dilime göre ayarlanacak. Listeyi parmağınızla kaydırın ya da arayın."
+msgstr "ستتبع ساعة النظام هذه المنطقة. مرّر القائمة بإصبعك أو ابحث."
+
+msgid "Ara — örn. Istanbul"
+msgstr "بحث — مثال: Istanbul"
+
+msgid "Temizle"
+msgstr "مسح"
+
+msgid "Seçili: {}"
+msgstr "المحدد: {}"
+
+msgid "Boyut"
+msgstr "الحجم"
+
+msgid "Ekle"
+msgstr "إضافة"
+
+msgid "Disk Bölümleme"
+msgstr "تقسيم القرص"
+
+msgid "Var olan bölümlere görev atayın. Yalnızca biçimlendirmeyi açtığınız bölümler silinir."
+msgstr "حدّد وظائف الأقسام الموجودة. لا تُمحى إلا الأقسام التي تختار تهيئتها."
+
+msgid "Otomatik kurulum seçili diski tamamen siler ve GPT + ESP + ext4 kök düzeni oluşturur."
+msgstr "يمحو التثبيت التلقائي القرص المحدد كاملًا وينشئ GPT + ESP + جذر ext4."
+
+msgid "{} — kurulum ortamı, kullanılamaz"
+msgstr "{} — وسيط التثبيت، لا يمكن استخدامه"
+
+msgid " — çıkarılabilir"
+msgstr " — قابل للإزالة"
+
+msgid "Seçili diskte bölüm yok. Bir disk seçin."
+msgstr "لا توجد أقسام على القرص المحدد. اختر قرصًا."
+
+msgid "Biçimlendir"
+msgstr "تهيئة"
+
+msgid "Boş alanlar — yeni bölüm oluşturun"
+msgstr "مساحات فارغة — إنشاء أقسام جديدة"
+
+msgid "Planlanan yeni bölümler"
+msgstr "الأقسام الجديدة المخطط لها"
+
+msgid "Kaldır"
+msgstr "إزالة"
+
+msgid "Elle bölümleme (ileri düzey)"
+msgstr "تقسيم يدوي (متقدم)"
+
+msgid "Kullanıcı ve Sistem"
+msgstr "المستخدم والنظام"
+
+msgid "Yönetici yetkisi (sudo) bu kullanıcıya verilecek. Alana dokununca ekran klavyesi açılır."
+msgstr "سيحصل هذا المستخدم على صلاحيات المدير (sudo). تُفتح لوحة المفاتيح على الشاشة عند لمس الحقل."
+
+msgid "Kullanıcı adı"
+msgstr "اسم المستخدم"
+
+msgid "Bilgisayar adı"
+msgstr "اسم الحاسوب"
+
+msgid "Çok zayıf"
+msgstr "ضعيفة جدًا"
+
+msgid "Zayıf"
+msgstr "ضعيفة"
+
+msgid "İyi"
+msgstr "جيدة"
+
+msgid "Güçlü"
+msgstr "قوية"
+
+msgid "Parola (tekrar)"
+msgstr "كلمة المرور (مرة أخرى)"
+
+msgid "Parolalar eşleşiyor"
+msgstr "كلمتا المرور متطابقتان"
+
+msgid "Parolalar eşleşmiyor"
+msgstr "كلمتا المرور غير متطابقتين"
+
+msgid "Giriş PIN'i (6–8 rakam)"
+msgstr "رمز PIN للدخول (6–8 أرقام)"
+
+msgid "Giriş ekranında Öğretmen → PIN ile Giriş"
+msgstr "في شاشة الدخول: معلّم → الدخول برمز PIN"
+
+msgid "PIN (tekrar)"
+msgstr "رمز PIN (مرة أخرى)"
+
+msgid "PIN'ler eşleşiyor"
+msgstr "رمزا PIN متطابقان"
+
+msgid "PIN'ler eşleşmiyor"
+msgstr "رمزا PIN غير متطابقين"
+
+msgid "root parolası kullanıcı parolasıyla aynı olsun"
+msgstr "اجعل كلمة مرور root مثل كلمة مرور المستخدم"
+
+msgid "Kurulum Tamamlandı"
+msgstr "اكتمل التثبيت"
+
+msgid "Kurulum Başarısız"
+msgstr "فشل التثبيت"
+
+msgid "Kuruluyor…"
+msgstr "جارٍ التثبيت…"
+
+msgid "Özet"
+msgstr "ملخص"
+
+msgid "Kurulum ortamını çıkarıp yeniden başlatabilirsiniz."
+msgstr "يمكنك إخراج وسيط التثبيت وإعادة التشغيل."
+
+msgid "Başlamadan önce seçimlerinizi gözden geçirin. Bu işlem geri alınamaz."
+msgstr "راجع اختياراتك قبل البدء. لا يمكن التراجع عن هذه العملية."
+
+msgid "İlk açılışta bir adım kaldı (Secure Boot)"
+msgstr "بقيت خطوة واحدة عند أول إقلاع (Secure Boot)"
+
+msgid "Dokunmatik sürücünün yüklenebilmesi için bu makinenin anahtarı onaylanmalı. Klavye gerekir.\n1. Yeniden başlatınca gelen mavi ekranda 10 saniye içinde bir tuşa basın.\n2. \"Enroll MOK\" → \"Continue\" → \"Yes\" seçin, yandaki kodu yazın, sonra \"Reboot\".\nEkran geçilirse kayıt sonradan istenebilir: sudo mokutil --import /var/lib/dkms/mok.pub"
+msgstr "لتحميل مشغّل اللمس يجب اعتماد مفتاح هذا الجهاز. يلزم وجود لوحة مفاتيح.\n1. بعد إعادة التشغيل اضغط أي مفتاح خلال 10 ثوانٍ في الشاشة الزرقاء.\n2. اختر \"Enroll MOK\" → \"Continue\" → \"Yes\"، ثم اكتب الرمز المجاور، ثم \"Reboot\".\nإذا فاتتك الشاشة يمكنك طلبها لاحقًا: sudo mokutil --import /var/lib/dkms/mok.pub"
+
+msgid "Kod"
+msgstr "الرمز"
+
+msgid "Kurulum yarıda kesilirse disk kullanılamaz durumda kalır."
+msgstr "إذا انقطع التثبيت يصبح القرص غير صالح للاستخدام."
+
+msgid "Yeniden Dene"
+msgstr "إعادة المحاولة"
+
+msgid "Kurulumu Başlat"
+msgstr "بدء التثبيت"
+
+msgid "Devam et"
+msgstr "متابعة"
+
+msgid "Evet, iptal et"
+msgstr "نعم، إلغاء"
+
+msgid "Yeniden Başlat"
+msgstr "إعادة التشغيل"
+
+msgid "Gizle"
+msgstr "إخفاء"
+
+msgid "Göster"
+msgstr "إظهار"
+
+msgid "Bölümleme"
+msgstr "التقسيم"
+
+msgid "Kurulum"
+msgstr "التثبيت"
+
+msgid "Dil: {}"
+msgstr "اللغة: {}"
+
+msgid "Klavye: {}"
+msgstr "لوحة المفاتيح: {}"
+
+msgid "Saat dilimi: {}"
+msgstr "المنطقة الزمنية: {}"
+
+msgid "Bilgisayar adı: {}"
+msgstr "اسم الحاسوب: {}"
+
+msgid "Kullanıcı: {}"
+msgstr "المستخدم: {}"
+
+msgid "Önyükleme: {}"
+msgstr "الإقلاع: {}"
+
+msgid "BIOS (eski)"
+msgstr "BIOS (قديم)"
+
+msgid "⚠ Yukarıda biçimlendirilecek olarak işaretlenen bölümlerdeki TÜM veriler silinecek."
+msgstr "⚠ ستُمحى جميع البيانات في الأقسام المحددة أعلاه للتهيئة."
+
+msgid "İptal ediliyor…"
+msgstr "جارٍ الإلغاء…"
+
+msgid "Kurulum başarısız: {}"
+msgstr "فشل التثبيت: {}"
+
+msgid "Boş alan — {}"
+msgstr "مساحة فارغة — {}"
+
+msgid "{} — {} (boş alanda #{})"
+msgstr "{} — {} (في المساحة الفارغة رقم {})"
+
+msgid "Hedef disk: {}"
+msgstr "القرص الهدف: {}"
+
+msgid "Düzen: otomatik (disk tamamen silinecek)"
+msgstr "التخطيط: تلقائي (يُمحى القرص كاملًا)"
+
+msgid "kalan alan"
+msgstr "المساحة المتبقية"
+
+msgid "Düzen: elle (yalnızca seçilen bölümler değişecek)"
+msgstr "التخطيط: يدوي (تتغير الأقسام المحددة فقط)"
+
+msgid "biçimlendirilecek → {}"
+msgstr "سيُهيَّأ → {}"
+
+msgid "korunacak"
+msgstr "سيُحفظ"
+
+msgid "silinecek"
+msgstr "سيُحذف"
+
+msgid "yeni bölüm → {}"
+msgstr "قسم جديد → {}"
+
+msgid "Kullanma"
+msgstr "عدم الاستخدام"
+
+msgid "Kök dizin (/)"
+msgstr "الجذر (/)"
+
+msgid "Takas"
+msgstr "التبديل"
+
+msgid "kurulum kullanıcı tarafından iptal edildi"
+msgstr "ألغى المستخدم التثبيت"
+
+msgid "`{}` başlatılamadı"
+msgstr "تعذّر تشغيل `{}`"
+
+msgid "alt sürecin çıktısı okunamadı"
+msgstr "تعذّرت قراءة خرج العملية الفرعية"
+
+msgid "alt süreç beklenemedi"
+msgstr "تعذّر انتظار العملية الفرعية"
+
+msgid "stderr thread paniği"
+msgstr "انهار خيط stderr"
+
+msgid "`{}` başarısız oldu ({}):\n{}"
+msgstr "فشل `{}` ({}):\n{}"
+
+msgid "`{}` başarısız oldu ({}): {}"
+msgstr "فشل `{}` ({}): {}"
+
+msgid "çıktı geçerli UTF-8 değil"
+msgstr "الخرج ليس UTF-8 صالحًا"
+
+msgid "`{}` girdisine yazılamadı"
+msgstr "تعذّرت الكتابة إلى دخل `{}`"
+
+msgid "biçimlendirilmemiş"
+msgstr "غير مهيّأ"
+
+msgid "lsblk çalıştırılamadı — util-linux kurulu mu?"
+msgstr "تعذّر تشغيل lsblk — هل util-linux مثبَّت؟"
+
+msgid "lsblk çıktısı ayrıştırılamadı"
+msgstr "تعذّر تحليل خرج lsblk"
+
+msgid "Bilinmeyen aygıt"
+msgstr "جهاز غير معروف"
+
+msgid "sfdisk çıktısı ayrıştırılamadı"
+msgstr "تعذّر تحليل خرج sfdisk"
+
+msgid "Disk bölümleniyor…"
+msgstr "جارٍ تقسيم القرص…"
+
+msgid "Dosya sistemleri oluşturuluyor…"
+msgstr "جارٍ إنشاء أنظمة الملفات…"
+
+msgid "Hedef bağlanıyor…"
+msgstr "جارٍ ربط الهدف…"
+
+msgid "Taban sistem kuruluyor…"
+msgstr "جارٍ تثبيت النظام الأساسي…"
+
+msgid "Sistem yapılandırılıyor…"
+msgstr "جارٍ ضبط النظام…"
+
+msgid "Çekirdek modülleri imzalanıyor…"
+msgstr "جارٍ توقيع وحدات النواة…"
+
+msgid "Kullanıcı oluşturuluyor…"
+msgstr "جارٍ إنشاء المستخدم…"
+
+msgid "Önyükleyici kuruluyor…"
+msgstr "جارٍ تثبيت محمّل الإقلاع…"
+
+msgid "Temizleniyor…"
+msgstr "جارٍ التنظيف…"
+
+msgid "aşama başarısız: {}"
+msgstr "فشلت الخطوة: {}"
+
+msgid "{} altında squashfs bulunamadı — canlı ortamdan mı çalıştırılıyor?"
+msgstr "لم يُعثر على squashfs في {} — هل يعمل البرنامج من النظام الحي؟"
+
+msgid "Arch tabanlı sistem: modül imzalama yok (Secure Boot kapalı olmalı)."
+msgstr "نظام مبني على Arch: لا تُوقَّع الوحدات (يجب إيقاف Secure Boot)."
+
+msgid "dkms yok: imzalanacak modül yok."
+msgstr "لا يوجد dkms: لا وحدات لتوقيعها."
+
+msgid "kalıptan gelen {} silindi"
+msgstr "حُذف {} من الصورة"
+
+msgid "dkms status okunamadı"
+msgstr "تعذّرت قراءة حالة dkms"
+
+msgid "Kurulu DKMS modülü yok."
+msgstr "لا توجد وحدات DKMS مثبَّتة."
+
+msgid "dkms yeni imzalama anahtarı üretmedi ({} yok)"
+msgstr "لم ينشئ dkms مفتاح توقيع جديدًا (‏{} غير موجود)"
+
+msgid "Modüller bu makineye özel anahtarla imzalandı."
+msgstr "وُقّعت الوحدات بمفتاح خاص بهذا الجهاز."
+
+msgid "Secure Boot: anahtar MOK kaydı için sıraya alındı."
+msgstr "Secure Boot: المفتاح في انتظار تسجيل MOK."
+
+msgid "UYARI: MOK kaydı istenemedi ({}). Kurulumdan sonra: sudo mokutil --import {}"
+msgstr "تحذير: تعذّر طلب تسجيل MOK ({}). بعد التثبيت: sudo mokutil --import {}"
+
+msgid "Elle bölümleme: bölüm tablosu korunuyor."
+msgstr "تقسيم يدوي: يُحفظ جدول الأقسام."
+
+msgid "{}: {} hazır"
+msgstr "{}: {} جاهز"
+
+msgid "kök bölüm planda yok"
+msgstr "لا يوجد قسم جذر في الخطة"
+
+msgid "Canlı ortam ayarları temizlendi."
+msgstr "نُظّفت إعدادات النظام الحي."
+
+msgid "canlı ortam kullanıcısı siliniyor: {}"
+msgstr "جارٍ حذف مستخدم النظام الحي: {}"
+
+msgid "pacman anahtarlığı oluşturuluyor…"
+msgstr "جارٍ إنشاء حلقة مفاتيح pacman…"
+
+msgid "{} okunamadı"
+msgstr "تعذّرت قراءة {}"
+
+msgid "{} yazılamadı"
+msgstr "تعذّرت كتابة {}"
+
+msgid "kalıpta çekirdek yok ({}/*/vmlinuz)"
+msgstr "لا توجد نواة في الصورة ({}/*/vmlinuz)"
+
+msgid "/etc/passwd okunamadı"
+msgstr "تعذّرت قراءة /etc/passwd"
+
+msgid "{} /etc/passwd içinde yok"
+msgstr "{} غير موجود في /etc/passwd"
+
+msgid "{} oluşturulamadı"
+msgstr "تعذّر إنشاء {}"
+
+msgid "{} için UUID okunamadı"
+msgstr "تعذّرت قراءة UUID لـ {}"
+
+msgid "{} okunamadı — tzdata kurulu mu?"
+msgstr "تعذّرت قراءة {} — هل tzdata مثبَّت؟"
+
+msgid "EFI Sistem Bölümü"
+msgstr "قسم نظام EFI"
+
+msgid "BIOS önyükleme bölümü"
+msgstr "قسم إقلاع BIOS"
+
+msgid "Takas alanı"
+msgstr "مساحة التبديل"
+
+msgid "biçimlendirilmez"
+msgstr "بلا تهيئة"
+
+msgid "{} kurulum için uygun değil (en az {} gerekli)"
+msgstr "{} غير مناسب للتثبيت (يلزم {} على الأقل)"
+
+msgid "BacakOS Kur"
+msgstr "تثبيت BacakOS"
+
+msgid "Sistem Yükleyici"
+msgstr "مثبّت النظام"
+
+msgid "BacakOS'u sabit diske kurar"
+msgstr "يثبّت BacakOS على القرص الصلب"
+
+msgid "Vazgeç"
+msgstr "إلغاء"
+
+msgid "Sürüm {}"
+msgstr "الإصدار {}"
+
+msgid "Telefonla iki adımlı giriş ayarı."
+msgstr "دخول بخطوتين باستخدام الهاتف."
+
+msgid "Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri."
+msgstr "برنامج حر: GNU GPL 3.0 أو أحدث."
+
+msgid "Hakkında"
+msgstr "حول"
+
+msgid "İki adımlı giriş: giriş ekranında paroladan sonra telefonunuzdaki Bacak Onay uygulamasının ürettiği 6 haneli kod da sorulur. Parolanız ele geçse bile telefonunuz olmadan oturum açılamaz."
+msgstr "الدخول بخطوتين: بعد كلمة المرور تطلب شاشة الدخول أيضًا رمزًا من 6 أرقام من تطبيق Bacak Onay على هاتفك. حتى إن سُرقت كلمة مرورك فلن يدخل أحد من دون هاتفك."
+
+msgid "Ayarı görmek ve değiştirmek için yönetici parolanızı girin:"
+msgstr "أدخل كلمة مرور المدير لعرض الإعداد وتغييره:"
+
+msgid "Devam"
+msgstr "متابعة"
+
+msgid "Telefonu eşle"
+msgstr "إقران الهاتف"
+
+msgid "1. Telefonda Bacak Onay'ı açın, + → QR tara ile soldaki kodu okutun."
+msgstr "1. افتح Bacak Onay على الهاتف وامسح الرمز على اليسار عبر + → مسح QR."
+
+msgid "2. Uygulamada beliren kodu yazın:"
+msgstr "2. اكتب الرمز الظاهر في التطبيق:"
+
+msgid "Onayla"
+msgstr "تأكيد"
+
+msgid "Denetleniyor…"
+msgstr "جارٍ التحقق…"
+
+msgid "İki adımlı giriş AÇIK"
+msgstr "الدخول بخطوتين مفعّل"
+
+msgid "Girişte paroladan sonra telefondaki kod sorulur. Yeni bir telefona geçtiyseniz yeniden eşleyin; eski telefondaki kayıt geçersiz olur."
+msgstr "بعد كلمة المرور يُطلب الرمز من الهاتف. إذا انتقلت إلى هاتف جديد فأقرنه من جديد؛ ويصبح السجل في الهاتف القديم غير صالح."
+
+msgid "Yeni telefonla yeniden eşle"
+msgstr "إقران هاتف جديد"
+
+msgid "İki adımlı girişi kapat"
+msgstr "إيقاف الدخول بخطوتين"
+
+msgid "İki adımlı giriş KAPALI"
+msgstr "الدخول بخطوتين متوقف"
+
+msgid "Açmak için telefona Bacak Onay uygulamasını kurun, uygulamada kasayı oluşturun (telefonda ekran kilidi olmalı) ve aşağıdaki düğmeye basın."
+msgstr "لتفعيله ثبّت تطبيق Bacak Onay على الهاتف، وأنشئ الخزنة في التطبيق (يجب أن يكون للهاتف قفل شاشة)، ثم اضغط الزر أدناه."
+
+msgid "Telefonu eşle ve aç"
+msgstr "إقران الهاتف والتفعيل"
+
+msgid "Başlatılamadı: {}"
+msgstr "تعذّر البدء: {}"
+
+msgid "QR hazırlanıyor…"
+msgstr "جارٍ تجهيز رمز QR…"
+
+msgid "QR oluşturulamadı (zaman aşımı). Yeniden deneyin."
+msgstr "تعذّر إنشاء رمز QR (انتهت المهلة). حاول مرة أخرى."
+
+msgid "Kod tutmadı ({}). Telefonun saati otomatik mi? Yeni kodu yazın."
+msgstr "الرمز غير مطابق ({}). هل وقت الهاتف تلقائي؟ اكتب الرمز الجديد."
+
+msgid "✓ Etkin. Bir sonraki girişte paroladan sonra Bacak Onay kodu sorulacak."
+msgstr "✓ مفعّل. في الدخول القادم سيُطلب رمز Bacak Onay بعد كلمة المرور."
+
+msgid "Vazgeçildi; hiçbir şey değişmedi."
+msgstr "أُلغي؛ لم يتغير شيء."
+
+msgid "3 hatalı deneme; hiçbir şey değişmedi. Yeniden deneyebilirsiniz."
+msgstr "3 محاولات خاطئة؛ لم يتغير شيء. يمكنك المحاولة من جديد."
+
+msgid "Bu hesapta iki adımlı giriş zaten açık."
+msgstr "الدخول بخطوتين مفعّل مسبقًا لهذا الحساب."
+
+msgid "QR oluşturulamadı."
+msgstr "تعذّر إنشاء رمز QR."
+
+msgid "Emin misiniz? Kapatmak için yeniden dokunun"
+msgstr "هل أنت متأكد؟ المس مرة أخرى للإيقاف"
+
+msgid "İki adımlı giriş kapatıldı. Telefondaki kaydı da silebilirsiniz."
+msgstr "أُوقف الدخول بخطوتين. يمكنك أيضًا حذف السجل من الهاتف."
+
+msgid "İşlem yapılamadı: {}"
+msgstr "تعذّر تنفيذ العملية: {}"
+
+msgid "Parola yanlış ya da bu hesap yönetici (sudo) yetkisine sahip değil."
+msgstr "كلمة المرور خاطئة أو أن هذا الحساب لا يملك صلاحيات المدير (sudo)."
+
+msgid "G/Ç hatası: {}"
+msgstr "خطأ إدخال/إخراج: {}"
+
+msgid "güvensiz kayıt: {}"
+msgstr "سجل غير آمن: {}"
+
+msgid "bozuk kayıt: {}"
+msgstr "سجل تالف: {}"
+
+msgid "geçersiz kullanıcı adı"
+msgstr "اسم مستخدم غير صالح"
+
+msgid "{} izinleri {} (grup/diğerleri erişememeli)"
+msgstr "{} أذوناته {} (يجب ألا تصل إليه المجموعة والآخرون)"
+
+msgid "{} dizin değil"
+msgstr "{} ليس مجلدًا"
+
+msgid "{} sembolik bağlantı"
+msgstr "{} رابط رمزي"
+
+msgid "{} normal dosya değil"
+msgstr "{} ليس ملفًا عاديًا"
+
+msgid "anahtar=değer bekleniyordu"
+msgstr "المتوقع مفتاح=قيمة"
+
+msgid "secret base32 değil"
+msgstr "secret ليس base32"
+
+msgid "secret 80 bitten kısa"
+msgstr "secret أقصر من 80 بت"
+
+msgid "digits 6/8, period 15–300 olmalı"
+msgstr "يجب أن يكون digits‏ 6/8 و period‏ 15–300"
+
+msgid "kullanıcı belirtin (ör. `sudo bacakonay kur ayse`)"
+msgstr "حدّد المستخدم (مثال: `sudo bacakonay kur ayse`)"
+
+msgid "geçersiz kullanıcı adı: {}"
+msgstr "اسم مستخدم غير صالح: {}"
+
+msgid "sistemde böyle bir kullanıcı yok: {}"
+msgstr "لا يوجد مستخدم كهذا في النظام: {}"
+
+msgid "geçersiz hane sayısı: {}"
+msgstr "عدد أرقام غير صالح: {}"
+
+msgid "hane sayısı 6 ya da 8 olmalı"
+msgstr "يجب أن يكون عدد الأرقام 6 أو 8"
+
+msgid "{} zaten kayıtlı. Yeni anahtar eski telefon kaydını geçersiz kılar; emin iseniz `--zorla` ekleyin."
+msgstr "{} مسجَّل مسبقًا. يُبطل المفتاح الجديد سجل الهاتف القديم؛ إن كنت متأكدًا فأضف `--zorla`."
+
+msgid "kod onayı için etkileşimli terminal gerekli"
+msgstr "يلزم طرفية تفاعلية لتأكيد الرمز"
+
+msgid "iptal edildi; hiçbir şey değiştirilmedi"
+msgstr "أُلغي؛ لم يتغير شيء"
+
+msgid "3 hatalı deneme; hiçbir şey değiştirilmedi"
+msgstr "3 محاولات خاطئة؛ لم يتغير شيء"
+
+msgid "arayüz kipi yalnız `sudo` ile çalışır"
+msgstr "يعمل وضع الواجهة مع `sudo` فقط"
+
+msgid "{} kayıtlı değil"
+msgstr "{} غير مسجَّل"
+
+msgid "kod geçersiz (saat kayması ya da yanlış kayıt?)"
+msgstr "رمز غير صالح (انحراف الساعة أو سجل خاطئ؟)"
+
+msgid "İki adımlı giriş"
+msgstr "الدخول بخطوتين"
+
+msgid "Giriş ekranında telefondaki kodu da soran iki adımlı doğrulamayı açın veya kapatın"
+msgstr "فعّل أو أوقف التحقق بخطوتين الذي يطلب رمز الهاتف أيضًا عند الدخول"
+
+msgid "Dokunmatik tahtalar için, sayfanın üzerine yazılıp çizilebilen web tarayıcısı."
+msgstr "متصفح ويب للوحات اللمسية يمكن الكتابة والرسم فوق صفحاته."
+
+msgid "Hazırlanıyor…"
+msgstr "جارٍ التجهيز…"
+
+msgid "Aç"
+msgstr "فتح"
+
+msgid "Klasörü aç"
+msgstr "فتح المجلد"
+
+msgid "İptal edildi"
+msgstr "أُلغي"
+
+msgid "İndirilemedi: {}"
+msgstr "تعذّر التنزيل: {}"
+
+msgid "İndirildi · {}"
+msgstr "نُزّل · {}"
+
+msgid "Bağlantıyı kopyala"
+msgstr "نسخ الرابط"
+
+msgid "Yeni sekmede aç"
+msgstr "فتح في لسان جديد"
+
+msgid "Kopyala"
+msgstr "نسخ"
+
+msgid "Yapıştır"
+msgstr "لصق"
+
+msgid "Tümünü seç"
+msgstr "تحديد الكل"
+
+msgid "Bağlantı panoya kopyalandı"
+msgstr "نُسخ الرابط إلى الحافظة"
+
+msgid "Panoya kopyalandı"
+msgstr "نُسخ إلى الحافظة"
+
+msgid "Yeni sekme"
+msgstr "لسان جديد"
+
+msgid "Geri"
+msgstr "رجوع"
+
+msgid "İleri"
+msgstr "تقدّم"
+
+msgid "Yenile"
+msgstr "تحديث"
+
+msgid "Ana sayfa"
+msgstr "الصفحة الرئيسية"
+
+msgid "Adres yazın ya da arayın"
+msgstr "اكتب عنوانًا أو ابحث"
+
+msgid "Çiz"
+msgstr "رسم"
+
+msgid "Sayfanın üzerine yaz ve çiz"
+msgstr "الكتابة والرسم فوق الصفحة"
+
+msgid "Sayfanın adresini kopyala"
+msgstr "نسخ عنوان الصفحة"
+
+msgid "Rüzgar hakkında"
+msgstr "حول Rüzgar"
+
+msgid "Adres panoya kopyalandı"
+msgstr "نُسخ العنوان إلى الحافظة"
+
+msgid "Sekmeyi kapat"
+msgstr "إغلاق اللسان"
+
+msgid "Kalem"
+msgstr "قلم"
+
+msgid "Fosforlu"
+msgstr "قلم تمييز"
+
+msgid "Silgi"
+msgstr "ممحاة"
+
+msgid "İnce"
+msgstr "رفيع"
+
+msgid "Orta"
+msgstr "متوسط"
+
+msgid "Kalın"
+msgstr "عريض"
+
+msgid "Geri al"
+msgstr "تراجع"
+
+msgid "Bitir"
+msgstr "إنهاء"
+
+msgid "Web Tarayıcısı"
+msgstr "متصفح ويب"
+
+msgid "Sekmeli, üzerine yazılıp çizilebilen web tarayıcısı"
+msgstr "متصفح ويب بألسنة يمكن الكتابة والرسم فوقه"
+
+msgid "Bacak Belge Görüntüleyici"
+msgstr "عارض مستندات Bacak"
+
+msgid "Yükleniyor…"
+msgstr "جارٍ التحميل…"
+
+msgid "Bu belge parolayla korunuyor."
+msgstr "هذا المستند محمي بكلمة مرور."
+
+msgid "Belge parolası"
+msgstr "كلمة مرور المستند"
+
+msgid "Dosya yöneticisini aç"
+msgstr "فتح مدير الملفات"
+
+msgid "Genişliğe sığdır"
+msgstr "ملاءمة للعرض"
+
+msgid "Sayfaya sığdır"
+msgstr "ملاءمة للصفحة"
+
+msgid "Notları sil"
+msgstr "حذف الملاحظات"
+
+msgid "Açık"
+msgstr "فاتح"
+
+msgid "Koyu"
+msgstr "داكن"
+
+msgid "PDF, EPUB ve resim görüntüleyici."
+msgstr "عارض PDF و EPUB والصور."
+
+msgid "Açık belge yok. PDF, EPUB ya da resim dosyasını dosya yöneticisinde açın."
+msgstr "لا يوجد مستند مفتوح. افتح ملف PDF أو EPUB أو صورة من مدير الملفات."
+
+msgid "Bu dosya türü açılamıyor: {}"
+msgstr "لا يمكن فتح هذا النوع من الملفات: {}"
+
+msgid "beklenmeyen renk biçimi"
+msgstr "تنسيق لون غير متوقع"
+
+msgid "dosya yolu UTF-8 değil"
+msgstr "مسار الملف ليس UTF-8"
+
+msgid "PDF açılamadı: dosya bozuk ya da PDF değil.\n\n({})"
+msgstr "تعذّر فتح PDF: الملف تالف أو ليس PDF.\n\n({})"
+
+msgid "Sayfa {} gösterilemedi: {}"
+msgstr "تعذّر عرض الصفحة {}: {}"
+
+msgid "PDF okunamadı: {}"
+msgstr "تعذّرت قراءة PDF: {}"
+
+msgid "Belgede gösterilecek sayfa yok."
+msgstr "لا توجد صفحات لعرضها في المستند."
+
+msgid "Parola yanlış."
+msgstr "كلمة المرور خاطئة."
+
+msgid "Resim açılamadı: {}   {}/{}"
+msgstr "تعذّر فتح الصورة: {}   {}/{}"
+
+msgid "EPUB açılamadı: dosya bozuk ya da EPUB değil.\n\n({})"
+msgstr "تعذّر فتح EPUB: الملف تالف أو ليس EPUB.\n\n({})"
+
+msgid "Kitapta okunacak bölüm yok."
+msgstr "لا توجد فصول للقراءة في الكتاب."
+
+msgid "(Bu bölüm okunamadı.)"
+msgstr "(تعذّرت قراءة هذا الفصل.)"
+
+msgid "Bölüm {}/{}"
+msgstr "الفصل {}/{}"
+
+msgid "Genişlik"
+msgstr "العرض"
+
+msgid "Katalog yükleniyor…"
+msgstr "جارٍ تحميل الفهرس…"
+
+msgid "Sırada"
+msgstr "في الانتظار"
+
+msgid "Güncelle"
+msgstr "تحديث"
+
+msgid "Kurulu"
+msgstr "مثبَّت"
+
+msgid "Kur"
+msgstr "تثبيت"
+
+msgid "Güncelleme var"
+msgstr "يوجد تحديث"
+
+msgid "Uygulama bilgileri henüz indirilmemiş. Paket listesini yenileyin; şimdilik paketler adlarıyla listeleniyor."
+msgstr "لم تُنزَّل معلومات التطبيقات بعد. حدّث قائمة الحزم؛ تُعرض الحزم بأسمائها حاليًا."
+
+msgid "Uygulama bilgileri (AppStream) bulunamadı. Şimdilik paketler adlarıyla listeleniyor."
+msgstr "لم يُعثر على معلومات التطبيقات (AppStream). تُعرض الحزم بأسمائها حاليًا."
+
+msgid "Bekleyin…"
+msgstr "انتظر…"
+
+msgid "GÜNÜN UYGULAMASI"
+msgstr "تطبيق اليوم"
+
+msgid "Gösterilecek uygulama yok."
+msgstr "لا توجد تطبيقات لعرضها."
+
+msgid "{} uygulama"
+msgstr "{} تطبيق"
+
+msgid "Uygulama ya da paket ara"
+msgstr "ابحث عن تطبيق أو حزمة"
+
+msgid "Tümü"
+msgstr "الكل"
+
+msgid "Tüm paketler"
+msgstr "كل الحزم"
+
+msgid "{} — sırada"
+msgstr "{} — في الانتظار"
+
+msgid "Güncellemeler"
+msgstr "التحديثات"
+
+msgid "Kuyruk"
+msgstr "قائمة الانتظار"
+
+msgid "Geçmiş"
+msgstr "السجل"
+
+msgid "Güncellemeler aranıyor…"
+msgstr "جارٍ البحث عن تحديثات…"
+
+msgid "Sisteminiz güncel"
+msgstr "نظامك محدَّث"
+
+msgid "{} güncelleme hazır"
+msgstr "{} تحديث جاهز"
+
+msgid "Güncelleniyor…"
+msgstr "جارٍ التحديث…"
+
+msgid "Tümünü Güncelle"
+msgstr "تحديث الكل"
+
+msgid "{} kurulu uygulama"
+msgstr "{} تطبيق مثبَّت"
+
+msgid ".deb dosyası kur"
+msgstr "تثبيت ملف .deb"
+
+msgid "Kuyrukta iş yok."
+msgstr "قائمة الانتظار فارغة."
+
+msgid "Henüz işlem yapılmadı."
+msgstr "لا توجد عمليات بعد."
+
+msgid "Kaynak:"
+msgstr "المصدر:"
+
+msgid "Kaynak"
+msgstr "المصدر"
+
+msgid "Sürüm"
+msgstr "الإصدار"
+
+msgid "Sırada bekliyor"
+msgstr "ينتظر في القائمة"
+
+msgid "Kurulu paket"
+msgstr "حزمة مثبَّتة"
+
+msgid "Kurulum özeti"
+msgstr "ملخص التثبيت"
+
+msgid "Bağımlılıklar hesaplanıyor…"
+msgstr "جارٍ حساب الاعتماديات…"
+
+msgid "Ek paketleri gizle"
+msgstr "إخفاء الحزم الإضافية"
+
+msgid "Ek paketleri göster"
+msgstr "إظهار الحزم الإضافية"
+
+msgid "İzinler ve erişim"
+msgstr "الأذونات والوصول"
+
+msgid "Paket: {}"
+msgstr "الحزمة: {}"
+
+msgid "Lisans: {}"
+msgstr "الرخصة: {}"
+
+msgid ".deb dosyası seç"
+msgstr "اختر ملف .deb"
+
+msgid "İndirilenler ve ev dizininde .deb dosyası bulunamadı.\nDosya yöneticisinden bir .deb dosyasını Küme ile de açabilirsiniz."
+msgstr "لم يُعثر على ملف .deb في التنزيلات أو المجلد الشخصي.\nيمكنك أيضًا فتح ملف .deb باستخدام Küme من مدير الملفات."
+
+msgid "Keşfet"
+msgstr "استكشاف"
+
+msgid "Kategoriler"
+msgstr "الفئات"
+
+msgid "Ara"
+msgstr "بحث"
+
+msgid "Kitaplık"
+msgstr "المكتبة"
+
+msgid "Dokunmatik uygulama mağazası ve paket yöneticisi (APT, Flatpak, .deb)."
+msgstr "متجر تطبيقات ومدير حزم للشاشات اللمسية (APT و Flatpak و .deb)."
+
+msgid "apt-get çalıştırılamadı: {}"
+msgstr "تعذّر تشغيل apt-get: {}"
+
+msgid "Başka bir paket işlemi sürüyor (dpkg kilitli). Bitince yeniden deneyin."
+msgstr "توجد عملية حزم أخرى جارية (dpkg مقفل). حاول بعد انتهائها."
+
+msgid "Paket depoda bulunamadı. Paket listesini yenileyip yeniden deneyin."
+msgstr "لم يُعثر على الحزمة في المستودع. حدّث قائمة الحزم ثم حاول مرة أخرى."
+
+msgid "Bağımlılıklar karşılanamıyor.{}"
+msgstr "لا يمكن تلبية الاعتماديات.{}"
+
+msgid "Diskte yeterli boş yer yok."
+msgstr "لا توجد مساحة فارغة كافية على القرص."
+
+msgid "Paketler indirilemedi: ağ bağlantısını denetleyin."
+msgstr "تعذّر تنزيل الحزم: تحقق من اتصال الشبكة."
+
+msgid "Önceki bir kurulum yarım kalmış. Önce onarım gerekiyor (dpkg --configure -a)."
+msgstr "توقف تثبيت سابق في منتصفه. يلزم إصلاحه أولًا (dpkg --configure -a)."
+
+msgid "Dosya geçerli bir .deb paketi değil."
+msgstr "الملف ليس حزمة .deb صالحة."
+
+msgid "Bu işlem temel sistem paketlerini kaldırırdı; engellendi."
+msgstr "ستزيل هذه العملية حزم النظام الأساسية؛ مُنعت."
+
+msgid "Bilinmeyen hata"
+msgstr "خطأ غير معروف"
+
+msgid "Dikkat: "
+msgstr "تنبيه: "
+
+msgid "flatpak çalıştırılamadı: {}"
+msgstr "تعذّر تشغيل flatpak: {}"
+
+msgid "flatpak hata verdi"
+msgstr "أبلغ flatpak عن خطأ"
+
+msgid "uygulama meta verisi bulunamadı"
+msgstr "لم يُعثر على بيانات التطبيق الوصفية"
+
+msgid "{}sistem hizmetiyle konuşur: {}"
+msgstr "{}يتواصل مع خدمة نظام: {}"
+
+msgid " (salt okunur)"
+msgstr " (للقراءة فقط)"
+
+msgid "Ağ erişimi"
+msgstr "الوصول إلى الشبكة"
+
+msgid "Paylaşım: {}"
+msgstr "مشاركة: {}"
+
+msgid "X11 ekranı (diğer pencereleri görebilir)"
+msgstr "شاشة X11 (يمكنه رؤية النوافذ الأخرى)"
+
+msgid "Ses (hoparlör ve mikrofon)"
+msgstr "الصوت (مكبر الصوت والميكروفون)"
+
+msgid "Yazıcılar"
+msgstr "الطابعات"
+
+msgid "SSH anahtarları"
+msgstr "مفاتيح SSH"
+
+msgid "GPG anahtarları"
+msgstr "مفاتيح GPG"
+
+msgid "Akıllı kart okuyucular"
+msgstr "قارئات البطاقات الذكية"
+
+msgid "{}oturum veri yoluna (D-Bus) tam erişim; korumalı alanın dışına çıkabilir"
+msgstr "{}وصول كامل إلى ناقل الجلسة (D-Bus)؛ يمكنه الخروج من البيئة المعزولة"
+
+msgid "{}sistem veri yoluna (D-Bus) tam erişim"
+msgstr "{}وصول كامل إلى ناقل النظام (D-Bus)"
+
+msgid "Tüm aygıtlar (kamera, USB…)"
+msgstr "كل الأجهزة (الكاميرا، USB…)"
+
+msgid "Ekran kartı hızlandırması"
+msgstr "تسريع الرسوميات"
+
+msgid "Sanallaştırma"
+msgstr "المحاكاة الافتراضية"
+
+msgid "Giriş aygıtları (klavye, fare…)"
+msgstr "أجهزة الإدخال (لوحة المفاتيح، الفأرة…)"
+
+msgid "USB aygıtları"
+msgstr "أجهزة USB"
+
+msgid "Aygıt: {}"
+msgstr "الجهاز: {}"
+
+msgid "{}geliştirici kipi: diğer süreçleri izleyebilir"
+msgstr "{}وضع المطوّر: يمكنه مراقبة العمليات الأخرى"
+
+msgid "Özellik: {}"
+msgstr "الميزة: {}"
+
+msgid "Diğer izin: {}={}"
+msgstr "إذن آخر: {}={}"
+
+msgid "{} klasörü{}"
+msgstr "مجلد {}{}"
+
+msgid "Tüm dosyalar (salt okunur)"
+msgstr "كل الملفات (للقراءة فقط)"
+
+msgid "{}tüm dosyalara yazabilir; korumalı alanın dışına çıkabilir"
+msgstr "{}يمكنه الكتابة في كل الملفات؛ ويمكنه الخروج من البيئة المعزولة"
+
+msgid "Ev dizinindeki tüm dosyalar (salt okunur)"
+msgstr "كل ملفات المجلد الشخصي (للقراءة فقط)"
+
+msgid "{}ev dizinindeki tüm dosyalara yazabilir (başlangıç betikleri dahil)"
+msgstr "{}يمكنه الكتابة في كل ملفات المجلد الشخصي (بما فيها نصوص بدء التشغيل)"
+
+msgid "Sistem programları (/usr){}"
+msgstr "برامج النظام (/usr){}"
+
+msgid "Sistem ayarları (/etc){}"
+msgstr "إعدادات النظام (/etc){}"
+
+msgid "İndirilenler"
+msgstr "التنزيلات"
+
+msgid "Belgeler"
+msgstr "المستندات"
+
+msgid "Resimler"
+msgstr "الصور"
+
+msgid "Müzik"
+msgstr "الموسيقى"
+
+msgid "Videolar"
+msgstr "الفيديو"
+
+msgid "Masaüstü"
+msgstr "سطح المكتب"
+
+msgid "Ortak"
+msgstr "عام"
+
+msgid "Şablonlar"
+msgstr "القوالب"
+
+msgid "Takılı diskler{}"
+msgstr "الأقراص المتصلة{}"
+
+msgid "Ekran ve ses yakalama (PipeWire)"
+msgstr "التقاط الشاشة والصوت (PipeWire)"
+
+msgid "Dosyaları okuyabilir: {}"
+msgstr "يمكنه قراءة الملفات: {}"
+
+msgid "{}dosyalara yazabilir: {}"
+msgstr "{}يمكنه الكتابة في الملفات: {}"
+
+msgid "{}korumalı alanın dışında komut çalıştırabilir"
+msgstr "{}يمكنه تشغيل أوامر خارج البيئة المعزولة"
+
+msgid "{}oturum hizmetiyle konuşur: {}"
+msgstr "{}يتواصل مع خدمة الجلسة: {}"
+
+msgid "D-Bus hizmeti sunar: {}"
+msgstr "يقدّم خدمة D-Bus: {}"
+
+msgid "Başka bir uygulamayla konuşur: {}"
+msgstr "يتواصل مع تطبيق آخر: {}"
+
+msgid "Oca"
+msgstr "يناير"
+
+msgid "Şub"
+msgstr "فبراير"
+
+msgid "Mar"
+msgstr "مارس"
+
+msgid "Nis"
+msgstr "أبريل"
+
+msgid "May"
+msgstr "مايو"
+
+msgid "Haz"
+msgstr "يونيو"
+
+msgid "Tem"
+msgstr "يوليو"
+
+msgid "Ağu"
+msgstr "أغسطس"
+
+msgid "Eyl"
+msgstr "سبتمبر"
+
+msgid "Eki"
+msgstr "أكتوبر"
+
+msgid "Kas"
+msgstr "نوفمبر"
+
+msgid "İnternet"
+msgstr "الإنترنت"
+
+msgid "Medya"
+msgstr "الوسائط"
+
+msgid "Grafik"
+msgstr "الرسوميات"
+
+msgid "Geliştirme"
+msgstr "التطوير"
+
+msgid "Ofis"
+msgstr "المكتب"
+
+msgid "Eğitim"
+msgstr "التعليم"
+
+msgid "Oyun"
+msgstr "الألعاب"
+
+msgid "Sistem"
+msgstr "النظام"
+
+msgid "Kaldırma"
+msgstr "الإزالة"
+
+msgid "Güncelleme"
+msgstr "التحديث"
+
+msgid "Liste yenileme"
+msgstr "تحديث القائمة"
+
+msgid "Yetkili yardımcı başlatılamadı: {}"
+msgstr "تعذّر تشغيل المساعد ذي الصلاحيات: {}"
+
+msgid "Yetkilendirme yapılamadı: Polkit kimlik doğrulama aracı çalışmıyor."
+msgstr "لا يمكن منح الإذن: وكيل مصادقة Polkit لا يعمل."
+
+msgid "Yetki verilmedi: parola sorusu iptal edildi."
+msgstr "لم يُمنح الإذن: أُلغي طلب كلمة المرور."
+
+msgid "Yetki verilmedi: parola sorusu iptal edildi ya da parola doğrulanamadı."
+msgstr "لم يُمنح الإذن: أُلغي طلب كلمة المرور أو تعذّر التحقق منها."
+
+msgid "Yetki verilmedi."
+msgstr "لم يُمنح الإذن."
+
+msgid "Yetkili yardımcı başlatılamadı."
+msgstr "تعذّر تشغيل المساعد ذي الصلاحيات."
+
+msgid "Yetki bekleniyor"
+msgstr "في انتظار الإذن"
+
+msgid "Yetkili yardımcıya ulaşılamadı."
+msgstr "تعذّر الوصول إلى المساعد ذي الصلاحيات."
+
+msgid "Yetkili yardımcı beklenmedik biçimde kapandı."
+msgstr "أُغلق المساعد ذو الصلاحيات فجأة."
+
+msgid "flatpak başarısız oldu"
+msgstr "فشل flatpak"
+
+msgid "Başka bir paket işlemi bitmeyi bekliyor ({}, {})"
+msgstr "في انتظار انتهاء عملية حزم أخرى ({}، {})"
+
+msgid "Editörün Seçimi"
+msgstr "اختيار المحرر"
+
+msgid "Ekibimizin önerdikleri"
+msgstr "يوصي به فريقنا"
+
+msgid "Popüler Dokunmatik Araçlar"
+msgstr "أدوات اللمس الشائعة"
+
+msgid "Parmak ve kalemle rahat kullanılanlar"
+msgstr "سهلة الاستخدام بالإصبع والقلم"
+
+msgid "Fen, matematik, dil ve daha fazlası"
+msgstr "العلوم والرياضيات واللغات والمزيد"
+
+msgid "Sistem ve Ağ"
+msgstr "النظام والشبكة"
+
+msgid "Bakım, güvenlik ve bağlantı araçları"
+msgstr "أدوات الصيانة والأمان والاتصال"
+
+msgid "Yaratıcılık"
+msgstr "الإبداع"
+
+msgid "Çizim, fotoğraf, ses ve video"
+msgstr "الرسم والصور والصوت والفيديو"
+
+msgid "Ofis ve Verimlilik"
+msgstr "المكتب والإنتاجية"
+
+msgid "Oyunlar"
+msgstr "الألعاب"
+
+msgid "Flathub'dan"
+msgstr "من Flathub"
+
+msgid "Korumalı alanda çalışan Flatpak uygulamaları"
+msgstr "تطبيقات Flatpak تعمل في بيئة معزولة"
+
+msgid "{} (yeni yapı)"
+msgstr "{} (بناء جديد)"
+
+msgid "Son denetim: az önce"
+msgstr "آخر فحص: الآن"
+
+msgid "{} sistem paketi"
+msgstr "حزم النظام: {}"
+
+msgid "{} iş sırada"
+msgstr "المهام في الانتظار: {}"
+
+msgid "Ad, açıklama ya da paket adıyla arayın; çiplerle daraltın."
+msgstr "ابحث بالاسم أو الوصف أو اسم الحزمة، وضيّق البحث بالوسوم."
+
+msgid "Sonuç bulunamadı. \"Tüm paketler\" çipiyle uygulama olmayan paketleri de arayabilirsiniz."
+msgstr "لا نتائج. بوسم \"كل الحزم\" يمكنك أيضًا البحث عن الحزم التي ليست تطبيقات."
+
+msgid "İlk 300 sonuç"
+msgstr "أول 300 نتيجة"
+
+msgid "{} sonuç"
+msgstr "النتائج: {}"
+
+msgid "İndirilecek: en çok {}"
+msgstr "التنزيل: {} على الأكثر"
+
+msgid "Diskte kapladığı"
+msgstr "المساحة المستخدمة"
+
+msgid "Diskte kaplayacak"
+msgstr "المساحة المطلوبة"
+
+msgid "Çalışma ortamı: {} {} (kurulu değilse o da indirilir)"
+msgstr "بيئة التشغيل: {} {} (تُنزّل أيضًا إن لم تكن مثبّتة)"
+
+msgid "İzinler okunamadı."
+msgstr "تعذّرت قراءة الأذونات."
+
+msgid "Uygulamanın izinleri okunamadı ({}); izinleri görülmeden kurulum yapılmaz."
+msgstr "تعذّرت قراءة أذونات التطبيق ({})؛ لا يُثبَّت دون الاطلاع عليها."
+
+msgid "Korumalı alanda (sandbox) çalışır, ancak bazı izinleri bu sınırı aşar:"
+msgstr "يعمل في بيئة معزولة، لكن بعض الأذونات تتجاوز هذا الحد:"
+
+msgid "Korumalı alanda (sandbox) çalışır; erişimi aşağıdakilerle sınırlıdır:"
+msgstr "يعمل في بيئة معزولة؛ ويقتصر وصوله على ما يلي:"
+
+msgid "Özel bir izin istemiyor"
+msgstr "لا يطلب أي إذن خاص"
+
+msgid "Bu uygulama korumalı alanın dışına çıkabilecek izinler istiyor (\"Dikkat\" ile işaretli). Yalnız güvendiğiniz uygulamaları kurun."
+msgstr "يطلب هذا التطبيق أذونات تتيح له الخروج من البيئة المعزولة (معلّمة بكلمة \"تنبيه\"). ثبّت التطبيقات التي تثق بها فقط."
+
+msgid "Diskte kapladığı: {}"
+msgstr "المساحة المستخدمة: {}"
+
+msgid "Kaldırılırsa {} paket daha kaldırılır"
+msgstr "ستُزال معه حزم أخرى عددها {}"
+
+msgid "Paket zaten kurulu ya da yapılacak bir şey yok."
+msgstr "الحزمة مثبّتة بالفعل أو لا يوجد ما يُفعل."
+
+msgid "İndirilecek: {}"
+msgstr "التنزيل: {}"
+
+msgid "Diskte kaplayacak: {}"
+msgstr "المساحة المطلوبة: {}"
+
+msgid "{} ek paket (bağımlılık) kurulacak"
+msgstr "ستُثبَّت حزم إضافية (تبعيات) عددها {}"
+
+msgid "{} kurulu paket yükseltilecek"
+msgstr "ستُحدَّث حزم مثبّتة عددها {}"
+
+msgid "Kaldırılacak: {}"
+msgstr "ستُزال: {}"
+
+msgid "Bu paket sistemin temel bir parçası; kaldırılamaz."
+msgstr "هذه الحزمة جزء أساسي من النظام ولا يمكن إزالتها."
+
+msgid "Bu kurulum temel sistem paketlerini kaldırırdı ({}); engellendi."
+msgstr "هذا التثبيت سيزيل حزمًا أساسية من النظام ({})؛ تم منعه."
+
+msgid "Bu işlem {} paketi kaldırır. Devam etmeden önce listeye göz atın."
+msgstr "تزيل هذه العملية حزمًا عددها {}. راجع القائمة قبل المتابعة."
+
+msgid "Dikkat: masaüstü ya da paket sistemi için önemli paketler etkilenir ({}). Kaldırmak sistemi kullanılamaz bırakabilir."
+msgstr "تنبيه: يمس ذلك حزمًا مهمة لسطح المكتب أو لنظام الحزم ({}). قد تجعل إزالتها النظام غير صالح للاستخدام."
+
+msgid "Yerel dosya: imza denetimi yapılmaz; yalnız güvendiğiniz kaynaklardan kurun."
+msgstr "ملف محلي: لا يُتحقق من التوقيع؛ ثبّت من مصادر موثوقة فقط."
+
+msgid "Depodan gelir; paketin imzası apt tarafından doğrulanır."
+msgstr "من المستودع؛ يتحقق apt من توقيع الحزمة."
+
+msgid "Sistem paketi: korumalı alan olmadan, kullanıcının tüm yetkileriyle çalışır."
+msgstr "حزمة نظام: تعمل دون عزل وبكل صلاحيات المستخدم."
+
+msgid "Paket listesi"
+msgstr "قائمة الحزم"
+
+msgid "Uygulama bilgileri"
+msgstr "معلومات التطبيقات"
+
+msgid "İzinler okunamadığı için kurulum yapılmadı."
+msgstr "لم يُثبَّت لأن الأذونات لم تُقرأ."
+
+msgid "İzinler hesaplanıyor; biraz sonra yeniden deneyin."
+msgstr "يجري حساب الأذونات؛ أعد المحاولة بعد قليل."
+
+msgid "{} kaldırılsın mı?"
+msgstr "إزالة {}؟"
+
+msgid "Uygulama kaldırılacak. Belgeleriniz silinmez."
+msgstr "سيُزال التطبيق. لن تُحذف مستنداتك."
+
+msgid "{} kaldırılamaz: temel sistem paketleri etkilenir ({})."
+msgstr "لا يمكن إزالة {}: يمس ذلك حزمًا أساسية من النظام ({})."
+
+msgid "{} ile birlikte ona bağlı {} paket daha kaldırılacak:\n{}"
+msgstr "مع {} ستُزال أيضًا الحزم المعتمدة عليه وعددها {}:\n{}"
+
+msgid "{} kaldırılacak."
+msgstr "سيُزال {}."
+
+msgid "\nBelgeleriniz ve ayarlarınız silinmez."
+msgstr "\nلن تُحذف مستنداتك وإعداداتك."
+
+msgid "\n\nDİKKAT: {} sistem için önemli. Kaldırmak masaüstünü ya da paket yönetimini bozabilir."
+msgstr "\n\nتنبيه: {} مهم للنظام. قد تُفسد إزالته سطح المكتب أو إدارة الحزم."
+
+msgid "Yine de kaldır"
+msgstr "إزالة على أي حال"
+
+msgid "{} kurulamaz: temel sistem paketlerini kaldırırdı ({})."
+msgstr "لا يمكن تثبيت {}: سيزيل حزمًا أساسية من النظام ({})."
+
+msgid "{} kurulsun mu?"
+msgstr "تثبيت {}؟"
+
+msgid "Bu kurulum şu paketleri kaldıracak: {}"
+msgstr "سيزيل هذا التثبيت الحزم التالية: {}"
+
+msgid "Çakışma nedeniyle kaldırılacak: {}"
+msgstr "ستُزال بسبب تعارض: {}"
+
+msgid "depo bilinmiyor"
+msgstr "مستودع غير معروف"
+
+msgid "izinler okunamadı"
+msgstr "تعذّرت قراءة الأذونات"
+
+msgid "Yeni izinler"
+msgstr "أذونات جديدة"
+
+msgid "Güncelleme yeni izinler istiyor:\n{}"
+msgstr "يطلب التحديث أذونات جديدة:\n{}"
+
+msgid "Yine de güncelle"
+msgstr "تحديث على أي حال"
+
+msgid "Güncelleme temel paketleri kaldırırdı ({}); yapılmadı."
+msgstr "كان التحديث سيزيل حزمًا أساسية ({})؛ لم يُنفَّذ."
+
+msgid "Tümü güncellensin mi?"
+msgstr "تحديث الكل؟"
+
+msgid "Güncelleme şu paketleri kaldıracak: {}"
+msgstr "سيزيل التحديث الحزم التالية: {}"
+
+msgid "Sistem güncellemeleri"
+msgstr "تحديثات النظام"
+
+msgid "kaldırıldı"
+msgstr "أُزيل"
+
+msgid "güncellendi"
+msgstr "حُدِّث"
+
+msgid "Sistem güncellendi ({} paket)."
+msgstr "حُدِّث النظام (الحزم: {})."
+
+msgid "Sistem güncellendi."
+msgstr "حُدِّث النظام."
+
+msgid "çıkış kodu {}"
+msgstr "رمز الخروج {}"
+
+msgid "Bu dosyanın adı desteklenmeyen karakterler içeriyor; yeniden adlandırıp tekrar deneyin."
+msgstr "يحتوي اسم هذا الملف على محارف غير مدعومة؛ أعد تسميته وحاول مجددًا."
+
+msgid "{} okunamadı: geçerli bir .deb paketi değil."
+msgstr "تعذّرت قراءة {}: ليست حزمة .deb صالحة."
+
+msgid "başlatıcı yok"
+msgstr "لا يوجد مشغّل"
+
+msgid "paket adı yok"
+msgstr "لا يوجد اسم حزمة"
+
+msgid "geçersiz paket adı: {}"
+msgstr "اسم حزمة غير صالح: {}"
+
+msgid "geçersiz .deb yolu"
+msgstr "مسار .deb غير صالح"
+
+msgid "Hazırlanıyor"
+msgstr "جارٍ التحضير"
+
+msgid "İndiriliyor"
+msgstr "جارٍ التنزيل"
+
+msgid "Paketler açılıyor"
+msgstr "جارٍ فك الحزم"
+
+msgid "Yapılandırılıyor"
+msgstr "جارٍ الإعداد"
+
+msgid "Kaldırılıyor"
+msgstr "جارٍ الإزالة"
+
+msgid "Paket listesi yenileniyor"
+msgstr "جارٍ تحديث قائمة الحزم"
+
+msgid "Uygulama Mağazası"
+msgstr "متجر التطبيقات"
+
+msgid "Uygulama bul, kur ve güncelle"
+msgstr "ابحث عن التطبيقات وثبّتها وحدّثها"
+
+msgid "7z çıkarma işlemi başarısız"
+msgstr "فشل الاستخراج بواسطة 7z"
+
+msgid "7z başarısız"
+msgstr "فشل 7z"
+
+msgid "tek dosya sıkıştırıcılar yalnızca bir dosya alır"
+msgstr "ضواغط الملف الواحد تقبل ملفًا واحدًا فقط"
+
+msgid "{} başlatılamadı: {}"
+msgstr "تعذّر تشغيل {}: {}"
+
+msgid "{} başarısız"
+msgstr "فشل {}"
+
+msgid "compress başlatılamadı: {}"
+msgstr "تعذّر تشغيل compress: {}"
+
+msgid "Bağlanıyor…"
+msgstr "جارٍ الاتصال…"
+
+msgid "Bağlama başarısız: {}"
+msgstr "فشل الوصل: {}"
+
+msgid "Çıkarılıyor…"
+msgstr "جارٍ الإخراج…"
+
+msgid "Çıkarıldı"
+msgstr "أُخرج"
+
+msgid "Çıkarma başarısız: {}"
+msgstr "فشل الإخراج: {}"
+
+msgid "Erişim reddedildi: {}"
+msgstr "رُفض الوصول: {}"
+
+msgid "Geçersiz ağ adresi: {}"
+msgstr "عنوان شبكة غير صالح: {}"
+
+msgid "{} sunucusuna bağlanılıyor…"
+msgstr "جارٍ الاتصال بالخادم {}…"
+
+msgid "İçe aktarılan yok"
+msgstr "لم يُستورد شيء"
+
+msgid "{} öğe içe aktarıldı"
+msgstr "العناصر المستوردة: {}"
+
+msgid "{}/{} içe aktarıldı — {}"
+msgstr "استُورد {}/{} — {}"
+
+msgid "Bu dosya için uygulama bulunamadı"
+msgstr "لم يُعثر على تطبيق لهذا الملف"
+
+msgid "“{}” şununla aç"
+msgstr "فتح «{}» بواسطة"
+
+msgid "{} ile açılıyor…"
+msgstr "جارٍ الفتح بواسطة {}…"
+
+msgid "Açma başarısız: {}"
+msgstr "تعذّر الفتح: {}"
+
+msgid "{} olarak yeniden adlandırıldı"
+msgstr "غُيّر الاسم إلى {}"
+
+msgid "Yeniden adlandırma başarısız: {}"
+msgstr "تعذّرت إعادة التسمية: {}"
+
+msgid "Yeniden adlandırmak için bir öğe seçin (F2)"
+msgstr "حدّد عنصرًا لإعادة تسميته (F2)"
+
+msgid "NFS paylaşımları için gvfs-backends paketi gerekli"
+msgstr "تحتاج مشاركات NFS إلى حزمة gvfs-backends"
+
+msgid "Sunucu bağlantıyı reddetti (hizmet çalışıyor mu?)"
+msgstr "رفض الخادم الاتصال (هل الخدمة تعمل؟)"
+
+msgid "Sunucu zamanında yanıt vermedi"
+msgstr "لم يستجب الخادم في الوقت المناسب"
+
+msgid "Sunucuya ulaşılamıyor: {}"
+msgstr "تعذّر الوصول إلى الخادم: {}"
+
+msgid "Kullanıcı adı ya da parola yanlış"
+msgstr "اسم المستخدم أو كلمة المرور خطأ"
+
+msgid "Parolayı girin"
+msgstr "أدخل كلمة المرور"
+
+msgid "Sunucunun sertifikası kabul edilmedi"
+msgstr "لم تُقبل شهادة الخادم"
+
+msgid "Sunucuda “{}” adlı paylaşım yok (smb://sunucu/ paylaşımları listeler)"
+msgstr "لا توجد مشاركة باسم «{}» على الخادم (يعرض smb://server/ المشاركات)"
+
+msgid "Sunucu şifreleme (TLS) sunmuyor; şifresiz bağlanmak için ftp:// kullanın"
+msgstr "لا يوفر الخادم التعمية (TLS)؛ للاتصال دون تعمية استخدم ftp://"
+
+msgid "Sunucunun sertifikası daha önce kabul edilenden farklı — güvenlik için bağlanılmadı (~/.config/altay/known_certs)"
+msgstr "تختلف شهادة الخادم عن المقبولة سابقًا — لم يتم الاتصال لأسباب أمنية (~/.config/altay/known_certs)"
+
+msgid "Sunucunun kimlik anahtarı değişmiş — güvenlik için bağlanılmadı (~/.ssh/known_hosts)"
+msgstr "تغيّر مفتاح هوية الخادم — لم يتم الاتصال لأسباب أمنية (~/.ssh/known_hosts)"
+
+msgid "Bağlanılamadı"
+msgstr "تعذّر الاتصال"
+
+msgid "Bağlanılamadı: {}"
+msgstr "تعذّر الاتصال: {}"
+
+msgid "Paylaşım bağlandı ama klasörü bulunamadı"
+msgstr "اتصلت المشاركة لكن لم يُعثر على مجلدها"
+
+msgid "Geçersiz adres — smb://sunucu/paylaşım biçiminde yazın"
+msgstr "عنوان غير صالح — اكتب smb://server/share"
+
+msgid "{} öğe"
+msgstr "العناصر: {}"
+
+msgid "(görsel çözülemedi)"
+msgstr "(تعذّرت قراءة الصورة)"
+
+msgid "Klasör\n{} öğe\nToplam: {}"
+msgstr "مجلد\nالعناصر: {}\nالإجمالي: {}"
+
+msgid "PDF belgesi\nBoyut: {}\n(önizleme için poppler-utils ya da ghostscript kurun)"
+msgstr "مستند PDF\nالحجم: {}\n(للمعاينة ثبّت poppler-utils أو ghostscript)"
+
+msgid "Video\nBoyut: {}\n(önizleme için ffmpegthumbnailer ya da ffmpeg kurun)"
+msgstr "فيديو\nالحجم: {}\n(للمعاينة ثبّت ffmpegthumbnailer أو ffmpeg)"
+
+msgid "Ses dosyası"
+msgstr "ملف صوتي"
+
+msgid "Arşiv"
+msgstr "أرشيف"
+
+msgid "Dosya"
+msgstr "ملف"
+
+msgid "{}\nBoyut: {}"
+msgstr "{}\nالحجم: {}"
+
+msgid "Önizleme yok: erişim reddedildi"
+msgstr "لا معاينة: رُفض الوصول"
+
+msgid "Bu dosya türü için önizleme yok"
+msgstr "لا معاينة لهذا النوع من الملفات"
+
+msgid "Önizleme yok: dosya okunamadı ({})"
+msgstr "لا معاينة: تعذّرت قراءة الملف ({})"
+
+msgid "İzinler okunamadı"
+msgstr "تعذّرت قراءة الأذونات"
+
+msgid "İzinler güncellendi"
+msgstr "حُدِّثت الأذونات"
+
+msgid "İzin reddedildi — bu dosya size ait değil. Yönetici olarak'ı kullanın."
+msgstr "رُفض الإذن — هذا الملف ليس لك. استخدم «كمدير»."
+
+msgid "chmod başarısız: {}"
+msgstr "فشل chmod: {}"
+
+msgid "Yükseltilecek bir şey yok"
+msgstr "لا يوجد ما يُنفَّذ بصلاحيات أعلى"
+
+msgid "İzinler güncellendi (yükseltildi)"
+msgstr "حُدِّثت الأذونات (كمدير)"
+
+msgid "Yükseltme başarısız: {}"
+msgstr "تعذّر رفع الصلاحيات: {}"
+
+msgid "{} açılıyor…"
+msgstr "جارٍ فتح {}…"
+
+msgid "Arşiv okunamadı: {}"
+msgstr "تعذّرت قراءة الأرشيف: {}"
+
+msgid "{} çıkarıldı"
+msgstr "استُخرج {}"
+
+msgid "Klasör açılamadı: {}"
+msgstr "تعذّر فتح المجلد: {}"
+
+msgid "indeksli"
+msgstr "من الفهرس"
+
+msgid "dosyada"
+msgstr "داخل الملف"
+
+msgid "tarandı"
+msgstr "تم المسح"
+
+msgid "\"{}\" için {} sonuç ({})"
+msgstr "نتائج \"{0}\": {1} ({2})"
+
+msgid "Taranıyor…"
+msgstr "جارٍ المسح…"
+
+msgid "{} arşiv"
+msgstr "الأرشيفات: {}"
+
+msgid "Son dosyalar aranıyor…"
+msgstr "جارٍ البحث عن الملفات الحديثة…"
+
+msgid "{} son dosya (son 30 gün)"
+msgstr "الملفات الحديثة: {} (آخر 30 يومًا)"
+
+msgid "Yeni Klasör"
+msgstr "مجلد جديد"
+
+msgid "Oluşturma başarısız: {}"
+msgstr "تعذّر الإنشاء: {}"
+
+msgid "Seçim yok"
+msgstr "لا يوجد تحديد"
+
+msgid "“{}” kalıcı olarak silinsin mi? Ağ paylaşımlarında çöp yok; geri alınamaz."
+msgstr "حذف «{}» نهائيًا؟ لا سلة محذوفات في مشاركات الشبكة؛ لا يمكن التراجع."
+
+msgid "{} öğe kalıcı olarak silinsin mi? Ağ paylaşımlarında çöp yok; geri alınamaz."
+msgstr "حذف {} من العناصر نهائيًا؟ لا سلة محذوفات في مشاركات الشبكة؛ لا يمكن التراجع."
+
+msgid "Kalıcı olarak sil"
+msgstr "حذف نهائي"
+
+msgid "“{}” çöpe taşınsın mı?"
+msgstr "نقل «{}» إلى سلة المحذوفات؟"
+
+msgid "{} öğe çöpe taşınsın mı?"
+msgstr "نقل {} من العناصر إلى سلة المحذوفات؟"
+
+msgid "Çöpe taşı"
+msgstr "نقل إلى السلة"
+
+msgid "{} öğe çöpe taşındı"
+msgstr "نُقل إلى السلة: {}"
+
+msgid "Çöpe atma başarısız: {}"
+msgstr "تعذّر النقل إلى السلة: {}"
+
+msgid "Siliniyor…"
+msgstr "جارٍ الحذف…"
+
+msgid "{} öğe silindi"
+msgstr "العناصر المحذوفة: {}"
+
+msgid "Silme başarısız: {}"
+msgstr "تعذّر الحذف: {}"
+
+msgid "{} öğe geri yüklendi"
+msgstr "العناصر المستعادة: {}"
+
+msgid "Geri alma başarısız: {}"
+msgstr "تعذّر التراجع: {}"
+
+msgid "Sıkıştırılacak öğeleri seçin"
+msgstr "حدّد العناصر المراد ضغطها"
+
+msgid "Bir dosya adı girin (\"/\" içeremez)."
+msgstr "أدخل اسم ملف (دون \"/\")."
+
+msgid "“{}” zaten var; başka bir ad seçin."
+msgstr "«{}» موجود بالفعل؛ اختر اسمًا آخر."
+
+msgid "Sıkıştırılıyor…"
+msgstr "جارٍ الضغط…"
+
+msgid "Sıkıştırma iptal edildi"
+msgstr "أُلغي الضغط"
+
+msgid "{} öğe sıkıştırıldı → {}"
+msgstr "العناصر المضغوطة: {} → {}"
+
+msgid "Sıkıştırma başarısız: {}"
+msgstr "فشل الضغط: {}"
+
+msgid "güvensiz arşiv öğesi, çıkarma durduruldu"
+msgstr "عنصر غير آمن في الأرشيف، أُوقف الاستخراج"
+
+msgid "arşiv parola korumalı"
+msgstr "الأرشيف محمي بكلمة مرور"
+
+msgid "desteklenmeyen arşiv biçimi"
+msgstr "صيغة أرشيف غير مدعومة"
+
+msgid "diskte yer kalmadı"
+msgstr "لم تعد هناك مساحة على القرص"
+
+msgid "disk kotası doldu"
+msgstr "نفدت حصة القرص"
+
+msgid "disk salt okunur"
+msgstr "القرص للقراءة فقط"
+
+msgid "dosya bu disk için çok büyük"
+msgstr "الملف أكبر من أن يسعه هذا القرص"
+
+msgid "izin yok"
+msgstr "لا إذن"
+
+msgid "dosya bulunamadı"
+msgstr "لم يُعثر على الملف"
+
+msgid "Arşiv seçilmedi"
+msgstr "لم يُحدَّد أي أرشيف"
+
+msgid "{} arşiv çıkarıldı"
+msgstr "الأرشيفات المستخرجة: {}"
+
+msgid "{}/{} çıkarıldı — {}: {}"
+msgstr "استُخرج {}/{} — {}: {}"
+
+msgid "Yapılacak bir şey yok (aynı konum)"
+msgstr "لا يوجد ما يُفعل (الموقع نفسه)"
+
+msgid "{} öğe taşınıyor → {} (#{})"
+msgstr "جارٍ نقل العناصر: {} → {} (رقم {})"
+
+msgid "{} öğe kesildi (sistem panosuna da) — Bir klasöre yapıştırın"
+msgstr "العناصر المقصوصة: {} (وفي حافظة النظام أيضًا) — ألصقها في مجلد"
+
+msgid "{} öğe kesildi — Bir klasöre yapıştırın"
+msgstr "العناصر المقصوصة: {} — ألصقها في مجلد"
+
+msgid "{} öğe kopyalandı (sistem panosuna da) — Bir klasöre yapıştırın"
+msgstr "العناصر المنسوخة: {} (وفي حافظة النظام أيضًا) — ألصقها في مجلد"
+
+msgid "{} öğe kopyalandı — Bir klasöre yapıştırın"
+msgstr "العناصر المنسوخة: {} — ألصقها في مجلد"
+
+msgid "Pano boş"
+msgstr "الحافظة فارغة"
+
+msgid "Aktarım #{} başladı"
+msgstr "بدأ النقل رقم {}"
+
+msgid "Geri yüklenecek öğeleri seçin"
+msgstr "حدّد العناصر المراد استعادتها"
+
+msgid "{} öğe geri yüklendi; aynı yerden silinmiş {} eski kopya çöpte kaldı"
+msgstr "العناصر المستعادة: {}؛ بقيت في السلة نسخ قديمة محذوفة من المكان نفسه: {}"
+
+msgid "Geri yükleme başarısız: {}"
+msgstr "تعذّرت الاستعادة: {}"
+
+msgid "Çöpü boşalt"
+msgstr "إفراغ السلة"
+
+msgid "Çöpteki tüm öğeler kalıcı olarak silinecek. Bu işlem geri alınamaz."
+msgstr "ستُحذف كل عناصر السلة نهائيًا. لا يمكن التراجع."
+
+msgid "Çöp boşaltıldı"
+msgstr "أُفرغت السلة"
+
+msgid "Boşaltma başarısız: {}"
+msgstr "تعذّر الإفراغ: {}"
+
+msgid "Sertifika kaydedilemedi: {}"
+msgstr "تعذّر حفظ الشهادة: {}"
+
+msgid "{} sunucusunun sertifikası tanınmış bir yetkiliyle doğrulanamadı (sunucunun kendi sertifikası olabilir).\n\nSHA-256:\n{}\n\nYalnızca sunucunun yöneticisi bu parmak izini doğruluyorsa güvenin."
+msgstr "تعذّر التحقق من شهادة الخادم {} لدى جهة معروفة (قد تكون شهادة الخادم الخاصة).\n\nSHA-256:\n{}\n\nلا تثق بها إلا إذا أكّد مدير الخادم هذه البصمة."
+
+msgid "Sertifika doğrulanamadı"
+msgstr "شهادة غير متحقق منها"
+
+msgid "Güven ve bağlan"
+msgstr "الوثوق والاتصال"
+
+msgid "Çöp"
+msgstr "سلة المحذوفات"
+
+msgid "Çöp — {} öğe"
+msgstr "سلة المحذوفات — العناصر: {}"
+
+msgid "Klasörün bulunduğu aygıt kaldırıldı"
+msgstr "أُزيل الجهاز الذي يحوي هذا المجلد"
+
+msgid "USB Depolama"
+msgstr "وحدة تخزين USB"
+
+msgid " dosya"
+msgstr " ملفات"
+
+msgid "Bağlan"
+msgstr "اتصال"
+
+msgid "İçe Aktar…"
+msgstr "استيراد…"
+
+msgid "Önizleme"
+msgstr "معاينة"
+
+msgid "Önizleme ✓"
+msgstr "معاينة ✓"
+
+msgid "Ara…"
+msgstr "بحث…"
+
+msgid "Dosyalarda ara…"
+msgstr "بحث داخل الملفات…"
+
+msgid "Dosya içinde"
+msgstr "داخل الملفات"
+
+msgid "YERLER"
+msgstr "الأماكن"
+
+msgid "AYGITLAR"
+msgstr "الأجهزة"
+
+msgid "AĞ"
+msgstr "الشبكة"
+
+msgid "İzinler: "
+msgstr "الأذونات: "
+
+msgid "Çalıştırma iznini değiştir"
+msgstr "تغيير إذن التنفيذ"
+
+msgid "Yönetici olarak"
+msgstr "كمدير"
+
+msgid "Aktarımlar"
+msgstr "عمليات النقل"
+
+msgid "Bitenleri temizle"
+msgstr "مسح المنتهية"
+
+msgid "Sunucuya bağlan"
+msgstr "الاتصال بخادم"
+
+msgid "Adres"
+msgstr "العنوان"
+
+msgid "Kullanıcı adı (isteğe bağlı)"
+msgstr "اسم المستخدم (اختياري)"
+
+msgid "smb://sunucu/paylaşım"
+msgstr "smb://server/share"
+
+msgid "Yol veya smb://sunucu/paylaşım"
+msgstr "مسار أو smb://server/share"
+
+msgid "Parolayı anahtarlıkta sakla"
+msgstr "حفظ كلمة المرور في سلسلة المفاتيح"
+
+msgid "Kes"
+msgstr "قص"
+
+msgid "Sıkıştır"
+msgstr "ضغط"
+
+msgid "Derleme çıktılarını ve önbellekleri hariç tut"
+msgstr "استبعاد نواتج البناء والذاكرة المخبأة"
+
+msgid "Ek olarak hariç tut"
+msgstr "استبعاد أيضًا"
+
+msgid "örn. *.img, .git"
+msgstr "مثل *.img, .git"
+
+msgid "Arşiv adı"
+msgstr "اسم الأرشيف"
+
+msgid "Yeniden adlandır…"
+msgstr "إعادة التسمية…"
+
+msgid "Buraya çıkar"
+msgstr "استخراج هنا"
+
+msgid "Yeniden adlandır"
+msgstr "إعادة التسمية"
+
+msgid "Ayarlar"
+msgstr "الإعدادات"
+
+msgid "HAKKINDA"
+msgstr "حول"
+
+msgid "BacakOS dosya yöneticisi — GPL-3.0"
+msgstr "مدير ملفات BacakOS — GPL-3.0"
+
+msgid "Gizli dosyaları göster"
+msgstr "إظهار الملفات المخفية"
+
+msgid "Koyu tema"
+msgstr "سمة داكنة"
+
+msgid "Varsayılan görünüm"
+msgstr "العرض الافتراضي"
+
+msgid "Dil"
+msgstr "اللغة"
+
+msgid "Birlikte Aç…"
+msgstr "فتح بواسطة…"
+
+msgid "Varsayılan yap"
+msgstr "جعله الافتراضي"
+
+msgid "Seç"
+msgstr "تحديد"
+
+msgid "Üst"
+msgstr "لأعلى"
+
+msgid "Ana dizin"
+msgstr "المجلد الشخصي"
+
+msgid "Yakınlaştır"
+msgstr "تكبير"
+
+msgid "Uzaklaştır"
+msgstr "تصغير"
+
+msgid "Duraklat"
+msgstr "إيقاف مؤقت"
+
+msgid "Çıkar"
+msgstr "إخراج"
+
+msgid "Yolu düzenle"
+msgstr "تحرير المسار"
+
+msgid "Son Dosyalar"
+msgstr "الملفات الحديثة"
+
+msgid "KATEGORİLER"
+msgstr "الفئات"
+
+msgid "Görseller"
+msgstr "الصور"
+
+msgid "Ses"
+msgstr "الصوت"
+
+msgid "Arşivler"
+msgstr "الأرشيفات"
+
+msgid "Tür"
+msgstr "النوع"
+
+msgid "Tarih"
+msgstr "التاريخ"
+
+msgid "Taşı"
+msgstr "نقل"
+
+msgid "Daha Fazla"
+msgstr "المزيد"
+
+msgid "Çıkart"
+msgstr "استخراج"
+
+msgid "Geri Yükle"
+msgstr "استعادة"
+
+msgid "Çöpü Boşalt"
+msgstr "إفراغ السلة"
+
+msgid "Dahili Depolama"
+msgstr "التخزين الداخلي"
+
+msgid "Klasör"
+msgstr "مجلد"
+
+msgid "MP3 sesi"
+msgstr "صوت MP3"
+
+msgid "FLAC sesi"
+msgstr "صوت FLAC"
+
+msgid "OGG sesi"
+msgstr "صوت OGG"
+
+msgid "WAV sesi"
+msgstr "صوت WAV"
+
+msgid "AAC sesi"
+msgstr "صوت AAC"
+
+msgid "M4A sesi"
+msgstr "صوت M4A"
+
+msgid "Opus sesi"
+msgstr "صوت Opus"
+
+msgid "MP4 videosu"
+msgstr "فيديو MP4"
+
+msgid "MKV videosu"
+msgstr "فيديو MKV"
+
+msgid "AVI videosu"
+msgstr "فيديو AVI"
+
+msgid "MOV videosu"
+msgstr "فيديو MOV"
+
+msgid "WebM videosu"
+msgstr "فيديو WebM"
+
+msgid "JPEG görüntüsü"
+msgstr "صورة JPEG"
+
+msgid "PNG görüntüsü"
+msgstr "صورة PNG"
+
+msgid "GIF görüntüsü"
+msgstr "صورة GIF"
+
+msgid "WebP görüntüsü"
+msgstr "صورة WebP"
+
+msgid "SVG görüntüsü"
+msgstr "صورة SVG"
+
+msgid "PDF belgesi"
+msgstr "مستند PDF"
+
+msgid "Word belgesi"
+msgstr "مستند Word"
+
+msgid "Excel çalışma sayfası"
+msgstr "مصنف Excel"
+
+msgid "Sunum"
+msgstr "عرض تقديمي"
+
+msgid "ZIP arşivi"
+msgstr "أرشيف ZIP"
+
+msgid "7-Zip arşivi"
+msgstr "أرشيف 7-Zip"
+
+msgid "RAR arşivi"
+msgstr "أرشيف RAR"
+
+msgid "Debian paketi"
+msgstr "حزمة ديبيان"
+
+msgid "RPM paketi"
+msgstr "حزمة RPM"
+
+msgid "Metin dosyası"
+msgstr "ملف نصي"
+
+msgid "Günlük dosyası"
+msgstr "ملف سجل"
+
+msgid "Kabuk betiği"
+msgstr "سكربت صدفة"
+
+msgid "Rust kaynağı"
+msgstr "شيفرة Rust"
+
+msgid "Python betiği"
+msgstr "سكربت Python"
+
+msgid "HTML belgesi"
+msgstr "مستند HTML"
+
+msgid "CSS dosyası"
+msgstr "ملف CSS"
+
+msgid "JSON verisi"
+msgstr "بيانات JSON"
+
+msgid "XML belgesi"
+msgstr "مستند XML"
+
+msgid "Yapılandırma dosyası"
+msgstr "ملف إعدادات"
+
+msgid "Dosya Yöneticisi"
+msgstr "مدير الملفات"
+
+msgid "Modern, dokunmatik dostu, korumalı dosya yöneticisi"
+msgstr "مدير ملفات حديث ومحمي وملائم للمس"
+
+msgid "Bağlantı bekleniyor…"
+msgstr "في انتظار الاتصال…"
+
+msgid "Öğretmen Ekranı"
+msgstr "شاشة المعلم"
+
+msgid "Öğretmen ekranı bekleniyor…"
+msgstr "في انتظار شاشة المعلم…"
+
+msgid "Öğretmeniniz dosya istiyor."
+msgstr "يطلب معلمك ملفات."
+
+msgid "{} bayt"
+msgstr "{} بايت"
+
+msgid "✓  {} öğretmene gönderildi"
+msgstr "✓  أُرسل {} إلى المعلم"
+
+msgid "bilinmeyen hata"
+msgstr "خطأ غير معروف"
+
+msgid "✗  {}: klasör gönderilemez, içindeki dosyaları seçin"
+msgstr "✗  {}: لا يمكن إرسال مجلد، اختر الملفات التي بداخله"
+
+msgid "✗  {}: dosya bulunamadı"
+msgstr "✗  {}: لم يُعثر على الملف"
+
+msgid "⏳  {} ({}) gönderiliyor…"
+msgstr "⏳  جارٍ إرسال {} ({})…"
+
+msgid "Panoda dosya yok: dosya yöneticisinde dosyayı seçip Ctrl+C ile kopyalayın, sonra burada Ctrl+V'ye basın"
+msgstr "لا يوجد ملف في الحافظة: حدّد الملف في مدير الملفات وانسخه بـ Ctrl+C ثم اضغط هنا Ctrl+V"
+
+msgid "Gönderilecek dosyaları seçin"
+msgstr "اختر الملفات للإرسال"
+
+msgid "Öğretmene Dosya Gönder"
+msgstr "إرسال ملفات إلى المعلم"
+
+msgid "📂  Dosyaları buraya sürükleyip bırakın"
+msgstr "📂  اسحب الملفات وأفلتها هنا"
+
+msgid "ya da dosya yöneticisinde kopyalayıp (Ctrl+C) burada yapıştırın (Ctrl+V)"
+msgstr "أو انسخها في مدير الملفات (Ctrl+C) وألصقها هنا (Ctrl+V)"
+
+msgid "Dosya Seç…"
+msgstr "اختيار ملف…"
+
+msgid "Gönderilenler"
+msgstr "الملفات المرسلة"
+
+msgid "Ekran öğretmen tarafından kilitlendi"
+msgstr "أقفل المعلم الشاشة"
+
+msgid "Lütfen öğretmeninizi dinleyin."
+msgstr "استمع إلى معلمك من فضلك."
+
+msgid "Öğretmen Mesajı"
+msgstr "رسالة من المعلم"
+
+msgid "Öğretmenden dosya geldi: {}\nKonum: {}"
+msgstr "ملف من المعلم: {}\nالموقع: {}"
+
+msgid "Öğretmenden dosya geldi"
+msgstr "ملف من المعلم"
+
+msgid "Öğretmene gönderilecek dosyaları seçin"
+msgstr "اختر الملفات المراد إرسالها إلى المعلم"
+
+msgid "Öğretmen sunucusu bulunamadı"
+msgstr "لم يُعثر على خادم المعلم"
+
+msgid "{}: dosya bulunamadı"
+msgstr "{}: لم يُعثر على الملف"
+
+msgid "{}: dosya çok büyük (en çok {} MB)"
+msgstr "{}: الملف كبير جدًا (الحد الأقصى {} م.ب)"
+
+msgid "{}: okunamadı: {}"
+msgstr "{}: تعذّرت القراءة: {}"
+
+msgid "{}: gönderilemedi: {}"
+msgstr "{}: تعذّر الإرسال: {}"
+
+msgid "bulunamadı"
+msgstr "غير موجود"
+
+msgid "yapılandırma"
+msgstr "الإعداد"
+
+msgid "otomatik keşif"
+msgstr "البحث التلقائي"
+
+msgid "Kimlik"
+msgstr "الهوية"
+
+msgid "Bilgisayar"
+msgstr "الحاسوب"
+
+msgid "Sunucu"
+msgstr "الخادم"
+
+msgid "Bağlantı"
+msgstr "الاتصال"
+
+msgid "erişilebilir"
+msgstr "متاح"
+
+msgid "ERİŞİLEMİYOR"
+msgstr "غير متاح"
+
+msgid "Anahtar"
+msgstr "المفتاح"
+
+msgid "yok"
+msgstr "لا يوجد"
+
+msgid "etkin"
+msgstr "مفعّل"
+
+msgid "Ekran yakalama"
+msgstr "التقاط الشاشة"
+
+msgid "Yardım istiyorum"
+msgstr "أحتاج إلى المساعدة"
+
+msgid "Yardım isteği öğretmene iletildi."
+msgstr "أُرسل طلب المساعدة إلى المعلم."
+
+msgid "Sunucu hatası: HTTP {}"
+msgstr "خطأ في الخادم: HTTP {}"
+
+msgid "Gönderilemedi: {}"
+msgstr "تعذّر الإرسال: {}"
+
+msgid "Öğretmenden Yardım İste"
+msgstr "طلب المساعدة من المعلم"
+
+msgid "Mesajınız (isteğe bağlı):"
+msgstr "رسالتك (اختيارية):"
+
+msgid "Yardım isteğiniz öğretmene iletildi."
+msgstr "أُرسل طلب مساعدتك إلى المعلم."
+
+msgid "Yardım isteği gönderilemedi: {}"
+msgstr "تعذّر إرسال طلب المساعدة: {}"
+
+msgid "Öğretmen Sunucusu"
+msgstr "خادم المعلم"
+
+msgid "Öğretmen bilgisayarının adresi (ör. 192.168.1.10:8080). Boş bırakılırsa ağda otomatik aranır."
+msgstr "عنوان حاسوب المعلم (مثل 192.168.1.10:8080). إذا تُرك فارغًا فسيُبحث عنه تلقائيًا في الشبكة."
+
+msgid "Öğretmen sunucusu (boş = otomatik)"
+msgstr "خادم المعلم (فارغ = تلقائي)"
+
+msgid "tüm bilgisayar"
+msgstr "الحاسوب كله"
+
+msgid "yalnızca bu kullanıcı"
+msgstr "هذا المستخدم فقط"
+
+msgid "Sunucu ayarı kaydedildi ({}): {}"
+msgstr "حُفظ إعداد الخادم ({}): {}"
+
+msgid "Parmak Kaldır"
+msgstr "رفع اليد"
+
+msgid "Sunucu Ayarla"
+msgstr "ضبط الخادم"
+
+msgid "Takip Öğrenci İstemcisi"
+msgstr "عميل الطالب Takip"
+
+msgid "Laboratuvar Öğrenci Ajanı"
+msgstr "وكيل الطالب لمختبر الحاسوب"
+
+msgid "Öğretmenden yardım isteyin veya laboratuvar bağlantı durumunu görün"
+msgstr "اطلب المساعدة من المعلم أو اطّلع على حالة الاتصال"
+
+msgid "Parmak Kaldır (Öğretmenden Yardım İste)"
+msgstr "رفع اليد (طلب المساعدة من المعلم)"
+
+msgid "Parmak kaldırın: isteğiniz öğretmenin Takip panelinde görünür"
+msgstr "ارفع يدك: يظهر طلبك في لوحة Takip لدى المعلم"
+
+msgid "Seçim yoksa komutlar <strong>tüm çevrimiçi</strong> bilgisayarlara gider"
+msgstr "دون تحديد تُرسل الأوامر إلى <strong>كل الحواسيب المتصلة</strong>"
+
+msgid "Sunucuda ajan paketi bulunamadı. Öğretmen bilgisayarında <code>make deb</code> çalıştırın ya da takip-server paketini kurun."
+msgstr "لم يُعثر على حزمة الوكيل في الخادم. شغّل <code>make deb</code> على حاسوب المعلم أو ثبّت حزمة takip-server."
+
+msgid "Ajan zaten kuruluysa başka bir şey yapmaya gerek yok: öğrenciler bu sunucuyu yerel ağda kendiliğinden bulur. Öğrenci kendi bilgisayarında da uygulama menüsündeki <strong>Takip Öğrenci İstemcisi → Sunucu Ayarla</strong> ile adresi elle girebilir."
+msgstr "إذا كان الوكيل مثبّتًا فلا حاجة إلى شيء آخر: يجد الطلاب هذا الخادم تلقائيًا في الشبكة المحلية. ويمكن أيضًا إدخال العنوان يدويًا على حاسوب الطالب من قائمة التطبيقات <strong>عميل الطالب Takip ← ضبط الخادم</strong>."
+
+msgid "Anahtar etkinken yalnızca bu sunucu öğrencilere komut gönderebilir ve yalnızca anahtarlı öğrenciler bağlanabilir. Anahtar, o anda <strong>çevrimiçi</strong> olan bütün öğrencilere otomatik dağıtılır; çevrimdışı olanlara yukarıdaki kurulum komutuyla yeniden kurulum gerekir."
+msgstr "عند تفعيل المفتاح لا يستطيع إرسال الأوامر إلى الطلاب إلا هذا الخادم، ولا يتصل إلا الطلاب الذين لديهم المفتاح. يُوزَّع المفتاح تلقائيًا على كل الطلاب <strong>المتصلين</strong> في تلك اللحظة؛ أما غير المتصلين فيلزم إعادة التثبيت لديهم بالأمر أعلاه."
+
+msgid "Lütfen dosyanızı öğretmene gönderin."
+msgstr "أرسل ملفك إلى المعلم من فضلك."
+
+msgid "Seçili bilgisayarların tam çözünürlüklü ekran görüntüsünü al"
+msgstr "التقاط شاشة الحواسيب المحددة بالدقة الكاملة"
+
+msgid "Tüm ekranınızı öğrencilerin ekranında tam ekran gösterir"
+msgstr "يعرض شاشتك كاملة على شاشات الطلاب بملء الشاشة"
+
+msgid "Seçeceğiniz tek bir pencereyi öğrencilerin ekranında tam ekran gösterir"
+msgstr "يعرض نافذة واحدة تختارها على شاشات الطلاب بملء الشاشة"
+
+msgid "Öğrenci kullanıcılar Xfce panelini, masaüstünü ve oturum ayarlarını değiştiremez (sudo grubu etkilenmez)"
+msgstr "لا يستطيع الطلاب تغيير لوحة Xfce وسطح المكتب وإعدادات الجلسة (لا تتأثر مجموعة sudo)"
+
+msgid "Öğrencilerde dosya teslim penceresi açar; gelen dosyalar cihaz adına göre klasörlenir"
+msgstr "يفتح لدى الطلاب نافذة تسليم الملفات؛ وتُرتَّب الملفات الواردة في مجلدات باسم الجهاز"
+
+msgid "Öğrenci kurulumu, güvenlik duvarı ve güvenlik anahtarı"
+msgstr "التثبيت لدى الطلاب والجدار الناري ومفتاح الأمان"
+
+msgid "Kullanma kılavuzu"
+msgstr "دليل الاستخدام"
+
+msgid "Bilgisayar veya öğrenci ara..."
+msgstr "ابحث عن حاسوب أو طالب..."
+
+msgid "Sınav süreniz 10 dakika içinde sona erecektir."
+msgstr "ينتهي وقت الاختبار بعد 10 دقائق."
+
+msgid "ls -la ~/Masaüstü"
+msgstr "ls -la ~/Desktop"
+
+msgid "~/Masaüstü"
+msgstr "~/Desktop"
+
+msgid "Tarayıcı tam ekranından Esc'yi basılı tutarak da çıkabilirsiniz"
+msgstr "يمكنك أيضًا الخروج من ملء الشاشة في المتصفح بالضغط المطوّل على Esc"
+
+msgid "Takip Master — Sınıf Yönetimi"
+msgstr "Takip Master — إدارة الصف"
+
+msgid "Anlık Görüntü"
+msgstr "لقطة"
+
+msgid "Canlı İzle"
+msgstr "مشاهدة مباشرة"
+
+msgid "Uzaktan Kontrol"
+msgstr "تحكم عن بعد"
+
+msgid "Ekran Sunumu"
+msgstr "عرض الشاشة"
+
+msgid "Pencere Sunumu"
+msgstr "عرض نافذة"
+
+msgid "Ekranı Kilitle"
+msgstr "قفل الشاشة"
+
+msgid "Kilidi Aç"
+msgstr "إلغاء القفل"
+
+msgid "İnterneti Kes"
+msgstr "قطع الإنترنت"
+
+msgid "İnterneti Aç"
+msgstr "فتح الإنترنت"
+
+msgid "Öğrenciyi Kısıtla"
+msgstr "تقييد الطالب"
+
+msgid "Kısıtlamayı Kaldır"
+msgstr "رفع التقييد"
+
+msgid "Mesaj Gönder"
+msgstr "إرسال رسالة"
+
+msgid "Komut Çalıştır"
+msgstr "تشغيل أمر"
+
+msgid "Site Aç"
+msgstr "فتح موقع"
+
+msgid "Dosya Gönder"
+msgstr "إرسال ملف"
+
+msgid "Dosya Al"
+msgstr "جمع الملفات"
+
+msgid "Oturumu Kapat"
+msgstr "إنهاء الجلسة"
+
+msgid "Kılavuz"
+msgstr "الدليل"
+
+msgid "Bilgisayarlar"
+msgstr "الحواسيب"
+
+msgid "Tümünü Seç"
+msgstr "تحديد الكل"
+
+msgid "Seçimi Temizle"
+msgstr "مسح التحديد"
+
+msgid "Komut Sonuçları"
+msgstr "نتائج الأوامر"
+
+msgid "İşlem Günlüğü"
+msgstr "سجل العمليات"
+
+msgid "[Takip Master] Panel hazır."
+msgstr "[Takip Master] اللوحة جاهزة."
+
+msgid "0 Çevrimiçi | 0 Seçili"
+msgstr "0 متصل | 0 محدد"
+
+msgid "Sunucu: …"
+msgstr "الخادم: …"
+
+msgid "Ekran Boyutu:"
+msgstr "حجم الشاشة:"
+
+msgid "Anlık Görüntü Al"
+msgstr "التقاط لقطة"
+
+msgid "Mesaj Gönder…"
+msgstr "إرسال رسالة…"
+
+msgid "Komut Çalıştır…"
+msgstr "تشغيل أمر…"
+
+msgid "Site Aç…"
+msgstr "فتح موقع…"
+
+msgid "Dosya Gönder…"
+msgstr "إرسال ملف…"
+
+msgid "Dosya Al…"
+msgstr "جمع الملفات…"
+
+msgid "Parmak Kaldırmayı Temizle"
+msgstr "خفض اليد"
+
+msgid "Bilgisayarı Kapat"
+msgstr "إيقاف تشغيل الحاسوب"
+
+msgid "Listeden Kaldır (çevrimdışı)"
+msgstr "إزالة من القائمة (غير متصل)"
+
+msgid "Öğrencilere Mesaj Gönder"
+msgstr "إرسال رسالة إلى الطلاب"
+
+msgid "Başlık"
+msgstr "العنوان"
+
+msgid "Mesaj (öğrenci ekranında pencere olarak gösterilir; Ctrl+Enter ile gönder)"
+msgstr "الرسالة (تظهر في نافذة على شاشة الطالب؛ أرسل بـ Ctrl+Enter)"
+
+msgid "Komut / Betik Çalıştır"
+msgstr "تشغيل أمر / سكربت"
+
+msgid "Hazır komutlar"
+msgstr "أوامر جاهزة"
+
+msgid "— seçin —"
+msgstr "— اختر —"
+
+msgid "Sistem durumu (uptime, bellek, disk)"
+msgstr "حالة النظام (uptime والذاكرة والقرص)"
+
+msgid "En çok işlemci kullanan süreçler"
+msgstr "العمليات الأكثر استهلاكًا للمعالج"
+
+msgid "Tarayıcıları kapat"
+msgstr "إغلاق المتصفحات"
+
+msgid "Web sitesi aç (örnek)"
+msgstr "فتح موقع ويب (مثال)"
+
+msgid "IP adresleri"
+msgstr "عناوين IP"
+
+msgid "Sistemi güncelle (root)"
+msgstr "تحديث النظام (root)"
+
+msgid "Bash komutu"
+msgstr "أمر Bash"
+
+msgid "root olarak çalıştır (sistem ajanı gerekir)"
+msgstr "التشغيل كـ root (يلزم وكيل النظام)"
+
+msgid "Zaman aşımı"
+msgstr "المهلة"
+
+msgid "Çalıştır"
+msgstr "تشغيل"
+
+msgid "Öğrencilerde Web Sitesi Aç"
+msgstr "فتح موقع ويب لدى الطلاب"
+
+msgid "Öğrencilerden Dosya Al"
+msgstr "جمع الملفات من الطلاب"
+
+msgid "Öğrencinin penceresinde görünecek mesaj"
+msgstr "الرسالة التي ستظهر في نافذة الطالب"
+
+msgid "Öğrencilerde Pencereyi Aç"
+msgstr "فتح النافذة لدى الطلاب"
+
+msgid "Pencereyi Kapat"
+msgstr "إغلاق النافذة"
+
+msgid "Toplanan dosyalar"
+msgstr "الملفات المجموعة"
+
+msgid "Öğrencideki hedef klasör (boş = Masaüstü)"
+msgstr "المجلد الهدف لدى الطالب (فارغ = سطح المكتب)"
+
+msgid "Kurulum ve Bağlantı"
+msgstr "التثبيت والاتصال"
+
+msgid "1. Ağ / Güvenlik Duvarı"
+msgstr "1. الشبكة / الجدار الناري"
+
+msgid "Kontrol ediliyor…"
+msgstr "جارٍ الفحص…"
+
+msgid "Güvenlik Duvarını Düzelt"
+msgstr "إصلاح الجدار الناري"
+
+msgid "Yeniden Test Et"
+msgstr "إعادة الاختبار"
+
+msgid "2. Öğrenci bilgisayarlarına kurulum"
+msgstr "2. التثبيت على حواسيب الطلاب"
+
+msgid "Her öğrenci bilgisayarında bir kez, terminalde çalıştırın. Ajan paketi bu bilgisayardan indirilir, sunucu adresi ve güvenlik anahtarı otomatik ayarlanır:"
+msgstr "شغّله مرة واحدة في الطرفية على كل حاسوب طالب. تُنزَّل حزمة الوكيل من هذا الحاسوب، ويُضبط عنوان الخادم ومفتاح الأمان تلقائيًا:"
+
+msgid "3. Güvenlik anahtarı"
+msgstr "3. مفتاح الأمان"
+
+msgid "Anahtar Oluştur ve Dağıt"
+msgstr "إنشاء المفتاح وتوزيعه"
+
+msgid "Anahtarı Kapat"
+msgstr "تعطيل المفتاح"
+
+msgid "Henüz sonuç yok."
+msgstr "لا نتائج بعد."
+
+msgid "Görüntüleyici"
+msgstr "العارض"
+
+msgid "Metin Yaz…"
+msgstr "كتابة نص…"
+
+msgid "Mesaj…"
+msgstr "رسالة…"
+
+msgid "Tam Ekran"
+msgstr "ملء الشاشة"
+
+msgid "İndir"
+msgstr "تنزيل"
+
+msgid "Görüntü bekleniyor…"
+msgstr "في انتظار الصورة…"
+
+msgid "Anlık Görüntüler"
+msgstr "اللقطات"
+
+msgid "{} Çevrimiçi | {} Seçili"
+msgstr "{} متصل | {} محدد"
+
+msgid "<strong>{}</strong> bilgisayar seçili — komutlar yalnızca bunlara gider"
+msgstr "حُدِّد <strong>{}</strong> من الحواسيب — تُرسل الأوامر إليها فقط"
+
+msgid "Seçim yok — komutlar <strong>tüm çevrimiçi ({})</strong> bilgisayarlara gider"
+msgstr "لا تحديد — تُرسل الأوامر إلى <strong>كل الحواسيب المتصلة ({})</strong>"
+
+msgid "Bağlı öğrenci bilgisayarı yok"
+msgstr "لا يوجد حاسوب طالب متصل"
+
+msgid "Öğrenci bilgisayarlarında <strong>takip-agent</strong> çalıştığında burada otomatik belirir. Ajanlar sunucuyu yerel ağda kendiliğinden bulur (UDP {})."
+msgstr "عند تشغيل <strong>takip-agent</strong> على حواسيب الطلاب تظهر هنا تلقائيًا. تجد الوكلاء الخادم بنفسها في الشبكة المحلية (UDP {})."
+
+msgid "Bu sunucunun adres(ler)i:"
+msgstr "عنوان هذا الخادم:"
+
+msgid "Kurulum ve Bağlantı Ayarlarını Aç"
+msgstr "فتح إعدادات التثبيت والاتصال"
+
+msgid "Sistem ajanı (root)"
+msgstr "وكيل النظام (root)"
+
+msgid "çalışıyor"
+msgstr "يعمل"
+
+msgid "Son hata"
+msgstr "آخر خطأ"
+
+msgid "YARDIM"
+msgstr "مساعدة"
+
+msgid "KİLİTLİ"
+msgstr "مقفل"
+
+msgid "AĞ KESİK"
+msgstr "الشبكة مقطوعة"
+
+msgid "Öğrenci kısıtlaması açık (Xfce kiosk)"
+msgstr "تقييد الطلاب مفعّل (وضع Xfce kiosk)"
+
+msgid "KISITLI"
+msgstr "مقيّد"
+
+msgid "Ajan sürümü {}, sunucu {}. Güncellemek için Kurulum penceresindeki komutu bu bilgisayarda çalıştırın."
+msgstr "إصدار الوكيل {}، والخادم {}. للتحديث شغّل على هذا الحاسوب الأمر الموجود في نافذة التثبيت."
+
+msgid "Önizleme bekleniyor…"
+msgstr "في انتظار المعاينة…"
+
+msgid "Ekran yakalama aracı yok"
+msgstr "لا توجد أداة التقاط شاشة"
+
+msgid "Kullanıcı oturumu açık değil"
+msgstr "لا توجد جلسة مستخدم مفتوحة"
+
+msgid "Çevrimdışı"
+msgstr "غير متصل"
+
+msgid "Çevrimiçi bilgisayar yok"
+msgstr "لا يوجد حاسوب متصل"
+
+msgid "Komut kuyruğa alındı: {} ({} hedef)"
+msgstr "أُضيف الأمر إلى الانتظار: {} ({} هدف)"
+
+msgid "Sistem ajanı (root) çalışmayan {} bilgisayar atlandı"
+msgstr "تُجووز {} من الحواسيب التي لا يعمل عليها وكيل النظام (root)"
+
+msgid "Hata: {}"
+msgstr "خطأ: {}"
+
+msgid "{} bilgisayarın oturumu kapatılacak. Emin misiniz?"
+msgstr "ستُنهى الجلسة على {} من الحواسيب. هل أنت متأكد؟"
+
+msgid "{} bilgisayar yeniden başlatılacak. Emin misiniz?"
+msgstr "سيُعاد تشغيل {} من الحواسيب. هل أنت متأكد؟"
+
+msgid "{} bilgisayar kapatılacak. Emin misiniz?"
+msgstr "سيُوقف تشغيل {} من الحواسيب. هل أنت متأكد؟"
+
+msgid "{} seçili bilgisayar"
+msgstr "{} من الحواسيب المحددة"
+
+msgid "tüm çevrimiçi bilgisayarlar"
+msgstr "كل الحواسيب المتصلة"
+
+msgid "Mesaj Gönder → {}"
+msgstr "إرسال رسالة ← {}"
+
+msgid "Mesaj metnini alttaki kutuya yazın"
+msgstr "اكتب نص الرسالة في الحقل أدناه"
+
+msgid "Mesaj gönderilemedi: seçili bilgisayarlarda açık kullanıcı oturumu yok"
+msgstr "لم تُرسل الرسالة: لا توجد جلسة مستخدم مفتوحة على الحواسيب المحددة"
+
+msgid "Mesaj gönderildi ({} bilgisayar)"
+msgstr "أُرسلت الرسالة ({} من الحواسيب)"
+
+msgid "Adres http:// veya https:// ile başlamalı"
+msgstr "يجب أن يبدأ العنوان بـ http:// أو https://"
+
+msgid "Öğrencilerden Dosya Al → {}"
+msgstr "جمع الملفات من الطلاب ← {}"
+
+msgid "Dosya teslim penceresi açılıyor ({} bilgisayar)"
+msgstr "جارٍ فتح نافذة التسليم ({} من الحواسيب)"
+
+msgid "Dosya teslim pencereleri kapatılıyor"
+msgstr "جارٍ إغلاق نوافذ التسليم"
+
+msgid "Sunucudaki klasör: {} (her cihaz için ayrı alt klasör)"
+msgstr "المجلد على الخادم: {} (مجلد فرعي لكل جهاز)"
+
+msgid "Henüz dosya gelmedi."
+msgstr "لم تصل ملفات بعد."
+
+msgid "{} dosya"
+msgstr "{} من الملفات"
+
+msgid "Liste alınamadı: {}"
+msgstr "تعذّر جلب القائمة: {}"
+
+msgid "{} silinsin mi?"
+msgstr "حذف {}؟"
+
+msgid "Dosya seçin"
+msgstr "اختر ملفًا"
+
+msgid "Yükleniyor: {} ({} MB)…"
+msgstr "جارٍ الرفع: {} ({} م.ب)…"
+
+msgid "yükleme başarısız"
+msgstr "فشل الرفع"
+
+msgid "Bekleniyor…"
+msgstr "في الانتظار…"
+
+msgid "{}: ekran görüntüsü alındı"
+msgstr "{}: التُقطت لقطة الشاشة"
+
+msgid "Önce bir bilgisayar seçin"
+msgstr "حدّد حاسوبًا أولًا"
+
+msgid "Uzaktan kontrol için öğrenci bilgisayarında sistem ajanı (takip-system-agent) çalışmalı; salt izleme açılıyor"
+msgstr "للتحكم عن بعد يجب أن يعمل وكيل النظام (takip-system-agent) على حاسوب الطالب؛ ستُفتح المشاهدة فقط"
+
+msgid "Canlı İzleme"
+msgstr "المشاهدة المباشرة"
+
+msgid "Fare: taşıma, sol/sağ/orta tık, sürükleme ve tekerlek öğrenciye gider. Klavye: bu pencere açıkken basılan tuşlar (Ctrl/Alt kısayolları dahil) öğrencide yazılır."
+msgstr "الفأرة: يُرسل إلى الطالب التحريك والنقر الأيسر/الأيمن/الأوسط والسحب والعجلة. لوحة المفاتيح: تُكتب لدى الطالب المفاتيح المضغوطة أثناء فتح هذه النافذة (بما فيها اختصارات Ctrl/Alt)."
+
+msgid "Görüntü yaklaşık saniyede 2 kare yenilenir."
+msgstr "تتجدد الصورة نحو مرتين في الثانية."
+
+msgid "Sunucuya ulaşılamıyor — yeniden bağlanılıyor…"
+msgstr "الخادم غير متاح — جارٍ إعادة الاتصال…"
+
+msgid "Öğrenciden görüntü gelmiyor ({} sn) — bağlantı bekleniyor…"
+msgstr "لا تصل صورة من الطالب ({} ث) — في انتظار الاتصال…"
+
+msgid "Pencere"
+msgstr "نافذة"
+
+msgid "Öğrenci bilgisayarına yazılacak metin:"
+msgstr "النص الذي سيُكتب على حاسوب الطالب:"
+
+msgid "Tarayıcı ekran paylaşımını desteklemiyor (paneli http://127.0.0.1:8080 adresinden açın)"
+msgstr "المتصفح لا يدعم مشاركة الشاشة (افتح اللوحة من http://127.0.0.1:8080)"
+
+msgid "Ekran paylaşımı iptal edildi: {}"
+msgstr "أُلغيت مشاركة الشاشة: {}"
+
+msgid "Ekran yayını başladı"
+msgstr "بدأ بث الشاشة"
+
+msgid "Ekran yayını durduruldu"
+msgstr "توقف بث الشاشة"
+
+msgid "İpucu: bu komut yönetici yetkisi istiyor. <strong>root olarak çalıştır</strong> kutusunu işaretleyip yeniden deneyin."
+msgstr "تلميح: يحتاج هذا الأمر إلى صلاحيات المدير. حدّد <strong>التشغيل كـ root</strong> وحاول مجددًا."
+
+msgid "{}: uzaktan kontrol → {}"
+msgstr "{}: تحكم عن بعد ← {}"
+
+msgid "hata"
+msgstr "خطأ"
+
+msgid "HATA"
+msgstr "خطأ"
+
+msgid "{}: dosya teslim edildi ({})"
+msgstr "{}: سُلِّم الملف ({})"
+
+msgid "Dosya geldi: {}/{}"
+msgstr "وصل ملف: {}/{}"
+
+msgid "Yardım istiyor"
+msgstr "يطلب المساعدة"
+
+msgid "Bağlandı: {} ({})"
+msgstr "اتصل: {} ({})"
+
+msgid "Sunucuya ulaşılamıyor!"
+msgstr "الخادم غير متاح!"
+
+msgid "Sunucu: {}"
+msgstr "الخادم: {}"
+
+msgid "anahtar etkin"
+msgstr "المفتاح مفعّل"
+
+msgid "ağ engelli"
+msgstr "الشبكة محجوبة"
+
+msgid "Hazır"
+msgstr "جاهز"
+
+msgid "Sorun var"
+msgstr "توجد مشكلة"
+
+msgid "Bu bilgisayarın yerel ağ adresi bulunamadı."
+msgstr "لم يُعثر على عنوان هذا الحاسوب في الشبكة المحلية."
+
+msgid "Güvenlik anahtarı etkin."
+msgstr "مفتاح الأمان مفعّل."
+
+msgid "Anahtar yok: ağdaki herhangi bir bilgisayar öğretmen sunucusu gibi davranabilir."
+msgstr "لا يوجد مفتاح: يمكن لأي حاسوب في الشبكة أن ينتحل صفة خادم المعلم."
+
+msgid "Anahtarı Yenile ve Dağıt"
+msgstr "تجديد المفتاح وتوزيعه"
+
+msgid "Kopyalandı ✓"
+msgstr "نُسخ ✓"
+
+msgid "Yönetici parolası bekleniyor…"
+msgstr "في انتظار كلمة مرور المدير…"
+
+msgid "Güvenlik duvarı: {}"
+msgstr "الجدار الناري: {}"
+
+msgid "Yeni güvenlik anahtarı oluşturulup {} çevrimiçi bilgisayara dağıtılacak. Şu an çevrimdışı olan bilgisayarlar bağlanamayacak ve yeniden kurulum komutu gerekecek. Devam edilsin mi?"
+msgstr "سيُنشأ مفتاح أمان جديد ويُوزَّع على {} من الحواسيب المتصلة. لن تستطيع الحواسيب غير المتصلة الآن الاتصال، وستحتاج إلى أمر التثبيت مجددًا. متابعة؟"
+
+msgid "Güvenlik anahtarı kapatılacak ({} çevrimiçi bilgisayardan da kaldırılacak). Devam edilsin mi?"
+msgstr "سيُعطَّل مفتاح الأمان (ويُزال من {} من الحواسيب المتصلة). متابعة؟"
+
+msgid "Anahtar {} bilgisayara gönderildi; birkaç saniye içinde etkinleşecek."
+msgstr "أُرسل المفتاح إلى {} من الحواسيب؛ وسيُفعَّل خلال ثوانٍ."
+
+msgid "Öğretmen ekranı"
+msgstr "شاشة المعلم"
+
+msgid "Öğretmen ekran yayını sona erdi."
+msgstr "انتهى بث شاشة المعلم."
+
+msgid "Takip öğretmen paneline yalnızca sunucunun çalıştığı bilgisayardan erişilebilir.\nUzaktan erişim için sunucuyu TAKIP_DASHBOARD_REMOTE=1 ile başlatın.\n"
+msgstr "لا يمكن الوصول إلى لوحة Takip إلا من الحاسوب الذي يعمل عليه الخادم.\nللوصول عن بعد شغّل الخادم بـ TAKIP_DASHBOARD_REMOTE=1.\n"
+
+msgid "Ağ bağlantısı hazır: öğrenciler bu bilgisayarı bulabilir."
+msgstr "الشبكة جاهزة: يستطيع الطلاب العثور على هذا الحاسوب."
+
+msgid "Bu bilgisayar bir yerel ağa bağlı görünmüyor."
+msgstr "يبدو أن هذا الحاسوب غير متصل بشبكة محلية."
+
+msgid "{} güvenlik duvarı öğrencilerden gelen bağlantıları engelliyor (tcp/{} ve udp/{}). Paneldeki \"Güvenlik Duvarını Düzelt\" düğmesini kullanın."
+msgstr "يحجب الجدار الناري {} اتصالات الطلاب (tcp/{} وudp/{}). استخدم زر \"إصلاح الجدار الناري\" في اللوحة."
+
+msgid "Keşif paketi alınamadı; bir güvenlik duvarı udp/{} portunu engelliyor olabilir."
+msgstr "لم تصل حزمة الاكتشاف؛ ربما يحجب جدار ناري المنفذ udp/{}."
+
+msgid "Sunucu arka plan servisi olarak çalışıyor; yönetici parolası istenemiyor. Terminalde çalıştırın: sudo ufw allow {}/tcp && sudo ufw allow {}/udp"
+msgstr "يعمل الخادم خدمةً في الخلفية؛ لا يمكن طلب كلمة مرور المدير. شغّل في الطرفية: sudo ufw allow {}/tcp && sudo ufw allow {}/udp"
+
+msgid "Güvenlik duvarı kuralları eklendi."
+msgstr "أُضيفت قواعد الجدار الناري."
+
+msgid "{} çalıştırılamadı: {}"
+msgstr "تعذّر تشغيل {}: {}"
+
+msgid "{} klasör değil"
+msgstr "{} ليس مجلدًا"
+
+msgid "klasör oluşturulamadı: {}"
+msgstr "تعذّر إنشاء المجلد: {}"
+
+msgid "Keşif: {} yanıt verdi ama anahtar uyuşmuyor, yok sayılıyor"
+msgstr "الاكتشاف: أجاب {} لكن المفتاح غير مطابق، تُجووز"
+
+msgid "{} gönderilemedi: {}"
+msgstr "تعذّر إرسال {}: {}"
+
+msgid "Sunum görüntüleyicisi kapatılmış; yeniden açıldı"
+msgstr "كان عارض العرض مغلقًا؛ أُعيد فتحه"
+
+msgid "{}\n…(çıktı kısaltıldı)"
+msgstr "{}\n…(اختُصر الخرج)"
+
+msgid "Ekran yakalama yöntemi: {}"
+msgstr "طريقة التقاط الشاشة: {}"
+
+msgid "UYARI: Çalışan bir ekran yakalama yöntemi bulunamadı (Wayland'de grim / spectacle / gnome-screenshot; X11'de ffmpeg / imagemagick gerekir)"
+msgstr "تحذير: لم يُعثر على طريقة عاملة لالتقاط الشاشة (Wayland: grim / spectacle / gnome-screenshot؛ X11: ffmpeg / imagemagick)"
+
+msgid "Öğretmen sunucusu yerel ağda aranıyor (udp/{})..."
+msgstr "جارٍ البحث عن خادم المعلم في الشبكة المحلية (udp/{})..."
+
+msgid "UDP keşif yanıtsız; yerel alt ağ tcp/{} taranıyor..."
+msgstr "لا رد عبر UDP؛ جارٍ مسح الشبكة الفرعية المحلية على tcp/{}..."
+
+msgid "Öğretmen sunucusu bulundu: {}"
+msgstr "عُثر على خادم المعلم: {}"
+
+msgid "Sunucu bulunamadı; 5 sn sonra tekrar denenecek. (Elle ayar: /etc/takip/agent.conf içine SERVER=ip:8080)"
+msgstr "لم يُعثر على الخادم؛ ستُعاد المحاولة بعد 5 ث. (يدويًا: SERVER=ip:8080 في /etc/takip/agent.conf)"
+
+msgid "UYARI: {} sunucu kimliği doğrulanamadı (anahtar uyuşmuyor); bağlantı reddedildi"
+msgstr "تحذير: لم يُتحقق من هوية الخادم {} (المفتاح غير مطابق)؛ رُفض الاتصال"
+
+msgid "Sunucuya bağlandı: {} (kimlik: {}, rol: {})"
+msgstr "اتصل بالخادم: {} (الهوية: {}، الدور: {})"
+
+msgid "Geçersiz sunucu yanıtı: {}"
+msgstr "رد خادم غير صالح: {}"
+
+msgid "Sunucu {} beklenmeyen yanıt verdi: HTTP {} {}"
+msgstr "أعطى الخادم {} ردًا غير متوقع: HTTP {} {}"
+
+msgid "Anahtar uyuşmuyor: /etc/takip/key dosyası öğretmen ve öğrencide aynı olmalı"
+msgstr "المفتاح غير مطابق: يجب أن يكون الملف /etc/takip/key متماثلًا لدى المعلم والطالب"
+
+msgid "Sunucuya ulaşılamıyor ({}): {}"
+msgstr "الخادم غير متاح ({}): {}"
+
+msgid "Komut alındı: {} ({})"
+msgstr "وصل أمر: {} ({})"
+
+msgid "mesaj gösterildi"
+msgstr "عُرضت الرسالة"
+
+msgid "mesaj gösterilemedi (zenity/notify-send yok)"
+msgstr "تعذّر عرض الرسالة (zenity/notify-send غير موجود)"
+
+msgid "zaman aşımı ({} sn)"
+msgstr "انتهت المهلة ({} ث)"
+
+msgid "bash başlatılamadı"
+msgstr "تعذّر تشغيل bash"
+
+msgid "ekran görüntüsü alındı"
+msgstr "التُقطت الشاشة"
+
+msgid "ekran görüntüsü alınamadı (yakalama aracı yok veya Wayland izni verilmedi)"
+msgstr "تعذّر التقاط الشاشة (لا أداة أو لم يُمنح إذن Wayland)"
+
+msgid "adres açıldı"
+msgstr "فُتح العنوان"
+
+msgid "geçersiz adres veya xdg-open yok"
+msgstr "عنوان غير صالح أو xdg-open غير موجود"
+
+msgid "{} başlatılıyor"
+msgstr "جارٍ تشغيل {}"
+
+msgid "güvenlik anahtarı kaydedildi"
+msgstr "حُفظ مفتاح الأمان"
+
+msgid "güvenlik anahtarı kaldırıldı"
+msgstr "أُزيل مفتاح الأمان"
+
+msgid "anahtar dosyası yazılamadı: {}"
+msgstr "تعذّرت كتابة ملف المفتاح: {}"
+
+msgid "kilit kaldırıldı"
+msgstr "أُزيل القفل"
+
+msgid "oturum kilidi açıldı"
+msgstr "أُلغي قفل الجلسة"
+
+msgid "kilit zaten açık"
+msgstr "القفل ملغى بالفعل"
+
+msgid "ekran kilitlendi (kilit katmanı)"
+msgstr "قُفلت الشاشة (طبقة القفل)"
+
+msgid "kilitleme başarısız (python3-gi ya da ekran koruyucu yok)"
+msgstr "فشل القفل (python3-gi أو حافظة الشاشة غير موجودة)"
+
+msgid "geçersiz dosya kimliği"
+msgstr "هوية ملف غير صالحة"
+
+msgid "indirme hatası HTTP {}"
+msgstr "خطأ تنزيل HTTP {}"
+
+msgid "indirme hatası: {}"
+msgstr "خطأ تنزيل: {}"
+
+msgid "yazılamadı: {}"
+msgstr "تعذّرت الكتابة: {}"
+
+msgid "dosya teslim penceresi kapatıldı"
+msgstr "أُغلقت نافذة التسليم"
+
+msgid "dosya teslim penceresi açıldı"
+msgstr "فُتحت نافذة التسليم"
+
+msgid "dosya seçme penceresi açıldı (zenity)"
+msgstr "فُتحت نافذة اختيار الملفات (zenity)"
+
+msgid "pencere açılamadı (python3-gi veya zenity gerekli)"
+msgstr "تعذّر فتح النافذة (يلزم python3-gi أو zenity)"
+
+msgid "yayın görüntüleyici kapatıldı"
+msgstr "أُغلق عارض البث"
+
+msgid "yayın açıldı (yerel görüntüleyici, tam ekran)"
+msgstr "فُتح البث (عارض محلي، ملء الشاشة)"
+
+msgid "yayın açıldı ({})"
+msgstr "فُتح البث ({})"
+
+msgid "yayın varsayılan tarayıcıda açıldı"
+msgstr "فُتح البث في المتصفح الافتراضي"
+
+msgid "tarayıcı bulunamadı"
+msgstr "لم يُعثر على متصفح"
+
+msgid "girdi gönderilemedi: {}"
+msgstr "تعذّر إرسال الإدخال: {}"
+
+msgid "bilinmeyen tuş: {}"
+msgstr "مفتاح غير معروف: {}"
+
+msgid "'{}' karakteri öğrencinin klavye düzeninde ({}) yok"
+msgstr "المحرف '{}' غير موجود في تخطيط لوحة مفاتيح الطالب ({})"
+
+msgid "öğrencinin klavye düzeninde ({}) olmayan karakterler atlandı: {}"
+msgstr "تُجووزت محارف غير موجودة في تخطيط لوحة مفاتيح الطالب ({}): {}"
+
+msgid "uzaktan kontrol için öğrenci bilgisayarında takip-system-agent servisi (uinput) çalışmalı; X11'de xdotool da olur"
+msgstr "للتحكم عن بعد يجب أن تعمل خدمة takip-system-agent (uinput) على حاسوب الطالب؛ وفي X11 يصلح xdotool أيضًا"
+
+msgid "internet erişimi açıldı"
+msgstr "فُتح الوصول إلى الإنترنت"
+
+msgid "internet erişimi kesildi (nftables)"
+msgstr "قُطع الوصول إلى الإنترنت (nftables)"
+
+msgid "nftables hatası: {}"
+msgstr "خطأ nftables: {}"
+
+msgid "root yetkisi gerekiyor: öğrenci bilgisayarında takip-system-agent servisi çalışmalı"
+msgstr "تلزم صلاحية root: يجب أن تعمل خدمة takip-system-agent على حاسوب الطالب"
+
+msgid "internet erişimi açıldı (iptables)"
+msgstr "فُتح الوصول إلى الإنترنت (iptables)"
+
+msgid "root yetkisi gerekiyor: takip-system-agent servisi çalışmalı"
+msgstr "تلزم صلاحية root: يجب أن تعمل خدمة takip-system-agent"
+
+msgid "internet erişimi kesildi (iptables)"
+msgstr "قُطع الوصول إلى الإنترنت (iptables)"
+
+msgid "nftables / iptables bulunamadı"
+msgstr "لم يُعثر على nftables / iptables"
+
+msgid "eski kiosk dosyası yedeklenemedi: {}"
+msgstr "تعذّر حفظ نسخة من ملف kiosk القديم: {}"
+
+msgid "{} (takip-agent yazdı; panelden kaldırılır)\n{}"
+msgstr "{} (كتبه takip-agent؛ يُزال من اللوحة)\n{}"
+
+msgid "{} yazılamadı: {}"
+msgstr "تعذّرت كتابة {}: {}"
+
+msgid "öğrenci kısıtlaması açıldı (Xfce kiosk){}; masaüstü menüsü bir sonraki girişte kısıtlanır"
+msgstr "فُعِّل تقييد الطلاب (Xfce kiosk){}؛ تُقيَّد قائمة سطح المكتب من تسجيل الدخول التالي"
+
+msgid "öğrenci kısıtlaması kaldırıldı{}"
+msgstr "رُفع تقييد الطلاب{}"
+
+msgid "yeniden başlatma başarısız"
+msgstr "فشلت إعادة التشغيل"
+
+msgid "kapatma başarısız"
+msgstr "فشل إيقاف التشغيل"
+
+msgid "oturum kapatılamadı"
+msgstr "تعذّر إنهاء الجلسة"
+
+msgid "bilinmeyen güç işlemi: {}"
+msgstr "عملية طاقة غير معروفة: {}"
+
+msgid "Başka bir takip-agent ({}) çalışıyor, bitmesi bekleniyor"
+msgstr "يعمل takip-agent آخر ({})، في انتظار انتهائه"
+
+msgid "Grafik oturum bulundu: WAYLAND_DISPLAY={} DISPLAY={} masaüstü={}"
+msgstr "عُثر على جلسة رسومية: WAYLAND_DISPLAY={} DISPLAY={} سطح المكتب={}"
+
+msgid "Grafik oturum sona erdi, çıkılıyor"
+msgstr "انتهت الجلسة الرسومية، جارٍ الخروج"
+
+msgid "Başlatıldı {} — kimlik: {}, rol: {}, sunucu: {}{}"
+msgstr "بدأ {} — الهوية: {}، الدور: {}، الخادم: {}{}"
+
+msgid "Takip Öğretmen Paneli"
+msgstr "لوحة المعلم Takip"
+
+msgid "Laboratuvar Yönetim Sistemi"
+msgstr "نظام إدارة مختبر الحاسوب"
+
+msgid "Wayland Linux laboratuvar bilgisayarlarını izleyin ve yönetin"
+msgstr "راقب حواسيب المختبر بنظام Linux وWayland وأدرها"
+
+msgid "Tüm Öğrenci Ekranlarını Kilitle"
+msgstr "قفل كل شاشات الطلاب"
+
+msgid "Sınıf İnternetini Kes (nftables)"
+msgstr "قطع إنترنت الصف (nftables)"
+
+msgid "Tüm Kısıtlamaları Kaldır"
+msgstr "رفع كل القيود"
+
+msgid "{} ekranı"
+msgstr "شاشة {}"
+
+msgid "Oturum sona erdi"
+msgstr "انتهت الجلسة"
+
+msgid "Hata {}"
+msgstr "خطأ {}"
+
+msgid "hiç"
+msgstr "أبدًا"
+
+msgid "{} sn önce"
+msgstr "قبل {} ث"
+
+msgid "{} dk önce"
+msgstr "قبل {} د"
+
+msgid "{} sa önce"
+msgstr "قبل {} س"
+
+msgid "Yeni parolalar aynı değil."
+msgstr "كلمتا المرور الجديدتان غير متطابقتين."
+
+msgid "Görüntü yok"
+msgstr "لا توجد صورة"
+
+msgid "Makine filodan çıkarılmış"
+msgstr "أُزيل الجهاز من الأسطول"
+
+msgid "Makine çevrimdışı"
+msgstr "الجهاز غير متصل"
+
+msgid "Ajan bu özelliği desteklemiyor (uzakyonetim-ajan 0.1.0-14 ve sonrası gerekir)"
+msgstr "لا يدعم الوكيل هذه الميزة (يلزم uzakyonetim-ajan 0.1.0-14 أو أحدث)"
+
+msgid "Makinenin yerel politikası ad değiştirmeyi kapatıyor"
+msgstr "تمنع السياسة المحلية للجهاز تغيير الاسم"
+
+msgid "Bilgisayarın adını (hostname) değiştir"
+msgstr "تغيير اسم الحاسوب (hostname)"
+
+msgid "Adı değiştir"
+msgstr "تغيير الاسم"
+
+msgid "Yeni bilgisayar adı"
+msgstr "الاسم الجديد للحاسوب"
+
+msgid "İngilizce harf, rakam ve kısa çizgi; Türkçe harf, boşluk ve nokta olmaz (ör. tahta-12, Lab1-Sinif3). "
+msgstr "أحرف إنجليزية وأرقام وشَرطة؛ دون أحرف تركية أو مسافات أو نقاط (مثل tahta-12, Lab1-Class3). "
+
+msgid "Ad makinede hemen değişir; açık oturumlardaki bazı uygulamalar için oturumu kapatıp açmak ya da yeniden başlatmak gerekebilir."
+msgstr "يتغير الاسم فورًا على الجهاز؛ وقد تحتاج بعض التطبيقات في الجلسات المفتوحة إلى إعادة تسجيل الدخول أو إعادة التشغيل."
+
+msgid "Ad aynı."
+msgstr "الاسم هو نفسه."
+
+msgid "{} — Bilgisayar adı"
+msgstr "{} — اسم الحاسوب"
+
+msgid "Ajan bu özelliği desteklemiyor (uzakyonetim-ajan 0.1.0-15 ve sonrası gerekir)"
+msgstr "لا يدعم الوكيل هذه الميزة (يلزم uzakyonetim-ajan 0.1.0-15 أو أحدث)"
+
+msgid "Makinenin yerel politikası ağ ayarını kapatıyor"
+msgstr "تمنع السياسة المحلية للجهاز إعداد الشبكة"
+
+msgid "Ethernet / Wi-Fi bağlantılarına statik IP ya da DHCP"
+msgstr "IP ثابت أو DHCP لاتصالات Ethernet / Wi-Fi"
+
+msgid "IP değiştir"
+msgstr "تغيير IP"
+
+msgid "Uygulanıyor"
+msgstr "جارٍ التطبيق"
+
+msgid "Uygulandı"
+msgstr "طُبِّق"
+
+msgid "Geri alındı"
+msgstr "أُعيد كما كان"
+
+msgid "Hata"
+msgstr "خطأ"
+
+msgid "Bağlantılar yükleniyor…"
+msgstr "جارٍ تحميل الاتصالات…"
+
+msgid "{} — IP ayarı"
+msgstr "{} — إعداد IP"
+
+msgid "Son değişiklik ({}): "
+msgstr "آخر تغيير ({}): "
+
+msgid "Ethernet ya da Wi-Fi bağlantısı yok."
+msgstr "لا يوجد اتصال Ethernet أو Wi-Fi."
+
+msgid "ağ geçidi {}"
+msgstr "البوابة {}"
+
+msgid "Statik: {}"
+msgstr "ثابت: {}"
+
+msgid "DHCP (otomatik)"
+msgstr "DHCP (تلقائي)"
+
+msgid "Yöntem: {}"
+msgstr "الطريقة: {}"
+
+msgid "Şu an: {}"
+msgstr "الآن: {}"
+
+msgid "adres yok"
+msgstr "لا عنوان"
+
+msgid "Etkin değil"
+msgstr "غير نشط"
+
+msgid "Ajan sunucuya bu bağlantıdan ulaşıyor"
+msgstr "يصل الوكيل إلى الخادم عبر هذا الاتصال"
+
+msgid "sunucu bağlantısı"
+msgstr "اتصال الخادم"
+
+msgid "Düzenle"
+msgstr "تحرير"
+
+msgid "IP adresi / ağ öneki"
+msgstr "عنوان IP / بادئة الشبكة"
+
+msgid "Ağ geçidi (boş bırakılabilir)"
+msgstr "البوابة (يمكن تركها فارغة)"
+
+msgid "DNS sunucuları (boşlukla ayırın, en çok 3)"
+msgstr "خوادم DNS (تفصل بينها مسافات، 3 على الأكثر)"
+
+msgid "Otomatik (DHCP)"
+msgstr "تلقائي (DHCP)"
+
+msgid "Statik IP"
+msgstr "IP ثابت"
+
+msgid "Bu bağlantı sunucuyla iletişimde kullanılıyor: adres değişince makine kısa süre çevrimdışı görünür. "
+msgstr "يُستخدم هذا الاتصال للتواصل مع الخادم: عند تغيير العنوان يظهر الجهاز غير متصل لمدة قصيرة. "
+
+msgid "Yeni ayarla 60 saniye içinde sunucuya ulaşamazsa makine eski ayara kendiliğinden döner."
+msgstr "إن لم يصل إلى الخادم خلال 60 ثانية بالإعداد الجديد، يعود الجهاز تلقائيًا إلى الإعداد القديم."
+
+msgid "Bağlantı kısa süre kopup yeniden kurulur. Sunucuya ulaşılamazsa eski ayara dönülür."
+msgstr "ينقطع الاتصال لمدة قصيرة ثم يعود. إن لم يكن الخادم متاحًا يُستعاد الإعداد القديم."
+
+msgid "Bağlantı şu an etkin değil: ayar kaydedilir, bir sonraki bağlanmada geçerli olur."
+msgstr "الاتصال غير نشط الآن: يُحفظ الإعداد ويسري عند الاتصال التالي."
+
+msgid "Uygula"
+msgstr "تطبيق"
+
+msgid "statik {}"
+msgstr "ثابت {}"
+
+msgid "{} — \"{}\" bağlantısı {} olarak ayarlansın mı?\n\nMakine kısa süre çevrimdışı görünecek; sunucuya ulaşamazsa 60 sn içinde eski ayara döner."
+msgstr "{} — ضبط الاتصال \"{}\" على {}؟\n\nسيظهر الجهاز غير متصل لمدة قصيرة؛ وإن لم يصل إلى الخادم يعود إلى الإعداد القديم خلال 60 ث."
+
+msgid "Gönderildi: {}. Makine birkaç saniye içinde uygular; {} sn içinde sunucuya ulaşamazsa eski ayara döner. Sonucu görmek için yaklaşık bir dakika sonra \"Yenile\"ye basın."
+msgstr "أُرسل: {}. يطبّقه الجهاز خلال ثوانٍ؛ وإن لم يصل إلى الخادم خلال {} ث يعود إلى الإعداد القديم. لرؤية النتيجة اضغط \"تحديث\" بعد نحو دقيقة."
+
+msgid "Kaydedildi: {} (bağlantı etkin olunca geçerli)."
+msgstr "حُفظ: {} (يسري عندما ينشط الاتصال)."
+
+msgid "Kullanıcılar"
+msgstr "المستخدمون"
+
+msgid "Bu bilgisayarda yeni oturum hesabı aç (Bacak Onay ile)"
+msgstr "إنشاء حساب جديد على هذا الحاسوب (بواسطة Bacak Onay)"
+
+msgid "Makine çevrimdışı ya da yerel politikası hesap açmayı kapatıyor"
+msgstr "الجهاز غير متصل أو تمنع سياسته المحلية إنشاء الحسابات"
+
+msgid "+ Kullanıcı ekle"
+msgstr "+ إضافة مستخدم"
+
+msgid "iptal"
+msgstr "إلغاء"
+
+msgid "Çevrimiçi"
+msgstr "متصل"
+
+msgid "Son görülme: {}"
+msgstr "آخر ظهور: {}"
+
+msgid "Oturum: {}"
+msgstr "الجلسة: {}"
+
+msgid "Giriş ekranı"
+msgstr "شاشة تسجيل الدخول"
+
+msgid "Süreci sonlandır"
+msgstr "إنهاء العملية"
+
+msgid "Cihazı engelle"
+msgstr "حظر الجهاز"
+
+msgid "Karantinaya al"
+msgstr "نقل إلى الحجر"
+
+msgid "Cihaza izin ver"
+msgstr "السماح للجهاز"
+
+msgid "İzin listesine ekle"
+msgstr "إضافة إلى قائمة المسموح"
+
+msgid "Kargu: bağımsız (olaylar makinede kalır)"
+msgstr "Kargu: مستقل (تبقى الأحداث على الجهاز)"
+
+msgid "{} önemli olay (24 sa)"
+msgstr "{} من الأحداث المهمة (24 س)"
+
+msgid "son 24 saatte önemli olay yok"
+msgstr "لا أحداث مهمة في آخر 24 ساعة"
+
+msgid "Tüm makineler"
+msgstr "كل الأجهزة"
+
+msgid "{}: {} — {}\nEylem makinede hemen uygulanır ve denetim kaydına yazılır."
+msgstr "{}: {} — {}\nيُنفَّذ الإجراء على الجهاز فورًا ويُكتب في سجل التدقيق."
+
+msgid "Uygulanıyor…"
+msgstr "جارٍ التطبيق…"
+
+msgid "Makinenin Kargu'su"
+msgstr "Kargu على الجهاز"
+
+msgid "skor {}"
+msgstr "الدرجة {}"
+
+msgid "YZ ({})"
+msgstr "ذكاء اصطناعي ({})"
+
+msgid "kural motoru"
+msgstr "محرك القواعد"
+
+msgid "Önerilen adımlar"
+msgstr "الخطوات الموصى بها"
+
+msgid "Makine çevrimdışı."
+msgstr "الجهاز غير متصل."
+
+msgid "Bu makinenin yerel Kargu ayarı (uzak_eylem = {}) bu eylemleri sunucuya açmıyor."
+msgstr "إعداد Kargu المحلي على هذا الجهاز (uzak_eylem = {}) لا يتيح هذه الإجراءات للخادم."
+
+msgid "Ayrıntı"
+msgstr "التفاصيل"
+
+msgid "Olaylar"
+msgstr "الأحداث"
+
+msgid "Durum"
+msgstr "الحالة"
+
+msgid "Portlar"
+msgstr "المنافذ"
+
+msgid "Cihazlar"
+msgstr "الأجهزة"
+
+msgid "Karantina"
+msgstr "الحجر"
+
+msgid "Kayıtlı olay yok."
+msgstr "لا توجد أحداث مسجلة."
+
+msgid "yalnız izleme"
+msgstr "مراقبة فقط"
+
+msgid "koruyucu eylemler"
+msgstr "إجراءات وقائية"
+
+msgid "tüm eylemler"
+msgstr "كل الإجراءات"
+
+msgid "Ekran"
+msgstr "الشاشة"
+
+msgid "Kargu {} · istemci kipi · sunucuya izin verilen: {}"
+msgstr "Kargu {} · وضع العميل · المسموح للخادم: {}"
+
+msgid "Kayıt yok."
+msgstr "لا توجد سجلات."
+
+msgid "Kargu {} · {} saattir çalışıyor"
+msgstr "Kargu {} · يعمل منذ {} ساعة"
+
+msgid "Son 24 saat: {} kritik · {} yüksek · {} orta"
+msgstr "آخر 24 ساعة: {} حرج · {} عالٍ · {} متوسط"
+
+msgid "Politika: USB {} · çalıştırma {}"
+msgstr "السياسة: USB {} · التشغيل {}"
+
+msgid "Sertlik: {}/{} ayar uygun · YZ: {}"
+msgstr "التحصين: {}/{} إعدادًا مطابقًا · الذكاء الاصطناعي: {}"
+
+msgid "kapalı"
+msgstr "معطّل"
+
+msgid "Proto"
+msgstr "البروتوكول"
+
+msgid "Yerel"
+msgstr "المحلي"
+
+msgid "Uzak"
+msgstr "البعيد"
+
+msgid "Süreç"
+msgstr "العملية"
+
+msgid "Sonlandır"
+msgstr "إنهاء"
+
+msgid "Cihaz"
+msgstr "الجهاز"
+
+msgid "Veri yolu"
+msgstr "الناقل"
+
+msgid "Engelle"
+msgstr "حظر"
+
+msgid "İzin ver"
+msgstr "سماح"
+
+msgid "Zaman"
+msgstr "الوقت"
+
+msgid "Şimdi ekran al"
+msgstr "التقط الشاشة الآن"
+
+msgid "{} filodan çıkarılsın mı? Ajanın sertifikası iptal edilir; yeniden eklemek için yeni katılım kodu gerekir."
+msgstr "هل تريد إزالة {} من الأسطول؟ ستُلغى شهادة الوكيل، وستحتاج إلى رمز انضمام جديد لإضافته مرة أخرى."
+
+msgid "Filodan çıkar"
+msgstr "إزالة من الأسطول"
+
+msgid "{} — Ekran"
+msgstr "{} — الشاشة"
+
+msgid "{} · ajan {} · kayıt {}"
+msgstr "{} · الوكيل {} · التسجيل {}"
+
+msgid "geçmiş"
+msgstr "السجل"
+
+msgid "yükleniyor…"
+msgstr "جارٍ التحميل…"
+
+msgid "statik"
+msgstr "ثابت"
+
+msgid "makine çevrimdışı"
+msgstr "الجهاز غير متصل"
+
+msgid "ajan bildirmiyor (uzakyonetim-ajan 0.1.0-15 ve sonrası)"
+msgstr "الوكيل لا يبلّغ (يلزم uzakyonetim-ajan 0.1.0-15 أو أحدث)"
+
+msgid "Kullanıcılar yükleniyor…"
+msgstr "جارٍ تحميل المستخدمين…"
+
+msgid "{} — Kullanıcılar"
+msgstr "{} — المستخدمون"
+
+msgid "hesap açma"
+msgstr "إنشاء الحسابات"
+
+msgid "hesap silme"
+msgstr "حذف الحسابات"
+
+msgid "ekran izleme"
+msgstr "مراقبة الشاشة"
+
+msgid "bilgisayar adı"
+msgstr "اسم الحاسوب"
+
+msgid "ağ ayarı"
+msgstr "إعدادات الشبكة"
+
+msgid "Bu makinenin yerel politikası kapalı tutuyor: {}"
+msgstr "معطّل بموجب السياسة المحلية لهذا الجهاز: {}"
+
+msgid "yalnız parola"
+msgstr "كلمة المرور فقط"
+
+msgid " yönetici"
+msgstr " مسؤول"
+
+msgid "Bacak Onay kaldır"
+msgstr "إزالة Bacak Onay"
+
+msgid "Bacak Onay kur"
+msgstr "إعداد Bacak Onay"
+
+msgid "Normal kullanıcı yok."
+msgstr "لا يوجد مستخدم عادي."
+
+msgid "{} için Bacak Onay kaldırılsın mı? Giriş yalnız parolayla yapılır."
+msgstr "هل تريد إزالة Bacak Onay للمستخدم {}؟ سيكون تسجيل الدخول بكلمة المرور فقط."
+
+msgid "{} hesabı {} makinesinden silinsin mi?\nEv dizini ve içindeki tüm dosyalar da silinir; geri alınamaz."
+msgstr "هل تريد حذف الحساب {} من الجهاز {}؟\nسيُحذف أيضًا المجلد الشخصي وكل الملفات بداخله، ولا يمكن التراجع عن ذلك."
+
+msgid "Yeni hesap"
+msgstr "حساب جديد"
+
+msgid "Ad Soyad"
+msgstr "الاسم واللقب"
+
+msgid "İlk parola (en az 8 karakter)"
+msgstr "كلمة المرور الأولى (8 أحرف على الأقل)"
+
+msgid " Bacak Onay iki adımlı girişi kur"
+msgstr " إعداد تسجيل الدخول بخطوتين عبر Bacak Onay"
+
+msgid " İlk girişte kendi parolasını belirlesin"
+msgstr " ليحدد كلمة مروره بنفسه عند أول تسجيل دخول"
+
+msgid "Önerilir: verdiğiniz ilk parola yalnız ilk giriş için geçerli olur, sonrasını siz de bilmezsiniz."
+msgstr "يُنصح به: كلمة المرور الأولى التي تعطيها صالحة لأول تسجيل دخول فقط، ولن تعرف أنت أيضًا ما بعدها."
+
+msgid "Hesabı aç"
+msgstr "إنشاء الحساب"
+
+msgid "Telefondaki 6 haneli kod"
+msgstr "الرمز المكوّن من 6 أرقام على الهاتف"
+
+msgid "✓ {}@{} için iki adımlı giriş etkin. Turan giriş ekranı paroladan sonra kodu soracak."
+msgstr "✓ تسجيل الدخول بخطوتين مفعّل لـ {}@{}. ستطلب شاشة دخول Turan الرمز بعد كلمة المرور."
+
+msgid "Kullanıcılara dön"
+msgstr "العودة إلى المستخدمين"
+
+msgid "Onayla ve etkinleştir"
+msgstr "تأكيد وتفعيل"
+
+msgid "{}@{} — Bacak Onay kaydı"
+msgstr "{}@{} — تسجيل Bacak Onay"
+
+msgid "Kullanıcı telefonunda Bacak Onay → QR tara ile bu kodu okutsun, ardından uygulamada görünen kodu aşağıya girin."
+msgstr "ليمسح المستخدم هذا الرمز على هاتفه من Bacak Onay ← مسح QR، ثم أدخل أدناه الرمز الظاهر في التطبيق."
+
+msgid "Bacak Onay QR kodu"
+msgstr "رمز QR الخاص بـ Bacak Onay"
+
+msgid "Kamera yoksa elle giriş anahtarı:"
+msgstr "مفتاح الإدخال اليدوي إن لم تتوفر كاميرا:"
+
+msgid "Bu QR bir kez gösterilir ve sunucuda saklanmaz. 10 dakika içinde onaylanmazsa geçersiz olur."
+msgstr "يُعرض رمز QR هذا مرة واحدة ولا يُحفظ على الخادم. تنتهي صلاحيته إن لم يُؤكَّد خلال 10 دقائق."
+
+msgid "Doğrulama kodu"
+msgstr "رمز التحقق"
+
+msgid "giriş yaptı"
+msgstr "سجّل الدخول"
+
+msgid "yanlış PIN"
+msgstr "رقم PIN خاطئ"
+
+msgid "kilitliyken denedi"
+msgstr "حاول أثناء القفل"
+
+msgid "hesap: {}"
+msgstr "الحساب: {}"
+
+msgid "hiç kullanılmadı"
+msgstr "لم يُستخدم قط"
+
+msgid "Değiştir"
+msgstr "تغيير"
+
+msgid "desteklemiyor (eski ajan ya da yerel politika kapalı)"
+msgstr "غير مدعوم (وكيل قديم أو السياسة المحلية معطّلة)"
+
+msgid "henüz eşitlenmedi"
+msgstr "لم تتم المزامنة بعد"
+
+msgid "bağlanınca eşitlenecek"
+msgstr "ستتم المزامنة عند الاتصال"
+
+msgid "{} PIN geçerli · {}"
+msgstr "{} رقم PIN صالح · {}"
+
+msgid "Son giriş"
+msgstr "آخر دخول"
+
+msgid "Değişiklik"
+msgstr "التغيير"
+
+msgid "Henüz giriş PIN'i yok."
+msgstr "لا يوجد رقم PIN للدخول بعد."
+
+msgid "Makinelerde durum"
+msgstr "الحالة على الأجهزة"
+
+msgid "✓ Çevrimiçi makineler eşitlendi."
+msgstr "✓ تمت مزامنة الأجهزة المتصلة."
+
+msgid "Şimdi eşitle"
+msgstr "زامن الآن"
+
+msgid "Son PIN girişleri (filo)"
+msgstr "آخر عمليات الدخول برقم PIN (الأسطول)"
+
+msgid "kişisel PIN"
+msgstr "رقم PIN شخصي"
+
+msgid "Henüz PIN ile giriş yok."
+msgstr "لا يوجد دخول برقم PIN بعد."
+
+msgid "{} — değiştir"
+msgstr "{} — تغيير"
+
+msgid "Yeni giriş PIN'i"
+msgstr "رقم PIN جديد للدخول"
+
+msgid "Öğretmenin adı"
+msgstr "اسم المعلم"
+
+msgid "Açılacak hesap (her makinede bu adla)"
+msgstr "الحساب المراد فتحه (بهذا الاسم على كل جهاز)"
+
+msgid "Yeni PIN (boş: değişmez)"
+msgstr "رقم PIN الجديد (فارغ: دون تغيير)"
+
+msgid "PIN filodaki bütün makinelerde geçerlidir: o hesabın bulunduğu her makinenin Turan giriş ekranında Öğretmen → PIN ile Giriş. "
+msgstr "رقم PIN صالح على جميع أجهزة الأسطول: على شاشة دخول Turan في كل جهاز يوجد فيه ذلك الحساب، عبر «معلم» ← «الدخول برقم PIN». "
+
+msgid "Hesabın olmadığı ya da yönetici (sudo) olduğu makinede uygulanmaz. Aynı hesapta iki öğretmen aynı PIN'i kullanamaz. "
+msgstr "لا يُطبَّق على الأجهزة التي لا يوجد فيها الحساب أو يكون فيها مسؤولًا (sudo). ولا يمكن لمعلمَين استخدام رقم PIN نفسه في الحساب نفسه. "
+
+msgid "PIN yalnız özet olarak saklanır."
+msgstr "يُحفظ رقم PIN كبصمة تجزئة فقط."
+
+msgid "Kaydet"
+msgstr "حفظ"
+
+msgid "PIN'i tanımla"
+msgstr "تعيين رقم PIN"
+
+msgid "PIN'ler aynı değil"
+msgstr "رقما PIN غير متطابقين"
+
+msgid "✓ {} için PIN güncellendi; çevrimiçi makinelere gönderiliyor."
+msgstr "✓ تم تحديث رقم PIN لـ {}؛ جارٍ إرساله إلى الأجهزة المتصلة."
+
+msgid "✓ {} için PIN tanımlandı; çevrimiçi makinelere gönderiliyor."
+msgstr "✓ تم تعيين رقم PIN لـ {}؛ جارٍ إرساله إلى الأجهزة المتصلة."
+
+msgid "{} öğretmeninin giriş PIN'i bütün filodan silinsin mi?"
+msgstr "هل تريد حذف رقم PIN الخاص بالمعلم {} من الأسطول كله؟"
+
+msgid "✓ {} için PIN silindi; makinelerden kaldırılıyor."
+msgstr "✓ تم حذف رقم PIN لـ {}؛ جارٍ إزالته من الأجهزة."
+
+msgid "Elle kopyalayın"
+msgstr "انسخ يدويًا"
+
+msgid "Komutu kopyala"
+msgstr "نسخ الأمر"
+
+msgid "Makine ekle"
+msgstr "إضافة جهاز"
+
+msgid "Eklenecek BacakOS makinesinde (uzakyonetim-ajan kurulu) şu komutu çalıştırın:"
+msgstr "شغّل هذا الأمر على جهاز BacakOS المراد إضافته (وعليه uzakyonetim-ajan مثبّت):"
+
+msgid "Kod tek kullanımlıktır ve {} dakika geçerlidir. Sunucunun CA parmak izini içerir; makine yalnızca bu sunucuya bağlanır."
+msgstr "الرمز صالح لاستخدام واحد ولمدة {} دقيقة. ويتضمن بصمة سلطة التصديق (CA) للخادم؛ فلا يتصل الجهاز إلا بهذا الخادم."
+
+msgid "Ardından makinede: sudo systemctl enable --now uzakyonetim-ajan"
+msgstr "ثم على الجهاز: sudo systemctl enable --now uzakyonetim-ajan"
+
+msgid "Kaydedildi; bağlı makinelere hemen iletildi."
+msgstr "تم الحفظ، وأُرسل فورًا إلى الأجهزة المتصلة."
+
+msgid "{} panel yöneticiliğinden çıkarılsın mı? Panelde açık oturumu hemen kapanır; bilgisayarlardaki hesaplara dokunulmaz."
+msgstr "هل تريد إزالة {} من مسؤولي اللوحة؟ ستُغلق جلسته المفتوحة في اللوحة فورًا، ولن تُمَس الحسابات على الحواسيب."
+
+msgid "{}, telefonunda Bacak Onay → QR tara ile bu kodu okutsun, ardından uygulamadaki kodu girin."
+msgstr "ليمسح {} هذا الرمز على هاتفه من Bacak Onay ← مسح QR، ثم أدخل الرمز الظاهر في التطبيق."
+
+msgid "10 dakika içinde onaylanmazsa geçersiz olur."
+msgstr "تنتهي صلاحيته إن لم يُؤكَّد خلال 10 دقائق."
+
+msgid "{} — yeni panel yöneticisi"
+msgstr "{} — مسؤول لوحة جديد"
+
+msgid "✓ {} artık panele giriş yapabilir."
+msgstr "✓ يمكن لـ {} الآن تسجيل الدخول إلى اللوحة."
+
+msgid "Henüz yönetici yok. Paket kurulumunun yazdığı kurulum bağlantısıyla açın."
+msgstr "لا يوجد مسؤول بعد. افتح اللوحة برابط الإعداد الذي طبعه تثبيت الحزمة."
+
+msgid "Bağlantıyı sunucuda görmek için:"
+msgstr "لعرض الرابط على الخادم:"
+
+msgid "ve adresin sonuna #kurulum=<jeton> ekleyin."
+msgstr "وأضف ‎#kurulum=<الرمز>‎ إلى نهاية العنوان."
+
+msgid "Parola (en az 12 karakter)"
+msgstr "كلمة المرور (12 حرفًا على الأقل)"
+
+msgid "Uzak Yönetim"
+msgstr "الإدارة عن بُعد"
+
+msgid "BacakOS filo yönetimi"
+msgstr "إدارة أسطول BacakOS"
+
+msgid "Bacak Onay kodu"
+msgstr "رمز Bacak Onay"
+
+msgid "Giriş"
+msgstr "دخول"
+
+msgid "Parolamı unuttum"
+msgstr "نسيت كلمة المرور"
+
+msgid "Telefonunuzdaki Bacak Onay koduyla kimliğinizi doğrulayın ve yeni bir parola belirleyin. Panele yeni parola kaydedildikten sonra girilir; eski parolayla açılmış oturumlar kapanır."
+msgstr "أثبت هويتك برمز Bacak Onay على هاتفك وحدد كلمة مرور جديدة. بعد حفظها يكون الدخول إلى اللوحة بكلمة المرور الجديدة، وتُغلق الجلسات المفتوحة بالقديمة."
+
+msgid "Yeni parola (en az 12 karakter)"
+msgstr "كلمة المرور الجديدة (12 حرفًا على الأقل)"
+
+msgid "Yeni parola (tekrar)"
+msgstr "كلمة المرور الجديدة (مرة أخرى)"
+
+msgid "Parolayı değiştir ve gir"
+msgstr "غيّر كلمة المرور وادخل"
+
+msgid "Girişe dön"
+msgstr "العودة إلى الدخول"
+
+msgid "İlk kurulum — panel yöneticisini oluşturun"
+msgstr "الإعداد الأول — أنشئ مسؤول اللوحة"
+
+msgid "Makineler"
+msgstr "الأجهزة"
+
+msgid "Giriş PIN'leri"
+msgstr "أرقام PIN للدخول"
+
+msgid "Denetim kaydı"
+msgstr "سجل التدقيق"
+
+msgid "+ Makine ekle"
+msgstr "+ إضافة جهاز"
+
+msgid "Çıkış"
+msgstr "خروج"
+
+msgid "Henüz makine yok. \"+ Makine ekle\" ile bir katılım kodu oluşturun."
+msgstr "لا توجد أجهزة بعد. أنشئ رمز انضمام عبر \"+ إضافة جهاز\"."
+
+msgid "Öğretmenlerin Turan giriş ekranında (Öğretmen → PIN ile Giriş) kullandığı PIN'ler. Burada tanımlanan PIN filodaki bütün makinelerde geçerlidir; her giriş hangi öğretmenin PIN'iyle ve hangi makinede yapıldığıyla birlikte kaydedilir (90 gün)."
+msgstr "أرقام PIN التي يستخدمها المعلمون على شاشة دخول Turan (معلم ← الدخول برقم PIN). الرقم المعيّن هنا صالح على جميع أجهزة الأسطول؛ ويُسجَّل كل دخول مع اسم المعلم صاحب الرقم والجهاز الذي تم عليه (90 يومًا)."
+
+msgid "Makine"
+msgstr "الجهاز"
+
+msgid "En az önem"
+msgstr "أدنى أهمية"
+
+msgid "Hepsi"
+msgstr "الكل"
+
+msgid "Düşük"
+msgstr "منخفضة"
+
+msgid "Yüksek"
+msgstr "عالية"
+
+msgid "Kritik"
+msgstr "حرجة"
+
+msgid "Kargu koruma kalkanının olayları. Yalnız yerel yöneticinin Kargu panelinde \"Olayları Uzak Yönetim sunucusuna gönder\"i açtığı makinelerden gelir; bağımsız çalışan makinelerin olayları makineden çıkmaz. 30 gün saklanır."
+msgstr "أحداث درع الحماية Kargu. تصل فقط من الأجهزة التي فعّل فيها المسؤول المحلي خيار \"إرسال الأحداث إلى خادم الإدارة عن بُعد\" في لوحة Kargu؛ ولا تغادر أحداث الأجهزة المستقلة أجهزتها. تُحفظ 30 يومًا."
+
+msgid "Bu süzgeçle olay yok."
+msgstr "لا توجد أحداث بهذا المرشّح."
+
+msgid "Önem"
+msgstr "الأهمية"
+
+msgid "Olay"
+msgstr "الحدث"
+
+msgid "Özne"
+msgstr "الكيان"
+
+msgid "Yönetici"
+msgstr "المسؤول"
+
+msgid "İşlem"
+msgstr "الإجراء"
+
+msgid "Sonuç"
+msgstr "النتيجة"
+
+msgid "Ekran izleme"
+msgstr "مراقبة الشاشة"
+
+msgid "Ekran görüntüsü aralığı"
+msgstr "الفاصل بين لقطات الشاشة"
+
+msgid "Kapalı"
+msgstr "معطّل"
+
+msgid "30 saniye"
+msgstr "30 ثانية"
+
+msgid "1 dakika"
+msgstr "دقيقة واحدة"
+
+msgid "5 dakika"
+msgstr "5 دقائق"
+
+msgid "15 dakika"
+msgstr "15 دقيقة"
+
+msgid "1 saat"
+msgstr "ساعة واحدة"
+
+msgid "İzleme açıkken makinelerin ekranında \"İzleniyor\" göstergesi görünür."
+msgstr "أثناء المراقبة يظهر مؤشر \"تحت المراقبة\" على شاشات الأجهزة."
+
+msgid "Panel yöneticileri"
+msgstr "مسؤولو اللوحة"
+
+msgid "Bu panele giriş yapabilen kişiler. Her biri kendi parolası ve Bacak Onay koduyla girer."
+msgstr "الأشخاص الذين يمكنهم الدخول إلى هذه اللوحة. يدخل كل منهم بكلمة مروره ورمز Bacak Onay الخاص به."
+
+msgid "Buradan eklenen kişi bilgisayarlarda hesap açmaz. Bir bilgisayara oturum açacak kullanıcı eklemek için Makineler'de o bilgisayarın kartındaki \"+ Kullanıcı ekle\" düğmesini kullanın."
+msgstr "الشخص المضاف هنا لا يُنشأ له حساب على الحواسيب. لإضافة مستخدم يسجّل الدخول إلى حاسوب، استخدم زر \"+ إضافة مستخدم\" في بطاقة ذلك الحاسوب ضمن الأجهزة."
+
+msgid "Yeni panel yöneticisi"
+msgstr "مسؤول لوحة جديد"
+
+msgid "nmcli çalıştırılamadı: {}"
+msgstr "تعذّر تشغيل nmcli: {}"
+
+msgid "bağlantı etkinleşmedi"
+msgstr "لم يُفعَّل الاتصال"
+
+msgid "statik {}, ağ geçidi {}"
+msgstr "ثابت {}، البوابة {}"
+
+msgid "bağlantı kimliği geçersiz"
+msgstr "معرّف الاتصال غير صالح"
+
+msgid "bağlantı bulunamadı (yalnız Ethernet ve Wi-Fi)"
+msgstr "لم يُعثر على الاتصال (إيثرنت وWi-Fi فقط)"
+
+msgid "başka bir ağ değişikliği sürüyor; biraz sonra yeniden deneyin"
+msgstr "هناك تغيير آخر في الشبكة قيد التنفيذ؛ أعد المحاولة بعد قليل"
+
+msgid "{} (bağlantı etkin değil; bir sonraki bağlanmada geçerli)"
+msgstr "{} (الاتصال غير نشط؛ يسري عند الاتصال القادم)"
+
+msgid "yeni ayarla {} sn içinde sunucuya ulaşılamadı"
+msgstr "تعذّر الوصول إلى الخادم بالإعداد الجديد خلال {} ث"
+
+msgid "{}: {}; eski ayara dönüldü"
+msgstr "{}: {}؛ تمت العودة إلى الإعداد السابق"
+
+msgid "{}: {}; eski ayar da kurulamadı: {}"
+msgstr "{}: {}؛ وتعذّرت استعادة الإعداد السابق أيضًا: {}"
+
+msgid "katılım kodu 'uzy1.' ile başlamalı"
+msgstr "يجب أن يبدأ رمز الانضمام بـ 'uzy1.'"
+
+msgid "katılım kodu bozuk"
+msgstr "رمز الانضمام تالف"
+
+msgid "katılım kodundaki parmak izi geçersiz"
+msgstr "البصمة في رمز الانضمام غير صالحة"
+
+msgid "kargud'a bağlanılamadı: {}"
+msgstr "تعذّر الاتصال بـ kargud: {}"
+
+msgid "kargud yanıtı: {}"
+msgstr "رد kargud: {}"
+
+msgid "kargud yanıt vermedi"
+msgstr "لم يستجب kargud"
+
+msgid "kargud hata döndürdü"
+msgstr "أعاد kargud خطأً"
+
+msgid "bu makinede Kargu çalışmıyor"
+msgstr "Kargu لا يعمل على هذا الجهاز"
+
+msgid "bu makinede Kargu bağımsız çalışıyor (calisma_kipi = bagimsiz)"
+msgstr "Kargu يعمل مستقلًا على هذا الجهاز (calisma_kipi = bagimsiz)"
+
+msgid "geçersiz hedef"
+msgstr "هدف غير صالح"
+
+msgid "kargud bağlantıyı kapattı"
+msgstr "أغلق kargud الاتصال"
+
+msgid "kargud akışı kapandı"
+msgstr "أُغلق تدفق kargud"
+
+msgid "katılım kodu gerekli"
+msgstr "رمز الانضمام مطلوب"
+
+msgid "bu makine zaten kayıtlı; yeniden kaydetmek için --zorla ekleyin"
+msgstr "هذا الجهاز مسجّل بالفعل؛ أضف ‎--zorla لإعادة تسجيله"
+
+msgid "sunucu yanıt vermedi"
+msgstr "لم يستجب الخادم"
+
+msgid "sunucu kaydı reddetti: {}"
+msgstr "رفض الخادم التسجيل: {}"
+
+msgid "beklenmeyen yanıt"
+msgstr "رد غير متوقع"
+
+msgid "sunucunun gönderdiği CA sabitlenen parmak iziyle eşleşmiyor"
+msgstr "سلطة التصديق (CA) التي أرسلها الخادم لا تطابق البصمة المثبّتة"
+
+msgid "kayıtlı değil — önce `kaydol`"
+msgstr "غير مسجّل — شغّل `kaydol` أولًا"
+
+msgid "bu makinenin yerel politikası {} işlemine izin vermiyor"
+msgstr "السياسة المحلية لهذا الجهاز لا تسمح بالإجراء {}"
+
+msgid "giriş PIN'i"
+msgstr "رقم PIN للدخول"
+
+msgid "bilgisayar adı değiştirme"
+msgstr "تغيير اسم الحاسوب"
+
+msgid "video"
+msgstr "فيديو"
+
+msgid "{} bu makinede yönetici; Bacak Onay kaydını panelden değil, kendi masaüstünden (Kontrol Merkezi → Bacak Onay) yönetir"
+msgstr "{} مسؤول على هذا الجهاز؛ يدير تسجيل Bacak Onay من سطح مكتبه (مركز التحكم ← Bacak Onay) لا من اللوحة"
+
+msgid "{} bu makinede normal bir kullanıcı değil"
+msgstr "{} ليس مستخدمًا عاديًا على هذا الجهاز"
+
+msgid "parola en az 8 karakter olmalı"
+msgstr "يجب أن تتكون كلمة المرور من 8 أحرف على الأقل"
+
+msgid "parola kontrol karakteri (satır sonu vb.) içeremez"
+msgstr "لا يمكن أن تحتوي كلمة المرور على أحرف تحكم (نهاية سطر ونحوها)"
+
+msgid "bu makinenin giriş ekranı ilk girişte parola değiştirmeyi desteklemiyor (bacak-display-manager {} gerekli); makineyi güncelleyin ya da \"ilk girişte parolasını değiştirsin\" seçeneğini kaldırın"
+msgstr "شاشة الدخول في هذا الجهاز لا تدعم تغيير كلمة المرور عند أول دخول (يلزم bacak-display-manager {})؛ حدّث الجهاز أو أزل خيار \"تغيير كلمة المرور عند أول دخول\""
+
+msgid "{} bu makinede yönetici; panelden silinemez"
+msgstr "{} مسؤول على هذا الجهاز؛ لا يمكن حذفه من اللوحة"
+
+msgid "geçersiz bilgisayar adı"
+msgstr "اسم الحاسوب غير صالح"
+
+msgid "bekleyen kayıt yok — QR'ı yeniden oluşturun"
+msgstr "لا يوجد تسجيل معلّق — أنشئ رمز QR من جديد"
+
+msgid "kayıt süresi doldu — QR'ı yeniden oluşturun"
+msgstr "انتهت مهلة التسجيل — أنشئ رمز QR من جديد"
+
+msgid "kod tutmadı — telefonun saatini kontrol edip yeni kodu deneyin"
+msgstr "الرمز غير مطابق — تحقق من ساعة الهاتف وجرّب الرمز الجديد"
+
+msgid "PIN deposu yazılamadı: {}"
+msgstr "تعذّرت الكتابة في مخزن PIN: {}"
+
+msgid "en çok {} giriş PIN'i"
+msgstr "{} رقم PIN للدخول كحد أقصى"
+
+msgid "geçersiz kimlik"
+msgstr "معرّف غير صالح"
+
+msgid "geçersiz öğretmen adı"
+msgstr "اسم المعلم غير صالح"
+
+msgid "geçersiz PIN özeti"
+msgstr "بصمة PIN غير صالحة"
+
+msgid "bu makinede {} hesabı yok"
+msgstr "لا يوجد حساب {} على هذا الجهاز"
+
+msgid "{} bu makinede yönetici; yönetici hesaplarında PIN ile giriş yok"
+msgstr "{} مسؤول على هذا الجهاز؛ لا دخول برقم PIN لحسابات المسؤولين"
+
+msgid "Wayland soketi bulunamadı"
+msgstr "لم يُعثر على مقبس Wayland"
+
+msgid "grim çalıştırılamadı: {}"
+msgstr "تعذّر تشغيل grim: {}"
+
+msgid "PPM başlığı eksik"
+msgstr "ترويسة PPM ناقصة"
+
+msgid "PPM değil (P6 bekleniyordu)"
+msgstr "ليس PPM (كان المتوقع P6)"
+
+msgid "PPM başlığı bozuk"
+msgstr "ترويسة PPM تالفة"
+
+msgid "PPM kısa: {} / {} bayt"
+msgstr "PPM قصير: {} / {} بايت"
+
+msgid "sunucunun CA parmak izi katılım koduyla eşleşmiyor"
+msgstr "بصمة سلطة التصديق (CA) للخادم لا تطابق رمز الانضمام"
+
+msgid "geçersiz sunucu adı: {}"
+msgstr "اسم الخادم غير صالح: {}"
+
+msgid "özel anahtar okunamadı"
+msgstr "تعذّرت قراءة المفتاح الخاص"
+
+msgid "{}: bağlantı zaman aşımı"
+msgstr "{}: انتهت مهلة الاتصال"
+
+msgid "IP adresi 192.168.1.50/24 biçiminde olmalı (ağ öneki 8–32)"
+msgstr "يجب أن يكون عنوان IP بالصيغة 192.168.1.50/24 (بادئة الشبكة 8–32)"
+
+msgid "IP adresi ağın kendi adresi ya da yayın adresi olamaz"
+msgstr "لا يمكن أن يكون عنوان IP هو عنوان الشبكة نفسها أو عنوان البث"
+
+msgid "ağ geçidi geçersiz"
+msgstr "البوابة غير صالحة"
+
+msgid "ağ geçidi IP adresiyle aynı ağda olmalı"
+msgstr "يجب أن تكون البوابة في شبكة عنوان IP نفسها"
+
+msgid "ağ geçidi bilgisayarın kendi adresi olamaz"
+msgstr "لا يمكن أن تكون البوابة عنوان الحاسوب نفسه"
+
+msgid "en çok 3 DNS sunucusu"
+msgstr "3 خوادم DNS كحد أقصى"
+
+msgid "DNS sunucusu geçersiz: {}"
+msgstr "خادم DNS غير صالح: {}"
+
+msgid "çerçeve çok büyük"
+msgstr "الإطار كبير جدًا"
+
+msgid "çerçeve sınırı aşıldı"
+msgstr "تم تجاوز حد الإطار"
+
+msgid "yönetici adı küçük harf/rakam/-/_ olmalı, harfle başlamalı (en fazla 32)"
+msgstr "يجب أن يتكون اسم المسؤول من أحرف صغيرة/أرقام/-/_ وأن يبدأ بحرف (32 كحد أقصى)"
+
+msgid "parola en az 12 karakter olmalı"
+msgstr "يجب أن تتكون كلمة المرور من 12 حرفًا على الأقل"
+
+msgid "kod 6 haneli olmalı"
+msgstr "يجب أن يتكون الرمز من 6 أرقام"
+
+msgid "kod tutmadı ya da QR'ın süresi doldu"
+msgstr "الرمز غير مطابق أو انتهت صلاحية QR"
+
+msgid "Çok fazla hatalı deneme. 15 dakika sonra tekrar deneyin."
+msgstr "محاولات خاطئة كثيرة جدًا. أعد المحاولة بعد 15 دقيقة."
+
+msgid "kurulum zaten tamamlanmış; giriş yapın"
+msgstr "اكتمل الإعداد من قبل؛ سجّل الدخول"
+
+msgid "Kurulum bağlantısı geçersiz. Paket kurulumunun yazdığı bağlantıyı kullanın (sudo cat /var/lib/uzakyonetim-sunucu/kurulum-jetonu)."
+msgstr "رابط الإعداد غير صالح. استخدم الرابط الذي طبعه تثبيت الحزمة (sudo cat /var/lib/uzakyonetim-sunucu/kurulum-jetonu)."
+
+msgid "{} zaten yönetici"
+msgstr "{} مسؤول بالفعل"
+
+msgid "kendi hesabınızı silemezsiniz"
+msgstr "لا يمكنك حذف حسابك"
+
+msgid "son yönetici silinemez"
+msgstr "لا يمكن حذف آخر مسؤول"
+
+msgid "yönetici bulunamadı"
+msgstr "لم يُعثر على المسؤول"
+
+msgid "geçersiz makine kimliği"
+msgstr "معرّف الجهاز غير صالح"
+
+msgid "kullanıcı adı küçük harf/rakam/-/_ olmalı, harfle başlamalı (en fazla 32)"
+msgstr "يجب أن يتكون اسم المستخدم من أحرف صغيرة/أرقام/-/_ وأن يبدأ بحرف (32 كحد أقصى)"
+
+msgid "görüntü yok"
+msgstr "لا توجد صورة"
+
+msgid "bilgisayar adı 1–63 karakter olmalı: İngilizce harf, rakam ve '-'; '-' ile başlayıp bitemez, Türkçe harf, boşluk ve nokta olmaz"
+msgstr "يجب أن يتكون اسم الحاسوب من 1–63 حرفًا: أحرف إنجليزية وأرقام و'-'؛ لا يبدأ ولا ينتهي بـ '-'، ولا يحتوي على أحرف تركية أو مسافات أو نقاط"
+
+msgid "makine bulunamadı"
+msgstr "لم يُعثر على الجهاز"
+
+msgid "bu makine ad değiştirmeyi desteklemiyor (eski ajan ya da yerel politika kapalı)"
+msgstr "هذا الجهاز لا يدعم تغيير الاسم (وكيل قديم أو السياسة المحلية معطّلة)"
+
+msgid "bu makine ağ ayarını desteklemiyor (eski ajan ya da yerel politika kapalı)"
+msgstr "هذا الجهاز لا يدعم إعداد الشبكة (وكيل قديم أو السياسة المحلية معطّلة)"
+
+msgid "{}: statik {}, ağ geçidi {}, DNS {}"
+msgstr "{}: ثابت {}، البوابة {}، DNS {}"
+
+msgid "bu makinede Kargu yok ya da ajan Kargu desteği olmayan eski bir sürüm"
+msgstr "لا يوجد Kargu على هذا الجهاز أو أن الوكيل إصدار قديم لا يدعمه"
+
+msgid "bu makinede Kargu bağımsız çalışıyor; yerel yönetici 'Olayları sunucuya gönder'i açmalı"
+msgstr "Kargu يعمل مستقلًا على هذا الجهاز؛ على المسؤول المحلي تفعيل 'إرسال الأحداث إلى الخادم'"
+
+msgid "geçersiz PIN kimliği"
+msgstr "معرّف PIN غير صالح"
+
+msgid "öğretmen adı 1–64 karakter olmalı"
+msgstr "يجب أن يتكون اسم المعلم من 1–64 حرفًا"
+
+msgid "PIN 6–8 rakam olmalı"
+msgstr "يجب أن يتكون رقم PIN من 6–8 أرقام"
+
+msgid "PIN bulunamadı (silinmiş olabilir)"
+msgstr "لم يُعثر على رقم PIN (ربما حُذف)"
+
+msgid "yeni öğretmen için PIN gerekli"
+msgstr "رقم PIN مطلوب للمعلم الجديد"
+
+msgid "filoda en çok {} giriş PIN'i olabilir"
+msgstr "لا يمكن أن يكون في الأسطول أكثر من {} رقم PIN للدخول"
+
+msgid "{} hesabında \"{}\" adlı bir PIN zaten var"
+msgstr "في الحساب {} يوجد بالفعل رقم PIN باسم \"{}\""
+
+msgid "bu PIN bu hesapta başka bir öğretmende kullanılıyor; başka bir PIN seçin"
+msgstr "يستخدم معلم آخر رقم PIN هذا في هذا الحساب؛ اختر رقمًا آخر"
+
+msgid "bu PIN yeni hesapta başka bir öğretmende kullanılıyor"
+msgstr "يستخدم معلم آخر رقم PIN هذا في الحساب الجديد"
+
+msgid "Uzak Yönetim CA"
+msgstr "سلطة تصديق الإدارة عن بُعد"
+
+msgid "ca.key: {} — önce `kurulum`"
+msgstr "ca.key: {} — شغّل `kurulum` أولًا"
+
+msgid "geçersiz ad: {}"
+msgstr "اسم غير صالح: {}"
+
+msgid "düşük"
+msgstr "منخفض"
+
+msgid "yüksek"
+msgstr "مرتفع"
+
+msgid "kapandı"
+msgstr "أُغلق"
+
+msgid "makine şu an çevrimdışı"
+msgstr "الجهاز غير متصل حاليًا"
+
+msgid "bağlantı koptu"
+msgstr "انقطع الاتصال"
+
+msgid "makine zamanında yanıt vermedi"
+msgstr "لم يستجب الجهاز في الوقت المحدد"
+
+msgid "ilk çerçeve gelmedi"
+msgstr "لم يصل الإطار الأول"
+
+msgid "bağlantı kapandı"
+msgstr "أُغلق الاتصال"
+
+msgid "tanınmayan ya da iptal edilmiş sertifika"
+msgstr "شهادة غير معروفة أو ملغاة"
+
+msgid "katılım kodu geçersiz, kullanılmış ya da süresi dolmuş"
+msgstr "رمز الانضمام غير صالح أو مستخدم أو منتهي الصلاحية"
+
+msgid "makine bu arada filodan çıkarıldı"
+msgstr "أُزيل الجهاز من الأسطول في هذه الأثناء"
+
+msgid "bağlantı sunucu tarafından kesildi"
+msgstr "قطع الخادم الاتصال"
+
+msgid "ajan sessiz kaldı"
+msgstr "الوكيل لا يستجيب"
+
+msgid "makine filoda değil"
+msgstr "الجهاز ليس في الأسطول"
+
+msgid "JPEG değil"
+msgstr "ليس JPEG"
+
+msgid "en az bir --adres gerekli (ajanların sunucuya ulaşacağı ad ya da IP)"
+msgstr "يلزم ‎--adres واحد على الأقل (الاسم أو عنوان IP الذي تصل به الوكلاء إلى الخادم)"
+
+msgid "yönetici adı gerekli"
+msgstr "اسم المسؤول مطلوب"
+
+msgid "yönetici adı küçük harf/rakam/-/_ olmalı"
+msgstr "يجب أن يتكون اسم المسؤول من أحرف صغيرة/أرقام/-/_"
+
+msgid "etkileşimli terminal gerekli"
+msgstr "يلزم طرفية تفاعلية"
+
+msgid "parolalar eşleşmiyor"
+msgstr "كلمتا المرور غير متطابقتين"
+
+msgid "3 hatalı deneme; yönetici eklenmedi"
+msgstr "3 محاولات خاطئة؛ لم يُضف المسؤول"
+
+msgid "ayar.json: {} — önce `kurulum`"
+msgstr "ayar.json: {} — شغّل `kurulum` أولًا"
+
+msgid "oturum açılmamış"
+msgstr "لم يتم تسجيل الدخول"
+
+msgid "CSRF doğrulaması başarısız"
+msgstr "فشل التحقق من CSRF"
+
+msgid "Sunucu meşgul, birkaç saniye sonra tekrar deneyin."
+msgstr "الخادم مشغول، أعد المحاولة بعد ثوانٍ."
+
+msgid "Kullanıcı adı, parola ya da Bacak Onay kodu hatalı."
+msgstr "اسم المستخدم أو كلمة المرور أو رمز Bacak Onay خاطئ."
+
+msgid "yeni parola en az 12 karakter olmalı"
+msgstr "يجب أن تتكون كلمة المرور الجديدة من 12 حرفًا على الأقل"
+
+msgid "Kullanıcı adı ya da Bacak Onay kodu hatalı."
+msgstr "اسم المستخدم أو رمز Bacak Onay خاطئ."
+
+msgid "aralık 0 (kapalı) ya da 10–3600 sn olmalı"
+msgstr "يجب أن يكون الفاصل 0 (معطّل) أو 10–3600 ث"
+
+msgid "geçici bir dizinden (/tmp, /dev/shm, /var/tmp) çalışıyor; kötü amaçlı yazılımın tipik yeri"
+msgstr "يعمل من مجلد مؤقت (/tmp أو /dev/shm أو /var/tmp)؛ وهو مكان نموذجي للبرمجيات الخبيثة"
+
+msgid "çalışan dosya diskten silinmiş; iz gizleme belirtisi"
+msgstr "الملف المشغَّل محذوف من القرص؛ علامة على إخفاء الأثر"
+
+msgid "İndirilenler dizininden geliyor"
+msgstr "مصدره مجلد التنزيلات"
+
+msgid "root yetkisiyle çalışıyor"
+msgstr "يعمل بصلاحيات root"
+
+msgid "tüm ağ arayüzlerinde (0.0.0.0/::) dinliyor; ağdaki herkes ulaşabilir"
+msgstr "يستمع على جميع واجهات الشبكة (0.0.0.0/::)؛ يمكن لأي شخص على الشبكة الوصول إليه"
+
+msgid "genel internetteki bir adrese gidiyor"
+msgstr "يتصل بعنوان على الإنترنت العام"
+
+msgid "olağan dışı bir uzak porta bağlanıyor"
+msgstr "يتصل بمنفذ بعيد غير معتاد"
+
+msgid "bu süreç daha önce dış bağlantı kurmamıştı"
+msgstr "لم تُجرِ هذه العملية اتصالًا خارجيًا من قبل"
+
+msgid "bir kabuğun girdi/çıktısı doğrudan ağ soketine bağlı; ters kabuk belirtisi"
+msgstr "دخل/خرج صدفة موصول مباشرة بمقبس شبكة؛ علامة على صدفة عكسية"
+
+msgid "sürecin girdisi ve çıktısı doğrudan ağ soketine bağlı; uzaktan komut kanalı olabilir"
+msgstr "دخل العملية وخرجها موصولان مباشرة بمقبس شبكة؛ قد تكون قناة أوامر عن بُعد"
+
+msgid "kabuk ya da betik yorumlayıcısı"
+msgstr "صدفة أو مفسّر نصوص برمجية"
+
+msgid "internetten indirilen kod doğrudan kabuğa veriliyor (curl|sh)"
+msgstr "شيفرة منزّلة من الإنترنت تُمرَّر مباشرة إلى الصدفة (curl|sh)"
+
+msgid "gizlenmiş (base64/hex) yük çözülüp çalıştırılıyor"
+msgstr "يُفك ترميز حمولة مخفية (base64/hex) وتُشغَّل"
+
+msgid "/dev/tcp ile ağ bağlantısı; ters kabuk kalıbı"
+msgstr "اتصال شبكي عبر /dev/tcp؛ نمط صدفة عكسية"
+
+msgid "bilinen ters kabuk kalıbı (nc -e, socat exec, dup2+pty)"
+msgstr "نمط صدفة عكسية معروف (nc -e، ‏socat exec، ‏dup2+pty)"
+
+msgid "içerik gizlenmiş/karartılmış"
+msgstr "المحتوى مخفي/مموّه"
+
+msgid "yetki yükseltme denemesi (setuid, sudoers, shadow)"
+msgstr "محاولة رفع صلاحيات (setuid، ‏sudoers، ‏shadow)"
+
+msgid "kalıcılık kurmaya çalışıyor (cron, systemd, autostart, ssh anahtarı)"
+msgstr "يحاول ترسيخ وجوده (cron، ‏systemd، ‏autostart، مفتاح ssh)"
+
+msgid "/etc/ld.so.preload'a dokunuyor; tüm süreçlere kod enjekte edilebilir"
+msgstr "يعدّل /etc/ld.so.preload؛ يمكن حقن شيفرة في جميع العمليات"
+
+msgid "LD_PRELOAD ile kitaplık enjeksiyonu"
+msgstr "حقن مكتبة عبر LD_PRELOAD"
+
+msgid "günlük/geçmiş silerek iz gizliyor"
+msgstr "يخفي الأثر بحذف السجلات/التاريخ"
+
+msgid "güvenlik denetimlerini kapatmaya çalışıyor"
+msgstr "يحاول تعطيل ضوابط الأمان"
+
+msgid "çekirdek modülü yüklüyor"
+msgstr "يحمّل وحدة نواة"
+
+msgid "kripto para madencisi izleri"
+msgstr "آثار تعدين عملات مشفّرة"
+
+msgid "kurulum paketi/çalıştırılabilir paket"
+msgstr "حزمة تثبيت/حزمة قابلة للتشغيل"
+
+msgid "çalıştırma izni verilmiş"
+msgstr "مُنح إذن التشغيل"
+
+msgid "derlenmiş Linux ikilisi"
+msgstr "ملف Linux ثنائي مُصرَّف"
+
+msgid "uzantısı belge/resim gibi görünüyor ama içi çalıştırılabilir"
+msgstr "امتداده يوحي بمستند/صورة لكن محتواه قابل للتشغيل"
+
+msgid "web tarayıcısı bir kabuk/indirici başlattı"
+msgstr "شغّل متصفح الويب صدفة/أداة تنزيل"
+
+msgid "başka bir süreç tarayıcı profiline (parolalar, çerezler) erişiyor"
+msgstr "عملية أخرى تصل إلى ملف تعريف المتصفح (كلمات المرور، ملفات الارتباط)"
+
+msgid "tarayıcı eklenti dizini değişti"
+msgstr "تغيّر مجلد إضافات المتصفح"
+
+msgid "klavye/fare (HID) sınıfı; tuş vuruşu enjekte edebilir (BadUSB)"
+msgstr "من فئة لوحة المفاتيح/الفأرة (HID)؛ قد يحقن ضغطات مفاتيح (BadUSB)"
+
+msgid "aynı cihaz hem klavye hem depolama gibi davranıyor"
+msgstr "الجهاز نفسه يتصرف كلوحة مفاتيح ووحدة تخزين معًا"
+
+msgid "yığın depolama cihazı"
+msgstr "جهاز تخزين كتلي"
+
+msgid "yeni ağ adaptörü; trafik başka yoldan çıkabilir"
+msgstr "محوّل شبكة جديد؛ قد تخرج البيانات من مسار آخر"
+
+msgid "Thunderbolt/PCI cihazı; doğrudan bellek erişimi (DMA) yapabilir"
+msgstr "جهاز Thunderbolt/PCI؛ يمكنه الوصول المباشر إلى الذاكرة (DMA)"
+
+msgid "onaylı cihazlar listesinde değil"
+msgstr "ليس في قائمة الأجهزة الموثوقة"
+
+msgid "politika gereği yetkisiz bırakıldı"
+msgstr "تُرك دون تصريح بموجب السياسة"
+
+msgid "Kargu'nun kendisini hedefliyor"
+msgstr "يستهدف Kargu نفسه"
+
+msgid "bilinen bir hata ayıklayıcı"
+msgstr "مصحّح أخطاء معروف"
+
+msgid "yalnız kendi alt sürecini izliyor"
+msgstr "يراقب عمليته الفرعية فقط"
+
+msgid "başka bir kullanıcının sürecine dokunuyor"
+msgstr "يمس عملية مستخدم آخر"
+
+msgid "sistem çözümleyicisini atlayarak DNS sorgusu"
+msgstr "استعلام DNS يتجاوز محلّل النظام"
+
+msgid "giden trafik birden arttı"
+msgstr "ازدادت البيانات الصادرة فجأة"
+
+msgid "güvenli bir ayar zayıflatıldı"
+msgstr "أُضعف إعداد آمن"
+
+msgid "Kargu dosyaları değiştirildi"
+msgstr "تغيّرت ملفات Kargu"
+
+msgid "izin listesinde"
+msgstr "في قائمة السماح"
+
+msgid "gösterdiği yol gerçekte çalışan dosya değil; süreç kendi bağlama ad alanında başka bir dosyayı o yola bağlamış (kimlik gizleme)"
+msgstr "المسار المعروض ليس الملف الذي يعمل فعلًا؛ ربطت العملية ملفًا آخر بذلك المسار في فضاء التركيب الخاص بها (إخفاء هوية)"
+
+msgid "diske yazılmadan bellekten (memfd) çalıştırılıyor; dosyasız kötü amaçlı yazılım tekniği"
+msgstr "يعمل من الذاكرة (memfd) دون كتابته على القرص؛ أسلوب برمجيات خبيثة بلا ملفات"
+
+msgid "çekirdek olay kuyruğu taştı; bu sırada oluşan dosya/süreç olayları kaçırılmış olabilir"
+msgstr "فاضت قائمة أحداث النواة؛ ربما فاتت أحداث ملفات/عمليات وقعت في تلك الأثناء"
+
+msgid "bilinmeyen süreç"
+msgstr "عملية مجهولة"
+
+msgid "{}{} yeni bir port dinlemeye açtı: {}"
+msgstr "{}{} بدأ الاستماع على منفذ جديد: {}"
+
+msgid "{}{} dışarıya bağlandı: {}"
+msgstr "{}{} اتصل بالخارج: {}"
+
+msgid "Olası ters kabuk: {}{} → {}"
+msgstr "صدفة عكسية محتملة: {}{} ← {}"
+
+msgid "Giden trafik ani yükseldi: {} ({})"
+msgstr "ارتفاع مفاجئ في البيانات الصادرة: {} ({})"
+
+msgid "tüm arayüzler"
+msgstr "جميع الواجهات"
+
+msgid "{}{} sistem dışı bir DNS sunucusuna soruyor: {}"
+msgstr "{}{} يستعلم من خادم DNS خارج النظام: {}"
+
+msgid "Yeni cihaz takıldı: {} ({})"
+msgstr "وُصّل جهاز جديد: {} ({})"
+
+msgid "adsız cihaz"
+msgstr "جهاز بلا اسم"
+
+msgid "Cihaz çıkarıldı: {}"
+msgstr "أُزيل الجهاز: {}"
+
+msgid "Şüpheli çalıştırma: {}{}"
+msgstr "تشغيل مشبوه: {}{}"
+
+msgid "Çekirdek modülü yüklendi/yükleniyor: {}"
+msgstr "حُمّلت/تُحمَّل وحدة نواة: {}"
+
+msgid "{} başka bir sürece bağlandı (ptrace): {}"
+msgstr "{} ارتبط بعملية أخرى (ptrace): {}"
+
+msgid "bir süreç"
+msgstr "عملية ما"
+
+msgid "Kitaplık enjeksiyonu (LD_PRELOAD): {}{}"
+msgstr "حقن مكتبة (LD_PRELOAD): {}{}"
+
+msgid "Riskli dosya oluştu: {}"
+msgstr "أُنشئ ملف خطِر: {}"
+
+msgid "Tarayıcı riski: {}"
+msgstr "خطر في المتصفح: {}"
+
+msgid "Çalıştırma engellendi: {}"
+msgstr "مُنع التشغيل: {}"
+
+msgid "Sistem sertliği zayıf: {}"
+msgstr "تحصين النظام ضعيف: {}"
+
+msgid "Süreci sonlandır (port kapanır)"
+msgstr "أنهِ العملية (يُغلق المنفذ)"
+
+msgid "Süreci sonlandır (bağlantı kopar)"
+msgstr "أنهِ العملية (ينقطع الاتصال)"
+
+msgid "Tanıdık ve beklenen ise izin listesine ekle"
+msgstr "إن كان معروفًا ومتوقعًا فأضفه إلى قائمة السماح"
+
+msgid "Süreci hemen sonlandır"
+msgstr "أنهِ العملية فورًا"
+
+msgid "Dosyayı karantinaya al"
+msgstr "اعزل الملف"
+
+msgid "Dosyayı karantinaya al (çalıştırılamaz hale gelir)"
+msgstr "اعزل الملف (يصبح غير قابل للتشغيل)"
+
+msgid "Güvendiğiniz bir dosyaysa izin ver"
+msgstr "اسمح به إن كنت تثق بالملف"
+
+msgid "Cihazı tanıyorsanız etkinleştir"
+msgstr "فعّل الجهاز إن كنت تعرفه"
+
+msgid "Cihazı devre dışı bırak"
+msgstr "عطّل الجهاز"
+
+msgid "Bu cihaza kalıcı olarak güven"
+msgstr "ثق بهذا الجهاز دائمًا"
+
+msgid "Önerilen sertlik profilini uygula (kargu sertlestir)"
+msgstr "طبّق ملف التحصين الموصى به (kargu sertlestir)"
+
+msgid "`kargu portlar` ile en çok bağlantısı olan süreci bulun"
+msgstr "اعثر على العملية الأكثر اتصالات عبر `kargu portlar`"
+
+msgid "`modinfo` ile modülün kaynağını doğrulayın; tanımıyorsanız yeniden başlatın"
+msgstr "تحقق من مصدر الوحدة عبر `modinfo`؛ وإن لم تعرفها فأعد التشغيل"
+
+msgid "Kargu dosyalarını paket sürümüyle karşılaştırın ({})"
+msgstr "قارن ملفات Kargu بإصدار الحزمة ({})"
+
+msgid "Süreç ağacını ve dosyanın kaynağını inceleyin"
+msgstr "افحص شجرة العمليات ومصدر الملف"
+
+msgid "Yeni dinlenen port saldırı yüzeyini büyütür; beklemediğiniz bir servisse arka kapı olabilir."
+msgstr "يوسّع منفذ الاستماع الجديد سطح الهجوم؛ وقد يكون بابًا خلفيًا إن لم تكن الخدمة متوقعة."
+
+msgid "Daha önce görülmemiş bir dış bağlantı; veri sızdırma ya da komuta sunucusu olabilir."
+msgstr "اتصال خارجي لم يُشاهد من قبل؛ قد يكون تسريب بيانات أو خادم تحكم."
+
+msgid "Ani giden trafik büyük bir veri sızdırmasının belirtisi olabilir."
+msgstr "قد يدل الارتفاع المفاجئ في البيانات الصادرة على تسريب بيانات كبير."
+
+msgid "Sistem çözümleyicisini atlayan DNS, DNS tüneli ya da filtre atlatma olabilir."
+msgstr "قد يكون DNS الذي يتجاوز محلّل النظام نفق DNS أو تجاوزًا للترشيح."
+
+msgid "Tanınmayan donanım kötü amaçlı (BadUSB, ağ adaptörü) olabilir."
+msgstr "قد يكون العتاد غير المعروف خبيثًا (BadUSB، محوّل شبكة)."
+
+msgid "Bilgi amaçlı."
+msgstr "للعلم فقط."
+
+msgid "Çekirdek modülleri tam yetkiyle çalışır; rootkit'ler bu yolla yüklenir."
+msgstr "تعمل وحدات النواة بصلاحيات كاملة؛ وبهذه الطريقة تُحمَّل برمجيات rootkit."
+
+msgid "ptrace ile başka sürecin belleği okunup kod enjekte edilebilir."
+msgstr "يمكن عبر ptrace قراءة ذاكرة عملية أخرى وحقن شيفرة فيها."
+
+msgid "LD_PRELOAD ile programlara gizlice kod yüklenebilir."
+msgstr "يمكن عبر LD_PRELOAD تحميل شيفرة خفية في البرامج."
+
+msgid "Önerilen çekirdek güvenlik ayarlarından sapma istismarı kolaylaştırır."
+msgstr "الابتعاد عن إعدادات أمان النواة الموصى بها يسهّل الاستغلال."
+
+msgid "Kargu'nun kendi durum bildirimi."
+msgstr "إشعار حالة من Kargu نفسه."
+
+msgid "Bu davranış bilinen saldırı tekniklerine benziyor."
+msgstr "يشبه هذا السلوك أساليب هجوم معروفة."
+
+msgid "çekirdek adreslerini gizler (KASLR atlatmayı zorlaştırır)"
+msgstr "يخفي عناوين النواة (يصعّب تجاوز KASLR)"
+
+msgid "dmesg'i yalnız root okur"
+msgstr "لا يقرأ dmesg إلا root"
+
+msgid "ayrıcalıksız eBPF kapalı (çok sayıda çekirdek açığının giriş yolu)"
+msgstr "يعطّل eBPF لغير ذوي الصلاحيات (مدخل كثير من ثغرات النواة)"
+
+msgid "BPF JIT sertleştirme (JIT spraying)"
+msgstr "تحصين BPF JIT (‏JIT spraying)"
+
+msgid "süreçler yalnız kendi çocuklarını ptrace edebilir"
+msgstr "لا يمكن للعمليات تتبّع (ptrace) إلا عملياتها الفرعية"
+
+msgid "perf olaylarını ayrıcalıksızlara kapatır"
+msgstr "يمنع أحداث perf عن غير ذوي الصلاحيات"
+
+msgid "çalışırken başka çekirdek yüklenemez (yeniden başlatana dek geri alınamaz)"
+msgstr "لا يمكن تحميل نواة أخرى أثناء التشغيل (لا يُتراجع عنه حتى إعادة التشغيل)"
+
+msgid "tty hat disiplini modüllerinin otomatik yüklenmesini kapatır"
+msgstr "يعطّل التحميل التلقائي لوحدات انضباط خط tty"
+
+msgid "yapışkan dizinlerde sembolik bağ saldırılarına karşı"
+msgstr "ضد هجمات الروابط الرمزية في المجلدات اللاصقة"
+
+msgid "sabit bağ saldırılarına karşı"
+msgstr "ضد هجمات الروابط الصلبة"
+
+msgid "/tmp FIFO saldırılarına karşı"
+msgstr "ضد هجمات FIFO في ‎/tmp"
+
+msgid "/tmp dosya ele geçirme saldırılarına karşı"
+msgstr "ضد هجمات الاستيلاء على الملفات في ‎/tmp"
+
+msgid "setuid programlar bellek dökümü bırakmaz"
+msgstr "لا تترك برامج setuid تفريغًا للذاكرة"
+
+msgid "SYN taşkınına karşı"
+msgstr "ضد إغراق SYN"
+
+msgid "sahte kaynak adresli paketleri düşürür"
+msgstr "يُسقط الحزم ذات عنوان المصدر المزيّف"
+
+msgid "ICMP yönlendirmeleriyle trafik saptırmaya karşı"
+msgstr "ضد تحويل البيانات عبر إعادة توجيه ICMP"
+
+msgid "ICMP yönlendirmeleri (yeni arayüzler)"
+msgstr "إعادة توجيه ICMP (الواجهات الجديدة)"
+
+msgid "IPv6 ICMP yönlendirmeleri"
+msgstr "إعادة توجيه ICMP لـ IPv6"
+
+msgid "yönlendirici değilse ICMP yönlendirmesi göndermez"
+msgstr "لا يرسل إعادة توجيه ICMP ما لم يكن موجّهًا"
+
+msgid "kaynak yönlendirmeli paketleri reddeder"
+msgstr "يرفض الحزم ذات التوجيه من المصدر"
+
+msgid "smurf saldırılarına karşı"
+msgstr "ضد هجمات smurf"
+
+msgid "olanaksız adresli paketleri günlüğe yazar"
+msgstr "يسجّل الحزم ذات العناوين المستحيلة"
+
+msgid "{} sertlik ayarı önerilenin altında"
+msgstr "{} إعداد تحصين دون الموصى به"
+
+msgid "Çekirdek modülü yüklendi: {}"
+msgstr "حُمّلت وحدة نواة: {}"
+
+msgid "Kargu dosyası değişti: {}"
+msgstr "تغيّر ملف Kargu: {}"
+
+msgid "Süreç izleme başlatılamadı: {}"
+msgstr "تعذّر بدء مراقبة العمليات: {}"
+
+msgid "Süreç olayları taştı; çalışan süreçler yeniden taranıyor"
+msgstr "فاضت أحداث العمليات؛ يُعاد فحص العمليات الجارية"
+
+msgid "dinamik bağlayıcıyla"
+msgstr "عبر الرابط الديناميكي"
+
+msgid "{} — {} çalıştırma durduruldu"
+msgstr "{} — أُوقف تشغيل {}"
+
+msgid "{} çalıştırıldı"
+msgstr "شُغّل {}"
+
+msgid "{} (dönemsel taramada bulundu)"
+msgstr "{} (عُثر عليه في الفحص الدوري)"
+
+msgid "izleme sınırına ulaşıldı"
+msgstr "بُلغ حد المراقبة"
+
+msgid "çekirdek inotify sınırı (fs.inotify.max_user_watches) doldu"
+msgstr "امتلأ حد inotify في النواة (fs.inotify.max_user_watches)"
+
+msgid "Bazı dizinler izlenemiyor: {}"
+msgstr "لا يمكن مراقبة بعض المجلدات: {}"
+
+msgid "Dosya izleme başlatılamadı"
+msgstr "تعذّر بدء مراقبة الملفات"
+
+msgid "Dosya olayları taştı; izlenen dizinler yeniden taranıyor"
+msgstr "فاضت أحداث الملفات؛ يُعاد فحص المجلدات المراقَبة"
+
+msgid "İzlenen dizin kayboldu: {} (yeniden oluşursa izlenir)"
+msgstr "اختفى المجلد المراقَب: {} (سيُراقَب إن أُنشئ من جديد)"
+
+msgid "/etc/ld.so.preload değişti"
+msgstr "تغيّر /etc/ld.so.preload"
+
+msgid "tarayıcı"
+msgstr "المتصفح"
+
+msgid "{} eklentisi {}: {}"
+msgstr "إضافة {} {}: {}"
+
+msgid "{} oluştu"
+msgstr "أُنشئ {}"
+
+msgid "adsız USB cihazı"
+msgstr "جهاز USB بلا اسم"
+
+msgid "ses"
+msgstr "صوت"
+
+msgid "iletişim (CDC)"
+msgstr "اتصالات (CDC)"
+
+msgid "HID (klavye/fare)"
+msgstr "HID (لوحة مفاتيح/فأرة)"
+
+msgid "görüntü"
+msgstr "صورة"
+
+msgid "yazıcı"
+msgstr "طابعة"
+
+msgid "yığın depolama"
+msgstr "تخزين كتلي"
+
+msgid "akıllı kart"
+msgstr "بطاقة ذكية"
+
+msgid "kablosuz denetleyici"
+msgstr "متحكم لاسلكي"
+
+msgid "çok amaçlı"
+msgstr "متعدد الأغراض"
+
+msgid "uygulamaya özel"
+msgstr "خاص بالتطبيق"
+
+msgid "üreticiye özel"
+msgstr "خاص بالشركة المصنّعة"
+
+msgid "diğer"
+msgstr "أخرى"
+
+msgid "Cihaz izleme başlatılamadı: {}"
+msgstr "تعذّر بدء مراقبة الأجهزة: {}"
+
+msgid "{} (Kargu başlamadan önce takılmış)"
+msgstr "{} (وُصّل قبل بدء Kargu)"
+
+msgid "USB cihazı"
+msgstr "جهاز USB"
+
+msgid "Yeni ağ arayüzü: {}"
+msgstr "واجهة شبكة جديدة: {}"
+
+msgid "ağ arayüzü {}"
+msgstr "واجهة الشبكة {}"
+
+msgid "Yeni {} cihazı"
+msgstr "جهاز جديد: {}"
+
+msgid "{} takıldı"
+msgstr "وُصّل {}"
+
+msgid "ilk açılışta takılı: {}"
+msgstr "موصول عند أول تشغيل: {}"
+
+msgid "engelle politikasına geçerken takılı: {}"
+msgstr "موصول عند الانتقال إلى سياسة الحظر: {}"
+
+msgid "{} {} portunu dinlemeye açtı"
+msgstr "بدأ {} الاستماع على المنفذ {}"
+
+msgid "{} girdi/çıktısı {} adresine bağlı"
+msgstr "دخل/خرج {} موصول بـ {}"
+
+msgid "{} doğrudan {} DNS sunucusuna soruyor"
+msgstr "يستعلم {} مباشرة من خادم DNS ‏{}"
+
+msgid "Giden trafik {} (ortalama {})"
+msgstr "البيانات الصادرة {} (المتوسط {})"
+
+msgid "Çalıştırma denetimi başlatılamadı (engelle politikası etkisiz): {}"
+msgstr "تعذّر بدء مراقبة التشغيل (سياسة الحظر بلا أثر): {}"
+
+msgid "Çalıştırma denetimi hiçbir dosya sistemine kurulamadı"
+msgstr "تعذّر تركيب مراقبة التشغيل على أي نظام ملفات"
+
+msgid "Çalıştırma denetimi {} dosya sisteminde etkin ({} süperblok, {} bağlama işareti)"
+msgstr "مراقبة التشغيل فعّالة على {} من أنظمة الملفات ({} كتلة عليا، {} علامة تركيب)"
+
+msgid "Çalıştırma denetimi şu yerlerde yalnız Kargu'nun kendi bağlama ad alanında etkili olabilir: {}"
+msgstr "قد لا تعمل مراقبة التشغيل إلا في فضاء التركيب الخاص بـ Kargu في: {}"
+
+msgid "{} çalıştırılması engellendi"
+msgstr "مُنع تشغيل {}"
+
+msgid "izin listesine eklendi: {}"
+msgstr "أُضيف إلى قائمة السماح: {}"
+
+msgid "sysctl uygulamak için: sudo kargu sertlestir"
+msgstr "لتطبيق sysctl: sudo kargu sertlestir"
+
+msgid "'incele' elle yapılır"
+msgstr "يُنفَّذ 'incele' يدويًا"
+
+msgid "başlangıç sayı olmalı"
+msgstr "يجب أن تكون البداية رقمًا"
+
+msgid "pid sayı olmalı"
+msgstr "يجب أن يكون pid رقمًا"
+
+msgid "bu süreç sonlandırılamaz"
+msgstr "لا يمكن إنهاء هذه العملية"
+
+msgid "süreç yok"
+msgstr "لا توجد عملية كهذه"
+
+msgid "süreç değişmiş: PID artık başka bir sürece ait; sonlandırılmadı"
+msgstr "تغيّرت العملية: أصبح PID لعملية أخرى؛ لم تُنهَ"
+
+msgid "systemd sonlandırılamaz"
+msgstr "لا يمكن إنهاء systemd"
+
+msgid "{} (PID {}) sonlandırıldı"
+msgstr "أُنهي {} (PID {})"
+
+msgid "{} (PID {}) zorla sonlandırıldı (SIGKILL)"
+msgstr "أُنهي {} (PID {}) قسرًا (SIGKILL)"
+
+msgid "geçersiz USB veri yolu kimliği"
+msgstr "معرّف ناقل USB غير صالح"
+
+msgid "bu portta USB cihazı yok"
+msgstr "لا يوجد جهاز USB في هذا المنفذ"
+
+msgid "{} portundaki cihaz değişmiş ({}, {}); olaydaki cihaz değil, işlem yapılmadı"
+msgstr "تغيّر الجهاز في المنفذ {} ({}، {})؛ ليس الجهاز المذكور في الحدث، ولم يُتخذ إجراء"
+
+msgid "etkinleştirildi"
+msgstr "فُعّل"
+
+msgid "devre dışı bırakıldı"
+msgstr "عُطّل"
+
+msgid "yalnız /tmp, /var/tmp, /dev/shm, /run/user, /run/lock ve /home altındaki dosyalar karantinaya alınır (mutlak, '..' içermeyen yol)"
+msgstr "لا يُعزل إلا ما كان تحت /tmp و/var/tmp و/dev/shm و/run/user و/run/lock و/home (مسار مطلق دون '..')"
+
+msgid "dosyanın birden çok sabit bağı var; elle inceleyin"
+msgstr "للملف عدة روابط صلبة؛ افحصه يدويًا"
+
+msgid "dosya işlem sırasında değişti; karantina iptal edildi"
+msgstr "تغيّر الملف أثناء العملية؛ أُلغي العزل"
+
+msgid "{} silinemedi: {}"
+msgstr "تعذّر حذف {}: {}"
+
+msgid "yetki yok: '{}' grubuna katılın"
+msgstr "لا صلاحية: انضم إلى المجموعة '{}'"
+
+msgid "geçersiz JSON"
+msgstr "JSON غير صالح"
+
+msgid "#{} son {} olay arasında yok"
+msgstr "#{} ليس ضمن آخر {} حدثًا"
+
+msgid "bu işlem için root ya da '{}' grubu gerekli"
+msgstr "يلزم لهذا root أو المجموعة '{}'"
+
+msgid "{} ayar uygulandı, /etc/sysctl.d/99-kargu.conf yazıldı"
+msgstr "طُبّق {} إعدادًا وكُتب /etc/sysctl.d/99-kargu.conf"
+
+msgid "YZ kapalı (yz_etkin = hayir)"
+msgstr "الذكاء الاصطناعي معطّل (yz_etkin = hayir)"
+
+msgid "#{} bulunamadı"
+msgstr "لم يُعثر على #{}"
+
+msgid "#{} YZ'ye soruldu; yanıt olay akışında güncelleme olarak gelir"
+msgstr "سُئل الذكاء الاصطناعي عن #{}؛ سيصل الجواب كتحديث في تدفق الأحداث"
+
+msgid "analiz hattı hazır değil"
+msgstr "سلسلة التحليل غير جاهزة"
+
+msgid "{} = {} kaydedildi; Kargu yeniden başlıyor"
+msgstr "حُفظ {} = {}؛ يُعاد تشغيل Kargu"
+
+msgid "uzak_abone yalnız root (Uzak Yönetim ajanı) içindir"
+msgstr "uzak_abone مخصص لـ root فقط (وكيل الإدارة عن بُعد)"
+
+msgid "Kargu bağımsız çalışıyor (calisma_kipi = bagimsiz); olaylar makineden çıkmaz"
+msgstr "Kargu يعمل مستقلًا (calisma_kipi = bagimsiz)؛ لا تغادر الأحداث الجهاز"
+
+msgid "merkeze olay akışı başladı"
+msgstr "بدأ تدفق الأحداث إلى المركز"
+
+msgid "olay akışı başladı"
+msgstr "بدأ تدفق الأحداث"
+
+msgid "eylem için root ya da '{}' grubu gerekli"
+msgstr "يلزم للإجراء root أو المجموعة '{}'"
+
+msgid "bilinmeyen eylem"
+msgstr "إجراء غير معروف"
+
+msgid "Kargu bağımsız çalışıyor; sunucu eylem isteyemez"
+msgstr "Kargu يعمل مستقلًا؛ لا يمكن للخادم طلب إجراء"
+
+msgid "bu makinenin yerel ayarı (uzak_eylem = {}) sunucunun '{}' istemesine izin vermiyor"
+msgstr "الإعداد المحلي لهذا الجهاز (uzak_eylem = {}) لا يسمح للخادم بطلب '{}'"
+
+msgid "'{}' grubundasınız ama soket erişimi reddedildi; soket izinlerini denetleyin."
+msgstr "أنت في المجموعة '{}' لكن رُفض الوصول إلى المقبس؛ تحقق من أذوناته."
+
+msgid "'{}' grubuna eklendiniz ama bu oturum eklemeden önce açıldı. Oturumu kapatıp yeniden açın."
+msgstr "أُضفت إلى المجموعة '{}' لكن هذه الجلسة فُتحت قبل ذلك. سجّل الخروج ثم ادخل من جديد."
+
+msgid "'{}' grubunda değilsiniz: sudo gpasswd -a {} {}, ardından oturumu kapatıp açın."
+msgstr "لست في المجموعة '{}': sudo gpasswd -a {} {}، ثم سجّل الخروج وادخل من جديد."
+
+msgid "erişim reddedildi — {}"
+msgstr "رُفض الوصول — {}"
+
+msgid "{}: {} — kargud çalışmıyor olabilir (sudo systemctl status kargud)"
+msgstr "{}: {} — ربما kargud لا يعمل (sudo systemctl status kargud)"
+
+msgid "yanıt: {}"
+msgstr "الرد: {}"
+
+msgid "izin listesinde yok: {} {}"
+msgstr "ليس في قائمة السماح: {} {}"
+
+msgid "izin listesinden çıkarıldı: {} {}"
+msgstr "أُزيل من قائمة السماح: {} {}"
+
+msgid "geçersiz ad"
+msgstr "اسم غير صالح"
+
+msgid "kaynak yolu kaydı yok"
+msgstr "لا يوجد سجل للمسار الأصلي"
+
+msgid "kaynak yolu izinli alanda değil"
+msgstr "المسار الأصلي خارج المنطقة المسموح بها"
+
+msgid "{} zaten var; önce onu taşıyın"
+msgstr "{} موجود بالفعل؛ انقله أولًا"
+
+msgid "geri yüklendi (çalıştırma izni kaldırıldı): {}"
+msgstr "استُعيد (أُزيل إذن التشغيل): {}"
+
+msgid "kalıcı olarak silindi: {}"
+msgstr "حُذف نهائيًا: {}"
+
+msgid "'{}' panelden değiştirilemez"
+msgstr "لا يمكن تغيير '{}' من اللوحة"
+
+msgid "geçersiz değer"
+msgstr "قيمة غير صالحة"
+
+msgid "KURULU"
+msgstr "متصل"
+
+msgid "SYN_GÖNDERİLDİ"
+msgstr "أُرسل_SYN"
+
+msgid "DİNLİYOR"
+msgstr "يستمع"
+
+msgid "AÇIK"
+msgstr "مفتوح"
+
+msgid "BAĞLI"
+msgstr "مرتبط"
+
+msgid "DİĞER"
+msgstr "أخرى"
+
+msgid "devre açık (YZ geçici olarak atlanıyor)"
+msgstr "القاطع مفتوح (يُتجاوز الذكاء الاصطناعي مؤقتًا)"
+
+msgid "bağlanılamadı: {}"
+msgstr "تعذّر الاتصال: {}"
+
+msgid "zaman aşımı"
+msgstr "انتهت المهلة"
+
+msgid "geçersiz yanıt: {}"
+msgstr "رد غير صالح: {}"
+
+msgid "adres çözülemedi"
+msgstr "تعذّر تحليل العنوان"
+
+msgid "{} adresindeki dinleyici beklenen YZ servisine ait değil (sahip uid {})"
+msgstr "الخدمة على {} ليست خدمة الذكاء الاصطناعي المتوقعة (uid المالك {})"
+
+msgid "yanıt çok büyük"
+msgstr "الرد كبير جدًا"
+
+msgid "HTTP başlığı eksik"
+msgstr "ترويسة HTTP ناقصة"
+
+msgid "durum satırı"
+msgstr "سطر الحالة"
+
+msgid "içerik JSON değil: {}"
+msgstr "المحتوى ليس JSON: {}"
+
+msgid "{} (YZ notu, daha düşük risk gördü: {})"
+msgstr "{} (ملاحظة الذكاء الاصطناعي، يرى خطرًا أقل: {})"
+
+msgid "bilgi"
+msgstr "معلومات"
+
+msgid "orta"
+msgstr "متوسط"
+
+msgid "kritik"
+msgstr "حرج"
+
+msgid "AĞIR TEKME"
+msgstr "ركلة قوية"
+
+msgid "HIZLI YUMRUK"
+msgstr "لكمة سريعة"
+
+msgid "HAFİF VURUŞ"
+msgstr "ضربة خفيفة"
+
+msgid "ENERJİ DALGASI"
+msgstr "موجة طاقة"
+
+msgid "1. OYUNCU"
+msgstr "اللاعب 1"
+
+msgid "2. OYUNCU"
+msgstr "اللاعب 2"
+
+msgid "Birinci oyuncu turu aldı"
+msgstr "فاز اللاعب الأول بالجولة"
+
+msgid "İkinci oyuncu turu aldı"
+msgstr "فاز اللاعب الثاني بالجولة"
+
+msgid "Berabere!"
+msgstr "تعادل!"
+
+msgid "BLOK!"
+msgstr "صدّ!"
+
+msgid "Blok!"
+msgstr "صدّ!"
+
+msgid "SERSEMLEDİ!"
+msgstr "دوار!"
+
+msgid "ENERJİ DALGASI!"
+msgstr "موجة طاقة!"
+
+msgid "Enerji dalgası!"
+msgstr "موجة طاقة!"
+
+msgid "Dövüş!"
+msgstr "قتال!"
+
+msgid "Birinci oyuncu kazandı!"
+msgstr "فاز اللاعب الأول!"
+
+msgid "İkinci oyuncu kazandı!"
+msgstr "فاز اللاعب الثاني!"
+
+msgid "SÜRE DOLDU — SIRADAKİ SORU"
+msgstr "انتهى الوقت — السؤال التالي"
+
+msgid "BLOKLANDI  -{}"
+msgstr "تم الصد  -{}"
+
+msgid "SÜRE BİTTİ!"
+msgstr "انتهى الوقت!"
+
+msgid "Süre bitti!"
+msgstr "انتهى الوقت!"
+
+msgid "Çok çalışmalısın!"
+msgstr "عليك أن تتدرب!"
+
+msgid "TEBRİKLER!"
+msgstr "تهانينا!"
+
+msgid "Daha çok çalışmalısın!"
+msgstr "عليك أن تتدرب أكثر!"
+
+msgid "Çarpım Dövüşü"
+msgstr "مبارزة الضرب"
+
+msgid "Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri"
+msgstr "برنامج حر: GNU GPL 3.0 أو أحدث"
+
+msgid "KAPAT"
+msgstr "إغلاق"
+
+msgid "KOLAY"
+msgstr "سهل"
+
+msgid "ORTA"
+msgstr "متوسط"
+
+msgid "USTA"
+msgstr "خبير"
+
+msgid "1'den 5'e çarpımlar"
+msgstr "الضرب من 1 إلى 5"
+
+msgid "6, 7, 8 ve 9'un çarpımları"
+msgstr "الضرب في 6 و7 و8 و9"
+
+msgid "Karışık: tüm tablo"
+msgstr "مختلط: الجدول كله"
+
+msgid "Kalın yazı tipi bulunamadı (fonts-dejavu-core paketi kurulu olmalı)"
+msgstr "لم يُعثر على خط عريض (يجب تثبيت الحزمة fonts-dejavu-core)"
+
+msgid "Birinci tur"
+msgstr "الجولة الأولى"
+
+msgid "İkinci tur"
+msgstr "الجولة الثانية"
+
+msgid "Üçüncü tur"
+msgstr "الجولة الثالثة"
+
+msgid "Dördüncü tur"
+msgstr "الجولة الرابعة"
+
+msgid "Beşinci tur"
+msgstr "الجولة الخامسة"
+
+msgid "Son tur"
+msgstr "الجولة الأخيرة"
+
+msgid "Aferin!"
+msgstr "أحسنت!"
+
+msgid "Bravo!"
+msgstr "برافو!"
+
+msgid "Harika!"
+msgstr "رائع!"
+
+msgid "Süpersin!"
+msgstr "أنت مذهل!"
+
+msgid "Çok güzel!"
+msgstr "جميل جدًا!"
+
+msgid "Tebrikler!"
+msgstr "تهانينا!"
+
+msgid "Şimşek gibi!"
+msgstr "كالبرق!"
+
+msgid "Çok hızlısın!"
+msgstr "ما أسرعك!"
+
+msgid "Müthiş refleks!"
+msgstr "ردة فعل مذهلة!"
+
+msgid "İşte böyle!"
+msgstr "هكذا تمامًا!"
+
+msgid "Gördün mü, yapabilirsin!"
+msgstr "أرأيت؟ أنت تستطيع!"
+
+msgid "Durdurulamıyorsun!"
+msgstr "لا شيء يوقفك!"
+
+msgid "Seri devam ediyor!"
+msgstr "السلسلة مستمرة!"
+
+msgid "Süper güç hazır!"
+msgstr "القوة الخارقة جاهزة!"
+
+msgid "SÜPER GÜÇ HAZIR!"
+msgstr "القوة الخارقة جاهزة!"
+
+msgid "İŞTE BÖYLE!"
+msgstr "هكذا تمامًا!"
+
+msgid "YAPABİLİRSİN!"
+msgstr "أنت تستطيع!"
+
+msgid "DURDURULAMAZ!"
+msgstr "لا شيء يوقفك!"
+
+msgid "SERİ DEVAM!"
+msgstr "السلسلة مستمرة!"
+
+msgid "ŞİMŞEK GİBİ!"
+msgstr "كالبرق!"
+
+msgid "ÇOK HIZLISIN!"
+msgstr "ما أسرعك!"
+
+msgid "MÜTHİŞ REFLEKS!"
+msgstr "ردة فعل مذهلة!"
+
+msgid "AFERİN!"
+msgstr "أحسنت!"
+
+msgid "BRAVO!"
+msgstr "برافو!"
+
+msgid "HARİKA!"
+msgstr "رائع!"
+
+msgid "SÜPERSİN!"
+msgstr "أنت مذهل!"
+
+msgid "ÇOK GÜZEL!"
+msgstr "جميل جدًا!"
+
+msgid "SES: AÇIK"
+msgstr "الصوت: يعمل"
+
+msgid "SES: KAPALI"
+msgstr "الصوت: متوقف"
+
+msgid "DÖVÜŞ!"
+msgstr "قتال!"
+
+msgid "ÇARPIM DÖVÜŞÜ"
+msgstr "مبارزة الضرب"
+
+msgid "Çarpım tablosu ile iki kişilik dövüş — dokun ve başla!"
+msgstr "مبارزة للاعبين بجدول الضرب — المس وابدأ!"
+
+msgid "ÇIKIŞ"
+msgstr "خروج"
+
+msgid "Sol yarı 1. oyuncunun, sağ yarı 2. oyuncunun.  Doğru cevaba ilk dokunan saldırır!"
+msgstr "النصف الأيسر للاعب 1 والأيمن للاعب 2.  يهاجم من يلمس الإجابة الصحيحة أولًا!"
+
+msgid "1,5 sn altı: AĞIR TEKME  •  1,5–3 sn: HIZLI YUMRUK  •  Rakip 0,5 sn içinde bilirse: BLOK!"
+msgstr "أقل من 1.5 ث: ركلة قوية  •  1.5–3 ث: لكمة سريعة  •  إن أجاب الخصم خلال 0.5 ث: صدّ!"
+
+msgid "Yanlış cevap: 1,5 sn sersemleme   •   Üst üste 3 doğru: ÖZEL SALDIRI   •   2 turu alan kazanır"
+msgstr "إجابة خاطئة: دوار 1.5 ث   •   3 صحيحة متتالية: هجوم خاص   •   يفوز من يكسب جولتين"
+
+msgid "SÜPER"
+msgstr "خارق"
+
+msgid "TUR {}"
+msgstr "الجولة {}"
+
+msgid "TEKRAR"
+msgstr "مجددًا"
+
+msgid "EMİN MİSİN?"
+msgstr "متأكد؟"
+
+msgid "MENÜ"
+msgstr "القائمة"
+
+msgid "ÇABUK! BLOK İÇİN CEVAPLA"
+msgstr "أسرع! أجب لتصد الضربة"
+
+msgid "SERSEMLEDİN!"
+msgstr "أصابك الدوار!"
+
+msgid "DOĞRU!"
+msgstr "صحيح!"
+
+msgid "ÖZEL"
+msgstr "هجوم"
+
+msgid "SALDIRI"
+msgstr "خاص"
+
+msgid "SON TUR"
+msgstr "الجولة الأخيرة"
+
+msgid "TUR BİTTİ!"
+msgstr "انتهت الجولة!"
+
+msgid "{} TURU ALDI"
+msgstr "{} يفوز بالجولة"
+
+msgid "BERABERE!"
+msgstr "تعادل!"
+
+msgid "{} KAZANDI!"
+msgstr "{} يفوز!"
+
+msgid "Mod: {} ({})"
+msgstr "الوضع: {} ({})"
+
+msgid "Doğru: {}"
+msgstr "الصحيحة: {}"
+
+msgid "Yanlış: {}"
+msgstr "الخاطئة: {}"
+
+msgid "Başarı: %{}"
+msgstr "النجاح: {}%"
+
+msgid "En uzun seri: {}"
+msgstr "أطول سلسلة: {}"
+
+msgid "En hızlı: {} sn"
+msgstr "الأسرع: {} ث"
+
+msgid "En hızlı: —"
+msgstr "الأسرع: —"
+
+msgid "Hiç cevap vermedin!"
+msgstr "لم تُجب أبدًا!"
+
+msgid "Hiç yanlış yok!"
+msgstr "دون أي خطأ!"
+
+msgid "Tekrar çalış:"
+msgstr "راجع مجددًا:"
+
+msgid "TEKRAR OYNA"
+msgstr "العب مجددًا"
+
+msgid "ANA MENÜ"
+msgstr "القائمة الرئيسية"
+
+msgid "Çarpım Tablosu Oyunu"
+msgstr "لعبة جدول الضرب"
+
+msgid "İki kişilik, dokunmatik tahta için çarpım tablosu dövüş oyunu"
+msgstr "لعبة مبارزة بجدول الضرب للاعبين على السبورة اللمسية"
+
+msgid "Hazır!"
+msgstr "استعد!"
+
+msgid "Birinci oyuncu vurdu!"
+msgstr "أصاب اللاعب الأول!"
+
+msgid "İkinci oyuncu vurdu!"
+msgstr "أصاب اللاعب الثاني!"
+
+msgid "Gelme açısı, yansıma açısına eşit!"
+msgstr "زاوية السقوط تساوي زاوية الانعكاس!"
+
+msgid "Maç sayısı!"
+msgstr "نقطة الحسم!"
+
+msgid "Başla!"
+msgstr "ابدأ!"
+
+msgid "Son on saniye!"
+msgstr "آخر عشر ثوانٍ!"
+
+msgid "Lazer Düellosu"
+msgstr "مبارزة الليزر"
+
+msgid "Temel açılar"
+msgstr "الزوايا الأساسية"
+
+msgid "Dar ve geniş açılar"
+msgstr "الزوايا الحادة والمنفرجة"
+
+msgid "Serbest açı ve normal"
+msgstr "زاوية حرة والعمود"
+
+msgid "Aynalar 15°'lik adımlarla"
+msgstr "تدور المرايا بخطوات 15°؛"
+
+msgid "döner; tek yansıma"
+msgstr "انعكاس واحد"
+
+msgid "5°'lik adımlar; engellerin"
+msgstr "خطوات 5°؛ خلف العوائق"
+
+msgid "ardından 2 yansıma"
+msgstr "بانعكاسين"
+
+msgid "1° hassasiyet, hareketli"
+msgstr "دقة 1°، عوائق"
+
+msgid "engeller, yüzey normali"
+msgstr "متحركة، العمود على السطح"
+
+msgid "Lazer Yansıtma Düellosu"
+msgstr "مبارزة انعكاس الليزر"
+
+msgid "Tam isabet!"
+msgstr "إصابة تامة!"
+
+msgid "Harika açı!"
+msgstr "زاوية رائعة!"
+
+msgid "Mükemmel yansıma!"
+msgstr "انعكاس مثالي!"
+
+msgid "Süper vuruş!"
+msgstr "ضربة خارقة!"
+
+msgid "Işık ustası!"
+msgstr "سيد الضوء!"
+
+msgid "MÜKEMMEL YANSIMA!"
+msgstr "انعكاس مثالي!"
+
+msgid "IŞIK USTASI!"
+msgstr "سيد الضوء!"
+
+msgid "TAM İSABET!"
+msgstr "إصابة تامة!"
+
+msgid "HARİKA AÇI!"
+msgstr "زاوية رائعة!"
+
+msgid "SÜPER VURUŞ!"
+msgstr "ضربة خارقة!"
+
+msgid "HEDEF"
+msgstr "الهدف"
+
+msgid "TUR {} · {} · Işını karşı kristalde yarım saniye tut"
+msgstr "الجولة {} · {} · ثبّت الشعاع نصف ثانية على البلورة المقابلة"
+
+msgid "AÇILAR: HEP AÇIK"
+msgstr "الزوايا: دائمًا"
+
+msgid "AÇILAR: AÇIK"
+msgstr "الزوايا: ظاهرة"
+
+msgid "AÇILAR: KAPALI"
+msgstr "الزوايا: مخفية"
+
+msgid "Önerilen: {} yansıma"
+msgstr "المقترح: {} انعكاسات"
+
+msgid "Önerilen: mavi {}, turuncu {} yansıma"
+msgstr "المقترح: الأزرق {}، البرتقالي {} انعكاسات"
+
+msgid "{} VURDU!"
+msgstr "{} أصاب!"
+
+msgid "{} yansıma · {} sn"
+msgstr "{} انعكاسات · {} ث"
+
+msgid "{}. ayna: gelme {}° = yansıma {}°"
+msgstr "المرآة {}: السقوط {}° = الانعكاس {}°"
+
+msgid "Gelme açısı = Yansıma açısı"
+msgstr "زاوية السقوط = زاوية الانعكاس"
+
+msgid "LAZER YANSITMA DÜELLOSU"
+msgstr "مبارزة انعكاس الليزر"
+
+msgid "Aynanı döndür, ışınını karşıdaki kristale yansıt!"
+msgstr "أدر مرآتك واعكس الشعاع نحو البلورة المقابلة!"
+
+msgid "Sol yarı 1. oyuncu (mavi), sağ yarı 2. oyuncu (turuncu) · 5 isabet ya da 2 dakika"
+msgstr "اليسار للاعب 1 (أزرق)، اليمين للاعب 2 (برتقالي) · 5 إصابات أو دقيقتان"
+
+msgid "Aynayı halkasından tut ve parmağını çevirerek döndür. İki oyuncu aynı anda oynar."
+msgstr "أمسك المرآة من حلقتها وأدرها بإصبعك. يلعب الاثنان معًا."
+
+msgid "Açı yardımı düğmesi yüzey normalini ve gelme/yansıma açılarını gösterir."
+msgstr "يُظهر زر المساعدة العمود وزاويتي السقوط والانعكاس."
+
+msgid "Mod: {} ({})  ·  Skor {} – {}"
+msgstr "الوضع: {} ({})  ·  النتيجة {} – {}"
+
+msgid "İsabet: {}"
+msgstr "الإصابات: {}"
+
+msgid "Toplam yansıma: {}"
+msgstr "مجموع الانعكاسات: {}"
+
+msgid "İsabet başına yansıma: {}"
+msgstr "الانعكاسات لكل إصابة: {}"
+
+msgid "En hızlı isabet: {} sn"
+msgstr "أسرع إصابة: {} ث"
+
+msgid "En hızlı isabet: —"
+msgstr "أسرع إصابة: —"
+
+msgid "İki kişilik, dokunmatik tahta için ayna, yansıma ve açı oyunu"
+msgstr "لعبة مرايا وانعكاس وزوايا للاعبين على السبورة اللمسية"
+
+msgid "Üç"
+msgstr "ثلاثة"
+
+msgid "KİRİŞ KISA KALDI!"
+msgstr "العارضة قصيرة!"
+
+msgid "Kiriş kısa kaldı!"
+msgstr "العارضة قصيرة!"
+
+msgid "KİRİŞ ÇOK UZUN!"
+msgstr "العارضة طويلة جدًا!"
+
+msgid "Kiriş çok uzun!"
+msgstr "العارضة طويلة جدًا!"
+
+msgid "İki"
+msgstr "اثنان"
+
+msgid "Bir"
+msgstr "واحد"
+
+msgid "Son uçurum!"
+msgstr "الهاوية الأخيرة!"
+
+msgid "Pisagor Köprüsü"
+msgstr "جسر فيثاغورس"
+
+msgid "Özel üçgenler"
+msgstr "مثلثات خاصة"
+
+msgid "Büyük üçlüler, ters soru"
+msgstr "ثلاثيات كبيرة وسؤال عكسي"
+
+msgid "Köklü ifadeler"
+msgstr "عبارات جذرية"
+
+msgid "hipotenüsü bul"
+msgstr "أوجد الوتر"
+
+msgid "8-15-17, 7-24-25; bazen"
+msgstr "8-15-17، 7-24-25؛ وأحيانًا"
+
+msgid "eksik dik kenarı bul"
+msgstr "أوجد الضلع الناقص"
+
+msgid "√13 gibi kök sonuçlar"
+msgstr "نتائج مثل √13"
+
+msgid "ve ters sorular"
+msgstr "وأسئلة عكسية"
+
+msgid "Süre {}"
+msgstr "الوقت {}"
+
+msgid "KOMBO ×{}"
+msgstr "كومبو ×{}"
+
+msgid "Uçurum {}/{}"
+msgstr "الهاوية {}/{}"
+
+msgid "KARE"
+msgstr "مساحات"
+
+msgid "ALANLARI"
+msgstr "المربعات"
+
+msgid "KAPALI"
+msgstr "مخفية"
+
+msgid "EMİN"
+msgstr "هل أنت"
+
+msgid "MİSİN?"
+msgstr "متأكد؟"
+
+msgid "Hazır ol!"
+msgstr "استعد!"
+
+msgid "Mod: {} ({})  ·  {} uçurum"
+msgstr "الوضع: {} ({})  ·  {} هاويات"
+
+msgid "Süre: {}"
+msgstr "الوقت: {}"
+
+msgid "Geçilen: {}/{} uçurum"
+msgstr "المعبورة: {}/{} هاويات"
+
+msgid "Doğru kiriş: {}"
+msgstr "العوارض الصحيحة: {}"
+
+msgid "Yanlış kiriş: {}"
+msgstr "العوارض الخاطئة: {}"
+
+msgid "Hiç kiriş seçmedin!"
+msgstr "لم تختر أي عارضة!"
+
+msgid "Tekrar çalış (verilenler → kiriş):"
+msgstr "راجع مجددًا (المعطيات ← العارضة):"
+
+msgid "PARKUR: {} UÇURUM"
+msgstr "المسار: {} هاويات"
+
+msgid "PİSAGOR KÖPRÜSÜ"
+msgstr "جسر فيثاغورس"
+
+msgid "Doğru kirişi seç, köprünü kur, karşıya ilk sen geç!"
+msgstr "اختر العارضة الصحيحة وابنِ جسرك واعبر أولًا!"
+
+msgid "Sol yarı 1. oyuncu (mavi), sağ yarı 2. oyuncu (turuncu). Kirişe dokun ya da uçuruma sürükle."
+msgstr "اليسار للاعب 1 (أزرق)، اليمين للاعب 2 (برتقالي). المس العارضة أو اسحبها إلى الهاوية."
+
+msgid "Kısa ya da uzun kiriş 1,5 saniye kaybettirir; iki hızlı doğru üst üste TURBO açar."
+msgstr "العارضة القصيرة أو الطويلة تكلف 1.5 ثانية؛ إجابتان سريعتان صحيحتان متتاليتان تشغّلان التيربو."
+
+msgid "Pisagor yarışı"
+msgstr "سباق فيثاغورس"
+
+msgid "İki kişilik, dokunmatik tahta için dik üçgen ve Pisagor bağıntısı yarışı"
+msgstr "سباق للاعبين على السبورة اللمسية عن المثلث القائم ومبرهنة فيثاغورس"
+
+msgid "Hiç servis yapmadın!"
+msgstr "لم تقدّم شيئًا!"
+
+msgid "Daha dikkatli olmalısın!"
+msgstr "عليك أن تنتبه أكثر!"
+
+msgid "Hiç yanlış yok, daha hızlı olmalısın!"
+msgstr "لا أخطاء، لكن عليك أن تسرع!"
+
+msgid "Daha hızlı ve daha dikkatli olmalısın!"
+msgstr "عليك أن تكون أسرع وأكثر انتباهًا!"
+
+msgid "{}'lik dilim kilitli!"
+msgstr "التقسيم إلى {} مقفل!"
+
+msgid "Denk bir kesirle hazırla."
+msgstr "حضّره بكسر مكافئ."
+
+msgid "{} → {} dilime sığmaz"
+msgstr "{} ← لا يتسع في {} قطع"
+
+msgid "Tepsi boşaltıldı."
+msgstr "أُفرغت الصينية."
+
+msgid "Tepsi boş!"
+msgstr "الصينية فارغة!"
+
+msgid "Önce dilimleri doldur."
+msgstr "املأ القطع أولًا."
+
+msgid "USTA ŞEF!"
+msgstr "كبير الطهاة!"
+
+msgid "Şimdi her servis ×1,5 puan"
+msgstr "الآن كل تقديم ×1.5 نقطة"
+
+msgid "Usta şef!"
+msgstr "كبير الطهاة!"
+
+msgid "{} istendi → {} yapıldı"
+msgstr "المطلوب {} ← المُعدّ {}"
+
+msgid "YANLIŞ KESİR!"
+msgstr "كسر خاطئ!"
+
+msgid "Yanlış kesir!"
+msgstr "كسر خاطئ!"
+
+msgid "Pizza Ustası"
+msgstr "سيد البيتزا"
+
+msgid "Pizza / İksir Ustası"
+msgstr "سيد البيتزا / الجرعات"
+
+msgid "Basit kesirler"
+msgstr "كسور بسيطة"
+
+msgid "Denk kesirler"
+msgstr "كسور متكافئة"
+
+msgid "Toplama ve bileşik"
+msgstr "الجمع والأعداد الكسرية"
+
+msgid "Paydalar 2, 3, 4"
+msgstr "المقامات 2، 3، 4"
+
+msgid "1/2 iste, 8 dilimle yap"
+msgstr "المطلوب 1/2 فحضّره بـ 8 قطع"
+
+msgid "Sipariş paydası kilitli"
+msgstr "مقام الطلب مقفل"
+
+msgid "İki tepsi"
+msgstr "صينيتان"
+
+msgid "PİZZA"
+msgstr "بيتزا"
+
+msgid "İKSİR"
+msgstr "جرعة"
+
+msgid "BAŞLA!"
+msgstr "ابدأ!"
+
+msgid "USTA ŞEF ×1,5"
+msgstr "كبير الطهاة ×1.5"
+
+msgid "SERİ"
+msgstr "سلسلة"
+
+msgid "SİPARİŞ {}"
+msgstr "الطلب {}"
+
+msgid "TEZGAH"
+msgstr "المنضدة"
+
+msgid "{} tam"
+msgstr "{} كامل"
+
+msgid "{} tam {}"
+msgstr "{} كامل {}"
+
+msgid "2 tepsi"
+msgstr "صينيتان"
+
+msgid "{}'lik dilim"
+msgstr "{} قطع"
+
+msgid "BÖL"
+msgstr "قطّع"
+
+msgid "TEMİZLE"
+msgstr "أفرغ"
+
+msgid "SERVİS ET!"
+msgstr "قدّم!"
+
+msgid "Siparişleri oku, hazırlan!"
+msgstr "اقرأ الطلبات واستعد!"
+
+msgid "Mod: {} ({})  ·  {}  ·  {} sn"
+msgstr "الوضع: {} ({})  ·  {}  ·  {} ث"
+
+msgid "{} puan"
+msgstr "{} نقطة"
+
+msgid "Doğru servis: {}"
+msgstr "تقديم صحيح: {}"
+
+msgid "Yanlış servis: {}"
+msgstr "تقديم خاطئ: {}"
+
+msgid "En uzun seri: {}{}"
+msgstr "أطول سلسلة: {}{}"
+
+msgid "  (Usta Şef!)"
+msgstr "  (كبير الطهاة!)"
+
+msgid "TEMA: {}"
+msgstr "السمة: {}"
+
+msgid "SÜRE: {} sn"
+msgstr "الوقت: {} ث"
+
+msgid "PİZZA USTASI"
+msgstr "سيد البيتزا"
+
+msgid "İKSİR USTASI"
+msgstr "سيد الجرعات"
+
+msgid "Kesir Mutfağı"
+msgstr "مطبخ الكسور"
+
+msgid "Müşterinin istediği kesri tepsinde hazırla, SERVİS ET!"
+msgstr "حضّر على صينيتك الكسر الذي يطلبه الزبون ثم قدّمه!"
+
+msgid "1/2 = 2/4 = 4/8     denk kesirler de kabul!"
+msgstr "1/2 = 2/4 = 4/8     الكسور المتكافئة مقبولة أيضًا!"
+
+msgid "Sol yarı 1. oyuncu (mavi), sağ yarı 2. oyuncu (turuncu). Paydayı seç, dilimlere dokun ya da parmağını sürükle."
+msgstr "اليسار للاعب 1 (أزرق)، اليمين للاعب 2 (برتقالي). اختر المقام والمس القطع أو اسحب إصبعك."
+
+msgid "Doğru servis +100 puan; üst üste 3 doğru = USTA ŞEF, sonraki her doğru ×1,5. Yanlış servis 1,5 sn bekletir."
+msgstr "التقديم الصحيح +100 نقطة؛ 3 متتالية = كبير الطهاة، ثم كل صحيح ×1.5. الخطأ يكلف 1.5 ث."
+
+msgid "Süre bitince en çok puanı olan kazanır."
+msgstr "عند انتهاء الوقت يفوز صاحب أكثر النقاط."
+
+msgid "İki kişilik, dokunmatik tahta için kesirler oyunu (pizza ya da iksir)"
+msgstr "لعبة كسور للاعبين على السبورة اللمسية (بيتزا أو جرعة)"
+
+msgid "Yeni görev!"
+msgstr "مهمة جديدة!"
+
+msgid "Önce şekil çiz!"
+msgstr "ارسم شكلًا أولًا!"
+
+msgid "Yanlış şekil!"
+msgstr "شكل خاطئ!"
+
+msgid "KRİTİK VURUŞ!"
+msgstr "ضربة حاسمة!"
+
+msgid "Kritik vuruş!"
+msgstr "ضربة حاسمة!"
+
+msgid "Kale yıkıldı!"
+msgstr "سقطت القلعة!"
+
+msgid "Alan Savunması"
+msgstr "الدفاع عن المساحة"
+
+msgid "GÖREV {}  ·  {}"
+msgstr "المهمة {}  ·  {}"
+
+msgid "KRİTİK +10"
+msgstr "حاسمة +10"
+
+msgid "Alan: {} br²"
+msgstr "المساحة: {} وحدة²"
+
+msgid "Alan: {} br²   Çevre: {} br"
+msgstr "المساحة: {} وحدة²   المحيط: {} وحدة"
+
+msgid "   ({} parça!)"
+msgstr "   ({} أجزاء!)"
+
+msgid "Canlı sayaç kapalı: alanı kendin hesapla"
+msgstr "العداد متوقف: احسب المساحة بنفسك"
+
+msgid "KİLİTLİ {} sn"
+msgstr "مقفل {} ث"
+
+msgid "SÜRE DOLDU! Örnek çözüm:"
+msgstr "انتهى الوقت! حل نموذجي:"
+
+msgid "GÖREV {}"
+msgstr "المهمة {}"
+
+msgid "Görev kartını oku!"
+msgstr "اقرأ بطاقة المهمة!"
+
+msgid "ARAÇ (değiştir)"
+msgstr "الأداة (تغيير)"
+
+msgid "ARAÇ"
+msgstr "الأداة"
+
+msgid "İNŞA ET / ATEŞLE!"
+msgstr "ابنِ / أطلق!"
+
+msgid "KRİTİK −{}"
+msgstr "حاسمة −{}"
+
+msgid "Mod: {} ({})  ·  {} görev"
+msgstr "الوضع: {} ({})  ·  {} مهام"
+
+msgid "Kale canı: {} / 100"
+msgstr "صمود القلعة: {} / 100"
+
+msgid "Doğru şekil: {}  (kritik {})"
+msgstr "الأشكال الصحيحة: {}  (الحاسمة {})"
+
+msgid "Yanlış şekil: {}"
+msgstr "الأشكال الخاطئة: {}"
+
+msgid "Hiç şekil göndermedin!"
+msgstr "لم ترسل أي شكل!"
+
+msgid "CANLI SAYAÇ: AÇIK"
+msgstr "العداد: يعمل"
+
+msgid "CANLI SAYAÇ: KAPALI"
+msgstr "العداد: متوقف"
+
+msgid "ALAN SAVUNMASI"
+msgstr "الدفاع عن المساحة"
+
+msgid "Kale İnşası"
+msgstr "بناء القلعة"
+
+msgid "Görevdeki şekli ızgarada çiz, İNŞA ET / ATEŞLE ile rakip kaleyi vur!"
+msgstr "ارسم الشكل المطلوب على الشبكة واضرب قلعة الخصم بزر ابنِ / أطلق!"
+
+msgid "Alan = a × b      Çevre = 2 × (a + b)"
+msgstr "المساحة = a × b      المحيط = 2 × (a + b)"
+
+msgid "Sol yarı 1. oyuncu (mavi), sağ yarı 2. oyuncu (turuncu). Parmağını sürükle: dikdörtgen tara ya da kare boya."
+msgstr "اليسار للاعب 1 (أزرق)، اليمين للاعب 2 (برتقالي). اسحب إصبعك: ارسم مستطيلًا أو لوّن المربعات."
+
+msgid "Doğru şekil 25 hasar; en kısa çevre/en büyük alan ya da 3 sn altı +10 KRİTİK. Yanlış şekil 1,5 sn kilitler."
+msgstr "الشكل الصحيح 25 ضررًا؛ أقصر محيط/أكبر مساحة أو أقل من 3 ث: +10 حاسمة. الشكل الخاطئ يقفل 1.5 ث."
+
+msgid "Temel alan"
+msgstr "المساحة الأساسية"
+
+msgid "Alan ve çevre ilişkisi"
+msgstr "المساحة والمحيط"
+
+msgid "Birleşik şekil, dik üçgen"
+msgstr "شكل مركب ومثلث قائم"
+
+msgid "Alanı verilen kare"
+msgstr "مربعات ومستطيلات"
+
+msgid "ve dikdörtgenler"
+msgstr "بمساحة معطاة"
+
+msgid "Aynı alan, farklı çevre;"
+msgstr "مساحة واحدة ومحيط مختلف؛"
+
+msgid "en kısa çevre, en büyük alan"
+msgstr "أقصر محيط وأكبر مساحة"
+
+msgid "L, T gibi tek parça şekiller"
+msgstr "أشكال متصلة مثل L وT"
+
+msgid "ve köşeden dik üçgen"
+msgstr "ومثلث قائم من الزاوية"
+
+msgid "DİKDÖRTGEN"
+msgstr "مستطيل"
+
+msgid "SERBEST"
+msgstr "حر"
+
+msgid "DİK ÜÇGEN"
+msgstr "مثلث قائم"
+
+msgid "Alanı {}"
+msgstr "المساحة {}:"
+
+msgid "olan bir dikdörtgen çiz"
+msgstr "ارسم مستطيلًا"
+
+msgid "olan bir kare çiz"
+msgstr "ارسم مربعًا"
+
+msgid "Alanı {}, çevresi {} br"
+msgstr "المساحة {}، المحيط {} وحدة:"
+
+msgid "olan dikdörtgen çiz"
+msgstr "ارسم المستطيل"
+
+msgid "Alanı {} olan,"
+msgstr "المساحة {}:"
+
+msgid "çevresi EN KISA dikdörtgen"
+msgstr "المستطيل ذو أقصر محيط"
+
+msgid "Çevresi {} br olan,"
+msgstr "المحيط {} وحدة:"
+
+msgid "alanı EN BÜYÜK dikdörtgen"
+msgstr "المستطيل ذو أكبر مساحة"
+
+msgid "olan tek parça şekil"
+msgstr "شكل من قطعة واحدة"
+
+msgid "Alanı {} olan"
+msgstr "المساحة {}:"
+
+msgid "bir dik üçgen çiz"
+msgstr "ارسم مثلثًا قائمًا"
+
+msgid "örnek şekil"
+msgstr "شكل نموذجي"
+
+msgid "Alan {}, istenen {}"
+msgstr "المساحة {}، المطلوب {}"
+
+msgid "Köşeden köşeye dik üçgen çizmelisin"
+msgstr "ارسم مثلثًا قائمًا من زاوية إلى زاوية"
+
+msgid "Birim karelerle şekil çizmelisin"
+msgstr "ارسم الشكل بمربعات الوحدة"
+
+msgid "Şekil kopuk: {} parça"
+msgstr "الشكل منفصل: {} أجزاء"
+
+msgid "Bu şekil dikdörtgen değil"
+msgstr "هذا الشكل ليس مستطيلًا"
+
+msgid "{} × {} kare değil, kenarlar eşit olmalı"
+msgstr "{} × {} ليس مربعًا، يجب أن تتساوى الأضلاع"
+
+msgid "Çevre {} br, istenen {} br"
+msgstr "المحيط {} وحدة، المطلوب {} وحدة"
+
+msgid "Çevre {} br; daha kısası var"
+msgstr "المحيط {} وحدة؛ يوجد أقصر"
+
+msgid "Alan {}; daha büyüğü var"
+msgstr "المساحة {}؛ يوجد أكبر"
+
+msgid "Şeklin içinde boşluk var"
+msgstr "يوجد فراغ داخل الشكل"
+
+msgid "İki kişilik, dokunmatik tahta için alan, çevre ve kale savaşı oyunu"
+msgstr "لعبة مساحة ومحيط وقلاع للاعبين على السبورة اللمسية"
+
+msgid "iki kefeden taş"
+msgstr "إزالة حجر من الكفتين"
+
+msgid "iki kefeye taş"
+msgstr "إضافة حجر إلى الكفتين"
+
+msgid "iki kefeden x"
+msgstr "إزالة x من الكفتين"
+
+msgid "iki kefeyi böl"
+msgstr "قسمة الكفتين"
+
+msgid "Sol"
+msgstr "اليسرى"
+
+msgid "Sağ"
+msgstr "اليمنى"
+
+msgid "{} kefede taş yok, {} balon var: −{} yapılamaz!"
+msgstr "الكفة {}: لا أحجار، يوجد {} بالونات: لا يمكن −{}!"
+
+msgid "{} kefede {} taş yok (yalnız {} taş var)!"
+msgstr "الكفة {}: لا يوجد {} أحجار (فقط {})!"
+
+msgid "{} kefede x kutusu yok!"
+msgstr "الكفة {}: لا يوجد صندوق x!"
+
+msgid "x kutusu"
+msgstr "صندوق x"
+
+msgid "taş"
+msgstr "حجر"
+
+msgid "{} kefedeki {} {} {}'{} eşit bölünmez!"
+msgstr "الكفة {0}: {1} {2} لا تنقسم على {3}!"
+
+msgid "Kefe taşar! Önce çıkarmayı dene."
+msgstr "ستفيض الكفة! جرّب الطرح أولًا."
+
+msgid "Bölünecek bir şey yok!"
+msgstr "لا شيء للقسمة!"
+
+msgid "İpucu: iki kefeden de x çıkar (−x)."
+msgstr "تلميح: أزل x من الكفتين (−x)."
+
+msgid "İpucu: {} balonu dengelemek için iki kefeye de {} taş ekle."
+msgstr "تلميح: لموازنة {} بالونات أضف {} أحجار إلى الكفتين."
+
+msgid "İpucu: soldaki {} taşı iki kefeden de çıkar."
+msgstr "تلميح: أزل من الكفتين الأحجار الـ {} التي في اليسار."
+
+msgid "İpucu: iki kefeyi de {}'{} böl."
+msgstr "تلميح: اقسم الكفتين على {0}."
+
+msgid "İpucu: x yalnız kaldı!"
+msgstr "تلميح: بقي x وحده!"
+
+msgid "Tek adımlı"
+msgstr "خطوة واحدة"
+
+msgid "İki adımlı"
+msgstr "خطوتان"
+
+msgid "İki tarafta x"
+msgstr "x في الطرفين"
+
+msgid "Hiç hamle yapmadın!"
+msgstr "لم تقم بأي حركة!"
+
+msgid "Hiç geçersiz hamle yok!"
+msgstr "لا حركات غير صالحة!"
+
+msgid "Hiç hata yok, daha hızlı olmalısın!"
+msgstr "لا أخطاء، لكن عليك أن تسرع!"
+
+msgid "{} iken {}"
+msgstr "{} ← {}"
+
+msgid "Geçersiz hamle: {}"
+msgstr "حركة غير صالحة: {}"
+
+msgid "Geçersiz hamle!"
+msgstr "حركة غير صالحة!"
+
+msgid "{} adımda, en kısa yoldan!"
+msgstr "في {} خطوات، بأقصر طريق!"
+
+msgid "{} adımda çözdün (en kısası {} adım)"
+msgstr "حُلّت في {} خطوات (الأقصر {})"
+
+msgid "Terazi Büyücüsü"
+msgstr "ساحر الميزان"
+
+msgid "DENGEYİ KUR!"
+msgstr "أعد التوازن!"
+
+msgid "ÇÖZÜLEN {}"
+msgstr "المحلولة {}"
+
+msgid "DENKLEM {}"
+msgstr "المعادلة {}"
+
+msgid "DENKLEM {} · {} adım · başta: {}"
+msgstr "المعادلة {} · {} خطوات · البداية: {}"
+
+msgid "BAŞA DÖN"
+msgstr "من البداية"
+
+msgid "İki kefeye hep aynı işlemi yap, x'i yalnız bırak!"
+msgstr "افعل الشيء نفسه دائمًا في الكفتين واترك x وحده!"
+
+msgid "Mod: {} ({})  ·  {} sn"
+msgstr "الوضع: {} ({})  ·  {} ث"
+
+msgid "{} denklem çözüldü"
+msgstr "حُلّت {} معادلات"
+
+msgid "Puan: {}"
+msgstr "النقاط: {}"
+
+msgid "En kısa yoldan çözülen: {}"
+msgstr "حُلّت بأقصر طريق: {}"
+
+msgid "TERAZİ BÜYÜCÜSÜ"
+msgstr "ساحر الميزان"
+
+msgid "Denklem Dengesi"
+msgstr "توازن المعادلات"
+
+msgid "Her iki kefeye hep aynı işlemi yap: terazi dengede kalsın, x yalnız kalsın!"
+msgstr "افعل الشيء نفسه دائمًا في الكفتين: يبقى الميزان متوازنًا ويبقى x وحده!"
+
+msgid "x kutusu = bilinmeyen   ·   taş = +1   ·   balon = −1"
+msgstr "صندوق x = المجهول   ·   حجر = +1   ·   بالون = −1"
+
+msgid "Sol yarı 1. oyuncu (mavi), sağ yarı 2. oyuncu (turuncu). Sol kefede x tek başına kalınca denklem çözülür: +100 puan."
+msgstr "اليسار للاعب 1 (أزرق)، اليمين للاعب 2 (برتقالي). حين يبقى x وحده في الكفة اليسرى تُحل المعادلة: +100 نقطة."
+
+msgid "Olmayan taşı çıkarmak ya da eşit bölünmeyeni bölmek geçersizdir: terazi sarsılır, 1 sn bekletir."
+msgstr "إزالة أحجار غير موجودة أو قسمة ما لا ينقسم غير صالحة: يهتز الميزان وتنتظر 1 ث."
+
+msgid "Süre bitince en çok denklem çözen kazanır."
+msgstr "عند انتهاء الوقت يفوز من حلّ أكثر المعادلات."
+
+msgid "İki kişilik, dokunmatik tahta için birinci dereceden denklem oyunu"
+msgstr "لعبة معادلات الدرجة الأولى للاعبين على السبورة اللمسية"
+
+msgid "1. bölge"
+msgstr "الربع الأول"
+
+msgid "4 bölge, negatifler"
+msgstr "4 أرباع، أعداد سالبة"
+
+msgid "4 bölge, zor şıklar"
+msgstr "4 أرباع، خيارات صعبة"
+
+msgid "Koordinatlar 0 … 6"
+msgstr "الإحداثيات 0 … 6"
+
+msgid "3 gemi · 3 şık"
+msgstr "3 سفن · 3 خيارات"
+
+msgid "Koordinatlar −5 … 5"
+msgstr "الإحداثيات −5 … 5"
+
+msgid "4 gemi · 3 şık"
+msgstr "4 سفن · 3 خيارات"
+
+msgid "4 gemi · 4 şık (işaret, yer)"
+msgstr "4 سفن · 4 خيارات (الإشارة، الترتيب)"
+
+msgid "x ile y yer değiştirmiş! Önce x (yatay), sonra y (dikey)."
+msgstr "تبدّل x وy! أولًا x (أفقي)، ثم y (رأسي)."
+
+msgid "x doğru, y yanlış."
+msgstr "x صحيح، y خاطئ."
+
+msgid "y doğru, x yanlış."
+msgstr "y صحيح، x خاطئ."
+
+msgid "İşaretlere dikkat: eksi sol ve aşağı!"
+msgstr "انتبه للإشارات: السالب يسارًا وأسفل!"
+
+msgid "x ve y ikisi de yanlış."
+msgstr "x وy كلاهما خاطئ."
+
+msgid "AMİRAL GEMİSİ"
+msgstr "سفينة القيادة"
+
+msgid "ANA GEMİ"
+msgstr "السفينة الأم"
+
+msgid "KRUVAZÖR"
+msgstr "الطرّاد"
+
+msgid "AVCI"
+msgstr "المقاتلة"
+
+msgid "Filo yok edildi!"
+msgstr "دُمّر الأسطول!"
+
+msgid "Hiç atış yapmadın!"
+msgstr "لم تطلق أي طلقة!"
+
+msgid "Hiç koordinat hatası yok!"
+msgstr "لا أخطاء في الإحداثيات!"
+
+msgid "Koordinatlara daha dikkatli bak!"
+msgstr "انظر إلى الإحداثيات بانتباه أكبر!"
+
+msgid "{} noktasına zaten ateş ettin"
+msgstr "سبق أن أطلقت على {}"
+
+msgid "Başka bir noktaya nişan al."
+msgstr "صوّب على نقطة أخرى."
+
+msgid "{} noktası → {} seçildi"
+msgstr "النقطة {} ← اخترت {}"
+
+msgid "Hatalı koordinat! Bu nokta {}"
+msgstr "إحداثية خاطئة! هذه النقطة {}"
+
+msgid "Hatalı koordinat!"
+msgstr "إحداثية خاطئة!"
+
+msgid "{} boş"
+msgstr "{} فارغة"
+
+msgid "Burada gemi yok."
+msgstr "لا توجد سفينة هنا."
+
+msgid "{}  {} İSABET"
+msgstr "{}  {} إصابة"
+
+msgid "Geminin devamı yatay ya da dikey komşu noktada!"
+msgstr "بقية السفينة في نقطة مجاورة أفقيًا أو رأسيًا!"
+
+msgid "Düşman filosu yok edildi!"
+msgstr "دُمّر أسطول العدو!"
+
+msgid "{} gemi kaldı"
+msgstr "بقيت {} سفن"
+
+msgid "{} BATTI!"
+msgstr "غرقت {}!"
+
+msgid "Gemi batırıldı!"
+msgstr "أُغرقت السفينة!"
+
+msgid "Uzay Gemisi"
+msgstr "سفينة الفضاء"
+
+msgid "Uzay Gemisi Koordinat Savaşı"
+msgstr "سفينة الفضاء: حرب الإحداثيات"
+
+msgid "kalan süre"
+msgstr "الوقت المتبقي"
+
+msgid "ATEŞ SERBEST!"
+msgstr "أطلقوا النار!"
+
+msgid "İSABET {}"
+msgstr "إصابات {}"
+
+msgid "DÜŞMAN FİLOSU · BATAN {}/{}"
+msgstr "أسطول العدو · الغارقة {}/{}"
+
+msgid "Bu noktanın koordinatı? Seç ve ateş et!"
+msgstr "ما إحداثيات هذه النقطة؟ اختر وأطلق!"
+
+msgid "RADAR KİLİTLİ"
+msgstr "الرادار مقفل"
+
+msgid "Düşman filosu radarında gizli: nişan al, koordinatı seç, ateş et!"
+msgstr "أسطول العدو مخفي على رادارك: صوّب، اختر الإحداثية، أطلق!"
+
+msgid "DÜŞMAN FİLOSU YOK EDİLDİ!"
+msgstr "دُمّر أسطول العدو!"
+
+msgid "Mod: {} ({})  ·  {} dk"
+msgstr "الوضع: {} ({})  ·  {} د"
+
+msgid "{}/{} gemi batırdı"
+msgstr "أغرق {}/{} سفن"
+
+msgid "Puan: {}  ·  İsabet: {}  ·  Boş: {}"
+msgstr "النقاط: {}  ·  الإصابات: {}  ·  الفارغة: {}"
+
+msgid "Koordinat hatası: {}"
+msgstr "أخطاء الإحداثيات: {}"
+
+msgid "SÜRE: {} dk"
+msgstr "الوقت: {} د"
+
+msgid "UZAY GEMİSİ"
+msgstr "سفينة الفضاء"
+
+msgid "Koordinat Savaşı"
+msgstr "حرب الإحداثيات"
+
+msgid "(x, y): önce x (yatay), sonra y (dikey)"
+msgstr "(x, y): أولًا x (أفقي)، ثم y (رأسي)"
+
+msgid "Sol yarı 1. oyuncu (mavi), sağ yarı 2. oyuncu (turuncu); ikiniz aynı anda oynarsınız."
+msgstr "اليسار للاعب 1 (أزرق)، اليمين للاعب 2 (برتقالي)؛ تلعبان في الوقت نفسه."
+
+msgid "Parmağını kesişime koy, kaydırarak düzelt, kaldır; çıkan şıklardan doğru koordinatı seç."
+msgstr "ضع إصبعك على تقاطع، حرّكه للضبط ثم ارفعه؛ اختر الإحداثية الصحيحة من الخيارات."
+
+msgid "İsabet olunca geminin devamını yatay ya da dikey komşu noktalarda ara (gemiler birbirine değmez)."
+msgstr "بعد الإصابة ابحث عن بقية السفينة في النقاط المجاورة أفقيًا أو رأسيًا (السفن لا تتلامس)."
+
+msgid "Yanlış koordinat seçersen radar 1 sn kilitlenir. Düşman filosunu ilk batıran kazanır."
+msgstr "إن اخترت إحداثية خاطئة يُقفل الرادار 1 ث. يفوز من يُغرق أسطول العدو أولًا."
+
+msgid "İki kişilik, dokunmatik tahta için koordinat düzleminde Amiral Battı"
+msgstr "حرب سفن على المستوى الإحداثي للاعبين على السبورة اللمسية"
+
+msgid "YZ"
+msgstr "الذكاء الاصطناعي"
+
+msgid "Kargu servisine bağlanılıyor…"
+msgstr "جارٍ الاتصال بخدمة Kargu…"
+
+msgid "Genel bakış"
+msgstr "نظرة عامة"
+
+msgid "Ağ"
+msgstr "الشبكة"
+
+msgid "İzinler"
+msgstr "الأذونات"
+
+msgid "Güvende"
+msgstr "آمن"
+
+msgid "Dikkat"
+msgstr "تنبيه"
+
+msgid "Tehdit"
+msgstr "تهديد"
+
+msgid "Bağlantı yok"
+msgstr "لا يوجد اتصال"
+
+msgid "Yönetici yetkisi"
+msgstr "صلاحية المدير"
+
+msgid "Yalnız izleme yetkisi"
+msgstr "صلاحية العرض فقط"
+
+msgid "Servis bağlantısı yok"
+msgstr "لا اتصال بالخدمة"
+
+msgid "Olayları incele"
+msgstr "مراجعة الأحداث"
+
+msgid "SON 24 SAAT"
+msgstr "آخر 24 ساعة"
+
+msgid "Birleştirilen tekrar"
+msgstr "التكرارات المدمجة"
+
+msgid "MERKEZÎ YÖNETİM"
+msgstr "الإدارة المركزية"
+
+msgid "Olayları Uzak Yönetim sunucusuna gönder"
+msgstr "إرسال الأحداث إلى خادم الإدارة عن بُعد"
+
+msgid "Sunucu koruyucu eylem yapabilsin"
+msgstr "السماح للخادم بإجراءات الحماية"
+
+msgid "Açıkken sunucu yöneticisi bu makinede süreci sonlandırabilir, USB cihazını engelleyebilir ve dosyayı karantinaya alabilir. İzin veren eylemler (cihaza izin, izin listesi) yalnız kargu.conf'ta 'uzak_eylem = hepsi' ile açılır."
+msgstr "عند التفعيل يستطيع مدير الخادم إنهاء العمليات وحظر أجهزة USB وعزل الملفات على هذا الجهاز. إجراءات منح الإذن (السماح لجهاز، قائمة المسموح) لا تُفعّل إلا بوضع 'uzak_eylem = hepsi' في kargu.conf."
+
+msgid "YAPAY ZEKÂ"
+msgstr "الذكاء الاصطناعي"
+
+msgid "SİSTEM SERTLİĞİ"
+msgstr "تحصين النظام"
+
+msgid "önerilen çekirdek ayarı uygun"
+msgstr "من إعدادات النواة الموصى بها مطبّقة"
+
+msgid "Sertleştir"
+msgstr "تحصين"
+
+msgid "SON ÖNEMLİ OLAYLAR"
+msgstr "آخر الأحداث المهمة"
+
+msgid "Yüksek ya da kritik önemde olay yok."
+msgstr "لا أحداث بدرجة عالية أو حرجة."
+
+msgid "Ara: süreç, dosya, IP…"
+msgstr "بحث: عملية، ملف، IP…"
+
+msgid "Önemli"
+msgstr "مهمة"
+
+msgid "Bu süzgeçte olay yok."
+msgstr "لا أحداث في هذه التصفية."
+
+msgid "← Liste"
+msgstr "← القائمة"
+
+msgid "NE OLDU?"
+msgstr "ماذا حدث؟"
+
+msgid "NEDEN ÖNEMLİ?"
+msgstr "لماذا هو مهم؟"
+
+msgid "NE YAPABİLİRSİNİZ?"
+msgstr "ماذا يمكنك أن تفعل؟"
+
+msgid "Eylemler için yönetici ('{}') grubunda olmanız gerekir."
+msgstr "يجب أن تكون في مجموعة المديرين ('{}') لتنفيذ الإجراءات."
+
+msgid "YZ'ye yeniden sor"
+msgstr "اسأل الذكاء الاصطناعي مجددًا"
+
+msgid "YZ'ye sor"
+msgstr "اسأل الذكاء الاصطناعي"
+
+msgid "TEKNİK AYRINTI"
+msgstr "التفاصيل التقنية"
+
+msgid "Açık portlar ve bağlantılar"
+msgstr "المنافذ المفتوحة والاتصالات"
+
+msgid "Bağlantılar"
+msgstr "الاتصالات"
+
+msgid "Ara: port, süreç…"
+msgstr "بحث: منفذ، عملية…"
+
+msgid "YEREL"
+msgstr "محلي"
+
+msgid "UZAK"
+msgstr "بعيد"
+
+msgid "SÜREÇ"
+msgstr "العملية"
+
+msgid "KULLANICI"
+msgstr "المستخدم"
+
+msgid "USB cihazları"
+msgstr "أجهزة USB"
+
+msgid "Politika: izin listesinde olmayan yeni cihazlar engellenir."
+msgstr "السياسة: تُحظر الأجهزة الجديدة غير المدرجة في قائمة المسموح."
+
+msgid "Politika: yeni cihazlar için uyarılır, engellenmez. Ayarlar'dan değiştirebilirsiniz."
+msgstr "السياسة: يُنبَّه إلى الأجهزة الجديدة ولا تُحظر. يمكنك تغيير ذلك من الإعدادات."
+
+msgid "Takılı USB cihazı yok."
+msgstr "لا توجد أجهزة USB موصولة."
+
+msgid "Engelli"
+msgstr "محظور"
+
+msgid "Güvenilir"
+msgstr "موثوق"
+
+msgid "Tanınmıyor"
+msgstr "غير معروف"
+
+msgid "{} · veri yolu {} · {}"
+msgstr "{} · الناقل {} · {}"
+
+msgid "Güven"
+msgstr "ثقة"
+
+msgid "Etkinleştir"
+msgstr "تفعيل"
+
+msgid "İzin listesi"
+msgstr "قائمة المسموح"
+
+msgid "Buradaki cihaz, süreç, port ve dosyalar için uyarı verilmez; engelle politikasında izin verilir."
+msgstr "لا تُصدر تنبيهات للأجهزة والعمليات والمنافذ والملفات المدرجة هنا؛ وتسمح بها سياسة الحظر."
+
+msgid "vid:pid:seri  (ör. 046d:c52b:*)"
+msgstr "vid:pid:التسلسل  (مثل 046d:c52b:*)"
+
+msgid "sha256 özeti (64 karakter)"
+msgstr "بصمة sha256 ‏(64 حرفًا)"
+
+msgid "Karantinadaki dosyalar çalıştırılamaz ve okunamaz. Geri yüklenen dosyanın çalıştırma izni kaldırılır."
+msgstr "لا يمكن تشغيل الملفات المعزولة أو قراءتها. يفقد الملف المستعاد إذن التشغيل."
+
+msgid "Karantina boş."
+msgstr "العزل فارغ."
+
+msgid "Geri yükle"
+msgstr "استعادة"
+
+msgid "Kalıcı sil"
+msgstr "حذف نهائي"
+
+msgid "Ayarları değiştirmek için yönetici ('{}') grubunda olmanız gerekir."
+msgstr "يجب أن تكون في مجموعة المديرين ('{}') لتغيير الإعدادات."
+
+msgid "KORUMA POLİTİKASI"
+msgstr "سياسة الحماية"
+
+msgid "Tanınmayan USB cihazlarını engelle"
+msgstr "حظر أجهزة USB غير المعروفة"
+
+msgid "Açıkken izin listesinde olmayan yeni cihaz (klavye taklidi yapan BadUSB dahil) yetkisiz kalır; Cihazlar sayfasından etkinleştirebilirsiniz."
+msgstr "عند التفعيل يبقى الجهاز الجديد غير المدرج في قائمة المسموح (ومنه BadUSB المتنكر كلوحة مفاتيح) دون تصريح؛ يمكنك تفعيله من صفحة الأجهزة."
+
+msgid "Geçici dizinlerden çalıştırmayı engelle"
+msgstr "حظر التشغيل من المجلدات المؤقتة"
+
+msgid "/tmp, /dev/shm ve İndirilenler'deki programlar ile ters kabuk / curl|sh içeren betikler çalıştırılamaz. Güvendiğiniz dosyaya izin listesinden izin verin."
+msgstr "لا يمكن تشغيل البرامج في /tmp و/dev/shm والتنزيلات ولا النصوص البرمجية التي تحوي صدفة عكسية / curl|sh. اسمح بالملف الذي تثق به من قائمة المسموح."
+
+msgid "Olayları yerel YZ ile açıkla (Ollama)"
+msgstr "شرح الأحداث بالذكاء الاصطناعي المحلي (Ollama)"
+
+msgid "Model"
+msgstr "النموذج"
+
+msgid "YZ yanıt vermezse ya da süre dolarsa kural motoru kesintisiz çalışır. Telemetri bu makineden çıkmaz."
+msgstr "إن لم يُجب الذكاء الاصطناعي أو انتهت المهلة يواصل محرك القواعد عمله دون انقطاع. لا تغادر بيانات القياس هذا الجهاز."
+
+msgid "{} / {} ayar uygun"
+msgstr "{} / {} إعدادات مطبّقة"
+
+msgid "Önerilen profili uygula"
+msgstr "تطبيق الملف الموصى به"
+
+msgid "GÖRÜNÜM"
+msgstr "المظهر"
+
+msgid "Koyu mod (tüm masaüstü)"
+msgstr "الوضع الداكن (سطح المكتب كله)"
+
+msgid "Koruma kalkanı · saldırı tespit sistemi (HIDS)"
+msgstr "درع الحماية · نظام كشف التسلل (HIDS)"
+
+msgid "SÜRÜM"
+msgstr "الإصدار"
+
+msgid "Panel"
+msgstr "اللوحة"
+
+msgid "Servis (kargud)"
+msgstr "الخدمة (kargud)"
+
+msgid "bağlantı yok"
+msgstr "لا يوجد اتصال"
+
+msgid "Çalışma kipi"
+msgstr "وضع العمل"
+
+msgid "Yapay zekâ"
+msgstr "الذكاء الاصطناعي"
+
+msgid "açık · {}"
+msgstr "مفعّل · {}"
+
+msgid "kapalı (kural motoru)"
+msgstr "متوقف (محرك القواعد)"
+
+msgid "NE YAPAR"
+msgstr "ماذا يفعل"
+
+msgid "Kargu bu bilgisayarı sürekli izler ve şüpheli davranışları anında bildirir:"
+msgstr "يراقب Kargu هذا الحاسوب باستمرار ويبلّغ فورًا عن السلوك المشبوه:"
+
+msgid "Geçici dizinlerden çalıştırılan programlar, curl | sh ve ters kabuk girişimleri"
+msgstr "البرامج المشغّلة من المجلدات المؤقتة ومحاولات curl | sh والصدفة العكسية"
+
+msgid "ptrace ile süreç enjeksiyonu, LD_PRELOAD ve çekirdek modülü yükleme"
+msgstr "حقن العمليات عبر ptrace وLD_PRELOAD وتحميل وحدات النواة"
+
+msgid "Yeni dinleyen portlar, yeni dış bağlantılar ve ani trafik sıçramaları"
+msgstr "منافذ استماع جديدة واتصالات خارجية جديدة وقفزات مفاجئة في حركة البيانات"
+
+msgid "Takılan USB cihazları (BadUSB dahil) ve izin listesi"
+msgstr "أجهزة USB الموصولة (ومنها BadUSB) وقائمة المسموح"
+
+msgid "Çekirdek güvenlik (sysctl) ayarlarındaki zayıflıklar"
+msgstr "نقاط الضعف في إعدادات أمان النواة (sysctl)"
+
+msgid "Her olay önem derecesiyle birlikte Türkçe açıklanır ve önerilen adımlar (süreci sonlandır, karantinaya al, izin ver) tek tıkla uygulanabilir."
+msgstr "يُشرح كل حدث بوضوح مع درجة خطورته، وتُطبّق الخطوات المقترحة (إنهاء العملية، العزل، السماح) بلمسة واحدة."
+
+msgid "GİZLİLİK"
+msgstr "الخصوصية"
+
+msgid "Olaylar bu makinede tutulur ve okulun Uzak Yönetim sunucusuna da gönderilir."
+msgstr "تُحفظ الأحداث على هذا الجهاز وتُرسل أيضًا إلى خادم الإدارة عن بُعد في المدرسة."
+
+msgid "Olaylar yalnızca bu makinede tutulur; hiçbir veri dışarı gönderilmez."
+msgstr "تُحفظ الأحداث على هذا الجهاز فقط؛ لا تُرسل أي بيانات إلى الخارج."
+
+msgid "Yapay zekâ açıklamaları yerel Ollama ile üretilir; YZ yoksa kural motoru kesintisiz çalışır."
+msgstr "تُنتج شروح الذكاء الاصطناعي بواسطة Ollama المحلي؛ ومن دونه يواصل محرك القواعد عمله دون انقطاع."
+
+msgid "BELGELER VE LİSANS"
+msgstr "المستندات والترخيص"
+
+msgid "Geliştiren: Anadolu Panteri · anadolupanteri.org.tr"
+msgstr "تطوير: Anadolu Panteri · anadolupanteri.org.tr"
+
+msgid "Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri altında dağıtılır."
+msgstr "برنامج حر، يُوزّع بموجب GNU GPL 3.0 أو أحدث."
+
+msgid "Kullanım kılavuzunu aç"
+msgstr "فتح دليل الاستخدام"
+
+msgid "Kargu'ya erişim izni yok"
+msgstr "لا إذن للوصول إلى Kargu"
+
+msgid "Kargu servisine ulaşılamıyor"
+msgstr "تعذّر الوصول إلى خدمة Kargu"
+
+msgid "Cihazı etkinleştir"
+msgstr "تفعيل الجهاز"
+
+msgid "Önerilen sertliği uygula"
+msgstr "تطبيق التحصين الموصى به"
+
+msgid "tür: {}\nözne: {}\nişaretler: {}\n\n{}"
+msgstr "النوع: {}\nالموضوع: {}\nالعلامات: {}\n\n{}"
+
+msgid "YZ açıklaması ({}, {} ms)"
+msgstr "شرح الذكاء الاصطناعي ({}، {} م.ث)"
+
+msgid "Kural motoru"
+msgstr "محرك القواعد"
+
+msgid "Son 24 saatte {} kritik olay"
+msgstr "{} أحداث حرجة في آخر 24 ساعة"
+
+msgid "Son 24 saatte {} önemli olay"
+msgstr "{} أحداث مهمة في آخر 24 ساعة"
+
+msgid "Bilgisayarınız korunuyor"
+msgstr "حاسوبك محمي"
+
+msgid "{} gün {} saat"
+msgstr "{} ي {} س"
+
+msgid "{} saat {} dk"
+msgstr "{} س {} د"
+
+msgid "Kargu {} · {} çalışıyor · USB: {} · çalıştırma: {}"
+msgstr "Kargu {} · يعمل منذ {} · USB: {} · التشغيل: {}"
+
+msgid "Uzak Yönetim'e bağlı"
+msgstr "متصل بالإدارة عن بُعد"
+
+msgid "bağımsız (yalnız bu makine)"
+msgstr "مستقل (هذا الجهاز فقط)"
+
+msgid "Kapalı: Kargu yalnız bu makinede çalışır, hiçbir olay makineden çıkmaz."
+msgstr "متوقف: يعمل Kargu على هذا الجهاز فقط ولا يغادره أي حدث."
+
+msgid "Olaylar bu makinenin kayıtlı olduğu Uzak Yönetim sunucusuna iletiliyor."
+msgstr "تُرسل الأحداث إلى خادم الإدارة عن بُعد المسجّل فيه هذا الجهاز."
+
+msgid "Açık ama iletilmiyor: makine Uzak Yönetim'e kayıtlı ve uzakyonetim-ajan servisi çalışıyor olmalı."
+msgstr "مفعّل لكن لا يُرسل: يجب أن يكون الجهاز مسجّلًا في الإدارة عن بُعد وأن تعمل خدمة uzakyonetim-ajan."
+
+msgid "Şu an yanıt vermiyor ({}); kural motoru çalışıyor."
+msgstr "لا يستجيب الآن ({})؛ محرك القواعد يعمل."
+
+msgid "{} olay açıklandı."
+msgstr "شُرح {} أحداث."
+
+msgid "Hazır; önemli olaylar Türkçe açıklanacak."
+msgstr "جاهز؛ ستُشرح الأحداث المهمة."
+
+msgid "Olaylar yalnız kural motoruyla değerlendiriliyor."
+msgstr "تُقيّم الأحداث بمحرك القواعد فقط."
+
+msgid "Hem klavye hem depolama gibi davranıyor: BadUSB olabilir."
+msgstr "يتصرف كلوحة مفاتيح وكوحدة تخزين معًا: قد يكون BadUSB."
+
+msgid "Ağ adaptörü: trafik bu cihaz üzerinden çıkabilir."
+msgstr "محوّل شبكة: قد تخرج البيانات عبر هذا الجهاز."
+
+msgid "Klavye/fare sınıfı: tanımıyorsanız tuş enjekte edebilir."
+msgstr "فئة لوحة مفاتيح/فأرة: إن كنت لا تعرفه فقد يحقن ضغطات مفاتيح."
+
+msgid "Geçersiz hedef: {}"
+msgstr "هدف غير صالح: {}"
+
+msgid "USB {} portunda artık cihaz yok."
+msgstr "لم يعد هناك جهاز على منفذ USB ‏{}."
+
+msgid "USB {} portunda artık başka bir cihaz var: {} ({}). Olaydaki cihaz değil; işlem reddedilecek."
+msgstr "يوجد الآن جهاز آخر على منفذ USB ‏{}: {} ({}). ليس الجهاز المذكور في الحدث؛ سيُرفض الإجراء."
+
+msgid "PID {} artık çalışmıyor."
+msgstr "لم تعد العملية PID {} تعمل."
+
+msgid "PID {} artık başka bir sürece ait ({}); olaydaki süreç sona ermiş. İşlem reddedilecek."
+msgstr "المعرّف PID {} يخص الآن عملية أخرى ({})؛ وانتهت العملية المذكورة في الحدث. سيُرفض الإجراء."
+
+msgid "{} (PID {}, kullanıcı {}) sonlandırılacak. Kaydedilmemiş işi varsa kaybolur; açtığı portlar ve bağlantılar kapanır."
+msgstr "ستُنهى {} (PID {}، المستخدم {}). سيضيع العمل غير المحفوظ؛ وتُغلق منافذها واتصالاتها."
+
+msgid "Süreç sonlandırılsın mı?"
+msgstr "إنهاء العملية؟"
+
+msgid "Dosya karantinaya alınsın mı?"
+msgstr "عزل الملف؟"
+
+msgid "{}\n\nDosya taşınır ve çalıştırılamaz hale gelir. Karantina sayfasından geri yükleyebilirsiniz."
+msgstr "{}\n\nيُنقل الملف ولا يعود قابلًا للتشغيل. يمكنك استعادته من صفحة العزل."
+
+msgid "Cihaz devre dışı bırakılsın mı?"
+msgstr "تعطيل الجهاز؟"
+
+msgid "hemen çalışmayı bırakır."
+msgstr "يتوقف عن العمل فورًا."
+
+msgid "Cihaz etkinleştirilsin mi?"
+msgstr "تفعيل الجهاز؟"
+
+msgid "etkinleştirilecek. Klavye/fare gibi davranan tanımadığınız bir cihaz tuş vuruşu gönderebilir."
+msgstr "سيُفعَّل. الجهاز المجهول الذي يتصرف كلوحة مفاتيح/فأرة قد يرسل ضغطات مفاتيح."
+
+msgid "Emin misiniz?"
+msgstr "هل أنت متأكد؟"
+
+msgid "USB {} hemen çalışmayı bırakır. Klavyeniz ya da farenizse bu cihazla geri alamazsınız."
+msgstr "يتوقف USB {} عن العمل فورًا. إن كان لوحة مفاتيحك أو فأرتك فلن تتمكن من التراجع به."
+
+msgid "İzin kaldırılsın mı?"
+msgstr "إزالة الإذن؟"
+
+msgid "{} {}\n\nBundan sonra bu öğe için yeniden uyarı verilir."
+msgstr "{} {}\n\nمن الآن ستصدر تنبيهات لهذا العنصر مجددًا."
+
+msgid "Dosya geri yüklensin mi?"
+msgstr "استعادة الملف؟"
+
+msgid "{}\n\nYalnız güvendiğiniz dosyaları geri yükleyin; çalıştırma izni kaldırılmış olarak döner."
+msgstr "{}\n\nاستعد فقط الملفات التي تثق بها؛ يعود دون إذن تشغيل."
+
+msgid "Kalıcı olarak silinsin mi?"
+msgstr "حذف نهائي؟"
+
+msgid "{}\n\nBu işlem geri alınamaz."
+msgstr "{}\n\nلا يمكن التراجع عن هذا الإجراء."
+
+msgid "Tanınmayan USB cihazları engellenecek."
+msgstr "ستُحظر أجهزة USB غير المعروفة."
+
+msgid "Yeni USB cihazları için yalnız uyarılacak."
+msgstr "سيُكتفى بالتنبيه إلى أجهزة USB الجديدة."
+
+msgid "Geçici dizinlerden ve tehlikeli betiklerin çalıştırılması engellenecek."
+msgstr "سيُحظر التشغيل من المجلدات المؤقتة وتشغيل النصوص البرمجية الخطرة."
+
+msgid "Çalıştırmalar için yalnız uyarılacak."
+msgstr "سيُكتفى بالتنبيه إلى عمليات التشغيل."
+
+msgid "Önemli olaylar yerel YZ ile açıklanacak."
+msgstr "ستُشرح الأحداث المهمة بالذكاء الاصطناعي المحلي."
+
+msgid "YZ kapatılacak; yalnız kural motoru çalışacak."
+msgstr "سيُوقف الذكاء الاصطناعي؛ ويعمل محرك القواعد وحده."
+
+msgid "Olaylar (süreç, dosya ve cihaz adları dahil) bu makinenin kayıtlı olduğu Uzak Yönetim sunucusuna gönderilecek ve orada saklanacak."
+msgstr "ستُرسل الأحداث (مع أسماء العمليات والملفات والأجهزة) إلى خادم الإدارة عن بُعد المسجّل فيه هذا الجهاز وتُحفظ هناك."
+
+msgid "Kargu bağımsız çalışacak; olaylar artık sunucuya gönderilmeyecek."
+msgstr "سيعمل Kargu مستقلًا؛ ولن تُرسل الأحداث إلى الخادم بعد الآن."
+
+msgid "Sunucu yöneticisi bu makinede süreci sonlandırabilecek, cihaz engelleyebilecek ve karantinaya alabilecek."
+msgstr "سيتمكن مدير الخادم من إنهاء العمليات وحظر الأجهزة والعزل على هذا الجهاز."
+
+msgid "Sunucu yalnız izleyebilecek; eylem isteyemeyecek."
+msgstr "سيتمكن الخادم من المشاهدة فقط دون طلب إجراءات."
+
+msgid "Ayar değişecek."
+msgstr "سيتغير الإعداد."
+
+msgid "Ayar değiştirilsin mi?"
+msgstr "تغيير الإعداد؟"
+
+msgid "{}\n\nKargu birkaç saniyeliğine yeniden başlar."
+msgstr "{}\n\nيُعاد تشغيل Kargu لبضع ثوانٍ."
+
+msgid "Önerilen sertlik uygulansın mı?"
+msgstr "تطبيق التحصين الموصى به؟"
+
+msgid "Çekirdek güvenlik ayarları (sysctl) şimdi değişir ve /etc/sysctl.d/99-kargu.conf ile kalıcı olur. Chromium/Firefox kum havuzunu bozan ayarlar profilde yoktur."
+msgstr "تتغير إعدادات أمان النواة (sysctl) الآن وتصبح دائمة عبر /etc/sysctl.d/99-kargu.conf. لا يتضمن الملف إعدادات تُفسد صندوق الحماية في Chromium/Firefox."
+
+msgid "Kılavuz açılamadı ({}): {}"
+msgstr "تعذّر فتح الدليل ({}): {}"
+
+msgid "KRİTİK"
+msgstr "حرج"
+
+msgid "YÜKSEK"
+msgstr "عالٍ"
+
+msgid "DÜŞÜK"
+msgstr "منخفض"
+
+msgid "BİLGİ"
+msgstr "معلومة"
+
+msgid "Koruma Kalkanı"
+msgstr "درع الحماية"
+
+msgid "Tehditler, ağ, cihazlar ve yapay zekâ açıklamaları"
+msgstr "التهديدات والشبكة والأجهزة وشروح الذكاء الاصطناعي"
+
+msgid "7z bulunamadı — `sudo apt install p7zip-full` komutuyla kurabilirsiniz"
+msgstr "لم يُعثر على 7z — يمكنك تثبيته بالأمر `sudo apt install p7zip-full`"
+
+msgid "KARATECİ"
+msgstr "لاعب الكاراتيه"
+
+msgid "TEKVANDOCU"
+msgstr "لاعب التايكواندو"
+
+msgid "MAVİ KARATECİ"
+msgstr "لاعب الكاراتيه الأزرق"
+
+msgid "MAVİ TEKVANDOCU"
+msgstr "لاعب التايكواندو الأزرق"
+
+msgid "KARAKTERİNİ SEÇ"
+msgstr "اختر شخصيتك"
+
+msgid "GERİ"
+msgstr "رجوع"
+
+msgid "RAKİPTE"
+msgstr "لدى الخصم"
+
+msgid "saniye"
+msgstr "ثانية"
+
+msgid "kilitli"
+msgstr "مقفل"
+
+msgid "{}'{}"
+msgstr "{0}"
+
+msgid "{} br²"
+msgstr "{} وحدة²"
+
+msgid "{},5 br²"
+msgstr "{}.5 وحدة²"
+
+msgid "{} {} sn"
+msgstr "{} {} ث"
+
+msgid "uyar"
+msgstr "تحذير"
+
+msgid "engelle"
+msgstr "منع"

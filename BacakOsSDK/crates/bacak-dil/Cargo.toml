@@ -1,0 +1,18 @@
+# The games keep a verbatim copy of this crate in their own repositories
+# (`dil/`), so nothing here may inherit from the SDK workspace.
+[package]
+name = "bacak-dil"
+version = "0.1.0"
+edition = "2021"
+description = "BacakOS uygulamaları için çoklu dil: çeviri katalogları, ortak dil ayarı, yazı şekillendirme"
+license = "GPL-3.0-or-later"
+
+[features]
+# Text shaping with fallback fonts, for applications that draw text themselves.
+yazi = ["dep:fontdue", "dep:ab_glyph", "dep:rustybuzz", "dep:unicode-bidi"]
+
+[dependencies]
+fontdue = { version = "0.9", optional = true }
+ab_glyph = { version = "0.2", optional = true }
+rustybuzz = { version = "0.20", optional = true }
+unicode-bidi = { version = "0.3", optional = true }

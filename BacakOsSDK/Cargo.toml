@@ -1,6 +1,7 @@
 [workspace]
 resolver = "2"
 members = [
+    "crates/bacak-dil",
     "crates/bacak-ipc",
     "crates/bacak-sdk",
     "crates/bacak-sdk-slint",
@@ -23,6 +24,7 @@ slint       = { version = "1.8", default-features = false, features = ["compat-1
 slint-build = "1.8"
 tempfile    = "3"
 
+bacak-dil       = { path = "crates/bacak-dil" }
 bacak-ipc       = { path = "crates/bacak-ipc" }
 bacak-sdk       = { path = "crates/bacak-sdk" }
 bacak-sdk-slint = { path = "crates/bacak-sdk-slint" }

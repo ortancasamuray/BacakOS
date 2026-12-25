@@ -1,0 +1,7005 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: ru\n"
+
+msgid "Oturum Yöneticisi"
+msgstr "Диспетчер сеансов"
+
+msgid "Kullanıcı"
+msgstr "Пользователь"
+
+msgid "Parola"
+msgstr "Пароль"
+
+msgid "Oturum"
+msgstr "Сеанс"
+
+msgid "Giriş yap"
+msgstr "Войти"
+
+msgid "kullanıcı adı"
+msgstr "имя пользователя"
+
+msgid "Gönder"
+msgstr "Отправить"
+
+msgid "İptal"
+msgstr "Отмена"
+
+msgid "Kapat"
+msgstr "Закрыть"
+
+msgid "Yeniden başlat"
+msgstr "Перезагрузить"
+
+msgid "Uyku"
+msgstr "Сон"
+
+msgid "Hazırda beklet"
+msgstr "Гибернация"
+
+msgid "Görüntü yöneticisine bağlanılıyor…"
+msgstr "Подключение к диспетчеру дисплея…"
+
+msgid "Oturum başlatılıyor…"
+msgstr "Запуск сеанса…"
+
+msgid "Kimlik doğrulanıyor…"
+msgstr "Проверка подлинности…"
+
+msgid "Ekran klavyesi açık"
+msgstr "Экранная клавиатура включена"
+
+msgid "Boşluk"
+msgstr "Пробел"
+
+msgid "Sil"
+msgstr "Удалить"
+
+msgid "Bir kullanıcı seçin."
+msgstr "Выберите пользователя."
+
+msgid "Kimlik doğrulama başarısız."
+msgstr "Не удалось войти."
+
+msgid "Parolanızın süresi dolmuş."
+msgstr "Срок действия пароля истёк."
+
+msgid "Parola değiştirilemedi; yeniden giriş yapıp tekrar deneyin."
+msgstr "Не удалось изменить пароль; войдите снова и повторите попытку."
+
+msgid "Bu hesap şu anda kullanılamıyor."
+msgstr "Сейчас эту учётную запись использовать нельзя."
+
+msgid "Öğrenci Modu"
+msgstr "Режим ученика"
+
+msgid "PIN ile Giriş"
+msgstr "Войти по PIN"
+
+msgid "QR ile Giriş"
+msgstr "Войти по QR"
+
+msgid "ya da parolayla:"
+msgstr "или по паролю:"
+
+msgid "Öğretmen"
+msgstr "Учитель"
+
+msgid "Öğrenci"
+msgstr "Ученик"
+
+msgid "‹ Geri"
+msgstr "‹ Назад"
+
+msgid "Parolayla giriş (PIN belirlemek için)"
+msgstr "Войти по паролю (чтобы задать PIN)"
+
+msgid "Bu hesap Bacak Onay'a kayıtlı değil. PIN ile girin ya da oturumda Denetim Merkezi → Bacak Onay ile telefonu kaydedin."
+msgstr "Эта учётная запись не зарегистрирована в Bacak Onay. Войдите по PIN или зарегистрируйте телефон в сеансе: Центр управления → Bacak Onay."
+
+msgid "Giriş PIN'inizi girin"
+msgstr "Введите PIN для входа"
+
+msgid "Telefondaki Bacak Onay'da \"QR ile giriş\" ile okutun ya da kodu girin"
+msgstr "Отсканируйте через \"Войти по QR\" в Bacak Onay на телефоне или введите код"
+
+msgid "QR'ın süresi doldu — yenilemek için dokunun"
+msgstr "Срок действия QR истёк — нажмите, чтобы обновить"
+
+msgid "Şu anki parolanız (yöneticinin verdiği ilk parola)"
+msgstr "Текущий пароль (первый, выданный администратором)"
+
+msgid "Yeni parola"
+msgstr "Новый пароль"
+
+msgid "Yeni parolayı tekrar girin"
+msgstr "Введите новый пароль ещё раз"
+
+msgid "İlk girişiniz: yöneticinin verdiği parolayı kendi parolanızla değiştirin."
+msgstr "Первый вход: замените пароль администратора своим."
+
+msgid "Parolanızın süresi doldu; yeni bir parola belirleyin."
+msgstr "Срок действия пароля истёк; задайте новый."
+
+msgid "Parolalar eşleşmiyor."
+msgstr "Пароли не совпадают."
+
+msgid "Yeni parola eskisiyle aynı olamaz."
+msgstr "Новый пароль не должен совпадать со старым."
+
+msgid "Parola girilmedi."
+msgstr "Пароль не введён."
+
+msgid "Bu uzunlukta parola kabul edilmiyor."
+msgstr "Пароль такой длины не принимается."
+
+msgid "Bu parola daha önce kullanılmış; başka bir parola seçin."
+msgstr "Этот пароль уже использовался; выберите другой."
+
+msgid "Parola değiştirilemedi."
+msgstr "Не удалось изменить пароль."
+
+msgid "Çok fazla yanlış deneme. {} sn bekleyin."
+msgstr "Слишком много неверных попыток. Подождите {} с."
+
+msgid "Bu hesap için giriş PIN'i yok. Parolayla girip Masaüstü Ayarları → \"Giriş PIN'i Belirle\" ile belirleyin."
+msgstr "У этой учётной записи нет PIN. Войдите по паролю и задайте его: Параметры рабочего стола → \"Задать PIN для входа\"."
+
+msgid "PIN en az {} haneli olmalı. Parolayla girip Masaüstü Ayarları → \"Giriş PIN'ini Değiştir\" ile yenileyin."
+msgstr "PIN должен содержать не меньше {} цифр. Войдите по паролю и обновите его: Параметры рабочего стола → \"Изменить PIN для входа\"."
+
+msgid "Yanlış PIN. {} sn bekleyin."
+msgstr "Неверный PIN. Подождите {} с."
+
+msgid "Yanlış PIN."
+msgstr "Неверный PIN."
+
+msgid "{} Kurulum"
+msgstr "Установка {}"
+
+msgid "sürüm 0.1.0"
+msgstr "версия 0.1.0"
+
+msgid "‹  Geri"
+msgstr "‹  Назад"
+
+msgid "İleri  ›"
+msgstr "Далее  ›"
+
+msgid "Dil ve Klavye"
+msgstr "Язык и клавиатура"
+
+msgid "Kurulum ve kurulacak sistem bu ayarları kullanacak. Klavye düzeni dile göre önerilir; isterseniz değiştirin."
+msgstr "Эти настройки используют установщик и установленная система. Раскладка предлагается по языку; при желании измените её."
+
+msgid "Sistem dili"
+msgstr "Язык системы"
+
+msgid "Klavye düzeni"
+msgstr "Раскладка клавиатуры"
+
+msgid "Saat Dilimi"
+msgstr "Часовой пояс"
+
+msgid "Sistem saati bu dilime göre ayarlanacak. Listeyi parmağınızla kaydırın ya da arayın."
+msgstr "Системные часы будут идти по этому поясу. Прокрутите список пальцем или воспользуйтесь поиском."
+
+msgid "Ara — örn. Istanbul"
+msgstr "Поиск — напр. Istanbul"
+
+msgid "Temizle"
+msgstr "Очистить"
+
+msgid "Seçili: {}"
+msgstr "Выбрано: {}"
+
+msgid "Boyut"
+msgstr "Размер"
+
+msgid "Ekle"
+msgstr "Добавить"
+
+msgid "Disk Bölümleme"
+msgstr "Разметка диска"
+
+msgid "Var olan bölümlere görev atayın. Yalnızca biçimlendirmeyi açtığınız bölümler silinir."
+msgstr "Назначьте роли существующим разделам. Стираются только разделы, отмеченные для форматирования."
+
+msgid "Otomatik kurulum seçili diski tamamen siler ve GPT + ESP + ext4 kök düzeni oluşturur."
+msgstr "Автоматическая установка полностью стирает выбранный диск и создаёт GPT + ESP + корень ext4."
+
+msgid "{} — kurulum ortamı, kullanılamaz"
+msgstr "{} — установочный носитель, использовать нельзя"
+
+msgid " — çıkarılabilir"
+msgstr " — съёмный"
+
+msgid "Seçili diskte bölüm yok. Bir disk seçin."
+msgstr "На выбранном диске нет разделов. Выберите диск."
+
+msgid "Biçimlendir"
+msgstr "Форматировать"
+
+msgid "Boş alanlar — yeni bölüm oluşturun"
+msgstr "Свободное место — создать новые разделы"
+
+msgid "Planlanan yeni bölümler"
+msgstr "Запланированные новые разделы"
+
+msgid "Kaldır"
+msgstr "Убрать"
+
+msgid "Elle bölümleme (ileri düzey)"
+msgstr "Ручная разметка (для опытных)"
+
+msgid "Kullanıcı ve Sistem"
+msgstr "Пользователь и система"
+
+msgid "Yönetici yetkisi (sudo) bu kullanıcıya verilecek. Alana dokununca ekran klavyesi açılır."
+msgstr "Этот пользователь получит права администратора (sudo). При касании поля открывается экранная клавиатура."
+
+msgid "Kullanıcı adı"
+msgstr "Имя пользователя"
+
+msgid "Bilgisayar adı"
+msgstr "Имя компьютера"
+
+msgid "Çok zayıf"
+msgstr "Очень слабый"
+
+msgid "Zayıf"
+msgstr "Слабый"
+
+msgid "İyi"
+msgstr "Хороший"
+
+msgid "Güçlü"
+msgstr "Надёжный"
+
+msgid "Parola (tekrar)"
+msgstr "Пароль (ещё раз)"
+
+msgid "Parolalar eşleşiyor"
+msgstr "Пароли совпадают"
+
+msgid "Parolalar eşleşmiyor"
+msgstr "Пароли не совпадают"
+
+msgid "Giriş PIN'i (6–8 rakam)"
+msgstr "PIN для входа (6–8 цифр)"
+
+msgid "Giriş ekranında Öğretmen → PIN ile Giriş"
+msgstr "На экране входа: Учитель → Войти по PIN"
+
+msgid "PIN (tekrar)"
+msgstr "PIN (ещё раз)"
+
+msgid "PIN'ler eşleşiyor"
+msgstr "PIN совпадают"
+
+msgid "PIN'ler eşleşmiyor"
+msgstr "PIN не совпадают"
+
+msgid "root parolası kullanıcı parolasıyla aynı olsun"
+msgstr "пароль root такой же, как у пользователя"
+
+msgid "Kurulum Tamamlandı"
+msgstr "Установка завершена"
+
+msgid "Kurulum Başarısız"
+msgstr "Установка не удалась"
+
+msgid "Kuruluyor…"
+msgstr "Установка…"
+
+msgid "Özet"
+msgstr "Итог"
+
+msgid "Kurulum ortamını çıkarıp yeniden başlatabilirsiniz."
+msgstr "Можно извлечь установочный носитель и перезагрузиться."
+
+msgid "Başlamadan önce seçimlerinizi gözden geçirin. Bu işlem geri alınamaz."
+msgstr "Проверьте выбор перед началом. Это действие необратимо."
+
+msgid "İlk açılışta bir adım kaldı (Secure Boot)"
+msgstr "Остался один шаг при первом запуске (Secure Boot)"
+
+msgid "Dokunmatik sürücünün yüklenebilmesi için bu makinenin anahtarı onaylanmalı. Klavye gerekir.\n1. Yeniden başlatınca gelen mavi ekranda 10 saniye içinde bir tuşa basın.\n2. \"Enroll MOK\" → \"Continue\" → \"Yes\" seçin, yandaki kodu yazın, sonra \"Reboot\".\nEkran geçilirse kayıt sonradan istenebilir: sudo mokutil --import /var/lib/dkms/mok.pub"
+msgstr "Чтобы загрузился сенсорный драйвер, нужно подтвердить ключ этого компьютера. Понадобится клавиатура.\n1. После перезагрузки на синем экране нажмите любую клавишу в течение 10 секунд.\n2. Выберите \"Enroll MOK\" → \"Continue\" → \"Yes\", введите код, показанный рядом, затем \"Reboot\".\nЕсли экран пропущен, запрос можно повторить позже: sudo mokutil --import /var/lib/dkms/mok.pub"
+
+msgid "Kod"
+msgstr "Код"
+
+msgid "Kurulum yarıda kesilirse disk kullanılamaz durumda kalır."
+msgstr "Если прервать установку, диск станет непригодным."
+
+msgid "Yeniden Dene"
+msgstr "Повторить"
+
+msgid "Kurulumu Başlat"
+msgstr "Начать установку"
+
+msgid "Devam et"
+msgstr "Продолжить"
+
+msgid "Evet, iptal et"
+msgstr "Да, отменить"
+
+msgid "Yeniden Başlat"
+msgstr "Перезагрузить"
+
+msgid "Gizle"
+msgstr "Скрыть"
+
+msgid "Göster"
+msgstr "Показать"
+
+msgid "Bölümleme"
+msgstr "Разметка"
+
+msgid "Kurulum"
+msgstr "Установка"
+
+msgid "Dil: {}"
+msgstr "Язык: {}"
+
+msgid "Klavye: {}"
+msgstr "Клавиатура: {}"
+
+msgid "Saat dilimi: {}"
+msgstr "Часовой пояс: {}"
+
+msgid "Bilgisayar adı: {}"
+msgstr "Имя компьютера: {}"
+
+msgid "Kullanıcı: {}"
+msgstr "Пользователь: {}"
+
+msgid "Önyükleme: {}"
+msgstr "Загрузка: {}"
+
+msgid "BIOS (eski)"
+msgstr "BIOS (старый)"
+
+msgid "⚠ Yukarıda biçimlendirilecek olarak işaretlenen bölümlerdeki TÜM veriler silinecek."
+msgstr "⚠ ВСЕ данные на разделах, отмеченных выше для форматирования, будут стёрты."
+
+msgid "İptal ediliyor…"
+msgstr "Отмена…"
+
+msgid "Kurulum başarısız: {}"
+msgstr "Установка не удалась: {}"
+
+msgid "Boş alan — {}"
+msgstr "Свободное место — {}"
+
+msgid "{} — {} (boş alanda #{})"
+msgstr "{} — {} (в свободном месте № {})"
+
+msgid "Hedef disk: {}"
+msgstr "Целевой диск: {}"
+
+msgid "Düzen: otomatik (disk tamamen silinecek)"
+msgstr "Схема: автоматическая (диск будет полностью стёрт)"
+
+msgid "kalan alan"
+msgstr "оставшееся место"
+
+msgid "Düzen: elle (yalnızca seçilen bölümler değişecek)"
+msgstr "Схема: ручная (изменятся только выбранные разделы)"
+
+msgid "biçimlendirilecek → {}"
+msgstr "будет отформатирован → {}"
+
+msgid "korunacak"
+msgstr "сохраняется"
+
+msgid "silinecek"
+msgstr "будет удалён"
+
+msgid "yeni bölüm → {}"
+msgstr "новый раздел → {}"
+
+msgid "Kullanma"
+msgstr "Не использовать"
+
+msgid "Kök dizin (/)"
+msgstr "Корень (/)"
+
+msgid "Takas"
+msgstr "Подкачка"
+
+msgid "kurulum kullanıcı tarafından iptal edildi"
+msgstr "установка отменена пользователем"
+
+msgid "`{}` başlatılamadı"
+msgstr "не удалось запустить `{}`"
+
+msgid "alt sürecin çıktısı okunamadı"
+msgstr "не удалось прочитать вывод дочернего процесса"
+
+msgid "alt süreç beklenemedi"
+msgstr "не удалось дождаться дочернего процесса"
+
+msgid "stderr thread paniği"
+msgstr "сбой потока stderr"
+
+msgid "`{}` başarısız oldu ({}):\n{}"
+msgstr "ошибка `{}` ({}):\n{}"
+
+msgid "`{}` başarısız oldu ({}): {}"
+msgstr "ошибка `{}` ({}): {}"
+
+msgid "çıktı geçerli UTF-8 değil"
+msgstr "вывод не является корректным UTF-8"
+
+msgid "`{}` girdisine yazılamadı"
+msgstr "не удалось записать на вход `{}`"
+
+msgid "biçimlendirilmemiş"
+msgstr "не отформатирован"
+
+msgid "lsblk çalıştırılamadı — util-linux kurulu mu?"
+msgstr "не удалось запустить lsblk — установлен ли util-linux?"
+
+msgid "lsblk çıktısı ayrıştırılamadı"
+msgstr "не удалось разобрать вывод lsblk"
+
+msgid "Bilinmeyen aygıt"
+msgstr "Неизвестное устройство"
+
+msgid "sfdisk çıktısı ayrıştırılamadı"
+msgstr "не удалось разобрать вывод sfdisk"
+
+msgid "Disk bölümleniyor…"
+msgstr "Разметка диска…"
+
+msgid "Dosya sistemleri oluşturuluyor…"
+msgstr "Создание файловых систем…"
+
+msgid "Hedef bağlanıyor…"
+msgstr "Подключение цели…"
+
+msgid "Taban sistem kuruluyor…"
+msgstr "Установка базовой системы…"
+
+msgid "Sistem yapılandırılıyor…"
+msgstr "Настройка системы…"
+
+msgid "Çekirdek modülleri imzalanıyor…"
+msgstr "Подписывание модулей ядра…"
+
+msgid "Kullanıcı oluşturuluyor…"
+msgstr "Создание пользователя…"
+
+msgid "Önyükleyici kuruluyor…"
+msgstr "Установка загрузчика…"
+
+msgid "Temizleniyor…"
+msgstr "Очистка…"
+
+msgid "aşama başarısız: {}"
+msgstr "шаг не выполнен: {}"
+
+msgid "{} altında squashfs bulunamadı — canlı ortamdan mı çalıştırılıyor?"
+msgstr "в {} не найден squashfs — программа запущена из live-системы?"
+
+msgid "Arch tabanlı sistem: modül imzalama yok (Secure Boot kapalı olmalı)."
+msgstr "Система на основе Arch: модули не подписываются (Secure Boot должен быть выключен)."
+
+msgid "dkms yok: imzalanacak modül yok."
+msgstr "нет dkms: подписывать нечего."
+
+msgid "kalıptan gelen {} silindi"
+msgstr "{} из образа удалён"
+
+msgid "dkms status okunamadı"
+msgstr "не удалось прочитать состояние dkms"
+
+msgid "Kurulu DKMS modülü yok."
+msgstr "Модули DKMS не установлены."
+
+msgid "dkms yeni imzalama anahtarı üretmedi ({} yok)"
+msgstr "dkms не создал новый ключ подписи (нет {})"
+
+msgid "Modüller bu makineye özel anahtarla imzalandı."
+msgstr "Модули подписаны ключом, созданным для этого компьютера."
+
+msgid "Secure Boot: anahtar MOK kaydı için sıraya alındı."
+msgstr "Secure Boot: ключ ожидает регистрации MOK."
+
+msgid "UYARI: MOK kaydı istenemedi ({}). Kurulumdan sonra: sudo mokutil --import {}"
+msgstr "ВНИМАНИЕ: не удалось запросить регистрацию MOK ({}). После установки: sudo mokutil --import {}"
+
+msgid "Elle bölümleme: bölüm tablosu korunuyor."
+msgstr "Ручная разметка: таблица разделов сохраняется."
+
+msgid "{}: {} hazır"
+msgstr "{}: {} готов"
+
+msgid "kök bölüm planda yok"
+msgstr "в плане нет корневого раздела"
+
+msgid "Canlı ortam ayarları temizlendi."
+msgstr "Настройки live-системы удалены."
+
+msgid "canlı ortam kullanıcısı siliniyor: {}"
+msgstr "удаление live-пользователя: {}"
+
+msgid "pacman anahtarlığı oluşturuluyor…"
+msgstr "создание связки ключей pacman…"
+
+msgid "{} okunamadı"
+msgstr "не удалось прочитать {}"
+
+msgid "{} yazılamadı"
+msgstr "не удалось записать {}"
+
+msgid "kalıpta çekirdek yok ({}/*/vmlinuz)"
+msgstr "в образе нет ядра ({}/*/vmlinuz)"
+
+msgid "/etc/passwd okunamadı"
+msgstr "не удалось прочитать /etc/passwd"
+
+msgid "{} /etc/passwd içinde yok"
+msgstr "{} нет в /etc/passwd"
+
+msgid "{} oluşturulamadı"
+msgstr "не удалось создать {}"
+
+msgid "{} için UUID okunamadı"
+msgstr "не удалось прочитать UUID {}"
+
+msgid "{} okunamadı — tzdata kurulu mu?"
+msgstr "не удалось прочитать {} — установлен ли tzdata?"
+
+msgid "EFI Sistem Bölümü"
+msgstr "Системный раздел EFI"
+
+msgid "BIOS önyükleme bölümü"
+msgstr "Загрузочный раздел BIOS"
+
+msgid "Takas alanı"
+msgstr "Раздел подкачки"
+
+msgid "biçimlendirilmez"
+msgstr "не форматируется"
+
+msgid "{} kurulum için uygun değil (en az {} gerekli)"
+msgstr "{} не подходит для установки (нужно не менее {})"
+
+msgid "BacakOS Kur"
+msgstr "Установка BacakOS"
+
+msgid "Sistem Yükleyici"
+msgstr "Установщик системы"
+
+msgid "BacakOS'u sabit diske kurar"
+msgstr "Устанавливает BacakOS на жёсткий диск"
+
+msgid "Vazgeç"
+msgstr "Отмена"
+
+msgid "Sürüm {}"
+msgstr "Версия {}"
+
+msgid "Telefonla iki adımlı giriş ayarı."
+msgstr "Двухэтапный вход с телефоном."
+
+msgid "Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri."
+msgstr "Свободная программа: GNU GPL 3.0 или новее."
+
+msgid "Hakkında"
+msgstr "О программе"
+
+msgid "İki adımlı giriş: giriş ekranında paroladan sonra telefonunuzdaki Bacak Onay uygulamasının ürettiği 6 haneli kod da sorulur. Parolanız ele geçse bile telefonunuz olmadan oturum açılamaz."
+msgstr "Двухэтапный вход: после пароля экран входа запрашивает и 6-значный код из приложения Bacak Onay на телефоне. Даже если пароль украдут, без телефона войти не смогут."
+
+msgid "Ayarı görmek ve değiştirmek için yönetici parolanızı girin:"
+msgstr "Чтобы увидеть и изменить настройку, введите пароль администратора:"
+
+msgid "Devam"
+msgstr "Продолжить"
+
+msgid "Telefonu eşle"
+msgstr "Привязать телефон"
+
+msgid "1. Telefonda Bacak Onay'ı açın, + → QR tara ile soldaki kodu okutun."
+msgstr "1. Откройте Bacak Onay на телефоне и отсканируйте код слева: + → Сканировать QR."
+
+msgid "2. Uygulamada beliren kodu yazın:"
+msgstr "2. Введите код из приложения:"
+
+msgid "Onayla"
+msgstr "Подтвердить"
+
+msgid "Denetleniyor…"
+msgstr "Проверка…"
+
+msgid "İki adımlı giriş AÇIK"
+msgstr "Двухэтапный вход ВКЛЮЧЁН"
+
+msgid "Girişte paroladan sonra telefondaki kod sorulur. Yeni bir telefona geçtiyseniz yeniden eşleyin; eski telefondaki kayıt geçersiz olur."
+msgstr "После пароля запрашивается код с телефона. Если у вас новый телефон, привяжите его заново; запись на старом перестанет действовать."
+
+msgid "Yeni telefonla yeniden eşle"
+msgstr "Привязать новый телефон"
+
+msgid "İki adımlı girişi kapat"
+msgstr "Выключить двухэтапный вход"
+
+msgid "İki adımlı giriş KAPALI"
+msgstr "Двухэтапный вход ВЫКЛЮЧЕН"
+
+msgid "Açmak için telefona Bacak Onay uygulamasını kurun, uygulamada kasayı oluşturun (telefonda ekran kilidi olmalı) ve aşağıdaki düğmeye basın."
+msgstr "Чтобы включить, установите на телефон приложение Bacak Onay, создайте в нём хранилище (на телефоне должна быть блокировка экрана) и нажмите кнопку ниже."
+
+msgid "Telefonu eşle ve aç"
+msgstr "Привязать телефон и включить"
+
+msgid "Başlatılamadı: {}"
+msgstr "Не удалось запустить: {}"
+
+msgid "QR hazırlanıyor…"
+msgstr "Подготовка QR…"
+
+msgid "QR oluşturulamadı (zaman aşımı). Yeniden deneyin."
+msgstr "Не удалось создать QR (время ожидания истекло). Попробуйте ещё раз."
+
+msgid "Kod tutmadı ({}). Telefonun saati otomatik mi? Yeni kodu yazın."
+msgstr "Код не подошёл ({}). Время на телефоне задаётся автоматически? Введите новый код."
+
+msgid "✓ Etkin. Bir sonraki girişte paroladan sonra Bacak Onay kodu sorulacak."
+msgstr "✓ Включено. При следующем входе после пароля потребуется код Bacak Onay."
+
+msgid "Vazgeçildi; hiçbir şey değişmedi."
+msgstr "Отменено; ничего не изменилось."
+
+msgid "3 hatalı deneme; hiçbir şey değişmedi. Yeniden deneyebilirsiniz."
+msgstr "3 неверные попытки; ничего не изменилось. Можно попробовать снова."
+
+msgid "Bu hesapta iki adımlı giriş zaten açık."
+msgstr "Для этой учётной записи двухэтапный вход уже включён."
+
+msgid "QR oluşturulamadı."
+msgstr "Не удалось создать QR."
+
+msgid "Emin misiniz? Kapatmak için yeniden dokunun"
+msgstr "Вы уверены? Нажмите ещё раз, чтобы выключить"
+
+msgid "İki adımlı giriş kapatıldı. Telefondaki kaydı da silebilirsiniz."
+msgstr "Двухэтапный вход выключен. Запись на телефоне тоже можно удалить."
+
+msgid "İşlem yapılamadı: {}"
+msgstr "Не удалось выполнить: {}"
+
+msgid "Parola yanlış ya da bu hesap yönetici (sudo) yetkisine sahip değil."
+msgstr "Пароль неверен или у этой учётной записи нет прав администратора (sudo)."
+
+msgid "G/Ç hatası: {}"
+msgstr "Ошибка ввода-вывода: {}"
+
+msgid "güvensiz kayıt: {}"
+msgstr "небезопасная запись: {}"
+
+msgid "bozuk kayıt: {}"
+msgstr "повреждённая запись: {}"
+
+msgid "geçersiz kullanıcı adı"
+msgstr "недопустимое имя пользователя"
+
+msgid "{} izinleri {} (grup/diğerleri erişememeli)"
+msgstr "{}: права {} (у группы и остальных не должно быть доступа)"
+
+msgid "{} dizin değil"
+msgstr "{} не каталог"
+
+msgid "{} sembolik bağlantı"
+msgstr "{} — символическая ссылка"
+
+msgid "{} normal dosya değil"
+msgstr "{} не обычный файл"
+
+msgid "anahtar=değer bekleniyordu"
+msgstr "ожидалось ключ=значение"
+
+msgid "secret base32 değil"
+msgstr "secret не в формате base32"
+
+msgid "secret 80 bitten kısa"
+msgstr "secret короче 80 бит"
+
+msgid "digits 6/8, period 15–300 olmalı"
+msgstr "digits должно быть 6/8, period 15–300"
+
+msgid "kullanıcı belirtin (ör. `sudo bacakonay kur ayse`)"
+msgstr "укажите пользователя (напр. `sudo bacakonay kur ayse`)"
+
+msgid "geçersiz kullanıcı adı: {}"
+msgstr "недопустимое имя пользователя: {}"
+
+msgid "sistemde böyle bir kullanıcı yok: {}"
+msgstr "в системе нет такого пользователя: {}"
+
+msgid "geçersiz hane sayısı: {}"
+msgstr "недопустимое число цифр: {}"
+
+msgid "hane sayısı 6 ya da 8 olmalı"
+msgstr "число цифр должно быть 6 или 8"
+
+msgid "{} zaten kayıtlı. Yeni anahtar eski telefon kaydını geçersiz kılar; emin iseniz `--zorla` ekleyin."
+msgstr "{} уже зарегистрирован. Новый ключ сделает запись на старом телефоне недействительной; если уверены, добавьте `--zorla`."
+
+msgid "kod onayı için etkileşimli terminal gerekli"
+msgstr "для подтверждения кода нужен интерактивный терминал"
+
+msgid "iptal edildi; hiçbir şey değiştirilmedi"
+msgstr "отменено; ничего не изменено"
+
+msgid "3 hatalı deneme; hiçbir şey değiştirilmedi"
+msgstr "3 неверные попытки; ничего не изменено"
+
+msgid "arayüz kipi yalnız `sudo` ile çalışır"
+msgstr "режим интерфейса работает только через `sudo`"
+
+msgid "{} kayıtlı değil"
+msgstr "{} не зарегистрирован"
+
+msgid "kod geçersiz (saat kayması ya da yanlış kayıt?)"
+msgstr "неверный код (сбились часы или не та запись?)"
+
+msgid "İki adımlı giriş"
+msgstr "Двухэтапный вход"
+
+msgid "Giriş ekranında telefondaki kodu da soran iki adımlı doğrulamayı açın veya kapatın"
+msgstr "Включение и выключение двухэтапной проверки, которая при входе запрашивает и код с телефона"
+
+msgid "Dokunmatik tahtalar için, sayfanın üzerine yazılıp çizilebilen web tarayıcısı."
+msgstr "Веб-браузер для сенсорных досок: на странице можно писать и рисовать."
+
+msgid "Hazırlanıyor…"
+msgstr "Подготовка…"
+
+msgid "Aç"
+msgstr "Открыть"
+
+msgid "Klasörü aç"
+msgstr "Открыть папку"
+
+msgid "İptal edildi"
+msgstr "Отменено"
+
+msgid "İndirilemedi: {}"
+msgstr "Не удалось загрузить: {}"
+
+msgid "İndirildi · {}"
+msgstr "Загружено · {}"
+
+msgid "Bağlantıyı kopyala"
+msgstr "Копировать ссылку"
+
+msgid "Yeni sekmede aç"
+msgstr "Открыть в новой вкладке"
+
+msgid "Kopyala"
+msgstr "Копировать"
+
+msgid "Yapıştır"
+msgstr "Вставить"
+
+msgid "Tümünü seç"
+msgstr "Выделить всё"
+
+msgid "Bağlantı panoya kopyalandı"
+msgstr "Ссылка скопирована в буфер обмена"
+
+msgid "Panoya kopyalandı"
+msgstr "Скопировано в буфер обмена"
+
+msgid "Yeni sekme"
+msgstr "Новая вкладка"
+
+msgid "Geri"
+msgstr "Назад"
+
+msgid "İleri"
+msgstr "Вперёд"
+
+msgid "Yenile"
+msgstr "Обновить"
+
+msgid "Ana sayfa"
+msgstr "Домашняя страница"
+
+msgid "Adres yazın ya da arayın"
+msgstr "Введите адрес или запрос"
+
+msgid "Çiz"
+msgstr "Рисовать"
+
+msgid "Sayfanın üzerine yaz ve çiz"
+msgstr "Писать и рисовать на странице"
+
+msgid "Sayfanın adresini kopyala"
+msgstr "Копировать адрес страницы"
+
+msgid "Rüzgar hakkında"
+msgstr "О программе Rüzgar"
+
+msgid "Adres panoya kopyalandı"
+msgstr "Адрес скопирован в буфер обмена"
+
+msgid "Sekmeyi kapat"
+msgstr "Закрыть вкладку"
+
+msgid "Kalem"
+msgstr "Перо"
+
+msgid "Fosforlu"
+msgstr "Маркер"
+
+msgid "Silgi"
+msgstr "Ластик"
+
+msgid "İnce"
+msgstr "Тонкий"
+
+msgid "Orta"
+msgstr "Средний"
+
+msgid "Kalın"
+msgstr "Толстый"
+
+msgid "Geri al"
+msgstr "Отменить"
+
+msgid "Bitir"
+msgstr "Готово"
+
+msgid "Web Tarayıcısı"
+msgstr "Веб-браузер"
+
+msgid "Sekmeli, üzerine yazılıp çizilebilen web tarayıcısı"
+msgstr "Веб-браузер с вкладками, в котором можно писать и рисовать"
+
+msgid "Bacak Belge Görüntüleyici"
+msgstr "Просмотр документов Bacak"
+
+msgid "Yükleniyor…"
+msgstr "Загрузка…"
+
+msgid "Bu belge parolayla korunuyor."
+msgstr "Документ защищён паролем."
+
+msgid "Belge parolası"
+msgstr "Пароль документа"
+
+msgid "Dosya yöneticisini aç"
+msgstr "Открыть файловый менеджер"
+
+msgid "Genişliğe sığdır"
+msgstr "По ширине"
+
+msgid "Sayfaya sığdır"
+msgstr "По странице"
+
+msgid "Notları sil"
+msgstr "Удалить заметки"
+
+msgid "Açık"
+msgstr "Светлая"
+
+msgid "Koyu"
+msgstr "Тёмная"
+
+msgid "PDF, EPUB ve resim görüntüleyici."
+msgstr "Просмотр PDF, EPUB и изображений."
+
+msgid "Açık belge yok. PDF, EPUB ya da resim dosyasını dosya yöneticisinde açın."
+msgstr "Нет открытых документов. Откройте файл PDF, EPUB или изображение в файловом менеджере."
+
+msgid "Bu dosya türü açılamıyor: {}"
+msgstr "Файл этого типа открыть нельзя: {}"
+
+msgid "beklenmeyen renk biçimi"
+msgstr "неожиданный формат цвета"
+
+msgid "dosya yolu UTF-8 değil"
+msgstr "путь к файлу не в UTF-8"
+
+msgid "PDF açılamadı: dosya bozuk ya da PDF değil.\n\n({})"
+msgstr "Не удалось открыть PDF: файл повреждён или это не PDF.\n\n({})"
+
+msgid "Sayfa {} gösterilemedi: {}"
+msgstr "Не удалось показать страницу {}: {}"
+
+msgid "PDF okunamadı: {}"
+msgstr "Не удалось прочитать PDF: {}"
+
+msgid "Belgede gösterilecek sayfa yok."
+msgstr "В документе нет страниц для показа."
+
+msgid "Parola yanlış."
+msgstr "Неверный пароль."
+
+msgid "Resim açılamadı: {}   {}/{}"
+msgstr "Не удалось открыть изображение: {}   {}/{}"
+
+msgid "EPUB açılamadı: dosya bozuk ya da EPUB değil.\n\n({})"
+msgstr "Не удалось открыть EPUB: файл повреждён или это не EPUB.\n\n({})"
+
+msgid "Kitapta okunacak bölüm yok."
+msgstr "В книге нет глав для чтения."
+
+msgid "(Bu bölüm okunamadı.)"
+msgstr "(Эту главу не удалось прочитать.)"
+
+msgid "Bölüm {}/{}"
+msgstr "Глава {}/{}"
+
+msgid "Genişlik"
+msgstr "Ширина"
+
+msgid "Katalog yükleniyor…"
+msgstr "Загрузка каталога…"
+
+msgid "Sırada"
+msgstr "В очереди"
+
+msgid "Güncelle"
+msgstr "Обновить"
+
+msgid "Kurulu"
+msgstr "Установлено"
+
+msgid "Kur"
+msgstr "Установить"
+
+msgid "Güncelleme var"
+msgstr "Есть обновление"
+
+msgid "Uygulama bilgileri henüz indirilmemiş. Paket listesini yenileyin; şimdilik paketler adlarıyla listeleniyor."
+msgstr "Сведения о приложениях ещё не загружены. Обновите список пакетов; пока они показаны по именам."
+
+msgid "Uygulama bilgileri (AppStream) bulunamadı. Şimdilik paketler adlarıyla listeleniyor."
+msgstr "Сведения о приложениях (AppStream) не найдены. Пока пакеты показаны по именам."
+
+msgid "Bekleyin…"
+msgstr "Подождите…"
+
+msgid "GÜNÜN UYGULAMASI"
+msgstr "ПРИЛОЖЕНИЕ ДНЯ"
+
+msgid "Gösterilecek uygulama yok."
+msgstr "Нет приложений для показа."
+
+msgid "{} uygulama"
+msgstr "Приложений: {}"
+
+msgid "Uygulama ya da paket ara"
+msgstr "Найти приложение или пакет"
+
+msgid "Tümü"
+msgstr "Все"
+
+msgid "Tüm paketler"
+msgstr "Все пакеты"
+
+msgid "{} — sırada"
+msgstr "{} — в очереди"
+
+msgid "Güncellemeler"
+msgstr "Обновления"
+
+msgid "Kuyruk"
+msgstr "Очередь"
+
+msgid "Geçmiş"
+msgstr "История"
+
+msgid "Güncellemeler aranıyor…"
+msgstr "Поиск обновлений…"
+
+msgid "Sisteminiz güncel"
+msgstr "Система обновлена"
+
+msgid "{} güncelleme hazır"
+msgstr "Готово обновлений: {}"
+
+msgid "Güncelleniyor…"
+msgstr "Обновление…"
+
+msgid "Tümünü Güncelle"
+msgstr "Обновить всё"
+
+msgid "{} kurulu uygulama"
+msgstr "Установлено приложений: {}"
+
+msgid ".deb dosyası kur"
+msgstr "Установить файл .deb"
+
+msgid "Kuyrukta iş yok."
+msgstr "Очередь пуста."
+
+msgid "Henüz işlem yapılmadı."
+msgstr "Действий пока не было."
+
+msgid "Kaynak:"
+msgstr "Источник:"
+
+msgid "Kaynak"
+msgstr "Источник"
+
+msgid "Sürüm"
+msgstr "Версия"
+
+msgid "Sırada bekliyor"
+msgstr "Ожидает в очереди"
+
+msgid "Kurulu paket"
+msgstr "Установленный пакет"
+
+msgid "Kurulum özeti"
+msgstr "Сводка установки"
+
+msgid "Bağımlılıklar hesaplanıyor…"
+msgstr "Расчёт зависимостей…"
+
+msgid "Ek paketleri gizle"
+msgstr "Скрыть дополнительные пакеты"
+
+msgid "Ek paketleri göster"
+msgstr "Показать дополнительные пакеты"
+
+msgid "İzinler ve erişim"
+msgstr "Разрешения и доступ"
+
+msgid "Paket: {}"
+msgstr "Пакет: {}"
+
+msgid "Lisans: {}"
+msgstr "Лицензия: {}"
+
+msgid ".deb dosyası seç"
+msgstr "Выберите файл .deb"
+
+msgid "İndirilenler ve ev dizininde .deb dosyası bulunamadı.\nDosya yöneticisinden bir .deb dosyasını Küme ile de açabilirsiniz."
+msgstr "В загрузках и домашней папке нет файлов .deb.\nФайл .deb можно также открыть в Küme из файлового менеджера."
+
+msgid "Keşfet"
+msgstr "Обзор"
+
+msgid "Kategoriler"
+msgstr "Категории"
+
+msgid "Ara"
+msgstr "Поиск"
+
+msgid "Kitaplık"
+msgstr "Библиотека"
+
+msgid "Dokunmatik uygulama mağazası ve paket yöneticisi (APT, Flatpak, .deb)."
+msgstr "Сенсорный магазин приложений и менеджер пакетов (APT, Flatpak, .deb)."
+
+msgid "apt-get çalıştırılamadı: {}"
+msgstr "Не удалось запустить apt-get: {}"
+
+msgid "Başka bir paket işlemi sürüyor (dpkg kilitli). Bitince yeniden deneyin."
+msgstr "Выполняется другая операция с пакетами (dpkg заблокирован). Повторите после её завершения."
+
+msgid "Paket depoda bulunamadı. Paket listesini yenileyip yeniden deneyin."
+msgstr "Пакет не найден в репозитории. Обновите список пакетов и повторите попытку."
+
+msgid "Bağımlılıklar karşılanamıyor.{}"
+msgstr "Невозможно удовлетворить зависимости.{}"
+
+msgid "Diskte yeterli boş yer yok."
+msgstr "Недостаточно свободного места на диске."
+
+msgid "Paketler indirilemedi: ağ bağlantısını denetleyin."
+msgstr "Не удалось загрузить пакеты: проверьте подключение к сети."
+
+msgid "Önceki bir kurulum yarım kalmış. Önce onarım gerekiyor (dpkg --configure -a)."
+msgstr "Предыдущая установка прервана. Сначала её нужно исправить (dpkg --configure -a)."
+
+msgid "Dosya geçerli bir .deb paketi değil."
+msgstr "Файл не является корректным пакетом .deb."
+
+msgid "Bu işlem temel sistem paketlerini kaldırırdı; engellendi."
+msgstr "Это удалило бы важные системные пакеты; заблокировано."
+
+msgid "Bilinmeyen hata"
+msgstr "Неизвестная ошибка"
+
+msgid "Dikkat: "
+msgstr "Внимание: "
+
+msgid "flatpak çalıştırılamadı: {}"
+msgstr "Не удалось запустить flatpak: {}"
+
+msgid "flatpak hata verdi"
+msgstr "flatpak сообщил об ошибке"
+
+msgid "uygulama meta verisi bulunamadı"
+msgstr "метаданные приложения не найдены"
+
+msgid "{}sistem hizmetiyle konuşur: {}"
+msgstr "{}обращается к системной службе: {}"
+
+msgid " (salt okunur)"
+msgstr " (только чтение)"
+
+msgid "Ağ erişimi"
+msgstr "Доступ к сети"
+
+msgid "Paylaşım: {}"
+msgstr "Общий доступ: {}"
+
+msgid "X11 ekranı (diğer pencereleri görebilir)"
+msgstr "Экран X11 (видит другие окна)"
+
+msgid "Ses (hoparlör ve mikrofon)"
+msgstr "Звук (динамик и микрофон)"
+
+msgid "Yazıcılar"
+msgstr "Принтеры"
+
+msgid "SSH anahtarları"
+msgstr "Ключи SSH"
+
+msgid "GPG anahtarları"
+msgstr "Ключи GPG"
+
+msgid "Akıllı kart okuyucular"
+msgstr "Считыватели смарт-карт"
+
+msgid "{}oturum veri yoluna (D-Bus) tam erişim; korumalı alanın dışına çıkabilir"
+msgstr "{}полный доступ к сеансовой шине (D-Bus); может выйти из песочницы"
+
+msgid "{}sistem veri yoluna (D-Bus) tam erişim"
+msgstr "{}полный доступ к системной шине (D-Bus)"
+
+msgid "Tüm aygıtlar (kamera, USB…)"
+msgstr "Все устройства (камера, USB…)"
+
+msgid "Ekran kartı hızlandırması"
+msgstr "Графическое ускорение"
+
+msgid "Sanallaştırma"
+msgstr "Виртуализация"
+
+msgid "Giriş aygıtları (klavye, fare…)"
+msgstr "Устройства ввода (клавиатура, мышь…)"
+
+msgid "USB aygıtları"
+msgstr "Устройства USB"
+
+msgid "Aygıt: {}"
+msgstr "Устройство: {}"
+
+msgid "{}geliştirici kipi: diğer süreçleri izleyebilir"
+msgstr "{}режим разработчика: может наблюдать за другими процессами"
+
+msgid "Özellik: {}"
+msgstr "Функция: {}"
+
+msgid "Diğer izin: {}={}"
+msgstr "Другое разрешение: {}={}"
+
+msgid "{} klasörü{}"
+msgstr "папка {}{}"
+
+msgid "Tüm dosyalar (salt okunur)"
+msgstr "Все файлы (только чтение)"
+
+msgid "{}tüm dosyalara yazabilir; korumalı alanın dışına çıkabilir"
+msgstr "{}может изменять все файлы; может выйти из песочницы"
+
+msgid "Ev dizinindeki tüm dosyalar (salt okunur)"
+msgstr "Все файлы домашней папки (только чтение)"
+
+msgid "{}ev dizinindeki tüm dosyalara yazabilir (başlangıç betikleri dahil)"
+msgstr "{}может изменять все файлы домашней папки (включая сценарии запуска)"
+
+msgid "Sistem programları (/usr){}"
+msgstr "Системные программы (/usr){}"
+
+msgid "Sistem ayarları (/etc){}"
+msgstr "Системные настройки (/etc){}"
+
+msgid "İndirilenler"
+msgstr "Загрузки"
+
+msgid "Belgeler"
+msgstr "Документы"
+
+msgid "Resimler"
+msgstr "Изображения"
+
+msgid "Müzik"
+msgstr "Музыка"
+
+msgid "Videolar"
+msgstr "Видео"
+
+msgid "Masaüstü"
+msgstr "Рабочий стол"
+
+msgid "Ortak"
+msgstr "Общедоступные"
+
+msgid "Şablonlar"
+msgstr "Шаблоны"
+
+msgid "Takılı diskler{}"
+msgstr "Подключённые диски{}"
+
+msgid "Ekran ve ses yakalama (PipeWire)"
+msgstr "Захват экрана и звука (PipeWire)"
+
+msgid "Dosyaları okuyabilir: {}"
+msgstr "Может читать файлы: {}"
+
+msgid "{}dosyalara yazabilir: {}"
+msgstr "{}может изменять файлы: {}"
+
+msgid "{}korumalı alanın dışında komut çalıştırabilir"
+msgstr "{}может выполнять команды вне песочницы"
+
+msgid "{}oturum hizmetiyle konuşur: {}"
+msgstr "{}обращается к службе сеанса: {}"
+
+msgid "D-Bus hizmeti sunar: {}"
+msgstr "Предоставляет службу D-Bus: {}"
+
+msgid "Başka bir uygulamayla konuşur: {}"
+msgstr "Обращается к другому приложению: {}"
+
+msgid "Oca"
+msgstr "янв"
+
+msgid "Şub"
+msgstr "фев"
+
+msgid "Mar"
+msgstr "мар"
+
+msgid "Nis"
+msgstr "апр"
+
+msgid "May"
+msgstr "май"
+
+msgid "Haz"
+msgstr "июн"
+
+msgid "Tem"
+msgstr "июл"
+
+msgid "Ağu"
+msgstr "авг"
+
+msgid "Eyl"
+msgstr "сен"
+
+msgid "Eki"
+msgstr "окт"
+
+msgid "Kas"
+msgstr "ноя"
+
+msgid "İnternet"
+msgstr "Интернет"
+
+msgid "Medya"
+msgstr "Мультимедиа"
+
+msgid "Grafik"
+msgstr "Графика"
+
+msgid "Geliştirme"
+msgstr "Разработка"
+
+msgid "Ofis"
+msgstr "Офис"
+
+msgid "Eğitim"
+msgstr "Образование"
+
+msgid "Oyun"
+msgstr "Игры"
+
+msgid "Sistem"
+msgstr "Система"
+
+msgid "Kaldırma"
+msgstr "Удаление"
+
+msgid "Güncelleme"
+msgstr "Обновление"
+
+msgid "Liste yenileme"
+msgstr "Обновление списка"
+
+msgid "Yetkili yardımcı başlatılamadı: {}"
+msgstr "Не удалось запустить привилегированный помощник: {}"
+
+msgid "Yetkilendirme yapılamadı: Polkit kimlik doğrulama aracı çalışmıyor."
+msgstr "Авторизация невозможна: агент проверки подлинности Polkit не запущен."
+
+msgid "Yetki verilmedi: parola sorusu iptal edildi."
+msgstr "Нет разрешения: запрос пароля отменён."
+
+msgid "Yetki verilmedi: parola sorusu iptal edildi ya da parola doğrulanamadı."
+msgstr "Нет разрешения: запрос пароля отменён или пароль не подтверждён."
+
+msgid "Yetki verilmedi."
+msgstr "Нет разрешения."
+
+msgid "Yetkili yardımcı başlatılamadı."
+msgstr "Не удалось запустить привилегированный помощник."
+
+msgid "Yetki bekleniyor"
+msgstr "Ожидание разрешения"
+
+msgid "Yetkili yardımcıya ulaşılamadı."
+msgstr "Привилегированный помощник недоступен."
+
+msgid "Yetkili yardımcı beklenmedik biçimde kapandı."
+msgstr "Привилегированный помощник неожиданно завершился."
+
+msgid "flatpak başarısız oldu"
+msgstr "сбой flatpak"
+
+msgid "Başka bir paket işlemi bitmeyi bekliyor ({}, {})"
+msgstr "Ожидание завершения другой операции с пакетами ({}, {})"
+
+msgid "Editörün Seçimi"
+msgstr "Выбор редакции"
+
+msgid "Ekibimizin önerdikleri"
+msgstr "Рекомендует наша команда"
+
+msgid "Popüler Dokunmatik Araçlar"
+msgstr "Популярные сенсорные программы"
+
+msgid "Parmak ve kalemle rahat kullanılanlar"
+msgstr "Удобны для пальца и пера"
+
+msgid "Fen, matematik, dil ve daha fazlası"
+msgstr "Наука, математика, языки и многое другое"
+
+msgid "Sistem ve Ağ"
+msgstr "Система и сеть"
+
+msgid "Bakım, güvenlik ve bağlantı araçları"
+msgstr "Средства обслуживания, защиты и подключения"
+
+msgid "Yaratıcılık"
+msgstr "Творчество"
+
+msgid "Çizim, fotoğraf, ses ve video"
+msgstr "Рисование, фото, звук и видео"
+
+msgid "Ofis ve Verimlilik"
+msgstr "Офис и продуктивность"
+
+msgid "Oyunlar"
+msgstr "Игры"
+
+msgid "Flathub'dan"
+msgstr "Из Flathub"
+
+msgid "Korumalı alanda çalışan Flatpak uygulamaları"
+msgstr "Приложения Flatpak, работающие в песочнице"
+
+msgid "{} (yeni yapı)"
+msgstr "{} (новая сборка)"
+
+msgid "Son denetim: az önce"
+msgstr "Последняя проверка: только что"
+
+msgid "{} sistem paketi"
+msgstr "Системных пакетов: {}"
+
+msgid "{} iş sırada"
+msgstr "Заданий в очереди: {}"
+
+msgid "Ad, açıklama ya da paket adıyla arayın; çiplerle daraltın."
+msgstr "Ищите по названию, описанию или имени пакета; уточняйте метками."
+
+msgid "Sonuç bulunamadı. \"Tüm paketler\" çipiyle uygulama olmayan paketleri de arayabilirsiniz."
+msgstr "Ничего не найдено. С меткой \"Все пакеты\" можно искать и пакеты, не являющиеся приложениями."
+
+msgid "İlk 300 sonuç"
+msgstr "Первые 300 результатов"
+
+msgid "{} sonuç"
+msgstr "Результатов: {}"
+
+msgid "İndirilecek: en çok {}"
+msgstr "Загрузка: не более {}"
+
+msgid "Diskte kapladığı"
+msgstr "Занято на диске"
+
+msgid "Diskte kaplayacak"
+msgstr "Потребуется на диске"
+
+msgid "Çalışma ortamı: {} {} (kurulu değilse o da indirilir)"
+msgstr "Среда выполнения: {} {} (загружается, если не установлена)"
+
+msgid "İzinler okunamadı."
+msgstr "Не удалось прочитать разрешения."
+
+msgid "Uygulamanın izinleri okunamadı ({}); izinleri görülmeden kurulum yapılmaz."
+msgstr "Не удалось прочитать разрешения приложения ({}); без их просмотра установка не выполняется."
+
+msgid "Korumalı alanda (sandbox) çalışır, ancak bazı izinleri bu sınırı aşar:"
+msgstr "Работает в песочнице, но некоторые разрешения выходят за её пределы:"
+
+msgid "Korumalı alanda (sandbox) çalışır; erişimi aşağıdakilerle sınırlıdır:"
+msgstr "Работает в песочнице; доступ ограничен следующим:"
+
+msgid "Özel bir izin istemiyor"
+msgstr "Не требует особых разрешений"
+
+msgid "Bu uygulama korumalı alanın dışına çıkabilecek izinler istiyor (\"Dikkat\" ile işaretli). Yalnız güvendiğiniz uygulamaları kurun."
+msgstr "Приложение просит разрешения, позволяющие выйти из песочницы (отмечены словом \"Внимание\"). Устанавливайте только приложения, которым доверяете."
+
+msgid "Diskte kapladığı: {}"
+msgstr "Занято на диске: {}"
+
+msgid "Kaldırılırsa {} paket daha kaldırılır"
+msgstr "При удалении будет удалено ещё пакетов: {}"
+
+msgid "Paket zaten kurulu ya da yapılacak bir şey yok."
+msgstr "Пакет уже установлен, или делать нечего."
+
+msgid "İndirilecek: {}"
+msgstr "Загрузка: {}"
+
+msgid "Diskte kaplayacak: {}"
+msgstr "Потребуется на диске: {}"
+
+msgid "{} ek paket (bağımlılık) kurulacak"
+msgstr "Будет установлено дополнительных пакетов (зависимостей): {}"
+
+msgid "{} kurulu paket yükseltilecek"
+msgstr "Будет обновлено установленных пакетов: {}"
+
+msgid "Kaldırılacak: {}"
+msgstr "Будет удалено: {}"
+
+msgid "Bu paket sistemin temel bir parçası; kaldırılamaz."
+msgstr "Этот пакет — основная часть системы; удалить его нельзя."
+
+msgid "Bu kurulum temel sistem paketlerini kaldırırdı ({}); engellendi."
+msgstr "Эта установка удалила бы основные пакеты системы ({}); заблокировано."
+
+msgid "Bu işlem {} paketi kaldırır. Devam etmeden önce listeye göz atın."
+msgstr "Операция удалит пакетов: {}. Просмотрите список, прежде чем продолжить."
+
+msgid "Dikkat: masaüstü ya da paket sistemi için önemli paketler etkilenir ({}). Kaldırmak sistemi kullanılamaz bırakabilir."
+msgstr "Внимание: затронуты пакеты, важные для рабочего стола или системы пакетов ({}). Их удаление может сделать систему непригодной."
+
+msgid "Yerel dosya: imza denetimi yapılmaz; yalnız güvendiğiniz kaynaklardan kurun."
+msgstr "Локальный файл: подпись не проверяется; устанавливайте только из надёжных источников."
+
+msgid "Depodan gelir; paketin imzası apt tarafından doğrulanır."
+msgstr "Из репозитория; подпись пакета проверяет apt."
+
+msgid "Sistem paketi: korumalı alan olmadan, kullanıcının tüm yetkileriyle çalışır."
+msgstr "Системный пакет: работает без песочницы, со всеми правами пользователя."
+
+msgid "Paket listesi"
+msgstr "Список пакетов"
+
+msgid "Uygulama bilgileri"
+msgstr "Сведения о приложениях"
+
+msgid "İzinler okunamadığı için kurulum yapılmadı."
+msgstr "Не установлено: не удалось прочитать разрешения."
+
+msgid "İzinler hesaplanıyor; biraz sonra yeniden deneyin."
+msgstr "Разрешения вычисляются; повторите попытку чуть позже."
+
+msgid "{} kaldırılsın mı?"
+msgstr "Удалить {}?"
+
+msgid "Uygulama kaldırılacak. Belgeleriniz silinmez."
+msgstr "Приложение будет удалено. Ваши документы останутся."
+
+msgid "{} kaldırılamaz: temel sistem paketleri etkilenir ({})."
+msgstr "{} удалить нельзя: затронуты основные пакеты системы ({})."
+
+msgid "{} ile birlikte ona bağlı {} paket daha kaldırılacak:\n{}"
+msgstr "Вместе с {} будут удалены зависящие от него пакеты ({}):\n{}"
+
+msgid "{} kaldırılacak."
+msgstr "{} будет удалён."
+
+msgid "\nBelgeleriniz ve ayarlarınız silinmez."
+msgstr "\nВаши документы и настройки останутся."
+
+msgid "\n\nDİKKAT: {} sistem için önemli. Kaldırmak masaüstünü ya da paket yönetimini bozabilir."
+msgstr "\n\nВНИМАНИЕ: {} важен для системы. Удаление может нарушить рабочий стол или управление пакетами."
+
+msgid "Yine de kaldır"
+msgstr "Всё равно удалить"
+
+msgid "{} kurulamaz: temel sistem paketlerini kaldırırdı ({})."
+msgstr "{} установить нельзя: были бы удалены основные пакеты системы ({})."
+
+msgid "{} kurulsun mu?"
+msgstr "Установить {}?"
+
+msgid "Bu kurulum şu paketleri kaldıracak: {}"
+msgstr "Эта установка удалит пакеты: {}"
+
+msgid "Çakışma nedeniyle kaldırılacak: {}"
+msgstr "Будет удалено из-за конфликта: {}"
+
+msgid "depo bilinmiyor"
+msgstr "репозиторий неизвестен"
+
+msgid "izinler okunamadı"
+msgstr "не удалось прочитать разрешения"
+
+msgid "Yeni izinler"
+msgstr "Новые разрешения"
+
+msgid "Güncelleme yeni izinler istiyor:\n{}"
+msgstr "Обновление просит новые разрешения:\n{}"
+
+msgid "Yine de güncelle"
+msgstr "Всё равно обновить"
+
+msgid "Güncelleme temel paketleri kaldırırdı ({}); yapılmadı."
+msgstr "Обновление удалило бы основные пакеты ({}); не выполнено."
+
+msgid "Tümü güncellensin mi?"
+msgstr "Обновить всё?"
+
+msgid "Güncelleme şu paketleri kaldıracak: {}"
+msgstr "Обновление удалит пакеты: {}"
+
+msgid "Sistem güncellemeleri"
+msgstr "Обновления системы"
+
+msgid "kaldırıldı"
+msgstr "удалено"
+
+msgid "güncellendi"
+msgstr "обновлено"
+
+msgid "Sistem güncellendi ({} paket)."
+msgstr "Система обновлена (пакетов: {})."
+
+msgid "Sistem güncellendi."
+msgstr "Система обновлена."
+
+msgid "çıkış kodu {}"
+msgstr "код выхода {}"
+
+msgid "Bu dosyanın adı desteklenmeyen karakterler içeriyor; yeniden adlandırıp tekrar deneyin."
+msgstr "Имя файла содержит неподдерживаемые символы; переименуйте его и повторите попытку."
+
+msgid "{} okunamadı: geçerli bir .deb paketi değil."
+msgstr "Не удалось прочитать {}: это не корректный пакет .deb."
+
+msgid "başlatıcı yok"
+msgstr "нет значка запуска"
+
+msgid "paket adı yok"
+msgstr "нет имени пакета"
+
+msgid "geçersiz paket adı: {}"
+msgstr "недопустимое имя пакета: {}"
+
+msgid "geçersiz .deb yolu"
+msgstr "недопустимый путь к .deb"
+
+msgid "Hazırlanıyor"
+msgstr "Подготовка"
+
+msgid "İndiriliyor"
+msgstr "Загрузка"
+
+msgid "Paketler açılıyor"
+msgstr "Распаковка пакетов"
+
+msgid "Yapılandırılıyor"
+msgstr "Настройка"
+
+msgid "Kaldırılıyor"
+msgstr "Удаление"
+
+msgid "Paket listesi yenileniyor"
+msgstr "Обновление списка пакетов"
+
+msgid "Uygulama Mağazası"
+msgstr "Магазин приложений"
+
+msgid "Uygulama bul, kur ve güncelle"
+msgstr "Поиск, установка и обновление приложений"
+
+msgid "7z çıkarma işlemi başarısız"
+msgstr "сбой распаковки 7z"
+
+msgid "7z başarısız"
+msgstr "сбой 7z"
+
+msgid "tek dosya sıkıştırıcılar yalnızca bir dosya alır"
+msgstr "однофайловые архиваторы принимают только один файл"
+
+msgid "{} başlatılamadı: {}"
+msgstr "не удалось запустить {}: {}"
+
+msgid "{} başarısız"
+msgstr "сбой {}"
+
+msgid "compress başlatılamadı: {}"
+msgstr "не удалось запустить compress: {}"
+
+msgid "Bağlanıyor…"
+msgstr "Подключение…"
+
+msgid "Bağlama başarısız: {}"
+msgstr "Не удалось подключить: {}"
+
+msgid "Çıkarılıyor…"
+msgstr "Извлечение…"
+
+msgid "Çıkarıldı"
+msgstr "Извлечено"
+
+msgid "Çıkarma başarısız: {}"
+msgstr "Не удалось извлечь: {}"
+
+msgid "Erişim reddedildi: {}"
+msgstr "Доступ запрещён: {}"
+
+msgid "Geçersiz ağ adresi: {}"
+msgstr "Недопустимый сетевой адрес: {}"
+
+msgid "{} sunucusuna bağlanılıyor…"
+msgstr "Подключение к серверу {}…"
+
+msgid "İçe aktarılan yok"
+msgstr "Ничего не импортировано"
+
+msgid "{} öğe içe aktarıldı"
+msgstr "Импортировано объектов: {}"
+
+msgid "{}/{} içe aktarıldı — {}"
+msgstr "Импортировано {}/{} — {}"
+
+msgid "Bu dosya için uygulama bulunamadı"
+msgstr "Не найдено приложение для этого файла"
+
+msgid "“{}” şununla aç"
+msgstr "Открыть «{}» с помощью"
+
+msgid "{} ile açılıyor…"
+msgstr "Открытие в {}…"
+
+msgid "Açma başarısız: {}"
+msgstr "Не удалось открыть: {}"
+
+msgid "{} olarak yeniden adlandırıldı"
+msgstr "Переименовано в {}"
+
+msgid "Yeniden adlandırma başarısız: {}"
+msgstr "Не удалось переименовать: {}"
+
+msgid "Yeniden adlandırmak için bir öğe seçin (F2)"
+msgstr "Выберите объект для переименования (F2)"
+
+msgid "NFS paylaşımları için gvfs-backends paketi gerekli"
+msgstr "Для ресурсов NFS нужен пакет gvfs-backends"
+
+msgid "Sunucu bağlantıyı reddetti (hizmet çalışıyor mu?)"
+msgstr "Сервер отклонил подключение (работает ли служба?)"
+
+msgid "Sunucu zamanında yanıt vermedi"
+msgstr "Сервер не ответил вовремя"
+
+msgid "Sunucuya ulaşılamıyor: {}"
+msgstr "Сервер недоступен: {}"
+
+msgid "Kullanıcı adı ya da parola yanlış"
+msgstr "Неверное имя пользователя или пароль"
+
+msgid "Parolayı girin"
+msgstr "Введите пароль"
+
+msgid "Sunucunun sertifikası kabul edilmedi"
+msgstr "Сертификат сервера не принят"
+
+msgid "Sunucuda “{}” adlı paylaşım yok (smb://sunucu/ paylaşımları listeler)"
+msgstr "На сервере нет ресурса «{}» (smb://сервер/ показывает список)"
+
+msgid "Sunucu şifreleme (TLS) sunmuyor; şifresiz bağlanmak için ftp:// kullanın"
+msgstr "Сервер не поддерживает шифрование (TLS); для подключения без него используйте ftp://"
+
+msgid "Sunucunun sertifikası daha önce kabul edilenden farklı — güvenlik için bağlanılmadı (~/.config/altay/known_certs)"
+msgstr "Сертификат сервера отличается от принятого ранее — в целях безопасности подключение не выполнено (~/.config/altay/known_certs)"
+
+msgid "Sunucunun kimlik anahtarı değişmiş — güvenlik için bağlanılmadı (~/.ssh/known_hosts)"
+msgstr "Ключ сервера изменился — в целях безопасности подключение не выполнено (~/.ssh/known_hosts)"
+
+msgid "Bağlanılamadı"
+msgstr "Не удалось подключиться"
+
+msgid "Bağlanılamadı: {}"
+msgstr "Не удалось подключиться: {}"
+
+msgid "Paylaşım bağlandı ama klasörü bulunamadı"
+msgstr "Ресурс подключён, но папка не найдена"
+
+msgid "Geçersiz adres — smb://sunucu/paylaşım biçiminde yazın"
+msgstr "Недопустимый адрес — введите в виде smb://сервер/ресурс"
+
+msgid "{} öğe"
+msgstr "Объектов: {}"
+
+msgid "(görsel çözülemedi)"
+msgstr "(не удалось прочитать изображение)"
+
+msgid "Klasör\n{} öğe\nToplam: {}"
+msgstr "Папка\nОбъектов: {}\nВсего: {}"
+
+msgid "PDF belgesi\nBoyut: {}\n(önizleme için poppler-utils ya da ghostscript kurun)"
+msgstr "Документ PDF\nРазмер: {}\n(для просмотра установите poppler-utils или ghostscript)"
+
+msgid "Video\nBoyut: {}\n(önizleme için ffmpegthumbnailer ya da ffmpeg kurun)"
+msgstr "Видео\nРазмер: {}\n(для просмотра установите ffmpegthumbnailer или ffmpeg)"
+
+msgid "Ses dosyası"
+msgstr "Звуковой файл"
+
+msgid "Arşiv"
+msgstr "Архив"
+
+msgid "Dosya"
+msgstr "Файл"
+
+msgid "{}\nBoyut: {}"
+msgstr "{}\nРазмер: {}"
+
+msgid "Önizleme yok: erişim reddedildi"
+msgstr "Нет просмотра: доступ запрещён"
+
+msgid "Bu dosya türü için önizleme yok"
+msgstr "Нет просмотра для файлов этого типа"
+
+msgid "Önizleme yok: dosya okunamadı ({})"
+msgstr "Нет просмотра: не удалось прочитать файл ({})"
+
+msgid "İzinler okunamadı"
+msgstr "Не удалось прочитать права"
+
+msgid "İzinler güncellendi"
+msgstr "Права обновлены"
+
+msgid "İzin reddedildi — bu dosya size ait değil. Yönetici olarak'ı kullanın."
+msgstr "Нет прав — этот файл принадлежит не вам. Используйте «От имени администратора»."
+
+msgid "chmod başarısız: {}"
+msgstr "сбой chmod: {}"
+
+msgid "Yükseltilecek bir şey yok"
+msgstr "Нечего выполнять с повышенными правами"
+
+msgid "İzinler güncellendi (yükseltildi)"
+msgstr "Права обновлены (от имени администратора)"
+
+msgid "Yükseltme başarısız: {}"
+msgstr "Не удалось повысить права: {}"
+
+msgid "{} açılıyor…"
+msgstr "Открытие {}…"
+
+msgid "Arşiv okunamadı: {}"
+msgstr "Не удалось прочитать архив: {}"
+
+msgid "{} çıkarıldı"
+msgstr "{} распакован"
+
+msgid "Klasör açılamadı: {}"
+msgstr "Не удалось открыть папку: {}"
+
+msgid "indeksli"
+msgstr "по индексу"
+
+msgid "dosyada"
+msgstr "в файле"
+
+msgid "tarandı"
+msgstr "просмотрено"
+
+msgid "\"{}\" için {} sonuç ({})"
+msgstr "Результатов по запросу \"{0}\": {1} ({2})"
+
+msgid "Taranıyor…"
+msgstr "Просмотр…"
+
+msgid "{} arşiv"
+msgstr "Архивов: {}"
+
+msgid "Son dosyalar aranıyor…"
+msgstr "Поиск недавних файлов…"
+
+msgid "{} son dosya (son 30 gün)"
+msgstr "Недавних файлов: {} (за 30 дней)"
+
+msgid "Yeni Klasör"
+msgstr "Новая папка"
+
+msgid "Oluşturma başarısız: {}"
+msgstr "Не удалось создать: {}"
+
+msgid "Seçim yok"
+msgstr "Ничего не выбрано"
+
+msgid "“{}” kalıcı olarak silinsin mi? Ağ paylaşımlarında çöp yok; geri alınamaz."
+msgstr "Удалить «{}» навсегда? На сетевых ресурсах нет корзины; отменить нельзя."
+
+msgid "{} öğe kalıcı olarak silinsin mi? Ağ paylaşımlarında çöp yok; geri alınamaz."
+msgstr "Удалить объекты ({}) навсегда? На сетевых ресурсах нет корзины; отменить нельзя."
+
+msgid "Kalıcı olarak sil"
+msgstr "Удалить навсегда"
+
+msgid "“{}” çöpe taşınsın mı?"
+msgstr "Переместить «{}» в корзину?"
+
+msgid "{} öğe çöpe taşınsın mı?"
+msgstr "Переместить объекты ({}) в корзину?"
+
+msgid "Çöpe taşı"
+msgstr "В корзину"
+
+msgid "{} öğe çöpe taşındı"
+msgstr "Перемещено в корзину: {}"
+
+msgid "Çöpe atma başarısız: {}"
+msgstr "Не удалось переместить в корзину: {}"
+
+msgid "Siliniyor…"
+msgstr "Удаление…"
+
+msgid "{} öğe silindi"
+msgstr "Удалено объектов: {}"
+
+msgid "Silme başarısız: {}"
+msgstr "Не удалось удалить: {}"
+
+msgid "{} öğe geri yüklendi"
+msgstr "Восстановлено объектов: {}"
+
+msgid "Geri alma başarısız: {}"
+msgstr "Не удалось отменить: {}"
+
+msgid "Sıkıştırılacak öğeleri seçin"
+msgstr "Выберите объекты для сжатия"
+
+msgid "Bir dosya adı girin (\"/\" içeremez)."
+msgstr "Введите имя файла (без \"/\")."
+
+msgid "“{}” zaten var; başka bir ad seçin."
+msgstr "«{}» уже существует; выберите другое имя."
+
+msgid "Sıkıştırılıyor…"
+msgstr "Сжатие…"
+
+msgid "Sıkıştırma iptal edildi"
+msgstr "Сжатие отменено"
+
+msgid "{} öğe sıkıştırıldı → {}"
+msgstr "Сжато объектов: {} → {}"
+
+msgid "Sıkıştırma başarısız: {}"
+msgstr "Не удалось сжать: {}"
+
+msgid "güvensiz arşiv öğesi, çıkarma durduruldu"
+msgstr "небезопасный элемент архива, распаковка остановлена"
+
+msgid "arşiv parola korumalı"
+msgstr "архив защищён паролем"
+
+msgid "desteklenmeyen arşiv biçimi"
+msgstr "формат архива не поддерживается"
+
+msgid "diskte yer kalmadı"
+msgstr "на диске не осталось места"
+
+msgid "disk kotası doldu"
+msgstr "исчерпана дисковая квота"
+
+msgid "disk salt okunur"
+msgstr "диск только для чтения"
+
+msgid "dosya bu disk için çok büyük"
+msgstr "файл слишком велик для этого диска"
+
+msgid "izin yok"
+msgstr "нет прав"
+
+msgid "dosya bulunamadı"
+msgstr "файл не найден"
+
+msgid "Arşiv seçilmedi"
+msgstr "Архив не выбран"
+
+msgid "{} arşiv çıkarıldı"
+msgstr "Распаковано архивов: {}"
+
+msgid "{}/{} çıkarıldı — {}: {}"
+msgstr "Распаковано {}/{} — {}: {}"
+
+msgid "Yapılacak bir şey yok (aynı konum)"
+msgstr "Делать нечего (то же место)"
+
+msgid "{} öğe taşınıyor → {} (#{})"
+msgstr "Перемещение объектов: {} → {} (№ {})"
+
+msgid "{} öğe kesildi (sistem panosuna da) — Bir klasöre yapıştırın"
+msgstr "Вырезано объектов: {} (и в системный буфер) — вставьте в папку"
+
+msgid "{} öğe kesildi — Bir klasöre yapıştırın"
+msgstr "Вырезано объектов: {} — вставьте в папку"
+
+msgid "{} öğe kopyalandı (sistem panosuna da) — Bir klasöre yapıştırın"
+msgstr "Скопировано объектов: {} (и в системный буфер) — вставьте в папку"
+
+msgid "{} öğe kopyalandı — Bir klasöre yapıştırın"
+msgstr "Скопировано объектов: {} — вставьте в папку"
+
+msgid "Pano boş"
+msgstr "Буфер обмена пуст"
+
+msgid "Aktarım #{} başladı"
+msgstr "Передача № {} начата"
+
+msgid "Geri yüklenecek öğeleri seçin"
+msgstr "Выберите объекты для восстановления"
+
+msgid "{} öğe geri yüklendi; aynı yerden silinmiş {} eski kopya çöpte kaldı"
+msgstr "Восстановлено объектов: {}; старых копий, удалённых из того же места, осталось в корзине: {}"
+
+msgid "Geri yükleme başarısız: {}"
+msgstr "Не удалось восстановить: {}"
+
+msgid "Çöpü boşalt"
+msgstr "Очистить корзину"
+
+msgid "Çöpteki tüm öğeler kalıcı olarak silinecek. Bu işlem geri alınamaz."
+msgstr "Все объекты в корзине будут удалены навсегда. Отменить это нельзя."
+
+msgid "Çöp boşaltıldı"
+msgstr "Корзина очищена"
+
+msgid "Boşaltma başarısız: {}"
+msgstr "Не удалось очистить: {}"
+
+msgid "Sertifika kaydedilemedi: {}"
+msgstr "Не удалось сохранить сертификат: {}"
+
+msgid "{} sunucusunun sertifikası tanınmış bir yetkiliyle doğrulanamadı (sunucunun kendi sertifikası olabilir).\n\nSHA-256:\n{}\n\nYalnızca sunucunun yöneticisi bu parmak izini doğruluyorsa güvenin."
+msgstr "Сертификат сервера {} не удалось проверить в известном центре (возможно, это собственный сертификат сервера).\n\nSHA-256:\n{}\n\nДоверяйте ему, только если администратор сервера подтвердит этот отпечаток."
+
+msgid "Sertifika doğrulanamadı"
+msgstr "Сертификат не проверен"
+
+msgid "Güven ve bağlan"
+msgstr "Доверять и подключиться"
+
+msgid "Çöp"
+msgstr "Корзина"
+
+msgid "Çöp — {} öğe"
+msgstr "Корзина — объектов: {}"
+
+msgid "Klasörün bulunduğu aygıt kaldırıldı"
+msgstr "Устройство с этой папкой отключено"
+
+msgid "USB Depolama"
+msgstr "USB-накопитель"
+
+msgid " dosya"
+msgstr " файлов"
+
+msgid "Bağlan"
+msgstr "Подключить"
+
+msgid "İçe Aktar…"
+msgstr "Импорт…"
+
+msgid "Önizleme"
+msgstr "Просмотр"
+
+msgid "Önizleme ✓"
+msgstr "Просмотр ✓"
+
+msgid "Ara…"
+msgstr "Поиск…"
+
+msgid "Dosyalarda ara…"
+msgstr "Поиск в файлах…"
+
+msgid "Dosya içinde"
+msgstr "В файлах"
+
+msgid "YERLER"
+msgstr "МЕСТА"
+
+msgid "AYGITLAR"
+msgstr "УСТРОЙСТВА"
+
+msgid "AĞ"
+msgstr "СЕТЬ"
+
+msgid "İzinler: "
+msgstr "Права: "
+
+msgid "Çalıştırma iznini değiştir"
+msgstr "Изменить право на выполнение"
+
+msgid "Yönetici olarak"
+msgstr "От имени администратора"
+
+msgid "Aktarımlar"
+msgstr "Передачи"
+
+msgid "Bitenleri temizle"
+msgstr "Убрать завершённые"
+
+msgid "Sunucuya bağlan"
+msgstr "Подключиться к серверу"
+
+msgid "Adres"
+msgstr "Адрес"
+
+msgid "Kullanıcı adı (isteğe bağlı)"
+msgstr "Имя пользователя (необязательно)"
+
+msgid "smb://sunucu/paylaşım"
+msgstr "smb://сервер/ресурс"
+
+msgid "Yol veya smb://sunucu/paylaşım"
+msgstr "Путь или smb://сервер/ресурс"
+
+msgid "Parolayı anahtarlıkta sakla"
+msgstr "Хранить пароль в связке ключей"
+
+msgid "Kes"
+msgstr "Вырезать"
+
+msgid "Sıkıştır"
+msgstr "Сжать"
+
+msgid "Derleme çıktılarını ve önbellekleri hariç tut"
+msgstr "Исключить результаты сборки и кэш"
+
+msgid "Ek olarak hariç tut"
+msgstr "Исключить также"
+
+msgid "örn. *.img, .git"
+msgstr "напр. *.img, .git"
+
+msgid "Arşiv adı"
+msgstr "Имя архива"
+
+msgid "Yeniden adlandır…"
+msgstr "Переименовать…"
+
+msgid "Buraya çıkar"
+msgstr "Распаковать сюда"
+
+msgid "Yeniden adlandır"
+msgstr "Переименовать"
+
+msgid "Ayarlar"
+msgstr "Настройки"
+
+msgid "HAKKINDA"
+msgstr "О ПРОГРАММЕ"
+
+msgid "BacakOS dosya yöneticisi — GPL-3.0"
+msgstr "Файловый менеджер BacakOS — GPL-3.0"
+
+msgid "Gizli dosyaları göster"
+msgstr "Показывать скрытые файлы"
+
+msgid "Koyu tema"
+msgstr "Тёмная тема"
+
+msgid "Varsayılan görünüm"
+msgstr "Вид по умолчанию"
+
+msgid "Dil"
+msgstr "Язык"
+
+msgid "Birlikte Aç…"
+msgstr "Открыть с помощью…"
+
+msgid "Varsayılan yap"
+msgstr "Сделать программой по умолчанию"
+
+msgid "Seç"
+msgstr "Выбрать"
+
+msgid "Üst"
+msgstr "Вверх"
+
+msgid "Ana dizin"
+msgstr "Домашняя папка"
+
+msgid "Yakınlaştır"
+msgstr "Увеличить"
+
+msgid "Uzaklaştır"
+msgstr "Уменьшить"
+
+msgid "Duraklat"
+msgstr "Приостановить"
+
+msgid "Çıkar"
+msgstr "Извлечь"
+
+msgid "Yolu düzenle"
+msgstr "Изменить путь"
+
+msgid "Son Dosyalar"
+msgstr "Недавние файлы"
+
+msgid "KATEGORİLER"
+msgstr "КАТЕГОРИИ"
+
+msgid "Görseller"
+msgstr "Изображения"
+
+msgid "Ses"
+msgstr "Звук"
+
+msgid "Arşivler"
+msgstr "Архивы"
+
+msgid "Tür"
+msgstr "Тип"
+
+msgid "Tarih"
+msgstr "Дата"
+
+msgid "Taşı"
+msgstr "Переместить"
+
+msgid "Daha Fazla"
+msgstr "Ещё"
+
+msgid "Çıkart"
+msgstr "Распаковать"
+
+msgid "Geri Yükle"
+msgstr "Восстановить"
+
+msgid "Çöpü Boşalt"
+msgstr "Очистить корзину"
+
+msgid "Dahili Depolama"
+msgstr "Внутренняя память"
+
+msgid "Klasör"
+msgstr "Папка"
+
+msgid "MP3 sesi"
+msgstr "Аудио MP3"
+
+msgid "FLAC sesi"
+msgstr "Аудио FLAC"
+
+msgid "OGG sesi"
+msgstr "Аудио OGG"
+
+msgid "WAV sesi"
+msgstr "Аудио WAV"
+
+msgid "AAC sesi"
+msgstr "Аудио AAC"
+
+msgid "M4A sesi"
+msgstr "Аудио M4A"
+
+msgid "Opus sesi"
+msgstr "Аудио Opus"
+
+msgid "MP4 videosu"
+msgstr "Видео MP4"
+
+msgid "MKV videosu"
+msgstr "Видео MKV"
+
+msgid "AVI videosu"
+msgstr "Видео AVI"
+
+msgid "MOV videosu"
+msgstr "Видео MOV"
+
+msgid "WebM videosu"
+msgstr "Видео WebM"
+
+msgid "JPEG görüntüsü"
+msgstr "Изображение JPEG"
+
+msgid "PNG görüntüsü"
+msgstr "Изображение PNG"
+
+msgid "GIF görüntüsü"
+msgstr "Изображение GIF"
+
+msgid "WebP görüntüsü"
+msgstr "Изображение WebP"
+
+msgid "SVG görüntüsü"
+msgstr "Изображение SVG"
+
+msgid "PDF belgesi"
+msgstr "Документ PDF"
+
+msgid "Word belgesi"
+msgstr "Документ Word"
+
+msgid "Excel çalışma sayfası"
+msgstr "Книга Excel"
+
+msgid "Sunum"
+msgstr "Презентация"
+
+msgid "ZIP arşivi"
+msgstr "Архив ZIP"
+
+msgid "7-Zip arşivi"
+msgstr "Архив 7-Zip"
+
+msgid "RAR arşivi"
+msgstr "Архив RAR"
+
+msgid "Debian paketi"
+msgstr "Пакет Debian"
+
+msgid "RPM paketi"
+msgstr "Пакет RPM"
+
+msgid "Metin dosyası"
+msgstr "Текстовый файл"
+
+msgid "Günlük dosyası"
+msgstr "Файл журнала"
+
+msgid "Kabuk betiği"
+msgstr "Сценарий оболочки"
+
+msgid "Rust kaynağı"
+msgstr "Исходный код Rust"
+
+msgid "Python betiği"
+msgstr "Сценарий Python"
+
+msgid "HTML belgesi"
+msgstr "Документ HTML"
+
+msgid "CSS dosyası"
+msgstr "Файл CSS"
+
+msgid "JSON verisi"
+msgstr "Данные JSON"
+
+msgid "XML belgesi"
+msgstr "Документ XML"
+
+msgid "Yapılandırma dosyası"
+msgstr "Файл настроек"
+
+msgid "Dosya Yöneticisi"
+msgstr "Файловый менеджер"
+
+msgid "Modern, dokunmatik dostu, korumalı dosya yöneticisi"
+msgstr "Современный защищённый файловый менеджер для сенсорных экранов"
+
+msgid "Bağlantı bekleniyor…"
+msgstr "Ожидание подключения…"
+
+msgid "Öğretmen Ekranı"
+msgstr "Экран учителя"
+
+msgid "Öğretmen ekranı bekleniyor…"
+msgstr "Ожидание экрана учителя…"
+
+msgid "Öğretmeniniz dosya istiyor."
+msgstr "Учитель просит файлы."
+
+msgid "{} bayt"
+msgstr "{} байт"
+
+msgid "✓  {} öğretmene gönderildi"
+msgstr "✓  {} отправлен учителю"
+
+msgid "bilinmeyen hata"
+msgstr "неизвестная ошибка"
+
+msgid "✗  {}: klasör gönderilemez, içindeki dosyaları seçin"
+msgstr "✗  {}: папку отправить нельзя, выберите файлы в ней"
+
+msgid "✗  {}: dosya bulunamadı"
+msgstr "✗  {}: файл не найден"
+
+msgid "⏳  {} ({}) gönderiliyor…"
+msgstr "⏳  отправка {} ({})…"
+
+msgid "Panoda dosya yok: dosya yöneticisinde dosyayı seçip Ctrl+C ile kopyalayın, sonra burada Ctrl+V'ye basın"
+msgstr "В буфере нет файла: выберите файл в файловом менеджере, скопируйте через Ctrl+C и нажмите здесь Ctrl+V"
+
+msgid "Gönderilecek dosyaları seçin"
+msgstr "Выбрать файлы для отправки"
+
+msgid "Öğretmene Dosya Gönder"
+msgstr "Отправить файлы учителю"
+
+msgid "📂  Dosyaları buraya sürükleyip bırakın"
+msgstr "📂  Перетащите файлы сюда"
+
+msgid "ya da dosya yöneticisinde kopyalayıp (Ctrl+C) burada yapıştırın (Ctrl+V)"
+msgstr "или скопируйте их в файловом менеджере (Ctrl+C) и вставьте здесь (Ctrl+V)"
+
+msgid "Dosya Seç…"
+msgstr "Выбрать файл…"
+
+msgid "Gönderilenler"
+msgstr "Отправленные файлы"
+
+msgid "Ekran öğretmen tarafından kilitlendi"
+msgstr "Экран заблокирован учителем"
+
+msgid "Lütfen öğretmeninizi dinleyin."
+msgstr "Пожалуйста, слушайте учителя."
+
+msgid "Öğretmen Mesajı"
+msgstr "Сообщение учителя"
+
+msgid "Öğretmenden dosya geldi: {}\nKonum: {}"
+msgstr "Файл от учителя: {}\nРасположение: {}"
+
+msgid "Öğretmenden dosya geldi"
+msgstr "Файл от учителя"
+
+msgid "Öğretmene gönderilecek dosyaları seçin"
+msgstr "Выберите файлы для отправки учителю"
+
+msgid "Öğretmen sunucusu bulunamadı"
+msgstr "Сервер учителя не найден"
+
+msgid "{}: dosya bulunamadı"
+msgstr "{}: файл не найден"
+
+msgid "{}: dosya çok büyük (en çok {} MB)"
+msgstr "{}: файл слишком большой (не более {} МБ)"
+
+msgid "{}: okunamadı: {}"
+msgstr "{}: не удалось прочитать: {}"
+
+msgid "{}: gönderilemedi: {}"
+msgstr "{}: не удалось отправить: {}"
+
+msgid "bulunamadı"
+msgstr "не найдено"
+
+msgid "yapılandırma"
+msgstr "настройки"
+
+msgid "otomatik keşif"
+msgstr "автоматический поиск"
+
+msgid "Kimlik"
+msgstr "Идентификатор"
+
+msgid "Bilgisayar"
+msgstr "Компьютер"
+
+msgid "Sunucu"
+msgstr "Сервер"
+
+msgid "Bağlantı"
+msgstr "Соединение"
+
+msgid "erişilebilir"
+msgstr "доступен"
+
+msgid "ERİŞİLEMİYOR"
+msgstr "НЕДОСТУПЕН"
+
+msgid "Anahtar"
+msgstr "Ключ"
+
+msgid "yok"
+msgstr "нет"
+
+msgid "etkin"
+msgstr "действует"
+
+msgid "Ekran yakalama"
+msgstr "Захват экрана"
+
+msgid "Yardım istiyorum"
+msgstr "Прошу помощи"
+
+msgid "Yardım isteği öğretmene iletildi."
+msgstr "Просьба о помощи передана учителю."
+
+msgid "Sunucu hatası: HTTP {}"
+msgstr "Ошибка сервера: HTTP {}"
+
+msgid "Gönderilemedi: {}"
+msgstr "Не удалось отправить: {}"
+
+msgid "Öğretmenden Yardım İste"
+msgstr "Попросить учителя о помощи"
+
+msgid "Mesajınız (isteğe bağlı):"
+msgstr "Ваше сообщение (необязательно):"
+
+msgid "Yardım isteğiniz öğretmene iletildi."
+msgstr "Ваша просьба о помощи передана учителю."
+
+msgid "Yardım isteği gönderilemedi: {}"
+msgstr "Не удалось отправить просьбу о помощи: {}"
+
+msgid "Öğretmen Sunucusu"
+msgstr "Сервер учителя"
+
+msgid "Öğretmen bilgisayarının adresi (ör. 192.168.1.10:8080). Boş bırakılırsa ağda otomatik aranır."
+msgstr "Адрес компьютера учителя (напр. 192.168.1.10:8080). Если оставить пустым, поиск в сети выполняется автоматически."
+
+msgid "Öğretmen sunucusu (boş = otomatik)"
+msgstr "Сервер учителя (пусто = автоматически)"
+
+msgid "tüm bilgisayar"
+msgstr "весь компьютер"
+
+msgid "yalnızca bu kullanıcı"
+msgstr "только этот пользователь"
+
+msgid "Sunucu ayarı kaydedildi ({}): {}"
+msgstr "Настройка сервера сохранена ({}): {}"
+
+msgid "Parmak Kaldır"
+msgstr "Поднять руку"
+
+msgid "Sunucu Ayarla"
+msgstr "Настроить сервер"
+
+msgid "Takip Öğrenci İstemcisi"
+msgstr "Клиент ученика Takip"
+
+msgid "Laboratuvar Öğrenci Ajanı"
+msgstr "Агент ученика для компьютерного класса"
+
+msgid "Öğretmenden yardım isteyin veya laboratuvar bağlantı durumunu görün"
+msgstr "Попросите учителя о помощи или посмотрите состояние соединения"
+
+msgid "Parmak Kaldır (Öğretmenden Yardım İste)"
+msgstr "Поднять руку (попросить учителя о помощи)"
+
+msgid "Parmak kaldırın: isteğiniz öğretmenin Takip panelinde görünür"
+msgstr "Поднимите руку: просьба появится в панели Takip учителя"
+
+msgid "Seçim yoksa komutlar <strong>tüm çevrimiçi</strong> bilgisayarlara gider"
+msgstr "Если ничего не выбрано, команды идут на <strong>все подключённые</strong> компьютеры"
+
+msgid "Sunucuda ajan paketi bulunamadı. Öğretmen bilgisayarında <code>make deb</code> çalıştırın ya da takip-server paketini kurun."
+msgstr "На сервере нет пакета агента. Выполните <code>make deb</code> на компьютере учителя или установите пакет takip-server."
+
+msgid "Ajan zaten kuruluysa başka bir şey yapmaya gerek yok: öğrenciler bu sunucuyu yerel ağda kendiliğinden bulur. Öğrenci kendi bilgisayarında da uygulama menüsündeki <strong>Takip Öğrenci İstemcisi → Sunucu Ayarla</strong> ile adresi elle girebilir."
+msgstr "Если агент уже установлен, больше ничего делать не нужно: ученики сами находят этот сервер в локальной сети. Адрес можно ввести и на компьютере ученика через меню приложений <strong>Клиент ученика Takip → Настроить сервер</strong>."
+
+msgid "Anahtar etkinken yalnızca bu sunucu öğrencilere komut gönderebilir ve yalnızca anahtarlı öğrenciler bağlanabilir. Anahtar, o anda <strong>çevrimiçi</strong> olan bütün öğrencilere otomatik dağıtılır; çevrimdışı olanlara yukarıdaki kurulum komutuyla yeniden kurulum gerekir."
+msgstr "Когда ключ действует, только этот сервер может отправлять команды ученикам и подключаться могут только ученики с ключом. Ключ автоматически раздаётся всем ученикам, <strong>подключённым</strong> в этот момент; на отключённых нужна повторная установка командой выше."
+
+msgid "Lütfen dosyanızı öğretmene gönderin."
+msgstr "Пожалуйста, отправьте свой файл учителю."
+
+msgid "Seçili bilgisayarların tam çözünürlüklü ekran görüntüsünü al"
+msgstr "Снимок экрана выбранных компьютеров в полном разрешении"
+
+msgid "Tüm ekranınızı öğrencilerin ekranında tam ekran gösterir"
+msgstr "Показывает весь ваш экран на экранах учеников в полноэкранном режиме"
+
+msgid "Seçeceğiniz tek bir pencereyi öğrencilerin ekranında tam ekran gösterir"
+msgstr "Показывает одно выбранное окно на экранах учеников в полноэкранном режиме"
+
+msgid "Öğrenci kullanıcılar Xfce panelini, masaüstünü ve oturum ayarlarını değiştiremez (sudo grubu etkilenmez)"
+msgstr "Ученики не могут менять панель Xfce, рабочий стол и настройки сеанса (группа sudo не затрагивается)"
+
+msgid "Öğrencilerde dosya teslim penceresi açar; gelen dosyalar cihaz adına göre klasörlenir"
+msgstr "Открывает у учеников окно сдачи файлов; полученные файлы раскладываются по папкам с именем устройства"
+
+msgid "Öğrenci kurulumu, güvenlik duvarı ve güvenlik anahtarı"
+msgstr "Установка у учеников, брандмауэр и ключ безопасности"
+
+msgid "Kullanma kılavuzu"
+msgstr "Руководство"
+
+msgid "Bilgisayar veya öğrenci ara..."
+msgstr "Поиск компьютера или ученика..."
+
+msgid "Sınav süreniz 10 dakika içinde sona erecektir."
+msgstr "Время экзамена закончится через 10 минут."
+
+msgid "ls -la ~/Masaüstü"
+msgstr "ls -la ~/Desktop"
+
+msgid "~/Masaüstü"
+msgstr "~/Desktop"
+
+msgid "Tarayıcı tam ekranından Esc'yi basılı tutarak da çıkabilirsiniz"
+msgstr "Выйти из полноэкранного режима браузера можно и удерживая Esc"
+
+msgid "Takip Master — Sınıf Yönetimi"
+msgstr "Takip Master — Управление классом"
+
+msgid "Anlık Görüntü"
+msgstr "Снимок"
+
+msgid "Canlı İzle"
+msgstr "Смотреть вживую"
+
+msgid "Uzaktan Kontrol"
+msgstr "Удалённое управление"
+
+msgid "Ekran Sunumu"
+msgstr "Показ экрана"
+
+msgid "Pencere Sunumu"
+msgstr "Показ окна"
+
+msgid "Ekranı Kilitle"
+msgstr "Заблокировать экран"
+
+msgid "Kilidi Aç"
+msgstr "Разблокировать"
+
+msgid "İnterneti Kes"
+msgstr "Отключить интернет"
+
+msgid "İnterneti Aç"
+msgstr "Включить интернет"
+
+msgid "Öğrenciyi Kısıtla"
+msgstr "Ограничить ученика"
+
+msgid "Kısıtlamayı Kaldır"
+msgstr "Снять ограничение"
+
+msgid "Mesaj Gönder"
+msgstr "Отправить сообщение"
+
+msgid "Komut Çalıştır"
+msgstr "Выполнить команду"
+
+msgid "Site Aç"
+msgstr "Открыть сайт"
+
+msgid "Dosya Gönder"
+msgstr "Отправить файл"
+
+msgid "Dosya Al"
+msgstr "Собрать файлы"
+
+msgid "Oturumu Kapat"
+msgstr "Завершить сеанс"
+
+msgid "Kılavuz"
+msgstr "Руководство"
+
+msgid "Bilgisayarlar"
+msgstr "Компьютеры"
+
+msgid "Tümünü Seç"
+msgstr "Выбрать все"
+
+msgid "Seçimi Temizle"
+msgstr "Снять выбор"
+
+msgid "Komut Sonuçları"
+msgstr "Результаты команд"
+
+msgid "İşlem Günlüğü"
+msgstr "Журнал операций"
+
+msgid "[Takip Master] Panel hazır."
+msgstr "[Takip Master] Панель готова."
+
+msgid "0 Çevrimiçi | 0 Seçili"
+msgstr "0 подключено | 0 выбрано"
+
+msgid "Sunucu: …"
+msgstr "Сервер: …"
+
+msgid "Ekran Boyutu:"
+msgstr "Размер экрана:"
+
+msgid "Anlık Görüntü Al"
+msgstr "Сделать снимок"
+
+msgid "Mesaj Gönder…"
+msgstr "Отправить сообщение…"
+
+msgid "Komut Çalıştır…"
+msgstr "Выполнить команду…"
+
+msgid "Site Aç…"
+msgstr "Открыть сайт…"
+
+msgid "Dosya Gönder…"
+msgstr "Отправить файл…"
+
+msgid "Dosya Al…"
+msgstr "Собрать файлы…"
+
+msgid "Parmak Kaldırmayı Temizle"
+msgstr "Опустить руку"
+
+msgid "Bilgisayarı Kapat"
+msgstr "Выключить компьютер"
+
+msgid "Listeden Kaldır (çevrimdışı)"
+msgstr "Убрать из списка (отключён)"
+
+msgid "Öğrencilere Mesaj Gönder"
+msgstr "Отправить сообщение ученикам"
+
+msgid "Başlık"
+msgstr "Заголовок"
+
+msgid "Mesaj (öğrenci ekranında pencere olarak gösterilir; Ctrl+Enter ile gönder)"
+msgstr "Сообщение (показывается в окне на экране ученика; отправка — Ctrl+Enter)"
+
+msgid "Komut / Betik Çalıştır"
+msgstr "Выполнить команду / сценарий"
+
+msgid "Hazır komutlar"
+msgstr "Готовые команды"
+
+msgid "— seçin —"
+msgstr "— выберите —"
+
+msgid "Sistem durumu (uptime, bellek, disk)"
+msgstr "Состояние системы (uptime, память, диск)"
+
+msgid "En çok işlemci kullanan süreçler"
+msgstr "Процессы с наибольшей нагрузкой на процессор"
+
+msgid "Tarayıcıları kapat"
+msgstr "Закрыть браузеры"
+
+msgid "Web sitesi aç (örnek)"
+msgstr "Открыть сайт (пример)"
+
+msgid "IP adresleri"
+msgstr "IP-адреса"
+
+msgid "Sistemi güncelle (root)"
+msgstr "Обновить систему (root)"
+
+msgid "Bash komutu"
+msgstr "Команда Bash"
+
+msgid "root olarak çalıştır (sistem ajanı gerekir)"
+msgstr "выполнить от имени root (нужен системный агент)"
+
+msgid "Zaman aşımı"
+msgstr "Время ожидания"
+
+msgid "Çalıştır"
+msgstr "Выполнить"
+
+msgid "Öğrencilerde Web Sitesi Aç"
+msgstr "Открыть сайт у учеников"
+
+msgid "Öğrencilerden Dosya Al"
+msgstr "Собрать файлы у учеников"
+
+msgid "Öğrencinin penceresinde görünecek mesaj"
+msgstr "Сообщение в окне ученика"
+
+msgid "Öğrencilerde Pencereyi Aç"
+msgstr "Открыть окно у учеников"
+
+msgid "Pencereyi Kapat"
+msgstr "Закрыть окно"
+
+msgid "Toplanan dosyalar"
+msgstr "Собранные файлы"
+
+msgid "Öğrencideki hedef klasör (boş = Masaüstü)"
+msgstr "Папка у ученика (пусто = Рабочий стол)"
+
+msgid "Kurulum ve Bağlantı"
+msgstr "Установка и соединение"
+
+msgid "1. Ağ / Güvenlik Duvarı"
+msgstr "1. Сеть / брандмауэр"
+
+msgid "Kontrol ediliyor…"
+msgstr "Проверка…"
+
+msgid "Güvenlik Duvarını Düzelt"
+msgstr "Исправить брандмауэр"
+
+msgid "Yeniden Test Et"
+msgstr "Проверить снова"
+
+msgid "2. Öğrenci bilgisayarlarına kurulum"
+msgstr "2. Установка на компьютеры учеников"
+
+msgid "Her öğrenci bilgisayarında bir kez, terminalde çalıştırın. Ajan paketi bu bilgisayardan indirilir, sunucu adresi ve güvenlik anahtarı otomatik ayarlanır:"
+msgstr "Выполните один раз в терминале каждого компьютера ученика. Пакет агента загружается с этого компьютера, адрес сервера и ключ безопасности настраиваются автоматически:"
+
+msgid "3. Güvenlik anahtarı"
+msgstr "3. Ключ безопасности"
+
+msgid "Anahtar Oluştur ve Dağıt"
+msgstr "Создать и раздать ключ"
+
+msgid "Anahtarı Kapat"
+msgstr "Отключить ключ"
+
+msgid "Henüz sonuç yok."
+msgstr "Результатов пока нет."
+
+msgid "Görüntüleyici"
+msgstr "Просмотр"
+
+msgid "Metin Yaz…"
+msgstr "Ввести текст…"
+
+msgid "Mesaj…"
+msgstr "Сообщение…"
+
+msgid "Tam Ekran"
+msgstr "Полный экран"
+
+msgid "İndir"
+msgstr "Скачать"
+
+msgid "Görüntü bekleniyor…"
+msgstr "Ожидание изображения…"
+
+msgid "Anlık Görüntüler"
+msgstr "Снимки"
+
+msgid "{} Çevrimiçi | {} Seçili"
+msgstr "{} подключено | {} выбрано"
+
+msgid "<strong>{}</strong> bilgisayar seçili — komutlar yalnızca bunlara gider"
+msgstr "Выбрано компьютеров: <strong>{}</strong> — команды идут только им"
+
+msgid "Seçim yok — komutlar <strong>tüm çevrimiçi ({})</strong> bilgisayarlara gider"
+msgstr "Ничего не выбрано — команды идут на <strong>все подключённые ({})</strong> компьютеры"
+
+msgid "Bağlı öğrenci bilgisayarı yok"
+msgstr "Нет подключённых компьютеров учеников"
+
+msgid "Öğrenci bilgisayarlarında <strong>takip-agent</strong> çalıştığında burada otomatik belirir. Ajanlar sunucuyu yerel ağda kendiliğinden bulur (UDP {})."
+msgstr "Когда на компьютерах учеников работает <strong>takip-agent</strong>, они появляются здесь автоматически. Агенты сами находят сервер в локальной сети (UDP {})."
+
+msgid "Bu sunucunun adres(ler)i:"
+msgstr "Адреса этого сервера:"
+
+msgid "Kurulum ve Bağlantı Ayarlarını Aç"
+msgstr "Открыть настройки установки и соединения"
+
+msgid "Sistem ajanı (root)"
+msgstr "Системный агент (root)"
+
+msgid "çalışıyor"
+msgstr "работает"
+
+msgid "Son hata"
+msgstr "Последняя ошибка"
+
+msgid "YARDIM"
+msgstr "ПОМОЩЬ"
+
+msgid "KİLİTLİ"
+msgstr "ЗАБЛОКИРОВАН"
+
+msgid "AĞ KESİK"
+msgstr "СЕТЬ ОТКЛЮЧЕНА"
+
+msgid "Öğrenci kısıtlaması açık (Xfce kiosk)"
+msgstr "Ограничение ученика включено (киоск Xfce)"
+
+msgid "KISITLI"
+msgstr "ОГРАНИЧЕН"
+
+msgid "Ajan sürümü {}, sunucu {}. Güncellemek için Kurulum penceresindeki komutu bu bilgisayarda çalıştırın."
+msgstr "Версия агента {}, сервера {}. Для обновления выполните на этом компьютере команду из окна «Установка»."
+
+msgid "Önizleme bekleniyor…"
+msgstr "Ожидание просмотра…"
+
+msgid "Ekran yakalama aracı yok"
+msgstr "Нет средства захвата экрана"
+
+msgid "Kullanıcı oturumu açık değil"
+msgstr "Сеанс пользователя не открыт"
+
+msgid "Çevrimdışı"
+msgstr "Отключён"
+
+msgid "Çevrimiçi bilgisayar yok"
+msgstr "Нет подключённых компьютеров"
+
+msgid "Komut kuyruğa alındı: {} ({} hedef)"
+msgstr "Команда в очереди: {} (целей: {})"
+
+msgid "Sistem ajanı (root) çalışmayan {} bilgisayar atlandı"
+msgstr "Пропущено компьютеров без работающего системного агента (root): {}"
+
+msgid "Hata: {}"
+msgstr "Ошибка: {}"
+
+msgid "{} bilgisayarın oturumu kapatılacak. Emin misiniz?"
+msgstr "Будет завершён сеанс на компьютерах: {}. Вы уверены?"
+
+msgid "{} bilgisayar yeniden başlatılacak. Emin misiniz?"
+msgstr "Будет перезагружено компьютеров: {}. Вы уверены?"
+
+msgid "{} bilgisayar kapatılacak. Emin misiniz?"
+msgstr "Будет выключено компьютеров: {}. Вы уверены?"
+
+msgid "{} seçili bilgisayar"
+msgstr "выбрано компьютеров: {}"
+
+msgid "tüm çevrimiçi bilgisayarlar"
+msgstr "все подключённые компьютеры"
+
+msgid "Mesaj Gönder → {}"
+msgstr "Отправить сообщение → {}"
+
+msgid "Mesaj metnini alttaki kutuya yazın"
+msgstr "Введите текст сообщения в поле ниже"
+
+msgid "Mesaj gönderilemedi: seçili bilgisayarlarda açık kullanıcı oturumu yok"
+msgstr "Сообщение не отправлено: на выбранных компьютерах нет открытого сеанса"
+
+msgid "Mesaj gönderildi ({} bilgisayar)"
+msgstr "Сообщение отправлено (компьютеров: {})"
+
+msgid "Adres http:// veya https:// ile başlamalı"
+msgstr "Адрес должен начинаться с http:// или https://"
+
+msgid "Öğrencilerden Dosya Al → {}"
+msgstr "Собрать файлы у учеников → {}"
+
+msgid "Dosya teslim penceresi açılıyor ({} bilgisayar)"
+msgstr "Открывается окно сдачи (компьютеров: {})"
+
+msgid "Dosya teslim pencereleri kapatılıyor"
+msgstr "Окна сдачи закрываются"
+
+msgid "Sunucudaki klasör: {} (her cihaz için ayrı alt klasör)"
+msgstr "Папка на сервере: {} (отдельная вложенная папка для каждого устройства)"
+
+msgid "Henüz dosya gelmedi."
+msgstr "Файлов пока нет."
+
+msgid "{} dosya"
+msgstr "Файлов: {}"
+
+msgid "Liste alınamadı: {}"
+msgstr "Не удалось получить список: {}"
+
+msgid "{} silinsin mi?"
+msgstr "Удалить {}?"
+
+msgid "Dosya seçin"
+msgstr "Выберите файл"
+
+msgid "Yükleniyor: {} ({} MB)…"
+msgstr "Передача: {} ({} МБ)…"
+
+msgid "yükleme başarısız"
+msgstr "сбой передачи"
+
+msgid "Bekleniyor…"
+msgstr "Ожидание…"
+
+msgid "{}: ekran görüntüsü alındı"
+msgstr "{}: снимок экрана сделан"
+
+msgid "Önce bir bilgisayar seçin"
+msgstr "Сначала выберите компьютер"
+
+msgid "Uzaktan kontrol için öğrenci bilgisayarında sistem ajanı (takip-system-agent) çalışmalı; salt izleme açılıyor"
+msgstr "Для удалённого управления на компьютере ученика должен работать системный агент (takip-system-agent); открывается только просмотр"
+
+msgid "Canlı İzleme"
+msgstr "Просмотр вживую"
+
+msgid "Fare: taşıma, sol/sağ/orta tık, sürükleme ve tekerlek öğrenciye gider. Klavye: bu pencere açıkken basılan tuşlar (Ctrl/Alt kısayolları dahil) öğrencide yazılır."
+msgstr "Мышь: перемещение, левый/правый/средний щелчок, перетаскивание и колесо передаются ученику. Клавиатура: клавиши, нажатые при открытом окне (включая сочетания Ctrl/Alt), вводятся у ученика."
+
+msgid "Görüntü yaklaşık saniyede 2 kare yenilenir."
+msgstr "Изображение обновляется примерно 2 раза в секунду."
+
+msgid "Sunucuya ulaşılamıyor — yeniden bağlanılıyor…"
+msgstr "Сервер недоступен — повторное подключение…"
+
+msgid "Öğrenciden görüntü gelmiyor ({} sn) — bağlantı bekleniyor…"
+msgstr "Нет изображения от ученика ({} с) — ожидание соединения…"
+
+msgid "Pencere"
+msgstr "Окно"
+
+msgid "Öğrenci bilgisayarına yazılacak metin:"
+msgstr "Текст для компьютера ученика:"
+
+msgid "Tarayıcı ekran paylaşımını desteklemiyor (paneli http://127.0.0.1:8080 adresinden açın)"
+msgstr "Браузер не поддерживает показ экрана (откройте панель по адресу http://127.0.0.1:8080)"
+
+msgid "Ekran paylaşımı iptal edildi: {}"
+msgstr "Показ экрана отменён: {}"
+
+msgid "Ekran yayını başladı"
+msgstr "Трансляция экрана начата"
+
+msgid "Ekran yayını durduruldu"
+msgstr "Трансляция экрана остановлена"
+
+msgid "İpucu: bu komut yönetici yetkisi istiyor. <strong>root olarak çalıştır</strong> kutusunu işaretleyip yeniden deneyin."
+msgstr "Подсказка: команде нужны права администратора. Отметьте <strong>выполнить от имени root</strong> и повторите."
+
+msgid "{}: uzaktan kontrol → {}"
+msgstr "{}: удалённое управление → {}"
+
+msgid "hata"
+msgstr "ошибка"
+
+msgid "HATA"
+msgstr "ОШИБКА"
+
+msgid "{}: dosya teslim edildi ({})"
+msgstr "{}: файл сдан ({})"
+
+msgid "Dosya geldi: {}/{}"
+msgstr "Получен файл: {}/{}"
+
+msgid "Yardım istiyor"
+msgstr "Просит помощи"
+
+msgid "Bağlandı: {} ({})"
+msgstr "Подключён: {} ({})"
+
+msgid "Sunucuya ulaşılamıyor!"
+msgstr "Сервер недоступен!"
+
+msgid "Sunucu: {}"
+msgstr "Сервер: {}"
+
+msgid "anahtar etkin"
+msgstr "ключ действует"
+
+msgid "ağ engelli"
+msgstr "сеть заблокирована"
+
+msgid "Hazır"
+msgstr "Готово"
+
+msgid "Sorun var"
+msgstr "Есть проблема"
+
+msgid "Bu bilgisayarın yerel ağ adresi bulunamadı."
+msgstr "Не найден адрес этого компьютера в локальной сети."
+
+msgid "Güvenlik anahtarı etkin."
+msgstr "Ключ безопасности действует."
+
+msgid "Anahtar yok: ağdaki herhangi bir bilgisayar öğretmen sunucusu gibi davranabilir."
+msgstr "Ключа нет: любой компьютер в сети может выдать себя за сервер учителя."
+
+msgid "Anahtarı Yenile ve Dağıt"
+msgstr "Обновить и раздать ключ"
+
+msgid "Kopyalandı ✓"
+msgstr "Скопировано ✓"
+
+msgid "Yönetici parolası bekleniyor…"
+msgstr "Ожидание пароля администратора…"
+
+msgid "Güvenlik duvarı: {}"
+msgstr "Брандмауэр: {}"
+
+msgid "Yeni güvenlik anahtarı oluşturulup {} çevrimiçi bilgisayara dağıtılacak. Şu an çevrimdışı olan bilgisayarlar bağlanamayacak ve yeniden kurulum komutu gerekecek. Devam edilsin mi?"
+msgstr "Будет создан новый ключ безопасности и роздан подключённым компьютерам ({}). Отключённые сейчас компьютеры не смогут подключиться, и им снова потребуется команда установки. Продолжить?"
+
+msgid "Güvenlik anahtarı kapatılacak ({} çevrimiçi bilgisayardan da kaldırılacak). Devam edilsin mi?"
+msgstr "Ключ безопасности будет отключён (и удалён с подключённых компьютеров: {}). Продолжить?"
+
+msgid "Anahtar {} bilgisayara gönderildi; birkaç saniye içinde etkinleşecek."
+msgstr "Ключ отправлен компьютерам ({}); он начнёт действовать через несколько секунд."
+
+msgid "Öğretmen ekranı"
+msgstr "Экран учителя"
+
+msgid "Öğretmen ekran yayını sona erdi."
+msgstr "Трансляция экрана учителя завершена."
+
+msgid "Takip öğretmen paneline yalnızca sunucunun çalıştığı bilgisayardan erişilebilir.\nUzaktan erişim için sunucuyu TAKIP_DASHBOARD_REMOTE=1 ile başlatın.\n"
+msgstr "Панель Takip доступна только с компьютера, на котором работает сервер.\nДля удалённого доступа запустите сервер с TAKIP_DASHBOARD_REMOTE=1.\n"
+
+msgid "Ağ bağlantısı hazır: öğrenciler bu bilgisayarı bulabilir."
+msgstr "Сеть готова: ученики могут найти этот компьютер."
+
+msgid "Bu bilgisayar bir yerel ağa bağlı görünmüyor."
+msgstr "Похоже, этот компьютер не подключён к локальной сети."
+
+msgid "{} güvenlik duvarı öğrencilerden gelen bağlantıları engelliyor (tcp/{} ve udp/{}). Paneldeki \"Güvenlik Duvarını Düzelt\" düğmesini kullanın."
+msgstr "Брандмауэр {} блокирует подключения учеников (tcp/{} и udp/{}). Нажмите в панели кнопку \"Исправить брандмауэр\"."
+
+msgid "Keşif paketi alınamadı; bir güvenlik duvarı udp/{} portunu engelliyor olabilir."
+msgstr "Пакет поиска не получен; возможно, брандмауэр блокирует порт udp/{}."
+
+msgid "Sunucu arka plan servisi olarak çalışıyor; yönetici parolası istenemiyor. Terminalde çalıştırın: sudo ufw allow {}/tcp && sudo ufw allow {}/udp"
+msgstr "Сервер работает как фоновая служба; запросить пароль администратора нельзя. Выполните в терминале: sudo ufw allow {}/tcp && sudo ufw allow {}/udp"
+
+msgid "Güvenlik duvarı kuralları eklendi."
+msgstr "Правила брандмауэра добавлены."
+
+msgid "{} çalıştırılamadı: {}"
+msgstr "Не удалось выполнить {}: {}"
+
+msgid "{} klasör değil"
+msgstr "{} — не папка"
+
+msgid "klasör oluşturulamadı: {}"
+msgstr "не удалось создать папку: {}"
+
+msgid "Keşif: {} yanıt verdi ama anahtar uyuşmuyor, yok sayılıyor"
+msgstr "Поиск: {} ответил, но ключ не совпадает; пропущен"
+
+msgid "{} gönderilemedi: {}"
+msgstr "Не удалось отправить {}: {}"
+
+msgid "Sunum görüntüleyicisi kapatılmış; yeniden açıldı"
+msgstr "Окно показа было закрыто; открыто снова"
+
+msgid "{}\n…(çıktı kısaltıldı)"
+msgstr "{}\n…(вывод сокращён)"
+
+msgid "Ekran yakalama yöntemi: {}"
+msgstr "Способ захвата экрана: {}"
+
+msgid "UYARI: Çalışan bir ekran yakalama yöntemi bulunamadı (Wayland'de grim / spectacle / gnome-screenshot; X11'de ffmpeg / imagemagick gerekir)"
+msgstr "ВНИМАНИЕ: нет работающего способа захвата экрана (Wayland: grim / spectacle / gnome-screenshot; X11: ffmpeg / imagemagick)"
+
+msgid "Öğretmen sunucusu yerel ağda aranıyor (udp/{})..."
+msgstr "Поиск сервера учителя в локальной сети (udp/{})..."
+
+msgid "UDP keşif yanıtsız; yerel alt ağ tcp/{} taranıyor..."
+msgstr "Нет ответа по UDP; просмотр локальной подсети на tcp/{}..."
+
+msgid "Öğretmen sunucusu bulundu: {}"
+msgstr "Сервер учителя найден: {}"
+
+msgid "Sunucu bulunamadı; 5 sn sonra tekrar denenecek. (Elle ayar: /etc/takip/agent.conf içine SERVER=ip:8080)"
+msgstr "Сервер не найден; повтор через 5 с. (Вручную: SERVER=ip:8080 в /etc/takip/agent.conf)"
+
+msgid "UYARI: {} sunucu kimliği doğrulanamadı (anahtar uyuşmuyor); bağlantı reddedildi"
+msgstr "ВНИМАНИЕ: подлинность сервера {} не подтверждена (ключ не совпадает); соединение отклонено"
+
+msgid "Sunucuya bağlandı: {} (kimlik: {}, rol: {})"
+msgstr "Подключено к серверу: {} (идентификатор: {}, роль: {})"
+
+msgid "Geçersiz sunucu yanıtı: {}"
+msgstr "Недопустимый ответ сервера: {}"
+
+msgid "Sunucu {} beklenmeyen yanıt verdi: HTTP {} {}"
+msgstr "Неожиданный ответ сервера {}: HTTP {} {}"
+
+msgid "Anahtar uyuşmuyor: /etc/takip/key dosyası öğretmen ve öğrencide aynı olmalı"
+msgstr "Ключ не совпадает: файл /etc/takip/key должен быть одинаков у учителя и ученика"
+
+msgid "Sunucuya ulaşılamıyor ({}): {}"
+msgstr "Сервер недоступен ({}): {}"
+
+msgid "Komut alındı: {} ({})"
+msgstr "Получена команда: {} ({})"
+
+msgid "mesaj gösterildi"
+msgstr "сообщение показано"
+
+msgid "mesaj gösterilemedi (zenity/notify-send yok)"
+msgstr "не удалось показать сообщение (нет zenity/notify-send)"
+
+msgid "zaman aşımı ({} sn)"
+msgstr "время ожидания истекло ({} с)"
+
+msgid "bash başlatılamadı"
+msgstr "не удалось запустить bash"
+
+msgid "ekran görüntüsü alındı"
+msgstr "снимок экрана сделан"
+
+msgid "ekran görüntüsü alınamadı (yakalama aracı yok veya Wayland izni verilmedi)"
+msgstr "не удалось сделать снимок (нет средства захвата или разрешения Wayland)"
+
+msgid "adres açıldı"
+msgstr "адрес открыт"
+
+msgid "geçersiz adres veya xdg-open yok"
+msgstr "недопустимый адрес или нет xdg-open"
+
+msgid "{} başlatılıyor"
+msgstr "запускается {}"
+
+msgid "güvenlik anahtarı kaydedildi"
+msgstr "ключ безопасности сохранён"
+
+msgid "güvenlik anahtarı kaldırıldı"
+msgstr "ключ безопасности удалён"
+
+msgid "anahtar dosyası yazılamadı: {}"
+msgstr "не удалось записать файл ключа: {}"
+
+msgid "kilit kaldırıldı"
+msgstr "блокировка снята"
+
+msgid "oturum kilidi açıldı"
+msgstr "сеанс разблокирован"
+
+msgid "kilit zaten açık"
+msgstr "уже разблокирован"
+
+msgid "ekran kilitlendi (kilit katmanı)"
+msgstr "экран заблокирован (слой блокировки)"
+
+msgid "kilitleme başarısız (python3-gi ya da ekran koruyucu yok)"
+msgstr "не удалось заблокировать (нет python3-gi или заставки)"
+
+msgid "geçersiz dosya kimliği"
+msgstr "недопустимый идентификатор файла"
+
+msgid "indirme hatası HTTP {}"
+msgstr "ошибка загрузки HTTP {}"
+
+msgid "indirme hatası: {}"
+msgstr "ошибка загрузки: {}"
+
+msgid "yazılamadı: {}"
+msgstr "не удалось записать: {}"
+
+msgid "dosya teslim penceresi kapatıldı"
+msgstr "окно сдачи закрыто"
+
+msgid "dosya teslim penceresi açıldı"
+msgstr "окно сдачи открыто"
+
+msgid "dosya seçme penceresi açıldı (zenity)"
+msgstr "окно выбора файлов открыто (zenity)"
+
+msgid "pencere açılamadı (python3-gi veya zenity gerekli)"
+msgstr "не удалось открыть окно (нужен python3-gi или zenity)"
+
+msgid "yayın görüntüleyici kapatıldı"
+msgstr "просмотр трансляции закрыт"
+
+msgid "yayın açıldı (yerel görüntüleyici, tam ekran)"
+msgstr "трансляция открыта (локальный просмотр, полный экран)"
+
+msgid "yayın açıldı ({})"
+msgstr "трансляция открыта ({})"
+
+msgid "yayın varsayılan tarayıcıda açıldı"
+msgstr "трансляция открыта в браузере по умолчанию"
+
+msgid "tarayıcı bulunamadı"
+msgstr "браузер не найден"
+
+msgid "girdi gönderilemedi: {}"
+msgstr "не удалось передать ввод: {}"
+
+msgid "bilinmeyen tuş: {}"
+msgstr "неизвестная клавиша: {}"
+
+msgid "'{}' karakteri öğrencinin klavye düzeninde ({}) yok"
+msgstr "символа '{}' нет в раскладке ученика ({})"
+
+msgid "öğrencinin klavye düzeninde ({}) olmayan karakterler atlandı: {}"
+msgstr "пропущены символы, которых нет в раскладке ученика ({}): {}"
+
+msgid "uzaktan kontrol için öğrenci bilgisayarında takip-system-agent servisi (uinput) çalışmalı; X11'de xdotool da olur"
+msgstr "для удалённого управления на компьютере ученика должна работать служба takip-system-agent (uinput); в X11 подойдёт и xdotool"
+
+msgid "internet erişimi açıldı"
+msgstr "доступ в интернет открыт"
+
+msgid "internet erişimi kesildi (nftables)"
+msgstr "доступ в интернет отключён (nftables)"
+
+msgid "nftables hatası: {}"
+msgstr "ошибка nftables: {}"
+
+msgid "root yetkisi gerekiyor: öğrenci bilgisayarında takip-system-agent servisi çalışmalı"
+msgstr "нужны права root: на компьютере ученика должна работать служба takip-system-agent"
+
+msgid "internet erişimi açıldı (iptables)"
+msgstr "доступ в интернет открыт (iptables)"
+
+msgid "root yetkisi gerekiyor: takip-system-agent servisi çalışmalı"
+msgstr "нужны права root: должна работать служба takip-system-agent"
+
+msgid "internet erişimi kesildi (iptables)"
+msgstr "доступ в интернет отключён (iptables)"
+
+msgid "nftables / iptables bulunamadı"
+msgstr "nftables / iptables не найдены"
+
+msgid "eski kiosk dosyası yedeklenemedi: {}"
+msgstr "не удалось сохранить копию старого файла киоска: {}"
+
+msgid "{} (takip-agent yazdı; panelden kaldırılır)\n{}"
+msgstr "{} (записано takip-agent; удаляется из панели)\n{}"
+
+msgid "{} yazılamadı: {}"
+msgstr "не удалось записать {}: {}"
+
+msgid "öğrenci kısıtlaması açıldı (Xfce kiosk){}; masaüstü menüsü bir sonraki girişte kısıtlanır"
+msgstr "ограничение ученика включено (киоск Xfce){}; меню рабочего стола ограничивается со следующего входа"
+
+msgid "öğrenci kısıtlaması kaldırıldı{}"
+msgstr "ограничение ученика снято{}"
+
+msgid "yeniden başlatma başarısız"
+msgstr "не удалось перезагрузить"
+
+msgid "kapatma başarısız"
+msgstr "не удалось выключить"
+
+msgid "oturum kapatılamadı"
+msgstr "не удалось завершить сеанс"
+
+msgid "bilinmeyen güç işlemi: {}"
+msgstr "неизвестное действие питания: {}"
+
+msgid "Başka bir takip-agent ({}) çalışıyor, bitmesi bekleniyor"
+msgstr "Работает другой takip-agent ({}), ожидание его завершения"
+
+msgid "Grafik oturum bulundu: WAYLAND_DISPLAY={} DISPLAY={} masaüstü={}"
+msgstr "Найден графический сеанс: WAYLAND_DISPLAY={} DISPLAY={} рабочий стол={}"
+
+msgid "Grafik oturum sona erdi, çıkılıyor"
+msgstr "Графический сеанс завершён, выход"
+
+msgid "Başlatıldı {} — kimlik: {}, rol: {}, sunucu: {}{}"
+msgstr "Запущен {} — идентификатор: {}, роль: {}, сервер: {}{}"
+
+msgid "Takip Öğretmen Paneli"
+msgstr "Панель учителя Takip"
+
+msgid "Laboratuvar Yönetim Sistemi"
+msgstr "Система управления компьютерным классом"
+
+msgid "Wayland Linux laboratuvar bilgisayarlarını izleyin ve yönetin"
+msgstr "Наблюдение и управление компьютерами класса с Linux и Wayland"
+
+msgid "Tüm Öğrenci Ekranlarını Kilitle"
+msgstr "Заблокировать все экраны учеников"
+
+msgid "Sınıf İnternetini Kes (nftables)"
+msgstr "Отключить интернет в классе (nftables)"
+
+msgid "Tüm Kısıtlamaları Kaldır"
+msgstr "Снять все ограничения"
+
+msgid "{} ekranı"
+msgstr "экран {}"
+
+msgid "Oturum sona erdi"
+msgstr "Сеанс истёк"
+
+msgid "Hata {}"
+msgstr "Ошибка {}"
+
+msgid "hiç"
+msgstr "никогда"
+
+msgid "{} sn önce"
+msgstr "{} с назад"
+
+msgid "{} dk önce"
+msgstr "{} мин назад"
+
+msgid "{} sa önce"
+msgstr "{} ч назад"
+
+msgid "Yeni parolalar aynı değil."
+msgstr "Новые пароли не совпадают."
+
+msgid "Görüntü yok"
+msgstr "Нет изображения"
+
+msgid "Makine filodan çıkarılmış"
+msgstr "Машина удалена из парка"
+
+msgid "Makine çevrimdışı"
+msgstr "Машина не в сети"
+
+msgid "Ajan bu özelliği desteklemiyor (uzakyonetim-ajan 0.1.0-14 ve sonrası gerekir)"
+msgstr "Агент не поддерживает эту функцию (нужен uzakyonetim-ajan 0.1.0-14 или новее)"
+
+msgid "Makinenin yerel politikası ad değiştirmeyi kapatıyor"
+msgstr "Локальная политика машины запрещает менять имя"
+
+msgid "Bilgisayarın adını (hostname) değiştir"
+msgstr "Изменить имя компьютера (hostname)"
+
+msgid "Adı değiştir"
+msgstr "Изменить имя"
+
+msgid "Yeni bilgisayar adı"
+msgstr "Новое имя компьютера"
+
+msgid "İngilizce harf, rakam ve kısa çizgi; Türkçe harf, boşluk ve nokta olmaz (ör. tahta-12, Lab1-Sinif3). "
+msgstr "Латинские буквы, цифры и дефис; без турецких букв, пробелов и точек (напр. tahta-12, Lab1-Klass3). "
+
+msgid "Ad makinede hemen değişir; açık oturumlardaki bazı uygulamalar için oturumu kapatıp açmak ya da yeniden başlatmak gerekebilir."
+msgstr "Имя на машине меняется сразу; некоторым приложениям в открытых сеансах может потребоваться повторный вход или перезагрузка."
+
+msgid "Ad aynı."
+msgstr "Имя то же самое."
+
+msgid "{} — Bilgisayar adı"
+msgstr "{} — Имя компьютера"
+
+msgid "Ajan bu özelliği desteklemiyor (uzakyonetim-ajan 0.1.0-15 ve sonrası gerekir)"
+msgstr "Агент не поддерживает эту функцию (нужен uzakyonetim-ajan 0.1.0-15 или новее)"
+
+msgid "Makinenin yerel politikası ağ ayarını kapatıyor"
+msgstr "Локальная политика машины запрещает настройку сети"
+
+msgid "Ethernet / Wi-Fi bağlantılarına statik IP ya da DHCP"
+msgstr "Статический IP или DHCP для подключений Ethernet / Wi-Fi"
+
+msgid "IP değiştir"
+msgstr "Изменить IP"
+
+msgid "Uygulanıyor"
+msgstr "Применяется"
+
+msgid "Uygulandı"
+msgstr "Применено"
+
+msgid "Geri alındı"
+msgstr "Отменено"
+
+msgid "Hata"
+msgstr "Ошибка"
+
+msgid "Bağlantılar yükleniyor…"
+msgstr "Загрузка подключений…"
+
+msgid "{} — IP ayarı"
+msgstr "{} — Настройка IP"
+
+msgid "Son değişiklik ({}): "
+msgstr "Последнее изменение ({}): "
+
+msgid "Ethernet ya da Wi-Fi bağlantısı yok."
+msgstr "Нет подключения Ethernet или Wi-Fi."
+
+msgid "ağ geçidi {}"
+msgstr "шлюз {}"
+
+msgid "Statik: {}"
+msgstr "Статический: {}"
+
+msgid "DHCP (otomatik)"
+msgstr "DHCP (автоматически)"
+
+msgid "Yöntem: {}"
+msgstr "Способ: {}"
+
+msgid "Şu an: {}"
+msgstr "Сейчас: {}"
+
+msgid "adres yok"
+msgstr "нет адреса"
+
+msgid "Etkin değil"
+msgstr "Не активно"
+
+msgid "Ajan sunucuya bu bağlantıdan ulaşıyor"
+msgstr "Агент связывается с сервером через это подключение"
+
+msgid "sunucu bağlantısı"
+msgstr "связь с сервером"
+
+msgid "Düzenle"
+msgstr "Изменить"
+
+msgid "IP adresi / ağ öneki"
+msgstr "IP-адрес / префикс сети"
+
+msgid "Ağ geçidi (boş bırakılabilir)"
+msgstr "Шлюз (можно оставить пустым)"
+
+msgid "DNS sunucuları (boşlukla ayırın, en çok 3)"
+msgstr "Серверы DNS (через пробел, не более 3)"
+
+msgid "Otomatik (DHCP)"
+msgstr "Автоматически (DHCP)"
+
+msgid "Statik IP"
+msgstr "Статический IP"
+
+msgid "Bu bağlantı sunucuyla iletişimde kullanılıyor: adres değişince makine kısa süre çevrimdışı görünür. "
+msgstr "Это подключение служит для связи с сервером: при смене адреса машина ненадолго окажется не в сети. "
+
+msgid "Yeni ayarla 60 saniye içinde sunucuya ulaşamazsa makine eski ayara kendiliğinden döner."
+msgstr "Если с новой настройкой сервер не станет доступен за 60 секунд, машина сама вернётся к прежней."
+
+msgid "Bağlantı kısa süre kopup yeniden kurulur. Sunucuya ulaşılamazsa eski ayara dönülür."
+msgstr "Соединение ненадолго прервётся и восстановится. Если сервер недоступен, вернётся прежняя настройка."
+
+msgid "Bağlantı şu an etkin değil: ayar kaydedilir, bir sonraki bağlanmada geçerli olur."
+msgstr "Подключение сейчас не активно: настройка сохраняется и вступит в силу при следующем подключении."
+
+msgid "Uygula"
+msgstr "Применить"
+
+msgid "statik {}"
+msgstr "статический {}"
+
+msgid "{} — \"{}\" bağlantısı {} olarak ayarlansın mı?\n\nMakine kısa süre çevrimdışı görünecek; sunucuya ulaşamazsa 60 sn içinde eski ayara döner."
+msgstr "{} — настроить подключение \"{}\" как {}?\n\nМашина ненадолго окажется не в сети; если сервер будет недоступен, через 60 с вернётся прежняя настройка."
+
+msgid "Gönderildi: {}. Makine birkaç saniye içinde uygular; {} sn içinde sunucuya ulaşamazsa eski ayara döner. Sonucu görmek için yaklaşık bir dakika sonra \"Yenile\"ye basın."
+msgstr "Отправлено: {}. Машина применит это за несколько секунд; если за {} с сервер не станет доступен, вернётся прежняя настройка. Чтобы увидеть результат, нажмите \"Обновить\" примерно через минуту."
+
+msgid "Kaydedildi: {} (bağlantı etkin olunca geçerli)."
+msgstr "Сохранено: {} (вступит в силу, когда подключение станет активным)."
+
+msgid "Kullanıcılar"
+msgstr "Пользователи"
+
+msgid "Bu bilgisayarda yeni oturum hesabı aç (Bacak Onay ile)"
+msgstr "Создать учётную запись на этом компьютере (через Bacak Onay)"
+
+msgid "Makine çevrimdışı ya da yerel politikası hesap açmayı kapatıyor"
+msgstr "Машина не в сети, или её локальная политика запрещает создание учётных записей"
+
+msgid "+ Kullanıcı ekle"
+msgstr "+ Добавить пользователя"
+
+msgid "iptal"
+msgstr "отмена"
+
+msgid "Çevrimiçi"
+msgstr "В сети"
+
+msgid "Son görülme: {}"
+msgstr "Последний раз в сети: {}"
+
+msgid "Oturum: {}"
+msgstr "Сеанс: {}"
+
+msgid "Giriş ekranı"
+msgstr "Экран входа"
+
+msgid "Süreci sonlandır"
+msgstr "Завершить процесс"
+
+msgid "Cihazı engelle"
+msgstr "Заблокировать устройство"
+
+msgid "Karantinaya al"
+msgstr "Поместить в карантин"
+
+msgid "Cihaza izin ver"
+msgstr "Разрешить устройство"
+
+msgid "İzin listesine ekle"
+msgstr "Добавить в список разрешённых"
+
+msgid "Kargu: bağımsız (olaylar makinede kalır)"
+msgstr "Kargu: автономно (события остаются на машине)"
+
+msgid "{} önemli olay (24 sa)"
+msgstr "важных событий: {} (24 ч)"
+
+msgid "son 24 saatte önemli olay yok"
+msgstr "за последние 24 часа важных событий нет"
+
+msgid "Tüm makineler"
+msgstr "Все машины"
+
+msgid "{}: {} — {}\nEylem makinede hemen uygulanır ve denetim kaydına yazılır."
+msgstr "{}: {} — {}\nДействие выполняется на машине сразу и заносится в журнал аудита."
+
+msgid "Uygulanıyor…"
+msgstr "Применяется…"
+
+msgid "Makinenin Kargu'su"
+msgstr "Kargu этой машины"
+
+msgid "skor {}"
+msgstr "оценка {}"
+
+msgid "YZ ({})"
+msgstr "ИИ ({})"
+
+msgid "kural motoru"
+msgstr "механизм правил"
+
+msgid "Önerilen adımlar"
+msgstr "Рекомендуемые шаги"
+
+msgid "Makine çevrimdışı."
+msgstr "Машина не в сети."
+
+msgid "Bu makinenin yerel Kargu ayarı (uzak_eylem = {}) bu eylemleri sunucuya açmıyor."
+msgstr "Локальная настройка Kargu на этой машине (uzak_eylem = {}) не открывает эти действия серверу."
+
+msgid "Ayrıntı"
+msgstr "Подробности"
+
+msgid "Olaylar"
+msgstr "События"
+
+msgid "Durum"
+msgstr "Состояние"
+
+msgid "Portlar"
+msgstr "Порты"
+
+msgid "Cihazlar"
+msgstr "Устройства"
+
+msgid "Karantina"
+msgstr "Карантин"
+
+msgid "Kayıtlı olay yok."
+msgstr "Событий нет."
+
+msgid "yalnız izleme"
+msgstr "только наблюдение"
+
+msgid "koruyucu eylemler"
+msgstr "защитные действия"
+
+msgid "tüm eylemler"
+msgstr "все действия"
+
+msgid "Ekran"
+msgstr "Экран"
+
+msgid "Kargu {} · istemci kipi · sunucuya izin verilen: {}"
+msgstr "Kargu {} · режим клиента · разрешено серверу: {}"
+
+msgid "Kayıt yok."
+msgstr "Записей нет."
+
+msgid "Kargu {} · {} saattir çalışıyor"
+msgstr "Kargu {} · работает часов: {}"
+
+msgid "Son 24 saat: {} kritik · {} yüksek · {} orta"
+msgstr "За 24 часа: критических {} · высоких {} · средних {}"
+
+msgid "Politika: USB {} · çalıştırma {}"
+msgstr "Политика: USB {} · запуск {}"
+
+msgid "Sertlik: {}/{} ayar uygun · YZ: {}"
+msgstr "Защита системы: {}/{} параметров в норме · ИИ: {}"
+
+msgid "kapalı"
+msgstr "выкл."
+
+msgid "Proto"
+msgstr "Проток."
+
+msgid "Yerel"
+msgstr "Локальный"
+
+msgid "Uzak"
+msgstr "Удалённый"
+
+msgid "Süreç"
+msgstr "Процесс"
+
+msgid "Sonlandır"
+msgstr "Завершить"
+
+msgid "Cihaz"
+msgstr "Устройство"
+
+msgid "Veri yolu"
+msgstr "Шина"
+
+msgid "Engelle"
+msgstr "Блокировать"
+
+msgid "İzin ver"
+msgstr "Разрешить"
+
+msgid "Zaman"
+msgstr "Время"
+
+msgid "Şimdi ekran al"
+msgstr "Снять экран сейчас"
+
+msgid "{} filodan çıkarılsın mı? Ajanın sertifikası iptal edilir; yeniden eklemek için yeni katılım kodu gerekir."
+msgstr "Убрать {} из парка? Сертификат агента будет отозван; для повторного добавления нужен новый код присоединения."
+
+msgid "Filodan çıkar"
+msgstr "Убрать из парка"
+
+msgid "{} — Ekran"
+msgstr "{} — Экран"
+
+msgid "{} · ajan {} · kayıt {}"
+msgstr "{} · агент {} · регистрация {}"
+
+msgid "geçmiş"
+msgstr "история"
+
+msgid "yükleniyor…"
+msgstr "загрузка…"
+
+msgid "statik"
+msgstr "статический"
+
+msgid "makine çevrimdışı"
+msgstr "компьютер не в сети"
+
+msgid "ajan bildirmiyor (uzakyonetim-ajan 0.1.0-15 ve sonrası)"
+msgstr "агент не сообщает (uzakyonetim-ajan 0.1.0-15 и новее)"
+
+msgid "Kullanıcılar yükleniyor…"
+msgstr "Загрузка пользователей…"
+
+msgid "{} — Kullanıcılar"
+msgstr "{} — Пользователи"
+
+msgid "hesap açma"
+msgstr "создание учётных записей"
+
+msgid "hesap silme"
+msgstr "удаление учётных записей"
+
+msgid "ekran izleme"
+msgstr "наблюдение за экраном"
+
+msgid "bilgisayar adı"
+msgstr "имя компьютера"
+
+msgid "ağ ayarı"
+msgstr "настройка сети"
+
+msgid "Bu makinenin yerel politikası kapalı tutuyor: {}"
+msgstr "Локальная политика этого компьютера запрещает: {}"
+
+msgid "yalnız parola"
+msgstr "только пароль"
+
+msgid " yönetici"
+msgstr " администратор"
+
+msgid "Bacak Onay kaldır"
+msgstr "Убрать Bacak Onay"
+
+msgid "Bacak Onay kur"
+msgstr "Настроить Bacak Onay"
+
+msgid "Normal kullanıcı yok."
+msgstr "Обычных пользователей нет."
+
+msgid "{} için Bacak Onay kaldırılsın mı? Giriş yalnız parolayla yapılır."
+msgstr "Убрать Bacak Onay для {}? Вход будет только по паролю."
+
+msgid "{} hesabı {} makinesinden silinsin mi?\nEv dizini ve içindeki tüm dosyalar da silinir; geri alınamaz."
+msgstr "Удалить учётную запись {} с компьютера {}?\nДомашний каталог и все файлы в нём тоже будут удалены; отменить нельзя."
+
+msgid "Yeni hesap"
+msgstr "Новая учётная запись"
+
+msgid "Ad Soyad"
+msgstr "Имя и фамилия"
+
+msgid "İlk parola (en az 8 karakter)"
+msgstr "Первый пароль (не менее 8 символов)"
+
+msgid " Bacak Onay iki adımlı girişi kur"
+msgstr " Настроить двухэтапный вход Bacak Onay"
+
+msgid " İlk girişte kendi parolasını belirlesin"
+msgstr " Задать свой пароль при первом входе"
+
+msgid "Önerilir: verdiğiniz ilk parola yalnız ilk giriş için geçerli olur, sonrasını siz de bilmezsiniz."
+msgstr "Рекомендуется: заданный вами пароль действует только для первого входа, а дальнейший не знаете даже вы."
+
+msgid "Hesabı aç"
+msgstr "Создать учётную запись"
+
+msgid "Telefondaki 6 haneli kod"
+msgstr "6-значный код на телефоне"
+
+msgid "✓ {}@{} için iki adımlı giriş etkin. Turan giriş ekranı paroladan sonra kodu soracak."
+msgstr "✓ Двухэтапный вход для {}@{} включён. Экран входа Turan спросит код после пароля."
+
+msgid "Kullanıcılara dön"
+msgstr "К пользователям"
+
+msgid "Onayla ve etkinleştir"
+msgstr "Подтвердить и включить"
+
+msgid "{}@{} — Bacak Onay kaydı"
+msgstr "{}@{} — регистрация Bacak Onay"
+
+msgid "Kullanıcı telefonunda Bacak Onay → QR tara ile bu kodu okutsun, ardından uygulamada görünen kodu aşağıya girin."
+msgstr "Пусть пользователь отсканирует этот код на телефоне: Bacak Onay → Сканировать QR; затем введите ниже код из приложения."
+
+msgid "Bacak Onay QR kodu"
+msgstr "QR-код Bacak Onay"
+
+msgid "Kamera yoksa elle giriş anahtarı:"
+msgstr "Ключ для ввода вручную, если нет камеры:"
+
+msgid "Bu QR bir kez gösterilir ve sunucuda saklanmaz. 10 dakika içinde onaylanmazsa geçersiz olur."
+msgstr "Этот QR-код показывается один раз и не хранится на сервере. Без подтверждения за 10 минут он теряет силу."
+
+msgid "Doğrulama kodu"
+msgstr "Код подтверждения"
+
+msgid "giriş yaptı"
+msgstr "вошёл"
+
+msgid "yanlış PIN"
+msgstr "неверный PIN"
+
+msgid "kilitliyken denedi"
+msgstr "попытка во время блокировки"
+
+msgid "hesap: {}"
+msgstr "учётная запись: {}"
+
+msgid "hiç kullanılmadı"
+msgstr "не использовался"
+
+msgid "Değiştir"
+msgstr "Изменить"
+
+msgid "desteklemiyor (eski ajan ya da yerel politika kapalı)"
+msgstr "не поддерживается (старый агент или запрещено локальной политикой)"
+
+msgid "henüz eşitlenmedi"
+msgstr "ещё не синхронизировано"
+
+msgid "bağlanınca eşitlenecek"
+msgstr "синхронизируется при подключении"
+
+msgid "{} PIN geçerli · {}"
+msgstr "Действующих PIN: {} · {}"
+
+msgid "Son giriş"
+msgstr "Последний вход"
+
+msgid "Değişiklik"
+msgstr "Изменение"
+
+msgid "Henüz giriş PIN'i yok."
+msgstr "PIN для входа ещё нет."
+
+msgid "Makinelerde durum"
+msgstr "Состояние на компьютерах"
+
+msgid "✓ Çevrimiçi makineler eşitlendi."
+msgstr "✓ Компьютеры в сети синхронизированы."
+
+msgid "Şimdi eşitle"
+msgstr "Синхронизировать сейчас"
+
+msgid "Son PIN girişleri (filo)"
+msgstr "Последние входы по PIN (парк)"
+
+msgid "kişisel PIN"
+msgstr "личный PIN"
+
+msgid "Henüz PIN ile giriş yok."
+msgstr "Входов по PIN ещё нет."
+
+msgid "{} — değiştir"
+msgstr "{} — изменить"
+
+msgid "Yeni giriş PIN'i"
+msgstr "Новый PIN для входа"
+
+msgid "Öğretmenin adı"
+msgstr "Имя учителя"
+
+msgid "Açılacak hesap (her makinede bu adla)"
+msgstr "Открываемая учётная запись (с этим именем на каждом компьютере)"
+
+msgid "Yeni PIN (boş: değişmez)"
+msgstr "Новый PIN (пусто: без изменений)"
+
+msgid "PIN filodaki bütün makinelerde geçerlidir: o hesabın bulunduğu her makinenin Turan giriş ekranında Öğretmen → PIN ile Giriş. "
+msgstr "PIN действует на всех компьютерах парка: на экране входа Turan каждого компьютера с этой учётной записью, Учитель → Войти по PIN. "
+
+msgid "Hesabın olmadığı ya da yönetici (sudo) olduğu makinede uygulanmaz. Aynı hesapta iki öğretmen aynı PIN'i kullanamaz. "
+msgstr "Не применяется там, где учётной записи нет или она администраторская (sudo). Два учителя не могут использовать один PIN в одной учётной записи. "
+
+msgid "PIN yalnız özet olarak saklanır."
+msgstr "PIN хранится только в виде хеша."
+
+msgid "Kaydet"
+msgstr "Сохранить"
+
+msgid "PIN'i tanımla"
+msgstr "Задать PIN"
+
+msgid "PIN'ler aynı değil"
+msgstr "PIN не совпадают"
+
+msgid "✓ {} için PIN güncellendi; çevrimiçi makinelere gönderiliyor."
+msgstr "✓ PIN для {} обновлён; отправляется на компьютеры в сети."
+
+msgid "✓ {} için PIN tanımlandı; çevrimiçi makinelere gönderiliyor."
+msgstr "✓ PIN для {} задан; отправляется на компьютеры в сети."
+
+msgid "{} öğretmeninin giriş PIN'i bütün filodan silinsin mi?"
+msgstr "Удалить PIN для входа учителя {} со всего парка?"
+
+msgid "✓ {} için PIN silindi; makinelerden kaldırılıyor."
+msgstr "✓ PIN для {} удалён; убирается с компьютеров."
+
+msgid "Elle kopyalayın"
+msgstr "Скопируйте вручную"
+
+msgid "Komutu kopyala"
+msgstr "Копировать команду"
+
+msgid "Makine ekle"
+msgstr "Добавить компьютер"
+
+msgid "Eklenecek BacakOS makinesinde (uzakyonetim-ajan kurulu) şu komutu çalıştırın:"
+msgstr "Выполните эту команду на добавляемом компьютере BacakOS (с установленным uzakyonetim-ajan):"
+
+msgid "Kod tek kullanımlıktır ve {} dakika geçerlidir. Sunucunun CA parmak izini içerir; makine yalnızca bu sunucuya bağlanır."
+msgstr "Код одноразовый и действует {} мин. Он содержит отпечаток CA сервера; компьютер подключается только к этому серверу."
+
+msgid "Ardından makinede: sudo systemctl enable --now uzakyonetim-ajan"
+msgstr "Затем на компьютере: sudo systemctl enable --now uzakyonetim-ajan"
+
+msgid "Kaydedildi; bağlı makinelere hemen iletildi."
+msgstr "Сохранено; сразу передано подключённым компьютерам."
+
+msgid "{} panel yöneticiliğinden çıkarılsın mı? Panelde açık oturumu hemen kapanır; bilgisayarlardaki hesaplara dokunulmaz."
+msgstr "Убрать {} из администраторов панели? Открытый сеанс в панели сразу закроется; учётные записи на компьютерах не затрагиваются."
+
+msgid "{}, telefonunda Bacak Onay → QR tara ile bu kodu okutsun, ardından uygulamadaki kodu girin."
+msgstr "Пусть {} отсканирует этот код на телефоне: Bacak Onay → Сканировать QR; затем введите код из приложения."
+
+msgid "10 dakika içinde onaylanmazsa geçersiz olur."
+msgstr "Без подтверждения за 10 минут он теряет силу."
+
+msgid "{} — yeni panel yöneticisi"
+msgstr "{} — новый администратор панели"
+
+msgid "✓ {} artık panele giriş yapabilir."
+msgstr "✓ {} теперь может войти в панель."
+
+msgid "Henüz yönetici yok. Paket kurulumunun yazdığı kurulum bağlantısıyla açın."
+msgstr "Администратора ещё нет. Откройте страницу по ссылке настройки, которую показала установка пакета."
+
+msgid "Bağlantıyı sunucuda görmek için:"
+msgstr "Чтобы увидеть ссылку на сервере:"
+
+msgid "ve adresin sonuna #kurulum=<jeton> ekleyin."
+msgstr "и добавьте #kurulum=<токен> в конец адреса."
+
+msgid "Parola (en az 12 karakter)"
+msgstr "Пароль (не менее 12 символов)"
+
+msgid "Uzak Yönetim"
+msgstr "Удалённое управление"
+
+msgid "BacakOS filo yönetimi"
+msgstr "Управление парком BacakOS"
+
+msgid "Bacak Onay kodu"
+msgstr "Код Bacak Onay"
+
+msgid "Giriş"
+msgstr "Войти"
+
+msgid "Parolamı unuttum"
+msgstr "Забыли пароль"
+
+msgid "Telefonunuzdaki Bacak Onay koduyla kimliğinizi doğrulayın ve yeni bir parola belirleyin. Panele yeni parola kaydedildikten sonra girilir; eski parolayla açılmış oturumlar kapanır."
+msgstr "Подтвердите личность кодом Bacak Onay с телефона и задайте новый пароль. Вход в панель — после сохранения нового пароля; сеансы, открытые со старым, закрываются."
+
+msgid "Yeni parola (en az 12 karakter)"
+msgstr "Новый пароль (не менее 12 символов)"
+
+msgid "Yeni parola (tekrar)"
+msgstr "Новый пароль (повтор)"
+
+msgid "Parolayı değiştir ve gir"
+msgstr "Сменить пароль и войти"
+
+msgid "Girişe dön"
+msgstr "Вернуться ко входу"
+
+msgid "İlk kurulum — panel yöneticisini oluşturun"
+msgstr "Первая настройка — создайте администратора панели"
+
+msgid "Makineler"
+msgstr "Компьютеры"
+
+msgid "Giriş PIN'leri"
+msgstr "PIN для входа"
+
+msgid "Denetim kaydı"
+msgstr "Журнал аудита"
+
+msgid "+ Makine ekle"
+msgstr "+ Добавить компьютер"
+
+msgid "Çıkış"
+msgstr "Выйти"
+
+msgid "Henüz makine yok. \"+ Makine ekle\" ile bir katılım kodu oluşturun."
+msgstr "Компьютеров ещё нет. Создайте код присоединения кнопкой \"+ Добавить компьютер\"."
+
+msgid "Öğretmenlerin Turan giriş ekranında (Öğretmen → PIN ile Giriş) kullandığı PIN'ler. Burada tanımlanan PIN filodaki bütün makinelerde geçerlidir; her giriş hangi öğretmenin PIN'iyle ve hangi makinede yapıldığıyla birlikte kaydedilir (90 gün)."
+msgstr "PIN, которые учителя используют на экране входа Turan (Учитель → Войти по PIN). Заданный здесь PIN действует на всех компьютерах парка; каждый вход записывается с учителем и компьютером (90 дней)."
+
+msgid "Makine"
+msgstr "Компьютер"
+
+msgid "En az önem"
+msgstr "Минимальная важность"
+
+msgid "Hepsi"
+msgstr "Все"
+
+msgid "Düşük"
+msgstr "Низкая"
+
+msgid "Yüksek"
+msgstr "Высокая"
+
+msgid "Kritik"
+msgstr "Критическая"
+
+msgid "Kargu koruma kalkanının olayları. Yalnız yerel yöneticinin Kargu panelinde \"Olayları Uzak Yönetim sunucusuna gönder\"i açtığı makinelerden gelir; bağımsız çalışan makinelerin olayları makineden çıkmaz. 30 gün saklanır."
+msgstr "События защиты Kargu. Приходят только с компьютеров, где местный администратор включил в панели Kargu \"Отправлять события на сервер удалённого управления\"; события автономных компьютеров их не покидают. Хранятся 30 дней."
+
+msgid "Bu süzgeçle olay yok."
+msgstr "С этим фильтром событий нет."
+
+msgid "Önem"
+msgstr "Важность"
+
+msgid "Olay"
+msgstr "Событие"
+
+msgid "Özne"
+msgstr "Объект"
+
+msgid "Yönetici"
+msgstr "Администратор"
+
+msgid "İşlem"
+msgstr "Действие"
+
+msgid "Sonuç"
+msgstr "Результат"
+
+msgid "Ekran izleme"
+msgstr "Наблюдение за экраном"
+
+msgid "Ekran görüntüsü aralığı"
+msgstr "Интервал снимков экрана"
+
+msgid "Kapalı"
+msgstr "Выключено"
+
+msgid "30 saniye"
+msgstr "30 секунд"
+
+msgid "1 dakika"
+msgstr "1 минута"
+
+msgid "5 dakika"
+msgstr "5 минут"
+
+msgid "15 dakika"
+msgstr "15 минут"
+
+msgid "1 saat"
+msgstr "1 час"
+
+msgid "İzleme açıkken makinelerin ekranında \"İzleniyor\" göstergesi görünür."
+msgstr "При включённом наблюдении на экранах компьютеров виден значок \"Идёт наблюдение\"."
+
+msgid "Panel yöneticileri"
+msgstr "Администраторы панели"
+
+msgid "Bu panele giriş yapabilen kişiler. Her biri kendi parolası ve Bacak Onay koduyla girer."
+msgstr "Люди, которые могут войти в эту панель. Каждый входит со своим паролем и кодом Bacak Onay."
+
+msgid "Buradan eklenen kişi bilgisayarlarda hesap açmaz. Bir bilgisayara oturum açacak kullanıcı eklemek için Makineler'de o bilgisayarın kartındaki \"+ Kullanıcı ekle\" düğmesini kullanın."
+msgstr "Добавленный здесь человек не получает учётной записи на компьютерах. Чтобы добавить пользователя для входа на компьютер, нажмите \"+ Добавить пользователя\" на карточке этого компьютера в разделе «Компьютеры»."
+
+msgid "Yeni panel yöneticisi"
+msgstr "Новый администратор панели"
+
+msgid "nmcli çalıştırılamadı: {}"
+msgstr "не удалось запустить nmcli: {}"
+
+msgid "bağlantı etkinleşmedi"
+msgstr "подключение не активировалось"
+
+msgid "statik {}, ağ geçidi {}"
+msgstr "статический {}, шлюз {}"
+
+msgid "bağlantı kimliği geçersiz"
+msgstr "недопустимый идентификатор подключения"
+
+msgid "bağlantı bulunamadı (yalnız Ethernet ve Wi-Fi)"
+msgstr "подключение не найдено (только Ethernet и Wi-Fi)"
+
+msgid "başka bir ağ değişikliği sürüyor; biraz sonra yeniden deneyin"
+msgstr "идёт другое изменение сети; повторите позже"
+
+msgid "{} (bağlantı etkin değil; bir sonraki bağlanmada geçerli)"
+msgstr "{} (подключение неактивно; вступит в силу при следующем подключении)"
+
+msgid "yeni ayarla {} sn içinde sunucuya ulaşılamadı"
+msgstr "с новой настройкой сервер недоступен в течение {} с"
+
+msgid "{}: {}; eski ayara dönüldü"
+msgstr "{}: {}; возвращена прежняя настройка"
+
+msgid "{}: {}; eski ayar da kurulamadı: {}"
+msgstr "{}: {}; прежнюю настройку тоже не удалось вернуть: {}"
+
+msgid "katılım kodu 'uzy1.' ile başlamalı"
+msgstr "код присоединения должен начинаться с 'uzy1.'"
+
+msgid "katılım kodu bozuk"
+msgstr "код присоединения повреждён"
+
+msgid "katılım kodundaki parmak izi geçersiz"
+msgstr "недопустимый отпечаток в коде присоединения"
+
+msgid "kargud'a bağlanılamadı: {}"
+msgstr "не удалось подключиться к kargud: {}"
+
+msgid "kargud yanıtı: {}"
+msgstr "ответ kargud: {}"
+
+msgid "kargud yanıt vermedi"
+msgstr "kargud не ответил"
+
+msgid "kargud hata döndürdü"
+msgstr "kargud вернул ошибку"
+
+msgid "bu makinede Kargu çalışmıyor"
+msgstr "Kargu не работает на этом компьютере"
+
+msgid "bu makinede Kargu bağımsız çalışıyor (calisma_kipi = bagimsiz)"
+msgstr "Kargu на этом компьютере работает автономно (calisma_kipi = bagimsiz)"
+
+msgid "geçersiz hedef"
+msgstr "недопустимая цель"
+
+msgid "kargud bağlantıyı kapattı"
+msgstr "kargud закрыл соединение"
+
+msgid "kargud akışı kapandı"
+msgstr "поток kargud закрыт"
+
+msgid "katılım kodu gerekli"
+msgstr "нужен код присоединения"
+
+msgid "bu makine zaten kayıtlı; yeniden kaydetmek için --zorla ekleyin"
+msgstr "этот компьютер уже зарегистрирован; для повторной регистрации добавьте --zorla"
+
+msgid "sunucu yanıt vermedi"
+msgstr "сервер не ответил"
+
+msgid "sunucu kaydı reddetti: {}"
+msgstr "сервер отклонил регистрацию: {}"
+
+msgid "beklenmeyen yanıt"
+msgstr "неожиданный ответ"
+
+msgid "sunucunun gönderdiği CA sabitlenen parmak iziyle eşleşmiyor"
+msgstr "CA, присланный сервером, не совпадает с закреплённым отпечатком"
+
+msgid "kayıtlı değil — önce `kaydol`"
+msgstr "не зарегистрирован — сначала `kaydol`"
+
+msgid "bu makinenin yerel politikası {} işlemine izin vermiyor"
+msgstr "локальная политика этого компьютера не разрешает действие {}"
+
+msgid "giriş PIN'i"
+msgstr "PIN для входа"
+
+msgid "bilgisayar adı değiştirme"
+msgstr "изменение имени компьютера"
+
+msgid "video"
+msgstr "видео"
+
+msgid "{} bu makinede yönetici; Bacak Onay kaydını panelden değil, kendi masaüstünden (Kontrol Merkezi → Bacak Onay) yönetir"
+msgstr "{} — администратор на этом компьютере; регистрация Bacak Onay настраивается на его рабочем столе (Центр управления → Bacak Onay), а не в панели"
+
+msgid "{} bu makinede normal bir kullanıcı değil"
+msgstr "{} не является обычным пользователем на этом компьютере"
+
+msgid "parola en az 8 karakter olmalı"
+msgstr "пароль должен содержать не менее 8 символов"
+
+msgid "parola kontrol karakteri (satır sonu vb.) içeremez"
+msgstr "пароль не может содержать управляющие символы (перевод строки и т. п.)"
+
+msgid "bu makinenin giriş ekranı ilk girişte parola değiştirmeyi desteklemiyor (bacak-display-manager {} gerekli); makineyi güncelleyin ya da \"ilk girişte parolasını değiştirsin\" seçeneğini kaldırın"
+msgstr "экран входа этого компьютера не поддерживает смену пароля при первом входе (нужен bacak-display-manager {}); обновите компьютер или снимите флажок \"сменить пароль при первом входе\""
+
+msgid "{} bu makinede yönetici; panelden silinemez"
+msgstr "{} — администратор на этом компьютере; из панели удалить нельзя"
+
+msgid "geçersiz bilgisayar adı"
+msgstr "недопустимое имя компьютера"
+
+msgid "bekleyen kayıt yok — QR'ı yeniden oluşturun"
+msgstr "нет ожидающей регистрации — создайте QR-код заново"
+
+msgid "kayıt süresi doldu — QR'ı yeniden oluşturun"
+msgstr "срок регистрации истёк — создайте QR-код заново"
+
+msgid "kod tutmadı — telefonun saatini kontrol edip yeni kodu deneyin"
+msgstr "код не подошёл — проверьте время на телефоне и попробуйте новый код"
+
+msgid "PIN deposu yazılamadı: {}"
+msgstr "не удалось записать хранилище PIN: {}"
+
+msgid "en çok {} giriş PIN'i"
+msgstr "не более {} PIN для входа"
+
+msgid "geçersiz kimlik"
+msgstr "недопустимый идентификатор"
+
+msgid "geçersiz öğretmen adı"
+msgstr "недопустимое имя учителя"
+
+msgid "geçersiz PIN özeti"
+msgstr "недопустимый хеш PIN"
+
+msgid "bu makinede {} hesabı yok"
+msgstr "на этом компьютере нет учётной записи {}"
+
+msgid "{} bu makinede yönetici; yönetici hesaplarında PIN ile giriş yok"
+msgstr "{} — администратор на этом компьютере; для администраторов входа по PIN нет"
+
+msgid "Wayland soketi bulunamadı"
+msgstr "сокет Wayland не найден"
+
+msgid "grim çalıştırılamadı: {}"
+msgstr "не удалось запустить grim: {}"
+
+msgid "PPM başlığı eksik"
+msgstr "нет заголовка PPM"
+
+msgid "PPM değil (P6 bekleniyordu)"
+msgstr "не PPM (ожидался P6)"
+
+msgid "PPM başlığı bozuk"
+msgstr "заголовок PPM повреждён"
+
+msgid "PPM kısa: {} / {} bayt"
+msgstr "PPM неполный: {} / {} байт"
+
+msgid "sunucunun CA parmak izi katılım koduyla eşleşmiyor"
+msgstr "отпечаток CA сервера не совпадает с кодом присоединения"
+
+msgid "geçersiz sunucu adı: {}"
+msgstr "недопустимое имя сервера: {}"
+
+msgid "özel anahtar okunamadı"
+msgstr "не удалось прочитать закрытый ключ"
+
+msgid "{}: bağlantı zaman aşımı"
+msgstr "{}: время подключения истекло"
+
+msgid "IP adresi 192.168.1.50/24 biçiminde olmalı (ağ öneki 8–32)"
+msgstr "IP-адрес должен иметь вид 192.168.1.50/24 (префикс сети 8–32)"
+
+msgid "IP adresi ağın kendi adresi ya da yayın adresi olamaz"
+msgstr "IP-адрес не может быть адресом сети или широковещательным"
+
+msgid "ağ geçidi geçersiz"
+msgstr "недопустимый шлюз"
+
+msgid "ağ geçidi IP adresiyle aynı ağda olmalı"
+msgstr "шлюз должен быть в одной сети с IP-адресом"
+
+msgid "ağ geçidi bilgisayarın kendi adresi olamaz"
+msgstr "шлюз не может быть адресом самого компьютера"
+
+msgid "en çok 3 DNS sunucusu"
+msgstr "не более 3 серверов DNS"
+
+msgid "DNS sunucusu geçersiz: {}"
+msgstr "недопустимый сервер DNS: {}"
+
+msgid "çerçeve çok büyük"
+msgstr "слишком большой кадр"
+
+msgid "çerçeve sınırı aşıldı"
+msgstr "превышен предел кадра"
+
+msgid "yönetici adı küçük harf/rakam/-/_ olmalı, harfle başlamalı (en fazla 32)"
+msgstr "имя администратора: строчные буквы/цифры/-/_, начинается с буквы (не более 32)"
+
+msgid "parola en az 12 karakter olmalı"
+msgstr "пароль должен содержать не менее 12 символов"
+
+msgid "kod 6 haneli olmalı"
+msgstr "код должен состоять из 6 цифр"
+
+msgid "kod tutmadı ya da QR'ın süresi doldu"
+msgstr "код не подошёл или истёк срок QR-кода"
+
+msgid "Çok fazla hatalı deneme. 15 dakika sonra tekrar deneyin."
+msgstr "Слишком много неудачных попыток. Повторите через 15 минут."
+
+msgid "kurulum zaten tamamlanmış; giriş yapın"
+msgstr "настройка уже завершена; войдите"
+
+msgid "Kurulum bağlantısı geçersiz. Paket kurulumunun yazdığı bağlantıyı kullanın (sudo cat /var/lib/uzakyonetim-sunucu/kurulum-jetonu)."
+msgstr "Недействительная ссылка настройки. Используйте ссылку, показанную при установке пакета (sudo cat /var/lib/uzakyonetim-sunucu/kurulum-jetonu)."
+
+msgid "{} zaten yönetici"
+msgstr "{} уже администратор"
+
+msgid "kendi hesabınızı silemezsiniz"
+msgstr "нельзя удалить собственную учётную запись"
+
+msgid "son yönetici silinemez"
+msgstr "нельзя удалить последнего администратора"
+
+msgid "yönetici bulunamadı"
+msgstr "администратор не найден"
+
+msgid "geçersiz makine kimliği"
+msgstr "недопустимый идентификатор компьютера"
+
+msgid "kullanıcı adı küçük harf/rakam/-/_ olmalı, harfle başlamalı (en fazla 32)"
+msgstr "имя пользователя: строчные буквы/цифры/-/_, начинается с буквы (не более 32)"
+
+msgid "görüntü yok"
+msgstr "нет изображения"
+
+msgid "bilgisayar adı 1–63 karakter olmalı: İngilizce harf, rakam ve '-'; '-' ile başlayıp bitemez, Türkçe harf, boşluk ve nokta olmaz"
+msgstr "имя компьютера — 1–63 символа: английские буквы, цифры и '-'; не может начинаться или заканчиваться на '-', без турецких букв, пробелов и точек"
+
+msgid "makine bulunamadı"
+msgstr "компьютер не найден"
+
+msgid "bu makine ad değiştirmeyi desteklemiyor (eski ajan ya da yerel politika kapalı)"
+msgstr "этот компьютер не поддерживает смену имени (старый агент или запрещено локальной политикой)"
+
+msgid "bu makine ağ ayarını desteklemiyor (eski ajan ya da yerel politika kapalı)"
+msgstr "этот компьютер не поддерживает настройку сети (старый агент или запрещено локальной политикой)"
+
+msgid "{}: statik {}, ağ geçidi {}, DNS {}"
+msgstr "{}: статический {}, шлюз {}, DNS {}"
+
+msgid "bu makinede Kargu yok ya da ajan Kargu desteği olmayan eski bir sürüm"
+msgstr "на этом компьютере нет Kargu либо агент — старая версия без поддержки Kargu"
+
+msgid "bu makinede Kargu bağımsız çalışıyor; yerel yönetici 'Olayları sunucuya gönder'i açmalı"
+msgstr "Kargu на этом компьютере работает автономно; местный администратор должен включить 'Отправлять события на сервер'"
+
+msgid "geçersiz PIN kimliği"
+msgstr "недопустимый идентификатор PIN"
+
+msgid "öğretmen adı 1–64 karakter olmalı"
+msgstr "имя учителя должно содержать 1–64 символа"
+
+msgid "PIN 6–8 rakam olmalı"
+msgstr "PIN должен состоять из 6–8 цифр"
+
+msgid "PIN bulunamadı (silinmiş olabilir)"
+msgstr "PIN не найден (возможно, удалён)"
+
+msgid "yeni öğretmen için PIN gerekli"
+msgstr "для нового учителя нужен PIN"
+
+msgid "filoda en çok {} giriş PIN'i olabilir"
+msgstr "в парке может быть не более {} PIN для входа"
+
+msgid "{} hesabında \"{}\" adlı bir PIN zaten var"
+msgstr "в учётной записи {} уже есть PIN с именем \"{}\""
+
+msgid "bu PIN bu hesapta başka bir öğretmende kullanılıyor; başka bir PIN seçin"
+msgstr "этот PIN в данной учётной записи использует другой учитель; выберите другой"
+
+msgid "bu PIN yeni hesapta başka bir öğretmende kullanılıyor"
+msgstr "этот PIN в новой учётной записи использует другой учитель"
+
+msgid "Uzak Yönetim CA"
+msgstr "CA удалённого управления"
+
+msgid "ca.key: {} — önce `kurulum`"
+msgstr "ca.key: {} — сначала `kurulum`"
+
+msgid "geçersiz ad: {}"
+msgstr "недопустимое имя: {}"
+
+msgid "düşük"
+msgstr "низкая"
+
+msgid "yüksek"
+msgstr "высокая"
+
+msgid "kapandı"
+msgstr "закрыт"
+
+msgid "makine şu an çevrimdışı"
+msgstr "компьютер сейчас не в сети"
+
+msgid "bağlantı koptu"
+msgstr "связь прервана"
+
+msgid "makine zamanında yanıt vermedi"
+msgstr "компьютер не ответил вовремя"
+
+msgid "ilk çerçeve gelmedi"
+msgstr "первый кадр не пришёл"
+
+msgid "bağlantı kapandı"
+msgstr "соединение закрыто"
+
+msgid "tanınmayan ya da iptal edilmiş sertifika"
+msgstr "неизвестный или отозванный сертификат"
+
+msgid "katılım kodu geçersiz, kullanılmış ya da süresi dolmuş"
+msgstr "код присоединения недействителен, использован или просрочен"
+
+msgid "makine bu arada filodan çıkarıldı"
+msgstr "компьютер тем временем убрали из парка"
+
+msgid "bağlantı sunucu tarafından kesildi"
+msgstr "соединение разорвано сервером"
+
+msgid "ajan sessiz kaldı"
+msgstr "агент молчит"
+
+msgid "makine filoda değil"
+msgstr "компьютера нет в парке"
+
+msgid "JPEG değil"
+msgstr "не JPEG"
+
+msgid "en az bir --adres gerekli (ajanların sunucuya ulaşacağı ad ya da IP)"
+msgstr "нужен хотя бы один --adres (имя или IP, по которому агенты достигнут сервера)"
+
+msgid "yönetici adı gerekli"
+msgstr "нужно имя администратора"
+
+msgid "yönetici adı küçük harf/rakam/-/_ olmalı"
+msgstr "имя администратора: строчные буквы/цифры/-/_"
+
+msgid "etkileşimli terminal gerekli"
+msgstr "нужен интерактивный терминал"
+
+msgid "parolalar eşleşmiyor"
+msgstr "пароли не совпадают"
+
+msgid "3 hatalı deneme; yönetici eklenmedi"
+msgstr "3 неудачные попытки; администратор не добавлен"
+
+msgid "ayar.json: {} — önce `kurulum`"
+msgstr "ayar.json: {} — сначала `kurulum`"
+
+msgid "oturum açılmamış"
+msgstr "вход не выполнен"
+
+msgid "CSRF doğrulaması başarısız"
+msgstr "проверка CSRF не пройдена"
+
+msgid "Sunucu meşgul, birkaç saniye sonra tekrar deneyin."
+msgstr "Сервер занят, повторите через несколько секунд."
+
+msgid "Kullanıcı adı, parola ya da Bacak Onay kodu hatalı."
+msgstr "Неверное имя пользователя, пароль или код Bacak Onay."
+
+msgid "yeni parola en az 12 karakter olmalı"
+msgstr "новый пароль должен содержать не менее 12 символов"
+
+msgid "Kullanıcı adı ya da Bacak Onay kodu hatalı."
+msgstr "Неверное имя пользователя или код Bacak Onay."
+
+msgid "aralık 0 (kapalı) ya da 10–3600 sn olmalı"
+msgstr "интервал должен быть 0 (выкл.) или 10–3600 с"
+
+msgid "geçici bir dizinden (/tmp, /dev/shm, /var/tmp) çalışıyor; kötü amaçlı yazılımın tipik yeri"
+msgstr "запущен из временного каталога (/tmp, /dev/shm, /var/tmp); типичное место вредоносных программ"
+
+msgid "çalışan dosya diskten silinmiş; iz gizleme belirtisi"
+msgstr "работающий файл удалён с диска; признак сокрытия следов"
+
+msgid "İndirilenler dizininden geliyor"
+msgstr "пришёл из каталога загрузок"
+
+msgid "root yetkisiyle çalışıyor"
+msgstr "работает с правами root"
+
+msgid "tüm ağ arayüzlerinde (0.0.0.0/::) dinliyor; ağdaki herkes ulaşabilir"
+msgstr "слушает на всех сетевых интерфейсах (0.0.0.0/::); доступен всем в сети"
+
+msgid "genel internetteki bir adrese gidiyor"
+msgstr "идёт на адрес в открытом интернете"
+
+msgid "olağan dışı bir uzak porta bağlanıyor"
+msgstr "подключается к необычному удалённому порту"
+
+msgid "bu süreç daha önce dış bağlantı kurmamıştı"
+msgstr "раньше этот процесс не устанавливал внешних соединений"
+
+msgid "bir kabuğun girdi/çıktısı doğrudan ağ soketine bağlı; ters kabuk belirtisi"
+msgstr "ввод/вывод оболочки напрямую связан с сетевым сокетом; признак обратной оболочки"
+
+msgid "sürecin girdisi ve çıktısı doğrudan ağ soketine bağlı; uzaktan komut kanalı olabilir"
+msgstr "ввод и вывод процесса напрямую связаны с сетевым сокетом; возможен канал удалённых команд"
+
+msgid "kabuk ya da betik yorumlayıcısı"
+msgstr "оболочка или интерпретатор сценариев"
+
+msgid "internetten indirilen kod doğrudan kabuğa veriliyor (curl|sh)"
+msgstr "код из интернета передаётся прямо в оболочку (curl|sh)"
+
+msgid "gizlenmiş (base64/hex) yük çözülüp çalıştırılıyor"
+msgstr "скрытая нагрузка (base64/hex) раскодируется и выполняется"
+
+msgid "/dev/tcp ile ağ bağlantısı; ters kabuk kalıbı"
+msgstr "сетевое соединение через /dev/tcp; шаблон обратной оболочки"
+
+msgid "bilinen ters kabuk kalıbı (nc -e, socat exec, dup2+pty)"
+msgstr "известный шаблон обратной оболочки (nc -e, socat exec, dup2+pty)"
+
+msgid "içerik gizlenmiş/karartılmış"
+msgstr "содержимое скрыто/запутано"
+
+msgid "yetki yükseltme denemesi (setuid, sudoers, shadow)"
+msgstr "попытка повышения прав (setuid, sudoers, shadow)"
+
+msgid "kalıcılık kurmaya çalışıyor (cron, systemd, autostart, ssh anahtarı)"
+msgstr "пытается закрепиться (cron, systemd, autostart, ключ ssh)"
+
+msgid "/etc/ld.so.preload'a dokunuyor; tüm süreçlere kod enjekte edilebilir"
+msgstr "трогает /etc/ld.so.preload; код можно внедрить во все процессы"
+
+msgid "LD_PRELOAD ile kitaplık enjeksiyonu"
+msgstr "внедрение библиотеки через LD_PRELOAD"
+
+msgid "günlük/geçmiş silerek iz gizliyor"
+msgstr "скрывает следы, удаляя журналы/историю"
+
+msgid "güvenlik denetimlerini kapatmaya çalışıyor"
+msgstr "пытается отключить средства защиты"
+
+msgid "çekirdek modülü yüklüyor"
+msgstr "загружает модуль ядра"
+
+msgid "kripto para madencisi izleri"
+msgstr "следы майнера криптовалют"
+
+msgid "kurulum paketi/çalıştırılabilir paket"
+msgstr "установочный/исполняемый пакет"
+
+msgid "çalıştırma izni verilmiş"
+msgstr "разрешено выполнение"
+
+msgid "derlenmiş Linux ikilisi"
+msgstr "скомпилированный двоичный файл Linux"
+
+msgid "uzantısı belge/resim gibi görünüyor ama içi çalıştırılabilir"
+msgstr "расширение как у документа/изображения, но содержимое исполняемое"
+
+msgid "web tarayıcısı bir kabuk/indirici başlattı"
+msgstr "веб-браузер запустил оболочку/загрузчик"
+
+msgid "başka bir süreç tarayıcı profiline (parolalar, çerezler) erişiyor"
+msgstr "другой процесс обращается к профилю браузера (пароли, cookie)"
+
+msgid "tarayıcı eklenti dizini değişti"
+msgstr "каталог расширений браузера изменился"
+
+msgid "klavye/fare (HID) sınıfı; tuş vuruşu enjekte edebilir (BadUSB)"
+msgstr "класс клавиатура/мышь (HID); может подставлять нажатия (BadUSB)"
+
+msgid "aynı cihaz hem klavye hem depolama gibi davranıyor"
+msgstr "одно устройство ведёт себя и как клавиатура, и как накопитель"
+
+msgid "yığın depolama cihazı"
+msgstr "запоминающее устройство"
+
+msgid "yeni ağ adaptörü; trafik başka yoldan çıkabilir"
+msgstr "новый сетевой адаптер; трафик может пойти другим путём"
+
+msgid "Thunderbolt/PCI cihazı; doğrudan bellek erişimi (DMA) yapabilir"
+msgstr "устройство Thunderbolt/PCI; возможен прямой доступ к памяти (DMA)"
+
+msgid "onaylı cihazlar listesinde değil"
+msgstr "нет в списке одобренных устройств"
+
+msgid "politika gereği yetkisiz bırakıldı"
+msgstr "оставлено без разрешения согласно политике"
+
+msgid "Kargu'nun kendisini hedefliyor"
+msgstr "нацелен на сам Kargu"
+
+msgid "bilinen bir hata ayıklayıcı"
+msgstr "известный отладчик"
+
+msgid "yalnız kendi alt sürecini izliyor"
+msgstr "следит только за своим дочерним процессом"
+
+msgid "başka bir kullanıcının sürecine dokunuyor"
+msgstr "трогает процесс другого пользователя"
+
+msgid "sistem çözümleyicisini atlayarak DNS sorgusu"
+msgstr "запрос DNS в обход системного распознавателя"
+
+msgid "giden trafik birden arttı"
+msgstr "исходящий трафик внезапно вырос"
+
+msgid "güvenli bir ayar zayıflatıldı"
+msgstr "ослаблена безопасная настройка"
+
+msgid "Kargu dosyaları değiştirildi"
+msgstr "файлы Kargu изменены"
+
+msgid "izin listesinde"
+msgstr "в списке разрешённых"
+
+msgid "gösterdiği yol gerçekte çalışan dosya değil; süreç kendi bağlama ad alanında başka bir dosyayı o yola bağlamış (kimlik gizleme)"
+msgstr "показанный путь — не тот файл, что работает на самом деле; процесс в своём пространстве монтирования привязал к этому пути другой файл (сокрытие личности)"
+
+msgid "diske yazılmadan bellekten (memfd) çalıştırılıyor; dosyasız kötü amaçlı yazılım tekniği"
+msgstr "выполняется из памяти (memfd) без записи на диск; приём бесфайловых вредоносных программ"
+
+msgid "çekirdek olay kuyruğu taştı; bu sırada oluşan dosya/süreç olayları kaçırılmış olabilir"
+msgstr "очередь событий ядра переполнилась; события файлов/процессов могли быть пропущены"
+
+msgid "bilinmeyen süreç"
+msgstr "неизвестный процесс"
+
+msgid "{}{} yeni bir port dinlemeye açtı: {}"
+msgstr "{}{} начал слушать новый порт: {}"
+
+msgid "{}{} dışarıya bağlandı: {}"
+msgstr "{}{} подключился наружу: {}"
+
+msgid "Olası ters kabuk: {}{} → {}"
+msgstr "Возможная обратная оболочка: {}{} → {}"
+
+msgid "Giden trafik ani yükseldi: {} ({})"
+msgstr "Резкий рост исходящего трафика: {} ({})"
+
+msgid "tüm arayüzler"
+msgstr "все интерфейсы"
+
+msgid "{}{} sistem dışı bir DNS sunucusuna soruyor: {}"
+msgstr "{}{} обращается к несистемному серверу DNS: {}"
+
+msgid "Yeni cihaz takıldı: {} ({})"
+msgstr "Подключено новое устройство: {} ({})"
+
+msgid "adsız cihaz"
+msgstr "безымянное устройство"
+
+msgid "Cihaz çıkarıldı: {}"
+msgstr "Устройство извлечено: {}"
+
+msgid "Şüpheli çalıştırma: {}{}"
+msgstr "Подозрительный запуск: {}{}"
+
+msgid "Çekirdek modülü yüklendi/yükleniyor: {}"
+msgstr "Модуль ядра загружен/загружается: {}"
+
+msgid "{} başka bir sürece bağlandı (ptrace): {}"
+msgstr "{} подключился к другому процессу (ptrace): {}"
+
+msgid "bir süreç"
+msgstr "процесс"
+
+msgid "Kitaplık enjeksiyonu (LD_PRELOAD): {}{}"
+msgstr "Внедрение библиотеки (LD_PRELOAD): {}{}"
+
+msgid "Riskli dosya oluştu: {}"
+msgstr "Появился опасный файл: {}"
+
+msgid "Tarayıcı riski: {}"
+msgstr "Риск браузера: {}"
+
+msgid "Çalıştırma engellendi: {}"
+msgstr "Запуск предотвращён: {}"
+
+msgid "Sistem sertliği zayıf: {}"
+msgstr "Слабая защита системы: {}"
+
+msgid "Süreci sonlandır (port kapanır)"
+msgstr "Завершить процесс (порт закроется)"
+
+msgid "Süreci sonlandır (bağlantı kopar)"
+msgstr "Завершить процесс (соединение прервётся)"
+
+msgid "Tanıdık ve beklenen ise izin listesine ekle"
+msgstr "Если он знаком и ожидаем, добавить в список разрешённых"
+
+msgid "Süreci hemen sonlandır"
+msgstr "Немедленно завершить процесс"
+
+msgid "Dosyayı karantinaya al"
+msgstr "Поместить файл в карантин"
+
+msgid "Dosyayı karantinaya al (çalıştırılamaz hale gelir)"
+msgstr "Поместить файл в карантин (станет неисполняемым)"
+
+msgid "Güvendiğiniz bir dosyaysa izin ver"
+msgstr "Разрешить, если доверяете файлу"
+
+msgid "Cihazı tanıyorsanız etkinleştir"
+msgstr "Включить устройство, если оно вам знакомо"
+
+msgid "Cihazı devre dışı bırak"
+msgstr "Отключить устройство"
+
+msgid "Bu cihaza kalıcı olarak güven"
+msgstr "Всегда доверять этому устройству"
+
+msgid "Önerilen sertlik profilini uygula (kargu sertlestir)"
+msgstr "Применить рекомендуемый профиль защиты (kargu sertlestir)"
+
+msgid "`kargu portlar` ile en çok bağlantısı olan süreci bulun"
+msgstr "Найдите процесс с наибольшим числом соединений: `kargu portlar`"
+
+msgid "`modinfo` ile modülün kaynağını doğrulayın; tanımıyorsanız yeniden başlatın"
+msgstr "Проверьте происхождение модуля через `modinfo`; если не знаете его, перезагрузите компьютер"
+
+msgid "Kargu dosyalarını paket sürümüyle karşılaştırın ({})"
+msgstr "Сравните файлы Kargu с версией пакета ({})"
+
+msgid "Süreç ağacını ve dosyanın kaynağını inceleyin"
+msgstr "Изучите дерево процессов и происхождение файла"
+
+msgid "Yeni dinlenen port saldırı yüzeyini büyütür; beklemediğiniz bir servisse arka kapı olabilir."
+msgstr "Новый слушающий порт расширяет поверхность атаки; если службу не ждали, это может быть чёрный ход."
+
+msgid "Daha önce görülmemiş bir dış bağlantı; veri sızdırma ya da komuta sunucusu olabilir."
+msgstr "Ранее не встречавшееся внешнее соединение; возможна утечка данных или командный сервер."
+
+msgid "Ani giden trafik büyük bir veri sızdırmasının belirtisi olabilir."
+msgstr "Внезапный исходящий трафик может означать крупную утечку данных."
+
+msgid "Sistem çözümleyicisini atlayan DNS, DNS tüneli ya da filtre atlatma olabilir."
+msgstr "DNS в обход системного распознавателя может быть туннелем DNS или обходом фильтра."
+
+msgid "Tanınmayan donanım kötü amaçlı (BadUSB, ağ adaptörü) olabilir."
+msgstr "Неизвестное оборудование может быть вредоносным (BadUSB, сетевой адаптер)."
+
+msgid "Bilgi amaçlı."
+msgstr "Для сведения."
+
+msgid "Çekirdek modülleri tam yetkiyle çalışır; rootkit'ler bu yolla yüklenir."
+msgstr "Модули ядра работают с полными правами; так загружаются руткиты."
+
+msgid "ptrace ile başka sürecin belleği okunup kod enjekte edilebilir."
+msgstr "Через ptrace можно читать память другого процесса и внедрять код."
+
+msgid "LD_PRELOAD ile programlara gizlice kod yüklenebilir."
+msgstr "Через LD_PRELOAD можно незаметно загрузить код в программы."
+
+msgid "Önerilen çekirdek güvenlik ayarlarından sapma istismarı kolaylaştırır."
+msgstr "Отклонение от рекомендуемых настроек безопасности ядра облегчает взлом."
+
+msgid "Kargu'nun kendi durum bildirimi."
+msgstr "Сообщение о состоянии самого Kargu."
+
+msgid "Bu davranış bilinen saldırı tekniklerine benziyor."
+msgstr "Это поведение похоже на известные приёмы атак."
+
+msgid "çekirdek adreslerini gizler (KASLR atlatmayı zorlaştırır)"
+msgstr "скрывает адреса ядра (затрудняет обход KASLR)"
+
+msgid "dmesg'i yalnız root okur"
+msgstr "dmesg читает только root"
+
+msgid "ayrıcalıksız eBPF kapalı (çok sayıda çekirdek açığının giriş yolu)"
+msgstr "eBPF без прав отключён (путь ко многим уязвимостям ядра)"
+
+msgid "BPF JIT sertleştirme (JIT spraying)"
+msgstr "защита BPF JIT (JIT spraying)"
+
+msgid "süreçler yalnız kendi çocuklarını ptrace edebilir"
+msgstr "процессы могут применять ptrace только к своим потомкам"
+
+msgid "perf olaylarını ayrıcalıksızlara kapatır"
+msgstr "закрывает события perf для пользователей без прав"
+
+msgid "çalışırken başka çekirdek yüklenemez (yeniden başlatana dek geri alınamaz)"
+msgstr "во время работы нельзя загрузить другое ядро (необратимо до перезагрузки)"
+
+msgid "tty hat disiplini modüllerinin otomatik yüklenmesini kapatır"
+msgstr "отключает автозагрузку модулей дисциплины линии tty"
+
+msgid "yapışkan dizinlerde sembolik bağ saldırılarına karşı"
+msgstr "от атак с символическими ссылками в sticky-каталогах"
+
+msgid "sabit bağ saldırılarına karşı"
+msgstr "от атак с жёсткими ссылками"
+
+msgid "/tmp FIFO saldırılarına karşı"
+msgstr "от атак FIFO в /tmp"
+
+msgid "/tmp dosya ele geçirme saldırılarına karşı"
+msgstr "от захвата файлов в /tmp"
+
+msgid "setuid programlar bellek dökümü bırakmaz"
+msgstr "программы setuid не оставляют дампов памяти"
+
+msgid "SYN taşkınına karşı"
+msgstr "от SYN-флуда"
+
+msgid "sahte kaynak adresli paketleri düşürür"
+msgstr "отбрасывает пакеты с поддельным адресом источника"
+
+msgid "ICMP yönlendirmeleriyle trafik saptırmaya karşı"
+msgstr "от увода трафика через перенаправления ICMP"
+
+msgid "ICMP yönlendirmeleri (yeni arayüzler)"
+msgstr "перенаправления ICMP (новые интерфейсы)"
+
+msgid "IPv6 ICMP yönlendirmeleri"
+msgstr "перенаправления ICMP IPv6"
+
+msgid "yönlendirici değilse ICMP yönlendirmesi göndermez"
+msgstr "не отправляет перенаправления ICMP, если это не маршрутизатор"
+
+msgid "kaynak yönlendirmeli paketleri reddeder"
+msgstr "отклоняет пакеты с маршрутизацией от источника"
+
+msgid "smurf saldırılarına karşı"
+msgstr "от атак smurf"
+
+msgid "olanaksız adresli paketleri günlüğe yazar"
+msgstr "записывает пакеты с невозможными адресами"
+
+msgid "{} sertlik ayarı önerilenin altında"
+msgstr "Параметров защиты ниже рекомендуемого: {}"
+
+msgid "Çekirdek modülü yüklendi: {}"
+msgstr "Загружен модуль ядра: {}"
+
+msgid "Kargu dosyası değişti: {}"
+msgstr "Изменён файл Kargu: {}"
+
+msgid "Süreç izleme başlatılamadı: {}"
+msgstr "Не удалось запустить наблюдение за процессами: {}"
+
+msgid "Süreç olayları taştı; çalışan süreçler yeniden taranıyor"
+msgstr "События процессов переполнились; запущенные процессы проверяются заново"
+
+msgid "dinamik bağlayıcıyla"
+msgstr "через динамический компоновщик"
+
+msgid "{} — {} çalıştırma durduruldu"
+msgstr "{} — запуск {} остановлен"
+
+msgid "{} çalıştırıldı"
+msgstr "{} запущен"
+
+msgid "{} (dönemsel taramada bulundu)"
+msgstr "{} (найдено при периодической проверке)"
+
+msgid "izleme sınırına ulaşıldı"
+msgstr "достигнут предел наблюдения"
+
+msgid "çekirdek inotify sınırı (fs.inotify.max_user_watches) doldu"
+msgstr "исчерпан предел inotify ядра (fs.inotify.max_user_watches)"
+
+msgid "Bazı dizinler izlenemiyor: {}"
+msgstr "Некоторые папки нельзя наблюдать: {}"
+
+msgid "Dosya izleme başlatılamadı"
+msgstr "Не удалось запустить наблюдение за файлами"
+
+msgid "Dosya olayları taştı; izlenen dizinler yeniden taranıyor"
+msgstr "События файлов переполнились; наблюдаемые папки проверяются заново"
+
+msgid "İzlenen dizin kayboldu: {} (yeniden oluşursa izlenir)"
+msgstr "Наблюдаемая папка исчезла: {} (при появлении снова будет наблюдаться)"
+
+msgid "/etc/ld.so.preload değişti"
+msgstr "/etc/ld.so.preload изменён"
+
+msgid "tarayıcı"
+msgstr "браузер"
+
+msgid "{} eklentisi {}: {}"
+msgstr "Расширение {} {}: {}"
+
+msgid "{} oluştu"
+msgstr "{} создан"
+
+msgid "adsız USB cihazı"
+msgstr "USB-устройство без имени"
+
+msgid "ses"
+msgstr "звук"
+
+msgid "iletişim (CDC)"
+msgstr "связь (CDC)"
+
+msgid "HID (klavye/fare)"
+msgstr "HID (клавиатура/мышь)"
+
+msgid "görüntü"
+msgstr "изображение"
+
+msgid "yazıcı"
+msgstr "принтер"
+
+msgid "yığın depolama"
+msgstr "накопитель"
+
+msgid "akıllı kart"
+msgstr "смарт-карта"
+
+msgid "kablosuz denetleyici"
+msgstr "беспроводной контроллер"
+
+msgid "çok amaçlı"
+msgstr "многоцелевое"
+
+msgid "uygulamaya özel"
+msgstr "зависит от приложения"
+
+msgid "üreticiye özel"
+msgstr "зависит от производителя"
+
+msgid "diğer"
+msgstr "другое"
+
+msgid "Cihaz izleme başlatılamadı: {}"
+msgstr "Не удалось запустить наблюдение за устройствами: {}"
+
+msgid "{} (Kargu başlamadan önce takılmış)"
+msgstr "{} (подключено до запуска Kargu)"
+
+msgid "USB cihazı"
+msgstr "USB-устройство"
+
+msgid "Yeni ağ arayüzü: {}"
+msgstr "Новый сетевой интерфейс: {}"
+
+msgid "ağ arayüzü {}"
+msgstr "сетевой интерфейс {}"
+
+msgid "Yeni {} cihazı"
+msgstr "Новое устройство: {}"
+
+msgid "{} takıldı"
+msgstr "{} подключено"
+
+msgid "ilk açılışta takılı: {}"
+msgstr "подключено при первом запуске: {}"
+
+msgid "engelle politikasına geçerken takılı: {}"
+msgstr "подключено при переходе к политике блокировки: {}"
+
+msgid "{} {} portunu dinlemeye açtı"
+msgstr "{} начал слушать порт {}"
+
+msgid "{} girdi/çıktısı {} adresine bağlı"
+msgstr "Ввод-вывод {} связан с {}"
+
+msgid "{} doğrudan {} DNS sunucusuna soruyor"
+msgstr "{} напрямую обращается к DNS-серверу {}"
+
+msgid "Giden trafik {} (ortalama {})"
+msgstr "Исходящий трафик {} (среднее {})"
+
+msgid "Çalıştırma denetimi başlatılamadı (engelle politikası etkisiz): {}"
+msgstr "Не удалось запустить контроль запуска (политика блокировки не действует): {}"
+
+msgid "Çalıştırma denetimi hiçbir dosya sistemine kurulamadı"
+msgstr "Контроль запуска не удалось установить ни на одну файловую систему"
+
+msgid "Çalıştırma denetimi {} dosya sisteminde etkin ({} süperblok, {} bağlama işareti)"
+msgstr "Контроль запуска действует на файловых системах: {} (суперблоков {}, меток монтирования {})"
+
+msgid "Çalıştırma denetimi şu yerlerde yalnız Kargu'nun kendi bağlama ad alanında etkili olabilir: {}"
+msgstr "Контроль запуска может действовать только в собственном пространстве монтирования Kargu для: {}"
+
+msgid "{} çalıştırılması engellendi"
+msgstr "Запуск {} заблокирован"
+
+msgid "izin listesine eklendi: {}"
+msgstr "добавлено в список разрешённых: {}"
+
+msgid "sysctl uygulamak için: sudo kargu sertlestir"
+msgstr "Чтобы применить sysctl: sudo kargu sertlestir"
+
+msgid "'incele' elle yapılır"
+msgstr "'incele' выполняется вручную"
+
+msgid "başlangıç sayı olmalı"
+msgstr "начало должно быть числом"
+
+msgid "pid sayı olmalı"
+msgstr "pid должен быть числом"
+
+msgid "bu süreç sonlandırılamaz"
+msgstr "этот процесс нельзя завершить"
+
+msgid "süreç yok"
+msgstr "процесса нет"
+
+msgid "süreç değişmiş: PID artık başka bir sürece ait; sonlandırılmadı"
+msgstr "процесс изменился: PID теперь принадлежит другому процессу; не завершён"
+
+msgid "systemd sonlandırılamaz"
+msgstr "systemd нельзя завершить"
+
+msgid "{} (PID {}) sonlandırıldı"
+msgstr "{} (PID {}) завершён"
+
+msgid "{} (PID {}) zorla sonlandırıldı (SIGKILL)"
+msgstr "{} (PID {}) завершён принудительно (SIGKILL)"
+
+msgid "geçersiz USB veri yolu kimliği"
+msgstr "недопустимый идентификатор шины USB"
+
+msgid "bu portta USB cihazı yok"
+msgstr "в этом порту нет USB-устройства"
+
+msgid "{} portundaki cihaz değişmiş ({}, {}); olaydaki cihaz değil, işlem yapılmadı"
+msgstr "устройство в порту {} сменилось ({}, {}); это не то, что в событии, ничего не сделано"
+
+msgid "etkinleştirildi"
+msgstr "включено"
+
+msgid "devre dışı bırakıldı"
+msgstr "отключено"
+
+msgid "yalnız /tmp, /var/tmp, /dev/shm, /run/user, /run/lock ve /home altındaki dosyalar karantinaya alınır (mutlak, '..' içermeyen yol)"
+msgstr "в карантин помещаются только файлы из /tmp, /var/tmp, /dev/shm, /run/user, /run/lock и /home (абсолютный путь без '..')"
+
+msgid "dosyanın birden çok sabit bağı var; elle inceleyin"
+msgstr "у файла несколько жёстких ссылок; проверьте вручную"
+
+msgid "dosya işlem sırasında değişti; karantina iptal edildi"
+msgstr "файл изменился во время операции; карантин отменён"
+
+msgid "{} silinemedi: {}"
+msgstr "не удалось удалить {}: {}"
+
+msgid "yetki yok: '{}' grubuna katılın"
+msgstr "нет прав: вступите в группу '{}'"
+
+msgid "geçersiz JSON"
+msgstr "недопустимый JSON"
+
+msgid "#{} son {} olay arasında yok"
+msgstr "#{} нет среди последних {} событий"
+
+msgid "bu işlem için root ya da '{}' grubu gerekli"
+msgstr "для этого нужен root или группа '{}'"
+
+msgid "{} ayar uygulandı, /etc/sysctl.d/99-kargu.conf yazıldı"
+msgstr "Применено параметров: {}, записан /etc/sysctl.d/99-kargu.conf"
+
+msgid "YZ kapalı (yz_etkin = hayir)"
+msgstr "ИИ выключен (yz_etkin = hayir)"
+
+msgid "#{} bulunamadı"
+msgstr "#{} не найден"
+
+msgid "#{} YZ'ye soruldu; yanıt olay akışında güncelleme olarak gelir"
+msgstr "#{} отправлен ИИ; ответ придёт обновлением в потоке событий"
+
+msgid "analiz hattı hazır değil"
+msgstr "конвейер анализа не готов"
+
+msgid "{} = {} kaydedildi; Kargu yeniden başlıyor"
+msgstr "{} = {} сохранено; Kargu перезапускается"
+
+msgid "uzak_abone yalnız root (Uzak Yönetim ajanı) içindir"
+msgstr "uzak_abone только для root (агент Удалённого управления)"
+
+msgid "Kargu bağımsız çalışıyor (calisma_kipi = bagimsiz); olaylar makineden çıkmaz"
+msgstr "Kargu работает автономно (calisma_kipi = bagimsiz); события не покидают машину"
+
+msgid "merkeze olay akışı başladı"
+msgstr "поток событий в центр запущен"
+
+msgid "olay akışı başladı"
+msgstr "поток событий запущен"
+
+msgid "eylem için root ya da '{}' grubu gerekli"
+msgstr "для действия нужен root или группа '{}'"
+
+msgid "bilinmeyen eylem"
+msgstr "неизвестное действие"
+
+msgid "Kargu bağımsız çalışıyor; sunucu eylem isteyemez"
+msgstr "Kargu работает автономно; сервер не может запрашивать действия"
+
+msgid "bu makinenin yerel ayarı (uzak_eylem = {}) sunucunun '{}' istemesine izin vermiyor"
+msgstr "местная настройка этой машины (uzak_eylem = {}) не разрешает серверу запрашивать '{}'"
+
+msgid "'{}' grubundasınız ama soket erişimi reddedildi; soket izinlerini denetleyin."
+msgstr "Вы в группе '{}', но доступ к сокету отклонён; проверьте права на сокет."
+
+msgid "'{}' grubuna eklendiniz ama bu oturum eklemeden önce açıldı. Oturumu kapatıp yeniden açın."
+msgstr "Вас добавили в группу '{}', но этот сеанс начат раньше. Выйдите и войдите снова."
+
+msgid "'{}' grubunda değilsiniz: sudo gpasswd -a {} {}, ardından oturumu kapatıp açın."
+msgstr "Вы не в группе '{}': sudo gpasswd -a {} {}, затем выйдите и войдите снова."
+
+msgid "erişim reddedildi — {}"
+msgstr "доступ запрещён — {}"
+
+msgid "{}: {} — kargud çalışmıyor olabilir (sudo systemctl status kargud)"
+msgstr "{}: {} — возможно, kargud не запущен (sudo systemctl status kargud)"
+
+msgid "yanıt: {}"
+msgstr "ответ: {}"
+
+msgid "izin listesinde yok: {} {}"
+msgstr "нет в списке разрешённых: {} {}"
+
+msgid "izin listesinden çıkarıldı: {} {}"
+msgstr "удалено из списка разрешённых: {} {}"
+
+msgid "geçersiz ad"
+msgstr "недопустимое имя"
+
+msgid "kaynak yolu kaydı yok"
+msgstr "исходный путь не записан"
+
+msgid "kaynak yolu izinli alanda değil"
+msgstr "исходный путь вне разрешённой области"
+
+msgid "{} zaten var; önce onu taşıyın"
+msgstr "{} уже существует; сначала переместите его"
+
+msgid "geri yüklendi (çalıştırma izni kaldırıldı): {}"
+msgstr "восстановлено (право на запуск снято): {}"
+
+msgid "kalıcı olarak silindi: {}"
+msgstr "удалено навсегда: {}"
+
+msgid "'{}' panelden değiştirilemez"
+msgstr "'{}' нельзя изменить из панели"
+
+msgid "geçersiz değer"
+msgstr "недопустимое значение"
+
+msgid "KURULU"
+msgstr "УСТАНОВЛЕНО"
+
+msgid "SYN_GÖNDERİLDİ"
+msgstr "SYN_ОТПРАВЛЕН"
+
+msgid "DİNLİYOR"
+msgstr "СЛУШАЕТ"
+
+msgid "AÇIK"
+msgstr "ОТКРЫТ"
+
+msgid "BAĞLI"
+msgstr "ПРИВЯЗАН"
+
+msgid "DİĞER"
+msgstr "ДРУГОЕ"
+
+msgid "devre açık (YZ geçici olarak atlanıyor)"
+msgstr "предохранитель сработал (ИИ временно пропускается)"
+
+msgid "bağlanılamadı: {}"
+msgstr "не удалось подключиться: {}"
+
+msgid "zaman aşımı"
+msgstr "время ожидания истекло"
+
+msgid "geçersiz yanıt: {}"
+msgstr "недопустимый ответ: {}"
+
+msgid "adres çözülemedi"
+msgstr "адрес не найден"
+
+msgid "{} adresindeki dinleyici beklenen YZ servisine ait değil (sahip uid {})"
+msgstr "служба по адресу {} не является ожидаемой службой ИИ (uid владельца {})"
+
+msgid "yanıt çok büyük"
+msgstr "ответ слишком большой"
+
+msgid "HTTP başlığı eksik"
+msgstr "нет заголовка HTTP"
+
+msgid "durum satırı"
+msgstr "строка состояния"
+
+msgid "içerik JSON değil: {}"
+msgstr "содержимое не JSON: {}"
+
+msgid "{} (YZ notu, daha düşük risk gördü: {})"
+msgstr "{} (примечание ИИ, риск оценён ниже: {})"
+
+msgid "bilgi"
+msgstr "сведения"
+
+msgid "orta"
+msgstr "средний"
+
+msgid "kritik"
+msgstr "критический"
+
+msgid "AĞIR TEKME"
+msgstr "МОЩНЫЙ ПИНОК"
+
+msgid "HIZLI YUMRUK"
+msgstr "БЫСТРЫЙ УДАР"
+
+msgid "HAFİF VURUŞ"
+msgstr "ЛЁГКИЙ УДАР"
+
+msgid "ENERJİ DALGASI"
+msgstr "ВОЛНА ЭНЕРГИИ"
+
+msgid "1. OYUNCU"
+msgstr "ИГРОК 1"
+
+msgid "2. OYUNCU"
+msgstr "ИГРОК 2"
+
+msgid "Birinci oyuncu turu aldı"
+msgstr "Первый игрок берёт раунд"
+
+msgid "İkinci oyuncu turu aldı"
+msgstr "Второй игрок берёт раунд"
+
+msgid "Berabere!"
+msgstr "Ничья!"
+
+msgid "BLOK!"
+msgstr "БЛОК!"
+
+msgid "Blok!"
+msgstr "Блок!"
+
+msgid "SERSEMLEDİ!"
+msgstr "ОГЛУШЕНИЕ!"
+
+msgid "ENERJİ DALGASI!"
+msgstr "ВОЛНА ЭНЕРГИИ!"
+
+msgid "Enerji dalgası!"
+msgstr "Волна энергии!"
+
+msgid "Dövüş!"
+msgstr "Бой!"
+
+msgid "Birinci oyuncu kazandı!"
+msgstr "Победил первый игрок!"
+
+msgid "İkinci oyuncu kazandı!"
+msgstr "Победил второй игрок!"
+
+msgid "SÜRE DOLDU — SIRADAKİ SORU"
+msgstr "ВРЕМЯ ВЫШЛО — СЛЕДУЮЩИЙ ВОПРОС"
+
+msgid "BLOKLANDI  -{}"
+msgstr "БЛОК  -{}"
+
+msgid "SÜRE BİTTİ!"
+msgstr "ВРЕМЯ ВЫШЛО!"
+
+msgid "Süre bitti!"
+msgstr "Время вышло!"
+
+msgid "Çok çalışmalısın!"
+msgstr "Нужно больше заниматься!"
+
+msgid "TEBRİKLER!"
+msgstr "ПОЗДРАВЛЯЕМ!"
+
+msgid "Daha çok çalışmalısın!"
+msgstr "Нужно заниматься ещё больше!"
+
+msgid "Çarpım Dövüşü"
+msgstr "Битва умножения"
+
+msgid "Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri"
+msgstr "Свободная программа: GNU GPL 3.0 или новее"
+
+msgid "KAPAT"
+msgstr "ЗАКРЫТЬ"
+
+msgid "KOLAY"
+msgstr "ЛЕГКО"
+
+msgid "ORTA"
+msgstr "СРЕДНЕ"
+
+msgid "USTA"
+msgstr "МАСТЕР"
+
+msgid "1'den 5'e çarpımlar"
+msgstr "Умножение от 1 до 5"
+
+msgid "6, 7, 8 ve 9'un çarpımları"
+msgstr "Умножение на 6, 7, 8 и 9"
+
+msgid "Karışık: tüm tablo"
+msgstr "Смешанно: вся таблица"
+
+msgid "Kalın yazı tipi bulunamadı (fonts-dejavu-core paketi kurulu olmalı)"
+msgstr "Жирный шрифт не найден (нужен пакет fonts-dejavu-core)"
+
+msgid "Birinci tur"
+msgstr "Раунд первый"
+
+msgid "İkinci tur"
+msgstr "Раунд второй"
+
+msgid "Üçüncü tur"
+msgstr "Раунд третий"
+
+msgid "Dördüncü tur"
+msgstr "Раунд четвёртый"
+
+msgid "Beşinci tur"
+msgstr "Раунд пятый"
+
+msgid "Son tur"
+msgstr "Последний раунд"
+
+msgid "Aferin!"
+msgstr "Молодец!"
+
+msgid "Bravo!"
+msgstr "Браво!"
+
+msgid "Harika!"
+msgstr "Отлично!"
+
+msgid "Süpersin!"
+msgstr "Ты супер!"
+
+msgid "Çok güzel!"
+msgstr "Очень хорошо!"
+
+msgid "Tebrikler!"
+msgstr "Поздравляем!"
+
+msgid "Şimşek gibi!"
+msgstr "Как молния!"
+
+msgid "Çok hızlısın!"
+msgstr "Очень быстро!"
+
+msgid "Müthiş refleks!"
+msgstr "Отличная реакция!"
+
+msgid "İşte böyle!"
+msgstr "Вот так!"
+
+msgid "Gördün mü, yapabilirsin!"
+msgstr "Видишь, у тебя получается!"
+
+msgid "Durdurulamıyorsun!"
+msgstr "Тебя не остановить!"
+
+msgid "Seri devam ediyor!"
+msgstr "Серия продолжается!"
+
+msgid "Süper güç hazır!"
+msgstr "Суперсила готова!"
+
+msgid "SÜPER GÜÇ HAZIR!"
+msgstr "СУПЕРСИЛА ГОТОВА!"
+
+msgid "İŞTE BÖYLE!"
+msgstr "ВОТ ТАК!"
+
+msgid "YAPABİLİRSİN!"
+msgstr "У ТЕБЯ ПОЛУЧИТСЯ!"
+
+msgid "DURDURULAMAZ!"
+msgstr "НЕ ОСТАНОВИТЬ!"
+
+msgid "SERİ DEVAM!"
+msgstr "СЕРИЯ ИДЁТ!"
+
+msgid "ŞİMŞEK GİBİ!"
+msgstr "КАК МОЛНИЯ!"
+
+msgid "ÇOK HIZLISIN!"
+msgstr "ОЧЕНЬ БЫСТРО!"
+
+msgid "MÜTHİŞ REFLEKS!"
+msgstr "ОТЛИЧНАЯ РЕАКЦИЯ!"
+
+msgid "AFERİN!"
+msgstr "МОЛОДЕЦ!"
+
+msgid "BRAVO!"
+msgstr "БРАВО!"
+
+msgid "HARİKA!"
+msgstr "ОТЛИЧНО!"
+
+msgid "SÜPERSİN!"
+msgstr "ТЫ СУПЕР!"
+
+msgid "ÇOK GÜZEL!"
+msgstr "ОЧЕНЬ ХОРОШО!"
+
+msgid "SES: AÇIK"
+msgstr "ЗВУК: ВКЛ"
+
+msgid "SES: KAPALI"
+msgstr "ЗВУК: ВЫКЛ"
+
+msgid "DÖVÜŞ!"
+msgstr "БОЙ!"
+
+msgid "ÇARPIM DÖVÜŞÜ"
+msgstr "БИТВА УМНОЖЕНИЯ"
+
+msgid "Çarpım tablosu ile iki kişilik dövüş — dokun ve başla!"
+msgstr "Бой на двоих с таблицей умножения — коснись и начинай!"
+
+msgid "ÇIKIŞ"
+msgstr "ВЫХОД"
+
+msgid "Sol yarı 1. oyuncunun, sağ yarı 2. oyuncunun.  Doğru cevaba ilk dokunan saldırır!"
+msgstr "Левая половина — игрок 1, правая — игрок 2.  Кто первым коснётся верного ответа, тот атакует!"
+
+msgid "1,5 sn altı: AĞIR TEKME  •  1,5–3 sn: HIZLI YUMRUK  •  Rakip 0,5 sn içinde bilirse: BLOK!"
+msgstr "Быстрее 1,5 с: МОЩНЫЙ ПИНОК  •  1,5–3 с: БЫСТРЫЙ УДАР  •  Соперник ответил за 0,5 с: БЛОК!"
+
+msgid "Yanlış cevap: 1,5 sn sersemleme   •   Üst üste 3 doğru: ÖZEL SALDIRI   •   2 turu alan kazanır"
+msgstr "Ошибка: оглушение 1,5 с   •   3 верных подряд: ОСОБАЯ АТАКА   •   Побеждает взявший 2 раунда"
+
+msgid "SÜPER"
+msgstr "СУПЕР"
+
+msgid "TUR {}"
+msgstr "РАУНД {}"
+
+msgid "TEKRAR"
+msgstr "ЕЩЁ РАЗ"
+
+msgid "EMİN MİSİN?"
+msgstr "УВЕРЕНЫ?"
+
+msgid "MENÜ"
+msgstr "МЕНЮ"
+
+msgid "ÇABUK! BLOK İÇİN CEVAPLA"
+msgstr "БЫСТРО! ОТВЕТЬ ДЛЯ БЛОКА"
+
+msgid "SERSEMLEDİN!"
+msgstr "ТЫ ОГЛУШЁН!"
+
+msgid "DOĞRU!"
+msgstr "ВЕРНО!"
+
+msgid "ÖZEL"
+msgstr "ОСОБАЯ"
+
+msgid "SALDIRI"
+msgstr "АТАКА"
+
+msgid "SON TUR"
+msgstr "ПОСЛЕДНИЙ РАУНД"
+
+msgid "TUR BİTTİ!"
+msgstr "РАУНД ОКОНЧЕН!"
+
+msgid "{} TURU ALDI"
+msgstr "{} БЕРЁТ РАУНД"
+
+msgid "BERABERE!"
+msgstr "НИЧЬЯ!"
+
+msgid "{} KAZANDI!"
+msgstr "{} ПОБЕЖДАЕТ!"
+
+msgid "Mod: {} ({})"
+msgstr "Режим: {} ({})"
+
+msgid "Doğru: {}"
+msgstr "Верно: {}"
+
+msgid "Yanlış: {}"
+msgstr "Неверно: {}"
+
+msgid "Başarı: %{}"
+msgstr "Успех: {}%"
+
+msgid "En uzun seri: {}"
+msgstr "Лучшая серия: {}"
+
+msgid "En hızlı: {} sn"
+msgstr "Быстрейший: {} с"
+
+msgid "En hızlı: —"
+msgstr "Быстрейший: —"
+
+msgid "Hiç cevap vermedin!"
+msgstr "Ни одного ответа!"
+
+msgid "Hiç yanlış yok!"
+msgstr "Ни одной ошибки!"
+
+msgid "Tekrar çalış:"
+msgstr "Повтори:"
+
+msgid "TEKRAR OYNA"
+msgstr "ИГРАТЬ СНОВА"
+
+msgid "ANA MENÜ"
+msgstr "ГЛАВНОЕ МЕНЮ"
+
+msgid "Çarpım Tablosu Oyunu"
+msgstr "Игра «Таблица умножения»"
+
+msgid "İki kişilik, dokunmatik tahta için çarpım tablosu dövüş oyunu"
+msgstr "Бой с таблицей умножения на двоих для сенсорной доски"
+
+msgid "Hazır!"
+msgstr "Готовы!"
+
+msgid "Birinci oyuncu vurdu!"
+msgstr "Попал первый игрок!"
+
+msgid "İkinci oyuncu vurdu!"
+msgstr "Попал второй игрок!"
+
+msgid "Gelme açısı, yansıma açısına eşit!"
+msgstr "Угол падения равен углу отражения!"
+
+msgid "Maç sayısı!"
+msgstr "Решающее очко!"
+
+msgid "Başla!"
+msgstr "Начали!"
+
+msgid "Son on saniye!"
+msgstr "Последние десять секунд!"
+
+msgid "Lazer Düellosu"
+msgstr "Лазерная дуэль"
+
+msgid "Temel açılar"
+msgstr "Основные углы"
+
+msgid "Dar ve geniş açılar"
+msgstr "Острые и тупые углы"
+
+msgid "Serbest açı ve normal"
+msgstr "Любой угол и нормаль"
+
+msgid "Aynalar 15°'lik adımlarla"
+msgstr "Зеркала вращаются с шагом"
+
+msgid "döner; tek yansıma"
+msgstr "15°; одно отражение"
+
+msgid "5°'lik adımlar; engellerin"
+msgstr "Шаг 5°; за препятствия"
+
+msgid "ardından 2 yansıma"
+msgstr "двумя отражениями"
+
+msgid "1° hassasiyet, hareketli"
+msgstr "Точность 1°, подвижные"
+
+msgid "engeller, yüzey normali"
+msgstr "препятствия, нормаль"
+
+msgid "Lazer Yansıtma Düellosu"
+msgstr "Дуэль лазерных отражений"
+
+msgid "Tam isabet!"
+msgstr "Точно в цель!"
+
+msgid "Harika açı!"
+msgstr "Отличный угол!"
+
+msgid "Mükemmel yansıma!"
+msgstr "Идеальное отражение!"
+
+msgid "Süper vuruş!"
+msgstr "Супервыстрел!"
+
+msgid "Işık ustası!"
+msgstr "Мастер света!"
+
+msgid "MÜKEMMEL YANSIMA!"
+msgstr "ИДЕАЛЬНОЕ ОТРАЖЕНИЕ!"
+
+msgid "IŞIK USTASI!"
+msgstr "МАСТЕР СВЕТА!"
+
+msgid "TAM İSABET!"
+msgstr "ТОЧНО В ЦЕЛЬ!"
+
+msgid "HARİKA AÇI!"
+msgstr "ОТЛИЧНЫЙ УГОЛ!"
+
+msgid "SÜPER VURUŞ!"
+msgstr "СУПЕРВЫСТРЕЛ!"
+
+msgid "HEDEF"
+msgstr "ЦЕЛЬ"
+
+msgid "TUR {} · {} · Işını karşı kristalde yarım saniye tut"
+msgstr "РАУНД {} · {} · Удержи луч полсекунды на кристалле напротив"
+
+msgid "AÇILAR: HEP AÇIK"
+msgstr "УГЛЫ: ВСЕГДА"
+
+msgid "AÇILAR: AÇIK"
+msgstr "УГЛЫ: ВКЛ"
+
+msgid "AÇILAR: KAPALI"
+msgstr "УГЛЫ: ВЫКЛ"
+
+msgid "Önerilen: {} yansıma"
+msgstr "Советуем отражений: {}"
+
+msgid "Önerilen: mavi {}, turuncu {} yansıma"
+msgstr "Советуем отражений: синему {}, оранжевому {}"
+
+msgid "{} VURDU!"
+msgstr "{} ПОПАДАЕТ!"
+
+msgid "{} yansıma · {} sn"
+msgstr "Отражений: {} · {} с"
+
+msgid "{}. ayna: gelme {}° = yansıma {}°"
+msgstr "Зеркало {}: падение {}° = отражение {}°"
+
+msgid "Gelme açısı = Yansıma açısı"
+msgstr "Угол падения = угол отражения"
+
+msgid "LAZER YANSITMA DÜELLOSU"
+msgstr "ДУЭЛЬ ЛАЗЕРНЫХ ОТРАЖЕНИЙ"
+
+msgid "Aynanı döndür, ışınını karşıdaki kristale yansıt!"
+msgstr "Поверни зеркало и направь луч на кристалл напротив!"
+
+msgid "Sol yarı 1. oyuncu (mavi), sağ yarı 2. oyuncu (turuncu) · 5 isabet ya da 2 dakika"
+msgstr "Слева игрок 1 (синий), справа игрок 2 (оранжевый) · 5 попаданий или 2 минуты"
+
+msgid "Aynayı halkasından tut ve parmağını çevirerek döndür. İki oyuncu aynı anda oynar."
+msgstr "Возьми зеркало за кольцо и вращай пальцем. Оба играют одновременно."
+
+msgid "Açı yardımı düğmesi yüzey normalini ve gelme/yansıma açılarını gösterir."
+msgstr "Кнопка подсказки показывает нормаль и углы падения и отражения."
+
+msgid "Mod: {} ({})  ·  Skor {} – {}"
+msgstr "Режим: {} ({})  ·  Счёт {} – {}"
+
+msgid "İsabet: {}"
+msgstr "Попадания: {}"
+
+msgid "Toplam yansıma: {}"
+msgstr "Всего отражений: {}"
+
+msgid "İsabet başına yansıma: {}"
+msgstr "Отражений на попадание: {}"
+
+msgid "En hızlı isabet: {} sn"
+msgstr "Быстрейшее попадание: {} с"
+
+msgid "En hızlı isabet: —"
+msgstr "Быстрейшее попадание: —"
+
+msgid "İki kişilik, dokunmatik tahta için ayna, yansıma ve açı oyunu"
+msgstr "Игра о зеркалах, отражении и углах на двоих для сенсорной доски"
+
+msgid "Üç"
+msgstr "Три"
+
+msgid "KİRİŞ KISA KALDI!"
+msgstr "БАЛКА КОРОТКА!"
+
+msgid "Kiriş kısa kaldı!"
+msgstr "Балка коротка!"
+
+msgid "KİRİŞ ÇOK UZUN!"
+msgstr "БАЛКА СЛИШКОМ ДЛИННА!"
+
+msgid "Kiriş çok uzun!"
+msgstr "Балка слишком длинна!"
+
+msgid "İki"
+msgstr "Два"
+
+msgid "Bir"
+msgstr "Один"
+
+msgid "Son uçurum!"
+msgstr "Последняя пропасть!"
+
+msgid "Pisagor Köprüsü"
+msgstr "Мост Пифагора"
+
+msgid "Özel üçgenler"
+msgstr "Особые треугольники"
+
+msgid "Büyük üçlüler, ters soru"
+msgstr "Большие тройки, обратные задачи"
+
+msgid "Köklü ifadeler"
+msgstr "Выражения с корнями"
+
+msgid "hipotenüsü bul"
+msgstr "найди гипотенузу"
+
+msgid "8-15-17, 7-24-25; bazen"
+msgstr "8-15-17, 7-24-25; иногда"
+
+msgid "eksik dik kenarı bul"
+msgstr "найди неизвестный катет"
+
+msgid "√13 gibi kök sonuçlar"
+msgstr "корни вроде √13"
+
+msgid "ve ters sorular"
+msgstr "и обратные задачи"
+
+msgid "Süre {}"
+msgstr "Время {}"
+
+msgid "KOMBO ×{}"
+msgstr "КОМБО ×{}"
+
+msgid "Uçurum {}/{}"
+msgstr "Пропасть {}/{}"
+
+msgid "KARE"
+msgstr "ПЛОЩАДИ"
+
+msgid "ALANLARI"
+msgstr "КВАДРАТОВ"
+
+msgid "KAPALI"
+msgstr "ВЫКЛ"
+
+msgid "EMİN"
+msgstr "ВЫ"
+
+msgid "MİSİN?"
+msgstr "УВЕРЕНЫ?"
+
+msgid "Hazır ol!"
+msgstr "Приготовься!"
+
+msgid "Mod: {} ({})  ·  {} uçurum"
+msgstr "Режим: {} ({})  ·  пропастей: {}"
+
+msgid "Süre: {}"
+msgstr "Время: {}"
+
+msgid "Geçilen: {}/{} uçurum"
+msgstr "Пройдено пропастей: {}/{}"
+
+msgid "Doğru kiriş: {}"
+msgstr "Верные балки: {}"
+
+msgid "Yanlış kiriş: {}"
+msgstr "Неверные балки: {}"
+
+msgid "Hiç kiriş seçmedin!"
+msgstr "Ни одна балка не выбрана!"
+
+msgid "Tekrar çalış (verilenler → kiriş):"
+msgstr "Повтори (дано → балка):"
+
+msgid "PARKUR: {} UÇURUM"
+msgstr "ТРАССА: ПРОПАСТЕЙ {}"
+
+msgid "PİSAGOR KÖPRÜSÜ"
+msgstr "МОСТ ПИФАГОРА"
+
+msgid "Doğru kirişi seç, köprünü kur, karşıya ilk sen geç!"
+msgstr "Выбери верную балку, построй мост и перейди первым!"
+
+msgid "Sol yarı 1. oyuncu (mavi), sağ yarı 2. oyuncu (turuncu). Kirişe dokun ya da uçuruma sürükle."
+msgstr "Слева игрок 1 (синий), справа игрок 2 (оранжевый). Коснись балки или перетащи её к пропасти."
+
+msgid "Kısa ya da uzun kiriş 1,5 saniye kaybettirir; iki hızlı doğru üst üste TURBO açar."
+msgstr "Короткая или длинная балка отнимает 1,5 секунды; две быстрые верные подряд включают ТУРБО."
+
+msgid "Pisagor yarışı"
+msgstr "Гонка Пифагора"
+
+msgid "İki kişilik, dokunmatik tahta için dik üçgen ve Pisagor bağıntısı yarışı"
+msgstr "Гонка на двоих для сенсорной доски: прямоугольный треугольник и теорема Пифагора"
+
+msgid "Hiç servis yapmadın!"
+msgstr "Ничего не подано!"
+
+msgid "Daha dikkatli olmalısın!"
+msgstr "Нужно быть внимательнее!"
+
+msgid "Hiç yanlış yok, daha hızlı olmalısın!"
+msgstr "Ошибок нет, но нужно быстрее!"
+
+msgid "Daha hızlı ve daha dikkatli olmalısın!"
+msgstr "Нужно быстрее и внимательнее!"
+
+msgid "{}'lik dilim kilitli!"
+msgstr "Деление на {} закрыто!"
+
+msgid "Denk bir kesirle hazırla."
+msgstr "Приготовь равную дробь."
+
+msgid "{} → {} dilime sığmaz"
+msgstr "{} → не делится на {} долей"
+
+msgid "Tepsi boşaltıldı."
+msgstr "Поднос очищен."
+
+msgid "Tepsi boş!"
+msgstr "Поднос пуст!"
+
+msgid "Önce dilimleri doldur."
+msgstr "Сначала заполни доли."
+
+msgid "USTA ŞEF!"
+msgstr "ШЕФ-ПОВАР!"
+
+msgid "Şimdi her servis ×1,5 puan"
+msgstr "Теперь каждая подача ×1,5"
+
+msgid "Usta şef!"
+msgstr "Шеф-повар!"
+
+msgid "{} istendi → {} yapıldı"
+msgstr "Заказано {} → сделано {}"
+
+msgid "YANLIŞ KESİR!"
+msgstr "НЕВЕРНАЯ ДРОБЬ!"
+
+msgid "Yanlış kesir!"
+msgstr "Неверная дробь!"
+
+msgid "Pizza Ustası"
+msgstr "Мастер пиццы"
+
+msgid "Pizza / İksir Ustası"
+msgstr "Мастер пиццы / зелий"
+
+msgid "Basit kesirler"
+msgstr "Простые дроби"
+
+msgid "Denk kesirler"
+msgstr "Равные дроби"
+
+msgid "Toplama ve bileşik"
+msgstr "Сложение и смешанные числа"
+
+msgid "Paydalar 2, 3, 4"
+msgstr "Знаменатели 2, 3, 4"
+
+msgid "1/2 iste, 8 dilimle yap"
+msgstr "Заказ 1/2, сделай из 8 долей"
+
+msgid "Sipariş paydası kilitli"
+msgstr "Знаменатель заказа закрыт"
+
+msgid "İki tepsi"
+msgstr "Два подноса"
+
+msgid "PİZZA"
+msgstr "ПИЦЦА"
+
+msgid "İKSİR"
+msgstr "ЗЕЛЬЕ"
+
+msgid "BAŞLA!"
+msgstr "НАЧАЛИ!"
+
+msgid "USTA ŞEF ×1,5"
+msgstr "ШЕФ-ПОВАР ×1,5"
+
+msgid "SERİ"
+msgstr "СЕРИЯ"
+
+msgid "SİPARİŞ {}"
+msgstr "ЗАКАЗ {}"
+
+msgid "TEZGAH"
+msgstr "СТОЙКА"
+
+msgid "{} tam"
+msgstr "целых: {}"
+
+msgid "{} tam {}"
+msgstr "{} целых {}"
+
+msgid "2 tepsi"
+msgstr "2 подноса"
+
+msgid "{}'lik dilim"
+msgstr "долей: {}"
+
+msgid "BÖL"
+msgstr "РЕЗАТЬ"
+
+msgid "TEMİZLE"
+msgstr "ОЧИСТИТЬ"
+
+msgid "SERVİS ET!"
+msgstr "ПОДАТЬ!"
+
+msgid "Siparişleri oku, hazırlan!"
+msgstr "Читай заказы и готовься!"
+
+msgid "Mod: {} ({})  ·  {}  ·  {} sn"
+msgstr "Режим: {} ({})  ·  {}  ·  {} с"
+
+msgid "{} puan"
+msgstr "Очки: {}"
+
+msgid "Doğru servis: {}"
+msgstr "Верных подач: {}"
+
+msgid "Yanlış servis: {}"
+msgstr "Неверных подач: {}"
+
+msgid "En uzun seri: {}{}"
+msgstr "Лучшая серия: {}{}"
+
+msgid "  (Usta Şef!)"
+msgstr "  (Шеф-повар!)"
+
+msgid "TEMA: {}"
+msgstr "ТЕМА: {}"
+
+msgid "SÜRE: {} sn"
+msgstr "ВРЕМЯ: {} с"
+
+msgid "PİZZA USTASI"
+msgstr "МАСТЕР ПИЦЦЫ"
+
+msgid "İKSİR USTASI"
+msgstr "МАСТЕР ЗЕЛИЙ"
+
+msgid "Kesir Mutfağı"
+msgstr "Кухня дробей"
+
+msgid "Müşterinin istediği kesri tepsinde hazırla, SERVİS ET!"
+msgstr "Приготовь на подносе дробь, которую просит гость, и ПОДАЙ!"
+
+msgid "1/2 = 2/4 = 4/8     denk kesirler de kabul!"
+msgstr "1/2 = 2/4 = 4/8     равные дроби тоже подходят!"
+
+msgid "Sol yarı 1. oyuncu (mavi), sağ yarı 2. oyuncu (turuncu). Paydayı seç, dilimlere dokun ya da parmağını sürükle."
+msgstr "Слева игрок 1 (синий), справа игрок 2 (оранжевый). Выбери знаменатель, касайся долей или веди пальцем."
+
+msgid "Doğru servis +100 puan; üst üste 3 doğru = USTA ŞEF, sonraki her doğru ×1,5. Yanlış servis 1,5 sn bekletir."
+msgstr "Верная подача +100 очков; 3 подряд = ШЕФ-ПОВАР, затем каждая верная ×1,5. Ошибка отнимает 1,5 с."
+
+msgid "Süre bitince en çok puanı olan kazanır."
+msgstr "Когда время выйдет, побеждает набравший больше очков."
+
+msgid "İki kişilik, dokunmatik tahta için kesirler oyunu (pizza ya da iksir)"
+msgstr "Игра с дробями на двоих для сенсорной доски (пицца или зелье)"
+
+msgid "Yeni görev!"
+msgstr "Новое задание!"
+
+msgid "Önce şekil çiz!"
+msgstr "Сначала нарисуй фигуру!"
+
+msgid "Yanlış şekil!"
+msgstr "Неверная фигура!"
+
+msgid "KRİTİK VURUŞ!"
+msgstr "КРИТИЧЕСКИЙ УДАР!"
+
+msgid "Kritik vuruş!"
+msgstr "Критический удар!"
+
+msgid "Kale yıkıldı!"
+msgstr "Крепость пала!"
+
+msgid "Alan Savunması"
+msgstr "Оборона площади"
+
+msgid "GÖREV {}  ·  {}"
+msgstr "ЗАДАНИЕ {}  ·  {}"
+
+msgid "KRİTİK +10"
+msgstr "КРИТ +10"
+
+msgid "Alan: {} br²"
+msgstr "Площадь: {} ед²"
+
+msgid "Alan: {} br²   Çevre: {} br"
+msgstr "Площадь: {} ед²   Периметр: {} ед"
+
+msgid "   ({} parça!)"
+msgstr "   (частей: {}!)"
+
+msgid "Canlı sayaç kapalı: alanı kendin hesapla"
+msgstr "Счётчик выключен: вычисли площадь сам"
+
+msgid "KİLİTLİ {} sn"
+msgstr "ЗАКРЫТО {} с"
+
+msgid "SÜRE DOLDU! Örnek çözüm:"
+msgstr "ВРЕМЯ ВЫШЛО! Пример решения:"
+
+msgid "GÖREV {}"
+msgstr "ЗАДАНИЕ {}"
+
+msgid "Görev kartını oku!"
+msgstr "Прочитай карточку задания!"
+
+msgid "ARAÇ (değiştir)"
+msgstr "ИНСТРУМЕНТ (сменить)"
+
+msgid "ARAÇ"
+msgstr "ИНСТРУМЕНТ"
+
+msgid "İNŞA ET / ATEŞLE!"
+msgstr "СТРОЙ / ОГОНЬ!"
+
+msgid "KRİTİK −{}"
+msgstr "КРИТ −{}"
+
+msgid "Mod: {} ({})  ·  {} görev"
+msgstr "Режим: {} ({})  ·  заданий: {}"
+
+msgid "Kale canı: {} / 100"
+msgstr "Прочность крепости: {} / 100"
+
+msgid "Doğru şekil: {}  (kritik {})"
+msgstr "Верные фигуры: {}  (критических {})"
+
+msgid "Yanlış şekil: {}"
+msgstr "Неверные фигуры: {}"
+
+msgid "Hiç şekil göndermedin!"
+msgstr "Ни одной фигуры не отправлено!"
+
+msgid "CANLI SAYAÇ: AÇIK"
+msgstr "СЧЁТЧИК: ВКЛ"
+
+msgid "CANLI SAYAÇ: KAPALI"
+msgstr "СЧЁТЧИК: ВЫКЛ"
+
+msgid "ALAN SAVUNMASI"
+msgstr "ОБОРОНА ПЛОЩАДИ"
+
+msgid "Kale İnşası"
+msgstr "Строим крепость"
+
+msgid "Görevdeki şekli ızgarada çiz, İNŞA ET / ATEŞLE ile rakip kaleyi vur!"
+msgstr "Нарисуй нужную фигуру и кнопкой СТРОЙ / ОГОНЬ ударь по крепости соперника!"
+
+msgid "Alan = a × b      Çevre = 2 × (a + b)"
+msgstr "Площадь = a × b      Периметр = 2 × (a + b)"
+
+msgid "Sol yarı 1. oyuncu (mavi), sağ yarı 2. oyuncu (turuncu). Parmağını sürükle: dikdörtgen tara ya da kare boya."
+msgstr "Слева игрок 1 (синий), справа игрок 2 (оранжевый). Веди пальцем: растяни прямоугольник или закрась клетки."
+
+msgid "Doğru şekil 25 hasar; en kısa çevre/en büyük alan ya da 3 sn altı +10 KRİTİK. Yanlış şekil 1,5 sn kilitler."
+msgstr "Верная фигура — 25 урона; наименьший периметр/наибольшая площадь или быстрее 3 с — +10 КРИТ. Ошибка закрывает на 1,5 с."
+
+msgid "Temel alan"
+msgstr "Простая площадь"
+
+msgid "Alan ve çevre ilişkisi"
+msgstr "Площадь и периметр"
+
+msgid "Birleşik şekil, dik üçgen"
+msgstr "Составная фигура, треугольник"
+
+msgid "Alanı verilen kare"
+msgstr "Квадраты и прямоугольники"
+
+msgid "ve dikdörtgenler"
+msgstr "заданной площади"
+
+msgid "Aynı alan, farklı çevre;"
+msgstr "Та же площадь, другой периметр;"
+
+msgid "en kısa çevre, en büyük alan"
+msgstr "наименьший периметр, наибольшая площадь"
+
+msgid "L, T gibi tek parça şekiller"
+msgstr "Цельные фигуры вроде L, T"
+
+msgid "ve köşeden dik üçgen"
+msgstr "и прямоугольный треугольник"
+
+msgid "DİKDÖRTGEN"
+msgstr "ПРЯМОУГОЛЬНИК"
+
+msgid "SERBEST"
+msgstr "СВОБОДНО"
+
+msgid "DİK ÜÇGEN"
+msgstr "ПРЯМОУГ. ТРЕУГОЛЬНИК"
+
+msgid "Alanı {}"
+msgstr "Площадь {}:"
+
+msgid "olan bir dikdörtgen çiz"
+msgstr "нарисуй прямоугольник"
+
+msgid "olan bir kare çiz"
+msgstr "нарисуй квадрат"
+
+msgid "Alanı {}, çevresi {} br"
+msgstr "Площадь {}, периметр {} ед:"
+
+msgid "olan dikdörtgen çiz"
+msgstr "нарисуй прямоугольник"
+
+msgid "Alanı {} olan,"
+msgstr "Площадь {}:"
+
+msgid "çevresi EN KISA dikdörtgen"
+msgstr "НАИМЕНЬШИЙ периметр"
+
+msgid "Çevresi {} br olan,"
+msgstr "Периметр {} ед:"
+
+msgid "alanı EN BÜYÜK dikdörtgen"
+msgstr "НАИБОЛЬШАЯ площадь"
+
+msgid "olan tek parça şekil"
+msgstr "цельная фигура"
+
+msgid "Alanı {} olan"
+msgstr "Площадь {}:"
+
+msgid "bir dik üçgen çiz"
+msgstr "нарисуй прямоугольный треугольник"
+
+msgid "örnek şekil"
+msgstr "пример фигуры"
+
+msgid "Alan {}, istenen {}"
+msgstr "Площадь {}, нужно {}"
+
+msgid "Köşeden köşeye dik üçgen çizmelisin"
+msgstr "Нарисуй прямоугольный треугольник от угла до угла"
+
+msgid "Birim karelerle şekil çizmelisin"
+msgstr "Нарисуй фигуру единичными клетками"
+
+msgid "Şekil kopuk: {} parça"
+msgstr "Фигура распалась, частей: {}"
+
+msgid "Bu şekil dikdörtgen değil"
+msgstr "Это не прямоугольник"
+
+msgid "{} × {} kare değil, kenarlar eşit olmalı"
+msgstr "{} × {} — не квадрат, стороны должны быть равны"
+
+msgid "Çevre {} br, istenen {} br"
+msgstr "Периметр {} ед, нужно {} ед"
+
+msgid "Çevre {} br; daha kısası var"
+msgstr "Периметр {} ед; можно меньше"
+
+msgid "Alan {}; daha büyüğü var"
+msgstr "Площадь {}; можно больше"
+
+msgid "Şeklin içinde boşluk var"
+msgstr "Внутри фигуры есть дыра"
+
+msgid "İki kişilik, dokunmatik tahta için alan, çevre ve kale savaşı oyunu"
+msgstr "Игра о площади, периметре и крепостях на двоих для сенсорной доски"
+
+msgid "iki kefeden taş"
+msgstr "камень с обеих чаш"
+
+msgid "iki kefeye taş"
+msgstr "камень на обе чаши"
+
+msgid "iki kefeden x"
+msgstr "x с обеих чаш"
+
+msgid "iki kefeyi böl"
+msgstr "разделить обе чаши"
+
+msgid "Sol"
+msgstr "Слева"
+
+msgid "Sağ"
+msgstr "Справа"
+
+msgid "{} kefede taş yok, {} balon var: −{} yapılamaz!"
+msgstr "{}: камней нет, шаров {}: −{} нельзя!"
+
+msgid "{} kefede {} taş yok (yalnız {} taş var)!"
+msgstr "{}: нет {} камней (есть только {})!"
+
+msgid "{} kefede x kutusu yok!"
+msgstr "{}: нет коробки x!"
+
+msgid "x kutusu"
+msgstr "коробок x"
+
+msgid "taş"
+msgstr "камней"
+
+msgid "{} kefedeki {} {} {}'{} eşit bölünmez!"
+msgstr "{0}: {1} {2} не делится на {3}!"
+
+msgid "Kefe taşar! Önce çıkarmayı dene."
+msgstr "Чаша переполнится! Сначала попробуй вычесть."
+
+msgid "Bölünecek bir şey yok!"
+msgstr "Делить нечего!"
+
+msgid "İpucu: iki kefeden de x çıkar (−x)."
+msgstr "Подсказка: убери x с обеих чаш (−x)."
+
+msgid "İpucu: {} balonu dengelemek için iki kefeye de {} taş ekle."
+msgstr "Подсказка: чтобы уравнять шары ({}), добавь на обе чаши камни ({})."
+
+msgid "İpucu: soldaki {} taşı iki kefeden de çıkar."
+msgstr "Подсказка: убери с обеих чаш камни, что слева ({})."
+
+msgid "İpucu: iki kefeyi de {}'{} böl."
+msgstr "Подсказка: раздели обе чаши на {0}."
+
+msgid "İpucu: x yalnız kaldı!"
+msgstr "Подсказка: x уже один!"
+
+msgid "Tek adımlı"
+msgstr "Один шаг"
+
+msgid "İki adımlı"
+msgstr "Два шага"
+
+msgid "İki tarafta x"
+msgstr "x с обеих сторон"
+
+msgid "Hiç hamle yapmadın!"
+msgstr "Ни одного хода!"
+
+msgid "Hiç geçersiz hamle yok!"
+msgstr "Ни одного недопустимого хода!"
+
+msgid "Hiç hata yok, daha hızlı olmalısın!"
+msgstr "Ошибок нет, но нужно быстрее!"
+
+msgid "{} iken {}"
+msgstr "{} → {}"
+
+msgid "Geçersiz hamle: {}"
+msgstr "Недопустимый ход: {}"
+
+msgid "Geçersiz hamle!"
+msgstr "Недопустимый ход!"
+
+msgid "{} adımda, en kısa yoldan!"
+msgstr "Шагов: {} — кратчайший путь!"
+
+msgid "{} adımda çözdün (en kısası {} adım)"
+msgstr "Решено, шагов: {} (кратчайший путь: {})"
+
+msgid "Terazi Büyücüsü"
+msgstr "Волшебник весов"
+
+msgid "DENGEYİ KUR!"
+msgstr "ВОССТАНОВИ РАВНОВЕСИЕ!"
+
+msgid "ÇÖZÜLEN {}"
+msgstr "РЕШЕНО {}"
+
+msgid "DENKLEM {}"
+msgstr "УРАВНЕНИЕ {}"
+
+msgid "DENKLEM {} · {} adım · başta: {}"
+msgstr "УРАВНЕНИЕ {} · шагов {} · начало: {}"
+
+msgid "BAŞA DÖN"
+msgstr "СНАЧАЛА"
+
+msgid "İki kefeye hep aynı işlemi yap, x'i yalnız bırak!"
+msgstr "Делай на обеих чашах одно и то же и оставь x в одиночестве!"
+
+msgid "Mod: {} ({})  ·  {} sn"
+msgstr "Режим: {} ({})  ·  {} с"
+
+msgid "{} denklem çözüldü"
+msgstr "Решено уравнений: {}"
+
+msgid "Puan: {}"
+msgstr "Очки: {}"
+
+msgid "En kısa yoldan çözülen: {}"
+msgstr "Решено кратчайшим путём: {}"
+
+msgid "TERAZİ BÜYÜCÜSÜ"
+msgstr "ВОЛШЕБНИК ВЕСОВ"
+
+msgid "Denklem Dengesi"
+msgstr "Равновесие уравнений"
+
+msgid "Her iki kefeye hep aynı işlemi yap: terazi dengede kalsın, x yalnız kalsın!"
+msgstr "Делай на обеих чашах одно и то же: весы в равновесии, а x остаётся один!"
+
+msgid "x kutusu = bilinmeyen   ·   taş = +1   ·   balon = −1"
+msgstr "коробка x = неизвестное   ·   камень = +1   ·   шар = −1"
+
+msgid "Sol yarı 1. oyuncu (mavi), sağ yarı 2. oyuncu (turuncu). Sol kefede x tek başına kalınca denklem çözülür: +100 puan."
+msgstr "Слева игрок 1 (синий), справа игрок 2 (оранжевый). Когда на левой чаше остался один x, уравнение решено: +100 очков."
+
+msgid "Olmayan taşı çıkarmak ya da eşit bölünmeyeni bölmek geçersizdir: terazi sarsılır, 1 sn bekletir."
+msgstr "Убирать отсутствующие камни или делить неделимое нельзя: весы дрожат, ожидание 1 с."
+
+msgid "Süre bitince en çok denklem çözen kazanır."
+msgstr "Когда время выйдет, побеждает решивший больше уравнений."
+
+msgid "İki kişilik, dokunmatik tahta için birinci dereceden denklem oyunu"
+msgstr "Игра с линейными уравнениями на двоих для сенсорной доски"
+
+msgid "1. bölge"
+msgstr "1-я четверть"
+
+msgid "4 bölge, negatifler"
+msgstr "4 четверти, отрицательные"
+
+msgid "4 bölge, zor şıklar"
+msgstr "4 четверти, трудный выбор"
+
+msgid "Koordinatlar 0 … 6"
+msgstr "Координаты 0 … 6"
+
+msgid "3 gemi · 3 şık"
+msgstr "3 корабля · 3 ответа"
+
+msgid "Koordinatlar −5 … 5"
+msgstr "Координаты −5 … 5"
+
+msgid "4 gemi · 3 şık"
+msgstr "4 корабля · 3 ответа"
+
+msgid "4 gemi · 4 şık (işaret, yer)"
+msgstr "4 корабля · 4 ответа (знак, порядок)"
+
+msgid "x ile y yer değiştirmiş! Önce x (yatay), sonra y (dikey)."
+msgstr "x и y перепутаны! Сначала x (по горизонтали), потом y (по вертикали)."
+
+msgid "x doğru, y yanlış."
+msgstr "x верно, y неверно."
+
+msgid "y doğru, x yanlış."
+msgstr "y верно, x неверно."
+
+msgid "İşaretlere dikkat: eksi sol ve aşağı!"
+msgstr "Следи за знаками: минус — влево и вниз!"
+
+msgid "x ve y ikisi de yanlış."
+msgstr "Неверны и x, и y."
+
+msgid "AMİRAL GEMİSİ"
+msgstr "ФЛАГМАН"
+
+msgid "ANA GEMİ"
+msgstr "МАТОЧНЫЙ КОРАБЛЬ"
+
+msgid "KRUVAZÖR"
+msgstr "КРЕЙСЕР"
+
+msgid "AVCI"
+msgstr "ИСТРЕБИТЕЛЬ"
+
+msgid "Filo yok edildi!"
+msgstr "Флот уничтожен!"
+
+msgid "Hiç atış yapmadın!"
+msgstr "Ни одного выстрела!"
+
+msgid "Hiç koordinat hatası yok!"
+msgstr "Ни одной ошибки в координатах!"
+
+msgid "Koordinatlara daha dikkatli bak!"
+msgstr "Внимательнее смотри на координаты!"
+
+msgid "{} noktasına zaten ateş ettin"
+msgstr "По точке {} выстрел уже был"
+
+msgid "Başka bir noktaya nişan al."
+msgstr "Целься в другую точку."
+
+msgid "{} noktası → {} seçildi"
+msgstr "Точка {} → выбрано {}"
+
+msgid "Hatalı koordinat! Bu nokta {}"
+msgstr "Неверная координата! Эта точка — {}"
+
+msgid "Hatalı koordinat!"
+msgstr "Неверная координата!"
+
+msgid "{} boş"
+msgstr "{} пусто"
+
+msgid "Burada gemi yok."
+msgstr "Здесь нет корабля."
+
+msgid "{}  {} İSABET"
+msgstr "{}  {} ПОПАДАНИЕ"
+
+msgid "Geminin devamı yatay ya da dikey komşu noktada!"
+msgstr "Корабль продолжается в соседней точке по горизонтали или вертикали!"
+
+msgid "Düşman filosu yok edildi!"
+msgstr "Вражеский флот уничтожен!"
+
+msgid "{} gemi kaldı"
+msgstr "Осталось кораблей: {}"
+
+msgid "{} BATTI!"
+msgstr "{} ПОТОПЛЕН!"
+
+msgid "Gemi batırıldı!"
+msgstr "Корабль потоплен!"
+
+msgid "Uzay Gemisi"
+msgstr "Космический корабль"
+
+msgid "Uzay Gemisi Koordinat Savaşı"
+msgstr "Космический корабль: битва координат"
+
+msgid "kalan süre"
+msgstr "осталось времени"
+
+msgid "ATEŞ SERBEST!"
+msgstr "ОГОНЬ!"
+
+msgid "İSABET {}"
+msgstr "ПОПАДАНИЯ {}"
+
+msgid "DÜŞMAN FİLOSU · BATAN {}/{}"
+msgstr "ВРАЖЕСКИЙ ФЛОТ · ПОТОПЛЕНО {}/{}"
+
+msgid "Bu noktanın koordinatı? Seç ve ateş et!"
+msgstr "Какая координата у точки? Выбери и стреляй!"
+
+msgid "RADAR KİLİTLİ"
+msgstr "РАДАР ЗАКРЫТ"
+
+msgid "Düşman filosu radarında gizli: nişan al, koordinatı seç, ateş et!"
+msgstr "Вражеский флот скрыт на твоём радаре: целься, выбери координату, стреляй!"
+
+msgid "DÜŞMAN FİLOSU YOK EDİLDİ!"
+msgstr "ВРАЖЕСКИЙ ФЛОТ УНИЧТОЖЕН!"
+
+msgid "Mod: {} ({})  ·  {} dk"
+msgstr "Режим: {} ({})  ·  {} мин"
+
+msgid "{}/{} gemi batırdı"
+msgstr "потоплено кораблей: {}/{}"
+
+msgid "Puan: {}  ·  İsabet: {}  ·  Boş: {}"
+msgstr "Очки: {}  ·  Попадания: {}  ·  Мимо: {}"
+
+msgid "Koordinat hatası: {}"
+msgstr "Ошибки в координатах: {}"
+
+msgid "SÜRE: {} dk"
+msgstr "ВРЕМЯ: {} мин"
+
+msgid "UZAY GEMİSİ"
+msgstr "КОСМИЧЕСКИЙ КОРАБЛЬ"
+
+msgid "Koordinat Savaşı"
+msgstr "Битва координат"
+
+msgid "(x, y): önce x (yatay), sonra y (dikey)"
+msgstr "(x, y): сначала x (по горизонтали), потом y (по вертикали)"
+
+msgid "Sol yarı 1. oyuncu (mavi), sağ yarı 2. oyuncu (turuncu); ikiniz aynı anda oynarsınız."
+msgstr "Слева игрок 1 (синий), справа игрок 2 (оранжевый); играете одновременно."
+
+msgid "Parmağını kesişime koy, kaydırarak düzelt, kaldır; çıkan şıklardan doğru koordinatı seç."
+msgstr "Поставь палец на пересечение, сдвинь для точности, отпусти; выбери верную координату."
+
+msgid "İsabet olunca geminin devamını yatay ya da dikey komşu noktalarda ara (gemiler birbirine değmez)."
+msgstr "После попадания ищи остальные части корабля в соседних точках по горизонтали или вертикали (корабли не соприкасаются)."
+
+msgid "Yanlış koordinat seçersen radar 1 sn kilitlenir. Düşman filosunu ilk batıran kazanır."
+msgstr "При неверной координате радар закрыт на 1 с. Побеждает тот, кто первым потопит вражеский флот."
+
+msgid "İki kişilik, dokunmatik tahta için koordinat düzleminde Amiral Battı"
+msgstr "Морской бой на координатной плоскости на двоих для сенсорной доски"
+
+msgid "YZ"
+msgstr "ИИ"
+
+msgid "Kargu servisine bağlanılıyor…"
+msgstr "Подключение к службе Kargu…"
+
+msgid "Genel bakış"
+msgstr "Обзор"
+
+msgid "Ağ"
+msgstr "Сеть"
+
+msgid "İzinler"
+msgstr "Разрешения"
+
+msgid "Güvende"
+msgstr "Защищено"
+
+msgid "Dikkat"
+msgstr "Внимание"
+
+msgid "Tehdit"
+msgstr "Угроза"
+
+msgid "Bağlantı yok"
+msgstr "Нет подключения"
+
+msgid "Yönetici yetkisi"
+msgstr "Права администратора"
+
+msgid "Yalnız izleme yetkisi"
+msgstr "Только просмотр"
+
+msgid "Servis bağlantısı yok"
+msgstr "Нет связи со службой"
+
+msgid "Olayları incele"
+msgstr "Просмотреть события"
+
+msgid "SON 24 SAAT"
+msgstr "ПОСЛЕДНИЕ 24 ЧАСА"
+
+msgid "Birleştirilen tekrar"
+msgstr "Объединённые повторы"
+
+msgid "MERKEZÎ YÖNETİM"
+msgstr "ЦЕНТРАЛЬНОЕ УПРАВЛЕНИЕ"
+
+msgid "Olayları Uzak Yönetim sunucusuna gönder"
+msgstr "Отправлять события на сервер удалённого управления"
+
+msgid "Sunucu koruyucu eylem yapabilsin"
+msgstr "Разрешить серверу защитные действия"
+
+msgid "Açıkken sunucu yöneticisi bu makinede süreci sonlandırabilir, USB cihazını engelleyebilir ve dosyayı karantinaya alabilir. İzin veren eylemler (cihaza izin, izin listesi) yalnız kargu.conf'ta 'uzak_eylem = hepsi' ile açılır."
+msgstr "Если включено, администратор сервера может завершать процессы, блокировать USB-устройства и помещать файлы в карантин на этом компьютере. Разрешающие действия (устройство, список разрешённых) включаются только при 'uzak_eylem = hepsi' в kargu.conf."
+
+msgid "YAPAY ZEKÂ"
+msgstr "ИСКУССТВЕННЫЙ ИНТЕЛЛЕКТ"
+
+msgid "SİSTEM SERTLİĞİ"
+msgstr "УСИЛЕНИЕ ЗАЩИТЫ СИСТЕМЫ"
+
+msgid "önerilen çekirdek ayarı uygun"
+msgstr "рекомендуемых настроек ядра в порядке"
+
+msgid "Sertleştir"
+msgstr "Усилить"
+
+msgid "SON ÖNEMLİ OLAYLAR"
+msgstr "ПОСЛЕДНИЕ ВАЖНЫЕ СОБЫТИЯ"
+
+msgid "Yüksek ya da kritik önemde olay yok."
+msgstr "Нет событий высокой или критической важности."
+
+msgid "Ara: süreç, dosya, IP…"
+msgstr "Поиск: процесс, файл, IP…"
+
+msgid "Önemli"
+msgstr "Важные"
+
+msgid "Bu süzgeçte olay yok."
+msgstr "Нет событий для этого фильтра."
+
+msgid "← Liste"
+msgstr "← Список"
+
+msgid "NE OLDU?"
+msgstr "ЧТО ПРОИЗОШЛО?"
+
+msgid "NEDEN ÖNEMLİ?"
+msgstr "ПОЧЕМУ ЭТО ВАЖНО?"
+
+msgid "NE YAPABİLİRSİNİZ?"
+msgstr "ЧТО МОЖНО СДЕЛАТЬ?"
+
+msgid "Eylemler için yönetici ('{}') grubunda olmanız gerekir."
+msgstr "Для действий нужно состоять в группе администраторов ('{}')."
+
+msgid "YZ'ye yeniden sor"
+msgstr "Спросить ИИ ещё раз"
+
+msgid "YZ'ye sor"
+msgstr "Спросить ИИ"
+
+msgid "TEKNİK AYRINTI"
+msgstr "ТЕХНИЧЕСКИЕ ПОДРОБНОСТИ"
+
+msgid "Açık portlar ve bağlantılar"
+msgstr "Открытые порты и подключения"
+
+msgid "Bağlantılar"
+msgstr "Подключения"
+
+msgid "Ara: port, süreç…"
+msgstr "Поиск: порт, процесс…"
+
+msgid "YEREL"
+msgstr "ЛОКАЛЬНЫЙ"
+
+msgid "UZAK"
+msgstr "УДАЛЁННЫЙ"
+
+msgid "SÜREÇ"
+msgstr "ПРОЦЕСС"
+
+msgid "KULLANICI"
+msgstr "ПОЛЬЗОВАТЕЛЬ"
+
+msgid "USB cihazları"
+msgstr "USB-устройства"
+
+msgid "Politika: izin listesinde olmayan yeni cihazlar engellenir."
+msgstr "Политика: новые устройства не из списка разрешённых блокируются."
+
+msgid "Politika: yeni cihazlar için uyarılır, engellenmez. Ayarlar'dan değiştirebilirsiniz."
+msgstr "Политика: о новых устройствах выдаётся предупреждение, без блокировки. Меняется в настройках."
+
+msgid "Takılı USB cihazı yok."
+msgstr "Нет подключённых USB-устройств."
+
+msgid "Engelli"
+msgstr "Заблокировано"
+
+msgid "Güvenilir"
+msgstr "Доверенное"
+
+msgid "Tanınmıyor"
+msgstr "Неизвестное"
+
+msgid "{} · veri yolu {} · {}"
+msgstr "{} · шина {} · {}"
+
+msgid "Güven"
+msgstr "Доверять"
+
+msgid "Etkinleştir"
+msgstr "Включить"
+
+msgid "İzin listesi"
+msgstr "Список разрешённых"
+
+msgid "Buradaki cihaz, süreç, port ve dosyalar için uyarı verilmez; engelle politikasında izin verilir."
+msgstr "Для перечисленных здесь устройств, процессов, портов и файлов предупреждений нет; политика блокировки их пропускает."
+
+msgid "vid:pid:seri  (ör. 046d:c52b:*)"
+msgstr "vid:pid:серийный  (напр. 046d:c52b:*)"
+
+msgid "sha256 özeti (64 karakter)"
+msgstr "хеш sha256 (64 символа)"
+
+msgid "Karantinadaki dosyalar çalıştırılamaz ve okunamaz. Geri yüklenen dosyanın çalıştırma izni kaldırılır."
+msgstr "Файлы в карантине нельзя запустить или прочитать. Восстановленный файл теряет право на запуск."
+
+msgid "Karantina boş."
+msgstr "Карантин пуст."
+
+msgid "Geri yükle"
+msgstr "Восстановить"
+
+msgid "Kalıcı sil"
+msgstr "Удалить навсегда"
+
+msgid "Ayarları değiştirmek için yönetici ('{}') grubunda olmanız gerekir."
+msgstr "Чтобы менять настройки, нужно состоять в группе администраторов ('{}')."
+
+msgid "KORUMA POLİTİKASI"
+msgstr "ПОЛИТИКА ЗАЩИТЫ"
+
+msgid "Tanınmayan USB cihazlarını engelle"
+msgstr "Блокировать неизвестные USB-устройства"
+
+msgid "Açıkken izin listesinde olmayan yeni cihaz (klavye taklidi yapan BadUSB dahil) yetkisiz kalır; Cihazlar sayfasından etkinleştirebilirsiniz."
+msgstr "Если включено, новое устройство не из списка разрешённых (включая BadUSB под видом клавиатуры) остаётся неавторизованным; включить его можно на странице «Устройства»."
+
+msgid "Geçici dizinlerden çalıştırmayı engelle"
+msgstr "Блокировать запуск из временных папок"
+
+msgid "/tmp, /dev/shm ve İndirilenler'deki programlar ile ters kabuk / curl|sh içeren betikler çalıştırılamaz. Güvendiğiniz dosyaya izin listesinden izin verin."
+msgstr "Программы из /tmp, /dev/shm и «Загрузок», а также скрипты с обратной оболочкой / curl|sh не запустятся. Доверенный файл разрешите через список разрешённых."
+
+msgid "Olayları yerel YZ ile açıkla (Ollama)"
+msgstr "Объяснять события локальным ИИ (Ollama)"
+
+msgid "Model"
+msgstr "Модель"
+
+msgid "YZ yanıt vermezse ya da süre dolarsa kural motoru kesintisiz çalışır. Telemetri bu makineden çıkmaz."
+msgstr "Если ИИ не отвечает или время вышло, механизм правил работает без перерыва. Телеметрия не покидает этот компьютер."
+
+msgid "{} / {} ayar uygun"
+msgstr "{} / {} настроек в порядке"
+
+msgid "Önerilen profili uygula"
+msgstr "Применить рекомендуемый профиль"
+
+msgid "GÖRÜNÜM"
+msgstr "ВНЕШНИЙ ВИД"
+
+msgid "Koyu mod (tüm masaüstü)"
+msgstr "Тёмный режим (весь рабочий стол)"
+
+msgid "Koruma kalkanı · saldırı tespit sistemi (HIDS)"
+msgstr "Защитный щит · система обнаружения вторжений (HIDS)"
+
+msgid "SÜRÜM"
+msgstr "ВЕРСИЯ"
+
+msgid "Panel"
+msgstr "Панель"
+
+msgid "Servis (kargud)"
+msgstr "Служба (kargud)"
+
+msgid "bağlantı yok"
+msgstr "нет подключения"
+
+msgid "Çalışma kipi"
+msgstr "Режим работы"
+
+msgid "Yapay zekâ"
+msgstr "Искусственный интеллект"
+
+msgid "açık · {}"
+msgstr "включён · {}"
+
+msgid "kapalı (kural motoru)"
+msgstr "выключен (механизм правил)"
+
+msgid "NE YAPAR"
+msgstr "ЧТО ОН ДЕЛАЕТ"
+
+msgid "Kargu bu bilgisayarı sürekli izler ve şüpheli davranışları anında bildirir:"
+msgstr "Kargu постоянно следит за этим компьютером и сразу сообщает о подозрительном поведении:"
+
+msgid "Geçici dizinlerden çalıştırılan programlar, curl | sh ve ters kabuk girişimleri"
+msgstr "Программы, запущенные из временных папок, попытки curl | sh и обратной оболочки"
+
+msgid "ptrace ile süreç enjeksiyonu, LD_PRELOAD ve çekirdek modülü yükleme"
+msgstr "Внедрение в процессы через ptrace, LD_PRELOAD и загрузка модулей ядра"
+
+msgid "Yeni dinleyen portlar, yeni dış bağlantılar ve ani trafik sıçramaları"
+msgstr "Новые прослушиваемые порты, новые внешние подключения и резкие всплески трафика"
+
+msgid "Takılan USB cihazları (BadUSB dahil) ve izin listesi"
+msgstr "Подключённые USB-устройства (включая BadUSB) и список разрешённых"
+
+msgid "Çekirdek güvenlik (sysctl) ayarlarındaki zayıflıklar"
+msgstr "Слабые места в настройках безопасности ядра (sysctl)"
+
+msgid "Her olay önem derecesiyle birlikte Türkçe açıklanır ve önerilen adımlar (süreci sonlandır, karantinaya al, izin ver) tek tıkla uygulanabilir."
+msgstr "Каждое событие понятно объясняется с указанием важности, а предложенные шаги (завершить процесс, в карантин, разрешить) выполняются одним касанием."
+
+msgid "GİZLİLİK"
+msgstr "КОНФИДЕНЦИАЛЬНОСТЬ"
+
+msgid "Olaylar bu makinede tutulur ve okulun Uzak Yönetim sunucusuna da gönderilir."
+msgstr "События хранятся на этом компьютере и также отправляются на школьный сервер удалённого управления."
+
+msgid "Olaylar yalnızca bu makinede tutulur; hiçbir veri dışarı gönderilmez."
+msgstr "События хранятся только на этом компьютере; никакие данные наружу не отправляются."
+
+msgid "Yapay zekâ açıklamaları yerel Ollama ile üretilir; YZ yoksa kural motoru kesintisiz çalışır."
+msgstr "Объяснения ИИ создаёт локальная Ollama; без ИИ механизм правил работает без перерыва."
+
+msgid "BELGELER VE LİSANS"
+msgstr "ДОКУМЕНТЫ И ЛИЦЕНЗИЯ"
+
+msgid "Geliştiren: Anadolu Panteri · anadolupanteri.org.tr"
+msgstr "Разработчик: Anadolu Panteri · anadolupanteri.org.tr"
+
+msgid "Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri altında dağıtılır."
+msgstr "Свободное ПО, распространяется под GNU GPL 3.0 или более поздней версии."
+
+msgid "Kullanım kılavuzunu aç"
+msgstr "Открыть руководство"
+
+msgid "Kargu'ya erişim izni yok"
+msgstr "Нет доступа к Kargu"
+
+msgid "Kargu servisine ulaşılamıyor"
+msgstr "Служба Kargu недоступна"
+
+msgid "Cihazı etkinleştir"
+msgstr "Включить устройство"
+
+msgid "Önerilen sertliği uygula"
+msgstr "Применить рекомендуемое усиление"
+
+msgid "tür: {}\nözne: {}\nişaretler: {}\n\n{}"
+msgstr "вид: {}\nобъект: {}\nпризнаки: {}\n\n{}"
+
+msgid "YZ açıklaması ({}, {} ms)"
+msgstr "Объяснение ИИ ({}, {} мс)"
+
+msgid "Kural motoru"
+msgstr "Механизм правил"
+
+msgid "Son 24 saatte {} kritik olay"
+msgstr "Критических событий за последние 24 часа: {}"
+
+msgid "Son 24 saatte {} önemli olay"
+msgstr "Важных событий за последние 24 часа: {}"
+
+msgid "Bilgisayarınız korunuyor"
+msgstr "Ваш компьютер защищён"
+
+msgid "{} gün {} saat"
+msgstr "{} д {} ч"
+
+msgid "{} saat {} dk"
+msgstr "{} ч {} мин"
+
+msgid "Kargu {} · {} çalışıyor · USB: {} · çalıştırma: {}"
+msgstr "Kargu {} · работает {} · USB: {} · запуск: {}"
+
+msgid "Uzak Yönetim'e bağlı"
+msgstr "подключено к удалённому управлению"
+
+msgid "bağımsız (yalnız bu makine)"
+msgstr "автономно (только этот компьютер)"
+
+msgid "Kapalı: Kargu yalnız bu makinede çalışır, hiçbir olay makineden çıkmaz."
+msgstr "Выключено: Kargu работает только на этом компьютере, события его не покидают."
+
+msgid "Olaylar bu makinenin kayıtlı olduğu Uzak Yönetim sunucusuna iletiliyor."
+msgstr "События передаются на сервер удалённого управления, где зарегистрирован этот компьютер."
+
+msgid "Açık ama iletilmiyor: makine Uzak Yönetim'e kayıtlı ve uzakyonetim-ajan servisi çalışıyor olmalı."
+msgstr "Включено, но не передаётся: компьютер должен быть зарегистрирован в удалённом управлении, а служба uzakyonetim-ajan — работать."
+
+msgid "Şu an yanıt vermiyor ({}); kural motoru çalışıyor."
+msgstr "Сейчас не отвечает ({}); работает механизм правил."
+
+msgid "{} olay açıklandı."
+msgstr "Объяснено событий: {}."
+
+msgid "Hazır; önemli olaylar Türkçe açıklanacak."
+msgstr "Готово; важные события будут объясняться."
+
+msgid "Olaylar yalnız kural motoruyla değerlendiriliyor."
+msgstr "События оценивает только механизм правил."
+
+msgid "Hem klavye hem depolama gibi davranıyor: BadUSB olabilir."
+msgstr "Ведёт себя и как клавиатура, и как накопитель: возможно, это BadUSB."
+
+msgid "Ağ adaptörü: trafik bu cihaz üzerinden çıkabilir."
+msgstr "Сетевой адаптер: трафик может уходить через это устройство."
+
+msgid "Klavye/fare sınıfı: tanımıyorsanız tuş enjekte edebilir."
+msgstr "Класс клавиатура/мышь: если оно вам незнакомо, оно может вводить нажатия клавиш."
+
+msgid "Geçersiz hedef: {}"
+msgstr "Недопустимая цель: {}"
+
+msgid "USB {} portunda artık cihaz yok."
+msgstr "На USB-порту {} больше нет устройства."
+
+msgid "USB {} portunda artık başka bir cihaz var: {} ({}). Olaydaki cihaz değil; işlem reddedilecek."
+msgstr "На USB-порту {} теперь другое устройство: {} ({}). Это не устройство из события; действие будет отклонено."
+
+msgid "PID {} artık çalışmıyor."
+msgstr "PID {} больше не выполняется."
+
+msgid "PID {} artık başka bir sürece ait ({}); olaydaki süreç sona ermiş. İşlem reddedilecek."
+msgstr "PID {} теперь принадлежит другому процессу ({}); процесс из события завершён. Действие будет отклонено."
+
+msgid "{} (PID {}, kullanıcı {}) sonlandırılacak. Kaydedilmemiş işi varsa kaybolur; açtığı portlar ve bağlantılar kapanır."
+msgstr "{} (PID {}, пользователь {}) будет завершён. Несохранённая работа пропадёт; его порты и подключения закроются."
+
+msgid "Süreç sonlandırılsın mı?"
+msgstr "Завершить процесс?"
+
+msgid "Dosya karantinaya alınsın mı?"
+msgstr "Поместить файл в карантин?"
+
+msgid "{}\n\nDosya taşınır ve çalıştırılamaz hale gelir. Karantina sayfasından geri yükleyebilirsiniz."
+msgstr "{}\n\nФайл будет перемещён и не сможет запускаться. Восстановить его можно на странице «Карантин»."
+
+msgid "Cihaz devre dışı bırakılsın mı?"
+msgstr "Отключить устройство?"
+
+msgid "hemen çalışmayı bırakır."
+msgstr "сразу перестанет работать."
+
+msgid "Cihaz etkinleştirilsin mi?"
+msgstr "Включить устройство?"
+
+msgid "etkinleştirilecek. Klavye/fare gibi davranan tanımadığınız bir cihaz tuş vuruşu gönderebilir."
+msgstr "будет включено. Незнакомое устройство, действующее как клавиатура/мышь, может отправлять нажатия клавиш."
+
+msgid "Emin misiniz?"
+msgstr "Вы уверены?"
+
+msgid "USB {} hemen çalışmayı bırakır. Klavyeniz ya da farenizse bu cihazla geri alamazsınız."
+msgstr "USB {} сразу перестанет работать. Если это ваша клавиатура или мышь, отменить это с её помощью нельзя."
+
+msgid "İzin kaldırılsın mı?"
+msgstr "Убрать разрешение?"
+
+msgid "{} {}\n\nBundan sonra bu öğe için yeniden uyarı verilir."
+msgstr "{} {}\n\nТеперь для этого элемента снова будут предупреждения."
+
+msgid "Dosya geri yüklensin mi?"
+msgstr "Восстановить файл?"
+
+msgid "{}\n\nYalnız güvendiğiniz dosyaları geri yükleyin; çalıştırma izni kaldırılmış olarak döner."
+msgstr "{}\n\nВосстанавливайте только доверенные файлы; файл вернётся без права на запуск."
+
+msgid "Kalıcı olarak silinsin mi?"
+msgstr "Удалить навсегда?"
+
+msgid "{}\n\nBu işlem geri alınamaz."
+msgstr "{}\n\nЭто действие нельзя отменить."
+
+msgid "Tanınmayan USB cihazları engellenecek."
+msgstr "Неизвестные USB-устройства будут блокироваться."
+
+msgid "Yeni USB cihazları için yalnız uyarılacak."
+msgstr "О новых USB-устройствах будет только предупреждение."
+
+msgid "Geçici dizinlerden ve tehlikeli betiklerin çalıştırılması engellenecek."
+msgstr "Запуск из временных папок и запуск опасных скриптов будет блокироваться."
+
+msgid "Çalıştırmalar için yalnız uyarılacak."
+msgstr "О запусках будет только предупреждение."
+
+msgid "Önemli olaylar yerel YZ ile açıklanacak."
+msgstr "Важные события будет объяснять локальный ИИ."
+
+msgid "YZ kapatılacak; yalnız kural motoru çalışacak."
+msgstr "ИИ будет выключен; останется только механизм правил."
+
+msgid "Olaylar (süreç, dosya ve cihaz adları dahil) bu makinenin kayıtlı olduğu Uzak Yönetim sunucusuna gönderilecek ve orada saklanacak."
+msgstr "События (с именами процессов, файлов и устройств) будут отправляться на сервер удалённого управления, где зарегистрирован этот компьютер, и храниться там."
+
+msgid "Kargu bağımsız çalışacak; olaylar artık sunucuya gönderilmeyecek."
+msgstr "Kargu будет работать автономно; события больше не отправляются на сервер."
+
+msgid "Sunucu yöneticisi bu makinede süreci sonlandırabilecek, cihaz engelleyebilecek ve karantinaya alabilecek."
+msgstr "Администратор сервера сможет завершать процессы, блокировать устройства и помещать файлы в карантин на этом компьютере."
+
+msgid "Sunucu yalnız izleyebilecek; eylem isteyemeyecek."
+msgstr "Сервер сможет только наблюдать, без запроса действий."
+
+msgid "Ayar değişecek."
+msgstr "Настройка изменится."
+
+msgid "Ayar değiştirilsin mi?"
+msgstr "Изменить настройку?"
+
+msgid "{}\n\nKargu birkaç saniyeliğine yeniden başlar."
+msgstr "{}\n\nKargu перезапустится за несколько секунд."
+
+msgid "Önerilen sertlik uygulansın mı?"
+msgstr "Применить рекомендуемое усиление?"
+
+msgid "Çekirdek güvenlik ayarları (sysctl) şimdi değişir ve /etc/sysctl.d/99-kargu.conf ile kalıcı olur. Chromium/Firefox kum havuzunu bozan ayarlar profilde yoktur."
+msgstr "Настройки безопасности ядра (sysctl) изменятся сейчас и сохранятся в /etc/sysctl.d/99-kargu.conf. Настроек, ломающих песочницу Chromium/Firefox, в профиле нет."
+
+msgid "Kılavuz açılamadı ({}): {}"
+msgstr "Не удалось открыть руководство ({}): {}"
+
+msgid "KRİTİK"
+msgstr "КРИТИЧНО"
+
+msgid "YÜKSEK"
+msgstr "ВЫСОКИЙ"
+
+msgid "DÜŞÜK"
+msgstr "НИЗКИЙ"
+
+msgid "BİLGİ"
+msgstr "СВЕДЕНИЯ"
+
+msgid "Koruma Kalkanı"
+msgstr "Защитный щит"
+
+msgid "Tehditler, ağ, cihazlar ve yapay zekâ açıklamaları"
+msgstr "Угрозы, сеть, устройства и объяснения ИИ"
+
+msgid "7z bulunamadı — `sudo apt install p7zip-full` komutuyla kurabilirsiniz"
+msgstr "7z не найден — установите его командой `sudo apt install p7zip-full`"
+
+msgid "KARATECİ"
+msgstr "КАРАТИСТ"
+
+msgid "TEKVANDOCU"
+msgstr "ТХЭКВОНДИСТ"
+
+msgid "MAVİ KARATECİ"
+msgstr "СИНИЙ КАРАТИСТ"
+
+msgid "MAVİ TEKVANDOCU"
+msgstr "СИНИЙ ТХЭКВОНДИСТ"
+
+msgid "KARAKTERİNİ SEÇ"
+msgstr "ВЫБЕРИ ПЕРСОНАЖА"
+
+msgid "GERİ"
+msgstr "НАЗАД"
+
+msgid "RAKİPTE"
+msgstr "ЗАНЯТ"
+
+msgid "saniye"
+msgstr "секунд"
+
+msgid "kilitli"
+msgstr "закрыто"
+
+msgid "{}'{}"
+msgstr "{0}"
+
+msgid "{} br²"
+msgstr "{} ед²"
+
+msgid "{},5 br²"
+msgstr "{},5 ед²"
+
+msgid "{} {} sn"
+msgstr "{} {} с"
+
+msgid "uyar"
+msgstr "предупреждать"
+
+msgid "engelle"
+msgstr "блокировать"

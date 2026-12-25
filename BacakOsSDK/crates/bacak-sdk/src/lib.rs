@@ -27,6 +27,7 @@ pub mod simge;
 mod xdg;
 
 /// The raw protocol types, for applications that talk to the socket directly.
+pub use bacak_dil as dil;
 pub use bacak_ipc as protokol;
 pub use bacak_ipc::{Alan, Ekran, Gorunum, Olay, Pencere};
 pub use ipc::{bildir, Istemci};

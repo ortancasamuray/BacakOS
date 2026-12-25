@@ -1,0 +1,7005 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: hu\n"
+
+msgid "Oturum Yöneticisi"
+msgstr "Munkamenet-kezelő"
+
+msgid "Kullanıcı"
+msgstr "Felhasználó"
+
+msgid "Parola"
+msgstr "Jelszó"
+
+msgid "Oturum"
+msgstr "Munkamenet"
+
+msgid "Giriş yap"
+msgstr "Bejelentkezés"
+
+msgid "kullanıcı adı"
+msgstr "felhasználónév"
+
+msgid "Gönder"
+msgstr "Küldés"
+
+msgid "İptal"
+msgstr "Mégse"
+
+msgid "Kapat"
+msgstr "Bezárás"
+
+msgid "Yeniden başlat"
+msgstr "Újraindítás"
+
+msgid "Uyku"
+msgstr "Alvás"
+
+msgid "Hazırda beklet"
+msgstr "Hibernálás"
+
+msgid "Görüntü yöneticisine bağlanılıyor…"
+msgstr "Csatlakozás a képernyőkezelőhöz…"
+
+msgid "Oturum başlatılıyor…"
+msgstr "Munkamenet indítása…"
+
+msgid "Kimlik doğrulanıyor…"
+msgstr "Hitelesítés…"
+
+msgid "Ekran klavyesi açık"
+msgstr "Képernyő-billentyűzet bekapcsolva"
+
+msgid "Boşluk"
+msgstr "Szóköz"
+
+msgid "Sil"
+msgstr "Törlés"
+
+msgid "Bir kullanıcı seçin."
+msgstr "Válasszon felhasználót."
+
+msgid "Kimlik doğrulama başarısız."
+msgstr "A bejelentkezés sikertelen."
+
+msgid "Parolanızın süresi dolmuş."
+msgstr "A jelszava lejárt."
+
+msgid "Parola değiştirilemedi; yeniden giriş yapıp tekrar deneyin."
+msgstr "A jelszót nem sikerült megváltoztatni; jelentkezzen be újra, és próbálja meg ismét."
+
+msgid "Bu hesap şu anda kullanılamıyor."
+msgstr "Ez a fiók jelenleg nem használható."
+
+msgid "Öğrenci Modu"
+msgstr "Tanulói mód"
+
+msgid "PIN ile Giriş"
+msgstr "Belépés PIN-kóddal"
+
+msgid "QR ile Giriş"
+msgstr "Belépés QR-kóddal"
+
+msgid "ya da parolayla:"
+msgstr "vagy jelszóval:"
+
+msgid "Öğretmen"
+msgstr "Tanár"
+
+msgid "Öğrenci"
+msgstr "Tanuló"
+
+msgid "‹ Geri"
+msgstr "‹ Vissza"
+
+msgid "Parolayla giriş (PIN belirlemek için)"
+msgstr "Belépés jelszóval (PIN beállításához)"
+
+msgid "Bu hesap Bacak Onay'a kayıtlı değil. PIN ile girin ya da oturumda Denetim Merkezi → Bacak Onay ile telefonu kaydedin."
+msgstr "Ez a fiók nincs regisztrálva a Bacak Onayban. Lépjen be PIN-kóddal, vagy regisztrálja a telefont a munkamenetben: Vezérlőközpont → Bacak Onay."
+
+msgid "Giriş PIN'inizi girin"
+msgstr "Adja meg a belépési PIN-kódot"
+
+msgid "Telefondaki Bacak Onay'da \"QR ile giriş\" ile okutun ya da kodu girin"
+msgstr "Olvassa be a telefonon a Bacak Onay \"Belépés QR-kóddal\" pontjával, vagy írja be a kódot"
+
+msgid "QR'ın süresi doldu — yenilemek için dokunun"
+msgstr "A QR-kód lejárt — érintse meg a frissítéshez"
+
+msgid "Şu anki parolanız (yöneticinin verdiği ilk parola)"
+msgstr "Jelenlegi jelszava (az első, a rendszergazdától)"
+
+msgid "Yeni parola"
+msgstr "Új jelszó"
+
+msgid "Yeni parolayı tekrar girin"
+msgstr "Írja be újra az új jelszót"
+
+msgid "İlk girişiniz: yöneticinin verdiği parolayı kendi parolanızla değiştirin."
+msgstr "Első belépés: cserélje le a rendszergazda jelszavát a sajátjára."
+
+msgid "Parolanızın süresi doldu; yeni bir parola belirleyin."
+msgstr "A jelszava lejárt; állítson be újat."
+
+msgid "Parolalar eşleşmiyor."
+msgstr "A jelszavak nem egyeznek."
+
+msgid "Yeni parola eskisiyle aynı olamaz."
+msgstr "Az új jelszó nem lehet azonos a régivel."
+
+msgid "Parola girilmedi."
+msgstr "Nem adott meg jelszót."
+
+msgid "Bu uzunlukta parola kabul edilmiyor."
+msgstr "Ilyen hosszú jelszó nem fogadható el."
+
+msgid "Bu parola daha önce kullanılmış; başka bir parola seçin."
+msgstr "Ezt a jelszót már használták; válasszon másikat."
+
+msgid "Parola değiştirilemedi."
+msgstr "A jelszót nem sikerült megváltoztatni."
+
+msgid "Çok fazla yanlış deneme. {} sn bekleyin."
+msgstr "Túl sok hibás próbálkozás. Várjon {} mp-et."
+
+msgid "Bu hesap için giriş PIN'i yok. Parolayla girip Masaüstü Ayarları → \"Giriş PIN'i Belirle\" ile belirleyin."
+msgstr "Ennek a fióknak nincs belépési PIN-kódja. Lépjen be jelszóval, és állítsa be itt: Asztali beállítások → \"Belépési PIN beállítása\"."
+
+msgid "PIN en az {} haneli olmalı. Parolayla girip Masaüstü Ayarları → \"Giriş PIN'ini Değiştir\" ile yenileyin."
+msgstr "A PIN legalább {} számjegy legyen. Lépjen be jelszóval, és újítsa meg itt: Asztali beállítások → \"Belépési PIN módosítása\"."
+
+msgid "Yanlış PIN. {} sn bekleyin."
+msgstr "Hibás PIN. Várjon {} mp-et."
+
+msgid "Yanlış PIN."
+msgstr "Hibás PIN."
+
+msgid "{} Kurulum"
+msgstr "{} telepítése"
+
+msgid "sürüm 0.1.0"
+msgstr "0.1.0 verzió"
+
+msgid "‹  Geri"
+msgstr "‹  Vissza"
+
+msgid "İleri  ›"
+msgstr "Tovább  ›"
+
+msgid "Dil ve Klavye"
+msgstr "Nyelv és billentyűzet"
+
+msgid "Kurulum ve kurulacak sistem bu ayarları kullanacak. Klavye düzeni dile göre önerilir; isterseniz değiştirin."
+msgstr "A telepítő és a telepített rendszer ezeket a beállításokat használja. A kiosztást a nyelv alapján ajánljuk; szükség esetén módosítsa."
+
+msgid "Sistem dili"
+msgstr "Rendszernyelv"
+
+msgid "Klavye düzeni"
+msgstr "Billentyűzetkiosztás"
+
+msgid "Saat Dilimi"
+msgstr "Időzóna"
+
+msgid "Sistem saati bu dilime göre ayarlanacak. Listeyi parmağınızla kaydırın ya da arayın."
+msgstr "A rendszeróra ezt a zónát követi. Görgesse ujjal a listát, vagy keressen."
+
+msgid "Ara — örn. Istanbul"
+msgstr "Keresés — pl. Istanbul"
+
+msgid "Temizle"
+msgstr "Törlés"
+
+msgid "Seçili: {}"
+msgstr "Kiválasztva: {}"
+
+msgid "Boyut"
+msgstr "Méret"
+
+msgid "Ekle"
+msgstr "Hozzáadás"
+
+msgid "Disk Bölümleme"
+msgstr "Lemez particionálása"
+
+msgid "Var olan bölümlere görev atayın. Yalnızca biçimlendirmeyi açtığınız bölümler silinir."
+msgstr "Rendeljen szerepet a meglévő partíciókhoz. Csak a formázásra kijelölt partíciók törlődnek."
+
+msgid "Otomatik kurulum seçili diski tamamen siler ve GPT + ESP + ext4 kök düzeni oluşturur."
+msgstr "Az automatikus telepítés a teljes kiválasztott lemezt törli, és GPT + ESP + ext4 gyökér elrendezést hoz létre."
+
+msgid "{} — kurulum ortamı, kullanılamaz"
+msgstr "{} — telepítő adathordozó, nem használható"
+
+msgid " — çıkarılabilir"
+msgstr " — cserélhető"
+
+msgid "Seçili diskte bölüm yok. Bir disk seçin."
+msgstr "A kiválasztott lemezen nincs partíció. Válasszon lemezt."
+
+msgid "Biçimlendir"
+msgstr "Formázás"
+
+msgid "Boş alanlar — yeni bölüm oluşturun"
+msgstr "Szabad helyek — új partíciók létrehozása"
+
+msgid "Planlanan yeni bölümler"
+msgstr "Tervezett új partíciók"
+
+msgid "Kaldır"
+msgstr "Eltávolítás"
+
+msgid "Elle bölümleme (ileri düzey)"
+msgstr "Kézi particionálás (haladó)"
+
+msgid "Kullanıcı ve Sistem"
+msgstr "Felhasználó és rendszer"
+
+msgid "Yönetici yetkisi (sudo) bu kullanıcıya verilecek. Alana dokununca ekran klavyesi açılır."
+msgstr "Ez a felhasználó rendszergazdai jogot (sudo) kap. Egy mező megérintésekor megnyílik a képernyő-billentyűzet."
+
+msgid "Kullanıcı adı"
+msgstr "Felhasználónév"
+
+msgid "Bilgisayar adı"
+msgstr "Számítógép neve"
+
+msgid "Çok zayıf"
+msgstr "Nagyon gyenge"
+
+msgid "Zayıf"
+msgstr "Gyenge"
+
+msgid "İyi"
+msgstr "Jó"
+
+msgid "Güçlü"
+msgstr "Erős"
+
+msgid "Parola (tekrar)"
+msgstr "Jelszó (újra)"
+
+msgid "Parolalar eşleşiyor"
+msgstr "A jelszavak egyeznek"
+
+msgid "Parolalar eşleşmiyor"
+msgstr "A jelszavak nem egyeznek"
+
+msgid "Giriş PIN'i (6–8 rakam)"
+msgstr "Belépési PIN (6–8 számjegy)"
+
+msgid "Giriş ekranında Öğretmen → PIN ile Giriş"
+msgstr "A belépési képernyőn Tanár → Belépés PIN-kóddal"
+
+msgid "PIN (tekrar)"
+msgstr "PIN (újra)"
+
+msgid "PIN'ler eşleşiyor"
+msgstr "A PIN-kódok egyeznek"
+
+msgid "PIN'ler eşleşmiyor"
+msgstr "A PIN-kódok nem egyeznek"
+
+msgid "root parolası kullanıcı parolasıyla aynı olsun"
+msgstr "a root jelszava legyen azonos a felhasználóéval"
+
+msgid "Kurulum Tamamlandı"
+msgstr "A telepítés befejeződött"
+
+msgid "Kurulum Başarısız"
+msgstr "A telepítés sikertelen"
+
+msgid "Kuruluyor…"
+msgstr "Telepítés…"
+
+msgid "Özet"
+msgstr "Összegzés"
+
+msgid "Kurulum ortamını çıkarıp yeniden başlatabilirsiniz."
+msgstr "Kiveheti a telepítő adathordozót, és újraindíthat."
+
+msgid "Başlamadan önce seçimlerinizi gözden geçirin. Bu işlem geri alınamaz."
+msgstr "Kezdés előtt ellenőrizze a választásait. A művelet nem vonható vissza."
+
+msgid "İlk açılışta bir adım kaldı (Secure Boot)"
+msgstr "Az első indításkor még egy lépés van hátra (Secure Boot)"
+
+msgid "Dokunmatik sürücünün yüklenebilmesi için bu makinenin anahtarı onaylanmalı. Klavye gerekir.\n1. Yeniden başlatınca gelen mavi ekranda 10 saniye içinde bir tuşa basın.\n2. \"Enroll MOK\" → \"Continue\" → \"Yes\" seçin, yandaki kodu yazın, sonra \"Reboot\".\nEkran geçilirse kayıt sonradan istenebilir: sudo mokutil --import /var/lib/dkms/mok.pub"
+msgstr "Az érintés-illesztőprogram betöltéséhez jóvá kell hagyni a gép kulcsát. Billentyűzet szükséges.\n1. Újraindítás után a kék képernyőn 10 másodpercen belül nyomjon meg egy billentyűt.\n2. Válassza az \"Enroll MOK\" → \"Continue\" → \"Yes\" pontokat, írja be az itt látható kódot, majd \"Reboot\".\nHa lemarad a képernyőről, később is kérheti: sudo mokutil --import /var/lib/dkms/mok.pub"
+
+msgid "Kod"
+msgstr "Kód"
+
+msgid "Kurulum yarıda kesilirse disk kullanılamaz durumda kalır."
+msgstr "Ha a telepítés megszakad, a lemez használhatatlan marad."
+
+msgid "Yeniden Dene"
+msgstr "Próbálja újra"
+
+msgid "Kurulumu Başlat"
+msgstr "Telepítés indítása"
+
+msgid "Devam et"
+msgstr "Folytatás"
+
+msgid "Evet, iptal et"
+msgstr "Igen, megszakítom"
+
+msgid "Yeniden Başlat"
+msgstr "Újraindítás"
+
+msgid "Gizle"
+msgstr "Elrejtés"
+
+msgid "Göster"
+msgstr "Megjelenítés"
+
+msgid "Bölümleme"
+msgstr "Particionálás"
+
+msgid "Kurulum"
+msgstr "Telepítés"
+
+msgid "Dil: {}"
+msgstr "Nyelv: {}"
+
+msgid "Klavye: {}"
+msgstr "Billentyűzet: {}"
+
+msgid "Saat dilimi: {}"
+msgstr "Időzóna: {}"
+
+msgid "Bilgisayar adı: {}"
+msgstr "Számítógép neve: {}"
+
+msgid "Kullanıcı: {}"
+msgstr "Felhasználó: {}"
+
+msgid "Önyükleme: {}"
+msgstr "Rendszerindítás: {}"
+
+msgid "BIOS (eski)"
+msgstr "BIOS (régi)"
+
+msgid "⚠ Yukarıda biçimlendirilecek olarak işaretlenen bölümlerdeki TÜM veriler silinecek."
+msgstr "⚠ A fent formázásra kijelölt partíciók MINDEN adata törlődik."
+
+msgid "İptal ediliyor…"
+msgstr "Megszakítás…"
+
+msgid "Kurulum başarısız: {}"
+msgstr "A telepítés sikertelen: {}"
+
+msgid "Boş alan — {}"
+msgstr "Szabad hely — {}"
+
+msgid "{} — {} (boş alanda #{})"
+msgstr "{} — {} (a(z) {}. szabad helyen)"
+
+msgid "Hedef disk: {}"
+msgstr "Céllemez: {}"
+
+msgid "Düzen: otomatik (disk tamamen silinecek)"
+msgstr "Elrendezés: automatikus (a teljes lemez törlődik)"
+
+msgid "kalan alan"
+msgstr "fennmaradó hely"
+
+msgid "Düzen: elle (yalnızca seçilen bölümler değişecek)"
+msgstr "Elrendezés: kézi (csak a kiválasztott partíciók változnak)"
+
+msgid "biçimlendirilecek → {}"
+msgstr "formázandó → {}"
+
+msgid "korunacak"
+msgstr "megmarad"
+
+msgid "silinecek"
+msgstr "törlendő"
+
+msgid "yeni bölüm → {}"
+msgstr "új partíció → {}"
+
+msgid "Kullanma"
+msgstr "Ne használja"
+
+msgid "Kök dizin (/)"
+msgstr "Gyökér (/)"
+
+msgid "Takas"
+msgstr "Cserehely"
+
+msgid "kurulum kullanıcı tarafından iptal edildi"
+msgstr "a telepítést a felhasználó megszakította"
+
+msgid "`{}` başlatılamadı"
+msgstr "a(z) `{}` nem indítható"
+
+msgid "alt sürecin çıktısı okunamadı"
+msgstr "az alfolyamat kimenete nem olvasható"
+
+msgid "alt süreç beklenemedi"
+msgstr "az alfolyamatra nem lehet várakozni"
+
+msgid "stderr thread paniği"
+msgstr "az stderr szál összeomlott"
+
+msgid "`{}` başarısız oldu ({}):\n{}"
+msgstr "`{}` sikertelen ({}):\n{}"
+
+msgid "`{}` başarısız oldu ({}): {}"
+msgstr "`{}` sikertelen ({}): {}"
+
+msgid "çıktı geçerli UTF-8 değil"
+msgstr "a kimenet nem érvényes UTF-8"
+
+msgid "`{}` girdisine yazılamadı"
+msgstr "a(z) `{}` bemenetére nem lehet írni"
+
+msgid "biçimlendirilmemiş"
+msgstr "nincs formázva"
+
+msgid "lsblk çalıştırılamadı — util-linux kurulu mu?"
+msgstr "az lsblk nem futtatható — telepítve van az util-linux?"
+
+msgid "lsblk çıktısı ayrıştırılamadı"
+msgstr "az lsblk kimenete nem értelmezhető"
+
+msgid "Bilinmeyen aygıt"
+msgstr "Ismeretlen eszköz"
+
+msgid "sfdisk çıktısı ayrıştırılamadı"
+msgstr "az sfdisk kimenete nem értelmezhető"
+
+msgid "Disk bölümleniyor…"
+msgstr "Lemez particionálása…"
+
+msgid "Dosya sistemleri oluşturuluyor…"
+msgstr "Fájlrendszerek létrehozása…"
+
+msgid "Hedef bağlanıyor…"
+msgstr "Cél csatolása…"
+
+msgid "Taban sistem kuruluyor…"
+msgstr "Alaprendszer telepítése…"
+
+msgid "Sistem yapılandırılıyor…"
+msgstr "Rendszer beállítása…"
+
+msgid "Çekirdek modülleri imzalanıyor…"
+msgstr "Kernelmodulok aláírása…"
+
+msgid "Kullanıcı oluşturuluyor…"
+msgstr "Felhasználó létrehozása…"
+
+msgid "Önyükleyici kuruluyor…"
+msgstr "Rendszerbetöltő telepítése…"
+
+msgid "Temizleniyor…"
+msgstr "Takarítás…"
+
+msgid "aşama başarısız: {}"
+msgstr "a lépés sikertelen: {}"
+
+msgid "{} altında squashfs bulunamadı — canlı ortamdan mı çalıştırılıyor?"
+msgstr "nincs squashfs itt: {} — élő rendszerből fut?"
+
+msgid "Arch tabanlı sistem: modül imzalama yok (Secure Boot kapalı olmalı)."
+msgstr "Arch-alapú rendszer: nincs modulaláírás (a Secure Boot legyen kikapcsolva)."
+
+msgid "dkms yok: imzalanacak modül yok."
+msgstr "nincs dkms: nincs aláírandó modul."
+
+msgid "kalıptan gelen {} silindi"
+msgstr "{} törölve a rendszerképből"
+
+msgid "dkms status okunamadı"
+msgstr "a dkms állapota nem olvasható"
+
+msgid "Kurulu DKMS modülü yok."
+msgstr "Nincs telepített DKMS-modul."
+
+msgid "dkms yeni imzalama anahtarı üretmedi ({} yok)"
+msgstr "a dkms nem hozott létre új aláírókulcsot (hiányzik: {})"
+
+msgid "Modüller bu makineye özel anahtarla imzalandı."
+msgstr "A modulokat ennek a gépnek a saját kulcsával írtuk alá."
+
+msgid "Secure Boot: anahtar MOK kaydı için sıraya alındı."
+msgstr "Secure Boot: a kulcs MOK-regisztrációra vár."
+
+msgid "UYARI: MOK kaydı istenemedi ({}). Kurulumdan sonra: sudo mokutil --import {}"
+msgstr "FIGYELEM: a MOK-regisztráció nem kérhető ({}). Telepítés után: sudo mokutil --import {}"
+
+msgid "Elle bölümleme: bölüm tablosu korunuyor."
+msgstr "Kézi particionálás: a partíciós tábla megmarad."
+
+msgid "{}: {} hazır"
+msgstr "{}: {} kész"
+
+msgid "kök bölüm planda yok"
+msgstr "nincs gyökérpartíció a tervben"
+
+msgid "Canlı ortam ayarları temizlendi."
+msgstr "Az élő rendszer beállításai törölve."
+
+msgid "canlı ortam kullanıcısı siliniyor: {}"
+msgstr "élő rendszer felhasználójának törlése: {}"
+
+msgid "pacman anahtarlığı oluşturuluyor…"
+msgstr "pacman kulcstartó létrehozása…"
+
+msgid "{} okunamadı"
+msgstr "{} nem olvasható"
+
+msgid "{} yazılamadı"
+msgstr "{} nem írható"
+
+msgid "kalıpta çekirdek yok ({}/*/vmlinuz)"
+msgstr "nincs kernel a rendszerképben ({}/*/vmlinuz)"
+
+msgid "/etc/passwd okunamadı"
+msgstr "az /etc/passwd nem olvasható"
+
+msgid "{} /etc/passwd içinde yok"
+msgstr "{} nincs az /etc/passwd fájlban"
+
+msgid "{} oluşturulamadı"
+msgstr "{} nem hozható létre"
+
+msgid "{} için UUID okunamadı"
+msgstr "{} UUID-je nem olvasható"
+
+msgid "{} okunamadı — tzdata kurulu mu?"
+msgstr "{} nem olvasható — telepítve van a tzdata?"
+
+msgid "EFI Sistem Bölümü"
+msgstr "EFI rendszerpartíció"
+
+msgid "BIOS önyükleme bölümü"
+msgstr "BIOS indítópartíció"
+
+msgid "Takas alanı"
+msgstr "Cserehely"
+
+msgid "biçimlendirilmez"
+msgstr "nem formázandó"
+
+msgid "{} kurulum için uygun değil (en az {} gerekli)"
+msgstr "{} nem alkalmas a telepítésre (legalább {} szükséges)"
+
+msgid "BacakOS Kur"
+msgstr "BacakOS telepítő"
+
+msgid "Sistem Yükleyici"
+msgstr "Rendszertelepítő"
+
+msgid "BacakOS'u sabit diske kurar"
+msgstr "Telepíti a BacakOS-t a merevlemezre"
+
+msgid "Vazgeç"
+msgstr "Mégse"
+
+msgid "Sürüm {}"
+msgstr "{} verzió"
+
+msgid "Telefonla iki adımlı giriş ayarı."
+msgstr "Kétlépcsős belépés telefonnal."
+
+msgid "Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri."
+msgstr "Szabad szoftver: GNU GPL 3.0 vagy újabb."
+
+msgid "Hakkında"
+msgstr "Névjegy"
+
+msgid "İki adımlı giriş: giriş ekranında paroladan sonra telefonunuzdaki Bacak Onay uygulamasının ürettiği 6 haneli kod da sorulur. Parolanız ele geçse bile telefonunuz olmadan oturum açılamaz."
+msgstr "Kétlépcsős belépés: a jelszó után a belépési képernyő a telefonján lévő Bacak Onay alkalmazás 6 jegyű kódját is kéri. Ha ellopják is a jelszavát, a telefonja nélkül senki sem léphet be."
+
+msgid "Ayarı görmek ve değiştirmek için yönetici parolanızı girin:"
+msgstr "A beállítás megtekintéséhez és módosításához adja meg a rendszergazdai jelszavát:"
+
+msgid "Devam"
+msgstr "Folytatás"
+
+msgid "Telefonu eşle"
+msgstr "Telefon párosítása"
+
+msgid "1. Telefonda Bacak Onay'ı açın, + → QR tara ile soldaki kodu okutun."
+msgstr "1. Nyissa meg a telefonon a Bacak Onayt, és olvassa be a bal oldali kódot: + → QR beolvasása."
+
+msgid "2. Uygulamada beliren kodu yazın:"
+msgstr "2. Írja be az alkalmazásban látható kódot:"
+
+msgid "Onayla"
+msgstr "Megerősítés"
+
+msgid "Denetleniyor…"
+msgstr "Ellenőrzés…"
+
+msgid "İki adımlı giriş AÇIK"
+msgstr "A kétlépcsős belépés BE van kapcsolva"
+
+msgid "Girişte paroladan sonra telefondaki kod sorulur. Yeni bir telefona geçtiyseniz yeniden eşleyin; eski telefondaki kayıt geçersiz olur."
+msgstr "A jelszó után a telefonon lévő kódot is kéri. Ha új telefonja van, párosítsa újra; a régin lévő bejegyzés érvénytelen lesz."
+
+msgid "Yeni telefonla yeniden eşle"
+msgstr "Új telefon párosítása"
+
+msgid "İki adımlı girişi kapat"
+msgstr "Kétlépcsős belépés kikapcsolása"
+
+msgid "İki adımlı giriş KAPALI"
+msgstr "A kétlépcsős belépés KI van kapcsolva"
+
+msgid "Açmak için telefona Bacak Onay uygulamasını kurun, uygulamada kasayı oluşturun (telefonda ekran kilidi olmalı) ve aşağıdaki düğmeye basın."
+msgstr "Bekapcsoláshoz telepítse a telefonra a Bacak Onay alkalmazást, hozza létre benne a széfet (a telefonon legyen képernyőzár), majd nyomja meg az alábbi gombot."
+
+msgid "Telefonu eşle ve aç"
+msgstr "Telefon párosítása és bekapcsolás"
+
+msgid "Başlatılamadı: {}"
+msgstr "Nem indítható: {}"
+
+msgid "QR hazırlanıyor…"
+msgstr "QR-kód előkészítése…"
+
+msgid "QR oluşturulamadı (zaman aşımı). Yeniden deneyin."
+msgstr "A QR-kód nem hozható létre (időtúllépés). Próbálja újra."
+
+msgid "Kod tutmadı ({}). Telefonun saati otomatik mi? Yeni kodu yazın."
+msgstr "A kód nem egyezik ({}). Automatikus a telefon órája? Írja be az új kódot."
+
+msgid "✓ Etkin. Bir sonraki girişte paroladan sonra Bacak Onay kodu sorulacak."
+msgstr "✓ Bekapcsolva. A következő belépésnél a jelszó után a Bacak Onay kódját is kéri."
+
+msgid "Vazgeçildi; hiçbir şey değişmedi."
+msgstr "Megszakítva; semmi sem változott."
+
+msgid "3 hatalı deneme; hiçbir şey değişmedi. Yeniden deneyebilirsiniz."
+msgstr "3 hibás próbálkozás; semmi sem változott. Újra megpróbálhatja."
+
+msgid "Bu hesapta iki adımlı giriş zaten açık."
+msgstr "Ennél a fióknál már be van kapcsolva a kétlépcsős belépés."
+
+msgid "QR oluşturulamadı."
+msgstr "A QR-kód nem hozható létre."
+
+msgid "Emin misiniz? Kapatmak için yeniden dokunun"
+msgstr "Biztos benne? A kikapcsoláshoz érintse meg újra"
+
+msgid "İki adımlı giriş kapatıldı. Telefondaki kaydı da silebilirsiniz."
+msgstr "A kétlépcsős belépés kikapcsolva. A telefonon lévő bejegyzést is törölheti."
+
+msgid "İşlem yapılamadı: {}"
+msgstr "Nem sikerült: {}"
+
+msgid "Parola yanlış ya da bu hesap yönetici (sudo) yetkisine sahip değil."
+msgstr "A jelszó hibás, vagy a fióknak nincs rendszergazdai (sudo) joga."
+
+msgid "G/Ç hatası: {}"
+msgstr "B/K hiba: {}"
+
+msgid "güvensiz kayıt: {}"
+msgstr "nem biztonságos bejegyzés: {}"
+
+msgid "bozuk kayıt: {}"
+msgstr "sérült bejegyzés: {}"
+
+msgid "geçersiz kullanıcı adı"
+msgstr "érvénytelen felhasználónév"
+
+msgid "{} izinleri {} (grup/diğerleri erişememeli)"
+msgstr "{} jogosultságai: {} (a csoport és mások nem férhetnek hozzá)"
+
+msgid "{} dizin değil"
+msgstr "{} nem könyvtár"
+
+msgid "{} sembolik bağlantı"
+msgstr "{} szimbolikus hivatkozás"
+
+msgid "{} normal dosya değil"
+msgstr "{} nem közönséges fájl"
+
+msgid "anahtar=değer bekleniyordu"
+msgstr "kulcs=érték alak várt"
+
+msgid "secret base32 değil"
+msgstr "a secret nem base32"
+
+msgid "secret 80 bitten kısa"
+msgstr "a secret rövidebb 80 bitnél"
+
+msgid "digits 6/8, period 15–300 olmalı"
+msgstr "a digits 6/8, a period 15–300 legyen"
+
+msgid "kullanıcı belirtin (ör. `sudo bacakonay kur ayse`)"
+msgstr "adjon meg felhasználót (pl. `sudo bacakonay kur ayse`)"
+
+msgid "geçersiz kullanıcı adı: {}"
+msgstr "érvénytelen felhasználónév: {}"
+
+msgid "sistemde böyle bir kullanıcı yok: {}"
+msgstr "nincs ilyen felhasználó a rendszerben: {}"
+
+msgid "geçersiz hane sayısı: {}"
+msgstr "érvénytelen számjegyszám: {}"
+
+msgid "hane sayısı 6 ya da 8 olmalı"
+msgstr "a számjegyek száma 6 vagy 8 legyen"
+
+msgid "{} zaten kayıtlı. Yeni anahtar eski telefon kaydını geçersiz kılar; emin iseniz `--zorla` ekleyin."
+msgstr "{} már regisztrálva van. Az új kulcs érvényteleníti a régi telefon bejegyzését; ha biztos benne, adja hozzá: `--zorla`."
+
+msgid "kod onayı için etkileşimli terminal gerekli"
+msgstr "a kód megerősítéséhez interaktív terminál kell"
+
+msgid "iptal edildi; hiçbir şey değiştirilmedi"
+msgstr "megszakítva; semmi sem változott"
+
+msgid "3 hatalı deneme; hiçbir şey değiştirilmedi"
+msgstr "3 hibás próbálkozás; semmi sem változott"
+
+msgid "arayüz kipi yalnız `sudo` ile çalışır"
+msgstr "a felületi mód csak `sudo` használatával működik"
+
+msgid "{} kayıtlı değil"
+msgstr "{} nincs regisztrálva"
+
+msgid "kod geçersiz (saat kayması ya da yanlış kayıt?)"
+msgstr "érvénytelen kód (elállított óra vagy rossz bejegyzés?)"
+
+msgid "İki adımlı giriş"
+msgstr "Kétlépcsős belépés"
+
+msgid "Giriş ekranında telefondaki kodu da soran iki adımlı doğrulamayı açın veya kapatın"
+msgstr "A belépéskor a telefonon lévő kódot is kérő kétlépcsős ellenőrzés be- vagy kikapcsolása"
+
+msgid "Dokunmatik tahtalar için, sayfanın üzerine yazılıp çizilebilen web tarayıcısı."
+msgstr "Webböngésző érintőtáblákhoz, amelyben az oldalra írni és rajzolni lehet."
+
+msgid "Hazırlanıyor…"
+msgstr "Előkészítés…"
+
+msgid "Aç"
+msgstr "Megnyitás"
+
+msgid "Klasörü aç"
+msgstr "Mappa megnyitása"
+
+msgid "İptal edildi"
+msgstr "Megszakítva"
+
+msgid "İndirilemedi: {}"
+msgstr "Nem tölthető le: {}"
+
+msgid "İndirildi · {}"
+msgstr "Letöltve · {}"
+
+msgid "Bağlantıyı kopyala"
+msgstr "Hivatkozás másolása"
+
+msgid "Yeni sekmede aç"
+msgstr "Megnyitás új lapon"
+
+msgid "Kopyala"
+msgstr "Másolás"
+
+msgid "Yapıştır"
+msgstr "Beillesztés"
+
+msgid "Tümünü seç"
+msgstr "Összes kijelölése"
+
+msgid "Bağlantı panoya kopyalandı"
+msgstr "Hivatkozás a vágólapra másolva"
+
+msgid "Panoya kopyalandı"
+msgstr "Vágólapra másolva"
+
+msgid "Yeni sekme"
+msgstr "Új lap"
+
+msgid "Geri"
+msgstr "Vissza"
+
+msgid "İleri"
+msgstr "Előre"
+
+msgid "Yenile"
+msgstr "Frissítés"
+
+msgid "Ana sayfa"
+msgstr "Kezdőlap"
+
+msgid "Adres yazın ya da arayın"
+msgstr "Írjon be címet, vagy keressen"
+
+msgid "Çiz"
+msgstr "Rajzolás"
+
+msgid "Sayfanın üzerine yaz ve çiz"
+msgstr "Írás és rajzolás az oldalra"
+
+msgid "Sayfanın adresini kopyala"
+msgstr "Az oldal címének másolása"
+
+msgid "Rüzgar hakkında"
+msgstr "A Rüzgar névjegye"
+
+msgid "Adres panoya kopyalandı"
+msgstr "Cím a vágólapra másolva"
+
+msgid "Sekmeyi kapat"
+msgstr "Lap bezárása"
+
+msgid "Kalem"
+msgstr "Toll"
+
+msgid "Fosforlu"
+msgstr "Szövegkiemelő"
+
+msgid "Silgi"
+msgstr "Radír"
+
+msgid "İnce"
+msgstr "Vékony"
+
+msgid "Orta"
+msgstr "Közepes"
+
+msgid "Kalın"
+msgstr "Vastag"
+
+msgid "Geri al"
+msgstr "Visszavonás"
+
+msgid "Bitir"
+msgstr "Befejezés"
+
+msgid "Web Tarayıcısı"
+msgstr "Webböngésző"
+
+msgid "Sekmeli, üzerine yazılıp çizilebilen web tarayıcısı"
+msgstr "Lapos webböngésző, amelyben írni és rajzolni lehet"
+
+msgid "Bacak Belge Görüntüleyici"
+msgstr "Bacak dokumentummegjelenítő"
+
+msgid "Yükleniyor…"
+msgstr "Betöltés…"
+
+msgid "Bu belge parolayla korunuyor."
+msgstr "Ez a dokumentum jelszóval védett."
+
+msgid "Belge parolası"
+msgstr "A dokumentum jelszava"
+
+msgid "Dosya yöneticisini aç"
+msgstr "Fájlkezelő megnyitása"
+
+msgid "Genişliğe sığdır"
+msgstr "Szélességhez igazítás"
+
+msgid "Sayfaya sığdır"
+msgstr "Oldalhoz igazítás"
+
+msgid "Notları sil"
+msgstr "Jegyzetek törlése"
+
+msgid "Açık"
+msgstr "Világos"
+
+msgid "Koyu"
+msgstr "Sötét"
+
+msgid "PDF, EPUB ve resim görüntüleyici."
+msgstr "PDF-, EPUB- és képmegjelenítő."
+
+msgid "Açık belge yok. PDF, EPUB ya da resim dosyasını dosya yöneticisinde açın."
+msgstr "Nincs megnyitott dokumentum. Nyisson meg PDF-, EPUB- vagy képfájlt a fájlkezelőben."
+
+msgid "Bu dosya türü açılamıyor: {}"
+msgstr "Ez a fájltípus nem nyitható meg: {}"
+
+msgid "beklenmeyen renk biçimi"
+msgstr "váratlan színformátum"
+
+msgid "dosya yolu UTF-8 değil"
+msgstr "a fájl útvonala nem UTF-8"
+
+msgid "PDF açılamadı: dosya bozuk ya da PDF değil.\n\n({})"
+msgstr "A PDF nem nyitható meg: a fájl sérült, vagy nem PDF.\n\n({})"
+
+msgid "Sayfa {} gösterilemedi: {}"
+msgstr "A(z) {}. oldal nem jeleníthető meg: {}"
+
+msgid "PDF okunamadı: {}"
+msgstr "A PDF nem olvasható: {}"
+
+msgid "Belgede gösterilecek sayfa yok."
+msgstr "A dokumentumban nincs megjeleníthető oldal."
+
+msgid "Parola yanlış."
+msgstr "Hibás jelszó."
+
+msgid "Resim açılamadı: {}   {}/{}"
+msgstr "A kép nem nyitható meg: {}   {}/{}"
+
+msgid "EPUB açılamadı: dosya bozuk ya da EPUB değil.\n\n({})"
+msgstr "Az EPUB nem nyitható meg: a fájl sérült, vagy nem EPUB.\n\n({})"
+
+msgid "Kitapta okunacak bölüm yok."
+msgstr "A könyvben nincs olvasható fejezet."
+
+msgid "(Bu bölüm okunamadı.)"
+msgstr "(Ez a fejezet nem olvasható.)"
+
+msgid "Bölüm {}/{}"
+msgstr "Fejezet: {}/{}"
+
+msgid "Genişlik"
+msgstr "Szélesség"
+
+msgid "Katalog yükleniyor…"
+msgstr "Katalógus betöltése…"
+
+msgid "Sırada"
+msgstr "Sorban áll"
+
+msgid "Güncelle"
+msgstr "Frissítés"
+
+msgid "Kurulu"
+msgstr "Telepítve"
+
+msgid "Kur"
+msgstr "Telepítés"
+
+msgid "Güncelleme var"
+msgstr "Frissítés érhető el"
+
+msgid "Uygulama bilgileri henüz indirilmemiş. Paket listesini yenileyin; şimdilik paketler adlarıyla listeleniyor."
+msgstr "Az alkalmazások adatai még nincsenek letöltve. Frissítse a csomaglistát; addig a csomagok név szerint láthatók."
+
+msgid "Uygulama bilgileri (AppStream) bulunamadı. Şimdilik paketler adlarıyla listeleniyor."
+msgstr "Az alkalmazások adatai (AppStream) nem találhatók. A csomagok egyelőre név szerint láthatók."
+
+msgid "Bekleyin…"
+msgstr "Várjon…"
+
+msgid "GÜNÜN UYGULAMASI"
+msgstr "A NAP ALKALMAZÁSA"
+
+msgid "Gösterilecek uygulama yok."
+msgstr "Nincs megjeleníthető alkalmazás."
+
+msgid "{} uygulama"
+msgstr "{} alkalmazás"
+
+msgid "Uygulama ya da paket ara"
+msgstr "Alkalmazás vagy csomag keresése"
+
+msgid "Tümü"
+msgstr "Mind"
+
+msgid "Tüm paketler"
+msgstr "Minden csomag"
+
+msgid "{} — sırada"
+msgstr "{} — sorban áll"
+
+msgid "Güncellemeler"
+msgstr "Frissítések"
+
+msgid "Kuyruk"
+msgstr "Várólista"
+
+msgid "Geçmiş"
+msgstr "Előzmények"
+
+msgid "Güncellemeler aranıyor…"
+msgstr "Frissítések keresése…"
+
+msgid "Sisteminiz güncel"
+msgstr "A rendszer naprakész"
+
+msgid "{} güncelleme hazır"
+msgstr "{} frissítés kész"
+
+msgid "Güncelleniyor…"
+msgstr "Frissítés…"
+
+msgid "Tümünü Güncelle"
+msgstr "Összes frissítése"
+
+msgid "{} kurulu uygulama"
+msgstr "{} telepített alkalmazás"
+
+msgid ".deb dosyası kur"
+msgstr ".deb fájl telepítése"
+
+msgid "Kuyrukta iş yok."
+msgstr "A várólista üres."
+
+msgid "Henüz işlem yapılmadı."
+msgstr "Még nem történt művelet."
+
+msgid "Kaynak:"
+msgstr "Forrás:"
+
+msgid "Kaynak"
+msgstr "Forrás"
+
+msgid "Sürüm"
+msgstr "Verzió"
+
+msgid "Sırada bekliyor"
+msgstr "Sorban áll"
+
+msgid "Kurulu paket"
+msgstr "Telepített csomag"
+
+msgid "Kurulum özeti"
+msgstr "Telepítési összegzés"
+
+msgid "Bağımlılıklar hesaplanıyor…"
+msgstr "Függőségek számítása…"
+
+msgid "Ek paketleri gizle"
+msgstr "További csomagok elrejtése"
+
+msgid "Ek paketleri göster"
+msgstr "További csomagok megjelenítése"
+
+msgid "İzinler ve erişim"
+msgstr "Engedélyek és hozzáférés"
+
+msgid "Paket: {}"
+msgstr "Csomag: {}"
+
+msgid "Lisans: {}"
+msgstr "Licenc: {}"
+
+msgid ".deb dosyası seç"
+msgstr ".deb fájl kiválasztása"
+
+msgid "İndirilenler ve ev dizininde .deb dosyası bulunamadı.\nDosya yöneticisinden bir .deb dosyasını Küme ile de açabilirsiniz."
+msgstr "Nem található .deb fájl a Letöltésekben vagy a saját mappában.\nA .deb fájlt a fájlkezelőből is megnyithatja a Kümével."
+
+msgid "Keşfet"
+msgstr "Felfedezés"
+
+msgid "Kategoriler"
+msgstr "Kategóriák"
+
+msgid "Ara"
+msgstr "Keresés"
+
+msgid "Kitaplık"
+msgstr "Könyvtár"
+
+msgid "Dokunmatik uygulama mağazası ve paket yöneticisi (APT, Flatpak, .deb)."
+msgstr "Érintésre tervezett alkalmazásbolt és csomagkezelő (APT, Flatpak, .deb)."
+
+msgid "apt-get çalıştırılamadı: {}"
+msgstr "Az apt-get nem futtatható: {}"
+
+msgid "Başka bir paket işlemi sürüyor (dpkg kilitli). Bitince yeniden deneyin."
+msgstr "Másik csomagművelet zajlik (a dpkg zárolva van). Próbálja újra, ha befejeződött."
+
+msgid "Paket depoda bulunamadı. Paket listesini yenileyip yeniden deneyin."
+msgstr "A csomag nem található a tárolóban. Frissítse a csomaglistát, és próbálja újra."
+
+msgid "Bağımlılıklar karşılanamıyor.{}"
+msgstr "A függőségek nem elégíthetők ki.{}"
+
+msgid "Diskte yeterli boş yer yok."
+msgstr "Nincs elég szabad hely a lemezen."
+
+msgid "Paketler indirilemedi: ağ bağlantısını denetleyin."
+msgstr "A csomagok nem tölthetők le: ellenőrizze a hálózati kapcsolatot."
+
+msgid "Önceki bir kurulum yarım kalmış. Önce onarım gerekiyor (dpkg --configure -a)."
+msgstr "Egy korábbi telepítés félbemaradt. Előbb javítani kell (dpkg --configure -a)."
+
+msgid "Dosya geçerli bir .deb paketi değil."
+msgstr "A fájl nem érvényes .deb csomag."
+
+msgid "Bu işlem temel sistem paketlerini kaldırırdı; engellendi."
+msgstr "Ez alapvető rendszercsomagokat távolítana el; letiltva."
+
+msgid "Bilinmeyen hata"
+msgstr "Ismeretlen hiba"
+
+msgid "Dikkat: "
+msgstr "Figyelem: "
+
+msgid "flatpak çalıştırılamadı: {}"
+msgstr "A flatpak nem futtatható: {}"
+
+msgid "flatpak hata verdi"
+msgstr "a flatpak hibát jelzett"
+
+msgid "uygulama meta verisi bulunamadı"
+msgstr "az alkalmazás metaadatai nem találhatók"
+
+msgid "{}sistem hizmetiyle konuşur: {}"
+msgstr "{}rendszerszolgáltatással kommunikál: {}"
+
+msgid " (salt okunur)"
+msgstr " (csak olvasható)"
+
+msgid "Ağ erişimi"
+msgstr "Hálózati hozzáférés"
+
+msgid "Paylaşım: {}"
+msgstr "Megosztás: {}"
+
+msgid "X11 ekranı (diğer pencereleri görebilir)"
+msgstr "X11 képernyő (látja a többi ablakot)"
+
+msgid "Ses (hoparlör ve mikrofon)"
+msgstr "Hang (hangszóró és mikrofon)"
+
+msgid "Yazıcılar"
+msgstr "Nyomtatók"
+
+msgid "SSH anahtarları"
+msgstr "SSH-kulcsok"
+
+msgid "GPG anahtarları"
+msgstr "GPG-kulcsok"
+
+msgid "Akıllı kart okuyucular"
+msgstr "Intelligenskártya-olvasók"
+
+msgid "{}oturum veri yoluna (D-Bus) tam erişim; korumalı alanın dışına çıkabilir"
+msgstr "{}teljes hozzáférés a munkamenet-buszhoz (D-Bus); kiléphet a homokozóból"
+
+msgid "{}sistem veri yoluna (D-Bus) tam erişim"
+msgstr "{}teljes hozzáférés a rendszerbuszhoz (D-Bus)"
+
+msgid "Tüm aygıtlar (kamera, USB…)"
+msgstr "Minden eszköz (kamera, USB…)"
+
+msgid "Ekran kartı hızlandırması"
+msgstr "Grafikus gyorsítás"
+
+msgid "Sanallaştırma"
+msgstr "Virtualizáció"
+
+msgid "Giriş aygıtları (klavye, fare…)"
+msgstr "Beviteli eszközök (billentyűzet, egér…)"
+
+msgid "USB aygıtları"
+msgstr "USB-eszközök"
+
+msgid "Aygıt: {}"
+msgstr "Eszköz: {}"
+
+msgid "{}geliştirici kipi: diğer süreçleri izleyebilir"
+msgstr "{}fejlesztői mód: figyelheti a többi folyamatot"
+
+msgid "Özellik: {}"
+msgstr "Funkció: {}"
+
+msgid "Diğer izin: {}={}"
+msgstr "Egyéb engedély: {}={}"
+
+msgid "{} klasörü{}"
+msgstr "{} mappa{}"
+
+msgid "Tüm dosyalar (salt okunur)"
+msgstr "Minden fájl (csak olvasható)"
+
+msgid "{}tüm dosyalara yazabilir; korumalı alanın dışına çıkabilir"
+msgstr "{}minden fájlba írhat; kiléphet a homokozóból"
+
+msgid "Ev dizinindeki tüm dosyalar (salt okunur)"
+msgstr "A saját mappa minden fájlja (csak olvasható)"
+
+msgid "{}ev dizinindeki tüm dosyalara yazabilir (başlangıç betikleri dahil)"
+msgstr "{}a saját mappa minden fájljába írhat (az indítóparancsfájlokba is)"
+
+msgid "Sistem programları (/usr){}"
+msgstr "Rendszerprogramok (/usr){}"
+
+msgid "Sistem ayarları (/etc){}"
+msgstr "Rendszerbeállítások (/etc){}"
+
+msgid "İndirilenler"
+msgstr "Letöltések"
+
+msgid "Belgeler"
+msgstr "Dokumentumok"
+
+msgid "Resimler"
+msgstr "Képek"
+
+msgid "Müzik"
+msgstr "Zene"
+
+msgid "Videolar"
+msgstr "Videók"
+
+msgid "Masaüstü"
+msgstr "Asztal"
+
+msgid "Ortak"
+msgstr "Nyilvános"
+
+msgid "Şablonlar"
+msgstr "Sablonok"
+
+msgid "Takılı diskler{}"
+msgstr "Csatlakoztatott lemezek{}"
+
+msgid "Ekran ve ses yakalama (PipeWire)"
+msgstr "Képernyő- és hangfelvétel (PipeWire)"
+
+msgid "Dosyaları okuyabilir: {}"
+msgstr "Olvashat fájlokat: {}"
+
+msgid "{}dosyalara yazabilir: {}"
+msgstr "{}írhat fájlokba: {}"
+
+msgid "{}korumalı alanın dışında komut çalıştırabilir"
+msgstr "{}parancsokat futtathat a homokozón kívül"
+
+msgid "{}oturum hizmetiyle konuşur: {}"
+msgstr "{}munkamenet-szolgáltatással kommunikál: {}"
+
+msgid "D-Bus hizmeti sunar: {}"
+msgstr "D-Bus-szolgáltatást nyújt: {}"
+
+msgid "Başka bir uygulamayla konuşur: {}"
+msgstr "Másik alkalmazással kommunikál: {}"
+
+msgid "Oca"
+msgstr "jan"
+
+msgid "Şub"
+msgstr "febr"
+
+msgid "Mar"
+msgstr "márc"
+
+msgid "Nis"
+msgstr "ápr"
+
+msgid "May"
+msgstr "máj"
+
+msgid "Haz"
+msgstr "jún"
+
+msgid "Tem"
+msgstr "júl"
+
+msgid "Ağu"
+msgstr "aug"
+
+msgid "Eyl"
+msgstr "szept"
+
+msgid "Eki"
+msgstr "okt"
+
+msgid "Kas"
+msgstr "nov"
+
+msgid "İnternet"
+msgstr "Internet"
+
+msgid "Medya"
+msgstr "Média"
+
+msgid "Grafik"
+msgstr "Grafika"
+
+msgid "Geliştirme"
+msgstr "Fejlesztés"
+
+msgid "Ofis"
+msgstr "Iroda"
+
+msgid "Eğitim"
+msgstr "Oktatás"
+
+msgid "Oyun"
+msgstr "Játékok"
+
+msgid "Sistem"
+msgstr "Rendszer"
+
+msgid "Kaldırma"
+msgstr "Eltávolítás"
+
+msgid "Güncelleme"
+msgstr "Frissítés"
+
+msgid "Liste yenileme"
+msgstr "Lista frissítése"
+
+msgid "Yetkili yardımcı başlatılamadı: {}"
+msgstr "A jogosult segédprogram nem indítható: {}"
+
+msgid "Yetkilendirme yapılamadı: Polkit kimlik doğrulama aracı çalışmıyor."
+msgstr "Nem engedélyezhető: a Polkit hitelesítő ügynök nem fut."
+
+msgid "Yetki verilmedi: parola sorusu iptal edildi."
+msgstr "Nincs engedély: a jelszókérést megszakították."
+
+msgid "Yetki verilmedi: parola sorusu iptal edildi ya da parola doğrulanamadı."
+msgstr "Nincs engedély: a jelszókérést megszakították, vagy a jelszó nem ellenőrizhető."
+
+msgid "Yetki verilmedi."
+msgstr "Nincs engedély."
+
+msgid "Yetkili yardımcı başlatılamadı."
+msgstr "A jogosult segédprogram nem indítható."
+
+msgid "Yetki bekleniyor"
+msgstr "Várakozás engedélyre"
+
+msgid "Yetkili yardımcıya ulaşılamadı."
+msgstr "A jogosult segédprogram nem érhető el."
+
+msgid "Yetkili yardımcı beklenmedik biçimde kapandı."
+msgstr "A jogosult segédprogram váratlanul leállt."
+
+msgid "flatpak başarısız oldu"
+msgstr "a flatpak sikertelen"
+
+msgid "Başka bir paket işlemi bitmeyi bekliyor ({}, {})"
+msgstr "Várakozás egy másik csomagművelet végére ({}, {})"
+
+msgid "Editörün Seçimi"
+msgstr "A szerkesztő választása"
+
+msgid "Ekibimizin önerdikleri"
+msgstr "Csapatunk ajánlja"
+
+msgid "Popüler Dokunmatik Araçlar"
+msgstr "Népszerű érintőeszközök"
+
+msgid "Parmak ve kalemle rahat kullanılanlar"
+msgstr "Ujjal és tollal kényelmesen használhatók"
+
+msgid "Fen, matematik, dil ve daha fazlası"
+msgstr "Természettudomány, matematika, nyelvek és több"
+
+msgid "Sistem ve Ağ"
+msgstr "Rendszer és hálózat"
+
+msgid "Bakım, güvenlik ve bağlantı araçları"
+msgstr "Karbantartó, biztonsági és kapcsolati eszközök"
+
+msgid "Yaratıcılık"
+msgstr "Kreativitás"
+
+msgid "Çizim, fotoğraf, ses ve video"
+msgstr "Rajz, fénykép, hang és videó"
+
+msgid "Ofis ve Verimlilik"
+msgstr "Iroda és hatékonyság"
+
+msgid "Oyunlar"
+msgstr "Játékok"
+
+msgid "Flathub'dan"
+msgstr "A Flathubról"
+
+msgid "Korumalı alanda çalışan Flatpak uygulamaları"
+msgstr "Homokozóban futó Flatpak-alkalmazások"
+
+msgid "{} (yeni yapı)"
+msgstr "{} (új összeállítás)"
+
+msgid "Son denetim: az önce"
+msgstr "Utolsó ellenőrzés: az imént"
+
+msgid "{} sistem paketi"
+msgstr "{} rendszercsomag"
+
+msgid "{} iş sırada"
+msgstr "{} feladat a várólistán"
+
+msgid "Ad, açıklama ya da paket adıyla arayın; çiplerle daraltın."
+msgstr "Keressen név, leírás vagy csomagnév szerint; szűkítsen a címkékkel."
+
+msgid "Sonuç bulunamadı. \"Tüm paketler\" çipiyle uygulama olmayan paketleri de arayabilirsiniz."
+msgstr "Nincs találat. A \"Minden csomag\" címkével a nem alkalmazás csomagok közt is kereshet."
+
+msgid "İlk 300 sonuç"
+msgstr "Első 300 találat"
+
+msgid "{} sonuç"
+msgstr "{} találat"
+
+msgid "İndirilecek: en çok {}"
+msgstr "Letöltés: legfeljebb {}"
+
+msgid "Diskte kapladığı"
+msgstr "Elfoglalt hely"
+
+msgid "Diskte kaplayacak"
+msgstr "Szükséges hely"
+
+msgid "Çalışma ortamı: {} {} (kurulu değilse o da indirilir)"
+msgstr "Futtatókörnyezet: {} {} (ha nincs telepítve, ezt is letölti)"
+
+msgid "İzinler okunamadı."
+msgstr "Az engedélyek nem olvashatók."
+
+msgid "Uygulamanın izinleri okunamadı ({}); izinleri görülmeden kurulum yapılmaz."
+msgstr "Az alkalmazás engedélyei nem olvashatók ({}); megtekintésük nélkül nem telepít."
+
+msgid "Korumalı alanda (sandbox) çalışır, ancak bazı izinleri bu sınırı aşar:"
+msgstr "Homokozóban fut, de néhány engedélye túllép ezen a határon:"
+
+msgid "Korumalı alanda (sandbox) çalışır; erişimi aşağıdakilerle sınırlıdır:"
+msgstr "Homokozóban fut; hozzáférése a következőkre korlátozódik:"
+
+msgid "Özel bir izin istemiyor"
+msgstr "Nem kér különleges engedélyt"
+
+msgid "Bu uygulama korumalı alanın dışına çıkabilecek izinler istiyor (\"Dikkat\" ile işaretli). Yalnız güvendiğiniz uygulamaları kurun."
+msgstr "Ez az alkalmazás olyan engedélyeket kér, amelyekkel kiléphet a homokozóból (\"Figyelem\" jelöléssel). Csak megbízható alkalmazásokat telepítsen."
+
+msgid "Diskte kapladığı: {}"
+msgstr "Elfoglalt hely: {}"
+
+msgid "Kaldırılırsa {} paket daha kaldırılır"
+msgstr "Eltávolításkor további {} csomag törlődik"
+
+msgid "Paket zaten kurulu ya da yapılacak bir şey yok."
+msgstr "A csomag már telepítve van, vagy nincs tennivaló."
+
+msgid "İndirilecek: {}"
+msgstr "Letöltés: {}"
+
+msgid "Diskte kaplayacak: {}"
+msgstr "Szükséges hely: {}"
+
+msgid "{} ek paket (bağımlılık) kurulacak"
+msgstr "{} további csomag (függőség) települ"
+
+msgid "{} kurulu paket yükseltilecek"
+msgstr "{} telepített csomag frissül"
+
+msgid "Kaldırılacak: {}"
+msgstr "Eltávolítandó: {}"
+
+msgid "Bu paket sistemin temel bir parçası; kaldırılamaz."
+msgstr "Ez a csomag a rendszer alapvető része; nem távolítható el."
+
+msgid "Bu kurulum temel sistem paketlerini kaldırırdı ({}); engellendi."
+msgstr "Ez a telepítés alapvető rendszercsomagokat távolítana el ({}); letiltva."
+
+msgid "Bu işlem {} paketi kaldırır. Devam etmeden önce listeye göz atın."
+msgstr "Ez a művelet {} csomagot távolít el. Folytatás előtt nézze át a listát."
+
+msgid "Dikkat: masaüstü ya da paket sistemi için önemli paketler etkilenir ({}). Kaldırmak sistemi kullanılamaz bırakabilir."
+msgstr "Figyelem: az asztal vagy a csomagrendszer számára fontos csomagokat érint ({}). Eltávolításuk használhatatlanná teheti a rendszert."
+
+msgid "Yerel dosya: imza denetimi yapılmaz; yalnız güvendiğiniz kaynaklardan kurun."
+msgstr "Helyi fájl: az aláírást nem ellenőrzi; csak megbízható forrásból telepítsen."
+
+msgid "Depodan gelir; paketin imzası apt tarafından doğrulanır."
+msgstr "A tárolóból származik; a csomag aláírását az apt ellenőrzi."
+
+msgid "Sistem paketi: korumalı alan olmadan, kullanıcının tüm yetkileriyle çalışır."
+msgstr "Rendszercsomag: homokozó nélkül, a felhasználó minden jogával fut."
+
+msgid "Paket listesi"
+msgstr "Csomaglista"
+
+msgid "Uygulama bilgileri"
+msgstr "Alkalmazásadatok"
+
+msgid "İzinler okunamadığı için kurulum yapılmadı."
+msgstr "Nem települt, mert az engedélyek nem olvashatók."
+
+msgid "İzinler hesaplanıyor; biraz sonra yeniden deneyin."
+msgstr "Az engedélyek kiszámítása folyik; próbálja újra kis idő múlva."
+
+msgid "{} kaldırılsın mı?"
+msgstr "Eltávolítja: {}?"
+
+msgid "Uygulama kaldırılacak. Belgeleriniz silinmez."
+msgstr "Az alkalmazás törlődik. A dokumentumai megmaradnak."
+
+msgid "{} kaldırılamaz: temel sistem paketleri etkilenir ({})."
+msgstr "{} nem távolítható el: alapvető rendszercsomagokat érint ({})."
+
+msgid "{} ile birlikte ona bağlı {} paket daha kaldırılacak:\n{}"
+msgstr "A(z) {} csomaggal együtt {} tőle függő csomag is törlődik:\n{}"
+
+msgid "{} kaldırılacak."
+msgstr "{} törlődik."
+
+msgid "\nBelgeleriniz ve ayarlarınız silinmez."
+msgstr "\nA dokumentumai és beállításai megmaradnak."
+
+msgid "\n\nDİKKAT: {} sistem için önemli. Kaldırmak masaüstünü ya da paket yönetimini bozabilir."
+msgstr "\n\nFIGYELEM: {} fontos a rendszer számára. Eltávolítása károsíthatja az asztalt vagy a csomagkezelést."
+
+msgid "Yine de kaldır"
+msgstr "Eltávolítás mégis"
+
+msgid "{} kurulamaz: temel sistem paketlerini kaldırırdı ({})."
+msgstr "{} nem telepíthető: alapvető rendszercsomagokat távolítana el ({})."
+
+msgid "{} kurulsun mu?"
+msgstr "Telepíti: {}?"
+
+msgid "Bu kurulum şu paketleri kaldıracak: {}"
+msgstr "Ez a telepítés a következő csomagokat távolítja el: {}"
+
+msgid "Çakışma nedeniyle kaldırılacak: {}"
+msgstr "Ütközés miatt eltávolítandó: {}"
+
+msgid "depo bilinmiyor"
+msgstr "ismeretlen tároló"
+
+msgid "izinler okunamadı"
+msgstr "az engedélyek nem olvashatók"
+
+msgid "Yeni izinler"
+msgstr "Új engedélyek"
+
+msgid "Güncelleme yeni izinler istiyor:\n{}"
+msgstr "A frissítés új engedélyeket kér:\n{}"
+
+msgid "Yine de güncelle"
+msgstr "Frissítés mégis"
+
+msgid "Güncelleme temel paketleri kaldırırdı ({}); yapılmadı."
+msgstr "A frissítés alapcsomagokat távolított volna el ({}); nem történt meg."
+
+msgid "Tümü güncellensin mi?"
+msgstr "Frissíti az összeset?"
+
+msgid "Güncelleme şu paketleri kaldıracak: {}"
+msgstr "A frissítés a következő csomagokat távolítja el: {}"
+
+msgid "Sistem güncellemeleri"
+msgstr "Rendszerfrissítések"
+
+msgid "kaldırıldı"
+msgstr "eltávolítva"
+
+msgid "güncellendi"
+msgstr "frissítve"
+
+msgid "Sistem güncellendi ({} paket)."
+msgstr "Rendszer frissítve ({} csomag)."
+
+msgid "Sistem güncellendi."
+msgstr "Rendszer frissítve."
+
+msgid "çıkış kodu {}"
+msgstr "kilépési kód: {}"
+
+msgid "Bu dosyanın adı desteklenmeyen karakterler içeriyor; yeniden adlandırıp tekrar deneyin."
+msgstr "A fájl neve nem támogatott karaktereket tartalmaz; nevezze át, és próbálja újra."
+
+msgid "{} okunamadı: geçerli bir .deb paketi değil."
+msgstr "{} nem olvasható: nem érvényes .deb csomag."
+
+msgid "başlatıcı yok"
+msgstr "nincs indító"
+
+msgid "paket adı yok"
+msgstr "nincs csomagnév"
+
+msgid "geçersiz paket adı: {}"
+msgstr "érvénytelen csomagnév: {}"
+
+msgid "geçersiz .deb yolu"
+msgstr "érvénytelen .deb útvonal"
+
+msgid "Hazırlanıyor"
+msgstr "Előkészítés"
+
+msgid "İndiriliyor"
+msgstr "Letöltés"
+
+msgid "Paketler açılıyor"
+msgstr "Csomagok kicsomagolása"
+
+msgid "Yapılandırılıyor"
+msgstr "Beállítás"
+
+msgid "Kaldırılıyor"
+msgstr "Eltávolítás"
+
+msgid "Paket listesi yenileniyor"
+msgstr "Csomaglista frissítése"
+
+msgid "Uygulama Mağazası"
+msgstr "Alkalmazásbolt"
+
+msgid "Uygulama bul, kur ve güncelle"
+msgstr "Alkalmazások keresése, telepítése és frissítése"
+
+msgid "7z çıkarma işlemi başarısız"
+msgstr "a 7z kicsomagolás sikertelen"
+
+msgid "7z başarısız"
+msgstr "a 7z sikertelen"
+
+msgid "tek dosya sıkıştırıcılar yalnızca bir dosya alır"
+msgstr "az egyfájlos tömörítők csak egy fájlt fogadnak el"
+
+msgid "{} başlatılamadı: {}"
+msgstr "{} nem indítható: {}"
+
+msgid "{} başarısız"
+msgstr "{} sikertelen"
+
+msgid "compress başlatılamadı: {}"
+msgstr "a compress nem indítható: {}"
+
+msgid "Bağlanıyor…"
+msgstr "Kapcsolódás…"
+
+msgid "Bağlama başarısız: {}"
+msgstr "A csatolás sikertelen: {}"
+
+msgid "Çıkarılıyor…"
+msgstr "Kiadás…"
+
+msgid "Çıkarıldı"
+msgstr "Kiadva"
+
+msgid "Çıkarma başarısız: {}"
+msgstr "A kiadás sikertelen: {}"
+
+msgid "Erişim reddedildi: {}"
+msgstr "Hozzáférés megtagadva: {}"
+
+msgid "Geçersiz ağ adresi: {}"
+msgstr "Érvénytelen hálózati cím: {}"
+
+msgid "{} sunucusuna bağlanılıyor…"
+msgstr "Kapcsolódás a kiszolgálóhoz: {}…"
+
+msgid "İçe aktarılan yok"
+msgstr "Semmi sem lett importálva"
+
+msgid "{} öğe içe aktarıldı"
+msgstr "{} elem importálva"
+
+msgid "{}/{} içe aktarıldı — {}"
+msgstr "{}/{} importálva — {}"
+
+msgid "Bu dosya için uygulama bulunamadı"
+msgstr "Nincs alkalmazás ehhez a fájlhoz"
+
+msgid "“{}” şununla aç"
+msgstr "„{}” megnyitása ezzel"
+
+msgid "{} ile açılıyor…"
+msgstr "Megnyitás ezzel: {}…"
+
+msgid "Açma başarısız: {}"
+msgstr "A megnyitás sikertelen: {}"
+
+msgid "{} olarak yeniden adlandırıldı"
+msgstr "Átnevezve erre: {}"
+
+msgid "Yeniden adlandırma başarısız: {}"
+msgstr "Az átnevezés sikertelen: {}"
+
+msgid "Yeniden adlandırmak için bir öğe seçin (F2)"
+msgstr "Válasszon egy elemet az átnevezéshez (F2)"
+
+msgid "NFS paylaşımları için gvfs-backends paketi gerekli"
+msgstr "Az NFS-megosztásokhoz a gvfs-backends csomag szükséges"
+
+msgid "Sunucu bağlantıyı reddetti (hizmet çalışıyor mu?)"
+msgstr "A kiszolgáló elutasította a kapcsolatot (fut a szolgáltatás?)"
+
+msgid "Sunucu zamanında yanıt vermedi"
+msgstr "A kiszolgáló nem válaszolt időben"
+
+msgid "Sunucuya ulaşılamıyor: {}"
+msgstr "A kiszolgáló nem érhető el: {}"
+
+msgid "Kullanıcı adı ya da parola yanlış"
+msgstr "Hibás felhasználónév vagy jelszó"
+
+msgid "Parolayı girin"
+msgstr "Adja meg a jelszót"
+
+msgid "Sunucunun sertifikası kabul edilmedi"
+msgstr "A kiszolgáló tanúsítványa nem lett elfogadva"
+
+msgid "Sunucuda “{}” adlı paylaşım yok (smb://sunucu/ paylaşımları listeler)"
+msgstr "Nincs „{}” nevű megosztás a kiszolgálón (az smb://kiszolgáló/ felsorolja a megosztásokat)"
+
+msgid "Sunucu şifreleme (TLS) sunmuyor; şifresiz bağlanmak için ftp:// kullanın"
+msgstr "A kiszolgáló nem kínál titkosítást (TLS); titkosítatlan kapcsolathoz használja: ftp://"
+
+msgid "Sunucunun sertifikası daha önce kabul edilenden farklı — güvenlik için bağlanılmadı (~/.config/altay/known_certs)"
+msgstr "A kiszolgáló tanúsítványa eltér a korábban elfogadottól — biztonsági okból nem kapcsolódott (~/.config/altay/known_certs)"
+
+msgid "Sunucunun kimlik anahtarı değişmiş — güvenlik için bağlanılmadı (~/.ssh/known_hosts)"
+msgstr "A kiszolgáló azonosító kulcsa megváltozott — biztonsági okból nem kapcsolódott (~/.ssh/known_hosts)"
+
+msgid "Bağlanılamadı"
+msgstr "Nem lehet kapcsolódni"
+
+msgid "Bağlanılamadı: {}"
+msgstr "Nem lehet kapcsolódni: {}"
+
+msgid "Paylaşım bağlandı ama klasörü bulunamadı"
+msgstr "A megosztás csatlakoztatva, de a mappája nem található"
+
+msgid "Geçersiz adres — smb://sunucu/paylaşım biçiminde yazın"
+msgstr "Érvénytelen cím — így írja: smb://kiszolgáló/megosztás"
+
+msgid "{} öğe"
+msgstr "{} elem"
+
+msgid "(görsel çözülemedi)"
+msgstr "(a kép nem olvasható)"
+
+msgid "Klasör\n{} öğe\nToplam: {}"
+msgstr "Mappa\n{} elem\nÖsszesen: {}"
+
+msgid "PDF belgesi\nBoyut: {}\n(önizleme için poppler-utils ya da ghostscript kurun)"
+msgstr "PDF-dokumentum\nMéret: {}\n(előnézethez telepítse: poppler-utils vagy ghostscript)"
+
+msgid "Video\nBoyut: {}\n(önizleme için ffmpegthumbnailer ya da ffmpeg kurun)"
+msgstr "Videó\nMéret: {}\n(előnézethez telepítse: ffmpegthumbnailer vagy ffmpeg)"
+
+msgid "Ses dosyası"
+msgstr "Hangfájl"
+
+msgid "Arşiv"
+msgstr "Archívum"
+
+msgid "Dosya"
+msgstr "Fájl"
+
+msgid "{}\nBoyut: {}"
+msgstr "{}\nMéret: {}"
+
+msgid "Önizleme yok: erişim reddedildi"
+msgstr "Nincs előnézet: hozzáférés megtagadva"
+
+msgid "Bu dosya türü için önizleme yok"
+msgstr "Ehhez a fájltípushoz nincs előnézet"
+
+msgid "Önizleme yok: dosya okunamadı ({})"
+msgstr "Nincs előnézet: a fájl nem olvasható ({})"
+
+msgid "İzinler okunamadı"
+msgstr "Az engedélyek nem olvashatók"
+
+msgid "İzinler güncellendi"
+msgstr "Engedélyek módosítva"
+
+msgid "İzin reddedildi — bu dosya size ait değil. Yönetici olarak'ı kullanın."
+msgstr "Nincs jogosultság — ez a fájl nem az Öné. Használja: „Rendszergazdaként”."
+
+msgid "chmod başarısız: {}"
+msgstr "a chmod sikertelen: {}"
+
+msgid "Yükseltilecek bir şey yok"
+msgstr "Nincs emelt jogú tennivaló"
+
+msgid "İzinler güncellendi (yükseltildi)"
+msgstr "Engedélyek módosítva (rendszergazdaként)"
+
+msgid "Yükseltme başarısız: {}"
+msgstr "A jogosultság emelése sikertelen: {}"
+
+msgid "{} açılıyor…"
+msgstr "{} megnyitása…"
+
+msgid "Arşiv okunamadı: {}"
+msgstr "Az archívum nem olvasható: {}"
+
+msgid "{} çıkarıldı"
+msgstr "{} kicsomagolva"
+
+msgid "Klasör açılamadı: {}"
+msgstr "A mappa nem nyitható meg: {}"
+
+msgid "indeksli"
+msgstr "indexből"
+
+msgid "dosyada"
+msgstr "fájlban"
+
+msgid "tarandı"
+msgstr "átnézve"
+
+msgid "\"{}\" için {} sonuç ({})"
+msgstr "{1} találat erre: \"{0}\" ({2})"
+
+msgid "Taranıyor…"
+msgstr "Átnézés…"
+
+msgid "{} arşiv"
+msgstr "{} archívum"
+
+msgid "Son dosyalar aranıyor…"
+msgstr "Legutóbbi fájlok keresése…"
+
+msgid "{} son dosya (son 30 gün)"
+msgstr "{} legutóbbi fájl (elmúlt 30 nap)"
+
+msgid "Yeni Klasör"
+msgstr "Új mappa"
+
+msgid "Oluşturma başarısız: {}"
+msgstr "A létrehozás sikertelen: {}"
+
+msgid "Seçim yok"
+msgstr "Nincs kijelölés"
+
+msgid "“{}” kalıcı olarak silinsin mi? Ağ paylaşımlarında çöp yok; geri alınamaz."
+msgstr "Véglegesen törli: „{}”? A hálózati megosztásokon nincs kuka; nem vonható vissza."
+
+msgid "{} öğe kalıcı olarak silinsin mi? Ağ paylaşımlarında çöp yok; geri alınamaz."
+msgstr "Véglegesen töröl {} elemet? A hálózati megosztásokon nincs kuka; nem vonható vissza."
+
+msgid "Kalıcı olarak sil"
+msgstr "Végleges törlés"
+
+msgid "“{}” çöpe taşınsın mı?"
+msgstr "A kukába helyezi: „{}”?"
+
+msgid "{} öğe çöpe taşınsın mı?"
+msgstr "A kukába helyez {} elemet?"
+
+msgid "Çöpe taşı"
+msgstr "Kukába"
+
+msgid "{} öğe çöpe taşındı"
+msgstr "{} elem a kukába került"
+
+msgid "Çöpe atma başarısız: {}"
+msgstr "A kukába helyezés sikertelen: {}"
+
+msgid "Siliniyor…"
+msgstr "Törlés…"
+
+msgid "{} öğe silindi"
+msgstr "{} elem törölve"
+
+msgid "Silme başarısız: {}"
+msgstr "A törlés sikertelen: {}"
+
+msgid "{} öğe geri yüklendi"
+msgstr "{} elem visszaállítva"
+
+msgid "Geri alma başarısız: {}"
+msgstr "A visszavonás sikertelen: {}"
+
+msgid "Sıkıştırılacak öğeleri seçin"
+msgstr "Jelölje ki a tömörítendő elemeket"
+
+msgid "Bir dosya adı girin (\"/\" içeremez)."
+msgstr "Adjon meg fájlnevet (\"/\" nélkül)."
+
+msgid "“{}” zaten var; başka bir ad seçin."
+msgstr "„{}” már létezik; válasszon másik nevet."
+
+msgid "Sıkıştırılıyor…"
+msgstr "Tömörítés…"
+
+msgid "Sıkıştırma iptal edildi"
+msgstr "Tömörítés megszakítva"
+
+msgid "{} öğe sıkıştırıldı → {}"
+msgstr "{} elem tömörítve → {}"
+
+msgid "Sıkıştırma başarısız: {}"
+msgstr "A tömörítés sikertelen: {}"
+
+msgid "güvensiz arşiv öğesi, çıkarma durduruldu"
+msgstr "nem biztonságos elem az archívumban, kicsomagolás leállítva"
+
+msgid "arşiv parola korumalı"
+msgstr "az archívum jelszóval védett"
+
+msgid "desteklenmeyen arşiv biçimi"
+msgstr "nem támogatott archívumformátum"
+
+msgid "diskte yer kalmadı"
+msgstr "nincs több hely a lemezen"
+
+msgid "disk kotası doldu"
+msgstr "betelt a lemezkvóta"
+
+msgid "disk salt okunur"
+msgstr "a lemez csak olvasható"
+
+msgid "dosya bu disk için çok büyük"
+msgstr "a fájl túl nagy ehhez a lemezhez"
+
+msgid "izin yok"
+msgstr "nincs jogosultság"
+
+msgid "dosya bulunamadı"
+msgstr "a fájl nem található"
+
+msgid "Arşiv seçilmedi"
+msgstr "Nincs kijelölt archívum"
+
+msgid "{} arşiv çıkarıldı"
+msgstr "{} archívum kicsomagolva"
+
+msgid "{}/{} çıkarıldı — {}: {}"
+msgstr "{}/{} kicsomagolva — {}: {}"
+
+msgid "Yapılacak bir şey yok (aynı konum)"
+msgstr "Nincs tennivaló (ugyanaz a hely)"
+
+msgid "{} öğe taşınıyor → {} (#{})"
+msgstr "{} elem áthelyezése → {} (#{})"
+
+msgid "{} öğe kesildi (sistem panosuna da) — Bir klasöre yapıştırın"
+msgstr "{} elem kivágva (a rendszervágólapra is) — illessze be egy mappába"
+
+msgid "{} öğe kesildi — Bir klasöre yapıştırın"
+msgstr "{} elem kivágva — illessze be egy mappába"
+
+msgid "{} öğe kopyalandı (sistem panosuna da) — Bir klasöre yapıştırın"
+msgstr "{} elem másolva (a rendszervágólapra is) — illessze be egy mappába"
+
+msgid "{} öğe kopyalandı — Bir klasöre yapıştırın"
+msgstr "{} elem másolva — illessze be egy mappába"
+
+msgid "Pano boş"
+msgstr "A vágólap üres"
+
+msgid "Aktarım #{} başladı"
+msgstr "#{} átvitel elindult"
+
+msgid "Geri yüklenecek öğeleri seçin"
+msgstr "Jelölje ki a visszaállítandó elemeket"
+
+msgid "{} öğe geri yüklendi; aynı yerden silinmiş {} eski kopya çöpte kaldı"
+msgstr "{} elem visszaállítva; {} régi, ugyanonnan törölt másolat a kukában maradt"
+
+msgid "Geri yükleme başarısız: {}"
+msgstr "A visszaállítás sikertelen: {}"
+
+msgid "Çöpü boşalt"
+msgstr "Kuka ürítése"
+
+msgid "Çöpteki tüm öğeler kalıcı olarak silinecek. Bu işlem geri alınamaz."
+msgstr "A kuka minden eleme véglegesen törlődik. Nem vonható vissza."
+
+msgid "Çöp boşaltıldı"
+msgstr "Kuka kiürítve"
+
+msgid "Boşaltma başarısız: {}"
+msgstr "Az ürítés sikertelen: {}"
+
+msgid "Sertifika kaydedilemedi: {}"
+msgstr "A tanúsítvány nem menthető: {}"
+
+msgid "{} sunucusunun sertifikası tanınmış bir yetkiliyle doğrulanamadı (sunucunun kendi sertifikası olabilir).\n\nSHA-256:\n{}\n\nYalnızca sunucunun yöneticisi bu parmak izini doğruluyorsa güvenin."
+msgstr "A(z) {} kiszolgáló tanúsítványát nem sikerült ismert hitelesítőnél ellenőrizni (lehet a kiszolgáló saját tanúsítványa).\n\nSHA-256:\n{}\n\nCsak akkor bízzon benne, ha a kiszolgáló rendszergazdája megerősíti ezt az ujjlenyomatot."
+
+msgid "Sertifika doğrulanamadı"
+msgstr "Tanúsítvány nincs ellenőrizve"
+
+msgid "Güven ve bağlan"
+msgstr "Megbízom benne, kapcsolódás"
+
+msgid "Çöp"
+msgstr "Kuka"
+
+msgid "Çöp — {} öğe"
+msgstr "Kuka — {} elem"
+
+msgid "Klasörün bulunduğu aygıt kaldırıldı"
+msgstr "A mappát tartalmazó eszközt eltávolították"
+
+msgid "USB Depolama"
+msgstr "USB-tároló"
+
+msgid " dosya"
+msgstr " fájl"
+
+msgid "Bağlan"
+msgstr "Kapcsolódás"
+
+msgid "İçe Aktar…"
+msgstr "Importálás…"
+
+msgid "Önizleme"
+msgstr "Előnézet"
+
+msgid "Önizleme ✓"
+msgstr "Előnézet ✓"
+
+msgid "Ara…"
+msgstr "Keresés…"
+
+msgid "Dosyalarda ara…"
+msgstr "Keresés a fájlokban…"
+
+msgid "Dosya içinde"
+msgstr "Fájlokban"
+
+msgid "YERLER"
+msgstr "HELYEK"
+
+msgid "AYGITLAR"
+msgstr "ESZKÖZÖK"
+
+msgid "AĞ"
+msgstr "HÁLÓZAT"
+
+msgid "İzinler: "
+msgstr "Engedélyek: "
+
+msgid "Çalıştırma iznini değiştir"
+msgstr "Futtatási jog módosítása"
+
+msgid "Yönetici olarak"
+msgstr "Rendszergazdaként"
+
+msgid "Aktarımlar"
+msgstr "Átvitelek"
+
+msgid "Bitenleri temizle"
+msgstr "Befejezettek törlése"
+
+msgid "Sunucuya bağlan"
+msgstr "Kapcsolódás kiszolgálóhoz"
+
+msgid "Adres"
+msgstr "Cím"
+
+msgid "Kullanıcı adı (isteğe bağlı)"
+msgstr "Felhasználónév (nem kötelező)"
+
+msgid "smb://sunucu/paylaşım"
+msgstr "smb://kiszolgáló/megosztás"
+
+msgid "Yol veya smb://sunucu/paylaşım"
+msgstr "Útvonal vagy smb://kiszolgáló/megosztás"
+
+msgid "Parolayı anahtarlıkta sakla"
+msgstr "Jelszó tárolása a kulcstartóban"
+
+msgid "Kes"
+msgstr "Kivágás"
+
+msgid "Sıkıştır"
+msgstr "Tömörítés"
+
+msgid "Derleme çıktılarını ve önbellekleri hariç tut"
+msgstr "Fordítási kimenetek és gyorsítótárak kihagyása"
+
+msgid "Ek olarak hariç tut"
+msgstr "További kihagyandók"
+
+msgid "örn. *.img, .git"
+msgstr "pl. *.img, .git"
+
+msgid "Arşiv adı"
+msgstr "Archívum neve"
+
+msgid "Yeniden adlandır…"
+msgstr "Átnevezés…"
+
+msgid "Buraya çıkar"
+msgstr "Kicsomagolás ide"
+
+msgid "Yeniden adlandır"
+msgstr "Átnevezés"
+
+msgid "Ayarlar"
+msgstr "Beállítások"
+
+msgid "HAKKINDA"
+msgstr "NÉVJEGY"
+
+msgid "BacakOS dosya yöneticisi — GPL-3.0"
+msgstr "BacakOS fájlkezelő — GPL-3.0"
+
+msgid "Gizli dosyaları göster"
+msgstr "Rejtett fájlok megjelenítése"
+
+msgid "Koyu tema"
+msgstr "Sötét téma"
+
+msgid "Varsayılan görünüm"
+msgstr "Alapértelmezett nézet"
+
+msgid "Dil"
+msgstr "Nyelv"
+
+msgid "Birlikte Aç…"
+msgstr "Megnyitás ezzel…"
+
+msgid "Varsayılan yap"
+msgstr "Legyen alapértelmezett"
+
+msgid "Seç"
+msgstr "Kiválasztás"
+
+msgid "Üst"
+msgstr "Fel"
+
+msgid "Ana dizin"
+msgstr "Saját mappa"
+
+msgid "Yakınlaştır"
+msgstr "Nagyítás"
+
+msgid "Uzaklaştır"
+msgstr "Kicsinyítés"
+
+msgid "Duraklat"
+msgstr "Szünet"
+
+msgid "Çıkar"
+msgstr "Kiadás"
+
+msgid "Yolu düzenle"
+msgstr "Útvonal szerkesztése"
+
+msgid "Son Dosyalar"
+msgstr "Legutóbbi fájlok"
+
+msgid "KATEGORİLER"
+msgstr "KATEGÓRIÁK"
+
+msgid "Görseller"
+msgstr "Képek"
+
+msgid "Ses"
+msgstr "Hang"
+
+msgid "Arşivler"
+msgstr "Archívumok"
+
+msgid "Tür"
+msgstr "Típus"
+
+msgid "Tarih"
+msgstr "Dátum"
+
+msgid "Taşı"
+msgstr "Áthelyezés"
+
+msgid "Daha Fazla"
+msgstr "Több"
+
+msgid "Çıkart"
+msgstr "Kicsomagolás"
+
+msgid "Geri Yükle"
+msgstr "Visszaállítás"
+
+msgid "Çöpü Boşalt"
+msgstr "Kuka ürítése"
+
+msgid "Dahili Depolama"
+msgstr "Belső tárhely"
+
+msgid "Klasör"
+msgstr "Mappa"
+
+msgid "MP3 sesi"
+msgstr "MP3 hang"
+
+msgid "FLAC sesi"
+msgstr "FLAC hang"
+
+msgid "OGG sesi"
+msgstr "OGG hang"
+
+msgid "WAV sesi"
+msgstr "WAV hang"
+
+msgid "AAC sesi"
+msgstr "AAC hang"
+
+msgid "M4A sesi"
+msgstr "M4A hang"
+
+msgid "Opus sesi"
+msgstr "Opus hang"
+
+msgid "MP4 videosu"
+msgstr "MP4 videó"
+
+msgid "MKV videosu"
+msgstr "MKV videó"
+
+msgid "AVI videosu"
+msgstr "AVI videó"
+
+msgid "MOV videosu"
+msgstr "MOV videó"
+
+msgid "WebM videosu"
+msgstr "WebM videó"
+
+msgid "JPEG görüntüsü"
+msgstr "JPEG kép"
+
+msgid "PNG görüntüsü"
+msgstr "PNG kép"
+
+msgid "GIF görüntüsü"
+msgstr "GIF kép"
+
+msgid "WebP görüntüsü"
+msgstr "WebP kép"
+
+msgid "SVG görüntüsü"
+msgstr "SVG kép"
+
+msgid "PDF belgesi"
+msgstr "PDF-dokumentum"
+
+msgid "Word belgesi"
+msgstr "Word-dokumentum"
+
+msgid "Excel çalışma sayfası"
+msgstr "Excel-munkafüzet"
+
+msgid "Sunum"
+msgstr "Bemutató"
+
+msgid "ZIP arşivi"
+msgstr "ZIP archívum"
+
+msgid "7-Zip arşivi"
+msgstr "7-Zip archívum"
+
+msgid "RAR arşivi"
+msgstr "RAR archívum"
+
+msgid "Debian paketi"
+msgstr "Debian csomag"
+
+msgid "RPM paketi"
+msgstr "RPM csomag"
+
+msgid "Metin dosyası"
+msgstr "Szövegfájl"
+
+msgid "Günlük dosyası"
+msgstr "Naplófájl"
+
+msgid "Kabuk betiği"
+msgstr "Shell-parancsfájl"
+
+msgid "Rust kaynağı"
+msgstr "Rust-forráskód"
+
+msgid "Python betiği"
+msgstr "Python-parancsfájl"
+
+msgid "HTML belgesi"
+msgstr "HTML-dokumentum"
+
+msgid "CSS dosyası"
+msgstr "CSS-fájl"
+
+msgid "JSON verisi"
+msgstr "JSON-adatok"
+
+msgid "XML belgesi"
+msgstr "XML-dokumentum"
+
+msgid "Yapılandırma dosyası"
+msgstr "Beállítófájl"
+
+msgid "Dosya Yöneticisi"
+msgstr "Fájlkezelő"
+
+msgid "Modern, dokunmatik dostu, korumalı dosya yöneticisi"
+msgstr "Korszerű, érintésbarát, védett fájlkezelő"
+
+msgid "Bağlantı bekleniyor…"
+msgstr "Várakozás kapcsolatra…"
+
+msgid "Öğretmen Ekranı"
+msgstr "A tanár képernyője"
+
+msgid "Öğretmen ekranı bekleniyor…"
+msgstr "Várakozás a tanár képernyőjére…"
+
+msgid "Öğretmeniniz dosya istiyor."
+msgstr "A tanára fájlokat kér."
+
+msgid "{} bayt"
+msgstr "{} bájt"
+
+msgid "✓  {} öğretmene gönderildi"
+msgstr "✓  {} elküldve a tanárnak"
+
+msgid "bilinmeyen hata"
+msgstr "ismeretlen hiba"
+
+msgid "✗  {}: klasör gönderilemez, içindeki dosyaları seçin"
+msgstr "✗  {}: mappa nem küldhető, válassza ki a benne lévő fájlokat"
+
+msgid "✗  {}: dosya bulunamadı"
+msgstr "✗  {}: a fájl nem található"
+
+msgid "⏳  {} ({}) gönderiliyor…"
+msgstr "⏳  {} ({}) küldése…"
+
+msgid "Panoda dosya yok: dosya yöneticisinde dosyayı seçip Ctrl+C ile kopyalayın, sonra burada Ctrl+V'ye basın"
+msgstr "Nincs fájl a vágólapon: jelölje ki a fájlt a fájlkezelőben, másolja Ctrl+C-vel, majd itt nyomjon Ctrl+V-t"
+
+msgid "Gönderilecek dosyaları seçin"
+msgstr "Küldendő fájlok kiválasztása"
+
+msgid "Öğretmene Dosya Gönder"
+msgstr "Fájlok küldése a tanárnak"
+
+msgid "📂  Dosyaları buraya sürükleyip bırakın"
+msgstr "📂  Húzza ide a fájlokat"
+
+msgid "ya da dosya yöneticisinde kopyalayıp (Ctrl+C) burada yapıştırın (Ctrl+V)"
+msgstr "vagy másolja a fájlkezelőben (Ctrl+C), és illessze be itt (Ctrl+V)"
+
+msgid "Dosya Seç…"
+msgstr "Fájl kiválasztása…"
+
+msgid "Gönderilenler"
+msgstr "Elküldött fájlok"
+
+msgid "Ekran öğretmen tarafından kilitlendi"
+msgstr "A képernyőt a tanár zárolta"
+
+msgid "Lütfen öğretmeninizi dinleyin."
+msgstr "Kérjük, figyeljen a tanárára."
+
+msgid "Öğretmen Mesajı"
+msgstr "Üzenet a tanártól"
+
+msgid "Öğretmenden dosya geldi: {}\nKonum: {}"
+msgstr "Fájl a tanártól: {}\nHely: {}"
+
+msgid "Öğretmenden dosya geldi"
+msgstr "Fájl a tanártól"
+
+msgid "Öğretmene gönderilecek dosyaları seçin"
+msgstr "Válassza ki a tanárnak küldendő fájlokat"
+
+msgid "Öğretmen sunucusu bulunamadı"
+msgstr "A tanár kiszolgálója nem található"
+
+msgid "{}: dosya bulunamadı"
+msgstr "{}: a fájl nem található"
+
+msgid "{}: dosya çok büyük (en çok {} MB)"
+msgstr "{}: a fájl túl nagy (legfeljebb {} MB)"
+
+msgid "{}: okunamadı: {}"
+msgstr "{}: nem olvasható: {}"
+
+msgid "{}: gönderilemedi: {}"
+msgstr "{}: nem küldhető el: {}"
+
+msgid "bulunamadı"
+msgstr "nem található"
+
+msgid "yapılandırma"
+msgstr "beállítás"
+
+msgid "otomatik keşif"
+msgstr "automatikus keresés"
+
+msgid "Kimlik"
+msgstr "Azonosító"
+
+msgid "Bilgisayar"
+msgstr "Számítógép"
+
+msgid "Sunucu"
+msgstr "Kiszolgáló"
+
+msgid "Bağlantı"
+msgstr "Kapcsolat"
+
+msgid "erişilebilir"
+msgstr "elérhető"
+
+msgid "ERİŞİLEMİYOR"
+msgstr "NEM ÉRHETŐ EL"
+
+msgid "Anahtar"
+msgstr "Kulcs"
+
+msgid "yok"
+msgstr "nincs"
+
+msgid "etkin"
+msgstr "aktív"
+
+msgid "Ekran yakalama"
+msgstr "Képernyőfelvétel"
+
+msgid "Yardım istiyorum"
+msgstr "Segítséget kérek"
+
+msgid "Yardım isteği öğretmene iletildi."
+msgstr "A segítségkérést továbbítottuk a tanárnak."
+
+msgid "Sunucu hatası: HTTP {}"
+msgstr "Kiszolgálóhiba: HTTP {}"
+
+msgid "Gönderilemedi: {}"
+msgstr "Nem küldhető el: {}"
+
+msgid "Öğretmenden Yardım İste"
+msgstr "Segítségkérés a tanártól"
+
+msgid "Mesajınız (isteğe bağlı):"
+msgstr "Üzenete (nem kötelező):"
+
+msgid "Yardım isteğiniz öğretmene iletildi."
+msgstr "A segítségkérését továbbítottuk a tanárnak."
+
+msgid "Yardım isteği gönderilemedi: {}"
+msgstr "A segítségkérés nem küldhető el: {}"
+
+msgid "Öğretmen Sunucusu"
+msgstr "A tanár kiszolgálója"
+
+msgid "Öğretmen bilgisayarının adresi (ör. 192.168.1.10:8080). Boş bırakılırsa ağda otomatik aranır."
+msgstr "A tanári számítógép címe (pl. 192.168.1.10:8080). Ha üresen hagyja, a hálózaton automatikusan keresi."
+
+msgid "Öğretmen sunucusu (boş = otomatik)"
+msgstr "A tanár kiszolgálója (üres = automatikus)"
+
+msgid "tüm bilgisayar"
+msgstr "az egész számítógép"
+
+msgid "yalnızca bu kullanıcı"
+msgstr "csak ez a felhasználó"
+
+msgid "Sunucu ayarı kaydedildi ({}): {}"
+msgstr "Kiszolgálóbeállítás mentve ({}): {}"
+
+msgid "Parmak Kaldır"
+msgstr "Jelentkezés"
+
+msgid "Sunucu Ayarla"
+msgstr "Kiszolgáló beállítása"
+
+msgid "Takip Öğrenci İstemcisi"
+msgstr "Takip tanulói ügyfél"
+
+msgid "Laboratuvar Öğrenci Ajanı"
+msgstr "Tanulói ügynök a géptermekhez"
+
+msgid "Öğretmenden yardım isteyin veya laboratuvar bağlantı durumunu görün"
+msgstr "Kérjen segítséget a tanártól, vagy nézze meg a kapcsolat állapotát"
+
+msgid "Parmak Kaldır (Öğretmenden Yardım İste)"
+msgstr "Jelentkezés (segítségkérés a tanártól)"
+
+msgid "Parmak kaldırın: isteğiniz öğretmenin Takip panelinde görünür"
+msgstr "Jelentkezzen: a kérése megjelenik a tanár Takip paneljén"
+
+msgid "Seçim yoksa komutlar <strong>tüm çevrimiçi</strong> bilgisayarlara gider"
+msgstr "Kijelölés nélkül a parancsok <strong>minden kapcsolódó</strong> géphez mennek"
+
+msgid "Sunucuda ajan paketi bulunamadı. Öğretmen bilgisayarında <code>make deb</code> çalıştırın ya da takip-server paketini kurun."
+msgstr "A kiszolgálón nincs ügynökcsomag. Futtassa a <code>make deb</code> parancsot a tanári gépen, vagy telepítse a takip-server csomagot."
+
+msgid "Ajan zaten kuruluysa başka bir şey yapmaya gerek yok: öğrenciler bu sunucuyu yerel ağda kendiliğinden bulur. Öğrenci kendi bilgisayarında da uygulama menüsündeki <strong>Takip Öğrenci İstemcisi → Sunucu Ayarla</strong> ile adresi elle girebilir."
+msgstr "Ha az ügynök már telepítve van, nincs más teendő: a tanulók maguktól megtalálják ezt a kiszolgálót a helyi hálózaton. A cím a tanulói gépen is megadható az alkalmazásmenüben: <strong>Takip tanulói ügyfél → Kiszolgáló beállítása</strong>."
+
+msgid "Anahtar etkinken yalnızca bu sunucu öğrencilere komut gönderebilir ve yalnızca anahtarlı öğrenciler bağlanabilir. Anahtar, o anda <strong>çevrimiçi</strong> olan bütün öğrencilere otomatik dağıtılır; çevrimdışı olanlara yukarıdaki kurulum komutuyla yeniden kurulum gerekir."
+msgstr "Ha a kulcs aktív, csak ez a kiszolgáló küldhet parancsot a tanulóknak, és csak a kulccsal rendelkező tanulók kapcsolódhatnak. A kulcsot automatikusan megkapja minden akkor <strong>kapcsolódó</strong> tanuló; a nem kapcsolódókon a fenti paranccsal újra kell telepíteni."
+
+msgid "Lütfen dosyanızı öğretmene gönderin."
+msgstr "Kérjük, küldje el a fájlját a tanárnak."
+
+msgid "Seçili bilgisayarların tam çözünürlüklü ekran görüntüsünü al"
+msgstr "A kijelölt gépek teljes felbontású képernyőképe"
+
+msgid "Tüm ekranınızı öğrencilerin ekranında tam ekran gösterir"
+msgstr "A teljes képernyőjét mutatja a tanulóknál teljes képernyőn"
+
+msgid "Seçeceğiniz tek bir pencereyi öğrencilerin ekranında tam ekran gösterir"
+msgstr "Egyetlen kiválasztott ablakot mutat a tanulóknál teljes képernyőn"
+
+msgid "Öğrenci kullanıcılar Xfce panelini, masaüstünü ve oturum ayarlarını değiştiremez (sudo grubu etkilenmez)"
+msgstr "A tanulói felhasználók nem módosíthatják az Xfce panelt, az asztalt és a munkamenet-beállításokat (a sudo csoportra nem vonatkozik)"
+
+msgid "Öğrencilerde dosya teslim penceresi açar; gelen dosyalar cihaz adına göre klasörlenir"
+msgstr "Fájlbeadó ablakot nyit a tanulóknál; az érkező fájlok eszköznév szerinti mappákba kerülnek"
+
+msgid "Öğrenci kurulumu, güvenlik duvarı ve güvenlik anahtarı"
+msgstr "Tanulói telepítés, tűzfal és biztonsági kulcs"
+
+msgid "Kullanma kılavuzu"
+msgstr "Használati útmutató"
+
+msgid "Bilgisayar veya öğrenci ara..."
+msgstr "Számítógép vagy tanuló keresése..."
+
+msgid "Sınav süreniz 10 dakika içinde sona erecektir."
+msgstr "A vizsgaidő 10 perc múlva lejár."
+
+msgid "ls -la ~/Masaüstü"
+msgstr "ls -la ~/Asztal"
+
+msgid "~/Masaüstü"
+msgstr "~/Asztal"
+
+msgid "Tarayıcı tam ekranından Esc'yi basılı tutarak da çıkabilirsiniz"
+msgstr "A böngésző teljes képernyőjéből az Esc nyomva tartásával is kiléphet"
+
+msgid "Takip Master — Sınıf Yönetimi"
+msgstr "Takip Master — Osztálykezelés"
+
+msgid "Anlık Görüntü"
+msgstr "Pillanatkép"
+
+msgid "Canlı İzle"
+msgstr "Élő megtekintés"
+
+msgid "Uzaktan Kontrol"
+msgstr "Távvezérlés"
+
+msgid "Ekran Sunumu"
+msgstr "Képernyő bemutatása"
+
+msgid "Pencere Sunumu"
+msgstr "Ablak bemutatása"
+
+msgid "Ekranı Kilitle"
+msgstr "Képernyő zárolása"
+
+msgid "Kilidi Aç"
+msgstr "Feloldás"
+
+msgid "İnterneti Kes"
+msgstr "Internet letiltása"
+
+msgid "İnterneti Aç"
+msgstr "Internet engedélyezése"
+
+msgid "Öğrenciyi Kısıtla"
+msgstr "Tanuló korlátozása"
+
+msgid "Kısıtlamayı Kaldır"
+msgstr "Korlátozás feloldása"
+
+msgid "Mesaj Gönder"
+msgstr "Üzenet küldése"
+
+msgid "Komut Çalıştır"
+msgstr "Parancs futtatása"
+
+msgid "Site Aç"
+msgstr "Webhely megnyitása"
+
+msgid "Dosya Gönder"
+msgstr "Fájl küldése"
+
+msgid "Dosya Al"
+msgstr "Fájlok begyűjtése"
+
+msgid "Oturumu Kapat"
+msgstr "Kijelentkeztetés"
+
+msgid "Kılavuz"
+msgstr "Útmutató"
+
+msgid "Bilgisayarlar"
+msgstr "Számítógépek"
+
+msgid "Tümünü Seç"
+msgstr "Összes kijelölése"
+
+msgid "Seçimi Temizle"
+msgstr "Kijelölés törlése"
+
+msgid "Komut Sonuçları"
+msgstr "Parancsok eredményei"
+
+msgid "İşlem Günlüğü"
+msgstr "Műveleti napló"
+
+msgid "[Takip Master] Panel hazır."
+msgstr "[Takip Master] A panel kész."
+
+msgid "0 Çevrimiçi | 0 Seçili"
+msgstr "0 kapcsolódva | 0 kijelölve"
+
+msgid "Sunucu: …"
+msgstr "Kiszolgáló: …"
+
+msgid "Ekran Boyutu:"
+msgstr "Képernyőméret:"
+
+msgid "Anlık Görüntü Al"
+msgstr "Pillanatkép készítése"
+
+msgid "Mesaj Gönder…"
+msgstr "Üzenet küldése…"
+
+msgid "Komut Çalıştır…"
+msgstr "Parancs futtatása…"
+
+msgid "Site Aç…"
+msgstr "Webhely megnyitása…"
+
+msgid "Dosya Gönder…"
+msgstr "Fájl küldése…"
+
+msgid "Dosya Al…"
+msgstr "Fájlok begyűjtése…"
+
+msgid "Parmak Kaldırmayı Temizle"
+msgstr "Jelentkezés törlése"
+
+msgid "Bilgisayarı Kapat"
+msgstr "Számítógép kikapcsolása"
+
+msgid "Listeden Kaldır (çevrimdışı)"
+msgstr "Törlés a listáról (nem kapcsolódik)"
+
+msgid "Öğrencilere Mesaj Gönder"
+msgstr "Üzenet küldése a tanulóknak"
+
+msgid "Başlık"
+msgstr "Cím"
+
+msgid "Mesaj (öğrenci ekranında pencere olarak gösterilir; Ctrl+Enter ile gönder)"
+msgstr "Üzenet (ablakban jelenik meg a tanuló képernyőjén; küldés: Ctrl+Enter)"
+
+msgid "Komut / Betik Çalıştır"
+msgstr "Parancs / parancsfájl futtatása"
+
+msgid "Hazır komutlar"
+msgstr "Kész parancsok"
+
+msgid "— seçin —"
+msgstr "— válasszon —"
+
+msgid "Sistem durumu (uptime, bellek, disk)"
+msgstr "Rendszerállapot (uptime, memória, lemez)"
+
+msgid "En çok işlemci kullanan süreçler"
+msgstr "A processzort leginkább terhelő folyamatok"
+
+msgid "Tarayıcıları kapat"
+msgstr "Böngészők bezárása"
+
+msgid "Web sitesi aç (örnek)"
+msgstr "Webhely megnyitása (példa)"
+
+msgid "IP adresleri"
+msgstr "IP-címek"
+
+msgid "Sistemi güncelle (root)"
+msgstr "Rendszer frissítése (root)"
+
+msgid "Bash komutu"
+msgstr "Bash-parancs"
+
+msgid "root olarak çalıştır (sistem ajanı gerekir)"
+msgstr "futtatás rootként (rendszerügynök szükséges)"
+
+msgid "Zaman aşımı"
+msgstr "Időkorlát"
+
+msgid "Çalıştır"
+msgstr "Futtatás"
+
+msgid "Öğrencilerde Web Sitesi Aç"
+msgstr "Webhely megnyitása a tanulóknál"
+
+msgid "Öğrencilerden Dosya Al"
+msgstr "Fájlok begyűjtése a tanulóktól"
+
+msgid "Öğrencinin penceresinde görünecek mesaj"
+msgstr "A tanuló ablakában megjelenő üzenet"
+
+msgid "Öğrencilerde Pencereyi Aç"
+msgstr "Ablak megnyitása a tanulóknál"
+
+msgid "Pencereyi Kapat"
+msgstr "Ablak bezárása"
+
+msgid "Toplanan dosyalar"
+msgstr "Begyűjtött fájlok"
+
+msgid "Öğrencideki hedef klasör (boş = Masaüstü)"
+msgstr "Célmappa a tanulónál (üres = Asztal)"
+
+msgid "Kurulum ve Bağlantı"
+msgstr "Telepítés és kapcsolat"
+
+msgid "1. Ağ / Güvenlik Duvarı"
+msgstr "1. Hálózat / tűzfal"
+
+msgid "Kontrol ediliyor…"
+msgstr "Ellenőrzés…"
+
+msgid "Güvenlik Duvarını Düzelt"
+msgstr "Tűzfal javítása"
+
+msgid "Yeniden Test Et"
+msgstr "Újbóli próba"
+
+msgid "2. Öğrenci bilgisayarlarına kurulum"
+msgstr "2. Telepítés a tanulói gépekre"
+
+msgid "Her öğrenci bilgisayarında bir kez, terminalde çalıştırın. Ajan paketi bu bilgisayardan indirilir, sunucu adresi ve güvenlik anahtarı otomatik ayarlanır:"
+msgstr "Futtassa egyszer minden tanulói gép termináljában. Az ügynökcsomag erről a gépről töltődik le, a kiszolgáló címe és a biztonsági kulcs automatikusan beállítódik:"
+
+msgid "3. Güvenlik anahtarı"
+msgstr "3. Biztonsági kulcs"
+
+msgid "Anahtar Oluştur ve Dağıt"
+msgstr "Kulcs létrehozása és kiosztása"
+
+msgid "Anahtarı Kapat"
+msgstr "Kulcs kikapcsolása"
+
+msgid "Henüz sonuç yok."
+msgstr "Még nincs eredmény."
+
+msgid "Görüntüleyici"
+msgstr "Megjelenítő"
+
+msgid "Metin Yaz…"
+msgstr "Szöveg írása…"
+
+msgid "Mesaj…"
+msgstr "Üzenet…"
+
+msgid "Tam Ekran"
+msgstr "Teljes képernyő"
+
+msgid "İndir"
+msgstr "Letöltés"
+
+msgid "Görüntü bekleniyor…"
+msgstr "Várakozás a képre…"
+
+msgid "Anlık Görüntüler"
+msgstr "Pillanatképek"
+
+msgid "{} Çevrimiçi | {} Seçili"
+msgstr "{} kapcsolódva | {} kijelölve"
+
+msgid "<strong>{}</strong> bilgisayar seçili — komutlar yalnızca bunlara gider"
+msgstr "<strong>{}</strong> gép kijelölve — a parancsok csak ezekhez mennek"
+
+msgid "Seçim yok — komutlar <strong>tüm çevrimiçi ({})</strong> bilgisayarlara gider"
+msgstr "Nincs kijelölés — a parancsok <strong>minden kapcsolódó ({})</strong> géphez mennek"
+
+msgid "Bağlı öğrenci bilgisayarı yok"
+msgstr "Nincs kapcsolódó tanulói gép"
+
+msgid "Öğrenci bilgisayarlarında <strong>takip-agent</strong> çalıştığında burada otomatik belirir. Ajanlar sunucuyu yerel ağda kendiliğinden bulur (UDP {})."
+msgstr "Amint a tanulói gépeken fut a <strong>takip-agent</strong>, itt automatikusan megjelennek. Az ügynökök maguktól megtalálják a kiszolgálót a helyi hálózaton (UDP {})."
+
+msgid "Bu sunucunun adres(ler)i:"
+msgstr "A kiszolgáló címe(i):"
+
+msgid "Kurulum ve Bağlantı Ayarlarını Aç"
+msgstr "Telepítési és kapcsolati beállítások megnyitása"
+
+msgid "Sistem ajanı (root)"
+msgstr "Rendszerügynök (root)"
+
+msgid "çalışıyor"
+msgstr "fut"
+
+msgid "Son hata"
+msgstr "Utolsó hiba"
+
+msgid "YARDIM"
+msgstr "SEGÍTSÉG"
+
+msgid "KİLİTLİ"
+msgstr "ZÁROLVA"
+
+msgid "AĞ KESİK"
+msgstr "HÁLÓZAT LETILTVA"
+
+msgid "Öğrenci kısıtlaması açık (Xfce kiosk)"
+msgstr "Tanulói korlátozás bekapcsolva (Xfce kiosk)"
+
+msgid "KISITLI"
+msgstr "KORLÁTOZVA"
+
+msgid "Ajan sürümü {}, sunucu {}. Güncellemek için Kurulum penceresindeki komutu bu bilgisayarda çalıştırın."
+msgstr "Ügynök verziója {}, kiszolgálóé {}. A frissítéshez futtassa ezen a gépen a Telepítés ablak parancsát."
+
+msgid "Önizleme bekleniyor…"
+msgstr "Várakozás az előnézetre…"
+
+msgid "Ekran yakalama aracı yok"
+msgstr "Nincs képernyőfelvevő eszköz"
+
+msgid "Kullanıcı oturumu açık değil"
+msgstr "Nincs megnyitott felhasználói munkamenet"
+
+msgid "Çevrimdışı"
+msgstr "Nem kapcsolódik"
+
+msgid "Çevrimiçi bilgisayar yok"
+msgstr "Nincs kapcsolódó gép"
+
+msgid "Komut kuyruğa alındı: {} ({} hedef)"
+msgstr "Parancs várólistán: {} ({} cél)"
+
+msgid "Sistem ajanı (root) çalışmayan {} bilgisayar atlandı"
+msgstr "{} gép kihagyva, mert nem fut rajta a rendszerügynök (root)"
+
+msgid "Hata: {}"
+msgstr "Hiba: {}"
+
+msgid "{} bilgisayarın oturumu kapatılacak. Emin misiniz?"
+msgstr "{} gépen véget ér a munkamenet. Biztos benne?"
+
+msgid "{} bilgisayar yeniden başlatılacak. Emin misiniz?"
+msgstr "{} gép újraindul. Biztos benne?"
+
+msgid "{} bilgisayar kapatılacak. Emin misiniz?"
+msgstr "{} gép kikapcsol. Biztos benne?"
+
+msgid "{} seçili bilgisayar"
+msgstr "{} kijelölt gép"
+
+msgid "tüm çevrimiçi bilgisayarlar"
+msgstr "minden kapcsolódó gép"
+
+msgid "Mesaj Gönder → {}"
+msgstr "Üzenet küldése → {}"
+
+msgid "Mesaj metnini alttaki kutuya yazın"
+msgstr "Írja az üzenet szövegét az alábbi mezőbe"
+
+msgid "Mesaj gönderilemedi: seçili bilgisayarlarda açık kullanıcı oturumu yok"
+msgstr "Az üzenet nem ment el: a kijelölt gépeken nincs megnyitott munkamenet"
+
+msgid "Mesaj gönderildi ({} bilgisayar)"
+msgstr "Üzenet elküldve ({} gép)"
+
+msgid "Adres http:// veya https:// ile başlamalı"
+msgstr "A címnek http:// vagy https:// előtaggal kell kezdődnie"
+
+msgid "Öğrencilerden Dosya Al → {}"
+msgstr "Fájlok begyűjtése a tanulóktól → {}"
+
+msgid "Dosya teslim penceresi açılıyor ({} bilgisayar)"
+msgstr "Fájlbeadó ablak megnyitása ({} gép)"
+
+msgid "Dosya teslim pencereleri kapatılıyor"
+msgstr "Fájlbeadó ablakok bezárása"
+
+msgid "Sunucudaki klasör: {} (her cihaz için ayrı alt klasör)"
+msgstr "Mappa a kiszolgálón: {} (eszközönként külön almappa)"
+
+msgid "Henüz dosya gelmedi."
+msgstr "Még nem érkezett fájl."
+
+msgid "{} dosya"
+msgstr "{} fájl"
+
+msgid "Liste alınamadı: {}"
+msgstr "A lista nem kérhető le: {}"
+
+msgid "{} silinsin mi?"
+msgstr "Törli: {}?"
+
+msgid "Dosya seçin"
+msgstr "Válasszon fájlt"
+
+msgid "Yükleniyor: {} ({} MB)…"
+msgstr "Feltöltés: {} ({} MB)…"
+
+msgid "yükleme başarısız"
+msgstr "a feltöltés sikertelen"
+
+msgid "Bekleniyor…"
+msgstr "Várakozás…"
+
+msgid "{}: ekran görüntüsü alındı"
+msgstr "{}: pillanatkép elkészült"
+
+msgid "Önce bir bilgisayar seçin"
+msgstr "Először jelöljön ki egy gépet"
+
+msgid "Uzaktan kontrol için öğrenci bilgisayarında sistem ajanı (takip-system-agent) çalışmalı; salt izleme açılıyor"
+msgstr "A távvezérléshez a tanulói gépen futnia kell a rendszerügynöknek (takip-system-agent); csak megtekintés nyílik meg"
+
+msgid "Canlı İzleme"
+msgstr "Élő nézet"
+
+msgid "Fare: taşıma, sol/sağ/orta tık, sürükleme ve tekerlek öğrenciye gider. Klavye: bu pencere açıkken basılan tuşlar (Ctrl/Alt kısayolları dahil) öğrencide yazılır."
+msgstr "Egér: a mozgatás, a bal/jobb/középső kattintás, a húzás és a görgő a tanulóhoz megy. Billentyűzet: a nyitott ablakban lenyomott billentyűk (a Ctrl/Alt parancsok is) a tanulónál íródnak be."
+
+msgid "Görüntü yaklaşık saniyede 2 kare yenilenir."
+msgstr "A kép másodpercenként kb. 2-szer frissül."
+
+msgid "Sunucuya ulaşılamıyor — yeniden bağlanılıyor…"
+msgstr "A kiszolgáló nem érhető el — újrakapcsolódás…"
+
+msgid "Öğrenciden görüntü gelmiyor ({} sn) — bağlantı bekleniyor…"
+msgstr "Nem érkezik kép a tanulótól ({} mp) — várakozás a kapcsolatra…"
+
+msgid "Pencere"
+msgstr "Ablak"
+
+msgid "Öğrenci bilgisayarına yazılacak metin:"
+msgstr "A tanulói gépre írandó szöveg:"
+
+msgid "Tarayıcı ekran paylaşımını desteklemiyor (paneli http://127.0.0.1:8080 adresinden açın)"
+msgstr "A böngésző nem támogatja a képernyőmegosztást (a panelt innen nyissa meg: http://127.0.0.1:8080)"
+
+msgid "Ekran paylaşımı iptal edildi: {}"
+msgstr "A képernyőmegosztás megszakítva: {}"
+
+msgid "Ekran yayını başladı"
+msgstr "Képernyőközvetítés elindult"
+
+msgid "Ekran yayını durduruldu"
+msgstr "Képernyőközvetítés leállt"
+
+msgid "İpucu: bu komut yönetici yetkisi istiyor. <strong>root olarak çalıştır</strong> kutusunu işaretleyip yeniden deneyin."
+msgstr "Tipp: ez a parancs rendszergazdai jogot kér. Jelölje be a <strong>futtatás rootként</strong> lehetőséget, és próbálja újra."
+
+msgid "{}: uzaktan kontrol → {}"
+msgstr "{}: távvezérlés → {}"
+
+msgid "hata"
+msgstr "hiba"
+
+msgid "HATA"
+msgstr "HIBA"
+
+msgid "{}: dosya teslim edildi ({})"
+msgstr "{}: fájl beadva ({})"
+
+msgid "Dosya geldi: {}/{}"
+msgstr "Fájl érkezett: {}/{}"
+
+msgid "Yardım istiyor"
+msgstr "Segítséget kér"
+
+msgid "Bağlandı: {} ({})"
+msgstr "Kapcsolódott: {} ({})"
+
+msgid "Sunucuya ulaşılamıyor!"
+msgstr "A kiszolgáló nem érhető el!"
+
+msgid "Sunucu: {}"
+msgstr "Kiszolgáló: {}"
+
+msgid "anahtar etkin"
+msgstr "kulcs aktív"
+
+msgid "ağ engelli"
+msgstr "hálózat akadályozva"
+
+msgid "Hazır"
+msgstr "Kész"
+
+msgid "Sorun var"
+msgstr "Probléma van"
+
+msgid "Bu bilgisayarın yerel ağ adresi bulunamadı."
+msgstr "A gép helyi hálózati címe nem található."
+
+msgid "Güvenlik anahtarı etkin."
+msgstr "A biztonsági kulcs aktív."
+
+msgid "Anahtar yok: ağdaki herhangi bir bilgisayar öğretmen sunucusu gibi davranabilir."
+msgstr "Nincs kulcs: a hálózat bármely gépe a tanári kiszolgálónak adhatja ki magát."
+
+msgid "Anahtarı Yenile ve Dağıt"
+msgstr "Kulcs megújítása és kiosztása"
+
+msgid "Kopyalandı ✓"
+msgstr "Másolva ✓"
+
+msgid "Yönetici parolası bekleniyor…"
+msgstr "Várakozás a rendszergazdai jelszóra…"
+
+msgid "Güvenlik duvarı: {}"
+msgstr "Tűzfal: {}"
+
+msgid "Yeni güvenlik anahtarı oluşturulup {} çevrimiçi bilgisayara dağıtılacak. Şu an çevrimdışı olan bilgisayarlar bağlanamayacak ve yeniden kurulum komutu gerekecek. Devam edilsin mi?"
+msgstr "Új biztonsági kulcs jön létre, és {} kapcsolódó gép kapja meg. A most nem kapcsolódó gépek nem tudnak majd kapcsolódni, és újra kell a telepítő parancs. Folytatja?"
+
+msgid "Güvenlik anahtarı kapatılacak ({} çevrimiçi bilgisayardan da kaldırılacak). Devam edilsin mi?"
+msgstr "A biztonsági kulcs kikapcsol ({} kapcsolódó gépről is törlődik). Folytatja?"
+
+msgid "Anahtar {} bilgisayara gönderildi; birkaç saniye içinde etkinleşecek."
+msgstr "A kulcsot {} gép megkapta; néhány másodperc múlva aktív."
+
+msgid "Öğretmen ekranı"
+msgstr "A tanár képernyője"
+
+msgid "Öğretmen ekran yayını sona erdi."
+msgstr "A tanár képernyőközvetítése véget ért."
+
+msgid "Takip öğretmen paneline yalnızca sunucunun çalıştığı bilgisayardan erişilebilir.\nUzaktan erişim için sunucuyu TAKIP_DASHBOARD_REMOTE=1 ile başlatın.\n"
+msgstr "A Takip panel csak arról a gépről érhető el, amelyen a kiszolgáló fut.\nTávoli eléréshez indítsa a kiszolgálót a TAKIP_DASHBOARD_REMOTE=1 beállítással.\n"
+
+msgid "Ağ bağlantısı hazır: öğrenciler bu bilgisayarı bulabilir."
+msgstr "A hálózat kész: a tanulók megtalálhatják ezt a gépet."
+
+msgid "Bu bilgisayar bir yerel ağa bağlı görünmüyor."
+msgstr "Úgy tűnik, ez a gép nem kapcsolódik helyi hálózathoz."
+
+msgid "{} güvenlik duvarı öğrencilerden gelen bağlantıları engelliyor (tcp/{} ve udp/{}). Paneldeki \"Güvenlik Duvarını Düzelt\" düğmesini kullanın."
+msgstr "A(z) {} tűzfal akadályozza a tanulók kapcsolatait (tcp/{} és udp/{}). Használja a panel \"Tűzfal javítása\" gombját."
+
+msgid "Keşif paketi alınamadı; bir güvenlik duvarı udp/{} portunu engelliyor olabilir."
+msgstr "Nem érkezett keresőcsomag; lehet, hogy tűzfal blokkolja az udp/{} portot."
+
+msgid "Sunucu arka plan servisi olarak çalışıyor; yönetici parolası istenemiyor. Terminalde çalıştırın: sudo ufw allow {}/tcp && sudo ufw allow {}/udp"
+msgstr "A kiszolgáló háttérszolgáltatásként fut; nem kérhető rendszergazdai jelszó. Futtassa terminálban: sudo ufw allow {}/tcp && sudo ufw allow {}/udp"
+
+msgid "Güvenlik duvarı kuralları eklendi."
+msgstr "Tűzfalszabályok hozzáadva."
+
+msgid "{} çalıştırılamadı: {}"
+msgstr "{} nem futtatható: {}"
+
+msgid "{} klasör değil"
+msgstr "{} nem mappa"
+
+msgid "klasör oluşturulamadı: {}"
+msgstr "a mappa nem hozható létre: {}"
+
+msgid "Keşif: {} yanıt verdi ama anahtar uyuşmuyor, yok sayılıyor"
+msgstr "Keresés: {} válaszolt, de a kulcs nem egyezik; kihagyva"
+
+msgid "{} gönderilemedi: {}"
+msgstr "{} nem küldhető el: {}"
+
+msgid "Sunum görüntüleyicisi kapatılmış; yeniden açıldı"
+msgstr "A bemutató megjelenítőjét bezárták; újra megnyílt"
+
+msgid "{}\n…(çıktı kısaltıldı)"
+msgstr "{}\n…(kimenet rövidítve)"
+
+msgid "Ekran yakalama yöntemi: {}"
+msgstr "Képernyőfelvétel módja: {}"
+
+msgid "UYARI: Çalışan bir ekran yakalama yöntemi bulunamadı (Wayland'de grim / spectacle / gnome-screenshot; X11'de ffmpeg / imagemagick gerekir)"
+msgstr "FIGYELEM: nincs működő képernyőfelvételi mód (Wayland: grim / spectacle / gnome-screenshot; X11: ffmpeg / imagemagick)"
+
+msgid "Öğretmen sunucusu yerel ağda aranıyor (udp/{})..."
+msgstr "A tanár kiszolgálójának keresése a helyi hálózaton (udp/{})..."
+
+msgid "UDP keşif yanıtsız; yerel alt ağ tcp/{} taranıyor..."
+msgstr "Nincs UDP-válasz; a helyi alhálózat átvizsgálása a tcp/{} porton..."
+
+msgid "Öğretmen sunucusu bulundu: {}"
+msgstr "A tanár kiszolgálója megvan: {}"
+
+msgid "Sunucu bulunamadı; 5 sn sonra tekrar denenecek. (Elle ayar: /etc/takip/agent.conf içine SERVER=ip:8080)"
+msgstr "A kiszolgáló nem található; új próba 5 mp múlva. (Kézi beállítás: SERVER=ip:8080 az /etc/takip/agent.conf fájlban)"
+
+msgid "UYARI: {} sunucu kimliği doğrulanamadı (anahtar uyuşmuyor); bağlantı reddedildi"
+msgstr "FIGYELEM: a(z) {} kiszolgáló azonossága nem igazolt (a kulcs nem egyezik); kapcsolat elutasítva"
+
+msgid "Sunucuya bağlandı: {} (kimlik: {}, rol: {})"
+msgstr "Kapcsolódva a kiszolgálóhoz: {} (azonosító: {}, szerep: {})"
+
+msgid "Geçersiz sunucu yanıtı: {}"
+msgstr "Érvénytelen kiszolgálóválasz: {}"
+
+msgid "Sunucu {} beklenmeyen yanıt verdi: HTTP {} {}"
+msgstr "A(z) {} kiszolgáló váratlan választ adott: HTTP {} {}"
+
+msgid "Anahtar uyuşmuyor: /etc/takip/key dosyası öğretmen ve öğrencide aynı olmalı"
+msgstr "A kulcs nem egyezik: az /etc/takip/key fájlnak a tanárnál és a tanulónál azonosnak kell lennie"
+
+msgid "Sunucuya ulaşılamıyor ({}): {}"
+msgstr "A kiszolgáló nem érhető el ({}): {}"
+
+msgid "Komut alındı: {} ({})"
+msgstr "Parancs érkezett: {} ({})"
+
+msgid "mesaj gösterildi"
+msgstr "üzenet megjelenítve"
+
+msgid "mesaj gösterilemedi (zenity/notify-send yok)"
+msgstr "az üzenet nem jeleníthető meg (nincs zenity/notify-send)"
+
+msgid "zaman aşımı ({} sn)"
+msgstr "időtúllépés ({} mp)"
+
+msgid "bash başlatılamadı"
+msgstr "a bash nem indítható"
+
+msgid "ekran görüntüsü alındı"
+msgstr "képernyőkép elkészült"
+
+msgid "ekran görüntüsü alınamadı (yakalama aracı yok veya Wayland izni verilmedi)"
+msgstr "a képernyőkép nem készíthető el (nincs eszköz vagy Wayland-engedély)"
+
+msgid "adres açıldı"
+msgstr "cím megnyitva"
+
+msgid "geçersiz adres veya xdg-open yok"
+msgstr "érvénytelen cím vagy nincs xdg-open"
+
+msgid "{} başlatılıyor"
+msgstr "{} indítása"
+
+msgid "güvenlik anahtarı kaydedildi"
+msgstr "biztonsági kulcs mentve"
+
+msgid "güvenlik anahtarı kaldırıldı"
+msgstr "biztonsági kulcs törölve"
+
+msgid "anahtar dosyası yazılamadı: {}"
+msgstr "a kulcsfájl nem írható: {}"
+
+msgid "kilit kaldırıldı"
+msgstr "zárolás feloldva"
+
+msgid "oturum kilidi açıldı"
+msgstr "munkamenet feloldva"
+
+msgid "kilit zaten açık"
+msgstr "már fel van oldva"
+
+msgid "ekran kilitlendi (kilit katmanı)"
+msgstr "képernyő zárolva (zároló réteg)"
+
+msgid "kilitleme başarısız (python3-gi ya da ekran koruyucu yok)"
+msgstr "a zárolás sikertelen (nincs python3-gi vagy képernyővédő)"
+
+msgid "geçersiz dosya kimliği"
+msgstr "érvénytelen fájlazonosító"
+
+msgid "indirme hatası HTTP {}"
+msgstr "letöltési hiba HTTP {}"
+
+msgid "indirme hatası: {}"
+msgstr "letöltési hiba: {}"
+
+msgid "yazılamadı: {}"
+msgstr "nem írható: {}"
+
+msgid "dosya teslim penceresi kapatıldı"
+msgstr "fájlbeadó ablak bezárva"
+
+msgid "dosya teslim penceresi açıldı"
+msgstr "fájlbeadó ablak megnyitva"
+
+msgid "dosya seçme penceresi açıldı (zenity)"
+msgstr "fájlválasztó ablak megnyitva (zenity)"
+
+msgid "pencere açılamadı (python3-gi veya zenity gerekli)"
+msgstr "az ablak nem nyitható meg (python3-gi vagy zenity szükséges)"
+
+msgid "yayın görüntüleyici kapatıldı"
+msgstr "a közvetítés megjelenítője bezárva"
+
+msgid "yayın açıldı (yerel görüntüleyici, tam ekran)"
+msgstr "közvetítés megnyitva (helyi megjelenítő, teljes képernyő)"
+
+msgid "yayın açıldı ({})"
+msgstr "közvetítés megnyitva ({})"
+
+msgid "yayın varsayılan tarayıcıda açıldı"
+msgstr "közvetítés megnyitva az alapértelmezett böngészőben"
+
+msgid "tarayıcı bulunamadı"
+msgstr "nem található böngésző"
+
+msgid "girdi gönderilemedi: {}"
+msgstr "a bevitel nem küldhető el: {}"
+
+msgid "bilinmeyen tuş: {}"
+msgstr "ismeretlen billentyű: {}"
+
+msgid "'{}' karakteri öğrencinin klavye düzeninde ({}) yok"
+msgstr "a(z) '{}' karakter nincs a tanuló billentyűzetkiosztásában ({})"
+
+msgid "öğrencinin klavye düzeninde ({}) olmayan karakterler atlandı: {}"
+msgstr "a tanuló billentyűzetkiosztásából ({}) hiányzó karakterek kihagyva: {}"
+
+msgid "uzaktan kontrol için öğrenci bilgisayarında takip-system-agent servisi (uinput) çalışmalı; X11'de xdotool da olur"
+msgstr "a távvezérléshez a tanulói gépen futnia kell a takip-system-agent szolgáltatásnak (uinput); X11 alatt az xdotool is megfelel"
+
+msgid "internet erişimi açıldı"
+msgstr "internet-hozzáférés engedélyezve"
+
+msgid "internet erişimi kesildi (nftables)"
+msgstr "internet-hozzáférés letiltva (nftables)"
+
+msgid "nftables hatası: {}"
+msgstr "nftables-hiba: {}"
+
+msgid "root yetkisi gerekiyor: öğrenci bilgisayarında takip-system-agent servisi çalışmalı"
+msgstr "root jog szükséges: a tanulói gépen futnia kell a takip-system-agent szolgáltatásnak"
+
+msgid "internet erişimi açıldı (iptables)"
+msgstr "internet-hozzáférés engedélyezve (iptables)"
+
+msgid "root yetkisi gerekiyor: takip-system-agent servisi çalışmalı"
+msgstr "root jog szükséges: futnia kell a takip-system-agent szolgáltatásnak"
+
+msgid "internet erişimi kesildi (iptables)"
+msgstr "internet-hozzáférés letiltva (iptables)"
+
+msgid "nftables / iptables bulunamadı"
+msgstr "nftables / iptables nem található"
+
+msgid "eski kiosk dosyası yedeklenemedi: {}"
+msgstr "a régi kioskfájlról nem készíthető mentés: {}"
+
+msgid "{} (takip-agent yazdı; panelden kaldırılır)\n{}"
+msgstr "{} (a takip-agent írta; a panelről távolítható el)\n{}"
+
+msgid "{} yazılamadı: {}"
+msgstr "{} nem írható: {}"
+
+msgid "öğrenci kısıtlaması açıldı (Xfce kiosk){}; masaüstü menüsü bir sonraki girişte kısıtlanır"
+msgstr "tanulói korlátozás bekapcsolva (Xfce kiosk){}; az asztali menü a következő belépéstől korlátozott"
+
+msgid "öğrenci kısıtlaması kaldırıldı{}"
+msgstr "tanulói korlátozás feloldva{}"
+
+msgid "yeniden başlatma başarısız"
+msgstr "az újraindítás sikertelen"
+
+msgid "kapatma başarısız"
+msgstr "a kikapcsolás sikertelen"
+
+msgid "oturum kapatılamadı"
+msgstr "nem lehet kijelentkeztetni"
+
+msgid "bilinmeyen güç işlemi: {}"
+msgstr "ismeretlen energiaművelet: {}"
+
+msgid "Başka bir takip-agent ({}) çalışıyor, bitmesi bekleniyor"
+msgstr "Másik takip-agent ({}) fut, várakozás a végére"
+
+msgid "Grafik oturum bulundu: WAYLAND_DISPLAY={} DISPLAY={} masaüstü={}"
+msgstr "Grafikus munkamenet: WAYLAND_DISPLAY={} DISPLAY={} asztal={}"
+
+msgid "Grafik oturum sona erdi, çıkılıyor"
+msgstr "A grafikus munkamenet véget ért, kilépés"
+
+msgid "Başlatıldı {} — kimlik: {}, rol: {}, sunucu: {}{}"
+msgstr "Elindult {} — azonosító: {}, szerep: {}, kiszolgáló: {}{}"
+
+msgid "Takip Öğretmen Paneli"
+msgstr "Takip tanári panel"
+
+msgid "Laboratuvar Yönetim Sistemi"
+msgstr "Géptermi felügyeleti rendszer"
+
+msgid "Wayland Linux laboratuvar bilgisayarlarını izleyin ve yönetin"
+msgstr "Waylandes linuxos géptermi számítógépek figyelése és kezelése"
+
+msgid "Tüm Öğrenci Ekranlarını Kilitle"
+msgstr "Minden tanulói képernyő zárolása"
+
+msgid "Sınıf İnternetini Kes (nftables)"
+msgstr "Az osztály internetének letiltása (nftables)"
+
+msgid "Tüm Kısıtlamaları Kaldır"
+msgstr "Minden korlátozás feloldása"
+
+msgid "{} ekranı"
+msgstr "{} képernyője"
+
+msgid "Oturum sona erdi"
+msgstr "A munkamenet lejárt"
+
+msgid "Hata {}"
+msgstr "{} hiba"
+
+msgid "hiç"
+msgstr "soha"
+
+msgid "{} sn önce"
+msgstr "{} mp-e"
+
+msgid "{} dk önce"
+msgstr "{} perce"
+
+msgid "{} sa önce"
+msgstr "{} órája"
+
+msgid "Yeni parolalar aynı değil."
+msgstr "Az új jelszavak nem egyeznek."
+
+msgid "Görüntü yok"
+msgstr "Nincs kép"
+
+msgid "Makine filodan çıkarılmış"
+msgstr "A gépet eltávolították a gépparkból"
+
+msgid "Makine çevrimdışı"
+msgstr "A gép nincs vonalban"
+
+msgid "Ajan bu özelliği desteklemiyor (uzakyonetim-ajan 0.1.0-14 ve sonrası gerekir)"
+msgstr "Az ügynök nem támogatja ezt (uzakyonetim-ajan 0.1.0-14 vagy újabb szükséges)"
+
+msgid "Makinenin yerel politikası ad değiştirmeyi kapatıyor"
+msgstr "A gép helyi házirendje tiltja az átnevezést"
+
+msgid "Bilgisayarın adını (hostname) değiştir"
+msgstr "Számítógépnév (hostname) módosítása"
+
+msgid "Adı değiştir"
+msgstr "Név módosítása"
+
+msgid "Yeni bilgisayar adı"
+msgstr "Új számítógépnév"
+
+msgid "İngilizce harf, rakam ve kısa çizgi; Türkçe harf, boşluk ve nokta olmaz (ör. tahta-12, Lab1-Sinif3). "
+msgstr "Angol betűk, számjegyek és kötőjel; török betű, szóköz és pont nem lehet (pl. tahta-12, Lab1-Osztaly3). "
+
+msgid "Ad makinede hemen değişir; açık oturumlardaki bazı uygulamalar için oturumu kapatıp açmak ya da yeniden başlatmak gerekebilir."
+msgstr "A név a gépen azonnal megváltozik; a nyitott munkamenetek egyes alkalmazásaihoz újbóli belépés vagy újraindítás kellhet."
+
+msgid "Ad aynı."
+msgstr "A név ugyanaz."
+
+msgid "{} — Bilgisayar adı"
+msgstr "{} — Számítógépnév"
+
+msgid "Ajan bu özelliği desteklemiyor (uzakyonetim-ajan 0.1.0-15 ve sonrası gerekir)"
+msgstr "Az ügynök nem támogatja ezt (uzakyonetim-ajan 0.1.0-15 vagy újabb szükséges)"
+
+msgid "Makinenin yerel politikası ağ ayarını kapatıyor"
+msgstr "A gép helyi házirendje tiltja a hálózati beállítást"
+
+msgid "Ethernet / Wi-Fi bağlantılarına statik IP ya da DHCP"
+msgstr "Rögzített IP vagy DHCP az Ethernet- / Wi-Fi-kapcsolatokhoz"
+
+msgid "IP değiştir"
+msgstr "IP módosítása"
+
+msgid "Uygulanıyor"
+msgstr "Alkalmazás"
+
+msgid "Uygulandı"
+msgstr "Alkalmazva"
+
+msgid "Geri alındı"
+msgstr "Visszavonva"
+
+msgid "Hata"
+msgstr "Hiba"
+
+msgid "Bağlantılar yükleniyor…"
+msgstr "Kapcsolatok betöltése…"
+
+msgid "{} — IP ayarı"
+msgstr "{} — IP-beállítás"
+
+msgid "Son değişiklik ({}): "
+msgstr "Utolsó módosítás ({}): "
+
+msgid "Ethernet ya da Wi-Fi bağlantısı yok."
+msgstr "Nincs Ethernet- vagy Wi-Fi-kapcsolat."
+
+msgid "ağ geçidi {}"
+msgstr "átjáró {}"
+
+msgid "Statik: {}"
+msgstr "Rögzített: {}"
+
+msgid "DHCP (otomatik)"
+msgstr "DHCP (automatikus)"
+
+msgid "Yöntem: {}"
+msgstr "Mód: {}"
+
+msgid "Şu an: {}"
+msgstr "Most: {}"
+
+msgid "adres yok"
+msgstr "nincs cím"
+
+msgid "Etkin değil"
+msgstr "Nem aktív"
+
+msgid "Ajan sunucuya bu bağlantıdan ulaşıyor"
+msgstr "Az ügynök ezen a kapcsolaton éri el a kiszolgálót"
+
+msgid "sunucu bağlantısı"
+msgstr "kiszolgálókapcsolat"
+
+msgid "Düzenle"
+msgstr "Szerkesztés"
+
+msgid "IP adresi / ağ öneki"
+msgstr "IP-cím / hálózati előtag"
+
+msgid "Ağ geçidi (boş bırakılabilir)"
+msgstr "Átjáró (üresen hagyható)"
+
+msgid "DNS sunucuları (boşlukla ayırın, en çok 3)"
+msgstr "DNS-kiszolgálók (szóközzel elválasztva, legfeljebb 3)"
+
+msgid "Otomatik (DHCP)"
+msgstr "Automatikus (DHCP)"
+
+msgid "Statik IP"
+msgstr "Rögzített IP"
+
+msgid "Bu bağlantı sunucuyla iletişimde kullanılıyor: adres değişince makine kısa süre çevrimdışı görünür. "
+msgstr "Ez a kapcsolat szolgál a kiszolgálóval való kommunikációra: címváltáskor a gép rövid időre vonalon kívül látszik. "
+
+msgid "Yeni ayarla 60 saniye içinde sunucuya ulaşamazsa makine eski ayara kendiliğinden döner."
+msgstr "Ha az új beállítással 60 másodpercen belül nem éri el a kiszolgálót, a gép magától visszatér a régihez."
+
+msgid "Bağlantı kısa süre kopup yeniden kurulur. Sunucuya ulaşılamazsa eski ayara dönülür."
+msgstr "A kapcsolat rövid időre megszakad, majd helyreáll. Ha a kiszolgáló nem érhető el, visszaáll a régi beállítás."
+
+msgid "Bağlantı şu an etkin değil: ayar kaydedilir, bir sonraki bağlanmada geçerli olur."
+msgstr "A kapcsolat most nem aktív: a beállítás mentésre kerül, és a következő kapcsolódáskor lép érvénybe."
+
+msgid "Uygula"
+msgstr "Alkalmaz"
+
+msgid "statik {}"
+msgstr "rögzített {}"
+
+msgid "{} — \"{}\" bağlantısı {} olarak ayarlansın mı?\n\nMakine kısa süre çevrimdışı görünecek; sunucuya ulaşamazsa 60 sn içinde eski ayara döner."
+msgstr "{} — a(z) \"{}\" kapcsolat beállítása erre: {}?\n\nA gép rövid időre vonalon kívül látszik; ha nem éri el a kiszolgálót, 60 mp-en belül visszatér a régi beállításhoz."
+
+msgid "Gönderildi: {}. Makine birkaç saniye içinde uygular; {} sn içinde sunucuya ulaşamazsa eski ayara döner. Sonucu görmek için yaklaşık bir dakika sonra \"Yenile\"ye basın."
+msgstr "Elküldve: {}. A gép néhány másodpercen belül alkalmazza; ha {} mp-en belül nem éri el a kiszolgálót, visszatér a régi beállításhoz. Az eredményhez kb. egy perc múlva nyomja meg a \"Frissítés\" gombot."
+
+msgid "Kaydedildi: {} (bağlantı etkin olunca geçerli)."
+msgstr "Mentve: {} (akkor érvényes, ha a kapcsolat aktív)."
+
+msgid "Kullanıcılar"
+msgstr "Felhasználók"
+
+msgid "Bu bilgisayarda yeni oturum hesabı aç (Bacak Onay ile)"
+msgstr "Új fiók létrehozása ezen a gépen (Bacak Onay segítségével)"
+
+msgid "Makine çevrimdışı ya da yerel politikası hesap açmayı kapatıyor"
+msgstr "A gép nincs vonalban, vagy a helyi házirendje tiltja a fiókok létrehozását"
+
+msgid "+ Kullanıcı ekle"
+msgstr "+ Felhasználó hozzáadása"
+
+msgid "iptal"
+msgstr "mégse"
+
+msgid "Çevrimiçi"
+msgstr "Vonalban"
+
+msgid "Son görülme: {}"
+msgstr "Utoljára látva: {}"
+
+msgid "Oturum: {}"
+msgstr "Munkamenet: {}"
+
+msgid "Giriş ekranı"
+msgstr "Bejelentkezési képernyő"
+
+msgid "Süreci sonlandır"
+msgstr "Folyamat leállítása"
+
+msgid "Cihazı engelle"
+msgstr "Eszköz letiltása"
+
+msgid "Karantinaya al"
+msgstr "Karanténba"
+
+msgid "Cihaza izin ver"
+msgstr "Eszköz engedélyezése"
+
+msgid "İzin listesine ekle"
+msgstr "Hozzáadás az engedélyezettekhez"
+
+msgid "Kargu: bağımsız (olaylar makinede kalır)"
+msgstr "Kargu: önálló (az események a gépen maradnak)"
+
+msgid "{} önemli olay (24 sa)"
+msgstr "{} fontos esemény (24 óra)"
+
+msgid "son 24 saatte önemli olay yok"
+msgstr "az elmúlt 24 órában nem volt fontos esemény"
+
+msgid "Tüm makineler"
+msgstr "Minden gép"
+
+msgid "{}: {} — {}\nEylem makinede hemen uygulanır ve denetim kaydına yazılır."
+msgstr "{}: {} — {}\nA művelet azonnal lefut a gépen, és bekerül az ellenőrzési naplóba."
+
+msgid "Uygulanıyor…"
+msgstr "Alkalmazás…"
+
+msgid "Makinenin Kargu'su"
+msgstr "A gép Karguja"
+
+msgid "skor {}"
+msgstr "pontszám {}"
+
+msgid "YZ ({})"
+msgstr "MI ({})"
+
+msgid "kural motoru"
+msgstr "szabálymotor"
+
+msgid "Önerilen adımlar"
+msgstr "Javasolt lépések"
+
+msgid "Makine çevrimdışı."
+msgstr "A gép nincs vonalban."
+
+msgid "Bu makinenin yerel Kargu ayarı (uzak_eylem = {}) bu eylemleri sunucuya açmıyor."
+msgstr "A gép helyi Kargu-beállítása (uzak_eylem = {}) ezeket a műveleteket nem engedi a kiszolgálónak."
+
+msgid "Ayrıntı"
+msgstr "Részletek"
+
+msgid "Olaylar"
+msgstr "Események"
+
+msgid "Durum"
+msgstr "Állapot"
+
+msgid "Portlar"
+msgstr "Portok"
+
+msgid "Cihazlar"
+msgstr "Eszközök"
+
+msgid "Karantina"
+msgstr "Karantén"
+
+msgid "Kayıtlı olay yok."
+msgstr "Nincs rögzített esemény."
+
+msgid "yalnız izleme"
+msgstr "csak megfigyelés"
+
+msgid "koruyucu eylemler"
+msgstr "védelmi műveletek"
+
+msgid "tüm eylemler"
+msgstr "minden művelet"
+
+msgid "Ekran"
+msgstr "Képernyő"
+
+msgid "Kargu {} · istemci kipi · sunucuya izin verilen: {}"
+msgstr "Kargu {} · ügyfélmód · a kiszolgálónak engedélyezve: {}"
+
+msgid "Kayıt yok."
+msgstr "Nincs bejegyzés."
+
+msgid "Kargu {} · {} saattir çalışıyor"
+msgstr "Kargu {} · {} órája fut"
+
+msgid "Son 24 saat: {} kritik · {} yüksek · {} orta"
+msgstr "Elmúlt 24 óra: {} kritikus · {} magas · {} közepes"
+
+msgid "Politika: USB {} · çalıştırma {}"
+msgstr "Házirend: USB {} · futtatás {}"
+
+msgid "Sertlik: {}/{} ayar uygun · YZ: {}"
+msgstr "Védelem: {}/{} beállítás megfelelő · MI: {}"
+
+msgid "kapalı"
+msgstr "kikapcsolva"
+
+msgid "Proto"
+msgstr "Proto"
+
+msgid "Yerel"
+msgstr "Helyi"
+
+msgid "Uzak"
+msgstr "Távoli"
+
+msgid "Süreç"
+msgstr "Folyamat"
+
+msgid "Sonlandır"
+msgstr "Leállítás"
+
+msgid "Cihaz"
+msgstr "Eszköz"
+
+msgid "Veri yolu"
+msgstr "Busz"
+
+msgid "Engelle"
+msgstr "Tiltás"
+
+msgid "İzin ver"
+msgstr "Engedélyezés"
+
+msgid "Zaman"
+msgstr "Idő"
+
+msgid "Şimdi ekran al"
+msgstr "Képernyőkép most"
+
+msgid "{} filodan çıkarılsın mı? Ajanın sertifikası iptal edilir; yeniden eklemek için yeni katılım kodu gerekir."
+msgstr "Eltávolítja a flottából: {}? Az ügynök tanúsítványát visszavonjuk; az újbóli hozzáadáshoz új csatlakozási kód kell."
+
+msgid "Filodan çıkar"
+msgstr "Eltávolítás a flottából"
+
+msgid "{} — Ekran"
+msgstr "{} — Képernyő"
+
+msgid "{} · ajan {} · kayıt {}"
+msgstr "{} · ügynök {} · regisztrálva {}"
+
+msgid "geçmiş"
+msgstr "előzmények"
+
+msgid "yükleniyor…"
+msgstr "betöltés…"
+
+msgid "statik"
+msgstr "rögzített"
+
+msgid "makine çevrimdışı"
+msgstr "a gép nem elérhető"
+
+msgid "ajan bildirmiyor (uzakyonetim-ajan 0.1.0-15 ve sonrası)"
+msgstr "az ügynök nem jelenti (uzakyonetim-ajan 0.1.0-15 és újabb)"
+
+msgid "Kullanıcılar yükleniyor…"
+msgstr "Felhasználók betöltése…"
+
+msgid "{} — Kullanıcılar"
+msgstr "{} — Felhasználók"
+
+msgid "hesap açma"
+msgstr "fiók létrehozása"
+
+msgid "hesap silme"
+msgstr "fiók törlése"
+
+msgid "ekran izleme"
+msgstr "képernyőfigyelés"
+
+msgid "bilgisayar adı"
+msgstr "számítógépnév"
+
+msgid "ağ ayarı"
+msgstr "hálózati beállítás"
+
+msgid "Bu makinenin yerel politikası kapalı tutuyor: {}"
+msgstr "A gép helyi házirendje tiltja: {}"
+
+msgid "yalnız parola"
+msgstr "csak jelszó"
+
+msgid " yönetici"
+msgstr " rendszergazda"
+
+msgid "Bacak Onay kaldır"
+msgstr "Bacak Onay eltávolítása"
+
+msgid "Bacak Onay kur"
+msgstr "Bacak Onay beállítása"
+
+msgid "Normal kullanıcı yok."
+msgstr "Nincs normál felhasználó."
+
+msgid "{} için Bacak Onay kaldırılsın mı? Giriş yalnız parolayla yapılır."
+msgstr "Eltávolítja a Bacak Onayt ennél: {}? A belépés csak jelszóval történik."
+
+msgid "{} hesabı {} makinesinden silinsin mi?\nEv dizini ve içindeki tüm dosyalar da silinir; geri alınamaz."
+msgstr "Törli a(z) {} fiókot erről a gépről: {}?\nA saját mappa és minden benne lévő fájl is törlődik; nem vonható vissza."
+
+msgid "Yeni hesap"
+msgstr "Új fiók"
+
+msgid "Ad Soyad"
+msgstr "Teljes név"
+
+msgid "İlk parola (en az 8 karakter)"
+msgstr "Első jelszó (legalább 8 karakter)"
+
+msgid " Bacak Onay iki adımlı girişi kur"
+msgstr " Kétlépcsős Bacak Onay belépés beállítása"
+
+msgid " İlk girişte kendi parolasını belirlesin"
+msgstr " Az első belépéskor saját jelszót adjon meg"
+
+msgid "Önerilir: verdiğiniz ilk parola yalnız ilk giriş için geçerli olur, sonrasını siz de bilmezsiniz."
+msgstr "Ajánlott: az Ön által adott első jelszó csak az első belépésre érvényes, a későbbit már Ön sem ismeri."
+
+msgid "Hesabı aç"
+msgstr "Fiók létrehozása"
+
+msgid "Telefondaki 6 haneli kod"
+msgstr "A telefonon látható 6 jegyű kód"
+
+msgid "✓ {}@{} için iki adımlı giriş etkin. Turan giriş ekranı paroladan sonra kodu soracak."
+msgstr "✓ A kétlépcsős belépés bekapcsolva: {}@{}. A Turan belépőképernyő a jelszó után kéri a kódot."
+
+msgid "Kullanıcılara dön"
+msgstr "Vissza a felhasználókhoz"
+
+msgid "Onayla ve etkinleştir"
+msgstr "Megerősítés és bekapcsolás"
+
+msgid "{}@{} — Bacak Onay kaydı"
+msgstr "{}@{} — Bacak Onay regisztráció"
+
+msgid "Kullanıcı telefonunda Bacak Onay → QR tara ile bu kodu okutsun, ardından uygulamada görünen kodu aşağıya girin."
+msgstr "A felhasználó olvassa be ezt a kódot a telefonján: Bacak Onay → QR beolvasása; utána írja be lent az alkalmazásban látható kódot."
+
+msgid "Bacak Onay QR kodu"
+msgstr "Bacak Onay QR-kód"
+
+msgid "Kamera yoksa elle giriş anahtarı:"
+msgstr "Kulcs a kézi bevitelhez, ha nincs kamera:"
+
+msgid "Bu QR bir kez gösterilir ve sunucuda saklanmaz. 10 dakika içinde onaylanmazsa geçersiz olur."
+msgstr "Ez a QR-kód egyszer jelenik meg, és a kiszolgáló nem tárolja. 10 percen belüli megerősítés nélkül érvényét veszti."
+
+msgid "Doğrulama kodu"
+msgstr "Ellenőrző kód"
+
+msgid "giriş yaptı"
+msgstr "belépett"
+
+msgid "yanlış PIN"
+msgstr "hibás PIN"
+
+msgid "kilitliyken denedi"
+msgstr "próbálkozás zárolás alatt"
+
+msgid "hesap: {}"
+msgstr "fiók: {}"
+
+msgid "hiç kullanılmadı"
+msgstr "még nem használt"
+
+msgid "Değiştir"
+msgstr "Módosítás"
+
+msgid "desteklemiyor (eski ajan ya da yerel politika kapalı)"
+msgstr "nem támogatott (régi ügynök vagy a helyi házirend tiltja)"
+
+msgid "henüz eşitlenmedi"
+msgstr "még nincs szinkronizálva"
+
+msgid "bağlanınca eşitlenecek"
+msgstr "csatlakozáskor szinkronizálódik"
+
+msgid "{} PIN geçerli · {}"
+msgstr "{} PIN érvényes · {}"
+
+msgid "Son giriş"
+msgstr "Utolsó belépés"
+
+msgid "Değişiklik"
+msgstr "Változás"
+
+msgid "Henüz giriş PIN'i yok."
+msgstr "Még nincs belépési PIN."
+
+msgid "Makinelerde durum"
+msgstr "Állapot a gépeken"
+
+msgid "✓ Çevrimiçi makineler eşitlendi."
+msgstr "✓ Az elérhető gépek szinkronban vannak."
+
+msgid "Şimdi eşitle"
+msgstr "Szinkronizálás most"
+
+msgid "Son PIN girişleri (filo)"
+msgstr "Legutóbbi PIN-es belépések (flotta)"
+
+msgid "kişisel PIN"
+msgstr "személyes PIN"
+
+msgid "Henüz PIN ile giriş yok."
+msgstr "Még nem volt PIN-es belépés."
+
+msgid "{} — değiştir"
+msgstr "{} — módosítás"
+
+msgid "Yeni giriş PIN'i"
+msgstr "Új belépési PIN"
+
+msgid "Öğretmenin adı"
+msgstr "A tanár neve"
+
+msgid "Açılacak hesap (her makinede bu adla)"
+msgstr "A megnyíló fiók (minden gépen ezzel a névvel)"
+
+msgid "Yeni PIN (boş: değişmez)"
+msgstr "Új PIN (üres: nem változik)"
+
+msgid "PIN filodaki bütün makinelerde geçerlidir: o hesabın bulunduğu her makinenin Turan giriş ekranında Öğretmen → PIN ile Giriş. "
+msgstr "A PIN a flotta minden gépén érvényes: minden gépen, ahol megvan ez a fiók, a Turan belépőképernyőn: Tanár → Belépés PIN-kóddal. "
+
+msgid "Hesabın olmadığı ya da yönetici (sudo) olduğu makinede uygulanmaz. Aynı hesapta iki öğretmen aynı PIN'i kullanamaz. "
+msgstr "Ahol a fiók nincs meg vagy rendszergazda (sudo), ott nem érvényes. Ugyanabban a fiókban két tanár nem használhatja ugyanazt a PIN-t. "
+
+msgid "PIN yalnız özet olarak saklanır."
+msgstr "A PIN-t csak lenyomatként tároljuk."
+
+msgid "Kaydet"
+msgstr "Mentés"
+
+msgid "PIN'i tanımla"
+msgstr "PIN beállítása"
+
+msgid "PIN'ler aynı değil"
+msgstr "A PIN-ek nem egyeznek"
+
+msgid "✓ {} için PIN güncellendi; çevrimiçi makinelere gönderiliyor."
+msgstr "✓ {} PIN-je frissítve; küldés az elérhető gépekre."
+
+msgid "✓ {} için PIN tanımlandı; çevrimiçi makinelere gönderiliyor."
+msgstr "✓ {} PIN-je beállítva; küldés az elérhető gépekre."
+
+msgid "{} öğretmeninin giriş PIN'i bütün filodan silinsin mi?"
+msgstr "Törli {} tanár belépési PIN-jét a teljes flottából?"
+
+msgid "✓ {} için PIN silindi; makinelerden kaldırılıyor."
+msgstr "✓ {} PIN-je törölve; eltávolítás a gépekről."
+
+msgid "Elle kopyalayın"
+msgstr "Másolja ki kézzel"
+
+msgid "Komutu kopyala"
+msgstr "Parancs másolása"
+
+msgid "Makine ekle"
+msgstr "Gép hozzáadása"
+
+msgid "Eklenecek BacakOS makinesinde (uzakyonetim-ajan kurulu) şu komutu çalıştırın:"
+msgstr "A hozzáadandó BacakOS gépen (telepített uzakyonetim-ajan mellett) futtassa ezt a parancsot:"
+
+msgid "Kod tek kullanımlıktır ve {} dakika geçerlidir. Sunucunun CA parmak izini içerir; makine yalnızca bu sunucuya bağlanır."
+msgstr "A kód egyszer használható, és {} percig érvényes. Tartalmazza a kiszolgáló CA-ujjlenyomatát; a gép csak ehhez a kiszolgálóhoz csatlakozik."
+
+msgid "Ardından makinede: sudo systemctl enable --now uzakyonetim-ajan"
+msgstr "Utána a gépen: sudo systemctl enable --now uzakyonetim-ajan"
+
+msgid "Kaydedildi; bağlı makinelere hemen iletildi."
+msgstr "Mentve; a csatlakozó gépek azonnal megkapták."
+
+msgid "{} panel yöneticiliğinden çıkarılsın mı? Panelde açık oturumu hemen kapanır; bilgisayarlardaki hesaplara dokunulmaz."
+msgstr "Eltávolítja a panel rendszergazdái közül: {}? A panelen nyitott munkamenete azonnal bezárul; a számítógépeken lévő fiókok nem változnak."
+
+msgid "{}, telefonunda Bacak Onay → QR tara ile bu kodu okutsun, ardından uygulamadaki kodu girin."
+msgstr "{} olvassa be ezt a kódot a telefonján: Bacak Onay → QR beolvasása; utána írja be az alkalmazásban látható kódot."
+
+msgid "10 dakika içinde onaylanmazsa geçersiz olur."
+msgstr "10 percen belüli megerősítés nélkül érvényét veszti."
+
+msgid "{} — yeni panel yöneticisi"
+msgstr "{} — új panel-rendszergazda"
+
+msgid "✓ {} artık panele giriş yapabilir."
+msgstr "✓ {} mostantól beléphet a panelre."
+
+msgid "Henüz yönetici yok. Paket kurulumunun yazdığı kurulum bağlantısıyla açın."
+msgstr "Még nincs rendszergazda. Nyissa meg az oldalt a csomag telepítésekor kiírt beállítási hivatkozással."
+
+msgid "Bağlantıyı sunucuda görmek için:"
+msgstr "A hivatkozás megtekintése a kiszolgálón:"
+
+msgid "ve adresin sonuna #kurulum=<jeton> ekleyin."
+msgstr "és írja a cím végére: #kurulum=<token>."
+
+msgid "Parola (en az 12 karakter)"
+msgstr "Jelszó (legalább 12 karakter)"
+
+msgid "Uzak Yönetim"
+msgstr "Távfelügyelet"
+
+msgid "BacakOS filo yönetimi"
+msgstr "BacakOS gépek felügyelete"
+
+msgid "Bacak Onay kodu"
+msgstr "Bacak Onay kód"
+
+msgid "Giriş"
+msgstr "Belépés"
+
+msgid "Parolamı unuttum"
+msgstr "Elfelejtett jelszó"
+
+msgid "Telefonunuzdaki Bacak Onay koduyla kimliğinizi doğrulayın ve yeni bir parola belirleyin. Panele yeni parola kaydedildikten sonra girilir; eski parolayla açılmış oturumlar kapanır."
+msgstr "Igazolja magát a telefonján lévő Bacak Onay kóddal, és adjon meg új jelszót. A panelre az új jelszó mentése után léphet be; a régivel nyitott munkamenetek bezárulnak."
+
+msgid "Yeni parola (en az 12 karakter)"
+msgstr "Új jelszó (legalább 12 karakter)"
+
+msgid "Yeni parola (tekrar)"
+msgstr "Új jelszó (ismét)"
+
+msgid "Parolayı değiştir ve gir"
+msgstr "Jelszó módosítása és belépés"
+
+msgid "Girişe dön"
+msgstr "Vissza a belépéshez"
+
+msgid "İlk kurulum — panel yöneticisini oluşturun"
+msgstr "Első beállítás — hozza létre a panel rendszergazdáját"
+
+msgid "Makineler"
+msgstr "Gépek"
+
+msgid "Giriş PIN'leri"
+msgstr "Belépési PIN-ek"
+
+msgid "Denetim kaydı"
+msgstr "Naplózott műveletek"
+
+msgid "+ Makine ekle"
+msgstr "+ Gép hozzáadása"
+
+msgid "Çıkış"
+msgstr "Kilépés"
+
+msgid "Henüz makine yok. \"+ Makine ekle\" ile bir katılım kodu oluşturun."
+msgstr "Még nincs gép. A \"+ Gép hozzáadása\" gombbal hozzon létre csatlakozási kódot."
+
+msgid "Öğretmenlerin Turan giriş ekranında (Öğretmen → PIN ile Giriş) kullandığı PIN'ler. Burada tanımlanan PIN filodaki bütün makinelerde geçerlidir; her giriş hangi öğretmenin PIN'iyle ve hangi makinede yapıldığıyla birlikte kaydedilir (90 gün)."
+msgstr "A tanárok által a Turan belépőképernyőn (Tanár → Belépés PIN-kóddal) használt PIN-ek. Az itt megadott PIN a flotta minden gépén érvényes; minden belépést a tanárral és a géppel együtt rögzítünk (90 nap)."
+
+msgid "Makine"
+msgstr "Gép"
+
+msgid "En az önem"
+msgstr "Legkisebb súlyosság"
+
+msgid "Hepsi"
+msgstr "Mind"
+
+msgid "Düşük"
+msgstr "Alacsony"
+
+msgid "Yüksek"
+msgstr "Magas"
+
+msgid "Kritik"
+msgstr "Kritikus"
+
+msgid "Kargu koruma kalkanının olayları. Yalnız yerel yöneticinin Kargu panelinde \"Olayları Uzak Yönetim sunucusuna gönder\"i açtığı makinelerden gelir; bağımsız çalışan makinelerin olayları makineden çıkmaz. 30 gün saklanır."
+msgstr "A Kargu védőpajzs eseményei. Csak azokról a gépekről érkeznek, ahol a helyi rendszergazda a Kargu panelen bekapcsolta: \"Események küldése a Távfelügyelet kiszolgálójára\"; az önálló gépek eseményei nem hagyják el a gépet. 30 napig őrizzük."
+
+msgid "Bu süzgeçle olay yok."
+msgstr "Ehhez a szűrőhöz nincs esemény."
+
+msgid "Önem"
+msgstr "Súlyosság"
+
+msgid "Olay"
+msgstr "Esemény"
+
+msgid "Özne"
+msgstr "Alany"
+
+msgid "Yönetici"
+msgstr "Rendszergazda"
+
+msgid "İşlem"
+msgstr "Művelet"
+
+msgid "Sonuç"
+msgstr "Eredmény"
+
+msgid "Ekran izleme"
+msgstr "Képernyőfigyelés"
+
+msgid "Ekran görüntüsü aralığı"
+msgstr "Képernyőképek gyakorisága"
+
+msgid "Kapalı"
+msgstr "Kikapcsolva"
+
+msgid "30 saniye"
+msgstr "30 másodperc"
+
+msgid "1 dakika"
+msgstr "1 perc"
+
+msgid "5 dakika"
+msgstr "5 perc"
+
+msgid "15 dakika"
+msgstr "15 perc"
+
+msgid "1 saat"
+msgstr "1 óra"
+
+msgid "İzleme açıkken makinelerin ekranında \"İzleniyor\" göstergesi görünür."
+msgstr "Bekapcsolt figyeléskor a gépek képernyőjén látszik a \"Figyelés alatt\" jelzés."
+
+msgid "Panel yöneticileri"
+msgstr "A panel rendszergazdái"
+
+msgid "Bu panele giriş yapabilen kişiler. Her biri kendi parolası ve Bacak Onay koduyla girer."
+msgstr "Akik beléphetnek erre a panelre. Mindenki a saját jelszavával és Bacak Onay kódjával lép be."
+
+msgid "Buradan eklenen kişi bilgisayarlarda hesap açmaz. Bir bilgisayara oturum açacak kullanıcı eklemek için Makineler'de o bilgisayarın kartındaki \"+ Kullanıcı ekle\" düğmesini kullanın."
+msgstr "Az itt hozzáadott személy nem kap fiókot a számítógépeken. Ha egy számítógépre belépő felhasználót szeretne hozzáadni, a Gépek oldalon az adott gép kártyáján használja a \"+ Felhasználó hozzáadása\" gombot."
+
+msgid "Yeni panel yöneticisi"
+msgstr "Új panel-rendszergazda"
+
+msgid "nmcli çalıştırılamadı: {}"
+msgstr "az nmcli nem futtatható: {}"
+
+msgid "bağlantı etkinleşmedi"
+msgstr "a kapcsolat nem lett aktív"
+
+msgid "statik {}, ağ geçidi {}"
+msgstr "rögzített {}, átjáró {}"
+
+msgid "bağlantı kimliği geçersiz"
+msgstr "érvénytelen kapcsolatazonosító"
+
+msgid "bağlantı bulunamadı (yalnız Ethernet ve Wi-Fi)"
+msgstr "a kapcsolat nem található (csak Ethernet és Wi-Fi)"
+
+msgid "başka bir ağ değişikliği sürüyor; biraz sonra yeniden deneyin"
+msgstr "másik hálózati módosítás folyik; próbálja később"
+
+msgid "{} (bağlantı etkin değil; bir sonraki bağlanmada geçerli)"
+msgstr "{} (a kapcsolat nem aktív; a következő csatlakozáskor érvényes)"
+
+msgid "yeni ayarla {} sn içinde sunucuya ulaşılamadı"
+msgstr "az új beállítással a kiszolgáló {} mp alatt nem volt elérhető"
+
+msgid "{}: {}; eski ayara dönüldü"
+msgstr "{}: {}; visszaállt a régi beállítás"
+
+msgid "{}: {}; eski ayar da kurulamadı: {}"
+msgstr "{}: {}; a régi beállítást sem sikerült visszaállítani: {}"
+
+msgid "katılım kodu 'uzy1.' ile başlamalı"
+msgstr "a csatlakozási kódnak így kell kezdődnie: 'uzy1.'"
+
+msgid "katılım kodu bozuk"
+msgstr "sérült csatlakozási kód"
+
+msgid "katılım kodundaki parmak izi geçersiz"
+msgstr "érvénytelen ujjlenyomat a csatlakozási kódban"
+
+msgid "kargud'a bağlanılamadı: {}"
+msgstr "nem sikerült csatlakozni a kargudhoz: {}"
+
+msgid "kargud yanıtı: {}"
+msgstr "a kargud válasza: {}"
+
+msgid "kargud yanıt vermedi"
+msgstr "a kargud nem válaszolt"
+
+msgid "kargud hata döndürdü"
+msgstr "a kargud hibát adott vissza"
+
+msgid "bu makinede Kargu çalışmıyor"
+msgstr "a Kargu nem fut ezen a gépen"
+
+msgid "bu makinede Kargu bağımsız çalışıyor (calisma_kipi = bagimsiz)"
+msgstr "a Kargu önállóan fut ezen a gépen (calisma_kipi = bagimsiz)"
+
+msgid "geçersiz hedef"
+msgstr "érvénytelen cél"
+
+msgid "kargud bağlantıyı kapattı"
+msgstr "a kargud lezárta a kapcsolatot"
+
+msgid "kargud akışı kapandı"
+msgstr "a kargud adatfolyama lezárult"
+
+msgid "katılım kodu gerekli"
+msgstr "csatlakozási kód szükséges"
+
+msgid "bu makine zaten kayıtlı; yeniden kaydetmek için --zorla ekleyin"
+msgstr "ez a gép már regisztrálva van; az újbóli regisztrációhoz adja hozzá: --zorla"
+
+msgid "sunucu yanıt vermedi"
+msgstr "a kiszolgáló nem válaszolt"
+
+msgid "sunucu kaydı reddetti: {}"
+msgstr "a kiszolgáló elutasította a regisztrációt: {}"
+
+msgid "beklenmeyen yanıt"
+msgstr "váratlan válasz"
+
+msgid "sunucunun gönderdiği CA sabitlenen parmak iziyle eşleşmiyor"
+msgstr "a kiszolgáló által küldött CA nem egyezik a rögzített ujjlenyomattal"
+
+msgid "kayıtlı değil — önce `kaydol`"
+msgstr "nincs regisztrálva — előbb `kaydol`"
+
+msgid "bu makinenin yerel politikası {} işlemine izin vermiyor"
+msgstr "a gép helyi házirendje nem engedi ezt a műveletet: {}"
+
+msgid "giriş PIN'i"
+msgstr "belépési PIN"
+
+msgid "bilgisayar adı değiştirme"
+msgstr "számítógépnév módosítása"
+
+msgid "video"
+msgstr "videó"
+
+msgid "{} bu makinede yönetici; Bacak Onay kaydını panelden değil, kendi masaüstünden (Kontrol Merkezi → Bacak Onay) yönetir"
+msgstr "{} rendszergazda ezen a gépen; a Bacak Onay regisztrációját a saját asztalán (Vezérlőközpont → Bacak Onay) kezeli, nem a panelen"
+
+msgid "{} bu makinede normal bir kullanıcı değil"
+msgstr "{} nem normál felhasználó ezen a gépen"
+
+msgid "parola en az 8 karakter olmalı"
+msgstr "a jelszó legalább 8 karakter legyen"
+
+msgid "parola kontrol karakteri (satır sonu vb.) içeremez"
+msgstr "a jelszó nem tartalmazhat vezérlőkaraktert (sortörés stb.)"
+
+msgid "bu makinenin giriş ekranı ilk girişte parola değiştirmeyi desteklemiyor (bacak-display-manager {} gerekli); makineyi güncelleyin ya da \"ilk girişte parolasını değiştirsin\" seçeneğini kaldırın"
+msgstr "a gép belépőképernyője nem támogatja a jelszócserét az első belépéskor (bacak-display-manager {} szükséges); frissítse a gépet, vagy kapcsolja ki a \"jelszócsere az első belépéskor\" lehetőséget"
+
+msgid "{} bu makinede yönetici; panelden silinemez"
+msgstr "{} rendszergazda ezen a gépen; a panelről nem törölhető"
+
+msgid "geçersiz bilgisayar adı"
+msgstr "érvénytelen számítógépnév"
+
+msgid "bekleyen kayıt yok — QR'ı yeniden oluşturun"
+msgstr "nincs függő regisztráció — készítsen új QR-kódot"
+
+msgid "kayıt süresi doldu — QR'ı yeniden oluşturun"
+msgstr "a regisztráció lejárt — készítsen új QR-kódot"
+
+msgid "kod tutmadı — telefonun saatini kontrol edip yeni kodu deneyin"
+msgstr "a kód nem egyezik — ellenőrizze a telefon óráját, és próbálja az új kódot"
+
+msgid "PIN deposu yazılamadı: {}"
+msgstr "a PIN-tároló nem írható: {}"
+
+msgid "en çok {} giriş PIN'i"
+msgstr "legfeljebb {} belépési PIN"
+
+msgid "geçersiz kimlik"
+msgstr "érvénytelen azonosító"
+
+msgid "geçersiz öğretmen adı"
+msgstr "érvénytelen tanárnév"
+
+msgid "geçersiz PIN özeti"
+msgstr "érvénytelen PIN-lenyomat"
+
+msgid "bu makinede {} hesabı yok"
+msgstr "ezen a gépen nincs ilyen fiók: {}"
+
+msgid "{} bu makinede yönetici; yönetici hesaplarında PIN ile giriş yok"
+msgstr "{} rendszergazda ezen a gépen; rendszergazdai fiókoknál nincs PIN-es belépés"
+
+msgid "Wayland soketi bulunamadı"
+msgstr "a Wayland-foglalat nem található"
+
+msgid "grim çalıştırılamadı: {}"
+msgstr "a grim nem futtatható: {}"
+
+msgid "PPM başlığı eksik"
+msgstr "hiányzó PPM-fejléc"
+
+msgid "PPM değil (P6 bekleniyordu)"
+msgstr "nem PPM (P6 volt várható)"
+
+msgid "PPM başlığı bozuk"
+msgstr "sérült PPM-fejléc"
+
+msgid "PPM kısa: {} / {} bayt"
+msgstr "hiányos PPM: {} / {} bájt"
+
+msgid "sunucunun CA parmak izi katılım koduyla eşleşmiyor"
+msgstr "a kiszolgáló CA-ujjlenyomata nem egyezik a csatlakozási kóddal"
+
+msgid "geçersiz sunucu adı: {}"
+msgstr "érvénytelen kiszolgálónév: {}"
+
+msgid "özel anahtar okunamadı"
+msgstr "a titkos kulcs nem olvasható"
+
+msgid "{}: bağlantı zaman aşımı"
+msgstr "{}: a csatlakozás időtúllépése"
+
+msgid "IP adresi 192.168.1.50/24 biçiminde olmalı (ağ öneki 8–32)"
+msgstr "az IP-cím alakja 192.168.1.50/24 legyen (hálózati előtag 8–32)"
+
+msgid "IP adresi ağın kendi adresi ya da yayın adresi olamaz"
+msgstr "az IP-cím nem lehet a hálózat vagy a szórás címe"
+
+msgid "ağ geçidi geçersiz"
+msgstr "érvénytelen átjáró"
+
+msgid "ağ geçidi IP adresiyle aynı ağda olmalı"
+msgstr "az átjárónak az IP-címmel azonos hálózatban kell lennie"
+
+msgid "ağ geçidi bilgisayarın kendi adresi olamaz"
+msgstr "az átjáró nem lehet a számítógép saját címe"
+
+msgid "en çok 3 DNS sunucusu"
+msgstr "legfeljebb 3 DNS-kiszolgáló"
+
+msgid "DNS sunucusu geçersiz: {}"
+msgstr "érvénytelen DNS-kiszolgáló: {}"
+
+msgid "çerçeve çok büyük"
+msgstr "túl nagy keret"
+
+msgid "çerçeve sınırı aşıldı"
+msgstr "kerethatár túllépve"
+
+msgid "yönetici adı küçük harf/rakam/-/_ olmalı, harfle başlamalı (en fazla 32)"
+msgstr "a rendszergazda neve kisbetű/számjegy/-/_ lehet, betűvel kezdődjön (legfeljebb 32)"
+
+msgid "parola en az 12 karakter olmalı"
+msgstr "a jelszó legalább 12 karakter legyen"
+
+msgid "kod 6 haneli olmalı"
+msgstr "a kód 6 számjegyű legyen"
+
+msgid "kod tutmadı ya da QR'ın süresi doldu"
+msgstr "a kód nem egyezik, vagy a QR-kód lejárt"
+
+msgid "Çok fazla hatalı deneme. 15 dakika sonra tekrar deneyin."
+msgstr "Túl sok sikertelen próbálkozás. Próbálja újra 15 perc múlva."
+
+msgid "kurulum zaten tamamlanmış; giriş yapın"
+msgstr "a beállítás már elkészült; lépjen be"
+
+msgid "Kurulum bağlantısı geçersiz. Paket kurulumunun yazdığı bağlantıyı kullanın (sudo cat /var/lib/uzakyonetim-sunucu/kurulum-jetonu)."
+msgstr "Érvénytelen beállítási hivatkozás. Használja a csomag telepítésekor kiírt hivatkozást (sudo cat /var/lib/uzakyonetim-sunucu/kurulum-jetonu)."
+
+msgid "{} zaten yönetici"
+msgstr "{} már rendszergazda"
+
+msgid "kendi hesabınızı silemezsiniz"
+msgstr "a saját fiókját nem törölheti"
+
+msgid "son yönetici silinemez"
+msgstr "az utolsó rendszergazda nem törölhető"
+
+msgid "yönetici bulunamadı"
+msgstr "a rendszergazda nem található"
+
+msgid "geçersiz makine kimliği"
+msgstr "érvénytelen gépazonosító"
+
+msgid "kullanıcı adı küçük harf/rakam/-/_ olmalı, harfle başlamalı (en fazla 32)"
+msgstr "a felhasználónév kisbetű/számjegy/-/_ lehet, betűvel kezdődjön (legfeljebb 32)"
+
+msgid "görüntü yok"
+msgstr "nincs kép"
+
+msgid "bilgisayar adı 1–63 karakter olmalı: İngilizce harf, rakam ve '-'; '-' ile başlayıp bitemez, Türkçe harf, boşluk ve nokta olmaz"
+msgstr "a számítógépnév 1–63 karakter legyen: angol betűk, számjegyek és '-'; nem kezdődhet és nem végződhet '-' jellel, török betű, szóköz és pont nélkül"
+
+msgid "makine bulunamadı"
+msgstr "a gép nem található"
+
+msgid "bu makine ad değiştirmeyi desteklemiyor (eski ajan ya da yerel politika kapalı)"
+msgstr "ez a gép nem támogatja a névváltoztatást (régi ügynök vagy a helyi házirend tiltja)"
+
+msgid "bu makine ağ ayarını desteklemiyor (eski ajan ya da yerel politika kapalı)"
+msgstr "ez a gép nem támogatja a hálózati beállítást (régi ügynök vagy a helyi házirend tiltja)"
+
+msgid "{}: statik {}, ağ geçidi {}, DNS {}"
+msgstr "{}: rögzített {}, átjáró {}, DNS {}"
+
+msgid "bu makinede Kargu yok ya da ajan Kargu desteği olmayan eski bir sürüm"
+msgstr "ezen a gépen nincs Kargu, vagy az ügynök Kargu-támogatás nélküli régi verzió"
+
+msgid "bu makinede Kargu bağımsız çalışıyor; yerel yönetici 'Olayları sunucuya gönder'i açmalı"
+msgstr "a Kargu önállóan fut ezen a gépen; a helyi rendszergazdának be kell kapcsolnia: 'Események küldése a kiszolgálóra'"
+
+msgid "geçersiz PIN kimliği"
+msgstr "érvénytelen PIN-azonosító"
+
+msgid "öğretmen adı 1–64 karakter olmalı"
+msgstr "a tanár neve 1–64 karakter legyen"
+
+msgid "PIN 6–8 rakam olmalı"
+msgstr "a PIN 6–8 számjegy legyen"
+
+msgid "PIN bulunamadı (silinmiş olabilir)"
+msgstr "a PIN nem található (lehet, hogy törölték)"
+
+msgid "yeni öğretmen için PIN gerekli"
+msgstr "új tanárhoz PIN szükséges"
+
+msgid "filoda en çok {} giriş PIN'i olabilir"
+msgstr "a flottában legfeljebb {} belépési PIN lehet"
+
+msgid "{} hesabında \"{}\" adlı bir PIN zaten var"
+msgstr "a(z) {} fiókban már van ilyen nevű PIN: \"{}\""
+
+msgid "bu PIN bu hesapta başka bir öğretmende kullanılıyor; başka bir PIN seçin"
+msgstr "ezt a PIN-t ebben a fiókban másik tanár használja; válasszon másikat"
+
+msgid "bu PIN yeni hesapta başka bir öğretmende kullanılıyor"
+msgstr "ezt a PIN-t az új fiókban másik tanár használja"
+
+msgid "Uzak Yönetim CA"
+msgstr "Távfelügyeleti CA"
+
+msgid "ca.key: {} — önce `kurulum`"
+msgstr "ca.key: {} — előbb `kurulum`"
+
+msgid "geçersiz ad: {}"
+msgstr "érvénytelen név: {}"
+
+msgid "düşük"
+msgstr "alacsony"
+
+msgid "yüksek"
+msgstr "magas"
+
+msgid "kapandı"
+msgstr "lezárva"
+
+msgid "makine şu an çevrimdışı"
+msgstr "a gép most nem elérhető"
+
+msgid "bağlantı koptu"
+msgstr "megszakadt a kapcsolat"
+
+msgid "makine zamanında yanıt vermedi"
+msgstr "a gép nem válaszolt időben"
+
+msgid "ilk çerçeve gelmedi"
+msgstr "az első képkocka nem érkezett meg"
+
+msgid "bağlantı kapandı"
+msgstr "a kapcsolat lezárult"
+
+msgid "tanınmayan ya da iptal edilmiş sertifika"
+msgstr "ismeretlen vagy visszavont tanúsítvány"
+
+msgid "katılım kodu geçersiz, kullanılmış ya da süresi dolmuş"
+msgstr "a csatlakozási kód érvénytelen, felhasznált vagy lejárt"
+
+msgid "makine bu arada filodan çıkarıldı"
+msgstr "a gépet időközben eltávolították a flottából"
+
+msgid "bağlantı sunucu tarafından kesildi"
+msgstr "a kiszolgáló bontotta a kapcsolatot"
+
+msgid "ajan sessiz kaldı"
+msgstr "az ügynök nem jelentkezett"
+
+msgid "makine filoda değil"
+msgstr "a gép nincs a flottában"
+
+msgid "JPEG değil"
+msgstr "nem JPEG"
+
+msgid "en az bir --adres gerekli (ajanların sunucuya ulaşacağı ad ya da IP)"
+msgstr "legalább egy --adres szükséges (név vagy IP, amelyen az ügynökök elérik a kiszolgálót)"
+
+msgid "yönetici adı gerekli"
+msgstr "rendszergazdanév szükséges"
+
+msgid "yönetici adı küçük harf/rakam/-/_ olmalı"
+msgstr "a rendszergazda neve kisbetű/számjegy/-/_ lehet"
+
+msgid "etkileşimli terminal gerekli"
+msgstr "interaktív terminál szükséges"
+
+msgid "parolalar eşleşmiyor"
+msgstr "a jelszavak nem egyeznek"
+
+msgid "3 hatalı deneme; yönetici eklenmedi"
+msgstr "3 sikertelen próbálkozás; a rendszergazda nem lett hozzáadva"
+
+msgid "ayar.json: {} — önce `kurulum`"
+msgstr "ayar.json: {} — előbb `kurulum`"
+
+msgid "oturum açılmamış"
+msgstr "nincs belépve"
+
+msgid "CSRF doğrulaması başarısız"
+msgstr "sikertelen CSRF-ellenőrzés"
+
+msgid "Sunucu meşgul, birkaç saniye sonra tekrar deneyin."
+msgstr "A kiszolgáló foglalt, próbálja újra néhány másodperc múlva."
+
+msgid "Kullanıcı adı, parola ya da Bacak Onay kodu hatalı."
+msgstr "Hibás felhasználónév, jelszó vagy Bacak Onay kód."
+
+msgid "yeni parola en az 12 karakter olmalı"
+msgstr "az új jelszó legalább 12 karakter legyen"
+
+msgid "Kullanıcı adı ya da Bacak Onay kodu hatalı."
+msgstr "Hibás felhasználónév vagy Bacak Onay kód."
+
+msgid "aralık 0 (kapalı) ya da 10–3600 sn olmalı"
+msgstr "a gyakoriság 0 (ki) vagy 10–3600 mp legyen"
+
+msgid "geçici bir dizinden (/tmp, /dev/shm, /var/tmp) çalışıyor; kötü amaçlı yazılımın tipik yeri"
+msgstr "ideiglenes mappából fut (/tmp, /dev/shm, /var/tmp); a kártevők jellemző helye"
+
+msgid "çalışan dosya diskten silinmiş; iz gizleme belirtisi"
+msgstr "a futó fájlt törölték a lemezről; nyomeltüntetés jele"
+
+msgid "İndirilenler dizininden geliyor"
+msgstr "a Letöltések mappából származik"
+
+msgid "root yetkisiyle çalışıyor"
+msgstr "root jogosultsággal fut"
+
+msgid "tüm ağ arayüzlerinde (0.0.0.0/::) dinliyor; ağdaki herkes ulaşabilir"
+msgstr "minden hálózati csatolón figyel (0.0.0.0/::); a hálózaton bárki elérheti"
+
+msgid "genel internetteki bir adrese gidiyor"
+msgstr "nyilvános internetes címre megy"
+
+msgid "olağan dışı bir uzak porta bağlanıyor"
+msgstr "szokatlan távoli porthoz csatlakozik"
+
+msgid "bu süreç daha önce dış bağlantı kurmamıştı"
+msgstr "ez a folyamat korábban nem létesített külső kapcsolatot"
+
+msgid "bir kabuğun girdi/çıktısı doğrudan ağ soketine bağlı; ters kabuk belirtisi"
+msgstr "egy héj be-/kimenete közvetlenül hálózati foglalathoz kapcsolódik; fordított héj jele"
+
+msgid "sürecin girdisi ve çıktısı doğrudan ağ soketine bağlı; uzaktan komut kanalı olabilir"
+msgstr "a folyamat be- és kimenete közvetlenül hálózati foglalathoz kapcsolódik; távoli parancscsatorna lehet"
+
+msgid "kabuk ya da betik yorumlayıcısı"
+msgstr "héj vagy parancsfájl-értelmező"
+
+msgid "internetten indirilen kod doğrudan kabuğa veriliyor (curl|sh)"
+msgstr "az internetről letöltött kód közvetlenül a héjba kerül (curl|sh)"
+
+msgid "gizlenmiş (base64/hex) yük çözülüp çalıştırılıyor"
+msgstr "elrejtett tartalom (base64/hex) dekódolása és futtatása"
+
+msgid "/dev/tcp ile ağ bağlantısı; ters kabuk kalıbı"
+msgstr "hálózati kapcsolat /dev/tcp útján; fordított héj mintája"
+
+msgid "bilinen ters kabuk kalıbı (nc -e, socat exec, dup2+pty)"
+msgstr "ismert fordított héj minta (nc -e, socat exec, dup2+pty)"
+
+msgid "içerik gizlenmiş/karartılmış"
+msgstr "elrejtett/összezavart tartalom"
+
+msgid "yetki yükseltme denemesi (setuid, sudoers, shadow)"
+msgstr "jogosultságemelési kísérlet (setuid, sudoers, shadow)"
+
+msgid "kalıcılık kurmaya çalışıyor (cron, systemd, autostart, ssh anahtarı)"
+msgstr "megpróbál tartósan megtelepedni (cron, systemd, autostart, ssh-kulcs)"
+
+msgid "/etc/ld.so.preload'a dokunuyor; tüm süreçlere kod enjekte edilebilir"
+msgstr "hozzányúl ehhez: /etc/ld.so.preload; minden folyamatba kód juttatható"
+
+msgid "LD_PRELOAD ile kitaplık enjeksiyonu"
+msgstr "könyvtárbefecskendezés LD_PRELOAD útján"
+
+msgid "günlük/geçmiş silerek iz gizliyor"
+msgstr "naplók/előzmények törlésével nyomot tüntet el"
+
+msgid "güvenlik denetimlerini kapatmaya çalışıyor"
+msgstr "megpróbálja kikapcsolni a biztonsági ellenőrzéseket"
+
+msgid "çekirdek modülü yüklüyor"
+msgstr "kernelmodult tölt be"
+
+msgid "kripto para madencisi izleri"
+msgstr "kriptobányász nyomai"
+
+msgid "kurulum paketi/çalıştırılabilir paket"
+msgstr "telepítőcsomag/futtatható csomag"
+
+msgid "çalıştırma izni verilmiş"
+msgstr "futtathatóvá tették"
+
+msgid "derlenmiş Linux ikilisi"
+msgstr "lefordított Linux bináris"
+
+msgid "uzantısı belge/resim gibi görünüyor ama içi çalıştırılabilir"
+msgstr "a kiterjesztés dokumentumra/képre utal, de a tartalom futtatható"
+
+msgid "web tarayıcısı bir kabuk/indirici başlattı"
+msgstr "a webböngésző héjat/letöltőt indított"
+
+msgid "başka bir süreç tarayıcı profiline (parolalar, çerezler) erişiyor"
+msgstr "egy másik folyamat hozzáfér a böngészőprofilhoz (jelszavak, sütik)"
+
+msgid "tarayıcı eklenti dizini değişti"
+msgstr "megváltozott a böngésző bővítménymappája"
+
+msgid "klavye/fare (HID) sınıfı; tuş vuruşu enjekte edebilir (BadUSB)"
+msgstr "billentyűzet/egér osztály (HID); billentyűleütéseket küldhet (BadUSB)"
+
+msgid "aynı cihaz hem klavye hem depolama gibi davranıyor"
+msgstr "ugyanaz az eszköz billentyűzetként és tárolóként is viselkedik"
+
+msgid "yığın depolama cihazı"
+msgstr "háttértároló eszköz"
+
+msgid "yeni ağ adaptörü; trafik başka yoldan çıkabilir"
+msgstr "új hálózati csatoló; a forgalom más úton mehet ki"
+
+msgid "Thunderbolt/PCI cihazı; doğrudan bellek erişimi (DMA) yapabilir"
+msgstr "Thunderbolt/PCI eszköz; közvetlen memória-hozzáférésre (DMA) képes"
+
+msgid "onaylı cihazlar listesinde değil"
+msgstr "nincs a jóváhagyott eszközök listáján"
+
+msgid "politika gereği yetkisiz bırakıldı"
+msgstr "a házirend szerint engedély nélkül maradt"
+
+msgid "Kargu'nun kendisini hedefliyor"
+msgstr "magát a Kargut célozza"
+
+msgid "bilinen bir hata ayıklayıcı"
+msgstr "ismert hibakereső"
+
+msgid "yalnız kendi alt sürecini izliyor"
+msgstr "csak a saját gyermekfolyamatát figyeli"
+
+msgid "başka bir kullanıcının sürecine dokunuyor"
+msgstr "egy másik felhasználó folyamatához nyúl"
+
+msgid "sistem çözümleyicisini atlayarak DNS sorgusu"
+msgstr "DNS-lekérdezés a rendszer névfeloldójának megkerülésével"
+
+msgid "giden trafik birden arttı"
+msgstr "hirtelen megnőtt a kimenő forgalom"
+
+msgid "güvenli bir ayar zayıflatıldı"
+msgstr "gyengült egy biztonságos beállítás"
+
+msgid "Kargu dosyaları değiştirildi"
+msgstr "módosultak a Kargu fájljai"
+
+msgid "izin listesinde"
+msgstr "az engedélyezettek listáján van"
+
+msgid "gösterdiği yol gerçekte çalışan dosya değil; süreç kendi bağlama ad alanında başka bir dosyayı o yola bağlamış (kimlik gizleme)"
+msgstr "a mutatott útvonal nem a ténylegesen futó fájl; a folyamat a saját csatolási névterében másik fájlt kötött erre az útvonalra (azonosság elrejtése)"
+
+msgid "diske yazılmadan bellekten (memfd) çalıştırılıyor; dosyasız kötü amaçlı yazılım tekniği"
+msgstr "memóriából (memfd) fut, lemezre írás nélkül; fájl nélküli kártevők technikája"
+
+msgid "çekirdek olay kuyruğu taştı; bu sırada oluşan dosya/süreç olayları kaçırılmış olabilir"
+msgstr "túlcsordult a kernel eseménysora; fájl-/folyamatesemények maradhattak ki"
+
+msgid "bilinmeyen süreç"
+msgstr "ismeretlen folyamat"
+
+msgid "{}{} yeni bir port dinlemeye açtı: {}"
+msgstr "{}{} új porton kezdett figyelni: {}"
+
+msgid "{}{} dışarıya bağlandı: {}"
+msgstr "{}{} kifelé csatlakozott: {}"
+
+msgid "Olası ters kabuk: {}{} → {}"
+msgstr "Lehetséges fordított héj: {}{} → {}"
+
+msgid "Giden trafik ani yükseldi: {} ({})"
+msgstr "Hirtelen megugrott a kimenő forgalom: {} ({})"
+
+msgid "tüm arayüzler"
+msgstr "minden csatoló"
+
+msgid "{}{} sistem dışı bir DNS sunucusuna soruyor: {}"
+msgstr "{}{} nem a rendszer DNS-kiszolgálóját kérdezi: {}"
+
+msgid "Yeni cihaz takıldı: {} ({})"
+msgstr "Új eszközt csatlakoztattak: {} ({})"
+
+msgid "adsız cihaz"
+msgstr "névtelen eszköz"
+
+msgid "Cihaz çıkarıldı: {}"
+msgstr "Eszköz eltávolítva: {}"
+
+msgid "Şüpheli çalıştırma: {}{}"
+msgstr "Gyanús futtatás: {}{}"
+
+msgid "Çekirdek modülü yüklendi/yükleniyor: {}"
+msgstr "Kernelmodul betöltve/betöltés alatt: {}"
+
+msgid "{} başka bir sürece bağlandı (ptrace): {}"
+msgstr "{} másik folyamathoz kapcsolódott (ptrace): {}"
+
+msgid "bir süreç"
+msgstr "egy folyamat"
+
+msgid "Kitaplık enjeksiyonu (LD_PRELOAD): {}{}"
+msgstr "Könyvtárbefecskendezés (LD_PRELOAD): {}{}"
+
+msgid "Riskli dosya oluştu: {}"
+msgstr "Kockázatos fájl jött létre: {}"
+
+msgid "Tarayıcı riski: {}"
+msgstr "Böngészőkockázat: {}"
+
+msgid "Çalıştırma engellendi: {}"
+msgstr "Futtatás megakadályozva: {}"
+
+msgid "Sistem sertliği zayıf: {}"
+msgstr "Gyenge rendszervédelem: {}"
+
+msgid "Süreci sonlandır (port kapanır)"
+msgstr "A folyamat leállítása (a port bezárul)"
+
+msgid "Süreci sonlandır (bağlantı kopar)"
+msgstr "A folyamat leállítása (a kapcsolat megszakad)"
+
+msgid "Tanıdık ve beklenen ise izin listesine ekle"
+msgstr "Ha ismerős és várt, felvétel az engedélyezettek közé"
+
+msgid "Süreci hemen sonlandır"
+msgstr "A folyamat azonnali leállítása"
+
+msgid "Dosyayı karantinaya al"
+msgstr "A fájl karanténba helyezése"
+
+msgid "Dosyayı karantinaya al (çalıştırılamaz hale gelir)"
+msgstr "A fájl karanténba helyezése (nem lesz futtatható)"
+
+msgid "Güvendiğiniz bir dosyaysa izin ver"
+msgstr "Engedélyezés, ha megbízik a fájlban"
+
+msgid "Cihazı tanıyorsanız etkinleştir"
+msgstr "Az eszköz bekapcsolása, ha ismeri"
+
+msgid "Cihazı devre dışı bırak"
+msgstr "Az eszköz kikapcsolása"
+
+msgid "Bu cihaza kalıcı olarak güven"
+msgstr "Az eszköz állandó megbízhatónak jelölése"
+
+msgid "Önerilen sertlik profilini uygula (kargu sertlestir)"
+msgstr "Az ajánlott védelmi profil alkalmazása (kargu sertlestir)"
+
+msgid "`kargu portlar` ile en çok bağlantısı olan süreci bulun"
+msgstr "Keresse meg a legtöbb kapcsolattal rendelkező folyamatot: `kargu portlar`"
+
+msgid "`modinfo` ile modülün kaynağını doğrulayın; tanımıyorsanız yeniden başlatın"
+msgstr "Ellenőrizze a modul eredetét: `modinfo`; ha nem ismeri, indítsa újra a gépet"
+
+msgid "Kargu dosyalarını paket sürümüyle karşılaştırın ({})"
+msgstr "Hasonlítsa össze a Kargu fájljait a csomag verziójával ({})"
+
+msgid "Süreç ağacını ve dosyanın kaynağını inceleyin"
+msgstr "Vizsgálja meg a folyamatfát és a fájl eredetét"
+
+msgid "Yeni dinlenen port saldırı yüzeyini büyütür; beklemediğiniz bir servisse arka kapı olabilir."
+msgstr "Egy új figyelő port növeli a támadási felületet; ha nem várt szolgáltatás, hátsó ajtó lehet."
+
+msgid "Daha önce görülmemiş bir dış bağlantı; veri sızdırma ya da komuta sunucusu olabilir."
+msgstr "Eddig nem látott külső kapcsolat; adatszivárgás vagy vezérlőkiszolgáló lehet."
+
+msgid "Ani giden trafik büyük bir veri sızdırmasının belirtisi olabilir."
+msgstr "A hirtelen kimenő forgalom nagy adatszivárgásra utalhat."
+
+msgid "Sistem çözümleyicisini atlayan DNS, DNS tüneli ya da filtre atlatma olabilir."
+msgstr "A rendszer névfeloldóját megkerülő DNS lehet DNS-alagút vagy a szűrő kikerülése."
+
+msgid "Tanınmayan donanım kötü amaçlı (BadUSB, ağ adaptörü) olabilir."
+msgstr "Az ismeretlen hardver kártékony lehet (BadUSB, hálózati csatoló)."
+
+msgid "Bilgi amaçlı."
+msgstr "Tájékoztatásul."
+
+msgid "Çekirdek modülleri tam yetkiyle çalışır; rootkit'ler bu yolla yüklenir."
+msgstr "A kernelmodulok teljes jogosultsággal futnak; a rootkitek így töltődnek be."
+
+msgid "ptrace ile başka sürecin belleği okunup kod enjekte edilebilir."
+msgstr "A ptrace segítségével másik folyamat memóriája olvasható, és kód juttatható bele."
+
+msgid "LD_PRELOAD ile programlara gizlice kod yüklenebilir."
+msgstr "Az LD_PRELOAD segítségével észrevétlenül tölthető kód a programokba."
+
+msgid "Önerilen çekirdek güvenlik ayarlarından sapma istismarı kolaylaştırır."
+msgstr "Az ajánlott kernelbiztonsági beállításoktól való eltérés megkönnyíti a támadást."
+
+msgid "Kargu'nun kendi durum bildirimi."
+msgstr "A Kargu saját állapotüzenete."
+
+msgid "Bu davranış bilinen saldırı tekniklerine benziyor."
+msgstr "Ez a viselkedés ismert támadási technikákra hasonlít."
+
+msgid "çekirdek adreslerini gizler (KASLR atlatmayı zorlaştırır)"
+msgstr "elrejti a kernelcímeket (nehezíti a KASLR megkerülését)"
+
+msgid "dmesg'i yalnız root okur"
+msgstr "a dmesget csak a root olvashatja"
+
+msgid "ayrıcalıksız eBPF kapalı (çok sayıda çekirdek açığının giriş yolu)"
+msgstr "jogosultság nélküli eBPF kikapcsolva (sok kernelhiba belépési pontja)"
+
+msgid "BPF JIT sertleştirme (JIT spraying)"
+msgstr "BPF JIT megerősítése (JIT spraying)"
+
+msgid "süreçler yalnız kendi çocuklarını ptrace edebilir"
+msgstr "a folyamatok csak a saját gyermekeiken használhatnak ptrace-t"
+
+msgid "perf olaylarını ayrıcalıksızlara kapatır"
+msgstr "lezárja a perf eseményeket a jogosulatlanok elől"
+
+msgid "çalışırken başka çekirdek yüklenemez (yeniden başlatana dek geri alınamaz)"
+msgstr "működés közben más kernel nem tölthető be (újraindításig nem vonható vissza)"
+
+msgid "tty hat disiplini modüllerinin otomatik yüklenmesini kapatır"
+msgstr "kikapcsolja a tty vonalfegyelem-modulok automatikus betöltését"
+
+msgid "yapışkan dizinlerde sembolik bağ saldırılarına karşı"
+msgstr "szimbolikus hivatkozásos támadások ellen a sticky mappákban"
+
+msgid "sabit bağ saldırılarına karşı"
+msgstr "rögzített hivatkozásos támadások ellen"
+
+msgid "/tmp FIFO saldırılarına karşı"
+msgstr "FIFO-támadások ellen a /tmp mappában"
+
+msgid "/tmp dosya ele geçirme saldırılarına karşı"
+msgstr "fájleltérítés ellen a /tmp mappában"
+
+msgid "setuid programlar bellek dökümü bırakmaz"
+msgstr "a setuid programok nem hagynak memóriaképet"
+
+msgid "SYN taşkınına karşı"
+msgstr "SYN-elárasztás ellen"
+
+msgid "sahte kaynak adresli paketleri düşürür"
+msgstr "eldobja a hamis forráscímű csomagokat"
+
+msgid "ICMP yönlendirmeleriyle trafik saptırmaya karşı"
+msgstr "a forgalom ICMP-átirányítással történő eltérítése ellen"
+
+msgid "ICMP yönlendirmeleri (yeni arayüzler)"
+msgstr "ICMP-átirányítások (új csatolók)"
+
+msgid "IPv6 ICMP yönlendirmeleri"
+msgstr "IPv6 ICMP-átirányítások"
+
+msgid "yönlendirici değilse ICMP yönlendirmesi göndermez"
+msgstr "nem küld ICMP-átirányítást, ha nem útválasztó"
+
+msgid "kaynak yönlendirmeli paketleri reddeder"
+msgstr "elutasítja a forrás által irányított csomagokat"
+
+msgid "smurf saldırılarına karşı"
+msgstr "smurf támadások ellen"
+
+msgid "olanaksız adresli paketleri günlüğe yazar"
+msgstr "naplózza a lehetetlen című csomagokat"
+
+msgid "{} sertlik ayarı önerilenin altında"
+msgstr "{} védelmi beállítás az ajánlott alatt van"
+
+msgid "Çekirdek modülü yüklendi: {}"
+msgstr "Kernelmodul betöltve: {}"
+
+msgid "Kargu dosyası değişti: {}"
+msgstr "Kargu-fájl megváltozott: {}"
+
+msgid "Süreç izleme başlatılamadı: {}"
+msgstr "A folyamatfigyelés nem indítható: {}"
+
+msgid "Süreç olayları taştı; çalışan süreçler yeniden taranıyor"
+msgstr "A folyamatesemények túlcsordultak; a futó folyamatok újbóli átvizsgálása"
+
+msgid "dinamik bağlayıcıyla"
+msgstr "a dinamikus linkerrel"
+
+msgid "{} — {} çalıştırma durduruldu"
+msgstr "{} — {} futtatása leállítva"
+
+msgid "{} çalıştırıldı"
+msgstr "{} lefuttatva"
+
+msgid "{} (dönemsel taramada bulundu)"
+msgstr "{} (időszakos vizsgálat találta)"
+
+msgid "izleme sınırına ulaşıldı"
+msgstr "figyelési korlát elérve"
+
+msgid "çekirdek inotify sınırı (fs.inotify.max_user_watches) doldu"
+msgstr "a kernel inotify-korlátja (fs.inotify.max_user_watches) betelt"
+
+msgid "Bazı dizinler izlenemiyor: {}"
+msgstr "Néhány mappa nem figyelhető: {}"
+
+msgid "Dosya izleme başlatılamadı"
+msgstr "A fájlfigyelés nem indítható"
+
+msgid "Dosya olayları taştı; izlenen dizinler yeniden taranıyor"
+msgstr "A fájlesemények túlcsordultak; a figyelt mappák újbóli átvizsgálása"
+
+msgid "İzlenen dizin kayboldu: {} (yeniden oluşursa izlenir)"
+msgstr "A figyelt mappa eltűnt: {} (ha újra létrejön, figyeli)"
+
+msgid "/etc/ld.so.preload değişti"
+msgstr "/etc/ld.so.preload megváltozott"
+
+msgid "tarayıcı"
+msgstr "böngésző"
+
+msgid "{} eklentisi {}: {}"
+msgstr "{} bővítmény {}: {}"
+
+msgid "{} oluştu"
+msgstr "{} létrejött"
+
+msgid "adsız USB cihazı"
+msgstr "Névtelen USB-eszköz"
+
+msgid "ses"
+msgstr "hang"
+
+msgid "iletişim (CDC)"
+msgstr "kommunikáció (CDC)"
+
+msgid "HID (klavye/fare)"
+msgstr "HID (billentyűzet/egér)"
+
+msgid "görüntü"
+msgstr "kép"
+
+msgid "yazıcı"
+msgstr "nyomtató"
+
+msgid "yığın depolama"
+msgstr "háttértár"
+
+msgid "akıllı kart"
+msgstr "intelligens kártya"
+
+msgid "kablosuz denetleyici"
+msgstr "vezeték nélküli vezérlő"
+
+msgid "çok amaçlı"
+msgstr "többcélú"
+
+msgid "uygulamaya özel"
+msgstr "alkalmazásfüggő"
+
+msgid "üreticiye özel"
+msgstr "gyártófüggő"
+
+msgid "diğer"
+msgstr "egyéb"
+
+msgid "Cihaz izleme başlatılamadı: {}"
+msgstr "Az eszközfigyelés nem indítható: {}"
+
+msgid "{} (Kargu başlamadan önce takılmış)"
+msgstr "{} (a Kargu indulása előtt csatlakoztatva)"
+
+msgid "USB cihazı"
+msgstr "USB-eszköz"
+
+msgid "Yeni ağ arayüzü: {}"
+msgstr "Új hálózati csatoló: {}"
+
+msgid "ağ arayüzü {}"
+msgstr "hálózati csatoló: {}"
+
+msgid "Yeni {} cihazı"
+msgstr "Új eszköz: {}"
+
+msgid "{} takıldı"
+msgstr "{} csatlakoztatva"
+
+msgid "ilk açılışta takılı: {}"
+msgstr "az első indításkor csatlakoztatva: {}"
+
+msgid "engelle politikasına geçerken takılı: {}"
+msgstr "a tiltó házirendre váltáskor csatlakoztatva: {}"
+
+msgid "{} {} portunu dinlemeye açtı"
+msgstr "{} figyelni kezdte a(z) {} portot"
+
+msgid "{} girdi/çıktısı {} adresine bağlı"
+msgstr "{} be- és kimenete ide kapcsolódik: {}"
+
+msgid "{} doğrudan {} DNS sunucusuna soruyor"
+msgstr "{} közvetlenül kérdezi a(z) {} DNS-kiszolgálót"
+
+msgid "Giden trafik {} (ortalama {})"
+msgstr "Kimenő forgalom: {} (átlag: {})"
+
+msgid "Çalıştırma denetimi başlatılamadı (engelle politikası etkisiz): {}"
+msgstr "A futtatás-ellenőrzés nem indítható (a tiltó házirend hatástalan): {}"
+
+msgid "Çalıştırma denetimi hiçbir dosya sistemine kurulamadı"
+msgstr "A futtatás-ellenőrzés egyetlen fájlrendszerre sem telepíthető"
+
+msgid "Çalıştırma denetimi {} dosya sisteminde etkin ({} süperblok, {} bağlama işareti)"
+msgstr "Futtatás-ellenőrzés aktív {} fájlrendszeren ({} szuperblokk, {} csatolási jelölés)"
+
+msgid "Çalıştırma denetimi şu yerlerde yalnız Kargu'nun kendi bağlama ad alanında etkili olabilir: {}"
+msgstr "A futtatás-ellenőrzés itt talán csak a Kargu saját csatolási névterében hat: {}"
+
+msgid "{} çalıştırılması engellendi"
+msgstr "{} futtatása letiltva"
+
+msgid "izin listesine eklendi: {}"
+msgstr "engedélyezési listához adva: {}"
+
+msgid "sysctl uygulamak için: sudo kargu sertlestir"
+msgstr "A sysctl alkalmazásához: sudo kargu sertlestir"
+
+msgid "'incele' elle yapılır"
+msgstr "az 'incele' kézzel végzendő"
+
+msgid "başlangıç sayı olmalı"
+msgstr "a kezdetnek számnak kell lennie"
+
+msgid "pid sayı olmalı"
+msgstr "a pid csak szám lehet"
+
+msgid "bu süreç sonlandırılamaz"
+msgstr "ez a folyamat nem állítható le"
+
+msgid "süreç yok"
+msgstr "nincs ilyen folyamat"
+
+msgid "süreç değişmiş: PID artık başka bir sürece ait; sonlandırılmadı"
+msgstr "a folyamat megváltozott: a PID már másik folyamaté; nem lett leállítva"
+
+msgid "systemd sonlandırılamaz"
+msgstr "a systemd nem állítható le"
+
+msgid "{} (PID {}) sonlandırıldı"
+msgstr "{} (PID {}) leállítva"
+
+msgid "{} (PID {}) zorla sonlandırıldı (SIGKILL)"
+msgstr "{} (PID {}) kényszerítve leállítva (SIGKILL)"
+
+msgid "geçersiz USB veri yolu kimliği"
+msgstr "érvénytelen USB-buszazonosító"
+
+msgid "bu portta USB cihazı yok"
+msgstr "ezen a porton nincs USB-eszköz"
+
+msgid "{} portundaki cihaz değişmiş ({}, {}); olaydaki cihaz değil, işlem yapılmadı"
+msgstr "a(z) {} port eszköze megváltozott ({}, {}); nem az eseményben szereplő eszköz, nem történt művelet"
+
+msgid "etkinleştirildi"
+msgstr "bekapcsolva"
+
+msgid "devre dışı bırakıldı"
+msgstr "kikapcsolva"
+
+msgid "yalnız /tmp, /var/tmp, /dev/shm, /run/user, /run/lock ve /home altındaki dosyalar karantinaya alınır (mutlak, '..' içermeyen yol)"
+msgstr "csak a /tmp, /var/tmp, /dev/shm, /run/user, /run/lock és /home alatti fájlok kerülnek karanténba (abszolút út '..' nélkül)"
+
+msgid "dosyanın birden çok sabit bağı var; elle inceleyin"
+msgstr "a fájlnak több hard linkje van; vizsgálja meg kézzel"
+
+msgid "dosya işlem sırasında değişti; karantina iptal edildi"
+msgstr "a fájl közben megváltozott; karantén megszakítva"
+
+msgid "{} silinemedi: {}"
+msgstr "{} nem törölhető: {}"
+
+msgid "yetki yok: '{}' grubuna katılın"
+msgstr "nincs jogosultság: lépjen be a(z) '{}' csoportba"
+
+msgid "geçersiz JSON"
+msgstr "érvénytelen JSON"
+
+msgid "#{} son {} olay arasında yok"
+msgstr "#{} nincs az utolsó {} esemény között"
+
+msgid "bu işlem için root ya da '{}' grubu gerekli"
+msgstr "ehhez root vagy a(z) '{}' csoport szükséges"
+
+msgid "{} ayar uygulandı, /etc/sysctl.d/99-kargu.conf yazıldı"
+msgstr "{} beállítás alkalmazva, /etc/sysctl.d/99-kargu.conf megírva"
+
+msgid "YZ kapalı (yz_etkin = hayir)"
+msgstr "MI kikapcsolva (yz_etkin = hayir)"
+
+msgid "#{} bulunamadı"
+msgstr "#{} nem található"
+
+msgid "#{} YZ'ye soruldu; yanıt olay akışında güncelleme olarak gelir"
+msgstr "#{} elküldve az MI-nek; a válasz frissítésként érkezik az eseményfolyamba"
+
+msgid "analiz hattı hazır değil"
+msgstr "az elemzőlánc nem áll készen"
+
+msgid "{} = {} kaydedildi; Kargu yeniden başlıyor"
+msgstr "{} = {} mentve; a Kargu újraindul"
+
+msgid "uzak_abone yalnız root (Uzak Yönetim ajanı) içindir"
+msgstr "az uzak_abone csak a rooté (Távoli felügyelet ügynöke)"
+
+msgid "Kargu bağımsız çalışıyor (calisma_kipi = bagimsiz); olaylar makineden çıkmaz"
+msgstr "A Kargu önállóan fut (calisma_kipi = bagimsiz); az események nem hagyják el a gépet"
+
+msgid "merkeze olay akışı başladı"
+msgstr "elindult az eseményfolyam a központ felé"
+
+msgid "olay akışı başladı"
+msgstr "elindult az eseményfolyam"
+
+msgid "eylem için root ya da '{}' grubu gerekli"
+msgstr "a művelethez root vagy a(z) '{}' csoport szükséges"
+
+msgid "bilinmeyen eylem"
+msgstr "ismeretlen művelet"
+
+msgid "Kargu bağımsız çalışıyor; sunucu eylem isteyemez"
+msgstr "A Kargu önállóan fut; a kiszolgáló nem kérhet műveletet"
+
+msgid "bu makinenin yerel ayarı (uzak_eylem = {}) sunucunun '{}' istemesine izin vermiyor"
+msgstr "e gép helyi beállítása (uzak_eylem = {}) nem engedi, hogy a kiszolgáló ezt kérje: '{}'"
+
+msgid "'{}' grubundasınız ama soket erişimi reddedildi; soket izinlerini denetleyin."
+msgstr "Ön a(z) '{}' csoport tagja, de a socket elérése megtagadva; ellenőrizze a jogosultságait."
+
+msgid "'{}' grubuna eklendiniz ama bu oturum eklemeden önce açıldı. Oturumu kapatıp yeniden açın."
+msgstr "Bekerült a(z) '{}' csoportba, de ez a munkamenet korábban indult. Jelentkezzen ki, majd be újra."
+
+msgid "'{}' grubunda değilsiniz: sudo gpasswd -a {} {}, ardından oturumu kapatıp açın."
+msgstr "Ön nem tagja a(z) '{}' csoportnak: sudo gpasswd -a {} {}, majd jelentkezzen ki és be újra."
+
+msgid "erişim reddedildi — {}"
+msgstr "hozzáférés megtagadva — {}"
+
+msgid "{}: {} — kargud çalışmıyor olabilir (sudo systemctl status kargud)"
+msgstr "{}: {} — talán nem fut a kargud (sudo systemctl status kargud)"
+
+msgid "yanıt: {}"
+msgstr "válasz: {}"
+
+msgid "izin listesinde yok: {} {}"
+msgstr "nincs az engedélyezési listán: {} {}"
+
+msgid "izin listesinden çıkarıldı: {} {}"
+msgstr "törölve az engedélyezési listáról: {} {}"
+
+msgid "geçersiz ad"
+msgstr "érvénytelen név"
+
+msgid "kaynak yolu kaydı yok"
+msgstr "nincs feljegyzett forrásútvonal"
+
+msgid "kaynak yolu izinli alanda değil"
+msgstr "a forrásútvonal nem engedélyezett területen van"
+
+msgid "{} zaten var; önce onu taşıyın"
+msgstr "{} már létezik; előbb helyezze át"
+
+msgid "geri yüklendi (çalıştırma izni kaldırıldı): {}"
+msgstr "visszaállítva (futtatási jog elvéve): {}"
+
+msgid "kalıcı olarak silindi: {}"
+msgstr "végleg törölve: {}"
+
+msgid "'{}' panelden değiştirilemez"
+msgstr "'{}' a panelről nem módosítható"
+
+msgid "geçersiz değer"
+msgstr "érvénytelen érték"
+
+msgid "KURULU"
+msgstr "LÉTREJÖTT"
+
+msgid "SYN_GÖNDERİLDİ"
+msgstr "SYN_ELKÜLDVE"
+
+msgid "DİNLİYOR"
+msgstr "FIGYEL"
+
+msgid "AÇIK"
+msgstr "NYITOTT"
+
+msgid "BAĞLI"
+msgstr "KÖTÖTT"
+
+msgid "DİĞER"
+msgstr "EGYÉB"
+
+msgid "devre açık (YZ geçici olarak atlanıyor)"
+msgstr "a megszakító nyitva (az MI átmenetileg kimarad)"
+
+msgid "bağlanılamadı: {}"
+msgstr "nem sikerült csatlakozni: {}"
+
+msgid "zaman aşımı"
+msgstr "időtúllépés"
+
+msgid "geçersiz yanıt: {}"
+msgstr "érvénytelen válasz: {}"
+
+msgid "adres çözülemedi"
+msgstr "a cím nem oldható fel"
+
+msgid "{} adresindeki dinleyici beklenen YZ servisine ait değil (sahip uid {})"
+msgstr "a(z) {} címen nem a várt MI-szolgáltatás fut (tulajdonos uid: {})"
+
+msgid "yanıt çok büyük"
+msgstr "túl nagy válasz"
+
+msgid "HTTP başlığı eksik"
+msgstr "hiányzó HTTP-fejléc"
+
+msgid "durum satırı"
+msgstr "állapotsor"
+
+msgid "içerik JSON değil: {}"
+msgstr "a tartalom nem JSON: {}"
+
+msgid "{} (YZ notu, daha düşük risk gördü: {})"
+msgstr "{} (MI-megjegyzés, kisebb kockázatot lát: {})"
+
+msgid "bilgi"
+msgstr "információ"
+
+msgid "orta"
+msgstr "közepes"
+
+msgid "kritik"
+msgstr "kritikus"
+
+msgid "AĞIR TEKME"
+msgstr "ERŐS RÚGÁS"
+
+msgid "HIZLI YUMRUK"
+msgstr "GYORS ÜTÉS"
+
+msgid "HAFİF VURUŞ"
+msgstr "ENYHE ÜTÉS"
+
+msgid "ENERJİ DALGASI"
+msgstr "ENERGIAHULLÁM"
+
+msgid "1. OYUNCU"
+msgstr "1. JÁTÉKOS"
+
+msgid "2. OYUNCU"
+msgstr "2. JÁTÉKOS"
+
+msgid "Birinci oyuncu turu aldı"
+msgstr "Az első játékos nyerte a kört"
+
+msgid "İkinci oyuncu turu aldı"
+msgstr "A második játékos nyerte a kört"
+
+msgid "Berabere!"
+msgstr "Döntetlen!"
+
+msgid "BLOK!"
+msgstr "VÉDÉS!"
+
+msgid "Blok!"
+msgstr "Védés!"
+
+msgid "SERSEMLEDİ!"
+msgstr "KÁBULT!"
+
+msgid "ENERJİ DALGASI!"
+msgstr "ENERGIAHULLÁM!"
+
+msgid "Enerji dalgası!"
+msgstr "Energiahullám!"
+
+msgid "Dövüş!"
+msgstr "Küzdelem!"
+
+msgid "Birinci oyuncu kazandı!"
+msgstr "Az első játékos nyert!"
+
+msgid "İkinci oyuncu kazandı!"
+msgstr "A második játékos nyert!"
+
+msgid "SÜRE DOLDU — SIRADAKİ SORU"
+msgstr "LEJÁRT AZ IDŐ — KÖVETKEZŐ KÉRDÉS"
+
+msgid "BLOKLANDI  -{}"
+msgstr "KIVÉDVE  -{}"
+
+msgid "SÜRE BİTTİ!"
+msgstr "LEJÁRT AZ IDŐ!"
+
+msgid "Süre bitti!"
+msgstr "Lejárt az idő!"
+
+msgid "Çok çalışmalısın!"
+msgstr "Gyakorolnod kell!"
+
+msgid "TEBRİKLER!"
+msgstr "GRATULÁLUNK!"
+
+msgid "Daha çok çalışmalısın!"
+msgstr "Többet kell gyakorolnod!"
+
+msgid "Çarpım Dövüşü"
+msgstr "Szorzótábla-párbaj"
+
+msgid "Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri"
+msgstr "Szabad szoftver: GNU GPL 3.0 vagy újabb"
+
+msgid "KAPAT"
+msgstr "BEZÁRÁS"
+
+msgid "KOLAY"
+msgstr "KÖNNYŰ"
+
+msgid "ORTA"
+msgstr "KÖZEPES"
+
+msgid "USTA"
+msgstr "MESTER"
+
+msgid "1'den 5'e çarpımlar"
+msgstr "Szorzások 1-től 5-ig"
+
+msgid "6, 7, 8 ve 9'un çarpımları"
+msgstr "Szorzás 6-tal, 7-tel, 8-cal és 9-cel"
+
+msgid "Karışık: tüm tablo"
+msgstr "Vegyes: a teljes tábla"
+
+msgid "Kalın yazı tipi bulunamadı (fonts-dejavu-core paketi kurulu olmalı)"
+msgstr "Nincs félkövér betűtípus (a fonts-dejavu-core csomag szükséges)"
+
+msgid "Birinci tur"
+msgstr "Első kör"
+
+msgid "İkinci tur"
+msgstr "Második kör"
+
+msgid "Üçüncü tur"
+msgstr "Harmadik kör"
+
+msgid "Dördüncü tur"
+msgstr "Negyedik kör"
+
+msgid "Beşinci tur"
+msgstr "Ötödik kör"
+
+msgid "Son tur"
+msgstr "Utolsó kör"
+
+msgid "Aferin!"
+msgstr "Szép munka!"
+
+msgid "Bravo!"
+msgstr "Bravó!"
+
+msgid "Harika!"
+msgstr "Nagyszerű!"
+
+msgid "Süpersin!"
+msgstr "Szuper vagy!"
+
+msgid "Çok güzel!"
+msgstr "Nagyon szép!"
+
+msgid "Tebrikler!"
+msgstr "Gratulálunk!"
+
+msgid "Şimşek gibi!"
+msgstr "Mint a villám!"
+
+msgid "Çok hızlısın!"
+msgstr "De gyors vagy!"
+
+msgid "Müthiş refleks!"
+msgstr "Remek reflex!"
+
+msgid "İşte böyle!"
+msgstr "Így kell ezt!"
+
+msgid "Gördün mü, yapabilirsin!"
+msgstr "Látod, megy ez!"
+
+msgid "Durdurulamıyorsun!"
+msgstr "Megállíthatatlan vagy!"
+
+msgid "Seri devam ediyor!"
+msgstr "Folytatódik a sorozat!"
+
+msgid "Süper güç hazır!"
+msgstr "Szupererő kész!"
+
+msgid "SÜPER GÜÇ HAZIR!"
+msgstr "SZUPERERŐ KÉSZ!"
+
+msgid "İŞTE BÖYLE!"
+msgstr "ÍGY KELL EZT!"
+
+msgid "YAPABİLİRSİN!"
+msgstr "MENNI FOG!"
+
+msgid "DURDURULAMAZ!"
+msgstr "MEGÁLLÍTHATATLAN!"
+
+msgid "SERİ DEVAM!"
+msgstr "TART A SOROZAT!"
+
+msgid "ŞİMŞEK GİBİ!"
+msgstr "MINT A VILLÁM!"
+
+msgid "ÇOK HIZLISIN!"
+msgstr "DE GYORS VAGY!"
+
+msgid "MÜTHİŞ REFLEKS!"
+msgstr "REMEK REFLEX!"
+
+msgid "AFERİN!"
+msgstr "SZÉP MUNKA!"
+
+msgid "BRAVO!"
+msgstr "BRAVÓ!"
+
+msgid "HARİKA!"
+msgstr "NAGYSZERŰ!"
+
+msgid "SÜPERSİN!"
+msgstr "SZUPER VAGY!"
+
+msgid "ÇOK GÜZEL!"
+msgstr "NAGYON SZÉP!"
+
+msgid "SES: AÇIK"
+msgstr "HANG: BE"
+
+msgid "SES: KAPALI"
+msgstr "HANG: KI"
+
+msgid "DÖVÜŞ!"
+msgstr "KÜZDELEM!"
+
+msgid "ÇARPIM DÖVÜŞÜ"
+msgstr "SZORZÓTÁBLA-PÁRBAJ"
+
+msgid "Çarpım tablosu ile iki kişilik dövüş — dokun ve başla!"
+msgstr "Kétszemélyes küzdelem a szorzótáblával — érintsd meg és kezdd!"
+
+msgid "ÇIKIŞ"
+msgstr "KILÉPÉS"
+
+msgid "Sol yarı 1. oyuncunun, sağ yarı 2. oyuncunun.  Doğru cevaba ilk dokunan saldırır!"
+msgstr "A bal oldal az 1., a jobb a 2. játékosé.  Az támad, aki előbb érinti meg a helyes választ!"
+
+msgid "1,5 sn altı: AĞIR TEKME  •  1,5–3 sn: HIZLI YUMRUK  •  Rakip 0,5 sn içinde bilirse: BLOK!"
+msgstr "1,5 mp alatt: ERŐS RÚGÁS  •  1,5–3 mp: GYORS ÜTÉS  •  Ha az ellenfél 0,5 mp-en belül tudja: VÉDÉS!"
+
+msgid "Yanlış cevap: 1,5 sn sersemleme   •   Üst üste 3 doğru: ÖZEL SALDIRI   •   2 turu alan kazanır"
+msgstr "Rossz válasz: 1,5 mp kábulat   •   3 jó egymás után: KÜLÖNLEGES TÁMADÁS   •   2 megnyert kör a győzelem"
+
+msgid "SÜPER"
+msgstr "SZUPER"
+
+msgid "TUR {}"
+msgstr "{}. KÖR"
+
+msgid "TEKRAR"
+msgstr "ÚJRA"
+
+msgid "EMİN MİSİN?"
+msgstr "BIZTOS?"
+
+msgid "MENÜ"
+msgstr "MENÜ"
+
+msgid "ÇABUK! BLOK İÇİN CEVAPLA"
+msgstr "GYORSAN! VÁLASZOLJ A VÉDÉSHEZ"
+
+msgid "SERSEMLEDİN!"
+msgstr "ELKÁBULTÁL!"
+
+msgid "DOĞRU!"
+msgstr "HELYES!"
+
+msgid "ÖZEL"
+msgstr "KÜLÖNLEGES"
+
+msgid "SALDIRI"
+msgstr "TÁMADÁS"
+
+msgid "SON TUR"
+msgstr "UTOLSÓ KÖR"
+
+msgid "TUR BİTTİ!"
+msgstr "VÉGE A KÖRNEK!"
+
+msgid "{} TURU ALDI"
+msgstr "{} NYERTE A KÖRT"
+
+msgid "BERABERE!"
+msgstr "DÖNTETLEN!"
+
+msgid "{} KAZANDI!"
+msgstr "{} NYERT!"
+
+msgid "Mod: {} ({})"
+msgstr "Mód: {} ({})"
+
+msgid "Doğru: {}"
+msgstr "Helyes: {}"
+
+msgid "Yanlış: {}"
+msgstr "Hibás: {}"
+
+msgid "Başarı: %{}"
+msgstr "Siker: {}%"
+
+msgid "En uzun seri: {}"
+msgstr "Leghosszabb sorozat: {}"
+
+msgid "En hızlı: {} sn"
+msgstr "Leggyorsabb: {} mp"
+
+msgid "En hızlı: —"
+msgstr "Leggyorsabb: —"
+
+msgid "Hiç cevap vermedin!"
+msgstr "Egyszer sem válaszoltál!"
+
+msgid "Hiç yanlış yok!"
+msgstr "Egy hiba sem volt!"
+
+msgid "Tekrar çalış:"
+msgstr "Gyakorold még:"
+
+msgid "TEKRAR OYNA"
+msgstr "JÁTÉK ÚJRA"
+
+msgid "ANA MENÜ"
+msgstr "FŐMENÜ"
+
+msgid "Çarpım Tablosu Oyunu"
+msgstr "Szorzótábla-játék"
+
+msgid "İki kişilik, dokunmatik tahta için çarpım tablosu dövüş oyunu"
+msgstr "Kétszemélyes szorzótábla-küzdelem érintőtáblára"
+
+msgid "Hazır!"
+msgstr "Készülj!"
+
+msgid "Birinci oyuncu vurdu!"
+msgstr "Talált az első játékos!"
+
+msgid "İkinci oyuncu vurdu!"
+msgstr "Talált a második játékos!"
+
+msgid "Gelme açısı, yansıma açısına eşit!"
+msgstr "A beesési szög egyenlő a visszaverődési szöggel!"
+
+msgid "Maç sayısı!"
+msgstr "Meccslabda!"
+
+msgid "Başla!"
+msgstr "Rajt!"
+
+msgid "Son on saniye!"
+msgstr "Utolsó tíz másodperc!"
+
+msgid "Lazer Düellosu"
+msgstr "Lézerpárbaj"
+
+msgid "Temel açılar"
+msgstr "Alapszögek"
+
+msgid "Dar ve geniş açılar"
+msgstr "Hegyes- és tompaszögek"
+
+msgid "Serbest açı ve normal"
+msgstr "Szabad szög és merőleges"
+
+msgid "Aynalar 15°'lik adımlarla"
+msgstr "A tükrök 15°-onként fordulnak;"
+
+msgid "döner; tek yansıma"
+msgstr "egy visszaverődés"
+
+msgid "5°'lik adımlar; engellerin"
+msgstr "5°-os lépések; az akadályok"
+
+msgid "ardından 2 yansıma"
+msgstr "mögé 2 visszaverődéssel"
+
+msgid "1° hassasiyet, hareketli"
+msgstr "1° pontosság, mozgó"
+
+msgid "engeller, yüzey normali"
+msgstr "akadályok, beesési merőleges"
+
+msgid "Lazer Yansıtma Düellosu"
+msgstr "Lézertükör-párbaj"
+
+msgid "Tam isabet!"
+msgstr "Telitalálat!"
+
+msgid "Harika açı!"
+msgstr "Remek szög!"
+
+msgid "Mükemmel yansıma!"
+msgstr "Tökéletes visszaverődés!"
+
+msgid "Süper vuruş!"
+msgstr "Szuper lövés!"
+
+msgid "Işık ustası!"
+msgstr "A fény mestere!"
+
+msgid "MÜKEMMEL YANSIMA!"
+msgstr "TÖKÉLETES VISSZAVERŐDÉS!"
+
+msgid "IŞIK USTASI!"
+msgstr "A FÉNY MESTERE!"
+
+msgid "TAM İSABET!"
+msgstr "TELITALÁLAT!"
+
+msgid "HARİKA AÇI!"
+msgstr "REMEK SZÖG!"
+
+msgid "SÜPER VURUŞ!"
+msgstr "SZUPER LÖVÉS!"
+
+msgid "HEDEF"
+msgstr "CÉL"
+
+msgid "TUR {} · {} · Işını karşı kristalde yarım saniye tut"
+msgstr "{}. KÖR · {} · Tartsd a sugarat fél másodpercig a szemközti kristályon"
+
+msgid "AÇILAR: HEP AÇIK"
+msgstr "SZÖGEK: MINDIG"
+
+msgid "AÇILAR: AÇIK"
+msgstr "SZÖGEK: BE"
+
+msgid "AÇILAR: KAPALI"
+msgstr "SZÖGEK: KI"
+
+msgid "Önerilen: {} yansıma"
+msgstr "Ajánlott: {} visszaverődés"
+
+msgid "Önerilen: mavi {}, turuncu {} yansıma"
+msgstr "Ajánlott: kék {}, narancs {} visszaverődés"
+
+msgid "{} VURDU!"
+msgstr "{} TALÁLT!"
+
+msgid "{} yansıma · {} sn"
+msgstr "{} visszaverődés · {} mp"
+
+msgid "{}. ayna: gelme {}° = yansıma {}°"
+msgstr "{}. tükör: beesés {}° = visszaverődés {}°"
+
+msgid "Gelme açısı = Yansıma açısı"
+msgstr "Beesési szög = visszaverődési szög"
+
+msgid "LAZER YANSITMA DÜELLOSU"
+msgstr "LÉZERTÜKÖR-PÁRBAJ"
+
+msgid "Aynanı döndür, ışınını karşıdaki kristale yansıt!"
+msgstr "Fordítsd a tükröt, és irányítsd a sugarat a szemközti kristályra!"
+
+msgid "Sol yarı 1. oyuncu (mavi), sağ yarı 2. oyuncu (turuncu) · 5 isabet ya da 2 dakika"
+msgstr "Bal oldal: 1. játékos (kék), jobb oldal: 2. játékos (narancs) · 5 találat vagy 2 perc"
+
+msgid "Aynayı halkasından tut ve parmağını çevirerek döndür. İki oyuncu aynı anda oynar."
+msgstr "Fogd meg a tükröt a gyűrűjénél, és forgasd az ujjaddal. Egyszerre játszotok."
+
+msgid "Açı yardımı düğmesi yüzey normalini ve gelme/yansıma açılarını gösterir."
+msgstr "A szögsegítő gomb a merőlegest és a beesési, visszaverődési szöget mutatja."
+
+msgid "Mod: {} ({})  ·  Skor {} – {}"
+msgstr "Mód: {} ({})  ·  Állás {} – {}"
+
+msgid "İsabet: {}"
+msgstr "Találat: {}"
+
+msgid "Toplam yansıma: {}"
+msgstr "Összes visszaverődés: {}"
+
+msgid "İsabet başına yansıma: {}"
+msgstr "Visszaverődés találatonként: {}"
+
+msgid "En hızlı isabet: {} sn"
+msgstr "Leggyorsabb találat: {} mp"
+
+msgid "En hızlı isabet: —"
+msgstr "Leggyorsabb találat: —"
+
+msgid "İki kişilik, dokunmatik tahta için ayna, yansıma ve açı oyunu"
+msgstr "Kétszemélyes játék tükrökkel, visszaverődéssel és szögekkel érintőtáblára"
+
+msgid "Üç"
+msgstr "Három"
+
+msgid "KİRİŞ KISA KALDI!"
+msgstr "RÖVID A GERENDA!"
+
+msgid "Kiriş kısa kaldı!"
+msgstr "Rövid a gerenda!"
+
+msgid "KİRİŞ ÇOK UZUN!"
+msgstr "TÚL HOSSZÚ A GERENDA!"
+
+msgid "Kiriş çok uzun!"
+msgstr "Túl hosszú a gerenda!"
+
+msgid "İki"
+msgstr "Kettő"
+
+msgid "Bir"
+msgstr "Egy"
+
+msgid "Son uçurum!"
+msgstr "Utolsó szakadék!"
+
+msgid "Pisagor Köprüsü"
+msgstr "Pitagorasz hídja"
+
+msgid "Özel üçgenler"
+msgstr "Különleges háromszögek"
+
+msgid "Büyük üçlüler, ters soru"
+msgstr "Nagy számhármasok, fordított kérdés"
+
+msgid "Köklü ifadeler"
+msgstr "Gyökös kifejezések"
+
+msgid "hipotenüsü bul"
+msgstr "keresd az átfogót"
+
+msgid "8-15-17, 7-24-25; bazen"
+msgstr "8-15-17, 7-24-25; néha"
+
+msgid "eksik dik kenarı bul"
+msgstr "keresd a hiányzó befogót"
+
+msgid "√13 gibi kök sonuçlar"
+msgstr "gyökös eredmények, pl. √13"
+
+msgid "ve ters sorular"
+msgstr "és fordított kérdések"
+
+msgid "Süre {}"
+msgstr "Idő {}"
+
+msgid "KOMBO ×{}"
+msgstr "KOMBÓ ×{}"
+
+msgid "Uçurum {}/{}"
+msgstr "Szakadék {}/{}"
+
+msgid "KARE"
+msgstr "NÉGYZETEK"
+
+msgid "ALANLARI"
+msgstr "TERÜLETE"
+
+msgid "KAPALI"
+msgstr "KI"
+
+msgid "EMİN"
+msgstr "BIZTOS"
+
+msgid "MİSİN?"
+msgstr "VAGY BENNE?"
+
+msgid "Hazır ol!"
+msgstr "Készülj fel!"
+
+msgid "Mod: {} ({})  ·  {} uçurum"
+msgstr "Mód: {} ({})  ·  {} szakadék"
+
+msgid "Süre: {}"
+msgstr "Idő: {}"
+
+msgid "Geçilen: {}/{} uçurum"
+msgstr "Átkelés: {}/{} szakadék"
+
+msgid "Doğru kiriş: {}"
+msgstr "Jó gerendák: {}"
+
+msgid "Yanlış kiriş: {}"
+msgstr "Rossz gerendák: {}"
+
+msgid "Hiç kiriş seçmedin!"
+msgstr "Nem választottál gerendát!"
+
+msgid "Tekrar çalış (verilenler → kiriş):"
+msgstr "Gyakorold még (adatok → gerenda):"
+
+msgid "PARKUR: {} UÇURUM"
+msgstr "PÁLYA: {} SZAKADÉK"
+
+msgid "PİSAGOR KÖPRÜSÜ"
+msgstr "PITAGORASZ HÍDJA"
+
+msgid "Doğru kirişi seç, köprünü kur, karşıya ilk sen geç!"
+msgstr "Válaszd a jó gerendát, építs hidat, és kelj át elsőként!"
+
+msgid "Sol yarı 1. oyuncu (mavi), sağ yarı 2. oyuncu (turuncu). Kirişe dokun ya da uçuruma sürükle."
+msgstr "Bal oldal: 1. játékos (kék), jobb oldal: 2. játékos (narancs). Érintsd meg a gerendát, vagy húzd a szakadékhoz."
+
+msgid "Kısa ya da uzun kiriş 1,5 saniye kaybettirir; iki hızlı doğru üst üste TURBO açar."
+msgstr "A rövid vagy hosszú gerenda 1,5 másodpercbe kerül; két gyors jó egymás után bekapcsolja a TURBÓT."
+
+msgid "Pisagor yarışı"
+msgstr "Pitagorasz-verseny"
+
+msgid "İki kişilik, dokunmatik tahta için dik üçgen ve Pisagor bağıntısı yarışı"
+msgstr "Kétszemélyes verseny érintőtáblára a derékszögű háromszögről és a Pitagorasz-tételről"
+
+msgid "Hiç servis yapmadın!"
+msgstr "Semmit sem szolgáltál fel!"
+
+msgid "Daha dikkatli olmalısın!"
+msgstr "Jobban kell figyelned!"
+
+msgid "Hiç yanlış yok, daha hızlı olmalısın!"
+msgstr "Nincs hiba, de gyorsabbnak kell lenned!"
+
+msgid "Daha hızlı ve daha dikkatli olmalısın!"
+msgstr "Gyorsabban és figyelmesebben!"
+
+msgid "{}'lik dilim kilitli!"
+msgstr "A(z) {} részre vágás zárolva!"
+
+msgid "Denk bir kesirle hazırla."
+msgstr "Készítsd el egyenlő törttel."
+
+msgid "{} → {} dilime sığmaz"
+msgstr "{} → nem fér el {} szeletben"
+
+msgid "Tepsi boşaltıldı."
+msgstr "A tálca kiürítve."
+
+msgid "Tepsi boş!"
+msgstr "Üres a tálca!"
+
+msgid "Önce dilimleri doldur."
+msgstr "Előbb töltsd meg a szeleteket."
+
+msgid "USTA ŞEF!"
+msgstr "MESTERSZAKÁCS!"
+
+msgid "Şimdi her servis ×1,5 puan"
+msgstr "Most minden felszolgálás ×1,5 pont"
+
+msgid "Usta şef!"
+msgstr "Mesterszakács!"
+
+msgid "{} istendi → {} yapıldı"
+msgstr "Rendelés: {} → elkészült: {}"
+
+msgid "YANLIŞ KESİR!"
+msgstr "ROSSZ TÖRT!"
+
+msgid "Yanlış kesir!"
+msgstr "Rossz tört!"
+
+msgid "Pizza Ustası"
+msgstr "Pizzamester"
+
+msgid "Pizza / İksir Ustası"
+msgstr "Pizza- / bájitalmester"
+
+msgid "Basit kesirler"
+msgstr "Egyszerű törtek"
+
+msgid "Denk kesirler"
+msgstr "Egyenlő törtek"
+
+msgid "Toplama ve bileşik"
+msgstr "Összeadás és vegyes számok"
+
+msgid "Paydalar 2, 3, 4"
+msgstr "Nevezők: 2, 3, 4"
+
+msgid "1/2 iste, 8 dilimle yap"
+msgstr "1/2 a rendelés, 8 szeletből készítsd"
+
+msgid "Sipariş paydası kilitli"
+msgstr "A rendelés nevezője zárolva"
+
+msgid "İki tepsi"
+msgstr "Két tálca"
+
+msgid "PİZZA"
+msgstr "PIZZA"
+
+msgid "İKSİR"
+msgstr "BÁJITAL"
+
+msgid "BAŞLA!"
+msgstr "RAJT!"
+
+msgid "USTA ŞEF ×1,5"
+msgstr "MESTERSZAKÁCS ×1,5"
+
+msgid "SERİ"
+msgstr "SOROZAT"
+
+msgid "SİPARİŞ {}"
+msgstr "{}. RENDELÉS"
+
+msgid "TEZGAH"
+msgstr "PULT"
+
+msgid "{} tam"
+msgstr "{} egész"
+
+msgid "{} tam {}"
+msgstr "{} egész {}"
+
+msgid "2 tepsi"
+msgstr "2 tálca"
+
+msgid "{}'lik dilim"
+msgstr "{} szelet"
+
+msgid "BÖL"
+msgstr "VÁGÁS"
+
+msgid "TEMİZLE"
+msgstr "ÜRÍTÉS"
+
+msgid "SERVİS ET!"
+msgstr "TÁLALÁS!"
+
+msgid "Siparişleri oku, hazırlan!"
+msgstr "Olvasd el a rendeléseket, készülj!"
+
+msgid "Mod: {} ({})  ·  {}  ·  {} sn"
+msgstr "Mód: {} ({})  ·  {}  ·  {} mp"
+
+msgid "{} puan"
+msgstr "{} pont"
+
+msgid "Doğru servis: {}"
+msgstr "Jó felszolgálás: {}"
+
+msgid "Yanlış servis: {}"
+msgstr "Rossz felszolgálás: {}"
+
+msgid "En uzun seri: {}{}"
+msgstr "Leghosszabb sorozat: {}{}"
+
+msgid "  (Usta Şef!)"
+msgstr "  (Mesterszakács!)"
+
+msgid "TEMA: {}"
+msgstr "TÉMA: {}"
+
+msgid "SÜRE: {} sn"
+msgstr "IDŐ: {} mp"
+
+msgid "PİZZA USTASI"
+msgstr "PIZZAMESTER"
+
+msgid "İKSİR USTASI"
+msgstr "BÁJITALMESTER"
+
+msgid "Kesir Mutfağı"
+msgstr "Törtek konyhája"
+
+msgid "Müşterinin istediği kesri tepsinde hazırla, SERVİS ET!"
+msgstr "Készítsd el a tálcán a kért törtet, és TÁLALD!"
+
+msgid "1/2 = 2/4 = 4/8     denk kesirler de kabul!"
+msgstr "1/2 = 2/4 = 4/8     az egyenlő törtek is jók!"
+
+msgid "Sol yarı 1. oyuncu (mavi), sağ yarı 2. oyuncu (turuncu). Paydayı seç, dilimlere dokun ya da parmağını sürükle."
+msgstr "Bal oldal: 1. játékos (kék), jobb oldal: 2. játékos (narancs). Válaszd ki a nevezőt, érintsd a szeleteket, vagy húzd az ujjad."
+
+msgid "Doğru servis +100 puan; üst üste 3 doğru = USTA ŞEF, sonraki her doğru ×1,5. Yanlış servis 1,5 sn bekletir."
+msgstr "Jó felszolgálás +100 pont; 3 jó egymás után = MESTERSZAKÁCS, utána minden jó ×1,5. A hiba 1,5 mp várakozás."
+
+msgid "Süre bitince en çok puanı olan kazanır."
+msgstr "Az idő végén a legtöbb pontot gyűjtő nyer."
+
+msgid "İki kişilik, dokunmatik tahta için kesirler oyunu (pizza ya da iksir)"
+msgstr "Kétszemélyes törtes játék érintőtáblára (pizza vagy bájital)"
+
+msgid "Yeni görev!"
+msgstr "Új feladat!"
+
+msgid "Önce şekil çiz!"
+msgstr "Előbb rajzolj alakzatot!"
+
+msgid "Yanlış şekil!"
+msgstr "Rossz alakzat!"
+
+msgid "KRİTİK VURUŞ!"
+msgstr "KRITIKUS TALÁLAT!"
+
+msgid "Kritik vuruş!"
+msgstr "Kritikus találat!"
+
+msgid "Kale yıkıldı!"
+msgstr "Elesett a vár!"
+
+msgid "Alan Savunması"
+msgstr "Területvédelem"
+
+msgid "GÖREV {}  ·  {}"
+msgstr "{}. FELADAT  ·  {}"
+
+msgid "KRİTİK +10"
+msgstr "KRITIKUS +10"
+
+msgid "Alan: {} br²"
+msgstr "Terület: {} e²"
+
+msgid "Alan: {} br²   Çevre: {} br"
+msgstr "Terület: {} e²   Kerület: {} e"
+
+msgid "   ({} parça!)"
+msgstr "   ({} darab!)"
+
+msgid "Canlı sayaç kapalı: alanı kendin hesapla"
+msgstr "A számláló ki: számold ki magad a területet"
+
+msgid "KİLİTLİ {} sn"
+msgstr "ZÁROLVA {} mp"
+
+msgid "SÜRE DOLDU! Örnek çözüm:"
+msgstr "LEJÁRT AZ IDŐ! Mintamegoldás:"
+
+msgid "GÖREV {}"
+msgstr "{}. FELADAT"
+
+msgid "Görev kartını oku!"
+msgstr "Olvasd el a feladatkártyát!"
+
+msgid "ARAÇ (değiştir)"
+msgstr "ESZKÖZ (csere)"
+
+msgid "ARAÇ"
+msgstr "ESZKÖZ"
+
+msgid "İNŞA ET / ATEŞLE!"
+msgstr "ÉPÍTÉS / TŰZ!"
+
+msgid "KRİTİK −{}"
+msgstr "KRITIKUS −{}"
+
+msgid "Mod: {} ({})  ·  {} görev"
+msgstr "Mód: {} ({})  ·  {} feladat"
+
+msgid "Kale canı: {} / 100"
+msgstr "A vár ereje: {} / 100"
+
+msgid "Doğru şekil: {}  (kritik {})"
+msgstr "Jó alakzatok: {}  (kritikus {})"
+
+msgid "Yanlış şekil: {}"
+msgstr "Rossz alakzatok: {}"
+
+msgid "Hiç şekil göndermedin!"
+msgstr "Egy alakzatot sem küldtél!"
+
+msgid "CANLI SAYAÇ: AÇIK"
+msgstr "SZÁMLÁLÓ: BE"
+
+msgid "CANLI SAYAÇ: KAPALI"
+msgstr "SZÁMLÁLÓ: KI"
+
+msgid "ALAN SAVUNMASI"
+msgstr "TERÜLETVÉDELEM"
+
+msgid "Kale İnşası"
+msgstr "Várépítés"
+
+msgid "Görevdeki şekli ızgarada çiz, İNŞA ET / ATEŞLE ile rakip kaleyi vur!"
+msgstr "Rajzold meg a kért alakzatot, és az ÉPÍTÉS / TŰZ gombbal találd el az ellenfél várát!"
+
+msgid "Alan = a × b      Çevre = 2 × (a + b)"
+msgstr "Terület = a × b      Kerület = 2 × (a + b)"
+
+msgid "Sol yarı 1. oyuncu (mavi), sağ yarı 2. oyuncu (turuncu). Parmağını sürükle: dikdörtgen tara ya da kare boya."
+msgstr "Bal oldal: 1. játékos (kék), jobb oldal: 2. játékos (narancs). Húzd az ujjad: rajzolj téglalapot, vagy színezz kockákat."
+
+msgid "Doğru şekil 25 hasar; en kısa çevre/en büyük alan ya da 3 sn altı +10 KRİTİK. Yanlış şekil 1,5 sn kilitler."
+msgstr "Jó alakzat: 25 sebzés; legkisebb kerület/legnagyobb terület vagy 3 mp alatt: +10 KRITIKUS. A rossz alakzat 1,5 mp-re zárol."
+
+msgid "Temel alan"
+msgstr "Alapterület"
+
+msgid "Alan ve çevre ilişkisi"
+msgstr "Terület és kerület"
+
+msgid "Birleşik şekil, dik üçgen"
+msgstr "Összetett alakzat, háromszög"
+
+msgid "Alanı verilen kare"
+msgstr "Adott területű négyzetek"
+
+msgid "ve dikdörtgenler"
+msgstr "és téglalapok"
+
+msgid "Aynı alan, farklı çevre;"
+msgstr "Azonos terület, más kerület;"
+
+msgid "en kısa çevre, en büyük alan"
+msgstr "legkisebb kerület, legnagyobb terület"
+
+msgid "L, T gibi tek parça şekiller"
+msgstr "Egybefüggő alakzatok (L, T)"
+
+msgid "ve köşeden dik üçgen"
+msgstr "és derékszögű háromszög"
+
+msgid "DİKDÖRTGEN"
+msgstr "TÉGLALAP"
+
+msgid "SERBEST"
+msgstr "SZABAD"
+
+msgid "DİK ÜÇGEN"
+msgstr "DERÉKSZÖGŰ HÁROMSZÖG"
+
+msgid "Alanı {}"
+msgstr "Terület: {}"
+
+msgid "olan bir dikdörtgen çiz"
+msgstr "rajzolj egy téglalapot"
+
+msgid "olan bir kare çiz"
+msgstr "rajzolj egy négyzetet"
+
+msgid "Alanı {}, çevresi {} br"
+msgstr "Terület: {}, kerület: {} e"
+
+msgid "olan dikdörtgen çiz"
+msgstr "rajzold meg a téglalapot"
+
+msgid "Alanı {} olan,"
+msgstr "Terület: {}"
+
+msgid "çevresi EN KISA dikdörtgen"
+msgstr "LEGKISEBB kerületű téglalap"
+
+msgid "Çevresi {} br olan,"
+msgstr "Kerület: {} e"
+
+msgid "alanı EN BÜYÜK dikdörtgen"
+msgstr "LEGNAGYOBB területű téglalap"
+
+msgid "olan tek parça şekil"
+msgstr "egybefüggő alakzat"
+
+msgid "Alanı {} olan"
+msgstr "Terület: {}"
+
+msgid "bir dik üçgen çiz"
+msgstr "rajzolj derékszögű háromszöget"
+
+msgid "örnek şekil"
+msgstr "mintaalakzat"
+
+msgid "Alan {}, istenen {}"
+msgstr "Terület {}, a kért {}"
+
+msgid "Köşeden köşeye dik üçgen çizmelisin"
+msgstr "Rajzolj derékszögű háromszöget saroktól sarokig"
+
+msgid "Birim karelerle şekil çizmelisin"
+msgstr "Egységkockákkal rajzold meg az alakzatot"
+
+msgid "Şekil kopuk: {} parça"
+msgstr "Szétesett alakzat: {} darab"
+
+msgid "Bu şekil dikdörtgen değil"
+msgstr "Ez az alakzat nem téglalap"
+
+msgid "{} × {} kare değil, kenarlar eşit olmalı"
+msgstr "{} × {} nem négyzet, az oldalak legyenek egyenlők"
+
+msgid "Çevre {} br, istenen {} br"
+msgstr "Kerület {} e, a kért {} e"
+
+msgid "Çevre {} br; daha kısası var"
+msgstr "Kerület {} e; van rövidebb"
+
+msgid "Alan {}; daha büyüğü var"
+msgstr "Terület {}; van nagyobb"
+
+msgid "Şeklin içinde boşluk var"
+msgstr "Lyuk van az alakzatban"
+
+msgid "İki kişilik, dokunmatik tahta için alan, çevre ve kale savaşı oyunu"
+msgstr "Kétszemélyes terület-, kerület- és várjáték érintőtáblára"
+
+msgid "iki kefeden taş"
+msgstr "kő le mindkét serpenyőről"
+
+msgid "iki kefeye taş"
+msgstr "kő mindkét serpenyőre"
+
+msgid "iki kefeden x"
+msgstr "x le mindkét serpenyőről"
+
+msgid "iki kefeyi böl"
+msgstr "mindkét serpenyő osztása"
+
+msgid "Sol"
+msgstr "Bal"
+
+msgid "Sağ"
+msgstr "Jobb"
+
+msgid "{} kefede taş yok, {} balon var: −{} yapılamaz!"
+msgstr "{}: nincs kő, {} lufi van: −{} nem megy!"
+
+msgid "{} kefede {} taş yok (yalnız {} taş var)!"
+msgstr "{}: nincs {} kő (csak {} van)!"
+
+msgid "{} kefede x kutusu yok!"
+msgstr "{}: nincs x-doboz!"
+
+msgid "x kutusu"
+msgstr "x-doboz"
+
+msgid "taş"
+msgstr "kő"
+
+msgid "{} kefedeki {} {} {}'{} eşit bölünmez!"
+msgstr "{0}: {1} {2} nem osztható ennyivel: {3}!"
+
+msgid "Kefe taşar! Önce çıkarmayı dene."
+msgstr "Túlcsordul a serpenyő! Előbb próbálj kivonni."
+
+msgid "Bölünecek bir şey yok!"
+msgstr "Nincs mit osztani!"
+
+msgid "İpucu: iki kefeden de x çıkar (−x)."
+msgstr "Tipp: vegyél le x-et mindkét serpenyőről (−x)."
+
+msgid "İpucu: {} balonu dengelemek için iki kefeye de {} taş ekle."
+msgstr "Tipp: {} lufi kiegyenlítéséhez tegyél {} követ mindkét serpenyőre."
+
+msgid "İpucu: soldaki {} taşı iki kefeden de çıkar."
+msgstr "Tipp: a bal oldali {} követ vedd le mindkét serpenyőről."
+
+msgid "İpucu: iki kefeyi de {}'{} böl."
+msgstr "Tipp: oszd el mindkét serpenyőt ennyivel: {0}."
+
+msgid "İpucu: x yalnız kaldı!"
+msgstr "Tipp: az x már egyedül van!"
+
+msgid "Tek adımlı"
+msgstr "Egy lépés"
+
+msgid "İki adımlı"
+msgstr "Két lépés"
+
+msgid "İki tarafta x"
+msgstr "x mindkét oldalon"
+
+msgid "Hiç hamle yapmadın!"
+msgstr "Egyet sem léptél!"
+
+msgid "Hiç geçersiz hamle yok!"
+msgstr "Nincs érvénytelen lépés!"
+
+msgid "Hiç hata yok, daha hızlı olmalısın!"
+msgstr "Nincs hiba, de gyorsabbnak kell lenned!"
+
+msgid "{} iken {}"
+msgstr "{} → {}"
+
+msgid "Geçersiz hamle: {}"
+msgstr "Érvénytelen lépés: {}"
+
+msgid "Geçersiz hamle!"
+msgstr "Érvénytelen lépés!"
+
+msgid "{} adımda, en kısa yoldan!"
+msgstr "{} lépésben, a legrövidebb úton!"
+
+msgid "{} adımda çözdün (en kısası {} adım)"
+msgstr "Megoldva {} lépésben (a legrövidebb: {})"
+
+msgid "Terazi Büyücüsü"
+msgstr "Mérlegvarázsló"
+
+msgid "DENGEYİ KUR!"
+msgstr "ÁLLÍTSD HELYRE AZ EGYENSÚLYT!"
+
+msgid "ÇÖZÜLEN {}"
+msgstr "MEGOLDVA {}"
+
+msgid "DENKLEM {}"
+msgstr "{}. EGYENLET"
+
+msgid "DENKLEM {} · {} adım · başta: {}"
+msgstr "{}. EGYENLET · {} lépés · kezdet: {}"
+
+msgid "BAŞA DÖN"
+msgstr "ELÖLRŐL"
+
+msgid "İki kefeye hep aynı işlemi yap, x'i yalnız bırak!"
+msgstr "Mindkét serpenyővel mindig ugyanazt tedd, és hagyd egyedül az x-et!"
+
+msgid "Mod: {} ({})  ·  {} sn"
+msgstr "Mód: {} ({})  ·  {} mp"
+
+msgid "{} denklem çözüldü"
+msgstr "{} egyenlet megoldva"
+
+msgid "Puan: {}"
+msgstr "Pont: {}"
+
+msgid "En kısa yoldan çözülen: {}"
+msgstr "A legrövidebb úton megoldva: {}"
+
+msgid "TERAZİ BÜYÜCÜSÜ"
+msgstr "MÉRLEGVARÁZSLÓ"
+
+msgid "Denklem Dengesi"
+msgstr "Egyenletek egyensúlya"
+
+msgid "Her iki kefeye hep aynı işlemi yap: terazi dengede kalsın, x yalnız kalsın!"
+msgstr "Mindkét serpenyővel mindig ugyanazt tedd: a mérleg egyensúlyban marad, az x egyedül!"
+
+msgid "x kutusu = bilinmeyen   ·   taş = +1   ·   balon = −1"
+msgstr "x-doboz = ismeretlen   ·   kő = +1   ·   lufi = −1"
+
+msgid "Sol yarı 1. oyuncu (mavi), sağ yarı 2. oyuncu (turuncu). Sol kefede x tek başına kalınca denklem çözülür: +100 puan."
+msgstr "Bal oldal: 1. játékos (kék), jobb oldal: 2. játékos (narancs). Ha a bal serpenyőn egyedül marad az x, az egyenlet megoldva: +100 pont."
+
+msgid "Olmayan taşı çıkarmak ya da eşit bölünmeyeni bölmek geçersizdir: terazi sarsılır, 1 sn bekletir."
+msgstr "Nem létező követ elvenni vagy oszthatatlant osztani tilos: a mérleg megremeg, 1 mp várakozás."
+
+msgid "Süre bitince en çok denklem çözen kazanır."
+msgstr "Az idő végén a legtöbb egyenletet megoldó nyer."
+
+msgid "İki kişilik, dokunmatik tahta için birinci dereceden denklem oyunu"
+msgstr "Kétszemélyes játék elsőfokú egyenletekkel érintőtáblára"
+
+msgid "1. bölge"
+msgstr "1. síknegyed"
+
+msgid "4 bölge, negatifler"
+msgstr "4 síknegyed, negatívok"
+
+msgid "4 bölge, zor şıklar"
+msgstr "4 síknegyed, nehéz választás"
+
+msgid "Koordinatlar 0 … 6"
+msgstr "Koordináták 0 … 6"
+
+msgid "3 gemi · 3 şık"
+msgstr "3 hajó · 3 lehetőség"
+
+msgid "Koordinatlar −5 … 5"
+msgstr "Koordináták −5 … 5"
+
+msgid "4 gemi · 3 şık"
+msgstr "4 hajó · 3 lehetőség"
+
+msgid "4 gemi · 4 şık (işaret, yer)"
+msgstr "4 hajó · 4 lehetőség (előjel, sorrend)"
+
+msgid "x ile y yer değiştirmiş! Önce x (yatay), sonra y (dikey)."
+msgstr "Az x és az y fel van cserélve! Előbb x (vízszintes), aztán y (függőleges)."
+
+msgid "x doğru, y yanlış."
+msgstr "Az x jó, az y rossz."
+
+msgid "y doğru, x yanlış."
+msgstr "Az y jó, az x rossz."
+
+msgid "İşaretlere dikkat: eksi sol ve aşağı!"
+msgstr "Figyelj az előjelekre: a mínusz balra és lefelé van!"
+
+msgid "x ve y ikisi de yanlış."
+msgstr "Az x és az y is rossz."
+
+msgid "AMİRAL GEMİSİ"
+msgstr "ZÁSZLÓSHAJÓ"
+
+msgid "ANA GEMİ"
+msgstr "ANYAHAJÓ"
+
+msgid "KRUVAZÖR"
+msgstr "CIRKÁLÓ"
+
+msgid "AVCI"
+msgstr "VADÁSZ"
+
+msgid "Filo yok edildi!"
+msgstr "Flotta megsemmisítve!"
+
+msgid "Hiç atış yapmadın!"
+msgstr "Egyszer sem lőttél!"
+
+msgid "Hiç koordinat hatası yok!"
+msgstr "Egyetlen koordinátahiba sincs!"
+
+msgid "Koordinatlara daha dikkatli bak!"
+msgstr "Figyelmesebben nézd a koordinátákat!"
+
+msgid "{} noktasına zaten ateş ettin"
+msgstr "Ide már lőttél: {}"
+
+msgid "Başka bir noktaya nişan al."
+msgstr "Célozz másik pontra."
+
+msgid "{} noktası → {} seçildi"
+msgstr "{} pont → választott: {}"
+
+msgid "Hatalı koordinat! Bu nokta {}"
+msgstr "Rossz koordináta! Ez a pont {}"
+
+msgid "Hatalı koordinat!"
+msgstr "Rossz koordináta!"
+
+msgid "{} boş"
+msgstr "{} üres"
+
+msgid "Burada gemi yok."
+msgstr "Itt nincs hajó."
+
+msgid "{}  {} İSABET"
+msgstr "{}  {} TALÁLAT"
+
+msgid "Geminin devamı yatay ya da dikey komşu noktada!"
+msgstr "A hajó folytatása a vízszintes vagy függőleges szomszéd ponton van!"
+
+msgid "Düşman filosu yok edildi!"
+msgstr "Az ellenséges flotta megsemmisült!"
+
+msgid "{} gemi kaldı"
+msgstr "Még {} hajó maradt"
+
+msgid "{} BATTI!"
+msgstr "{} ELSÜLLYEDT!"
+
+msgid "Gemi batırıldı!"
+msgstr "Hajó elsüllyesztve!"
+
+msgid "Uzay Gemisi"
+msgstr "Űrhajó"
+
+msgid "Uzay Gemisi Koordinat Savaşı"
+msgstr "Űrhajó: koordinátacsata"
+
+msgid "kalan süre"
+msgstr "hátralévő idő"
+
+msgid "ATEŞ SERBEST!"
+msgstr "TŰZ!"
+
+msgid "İSABET {}"
+msgstr "TALÁLAT {}"
+
+msgid "DÜŞMAN FİLOSU · BATAN {}/{}"
+msgstr "ELLENSÉGES FLOTTA · ELSÜLLYEDT {}/{}"
+
+msgid "Bu noktanın koordinatı? Seç ve ateş et!"
+msgstr "Mi a pont koordinátája? Válassz és lőj!"
+
+msgid "RADAR KİLİTLİ"
+msgstr "RADAR ZÁROLVA"
+
+msgid "Düşman filosu radarında gizli: nişan al, koordinatı seç, ateş et!"
+msgstr "Az ellenséges flotta rejtve van a radarodon: célozz, válaszd ki a koordinátát, lőj!"
+
+msgid "DÜŞMAN FİLOSU YOK EDİLDİ!"
+msgstr "ELLENSÉGES FLOTTA MEGSEMMISÍTVE!"
+
+msgid "Mod: {} ({})  ·  {} dk"
+msgstr "Mód: {} ({})  ·  {} perc"
+
+msgid "{}/{} gemi batırdı"
+msgstr "{}/{} hajót süllyesztett el"
+
+msgid "Puan: {}  ·  İsabet: {}  ·  Boş: {}"
+msgstr "Pont: {}  ·  Találat: {}  ·  Üres: {}"
+
+msgid "Koordinat hatası: {}"
+msgstr "Koordinátahiba: {}"
+
+msgid "SÜRE: {} dk"
+msgstr "IDŐ: {} perc"
+
+msgid "UZAY GEMİSİ"
+msgstr "ŰRHAJÓ"
+
+msgid "Koordinat Savaşı"
+msgstr "Koordinátacsata"
+
+msgid "(x, y): önce x (yatay), sonra y (dikey)"
+msgstr "(x, y): előbb x (vízszintes), aztán y (függőleges)"
+
+msgid "Sol yarı 1. oyuncu (mavi), sağ yarı 2. oyuncu (turuncu); ikiniz aynı anda oynarsınız."
+msgstr "Bal oldal: 1. játékos (kék), jobb oldal: 2. játékos (narancs); egyszerre játszotok."
+
+msgid "Parmağını kesişime koy, kaydırarak düzelt, kaldır; çıkan şıklardan doğru koordinatı seç."
+msgstr "Tedd az ujjad egy metszéspontra, csúsztatva igazítsd, majd emeld fel; válaszd a jó koordinátát."
+
+msgid "İsabet olunca geminin devamını yatay ya da dikey komşu noktalarda ara (gemiler birbirine değmez)."
+msgstr "Találat után a hajó többi részét a vízszintes vagy függőleges szomszédokon keresd (a hajók nem érnek össze)."
+
+msgid "Yanlış koordinat seçersen radar 1 sn kilitlenir. Düşman filosunu ilk batıran kazanır."
+msgstr "Rossz koordinátánál a radar 1 mp-re zárol. Az nyer, aki előbb süllyeszti el az ellenséges flottát."
+
+msgid "İki kişilik, dokunmatik tahta için koordinat düzleminde Amiral Battı"
+msgstr "Kétszemélyes torpedójáték a koordináta-síkon érintőtáblára"
+
+msgid "YZ"
+msgstr "MI"
+
+msgid "Kargu servisine bağlanılıyor…"
+msgstr "Csatlakozás a Kargu szolgáltatáshoz…"
+
+msgid "Genel bakış"
+msgstr "Áttekintés"
+
+msgid "Ağ"
+msgstr "Hálózat"
+
+msgid "İzinler"
+msgstr "Engedélyek"
+
+msgid "Güvende"
+msgstr "Biztonságos"
+
+msgid "Dikkat"
+msgstr "Figyelem"
+
+msgid "Tehdit"
+msgstr "Fenyegetés"
+
+msgid "Bağlantı yok"
+msgstr "Nincs kapcsolat"
+
+msgid "Yönetici yetkisi"
+msgstr "Rendszergazdai jog"
+
+msgid "Yalnız izleme yetkisi"
+msgstr "Csak megtekintés"
+
+msgid "Servis bağlantısı yok"
+msgstr "Nincs kapcsolat a szolgáltatással"
+
+msgid "Olayları incele"
+msgstr "Események megtekintése"
+
+msgid "SON 24 SAAT"
+msgstr "UTOLSÓ 24 ÓRA"
+
+msgid "Birleştirilen tekrar"
+msgstr "Összevont ismétlések"
+
+msgid "MERKEZÎ YÖNETİM"
+msgstr "KÖZPONTI KEZELÉS"
+
+msgid "Olayları Uzak Yönetim sunucusuna gönder"
+msgstr "Események küldése a Távoli kezelés kiszolgálójára"
+
+msgid "Sunucu koruyucu eylem yapabilsin"
+msgstr "A kiszolgáló védelmi műveletet végezhet"
+
+msgid "Açıkken sunucu yöneticisi bu makinede süreci sonlandırabilir, USB cihazını engelleyebilir ve dosyayı karantinaya alabilir. İzin veren eylemler (cihaza izin, izin listesi) yalnız kargu.conf'ta 'uzak_eylem = hepsi' ile açılır."
+msgstr "Bekapcsolva a kiszolgáló rendszergazdája ezen a gépen folyamatokat állíthat le, USB-eszközöket tilthat le és fájlokat tehet karanténba. Az engedélyező műveletek (eszköz, engedélyezési lista) csak 'uzak_eylem = hepsi' esetén élnek a kargu.conf fájlban."
+
+msgid "YAPAY ZEKÂ"
+msgstr "MESTERSÉGES INTELLIGENCIA"
+
+msgid "SİSTEM SERTLİĞİ"
+msgstr "RENDSZER MEGERŐSÍTÉSE"
+
+msgid "önerilen çekirdek ayarı uygun"
+msgstr "ajánlott rendszermag-beállítás rendben"
+
+msgid "Sertleştir"
+msgstr "Megerősítés"
+
+msgid "SON ÖNEMLİ OLAYLAR"
+msgstr "LEGUTÓBBI FONTOS ESEMÉNYEK"
+
+msgid "Yüksek ya da kritik önemde olay yok."
+msgstr "Nincs magas vagy kritikus szintű esemény."
+
+msgid "Ara: süreç, dosya, IP…"
+msgstr "Keresés: folyamat, fájl, IP…"
+
+msgid "Önemli"
+msgstr "Fontos"
+
+msgid "Bu süzgeçte olay yok."
+msgstr "Ehhez a szűrőhöz nincs esemény."
+
+msgid "← Liste"
+msgstr "← Lista"
+
+msgid "NE OLDU?"
+msgstr "MI TÖRTÉNT?"
+
+msgid "NEDEN ÖNEMLİ?"
+msgstr "MIÉRT FONTOS?"
+
+msgid "NE YAPABİLİRSİNİZ?"
+msgstr "MIT TEHET?"
+
+msgid "Eylemler için yönetici ('{}') grubunda olmanız gerekir."
+msgstr "A műveletekhez a rendszergazda ('{}') csoportban kell lennie."
+
+msgid "YZ'ye yeniden sor"
+msgstr "MI kérdezése újra"
+
+msgid "YZ'ye sor"
+msgstr "MI kérdezése"
+
+msgid "TEKNİK AYRINTI"
+msgstr "MŰSZAKI RÉSZLETEK"
+
+msgid "Açık portlar ve bağlantılar"
+msgstr "Nyitott portok és kapcsolatok"
+
+msgid "Bağlantılar"
+msgstr "Kapcsolatok"
+
+msgid "Ara: port, süreç…"
+msgstr "Keresés: port, folyamat…"
+
+msgid "YEREL"
+msgstr "HELYI"
+
+msgid "UZAK"
+msgstr "TÁVOLI"
+
+msgid "SÜREÇ"
+msgstr "FOLYAMAT"
+
+msgid "KULLANICI"
+msgstr "FELHASZNÁLÓ"
+
+msgid "USB cihazları"
+msgstr "USB-eszközök"
+
+msgid "Politika: izin listesinde olmayan yeni cihazlar engellenir."
+msgstr "Házirend: az engedélyezési listán nem szereplő új eszközök letiltva."
+
+msgid "Politika: yeni cihazlar için uyarılır, engellenmez. Ayarlar'dan değiştirebilirsiniz."
+msgstr "Házirend: az új eszközökről figyelmeztetés jön, tiltás nem. A Beállításokban módosítható."
+
+msgid "Takılı USB cihazı yok."
+msgstr "Nincs csatlakoztatott USB-eszköz."
+
+msgid "Engelli"
+msgstr "Letiltva"
+
+msgid "Güvenilir"
+msgstr "Megbízható"
+
+msgid "Tanınmıyor"
+msgstr "Ismeretlen"
+
+msgid "{} · veri yolu {} · {}"
+msgstr "{} · busz {} · {}"
+
+msgid "Güven"
+msgstr "Megbízom benne"
+
+msgid "Etkinleştir"
+msgstr "Engedélyezés"
+
+msgid "İzin listesi"
+msgstr "Engedélyezési lista"
+
+msgid "Buradaki cihaz, süreç, port ve dosyalar için uyarı verilmez; engelle politikasında izin verilir."
+msgstr "Az itt szereplő eszközökről, folyamatokról, portokról és fájlokról nem jön figyelmeztetés; a tiltó házirend átengedi őket."
+
+msgid "vid:pid:seri  (ör. 046d:c52b:*)"
+msgstr "vid:pid:sorozat  (pl. 046d:c52b:*)"
+
+msgid "sha256 özeti (64 karakter)"
+msgstr "sha256-kivonat (64 karakter)"
+
+msgid "Karantinadaki dosyalar çalıştırılamaz ve okunamaz. Geri yüklenen dosyanın çalıştırma izni kaldırılır."
+msgstr "A karanténban lévő fájlok nem futtathatók és nem olvashatók. A visszaállított fájl elveszíti a futtatási jogát."
+
+msgid "Karantina boş."
+msgstr "A karantén üres."
+
+msgid "Geri yükle"
+msgstr "Visszaállítás"
+
+msgid "Kalıcı sil"
+msgstr "Végleges törlés"
+
+msgid "Ayarları değiştirmek için yönetici ('{}') grubunda olmanız gerekir."
+msgstr "A beállítások módosításához a rendszergazda ('{}') csoportban kell lennie."
+
+msgid "KORUMA POLİTİKASI"
+msgstr "VÉDELMI HÁZIREND"
+
+msgid "Tanınmayan USB cihazlarını engelle"
+msgstr "Ismeretlen USB-eszközök tiltása"
+
+msgid "Açıkken izin listesinde olmayan yeni cihaz (klavye taklidi yapan BadUSB dahil) yetkisiz kalır; Cihazlar sayfasından etkinleştirebilirsiniz."
+msgstr "Bekapcsolva az engedélyezési listán nem szereplő új eszköz (a billentyűzetnek álcázott BadUSB is) jogosulatlan marad; az Eszközök oldalon engedélyezheti."
+
+msgid "Geçici dizinlerden çalıştırmayı engelle"
+msgstr "Futtatás tiltása ideiglenes mappákból"
+
+msgid "/tmp, /dev/shm ve İndirilenler'deki programlar ile ters kabuk / curl|sh içeren betikler çalıştırılamaz. Güvendiğiniz dosyaya izin listesinden izin verin."
+msgstr "A /tmp, a /dev/shm és a Letöltések programjai, valamint a fordított héjat / curl|sh-t tartalmazó parancsfájlok nem futtathatók. A megbízható fájlt az engedélyezési listán engedélyezze."
+
+msgid "Olayları yerel YZ ile açıkla (Ollama)"
+msgstr "Események magyarázata helyi MI-vel (Ollama)"
+
+msgid "Model"
+msgstr "Modell"
+
+msgid "YZ yanıt vermezse ya da süre dolarsa kural motoru kesintisiz çalışır. Telemetri bu makineden çıkmaz."
+msgstr "Ha az MI nem válaszol, vagy lejár az idő, a szabálymotor megszakítás nélkül dolgozik. A telemetria nem hagyja el ezt a gépet."
+
+msgid "{} / {} ayar uygun"
+msgstr "{} / {} beállítás rendben"
+
+msgid "Önerilen profili uygula"
+msgstr "Ajánlott profil alkalmazása"
+
+msgid "GÖRÜNÜM"
+msgstr "MEGJELENÉS"
+
+msgid "Koyu mod (tüm masaüstü)"
+msgstr "Sötét mód (teljes asztal)"
+
+msgid "Koruma kalkanı · saldırı tespit sistemi (HIDS)"
+msgstr "Védőpajzs · behatolásérzékelő rendszer (HIDS)"
+
+msgid "SÜRÜM"
+msgstr "VERZIÓ"
+
+msgid "Panel"
+msgstr "Panel"
+
+msgid "Servis (kargud)"
+msgstr "Szolgáltatás (kargud)"
+
+msgid "bağlantı yok"
+msgstr "nincs kapcsolat"
+
+msgid "Çalışma kipi"
+msgstr "Működési mód"
+
+msgid "Yapay zekâ"
+msgstr "Mesterséges intelligencia"
+
+msgid "açık · {}"
+msgstr "be · {}"
+
+msgid "kapalı (kural motoru)"
+msgstr "ki (szabálymotor)"
+
+msgid "NE YAPAR"
+msgstr "MIT CSINÁL"
+
+msgid "Kargu bu bilgisayarı sürekli izler ve şüpheli davranışları anında bildirir:"
+msgstr "A Kargu folyamatosan figyeli ezt a számítógépet, és azonnal jelzi a gyanús viselkedést:"
+
+msgid "Geçici dizinlerden çalıştırılan programlar, curl | sh ve ters kabuk girişimleri"
+msgstr "Ideiglenes mappákból futtatott programok, curl | sh és fordított héj kísérletek"
+
+msgid "ptrace ile süreç enjeksiyonu, LD_PRELOAD ve çekirdek modülü yükleme"
+msgstr "Folyamatba fecskendezés ptrace-szel, LD_PRELOAD és rendszermag-modulok betöltése"
+
+msgid "Yeni dinleyen portlar, yeni dış bağlantılar ve ani trafik sıçramaları"
+msgstr "Új figyelő portok, új külső kapcsolatok és hirtelen forgalmi ugrások"
+
+msgid "Takılan USB cihazları (BadUSB dahil) ve izin listesi"
+msgstr "Csatlakoztatott USB-eszközök (BadUSB is) és az engedélyezési lista"
+
+msgid "Çekirdek güvenlik (sysctl) ayarlarındaki zayıflıklar"
+msgstr "A rendszermag biztonsági (sysctl) beállításainak gyengeségei"
+
+msgid "Her olay önem derecesiyle birlikte Türkçe açıklanır ve önerilen adımlar (süreci sonlandır, karantinaya al, izin ver) tek tıkla uygulanabilir."
+msgstr "Minden eseményt közérthetően, a súlyosságával együtt magyaráz el, a javasolt lépések (folyamat leállítása, karantén, engedélyezés) egy érintéssel végrehajthatók."
+
+msgid "GİZLİLİK"
+msgstr "ADATVÉDELEM"
+
+msgid "Olaylar bu makinede tutulur ve okulun Uzak Yönetim sunucusuna da gönderilir."
+msgstr "Az események ezen a gépen maradnak, és az iskola Távoli kezelés kiszolgálójára is elküldi őket."
+
+msgid "Olaylar yalnızca bu makinede tutulur; hiçbir veri dışarı gönderilmez."
+msgstr "Az események csak ezen a gépen maradnak; semmilyen adat nem megy ki."
+
+msgid "Yapay zekâ açıklamaları yerel Ollama ile üretilir; YZ yoksa kural motoru kesintisiz çalışır."
+msgstr "Az MI magyarázatait a helyi Ollama készíti; MI nélkül a szabálymotor megszakítás nélkül dolgozik."
+
+msgid "BELGELER VE LİSANS"
+msgstr "DOKUMENTUMOK ÉS LICENC"
+
+msgid "Geliştiren: Anadolu Panteri · anadolupanteri.org.tr"
+msgstr "Fejlesztő: Anadolu Panteri · anadolupanteri.org.tr"
+
+msgid "Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri altında dağıtılır."
+msgstr "Szabad szoftver, a GNU GPL 3.0 vagy újabb feltételei szerint."
+
+msgid "Kullanım kılavuzunu aç"
+msgstr "Használati útmutató megnyitása"
+
+msgid "Kargu'ya erişim izni yok"
+msgstr "Nincs hozzáférési joga a Karguhoz"
+
+msgid "Kargu servisine ulaşılamıyor"
+msgstr "A Kargu szolgáltatás nem érhető el"
+
+msgid "Cihazı etkinleştir"
+msgstr "Eszköz engedélyezése"
+
+msgid "Önerilen sertliği uygula"
+msgstr "Ajánlott megerősítés alkalmazása"
+
+msgid "tür: {}\nözne: {}\nişaretler: {}\n\n{}"
+msgstr "típus: {}\ntárgy: {}\njelek: {}\n\n{}"
+
+msgid "YZ açıklaması ({}, {} ms)"
+msgstr "MI-magyarázat ({}, {} ms)"
+
+msgid "Kural motoru"
+msgstr "Szabálymotor"
+
+msgid "Son 24 saatte {} kritik olay"
+msgstr "{} kritikus esemény az utolsó 24 órában"
+
+msgid "Son 24 saatte {} önemli olay"
+msgstr "{} fontos esemény az utolsó 24 órában"
+
+msgid "Bilgisayarınız korunuyor"
+msgstr "A számítógépe védett"
+
+msgid "{} gün {} saat"
+msgstr "{} nap {} óra"
+
+msgid "{} saat {} dk"
+msgstr "{} óra {} perc"
+
+msgid "Kargu {} · {} çalışıyor · USB: {} · çalıştırma: {}"
+msgstr "Kargu {} · működik: {} · USB: {} · futtatás: {}"
+
+msgid "Uzak Yönetim'e bağlı"
+msgstr "csatlakozva a Távoli kezeléshez"
+
+msgid "bağımsız (yalnız bu makine)"
+msgstr "önálló (csak ez a gép)"
+
+msgid "Kapalı: Kargu yalnız bu makinede çalışır, hiçbir olay makineden çıkmaz."
+msgstr "Kikapcsolva: a Kargu csak ezen a gépen dolgozik, egy esemény sem hagyja el."
+
+msgid "Olaylar bu makinenin kayıtlı olduğu Uzak Yönetim sunucusuna iletiliyor."
+msgstr "Az események arra a Távoli kezelés kiszolgálóra mennek, ahová ez a gép regisztrálva van."
+
+msgid "Açık ama iletilmiyor: makine Uzak Yönetim'e kayıtlı ve uzakyonetim-ajan servisi çalışıyor olmalı."
+msgstr "Bekapcsolva, de nem továbbít: a gépnek regisztrálva kell lennie a Távoli kezelésben, és az uzakyonetim-ajan szolgáltatásnak futnia kell."
+
+msgid "Şu an yanıt vermiyor ({}); kural motoru çalışıyor."
+msgstr "Most nem válaszol ({}); a szabálymotor dolgozik."
+
+msgid "{} olay açıklandı."
+msgstr "{} esemény elmagyarázva."
+
+msgid "Hazır; önemli olaylar Türkçe açıklanacak."
+msgstr "Kész; a fontos események magyarázatot kapnak."
+
+msgid "Olaylar yalnız kural motoruyla değerlendiriliyor."
+msgstr "Az eseményeket csak a szabálymotor értékeli."
+
+msgid "Hem klavye hem depolama gibi davranıyor: BadUSB olabilir."
+msgstr "Billentyűzetként és tárolóként is viselkedik: BadUSB lehet."
+
+msgid "Ağ adaptörü: trafik bu cihaz üzerinden çıkabilir."
+msgstr "Hálózati adapter: a forgalom ezen az eszközön át mehet ki."
+
+msgid "Klavye/fare sınıfı: tanımıyorsanız tuş enjekte edebilir."
+msgstr "Billentyűzet/egér osztály: ha nem ismeri, billentyűleütéseket küldhet be."
+
+msgid "Geçersiz hedef: {}"
+msgstr "Érvénytelen cél: {}"
+
+msgid "USB {} portunda artık cihaz yok."
+msgstr "A(z) {} USB-porton már nincs eszköz."
+
+msgid "USB {} portunda artık başka bir cihaz var: {} ({}). Olaydaki cihaz değil; işlem reddedilecek."
+msgstr "A(z) {} USB-porton most másik eszköz van: {} ({}). Nem az eseményben szereplő eszköz; a műveletet elutasítjuk."
+
+msgid "PID {} artık çalışmıyor."
+msgstr "A {} PID már nem fut."
+
+msgid "PID {} artık başka bir sürece ait ({}); olaydaki süreç sona ermiş. İşlem reddedilecek."
+msgstr "A {} PID most másik folyamaté ({}); az eseményben szereplő folyamat véget ért. A műveletet elutasítjuk."
+
+msgid "{} (PID {}, kullanıcı {}) sonlandırılacak. Kaydedilmemiş işi varsa kaybolur; açtığı portlar ve bağlantılar kapanır."
+msgstr "{} (PID {}, felhasználó {}) leáll. A nem mentett munka elvész; a portjai és kapcsolatai lezárulnak."
+
+msgid "Süreç sonlandırılsın mı?"
+msgstr "Leállítja a folyamatot?"
+
+msgid "Dosya karantinaya alınsın mı?"
+msgstr "Karanténba helyezi a fájlt?"
+
+msgid "{}\n\nDosya taşınır ve çalıştırılamaz hale gelir. Karantina sayfasından geri yükleyebilirsiniz."
+msgstr "{}\n\nA fájl átkerül, és nem lesz futtatható. A Karantén oldalon visszaállíthatja."
+
+msgid "Cihaz devre dışı bırakılsın mı?"
+msgstr "Letiltja az eszközt?"
+
+msgid "hemen çalışmayı bırakır."
+msgstr "azonnal leáll."
+
+msgid "Cihaz etkinleştirilsin mi?"
+msgstr "Engedélyezi az eszközt?"
+
+msgid "etkinleştirilecek. Klavye/fare gibi davranan tanımadığınız bir cihaz tuş vuruşu gönderebilir."
+msgstr "engedélyezve lesz. Az ismeretlen, billentyűzetként/egérként viselkedő eszköz billentyűleütéseket küldhet."
+
+msgid "Emin misiniz?"
+msgstr "Biztos benne?"
+
+msgid "USB {} hemen çalışmayı bırakır. Klavyeniz ya da farenizse bu cihazla geri alamazsınız."
+msgstr "A(z) {} USB azonnal leáll. Ha ez a billentyűzete vagy egere, ezzel nem tudja visszavonni."
+
+msgid "İzin kaldırılsın mı?"
+msgstr "Megszünteti az engedélyt?"
+
+msgid "{} {}\n\nBundan sonra bu öğe için yeniden uyarı verilir."
+msgstr "{} {}\n\nEzentúl erről az elemről újra figyelmeztetés jön."
+
+msgid "Dosya geri yüklensin mi?"
+msgstr "Visszaállítja a fájlt?"
+
+msgid "{}\n\nYalnız güvendiğiniz dosyaları geri yükleyin; çalıştırma izni kaldırılmış olarak döner."
+msgstr "{}\n\nCsak megbízható fájlt állítson vissza; futtatási jog nélkül kerül vissza."
+
+msgid "Kalıcı olarak silinsin mi?"
+msgstr "Véglegesen törli?"
+
+msgid "{}\n\nBu işlem geri alınamaz."
+msgstr "{}\n\nEz nem vonható vissza."
+
+msgid "Tanınmayan USB cihazları engellenecek."
+msgstr "Az ismeretlen USB-eszközök le lesznek tiltva."
+
+msgid "Yeni USB cihazları için yalnız uyarılacak."
+msgstr "Az új USB-eszközökről csak figyelmeztetés jön."
+
+msgid "Geçici dizinlerden ve tehlikeli betiklerin çalıştırılması engellenecek."
+msgstr "Az ideiglenes mappákból és a veszélyes parancsfájlok futtatása tiltva lesz."
+
+msgid "Çalıştırmalar için yalnız uyarılacak."
+msgstr "A futtatásokról csak figyelmeztetés jön."
+
+msgid "Önemli olaylar yerel YZ ile açıklanacak."
+msgstr "A fontos eseményeket a helyi MI magyarázza el."
+
+msgid "YZ kapatılacak; yalnız kural motoru çalışacak."
+msgstr "Az MI kikapcsol; csak a szabálymotor dolgozik."
+
+msgid "Olaylar (süreç, dosya ve cihaz adları dahil) bu makinenin kayıtlı olduğu Uzak Yönetim sunucusuna gönderilecek ve orada saklanacak."
+msgstr "Az események (a folyamat-, fájl- és eszköznevekkel együtt) arra a Távoli kezelés kiszolgálóra mennek, ahová ez a gép regisztrálva van, és ott tárolódnak."
+
+msgid "Kargu bağımsız çalışacak; olaylar artık sunucuya gönderilmeyecek."
+msgstr "A Kargu önállóan dolgozik; az események már nem mennek a kiszolgálóra."
+
+msgid "Sunucu yöneticisi bu makinede süreci sonlandırabilecek, cihaz engelleyebilecek ve karantinaya alabilecek."
+msgstr "A kiszolgáló rendszergazdája ezen a gépen folyamatokat állíthat le, eszközöket tilthat le és karanténba helyezhet."
+
+msgid "Sunucu yalnız izleyebilecek; eylem isteyemeyecek."
+msgstr "A kiszolgáló csak figyelhet, műveletet nem kérhet."
+
+msgid "Ayar değişecek."
+msgstr "A beállítás megváltozik."
+
+msgid "Ayar değiştirilsin mi?"
+msgstr "Módosítja a beállítást?"
+
+msgid "{}\n\nKargu birkaç saniyeliğine yeniden başlar."
+msgstr "{}\n\nA Kargu néhány másodpercre újraindul."
+
+msgid "Önerilen sertlik uygulansın mı?"
+msgstr "Alkalmazza az ajánlott megerősítést?"
+
+msgid "Çekirdek güvenlik ayarları (sysctl) şimdi değişir ve /etc/sysctl.d/99-kargu.conf ile kalıcı olur. Chromium/Firefox kum havuzunu bozan ayarlar profilde yoktur."
+msgstr "A rendszermag biztonsági (sysctl) beállításai most megváltoznak, és az /etc/sysctl.d/99-kargu.conf révén tartósak lesznek. A Chromium/Firefox homokozóját elrontó beállítás nincs a profilban."
+
+msgid "Kılavuz açılamadı ({}): {}"
+msgstr "Az útmutató nem nyitható meg ({}): {}"
+
+msgid "KRİTİK"
+msgstr "KRITIKUS"
+
+msgid "YÜKSEK"
+msgstr "MAGAS"
+
+msgid "DÜŞÜK"
+msgstr "ALACSONY"
+
+msgid "BİLGİ"
+msgstr "INFORMÁCIÓ"
+
+msgid "Koruma Kalkanı"
+msgstr "Védőpajzs"
+
+msgid "Tehditler, ağ, cihazlar ve yapay zekâ açıklamaları"
+msgstr "Fenyegetések, hálózat, eszközök és MI-magyarázatok"
+
+msgid "7z bulunamadı — `sudo apt install p7zip-full` komutuyla kurabilirsiniz"
+msgstr "A 7z nem található — telepítheti ezzel: `sudo apt install p7zip-full`"
+
+msgid "KARATECİ"
+msgstr "KARATÉS"
+
+msgid "TEKVANDOCU"
+msgstr "TAEKWONDÓS"
+
+msgid "MAVİ KARATECİ"
+msgstr "KÉK KARATÉS"
+
+msgid "MAVİ TEKVANDOCU"
+msgstr "KÉK TAEKWONDÓS"
+
+msgid "KARAKTERİNİ SEÇ"
+msgstr "VÁLASSZ KARAKTERT"
+
+msgid "GERİ"
+msgstr "VISSZA"
+
+msgid "RAKİPTE"
+msgstr "FOGLALT"
+
+msgid "saniye"
+msgstr "másodperc"
+
+msgid "kilitli"
+msgstr "zárolva"
+
+msgid "{}'{}"
+msgstr "{0}"
+
+msgid "{} br²"
+msgstr "{} e²"
+
+msgid "{},5 br²"
+msgstr "{},5 e²"
+
+msgid "{} {} sn"
+msgstr "{} {} mp"
+
+msgid "uyar"
+msgstr "figyelmeztet"
+
+msgid "engelle"
+msgstr "letilt"

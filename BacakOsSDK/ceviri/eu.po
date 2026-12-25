@@ -1,0 +1,7005 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: eu\n"
+
+msgid "Oturum Yöneticisi"
+msgstr "Saio-kudeatzailea"
+
+msgid "Kullanıcı"
+msgstr "Erabiltzailea"
+
+msgid "Parola"
+msgstr "Pasahitza"
+
+msgid "Oturum"
+msgstr "Saioa"
+
+msgid "Giriş yap"
+msgstr "Hasi saioa"
+
+msgid "kullanıcı adı"
+msgstr "erabiltzaile-izena"
+
+msgid "Gönder"
+msgstr "Bidali"
+
+msgid "İptal"
+msgstr "Utzi"
+
+msgid "Kapat"
+msgstr "Itxi"
+
+msgid "Yeniden başlat"
+msgstr "Berrabiarazi"
+
+msgid "Uyku"
+msgstr "Eseki"
+
+msgid "Hazırda beklet"
+msgstr "Hibernatu"
+
+msgid "Görüntü yöneticisine bağlanılıyor…"
+msgstr "Pantaila-kudeatzailera konektatzen…"
+
+msgid "Oturum başlatılıyor…"
+msgstr "Saioa abiarazten…"
+
+msgid "Kimlik doğrulanıyor…"
+msgstr "Autentifikatzen…"
+
+msgid "Ekran klavyesi açık"
+msgstr "Pantailako teklatua aktibo"
+
+msgid "Boşluk"
+msgstr "Zuriunea"
+
+msgid "Sil"
+msgstr "Ezabatu"
+
+msgid "Bir kullanıcı seçin."
+msgstr "Hautatu erabiltzaile bat."
+
+msgid "Kimlik doğrulama başarısız."
+msgstr "Ezin izan da saioa hasi."
+
+msgid "Parolanızın süresi dolmuş."
+msgstr "Zure pasahitza iraungi da."
+
+msgid "Parola değiştirilemedi; yeniden giriş yapıp tekrar deneyin."
+msgstr "Ezin izan da pasahitza aldatu; hasi saioa berriro eta saiatu beste behin."
+
+msgid "Bu hesap şu anda kullanılamıyor."
+msgstr "Kontu hau ezin da orain erabili."
+
+msgid "Öğrenci Modu"
+msgstr "Ikasle modua"
+
+msgid "PIN ile Giriş"
+msgstr "Sartu PIN bidez"
+
+msgid "QR ile Giriş"
+msgstr "Sartu QR bidez"
+
+msgid "ya da parolayla:"
+msgstr "edo pasahitzarekin:"
+
+msgid "Öğretmen"
+msgstr "Irakaslea"
+
+msgid "Öğrenci"
+msgstr "Ikaslea"
+
+msgid "‹ Geri"
+msgstr "‹ Atzera"
+
+msgid "Parolayla giriş (PIN belirlemek için)"
+msgstr "Sartu pasahitzarekin (PINa ezartzeko)"
+
+msgid "Bu hesap Bacak Onay'a kayıtlı değil. PIN ile girin ya da oturumda Denetim Merkezi → Bacak Onay ile telefonu kaydedin."
+msgstr "Kontu hau ez dago Bacak Onay-n erregistratuta. Sartu PINarekin edo erregistratu telefonoa saioan: Kontrol-zentroa → Bacak Onay."
+
+msgid "Giriş PIN'inizi girin"
+msgstr "Idatzi sartzeko PINa"
+
+msgid "Telefondaki Bacak Onay'da \"QR ile giriş\" ile okutun ya da kodu girin"
+msgstr "Eskaneatu telefonoko Bacak Onay-ko \"Sartu QR bidez\" aukerarekin, edo idatzi kodea"
+
+msgid "QR'ın süresi doldu — yenilemek için dokunun"
+msgstr "QRa iraungi da — ukitu berritzeko"
+
+msgid "Şu anki parolanız (yöneticinin verdiği ilk parola)"
+msgstr "Uneko pasahitza (administratzaileak emandako lehena)"
+
+msgid "Yeni parola"
+msgstr "Pasahitz berria"
+
+msgid "Yeni parolayı tekrar girin"
+msgstr "Idatzi berriro pasahitz berria"
+
+msgid "İlk girişiniz: yöneticinin verdiği parolayı kendi parolanızla değiştirin."
+msgstr "Lehen sarrera: aldatu administratzailearen pasahitza zurearekin."
+
+msgid "Parolanızın süresi doldu; yeni bir parola belirleyin."
+msgstr "Zure pasahitza iraungi da; ezarri berri bat."
+
+msgid "Parolalar eşleşmiyor."
+msgstr "Pasahitzak ez datoz bat."
+
+msgid "Yeni parola eskisiyle aynı olamaz."
+msgstr "Pasahitz berria ezin da zaharraren berdina izan."
+
+msgid "Parola girilmedi."
+msgstr "Ez da pasahitzik idatzi."
+
+msgid "Bu uzunlukta parola kabul edilmiyor."
+msgstr "Ez da luzera horretako pasahitzik onartzen."
+
+msgid "Bu parola daha önce kullanılmış; başka bir parola seçin."
+msgstr "Pasahitz hori lehen erabili da; aukeratu beste bat."
+
+msgid "Parola değiştirilemedi."
+msgstr "Ezin izan da pasahitza aldatu."
+
+msgid "Çok fazla yanlış deneme. {} sn bekleyin."
+msgstr "Saiakera oker gehiegi. Itxaron {} s."
+
+msgid "Bu hesap için giriş PIN'i yok. Parolayla girip Masaüstü Ayarları → \"Giriş PIN'i Belirle\" ile belirleyin."
+msgstr "Kontu honek ez du sartzeko PINik. Sartu pasahitzarekin eta ezarri hemen: Mahaigainaren ezarpenak → \"Ezarri sartzeko PINa\"."
+
+msgid "PIN en az {} haneli olmalı. Parolayla girip Masaüstü Ayarları → \"Giriş PIN'ini Değiştir\" ile yenileyin."
+msgstr "PINak gutxienez {} digitu izan behar ditu. Sartu pasahitzarekin eta berritu hemen: Mahaigainaren ezarpenak → \"Aldatu sartzeko PINa\"."
+
+msgid "Yanlış PIN. {} sn bekleyin."
+msgstr "PIN okerra. Itxaron {} s."
+
+msgid "Yanlış PIN."
+msgstr "PIN okerra."
+
+msgid "{} Kurulum"
+msgstr "{} instalatzea"
+
+msgid "sürüm 0.1.0"
+msgstr "0.1.0 bertsioa"
+
+msgid "‹  Geri"
+msgstr "‹  Atzera"
+
+msgid "İleri  ›"
+msgstr "Hurrengoa  ›"
+
+msgid "Dil ve Klavye"
+msgstr "Hizkuntza eta teklatua"
+
+msgid "Kurulum ve kurulacak sistem bu ayarları kullanacak. Klavye düzeni dile göre önerilir; isterseniz değiştirin."
+msgstr "Instalatzaileak eta instalatutako sistemak ezarpen hauek erabiliko dituzte. Teklatuaren diseinua hizkuntzaren arabera proposatzen da; nahi baduzu, aldatu."
+
+msgid "Sistem dili"
+msgstr "Sistemaren hizkuntza"
+
+msgid "Klavye düzeni"
+msgstr "Teklatuaren diseinua"
+
+msgid "Saat Dilimi"
+msgstr "Ordu-zona"
+
+msgid "Sistem saati bu dilime göre ayarlanacak. Listeyi parmağınızla kaydırın ya da arayın."
+msgstr "Sistemaren erlojuak zona hau jarraituko du. Mugitu zerrenda hatzarekin edo bilatu."
+
+msgid "Ara — örn. Istanbul"
+msgstr "Bilatu — adib. Istanbul"
+
+msgid "Temizle"
+msgstr "Garbitu"
+
+msgid "Seçili: {}"
+msgstr "Hautatua: {}"
+
+msgid "Boyut"
+msgstr "Tamaina"
+
+msgid "Ekle"
+msgstr "Gehitu"
+
+msgid "Disk Bölümleme"
+msgstr "Diskoa zatitzea"
+
+msgid "Var olan bölümlere görev atayın. Yalnızca biçimlendirmeyi açtığınız bölümler silinir."
+msgstr "Eman eginkizuna dauden partizioei. Formateatzeko markatutakoak bakarrik ezabatuko dira."
+
+msgid "Otomatik kurulum seçili diski tamamen siler ve GPT + ESP + ext4 kök düzeni oluşturur."
+msgstr "Instalazio automatikoak hautatutako disko osoa ezabatzen du eta GPT + ESP + ext4 erroa sortzen du."
+
+msgid "{} — kurulum ortamı, kullanılamaz"
+msgstr "{} — instalazio-euskarria, ezin da erabili"
+
+msgid " — çıkarılabilir"
+msgstr " — aldagarria"
+
+msgid "Seçili diskte bölüm yok. Bir disk seçin."
+msgstr "Hautatutako diskoak ez du partiziorik. Hautatu disko bat."
+
+msgid "Biçimlendir"
+msgstr "Formateatu"
+
+msgid "Boş alanlar — yeni bölüm oluşturun"
+msgstr "Leku librea — sortu partizio berriak"
+
+msgid "Planlanan yeni bölümler"
+msgstr "Aurreikusitako partizio berriak"
+
+msgid "Kaldır"
+msgstr "Kendu"
+
+msgid "Elle bölümleme (ileri düzey)"
+msgstr "Eskuzko partizioak (aurreratua)"
+
+msgid "Kullanıcı ve Sistem"
+msgstr "Erabiltzailea eta sistema"
+
+msgid "Yönetici yetkisi (sudo) bu kullanıcıya verilecek. Alana dokununca ekran klavyesi açılır."
+msgstr "Erabiltzaile honek administratzaile-baimenak (sudo) izango ditu. Eremu bat ukitzean pantailako teklatua irekiko da."
+
+msgid "Kullanıcı adı"
+msgstr "Erabiltzaile-izena"
+
+msgid "Bilgisayar adı"
+msgstr "Ordenagailuaren izena"
+
+msgid "Çok zayıf"
+msgstr "Oso ahula"
+
+msgid "Zayıf"
+msgstr "Ahula"
+
+msgid "İyi"
+msgstr "Ona"
+
+msgid "Güçlü"
+msgstr "Sendoa"
+
+msgid "Parola (tekrar)"
+msgstr "Pasahitza (berriro)"
+
+msgid "Parolalar eşleşiyor"
+msgstr "Pasahitzak bat datoz"
+
+msgid "Parolalar eşleşmiyor"
+msgstr "Pasahitzak ez datoz bat"
+
+msgid "Giriş PIN'i (6–8 rakam)"
+msgstr "Sartzeko PINa (6–8 digitu)"
+
+msgid "Giriş ekranında Öğretmen → PIN ile Giriş"
+msgstr "Sarrera-pantailan: Irakaslea → Sartu PIN bidez"
+
+msgid "PIN (tekrar)"
+msgstr "PINa (berriro)"
+
+msgid "PIN'ler eşleşiyor"
+msgstr "PINak bat datoz"
+
+msgid "PIN'ler eşleşmiyor"
+msgstr "PINak ez datoz bat"
+
+msgid "root parolası kullanıcı parolasıyla aynı olsun"
+msgstr "root pasahitza erabiltzailearenaren berdina izan dadila"
+
+msgid "Kurulum Tamamlandı"
+msgstr "Instalazioa amaitu da"
+
+msgid "Kurulum Başarısız"
+msgstr "Instalazioak huts egin du"
+
+msgid "Kuruluyor…"
+msgstr "Instalatzen…"
+
+msgid "Özet"
+msgstr "Laburpena"
+
+msgid "Kurulum ortamını çıkarıp yeniden başlatabilirsiniz."
+msgstr "Instalazio-euskarria kendu eta berrabiaraz dezakezu."
+
+msgid "Başlamadan önce seçimlerinizi gözden geçirin. Bu işlem geri alınamaz."
+msgstr "Hasi aurretik berrikusi aukerak. Ekintza hau ezin da desegin."
+
+msgid "İlk açılışta bir adım kaldı (Secure Boot)"
+msgstr "Urrats bat falta da lehen abioan (Secure Boot)"
+
+msgid "Dokunmatik sürücünün yüklenebilmesi için bu makinenin anahtarı onaylanmalı. Klavye gerekir.\n1. Yeniden başlatınca gelen mavi ekranda 10 saniye içinde bir tuşa basın.\n2. \"Enroll MOK\" → \"Continue\" → \"Yes\" seçin, yandaki kodu yazın, sonra \"Reboot\".\nEkran geçilirse kayıt sonradan istenebilir: sudo mokutil --import /var/lib/dkms/mok.pub"
+msgstr "Ukipen-kontrolatzailea kargatzeko makina honen gakoa onartu behar da. Teklatu bat behar da.\n1. Berrabiarazi ondoren, sakatu tekla bat 10 segundoko epean pantaila urdinean.\n2. Hautatu \"Enroll MOK\" → \"Continue\" → \"Yes\", idatzi alboko kodea eta gero \"Reboot\".\nPantaila galtzen baduzu, geroago eska dezakezu: sudo mokutil --import /var/lib/dkms/mok.pub"
+
+msgid "Kod"
+msgstr "Kodea"
+
+msgid "Kurulum yarıda kesilirse disk kullanılamaz durumda kalır."
+msgstr "Instalazioa eteten bada, diskoa erabilezin geratuko da."
+
+msgid "Yeniden Dene"
+msgstr "Saiatu berriro"
+
+msgid "Kurulumu Başlat"
+msgstr "Hasi instalazioa"
+
+msgid "Devam et"
+msgstr "Jarraitu"
+
+msgid "Evet, iptal et"
+msgstr "Bai, utzi"
+
+msgid "Yeniden Başlat"
+msgstr "Berrabiarazi"
+
+msgid "Gizle"
+msgstr "Ezkutatu"
+
+msgid "Göster"
+msgstr "Erakutsi"
+
+msgid "Bölümleme"
+msgstr "Partizioak"
+
+msgid "Kurulum"
+msgstr "Instalazioa"
+
+msgid "Dil: {}"
+msgstr "Hizkuntza: {}"
+
+msgid "Klavye: {}"
+msgstr "Teklatua: {}"
+
+msgid "Saat dilimi: {}"
+msgstr "Ordu-zona: {}"
+
+msgid "Bilgisayar adı: {}"
+msgstr "Ordenagailuaren izena: {}"
+
+msgid "Kullanıcı: {}"
+msgstr "Erabiltzailea: {}"
+
+msgid "Önyükleme: {}"
+msgstr "Abioa: {}"
+
+msgid "BIOS (eski)"
+msgstr "BIOS (zaharra)"
+
+msgid "⚠ Yukarıda biçimlendirilecek olarak işaretlenen bölümlerdeki TÜM veriler silinecek."
+msgstr "⚠ Goian formateatzeko markatutako partizioetako datu GUZTIAK ezabatuko dira."
+
+msgid "İptal ediliyor…"
+msgstr "Bertan behera uzten…"
+
+msgid "Kurulum başarısız: {}"
+msgstr "Instalazioak huts egin du: {}"
+
+msgid "Boş alan — {}"
+msgstr "Leku librea — {}"
+
+msgid "{} — {} (boş alanda #{})"
+msgstr "{} — {} ({}. leku librean)"
+
+msgid "Hedef disk: {}"
+msgstr "Helburuko diskoa: {}"
+
+msgid "Düzen: otomatik (disk tamamen silinecek)"
+msgstr "Diseinua: automatikoa (disko osoa ezabatuko da)"
+
+msgid "kalan alan"
+msgstr "gainerako lekua"
+
+msgid "Düzen: elle (yalnızca seçilen bölümler değişecek)"
+msgstr "Diseinua: eskuzkoa (hautatutako partizioak bakarrik aldatuko dira)"
+
+msgid "biçimlendirilecek → {}"
+msgstr "formateatuko da → {}"
+
+msgid "korunacak"
+msgstr "gordeko da"
+
+msgid "silinecek"
+msgstr "ezabatuko da"
+
+msgid "yeni bölüm → {}"
+msgstr "partizio berria → {}"
+
+msgid "Kullanma"
+msgstr "Ez erabili"
+
+msgid "Kök dizin (/)"
+msgstr "Erroa (/)"
+
+msgid "Takas"
+msgstr "Trukatze-eremua"
+
+msgid "kurulum kullanıcı tarafından iptal edildi"
+msgstr "erabiltzaileak instalazioa bertan behera utzi du"
+
+msgid "`{}` başlatılamadı"
+msgstr "ezin izan da `{}` abiarazi"
+
+msgid "alt sürecin çıktısı okunamadı"
+msgstr "ezin izan da prozesu umearen irteera irakurri"
+
+msgid "alt süreç beklenemedi"
+msgstr "ezin izan zaio prozesu umeari itxaron"
+
+msgid "stderr thread paniği"
+msgstr "stderr hariak huts egin du"
+
+msgid "`{}` başarısız oldu ({}):\n{}"
+msgstr "`{}`(e)k huts egin du ({}):\n{}"
+
+msgid "`{}` başarısız oldu ({}): {}"
+msgstr "`{}`(e)k huts egin du ({}): {}"
+
+msgid "çıktı geçerli UTF-8 değil"
+msgstr "irteera ez da baliozko UTF-8"
+
+msgid "`{}` girdisine yazılamadı"
+msgstr "ezin izan da `{}`(r)en sarreran idatzi"
+
+msgid "biçimlendirilmemiş"
+msgstr "formateatu gabe"
+
+msgid "lsblk çalıştırılamadı — util-linux kurulu mu?"
+msgstr "ezin izan da lsblk exekutatu — instalatuta al dago util-linux?"
+
+msgid "lsblk çıktısı ayrıştırılamadı"
+msgstr "ezin izan da lsblk-ren irteera interpretatu"
+
+msgid "Bilinmeyen aygıt"
+msgstr "Gailu ezezaguna"
+
+msgid "sfdisk çıktısı ayrıştırılamadı"
+msgstr "ezin izan da sfdisk-en irteera interpretatu"
+
+msgid "Disk bölümleniyor…"
+msgstr "Diskoa zatitzen…"
+
+msgid "Dosya sistemleri oluşturuluyor…"
+msgstr "Fitxategi-sistemak sortzen…"
+
+msgid "Hedef bağlanıyor…"
+msgstr "Helburua muntatzen…"
+
+msgid "Taban sistem kuruluyor…"
+msgstr "Oinarrizko sistema instalatzen…"
+
+msgid "Sistem yapılandırılıyor…"
+msgstr "Sistema konfiguratzen…"
+
+msgid "Çekirdek modülleri imzalanıyor…"
+msgstr "Nukleoaren moduluak sinatzen…"
+
+msgid "Kullanıcı oluşturuluyor…"
+msgstr "Erabiltzailea sortzen…"
+
+msgid "Önyükleyici kuruluyor…"
+msgstr "Abiarazlea instalatzen…"
+
+msgid "Temizleniyor…"
+msgstr "Garbitzen…"
+
+msgid "aşama başarısız: {}"
+msgstr "urratsak huts egin du: {}"
+
+msgid "{} altında squashfs bulunamadı — canlı ortamdan mı çalıştırılıyor?"
+msgstr "ez da squashfs aurkitu hemen: {} — zuzeneko sistematik exekutatzen ari al da?"
+
+msgid "Arch tabanlı sistem: modül imzalama yok (Secure Boot kapalı olmalı)."
+msgstr "Arch oinarriko sistema: modulurik ez da sinatzen (Secure Boot itzalita egon behar da)."
+
+msgid "dkms yok: imzalanacak modül yok."
+msgstr "ez dago dkms-rik: ez dago sinatzeko modulurik."
+
+msgid "kalıptan gelen {} silindi"
+msgstr "{} iruditik ezabatu da"
+
+msgid "dkms status okunamadı"
+msgstr "ezin izan da dkms-ren egoera irakurri"
+
+msgid "Kurulu DKMS modülü yok."
+msgstr "Ez dago DKMS modulurik instalatuta."
+
+msgid "dkms yeni imzalama anahtarı üretmedi ({} yok)"
+msgstr "dkms-k ez du sinatzeko gako berririk sortu ({} falta da)"
+
+msgid "Modüller bu makineye özel anahtarla imzalandı."
+msgstr "Moduluak makina honen berariazko gakoarekin sinatu dira."
+
+msgid "Secure Boot: anahtar MOK kaydı için sıraya alındı."
+msgstr "Secure Boot: gakoa MOK erregistroaren zain dago."
+
+msgid "UYARI: MOK kaydı istenemedi ({}). Kurulumdan sonra: sudo mokutil --import {}"
+msgstr "ABISUA: ezin izan da MOK erregistroa eskatu ({}). Instalatu ondoren: sudo mokutil --import {}"
+
+msgid "Elle bölümleme: bölüm tablosu korunuyor."
+msgstr "Eskuzko partizioak: partizio-taula gordeko da."
+
+msgid "{}: {} hazır"
+msgstr "{}: {} prest"
+
+msgid "kök bölüm planda yok"
+msgstr "planean ez dago erro-partiziorik"
+
+msgid "Canlı ortam ayarları temizlendi."
+msgstr "Zuzeneko sistemaren ezarpenak garbitu dira."
+
+msgid "canlı ortam kullanıcısı siliniyor: {}"
+msgstr "zuzeneko erabiltzailea ezabatzen: {}"
+
+msgid "pacman anahtarlığı oluşturuluyor…"
+msgstr "pacman-en gako-sorta sortzen…"
+
+msgid "{} okunamadı"
+msgstr "ezin izan da irakurri: {}"
+
+msgid "{} yazılamadı"
+msgstr "ezin izan da idatzi: {}"
+
+msgid "kalıpta çekirdek yok ({}/*/vmlinuz)"
+msgstr "irudian ez dago nukleorik ({}/*/vmlinuz)"
+
+msgid "/etc/passwd okunamadı"
+msgstr "ezin izan da /etc/passwd irakurri"
+
+msgid "{} /etc/passwd içinde yok"
+msgstr "{} ez dago /etc/passwd fitxategian"
+
+msgid "{} oluşturulamadı"
+msgstr "ezin izan da sortu: {}"
+
+msgid "{} için UUID okunamadı"
+msgstr "ezin izan da {}(r)en UUIDa irakurri"
+
+msgid "{} okunamadı — tzdata kurulu mu?"
+msgstr "ezin izan da {} irakurri — instalatuta al dago tzdata?"
+
+msgid "EFI Sistem Bölümü"
+msgstr "EFI sistemaren partizioa"
+
+msgid "BIOS önyükleme bölümü"
+msgstr "BIOS abio-partizioa"
+
+msgid "Takas alanı"
+msgstr "Trukatze-eremua"
+
+msgid "biçimlendirilmez"
+msgstr "formateatu gabe"
+
+msgid "{} kurulum için uygun değil (en az {} gerekli)"
+msgstr "{} ez da egokia instalatzeko (gutxienez {} behar dira)"
+
+msgid "BacakOS Kur"
+msgstr "BacakOS instalatzailea"
+
+msgid "Sistem Yükleyici"
+msgstr "Sistemaren instalatzailea"
+
+msgid "BacakOS'u sabit diske kurar"
+msgstr "BacakOS disko gogorrean instalatzen du"
+
+msgid "Vazgeç"
+msgstr "Utzi"
+
+msgid "Sürüm {}"
+msgstr "{} bertsioa"
+
+msgid "Telefonla iki adımlı giriş ayarı."
+msgstr "Bi urratseko sarrera telefonoarekin."
+
+msgid "Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri."
+msgstr "Software librea: GNU GPL 3.0 edo berriagoa."
+
+msgid "Hakkında"
+msgstr "Honi buruz"
+
+msgid "İki adımlı giriş: giriş ekranında paroladan sonra telefonunuzdaki Bacak Onay uygulamasının ürettiği 6 haneli kod da sorulur. Parolanız ele geçse bile telefonunuz olmadan oturum açılamaz."
+msgstr "Bi urratseko sarrera: pasahitzaren ondoren, sarrera-pantailak zure telefonoko Bacak Onay aplikazioaren 6 digituko kodea ere eskatzen du. Pasahitza lapurtu arren, inor ezin da sartu zure telefonorik gabe."
+
+msgid "Ayarı görmek ve değiştirmek için yönetici parolanızı girin:"
+msgstr "Ezarpena ikusi eta aldatzeko, idatzi administratzailearen pasahitza:"
+
+msgid "Devam"
+msgstr "Jarraitu"
+
+msgid "Telefonu eşle"
+msgstr "Lotu telefonoa"
+
+msgid "1. Telefonda Bacak Onay'ı açın, + → QR tara ile soldaki kodu okutun."
+msgstr "1. Ireki Bacak Onay telefonoan eta eskaneatu ezkerreko kodea: + → Eskaneatu QRa."
+
+msgid "2. Uygulamada beliren kodu yazın:"
+msgstr "2. Idatzi aplikazioan agertzen den kodea:"
+
+msgid "Onayla"
+msgstr "Berretsi"
+
+msgid "Denetleniyor…"
+msgstr "Egiaztatzen…"
+
+msgid "İki adımlı giriş AÇIK"
+msgstr "Bi urratseko sarrera AKTIBO"
+
+msgid "Girişte paroladan sonra telefondaki kod sorulur. Yeni bir telefona geçtiyseniz yeniden eşleyin; eski telefondaki kayıt geçersiz olur."
+msgstr "Pasahitzaren ondoren telefonoko kodea eskatzen da. Telefono berria baduzu, lotu berriro; zaharreko erregistroa baliogabetuko da."
+
+msgid "Yeni telefonla yeniden eşle"
+msgstr "Lotu telefono berria"
+
+msgid "İki adımlı girişi kapat"
+msgstr "Desaktibatu bi urratseko sarrera"
+
+msgid "İki adımlı giriş KAPALI"
+msgstr "Bi urratseko sarrera DESAKTIBATUTA"
+
+msgid "Açmak için telefona Bacak Onay uygulamasını kurun, uygulamada kasayı oluşturun (telefonda ekran kilidi olmalı) ve aşağıdaki düğmeye basın."
+msgstr "Aktibatzeko, instalatu Bacak Onay aplikazioa telefonoan, sortu bertan kutxa gotorra (telefonoak pantaila-blokeoa izan behar du) eta sakatu beheko botoia."
+
+msgid "Telefonu eşle ve aç"
+msgstr "Lotu telefonoa eta aktibatu"
+
+msgid "Başlatılamadı: {}"
+msgstr "Ezin izan da abiarazi: {}"
+
+msgid "QR hazırlanıyor…"
+msgstr "QRa prestatzen…"
+
+msgid "QR oluşturulamadı (zaman aşımı). Yeniden deneyin."
+msgstr "Ezin izan da QRa sortu (denbora agortu da). Saiatu berriro."
+
+msgid "Kod tutmadı ({}). Telefonun saati otomatik mi? Yeni kodu yazın."
+msgstr "Kodea ez dator bat ({}). Telefonoaren ordua automatikoa al da? Idatzi kode berria."
+
+msgid "✓ Etkin. Bir sonraki girişte paroladan sonra Bacak Onay kodu sorulacak."
+msgstr "✓ Aktibatuta. Hurrengo sarreran Bacak Onay-ren kodea eskatuko da pasahitzaren ondoren."
+
+msgid "Vazgeçildi; hiçbir şey değişmedi."
+msgstr "Bertan behera utzi da; ez da ezer aldatu."
+
+msgid "3 hatalı deneme; hiçbir şey değişmedi. Yeniden deneyebilirsiniz."
+msgstr "3 saiakera oker; ez da ezer aldatu. Berriro saia zaitezke."
+
+msgid "Bu hesapta iki adımlı giriş zaten açık."
+msgstr "Kontu honetan bi urratseko sarrera aktibo dago jada."
+
+msgid "QR oluşturulamadı."
+msgstr "Ezin izan da QRa sortu."
+
+msgid "Emin misiniz? Kapatmak için yeniden dokunun"
+msgstr "Ziur zaude? Ukitu berriro desaktibatzeko"
+
+msgid "İki adımlı giriş kapatıldı. Telefondaki kaydı da silebilirsiniz."
+msgstr "Bi urratseko sarrera desaktibatu da. Telefonoko erregistroa ere ezaba dezakezu."
+
+msgid "İşlem yapılamadı: {}"
+msgstr "Ezin izan da egin: {}"
+
+msgid "Parola yanlış ya da bu hesap yönetici (sudo) yetkisine sahip değil."
+msgstr "Pasahitza okerra da edo kontu honek ez du administratzaile-baimenik (sudo)."
+
+msgid "G/Ç hatası: {}"
+msgstr "S/I errorea: {}"
+
+msgid "güvensiz kayıt: {}"
+msgstr "erregistro ez-segurua: {}"
+
+msgid "bozuk kayıt: {}"
+msgstr "erregistro hondatua: {}"
+
+msgid "geçersiz kullanıcı adı"
+msgstr "erabiltzaile-izen baliogabea"
+
+msgid "{} izinleri {} (grup/diğerleri erişememeli)"
+msgstr "{}: baimenak {} (taldeak eta besteek ez dute sarbiderik izan behar)"
+
+msgid "{} dizin değil"
+msgstr "{} ez da direktorioa"
+
+msgid "{} sembolik bağlantı"
+msgstr "{} esteka sinbolikoa da"
+
+msgid "{} normal dosya değil"
+msgstr "{} ez da fitxategi arrunta"
+
+msgid "anahtar=değer bekleniyordu"
+msgstr "gakoa=balioa espero zen"
+
+msgid "secret base32 değil"
+msgstr "secret ez da base32"
+
+msgid "secret 80 bitten kısa"
+msgstr "secret 80 bit baino laburragoa da"
+
+msgid "digits 6/8, period 15–300 olmalı"
+msgstr "digits 6/8 izan behar da, period 15–300"
+
+msgid "kullanıcı belirtin (ör. `sudo bacakonay kur ayse`)"
+msgstr "adierazi erabiltzailea (adib. `sudo bacakonay kur ayse`)"
+
+msgid "geçersiz kullanıcı adı: {}"
+msgstr "erabiltzaile-izen baliogabea: {}"
+
+msgid "sistemde böyle bir kullanıcı yok: {}"
+msgstr "ez dago horrelako erabiltzailerik sisteman: {}"
+
+msgid "geçersiz hane sayısı: {}"
+msgstr "digitu kopuru baliogabea: {}"
+
+msgid "hane sayısı 6 ya da 8 olmalı"
+msgstr "digitu kopurua 6 edo 8 izan behar da"
+
+msgid "{} zaten kayıtlı. Yeni anahtar eski telefon kaydını geçersiz kılar; emin iseniz `--zorla` ekleyin."
+msgstr "{} erregistratuta dago jada. Gako berriak telefono zaharreko erregistroa baliogabetzen du; ziur bazaude, gehitu `--zorla`."
+
+msgid "kod onayı için etkileşimli terminal gerekli"
+msgstr "kodea berresteko terminal interaktiboa behar da"
+
+msgid "iptal edildi; hiçbir şey değiştirilmedi"
+msgstr "bertan behera utzi da; ez da ezer aldatu"
+
+msgid "3 hatalı deneme; hiçbir şey değiştirilmedi"
+msgstr "3 saiakera oker; ez da ezer aldatu"
+
+msgid "arayüz kipi yalnız `sudo` ile çalışır"
+msgstr "interfaze modua `sudo`rekin bakarrik dabil"
+
+msgid "{} kayıtlı değil"
+msgstr "{} ez dago erregistratuta"
+
+msgid "kod geçersiz (saat kayması ya da yanlış kayıt?)"
+msgstr "kode baliogabea (erlojua desdoituta edo erregistro okerra?)"
+
+msgid "İki adımlı giriş"
+msgstr "Bi urratseko sarrera"
+
+msgid "Giriş ekranında telefondaki kodu da soran iki adımlı doğrulamayı açın veya kapatın"
+msgstr "Aktibatu edo desaktibatu bi urratseko egiaztapena, sartzean telefonoko kodea ere eskatzen duena"
+
+msgid "Dokunmatik tahtalar için, sayfanın üzerine yazılıp çizilebilen web tarayıcısı."
+msgstr "Ukipen-arbeletarako web nabigatzailea, orriaren gainean idatzi eta marrazteko aukerarekin."
+
+msgid "Hazırlanıyor…"
+msgstr "Prestatzen…"
+
+msgid "Aç"
+msgstr "Ireki"
+
+msgid "Klasörü aç"
+msgstr "Ireki karpeta"
+
+msgid "İptal edildi"
+msgstr "Bertan behera utzita"
+
+msgid "İndirilemedi: {}"
+msgstr "Ezin izan da deskargatu: {}"
+
+msgid "İndirildi · {}"
+msgstr "Deskargatuta · {}"
+
+msgid "Bağlantıyı kopyala"
+msgstr "Kopiatu esteka"
+
+msgid "Yeni sekmede aç"
+msgstr "Ireki fitxa berrian"
+
+msgid "Kopyala"
+msgstr "Kopiatu"
+
+msgid "Yapıştır"
+msgstr "Itsatsi"
+
+msgid "Tümünü seç"
+msgstr "Hautatu dena"
+
+msgid "Bağlantı panoya kopyalandı"
+msgstr "Esteka arbelean kopiatu da"
+
+msgid "Panoya kopyalandı"
+msgstr "Arbelean kopiatu da"
+
+msgid "Yeni sekme"
+msgstr "Fitxa berria"
+
+msgid "Geri"
+msgstr "Atzera"
+
+msgid "İleri"
+msgstr "Aurrera"
+
+msgid "Yenile"
+msgstr "Freskatu"
+
+msgid "Ana sayfa"
+msgstr "Hasierako orria"
+
+msgid "Adres yazın ya da arayın"
+msgstr "Idatzi helbidea edo bilatu"
+
+msgid "Çiz"
+msgstr "Marraztu"
+
+msgid "Sayfanın üzerine yaz ve çiz"
+msgstr "Idatzi eta marraztu orriaren gainean"
+
+msgid "Sayfanın adresini kopyala"
+msgstr "Kopiatu orriaren helbidea"
+
+msgid "Rüzgar hakkında"
+msgstr "Rüzgar-i buruz"
+
+msgid "Adres panoya kopyalandı"
+msgstr "Helbidea arbelean kopiatu da"
+
+msgid "Sekmeyi kapat"
+msgstr "Itxi fitxa"
+
+msgid "Kalem"
+msgstr "Luma"
+
+msgid "Fosforlu"
+msgstr "Nabarmentzailea"
+
+msgid "Silgi"
+msgstr "Borragoma"
+
+msgid "İnce"
+msgstr "Mehea"
+
+msgid "Orta"
+msgstr "Ertaina"
+
+msgid "Kalın"
+msgstr "Lodia"
+
+msgid "Geri al"
+msgstr "Desegin"
+
+msgid "Bitir"
+msgstr "Amaitu"
+
+msgid "Web Tarayıcısı"
+msgstr "Web nabigatzailea"
+
+msgid "Sekmeli, üzerine yazılıp çizilebilen web tarayıcısı"
+msgstr "Fitxadun web nabigatzailea, idatzi eta marrazteko aukerarekin"
+
+msgid "Bacak Belge Görüntüleyici"
+msgstr "Bacak dokumentu-ikustailea"
+
+msgid "Yükleniyor…"
+msgstr "Kargatzen…"
+
+msgid "Bu belge parolayla korunuyor."
+msgstr "Dokumentu hau pasahitzez babestuta dago."
+
+msgid "Belge parolası"
+msgstr "Dokumentuaren pasahitza"
+
+msgid "Dosya yöneticisini aç"
+msgstr "Ireki fitxategi-kudeatzailea"
+
+msgid "Genişliğe sığdır"
+msgstr "Doitu zabalerara"
+
+msgid "Sayfaya sığdır"
+msgstr "Doitu orrira"
+
+msgid "Notları sil"
+msgstr "Ezabatu oharrak"
+
+msgid "Açık"
+msgstr "Argia"
+
+msgid "Koyu"
+msgstr "Iluna"
+
+msgid "PDF, EPUB ve resim görüntüleyici."
+msgstr "PDF, EPUB eta irudien ikustailea."
+
+msgid "Açık belge yok. PDF, EPUB ya da resim dosyasını dosya yöneticisinde açın."
+msgstr "Ez dago dokumenturik irekita. Ireki PDF, EPUB edo irudi-fitxategi bat fitxategi-kudeatzailean."
+
+msgid "Bu dosya türü açılamıyor: {}"
+msgstr "Fitxategi mota hau ezin da ireki: {}"
+
+msgid "beklenmeyen renk biçimi"
+msgstr "ustekabeko kolore-formatua"
+
+msgid "dosya yolu UTF-8 değil"
+msgstr "fitxategiaren bidea ez da UTF-8"
+
+msgid "PDF açılamadı: dosya bozuk ya da PDF değil.\n\n({})"
+msgstr "Ezin izan da PDFa ireki: fitxategia hondatuta dago edo ez da PDFa.\n\n({})"
+
+msgid "Sayfa {} gösterilemedi: {}"
+msgstr "Ezin izan da {}. orria erakutsi: {}"
+
+msgid "PDF okunamadı: {}"
+msgstr "Ezin izan da PDFa irakurri: {}"
+
+msgid "Belgede gösterilecek sayfa yok."
+msgstr "Dokumentuak ez du erakusteko orririk."
+
+msgid "Parola yanlış."
+msgstr "Pasahitz okerra."
+
+msgid "Resim açılamadı: {}   {}/{}"
+msgstr "Ezin izan da irudia ireki: {}   {}/{}"
+
+msgid "EPUB açılamadı: dosya bozuk ya da EPUB değil.\n\n({})"
+msgstr "Ezin izan da EPUBa ireki: fitxategia hondatuta dago edo ez da EPUBa.\n\n({})"
+
+msgid "Kitapta okunacak bölüm yok."
+msgstr "Liburuak ez du irakurtzeko atalik."
+
+msgid "(Bu bölüm okunamadı.)"
+msgstr "(Ezin izan da atal hau irakurri.)"
+
+msgid "Bölüm {}/{}"
+msgstr "Atala: {}/{}"
+
+msgid "Genişlik"
+msgstr "Zabalera"
+
+msgid "Katalog yükleniyor…"
+msgstr "Katalogoa kargatzen…"
+
+msgid "Sırada"
+msgstr "Ilaran"
+
+msgid "Güncelle"
+msgstr "Eguneratu"
+
+msgid "Kurulu"
+msgstr "Instalatuta"
+
+msgid "Kur"
+msgstr "Instalatu"
+
+msgid "Güncelleme var"
+msgstr "Eguneraketa dago"
+
+msgid "Uygulama bilgileri henüz indirilmemiş. Paket listesini yenileyin; şimdilik paketler adlarıyla listeleniyor."
+msgstr "Aplikazioen informazioa ez da oraindik deskargatu. Freskatu pakete-zerrenda; oraingoz paketeak izenez zerrendatzen dira."
+
+msgid "Uygulama bilgileri (AppStream) bulunamadı. Şimdilik paketler adlarıyla listeleniyor."
+msgstr "Ez da aplikazioen informazioa (AppStream) aurkitu. Oraingoz paketeak izenez zerrendatzen dira."
+
+msgid "Bekleyin…"
+msgstr "Itxaron…"
+
+msgid "GÜNÜN UYGULAMASI"
+msgstr "EGUNEKO APLIKAZIOA"
+
+msgid "Gösterilecek uygulama yok."
+msgstr "Ez dago erakusteko aplikaziorik."
+
+msgid "{} uygulama"
+msgstr "{} aplikazio"
+
+msgid "Uygulama ya da paket ara"
+msgstr "Bilatu aplikazioa edo paketea"
+
+msgid "Tümü"
+msgstr "Guztiak"
+
+msgid "Tüm paketler"
+msgstr "Pakete guztiak"
+
+msgid "{} — sırada"
+msgstr "{} — ilaran"
+
+msgid "Güncellemeler"
+msgstr "Eguneraketak"
+
+msgid "Kuyruk"
+msgstr "Ilara"
+
+msgid "Geçmiş"
+msgstr "Historia"
+
+msgid "Güncellemeler aranıyor…"
+msgstr "Eguneraketak bilatzen…"
+
+msgid "Sisteminiz güncel"
+msgstr "Sistema eguneratuta dago"
+
+msgid "{} güncelleme hazır"
+msgstr "{} eguneraketa prest"
+
+msgid "Güncelleniyor…"
+msgstr "Eguneratzen…"
+
+msgid "Tümünü Güncelle"
+msgstr "Eguneratu guztiak"
+
+msgid "{} kurulu uygulama"
+msgstr "{} aplikazio instalatuta"
+
+msgid ".deb dosyası kur"
+msgstr "Instalatu .deb fitxategia"
+
+msgid "Kuyrukta iş yok."
+msgstr "Ilara hutsik dago."
+
+msgid "Henüz işlem yapılmadı."
+msgstr "Oraindik ez da ezer egin."
+
+msgid "Kaynak:"
+msgstr "Iturburua:"
+
+msgid "Kaynak"
+msgstr "Iturburua"
+
+msgid "Sürüm"
+msgstr "Bertsioa"
+
+msgid "Sırada bekliyor"
+msgstr "Ilaran zain"
+
+msgid "Kurulu paket"
+msgstr "Instalatutako paketea"
+
+msgid "Kurulum özeti"
+msgstr "Instalazioaren laburpena"
+
+msgid "Bağımlılıklar hesaplanıyor…"
+msgstr "Mendekotasunak kalkulatzen…"
+
+msgid "Ek paketleri gizle"
+msgstr "Ezkutatu pakete gehigarriak"
+
+msgid "Ek paketleri göster"
+msgstr "Erakutsi pakete gehigarriak"
+
+msgid "İzinler ve erişim"
+msgstr "Baimenak eta sarbidea"
+
+msgid "Paket: {}"
+msgstr "Paketea: {}"
+
+msgid "Lisans: {}"
+msgstr "Lizentzia: {}"
+
+msgid ".deb dosyası seç"
+msgstr "Hautatu .deb fitxategia"
+
+msgid "İndirilenler ve ev dizininde .deb dosyası bulunamadı.\nDosya yöneticisinden bir .deb dosyasını Küme ile de açabilirsiniz."
+msgstr "Ez da .deb fitxategirik aurkitu Deskargetan edo etxeko karpetan.\n.deb fitxategi bat Küme-rekin ere ireki dezakezu fitxategi-kudeatzailetik."
+
+msgid "Keşfet"
+msgstr "Arakatu"
+
+msgid "Kategoriler"
+msgstr "Kategoriak"
+
+msgid "Ara"
+msgstr "Bilatu"
+
+msgid "Kitaplık"
+msgstr "Liburutegia"
+
+msgid "Dokunmatik uygulama mağazası ve paket yöneticisi (APT, Flatpak, .deb)."
+msgstr "Ukipenezko aplikazio-denda eta pakete-kudeatzailea (APT, Flatpak, .deb)."
+
+msgid "apt-get çalıştırılamadı: {}"
+msgstr "Ezin izan da apt-get exekutatu: {}"
+
+msgid "Başka bir paket işlemi sürüyor (dpkg kilitli). Bitince yeniden deneyin."
+msgstr "Beste pakete-eragiketa bat abian da (dpkg blokeatuta). Saiatu amaitzen denean."
+
+msgid "Paket depoda bulunamadı. Paket listesini yenileyip yeniden deneyin."
+msgstr "Ez da paketea biltegian aurkitu. Freskatu pakete-zerrenda eta saiatu berriro."
+
+msgid "Bağımlılıklar karşılanamıyor.{}"
+msgstr "Ezin dira mendekotasunak bete.{}"
+
+msgid "Diskte yeterli boş yer yok."
+msgstr "Ez dago nahikoa leku librerik diskoan."
+
+msgid "Paketler indirilemedi: ağ bağlantısını denetleyin."
+msgstr "Ezin izan dira paketeak deskargatu: egiaztatu sare-konexioa."
+
+msgid "Önceki bir kurulum yarım kalmış. Önce onarım gerekiyor (dpkg --configure -a)."
+msgstr "Aurreko instalazio bat erdizka geratu da. Lehenik konpondu egin behar da (dpkg --configure -a)."
+
+msgid "Dosya geçerli bir .deb paketi değil."
+msgstr "Fitxategia ez da baliozko .deb paketea."
+
+msgid "Bu işlem temel sistem paketlerini kaldırırdı; engellendi."
+msgstr "Honek sistemaren oinarrizko paketeak kenduko lituzke; blokeatuta."
+
+msgid "Bilinmeyen hata"
+msgstr "Errore ezezaguna"
+
+msgid "Dikkat: "
+msgstr "Kontuz: "
+
+msgid "flatpak çalıştırılamadı: {}"
+msgstr "Ezin izan da flatpak exekutatu: {}"
+
+msgid "flatpak hata verdi"
+msgstr "flatpak-ek errorea eman du"
+
+msgid "uygulama meta verisi bulunamadı"
+msgstr "ez dira aplikazioaren metadatuak aurkitu"
+
+msgid "{}sistem hizmetiyle konuşur: {}"
+msgstr "{}sistemaren zerbitzu batekin komunikatzen da: {}"
+
+msgid " (salt okunur)"
+msgstr " (irakurtzeko soilik)"
+
+msgid "Ağ erişimi"
+msgstr "Sarerako sarbidea"
+
+msgid "Paylaşım: {}"
+msgstr "Partekatzea: {}"
+
+msgid "X11 ekranı (diğer pencereleri görebilir)"
+msgstr "X11 pantaila (beste leihoak ikus ditzake)"
+
+msgid "Ses (hoparlör ve mikrofon)"
+msgstr "Soinua (bozgorailua eta mikrofonoa)"
+
+msgid "Yazıcılar"
+msgstr "Inprimagailuak"
+
+msgid "SSH anahtarları"
+msgstr "SSH gakoak"
+
+msgid "GPG anahtarları"
+msgstr "GPG gakoak"
+
+msgid "Akıllı kart okuyucular"
+msgstr "Txartel adimendunen irakurgailuak"
+
+msgid "{}oturum veri yoluna (D-Bus) tam erişim; korumalı alanın dışına çıkabilir"
+msgstr "{}saioko busera (D-Bus) sarbide osoa; ingurune isolatutik irten daiteke"
+
+msgid "{}sistem veri yoluna (D-Bus) tam erişim"
+msgstr "{}sistemako busera (D-Bus) sarbide osoa"
+
+msgid "Tüm aygıtlar (kamera, USB…)"
+msgstr "Gailu guztiak (kamera, USB…)"
+
+msgid "Ekran kartı hızlandırması"
+msgstr "Azelerazio grafikoa"
+
+msgid "Sanallaştırma"
+msgstr "Birtualizazioa"
+
+msgid "Giriş aygıtları (klavye, fare…)"
+msgstr "Sarrerako gailuak (teklatua, sagua…)"
+
+msgid "USB aygıtları"
+msgstr "USB gailuak"
+
+msgid "Aygıt: {}"
+msgstr "Gailua: {}"
+
+msgid "{}geliştirici kipi: diğer süreçleri izleyebilir"
+msgstr "{}garatzaile modua: beste prozesuak beha ditzake"
+
+msgid "Özellik: {}"
+msgstr "Eginbidea: {}"
+
+msgid "Diğer izin: {}={}"
+msgstr "Beste baimen bat: {}={}"
+
+msgid "{} klasörü{}"
+msgstr "{} karpeta{}"
+
+msgid "Tüm dosyalar (salt okunur)"
+msgstr "Fitxategi guztiak (irakurtzeko soilik)"
+
+msgid "{}tüm dosyalara yazabilir; korumalı alanın dışına çıkabilir"
+msgstr "{}fitxategi guztietan idatz dezake; ingurune isolatutik irten daiteke"
+
+msgid "Ev dizinindeki tüm dosyalar (salt okunur)"
+msgstr "Etxeko karpetako fitxategi guztiak (irakurtzeko soilik)"
+
+msgid "{}ev dizinindeki tüm dosyalara yazabilir (başlangıç betikleri dahil)"
+msgstr "{}etxeko karpetako fitxategi guztietan idatz dezake (abioko scriptak barne)"
+
+msgid "Sistem programları (/usr){}"
+msgstr "Sistemako programak (/usr){}"
+
+msgid "Sistem ayarları (/etc){}"
+msgstr "Sistemaren ezarpenak (/etc){}"
+
+msgid "İndirilenler"
+msgstr "Deskargak"
+
+msgid "Belgeler"
+msgstr "Dokumentuak"
+
+msgid "Resimler"
+msgstr "Irudiak"
+
+msgid "Müzik"
+msgstr "Musika"
+
+msgid "Videolar"
+msgstr "Bideoak"
+
+msgid "Masaüstü"
+msgstr "Mahaigaina"
+
+msgid "Ortak"
+msgstr "Publikoa"
+
+msgid "Şablonlar"
+msgstr "Txantiloiak"
+
+msgid "Takılı diskler{}"
+msgstr "Konektatutako diskoak{}"
+
+msgid "Ekran ve ses yakalama (PipeWire)"
+msgstr "Pantaila- eta soinu-kaptura (PipeWire)"
+
+msgid "Dosyaları okuyabilir: {}"
+msgstr "Fitxategiak irakur ditzake: {}"
+
+msgid "{}dosyalara yazabilir: {}"
+msgstr "{}fitxategietan idatz dezake: {}"
+
+msgid "{}korumalı alanın dışında komut çalıştırabilir"
+msgstr "{}aginduak exekuta ditzake ingurune isolatutik kanpo"
+
+msgid "{}oturum hizmetiyle konuşur: {}"
+msgstr "{}saio-zerbitzu batekin komunikatzen da: {}"
+
+msgid "D-Bus hizmeti sunar: {}"
+msgstr "D-Bus zerbitzu bat eskaintzen du: {}"
+
+msgid "Başka bir uygulamayla konuşur: {}"
+msgstr "Beste aplikazio batekin komunikatzen da: {}"
+
+msgid "Oca"
+msgstr "urt"
+
+msgid "Şub"
+msgstr "ots"
+
+msgid "Mar"
+msgstr "mar"
+
+msgid "Nis"
+msgstr "api"
+
+msgid "May"
+msgstr "mai"
+
+msgid "Haz"
+msgstr "eka"
+
+msgid "Tem"
+msgstr "uzt"
+
+msgid "Ağu"
+msgstr "abu"
+
+msgid "Eyl"
+msgstr "ira"
+
+msgid "Eki"
+msgstr "urr"
+
+msgid "Kas"
+msgstr "aza"
+
+msgid "İnternet"
+msgstr "Internet"
+
+msgid "Medya"
+msgstr "Multimedia"
+
+msgid "Grafik"
+msgstr "Grafikoak"
+
+msgid "Geliştirme"
+msgstr "Garapena"
+
+msgid "Ofis"
+msgstr "Bulegoa"
+
+msgid "Eğitim"
+msgstr "Hezkuntza"
+
+msgid "Oyun"
+msgstr "Jokoak"
+
+msgid "Sistem"
+msgstr "Sistema"
+
+msgid "Kaldırma"
+msgstr "Kentzea"
+
+msgid "Güncelleme"
+msgstr "Eguneratzea"
+
+msgid "Liste yenileme"
+msgstr "Zerrenda freskatzea"
+
+msgid "Yetkili yardımcı başlatılamadı: {}"
+msgstr "Ezin izan da pribilegiodun laguntzailea abiarazi: {}"
+
+msgid "Yetkilendirme yapılamadı: Polkit kimlik doğrulama aracı çalışmıyor."
+msgstr "Ezin da baimendu: Polkit autentifikazio-agentea ez dago martxan."
+
+msgid "Yetki verilmedi: parola sorusu iptal edildi."
+msgstr "Baimenik ez: pasahitz-eskaera bertan behera utzi da."
+
+msgid "Yetki verilmedi: parola sorusu iptal edildi ya da parola doğrulanamadı."
+msgstr "Baimenik ez: pasahitz-eskaera bertan behera utzi da edo pasahitza ezin izan da egiaztatu."
+
+msgid "Yetki verilmedi."
+msgstr "Baimenik ez."
+
+msgid "Yetkili yardımcı başlatılamadı."
+msgstr "Ezin izan da pribilegiodun laguntzailea abiarazi."
+
+msgid "Yetki bekleniyor"
+msgstr "Baimenaren zain"
+
+msgid "Yetkili yardımcıya ulaşılamadı."
+msgstr "Ezin da pribilegiodun laguntzailearekin konektatu."
+
+msgid "Yetkili yardımcı beklenmedik biçimde kapandı."
+msgstr "Pribilegiodun laguntzailea ustekabean itxi da."
+
+msgid "flatpak başarısız oldu"
+msgstr "flatpak-ek huts egin du"
+
+msgid "Başka bir paket işlemi bitmeyi bekliyor ({}, {})"
+msgstr "Beste pakete-eragiketa bat amaitzeko zain ({}, {})"
+
+msgid "Editörün Seçimi"
+msgstr "Editorearen aukera"
+
+msgid "Ekibimizin önerdikleri"
+msgstr "Gure taldeak gomendatua"
+
+msgid "Popüler Dokunmatik Araçlar"
+msgstr "Ukipen-tresna ezagunak"
+
+msgid "Parmak ve kalemle rahat kullanılanlar"
+msgstr "Atzamarrez eta arkatzez erosoak"
+
+msgid "Fen, matematik, dil ve daha fazlası"
+msgstr "Zientzia, matematika, hizkuntzak eta gehiago"
+
+msgid "Sistem ve Ağ"
+msgstr "Sistema eta sarea"
+
+msgid "Bakım, güvenlik ve bağlantı araçları"
+msgstr "Mantentze-, segurtasun- eta konexio-tresnak"
+
+msgid "Yaratıcılık"
+msgstr "Sormena"
+
+msgid "Çizim, fotoğraf, ses ve video"
+msgstr "Marrazketa, argazkia, soinua eta bideoa"
+
+msgid "Ofis ve Verimlilik"
+msgstr "Bulegoa eta produktibitatea"
+
+msgid "Oyunlar"
+msgstr "Jokoak"
+
+msgid "Flathub'dan"
+msgstr "Flathub-etik"
+
+msgid "Korumalı alanda çalışan Flatpak uygulamaları"
+msgstr "Ingurune isolatuan exekutatzen diren Flatpak aplikazioak"
+
+msgid "{} (yeni yapı)"
+msgstr "{} (konpilazio berria)"
+
+msgid "Son denetim: az önce"
+msgstr "Azken egiaztapena: oraintxe"
+
+msgid "{} sistem paketi"
+msgstr "{} sistema-pakete"
+
+msgid "{} iş sırada"
+msgstr "{} lan ilaran"
+
+msgid "Ad, açıklama ya da paket adıyla arayın; çiplerle daraltın."
+msgstr "Bilatu izenez, azalpenez edo pakete-izenez; mugatu etiketekin."
+
+msgid "Sonuç bulunamadı. \"Tüm paketler\" çipiyle uygulama olmayan paketleri de arayabilirsiniz."
+msgstr "Emaitzarik ez. \"Pakete guztiak\" etiketarekin aplikazio ez diren paketeak ere bila ditzakezu."
+
+msgid "İlk 300 sonuç"
+msgstr "Lehen 300 emaitzak"
+
+msgid "{} sonuç"
+msgstr "{} emaitza"
+
+msgid "İndirilecek: en çok {}"
+msgstr "Deskargatzeko: gehienez {}"
+
+msgid "Diskte kapladığı"
+msgstr "Hartutako lekua"
+
+msgid "Diskte kaplayacak"
+msgstr "Behar den lekua"
+
+msgid "Çalışma ortamı: {} {} (kurulu değilse o da indirilir)"
+msgstr "Exekuzio-ingurunea: {} {} (instalatuta ez badago, hori ere deskargatzen da)"
+
+msgid "İzinler okunamadı."
+msgstr "Ezin izan dira baimenak irakurri."
+
+msgid "Uygulamanın izinleri okunamadı ({}); izinleri görülmeden kurulum yapılmaz."
+msgstr "Ezin izan dira aplikazioaren baimenak irakurri ({}); ikusi gabe ez da instalatzen."
+
+msgid "Korumalı alanda (sandbox) çalışır, ancak bazı izinleri bu sınırı aşar:"
+msgstr "Ingurune isolatuan exekutatzen da, baina baimen batzuek muga hori gainditzen dute:"
+
+msgid "Korumalı alanda (sandbox) çalışır; erişimi aşağıdakilerle sınırlıdır:"
+msgstr "Ingurune isolatuan exekutatzen da; sarbidea honetara mugatuta dago:"
+
+msgid "Özel bir izin istemiyor"
+msgstr "Ez du baimen berezirik eskatzen"
+
+msgid "Bu uygulama korumalı alanın dışına çıkabilecek izinler istiyor (\"Dikkat\" ile işaretli). Yalnız güvendiğiniz uygulamaları kurun."
+msgstr "Aplikazio honek ingurune isolatutik ateratzeko baimenak eskatzen ditu (\"Kontuz\" ikurrarekin). Instalatu konfiantzazko aplikazioak soilik."
+
+msgid "Diskte kapladığı: {}"
+msgstr "Hartutako lekua: {}"
+
+msgid "Kaldırılırsa {} paket daha kaldırılır"
+msgstr "Kentzean beste {} pakete kentzen dira"
+
+msgid "Paket zaten kurulu ya da yapılacak bir şey yok."
+msgstr "Paketea dagoeneko instalatuta dago edo ez dago zereginik."
+
+msgid "İndirilecek: {}"
+msgstr "Deskargatzeko: {}"
+
+msgid "Diskte kaplayacak: {}"
+msgstr "Behar den lekua: {}"
+
+msgid "{} ek paket (bağımlılık) kurulacak"
+msgstr "{} pakete gehigarri (mendekotasunak) instalatuko dira"
+
+msgid "{} kurulu paket yükseltilecek"
+msgstr "Instalatutako {} pakete eguneratuko dira"
+
+msgid "Kaldırılacak: {}"
+msgstr "Kentzeko: {}"
+
+msgid "Bu paket sistemin temel bir parçası; kaldırılamaz."
+msgstr "Pakete hau sistemaren oinarrizko zatia da; ezin da kendu."
+
+msgid "Bu kurulum temel sistem paketlerini kaldırırdı ({}); engellendi."
+msgstr "Instalazio honek sistemaren oinarrizko paketeak kenduko lituzke ({}); blokeatuta."
+
+msgid "Bu işlem {} paketi kaldırır. Devam etmeden önce listeye göz atın."
+msgstr "Eragiketa honek {} pakete kentzen ditu. Begiratu zerrenda jarraitu aurretik."
+
+msgid "Dikkat: masaüstü ya da paket sistemi için önemli paketler etkilenir ({}). Kaldırmak sistemi kullanılamaz bırakabilir."
+msgstr "Kontuz: mahaigainerako edo pakete-sistemarako garrantzitsuak diren paketeei eragiten die ({}). Kentzeak sistema erabilezin utz dezake."
+
+msgid "Yerel dosya: imza denetimi yapılmaz; yalnız güvendiğiniz kaynaklardan kurun."
+msgstr "Fitxategi lokala: sinadura ez da egiaztatzen; instalatu konfiantzazko iturrietatik soilik."
+
+msgid "Depodan gelir; paketin imzası apt tarafından doğrulanır."
+msgstr "Biltegitik dator; paketearen sinadura apt-ek egiaztatzen du."
+
+msgid "Sistem paketi: korumalı alan olmadan, kullanıcının tüm yetkileriyle çalışır."
+msgstr "Sistema-paketea: isolamendurik gabe exekutatzen da, erabiltzailearen baimen guztiekin."
+
+msgid "Paket listesi"
+msgstr "Pakete-zerrenda"
+
+msgid "Uygulama bilgileri"
+msgstr "Aplikazioen informazioa"
+
+msgid "İzinler okunamadığı için kurulum yapılmadı."
+msgstr "Ez da instalatu, baimenak ezin izan direlako irakurri."
+
+msgid "İzinler hesaplanıyor; biraz sonra yeniden deneyin."
+msgstr "Baimenak kalkulatzen ari dira; saiatu berriro pixka bat barru."
+
+msgid "{} kaldırılsın mı?"
+msgstr "{} kendu?"
+
+msgid "Uygulama kaldırılacak. Belgeleriniz silinmez."
+msgstr "Aplikazioa kenduko da. Zure dokumentuak ez dira ezabatzen."
+
+msgid "{} kaldırılamaz: temel sistem paketleri etkilenir ({})."
+msgstr "Ezin da {} kendu: sistemaren oinarrizko paketeei eragiten die ({})."
+
+msgid "{} ile birlikte ona bağlı {} paket daha kaldırılacak:\n{}"
+msgstr "{} kentzean haren mendeko {} pakete ere kenduko dira:\n{}"
+
+msgid "{} kaldırılacak."
+msgstr "{} kenduko da."
+
+msgid "\nBelgeleriniz ve ayarlarınız silinmez."
+msgstr "\nZure dokumentuak eta ezarpenak ez dira ezabatzen."
+
+msgid "\n\nDİKKAT: {} sistem için önemli. Kaldırmak masaüstünü ya da paket yönetimini bozabilir."
+msgstr "\n\nKONTUZ: {} garrantzitsua da sistemarako. Kentzeak mahaigaina edo paketeen kudeaketa honda dezake."
+
+msgid "Yine de kaldır"
+msgstr "Kendu hala ere"
+
+msgid "{} kurulamaz: temel sistem paketlerini kaldırırdı ({})."
+msgstr "Ezin da {} instalatu: sistemaren oinarrizko paketeak kenduko lituzke ({})."
+
+msgid "{} kurulsun mu?"
+msgstr "{} instalatu?"
+
+msgid "Bu kurulum şu paketleri kaldıracak: {}"
+msgstr "Instalazio honek pakete hauek kenduko ditu: {}"
+
+msgid "Çakışma nedeniyle kaldırılacak: {}"
+msgstr "Gatazkagatik kentzeko: {}"
+
+msgid "depo bilinmiyor"
+msgstr "biltegi ezezaguna"
+
+msgid "izinler okunamadı"
+msgstr "ezin izan dira baimenak irakurri"
+
+msgid "Yeni izinler"
+msgstr "Baimen berriak"
+
+msgid "Güncelleme yeni izinler istiyor:\n{}"
+msgstr "Eguneratzeak baimen berriak eskatzen ditu:\n{}"
+
+msgid "Yine de güncelle"
+msgstr "Eguneratu hala ere"
+
+msgid "Güncelleme temel paketleri kaldırırdı ({}); yapılmadı."
+msgstr "Eguneratzeak oinarrizko paketeak kenduko zituen ({}); ez da egin."
+
+msgid "Tümü güncellensin mi?"
+msgstr "Dena eguneratu?"
+
+msgid "Güncelleme şu paketleri kaldıracak: {}"
+msgstr "Eguneratzeak pakete hauek kenduko ditu: {}"
+
+msgid "Sistem güncellemeleri"
+msgstr "Sistemaren eguneratzeak"
+
+msgid "kaldırıldı"
+msgstr "kenduta"
+
+msgid "güncellendi"
+msgstr "eguneratuta"
+
+msgid "Sistem güncellendi ({} paket)."
+msgstr "Sistema eguneratu da ({} pakete)."
+
+msgid "Sistem güncellendi."
+msgstr "Sistema eguneratu da."
+
+msgid "çıkış kodu {}"
+msgstr "irteera-kodea {}"
+
+msgid "Bu dosyanın adı desteklenmeyen karakterler içeriyor; yeniden adlandırıp tekrar deneyin."
+msgstr "Fitxategiaren izenak onartzen ez diren karaktereak ditu; aldatu izena eta saiatu berriro."
+
+msgid "{} okunamadı: geçerli bir .deb paketi değil."
+msgstr "Ezin izan da {} irakurri: ez da baliozko .deb paketea."
+
+msgid "başlatıcı yok"
+msgstr "abiarazlerik ez"
+
+msgid "paket adı yok"
+msgstr "pakete-izenik ez"
+
+msgid "geçersiz paket adı: {}"
+msgstr "pakete-izen baliogabea: {}"
+
+msgid "geçersiz .deb yolu"
+msgstr ".deb bide-izen baliogabea"
+
+msgid "Hazırlanıyor"
+msgstr "Prestatzen"
+
+msgid "İndiriliyor"
+msgstr "Deskargatzen"
+
+msgid "Paketler açılıyor"
+msgstr "Paketeak ateratzen"
+
+msgid "Yapılandırılıyor"
+msgstr "Konfiguratzen"
+
+msgid "Kaldırılıyor"
+msgstr "Kentzen"
+
+msgid "Paket listesi yenileniyor"
+msgstr "Pakete-zerrenda freskatzen"
+
+msgid "Uygulama Mağazası"
+msgstr "Aplikazio-denda"
+
+msgid "Uygulama bul, kur ve güncelle"
+msgstr "Bilatu, instalatu eta eguneratu aplikazioak"
+
+msgid "7z çıkarma işlemi başarısız"
+msgstr "7z bidezko ateratzeak huts egin du"
+
+msgid "7z başarısız"
+msgstr "7z-k huts egin du"
+
+msgid "tek dosya sıkıştırıcılar yalnızca bir dosya alır"
+msgstr "fitxategi bakarreko konprimatzaileek fitxategi bat bakarrik onartzen dute"
+
+msgid "{} başlatılamadı: {}"
+msgstr "ezin izan da {} abiarazi: {}"
+
+msgid "{} başarısız"
+msgstr "{} huts egin du"
+
+msgid "compress başlatılamadı: {}"
+msgstr "ezin izan da compress abiarazi: {}"
+
+msgid "Bağlanıyor…"
+msgstr "Konektatzen…"
+
+msgid "Bağlama başarısız: {}"
+msgstr "Ezin izan da muntatu: {}"
+
+msgid "Çıkarılıyor…"
+msgstr "Egozten…"
+
+msgid "Çıkarıldı"
+msgstr "Egotzita"
+
+msgid "Çıkarma başarısız: {}"
+msgstr "Ezin izan da egotzi: {}"
+
+msgid "Erişim reddedildi: {}"
+msgstr "Sarbidea ukatuta: {}"
+
+msgid "Geçersiz ağ adresi: {}"
+msgstr "Sareko helbide baliogabea: {}"
+
+msgid "{} sunucusuna bağlanılıyor…"
+msgstr "{} zerbitzariarekin konektatzen…"
+
+msgid "İçe aktarılan yok"
+msgstr "Ez da ezer inportatu"
+
+msgid "{} öğe içe aktarıldı"
+msgstr "{} elementu inportatuta"
+
+msgid "{}/{} içe aktarıldı — {}"
+msgstr "{}/{} inportatuta — {}"
+
+msgid "Bu dosya için uygulama bulunamadı"
+msgstr "Ez da aplikaziorik aurkitu fitxategi honetarako"
+
+msgid "“{}” şununla aç"
+msgstr "Ireki «{}» honekin"
+
+msgid "{} ile açılıyor…"
+msgstr "{} aplikazioarekin irekitzen…"
+
+msgid "Açma başarısız: {}"
+msgstr "Ezin izan da ireki: {}"
+
+msgid "{} olarak yeniden adlandırıldı"
+msgstr "Izen berria: {}"
+
+msgid "Yeniden adlandırma başarısız: {}"
+msgstr "Ezin izan da izena aldatu: {}"
+
+msgid "Yeniden adlandırmak için bir öğe seçin (F2)"
+msgstr "Hautatu elementu bat izena aldatzeko (F2)"
+
+msgid "NFS paylaşımları için gvfs-backends paketi gerekli"
+msgstr "NFS baliabideek gvfs-backends paketea behar dute"
+
+msgid "Sunucu bağlantıyı reddetti (hizmet çalışıyor mu?)"
+msgstr "Zerbitzariak konexioa ukatu du (zerbitzua martxan al dago?)"
+
+msgid "Sunucu zamanında yanıt vermedi"
+msgstr "Zerbitzariak ez du garaiz erantzun"
+
+msgid "Sunucuya ulaşılamıyor: {}"
+msgstr "Ezin da zerbitzariarekin konektatu: {}"
+
+msgid "Kullanıcı adı ya da parola yanlış"
+msgstr "Erabiltzaile-izen edo pasahitz okerra"
+
+msgid "Parolayı girin"
+msgstr "Idatzi pasahitza"
+
+msgid "Sunucunun sertifikası kabul edilmedi"
+msgstr "Zerbitzariaren ziurtagiria ez da onartu"
+
+msgid "Sunucuda “{}” adlı paylaşım yok (smb://sunucu/ paylaşımları listeler)"
+msgstr "Zerbitzarian ez dago «{}» izeneko baliabide partekaturik (smb://zerbitzaria/ helbideak zerrenda erakusten du)"
+
+msgid "Sunucu şifreleme (TLS) sunmuyor; şifresiz bağlanmak için ftp:// kullanın"
+msgstr "Zerbitzariak ez du zifratzerik eskaintzen (TLS); zifratu gabe konektatzeko erabili ftp://"
+
+msgid "Sunucunun sertifikası daha önce kabul edilenden farklı — güvenlik için bağlanılmadı (~/.config/altay/known_certs)"
+msgstr "Zerbitzariaren ziurtagiria lehen onartutakoaren desberdina da — segurtasunagatik ez da konektatu (~/.config/altay/known_certs)"
+
+msgid "Sunucunun kimlik anahtarı değişmiş — güvenlik için bağlanılmadı (~/.ssh/known_hosts)"
+msgstr "Zerbitzariaren identitate-gakoa aldatu da — segurtasunagatik ez da konektatu (~/.ssh/known_hosts)"
+
+msgid "Bağlanılamadı"
+msgstr "Ezin izan da konektatu"
+
+msgid "Bağlanılamadı: {}"
+msgstr "Ezin izan da konektatu: {}"
+
+msgid "Paylaşım bağlandı ama klasörü bulunamadı"
+msgstr "Baliabidea konektatuta, baina haren karpeta ez da aurkitu"
+
+msgid "Geçersiz adres — smb://sunucu/paylaşım biçiminde yazın"
+msgstr "Helbide baliogabea — idatzi smb://zerbitzaria/baliabidea"
+
+msgid "{} öğe"
+msgstr "{} elementu"
+
+msgid "(görsel çözülemedi)"
+msgstr "(ezin izan da irudia irakurri)"
+
+msgid "Klasör\n{} öğe\nToplam: {}"
+msgstr "Karpeta\n{} elementu\nGuztira: {}"
+
+msgid "PDF belgesi\nBoyut: {}\n(önizleme için poppler-utils ya da ghostscript kurun)"
+msgstr "PDF dokumentua\nTamaina: {}\n(aurrebistarako instalatu poppler-utils edo ghostscript)"
+
+msgid "Video\nBoyut: {}\n(önizleme için ffmpegthumbnailer ya da ffmpeg kurun)"
+msgstr "Bideoa\nTamaina: {}\n(aurrebistarako instalatu ffmpegthumbnailer edo ffmpeg)"
+
+msgid "Ses dosyası"
+msgstr "Audio-fitxategia"
+
+msgid "Arşiv"
+msgstr "Artxiboa"
+
+msgid "Dosya"
+msgstr "Fitxategia"
+
+msgid "{}\nBoyut: {}"
+msgstr "{}\nTamaina: {}"
+
+msgid "Önizleme yok: erişim reddedildi"
+msgstr "Aurrebistarik ez: sarbidea ukatuta"
+
+msgid "Bu dosya türü için önizleme yok"
+msgstr "Ez dago aurrebistarik fitxategi mota honetarako"
+
+msgid "Önizleme yok: dosya okunamadı ({})"
+msgstr "Aurrebistarik ez: ezin izan da fitxategia irakurri ({})"
+
+msgid "İzinler okunamadı"
+msgstr "Ezin izan dira baimenak irakurri"
+
+msgid "İzinler güncellendi"
+msgstr "Baimenak eguneratuta"
+
+msgid "İzin reddedildi — bu dosya size ait değil. Yönetici olarak'ı kullanın."
+msgstr "Baimena ukatuta — fitxategi hau ez da zurea. Erabili «Administratzaile gisa»."
+
+msgid "chmod başarısız: {}"
+msgstr "chmod-ek huts egin du: {}"
+
+msgid "Yükseltilecek bir şey yok"
+msgstr "Ez dago zer eginik pribilegioekin"
+
+msgid "İzinler güncellendi (yükseltildi)"
+msgstr "Baimenak eguneratuta (administratzaile gisa)"
+
+msgid "Yükseltme başarısız: {}"
+msgstr "Ezin izan dira pribilegioak lortu: {}"
+
+msgid "{} açılıyor…"
+msgstr "{} irekitzen…"
+
+msgid "Arşiv okunamadı: {}"
+msgstr "Ezin izan da artxiboa irakurri: {}"
+
+msgid "{} çıkarıldı"
+msgstr "{} atera da"
+
+msgid "Klasör açılamadı: {}"
+msgstr "Ezin izan da karpeta ireki: {}"
+
+msgid "indeksli"
+msgstr "indizean"
+
+msgid "dosyada"
+msgstr "fitxategian"
+
+msgid "tarandı"
+msgstr "arakatuta"
+
+msgid "\"{}\" için {} sonuç ({})"
+msgstr "{1} emaitza \"{0}\" bilaketarako ({2})"
+
+msgid "Taranıyor…"
+msgstr "Arakatzen…"
+
+msgid "{} arşiv"
+msgstr "{} artxibo"
+
+msgid "Son dosyalar aranıyor…"
+msgstr "Azken fitxategiak bilatzen…"
+
+msgid "{} son dosya (son 30 gün)"
+msgstr "{} azken fitxategi (azken 30 egunak)"
+
+msgid "Yeni Klasör"
+msgstr "Karpeta berria"
+
+msgid "Oluşturma başarısız: {}"
+msgstr "Ezin izan da sortu: {}"
+
+msgid "Seçim yok"
+msgstr "Hautapenik ez"
+
+msgid "“{}” kalıcı olarak silinsin mi? Ağ paylaşımlarında çöp yok; geri alınamaz."
+msgstr "«{}» betiko ezabatu? Sareko baliabideek ez dute zakarrontzirik; ezin da desegin."
+
+msgid "{} öğe kalıcı olarak silinsin mi? Ağ paylaşımlarında çöp yok; geri alınamaz."
+msgstr "{} elementu betiko ezabatu? Sareko baliabideek ez dute zakarrontzirik; ezin da desegin."
+
+msgid "Kalıcı olarak sil"
+msgstr "Ezabatu betiko"
+
+msgid "“{}” çöpe taşınsın mı?"
+msgstr "«{}» zakarrontzira eraman?"
+
+msgid "{} öğe çöpe taşınsın mı?"
+msgstr "{} elementu zakarrontzira eraman?"
+
+msgid "Çöpe taşı"
+msgstr "Eraman zakarrontzira"
+
+msgid "{} öğe çöpe taşındı"
+msgstr "{} elementu zakarrontzira eramanda"
+
+msgid "Çöpe atma başarısız: {}"
+msgstr "Ezin izan da zakarrontzira eraman: {}"
+
+msgid "Siliniyor…"
+msgstr "Ezabatzen…"
+
+msgid "{} öğe silindi"
+msgstr "{} elementu ezabatuta"
+
+msgid "Silme başarısız: {}"
+msgstr "Ezin izan da ezabatu: {}"
+
+msgid "{} öğe geri yüklendi"
+msgstr "{} elementu leheneratuta"
+
+msgid "Geri alma başarısız: {}"
+msgstr "Ezin izan da desegin: {}"
+
+msgid "Sıkıştırılacak öğeleri seçin"
+msgstr "Hautatu konprimatzeko elementuak"
+
+msgid "Bir dosya adı girin (\"/\" içeremez)."
+msgstr "Idatzi fitxategi-izena (\"/\" gabe)."
+
+msgid "“{}” zaten var; başka bir ad seçin."
+msgstr "«{}» badago lehendik; aukeratu beste izen bat."
+
+msgid "Sıkıştırılıyor…"
+msgstr "Konprimatzen…"
+
+msgid "Sıkıştırma iptal edildi"
+msgstr "Konprimitzea bertan behera utzita"
+
+msgid "{} öğe sıkıştırıldı → {}"
+msgstr "{} elementu konprimituta → {}"
+
+msgid "Sıkıştırma başarısız: {}"
+msgstr "Ezin izan da konprimatu: {}"
+
+msgid "güvensiz arşiv öğesi, çıkarma durduruldu"
+msgstr "elementu ez-segurua artxiboan, ateratzea gelditu da"
+
+msgid "arşiv parola korumalı"
+msgstr "artxiboa pasahitzez babestuta dago"
+
+msgid "desteklenmeyen arşiv biçimi"
+msgstr "artxibo-formatu ez-onartua"
+
+msgid "diskte yer kalmadı"
+msgstr "ez da lekurik geratzen diskoan"
+
+msgid "disk kotası doldu"
+msgstr "diskoaren kuota agortuta"
+
+msgid "disk salt okunur"
+msgstr "diskoa irakurtzeko soilik da"
+
+msgid "dosya bu disk için çok büyük"
+msgstr "fitxategia handiegia da disko honetarako"
+
+msgid "izin yok"
+msgstr "baimenik ez"
+
+msgid "dosya bulunamadı"
+msgstr "fitxategia ez da aurkitu"
+
+msgid "Arşiv seçilmedi"
+msgstr "Ez dago artxiborik hautatuta"
+
+msgid "{} arşiv çıkarıldı"
+msgstr "{} artxibo aterata"
+
+msgid "{}/{} çıkarıldı — {}: {}"
+msgstr "{}/{} aterata — {}: {}"
+
+msgid "Yapılacak bir şey yok (aynı konum)"
+msgstr "Ez dago zereginik (kokapen bera)"
+
+msgid "{} öğe taşınıyor → {} (#{})"
+msgstr "{} elementu eramaten → {} ({} zk.)"
+
+msgid "{} öğe kesildi (sistem panosuna da) — Bir klasöre yapıştırın"
+msgstr "{} elementu moztuta (sistemaren arbelera ere bai) — itsatsi karpeta batean"
+
+msgid "{} öğe kesildi — Bir klasöre yapıştırın"
+msgstr "{} elementu moztuta — itsatsi karpeta batean"
+
+msgid "{} öğe kopyalandı (sistem panosuna da) — Bir klasöre yapıştırın"
+msgstr "{} elementu kopiatuta (sistemaren arbelera ere bai) — itsatsi karpeta batean"
+
+msgid "{} öğe kopyalandı — Bir klasöre yapıştırın"
+msgstr "{} elementu kopiatuta — itsatsi karpeta batean"
+
+msgid "Pano boş"
+msgstr "Arbela hutsik dago"
+
+msgid "Aktarım #{} başladı"
+msgstr "{} zk. transferentzia abiarazita"
+
+msgid "Geri yüklenecek öğeleri seçin"
+msgstr "Hautatu leheneratzeko elementuak"
+
+msgid "{} öğe geri yüklendi; aynı yerden silinmiş {} eski kopya çöpte kaldı"
+msgstr "{} elementu leheneratuta; leku beretik ezabatutako {} kopia zahar zakarrontzian geratu dira"
+
+msgid "Geri yükleme başarısız: {}"
+msgstr "Ezin izan da leheneratu: {}"
+
+msgid "Çöpü boşalt"
+msgstr "Hustu zakarrontzia"
+
+msgid "Çöpteki tüm öğeler kalıcı olarak silinecek. Bu işlem geri alınamaz."
+msgstr "Zakarrontziko elementu guztiak betiko ezabatuko dira. Ezin da desegin."
+
+msgid "Çöp boşaltıldı"
+msgstr "Zakarrontzia hustuta"
+
+msgid "Boşaltma başarısız: {}"
+msgstr "Ezin izan da hustu: {}"
+
+msgid "Sertifika kaydedilemedi: {}"
+msgstr "Ezin izan da ziurtagiria gorde: {}"
+
+msgid "{} sunucusunun sertifikası tanınmış bir yetkiliyle doğrulanamadı (sunucunun kendi sertifikası olabilir).\n\nSHA-256:\n{}\n\nYalnızca sunucunun yöneticisi bu parmak izini doğruluyorsa güvenin."
+msgstr "Ezin izan da {} zerbitzariaren ziurtagiria autoritate ezagun batekin egiaztatu (zerbitzariaren berezko ziurtagiria izan daiteke).\n\nSHA-256:\n{}\n\nFidatu bakarrik zerbitzariaren administratzaileak hatz-marka hau berresten badu."
+
+msgid "Sertifika doğrulanamadı"
+msgstr "Ziurtagiria egiaztatu gabe"
+
+msgid "Güven ve bağlan"
+msgstr "Fidatu eta konektatu"
+
+msgid "Çöp"
+msgstr "Zakarrontzia"
+
+msgid "Çöp — {} öğe"
+msgstr "Zakarrontzia — {} elementu"
+
+msgid "Klasörün bulunduğu aygıt kaldırıldı"
+msgstr "Karpeta zuen gailua kendu da"
+
+msgid "USB Depolama"
+msgstr "USB biltegiratzea"
+
+msgid " dosya"
+msgstr " fitxategi"
+
+msgid "Bağlan"
+msgstr "Konektatu"
+
+msgid "İçe Aktar…"
+msgstr "Inportatu…"
+
+msgid "Önizleme"
+msgstr "Aurrebista"
+
+msgid "Önizleme ✓"
+msgstr "Aurrebista ✓"
+
+msgid "Ara…"
+msgstr "Bilatu…"
+
+msgid "Dosyalarda ara…"
+msgstr "Bilatu fitxategietan…"
+
+msgid "Dosya içinde"
+msgstr "Fitxategietan"
+
+msgid "YERLER"
+msgstr "LEKUAK"
+
+msgid "AYGITLAR"
+msgstr "GAILUAK"
+
+msgid "AĞ"
+msgstr "SAREA"
+
+msgid "İzinler: "
+msgstr "Baimenak: "
+
+msgid "Çalıştırma iznini değiştir"
+msgstr "Aldatu exekutatzeko baimena"
+
+msgid "Yönetici olarak"
+msgstr "Administratzaile gisa"
+
+msgid "Aktarımlar"
+msgstr "Transferentziak"
+
+msgid "Bitenleri temizle"
+msgstr "Garbitu amaitutakoak"
+
+msgid "Sunucuya bağlan"
+msgstr "Konektatu zerbitzari batekin"
+
+msgid "Adres"
+msgstr "Helbidea"
+
+msgid "Kullanıcı adı (isteğe bağlı)"
+msgstr "Erabiltzaile-izena (aukerakoa)"
+
+msgid "smb://sunucu/paylaşım"
+msgstr "smb://zerbitzaria/baliabidea"
+
+msgid "Yol veya smb://sunucu/paylaşım"
+msgstr "Bide-izena edo smb://zerbitzaria/baliabidea"
+
+msgid "Parolayı anahtarlıkta sakla"
+msgstr "Gorde pasahitza giltza-sortan"
+
+msgid "Kes"
+msgstr "Moztu"
+
+msgid "Sıkıştır"
+msgstr "Konprimatu"
+
+msgid "Derleme çıktılarını ve önbellekleri hariç tut"
+msgstr "Baztertu konpilazio-emaitzak eta cacheak"
+
+msgid "Ek olarak hariç tut"
+msgstr "Baztertu hau ere"
+
+msgid "örn. *.img, .git"
+msgstr "adib. *.img, .git"
+
+msgid "Arşiv adı"
+msgstr "Artxiboaren izena"
+
+msgid "Yeniden adlandır…"
+msgstr "Aldatu izena…"
+
+msgid "Buraya çıkar"
+msgstr "Atera hemen"
+
+msgid "Yeniden adlandır"
+msgstr "Aldatu izena"
+
+msgid "Ayarlar"
+msgstr "Ezarpenak"
+
+msgid "HAKKINDA"
+msgstr "HONI BURUZ"
+
+msgid "BacakOS dosya yöneticisi — GPL-3.0"
+msgstr "BacakOS fitxategi-kudeatzailea — GPL-3.0"
+
+msgid "Gizli dosyaları göster"
+msgstr "Erakutsi ezkutuko fitxategiak"
+
+msgid "Koyu tema"
+msgstr "Gai iluna"
+
+msgid "Varsayılan görünüm"
+msgstr "Ikuspegi lehenetsia"
+
+msgid "Dil"
+msgstr "Hizkuntza"
+
+msgid "Birlikte Aç…"
+msgstr "Ireki honekin…"
+
+msgid "Varsayılan yap"
+msgstr "Ezarri lehenetsi gisa"
+
+msgid "Seç"
+msgstr "Hautatu"
+
+msgid "Üst"
+msgstr "Gora"
+
+msgid "Ana dizin"
+msgstr "Karpeta pertsonala"
+
+msgid "Yakınlaştır"
+msgstr "Handitu"
+
+msgid "Uzaklaştır"
+msgstr "Txikitu"
+
+msgid "Duraklat"
+msgstr "Pausatu"
+
+msgid "Çıkar"
+msgstr "Egotzi"
+
+msgid "Yolu düzenle"
+msgstr "Editatu bide-izena"
+
+msgid "Son Dosyalar"
+msgstr "Azken fitxategiak"
+
+msgid "KATEGORİLER"
+msgstr "KATEGORIAK"
+
+msgid "Görseller"
+msgstr "Irudiak"
+
+msgid "Ses"
+msgstr "Audioa"
+
+msgid "Arşivler"
+msgstr "Artxiboak"
+
+msgid "Tür"
+msgstr "Mota"
+
+msgid "Tarih"
+msgstr "Data"
+
+msgid "Taşı"
+msgstr "Eraman"
+
+msgid "Daha Fazla"
+msgstr "Gehiago"
+
+msgid "Çıkart"
+msgstr "Atera"
+
+msgid "Geri Yükle"
+msgstr "Leheneratu"
+
+msgid "Çöpü Boşalt"
+msgstr "Hustu zakarrontzia"
+
+msgid "Dahili Depolama"
+msgstr "Barne-biltegiratzea"
+
+msgid "Klasör"
+msgstr "Karpeta"
+
+msgid "MP3 sesi"
+msgstr "MP3 audioa"
+
+msgid "FLAC sesi"
+msgstr "FLAC audioa"
+
+msgid "OGG sesi"
+msgstr "OGG audioa"
+
+msgid "WAV sesi"
+msgstr "WAV audioa"
+
+msgid "AAC sesi"
+msgstr "AAC audioa"
+
+msgid "M4A sesi"
+msgstr "M4A audioa"
+
+msgid "Opus sesi"
+msgstr "Opus audioa"
+
+msgid "MP4 videosu"
+msgstr "MP4 bideoa"
+
+msgid "MKV videosu"
+msgstr "MKV bideoa"
+
+msgid "AVI videosu"
+msgstr "AVI bideoa"
+
+msgid "MOV videosu"
+msgstr "MOV bideoa"
+
+msgid "WebM videosu"
+msgstr "WebM bideoa"
+
+msgid "JPEG görüntüsü"
+msgstr "JPEG irudia"
+
+msgid "PNG görüntüsü"
+msgstr "PNG irudia"
+
+msgid "GIF görüntüsü"
+msgstr "GIF irudia"
+
+msgid "WebP görüntüsü"
+msgstr "WebP irudia"
+
+msgid "SVG görüntüsü"
+msgstr "SVG irudia"
+
+msgid "PDF belgesi"
+msgstr "PDF dokumentua"
+
+msgid "Word belgesi"
+msgstr "Word dokumentua"
+
+msgid "Excel çalışma sayfası"
+msgstr "Excel liburua"
+
+msgid "Sunum"
+msgstr "Aurkezpena"
+
+msgid "ZIP arşivi"
+msgstr "ZIP artxiboa"
+
+msgid "7-Zip arşivi"
+msgstr "7-Zip artxiboa"
+
+msgid "RAR arşivi"
+msgstr "RAR artxiboa"
+
+msgid "Debian paketi"
+msgstr "Debian paketea"
+
+msgid "RPM paketi"
+msgstr "RPM paketea"
+
+msgid "Metin dosyası"
+msgstr "Testu-fitxategia"
+
+msgid "Günlük dosyası"
+msgstr "Erregistro-fitxategia"
+
+msgid "Kabuk betiği"
+msgstr "Shell scripta"
+
+msgid "Rust kaynağı"
+msgstr "Rust iturburu-kodea"
+
+msgid "Python betiği"
+msgstr "Python scripta"
+
+msgid "HTML belgesi"
+msgstr "HTML dokumentua"
+
+msgid "CSS dosyası"
+msgstr "CSS fitxategia"
+
+msgid "JSON verisi"
+msgstr "JSON datuak"
+
+msgid "XML belgesi"
+msgstr "XML dokumentua"
+
+msgid "Yapılandırma dosyası"
+msgstr "Konfigurazio-fitxategia"
+
+msgid "Dosya Yöneticisi"
+msgstr "Fitxategi-kudeatzailea"
+
+msgid "Modern, dokunmatik dostu, korumalı dosya yöneticisi"
+msgstr "Fitxategi-kudeatzaile modernoa, ukipenerako egokia eta babestua"
+
+msgid "Bağlantı bekleniyor…"
+msgstr "Konexioaren zain…"
+
+msgid "Öğretmen Ekranı"
+msgstr "Irakaslearen pantaila"
+
+msgid "Öğretmen ekranı bekleniyor…"
+msgstr "Irakaslearen pantailaren zain…"
+
+msgid "Öğretmeniniz dosya istiyor."
+msgstr "Irakasleak fitxategiak eskatzen ditu."
+
+msgid "{} bayt"
+msgstr "{} byte"
+
+msgid "✓  {} öğretmene gönderildi"
+msgstr "✓  {} irakasleari bidalita"
+
+msgid "bilinmeyen hata"
+msgstr "errore ezezaguna"
+
+msgid "✗  {}: klasör gönderilemez, içindeki dosyaları seçin"
+msgstr "✗  {}: ezin da karpetarik bidali, aukeratu barruko fitxategiak"
+
+msgid "✗  {}: dosya bulunamadı"
+msgstr "✗  {}: fitxategia ez da aurkitu"
+
+msgid "⏳  {} ({}) gönderiliyor…"
+msgstr "⏳  {} ({}) bidaltzen…"
+
+msgid "Panoda dosya yok: dosya yöneticisinde dosyayı seçip Ctrl+C ile kopyalayın, sonra burada Ctrl+V'ye basın"
+msgstr "Ez dago fitxategirik arbelean: hautatu fitxategia fitxategi-kudeatzailean, kopiatu Ctrl+C sakatuz eta sakatu hemen Ctrl+V"
+
+msgid "Gönderilecek dosyaları seçin"
+msgstr "Aukeratu bidaltzeko fitxategiak"
+
+msgid "Öğretmene Dosya Gönder"
+msgstr "Bidali fitxategiak irakasleari"
+
+msgid "📂  Dosyaları buraya sürükleyip bırakın"
+msgstr "📂  Arrastatu eta jaregin fitxategiak hona"
+
+msgid "ya da dosya yöneticisinde kopyalayıp (Ctrl+C) burada yapıştırın (Ctrl+V)"
+msgstr "edo kopiatu fitxategi-kudeatzailean (Ctrl+C) eta itsatsi hemen (Ctrl+V)"
+
+msgid "Dosya Seç…"
+msgstr "Aukeratu fitxategia…"
+
+msgid "Gönderilenler"
+msgstr "Bidalitako fitxategiak"
+
+msgid "Ekran öğretmen tarafından kilitlendi"
+msgstr "Irakasleak pantaila blokeatu du"
+
+msgid "Lütfen öğretmeninizi dinleyin."
+msgstr "Entzun irakasleari, mesedez."
+
+msgid "Öğretmen Mesajı"
+msgstr "Irakaslearen mezua"
+
+msgid "Öğretmenden dosya geldi: {}\nKonum: {}"
+msgstr "Irakaslearen fitxategia: {}\nKokapena: {}"
+
+msgid "Öğretmenden dosya geldi"
+msgstr "Irakaslearen fitxategia"
+
+msgid "Öğretmene gönderilecek dosyaları seçin"
+msgstr "Aukeratu irakasleari bidaltzeko fitxategiak"
+
+msgid "Öğretmen sunucusu bulunamadı"
+msgstr "Irakaslearen zerbitzaria ez da aurkitu"
+
+msgid "{}: dosya bulunamadı"
+msgstr "{}: fitxategia ez da aurkitu"
+
+msgid "{}: dosya çok büyük (en çok {} MB)"
+msgstr "{}: fitxategia handiegia da (gehienez {} MB)"
+
+msgid "{}: okunamadı: {}"
+msgstr "{}: ezin izan da irakurri: {}"
+
+msgid "{}: gönderilemedi: {}"
+msgstr "{}: ezin izan da bidali: {}"
+
+msgid "bulunamadı"
+msgstr "ez da aurkitu"
+
+msgid "yapılandırma"
+msgstr "konfigurazioa"
+
+msgid "otomatik keşif"
+msgstr "detekzio automatikoa"
+
+msgid "Kimlik"
+msgstr "Identitatea"
+
+msgid "Bilgisayar"
+msgstr "Ordenagailua"
+
+msgid "Sunucu"
+msgstr "Zerbitzaria"
+
+msgid "Bağlantı"
+msgstr "Konexioa"
+
+msgid "erişilebilir"
+msgstr "eskuragarri"
+
+msgid "ERİŞİLEMİYOR"
+msgstr "EZ DAGO ESKURAGARRI"
+
+msgid "Anahtar"
+msgstr "Gakoa"
+
+msgid "yok"
+msgstr "bat ere ez"
+
+msgid "etkin"
+msgstr "aktibo"
+
+msgid "Ekran yakalama"
+msgstr "Pantaila-kaptura"
+
+msgid "Yardım istiyorum"
+msgstr "Laguntza eskatzen dut"
+
+msgid "Yardım isteği öğretmene iletildi."
+msgstr "Laguntza-eskaera irakasleari bidali zaio."
+
+msgid "Sunucu hatası: HTTP {}"
+msgstr "Zerbitzariaren errorea: HTTP {}"
+
+msgid "Gönderilemedi: {}"
+msgstr "Ezin izan da bidali: {}"
+
+msgid "Öğretmenden Yardım İste"
+msgstr "Eskatu laguntza irakasleari"
+
+msgid "Mesajınız (isteğe bağlı):"
+msgstr "Zure mezua (aukerakoa):"
+
+msgid "Yardım isteğiniz öğretmene iletildi."
+msgstr "Zure laguntza-eskaera irakasleari bidali zaio."
+
+msgid "Yardım isteği gönderilemedi: {}"
+msgstr "Ezin izan da laguntza-eskaera bidali: {}"
+
+msgid "Öğretmen Sunucusu"
+msgstr "Irakaslearen zerbitzaria"
+
+msgid "Öğretmen bilgisayarının adresi (ör. 192.168.1.10:8080). Boş bırakılırsa ağda otomatik aranır."
+msgstr "Irakaslearen ordenagailuaren helbidea (adib. 192.168.1.10:8080). Hutsik utziz gero, automatikoki bilatzen da sarean."
+
+msgid "Öğretmen sunucusu (boş = otomatik)"
+msgstr "Irakaslearen zerbitzaria (hutsik = automatikoa)"
+
+msgid "tüm bilgisayar"
+msgstr "ordenagailu osoa"
+
+msgid "yalnızca bu kullanıcı"
+msgstr "erabiltzaile hau bakarrik"
+
+msgid "Sunucu ayarı kaydedildi ({}): {}"
+msgstr "Zerbitzariaren ezarpena gorde da ({}): {}"
+
+msgid "Parmak Kaldır"
+msgstr "Altxatu eskua"
+
+msgid "Sunucu Ayarla"
+msgstr "Ezarri zerbitzaria"
+
+msgid "Takip Öğrenci İstemcisi"
+msgstr "Takip ikasle-bezeroa"
+
+msgid "Laboratuvar Öğrenci Ajanı"
+msgstr "Informatika-gelarako ikasle-agentea"
+
+msgid "Öğretmenden yardım isteyin veya laboratuvar bağlantı durumunu görün"
+msgstr "Eskatu laguntza irakasleari edo ikusi konexioaren egoera"
+
+msgid "Parmak Kaldır (Öğretmenden Yardım İste)"
+msgstr "Altxatu eskua (eskatu laguntza irakasleari)"
+
+msgid "Parmak kaldırın: isteğiniz öğretmenin Takip panelinde görünür"
+msgstr "Altxatu eskua: eskaera irakaslearen Takip panelean agertzen da"
+
+msgid "Seçim yoksa komutlar <strong>tüm çevrimiçi</strong> bilgisayarlara gider"
+msgstr "Hautapenik gabe, aginduak <strong>konektatutako ordenagailu guztietara</strong> doaz"
+
+msgid "Sunucuda ajan paketi bulunamadı. Öğretmen bilgisayarında <code>make deb</code> çalıştırın ya da takip-server paketini kurun."
+msgstr "Ez da agentearen paketerik aurkitu zerbitzarian. Exekutatu <code>make deb</code> irakaslearen ordenagailuan edo instalatu takip-server paketea."
+
+msgid "Ajan zaten kuruluysa başka bir şey yapmaya gerek yok: öğrenciler bu sunucuyu yerel ağda kendiliğinden bulur. Öğrenci kendi bilgisayarında da uygulama menüsündeki <strong>Takip Öğrenci İstemcisi → Sunucu Ayarla</strong> ile adresi elle girebilir."
+msgstr "Agentea instalatuta badago, ez da besterik egin behar: ikasleek beren kabuz aurkitzen dute zerbitzari hau sare lokalean. Helbidea ikaslearen ordenagailuan ere idatz daiteke, aplikazio-menuko <strong>Takip ikasle-bezeroa → Ezarri zerbitzaria</strong> atalean."
+
+msgid "Anahtar etkinken yalnızca bu sunucu öğrencilere komut gönderebilir ve yalnızca anahtarlı öğrenciler bağlanabilir. Anahtar, o anda <strong>çevrimiçi</strong> olan bütün öğrencilere otomatik dağıtılır; çevrimdışı olanlara yukarıdaki kurulum komutuyla yeniden kurulum gerekir."
+msgstr "Gakoa aktibo dagoenean, zerbitzari honek bakarrik bidal diezazkieke aginduak ikasleei, eta gakoa duten ikasleak bakarrik konekta daitezke. Gakoa automatikoki banatzen zaie une horretan <strong>konektatuta</strong> dauden ikasle guztiei; deskonektatuetan berriro instalatu behar da goiko aginduarekin."
+
+msgid "Lütfen dosyanızı öğretmene gönderin."
+msgstr "Bidali zure fitxategia irakasleari, mesedez."
+
+msgid "Seçili bilgisayarların tam çözünürlüklü ekran görüntüsünü al"
+msgstr "Hautatutako ordenagailuen pantaila bereizmen osoan kapturatu"
+
+msgid "Tüm ekranınızı öğrencilerin ekranında tam ekran gösterir"
+msgstr "Zure pantaila osoa ikasleen pantailetan erakusten du, pantaila osoan"
+
+msgid "Seçeceğiniz tek bir pencereyi öğrencilerin ekranında tam ekran gösterir"
+msgstr "Aukeratutako leiho bakarra ikasleen pantailetan erakusten du, pantaila osoan"
+
+msgid "Öğrenci kullanıcılar Xfce panelini, masaüstünü ve oturum ayarlarını değiştiremez (sudo grubu etkilenmez)"
+msgstr "Ikasle-erabiltzaileek ezin dituzte aldatu Xfce panela, mahaigaina eta saio-ezarpenak (ez dio sudo taldeari eragiten)"
+
+msgid "Öğrencilerde dosya teslim penceresi açar; gelen dosyalar cihaz adına göre klasörlenir"
+msgstr "Entrega-leiho bat irekitzen du ikasleengan; jasotako fitxategiak gailu-izenaren araberako karpetetan jartzen dira"
+
+msgid "Öğrenci kurulumu, güvenlik duvarı ve güvenlik anahtarı"
+msgstr "Ikasleen instalazioa, suebakia eta segurtasun-gakoa"
+
+msgid "Kullanma kılavuzu"
+msgstr "Erabilera-gidaliburua"
+
+msgid "Bilgisayar veya öğrenci ara..."
+msgstr "Bilatu ordenagailua edo ikaslea..."
+
+msgid "Sınav süreniz 10 dakika içinde sona erecektir."
+msgstr "Azterketaren denbora 10 minutu barru amaituko da."
+
+msgid "ls -la ~/Masaüstü"
+msgstr "ls -la ~/Mahaigaina"
+
+msgid "~/Masaüstü"
+msgstr "~/Mahaigaina"
+
+msgid "Tarayıcı tam ekranından Esc'yi basılı tutarak da çıkabilirsiniz"
+msgstr "Nabigatzailearen pantaila osotik Esc sakatuta edukiz ere atera zaitezke"
+
+msgid "Takip Master — Sınıf Yönetimi"
+msgstr "Takip Master — Gelaren kudeaketa"
+
+msgid "Anlık Görüntü"
+msgstr "Argazkia"
+
+msgid "Canlı İzle"
+msgstr "Ikusi zuzenean"
+
+msgid "Uzaktan Kontrol"
+msgstr "Urruneko kontrola"
+
+msgid "Ekran Sunumu"
+msgstr "Aurkeztu pantaila"
+
+msgid "Pencere Sunumu"
+msgstr "Aurkeztu leihoa"
+
+msgid "Ekranı Kilitle"
+msgstr "Blokeatu pantaila"
+
+msgid "Kilidi Aç"
+msgstr "Desblokeatu"
+
+msgid "İnterneti Kes"
+msgstr "Eten internet"
+
+msgid "İnterneti Aç"
+msgstr "Ireki internet"
+
+msgid "Öğrenciyi Kısıtla"
+msgstr "Mugatu ikaslea"
+
+msgid "Kısıtlamayı Kaldır"
+msgstr "Kendu muga"
+
+msgid "Mesaj Gönder"
+msgstr "Bidali mezua"
+
+msgid "Komut Çalıştır"
+msgstr "Exekutatu agindua"
+
+msgid "Site Aç"
+msgstr "Ireki gunea"
+
+msgid "Dosya Gönder"
+msgstr "Bidali fitxategia"
+
+msgid "Dosya Al"
+msgstr "Bildu fitxategiak"
+
+msgid "Oturumu Kapat"
+msgstr "Itxi saioa"
+
+msgid "Kılavuz"
+msgstr "Gida"
+
+msgid "Bilgisayarlar"
+msgstr "Ordenagailuak"
+
+msgid "Tümünü Seç"
+msgstr "Hautatu dena"
+
+msgid "Seçimi Temizle"
+msgstr "Garbitu hautapena"
+
+msgid "Komut Sonuçları"
+msgstr "Aginduen emaitzak"
+
+msgid "İşlem Günlüğü"
+msgstr "Eragiketen erregistroa"
+
+msgid "[Takip Master] Panel hazır."
+msgstr "[Takip Master] Panela prest."
+
+msgid "0 Çevrimiçi | 0 Seçili"
+msgstr "0 konektatuta | 0 hautatuta"
+
+msgid "Sunucu: …"
+msgstr "Zerbitzaria: …"
+
+msgid "Ekran Boyutu:"
+msgstr "Pantaila-tamaina:"
+
+msgid "Anlık Görüntü Al"
+msgstr "Egin argazkia"
+
+msgid "Mesaj Gönder…"
+msgstr "Bidali mezua…"
+
+msgid "Komut Çalıştır…"
+msgstr "Exekutatu agindua…"
+
+msgid "Site Aç…"
+msgstr "Ireki gunea…"
+
+msgid "Dosya Gönder…"
+msgstr "Bidali fitxategia…"
+
+msgid "Dosya Al…"
+msgstr "Bildu fitxategiak…"
+
+msgid "Parmak Kaldırmayı Temizle"
+msgstr "Jaitsi eskua"
+
+msgid "Bilgisayarı Kapat"
+msgstr "Itzali ordenagailua"
+
+msgid "Listeden Kaldır (çevrimdışı)"
+msgstr "Kendu zerrendatik (deskonektatuta)"
+
+msgid "Öğrencilere Mesaj Gönder"
+msgstr "Bidali mezua ikasleei"
+
+msgid "Başlık"
+msgstr "Izenburua"
+
+msgid "Mesaj (öğrenci ekranında pencere olarak gösterilir; Ctrl+Enter ile gönder)"
+msgstr "Mezua (ikaslearen pantailan leiho batean agertzen da; bidali Ctrl+Sartu sakatuz)"
+
+msgid "Komut / Betik Çalıştır"
+msgstr "Exekutatu agindua / scripta"
+
+msgid "Hazır komutlar"
+msgstr "Prest dauden aginduak"
+
+msgid "— seçin —"
+msgstr "— aukeratu —"
+
+msgid "Sistem durumu (uptime, bellek, disk)"
+msgstr "Sistemaren egoera (uptime, memoria, diskoa)"
+
+msgid "En çok işlemci kullanan süreçler"
+msgstr "Prozesadorea gehien darabilten prozesuak"
+
+msgid "Tarayıcıları kapat"
+msgstr "Itxi nabigatzaileak"
+
+msgid "Web sitesi aç (örnek)"
+msgstr "Ireki webgunea (adibidea)"
+
+msgid "IP adresleri"
+msgstr "IP helbideak"
+
+msgid "Sistemi güncelle (root)"
+msgstr "Eguneratu sistema (root)"
+
+msgid "Bash komutu"
+msgstr "Bash agindua"
+
+msgid "root olarak çalıştır (sistem ajanı gerekir)"
+msgstr "exekutatu root gisa (sistema-agentea behar da)"
+
+msgid "Zaman aşımı"
+msgstr "Denbora-muga"
+
+msgid "Çalıştır"
+msgstr "Exekutatu"
+
+msgid "Öğrencilerde Web Sitesi Aç"
+msgstr "Ireki webgunea ikasleengan"
+
+msgid "Öğrencilerden Dosya Al"
+msgstr "Bildu fitxategiak ikasleengandik"
+
+msgid "Öğrencinin penceresinde görünecek mesaj"
+msgstr "Ikaslearen leihoan agertuko den mezua"
+
+msgid "Öğrencilerde Pencereyi Aç"
+msgstr "Ireki leihoa ikasleengan"
+
+msgid "Pencereyi Kapat"
+msgstr "Itxi leihoa"
+
+msgid "Toplanan dosyalar"
+msgstr "Bildutako fitxategiak"
+
+msgid "Öğrencideki hedef klasör (boş = Masaüstü)"
+msgstr "Helburuko karpeta ikaslearengan (hutsik = Mahaigaina)"
+
+msgid "Kurulum ve Bağlantı"
+msgstr "Instalazioa eta konexioa"
+
+msgid "1. Ağ / Güvenlik Duvarı"
+msgstr "1. Sarea / suebakia"
+
+msgid "Kontrol ediliyor…"
+msgstr "Egiaztatzen…"
+
+msgid "Güvenlik Duvarını Düzelt"
+msgstr "Konpondu suebakia"
+
+msgid "Yeniden Test Et"
+msgstr "Probatu berriro"
+
+msgid "2. Öğrenci bilgisayarlarına kurulum"
+msgstr "2. Instalazioa ikasleen ordenagailuetan"
+
+msgid "Her öğrenci bilgisayarında bir kez, terminalde çalıştırın. Ajan paketi bu bilgisayardan indirilir, sunucu adresi ve güvenlik anahtarı otomatik ayarlanır:"
+msgstr "Exekutatu behin ikasle-ordenagailu bakoitzeko terminalean. Agentearen paketea ordenagailu honetatik deskargatzen da; zerbitzariaren helbidea eta segurtasun-gakoa automatikoki ezartzen dira:"
+
+msgid "3. Güvenlik anahtarı"
+msgstr "3. Segurtasun-gakoa"
+
+msgid "Anahtar Oluştur ve Dağıt"
+msgstr "Sortu eta banatu gakoa"
+
+msgid "Anahtarı Kapat"
+msgstr "Desaktibatu gakoa"
+
+msgid "Henüz sonuç yok."
+msgstr "Emaitzarik ez oraindik."
+
+msgid "Görüntüleyici"
+msgstr "Ikustailea"
+
+msgid "Metin Yaz…"
+msgstr "Idatzi testua…"
+
+msgid "Mesaj…"
+msgstr "Mezua…"
+
+msgid "Tam Ekran"
+msgstr "Pantaila osoa"
+
+msgid "İndir"
+msgstr "Deskargatu"
+
+msgid "Görüntü bekleniyor…"
+msgstr "Irudiaren zain…"
+
+msgid "Anlık Görüntüler"
+msgstr "Argazkiak"
+
+msgid "{} Çevrimiçi | {} Seçili"
+msgstr "{} konektatuta | {} hautatuta"
+
+msgid "<strong>{}</strong> bilgisayar seçili — komutlar yalnızca bunlara gider"
+msgstr "<strong>{}</strong> ordenagailu hautatuta — aginduak horietara bakarrik doaz"
+
+msgid "Seçim yok — komutlar <strong>tüm çevrimiçi ({})</strong> bilgisayarlara gider"
+msgstr "Hautapenik ez — aginduak <strong>konektatutako ordenagailu guztietara ({})</strong> doaz"
+
+msgid "Bağlı öğrenci bilgisayarı yok"
+msgstr "Ez dago ikasle-ordenagailurik konektatuta"
+
+msgid "Öğrenci bilgisayarlarında <strong>takip-agent</strong> çalıştığında burada otomatik belirir. Ajanlar sunucuyu yerel ağda kendiliğinden bulur (UDP {})."
+msgstr "<strong>takip-agent</strong> ikasleen ordenagailuetan martxan dagoenean, hemen automatikoki agertzen dira. Agenteek beren kabuz aurkitzen dute zerbitzaria sare lokalean (UDP {})."
+
+msgid "Bu sunucunun adres(ler)i:"
+msgstr "Zerbitzari honen helbidea(k):"
+
+msgid "Kurulum ve Bağlantı Ayarlarını Aç"
+msgstr "Ireki instalazio- eta konexio-ezarpenak"
+
+msgid "Sistem ajanı (root)"
+msgstr "Sistema-agentea (root)"
+
+msgid "çalışıyor"
+msgstr "martxan"
+
+msgid "Son hata"
+msgstr "Azken errorea"
+
+msgid "YARDIM"
+msgstr "LAGUNTZA"
+
+msgid "KİLİTLİ"
+msgstr "BLOKEATUTA"
+
+msgid "AĞ KESİK"
+msgstr "SAREA ETENDA"
+
+msgid "Öğrenci kısıtlaması açık (Xfce kiosk)"
+msgstr "Ikasleen muga aktibo (Xfce kioskoa)"
+
+msgid "KISITLI"
+msgstr "MUGATUTA"
+
+msgid "Ajan sürümü {}, sunucu {}. Güncellemek için Kurulum penceresindeki komutu bu bilgisayarda çalıştırın."
+msgstr "Agentearen bertsioa {}, zerbitzariarena {}. Eguneratzeko, exekutatu ordenagailu honetan Instalazioa leihoko agindua."
+
+msgid "Önizleme bekleniyor…"
+msgstr "Aurrebistaren zain…"
+
+msgid "Ekran yakalama aracı yok"
+msgstr "Pantaila kapturatzeko tresnarik ez"
+
+msgid "Kullanıcı oturumu açık değil"
+msgstr "Ez dago erabiltzaile-saiorik irekita"
+
+msgid "Çevrimdışı"
+msgstr "Deskonektatuta"
+
+msgid "Çevrimiçi bilgisayar yok"
+msgstr "Ez dago ordenagailurik konektatuta"
+
+msgid "Komut kuyruğa alındı: {} ({} hedef)"
+msgstr "Agindua ilaran: {} ({} helburu)"
+
+msgid "Sistem ajanı (root) çalışmayan {} bilgisayar atlandı"
+msgstr "Sistema-agenterik (root) gabeko {} ordenagailu baztertu dira"
+
+msgid "Hata: {}"
+msgstr "Errorea: {}"
+
+msgid "{} bilgisayarın oturumu kapatılacak. Emin misiniz?"
+msgstr "{} ordenagailuren saioa itxiko da. Ziur zaude?"
+
+msgid "{} bilgisayar yeniden başlatılacak. Emin misiniz?"
+msgstr "{} ordenagailu berrabiaraziko dira. Ziur zaude?"
+
+msgid "{} bilgisayar kapatılacak. Emin misiniz?"
+msgstr "{} ordenagailu itzaliko dira. Ziur zaude?"
+
+msgid "{} seçili bilgisayar"
+msgstr "hautatutako {} ordenagailu"
+
+msgid "tüm çevrimiçi bilgisayarlar"
+msgstr "konektatutako ordenagailu guztiak"
+
+msgid "Mesaj Gönder → {}"
+msgstr "Bidali mezua → {}"
+
+msgid "Mesaj metnini alttaki kutuya yazın"
+msgstr "Idatzi mezuaren testua beheko koadroan"
+
+msgid "Mesaj gönderilemedi: seçili bilgisayarlarda açık kullanıcı oturumu yok"
+msgstr "Mezua ez da bidali: hautatutako ordenagailuetan ez dago saiorik irekita"
+
+msgid "Mesaj gönderildi ({} bilgisayar)"
+msgstr "Mezua bidalita ({} ordenagailu)"
+
+msgid "Adres http:// veya https:// ile başlamalı"
+msgstr "Helbideak http:// edo https:// hasiera izan behar du"
+
+msgid "Öğrencilerden Dosya Al → {}"
+msgstr "Bildu fitxategiak ikasleengandik → {}"
+
+msgid "Dosya teslim penceresi açılıyor ({} bilgisayar)"
+msgstr "Entrega-leihoa irekitzen ({} ordenagailu)"
+
+msgid "Dosya teslim pencereleri kapatılıyor"
+msgstr "Entrega-leihoak ixten"
+
+msgid "Sunucudaki klasör: {} (her cihaz için ayrı alt klasör)"
+msgstr "Zerbitzariko karpeta: {} (azpikarpeta bat gailu bakoitzeko)"
+
+msgid "Henüz dosya gelmedi."
+msgstr "Oraindik ez da fitxategirik iritsi."
+
+msgid "{} dosya"
+msgstr "{} fitxategi"
+
+msgid "Liste alınamadı: {}"
+msgstr "Ezin izan da zerrenda lortu: {}"
+
+msgid "{} silinsin mi?"
+msgstr "{} ezabatu?"
+
+msgid "Dosya seçin"
+msgstr "Aukeratu fitxategi bat"
+
+msgid "Yükleniyor: {} ({} MB)…"
+msgstr "Igotzen: {} ({} MB)…"
+
+msgid "yükleme başarısız"
+msgstr "ezin izan da igo"
+
+msgid "Bekleniyor…"
+msgstr "Zain…"
+
+msgid "{}: ekran görüntüsü alındı"
+msgstr "{}: argazkia eginda"
+
+msgid "Önce bir bilgisayar seçin"
+msgstr "Hautatu lehenik ordenagailu bat"
+
+msgid "Uzaktan kontrol için öğrenci bilgisayarında sistem ajanı (takip-system-agent) çalışmalı; salt izleme açılıyor"
+msgstr "Urruneko kontrolerako sistema-agenteak (takip-system-agent) martxan egon behar du ikaslearen ordenagailuan; ikusteko soilik irekitzen da"
+
+msgid "Canlı İzleme"
+msgstr "Zuzeneko ikuspegia"
+
+msgid "Fare: taşıma, sol/sağ/orta tık, sürükleme ve tekerlek öğrenciye gider. Klavye: bu pencere açıkken basılan tuşlar (Ctrl/Alt kısayolları dahil) öğrencide yazılır."
+msgstr "Sagua: mugimendua, ezker/eskuin/erdiko klikak, arrastatzea eta gurpila ikaslearengana doaz. Teklatua: leiho hau irekita dagoela sakatutako teklak (Ctrl/Alt lasterbideak barne) ikaslearen ordenagailuan idazten dira."
+
+msgid "Görüntü yaklaşık saniyede 2 kare yenilenir."
+msgstr "Irudia segundoko 2 aldiz berritzen da gutxi gorabehera."
+
+msgid "Sunucuya ulaşılamıyor — yeniden bağlanılıyor…"
+msgstr "Zerbitzaria ez dago eskuragarri — berriro konektatzen…"
+
+msgid "Öğrenciden görüntü gelmiyor ({} sn) — bağlantı bekleniyor…"
+msgstr "Ez dator irudirik ikaslearengandik ({} s) — konexioaren zain…"
+
+msgid "Pencere"
+msgstr "Leihoa"
+
+msgid "Öğrenci bilgisayarına yazılacak metin:"
+msgstr "Ikaslearen ordenagailuan idazteko testua:"
+
+msgid "Tarayıcı ekran paylaşımını desteklemiyor (paneli http://127.0.0.1:8080 adresinden açın)"
+msgstr "Nabigatzaileak ez du pantaila partekatzea onartzen (ireki panela http://127.0.0.1:8080 helbidetik)"
+
+msgid "Ekran paylaşımı iptal edildi: {}"
+msgstr "Pantaila partekatzea bertan behera utzi da: {}"
+
+msgid "Ekran yayını başladı"
+msgstr "Pantaila-emanaldia hasi da"
+
+msgid "Ekran yayını durduruldu"
+msgstr "Pantaila-emanaldia gelditu da"
+
+msgid "İpucu: bu komut yönetici yetkisi istiyor. <strong>root olarak çalıştır</strong> kutusunu işaretleyip yeniden deneyin."
+msgstr "Aholkua: agindu honek administratzaile-baimena behar du. Markatu <strong>exekutatu root gisa</strong> eta saiatu berriro."
+
+msgid "{}: uzaktan kontrol → {}"
+msgstr "{}: urruneko kontrola → {}"
+
+msgid "hata"
+msgstr "errorea"
+
+msgid "HATA"
+msgstr "ERROREA"
+
+msgid "{}: dosya teslim edildi ({})"
+msgstr "{}: fitxategia entregatuta ({})"
+
+msgid "Dosya geldi: {}/{}"
+msgstr "Fitxategia jasota: {}/{}"
+
+msgid "Yardım istiyor"
+msgstr "Laguntza eskatzen du"
+
+msgid "Bağlandı: {} ({})"
+msgstr "Konektatuta: {} ({})"
+
+msgid "Sunucuya ulaşılamıyor!"
+msgstr "Zerbitzaria ez dago eskuragarri!"
+
+msgid "Sunucu: {}"
+msgstr "Zerbitzaria: {}"
+
+msgid "anahtar etkin"
+msgstr "gakoa aktibo"
+
+msgid "ağ engelli"
+msgstr "sarea blokeatuta"
+
+msgid "Hazır"
+msgstr "Prest"
+
+msgid "Sorun var"
+msgstr "Arazo bat dago"
+
+msgid "Bu bilgisayarın yerel ağ adresi bulunamadı."
+msgstr "Ez da aurkitu ordenagailu honen sare lokaleko helbidea."
+
+msgid "Güvenlik anahtarı etkin."
+msgstr "Segurtasun-gakoa aktibo."
+
+msgid "Anahtar yok: ağdaki herhangi bir bilgisayar öğretmen sunucusu gibi davranabilir."
+msgstr "Gakorik ez: sareko edozein ordenagailuk irakaslearen zerbitzariaren itxura egin dezake."
+
+msgid "Anahtarı Yenile ve Dağıt"
+msgstr "Berritu eta banatu gakoa"
+
+msgid "Kopyalandı ✓"
+msgstr "Kopiatuta ✓"
+
+msgid "Yönetici parolası bekleniyor…"
+msgstr "Administratzailearen pasahitzaren zain…"
+
+msgid "Güvenlik duvarı: {}"
+msgstr "Suebakia: {}"
+
+msgid "Yeni güvenlik anahtarı oluşturulup {} çevrimiçi bilgisayara dağıtılacak. Şu an çevrimdışı olan bilgisayarlar bağlanamayacak ve yeniden kurulum komutu gerekecek. Devam edilsin mi?"
+msgstr "Segurtasun-gako berria sortu eta konektatutako {} ordenagailuri banatuko zaie. Orain deskonektatuta daudenek ezin izango dute konektatu eta instalazio-agindua beharko dute berriro. Jarraitu?"
+
+msgid "Güvenlik anahtarı kapatılacak ({} çevrimiçi bilgisayardan da kaldırılacak). Devam edilsin mi?"
+msgstr "Segurtasun-gakoa desaktibatuko da (konektatutako {} ordenagailutik ere kenduko da). Jarraitu?"
+
+msgid "Anahtar {} bilgisayara gönderildi; birkaç saniye içinde etkinleşecek."
+msgstr "Gakoa {} ordenagailuri bidali zaie; segundo batzuk barru aktibatuko da."
+
+msgid "Öğretmen ekranı"
+msgstr "Irakaslearen pantaila"
+
+msgid "Öğretmen ekran yayını sona erdi."
+msgstr "Irakaslearen pantaila-emanaldia amaitu da."
+
+msgid "Takip öğretmen paneline yalnızca sunucunun çalıştığı bilgisayardan erişilebilir.\nUzaktan erişim için sunucuyu TAKIP_DASHBOARD_REMOTE=1 ile başlatın.\n"
+msgstr "Takip panelera zerbitzaria martxan dagoen ordenagailutik bakarrik sar daiteke.\nUrruneko sarbiderako, abiarazi zerbitzaria TAKIP_DASHBOARD_REMOTE=1 aukerarekin.\n"
+
+msgid "Ağ bağlantısı hazır: öğrenciler bu bilgisayarı bulabilir."
+msgstr "Sarea prest: ikasleek ordenagailu hau aurki dezakete."
+
+msgid "Bu bilgisayar bir yerel ağa bağlı görünmüyor."
+msgstr "Badirudi ordenagailu hau ez dagoela sare lokal batera konektatuta."
+
+msgid "{} güvenlik duvarı öğrencilerden gelen bağlantıları engelliyor (tcp/{} ve udp/{}). Paneldeki \"Güvenlik Duvarını Düzelt\" düğmesini kullanın."
+msgstr "{} suebakiak ikasleen konexioak blokeatzen ditu (tcp/{} eta udp/{}). Erabili paneleko \"Konpondu suebakia\" botoia."
+
+msgid "Keşif paketi alınamadı; bir güvenlik duvarı udp/{} portunu engelliyor olabilir."
+msgstr "Ez da aurkikuntza-paketerik jaso; baliteke suebaki batek udp/{} ataka blokeatzea."
+
+msgid "Sunucu arka plan servisi olarak çalışıyor; yönetici parolası istenemiyor. Terminalde çalıştırın: sudo ufw allow {}/tcp && sudo ufw allow {}/udp"
+msgstr "Zerbitzaria atzeko planoko zerbitzu gisa dabil; ezin da administratzailearen pasahitza eskatu. Exekutatu terminalean: sudo ufw allow {}/tcp && sudo ufw allow {}/udp"
+
+msgid "Güvenlik duvarı kuralları eklendi."
+msgstr "Suebaki-arauak gehituta."
+
+msgid "{} çalıştırılamadı: {}"
+msgstr "Ezin izan da {} exekutatu: {}"
+
+msgid "{} klasör değil"
+msgstr "{} ez da karpeta bat"
+
+msgid "klasör oluşturulamadı: {}"
+msgstr "ezin izan da karpeta sortu: {}"
+
+msgid "Keşif: {} yanıt verdi ama anahtar uyuşmuyor, yok sayılıyor"
+msgstr "Aurkikuntza: {} zerbitzariak erantzun du, baina gakoa ez dator bat; ez da aintzat hartu"
+
+msgid "{} gönderilemedi: {}"
+msgstr "Ezin izan da {} bidali: {}"
+
+msgid "Sunum görüntüleyicisi kapatılmış; yeniden açıldı"
+msgstr "Aurkezpen-ikustailea itxita zegoen; berriro ireki da"
+
+msgid "{}\n…(çıktı kısaltıldı)"
+msgstr "{}\n…(irteera laburtuta)"
+
+msgid "Ekran yakalama yöntemi: {}"
+msgstr "Pantaila-kapturaren metodoa: {}"
+
+msgid "UYARI: Çalışan bir ekran yakalama yöntemi bulunamadı (Wayland'de grim / spectacle / gnome-screenshot; X11'de ffmpeg / imagemagick gerekir)"
+msgstr "KONTUZ: ez da funtzionatzen duen pantaila-kaptura metodorik aurkitu (Wayland: grim / spectacle / gnome-screenshot; X11: ffmpeg / imagemagick)"
+
+msgid "Öğretmen sunucusu yerel ağda aranıyor (udp/{})..."
+msgstr "Irakaslearen zerbitzaria sare lokalean bilatzen (udp/{})..."
+
+msgid "UDP keşif yanıtsız; yerel alt ağ tcp/{} taranıyor..."
+msgstr "UDP erantzunik ez; azpisare lokala arakatzen tcp/{} atakan..."
+
+msgid "Öğretmen sunucusu bulundu: {}"
+msgstr "Irakaslearen zerbitzaria aurkituta: {}"
+
+msgid "Sunucu bulunamadı; 5 sn sonra tekrar denenecek. (Elle ayar: /etc/takip/agent.conf içine SERVER=ip:8080)"
+msgstr "Zerbitzaria ez da aurkitu; 5 s barru berriro saiatuko da. (Eskuz: SERVER=ip:8080 /etc/takip/agent.conf fitxategian)"
+
+msgid "UYARI: {} sunucu kimliği doğrulanamadı (anahtar uyuşmuyor); bağlantı reddedildi"
+msgstr "KONTUZ: {} zerbitzariaren identitatea ez da egiaztatu (gakoa ez dator bat); konexioa ukatu da"
+
+msgid "Sunucuya bağlandı: {} (kimlik: {}, rol: {})"
+msgstr "Zerbitzarira konektatuta: {} (identitatea: {}, rola: {})"
+
+msgid "Geçersiz sunucu yanıtı: {}"
+msgstr "Zerbitzariaren erantzun baliogabea: {}"
+
+msgid "Sunucu {} beklenmeyen yanıt verdi: HTTP {} {}"
+msgstr "{} zerbitzariak ustekabeko erantzuna eman du: HTTP {} {}"
+
+msgid "Anahtar uyuşmuyor: /etc/takip/key dosyası öğretmen ve öğrencide aynı olmalı"
+msgstr "Gakoa ez dator bat: /etc/takip/key berdina izan behar da irakaslearengan eta ikaslearengan"
+
+msgid "Sunucuya ulaşılamıyor ({}): {}"
+msgstr "Zerbitzaria ez dago eskuragarri ({}): {}"
+
+msgid "Komut alındı: {} ({})"
+msgstr "Agindua jasota: {} ({})"
+
+msgid "mesaj gösterildi"
+msgstr "mezua erakutsita"
+
+msgid "mesaj gösterilemedi (zenity/notify-send yok)"
+msgstr "ezin izan da mezua erakutsi (zenity/notify-send falta da)"
+
+msgid "zaman aşımı ({} sn)"
+msgstr "denbora agortuta ({} s)"
+
+msgid "bash başlatılamadı"
+msgstr "ezin izan da bash abiarazi"
+
+msgid "ekran görüntüsü alındı"
+msgstr "pantaila-kaptura eginda"
+
+msgid "ekran görüntüsü alınamadı (yakalama aracı yok veya Wayland izni verilmedi)"
+msgstr "ezin izan da kaptura egin (tresnarik ez edo Wayland baimenik ez)"
+
+msgid "adres açıldı"
+msgstr "helbidea irekita"
+
+msgid "geçersiz adres veya xdg-open yok"
+msgstr "helbide baliogabea edo xdg-open falta da"
+
+msgid "{} başlatılıyor"
+msgstr "{} abiarazten"
+
+msgid "güvenlik anahtarı kaydedildi"
+msgstr "segurtasun-gakoa gordeta"
+
+msgid "güvenlik anahtarı kaldırıldı"
+msgstr "segurtasun-gakoa kenduta"
+
+msgid "anahtar dosyası yazılamadı: {}"
+msgstr "ezin izan da gako-fitxategia idatzi: {}"
+
+msgid "kilit kaldırıldı"
+msgstr "blokeoa kenduta"
+
+msgid "oturum kilidi açıldı"
+msgstr "saioa desblokeatuta"
+
+msgid "kilit zaten açık"
+msgstr "dagoeneko desblokeatuta"
+
+msgid "ekran kilitlendi (kilit katmanı)"
+msgstr "pantaila blokeatuta (blokeo-geruza)"
+
+msgid "kilitleme başarısız (python3-gi ya da ekran koruyucu yok)"
+msgstr "ezin izan da blokeatu (python3-gi edo pantaila-babeslea falta da)"
+
+msgid "geçersiz dosya kimliği"
+msgstr "fitxategi-identitate baliogabea"
+
+msgid "indirme hatası HTTP {}"
+msgstr "deskarga-errorea HTTP {}"
+
+msgid "indirme hatası: {}"
+msgstr "deskarga-errorea: {}"
+
+msgid "yazılamadı: {}"
+msgstr "ezin izan da idatzi: {}"
+
+msgid "dosya teslim penceresi kapatıldı"
+msgstr "entrega-leihoa itxita"
+
+msgid "dosya teslim penceresi açıldı"
+msgstr "entrega-leihoa irekita"
+
+msgid "dosya seçme penceresi açıldı (zenity)"
+msgstr "fitxategiak aukeratzeko leihoa irekita (zenity)"
+
+msgid "pencere açılamadı (python3-gi veya zenity gerekli)"
+msgstr "ezin izan da leihoa ireki (python3-gi edo zenity behar da)"
+
+msgid "yayın görüntüleyici kapatıldı"
+msgstr "emanaldiaren ikustailea itxita"
+
+msgid "yayın açıldı (yerel görüntüleyici, tam ekran)"
+msgstr "emanaldia irekita (ikustaile lokala, pantaila osoa)"
+
+msgid "yayın açıldı ({})"
+msgstr "emanaldia irekita ({})"
+
+msgid "yayın varsayılan tarayıcıda açıldı"
+msgstr "emanaldia nabigatzaile lehenetsian irekita"
+
+msgid "tarayıcı bulunamadı"
+msgstr "ez da nabigatzailerik aurkitu"
+
+msgid "girdi gönderilemedi: {}"
+msgstr "ezin izan da sarrera bidali: {}"
+
+msgid "bilinmeyen tuş: {}"
+msgstr "tekla ezezaguna: {}"
+
+msgid "'{}' karakteri öğrencinin klavye düzeninde ({}) yok"
+msgstr "'{}' karakterea ez dago ikaslearen teklatu-diseinuan ({})"
+
+msgid "öğrencinin klavye düzeninde ({}) olmayan karakterler atlandı: {}"
+msgstr "ikaslearen teklatu-diseinuan ({}) ez dauden karaktereak baztertuta: {}"
+
+msgid "uzaktan kontrol için öğrenci bilgisayarında takip-system-agent servisi (uinput) çalışmalı; X11'de xdotool da olur"
+msgstr "urruneko kontrolerako takip-system-agent zerbitzuak (uinput) martxan egon behar du ikaslearen ordenagailuan; X11n xdotool ere balio du"
+
+msgid "internet erişimi açıldı"
+msgstr "interneteko sarbidea irekita"
+
+msgid "internet erişimi kesildi (nftables)"
+msgstr "interneteko sarbidea etenda (nftables)"
+
+msgid "nftables hatası: {}"
+msgstr "nftables errorea: {}"
+
+msgid "root yetkisi gerekiyor: öğrenci bilgisayarında takip-system-agent servisi çalışmalı"
+msgstr "root baimena behar da: takip-system-agent zerbitzuak martxan egon behar du ikaslearen ordenagailuan"
+
+msgid "internet erişimi açıldı (iptables)"
+msgstr "interneteko sarbidea irekita (iptables)"
+
+msgid "root yetkisi gerekiyor: takip-system-agent servisi çalışmalı"
+msgstr "root baimena behar da: takip-system-agent zerbitzuak martxan egon behar du"
+
+msgid "internet erişimi kesildi (iptables)"
+msgstr "interneteko sarbidea etenda (iptables)"
+
+msgid "nftables / iptables bulunamadı"
+msgstr "ez da nftables / iptables aurkitu"
+
+msgid "eski kiosk dosyası yedeklenemedi: {}"
+msgstr "ezin izan da kiosko-fitxategi zaharraren kopia egin: {}"
+
+msgid "{} (takip-agent yazdı; panelden kaldırılır)\n{}"
+msgstr "{} (takip-agent-ek idatzia; paneletik kentzen da)\n{}"
+
+msgid "{} yazılamadı: {}"
+msgstr "ezin izan da {} idatzi: {}"
+
+msgid "öğrenci kısıtlaması açıldı (Xfce kiosk){}; masaüstü menüsü bir sonraki girişte kısıtlanır"
+msgstr "ikasleen muga aktibatuta (Xfce kioskoa){}; mahaigaineko menua hurrengo saio-hasieran mugatuko da"
+
+msgid "öğrenci kısıtlaması kaldırıldı{}"
+msgstr "ikasleen muga kenduta{}"
+
+msgid "yeniden başlatma başarısız"
+msgstr "ezin izan da berrabiarazi"
+
+msgid "kapatma başarısız"
+msgstr "ezin izan da itzali"
+
+msgid "oturum kapatılamadı"
+msgstr "ezin izan da saioa itxi"
+
+msgid "bilinmeyen güç işlemi: {}"
+msgstr "energia-eragiketa ezezaguna: {}"
+
+msgid "Başka bir takip-agent ({}) çalışıyor, bitmesi bekleniyor"
+msgstr "Beste takip-agent bat ({}) martxan dago, amaitzeko zain"
+
+msgid "Grafik oturum bulundu: WAYLAND_DISPLAY={} DISPLAY={} masaüstü={}"
+msgstr "Saio grafikoa aurkituta: WAYLAND_DISPLAY={} DISPLAY={} mahaigaina={}"
+
+msgid "Grafik oturum sona erdi, çıkılıyor"
+msgstr "Saio grafikoa amaitu da, irteten"
+
+msgid "Başlatıldı {} — kimlik: {}, rol: {}, sunucu: {}{}"
+msgstr "Abiarazita {} — identitatea: {}, rola: {}, zerbitzaria: {}{}"
+
+msgid "Takip Öğretmen Paneli"
+msgstr "Takip irakasle-panela"
+
+msgid "Laboratuvar Yönetim Sistemi"
+msgstr "Informatika-gelaren kudeaketa-sistema"
+
+msgid "Wayland Linux laboratuvar bilgisayarlarını izleyin ve yönetin"
+msgstr "Zaindu eta kudeatu gelako Linux Wayland ordenagailuak"
+
+msgid "Tüm Öğrenci Ekranlarını Kilitle"
+msgstr "Blokeatu ikasle guztien pantailak"
+
+msgid "Sınıf İnternetini Kes (nftables)"
+msgstr "Eten gelako internet (nftables)"
+
+msgid "Tüm Kısıtlamaları Kaldır"
+msgstr "Kendu muga guztiak"
+
+msgid "{} ekranı"
+msgstr "{} pantaila"
+
+msgid "Oturum sona erdi"
+msgstr "Saioa amaitu da"
+
+msgid "Hata {}"
+msgstr "{} errorea"
+
+msgid "hiç"
+msgstr "inoiz ez"
+
+msgid "{} sn önce"
+msgstr "duela {} s"
+
+msgid "{} dk önce"
+msgstr "duela {} min"
+
+msgid "{} sa önce"
+msgstr "duela {} h"
+
+msgid "Yeni parolalar aynı değil."
+msgstr "Pasahitz berriak ez datoz bat."
+
+msgid "Görüntü yok"
+msgstr "Irudirik ez"
+
+msgid "Makine filodan çıkarılmış"
+msgstr "Makina flotatik kendu da"
+
+msgid "Makine çevrimdışı"
+msgstr "Makina deskonektatuta dago"
+
+msgid "Ajan bu özelliği desteklemiyor (uzakyonetim-ajan 0.1.0-14 ve sonrası gerekir)"
+msgstr "Agenteak ez du eginbide hau onartzen (uzakyonetim-ajan 0.1.0-14 edo berriagoa behar da)"
+
+msgid "Makinenin yerel politikası ad değiştirmeyi kapatıyor"
+msgstr "Makinaren tokiko politikak ez du izena aldatzen uzten"
+
+msgid "Bilgisayarın adını (hostname) değiştir"
+msgstr "Aldatu ordenagailuaren izena (hostname)"
+
+msgid "Adı değiştir"
+msgstr "Aldatu izena"
+
+msgid "Yeni bilgisayar adı"
+msgstr "Ordenagailuaren izen berria"
+
+msgid "İngilizce harf, rakam ve kısa çizgi; Türkçe harf, boşluk ve nokta olmaz (ör. tahta-12, Lab1-Sinif3). "
+msgstr "Ingeles-hizkiak, zenbakiak eta marratxoa; turkierazko hizkirik, zuriunerik edo punturik ez (adib. tahta-12, Lab1-Gela3). "
+
+msgid "Ad makinede hemen değişir; açık oturumlardaki bazı uygulamalar için oturumu kapatıp açmak ya da yeniden başlatmak gerekebilir."
+msgstr "Izena berehala aldatzen da makinan; irekitako saioetako aplikazio batzuek berriro saioa hastea edo berrabiaraztea behar dezakete."
+
+msgid "Ad aynı."
+msgstr "Izena bera da."
+
+msgid "{} — Bilgisayar adı"
+msgstr "{} — Ordenagailuaren izena"
+
+msgid "Ajan bu özelliği desteklemiyor (uzakyonetim-ajan 0.1.0-15 ve sonrası gerekir)"
+msgstr "Agenteak ez du eginbide hau onartzen (uzakyonetim-ajan 0.1.0-15 edo berriagoa behar da)"
+
+msgid "Makinenin yerel politikası ağ ayarını kapatıyor"
+msgstr "Makinaren tokiko politikak ez ditu sare-ezarpenak onartzen"
+
+msgid "Ethernet / Wi-Fi bağlantılarına statik IP ya da DHCP"
+msgstr "IP finkoa edo DHCP Ethernet / Wi-Fi konexioetarako"
+
+msgid "IP değiştir"
+msgstr "Aldatu IPa"
+
+msgid "Uygulanıyor"
+msgstr "Aplikatzen"
+
+msgid "Uygulandı"
+msgstr "Aplikatuta"
+
+msgid "Geri alındı"
+msgstr "Atzera eginda"
+
+msgid "Hata"
+msgstr "Errorea"
+
+msgid "Bağlantılar yükleniyor…"
+msgstr "Konexioak kargatzen…"
+
+msgid "{} — IP ayarı"
+msgstr "{} — IP ezarpena"
+
+msgid "Son değişiklik ({}): "
+msgstr "Azken aldaketa ({}): "
+
+msgid "Ethernet ya da Wi-Fi bağlantısı yok."
+msgstr "Ez dago Ethernet edo Wi-Fi konexiorik."
+
+msgid "ağ geçidi {}"
+msgstr "atebidea {}"
+
+msgid "Statik: {}"
+msgstr "Finkoa: {}"
+
+msgid "DHCP (otomatik)"
+msgstr "DHCP (automatikoa)"
+
+msgid "Yöntem: {}"
+msgstr "Metodoa: {}"
+
+msgid "Şu an: {}"
+msgstr "Orain: {}"
+
+msgid "adres yok"
+msgstr "helbiderik ez"
+
+msgid "Etkin değil"
+msgstr "Ez-aktiboa"
+
+msgid "Ajan sunucuya bu bağlantıdan ulaşıyor"
+msgstr "Agentea konexio honetatik iristen da zerbitzarira"
+
+msgid "sunucu bağlantısı"
+msgstr "zerbitzariarekiko konexioa"
+
+msgid "Düzenle"
+msgstr "Editatu"
+
+msgid "IP adresi / ağ öneki"
+msgstr "IP helbidea / sare-aurrizkia"
+
+msgid "Ağ geçidi (boş bırakılabilir)"
+msgstr "Atebidea (hutsik utz daiteke)"
+
+msgid "DNS sunucuları (boşlukla ayırın, en çok 3)"
+msgstr "DNS zerbitzariak (zuriunez bereizita, gehienez 3)"
+
+msgid "Otomatik (DHCP)"
+msgstr "Automatikoa (DHCP)"
+
+msgid "Statik IP"
+msgstr "IP finkoa"
+
+msgid "Bu bağlantı sunucuyla iletişimde kullanılıyor: adres değişince makine kısa süre çevrimdışı görünür. "
+msgstr "Konexio hau zerbitzariarekin komunikatzeko erabiltzen da: helbidea aldatzean makina une batez deskonektatuta agertuko da. "
+
+msgid "Yeni ayarla 60 saniye içinde sunucuya ulaşamazsa makine eski ayara kendiliğinden döner."
+msgstr "Ezarpen berriarekin 60 segundotan zerbitzarira iristen ez bada, makina bere kabuz itzuliko da aurrekora."
+
+msgid "Bağlantı kısa süre kopup yeniden kurulur. Sunucuya ulaşılamazsa eski ayara dönülür."
+msgstr "Konexioa une batez etengo da eta berrezarriko da. Zerbitzaria eskuragarri ez badago, aurreko ezarpenera itzuliko da."
+
+msgid "Bağlantı şu an etkin değil: ayar kaydedilir, bir sonraki bağlanmada geçerli olur."
+msgstr "Konexioa orain ez dago aktibo: ezarpena gorde egiten da eta hurrengo konexioan izango da indarrean."
+
+msgid "Uygula"
+msgstr "Aplikatu"
+
+msgid "statik {}"
+msgstr "finkoa {}"
+
+msgid "{} — \"{}\" bağlantısı {} olarak ayarlansın mı?\n\nMakine kısa süre çevrimdışı görünecek; sunucuya ulaşamazsa 60 sn içinde eski ayara döner."
+msgstr "{} — \"{}\" konexioa {} gisa ezarri?\n\nMakina une batez deskonektatuta agertuko da; zerbitzarira iristen ez bada, 60 s-tan aurreko ezarpenera itzuliko da."
+
+msgid "Gönderildi: {}. Makine birkaç saniye içinde uygular; {} sn içinde sunucuya ulaşamazsa eski ayara döner. Sonucu görmek için yaklaşık bir dakika sonra \"Yenile\"ye basın."
+msgstr "Bidalita: {}. Makinak segundo gutxitan aplikatuko du; {} s-tan zerbitzarira iristen ez bada, aurreko ezarpenera itzuliko da. Emaitza ikusteko, sakatu \"Freskatu\" minutu bat barru gutxi gorabehera."
+
+msgid "Kaydedildi: {} (bağlantı etkin olunca geçerli)."
+msgstr "Gordeta: {} (konexioa aktibo dagoenean izango da indarrean)."
+
+msgid "Kullanıcılar"
+msgstr "Erabiltzaileak"
+
+msgid "Bu bilgisayarda yeni oturum hesabı aç (Bacak Onay ile)"
+msgstr "Sortu kontu berria ordenagailu honetan (Bacak Onay bidez)"
+
+msgid "Makine çevrimdışı ya da yerel politikası hesap açmayı kapatıyor"
+msgstr "Makina deskonektatuta dago edo haren tokiko politikak ez du kontuak sortzen uzten"
+
+msgid "+ Kullanıcı ekle"
+msgstr "+ Gehitu erabiltzailea"
+
+msgid "iptal"
+msgstr "utzi"
+
+msgid "Çevrimiçi"
+msgstr "Konektatuta"
+
+msgid "Son görülme: {}"
+msgstr "Azkenekoz ikusia: {}"
+
+msgid "Oturum: {}"
+msgstr "Saioa: {}"
+
+msgid "Giriş ekranı"
+msgstr "Saio-hasierako pantaila"
+
+msgid "Süreci sonlandır"
+msgstr "Amaitu prozesua"
+
+msgid "Cihazı engelle"
+msgstr "Blokeatu gailua"
+
+msgid "Karantinaya al"
+msgstr "Jarri berrogeialdian"
+
+msgid "Cihaza izin ver"
+msgstr "Baimendu gailua"
+
+msgid "İzin listesine ekle"
+msgstr "Gehitu baimendutakoen zerrendara"
+
+msgid "Kargu: bağımsız (olaylar makinede kalır)"
+msgstr "Kargu: independentea (gertaerak makinan geratzen dira)"
+
+msgid "{} önemli olay (24 sa)"
+msgstr "{} gertaera garrantzitsu (24 h)"
+
+msgid "son 24 saatte önemli olay yok"
+msgstr "gertaera garrantzitsurik ez azken 24 orduetan"
+
+msgid "Tüm makineler"
+msgstr "Makina guztiak"
+
+msgid "{}: {} — {}\nEylem makinede hemen uygulanır ve denetim kaydına yazılır."
+msgstr "{}: {} — {}\nEkintza berehala aplikatzen da makinan eta auditoria-erregistroan idazten da."
+
+msgid "Uygulanıyor…"
+msgstr "Aplikatzen…"
+
+msgid "Makinenin Kargu'su"
+msgstr "Makinaren Kargu"
+
+msgid "skor {}"
+msgstr "puntuazioa {}"
+
+msgid "YZ ({})"
+msgstr "AA ({})"
+
+msgid "kural motoru"
+msgstr "arau-motorra"
+
+msgid "Önerilen adımlar"
+msgstr "Gomendatutako urratsak"
+
+msgid "Makine çevrimdışı."
+msgstr "Makina deskonektatuta dago."
+
+msgid "Bu makinenin yerel Kargu ayarı (uzak_eylem = {}) bu eylemleri sunucuya açmıyor."
+msgstr "Makina honetako Karguren tokiko ezarpenak (uzak_eylem = {}) ez dizkio ekintza hauek zerbitzariari irekitzen."
+
+msgid "Ayrıntı"
+msgstr "Xehetasunak"
+
+msgid "Olaylar"
+msgstr "Gertaerak"
+
+msgid "Durum"
+msgstr "Egoera"
+
+msgid "Portlar"
+msgstr "Atakak"
+
+msgid "Cihazlar"
+msgstr "Gailuak"
+
+msgid "Karantina"
+msgstr "Berrogeialdia"
+
+msgid "Kayıtlı olay yok."
+msgstr "Ez dago erregistratutako gertaerarik."
+
+msgid "yalnız izleme"
+msgstr "zaintza soilik"
+
+msgid "koruyucu eylemler"
+msgstr "babes-ekintzak"
+
+msgid "tüm eylemler"
+msgstr "ekintza guztiak"
+
+msgid "Ekran"
+msgstr "Pantaila"
+
+msgid "Kargu {} · istemci kipi · sunucuya izin verilen: {}"
+msgstr "Kargu {} · bezero modua · zerbitzariari baimendua: {}"
+
+msgid "Kayıt yok."
+msgstr "Erregistrorik ez."
+
+msgid "Kargu {} · {} saattir çalışıyor"
+msgstr "Kargu {} · {} ordu martxan"
+
+msgid "Son 24 saat: {} kritik · {} yüksek · {} orta"
+msgstr "Azken 24 orduak: {} kritiko · {} altu · {} ertain"
+
+msgid "Politika: USB {} · çalıştırma {}"
+msgstr "Politika: USB {} · exekuzioa {}"
+
+msgid "Sertlik: {}/{} ayar uygun · YZ: {}"
+msgstr "Sendotzea: {}/{} ezarpen egoki · AA: {}"
+
+msgid "kapalı"
+msgstr "desaktibatuta"
+
+msgid "Proto"
+msgstr "Proto"
+
+msgid "Yerel"
+msgstr "Lokala"
+
+msgid "Uzak"
+msgstr "Urrunekoa"
+
+msgid "Süreç"
+msgstr "Prozesua"
+
+msgid "Sonlandır"
+msgstr "Amaitu"
+
+msgid "Cihaz"
+msgstr "Gailua"
+
+msgid "Veri yolu"
+msgstr "Busa"
+
+msgid "Engelle"
+msgstr "Blokeatu"
+
+msgid "İzin ver"
+msgstr "Baimendu"
+
+msgid "Zaman"
+msgstr "Ordua"
+
+msgid "Şimdi ekran al"
+msgstr "Egin argazkia orain"
+
+msgid "{} filodan çıkarılsın mı? Ajanın sertifikası iptal edilir; yeniden eklemek için yeni katılım kodu gerekir."
+msgstr "{} flotatik kendu? Agentearen ziurtagiria baliogabetzen da; berriro gehitzeko sartze-kode berri bat beharko da."
+
+msgid "Filodan çıkar"
+msgstr "Kendu flotatik"
+
+msgid "{} — Ekran"
+msgstr "{} — Pantaila"
+
+msgid "{} · ajan {} · kayıt {}"
+msgstr "{} · agentea {} · erregistroa {}"
+
+msgid "geçmiş"
+msgstr "historia"
+
+msgid "yükleniyor…"
+msgstr "kargatzen…"
+
+msgid "statik"
+msgstr "finkoa"
+
+msgid "makine çevrimdışı"
+msgstr "makina deskonektatuta"
+
+msgid "ajan bildirmiyor (uzakyonetim-ajan 0.1.0-15 ve sonrası)"
+msgstr "agenteak ez du jakinarazten (uzakyonetim-ajan 0.1.0-15 eta berriagoak)"
+
+msgid "Kullanıcılar yükleniyor…"
+msgstr "Erabiltzaileak kargatzen…"
+
+msgid "{} — Kullanıcılar"
+msgstr "{} — Erabiltzaileak"
+
+msgid "hesap açma"
+msgstr "kontuak sortzea"
+
+msgid "hesap silme"
+msgstr "kontuak ezabatzea"
+
+msgid "ekran izleme"
+msgstr "pantaila zaintzea"
+
+msgid "bilgisayar adı"
+msgstr "ordenagailuaren izena"
+
+msgid "ağ ayarı"
+msgstr "sare-ezarpena"
+
+msgid "Bu makinenin yerel politikası kapalı tutuyor: {}"
+msgstr "Makina honen tokiko politikak hau blokeatzen du: {}"
+
+msgid "yalnız parola"
+msgstr "pasahitza bakarrik"
+
+msgid " yönetici"
+msgstr " administratzailea"
+
+msgid "Bacak Onay kaldır"
+msgstr "Kendu Bacak Onay"
+
+msgid "Bacak Onay kur"
+msgstr "Ezarri Bacak Onay"
+
+msgid "Normal kullanıcı yok."
+msgstr "Ez dago erabiltzaile arruntik."
+
+msgid "{} için Bacak Onay kaldırılsın mı? Giriş yalnız parolayla yapılır."
+msgstr "{} erabiltzailearen Bacak Onay kendu? Pasahitzarekin bakarrik sartuko da."
+
+msgid "{} hesabı {} makinesinden silinsin mi?\nEv dizini ve içindeki tüm dosyalar da silinir; geri alınamaz."
+msgstr "{} kontua {} makinatik ezabatu?\nKarpeta pertsonala eta bertako fitxategi guztiak ere ezabatuko dira; ezin da desegin."
+
+msgid "Yeni hesap"
+msgstr "Kontu berria"
+
+msgid "Ad Soyad"
+msgstr "Izen-abizenak"
+
+msgid "İlk parola (en az 8 karakter)"
+msgstr "Lehen pasahitza (gutxienez 8 karaktere)"
+
+msgid " Bacak Onay iki adımlı girişi kur"
+msgstr " Ezarri Bacak Onay bi urratseko sarrera"
+
+msgid " İlk girişte kendi parolasını belirlesin"
+msgstr " Bere pasahitza aukeratu dezala lehen sarreran"
+
+msgid "Önerilir: verdiğiniz ilk parola yalnız ilk giriş için geçerli olur, sonrasını siz de bilmezsiniz."
+msgstr "Gomendatua: zuk emandako lehen pasahitzak lehen sarrerarako bakarrik balio du; hurrengoa zuk ere ez dakizu."
+
+msgid "Hesabı aç"
+msgstr "Sortu kontua"
+
+msgid "Telefondaki 6 haneli kod"
+msgstr "Telefonoko 6 zifrako kodea"
+
+msgid "✓ {}@{} için iki adımlı giriş etkin. Turan giriş ekranı paroladan sonra kodu soracak."
+msgstr "✓ Bi urratseko sarrera aktibo {}@{} kontuan. Turan sarrera-pantailak kodea eskatuko du pasahitzaren ondoren."
+
+msgid "Kullanıcılara dön"
+msgstr "Itzuli erabiltzaileetara"
+
+msgid "Onayla ve etkinleştir"
+msgstr "Berretsi eta aktibatu"
+
+msgid "{}@{} — Bacak Onay kaydı"
+msgstr "{}@{} — Bacak Onay erregistroa"
+
+msgid "Kullanıcı telefonunda Bacak Onay → QR tara ile bu kodu okutsun, ardından uygulamada görünen kodu aşağıya girin."
+msgstr "Erabiltzaileak kode hau telefonoan eskaneatu behar du: Bacak Onay → Eskaneatu QR; gero idatzi behean aplikazioak erakusten duen kodea."
+
+msgid "Bacak Onay QR kodu"
+msgstr "Bacak Onay QR kodea"
+
+msgid "Kamera yoksa elle giriş anahtarı:"
+msgstr "Kamerarik ez badago, eskuz idazteko gakoa:"
+
+msgid "Bu QR bir kez gösterilir ve sunucuda saklanmaz. 10 dakika içinde onaylanmazsa geçersiz olur."
+msgstr "QR hau behin bakarrik erakusten da eta ez da zerbitzarian gordetzen. 10 minututan berresten ez bada, iraungi egiten da."
+
+msgid "Doğrulama kodu"
+msgstr "Egiaztapen-kodea"
+
+msgid "giriş yaptı"
+msgstr "sartu da"
+
+msgid "yanlış PIN"
+msgstr "PIN okerra"
+
+msgid "kilitliyken denedi"
+msgstr "saiakera blokeoan"
+
+msgid "hesap: {}"
+msgstr "kontua: {}"
+
+msgid "hiç kullanılmadı"
+msgstr "inoiz erabili gabe"
+
+msgid "Değiştir"
+msgstr "Aldatu"
+
+msgid "desteklemiyor (eski ajan ya da yerel politika kapalı)"
+msgstr "ez da onartzen (agente zaharra edo tokiko politikak desaktibatuta)"
+
+msgid "henüz eşitlenmedi"
+msgstr "oraindik sinkronizatu gabe"
+
+msgid "bağlanınca eşitlenecek"
+msgstr "konektatzean sinkronizatuko da"
+
+msgid "{} PIN geçerli · {}"
+msgstr "{} PIN baliozko · {}"
+
+msgid "Son giriş"
+msgstr "Azken sarrera"
+
+msgid "Değişiklik"
+msgstr "Aldaketa"
+
+msgid "Henüz giriş PIN'i yok."
+msgstr "Oraindik ez dago sarrerako PINik."
+
+msgid "Makinelerde durum"
+msgstr "Egoera makinetan"
+
+msgid "✓ Çevrimiçi makineler eşitlendi."
+msgstr "✓ Konektatutako makinak sinkronizatuta daude."
+
+msgid "Şimdi eşitle"
+msgstr "Sinkronizatu orain"
+
+msgid "Son PIN girişleri (filo)"
+msgstr "PIN bidezko azken sarrerak (flota)"
+
+msgid "kişisel PIN"
+msgstr "PIN pertsonala"
+
+msgid "Henüz PIN ile giriş yok."
+msgstr "Oraindik ez da PIN bidez sartu inor."
+
+msgid "{} — değiştir"
+msgstr "{} — aldatu"
+
+msgid "Yeni giriş PIN'i"
+msgstr "Sarrerako PIN berria"
+
+msgid "Öğretmenin adı"
+msgstr "Irakaslearen izena"
+
+msgid "Açılacak hesap (her makinede bu adla)"
+msgstr "Irekiko den kontua (makina guztietan izen honekin)"
+
+msgid "Yeni PIN (boş: değişmez)"
+msgstr "PIN berria (hutsik: aldatu gabe)"
+
+msgid "PIN filodaki bütün makinelerde geçerlidir: o hesabın bulunduğu her makinenin Turan giriş ekranında Öğretmen → PIN ile Giriş. "
+msgstr "PINak flotako makina guztietan balio du: kontu hori duen makina bakoitzeko Turan sarrera-pantailan, Irakaslea → Sartu PIN bidez. "
+
+msgid "Hesabın olmadığı ya da yönetici (sudo) olduğu makinede uygulanmaz. Aynı hesapta iki öğretmen aynı PIN'i kullanamaz. "
+msgstr "Ez da aplikatzen kontua ez dagoen edo administratzailea (sudo) den tokian. Bi irakaslek ezin dute PIN bera erabili kontu berean. "
+
+msgid "PIN yalnız özet olarak saklanır."
+msgstr "PINa laburpen kriptografiko gisa bakarrik gordetzen da."
+
+msgid "Kaydet"
+msgstr "Gorde"
+
+msgid "PIN'i tanımla"
+msgstr "Ezarri PINa"
+
+msgid "PIN'ler aynı değil"
+msgstr "PINak ez datoz bat"
+
+msgid "✓ {} için PIN güncellendi; çevrimiçi makinelere gönderiliyor."
+msgstr "✓ {} erabiltzailearen PINa eguneratuta; konektatutako makinetara bidaltzen."
+
+msgid "✓ {} için PIN tanımlandı; çevrimiçi makinelere gönderiliyor."
+msgstr "✓ {} erabiltzailearen PINa ezarrita; konektatutako makinetara bidaltzen."
+
+msgid "{} öğretmeninin giriş PIN'i bütün filodan silinsin mi?"
+msgstr "{} irakaslearen sarrerako PINa flota osotik ezabatu?"
+
+msgid "✓ {} için PIN silindi; makinelerden kaldırılıyor."
+msgstr "✓ {} erabiltzailearen PINa ezabatuta; makinetatik kentzen."
+
+msgid "Elle kopyalayın"
+msgstr "Kopiatu eskuz"
+
+msgid "Komutu kopyala"
+msgstr "Kopiatu agindua"
+
+msgid "Makine ekle"
+msgstr "Gehitu makina"
+
+msgid "Eklenecek BacakOS makinesinde (uzakyonetim-ajan kurulu) şu komutu çalıştırın:"
+msgstr "Exekutatu agindu hau gehitu nahi duzun BacakOS makinan (uzakyonetim-ajan instalatuta duela):"
+
+msgid "Kod tek kullanımlıktır ve {} dakika geçerlidir. Sunucunun CA parmak izini içerir; makine yalnızca bu sunucuya bağlanır."
+msgstr "Kodeak behin bakarrik balio du, {} minutuz. Zerbitzariaren CA hatz-marka darama; makina zerbitzari honetara bakarrik konektatzen da."
+
+msgid "Ardından makinede: sudo systemctl enable --now uzakyonetim-ajan"
+msgstr "Gero, makinan: sudo systemctl enable --now uzakyonetim-ajan"
+
+msgid "Kaydedildi; bağlı makinelere hemen iletildi."
+msgstr "Gordeta; konektatutako makinei berehala bidalita."
+
+msgid "{} panel yöneticiliğinden çıkarılsın mı? Panelde açık oturumu hemen kapanır; bilgisayarlardaki hesaplara dokunulmaz."
+msgstr "{} paneleko administratzaileetatik kendu? Panelean irekitako saioa berehala ixten da; ordenagailuetako kontuak ez dira ukitzen."
+
+msgid "{}, telefonunda Bacak Onay → QR tara ile bu kodu okutsun, ardından uygulamadaki kodu girin."
+msgstr "{} erabiltzaileak kode hau telefonoan eskaneatu behar du: Bacak Onay → Eskaneatu QR; gero idatzi aplikazioko kodea."
+
+msgid "10 dakika içinde onaylanmazsa geçersiz olur."
+msgstr "10 minututan berresten ez bada, iraungi egiten da."
+
+msgid "{} — yeni panel yöneticisi"
+msgstr "{} — paneleko administratzaile berria"
+
+msgid "✓ {} artık panele giriş yapabilir."
+msgstr "✓ {} orain panelera sar daiteke."
+
+msgid "Henüz yönetici yok. Paket kurulumunun yazdığı kurulum bağlantısıyla açın."
+msgstr "Oraindik ez dago administratzailerik. Ireki orria paketearen instalazioak erakutsitako konfigurazio-estekarekin."
+
+msgid "Bağlantıyı sunucuda görmek için:"
+msgstr "Esteka zerbitzarian ikusteko:"
+
+msgid "ve adresin sonuna #kurulum=<jeton> ekleyin."
+msgstr "eta gehitu #kurulum=<tokena> helbidearen amaieran."
+
+msgid "Parola (en az 12 karakter)"
+msgstr "Pasahitza (gutxienez 12 karaktere)"
+
+msgid "Uzak Yönetim"
+msgstr "Urruneko kudeaketa"
+
+msgid "BacakOS filo yönetimi"
+msgstr "BacakOS flotaren kudeaketa"
+
+msgid "Bacak Onay kodu"
+msgstr "Bacak Onay kodea"
+
+msgid "Giriş"
+msgstr "Sartu"
+
+msgid "Parolamı unuttum"
+msgstr "Pasahitza ahaztu dut"
+
+msgid "Telefonunuzdaki Bacak Onay koduyla kimliğinizi doğrulayın ve yeni bir parola belirleyin. Panele yeni parola kaydedildikten sonra girilir; eski parolayla açılmış oturumlar kapanır."
+msgstr "Berretsi zure identitatea telefonoko Bacak Onay kodearekin eta aukeratu pasahitz berria. Gorde ondoren sartuko zara panelera; zaharrarekin irekitako saioak itxi egiten dira."
+
+msgid "Yeni parola (en az 12 karakter)"
+msgstr "Pasahitz berria (gutxienez 12 karaktere)"
+
+msgid "Yeni parola (tekrar)"
+msgstr "Pasahitz berria (errepikatu)"
+
+msgid "Parolayı değiştir ve gir"
+msgstr "Aldatu pasahitza eta sartu"
+
+msgid "Girişe dön"
+msgstr "Itzuli sarrerara"
+
+msgid "İlk kurulum — panel yöneticisini oluşturun"
+msgstr "Lehen konfigurazioa — sortu paneleko administratzailea"
+
+msgid "Makineler"
+msgstr "Makinak"
+
+msgid "Giriş PIN'leri"
+msgstr "Sarrerako PINak"
+
+msgid "Denetim kaydı"
+msgstr "Auditoria-erregistroa"
+
+msgid "+ Makine ekle"
+msgstr "+ Gehitu makina"
+
+msgid "Çıkış"
+msgstr "Irten"
+
+msgid "Henüz makine yok. \"+ Makine ekle\" ile bir katılım kodu oluşturun."
+msgstr "Oraindik ez dago makinarik. Sortu sartze-kode bat \"+ Gehitu makina\" botoiarekin."
+
+msgid "Öğretmenlerin Turan giriş ekranında (Öğretmen → PIN ile Giriş) kullandığı PIN'ler. Burada tanımlanan PIN filodaki bütün makinelerde geçerlidir; her giriş hangi öğretmenin PIN'iyle ve hangi makinede yapıldığıyla birlikte kaydedilir (90 gün)."
+msgstr "Irakasleek Turan sarrera-pantailan (Irakaslea → Sartu PIN bidez) erabiltzen dituzten PINak. Hemen ezarritako PINak flotako makina guztietan balio du; sarrera bakoitza irakaslearekin eta makinarekin erregistratzen da (90 egun)."
+
+msgid "Makine"
+msgstr "Makina"
+
+msgid "En az önem"
+msgstr "Gutxieneko larritasuna"
+
+msgid "Hepsi"
+msgstr "Guztiak"
+
+msgid "Düşük"
+msgstr "Baxua"
+
+msgid "Yüksek"
+msgstr "Altua"
+
+msgid "Kritik"
+msgstr "Kritikoa"
+
+msgid "Kargu koruma kalkanının olayları. Yalnız yerel yöneticinin Kargu panelinde \"Olayları Uzak Yönetim sunucusuna gönder\"i açtığı makinelerden gelir; bağımsız çalışan makinelerin olayları makineden çıkmaz. 30 gün saklanır."
+msgstr "Kargu babes-ezkutuaren gertaerak. Tokiko administratzaileak Karguren panelean \"Bidali gertaerak Urruneko kudeaketa zerbitzarira\" aktibatu duen makinetatik bakarrik datoz; makina independenteenak ez dira makinatik ateratzen. 30 egunez gordetzen dira."
+
+msgid "Bu süzgeçle olay yok."
+msgstr "Ez dago gertaerarik iragazki honekin."
+
+msgid "Önem"
+msgstr "Larritasuna"
+
+msgid "Olay"
+msgstr "Gertaera"
+
+msgid "Özne"
+msgstr "Subjektua"
+
+msgid "Yönetici"
+msgstr "Administratzailea"
+
+msgid "İşlem"
+msgstr "Ekintza"
+
+msgid "Sonuç"
+msgstr "Emaitza"
+
+msgid "Ekran izleme"
+msgstr "Pantaila zaintzea"
+
+msgid "Ekran görüntüsü aralığı"
+msgstr "Argazkien maiztasuna"
+
+msgid "Kapalı"
+msgstr "Desaktibatuta"
+
+msgid "30 saniye"
+msgstr "30 segundo"
+
+msgid "1 dakika"
+msgstr "Minutu 1"
+
+msgid "5 dakika"
+msgstr "5 minutu"
+
+msgid "15 dakika"
+msgstr "15 minutu"
+
+msgid "1 saat"
+msgstr "Ordu 1"
+
+msgid "İzleme açıkken makinelerin ekranında \"İzleniyor\" göstergesi görünür."
+msgstr "Zaintza aktibo dagoenean, makinen pantailak \"Zaintzapean\" adierazlea erakusten du."
+
+msgid "Panel yöneticileri"
+msgstr "Paneleko administratzaileak"
+
+msgid "Bu panele giriş yapabilen kişiler. Her biri kendi parolası ve Bacak Onay koduyla girer."
+msgstr "Panel honetara sar daitezkeen pertsonak. Bakoitza bere pasahitzarekin eta Bacak Onay kodearekin sartzen da."
+
+msgid "Buradan eklenen kişi bilgisayarlarda hesap açmaz. Bir bilgisayara oturum açacak kullanıcı eklemek için Makineler'de o bilgisayarın kartındaki \"+ Kullanıcı ekle\" düğmesini kullanın."
+msgstr "Hemen gehitutakoak ez du konturik izango ordenagailuetan. Ordenagailu batean saioa hasiko duen erabiltzailea gehitzeko, erabili ordenagailu horren fitxako \"+ Gehitu erabiltzailea\" botoia Makinak atalean."
+
+msgid "Yeni panel yöneticisi"
+msgstr "Paneleko administratzaile berria"
+
+msgid "nmcli çalıştırılamadı: {}"
+msgstr "ezin izan da nmcli exekutatu: {}"
+
+msgid "bağlantı etkinleşmedi"
+msgstr "konexioa ez da aktibatu"
+
+msgid "statik {}, ağ geçidi {}"
+msgstr "finkoa {}, atebidea {}"
+
+msgid "bağlantı kimliği geçersiz"
+msgstr "konexio-identifikatzaile baliogabea"
+
+msgid "bağlantı bulunamadı (yalnız Ethernet ve Wi-Fi)"
+msgstr "ez da konexioa aurkitu (Ethernet eta Wi-Fi bakarrik)"
+
+msgid "başka bir ağ değişikliği sürüyor; biraz sonra yeniden deneyin"
+msgstr "beste sare-aldaketa bat abian da; saiatu berriro geroago"
+
+msgid "{} (bağlantı etkin değil; bir sonraki bağlanmada geçerli)"
+msgstr "{} (konexioa ez dago aktibo; hurrengo konexioan balioko du)"
+
+msgid "yeni ayarla {} sn içinde sunucuya ulaşılamadı"
+msgstr "ezarpen berriarekin ez da zerbitzarira iritsi {} s-tan"
+
+msgid "{}: {}; eski ayara dönüldü"
+msgstr "{}: {}; aurreko ezarpenera itzuli da"
+
+msgid "{}: {}; eski ayar da kurulamadı: {}"
+msgstr "{}: {}; aurreko ezarpena ere ezin izan da berrezarri: {}"
+
+msgid "katılım kodu 'uzy1.' ile başlamalı"
+msgstr "sartze-kodeak 'uzy1.' hasiera izan behar du"
+
+msgid "katılım kodu bozuk"
+msgstr "sartze-kodea hondatuta"
+
+msgid "katılım kodundaki parmak izi geçersiz"
+msgstr "hatz-marka baliogabea sartze-kodean"
+
+msgid "kargud'a bağlanılamadı: {}"
+msgstr "ezin izan da kargud-era konektatu: {}"
+
+msgid "kargud yanıtı: {}"
+msgstr "kargud-en erantzuna: {}"
+
+msgid "kargud yanıt vermedi"
+msgstr "kargud-ek ez du erantzun"
+
+msgid "kargud hata döndürdü"
+msgstr "kargud-ek errorea itzuli du"
+
+msgid "bu makinede Kargu çalışmıyor"
+msgstr "Kargu ez dabil makina honetan"
+
+msgid "bu makinede Kargu bağımsız çalışıyor (calisma_kipi = bagimsiz)"
+msgstr "Kargu modu independentean dabil makina honetan (calisma_kipi = bagimsiz)"
+
+msgid "geçersiz hedef"
+msgstr "helburu baliogabea"
+
+msgid "kargud bağlantıyı kapattı"
+msgstr "kargud-ek konexioa itxi du"
+
+msgid "kargud akışı kapandı"
+msgstr "kargud-en jarioa itxi da"
+
+msgid "katılım kodu gerekli"
+msgstr "sartze-kodea behar da"
+
+msgid "bu makine zaten kayıtlı; yeniden kaydetmek için --zorla ekleyin"
+msgstr "makina hau erregistratuta dago; berriro erregistratzeko gehitu --zorla"
+
+msgid "sunucu yanıt vermedi"
+msgstr "zerbitzariak ez du erantzun"
+
+msgid "sunucu kaydı reddetti: {}"
+msgstr "zerbitzariak erregistroa ukatu du: {}"
+
+msgid "beklenmeyen yanıt"
+msgstr "ustekabeko erantzuna"
+
+msgid "sunucunun gönderdiği CA sabitlenen parmak iziyle eşleşmiyor"
+msgstr "zerbitzariak bidalitako CA ez dator bat finkatutako hatz-markarekin"
+
+msgid "kayıtlı değil — önce `kaydol`"
+msgstr "erregistratu gabe — lehenik `kaydol`"
+
+msgid "bu makinenin yerel politikası {} işlemine izin vermiyor"
+msgstr "makina honen tokiko politikak ez du {} ekintza onartzen"
+
+msgid "giriş PIN'i"
+msgstr "sarrerako PINa"
+
+msgid "bilgisayar adı değiştirme"
+msgstr "ordenagailuaren izena aldatzea"
+
+msgid "video"
+msgstr "bideoa"
+
+msgid "{} bu makinede yönetici; Bacak Onay kaydını panelden değil, kendi masaüstünden (Kontrol Merkezi → Bacak Onay) yönetir"
+msgstr "{} administratzailea da makina honetan; Bacak Onay erregistroa bere mahaigainetik kudeatzen du (Kontrol-zentroa → Bacak Onay), ez paneletik"
+
+msgid "{} bu makinede normal bir kullanıcı değil"
+msgstr "{} ez da erabiltzaile arrunta makina honetan"
+
+msgid "parola en az 8 karakter olmalı"
+msgstr "pasahitzak gutxienez 8 karaktere izan behar ditu"
+
+msgid "parola kontrol karakteri (satır sonu vb.) içeremez"
+msgstr "pasahitzak ezin du kontrol-karaktererik izan (lerro-jauzia eta abar)"
+
+msgid "bu makinenin giriş ekranı ilk girişte parola değiştirmeyi desteklemiyor (bacak-display-manager {} gerekli); makineyi güncelleyin ya da \"ilk girişte parolasını değiştirsin\" seçeneğini kaldırın"
+msgstr "makina honen sarrera-pantailak ez du onartzen pasahitza lehen sarreran aldatzea (bacak-display-manager {} behar da); eguneratu makina edo kendu \"aldatu pasahitza lehen sarreran\" aukera"
+
+msgid "{} bu makinede yönetici; panelden silinemez"
+msgstr "{} administratzailea da makina honetan; ezin da paneletik ezabatu"
+
+msgid "geçersiz bilgisayar adı"
+msgstr "ordenagailu-izen baliogabea"
+
+msgid "bekleyen kayıt yok — QR'ı yeniden oluşturun"
+msgstr "ez dago zain dagoen erregistrorik — sortu berriro QR kodea"
+
+msgid "kayıt süresi doldu — QR'ı yeniden oluşturun"
+msgstr "erregistroa iraungi da — sortu berriro QR kodea"
+
+msgid "kod tutmadı — telefonun saatini kontrol edip yeni kodu deneyin"
+msgstr "kodea ez dator bat — egiaztatu telefonoaren ordua eta saiatu kode berriarekin"
+
+msgid "PIN deposu yazılamadı: {}"
+msgstr "ezin izan da PIN biltegia idatzi: {}"
+
+msgid "en çok {} giriş PIN'i"
+msgstr "gehienez {} sarrerako PIN"
+
+msgid "geçersiz kimlik"
+msgstr "identifikatzaile baliogabea"
+
+msgid "geçersiz öğretmen adı"
+msgstr "irakasle-izen baliogabea"
+
+msgid "geçersiz PIN özeti"
+msgstr "PIN laburpen baliogabea"
+
+msgid "bu makinede {} hesabı yok"
+msgstr "makina honetan ez dago {} konturik"
+
+msgid "{} bu makinede yönetici; yönetici hesaplarında PIN ile giriş yok"
+msgstr "{} administratzailea da makina honetan; administratzaile-kontuek ez dute PIN bidezko sarrerarik"
+
+msgid "Wayland soketi bulunamadı"
+msgstr "ez da Wayland socketa aurkitu"
+
+msgid "grim çalıştırılamadı: {}"
+msgstr "ezin izan da grim exekutatu: {}"
+
+msgid "PPM başlığı eksik"
+msgstr "PPM goiburua falta da"
+
+msgid "PPM değil (P6 bekleniyordu)"
+msgstr "ez da PPM (P6 espero zen)"
+
+msgid "PPM başlığı bozuk"
+msgstr "PPM goiburua hondatuta"
+
+msgid "PPM kısa: {} / {} bayt"
+msgstr "PPM osatugabea: {} / {} byte"
+
+msgid "sunucunun CA parmak izi katılım koduyla eşleşmiyor"
+msgstr "zerbitzariaren CA hatz-marka ez dator bat sartze-kodearekin"
+
+msgid "geçersiz sunucu adı: {}"
+msgstr "zerbitzari-izen baliogabea: {}"
+
+msgid "özel anahtar okunamadı"
+msgstr "ezin izan da gako pribatua irakurri"
+
+msgid "{}: bağlantı zaman aşımı"
+msgstr "{}: konexio-denbora agortuta"
+
+msgid "IP adresi 192.168.1.50/24 biçiminde olmalı (ağ öneki 8–32)"
+msgstr "IP helbideak 192.168.1.50/24 forma izan behar du (sare-aurrizkia 8–32)"
+
+msgid "IP adresi ağın kendi adresi ya da yayın adresi olamaz"
+msgstr "IP helbidea ezin da sarearena edo difusiokoa izan"
+
+msgid "ağ geçidi geçersiz"
+msgstr "atebide baliogabea"
+
+msgid "ağ geçidi IP adresiyle aynı ağda olmalı"
+msgstr "atebideak IP helbidearen sare berean egon behar du"
+
+msgid "ağ geçidi bilgisayarın kendi adresi olamaz"
+msgstr "atebidea ezin da ordenagailuaren beraren helbidea izan"
+
+msgid "en çok 3 DNS sunucusu"
+msgstr "gehienez 3 DNS zerbitzari"
+
+msgid "DNS sunucusu geçersiz: {}"
+msgstr "DNS zerbitzari baliogabea: {}"
+
+msgid "çerçeve çok büyük"
+msgstr "trama handiegia"
+
+msgid "çerçeve sınırı aşıldı"
+msgstr "tramaren muga gaindituta"
+
+msgid "yönetici adı küçük harf/rakam/-/_ olmalı, harfle başlamalı (en fazla 32)"
+msgstr "administratzaile-izena: minuskulak/zifrak/-/_, letra batez hasita (gehienez 32)"
+
+msgid "parola en az 12 karakter olmalı"
+msgstr "pasahitzak gutxienez 12 karaktere izan behar ditu"
+
+msgid "kod 6 haneli olmalı"
+msgstr "kodeak 6 zifra izan behar ditu"
+
+msgid "kod tutmadı ya da QR'ın süresi doldu"
+msgstr "kode okerra edo QR iraungia"
+
+msgid "Çok fazla hatalı deneme. 15 dakika sonra tekrar deneyin."
+msgstr "Saiakera huts gehiegi. Saiatu berriro 15 minutu barru."
+
+msgid "kurulum zaten tamamlanmış; giriş yapın"
+msgstr "konfigurazioa eginda dago; sartu"
+
+msgid "Kurulum bağlantısı geçersiz. Paket kurulumunun yazdığı bağlantıyı kullanın (sudo cat /var/lib/uzakyonetim-sunucu/kurulum-jetonu)."
+msgstr "Konfigurazio-esteka baliogabea. Erabili paketearen instalazioak erakutsitako esteka (sudo cat /var/lib/uzakyonetim-sunucu/kurulum-jetonu)."
+
+msgid "{} zaten yönetici"
+msgstr "{} dagoeneko administratzailea da"
+
+msgid "kendi hesabınızı silemezsiniz"
+msgstr "ezin duzu zure kontua ezabatu"
+
+msgid "son yönetici silinemez"
+msgstr "azken administratzailea ezin da ezabatu"
+
+msgid "yönetici bulunamadı"
+msgstr "ez da administratzailea aurkitu"
+
+msgid "geçersiz makine kimliği"
+msgstr "makina-identifikatzaile baliogabea"
+
+msgid "kullanıcı adı küçük harf/rakam/-/_ olmalı, harfle başlamalı (en fazla 32)"
+msgstr "erabiltzaile-izena: minuskulak/zifrak/-/_, letra batez hasita (gehienez 32)"
+
+msgid "görüntü yok"
+msgstr "irudirik ez"
+
+msgid "bilgisayar adı 1–63 karakter olmalı: İngilizce harf, rakam ve '-'; '-' ile başlayıp bitemez, Türkçe harf, boşluk ve nokta olmaz"
+msgstr "ordenagailuaren izenak 1–63 karaktere izan behar ditu: ingeles-hizkiak, zifrak eta '-'; ezin da '-' batez hasi edo amaitu, turkierazko hizkirik, zuriunerik edo punturik gabe"
+
+msgid "makine bulunamadı"
+msgstr "ez da makina aurkitu"
+
+msgid "bu makine ad değiştirmeyi desteklemiyor (eski ajan ya da yerel politika kapalı)"
+msgstr "makina honek ez du izen-aldaketa onartzen (agente zaharra edo tokiko politikak desaktibatuta)"
+
+msgid "bu makine ağ ayarını desteklemiyor (eski ajan ya da yerel politika kapalı)"
+msgstr "makina honek ez du sare-ezarpena onartzen (agente zaharra edo tokiko politikak desaktibatuta)"
+
+msgid "{}: statik {}, ağ geçidi {}, DNS {}"
+msgstr "{}: finkoa {}, atebidea {}, DNS {}"
+
+msgid "bu makinede Kargu yok ya da ajan Kargu desteği olmayan eski bir sürüm"
+msgstr "makina honetan ez dago Kargurik, edo agentea Kargu onartzen ez duen bertsio zaharra da"
+
+msgid "bu makinede Kargu bağımsız çalışıyor; yerel yönetici 'Olayları sunucuya gönder'i açmalı"
+msgstr "Kargu modu independentean dabil makina honetan; tokiko administratzaileak 'Bidali gertaerak zerbitzarira' aktibatu behar du"
+
+msgid "geçersiz PIN kimliği"
+msgstr "PIN identifikatzaile baliogabea"
+
+msgid "öğretmen adı 1–64 karakter olmalı"
+msgstr "irakaslearen izenak 1–64 karaktere izan behar ditu"
+
+msgid "PIN 6–8 rakam olmalı"
+msgstr "PINak 6–8 zifra izan behar ditu"
+
+msgid "PIN bulunamadı (silinmiş olabilir)"
+msgstr "ez da PINa aurkitu (agian ezabatuta)"
+
+msgid "yeni öğretmen için PIN gerekli"
+msgstr "irakasle berri batek PINa behar du"
+
+msgid "filoda en çok {} giriş PIN'i olabilir"
+msgstr "flotak gehienez {} sarrerako PIN izan ditzake"
+
+msgid "{} hesabında \"{}\" adlı bir PIN zaten var"
+msgstr "{} kontuak badu lehendik \"{}\" izeneko PIN bat"
+
+msgid "bu PIN bu hesapta başka bir öğretmende kullanılıyor; başka bir PIN seçin"
+msgstr "beste irakasle batek darabil PIN hau kontu honetan; aukeratu beste bat"
+
+msgid "bu PIN yeni hesapta başka bir öğretmende kullanılıyor"
+msgstr "beste irakasle batek darabil PIN hau kontu berrian"
+
+msgid "Uzak Yönetim CA"
+msgstr "Urruneko kudeaketaren CA"
+
+msgid "ca.key: {} — önce `kurulum`"
+msgstr "ca.key: {} — lehenik `kurulum`"
+
+msgid "geçersiz ad: {}"
+msgstr "izen baliogabea: {}"
+
+msgid "düşük"
+msgstr "baxua"
+
+msgid "yüksek"
+msgstr "altua"
+
+msgid "kapandı"
+msgstr "itxita"
+
+msgid "makine şu an çevrimdışı"
+msgstr "makina orain deskonektatuta dago"
+
+msgid "bağlantı koptu"
+msgstr "konexioa eten da"
+
+msgid "makine zamanında yanıt vermedi"
+msgstr "makinak ez du garaiz erantzun"
+
+msgid "ilk çerçeve gelmedi"
+msgstr "ez da lehen fotograma iritsi"
+
+msgid "bağlantı kapandı"
+msgstr "konexioa itxi da"
+
+msgid "tanınmayan ya da iptal edilmiş sertifika"
+msgstr "ziurtagiri ezezaguna edo baliogabetua"
+
+msgid "katılım kodu geçersiz, kullanılmış ya da süresi dolmuş"
+msgstr "sartze-kodea baliogabea, erabilia edo iraungia"
+
+msgid "makine bu arada filodan çıkarıldı"
+msgstr "makina bitartean flotatik kendu da"
+
+msgid "bağlantı sunucu tarafından kesildi"
+msgstr "zerbitzariak konexioa eten du"
+
+msgid "ajan sessiz kaldı"
+msgstr "agentea isilik geratu da"
+
+msgid "makine filoda değil"
+msgstr "makina ez dago flotan"
+
+msgid "JPEG değil"
+msgstr "ez da JPEG"
+
+msgid "en az bir --adres gerekli (ajanların sunucuya ulaşacağı ad ya da IP)"
+msgstr "gutxienez --adres bat behar da (agenteak zerbitzarira iristeko izena edo IPa)"
+
+msgid "yönetici adı gerekli"
+msgstr "administratzaile-izena behar da"
+
+msgid "yönetici adı küçük harf/rakam/-/_ olmalı"
+msgstr "administratzaile-izena: minuskulak/zifrak/-/_"
+
+msgid "etkileşimli terminal gerekli"
+msgstr "terminal interaktiboa behar da"
+
+msgid "parolalar eşleşmiyor"
+msgstr "pasahitzak ez datoz bat"
+
+msgid "3 hatalı deneme; yönetici eklenmedi"
+msgstr "3 saiakera huts; ez da administratzailea gehitu"
+
+msgid "ayar.json: {} — önce `kurulum`"
+msgstr "ayar.json: {} — lehenik `kurulum`"
+
+msgid "oturum açılmamış"
+msgstr "saioa hasi gabe"
+
+msgid "CSRF doğrulaması başarısız"
+msgstr "CSRF egiaztapenak huts egin du"
+
+msgid "Sunucu meşgul, birkaç saniye sonra tekrar deneyin."
+msgstr "Zerbitzaria lanpetuta; saiatu berriro segundo batzuk barru."
+
+msgid "Kullanıcı adı, parola ya da Bacak Onay kodu hatalı."
+msgstr "Erabiltzaile-izena, pasahitza edo Bacak Onay kodea okerra da."
+
+msgid "yeni parola en az 12 karakter olmalı"
+msgstr "pasahitz berriak gutxienez 12 karaktere izan behar ditu"
+
+msgid "Kullanıcı adı ya da Bacak Onay kodu hatalı."
+msgstr "Erabiltzaile-izena edo Bacak Onay kodea okerra da."
+
+msgid "aralık 0 (kapalı) ya da 10–3600 sn olmalı"
+msgstr "tarteak 0 (desaktibatuta) edo 10–3600 s izan behar du"
+
+msgid "geçici bir dizinden (/tmp, /dev/shm, /var/tmp) çalışıyor; kötü amaçlı yazılımın tipik yeri"
+msgstr "aldi baterako karpeta batetik exekutatzen da (/tmp, /dev/shm, /var/tmp); malwarearen ohiko tokia"
+
+msgid "çalışan dosya diskten silinmiş; iz gizleme belirtisi"
+msgstr "exekutatzen ari den fitxategia diskotik ezabatu da; arrastoak ezkutatzearen seinale"
+
+msgid "İndirilenler dizininden geliyor"
+msgstr "Deskargak karpetatik dator"
+
+msgid "root yetkisiyle çalışıyor"
+msgstr "root baimenekin exekutatzen da"
+
+msgid "tüm ağ arayüzlerinde (0.0.0.0/::) dinliyor; ağdaki herkes ulaşabilir"
+msgstr "sare-interfaze guztietan entzuten du (0.0.0.0/::); sareko edonor irits daiteke"
+
+msgid "genel internetteki bir adrese gidiyor"
+msgstr "internet publikoko helbide batera doa"
+
+msgid "olağan dışı bir uzak porta bağlanıyor"
+msgstr "ohiz kanpoko urruneko ataka batera konektatzen da"
+
+msgid "bu süreç daha önce dış bağlantı kurmamıştı"
+msgstr "prozesu honek ez zuen lehenago kanpoko konexiorik egin"
+
+msgid "bir kabuğun girdi/çıktısı doğrudan ağ soketine bağlı; ters kabuk belirtisi"
+msgstr "shell baten sarrera/irteera zuzenean sare-socket bati lotuta dago; alderantzizko shell baten seinale"
+
+msgid "sürecin girdisi ve çıktısı doğrudan ağ soketine bağlı; uzaktan komut kanalı olabilir"
+msgstr "prozesuaren sarrera eta irteera zuzenean sare-socket bati lotuta daude; urruneko agindu-kanala izan daiteke"
+
+msgid "kabuk ya da betik yorumlayıcısı"
+msgstr "shella edo script-interpretea"
+
+msgid "internetten indirilen kod doğrudan kabuğa veriliyor (curl|sh)"
+msgstr "internetetik deskargatutako kodea zuzenean shellari ematen zaio (curl|sh)"
+
+msgid "gizlenmiş (base64/hex) yük çözülüp çalıştırılıyor"
+msgstr "ezkutuko karga bat (base64/hex) deskodetu eta exekutatzen da"
+
+msgid "/dev/tcp ile ağ bağlantısı; ters kabuk kalıbı"
+msgstr "sare-konexioa /dev/tcp bidez; alderantzizko shell eredua"
+
+msgid "bilinen ters kabuk kalıbı (nc -e, socat exec, dup2+pty)"
+msgstr "alderantzizko shell eredu ezaguna (nc -e, socat exec, dup2+pty)"
+
+msgid "içerik gizlenmiş/karartılmış"
+msgstr "eduki ezkutua/nahasia"
+
+msgid "yetki yükseltme denemesi (setuid, sudoers, shadow)"
+msgstr "pribilegioak igotzeko saiakera (setuid, sudoers, shadow)"
+
+msgid "kalıcılık kurmaya çalışıyor (cron, systemd, autostart, ssh anahtarı)"
+msgstr "iraunkor bihurtzen saiatzen da (cron, systemd, autostart, ssh gakoa)"
+
+msgid "/etc/ld.so.preload'a dokunuyor; tüm süreçlere kod enjekte edilebilir"
+msgstr "/etc/ld.so.preload ukitzen du; prozesu guztietan kodea injekta daiteke"
+
+msgid "LD_PRELOAD ile kitaplık enjeksiyonu"
+msgstr "liburutegi-injekzioa LD_PRELOAD bidez"
+
+msgid "günlük/geçmiş silerek iz gizliyor"
+msgstr "arrastoak ezkutatzen ditu erregistroak/historia ezabatuz"
+
+msgid "güvenlik denetimlerini kapatmaya çalışıyor"
+msgstr "segurtasun-kontrolak desaktibatzen saiatzen da"
+
+msgid "çekirdek modülü yüklüyor"
+msgstr "nukleoaren modulu bat kargatzen du"
+
+msgid "kripto para madencisi izleri"
+msgstr "kriptotxanpon-meatzari baten arrastoak"
+
+msgid "kurulum paketi/çalıştırılabilir paket"
+msgstr "instalazio-paketea/pakete exekutagarria"
+
+msgid "çalıştırma izni verilmiş"
+msgstr "exekuzio-baimena emanda"
+
+msgid "derlenmiş Linux ikilisi"
+msgstr "Linux bitar konpilatua"
+
+msgid "uzantısı belge/resim gibi görünüyor ama içi çalıştırılabilir"
+msgstr "luzapenak dokumentu/irudi itxura du, baina edukia exekutagarria da"
+
+msgid "web tarayıcısı bir kabuk/indirici başlattı"
+msgstr "web nabigatzaileak shell/deskargatzaile bat abiarazi du"
+
+msgid "başka bir süreç tarayıcı profiline (parolalar, çerezler) erişiyor"
+msgstr "beste prozesu bat nabigatzailearen profilera sartzen ari da (pasahitzak, cookieak)"
+
+msgid "tarayıcı eklenti dizini değişti"
+msgstr "nabigatzailearen luzapen-karpeta aldatu da"
+
+msgid "klavye/fare (HID) sınıfı; tuş vuruşu enjekte edebilir (BadUSB)"
+msgstr "teklatu/sagu klasea (HID); tekla-sakatzeak injekta ditzake (BadUSB)"
+
+msgid "aynı cihaz hem klavye hem depolama gibi davranıyor"
+msgstr "gailu berak teklatu eta biltegiratze gisa jokatzen du"
+
+msgid "yığın depolama cihazı"
+msgstr "biltegiratze masiboko gailua"
+
+msgid "yeni ağ adaptörü; trafik başka yoldan çıkabilir"
+msgstr "sare-egokitzaile berria; trafikoa beste bide batetik atera daiteke"
+
+msgid "Thunderbolt/PCI cihazı; doğrudan bellek erişimi (DMA) yapabilir"
+msgstr "Thunderbolt/PCI gailua; memoriara zuzenean sar daiteke (DMA)"
+
+msgid "onaylı cihazlar listesinde değil"
+msgstr "ez dago onartutako gailuen zerrendan"
+
+msgid "politika gereği yetkisiz bırakıldı"
+msgstr "politikaren arabera baimenik gabe utzita"
+
+msgid "Kargu'nun kendisini hedefliyor"
+msgstr "Kargu bera du jomugan"
+
+msgid "bilinen bir hata ayıklayıcı"
+msgstr "arazte-tresna ezaguna"
+
+msgid "yalnız kendi alt sürecini izliyor"
+msgstr "bere prozesu umea bakarrik zaintzen du"
+
+msgid "başka bir kullanıcının sürecine dokunuyor"
+msgstr "beste erabiltzaile baten prozesua ukitzen du"
+
+msgid "sistem çözümleyicisini atlayarak DNS sorgusu"
+msgstr "sistemaren ebazlea saihesten duen DNS kontsulta"
+
+msgid "giden trafik birden arttı"
+msgstr "irteerako trafikoa bat-batean handitu da"
+
+msgid "güvenli bir ayar zayıflatıldı"
+msgstr "ezarpen seguru bat ahuldu da"
+
+msgid "Kargu dosyaları değiştirildi"
+msgstr "Karguren fitxategiak aldatu dira"
+
+msgid "izin listesinde"
+msgstr "baimendutakoen zerrendan"
+
+msgid "gösterdiği yol gerçekte çalışan dosya değil; süreç kendi bağlama ad alanında başka bir dosyayı o yola bağlamış (kimlik gizleme)"
+msgstr "erakutsitako bidea ez da benetan exekutatzen ari den fitxategia; prozesuak beste fitxategi bat muntatu du bide horretan bere muntaia-espazioan (identitatea ezkutatzea)"
+
+msgid "diske yazılmadan bellekten (memfd) çalıştırılıyor; dosyasız kötü amaçlı yazılım tekniği"
+msgstr "memoriatik (memfd) exekutatzen da diskoan idatzi gabe; fitxategirik gabeko malwarearen teknika"
+
+msgid "çekirdek olay kuyruğu taştı; bu sırada oluşan dosya/süreç olayları kaçırılmış olabilir"
+msgstr "nukleoaren gertaera-ilarak gainezka egin du; fitxategi-/prozesu-gertaerak gal zitezkeen"
+
+msgid "bilinmeyen süreç"
+msgstr "prozesu ezezaguna"
+
+msgid "{}{} yeni bir port dinlemeye açtı: {}"
+msgstr "{}{} ataka berri batean entzuten hasi da: {}"
+
+msgid "{}{} dışarıya bağlandı: {}"
+msgstr "{}{} kanpora konektatu da: {}"
+
+msgid "Olası ters kabuk: {}{} → {}"
+msgstr "Alderantzizko shell posiblea: {}{} → {}"
+
+msgid "Giden trafik ani yükseldi: {} ({})"
+msgstr "Irteerako trafikoaren bat-bateko igoera: {} ({})"
+
+msgid "tüm arayüzler"
+msgstr "interfaze guztiak"
+
+msgid "{}{} sistem dışı bir DNS sunucusuna soruyor: {}"
+msgstr "{}{} sistemaz kanpoko DNS zerbitzari bati galdezka: {}"
+
+msgid "Yeni cihaz takıldı: {} ({})"
+msgstr "Gailu berria konektatuta: {} ({})"
+
+msgid "adsız cihaz"
+msgstr "izenik gabeko gailua"
+
+msgid "Cihaz çıkarıldı: {}"
+msgstr "Gailua kenduta: {}"
+
+msgid "Şüpheli çalıştırma: {}{}"
+msgstr "Exekuzio susmagarria: {}{}"
+
+msgid "Çekirdek modülü yüklendi/yükleniyor: {}"
+msgstr "Nukleoaren modulua kargatuta/kargatzen: {}"
+
+msgid "{} başka bir sürece bağlandı (ptrace): {}"
+msgstr "{} beste prozesu bati lotu zaio (ptrace): {}"
+
+msgid "bir süreç"
+msgstr "prozesu bat"
+
+msgid "Kitaplık enjeksiyonu (LD_PRELOAD): {}{}"
+msgstr "Liburutegi-injekzioa (LD_PRELOAD): {}{}"
+
+msgid "Riskli dosya oluştu: {}"
+msgstr "Arriskuko fitxategia sortu da: {}"
+
+msgid "Tarayıcı riski: {}"
+msgstr "Nabigatzailearen arriskua: {}"
+
+msgid "Çalıştırma engellendi: {}"
+msgstr "Exekuzioa galarazita: {}"
+
+msgid "Sistem sertliği zayıf: {}"
+msgstr "Sistemaren sendotze ahula: {}"
+
+msgid "Süreci sonlandır (port kapanır)"
+msgstr "Amaitu prozesua (ataka ixten da)"
+
+msgid "Süreci sonlandır (bağlantı kopar)"
+msgstr "Amaitu prozesua (konexioa eteten da)"
+
+msgid "Tanıdık ve beklenen ise izin listesine ekle"
+msgstr "Ezaguna eta espero duzuna bada, gehitu baimendutakoen zerrendara"
+
+msgid "Süreci hemen sonlandır"
+msgstr "Amaitu prozesua berehala"
+
+msgid "Dosyayı karantinaya al"
+msgstr "Jarri fitxategia berrogeialdian"
+
+msgid "Dosyayı karantinaya al (çalıştırılamaz hale gelir)"
+msgstr "Jarri fitxategia berrogeialdian (ezin izango da exekutatu)"
+
+msgid "Güvendiğiniz bir dosyaysa izin ver"
+msgstr "Baimendu fitxategiaz fidatzen bazara"
+
+msgid "Cihazı tanıyorsanız etkinleştir"
+msgstr "Aktibatu gailua ezagutzen baduzu"
+
+msgid "Cihazı devre dışı bırak"
+msgstr "Desaktibatu gailua"
+
+msgid "Bu cihaza kalıcı olarak güven"
+msgstr "Fidatu beti gailu honetaz"
+
+msgid "Önerilen sertlik profilini uygula (kargu sertlestir)"
+msgstr "Aplikatu gomendatutako sendotze-profila (kargu sertlestir)"
+
+msgid "`kargu portlar` ile en çok bağlantısı olan süreci bulun"
+msgstr "Bilatu `kargu portlar` aginduarekin konexio gehien dituen prozesua"
+
+msgid "`modinfo` ile modülün kaynağını doğrulayın; tanımıyorsanız yeniden başlatın"
+msgstr "Egiaztatu moduluaren jatorria `modinfo` erabiliz; ezagutzen ez baduzu, berrabiarazi"
+
+msgid "Kargu dosyalarını paket sürümüyle karşılaştırın ({})"
+msgstr "Alderatu Karguren fitxategiak paketearen bertsioarekin ({})"
+
+msgid "Süreç ağacını ve dosyanın kaynağını inceleyin"
+msgstr "Aztertu prozesu-zuhaitza eta fitxategiaren jatorria"
+
+msgid "Yeni dinlenen port saldırı yüzeyini büyütür; beklemediğiniz bir servisse arka kapı olabilir."
+msgstr "Entzuten duen ataka berri batek eraso-azalera handitzen du; zerbitzua espero ez bazenuen, atzeko atea izan daiteke."
+
+msgid "Daha önce görülmemiş bir dış bağlantı; veri sızdırma ya da komuta sunucusu olabilir."
+msgstr "Lehen ikusi gabeko kanpoko konexioa; datu-ihesa edo agindu-zerbitzaria izan daiteke."
+
+msgid "Ani giden trafik büyük bir veri sızdırmasının belirtisi olabilir."
+msgstr "Bat-bateko irteerako trafikoa datu-ihes handi baten seinale izan daiteke."
+
+msgid "Sistem çözümleyicisini atlayan DNS, DNS tüneli ya da filtre atlatma olabilir."
+msgstr "Sistemaren ebazlea saihesten duen DNSa DNS tunela edo iragazkia saihestea izan daiteke."
+
+msgid "Tanınmayan donanım kötü amaçlı (BadUSB, ağ adaptörü) olabilir."
+msgstr "Hardware ezezaguna maltzurra izan daiteke (BadUSB, sare-egokitzailea)."
+
+msgid "Bilgi amaçlı."
+msgstr "Informazio gisa."
+
+msgid "Çekirdek modülleri tam yetkiyle çalışır; rootkit'ler bu yolla yüklenir."
+msgstr "Nukleoaren moduluak baimen guztiekin exekutatzen dira; rootkitak bide honetatik kargatzen dira."
+
+msgid "ptrace ile başka sürecin belleği okunup kod enjekte edilebilir."
+msgstr "ptrace erabiliz beste prozesu baten memoria irakur eta kodea injekta daiteke."
+
+msgid "LD_PRELOAD ile programlara gizlice kod yüklenebilir."
+msgstr "LD_PRELOAD erabiliz programetan kodea ezkutuan karga daiteke."
+
+msgid "Önerilen çekirdek güvenlik ayarlarından sapma istismarı kolaylaştırır."
+msgstr "Nukleoaren gomendatutako segurtasun-ezarpenetatik aldentzeak erasoak errazten ditu."
+
+msgid "Kargu'nun kendi durum bildirimi."
+msgstr "Karguren beraren egoera-mezua."
+
+msgid "Bu davranış bilinen saldırı tekniklerine benziyor."
+msgstr "Portaera honek eraso-teknika ezagunen antza du."
+
+msgid "çekirdek adreslerini gizler (KASLR atlatmayı zorlaştırır)"
+msgstr "nukleoaren helbideak ezkutatzen ditu (KASLR saihestea zailtzen du)"
+
+msgid "dmesg'i yalnız root okur"
+msgstr "root erabiltzaileak bakarrik irakur dezake dmesg"
+
+msgid "ayrıcalıksız eBPF kapalı (çok sayıda çekirdek açığının giriş yolu)"
+msgstr "pribilegiorik gabeko eBPF desaktibatuta (nukleoaren ahultasun askoren sarbidea)"
+
+msgid "BPF JIT sertleştirme (JIT spraying)"
+msgstr "BPF JIT sendotzea (JIT spraying)"
+
+msgid "süreçler yalnız kendi çocuklarını ptrace edebilir"
+msgstr "prozesuek beren umeetan bakarrik erabil dezakete ptrace"
+
+msgid "perf olaylarını ayrıcalıksızlara kapatır"
+msgstr "perf gertaerak ixten dizkie pribilegiorik gabeko erabiltzaileei"
+
+msgid "çalışırken başka çekirdek yüklenemez (yeniden başlatana dek geri alınamaz)"
+msgstr "martxan dagoela ezin da beste nukleorik kargatu (atzeraezina berrabiarazi arte)"
+
+msgid "tty hat disiplini modüllerinin otomatik yüklenmesini kapatır"
+msgstr "tty lerro-diziplinako moduluen karga automatikoa desaktibatzen du"
+
+msgid "yapışkan dizinlerde sembolik bağ saldırılarına karşı"
+msgstr "sticky karpetetako esteka sinbolikoen erasoen aurka"
+
+msgid "sabit bağ saldırılarına karşı"
+msgstr "esteka gogorren erasoen aurka"
+
+msgid "/tmp FIFO saldırılarına karşı"
+msgstr "/tmp karpetako FIFO erasoen aurka"
+
+msgid "/tmp dosya ele geçirme saldırılarına karşı"
+msgstr "/tmp karpetako fitxategiak bereganatzearen aurka"
+
+msgid "setuid programlar bellek dökümü bırakmaz"
+msgstr "setuid programek ez dute memoria-iraulketarik uzten"
+
+msgid "SYN taşkınına karşı"
+msgstr "SYN uholdeen aurka"
+
+msgid "sahte kaynak adresli paketleri düşürür"
+msgstr "jatorri-helbide faltsua duten paketeak baztertzen ditu"
+
+msgid "ICMP yönlendirmeleriyle trafik saptırmaya karşı"
+msgstr "ICMP birbideratzeekin trafikoa desbideratzearen aurka"
+
+msgid "ICMP yönlendirmeleri (yeni arayüzler)"
+msgstr "ICMP birbideratzeak (interfaze berriak)"
+
+msgid "IPv6 ICMP yönlendirmeleri"
+msgstr "IPv6 ICMP birbideratzeak"
+
+msgid "yönlendirici değilse ICMP yönlendirmesi göndermez"
+msgstr "ez du ICMP birbideratzerik bidaltzen bideratzailea ez bada"
+
+msgid "kaynak yönlendirmeli paketleri reddeder"
+msgstr "jatorrian bideratutako paketeak ukatzen ditu"
+
+msgid "smurf saldırılarına karşı"
+msgstr "smurf erasoen aurka"
+
+msgid "olanaksız adresli paketleri günlüğe yazar"
+msgstr "ezinezko helbideak dituzten paketeak erregistratzen ditu"
+
+msgid "{} sertlik ayarı önerilenin altında"
+msgstr "{} sendotze-ezarpen gomendatutakoaren azpitik"
+
+msgid "Çekirdek modülü yüklendi: {}"
+msgstr "Nukleo-modulua kargatu da: {}"
+
+msgid "Kargu dosyası değişti: {}"
+msgstr "Kargu fitxategia aldatu da: {}"
+
+msgid "Süreç izleme başlatılamadı: {}"
+msgstr "Ezin izan da prozesuen zaintza abiarazi: {}"
+
+msgid "Süreç olayları taştı; çalışan süreçler yeniden taranıyor"
+msgstr "Prozesuen gertaerek gainezka egin dute; martxan dauden prozesuak berriz aztertzen ari dira"
+
+msgid "dinamik bağlayıcıyla"
+msgstr "estekatzaile dinamikoaren bidez"
+
+msgid "{} — {} çalıştırma durduruldu"
+msgstr "{} — {} exekutatzea gelditu da"
+
+msgid "{} çalıştırıldı"
+msgstr "{} exekutatu da"
+
+msgid "{} (dönemsel taramada bulundu)"
+msgstr "{} (aldizkako azterketan aurkitua)"
+
+msgid "izleme sınırına ulaşıldı"
+msgstr "zaintza-mugara iritsi da"
+
+msgid "çekirdek inotify sınırı (fs.inotify.max_user_watches) doldu"
+msgstr "nukleoaren inotify muga (fs.inotify.max_user_watches) bete da"
+
+msgid "Bazı dizinler izlenemiyor: {}"
+msgstr "Karpeta batzuk ezin dira zaindu: {}"
+
+msgid "Dosya izleme başlatılamadı"
+msgstr "Ezin izan da fitxategien zaintza abiarazi"
+
+msgid "Dosya olayları taştı; izlenen dizinler yeniden taranıyor"
+msgstr "Fitxategien gertaerek gainezka egin dute; zaindutako karpetak berriz aztertzen ari dira"
+
+msgid "İzlenen dizin kayboldu: {} (yeniden oluşursa izlenir)"
+msgstr "Zaindutako karpeta desagertu da: {} (berriz sortzen bada zainduko da)"
+
+msgid "/etc/ld.so.preload değişti"
+msgstr "/etc/ld.so.preload aldatu da"
+
+msgid "tarayıcı"
+msgstr "nabigatzailea"
+
+msgid "{} eklentisi {}: {}"
+msgstr "{} hedapena {}: {}"
+
+msgid "{} oluştu"
+msgstr "{} sortu da"
+
+msgid "adsız USB cihazı"
+msgstr "Izenik gabeko USB gailua"
+
+msgid "ses"
+msgstr "audioa"
+
+msgid "iletişim (CDC)"
+msgstr "komunikazioa (CDC)"
+
+msgid "HID (klavye/fare)"
+msgstr "HID (teklatua/sagua)"
+
+msgid "görüntü"
+msgstr "irudia"
+
+msgid "yazıcı"
+msgstr "inprimagailua"
+
+msgid "yığın depolama"
+msgstr "biltegiratze masiboa"
+
+msgid "akıllı kart"
+msgstr "txartel adimenduna"
+
+msgid "kablosuz denetleyici"
+msgstr "haririk gabeko kontrolatzailea"
+
+msgid "çok amaçlı"
+msgstr "erabilera anitzekoa"
+
+msgid "uygulamaya özel"
+msgstr "aplikazioaren araberakoa"
+
+msgid "üreticiye özel"
+msgstr "fabrikatzailearen araberakoa"
+
+msgid "diğer"
+msgstr "bestelakoa"
+
+msgid "Cihaz izleme başlatılamadı: {}"
+msgstr "Ezin izan da gailuen zaintza abiarazi: {}"
+
+msgid "{} (Kargu başlamadan önce takılmış)"
+msgstr "{} (Kargu abiatu aurretik konektatua)"
+
+msgid "USB cihazı"
+msgstr "USB gailua"
+
+msgid "Yeni ağ arayüzü: {}"
+msgstr "Sare-interfaze berria: {}"
+
+msgid "ağ arayüzü {}"
+msgstr "{} sare-interfazea"
+
+msgid "Yeni {} cihazı"
+msgstr "Gailu berria: {}"
+
+msgid "{} takıldı"
+msgstr "{} konektatu da"
+
+msgid "ilk açılışta takılı: {}"
+msgstr "lehen abiaraztean konektatua: {}"
+
+msgid "engelle politikasına geçerken takılı: {}"
+msgstr "blokeatzeko politikara pasatzean konektatua: {}"
+
+msgid "{} {} portunu dinlemeye açtı"
+msgstr "{} {} atakan entzuten hasi da"
+
+msgid "{} girdi/çıktısı {} adresine bağlı"
+msgstr "{} prozesuaren sarrera/irteera {} helbidera lotuta dago"
+
+msgid "{} doğrudan {} DNS sunucusuna soruyor"
+msgstr "{} zuzenean ari da {} DNS zerbitzariari galdetzen"
+
+msgid "Giden trafik {} (ortalama {})"
+msgstr "Irteerako trafikoa {} (batez beste {})"
+
+msgid "Çalıştırma denetimi başlatılamadı (engelle politikası etkisiz): {}"
+msgstr "Ezin izan da exekuzio-kontrola abiarazi (blokeatzeko politikak ez du eraginik): {}"
+
+msgid "Çalıştırma denetimi hiçbir dosya sistemine kurulamadı"
+msgstr "Exekuzio-kontrola ezin izan da inongo fitxategi-sistematan ezarri"
+
+msgid "Çalıştırma denetimi {} dosya sisteminde etkin ({} süperblok, {} bağlama işareti)"
+msgstr "Exekuzio-kontrola aktibo {} fitxategi-sistematan ({} superbloke, {} muntatze-marka)"
+
+msgid "Çalıştırma denetimi şu yerlerde yalnız Kargu'nun kendi bağlama ad alanında etkili olabilir: {}"
+msgstr "Exekuzio-kontrolak agian Karguren muntatze-eremuan soilik eragingo du hemen: {}"
+
+msgid "{} çalıştırılması engellendi"
+msgstr "{} exekutatzea blokeatu da"
+
+msgid "izin listesine eklendi: {}"
+msgstr "baimenduen zerrendara gehitu da: {}"
+
+msgid "sysctl uygulamak için: sudo kargu sertlestir"
+msgstr "sysctl aplikatzeko: sudo kargu sertlestir"
+
+msgid "'incele' elle yapılır"
+msgstr "'incele' eskuz egiten da"
+
+msgid "başlangıç sayı olmalı"
+msgstr "hasierak zenbakia izan behar du"
+
+msgid "pid sayı olmalı"
+msgstr "pid-ak zenbakia izan behar du"
+
+msgid "bu süreç sonlandırılamaz"
+msgstr "prozesu hau ezin da amaitu"
+
+msgid "süreç yok"
+msgstr "ez dago prozesurik"
+
+msgid "süreç değişmiş: PID artık başka bir sürece ait; sonlandırılmadı"
+msgstr "prozesua aldatu da: PIDa beste prozesu batena da orain; ez da amaitu"
+
+msgid "systemd sonlandırılamaz"
+msgstr "systemd ezin da amaitu"
+
+msgid "{} (PID {}) sonlandırıldı"
+msgstr "{} (PID {}) amaitu da"
+
+msgid "{} (PID {}) zorla sonlandırıldı (SIGKILL)"
+msgstr "{} (PID {}) behartuta amaitu da (SIGKILL)"
+
+msgid "geçersiz USB veri yolu kimliği"
+msgstr "USB bus-identifikatzaile baliogabea"
+
+msgid "bu portta USB cihazı yok"
+msgstr "ataka honetan ez dago USB gailurik"
+
+msgid "{} portundaki cihaz değişmiş ({}, {}); olaydaki cihaz değil, işlem yapılmadı"
+msgstr "{} atakako gailua aldatu da ({}, {}); ez da gertaerakoa, ez da ezer egin"
+
+msgid "etkinleştirildi"
+msgstr "gaituta"
+
+msgid "devre dışı bırakıldı"
+msgstr "desgaituta"
+
+msgid "yalnız /tmp, /var/tmp, /dev/shm, /run/user, /run/lock ve /home altındaki dosyalar karantinaya alınır (mutlak, '..' içermeyen yol)"
+msgstr "/tmp, /var/tmp, /dev/shm, /run/user, /run/lock eta /home azpiko fitxategiak soilik jartzen dira berrogeialdian (bide absolutua, '..' gabe)"
+
+msgid "dosyanın birden çok sabit bağı var; elle inceleyin"
+msgstr "fitxategiak esteka gogor bat baino gehiago ditu; aztertu eskuz"
+
+msgid "dosya işlem sırasında değişti; karantina iptal edildi"
+msgstr "fitxategia aldatu egin da eragiketan; berrogeialdia bertan behera"
+
+msgid "{} silinemedi: {}"
+msgstr "ezin izan da {} ezabatu: {}"
+
+msgid "yetki yok: '{}' grubuna katılın"
+msgstr "baimenik ez: sartu '{}' taldean"
+
+msgid "geçersiz JSON"
+msgstr "JSON baliogabea"
+
+msgid "#{} son {} olay arasında yok"
+msgstr "#{} ez dago azken {} gertaeren artean"
+
+msgid "bu işlem için root ya da '{}' grubu gerekli"
+msgstr "honetarako root edo '{}' taldea behar da"
+
+msgid "{} ayar uygulandı, /etc/sysctl.d/99-kargu.conf yazıldı"
+msgstr "{} ezarpen aplikatu dira, /etc/sysctl.d/99-kargu.conf idatzi da"
+
+msgid "YZ kapalı (yz_etkin = hayir)"
+msgstr "AA itzalita (yz_etkin = hayir)"
+
+msgid "#{} bulunamadı"
+msgstr "#{} ez da aurkitu"
+
+msgid "#{} YZ'ye soruldu; yanıt olay akışında güncelleme olarak gelir"
+msgstr "#{} AAri galdetu zaio; erantzuna eguneratze gisa iritsiko da gertaera-fluxura"
+
+msgid "analiz hattı hazır değil"
+msgstr "azterketa-katea ez dago prest"
+
+msgid "{} = {} kaydedildi; Kargu yeniden başlıyor"
+msgstr "{} = {} gorde da; Kargu berrabiarazten ari da"
+
+msgid "uzak_abone yalnız root (Uzak Yönetim ajanı) içindir"
+msgstr "uzak_abone root-entzat soilik da (Urruneko kudeaketaren agentea)"
+
+msgid "Kargu bağımsız çalışıyor (calisma_kipi = bagimsiz); olaylar makineden çıkmaz"
+msgstr "Kargu modu independentean dabil (calisma_kipi = bagimsiz); gertaerak ez dira makinatik ateratzen"
+
+msgid "merkeze olay akışı başladı"
+msgstr "zentralerako gertaera-fluxua hasi da"
+
+msgid "olay akışı başladı"
+msgstr "gertaera-fluxua hasi da"
+
+msgid "eylem için root ya da '{}' grubu gerekli"
+msgstr "ekintzarako root edo '{}' taldea behar da"
+
+msgid "bilinmeyen eylem"
+msgstr "ekintza ezezaguna"
+
+msgid "Kargu bağımsız çalışıyor; sunucu eylem isteyemez"
+msgstr "Kargu modu independentean dabil; zerbitzariak ezin du ekintzarik eskatu"
+
+msgid "bu makinenin yerel ayarı (uzak_eylem = {}) sunucunun '{}' istemesine izin vermiyor"
+msgstr "makina honen tokiko ezarpenak (uzak_eylem = {}) ez dio zerbitzariari '{}' eskatzen uzten"
+
+msgid "'{}' grubundasınız ama soket erişimi reddedildi; soket izinlerini denetleyin."
+msgstr "'{}' taldean zaude, baina socketerako sarbidea ukatu da; egiaztatu baimenak."
+
+msgid "'{}' grubuna eklendiniz ama bu oturum eklemeden önce açıldı. Oturumu kapatıp yeniden açın."
+msgstr "'{}' taldera gehitu zaituzte, baina saio hau lehenago ireki zen. Itxi saioa eta sartu berriz."
+
+msgid "'{}' grubunda değilsiniz: sudo gpasswd -a {} {}, ardından oturumu kapatıp açın."
+msgstr "Ez zaude '{}' taldean: sudo gpasswd -a {} {}, gero itxi saioa eta sartu berriz."
+
+msgid "erişim reddedildi — {}"
+msgstr "sarbidea ukatuta — {}"
+
+msgid "{}: {} — kargud çalışmıyor olabilir (sudo systemctl status kargud)"
+msgstr "{}: {} — baliteke kargud martxan ez egotea (sudo systemctl status kargud)"
+
+msgid "yanıt: {}"
+msgstr "erantzuna: {}"
+
+msgid "izin listesinde yok: {} {}"
+msgstr "ez dago baimenduen zerrendan: {} {}"
+
+msgid "izin listesinden çıkarıldı: {} {}"
+msgstr "baimenduen zerrendatik kendu da: {} {}"
+
+msgid "geçersiz ad"
+msgstr "izen baliogabea"
+
+msgid "kaynak yolu kaydı yok"
+msgstr "jatorrizko bidea ez dago erregistratuta"
+
+msgid "kaynak yolu izinli alanda değil"
+msgstr "jatorrizko bidea ez dago baimendutako eremuan"
+
+msgid "{} zaten var; önce onu taşıyın"
+msgstr "{} badago lehendik; mugitu lehenbizi"
+
+msgid "geri yüklendi (çalıştırma izni kaldırıldı): {}"
+msgstr "leheneratu da (exekutatzeko baimena kenduta): {}"
+
+msgid "kalıcı olarak silindi: {}"
+msgstr "betiko ezabatu da: {}"
+
+msgid "'{}' panelden değiştirilemez"
+msgstr "'{}' ezin da paneletik aldatu"
+
+msgid "geçersiz değer"
+msgstr "balio baliogabea"
+
+msgid "KURULU"
+msgstr "EZARRITA"
+
+msgid "SYN_GÖNDERİLDİ"
+msgstr "SYN_BIDALITA"
+
+msgid "DİNLİYOR"
+msgstr "ENTZUTEN"
+
+msgid "AÇIK"
+msgstr "IREKITA"
+
+msgid "BAĞLI"
+msgstr "LOTUTA"
+
+msgid "DİĞER"
+msgstr "BESTELAKOA"
+
+msgid "devre açık (YZ geçici olarak atlanıyor)"
+msgstr "zirkuitua irekita (AA aldi baterako saltatzen da)"
+
+msgid "bağlanılamadı: {}"
+msgstr "ezin izan da konektatu: {}"
+
+msgid "zaman aşımı"
+msgstr "denbora agortu da"
+
+msgid "geçersiz yanıt: {}"
+msgstr "erantzun baliogabea: {}"
+
+msgid "adres çözülemedi"
+msgstr "ezin izan da helbidea ebatzi"
+
+msgid "{} adresindeki dinleyici beklenen YZ servisine ait değil (sahip uid {})"
+msgstr "{} helbideko zerbitzua ez da espero zen AA zerbitzua (jabearen uid {})"
+
+msgid "yanıt çok büyük"
+msgstr "erantzun handiegia"
+
+msgid "HTTP başlığı eksik"
+msgstr "HTTP goiburua falta da"
+
+msgid "durum satırı"
+msgstr "egoera-lerroa"
+
+msgid "içerik JSON değil: {}"
+msgstr "edukia ez da JSON: {}"
+
+msgid "{} (YZ notu, daha düşük risk gördü: {})"
+msgstr "{} (AAren oharra, arrisku txikiagoa ikusten du: {})"
+
+msgid "bilgi"
+msgstr "informazioa"
+
+msgid "orta"
+msgstr "ertaina"
+
+msgid "kritik"
+msgstr "larria"
+
+msgid "AĞIR TEKME"
+msgstr "OSTIKO GOGORRA"
+
+msgid "HIZLI YUMRUK"
+msgstr "UKABILKADA AZKARRA"
+
+msgid "HAFİF VURUŞ"
+msgstr "KOLPE ARINA"
+
+msgid "ENERJİ DALGASI"
+msgstr "ENERGIA-UHINA"
+
+msgid "1. OYUNCU"
+msgstr "1. JOKALARIA"
+
+msgid "2. OYUNCU"
+msgstr "2. JOKALARIA"
+
+msgid "Birinci oyuncu turu aldı"
+msgstr "Lehen jokalariak irabazi du txanda"
+
+msgid "İkinci oyuncu turu aldı"
+msgstr "Bigarren jokalariak irabazi du txanda"
+
+msgid "Berabere!"
+msgstr "Berdinketa!"
+
+msgid "BLOK!"
+msgstr "BLOKEOA!"
+
+msgid "Blok!"
+msgstr "Blokeoa!"
+
+msgid "SERSEMLEDİ!"
+msgstr "ZORABIATUTA!"
+
+msgid "ENERJİ DALGASI!"
+msgstr "ENERGIA-UHINA!"
+
+msgid "Enerji dalgası!"
+msgstr "Energia-uhina!"
+
+msgid "Dövüş!"
+msgstr "Borrokara!"
+
+msgid "Birinci oyuncu kazandı!"
+msgstr "Lehen jokalariak irabazi du!"
+
+msgid "İkinci oyuncu kazandı!"
+msgstr "Bigarren jokalariak irabazi du!"
+
+msgid "SÜRE DOLDU — SIRADAKİ SORU"
+msgstr "DENBORA AGORTU DA — HURRENGO GALDERA"
+
+msgid "BLOKLANDI  -{}"
+msgstr "BLOKEATUTA  -{}"
+
+msgid "SÜRE BİTTİ!"
+msgstr "DENBORA AMAITU DA!"
+
+msgid "Süre bitti!"
+msgstr "Denbora amaitu da!"
+
+msgid "Çok çalışmalısın!"
+msgstr "Gehiago landu behar duzu!"
+
+msgid "TEBRİKLER!"
+msgstr "ZORIONAK!"
+
+msgid "Daha çok çalışmalısın!"
+msgstr "Askoz gehiago landu behar duzu!"
+
+msgid "Çarpım Dövüşü"
+msgstr "Biderketa-borroka"
+
+msgid "Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri"
+msgstr "Software librea: GNU GPL 3.0 edo berriagoa"
+
+msgid "KAPAT"
+msgstr "ITXI"
+
+msgid "KOLAY"
+msgstr "ERRAZA"
+
+msgid "ORTA"
+msgstr "ERTAINA"
+
+msgid "USTA"
+msgstr "MAISUA"
+
+msgid "1'den 5'e çarpımlar"
+msgstr "1etik 5erako biderketak"
+
+msgid "6, 7, 8 ve 9'un çarpımları"
+msgstr "6, 7, 8 eta 9ren biderketak"
+
+msgid "Karışık: tüm tablo"
+msgstr "Nahasia: taula osoa"
+
+msgid "Kalın yazı tipi bulunamadı (fonts-dejavu-core paketi kurulu olmalı)"
+msgstr "Ez da letra lodirik aurkitu (fonts-dejavu-core paketea behar da)"
+
+msgid "Birinci tur"
+msgstr "Lehen txanda"
+
+msgid "İkinci tur"
+msgstr "Bigarren txanda"
+
+msgid "Üçüncü tur"
+msgstr "Hirugarren txanda"
+
+msgid "Dördüncü tur"
+msgstr "Laugarren txanda"
+
+msgid "Beşinci tur"
+msgstr "Bosgarren txanda"
+
+msgid "Son tur"
+msgstr "Azken txanda"
+
+msgid "Aferin!"
+msgstr "Ongi egina!"
+
+msgid "Bravo!"
+msgstr "Bravo!"
+
+msgid "Harika!"
+msgstr "Bikain!"
+
+msgid "Süpersin!"
+msgstr "Izugarria zara!"
+
+msgid "Çok güzel!"
+msgstr "Oso ondo!"
+
+msgid "Tebrikler!"
+msgstr "Zorionak!"
+
+msgid "Şimşek gibi!"
+msgstr "Tximista bezala!"
+
+msgid "Çok hızlısın!"
+msgstr "Zein azkarra!"
+
+msgid "Müthiş refleks!"
+msgstr "Zer erreflexuak!"
+
+msgid "İşte böyle!"
+msgstr "Horrela egiten da!"
+
+msgid "Gördün mü, yapabilirsin!"
+msgstr "Ikusten? Badakizu!"
+
+msgid "Durdurulamıyorsun!"
+msgstr "Geldiezina zara!"
+
+msgid "Seri devam ediyor!"
+msgstr "Segidak aurrera darrai!"
+
+msgid "Süper güç hazır!"
+msgstr "Superboterea prest!"
+
+msgid "SÜPER GÜÇ HAZIR!"
+msgstr "SUPERBOTEREA PREST!"
+
+msgid "İŞTE BÖYLE!"
+msgstr "HORRELA EGITEN DA!"
+
+msgid "YAPABİLİRSİN!"
+msgstr "BAI, AHAL DUZU!"
+
+msgid "DURDURULAMAZ!"
+msgstr "GELDIEZINA!"
+
+msgid "SERİ DEVAM!"
+msgstr "SEGIDAK DARRAI!"
+
+msgid "ŞİMŞEK GİBİ!"
+msgstr "TXIMISTA BEZALA!"
+
+msgid "ÇOK HIZLISIN!"
+msgstr "ZEIN AZKARRA!"
+
+msgid "MÜTHİŞ REFLEKS!"
+msgstr "ZER ERREFLEXUAK!"
+
+msgid "AFERİN!"
+msgstr "ONGI EGINA!"
+
+msgid "BRAVO!"
+msgstr "BRAVO!"
+
+msgid "HARİKA!"
+msgstr "BIKAIN!"
+
+msgid "SÜPERSİN!"
+msgstr "IZUGARRIA ZARA!"
+
+msgid "ÇOK GÜZEL!"
+msgstr "OSO ONDO!"
+
+msgid "SES: AÇIK"
+msgstr "SOINUA: BAI"
+
+msgid "SES: KAPALI"
+msgstr "SOINUA: EZ"
+
+msgid "DÖVÜŞ!"
+msgstr "BORROKARA!"
+
+msgid "ÇARPIM DÖVÜŞÜ"
+msgstr "BIDERKETA-BORROKA"
+
+msgid "Çarpım tablosu ile iki kişilik dövüş — dokun ve başla!"
+msgstr "Biderketa-taularekin birentzako borroka — ukitu eta hasi!"
+
+msgid "ÇIKIŞ"
+msgstr "IRTEN"
+
+msgid "Sol yarı 1. oyuncunun, sağ yarı 2. oyuncunun.  Doğru cevaba ilk dokunan saldırır!"
+msgstr "Ezkerreko erdia 1. jokalariarena, eskuinekoa 2.arena.  Erantzun zuzena lehenik ukitzen duenak eraso egiten du!"
+
+msgid "1,5 sn altı: AĞIR TEKME  •  1,5–3 sn: HIZLI YUMRUK  •  Rakip 0,5 sn içinde bilirse: BLOK!"
+msgstr "1,5 s baino gutxiago: OSTIKO GOGORRA  •  1,5–3 s: UKABILKADA AZKARRA  •  Aurkariak 0,5 s-tan asmatzen badu: BLOKEOA!"
+
+msgid "Yanlış cevap: 1,5 sn sersemleme   •   Üst üste 3 doğru: ÖZEL SALDIRI   •   2 turu alan kazanır"
+msgstr "Okerra: 1,5 s zorabiatuta   •   3 zuzen jarraian: ERASO BEREZIA   •   2 txanda irabazten dituenak irabazten du"
+
+msgid "SÜPER"
+msgstr "SUPER"
+
+msgid "TUR {}"
+msgstr "{}. TXANDA"
+
+msgid "TEKRAR"
+msgstr "BERRIRO"
+
+msgid "EMİN MİSİN?"
+msgstr "ZIUR?"
+
+msgid "MENÜ"
+msgstr "MENUA"
+
+msgid "ÇABUK! BLOK İÇİN CEVAPLA"
+msgstr "AZKAR! ERANTZUN BLOKEATZEKO"
+
+msgid "SERSEMLEDİN!"
+msgstr "ZORABIATUTA ZAUDE!"
+
+msgid "DOĞRU!"
+msgstr "ZUZEN!"
+
+msgid "ÖZEL"
+msgstr "ERASO"
+
+msgid "SALDIRI"
+msgstr "BEREZIA"
+
+msgid "SON TUR"
+msgstr "AZKEN TXANDA"
+
+msgid "TUR BİTTİ!"
+msgstr "TXANDA AMAITU DA!"
+
+msgid "{} TURU ALDI"
+msgstr "{}(E)K IRABAZI DU TXANDA"
+
+msgid "BERABERE!"
+msgstr "BERDINKETA!"
+
+msgid "{} KAZANDI!"
+msgstr "{}(E)K IRABAZI DU!"
+
+msgid "Mod: {} ({})"
+msgstr "Modua: {} ({})"
+
+msgid "Doğru: {}"
+msgstr "Zuzenak: {}"
+
+msgid "Yanlış: {}"
+msgstr "Okerrak: {}"
+
+msgid "Başarı: %{}"
+msgstr "Arrakasta: % {}"
+
+msgid "En uzun seri: {}"
+msgstr "Segidarik luzeena: {}"
+
+msgid "En hızlı: {} sn"
+msgstr "Azkarrena: {} s"
+
+msgid "En hızlı: —"
+msgstr "Azkarrena: —"
+
+msgid "Hiç cevap vermedin!"
+msgstr "Ez duzu inoiz erantzun!"
+
+msgid "Hiç yanlış yok!"
+msgstr "Hutsik ere ez!"
+
+msgid "Tekrar çalış:"
+msgstr "Berriz landu:"
+
+msgid "TEKRAR OYNA"
+msgstr "JOLASTU BERRIRO"
+
+msgid "ANA MENÜ"
+msgstr "MENU NAGUSIA"
+
+msgid "Çarpım Tablosu Oyunu"
+msgstr "Biderketa-taularen jokoa"
+
+msgid "İki kişilik, dokunmatik tahta için çarpım tablosu dövüş oyunu"
+msgstr "Birentzako biderketa-borroka ukipen-arbelerako"
+
+msgid "Hazır!"
+msgstr "Prest!"
+
+msgid "Birinci oyuncu vurdu!"
+msgstr "Lehen jokalariak jo du!"
+
+msgid "İkinci oyuncu vurdu!"
+msgstr "Bigarren jokalariak jo du!"
+
+msgid "Gelme açısı, yansıma açısına eşit!"
+msgstr "Eraso-angelua eta islapen-angelua berdinak dira!"
+
+msgid "Maç sayısı!"
+msgstr "Partida-puntua!"
+
+msgid "Başla!"
+msgstr "Hasi!"
+
+msgid "Son on saniye!"
+msgstr "Azken hamar segundoak!"
+
+msgid "Lazer Düellosu"
+msgstr "Laser-duelua"
+
+msgid "Temel açılar"
+msgstr "Oinarrizko angeluak"
+
+msgid "Dar ve geniş açılar"
+msgstr "Angelu zorrotzak eta kamutsak"
+
+msgid "Serbest açı ve normal"
+msgstr "Angelu librea eta normala"
+
+msgid "Aynalar 15°'lik adımlarla"
+msgstr "Ispiluek 15°-ko urratsetan"
+
+msgid "döner; tek yansıma"
+msgstr "biratzen dute; islapen bat"
+
+msgid "5°'lik adımlar; engellerin"
+msgstr "5°-ko urratsak; oztopoen"
+
+msgid "ardından 2 yansıma"
+msgstr "atzera 2 islapenekin"
+
+msgid "1° hassasiyet, hareketli"
+msgstr "1°-ko zehaztasuna, oztopo"
+
+msgid "engeller, yüzey normali"
+msgstr "mugikorrak, normala"
+
+msgid "Lazer Yansıtma Düellosu"
+msgstr "Laser-islapenen duelua"
+
+msgid "Tam isabet!"
+msgstr "Bete-betean!"
+
+msgid "Harika açı!"
+msgstr "Zer angelua!"
+
+msgid "Mükemmel yansıma!"
+msgstr "Islapen perfektua!"
+
+msgid "Süper vuruş!"
+msgstr "Sekulako kolpea!"
+
+msgid "Işık ustası!"
+msgstr "Argiaren maisua!"
+
+msgid "MÜKEMMEL YANSIMA!"
+msgstr "ISLAPEN PERFEKTUA!"
+
+msgid "IŞIK USTASI!"
+msgstr "ARGIAREN MAISUA!"
+
+msgid "TAM İSABET!"
+msgstr "BETE-BETEAN!"
+
+msgid "HARİKA AÇI!"
+msgstr "ZER ANGELUA!"
+
+msgid "SÜPER VURUŞ!"
+msgstr "SEKULAKO KOLPEA!"
+
+msgid "HEDEF"
+msgstr "ITUA"
+
+msgid "TUR {} · {} · Işını karşı kristalde yarım saniye tut"
+msgstr "{}. TXANDA · {} · Eutsi izpiari segundo erdiz aurreko kristalean"
+
+msgid "AÇILAR: HEP AÇIK"
+msgstr "ANGELUAK: BETI"
+
+msgid "AÇILAR: AÇIK"
+msgstr "ANGELUAK: BAI"
+
+msgid "AÇILAR: KAPALI"
+msgstr "ANGELUAK: EZ"
+
+msgid "Önerilen: {} yansıma"
+msgstr "Gomendatua: {} islapen"
+
+msgid "Önerilen: mavi {}, turuncu {} yansıma"
+msgstr "Gomendatua: urdinak {}, laranjak {} islapen"
+
+msgid "{} VURDU!"
+msgstr "{}(E)K JO DU!"
+
+msgid "{} yansıma · {} sn"
+msgstr "{} islapen · {} s"
+
+msgid "{}. ayna: gelme {}° = yansıma {}°"
+msgstr "{}. ispilua: erasoa {}° = islapena {}°"
+
+msgid "Gelme açısı = Yansıma açısı"
+msgstr "Eraso-angelua = islapen-angelua"
+
+msgid "LAZER YANSITMA DÜELLOSU"
+msgstr "LASER-ISLAPENEN DUELUA"
+
+msgid "Aynanı döndür, ışınını karşıdaki kristale yansıt!"
+msgstr "Biratu ispilua eta islatu izpia aurreko kristalera!"
+
+msgid "Sol yarı 1. oyuncu (mavi), sağ yarı 2. oyuncu (turuncu) · 5 isabet ya da 2 dakika"
+msgstr "Ezkerrean 1. jokalaria (urdina), eskuinean 2.a (laranja) · 5 kolpe edo 2 minutu"
+
+msgid "Aynayı halkasından tut ve parmağını çevirerek döndür. İki oyuncu aynı anda oynar."
+msgstr "Heldu ispiluari eraztunetik eta biratu hatzarekin. Biek batera jokatzen dute."
+
+msgid "Açı yardımı düğmesi yüzey normalini ve gelme/yansıma açılarını gösterir."
+msgstr "Laguntza-botoiak normala eta eraso- eta islapen-angeluak erakusten ditu."
+
+msgid "Mod: {} ({})  ·  Skor {} – {}"
+msgstr "Modua: {} ({})  ·  Emaitza {} – {}"
+
+msgid "İsabet: {}"
+msgstr "Kolpeak: {}"
+
+msgid "Toplam yansıma: {}"
+msgstr "Islapenak guztira: {}"
+
+msgid "İsabet başına yansıma: {}"
+msgstr "Islapenak kolpeko: {}"
+
+msgid "En hızlı isabet: {} sn"
+msgstr "Kolperik azkarrena: {} s"
+
+msgid "En hızlı isabet: —"
+msgstr "Kolperik azkarrena: —"
+
+msgid "İki kişilik, dokunmatik tahta için ayna, yansıma ve açı oyunu"
+msgstr "Ispilu, islapen eta angeluen jokoa birentzat, ukipen-arbelerako"
+
+msgid "Üç"
+msgstr "Hiru"
+
+msgid "KİRİŞ KISA KALDI!"
+msgstr "HABEA LABUR GERATU DA!"
+
+msgid "Kiriş kısa kaldı!"
+msgstr "Habea labur geratu da!"
+
+msgid "KİRİŞ ÇOK UZUN!"
+msgstr "HABEA LUZEEGIA!"
+
+msgid "Kiriş çok uzun!"
+msgstr "Habea luzeegia!"
+
+msgid "İki"
+msgstr "Bi"
+
+msgid "Bir"
+msgstr "Bat"
+
+msgid "Son uçurum!"
+msgstr "Azken amildegia!"
+
+msgid "Pisagor Köprüsü"
+msgstr "Pitagorasen zubia"
+
+msgid "Özel üçgenler"
+msgstr "Triangelu bereziak"
+
+msgid "Büyük üçlüler, ters soru"
+msgstr "Hirukote handiak, alderantzizkoak"
+
+msgid "Köklü ifadeler"
+msgstr "Erroak dituzten adierazpenak"
+
+msgid "hipotenüsü bul"
+msgstr "aurkitu hipotenusa"
+
+msgid "8-15-17, 7-24-25; bazen"
+msgstr "8-15-17, 7-24-25; batzuetan"
+
+msgid "eksik dik kenarı bul"
+msgstr "aurkitu falta den katetoa"
+
+msgid "√13 gibi kök sonuçlar"
+msgstr "√13 bezalako emaitzak"
+
+msgid "ve ters sorular"
+msgstr "eta alderantzizko galderak"
+
+msgid "Süre {}"
+msgstr "Denbora {}"
+
+msgid "KOMBO ×{}"
+msgstr "KONBO ×{}"
+
+msgid "Uçurum {}/{}"
+msgstr "Amildegia {}/{}"
+
+msgid "KARE"
+msgstr "KARRATUEN"
+
+msgid "ALANLARI"
+msgstr "AZALERAK"
+
+msgid "KAPALI"
+msgstr "EZ"
+
+msgid "EMİN"
+msgstr "ZIUR"
+
+msgid "MİSİN?"
+msgstr "ZAUDE?"
+
+msgid "Hazır ol!"
+msgstr "Prestatu!"
+
+msgid "Mod: {} ({})  ·  {} uçurum"
+msgstr "Modua: {} ({})  ·  {} amildegi"
+
+msgid "Süre: {}"
+msgstr "Denbora: {}"
+
+msgid "Geçilen: {}/{} uçurum"
+msgstr "Gurutzatuak: {}/{} amildegi"
+
+msgid "Doğru kiriş: {}"
+msgstr "Habe zuzenak: {}"
+
+msgid "Yanlış kiriş: {}"
+msgstr "Habe okerrak: {}"
+
+msgid "Hiç kiriş seçmedin!"
+msgstr "Ez duzu haberik aukeratu!"
+
+msgid "Tekrar çalış (verilenler → kiriş):"
+msgstr "Berriz landu (datuak → habea):"
+
+msgid "PARKUR: {} UÇURUM"
+msgstr "IBILBIDEA: {} AMILDEGI"
+
+msgid "PİSAGOR KÖPRÜSÜ"
+msgstr "PITAGORASEN ZUBIA"
+
+msgid "Doğru kirişi seç, köprünü kur, karşıya ilk sen geç!"
+msgstr "Aukeratu habe zuzena, eraiki zubia eta gurutzatu lehena!"
+
+msgid "Sol yarı 1. oyuncu (mavi), sağ yarı 2. oyuncu (turuncu). Kirişe dokun ya da uçuruma sürükle."
+msgstr "Ezkerrean 1. jokalaria (urdina), eskuinean 2.a (laranja). Ukitu habea edo arrastatu amildegira."
+
+msgid "Kısa ya da uzun kiriş 1,5 saniye kaybettirir; iki hızlı doğru üst üste TURBO açar."
+msgstr "Habe labur edo luzeegiak 1,5 segundo kentzen ditu; bi zuzen azkar jarraian TURBOA pizten dute."
+
+msgid "Pisagor yarışı"
+msgstr "Pitagorasen lasterketa"
+
+msgid "İki kişilik, dokunmatik tahta için dik üçgen ve Pisagor bağıntısı yarışı"
+msgstr "Birentzako lasterketa ukipen-arbelerako: triangelu zuzena eta Pitagorasen teorema"
+
+msgid "Hiç servis yapmadın!"
+msgstr "Ez duzu ezer zerbitzatu!"
+
+msgid "Daha dikkatli olmalısın!"
+msgstr "Arreta handiagoa jarri behar duzu!"
+
+msgid "Hiç yanlış yok, daha hızlı olmalısın!"
+msgstr "Hutsik ez, baina azkarrago ibili behar duzu!"
+
+msgid "Daha hızlı ve daha dikkatli olmalısın!"
+msgstr "Azkarrago eta arretatsuago!"
+
+msgid "{}'lik dilim kilitli!"
+msgstr "{} zatitan moztea blokeatuta dago!"
+
+msgid "Denk bir kesirle hazırla."
+msgstr "Prestatu zatiki baliokide batekin."
+
+msgid "{} → {} dilime sığmaz"
+msgstr "{} → ez da {} zatitan sartzen"
+
+msgid "Tepsi boşaltıldı."
+msgstr "Erretilua hustu da."
+
+msgid "Tepsi boş!"
+msgstr "Erretilua hutsik dago!"
+
+msgid "Önce dilimleri doldur."
+msgstr "Bete zatiak lehenbizi."
+
+msgid "USTA ŞEF!"
+msgstr "SUKALDARI MAISUA!"
+
+msgid "Şimdi her servis ×1,5 puan"
+msgstr "Orain zerbitzu bakoitzak ×1,5 balio du"
+
+msgid "Usta şef!"
+msgstr "Sukaldari maisua!"
+
+msgid "{} istendi → {} yapıldı"
+msgstr "{} eskatuta → {} eginda"
+
+msgid "YANLIŞ KESİR!"
+msgstr "ZATIKI OKERRA!"
+
+msgid "Yanlış kesir!"
+msgstr "Zatiki okerra!"
+
+msgid "Pizza Ustası"
+msgstr "Pizza-maisua"
+
+msgid "Pizza / İksir Ustası"
+msgstr "Pizza- / edabe-maisua"
+
+msgid "Basit kesirler"
+msgstr "Zatiki errazak"
+
+msgid "Denk kesirler"
+msgstr "Zatiki baliokideak"
+
+msgid "Toplama ve bileşik"
+msgstr "Batuketa eta zenbaki mistoak"
+
+msgid "Paydalar 2, 3, 4"
+msgstr "Izendatzaileak 2, 3, 4"
+
+msgid "1/2 iste, 8 dilimle yap"
+msgstr "1/2 eskatuta, egin 8 zatirekin"
+
+msgid "Sipariş paydası kilitli"
+msgstr "Eskaeraren izendatzailea blokeatuta"
+
+msgid "İki tepsi"
+msgstr "Bi erretilu"
+
+msgid "PİZZA"
+msgstr "PIZZA"
+
+msgid "İKSİR"
+msgstr "EDABEA"
+
+msgid "BAŞLA!"
+msgstr "HASI!"
+
+msgid "USTA ŞEF ×1,5"
+msgstr "SUKALDARI MAISUA ×1,5"
+
+msgid "SERİ"
+msgstr "SEGIDA"
+
+msgid "SİPARİŞ {}"
+msgstr "{}. ESKAERA"
+
+msgid "TEZGAH"
+msgstr "MOSTRADOREA"
+
+msgid "{} tam"
+msgstr "{} oso"
+
+msgid "{} tam {}"
+msgstr "{} oso {}"
+
+msgid "2 tepsi"
+msgstr "2 erretilu"
+
+msgid "{}'lik dilim"
+msgstr "{} zati"
+
+msgid "BÖL"
+msgstr "MOZTU"
+
+msgid "TEMİZLE"
+msgstr "HUSTU"
+
+msgid "SERVİS ET!"
+msgstr "ZERBITZATU!"
+
+msgid "Siparişleri oku, hazırlan!"
+msgstr "Irakurri eskaerak eta prestatu!"
+
+msgid "Mod: {} ({})  ·  {}  ·  {} sn"
+msgstr "Modua: {} ({})  ·  {}  ·  {} s"
+
+msgid "{} puan"
+msgstr "{} puntu"
+
+msgid "Doğru servis: {}"
+msgstr "Zerbitzu zuzenak: {}"
+
+msgid "Yanlış servis: {}"
+msgstr "Zerbitzu okerrak: {}"
+
+msgid "En uzun seri: {}{}"
+msgstr "Segidarik luzeena: {}{}"
+
+msgid "  (Usta Şef!)"
+msgstr "  (Sukaldari maisua!)"
+
+msgid "TEMA: {}"
+msgstr "GAIA: {}"
+
+msgid "SÜRE: {} sn"
+msgstr "DENBORA: {} s"
+
+msgid "PİZZA USTASI"
+msgstr "PIZZA-MAISUA"
+
+msgid "İKSİR USTASI"
+msgstr "EDABE-MAISUA"
+
+msgid "Kesir Mutfağı"
+msgstr "Zatikien sukaldea"
+
+msgid "Müşterinin istediği kesri tepsinde hazırla, SERVİS ET!"
+msgstr "Prestatu erretiluan bezeroak eskatutako zatikia eta ZERBITZATU!"
+
+msgid "1/2 = 2/4 = 4/8     denk kesirler de kabul!"
+msgstr "1/2 = 2/4 = 4/8     baliokideek ere balio dute!"
+
+msgid "Sol yarı 1. oyuncu (mavi), sağ yarı 2. oyuncu (turuncu). Paydayı seç, dilimlere dokun ya da parmağını sürükle."
+msgstr "Ezkerrean 1. jokalaria (urdina), eskuinean 2.a (laranja). Aukeratu izendatzailea, ukitu zatiak edo arrastatu hatza."
+
+msgid "Doğru servis +100 puan; üst üste 3 doğru = USTA ŞEF, sonraki her doğru ×1,5. Yanlış servis 1,5 sn bekletir."
+msgstr "Zerbitzu zuzena +100 puntu; 3 jarraian = SUKALDARI MAISUA, gero zuzen bakoitza ×1,5. Okerrak 1,5 s kentzen ditu."
+
+msgid "Süre bitince en çok puanı olan kazanır."
+msgstr "Denbora amaitzean puntu gehien dituenak irabazten du."
+
+msgid "İki kişilik, dokunmatik tahta için kesirler oyunu (pizza ya da iksir)"
+msgstr "Birentzako zatikien jokoa ukipen-arbelerako (pizza edo edabea)"
+
+msgid "Yeni görev!"
+msgstr "Eginkizun berria!"
+
+msgid "Önce şekil çiz!"
+msgstr "Marraztu irudi bat lehenbizi!"
+
+msgid "Yanlış şekil!"
+msgstr "Irudi okerra!"
+
+msgid "KRİTİK VURUŞ!"
+msgstr "KOLPE KRITIKOA!"
+
+msgid "Kritik vuruş!"
+msgstr "Kolpe kritikoa!"
+
+msgid "Kale yıkıldı!"
+msgstr "Gaztelua erori da!"
+
+msgid "Alan Savunması"
+msgstr "Azalera-defentsa"
+
+msgid "GÖREV {}  ·  {}"
+msgstr "{}. EGINKIZUNA  ·  {}"
+
+msgid "KRİTİK +10"
+msgstr "KRITIKOA +10"
+
+msgid "Alan: {} br²"
+msgstr "Azalera: {} u²"
+
+msgid "Alan: {} br²   Çevre: {} br"
+msgstr "Azalera: {} u²   Perimetroa: {} u"
+
+msgid "   ({} parça!)"
+msgstr "   ({} zati!)"
+
+msgid "Canlı sayaç kapalı: alanı kendin hesapla"
+msgstr "Kontagailua itzalita: kalkulatu zuk azalera"
+
+msgid "KİLİTLİ {} sn"
+msgstr "BLOKEATUTA {} s"
+
+msgid "SÜRE DOLDU! Örnek çözüm:"
+msgstr "DENBORA AGORTU DA! Adibidezko ebazpena:"
+
+msgid "GÖREV {}"
+msgstr "{}. EGINKIZUNA"
+
+msgid "Görev kartını oku!"
+msgstr "Irakurri eginkizunaren karta!"
+
+msgid "ARAÇ (değiştir)"
+msgstr "TRESNA (aldatu)"
+
+msgid "ARAÇ"
+msgstr "TRESNA"
+
+msgid "İNŞA ET / ATEŞLE!"
+msgstr "ERAIKI / SU!"
+
+msgid "KRİTİK −{}"
+msgstr "KRITIKOA −{}"
+
+msgid "Mod: {} ({})  ·  {} görev"
+msgstr "Modua: {} ({})  ·  {} eginkizun"
+
+msgid "Kale canı: {} / 100"
+msgstr "Gazteluaren bizia: {} / 100"
+
+msgid "Doğru şekil: {}  (kritik {})"
+msgstr "Irudi zuzenak: {}  (kritikoak {})"
+
+msgid "Yanlış şekil: {}"
+msgstr "Irudi okerrak: {}"
+
+msgid "Hiç şekil göndermedin!"
+msgstr "Ez duzu irudirik bidali!"
+
+msgid "CANLI SAYAÇ: AÇIK"
+msgstr "KONTAGAILUA: BAI"
+
+msgid "CANLI SAYAÇ: KAPALI"
+msgstr "KONTAGAILUA: EZ"
+
+msgid "ALAN SAVUNMASI"
+msgstr "AZALERA-DEFENTSA"
+
+msgid "Kale İnşası"
+msgstr "Gaztelugintza"
+
+msgid "Görevdeki şekli ızgarada çiz, İNŞA ET / ATEŞLE ile rakip kaleyi vur!"
+msgstr "Marraztu eskatutako irudia eta ERAIKI / SU botoiarekin jo aurkariaren gaztelua!"
+
+msgid "Alan = a × b      Çevre = 2 × (a + b)"
+msgstr "Azalera = a × b      Perimetroa = 2 × (a + b)"
+
+msgid "Sol yarı 1. oyuncu (mavi), sağ yarı 2. oyuncu (turuncu). Parmağını sürükle: dikdörtgen tara ya da kare boya."
+msgstr "Ezkerrean 1. jokalaria (urdina), eskuinean 2.a (laranja). Arrastatu hatza: egin laukizuzena edo margotu laukitxoak."
+
+msgid "Doğru şekil 25 hasar; en kısa çevre/en büyük alan ya da 3 sn altı +10 KRİTİK. Yanlış şekil 1,5 sn kilitler."
+msgstr "Irudi zuzena: 25 kalte; perimetro laburrena/azalera handiena edo 3 s baino gutxiago: +10 KRITIKOA. Okerrak 1,5 s blokeatzen du."
+
+msgid "Temel alan"
+msgstr "Oinarrizko azalera"
+
+msgid "Alan ve çevre ilişkisi"
+msgstr "Azalera eta perimetroa"
+
+msgid "Birleşik şekil, dik üçgen"
+msgstr "Irudi konposatua, triangelua"
+
+msgid "Alanı verilen kare"
+msgstr "Emandako azalerako karratuak"
+
+msgid "ve dikdörtgenler"
+msgstr "eta laukizuzenak"
+
+msgid "Aynı alan, farklı çevre;"
+msgstr "Azalera bera, beste perimetroa;"
+
+msgid "en kısa çevre, en büyük alan"
+msgstr "perimetro laburrena, azalera handiena"
+
+msgid "L, T gibi tek parça şekiller"
+msgstr "Pieza bakarreko irudiak (L, T)"
+
+msgid "ve köşeden dik üçgen"
+msgstr "eta triangelu zuzena"
+
+msgid "DİKDÖRTGEN"
+msgstr "LAUKIZUZENA"
+
+msgid "SERBEST"
+msgstr "LIBREA"
+
+msgid "DİK ÜÇGEN"
+msgstr "TRIANGELU ZUZENA"
+
+msgid "Alanı {}"
+msgstr "Azalera {}:"
+
+msgid "olan bir dikdörtgen çiz"
+msgstr "marraztu laukizuzen bat"
+
+msgid "olan bir kare çiz"
+msgstr "marraztu karratu bat"
+
+msgid "Alanı {}, çevresi {} br"
+msgstr "Azalera {}, perimetroa {} u:"
+
+msgid "olan dikdörtgen çiz"
+msgstr "marraztu laukizuzena"
+
+msgid "Alanı {} olan,"
+msgstr "Azalera {}:"
+
+msgid "çevresi EN KISA dikdörtgen"
+msgstr "perimetro LABURRENEKO laukizuzena"
+
+msgid "Çevresi {} br olan,"
+msgstr "Perimetroa {} u:"
+
+msgid "alanı EN BÜYÜK dikdörtgen"
+msgstr "azalera HANDIENEKO laukizuzena"
+
+msgid "olan tek parça şekil"
+msgstr "pieza bakarreko irudia"
+
+msgid "Alanı {} olan"
+msgstr "Azalera {}:"
+
+msgid "bir dik üçgen çiz"
+msgstr "marraztu triangelu zuzen bat"
+
+msgid "örnek şekil"
+msgstr "adibidezko irudia"
+
+msgid "Alan {}, istenen {}"
+msgstr "Azalera {}, eskatua {}"
+
+msgid "Köşeden köşeye dik üçgen çizmelisin"
+msgstr "Marraztu triangelu zuzen bat izkinatik izkinara"
+
+msgid "Birim karelerle şekil çizmelisin"
+msgstr "Marraztu irudia unitate-laukitxoekin"
+
+msgid "Şekil kopuk: {} parça"
+msgstr "Irudia hautsita: {} zati"
+
+msgid "Bu şekil dikdörtgen değil"
+msgstr "Irudi hau ez da laukizuzena"
+
+msgid "{} × {} kare değil, kenarlar eşit olmalı"
+msgstr "{} × {} ez da karratua, aldeek berdinak izan behar dute"
+
+msgid "Çevre {} br, istenen {} br"
+msgstr "Perimetroa {} u, eskatua {} u"
+
+msgid "Çevre {} br; daha kısası var"
+msgstr "Perimetroa {} u; badago laburragorik"
+
+msgid "Alan {}; daha büyüğü var"
+msgstr "Azalera {}; badago handiagorik"
+
+msgid "Şeklin içinde boşluk var"
+msgstr "Zulo bat dago irudiaren barruan"
+
+msgid "İki kişilik, dokunmatik tahta için alan, çevre ve kale savaşı oyunu"
+msgstr "Azalera, perimetro eta gazteluen jokoa birentzat, ukipen-arbelerako"
+
+msgid "iki kefeden taş"
+msgstr "harria kendu bi plateretatik"
+
+msgid "iki kefeye taş"
+msgstr "harria jarri bi plateretan"
+
+msgid "iki kefeden x"
+msgstr "x kendu bi plateretatik"
+
+msgid "iki kefeyi böl"
+msgstr "zatitu bi platerak"
+
+msgid "Sol"
+msgstr "Ezkerra"
+
+msgid "Sağ"
+msgstr "Eskuina"
+
+msgid "{} kefede taş yok, {} balon var: −{} yapılamaz!"
+msgstr "{}: ez dago harririk, {} puxika daude: −{} ezin da!"
+
+msgid "{} kefede {} taş yok (yalnız {} taş var)!"
+msgstr "{}: ez dago {} harri ({} baino ez)!"
+
+msgid "{} kefede x kutusu yok!"
+msgstr "{}: ez dago x kutxarik!"
+
+msgid "x kutusu"
+msgstr "x kutxa"
+
+msgid "taş"
+msgstr "harri"
+
+msgid "{} kefedeki {} {} {}'{} eşit bölünmez!"
+msgstr "{0}: {1} {2} ezin dira {3} zati berdinetan banatu!"
+
+msgid "Kefe taşar! Önce çıkarmayı dene."
+msgstr "Platerak gainezka egingo du! Saiatu kentzen lehenbizi."
+
+msgid "Bölünecek bir şey yok!"
+msgstr "Ez dago zer zatitu!"
+
+msgid "İpucu: iki kefeden de x çıkar (−x)."
+msgstr "Aholkua: kendu x bi plateretatik (−x)."
+
+msgid "İpucu: {} balonu dengelemek için iki kefeye de {} taş ekle."
+msgstr "Aholkua: {} puxika orekatzeko, gehitu {} harri bi plateretan."
+
+msgid "İpucu: soldaki {} taşı iki kefeden de çıkar."
+msgstr "Aholkua: kendu ezkerreko {} harriak bi plateretatik."
+
+msgid "İpucu: iki kefeyi de {}'{} böl."
+msgstr "Aholkua: zatitu bi platerak: ÷{0}."
+
+msgid "İpucu: x yalnız kaldı!"
+msgstr "Aholkua: x bakarrik dago jada!"
+
+msgid "Tek adımlı"
+msgstr "Urrats bat"
+
+msgid "İki adımlı"
+msgstr "Bi urrats"
+
+msgid "İki tarafta x"
+msgstr "x bi aldeetan"
+
+msgid "Hiç hamle yapmadın!"
+msgstr "Ez duzu mugimendurik egin!"
+
+msgid "Hiç geçersiz hamle yok!"
+msgstr "Mugimendu baliogaberik ez!"
+
+msgid "Hiç hata yok, daha hızlı olmalısın!"
+msgstr "Hutsik ez, baina azkarrago ibili behar duzu!"
+
+msgid "{} iken {}"
+msgstr "{} → {}"
+
+msgid "Geçersiz hamle: {}"
+msgstr "Mugimendu baliogabea: {}"
+
+msgid "Geçersiz hamle!"
+msgstr "Mugimendu baliogabea!"
+
+msgid "{} adımda, en kısa yoldan!"
+msgstr "{} urratsetan, biderik laburrenetik!"
+
+msgid "{} adımda çözdün (en kısası {} adım)"
+msgstr "{} urratsetan ebatzia (laburrena: {})"
+
+msgid "Terazi Büyücüsü"
+msgstr "Balantzaren aztia"
+
+msgid "DENGEYİ KUR!"
+msgstr "BERRESKURATU OREKA!"
+
+msgid "ÇÖZÜLEN {}"
+msgstr "EBATZIAK {}"
+
+msgid "DENKLEM {}"
+msgstr "{}. EKUAZIOA"
+
+msgid "DENKLEM {} · {} adım · başta: {}"
+msgstr "{}. EKUAZIOA · {} urrats · hasiera: {}"
+
+msgid "BAŞA DÖN"
+msgstr "HASIERATIK"
+
+msgid "İki kefeye hep aynı işlemi yap, x'i yalnız bırak!"
+msgstr "Egin beti gauza bera bi plateretan eta utzi x bakarrik!"
+
+msgid "Mod: {} ({})  ·  {} sn"
+msgstr "Modua: {} ({})  ·  {} s"
+
+msgid "{} denklem çözüldü"
+msgstr "{} ekuazio ebatzita"
+
+msgid "Puan: {}"
+msgstr "Puntuak: {}"
+
+msgid "En kısa yoldan çözülen: {}"
+msgstr "Biderik laburrenetik ebatziak: {}"
+
+msgid "TERAZİ BÜYÜCÜSÜ"
+msgstr "BALANTZAREN AZTIA"
+
+msgid "Denklem Dengesi"
+msgstr "Ekuazioen oreka"
+
+msgid "Her iki kefeye hep aynı işlemi yap: terazi dengede kalsın, x yalnız kalsın!"
+msgstr "Egin beti gauza bera bi plateretan: balantza orekan eta x bakarrik!"
+
+msgid "x kutusu = bilinmeyen   ·   taş = +1   ·   balon = −1"
+msgstr "x kutxa = ezezaguna   ·   harria = +1   ·   puxika = −1"
+
+msgid "Sol yarı 1. oyuncu (mavi), sağ yarı 2. oyuncu (turuncu). Sol kefede x tek başına kalınca denklem çözülür: +100 puan."
+msgstr "Ezkerrean 1. jokalaria (urdina), eskuinean 2.a (laranja). x ezkerreko platerean bakarrik geratzean ekuazioa ebatzita dago: +100 puntu."
+
+msgid "Olmayan taşı çıkarmak ya da eşit bölünmeyeni bölmek geçersizdir: terazi sarsılır, 1 sn bekletir."
+msgstr "Ez dauden harriak kentzea edo zatiezina zatitzea ez da balio: balantza dardarka, 1 s itxaron."
+
+msgid "Süre bitince en çok denklem çözen kazanır."
+msgstr "Denbora amaitzean ekuazio gehien ebatzi dituenak irabazten du."
+
+msgid "İki kişilik, dokunmatik tahta için birinci dereceden denklem oyunu"
+msgstr "Lehen mailako ekuazioen jokoa birentzat, ukipen-arbelerako"
+
+msgid "1. bölge"
+msgstr "1. koadrantea"
+
+msgid "4 bölge, negatifler"
+msgstr "4 koadrante, negatiboak"
+
+msgid "4 bölge, zor şıklar"
+msgstr "4 koadrante, aukera zailak"
+
+msgid "Koordinatlar 0 … 6"
+msgstr "Koordenatuak 0 … 6"
+
+msgid "3 gemi · 3 şık"
+msgstr "3 ontzi · 3 aukera"
+
+msgid "Koordinatlar −5 … 5"
+msgstr "Koordenatuak −5 … 5"
+
+msgid "4 gemi · 3 şık"
+msgstr "4 ontzi · 3 aukera"
+
+msgid "4 gemi · 4 şık (işaret, yer)"
+msgstr "4 ontzi · 4 aukera (zeinua, ordena)"
+
+msgid "x ile y yer değiştirmiş! Önce x (yatay), sonra y (dikey)."
+msgstr "x eta y trukatuta daude! Lehenbizi x (horizontala), gero y (bertikala)."
+
+msgid "x doğru, y yanlış."
+msgstr "x zuzena, y okerra."
+
+msgid "y doğru, x yanlış."
+msgstr "y zuzena, x okerra."
+
+msgid "İşaretlere dikkat: eksi sol ve aşağı!"
+msgstr "Kontuz zeinuekin: minus ezkerrera eta behera da!"
+
+msgid "x ve y ikisi de yanlış."
+msgstr "x eta y, biak okerrak."
+
+msgid "AMİRAL GEMİSİ"
+msgstr "ONTZI BURUA"
+
+msgid "ANA GEMİ"
+msgstr "AMA-ONTZIA"
+
+msgid "KRUVAZÖR"
+msgstr "GURUTZAONTZIA"
+
+msgid "AVCI"
+msgstr "EHIZA-ONTZIA"
+
+msgid "Filo yok edildi!"
+msgstr "Flota suntsituta!"
+
+msgid "Hiç atış yapmadın!"
+msgstr "Ez duzu tirorik egin!"
+
+msgid "Hiç koordinat hatası yok!"
+msgstr "Koordenatu-hutsik ez!"
+
+msgid "Koordinatlara daha dikkatli bak!"
+msgstr "Begiratu hobeto koordenatuei!"
+
+msgid "{} noktasına zaten ateş ettin"
+msgstr "Lehendik tiro egin duzu hemen: {}"
+
+msgid "Başka bir noktaya nişan al."
+msgstr "Apuntatu beste puntu batera."
+
+msgid "{} noktası → {} seçildi"
+msgstr "{} puntua → {} aukeratua"
+
+msgid "Hatalı koordinat! Bu nokta {}"
+msgstr "Koordenatu okerra! Puntu hau {} da"
+
+msgid "Hatalı koordinat!"
+msgstr "Koordenatu okerra!"
+
+msgid "{} boş"
+msgstr "{} hutsik"
+
+msgid "Burada gemi yok."
+msgstr "Hemen ez dago ontzirik."
+
+msgid "{}  {} İSABET"
+msgstr "{}  {} JOTA"
+
+msgid "Geminin devamı yatay ya da dikey komşu noktada!"
+msgstr "Ontziaren gainerakoa ondoko puntuan dago, horizontalean edo bertikalean!"
+
+msgid "Düşman filosu yok edildi!"
+msgstr "Etsaien flota suntsituta!"
+
+msgid "{} gemi kaldı"
+msgstr "{} ontzi geratzen dira"
+
+msgid "{} BATTI!"
+msgstr "{} HONDORATUTA!"
+
+msgid "Gemi batırıldı!"
+msgstr "Ontzia hondoratuta!"
+
+msgid "Uzay Gemisi"
+msgstr "Espazio-ontzia"
+
+msgid "Uzay Gemisi Koordinat Savaşı"
+msgstr "Espazio-ontzia: koordenatuen gerra"
+
+msgid "kalan süre"
+msgstr "geratzen den denbora"
+
+msgid "ATEŞ SERBEST!"
+msgstr "SU!"
+
+msgid "İSABET {}"
+msgstr "JOTAKOAK {}"
+
+msgid "DÜŞMAN FİLOSU · BATAN {}/{}"
+msgstr "ETSAIEN FLOTA · HONDORATUAK {}/{}"
+
+msgid "Bu noktanın koordinatı? Seç ve ateş et!"
+msgstr "Zein da puntu honen koordenatua? Aukeratu eta tiro egin!"
+
+msgid "RADAR KİLİTLİ"
+msgstr "RADARRA BLOKEATUTA"
+
+msgid "Düşman filosu radarında gizli: nişan al, koordinatı seç, ateş et!"
+msgstr "Etsaien flota zure radarrean ezkutatuta dago: apuntatu, aukeratu koordenatua, tiro egin!"
+
+msgid "DÜŞMAN FİLOSU YOK EDİLDİ!"
+msgstr "ETSAIEN FLOTA SUNTSITUTA!"
+
+msgid "Mod: {} ({})  ·  {} dk"
+msgstr "Modua: {} ({})  ·  {} min"
+
+msgid "{}/{} gemi batırdı"
+msgstr "{}/{} ontzi hondoratu ditu"
+
+msgid "Puan: {}  ·  İsabet: {}  ·  Boş: {}"
+msgstr "Puntuak: {}  ·  Jotakoak: {}  ·  Hutsak: {}"
+
+msgid "Koordinat hatası: {}"
+msgstr "Koordenatu-hutsak: {}"
+
+msgid "SÜRE: {} dk"
+msgstr "DENBORA: {} min"
+
+msgid "UZAY GEMİSİ"
+msgstr "ESPAZIO-ONTZIA"
+
+msgid "Koordinat Savaşı"
+msgstr "Koordenatuen gerra"
+
+msgid "(x, y): önce x (yatay), sonra y (dikey)"
+msgstr "(x, y): lehenbizi x (horizontala), gero y (bertikala)"
+
+msgid "Sol yarı 1. oyuncu (mavi), sağ yarı 2. oyuncu (turuncu); ikiniz aynı anda oynarsınız."
+msgstr "Ezkerrean 1. jokalaria (urdina), eskuinean 2.a (laranja); aldi berean jokatzen duzue."
+
+msgid "Parmağını kesişime koy, kaydırarak düzelt, kaldır; çıkan şıklardan doğru koordinatı seç."
+msgstr "Jarri hatza gurutzaketa batean, irristatu doitzeko, altxatu; aukeratu koordenatu zuzena."
+
+msgid "İsabet olunca geminin devamını yatay ya da dikey komşu noktalarda ara (gemiler birbirine değmez)."
+msgstr "Jo ondoren, bilatu ontziaren gainerakoa ondoko puntu horizontal edo bertikaletan (ontziek ez dute elkar ukitzen)."
+
+msgid "Yanlış koordinat seçersen radar 1 sn kilitlenir. Düşman filosunu ilk batıran kazanır."
+msgstr "Koordenatua okertuz gero radarra 1 s blokeatzen da. Etsaien flota lehena hondoratzen duenak irabazten du."
+
+msgid "İki kişilik, dokunmatik tahta için koordinat düzleminde Amiral Battı"
+msgstr "Itsas gudua koordenatu-planoan birentzat, ukipen-arbelerako"
+
+msgid "YZ"
+msgstr "AA"
+
+msgid "Kargu servisine bağlanılıyor…"
+msgstr "Kargu zerbitzura konektatzen…"
+
+msgid "Genel bakış"
+msgstr "Ikuspegi orokorra"
+
+msgid "Ağ"
+msgstr "Sarea"
+
+msgid "İzinler"
+msgstr "Baimenak"
+
+msgid "Güvende"
+msgstr "Seguru"
+
+msgid "Dikkat"
+msgstr "Kontuz"
+
+msgid "Tehdit"
+msgstr "Mehatxua"
+
+msgid "Bağlantı yok"
+msgstr "Konexiorik ez"
+
+msgid "Yönetici yetkisi"
+msgstr "Administratzaile-baimenak"
+
+msgid "Yalnız izleme yetkisi"
+msgstr "Ikusteko baimena soilik"
+
+msgid "Servis bağlantısı yok"
+msgstr "Ez dago konexiorik zerbitzuarekin"
+
+msgid "Olayları incele"
+msgstr "Berrikusi gertaerak"
+
+msgid "SON 24 SAAT"
+msgstr "AZKEN 24 ORDUAK"
+
+msgid "Birleştirilen tekrar"
+msgstr "Bateratutako errepikapenak"
+
+msgid "MERKEZÎ YÖNETİM"
+msgstr "KUDEAKETA ZENTRALA"
+
+msgid "Olayları Uzak Yönetim sunucusuna gönder"
+msgstr "Bidali gertaerak Urruneko Kudeaketa zerbitzarira"
+
+msgid "Sunucu koruyucu eylem yapabilsin"
+msgstr "Utzi zerbitzariari babes-ekintzak egiten"
+
+msgid "Açıkken sunucu yöneticisi bu makinede süreci sonlandırabilir, USB cihazını engelleyebilir ve dosyayı karantinaya alabilir. İzin veren eylemler (cihaza izin, izin listesi) yalnız kargu.conf'ta 'uzak_eylem = hepsi' ile açılır."
+msgstr "Aktibatuta, zerbitzariaren administratzaileak prozesuak amaitu, USB gailuak blokeatu eta fitxategiak berrogeialdian jar ditzake ordenagailu honetan. Baimena ematen duten ekintzak (gailua, baimen-zerrenda) kargu.conf-eko 'uzak_eylem = hepsi' ezarpenarekin bakarrik gaitzen dira."
+
+msgid "YAPAY ZEKÂ"
+msgstr "ADIMEN ARTIFIZIALA"
+
+msgid "SİSTEM SERTLİĞİ"
+msgstr "SISTEMAREN SENDOTZEA"
+
+msgid "önerilen çekirdek ayarı uygun"
+msgstr "gomendatutako nukleo-ezarpenak egoki"
+
+msgid "Sertleştir"
+msgstr "Sendotu"
+
+msgid "SON ÖNEMLİ OLAYLAR"
+msgstr "AZKEN GERTAERA GARRANTZITSUAK"
+
+msgid "Yüksek ya da kritik önemde olay yok."
+msgstr "Ez dago larritasun handiko edo kritikoko gertaerarik."
+
+msgid "Ara: süreç, dosya, IP…"
+msgstr "Bilatu: prozesua, fitxategia, IP…"
+
+msgid "Önemli"
+msgstr "Garrantzitsuak"
+
+msgid "Bu süzgeçte olay yok."
+msgstr "Ez dago gertaerarik iragazki honetan."
+
+msgid "← Liste"
+msgstr "← Zerrenda"
+
+msgid "NE OLDU?"
+msgstr "ZER GERTATU DA?"
+
+msgid "NEDEN ÖNEMLİ?"
+msgstr "ZERGATIK DA GARRANTZITSUA?"
+
+msgid "NE YAPABİLİRSİNİZ?"
+msgstr "ZER EGIN DEZAKEZU?"
+
+msgid "Eylemler için yönetici ('{}') grubunda olmanız gerekir."
+msgstr "Ekintzetarako administratzaile taldean ('{}') egon behar duzu."
+
+msgid "YZ'ye yeniden sor"
+msgstr "Galdetu berriro AAri"
+
+msgid "YZ'ye sor"
+msgstr "Galdetu AAri"
+
+msgid "TEKNİK AYRINTI"
+msgstr "XEHETASUN TEKNIKOAK"
+
+msgid "Açık portlar ve bağlantılar"
+msgstr "Ataka irekiak eta konexioak"
+
+msgid "Bağlantılar"
+msgstr "Konexioak"
+
+msgid "Ara: port, süreç…"
+msgstr "Bilatu: ataka, prozesua…"
+
+msgid "YEREL"
+msgstr "LOKALA"
+
+msgid "UZAK"
+msgstr "URRUNEKOA"
+
+msgid "SÜREÇ"
+msgstr "PROZESUA"
+
+msgid "KULLANICI"
+msgstr "ERABILTZAILEA"
+
+msgid "USB cihazları"
+msgstr "USB gailuak"
+
+msgid "Politika: izin listesinde olmayan yeni cihazlar engellenir."
+msgstr "Politika: baimen-zerrendan ez dauden gailu berriak blokeatzen dira."
+
+msgid "Politika: yeni cihazlar için uyarılır, engellenmez. Ayarlar'dan değiştirebilirsiniz."
+msgstr "Politika: gailu berriez ohartarazten da, ez dira blokeatzen. Ezarpenetan alda dezakezu."
+
+msgid "Takılı USB cihazı yok."
+msgstr "Ez dago USB gailurik konektatuta."
+
+msgid "Engelli"
+msgstr "Blokeatuta"
+
+msgid "Güvenilir"
+msgstr "Fidagarria"
+
+msgid "Tanınmıyor"
+msgstr "Ezezaguna"
+
+msgid "{} · veri yolu {} · {}"
+msgstr "{} · busa {} · {}"
+
+msgid "Güven"
+msgstr "Fidatu"
+
+msgid "Etkinleştir"
+msgstr "Gaitu"
+
+msgid "İzin listesi"
+msgstr "Baimen-zerrenda"
+
+msgid "Buradaki cihaz, süreç, port ve dosyalar için uyarı verilmez; engelle politikasında izin verilir."
+msgstr "Hemengo gailu, prozesu, ataka eta fitxategiez ez da ohartarazten; blokeo-politikak pasatzen uzten die."
+
+msgid "vid:pid:seri  (ör. 046d:c52b:*)"
+msgstr "vid:pid:seriea  (adib. 046d:c52b:*)"
+
+msgid "sha256 özeti (64 karakter)"
+msgstr "sha256 laburpena (64 karaktere)"
+
+msgid "Karantinadaki dosyalar çalıştırılamaz ve okunamaz. Geri yüklenen dosyanın çalıştırma izni kaldırılır."
+msgstr "Berrogeialdiko fitxategiak ezin dira exekutatu ez irakurri. Berreskuratutako fitxategiak exekuzio-baimena galtzen du."
+
+msgid "Karantina boş."
+msgstr "Berrogeialdia hutsik dago."
+
+msgid "Geri yükle"
+msgstr "Berreskuratu"
+
+msgid "Kalıcı sil"
+msgstr "Ezabatu betiko"
+
+msgid "Ayarları değiştirmek için yönetici ('{}') grubunda olmanız gerekir."
+msgstr "Ezarpenak aldatzeko administratzaile taldean ('{}') egon behar duzu."
+
+msgid "KORUMA POLİTİKASI"
+msgstr "BABES-POLITIKA"
+
+msgid "Tanınmayan USB cihazlarını engelle"
+msgstr "Blokeatu USB gailu ezezagunak"
+
+msgid "Açıkken izin listesinde olmayan yeni cihaz (klavye taklidi yapan BadUSB dahil) yetkisiz kalır; Cihazlar sayfasından etkinleştirebilirsiniz."
+msgstr "Aktibatuta, baimen-zerrendan ez dagoen gailu berria (teklatu-itxurak egiten dituen BadUSB barne) baimenik gabe geratzen da; Gailuak orrian gai dezakezu."
+
+msgid "Geçici dizinlerden çalıştırmayı engelle"
+msgstr "Blokeatu aldi baterako karpetetatik exekutatzea"
+
+msgid "/tmp, /dev/shm ve İndirilenler'deki programlar ile ters kabuk / curl|sh içeren betikler çalıştırılamaz. Güvendiğiniz dosyaya izin listesinden izin verin."
+msgstr "/tmp, /dev/shm eta Deskargak karpetetako programak eta alderantzizko shell / curl|sh duten scriptak ezin dira exekutatu. Baimendu fitxategi fidagarriak baimen-zerrendatik."
+
+msgid "Olayları yerel YZ ile açıkla (Ollama)"
+msgstr "Azaldu gertaerak AA lokalarekin (Ollama)"
+
+msgid "Model"
+msgstr "Eredua"
+
+msgid "YZ yanıt vermezse ya da süre dolarsa kural motoru kesintisiz çalışır. Telemetri bu makineden çıkmaz."
+msgstr "AAk erantzuten ez badu edo denbora agortzen bada, arau-motorrak etenik gabe jarraitzen du. Telemetria ez da ordenagailu honetatik ateratzen."
+
+msgid "{} / {} ayar uygun"
+msgstr "{} / {} ezarpen egoki"
+
+msgid "Önerilen profili uygula"
+msgstr "Aplikatu gomendatutako profila"
+
+msgid "GÖRÜNÜM"
+msgstr "ITXURA"
+
+msgid "Koyu mod (tüm masaüstü)"
+msgstr "Modu iluna (mahaigain osoa)"
+
+msgid "Koruma kalkanı · saldırı tespit sistemi (HIDS)"
+msgstr "Babes-ezkutua · intrusioak hautemateko sistema (HIDS)"
+
+msgid "SÜRÜM"
+msgstr "BERTSIOA"
+
+msgid "Panel"
+msgstr "Panela"
+
+msgid "Servis (kargud)"
+msgstr "Zerbitzua (kargud)"
+
+msgid "bağlantı yok"
+msgstr "konexiorik ez"
+
+msgid "Çalışma kipi"
+msgstr "Lan-modua"
+
+msgid "Yapay zekâ"
+msgstr "Adimen artifiziala"
+
+msgid "açık · {}"
+msgstr "aktibo · {}"
+
+msgid "kapalı (kural motoru)"
+msgstr "itzalita (arau-motorra)"
+
+msgid "NE YAPAR"
+msgstr "ZER EGITEN DU"
+
+msgid "Kargu bu bilgisayarı sürekli izler ve şüpheli davranışları anında bildirir:"
+msgstr "Karguk etengabe zaintzen du ordenagailu hau eta berehala jakinarazten ditu jokabide susmagarriak:"
+
+msgid "Geçici dizinlerden çalıştırılan programlar, curl | sh ve ters kabuk girişimleri"
+msgstr "Aldi baterako karpetetatik abiatutako programak, curl | sh eta alderantzizko shell saiakerak"
+
+msgid "ptrace ile süreç enjeksiyonu, LD_PRELOAD ve çekirdek modülü yükleme"
+msgstr "Prozesuetan injektatzea ptrace bidez, LD_PRELOAD eta nukleo-moduluak kargatzea"
+
+msgid "Yeni dinleyen portlar, yeni dış bağlantılar ve ani trafik sıçramaları"
+msgstr "Entzuten dauden ataka berriak, kanpoko konexio berriak eta trafiko-igoera bat-batekoak"
+
+msgid "Takılan USB cihazları (BadUSB dahil) ve izin listesi"
+msgstr "Konektatutako USB gailuak (BadUSB barne) eta baimen-zerrenda"
+
+msgid "Çekirdek güvenlik (sysctl) ayarlarındaki zayıflıklar"
+msgstr "Nukleoaren segurtasun-ezarpenen (sysctl) ahuleziak"
+
+msgid "Her olay önem derecesiyle birlikte Türkçe açıklanır ve önerilen adımlar (süreci sonlandır, karantinaya al, izin ver) tek tıkla uygulanabilir."
+msgstr "Gertaera bakoitza argi azaltzen da larritasunarekin, eta iradokitako urratsak (prozesua amaitu, berrogeialdia, baimendu) ukitu batez aplikatzen dira."
+
+msgid "GİZLİLİK"
+msgstr "PRIBATUTASUNA"
+
+msgid "Olaylar bu makinede tutulur ve okulun Uzak Yönetim sunucusuna da gönderilir."
+msgstr "Gertaerak ordenagailu honetan gordetzen dira eta ikastetxeko Urruneko Kudeaketa zerbitzarira ere bidaltzen dira."
+
+msgid "Olaylar yalnızca bu makinede tutulur; hiçbir veri dışarı gönderilmez."
+msgstr "Gertaerak ordenagailu honetan bakarrik gordetzen dira; ez da daturik kanpora bidaltzen."
+
+msgid "Yapay zekâ açıklamaları yerel Ollama ile üretilir; YZ yoksa kural motoru kesintisiz çalışır."
+msgstr "AAren azalpenak Ollama lokalak sortzen ditu; AArik gabe arau-motorrak etenik gabe jarraitzen du."
+
+msgid "BELGELER VE LİSANS"
+msgstr "DOKUMENTUAK ETA LIZENTZIA"
+
+msgid "Geliştiren: Anadolu Panteri · anadolupanteri.org.tr"
+msgstr "Garatzailea: Anadolu Panteri · anadolupanteri.org.tr"
+
+msgid "Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri altında dağıtılır."
+msgstr "Software librea, GNU GPL 3.0 edo berriagoaren pean argitaratua."
+
+msgid "Kullanım kılavuzunu aç"
+msgstr "Ireki erabilera-gida"
+
+msgid "Kargu'ya erişim izni yok"
+msgstr "Ez dago Kargura sartzeko baimenik"
+
+msgid "Kargu servisine ulaşılamıyor"
+msgstr "Ezin da Kargu zerbitzura iritsi"
+
+msgid "Cihazı etkinleştir"
+msgstr "Gaitu gailua"
+
+msgid "Önerilen sertliği uygula"
+msgstr "Aplikatu gomendatutako sendotzea"
+
+msgid "tür: {}\nözne: {}\nişaretler: {}\n\n{}"
+msgstr "mota: {}\nsubjektua: {}\nzantzuak: {}\n\n{}"
+
+msgid "YZ açıklaması ({}, {} ms)"
+msgstr "AAren azalpena ({}, {} ms)"
+
+msgid "Kural motoru"
+msgstr "Arau-motorra"
+
+msgid "Son 24 saatte {} kritik olay"
+msgstr "{} gertaera kritiko azken 24 orduetan"
+
+msgid "Son 24 saatte {} önemli olay"
+msgstr "{} gertaera garrantzitsu azken 24 orduetan"
+
+msgid "Bilgisayarınız korunuyor"
+msgstr "Zure ordenagailua babestuta dago"
+
+msgid "{} gün {} saat"
+msgstr "{} e {} h"
+
+msgid "{} saat {} dk"
+msgstr "{} h {} min"
+
+msgid "Kargu {} · {} çalışıyor · USB: {} · çalıştırma: {}"
+msgstr "Kargu {} · martxan: {} · USB: {} · exekuzioa: {}"
+
+msgid "Uzak Yönetim'e bağlı"
+msgstr "Urruneko Kudeaketara konektatuta"
+
+msgid "bağımsız (yalnız bu makine)"
+msgstr "independentea (ordenagailu hau bakarrik)"
+
+msgid "Kapalı: Kargu yalnız bu makinede çalışır, hiçbir olay makineden çıkmaz."
+msgstr "Itzalita: Karguk ordenagailu honetan bakarrik lan egiten du, ez da gertaerarik ateratzen."
+
+msgid "Olaylar bu makinenin kayıtlı olduğu Uzak Yönetim sunucusuna iletiliyor."
+msgstr "Gertaerak ordenagailu hau erregistratuta dagoen Urruneko Kudeaketa zerbitzarira bidaltzen dira."
+
+msgid "Açık ama iletilmiyor: makine Uzak Yönetim'e kayıtlı ve uzakyonetim-ajan servisi çalışıyor olmalı."
+msgstr "Aktibo, baina ez du bidaltzen: ordenagailuak Urruneko Kudeaketan erregistratuta egon behar du eta uzakyonetim-ajan zerbitzuak martxan."
+
+msgid "Şu an yanıt vermiyor ({}); kural motoru çalışıyor."
+msgstr "Une honetan ez du erantzuten ({}); arau-motorra ari da."
+
+msgid "{} olay açıklandı."
+msgstr "{} gertaera azalduta."
+
+msgid "Hazır; önemli olaylar Türkçe açıklanacak."
+msgstr "Prest; gertaera garrantzitsuak azalduko dira."
+
+msgid "Olaylar yalnız kural motoruyla değerlendiriliyor."
+msgstr "Gertaerak arau-motorrak bakarrik ebaluatzen ditu."
+
+msgid "Hem klavye hem depolama gibi davranıyor: BadUSB olabilir."
+msgstr "Teklatu eta biltegi gisa jokatzen du: BadUSB izan daiteke."
+
+msgid "Ağ adaptörü: trafik bu cihaz üzerinden çıkabilir."
+msgstr "Sare-egokitzailea: trafikoa gailu honetatik atera daiteke."
+
+msgid "Klavye/fare sınıfı: tanımıyorsanız tuş enjekte edebilir."
+msgstr "Teklatu/sagu klasea: ezagutzen ez baduzu, tekla-sakatzeak sar ditzake."
+
+msgid "Geçersiz hedef: {}"
+msgstr "Helburu baliogabea: {}"
+
+msgid "USB {} portunda artık cihaz yok."
+msgstr "Ez dago jada gailurik {} USB atakan."
+
+msgid "USB {} portunda artık başka bir cihaz var: {} ({}). Olaydaki cihaz değil; işlem reddedilecek."
+msgstr "{} USB atakan beste gailu bat dago orain: {} ({}). Ez da gertaerakoa; ekintza ukatu egingo da."
+
+msgid "PID {} artık çalışmıyor."
+msgstr "{} PIDa ez dago jada martxan."
+
+msgid "PID {} artık başka bir sürece ait ({}); olaydaki süreç sona ermiş. İşlem reddedilecek."
+msgstr "{} PIDa beste prozesu batena da orain ({}); gertaerakoa amaitu da. Ekintza ukatu egingo da."
+
+msgid "{} (PID {}, kullanıcı {}) sonlandırılacak. Kaydedilmemiş işi varsa kaybolur; açtığı portlar ve bağlantılar kapanır."
+msgstr "{} (PID {}, erabiltzailea {}) amaituko da. Gorde gabeko lana galduko da; haren atakak eta konexioak itxiko dira."
+
+msgid "Süreç sonlandırılsın mı?"
+msgstr "Prozesua amaitu?"
+
+msgid "Dosya karantinaya alınsın mı?"
+msgstr "Fitxategia berrogeialdian jarri?"
+
+msgid "{}\n\nDosya taşınır ve çalıştırılamaz hale gelir. Karantina sayfasından geri yükleyebilirsiniz."
+msgstr "{}\n\nFitxategia lekuz aldatzen da eta ezin da gehiago exekutatu. Berrogeialdia orritik berreskura dezakezu."
+
+msgid "Cihaz devre dışı bırakılsın mı?"
+msgstr "Gailua desgaitu?"
+
+msgid "hemen çalışmayı bırakır."
+msgstr "berehala uzten dio funtzionatzeari."
+
+msgid "Cihaz etkinleştirilsin mi?"
+msgstr "Gailua gaitu?"
+
+msgid "etkinleştirilecek. Klavye/fare gibi davranan tanımadığınız bir cihaz tuş vuruşu gönderebilir."
+msgstr "gaituko da. Teklatu/sagu gisa jokatzen duen gailu ezezagun batek tekla-sakatzeak bidal ditzake."
+
+msgid "Emin misiniz?"
+msgstr "Ziur zaude?"
+
+msgid "USB {} hemen çalışmayı bırakır. Klavyeniz ya da farenizse bu cihazla geri alamazsınız."
+msgstr "{} USBak berehala uzten dio funtzionatzeari. Zure teklatua edo sagua bada, ezingo duzu harekin desegin."
+
+msgid "İzin kaldırılsın mı?"
+msgstr "Baimena kendu?"
+
+msgid "{} {}\n\nBundan sonra bu öğe için yeniden uyarı verilir."
+msgstr "{} {}\n\nHemendik aurrera elementu honetaz berriro ohartaraziko da."
+
+msgid "Dosya geri yüklensin mi?"
+msgstr "Fitxategia berreskuratu?"
+
+msgid "{}\n\nYalnız güvendiğiniz dosyaları geri yükleyin; çalıştırma izni kaldırılmış olarak döner."
+msgstr "{}\n\nBerreskuratu fitxategi fidagarriak bakarrik; exekuzio-baimenik gabe itzultzen da."
+
+msgid "Kalıcı olarak silinsin mi?"
+msgstr "Betiko ezabatu?"
+
+msgid "{}\n\nBu işlem geri alınamaz."
+msgstr "{}\n\nEkintza hau ezin da desegin."
+
+msgid "Tanınmayan USB cihazları engellenecek."
+msgstr "USB gailu ezezagunak blokeatuko dira."
+
+msgid "Yeni USB cihazları için yalnız uyarılacak."
+msgstr "USB gailu berriez ohartarazi baino ez da egingo."
+
+msgid "Geçici dizinlerden ve tehlikeli betiklerin çalıştırılması engellenecek."
+msgstr "Aldi baterako karpetetatik eta script arriskutsuak exekutatzea blokeatuko da."
+
+msgid "Çalıştırmalar için yalnız uyarılacak."
+msgstr "Exekuzioez ohartarazi baino ez da egingo."
+
+msgid "Önemli olaylar yerel YZ ile açıklanacak."
+msgstr "Gertaera garrantzitsuak AA lokalarekin azalduko dira."
+
+msgid "YZ kapatılacak; yalnız kural motoru çalışacak."
+msgstr "AA itzaliko da; arau-motorrak bakarrik lan egingo du."
+
+msgid "Olaylar (süreç, dosya ve cihaz adları dahil) bu makinenin kayıtlı olduğu Uzak Yönetim sunucusuna gönderilecek ve orada saklanacak."
+msgstr "Gertaerak (prozesu, fitxategi eta gailuen izenekin) ordenagailu hau erregistratuta dagoen Urruneko Kudeaketa zerbitzarira bidaliko dira eta han gordeko dira."
+
+msgid "Kargu bağımsız çalışacak; olaylar artık sunucuya gönderilmeyecek."
+msgstr "Karguk modu independentean lan egingo du; gertaerak ez dira gehiago zerbitzarira bidaliko."
+
+msgid "Sunucu yöneticisi bu makinede süreci sonlandırabilecek, cihaz engelleyebilecek ve karantinaya alabilecek."
+msgstr "Zerbitzariaren administratzaileak prozesuak amaitu, gailuak blokeatu eta fitxategiak berrogeialdian jarri ahal izango ditu ordenagailu honetan."
+
+msgid "Sunucu yalnız izleyebilecek; eylem isteyemeyecek."
+msgstr "Zerbitzariak ikusi baino ezin izango du; ezin izango du ekintzarik eskatu."
+
+msgid "Ayar değişecek."
+msgstr "Ezarpena aldatuko da."
+
+msgid "Ayar değiştirilsin mi?"
+msgstr "Ezarpena aldatu?"
+
+msgid "{}\n\nKargu birkaç saniyeliğine yeniden başlar."
+msgstr "{}\n\nKargu segundo batzuetan berrabiarazten da."
+
+msgid "Önerilen sertlik uygulansın mı?"
+msgstr "Gomendatutako sendotzea aplikatu?"
+
+msgid "Çekirdek güvenlik ayarları (sysctl) şimdi değişir ve /etc/sysctl.d/99-kargu.conf ile kalıcı olur. Chromium/Firefox kum havuzunu bozan ayarlar profilde yoktur."
+msgstr "Nukleoaren segurtasun-ezarpenak (sysctl) orain aldatzen dira eta iraunkor geratzen dira /etc/sysctl.d/99-kargu.conf bidez. Profilak ez du Chromium/Firefoxen sandboxa hausten duen ezarpenik."
+
+msgid "Kılavuz açılamadı ({}): {}"
+msgstr "Ezin izan da gida ireki ({}): {}"
+
+msgid "KRİTİK"
+msgstr "KRITIKOA"
+
+msgid "YÜKSEK"
+msgstr "ALTUA"
+
+msgid "DÜŞÜK"
+msgstr "BAXUA"
+
+msgid "BİLGİ"
+msgstr "INFORMAZIOA"
+
+msgid "Koruma Kalkanı"
+msgstr "Babes-ezkutua"
+
+msgid "Tehditler, ağ, cihazlar ve yapay zekâ açıklamaları"
+msgstr "Mehatxuak, sarea, gailuak eta AAren azalpenak"
+
+msgid "7z bulunamadı — `sudo apt install p7zip-full` komutuyla kurabilirsiniz"
+msgstr "Ez da 7z aurkitu — instala dezakezu: `sudo apt install p7zip-full`"
+
+msgid "KARATECİ"
+msgstr "KARATEKA"
+
+msgid "TEKVANDOCU"
+msgstr "TAEKWONDISTA"
+
+msgid "MAVİ KARATECİ"
+msgstr "KARATEKA URDINA"
+
+msgid "MAVİ TEKVANDOCU"
+msgstr "TAEKWONDISTA URDINA"
+
+msgid "KARAKTERİNİ SEÇ"
+msgstr "AUKERATU PERTSONAIA"
+
+msgid "GERİ"
+msgstr "ATZERA"
+
+msgid "RAKİPTE"
+msgstr "HARTUTA"
+
+msgid "saniye"
+msgstr "segundo"
+
+msgid "kilitli"
+msgstr "blokeatuta"
+
+msgid "{}'{}"
+msgstr "{0}"
+
+msgid "{} br²"
+msgstr "{} u²"
+
+msgid "{},5 br²"
+msgstr "{},5 u²"
+
+msgid "{} {} sn"
+msgstr "{} {} s"
+
+msgid "uyar"
+msgstr "ohartarazi"
+
+msgid "engelle"
+msgstr "blokeatu"

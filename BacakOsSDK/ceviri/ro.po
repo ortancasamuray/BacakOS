@@ -1,0 +1,7005 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: ro\n"
+
+msgid "Oturum Yöneticisi"
+msgstr "Manager de sesiuni"
+
+msgid "Kullanıcı"
+msgstr "Utilizator"
+
+msgid "Parola"
+msgstr "Parolă"
+
+msgid "Oturum"
+msgstr "Sesiune"
+
+msgid "Giriş yap"
+msgstr "Autentificare"
+
+msgid "kullanıcı adı"
+msgstr "nume de utilizator"
+
+msgid "Gönder"
+msgstr "Trimite"
+
+msgid "İptal"
+msgstr "Anulează"
+
+msgid "Kapat"
+msgstr "Închide"
+
+msgid "Yeniden başlat"
+msgstr "Repornește"
+
+msgid "Uyku"
+msgstr "Suspendă"
+
+msgid "Hazırda beklet"
+msgstr "Hibernează"
+
+msgid "Görüntü yöneticisine bağlanılıyor…"
+msgstr "Conectare la managerul de afișaj…"
+
+msgid "Oturum başlatılıyor…"
+msgstr "Se pornește sesiunea…"
+
+msgid "Kimlik doğrulanıyor…"
+msgstr "Se verifică identitatea…"
+
+msgid "Ekran klavyesi açık"
+msgstr "Tastatura de pe ecran este activă"
+
+msgid "Boşluk"
+msgstr "Spațiu"
+
+msgid "Sil"
+msgstr "Șterge"
+
+msgid "Bir kullanıcı seçin."
+msgstr "Alegeți un utilizator."
+
+msgid "Kimlik doğrulama başarısız."
+msgstr "Autentificarea a eșuat."
+
+msgid "Parolanızın süresi dolmuş."
+msgstr "Parola dvs. a expirat."
+
+msgid "Parola değiştirilemedi; yeniden giriş yapıp tekrar deneyin."
+msgstr "Parola nu a putut fi schimbată; autentificați-vă din nou și reîncercați."
+
+msgid "Bu hesap şu anda kullanılamıyor."
+msgstr "Acest cont nu poate fi folosit acum."
+
+msgid "Öğrenci Modu"
+msgstr "Mod elev"
+
+msgid "PIN ile Giriş"
+msgstr "Intrare cu PIN"
+
+msgid "QR ile Giriş"
+msgstr "Intrare cu QR"
+
+msgid "ya da parolayla:"
+msgstr "sau cu parolă:"
+
+msgid "Öğretmen"
+msgstr "Profesor"
+
+msgid "Öğrenci"
+msgstr "Elev"
+
+msgid "‹ Geri"
+msgstr "‹ Înapoi"
+
+msgid "Parolayla giriş (PIN belirlemek için)"
+msgstr "Intrare cu parolă (pentru a stabili un PIN)"
+
+msgid "Bu hesap Bacak Onay'a kayıtlı değil. PIN ile girin ya da oturumda Denetim Merkezi → Bacak Onay ile telefonu kaydedin."
+msgstr "Acest cont nu este înregistrat în Bacak Onay. Intrați cu PIN sau înregistrați telefonul în sesiune din Centrul de control → Bacak Onay."
+
+msgid "Giriş PIN'inizi girin"
+msgstr "Introduceți PIN-ul de intrare"
+
+msgid "Telefondaki Bacak Onay'da \"QR ile giriş\" ile okutun ya da kodu girin"
+msgstr "Scanați cu \"Intrare cu QR\" din Bacak Onay pe telefon sau introduceți codul"
+
+msgid "QR'ın süresi doldu — yenilemek için dokunun"
+msgstr "Codul QR a expirat — atingeți pentru a-l reînnoi"
+
+msgid "Şu anki parolanız (yöneticinin verdiği ilk parola)"
+msgstr "Parola actuală (prima, dată de administrator)"
+
+msgid "Yeni parola"
+msgstr "Parolă nouă"
+
+msgid "Yeni parolayı tekrar girin"
+msgstr "Introduceți din nou parola nouă"
+
+msgid "İlk girişiniz: yöneticinin verdiği parolayı kendi parolanızla değiştirin."
+msgstr "Prima intrare: înlocuiți parola administratorului cu parola dvs."
+
+msgid "Parolanızın süresi doldu; yeni bir parola belirleyin."
+msgstr "Parola dvs. a expirat; stabiliți una nouă."
+
+msgid "Parolalar eşleşmiyor."
+msgstr "Parolele nu coincid."
+
+msgid "Yeni parola eskisiyle aynı olamaz."
+msgstr "Parola nouă nu poate fi la fel ca cea veche."
+
+msgid "Parola girilmedi."
+msgstr "Nu s-a introdus nicio parolă."
+
+msgid "Bu uzunlukta parola kabul edilmiyor."
+msgstr "O parolă de această lungime nu este acceptată."
+
+msgid "Bu parola daha önce kullanılmış; başka bir parola seçin."
+msgstr "Această parolă a mai fost folosită; alegeți alta."
+
+msgid "Parola değiştirilemedi."
+msgstr "Parola nu a putut fi schimbată."
+
+msgid "Çok fazla yanlış deneme. {} sn bekleyin."
+msgstr "Prea multe încercări greșite. Așteptați {} s."
+
+msgid "Bu hesap için giriş PIN'i yok. Parolayla girip Masaüstü Ayarları → \"Giriş PIN'i Belirle\" ile belirleyin."
+msgstr "Acest cont nu are PIN de intrare. Intrați cu parola și stabiliți-l din Setări desktop → \"Stabilește PIN-ul de intrare\"."
+
+msgid "PIN en az {} haneli olmalı. Parolayla girip Masaüstü Ayarları → \"Giriş PIN'ini Değiştir\" ile yenileyin."
+msgstr "PIN-ul trebuie să aibă cel puțin {} cifre. Intrați cu parola și reînnoiți-l din Setări desktop → \"Schimbă PIN-ul de intrare\"."
+
+msgid "Yanlış PIN. {} sn bekleyin."
+msgstr "PIN greșit. Așteptați {} s."
+
+msgid "Yanlış PIN."
+msgstr "PIN greșit."
+
+msgid "{} Kurulum"
+msgstr "Instalare {}"
+
+msgid "sürüm 0.1.0"
+msgstr "versiunea 0.1.0"
+
+msgid "‹  Geri"
+msgstr "‹  Înapoi"
+
+msgid "İleri  ›"
+msgstr "Înainte  ›"
+
+msgid "Dil ve Klavye"
+msgstr "Limbă și tastatură"
+
+msgid "Kurulum ve kurulacak sistem bu ayarları kullanacak. Klavye düzeni dile göre önerilir; isterseniz değiştirin."
+msgstr "Programul de instalare și sistemul instalat vor folosi aceste setări. Aranjamentul tastaturii este propus după limbă; schimbați-l dacă doriți."
+
+msgid "Sistem dili"
+msgstr "Limba sistemului"
+
+msgid "Klavye düzeni"
+msgstr "Aranjamentul tastaturii"
+
+msgid "Saat Dilimi"
+msgstr "Fus orar"
+
+msgid "Sistem saati bu dilime göre ayarlanacak. Listeyi parmağınızla kaydırın ya da arayın."
+msgstr "Ceasul sistemului va urma acest fus. Derulați lista cu degetul sau căutați."
+
+msgid "Ara — örn. Istanbul"
+msgstr "Căutare — de ex. Istanbul"
+
+msgid "Temizle"
+msgstr "Golește"
+
+msgid "Seçili: {}"
+msgstr "Selectat: {}"
+
+msgid "Boyut"
+msgstr "Dimensiune"
+
+msgid "Ekle"
+msgstr "Adaugă"
+
+msgid "Disk Bölümleme"
+msgstr "Partiționarea discului"
+
+msgid "Var olan bölümlere görev atayın. Yalnızca biçimlendirmeyi açtığınız bölümler silinir."
+msgstr "Atribuiți roluri partițiilor existente. Se șterg doar cele marcate pentru formatare."
+
+msgid "Otomatik kurulum seçili diski tamamen siler ve GPT + ESP + ext4 kök düzeni oluşturur."
+msgstr "Instalarea automată șterge complet discul ales și creează GPT + ESP + rădăcină ext4."
+
+msgid "{} — kurulum ortamı, kullanılamaz"
+msgstr "{} — suport de instalare, nu poate fi folosit"
+
+msgid " — çıkarılabilir"
+msgstr " — detașabil"
+
+msgid "Seçili diskte bölüm yok. Bir disk seçin."
+msgstr "Discul ales nu are partiții. Alegeți un disc."
+
+msgid "Biçimlendir"
+msgstr "Formatează"
+
+msgid "Boş alanlar — yeni bölüm oluşturun"
+msgstr "Spațiu liber — creează partiții noi"
+
+msgid "Planlanan yeni bölümler"
+msgstr "Partiții noi planificate"
+
+msgid "Kaldır"
+msgstr "Elimină"
+
+msgid "Elle bölümleme (ileri düzey)"
+msgstr "Partiționare manuală (avansat)"
+
+msgid "Kullanıcı ve Sistem"
+msgstr "Utilizator și sistem"
+
+msgid "Yönetici yetkisi (sudo) bu kullanıcıya verilecek. Alana dokununca ekran klavyesi açılır."
+msgstr "Acest utilizator va avea drepturi de administrator (sudo). Tastatura de pe ecran se deschide când atingeți un câmp."
+
+msgid "Kullanıcı adı"
+msgstr "Nume de utilizator"
+
+msgid "Bilgisayar adı"
+msgstr "Numele calculatorului"
+
+msgid "Çok zayıf"
+msgstr "Foarte slabă"
+
+msgid "Zayıf"
+msgstr "Slabă"
+
+msgid "İyi"
+msgstr "Bună"
+
+msgid "Güçlü"
+msgstr "Puternică"
+
+msgid "Parola (tekrar)"
+msgstr "Parolă (din nou)"
+
+msgid "Parolalar eşleşiyor"
+msgstr "Parolele coincid"
+
+msgid "Parolalar eşleşmiyor"
+msgstr "Parolele nu coincid"
+
+msgid "Giriş PIN'i (6–8 rakam)"
+msgstr "PIN de intrare (6–8 cifre)"
+
+msgid "Giriş ekranında Öğretmen → PIN ile Giriş"
+msgstr "În ecranul de intrare, Profesor → Intrare cu PIN"
+
+msgid "PIN (tekrar)"
+msgstr "PIN (din nou)"
+
+msgid "PIN'ler eşleşiyor"
+msgstr "PIN-urile coincid"
+
+msgid "PIN'ler eşleşmiyor"
+msgstr "PIN-urile nu coincid"
+
+msgid "root parolası kullanıcı parolasıyla aynı olsun"
+msgstr "parola root să fie aceeași cu a utilizatorului"
+
+msgid "Kurulum Tamamlandı"
+msgstr "Instalare încheiată"
+
+msgid "Kurulum Başarısız"
+msgstr "Instalarea a eșuat"
+
+msgid "Kuruluyor…"
+msgstr "Se instalează…"
+
+msgid "Özet"
+msgstr "Rezumat"
+
+msgid "Kurulum ortamını çıkarıp yeniden başlatabilirsiniz."
+msgstr "Puteți scoate suportul de instalare și reporni."
+
+msgid "Başlamadan önce seçimlerinizi gözden geçirin. Bu işlem geri alınamaz."
+msgstr "Verificați alegerile înainte de a începe. Operația nu poate fi anulată."
+
+msgid "İlk açılışta bir adım kaldı (Secure Boot)"
+msgstr "A mai rămas un pas la prima pornire (Secure Boot)"
+
+msgid "Dokunmatik sürücünün yüklenebilmesi için bu makinenin anahtarı onaylanmalı. Klavye gerekir.\n1. Yeniden başlatınca gelen mavi ekranda 10 saniye içinde bir tuşa basın.\n2. \"Enroll MOK\" → \"Continue\" → \"Yes\" seçin, yandaki kodu yazın, sonra \"Reboot\".\nEkran geçilirse kayıt sonradan istenebilir: sudo mokutil --import /var/lib/dkms/mok.pub"
+msgstr "Pentru a încărca driverul tactil trebuie aprobată cheia acestui calculator. Este nevoie de o tastatură.\n1. După repornire, apăsați o tastă în 10 secunde pe ecranul albastru.\n2. Alegeți \"Enroll MOK\" → \"Continue\" → \"Yes\", scrieți codul alăturat, apoi \"Reboot\".\nDacă pierdeți ecranul, îl puteți cere mai târziu: sudo mokutil --import /var/lib/dkms/mok.pub"
+
+msgid "Kod"
+msgstr "Cod"
+
+msgid "Kurulum yarıda kesilirse disk kullanılamaz durumda kalır."
+msgstr "Dacă instalarea este întreruptă, discul rămâne inutilizabil."
+
+msgid "Yeniden Dene"
+msgstr "Încearcă din nou"
+
+msgid "Kurulumu Başlat"
+msgstr "Pornește instalarea"
+
+msgid "Devam et"
+msgstr "Continuă"
+
+msgid "Evet, iptal et"
+msgstr "Da, anulează"
+
+msgid "Yeniden Başlat"
+msgstr "Repornește"
+
+msgid "Gizle"
+msgstr "Ascunde"
+
+msgid "Göster"
+msgstr "Arată"
+
+msgid "Bölümleme"
+msgstr "Partiționare"
+
+msgid "Kurulum"
+msgstr "Instalare"
+
+msgid "Dil: {}"
+msgstr "Limbă: {}"
+
+msgid "Klavye: {}"
+msgstr "Tastatură: {}"
+
+msgid "Saat dilimi: {}"
+msgstr "Fus orar: {}"
+
+msgid "Bilgisayar adı: {}"
+msgstr "Numele calculatorului: {}"
+
+msgid "Kullanıcı: {}"
+msgstr "Utilizator: {}"
+
+msgid "Önyükleme: {}"
+msgstr "Pornire: {}"
+
+msgid "BIOS (eski)"
+msgstr "BIOS (vechi)"
+
+msgid "⚠ Yukarıda biçimlendirilecek olarak işaretlenen bölümlerdeki TÜM veriler silinecek."
+msgstr "⚠ TOATE datele de pe partițiile marcate mai sus pentru formatare vor fi șterse."
+
+msgid "İptal ediliyor…"
+msgstr "Se anulează…"
+
+msgid "Kurulum başarısız: {}"
+msgstr "Instalarea a eșuat: {}"
+
+msgid "Boş alan — {}"
+msgstr "Spațiu liber — {}"
+
+msgid "{} — {} (boş alanda #{})"
+msgstr "{} — {} (în spațiul liber nr. {})"
+
+msgid "Hedef disk: {}"
+msgstr "Disc țintă: {}"
+
+msgid "Düzen: otomatik (disk tamamen silinecek)"
+msgstr "Structură: automată (discul se șterge complet)"
+
+msgid "kalan alan"
+msgstr "spațiu rămas"
+
+msgid "Düzen: elle (yalnızca seçilen bölümler değişecek)"
+msgstr "Structură: manuală (se schimbă doar partițiile alese)"
+
+msgid "biçimlendirilecek → {}"
+msgstr "se formatează → {}"
+
+msgid "korunacak"
+msgstr "se păstrează"
+
+msgid "silinecek"
+msgstr "se șterge"
+
+msgid "yeni bölüm → {}"
+msgstr "partiție nouă → {}"
+
+msgid "Kullanma"
+msgstr "Nu folosi"
+
+msgid "Kök dizin (/)"
+msgstr "Rădăcină (/)"
+
+msgid "Takas"
+msgstr "Swap"
+
+msgid "kurulum kullanıcı tarafından iptal edildi"
+msgstr "instalarea a fost anulată de utilizator"
+
+msgid "`{}` başlatılamadı"
+msgstr "`{}` nu a putut fi pornit"
+
+msgid "alt sürecin çıktısı okunamadı"
+msgstr "ieșirea procesului copil nu poate fi citită"
+
+msgid "alt süreç beklenemedi"
+msgstr "nu se poate aștepta procesul copil"
+
+msgid "stderr thread paniği"
+msgstr "eroare în firul stderr"
+
+msgid "`{}` başarısız oldu ({}):\n{}"
+msgstr "`{}` a eșuat ({}):\n{}"
+
+msgid "`{}` başarısız oldu ({}): {}"
+msgstr "`{}` a eșuat ({}): {}"
+
+msgid "çıktı geçerli UTF-8 değil"
+msgstr "ieșirea nu este UTF-8 valid"
+
+msgid "`{}` girdisine yazılamadı"
+msgstr "nu se poate scrie la intrarea `{}`"
+
+msgid "biçimlendirilmemiş"
+msgstr "neformatată"
+
+msgid "lsblk çalıştırılamadı — util-linux kurulu mu?"
+msgstr "lsblk nu poate fi rulat — este instalat util-linux?"
+
+msgid "lsblk çıktısı ayrıştırılamadı"
+msgstr "ieșirea lsblk nu poate fi interpretată"
+
+msgid "Bilinmeyen aygıt"
+msgstr "Dispozitiv necunoscut"
+
+msgid "sfdisk çıktısı ayrıştırılamadı"
+msgstr "ieșirea sfdisk nu poate fi interpretată"
+
+msgid "Disk bölümleniyor…"
+msgstr "Se partiționează discul…"
+
+msgid "Dosya sistemleri oluşturuluyor…"
+msgstr "Se creează sistemele de fișiere…"
+
+msgid "Hedef bağlanıyor…"
+msgstr "Se montează ținta…"
+
+msgid "Taban sistem kuruluyor…"
+msgstr "Se instalează sistemul de bază…"
+
+msgid "Sistem yapılandırılıyor…"
+msgstr "Se configurează sistemul…"
+
+msgid "Çekirdek modülleri imzalanıyor…"
+msgstr "Se semnează modulele nucleului…"
+
+msgid "Kullanıcı oluşturuluyor…"
+msgstr "Se creează utilizatorul…"
+
+msgid "Önyükleyici kuruluyor…"
+msgstr "Se instalează încărcătorul de pornire…"
+
+msgid "Temizleniyor…"
+msgstr "Se face curățenie…"
+
+msgid "aşama başarısız: {}"
+msgstr "pasul a eșuat: {}"
+
+msgid "{} altında squashfs bulunamadı — canlı ortamdan mı çalıştırılıyor?"
+msgstr "nu există squashfs în {} — programul rulează din sistemul live?"
+
+msgid "Arch tabanlı sistem: modül imzalama yok (Secure Boot kapalı olmalı)."
+msgstr "Sistem bazat pe Arch: fără semnarea modulelor (Secure Boot trebuie să fie oprit)."
+
+msgid "dkms yok: imzalanacak modül yok."
+msgstr "fără dkms: nu sunt module de semnat."
+
+msgid "kalıptan gelen {} silindi"
+msgstr "{} șters din imagine"
+
+msgid "dkms status okunamadı"
+msgstr "starea dkms nu poate fi citită"
+
+msgid "Kurulu DKMS modülü yok."
+msgstr "Nu există module DKMS instalate."
+
+msgid "dkms yeni imzalama anahtarı üretmedi ({} yok)"
+msgstr "dkms nu a creat o cheie nouă de semnare (lipsește {})"
+
+msgid "Modüller bu makineye özel anahtarla imzalandı."
+msgstr "Modulele au fost semnate cu o cheie proprie acestui calculator."
+
+msgid "Secure Boot: anahtar MOK kaydı için sıraya alındı."
+msgstr "Secure Boot: cheia așteaptă înregistrarea MOK."
+
+msgid "UYARI: MOK kaydı istenemedi ({}). Kurulumdan sonra: sudo mokutil --import {}"
+msgstr "ATENȚIE: înregistrarea MOK nu a putut fi cerută ({}). După instalare: sudo mokutil --import {}"
+
+msgid "Elle bölümleme: bölüm tablosu korunuyor."
+msgstr "Partiționare manuală: tabela de partiții se păstrează."
+
+msgid "{}: {} hazır"
+msgstr "{}: {} gata"
+
+msgid "kök bölüm planda yok"
+msgstr "nu există partiție rădăcină în plan"
+
+msgid "Canlı ortam ayarları temizlendi."
+msgstr "Setările sistemului live au fost curățate."
+
+msgid "canlı ortam kullanıcısı siliniyor: {}"
+msgstr "se șterge utilizatorul live: {}"
+
+msgid "pacman anahtarlığı oluşturuluyor…"
+msgstr "se creează inelul de chei pacman…"
+
+msgid "{} okunamadı"
+msgstr "{} nu poate fi citit"
+
+msgid "{} yazılamadı"
+msgstr "{} nu poate fi scris"
+
+msgid "kalıpta çekirdek yok ({}/*/vmlinuz)"
+msgstr "nu există nucleu în imagine ({}/*/vmlinuz)"
+
+msgid "/etc/passwd okunamadı"
+msgstr "/etc/passwd nu poate fi citit"
+
+msgid "{} /etc/passwd içinde yok"
+msgstr "{} nu este în /etc/passwd"
+
+msgid "{} oluşturulamadı"
+msgstr "{} nu a putut fi creat"
+
+msgid "{} için UUID okunamadı"
+msgstr "UUID-ul pentru {} nu poate fi citit"
+
+msgid "{} okunamadı — tzdata kurulu mu?"
+msgstr "{} nu poate fi citit — este instalat tzdata?"
+
+msgid "EFI Sistem Bölümü"
+msgstr "Partiție de sistem EFI"
+
+msgid "BIOS önyükleme bölümü"
+msgstr "Partiție de pornire BIOS"
+
+msgid "Takas alanı"
+msgstr "Spațiu swap"
+
+msgid "biçimlendirilmez"
+msgstr "nu se formatează"
+
+msgid "{} kurulum için uygun değil (en az {} gerekli)"
+msgstr "{} nu este potrivit pentru instalare (sunt necesari cel puțin {})"
+
+msgid "BacakOS Kur"
+msgstr "Instalare BacakOS"
+
+msgid "Sistem Yükleyici"
+msgstr "Program de instalare a sistemului"
+
+msgid "BacakOS'u sabit diske kurar"
+msgstr "Instalează BacakOS pe discul fix"
+
+msgid "Vazgeç"
+msgstr "Anulează"
+
+msgid "Sürüm {}"
+msgstr "Versiunea {}"
+
+msgid "Telefonla iki adımlı giriş ayarı."
+msgstr "Intrare în doi pași cu telefonul."
+
+msgid "Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri."
+msgstr "Software liber: GNU GPL 3.0 sau ulterioară."
+
+msgid "Hakkında"
+msgstr "Despre"
+
+msgid "İki adımlı giriş: giriş ekranında paroladan sonra telefonunuzdaki Bacak Onay uygulamasının ürettiği 6 haneli kod da sorulur. Parolanız ele geçse bile telefonunuz olmadan oturum açılamaz."
+msgstr "Intrare în doi pași: după parolă, ecranul de intrare cere și codul de 6 cifre din aplicația Bacak Onay de pe telefon. Chiar dacă parola este furată, nimeni nu poate intra fără telefonul dvs."
+
+msgid "Ayarı görmek ve değiştirmek için yönetici parolanızı girin:"
+msgstr "Pentru a vedea și schimba setarea, introduceți parola de administrator:"
+
+msgid "Devam"
+msgstr "Continuă"
+
+msgid "Telefonu eşle"
+msgstr "Asociază telefonul"
+
+msgid "1. Telefonda Bacak Onay'ı açın, + → QR tara ile soldaki kodu okutun."
+msgstr "1. Deschideți Bacak Onay pe telefon și scanați codul din stânga cu + → Scanează QR."
+
+msgid "2. Uygulamada beliren kodu yazın:"
+msgstr "2. Scrieți codul afișat în aplicație:"
+
+msgid "Onayla"
+msgstr "Confirmă"
+
+msgid "Denetleniyor…"
+msgstr "Se verifică…"
+
+msgid "İki adımlı giriş AÇIK"
+msgstr "Intrarea în doi pași este PORNITĂ"
+
+msgid "Girişte paroladan sonra telefondaki kod sorulur. Yeni bir telefona geçtiyseniz yeniden eşleyin; eski telefondaki kayıt geçersiz olur."
+msgstr "După parolă se cere codul de pe telefon. Dacă aveți un telefon nou, asociați-l din nou; înregistrarea de pe cel vechi nu va mai fi valabilă."
+
+msgid "Yeni telefonla yeniden eşle"
+msgstr "Asociază un telefon nou"
+
+msgid "İki adımlı girişi kapat"
+msgstr "Oprește intrarea în doi pași"
+
+msgid "İki adımlı giriş KAPALI"
+msgstr "Intrarea în doi pași este OPRITĂ"
+
+msgid "Açmak için telefona Bacak Onay uygulamasını kurun, uygulamada kasayı oluşturun (telefonda ekran kilidi olmalı) ve aşağıdaki düğmeye basın."
+msgstr "Pentru a o porni, instalați aplicația Bacak Onay pe telefon, creați în ea seiful (telefonul trebuie să aibă blocarea ecranului) și apăsați butonul de mai jos."
+
+msgid "Telefonu eşle ve aç"
+msgstr "Asociază telefonul și pornește"
+
+msgid "Başlatılamadı: {}"
+msgstr "Nu s-a putut porni: {}"
+
+msgid "QR hazırlanıyor…"
+msgstr "Se pregătește codul QR…"
+
+msgid "QR oluşturulamadı (zaman aşımı). Yeniden deneyin."
+msgstr "Codul QR nu a putut fi creat (timp expirat). Încercați din nou."
+
+msgid "Kod tutmadı ({}). Telefonun saati otomatik mi? Yeni kodu yazın."
+msgstr "Codul nu se potrivește ({}). Ora telefonului este automată? Scrieți codul nou."
+
+msgid "✓ Etkin. Bir sonraki girişte paroladan sonra Bacak Onay kodu sorulacak."
+msgstr "✓ Activ. La următoarea intrare, după parolă se va cere codul Bacak Onay."
+
+msgid "Vazgeçildi; hiçbir şey değişmedi."
+msgstr "Anulat; nu s-a schimbat nimic."
+
+msgid "3 hatalı deneme; hiçbir şey değişmedi. Yeniden deneyebilirsiniz."
+msgstr "3 încercări greșite; nu s-a schimbat nimic. Puteți încerca din nou."
+
+msgid "Bu hesapta iki adımlı giriş zaten açık."
+msgstr "Intrarea în doi pași este deja pornită pentru acest cont."
+
+msgid "QR oluşturulamadı."
+msgstr "Codul QR nu a putut fi creat."
+
+msgid "Emin misiniz? Kapatmak için yeniden dokunun"
+msgstr "Sigur? Atingeți din nou pentru a opri"
+
+msgid "İki adımlı giriş kapatıldı. Telefondaki kaydı da silebilirsiniz."
+msgstr "Intrarea în doi pași a fost oprită. Puteți șterge și înregistrarea de pe telefon."
+
+msgid "İşlem yapılamadı: {}"
+msgstr "Nu s-a putut: {}"
+
+msgid "Parola yanlış ya da bu hesap yönetici (sudo) yetkisine sahip değil."
+msgstr "Parola este greșită sau acest cont nu are drepturi de administrator (sudo)."
+
+msgid "G/Ç hatası: {}"
+msgstr "Eroare I/O: {}"
+
+msgid "güvensiz kayıt: {}"
+msgstr "înregistrare nesigură: {}"
+
+msgid "bozuk kayıt: {}"
+msgstr "înregistrare deteriorată: {}"
+
+msgid "geçersiz kullanıcı adı"
+msgstr "nume de utilizator nevalid"
+
+msgid "{} izinleri {} (grup/diğerleri erişememeli)"
+msgstr "{}: permisiuni {} (grupul și ceilalți nu trebuie să aibă acces)"
+
+msgid "{} dizin değil"
+msgstr "{} nu este un dosar"
+
+msgid "{} sembolik bağlantı"
+msgstr "{} este o legătură simbolică"
+
+msgid "{} normal dosya değil"
+msgstr "{} nu este un fișier obișnuit"
+
+msgid "anahtar=değer bekleniyordu"
+msgstr "se aștepta cheie=valoare"
+
+msgid "secret base32 değil"
+msgstr "secret nu este base32"
+
+msgid "secret 80 bitten kısa"
+msgstr "secret are sub 80 de biți"
+
+msgid "digits 6/8, period 15–300 olmalı"
+msgstr "digits trebuie să fie 6/8, period 15–300"
+
+msgid "kullanıcı belirtin (ör. `sudo bacakonay kur ayse`)"
+msgstr "indicați utilizatorul (de ex. `sudo bacakonay kur ayse`)"
+
+msgid "geçersiz kullanıcı adı: {}"
+msgstr "nume de utilizator nevalid: {}"
+
+msgid "sistemde böyle bir kullanıcı yok: {}"
+msgstr "nu există un astfel de utilizator în sistem: {}"
+
+msgid "geçersiz hane sayısı: {}"
+msgstr "număr de cifre nevalid: {}"
+
+msgid "hane sayısı 6 ya da 8 olmalı"
+msgstr "numărul de cifre trebuie să fie 6 sau 8"
+
+msgid "{} zaten kayıtlı. Yeni anahtar eski telefon kaydını geçersiz kılar; emin iseniz `--zorla` ekleyin."
+msgstr "{} este deja înregistrat. O cheie nouă anulează înregistrarea de pe telefonul vechi; dacă sunteți sigur, adăugați `--zorla`."
+
+msgid "kod onayı için etkileşimli terminal gerekli"
+msgstr "pentru confirmarea codului este nevoie de un terminal interactiv"
+
+msgid "iptal edildi; hiçbir şey değiştirilmedi"
+msgstr "anulat; nu s-a schimbat nimic"
+
+msgid "3 hatalı deneme; hiçbir şey değiştirilmedi"
+msgstr "3 încercări greșite; nu s-a schimbat nimic"
+
+msgid "arayüz kipi yalnız `sudo` ile çalışır"
+msgstr "modul interfață funcționează doar cu `sudo`"
+
+msgid "{} kayıtlı değil"
+msgstr "{} nu este înregistrat"
+
+msgid "kod geçersiz (saat kayması ya da yanlış kayıt?)"
+msgstr "cod nevalid (ceas dereglat sau înregistrare greșită?)"
+
+msgid "İki adımlı giriş"
+msgstr "Intrare în doi pași"
+
+msgid "Giriş ekranında telefondaki kodu da soran iki adımlı doğrulamayı açın veya kapatın"
+msgstr "Porniți sau opriți verificarea în doi pași, care cere la intrare și codul de pe telefon"
+
+msgid "Dokunmatik tahtalar için, sayfanın üzerine yazılıp çizilebilen web tarayıcısı."
+msgstr "Browser web pentru table tactile, în care se poate scrie și desena pe pagină."
+
+msgid "Hazırlanıyor…"
+msgstr "Se pregătește…"
+
+msgid "Aç"
+msgstr "Deschide"
+
+msgid "Klasörü aç"
+msgstr "Deschide dosarul"
+
+msgid "İptal edildi"
+msgstr "Anulat"
+
+msgid "İndirilemedi: {}"
+msgstr "Nu s-a putut descărca: {}"
+
+msgid "İndirildi · {}"
+msgstr "Descărcat · {}"
+
+msgid "Bağlantıyı kopyala"
+msgstr "Copiază legătura"
+
+msgid "Yeni sekmede aç"
+msgstr "Deschide într-o filă nouă"
+
+msgid "Kopyala"
+msgstr "Copiază"
+
+msgid "Yapıştır"
+msgstr "Lipește"
+
+msgid "Tümünü seç"
+msgstr "Selectează tot"
+
+msgid "Bağlantı panoya kopyalandı"
+msgstr "Legătura a fost copiată în clipboard"
+
+msgid "Panoya kopyalandı"
+msgstr "Copiat în clipboard"
+
+msgid "Yeni sekme"
+msgstr "Filă nouă"
+
+msgid "Geri"
+msgstr "Înapoi"
+
+msgid "İleri"
+msgstr "Înainte"
+
+msgid "Yenile"
+msgstr "Reîncarcă"
+
+msgid "Ana sayfa"
+msgstr "Pagina de start"
+
+msgid "Adres yazın ya da arayın"
+msgstr "Scrieți o adresă sau căutați"
+
+msgid "Çiz"
+msgstr "Desenează"
+
+msgid "Sayfanın üzerine yaz ve çiz"
+msgstr "Scrie și desenează pe pagină"
+
+msgid "Sayfanın adresini kopyala"
+msgstr "Copiază adresa paginii"
+
+msgid "Rüzgar hakkında"
+msgstr "Despre Rüzgar"
+
+msgid "Adres panoya kopyalandı"
+msgstr "Adresa a fost copiată în clipboard"
+
+msgid "Sekmeyi kapat"
+msgstr "Închide fila"
+
+msgid "Kalem"
+msgstr "Stilou"
+
+msgid "Fosforlu"
+msgstr "Evidențiator"
+
+msgid "Silgi"
+msgstr "Radieră"
+
+msgid "İnce"
+msgstr "Subțire"
+
+msgid "Orta"
+msgstr "Mediu"
+
+msgid "Kalın"
+msgstr "Gros"
+
+msgid "Geri al"
+msgstr "Anulează acțiunea"
+
+msgid "Bitir"
+msgstr "Termină"
+
+msgid "Web Tarayıcısı"
+msgstr "Browser web"
+
+msgid "Sekmeli, üzerine yazılıp çizilebilen web tarayıcısı"
+msgstr "Browser web cu file, în care se poate scrie și desena"
+
+msgid "Bacak Belge Görüntüleyici"
+msgstr "Vizualizator de documente Bacak"
+
+msgid "Yükleniyor…"
+msgstr "Se încarcă…"
+
+msgid "Bu belge parolayla korunuyor."
+msgstr "Acest document este protejat cu parolă."
+
+msgid "Belge parolası"
+msgstr "Parola documentului"
+
+msgid "Dosya yöneticisini aç"
+msgstr "Deschide managerul de fișiere"
+
+msgid "Genişliğe sığdır"
+msgstr "Potrivește la lățime"
+
+msgid "Sayfaya sığdır"
+msgstr "Potrivește la pagină"
+
+msgid "Notları sil"
+msgstr "Șterge notițele"
+
+msgid "Açık"
+msgstr "Luminos"
+
+msgid "Koyu"
+msgstr "Întunecat"
+
+msgid "PDF, EPUB ve resim görüntüleyici."
+msgstr "Vizualizator PDF, EPUB și de imagini."
+
+msgid "Açık belge yok. PDF, EPUB ya da resim dosyasını dosya yöneticisinde açın."
+msgstr "Niciun document deschis. Deschideți un fișier PDF, EPUB sau o imagine din managerul de fișiere."
+
+msgid "Bu dosya türü açılamıyor: {}"
+msgstr "Acest tip de fișier nu poate fi deschis: {}"
+
+msgid "beklenmeyen renk biçimi"
+msgstr "format de culoare neașteptat"
+
+msgid "dosya yolu UTF-8 değil"
+msgstr "calea fișierului nu este UTF-8"
+
+msgid "PDF açılamadı: dosya bozuk ya da PDF değil.\n\n({})"
+msgstr "PDF-ul nu a putut fi deschis: fișierul este deteriorat sau nu este PDF.\n\n({})"
+
+msgid "Sayfa {} gösterilemedi: {}"
+msgstr "Pagina {} nu poate fi afișată: {}"
+
+msgid "PDF okunamadı: {}"
+msgstr "PDF-ul nu poate fi citit: {}"
+
+msgid "Belgede gösterilecek sayfa yok."
+msgstr "Documentul nu are pagini de afișat."
+
+msgid "Parola yanlış."
+msgstr "Parolă greșită."
+
+msgid "Resim açılamadı: {}   {}/{}"
+msgstr "Imaginea nu a putut fi deschisă: {}   {}/{}"
+
+msgid "EPUB açılamadı: dosya bozuk ya da EPUB değil.\n\n({})"
+msgstr "EPUB-ul nu a putut fi deschis: fișierul este deteriorat sau nu este EPUB.\n\n({})"
+
+msgid "Kitapta okunacak bölüm yok."
+msgstr "Cartea nu are capitole de citit."
+
+msgid "(Bu bölüm okunamadı.)"
+msgstr "(Acest capitol nu a putut fi citit.)"
+
+msgid "Bölüm {}/{}"
+msgstr "Capitolul {}/{}"
+
+msgid "Genişlik"
+msgstr "Lățime"
+
+msgid "Katalog yükleniyor…"
+msgstr "Se încarcă catalogul…"
+
+msgid "Sırada"
+msgstr "În așteptare"
+
+msgid "Güncelle"
+msgstr "Actualizează"
+
+msgid "Kurulu"
+msgstr "Instalat"
+
+msgid "Kur"
+msgstr "Instalează"
+
+msgid "Güncelleme var"
+msgstr "Actualizare disponibilă"
+
+msgid "Uygulama bilgileri henüz indirilmemiş. Paket listesini yenileyin; şimdilik paketler adlarıyla listeleniyor."
+msgstr "Informațiile despre aplicații nu au fost încă descărcate. Reîncărcați lista de pachete; deocamdată pachetele sunt afișate după nume."
+
+msgid "Uygulama bilgileri (AppStream) bulunamadı. Şimdilik paketler adlarıyla listeleniyor."
+msgstr "Informațiile despre aplicații (AppStream) nu au fost găsite. Deocamdată pachetele sunt afișate după nume."
+
+msgid "Bekleyin…"
+msgstr "Așteptați…"
+
+msgid "GÜNÜN UYGULAMASI"
+msgstr "APLICAȚIA ZILEI"
+
+msgid "Gösterilecek uygulama yok."
+msgstr "Nu există aplicații de afișat."
+
+msgid "{} uygulama"
+msgstr "{} aplicații"
+
+msgid "Uygulama ya da paket ara"
+msgstr "Caută o aplicație sau un pachet"
+
+msgid "Tümü"
+msgstr "Toate"
+
+msgid "Tüm paketler"
+msgstr "Toate pachetele"
+
+msgid "{} — sırada"
+msgstr "{} — în așteptare"
+
+msgid "Güncellemeler"
+msgstr "Actualizări"
+
+msgid "Kuyruk"
+msgstr "Coadă"
+
+msgid "Geçmiş"
+msgstr "Istoric"
+
+msgid "Güncellemeler aranıyor…"
+msgstr "Se caută actualizări…"
+
+msgid "Sisteminiz güncel"
+msgstr "Sistemul este la zi"
+
+msgid "{} güncelleme hazır"
+msgstr "{} actualizări pregătite"
+
+msgid "Güncelleniyor…"
+msgstr "Se actualizează…"
+
+msgid "Tümünü Güncelle"
+msgstr "Actualizează tot"
+
+msgid "{} kurulu uygulama"
+msgstr "{} aplicații instalate"
+
+msgid ".deb dosyası kur"
+msgstr "Instalează un fișier .deb"
+
+msgid "Kuyrukta iş yok."
+msgstr "Coada este goală."
+
+msgid "Henüz işlem yapılmadı."
+msgstr "Încă nu s-a făcut nimic."
+
+msgid "Kaynak:"
+msgstr "Sursă:"
+
+msgid "Kaynak"
+msgstr "Sursă"
+
+msgid "Sürüm"
+msgstr "Versiune"
+
+msgid "Sırada bekliyor"
+msgstr "Așteaptă la coadă"
+
+msgid "Kurulu paket"
+msgstr "Pachet instalat"
+
+msgid "Kurulum özeti"
+msgstr "Rezumatul instalării"
+
+msgid "Bağımlılıklar hesaplanıyor…"
+msgstr "Se calculează dependențele…"
+
+msgid "Ek paketleri gizle"
+msgstr "Ascunde pachetele suplimentare"
+
+msgid "Ek paketleri göster"
+msgstr "Arată pachetele suplimentare"
+
+msgid "İzinler ve erişim"
+msgstr "Permisiuni și acces"
+
+msgid "Paket: {}"
+msgstr "Pachet: {}"
+
+msgid "Lisans: {}"
+msgstr "Licență: {}"
+
+msgid ".deb dosyası seç"
+msgstr "Alege un fișier .deb"
+
+msgid "İndirilenler ve ev dizininde .deb dosyası bulunamadı.\nDosya yöneticisinden bir .deb dosyasını Küme ile de açabilirsiniz."
+msgstr "Nu s-a găsit niciun fișier .deb în Descărcări sau în dosarul personal.\nPuteți deschide un fișier .deb cu Küme și din managerul de fișiere."
+
+msgid "Keşfet"
+msgstr "Descoperă"
+
+msgid "Kategoriler"
+msgstr "Categorii"
+
+msgid "Ara"
+msgstr "Caută"
+
+msgid "Kitaplık"
+msgstr "Bibliotecă"
+
+msgid "Dokunmatik uygulama mağazası ve paket yöneticisi (APT, Flatpak, .deb)."
+msgstr "Magazin de aplicații și manager de pachete tactil (APT, Flatpak, .deb)."
+
+msgid "apt-get çalıştırılamadı: {}"
+msgstr "apt-get nu poate fi rulat: {}"
+
+msgid "Başka bir paket işlemi sürüyor (dpkg kilitli). Bitince yeniden deneyin."
+msgstr "Este în curs altă operație cu pachete (dpkg este blocat). Încercați după ce se termină."
+
+msgid "Paket depoda bulunamadı. Paket listesini yenileyip yeniden deneyin."
+msgstr "Pachetul nu a fost găsit în depozit. Reîncărcați lista de pachete și încercați din nou."
+
+msgid "Bağımlılıklar karşılanamıyor.{}"
+msgstr "Dependențele nu pot fi satisfăcute.{}"
+
+msgid "Diskte yeterli boş yer yok."
+msgstr "Nu este destul spațiu liber pe disc."
+
+msgid "Paketler indirilemedi: ağ bağlantısını denetleyin."
+msgstr "Pachetele nu au putut fi descărcate: verificați conexiunea la rețea."
+
+msgid "Önceki bir kurulum yarım kalmış. Önce onarım gerekiyor (dpkg --configure -a)."
+msgstr "O instalare anterioară a rămas neterminată. Mai întâi trebuie reparată (dpkg --configure -a)."
+
+msgid "Dosya geçerli bir .deb paketi değil."
+msgstr "Fișierul nu este un pachet .deb valid."
+
+msgid "Bu işlem temel sistem paketlerini kaldırırdı; engellendi."
+msgstr "Aceasta ar elimina pachete esențiale ale sistemului; blocat."
+
+msgid "Bilinmeyen hata"
+msgstr "Eroare necunoscută"
+
+msgid "Dikkat: "
+msgstr "Atenție: "
+
+msgid "flatpak çalıştırılamadı: {}"
+msgstr "flatpak nu poate fi rulat: {}"
+
+msgid "flatpak hata verdi"
+msgstr "flatpak a raportat o eroare"
+
+msgid "uygulama meta verisi bulunamadı"
+msgstr "metadatele aplicației nu au fost găsite"
+
+msgid "{}sistem hizmetiyle konuşur: {}"
+msgstr "{}comunică cu un serviciu de sistem: {}"
+
+msgid " (salt okunur)"
+msgstr " (doar citire)"
+
+msgid "Ağ erişimi"
+msgstr "Acces la rețea"
+
+msgid "Paylaşım: {}"
+msgstr "Partajare: {}"
+
+msgid "X11 ekranı (diğer pencereleri görebilir)"
+msgstr "Ecran X11 (poate vedea alte ferestre)"
+
+msgid "Ses (hoparlör ve mikrofon)"
+msgstr "Sunet (difuzor și microfon)"
+
+msgid "Yazıcılar"
+msgstr "Imprimante"
+
+msgid "SSH anahtarları"
+msgstr "Chei SSH"
+
+msgid "GPG anahtarları"
+msgstr "Chei GPG"
+
+msgid "Akıllı kart okuyucular"
+msgstr "Cititoare de carduri inteligente"
+
+msgid "{}oturum veri yoluna (D-Bus) tam erişim; korumalı alanın dışına çıkabilir"
+msgstr "{}acces complet la magistrala sesiunii (D-Bus); poate ieși din mediul izolat"
+
+msgid "{}sistem veri yoluna (D-Bus) tam erişim"
+msgstr "{}acces complet la magistrala sistemului (D-Bus)"
+
+msgid "Tüm aygıtlar (kamera, USB…)"
+msgstr "Toate dispozitivele (cameră, USB…)"
+
+msgid "Ekran kartı hızlandırması"
+msgstr "Accelerare grafică"
+
+msgid "Sanallaştırma"
+msgstr "Virtualizare"
+
+msgid "Giriş aygıtları (klavye, fare…)"
+msgstr "Dispozitive de intrare (tastatură, mouse…)"
+
+msgid "USB aygıtları"
+msgstr "Dispozitive USB"
+
+msgid "Aygıt: {}"
+msgstr "Dispozitiv: {}"
+
+msgid "{}geliştirici kipi: diğer süreçleri izleyebilir"
+msgstr "{}mod dezvoltator: poate observa alte procese"
+
+msgid "Özellik: {}"
+msgstr "Funcție: {}"
+
+msgid "Diğer izin: {}={}"
+msgstr "Altă permisiune: {}={}"
+
+msgid "{} klasörü{}"
+msgstr "dosarul {}{}"
+
+msgid "Tüm dosyalar (salt okunur)"
+msgstr "Toate fișierele (doar citire)"
+
+msgid "{}tüm dosyalara yazabilir; korumalı alanın dışına çıkabilir"
+msgstr "{}poate scrie în toate fișierele; poate ieși din mediul izolat"
+
+msgid "Ev dizinindeki tüm dosyalar (salt okunur)"
+msgstr "Toate fișierele din dosarul personal (doar citire)"
+
+msgid "{}ev dizinindeki tüm dosyalara yazabilir (başlangıç betikleri dahil)"
+msgstr "{}poate scrie în toate fișierele din dosarul personal (inclusiv scripturile de pornire)"
+
+msgid "Sistem programları (/usr){}"
+msgstr "Programe de sistem (/usr){}"
+
+msgid "Sistem ayarları (/etc){}"
+msgstr "Setări de sistem (/etc){}"
+
+msgid "İndirilenler"
+msgstr "Descărcări"
+
+msgid "Belgeler"
+msgstr "Documente"
+
+msgid "Resimler"
+msgstr "Imagini"
+
+msgid "Müzik"
+msgstr "Muzică"
+
+msgid "Videolar"
+msgstr "Videoclipuri"
+
+msgid "Masaüstü"
+msgstr "Desktop"
+
+msgid "Ortak"
+msgstr "Public"
+
+msgid "Şablonlar"
+msgstr "Șabloane"
+
+msgid "Takılı diskler{}"
+msgstr "Discuri conectate{}"
+
+msgid "Ekran ve ses yakalama (PipeWire)"
+msgstr "Captură de ecran și sunet (PipeWire)"
+
+msgid "Dosyaları okuyabilir: {}"
+msgstr "Poate citi fișiere: {}"
+
+msgid "{}dosyalara yazabilir: {}"
+msgstr "{}poate scrie în fișiere: {}"
+
+msgid "{}korumalı alanın dışında komut çalıştırabilir"
+msgstr "{}poate rula comenzi în afara mediului izolat"
+
+msgid "{}oturum hizmetiyle konuşur: {}"
+msgstr "{}comunică cu un serviciu de sesiune: {}"
+
+msgid "D-Bus hizmeti sunar: {}"
+msgstr "Oferă un serviciu D-Bus: {}"
+
+msgid "Başka bir uygulamayla konuşur: {}"
+msgstr "Comunică cu altă aplicație: {}"
+
+msgid "Oca"
+msgstr "ian"
+
+msgid "Şub"
+msgstr "feb"
+
+msgid "Mar"
+msgstr "mar"
+
+msgid "Nis"
+msgstr "apr"
+
+msgid "May"
+msgstr "mai"
+
+msgid "Haz"
+msgstr "iun"
+
+msgid "Tem"
+msgstr "iul"
+
+msgid "Ağu"
+msgstr "aug"
+
+msgid "Eyl"
+msgstr "sep"
+
+msgid "Eki"
+msgstr "oct"
+
+msgid "Kas"
+msgstr "noi"
+
+msgid "İnternet"
+msgstr "Internet"
+
+msgid "Medya"
+msgstr "Multimedia"
+
+msgid "Grafik"
+msgstr "Grafică"
+
+msgid "Geliştirme"
+msgstr "Dezvoltare"
+
+msgid "Ofis"
+msgstr "Birou"
+
+msgid "Eğitim"
+msgstr "Educație"
+
+msgid "Oyun"
+msgstr "Jocuri"
+
+msgid "Sistem"
+msgstr "Sistem"
+
+msgid "Kaldırma"
+msgstr "Eliminare"
+
+msgid "Güncelleme"
+msgstr "Actualizare"
+
+msgid "Liste yenileme"
+msgstr "Reîncărcarea listei"
+
+msgid "Yetkili yardımcı başlatılamadı: {}"
+msgstr "Asistentul cu privilegii nu a putut fi pornit: {}"
+
+msgid "Yetkilendirme yapılamadı: Polkit kimlik doğrulama aracı çalışmıyor."
+msgstr "Autorizare imposibilă: agentul de autentificare Polkit nu rulează."
+
+msgid "Yetki verilmedi: parola sorusu iptal edildi."
+msgstr "Fără permisiune: cererea parolei a fost anulată."
+
+msgid "Yetki verilmedi: parola sorusu iptal edildi ya da parola doğrulanamadı."
+msgstr "Fără permisiune: cererea parolei a fost anulată sau parola nu a putut fi verificată."
+
+msgid "Yetki verilmedi."
+msgstr "Fără permisiune."
+
+msgid "Yetkili yardımcı başlatılamadı."
+msgstr "Asistentul cu privilegii nu a putut fi pornit."
+
+msgid "Yetki bekleniyor"
+msgstr "Se așteaptă permisiunea"
+
+msgid "Yetkili yardımcıya ulaşılamadı."
+msgstr "Asistentul cu privilegii nu răspunde."
+
+msgid "Yetkili yardımcı beklenmedik biçimde kapandı."
+msgstr "Asistentul cu privilegii s-a închis neașteptat."
+
+msgid "flatpak başarısız oldu"
+msgstr "flatpak a eșuat"
+
+msgid "Başka bir paket işlemi bitmeyi bekliyor ({}, {})"
+msgstr "Se așteaptă terminarea altei operații cu pachete ({}, {})"
+
+msgid "Editörün Seçimi"
+msgstr "Alegerea redacției"
+
+msgid "Ekibimizin önerdikleri"
+msgstr "Recomandate de echipa noastră"
+
+msgid "Popüler Dokunmatik Araçlar"
+msgstr "Instrumente tactile populare"
+
+msgid "Parmak ve kalemle rahat kullanılanlar"
+msgstr "Comode de folosit cu degetul și stiloul"
+
+msgid "Fen, matematik, dil ve daha fazlası"
+msgstr "Științe, matematică, limbi și altele"
+
+msgid "Sistem ve Ağ"
+msgstr "Sistem și rețea"
+
+msgid "Bakım, güvenlik ve bağlantı araçları"
+msgstr "Instrumente de întreținere, securitate și conectare"
+
+msgid "Yaratıcılık"
+msgstr "Creativitate"
+
+msgid "Çizim, fotoğraf, ses ve video"
+msgstr "Desen, foto, sunet și video"
+
+msgid "Ofis ve Verimlilik"
+msgstr "Birou și productivitate"
+
+msgid "Oyunlar"
+msgstr "Jocuri"
+
+msgid "Flathub'dan"
+msgstr "De pe Flathub"
+
+msgid "Korumalı alanda çalışan Flatpak uygulamaları"
+msgstr "Aplicații Flatpak care rulează în mediu izolat"
+
+msgid "{} (yeni yapı)"
+msgstr "{} (compilare nouă)"
+
+msgid "Son denetim: az önce"
+msgstr "Ultima verificare: chiar acum"
+
+msgid "{} sistem paketi"
+msgstr "{} pachete de sistem"
+
+msgid "{} iş sırada"
+msgstr "{} operații la coadă"
+
+msgid "Ad, açıklama ya da paket adıyla arayın; çiplerle daraltın."
+msgstr "Căutați după nume, descriere sau numele pachetului; restrângeți cu etichetele."
+
+msgid "Sonuç bulunamadı. \"Tüm paketler\" çipiyle uygulama olmayan paketleri de arayabilirsiniz."
+msgstr "Niciun rezultat. Cu eticheta \"Toate pachetele\" puteți căuta și pachete care nu sunt aplicații."
+
+msgid "İlk 300 sonuç"
+msgstr "Primele 300 de rezultate"
+
+msgid "{} sonuç"
+msgstr "{} rezultate"
+
+msgid "İndirilecek: en çok {}"
+msgstr "De descărcat: cel mult {}"
+
+msgid "Diskte kapladığı"
+msgstr "Spațiu ocupat"
+
+msgid "Diskte kaplayacak"
+msgstr "Spațiu necesar"
+
+msgid "Çalışma ortamı: {} {} (kurulu değilse o da indirilir)"
+msgstr "Mediu de rulare: {} {} (se descarcă și el dacă nu este instalat)"
+
+msgid "İzinler okunamadı."
+msgstr "Permisiunile nu pot fi citite."
+
+msgid "Uygulamanın izinleri okunamadı ({}); izinleri görülmeden kurulum yapılmaz."
+msgstr "Permisiunile aplicației nu pot fi citite ({}); fără a le vedea nu se instalează."
+
+msgid "Korumalı alanda (sandbox) çalışır, ancak bazı izinleri bu sınırı aşar:"
+msgstr "Rulează în mediu izolat, dar unele permisiuni depășesc această limită:"
+
+msgid "Korumalı alanda (sandbox) çalışır; erişimi aşağıdakilerle sınırlıdır:"
+msgstr "Rulează în mediu izolat; accesul este limitat la următoarele:"
+
+msgid "Özel bir izin istemiyor"
+msgstr "Nu cere permisiuni speciale"
+
+msgid "Bu uygulama korumalı alanın dışına çıkabilecek izinler istiyor (\"Dikkat\" ile işaretli). Yalnız güvendiğiniz uygulamaları kurun."
+msgstr "Această aplicație cere permisiuni cu care poate ieși din mediul izolat (marcate cu \"Atenție\"). Instalați doar aplicații în care aveți încredere."
+
+msgid "Diskte kapladığı: {}"
+msgstr "Spațiu ocupat: {}"
+
+msgid "Kaldırılırsa {} paket daha kaldırılır"
+msgstr "La eliminare se mai elimină {} pachete"
+
+msgid "Paket zaten kurulu ya da yapılacak bir şey yok."
+msgstr "Pachetul este deja instalat sau nu este nimic de făcut."
+
+msgid "İndirilecek: {}"
+msgstr "De descărcat: {}"
+
+msgid "Diskte kaplayacak: {}"
+msgstr "Spațiu necesar: {}"
+
+msgid "{} ek paket (bağımlılık) kurulacak"
+msgstr "Se vor instala {} pachete suplimentare (dependențe)"
+
+msgid "{} kurulu paket yükseltilecek"
+msgstr "Se vor actualiza {} pachete instalate"
+
+msgid "Kaldırılacak: {}"
+msgstr "De eliminat: {}"
+
+msgid "Bu paket sistemin temel bir parçası; kaldırılamaz."
+msgstr "Acest pachet este o parte esențială a sistemului; nu poate fi eliminat."
+
+msgid "Bu kurulum temel sistem paketlerini kaldırırdı ({}); engellendi."
+msgstr "Această instalare ar elimina pachete esențiale ale sistemului ({}); blocată."
+
+msgid "Bu işlem {} paketi kaldırır. Devam etmeden önce listeye göz atın."
+msgstr "Această operație elimină {} pachete. Verificați lista înainte de a continua."
+
+msgid "Dikkat: masaüstü ya da paket sistemi için önemli paketler etkilenir ({}). Kaldırmak sistemi kullanılamaz bırakabilir."
+msgstr "Atenție: sunt afectate pachete importante pentru desktop sau pentru sistemul de pachete ({}). Eliminarea lor poate face sistemul inutilizabil."
+
+msgid "Yerel dosya: imza denetimi yapılmaz; yalnız güvendiğiniz kaynaklardan kurun."
+msgstr "Fișier local: semnătura nu este verificată; instalați doar din surse de încredere."
+
+msgid "Depodan gelir; paketin imzası apt tarafından doğrulanır."
+msgstr "Vine din depozit; semnătura pachetului este verificată de apt."
+
+msgid "Sistem paketi: korumalı alan olmadan, kullanıcının tüm yetkileriyle çalışır."
+msgstr "Pachet de sistem: rulează fără izolare, cu toate drepturile utilizatorului."
+
+msgid "Paket listesi"
+msgstr "Lista de pachete"
+
+msgid "Uygulama bilgileri"
+msgstr "Informații despre aplicații"
+
+msgid "İzinler okunamadığı için kurulum yapılmadı."
+msgstr "Nu s-a instalat, deoarece permisiunile nu au putut fi citite."
+
+msgid "İzinler hesaplanıyor; biraz sonra yeniden deneyin."
+msgstr "Se calculează permisiunile; încercați din nou peste puțin timp."
+
+msgid "{} kaldırılsın mı?"
+msgstr "Eliminați {}?"
+
+msgid "Uygulama kaldırılacak. Belgeleriniz silinmez."
+msgstr "Aplicația va fi eliminată. Documentele dvs. nu se șterg."
+
+msgid "{} kaldırılamaz: temel sistem paketleri etkilenir ({})."
+msgstr "{} nu poate fi eliminat: sunt afectate pachete esențiale ale sistemului ({})."
+
+msgid "{} ile birlikte ona bağlı {} paket daha kaldırılacak:\n{}"
+msgstr "Împreună cu {} vor fi eliminate și {} pachete care depind de el:\n{}"
+
+msgid "{} kaldırılacak."
+msgstr "{} va fi eliminat."
+
+msgid "\nBelgeleriniz ve ayarlarınız silinmez."
+msgstr "\nDocumentele și setările dvs. nu se șterg."
+
+msgid "\n\nDİKKAT: {} sistem için önemli. Kaldırmak masaüstünü ya da paket yönetimini bozabilir."
+msgstr "\n\nATENȚIE: {} este important pentru sistem. Eliminarea lui poate strica desktopul sau gestionarea pachetelor."
+
+msgid "Yine de kaldır"
+msgstr "Elimină oricum"
+
+msgid "{} kurulamaz: temel sistem paketlerini kaldırırdı ({})."
+msgstr "{} nu poate fi instalat: ar elimina pachete esențiale ale sistemului ({})."
+
+msgid "{} kurulsun mu?"
+msgstr "Instalați {}?"
+
+msgid "Bu kurulum şu paketleri kaldıracak: {}"
+msgstr "Această instalare va elimina pachetele: {}"
+
+msgid "Çakışma nedeniyle kaldırılacak: {}"
+msgstr "De eliminat din cauza unui conflict: {}"
+
+msgid "depo bilinmiyor"
+msgstr "depozit necunoscut"
+
+msgid "izinler okunamadı"
+msgstr "permisiunile nu pot fi citite"
+
+msgid "Yeni izinler"
+msgstr "Permisiuni noi"
+
+msgid "Güncelleme yeni izinler istiyor:\n{}"
+msgstr "Actualizarea cere permisiuni noi:\n{}"
+
+msgid "Yine de güncelle"
+msgstr "Actualizează oricum"
+
+msgid "Güncelleme temel paketleri kaldırırdı ({}); yapılmadı."
+msgstr "Actualizarea ar fi eliminat pachete esențiale ({}); nu s-a efectuat."
+
+msgid "Tümü güncellensin mi?"
+msgstr "Actualizați tot?"
+
+msgid "Güncelleme şu paketleri kaldıracak: {}"
+msgstr "Actualizarea va elimina pachetele: {}"
+
+msgid "Sistem güncellemeleri"
+msgstr "Actualizări de sistem"
+
+msgid "kaldırıldı"
+msgstr "eliminat"
+
+msgid "güncellendi"
+msgstr "actualizat"
+
+msgid "Sistem güncellendi ({} paket)."
+msgstr "Sistem actualizat ({} pachete)."
+
+msgid "Sistem güncellendi."
+msgstr "Sistem actualizat."
+
+msgid "çıkış kodu {}"
+msgstr "cod de ieșire {}"
+
+msgid "Bu dosyanın adı desteklenmeyen karakterler içeriyor; yeniden adlandırıp tekrar deneyin."
+msgstr "Numele fișierului conține caractere nepermise; redenumiți-l și încercați din nou."
+
+msgid "{} okunamadı: geçerli bir .deb paketi değil."
+msgstr "{} nu poate fi citit: nu este un pachet .deb valid."
+
+msgid "başlatıcı yok"
+msgstr "fără lansator"
+
+msgid "paket adı yok"
+msgstr "fără nume de pachet"
+
+msgid "geçersiz paket adı: {}"
+msgstr "nume de pachet nevalid: {}"
+
+msgid "geçersiz .deb yolu"
+msgstr "cale .deb nevalidă"
+
+msgid "Hazırlanıyor"
+msgstr "Se pregătește"
+
+msgid "İndiriliyor"
+msgstr "Se descarcă"
+
+msgid "Paketler açılıyor"
+msgstr "Se despachetează"
+
+msgid "Yapılandırılıyor"
+msgstr "Se configurează"
+
+msgid "Kaldırılıyor"
+msgstr "Se elimină"
+
+msgid "Paket listesi yenileniyor"
+msgstr "Se reîncarcă lista de pachete"
+
+msgid "Uygulama Mağazası"
+msgstr "Magazin de aplicații"
+
+msgid "Uygulama bul, kur ve güncelle"
+msgstr "Găsiți, instalați și actualizați aplicații"
+
+msgid "7z çıkarma işlemi başarısız"
+msgstr "extragerea cu 7z a eșuat"
+
+msgid "7z başarısız"
+msgstr "7z a eșuat"
+
+msgid "tek dosya sıkıştırıcılar yalnızca bir dosya alır"
+msgstr "compresoarele pentru un singur fișier acceptă un singur fișier"
+
+msgid "{} başlatılamadı: {}"
+msgstr "{} nu poate fi pornit: {}"
+
+msgid "{} başarısız"
+msgstr "{} a eșuat"
+
+msgid "compress başlatılamadı: {}"
+msgstr "compress nu poate fi pornit: {}"
+
+msgid "Bağlanıyor…"
+msgstr "Se conectează…"
+
+msgid "Bağlama başarısız: {}"
+msgstr "Montarea a eșuat: {}"
+
+msgid "Çıkarılıyor…"
+msgstr "Se scoate…"
+
+msgid "Çıkarıldı"
+msgstr "Scos"
+
+msgid "Çıkarma başarısız: {}"
+msgstr "Scoaterea a eșuat: {}"
+
+msgid "Erişim reddedildi: {}"
+msgstr "Acces refuzat: {}"
+
+msgid "Geçersiz ağ adresi: {}"
+msgstr "Adresă de rețea nevalidă: {}"
+
+msgid "{} sunucusuna bağlanılıyor…"
+msgstr "Se conectează la serverul {}…"
+
+msgid "İçe aktarılan yok"
+msgstr "Nimic importat"
+
+msgid "{} öğe içe aktarıldı"
+msgstr "{} elemente importate"
+
+msgid "{}/{} içe aktarıldı — {}"
+msgstr "{}/{} importate — {}"
+
+msgid "Bu dosya için uygulama bulunamadı"
+msgstr "Nu s-a găsit nicio aplicație pentru acest fișier"
+
+msgid "“{}” şununla aç"
+msgstr "Deschide „{}” cu"
+
+msgid "{} ile açılıyor…"
+msgstr "Se deschide cu {}…"
+
+msgid "Açma başarısız: {}"
+msgstr "Deschiderea a eșuat: {}"
+
+msgid "{} olarak yeniden adlandırıldı"
+msgstr "Redenumit în {}"
+
+msgid "Yeniden adlandırma başarısız: {}"
+msgstr "Redenumirea a eșuat: {}"
+
+msgid "Yeniden adlandırmak için bir öğe seçin (F2)"
+msgstr "Selectați un element de redenumit (F2)"
+
+msgid "NFS paylaşımları için gvfs-backends paketi gerekli"
+msgstr "Partajările NFS au nevoie de pachetul gvfs-backends"
+
+msgid "Sunucu bağlantıyı reddetti (hizmet çalışıyor mu?)"
+msgstr "Serverul a refuzat conexiunea (serviciul rulează?)"
+
+msgid "Sunucu zamanında yanıt vermedi"
+msgstr "Serverul nu a răspuns la timp"
+
+msgid "Sunucuya ulaşılamıyor: {}"
+msgstr "Serverul nu este accesibil: {}"
+
+msgid "Kullanıcı adı ya da parola yanlış"
+msgstr "Nume de utilizator sau parolă greșită"
+
+msgid "Parolayı girin"
+msgstr "Introduceți parola"
+
+msgid "Sunucunun sertifikası kabul edilmedi"
+msgstr "Certificatul serverului nu a fost acceptat"
+
+msgid "Sunucuda “{}” adlı paylaşım yok (smb://sunucu/ paylaşımları listeler)"
+msgstr "Pe server nu există partajarea „{}” (smb://server/ listează partajările)"
+
+msgid "Sunucu şifreleme (TLS) sunmuyor; şifresiz bağlanmak için ftp:// kullanın"
+msgstr "Serverul nu oferă criptare (TLS); pentru o conexiune necriptată folosiți ftp://"
+
+msgid "Sunucunun sertifikası daha önce kabul edilenden farklı — güvenlik için bağlanılmadı (~/.config/altay/known_certs)"
+msgstr "Certificatul serverului diferă de cel acceptat anterior — din motive de securitate nu s-a conectat (~/.config/altay/known_certs)"
+
+msgid "Sunucunun kimlik anahtarı değişmiş — güvenlik için bağlanılmadı (~/.ssh/known_hosts)"
+msgstr "Cheia de identitate a serverului s-a schimbat — din motive de securitate nu s-a conectat (~/.ssh/known_hosts)"
+
+msgid "Bağlanılamadı"
+msgstr "Conectare imposibilă"
+
+msgid "Bağlanılamadı: {}"
+msgstr "Conectare imposibilă: {}"
+
+msgid "Paylaşım bağlandı ama klasörü bulunamadı"
+msgstr "Partajare conectată, dar dosarul nu a fost găsit"
+
+msgid "Geçersiz adres — smb://sunucu/paylaşım biçiminde yazın"
+msgstr "Adresă nevalidă — scrieți smb://server/partajare"
+
+msgid "{} öğe"
+msgstr "{} elemente"
+
+msgid "(görsel çözülemedi)"
+msgstr "(imaginea nu poate fi citită)"
+
+msgid "Klasör\n{} öğe\nToplam: {}"
+msgstr "Dosar\n{} elemente\nTotal: {}"
+
+msgid "PDF belgesi\nBoyut: {}\n(önizleme için poppler-utils ya da ghostscript kurun)"
+msgstr "Document PDF\nDimensiune: {}\n(pentru previzualizare instalați poppler-utils sau ghostscript)"
+
+msgid "Video\nBoyut: {}\n(önizleme için ffmpegthumbnailer ya da ffmpeg kurun)"
+msgstr "Video\nDimensiune: {}\n(pentru previzualizare instalați ffmpegthumbnailer sau ffmpeg)"
+
+msgid "Ses dosyası"
+msgstr "Fișier audio"
+
+msgid "Arşiv"
+msgstr "Arhivă"
+
+msgid "Dosya"
+msgstr "Fișier"
+
+msgid "{}\nBoyut: {}"
+msgstr "{}\nDimensiune: {}"
+
+msgid "Önizleme yok: erişim reddedildi"
+msgstr "Fără previzualizare: acces refuzat"
+
+msgid "Bu dosya türü için önizleme yok"
+msgstr "Fără previzualizare pentru acest tip de fișier"
+
+msgid "Önizleme yok: dosya okunamadı ({})"
+msgstr "Fără previzualizare: fișierul nu poate fi citit ({})"
+
+msgid "İzinler okunamadı"
+msgstr "Permisiunile nu pot fi citite"
+
+msgid "İzinler güncellendi"
+msgstr "Permisiuni actualizate"
+
+msgid "İzin reddedildi — bu dosya size ait değil. Yönetici olarak'ı kullanın."
+msgstr "Permisiune refuzată — acest fișier nu vă aparține. Folosiți „Ca administrator”."
+
+msgid "chmod başarısız: {}"
+msgstr "chmod a eșuat: {}"
+
+msgid "Yükseltilecek bir şey yok"
+msgstr "Nimic de făcut cu drepturi ridicate"
+
+msgid "İzinler güncellendi (yükseltildi)"
+msgstr "Permisiuni actualizate (ca administrator)"
+
+msgid "Yükseltme başarısız: {}"
+msgstr "Ridicarea drepturilor a eșuat: {}"
+
+msgid "{} açılıyor…"
+msgstr "Se deschide {}…"
+
+msgid "Arşiv okunamadı: {}"
+msgstr "Arhiva nu poate fi citită: {}"
+
+msgid "{} çıkarıldı"
+msgstr "{} extras"
+
+msgid "Klasör açılamadı: {}"
+msgstr "Dosarul nu poate fi deschis: {}"
+
+msgid "indeksli"
+msgstr "în index"
+
+msgid "dosyada"
+msgstr "în fișier"
+
+msgid "tarandı"
+msgstr "parcurs"
+
+msgid "\"{}\" için {} sonuç ({})"
+msgstr "{1} rezultate pentru \"{0}\" ({2})"
+
+msgid "Taranıyor…"
+msgstr "Se parcurge…"
+
+msgid "{} arşiv"
+msgstr "{} arhive"
+
+msgid "Son dosyalar aranıyor…"
+msgstr "Se caută fișierele recente…"
+
+msgid "{} son dosya (son 30 gün)"
+msgstr "{} fișiere recente (ultimele 30 de zile)"
+
+msgid "Yeni Klasör"
+msgstr "Dosar nou"
+
+msgid "Oluşturma başarısız: {}"
+msgstr "Crearea a eșuat: {}"
+
+msgid "Seçim yok"
+msgstr "Nimic selectat"
+
+msgid "“{}” kalıcı olarak silinsin mi? Ağ paylaşımlarında çöp yok; geri alınamaz."
+msgstr "Ștergeți definitiv „{}”? Partajările de rețea nu au coș de gunoi; nu se poate anula."
+
+msgid "{} öğe kalıcı olarak silinsin mi? Ağ paylaşımlarında çöp yok; geri alınamaz."
+msgstr "Ștergeți definitiv {} elemente? Partajările de rețea nu au coș de gunoi; nu se poate anula."
+
+msgid "Kalıcı olarak sil"
+msgstr "Șterge definitiv"
+
+msgid "“{}” çöpe taşınsın mı?"
+msgstr "Mutați „{}” la coșul de gunoi?"
+
+msgid "{} öğe çöpe taşınsın mı?"
+msgstr "Mutați {} elemente la coșul de gunoi?"
+
+msgid "Çöpe taşı"
+msgstr "Mută la coș"
+
+msgid "{} öğe çöpe taşındı"
+msgstr "{} elemente mutate la coș"
+
+msgid "Çöpe atma başarısız: {}"
+msgstr "Mutarea la coș a eșuat: {}"
+
+msgid "Siliniyor…"
+msgstr "Se șterge…"
+
+msgid "{} öğe silindi"
+msgstr "{} elemente șterse"
+
+msgid "Silme başarısız: {}"
+msgstr "Ștergerea a eșuat: {}"
+
+msgid "{} öğe geri yüklendi"
+msgstr "{} elemente restaurate"
+
+msgid "Geri alma başarısız: {}"
+msgstr "Anularea a eșuat: {}"
+
+msgid "Sıkıştırılacak öğeleri seçin"
+msgstr "Selectați elementele de comprimat"
+
+msgid "Bir dosya adı girin (\"/\" içeremez)."
+msgstr "Introduceți un nume de fișier (fără \"/\")."
+
+msgid "“{}” zaten var; başka bir ad seçin."
+msgstr "„{}” există deja; alegeți alt nume."
+
+msgid "Sıkıştırılıyor…"
+msgstr "Se comprimă…"
+
+msgid "Sıkıştırma iptal edildi"
+msgstr "Comprimare anulată"
+
+msgid "{} öğe sıkıştırıldı → {}"
+msgstr "{} elemente comprimate → {}"
+
+msgid "Sıkıştırma başarısız: {}"
+msgstr "Comprimarea a eșuat: {}"
+
+msgid "güvensiz arşiv öğesi, çıkarma durduruldu"
+msgstr "element nesigur în arhivă, extragerea a fost oprită"
+
+msgid "arşiv parola korumalı"
+msgstr "arhiva este protejată cu parolă"
+
+msgid "desteklenmeyen arşiv biçimi"
+msgstr "format de arhivă neacceptat"
+
+msgid "diskte yer kalmadı"
+msgstr "nu mai este spațiu pe disc"
+
+msgid "disk kotası doldu"
+msgstr "cota de disc s-a umplut"
+
+msgid "disk salt okunur"
+msgstr "discul este doar pentru citire"
+
+msgid "dosya bu disk için çok büyük"
+msgstr "fișierul este prea mare pentru acest disc"
+
+msgid "izin yok"
+msgstr "fără permisiune"
+
+msgid "dosya bulunamadı"
+msgstr "fișierul nu a fost găsit"
+
+msgid "Arşiv seçilmedi"
+msgstr "Nicio arhivă selectată"
+
+msgid "{} arşiv çıkarıldı"
+msgstr "{} arhive extrase"
+
+msgid "{}/{} çıkarıldı — {}: {}"
+msgstr "{}/{} extrase — {}: {}"
+
+msgid "Yapılacak bir şey yok (aynı konum)"
+msgstr "Nimic de făcut (aceeași locație)"
+
+msgid "{} öğe taşınıyor → {} (#{})"
+msgstr "Se mută {} elemente → {} (nr. {})"
+
+msgid "{} öğe kesildi (sistem panosuna da) — Bir klasöre yapıştırın"
+msgstr "{} elemente tăiate (și în clipboardul sistemului) — lipiți-le într-un dosar"
+
+msgid "{} öğe kesildi — Bir klasöre yapıştırın"
+msgstr "{} elemente tăiate — lipiți-le într-un dosar"
+
+msgid "{} öğe kopyalandı (sistem panosuna da) — Bir klasöre yapıştırın"
+msgstr "{} elemente copiate (și în clipboardul sistemului) — lipiți-le într-un dosar"
+
+msgid "{} öğe kopyalandı — Bir klasöre yapıştırın"
+msgstr "{} elemente copiate — lipiți-le într-un dosar"
+
+msgid "Pano boş"
+msgstr "Clipboardul este gol"
+
+msgid "Aktarım #{} başladı"
+msgstr "Transferul nr. {} a început"
+
+msgid "Geri yüklenecek öğeleri seçin"
+msgstr "Selectați elementele de restaurat"
+
+msgid "{} öğe geri yüklendi; aynı yerden silinmiş {} eski kopya çöpte kaldı"
+msgstr "{} elemente restaurate; {} copii vechi șterse din același loc au rămas la coș"
+
+msgid "Geri yükleme başarısız: {}"
+msgstr "Restaurarea a eșuat: {}"
+
+msgid "Çöpü boşalt"
+msgstr "Golește coșul"
+
+msgid "Çöpteki tüm öğeler kalıcı olarak silinecek. Bu işlem geri alınamaz."
+msgstr "Toate elementele din coș vor fi șterse definitiv. Nu se poate anula."
+
+msgid "Çöp boşaltıldı"
+msgstr "Coș golit"
+
+msgid "Boşaltma başarısız: {}"
+msgstr "Golirea a eșuat: {}"
+
+msgid "Sertifika kaydedilemedi: {}"
+msgstr "Certificatul nu a putut fi salvat: {}"
+
+msgid "{} sunucusunun sertifikası tanınmış bir yetkiliyle doğrulanamadı (sunucunun kendi sertifikası olabilir).\n\nSHA-256:\n{}\n\nYalnızca sunucunun yöneticisi bu parmak izini doğruluyorsa güvenin."
+msgstr "Certificatul serverului {} nu a putut fi verificat la o autoritate cunoscută (poate fi certificatul propriu al serverului).\n\nSHA-256:\n{}\n\nAcordați-i încredere doar dacă administratorul serverului confirmă această amprentă."
+
+msgid "Sertifika doğrulanamadı"
+msgstr "Certificat neverificat"
+
+msgid "Güven ve bağlan"
+msgstr "Acordă încredere și conectează"
+
+msgid "Çöp"
+msgstr "Coș de gunoi"
+
+msgid "Çöp — {} öğe"
+msgstr "Coș de gunoi — {} elemente"
+
+msgid "Klasörün bulunduğu aygıt kaldırıldı"
+msgstr "Dispozitivul cu acest dosar a fost scos"
+
+msgid "USB Depolama"
+msgstr "Stocare USB"
+
+msgid " dosya"
+msgstr " fișiere"
+
+msgid "Bağlan"
+msgstr "Conectează"
+
+msgid "İçe Aktar…"
+msgstr "Importă…"
+
+msgid "Önizleme"
+msgstr "Previzualizare"
+
+msgid "Önizleme ✓"
+msgstr "Previzualizare ✓"
+
+msgid "Ara…"
+msgstr "Caută…"
+
+msgid "Dosyalarda ara…"
+msgstr "Caută în fișiere…"
+
+msgid "Dosya içinde"
+msgstr "În fișiere"
+
+msgid "YERLER"
+msgstr "LOCURI"
+
+msgid "AYGITLAR"
+msgstr "DISPOZITIVE"
+
+msgid "AĞ"
+msgstr "REȚEA"
+
+msgid "İzinler: "
+msgstr "Permisiuni: "
+
+msgid "Çalıştırma iznini değiştir"
+msgstr "Schimbă dreptul de execuție"
+
+msgid "Yönetici olarak"
+msgstr "Ca administrator"
+
+msgid "Aktarımlar"
+msgstr "Transferuri"
+
+msgid "Bitenleri temizle"
+msgstr "Curăță cele terminate"
+
+msgid "Sunucuya bağlan"
+msgstr "Conectare la server"
+
+msgid "Adres"
+msgstr "Adresă"
+
+msgid "Kullanıcı adı (isteğe bağlı)"
+msgstr "Nume de utilizator (opțional)"
+
+msgid "smb://sunucu/paylaşım"
+msgstr "smb://server/partajare"
+
+msgid "Yol veya smb://sunucu/paylaşım"
+msgstr "Cale sau smb://server/partajare"
+
+msgid "Parolayı anahtarlıkta sakla"
+msgstr "Păstrează parola în inelul de chei"
+
+msgid "Kes"
+msgstr "Taie"
+
+msgid "Sıkıştır"
+msgstr "Comprimă"
+
+msgid "Derleme çıktılarını ve önbellekleri hariç tut"
+msgstr "Exclude rezultatele compilării și memoriile cache"
+
+msgid "Ek olarak hariç tut"
+msgstr "Exclude și"
+
+msgid "örn. *.img, .git"
+msgstr "de ex. *.img, .git"
+
+msgid "Arşiv adı"
+msgstr "Numele arhivei"
+
+msgid "Yeniden adlandır…"
+msgstr "Redenumește…"
+
+msgid "Buraya çıkar"
+msgstr "Extrage aici"
+
+msgid "Yeniden adlandır"
+msgstr "Redenumește"
+
+msgid "Ayarlar"
+msgstr "Setări"
+
+msgid "HAKKINDA"
+msgstr "DESPRE"
+
+msgid "BacakOS dosya yöneticisi — GPL-3.0"
+msgstr "Managerul de fișiere BacakOS — GPL-3.0"
+
+msgid "Gizli dosyaları göster"
+msgstr "Arată fișierele ascunse"
+
+msgid "Koyu tema"
+msgstr "Temă întunecată"
+
+msgid "Varsayılan görünüm"
+msgstr "Vizualizare implicită"
+
+msgid "Dil"
+msgstr "Limbă"
+
+msgid "Birlikte Aç…"
+msgstr "Deschide cu…"
+
+msgid "Varsayılan yap"
+msgstr "Stabilește ca implicit"
+
+msgid "Seç"
+msgstr "Selectează"
+
+msgid "Üst"
+msgstr "Sus"
+
+msgid "Ana dizin"
+msgstr "Dosar personal"
+
+msgid "Yakınlaştır"
+msgstr "Mărește"
+
+msgid "Uzaklaştır"
+msgstr "Micșorează"
+
+msgid "Duraklat"
+msgstr "Pauză"
+
+msgid "Çıkar"
+msgstr "Scoate"
+
+msgid "Yolu düzenle"
+msgstr "Editează calea"
+
+msgid "Son Dosyalar"
+msgstr "Fișiere recente"
+
+msgid "KATEGORİLER"
+msgstr "CATEGORII"
+
+msgid "Görseller"
+msgstr "Imagini"
+
+msgid "Ses"
+msgstr "Sunet"
+
+msgid "Arşivler"
+msgstr "Arhive"
+
+msgid "Tür"
+msgstr "Tip"
+
+msgid "Tarih"
+msgstr "Dată"
+
+msgid "Taşı"
+msgstr "Mută"
+
+msgid "Daha Fazla"
+msgstr "Mai mult"
+
+msgid "Çıkart"
+msgstr "Extrage"
+
+msgid "Geri Yükle"
+msgstr "Restaurează"
+
+msgid "Çöpü Boşalt"
+msgstr "Golește coșul"
+
+msgid "Dahili Depolama"
+msgstr "Stocare internă"
+
+msgid "Klasör"
+msgstr "Dosar"
+
+msgid "MP3 sesi"
+msgstr "Audio MP3"
+
+msgid "FLAC sesi"
+msgstr "Audio FLAC"
+
+msgid "OGG sesi"
+msgstr "Audio OGG"
+
+msgid "WAV sesi"
+msgstr "Audio WAV"
+
+msgid "AAC sesi"
+msgstr "Audio AAC"
+
+msgid "M4A sesi"
+msgstr "Audio M4A"
+
+msgid "Opus sesi"
+msgstr "Audio Opus"
+
+msgid "MP4 videosu"
+msgstr "Video MP4"
+
+msgid "MKV videosu"
+msgstr "Video MKV"
+
+msgid "AVI videosu"
+msgstr "Video AVI"
+
+msgid "MOV videosu"
+msgstr "Video MOV"
+
+msgid "WebM videosu"
+msgstr "Video WebM"
+
+msgid "JPEG görüntüsü"
+msgstr "Imagine JPEG"
+
+msgid "PNG görüntüsü"
+msgstr "Imagine PNG"
+
+msgid "GIF görüntüsü"
+msgstr "Imagine GIF"
+
+msgid "WebP görüntüsü"
+msgstr "Imagine WebP"
+
+msgid "SVG görüntüsü"
+msgstr "Imagine SVG"
+
+msgid "PDF belgesi"
+msgstr "Document PDF"
+
+msgid "Word belgesi"
+msgstr "Document Word"
+
+msgid "Excel çalışma sayfası"
+msgstr "Registru Excel"
+
+msgid "Sunum"
+msgstr "Prezentare"
+
+msgid "ZIP arşivi"
+msgstr "Arhivă ZIP"
+
+msgid "7-Zip arşivi"
+msgstr "Arhivă 7-Zip"
+
+msgid "RAR arşivi"
+msgstr "Arhivă RAR"
+
+msgid "Debian paketi"
+msgstr "Pachet Debian"
+
+msgid "RPM paketi"
+msgstr "Pachet RPM"
+
+msgid "Metin dosyası"
+msgstr "Fișier text"
+
+msgid "Günlük dosyası"
+msgstr "Fișier jurnal"
+
+msgid "Kabuk betiği"
+msgstr "Script shell"
+
+msgid "Rust kaynağı"
+msgstr "Cod sursă Rust"
+
+msgid "Python betiği"
+msgstr "Script Python"
+
+msgid "HTML belgesi"
+msgstr "Document HTML"
+
+msgid "CSS dosyası"
+msgstr "Fișier CSS"
+
+msgid "JSON verisi"
+msgstr "Date JSON"
+
+msgid "XML belgesi"
+msgstr "Document XML"
+
+msgid "Yapılandırma dosyası"
+msgstr "Fișier de configurare"
+
+msgid "Dosya Yöneticisi"
+msgstr "Manager de fișiere"
+
+msgid "Modern, dokunmatik dostu, korumalı dosya yöneticisi"
+msgstr "Manager de fișiere modern, tactil și protejat"
+
+msgid "Bağlantı bekleniyor…"
+msgstr "Se așteaptă conexiunea…"
+
+msgid "Öğretmen Ekranı"
+msgstr "Ecranul profesorului"
+
+msgid "Öğretmen ekranı bekleniyor…"
+msgstr "Se așteaptă ecranul profesorului…"
+
+msgid "Öğretmeniniz dosya istiyor."
+msgstr "Profesorul cere fișiere."
+
+msgid "{} bayt"
+msgstr "{} octeți"
+
+msgid "✓  {} öğretmene gönderildi"
+msgstr "✓  {} trimis profesorului"
+
+msgid "bilinmeyen hata"
+msgstr "eroare necunoscută"
+
+msgid "✗  {}: klasör gönderilemez, içindeki dosyaları seçin"
+msgstr "✗  {}: un dosar nu poate fi trimis, alegeți fișierele din el"
+
+msgid "✗  {}: dosya bulunamadı"
+msgstr "✗  {}: fișierul nu a fost găsit"
+
+msgid "⏳  {} ({}) gönderiliyor…"
+msgstr "⏳  se trimite {} ({})…"
+
+msgid "Panoda dosya yok: dosya yöneticisinde dosyayı seçip Ctrl+C ile kopyalayın, sonra burada Ctrl+V'ye basın"
+msgstr "Nu există niciun fișier în clipboard: selectați fișierul în managerul de fișiere, copiați-l cu Ctrl+C, apoi apăsați aici Ctrl+V"
+
+msgid "Gönderilecek dosyaları seçin"
+msgstr "Alegeți fișierele de trimis"
+
+msgid "Öğretmene Dosya Gönder"
+msgstr "Trimite fișiere profesorului"
+
+msgid "📂  Dosyaları buraya sürükleyip bırakın"
+msgstr "📂  Trageți fișierele aici"
+
+msgid "ya da dosya yöneticisinde kopyalayıp (Ctrl+C) burada yapıştırın (Ctrl+V)"
+msgstr "sau copiați-le în managerul de fișiere (Ctrl+C) și lipiți-le aici (Ctrl+V)"
+
+msgid "Dosya Seç…"
+msgstr "Alege fișier…"
+
+msgid "Gönderilenler"
+msgstr "Fișiere trimise"
+
+msgid "Ekran öğretmen tarafından kilitlendi"
+msgstr "Ecranul a fost blocat de profesor"
+
+msgid "Lütfen öğretmeninizi dinleyin."
+msgstr "Vă rugăm să vă ascultați profesorul."
+
+msgid "Öğretmen Mesajı"
+msgstr "Mesaj de la profesor"
+
+msgid "Öğretmenden dosya geldi: {}\nKonum: {}"
+msgstr "Fișier de la profesor: {}\nLocație: {}"
+
+msgid "Öğretmenden dosya geldi"
+msgstr "Fișier de la profesor"
+
+msgid "Öğretmene gönderilecek dosyaları seçin"
+msgstr "Alegeți fișierele de trimis profesorului"
+
+msgid "Öğretmen sunucusu bulunamadı"
+msgstr "Serverul profesorului nu a fost găsit"
+
+msgid "{}: dosya bulunamadı"
+msgstr "{}: fișierul nu a fost găsit"
+
+msgid "{}: dosya çok büyük (en çok {} MB)"
+msgstr "{}: fișier prea mare (cel mult {} MB)"
+
+msgid "{}: okunamadı: {}"
+msgstr "{}: nu poate fi citit: {}"
+
+msgid "{}: gönderilemedi: {}"
+msgstr "{}: nu poate fi trimis: {}"
+
+msgid "bulunamadı"
+msgstr "negăsit"
+
+msgid "yapılandırma"
+msgstr "configurație"
+
+msgid "otomatik keşif"
+msgstr "detectare automată"
+
+msgid "Kimlik"
+msgstr "Identitate"
+
+msgid "Bilgisayar"
+msgstr "Calculator"
+
+msgid "Sunucu"
+msgstr "Server"
+
+msgid "Bağlantı"
+msgstr "Conexiune"
+
+msgid "erişilebilir"
+msgstr "accesibil"
+
+msgid "ERİŞİLEMİYOR"
+msgstr "INACCESIBIL"
+
+msgid "Anahtar"
+msgstr "Cheie"
+
+msgid "yok"
+msgstr "niciuna"
+
+msgid "etkin"
+msgstr "activă"
+
+msgid "Ekran yakalama"
+msgstr "Captură de ecran"
+
+msgid "Yardım istiyorum"
+msgstr "Cer ajutor"
+
+msgid "Yardım isteği öğretmene iletildi."
+msgstr "Cererea de ajutor a fost trimisă profesorului."
+
+msgid "Sunucu hatası: HTTP {}"
+msgstr "Eroare de server: HTTP {}"
+
+msgid "Gönderilemedi: {}"
+msgstr "Nu s-a putut trimite: {}"
+
+msgid "Öğretmenden Yardım İste"
+msgstr "Cere ajutor profesorului"
+
+msgid "Mesajınız (isteğe bağlı):"
+msgstr "Mesajul dvs. (opțional):"
+
+msgid "Yardım isteğiniz öğretmene iletildi."
+msgstr "Cererea dvs. de ajutor a fost trimisă profesorului."
+
+msgid "Yardım isteği gönderilemedi: {}"
+msgstr "Cererea de ajutor nu a putut fi trimisă: {}"
+
+msgid "Öğretmen Sunucusu"
+msgstr "Serverul profesorului"
+
+msgid "Öğretmen bilgisayarının adresi (ör. 192.168.1.10:8080). Boş bırakılırsa ağda otomatik aranır."
+msgstr "Adresa calculatorului profesorului (de ex. 192.168.1.10:8080). Dacă rămâne goală, se caută automat în rețea."
+
+msgid "Öğretmen sunucusu (boş = otomatik)"
+msgstr "Serverul profesorului (gol = automat)"
+
+msgid "tüm bilgisayar"
+msgstr "tot calculatorul"
+
+msgid "yalnızca bu kullanıcı"
+msgstr "doar acest utilizator"
+
+msgid "Sunucu ayarı kaydedildi ({}): {}"
+msgstr "Setarea serverului a fost salvată ({}): {}"
+
+msgid "Parmak Kaldır"
+msgstr "Ridică mâna"
+
+msgid "Sunucu Ayarla"
+msgstr "Setează serverul"
+
+msgid "Takip Öğrenci İstemcisi"
+msgstr "Client elev Takip"
+
+msgid "Laboratuvar Öğrenci Ajanı"
+msgstr "Agent elev pentru laborator"
+
+msgid "Öğretmenden yardım isteyin veya laboratuvar bağlantı durumunu görün"
+msgstr "Cereți ajutor profesorului sau vedeți starea conexiunii"
+
+msgid "Parmak Kaldır (Öğretmenden Yardım İste)"
+msgstr "Ridică mâna (cere ajutor profesorului)"
+
+msgid "Parmak kaldırın: isteğiniz öğretmenin Takip panelinde görünür"
+msgstr "Ridicați mâna: cererea apare în panoul Takip al profesorului"
+
+msgid "Seçim yoksa komutlar <strong>tüm çevrimiçi</strong> bilgisayarlara gider"
+msgstr "Fără selecție, comenzile merg la <strong>toate calculatoarele conectate</strong>"
+
+msgid "Sunucuda ajan paketi bulunamadı. Öğretmen bilgisayarında <code>make deb</code> çalıştırın ya da takip-server paketini kurun."
+msgstr "Pe server nu există pachetul agentului. Rulați <code>make deb</code> pe calculatorul profesorului sau instalați pachetul takip-server."
+
+msgid "Ajan zaten kuruluysa başka bir şey yapmaya gerek yok: öğrenciler bu sunucuyu yerel ağda kendiliğinden bulur. Öğrenci kendi bilgisayarında da uygulama menüsündeki <strong>Takip Öğrenci İstemcisi → Sunucu Ayarla</strong> ile adresi elle girebilir."
+msgstr "Dacă agentul este deja instalat, nu mai este nimic de făcut: elevii găsesc singuri acest server în rețeaua locală. Adresa se poate introduce și pe calculatorul elevului din meniul de aplicații <strong>Client elev Takip → Setează serverul</strong>."
+
+msgid "Anahtar etkinken yalnızca bu sunucu öğrencilere komut gönderebilir ve yalnızca anahtarlı öğrenciler bağlanabilir. Anahtar, o anda <strong>çevrimiçi</strong> olan bütün öğrencilere otomatik dağıtılır; çevrimdışı olanlara yukarıdaki kurulum komutuyla yeniden kurulum gerekir."
+msgstr "Când cheia este activă, doar acest server poate trimite comenzi elevilor și doar elevii cu cheie se pot conecta. Cheia se distribuie automat tuturor elevilor <strong>conectați</strong> în acel moment; pe cei neconectați trebuie reinstalat cu comanda de mai sus."
+
+msgid "Lütfen dosyanızı öğretmene gönderin."
+msgstr "Trimiteți fișierul profesorului, vă rugăm."
+
+msgid "Seçili bilgisayarların tam çözünürlüklü ekran görüntüsünü al"
+msgstr "Captură de ecran la rezoluție completă a calculatoarelor selectate"
+
+msgid "Tüm ekranınızı öğrencilerin ekranında tam ekran gösterir"
+msgstr "Arată tot ecranul dvs. pe ecran complet la elevi"
+
+msgid "Seçeceğiniz tek bir pencereyi öğrencilerin ekranında tam ekran gösterir"
+msgstr "Arată o singură fereastră aleasă pe ecran complet la elevi"
+
+msgid "Öğrenci kullanıcılar Xfce panelini, masaüstünü ve oturum ayarlarını değiştiremez (sudo grubu etkilenmez)"
+msgstr "Utilizatorii elevi nu pot schimba panoul Xfce, desktopul și setările de sesiune (grupul sudo nu este afectat)"
+
+msgid "Öğrencilerde dosya teslim penceresi açar; gelen dosyalar cihaz adına göre klasörlenir"
+msgstr "Deschide la elevi o fereastră de predare; fișierele primite se pun în dosare după numele dispozitivului"
+
+msgid "Öğrenci kurulumu, güvenlik duvarı ve güvenlik anahtarı"
+msgstr "Instalarea la elevi, paravan de protecție și cheie de securitate"
+
+msgid "Kullanma kılavuzu"
+msgstr "Manual de utilizare"
+
+msgid "Bilgisayar veya öğrenci ara..."
+msgstr "Caută calculator sau elev..."
+
+msgid "Sınav süreniz 10 dakika içinde sona erecektir."
+msgstr "Timpul de examen se încheie în 10 minute."
+
+msgid "ls -la ~/Masaüstü"
+msgstr "ls -la ~/Desktop"
+
+msgid "~/Masaüstü"
+msgstr "~/Desktop"
+
+msgid "Tarayıcı tam ekranından Esc'yi basılı tutarak da çıkabilirsiniz"
+msgstr "Puteți ieși din ecranul complet al browserului și ținând apăsat Esc"
+
+msgid "Takip Master — Sınıf Yönetimi"
+msgstr "Takip Master — Gestionarea clasei"
+
+msgid "Anlık Görüntü"
+msgstr "Instantaneu"
+
+msgid "Canlı İzle"
+msgstr "Vizionare live"
+
+msgid "Uzaktan Kontrol"
+msgstr "Control la distanță"
+
+msgid "Ekran Sunumu"
+msgstr "Prezentare ecran"
+
+msgid "Pencere Sunumu"
+msgstr "Prezentare fereastră"
+
+msgid "Ekranı Kilitle"
+msgstr "Blochează ecranul"
+
+msgid "Kilidi Aç"
+msgstr "Deblochează"
+
+msgid "İnterneti Kes"
+msgstr "Oprește internetul"
+
+msgid "İnterneti Aç"
+msgstr "Pornește internetul"
+
+msgid "Öğrenciyi Kısıtla"
+msgstr "Restricționează elevul"
+
+msgid "Kısıtlamayı Kaldır"
+msgstr "Ridică restricția"
+
+msgid "Mesaj Gönder"
+msgstr "Trimite mesaj"
+
+msgid "Komut Çalıştır"
+msgstr "Rulează comandă"
+
+msgid "Site Aç"
+msgstr "Deschide site"
+
+msgid "Dosya Gönder"
+msgstr "Trimite fișier"
+
+msgid "Dosya Al"
+msgstr "Adună fișiere"
+
+msgid "Oturumu Kapat"
+msgstr "Închide sesiunea"
+
+msgid "Kılavuz"
+msgstr "Ghid"
+
+msgid "Bilgisayarlar"
+msgstr "Calculatoare"
+
+msgid "Tümünü Seç"
+msgstr "Selectează tot"
+
+msgid "Seçimi Temizle"
+msgstr "Golește selecția"
+
+msgid "Komut Sonuçları"
+msgstr "Rezultatele comenzilor"
+
+msgid "İşlem Günlüğü"
+msgstr "Jurnal de operații"
+
+msgid "[Takip Master] Panel hazır."
+msgstr "[Takip Master] Panou pregătit."
+
+msgid "0 Çevrimiçi | 0 Seçili"
+msgstr "0 conectate | 0 selectate"
+
+msgid "Sunucu: …"
+msgstr "Server: …"
+
+msgid "Ekran Boyutu:"
+msgstr "Dimensiunea ecranului:"
+
+msgid "Anlık Görüntü Al"
+msgstr "Fă un instantaneu"
+
+msgid "Mesaj Gönder…"
+msgstr "Trimite mesaj…"
+
+msgid "Komut Çalıştır…"
+msgstr "Rulează comandă…"
+
+msgid "Site Aç…"
+msgstr "Deschide site…"
+
+msgid "Dosya Gönder…"
+msgstr "Trimite fișier…"
+
+msgid "Dosya Al…"
+msgstr "Adună fișiere…"
+
+msgid "Parmak Kaldırmayı Temizle"
+msgstr "Coboară mâna"
+
+msgid "Bilgisayarı Kapat"
+msgstr "Oprește calculatorul"
+
+msgid "Listeden Kaldır (çevrimdışı)"
+msgstr "Scoate din listă (neconectat)"
+
+msgid "Öğrencilere Mesaj Gönder"
+msgstr "Trimite mesaj elevilor"
+
+msgid "Başlık"
+msgstr "Titlu"
+
+msgid "Mesaj (öğrenci ekranında pencere olarak gösterilir; Ctrl+Enter ile gönder)"
+msgstr "Mesaj (apare într-o fereastră pe ecranul elevului; trimiteți cu Ctrl+Enter)"
+
+msgid "Komut / Betik Çalıştır"
+msgstr "Rulează comandă / script"
+
+msgid "Hazır komutlar"
+msgstr "Comenzi pregătite"
+
+msgid "— seçin —"
+msgstr "— alegeți —"
+
+msgid "Sistem durumu (uptime, bellek, disk)"
+msgstr "Starea sistemului (uptime, memorie, disc)"
+
+msgid "En çok işlemci kullanan süreçler"
+msgstr "Procesele care folosesc cel mai mult procesorul"
+
+msgid "Tarayıcıları kapat"
+msgstr "Închide browserele"
+
+msgid "Web sitesi aç (örnek)"
+msgstr "Deschide un site web (exemplu)"
+
+msgid "IP adresleri"
+msgstr "Adrese IP"
+
+msgid "Sistemi güncelle (root)"
+msgstr "Actualizează sistemul (root)"
+
+msgid "Bash komutu"
+msgstr "Comandă Bash"
+
+msgid "root olarak çalıştır (sistem ajanı gerekir)"
+msgstr "rulează ca root (necesită agentul de sistem)"
+
+msgid "Zaman aşımı"
+msgstr "Limită de timp"
+
+msgid "Çalıştır"
+msgstr "Rulează"
+
+msgid "Öğrencilerde Web Sitesi Aç"
+msgstr "Deschide un site web la elevi"
+
+msgid "Öğrencilerden Dosya Al"
+msgstr "Adună fișiere de la elevi"
+
+msgid "Öğrencinin penceresinde görünecek mesaj"
+msgstr "Mesajul din fereastra elevului"
+
+msgid "Öğrencilerde Pencereyi Aç"
+msgstr "Deschide fereastra la elevi"
+
+msgid "Pencereyi Kapat"
+msgstr "Închide fereastra"
+
+msgid "Toplanan dosyalar"
+msgstr "Fișiere adunate"
+
+msgid "Öğrencideki hedef klasör (boş = Masaüstü)"
+msgstr "Dosarul țintă la elev (gol = Desktop)"
+
+msgid "Kurulum ve Bağlantı"
+msgstr "Instalare și conectare"
+
+msgid "1. Ağ / Güvenlik Duvarı"
+msgstr "1. Rețea / paravan de protecție"
+
+msgid "Kontrol ediliyor…"
+msgstr "Se verifică…"
+
+msgid "Güvenlik Duvarını Düzelt"
+msgstr "Repară paravanul"
+
+msgid "Yeniden Test Et"
+msgstr "Testează din nou"
+
+msgid "2. Öğrenci bilgisayarlarına kurulum"
+msgstr "2. Instalarea pe calculatoarele elevilor"
+
+msgid "Her öğrenci bilgisayarında bir kez, terminalde çalıştırın. Ajan paketi bu bilgisayardan indirilir, sunucu adresi ve güvenlik anahtarı otomatik ayarlanır:"
+msgstr "Rulați o dată în terminal pe fiecare calculator de elev. Pachetul agentului se descarcă de pe acest calculator; adresa serverului și cheia de securitate se setează automat:"
+
+msgid "3. Güvenlik anahtarı"
+msgstr "3. Cheie de securitate"
+
+msgid "Anahtar Oluştur ve Dağıt"
+msgstr "Creează și distribuie cheia"
+
+msgid "Anahtarı Kapat"
+msgstr "Dezactivează cheia"
+
+msgid "Henüz sonuç yok."
+msgstr "Încă niciun rezultat."
+
+msgid "Görüntüleyici"
+msgstr "Vizualizator"
+
+msgid "Metin Yaz…"
+msgstr "Scrie text…"
+
+msgid "Mesaj…"
+msgstr "Mesaj…"
+
+msgid "Tam Ekran"
+msgstr "Ecran complet"
+
+msgid "İndir"
+msgstr "Descarcă"
+
+msgid "Görüntü bekleniyor…"
+msgstr "Se așteaptă imaginea…"
+
+msgid "Anlık Görüntüler"
+msgstr "Instantanee"
+
+msgid "{} Çevrimiçi | {} Seçili"
+msgstr "{} conectate | {} selectate"
+
+msgid "<strong>{}</strong> bilgisayar seçili — komutlar yalnızca bunlara gider"
+msgstr "<strong>{}</strong> calculatoare selectate — comenzile merg doar la ele"
+
+msgid "Seçim yok — komutlar <strong>tüm çevrimiçi ({})</strong> bilgisayarlara gider"
+msgstr "Nicio selecție — comenzile merg la <strong>toate calculatoarele conectate ({})</strong>"
+
+msgid "Bağlı öğrenci bilgisayarı yok"
+msgstr "Niciun calculator de elev conectat"
+
+msgid "Öğrenci bilgisayarlarında <strong>takip-agent</strong> çalıştığında burada otomatik belirir. Ajanlar sunucuyu yerel ağda kendiliğinden bulur (UDP {})."
+msgstr "Când <strong>takip-agent</strong> rulează pe calculatoarele elevilor, ele apar aici automat. Agenții găsesc singuri serverul în rețeaua locală (UDP {})."
+
+msgid "Bu sunucunun adres(ler)i:"
+msgstr "Adresele acestui server:"
+
+msgid "Kurulum ve Bağlantı Ayarlarını Aç"
+msgstr "Deschide setările de instalare și conectare"
+
+msgid "Sistem ajanı (root)"
+msgstr "Agent de sistem (root)"
+
+msgid "çalışıyor"
+msgstr "rulează"
+
+msgid "Son hata"
+msgstr "Ultima eroare"
+
+msgid "YARDIM"
+msgstr "AJUTOR"
+
+msgid "KİLİTLİ"
+msgstr "BLOCAT"
+
+msgid "AĞ KESİK"
+msgstr "REȚEA OPRITĂ"
+
+msgid "Öğrenci kısıtlaması açık (Xfce kiosk)"
+msgstr "Restricția elevilor activă (chioșc Xfce)"
+
+msgid "KISITLI"
+msgstr "RESTRICȚIONAT"
+
+msgid "Ajan sürümü {}, sunucu {}. Güncellemek için Kurulum penceresindeki komutu bu bilgisayarda çalıştırın."
+msgstr "Versiunea agentului {}, a serverului {}. Pentru actualizare rulați pe acest calculator comanda din fereastra Instalare."
+
+msgid "Önizleme bekleniyor…"
+msgstr "Se așteaptă previzualizarea…"
+
+msgid "Ekran yakalama aracı yok"
+msgstr "Fără instrument de captură de ecran"
+
+msgid "Kullanıcı oturumu açık değil"
+msgstr "Nicio sesiune de utilizator deschisă"
+
+msgid "Çevrimdışı"
+msgstr "Neconectat"
+
+msgid "Çevrimiçi bilgisayar yok"
+msgstr "Niciun calculator conectat"
+
+msgid "Komut kuyruğa alındı: {} ({} hedef)"
+msgstr "Comandă pusă la coadă: {} ({} ținte)"
+
+msgid "Sistem ajanı (root) çalışmayan {} bilgisayar atlandı"
+msgstr "Au fost omise {} calculatoare fără agentul de sistem (root) pornit"
+
+msgid "Hata: {}"
+msgstr "Eroare: {}"
+
+msgid "{} bilgisayarın oturumu kapatılacak. Emin misiniz?"
+msgstr "Se va închide sesiunea pe {} calculatoare. Sigur?"
+
+msgid "{} bilgisayar yeniden başlatılacak. Emin misiniz?"
+msgstr "{} calculatoare vor fi repornite. Sigur?"
+
+msgid "{} bilgisayar kapatılacak. Emin misiniz?"
+msgstr "{} calculatoare vor fi oprite. Sigur?"
+
+msgid "{} seçili bilgisayar"
+msgstr "{} calculatoare selectate"
+
+msgid "tüm çevrimiçi bilgisayarlar"
+msgstr "toate calculatoarele conectate"
+
+msgid "Mesaj Gönder → {}"
+msgstr "Trimite mesaj → {}"
+
+msgid "Mesaj metnini alttaki kutuya yazın"
+msgstr "Scrieți textul mesajului în caseta de mai jos"
+
+msgid "Mesaj gönderilemedi: seçili bilgisayarlarda açık kullanıcı oturumu yok"
+msgstr "Mesaj netrimis: pe calculatoarele selectate nu este deschisă nicio sesiune"
+
+msgid "Mesaj gönderildi ({} bilgisayar)"
+msgstr "Mesaj trimis ({} calculatoare)"
+
+msgid "Adres http:// veya https:// ile başlamalı"
+msgstr "Adresa trebuie să înceapă cu http:// sau https://"
+
+msgid "Öğrencilerden Dosya Al → {}"
+msgstr "Adună fișiere de la elevi → {}"
+
+msgid "Dosya teslim penceresi açılıyor ({} bilgisayar)"
+msgstr "Se deschide fereastra de predare ({} calculatoare)"
+
+msgid "Dosya teslim pencereleri kapatılıyor"
+msgstr "Se închid ferestrele de predare"
+
+msgid "Sunucudaki klasör: {} (her cihaz için ayrı alt klasör)"
+msgstr "Dosarul de pe server: {} (câte un subdosar pentru fiecare dispozitiv)"
+
+msgid "Henüz dosya gelmedi."
+msgstr "Încă nu a sosit niciun fișier."
+
+msgid "{} dosya"
+msgstr "{} fișiere"
+
+msgid "Liste alınamadı: {}"
+msgstr "Lista nu poate fi obținută: {}"
+
+msgid "{} silinsin mi?"
+msgstr "Ștergeți {}?"
+
+msgid "Dosya seçin"
+msgstr "Alegeți un fișier"
+
+msgid "Yükleniyor: {} ({} MB)…"
+msgstr "Se încarcă: {} ({} MB)…"
+
+msgid "yükleme başarısız"
+msgstr "încărcarea a eșuat"
+
+msgid "Bekleniyor…"
+msgstr "Se așteaptă…"
+
+msgid "{}: ekran görüntüsü alındı"
+msgstr "{}: instantaneu făcut"
+
+msgid "Önce bir bilgisayar seçin"
+msgstr "Selectați mai întâi un calculator"
+
+msgid "Uzaktan kontrol için öğrenci bilgisayarında sistem ajanı (takip-system-agent) çalışmalı; salt izleme açılıyor"
+msgstr "Controlul la distanță necesită agentul de sistem (takip-system-agent) pe calculatorul elevului; se deschide doar vizionarea"
+
+msgid "Canlı İzleme"
+msgstr "Vizionare live"
+
+msgid "Fare: taşıma, sol/sağ/orta tık, sürükleme ve tekerlek öğrenciye gider. Klavye: bu pencere açıkken basılan tuşlar (Ctrl/Alt kısayolları dahil) öğrencide yazılır."
+msgstr "Mouse: mișcarea, clicurile stânga/dreapta/mijloc, tragerea și rotița merg la elev. Tastatură: tastele apăsate cu fereastra deschisă (inclusiv scurtăturile Ctrl/Alt) se scriu la elev."
+
+msgid "Görüntü yaklaşık saniyede 2 kare yenilenir."
+msgstr "Imaginea se reîmprospătează de circa 2 ori pe secundă."
+
+msgid "Sunucuya ulaşılamıyor — yeniden bağlanılıyor…"
+msgstr "Server inaccesibil — se reconectează…"
+
+msgid "Öğrenciden görüntü gelmiyor ({} sn) — bağlantı bekleniyor…"
+msgstr "Nu vine imagine de la elev ({} s) — se așteaptă conexiunea…"
+
+msgid "Pencere"
+msgstr "Fereastră"
+
+msgid "Öğrenci bilgisayarına yazılacak metin:"
+msgstr "Text de scris pe calculatorul elevului:"
+
+msgid "Tarayıcı ekran paylaşımını desteklemiyor (paneli http://127.0.0.1:8080 adresinden açın)"
+msgstr "Browserul nu acceptă partajarea ecranului (deschideți panoul de la http://127.0.0.1:8080)"
+
+msgid "Ekran paylaşımı iptal edildi: {}"
+msgstr "Partajarea ecranului a fost anulată: {}"
+
+msgid "Ekran yayını başladı"
+msgstr "Transmisia ecranului a început"
+
+msgid "Ekran yayını durduruldu"
+msgstr "Transmisia ecranului a fost oprită"
+
+msgid "İpucu: bu komut yönetici yetkisi istiyor. <strong>root olarak çalıştır</strong> kutusunu işaretleyip yeniden deneyin."
+msgstr "Sfat: comanda cere drepturi de administrator. Bifați <strong>rulează ca root</strong> și încercați din nou."
+
+msgid "{}: uzaktan kontrol → {}"
+msgstr "{}: control la distanță → {}"
+
+msgid "hata"
+msgstr "eroare"
+
+msgid "HATA"
+msgstr "EROARE"
+
+msgid "{}: dosya teslim edildi ({})"
+msgstr "{}: fișier predat ({})"
+
+msgid "Dosya geldi: {}/{}"
+msgstr "Fișier primit: {}/{}"
+
+msgid "Yardım istiyor"
+msgstr "Cere ajutor"
+
+msgid "Bağlandı: {} ({})"
+msgstr "Conectat: {} ({})"
+
+msgid "Sunucuya ulaşılamıyor!"
+msgstr "Server inaccesibil!"
+
+msgid "Sunucu: {}"
+msgstr "Server: {}"
+
+msgid "anahtar etkin"
+msgstr "cheie activă"
+
+msgid "ağ engelli"
+msgstr "rețea blocată"
+
+msgid "Hazır"
+msgstr "Pregătit"
+
+msgid "Sorun var"
+msgstr "Există o problemă"
+
+msgid "Bu bilgisayarın yerel ağ adresi bulunamadı."
+msgstr "Adresa acestui calculator în rețeaua locală nu a fost găsită."
+
+msgid "Güvenlik anahtarı etkin."
+msgstr "Cheia de securitate este activă."
+
+msgid "Anahtar yok: ağdaki herhangi bir bilgisayar öğretmen sunucusu gibi davranabilir."
+msgstr "Fără cheie: orice calculator din rețea se poate da drept serverul profesorului."
+
+msgid "Anahtarı Yenile ve Dağıt"
+msgstr "Reînnoiește și distribuie cheia"
+
+msgid "Kopyalandı ✓"
+msgstr "Copiat ✓"
+
+msgid "Yönetici parolası bekleniyor…"
+msgstr "Se așteaptă parola de administrator…"
+
+msgid "Güvenlik duvarı: {}"
+msgstr "Paravan de protecție: {}"
+
+msgid "Yeni güvenlik anahtarı oluşturulup {} çevrimiçi bilgisayara dağıtılacak. Şu an çevrimdışı olan bilgisayarlar bağlanamayacak ve yeniden kurulum komutu gerekecek. Devam edilsin mi?"
+msgstr "Se va crea o cheie de securitate nouă și se va distribui la {} calculatoare conectate. Calculatoarele neconectate acum nu se vor mai putea conecta și vor avea nevoie din nou de comanda de instalare. Continuați?"
+
+msgid "Güvenlik anahtarı kapatılacak ({} çevrimiçi bilgisayardan da kaldırılacak). Devam edilsin mi?"
+msgstr "Cheia de securitate va fi dezactivată (și scoasă de pe {} calculatoare conectate). Continuați?"
+
+msgid "Anahtar {} bilgisayara gönderildi; birkaç saniye içinde etkinleşecek."
+msgstr "Cheia a fost trimisă la {} calculatoare; devine activă în câteva secunde."
+
+msgid "Öğretmen ekranı"
+msgstr "Ecranul profesorului"
+
+msgid "Öğretmen ekran yayını sona erdi."
+msgstr "Transmisia ecranului profesorului s-a încheiat."
+
+msgid "Takip öğretmen paneline yalnızca sunucunun çalıştığı bilgisayardan erişilebilir.\nUzaktan erişim için sunucuyu TAKIP_DASHBOARD_REMOTE=1 ile başlatın.\n"
+msgstr "Panoul Takip este accesibil doar de pe calculatorul pe care rulează serverul.\nPentru acces la distanță porniți serverul cu TAKIP_DASHBOARD_REMOTE=1.\n"
+
+msgid "Ağ bağlantısı hazır: öğrenciler bu bilgisayarı bulabilir."
+msgstr "Rețea pregătită: elevii pot găsi acest calculator."
+
+msgid "Bu bilgisayar bir yerel ağa bağlı görünmüyor."
+msgstr "Acest calculator nu pare conectat la o rețea locală."
+
+msgid "{} güvenlik duvarı öğrencilerden gelen bağlantıları engelliyor (tcp/{} ve udp/{}). Paneldeki \"Güvenlik Duvarını Düzelt\" düğmesini kullanın."
+msgstr "Paravanul {} blochează conexiunile elevilor (tcp/{} și udp/{}). Folosiți butonul \"Repară paravanul\" din panou."
+
+msgid "Keşif paketi alınamadı; bir güvenlik duvarı udp/{} portunu engelliyor olabilir."
+msgstr "Pachetul de descoperire nu a sosit; un paravan de protecție poate bloca portul udp/{}."
+
+msgid "Sunucu arka plan servisi olarak çalışıyor; yönetici parolası istenemiyor. Terminalde çalıştırın: sudo ufw allow {}/tcp && sudo ufw allow {}/udp"
+msgstr "Serverul rulează ca serviciu în fundal; nu se poate cere parola de administrator. Rulați în terminal: sudo ufw allow {}/tcp && sudo ufw allow {}/udp"
+
+msgid "Güvenlik duvarı kuralları eklendi."
+msgstr "Regulile paravanului au fost adăugate."
+
+msgid "{} çalıştırılamadı: {}"
+msgstr "{} nu a putut fi rulat: {}"
+
+msgid "{} klasör değil"
+msgstr "{} nu este un dosar"
+
+msgid "klasör oluşturulamadı: {}"
+msgstr "dosarul nu a putut fi creat: {}"
+
+msgid "Keşif: {} yanıt verdi ama anahtar uyuşmuyor, yok sayılıyor"
+msgstr "Descoperire: {} a răspuns, dar cheia nu se potrivește; ignorat"
+
+msgid "{} gönderilemedi: {}"
+msgstr "{} nu a putut fi trimis: {}"
+
+msgid "Sunum görüntüleyicisi kapatılmış; yeniden açıldı"
+msgstr "Vizualizatorul prezentării fusese închis; redeschis"
+
+msgid "{}\n…(çıktı kısaltıldı)"
+msgstr "{}\n…(ieșire scurtată)"
+
+msgid "Ekran yakalama yöntemi: {}"
+msgstr "Metoda de captură a ecranului: {}"
+
+msgid "UYARI: Çalışan bir ekran yakalama yöntemi bulunamadı (Wayland'de grim / spectacle / gnome-screenshot; X11'de ffmpeg / imagemagick gerekir)"
+msgstr "ATENȚIE: nu există o metodă funcțională de captură a ecranului (Wayland: grim / spectacle / gnome-screenshot; X11: ffmpeg / imagemagick)"
+
+msgid "Öğretmen sunucusu yerel ağda aranıyor (udp/{})..."
+msgstr "Se caută serverul profesorului în rețeaua locală (udp/{})..."
+
+msgid "UDP keşif yanıtsız; yerel alt ağ tcp/{} taranıyor..."
+msgstr "Fără răspuns UDP; se parcurge subrețeaua locală pe tcp/{}..."
+
+msgid "Öğretmen sunucusu bulundu: {}"
+msgstr "Serverul profesorului a fost găsit: {}"
+
+msgid "Sunucu bulunamadı; 5 sn sonra tekrar denenecek. (Elle ayar: /etc/takip/agent.conf içine SERVER=ip:8080)"
+msgstr "Server negăsit; se reîncearcă în 5 s. (Manual: SERVER=ip:8080 în /etc/takip/agent.conf)"
+
+msgid "UYARI: {} sunucu kimliği doğrulanamadı (anahtar uyuşmuyor); bağlantı reddedildi"
+msgstr "ATENȚIE: identitatea serverului {} nu a fost verificată (cheia nu se potrivește); conexiune refuzată"
+
+msgid "Sunucuya bağlandı: {} (kimlik: {}, rol: {})"
+msgstr "Conectat la server: {} (identitate: {}, rol: {})"
+
+msgid "Geçersiz sunucu yanıtı: {}"
+msgstr "Răspuns nevalid al serverului: {}"
+
+msgid "Sunucu {} beklenmeyen yanıt verdi: HTTP {} {}"
+msgstr "Serverul {} a dat un răspuns neașteptat: HTTP {} {}"
+
+msgid "Anahtar uyuşmuyor: /etc/takip/key dosyası öğretmen ve öğrencide aynı olmalı"
+msgstr "Cheia nu se potrivește: /etc/takip/key trebuie să fie identic la profesor și la elev"
+
+msgid "Sunucuya ulaşılamıyor ({}): {}"
+msgstr "Server inaccesibil ({}): {}"
+
+msgid "Komut alındı: {} ({})"
+msgstr "Comandă primită: {} ({})"
+
+msgid "mesaj gösterildi"
+msgstr "mesaj afișat"
+
+msgid "mesaj gösterilemedi (zenity/notify-send yok)"
+msgstr "mesajul nu a putut fi afișat (lipsește zenity/notify-send)"
+
+msgid "zaman aşımı ({} sn)"
+msgstr "timp expirat ({} s)"
+
+msgid "bash başlatılamadı"
+msgstr "bash nu a putut fi pornit"
+
+msgid "ekran görüntüsü alındı"
+msgstr "captură de ecran făcută"
+
+msgid "ekran görüntüsü alınamadı (yakalama aracı yok veya Wayland izni verilmedi)"
+msgstr "captura nu a reușit (lipsește instrumentul sau permisiunea Wayland)"
+
+msgid "adres açıldı"
+msgstr "adresă deschisă"
+
+msgid "geçersiz adres veya xdg-open yok"
+msgstr "adresă nevalidă sau lipsește xdg-open"
+
+msgid "{} başlatılıyor"
+msgstr "se pornește {}"
+
+msgid "güvenlik anahtarı kaydedildi"
+msgstr "cheia de securitate a fost salvată"
+
+msgid "güvenlik anahtarı kaldırıldı"
+msgstr "cheia de securitate a fost scoasă"
+
+msgid "anahtar dosyası yazılamadı: {}"
+msgstr "fișierul cheii nu a putut fi scris: {}"
+
+msgid "kilit kaldırıldı"
+msgstr "blocarea a fost ridicată"
+
+msgid "oturum kilidi açıldı"
+msgstr "sesiune deblocată"
+
+msgid "kilit zaten açık"
+msgstr "era deja deblocat"
+
+msgid "ekran kilitlendi (kilit katmanı)"
+msgstr "ecran blocat (strat de blocare)"
+
+msgid "kilitleme başarısız (python3-gi ya da ekran koruyucu yok)"
+msgstr "blocarea a eșuat (lipsește python3-gi sau protectorul de ecran)"
+
+msgid "geçersiz dosya kimliği"
+msgstr "identitate de fișier nevalidă"
+
+msgid "indirme hatası HTTP {}"
+msgstr "eroare de descărcare HTTP {}"
+
+msgid "indirme hatası: {}"
+msgstr "eroare de descărcare: {}"
+
+msgid "yazılamadı: {}"
+msgstr "nu s-a putut scrie: {}"
+
+msgid "dosya teslim penceresi kapatıldı"
+msgstr "fereastra de predare a fost închisă"
+
+msgid "dosya teslim penceresi açıldı"
+msgstr "fereastra de predare a fost deschisă"
+
+msgid "dosya seçme penceresi açıldı (zenity)"
+msgstr "fereastra de alegere a fișierelor a fost deschisă (zenity)"
+
+msgid "pencere açılamadı (python3-gi veya zenity gerekli)"
+msgstr "fereastra nu a putut fi deschisă (necesită python3-gi sau zenity)"
+
+msgid "yayın görüntüleyici kapatıldı"
+msgstr "vizualizatorul transmisiei a fost închis"
+
+msgid "yayın açıldı (yerel görüntüleyici, tam ekran)"
+msgstr "transmisie deschisă (vizualizator local, ecran complet)"
+
+msgid "yayın açıldı ({})"
+msgstr "transmisie deschisă ({})"
+
+msgid "yayın varsayılan tarayıcıda açıldı"
+msgstr "transmisie deschisă în browserul implicit"
+
+msgid "tarayıcı bulunamadı"
+msgstr "niciun browser găsit"
+
+msgid "girdi gönderilemedi: {}"
+msgstr "intrarea nu a putut fi trimisă: {}"
+
+msgid "bilinmeyen tuş: {}"
+msgstr "tastă necunoscută: {}"
+
+msgid "'{}' karakteri öğrencinin klavye düzeninde ({}) yok"
+msgstr "caracterul '{}' nu există în aranjamentul de tastatură al elevului ({})"
+
+msgid "öğrencinin klavye düzeninde ({}) olmayan karakterler atlandı: {}"
+msgstr "s-au omis caracterele care nu există în aranjamentul de tastatură al elevului ({}): {}"
+
+msgid "uzaktan kontrol için öğrenci bilgisayarında takip-system-agent servisi (uinput) çalışmalı; X11'de xdotool da olur"
+msgstr "controlul la distanță necesită serviciul takip-system-agent (uinput) pe calculatorul elevului; în X11 merge și xdotool"
+
+msgid "internet erişimi açıldı"
+msgstr "accesul la internet a fost pornit"
+
+msgid "internet erişimi kesildi (nftables)"
+msgstr "accesul la internet a fost oprit (nftables)"
+
+msgid "nftables hatası: {}"
+msgstr "eroare nftables: {}"
+
+msgid "root yetkisi gerekiyor: öğrenci bilgisayarında takip-system-agent servisi çalışmalı"
+msgstr "sunt necesare drepturi root: serviciul takip-system-agent trebuie să ruleze pe calculatorul elevului"
+
+msgid "internet erişimi açıldı (iptables)"
+msgstr "accesul la internet a fost pornit (iptables)"
+
+msgid "root yetkisi gerekiyor: takip-system-agent servisi çalışmalı"
+msgstr "sunt necesare drepturi root: serviciul takip-system-agent trebuie să ruleze"
+
+msgid "internet erişimi kesildi (iptables)"
+msgstr "accesul la internet a fost oprit (iptables)"
+
+msgid "nftables / iptables bulunamadı"
+msgstr "nftables / iptables negăsit"
+
+msgid "eski kiosk dosyası yedeklenemedi: {}"
+msgstr "vechiul fișier de chioșc nu a putut fi salvat: {}"
+
+msgid "{} (takip-agent yazdı; panelden kaldırılır)\n{}"
+msgstr "{} (scris de takip-agent; se scoate din panou)\n{}"
+
+msgid "{} yazılamadı: {}"
+msgstr "{} nu a putut fi scris: {}"
+
+msgid "öğrenci kısıtlaması açıldı (Xfce kiosk){}; masaüstü menüsü bir sonraki girişte kısıtlanır"
+msgstr "restricția elevilor a fost activată (chioșc Xfce){}; meniul desktopului se restricționează la următoarea autentificare"
+
+msgid "öğrenci kısıtlaması kaldırıldı{}"
+msgstr "restricția elevilor a fost ridicată{}"
+
+msgid "yeniden başlatma başarısız"
+msgstr "repornirea a eșuat"
+
+msgid "kapatma başarısız"
+msgstr "oprirea a eșuat"
+
+msgid "oturum kapatılamadı"
+msgstr "sesiunea nu a putut fi închisă"
+
+msgid "bilinmeyen güç işlemi: {}"
+msgstr "operație de alimentare necunoscută: {}"
+
+msgid "Başka bir takip-agent ({}) çalışıyor, bitmesi bekleniyor"
+msgstr "Rulează alt takip-agent ({}), se așteaptă să se termine"
+
+msgid "Grafik oturum bulundu: WAYLAND_DISPLAY={} DISPLAY={} masaüstü={}"
+msgstr "Sesiune grafică găsită: WAYLAND_DISPLAY={} DISPLAY={} desktop={}"
+
+msgid "Grafik oturum sona erdi, çıkılıyor"
+msgstr "Sesiunea grafică s-a încheiat, se iese"
+
+msgid "Başlatıldı {} — kimlik: {}, rol: {}, sunucu: {}{}"
+msgstr "Pornit {} — identitate: {}, rol: {}, server: {}{}"
+
+msgid "Takip Öğretmen Paneli"
+msgstr "Panoul profesorului Takip"
+
+msgid "Laboratuvar Yönetim Sistemi"
+msgstr "Sistem de gestionare a laboratorului"
+
+msgid "Wayland Linux laboratuvar bilgisayarlarını izleyin ve yönetin"
+msgstr "Supravegheați și gestionați calculatoarele Linux cu Wayland din laborator"
+
+msgid "Tüm Öğrenci Ekranlarını Kilitle"
+msgstr "Blochează ecranele tuturor elevilor"
+
+msgid "Sınıf İnternetini Kes (nftables)"
+msgstr "Oprește internetul clasei (nftables)"
+
+msgid "Tüm Kısıtlamaları Kaldır"
+msgstr "Ridică toate restricțiile"
+
+msgid "{} ekranı"
+msgstr "ecranul {}"
+
+msgid "Oturum sona erdi"
+msgstr "Sesiunea a expirat"
+
+msgid "Hata {}"
+msgstr "Eroare {}"
+
+msgid "hiç"
+msgstr "niciodată"
+
+msgid "{} sn önce"
+msgstr "acum {} s"
+
+msgid "{} dk önce"
+msgstr "acum {} min"
+
+msgid "{} sa önce"
+msgstr "acum {} h"
+
+msgid "Yeni parolalar aynı değil."
+msgstr "Parolele noi nu coincid."
+
+msgid "Görüntü yok"
+msgstr "Fără imagine"
+
+msgid "Makine filodan çıkarılmış"
+msgstr "Mașina a fost scoasă din flotă"
+
+msgid "Makine çevrimdışı"
+msgstr "Mașina este offline"
+
+msgid "Ajan bu özelliği desteklemiyor (uzakyonetim-ajan 0.1.0-14 ve sonrası gerekir)"
+msgstr "Agentul nu acceptă această funcție (necesită uzakyonetim-ajan 0.1.0-14 sau mai nou)"
+
+msgid "Makinenin yerel politikası ad değiştirmeyi kapatıyor"
+msgstr "Politica locală a mașinii interzice schimbarea numelui"
+
+msgid "Bilgisayarın adını (hostname) değiştir"
+msgstr "Schimbă numele calculatorului (hostname)"
+
+msgid "Adı değiştir"
+msgstr "Schimbă numele"
+
+msgid "Yeni bilgisayar adı"
+msgstr "Numele nou al calculatorului"
+
+msgid "İngilizce harf, rakam ve kısa çizgi; Türkçe harf, boşluk ve nokta olmaz (ör. tahta-12, Lab1-Sinif3). "
+msgstr "Litere englezești, cifre și cratimă; fără litere turcești, spații sau puncte (de ex. tahta-12, Lab1-Clasa3). "
+
+msgid "Ad makinede hemen değişir; açık oturumlardaki bazı uygulamalar için oturumu kapatıp açmak ya da yeniden başlatmak gerekebilir."
+msgstr "Numele se schimbă imediat pe mașină; unele aplicații din sesiunile deschise pot cere reautentificare sau repornire."
+
+msgid "Ad aynı."
+msgstr "Numele este același."
+
+msgid "{} — Bilgisayar adı"
+msgstr "{} — Numele calculatorului"
+
+msgid "Ajan bu özelliği desteklemiyor (uzakyonetim-ajan 0.1.0-15 ve sonrası gerekir)"
+msgstr "Agentul nu acceptă această funcție (necesită uzakyonetim-ajan 0.1.0-15 sau mai nou)"
+
+msgid "Makinenin yerel politikası ağ ayarını kapatıyor"
+msgstr "Politica locală a mașinii interzice setările de rețea"
+
+msgid "Ethernet / Wi-Fi bağlantılarına statik IP ya da DHCP"
+msgstr "IP static sau DHCP pentru conexiunile Ethernet / Wi-Fi"
+
+msgid "IP değiştir"
+msgstr "Schimbă IP-ul"
+
+msgid "Uygulanıyor"
+msgstr "Se aplică"
+
+msgid "Uygulandı"
+msgstr "Aplicat"
+
+msgid "Geri alındı"
+msgstr "Anulat"
+
+msgid "Hata"
+msgstr "Eroare"
+
+msgid "Bağlantılar yükleniyor…"
+msgstr "Se încarcă conexiunile…"
+
+msgid "{} — IP ayarı"
+msgstr "{} — Setare IP"
+
+msgid "Son değişiklik ({}): "
+msgstr "Ultima modificare ({}): "
+
+msgid "Ethernet ya da Wi-Fi bağlantısı yok."
+msgstr "Nicio conexiune Ethernet sau Wi-Fi."
+
+msgid "ağ geçidi {}"
+msgstr "gateway {}"
+
+msgid "Statik: {}"
+msgstr "Static: {}"
+
+msgid "DHCP (otomatik)"
+msgstr "DHCP (automat)"
+
+msgid "Yöntem: {}"
+msgstr "Metodă: {}"
+
+msgid "Şu an: {}"
+msgstr "Acum: {}"
+
+msgid "adres yok"
+msgstr "fără adresă"
+
+msgid "Etkin değil"
+msgstr "Inactivă"
+
+msgid "Ajan sunucuya bu bağlantıdan ulaşıyor"
+msgstr "Agentul ajunge la server prin această conexiune"
+
+msgid "sunucu bağlantısı"
+msgstr "conexiune la server"
+
+msgid "Düzenle"
+msgstr "Editează"
+
+msgid "IP adresi / ağ öneki"
+msgstr "Adresă IP / prefix de rețea"
+
+msgid "Ağ geçidi (boş bırakılabilir)"
+msgstr "Gateway (poate rămâne gol)"
+
+msgid "DNS sunucuları (boşlukla ayırın, en çok 3)"
+msgstr "Servere DNS (separate prin spații, cel mult 3)"
+
+msgid "Otomatik (DHCP)"
+msgstr "Automat (DHCP)"
+
+msgid "Statik IP"
+msgstr "IP static"
+
+msgid "Bu bağlantı sunucuyla iletişimde kullanılıyor: adres değişince makine kısa süre çevrimdışı görünür. "
+msgstr "Această conexiune este folosită pentru comunicarea cu serverul: la schimbarea adresei mașina apare scurt timp offline. "
+
+msgid "Yeni ayarla 60 saniye içinde sunucuya ulaşamazsa makine eski ayara kendiliğinden döner."
+msgstr "Dacă nu ajunge la server în 60 de secunde cu noua setare, mașina revine singură la cea veche."
+
+msgid "Bağlantı kısa süre kopup yeniden kurulur. Sunucuya ulaşılamazsa eski ayara dönülür."
+msgstr "Conexiunea se întrerupe scurt timp și se restabilește. Dacă serverul este inaccesibil, se revine la setarea veche."
+
+msgid "Bağlantı şu an etkin değil: ayar kaydedilir, bir sonraki bağlanmada geçerli olur."
+msgstr "Conexiunea nu este activă acum: setarea se salvează și se aplică la următoarea conectare."
+
+msgid "Uygula"
+msgstr "Aplică"
+
+msgid "statik {}"
+msgstr "static {}"
+
+msgid "{} — \"{}\" bağlantısı {} olarak ayarlansın mı?\n\nMakine kısa süre çevrimdışı görünecek; sunucuya ulaşamazsa 60 sn içinde eski ayara döner."
+msgstr "{} — setați conexiunea \"{}\" ca {}?\n\nMașina va apărea scurt timp offline; dacă nu ajunge la server, revine la setarea veche în 60 s."
+
+msgid "Gönderildi: {}. Makine birkaç saniye içinde uygular; {} sn içinde sunucuya ulaşamazsa eski ayara döner. Sonucu görmek için yaklaşık bir dakika sonra \"Yenile\"ye basın."
+msgstr "Trimis: {}. Mașina aplică în câteva secunde; dacă nu ajunge la server în {} s, revine la setarea veche. Pentru rezultat apăsați \"Reîmprospătează\" peste aproximativ un minut."
+
+msgid "Kaydedildi: {} (bağlantı etkin olunca geçerli)."
+msgstr "Salvat: {} (valabil când conexiunea devine activă)."
+
+msgid "Kullanıcılar"
+msgstr "Utilizatori"
+
+msgid "Bu bilgisayarda yeni oturum hesabı aç (Bacak Onay ile)"
+msgstr "Creează un cont nou pe acest calculator (cu Bacak Onay)"
+
+msgid "Makine çevrimdışı ya da yerel politikası hesap açmayı kapatıyor"
+msgstr "Mașina este offline sau politica ei locală interzice crearea de conturi"
+
+msgid "+ Kullanıcı ekle"
+msgstr "+ Adaugă utilizator"
+
+msgid "iptal"
+msgstr "anulează"
+
+msgid "Çevrimiçi"
+msgstr "Online"
+
+msgid "Son görülme: {}"
+msgstr "Văzut ultima dată: {}"
+
+msgid "Oturum: {}"
+msgstr "Sesiune: {}"
+
+msgid "Giriş ekranı"
+msgstr "Ecran de autentificare"
+
+msgid "Süreci sonlandır"
+msgstr "Oprește procesul"
+
+msgid "Cihazı engelle"
+msgstr "Blochează dispozitivul"
+
+msgid "Karantinaya al"
+msgstr "Pune în carantină"
+
+msgid "Cihaza izin ver"
+msgstr "Permite dispozitivul"
+
+msgid "İzin listesine ekle"
+msgstr "Adaugă la lista permisă"
+
+msgid "Kargu: bağımsız (olaylar makinede kalır)"
+msgstr "Kargu: independent (evenimentele rămân pe mașină)"
+
+msgid "{} önemli olay (24 sa)"
+msgstr "{} evenimente importante (24 h)"
+
+msgid "son 24 saatte önemli olay yok"
+msgstr "niciun eveniment important în ultimele 24 de ore"
+
+msgid "Tüm makineler"
+msgstr "Toate mașinile"
+
+msgid "{}: {} — {}\nEylem makinede hemen uygulanır ve denetim kaydına yazılır."
+msgstr "{}: {} — {}\nAcțiunea se aplică imediat pe mașină și se scrie în jurnalul de audit."
+
+msgid "Uygulanıyor…"
+msgstr "Se aplică…"
+
+msgid "Makinenin Kargu'su"
+msgstr "Kargu al mașinii"
+
+msgid "skor {}"
+msgstr "scor {}"
+
+msgid "YZ ({})"
+msgstr "IA ({})"
+
+msgid "kural motoru"
+msgstr "motor de reguli"
+
+msgid "Önerilen adımlar"
+msgstr "Pași recomandați"
+
+msgid "Makine çevrimdışı."
+msgstr "Mașina este offline."
+
+msgid "Bu makinenin yerel Kargu ayarı (uzak_eylem = {}) bu eylemleri sunucuya açmıyor."
+msgstr "Setarea locală Kargu a acestei mașini (uzak_eylem = {}) nu deschide aceste acțiuni serverului."
+
+msgid "Ayrıntı"
+msgstr "Detalii"
+
+msgid "Olaylar"
+msgstr "Evenimente"
+
+msgid "Durum"
+msgstr "Stare"
+
+msgid "Portlar"
+msgstr "Porturi"
+
+msgid "Cihazlar"
+msgstr "Dispozitive"
+
+msgid "Karantina"
+msgstr "Carantină"
+
+msgid "Kayıtlı olay yok."
+msgstr "Niciun eveniment înregistrat."
+
+msgid "yalnız izleme"
+msgstr "doar supraveghere"
+
+msgid "koruyucu eylemler"
+msgstr "acțiuni de protecție"
+
+msgid "tüm eylemler"
+msgstr "toate acțiunile"
+
+msgid "Ekran"
+msgstr "Ecran"
+
+msgid "Kargu {} · istemci kipi · sunucuya izin verilen: {}"
+msgstr "Kargu {} · mod client · permis serverului: {}"
+
+msgid "Kayıt yok."
+msgstr "Nicio înregistrare."
+
+msgid "Kargu {} · {} saattir çalışıyor"
+msgstr "Kargu {} · rulează de {} ore"
+
+msgid "Son 24 saat: {} kritik · {} yüksek · {} orta"
+msgstr "Ultimele 24 de ore: {} critice · {} ridicate · {} medii"
+
+msgid "Politika: USB {} · çalıştırma {}"
+msgstr "Politică: USB {} · rulare {}"
+
+msgid "Sertlik: {}/{} ayar uygun · YZ: {}"
+msgstr "Întărire: {}/{} setări corecte · IA: {}"
+
+msgid "kapalı"
+msgstr "oprită"
+
+msgid "Proto"
+msgstr "Proto"
+
+msgid "Yerel"
+msgstr "Local"
+
+msgid "Uzak"
+msgstr "La distanță"
+
+msgid "Süreç"
+msgstr "Proces"
+
+msgid "Sonlandır"
+msgstr "Termină"
+
+msgid "Cihaz"
+msgstr "Dispozitiv"
+
+msgid "Veri yolu"
+msgstr "Magistrală"
+
+msgid "Engelle"
+msgstr "Blochează"
+
+msgid "İzin ver"
+msgstr "Permite"
+
+msgid "Zaman"
+msgstr "Ora"
+
+msgid "Şimdi ekran al"
+msgstr "Capturează acum"
+
+msgid "{} filodan çıkarılsın mı? Ajanın sertifikası iptal edilir; yeniden eklemek için yeni katılım kodu gerekir."
+msgstr "Scoateți {} din flotă? Certificatul agentului se revocă; pentru a-l adăuga din nou va fi nevoie de un cod de înscriere nou."
+
+msgid "Filodan çıkar"
+msgstr "Scoate din flotă"
+
+msgid "{} — Ekran"
+msgstr "{} — Ecran"
+
+msgid "{} · ajan {} · kayıt {}"
+msgstr "{} · agent {} · înregistrat {}"
+
+msgid "geçmiş"
+msgstr "istoric"
+
+msgid "yükleniyor…"
+msgstr "se încarcă…"
+
+msgid "statik"
+msgstr "static"
+
+msgid "makine çevrimdışı"
+msgstr "calculator deconectat"
+
+msgid "ajan bildirmiyor (uzakyonetim-ajan 0.1.0-15 ve sonrası)"
+msgstr "agentul nu raportează (uzakyonetim-ajan 0.1.0-15 și mai nou)"
+
+msgid "Kullanıcılar yükleniyor…"
+msgstr "Se încarcă utilizatorii…"
+
+msgid "{} — Kullanıcılar"
+msgstr "{} — Utilizatori"
+
+msgid "hesap açma"
+msgstr "creare de conturi"
+
+msgid "hesap silme"
+msgstr "ștergere de conturi"
+
+msgid "ekran izleme"
+msgstr "supravegherea ecranului"
+
+msgid "bilgisayar adı"
+msgstr "numele calculatorului"
+
+msgid "ağ ayarı"
+msgstr "setarea rețelei"
+
+msgid "Bu makinenin yerel politikası kapalı tutuyor: {}"
+msgstr "Politica locală a acestui calculator blochează: {}"
+
+msgid "yalnız parola"
+msgstr "doar parolă"
+
+msgid " yönetici"
+msgstr " administrator"
+
+msgid "Bacak Onay kaldır"
+msgstr "Elimină Bacak Onay"
+
+msgid "Bacak Onay kur"
+msgstr "Configurează Bacak Onay"
+
+msgid "Normal kullanıcı yok."
+msgstr "Nu există utilizatori obișnuiți."
+
+msgid "{} için Bacak Onay kaldırılsın mı? Giriş yalnız parolayla yapılır."
+msgstr "Eliminați Bacak Onay pentru {}? Intrarea se va face doar cu parola."
+
+msgid "{} hesabı {} makinesinden silinsin mi?\nEv dizini ve içindeki tüm dosyalar da silinir; geri alınamaz."
+msgstr "Ștergeți contul {} de pe calculatorul {}?\nSe șterg și dosarul personal și toate fișierele din el; nu se poate anula."
+
+msgid "Yeni hesap"
+msgstr "Cont nou"
+
+msgid "Ad Soyad"
+msgstr "Nume și prenume"
+
+msgid "İlk parola (en az 8 karakter)"
+msgstr "Prima parolă (cel puțin 8 caractere)"
+
+msgid " Bacak Onay iki adımlı girişi kur"
+msgstr " Configurează intrarea în doi pași Bacak Onay"
+
+msgid " İlk girişte kendi parolasını belirlesin"
+msgstr " Să-și aleagă propria parolă la prima intrare"
+
+msgid "Önerilir: verdiğiniz ilk parola yalnız ilk giriş için geçerli olur, sonrasını siz de bilmezsiniz."
+msgstr "Recomandat: prima parolă dată de dvs. e valabilă doar la prima intrare; pe următoarea nu o știți nici dvs."
+
+msgid "Hesabı aç"
+msgstr "Creează contul"
+
+msgid "Telefondaki 6 haneli kod"
+msgstr "Codul de 6 cifre de pe telefon"
+
+msgid "✓ {}@{} için iki adımlı giriş etkin. Turan giriş ekranı paroladan sonra kodu soracak."
+msgstr "✓ Intrarea în doi pași este activă pentru {}@{}. Ecranul de intrare Turan va cere codul după parolă."
+
+msgid "Kullanıcılara dön"
+msgstr "Înapoi la utilizatori"
+
+msgid "Onayla ve etkinleştir"
+msgstr "Confirmă și activează"
+
+msgid "{}@{} — Bacak Onay kaydı"
+msgstr "{}@{} — înregistrare Bacak Onay"
+
+msgid "Kullanıcı telefonunda Bacak Onay → QR tara ile bu kodu okutsun, ardından uygulamada görünen kodu aşağıya girin."
+msgstr "Utilizatorul scanează acest cod pe telefon cu Bacak Onay → Scanează QR; apoi introduceți mai jos codul afișat în aplicație."
+
+msgid "Bacak Onay QR kodu"
+msgstr "Codul QR Bacak Onay"
+
+msgid "Kamera yoksa elle giriş anahtarı:"
+msgstr "Cheia pentru introducere manuală, dacă nu există cameră:"
+
+msgid "Bu QR bir kez gösterilir ve sunucuda saklanmaz. 10 dakika içinde onaylanmazsa geçersiz olur."
+msgstr "Acest QR se afișează o singură dată și nu se păstrează pe server. Fără confirmare în 10 minute, expiră."
+
+msgid "Doğrulama kodu"
+msgstr "Cod de verificare"
+
+msgid "giriş yaptı"
+msgstr "a intrat"
+
+msgid "yanlış PIN"
+msgstr "PIN greșit"
+
+msgid "kilitliyken denedi"
+msgstr "încercare în timpul blocării"
+
+msgid "hesap: {}"
+msgstr "cont: {}"
+
+msgid "hiç kullanılmadı"
+msgstr "nefolosit niciodată"
+
+msgid "Değiştir"
+msgstr "Modifică"
+
+msgid "desteklemiyor (eski ajan ya da yerel politika kapalı)"
+msgstr "neacceptat (agent vechi sau oprit de politica locală)"
+
+msgid "henüz eşitlenmedi"
+msgstr "încă nesincronizat"
+
+msgid "bağlanınca eşitlenecek"
+msgstr "se va sincroniza la conectare"
+
+msgid "{} PIN geçerli · {}"
+msgstr "{} PIN-uri valabile · {}"
+
+msgid "Son giriş"
+msgstr "Ultima intrare"
+
+msgid "Değişiklik"
+msgstr "Modificare"
+
+msgid "Henüz giriş PIN'i yok."
+msgstr "Încă nu există PIN de intrare."
+
+msgid "Makinelerde durum"
+msgstr "Starea pe calculatoare"
+
+msgid "✓ Çevrimiçi makineler eşitlendi."
+msgstr "✓ Calculatoarele conectate sunt sincronizate."
+
+msgid "Şimdi eşitle"
+msgstr "Sincronizează acum"
+
+msgid "Son PIN girişleri (filo)"
+msgstr "Ultimele intrări cu PIN (flotă)"
+
+msgid "kişisel PIN"
+msgstr "PIN personal"
+
+msgid "Henüz PIN ile giriş yok."
+msgstr "Încă nicio intrare cu PIN."
+
+msgid "{} — değiştir"
+msgstr "{} — modificare"
+
+msgid "Yeni giriş PIN'i"
+msgstr "PIN nou de intrare"
+
+msgid "Öğretmenin adı"
+msgstr "Numele profesorului"
+
+msgid "Açılacak hesap (her makinede bu adla)"
+msgstr "Contul care se deschide (cu acest nume pe fiecare calculator)"
+
+msgid "Yeni PIN (boş: değişmez)"
+msgstr "PIN nou (gol: neschimbat)"
+
+msgid "PIN filodaki bütün makinelerde geçerlidir: o hesabın bulunduğu her makinenin Turan giriş ekranında Öğretmen → PIN ile Giriş. "
+msgstr "PIN-ul e valabil pe toate calculatoarele din flotă: pe ecranul de intrare Turan al fiecărui calculator care are acel cont, Profesor → Intrare cu PIN. "
+
+msgid "Hesabın olmadığı ya da yönetici (sudo) olduğu makinede uygulanmaz. Aynı hesapta iki öğretmen aynı PIN'i kullanamaz. "
+msgstr "Nu se aplică unde contul lipsește sau este administrator (sudo). Doi profesori nu pot folosi același PIN în același cont. "
+
+msgid "PIN yalnız özet olarak saklanır."
+msgstr "PIN-ul se păstrează doar ca amprentă."
+
+msgid "Kaydet"
+msgstr "Salvează"
+
+msgid "PIN'i tanımla"
+msgstr "Definește PIN-ul"
+
+msgid "PIN'ler aynı değil"
+msgstr "PIN-urile nu coincid"
+
+msgid "✓ {} için PIN güncellendi; çevrimiçi makinelere gönderiliyor."
+msgstr "✓ PIN-ul pentru {} a fost actualizat; se trimite la calculatoarele conectate."
+
+msgid "✓ {} için PIN tanımlandı; çevrimiçi makinelere gönderiliyor."
+msgstr "✓ PIN-ul pentru {} a fost definit; se trimite la calculatoarele conectate."
+
+msgid "{} öğretmeninin giriş PIN'i bütün filodan silinsin mi?"
+msgstr "Ștergeți din toată flota PIN-ul de intrare al profesorului {}?"
+
+msgid "✓ {} için PIN silindi; makinelerden kaldırılıyor."
+msgstr "✓ PIN-ul pentru {} a fost șters; se elimină de pe calculatoare."
+
+msgid "Elle kopyalayın"
+msgstr "Copiați manual"
+
+msgid "Komutu kopyala"
+msgstr "Copiază comanda"
+
+msgid "Makine ekle"
+msgstr "Adaugă calculator"
+
+msgid "Eklenecek BacakOS makinesinde (uzakyonetim-ajan kurulu) şu komutu çalıştırın:"
+msgstr "Pe calculatorul BacakOS de adăugat (cu uzakyonetim-ajan instalat) rulați această comandă:"
+
+msgid "Kod tek kullanımlıktır ve {} dakika geçerlidir. Sunucunun CA parmak izini içerir; makine yalnızca bu sunucuya bağlanır."
+msgstr "Codul e de unică folosință și valabil {} minute. Conține amprenta CA a serverului; calculatorul se conectează doar la acest server."
+
+msgid "Ardından makinede: sudo systemctl enable --now uzakyonetim-ajan"
+msgstr "Apoi, pe calculator: sudo systemctl enable --now uzakyonetim-ajan"
+
+msgid "Kaydedildi; bağlı makinelere hemen iletildi."
+msgstr "Salvat; transmis imediat calculatoarelor conectate."
+
+msgid "{} panel yöneticiliğinden çıkarılsın mı? Panelde açık oturumu hemen kapanır; bilgisayarlardaki hesaplara dokunulmaz."
+msgstr "Eliminați {} dintre administratorii panoului? Sesiunea deschisă în panou se închide imediat; conturile de pe calculatoare nu sunt afectate."
+
+msgid "{}, telefonunda Bacak Onay → QR tara ile bu kodu okutsun, ardından uygulamadaki kodu girin."
+msgstr "{} scanează acest cod pe telefon cu Bacak Onay → Scanează QR; apoi introduceți codul din aplicație."
+
+msgid "10 dakika içinde onaylanmazsa geçersiz olur."
+msgstr "Fără confirmare în 10 minute, expiră."
+
+msgid "{} — yeni panel yöneticisi"
+msgstr "{} — administrator nou al panoului"
+
+msgid "✓ {} artık panele giriş yapabilir."
+msgstr "✓ {} poate intra acum în panou."
+
+msgid "Henüz yönetici yok. Paket kurulumunun yazdığı kurulum bağlantısıyla açın."
+msgstr "Încă nu există administrator. Deschideți pagina cu linkul de configurare afișat la instalarea pachetului."
+
+msgid "Bağlantıyı sunucuda görmek için:"
+msgstr "Pentru a vedea linkul pe server:"
+
+msgid "ve adresin sonuna #kurulum=<jeton> ekleyin."
+msgstr "și adăugați #kurulum=<jeton> la sfârșitul adresei."
+
+msgid "Parola (en az 12 karakter)"
+msgstr "Parolă (cel puțin 12 caractere)"
+
+msgid "Uzak Yönetim"
+msgstr "Administrare la distanță"
+
+msgid "BacakOS filo yönetimi"
+msgstr "Administrarea flotei BacakOS"
+
+msgid "Bacak Onay kodu"
+msgstr "Cod Bacak Onay"
+
+msgid "Giriş"
+msgstr "Intrare"
+
+msgid "Parolamı unuttum"
+msgstr "Am uitat parola"
+
+msgid "Telefonunuzdaki Bacak Onay koduyla kimliğinizi doğrulayın ve yeni bir parola belirleyin. Panele yeni parola kaydedildikten sonra girilir; eski parolayla açılmış oturumlar kapanır."
+msgstr "Confirmați-vă identitatea cu codul Bacak Onay de pe telefon și alegeți o parolă nouă. Intrați în panou după salvarea ei; sesiunile deschise cu parola veche se închid."
+
+msgid "Yeni parola (en az 12 karakter)"
+msgstr "Parolă nouă (cel puțin 12 caractere)"
+
+msgid "Yeni parola (tekrar)"
+msgstr "Parolă nouă (repetați)"
+
+msgid "Parolayı değiştir ve gir"
+msgstr "Schimbă parola și intră"
+
+msgid "Girişe dön"
+msgstr "Înapoi la intrare"
+
+msgid "İlk kurulum — panel yöneticisini oluşturun"
+msgstr "Prima configurare — creați administratorul panoului"
+
+msgid "Makineler"
+msgstr "Calculatoare"
+
+msgid "Giriş PIN'leri"
+msgstr "PIN-uri de intrare"
+
+msgid "Denetim kaydı"
+msgstr "Jurnal de audit"
+
+msgid "+ Makine ekle"
+msgstr "+ Adaugă calculator"
+
+msgid "Çıkış"
+msgstr "Ieșire"
+
+msgid "Henüz makine yok. \"+ Makine ekle\" ile bir katılım kodu oluşturun."
+msgstr "Încă nu există calculatoare. Creați un cod de înscriere cu \"+ Adaugă calculator\"."
+
+msgid "Öğretmenlerin Turan giriş ekranında (Öğretmen → PIN ile Giriş) kullandığı PIN'ler. Burada tanımlanan PIN filodaki bütün makinelerde geçerlidir; her giriş hangi öğretmenin PIN'iyle ve hangi makinede yapıldığıyla birlikte kaydedilir (90 gün)."
+msgstr "PIN-urile folosite de profesori pe ecranul de intrare Turan (Profesor → Intrare cu PIN). Un PIN definit aici e valabil pe toate calculatoarele din flotă; fiecare intrare se înregistrează cu profesorul și calculatorul (90 de zile)."
+
+msgid "Makine"
+msgstr "Calculator"
+
+msgid "En az önem"
+msgstr "Gravitate minimă"
+
+msgid "Hepsi"
+msgstr "Toate"
+
+msgid "Düşük"
+msgstr "Scăzută"
+
+msgid "Yüksek"
+msgstr "Ridicată"
+
+msgid "Kritik"
+msgstr "Critică"
+
+msgid "Kargu koruma kalkanının olayları. Yalnız yerel yöneticinin Kargu panelinde \"Olayları Uzak Yönetim sunucusuna gönder\"i açtığı makinelerden gelir; bağımsız çalışan makinelerin olayları makineden çıkmaz. 30 gün saklanır."
+msgstr "Evenimentele scutului Kargu. Vin doar de la calculatoarele unde administratorul local a activat \"Trimite evenimentele la serverul Administrare la distanță\" în panoul Kargu; cele ale calculatoarelor independente nu părăsesc calculatorul. Se păstrează 30 de zile."
+
+msgid "Bu süzgeçle olay yok."
+msgstr "Niciun eveniment pentru acest filtru."
+
+msgid "Önem"
+msgstr "Gravitate"
+
+msgid "Olay"
+msgstr "Eveniment"
+
+msgid "Özne"
+msgstr "Subiect"
+
+msgid "Yönetici"
+msgstr "Administrator"
+
+msgid "İşlem"
+msgstr "Acțiune"
+
+msgid "Sonuç"
+msgstr "Rezultat"
+
+msgid "Ekran izleme"
+msgstr "Supravegherea ecranului"
+
+msgid "Ekran görüntüsü aralığı"
+msgstr "Intervalul capturilor"
+
+msgid "Kapalı"
+msgstr "Oprit"
+
+msgid "30 saniye"
+msgstr "30 de secunde"
+
+msgid "1 dakika"
+msgstr "1 minut"
+
+msgid "5 dakika"
+msgstr "5 minute"
+
+msgid "15 dakika"
+msgstr "15 minute"
+
+msgid "1 saat"
+msgstr "1 oră"
+
+msgid "İzleme açıkken makinelerin ekranında \"İzleniyor\" göstergesi görünür."
+msgstr "Cu supravegherea pornită, pe ecranul calculatoarelor apare indicatorul \"Supravegheat\"."
+
+msgid "Panel yöneticileri"
+msgstr "Administratorii panoului"
+
+msgid "Bu panele giriş yapabilen kişiler. Her biri kendi parolası ve Bacak Onay koduyla girer."
+msgstr "Persoanele care pot intra în acest panou. Fiecare intră cu parola proprie și codul Bacak Onay."
+
+msgid "Buradan eklenen kişi bilgisayarlarda hesap açmaz. Bir bilgisayara oturum açacak kullanıcı eklemek için Makineler'de o bilgisayarın kartındaki \"+ Kullanıcı ekle\" düğmesini kullanın."
+msgstr "Persoana adăugată aici nu primește cont pe calculatoare. Pentru a adăuga un utilizator care să se autentifice pe un calculator, folosiți butonul \"+ Adaugă utilizator\" de pe cardul acelui calculator, în Calculatoare."
+
+msgid "Yeni panel yöneticisi"
+msgstr "Administrator nou al panoului"
+
+msgid "nmcli çalıştırılamadı: {}"
+msgstr "nmcli nu a putut fi rulat: {}"
+
+msgid "bağlantı etkinleşmedi"
+msgstr "conexiunea nu s-a activat"
+
+msgid "statik {}, ağ geçidi {}"
+msgstr "static {}, gateway {}"
+
+msgid "bağlantı kimliği geçersiz"
+msgstr "identificator de conexiune nevalid"
+
+msgid "bağlantı bulunamadı (yalnız Ethernet ve Wi-Fi)"
+msgstr "conexiunea nu a fost găsită (doar Ethernet și Wi-Fi)"
+
+msgid "başka bir ağ değişikliği sürüyor; biraz sonra yeniden deneyin"
+msgstr "altă modificare a rețelei este în curs; încercați mai târziu"
+
+msgid "{} (bağlantı etkin değil; bir sonraki bağlanmada geçerli)"
+msgstr "{} (conexiune inactivă; valabil la următoarea conectare)"
+
+msgid "yeni ayarla {} sn içinde sunucuya ulaşılamadı"
+msgstr "cu noua setare serverul nu a fost accesibil în {} s"
+
+msgid "{}: {}; eski ayara dönüldü"
+msgstr "{}: {}; s-a revenit la setarea veche"
+
+msgid "{}: {}; eski ayar da kurulamadı: {}"
+msgstr "{}: {}; nici setarea veche nu a putut fi restabilită: {}"
+
+msgid "katılım kodu 'uzy1.' ile başlamalı"
+msgstr "codul de înscriere trebuie să înceapă cu 'uzy1.'"
+
+msgid "katılım kodu bozuk"
+msgstr "cod de înscriere deteriorat"
+
+msgid "katılım kodundaki parmak izi geçersiz"
+msgstr "amprentă nevalidă în codul de înscriere"
+
+msgid "kargud'a bağlanılamadı: {}"
+msgstr "conectarea la kargud a eșuat: {}"
+
+msgid "kargud yanıtı: {}"
+msgstr "răspunsul kargud: {}"
+
+msgid "kargud yanıt vermedi"
+msgstr "kargud nu a răspuns"
+
+msgid "kargud hata döndürdü"
+msgstr "kargud a returnat o eroare"
+
+msgid "bu makinede Kargu çalışmıyor"
+msgstr "Kargu nu rulează pe acest calculator"
+
+msgid "bu makinede Kargu bağımsız çalışıyor (calisma_kipi = bagimsiz)"
+msgstr "Kargu rulează independent pe acest calculator (calisma_kipi = bagimsiz)"
+
+msgid "geçersiz hedef"
+msgstr "țintă nevalidă"
+
+msgid "kargud bağlantıyı kapattı"
+msgstr "kargud a închis conexiunea"
+
+msgid "kargud akışı kapandı"
+msgstr "fluxul kargud s-a închis"
+
+msgid "katılım kodu gerekli"
+msgstr "este necesar un cod de înscriere"
+
+msgid "bu makine zaten kayıtlı; yeniden kaydetmek için --zorla ekleyin"
+msgstr "acest calculator este deja înregistrat; pentru reînregistrare adăugați --zorla"
+
+msgid "sunucu yanıt vermedi"
+msgstr "serverul nu a răspuns"
+
+msgid "sunucu kaydı reddetti: {}"
+msgstr "serverul a refuzat înregistrarea: {}"
+
+msgid "beklenmeyen yanıt"
+msgstr "răspuns neașteptat"
+
+msgid "sunucunun gönderdiği CA sabitlenen parmak iziyle eşleşmiyor"
+msgstr "CA trimis de server nu corespunde amprentei fixate"
+
+msgid "kayıtlı değil — önce `kaydol`"
+msgstr "neînregistrat — mai întâi `kaydol`"
+
+msgid "bu makinenin yerel politikası {} işlemine izin vermiyor"
+msgstr "politica locală a acestui calculator nu permite acțiunea {}"
+
+msgid "giriş PIN'i"
+msgstr "PIN de intrare"
+
+msgid "bilgisayar adı değiştirme"
+msgstr "schimbarea numelui calculatorului"
+
+msgid "video"
+msgstr "video"
+
+msgid "{} bu makinede yönetici; Bacak Onay kaydını panelden değil, kendi masaüstünden (Kontrol Merkezi → Bacak Onay) yönetir"
+msgstr "{} este administrator pe acest calculator; își gestionează înregistrarea Bacak Onay de pe propriul desktop (Centrul de control → Bacak Onay), nu din panou"
+
+msgid "{} bu makinede normal bir kullanıcı değil"
+msgstr "{} nu este utilizator obișnuit pe acest calculator"
+
+msgid "parola en az 8 karakter olmalı"
+msgstr "parola trebuie să aibă cel puțin 8 caractere"
+
+msgid "parola kontrol karakteri (satır sonu vb.) içeremez"
+msgstr "parola nu poate conține caractere de control (rând nou etc.)"
+
+msgid "bu makinenin giriş ekranı ilk girişte parola değiştirmeyi desteklemiyor (bacak-display-manager {} gerekli); makineyi güncelleyin ya da \"ilk girişte parolasını değiştirsin\" seçeneğini kaldırın"
+msgstr "ecranul de intrare al acestui calculator nu acceptă schimbarea parolei la prima intrare (este necesar bacak-display-manager {}); actualizați calculatorul sau debifați opțiunea \"schimbă parola la prima intrare\""
+
+msgid "{} bu makinede yönetici; panelden silinemez"
+msgstr "{} este administrator pe acest calculator; nu poate fi șters din panou"
+
+msgid "geçersiz bilgisayar adı"
+msgstr "nume de calculator nevalid"
+
+msgid "bekleyen kayıt yok — QR'ı yeniden oluşturun"
+msgstr "nicio înregistrare în așteptare — generați din nou codul QR"
+
+msgid "kayıt süresi doldu — QR'ı yeniden oluşturun"
+msgstr "înregistrarea a expirat — generați din nou codul QR"
+
+msgid "kod tutmadı — telefonun saatini kontrol edip yeni kodu deneyin"
+msgstr "codul nu se potrivește — verificați ora telefonului și încercați codul nou"
+
+msgid "PIN deposu yazılamadı: {}"
+msgstr "depozitul de PIN-uri nu a putut fi scris: {}"
+
+msgid "en çok {} giriş PIN'i"
+msgstr "cel mult {} PIN-uri de intrare"
+
+msgid "geçersiz kimlik"
+msgstr "identificator nevalid"
+
+msgid "geçersiz öğretmen adı"
+msgstr "nume de profesor nevalid"
+
+msgid "geçersiz PIN özeti"
+msgstr "amprentă PIN nevalidă"
+
+msgid "bu makinede {} hesabı yok"
+msgstr "pe acest calculator nu există contul {}"
+
+msgid "{} bu makinede yönetici; yönetici hesaplarında PIN ile giriş yok"
+msgstr "{} este administrator pe acest calculator; conturile de administrator nu au intrare cu PIN"
+
+msgid "Wayland soketi bulunamadı"
+msgstr "soclul Wayland nu a fost găsit"
+
+msgid "grim çalıştırılamadı: {}"
+msgstr "grim nu a putut fi rulat: {}"
+
+msgid "PPM başlığı eksik"
+msgstr "lipsește antetul PPM"
+
+msgid "PPM değil (P6 bekleniyordu)"
+msgstr "nu este PPM (se aștepta P6)"
+
+msgid "PPM başlığı bozuk"
+msgstr "antet PPM deteriorat"
+
+msgid "PPM kısa: {} / {} bayt"
+msgstr "PPM incomplet: {} / {} octeți"
+
+msgid "sunucunun CA parmak izi katılım koduyla eşleşmiyor"
+msgstr "amprenta CA a serverului nu corespunde codului de înscriere"
+
+msgid "geçersiz sunucu adı: {}"
+msgstr "nume de server nevalid: {}"
+
+msgid "özel anahtar okunamadı"
+msgstr "cheia privată nu a putut fi citită"
+
+msgid "{}: bağlantı zaman aşımı"
+msgstr "{}: conexiunea a expirat"
+
+msgid "IP adresi 192.168.1.50/24 biçiminde olmalı (ağ öneki 8–32)"
+msgstr "adresa IP trebuie să aibă forma 192.168.1.50/24 (prefix de rețea 8–32)"
+
+msgid "IP adresi ağın kendi adresi ya da yayın adresi olamaz"
+msgstr "adresa IP nu poate fi adresa rețelei sau cea de difuzare"
+
+msgid "ağ geçidi geçersiz"
+msgstr "gateway nevalid"
+
+msgid "ağ geçidi IP adresiyle aynı ağda olmalı"
+msgstr "gatewayul trebuie să fie în aceeași rețea cu adresa IP"
+
+msgid "ağ geçidi bilgisayarın kendi adresi olamaz"
+msgstr "gatewayul nu poate fi chiar adresa calculatorului"
+
+msgid "en çok 3 DNS sunucusu"
+msgstr "cel mult 3 servere DNS"
+
+msgid "DNS sunucusu geçersiz: {}"
+msgstr "server DNS nevalid: {}"
+
+msgid "çerçeve çok büyük"
+msgstr "cadru prea mare"
+
+msgid "çerçeve sınırı aşıldı"
+msgstr "limita cadrului a fost depășită"
+
+msgid "yönetici adı küçük harf/rakam/-/_ olmalı, harfle başlamalı (en fazla 32)"
+msgstr "numele administratorului: litere mici/cifre/-/_, începe cu o literă (cel mult 32)"
+
+msgid "parola en az 12 karakter olmalı"
+msgstr "parola trebuie să aibă cel puțin 12 caractere"
+
+msgid "kod 6 haneli olmalı"
+msgstr "codul trebuie să aibă 6 cifre"
+
+msgid "kod tutmadı ya da QR'ın süresi doldu"
+msgstr "codul nu se potrivește sau QR-ul a expirat"
+
+msgid "Çok fazla hatalı deneme. 15 dakika sonra tekrar deneyin."
+msgstr "Prea multe încercări greșite. Încercați din nou peste 15 minute."
+
+msgid "kurulum zaten tamamlanmış; giriş yapın"
+msgstr "configurarea este deja încheiată; intrați"
+
+msgid "Kurulum bağlantısı geçersiz. Paket kurulumunun yazdığı bağlantıyı kullanın (sudo cat /var/lib/uzakyonetim-sunucu/kurulum-jetonu)."
+msgstr "Link de configurare nevalid. Folosiți linkul afișat la instalarea pachetului (sudo cat /var/lib/uzakyonetim-sunucu/kurulum-jetonu)."
+
+msgid "{} zaten yönetici"
+msgstr "{} este deja administrator"
+
+msgid "kendi hesabınızı silemezsiniz"
+msgstr "nu vă puteți șterge propriul cont"
+
+msgid "son yönetici silinemez"
+msgstr "ultimul administrator nu poate fi șters"
+
+msgid "yönetici bulunamadı"
+msgstr "administratorul nu a fost găsit"
+
+msgid "geçersiz makine kimliği"
+msgstr "identificator de calculator nevalid"
+
+msgid "kullanıcı adı küçük harf/rakam/-/_ olmalı, harfle başlamalı (en fazla 32)"
+msgstr "numele de utilizator: litere mici/cifre/-/_, începe cu o literă (cel mult 32)"
+
+msgid "görüntü yok"
+msgstr "nicio imagine"
+
+msgid "bilgisayar adı 1–63 karakter olmalı: İngilizce harf, rakam ve '-'; '-' ile başlayıp bitemez, Türkçe harf, boşluk ve nokta olmaz"
+msgstr "numele calculatorului trebuie să aibă 1–63 de caractere: litere englezești, cifre și '-'; nu poate începe sau se termina cu '-', fără litere turcești, spații sau puncte"
+
+msgid "makine bulunamadı"
+msgstr "calculatorul nu a fost găsit"
+
+msgid "bu makine ad değiştirmeyi desteklemiyor (eski ajan ya da yerel politika kapalı)"
+msgstr "acest calculator nu acceptă schimbarea numelui (agent vechi sau oprit de politica locală)"
+
+msgid "bu makine ağ ayarını desteklemiyor (eski ajan ya da yerel politika kapalı)"
+msgstr "acest calculator nu acceptă setarea rețelei (agent vechi sau oprit de politica locală)"
+
+msgid "{}: statik {}, ağ geçidi {}, DNS {}"
+msgstr "{}: static {}, gateway {}, DNS {}"
+
+msgid "bu makinede Kargu yok ya da ajan Kargu desteği olmayan eski bir sürüm"
+msgstr "pe acest calculator nu există Kargu sau agentul este o versiune veche fără suport Kargu"
+
+msgid "bu makinede Kargu bağımsız çalışıyor; yerel yönetici 'Olayları sunucuya gönder'i açmalı"
+msgstr "Kargu rulează independent pe acest calculator; administratorul local trebuie să activeze 'Trimite evenimentele la server'"
+
+msgid "geçersiz PIN kimliği"
+msgstr "identificator PIN nevalid"
+
+msgid "öğretmen adı 1–64 karakter olmalı"
+msgstr "numele profesorului trebuie să aibă 1–64 de caractere"
+
+msgid "PIN 6–8 rakam olmalı"
+msgstr "PIN-ul trebuie să aibă 6–8 cifre"
+
+msgid "PIN bulunamadı (silinmiş olabilir)"
+msgstr "PIN-ul nu a fost găsit (poate a fost șters)"
+
+msgid "yeni öğretmen için PIN gerekli"
+msgstr "pentru un profesor nou este necesar un PIN"
+
+msgid "filoda en çok {} giriş PIN'i olabilir"
+msgstr "flota poate avea cel mult {} PIN-uri de intrare"
+
+msgid "{} hesabında \"{}\" adlı bir PIN zaten var"
+msgstr "contul {} are deja un PIN numit \"{}\""
+
+msgid "bu PIN bu hesapta başka bir öğretmende kullanılıyor; başka bir PIN seçin"
+msgstr "acest PIN e folosit de alt profesor în acest cont; alegeți altul"
+
+msgid "bu PIN yeni hesapta başka bir öğretmende kullanılıyor"
+msgstr "acest PIN e folosit de alt profesor în contul nou"
+
+msgid "Uzak Yönetim CA"
+msgstr "CA Administrare la distanță"
+
+msgid "ca.key: {} — önce `kurulum`"
+msgstr "ca.key: {} — mai întâi `kurulum`"
+
+msgid "geçersiz ad: {}"
+msgstr "nume nevalid: {}"
+
+msgid "düşük"
+msgstr "scăzută"
+
+msgid "yüksek"
+msgstr "ridicată"
+
+msgid "kapandı"
+msgstr "închis"
+
+msgid "makine şu an çevrimdışı"
+msgstr "calculatorul este deconectat acum"
+
+msgid "bağlantı koptu"
+msgstr "conexiune întreruptă"
+
+msgid "makine zamanında yanıt vermedi"
+msgstr "calculatorul nu a răspuns la timp"
+
+msgid "ilk çerçeve gelmedi"
+msgstr "primul cadru nu a sosit"
+
+msgid "bağlantı kapandı"
+msgstr "conexiune închisă"
+
+msgid "tanınmayan ya da iptal edilmiş sertifika"
+msgstr "certificat necunoscut sau revocat"
+
+msgid "katılım kodu geçersiz, kullanılmış ya da süresi dolmuş"
+msgstr "cod de înscriere nevalid, folosit sau expirat"
+
+msgid "makine bu arada filodan çıkarıldı"
+msgstr "între timp calculatorul a fost scos din flotă"
+
+msgid "bağlantı sunucu tarafından kesildi"
+msgstr "conexiunea a fost întreruptă de server"
+
+msgid "ajan sessiz kaldı"
+msgstr "agentul a rămas tăcut"
+
+msgid "makine filoda değil"
+msgstr "calculatorul nu este în flotă"
+
+msgid "JPEG değil"
+msgstr "nu este JPEG"
+
+msgid "en az bir --adres gerekli (ajanların sunucuya ulaşacağı ad ya da IP)"
+msgstr "este necesar cel puțin un --adres (numele sau IP-ul prin care agenții ajung la server)"
+
+msgid "yönetici adı gerekli"
+msgstr "este necesar numele administratorului"
+
+msgid "yönetici adı küçük harf/rakam/-/_ olmalı"
+msgstr "numele administratorului: litere mici/cifre/-/_"
+
+msgid "etkileşimli terminal gerekli"
+msgstr "este necesar un terminal interactiv"
+
+msgid "parolalar eşleşmiyor"
+msgstr "parolele nu coincid"
+
+msgid "3 hatalı deneme; yönetici eklenmedi"
+msgstr "3 încercări greșite; administratorul nu a fost adăugat"
+
+msgid "ayar.json: {} — önce `kurulum`"
+msgstr "ayar.json: {} — mai întâi `kurulum`"
+
+msgid "oturum açılmamış"
+msgstr "neautentificat"
+
+msgid "CSRF doğrulaması başarısız"
+msgstr "verificarea CSRF a eșuat"
+
+msgid "Sunucu meşgul, birkaç saniye sonra tekrar deneyin."
+msgstr "Server ocupat, încercați din nou peste câteva secunde."
+
+msgid "Kullanıcı adı, parola ya da Bacak Onay kodu hatalı."
+msgstr "Nume de utilizator, parolă sau cod Bacak Onay greșit."
+
+msgid "yeni parola en az 12 karakter olmalı"
+msgstr "parola nouă trebuie să aibă cel puțin 12 caractere"
+
+msgid "Kullanıcı adı ya da Bacak Onay kodu hatalı."
+msgstr "Nume de utilizator sau cod Bacak Onay greșit."
+
+msgid "aralık 0 (kapalı) ya da 10–3600 sn olmalı"
+msgstr "intervalul trebuie să fie 0 (oprit) sau 10–3600 s"
+
+msgid "geçici bir dizinden (/tmp, /dev/shm, /var/tmp) çalışıyor; kötü amaçlı yazılımın tipik yeri"
+msgstr "rulează dintr-un dosar temporar (/tmp, /dev/shm, /var/tmp); loc tipic pentru programe malițioase"
+
+msgid "çalışan dosya diskten silinmiş; iz gizleme belirtisi"
+msgstr "fișierul care rulează a fost șters de pe disc; semn de ascundere a urmelor"
+
+msgid "İndirilenler dizininden geliyor"
+msgstr "provine din dosarul Descărcări"
+
+msgid "root yetkisiyle çalışıyor"
+msgstr "rulează cu drepturi root"
+
+msgid "tüm ağ arayüzlerinde (0.0.0.0/::) dinliyor; ağdaki herkes ulaşabilir"
+msgstr "ascultă pe toate interfețele de rețea (0.0.0.0/::); accesibil oricui din rețea"
+
+msgid "genel internetteki bir adrese gidiyor"
+msgstr "merge la o adresă din internetul public"
+
+msgid "olağan dışı bir uzak porta bağlanıyor"
+msgstr "se conectează la un port la distanță neobișnuit"
+
+msgid "bu süreç daha önce dış bağlantı kurmamıştı"
+msgstr "acest proces nu mai făcuse conexiuni externe"
+
+msgid "bir kabuğun girdi/çıktısı doğrudan ağ soketine bağlı; ters kabuk belirtisi"
+msgstr "intrarea/ieșirea unui shell este legată direct la un soclu de rețea; semn de shell invers"
+
+msgid "sürecin girdisi ve çıktısı doğrudan ağ soketine bağlı; uzaktan komut kanalı olabilir"
+msgstr "intrarea și ieșirea procesului sunt legate direct la un soclu de rețea; poate fi un canal de comandă la distanță"
+
+msgid "kabuk ya da betik yorumlayıcısı"
+msgstr "shell sau interpretor de scripturi"
+
+msgid "internetten indirilen kod doğrudan kabuğa veriliyor (curl|sh)"
+msgstr "cod descărcat de pe internet dat direct shell-ului (curl|sh)"
+
+msgid "gizlenmiş (base64/hex) yük çözülüp çalıştırılıyor"
+msgstr "o sarcină ascunsă (base64/hex) este decodată și rulată"
+
+msgid "/dev/tcp ile ağ bağlantısı; ters kabuk kalıbı"
+msgstr "conexiune de rețea prin /dev/tcp; tipar de shell invers"
+
+msgid "bilinen ters kabuk kalıbı (nc -e, socat exec, dup2+pty)"
+msgstr "tipar cunoscut de shell invers (nc -e, socat exec, dup2+pty)"
+
+msgid "içerik gizlenmiş/karartılmış"
+msgstr "conținut ascuns/ofuscat"
+
+msgid "yetki yükseltme denemesi (setuid, sudoers, shadow)"
+msgstr "încercare de ridicare a drepturilor (setuid, sudoers, shadow)"
+
+msgid "kalıcılık kurmaya çalışıyor (cron, systemd, autostart, ssh anahtarı)"
+msgstr "încearcă să se instaleze durabil (cron, systemd, autostart, cheie ssh)"
+
+msgid "/etc/ld.so.preload'a dokunuyor; tüm süreçlere kod enjekte edilebilir"
+msgstr "umblă la /etc/ld.so.preload; se poate injecta cod în toate procesele"
+
+msgid "LD_PRELOAD ile kitaplık enjeksiyonu"
+msgstr "injectare de bibliotecă prin LD_PRELOAD"
+
+msgid "günlük/geçmiş silerek iz gizliyor"
+msgstr "ascunde urmele ștergând jurnale/istoric"
+
+msgid "güvenlik denetimlerini kapatmaya çalışıyor"
+msgstr "încearcă să oprească verificările de securitate"
+
+msgid "çekirdek modülü yüklüyor"
+msgstr "încarcă un modul al nucleului"
+
+msgid "kripto para madencisi izleri"
+msgstr "urme de miner de criptomonede"
+
+msgid "kurulum paketi/çalıştırılabilir paket"
+msgstr "pachet de instalare/pachet executabil"
+
+msgid "çalıştırma izni verilmiş"
+msgstr "i s-a dat drept de executare"
+
+msgid "derlenmiş Linux ikilisi"
+msgstr "binar Linux compilat"
+
+msgid "uzantısı belge/resim gibi görünüyor ama içi çalıştırılabilir"
+msgstr "extensia pare de document/imagine, dar conținutul e executabil"
+
+msgid "web tarayıcısı bir kabuk/indirici başlattı"
+msgstr "browserul a pornit un shell/descărcător"
+
+msgid "başka bir süreç tarayıcı profiline (parolalar, çerezler) erişiyor"
+msgstr "alt proces accesează profilul browserului (parole, cookie-uri)"
+
+msgid "tarayıcı eklenti dizini değişti"
+msgstr "dosarul extensiilor browserului s-a schimbat"
+
+msgid "klavye/fare (HID) sınıfı; tuş vuruşu enjekte edebilir (BadUSB)"
+msgstr "clasă tastatură/mouse (HID); poate injecta apăsări de taste (BadUSB)"
+
+msgid "aynı cihaz hem klavye hem depolama gibi davranıyor"
+msgstr "același dispozitiv se comportă ca tastatură și ca stocare"
+
+msgid "yığın depolama cihazı"
+msgstr "dispozitiv de stocare în masă"
+
+msgid "yeni ağ adaptörü; trafik başka yoldan çıkabilir"
+msgstr "adaptor de rețea nou; traficul poate ieși pe altă cale"
+
+msgid "Thunderbolt/PCI cihazı; doğrudan bellek erişimi (DMA) yapabilir"
+msgstr "dispozitiv Thunderbolt/PCI; poate accesa direct memoria (DMA)"
+
+msgid "onaylı cihazlar listesinde değil"
+msgstr "nu este pe lista dispozitivelor aprobate"
+
+msgid "politika gereği yetkisiz bırakıldı"
+msgstr "lăsat neautorizat conform politicii"
+
+msgid "Kargu'nun kendisini hedefliyor"
+msgstr "vizează chiar Kargu"
+
+msgid "bilinen bir hata ayıklayıcı"
+msgstr "un depanator cunoscut"
+
+msgid "yalnız kendi alt sürecini izliyor"
+msgstr "urmărește doar propriul proces copil"
+
+msgid "başka bir kullanıcının sürecine dokunuyor"
+msgstr "umblă la procesul altui utilizator"
+
+msgid "sistem çözümleyicisini atlayarak DNS sorgusu"
+msgstr "interogare DNS care ocolește rezolvatorul sistemului"
+
+msgid "giden trafik birden arttı"
+msgstr "traficul de ieșire a crescut brusc"
+
+msgid "güvenli bir ayar zayıflatıldı"
+msgstr "o setare sigură a fost slăbită"
+
+msgid "Kargu dosyaları değiştirildi"
+msgstr "fișierele Kargu au fost modificate"
+
+msgid "izin listesinde"
+msgstr "pe lista permisă"
+
+msgid "gösterdiği yol gerçekte çalışan dosya değil; süreç kendi bağlama ad alanında başka bir dosyayı o yola bağlamış (kimlik gizleme)"
+msgstr "calea afișată nu este fișierul care rulează de fapt; procesul a montat alt fișier pe acea cale în propriul spațiu de montare (ascunderea identității)"
+
+msgid "diske yazılmadan bellekten (memfd) çalıştırılıyor; dosyasız kötü amaçlı yazılım tekniği"
+msgstr "rulează din memorie (memfd) fără a fi scris pe disc; tehnică de program malițios fără fișiere"
+
+msgid "çekirdek olay kuyruğu taştı; bu sırada oluşan dosya/süreç olayları kaçırılmış olabilir"
+msgstr "coada de evenimente a nucleului s-a umplut; unele evenimente de fișiere/procese pot fi pierdute"
+
+msgid "bilinmeyen süreç"
+msgstr "proces necunoscut"
+
+msgid "{}{} yeni bir port dinlemeye açtı: {}"
+msgstr "{}{} a deschis un port nou în ascultare: {}"
+
+msgid "{}{} dışarıya bağlandı: {}"
+msgstr "{}{} s-a conectat în exterior: {}"
+
+msgid "Olası ters kabuk: {}{} → {}"
+msgstr "Posibil shell invers: {}{} → {}"
+
+msgid "Giden trafik ani yükseldi: {} ({})"
+msgstr "Creștere bruscă a traficului de ieșire: {} ({})"
+
+msgid "tüm arayüzler"
+msgstr "toate interfețele"
+
+msgid "{}{} sistem dışı bir DNS sunucusuna soruyor: {}"
+msgstr "{}{} întreabă un server DNS din afara sistemului: {}"
+
+msgid "Yeni cihaz takıldı: {} ({})"
+msgstr "Dispozitiv nou conectat: {} ({})"
+
+msgid "adsız cihaz"
+msgstr "dispozitiv fără nume"
+
+msgid "Cihaz çıkarıldı: {}"
+msgstr "Dispozitiv scos: {}"
+
+msgid "Şüpheli çalıştırma: {}{}"
+msgstr "Executare suspectă: {}{}"
+
+msgid "Çekirdek modülü yüklendi/yükleniyor: {}"
+msgstr "Modul al nucleului încărcat/în curs de încărcare: {}"
+
+msgid "{} başka bir sürece bağlandı (ptrace): {}"
+msgstr "{} s-a atașat la alt proces (ptrace): {}"
+
+msgid "bir süreç"
+msgstr "un proces"
+
+msgid "Kitaplık enjeksiyonu (LD_PRELOAD): {}{}"
+msgstr "Injectare de bibliotecă (LD_PRELOAD): {}{}"
+
+msgid "Riskli dosya oluştu: {}"
+msgstr "A apărut un fișier riscant: {}"
+
+msgid "Tarayıcı riski: {}"
+msgstr "Risc de browser: {}"
+
+msgid "Çalıştırma engellendi: {}"
+msgstr "Executare împiedicată: {}"
+
+msgid "Sistem sertliği zayıf: {}"
+msgstr "Întărirea sistemului este slabă: {}"
+
+msgid "Süreci sonlandır (port kapanır)"
+msgstr "Termină procesul (portul se închide)"
+
+msgid "Süreci sonlandır (bağlantı kopar)"
+msgstr "Termină procesul (conexiunea se întrerupe)"
+
+msgid "Tanıdık ve beklenen ise izin listesine ekle"
+msgstr "Dacă e cunoscut și așteptat, adăugați-l la lista permisă"
+
+msgid "Süreci hemen sonlandır"
+msgstr "Termină imediat procesul"
+
+msgid "Dosyayı karantinaya al"
+msgstr "Pune fișierul în carantină"
+
+msgid "Dosyayı karantinaya al (çalıştırılamaz hale gelir)"
+msgstr "Pune fișierul în carantină (nu mai poate fi executat)"
+
+msgid "Güvendiğiniz bir dosyaysa izin ver"
+msgstr "Permiteți dacă aveți încredere în fișier"
+
+msgid "Cihazı tanıyorsanız etkinleştir"
+msgstr "Activați dispozitivul dacă îl cunoașteți"
+
+msgid "Cihazı devre dışı bırak"
+msgstr "Dezactivează dispozitivul"
+
+msgid "Bu cihaza kalıcı olarak güven"
+msgstr "Ai mereu încredere în acest dispozitiv"
+
+msgid "Önerilen sertlik profilini uygula (kargu sertlestir)"
+msgstr "Aplică profilul de întărire recomandat (kargu sertlestir)"
+
+msgid "`kargu portlar` ile en çok bağlantısı olan süreci bulun"
+msgstr "Găsiți cu `kargu portlar` procesul cu cele mai multe conexiuni"
+
+msgid "`modinfo` ile modülün kaynağını doğrulayın; tanımıyorsanız yeniden başlatın"
+msgstr "Verificați originea modulului cu `modinfo`; dacă nu îl cunoașteți, reporniți"
+
+msgid "Kargu dosyalarını paket sürümüyle karşılaştırın ({})"
+msgstr "Comparați fișierele Kargu cu versiunea din pachet ({})"
+
+msgid "Süreç ağacını ve dosyanın kaynağını inceleyin"
+msgstr "Examinați arborele de procese și originea fișierului"
+
+msgid "Yeni dinlenen port saldırı yüzeyini büyütür; beklemediğiniz bir servisse arka kapı olabilir."
+msgstr "Un port nou în ascultare mărește suprafața de atac; dacă nu așteptați serviciul, poate fi o ușă din spate."
+
+msgid "Daha önce görülmemiş bir dış bağlantı; veri sızdırma ya da komuta sunucusu olabilir."
+msgstr "Conexiune externă nemaivăzută; poate fi scurgere de date sau un server de comandă."
+
+msgid "Ani giden trafik büyük bir veri sızdırmasının belirtisi olabilir."
+msgstr "Un trafic brusc de ieșire poate indica o scurgere mare de date."
+
+msgid "Sistem çözümleyicisini atlayan DNS, DNS tüneli ya da filtre atlatma olabilir."
+msgstr "Un DNS care ocolește rezolvatorul sistemului poate fi tunel DNS sau ocolirea filtrului."
+
+msgid "Tanınmayan donanım kötü amaçlı (BadUSB, ağ adaptörü) olabilir."
+msgstr "Hardware necunoscut poate fi malițios (BadUSB, adaptor de rețea)."
+
+msgid "Bilgi amaçlı."
+msgstr "Cu titlu informativ."
+
+msgid "Çekirdek modülleri tam yetkiyle çalışır; rootkit'ler bu yolla yüklenir."
+msgstr "Modulele nucleului rulează cu drepturi depline; rootkiturile se încarcă pe această cale."
+
+msgid "ptrace ile başka sürecin belleği okunup kod enjekte edilebilir."
+msgstr "Cu ptrace se poate citi memoria altui proces și se poate injecta cod."
+
+msgid "LD_PRELOAD ile programlara gizlice kod yüklenebilir."
+msgstr "Cu LD_PRELOAD se poate încărca pe ascuns cod în programe."
+
+msgid "Önerilen çekirdek güvenlik ayarlarından sapma istismarı kolaylaştırır."
+msgstr "Abaterea de la setările de securitate recomandate ale nucleului ușurează atacurile."
+
+msgid "Kargu'nun kendi durum bildirimi."
+msgstr "Mesaj de stare al Kargu însuși."
+
+msgid "Bu davranış bilinen saldırı tekniklerine benziyor."
+msgstr "Acest comportament seamănă cu tehnici de atac cunoscute."
+
+msgid "çekirdek adreslerini gizler (KASLR atlatmayı zorlaştırır)"
+msgstr "ascunde adresele nucleului (îngreunează ocolirea KASLR)"
+
+msgid "dmesg'i yalnız root okur"
+msgstr "doar root poate citi dmesg"
+
+msgid "ayrıcalıksız eBPF kapalı (çok sayıda çekirdek açığının giriş yolu)"
+msgstr "eBPF fără privilegii oprit (poarta multor vulnerabilități ale nucleului)"
+
+msgid "BPF JIT sertleştirme (JIT spraying)"
+msgstr "întărirea BPF JIT (JIT spraying)"
+
+msgid "süreçler yalnız kendi çocuklarını ptrace edebilir"
+msgstr "procesele pot folosi ptrace doar pe propriii copii"
+
+msgid "perf olaylarını ayrıcalıksızlara kapatır"
+msgstr "închide evenimentele perf pentru utilizatorii fără privilegii"
+
+msgid "çalışırken başka çekirdek yüklenemez (yeniden başlatana dek geri alınamaz)"
+msgstr "nu se poate încărca alt nucleu în timpul funcționării (ireversibil până la repornire)"
+
+msgid "tty hat disiplini modüllerinin otomatik yüklenmesini kapatır"
+msgstr "oprește încărcarea automată a modulelor de disciplină de linie tty"
+
+msgid "yapışkan dizinlerde sembolik bağ saldırılarına karşı"
+msgstr "împotriva atacurilor cu legături simbolice în dosare sticky"
+
+msgid "sabit bağ saldırılarına karşı"
+msgstr "împotriva atacurilor cu legături fizice"
+
+msgid "/tmp FIFO saldırılarına karşı"
+msgstr "împotriva atacurilor FIFO în /tmp"
+
+msgid "/tmp dosya ele geçirme saldırılarına karşı"
+msgstr "împotriva acaparării fișierelor în /tmp"
+
+msgid "setuid programlar bellek dökümü bırakmaz"
+msgstr "programele setuid nu lasă imagini de memorie"
+
+msgid "SYN taşkınına karşı"
+msgstr "împotriva inundării SYN"
+
+msgid "sahte kaynak adresli paketleri düşürür"
+msgstr "aruncă pachetele cu adresă sursă falsă"
+
+msgid "ICMP yönlendirmeleriyle trafik saptırmaya karşı"
+msgstr "împotriva devierii traficului prin redirecționări ICMP"
+
+msgid "ICMP yönlendirmeleri (yeni arayüzler)"
+msgstr "redirecționări ICMP (interfețe noi)"
+
+msgid "IPv6 ICMP yönlendirmeleri"
+msgstr "redirecționări ICMP IPv6"
+
+msgid "yönlendirici değilse ICMP yönlendirmesi göndermez"
+msgstr "nu trimite redirecționări ICMP dacă nu este router"
+
+msgid "kaynak yönlendirmeli paketleri reddeder"
+msgstr "respinge pachetele cu rutare de la sursă"
+
+msgid "smurf saldırılarına karşı"
+msgstr "împotriva atacurilor smurf"
+
+msgid "olanaksız adresli paketleri günlüğe yazar"
+msgstr "înregistrează pachetele cu adrese imposibile"
+
+msgid "{} sertlik ayarı önerilenin altında"
+msgstr "{} setări de întărire sub nivelul recomandat"
+
+msgid "Çekirdek modülü yüklendi: {}"
+msgstr "Modul de kernel încărcat: {}"
+
+msgid "Kargu dosyası değişti: {}"
+msgstr "Fișier Kargu modificat: {}"
+
+msgid "Süreç izleme başlatılamadı: {}"
+msgstr "Supravegherea proceselor nu a putut porni: {}"
+
+msgid "Süreç olayları taştı; çalışan süreçler yeniden taranıyor"
+msgstr "Evenimentele de proces au depășit limita; procesele active sunt scanate din nou"
+
+msgid "dinamik bağlayıcıyla"
+msgstr "prin linkerul dinamic"
+
+msgid "{} — {} çalıştırma durduruldu"
+msgstr "{} — executarea {} a fost oprită"
+
+msgid "{} çalıştırıldı"
+msgstr "{} a fost executat"
+
+msgid "{} (dönemsel taramada bulundu)"
+msgstr "{} (găsit la scanarea periodică)"
+
+msgid "izleme sınırına ulaşıldı"
+msgstr "limita de supraveghere a fost atinsă"
+
+msgid "çekirdek inotify sınırı (fs.inotify.max_user_watches) doldu"
+msgstr "limita inotify a kernelului (fs.inotify.max_user_watches) s-a epuizat"
+
+msgid "Bazı dizinler izlenemiyor: {}"
+msgstr "Unele dosare nu pot fi supravegheate: {}"
+
+msgid "Dosya izleme başlatılamadı"
+msgstr "Supravegherea fișierelor nu a putut porni"
+
+msgid "Dosya olayları taştı; izlenen dizinler yeniden taranıyor"
+msgstr "Evenimentele de fișiere au depășit limita; dosarele supravegheate sunt scanate din nou"
+
+msgid "İzlenen dizin kayboldu: {} (yeniden oluşursa izlenir)"
+msgstr "Dosarul supravegheat a dispărut: {} (va fi supravegheat dacă reapare)"
+
+msgid "/etc/ld.so.preload değişti"
+msgstr "/etc/ld.so.preload s-a modificat"
+
+msgid "tarayıcı"
+msgstr "browser"
+
+msgid "{} eklentisi {}: {}"
+msgstr "Extensie {} {}: {}"
+
+msgid "{} oluştu"
+msgstr "{} a fost creat"
+
+msgid "adsız USB cihazı"
+msgstr "Dispozitiv USB fără nume"
+
+msgid "ses"
+msgstr "audio"
+
+msgid "iletişim (CDC)"
+msgstr "comunicație (CDC)"
+
+msgid "HID (klavye/fare)"
+msgstr "HID (tastatură/mouse)"
+
+msgid "görüntü"
+msgstr "imagine"
+
+msgid "yazıcı"
+msgstr "imprimantă"
+
+msgid "yığın depolama"
+msgstr "stocare în masă"
+
+msgid "akıllı kart"
+msgstr "card inteligent"
+
+msgid "kablosuz denetleyici"
+msgstr "controler wireless"
+
+msgid "çok amaçlı"
+msgstr "multifuncțional"
+
+msgid "uygulamaya özel"
+msgstr "specific aplicației"
+
+msgid "üreticiye özel"
+msgstr "specific producătorului"
+
+msgid "diğer"
+msgstr "altul"
+
+msgid "Cihaz izleme başlatılamadı: {}"
+msgstr "Supravegherea dispozitivelor nu a putut porni: {}"
+
+msgid "{} (Kargu başlamadan önce takılmış)"
+msgstr "{} (conectat înainte de pornirea Kargu)"
+
+msgid "USB cihazı"
+msgstr "Dispozitiv USB"
+
+msgid "Yeni ağ arayüzü: {}"
+msgstr "Interfață de rețea nouă: {}"
+
+msgid "ağ arayüzü {}"
+msgstr "interfața de rețea {}"
+
+msgid "Yeni {} cihazı"
+msgstr "Dispozitiv nou: {}"
+
+msgid "{} takıldı"
+msgstr "{} conectat"
+
+msgid "ilk açılışta takılı: {}"
+msgstr "conectat la prima pornire: {}"
+
+msgid "engelle politikasına geçerken takılı: {}"
+msgstr "conectat la trecerea la politica de blocare: {}"
+
+msgid "{} {} portunu dinlemeye açtı"
+msgstr "{} ascultă acum pe portul {}"
+
+msgid "{} girdi/çıktısı {} adresine bağlı"
+msgstr "Intrarea/ieșirea lui {} este legată de {}"
+
+msgid "{} doğrudan {} DNS sunucusuna soruyor"
+msgstr "{} interoghează direct serverul DNS {}"
+
+msgid "Giden trafik {} (ortalama {})"
+msgstr "Trafic de ieșire {} (medie {})"
+
+msgid "Çalıştırma denetimi başlatılamadı (engelle politikası etkisiz): {}"
+msgstr "Controlul executării nu a putut porni (politica de blocare nu are efect): {}"
+
+msgid "Çalıştırma denetimi hiçbir dosya sistemine kurulamadı"
+msgstr "Controlul executării nu a putut fi instalat pe niciun sistem de fișiere"
+
+msgid "Çalıştırma denetimi {} dosya sisteminde etkin ({} süperblok, {} bağlama işareti)"
+msgstr "Control al executării activ pe {} sisteme de fișiere ({} superblocuri, {} marcaje de montare)"
+
+msgid "Çalıştırma denetimi şu yerlerde yalnız Kargu'nun kendi bağlama ad alanında etkili olabilir: {}"
+msgstr "Controlul executării s-ar putea să acționeze doar în spațiul de montare propriu al Kargu pentru: {}"
+
+msgid "{} çalıştırılması engellendi"
+msgstr "Executarea {} a fost blocată"
+
+msgid "izin listesine eklendi: {}"
+msgstr "adăugat în lista permisă: {}"
+
+msgid "sysctl uygulamak için: sudo kargu sertlestir"
+msgstr "Pentru aplicarea sysctl: sudo kargu sertlestir"
+
+msgid "'incele' elle yapılır"
+msgstr "'incele' se face manual"
+
+msgid "başlangıç sayı olmalı"
+msgstr "începutul trebuie să fie un număr"
+
+msgid "pid sayı olmalı"
+msgstr "pid trebuie să fie un număr"
+
+msgid "bu süreç sonlandırılamaz"
+msgstr "acest proces nu poate fi încheiat"
+
+msgid "süreç yok"
+msgstr "procesul nu există"
+
+msgid "süreç değişmiş: PID artık başka bir sürece ait; sonlandırılmadı"
+msgstr "procesul s-a schimbat: PID-ul aparține acum altui proces; nu a fost încheiat"
+
+msgid "systemd sonlandırılamaz"
+msgstr "systemd nu poate fi încheiat"
+
+msgid "{} (PID {}) sonlandırıldı"
+msgstr "{} (PID {}) încheiat"
+
+msgid "{} (PID {}) zorla sonlandırıldı (SIGKILL)"
+msgstr "{} (PID {}) încheiat forțat (SIGKILL)"
+
+msgid "geçersiz USB veri yolu kimliği"
+msgstr "identificator de magistrală USB nevalid"
+
+msgid "bu portta USB cihazı yok"
+msgstr "nu există dispozitiv USB pe acest port"
+
+msgid "{} portundaki cihaz değişmiş ({}, {}); olaydaki cihaz değil, işlem yapılmadı"
+msgstr "dispozitivul de pe portul {} s-a schimbat ({}, {}); nu este cel din eveniment, nu s-a făcut nimic"
+
+msgid "etkinleştirildi"
+msgstr "activat"
+
+msgid "devre dışı bırakıldı"
+msgstr "dezactivat"
+
+msgid "yalnız /tmp, /var/tmp, /dev/shm, /run/user, /run/lock ve /home altındaki dosyalar karantinaya alınır (mutlak, '..' içermeyen yol)"
+msgstr "în carantină ajung doar fișierele din /tmp, /var/tmp, /dev/shm, /run/user, /run/lock și /home (cale absolută fără '..')"
+
+msgid "dosyanın birden çok sabit bağı var; elle inceleyin"
+msgstr "fișierul are mai multe legături fizice; verificați-l manual"
+
+msgid "dosya işlem sırasında değişti; karantina iptal edildi"
+msgstr "fișierul s-a schimbat în timpul operației; carantina a fost anulată"
+
+msgid "{} silinemedi: {}"
+msgstr "{} nu a putut fi șters: {}"
+
+msgid "yetki yok: '{}' grubuna katılın"
+msgstr "fără permisiune: intrați în grupul '{}'"
+
+msgid "geçersiz JSON"
+msgstr "JSON nevalid"
+
+msgid "#{} son {} olay arasında yok"
+msgstr "#{} nu este printre ultimele {} evenimente"
+
+msgid "bu işlem için root ya da '{}' grubu gerekli"
+msgstr "este nevoie de root sau de grupul '{}'"
+
+msgid "{} ayar uygulandı, /etc/sysctl.d/99-kargu.conf yazıldı"
+msgstr "{} setări aplicate, /etc/sysctl.d/99-kargu.conf scris"
+
+msgid "YZ kapalı (yz_etkin = hayir)"
+msgstr "IA este oprită (yz_etkin = hayir)"
+
+msgid "#{} bulunamadı"
+msgstr "#{} nu a fost găsit"
+
+msgid "#{} YZ'ye soruldu; yanıt olay akışında güncelleme olarak gelir"
+msgstr "#{} a fost trimis la IA; răspunsul va veni ca actualizare în fluxul de evenimente"
+
+msgid "analiz hattı hazır değil"
+msgstr "lanțul de analiză nu este gata"
+
+msgid "{} = {} kaydedildi; Kargu yeniden başlıyor"
+msgstr "{} = {} salvat; Kargu repornește"
+
+msgid "uzak_abone yalnız root (Uzak Yönetim ajanı) içindir"
+msgstr "uzak_abone este doar pentru root (agentul Administrării la distanță)"
+
+msgid "Kargu bağımsız çalışıyor (calisma_kipi = bagimsiz); olaylar makineden çıkmaz"
+msgstr "Kargu rulează independent (calisma_kipi = bagimsiz); evenimentele nu părăsesc calculatorul"
+
+msgid "merkeze olay akışı başladı"
+msgstr "fluxul de evenimente către centru a început"
+
+msgid "olay akışı başladı"
+msgstr "fluxul de evenimente a început"
+
+msgid "eylem için root ya da '{}' grubu gerekli"
+msgstr "pentru acțiune este nevoie de root sau de grupul '{}'"
+
+msgid "bilinmeyen eylem"
+msgstr "acțiune necunoscută"
+
+msgid "Kargu bağımsız çalışıyor; sunucu eylem isteyemez"
+msgstr "Kargu rulează independent; serverul nu poate cere acțiuni"
+
+msgid "bu makinenin yerel ayarı (uzak_eylem = {}) sunucunun '{}' istemesine izin vermiyor"
+msgstr "setarea locală a acestui calculator (uzak_eylem = {}) nu permite serverului să ceară '{}'"
+
+msgid "'{}' grubundasınız ama soket erişimi reddedildi; soket izinlerini denetleyin."
+msgstr "Sunteți în grupul '{}', dar accesul la socket a fost refuzat; verificați permisiunile."
+
+msgid "'{}' grubuna eklendiniz ama bu oturum eklemeden önce açıldı. Oturumu kapatıp yeniden açın."
+msgstr "Ați fost adăugat în grupul '{}', dar această sesiune a fost deschisă înainte. Deconectați-vă și conectați-vă din nou."
+
+msgid "'{}' grubunda değilsiniz: sudo gpasswd -a {} {}, ardından oturumu kapatıp açın."
+msgstr "Nu sunteți în grupul '{}': sudo gpasswd -a {} {}, apoi deconectați-vă și conectați-vă din nou."
+
+msgid "erişim reddedildi — {}"
+msgstr "acces refuzat — {}"
+
+msgid "{}: {} — kargud çalışmıyor olabilir (sudo systemctl status kargud)"
+msgstr "{}: {} — este posibil ca kargud să nu ruleze (sudo systemctl status kargud)"
+
+msgid "yanıt: {}"
+msgstr "răspuns: {}"
+
+msgid "izin listesinde yok: {} {}"
+msgstr "nu este în lista permisă: {} {}"
+
+msgid "izin listesinden çıkarıldı: {} {}"
+msgstr "scos din lista permisă: {} {}"
+
+msgid "geçersiz ad"
+msgstr "nume nevalid"
+
+msgid "kaynak yolu kaydı yok"
+msgstr "calea sursă nu este înregistrată"
+
+msgid "kaynak yolu izinli alanda değil"
+msgstr "calea sursă este în afara zonei permise"
+
+msgid "{} zaten var; önce onu taşıyın"
+msgstr "{} există deja; mutați-l mai întâi"
+
+msgid "geri yüklendi (çalıştırma izni kaldırıldı): {}"
+msgstr "restaurat (dreptul de executare eliminat): {}"
+
+msgid "kalıcı olarak silindi: {}"
+msgstr "șters definitiv: {}"
+
+msgid "'{}' panelden değiştirilemez"
+msgstr "'{}' nu poate fi schimbat din panou"
+
+msgid "geçersiz değer"
+msgstr "valoare nevalidă"
+
+msgid "KURULU"
+msgstr "STABILITĂ"
+
+msgid "SYN_GÖNDERİLDİ"
+msgstr "SYN_TRIMIS"
+
+msgid "DİNLİYOR"
+msgstr "ASCULTĂ"
+
+msgid "AÇIK"
+msgstr "DESCHIS"
+
+msgid "BAĞLI"
+msgstr "LEGAT"
+
+msgid "DİĞER"
+msgstr "ALTUL"
+
+msgid "devre açık (YZ geçici olarak atlanıyor)"
+msgstr "circuit deschis (IA este omisă temporar)"
+
+msgid "bağlanılamadı: {}"
+msgstr "conectare nereușită: {}"
+
+msgid "zaman aşımı"
+msgstr "timp expirat"
+
+msgid "geçersiz yanıt: {}"
+msgstr "răspuns nevalid: {}"
+
+msgid "adres çözülemedi"
+msgstr "adresa nu a putut fi rezolvată"
+
+msgid "{} adresindeki dinleyici beklenen YZ servisine ait değil (sahip uid {})"
+msgstr "serviciul de la {} nu este serviciul IA așteptat (uid proprietar {})"
+
+msgid "yanıt çok büyük"
+msgstr "răspuns prea mare"
+
+msgid "HTTP başlığı eksik"
+msgstr "lipsește antetul HTTP"
+
+msgid "durum satırı"
+msgstr "linia de stare"
+
+msgid "içerik JSON değil: {}"
+msgstr "conținutul nu este JSON: {}"
+
+msgid "{} (YZ notu, daha düşük risk gördü: {})"
+msgstr "{} (notă IA, vede un risc mai mic: {})"
+
+msgid "bilgi"
+msgstr "informativ"
+
+msgid "orta"
+msgstr "mediu"
+
+msgid "kritik"
+msgstr "critic"
+
+msgid "AĞIR TEKME"
+msgstr "LOVITURĂ PUTERNICĂ"
+
+msgid "HIZLI YUMRUK"
+msgstr "PUMN RAPID"
+
+msgid "HAFİF VURUŞ"
+msgstr "LOVITURĂ UȘOARĂ"
+
+msgid "ENERJİ DALGASI"
+msgstr "VAL DE ENERGIE"
+
+msgid "1. OYUNCU"
+msgstr "JUCĂTORUL 1"
+
+msgid "2. OYUNCU"
+msgstr "JUCĂTORUL 2"
+
+msgid "Birinci oyuncu turu aldı"
+msgstr "Primul jucător câștigă runda"
+
+msgid "İkinci oyuncu turu aldı"
+msgstr "Al doilea jucător câștigă runda"
+
+msgid "Berabere!"
+msgstr "Egalitate!"
+
+msgid "BLOK!"
+msgstr "BLOCAJ!"
+
+msgid "Blok!"
+msgstr "Blocaj!"
+
+msgid "SERSEMLEDİ!"
+msgstr "AMEȚIT!"
+
+msgid "ENERJİ DALGASI!"
+msgstr "VAL DE ENERGIE!"
+
+msgid "Enerji dalgası!"
+msgstr "Val de energie!"
+
+msgid "Dövüş!"
+msgstr "La luptă!"
+
+msgid "Birinci oyuncu kazandı!"
+msgstr "A câștigat primul jucător!"
+
+msgid "İkinci oyuncu kazandı!"
+msgstr "A câștigat al doilea jucător!"
+
+msgid "SÜRE DOLDU — SIRADAKİ SORU"
+msgstr "TIMP EXPIRAT — ÎNTREBAREA URMĂTOARE"
+
+msgid "BLOKLANDI  -{}"
+msgstr "BLOCAT  -{}"
+
+msgid "SÜRE BİTTİ!"
+msgstr "S-A TERMINAT TIMPUL!"
+
+msgid "Süre bitti!"
+msgstr "S-a terminat timpul!"
+
+msgid "Çok çalışmalısın!"
+msgstr "Trebuie să exersezi!"
+
+msgid "TEBRİKLER!"
+msgstr "FELICITĂRI!"
+
+msgid "Daha çok çalışmalısın!"
+msgstr "Trebuie să exersezi mai mult!"
+
+msgid "Çarpım Dövüşü"
+msgstr "Duelul înmulțirii"
+
+msgid "Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri"
+msgstr "Software liber: GNU GPL 3.0 sau ulterioară"
+
+msgid "KAPAT"
+msgstr "ÎNCHIDE"
+
+msgid "KOLAY"
+msgstr "UȘOR"
+
+msgid "ORTA"
+msgstr "MEDIU"
+
+msgid "USTA"
+msgstr "EXPERT"
+
+msgid "1'den 5'e çarpımlar"
+msgstr "Înmulțiri de la 1 la 5"
+
+msgid "6, 7, 8 ve 9'un çarpımları"
+msgstr "Înmulțiri cu 6, 7, 8 și 9"
+
+msgid "Karışık: tüm tablo"
+msgstr "Amestecat: toată tabla"
+
+msgid "Kalın yazı tipi bulunamadı (fonts-dejavu-core paketi kurulu olmalı)"
+msgstr "Fontul aldin nu a fost găsit (pachetul fonts-dejavu-core trebuie instalat)"
+
+msgid "Birinci tur"
+msgstr "Prima rundă"
+
+msgid "İkinci tur"
+msgstr "A doua rundă"
+
+msgid "Üçüncü tur"
+msgstr "A treia rundă"
+
+msgid "Dördüncü tur"
+msgstr "A patra rundă"
+
+msgid "Beşinci tur"
+msgstr "A cincea rundă"
+
+msgid "Son tur"
+msgstr "Ultima rundă"
+
+msgid "Aferin!"
+msgstr "Bine lucrat!"
+
+msgid "Bravo!"
+msgstr "Bravo!"
+
+msgid "Harika!"
+msgstr "Minunat!"
+
+msgid "Süpersin!"
+msgstr "Ești super!"
+
+msgid "Çok güzel!"
+msgstr "Foarte frumos!"
+
+msgid "Tebrikler!"
+msgstr "Felicitări!"
+
+msgid "Şimşek gibi!"
+msgstr "Ca fulgerul!"
+
+msgid "Çok hızlısın!"
+msgstr "Ce viteză!"
+
+msgid "Müthiş refleks!"
+msgstr "Ce reflexe!"
+
+msgid "İşte böyle!"
+msgstr "Chiar așa!"
+
+msgid "Gördün mü, yapabilirsin!"
+msgstr "Vezi că poți?"
+
+msgid "Durdurulamıyorsun!"
+msgstr "Ești de neoprit!"
+
+msgid "Seri devam ediyor!"
+msgstr "Seria continuă!"
+
+msgid "Süper güç hazır!"
+msgstr "Superputere gata!"
+
+msgid "SÜPER GÜÇ HAZIR!"
+msgstr "SUPERPUTERE GATA!"
+
+msgid "İŞTE BÖYLE!"
+msgstr "CHIAR AȘA!"
+
+msgid "YAPABİLİRSİN!"
+msgstr "POȚI!"
+
+msgid "DURDURULAMAZ!"
+msgstr "DE NEOPRIT!"
+
+msgid "SERİ DEVAM!"
+msgstr "SERIA CONTINUĂ!"
+
+msgid "ŞİMŞEK GİBİ!"
+msgstr "CA FULGERUL!"
+
+msgid "ÇOK HIZLISIN!"
+msgstr "CE VITEZĂ!"
+
+msgid "MÜTHİŞ REFLEKS!"
+msgstr "CE REFLEXE!"
+
+msgid "AFERİN!"
+msgstr "BINE LUCRAT!"
+
+msgid "BRAVO!"
+msgstr "BRAVO!"
+
+msgid "HARİKA!"
+msgstr "MINUNAT!"
+
+msgid "SÜPERSİN!"
+msgstr "EȘTI SUPER!"
+
+msgid "ÇOK GÜZEL!"
+msgstr "FOARTE FRUMOS!"
+
+msgid "SES: AÇIK"
+msgstr "SUNET: DA"
+
+msgid "SES: KAPALI"
+msgstr "SUNET: NU"
+
+msgid "DÖVÜŞ!"
+msgstr "LA LUPTĂ!"
+
+msgid "ÇARPIM DÖVÜŞÜ"
+msgstr "DUELUL ÎNMULȚIRII"
+
+msgid "Çarpım tablosu ile iki kişilik dövüş — dokun ve başla!"
+msgstr "Duel în doi cu tabla înmulțirii — atinge și începe!"
+
+msgid "ÇIKIŞ"
+msgstr "IEȘIRE"
+
+msgid "Sol yarı 1. oyuncunun, sağ yarı 2. oyuncunun.  Doğru cevaba ilk dokunan saldırır!"
+msgstr "Jumătatea stângă: jucătorul 1, cea dreaptă: jucătorul 2.  Atacă cine atinge primul răspunsul corect!"
+
+msgid "1,5 sn altı: AĞIR TEKME  •  1,5–3 sn: HIZLI YUMRUK  •  Rakip 0,5 sn içinde bilirse: BLOK!"
+msgstr "Sub 1,5 s: LOVITURĂ PUTERNICĂ  •  1,5–3 s: PUMN RAPID  •  Dacă adversarul răspunde în 0,5 s: BLOCAJ!"
+
+msgid "Yanlış cevap: 1,5 sn sersemleme   •   Üst üste 3 doğru: ÖZEL SALDIRI   •   2 turu alan kazanır"
+msgstr "Greșeală: amețit 1,5 s   •   3 corecte la rând: ATAC SPECIAL   •   Câștigă cine ia 2 runde"
+
+msgid "SÜPER"
+msgstr "SUPER"
+
+msgid "TUR {}"
+msgstr "RUNDA {}"
+
+msgid "TEKRAR"
+msgstr "DIN NOU"
+
+msgid "EMİN MİSİN?"
+msgstr "SIGUR?"
+
+msgid "MENÜ"
+msgstr "MENIU"
+
+msgid "ÇABUK! BLOK İÇİN CEVAPLA"
+msgstr "REPEDE! RĂSPUNDE PENTRU BLOCAJ"
+
+msgid "SERSEMLEDİN!"
+msgstr "EȘTI AMEȚIT!"
+
+msgid "DOĞRU!"
+msgstr "CORECT!"
+
+msgid "ÖZEL"
+msgstr "ATAC"
+
+msgid "SALDIRI"
+msgstr "SPECIAL"
+
+msgid "SON TUR"
+msgstr "ULTIMA RUNDĂ"
+
+msgid "TUR BİTTİ!"
+msgstr "RUNDĂ TERMINATĂ!"
+
+msgid "{} TURU ALDI"
+msgstr "{} CÂȘTIGĂ RUNDA"
+
+msgid "BERABERE!"
+msgstr "EGALITATE!"
+
+msgid "{} KAZANDI!"
+msgstr "{} A CÂȘTIGAT!"
+
+msgid "Mod: {} ({})"
+msgstr "Mod: {} ({})"
+
+msgid "Doğru: {}"
+msgstr "Corecte: {}"
+
+msgid "Yanlış: {}"
+msgstr "Greșite: {}"
+
+msgid "Başarı: %{}"
+msgstr "Reușită: {}%"
+
+msgid "En uzun seri: {}"
+msgstr "Cea mai lungă serie: {}"
+
+msgid "En hızlı: {} sn"
+msgstr "Cel mai rapid: {} s"
+
+msgid "En hızlı: —"
+msgstr "Cel mai rapid: —"
+
+msgid "Hiç cevap vermedin!"
+msgstr "Nu ai răspuns deloc!"
+
+msgid "Hiç yanlış yok!"
+msgstr "Nicio greșeală!"
+
+msgid "Tekrar çalış:"
+msgstr "Mai exersează:"
+
+msgid "TEKRAR OYNA"
+msgstr "JOACĂ DIN NOU"
+
+msgid "ANA MENÜ"
+msgstr "MENIU PRINCIPAL"
+
+msgid "Çarpım Tablosu Oyunu"
+msgstr "Jocul tablei înmulțirii"
+
+msgid "İki kişilik, dokunmatik tahta için çarpım tablosu dövüş oyunu"
+msgstr "Joc de luptă cu tabla înmulțirii pentru doi, pe tablă tactilă"
+
+msgid "Hazır!"
+msgstr "Gata!"
+
+msgid "Birinci oyuncu vurdu!"
+msgstr "Primul jucător a lovit!"
+
+msgid "İkinci oyuncu vurdu!"
+msgstr "Al doilea jucător a lovit!"
+
+msgid "Gelme açısı, yansıma açısına eşit!"
+msgstr "Unghiul de incidență este egal cu cel de reflexie!"
+
+msgid "Maç sayısı!"
+msgstr "Minge de meci!"
+
+msgid "Başla!"
+msgstr "Start!"
+
+msgid "Son on saniye!"
+msgstr "Ultimele zece secunde!"
+
+msgid "Lazer Düellosu"
+msgstr "Duel laser"
+
+msgid "Temel açılar"
+msgstr "Unghiuri de bază"
+
+msgid "Dar ve geniş açılar"
+msgstr "Unghiuri ascuțite și obtuze"
+
+msgid "Serbest açı ve normal"
+msgstr "Unghi liber și normală"
+
+msgid "Aynalar 15°'lik adımlarla"
+msgstr "Oglinzile se rotesc în pași"
+
+msgid "döner; tek yansıma"
+msgstr "de 15°; o reflexie"
+
+msgid "5°'lik adımlar; engellerin"
+msgstr "Pași de 5°; 2 reflexii"
+
+msgid "ardından 2 yansıma"
+msgstr "după obstacole"
+
+msgid "1° hassasiyet, hareketli"
+msgstr "Precizie de 1°, obstacole"
+
+msgid "engeller, yüzey normali"
+msgstr "mobile, normala"
+
+msgid "Lazer Yansıtma Düellosu"
+msgstr "Duelul reflexiilor laser"
+
+msgid "Tam isabet!"
+msgstr "În plin!"
+
+msgid "Harika açı!"
+msgstr "Ce unghi!"
+
+msgid "Mükemmel yansıma!"
+msgstr "Reflexie perfectă!"
+
+msgid "Süper vuruş!"
+msgstr "Super lovitură!"
+
+msgid "Işık ustası!"
+msgstr "Maestrul luminii!"
+
+msgid "MÜKEMMEL YANSIMA!"
+msgstr "REFLEXIE PERFECTĂ!"
+
+msgid "IŞIK USTASI!"
+msgstr "MAESTRUL LUMINII!"
+
+msgid "TAM İSABET!"
+msgstr "ÎN PLIN!"
+
+msgid "HARİKA AÇI!"
+msgstr "CE UNGHI!"
+
+msgid "SÜPER VURUŞ!"
+msgstr "SUPER LOVITURĂ!"
+
+msgid "HEDEF"
+msgstr "ȚINTĂ"
+
+msgid "TUR {} · {} · Işını karşı kristalde yarım saniye tut"
+msgstr "RUNDA {} · {} · Ține raza o jumătate de secundă pe cristalul din față"
+
+msgid "AÇILAR: HEP AÇIK"
+msgstr "UNGHIURI: MEREU"
+
+msgid "AÇILAR: AÇIK"
+msgstr "UNGHIURI: DA"
+
+msgid "AÇILAR: KAPALI"
+msgstr "UNGHIURI: NU"
+
+msgid "Önerilen: {} yansıma"
+msgstr "Recomandat: {} reflexii"
+
+msgid "Önerilen: mavi {}, turuncu {} yansıma"
+msgstr "Recomandat: albastru {}, portocaliu {} reflexii"
+
+msgid "{} VURDU!"
+msgstr "{} A LOVIT!"
+
+msgid "{} yansıma · {} sn"
+msgstr "{} reflexii · {} s"
+
+msgid "{}. ayna: gelme {}° = yansıma {}°"
+msgstr "Oglinda {}: incidență {}° = reflexie {}°"
+
+msgid "Gelme açısı = Yansıma açısı"
+msgstr "Unghi de incidență = unghi de reflexie"
+
+msgid "LAZER YANSITMA DÜELLOSU"
+msgstr "DUELUL REFLEXIILOR LASER"
+
+msgid "Aynanı döndür, ışınını karşıdaki kristale yansıt!"
+msgstr "Rotește oglinda și trimite raza spre cristalul din față!"
+
+msgid "Sol yarı 1. oyuncu (mavi), sağ yarı 2. oyuncu (turuncu) · 5 isabet ya da 2 dakika"
+msgstr "Stânga: jucătorul 1 (albastru), dreapta: jucătorul 2 (portocaliu) · 5 lovituri sau 2 minute"
+
+msgid "Aynayı halkasından tut ve parmağını çevirerek döndür. İki oyuncu aynı anda oynar."
+msgstr "Prinde oglinda de inel și rotește-o cu degetul. Amândoi joacă simultan."
+
+msgid "Açı yardımı düğmesi yüzey normalini ve gelme/yansıma açılarını gösterir."
+msgstr "Butonul de ajutor arată normala și unghiurile de incidență și reflexie."
+
+msgid "Mod: {} ({})  ·  Skor {} – {}"
+msgstr "Mod: {} ({})  ·  Scor {} – {}"
+
+msgid "İsabet: {}"
+msgstr "Lovituri: {}"
+
+msgid "Toplam yansıma: {}"
+msgstr "Reflexii în total: {}"
+
+msgid "İsabet başına yansıma: {}"
+msgstr "Reflexii pe lovitură: {}"
+
+msgid "En hızlı isabet: {} sn"
+msgstr "Cea mai rapidă lovitură: {} s"
+
+msgid "En hızlı isabet: —"
+msgstr "Cea mai rapidă lovitură: —"
+
+msgid "İki kişilik, dokunmatik tahta için ayna, yansıma ve açı oyunu"
+msgstr "Joc cu oglinzi, reflexie și unghiuri pentru doi, pe tablă tactilă"
+
+msgid "Üç"
+msgstr "Trei"
+
+msgid "KİRİŞ KISA KALDI!"
+msgstr "GRINDĂ PREA SCURTĂ!"
+
+msgid "Kiriş kısa kaldı!"
+msgstr "Grindă prea scurtă!"
+
+msgid "KİRİŞ ÇOK UZUN!"
+msgstr "GRINDĂ PREA LUNGĂ!"
+
+msgid "Kiriş çok uzun!"
+msgstr "Grindă prea lungă!"
+
+msgid "İki"
+msgstr "Doi"
+
+msgid "Bir"
+msgstr "Unu"
+
+msgid "Son uçurum!"
+msgstr "Ultima prăpastie!"
+
+msgid "Pisagor Köprüsü"
+msgstr "Podul lui Pitagora"
+
+msgid "Özel üçgenler"
+msgstr "Triunghiuri speciale"
+
+msgid "Büyük üçlüler, ters soru"
+msgstr "Triplete mari, întrebare inversă"
+
+msgid "Köklü ifadeler"
+msgstr "Expresii cu radicali"
+
+msgid "hipotenüsü bul"
+msgstr "află ipotenuza"
+
+msgid "8-15-17, 7-24-25; bazen"
+msgstr "8-15-17, 7-24-25; uneori"
+
+msgid "eksik dik kenarı bul"
+msgstr "află cateta lipsă"
+
+msgid "√13 gibi kök sonuçlar"
+msgstr "rezultate ca √13"
+
+msgid "ve ters sorular"
+msgstr "și întrebări inverse"
+
+msgid "Süre {}"
+msgstr "Timp {}"
+
+msgid "KOMBO ×{}"
+msgstr "COMBO ×{}"
+
+msgid "Uçurum {}/{}"
+msgstr "Prăpastia {}/{}"
+
+msgid "KARE"
+msgstr "ARIILE"
+
+msgid "ALANLARI"
+msgstr "PĂTRATELOR"
+
+msgid "KAPALI"
+msgstr "NU"
+
+msgid "EMİN"
+msgstr "EȘTI"
+
+msgid "MİSİN?"
+msgstr "SIGUR?"
+
+msgid "Hazır ol!"
+msgstr "Pregătește-te!"
+
+msgid "Mod: {} ({})  ·  {} uçurum"
+msgstr "Mod: {} ({})  ·  {} prăpăstii"
+
+msgid "Süre: {}"
+msgstr "Timp: {}"
+
+msgid "Geçilen: {}/{} uçurum"
+msgstr "Trecute: {}/{} prăpăstii"
+
+msgid "Doğru kiriş: {}"
+msgstr "Grinzi corecte: {}"
+
+msgid "Yanlış kiriş: {}"
+msgstr "Grinzi greșite: {}"
+
+msgid "Hiç kiriş seçmedin!"
+msgstr "Nu ai ales nicio grindă!"
+
+msgid "Tekrar çalış (verilenler → kiriş):"
+msgstr "Mai exersează (date → grindă):"
+
+msgid "PARKUR: {} UÇURUM"
+msgstr "TRASEU: {} PRĂPĂSTII"
+
+msgid "PİSAGOR KÖPRÜSÜ"
+msgstr "PODUL LUI PITAGORA"
+
+msgid "Doğru kirişi seç, köprünü kur, karşıya ilk sen geç!"
+msgstr "Alege grinda corectă, construiește podul și treci primul!"
+
+msgid "Sol yarı 1. oyuncu (mavi), sağ yarı 2. oyuncu (turuncu). Kirişe dokun ya da uçuruma sürükle."
+msgstr "Stânga: jucătorul 1 (albastru), dreapta: jucătorul 2 (portocaliu). Atinge grinda sau trage-o spre prăpastie."
+
+msgid "Kısa ya da uzun kiriş 1,5 saniye kaybettirir; iki hızlı doğru üst üste TURBO açar."
+msgstr "O grindă scurtă sau lungă costă 1,5 secunde; două corecte rapide la rând pornesc TURBO."
+
+msgid "Pisagor yarışı"
+msgstr "Cursa lui Pitagora"
+
+msgid "İki kişilik, dokunmatik tahta için dik üçgen ve Pisagor bağıntısı yarışı"
+msgstr "Cursă pentru doi pe tablă tactilă despre triunghiul dreptunghic și teorema lui Pitagora"
+
+msgid "Hiç servis yapmadın!"
+msgstr "Nu ai servit nimic!"
+
+msgid "Daha dikkatli olmalısın!"
+msgstr "Trebuie să fii mai atent!"
+
+msgid "Hiç yanlış yok, daha hızlı olmalısın!"
+msgstr "Nicio greșeală, dar trebuie să fii mai rapid!"
+
+msgid "Daha hızlı ve daha dikkatli olmalısın!"
+msgstr "Trebuie să fii mai rapid și mai atent!"
+
+msgid "{}'lik dilim kilitli!"
+msgstr "Tăierea în {} este blocată!"
+
+msgid "Denk bir kesirle hazırla."
+msgstr "Prepară cu o fracție echivalentă."
+
+msgid "{} → {} dilime sığmaz"
+msgstr "{} → nu încape în {} felii"
+
+msgid "Tepsi boşaltıldı."
+msgstr "Tava a fost golită."
+
+msgid "Tepsi boş!"
+msgstr "Tava este goală!"
+
+msgid "Önce dilimleri doldur."
+msgstr "Umple întâi feliile."
+
+msgid "USTA ŞEF!"
+msgstr "MAESTRU BUCĂTAR!"
+
+msgid "Şimdi her servis ×1,5 puan"
+msgstr "Acum fiecare servire valorează ×1,5"
+
+msgid "Usta şef!"
+msgstr "Maestru bucătar!"
+
+msgid "{} istendi → {} yapıldı"
+msgstr "Cerut {} → făcut {}"
+
+msgid "YANLIŞ KESİR!"
+msgstr "FRACȚIE GREȘITĂ!"
+
+msgid "Yanlış kesir!"
+msgstr "Fracție greșită!"
+
+msgid "Pizza Ustası"
+msgstr "Maestrul pizzei"
+
+msgid "Pizza / İksir Ustası"
+msgstr "Maestrul pizzei / poțiunilor"
+
+msgid "Basit kesirler"
+msgstr "Fracții simple"
+
+msgid "Denk kesirler"
+msgstr "Fracții echivalente"
+
+msgid "Toplama ve bileşik"
+msgstr "Adunare și numere mixte"
+
+msgid "Paydalar 2, 3, 4"
+msgstr "Numitori 2, 3, 4"
+
+msgid "1/2 iste, 8 dilimle yap"
+msgstr "Se cere 1/2, fă din 8 felii"
+
+msgid "Sipariş paydası kilitli"
+msgstr "Numitorul comenzii este blocat"
+
+msgid "İki tepsi"
+msgstr "Două tăvi"
+
+msgid "PİZZA"
+msgstr "PIZZA"
+
+msgid "İKSİR"
+msgstr "POȚIUNE"
+
+msgid "BAŞLA!"
+msgstr "START!"
+
+msgid "USTA ŞEF ×1,5"
+msgstr "MAESTRU BUCĂTAR ×1,5"
+
+msgid "SERİ"
+msgstr "SERIE"
+
+msgid "SİPARİŞ {}"
+msgstr "COMANDA {}"
+
+msgid "TEZGAH"
+msgstr "TEJGHEA"
+
+msgid "{} tam"
+msgstr "{} întregi"
+
+msgid "{} tam {}"
+msgstr "{} întregi {}"
+
+msgid "2 tepsi"
+msgstr "2 tăvi"
+
+msgid "{}'lik dilim"
+msgstr "{} felii"
+
+msgid "BÖL"
+msgstr "TAIE"
+
+msgid "TEMİZLE"
+msgstr "GOLEȘTE"
+
+msgid "SERVİS ET!"
+msgstr "SERVEȘTE!"
+
+msgid "Siparişleri oku, hazırlan!"
+msgstr "Citește comenzile și pregătește-te!"
+
+msgid "Mod: {} ({})  ·  {}  ·  {} sn"
+msgstr "Mod: {} ({})  ·  {}  ·  {} s"
+
+msgid "{} puan"
+msgstr "{} puncte"
+
+msgid "Doğru servis: {}"
+msgstr "Serviri corecte: {}"
+
+msgid "Yanlış servis: {}"
+msgstr "Serviri greșite: {}"
+
+msgid "En uzun seri: {}{}"
+msgstr "Cea mai lungă serie: {}{}"
+
+msgid "  (Usta Şef!)"
+msgstr "  (Maestru bucătar!)"
+
+msgid "TEMA: {}"
+msgstr "TEMĂ: {}"
+
+msgid "SÜRE: {} sn"
+msgstr "TIMP: {} s"
+
+msgid "PİZZA USTASI"
+msgstr "MAESTRUL PIZZEI"
+
+msgid "İKSİR USTASI"
+msgstr "MAESTRUL POȚIUNILOR"
+
+msgid "Kesir Mutfağı"
+msgstr "Bucătăria fracțiilor"
+
+msgid "Müşterinin istediği kesri tepsinde hazırla, SERVİS ET!"
+msgstr "Prepară pe tavă fracția cerută de client și SERVEȘTE!"
+
+msgid "1/2 = 2/4 = 4/8     denk kesirler de kabul!"
+msgstr "1/2 = 2/4 = 4/8     și fracțiile echivalente sunt bune!"
+
+msgid "Sol yarı 1. oyuncu (mavi), sağ yarı 2. oyuncu (turuncu). Paydayı seç, dilimlere dokun ya da parmağını sürükle."
+msgstr "Stânga: jucătorul 1 (albastru), dreapta: jucătorul 2 (portocaliu). Alege numitorul, atinge feliile sau trage cu degetul."
+
+msgid "Doğru servis +100 puan; üst üste 3 doğru = USTA ŞEF, sonraki her doğru ×1,5. Yanlış servis 1,5 sn bekletir."
+msgstr "Servire corectă +100 puncte; 3 la rând = MAESTRU BUCĂTAR, apoi fiecare corectă ×1,5. O greșeală costă 1,5 s."
+
+msgid "Süre bitince en çok puanı olan kazanır."
+msgstr "La sfârșitul timpului câștigă cine are mai multe puncte."
+
+msgid "İki kişilik, dokunmatik tahta için kesirler oyunu (pizza ya da iksir)"
+msgstr "Joc cu fracții pentru doi pe tablă tactilă (pizza sau poțiune)"
+
+msgid "Yeni görev!"
+msgstr "Misiune nouă!"
+
+msgid "Önce şekil çiz!"
+msgstr "Desenează întâi o figură!"
+
+msgid "Yanlış şekil!"
+msgstr "Figură greșită!"
+
+msgid "KRİTİK VURUŞ!"
+msgstr "LOVITURĂ CRITICĂ!"
+
+msgid "Kritik vuruş!"
+msgstr "Lovitură critică!"
+
+msgid "Kale yıkıldı!"
+msgstr "Castelul a căzut!"
+
+msgid "Alan Savunması"
+msgstr "Apărarea ariei"
+
+msgid "GÖREV {}  ·  {}"
+msgstr "MISIUNEA {}  ·  {}"
+
+msgid "KRİTİK +10"
+msgstr "CRITIC +10"
+
+msgid "Alan: {} br²"
+msgstr "Arie: {} u²"
+
+msgid "Alan: {} br²   Çevre: {} br"
+msgstr "Arie: {} u²   Perimetru: {} u"
+
+msgid "   ({} parça!)"
+msgstr "   ({} bucăți!)"
+
+msgid "Canlı sayaç kapalı: alanı kendin hesapla"
+msgstr "Contor oprit: calculează singur aria"
+
+msgid "KİLİTLİ {} sn"
+msgstr "BLOCAT {} s"
+
+msgid "SÜRE DOLDU! Örnek çözüm:"
+msgstr "TIMP EXPIRAT! Exemplu de rezolvare:"
+
+msgid "GÖREV {}"
+msgstr "MISIUNEA {}"
+
+msgid "Görev kartını oku!"
+msgstr "Citește cardul misiunii!"
+
+msgid "ARAÇ (değiştir)"
+msgstr "UNEALTĂ (schimbă)"
+
+msgid "ARAÇ"
+msgstr "UNEALTĂ"
+
+msgid "İNŞA ET / ATEŞLE!"
+msgstr "CONSTRUIEȘTE / FOC!"
+
+msgid "KRİTİK −{}"
+msgstr "CRITIC −{}"
+
+msgid "Mod: {} ({})  ·  {} görev"
+msgstr "Mod: {} ({})  ·  {} misiuni"
+
+msgid "Kale canı: {} / 100"
+msgstr "Viața castelului: {} / 100"
+
+msgid "Doğru şekil: {}  (kritik {})"
+msgstr "Figuri corecte: {}  (critice {})"
+
+msgid "Yanlış şekil: {}"
+msgstr "Figuri greșite: {}"
+
+msgid "Hiç şekil göndermedin!"
+msgstr "Nu ai trimis nicio figură!"
+
+msgid "CANLI SAYAÇ: AÇIK"
+msgstr "CONTOR: DA"
+
+msgid "CANLI SAYAÇ: KAPALI"
+msgstr "CONTOR: NU"
+
+msgid "ALAN SAVUNMASI"
+msgstr "APĂRAREA ARIEI"
+
+msgid "Kale İnşası"
+msgstr "Construirea castelului"
+
+msgid "Görevdeki şekli ızgarada çiz, İNŞA ET / ATEŞLE ile rakip kaleyi vur!"
+msgstr "Desenează figura cerută și lovește castelul rival cu CONSTRUIEȘTE / FOC!"
+
+msgid "Alan = a × b      Çevre = 2 × (a + b)"
+msgstr "Arie = a × b      Perimetru = 2 × (a + b)"
+
+msgid "Sol yarı 1. oyuncu (mavi), sağ yarı 2. oyuncu (turuncu). Parmağını sürükle: dikdörtgen tara ya da kare boya."
+msgstr "Stânga: jucătorul 1 (albastru), dreapta: jucătorul 2 (portocaliu). Trage cu degetul: trasează un dreptunghi sau colorează pătrățele."
+
+msgid "Doğru şekil 25 hasar; en kısa çevre/en büyük alan ya da 3 sn altı +10 KRİTİK. Yanlış şekil 1,5 sn kilitler."
+msgstr "Figură corectă: 25 daune; perimetru minim/arie maximă sau sub 3 s: +10 CRITIC. O figură greșită blochează 1,5 s."
+
+msgid "Temel alan"
+msgstr "Arie de bază"
+
+msgid "Alan ve çevre ilişkisi"
+msgstr "Arie și perimetru"
+
+msgid "Birleşik şekil, dik üçgen"
+msgstr "Figură compusă, triunghi"
+
+msgid "Alanı verilen kare"
+msgstr "Pătrate și dreptunghiuri"
+
+msgid "ve dikdörtgenler"
+msgstr "cu aria dată"
+
+msgid "Aynı alan, farklı çevre;"
+msgstr "Aceeași arie, alt perimetru;"
+
+msgid "en kısa çevre, en büyük alan"
+msgstr "perimetru minim, arie maximă"
+
+msgid "L, T gibi tek parça şekiller"
+msgstr "Figuri dintr-o bucată ca L, T"
+
+msgid "ve köşeden dik üçgen"
+msgstr "și triunghi dreptunghic"
+
+msgid "DİKDÖRTGEN"
+msgstr "DREPTUNGHI"
+
+msgid "SERBEST"
+msgstr "LIBER"
+
+msgid "DİK ÜÇGEN"
+msgstr "TRIUNGHI DREPTUNGHIC"
+
+msgid "Alanı {}"
+msgstr "Arie {}:"
+
+msgid "olan bir dikdörtgen çiz"
+msgstr "desenează un dreptunghi"
+
+msgid "olan bir kare çiz"
+msgstr "desenează un pătrat"
+
+msgid "Alanı {}, çevresi {} br"
+msgstr "Arie {}, perimetru {} u:"
+
+msgid "olan dikdörtgen çiz"
+msgstr "desenează dreptunghiul"
+
+msgid "Alanı {} olan,"
+msgstr "Arie {}:"
+
+msgid "çevresi EN KISA dikdörtgen"
+msgstr "dreptunghi cu perimetru MINIM"
+
+msgid "Çevresi {} br olan,"
+msgstr "Perimetru {} u:"
+
+msgid "alanı EN BÜYÜK dikdörtgen"
+msgstr "dreptunghi cu arie MAXIMĂ"
+
+msgid "olan tek parça şekil"
+msgstr "figură dintr-o bucată"
+
+msgid "Alanı {} olan"
+msgstr "Arie {}:"
+
+msgid "bir dik üçgen çiz"
+msgstr "desenează un triunghi dreptunghic"
+
+msgid "örnek şekil"
+msgstr "figură exemplu"
+
+msgid "Alan {}, istenen {}"
+msgstr "Arie {}, cerută {}"
+
+msgid "Köşeden köşeye dik üçgen çizmelisin"
+msgstr "Desenează un triunghi dreptunghic din colț în colț"
+
+msgid "Birim karelerle şekil çizmelisin"
+msgstr "Desenează figura cu pătrate unitate"
+
+msgid "Şekil kopuk: {} parça"
+msgstr "Figură ruptă: {} bucăți"
+
+msgid "Bu şekil dikdörtgen değil"
+msgstr "Această figură nu este dreptunghi"
+
+msgid "{} × {} kare değil, kenarlar eşit olmalı"
+msgstr "{} × {} nu este pătrat, laturile trebuie să fie egale"
+
+msgid "Çevre {} br, istenen {} br"
+msgstr "Perimetru {} u, cerut {} u"
+
+msgid "Çevre {} br; daha kısası var"
+msgstr "Perimetru {} u; există unul mai mic"
+
+msgid "Alan {}; daha büyüğü var"
+msgstr "Arie {}; există una mai mare"
+
+msgid "Şeklin içinde boşluk var"
+msgstr "Este un gol în figură"
+
+msgid "İki kişilik, dokunmatik tahta için alan, çevre ve kale savaşı oyunu"
+msgstr "Joc cu arii, perimetre și castele pentru doi pe tablă tactilă"
+
+msgid "iki kefeden taş"
+msgstr "ia piatră de pe ambele talere"
+
+msgid "iki kefeye taş"
+msgstr "piatră pe ambele talere"
+
+msgid "iki kefeden x"
+msgstr "ia x de pe ambele talere"
+
+msgid "iki kefeyi böl"
+msgstr "împarte ambele talere"
+
+msgid "Sol"
+msgstr "Stânga"
+
+msgid "Sağ"
+msgstr "Dreapta"
+
+msgid "{} kefede taş yok, {} balon var: −{} yapılamaz!"
+msgstr "{}: nu sunt pietre, sunt {} baloane: −{} nu se poate!"
+
+msgid "{} kefede {} taş yok (yalnız {} taş var)!"
+msgstr "{}: nu sunt {} pietre (doar {})!"
+
+msgid "{} kefede x kutusu yok!"
+msgstr "{}: nu există cutie x!"
+
+msgid "x kutusu"
+msgstr "cutii x"
+
+msgid "taş"
+msgstr "pietre"
+
+msgid "{} kefedeki {} {} {}'{} eşit bölünmez!"
+msgstr "{0}: {1} {2} nu se împart la {3}!"
+
+msgid "Kefe taşar! Önce çıkarmayı dene."
+msgstr "Talerul dă pe dinafară! Încearcă întâi să scazi."
+
+msgid "Bölünecek bir şey yok!"
+msgstr "Nu este nimic de împărțit!"
+
+msgid "İpucu: iki kefeden de x çıkar (−x)."
+msgstr "Indiciu: ia x de pe ambele talere (−x)."
+
+msgid "İpucu: {} balonu dengelemek için iki kefeye de {} taş ekle."
+msgstr "Indiciu: pentru a echilibra {} baloane, pune {} pietre pe ambele talere."
+
+msgid "İpucu: soldaki {} taşı iki kefeden de çıkar."
+msgstr "Indiciu: ia de pe ambele talere cele {} pietre din stânga."
+
+msgid "İpucu: iki kefeyi de {}'{} böl."
+msgstr "Indiciu: împarte ambele talere la {0}."
+
+msgid "İpucu: x yalnız kaldı!"
+msgstr "Indiciu: x a rămas singur!"
+
+msgid "Tek adımlı"
+msgstr "Un pas"
+
+msgid "İki adımlı"
+msgstr "Doi pași"
+
+msgid "İki tarafta x"
+msgstr "x în ambele părți"
+
+msgid "Hiç hamle yapmadın!"
+msgstr "Nu ai făcut nicio mutare!"
+
+msgid "Hiç geçersiz hamle yok!"
+msgstr "Nicio mutare nevalidă!"
+
+msgid "Hiç hata yok, daha hızlı olmalısın!"
+msgstr "Nicio greșeală, dar trebuie să fii mai rapid!"
+
+msgid "{} iken {}"
+msgstr "{} → {}"
+
+msgid "Geçersiz hamle: {}"
+msgstr "Mutare nevalidă: {}"
+
+msgid "Geçersiz hamle!"
+msgstr "Mutare nevalidă!"
+
+msgid "{} adımda, en kısa yoldan!"
+msgstr "În {} pași, pe drumul cel mai scurt!"
+
+msgid "{} adımda çözdün (en kısası {} adım)"
+msgstr "Rezolvată în {} pași (minimul este {})"
+
+msgid "Terazi Büyücüsü"
+msgstr "Vrăjitorul balanței"
+
+msgid "DENGEYİ KUR!"
+msgstr "REFĂ ECHILIBRUL!"
+
+msgid "ÇÖZÜLEN {}"
+msgstr "REZOLVATE {}"
+
+msgid "DENKLEM {}"
+msgstr "ECUAȚIA {}"
+
+msgid "DENKLEM {} · {} adım · başta: {}"
+msgstr "ECUAȚIA {} · {} pași · început: {}"
+
+msgid "BAŞA DÖN"
+msgstr "DE LA CAPĂT"
+
+msgid "İki kefeye hep aynı işlemi yap, x'i yalnız bırak!"
+msgstr "Fă mereu același lucru pe ambele talere și lasă-l pe x singur!"
+
+msgid "Mod: {} ({})  ·  {} sn"
+msgstr "Mod: {} ({})  ·  {} s"
+
+msgid "{} denklem çözüldü"
+msgstr "{} ecuații rezolvate"
+
+msgid "Puan: {}"
+msgstr "Puncte: {}"
+
+msgid "En kısa yoldan çözülen: {}"
+msgstr "Rezolvate pe drumul cel mai scurt: {}"
+
+msgid "TERAZİ BÜYÜCÜSÜ"
+msgstr "VRĂJITORUL BALANȚEI"
+
+msgid "Denklem Dengesi"
+msgstr "Echilibrul ecuațiilor"
+
+msgid "Her iki kefeye hep aynı işlemi yap: terazi dengede kalsın, x yalnız kalsın!"
+msgstr "Fă mereu același lucru pe ambele talere: balanța rămâne în echilibru și x rămâne singur!"
+
+msgid "x kutusu = bilinmeyen   ·   taş = +1   ·   balon = −1"
+msgstr "cutia x = necunoscuta   ·   piatră = +1   ·   balon = −1"
+
+msgid "Sol yarı 1. oyuncu (mavi), sağ yarı 2. oyuncu (turuncu). Sol kefede x tek başına kalınca denklem çözülür: +100 puan."
+msgstr "Stânga: jucătorul 1 (albastru), dreapta: jucătorul 2 (portocaliu). Când x rămâne singur pe talerul stâng, ecuația e rezolvată: +100 puncte."
+
+msgid "Olmayan taşı çıkarmak ya da eşit bölünmeyeni bölmek geçersizdir: terazi sarsılır, 1 sn bekletir."
+msgstr "Nu poți lua pietre care nu există sau împărți ce nu se împarte: balanța tremură, aștepți 1 s."
+
+msgid "Süre bitince en çok denklem çözen kazanır."
+msgstr "La sfârșitul timpului câștigă cine a rezolvat mai multe ecuații."
+
+msgid "İki kişilik, dokunmatik tahta için birinci dereceden denklem oyunu"
+msgstr "Joc cu ecuații de gradul întâi pentru doi pe tablă tactilă"
+
+msgid "1. bölge"
+msgstr "Cadranul 1"
+
+msgid "4 bölge, negatifler"
+msgstr "4 cadrane, negative"
+
+msgid "4 bölge, zor şıklar"
+msgstr "4 cadrane, variante grele"
+
+msgid "Koordinatlar 0 … 6"
+msgstr "Coordonate 0 … 6"
+
+msgid "3 gemi · 3 şık"
+msgstr "3 nave · 3 variante"
+
+msgid "Koordinatlar −5 … 5"
+msgstr "Coordonate −5 … 5"
+
+msgid "4 gemi · 3 şık"
+msgstr "4 nave · 3 variante"
+
+msgid "4 gemi · 4 şık (işaret, yer)"
+msgstr "4 nave · 4 variante (semn, ordine)"
+
+msgid "x ile y yer değiştirmiş! Önce x (yatay), sonra y (dikey)."
+msgstr "x și y sunt inversate! Întâi x (orizontal), apoi y (vertical)."
+
+msgid "x doğru, y yanlış."
+msgstr "x corect, y greșit."
+
+msgid "y doğru, x yanlış."
+msgstr "y corect, x greșit."
+
+msgid "İşaretlere dikkat: eksi sol ve aşağı!"
+msgstr "Atenție la semne: minus înseamnă stânga și jos!"
+
+msgid "x ve y ikisi de yanlış."
+msgstr "x și y sunt amândouă greșite."
+
+msgid "AMİRAL GEMİSİ"
+msgstr "NAVA AMIRAL"
+
+msgid "ANA GEMİ"
+msgstr "NAVA-MAMĂ"
+
+msgid "KRUVAZÖR"
+msgstr "CRUCIȘĂTOR"
+
+msgid "AVCI"
+msgstr "VÂNĂTOR"
+
+msgid "Filo yok edildi!"
+msgstr "Flotă distrusă!"
+
+msgid "Hiç atış yapmadın!"
+msgstr "Nu ai tras deloc!"
+
+msgid "Hiç koordinat hatası yok!"
+msgstr "Nicio greșeală de coordonate!"
+
+msgid "Koordinatlara daha dikkatli bak!"
+msgstr "Uită-te mai atent la coordonate!"
+
+msgid "{} noktasına zaten ateş ettin"
+msgstr "Ai tras deja în {}"
+
+msgid "Başka bir noktaya nişan al."
+msgstr "Țintește alt punct."
+
+msgid "{} noktası → {} seçildi"
+msgstr "Punctul {} → ai ales {}"
+
+msgid "Hatalı koordinat! Bu nokta {}"
+msgstr "Coordonată greșită! Acest punct este {}"
+
+msgid "Hatalı koordinat!"
+msgstr "Coordonată greșită!"
+
+msgid "{} boş"
+msgstr "{} gol"
+
+msgid "Burada gemi yok."
+msgstr "Aici nu este nicio navă."
+
+msgid "{}  {} İSABET"
+msgstr "{}  {} LOVIT"
+
+msgid "Geminin devamı yatay ya da dikey komşu noktada!"
+msgstr "Restul navei este într-un punct vecin, orizontal sau vertical!"
+
+msgid "Düşman filosu yok edildi!"
+msgstr "Flota inamică a fost distrusă!"
+
+msgid "{} gemi kaldı"
+msgstr "Au rămas {} nave"
+
+msgid "{} BATTI!"
+msgstr "{} SCUFUNDAT!"
+
+msgid "Gemi batırıldı!"
+msgstr "Navă scufundată!"
+
+msgid "Uzay Gemisi"
+msgstr "Nava spațială"
+
+msgid "Uzay Gemisi Koordinat Savaşı"
+msgstr "Nava spațială: războiul coordonatelor"
+
+msgid "kalan süre"
+msgstr "timp rămas"
+
+msgid "ATEŞ SERBEST!"
+msgstr "FOC!"
+
+msgid "İSABET {}"
+msgstr "LOVITURI {}"
+
+msgid "DÜŞMAN FİLOSU · BATAN {}/{}"
+msgstr "FLOTA INAMICĂ · SCUFUNDATE {}/{}"
+
+msgid "Bu noktanın koordinatı? Seç ve ateş et!"
+msgstr "Ce coordonată are acest punct? Alege și trage!"
+
+msgid "RADAR KİLİTLİ"
+msgstr "RADAR BLOCAT"
+
+msgid "Düşman filosu radarında gizli: nişan al, koordinatı seç, ateş et!"
+msgstr "Flota inamică este ascunsă pe radarul tău: țintește, alege coordonata, trage!"
+
+msgid "DÜŞMAN FİLOSU YOK EDİLDİ!"
+msgstr "FLOTA INAMICĂ DISTRUSĂ!"
+
+msgid "Mod: {} ({})  ·  {} dk"
+msgstr "Mod: {} ({})  ·  {} min"
+
+msgid "{}/{} gemi batırdı"
+msgstr "a scufundat {}/{} nave"
+
+msgid "Puan: {}  ·  İsabet: {}  ·  Boş: {}"
+msgstr "Puncte: {}  ·  Lovituri: {}  ·  Goale: {}"
+
+msgid "Koordinat hatası: {}"
+msgstr "Greșeli de coordonate: {}"
+
+msgid "SÜRE: {} dk"
+msgstr "TIMP: {} min"
+
+msgid "UZAY GEMİSİ"
+msgstr "NAVA SPAȚIALĂ"
+
+msgid "Koordinat Savaşı"
+msgstr "Războiul coordonatelor"
+
+msgid "(x, y): önce x (yatay), sonra y (dikey)"
+msgstr "(x, y): întâi x (orizontal), apoi y (vertical)"
+
+msgid "Sol yarı 1. oyuncu (mavi), sağ yarı 2. oyuncu (turuncu); ikiniz aynı anda oynarsınız."
+msgstr "Stânga: jucătorul 1 (albastru), dreapta: jucătorul 2 (portocaliu); jucați în același timp."
+
+msgid "Parmağını kesişime koy, kaydırarak düzelt, kaldır; çıkan şıklardan doğru koordinatı seç."
+msgstr "Pune degetul pe o intersecție, glisează pentru ajustare, ridică-l; alege coordonata corectă."
+
+msgid "İsabet olunca geminin devamını yatay ya da dikey komşu noktalarda ara (gemiler birbirine değmez)."
+msgstr "După o lovitură, caută restul navei în punctele vecine orizontale sau verticale (navele nu se ating)."
+
+msgid "Yanlış koordinat seçersen radar 1 sn kilitlenir. Düşman filosunu ilk batıran kazanır."
+msgstr "La o coordonată greșită radarul se blochează 1 s. Câștigă cine scufundă primul flota inamică."
+
+msgid "İki kişilik, dokunmatik tahta için koordinat düzleminde Amiral Battı"
+msgstr "Bătălie navală în planul de coordonate pentru doi pe tablă tactilă"
+
+msgid "YZ"
+msgstr "IA"
+
+msgid "Kargu servisine bağlanılıyor…"
+msgstr "Conectare la serviciul Kargu…"
+
+msgid "Genel bakış"
+msgstr "Prezentare generală"
+
+msgid "Ağ"
+msgstr "Rețea"
+
+msgid "İzinler"
+msgstr "Permisiuni"
+
+msgid "Güvende"
+msgstr "În siguranță"
+
+msgid "Dikkat"
+msgstr "Atenție"
+
+msgid "Tehdit"
+msgstr "Amenințare"
+
+msgid "Bağlantı yok"
+msgstr "Fără conexiune"
+
+msgid "Yönetici yetkisi"
+msgstr "Drepturi de administrator"
+
+msgid "Yalnız izleme yetkisi"
+msgstr "Doar vizualizare"
+
+msgid "Servis bağlantısı yok"
+msgstr "Fără conexiune la serviciu"
+
+msgid "Olayları incele"
+msgstr "Verifică evenimentele"
+
+msgid "SON 24 SAAT"
+msgstr "ULTIMELE 24 DE ORE"
+
+msgid "Birleştirilen tekrar"
+msgstr "Repetări grupate"
+
+msgid "MERKEZÎ YÖNETİM"
+msgstr "ADMINISTRARE CENTRALĂ"
+
+msgid "Olayları Uzak Yönetim sunucusuna gönder"
+msgstr "Trimite evenimentele la serverul de Administrare la distanță"
+
+msgid "Sunucu koruyucu eylem yapabilsin"
+msgstr "Permite serverului acțiuni de protecție"
+
+msgid "Açıkken sunucu yöneticisi bu makinede süreci sonlandırabilir, USB cihazını engelleyebilir ve dosyayı karantinaya alabilir. İzin veren eylemler (cihaza izin, izin listesi) yalnız kargu.conf'ta 'uzak_eylem = hepsi' ile açılır."
+msgstr "Când este activat, administratorul serverului poate opri procese, bloca dispozitive USB și pune fișiere în carantină pe acest calculator. Acțiunile care acordă permisiuni (dispozitiv, lista permisă) se activează doar cu 'uzak_eylem = hepsi' în kargu.conf."
+
+msgid "YAPAY ZEKÂ"
+msgstr "INTELIGENȚĂ ARTIFICIALĂ"
+
+msgid "SİSTEM SERTLİĞİ"
+msgstr "ÎNTĂRIREA SISTEMULUI"
+
+msgid "önerilen çekirdek ayarı uygun"
+msgstr "setări recomandate ale nucleului în regulă"
+
+msgid "Sertleştir"
+msgstr "Întărește"
+
+msgid "SON ÖNEMLİ OLAYLAR"
+msgstr "ULTIMELE EVENIMENTE IMPORTANTE"
+
+msgid "Yüksek ya da kritik önemde olay yok."
+msgstr "Niciun eveniment de gravitate ridicată sau critică."
+
+msgid "Ara: süreç, dosya, IP…"
+msgstr "Caută: proces, fișier, IP…"
+
+msgid "Önemli"
+msgstr "Importante"
+
+msgid "Bu süzgeçte olay yok."
+msgstr "Niciun eveniment pentru acest filtru."
+
+msgid "← Liste"
+msgstr "← Listă"
+
+msgid "NE OLDU?"
+msgstr "CE S-A ÎNTÂMPLAT?"
+
+msgid "NEDEN ÖNEMLİ?"
+msgstr "DE CE ESTE IMPORTANT?"
+
+msgid "NE YAPABİLİRSİNİZ?"
+msgstr "CE PUTEȚI FACE?"
+
+msgid "Eylemler için yönetici ('{}') grubunda olmanız gerekir."
+msgstr "Pentru acțiuni trebuie să fiți în grupul administratorilor ('{}')."
+
+msgid "YZ'ye yeniden sor"
+msgstr "Întreabă din nou IA"
+
+msgid "YZ'ye sor"
+msgstr "Întreabă IA"
+
+msgid "TEKNİK AYRINTI"
+msgstr "DETALII TEHNICE"
+
+msgid "Açık portlar ve bağlantılar"
+msgstr "Porturi deschise și conexiuni"
+
+msgid "Bağlantılar"
+msgstr "Conexiuni"
+
+msgid "Ara: port, süreç…"
+msgstr "Caută: port, proces…"
+
+msgid "YEREL"
+msgstr "LOCAL"
+
+msgid "UZAK"
+msgstr "LA DISTANȚĂ"
+
+msgid "SÜREÇ"
+msgstr "PROCES"
+
+msgid "KULLANICI"
+msgstr "UTILIZATOR"
+
+msgid "USB cihazları"
+msgstr "Dispozitive USB"
+
+msgid "Politika: izin listesinde olmayan yeni cihazlar engellenir."
+msgstr "Politică: dispozitivele noi care nu sunt pe lista permisă sunt blocate."
+
+msgid "Politika: yeni cihazlar için uyarılır, engellenmez. Ayarlar'dan değiştirebilirsiniz."
+msgstr "Politică: pentru dispozitivele noi apare un avertisment, nu se blochează. Se poate schimba din Setări."
+
+msgid "Takılı USB cihazı yok."
+msgstr "Niciun dispozitiv USB conectat."
+
+msgid "Engelli"
+msgstr "Blocat"
+
+msgid "Güvenilir"
+msgstr "De încredere"
+
+msgid "Tanınmıyor"
+msgstr "Necunoscut"
+
+msgid "{} · veri yolu {} · {}"
+msgstr "{} · magistrala {} · {}"
+
+msgid "Güven"
+msgstr "Acordă încredere"
+
+msgid "Etkinleştir"
+msgstr "Activează"
+
+msgid "İzin listesi"
+msgstr "Lista permisă"
+
+msgid "Buradaki cihaz, süreç, port ve dosyalar için uyarı verilmez; engelle politikasında izin verilir."
+msgstr "Nu există avertismente pentru dispozitivele, procesele, porturile și fișierele de aici; politica de blocare le lasă să treacă."
+
+msgid "vid:pid:seri  (ör. 046d:c52b:*)"
+msgstr "vid:pid:serie  (ex. 046d:c52b:*)"
+
+msgid "sha256 özeti (64 karakter)"
+msgstr "amprentă sha256 (64 de caractere)"
+
+msgid "Karantinadaki dosyalar çalıştırılamaz ve okunamaz. Geri yüklenen dosyanın çalıştırma izni kaldırılır."
+msgstr "Fișierele din carantină nu pot fi rulate sau citite. Un fișier restaurat își pierde dreptul de execuție."
+
+msgid "Karantina boş."
+msgstr "Carantina este goală."
+
+msgid "Geri yükle"
+msgstr "Restaurează"
+
+msgid "Kalıcı sil"
+msgstr "Șterge definitiv"
+
+msgid "Ayarları değiştirmek için yönetici ('{}') grubunda olmanız gerekir."
+msgstr "Pentru a schimba setările trebuie să fiți în grupul administratorilor ('{}')."
+
+msgid "KORUMA POLİTİKASI"
+msgstr "POLITICA DE PROTECȚIE"
+
+msgid "Tanınmayan USB cihazlarını engelle"
+msgstr "Blochează dispozitivele USB necunoscute"
+
+msgid "Açıkken izin listesinde olmayan yeni cihaz (klavye taklidi yapan BadUSB dahil) yetkisiz kalır; Cihazlar sayfasından etkinleştirebilirsiniz."
+msgstr "Când este activată, un dispozitiv nou care nu este pe lista permisă (inclusiv un BadUSB care se dă drept tastatură) rămâne neautorizat; îl puteți activa din pagina Dispozitive."
+
+msgid "Geçici dizinlerden çalıştırmayı engelle"
+msgstr "Blochează rularea din dosare temporare"
+
+msgid "/tmp, /dev/shm ve İndirilenler'deki programlar ile ters kabuk / curl|sh içeren betikler çalıştırılamaz. Güvendiğiniz dosyaya izin listesinden izin verin."
+msgstr "Programele din /tmp, /dev/shm și Descărcări și scripturile cu shell invers / curl|sh nu pot fi rulate. Permiteți fișierele de încredere din lista permisă."
+
+msgid "Olayları yerel YZ ile açıkla (Ollama)"
+msgstr "Explică evenimentele cu IA locală (Ollama)"
+
+msgid "Model"
+msgstr "Model"
+
+msgid "YZ yanıt vermezse ya da süre dolarsa kural motoru kesintisiz çalışır. Telemetri bu makineden çıkmaz."
+msgstr "Dacă IA nu răspunde sau timpul expiră, motorul de reguli continuă fără întrerupere. Telemetria nu părăsește acest calculator."
+
+msgid "{} / {} ayar uygun"
+msgstr "{} / {} setări în regulă"
+
+msgid "Önerilen profili uygula"
+msgstr "Aplică profilul recomandat"
+
+msgid "GÖRÜNÜM"
+msgstr "ASPECT"
+
+msgid "Koyu mod (tüm masaüstü)"
+msgstr "Mod întunecat (tot desktopul)"
+
+msgid "Koruma kalkanı · saldırı tespit sistemi (HIDS)"
+msgstr "Scut de protecție · sistem de detectare a intruziunilor (HIDS)"
+
+msgid "SÜRÜM"
+msgstr "VERSIUNE"
+
+msgid "Panel"
+msgstr "Panou"
+
+msgid "Servis (kargud)"
+msgstr "Serviciu (kargud)"
+
+msgid "bağlantı yok"
+msgstr "fără conexiune"
+
+msgid "Çalışma kipi"
+msgstr "Mod de lucru"
+
+msgid "Yapay zekâ"
+msgstr "Inteligență artificială"
+
+msgid "açık · {}"
+msgstr "pornită · {}"
+
+msgid "kapalı (kural motoru)"
+msgstr "oprită (motor de reguli)"
+
+msgid "NE YAPAR"
+msgstr "CE FACE"
+
+msgid "Kargu bu bilgisayarı sürekli izler ve şüpheli davranışları anında bildirir:"
+msgstr "Kargu supraveghează permanent acest calculator și anunță imediat comportamentele suspecte:"
+
+msgid "Geçici dizinlerden çalıştırılan programlar, curl | sh ve ters kabuk girişimleri"
+msgstr "Programe rulate din dosare temporare, încercări de curl | sh și shell invers"
+
+msgid "ptrace ile süreç enjeksiyonu, LD_PRELOAD ve çekirdek modülü yükleme"
+msgstr "Injectare în procese cu ptrace, LD_PRELOAD și încărcare de module ale nucleului"
+
+msgid "Yeni dinleyen portlar, yeni dış bağlantılar ve ani trafik sıçramaları"
+msgstr "Porturi noi în ascultare, conexiuni externe noi și creșteri bruște de trafic"
+
+msgid "Takılan USB cihazları (BadUSB dahil) ve izin listesi"
+msgstr "Dispozitivele USB conectate (inclusiv BadUSB) și lista permisă"
+
+msgid "Çekirdek güvenlik (sysctl) ayarlarındaki zayıflıklar"
+msgstr "Slăbiciuni în setările de securitate ale nucleului (sysctl)"
+
+msgid "Her olay önem derecesiyle birlikte Türkçe açıklanır ve önerilen adımlar (süreci sonlandır, karantinaya al, izin ver) tek tıkla uygulanabilir."
+msgstr "Fiecare eveniment este explicat clar, împreună cu gravitatea lui, iar pașii sugerați (oprește procesul, carantină, permite) se aplică cu o atingere."
+
+msgid "GİZLİLİK"
+msgstr "CONFIDENȚIALITATE"
+
+msgid "Olaylar bu makinede tutulur ve okulun Uzak Yönetim sunucusuna da gönderilir."
+msgstr "Evenimentele se păstrează pe acest calculator și se trimit și la serverul de Administrare la distanță al școlii."
+
+msgid "Olaylar yalnızca bu makinede tutulur; hiçbir veri dışarı gönderilmez."
+msgstr "Evenimentele se păstrează doar pe acest calculator; nu se trimit date în afară."
+
+msgid "Yapay zekâ açıklamaları yerel Ollama ile üretilir; YZ yoksa kural motoru kesintisiz çalışır."
+msgstr "Explicațiile IA sunt produse de Ollama local; fără IA, motorul de reguli continuă fără întrerupere."
+
+msgid "BELGELER VE LİSANS"
+msgstr "DOCUMENTE ȘI LICENȚĂ"
+
+msgid "Geliştiren: Anadolu Panteri · anadolupanteri.org.tr"
+msgstr "Dezvoltat de: Anadolu Panteri · anadolupanteri.org.tr"
+
+msgid "Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri altında dağıtılır."
+msgstr "Software liber, publicat sub GNU GPL 3.0 sau ulterioară."
+
+msgid "Kullanım kılavuzunu aç"
+msgstr "Deschide ghidul de utilizare"
+
+msgid "Kargu'ya erişim izni yok"
+msgstr "Fără permisiune de acces la Kargu"
+
+msgid "Kargu servisine ulaşılamıyor"
+msgstr "Serviciul Kargu nu poate fi contactat"
+
+msgid "Cihazı etkinleştir"
+msgstr "Activează dispozitivul"
+
+msgid "Önerilen sertliği uygula"
+msgstr "Aplică întărirea recomandată"
+
+msgid "tür: {}\nözne: {}\nişaretler: {}\n\n{}"
+msgstr "tip: {}\nsubiect: {}\nindicii: {}\n\n{}"
+
+msgid "YZ açıklaması ({}, {} ms)"
+msgstr "Explicația IA ({}, {} ms)"
+
+msgid "Kural motoru"
+msgstr "Motor de reguli"
+
+msgid "Son 24 saatte {} kritik olay"
+msgstr "{} evenimente critice în ultimele 24 de ore"
+
+msgid "Son 24 saatte {} önemli olay"
+msgstr "{} evenimente importante în ultimele 24 de ore"
+
+msgid "Bilgisayarınız korunuyor"
+msgstr "Calculatorul este protejat"
+
+msgid "{} gün {} saat"
+msgstr "{} z {} h"
+
+msgid "{} saat {} dk"
+msgstr "{} h {} min"
+
+msgid "Kargu {} · {} çalışıyor · USB: {} · çalıştırma: {}"
+msgstr "Kargu {} · rulează de {} · USB: {} · rulare: {}"
+
+msgid "Uzak Yönetim'e bağlı"
+msgstr "conectat la Administrarea la distanță"
+
+msgid "bağımsız (yalnız bu makine)"
+msgstr "independent (doar acest calculator)"
+
+msgid "Kapalı: Kargu yalnız bu makinede çalışır, hiçbir olay makineden çıkmaz."
+msgstr "Oprit: Kargu lucrează doar pe acest calculator, niciun eveniment nu iese din el."
+
+msgid "Olaylar bu makinenin kayıtlı olduğu Uzak Yönetim sunucusuna iletiliyor."
+msgstr "Evenimentele se transmit serverului de Administrare la distanță la care este înregistrat acest calculator."
+
+msgid "Açık ama iletilmiyor: makine Uzak Yönetim'e kayıtlı ve uzakyonetim-ajan servisi çalışıyor olmalı."
+msgstr "Pornit, dar nu se transmite: calculatorul trebuie să fie înregistrat la Administrarea la distanță și serviciul uzakyonetim-ajan să ruleze."
+
+msgid "Şu an yanıt vermiyor ({}); kural motoru çalışıyor."
+msgstr "Acum nu răspunde ({}); lucrează motorul de reguli."
+
+msgid "{} olay açıklandı."
+msgstr "{} evenimente explicate."
+
+msgid "Hazır; önemli olaylar Türkçe açıklanacak."
+msgstr "Gata; evenimentele importante vor fi explicate."
+
+msgid "Olaylar yalnız kural motoruyla değerlendiriliyor."
+msgstr "Evenimentele sunt evaluate doar de motorul de reguli."
+
+msgid "Hem klavye hem depolama gibi davranıyor: BadUSB olabilir."
+msgstr "Se comportă și ca tastatură, și ca stocare: poate fi BadUSB."
+
+msgid "Ağ adaptörü: trafik bu cihaz üzerinden çıkabilir."
+msgstr "Adaptor de rețea: traficul poate ieși prin acest dispozitiv."
+
+msgid "Klavye/fare sınıfı: tanımıyorsanız tuş enjekte edebilir."
+msgstr "Clasa tastatură/mouse: dacă nu îl recunoașteți, poate introduce apăsări de taste."
+
+msgid "Geçersiz hedef: {}"
+msgstr "Țintă nevalidă: {}"
+
+msgid "USB {} portunda artık cihaz yok."
+msgstr "Pe portul USB {} nu mai este niciun dispozitiv."
+
+msgid "USB {} portunda artık başka bir cihaz var: {} ({}). Olaydaki cihaz değil; işlem reddedilecek."
+msgstr "Pe portul USB {} este acum alt dispozitiv: {} ({}). Nu este cel din eveniment; acțiunea va fi refuzată."
+
+msgid "PID {} artık çalışmıyor."
+msgstr "PID {} nu mai rulează."
+
+msgid "PID {} artık başka bir sürece ait ({}); olaydaki süreç sona ermiş. İşlem reddedilecek."
+msgstr "PID {} aparține acum altui proces ({}); procesul din eveniment s-a încheiat. Acțiunea va fi refuzată."
+
+msgid "{} (PID {}, kullanıcı {}) sonlandırılacak. Kaydedilmemiş işi varsa kaybolur; açtığı portlar ve bağlantılar kapanır."
+msgstr "{} (PID {}, utilizator {}) va fi oprit. Munca nesalvată se pierde; porturile și conexiunile lui se închid."
+
+msgid "Süreç sonlandırılsın mı?"
+msgstr "Opriți procesul?"
+
+msgid "Dosya karantinaya alınsın mı?"
+msgstr "Puneți fișierul în carantină?"
+
+msgid "{}\n\nDosya taşınır ve çalıştırılamaz hale gelir. Karantina sayfasından geri yükleyebilirsiniz."
+msgstr "{}\n\nFișierul este mutat și nu mai poate fi rulat. Îl puteți restaura din pagina Carantină."
+
+msgid "Cihaz devre dışı bırakılsın mı?"
+msgstr "Dezactivați dispozitivul?"
+
+msgid "hemen çalışmayı bırakır."
+msgstr "încetează imediat să funcționeze."
+
+msgid "Cihaz etkinleştirilsin mi?"
+msgstr "Activați dispozitivul?"
+
+msgid "etkinleştirilecek. Klavye/fare gibi davranan tanımadığınız bir cihaz tuş vuruşu gönderebilir."
+msgstr "va fi activat. Un dispozitiv necunoscut care se comportă ca tastatură/mouse poate trimite apăsări de taste."
+
+msgid "Emin misiniz?"
+msgstr "Sigur?"
+
+msgid "USB {} hemen çalışmayı bırakır. Klavyeniz ya da farenizse bu cihazla geri alamazsınız."
+msgstr "USB {} încetează imediat să funcționeze. Dacă este tastatura sau mouse-ul dvs., nu puteți anula cu el."
+
+msgid "İzin kaldırılsın mı?"
+msgstr "Eliminați permisiunea?"
+
+msgid "{} {}\n\nBundan sonra bu öğe için yeniden uyarı verilir."
+msgstr "{} {}\n\nDe acum vor apărea din nou avertismente pentru acest element."
+
+msgid "Dosya geri yüklensin mi?"
+msgstr "Restaurați fișierul?"
+
+msgid "{}\n\nYalnız güvendiğiniz dosyaları geri yükleyin; çalıştırma izni kaldırılmış olarak döner."
+msgstr "{}\n\nRestaurați doar fișiere de încredere; revine fără drept de execuție."
+
+msgid "Kalıcı olarak silinsin mi?"
+msgstr "Ștergeți definitiv?"
+
+msgid "{}\n\nBu işlem geri alınamaz."
+msgstr "{}\n\nAceastă acțiune nu poate fi anulată."
+
+msgid "Tanınmayan USB cihazları engellenecek."
+msgstr "Dispozitivele USB necunoscute vor fi blocate."
+
+msgid "Yeni USB cihazları için yalnız uyarılacak."
+msgstr "Pentru dispozitivele USB noi va apărea doar un avertisment."
+
+msgid "Geçici dizinlerden ve tehlikeli betiklerin çalıştırılması engellenecek."
+msgstr "Va fi blocată rularea din dosare temporare și a scripturilor periculoase."
+
+msgid "Çalıştırmalar için yalnız uyarılacak."
+msgstr "Pentru rulări va apărea doar un avertisment."
+
+msgid "Önemli olaylar yerel YZ ile açıklanacak."
+msgstr "Evenimentele importante vor fi explicate cu IA locală."
+
+msgid "YZ kapatılacak; yalnız kural motoru çalışacak."
+msgstr "IA va fi oprită; va lucra doar motorul de reguli."
+
+msgid "Olaylar (süreç, dosya ve cihaz adları dahil) bu makinenin kayıtlı olduğu Uzak Yönetim sunucusuna gönderilecek ve orada saklanacak."
+msgstr "Evenimentele (cu numele proceselor, fișierelor și dispozitivelor) vor fi trimise la serverul de Administrare la distanță la care este înregistrat acest calculator și păstrate acolo."
+
+msgid "Kargu bağımsız çalışacak; olaylar artık sunucuya gönderilmeyecek."
+msgstr "Kargu va lucra independent; evenimentele nu se mai trimit la server."
+
+msgid "Sunucu yöneticisi bu makinede süreci sonlandırabilecek, cihaz engelleyebilecek ve karantinaya alabilecek."
+msgstr "Administratorul serverului va putea opri procese, bloca dispozitive și pune fișiere în carantină pe acest calculator."
+
+msgid "Sunucu yalnız izleyebilecek; eylem isteyemeyecek."
+msgstr "Serverul va putea doar să observe, fără să ceară acțiuni."
+
+msgid "Ayar değişecek."
+msgstr "Setarea se va schimba."
+
+msgid "Ayar değiştirilsin mi?"
+msgstr "Schimbați setarea?"
+
+msgid "{}\n\nKargu birkaç saniyeliğine yeniden başlar."
+msgstr "{}\n\nKargu repornește pentru câteva secunde."
+
+msgid "Önerilen sertlik uygulansın mı?"
+msgstr "Aplicați întărirea recomandată?"
+
+msgid "Çekirdek güvenlik ayarları (sysctl) şimdi değişir ve /etc/sysctl.d/99-kargu.conf ile kalıcı olur. Chromium/Firefox kum havuzunu bozan ayarlar profilde yoktur."
+msgstr "Setările de securitate ale nucleului (sysctl) se schimbă acum și rămân permanente prin /etc/sysctl.d/99-kargu.conf. Profilul nu conține setări care strică sandboxul Chromium/Firefox."
+
+msgid "Kılavuz açılamadı ({}): {}"
+msgstr "Ghidul nu a putut fi deschis ({}): {}"
+
+msgid "KRİTİK"
+msgstr "CRITIC"
+
+msgid "YÜKSEK"
+msgstr "RIDICAT"
+
+msgid "DÜŞÜK"
+msgstr "SCĂZUT"
+
+msgid "BİLGİ"
+msgstr "INFORMAȚIE"
+
+msgid "Koruma Kalkanı"
+msgstr "Scut de protecție"
+
+msgid "Tehditler, ağ, cihazlar ve yapay zekâ açıklamaları"
+msgstr "Amenințări, rețea, dispozitive și explicații IA"
+
+msgid "7z bulunamadı — `sudo apt install p7zip-full` komutuyla kurabilirsiniz"
+msgstr "7z nu a fost găsit — îl puteți instala cu `sudo apt install p7zip-full`"
+
+msgid "KARATECİ"
+msgstr "KARATIST"
+
+msgid "TEKVANDOCU"
+msgstr "TAEKWONDIST"
+
+msgid "MAVİ KARATECİ"
+msgstr "KARATIST ALBASTRU"
+
+msgid "MAVİ TEKVANDOCU"
+msgstr "TAEKWONDIST ALBASTRU"
+
+msgid "KARAKTERİNİ SEÇ"
+msgstr "ALEGE-ȚI PERSONAJUL"
+
+msgid "GERİ"
+msgstr "ÎNAPOI"
+
+msgid "RAKİPTE"
+msgstr "OCUPAT"
+
+msgid "saniye"
+msgstr "secunde"
+
+msgid "kilitli"
+msgstr "blocat"
+
+msgid "{}'{}"
+msgstr "{0}"
+
+msgid "{} br²"
+msgstr "{} u²"
+
+msgid "{},5 br²"
+msgstr "{},5 u²"
+
+msgid "{} {} sn"
+msgstr "{} {} s"
+
+msgid "uyar"
+msgstr "avertizează"
+
+msgid "engelle"
+msgstr "blochează"

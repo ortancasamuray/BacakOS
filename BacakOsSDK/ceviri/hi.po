@@ -1,0 +1,7005 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: hi\n"
+
+msgid "Oturum Yöneticisi"
+msgstr "सत्र प्रबंधक"
+
+msgid "Kullanıcı"
+msgstr "उपयोगकर्ता"
+
+msgid "Parola"
+msgstr "पासवर्ड"
+
+msgid "Oturum"
+msgstr "सत्र"
+
+msgid "Giriş yap"
+msgstr "लॉग इन करें"
+
+msgid "kullanıcı adı"
+msgstr "उपयोगकर्ता नाम"
+
+msgid "Gönder"
+msgstr "भेजें"
+
+msgid "İptal"
+msgstr "रद्द करें"
+
+msgid "Kapat"
+msgstr "बंद करें"
+
+msgid "Yeniden başlat"
+msgstr "फिर से चालू करें"
+
+msgid "Uyku"
+msgstr "स्लीप"
+
+msgid "Hazırda beklet"
+msgstr "हाइबरनेट"
+
+msgid "Görüntü yöneticisine bağlanılıyor…"
+msgstr "डिस्प्ले प्रबंधक से जुड़ रहा है…"
+
+msgid "Oturum başlatılıyor…"
+msgstr "सत्र शुरू हो रहा है…"
+
+msgid "Kimlik doğrulanıyor…"
+msgstr "पहचान जाँची जा रही है…"
+
+msgid "Ekran klavyesi açık"
+msgstr "ऑन-स्क्रीन कीबोर्ड चालू"
+
+msgid "Boşluk"
+msgstr "स्पेस"
+
+msgid "Sil"
+msgstr "मिटाएँ"
+
+msgid "Bir kullanıcı seçin."
+msgstr "कोई उपयोगकर्ता चुनें।"
+
+msgid "Kimlik doğrulama başarısız."
+msgstr "लॉगिन विफल रहा।"
+
+msgid "Parolanızın süresi dolmuş."
+msgstr "आपके पासवर्ड की अवधि समाप्त हो गई है।"
+
+msgid "Parola değiştirilemedi; yeniden giriş yapıp tekrar deneyin."
+msgstr "पासवर्ड नहीं बदला जा सका; फिर से लॉग इन करके दोबारा कोशिश करें।"
+
+msgid "Bu hesap şu anda kullanılamıyor."
+msgstr "यह खाता अभी इस्तेमाल नहीं किया जा सकता।"
+
+msgid "Öğrenci Modu"
+msgstr "विद्यार्थी मोड"
+
+msgid "PIN ile Giriş"
+msgstr "PIN से लॉगिन"
+
+msgid "QR ile Giriş"
+msgstr "QR से लॉगिन"
+
+msgid "ya da parolayla:"
+msgstr "या पासवर्ड से:"
+
+msgid "Öğretmen"
+msgstr "शिक्षक"
+
+msgid "Öğrenci"
+msgstr "विद्यार्थी"
+
+msgid "‹ Geri"
+msgstr "‹ वापस"
+
+msgid "Parolayla giriş (PIN belirlemek için)"
+msgstr "पासवर्ड से लॉगिन (PIN तय करने के लिए)"
+
+msgid "Bu hesap Bacak Onay'a kayıtlı değil. PIN ile girin ya da oturumda Denetim Merkezi → Bacak Onay ile telefonu kaydedin."
+msgstr "यह खाता Bacak Onay में पंजीकृत नहीं है। PIN से लॉगिन करें, या सत्र में नियंत्रण केंद्र → Bacak Onay से फ़ोन पंजीकृत करें।"
+
+msgid "Giriş PIN'inizi girin"
+msgstr "अपना लॉगिन PIN डालें"
+
+msgid "Telefondaki Bacak Onay'da \"QR ile giriş\" ile okutun ya da kodu girin"
+msgstr "फ़ोन पर Bacak Onay में \"QR से लॉगिन\" से स्कैन करें या कोड डालें"
+
+msgid "QR'ın süresi doldu — yenilemek için dokunun"
+msgstr "QR की अवधि समाप्त हो गई — नया करने के लिए छुएँ"
+
+msgid "Şu anki parolanız (yöneticinin verdiği ilk parola)"
+msgstr "आपका मौजूदा पासवर्ड (व्यवस्थापक का दिया पहला पासवर्ड)"
+
+msgid "Yeni parola"
+msgstr "नया पासवर्ड"
+
+msgid "Yeni parolayı tekrar girin"
+msgstr "नया पासवर्ड फिर से डालें"
+
+msgid "İlk girişiniz: yöneticinin verdiği parolayı kendi parolanızla değiştirin."
+msgstr "पहला लॉगिन: व्यवस्थापक का दिया पासवर्ड बदलकर अपना पासवर्ड रखें।"
+
+msgid "Parolanızın süresi doldu; yeni bir parola belirleyin."
+msgstr "आपके पासवर्ड की अवधि समाप्त हो गई; नया पासवर्ड तय करें।"
+
+msgid "Parolalar eşleşmiyor."
+msgstr "पासवर्ड मेल नहीं खाते।"
+
+msgid "Yeni parola eskisiyle aynı olamaz."
+msgstr "नया पासवर्ड पुराने जैसा नहीं हो सकता।"
+
+msgid "Parola girilmedi."
+msgstr "पासवर्ड नहीं डाला गया।"
+
+msgid "Bu uzunlukta parola kabul edilmiyor."
+msgstr "इस लंबाई का पासवर्ड स्वीकार नहीं है।"
+
+msgid "Bu parola daha önce kullanılmış; başka bir parola seçin."
+msgstr "यह पासवर्ड पहले इस्तेमाल हो चुका है; दूसरा चुनें।"
+
+msgid "Parola değiştirilemedi."
+msgstr "पासवर्ड नहीं बदला जा सका।"
+
+msgid "Çok fazla yanlış deneme. {} sn bekleyin."
+msgstr "बहुत अधिक गलत प्रयास। {} सेकंड रुकें।"
+
+msgid "Bu hesap için giriş PIN'i yok. Parolayla girip Masaüstü Ayarları → \"Giriş PIN'i Belirle\" ile belirleyin."
+msgstr "इस खाते का लॉगिन PIN नहीं है। पासवर्ड से लॉगिन करके डेस्कटॉप सेटिंग → \"लॉगिन PIN तय करें\" से तय करें।"
+
+msgid "PIN en az {} haneli olmalı. Parolayla girip Masaüstü Ayarları → \"Giriş PIN'ini Değiştir\" ile yenileyin."
+msgstr "PIN में कम से कम {} अंक होने चाहिए। पासवर्ड से लॉगिन करके डेस्कटॉप सेटिंग → \"लॉगिन PIN बदलें\" से बदलें।"
+
+msgid "Yanlış PIN. {} sn bekleyin."
+msgstr "गलत PIN। {} सेकंड रुकें।"
+
+msgid "Yanlış PIN."
+msgstr "गलत PIN।"
+
+msgid "{} Kurulum"
+msgstr "{} इंस्टॉलेशन"
+
+msgid "sürüm 0.1.0"
+msgstr "संस्करण 0.1.0"
+
+msgid "‹  Geri"
+msgstr "‹  वापस"
+
+msgid "İleri  ›"
+msgstr "आगे  ›"
+
+msgid "Dil ve Klavye"
+msgstr "भाषा और कीबोर्ड"
+
+msgid "Kurulum ve kurulacak sistem bu ayarları kullanacak. Klavye düzeni dile göre önerilir; isterseniz değiştirin."
+msgstr "इंस्टॉलर और इंस्टॉल होने वाला सिस्टम यही सेटिंग इस्तेमाल करेंगे। कीबोर्ड लेआउट भाषा के अनुसार सुझाया जाता है; चाहें तो बदलें।"
+
+msgid "Sistem dili"
+msgstr "सिस्टम की भाषा"
+
+msgid "Klavye düzeni"
+msgstr "कीबोर्ड लेआउट"
+
+msgid "Saat Dilimi"
+msgstr "समय क्षेत्र"
+
+msgid "Sistem saati bu dilime göre ayarlanacak. Listeyi parmağınızla kaydırın ya da arayın."
+msgstr "सिस्टम की घड़ी इसी क्षेत्र के अनुसार चलेगी। सूची को उँगली से खिसकाएँ या खोजें।"
+
+msgid "Ara — örn. Istanbul"
+msgstr "खोजें — जैसे Istanbul"
+
+msgid "Temizle"
+msgstr "साफ़ करें"
+
+msgid "Seçili: {}"
+msgstr "चुना गया: {}"
+
+msgid "Boyut"
+msgstr "आकार"
+
+msgid "Ekle"
+msgstr "जोड़ें"
+
+msgid "Disk Bölümleme"
+msgstr "डिस्क विभाजन"
+
+msgid "Var olan bölümlere görev atayın. Yalnızca biçimlendirmeyi açtığınız bölümler silinir."
+msgstr "मौजूदा विभाजनों को काम सौंपें। केवल फ़ॉर्मैट के लिए चुने गए विभाजन मिटेंगे।"
+
+msgid "Otomatik kurulum seçili diski tamamen siler ve GPT + ESP + ext4 kök düzeni oluşturur."
+msgstr "स्वचालित इंस्टॉलेशन चुनी हुई डिस्क को पूरी तरह मिटाकर GPT + ESP + ext4 रूट बनाता है।"
+
+msgid "{} — kurulum ortamı, kullanılamaz"
+msgstr "{} — इंस्टॉलेशन मीडिया, इस्तेमाल नहीं हो सकता"
+
+msgid " — çıkarılabilir"
+msgstr " — हटाने योग्य"
+
+msgid "Seçili diskte bölüm yok. Bir disk seçin."
+msgstr "चुनी हुई डिस्क पर कोई विभाजन नहीं है। डिस्क चुनें।"
+
+msgid "Biçimlendir"
+msgstr "फ़ॉर्मैट करें"
+
+msgid "Boş alanlar — yeni bölüm oluşturun"
+msgstr "खाली जगह — नए विभाजन बनाएँ"
+
+msgid "Planlanan yeni bölümler"
+msgstr "नियोजित नए विभाजन"
+
+msgid "Kaldır"
+msgstr "हटाएँ"
+
+msgid "Elle bölümleme (ileri düzey)"
+msgstr "हाथ से विभाजन (उन्नत)"
+
+msgid "Kullanıcı ve Sistem"
+msgstr "उपयोगकर्ता और सिस्टम"
+
+msgid "Yönetici yetkisi (sudo) bu kullanıcıya verilecek. Alana dokununca ekran klavyesi açılır."
+msgstr "इस उपयोगकर्ता को व्यवस्थापक अधिकार (sudo) मिलेंगे। खाने को छूने पर ऑन-स्क्रीन कीबोर्ड खुलता है।"
+
+msgid "Kullanıcı adı"
+msgstr "उपयोगकर्ता नाम"
+
+msgid "Bilgisayar adı"
+msgstr "कंप्यूटर का नाम"
+
+msgid "Çok zayıf"
+msgstr "बहुत कमज़ोर"
+
+msgid "Zayıf"
+msgstr "कमज़ोर"
+
+msgid "İyi"
+msgstr "अच्छा"
+
+msgid "Güçlü"
+msgstr "मज़बूत"
+
+msgid "Parola (tekrar)"
+msgstr "पासवर्ड (फिर से)"
+
+msgid "Parolalar eşleşiyor"
+msgstr "पासवर्ड मेल खाते हैं"
+
+msgid "Parolalar eşleşmiyor"
+msgstr "पासवर्ड मेल नहीं खाते"
+
+msgid "Giriş PIN'i (6–8 rakam)"
+msgstr "लॉगिन PIN (6–8 अंक)"
+
+msgid "Giriş ekranında Öğretmen → PIN ile Giriş"
+msgstr "लॉगिन स्क्रीन पर शिक्षक → PIN से लॉगिन"
+
+msgid "PIN (tekrar)"
+msgstr "PIN (फिर से)"
+
+msgid "PIN'ler eşleşiyor"
+msgstr "PIN मेल खाते हैं"
+
+msgid "PIN'ler eşleşmiyor"
+msgstr "PIN मेल नहीं खाते"
+
+msgid "root parolası kullanıcı parolasıyla aynı olsun"
+msgstr "root का पासवर्ड उपयोगकर्ता जैसा ही रखें"
+
+msgid "Kurulum Tamamlandı"
+msgstr "इंस्टॉलेशन पूरा हुआ"
+
+msgid "Kurulum Başarısız"
+msgstr "इंस्टॉलेशन विफल रहा"
+
+msgid "Kuruluyor…"
+msgstr "इंस्टॉल हो रहा है…"
+
+msgid "Özet"
+msgstr "सारांश"
+
+msgid "Kurulum ortamını çıkarıp yeniden başlatabilirsiniz."
+msgstr "इंस्टॉलेशन मीडिया निकालकर कंप्यूटर फिर से चालू कर सकते हैं।"
+
+msgid "Başlamadan önce seçimlerinizi gözden geçirin. Bu işlem geri alınamaz."
+msgstr "शुरू करने से पहले अपने चुनाव जाँच लें। यह काम वापस नहीं किया जा सकता।"
+
+msgid "İlk açılışta bir adım kaldı (Secure Boot)"
+msgstr "पहली बार चालू करने पर एक चरण बाकी है (Secure Boot)"
+
+msgid "Dokunmatik sürücünün yüklenebilmesi için bu makinenin anahtarı onaylanmalı. Klavye gerekir.\n1. Yeniden başlatınca gelen mavi ekranda 10 saniye içinde bir tuşa basın.\n2. \"Enroll MOK\" → \"Continue\" → \"Yes\" seçin, yandaki kodu yazın, sonra \"Reboot\".\nEkran geçilirse kayıt sonradan istenebilir: sudo mokutil --import /var/lib/dkms/mok.pub"
+msgstr "टच ड्राइवर लोड होने के लिए इस मशीन की कुंजी को मंज़ूरी देनी होगी। कीबोर्ड चाहिए।\n1. फिर से चालू होने पर नीली स्क्रीन में 10 सेकंड के भीतर कोई कुंजी दबाएँ।\n2. \"Enroll MOK\" → \"Continue\" → \"Yes\" चुनें, बगल का कोड लिखें, फिर \"Reboot\"।\nस्क्रीन निकल जाए तो बाद में फिर माँग सकते हैं: sudo mokutil --import /var/lib/dkms/mok.pub"
+
+msgid "Kod"
+msgstr "कोड"
+
+msgid "Kurulum yarıda kesilirse disk kullanılamaz durumda kalır."
+msgstr "इंस्टॉलेशन बीच में रुका तो डिस्क बेकार हो जाएगी।"
+
+msgid "Yeniden Dene"
+msgstr "फिर कोशिश करें"
+
+msgid "Kurulumu Başlat"
+msgstr "इंस्टॉलेशन शुरू करें"
+
+msgid "Devam et"
+msgstr "जारी रखें"
+
+msgid "Evet, iptal et"
+msgstr "हाँ, रद्द करें"
+
+msgid "Yeniden Başlat"
+msgstr "फिर से चालू करें"
+
+msgid "Gizle"
+msgstr "छिपाएँ"
+
+msgid "Göster"
+msgstr "दिखाएँ"
+
+msgid "Bölümleme"
+msgstr "विभाजन"
+
+msgid "Kurulum"
+msgstr "इंस्टॉलेशन"
+
+msgid "Dil: {}"
+msgstr "भाषा: {}"
+
+msgid "Klavye: {}"
+msgstr "कीबोर्ड: {}"
+
+msgid "Saat dilimi: {}"
+msgstr "समय क्षेत्र: {}"
+
+msgid "Bilgisayar adı: {}"
+msgstr "कंप्यूटर का नाम: {}"
+
+msgid "Kullanıcı: {}"
+msgstr "उपयोगकर्ता: {}"
+
+msgid "Önyükleme: {}"
+msgstr "बूट: {}"
+
+msgid "BIOS (eski)"
+msgstr "BIOS (पुराना)"
+
+msgid "⚠ Yukarıda biçimlendirilecek olarak işaretlenen bölümlerdeki TÜM veriler silinecek."
+msgstr "⚠ ऊपर फ़ॉर्मैट के लिए चुने गए विभाजनों का सारा डेटा मिट जाएगा।"
+
+msgid "İptal ediliyor…"
+msgstr "रद्द हो रहा है…"
+
+msgid "Kurulum başarısız: {}"
+msgstr "इंस्टॉलेशन विफल: {}"
+
+msgid "Boş alan — {}"
+msgstr "खाली जगह — {}"
+
+msgid "{} — {} (boş alanda #{})"
+msgstr "{} — {} (खाली जगह #{} में)"
+
+msgid "Hedef disk: {}"
+msgstr "लक्ष्य डिस्क: {}"
+
+msgid "Düzen: otomatik (disk tamamen silinecek)"
+msgstr "लेआउट: स्वचालित (पूरी डिस्क मिटेगी)"
+
+msgid "kalan alan"
+msgstr "बची हुई जगह"
+
+msgid "Düzen: elle (yalnızca seçilen bölümler değişecek)"
+msgstr "लेआउट: हाथ से (केवल चुने गए विभाजन बदलेंगे)"
+
+msgid "biçimlendirilecek → {}"
+msgstr "फ़ॉर्मैट होगा → {}"
+
+msgid "korunacak"
+msgstr "रखा जाएगा"
+
+msgid "silinecek"
+msgstr "मिटाया जाएगा"
+
+msgid "yeni bölüm → {}"
+msgstr "नया विभाजन → {}"
+
+msgid "Kullanma"
+msgstr "इस्तेमाल न करें"
+
+msgid "Kök dizin (/)"
+msgstr "रूट (/)"
+
+msgid "Takas"
+msgstr "स्वैप"
+
+msgid "kurulum kullanıcı tarafından iptal edildi"
+msgstr "उपयोगकर्ता ने इंस्टॉलेशन रद्द किया"
+
+msgid "`{}` başlatılamadı"
+msgstr "`{}` शुरू नहीं हो सका"
+
+msgid "alt sürecin çıktısı okunamadı"
+msgstr "चाइल्ड प्रोसेस का आउटपुट नहीं पढ़ा जा सका"
+
+msgid "alt süreç beklenemedi"
+msgstr "चाइल्ड प्रोसेस की प्रतीक्षा नहीं हो सकी"
+
+msgid "stderr thread paniği"
+msgstr "stderr थ्रेड क्रैश हुआ"
+
+msgid "`{}` başarısız oldu ({}):\n{}"
+msgstr "`{}` विफल ({}):\n{}"
+
+msgid "`{}` başarısız oldu ({}): {}"
+msgstr "`{}` विफल ({}): {}"
+
+msgid "çıktı geçerli UTF-8 değil"
+msgstr "आउटपुट मान्य UTF-8 नहीं है"
+
+msgid "`{}` girdisine yazılamadı"
+msgstr "`{}` के इनपुट में नहीं लिखा जा सका"
+
+msgid "biçimlendirilmemiş"
+msgstr "फ़ॉर्मैट नहीं है"
+
+msgid "lsblk çalıştırılamadı — util-linux kurulu mu?"
+msgstr "lsblk नहीं चला — क्या util-linux इंस्टॉल है?"
+
+msgid "lsblk çıktısı ayrıştırılamadı"
+msgstr "lsblk का आउटपुट समझा नहीं जा सका"
+
+msgid "Bilinmeyen aygıt"
+msgstr "अज्ञात डिवाइस"
+
+msgid "sfdisk çıktısı ayrıştırılamadı"
+msgstr "sfdisk का आउटपुट समझा नहीं जा सका"
+
+msgid "Disk bölümleniyor…"
+msgstr "डिस्क का विभाजन हो रहा है…"
+
+msgid "Dosya sistemleri oluşturuluyor…"
+msgstr "फ़ाइल सिस्टम बन रहे हैं…"
+
+msgid "Hedef bağlanıyor…"
+msgstr "लक्ष्य माउंट हो रहा है…"
+
+msgid "Taban sistem kuruluyor…"
+msgstr "मूल सिस्टम इंस्टॉल हो रहा है…"
+
+msgid "Sistem yapılandırılıyor…"
+msgstr "सिस्टम सेट हो रहा है…"
+
+msgid "Çekirdek modülleri imzalanıyor…"
+msgstr "कर्नेल मॉड्यूल पर हस्ताक्षर हो रहे हैं…"
+
+msgid "Kullanıcı oluşturuluyor…"
+msgstr "उपयोगकर्ता बन रहा है…"
+
+msgid "Önyükleyici kuruluyor…"
+msgstr "बूट लोडर इंस्टॉल हो रहा है…"
+
+msgid "Temizleniyor…"
+msgstr "सफ़ाई हो रही है…"
+
+msgid "aşama başarısız: {}"
+msgstr "चरण विफल: {}"
+
+msgid "{} altında squashfs bulunamadı — canlı ortamdan mı çalıştırılıyor?"
+msgstr "{} में squashfs नहीं मिला — क्या यह लाइव सिस्टम से चल रहा है?"
+
+msgid "Arch tabanlı sistem: modül imzalama yok (Secure Boot kapalı olmalı)."
+msgstr "Arch आधारित सिस्टम: मॉड्यूल पर हस्ताक्षर नहीं होते (Secure Boot बंद होना चाहिए)।"
+
+msgid "dkms yok: imzalanacak modül yok."
+msgstr "dkms नहीं है: हस्ताक्षर के लिए कोई मॉड्यूल नहीं।"
+
+msgid "kalıptan gelen {} silindi"
+msgstr "इमेज से {} हटाया गया"
+
+msgid "dkms status okunamadı"
+msgstr "dkms की स्थिति नहीं पढ़ी जा सकी"
+
+msgid "Kurulu DKMS modülü yok."
+msgstr "कोई DKMS मॉड्यूल इंस्टॉल नहीं है।"
+
+msgid "dkms yeni imzalama anahtarı üretmedi ({} yok)"
+msgstr "dkms ने नई हस्ताक्षर कुंजी नहीं बनाई ({} नहीं है)"
+
+msgid "Modüller bu makineye özel anahtarla imzalandı."
+msgstr "मॉड्यूल पर इसी मशीन की कुंजी से हस्ताक्षर किए गए।"
+
+msgid "Secure Boot: anahtar MOK kaydı için sıraya alındı."
+msgstr "Secure Boot: कुंजी MOK पंजीकरण की प्रतीक्षा में है।"
+
+msgid "UYARI: MOK kaydı istenemedi ({}). Kurulumdan sonra: sudo mokutil --import {}"
+msgstr "चेतावनी: MOK पंजीकरण का अनुरोध नहीं हो सका ({})। इंस्टॉलेशन के बाद: sudo mokutil --import {}"
+
+msgid "Elle bölümleme: bölüm tablosu korunuyor."
+msgstr "हाथ से विभाजन: विभाजन तालिका बनी रहेगी।"
+
+msgid "{}: {} hazır"
+msgstr "{}: {} तैयार"
+
+msgid "kök bölüm planda yok"
+msgstr "योजना में रूट विभाजन नहीं है"
+
+msgid "Canlı ortam ayarları temizlendi."
+msgstr "लाइव सिस्टम की सेटिंग साफ़ की गईं।"
+
+msgid "canlı ortam kullanıcısı siliniyor: {}"
+msgstr "लाइव उपयोगकर्ता हटाया जा रहा है: {}"
+
+msgid "pacman anahtarlığı oluşturuluyor…"
+msgstr "pacman कीरिंग बन रही है…"
+
+msgid "{} okunamadı"
+msgstr "{} नहीं पढ़ा जा सका"
+
+msgid "{} yazılamadı"
+msgstr "{} नहीं लिखा जा सका"
+
+msgid "kalıpta çekirdek yok ({}/*/vmlinuz)"
+msgstr "इमेज में कर्नेल नहीं है ({}/*/vmlinuz)"
+
+msgid "/etc/passwd okunamadı"
+msgstr "/etc/passwd नहीं पढ़ा जा सका"
+
+msgid "{} /etc/passwd içinde yok"
+msgstr "{} /etc/passwd में नहीं है"
+
+msgid "{} oluşturulamadı"
+msgstr "{} नहीं बनाया जा सका"
+
+msgid "{} için UUID okunamadı"
+msgstr "{} का UUID नहीं पढ़ा जा सका"
+
+msgid "{} okunamadı — tzdata kurulu mu?"
+msgstr "{} नहीं पढ़ा जा सका — क्या tzdata इंस्टॉल है?"
+
+msgid "EFI Sistem Bölümü"
+msgstr "EFI सिस्टम विभाजन"
+
+msgid "BIOS önyükleme bölümü"
+msgstr "BIOS बूट विभाजन"
+
+msgid "Takas alanı"
+msgstr "स्वैप क्षेत्र"
+
+msgid "biçimlendirilmez"
+msgstr "फ़ॉर्मैट नहीं होगा"
+
+msgid "{} kurulum için uygun değil (en az {} gerekli)"
+msgstr "{} इंस्टॉलेशन के लिए उपयुक्त नहीं है (कम से कम {} चाहिए)"
+
+msgid "BacakOS Kur"
+msgstr "BacakOS इंस्टॉलर"
+
+msgid "Sistem Yükleyici"
+msgstr "सिस्टम इंस्टॉलर"
+
+msgid "BacakOS'u sabit diske kurar"
+msgstr "BacakOS को हार्ड डिस्क पर इंस्टॉल करता है"
+
+msgid "Vazgeç"
+msgstr "रद्द करें"
+
+msgid "Sürüm {}"
+msgstr "संस्करण {}"
+
+msgid "Telefonla iki adımlı giriş ayarı."
+msgstr "फ़ोन से दो-चरणीय लॉगिन।"
+
+msgid "Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri."
+msgstr "मुक्त सॉफ़्टवेयर: GNU GPL 3.0 या बाद का संस्करण।"
+
+msgid "Hakkında"
+msgstr "परिचय"
+
+msgid "İki adımlı giriş: giriş ekranında paroladan sonra telefonunuzdaki Bacak Onay uygulamasının ürettiği 6 haneli kod da sorulur. Parolanız ele geçse bile telefonunuz olmadan oturum açılamaz."
+msgstr "दो-चरणीय लॉगिन: पासवर्ड के बाद लॉगिन स्क्रीन आपके फ़ोन के Bacak Onay ऐप का 6 अंकों का कोड भी पूछती है। पासवर्ड चोरी हो जाए तब भी आपके फ़ोन के बिना कोई लॉगिन नहीं कर सकता।"
+
+msgid "Ayarı görmek ve değiştirmek için yönetici parolanızı girin:"
+msgstr "सेटिंग देखने और बदलने के लिए व्यवस्थापक पासवर्ड डालें:"
+
+msgid "Devam"
+msgstr "जारी रखें"
+
+msgid "Telefonu eşle"
+msgstr "फ़ोन जोड़ें"
+
+msgid "1. Telefonda Bacak Onay'ı açın, + → QR tara ile soldaki kodu okutun."
+msgstr "1. फ़ोन पर Bacak Onay खोलें और + → QR स्कैन करें से बाईं ओर का कोड स्कैन करें।"
+
+msgid "2. Uygulamada beliren kodu yazın:"
+msgstr "2. ऐप में दिखा कोड लिखें:"
+
+msgid "Onayla"
+msgstr "पुष्टि करें"
+
+msgid "Denetleniyor…"
+msgstr "जाँच हो रही है…"
+
+msgid "İki adımlı giriş AÇIK"
+msgstr "दो-चरणीय लॉगिन चालू है"
+
+msgid "Girişte paroladan sonra telefondaki kod sorulur. Yeni bir telefona geçtiyseniz yeniden eşleyin; eski telefondaki kayıt geçersiz olur."
+msgstr "पासवर्ड के बाद फ़ोन का कोड पूछा जाता है। नया फ़ोन लिया हो तो फिर से जोड़ें; पुराने फ़ोन की प्रविष्टि अमान्य हो जाएगी।"
+
+msgid "Yeni telefonla yeniden eşle"
+msgstr "नए फ़ोन से फिर जोड़ें"
+
+msgid "İki adımlı girişi kapat"
+msgstr "दो-चरणीय लॉगिन बंद करें"
+
+msgid "İki adımlı giriş KAPALI"
+msgstr "दो-चरणीय लॉगिन बंद है"
+
+msgid "Açmak için telefona Bacak Onay uygulamasını kurun, uygulamada kasayı oluşturun (telefonda ekran kilidi olmalı) ve aşağıdaki düğmeye basın."
+msgstr "चालू करने के लिए फ़ोन पर Bacak Onay ऐप इंस्टॉल करें, ऐप में तिजोरी बनाएँ (फ़ोन में स्क्रीन लॉक होना चाहिए) और नीचे का बटन दबाएँ।"
+
+msgid "Telefonu eşle ve aç"
+msgstr "फ़ोन जोड़ें और चालू करें"
+
+msgid "Başlatılamadı: {}"
+msgstr "शुरू नहीं हो सका: {}"
+
+msgid "QR hazırlanıyor…"
+msgstr "QR तैयार हो रहा है…"
+
+msgid "QR oluşturulamadı (zaman aşımı). Yeniden deneyin."
+msgstr "QR नहीं बन सका (समय समाप्त)। फिर कोशिश करें।"
+
+msgid "Kod tutmadı ({}). Telefonun saati otomatik mi? Yeni kodu yazın."
+msgstr "कोड मेल नहीं खाया ({})। क्या फ़ोन का समय स्वचालित है? नया कोड लिखें।"
+
+msgid "✓ Etkin. Bir sonraki girişte paroladan sonra Bacak Onay kodu sorulacak."
+msgstr "✓ चालू हो गया। अगले लॉगिन में पासवर्ड के बाद Bacak Onay कोड पूछा जाएगा।"
+
+msgid "Vazgeçildi; hiçbir şey değişmedi."
+msgstr "रद्द किया गया; कुछ नहीं बदला।"
+
+msgid "3 hatalı deneme; hiçbir şey değişmedi. Yeniden deneyebilirsiniz."
+msgstr "3 गलत प्रयास; कुछ नहीं बदला। आप फिर कोशिश कर सकते हैं।"
+
+msgid "Bu hesapta iki adımlı giriş zaten açık."
+msgstr "इस खाते में दो-चरणीय लॉगिन पहले से चालू है।"
+
+msgid "QR oluşturulamadı."
+msgstr "QR नहीं बन सका।"
+
+msgid "Emin misiniz? Kapatmak için yeniden dokunun"
+msgstr "क्या आप निश्चित हैं? बंद करने के लिए फिर छुएँ"
+
+msgid "İki adımlı giriş kapatıldı. Telefondaki kaydı da silebilirsiniz."
+msgstr "दो-चरणीय लॉगिन बंद किया गया। फ़ोन की प्रविष्टि भी मिटा सकते हैं।"
+
+msgid "İşlem yapılamadı: {}"
+msgstr "काम नहीं हो सका: {}"
+
+msgid "Parola yanlış ya da bu hesap yönetici (sudo) yetkisine sahip değil."
+msgstr "पासवर्ड गलत है या इस खाते के पास व्यवस्थापक (sudo) अधिकार नहीं हैं।"
+
+msgid "G/Ç hatası: {}"
+msgstr "I/O त्रुटि: {}"
+
+msgid "güvensiz kayıt: {}"
+msgstr "असुरक्षित प्रविष्टि: {}"
+
+msgid "bozuk kayıt: {}"
+msgstr "खराब प्रविष्टि: {}"
+
+msgid "geçersiz kullanıcı adı"
+msgstr "अमान्य उपयोगकर्ता नाम"
+
+msgid "{} izinleri {} (grup/diğerleri erişememeli)"
+msgstr "{} की अनुमतियाँ {} (समूह/अन्य को पहुँच नहीं होनी चाहिए)"
+
+msgid "{} dizin değil"
+msgstr "{} डायरेक्टरी नहीं है"
+
+msgid "{} sembolik bağlantı"
+msgstr "{} प्रतीकात्मक लिंक है"
+
+msgid "{} normal dosya değil"
+msgstr "{} सामान्य फ़ाइल नहीं है"
+
+msgid "anahtar=değer bekleniyordu"
+msgstr "कुंजी=मान अपेक्षित था"
+
+msgid "secret base32 değil"
+msgstr "secret base32 नहीं है"
+
+msgid "secret 80 bitten kısa"
+msgstr "secret 80 बिट से छोटा है"
+
+msgid "digits 6/8, period 15–300 olmalı"
+msgstr "digits 6/8 और period 15–300 होना चाहिए"
+
+msgid "kullanıcı belirtin (ör. `sudo bacakonay kur ayse`)"
+msgstr "उपयोगकर्ता बताएँ (जैसे `sudo bacakonay kur ayse`)"
+
+msgid "geçersiz kullanıcı adı: {}"
+msgstr "अमान्य उपयोगकर्ता नाम: {}"
+
+msgid "sistemde böyle bir kullanıcı yok: {}"
+msgstr "सिस्टम में ऐसा उपयोगकर्ता नहीं है: {}"
+
+msgid "geçersiz hane sayısı: {}"
+msgstr "अंकों की अमान्य संख्या: {}"
+
+msgid "hane sayısı 6 ya da 8 olmalı"
+msgstr "अंकों की संख्या 6 या 8 होनी चाहिए"
+
+msgid "{} zaten kayıtlı. Yeni anahtar eski telefon kaydını geçersiz kılar; emin iseniz `--zorla` ekleyin."
+msgstr "{} पहले से पंजीकृत है। नई कुंजी पुराने फ़ोन की प्रविष्टि अमान्य कर देगी; निश्चित हों तो `--zorla` जोड़ें।"
+
+msgid "kod onayı için etkileşimli terminal gerekli"
+msgstr "कोड की पुष्टि के लिए इंटरैक्टिव टर्मिनल चाहिए"
+
+msgid "iptal edildi; hiçbir şey değiştirilmedi"
+msgstr "रद्द किया गया; कुछ नहीं बदला"
+
+msgid "3 hatalı deneme; hiçbir şey değiştirilmedi"
+msgstr "3 गलत प्रयास; कुछ नहीं बदला"
+
+msgid "arayüz kipi yalnız `sudo` ile çalışır"
+msgstr "इंटरफ़ेस मोड केवल `sudo` से चलता है"
+
+msgid "{} kayıtlı değil"
+msgstr "{} पंजीकृत नहीं है"
+
+msgid "kod geçersiz (saat kayması ya da yanlış kayıt?)"
+msgstr "अमान्य कोड (घड़ी का अंतर या गलत प्रविष्टि?)"
+
+msgid "İki adımlı giriş"
+msgstr "दो-चरणीय लॉगिन"
+
+msgid "Giriş ekranında telefondaki kodu da soran iki adımlı doğrulamayı açın veya kapatın"
+msgstr "लॉगिन पर फ़ोन का कोड भी पूछने वाला दो-चरणीय सत्यापन चालू या बंद करें"
+
+msgid "Dokunmatik tahtalar için, sayfanın üzerine yazılıp çizilebilen web tarayıcısı."
+msgstr "टच बोर्ड के लिए वेब ब्राउज़र, जिसमें पेज पर लिखा और चित्र बनाया जा सकता है।"
+
+msgid "Hazırlanıyor…"
+msgstr "तैयार हो रहा है…"
+
+msgid "Aç"
+msgstr "खोलें"
+
+msgid "Klasörü aç"
+msgstr "फ़ोल्डर खोलें"
+
+msgid "İptal edildi"
+msgstr "रद्द किया गया"
+
+msgid "İndirilemedi: {}"
+msgstr "डाउनलोड नहीं हो सका: {}"
+
+msgid "İndirildi · {}"
+msgstr "डाउनलोड हुआ · {}"
+
+msgid "Bağlantıyı kopyala"
+msgstr "लिंक कॉपी करें"
+
+msgid "Yeni sekmede aç"
+msgstr "नए टैब में खोलें"
+
+msgid "Kopyala"
+msgstr "कॉपी करें"
+
+msgid "Yapıştır"
+msgstr "चिपकाएँ"
+
+msgid "Tümünü seç"
+msgstr "सब चुनें"
+
+msgid "Bağlantı panoya kopyalandı"
+msgstr "लिंक क्लिपबोर्ड पर कॉपी हुआ"
+
+msgid "Panoya kopyalandı"
+msgstr "क्लिपबोर्ड पर कॉपी हुआ"
+
+msgid "Yeni sekme"
+msgstr "नया टैब"
+
+msgid "Geri"
+msgstr "पीछे"
+
+msgid "İleri"
+msgstr "आगे"
+
+msgid "Yenile"
+msgstr "ताज़ा करें"
+
+msgid "Ana sayfa"
+msgstr "होम पेज"
+
+msgid "Adres yazın ya da arayın"
+msgstr "पता लिखें या खोजें"
+
+msgid "Çiz"
+msgstr "चित्र बनाएँ"
+
+msgid "Sayfanın üzerine yaz ve çiz"
+msgstr "पेज पर लिखें और चित्र बनाएँ"
+
+msgid "Sayfanın adresini kopyala"
+msgstr "पेज का पता कॉपी करें"
+
+msgid "Rüzgar hakkında"
+msgstr "Rüzgar का परिचय"
+
+msgid "Adres panoya kopyalandı"
+msgstr "पता क्लिपबोर्ड पर कॉपी हुआ"
+
+msgid "Sekmeyi kapat"
+msgstr "टैब बंद करें"
+
+msgid "Kalem"
+msgstr "कलम"
+
+msgid "Fosforlu"
+msgstr "हाइलाइटर"
+
+msgid "Silgi"
+msgstr "रबर"
+
+msgid "İnce"
+msgstr "पतला"
+
+msgid "Orta"
+msgstr "मध्यम"
+
+msgid "Kalın"
+msgstr "मोटा"
+
+msgid "Geri al"
+msgstr "पूर्ववत करें"
+
+msgid "Bitir"
+msgstr "समाप्त करें"
+
+msgid "Web Tarayıcısı"
+msgstr "वेब ब्राउज़र"
+
+msgid "Sekmeli, üzerine yazılıp çizilebilen web tarayıcısı"
+msgstr "टैब वाला वेब ब्राउज़र, जिसमें लिखा और चित्र बनाया जा सकता है"
+
+msgid "Bacak Belge Görüntüleyici"
+msgstr "Bacak दस्तावेज़ दर्शक"
+
+msgid "Yükleniyor…"
+msgstr "लोड हो रहा है…"
+
+msgid "Bu belge parolayla korunuyor."
+msgstr "यह दस्तावेज़ पासवर्ड से सुरक्षित है।"
+
+msgid "Belge parolası"
+msgstr "दस्तावेज़ का पासवर्ड"
+
+msgid "Dosya yöneticisini aç"
+msgstr "फ़ाइल प्रबंधक खोलें"
+
+msgid "Genişliğe sığdır"
+msgstr "चौड़ाई में फ़िट करें"
+
+msgid "Sayfaya sığdır"
+msgstr "पेज में फ़िट करें"
+
+msgid "Notları sil"
+msgstr "नोट मिटाएँ"
+
+msgid "Açık"
+msgstr "हल्का"
+
+msgid "Koyu"
+msgstr "गहरा"
+
+msgid "PDF, EPUB ve resim görüntüleyici."
+msgstr "PDF, EPUB और चित्र दर्शक।"
+
+msgid "Açık belge yok. PDF, EPUB ya da resim dosyasını dosya yöneticisinde açın."
+msgstr "कोई दस्तावेज़ खुला नहीं है। फ़ाइल प्रबंधक में PDF, EPUB या चित्र फ़ाइल खोलें।"
+
+msgid "Bu dosya türü açılamıyor: {}"
+msgstr "इस प्रकार की फ़ाइल नहीं खुल सकती: {}"
+
+msgid "beklenmeyen renk biçimi"
+msgstr "अनपेक्षित रंग प्रारूप"
+
+msgid "dosya yolu UTF-8 değil"
+msgstr "फ़ाइल का पथ UTF-8 नहीं है"
+
+msgid "PDF açılamadı: dosya bozuk ya da PDF değil.\n\n({})"
+msgstr "PDF नहीं खुला: फ़ाइल खराब है या PDF नहीं है।\n\n({})"
+
+msgid "Sayfa {} gösterilemedi: {}"
+msgstr "पेज {} नहीं दिखाया जा सका: {}"
+
+msgid "PDF okunamadı: {}"
+msgstr "PDF नहीं पढ़ा जा सका: {}"
+
+msgid "Belgede gösterilecek sayfa yok."
+msgstr "दस्तावेज़ में दिखाने के लिए कोई पेज नहीं है।"
+
+msgid "Parola yanlış."
+msgstr "गलत पासवर्ड।"
+
+msgid "Resim açılamadı: {}   {}/{}"
+msgstr "चित्र नहीं खुला: {}   {}/{}"
+
+msgid "EPUB açılamadı: dosya bozuk ya da EPUB değil.\n\n({})"
+msgstr "EPUB नहीं खुला: फ़ाइल खराब है या EPUB नहीं है।\n\n({})"
+
+msgid "Kitapta okunacak bölüm yok."
+msgstr "पुस्तक में पढ़ने योग्य अध्याय नहीं है।"
+
+msgid "(Bu bölüm okunamadı.)"
+msgstr "(यह अध्याय नहीं पढ़ा जा सका।)"
+
+msgid "Bölüm {}/{}"
+msgstr "अध्याय {}/{}"
+
+msgid "Genişlik"
+msgstr "चौड़ाई"
+
+msgid "Katalog yükleniyor…"
+msgstr "सूची लोड हो रही है…"
+
+msgid "Sırada"
+msgstr "कतार में"
+
+msgid "Güncelle"
+msgstr "अपडेट करें"
+
+msgid "Kurulu"
+msgstr "इंस्टॉल है"
+
+msgid "Kur"
+msgstr "इंस्टॉल करें"
+
+msgid "Güncelleme var"
+msgstr "अपडेट उपलब्ध"
+
+msgid "Uygulama bilgileri henüz indirilmemiş. Paket listesini yenileyin; şimdilik paketler adlarıyla listeleniyor."
+msgstr "ऐप की जानकारी अभी डाउनलोड नहीं हुई है। पैकेज सूची ताज़ा करें; फ़िलहाल पैकेज नाम से दिखाए गए हैं।"
+
+msgid "Uygulama bilgileri (AppStream) bulunamadı. Şimdilik paketler adlarıyla listeleniyor."
+msgstr "ऐप की जानकारी (AppStream) नहीं मिली। फ़िलहाल पैकेज नाम से दिखाए गए हैं।"
+
+msgid "Bekleyin…"
+msgstr "प्रतीक्षा करें…"
+
+msgid "GÜNÜN UYGULAMASI"
+msgstr "आज का ऐप"
+
+msgid "Gösterilecek uygulama yok."
+msgstr "दिखाने के लिए कोई ऐप नहीं है।"
+
+msgid "{} uygulama"
+msgstr "{} ऐप"
+
+msgid "Uygulama ya da paket ara"
+msgstr "ऐप या पैकेज खोजें"
+
+msgid "Tümü"
+msgstr "सभी"
+
+msgid "Tüm paketler"
+msgstr "सभी पैकेज"
+
+msgid "{} — sırada"
+msgstr "{} — कतार में"
+
+msgid "Güncellemeler"
+msgstr "अपडेट"
+
+msgid "Kuyruk"
+msgstr "कतार"
+
+msgid "Geçmiş"
+msgstr "इतिहास"
+
+msgid "Güncellemeler aranıyor…"
+msgstr "अपडेट खोजे जा रहे हैं…"
+
+msgid "Sisteminiz güncel"
+msgstr "आपका सिस्टम अद्यतन है"
+
+msgid "{} güncelleme hazır"
+msgstr "{} अपडेट तैयार"
+
+msgid "Güncelleniyor…"
+msgstr "अपडेट हो रहा है…"
+
+msgid "Tümünü Güncelle"
+msgstr "सभी अपडेट करें"
+
+msgid "{} kurulu uygulama"
+msgstr "{} इंस्टॉल किए गए ऐप"
+
+msgid ".deb dosyası kur"
+msgstr ".deb फ़ाइल इंस्टॉल करें"
+
+msgid "Kuyrukta iş yok."
+msgstr "कतार खाली है।"
+
+msgid "Henüz işlem yapılmadı."
+msgstr "अभी तक कुछ नहीं किया गया।"
+
+msgid "Kaynak:"
+msgstr "स्रोत:"
+
+msgid "Kaynak"
+msgstr "स्रोत"
+
+msgid "Sürüm"
+msgstr "संस्करण"
+
+msgid "Sırada bekliyor"
+msgstr "कतार में प्रतीक्षा"
+
+msgid "Kurulu paket"
+msgstr "इंस्टॉल किया गया पैकेज"
+
+msgid "Kurulum özeti"
+msgstr "इंस्टॉलेशन का सारांश"
+
+msgid "Bağımlılıklar hesaplanıyor…"
+msgstr "निर्भरताएँ निकाली जा रही हैं…"
+
+msgid "Ek paketleri gizle"
+msgstr "अतिरिक्त पैकेज छिपाएँ"
+
+msgid "Ek paketleri göster"
+msgstr "अतिरिक्त पैकेज दिखाएँ"
+
+msgid "İzinler ve erişim"
+msgstr "अनुमतियाँ और पहुँच"
+
+msgid "Paket: {}"
+msgstr "पैकेज: {}"
+
+msgid "Lisans: {}"
+msgstr "लाइसेंस: {}"
+
+msgid ".deb dosyası seç"
+msgstr ".deb फ़ाइल चुनें"
+
+msgid "İndirilenler ve ev dizininde .deb dosyası bulunamadı.\nDosya yöneticisinden bir .deb dosyasını Küme ile de açabilirsiniz."
+msgstr "डाउनलोड और होम फ़ोल्डर में कोई .deb फ़ाइल नहीं मिली।\nफ़ाइल प्रबंधक से भी .deb फ़ाइल Küme में खोल सकते हैं।"
+
+msgid "Keşfet"
+msgstr "खोजबीन"
+
+msgid "Kategoriler"
+msgstr "श्रेणियाँ"
+
+msgid "Ara"
+msgstr "खोजें"
+
+msgid "Kitaplık"
+msgstr "लाइब्रेरी"
+
+msgid "Dokunmatik uygulama mağazası ve paket yöneticisi (APT, Flatpak, .deb)."
+msgstr "टच ऐप स्टोर और पैकेज प्रबंधक (APT, Flatpak, .deb)।"
+
+msgid "apt-get çalıştırılamadı: {}"
+msgstr "apt-get नहीं चला: {}"
+
+msgid "Başka bir paket işlemi sürüyor (dpkg kilitli). Bitince yeniden deneyin."
+msgstr "दूसरा पैकेज कार्य चल रहा है (dpkg लॉक है)। पूरा होने पर फिर कोशिश करें।"
+
+msgid "Paket depoda bulunamadı. Paket listesini yenileyip yeniden deneyin."
+msgstr "पैकेज रिपॉज़िटरी में नहीं मिला। पैकेज सूची ताज़ा करके फिर कोशिश करें।"
+
+msgid "Bağımlılıklar karşılanamıyor.{}"
+msgstr "निर्भरताएँ पूरी नहीं हो सकतीं।{}"
+
+msgid "Diskte yeterli boş yer yok."
+msgstr "डिस्क पर पर्याप्त खाली जगह नहीं है।"
+
+msgid "Paketler indirilemedi: ağ bağlantısını denetleyin."
+msgstr "पैकेज डाउनलोड नहीं हुए: नेटवर्क कनेक्शन जाँचें।"
+
+msgid "Önceki bir kurulum yarım kalmış. Önce onarım gerekiyor (dpkg --configure -a)."
+msgstr "पिछला इंस्टॉलेशन अधूरा रह गया। पहले मरम्मत ज़रूरी है (dpkg --configure -a)।"
+
+msgid "Dosya geçerli bir .deb paketi değil."
+msgstr "फ़ाइल मान्य .deb पैकेज नहीं है।"
+
+msgid "Bu işlem temel sistem paketlerini kaldırırdı; engellendi."
+msgstr "यह काम ज़रूरी सिस्टम पैकेज हटा देता; रोका गया।"
+
+msgid "Bilinmeyen hata"
+msgstr "अज्ञात त्रुटि"
+
+msgid "Dikkat: "
+msgstr "ध्यान दें: "
+
+msgid "flatpak çalıştırılamadı: {}"
+msgstr "flatpak नहीं चला: {}"
+
+msgid "flatpak hata verdi"
+msgstr "flatpak ने त्रुटि दी"
+
+msgid "uygulama meta verisi bulunamadı"
+msgstr "ऐप का मेटाडेटा नहीं मिला"
+
+msgid "{}sistem hizmetiyle konuşur: {}"
+msgstr "{}सिस्टम सेवा से बात करता है: {}"
+
+msgid " (salt okunur)"
+msgstr " (केवल पढ़ने के लिए)"
+
+msgid "Ağ erişimi"
+msgstr "नेटवर्क पहुँच"
+
+msgid "Paylaşım: {}"
+msgstr "साझाकरण: {}"
+
+msgid "X11 ekranı (diğer pencereleri görebilir)"
+msgstr "X11 स्क्रीन (दूसरी विंडो देख सकता है)"
+
+msgid "Ses (hoparlör ve mikrofon)"
+msgstr "ध्वनि (स्पीकर और माइक्रोफ़ोन)"
+
+msgid "Yazıcılar"
+msgstr "प्रिंटर"
+
+msgid "SSH anahtarları"
+msgstr "SSH कुंजियाँ"
+
+msgid "GPG anahtarları"
+msgstr "GPG कुंजियाँ"
+
+msgid "Akıllı kart okuyucular"
+msgstr "स्मार्ट कार्ड रीडर"
+
+msgid "{}oturum veri yoluna (D-Bus) tam erişim; korumalı alanın dışına çıkabilir"
+msgstr "{}सत्र बस (D-Bus) तक पूरी पहुँच; सैंडबॉक्स से बाहर जा सकता है"
+
+msgid "{}sistem veri yoluna (D-Bus) tam erişim"
+msgstr "{}सिस्टम बस (D-Bus) तक पूरी पहुँच"
+
+msgid "Tüm aygıtlar (kamera, USB…)"
+msgstr "सभी डिवाइस (कैमरा, USB…)"
+
+msgid "Ekran kartı hızlandırması"
+msgstr "ग्राफ़िक्स त्वरण"
+
+msgid "Sanallaştırma"
+msgstr "वर्चुअलाइज़ेशन"
+
+msgid "Giriş aygıtları (klavye, fare…)"
+msgstr "इनपुट डिवाइस (कीबोर्ड, माउस…)"
+
+msgid "USB aygıtları"
+msgstr "USB डिवाइस"
+
+msgid "Aygıt: {}"
+msgstr "डिवाइस: {}"
+
+msgid "{}geliştirici kipi: diğer süreçleri izleyebilir"
+msgstr "{}डेवलपर मोड: दूसरी प्रोसेस देख सकता है"
+
+msgid "Özellik: {}"
+msgstr "सुविधा: {}"
+
+msgid "Diğer izin: {}={}"
+msgstr "अन्य अनुमति: {}={}"
+
+msgid "{} klasörü{}"
+msgstr "{} फ़ोल्डर{}"
+
+msgid "Tüm dosyalar (salt okunur)"
+msgstr "सभी फ़ाइलें (केवल पढ़ने के लिए)"
+
+msgid "{}tüm dosyalara yazabilir; korumalı alanın dışına çıkabilir"
+msgstr "{}सभी फ़ाइलों में लिख सकता है; सैंडबॉक्स से बाहर जा सकता है"
+
+msgid "Ev dizinindeki tüm dosyalar (salt okunur)"
+msgstr "होम फ़ोल्डर की सभी फ़ाइलें (केवल पढ़ने के लिए)"
+
+msgid "{}ev dizinindeki tüm dosyalara yazabilir (başlangıç betikleri dahil)"
+msgstr "{}होम फ़ोल्डर की सभी फ़ाइलों में लिख सकता है (शुरुआती स्क्रिप्ट सहित)"
+
+msgid "Sistem programları (/usr){}"
+msgstr "सिस्टम प्रोग्राम (/usr){}"
+
+msgid "Sistem ayarları (/etc){}"
+msgstr "सिस्टम सेटिंग (/etc){}"
+
+msgid "İndirilenler"
+msgstr "डाउनलोड"
+
+msgid "Belgeler"
+msgstr "दस्तावेज़"
+
+msgid "Resimler"
+msgstr "चित्र"
+
+msgid "Müzik"
+msgstr "संगीत"
+
+msgid "Videolar"
+msgstr "वीडियो"
+
+msgid "Masaüstü"
+msgstr "डेस्कटॉप"
+
+msgid "Ortak"
+msgstr "सार्वजनिक"
+
+msgid "Şablonlar"
+msgstr "टेम्पलेट"
+
+msgid "Takılı diskler{}"
+msgstr "जुड़ी हुई डिस्क{}"
+
+msgid "Ekran ve ses yakalama (PipeWire)"
+msgstr "स्क्रीन और ध्वनि कैप्चर (PipeWire)"
+
+msgid "Dosyaları okuyabilir: {}"
+msgstr "फ़ाइलें पढ़ सकता है: {}"
+
+msgid "{}dosyalara yazabilir: {}"
+msgstr "{}फ़ाइलों में लिख सकता है: {}"
+
+msgid "{}korumalı alanın dışında komut çalıştırabilir"
+msgstr "{}सैंडबॉक्स के बाहर कमांड चला सकता है"
+
+msgid "{}oturum hizmetiyle konuşur: {}"
+msgstr "{}सत्र सेवा से संपर्क करता है: {}"
+
+msgid "D-Bus hizmeti sunar: {}"
+msgstr "D-Bus सेवा देता है: {}"
+
+msgid "Başka bir uygulamayla konuşur: {}"
+msgstr "दूसरे ऐप से संपर्क करता है: {}"
+
+msgid "Oca"
+msgstr "जन"
+
+msgid "Şub"
+msgstr "फ़र"
+
+msgid "Mar"
+msgstr "मार्च"
+
+msgid "Nis"
+msgstr "अप्रै"
+
+msgid "May"
+msgstr "मई"
+
+msgid "Haz"
+msgstr "जून"
+
+msgid "Tem"
+msgstr "जुल"
+
+msgid "Ağu"
+msgstr "अग"
+
+msgid "Eyl"
+msgstr "सित"
+
+msgid "Eki"
+msgstr "अक्टू"
+
+msgid "Kas"
+msgstr "नव"
+
+msgid "İnternet"
+msgstr "इंटरनेट"
+
+msgid "Medya"
+msgstr "मीडिया"
+
+msgid "Grafik"
+msgstr "ग्राफ़िक्स"
+
+msgid "Geliştirme"
+msgstr "विकास"
+
+msgid "Ofis"
+msgstr "कार्यालय"
+
+msgid "Eğitim"
+msgstr "शिक्षा"
+
+msgid "Oyun"
+msgstr "खेल"
+
+msgid "Sistem"
+msgstr "सिस्टम"
+
+msgid "Kaldırma"
+msgstr "हटाना"
+
+msgid "Güncelleme"
+msgstr "अपडेट"
+
+msgid "Liste yenileme"
+msgstr "सूची ताज़ा करना"
+
+msgid "Yetkili yardımcı başlatılamadı: {}"
+msgstr "विशेषाधिकार वाला सहायक शुरू नहीं हुआ: {}"
+
+msgid "Yetkilendirme yapılamadı: Polkit kimlik doğrulama aracı çalışmıyor."
+msgstr "अनुमति नहीं मिल सकती: Polkit प्रमाणीकरण एजेंट नहीं चल रहा।"
+
+msgid "Yetki verilmedi: parola sorusu iptal edildi."
+msgstr "अनुमति नहीं मिली: पासवर्ड अनुरोध रद्द किया गया।"
+
+msgid "Yetki verilmedi: parola sorusu iptal edildi ya da parola doğrulanamadı."
+msgstr "अनुमति नहीं मिली: पासवर्ड अनुरोध रद्द किया गया या पासवर्ड की पुष्टि नहीं हो सकी।"
+
+msgid "Yetki verilmedi."
+msgstr "अनुमति नहीं मिली।"
+
+msgid "Yetkili yardımcı başlatılamadı."
+msgstr "विशेषाधिकार वाला सहायक शुरू नहीं हुआ।"
+
+msgid "Yetki bekleniyor"
+msgstr "अनुमति की प्रतीक्षा"
+
+msgid "Yetkili yardımcıya ulaşılamadı."
+msgstr "विशेषाधिकार वाले सहायक से संपर्क नहीं हो सका।"
+
+msgid "Yetkili yardımcı beklenmedik biçimde kapandı."
+msgstr "विशेषाधिकार वाला सहायक अचानक बंद हो गया।"
+
+msgid "flatpak başarısız oldu"
+msgstr "flatpak विफल रहा"
+
+msgid "Başka bir paket işlemi bitmeyi bekliyor ({}, {})"
+msgstr "दूसरे पैकेज कार्य के पूरा होने की प्रतीक्षा ({}, {})"
+
+msgid "Editörün Seçimi"
+msgstr "संपादक की पसंद"
+
+msgid "Ekibimizin önerdikleri"
+msgstr "हमारी टीम की सिफ़ारिश"
+
+msgid "Popüler Dokunmatik Araçlar"
+msgstr "लोकप्रिय टच टूल"
+
+msgid "Parmak ve kalemle rahat kullanılanlar"
+msgstr "उँगली और पेन से चलाने में आसान"
+
+msgid "Fen, matematik, dil ve daha fazlası"
+msgstr "विज्ञान, गणित, भाषाएँ और बहुत कुछ"
+
+msgid "Sistem ve Ağ"
+msgstr "सिस्टम और नेटवर्क"
+
+msgid "Bakım, güvenlik ve bağlantı araçları"
+msgstr "रखरखाव, सुरक्षा और कनेक्शन के टूल"
+
+msgid "Yaratıcılık"
+msgstr "रचनात्मकता"
+
+msgid "Çizim, fotoğraf, ses ve video"
+msgstr "चित्रकारी, फ़ोटो, ध्वनि और वीडियो"
+
+msgid "Ofis ve Verimlilik"
+msgstr "कार्यालय और उत्पादकता"
+
+msgid "Oyunlar"
+msgstr "खेल"
+
+msgid "Flathub'dan"
+msgstr "Flathub से"
+
+msgid "Korumalı alanda çalışan Flatpak uygulamaları"
+msgstr "सैंडबॉक्स में चलने वाले Flatpak ऐप"
+
+msgid "{} (yeni yapı)"
+msgstr "{} (नया बिल्ड)"
+
+msgid "Son denetim: az önce"
+msgstr "पिछली जाँच: अभी-अभी"
+
+msgid "{} sistem paketi"
+msgstr "{} सिस्टम पैकेज"
+
+msgid "{} iş sırada"
+msgstr "कतार में {} कार्य"
+
+msgid "Ad, açıklama ya da paket adıyla arayın; çiplerle daraltın."
+msgstr "नाम, विवरण या पैकेज नाम से खोजें; टैग से सीमित करें।"
+
+msgid "Sonuç bulunamadı. \"Tüm paketler\" çipiyle uygulama olmayan paketleri de arayabilirsiniz."
+msgstr "कोई परिणाम नहीं। \"सभी पैकेज\" टैग से आप वे पैकेज भी खोज सकते हैं जो ऐप नहीं हैं।"
+
+msgid "İlk 300 sonuç"
+msgstr "पहले 300 परिणाम"
+
+msgid "{} sonuç"
+msgstr "{} परिणाम"
+
+msgid "İndirilecek: en çok {}"
+msgstr "डाउनलोड: अधिकतम {}"
+
+msgid "Diskte kapladığı"
+msgstr "उपयोग की गई जगह"
+
+msgid "Diskte kaplayacak"
+msgstr "आवश्यक जगह"
+
+msgid "Çalışma ortamı: {} {} (kurulu değilse o da indirilir)"
+msgstr "रनटाइम: {} {} (इंस्टॉल न हो तो यह भी डाउनलोड होगा)"
+
+msgid "İzinler okunamadı."
+msgstr "अनुमतियाँ पढ़ी नहीं जा सकीं।"
+
+msgid "Uygulamanın izinleri okunamadı ({}); izinleri görülmeden kurulum yapılmaz."
+msgstr "ऐप की अनुमतियाँ पढ़ी नहीं जा सकीं ({}); इन्हें देखे बिना इंस्टॉल नहीं होगा।"
+
+msgid "Korumalı alanda (sandbox) çalışır, ancak bazı izinleri bu sınırı aşar:"
+msgstr "सैंडबॉक्स में चलता है, पर कुछ अनुमतियाँ इस सीमा से बाहर जाती हैं:"
+
+msgid "Korumalı alanda (sandbox) çalışır; erişimi aşağıdakilerle sınırlıdır:"
+msgstr "सैंडबॉक्स में चलता है; पहुँच केवल इन तक सीमित है:"
+
+msgid "Özel bir izin istemiyor"
+msgstr "कोई विशेष अनुमति नहीं माँगता"
+
+msgid "Bu uygulama korumalı alanın dışına çıkabilecek izinler istiyor (\"Dikkat\" ile işaretli). Yalnız güvendiğiniz uygulamaları kurun."
+msgstr "यह ऐप ऐसी अनुमतियाँ माँगता है जिनसे वह सैंडबॉक्स से बाहर जा सकता है (\"ध्यान दें\" से चिह्नित)। केवल भरोसेमंद ऐप इंस्टॉल करें।"
+
+msgid "Diskte kapladığı: {}"
+msgstr "उपयोग की गई जगह: {}"
+
+msgid "Kaldırılırsa {} paket daha kaldırılır"
+msgstr "हटाने पर {} और पैकेज हटेंगे"
+
+msgid "Paket zaten kurulu ya da yapılacak bir şey yok."
+msgstr "पैकेज पहले से इंस्टॉल है या करने को कुछ नहीं है।"
+
+msgid "İndirilecek: {}"
+msgstr "डाउनलोड: {}"
+
+msgid "Diskte kaplayacak: {}"
+msgstr "आवश्यक जगह: {}"
+
+msgid "{} ek paket (bağımlılık) kurulacak"
+msgstr "{} अतिरिक्त पैकेज (निर्भरताएँ) इंस्टॉल होंगे"
+
+msgid "{} kurulu paket yükseltilecek"
+msgstr "{} इंस्टॉल किए गए पैकेज अपडेट होंगे"
+
+msgid "Kaldırılacak: {}"
+msgstr "हटाए जाएँगे: {}"
+
+msgid "Bu paket sistemin temel bir parçası; kaldırılamaz."
+msgstr "यह पैकेज सिस्टम का मूल भाग है; इसे हटाया नहीं जा सकता।"
+
+msgid "Bu kurulum temel sistem paketlerini kaldırırdı ({}); engellendi."
+msgstr "यह इंस्टॉलेशन सिस्टम के मूल पैकेज हटा देता ({}); रोक दिया गया।"
+
+msgid "Bu işlem {} paketi kaldırır. Devam etmeden önce listeye göz atın."
+msgstr "यह कार्य {} पैकेज हटाता है। आगे बढ़ने से पहले सूची देखें।"
+
+msgid "Dikkat: masaüstü ya da paket sistemi için önemli paketler etkilenir ({}). Kaldırmak sistemi kullanılamaz bırakabilir."
+msgstr "ध्यान दें: डेस्कटॉप या पैकेज प्रणाली के महत्वपूर्ण पैकेज प्रभावित होंगे ({})। इन्हें हटाने से सिस्टम अनुपयोगी हो सकता है।"
+
+msgid "Yerel dosya: imza denetimi yapılmaz; yalnız güvendiğiniz kaynaklardan kurun."
+msgstr "स्थानीय फ़ाइल: हस्ताक्षर की जाँच नहीं होती; केवल भरोसेमंद स्रोत से इंस्टॉल करें।"
+
+msgid "Depodan gelir; paketin imzası apt tarafından doğrulanır."
+msgstr "रिपॉज़िटरी से आता है; पैकेज के हस्ताक्षर की पुष्टि apt करता है।"
+
+msgid "Sistem paketi: korumalı alan olmadan, kullanıcının tüm yetkileriyle çalışır."
+msgstr "सिस्टम पैकेज: सैंडबॉक्स के बिना, उपयोगकर्ता के सभी अधिकारों के साथ चलता है।"
+
+msgid "Paket listesi"
+msgstr "पैकेज सूची"
+
+msgid "Uygulama bilgileri"
+msgstr "ऐप की जानकारी"
+
+msgid "İzinler okunamadığı için kurulum yapılmadı."
+msgstr "अनुमतियाँ पढ़ी न जा सकने के कारण इंस्टॉल नहीं किया गया।"
+
+msgid "İzinler hesaplanıyor; biraz sonra yeniden deneyin."
+msgstr "अनुमतियों की गणना हो रही है; थोड़ी देर में फिर कोशिश करें।"
+
+msgid "{} kaldırılsın mı?"
+msgstr "{} हटाएँ?"
+
+msgid "Uygulama kaldırılacak. Belgeleriniz silinmez."
+msgstr "ऐप हटा दिया जाएगा। आपके दस्तावेज़ नहीं मिटेंगे।"
+
+msgid "{} kaldırılamaz: temel sistem paketleri etkilenir ({})."
+msgstr "{} हटाया नहीं जा सकता: सिस्टम के मूल पैकेज प्रभावित होंगे ({})।"
+
+msgid "{} ile birlikte ona bağlı {} paket daha kaldırılacak:\n{}"
+msgstr "{} के साथ उस पर निर्भर {} पैकेज भी हटेंगे:\n{}"
+
+msgid "{} kaldırılacak."
+msgstr "{} हटा दिया जाएगा।"
+
+msgid "\nBelgeleriniz ve ayarlarınız silinmez."
+msgstr "\nआपके दस्तावेज़ और सेटिंग नहीं मिटेंगे।"
+
+msgid "\n\nDİKKAT: {} sistem için önemli. Kaldırmak masaüstünü ya da paket yönetimini bozabilir."
+msgstr "\n\nध्यान दें: {} सिस्टम के लिए महत्वपूर्ण है। इसे हटाने से डेस्कटॉप या पैकेज प्रबंधन बिगड़ सकता है।"
+
+msgid "Yine de kaldır"
+msgstr "फिर भी हटाएँ"
+
+msgid "{} kurulamaz: temel sistem paketlerini kaldırırdı ({})."
+msgstr "{} इंस्टॉल नहीं हो सकता: सिस्टम के मूल पैकेज हट जाते ({})।"
+
+msgid "{} kurulsun mu?"
+msgstr "{} इंस्टॉल करें?"
+
+msgid "Bu kurulum şu paketleri kaldıracak: {}"
+msgstr "यह इंस्टॉलेशन ये पैकेज हटाएगा: {}"
+
+msgid "Çakışma nedeniyle kaldırılacak: {}"
+msgstr "टकराव के कारण हटेंगे: {}"
+
+msgid "depo bilinmiyor"
+msgstr "अज्ञात रिपॉज़िटरी"
+
+msgid "izinler okunamadı"
+msgstr "अनुमतियाँ पढ़ी नहीं जा सकीं"
+
+msgid "Yeni izinler"
+msgstr "नई अनुमतियाँ"
+
+msgid "Güncelleme yeni izinler istiyor:\n{}"
+msgstr "अपडेट नई अनुमतियाँ माँगता है:\n{}"
+
+msgid "Yine de güncelle"
+msgstr "फिर भी अपडेट करें"
+
+msgid "Güncelleme temel paketleri kaldırırdı ({}); yapılmadı."
+msgstr "अपडेट मूल पैकेज हटा देता ({}); नहीं किया गया।"
+
+msgid "Tümü güncellensin mi?"
+msgstr "सब अपडेट करें?"
+
+msgid "Güncelleme şu paketleri kaldıracak: {}"
+msgstr "अपडेट ये पैकेज हटाएगा: {}"
+
+msgid "Sistem güncellemeleri"
+msgstr "सिस्टम अपडेट"
+
+msgid "kaldırıldı"
+msgstr "हटाया गया"
+
+msgid "güncellendi"
+msgstr "अपडेट किया गया"
+
+msgid "Sistem güncellendi ({} paket)."
+msgstr "सिस्टम अपडेट हुआ ({} पैकेज)।"
+
+msgid "Sistem güncellendi."
+msgstr "सिस्टम अपडेट हुआ।"
+
+msgid "çıkış kodu {}"
+msgstr "निकास कोड {}"
+
+msgid "Bu dosyanın adı desteklenmeyen karakterler içeriyor; yeniden adlandırıp tekrar deneyin."
+msgstr "इस फ़ाइल के नाम में असमर्थित अक्षर हैं; नाम बदलकर फिर कोशिश करें।"
+
+msgid "{} okunamadı: geçerli bir .deb paketi değil."
+msgstr "{} पढ़ी नहीं जा सकी: यह मान्य .deb पैकेज नहीं है।"
+
+msgid "başlatıcı yok"
+msgstr "लॉन्चर नहीं है"
+
+msgid "paket adı yok"
+msgstr "पैकेज नाम नहीं है"
+
+msgid "geçersiz paket adı: {}"
+msgstr "अमान्य पैकेज नाम: {}"
+
+msgid "geçersiz .deb yolu"
+msgstr "अमान्य .deb पथ"
+
+msgid "Hazırlanıyor"
+msgstr "तैयारी हो रही है"
+
+msgid "İndiriliyor"
+msgstr "डाउनलोड हो रहा है"
+
+msgid "Paketler açılıyor"
+msgstr "पैकेज खोले जा रहे हैं"
+
+msgid "Yapılandırılıyor"
+msgstr "सेट किया जा रहा है"
+
+msgid "Kaldırılıyor"
+msgstr "हटाया जा रहा है"
+
+msgid "Paket listesi yenileniyor"
+msgstr "पैकेज सूची ताज़ा हो रही है"
+
+msgid "Uygulama Mağazası"
+msgstr "ऐप स्टोर"
+
+msgid "Uygulama bul, kur ve güncelle"
+msgstr "ऐप खोजें, इंस्टॉल करें और अपडेट करें"
+
+msgid "7z çıkarma işlemi başarısız"
+msgstr "7z से निकालना विफल रहा"
+
+msgid "7z başarısız"
+msgstr "7z विफल रहा"
+
+msgid "tek dosya sıkıştırıcılar yalnızca bir dosya alır"
+msgstr "एकल-फ़ाइल कंप्रेसर केवल एक फ़ाइल लेते हैं"
+
+msgid "{} başlatılamadı: {}"
+msgstr "{} शुरू नहीं हुआ: {}"
+
+msgid "{} başarısız"
+msgstr "{} विफल रहा"
+
+msgid "compress başlatılamadı: {}"
+msgstr "compress शुरू नहीं हुआ: {}"
+
+msgid "Bağlanıyor…"
+msgstr "कनेक्ट हो रहा है…"
+
+msgid "Bağlama başarısız: {}"
+msgstr "माउंट नहीं हुआ: {}"
+
+msgid "Çıkarılıyor…"
+msgstr "बाहर निकाला जा रहा है…"
+
+msgid "Çıkarıldı"
+msgstr "बाहर निकाला गया"
+
+msgid "Çıkarma başarısız: {}"
+msgstr "बाहर नहीं निकला: {}"
+
+msgid "Erişim reddedildi: {}"
+msgstr "पहुँच अस्वीकृत: {}"
+
+msgid "Geçersiz ağ adresi: {}"
+msgstr "अमान्य नेटवर्क पता: {}"
+
+msgid "{} sunucusuna bağlanılıyor…"
+msgstr "सर्वर {} से कनेक्ट हो रहा है…"
+
+msgid "İçe aktarılan yok"
+msgstr "कुछ आयात नहीं हुआ"
+
+msgid "{} öğe içe aktarıldı"
+msgstr "{} आइटम आयात हुए"
+
+msgid "{}/{} içe aktarıldı — {}"
+msgstr "{}/{} आयात हुए — {}"
+
+msgid "Bu dosya için uygulama bulunamadı"
+msgstr "इस फ़ाइल के लिए कोई ऐप नहीं मिला"
+
+msgid "“{}” şununla aç"
+msgstr "“{}” इससे खोलें"
+
+msgid "{} ile açılıyor…"
+msgstr "{} से खोला जा रहा है…"
+
+msgid "Açma başarısız: {}"
+msgstr "खुल नहीं सका: {}"
+
+msgid "{} olarak yeniden adlandırıldı"
+msgstr "नाम बदलकर {} किया गया"
+
+msgid "Yeniden adlandırma başarısız: {}"
+msgstr "नाम नहीं बदला: {}"
+
+msgid "Yeniden adlandırmak için bir öğe seçin (F2)"
+msgstr "नाम बदलने के लिए आइटम चुनें (F2)"
+
+msgid "NFS paylaşımları için gvfs-backends paketi gerekli"
+msgstr "NFS शेयर के लिए gvfs-backends पैकेज चाहिए"
+
+msgid "Sunucu bağlantıyı reddetti (hizmet çalışıyor mu?)"
+msgstr "सर्वर ने कनेक्शन अस्वीकार किया (क्या सेवा चल रही है?)"
+
+msgid "Sunucu zamanında yanıt vermedi"
+msgstr "सर्वर ने समय पर उत्तर नहीं दिया"
+
+msgid "Sunucuya ulaşılamıyor: {}"
+msgstr "सर्वर तक नहीं पहुँचा जा सका: {}"
+
+msgid "Kullanıcı adı ya da parola yanlış"
+msgstr "उपयोगकर्ता नाम या पासवर्ड गलत है"
+
+msgid "Parolayı girin"
+msgstr "पासवर्ड दर्ज करें"
+
+msgid "Sunucunun sertifikası kabul edilmedi"
+msgstr "सर्वर का प्रमाणपत्र स्वीकार नहीं हुआ"
+
+msgid "Sunucuda “{}” adlı paylaşım yok (smb://sunucu/ paylaşımları listeler)"
+msgstr "सर्वर पर “{}” नाम का शेयर नहीं है (smb://server/ शेयरों की सूची दिखाता है)"
+
+msgid "Sunucu şifreleme (TLS) sunmuyor; şifresiz bağlanmak için ftp:// kullanın"
+msgstr "सर्वर एन्क्रिप्शन (TLS) नहीं देता; बिना एन्क्रिप्शन के ftp:// का उपयोग करें"
+
+msgid "Sunucunun sertifikası daha önce kabul edilenden farklı — güvenlik için bağlanılmadı (~/.config/altay/known_certs)"
+msgstr "सर्वर का प्रमाणपत्र पहले स्वीकार किए गए से अलग है — सुरक्षा के लिए कनेक्ट नहीं किया (~/.config/altay/known_certs)"
+
+msgid "Sunucunun kimlik anahtarı değişmiş — güvenlik için bağlanılmadı (~/.ssh/known_hosts)"
+msgstr "सर्वर की पहचान कुंजी बदल गई है — सुरक्षा के लिए कनेक्ट नहीं किया (~/.ssh/known_hosts)"
+
+msgid "Bağlanılamadı"
+msgstr "कनेक्ट नहीं हो सका"
+
+msgid "Bağlanılamadı: {}"
+msgstr "कनेक्ट नहीं हो सका: {}"
+
+msgid "Paylaşım bağlandı ama klasörü bulunamadı"
+msgstr "शेयर जुड़ गया, पर उसका फ़ोल्डर नहीं मिला"
+
+msgid "Geçersiz adres — smb://sunucu/paylaşım biçiminde yazın"
+msgstr "अमान्य पता — smb://server/share के रूप में लिखें"
+
+msgid "{} öğe"
+msgstr "{} आइटम"
+
+msgid "(görsel çözülemedi)"
+msgstr "(चित्र पढ़ा नहीं जा सका)"
+
+msgid "Klasör\n{} öğe\nToplam: {}"
+msgstr "फ़ोल्डर\n{} आइटम\nकुल: {}"
+
+msgid "PDF belgesi\nBoyut: {}\n(önizleme için poppler-utils ya da ghostscript kurun)"
+msgstr "PDF दस्तावेज़\nआकार: {}\n(पूर्वावलोकन के लिए poppler-utils या ghostscript इंस्टॉल करें)"
+
+msgid "Video\nBoyut: {}\n(önizleme için ffmpegthumbnailer ya da ffmpeg kurun)"
+msgstr "वीडियो\nआकार: {}\n(पूर्वावलोकन के लिए ffmpegthumbnailer या ffmpeg इंस्टॉल करें)"
+
+msgid "Ses dosyası"
+msgstr "ऑडियो फ़ाइल"
+
+msgid "Arşiv"
+msgstr "आर्काइव"
+
+msgid "Dosya"
+msgstr "फ़ाइल"
+
+msgid "{}\nBoyut: {}"
+msgstr "{}\nआकार: {}"
+
+msgid "Önizleme yok: erişim reddedildi"
+msgstr "पूर्वावलोकन नहीं: पहुँच अस्वीकृत"
+
+msgid "Bu dosya türü için önizleme yok"
+msgstr "इस फ़ाइल प्रकार का पूर्वावलोकन नहीं है"
+
+msgid "Önizleme yok: dosya okunamadı ({})"
+msgstr "पूर्वावलोकन नहीं: फ़ाइल पढ़ी नहीं जा सकी ({})"
+
+msgid "İzinler okunamadı"
+msgstr "अनुमतियाँ पढ़ी नहीं जा सकीं"
+
+msgid "İzinler güncellendi"
+msgstr "अनुमतियाँ बदली गईं"
+
+msgid "İzin reddedildi — bu dosya size ait değil. Yönetici olarak'ı kullanın."
+msgstr "अनुमति अस्वीकृत — यह फ़ाइल आपकी नहीं है। “प्रशासक के रूप में” का उपयोग करें।"
+
+msgid "chmod başarısız: {}"
+msgstr "chmod विफल रहा: {}"
+
+msgid "Yükseltilecek bir şey yok"
+msgstr "उच्च अधिकार से करने को कुछ नहीं"
+
+msgid "İzinler güncellendi (yükseltildi)"
+msgstr "अनुमतियाँ बदली गईं (प्रशासक के रूप में)"
+
+msgid "Yükseltme başarısız: {}"
+msgstr "अधिकार नहीं बढ़ाए जा सके: {}"
+
+msgid "{} açılıyor…"
+msgstr "{} खोला जा रहा है…"
+
+msgid "Arşiv okunamadı: {}"
+msgstr "आर्काइव पढ़ा नहीं जा सका: {}"
+
+msgid "{} çıkarıldı"
+msgstr "{} निकाला गया"
+
+msgid "Klasör açılamadı: {}"
+msgstr "फ़ोल्डर नहीं खुला: {}"
+
+msgid "indeksli"
+msgstr "सूची से"
+
+msgid "dosyada"
+msgstr "फ़ाइल में"
+
+msgid "tarandı"
+msgstr "स्कैन किया गया"
+
+msgid "\"{}\" için {} sonuç ({})"
+msgstr "\"{0}\" के लिए {1} परिणाम ({2})"
+
+msgid "Taranıyor…"
+msgstr "स्कैन हो रहा है…"
+
+msgid "{} arşiv"
+msgstr "{} आर्काइव"
+
+msgid "Son dosyalar aranıyor…"
+msgstr "हाल की फ़ाइलें खोजी जा रही हैं…"
+
+msgid "{} son dosya (son 30 gün)"
+msgstr "{} हाल की फ़ाइलें (पिछले 30 दिन)"
+
+msgid "Yeni Klasör"
+msgstr "नया फ़ोल्डर"
+
+msgid "Oluşturma başarısız: {}"
+msgstr "नहीं बन सका: {}"
+
+msgid "Seçim yok"
+msgstr "कुछ चुना नहीं है"
+
+msgid "“{}” kalıcı olarak silinsin mi? Ağ paylaşımlarında çöp yok; geri alınamaz."
+msgstr "“{}” हमेशा के लिए हटाएँ? नेटवर्क शेयर में रद्दी नहीं होती; इसे पूर्ववत नहीं किया जा सकता।"
+
+msgid "{} öğe kalıcı olarak silinsin mi? Ağ paylaşımlarında çöp yok; geri alınamaz."
+msgstr "{} आइटम हमेशा के लिए हटाएँ? नेटवर्क शेयर में रद्दी नहीं होती; इसे पूर्ववत नहीं किया जा सकता।"
+
+msgid "Kalıcı olarak sil"
+msgstr "हमेशा के लिए हटाएँ"
+
+msgid "“{}” çöpe taşınsın mı?"
+msgstr "“{}” को रद्दी में भेजें?"
+
+msgid "{} öğe çöpe taşınsın mı?"
+msgstr "{} आइटम रद्दी में भेजें?"
+
+msgid "Çöpe taşı"
+msgstr "रद्दी में भेजें"
+
+msgid "{} öğe çöpe taşındı"
+msgstr "{} आइटम रद्दी में भेजे गए"
+
+msgid "Çöpe atma başarısız: {}"
+msgstr "रद्दी में नहीं भेजा जा सका: {}"
+
+msgid "Siliniyor…"
+msgstr "हटाया जा रहा है…"
+
+msgid "{} öğe silindi"
+msgstr "{} आइटम हटाए गए"
+
+msgid "Silme başarısız: {}"
+msgstr "नहीं हटाया जा सका: {}"
+
+msgid "{} öğe geri yüklendi"
+msgstr "{} आइटम वापस लाए गए"
+
+msgid "Geri alma başarısız: {}"
+msgstr "पूर्ववत नहीं हुआ: {}"
+
+msgid "Sıkıştırılacak öğeleri seçin"
+msgstr "संपीड़ित करने के लिए आइटम चुनें"
+
+msgid "Bir dosya adı girin (\"/\" içeremez)."
+msgstr "फ़ाइल नाम दर्ज करें (बिना \"/\")।"
+
+msgid "“{}” zaten var; başka bir ad seçin."
+msgstr "“{}” पहले से मौजूद है; दूसरा नाम चुनें।"
+
+msgid "Sıkıştırılıyor…"
+msgstr "संपीड़ित हो रहा है…"
+
+msgid "Sıkıştırma iptal edildi"
+msgstr "संपीड़न रद्द किया गया"
+
+msgid "{} öğe sıkıştırıldı → {}"
+msgstr "{} आइटम संपीड़ित हुए → {}"
+
+msgid "Sıkıştırma başarısız: {}"
+msgstr "संपीड़न विफल रहा: {}"
+
+msgid "güvensiz arşiv öğesi, çıkarma durduruldu"
+msgstr "आर्काइव में असुरक्षित आइटम, निकालना रोका गया"
+
+msgid "arşiv parola korumalı"
+msgstr "आर्काइव पासवर्ड से सुरक्षित है"
+
+msgid "desteklenmeyen arşiv biçimi"
+msgstr "असमर्थित आर्काइव प्रारूप"
+
+msgid "diskte yer kalmadı"
+msgstr "डिस्क में जगह नहीं बची"
+
+msgid "disk kotası doldu"
+msgstr "डिस्क कोटा समाप्त"
+
+msgid "disk salt okunur"
+msgstr "डिस्क केवल पढ़ने योग्य है"
+
+msgid "dosya bu disk için çok büyük"
+msgstr "फ़ाइल इस डिस्क के लिए बहुत बड़ी है"
+
+msgid "izin yok"
+msgstr "अनुमति नहीं है"
+
+msgid "dosya bulunamadı"
+msgstr "फ़ाइल नहीं मिली"
+
+msgid "Arşiv seçilmedi"
+msgstr "कोई आर्काइव नहीं चुना"
+
+msgid "{} arşiv çıkarıldı"
+msgstr "{} आर्काइव निकाले गए"
+
+msgid "{}/{} çıkarıldı — {}: {}"
+msgstr "{}/{} निकाले गए — {}: {}"
+
+msgid "Yapılacak bir şey yok (aynı konum)"
+msgstr "करने को कुछ नहीं (वही स्थान)"
+
+msgid "{} öğe taşınıyor → {} (#{})"
+msgstr "{} आइटम ले जाए जा रहे हैं → {} (सं. {})"
+
+msgid "{} öğe kesildi (sistem panosuna da) — Bir klasöre yapıştırın"
+msgstr "{} आइटम काटे गए (सिस्टम क्लिपबोर्ड में भी) — किसी फ़ोल्डर में चिपकाएँ"
+
+msgid "{} öğe kesildi — Bir klasöre yapıştırın"
+msgstr "{} आइटम काटे गए — किसी फ़ोल्डर में चिपकाएँ"
+
+msgid "{} öğe kopyalandı (sistem panosuna da) — Bir klasöre yapıştırın"
+msgstr "{} आइटम कॉपी हुए (सिस्टम क्लिपबोर्ड में भी) — किसी फ़ोल्डर में चिपकाएँ"
+
+msgid "{} öğe kopyalandı — Bir klasöre yapıştırın"
+msgstr "{} आइटम कॉपी हुए — किसी फ़ोल्डर में चिपकाएँ"
+
+msgid "Pano boş"
+msgstr "क्लिपबोर्ड खाली है"
+
+msgid "Aktarım #{} başladı"
+msgstr "स्थानांतरण सं. {} शुरू हुआ"
+
+msgid "Geri yüklenecek öğeleri seçin"
+msgstr "वापस लाने के लिए आइटम चुनें"
+
+msgid "{} öğe geri yüklendi; aynı yerden silinmiş {} eski kopya çöpte kaldı"
+msgstr "{} आइटम वापस लाए गए; उसी जगह से हटाई गई {} पुरानी प्रतियाँ रद्दी में रह गईं"
+
+msgid "Geri yükleme başarısız: {}"
+msgstr "वापस नहीं लाया जा सका: {}"
+
+msgid "Çöpü boşalt"
+msgstr "रद्दी खाली करें"
+
+msgid "Çöpteki tüm öğeler kalıcı olarak silinecek. Bu işlem geri alınamaz."
+msgstr "रद्दी के सभी आइटम हमेशा के लिए हट जाएँगे। इसे पूर्ववत नहीं किया जा सकता।"
+
+msgid "Çöp boşaltıldı"
+msgstr "रद्दी खाली हुई"
+
+msgid "Boşaltma başarısız: {}"
+msgstr "खाली नहीं हो सकी: {}"
+
+msgid "Sertifika kaydedilemedi: {}"
+msgstr "प्रमाणपत्र सहेजा नहीं जा सका: {}"
+
+msgid "{} sunucusunun sertifikası tanınmış bir yetkiliyle doğrulanamadı (sunucunun kendi sertifikası olabilir).\n\nSHA-256:\n{}\n\nYalnızca sunucunun yöneticisi bu parmak izini doğruluyorsa güvenin."
+msgstr "सर्वर {} के प्रमाणपत्र की पुष्टि किसी मान्य संस्था से नहीं हो सकी (यह सर्वर का अपना प्रमाणपत्र हो सकता है)।\n\nSHA-256:\n{}\n\nइस पर तभी भरोसा करें जब सर्वर प्रशासक इस फ़िंगरप्रिंट की पुष्टि करे।"
+
+msgid "Sertifika doğrulanamadı"
+msgstr "प्रमाणपत्र की पुष्टि नहीं हुई"
+
+msgid "Güven ve bağlan"
+msgstr "भरोसा करें और कनेक्ट करें"
+
+msgid "Çöp"
+msgstr "रद्दी"
+
+msgid "Çöp — {} öğe"
+msgstr "रद्दी — {} आइटम"
+
+msgid "Klasörün bulunduğu aygıt kaldırıldı"
+msgstr "इस फ़ोल्डर वाला उपकरण हटा दिया गया"
+
+msgid "USB Depolama"
+msgstr "USB स्टोरेज"
+
+msgid " dosya"
+msgstr " फ़ाइलें"
+
+msgid "Bağlan"
+msgstr "कनेक्ट करें"
+
+msgid "İçe Aktar…"
+msgstr "आयात करें…"
+
+msgid "Önizleme"
+msgstr "पूर्वावलोकन"
+
+msgid "Önizleme ✓"
+msgstr "पूर्वावलोकन ✓"
+
+msgid "Ara…"
+msgstr "खोजें…"
+
+msgid "Dosyalarda ara…"
+msgstr "फ़ाइलों में खोजें…"
+
+msgid "Dosya içinde"
+msgstr "फ़ाइलों में"
+
+msgid "YERLER"
+msgstr "स्थान"
+
+msgid "AYGITLAR"
+msgstr "उपकरण"
+
+msgid "AĞ"
+msgstr "नेटवर्क"
+
+msgid "İzinler: "
+msgstr "अनुमतियाँ: "
+
+msgid "Çalıştırma iznini değiştir"
+msgstr "चलाने की अनुमति बदलें"
+
+msgid "Yönetici olarak"
+msgstr "प्रशासक के रूप में"
+
+msgid "Aktarımlar"
+msgstr "स्थानांतरण"
+
+msgid "Bitenleri temizle"
+msgstr "पूरे हुए हटाएँ"
+
+msgid "Sunucuya bağlan"
+msgstr "सर्वर से कनेक्ट करें"
+
+msgid "Adres"
+msgstr "पता"
+
+msgid "Kullanıcı adı (isteğe bağlı)"
+msgstr "उपयोगकर्ता नाम (वैकल्पिक)"
+
+msgid "smb://sunucu/paylaşım"
+msgstr "smb://server/share"
+
+msgid "Yol veya smb://sunucu/paylaşım"
+msgstr "पथ या smb://server/share"
+
+msgid "Parolayı anahtarlıkta sakla"
+msgstr "पासवर्ड कीरिंग में सहेजें"
+
+msgid "Kes"
+msgstr "काटें"
+
+msgid "Sıkıştır"
+msgstr "संपीड़ित करें"
+
+msgid "Derleme çıktılarını ve önbellekleri hariç tut"
+msgstr "बिल्ड आउटपुट और कैश छोड़ें"
+
+msgid "Ek olarak hariç tut"
+msgstr "ये भी छोड़ें"
+
+msgid "örn. *.img, .git"
+msgstr "जैसे *.img, .git"
+
+msgid "Arşiv adı"
+msgstr "आर्काइव का नाम"
+
+msgid "Yeniden adlandır…"
+msgstr "नाम बदलें…"
+
+msgid "Buraya çıkar"
+msgstr "यहाँ निकालें"
+
+msgid "Yeniden adlandır"
+msgstr "नाम बदलें"
+
+msgid "Ayarlar"
+msgstr "सेटिंग"
+
+msgid "HAKKINDA"
+msgstr "परिचय"
+
+msgid "BacakOS dosya yöneticisi — GPL-3.0"
+msgstr "BacakOS फ़ाइल प्रबंधक — GPL-3.0"
+
+msgid "Gizli dosyaları göster"
+msgstr "छिपी फ़ाइलें दिखाएँ"
+
+msgid "Koyu tema"
+msgstr "गहरी थीम"
+
+msgid "Varsayılan görünüm"
+msgstr "डिफ़ॉल्ट दृश्य"
+
+msgid "Dil"
+msgstr "भाषा"
+
+msgid "Birlikte Aç…"
+msgstr "इससे खोलें…"
+
+msgid "Varsayılan yap"
+msgstr "डिफ़ॉल्ट बनाएँ"
+
+msgid "Seç"
+msgstr "चुनें"
+
+msgid "Üst"
+msgstr "ऊपर"
+
+msgid "Ana dizin"
+msgstr "निजी फ़ोल्डर"
+
+msgid "Yakınlaştır"
+msgstr "बड़ा करें"
+
+msgid "Uzaklaştır"
+msgstr "छोटा करें"
+
+msgid "Duraklat"
+msgstr "रोकें"
+
+msgid "Çıkar"
+msgstr "बाहर निकालें"
+
+msgid "Yolu düzenle"
+msgstr "पथ संपादित करें"
+
+msgid "Son Dosyalar"
+msgstr "हाल की फ़ाइलें"
+
+msgid "KATEGORİLER"
+msgstr "श्रेणियाँ"
+
+msgid "Görseller"
+msgstr "चित्र"
+
+msgid "Ses"
+msgstr "ऑडियो"
+
+msgid "Arşivler"
+msgstr "आर्काइव"
+
+msgid "Tür"
+msgstr "प्रकार"
+
+msgid "Tarih"
+msgstr "तिथि"
+
+msgid "Taşı"
+msgstr "ले जाएँ"
+
+msgid "Daha Fazla"
+msgstr "और"
+
+msgid "Çıkart"
+msgstr "निकालें"
+
+msgid "Geri Yükle"
+msgstr "वापस लाएँ"
+
+msgid "Çöpü Boşalt"
+msgstr "रद्दी खाली करें"
+
+msgid "Dahili Depolama"
+msgstr "आंतरिक स्टोरेज"
+
+msgid "Klasör"
+msgstr "फ़ोल्डर"
+
+msgid "MP3 sesi"
+msgstr "MP3 ऑडियो"
+
+msgid "FLAC sesi"
+msgstr "FLAC ऑडियो"
+
+msgid "OGG sesi"
+msgstr "OGG ऑडियो"
+
+msgid "WAV sesi"
+msgstr "WAV ऑडियो"
+
+msgid "AAC sesi"
+msgstr "AAC ऑडियो"
+
+msgid "M4A sesi"
+msgstr "M4A ऑडियो"
+
+msgid "Opus sesi"
+msgstr "Opus ऑडियो"
+
+msgid "MP4 videosu"
+msgstr "MP4 वीडियो"
+
+msgid "MKV videosu"
+msgstr "MKV वीडियो"
+
+msgid "AVI videosu"
+msgstr "AVI वीडियो"
+
+msgid "MOV videosu"
+msgstr "MOV वीडियो"
+
+msgid "WebM videosu"
+msgstr "WebM वीडियो"
+
+msgid "JPEG görüntüsü"
+msgstr "JPEG चित्र"
+
+msgid "PNG görüntüsü"
+msgstr "PNG चित्र"
+
+msgid "GIF görüntüsü"
+msgstr "GIF चित्र"
+
+msgid "WebP görüntüsü"
+msgstr "WebP चित्र"
+
+msgid "SVG görüntüsü"
+msgstr "SVG चित्र"
+
+msgid "PDF belgesi"
+msgstr "PDF दस्तावेज़"
+
+msgid "Word belgesi"
+msgstr "Word दस्तावेज़"
+
+msgid "Excel çalışma sayfası"
+msgstr "Excel वर्कबुक"
+
+msgid "Sunum"
+msgstr "प्रस्तुति"
+
+msgid "ZIP arşivi"
+msgstr "ZIP आर्काइव"
+
+msgid "7-Zip arşivi"
+msgstr "7-Zip आर्काइव"
+
+msgid "RAR arşivi"
+msgstr "RAR आर्काइव"
+
+msgid "Debian paketi"
+msgstr "डेबियन पैकेज"
+
+msgid "RPM paketi"
+msgstr "RPM पैकेज"
+
+msgid "Metin dosyası"
+msgstr "टेक्स्ट फ़ाइल"
+
+msgid "Günlük dosyası"
+msgstr "लॉग फ़ाइल"
+
+msgid "Kabuk betiği"
+msgstr "शेल स्क्रिप्ट"
+
+msgid "Rust kaynağı"
+msgstr "Rust स्रोत कोड"
+
+msgid "Python betiği"
+msgstr "Python स्क्रिप्ट"
+
+msgid "HTML belgesi"
+msgstr "HTML दस्तावेज़"
+
+msgid "CSS dosyası"
+msgstr "CSS फ़ाइल"
+
+msgid "JSON verisi"
+msgstr "JSON डेटा"
+
+msgid "XML belgesi"
+msgstr "XML दस्तावेज़"
+
+msgid "Yapılandırma dosyası"
+msgstr "कॉन्फ़िगरेशन फ़ाइल"
+
+msgid "Dosya Yöneticisi"
+msgstr "फ़ाइल प्रबंधक"
+
+msgid "Modern, dokunmatik dostu, korumalı dosya yöneticisi"
+msgstr "आधुनिक, टच-अनुकूल और सुरक्षित फ़ाइल प्रबंधक"
+
+msgid "Bağlantı bekleniyor…"
+msgstr "कनेक्शन की प्रतीक्षा…"
+
+msgid "Öğretmen Ekranı"
+msgstr "शिक्षक की स्क्रीन"
+
+msgid "Öğretmen ekranı bekleniyor…"
+msgstr "शिक्षक की स्क्रीन की प्रतीक्षा…"
+
+msgid "Öğretmeniniz dosya istiyor."
+msgstr "आपके शिक्षक फ़ाइलें माँग रहे हैं।"
+
+msgid "{} bayt"
+msgstr "{} बाइट"
+
+msgid "✓  {} öğretmene gönderildi"
+msgstr "✓  {} शिक्षक को भेजी गई"
+
+msgid "bilinmeyen hata"
+msgstr "अज्ञात त्रुटि"
+
+msgid "✗  {}: klasör gönderilemez, içindeki dosyaları seçin"
+msgstr "✗  {}: फ़ोल्डर नहीं भेजा जा सकता, उसके अंदर की फ़ाइलें चुनें"
+
+msgid "✗  {}: dosya bulunamadı"
+msgstr "✗  {}: फ़ाइल नहीं मिली"
+
+msgid "⏳  {} ({}) gönderiliyor…"
+msgstr "⏳  {} ({}) भेजी जा रही है…"
+
+msgid "Panoda dosya yok: dosya yöneticisinde dosyayı seçip Ctrl+C ile kopyalayın, sonra burada Ctrl+V'ye basın"
+msgstr "क्लिपबोर्ड में कोई फ़ाइल नहीं: फ़ाइल प्रबंधक में फ़ाइल चुनें, Ctrl+C से कॉपी करें, फिर यहाँ Ctrl+V दबाएँ"
+
+msgid "Gönderilecek dosyaları seçin"
+msgstr "भेजने के लिए फ़ाइलें चुनें"
+
+msgid "Öğretmene Dosya Gönder"
+msgstr "शिक्षक को फ़ाइलें भेजें"
+
+msgid "📂  Dosyaları buraya sürükleyip bırakın"
+msgstr "📂  फ़ाइलें खींचकर यहाँ छोड़ें"
+
+msgid "ya da dosya yöneticisinde kopyalayıp (Ctrl+C) burada yapıştırın (Ctrl+V)"
+msgstr "या फ़ाइल प्रबंधक में कॉपी करें (Ctrl+C) और यहाँ चिपकाएँ (Ctrl+V)"
+
+msgid "Dosya Seç…"
+msgstr "फ़ाइल चुनें…"
+
+msgid "Gönderilenler"
+msgstr "भेजी गई फ़ाइलें"
+
+msgid "Ekran öğretmen tarafından kilitlendi"
+msgstr "शिक्षक ने स्क्रीन लॉक कर दी है"
+
+msgid "Lütfen öğretmeninizi dinleyin."
+msgstr "कृपया अपने शिक्षक की बात सुनें।"
+
+msgid "Öğretmen Mesajı"
+msgstr "शिक्षक का संदेश"
+
+msgid "Öğretmenden dosya geldi: {}\nKonum: {}"
+msgstr "शिक्षक की फ़ाइल: {}\nस्थान: {}"
+
+msgid "Öğretmenden dosya geldi"
+msgstr "शिक्षक की फ़ाइल"
+
+msgid "Öğretmene gönderilecek dosyaları seçin"
+msgstr "शिक्षक को भेजने के लिए फ़ाइलें चुनें"
+
+msgid "Öğretmen sunucusu bulunamadı"
+msgstr "शिक्षक का सर्वर नहीं मिला"
+
+msgid "{}: dosya bulunamadı"
+msgstr "{}: फ़ाइल नहीं मिली"
+
+msgid "{}: dosya çok büyük (en çok {} MB)"
+msgstr "{}: फ़ाइल बहुत बड़ी है (अधिकतम {} MB)"
+
+msgid "{}: okunamadı: {}"
+msgstr "{}: पढ़ी नहीं जा सकी: {}"
+
+msgid "{}: gönderilemedi: {}"
+msgstr "{}: भेजी नहीं जा सकी: {}"
+
+msgid "bulunamadı"
+msgstr "नहीं मिला"
+
+msgid "yapılandırma"
+msgstr "कॉन्फ़िगरेशन"
+
+msgid "otomatik keşif"
+msgstr "स्वतः खोज"
+
+msgid "Kimlik"
+msgstr "पहचान"
+
+msgid "Bilgisayar"
+msgstr "कंप्यूटर"
+
+msgid "Sunucu"
+msgstr "सर्वर"
+
+msgid "Bağlantı"
+msgstr "कनेक्शन"
+
+msgid "erişilebilir"
+msgstr "उपलब्ध"
+
+msgid "ERİŞİLEMİYOR"
+msgstr "उपलब्ध नहीं"
+
+msgid "Anahtar"
+msgstr "कुंजी"
+
+msgid "yok"
+msgstr "नहीं है"
+
+msgid "etkin"
+msgstr "सक्रिय"
+
+msgid "Ekran yakalama"
+msgstr "स्क्रीन कैप्चर"
+
+msgid "Yardım istiyorum"
+msgstr "मुझे सहायता चाहिए"
+
+msgid "Yardım isteği öğretmene iletildi."
+msgstr "सहायता अनुरोध शिक्षक को भेज दिया गया।"
+
+msgid "Sunucu hatası: HTTP {}"
+msgstr "सर्वर त्रुटि: HTTP {}"
+
+msgid "Gönderilemedi: {}"
+msgstr "नहीं भेजा जा सका: {}"
+
+msgid "Öğretmenden Yardım İste"
+msgstr "शिक्षक से सहायता माँगें"
+
+msgid "Mesajınız (isteğe bağlı):"
+msgstr "आपका संदेश (वैकल्पिक):"
+
+msgid "Yardım isteğiniz öğretmene iletildi."
+msgstr "आपका सहायता अनुरोध शिक्षक को भेज दिया गया।"
+
+msgid "Yardım isteği gönderilemedi: {}"
+msgstr "सहायता अनुरोध नहीं भेजा जा सका: {}"
+
+msgid "Öğretmen Sunucusu"
+msgstr "शिक्षक का सर्वर"
+
+msgid "Öğretmen bilgisayarının adresi (ör. 192.168.1.10:8080). Boş bırakılırsa ağda otomatik aranır."
+msgstr "शिक्षक के कंप्यूटर का पता (जैसे 192.168.1.10:8080)। खाली छोड़ने पर नेटवर्क में स्वतः खोजा जाता है।"
+
+msgid "Öğretmen sunucusu (boş = otomatik)"
+msgstr "शिक्षक का सर्वर (खाली = स्वतः)"
+
+msgid "tüm bilgisayar"
+msgstr "पूरा कंप्यूटर"
+
+msgid "yalnızca bu kullanıcı"
+msgstr "केवल यह उपयोगकर्ता"
+
+msgid "Sunucu ayarı kaydedildi ({}): {}"
+msgstr "सर्वर सेटिंग सहेजी गई ({}): {}"
+
+msgid "Parmak Kaldır"
+msgstr "हाथ उठाएँ"
+
+msgid "Sunucu Ayarla"
+msgstr "सर्वर सेट करें"
+
+msgid "Takip Öğrenci İstemcisi"
+msgstr "Takip छात्र क्लाइंट"
+
+msgid "Laboratuvar Öğrenci Ajanı"
+msgstr "कंप्यूटर लैब का छात्र एजेंट"
+
+msgid "Öğretmenden yardım isteyin veya laboratuvar bağlantı durumunu görün"
+msgstr "शिक्षक से सहायता माँगें या कनेक्शन की स्थिति देखें"
+
+msgid "Parmak Kaldır (Öğretmenden Yardım İste)"
+msgstr "हाथ उठाएँ (शिक्षक से सहायता माँगें)"
+
+msgid "Parmak kaldırın: isteğiniz öğretmenin Takip panelinde görünür"
+msgstr "हाथ उठाएँ: आपका अनुरोध शिक्षक के Takip पैनल में दिखता है"
+
+msgid "Seçim yoksa komutlar <strong>tüm çevrimiçi</strong> bilgisayarlara gider"
+msgstr "कुछ न चुनने पर कमांड <strong>सभी ऑनलाइन</strong> कंप्यूटरों को जाते हैं"
+
+msgid "Sunucuda ajan paketi bulunamadı. Öğretmen bilgisayarında <code>make deb</code> çalıştırın ya da takip-server paketini kurun."
+msgstr "सर्वर पर एजेंट पैकेज नहीं मिला। शिक्षक के कंप्यूटर पर <code>make deb</code> चलाएँ या takip-server पैकेज इंस्टॉल करें।"
+
+msgid "Ajan zaten kuruluysa başka bir şey yapmaya gerek yok: öğrenciler bu sunucuyu yerel ağda kendiliğinden bulur. Öğrenci kendi bilgisayarında da uygulama menüsündeki <strong>Takip Öğrenci İstemcisi → Sunucu Ayarla</strong> ile adresi elle girebilir."
+msgstr "एजेंट पहले से इंस्टॉल हो तो और कुछ करने की ज़रूरत नहीं: छात्र कंप्यूटर इस सर्वर को स्थानीय नेटवर्क में स्वयं खोज लेते हैं। छात्र के कंप्यूटर पर ऐप मेनू के <strong>Takip छात्र क्लाइंट → सर्वर सेट करें</strong> से भी पता दर्ज किया जा सकता है।"
+
+msgid "Anahtar etkinken yalnızca bu sunucu öğrencilere komut gönderebilir ve yalnızca anahtarlı öğrenciler bağlanabilir. Anahtar, o anda <strong>çevrimiçi</strong> olan bütün öğrencilere otomatik dağıtılır; çevrimdışı olanlara yukarıdaki kurulum komutuyla yeniden kurulum gerekir."
+msgstr "कुंजी सक्रिय होने पर केवल यही सर्वर छात्रों को कमांड भेज सकता है और केवल कुंजी वाले छात्र कनेक्ट हो सकते हैं। कुंजी उस समय <strong>ऑनलाइन</strong> सभी छात्रों को अपने-आप बाँटी जाती है; ऑफ़लाइन कंप्यूटरों पर ऊपर दिए कमांड से फिर इंस्टॉल करना होगा।"
+
+msgid "Lütfen dosyanızı öğretmene gönderin."
+msgstr "कृपया अपनी फ़ाइल शिक्षक को भेजें।"
+
+msgid "Seçili bilgisayarların tam çözünürlüklü ekran görüntüsünü al"
+msgstr "चुने हुए कंप्यूटरों की स्क्रीन पूरे रेज़ोल्यूशन में कैप्चर करें"
+
+msgid "Tüm ekranınızı öğrencilerin ekranında tam ekran gösterir"
+msgstr "आपकी पूरी स्क्रीन छात्रों की स्क्रीन पर पूर्ण स्क्रीन में दिखाता है"
+
+msgid "Seçeceğiniz tek bir pencereyi öğrencilerin ekranında tam ekran gösterir"
+msgstr "आपकी चुनी हुई एक विंडो छात्रों की स्क्रीन पर पूर्ण स्क्रीन में दिखाता है"
+
+msgid "Öğrenci kullanıcılar Xfce panelini, masaüstünü ve oturum ayarlarını değiştiremez (sudo grubu etkilenmez)"
+msgstr "छात्र उपयोगकर्ता Xfce पैनल, डेस्कटॉप और सत्र सेटिंग नहीं बदल सकते (sudo समूह पर असर नहीं)"
+
+msgid "Öğrencilerde dosya teslim penceresi açar; gelen dosyalar cihaz adına göre klasörlenir"
+msgstr "छात्रों के यहाँ फ़ाइल जमा करने की विंडो खोलता है; मिली फ़ाइलें उपकरण के नाम वाले फ़ोल्डरों में रखी जाती हैं"
+
+msgid "Öğrenci kurulumu, güvenlik duvarı ve güvenlik anahtarı"
+msgstr "छात्र इंस्टॉलेशन, फ़ायरवॉल और सुरक्षा कुंजी"
+
+msgid "Kullanma kılavuzu"
+msgstr "उपयोग मार्गदर्शिका"
+
+msgid "Bilgisayar veya öğrenci ara..."
+msgstr "कंप्यूटर या छात्र खोजें..."
+
+msgid "Sınav süreniz 10 dakika içinde sona erecektir."
+msgstr "आपकी परीक्षा का समय 10 मिनट में समाप्त होगा।"
+
+msgid "ls -la ~/Masaüstü"
+msgstr "ls -la ~/Desktop"
+
+msgid "~/Masaüstü"
+msgstr "~/Desktop"
+
+msgid "Tarayıcı tam ekranından Esc'yi basılı tutarak da çıkabilirsiniz"
+msgstr "Esc दबाए रखकर भी ब्राउज़र की पूर्ण स्क्रीन से निकल सकते हैं"
+
+msgid "Takip Master — Sınıf Yönetimi"
+msgstr "Takip Master — कक्षा प्रबंधन"
+
+msgid "Anlık Görüntü"
+msgstr "स्नैपशॉट"
+
+msgid "Canlı İzle"
+msgstr "लाइव देखें"
+
+msgid "Uzaktan Kontrol"
+msgstr "दूरस्थ नियंत्रण"
+
+msgid "Ekran Sunumu"
+msgstr "स्क्रीन प्रस्तुति"
+
+msgid "Pencere Sunumu"
+msgstr "विंडो प्रस्तुति"
+
+msgid "Ekranı Kilitle"
+msgstr "स्क्रीन लॉक करें"
+
+msgid "Kilidi Aç"
+msgstr "लॉक खोलें"
+
+msgid "İnterneti Kes"
+msgstr "इंटरनेट बंद करें"
+
+msgid "İnterneti Aç"
+msgstr "इंटरनेट खोलें"
+
+msgid "Öğrenciyi Kısıtla"
+msgstr "छात्र को सीमित करें"
+
+msgid "Kısıtlamayı Kaldır"
+msgstr "सीमा हटाएँ"
+
+msgid "Mesaj Gönder"
+msgstr "संदेश भेजें"
+
+msgid "Komut Çalıştır"
+msgstr "कमांड चलाएँ"
+
+msgid "Site Aç"
+msgstr "साइट खोलें"
+
+msgid "Dosya Gönder"
+msgstr "फ़ाइल भेजें"
+
+msgid "Dosya Al"
+msgstr "फ़ाइलें लें"
+
+msgid "Oturumu Kapat"
+msgstr "सत्र समाप्त करें"
+
+msgid "Kılavuz"
+msgstr "मार्गदर्शिका"
+
+msgid "Bilgisayarlar"
+msgstr "कंप्यूटर"
+
+msgid "Tümünü Seç"
+msgstr "सब चुनें"
+
+msgid "Seçimi Temizle"
+msgstr "चयन हटाएँ"
+
+msgid "Komut Sonuçları"
+msgstr "कमांड के परिणाम"
+
+msgid "İşlem Günlüğü"
+msgstr "कार्य लॉग"
+
+msgid "[Takip Master] Panel hazır."
+msgstr "[Takip Master] पैनल तैयार है।"
+
+msgid "0 Çevrimiçi | 0 Seçili"
+msgstr "0 ऑनलाइन | 0 चयनित"
+
+msgid "Sunucu: …"
+msgstr "सर्वर: …"
+
+msgid "Ekran Boyutu:"
+msgstr "स्क्रीन का आकार:"
+
+msgid "Anlık Görüntü Al"
+msgstr "स्नैपशॉट लें"
+
+msgid "Mesaj Gönder…"
+msgstr "संदेश भेजें…"
+
+msgid "Komut Çalıştır…"
+msgstr "कमांड चलाएँ…"
+
+msgid "Site Aç…"
+msgstr "साइट खोलें…"
+
+msgid "Dosya Gönder…"
+msgstr "फ़ाइल भेजें…"
+
+msgid "Dosya Al…"
+msgstr "फ़ाइलें लें…"
+
+msgid "Parmak Kaldırmayı Temizle"
+msgstr "हाथ नीचे करें"
+
+msgid "Bilgisayarı Kapat"
+msgstr "कंप्यूटर बंद करें"
+
+msgid "Listeden Kaldır (çevrimdışı)"
+msgstr "सूची से हटाएँ (ऑफ़लाइन)"
+
+msgid "Öğrencilere Mesaj Gönder"
+msgstr "छात्रों को संदेश भेजें"
+
+msgid "Başlık"
+msgstr "शीर्षक"
+
+msgid "Mesaj (öğrenci ekranında pencere olarak gösterilir; Ctrl+Enter ile gönder)"
+msgstr "संदेश (छात्र की स्क्रीन पर विंडो में दिखता है; Ctrl+Enter से भेजें)"
+
+msgid "Komut / Betik Çalıştır"
+msgstr "कमांड / स्क्रिप्ट चलाएँ"
+
+msgid "Hazır komutlar"
+msgstr "तैयार कमांड"
+
+msgid "— seçin —"
+msgstr "— चुनें —"
+
+msgid "Sistem durumu (uptime, bellek, disk)"
+msgstr "सिस्टम की स्थिति (uptime, मेमोरी, डिस्क)"
+
+msgid "En çok işlemci kullanan süreçler"
+msgstr "सबसे अधिक प्रोसेसर उपयोग करने वाली प्रक्रियाएँ"
+
+msgid "Tarayıcıları kapat"
+msgstr "ब्राउज़र बंद करें"
+
+msgid "Web sitesi aç (örnek)"
+msgstr "वेबसाइट खोलें (उदाहरण)"
+
+msgid "IP adresleri"
+msgstr "IP पते"
+
+msgid "Sistemi güncelle (root)"
+msgstr "सिस्टम अपडेट करें (root)"
+
+msgid "Bash komutu"
+msgstr "Bash कमांड"
+
+msgid "root olarak çalıştır (sistem ajanı gerekir)"
+msgstr "root के रूप में चलाएँ (सिस्टम एजेंट चाहिए)"
+
+msgid "Zaman aşımı"
+msgstr "समय सीमा"
+
+msgid "Çalıştır"
+msgstr "चलाएँ"
+
+msgid "Öğrencilerde Web Sitesi Aç"
+msgstr "छात्रों के यहाँ वेबसाइट खोलें"
+
+msgid "Öğrencilerden Dosya Al"
+msgstr "छात्रों से फ़ाइलें लें"
+
+msgid "Öğrencinin penceresinde görünecek mesaj"
+msgstr "छात्र की विंडो में दिखने वाला संदेश"
+
+msgid "Öğrencilerde Pencereyi Aç"
+msgstr "छात्रों के यहाँ विंडो खोलें"
+
+msgid "Pencereyi Kapat"
+msgstr "विंडो बंद करें"
+
+msgid "Toplanan dosyalar"
+msgstr "ली गई फ़ाइलें"
+
+msgid "Öğrencideki hedef klasör (boş = Masaüstü)"
+msgstr "छात्र के यहाँ लक्ष्य फ़ोल्डर (खाली = डेस्कटॉप)"
+
+msgid "Kurulum ve Bağlantı"
+msgstr "इंस्टॉलेशन और कनेक्शन"
+
+msgid "1. Ağ / Güvenlik Duvarı"
+msgstr "1. नेटवर्क / फ़ायरवॉल"
+
+msgid "Kontrol ediliyor…"
+msgstr "जाँच हो रही है…"
+
+msgid "Güvenlik Duvarını Düzelt"
+msgstr "फ़ायरवॉल ठीक करें"
+
+msgid "Yeniden Test Et"
+msgstr "फिर जाँचें"
+
+msgid "2. Öğrenci bilgisayarlarına kurulum"
+msgstr "2. छात्र कंप्यूटरों पर इंस्टॉलेशन"
+
+msgid "Her öğrenci bilgisayarında bir kez, terminalde çalıştırın. Ajan paketi bu bilgisayardan indirilir, sunucu adresi ve güvenlik anahtarı otomatik ayarlanır:"
+msgstr "हर छात्र कंप्यूटर के टर्मिनल में एक बार चलाएँ। एजेंट पैकेज इसी कंप्यूटर से डाउनलोड होता है; सर्वर पता और सुरक्षा कुंजी स्वतः सेट होते हैं:"
+
+msgid "3. Güvenlik anahtarı"
+msgstr "3. सुरक्षा कुंजी"
+
+msgid "Anahtar Oluştur ve Dağıt"
+msgstr "कुंजी बनाएँ और बाँटें"
+
+msgid "Anahtarı Kapat"
+msgstr "कुंजी बंद करें"
+
+msgid "Henüz sonuç yok."
+msgstr "अभी कोई परिणाम नहीं।"
+
+msgid "Görüntüleyici"
+msgstr "दर्शक"
+
+msgid "Metin Yaz…"
+msgstr "लेख लिखें…"
+
+msgid "Mesaj…"
+msgstr "संदेश…"
+
+msgid "Tam Ekran"
+msgstr "पूर्ण स्क्रीन"
+
+msgid "İndir"
+msgstr "डाउनलोड करें"
+
+msgid "Görüntü bekleniyor…"
+msgstr "चित्र की प्रतीक्षा…"
+
+msgid "Anlık Görüntüler"
+msgstr "स्नैपशॉट सूची"
+
+msgid "{} Çevrimiçi | {} Seçili"
+msgstr "{} ऑनलाइन | {} चयनित"
+
+msgid "<strong>{}</strong> bilgisayar seçili — komutlar yalnızca bunlara gider"
+msgstr "<strong>{}</strong> कंप्यूटर चयनित — कमांड केवल इन्हें जाएँगे"
+
+msgid "Seçim yok — komutlar <strong>tüm çevrimiçi ({})</strong> bilgisayarlara gider"
+msgstr "कुछ चयनित नहीं — कमांड <strong>सभी ऑनलाइन ({})</strong> कंप्यूटरों को जाएँगे"
+
+msgid "Bağlı öğrenci bilgisayarı yok"
+msgstr "कोई छात्र कंप्यूटर कनेक्ट नहीं है"
+
+msgid "Öğrenci bilgisayarlarında <strong>takip-agent</strong> çalıştığında burada otomatik belirir. Ajanlar sunucuyu yerel ağda kendiliğinden bulur (UDP {})."
+msgstr "छात्र कंप्यूटरों पर <strong>takip-agent</strong> चलते ही वे यहाँ अपने-आप दिखते हैं। एजेंट स्थानीय नेटवर्क में सर्वर स्वयं खोज लेते हैं (UDP {})।"
+
+msgid "Bu sunucunun adres(ler)i:"
+msgstr "इस सर्वर का पता:"
+
+msgid "Kurulum ve Bağlantı Ayarlarını Aç"
+msgstr "इंस्टॉलेशन और कनेक्शन सेटिंग खोलें"
+
+msgid "Sistem ajanı (root)"
+msgstr "सिस्टम एजेंट (root)"
+
+msgid "çalışıyor"
+msgstr "चल रहा है"
+
+msgid "Son hata"
+msgstr "पिछली त्रुटि"
+
+msgid "YARDIM"
+msgstr "सहायता"
+
+msgid "KİLİTLİ"
+msgstr "लॉक है"
+
+msgid "AĞ KESİK"
+msgstr "नेटवर्क बंद"
+
+msgid "Öğrenci kısıtlaması açık (Xfce kiosk)"
+msgstr "छात्र सीमा चालू है (Xfce kiosk)"
+
+msgid "KISITLI"
+msgstr "सीमित"
+
+msgid "Ajan sürümü {}, sunucu {}. Güncellemek için Kurulum penceresindeki komutu bu bilgisayarda çalıştırın."
+msgstr "एजेंट संस्करण {}, सर्वर {}। अपडेट के लिए इस कंप्यूटर पर इंस्टॉलेशन विंडो का कमांड चलाएँ।"
+
+msgid "Önizleme bekleniyor…"
+msgstr "पूर्वावलोकन की प्रतीक्षा…"
+
+msgid "Ekran yakalama aracı yok"
+msgstr "स्क्रीन कैप्चर टूल नहीं है"
+
+msgid "Kullanıcı oturumu açık değil"
+msgstr "कोई उपयोगकर्ता सत्र खुला नहीं है"
+
+msgid "Çevrimdışı"
+msgstr "ऑफ़लाइन"
+
+msgid "Çevrimiçi bilgisayar yok"
+msgstr "कोई कंप्यूटर ऑनलाइन नहीं है"
+
+msgid "Komut kuyruğa alındı: {} ({} hedef)"
+msgstr "कमांड कतार में जोड़ा गया: {} ({} लक्ष्य)"
+
+msgid "Sistem ajanı (root) çalışmayan {} bilgisayar atlandı"
+msgstr "{} कंप्यूटर छोड़े गए जिन पर सिस्टम एजेंट (root) नहीं चल रहा"
+
+msgid "Hata: {}"
+msgstr "त्रुटि: {}"
+
+msgid "{} bilgisayarın oturumu kapatılacak. Emin misiniz?"
+msgstr "{} कंप्यूटरों का सत्र समाप्त होगा। क्या आप निश्चित हैं?"
+
+msgid "{} bilgisayar yeniden başlatılacak. Emin misiniz?"
+msgstr "{} कंप्यूटर फिर से चालू होंगे। क्या आप निश्चित हैं?"
+
+msgid "{} bilgisayar kapatılacak. Emin misiniz?"
+msgstr "{} कंप्यूटर बंद होंगे। क्या आप निश्चित हैं?"
+
+msgid "{} seçili bilgisayar"
+msgstr "{} चयनित कंप्यूटर"
+
+msgid "tüm çevrimiçi bilgisayarlar"
+msgstr "सभी ऑनलाइन कंप्यूटर"
+
+msgid "Mesaj Gönder → {}"
+msgstr "संदेश भेजें → {}"
+
+msgid "Mesaj metnini alttaki kutuya yazın"
+msgstr "नीचे के बॉक्स में संदेश लिखें"
+
+msgid "Mesaj gönderilemedi: seçili bilgisayarlarda açık kullanıcı oturumu yok"
+msgstr "संदेश नहीं भेजा गया: चुने हुए कंप्यूटरों पर कोई सत्र खुला नहीं है"
+
+msgid "Mesaj gönderildi ({} bilgisayar)"
+msgstr "संदेश भेजा गया ({} कंप्यूटर)"
+
+msgid "Adres http:// veya https:// ile başlamalı"
+msgstr "पता http:// या https:// से शुरू होना चाहिए"
+
+msgid "Öğrencilerden Dosya Al → {}"
+msgstr "छात्रों से फ़ाइलें लें → {}"
+
+msgid "Dosya teslim penceresi açılıyor ({} bilgisayar)"
+msgstr "जमा करने की विंडो खुल रही है ({} कंप्यूटर)"
+
+msgid "Dosya teslim pencereleri kapatılıyor"
+msgstr "जमा करने की विंडो बंद हो रही हैं"
+
+msgid "Sunucudaki klasör: {} (her cihaz için ayrı alt klasör)"
+msgstr "सर्वर पर फ़ोल्डर: {} (हर उपकरण का अलग उप-फ़ोल्डर)"
+
+msgid "Henüz dosya gelmedi."
+msgstr "अभी कोई फ़ाइल नहीं आई।"
+
+msgid "{} dosya"
+msgstr "{} फ़ाइलें"
+
+msgid "Liste alınamadı: {}"
+msgstr "सूची नहीं मिल सकी: {}"
+
+msgid "{} silinsin mi?"
+msgstr "{} हटाएँ?"
+
+msgid "Dosya seçin"
+msgstr "फ़ाइल चुनें"
+
+msgid "Yükleniyor: {} ({} MB)…"
+msgstr "अपलोड हो रहा है: {} ({} MB)…"
+
+msgid "yükleme başarısız"
+msgstr "अपलोड विफल रहा"
+
+msgid "Bekleniyor…"
+msgstr "प्रतीक्षा…"
+
+msgid "{}: ekran görüntüsü alındı"
+msgstr "{}: स्क्रीन कैप्चर हुई"
+
+msgid "Önce bir bilgisayar seçin"
+msgstr "पहले कोई कंप्यूटर चुनें"
+
+msgid "Uzaktan kontrol için öğrenci bilgisayarında sistem ajanı (takip-system-agent) çalışmalı; salt izleme açılıyor"
+msgstr "दूरस्थ नियंत्रण के लिए छात्र कंप्यूटर पर सिस्टम एजेंट (takip-system-agent) चलना चाहिए; केवल देखने का मोड खुल रहा है"
+
+msgid "Canlı İzleme"
+msgstr "लाइव दृश्य"
+
+msgid "Fare: taşıma, sol/sağ/orta tık, sürükleme ve tekerlek öğrenciye gider. Klavye: bu pencere açıkken basılan tuşlar (Ctrl/Alt kısayolları dahil) öğrencide yazılır."
+msgstr "माउस: हिलाना, बायाँ/दायाँ/मध्य क्लिक, खींचना और पहिया छात्र को जाते हैं। कीबोर्ड: यह विंडो खुली होने पर दबाई गई कुंजियाँ (Ctrl/Alt शॉर्टकट सहित) छात्र के यहाँ टाइप होती हैं।"
+
+msgid "Görüntü yaklaşık saniyede 2 kare yenilenir."
+msgstr "चित्र लगभग हर सेकंड 2 बार ताज़ा होता है।"
+
+msgid "Sunucuya ulaşılamıyor — yeniden bağlanılıyor…"
+msgstr "सर्वर उपलब्ध नहीं — फिर कनेक्ट हो रहा है…"
+
+msgid "Öğrenciden görüntü gelmiyor ({} sn) — bağlantı bekleniyor…"
+msgstr "छात्र से चित्र नहीं आ रहा ({} से.) — कनेक्शन की प्रतीक्षा…"
+
+msgid "Pencere"
+msgstr "विंडो"
+
+msgid "Öğrenci bilgisayarına yazılacak metin:"
+msgstr "छात्र कंप्यूटर पर लिखा जाने वाला लेख:"
+
+msgid "Tarayıcı ekran paylaşımını desteklemiyor (paneli http://127.0.0.1:8080 adresinden açın)"
+msgstr "ब्राउज़र स्क्रीन साझा करने का समर्थन नहीं करता (पैनल http://127.0.0.1:8080 से खोलें)"
+
+msgid "Ekran paylaşımı iptal edildi: {}"
+msgstr "स्क्रीन साझा करना रद्द हुआ: {}"
+
+msgid "Ekran yayını başladı"
+msgstr "स्क्रीन प्रसारण शुरू हुआ"
+
+msgid "Ekran yayını durduruldu"
+msgstr "स्क्रीन प्रसारण रोका गया"
+
+msgid "İpucu: bu komut yönetici yetkisi istiyor. <strong>root olarak çalıştır</strong> kutusunu işaretleyip yeniden deneyin."
+msgstr "सुझाव: इस कमांड को प्रशासक अधिकार चाहिए। <strong>root के रूप में चलाएँ</strong> चुनकर फिर कोशिश करें।"
+
+msgid "{}: uzaktan kontrol → {}"
+msgstr "{}: दूरस्थ नियंत्रण → {}"
+
+msgid "hata"
+msgstr "त्रुटि"
+
+msgid "HATA"
+msgstr "त्रुटि"
+
+msgid "{}: dosya teslim edildi ({})"
+msgstr "{}: फ़ाइल जमा हुई ({})"
+
+msgid "Dosya geldi: {}/{}"
+msgstr "फ़ाइल मिली: {}/{}"
+
+msgid "Yardım istiyor"
+msgstr "सहायता माँग रहा है"
+
+msgid "Bağlandı: {} ({})"
+msgstr "कनेक्ट हुआ: {} ({})"
+
+msgid "Sunucuya ulaşılamıyor!"
+msgstr "सर्वर उपलब्ध नहीं है!"
+
+msgid "Sunucu: {}"
+msgstr "सर्वर: {}"
+
+msgid "anahtar etkin"
+msgstr "कुंजी सक्रिय"
+
+msgid "ağ engelli"
+msgstr "नेटवर्क अवरुद्ध"
+
+msgid "Hazır"
+msgstr "तैयार"
+
+msgid "Sorun var"
+msgstr "समस्या है"
+
+msgid "Bu bilgisayarın yerel ağ adresi bulunamadı."
+msgstr "इस कंप्यूटर का स्थानीय नेटवर्क पता नहीं मिला।"
+
+msgid "Güvenlik anahtarı etkin."
+msgstr "सुरक्षा कुंजी सक्रिय है।"
+
+msgid "Anahtar yok: ağdaki herhangi bir bilgisayar öğretmen sunucusu gibi davranabilir."
+msgstr "कुंजी नहीं है: नेटवर्क का कोई भी कंप्यूटर शिक्षक का सर्वर होने का दिखावा कर सकता है।"
+
+msgid "Anahtarı Yenile ve Dağıt"
+msgstr "कुंजी नई करें और बाँटें"
+
+msgid "Kopyalandı ✓"
+msgstr "कॉपी हुआ ✓"
+
+msgid "Yönetici parolası bekleniyor…"
+msgstr "प्रशासक पासवर्ड की प्रतीक्षा…"
+
+msgid "Güvenlik duvarı: {}"
+msgstr "फ़ायरवॉल: {}"
+
+msgid "Yeni güvenlik anahtarı oluşturulup {} çevrimiçi bilgisayara dağıtılacak. Şu an çevrimdışı olan bilgisayarlar bağlanamayacak ve yeniden kurulum komutu gerekecek. Devam edilsin mi?"
+msgstr "नई सुरक्षा कुंजी बनाकर {} ऑनलाइन कंप्यूटरों को बाँटी जाएगी। अभी ऑफ़लाइन कंप्यूटर कनेक्ट नहीं हो सकेंगे और उन पर इंस्टॉल कमांड फिर चलाना होगा। जारी रखें?"
+
+msgid "Güvenlik anahtarı kapatılacak ({} çevrimiçi bilgisayardan da kaldırılacak). Devam edilsin mi?"
+msgstr "सुरक्षा कुंजी बंद की जाएगी ({} ऑनलाइन कंप्यूटरों से भी हटेगी)। जारी रखें?"
+
+msgid "Anahtar {} bilgisayara gönderildi; birkaç saniye içinde etkinleşecek."
+msgstr "कुंजी {} कंप्यूटरों को भेजी गई; कुछ सेकंड में सक्रिय होगी।"
+
+msgid "Öğretmen ekranı"
+msgstr "शिक्षक की स्क्रीन"
+
+msgid "Öğretmen ekran yayını sona erdi."
+msgstr "शिक्षक का स्क्रीन प्रसारण समाप्त हुआ।"
+
+msgid "Takip öğretmen paneline yalnızca sunucunun çalıştığı bilgisayardan erişilebilir.\nUzaktan erişim için sunucuyu TAKIP_DASHBOARD_REMOTE=1 ile başlatın.\n"
+msgstr "Takip पैनल केवल उसी कंप्यूटर से खुलता है जिस पर सर्वर चल रहा है।\nदूर से पहुँच के लिए सर्वर को TAKIP_DASHBOARD_REMOTE=1 के साथ शुरू करें।\n"
+
+msgid "Ağ bağlantısı hazır: öğrenciler bu bilgisayarı bulabilir."
+msgstr "नेटवर्क तैयार है: छात्र इस कंप्यूटर को खोज सकते हैं।"
+
+msgid "Bu bilgisayar bir yerel ağa bağlı görünmüyor."
+msgstr "यह कंप्यूटर किसी स्थानीय नेटवर्क से जुड़ा नहीं लगता।"
+
+msgid "{} güvenlik duvarı öğrencilerden gelen bağlantıları engelliyor (tcp/{} ve udp/{}). Paneldeki \"Güvenlik Duvarını Düzelt\" düğmesini kullanın."
+msgstr "{} फ़ायरवॉल छात्रों के कनेक्शन रोक रहा है (tcp/{} और udp/{})। पैनल का \"फ़ायरवॉल ठीक करें\" बटन दबाएँ।"
+
+msgid "Keşif paketi alınamadı; bir güvenlik duvarı udp/{} portunu engelliyor olabilir."
+msgstr "खोज पैकेट नहीं मिला; हो सकता है फ़ायरवॉल udp/{} पोर्ट रोक रहा हो।"
+
+msgid "Sunucu arka plan servisi olarak çalışıyor; yönetici parolası istenemiyor. Terminalde çalıştırın: sudo ufw allow {}/tcp && sudo ufw allow {}/udp"
+msgstr "सर्वर पृष्ठभूमि सेवा के रूप में चल रहा है; प्रशासक पासवर्ड नहीं पूछा जा सकता। टर्मिनल में चलाएँ: sudo ufw allow {}/tcp && sudo ufw allow {}/udp"
+
+msgid "Güvenlik duvarı kuralları eklendi."
+msgstr "फ़ायरवॉल नियम जोड़े गए।"
+
+msgid "{} çalıştırılamadı: {}"
+msgstr "{} नहीं चल सका: {}"
+
+msgid "{} klasör değil"
+msgstr "{} फ़ोल्डर नहीं है"
+
+msgid "klasör oluşturulamadı: {}"
+msgstr "फ़ोल्डर नहीं बन सका: {}"
+
+msgid "Keşif: {} yanıt verdi ama anahtar uyuşmuyor, yok sayılıyor"
+msgstr "खोज: {} ने उत्तर दिया पर कुंजी मेल नहीं खाती, छोड़ा गया"
+
+msgid "{} gönderilemedi: {}"
+msgstr "{} नहीं भेजा जा सका: {}"
+
+msgid "Sunum görüntüleyicisi kapatılmış; yeniden açıldı"
+msgstr "प्रस्तुति दर्शक बंद था; फिर खोला गया"
+
+msgid "{}\n…(çıktı kısaltıldı)"
+msgstr "{}\n…(आउटपुट छोटा किया गया)"
+
+msgid "Ekran yakalama yöntemi: {}"
+msgstr "स्क्रीन कैप्चर विधि: {}"
+
+msgid "UYARI: Çalışan bir ekran yakalama yöntemi bulunamadı (Wayland'de grim / spectacle / gnome-screenshot; X11'de ffmpeg / imagemagick gerekir)"
+msgstr "चेतावनी: स्क्रीन कैप्चर की कोई काम करती विधि नहीं मिली (Wayland: grim / spectacle / gnome-screenshot; X11: ffmpeg / imagemagick)"
+
+msgid "Öğretmen sunucusu yerel ağda aranıyor (udp/{})..."
+msgstr "स्थानीय नेटवर्क में शिक्षक का सर्वर खोजा जा रहा है (udp/{})..."
+
+msgid "UDP keşif yanıtsız; yerel alt ağ tcp/{} taranıyor..."
+msgstr "UDP उत्तर नहीं; स्थानीय सबनेट tcp/{} पर स्कैन हो रहा है..."
+
+msgid "Öğretmen sunucusu bulundu: {}"
+msgstr "शिक्षक का सर्वर मिला: {}"
+
+msgid "Sunucu bulunamadı; 5 sn sonra tekrar denenecek. (Elle ayar: /etc/takip/agent.conf içine SERVER=ip:8080)"
+msgstr "सर्वर नहीं मिला; 5 से. बाद फिर कोशिश होगी। (हाथ से: /etc/takip/agent.conf में SERVER=ip:8080)"
+
+msgid "UYARI: {} sunucu kimliği doğrulanamadı (anahtar uyuşmuyor); bağlantı reddedildi"
+msgstr "चेतावनी: सर्वर {} की पहचान की पुष्टि नहीं हुई (कुंजी मेल नहीं खाती); कनेक्शन अस्वीकृत"
+
+msgid "Sunucuya bağlandı: {} (kimlik: {}, rol: {})"
+msgstr "सर्वर से कनेक्ट हुआ: {} (पहचान: {}, भूमिका: {})"
+
+msgid "Geçersiz sunucu yanıtı: {}"
+msgstr "अमान्य सर्वर उत्तर: {}"
+
+msgid "Sunucu {} beklenmeyen yanıt verdi: HTTP {} {}"
+msgstr "सर्वर {} ने अनपेक्षित उत्तर दिया: HTTP {} {}"
+
+msgid "Anahtar uyuşmuyor: /etc/takip/key dosyası öğretmen ve öğrencide aynı olmalı"
+msgstr "कुंजी मेल नहीं खाती: /etc/takip/key फ़ाइल शिक्षक और छात्र में एक जैसी होनी चाहिए"
+
+msgid "Sunucuya ulaşılamıyor ({}): {}"
+msgstr "सर्वर उपलब्ध नहीं ({}): {}"
+
+msgid "Komut alındı: {} ({})"
+msgstr "कमांड मिला: {} ({})"
+
+msgid "mesaj gösterildi"
+msgstr "संदेश दिखाया गया"
+
+msgid "mesaj gösterilemedi (zenity/notify-send yok)"
+msgstr "संदेश नहीं दिखाया जा सका (zenity/notify-send नहीं है)"
+
+msgid "zaman aşımı ({} sn)"
+msgstr "समय समाप्त ({} से.)"
+
+msgid "bash başlatılamadı"
+msgstr "bash शुरू नहीं हुआ"
+
+msgid "ekran görüntüsü alındı"
+msgstr "स्क्रीन कैप्चर हुई"
+
+msgid "ekran görüntüsü alınamadı (yakalama aracı yok veya Wayland izni verilmedi)"
+msgstr "स्क्रीन कैप्चर नहीं हो सकी (टूल नहीं है या Wayland अनुमति नहीं मिली)"
+
+msgid "adres açıldı"
+msgstr "पता खोला गया"
+
+msgid "geçersiz adres veya xdg-open yok"
+msgstr "अमान्य पता या xdg-open नहीं है"
+
+msgid "{} başlatılıyor"
+msgstr "{} शुरू हो रहा है"
+
+msgid "güvenlik anahtarı kaydedildi"
+msgstr "सुरक्षा कुंजी सहेजी गई"
+
+msgid "güvenlik anahtarı kaldırıldı"
+msgstr "सुरक्षा कुंजी हटाई गई"
+
+msgid "anahtar dosyası yazılamadı: {}"
+msgstr "कुंजी फ़ाइल नहीं लिखी जा सकी: {}"
+
+msgid "kilit kaldırıldı"
+msgstr "लॉक हटाया गया"
+
+msgid "oturum kilidi açıldı"
+msgstr "सत्र का लॉक खोला गया"
+
+msgid "kilit zaten açık"
+msgstr "लॉक पहले से खुला है"
+
+msgid "ekran kilitlendi (kilit katmanı)"
+msgstr "स्क्रीन लॉक हुई (लॉक परत)"
+
+msgid "kilitleme başarısız (python3-gi ya da ekran koruyucu yok)"
+msgstr "लॉक करना विफल (python3-gi या स्क्रीन सेवर नहीं है)"
+
+msgid "geçersiz dosya kimliği"
+msgstr "अमान्य फ़ाइल पहचान"
+
+msgid "indirme hatası HTTP {}"
+msgstr "डाउनलोड त्रुटि HTTP {}"
+
+msgid "indirme hatası: {}"
+msgstr "डाउनलोड त्रुटि: {}"
+
+msgid "yazılamadı: {}"
+msgstr "लिखा नहीं जा सका: {}"
+
+msgid "dosya teslim penceresi kapatıldı"
+msgstr "जमा करने की विंडो बंद हुई"
+
+msgid "dosya teslim penceresi açıldı"
+msgstr "जमा करने की विंडो खुली"
+
+msgid "dosya seçme penceresi açıldı (zenity)"
+msgstr "फ़ाइल चुनने की विंडो खुली (zenity)"
+
+msgid "pencere açılamadı (python3-gi veya zenity gerekli)"
+msgstr "विंडो नहीं खुल सकी (python3-gi या zenity चाहिए)"
+
+msgid "yayın görüntüleyici kapatıldı"
+msgstr "प्रसारण दर्शक बंद हुआ"
+
+msgid "yayın açıldı (yerel görüntüleyici, tam ekran)"
+msgstr "प्रसारण खुला (स्थानीय दर्शक, पूर्ण स्क्रीन)"
+
+msgid "yayın açıldı ({})"
+msgstr "प्रसारण खुला ({})"
+
+msgid "yayın varsayılan tarayıcıda açıldı"
+msgstr "प्रसारण डिफ़ॉल्ट ब्राउज़र में खुला"
+
+msgid "tarayıcı bulunamadı"
+msgstr "ब्राउज़र नहीं मिला"
+
+msgid "girdi gönderilemedi: {}"
+msgstr "इनपुट नहीं भेजा जा सका: {}"
+
+msgid "bilinmeyen tuş: {}"
+msgstr "अज्ञात कुंजी: {}"
+
+msgid "'{}' karakteri öğrencinin klavye düzeninde ({}) yok"
+msgstr "अक्षर '{}' छात्र के कीबोर्ड लेआउट ({}) में नहीं है"
+
+msgid "öğrencinin klavye düzeninde ({}) olmayan karakterler atlandı: {}"
+msgstr "छात्र के कीबोर्ड लेआउट ({}) में न मिलने वाले अक्षर छोड़े गए: {}"
+
+msgid "uzaktan kontrol için öğrenci bilgisayarında takip-system-agent servisi (uinput) çalışmalı; X11'de xdotool da olur"
+msgstr "दूरस्थ नियंत्रण के लिए छात्र कंप्यूटर पर takip-system-agent सेवा (uinput) चलनी चाहिए; X11 में xdotool भी चलेगा"
+
+msgid "internet erişimi açıldı"
+msgstr "इंटरनेट पहुँच खोली गई"
+
+msgid "internet erişimi kesildi (nftables)"
+msgstr "इंटरनेट पहुँच बंद की गई (nftables)"
+
+msgid "nftables hatası: {}"
+msgstr "nftables त्रुटि: {}"
+
+msgid "root yetkisi gerekiyor: öğrenci bilgisayarında takip-system-agent servisi çalışmalı"
+msgstr "root अधिकार चाहिए: छात्र कंप्यूटर पर takip-system-agent सेवा चलनी चाहिए"
+
+msgid "internet erişimi açıldı (iptables)"
+msgstr "इंटरनेट पहुँच खोली गई (iptables)"
+
+msgid "root yetkisi gerekiyor: takip-system-agent servisi çalışmalı"
+msgstr "root अधिकार चाहिए: takip-system-agent सेवा चलनी चाहिए"
+
+msgid "internet erişimi kesildi (iptables)"
+msgstr "इंटरनेट पहुँच बंद की गई (iptables)"
+
+msgid "nftables / iptables bulunamadı"
+msgstr "nftables / iptables नहीं मिला"
+
+msgid "eski kiosk dosyası yedeklenemedi: {}"
+msgstr "पुरानी kiosk फ़ाइल का बैकअप नहीं हो सका: {}"
+
+msgid "{} (takip-agent yazdı; panelden kaldırılır)\n{}"
+msgstr "{} (takip-agent ने लिखी; पैनल से हटाई जाती है)\n{}"
+
+msgid "{} yazılamadı: {}"
+msgstr "{} नहीं लिखी जा सकी: {}"
+
+msgid "öğrenci kısıtlaması açıldı (Xfce kiosk){}; masaüstü menüsü bir sonraki girişte kısıtlanır"
+msgstr "छात्र सीमा चालू हुई (Xfce kiosk){}; डेस्कटॉप मेनू अगले लॉगिन से सीमित होगा"
+
+msgid "öğrenci kısıtlaması kaldırıldı{}"
+msgstr "छात्र सीमा हटाई गई{}"
+
+msgid "yeniden başlatma başarısız"
+msgstr "फिर से चालू करना विफल"
+
+msgid "kapatma başarısız"
+msgstr "बंद करना विफल"
+
+msgid "oturum kapatılamadı"
+msgstr "सत्र समाप्त नहीं हो सका"
+
+msgid "bilinmeyen güç işlemi: {}"
+msgstr "अज्ञात पावर कार्य: {}"
+
+msgid "Başka bir takip-agent ({}) çalışıyor, bitmesi bekleniyor"
+msgstr "दूसरा takip-agent ({}) चल रहा है, उसके समाप्त होने की प्रतीक्षा"
+
+msgid "Grafik oturum bulundu: WAYLAND_DISPLAY={} DISPLAY={} masaüstü={}"
+msgstr "ग्राफ़िकल सत्र मिला: WAYLAND_DISPLAY={} DISPLAY={} डेस्कटॉप={}"
+
+msgid "Grafik oturum sona erdi, çıkılıyor"
+msgstr "ग्राफ़िकल सत्र समाप्त हुआ, बाहर निकल रहे हैं"
+
+msgid "Başlatıldı {} — kimlik: {}, rol: {}, sunucu: {}{}"
+msgstr "शुरू हुआ {} — पहचान: {}, भूमिका: {}, सर्वर: {}{}"
+
+msgid "Takip Öğretmen Paneli"
+msgstr "Takip शिक्षक पैनल"
+
+msgid "Laboratuvar Yönetim Sistemi"
+msgstr "कंप्यूटर लैब प्रबंधन प्रणाली"
+
+msgid "Wayland Linux laboratuvar bilgisayarlarını izleyin ve yönetin"
+msgstr "Wayland वाले Linux लैब कंप्यूटरों को देखें और प्रबंधित करें"
+
+msgid "Tüm Öğrenci Ekranlarını Kilitle"
+msgstr "सभी छात्रों की स्क्रीन लॉक करें"
+
+msgid "Sınıf İnternetini Kes (nftables)"
+msgstr "कक्षा का इंटरनेट बंद करें (nftables)"
+
+msgid "Tüm Kısıtlamaları Kaldır"
+msgstr "सभी सीमाएँ हटाएँ"
+
+msgid "{} ekranı"
+msgstr "{} की स्क्रीन"
+
+msgid "Oturum sona erdi"
+msgstr "सत्र समाप्त हो गया"
+
+msgid "Hata {}"
+msgstr "त्रुटि {}"
+
+msgid "hiç"
+msgstr "कभी नहीं"
+
+msgid "{} sn önce"
+msgstr "{} से. पहले"
+
+msgid "{} dk önce"
+msgstr "{} मि. पहले"
+
+msgid "{} sa önce"
+msgstr "{} घं. पहले"
+
+msgid "Yeni parolalar aynı değil."
+msgstr "नए पासवर्ड एक जैसे नहीं हैं।"
+
+msgid "Görüntü yok"
+msgstr "चित्र नहीं है"
+
+msgid "Makine filodan çıkarılmış"
+msgstr "मशीन को समूह से हटा दिया गया है"
+
+msgid "Makine çevrimdışı"
+msgstr "मशीन ऑफ़लाइन है"
+
+msgid "Ajan bu özelliği desteklemiyor (uzakyonetim-ajan 0.1.0-14 ve sonrası gerekir)"
+msgstr "एजेंट यह सुविधा नहीं देता (uzakyonetim-ajan 0.1.0-14 या नया चाहिए)"
+
+msgid "Makinenin yerel politikası ad değiştirmeyi kapatıyor"
+msgstr "मशीन की स्थानीय नीति नाम बदलने नहीं देती"
+
+msgid "Bilgisayarın adını (hostname) değiştir"
+msgstr "कंप्यूटर का नाम (hostname) बदलें"
+
+msgid "Adı değiştir"
+msgstr "नाम बदलें"
+
+msgid "Yeni bilgisayar adı"
+msgstr "नया कंप्यूटर नाम"
+
+msgid "İngilizce harf, rakam ve kısa çizgi; Türkçe harf, boşluk ve nokta olmaz (ör. tahta-12, Lab1-Sinif3). "
+msgstr "अंग्रेज़ी अक्षर, अंक और हाइफ़न; तुर्की अक्षर, रिक्त स्थान और बिंदु नहीं (जैसे tahta-12, Lab1-Class3)। "
+
+msgid "Ad makinede hemen değişir; açık oturumlardaki bazı uygulamalar için oturumu kapatıp açmak ya da yeniden başlatmak gerekebilir."
+msgstr "नाम मशीन पर तुरंत बदलता है; खुले सत्रों के कुछ ऐप के लिए फिर लॉगिन या पुनः आरंभ करना पड़ सकता है।"
+
+msgid "Ad aynı."
+msgstr "नाम वही है।"
+
+msgid "{} — Bilgisayar adı"
+msgstr "{} — कंप्यूटर का नाम"
+
+msgid "Ajan bu özelliği desteklemiyor (uzakyonetim-ajan 0.1.0-15 ve sonrası gerekir)"
+msgstr "एजेंट यह सुविधा नहीं देता (uzakyonetim-ajan 0.1.0-15 या नया चाहिए)"
+
+msgid "Makinenin yerel politikası ağ ayarını kapatıyor"
+msgstr "मशीन की स्थानीय नीति नेटवर्क सेटिंग नहीं करने देती"
+
+msgid "Ethernet / Wi-Fi bağlantılarına statik IP ya da DHCP"
+msgstr "Ethernet / Wi-Fi कनेक्शन के लिए स्थिर IP या DHCP"
+
+msgid "IP değiştir"
+msgstr "IP बदलें"
+
+msgid "Uygulanıyor"
+msgstr "लागू हो रहा है"
+
+msgid "Uygulandı"
+msgstr "लागू हुआ"
+
+msgid "Geri alındı"
+msgstr "वापस लिया गया"
+
+msgid "Hata"
+msgstr "त्रुटि"
+
+msgid "Bağlantılar yükleniyor…"
+msgstr "कनेक्शन लोड हो रहे हैं…"
+
+msgid "{} — IP ayarı"
+msgstr "{} — IP सेटिंग"
+
+msgid "Son değişiklik ({}): "
+msgstr "पिछला बदलाव ({}): "
+
+msgid "Ethernet ya da Wi-Fi bağlantısı yok."
+msgstr "कोई Ethernet या Wi-Fi कनेक्शन नहीं है।"
+
+msgid "ağ geçidi {}"
+msgstr "गेटवे {}"
+
+msgid "Statik: {}"
+msgstr "स्थिर: {}"
+
+msgid "DHCP (otomatik)"
+msgstr "DHCP (स्वतः)"
+
+msgid "Yöntem: {}"
+msgstr "विधि: {}"
+
+msgid "Şu an: {}"
+msgstr "अभी: {}"
+
+msgid "adres yok"
+msgstr "पता नहीं है"
+
+msgid "Etkin değil"
+msgstr "सक्रिय नहीं"
+
+msgid "Ajan sunucuya bu bağlantıdan ulaşıyor"
+msgstr "एजेंट इसी कनेक्शन से सर्वर तक पहुँचता है"
+
+msgid "sunucu bağlantısı"
+msgstr "सर्वर कनेक्शन"
+
+msgid "Düzenle"
+msgstr "संपादित करें"
+
+msgid "IP adresi / ağ öneki"
+msgstr "IP पता / नेटवर्क उपसर्ग"
+
+msgid "Ağ geçidi (boş bırakılabilir)"
+msgstr "गेटवे (खाली छोड़ सकते हैं)"
+
+msgid "DNS sunucuları (boşlukla ayırın, en çok 3)"
+msgstr "DNS सर्वर (रिक्त स्थान से अलग करें, अधिकतम 3)"
+
+msgid "Otomatik (DHCP)"
+msgstr "स्वतः (DHCP)"
+
+msgid "Statik IP"
+msgstr "स्थिर IP"
+
+msgid "Bu bağlantı sunucuyla iletişimde kullanılıyor: adres değişince makine kısa süre çevrimdışı görünür. "
+msgstr "यह कनेक्शन सर्वर से संपर्क के लिए उपयोग होता है: पता बदलने पर मशीन थोड़ी देर ऑफ़लाइन दिखेगी। "
+
+msgid "Yeni ayarla 60 saniye içinde sunucuya ulaşamazsa makine eski ayara kendiliğinden döner."
+msgstr "नई सेटिंग से 60 सेकंड में सर्वर तक न पहुँचने पर मशीन अपने-आप पुरानी सेटिंग पर लौट जाती है।"
+
+msgid "Bağlantı kısa süre kopup yeniden kurulur. Sunucuya ulaşılamazsa eski ayara dönülür."
+msgstr "कनेक्शन थोड़ी देर टूटकर फिर जुड़ेगा। सर्वर तक न पहुँचने पर पुरानी सेटिंग लौट आती है।"
+
+msgid "Bağlantı şu an etkin değil: ayar kaydedilir, bir sonraki bağlanmada geçerli olur."
+msgstr "कनेक्शन अभी सक्रिय नहीं है: सेटिंग सहेजी जाती है और अगले कनेक्शन पर लागू होगी।"
+
+msgid "Uygula"
+msgstr "लागू करें"
+
+msgid "statik {}"
+msgstr "स्थिर {}"
+
+msgid "{} — \"{}\" bağlantısı {} olarak ayarlansın mı?\n\nMakine kısa süre çevrimdışı görünecek; sunucuya ulaşamazsa 60 sn içinde eski ayara döner."
+msgstr "{} — \"{}\" कनेक्शन को {} पर सेट करें?\n\nमशीन थोड़ी देर ऑफ़लाइन दिखेगी; सर्वर तक न पहुँचने पर 60 से. में पुरानी सेटिंग पर लौट जाएगी।"
+
+msgid "Gönderildi: {}. Makine birkaç saniye içinde uygular; {} sn içinde sunucuya ulaşamazsa eski ayara döner. Sonucu görmek için yaklaşık bir dakika sonra \"Yenile\"ye basın."
+msgstr "भेजा गया: {}। मशीन कुछ सेकंड में लागू करेगी; {} से. में सर्वर तक न पहुँचने पर पुरानी सेटिंग पर लौटेगी। परिणाम देखने के लिए लगभग एक मिनट बाद \"ताज़ा करें\" दबाएँ।"
+
+msgid "Kaydedildi: {} (bağlantı etkin olunca geçerli)."
+msgstr "सहेजा गया: {} (कनेक्शन सक्रिय होने पर लागू)।"
+
+msgid "Kullanıcılar"
+msgstr "उपयोगकर्ता"
+
+msgid "Bu bilgisayarda yeni oturum hesabı aç (Bacak Onay ile)"
+msgstr "इस कंप्यूटर पर नया खाता बनाएँ (Bacak Onay से)"
+
+msgid "Makine çevrimdışı ya da yerel politikası hesap açmayı kapatıyor"
+msgstr "मशीन ऑफ़लाइन है या उसकी स्थानीय नीति खाता बनाने नहीं देती"
+
+msgid "+ Kullanıcı ekle"
+msgstr "+ उपयोगकर्ता जोड़ें"
+
+msgid "iptal"
+msgstr "रद्द करें"
+
+msgid "Çevrimiçi"
+msgstr "ऑनलाइन"
+
+msgid "Son görülme: {}"
+msgstr "पिछली बार देखा गया: {}"
+
+msgid "Oturum: {}"
+msgstr "सत्र: {}"
+
+msgid "Giriş ekranı"
+msgstr "लॉगिन स्क्रीन"
+
+msgid "Süreci sonlandır"
+msgstr "प्रक्रिया समाप्त करें"
+
+msgid "Cihazı engelle"
+msgstr "उपकरण रोकें"
+
+msgid "Karantinaya al"
+msgstr "संगरोध में रखें"
+
+msgid "Cihaza izin ver"
+msgstr "उपकरण को अनुमति दें"
+
+msgid "İzin listesine ekle"
+msgstr "अनुमति सूची में जोड़ें"
+
+msgid "Kargu: bağımsız (olaylar makinede kalır)"
+msgstr "Kargu: स्वतंत्र (घटनाएँ मशीन पर रहती हैं)"
+
+msgid "{} önemli olay (24 sa)"
+msgstr "{} महत्वपूर्ण घटनाएँ (24 घं.)"
+
+msgid "son 24 saatte önemli olay yok"
+msgstr "पिछले 24 घंटे में कोई महत्वपूर्ण घटना नहीं"
+
+msgid "Tüm makineler"
+msgstr "सभी मशीनें"
+
+msgid "{}: {} — {}\nEylem makinede hemen uygulanır ve denetim kaydına yazılır."
+msgstr "{}: {} — {}\nकार्रवाई मशीन पर तुरंत लागू होती है और ऑडिट लॉग में लिखी जाती है।"
+
+msgid "Uygulanıyor…"
+msgstr "लागू हो रहा है…"
+
+msgid "Makinenin Kargu'su"
+msgstr "मशीन का Kargu"
+
+msgid "skor {}"
+msgstr "स्कोर {}"
+
+msgid "YZ ({})"
+msgstr "AI ({})"
+
+msgid "kural motoru"
+msgstr "नियम इंजन"
+
+msgid "Önerilen adımlar"
+msgstr "सुझाए गए कदम"
+
+msgid "Makine çevrimdışı."
+msgstr "मशीन ऑफ़लाइन है।"
+
+msgid "Bu makinenin yerel Kargu ayarı (uzak_eylem = {}) bu eylemleri sunucuya açmıyor."
+msgstr "इस मशीन की स्थानीय Kargu सेटिंग (uzak_eylem = {}) ये कार्रवाइयाँ सर्वर को नहीं देती।"
+
+msgid "Ayrıntı"
+msgstr "विवरण"
+
+msgid "Olaylar"
+msgstr "घटनाएँ"
+
+msgid "Durum"
+msgstr "स्थिति"
+
+msgid "Portlar"
+msgstr "पोर्ट"
+
+msgid "Cihazlar"
+msgstr "उपकरण"
+
+msgid "Karantina"
+msgstr "संगरोध"
+
+msgid "Kayıtlı olay yok."
+msgstr "कोई घटना दर्ज नहीं है।"
+
+msgid "yalnız izleme"
+msgstr "केवल निगरानी"
+
+msgid "koruyucu eylemler"
+msgstr "सुरक्षात्मक कार्रवाइयाँ"
+
+msgid "tüm eylemler"
+msgstr "सभी कार्रवाइयाँ"
+
+msgid "Ekran"
+msgstr "स्क्रीन"
+
+msgid "Kargu {} · istemci kipi · sunucuya izin verilen: {}"
+msgstr "Kargu {} · क्लाइंट मोड · सर्वर को अनुमति: {}"
+
+msgid "Kayıt yok."
+msgstr "कोई रिकॉर्ड नहीं।"
+
+msgid "Kargu {} · {} saattir çalışıyor"
+msgstr "Kargu {} · {} घंटे से चल रहा है"
+
+msgid "Son 24 saat: {} kritik · {} yüksek · {} orta"
+msgstr "पिछले 24 घंटे: {} गंभीर · {} उच्च · {} मध्यम"
+
+msgid "Politika: USB {} · çalıştırma {}"
+msgstr "नीति: USB {} · निष्पादन {}"
+
+msgid "Sertlik: {}/{} ayar uygun · YZ: {}"
+msgstr "सुदृढ़ता: {}/{} सेटिंग अनुरूप · AI: {}"
+
+msgid "kapalı"
+msgstr "बंद"
+
+msgid "Proto"
+msgstr "प्रोटो"
+
+msgid "Yerel"
+msgstr "स्थानीय"
+
+msgid "Uzak"
+msgstr "दूरस्थ"
+
+msgid "Süreç"
+msgstr "प्रक्रिया"
+
+msgid "Sonlandır"
+msgstr "समाप्त करें"
+
+msgid "Cihaz"
+msgstr "डिवाइस"
+
+msgid "Veri yolu"
+msgstr "बस"
+
+msgid "Engelle"
+msgstr "रोकें"
+
+msgid "İzin ver"
+msgstr "अनुमति दें"
+
+msgid "Zaman"
+msgstr "समय"
+
+msgid "Şimdi ekran al"
+msgstr "अभी स्क्रीन लें"
+
+msgid "{} filodan çıkarılsın mı? Ajanın sertifikası iptal edilir; yeniden eklemek için yeni katılım kodu gerekir."
+msgstr "{} को फ़्लीट से हटाएँ? एजेंट का प्रमाणपत्र रद्द हो जाएगा; दोबारा जोड़ने के लिए नया जुड़ाव कोड चाहिए।"
+
+msgid "Filodan çıkar"
+msgstr "फ़्लीट से हटाएँ"
+
+msgid "{} — Ekran"
+msgstr "{} — स्क्रीन"
+
+msgid "{} · ajan {} · kayıt {}"
+msgstr "{} · एजेंट {} · पंजीकरण {}"
+
+msgid "geçmiş"
+msgstr "इतिहास"
+
+msgid "yükleniyor…"
+msgstr "लोड हो रहा है…"
+
+msgid "statik"
+msgstr "स्थिर"
+
+msgid "makine çevrimdışı"
+msgstr "मशीन ऑफ़लाइन है"
+
+msgid "ajan bildirmiyor (uzakyonetim-ajan 0.1.0-15 ve sonrası)"
+msgstr "एजेंट सूचना नहीं देता (uzakyonetim-ajan 0.1.0-15 या बाद का संस्करण चाहिए)"
+
+msgid "Kullanıcılar yükleniyor…"
+msgstr "उपयोगकर्ता लोड हो रहे हैं…"
+
+msgid "{} — Kullanıcılar"
+msgstr "{} — उपयोगकर्ता"
+
+msgid "hesap açma"
+msgstr "खाता बनाना"
+
+msgid "hesap silme"
+msgstr "खाता हटाना"
+
+msgid "ekran izleme"
+msgstr "स्क्रीन निगरानी"
+
+msgid "bilgisayar adı"
+msgstr "कंप्यूटर का नाम"
+
+msgid "ağ ayarı"
+msgstr "नेटवर्क सेटिंग"
+
+msgid "Bu makinenin yerel politikası kapalı tutuyor: {}"
+msgstr "इस मशीन की स्थानीय नीति ने बंद रखा है: {}"
+
+msgid "yalnız parola"
+msgstr "केवल पासवर्ड"
+
+msgid " yönetici"
+msgstr " व्यवस्थापक"
+
+msgid "Bacak Onay kaldır"
+msgstr "Bacak Onay हटाएँ"
+
+msgid "Bacak Onay kur"
+msgstr "Bacak Onay सेट करें"
+
+msgid "Normal kullanıcı yok."
+msgstr "कोई सामान्य उपयोगकर्ता नहीं।"
+
+msgid "{} için Bacak Onay kaldırılsın mı? Giriş yalnız parolayla yapılır."
+msgstr "{} के लिए Bacak Onay हटाएँ? लॉगिन केवल पासवर्ड से होगा।"
+
+msgid "{} hesabı {} makinesinden silinsin mi?\nEv dizini ve içindeki tüm dosyalar da silinir; geri alınamaz."
+msgstr "खाता {} मशीन {} से हटाएँ?\nहोम फ़ोल्डर और उसकी सभी फ़ाइलें भी हट जाएँगी; इसे वापस नहीं लाया जा सकता।"
+
+msgid "Yeni hesap"
+msgstr "नया खाता"
+
+msgid "Ad Soyad"
+msgstr "नाम और उपनाम"
+
+msgid "İlk parola (en az 8 karakter)"
+msgstr "पहला पासवर्ड (कम से कम 8 अक्षर)"
+
+msgid " Bacak Onay iki adımlı girişi kur"
+msgstr " Bacak Onay दो-चरणीय लॉगिन सेट करें"
+
+msgid " İlk girişte kendi parolasını belirlesin"
+msgstr " पहले लॉगिन पर अपना पासवर्ड स्वयं चुने"
+
+msgid "Önerilir: verdiğiniz ilk parola yalnız ilk giriş için geçerli olur, sonrasını siz de bilmezsiniz."
+msgstr "अनुशंसित: आपका दिया पहला पासवर्ड केवल पहले लॉगिन के लिए मान्य होता है, उसके बाद का पासवर्ड आपको भी पता नहीं होता।"
+
+msgid "Hesabı aç"
+msgstr "खाता बनाएँ"
+
+msgid "Telefondaki 6 haneli kod"
+msgstr "फ़ोन पर दिख रहा 6 अंकों का कोड"
+
+msgid "✓ {}@{} için iki adımlı giriş etkin. Turan giriş ekranı paroladan sonra kodu soracak."
+msgstr "✓ {}@{} के लिए दो-चरणीय लॉगिन चालू है। Turan लॉगिन स्क्रीन पासवर्ड के बाद कोड पूछेगी।"
+
+msgid "Kullanıcılara dön"
+msgstr "उपयोगकर्ताओं पर लौटें"
+
+msgid "Onayla ve etkinleştir"
+msgstr "पुष्टि करें और चालू करें"
+
+msgid "{}@{} — Bacak Onay kaydı"
+msgstr "{}@{} — Bacak Onay पंजीकरण"
+
+msgid "Kullanıcı telefonunda Bacak Onay → QR tara ile bu kodu okutsun, ardından uygulamada görünen kodu aşağıya girin."
+msgstr "उपयोगकर्ता अपने फ़ोन पर Bacak Onay → QR स्कैन करें से यह कोड स्कैन करे, फिर ऐप में दिख रहा कोड नीचे लिखें।"
+
+msgid "Bacak Onay QR kodu"
+msgstr "Bacak Onay QR कोड"
+
+msgid "Kamera yoksa elle giriş anahtarı:"
+msgstr "कैमरा न हो तो हाथ से लिखने की कुंजी:"
+
+msgid "Bu QR bir kez gösterilir ve sunucuda saklanmaz. 10 dakika içinde onaylanmazsa geçersiz olur."
+msgstr "यह QR एक ही बार दिखता है और सर्वर पर सहेजा नहीं जाता। 10 मिनट में पुष्टि न होने पर अमान्य हो जाता है।"
+
+msgid "Doğrulama kodu"
+msgstr "सत्यापन कोड"
+
+msgid "giriş yaptı"
+msgstr "लॉगिन किया"
+
+msgid "yanlış PIN"
+msgstr "गलत PIN"
+
+msgid "kilitliyken denedi"
+msgstr "लॉक रहते कोशिश की"
+
+msgid "hesap: {}"
+msgstr "खाता: {}"
+
+msgid "hiç kullanılmadı"
+msgstr "कभी उपयोग नहीं हुआ"
+
+msgid "Değiştir"
+msgstr "बदलें"
+
+msgid "desteklemiyor (eski ajan ya da yerel politika kapalı)"
+msgstr "समर्थित नहीं (पुराना एजेंट या स्थानीय नीति बंद)"
+
+msgid "henüz eşitlenmedi"
+msgstr "अभी सिंक नहीं हुआ"
+
+msgid "bağlanınca eşitlenecek"
+msgstr "जुड़ने पर सिंक होगा"
+
+msgid "{} PIN geçerli · {}"
+msgstr "{} PIN मान्य · {}"
+
+msgid "Son giriş"
+msgstr "पिछला लॉगिन"
+
+msgid "Değişiklik"
+msgstr "बदलाव"
+
+msgid "Henüz giriş PIN'i yok."
+msgstr "अभी कोई लॉगिन PIN नहीं है।"
+
+msgid "Makinelerde durum"
+msgstr "मशीनों पर स्थिति"
+
+msgid "✓ Çevrimiçi makineler eşitlendi."
+msgstr "✓ ऑनलाइन मशीनें सिंक हो गईं।"
+
+msgid "Şimdi eşitle"
+msgstr "अभी सिंक करें"
+
+msgid "Son PIN girişleri (filo)"
+msgstr "हाल के PIN लॉगिन (फ़्लीट)"
+
+msgid "kişisel PIN"
+msgstr "निजी PIN"
+
+msgid "Henüz PIN ile giriş yok."
+msgstr "अभी PIN से कोई लॉगिन नहीं हुआ।"
+
+msgid "{} — değiştir"
+msgstr "{} — बदलें"
+
+msgid "Yeni giriş PIN'i"
+msgstr "नया लॉगिन PIN"
+
+msgid "Öğretmenin adı"
+msgstr "शिक्षक का नाम"
+
+msgid "Açılacak hesap (her makinede bu adla)"
+msgstr "खुलने वाला खाता (हर मशीन पर इसी नाम से)"
+
+msgid "Yeni PIN (boş: değişmez)"
+msgstr "नया PIN (खाली: नहीं बदलेगा)"
+
+msgid "PIN filodaki bütün makinelerde geçerlidir: o hesabın bulunduğu her makinenin Turan giriş ekranında Öğretmen → PIN ile Giriş. "
+msgstr "PIN फ़्लीट की सभी मशीनों पर मान्य है: जिस भी मशीन पर वह खाता है, उसकी Turan लॉगिन स्क्रीन पर शिक्षक → PIN से लॉगिन में। "
+
+msgid "Hesabın olmadığı ya da yönetici (sudo) olduğu makinede uygulanmaz. Aynı hesapta iki öğretmen aynı PIN'i kullanamaz. "
+msgstr "जिस मशीन पर खाता नहीं है या वह व्यवस्थापक (sudo) है, वहाँ लागू नहीं होता। एक ही खाते में दो शिक्षक एक ही PIN नहीं रख सकते। "
+
+msgid "PIN yalnız özet olarak saklanır."
+msgstr "PIN केवल हैश के रूप में सहेजा जाता है।"
+
+msgid "Kaydet"
+msgstr "सहेजें"
+
+msgid "PIN'i tanımla"
+msgstr "PIN तय करें"
+
+msgid "PIN'ler aynı değil"
+msgstr "PIN मेल नहीं खाते"
+
+msgid "✓ {} için PIN güncellendi; çevrimiçi makinelere gönderiliyor."
+msgstr "✓ {} का PIN अपडेट हुआ; ऑनलाइन मशीनों को भेजा जा रहा है।"
+
+msgid "✓ {} için PIN tanımlandı; çevrimiçi makinelere gönderiliyor."
+msgstr "✓ {} का PIN तय हुआ; ऑनलाइन मशीनों को भेजा जा रहा है।"
+
+msgid "{} öğretmeninin giriş PIN'i bütün filodan silinsin mi?"
+msgstr "शिक्षक {} का लॉगिन PIN पूरे फ़्लीट से हटाएँ?"
+
+msgid "✓ {} için PIN silindi; makinelerden kaldırılıyor."
+msgstr "✓ {} का PIN हटा दिया गया; मशीनों से हटाया जा रहा है।"
+
+msgid "Elle kopyalayın"
+msgstr "हाथ से कॉपी करें"
+
+msgid "Komutu kopyala"
+msgstr "कमांड कॉपी करें"
+
+msgid "Makine ekle"
+msgstr "मशीन जोड़ें"
+
+msgid "Eklenecek BacakOS makinesinde (uzakyonetim-ajan kurulu) şu komutu çalıştırın:"
+msgstr "जोड़ी जाने वाली BacakOS मशीन पर (uzakyonetim-ajan इंस्टॉल हो) यह कमांड चलाएँ:"
+
+msgid "Kod tek kullanımlıktır ve {} dakika geçerlidir. Sunucunun CA parmak izini içerir; makine yalnızca bu sunucuya bağlanır."
+msgstr "कोड एक बार ही चलता है और {} मिनट तक मान्य है। इसमें सर्वर का CA फ़िंगरप्रिंट है; मशीन केवल इसी सर्वर से जुड़ती है।"
+
+msgid "Ardından makinede: sudo systemctl enable --now uzakyonetim-ajan"
+msgstr "इसके बाद मशीन पर: sudo systemctl enable --now uzakyonetim-ajan"
+
+msgid "Kaydedildi; bağlı makinelere hemen iletildi."
+msgstr "सहेजा गया; जुड़ी मशीनों को तुरंत भेज दिया गया।"
+
+msgid "{} panel yöneticiliğinden çıkarılsın mı? Panelde açık oturumu hemen kapanır; bilgisayarlardaki hesaplara dokunulmaz."
+msgstr "{} को पैनल व्यवस्थापक से हटाएँ? पैनल में खुला सत्र तुरंत बंद हो जाएगा; कंप्यूटरों के खाते नहीं बदलेंगे।"
+
+msgid "{}, telefonunda Bacak Onay → QR tara ile bu kodu okutsun, ardından uygulamadaki kodu girin."
+msgstr "{} अपने फ़ोन पर Bacak Onay → QR स्कैन करें से यह कोड स्कैन करे, फिर ऐप का कोड लिखें।"
+
+msgid "10 dakika içinde onaylanmazsa geçersiz olur."
+msgstr "10 मिनट में पुष्टि न होने पर अमान्य हो जाता है।"
+
+msgid "{} — yeni panel yöneticisi"
+msgstr "{} — नया पैनल व्यवस्थापक"
+
+msgid "✓ {} artık panele giriş yapabilir."
+msgstr "✓ {} अब पैनल में लॉगिन कर सकते हैं।"
+
+msgid "Henüz yönetici yok. Paket kurulumunun yazdığı kurulum bağlantısıyla açın."
+msgstr "अभी कोई व्यवस्थापक नहीं है। पैकेज इंस्टॉल होने पर दिखे सेटअप लिंक से खोलें।"
+
+msgid "Bağlantıyı sunucuda görmek için:"
+msgstr "सर्वर पर लिंक देखने के लिए:"
+
+msgid "ve adresin sonuna #kurulum=<jeton> ekleyin."
+msgstr "और पते के अंत में #kurulum=<टोकन> जोड़ें।"
+
+msgid "Parola (en az 12 karakter)"
+msgstr "पासवर्ड (कम से कम 12 अक्षर)"
+
+msgid "Uzak Yönetim"
+msgstr "दूरस्थ प्रबंधन"
+
+msgid "BacakOS filo yönetimi"
+msgstr "BacakOS फ़्लीट प्रबंधन"
+
+msgid "Bacak Onay kodu"
+msgstr "Bacak Onay कोड"
+
+msgid "Giriş"
+msgstr "लॉगिन"
+
+msgid "Parolamı unuttum"
+msgstr "पासवर्ड भूल गए"
+
+msgid "Telefonunuzdaki Bacak Onay koduyla kimliğinizi doğrulayın ve yeni bir parola belirleyin. Panele yeni parola kaydedildikten sonra girilir; eski parolayla açılmış oturumlar kapanır."
+msgstr "अपने फ़ोन के Bacak Onay कोड से पहचान सत्यापित करें और नया पासवर्ड चुनें। सहेजने के बाद पैनल में नए पासवर्ड से लॉगिन होगा; पुराने पासवर्ड से खुले सत्र बंद हो जाएँगे।"
+
+msgid "Yeni parola (en az 12 karakter)"
+msgstr "नया पासवर्ड (कम से कम 12 अक्षर)"
+
+msgid "Yeni parola (tekrar)"
+msgstr "नया पासवर्ड (दोबारा)"
+
+msgid "Parolayı değiştir ve gir"
+msgstr "पासवर्ड बदलें और लॉगिन करें"
+
+msgid "Girişe dön"
+msgstr "लॉगिन पर लौटें"
+
+msgid "İlk kurulum — panel yöneticisini oluşturun"
+msgstr "पहला सेटअप — पैनल व्यवस्थापक बनाएँ"
+
+msgid "Makineler"
+msgstr "मशीनें"
+
+msgid "Giriş PIN'leri"
+msgstr "लॉगिन PIN"
+
+msgid "Denetim kaydı"
+msgstr "ऑडिट लॉग"
+
+msgid "+ Makine ekle"
+msgstr "+ मशीन जोड़ें"
+
+msgid "Çıkış"
+msgstr "लॉगआउट"
+
+msgid "Henüz makine yok. \"+ Makine ekle\" ile bir katılım kodu oluşturun."
+msgstr "अभी कोई मशीन नहीं है। \"+ मशीन जोड़ें\" से जुड़ाव कोड बनाएँ।"
+
+msgid "Öğretmenlerin Turan giriş ekranında (Öğretmen → PIN ile Giriş) kullandığı PIN'ler. Burada tanımlanan PIN filodaki bütün makinelerde geçerlidir; her giriş hangi öğretmenin PIN'iyle ve hangi makinede yapıldığıyla birlikte kaydedilir (90 gün)."
+msgstr "Turan लॉगिन स्क्रीन पर (शिक्षक → PIN से लॉगिन) शिक्षकों द्वारा उपयोग किए जाने वाले PIN। यहाँ तय PIN फ़्लीट की सभी मशीनों पर मान्य है; हर लॉगिन इस जानकारी के साथ दर्ज होता है कि किस शिक्षक के PIN से और किस मशीन पर हुआ (90 दिन)।"
+
+msgid "Makine"
+msgstr "मशीन"
+
+msgid "En az önem"
+msgstr "न्यूनतम गंभीरता"
+
+msgid "Hepsi"
+msgstr "सभी"
+
+msgid "Düşük"
+msgstr "निम्न"
+
+msgid "Yüksek"
+msgstr "उच्च"
+
+msgid "Kritik"
+msgstr "गंभीर"
+
+msgid "Kargu koruma kalkanının olayları. Yalnız yerel yöneticinin Kargu panelinde \"Olayları Uzak Yönetim sunucusuna gönder\"i açtığı makinelerden gelir; bağımsız çalışan makinelerin olayları makineden çıkmaz. 30 gün saklanır."
+msgstr "Kargu सुरक्षा कवच की घटनाएँ। केवल उन मशीनों से आती हैं जहाँ स्थानीय व्यवस्थापक ने Kargu पैनल में \"घटनाएँ दूरस्थ प्रबंधन सर्वर को भेजें\" चालू किया है; स्वतंत्र चल रही मशीनों की घटनाएँ मशीन से बाहर नहीं जातीं। 30 दिन रखी जाती हैं।"
+
+msgid "Bu süzgeçle olay yok."
+msgstr "इस फ़िल्टर में कोई घटना नहीं।"
+
+msgid "Önem"
+msgstr "गंभीरता"
+
+msgid "Olay"
+msgstr "घटना"
+
+msgid "Özne"
+msgstr "विषय"
+
+msgid "Yönetici"
+msgstr "व्यवस्थापक"
+
+msgid "İşlem"
+msgstr "कार्रवाई"
+
+msgid "Sonuç"
+msgstr "परिणाम"
+
+msgid "Ekran izleme"
+msgstr "स्क्रीन निगरानी"
+
+msgid "Ekran görüntüsü aralığı"
+msgstr "स्क्रीनशॉट अंतराल"
+
+msgid "Kapalı"
+msgstr "बंद"
+
+msgid "30 saniye"
+msgstr "30 सेकंड"
+
+msgid "1 dakika"
+msgstr "1 मिनट"
+
+msgid "5 dakika"
+msgstr "5 मिनट"
+
+msgid "15 dakika"
+msgstr "15 मिनट"
+
+msgid "1 saat"
+msgstr "1 घंटा"
+
+msgid "İzleme açıkken makinelerin ekranında \"İzleniyor\" göstergesi görünür."
+msgstr "निगरानी चालू रहने पर मशीनों की स्क्रीन पर \"निगरानी में\" संकेत दिखता है।"
+
+msgid "Panel yöneticileri"
+msgstr "पैनल व्यवस्थापक"
+
+msgid "Bu panele giriş yapabilen kişiler. Her biri kendi parolası ve Bacak Onay koduyla girer."
+msgstr "इस पैनल में लॉगिन कर सकने वाले लोग। हर कोई अपने पासवर्ड और Bacak Onay कोड से लॉगिन करता है।"
+
+msgid "Buradan eklenen kişi bilgisayarlarda hesap açmaz. Bir bilgisayara oturum açacak kullanıcı eklemek için Makineler'de o bilgisayarın kartındaki \"+ Kullanıcı ekle\" düğmesini kullanın."
+msgstr "यहाँ जोड़े गए व्यक्ति का कंप्यूटरों पर खाता नहीं बनता। किसी कंप्यूटर पर लॉगिन करने वाला उपयोगकर्ता जोड़ने के लिए मशीनें में उस कंप्यूटर के कार्ड पर \"+ उपयोगकर्ता जोड़ें\" बटन दबाएँ।"
+
+msgid "Yeni panel yöneticisi"
+msgstr "नया पैनल व्यवस्थापक"
+
+msgid "nmcli çalıştırılamadı: {}"
+msgstr "nmcli नहीं चल सका: {}"
+
+msgid "bağlantı etkinleşmedi"
+msgstr "कनेक्शन सक्रिय नहीं हुआ"
+
+msgid "statik {}, ağ geçidi {}"
+msgstr "स्थिर {}, गेटवे {}"
+
+msgid "bağlantı kimliği geçersiz"
+msgstr "कनेक्शन की पहचान अमान्य है"
+
+msgid "bağlantı bulunamadı (yalnız Ethernet ve Wi-Fi)"
+msgstr "कनेक्शन नहीं मिला (केवल ईथरनेट और Wi-Fi)"
+
+msgid "başka bir ağ değişikliği sürüyor; biraz sonra yeniden deneyin"
+msgstr "नेटवर्क का एक और बदलाव चल रहा है; थोड़ी देर बाद कोशिश करें"
+
+msgid "{} (bağlantı etkin değil; bir sonraki bağlanmada geçerli)"
+msgstr "{} (कनेक्शन सक्रिय नहीं; अगली बार जुड़ने पर लागू होगा)"
+
+msgid "yeni ayarla {} sn içinde sunucuya ulaşılamadı"
+msgstr "नई सेटिंग से {} से॰ में सर्वर तक नहीं पहुँचा जा सका"
+
+msgid "{}: {}; eski ayara dönüldü"
+msgstr "{}: {}; पुरानी सेटिंग लौटा दी गई"
+
+msgid "{}: {}; eski ayar da kurulamadı: {}"
+msgstr "{}: {}; पुरानी सेटिंग भी नहीं लौट सकी: {}"
+
+msgid "katılım kodu 'uzy1.' ile başlamalı"
+msgstr "जुड़ाव कोड 'uzy1.' से शुरू होना चाहिए"
+
+msgid "katılım kodu bozuk"
+msgstr "जुड़ाव कोड ख़राब है"
+
+msgid "katılım kodundaki parmak izi geçersiz"
+msgstr "जुड़ाव कोड का फ़िंगरप्रिंट अमान्य है"
+
+msgid "kargud'a bağlanılamadı: {}"
+msgstr "kargud से नहीं जुड़ सका: {}"
+
+msgid "kargud yanıtı: {}"
+msgstr "kargud का उत्तर: {}"
+
+msgid "kargud yanıt vermedi"
+msgstr "kargud ने उत्तर नहीं दिया"
+
+msgid "kargud hata döndürdü"
+msgstr "kargud ने त्रुटि लौटाई"
+
+msgid "bu makinede Kargu çalışmıyor"
+msgstr "इस मशीन पर Kargu नहीं चल रहा"
+
+msgid "bu makinede Kargu bağımsız çalışıyor (calisma_kipi = bagimsiz)"
+msgstr "इस मशीन पर Kargu स्वतंत्र चल रहा है (calisma_kipi = bagimsiz)"
+
+msgid "geçersiz hedef"
+msgstr "अमान्य लक्ष्य"
+
+msgid "kargud bağlantıyı kapattı"
+msgstr "kargud ने कनेक्शन बंद किया"
+
+msgid "kargud akışı kapandı"
+msgstr "kargud की धारा बंद हुई"
+
+msgid "katılım kodu gerekli"
+msgstr "जुड़ाव कोड चाहिए"
+
+msgid "bu makine zaten kayıtlı; yeniden kaydetmek için --zorla ekleyin"
+msgstr "यह मशीन पहले से पंजीकृत है; दोबारा पंजीकरण के लिए --zorla जोड़ें"
+
+msgid "sunucu yanıt vermedi"
+msgstr "सर्वर ने उत्तर नहीं दिया"
+
+msgid "sunucu kaydı reddetti: {}"
+msgstr "सर्वर ने पंजीकरण अस्वीकार किया: {}"
+
+msgid "beklenmeyen yanıt"
+msgstr "अनपेक्षित उत्तर"
+
+msgid "sunucunun gönderdiği CA sabitlenen parmak iziyle eşleşmiyor"
+msgstr "सर्वर का भेजा CA तय किए गए फ़िंगरप्रिंट से मेल नहीं खाता"
+
+msgid "kayıtlı değil — önce `kaydol`"
+msgstr "पंजीकृत नहीं — पहले `kaydol` चलाएँ"
+
+msgid "bu makinenin yerel politikası {} işlemine izin vermiyor"
+msgstr "इस मशीन की स्थानीय नीति {} की अनुमति नहीं देती"
+
+msgid "giriş PIN'i"
+msgstr "लॉगिन PIN"
+
+msgid "bilgisayar adı değiştirme"
+msgstr "कंप्यूटर का नाम बदलना"
+
+msgid "video"
+msgstr "वीडियो"
+
+msgid "{} bu makinede yönetici; Bacak Onay kaydını panelden değil, kendi masaüstünden (Kontrol Merkezi → Bacak Onay) yönetir"
+msgstr "{} इस मशीन पर व्यवस्थापक है; अपना Bacak Onay पंजीकरण पैनल से नहीं, अपने डेस्कटॉप से (नियंत्रण केंद्र → Bacak Onay) संभालता है"
+
+msgid "{} bu makinede normal bir kullanıcı değil"
+msgstr "{} इस मशीन पर सामान्य उपयोगकर्ता नहीं है"
+
+msgid "parola en az 8 karakter olmalı"
+msgstr "पासवर्ड कम से कम 8 अक्षर का होना चाहिए"
+
+msgid "parola kontrol karakteri (satır sonu vb.) içeremez"
+msgstr "पासवर्ड में नियंत्रण अक्षर (पंक्ति अंत आदि) नहीं हो सकते"
+
+msgid "bu makinenin giriş ekranı ilk girişte parola değiştirmeyi desteklemiyor (bacak-display-manager {} gerekli); makineyi güncelleyin ya da \"ilk girişte parolasını değiştirsin\" seçeneğini kaldırın"
+msgstr "इस मशीन की लॉगिन स्क्रीन पहले लॉगिन पर पासवर्ड बदलना समर्थित नहीं करती (bacak-display-manager {} चाहिए); मशीन अपडेट करें या \"पहले लॉगिन पर पासवर्ड बदले\" विकल्प हटाएँ"
+
+msgid "{} bu makinede yönetici; panelden silinemez"
+msgstr "{} इस मशीन पर व्यवस्थापक है; पैनल से नहीं हटाया जा सकता"
+
+msgid "geçersiz bilgisayar adı"
+msgstr "कंप्यूटर का नाम अमान्य है"
+
+msgid "bekleyen kayıt yok — QR'ı yeniden oluşturun"
+msgstr "कोई लंबित पंजीकरण नहीं — QR फिर से बनाएँ"
+
+msgid "kayıt süresi doldu — QR'ı yeniden oluşturun"
+msgstr "पंजीकरण की अवधि समाप्त — QR फिर से बनाएँ"
+
+msgid "kod tutmadı — telefonun saatini kontrol edip yeni kodu deneyin"
+msgstr "कोड मेल नहीं खाया — फ़ोन की घड़ी जाँचकर नया कोड आज़माएँ"
+
+msgid "PIN deposu yazılamadı: {}"
+msgstr "PIN भंडार में नहीं लिखा जा सका: {}"
+
+msgid "en çok {} giriş PIN'i"
+msgstr "अधिकतम {} लॉगिन PIN"
+
+msgid "geçersiz kimlik"
+msgstr "अमान्य पहचान"
+
+msgid "geçersiz öğretmen adı"
+msgstr "शिक्षक का नाम अमान्य है"
+
+msgid "geçersiz PIN özeti"
+msgstr "अमान्य PIN हैश"
+
+msgid "bu makinede {} hesabı yok"
+msgstr "इस मशीन पर {} खाता नहीं है"
+
+msgid "{} bu makinede yönetici; yönetici hesaplarında PIN ile giriş yok"
+msgstr "{} इस मशीन पर व्यवस्थापक है; व्यवस्थापक खातों में PIN से लॉगिन नहीं होता"
+
+msgid "Wayland soketi bulunamadı"
+msgstr "Wayland सॉकेट नहीं मिला"
+
+msgid "grim çalıştırılamadı: {}"
+msgstr "grim नहीं चल सका: {}"
+
+msgid "PPM başlığı eksik"
+msgstr "PPM हेडर अधूरा है"
+
+msgid "PPM değil (P6 bekleniyordu)"
+msgstr "PPM नहीं है (P6 अपेक्षित था)"
+
+msgid "PPM başlığı bozuk"
+msgstr "PPM हेडर ख़राब है"
+
+msgid "PPM kısa: {} / {} bayt"
+msgstr "PPM छोटा है: {} / {} बाइट"
+
+msgid "sunucunun CA parmak izi katılım koduyla eşleşmiyor"
+msgstr "सर्वर का CA फ़िंगरप्रिंट जुड़ाव कोड से मेल नहीं खाता"
+
+msgid "geçersiz sunucu adı: {}"
+msgstr "अमान्य सर्वर नाम: {}"
+
+msgid "özel anahtar okunamadı"
+msgstr "निजी कुंजी नहीं पढ़ी जा सकी"
+
+msgid "{}: bağlantı zaman aşımı"
+msgstr "{}: कनेक्शन का समय समाप्त"
+
+msgid "IP adresi 192.168.1.50/24 biçiminde olmalı (ağ öneki 8–32)"
+msgstr "IP पता 192.168.1.50/24 के रूप में होना चाहिए (नेटवर्क प्रीफ़िक्स 8–32)"
+
+msgid "IP adresi ağın kendi adresi ya da yayın adresi olamaz"
+msgstr "IP पता नेटवर्क का अपना पता या ब्रॉडकास्ट पता नहीं हो सकता"
+
+msgid "ağ geçidi geçersiz"
+msgstr "गेटवे अमान्य है"
+
+msgid "ağ geçidi IP adresiyle aynı ağda olmalı"
+msgstr "गेटवे IP पते के ही नेटवर्क में होना चाहिए"
+
+msgid "ağ geçidi bilgisayarın kendi adresi olamaz"
+msgstr "गेटवे कंप्यूटर का अपना पता नहीं हो सकता"
+
+msgid "en çok 3 DNS sunucusu"
+msgstr "अधिकतम 3 DNS सर्वर"
+
+msgid "DNS sunucusu geçersiz: {}"
+msgstr "DNS सर्वर अमान्य है: {}"
+
+msgid "çerçeve çok büyük"
+msgstr "फ़्रेम बहुत बड़ा है"
+
+msgid "çerçeve sınırı aşıldı"
+msgstr "फ़्रेम सीमा पार हो गई"
+
+msgid "yönetici adı küçük harf/rakam/-/_ olmalı, harfle başlamalı (en fazla 32)"
+msgstr "व्यवस्थापक नाम में छोटे अक्षर/अंक/-/_ हों और अक्षर से शुरू हो (अधिकतम 32)"
+
+msgid "parola en az 12 karakter olmalı"
+msgstr "पासवर्ड कम से कम 12 अक्षर का होना चाहिए"
+
+msgid "kod 6 haneli olmalı"
+msgstr "कोड 6 अंकों का होना चाहिए"
+
+msgid "kod tutmadı ya da QR'ın süresi doldu"
+msgstr "कोड मेल नहीं खाया या QR की अवधि समाप्त हो गई"
+
+msgid "Çok fazla hatalı deneme. 15 dakika sonra tekrar deneyin."
+msgstr "बहुत अधिक ग़लत प्रयास। 15 मिनट बाद फिर कोशिश करें।"
+
+msgid "kurulum zaten tamamlanmış; giriş yapın"
+msgstr "सेटअप पहले ही पूरा हो चुका है; लॉगिन करें"
+
+msgid "Kurulum bağlantısı geçersiz. Paket kurulumunun yazdığı bağlantıyı kullanın (sudo cat /var/lib/uzakyonetim-sunucu/kurulum-jetonu)."
+msgstr "सेटअप लिंक अमान्य है। पैकेज इंस्टॉल होने पर दिखा लिंक उपयोग करें (sudo cat /var/lib/uzakyonetim-sunucu/kurulum-jetonu)।"
+
+msgid "{} zaten yönetici"
+msgstr "{} पहले से व्यवस्थापक है"
+
+msgid "kendi hesabınızı silemezsiniz"
+msgstr "आप अपना खाता नहीं हटा सकते"
+
+msgid "son yönetici silinemez"
+msgstr "अंतिम व्यवस्थापक नहीं हटाया जा सकता"
+
+msgid "yönetici bulunamadı"
+msgstr "व्यवस्थापक नहीं मिला"
+
+msgid "geçersiz makine kimliği"
+msgstr "अमान्य मशीन पहचान"
+
+msgid "kullanıcı adı küçük harf/rakam/-/_ olmalı, harfle başlamalı (en fazla 32)"
+msgstr "उपयोगकर्ता नाम में छोटे अक्षर/अंक/-/_ हों और अक्षर से शुरू हो (अधिकतम 32)"
+
+msgid "görüntü yok"
+msgstr "कोई चित्र नहीं"
+
+msgid "bilgisayar adı 1–63 karakter olmalı: İngilizce harf, rakam ve '-'; '-' ile başlayıp bitemez, Türkçe harf, boşluk ve nokta olmaz"
+msgstr "कंप्यूटर का नाम 1–63 अक्षर का हो: अंग्रेज़ी अक्षर, अंक और '-'; '-' से शुरू या समाप्त न हो, तुर्की अक्षर, खाली जगह और बिंदु न हों"
+
+msgid "makine bulunamadı"
+msgstr "मशीन नहीं मिली"
+
+msgid "bu makine ad değiştirmeyi desteklemiyor (eski ajan ya da yerel politika kapalı)"
+msgstr "यह मशीन नाम बदलना समर्थित नहीं करती (पुराना एजेंट या स्थानीय नीति बंद)"
+
+msgid "bu makine ağ ayarını desteklemiyor (eski ajan ya da yerel politika kapalı)"
+msgstr "यह मशीन नेटवर्क सेटिंग समर्थित नहीं करती (पुराना एजेंट या स्थानीय नीति बंद)"
+
+msgid "{}: statik {}, ağ geçidi {}, DNS {}"
+msgstr "{}: स्थिर {}, गेटवे {}, DNS {}"
+
+msgid "bu makinede Kargu yok ya da ajan Kargu desteği olmayan eski bir sürüm"
+msgstr "इस मशीन पर Kargu नहीं है या एजेंट पुराना है जो Kargu समर्थित नहीं करता"
+
+msgid "bu makinede Kargu bağımsız çalışıyor; yerel yönetici 'Olayları sunucuya gönder'i açmalı"
+msgstr "इस मशीन पर Kargu स्वतंत्र चल रहा है; स्थानीय व्यवस्थापक 'घटनाएँ सर्वर को भेजें' चालू करे"
+
+msgid "geçersiz PIN kimliği"
+msgstr "अमान्य PIN पहचान"
+
+msgid "öğretmen adı 1–64 karakter olmalı"
+msgstr "शिक्षक का नाम 1–64 अक्षर का होना चाहिए"
+
+msgid "PIN 6–8 rakam olmalı"
+msgstr "PIN 6–8 अंकों का होना चाहिए"
+
+msgid "PIN bulunamadı (silinmiş olabilir)"
+msgstr "PIN नहीं मिला (शायद हटाया जा चुका है)"
+
+msgid "yeni öğretmen için PIN gerekli"
+msgstr "नए शिक्षक के लिए PIN चाहिए"
+
+msgid "filoda en çok {} giriş PIN'i olabilir"
+msgstr "फ़्लीट में अधिकतम {} लॉगिन PIN हो सकते हैं"
+
+msgid "{} hesabında \"{}\" adlı bir PIN zaten var"
+msgstr "खाते {} में \"{}\" नाम का PIN पहले से है"
+
+msgid "bu PIN bu hesapta başka bir öğretmende kullanılıyor; başka bir PIN seçin"
+msgstr "यह PIN इस खाते में दूसरा शिक्षक उपयोग कर रहा है; दूसरा PIN चुनें"
+
+msgid "bu PIN yeni hesapta başka bir öğretmende kullanılıyor"
+msgstr "यह PIN नए खाते में दूसरा शिक्षक उपयोग कर रहा है"
+
+msgid "Uzak Yönetim CA"
+msgstr "दूरस्थ प्रबंधन CA"
+
+msgid "ca.key: {} — önce `kurulum`"
+msgstr "ca.key: {} — पहले `kurulum` चलाएँ"
+
+msgid "geçersiz ad: {}"
+msgstr "अमान्य नाम: {}"
+
+msgid "düşük"
+msgstr "निम्न"
+
+msgid "yüksek"
+msgstr "उच्च"
+
+msgid "kapandı"
+msgstr "बंद हुआ"
+
+msgid "makine şu an çevrimdışı"
+msgstr "मशीन अभी ऑफ़लाइन है"
+
+msgid "bağlantı koptu"
+msgstr "कनेक्शन टूट गया"
+
+msgid "makine zamanında yanıt vermedi"
+msgstr "मशीन ने समय पर उत्तर नहीं दिया"
+
+msgid "ilk çerçeve gelmedi"
+msgstr "पहला फ़्रेम नहीं आया"
+
+msgid "bağlantı kapandı"
+msgstr "कनेक्शन बंद हुआ"
+
+msgid "tanınmayan ya da iptal edilmiş sertifika"
+msgstr "अज्ञात या रद्द प्रमाणपत्र"
+
+msgid "katılım kodu geçersiz, kullanılmış ya da süresi dolmuş"
+msgstr "जुड़ाव कोड अमान्य, उपयोग हो चुका या समाप्त है"
+
+msgid "makine bu arada filodan çıkarıldı"
+msgstr "मशीन इस बीच फ़्लीट से हटा दी गई"
+
+msgid "bağlantı sunucu tarafından kesildi"
+msgstr "कनेक्शन सर्वर ने काट दिया"
+
+msgid "ajan sessiz kaldı"
+msgstr "एजेंट मौन रहा"
+
+msgid "makine filoda değil"
+msgstr "मशीन फ़्लीट में नहीं है"
+
+msgid "JPEG değil"
+msgstr "JPEG नहीं है"
+
+msgid "en az bir --adres gerekli (ajanların sunucuya ulaşacağı ad ya da IP)"
+msgstr "कम से कम एक --adres चाहिए (वह नाम या IP जिससे एजेंट सर्वर तक पहुँचेंगे)"
+
+msgid "yönetici adı gerekli"
+msgstr "व्यवस्थापक नाम चाहिए"
+
+msgid "yönetici adı küçük harf/rakam/-/_ olmalı"
+msgstr "व्यवस्थापक नाम में छोटे अक्षर/अंक/-/_ हों"
+
+msgid "etkileşimli terminal gerekli"
+msgstr "इंटरैक्टिव टर्मिनल चाहिए"
+
+msgid "parolalar eşleşmiyor"
+msgstr "पासवर्ड मेल नहीं खाते"
+
+msgid "3 hatalı deneme; yönetici eklenmedi"
+msgstr "3 ग़लत प्रयास; व्यवस्थापक नहीं जोड़ा गया"
+
+msgid "ayar.json: {} — önce `kurulum`"
+msgstr "ayar.json: {} — पहले `kurulum` चलाएँ"
+
+msgid "oturum açılmamış"
+msgstr "लॉगिन नहीं किया गया"
+
+msgid "CSRF doğrulaması başarısız"
+msgstr "CSRF सत्यापन विफल"
+
+msgid "Sunucu meşgul, birkaç saniye sonra tekrar deneyin."
+msgstr "सर्वर व्यस्त है, कुछ सेकंड बाद फिर कोशिश करें।"
+
+msgid "Kullanıcı adı, parola ya da Bacak Onay kodu hatalı."
+msgstr "उपयोगकर्ता नाम, पासवर्ड या Bacak Onay कोड ग़लत है।"
+
+msgid "yeni parola en az 12 karakter olmalı"
+msgstr "नया पासवर्ड कम से कम 12 अक्षर का होना चाहिए"
+
+msgid "Kullanıcı adı ya da Bacak Onay kodu hatalı."
+msgstr "उपयोगकर्ता नाम या Bacak Onay कोड ग़लत है।"
+
+msgid "aralık 0 (kapalı) ya da 10–3600 sn olmalı"
+msgstr "अंतराल 0 (बंद) या 10–3600 से॰ होना चाहिए"
+
+msgid "geçici bir dizinden (/tmp, /dev/shm, /var/tmp) çalışıyor; kötü amaçlı yazılımın tipik yeri"
+msgstr "अस्थायी फ़ोल्डर (/tmp, /dev/shm, /var/tmp) से चल रहा है; दुर्भावनापूर्ण सॉफ़्टवेयर की आम जगह"
+
+msgid "çalışan dosya diskten silinmiş; iz gizleme belirtisi"
+msgstr "चल रही फ़ाइल डिस्क से मिटाई जा चुकी है; निशान छिपाने का संकेत"
+
+msgid "İndirilenler dizininden geliyor"
+msgstr "डाउनलोड फ़ोल्डर से आया है"
+
+msgid "root yetkisiyle çalışıyor"
+msgstr "root अधिकार से चल रहा है"
+
+msgid "tüm ağ arayüzlerinde (0.0.0.0/::) dinliyor; ağdaki herkes ulaşabilir"
+msgstr "सभी नेटवर्क इंटरफ़ेस (0.0.0.0/::) पर सुन रहा है; नेटवर्क पर कोई भी पहुँच सकता है"
+
+msgid "genel internetteki bir adrese gidiyor"
+msgstr "सार्वजनिक इंटरनेट के पते पर जा रहा है"
+
+msgid "olağan dışı bir uzak porta bağlanıyor"
+msgstr "असामान्य दूरस्थ पोर्ट से जुड़ रहा है"
+
+msgid "bu süreç daha önce dış bağlantı kurmamıştı"
+msgstr "इस प्रक्रिया ने पहले बाहरी कनेक्शन नहीं बनाया था"
+
+msgid "bir kabuğun girdi/çıktısı doğrudan ağ soketine bağlı; ters kabuk belirtisi"
+msgstr "किसी शेल का इनपुट/आउटपुट सीधे नेटवर्क सॉकेट से जुड़ा है; रिवर्स शेल का संकेत"
+
+msgid "sürecin girdisi ve çıktısı doğrudan ağ soketine bağlı; uzaktan komut kanalı olabilir"
+msgstr "प्रक्रिया का इनपुट और आउटपुट सीधे नेटवर्क सॉकेट से जुड़े हैं; दूरस्थ कमांड चैनल हो सकता है"
+
+msgid "kabuk ya da betik yorumlayıcısı"
+msgstr "शेल या स्क्रिप्ट इंटरप्रेटर"
+
+msgid "internetten indirilen kod doğrudan kabuğa veriliyor (curl|sh)"
+msgstr "इंटरनेट से उतारा कोड सीधे शेल को दिया जा रहा है (curl|sh)"
+
+msgid "gizlenmiş (base64/hex) yük çözülüp çalıştırılıyor"
+msgstr "छिपा (base64/hex) पेलोड खोलकर चलाया जा रहा है"
+
+msgid "/dev/tcp ile ağ bağlantısı; ters kabuk kalıbı"
+msgstr "/dev/tcp से नेटवर्क कनेक्शन; रिवर्स शेल का ढाँचा"
+
+msgid "bilinen ters kabuk kalıbı (nc -e, socat exec, dup2+pty)"
+msgstr "ज्ञात रिवर्स शेल ढाँचा (nc -e, socat exec, dup2+pty)"
+
+msgid "içerik gizlenmiş/karartılmış"
+msgstr "सामग्री छिपाई/धुँधली की गई है"
+
+msgid "yetki yükseltme denemesi (setuid, sudoers, shadow)"
+msgstr "अधिकार बढ़ाने का प्रयास (setuid, sudoers, shadow)"
+
+msgid "kalıcılık kurmaya çalışıyor (cron, systemd, autostart, ssh anahtarı)"
+msgstr "स्थायी होने की कोशिश (cron, systemd, autostart, ssh कुंजी)"
+
+msgid "/etc/ld.so.preload'a dokunuyor; tüm süreçlere kod enjekte edilebilir"
+msgstr "/etc/ld.so.preload को छू रहा है; सभी प्रक्रियाओं में कोड डाला जा सकता है"
+
+msgid "LD_PRELOAD ile kitaplık enjeksiyonu"
+msgstr "LD_PRELOAD से लाइब्रेरी डालना"
+
+msgid "günlük/geçmiş silerek iz gizliyor"
+msgstr "लॉग/इतिहास मिटाकर निशान छिपा रहा है"
+
+msgid "güvenlik denetimlerini kapatmaya çalışıyor"
+msgstr "सुरक्षा नियंत्रण बंद करने की कोशिश कर रहा है"
+
+msgid "çekirdek modülü yüklüyor"
+msgstr "कर्नेल मॉड्यूल लोड कर रहा है"
+
+msgid "kripto para madencisi izleri"
+msgstr "क्रिप्टो माइनर के निशान"
+
+msgid "kurulum paketi/çalıştırılabilir paket"
+msgstr "इंस्टॉल पैकेज/चलने योग्य पैकेज"
+
+msgid "çalıştırma izni verilmiş"
+msgstr "चलाने की अनुमति दी गई"
+
+msgid "derlenmiş Linux ikilisi"
+msgstr "कंपाइल की गई Linux बाइनरी"
+
+msgid "uzantısı belge/resim gibi görünüyor ama içi çalıştırılabilir"
+msgstr "एक्सटेंशन दस्तावेज़/चित्र जैसा है पर भीतर चलने योग्य है"
+
+msgid "web tarayıcısı bir kabuk/indirici başlattı"
+msgstr "वेब ब्राउज़र ने शेल/डाउनलोडर चलाया"
+
+msgid "başka bir süreç tarayıcı profiline (parolalar, çerezler) erişiyor"
+msgstr "दूसरी प्रक्रिया ब्राउज़र प्रोफ़ाइल (पासवर्ड, कुकी) तक पहुँच रही है"
+
+msgid "tarayıcı eklenti dizini değişti"
+msgstr "ब्राउज़र का एक्सटेंशन फ़ोल्डर बदला"
+
+msgid "klavye/fare (HID) sınıfı; tuş vuruşu enjekte edebilir (BadUSB)"
+msgstr "कीबोर्ड/माउस (HID) वर्ग; कुंजी दबाव डाल सकता है (BadUSB)"
+
+msgid "aynı cihaz hem klavye hem depolama gibi davranıyor"
+msgstr "एक ही डिवाइस कीबोर्ड और स्टोरेज दोनों बन रहा है"
+
+msgid "yığın depolama cihazı"
+msgstr "मास स्टोरेज डिवाइस"
+
+msgid "yeni ağ adaptörü; trafik başka yoldan çıkabilir"
+msgstr "नया नेटवर्क एडॉप्टर; ट्रैफ़िक दूसरे रास्ते से निकल सकता है"
+
+msgid "Thunderbolt/PCI cihazı; doğrudan bellek erişimi (DMA) yapabilir"
+msgstr "Thunderbolt/PCI डिवाइस; सीधे मेमोरी तक पहुँच (DMA) सकता है"
+
+msgid "onaylı cihazlar listesinde değil"
+msgstr "स्वीकृत डिवाइसों की सूची में नहीं"
+
+msgid "politika gereği yetkisiz bırakıldı"
+msgstr "नीति के अनुसार अनधिकृत रखा गया"
+
+msgid "Kargu'nun kendisini hedefliyor"
+msgstr "Kargu को ही निशाना बना रहा है"
+
+msgid "bilinen bir hata ayıklayıcı"
+msgstr "ज्ञात डिबगर"
+
+msgid "yalnız kendi alt sürecini izliyor"
+msgstr "केवल अपनी उप-प्रक्रिया देख रहा है"
+
+msgid "başka bir kullanıcının sürecine dokunuyor"
+msgstr "दूसरे उपयोगकर्ता की प्रक्रिया को छू रहा है"
+
+msgid "sistem çözümleyicisini atlayarak DNS sorgusu"
+msgstr "सिस्टम रिज़ॉल्वर को छोड़कर DNS पूछताछ"
+
+msgid "giden trafik birden arttı"
+msgstr "बाहर जाता ट्रैफ़िक अचानक बढ़ा"
+
+msgid "güvenli bir ayar zayıflatıldı"
+msgstr "एक सुरक्षित सेटिंग कमज़ोर की गई"
+
+msgid "Kargu dosyaları değiştirildi"
+msgstr "Kargu की फ़ाइलें बदली गईं"
+
+msgid "izin listesinde"
+msgstr "अनुमति सूची में"
+
+msgid "gösterdiği yol gerçekte çalışan dosya değil; süreç kendi bağlama ad alanında başka bir dosyayı o yola bağlamış (kimlik gizleme)"
+msgstr "दिखाया गया पथ असल में चल रही फ़ाइल नहीं है; प्रक्रिया ने अपने माउंट नेमस्पेस में दूसरी फ़ाइल उस पथ पर जोड़ी है (पहचान छिपाना)"
+
+msgid "diske yazılmadan bellekten (memfd) çalıştırılıyor; dosyasız kötü amaçlı yazılım tekniği"
+msgstr "डिस्क पर लिखे बिना मेमोरी (memfd) से चल रहा है; फ़ाइल-रहित मैलवेयर की तकनीक"
+
+msgid "çekirdek olay kuyruğu taştı; bu sırada oluşan dosya/süreç olayları kaçırılmış olabilir"
+msgstr "कर्नेल घटना कतार भर गई; इस बीच की फ़ाइल/प्रक्रिया घटनाएँ छूट गई हो सकती हैं"
+
+msgid "bilinmeyen süreç"
+msgstr "अज्ञात प्रक्रिया"
+
+msgid "{}{} yeni bir port dinlemeye açtı: {}"
+msgstr "{}{} ने नए पोर्ट पर सुनना शुरू किया: {}"
+
+msgid "{}{} dışarıya bağlandı: {}"
+msgstr "{}{} बाहर जुड़ा: {}"
+
+msgid "Olası ters kabuk: {}{} → {}"
+msgstr "संभावित रिवर्स शेल: {}{} → {}"
+
+msgid "Giden trafik ani yükseldi: {} ({})"
+msgstr "बाहर जाता ट्रैफ़िक अचानक चढ़ा: {} ({})"
+
+msgid "tüm arayüzler"
+msgstr "सभी इंटरफ़ेस"
+
+msgid "{}{} sistem dışı bir DNS sunucusuna soruyor: {}"
+msgstr "{}{} सिस्टम से बाहर के DNS सर्वर से पूछ रहा है: {}"
+
+msgid "Yeni cihaz takıldı: {} ({})"
+msgstr "नया डिवाइस लगा: {} ({})"
+
+msgid "adsız cihaz"
+msgstr "बेनाम डिवाइस"
+
+msgid "Cihaz çıkarıldı: {}"
+msgstr "डिवाइस निकाला गया: {}"
+
+msgid "Şüpheli çalıştırma: {}{}"
+msgstr "संदिग्ध निष्पादन: {}{}"
+
+msgid "Çekirdek modülü yüklendi/yükleniyor: {}"
+msgstr "कर्नेल मॉड्यूल लोड हुआ/हो रहा है: {}"
+
+msgid "{} başka bir sürece bağlandı (ptrace): {}"
+msgstr "{} दूसरी प्रक्रिया से जुड़ा (ptrace): {}"
+
+msgid "bir süreç"
+msgstr "कोई प्रक्रिया"
+
+msgid "Kitaplık enjeksiyonu (LD_PRELOAD): {}{}"
+msgstr "लाइब्रेरी डालना (LD_PRELOAD): {}{}"
+
+msgid "Riskli dosya oluştu: {}"
+msgstr "जोखिम भरी फ़ाइल बनी: {}"
+
+msgid "Tarayıcı riski: {}"
+msgstr "ब्राउज़र जोखिम: {}"
+
+msgid "Çalıştırma engellendi: {}"
+msgstr "निष्पादन रोका गया: {}"
+
+msgid "Sistem sertliği zayıf: {}"
+msgstr "सिस्टम सुदृढ़ता कमज़ोर: {}"
+
+msgid "Süreci sonlandır (port kapanır)"
+msgstr "प्रक्रिया समाप्त करें (पोर्ट बंद होगा)"
+
+msgid "Süreci sonlandır (bağlantı kopar)"
+msgstr "प्रक्रिया समाप्त करें (कनेक्शन टूटेगा)"
+
+msgid "Tanıdık ve beklenen ise izin listesine ekle"
+msgstr "परिचित और अपेक्षित हो तो अनुमति सूची में जोड़ें"
+
+msgid "Süreci hemen sonlandır"
+msgstr "प्रक्रिया तुरंत समाप्त करें"
+
+msgid "Dosyayı karantinaya al"
+msgstr "फ़ाइल क्वारंटीन में डालें"
+
+msgid "Dosyayı karantinaya al (çalıştırılamaz hale gelir)"
+msgstr "फ़ाइल क्वारंटीन में डालें (नहीं चल सकेगी)"
+
+msgid "Güvendiğiniz bir dosyaysa izin ver"
+msgstr "भरोसे की फ़ाइल हो तो अनुमति दें"
+
+msgid "Cihazı tanıyorsanız etkinleştir"
+msgstr "डिवाइस पहचानते हों तो चालू करें"
+
+msgid "Cihazı devre dışı bırak"
+msgstr "डिवाइस बंद करें"
+
+msgid "Bu cihaza kalıcı olarak güven"
+msgstr "इस डिवाइस पर हमेशा भरोसा करें"
+
+msgid "Önerilen sertlik profilini uygula (kargu sertlestir)"
+msgstr "अनुशंसित सुदृढ़ता प्रोफ़ाइल लागू करें (kargu sertlestir)"
+
+msgid "`kargu portlar` ile en çok bağlantısı olan süreci bulun"
+msgstr "`kargu portlar` से सबसे अधिक कनेक्शन वाली प्रक्रिया खोजें"
+
+msgid "`modinfo` ile modülün kaynağını doğrulayın; tanımıyorsanız yeniden başlatın"
+msgstr "`modinfo` से मॉड्यूल का स्रोत जाँचें; न पहचानें तो पुनः आरंभ करें"
+
+msgid "Kargu dosyalarını paket sürümüyle karşılaştırın ({})"
+msgstr "Kargu की फ़ाइलें पैकेज संस्करण से मिलाएँ ({})"
+
+msgid "Süreç ağacını ve dosyanın kaynağını inceleyin"
+msgstr "प्रक्रिया वृक्ष और फ़ाइल का स्रोत जाँचें"
+
+msgid "Yeni dinlenen port saldırı yüzeyini büyütür; beklemediğiniz bir servisse arka kapı olabilir."
+msgstr "नया सुनता पोर्ट हमले की सतह बढ़ाता है; अनपेक्षित सेवा हो तो पिछला दरवाज़ा हो सकता है।"
+
+msgid "Daha önce görülmemiş bir dış bağlantı; veri sızdırma ya da komuta sunucusu olabilir."
+msgstr "पहले न देखा गया बाहरी कनेक्शन; डेटा चोरी या कमांड सर्वर हो सकता है।"
+
+msgid "Ani giden trafik büyük bir veri sızdırmasının belirtisi olabilir."
+msgstr "अचानक बाहर जाता ट्रैफ़िक बड़ी डेटा चोरी का संकेत हो सकता है।"
+
+msgid "Sistem çözümleyicisini atlayan DNS, DNS tüneli ya da filtre atlatma olabilir."
+msgstr "सिस्टम रिज़ॉल्वर को छोड़ने वाला DNS, DNS टनल या फ़िल्टर से बचाव हो सकता है।"
+
+msgid "Tanınmayan donanım kötü amaçlı (BadUSB, ağ adaptörü) olabilir."
+msgstr "अनजान हार्डवेयर दुर्भावनापूर्ण (BadUSB, नेटवर्क एडॉप्टर) हो सकता है।"
+
+msgid "Bilgi amaçlı."
+msgstr "केवल जानकारी के लिए।"
+
+msgid "Çekirdek modülleri tam yetkiyle çalışır; rootkit'ler bu yolla yüklenir."
+msgstr "कर्नेल मॉड्यूल पूरे अधिकार से चलते हैं; rootkit इसी तरह लोड होते हैं।"
+
+msgid "ptrace ile başka sürecin belleği okunup kod enjekte edilebilir."
+msgstr "ptrace से दूसरी प्रक्रिया की मेमोरी पढ़ी और उसमें कोड डाला जा सकता है।"
+
+msgid "LD_PRELOAD ile programlara gizlice kod yüklenebilir."
+msgstr "LD_PRELOAD से प्रोग्रामों में चुपके से कोड लोड हो सकता है।"
+
+msgid "Önerilen çekirdek güvenlik ayarlarından sapma istismarı kolaylaştırır."
+msgstr "अनुशंसित कर्नेल सुरक्षा सेटिंग से हटना शोषण आसान करता है।"
+
+msgid "Kargu'nun kendi durum bildirimi."
+msgstr "Kargu की अपनी स्थिति सूचना।"
+
+msgid "Bu davranış bilinen saldırı tekniklerine benziyor."
+msgstr "यह व्यवहार ज्ञात हमला तकनीकों जैसा है।"
+
+msgid "çekirdek adreslerini gizler (KASLR atlatmayı zorlaştırır)"
+msgstr "कर्नेल पते छिपाता है (KASLR से बचना कठिन करता है)"
+
+msgid "dmesg'i yalnız root okur"
+msgstr "dmesg केवल root पढ़ सकता है"
+
+msgid "ayrıcalıksız eBPF kapalı (çok sayıda çekirdek açığının giriş yolu)"
+msgstr "बिना अधिकार eBPF बंद (कई कर्नेल खामियों का प्रवेश द्वार)"
+
+msgid "BPF JIT sertleştirme (JIT spraying)"
+msgstr "BPF JIT सुदृढ़ीकरण (JIT spraying)"
+
+msgid "süreçler yalnız kendi çocuklarını ptrace edebilir"
+msgstr "प्रक्रियाएँ केवल अपनी उप-प्रक्रियाओं पर ptrace कर सकती हैं"
+
+msgid "perf olaylarını ayrıcalıksızlara kapatır"
+msgstr "perf घटनाएँ बिना अधिकार वालों के लिए बंद करता है"
+
+msgid "çalışırken başka çekirdek yüklenemez (yeniden başlatana dek geri alınamaz)"
+msgstr "चलते समय दूसरा कर्नेल लोड नहीं हो सकता (पुनः आरंभ तक वापस नहीं होता)"
+
+msgid "tty hat disiplini modüllerinin otomatik yüklenmesini kapatır"
+msgstr "tty लाइन डिसिप्लिन मॉड्यूल का स्वतः लोड होना बंद करता है"
+
+msgid "yapışkan dizinlerde sembolik bağ saldırılarına karşı"
+msgstr "स्टिकी फ़ोल्डरों में सिंबॉलिक लिंक हमलों के विरुद्ध"
+
+msgid "sabit bağ saldırılarına karşı"
+msgstr "हार्ड लिंक हमलों के विरुद्ध"
+
+msgid "/tmp FIFO saldırılarına karşı"
+msgstr "/tmp FIFO हमलों के विरुद्ध"
+
+msgid "/tmp dosya ele geçirme saldırılarına karşı"
+msgstr "/tmp फ़ाइल हथियाने के हमलों के विरुद्ध"
+
+msgid "setuid programlar bellek dökümü bırakmaz"
+msgstr "setuid प्रोग्राम मेमोरी डंप नहीं छोड़ते"
+
+msgid "SYN taşkınına karşı"
+msgstr "SYN बाढ़ के विरुद्ध"
+
+msgid "sahte kaynak adresli paketleri düşürür"
+msgstr "नकली स्रोत पते वाले पैकेट गिराता है"
+
+msgid "ICMP yönlendirmeleriyle trafik saptırmaya karşı"
+msgstr "ICMP रीडायरेक्ट से ट्रैफ़िक मोड़ने के विरुद्ध"
+
+msgid "ICMP yönlendirmeleri (yeni arayüzler)"
+msgstr "ICMP रीडायरेक्ट (नए इंटरफ़ेस)"
+
+msgid "IPv6 ICMP yönlendirmeleri"
+msgstr "IPv6 ICMP रीडायरेक्ट"
+
+msgid "yönlendirici değilse ICMP yönlendirmesi göndermez"
+msgstr "राउटर न हो तो ICMP रीडायरेक्ट नहीं भेजता"
+
+msgid "kaynak yönlendirmeli paketleri reddeder"
+msgstr "सोर्स-रूटेड पैकेट अस्वीकार करता है"
+
+msgid "smurf saldırılarına karşı"
+msgstr "smurf हमलों के विरुद्ध"
+
+msgid "olanaksız adresli paketleri günlüğe yazar"
+msgstr "असंभव पते वाले पैकेट लॉग करता है"
+
+msgid "{} sertlik ayarı önerilenin altında"
+msgstr "{} सुदृढ़ता सेटिंग अनुशंसित से नीचे"
+
+msgid "Çekirdek modülü yüklendi: {}"
+msgstr "कर्नेल मॉड्यूल लोड हुआ: {}"
+
+msgid "Kargu dosyası değişti: {}"
+msgstr "Kargu की फ़ाइल बदली: {}"
+
+msgid "Süreç izleme başlatılamadı: {}"
+msgstr "प्रक्रिया निगरानी शुरू नहीं हो सकी: {}"
+
+msgid "Süreç olayları taştı; çalışan süreçler yeniden taranıyor"
+msgstr "प्रक्रिया घटनाएँ भर गईं; चल रही प्रक्रियाएँ फिर जाँची जा रही हैं"
+
+msgid "dinamik bağlayıcıyla"
+msgstr "डायनेमिक लिंकर से"
+
+msgid "{} — {} çalıştırma durduruldu"
+msgstr "{} — {} का निष्पादन रोका गया"
+
+msgid "{} çalıştırıldı"
+msgstr "{} चलाया गया"
+
+msgid "{} (dönemsel taramada bulundu)"
+msgstr "{} (नियमित जाँच में मिला)"
+
+msgid "izleme sınırına ulaşıldı"
+msgstr "निगरानी सीमा पूरी हुई"
+
+msgid "çekirdek inotify sınırı (fs.inotify.max_user_watches) doldu"
+msgstr "कर्नेल की inotify सीमा (fs.inotify.max_user_watches) भर गई"
+
+msgid "Bazı dizinler izlenemiyor: {}"
+msgstr "कुछ फ़ोल्डरों की निगरानी नहीं हो सकती: {}"
+
+msgid "Dosya izleme başlatılamadı"
+msgstr "फ़ाइल निगरानी शुरू नहीं हो सकी"
+
+msgid "Dosya olayları taştı; izlenen dizinler yeniden taranıyor"
+msgstr "फ़ाइल घटनाएँ भर गईं; निगरानी वाले फ़ोल्डर फिर जाँचे जा रहे हैं"
+
+msgid "İzlenen dizin kayboldu: {} (yeniden oluşursa izlenir)"
+msgstr "निगरानी वाला फ़ोल्डर ग़ायब हुआ: {} (फिर बनने पर निगरानी होगी)"
+
+msgid "/etc/ld.so.preload değişti"
+msgstr "/etc/ld.so.preload बदला"
+
+msgid "tarayıcı"
+msgstr "ब्राउज़र"
+
+msgid "{} eklentisi {}: {}"
+msgstr "{} एक्सटेंशन {}: {}"
+
+msgid "{} oluştu"
+msgstr "{} बना"
+
+msgid "adsız USB cihazı"
+msgstr "बेनाम USB डिवाइस"
+
+msgid "ses"
+msgstr "ध्वनि"
+
+msgid "iletişim (CDC)"
+msgstr "संचार (CDC)"
+
+msgid "HID (klavye/fare)"
+msgstr "HID (कीबोर्ड/माउस)"
+
+msgid "görüntü"
+msgstr "चित्र"
+
+msgid "yazıcı"
+msgstr "प्रिंटर"
+
+msgid "yığın depolama"
+msgstr "मास स्टोरेज"
+
+msgid "akıllı kart"
+msgstr "स्मार्ट कार्ड"
+
+msgid "kablosuz denetleyici"
+msgstr "वायरलेस कंट्रोलर"
+
+msgid "çok amaçlı"
+msgstr "बहुउद्देशीय"
+
+msgid "uygulamaya özel"
+msgstr "ऐप-विशिष्ट"
+
+msgid "üreticiye özel"
+msgstr "निर्माता-विशिष्ट"
+
+msgid "diğer"
+msgstr "अन्य"
+
+msgid "Cihaz izleme başlatılamadı: {}"
+msgstr "डिवाइस निगरानी शुरू नहीं हो सकी: {}"
+
+msgid "{} (Kargu başlamadan önce takılmış)"
+msgstr "{} (Kargu शुरू होने से पहले लगा हुआ)"
+
+msgid "USB cihazı"
+msgstr "USB डिवाइस"
+
+msgid "Yeni ağ arayüzü: {}"
+msgstr "नया नेटवर्क इंटरफ़ेस: {}"
+
+msgid "ağ arayüzü {}"
+msgstr "नेटवर्क इंटरफ़ेस {}"
+
+msgid "Yeni {} cihazı"
+msgstr "नया डिवाइस: {}"
+
+msgid "{} takıldı"
+msgstr "{} लगाया गया"
+
+msgid "ilk açılışta takılı: {}"
+msgstr "पहली शुरुआत पर लगा हुआ: {}"
+
+msgid "engelle politikasına geçerken takılı: {}"
+msgstr "रोकने की नीति पर जाते समय लगा हुआ: {}"
+
+msgid "{} {} portunu dinlemeye açtı"
+msgstr "{} ने पोर्ट {} पर सुनना शुरू किया"
+
+msgid "{} girdi/çıktısı {} adresine bağlı"
+msgstr "{} का इनपुट/आउटपुट {} से जुड़ा है"
+
+msgid "{} doğrudan {} DNS sunucusuna soruyor"
+msgstr "{} सीधे DNS सर्वर {} से पूछ रहा है"
+
+msgid "Giden trafik {} (ortalama {})"
+msgstr "बाहर जाता ट्रैफ़िक {} (औसत {})"
+
+msgid "Çalıştırma denetimi başlatılamadı (engelle politikası etkisiz): {}"
+msgstr "निष्पादन नियंत्रण शुरू नहीं हो सका (रोकने की नीति निष्प्रभावी): {}"
+
+msgid "Çalıştırma denetimi hiçbir dosya sistemine kurulamadı"
+msgstr "निष्पादन नियंत्रण किसी फ़ाइल सिस्टम पर नहीं लग सका"
+
+msgid "Çalıştırma denetimi {} dosya sisteminde etkin ({} süperblok, {} bağlama işareti)"
+msgstr "निष्पादन नियंत्रण {} फ़ाइल सिस्टम पर सक्रिय ({} सुपरब्लॉक, {} माउंट चिह्न)"
+
+msgid "Çalıştırma denetimi şu yerlerde yalnız Kargu'nun kendi bağlama ad alanında etkili olabilir: {}"
+msgstr "इन जगहों पर निष्पादन नियंत्रण शायद केवल Kargu के अपने माउंट नेमस्पेस में असर करे: {}"
+
+msgid "{} çalıştırılması engellendi"
+msgstr "{} का निष्पादन रोका गया"
+
+msgid "izin listesine eklendi: {}"
+msgstr "अनुमति सूची में जोड़ा गया: {}"
+
+msgid "sysctl uygulamak için: sudo kargu sertlestir"
+msgstr "sysctl लागू करने के लिए: sudo kargu sertlestir"
+
+msgid "'incele' elle yapılır"
+msgstr "'incele' हाथ से किया जाता है"
+
+msgid "başlangıç sayı olmalı"
+msgstr "शुरुआत संख्या होनी चाहिए"
+
+msgid "pid sayı olmalı"
+msgstr "pid संख्या होनी चाहिए"
+
+msgid "bu süreç sonlandırılamaz"
+msgstr "यह प्रक्रिया समाप्त नहीं की जा सकती"
+
+msgid "süreç yok"
+msgstr "प्रक्रिया नहीं है"
+
+msgid "süreç değişmiş: PID artık başka bir sürece ait; sonlandırılmadı"
+msgstr "प्रक्रिया बदल गई: PID अब दूसरी प्रक्रिया का है; समाप्त नहीं की गई"
+
+msgid "systemd sonlandırılamaz"
+msgstr "systemd समाप्त नहीं किया जा सकता"
+
+msgid "{} (PID {}) sonlandırıldı"
+msgstr "{} (PID {}) समाप्त किया गया"
+
+msgid "{} (PID {}) zorla sonlandırıldı (SIGKILL)"
+msgstr "{} (PID {}) ज़बरन समाप्त किया गया (SIGKILL)"
+
+msgid "geçersiz USB veri yolu kimliği"
+msgstr "अमान्य USB बस पहचान"
+
+msgid "bu portta USB cihazı yok"
+msgstr "इस पोर्ट पर USB डिवाइस नहीं है"
+
+msgid "{} portundaki cihaz değişmiş ({}, {}); olaydaki cihaz değil, işlem yapılmadı"
+msgstr "पोर्ट {} का डिवाइस बदल गया ({}, {}); घटना वाला डिवाइस नहीं है, कुछ नहीं किया गया"
+
+msgid "etkinleştirildi"
+msgstr "चालू किया गया"
+
+msgid "devre dışı bırakıldı"
+msgstr "बंद किया गया"
+
+msgid "yalnız /tmp, /var/tmp, /dev/shm, /run/user, /run/lock ve /home altındaki dosyalar karantinaya alınır (mutlak, '..' içermeyen yol)"
+msgstr "केवल /tmp, /var/tmp, /dev/shm, /run/user, /run/lock और /home की फ़ाइलें क्वारंटीन होती हैं (पूर्ण पथ, '..' के बिना)"
+
+msgid "dosyanın birden çok sabit bağı var; elle inceleyin"
+msgstr "फ़ाइल के एक से अधिक हार्ड लिंक हैं; हाथ से जाँचें"
+
+msgid "dosya işlem sırasında değişti; karantina iptal edildi"
+msgstr "काम के दौरान फ़ाइल बदल गई; क्वारंटीन रद्द"
+
+msgid "{} silinemedi: {}"
+msgstr "{} नहीं हटाया जा सका: {}"
+
+msgid "yetki yok: '{}' grubuna katılın"
+msgstr "अनुमति नहीं: '{}' समूह में शामिल हों"
+
+msgid "geçersiz JSON"
+msgstr "अमान्य JSON"
+
+msgid "#{} son {} olay arasında yok"
+msgstr "#{} पिछली {} घटनाओं में नहीं है"
+
+msgid "bu işlem için root ya da '{}' grubu gerekli"
+msgstr "इसके लिए root या '{}' समूह चाहिए"
+
+msgid "{} ayar uygulandı, /etc/sysctl.d/99-kargu.conf yazıldı"
+msgstr "{} सेटिंग लागू हुईं, /etc/sysctl.d/99-kargu.conf लिखी गई"
+
+msgid "YZ kapalı (yz_etkin = hayir)"
+msgstr "AI बंद है (yz_etkin = hayir)"
+
+msgid "#{} bulunamadı"
+msgstr "#{} नहीं मिला"
+
+msgid "#{} YZ'ye soruldu; yanıt olay akışında güncelleme olarak gelir"
+msgstr "#{} के बारे में AI से पूछा गया; उत्तर घटना धारा में अपडेट के रूप में आएगा"
+
+msgid "analiz hattı hazır değil"
+msgstr "विश्लेषण श्रृंखला तैयार नहीं"
+
+msgid "{} = {} kaydedildi; Kargu yeniden başlıyor"
+msgstr "{} = {} सहेजा गया; Kargu फिर शुरू हो रहा है"
+
+msgid "uzak_abone yalnız root (Uzak Yönetim ajanı) içindir"
+msgstr "uzak_abone केवल root (दूरस्थ प्रबंधन एजेंट) के लिए है"
+
+msgid "Kargu bağımsız çalışıyor (calisma_kipi = bagimsiz); olaylar makineden çıkmaz"
+msgstr "Kargu स्वतंत्र चल रहा है (calisma_kipi = bagimsiz); घटनाएँ मशीन से बाहर नहीं जातीं"
+
+msgid "merkeze olay akışı başladı"
+msgstr "केंद्र को घटना धारा शुरू हुई"
+
+msgid "olay akışı başladı"
+msgstr "घटना धारा शुरू हुई"
+
+msgid "eylem için root ya da '{}' grubu gerekli"
+msgstr "कार्रवाई के लिए root या '{}' समूह चाहिए"
+
+msgid "bilinmeyen eylem"
+msgstr "अज्ञात कार्रवाई"
+
+msgid "Kargu bağımsız çalışıyor; sunucu eylem isteyemez"
+msgstr "Kargu स्वतंत्र चल रहा है; सर्वर कार्रवाई नहीं माँग सकता"
+
+msgid "bu makinenin yerel ayarı (uzak_eylem = {}) sunucunun '{}' istemesine izin vermiyor"
+msgstr "इस मशीन की स्थानीय सेटिंग (uzak_eylem = {}) सर्वर को '{}' माँगने नहीं देती"
+
+msgid "'{}' grubundasınız ama soket erişimi reddedildi; soket izinlerini denetleyin."
+msgstr "आप '{}' समूह में हैं पर सॉकेट तक पहुँच अस्वीकृत हुई; सॉकेट अनुमतियाँ जाँचें।"
+
+msgid "'{}' grubuna eklendiniz ama bu oturum eklemeden önce açıldı. Oturumu kapatıp yeniden açın."
+msgstr "आपको '{}' समूह में जोड़ा गया पर यह सत्र उससे पहले खुला था। लॉगआउट करके फिर लॉगिन करें।"
+
+msgid "'{}' grubunda değilsiniz: sudo gpasswd -a {} {}, ardından oturumu kapatıp açın."
+msgstr "आप '{}' समूह में नहीं हैं: sudo gpasswd -a {} {}, फिर लॉगआउट करके दोबारा लॉगिन करें।"
+
+msgid "erişim reddedildi — {}"
+msgstr "पहुँच अस्वीकृत — {}"
+
+msgid "{}: {} — kargud çalışmıyor olabilir (sudo systemctl status kargud)"
+msgstr "{}: {} — शायद kargud नहीं चल रहा (sudo systemctl status kargud)"
+
+msgid "yanıt: {}"
+msgstr "उत्तर: {}"
+
+msgid "izin listesinde yok: {} {}"
+msgstr "अनुमति सूची में नहीं: {} {}"
+
+msgid "izin listesinden çıkarıldı: {} {}"
+msgstr "अनुमति सूची से हटाया गया: {} {}"
+
+msgid "geçersiz ad"
+msgstr "अमान्य नाम"
+
+msgid "kaynak yolu kaydı yok"
+msgstr "मूल पथ का रिकॉर्ड नहीं"
+
+msgid "kaynak yolu izinli alanda değil"
+msgstr "मूल पथ अनुमत क्षेत्र में नहीं है"
+
+msgid "{} zaten var; önce onu taşıyın"
+msgstr "{} पहले से है; पहले उसे हटाकर रखें"
+
+msgid "geri yüklendi (çalıştırma izni kaldırıldı): {}"
+msgstr "लौटाया गया (चलाने की अनुमति हटाई गई): {}"
+
+msgid "kalıcı olarak silindi: {}"
+msgstr "स्थायी रूप से हटाया गया: {}"
+
+msgid "'{}' panelden değiştirilemez"
+msgstr "'{}' पैनल से नहीं बदला जा सकता"
+
+msgid "geçersiz değer"
+msgstr "अमान्य मान"
+
+msgid "KURULU"
+msgstr "स्थापित"
+
+msgid "SYN_GÖNDERİLDİ"
+msgstr "SYN_भेजा"
+
+msgid "DİNLİYOR"
+msgstr "सुन रहा है"
+
+msgid "AÇIK"
+msgstr "खुला"
+
+msgid "BAĞLI"
+msgstr "बँधा"
+
+msgid "DİĞER"
+msgstr "अन्य"
+
+msgid "devre açık (YZ geçici olarak atlanıyor)"
+msgstr "सर्किट खुला है (AI कुछ समय के लिए छोड़ा जा रहा है)"
+
+msgid "bağlanılamadı: {}"
+msgstr "नहीं जुड़ सका: {}"
+
+msgid "zaman aşımı"
+msgstr "समय समाप्त"
+
+msgid "geçersiz yanıt: {}"
+msgstr "अमान्य उत्तर: {}"
+
+msgid "adres çözülemedi"
+msgstr "पता नहीं मिल सका"
+
+msgid "{} adresindeki dinleyici beklenen YZ servisine ait değil (sahip uid {})"
+msgstr "{} पर चल रही सेवा अपेक्षित AI सेवा नहीं है (स्वामी uid {})"
+
+msgid "yanıt çok büyük"
+msgstr "उत्तर बहुत बड़ा है"
+
+msgid "HTTP başlığı eksik"
+msgstr "HTTP हेडर नहीं है"
+
+msgid "durum satırı"
+msgstr "स्थिति पंक्ति"
+
+msgid "içerik JSON değil: {}"
+msgstr "सामग्री JSON नहीं है: {}"
+
+msgid "{} (YZ notu, daha düşük risk gördü: {})"
+msgstr "{} (AI टिप्पणी, जोखिम कम माना: {})"
+
+msgid "bilgi"
+msgstr "जानकारी"
+
+msgid "orta"
+msgstr "मध्यम"
+
+msgid "kritik"
+msgstr "गंभीर"
+
+msgid "AĞIR TEKME"
+msgstr "ज़ोरदार किक"
+
+msgid "HIZLI YUMRUK"
+msgstr "तेज़ मुक्का"
+
+msgid "HAFİF VURUŞ"
+msgstr "हल्का वार"
+
+msgid "ENERJİ DALGASI"
+msgstr "ऊर्जा तरंग"
+
+msgid "1. OYUNCU"
+msgstr "खिलाड़ी 1"
+
+msgid "2. OYUNCU"
+msgstr "खिलाड़ी 2"
+
+msgid "Birinci oyuncu turu aldı"
+msgstr "पहले खिलाड़ी ने राउंड जीता"
+
+msgid "İkinci oyuncu turu aldı"
+msgstr "दूसरे खिलाड़ी ने राउंड जीता"
+
+msgid "Berabere!"
+msgstr "बराबरी!"
+
+msgid "BLOK!"
+msgstr "बचाव!"
+
+msgid "Blok!"
+msgstr "बचाव!"
+
+msgid "SERSEMLEDİ!"
+msgstr "चकराया!"
+
+msgid "ENERJİ DALGASI!"
+msgstr "ऊर्जा तरंग!"
+
+msgid "Enerji dalgası!"
+msgstr "ऊर्जा तरंग!"
+
+msgid "Dövüş!"
+msgstr "मुक़ाबला!"
+
+msgid "Birinci oyuncu kazandı!"
+msgstr "पहला खिलाड़ी जीता!"
+
+msgid "İkinci oyuncu kazandı!"
+msgstr "दूसरा खिलाड़ी जीता!"
+
+msgid "SÜRE DOLDU — SIRADAKİ SORU"
+msgstr "समय समाप्त — अगला प्रश्न"
+
+msgid "BLOKLANDI  -{}"
+msgstr "बचाव  -{}"
+
+msgid "SÜRE BİTTİ!"
+msgstr "समय पूरा हुआ!"
+
+msgid "Süre bitti!"
+msgstr "समय पूरा हुआ!"
+
+msgid "Çok çalışmalısın!"
+msgstr "आपको अभ्यास करना होगा!"
+
+msgid "TEBRİKLER!"
+msgstr "बधाई हो!"
+
+msgid "Daha çok çalışmalısın!"
+msgstr "आपको और अभ्यास करना होगा!"
+
+msgid "Çarpım Dövüşü"
+msgstr "पहाड़ा मुक़ाबला"
+
+msgid "Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri"
+msgstr "मुक्त सॉफ़्टवेयर: GNU GPL 3.0 या बाद का"
+
+msgid "KAPAT"
+msgstr "बंद करें"
+
+msgid "KOLAY"
+msgstr "आसान"
+
+msgid "ORTA"
+msgstr "मध्यम"
+
+msgid "USTA"
+msgstr "उस्ताद"
+
+msgid "1'den 5'e çarpımlar"
+msgstr "1 से 5 तक का गुणा"
+
+msgid "6, 7, 8 ve 9'un çarpımları"
+msgstr "6, 7, 8 और 9 का गुणा"
+
+msgid "Karışık: tüm tablo"
+msgstr "मिश्रित: पूरा पहाड़ा"
+
+msgid "Kalın yazı tipi bulunamadı (fonts-dejavu-core paketi kurulu olmalı)"
+msgstr "मोटा फ़ॉन्ट नहीं मिला (fonts-dejavu-core पैकेज चाहिए)"
+
+msgid "Birinci tur"
+msgstr "पहला राउंड"
+
+msgid "İkinci tur"
+msgstr "दूसरा राउंड"
+
+msgid "Üçüncü tur"
+msgstr "तीसरा राउंड"
+
+msgid "Dördüncü tur"
+msgstr "चौथा राउंड"
+
+msgid "Beşinci tur"
+msgstr "पाँचवाँ राउंड"
+
+msgid "Son tur"
+msgstr "आख़िरी राउंड"
+
+msgid "Aferin!"
+msgstr "शाबाश!"
+
+msgid "Bravo!"
+msgstr "वाह!"
+
+msgid "Harika!"
+msgstr "कमाल!"
+
+msgid "Süpersin!"
+msgstr "आप ज़बरदस्त हैं!"
+
+msgid "Çok güzel!"
+msgstr "बहुत बढ़िया!"
+
+msgid "Tebrikler!"
+msgstr "बधाई हो!"
+
+msgid "Şimşek gibi!"
+msgstr "बिजली जैसा!"
+
+msgid "Çok hızlısın!"
+msgstr "कितनी तेज़ी!"
+
+msgid "Müthiş refleks!"
+msgstr "ग़ज़ब की फुर्ती!"
+
+msgid "İşte böyle!"
+msgstr "ऐसे ही!"
+
+msgid "Gördün mü, yapabilirsin!"
+msgstr "देखा, आप कर सकते हैं!"
+
+msgid "Durdurulamıyorsun!"
+msgstr "आपको कोई नहीं रोक सकता!"
+
+msgid "Seri devam ediyor!"
+msgstr "सिलसिला जारी है!"
+
+msgid "Süper güç hazır!"
+msgstr "सुपर शक्ति तैयार!"
+
+msgid "SÜPER GÜÇ HAZIR!"
+msgstr "सुपर शक्ति तैयार!"
+
+msgid "İŞTE BÖYLE!"
+msgstr "ऐसे ही!"
+
+msgid "YAPABİLİRSİN!"
+msgstr "आप कर सकते हैं!"
+
+msgid "DURDURULAMAZ!"
+msgstr "कोई नहीं रोक सकता!"
+
+msgid "SERİ DEVAM!"
+msgstr "सिलसिला जारी!"
+
+msgid "ŞİMŞEK GİBİ!"
+msgstr "बिजली जैसा!"
+
+msgid "ÇOK HIZLISIN!"
+msgstr "कितनी तेज़ी!"
+
+msgid "MÜTHİŞ REFLEKS!"
+msgstr "ग़ज़ब की फुर्ती!"
+
+msgid "AFERİN!"
+msgstr "शाबाश!"
+
+msgid "BRAVO!"
+msgstr "वाह!"
+
+msgid "HARİKA!"
+msgstr "कमाल!"
+
+msgid "SÜPERSİN!"
+msgstr "आप ज़बरदस्त हैं!"
+
+msgid "ÇOK GÜZEL!"
+msgstr "बहुत बढ़िया!"
+
+msgid "SES: AÇIK"
+msgstr "आवाज़: चालू"
+
+msgid "SES: KAPALI"
+msgstr "आवाज़: बंद"
+
+msgid "DÖVÜŞ!"
+msgstr "मुक़ाबला!"
+
+msgid "ÇARPIM DÖVÜŞÜ"
+msgstr "पहाड़ा मुक़ाबला"
+
+msgid "Çarpım tablosu ile iki kişilik dövüş — dokun ve başla!"
+msgstr "पहाड़ों से दो खिलाड़ियों का मुक़ाबला — छुएँ और शुरू करें!"
+
+msgid "ÇIKIŞ"
+msgstr "बाहर"
+
+msgid "Sol yarı 1. oyuncunun, sağ yarı 2. oyuncunun.  Doğru cevaba ilk dokunan saldırır!"
+msgstr "बायाँ आधा खिलाड़ी 1 का, दायाँ आधा खिलाड़ी 2 का।  जो पहले सही उत्तर छुए, वही हमला करे!"
+
+msgid "1,5 sn altı: AĞIR TEKME  •  1,5–3 sn: HIZLI YUMRUK  •  Rakip 0,5 sn içinde bilirse: BLOK!"
+msgstr "1.5 से॰ से कम: ज़ोरदार किक  •  1.5–3 से॰: तेज़ मुक्का  •  विरोधी 0.5 से॰ में बता दे: बचाव!"
+
+msgid "Yanlış cevap: 1,5 sn sersemleme   •   Üst üste 3 doğru: ÖZEL SALDIRI   •   2 turu alan kazanır"
+msgstr "ग़लत उत्तर: 1.5 से॰ चक्कर   •   लगातार 3 सही: विशेष हमला   •   2 राउंड जीतने वाला विजेता"
+
+msgid "SÜPER"
+msgstr "सुपर"
+
+msgid "TUR {}"
+msgstr "राउंड {}"
+
+msgid "TEKRAR"
+msgstr "फिर से"
+
+msgid "EMİN MİSİN?"
+msgstr "पक्का?"
+
+msgid "MENÜ"
+msgstr "मेनू"
+
+msgid "ÇABUK! BLOK İÇİN CEVAPLA"
+msgstr "जल्दी! बचाव के लिए उत्तर दें"
+
+msgid "SERSEMLEDİN!"
+msgstr "आप चकरा गए!"
+
+msgid "DOĞRU!"
+msgstr "सही!"
+
+msgid "ÖZEL"
+msgstr "विशेष"
+
+msgid "SALDIRI"
+msgstr "हमला"
+
+msgid "SON TUR"
+msgstr "आख़िरी राउंड"
+
+msgid "TUR BİTTİ!"
+msgstr "राउंड समाप्त!"
+
+msgid "{} TURU ALDI"
+msgstr "{} ने राउंड जीता"
+
+msgid "BERABERE!"
+msgstr "बराबरी!"
+
+msgid "{} KAZANDI!"
+msgstr "{} की जीत!"
+
+msgid "Mod: {} ({})"
+msgstr "मोड: {} ({})"
+
+msgid "Doğru: {}"
+msgstr "सही: {}"
+
+msgid "Yanlış: {}"
+msgstr "ग़लत: {}"
+
+msgid "Başarı: %{}"
+msgstr "सफलता: {}%"
+
+msgid "En uzun seri: {}"
+msgstr "सबसे लंबा सिलसिला: {}"
+
+msgid "En hızlı: {} sn"
+msgstr "सबसे तेज़: {} से॰"
+
+msgid "En hızlı: —"
+msgstr "सबसे तेज़: —"
+
+msgid "Hiç cevap vermedin!"
+msgstr "आपने कोई उत्तर नहीं दिया!"
+
+msgid "Hiç yanlış yok!"
+msgstr "एक भी ग़लती नहीं!"
+
+msgid "Tekrar çalış:"
+msgstr "फिर अभ्यास करें:"
+
+msgid "TEKRAR OYNA"
+msgstr "फिर खेलें"
+
+msgid "ANA MENÜ"
+msgstr "मुख्य मेनू"
+
+msgid "Çarpım Tablosu Oyunu"
+msgstr "पहाड़ों का खेल"
+
+msgid "İki kişilik, dokunmatik tahta için çarpım tablosu dövüş oyunu"
+msgstr "टच बोर्ड के लिए दो खिलाड़ियों का पहाड़ा मुक़ाबला"
+
+msgid "Hazır!"
+msgstr "तैयार!"
+
+msgid "Birinci oyuncu vurdu!"
+msgstr "पहले खिलाड़ी का निशाना लगा!"
+
+msgid "İkinci oyuncu vurdu!"
+msgstr "दूसरे खिलाड़ी का निशाना लगा!"
+
+msgid "Gelme açısı, yansıma açısına eşit!"
+msgstr "आपतन कोण परावर्तन कोण के बराबर है!"
+
+msgid "Maç sayısı!"
+msgstr "मैच पॉइंट!"
+
+msgid "Başla!"
+msgstr "शुरू!"
+
+msgid "Son on saniye!"
+msgstr "आख़िरी दस सेकंड!"
+
+msgid "Lazer Düellosu"
+msgstr "लेज़र मुक़ाबला"
+
+msgid "Temel açılar"
+msgstr "मूल कोण"
+
+msgid "Dar ve geniş açılar"
+msgstr "न्यून और अधिक कोण"
+
+msgid "Serbest açı ve normal"
+msgstr "मुक्त कोण और अभिलंब"
+
+msgid "Aynalar 15°'lik adımlarla"
+msgstr "दर्पण 15° के क़दमों में"
+
+msgid "döner; tek yansıma"
+msgstr "घूमते हैं; एक परावर्तन"
+
+msgid "5°'lik adımlar; engellerin"
+msgstr "5° के क़दम; बाधाओं के"
+
+msgid "ardından 2 yansıma"
+msgstr "पीछे 2 परावर्तन से"
+
+msgid "1° hassasiyet, hareketli"
+msgstr "1° सटीकता, चलती"
+
+msgid "engeller, yüzey normali"
+msgstr "बाधाएँ, अभिलंब"
+
+msgid "Lazer Yansıtma Düellosu"
+msgstr "लेज़र परावर्तन मुक़ाबला"
+
+msgid "Tam isabet!"
+msgstr "सटीक निशाना!"
+
+msgid "Harika açı!"
+msgstr "शानदार कोण!"
+
+msgid "Mükemmel yansıma!"
+msgstr "उत्तम परावर्तन!"
+
+msgid "Süper vuruş!"
+msgstr "सुपर वार!"
+
+msgid "Işık ustası!"
+msgstr "प्रकाश के उस्ताद!"
+
+msgid "MÜKEMMEL YANSIMA!"
+msgstr "उत्तम परावर्तन!"
+
+msgid "IŞIK USTASI!"
+msgstr "प्रकाश के उस्ताद!"
+
+msgid "TAM İSABET!"
+msgstr "सटीक निशाना!"
+
+msgid "HARİKA AÇI!"
+msgstr "शानदार कोण!"
+
+msgid "SÜPER VURUŞ!"
+msgstr "सुपर वार!"
+
+msgid "HEDEF"
+msgstr "लक्ष्य"
+
+msgid "TUR {} · {} · Işını karşı kristalde yarım saniye tut"
+msgstr "राउंड {} · {} · किरण को सामने के क्रिस्टल पर आधा सेकंड टिकाएँ"
+
+msgid "AÇILAR: HEP AÇIK"
+msgstr "कोण: हमेशा"
+
+msgid "AÇILAR: AÇIK"
+msgstr "कोण: चालू"
+
+msgid "AÇILAR: KAPALI"
+msgstr "कोण: बंद"
+
+msgid "Önerilen: {} yansıma"
+msgstr "सुझाव: {} परावर्तन"
+
+msgid "Önerilen: mavi {}, turuncu {} yansıma"
+msgstr "सुझाव: नीला {}, नारंगी {} परावर्तन"
+
+msgid "{} VURDU!"
+msgstr "{} का निशाना लगा!"
+
+msgid "{} yansıma · {} sn"
+msgstr "{} परावर्तन · {} से॰"
+
+msgid "{}. ayna: gelme {}° = yansıma {}°"
+msgstr "दर्पण {}: आपतन {}° = परावर्तन {}°"
+
+msgid "Gelme açısı = Yansıma açısı"
+msgstr "आपतन कोण = परावर्तन कोण"
+
+msgid "LAZER YANSITMA DÜELLOSU"
+msgstr "लेज़र परावर्तन मुक़ाबला"
+
+msgid "Aynanı döndür, ışınını karşıdaki kristale yansıt!"
+msgstr "अपना दर्पण घुमाएँ और किरण को सामने के क्रिस्टल पर भेजें!"
+
+msgid "Sol yarı 1. oyuncu (mavi), sağ yarı 2. oyuncu (turuncu) · 5 isabet ya da 2 dakika"
+msgstr "बायाँ खिलाड़ी 1 (नीला), दायाँ खिलाड़ी 2 (नारंगी) · 5 निशाने या 2 मिनट"
+
+msgid "Aynayı halkasından tut ve parmağını çevirerek döndür. İki oyuncu aynı anda oynar."
+msgstr "दर्पण को छल्ले से पकड़कर उँगली से घुमाएँ। दोनों एक साथ खेलते हैं।"
+
+msgid "Açı yardımı düğmesi yüzey normalini ve gelme/yansıma açılarını gösterir."
+msgstr "कोण सहायता बटन अभिलंब और आपतन/परावर्तन कोण दिखाता है।"
+
+msgid "Mod: {} ({})  ·  Skor {} – {}"
+msgstr "मोड: {} ({})  ·  स्कोर {} – {}"
+
+msgid "İsabet: {}"
+msgstr "निशाने: {}"
+
+msgid "Toplam yansıma: {}"
+msgstr "कुल परावर्तन: {}"
+
+msgid "İsabet başına yansıma: {}"
+msgstr "प्रति निशाना परावर्तन: {}"
+
+msgid "En hızlı isabet: {} sn"
+msgstr "सबसे तेज़ निशाना: {} से॰"
+
+msgid "En hızlı isabet: —"
+msgstr "सबसे तेज़ निशाना: —"
+
+msgid "İki kişilik, dokunmatik tahta için ayna, yansıma ve açı oyunu"
+msgstr "टच बोर्ड के लिए दो खिलाड़ियों का दर्पण, परावर्तन और कोण का खेल"
+
+msgid "Üç"
+msgstr "तीन"
+
+msgid "KİRİŞ KISA KALDI!"
+msgstr "शहतीर छोटा पड़ा!"
+
+msgid "Kiriş kısa kaldı!"
+msgstr "शहतीर छोटा पड़ा!"
+
+msgid "KİRİŞ ÇOK UZUN!"
+msgstr "शहतीर बहुत लंबा!"
+
+msgid "Kiriş çok uzun!"
+msgstr "शहतीर बहुत लंबा!"
+
+msgid "İki"
+msgstr "दो"
+
+msgid "Bir"
+msgstr "एक"
+
+msgid "Son uçurum!"
+msgstr "आख़िरी खाई!"
+
+msgid "Pisagor Köprüsü"
+msgstr "पाइथागोरस का पुल"
+
+msgid "Özel üçgenler"
+msgstr "विशेष त्रिभुज"
+
+msgid "Büyük üçlüler, ters soru"
+msgstr "बड़े त्रिक, उलटा प्रश्न"
+
+msgid "Köklü ifadeler"
+msgstr "मूल वाले व्यंजक"
+
+msgid "hipotenüsü bul"
+msgstr "कर्ण ज्ञात करें"
+
+msgid "8-15-17, 7-24-25; bazen"
+msgstr "8-15-17, 7-24-25; कभी-कभी"
+
+msgid "eksik dik kenarı bul"
+msgstr "छूटी भुजा ज्ञात करें"
+
+msgid "√13 gibi kök sonuçlar"
+msgstr "√13 जैसे परिणाम"
+
+msgid "ve ters sorular"
+msgstr "और उलटे प्रश्न"
+
+msgid "Süre {}"
+msgstr "समय {}"
+
+msgid "KOMBO ×{}"
+msgstr "कॉम्बो ×{}"
+
+msgid "Uçurum {}/{}"
+msgstr "खाई {}/{}"
+
+msgid "KARE"
+msgstr "वर्गों के"
+
+msgid "ALANLARI"
+msgstr "क्षेत्रफल"
+
+msgid "KAPALI"
+msgstr "बंद"
+
+msgid "EMİN"
+msgstr "क्या आपको"
+
+msgid "MİSİN?"
+msgstr "पक्का यक़ीन है?"
+
+msgid "Hazır ol!"
+msgstr "तैयार हो जाएँ!"
+
+msgid "Mod: {} ({})  ·  {} uçurum"
+msgstr "मोड: {} ({})  ·  {} खाइयाँ"
+
+msgid "Süre: {}"
+msgstr "समय: {}"
+
+msgid "Geçilen: {}/{} uçurum"
+msgstr "पार की: {}/{} खाइयाँ"
+
+msgid "Doğru kiriş: {}"
+msgstr "सही शहतीर: {}"
+
+msgid "Yanlış kiriş: {}"
+msgstr "ग़लत शहतीर: {}"
+
+msgid "Hiç kiriş seçmedin!"
+msgstr "आपने कोई शहतीर नहीं चुना!"
+
+msgid "Tekrar çalış (verilenler → kiriş):"
+msgstr "फिर अभ्यास करें (दिया गया → शहतीर):"
+
+msgid "PARKUR: {} UÇURUM"
+msgstr "रास्ता: {} खाइयाँ"
+
+msgid "PİSAGOR KÖPRÜSÜ"
+msgstr "पाइथागोरस का पुल"
+
+msgid "Doğru kirişi seç, köprünü kur, karşıya ilk sen geç!"
+msgstr "सही शहतीर चुनें, पुल बनाएँ और सबसे पहले पार जाएँ!"
+
+msgid "Sol yarı 1. oyuncu (mavi), sağ yarı 2. oyuncu (turuncu). Kirişe dokun ya da uçuruma sürükle."
+msgstr "बायाँ खिलाड़ी 1 (नीला), दायाँ खिलाड़ी 2 (नारंगी)। शहतीर छुएँ या खाई तक खींचें।"
+
+msgid "Kısa ya da uzun kiriş 1,5 saniye kaybettirir; iki hızlı doğru üst üste TURBO açar."
+msgstr "छोटा या लंबा शहतीर 1.5 सेकंड खोता है; लगातार दो तेज़ सही उत्तर टर्बो चलाते हैं।"
+
+msgid "Pisagor yarışı"
+msgstr "पाइथागोरस दौड़"
+
+msgid "İki kişilik, dokunmatik tahta için dik üçgen ve Pisagor bağıntısı yarışı"
+msgstr "टच बोर्ड के लिए दो खिलाड़ियों की समकोण त्रिभुज और पाइथागोरस प्रमेय की दौड़"
+
+msgid "Hiç servis yapmadın!"
+msgstr "आपने कुछ नहीं परोसा!"
+
+msgid "Daha dikkatli olmalısın!"
+msgstr "आपको ज़्यादा ध्यान देना होगा!"
+
+msgid "Hiç yanlış yok, daha hızlı olmalısın!"
+msgstr "कोई ग़लती नहीं, पर और तेज़ होना होगा!"
+
+msgid "Daha hızlı ve daha dikkatli olmalısın!"
+msgstr "और तेज़ और ज़्यादा ध्यान से!"
+
+msgid "{}'lik dilim kilitli!"
+msgstr "{} टुकड़ों वाला बँटवारा बंद है!"
+
+msgid "Denk bir kesirle hazırla."
+msgstr "तुल्य भिन्न से बनाएँ।"
+
+msgid "{} → {} dilime sığmaz"
+msgstr "{} → {} टुकड़ों में नहीं आता"
+
+msgid "Tepsi boşaltıldı."
+msgstr "थाली ख़ाली की गई।"
+
+msgid "Tepsi boş!"
+msgstr "थाली ख़ाली है!"
+
+msgid "Önce dilimleri doldur."
+msgstr "पहले टुकड़े भरें।"
+
+msgid "USTA ŞEF!"
+msgstr "उस्ताद शेफ़!"
+
+msgid "Şimdi her servis ×1,5 puan"
+msgstr "अब हर परोस ×1.5 अंक"
+
+msgid "Usta şef!"
+msgstr "उस्ताद शेफ़!"
+
+msgid "{} istendi → {} yapıldı"
+msgstr "माँगा {} → बनाया {}"
+
+msgid "YANLIŞ KESİR!"
+msgstr "ग़लत भिन्न!"
+
+msgid "Yanlış kesir!"
+msgstr "ग़लत भिन्न!"
+
+msgid "Pizza Ustası"
+msgstr "पिज़्ज़ा उस्ताद"
+
+msgid "Pizza / İksir Ustası"
+msgstr "पिज़्ज़ा / जादुई घोल उस्ताद"
+
+msgid "Basit kesirler"
+msgstr "सरल भिन्न"
+
+msgid "Denk kesirler"
+msgstr "तुल्य भिन्न"
+
+msgid "Toplama ve bileşik"
+msgstr "जोड़ और मिश्र संख्याएँ"
+
+msgid "Paydalar 2, 3, 4"
+msgstr "हर 2, 3, 4"
+
+msgid "1/2 iste, 8 dilimle yap"
+msgstr "1/2 माँगा, 8 टुकड़ों से बनाएँ"
+
+msgid "Sipariş paydası kilitli"
+msgstr "ऑर्डर का हर बंद है"
+
+msgid "İki tepsi"
+msgstr "दो थालियाँ"
+
+msgid "PİZZA"
+msgstr "पिज़्ज़ा"
+
+msgid "İKSİR"
+msgstr "जादुई घोल"
+
+msgid "BAŞLA!"
+msgstr "शुरू!"
+
+msgid "USTA ŞEF ×1,5"
+msgstr "उस्ताद शेफ़ ×1.5"
+
+msgid "SERİ"
+msgstr "सिलसिला"
+
+msgid "SİPARİŞ {}"
+msgstr "ऑर्डर {}"
+
+msgid "TEZGAH"
+msgstr "काउंटर"
+
+msgid "{} tam"
+msgstr "{} पूरे"
+
+msgid "{} tam {}"
+msgstr "{} पूरे {}"
+
+msgid "2 tepsi"
+msgstr "2 थालियाँ"
+
+msgid "{}'lik dilim"
+msgstr "{} टुकड़े"
+
+msgid "BÖL"
+msgstr "काटें"
+
+msgid "TEMİZLE"
+msgstr "ख़ाली करें"
+
+msgid "SERVİS ET!"
+msgstr "परोसें!"
+
+msgid "Siparişleri oku, hazırlan!"
+msgstr "ऑर्डर पढ़ें, तैयार हो जाएँ!"
+
+msgid "Mod: {} ({})  ·  {}  ·  {} sn"
+msgstr "मोड: {} ({})  ·  {}  ·  {} से॰"
+
+msgid "{} puan"
+msgstr "{} अंक"
+
+msgid "Doğru servis: {}"
+msgstr "सही परोसा: {}"
+
+msgid "Yanlış servis: {}"
+msgstr "ग़लत परोसा: {}"
+
+msgid "En uzun seri: {}{}"
+msgstr "सबसे लंबा सिलसिला: {}{}"
+
+msgid "  (Usta Şef!)"
+msgstr "  (उस्ताद शेफ़!)"
+
+msgid "TEMA: {}"
+msgstr "थीम: {}"
+
+msgid "SÜRE: {} sn"
+msgstr "समय: {} से॰"
+
+msgid "PİZZA USTASI"
+msgstr "पिज़्ज़ा उस्ताद"
+
+msgid "İKSİR USTASI"
+msgstr "घोल उस्ताद"
+
+msgid "Kesir Mutfağı"
+msgstr "भिन्नों की रसोई"
+
+msgid "Müşterinin istediği kesri tepsinde hazırla, SERVİS ET!"
+msgstr "ग्राहक की माँगी भिन्न थाली में बनाएँ और परोसें!"
+
+msgid "1/2 = 2/4 = 4/8     denk kesirler de kabul!"
+msgstr "1/2 = 2/4 = 4/8     तुल्य भिन्न भी मान्य!"
+
+msgid "Sol yarı 1. oyuncu (mavi), sağ yarı 2. oyuncu (turuncu). Paydayı seç, dilimlere dokun ya da parmağını sürükle."
+msgstr "बायाँ खिलाड़ी 1 (नीला), दायाँ खिलाड़ी 2 (नारंगी)। हर चुनें, टुकड़े छुएँ या उँगली खींचें।"
+
+msgid "Doğru servis +100 puan; üst üste 3 doğru = USTA ŞEF, sonraki her doğru ×1,5. Yanlış servis 1,5 sn bekletir."
+msgstr "सही परोस +100 अंक; लगातार 3 सही = उस्ताद शेफ़, फिर हर सही ×1.5। ग़लत पर 1.5 से॰ रुकना।"
+
+msgid "Süre bitince en çok puanı olan kazanır."
+msgstr "समय पूरा होने पर सबसे ज़्यादा अंक वाला जीतता है।"
+
+msgid "İki kişilik, dokunmatik tahta için kesirler oyunu (pizza ya da iksir)"
+msgstr "टच बोर्ड के लिए दो खिलाड़ियों का भिन्न खेल (पिज़्ज़ा या घोल)"
+
+msgid "Yeni görev!"
+msgstr "नया काम!"
+
+msgid "Önce şekil çiz!"
+msgstr "पहले आकृति बनाएँ!"
+
+msgid "Yanlış şekil!"
+msgstr "ग़लत आकृति!"
+
+msgid "KRİTİK VURUŞ!"
+msgstr "ज़बरदस्त वार!"
+
+msgid "Kritik vuruş!"
+msgstr "ज़बरदस्त वार!"
+
+msgid "Kale yıkıldı!"
+msgstr "क़िला गिर गया!"
+
+msgid "Alan Savunması"
+msgstr "क्षेत्रफल रक्षा"
+
+msgid "GÖREV {}  ·  {}"
+msgstr "काम {}  ·  {}"
+
+msgid "KRİTİK +10"
+msgstr "ज़बरदस्त +10"
+
+msgid "Alan: {} br²"
+msgstr "क्षेत्रफल: {} इकाई²"
+
+msgid "Alan: {} br²   Çevre: {} br"
+msgstr "क्षेत्रफल: {} इकाई²   परिमाप: {} इकाई"
+
+msgid "   ({} parça!)"
+msgstr "   ({} टुकड़े!)"
+
+msgid "Canlı sayaç kapalı: alanı kendin hesapla"
+msgstr "गणक बंद: क्षेत्रफल स्वयं निकालें"
+
+msgid "KİLİTLİ {} sn"
+msgstr "बंद {} से॰"
+
+msgid "SÜRE DOLDU! Örnek çözüm:"
+msgstr "समय समाप्त! नमूना हल:"
+
+msgid "GÖREV {}"
+msgstr "काम {}"
+
+msgid "Görev kartını oku!"
+msgstr "काम का कार्ड पढ़ें!"
+
+msgid "ARAÇ (değiştir)"
+msgstr "औज़ार (बदलें)"
+
+msgid "ARAÇ"
+msgstr "औज़ार"
+
+msgid "İNŞA ET / ATEŞLE!"
+msgstr "बनाएँ / दागें!"
+
+msgid "KRİTİK −{}"
+msgstr "ज़बरदस्त −{}"
+
+msgid "Mod: {} ({})  ·  {} görev"
+msgstr "मोड: {} ({})  ·  {} काम"
+
+msgid "Kale canı: {} / 100"
+msgstr "क़िले की ताक़त: {} / 100"
+
+msgid "Doğru şekil: {}  (kritik {})"
+msgstr "सही आकृतियाँ: {}  (ज़बरदस्त {})"
+
+msgid "Yanlış şekil: {}"
+msgstr "ग़लत आकृतियाँ: {}"
+
+msgid "Hiç şekil göndermedin!"
+msgstr "आपने कोई आकृति नहीं भेजी!"
+
+msgid "CANLI SAYAÇ: AÇIK"
+msgstr "गणक: चालू"
+
+msgid "CANLI SAYAÇ: KAPALI"
+msgstr "गणक: बंद"
+
+msgid "ALAN SAVUNMASI"
+msgstr "क्षेत्रफल रक्षा"
+
+msgid "Kale İnşası"
+msgstr "क़िला निर्माण"
+
+msgid "Görevdeki şekli ızgarada çiz, İNŞA ET / ATEŞLE ile rakip kaleyi vur!"
+msgstr "काम की आकृति ग्रिड पर बनाएँ और बनाएँ / दागें से विरोधी के क़िले पर वार करें!"
+
+msgid "Alan = a × b      Çevre = 2 × (a + b)"
+msgstr "क्षेत्रफल = a × b      परिमाप = 2 × (a + b)"
+
+msgid "Sol yarı 1. oyuncu (mavi), sağ yarı 2. oyuncu (turuncu). Parmağını sürükle: dikdörtgen tara ya da kare boya."
+msgstr "बायाँ खिलाड़ी 1 (नीला), दायाँ खिलाड़ी 2 (नारंगी)। उँगली खींचें: आयत बनाएँ या ख़ाने भरें।"
+
+msgid "Doğru şekil 25 hasar; en kısa çevre/en büyük alan ya da 3 sn altı +10 KRİTİK. Yanlış şekil 1,5 sn kilitler."
+msgstr "सही आकृति 25 क्षति; सबसे कम परिमाप/सबसे बड़ा क्षेत्रफल या 3 से॰ से कम पर +10 ज़बरदस्त। ग़लत पर 1.5 से॰ रोक।"
+
+msgid "Temel alan"
+msgstr "मूल क्षेत्रफल"
+
+msgid "Alan ve çevre ilişkisi"
+msgstr "क्षेत्रफल और परिमाप"
+
+msgid "Birleşik şekil, dik üçgen"
+msgstr "संयुक्त आकृति, समकोण त्रिभुज"
+
+msgid "Alanı verilen kare"
+msgstr "दिए क्षेत्रफल के वर्ग"
+
+msgid "ve dikdörtgenler"
+msgstr "और आयत"
+
+msgid "Aynı alan, farklı çevre;"
+msgstr "वही क्षेत्रफल, अलग परिमाप;"
+
+msgid "en kısa çevre, en büyük alan"
+msgstr "सबसे कम परिमाप, सबसे बड़ा क्षेत्रफल"
+
+msgid "L, T gibi tek parça şekiller"
+msgstr "L, T जैसी जुड़ी आकृतियाँ"
+
+msgid "ve köşeden dik üçgen"
+msgstr "और समकोण त्रिभुज"
+
+msgid "DİKDÖRTGEN"
+msgstr "आयत"
+
+msgid "SERBEST"
+msgstr "मुक्त"
+
+msgid "DİK ÜÇGEN"
+msgstr "समकोण त्रिभुज"
+
+msgid "Alanı {}"
+msgstr "क्षेत्रफल {}:"
+
+msgid "olan bir dikdörtgen çiz"
+msgstr "एक आयत बनाएँ"
+
+msgid "olan bir kare çiz"
+msgstr "एक वर्ग बनाएँ"
+
+msgid "Alanı {}, çevresi {} br"
+msgstr "क्षेत्रफल {}, परिमाप {} इकाई:"
+
+msgid "olan dikdörtgen çiz"
+msgstr "आयत बनाएँ"
+
+msgid "Alanı {} olan,"
+msgstr "क्षेत्रफल {}:"
+
+msgid "çevresi EN KISA dikdörtgen"
+msgstr "सबसे कम परिमाप वाला आयत"
+
+msgid "Çevresi {} br olan,"
+msgstr "परिमाप {} इकाई:"
+
+msgid "alanı EN BÜYÜK dikdörtgen"
+msgstr "सबसे बड़े क्षेत्रफल वाला आयत"
+
+msgid "olan tek parça şekil"
+msgstr "एक टुकड़े की आकृति"
+
+msgid "Alanı {} olan"
+msgstr "क्षेत्रफल {}:"
+
+msgid "bir dik üçgen çiz"
+msgstr "एक समकोण त्रिभुज बनाएँ"
+
+msgid "örnek şekil"
+msgstr "नमूना आकृति"
+
+msgid "Alan {}, istenen {}"
+msgstr "क्षेत्रफल {}, चाहिए {}"
+
+msgid "Köşeden köşeye dik üçgen çizmelisin"
+msgstr "कोने से कोने तक समकोण त्रिभुज बनाएँ"
+
+msgid "Birim karelerle şekil çizmelisin"
+msgstr "इकाई वर्गों से आकृति बनाएँ"
+
+msgid "Şekil kopuk: {} parça"
+msgstr "आकृति टूटी है: {} टुकड़े"
+
+msgid "Bu şekil dikdörtgen değil"
+msgstr "यह आकृति आयत नहीं है"
+
+msgid "{} × {} kare değil, kenarlar eşit olmalı"
+msgstr "{} × {} वर्ग नहीं है, भुजाएँ बराबर हों"
+
+msgid "Çevre {} br, istenen {} br"
+msgstr "परिमाप {} इकाई, चाहिए {} इकाई"
+
+msgid "Çevre {} br; daha kısası var"
+msgstr "परिमाप {} इकाई; इससे कम भी है"
+
+msgid "Alan {}; daha büyüğü var"
+msgstr "क्षेत्रफल {}; इससे बड़ा भी है"
+
+msgid "Şeklin içinde boşluk var"
+msgstr "आकृति के भीतर ख़ाली जगह है"
+
+msgid "İki kişilik, dokunmatik tahta için alan, çevre ve kale savaşı oyunu"
+msgstr "टच बोर्ड के लिए दो खिलाड़ियों का क्षेत्रफल, परिमाप और क़िले का खेल"
+
+msgid "iki kefeden taş"
+msgstr "दोनों पलड़ों से पत्थर हटाएँ"
+
+msgid "iki kefeye taş"
+msgstr "दोनों पलड़ों में पत्थर डालें"
+
+msgid "iki kefeden x"
+msgstr "दोनों पलड़ों से x हटाएँ"
+
+msgid "iki kefeyi böl"
+msgstr "दोनों पलड़े बाँटें"
+
+msgid "Sol"
+msgstr "बायाँ"
+
+msgid "Sağ"
+msgstr "दायाँ"
+
+msgid "{} kefede taş yok, {} balon var: −{} yapılamaz!"
+msgstr "{} पलड़ा: पत्थर नहीं, {} ग़ुब्बारे हैं: −{} नहीं हो सकता!"
+
+msgid "{} kefede {} taş yok (yalnız {} taş var)!"
+msgstr "{} पलड़ा: {} पत्थर नहीं हैं (केवल {})!"
+
+msgid "{} kefede x kutusu yok!"
+msgstr "{} पलड़ा: x डिब्बा नहीं है!"
+
+msgid "x kutusu"
+msgstr "x डिब्बे"
+
+msgid "taş"
+msgstr "पत्थर"
+
+msgid "{} kefedeki {} {} {}'{} eşit bölünmez!"
+msgstr "{0} पलड़ा: {1} {2} {3} से बराबर नहीं बँटते!"
+
+msgid "Kefe taşar! Önce çıkarmayı dene."
+msgstr "पलड़ा भर जाएगा! पहले घटाकर देखें।"
+
+msgid "Bölünecek bir şey yok!"
+msgstr "बाँटने को कुछ नहीं!"
+
+msgid "İpucu: iki kefeden de x çıkar (−x)."
+msgstr "संकेत: दोनों पलड़ों से x हटाएँ (−x)।"
+
+msgid "İpucu: {} balonu dengelemek için iki kefeye de {} taş ekle."
+msgstr "संकेत: {} ग़ुब्बारे संतुलित करने को दोनों पलड़ों में {} पत्थर डालें।"
+
+msgid "İpucu: soldaki {} taşı iki kefeden de çıkar."
+msgstr "संकेत: बाएँ के {} पत्थर दोनों पलड़ों से हटाएँ।"
+
+msgid "İpucu: iki kefeyi de {}'{} böl."
+msgstr "संकेत: दोनों पलड़ों को {0} से बाँटें।"
+
+msgid "İpucu: x yalnız kaldı!"
+msgstr "संकेत: x अब अकेला है!"
+
+msgid "Tek adımlı"
+msgstr "एक क़दम"
+
+msgid "İki adımlı"
+msgstr "दो क़दम"
+
+msgid "İki tarafta x"
+msgstr "दोनों ओर x"
+
+msgid "Hiç hamle yapmadın!"
+msgstr "आपने कोई चाल नहीं चली!"
+
+msgid "Hiç geçersiz hamle yok!"
+msgstr "एक भी अमान्य चाल नहीं!"
+
+msgid "Hiç hata yok, daha hızlı olmalısın!"
+msgstr "कोई ग़लती नहीं, पर और तेज़ होना होगा!"
+
+msgid "{} iken {}"
+msgstr "{} → {}"
+
+msgid "Geçersiz hamle: {}"
+msgstr "अमान्य चाल: {}"
+
+msgid "Geçersiz hamle!"
+msgstr "अमान्य चाल!"
+
+msgid "{} adımda, en kısa yoldan!"
+msgstr "{} क़दम, सबसे छोटे रास्ते से!"
+
+msgid "{} adımda çözdün (en kısası {} adım)"
+msgstr "{} क़दमों में हल (सबसे कम {} क़दम)"
+
+msgid "Terazi Büyücüsü"
+msgstr "तराज़ू जादूगर"
+
+msgid "DENGEYİ KUR!"
+msgstr "संतुलन बनाएँ!"
+
+msgid "ÇÖZÜLEN {}"
+msgstr "हल हुए {}"
+
+msgid "DENKLEM {}"
+msgstr "समीकरण {}"
+
+msgid "DENKLEM {} · {} adım · başta: {}"
+msgstr "समीकरण {} · {} क़दम · शुरू: {}"
+
+msgid "BAŞA DÖN"
+msgstr "फिर से शुरू"
+
+msgid "İki kefeye hep aynı işlemi yap, x'i yalnız bırak!"
+msgstr "दोनों पलड़ों पर हमेशा वही करें और x को अकेला छोड़ें!"
+
+msgid "Mod: {} ({})  ·  {} sn"
+msgstr "मोड: {} ({})  ·  {} से॰"
+
+msgid "{} denklem çözüldü"
+msgstr "{} समीकरण हल हुए"
+
+msgid "Puan: {}"
+msgstr "अंक: {}"
+
+msgid "En kısa yoldan çözülen: {}"
+msgstr "सबसे छोटे रास्ते से हल: {}"
+
+msgid "TERAZİ BÜYÜCÜSÜ"
+msgstr "तराज़ू जादूगर"
+
+msgid "Denklem Dengesi"
+msgstr "समीकरण संतुलन"
+
+msgid "Her iki kefeye hep aynı işlemi yap: terazi dengede kalsın, x yalnız kalsın!"
+msgstr "दोनों पलड़ों पर हमेशा वही करें: तराज़ू संतुलित रहे और x अकेला रह जाए!"
+
+msgid "x kutusu = bilinmeyen   ·   taş = +1   ·   balon = −1"
+msgstr "x डिब्बा = अज्ञात   ·   पत्थर = +1   ·   ग़ुब्बारा = −1"
+
+msgid "Sol yarı 1. oyuncu (mavi), sağ yarı 2. oyuncu (turuncu). Sol kefede x tek başına kalınca denklem çözülür: +100 puan."
+msgstr "बायाँ खिलाड़ी 1 (नीला), दायाँ खिलाड़ी 2 (नारंगी)। बाएँ पलड़े में x अकेला रह जाए तो समीकरण हल: +100 अंक।"
+
+msgid "Olmayan taşı çıkarmak ya da eşit bölünmeyeni bölmek geçersizdir: terazi sarsılır, 1 sn bekletir."
+msgstr "जो पत्थर नहीं हैं उन्हें हटाना या न बँटने वाले को बाँटना अमान्य है: तराज़ू हिलता है, 1 से॰ रुकना।"
+
+msgid "Süre bitince en çok denklem çözen kazanır."
+msgstr "समय पूरा होने पर सबसे ज़्यादा समीकरण हल करने वाला जीतता है।"
+
+msgid "İki kişilik, dokunmatik tahta için birinci dereceden denklem oyunu"
+msgstr "टच बोर्ड के लिए दो खिलाड़ियों का एकघात समीकरण खेल"
+
+msgid "1. bölge"
+msgstr "पहला चतुर्थांश"
+
+msgid "4 bölge, negatifler"
+msgstr "4 चतुर्थांश, ऋणात्मक"
+
+msgid "4 bölge, zor şıklar"
+msgstr "4 चतुर्थांश, कठिन विकल्प"
+
+msgid "Koordinatlar 0 … 6"
+msgstr "निर्देशांक 0 … 6"
+
+msgid "3 gemi · 3 şık"
+msgstr "3 यान · 3 विकल्प"
+
+msgid "Koordinatlar −5 … 5"
+msgstr "निर्देशांक −5 … 5"
+
+msgid "4 gemi · 3 şık"
+msgstr "4 यान · 3 विकल्प"
+
+msgid "4 gemi · 4 şık (işaret, yer)"
+msgstr "4 यान · 4 विकल्प (चिह्न, क्रम)"
+
+msgid "x ile y yer değiştirmiş! Önce x (yatay), sonra y (dikey)."
+msgstr "x और y बदल गए हैं! पहले x (क्षैतिज), फिर y (ऊर्ध्वाधर)।"
+
+msgid "x doğru, y yanlış."
+msgstr "x सही, y ग़लत।"
+
+msgid "y doğru, x yanlış."
+msgstr "y सही, x ग़लत।"
+
+msgid "İşaretlere dikkat: eksi sol ve aşağı!"
+msgstr "चिह्नों पर ध्यान दें: ऋण बाएँ और नीचे है!"
+
+msgid "x ve y ikisi de yanlış."
+msgstr "x और y दोनों ग़लत।"
+
+msgid "AMİRAL GEMİSİ"
+msgstr "ध्वज यान"
+
+msgid "ANA GEMİ"
+msgstr "मातृ यान"
+
+msgid "KRUVAZÖR"
+msgstr "क्रूज़र"
+
+msgid "AVCI"
+msgstr "लड़ाकू यान"
+
+msgid "Filo yok edildi!"
+msgstr "बेड़ा नष्ट!"
+
+msgid "Hiç atış yapmadın!"
+msgstr "आपने एक भी वार नहीं किया!"
+
+msgid "Hiç koordinat hatası yok!"
+msgstr "निर्देशांक की एक भी ग़लती नहीं!"
+
+msgid "Koordinatlara daha dikkatli bak!"
+msgstr "निर्देशांक और ध्यान से देखें!"
+
+msgid "{} noktasına zaten ateş ettin"
+msgstr "{} पर पहले ही वार हो चुका है"
+
+msgid "Başka bir noktaya nişan al."
+msgstr "दूसरे बिंदु पर निशाना लगाएँ।"
+
+msgid "{} noktası → {} seçildi"
+msgstr "बिंदु {} → {} चुना"
+
+msgid "Hatalı koordinat! Bu nokta {}"
+msgstr "ग़लत निर्देशांक! यह बिंदु {} है"
+
+msgid "Hatalı koordinat!"
+msgstr "ग़लत निर्देशांक!"
+
+msgid "{} boş"
+msgstr "{} ख़ाली"
+
+msgid "Burada gemi yok."
+msgstr "यहाँ कोई यान नहीं।"
+
+msgid "{}  {} İSABET"
+msgstr "{}  {} निशाना लगा"
+
+msgid "Geminin devamı yatay ya da dikey komşu noktada!"
+msgstr "यान का बाक़ी भाग क्षैतिज या ऊर्ध्वाधर पड़ोसी बिंदु पर है!"
+
+msgid "Düşman filosu yok edildi!"
+msgstr "दुश्मन बेड़ा नष्ट!"
+
+msgid "{} gemi kaldı"
+msgstr "{} यान बचे"
+
+msgid "{} BATTI!"
+msgstr "{} डूबा!"
+
+msgid "Gemi batırıldı!"
+msgstr "यान डुबा दिया!"
+
+msgid "Uzay Gemisi"
+msgstr "अंतरिक्ष यान"
+
+msgid "Uzay Gemisi Koordinat Savaşı"
+msgstr "अंतरिक्ष यान निर्देशांक युद्ध"
+
+msgid "kalan süre"
+msgstr "बचा समय"
+
+msgid "ATEŞ SERBEST!"
+msgstr "गोलाबारी शुरू!"
+
+msgid "İSABET {}"
+msgstr "निशाने {}"
+
+msgid "DÜŞMAN FİLOSU · BATAN {}/{}"
+msgstr "दुश्मन बेड़ा · डूबे {}/{}"
+
+msgid "Bu noktanın koordinatı? Seç ve ateş et!"
+msgstr "इस बिंदु का निर्देशांक? चुनें और दागें!"
+
+msgid "RADAR KİLİTLİ"
+msgstr "रडार बंद"
+
+msgid "Düşman filosu radarında gizli: nişan al, koordinatı seç, ateş et!"
+msgstr "दुश्मन बेड़ा आपके रडार पर छिपा है: निशाना लगाएँ, निर्देशांक चुनें, दागें!"
+
+msgid "DÜŞMAN FİLOSU YOK EDİLDİ!"
+msgstr "दुश्मन बेड़ा नष्ट!"
+
+msgid "Mod: {} ({})  ·  {} dk"
+msgstr "मोड: {} ({})  ·  {} मिनट"
+
+msgid "{}/{} gemi batırdı"
+msgstr "{}/{} यान डुबाए"
+
+msgid "Puan: {}  ·  İsabet: {}  ·  Boş: {}"
+msgstr "अंक: {}  ·  निशाने: {}  ·  ख़ाली: {}"
+
+msgid "Koordinat hatası: {}"
+msgstr "निर्देशांक की ग़लतियाँ: {}"
+
+msgid "SÜRE: {} dk"
+msgstr "समय: {} मिनट"
+
+msgid "UZAY GEMİSİ"
+msgstr "अंतरिक्ष यान"
+
+msgid "Koordinat Savaşı"
+msgstr "निर्देशांक युद्ध"
+
+msgid "(x, y): önce x (yatay), sonra y (dikey)"
+msgstr "(x, y): पहले x (क्षैतिज), फिर y (ऊर्ध्वाधर)"
+
+msgid "Sol yarı 1. oyuncu (mavi), sağ yarı 2. oyuncu (turuncu); ikiniz aynı anda oynarsınız."
+msgstr "बायाँ खिलाड़ी 1 (नीला), दायाँ खिलाड़ी 2 (नारंगी); दोनों एक साथ खेलते हैं।"
+
+msgid "Parmağını kesişime koy, kaydırarak düzelt, kaldır; çıkan şıklardan doğru koordinatı seç."
+msgstr "कटान बिंदु पर उँगली रखें, खिसकाकर ठीक करें, उठाएँ; विकल्पों में से सही निर्देशांक चुनें।"
+
+msgid "İsabet olunca geminin devamını yatay ya da dikey komşu noktalarda ara (gemiler birbirine değmez)."
+msgstr "निशाना लगने पर बाक़ी यान क्षैतिज या ऊर्ध्वाधर पड़ोसी बिंदुओं पर खोजें (यान आपस में नहीं छूते)।"
+
+msgid "Yanlış koordinat seçersen radar 1 sn kilitlenir. Düşman filosunu ilk batıran kazanır."
+msgstr "ग़लत निर्देशांक पर रडार 1 से॰ बंद रहता है। दुश्मन बेड़ा पहले डुबाने वाला जीतता है।"
+
+msgid "İki kişilik, dokunmatik tahta için koordinat düzleminde Amiral Battı"
+msgstr "टच बोर्ड के लिए निर्देशांक तल पर दो खिलाड़ियों का जहाज़ डुबाओ खेल"
+
+msgid "YZ"
+msgstr "AI"
+
+msgid "Kargu servisine bağlanılıyor…"
+msgstr "Kargu सेवा से जुड़ रहे हैं…"
+
+msgid "Genel bakış"
+msgstr "अवलोकन"
+
+msgid "Ağ"
+msgstr "नेटवर्क"
+
+msgid "İzinler"
+msgstr "अनुमतियाँ"
+
+msgid "Güvende"
+msgstr "सुरक्षित"
+
+msgid "Dikkat"
+msgstr "सावधान"
+
+msgid "Tehdit"
+msgstr "ख़तरा"
+
+msgid "Bağlantı yok"
+msgstr "कनेक्शन नहीं"
+
+msgid "Yönetici yetkisi"
+msgstr "व्यवस्थापक अधिकार"
+
+msgid "Yalnız izleme yetkisi"
+msgstr "केवल देखने का अधिकार"
+
+msgid "Servis bağlantısı yok"
+msgstr "सेवा से कनेक्शन नहीं"
+
+msgid "Olayları incele"
+msgstr "घटनाएँ देखें"
+
+msgid "SON 24 SAAT"
+msgstr "पिछले 24 घंटे"
+
+msgid "Birleştirilen tekrar"
+msgstr "मिलाए गए दोहराव"
+
+msgid "MERKEZÎ YÖNETİM"
+msgstr "केंद्रीय प्रबंधन"
+
+msgid "Olayları Uzak Yönetim sunucusuna gönder"
+msgstr "घटनाएँ दूरस्थ प्रबंधन सर्वर को भेजें"
+
+msgid "Sunucu koruyucu eylem yapabilsin"
+msgstr "सर्वर को सुरक्षा कार्रवाई करने दें"
+
+msgid "Açıkken sunucu yöneticisi bu makinede süreci sonlandırabilir, USB cihazını engelleyebilir ve dosyayı karantinaya alabilir. İzin veren eylemler (cihaza izin, izin listesi) yalnız kargu.conf'ta 'uzak_eylem = hepsi' ile açılır."
+msgstr "चालू होने पर सर्वर व्यवस्थापक इस मशीन पर प्रोसेस समाप्त, USB उपकरण अवरुद्ध और फ़ाइलें क्वारंटीन कर सकता है। अनुमति देने वाली कार्रवाइयाँ (उपकरण, अनुमति सूची) केवल kargu.conf में 'uzak_eylem = hepsi' से चालू होती हैं।"
+
+msgid "YAPAY ZEKÂ"
+msgstr "कृत्रिम बुद्धिमत्ता"
+
+msgid "SİSTEM SERTLİĞİ"
+msgstr "सिस्टम सुदृढ़ीकरण"
+
+msgid "önerilen çekirdek ayarı uygun"
+msgstr "सुझाई गई कर्नेल सेटिंग ठीक हैं"
+
+msgid "Sertleştir"
+msgstr "सुदृढ़ करें"
+
+msgid "SON ÖNEMLİ OLAYLAR"
+msgstr "हाल की महत्वपूर्ण घटनाएँ"
+
+msgid "Yüksek ya da kritik önemde olay yok."
+msgstr "उच्च या गंभीर स्तर की कोई घटना नहीं।"
+
+msgid "Ara: süreç, dosya, IP…"
+msgstr "खोजें: प्रोसेस, फ़ाइल, IP…"
+
+msgid "Önemli"
+msgstr "महत्वपूर्ण"
+
+msgid "Bu süzgeçte olay yok."
+msgstr "इस फ़िल्टर में कोई घटना नहीं।"
+
+msgid "← Liste"
+msgstr "← सूची"
+
+msgid "NE OLDU?"
+msgstr "क्या हुआ?"
+
+msgid "NEDEN ÖNEMLİ?"
+msgstr "यह महत्वपूर्ण क्यों है?"
+
+msgid "NE YAPABİLİRSİNİZ?"
+msgstr "आप क्या कर सकते हैं?"
+
+msgid "Eylemler için yönetici ('{}') grubunda olmanız gerekir."
+msgstr "कार्रवाई के लिए आपको व्यवस्थापक ('{}') समूह में होना होगा।"
+
+msgid "YZ'ye yeniden sor"
+msgstr "AI से फिर पूछें"
+
+msgid "YZ'ye sor"
+msgstr "AI से पूछें"
+
+msgid "TEKNİK AYRINTI"
+msgstr "तकनीकी विवरण"
+
+msgid "Açık portlar ve bağlantılar"
+msgstr "खुले पोर्ट और कनेक्शन"
+
+msgid "Bağlantılar"
+msgstr "कनेक्शन"
+
+msgid "Ara: port, süreç…"
+msgstr "खोजें: पोर्ट, प्रोसेस…"
+
+msgid "YEREL"
+msgstr "स्थानीय"
+
+msgid "UZAK"
+msgstr "दूरस्थ"
+
+msgid "SÜREÇ"
+msgstr "प्रोसेस"
+
+msgid "KULLANICI"
+msgstr "उपयोगकर्ता"
+
+msgid "USB cihazları"
+msgstr "USB उपकरण"
+
+msgid "Politika: izin listesinde olmayan yeni cihazlar engellenir."
+msgstr "नीति: अनुमति सूची में न होने वाले नए उपकरण अवरुद्ध होते हैं।"
+
+msgid "Politika: yeni cihazlar için uyarılır, engellenmez. Ayarlar'dan değiştirebilirsiniz."
+msgstr "नीति: नए उपकरणों पर चेतावनी मिलती है, रोक नहीं। सेटिंग में बदल सकते हैं।"
+
+msgid "Takılı USB cihazı yok."
+msgstr "कोई USB उपकरण नहीं लगा है।"
+
+msgid "Engelli"
+msgstr "अवरुद्ध"
+
+msgid "Güvenilir"
+msgstr "विश्वसनीय"
+
+msgid "Tanınmıyor"
+msgstr "अज्ञात"
+
+msgid "{} · veri yolu {} · {}"
+msgstr "{} · बस {} · {}"
+
+msgid "Güven"
+msgstr "भरोसा करें"
+
+msgid "Etkinleştir"
+msgstr "चालू करें"
+
+msgid "İzin listesi"
+msgstr "अनुमति सूची"
+
+msgid "Buradaki cihaz, süreç, port ve dosyalar için uyarı verilmez; engelle politikasında izin verilir."
+msgstr "यहाँ के उपकरणों, प्रोसेस, पोर्ट और फ़ाइलों पर चेतावनी नहीं दी जाती; रोक नीति इन्हें जाने देती है।"
+
+msgid "vid:pid:seri  (ör. 046d:c52b:*)"
+msgstr "vid:pid:सीरियल  (जैसे 046d:c52b:*)"
+
+msgid "sha256 özeti (64 karakter)"
+msgstr "sha256 सार (64 अक्षर)"
+
+msgid "Karantinadaki dosyalar çalıştırılamaz ve okunamaz. Geri yüklenen dosyanın çalıştırma izni kaldırılır."
+msgstr "क्वारंटीन की फ़ाइलें न चल सकती हैं न पढ़ी जा सकती हैं। लौटाई गई फ़ाइल का चलाने का अधिकार हट जाता है।"
+
+msgid "Karantina boş."
+msgstr "क्वारंटीन ख़ाली है।"
+
+msgid "Geri yükle"
+msgstr "लौटाएँ"
+
+msgid "Kalıcı sil"
+msgstr "हमेशा के लिए मिटाएँ"
+
+msgid "Ayarları değiştirmek için yönetici ('{}') grubunda olmanız gerekir."
+msgstr "सेटिंग बदलने के लिए आपको व्यवस्थापक ('{}') समूह में होना होगा।"
+
+msgid "KORUMA POLİTİKASI"
+msgstr "सुरक्षा नीति"
+
+msgid "Tanınmayan USB cihazlarını engelle"
+msgstr "अज्ञात USB उपकरण रोकें"
+
+msgid "Açıkken izin listesinde olmayan yeni cihaz (klavye taklidi yapan BadUSB dahil) yetkisiz kalır; Cihazlar sayfasından etkinleştirebilirsiniz."
+msgstr "चालू होने पर अनुमति सूची में न होने वाला नया उपकरण (कीबोर्ड बनने वाला BadUSB भी) अनधिकृत रहता है; उसे उपकरण पृष्ठ से चालू कर सकते हैं।"
+
+msgid "Geçici dizinlerden çalıştırmayı engelle"
+msgstr "अस्थायी फ़ोल्डरों से चलाना रोकें"
+
+msgid "/tmp, /dev/shm ve İndirilenler'deki programlar ile ters kabuk / curl|sh içeren betikler çalıştırılamaz. Güvendiğiniz dosyaya izin listesinden izin verin."
+msgstr "/tmp, /dev/shm और डाउनलोड के प्रोग्राम तथा रिवर्स शेल / curl|sh वाली स्क्रिप्ट नहीं चल सकतीं। भरोसे की फ़ाइल को अनुमति सूची से अनुमति दें।"
+
+msgid "Olayları yerel YZ ile açıkla (Ollama)"
+msgstr "घटनाएँ स्थानीय AI से समझाएँ (Ollama)"
+
+msgid "Model"
+msgstr "मॉडल"
+
+msgid "YZ yanıt vermezse ya da süre dolarsa kural motoru kesintisiz çalışır. Telemetri bu makineden çıkmaz."
+msgstr "AI उत्तर न दे या समय समाप्त हो जाए तो नियम इंजन बिना रुके काम करता है। टेलीमेट्री इस मशीन से बाहर नहीं जाती।"
+
+msgid "{} / {} ayar uygun"
+msgstr "{} / {} सेटिंग ठीक"
+
+msgid "Önerilen profili uygula"
+msgstr "सुझाई गई प्रोफ़ाइल लागू करें"
+
+msgid "GÖRÜNÜM"
+msgstr "रूप"
+
+msgid "Koyu mod (tüm masaüstü)"
+msgstr "डार्क मोड (पूरा डेस्कटॉप)"
+
+msgid "Koruma kalkanı · saldırı tespit sistemi (HIDS)"
+msgstr "सुरक्षा कवच · घुसपैठ पहचान प्रणाली (HIDS)"
+
+msgid "SÜRÜM"
+msgstr "संस्करण"
+
+msgid "Panel"
+msgstr "पैनल"
+
+msgid "Servis (kargud)"
+msgstr "सेवा (kargud)"
+
+msgid "bağlantı yok"
+msgstr "कनेक्शन नहीं"
+
+msgid "Çalışma kipi"
+msgstr "काम का मोड"
+
+msgid "Yapay zekâ"
+msgstr "कृत्रिम बुद्धिमत्ता"
+
+msgid "açık · {}"
+msgstr "चालू · {}"
+
+msgid "kapalı (kural motoru)"
+msgstr "बंद (नियम इंजन)"
+
+msgid "NE YAPAR"
+msgstr "यह क्या करता है"
+
+msgid "Kargu bu bilgisayarı sürekli izler ve şüpheli davranışları anında bildirir:"
+msgstr "Kargu इस कंप्यूटर पर लगातार नज़र रखता है और संदिग्ध व्यवहार तुरंत बताता है:"
+
+msgid "Geçici dizinlerden çalıştırılan programlar, curl | sh ve ters kabuk girişimleri"
+msgstr "अस्थायी फ़ोल्डरों से चले प्रोग्राम, curl | sh और रिवर्स शेल की कोशिशें"
+
+msgid "ptrace ile süreç enjeksiyonu, LD_PRELOAD ve çekirdek modülü yükleme"
+msgstr "ptrace से प्रोसेस इंजेक्शन, LD_PRELOAD और कर्नेल मॉड्यूल लोड करना"
+
+msgid "Yeni dinleyen portlar, yeni dış bağlantılar ve ani trafik sıçramaları"
+msgstr "नए सुनने वाले पोर्ट, नए बाहरी कनेक्शन और ट्रैफ़िक में अचानक उछाल"
+
+msgid "Takılan USB cihazları (BadUSB dahil) ve izin listesi"
+msgstr "लगे हुए USB उपकरण (BadUSB सहित) और अनुमति सूची"
+
+msgid "Çekirdek güvenlik (sysctl) ayarlarındaki zayıflıklar"
+msgstr "कर्नेल सुरक्षा (sysctl) सेटिंग की कमज़ोरियाँ"
+
+msgid "Her olay önem derecesiyle birlikte Türkçe açıklanır ve önerilen adımlar (süreci sonlandır, karantinaya al, izin ver) tek tıkla uygulanabilir."
+msgstr "हर घटना उसकी गंभीरता के साथ सरल भाषा में समझाई जाती है, और सुझाए गए क़दम (प्रोसेस समाप्त, क्वारंटीन, अनुमति) एक स्पर्श में लागू होते हैं।"
+
+msgid "GİZLİLİK"
+msgstr "गोपनीयता"
+
+msgid "Olaylar bu makinede tutulur ve okulun Uzak Yönetim sunucusuna da gönderilir."
+msgstr "घटनाएँ इस मशीन पर रखी जाती हैं और स्कूल के दूरस्थ प्रबंधन सर्वर को भी भेजी जाती हैं।"
+
+msgid "Olaylar yalnızca bu makinede tutulur; hiçbir veri dışarı gönderilmez."
+msgstr "घटनाएँ केवल इस मशीन पर रखी जाती हैं; कोई डेटा बाहर नहीं भेजा जाता।"
+
+msgid "Yapay zekâ açıklamaları yerel Ollama ile üretilir; YZ yoksa kural motoru kesintisiz çalışır."
+msgstr "AI की व्याख्या स्थानीय Ollama बनाता है; AI न होने पर नियम इंजन बिना रुके काम करता है।"
+
+msgid "BELGELER VE LİSANS"
+msgstr "दस्तावेज़ और लाइसेंस"
+
+msgid "Geliştiren: Anadolu Panteri · anadolupanteri.org.tr"
+msgstr "निर्माता: Anadolu Panteri · anadolupanteri.org.tr"
+
+msgid "Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri altında dağıtılır."
+msgstr "मुक्त सॉफ़्टवेयर, GNU GPL 3.0 या बाद के संस्करण के तहत।"
+
+msgid "Kullanım kılavuzunu aç"
+msgstr "उपयोग पुस्तिका खोलें"
+
+msgid "Kargu'ya erişim izni yok"
+msgstr "Kargu तक पहुँच की अनुमति नहीं"
+
+msgid "Kargu servisine ulaşılamıyor"
+msgstr "Kargu सेवा तक नहीं पहुँच सके"
+
+msgid "Cihazı etkinleştir"
+msgstr "उपकरण चालू करें"
+
+msgid "Önerilen sertliği uygula"
+msgstr "सुझाया गया सुदृढ़ीकरण लागू करें"
+
+msgid "tür: {}\nözne: {}\nişaretler: {}\n\n{}"
+msgstr "प्रकार: {}\nविषय: {}\nसंकेत: {}\n\n{}"
+
+msgid "YZ açıklaması ({}, {} ms)"
+msgstr "AI व्याख्या ({}, {} ms)"
+
+msgid "Kural motoru"
+msgstr "नियम इंजन"
+
+msgid "Son 24 saatte {} kritik olay"
+msgstr "पिछले 24 घंटों में {} गंभीर घटनाएँ"
+
+msgid "Son 24 saatte {} önemli olay"
+msgstr "पिछले 24 घंटों में {} महत्वपूर्ण घटनाएँ"
+
+msgid "Bilgisayarınız korunuyor"
+msgstr "आपका कंप्यूटर सुरक्षित है"
+
+msgid "{} gün {} saat"
+msgstr "{} दिन {} घंटे"
+
+msgid "{} saat {} dk"
+msgstr "{} घंटे {} मिनट"
+
+msgid "Kargu {} · {} çalışıyor · USB: {} · çalıştırma: {}"
+msgstr "Kargu {} · {} से चालू · USB: {} · चलाना: {}"
+
+msgid "Uzak Yönetim'e bağlı"
+msgstr "दूरस्थ प्रबंधन से जुड़ा"
+
+msgid "bağımsız (yalnız bu makine)"
+msgstr "स्वतंत्र (केवल यह मशीन)"
+
+msgid "Kapalı: Kargu yalnız bu makinede çalışır, hiçbir olay makineden çıkmaz."
+msgstr "बंद: Kargu केवल इस मशीन पर काम करता है, कोई घटना बाहर नहीं जाती।"
+
+msgid "Olaylar bu makinenin kayıtlı olduğu Uzak Yönetim sunucusuna iletiliyor."
+msgstr "घटनाएँ उस दूरस्थ प्रबंधन सर्वर को भेजी जाती हैं जहाँ यह मशीन पंजीकृत है।"
+
+msgid "Açık ama iletilmiyor: makine Uzak Yönetim'e kayıtlı ve uzakyonetim-ajan servisi çalışıyor olmalı."
+msgstr "चालू है पर भेजा नहीं जा रहा: मशीन दूरस्थ प्रबंधन में पंजीकृत हो और uzakyonetim-ajan सेवा चल रही हो।"
+
+msgid "Şu an yanıt vermiyor ({}); kural motoru çalışıyor."
+msgstr "अभी उत्तर नहीं दे रहा ({}); नियम इंजन काम कर रहा है।"
+
+msgid "{} olay açıklandı."
+msgstr "{} घटनाएँ समझाई गईं।"
+
+msgid "Hazır; önemli olaylar Türkçe açıklanacak."
+msgstr "तैयार; महत्वपूर्ण घटनाएँ समझाई जाएँगी।"
+
+msgid "Olaylar yalnız kural motoruyla değerlendiriliyor."
+msgstr "घटनाओं का आकलन केवल नियम इंजन करता है।"
+
+msgid "Hem klavye hem depolama gibi davranıyor: BadUSB olabilir."
+msgstr "कीबोर्ड और स्टोरेज दोनों जैसा व्यवहार: BadUSB हो सकता है।"
+
+msgid "Ağ adaptörü: trafik bu cihaz üzerinden çıkabilir."
+msgstr "नेटवर्क एडाप्टर: ट्रैफ़िक इस उपकरण से बाहर जा सकता है।"
+
+msgid "Klavye/fare sınıfı: tanımıyorsanız tuş enjekte edebilir."
+msgstr "कीबोर्ड/माउस वर्ग: अगर आप इसे नहीं पहचानते तो यह कुंजियाँ डाल सकता है।"
+
+msgid "Geçersiz hedef: {}"
+msgstr "अमान्य लक्ष्य: {}"
+
+msgid "USB {} portunda artık cihaz yok."
+msgstr "USB पोर्ट {} पर अब कोई उपकरण नहीं है।"
+
+msgid "USB {} portunda artık başka bir cihaz var: {} ({}). Olaydaki cihaz değil; işlem reddedilecek."
+msgstr "USB पोर्ट {} पर अब दूसरा उपकरण है: {} ({})। यह घटना वाला उपकरण नहीं है; कार्रवाई अस्वीकार होगी।"
+
+msgid "PID {} artık çalışmıyor."
+msgstr "PID {} अब नहीं चल रहा।"
+
+msgid "PID {} artık başka bir sürece ait ({}); olaydaki süreç sona ermiş. İşlem reddedilecek."
+msgstr "PID {} अब दूसरे प्रोसेस ({}) का है; घटना वाला प्रोसेस समाप्त हो चुका है। कार्रवाई अस्वीकार होगी।"
+
+msgid "{} (PID {}, kullanıcı {}) sonlandırılacak. Kaydedilmemiş işi varsa kaybolur; açtığı portlar ve bağlantılar kapanır."
+msgstr "{} (PID {}, उपयोगकर्ता {}) समाप्त होगा। न सहेजा गया काम खो जाएगा; उसके पोर्ट और कनेक्शन बंद होंगे।"
+
+msgid "Süreç sonlandırılsın mı?"
+msgstr "प्रोसेस समाप्त करें?"
+
+msgid "Dosya karantinaya alınsın mı?"
+msgstr "फ़ाइल क्वारंटीन करें?"
+
+msgid "{}\n\nDosya taşınır ve çalıştırılamaz hale gelir. Karantina sayfasından geri yükleyebilirsiniz."
+msgstr "{}\n\nफ़ाइल हटाई जाएगी और फिर नहीं चल सकेगी। उसे क्वारंटीन पृष्ठ से लौटा सकते हैं।"
+
+msgid "Cihaz devre dışı bırakılsın mı?"
+msgstr "उपकरण बंद करें?"
+
+msgid "hemen çalışmayı bırakır."
+msgstr "तुरंत काम करना बंद कर देगा।"
+
+msgid "Cihaz etkinleştirilsin mi?"
+msgstr "उपकरण चालू करें?"
+
+msgid "etkinleştirilecek. Klavye/fare gibi davranan tanımadığınız bir cihaz tuş vuruşu gönderebilir."
+msgstr "चालू होगा। कीबोर्ड/माउस जैसा व्यवहार करने वाला अनजान उपकरण कुंजियाँ भेज सकता है।"
+
+msgid "Emin misiniz?"
+msgstr "क्या आपको यक़ीन है?"
+
+msgid "USB {} hemen çalışmayı bırakır. Klavyeniz ya da farenizse bu cihazla geri alamazsınız."
+msgstr "USB {} तुरंत काम करना बंद कर देगा। अगर यह आपका कीबोर्ड या माउस है तो इससे वापस नहीं कर पाएँगे।"
+
+msgid "İzin kaldırılsın mı?"
+msgstr "अनुमति हटाएँ?"
+
+msgid "{} {}\n\nBundan sonra bu öğe için yeniden uyarı verilir."
+msgstr "{} {}\n\nअब से इस चीज़ पर फिर चेतावनी दी जाएगी।"
+
+msgid "Dosya geri yüklensin mi?"
+msgstr "फ़ाइल लौटाएँ?"
+
+msgid "{}\n\nYalnız güvendiğiniz dosyaları geri yükleyin; çalıştırma izni kaldırılmış olarak döner."
+msgstr "{}\n\nकेवल भरोसे की फ़ाइलें लौटाएँ; वह चलाने के अधिकार के बिना लौटती है।"
+
+msgid "Kalıcı olarak silinsin mi?"
+msgstr "हमेशा के लिए मिटाएँ?"
+
+msgid "{}\n\nBu işlem geri alınamaz."
+msgstr "{}\n\nइसे वापस नहीं किया जा सकता।"
+
+msgid "Tanınmayan USB cihazları engellenecek."
+msgstr "अज्ञात USB उपकरण रोके जाएँगे।"
+
+msgid "Yeni USB cihazları için yalnız uyarılacak."
+msgstr "नए USB उपकरणों पर केवल चेतावनी दी जाएगी।"
+
+msgid "Geçici dizinlerden ve tehlikeli betiklerin çalıştırılması engellenecek."
+msgstr "अस्थायी फ़ोल्डरों से चलाना और ख़तरनाक स्क्रिप्ट चलाना रोका जाएगा।"
+
+msgid "Çalıştırmalar için yalnız uyarılacak."
+msgstr "चलाने पर केवल चेतावनी दी जाएगी।"
+
+msgid "Önemli olaylar yerel YZ ile açıklanacak."
+msgstr "महत्वपूर्ण घटनाएँ स्थानीय AI से समझाई जाएँगी।"
+
+msgid "YZ kapatılacak; yalnız kural motoru çalışacak."
+msgstr "AI बंद होगा; केवल नियम इंजन चलेगा।"
+
+msgid "Olaylar (süreç, dosya ve cihaz adları dahil) bu makinenin kayıtlı olduğu Uzak Yönetim sunucusuna gönderilecek ve orada saklanacak."
+msgstr "घटनाएँ (प्रोसेस, फ़ाइल और उपकरण के नाम सहित) उस दूरस्थ प्रबंधन सर्वर को भेजी और वहीं रखी जाएँगी जहाँ यह मशीन पंजीकृत है।"
+
+msgid "Kargu bağımsız çalışacak; olaylar artık sunucuya gönderilmeyecek."
+msgstr "Kargu स्वतंत्र रूप से काम करेगा; घटनाएँ अब सर्वर को नहीं भेजी जाएँगी।"
+
+msgid "Sunucu yöneticisi bu makinede süreci sonlandırabilecek, cihaz engelleyebilecek ve karantinaya alabilecek."
+msgstr "सर्वर व्यवस्थापक इस मशीन पर प्रोसेस समाप्त, उपकरण अवरुद्ध और क्वारंटीन कर सकेगा।"
+
+msgid "Sunucu yalnız izleyebilecek; eylem isteyemeyecek."
+msgstr "सर्वर केवल देख सकेगा; कार्रवाई नहीं माँग सकेगा।"
+
+msgid "Ayar değişecek."
+msgstr "सेटिंग बदलेगी।"
+
+msgid "Ayar değiştirilsin mi?"
+msgstr "सेटिंग बदलें?"
+
+msgid "{}\n\nKargu birkaç saniyeliğine yeniden başlar."
+msgstr "{}\n\nKargu कुछ सेकंड के लिए फिर से शुरू होगा।"
+
+msgid "Önerilen sertlik uygulansın mı?"
+msgstr "सुझाया गया सुदृढ़ीकरण लागू करें?"
+
+msgid "Çekirdek güvenlik ayarları (sysctl) şimdi değişir ve /etc/sysctl.d/99-kargu.conf ile kalıcı olur. Chromium/Firefox kum havuzunu bozan ayarlar profilde yoktur."
+msgstr "कर्नेल सुरक्षा सेटिंग (sysctl) अभी बदलेंगी और /etc/sysctl.d/99-kargu.conf से स्थायी रहेंगी। Chromium/Firefox का सैंडबॉक्स बिगाड़ने वाली सेटिंग प्रोफ़ाइल में नहीं हैं।"
+
+msgid "Kılavuz açılamadı ({}): {}"
+msgstr "पुस्तिका नहीं खुली ({}): {}"
+
+msgid "KRİTİK"
+msgstr "गंभीर"
+
+msgid "YÜKSEK"
+msgstr "उच्च"
+
+msgid "DÜŞÜK"
+msgstr "निम्न"
+
+msgid "BİLGİ"
+msgstr "जानकारी"
+
+msgid "Koruma Kalkanı"
+msgstr "सुरक्षा कवच"
+
+msgid "Tehditler, ağ, cihazlar ve yapay zekâ açıklamaları"
+msgstr "ख़तरे, नेटवर्क, उपकरण और AI व्याख्याएँ"
+
+msgid "7z bulunamadı — `sudo apt install p7zip-full` komutuyla kurabilirsiniz"
+msgstr "7z नहीं मिला — इसे `sudo apt install p7zip-full` से इंस्टॉल कर सकते हैं"
+
+msgid "KARATECİ"
+msgstr "कराटे खिलाड़ी"
+
+msgid "TEKVANDOCU"
+msgstr "ताइक्वांडो खिलाड़ी"
+
+msgid "MAVİ KARATECİ"
+msgstr "नीला कराटे खिलाड़ी"
+
+msgid "MAVİ TEKVANDOCU"
+msgstr "नीला ताइक्वांडो खिलाड़ी"
+
+msgid "KARAKTERİNİ SEÇ"
+msgstr "अपना पात्र चुनें"
+
+msgid "GERİ"
+msgstr "वापस"
+
+msgid "RAKİPTE"
+msgstr "विरोधी के पास"
+
+msgid "saniye"
+msgstr "सेकंड"
+
+msgid "kilitli"
+msgstr "बंद"
+
+msgid "{}'{}"
+msgstr "{0}"
+
+msgid "{} br²"
+msgstr "{} इकाई²"
+
+msgid "{},5 br²"
+msgstr "{}.5 इकाई²"
+
+msgid "{} {} sn"
+msgstr "{} {} से॰"
+
+msgid "uyar"
+msgstr "चेतावनी"
+
+msgid "engelle"
+msgstr "रोकें"
