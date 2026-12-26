@@ -1,5 +1,6 @@
 //! Excel çalışma kitabı (.xlsx, Office Open XML SpreadsheetML) okuma ve yazma.
 
+use bacak_sdk::dil::{tr, trf};
 use std::collections::HashMap;
 use std::io::{Cursor, Read, Seek, Write};
 use std::rc::Rc;
@@ -389,22 +390,22 @@ fn sqref(s: &str) -> Vec<Aralik> {
 }
 
 pub fn oku(bayt: &[u8]) -> Sonuc<Okuma> {
-    let mut zip = zip::ZipArchive::new(Cursor::new(bayt)).map_err(|e| format!("XLSX paketi okunamadı: {e}"))?;
+    let mut zip = zip::ZipArchive::new(Cursor::new(bayt)).map_err(|e| trf("XLSX paketi okunamadı: {}", &[&e]))?;
     let mut sira: Vec<String> = Vec::new();
     let mut dosyalar: Dosyalar = HashMap::new();
     for i in 0..zip.len() {
-        let mut f = zip.by_index(i).map_err(|e| format!("XLSX paketi okunamadı: {e}"))?;
+        let mut f = zip.by_index(i).map_err(|e| trf("XLSX paketi okunamadı: {}", &[&e]))?;
         if f.is_dir() {
             continue;
         }
         let mut v = Vec::new();
-        f.read_to_end(&mut v).map_err(|e| format!("XLSX paketi okunamadı: {e}"))?;
+        f.read_to_end(&mut v).map_err(|e| trf("XLSX paketi okunamadı: {}", &[&e]))?;
         let ad = f.name().trim_start_matches('/').to_string();
         sira.push(ad.clone());
         dosyalar.insert(ad, v);
     }
     let calisma_yolu = iliskiler(&dosyalar, "").into_values().find(|(_, t, _)| t == "officeDocument").map(|(h, ..)| h).unwrap_or_else(|| "xl/workbook.xml".into());
-    let calisma = metin_al(&dosyalar, &calisma_yolu).ok_or("xl/workbook.xml yok; bu bir Excel çalışma kitabı değil")?;
+    let calisma = metin_al(&dosyalar, &calisma_yolu).ok_or(tr("xl/workbook.xml yok; bu bir Excel çalışma kitabı değil"))?;
     let wrels = iliskiler(&dosyalar, &calisma_yolu);
     let tur_yolu = |t: &str| wrels.values().find(|(_, tt, _)| tt == t).map(|(h, ..)| h.clone());
     let tema = tema_oku(tur_yolu("theme").and_then(|y| metin_al(&dosyalar, &y)).as_deref());
@@ -416,7 +417,7 @@ pub fn oku(bayt: &[u8]) -> Sonuc<Okuma> {
     let mut sayfa_rid = HashMap::new();
     if let Some(s) = ana(d.root_element(), "sheets") {
         for n in hepsi(s, "sheet") {
-            let ad = n.attribute("name").unwrap_or("Sayfa").to_string();
+            let ad = n.attribute("name").unwrap_or(tr("Sayfa")).to_string();
             let id = r_id(n).unwrap_or("");
             let gizli = match n.attribute("state") {
                 Some("hidden") => 1,
@@ -536,7 +537,7 @@ fn kosul_oku(r: Node, farklar: &[Fark]) -> Option<(i32, bool, KosulTuru, Fark)> 
 
 fn sayfa_oku(x: &str, ad: &str, yol: &str, o: &Ortam, uyarilar: &mut Vec<String>) -> Sonuc<Sayfa> {
     let (paylasilan, stil_sira, tarih1904) = (o.paylasilan, o.stil_sira, o.tarih1904);
-    let d = Document::parse_with_options(x, roxmltree::ParsingOptions { allow_dtd: false, nodes_limit: u32::MAX, ..Default::default() }).map_err(|e| format!("{ad} sayfası bozuk: {e}"))?;
+    let d = Document::parse_with_options(x, roxmltree::ParsingOptions { allow_dtd: false, nodes_limit: u32::MAX, ..Default::default() }).map_err(|e| trf("{} sayfası bozuk: {}", &[&ad, &e]))?;
     let kok = d.root_element();
     let rels = iliskiler(o.dosyalar, yol);
     let mut s = Sayfa::yeni(ad);
@@ -664,7 +665,7 @@ fn sayfa_oku(x: &str, ad: &str, yol: &str, o: &Ortam, uyarilar: &mut Vec<String>
         }
     }
     if cozulemeyen > 0 {
-        uyarilar.push(format!("{ad}: {cozulemeyen} formül çözülemedi, son hesaplanan değeri kaldı"));
+        uyarilar.push(trf("{}: {} formül çözülemedi, son hesaplanan değeri kaldı", &[&ad, &cozulemeyen]));
     }
     if let Some(m) = ana(kok, "mergeCells") {
         for mc in hepsi(m, "mergeCell") {
@@ -1073,7 +1074,7 @@ fn stilleri_ekle(k: &Kitap, oz: &OzgunPaket, x: &str) -> Sonuc<(String, Vec<u32>
         if yeni.is_empty() {
             return Ok(());
         }
-        let n = ana(kok, ad).ok_or_else(|| format!("styles.xml içinde {ad} yok"))?;
+        let n = ana(kok, ad).ok_or_else(|| trf("styles.xml içinde {} yok", &[&ad]))?;
         let r = n.range();
         let govde = &x[r.clone()];
         let bas_son = govde.find('>').ok_or("styles.xml bozuk")? + 1;
@@ -1101,7 +1102,7 @@ fn stilleri_ekle(k: &Kitap, oz: &OzgunPaket, x: &str) -> Sonuc<(String, Vec<u32>
             let toplam = say("numFmts") + bicim_xml.len();
             liste("numFmts", &bicim_xml, toplam, &mut eklemeler)?;
         } else {
-            let fonts = ana(kok, "fonts").ok_or("styles.xml içinde fonts yok")?;
+            let fonts = ana(kok, "fonts").ok_or(tr("styles.xml içinde fonts yok"))?;
             let p = fonts.range().start;
             eklemeler.push((p, p, format!("<numFmts count=\"{}\">{}</numFmts>", bicim_xml.len(), bicim_xml.concat())));
         }
@@ -1507,7 +1508,7 @@ pub fn yaz<Y: Write + Seek>(k: &Kitap, yazici: Y) -> Sonuc<()> {
 }
 
 fn zip_yaz<Y: Write + Seek>(yazici: Y, parcalar: Vec<(String, Vec<u8>)>) -> Sonuc<()> {
-    let hata = |e: &dyn std::fmt::Display| format!("XLSX yazılamadı: {e}");
+    let hata = |e: &dyn std::fmt::Display| trf("XLSX yazılamadı: {}", &[&e]);
     let mut zip = zip::ZipWriter::new(yazici);
     let secenek = zip::write::FileOptions::default().compression_method(zip::CompressionMethod::Deflated);
     for (ad, icerik) in parcalar {

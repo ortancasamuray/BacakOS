@@ -4,6 +4,7 @@
 //! `koy`/`araya`/`kaldir` ile görünümü yeniler, sonra `degisik_yap` geri
 //! alma yığınını günceller ve `imleci_goster` imleci Slint'e verir.
 
+use bacak_sdk::dil::tr;
 use slint::platform::Key;
 use slint::{Model, ModelRc, VecModel};
 
@@ -254,7 +255,7 @@ pub fn geri_al(ui: &Uygulama) {
     });
     match a {
         Some(a) => anliga_don(ui, a),
-        None => bildir(ui, "Geri alınacak bir şey yok."),
+        None => bildir(ui, tr("Geri alınacak bir şey yok.")),
     }
 }
 
@@ -990,7 +991,7 @@ fn yukari_birlestir(ui: &Uygulama, i: usize) {
             git(i - 1, 0);
             imleci_goster(ui);
         } else if alt.duz_mu() {
-            bildir(ui, "Üstteki bölüm korumalı; bu paragrafla birleştirilemez.");
+            bildir(ui, tr("Üstteki bölüm korumalı; bu paragrafla birleştirilemez."));
         }
         return;
     }

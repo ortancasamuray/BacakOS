@@ -502,6 +502,7 @@ pub fn oku(p: Node) -> Option<String> {
 }
 
 /// Ekle → Denklem menüsündeki hazır denklemler: (ad, doğrusal yazım).
+// dil: tablo
 pub const HAZIR: &[(&str, &str)] = &[
     ("Dairenin alanı", "A=πr^2"),
     ("Pisagor teoremi", "a^2+b^2=c^2"),

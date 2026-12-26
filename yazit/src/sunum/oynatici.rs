@@ -4,6 +4,7 @@
 //! `appsink`ten RGBA kareler olarak alınır ve arayüzün zamanlayıcısı en son
 //! kareyi sunum ekranına koyar.
 
+use bacak_sdk::dil::tr;
 use std::collections::hash_map::DefaultHasher;
 use std::hash::{Hash, Hasher};
 use std::path::{Path, PathBuf};
@@ -103,10 +104,10 @@ pub struct Oynatici {
 impl Oynatici {
     pub fn yeni(m: &Medya) -> Result<Oynatici, String> {
         if !hazir() {
-            return Err("GStreamer başlatılamadı".into());
+            return Err(tr("GStreamer başlatılamadı").into());
         }
-        let yol = gecici_dosya(&m.bayt, &m.uzanti).ok_or("geçici dosya yazılamadı")?;
-        let oynat = gst::ElementFactory::make("playbin").property("uri", uri(&yol).ok_or("dosya yolu")?).build().map_err(|_| "playbin yok (gstreamer1.0-plugins-base)".to_string())?;
+        let yol = gecici_dosya(&m.bayt, &m.uzanti).ok_or(tr("geçici dosya yazılamadı"))?;
+        let oynat = gst::ElementFactory::make("playbin").property("uri", uri(&yol).ok_or(tr("dosya yolu"))?).build().map_err(|_| tr("playbin yok (gstreamer1.0-plugins-base)").to_string())?;
         let son: Arc<Mutex<Option<Kare>>> = Arc::new(Mutex::new(None));
         if m.video {
             let sink = rgba_sink();

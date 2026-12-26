@@ -7,6 +7,7 @@
 //! Ekran ve baskı tek sayfa düzeniyle (son bölüm) çizilir; bölümlerin kendi
 //! yön, kenar ve sütunları kaydedilen dosyada geçerlidir.
 
+use bacak_sdk::dil::{tr, trf};
 use std::cell::RefCell;
 use std::collections::HashMap;
 
@@ -19,7 +20,7 @@ thread_local! {
 
 pub fn blok(sectpr: String) -> Paragraf {
     let mut p = Paragraf::yeni_blok(BlokTuru::BolumSonu, sectpr, None);
-    p.etiket = "Bölüm sonu".into();
+    p.etiket = tr("Bölüm sonu").into();
     p
 }
 
@@ -59,13 +60,13 @@ pub fn gecisler(ps: &[Paragraf], son: BolumTuru) -> Vec<Option<BolumTuru>> {
 fn ozet(s: &Sayfa) -> String {
     let mut parca = vec![if s.yatay() { "yatay" } else { "dikey" }.to_string()];
     if s.sutun.sayi > 1 {
-        parca.push(format!("{} sütun", s.sutun.sayi));
+        parca.push(trf("{} sütun", &[&s.sutun.sayi]));
     }
     parca.join(", ")
 }
 
 pub fn etiket(p: &Paragraf, gecis: BolumTuru) -> String {
-    format!("Bölüm sonu ({}) · yukarıdaki bölüm: {}", gecis.ad(), ozet(&sayfasi(p)))
+    trf("Bölüm sonu ({}) · yukarıdaki bölüm: {}", &[&gecis.ad(), &ozet(&sayfasi(p))])
 }
 
 /// Bölüm sonu etiketlerini (tür sonraki bölümden) yeniler.
@@ -119,7 +120,7 @@ pub fn etkin_sayfayi_degistir(ui: &Uygulama, f: &dyn Fn(&mut Sayfa)) -> bool {
         crate::koy(j, p);
         yenile();
         crate::yazim::bitti(ui, false);
-        bildir(ui, format!("Bu bölüm: {}. Ekranda son bölümün sayfa düzeni gösterilir; bölüm ayarı kaydedilen dosyada geçerlidir.", ozet(&s)));
+        bildir(ui, trf("Bu bölüm: {}. Ekranda son bölümün sayfa düzeni gösterilir; bölüm ayarı kaydedilen dosyada geçerlidir.", &[&ozet(&s)]));
     }
     true
 }

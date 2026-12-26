@@ -5,6 +5,7 @@
 //! Ölçüler punto, renkler işaretli ARGB, sekme durakları Swing'in `TabStop`
 //! değerleridir. Biçim yalnız okunur; `sign.sgn` (e-imza) `eimza` ile denetlenir.
 
+use bacak_sdk::dil::{tr, trf};
 use std::collections::HashMap;
 use std::io::{Cursor, Read};
 use std::rc::Rc;
@@ -46,18 +47,18 @@ pub fn oku(bayt: &[u8]) -> Result<(Belge, Vec<eimza::Imza>, String), String> {
     // Eski evrak sıkıştırılmamış XML de olabilir.
     let ham = match parca(bayt, "content.xml") {
         Some(v) => v,
-        None if bayt.starts_with(b"PK") => return Err("UYAP evrakının içeriği (content.xml) bulunamadı".into()),
+        None if bayt.starts_with(b"PK") => return Err(tr("UYAP evrakının içeriği (content.xml) bulunamadı").into()),
         None => bayt.to_vec(),
     };
     let mut o = xml_oku(&String::from_utf8_lossy(&ham))?;
-    let mut ileti = String::from("UYAP evrakı açıldı; özgün dosya değiştirilmez.");
+    let mut ileti = String::from(tr("UYAP evrakı açıldı; özgün dosya değiştirilmez."));
     let imzalar = parca(bayt, "sign.sgn").map(|s| eimza::dogrula(&s, &ham)).unwrap_or_default();
     if !imzalar.is_empty() {
-        ileti.push_str(&format!(" {}. Ayrıntı: Koruma sekmesi, E-imzalar.", eimza::ozet(&imzalar)));
+        ileti.push_str(&trf(" {}. Ayrıntı: Koruma sekmesi, E-imzalar.", &[&eimza::ozet(&imzalar)]));
     }
     o.eksikler.dedup();
     if !o.eksikler.is_empty() {
-        ileti.push_str(&format!(" Gösterilemeyen: {}.", o.eksikler.join(", ")));
+        ileti.push_str(&trf(" Gösterilemeyen: {}.", &[&o.eksikler.join(", ")]));
     }
     Ok((o.belge, imzalar, ileti))
 }
@@ -75,10 +76,10 @@ fn xml_oku(xml: &str) -> Result<Okunan, String> {
         .chars()
         .map(|c| if (c < ' ' && !matches!(c, '\t' | '\n' | '\r')) || matches!(c, '\u{fffe}' | '\u{ffff}') { ' ' } else { c })
         .collect();
-    let doc = Document::parse(&xml).map_err(|e| format!("UYAP evrakının XML'i bozuk: {e}"))?;
+    let doc = Document::parse(&xml).map_err(|e| trf("UYAP evrakının XML'i bozuk: {}", &[&e]))?;
     let kok = doc.root_element();
     if !kok.has_tag_name("template") {
-        return Err("bu bir UYAP evrakı (UDF) değil".into());
+        return Err(tr("bu bir UYAP evrakı (UDF) değil").into());
     }
     let cocuk = |ad: &str| kok.children().find(|c| c.has_tag_name(ad));
     let metin: String = cocuk("content").map(|c| c.children().filter_map(|t| t.text()).collect()).unwrap_or_default();
@@ -88,7 +89,7 @@ fn xml_oku(xml: &str) -> Result<Okunan, String> {
     let mut belge = Belge { sayfa: sayfa_oku(kok), ..Default::default() };
     o.alan = belge.sayfa.alan();
     if kok.descendants().any(|n| n.has_tag_name("bgImage") && n.attribute("bgImageData").is_some_and(|v| !v.trim().is_empty())) {
-        o.eksikler.push("arka plan resmi");
+        o.eksikler.push(tr("arka plan resmi"));
     }
     let mut ps = Vec::new();
     if let Some(e) = cocuk("elements") {
@@ -320,7 +321,7 @@ impl<'a, 'i> Okuyucu<'a, 'i> {
         };
         if blok && !resimler.is_empty() && p.metin.chars().all(|c| c == RESIM_KARAKTERI || c.is_whitespace()) {
             for r in resimler {
-                let ham = crate::docx::resim_xml(&r.kimlik, 5000 + self.resim_sira, "Resim", r.en, r.boy);
+                let ham = crate::docx::resim_xml(&r.kimlik, 5000 + self.resim_sira, tr("Resim"), r.en, r.boy);
                 ps.push(Paragraf { hiza: p.hiza, ..Paragraf::yeni_blok(BlokTuru::Resim, ham, Some(r)) });
             }
             return;
@@ -393,7 +394,7 @@ impl<'a, 'i> Okuyucu<'a, 'i> {
                     }
                 };
                 if c >= EN_COK_SUTUN {
-                    self.eksikler.push("tablonun fazla sütunları");
+                    self.eksikler.push(tr("tablonun fazla sütunları"));
                     break;
                 }
                 let sagdaki = surenler.keys().filter(|k| **k > c).min().copied().unwrap_or(EN_COK_SUTUN);
@@ -444,7 +445,7 @@ impl<'a, 'i> Okuyucu<'a, 'i> {
         let mut ps = Vec::new();
         self.icindekiler(n, &mut ps);
         if n.descendants().any(|c| c.has_tag_name("image")) {
-            self.eksikler.push("üst/alt bilgideki resim");
+            self.eksikler.push(tr("üst/alt bilgideki resim"));
         }
         let metin = |p: &Paragraf| p.metin.replace(RESIM_KARAKTERI, "").replace(['\t', '\n'], " ").trim().to_string();
         let ilk = ps.iter().find(|p| !metin(p).is_empty());

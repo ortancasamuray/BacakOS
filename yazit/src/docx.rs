@@ -11,6 +11,7 @@
 //! paragraf/satır özellikleriyle yazılır. Kaynak yoksa Word, LibreOffice ve
 //! Yazıt'ın açtığı en küçük geçerli paket.
 
+use bacak_sdk::dil::{tr, trf};
 use std::collections::{HashMap, HashSet};
 use std::io::{Read, Seek, Write};
 use std::rc::Rc;
@@ -36,9 +37,9 @@ pub enum Hata {
 impl std::fmt::Display for Hata {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
-            Hata::Zip(e) => write!(f, "DOCX paketi okunamadı: {e}"),
+            Hata::Zip(e) => f.write_str(&trf("DOCX paketi okunamadı: {}", &[&e])),
             Hata::Io(e) => write!(f, "{e}"),
-            Hata::Xml(e) => write!(f, "DOCX içeriği bozuk: {e}"),
+            Hata::Xml(e) => f.write_str(&trf("DOCX içeriği bozuk: {}", &[&e])),
             Hata::Bicim(s) => write!(f, "{s}"),
         }
     }
@@ -86,7 +87,7 @@ pub fn oku<R: Read + Seek>(okuyucu: R) -> Result<Belge, Hata> {
         (&mut d).take(PARCA_SINIRI).read_to_end(&mut icerik)?;
         toplam += icerik.len() as u64;
         if toplam > TOPLAM_SINIR {
-            return Err(Hata::Bicim("Belge çok büyük"));
+            return Err(Hata::Bicim(tr("Belge çok büyük")));
         }
         parcalar.push((d.name().to_string(), icerik));
     }
@@ -96,7 +97,7 @@ pub fn oku<R: Read + Seek>(okuyucu: R) -> Result<Belge, Hata> {
             .find(|(a, _)| a == ad)
             .map(|(_, b)| String::from_utf8_lossy(b).into_owned())
     };
-    let govde = metin("word/document.xml").ok_or(Hata::Bicim("Bu bir Word belgesi değil (word/document.xml yok)"))?;
+    let govde = metin("word/document.xml").ok_or(Hata::Bicim(tr("Bu bir Word belgesi değil (word/document.xml yok)")))?;
     let stiller = metin("word/styles.xml").unwrap_or_default();
     let bag = Baglam::paketten(&parcalar);
     let mut belge = oku_xml_ile(&govde, &stiller, &bag)?;
@@ -186,7 +187,7 @@ fn bilgileri_oku(belge: &mut Belge, parcalar: &[(String, Vec<u8>)], hedef: &dyn 
                 bilgi.numara = Some(hiza);
                 bilgi.bicim = if alanlar.contains("NUMPAGES") {
                     2
-                } else if metin.contains("Sayfa") {
+                } else if metin.contains("Sayfa") || metin.contains(tr("Sayfa")) {
                     1
                 } else if metin.trim().starts_with('-') {
                     3
@@ -273,7 +274,7 @@ pub fn oku_xml_ile(govde: &str, stiller: &str, bag: &Baglam) -> Result<Belge, Ha
     let body = doc
         .descendants()
         .find(|n| w(n, "body"))
-        .ok_or(Hata::Bicim("Belge gövdesi (w:body) yok"))?;
+        .ok_or(Hata::Bicim(tr("Belge gövdesi (w:body) yok")))?;
 
     // Gövdenin başı: kök öğe ad alanlarıyla birlikte; w: öneki başka bir
     // ada bağlıysa ya da tanımsızsa bizim ürettiğimiz w: öğeleri için eklenir.
@@ -955,7 +956,7 @@ fn blok_tanimi(n: Node) -> Option<(String, String)> {
             .children()
             .find(|c| w(c, "tr"))
             .map_or(0, |tr| tr.children().filter(|c| w(c, "tc")).count());
-        return Some((format!("Tablo · {satir}×{sutun}"), metin()));
+        return Some((trf("Tablo · {}×{}", &[&satir, &sutun]), metin()));
     }
     if w(&n, "sdt") {
         let galeri = n
@@ -964,18 +965,18 @@ fn blok_tanimi(n: Node) -> Option<(String, String)> {
             .and_then(|d| w_attr(&d, "val"))
             .unwrap_or("");
         let etiket = if galeri.contains("Table of Contents") {
-            "İçindekiler"
+            tr("İçindekiler")
         } else if galeri.contains("Cover") {
-            "Kapak sayfası"
+            tr("Kapak sayfası")
         } else {
-            "İçerik denetimi"
+            tr("İçerik denetimi")
         };
         return Some((etiket.into(), metin()));
     }
     // Metin taşıyan diğer bloklar (değişiklik izlemedeki paragraflar, altChunk…).
     let m = metin();
     if !m.is_empty() || matches!(ad, "altChunk" | "AlternateContent") {
-        return Some(("Korunan içerik".into(), m));
+        return Some((tr("Korunan içerik").into(), m));
     }
     None
 }
@@ -1266,13 +1267,13 @@ fn satir_ogesi_nedeni(c: Node) -> Option<&'static str> {
     if c.tag_name().namespace() != Some(W) {
         return Some(match c.tag_name().name() {
             "AlternateContent" => "resim",
-            _ => "korunan içerik",
+            _ => tr("korunan içerik"),
         });
     }
     match c.tag_name().name() {
         "rPr" | "t" | "tab" | "cr" | "lastRenderedPageBreak" | "noBreakHyphen" | "softHyphen" => None,
         // Sayfa/sütun sonu düz satır sonuna dönüşmesin.
-        "br" => w_attr(&c, "type").filter(|t| *t != "textWrapping").map(|_| "sayfa sonu"),
+        "br" => w_attr(&c, "type").filter(|t| *t != "textWrapping").map(|_| tr("sayfa sonu")),
         "drawing" | "pict" | "object" => Some("resim"),
         "fldChar" | "instrText" | "delInstrText" => Some("alan"),
         "footnoteReference" | "endnoteReference" | "footnoteRef" | "endnoteRef" | "separator"
@@ -1280,9 +1281,9 @@ fn satir_ogesi_nedeni(c: Node) -> Option<&'static str> {
         "commentReference" | "delText" => None,
         "annotationRef" => Some("yorum"),
         "sym" => Some("simge"),
-        "ptab" => Some("konumlu sekme"),
-        "ruby" => Some("ruby metni"),
-        _ => Some("korunan içerik"),
+        "ptab" => Some(tr("konumlu sekme")),
+        "ruby" => Some(tr("ruby metni")),
+        _ => Some(tr("korunan içerik")),
     }
 }
 
@@ -1290,20 +1291,20 @@ fn satir_ogesi_nedeni(c: Node) -> Option<&'static str> {
 fn paragraf_ogesi_nedeni(c: Node) -> Option<&'static str> {
     if c.tag_name().namespace() != Some(W) {
         return Some(match c.tag_name().name() {
-            "oMath" | "oMathPara" => "formül",
+            "oMath" | "oMathPara" => tr("formül"),
             "AlternateContent" => "resim",
-            _ => "korunan içerik",
+            _ => tr("korunan içerik"),
         });
     }
     match c.tag_name().name() {
         "pPr" | "r" | "proofErr" | "bookmarkStart" | "bookmarkEnd" => None,
-        "hyperlink" => Some("köprü"),
+        "hyperlink" => Some(tr("köprü")),
         "ins" | "del" | "moveFrom" | "moveTo" | "moveFromRangeStart" | "moveFromRangeEnd"
-        | "moveToRangeStart" | "moveToRangeEnd" => Some("değişiklik izleme"),
+        | "moveToRangeStart" | "moveToRangeEnd" => Some(tr("değişiklik izleme")),
         "fldSimple" => Some("alan"),
         "commentRangeStart" | "commentRangeEnd" => Some("yorum"),
-        "sdt" | "customXml" | "smartTag" => Some("içerik denetimi"),
-        _ => Some("korunan içerik"),
+        "sdt" | "customXml" | "smartTag" => Some(tr("içerik denetimi")),
+        _ => Some(tr("korunan içerik")),
     }
 }
 
@@ -1692,7 +1693,7 @@ fn paragraf_oku(p: Node, kaynak: &str, adlar: &HashMap<String, String>, bag: &Ba
         if let Some(rpr) = cocuk(ppr, "rPr") {
             par.isaret = cocuk(rpr, "ins").map(|n| iz_oku(n, IzTuru::Ekleme)).or_else(|| cocuk(rpr, "del").map(|n| iz_oku(n, IzTuru::Silme)));
             if cocuk(rpr, "moveFrom").is_some() || cocuk(rpr, "moveTo").is_some() {
-                neden("değişiklik izleme");
+                neden(tr("değişiklik izleme"));
             }
         }
     }
@@ -1720,7 +1721,7 @@ fn paragraf_oku(p: Node, kaynak: &str, adlar: &HashMap<String, String>, bag: &Ba
             }
         } else if w(&c, "hyperlink") {
             if kopru_oku(c, bag).is_none() {
-                neden("köprü");
+                neden(tr("köprü"));
             }
         } else if w(&c, "fldSimple") {
             if w_attr(&c, "instr").and_then(alan_kodu).is_none() || !c.descendants().any(|d| w(&d, "r")) {
@@ -1730,7 +1731,7 @@ fn paragraf_oku(p: Node, kaynak: &str, adlar: &HashMap<String, String>, bag: &Ba
             // Yalnız satırları saran izlenen değişiklik düzenlenebilir.
             let sade = c.children().filter(|x| x.is_element()).all(|x| w(&x, "r") || w(&x, "commentRangeStart") || w(&x, "commentRangeEnd"));
             if !sade || c.descendants().any(|d| w(&d, "fldChar") || w(&d, "instrText") || w(&d, "delInstrText")) {
-                neden("değişiklik izleme");
+                neden(tr("değişiklik izleme"));
             }
         } else if w(&c, "commentRangeStart") || w(&c, "commentRangeEnd") {
             let id = w_attr(&c, "id").and_then(|v| v.parse::<u32>().ok());
@@ -1869,13 +1870,13 @@ fn paragraf_oku(p: Node, kaynak: &str, adlar: &HashMap<String, String>, bag: &Ba
     // Yalnız resim, sayfa sonu ya da çizgi olan paragraf Yazıt'ta kendisi gösterilir.
     // Şekil, grafik, denklem ve form denetimi de Yazıt'ın kendi bloklarıdır.
     let bos = par.metin.trim().is_empty();
-    let form = (nedenler == ["içerik denetimi"]).then(|| nesne::form_oku(p))
+    let form = (nedenler == [tr("içerik denetimi")]).then(|| nesne::form_oku(p))
     .flatten();
     let blok: Option<(BlokTuru, Option<Rc<Resim>>, Option<Nesne>)> = if let Some(n) = form {
         Some((BlokTuru::Nesne, None, Some(n)))
     } else if !bos {
         None
-    } else if nedenler == ["sayfa sonu"] {
+    } else if nedenler == [tr("sayfa sonu")] {
         Some((BlokTuru::SayfaSonu, None, None))
     } else if nedenler == ["resim"] {
         resim_oku(p)
@@ -1886,7 +1887,7 @@ fn paragraf_oku(p: Node, kaynak: &str, adlar: &HashMap<String, String>, bag: &Ba
                     (BlokTuru::Nesne, None, Some(Nesne::Grafik(nesne::Grafik { kimlik: k, ..Default::default() })))
                 })
             })
-    } else if nedenler == ["formül"] {
+    } else if nedenler == [tr("formül")] {
         denklem::oku(p).map(|d| (BlokTuru::Nesne, None, Some(Nesne::Denklem(d))))
     } else if nedenler.is_empty() && par.kenarlik.is_some_and(|k| k.kenarlar == crate::belge::ALT && k.golge.is_none()) {
         Some((BlokTuru::Cizgi, None, None))
@@ -2126,7 +2127,7 @@ fn ek_parcalar(belge: &Belge, yeni: bool) -> (Vec<EkParca>, Vec<(&'static str, O
     let zaman = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_nanos() as u64);
     let mut basvuru = Vec::new();
     for (b, ust) in [(&belge.ust, true), (&belge.alt, false)] {
-        let (etiket, tur, kisa) = if ust { ("headerReference", "header", "Ust") } else { ("footerReference", "footer", "Alt") };
+        let (etiket, tur, kisa) = if ust { ("headerReference", "header", "Ust") } else { ("footerReference", "footer", tr("Alt")) };
         if !(b.degisti || yeni) {
             continue;
         }
@@ -2809,7 +2810,7 @@ fn parca_xml(metin: &str, bicim: &Bicim, ids: &mut StilKimlik, x: &mut String) {
             x.push_str(&format!(r#"<w:{} w:id="{id}"/></w:r>"#, if n.son { "endnoteReference" } else { "footnoteReference" }));
         }
         AlanTuru::Resim(r) => {
-            let p = resim_xml(&r.kimlik, 7000 + alan.kimlik as u32, "Resim", r.en, r.boy);
+            let p = resim_xml(&r.kimlik, 7000 + alan.kimlik as u32, tr("Resim"), r.en, r.boy);
             if let (Some(b), Some(s)) = (p.find("<w:r>"), p.rfind("</w:p>")) {
                 x.push_str(&p[b..s]);
             }

@@ -5,6 +5,7 @@
 //! Kaydederken dosya adı yazılır, biçim (uzantı) seçilir; aynı adda dosya
 //! varsa üzerine yazmadan önce sorulur.
 
+use bacak_sdk::dil::{tr, trf};
 use std::cell::RefCell;
 use std::path::{Path, PathBuf};
 use std::rc::Rc;
@@ -14,6 +15,7 @@ use slint::{ModelRc, SharedString, VecModel};
 use crate::{DpOge, DpYer, Uygulama, YolModu};
 
 /// Dosya adı yazılabilen (kaydetme) pencerede seçilebilecek biçimler: (etiket, uzantı).
+// dil: tablo-blok
 fn bicimler(mod_: YolModu) -> &'static [(&'static str, &'static str)] {
     match mod_ {
         YolModu::Kaydet => &[("Word belgesi (.docx)", "docx"), ("OpenDocument metni (.odt)", "odt"), ("Düz metin (.txt)", "txt"), ("Word şablonu (.dotx)", "dotx")],
@@ -25,6 +27,7 @@ fn bicimler(mod_: YolModu) -> &'static [(&'static str, &'static str)] {
         _ => &[],
     }
 }
+// dil: son
 
 /// Açarken listelenen dosya uzantıları.
 fn acilanlar(mod_: YolModu) -> &'static [&'static str] {
@@ -41,16 +44,16 @@ fn acilanlar(mod_: YolModu) -> &'static [&'static str] {
 
 fn baslik(mod_: YolModu) -> &'static str {
     match mod_ {
-        YolModu::Ac => "Belge aç",
-        YolModu::Kaydet | YolModu::TabloKaydet | YolModu::SunumKaydet => "Farklı kaydet",
-        YolModu::Resim | YolModu::SunumResim | YolModu::TabloResim => "Resim ekle",
-        YolModu::SunumArka => "Arka plan resmi",
-        YolModu::SunumMedya => "Ses ya da video ekle",
-        YolModu::Metin => "Dosyadan metin",
-        YolModu::BirlestirVeri => "Adres mektup: veri dosyası (ilk satır alan adları)",
-        YolModu::AnahtarAl => "Kişi ekle: açık anahtar dosyası",
-        YolModu::AnahtarVer => "Açık anahtarı dışa aktar",
-        YolModu::Pdf | YolModu::SunumPdf => "PDF olarak kaydet",
+        YolModu::Ac => tr("Belge aç"),
+        YolModu::Kaydet | YolModu::TabloKaydet | YolModu::SunumKaydet => tr("Farklı kaydet"),
+        YolModu::Resim | YolModu::SunumResim | YolModu::TabloResim => tr("Resim ekle"),
+        YolModu::SunumArka => tr("Arka plan resmi"),
+        YolModu::SunumMedya => tr("Ses ya da video ekle"),
+        YolModu::Metin => tr("Dosyadan metin"),
+        YolModu::BirlestirVeri => tr("Adres mektup: veri dosyası (ilk satır alan adları)"),
+        YolModu::AnahtarAl => tr("Kişi ekle: açık anahtar dosyası"),
+        YolModu::AnahtarVer => tr("Açık anahtarı dışa aktar"),
+        YolModu::Pdf | YolModu::SunumPdf => tr("PDF olarak kaydet"),
     }
 }
 
@@ -103,12 +106,12 @@ pub fn kullanici_dizini(anahtar: &str, varsayilan: &str) -> PathBuf {
 /// Yerler: (yol, ad, tür). Yalnız var olanlar; USB bellekler /media ve /run/media'dan.
 fn yerleri_bul(belge_klasoru: Option<&Path>) -> Vec<(PathBuf, String, i32)> {
     let ev = ev();
-    let mut v = vec![(ev.clone(), "Ev".to_string(), 0)];
+    let mut v = vec![(ev.clone(), tr("Ev").to_string(), 0)];
     for (anahtar, varsayilan, ad, tur) in [
-        ("DOCUMENTS", "Belgeler", "Belgeler", 1),
-        ("DESKTOP", "Masaüstü", "Masaüstü", 2),
-        ("DOWNLOAD", "İndirilenler", "İndirilenler", 3),
-        ("PICTURES", "Resimler", "Resimler", 4),
+        ("DOCUMENTS", tr("Belgeler"), tr("Belgeler"), 1),
+        ("DESKTOP", tr("Masaüstü"), tr("Masaüstü"), 2),
+        ("DOWNLOAD", tr("İndirilenler"), tr("İndirilenler"), 3),
+        ("PICTURES", tr("Resimler"), tr("Resimler"), 4),
     ] {
         let d = kullanici_dizini(anahtar, varsayilan);
         if d.is_dir() && !v.iter().any(|(y, ..)| *y == d) {
@@ -116,7 +119,7 @@ fn yerleri_bul(belge_klasoru: Option<&Path>) -> Vec<(PathBuf, String, i32)> {
         }
     }
     if let Some(b) = belge_klasoru.filter(|b| b.is_dir() && !v.iter().any(|(y, ..)| y == b)) {
-        v.push((b.to_path_buf(), "Belgenin klasörü".to_string(), 5));
+        v.push((b.to_path_buf(), tr("Belgenin klasörü").to_string(), 5));
     }
     let kullanici = std::env::var("USER").unwrap_or_default();
     for kok in [PathBuf::from("/media").join(&kullanici), PathBuf::from("/run/media").join(&kullanici)] {
@@ -134,7 +137,7 @@ fn yerleri_bul(belge_klasoru: Option<&Path>) -> Vec<(PathBuf, String, i32)> {
 fn gorunen_yol(p: &Path) -> String {
     let ev = ev();
     match p.strip_prefix(&ev) {
-        Ok(geri) if geri.as_os_str().is_empty() => "Ev".into(),
+        Ok(geri) if geri.as_os_str().is_empty() => tr("Ev").into(),
         Ok(geri) => format!("Ev / {}", geri.to_string_lossy().replace('/', " / ")),
         Err(_) => p.display().to_string(),
     }
@@ -158,11 +161,11 @@ pub fn ac(ui: &Uygulama, mod_: YolModu, belge_yolu: Option<PathBuf>, onerilen_ad
         .or_else(|| SON.with(|s| s.borrow().clone()).filter(|k| k.is_dir()))
         .or_else(|| {
             let d = if matches!(mod_, YolModu::Resim | YolModu::SunumResim | YolModu::SunumArka | YolModu::TabloResim) {
-                kullanici_dizini("PICTURES", "Resimler")
+                kullanici_dizini("PICTURES", tr("Resimler"))
             } else if mod_ == YolModu::SunumMedya {
-                kullanici_dizini("VIDEOS", "Videolar")
+                kullanici_dizini("VIDEOS", tr("Videolar"))
             } else {
-                kullanici_dizini("DOCUMENTS", "Belgeler")
+                kullanici_dizini("DOCUMENTS", tr("Belgeler"))
             };
             d.is_dir().then_some(d)
         })
@@ -180,7 +183,7 @@ pub fn ac(ui: &Uygulama, mod_: YolModu, belge_yolu: Option<PathBuf>, onerilen_ad
     ui.set_dp_yerler(ModelRc::new(VecModel::from(yerler.iter().map(|(_, ad, tur)| DpYer { ad: ad.into(), tur: *tur }).collect::<Vec<_>>())));
     ui.set_dp_baslik(baslik(mod_).into());
     ui.set_dp_kaydet(kaydetme_mi(mod_));
-    ui.set_dp_bicimler(ModelRc::new(VecModel::from(liste.iter().map(|(e, _)| SharedString::from(*e)).collect::<Vec<_>>())));
+    ui.set_dp_bicimler(ModelRc::new(VecModel::from(liste.iter().map(|(e, _)| SharedString::from(tr(e))).collect::<Vec<_>>())));
     ui.set_dp_bicim(bicim as i32);
     ui.set_dp_ad(ad.into());
     ui.set_dp_klasor_girdi(false);
@@ -218,7 +221,7 @@ fn git(ui: &Uygulama, klasor: PathBuf) {
                 }
             }
         }
-        Err(e) => uyari = format!("Bu klasör açılamadı: {e}"),
+        Err(e) => uyari = trf("Bu klasör açılamadı: {}", &[&e]),
     }
     let sira = |a: &(String, String), b: &(String, String)| a.0.to_lowercase().cmp(&b.0.to_lowercase());
     klasorler.sort_by(sira);
@@ -233,13 +236,13 @@ fn git(ui: &Uygulama, klasor: PathBuf) {
         model.push(DpOge { ad: ad.as_str().into(), bilgi: bilgi.into(), klasor: false });
         ogeler.push((ad, false));
     }
-    let bos = if kaydetme_mi(mod_) { "Bu klasörde bu biçimde dosya yok." } else { "Bu klasörde açılabilecek dosya yok." };
+    let bos = if kaydetme_mi(mod_) { tr("Bu klasörde bu biçimde dosya yok.") } else { tr("Bu klasörde açılabilecek dosya yok.") };
     ui.set_dp_bos_metni(bos.into());
     ui.set_dp_ogeler(ModelRc::new(VecModel::from(model)));
     ui.set_dp_klasor(gorunen_yol(&klasor).into());
     ui.set_dp_yer(yerler.iter().position(|y| *y == klasor).map_or(-1, |i| i as i32));
     ui.set_dp_uyari(uyari.into());
-    ui.set_dp_onay_metni("Kaydet".into());
+    ui.set_dp_onay_metni(tr("Kaydet").into());
     hal(|h| {
         h.klasor = klasor;
         h.ogeler = ogeler;
@@ -286,14 +289,14 @@ pub fn bicim_sec(ui: &Uygulama, i: i32) {
 pub fn ad_degisti(ui: &Uygulama) {
     if hal(|h| h.uzerine.take()).flatten().is_some() {
         ui.set_dp_uyari("".into());
-        ui.set_dp_onay_metni("Kaydet".into());
+        ui.set_dp_onay_metni(tr("Kaydet").into());
     }
 }
 
 pub fn yeni_klasor(ui: &Uygulama, ad: &str) {
     let ad = ad.trim();
     if ad.is_empty() || ad.contains('/') || ad == "." || ad == ".." {
-        ui.set_dp_uyari("Klasör adı boş olamaz, \"/\" içeremez.".into());
+        ui.set_dp_uyari(tr("Klasör adı boş olamaz, \"/\" içeremez.").into());
         return;
     }
     let Some(klasor) = hal(|h| h.klasor.clone()) else { return };
@@ -303,7 +306,7 @@ pub fn yeni_klasor(ui: &Uygulama, ad: &str) {
             ui.set_dp_klasor_girdi(false);
             git(ui, yeni);
         }
-        Err(e) => ui.set_dp_uyari(format!("Klasör oluşturulamadı: {e}").into()),
+        Err(e) => ui.set_dp_uyari(trf("Klasör oluşturulamadı: {}", &[&e]).into()),
     }
 }
 
@@ -313,7 +316,7 @@ pub fn onay(ui: &Uygulama) {
     let liste = bicimler(mod_);
     let yazilan = ui.get_dp_ad().trim().to_string();
     if yazilan.is_empty() {
-        ui.set_dp_uyari("Dosya adını yazın.".into());
+        ui.set_dp_uyari(tr("Dosya adını yazın.").into());
         return;
     }
     // Adda klasör de yazılabilir (~/Belgeler/ödev, ../yedek/ödev).
@@ -323,7 +326,7 @@ pub fn onay(ui: &Uygulama) {
     };
     let (dizin, ad) = (ham.parent().map(Path::to_path_buf).unwrap_or(klasor), ham.file_name().map(|a| a.to_string_lossy().into_owned()).unwrap_or_default());
     if ad.is_empty() || ad == "." || ad == ".." {
-        ui.set_dp_uyari("Geçerli bir dosya adı yazın.".into());
+        ui.set_dp_uyari(tr("Geçerli bir dosya adı yazın.").into());
         return;
     }
     // Adda bilinen bir uzantı yazıldıysa o biçim seçilir.
@@ -341,17 +344,17 @@ pub fn onay(ui: &Uygulama) {
         ui.set_dp_bicim(bicim as i32);
     }
     if !dizin.is_dir() {
-        ui.set_dp_uyari(format!("Klasör yok: {}", gorunen_yol(&dizin)).into());
+        ui.set_dp_uyari(trf("Klasör yok: {}", &[&gorunen_yol(&dizin)]).into());
         return;
     }
     if yol.is_dir() {
-        ui.set_dp_uyari("Bu adda bir klasör var; başka bir ad yazın.".into());
+        ui.set_dp_uyari(tr("Bu adda bir klasör var; başka bir ad yazın.").into());
         return;
     }
     if yol.exists() && uzerine.as_deref() != Some(yol.as_path()) {
         let ad = yol.file_name().map(|a| a.to_string_lossy().into_owned()).unwrap_or_default();
-        ui.set_dp_uyari(format!("“{ad}” zaten var. Üzerine yazmak için yeniden dokunun.").into());
-        ui.set_dp_onay_metni("Üzerine yaz".into());
+        ui.set_dp_uyari(trf("“{}” zaten var. Üzerine yazmak için yeniden dokunun.", &[&ad]).into());
+        ui.set_dp_onay_metni(tr("Üzerine yaz").into());
         hal(|h| h.uzerine = Some(yol));
         return;
     }

@@ -3,6 +3,7 @@
 //! yüklenir; hatalı kelimelerin altı kırmızı dalgalı çizilir, bağlam
 //! menüsünde öneriler, "Yok say" ve "Sözlüğe ekle" çıkar.
 
+use bacak_sdk::dil::{tr, trf};
 use std::cell::RefCell;
 use std::collections::{HashMap, HashSet};
 use std::ops::Range;
@@ -145,7 +146,7 @@ pub fn baslat(ui: &Uygulama) {
 fn yukle(ui: &Uygulama, soyle: bool) {
     if SOZLUK.get().is_some() {
         if sozluk().is_none() && soyle {
-            bildir(ui, "Türkçe sözlük bulunamadı: hunspell-tr paketini kurun.");
+            bildir(ui, tr("Türkçe sözlük bulunamadı: hunspell-tr paketini kurun."));
         }
         return;
     }
@@ -162,7 +163,7 @@ fn yukle(ui: &Uygulama, soyle: bool) {
                 crate::yeniden_diz();
             } else if let Some(ui) = zayif.upgrade() {
                 if soyle {
-                    bildir(&ui, "Türkçe sözlük bulunamadı: hunspell-tr paketini kurun.");
+                    bildir(&ui, tr("Türkçe sözlük bulunamadı: hunspell-tr paketini kurun."));
                 }
             }
         });
@@ -307,7 +308,7 @@ fn kullaniciya_ekle(ui: &Uygulama, kelime: &str) {
             m.push('\n');
             let _ = y.parent().map(std::fs::create_dir_all);
             if std::fs::write(&y, m).is_err() {
-                bildir(ui, "Kullanıcı sözlüğü kaydedilemedi.");
+                bildir(ui, tr("Kullanıcı sözlüğü kaydedilemedi."));
             }
         }
     }
@@ -317,7 +318,7 @@ fn kullaniciya_ekle(ui: &Uygulama, kelime: &str) {
 /// Sonraki yazım hatasını seçer (belge sonundan başa döner).
 fn sonraki(ui: &Uygulama) {
     if sozluk().is_none() {
-        return bildir(ui, if YUKLENIYOR.load(Ordering::SeqCst) && SOZLUK.get().is_none() { "Sözlük yükleniyor…" } else { "Türkçe sözlük bulunamadı: hunspell-tr paketini kurun." });
+        return bildir(ui, if YUKLENIYOR.load(Ordering::SeqCst) && SOZLUK.get().is_none() { tr("Sözlük yükleniyor…") } else { tr("Türkçe sözlük bulunamadı: hunspell-tr paketini kurun.") });
     }
     let (k, c) = yazim::konum();
     let (_, b) = yazim::sirala(k, c);
@@ -329,10 +330,10 @@ fn sonraki(ui: &Uygulama) {
         if let Some(r) = hata {
             durum(|d| d.capa = Konum { p: i, b: r.start });
             yazim::imlec_koy(ui, Konum { p: i, b: r.end }, true);
-            return bildir(ui, "Öneriler için kelimeye uzun basın ya da sağ tıklayın.");
+            return bildir(ui, tr("Öneriler için kelimeye uzun basın ya da sağ tıklayın."));
         }
     }
-    bildir(ui, "Yazım hatası bulunamadı.");
+    bildir(ui, tr("Yazım hatası bulunamadı."));
 }
 
 pub fn komut(ui: &Uygulama, k: &str) {
@@ -359,7 +360,7 @@ pub fn komut(ui: &Uygulama, k: &str) {
         "ekle" => {
             if let Some(k) = ile(|d| d.menudeki.clone()).and_then(|(i, r)| satir(i as i32).map(|(_, p)| p.metin[r].to_string())) {
                 kullaniciya_ekle(ui, &k);
-                bildir(ui, format!("“{k}” sözlüğe eklendi."));
+                bildir(ui, trf("“{}” sözlüğe eklendi.", &[&k]));
             }
         }
         _ => {

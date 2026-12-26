@@ -10,6 +10,7 @@
 //! Yazarken Yazıt'ın stilleri ODF'nin standart stillerine eşlenir (Başlık 1–3
 //! → `Heading_20_1..3`, Alıntı → `Quotations`, Madde → madde listesi).
 
+use bacak_sdk::dil::{tr, trf};
 use std::collections::{HashMap, HashSet};
 use std::io::{Cursor, Read, Seek, Write};
 use std::rc::Rc;
@@ -74,7 +75,7 @@ pub enum Hata {
 impl std::fmt::Display for Hata {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
-            Hata::Zip(e) => write!(f, "ODT paketi okunamadı: {e}"),
+            Hata::Zip(e) => f.write_str(&trf("ODT paketi okunamadı: {}", &[&e])),
             Hata::Io(e) => write!(f, "{e}"),
             Hata::Xml(e) => write!(f, "ODT XML'i bozuk: {e}"),
             Hata::Bicim(e) => write!(f, "{e}"),
@@ -675,7 +676,7 @@ impl<'a> Okuyucu<'a> {
                     }
                     "sequence" => {
                         let mut yb = b.clone();
-                        let etiket = c.attribute((TEXT, "name")).unwrap_or("Şekil").to_string();
+                        let etiket = c.attribute((TEXT, "name")).unwrap_or(tr("Şekil")).to_string();
                         yb.alan = Some(Alan::yeni(AlanTuru::Sira { etiket, kod: String::new() }));
                         t.ekle(&duz_metin(c), &self.etkin(&yb));
                     }
@@ -752,7 +753,7 @@ impl<'a> Okuyucu<'a> {
         };
         let mut p = Paragraf::yeni_blok(BlokTuru::Genel, String::new(), None);
         p.ozgun.clear();
-        p.etiket = "Çizim".into();
+        p.etiket = tr("Çizim").into();
         p.metin = duz_metin(c);
         // Gövdede yüzen çizim bir paragrafa bağlı durmalı.
         p.odf = Some(Rc::new(OdfHam { xml: format!(r#"<text:p text:style-name="Standard">{}</text:p>"#, h.xml), ..(*h).clone() }));
@@ -924,7 +925,7 @@ impl<'a> Okuyucu<'a> {
             // Çizim, metin kutusu, grafik: paragraf olduğu gibi korunur.
             let mut p = Paragraf::yeni_blok(BlokTuru::Genel, String::new(), None);
             p.ozgun.clear();
-            p.etiket = "Çizim".into();
+            p.etiket = tr("Çizim").into();
             p.metin = duz_metin(n);
             p.odf = self.ham(n);
             if p.odf.is_some() || !p.metin.is_empty() {
@@ -939,7 +940,7 @@ impl<'a> Okuyucu<'a> {
         if !t.cizimler.is_empty() && t.metin.trim().is_empty() && t.resimler.is_empty() {
             let mut p = Paragraf::yeni_blok(BlokTuru::Genel, String::new(), None);
             p.ozgun.clear();
-            p.etiket = "Çizim".into();
+            p.etiket = tr("Çizim").into();
             p.metin = t.cizimler.iter().map(|c| c.metin.as_str()).filter(|m| !m.is_empty()).collect::<Vec<_>>().join("\n");
             p.odf = self.ham(n);
             if p.odf.is_some() {
@@ -1043,7 +1044,7 @@ impl<'a> Okuyucu<'a> {
             return p;
         }
         let mut p = Paragraf::yeni_blok(BlokTuru::Genel, tablo_docx(&satirlar), None);
-        p.etiket = format!("Tablo · {}×{}", satirlar.len(), sutun);
+        p.etiket = trf("Tablo · {}×{}", &[&satirlar.len(), &sutun]);
         p.metin = onizleme(satirlar.iter().flatten().flat_map(|h| h.lines()));
         p.odf = self.ham(n);
         p.duzelt();
@@ -1055,7 +1056,7 @@ impl<'a> Okuyucu<'a> {
         let satirlar: Vec<String> = govde
             .map(|g| g.descendants().filter(|d| ozel_mi(d, TEXT, "p")).map(|d| duz_metin(d).replace('\t', " ")).filter(|s| !s.trim().is_empty()).collect())
             .unwrap_or_default();
-        let figur = (etiket == crate::kaynakca::FIGURLER).then(|| n.descendants().find_map(|d| d.attribute((TEXT, "caption-sequence-name"))).unwrap_or("Şekil").to_string());
+        let figur = (etiket == crate::kaynakca::FIGURLER).then(|| n.descendants().find_map(|d| d.attribute((TEXT, "caption-sequence-name"))).unwrap_or(tr("Şekil")).to_string());
         let mut p = Paragraf::yeni_blok(BlokTuru::Genel, dizin_docx(figur.as_deref()), None);
         p.etiket = etiket.into();
         p.metin = format!("{etiket}\n{}", satirlar.join("\n"));
@@ -1081,7 +1082,7 @@ impl<'a> Okuyucu<'a> {
                 }
             }
             (Some(TEXT), "alphabetical-index" | "bibliography" | "object-index" | "user-index") => {
-                let mut p = self.dizin(c, "Dizin");
+                let mut p = self.dizin(c, tr("Dizin"));
                 p.ozgun.clear();
                 cikti.push(p);
             }
@@ -1090,7 +1091,7 @@ impl<'a> Okuyucu<'a> {
             (Some(DRAW), _) => {
                 let mut p = Paragraf::yeni_blok(BlokTuru::Genel, String::new(), None);
                 p.ozgun.clear();
-                p.etiket = "Çizim".into();
+                p.etiket = tr("Çizim").into();
                 p.odf = self.ham(c);
                 p.duzelt();
                 cikti.push(p);
@@ -1329,7 +1330,7 @@ pub fn oku<R: Read + Seek>(okuyucu: R) -> Result<Belge, Hata> {
         }
         toplam += f.size();
         if toplam > 512 << 20 {
-            return Err(Hata::Bicim("ODT paketi çok büyük.".into()));
+            return Err(Hata::Bicim(tr("ODT paketi çok büyük.").into()));
         }
         let mut v = Vec::with_capacity(f.size() as usize);
         f.read_to_end(&mut v)?;
@@ -1339,7 +1340,7 @@ pub fn oku<R: Read + Seek>(okuyucu: R) -> Result<Belge, Hata> {
         return Err(Hata::Bicim("SIFRELI".into()));
     }
     let metin = |ad: &str| -> Result<String, Hata> {
-        dosyalar.get(ad).map(|v| String::from_utf8_lossy(v).into_owned()).ok_or_else(|| Hata::Bicim(format!("ODT paketinde {ad} yok.")))
+        dosyalar.get(ad).map(|v| String::from_utf8_lossy(v).into_owned()).ok_or_else(|| Hata::Bicim(trf("ODT paketinde {} yok.", &[&ad])))
     };
     let icerik = metin("content.xml")?;
     let stiller = metin("styles.xml").unwrap_or_default();
@@ -1370,7 +1371,7 @@ pub fn oku<R: Read + Seek>(okuyucu: R) -> Result<Belge, Hata> {
         .root_element()
         .descendants()
         .find(|n| n.has_tag_name((OFFICE, "text")))
-        .ok_or_else(|| Hata::Bicim("Bu bir metin belgesi değil (office:text yok).".into()))?;
+        .ok_or_else(|| Hata::Bicim(tr("Bu bir metin belgesi değil (office:text yok).").into()))?;
     let izler = govde.children().find(|c| c.has_tag_name((TEXT, "tracked-changes")));
     if let Some(n) = izler {
         ok.degisiklikleri_oku(n);
@@ -1959,7 +1960,7 @@ impl<'a> Yazici<'a> {
         x.push_str(if etiket == "h" { "</text:h>" } else { "</text:p>" });
         // Word'den gelen kilitli paragrafın içindeki öğeler yazıya dönüşmez.
         if p.tur == Tur::Kilitli {
-            for (anahtar, ad) in [("resim", "satır içi resimler"), ("yorum", "yorumlar"), ("formül", "Word formülleri"), ("dipnot", "Word dipnotları"), ("değişiklik", "izlenen değişiklikler")] {
+            for (anahtar, ad) in [("resim", tr("satır içi resimler")), ("yorum", "yorumlar"), (tr("formül"), tr("Word formülleri")), ("dipnot", tr("Word dipnotları")), (tr("değişiklik"), tr("izlenen değişiklikler"))] {
                 if p.etiket.contains(anahtar) {
                     self.kayip.insert(ad);
                 }
@@ -2127,14 +2128,14 @@ impl<'a> Yazici<'a> {
         let figur = p.etiket == crate::kaynakca::FIGURLER;
         let satirlar: Vec<&str> = p.metin.lines().skip(1).filter(|s| !s.trim().is_empty()).collect();
         let (oge, kaynak, baslik) = if figur {
-            ("illustration-index", r#"<text:illustration-index-source text:caption-sequence-name="Şekil"><text:index-title-template text:style-name="Illustration_20_Index_20_Heading">Figürler tablosu</text:index-title-template><text:illustration-index-entry-template text:style-name="Illustration_20_Index_20_1"><text:index-entry-text/><text:index-entry-tab-stop style:type="right" style:leader-char="."/><text:index-entry-page-number/></text:illustration-index-entry-template></text:illustration-index-source>"#.to_string(), "Figürler tablosu")
+            ("illustration-index", r#"<text:illustration-index-source text:caption-sequence-name="Şekil"><text:index-title-template text:style-name="Illustration_20_Index_20_Heading">Figürler tablosu</text:index-title-template><text:illustration-index-entry-template text:style-name="Illustration_20_Index_20_1"><text:index-entry-text/><text:index-entry-tab-stop style:type="right" style:leader-char="."/><text:index-entry-page-number/></text:illustration-index-entry-template></text:illustration-index-source>"#.to_string(), tr("Figürler tablosu"))
         } else {
             let mut k = String::from(r#"<text:table-of-content-source text:outline-level="3"><text:index-title-template text:style-name="Contents_20_Heading">İçindekiler</text:index-title-template>"#);
             for d in 1..=3 {
                 k.push_str(&format!(r#"<text:table-of-content-entry-template text:outline-level="{d}" text:style-name="Contents_20_{d}"><text:index-entry-link-start text:style-name="Index_20_Link"/><text:index-entry-chapter/><text:index-entry-text/><text:index-entry-link-end/><text:index-entry-tab-stop style:type="right" style:leader-char="."/><text:index-entry-page-number/></text:table-of-content-entry-template>"#));
             }
             k.push_str("</text:table-of-content-source>");
-            ("table-of-content", k, "İçindekiler")
+            ("table-of-content", k, tr("İçindekiler"))
         };
         self.tablo_sayac += 1;
         x.push_str(&format!(r#"<text:{oge} text:name="{baslik}{}" text:protected="true">{kaynak}<text:index-body><text:index-title text:name="{baslik}{}_Baslik"><text:p text:style-name="Contents_20_Heading">{baslik}</text:p></text:index-title>"#, self.tablo_sayac, self.tablo_sayac));

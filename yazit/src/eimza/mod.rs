@@ -8,6 +8,7 @@
 
 mod der;
 
+use bacak_sdk::dil::{tr, trf};
 use chrono::{DateTime, Local, Utc};
 use der::{dizi, Oge};
 use ring::{digest, signature};
@@ -62,7 +63,7 @@ pub struct Imza {
 
 impl Imza {
     fn hatali(neden: impl Into<String>) -> Self {
-        Imza { ad: "Bilinmeyen".into(), veren: String::new(), tarih: None, sonuc: Sonuc::Gecersiz(neden.into()), iptal: Iptal::Denetlenmedi, seri: false, sertifika: Vec::new() }
+        Imza { ad: tr("Bilinmeyen").into(), veren: String::new(), tarih: None, sonuc: Sonuc::Gecersiz(neden.into()), iptal: Iptal::Denetlenmedi, seri: false, sertifika: Vec::new() }
     }
 
     pub fn gecerli(&self) -> bool {
@@ -71,26 +72,26 @@ impl Imza {
 
     /// Ayrıntı penceresindeki satırlar.
     pub fn ayrinti(&self) -> String {
-        let mut s = format!("{}{}", self.ad, if self.seri { " (seri imza)" } else { "" });
+        let mut s = format!("{}{}", self.ad, if self.seri { tr(" (seri imza)") } else { "" });
         s += &match &self.sonuc {
-            Sonuc::Gecerli if self.gecerli() => "\n  Geçerli: evrak imzadan sonra değişmemiş.".to_string(),
-            Sonuc::Gecerli => "\n  GEÇERSİZ: sertifika imzadan önce iptal edilmiş.".to_string(),
-            Sonuc::Belirsiz(n) => format!("\n  Kesinleşmedi: {n}."),
-            Sonuc::Gecersiz(n) => format!("\n  GEÇERSİZ: {n}."),
+            Sonuc::Gecerli if self.gecerli() => tr("\n  Geçerli: evrak imzadan sonra değişmemiş.").to_string(),
+            Sonuc::Gecerli => tr("\n  GEÇERSİZ: sertifika imzadan önce iptal edilmiş.").to_string(),
+            Sonuc::Belirsiz(n) => trf("\n  Kesinleşmedi: {}.", &[&n]),
+            Sonuc::Gecersiz(n) => trf("\n  GEÇERSİZ: {}.", &[&n]),
         };
         if let Some(t) = self.tarih {
-            s += &format!("\n  İmza tarihi (imzalayanın beyanı): {}", yaz(t));
+            s += &trf("\n  İmza tarihi (imzalayanın beyanı): {}", &[&yaz(t)]);
         }
         if !self.veren.is_empty() {
-            s += &format!("\n  Sertifikayı veren: {}", self.veren);
+            s += &trf("\n  Sertifikayı veren: {}", &[&self.veren]);
         }
         if self.sonuc == Sonuc::Gecerli {
             s += &match &self.iptal {
-                Iptal::Denetlenmedi => "\n  İptal durumu: denetlenmedi".to_string(),
-                Iptal::Yok(t) => format!("\n  İptal durumu: iptal edilmemiş (liste: {})", yaz(*t)),
-                Iptal::Var(t) if self.gecerli() => format!("\n  İptal durumu: {} tarihinde, imzadan sonra iptal edilmiş", yaz(*t)),
-                Iptal::Var(t) => format!("\n  İptal durumu: {} tarihinde iptal edilmiş", yaz(*t)),
-                Iptal::Hata(n) => format!("\n  İptal durumu: denetlenemedi ({n})"),
+                Iptal::Denetlenmedi => tr("\n  İptal durumu: denetlenmedi").to_string(),
+                Iptal::Yok(t) => trf("\n  İptal durumu: iptal edilmemiş (liste: {})", &[&yaz(*t)]),
+                Iptal::Var(t) if self.gecerli() => trf("\n  İptal durumu: {} tarihinde, imzadan sonra iptal edilmiş", &[&yaz(*t)]),
+                Iptal::Var(t) => trf("\n  İptal durumu: {} tarihinde iptal edilmiş", &[&yaz(*t)]),
+                Iptal::Hata(n) => trf("\n  İptal durumu: denetlenemedi ({})", &[&n]),
             };
         }
         s
@@ -105,11 +106,11 @@ fn yaz(t: DateTime<Utc>) -> String {
 pub fn ozet(v: &[Imza]) -> String {
     let adlar = |f: &dyn Fn(&Imza) -> bool| v.iter().filter(|i| f(i)).map(|i| i.ad.as_str()).collect::<Vec<_>>().join(", ");
     if v.iter().any(gecersiz) {
-        format!("E-İMZA GEÇERSİZ: {}", adlar(&gecersiz))
+        trf("E-İMZA GEÇERSİZ: {}", &[&adlar(&gecersiz)])
     } else if v.iter().all(Imza::gecerli) {
-        format!("E-imza geçerli: {}", adlar(&|_| true))
+        trf("E-imza geçerli: {}", &[&(adlar(&|_| true))])
     } else {
-        format!("E-imza kesinleşmedi: {}", adlar(&|i| !i.gecerli()))
+        trf("E-imza kesinleşmedi: {}", &[&(adlar(&|i| !i.gecerli()))])
     }
 }
 
@@ -290,9 +291,9 @@ pub fn dogrula(sgn: &[u8], icerik: &[u8]) -> Vec<Imza> {
 }
 
 fn dogrula_koklerle(sgn: &[u8], icerik: &[u8], guvenilen: &[&[u8]]) -> Vec<Imza> {
-    let v = cms(sgn, icerik, guvenilen).unwrap_or_else(|| vec![Imza::hatali("imza dosyası okunamadı")]);
+    let v = cms(sgn, icerik, guvenilen).unwrap_or_else(|| vec![Imza::hatali(tr("imza dosyası okunamadı"))]);
     if v.is_empty() {
-        return vec![Imza::hatali("imza dosyasında imza yok")];
+        return vec![Imza::hatali(tr("imza dosyasında imza yok"))];
     }
     v
 }
@@ -308,7 +309,7 @@ fn cms(sgn: &[u8], icerik: &[u8], guvenilen: &[&[u8]]) -> Option<Vec<Imza>> {
     let tur = zarf.first()?.icerik(6)?;
     if let Some(ic) = zarf.get(1) {
         if der::ilk(ic.icerik(0xa0)?)?.baytlar()? != icerik {
-            return Some(vec![Imza::hatali("imzalanan içerik gösterilen evraktan farklı")]);
+            return Some(vec![Imza::hatali(tr("imzalanan içerik gösterilen evraktan farklı"))]);
         }
     }
     let sertifikalar: Vec<Sertifika> = match alanlar.iter().skip(3).find(|o| o.etiket == 0xa0) {
@@ -325,7 +326,7 @@ fn cms(sgn: &[u8], icerik: &[u8], guvenilen: &[&[u8]]) -> Option<Vec<Imza>> {
 /// Bir imzayı ve onu onaylayan seri imzaları denetler.
 fn imzalayan(o: &Oge, veri: &[u8], tur: Option<&[u8]>, sertifikalar: &[Sertifika], guvenilen: &[&[u8]], derinlik: u8, cikti: &mut Vec<Imza>) {
     let Some((mut i, deger, ek)) = tek_imza(o, veri, tur, sertifikalar, guvenilen) else {
-        cikti.push(Imza::hatali("imza kaydı okunamadı"));
+        cikti.push(Imza::hatali(tr("imza kaydı okunamadı")));
         return;
     };
     i.seri = derinlik > 0;
@@ -338,7 +339,7 @@ fn imzalayan(o: &Oge, veri: &[u8], tur: Option<&[u8]>, sertifikalar: &[Sertifika
         }
         for s in p.get(1).and_then(|k| dizi(k.ic)).unwrap_or_default() {
             if derinlik >= 8 {
-                cikti.push(Imza::hatali("çok fazla iç içe imza"));
+                cikti.push(Imza::hatali(tr("çok fazla iç içe imza")));
                 return;
             }
             imzalayan(&s, deger, None, sertifikalar, guvenilen, derinlik + 1, cikti);
@@ -389,7 +390,7 @@ fn tek_imza<'a>(o: &Oge<'a>, veri: &[u8], tur: Option<&[u8]>, sertifikalar: &[Se
     };
     let mut i = Imza { sonuc: Sonuc::Gecerli, tarih, ..Imza::hatali("") };
     let Some(s) = sertifika else {
-        i.sonuc = Sonuc::Belirsiz("imzalayanın sertifikası evrakta yok".into());
+        i.sonuc = Sonuc::Belirsiz(tr("imzalayanın sertifikası evrakta yok").into());
         return Some((i, deger, ek));
     };
     i.ad = ortak_ad(&s.konu).unwrap_or(i.ad);
@@ -398,14 +399,14 @@ fn tek_imza<'a>(o: &Oge<'a>, veri: &[u8], tur: Option<&[u8]>, sertifikalar: &[Se
     i.sonuc = (|| {
         let gecersiz = |n: &str| Sonuc::Gecersiz(n.into());
         let belirsiz = |n: &str| Sonuc::Belirsiz(n.into());
-        let Some(ozet) = ozet else { return belirsiz("imzanın özet algoritması desteklenmiyor") };
+        let Some(ozet) = ozet else { return belirsiz(tr("imzanın özet algoritması desteklenmiyor")) };
         let imzalanan = match &nitelik {
             Some(n) => {
                 if bul(O_OZET).and_then(|o| o.icerik(4)) != Some(digest::digest(ozet, veri).as_ref()) {
-                    return gecersiz("evrak imzadan sonra değiştirilmiş");
+                    return gecersiz(tr("evrak imzadan sonra değiştirilmiş"));
                 }
                 if tur.is_some() && bul(O_ICERIK_TURU).and_then(|o| o.icerik(6)) != tur {
-                    return gecersiz("içerik türü imzadakinden farklı");
+                    return gecersiz(tr("içerik türü imzadakinden farklı"));
                 }
                 // İmza, niteliklerin SET etiketli hâli üzerindedir.
                 let mut v = n.tam.to_vec();
@@ -415,13 +416,13 @@ fn tek_imza<'a>(o: &Oge<'a>, veri: &[u8], tur: Option<&[u8]>, sertifikalar: &[Se
             None => veri.to_vec(),
         };
         match imza_tutuyor(&s.anahtar, imza_turu, Some(ozet), &imzalanan, deger) {
-            Err(()) => return belirsiz("imza algoritması desteklenmiyor"),
-            Ok(false) => return gecersiz("imza, evrak ve sertifikayla tutmuyor"),
+            Err(()) => return belirsiz(tr("imza algoritması desteklenmiyor")),
+            Ok(false) => return gecersiz(tr("imza, evrak ve sertifikayla tutmuyor")),
             Ok(true) => {}
         }
         // İmzalı sertifika özeti varsa bu sertifikanınki olmalı (sertifika değiştirme).
         if nitelikler.iter().any(|(k, _)| *k == O_SERTIFIKA_V2) && !bul(O_SERTIFIKA_V2).is_some_and(|o| sertifika_ozeti_tutuyor(&o, s.tam)) {
-            return gecersiz("imzada başka bir sertifika belirtilmiş");
+            return gecersiz(tr("imzada başka bir sertifika belirtilmiş"));
         }
         guven(s, tarih, guvenilen)
     })();
@@ -452,17 +453,17 @@ fn veren_bul<'a>(s: &Sertifika, guvenilen: &[&'a [u8]]) -> Option<Sertifika<'a>>
 fn guven(s: &Sertifika, tarih: Option<DateTime<Utc>>, guvenilen: &[&[u8]]) -> Sonuc {
     let belirsiz = |n: &str| Sonuc::Belirsiz(n.into());
     let Some(makam) = veren_bul(s, guvenilen) else {
-        return belirsiz("evrak imzayla tutuyor ama sertifikayı veren makam Yazıt'ta tanımlı değil, imzalayanın kimliği doğrulanamadı");
+        return belirsiz(tr("evrak imzayla tutuyor ama sertifikayı veren makam Yazıt'ta tanımlı değil, imzalayanın kimliği doğrulanamadı"));
     };
     if s.makam_mi() || s.yabanci_kritik() || s.kullanim() & 0xc0 == 0 {
-        return Sonuc::Gecersiz("sertifika imza atmaya yetkili değil".into());
+        return Sonuc::Gecersiz(tr("sertifika imza atmaya yetkili değil").into());
     }
-    let Some(t) = tarih else { return belirsiz("imza tarihi yok, sertifikanın o gün geçerli olduğu bilinemiyor") };
+    let Some(t) = tarih else { return belirsiz(tr("imza tarihi yok, sertifikanın o gün geçerli olduğu bilinemiyor")) };
     if t > Utc::now() + chrono::Duration::days(1) {
-        return Sonuc::Gecersiz("imza tarihi gelecekte".into());
+        return Sonuc::Gecersiz(tr("imza tarihi gelecekte").into());
     }
     if !s.suresi_icinde(t) || !makam.suresi_icinde(t) {
-        return Sonuc::Gecersiz("sertifika imza tarihinde geçerli değilmiş".into());
+        return Sonuc::Gecersiz(tr("sertifika imza tarihinde geçerli değilmiş").into());
     }
     Sonuc::Gecerli
 }
@@ -479,7 +480,7 @@ fn iptal_koklerle(v: &mut [Imza], indir: impl Fn(&str) -> Result<Vec<u8>, String
     for i in v.iter_mut().filter(|i| i.sonuc == Sonuc::Gecerli) {
         let Some(s) = Sertifika::oku(&i.sertifika) else { continue };
         let Some(adres) = s.liste_adresi() else {
-            i.iptal = Iptal::Hata("sertifikada iptal listesinin adresi yok".into());
+            i.iptal = Iptal::Hata(tr("sertifikada iptal listesinin adresi yok").into());
             continue;
         };
         if !listeler.iter().any(|l| l.0 == adres) {
@@ -494,7 +495,7 @@ fn iptal_koklerle(v: &mut [Imza], indir: impl Fn(&str) -> Result<Vec<u8>, String
 }
 
 fn listede(s: &Sertifika, liste: &[u8], guvenilen: &[&[u8]], simdi: DateTime<Utc>) -> Result<Iptal, &'static str> {
-    let makam = veren_bul(s, guvenilen).ok_or("sertifikayı veren tanınmıyor")?;
+    let makam = veren_bul(s, guvenilen).ok_or(tr("sertifikayı veren tanınmıyor"))?;
     let (bas, son, iptaller) = (|| {
         let c = dizi(der::tek(liste)?.icerik(0x30)?)?;
         let [tbs, tur, imza] = c.as_slice() else { return None };
@@ -518,19 +519,19 @@ fn listede(s: &Sertifika, liste: &[u8], guvenilen: &[&[u8]], simdi: DateTime<Utc
         }
         Some((bas, son, iptaller))
     })()
-    .ok_or("iptal listesi doğrulanamadı")?;
+    .ok_or(tr("iptal listesi doğrulanamadı"))?;
     if son < simdi {
-        return Err("iptal listesinin süresi dolmuş");
+        return Err(tr("iptal listesinin süresi dolmuş"));
     }
     for k in iptaller.and_then(|i| dizi(i.ic)).unwrap_or_default() {
-        let p = dizi(k.ic).ok_or("iptal listesi okunamadı")?;
+        let p = dizi(k.ic).ok_or(tr("iptal listesi okunamadı"))?;
         if p.first().and_then(|o| o.icerik(2)) == Some(s.seri) {
-            return p.get(1).and_then(|o| o.zaman()).map(Iptal::Var).ok_or("iptal listesi okunamadı");
+            return p.get(1).and_then(|o| o.zaman()).map(Iptal::Var).ok_or(tr("iptal listesi okunamadı"));
         }
     }
     if s.son < bas {
         // Süresi dolan sertifikalar listeden çıkarılır: listede olmaması bir şey göstermez.
-        return Err("sertifikanın süresi dolmuş, artık listede tutulmuyor");
+        return Err(tr("sertifikanın süresi dolmuş, artık listede tutulmuyor"));
     }
     Ok(Iptal::Yok(bas))
 }

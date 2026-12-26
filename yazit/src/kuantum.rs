@@ -8,6 +8,7 @@
 //! Anahtarlar `~/.local/share/yazit/` altında: `anahtar` (gizli, 0600),
 //! `kisiler/*.yazit-anahtar` (başkalarının açık anahtarları).
 
+use bacak_sdk::dil::{tr, trf};
 use std::io::Write;
 use std::path::PathBuf;
 
@@ -193,8 +194,8 @@ pub fn kisiler() -> Vec<AcikAnahtar> {
 
 /// Dosyadaki açık anahtarı kişilere ekler.
 pub fn kisi_ekle(yol: &std::path::Path) -> Result<AcikAnahtar, String> {
-    let m = std::fs::read_to_string(yol).map_err(|e| format!("Okunamadı: {e}"))?;
-    let k = AcikAnahtar::metinden(&m).ok_or("Bu dosya bir Yazıt açık anahtarı değil.")?;
+    let m = std::fs::read_to_string(yol).map_err(|e| trf("Okunamadı: {}", &[&e]))?;
+    let k = AcikAnahtar::metinden(&m).ok_or(tr("Bu dosya bir Yazıt açık anahtarı değil."))?;
     std::fs::create_dir_all(kisiler_dizini()).map_err(|e| e.to_string())?;
     let ad: String = k.parmak_izi().replace(' ', "");
     std::fs::write(kisiler_dizini().join(format!("{ad}.yazit-anahtar")), k.metin()).map_err(|e| e.to_string())?;
@@ -217,9 +218,9 @@ pub enum Hata {
 impl std::fmt::Display for Hata {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
-            Hata::Bozuk(e) => write!(f, "şifreli dosya bozuk ({e})"),
-            Hata::AnahtarYok => write!(f, "bu belge kişiye özel şifreli; açmak için Yazıt anahtarınız gerekir"),
-            Hata::AliciDegil => write!(f, "bu belge size şifrelenmemiş"),
+            Hata::Bozuk(e) => f.write_str(&trf("şifreli dosya bozuk ({})", &[&e])),
+            Hata::AnahtarYok => f.write_str(tr("bu belge kişiye özel şifreli; açmak için Yazıt anahtarınız gerekir")),
+            Hata::AliciDegil => f.write_str(tr("bu belge size şifrelenmemiş")),
         }
     }
 }
@@ -247,19 +248,19 @@ fn kek(ss_kem: &[u8], ss_x: &[u8], kem_ct: &[u8], x_epk: &[u8], alici_x: &[u8]) 
 /// Paket → alıcıların açabileceği şifreli dosya.
 pub fn sifrele(paket: &[u8], alicilar: &[AcikAnahtar]) -> Result<Vec<u8>, String> {
     if alicilar.is_empty() {
-        return Err("En az bir alıcı gerekli.".into());
+        return Err(tr("En az bir alıcı gerekli.").into());
     }
     let dosya_anahtari: [u8; 32] = rastgele();
     let mut baslik = String::from("yazit-kisiye-ozel 1\nalg=ML-KEM-768+X25519/HKDF-SHA512/AES-256-GCM\n");
     for a in alicilar {
-        let ek = KemEk::new_from_slice(&a.kem).map_err(|_| format!("{} adlı kişinin anahtarı bozuk.", a.ad))?;
+        let ek = KemEk::new_from_slice(&a.kem).map_err(|_| trf("{} adlı kişinin anahtarı bozuk.", &[&a.ad]))?;
         let m: [u8; 32] = rastgele();
         let (ct, ss_kem) = ek.encapsulate_deterministic(&m.into());
         let e = x25519_dalek::StaticSecret::from(rastgele::<32>());
         let epk = x25519_dalek::PublicKey::from(&e).to_bytes();
         let ss_x = e.diffie_hellman(&x25519_dalek::PublicKey::from(a.x25519));
         let k = kek(&ss_kem, ss_x.as_bytes(), &ct, &epk, &a.x25519);
-        let sarili = Aes256Gcm::new_from_slice(&k).expect("anahtar").encrypt(&[0u8; 12].into(), dosya_anahtari.as_slice()).map_err(|_| "şifreleme")?;
+        let sarili = Aes256Gcm::new_from_slice(&k).expect("anahtar").encrypt(&[0u8; 12].into(), dosya_anahtari.as_slice()).map_err(|_| tr("şifreleme"))?;
         // Alıcının açık anahtarı da yazılır: açan kişi yeniden kaydederken
         // aynı alıcılara şifreleyebilsin.
         baslik.push_str(&format!(
@@ -280,7 +281,7 @@ pub fn sifrele(paket: &[u8], alicilar: &[AcikAnahtar]) -> Result<Vec<u8>, String
     let govde = Aes256Gcm::new_from_slice(&dosya_anahtari)
         .expect("anahtar")
         .encrypt(&nonce.into(), Payload { msg: paket, aad: baslik.as_bytes() })
-        .map_err(|_| "şifreleme")?;
+        .map_err(|_| tr("şifreleme"))?;
     let mut v = KAP_IMZASI.to_vec();
     v.extend_from_slice(&(baslik.len() as u32).to_le_bytes());
     v.extend_from_slice(baslik.as_bytes());
@@ -319,10 +320,10 @@ fn ayir(dosya: &[u8]) -> Result<(&str, &[u8]), Hata> {
         return Err(bozuk("imza"));
     }
     let n = u32::from_le_bytes(dosya[8..12].try_into().expect("4")) as usize;
-    let baslik = dosya.get(12..12 + n).ok_or_else(|| bozuk("başlık"))?;
+    let baslik = dosya.get(12..12 + n).ok_or_else(|| bozuk(tr("başlık")))?;
     let baslik = std::str::from_utf8(baslik).map_err(bozuk)?;
     if !baslik.starts_with("yazit-kisiye-ozel 1\n") {
-        return Err(bozuk("sürüm"));
+        return Err(bozuk(tr("sürüm")));
     }
     Ok((baslik, &dosya[12 + n..]))
 }
@@ -334,16 +335,16 @@ pub fn coz(dosya: &[u8], ben: &GizliAnahtar) -> Result<Vec<u8>, Hata> {
     let satir = baslik.lines().filter_map(|s| s.strip_prefix("alici=")).find(|s| s.split(';').next() == Some(iz.as_str())).ok_or(Hata::AliciDegil)?;
     let p: Vec<&str> = satir.split(';').collect();
     if p.len() < 5 {
-        return Err(bozuk("alıcı satırı"));
+        return Err(bozuk(tr("alıcı satırı")));
     }
     let d = |s: &str| B64.decode(s).map_err(bozuk);
     let (ct, epk, sarili) = (d(p[2])?, d(p[3])?, d(p[4])?);
-    let ct_dizi = ml_kem::Ciphertext::<MlKem768>::try_from(ct.as_slice()).map_err(|_| bozuk("kapsül"))?;
+    let ct_dizi = ml_kem::Ciphertext::<MlKem768>::try_from(ct.as_slice()).map_err(|_| bozuk(tr("kapsül")))?;
     let ss_kem = kem_dk(&ben.kem_tohum).decapsulate(&ct_dizi);
     let epk: [u8; 32] = epk.try_into().map_err(|_| bozuk("x25519"))?;
     let ss_x = x25519_dalek::StaticSecret::from(ben.x25519).diffie_hellman(&x25519_dalek::PublicKey::from(epk));
     let k = kek(&ss_kem, ss_x.as_bytes(), &ct, &epk, &acik.x25519);
-    let dosya_anahtari = Aes256Gcm::new_from_slice(&k).expect("anahtar").decrypt(&[0u8; 12].into(), sarili.as_slice()).map_err(|_| bozuk("anahtar açılmadı"))?;
+    let dosya_anahtari = Aes256Gcm::new_from_slice(&k).expect("anahtar").decrypt(&[0u8; 12].into(), sarili.as_slice()).map_err(|_| bozuk(tr("anahtar açılmadı")))?;
     let nonce: [u8; 12] = baslik
         .lines()
         .find_map(|s| s.strip_prefix("nonce="))
@@ -353,7 +354,7 @@ pub fn coz(dosya: &[u8], ben: &GizliAnahtar) -> Result<Vec<u8>, Hata> {
     Aes256Gcm::new_from_slice(&dosya_anahtari)
         .map_err(bozuk)?
         .decrypt(&nonce.into(), Payload { msg: govde, aad: baslik.as_bytes() })
-        .map_err(|_| bozuk("içerik doğrulanamadı (kurcalanmış olabilir)"))
+        .map_err(|_| bozuk(tr("içerik doğrulanamadı (kurcalanmış olabilir)")))
 }
 
 // ---------------------------------------------------------------- imza
@@ -374,7 +375,7 @@ fn zip_oku(zip_bayt: &[u8]) -> Result<Vec<(String, Vec<u8>)>, String> {
         g.read_to_end(&mut b).map_err(|e| e.to_string())?;
         toplam += b.len();
         if toplam > 512 << 20 {
-            return Err("paket çok büyük".into());
+            return Err(tr("paket çok büyük").into());
         }
         v.push((g.name().to_string(), b));
     }

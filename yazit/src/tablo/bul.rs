@@ -2,6 +2,7 @@
 //! Değerlerde ya da formüllerde, bu sayfada ya da bütün kitapta arar;
 //! "Tümünü değiştir" tek geri alma adımıdır.
 
+use bacak_sdk::dil::{tr, trf};
 use super::*;
 
 /// Aramanın seçenekleri (çubuktan okunur).
@@ -89,11 +90,11 @@ pub fn goster(ui: &Uygulama) {
         let durum = if o.aranan.is_empty() {
             String::new()
         } else if v.is_empty() {
-            "Bulunamadı".to_string()
+            tr("Bulunamadı").to_string()
         } else {
             match v.iter().position(|&(s, a)| s == si && a == h.imlec) {
                 Some(i) => format!("{} / {}", i + 1, v.len()),
-                None => format!("{} eşleşme", v.len()),
+                None => trf("{} eşleşme", &[&v.len()]),
             }
         };
         (kutular, durum)
@@ -146,7 +147,7 @@ pub fn git(ui: &Uygulama, yon: i32) {
         None => {
             goster(ui);
             if !o.aranan.is_empty() {
-                crate::bildir(ui, format!("“{}” bulunamadı.", o.aranan));
+                crate::bildir(ui, trf("“{}” bulunamadı.", &[&o.aranan]));
             }
         }
     }
@@ -241,13 +242,13 @@ pub fn tumunu(ui: &Uygulama) {
         (n, hatalar)
     });
     match sonuc {
-        (0, h) if h.is_empty() => crate::bildir(ui, format!("“{}” bulunamadı.", o.aranan)),
+        (0, h) if h.is_empty() => crate::bildir(ui, trf("“{}” bulunamadı.", &[&o.aranan])),
         (n, h) => {
             if n > 0 {
                 degisti(ui);
             }
-            let ek = if h.is_empty() { String::new() } else { format!(" {} hücre değiştirilemedi ({}).", h.len(), h[0]) };
-            crate::bildir(ui, format!("{n} hücrede değiştirildi.{ek} Geri al ile dönülür."));
+            let ek = if h.is_empty() { String::new() } else { trf(" {} hücre değiştirilemedi ({}).", &[&h.len(), &h[0]]) };
+            crate::bildir(ui, trf("{} hücrede değiştirildi.{} Geri al ile dönülür.", &[&n, &ek]));
             goster(ui);
         }
     }

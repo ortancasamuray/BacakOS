@@ -3,6 +3,7 @@
 
 #![allow(clippy::needless_range_loop)]
 
+use bacak_sdk::dil::tr;
 use std::cell::RefCell;
 use std::collections::HashMap;
 use std::rc::{Rc, Weak};
@@ -421,9 +422,9 @@ fn yazi_tuvali(y: &Yazi, w: f64, h: f64, k: f64, ipucu: Option<&str>) -> Tuval {
 
 fn ipucu_metni(n: &Nesne) -> Option<&'static str> {
     match n.yer? {
-        YerTutucu::Baslik => Some("Başlık eklemek için dokunun"),
-        YerTutucu::AltBaslik => Some("Alt başlık eklemek için dokunun"),
-        YerTutucu::Icerik => Some("Metin eklemek için dokunun"),
+        YerTutucu::Baslik => Some(tr("Başlık eklemek için dokunun")),
+        YerTutucu::AltBaslik => Some(tr("Alt başlık eklemek için dokunun")),
+        YerTutucu::Icerik => Some(tr("Metin eklemek için dokunun")),
     }
 }
 
@@ -1161,7 +1162,7 @@ fn dk_ust_alt(govde: DKutu, us: Option<DKutu>, al: Option<DKutu>, boy: f64) -> D
 pub fn denklem_tuvali(metin: &str, boy: f64, renk: u32) -> DKutu {
     let boy = boy.max(3.0);
     if metin.trim().is_empty() {
-        return dk_metin("Denklem", boy, 0x9CA3AF, true);
+        return dk_metin(tr("Denklem"), boy, 0x9CA3AF, true);
     }
     dk_dizi(&dk::agac(metin), boy, renk)
 }

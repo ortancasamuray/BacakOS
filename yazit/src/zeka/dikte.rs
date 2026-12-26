@@ -3,6 +3,7 @@
 //! (`$XDG_DATA_HOME/yazit/whisper/`); `/usr/share/yazit/whisper/` altındaki
 //! (kurulumla gelen) modeller de kullanılır.
 
+use bacak_sdk::dil::{tr, trf};
 use sha2::{Digest, Sha256};
 use std::io::{Read, Write};
 use std::path::PathBuf;
@@ -20,6 +21,7 @@ pub struct SesModeli {
 
 const KAYNAK: &str = "https://huggingface.co/ggerganov/whisper.cpp/resolve/main";
 
+// dil: tablo
 pub const MODELLER: [SesModeli; 3] = [
     SesModeli {
         ad: "Hızlı",
@@ -87,8 +89,8 @@ pub fn sil(i: usize) -> std::io::Result<()> {
 
 /// Modeli indirir ve SHA-256 ile doğrular; `ilerleme(0..1)`.
 pub fn indir(i: usize, iptal: &AtomicBool, ilerleme: &mut dyn FnMut(f32)) -> Result<(), String> {
-    let m = MODELLER.get(i).ok_or("Bilinmeyen model.")?;
-    let dizin = kullanici_dizini().ok_or("Ev dizini bulunamadı.")?;
+    let m = MODELLER.get(i).ok_or(tr("Bilinmeyen model."))?;
+    let dizin = kullanici_dizini().ok_or(tr("Ev dizini bulunamadı."))?;
     std::fs::create_dir_all(&dizin).map_err(|e| format!("{}: {e}", dizin.display()))?;
     let ag: ureq::Agent = ureq::Agent::config_builder()
         .timeout_connect(Some(Duration::from_secs(10)))
@@ -96,7 +98,7 @@ pub fn indir(i: usize, iptal: &AtomicBool, ilerleme: &mut dyn FnMut(f32)) -> Res
         .tls_config(ureq::tls::TlsConfig::builder().root_certs(ureq::tls::RootCerts::PlatformVerifier).build())
         .build()
         .into();
-    let yanit = ag.get(&format!("{KAYNAK}/{}", m.dosya)).call().map_err(|e| format!("İndirilemedi: {e}"))?;
+    let yanit = ag.get(&format!("{KAYNAK}/{}", m.dosya)).call().map_err(|e| trf("İndirilemedi: {}", &[&e]))?;
     let gecici = dizin.join(format!("{}.part", m.dosya));
     let mut f = std::fs::File::create(&gecici).map_err(|e| format!("{}: {e}", gecici.display()))?;
     let mut okuyucu = yanit.into_body().into_with_config().limit(m.boyut + 1).reader();
@@ -106,23 +108,23 @@ pub fn indir(i: usize, iptal: &AtomicBool, ilerleme: &mut dyn FnMut(f32)) -> Res
     let sonuc = (|| {
         loop {
             if iptal.load(Ordering::Relaxed) {
-                return Err("İndirme durduruldu.".to_string());
+                return Err(tr("İndirme durduruldu.").to_string());
             }
-            let n = okuyucu.read(&mut tampon).map_err(|e| format!("İndirme kesildi: {e}"))?;
+            let n = okuyucu.read(&mut tampon).map_err(|e| trf("İndirme kesildi: {}", &[&e]))?;
             if n == 0 {
                 break;
             }
             ozet.update(&tampon[..n]);
-            f.write_all(&tampon[..n]).map_err(|e| format!("Yazılamadı: {e}"))?;
+            f.write_all(&tampon[..n]).map_err(|e| trf("Yazılamadı: {}", &[&e]))?;
             toplam += n as u64;
             ilerleme(toplam as f32 / m.boyut as f32);
         }
-        f.sync_all().map_err(|e| format!("Yazılamadı: {e}"))?;
+        f.sync_all().map_err(|e| trf("Yazılamadı: {}", &[&e]))?;
         let hex: String = ozet.finalize().iter().map(|b| format!("{b:02x}")).collect();
         if toplam != m.boyut || hex != m.sha256 {
-            return Err("İndirilen dosya bozuk (doğrulama tutmadı); yeniden deneyin.".to_string());
+            return Err(tr("İndirilen dosya bozuk (doğrulama tutmadı); yeniden deneyin.").to_string());
         }
-        std::fs::rename(&gecici, dizin.join(m.dosya)).map_err(|e| format!("Yazılamadı: {e}"))
+        std::fs::rename(&gecici, dizin.join(m.dosya)).map_err(|e| trf("Yazılamadı: {}", &[&e]))
     })();
     if sonuc.is_err() {
         let _ = std::fs::remove_file(&gecici);
@@ -149,16 +151,16 @@ static BAGLAM: Mutex<Option<(PathBuf, whisper_rs::WhisperContext)>> = Mutex::new
 pub fn cevir(i: usize, ornekler: &[f32], iptal: &'static AtomicBool, ilerleme: Box<dyn FnMut(i32)>) -> Result<String, String> {
     use whisper_rs::{FullParams, SamplingStrategy, WhisperContext, WhisperContextParameters};
     if !islemci_uygun() {
-        return Err("Bu bilgisayarın işlemcisi konuşmayı yazıya çevirmeyi desteklemiyor (AVX2 gerekli).".into());
+        return Err(tr("Bu bilgisayarın işlemcisi konuşmayı yazıya çevirmeyi desteklemiyor (AVX2 gerekli).").into());
     }
-    let yol = yol(i).ok_or("Ses modeli indirilmemiş: Yapay Zekâ → Ayarlar.")?;
+    let yol = yol(i).ok_or(tr("Ses modeli indirilmemiş: Yapay Zekâ → Ayarlar."))?;
     whisper_rs::install_logging_hooks();
     let mut b = BAGLAM.lock().unwrap_or_else(|e| e.into_inner());
     if b.as_ref().is_none_or(|(y, _)| *y != yol) {
         *b = None;
         let mut p = WhisperContextParameters::default();
         p.use_gpu(false);
-        let c = WhisperContext::new_with_params(&yol, p).map_err(|e| format!("Ses modeli yüklenemedi: {e}"))?;
+        let c = WhisperContext::new_with_params(&yol, p).map_err(|e| trf("Ses modeli yüklenemedi: {}", &[&e]))?;
         *b = Some((yol, c));
     }
     let (_, baglam) = b.as_ref().expect("yüklendi");
@@ -187,7 +189,7 @@ pub fn cevir(i: usize, ornekler: &[f32], iptal: &'static AtomicBool, ilerleme: B
         p.set_abort_callback(Some(durmali));
         p.set_abort_callback_user_data(iptal as *const AtomicBool as *mut std::ffi::c_void);
     }
-    durum.full(p, ornekler).map_err(|e| if iptal.load(Ordering::Relaxed) { "Durduruldu.".to_string() } else { format!("Yazıya çevrilemedi: {e}") })?;
+    durum.full(p, ornekler).map_err(|e| if iptal.load(Ordering::Relaxed) { tr("Durduruldu.").to_string() } else { trf("Yazıya çevrilemedi: {}", &[&e]) })?;
     let mut metin = String::new();
     for k in 0..durum.full_n_segments() {
         if let Some(s) = durum.get_segment(k) {

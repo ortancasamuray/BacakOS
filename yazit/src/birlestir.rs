@@ -2,6 +2,7 @@
 //! adlarıdır; belgedeki «Alan» yazıları her kayıt için değeriyle değişir ve
 //! kayıtlar ayrı sayfalarda yeni bir belgede toplanır.
 
+use bacak_sdk::dil::{tr, trf};
 use std::cell::RefCell;
 use std::path::Path;
 use std::rc::Rc;
@@ -24,8 +25,8 @@ thread_local! {
 
 /// Kitabın ilk sayfası: ilk satır başlık, boş satırlar atlanır.
 pub fn kitaptan(k: &Kitap, ad: &str) -> Result<Veri, String> {
-    let s = k.sayfalar.first().ok_or("Veri dosyasında sayfa yok.")?;
-    let son = s.kullanilan().ok_or("Veri dosyası boş.")?;
+    let s = k.sayfalar.first().ok_or(tr("Veri dosyasında sayfa yok."))?;
+    let son = s.kullanilan().ok_or(tr("Veri dosyası boş."))?;
     let metin = |r: u32, c: u32| {
         let a = Adres { satir: r, sutun: c };
         let stil = s.hucre(a).map_or(0, |h| h.stil);
@@ -36,7 +37,7 @@ pub fn kitaptan(k: &Kitap, ad: &str) -> Result<Veri, String> {
         basliklar.pop();
     }
     if basliklar.is_empty() {
-        return Err("İlk satırda alan adları (Ad, Soyad…) olmalı.".into());
+        return Err(tr("İlk satırda alan adları (Ad, Soyad…) olmalı.").into());
     }
     for (i, b) in basliklar.iter_mut().enumerate() {
         if b.is_empty() {
@@ -48,21 +49,21 @@ pub fn kitaptan(k: &Kitap, ad: &str) -> Result<Veri, String> {
         .filter(|k| k.iter().any(|x| !x.is_empty()))
         .collect();
     if kayitlar.is_empty() {
-        return Err("Başlık satırının altında kayıt yok.".into());
+        return Err(tr("Başlık satırının altında kayıt yok.").into());
     }
     Ok(Veri { ad: ad.to_string(), basliklar, kayitlar })
 }
 
 pub fn dosyadan(yol: &Path) -> Result<Veri, String> {
-    let bayt = std::fs::read(yol).map_err(|e| format!("{} açılamadı: {e}", crate::dosya::ad(yol)))?;
+    let bayt = std::fs::read(yol).map_err(|e| trf("{} açılamadı: {}", &[&crate::dosya::ad(yol), &e]))?;
     let ad = crate::dosya::ad(yol);
     let uzanti = yol.extension().and_then(|e| e.to_str()).map(str::to_lowercase).unwrap_or_default();
     let kitap = if matches!(uzanti.as_str(), "csv" | "tsv" | "txt") {
         crate::tablo::csv::oku(&bayt, &ad)
     } else if uzanti == "ods" {
-        crate::tablo::ods::oku(&bayt).map_err(|e| format!("{ad} okunamadı: {e}"))?.0
+        crate::tablo::ods::oku(&bayt).map_err(|e| trf("{} okunamadı: {}", &[&ad, &e]))?.0
     } else {
-        crate::tablo::xlsx::oku(&bayt).map_err(|e| format!("{ad} okunamadı: {e}"))?.kitap
+        crate::tablo::xlsx::oku(&bayt).map_err(|e| trf("{} okunamadı: {}", &[&ad, &e]))?.kitap
     };
     kitaptan(&kitap, &ad)
 }
@@ -81,7 +82,7 @@ fn arayuzu_guncelle(ui: &Uygulama) {
 pub fn veri_yukle(ui: &Uygulama, yol: &Path) {
     match dosyadan(yol) {
         Ok(v) => {
-            bildir(ui, format!("{}: {} kayıt, {} alan. Alanları Adres mektup menüsünden ekleyin.", v.ad, v.kayitlar.len(), v.basliklar.len()));
+            bildir(ui, trf("{}: {} kayıt, {} alan. Alanları Adres mektup menüsünden ekleyin.", &[&v.ad, &v.kayitlar.len(), &v.basliklar.len()]));
             VERI.with(|x| *x.borrow_mut() = Some(Rc::new(v)));
         }
         Err(e) => bildir(ui, e),
@@ -153,14 +154,14 @@ pub fn komut(ui: &Uygulama, k: &str) {
             arayuzu_guncelle(ui);
         }
         "birlestir" => {
-            let Some(v) = VERI.with(|x| x.borrow().clone()) else { return bildir(ui, "Önce veri dosyası seçin (XLSX ya da CSV).") };
+            let Some(v) = VERI.with(|x| x.borrow().clone()) else { return bildir(ui, tr("Önce veri dosyası seçin (XLSX ya da CSV).")) };
             let b = crate::belge_al();
             if !b.paragraflar.iter().any(|p| p.metin.contains('«')) && !b.paragraflar.iter().any(|p| p.tablo.is_some()) {
-                return bildir(ui, "Belgede «Alan» yok: Adres mektup menüsünden alan ekleyin.");
+                return bildir(ui, tr("Belgede «Alan» yok: Adres mektup menüsünden alan ekleyin."));
             }
             let n = v.kayitlar.len();
             crate::sekme::yeni_belgeyle(ui, birlesik(&b, &v));
-            bildir(ui, format!("{n} kayıt birleştirildi: her biri ayrı sayfada. Yazdırabilir ya da PDF olarak kaydedebilirsiniz."));
+            bildir(ui, trf("{} kayıt birleştirildi: her biri ayrı sayfada. Yazdırabilir ya da PDF olarak kaydedebilirsiniz.", &[&n]));
         }
         _ => {
             if let Some(i) = k.strip_prefix("alan:").and_then(|n| n.parse::<usize>().ok()) {

@@ -6,6 +6,7 @@
 //! denetimi `w:sdt`) ve geri okunur. Ekranda Yazıt çizer: şekil ve grafikler
 //! SVG yol komutları ([`Parca`]) ve konumlu yazılar ([`Yazi`]) olarak.
 
+use bacak_sdk::dil::tr;
 use roxmltree::Node;
 
 use crate::denklem;
@@ -62,12 +63,12 @@ impl GrafikTuru {
 
     pub fn ad(self) -> &'static str {
         match self {
-            GrafikTuru::Sutun => "Sütun grafiği",
-            GrafikTuru::Cubuk => "Çubuk grafiği",
-            GrafikTuru::Cizgi => "Çizgi grafiği",
-            GrafikTuru::Alan => "Alan grafiği",
-            GrafikTuru::Pasta => "Pasta grafiği",
-            GrafikTuru::Halka => "Halka grafiği",
+            GrafikTuru::Sutun => tr("Sütun grafiği"),
+            GrafikTuru::Cubuk => tr("Çubuk grafiği"),
+            GrafikTuru::Cizgi => tr("Çizgi grafiği"),
+            GrafikTuru::Alan => tr("Alan grafiği"),
+            GrafikTuru::Pasta => tr("Pasta grafiği"),
+            GrafikTuru::Halka => tr("Halka grafiği"),
         }
     }
 }
@@ -104,9 +105,9 @@ pub enum Nesne {
 /// Boş alanda görünen yönerge.
 pub fn alan_yonergesi(tarih: bool) -> &'static str {
     if tarih {
-        "Tarih seçmek için dokunun"
+        tr("Tarih seçmek için dokunun")
     } else {
-        "Metin yazmak için dokunun"
+        tr("Metin yazmak için dokunun")
     }
 }
 
@@ -124,17 +125,17 @@ impl Nesne {
     pub fn ad(&self) -> &'static str {
         match self {
             Nesne::Cizim(c) => match c.tur {
-                CizimTuru::Sekil => "Şekil",
-                CizimTuru::Kutu => "Metin kutusu",
-                CizimTuru::Sanat => "Yazı sanatı",
+                CizimTuru::Sekil => tr("Şekil"),
+                CizimTuru::Kutu => tr("Metin kutusu"),
+                CizimTuru::Sanat => tr("Yazı sanatı"),
             },
             Nesne::Grafik(g) => g.tur.ad(),
-            Nesne::Denklem(_) => "Denklem",
-            Nesne::Onay { .. } => "Onay kutusu",
-            Nesne::Liste { kutu: false, .. } => "Açılır liste",
-            Nesne::Liste { kutu: true, .. } => "Açılan kutu",
-            Nesne::Alan { tarih: false, .. } => "Metin alanı",
-            Nesne::Alan { tarih: true, .. } => "Tarih alanı",
+            Nesne::Denklem(_) => tr("Denklem"),
+            Nesne::Onay { .. } => tr("Onay kutusu"),
+            Nesne::Liste { kutu: false, .. } => tr("Açılır liste"),
+            Nesne::Liste { kutu: true, .. } => tr("Açılan kutu"),
+            Nesne::Alan { tarih: false, .. } => tr("Metin alanı"),
+            Nesne::Alan { tarih: true, .. } => tr("Tarih alanı"),
         }
     }
 }
@@ -157,6 +158,7 @@ impl Nesne {
 // ---------------------------------------------------------------- şekiller
 
 /// (ad, DrawingML önayarı, en/boy oranı)
+// dil: tablo
 pub const SEKILLER: &[(&str, &str, f32)] = &[
     ("Dikdörtgen", "rect", 4.0 / 3.0),
     ("Yuvarlak köşeli dikdörtgen", "roundRect", 4.0 / 3.0),
@@ -191,6 +193,7 @@ pub const KUTULAR: &[KutuStili] = &[
 ];
 
 /// (ad, renk, kontur, gölge, içi boş)
+// dil: tablo
 pub const SANATLAR: &[(&str, u32, Option<u32>, bool, bool)] = &[
     ("Mavi dolgu", 0x4472C4, None, false, false),
     ("Kırmızı, gölgeli", 0xC00000, None, true, false),
@@ -497,8 +500,8 @@ impl Grafik {
     pub fn ornek(tur: GrafikTuru) -> Grafik {
         Grafik {
             tur,
-            baslik: "Grafik başlığı".into(),
-            etiketler: ["Ocak", "Şubat", "Mart", "Nisan"].map(String::from).to_vec(),
+            baslik: tr("Grafik başlığı").into(),
+            etiketler: ["Ocak", tr("Şubat"), "Mart", "Nisan"].map(String::from).to_vec(),
             degerler: vec![12.0, 19.0, 8.0, 15.0],
             ..Default::default()
         }
@@ -537,7 +540,7 @@ impl Grafik {
         }
         let say = self.degerler.len().min(self.etiketler.len());
         if say == 0 {
-            y.push(yazi(0.0, h / 2.0 - 10.0, w, "Veri yok".into(), 13.0, 1));
+            y.push(yazi(0.0, h / 2.0 - 10.0, w, tr("Veri yok").into(), 13.0, 1));
             return (p, y);
         }
         let veri = &self.degerler[..say];
@@ -855,7 +858,7 @@ fn kutu_icerigi(metin: &str, rpr: &str, jc: &str) -> String {
 impl Cizim {
     fn ad_isareti(&self) -> String {
         match self.tur {
-            CizimTuru::Sekil => format!("Yazit:sekil:{}", SEKILLER.get(self.geo).map_or("Şekil", |s| s.0)),
+            CizimTuru::Sekil => format!("Yazit:sekil:{}", SEKILLER.get(self.geo).map_or(tr("Şekil"), |s| s.0)),
             CizimTuru::Kutu => format!("Yazit:kutu:{}", self.stil),
             CizimTuru::Sanat => format!("Yazit:sanat:{}", self.stil),
         }
@@ -929,7 +932,7 @@ impl Nesne {
                 let govde = format!(r#"<c:chart xmlns:c="{C_NS}" xmlns:r="{R_NS}" r:id="{}"/>"#, kac(&g.kimlik));
                 format!(
                     r#"<w:p><w:pPr><w:jc w:val="center"/></w:pPr>{}</w:p>"#,
-                    satir_ici(sira, "Grafik", GRAFIK_EN, GRAFIK_BOY, C_NS, &govde)
+                    satir_ici(sira, tr("Grafik"), GRAFIK_EN, GRAFIK_BOY, C_NS, &govde)
                 )
             }
             Nesne::Denklem(d) => denklem::paragraf_xml(d),
@@ -946,7 +949,7 @@ impl Nesne {
                     ogeler.push_str(&format!(r#"<w:listItem w:displayText="{0}" w:value="{0}"/>"#, kac(s)));
                 }
                 let son = if secili.is_empty() { String::new() } else { format!(r#" w:lastValue="{}""#, kac(secili)) };
-                let gosterilen = if secili.is_empty() { "Bir öğe seçin." } else { secili.as_str() };
+                let gosterilen = if secili.is_empty() { tr("Bir öğe seçin.") } else { secili.as_str() };
                 let etiket_xml =
                     if etiket.is_empty() { String::new() } else { format!(r#"<w:r><w:t xml:space="preserve">{}: </w:t></w:r>"#, kac(etiket)) };
                 format!(

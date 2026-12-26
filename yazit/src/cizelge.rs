@@ -10,6 +10,7 @@
 //! `dikey` dikey birleşim (DOCX `vMerge`): `Bas` birleşimin üstü, `Devam`
 //! altındaki hücreler (içerikleri yok sayılır).
 
+use bacak_sdk::dil::{tr, trf};
 use std::rc::Rc;
 
 use crate::belge::{Bicim, BlokTuru, Dilim, Iz, IzTuru, Paragraf, Tur, TWIP};
@@ -584,7 +585,7 @@ impl Tablo {
 
     /// Önizleme/etiket metni (arama, gezinti).
     pub fn ozet(&self) -> String {
-        format!("Tablo · {}×{}", self.satirlar.len(), self.sutun_sayisi())
+        trf("Tablo · {}×{}", &[&self.satirlar.len(), &self.sutun_sayisi()])
     }
 }
 
@@ -1120,7 +1121,7 @@ fn hucre_goster(ui: &Uygulama, yaziyi_koy: bool) {
 pub fn sec(ui: &Uygulama, i: i32, r: i32, k: i32) {
     let (Ok(i), Ok(r), Ok(k)) = (usize::try_from(i), usize::try_from(r), usize::try_from(k)) else { return };
     if durum(|d| d.koruma.is_some()) {
-        crate::bildir(ui, "Belge korumalı: düzenlemek için Koruma sekmesinden “Korumayı kaldır”ı seçin.");
+        crate::bildir(ui, tr("Belge korumalı: düzenlemek için Koruma sekmesinden “Korumayı kaldır”ı seçin."));
         return;
     }
     let ok = durum(|d| {
@@ -1235,7 +1236,7 @@ pub fn komut(ui: &Uygulama, k: &str) {
         return metinden_tablo(ui);
     }
     let Some((i, _)) = imlecteki() else {
-        crate::bildir(ui, "Önce bir tablo hücresine dokunun.");
+        crate::bildir(ui, tr("Önce bir tablo hücresine dokunun."));
         return;
     };
     let tamam = match k {
@@ -1317,7 +1318,7 @@ pub fn komut(ui: &Uygulama, k: &str) {
         _ => false,
     };
     if !tamam && matches!(k, "birlestir-sag" | "birlestir-alt") {
-        crate::bildir(ui, "Bu hücreler birleştirilemez (yanındaki/altındaki hücre yok ya da boyutları farklı).");
+        crate::bildir(ui, tr("Bu hücreler birleştirilemez (yanındaki/altındaki hücre yok ya da boyutları farklı)."));
     }
     let _ = ui.as_weak();
 }
@@ -1351,7 +1352,7 @@ fn metinden_tablo(ui: &Uygulama) {
     let (a, b) = crate::yazim::sirala(durum(|d| d.imlec), durum(|d| d.capa));
     let paragraflar: Vec<Paragraf> = durum(|d| d.paragraflar[a.p..=b.p.min(d.paragraflar.len() - 1)].to_vec());
     if paragraflar.iter().any(|p| !p.duz_mu()) || paragraflar.iter().all(|p| p.metin.trim().is_empty()) {
-        crate::bildir(ui, "Tabloya dönüştürmek için düz metin paragrafları seçin (hücreleri sekme ya da ; ayırır).");
+        crate::bildir(ui, tr("Tabloya dönüştürmek için düz metin paragrafları seçin (hücreleri sekme ya da ; ayırır)."));
         return;
     }
     let ayirac = if paragraflar.iter().any(|p| p.metin.contains('\t')) { '\t' } else { ';' };

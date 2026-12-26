@@ -2,6 +2,7 @@
 //! denklem, form denetimleri), büyük harf, üst/alt bilgi ve sayfa numarası,
 //! dosyadan metin; nesne düzenleme penceresi.
 
+use bacak_sdk::dil::{tr, trf};
 use std::path::Path;
 use std::rc::Rc;
 
@@ -105,7 +106,7 @@ pub fn gorunum(n: Option<&Nesne>) -> Gorunum {
         }
         Some(Nesne::Denklem(d)) => {
             g.tur = 1;
-            g.metin = if d.trim().is_empty() { "Denklem yazmak için dokunun".into() } else { denklem::gorunum(d) };
+            g.metin = if d.trim().is_empty() { tr("Denklem yazmak için dokunun").into() } else { denklem::gorunum(d) };
         }
         Some(Nesne::Onay { isaretli, etiket }) => {
             g.tur = 2;
@@ -115,7 +116,7 @@ pub fn gorunum(n: Option<&Nesne>) -> Gorunum {
         Some(Nesne::Liste { etiket, secenekler, secili, .. }) => {
             g.tur = 3;
             g.metin = etiket.clone();
-            g.deger = if secili.is_empty() { "Bir öğe seçin".into() } else { secili.clone() };
+            g.deger = if secili.is_empty() { tr("Bir öğe seçin").into() } else { secili.clone() };
             g.secenekler = secenekler.iter().map(|s| s.as_str().into()).collect();
         }
         Some(Nesne::Alan { tarih, etiket, deger }) => {
@@ -222,47 +223,47 @@ fn duzenle_ac(ui: &Uygulama, i: usize) {
     let p = match n {
         Nesne::Cizim(c) => match c.tur {
             CizimTuru::Sekil => Pencere {
-                baslik: "Şekli düzenle",
-                metin_etiket: if nesne::cizgi_mi(c.geo) { "" } else { "Şeklin içindeki yazı" },
+                baslik: tr("Şekli düzenle"),
+                metin_etiket: if nesne::cizgi_mi(c.geo) { "" } else { tr("Şeklin içindeki yazı") },
                 metin: c.metin.clone(),
                 renk: PALET.iter().position(|p| Some(*p) == c.dolgu.or(c.cizgi)).map_or(0, |k| k as i32),
                 boyut: c.boyut_sirasi() as i32,
                 ..yok
             },
-            CizimTuru::Kutu => Pencere { baslik: "Metin kutusu", metin_etiket: "Kutudaki metin", metin: c.metin, cok: true, ..yok },
-            CizimTuru::Sanat => Pencere { baslik: "Yazı sanatı", metin_etiket: "Yazı", metin: c.metin, cok: true, ..yok },
+            CizimTuru::Kutu => Pencere { baslik: tr("Metin kutusu"), metin_etiket: tr("Kutudaki metin"), metin: c.metin, cok: true, ..yok },
+            CizimTuru::Sanat => Pencere { baslik: tr("Yazı sanatı"), metin_etiket: tr("Yazı"), metin: c.metin, cok: true, ..yok },
         },
         Nesne::Grafik(g) => Pencere {
-            baslik: "Grafik verisi",
-            ipucu: "Her satıra bir etiket ve değer yazın, örneğin “Ocak: 12”.".into(),
-            metin_etiket: "Başlık",
+            baslik: tr("Grafik verisi"),
+            ipucu: tr("Her satıra bir etiket ve değer yazın, örneğin “Ocak: 12”.").into(),
+            metin_etiket: tr("Başlık"),
             metin: g.baslik.clone(),
-            liste_etiket: "Veriler",
+            liste_etiket: tr("Veriler"),
             liste: g.veri_metni(),
             ..yok
         },
         Nesne::Denklem(d) => Pencere {
-            baslik: "Denklem",
-            ipucu: "^ üs, _ alt simge, / kesir, √ kök, ( ) gruplama. Örnek: x=(-b±√(b^2-4ac))/(2a)".into(),
-            metin_etiket: "Denklem",
+            baslik: tr("Denklem"),
+            ipucu: tr("^ üs, _ alt simge, / kesir, √ kök, ( ) gruplama. Örnek: x=(-b±√(b^2-4ac))/(2a)").into(),
+            metin_etiket: tr("Denklem"),
             metin: d,
             semboller: true,
             ..yok
         },
-        Nesne::Onay { etiket, .. } => Pencere { baslik: "Onay kutusu", metin_etiket: "Kutunun yanındaki yazı", metin: etiket, ..yok },
+        Nesne::Onay { etiket, .. } => Pencere { baslik: tr("Onay kutusu"), metin_etiket: tr("Kutunun yanındaki yazı"), metin: etiket, ..yok },
         Nesne::Liste { kutu, etiket, secenekler, .. } => Pencere {
-            baslik: if kutu { "Açılan kutu" } else { "Açılır liste" },
-            ipucu: if kutu { "Seçeneklerden biri seçilir ya da başka bir değer yazılabilir." } else { "Yalnız seçeneklerden biri seçilebilir." }.into(),
-            metin_etiket: "Etiket",
+            baslik: if kutu { tr("Açılan kutu") } else { tr("Açılır liste") },
+            ipucu: if kutu { tr("Seçeneklerden biri seçilir ya da başka bir değer yazılabilir.") } else { tr("Yalnız seçeneklerden biri seçilebilir.") }.into(),
+            metin_etiket: tr("Etiket"),
             metin: etiket,
-            liste_etiket: "Seçenekler (her satıra bir tane)",
+            liste_etiket: tr("Seçenekler (her satıra bir tane)"),
             liste: secenekler.join("\n"),
             ..yok
         },
         Nesne::Alan { tarih, etiket, .. } => Pencere {
-            baslik: if tarih { "Tarih alanı" } else { "Metin alanı" },
-            ipucu: "Alanın önündeki yazı. Alanı doldurmak için kutusuna dokunun.".into(),
-            metin_etiket: "Etiket",
+            baslik: if tarih { tr("Tarih alanı") } else { tr("Metin alanı") },
+            ipucu: tr("Alanın önündeki yazı. Alanı doldurmak için kutusuna dokunun.").into(),
+            metin_etiket: tr("Etiket"),
             metin: etiket,
             ..yok
         },
@@ -305,7 +306,7 @@ fn dz_tamam(ui: &Uygulama) {
                 Nesne::Grafik(mut g) => {
                     let (e, d) = Grafik::veriyi_oku(&liste);
                     if e.is_empty() {
-                        bildir(ui, "Veri okunamadı: her satıra “Etiket: değer” yazın. Önceki veri korundu.");
+                        bildir(ui, tr("Veri okunamadı: her satıra “Etiket: değer” yazın. Önceki veri korundu."));
                     } else {
                         (g.etiketler, g.degerler) = (e, d);
                     }
@@ -359,7 +360,7 @@ fn dz_tamam(ui: &Uygulama) {
                     match nesne::iso_tarih(&deger) {
                         Some(iso) => deger = format!("{}.{}.{}", &iso[8..10], &iso[5..7], &iso[..4]),
                         None => {
-                            bildir(ui, "Tarih gg.aa.yyyy biçiminde olmalı (örnek: 10.12.2026).");
+                            bildir(ui, tr("Tarih gg.aa.yyyy biçiminde olmalı (örnek: 10.12.2026)."));
                             return;
                         }
                     }
@@ -406,13 +407,9 @@ fn bilgi_duzenle(ui: &Uygulama, ust: bool) {
         ui,
         Duzen::Bilgi(ust),
         Pencere {
-            baslik: if ust { "Üst bilgi" } else { "Alt bilgi" },
-            ipucu: format!(
-                "Her sayfanın {} görünür.{}",
-                if ust { "üstünde" } else { "altında" },
-                if kaynakli { " Değiştirirseniz belgenin özgün bilgisinin yerine bu yazılır." } else { "" }
-            ),
-            metin_etiket: "Yazı",
+            baslik: if ust { tr("Üst bilgi") } else { tr("Alt bilgi") },
+            ipucu: trf("Her sayfanın {} görünür.{}", &[&if ust { tr("üstünde") } else { tr("altında") }, &if kaynakli { tr(" Değiştirirseniz belgenin özgün bilgisinin yerine bu yazılır.") } else { "" }]),
+            metin_etiket: tr("Yazı"),
             metin: b.metin.clone(),
             hiza: hiza_sira(b.hiza),
             renk: -1,
@@ -438,9 +435,9 @@ pub fn filigran_sor(ui: &Uygulama) {
         ui,
         Duzen::Filigran,
         Pencere {
-            baslik: "Filigran",
-            ipucu: "Her sayfanın ortasında soluk görünür. Boş bırakırsanız filigran kaldırılır.".into(),
-            metin_etiket: "Yazı",
+            baslik: tr("Filigran"),
+            ipucu: tr("Her sayfanın ortasında soluk görünür. Boş bırakırsanız filigran kaldırılır.").into(),
+            metin_etiket: tr("Yazı"),
             metin: simdiki,
             renk: -1,
             boyut: -1,
@@ -495,7 +492,7 @@ fn numara_bicimi(ui: &Uygulama, b: i32) {
 fn buyuk_harf(ui: &Uygulama, tur: i32) {
     let Some((i, mut p)) = satir(ui.get_aktif()) else { return };
     if !p.duz_mu() {
-        bildir(ui, "Büyük harf yalnız metin paragrafına uygulanır.");
+        bildir(ui, tr("Büyük harf yalnız metin paragrafına uygulanır."));
         return;
     }
     if tur == 0 {
@@ -503,7 +500,7 @@ fn buyuk_harf(ui: &Uygulama, tur: i32) {
     } else {
         if p.harf.is_empty() {
             let Some(c) = p.metin.chars().next().filter(|c| c.is_alphanumeric()) else {
-                bildir(ui, "Paragraf bir harfle başlamıyor.");
+                bildir(ui, tr("Paragraf bir harfle başlamıyor."));
                 return;
             };
             p.harf = c.to_string();
@@ -541,7 +538,7 @@ fn resim_veriden(r: &Resim) -> Option<Resim> {
 pub fn dosyadan_metin(ui: &Uygulama, yol: &Path) {
     let belge = match dosya::ac(yol, None) {
         Ok(a) => a.belge,
-        Err(dosya::AcHata::ParolaGerekli) => return bildir(ui, "Bu belge parolayla şifreli: önce kendisini açın."),
+        Err(dosya::AcHata::ParolaGerekli) => return bildir(ui, tr("Bu belge parolayla şifreli: önce kendisini açın.")),
         Err(e) => return bildir(ui, e.to_string()),
     };
     let (mut atlanan, mut sade) = (0, 0);
@@ -550,7 +547,7 @@ pub fn dosyadan_metin(ui: &Uygulama, yol: &Path) {
         match (p.tur, p.blok) {
             (Tur::Blok, BlokTuru::Resim) => match p.resim.as_deref().and_then(resim_veriden) {
                 Some(r) => {
-                    let ham = docx::resim_xml(&r.kimlik, sira(), "Resim", r.en, r.boy);
+                    let ham = docx::resim_xml(&r.kimlik, sira(), tr("Resim"), r.en, r.boy);
                     let mut b = Paragraf::yeni_blok(BlokTuru::Resim, ham, Some(Rc::new(r)));
                     b.hiza = p.hiza;
                     yeniler.push(b);
@@ -598,7 +595,7 @@ pub fn dosyadan_metin(ui: &Uygulama, yol: &Path) {
         }
     }
     if yeniler.is_empty() {
-        return bildir(ui, "Dosyada eklenecek metin bulunamadı.");
+        return bildir(ui, tr("Dosyada eklenecek metin bulunamadı."));
     }
     let sayi = yeniler.len();
     let k = durum(|d| d.imlec);
@@ -637,12 +634,12 @@ pub fn dosyadan_metin(ui: &Uygulama, yol: &Path) {
     let hedef = (yer + sayi - 1).min(satir_sayisi() - 1);
     let bayt = satir(hedef as i32).map_or(0, |(_, p)| p.metin.len() as i32);
     odakla(ui, hedef, bayt);
-    let mut ileti = format!("{} paragraf eklendi.", sayi);
+    let mut ileti = trf("{} paragraf eklendi.", &[&sayi]);
     if sade > 0 {
-        ileti.push_str(&format!(" {sade} paragraf yalnız metin olarak alındı."));
+        ileti.push_str(&trf(" {} paragraf yalnız metin olarak alındı.", &[&sade]));
     }
     if atlanan > 0 {
-        ileti.push_str(&format!(" {atlanan} bölüm (tablo, resim vb.) alınamadı."));
+        ileti.push_str(&trf(" {} bölüm (tablo, resim vb.) alınamadı.", &[&atlanan]));
     }
     bildir(ui, ileti);
 }
@@ -654,10 +651,10 @@ pub fn bagla(ui: &Uygulama) {
         (0..nesne::SEKILLER.len()).map(|g| SharedString::from(nesne::onizleme(g))).collect::<Vec<_>>(),
     )));
     ui.set_sekil_adlari(ModelRc::new(VecModel::from(
-        nesne::SEKILLER.iter().map(|s| SharedString::from(s.0)).collect::<Vec<_>>(),
+        nesne::SEKILLER.iter().map(|s| SharedString::from(tr(s.0))).collect::<Vec<_>>(),
     )));
     ui.set_denklem_adlari(ModelRc::new(VecModel::from(
-        denklem::HAZIR.iter().map(|d| SharedString::from(d.0)).collect::<Vec<_>>(),
+        denklem::HAZIR.iter().map(|d| SharedString::from(tr(d.0))).collect::<Vec<_>>(),
     )));
     ui.set_denklem_gorunumleri(ModelRc::new(VecModel::from(
         denklem::HAZIR.iter().map(|d| SharedString::from(denklem::gorunum(d.1))).collect::<Vec<_>>(),
@@ -684,11 +681,11 @@ pub fn bagla(ui: &Uygulama) {
     });
     bag!(on_kutu_ekle, |ui, stil: i32| {
         let stil = (stil.max(0) as usize).min(nesne::KUTULAR.len() - 1);
-        nesne_koy(&ui, Nesne::Cizim(Cizim::kutu(stil, "Metninizi buraya yazın.".into())), true);
+        nesne_koy(&ui, Nesne::Cizim(Cizim::kutu(stil, tr("Metninizi buraya yazın.").into())), true);
     });
     bag!(on_sanat_ekle, |ui, stil: i32| {
         let stil = (stil.max(0) as usize).min(nesne::SANATLAR.len() - 1);
-        nesne_koy(&ui, Nesne::Cizim(Cizim::sanat(stil, "Yazı Sanatı".into())), true);
+        nesne_koy(&ui, Nesne::Cizim(Cizim::sanat(stil, tr("Yazı Sanatı").into())), true);
     });
     bag!(on_denklem_ekle, |ui, k: i32| {
         match usize::try_from(k).ok().and_then(|k| denklem::HAZIR.get(k)) {
@@ -696,9 +693,9 @@ pub fn bagla(ui: &Uygulama) {
             None => nesne_koy(&ui, Nesne::Denklem(String::new()), true),
         }
     });
-    bag!(on_onay_ekle, |ui| nesne_koy(&ui, Nesne::Onay { isaretli: false, etiket: "Seçenek".into() }, true));
+    bag!(on_onay_ekle, |ui| nesne_koy(&ui, Nesne::Onay { isaretli: false, etiket: tr("Seçenek").into() }, true));
     bag!(on_alan_ekle, |ui, tarih: bool| {
-        nesne_koy(&ui, Nesne::Alan { tarih, etiket: if tarih { "Tarih" } else { "Adı Soyadı" }.into(), deger: String::new() }, true);
+        nesne_koy(&ui, Nesne::Alan { tarih, etiket: if tarih { tr("Tarih") } else { tr("Adı Soyadı") }.into(), deger: String::new() }, true);
     });
     bag!(on_alan_doldur, |ui, i: i32| {
         let Some(Nesne::Alan { tarih, deger, .. }) = nesne(i.max(0) as usize) else { return };
@@ -707,9 +704,9 @@ pub fn bagla(ui: &Uygulama) {
             &ui,
             Duzen::ListeDeger(i as usize),
             Pencere {
-                baslik: if tarih { "Tarih" } else { "Alanı doldur" },
-                ipucu: if tarih { "gg.aa.yyyy biçiminde (örnek: 10.12.2026)." } else { "" }.into(),
-                metin_etiket: "Değer",
+                baslik: if tarih { tr("Tarih") } else { tr("Alanı doldur") },
+                ipucu: if tarih { tr("gg.aa.yyyy biçiminde (örnek: 10.12.2026).") } else { "" }.into(),
+                metin_etiket: tr("Değer"),
                 metin: deger,
                 renk: -1,
                 boyut: -1,
@@ -719,8 +716,8 @@ pub fn bagla(ui: &Uygulama) {
         );
     });
     bag!(on_liste_ekle, |ui, kutu: bool| {
-        let secenekler = ["Birinci seçenek", "İkinci seçenek", "Üçüncü seçenek"].map(String::from).to_vec();
-        nesne_koy(&ui, Nesne::Liste { kutu, etiket: "Seçim".into(), secenekler, secili: String::new() }, true);
+        let secenekler = [tr("Birinci seçenek"), tr("İkinci seçenek"), tr("Üçüncü seçenek")].map(String::from).to_vec();
+        nesne_koy(&ui, Nesne::Liste { kutu, etiket: tr("Seçim").into(), secenekler, secili: String::new() }, true);
     });
     bag!(on_nesne_duzenle, |ui, i: i32| {
         // Menü satırının işleyicisi bitsin (bkz. kilidi_ac).
@@ -746,7 +743,7 @@ pub fn bagla(ui: &Uygulama) {
         pencere_ac(
             &ui,
             Duzen::ListeDeger(i as usize),
-            Pencere { baslik: "Başka değer", metin_etiket: "Değer", metin: secili, renk: -1, boyut: -1, hiza: -1, ..Default::default() },
+            Pencere { baslik: tr("Başka değer"), metin_etiket: tr("Değer"), metin: secili, renk: -1, boyut: -1, hiza: -1, ..Default::default() },
         );
     });
     bag!(on_buyuk_harf, |ui, tur: i32| buyuk_harf(&ui, tur));

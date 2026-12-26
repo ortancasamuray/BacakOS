@@ -5,6 +5,7 @@
 //! da hep birlikte kabul/ret edilir. Yorumlar metin aralığına bağlıdır ve
 //! sayfanın sağında kart olarak görünür.
 
+use bacak_sdk::dil::tr;
 use std::rc::Rc;
 
 use slint::{ModelRc, SharedString, VecModel};
@@ -27,7 +28,7 @@ pub fn varsayilan_yazar() -> String {
         }
     }
     if kullanici.is_empty() {
-        "Yazıt".into()
+        tr("Yazıt").into()
     } else {
         kullanici
     }
@@ -263,7 +264,7 @@ fn git(ui: &Uygulama, ileri: bool) {
             yazim::imlec_koy(ui, Konum { p: *i, b: r.start }, false);
             yazim::imlec_koy(ui, Konum { p: *i, b: r.end }, true);
         }
-        None => bildir(ui, if ileri { "Sonrasında değişiklik yok." } else { "Öncesinde değişiklik yok." }),
+        None => bildir(ui, if ileri { tr("Sonrasında değişiklik yok.") } else { tr("Öncesinde değişiklik yok.") }),
     }
 }
 
@@ -338,7 +339,7 @@ fn coz(ui: &Uygulama, kabul: bool, hepsi: bool) {
         }
     }
     if !degisti {
-        return bildir(ui, "Burada izlenen değişiklik yok.");
+        return bildir(ui, tr("Burada izlenen değişiklik yok."));
     }
     durum(|d| {
         let n = d.paragraflar.len();
@@ -372,10 +373,10 @@ fn yorum_sor(ui: &Uygulama) {
     if k == c {
         let Some((_, p)) = satir(k.p as i32) else { return };
         if p.tur != Tur::Duz || p.metin.is_empty() {
-            return bildir(ui, "Yorum için önce metin seçin.");
+            return bildir(ui, tr("Yorum için önce metin seçin."));
         }
     }
-    crate::ekle::metin_sor(ui, crate::ekle::Duzen::Yorum(None), "Yorum ekle", "Seçili metne bağlı bir not; sayfanın sağında görünür.", "Yorum", String::new());
+    crate::ekle::metin_sor(ui, crate::ekle::Duzen::Yorum(None), tr("Yorum ekle"), tr("Seçili metne bağlı bir not; sayfanın sağında görünür."), tr("Yorum"), String::new());
 }
 
 /// Pencereden gelen yorum metni.
@@ -405,7 +406,7 @@ pub fn yorum_yazildi(ui: &Uygulama, kimlik: Option<u32>, metin: &str) {
                 let bas = p.metin[..a.b].char_indices().rev().take_while(|(_, ch)| harf(*ch)).last().map_or(a.b, |(i, _)| i);
                 let son = a.b + p.metin[a.b..].chars().take_while(|ch| harf(*ch)).map(char::len_utf8).sum::<usize>();
                 if bas == son {
-                    return bildir(ui, "Yorum için önce metin seçin.");
+                    return bildir(ui, tr("Yorum için önce metin seçin."));
                 }
                 (a, b) = (Konum { p: a.p, b: bas }, Konum { p: a.p, b: son });
             }
@@ -460,7 +461,7 @@ fn coz_degistir(ui: &Uygulama, kimlik: u32) {
     let Some(acik) = acik else { return };
     yazim::bitti(ui, false);
     kartlari_guncelle(ui);
-    bildir(ui, if acik { "Yorum çözüldü olarak işaretlendi." } else { "Yorum yeniden açıldı." });
+    bildir(ui, if acik { tr("Yorum çözüldü olarak işaretlendi.") } else { tr("Yorum yeniden açıldı.") });
 }
 
 /// Yanıtın üstü (yanıt değilse kendisi).
@@ -469,7 +470,7 @@ fn kok_yorum(kimlik: u32) -> u32 {
 }
 
 fn yorum_sil(ui: &Uygulama, kimlik: Option<u32>) {
-    let Some(k) = kimlik.or_else(imlecteki_yorum) else { return bildir(ui, "İmleç bir yorumun üstünde değil.") };
+    let Some(k) = kimlik.or_else(imlecteki_yorum) else { return bildir(ui, tr("İmleç bir yorumun üstünde değil.")) };
     // Yorum silinince yanıtları da gider.
     let yanitlar: Vec<u32> = durum(|d| d.yorumlar.iter().filter(|y| y.ust == Some(k)).map(|y| y.kimlik).collect());
     yorumlari_kaldir(ui, move |y| y == k || yanitlar.contains(&y));
@@ -610,7 +611,7 @@ pub fn komut(ui: &Uygulama, k: &str) {
             });
             ui.set_izle(acik);
             crate::degisik_yap(ui, true);
-            bildir(ui, if acik { "Değişiklikler izleniyor: yazılan ve silinen metin işaretlenir." } else { "Değişiklik izleme kapandı." });
+            bildir(ui, if acik { tr("Değişiklikler izleniyor: yazılan ve silinen metin işaretlenir.") } else { tr("Değişiklik izleme kapandı.") });
         }
         "sonraki" => git(ui, true),
         "onceki" => git(ui, false),
@@ -622,7 +623,7 @@ pub fn komut(ui: &Uygulama, k: &str) {
         "yorum-sil" => yorum_sil(ui, None),
         "yorumlari-sil" => {
             if durum(|d| d.yorumlar.is_empty()) {
-                return bildir(ui, "Belgede yorum yok.");
+                return bildir(ui, tr("Belgede yorum yok."));
             }
             yorumlari_kaldir(ui, |_| true);
         }
@@ -635,18 +636,18 @@ pub fn komut(ui: &Uygulama, k: &str) {
         }
         "yazar" => {
             let ad = durum(|d| d.yazar.clone());
-            crate::ekle::metin_sor(ui, crate::ekle::Duzen::Yazar, "Yazar adı", "Değişiklikler ve yorumlar bu adla işaretlenir.", "Ad", ad);
+            crate::ekle::metin_sor(ui, crate::ekle::Duzen::Yazar, tr("Yazar adı"), tr("Değişiklikler ve yorumlar bu adla işaretlenir."), tr("Ad"), ad);
         }
         _ => {
             if let Some(n) = k.strip_prefix("sec:").and_then(|n| n.parse::<u32>().ok()) {
                 yorum_sec(ui, n);
             } else if let Some(n) = k.strip_prefix("duzenle:").and_then(|n| n.parse::<u32>().ok()) {
                 let metin = durum(|d| d.yorumlar.iter().find(|y| y.kimlik == n).map(|y| y.metin.clone())).unwrap_or_default();
-                crate::ekle::metin_sor(ui, crate::ekle::Duzen::Yorum(Some(n)), "Yorumu düzenle", "Boş bırakırsanız yorum silinir.", "Yorum", metin);
+                crate::ekle::metin_sor(ui, crate::ekle::Duzen::Yorum(Some(n)), tr("Yorumu düzenle"), tr("Boş bırakırsanız yorum silinir."), tr("Yorum"), metin);
             } else if let Some(n) = k.strip_prefix("sil:").and_then(|n| n.parse::<u32>().ok()) {
                 yorum_sil(ui, Some(n));
             } else if let Some(n) = k.strip_prefix("yanitla:").and_then(|n| n.parse::<u32>().ok()) {
-                crate::ekle::metin_sor(ui, crate::ekle::Duzen::Yanit(n), "Yanıtla", "Yanıt yorumun altında görünür.", "Yanıt", String::new());
+                crate::ekle::metin_sor(ui, crate::ekle::Duzen::Yanit(n), tr("Yanıtla"), tr("Yanıt yorumun altında görünür."), tr("Yanıt"), String::new());
             } else if let Some(n) = k.strip_prefix("coz:").and_then(|n| n.parse::<u32>().ok()) {
                 coz_degistir(ui, n);
             }

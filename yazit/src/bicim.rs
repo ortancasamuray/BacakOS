@@ -3,6 +3,7 @@
 //! K/İ/A gibi: seçime; seçim yoksa imlecin içindeki kelimeye; kelime dışında
 //! sonra yazılacak metne.
 
+use bacak_sdk::dil::tr;
 use std::ops::Range;
 use std::rc::Rc;
 
@@ -30,6 +31,7 @@ pub const YAZI_TIPLERI: [(&str, &str); 10] = [
 pub const PUNTOLAR: [u16; 16] = [8, 9, 10, 11, 12, 14, 16, 18, 20, 22, 24, 28, 32, 36, 48, 72];
 
 /// Yazı renkleri (Word'ün standart renkleri + siyah, gri).
+// dil: tablo
 pub const RENKLER: [(u32, &str); 12] = [
     (0xC00000, "Koyu kırmızı"),
     (0xFF0000, "Kırmızı"),
@@ -58,11 +60,11 @@ pub fn kur(ui: &Uygulama) {
     let p: Vec<i32> = PUNTOLAR.iter().map(|p| *p as i32).collect();
     ui.set_puntolar(ModelRc::new(VecModel::from(p)));
     let r: Vec<slint::Color> = RENKLER.iter().map(|(r, _)| renk(*r)).collect();
-    let ra: Vec<SharedString> = RENKLER.iter().map(|(_, a)| (*a).into()).collect();
+    let ra: Vec<SharedString> = RENKLER.iter().map(|(_, a)| tr(a).into()).collect();
     ui.set_yazi_renkleri(ModelRc::new(VecModel::from(r)));
     ui.set_yazi_renk_adlari(ModelRc::new(VecModel::from(ra)));
     let v: Vec<slint::Color> = VURGULAR.iter().map(|(_, r, _)| renk(*r)).collect();
-    let va: Vec<SharedString> = VURGULAR.iter().map(|(_, _, a)| (*a).into()).collect();
+    let va: Vec<SharedString> = VURGULAR.iter().map(|(_, _, a)| tr(a).into()).collect();
     ui.set_vurgu_renkleri(ModelRc::new(VecModel::from(v)));
     ui.set_vurgu_adlari(ModelRc::new(VecModel::from(va)));
 }
@@ -91,7 +93,7 @@ pub fn goster(ui: &Uygulama, bc: &Bicim, stil: Stil) {
     ui.set_b_punto_yarim(yarim as i32);
     // Stilden gelen yazı tipi belgenin varsayılanıdır (adı bilinmeyebilir).
     let ad = bc.yazi_tipi.as_deref().unwrap_or("");
-    ui.set_b_yazi_tipi(if ad.is_empty() { "Varsayılan" } else { ad }.into());
+    ui.set_b_yazi_tipi(if ad.is_empty() { tr("Varsayılan") } else { ad }.into());
     ui.set_b_yazi_tipi_sira(YAZI_TIPLERI.iter().position(|(a, _)| a.eq_ignore_ascii_case(ad)).map_or(-1, |i| i as i32));
     ui.set_b_renk(bc.renk.map_or(slint::Color::from_argb_u8(0, 0, 0, 0), renk));
     ui.set_b_vurgu(bc.vurgu.and_then(|v| VURGULAR.get(v as usize)).map_or(slint::Color::from_argb_u8(0, 0, 0, 0), |(_, r, _)| renk(*r)));
@@ -114,7 +116,7 @@ fn uygula(ui: &Uygulama, durumu: Option<&dyn Fn(&Bicim) -> bool>, ayarla: &dyn F
     let (a, b) = sirala(i, c);
     let Some((_, ilk)) = satir(a.p as i32) else { return };
     if a.p == b.p && !ilk.duz_mu() {
-        return bildir(ui, "Bu paragraf Yazıt'ta düzenlenemez.");
+        return bildir(ui, tr("Bu paragraf Yazıt'ta düzenlenemez."));
     }
     match hedefler(a, b, &ilk) {
         None => {
@@ -277,7 +279,7 @@ fn harf_degistir(ui: &Uygulama, tur: i32) {
     let (i, c) = konum();
     let (a, b) = sirala(i, c);
     let Some((_, ilk)) = satir(a.p as i32) else { return };
-    let Some(araliklar) = hedefler(a, b, &ilk) else { return bildir(ui, "Önce metni seçin.") };
+    let Some(araliklar) = hedefler(a, b, &ilk) else { return bildir(ui, tr("Önce metni seçin.")) };
     let mut yeni_son = b;
     for (k, r) in araliklar {
         let Some((_, mut p)) = satir(k as i32) else { continue };

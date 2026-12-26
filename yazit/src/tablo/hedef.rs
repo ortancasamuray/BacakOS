@@ -1,5 +1,6 @@
 //! Hedef arama: formül hücresi istenen değeri verene dek bir giriş hücresini değiştirir.
 
+use bacak_sdk::dil::{tr, trf};
 use super::*;
 
 /// `degisen`e `x` yazıp `hedef`in değerini döner (yalnız gereken formüller hesaplanır).
@@ -17,16 +18,16 @@ pub fn ara(k: &mut Kitap, si: usize, hedef: Adres, istenen: f64, degisen: Adres)
     let x0 = match k.deger(si, degisen) {
         Deger::Sayi(n) => n,
         Deger::Bos => 0.0,
-        _ => return Err("Değişecek hücre sayı içermeli."),
+        _ => return Err(tr("Değişecek hücre sayı içermeli.")),
     };
     let tolerans = 1e-7 * istenen.abs().max(1.0);
     let f = |k: &mut Kitap, x: f64| dene(k, si, hedef, degisen, x).map(|y| y - istenen);
     let bitir = |k: &mut Kitap, x: f64| -> Result<(f64, f64), &'static str> {
-        let y = dene(k, si, hedef, degisen, x).ok_or("Hedef hücre sayı vermiyor.")?;
+        let y = dene(k, si, hedef, degisen, x).ok_or(tr("Hedef hücre sayı vermiyor."))?;
         Ok((x, y))
     };
     // 1) Sekant
-    let (mut a, mut fa) = (x0, f(k, x0).ok_or("Hedef hücre sayı vermiyor.")?);
+    let (mut a, mut fa) = (x0, f(k, x0).ok_or(tr("Hedef hücre sayı vermiyor."))?);
     if fa.abs() <= tolerans {
         return bitir(k, a);
     }
@@ -48,7 +49,7 @@ pub fn ara(k: &mut Kitap, si: usize, hedef: Adres, istenen: f64, degisen: Adres)
         }
     }
     // 2) İşaret değişen aralık arayıp ikiye bölme
-    let f0 = f(k, x0).ok_or("Hedef hücre sayı vermiyor.")?;
+    let f0 = f(k, x0).ok_or(tr("Hedef hücre sayı vermiyor."))?;
     let mut aralik = None;
     'ara: for us in 0..12 {
         let adim = 10f64.powi(us) * x0.abs().max(1.0) * 0.1;
@@ -66,7 +67,7 @@ pub fn ara(k: &mut Kitap, si: usize, hedef: Adres, istenen: f64, degisen: Adres)
     }
     let Some((mut lo, mut flo, mut hi)) = aralik else {
         dene(k, si, hedef, degisen, x0);
-        return Err("Çözüm bulunamadı: hedef değere ulaşan bir giriş değeri yok gibi görünüyor.");
+        return Err(tr("Çözüm bulunamadı: hedef değere ulaşan bir giriş değeri yok gibi görünüyor."));
     };
     for _ in 0..200 {
         let m = (lo + hi) / 2.0;
@@ -82,7 +83,7 @@ pub fn ara(k: &mut Kitap, si: usize, hedef: Adres, istenen: f64, degisen: Adres)
         }
     }
     dene(k, si, hedef, degisen, x0);
-    Err("Çözüm bulunamadı.")
+    Err(tr("Çözüm bulunamadı."))
 }
 
 pub fn ac(ui: &Uygulama) {
@@ -98,20 +99,20 @@ pub fn bul(ui: &Uygulama) {
     let g = t(ui);
     let hucre = |m: &str| Adres::coz(&m.trim().trim_start_matches('=').replace('$', "").to_uppercase());
     let sonuc = (|| -> Result<String, String> {
-        let hedef = hucre(&g.get_ha_hedef()).ok_or("Hedef hücre geçerli bir adres değil (ör. C10).")?;
-        let degisen = hucre(&g.get_ha_degisen()).ok_or("Değişecek hücre geçerli bir adres değil (ör. B2).")?;
+        let hedef = hucre(&g.get_ha_hedef()).ok_or(tr("Hedef hücre geçerli bir adres değil (ör. C10)."))?;
+        let degisen = hucre(&g.get_ha_degisen()).ok_or(tr("Değişecek hücre geçerli bir adres değil (ör. B2)."))?;
         let istenen = match gorunus::girdi_coz(g.get_ha_deger().trim()).0 {
             Icerik::Sayi(n) => n,
-            _ => return Err("Hedef değer bir sayı olmalı.".into()),
+            _ => return Err(tr("Hedef değer bir sayı olmalı.").into()),
         };
         hal(|h| -> Result<String, String> {
             let si = h.kitap.etkin;
             let s = h.sayfa();
             if !matches!(s.hucre(hedef).map(|c| &c.icerik), Some(Icerik::Formul(_))) {
-                return Err("Hedef hücre bir formül içermeli.".into());
+                return Err(tr("Hedef hücre bir formül içermeli.").into());
             }
             if matches!(s.hucre(degisen).map(|c| &c.icerik), Some(Icerik::Formul(_))) {
-                return Err("Değişecek hücre formül değil, bir sayı içermeli.".into());
+                return Err(tr("Değişecek hücre formül değil, bir sayı içermeli.").into());
             }
             let kod = s.hucre(degisen).map(|c| h.kitap.stil(c.stil).sayi.clone()).unwrap_or_default();
             h.geri_kaydet();
@@ -123,7 +124,7 @@ pub fn bul(ui: &Uygulama) {
                     h.kitap.yeniden_hesapla();
                     let gx = gorunus::bicimle(&Deger::Sayi(x), &kod).metin;
                     let gy = gorunus::bicimle(&Deger::Sayi(y), "").metin;
-                    Ok(format!("Çözüm bulundu: {} = {} ({} = {}). Geri al ile eski değere dönülür.", degisen.a1(), gx.trim(), hedef.a1(), gy.trim()))
+                    Ok(trf("Çözüm bulundu: {} = {} ({} = {}). Geri al ile eski değere dönülür.", &[&degisen.a1(), &gx.trim(), &hedef.a1(), &gy.trim()]))
                 }
                 Err(e) => {
                     if let Some(a) = h.geri.pop() {

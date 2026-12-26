@@ -26,6 +26,7 @@ mod suzgec;
 pub mod takvim;
 pub mod xlsx;
 
+use bacak_sdk::dil::{tr, trf};
 use std::cell::RefCell;
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
@@ -733,9 +734,9 @@ fn secimi_goster(ui: &Uygulama) {
                 }
             }
             if n > 0 {
-                ozet = format!("Ortalama: {}    Sayı: {}    Toplam: {}", gorunus::genel(top / n as f64), dolu, gorunus::genel(top));
+                ozet = trf("Ortalama: {}    Sayı: {}    Toplam: {}", &[&(gorunus::genel(top / n as f64)), &dolu, &gorunus::genel(top)]);
             } else if dolu > 0 {
-                ozet = format!("Sayı: {dolu}");
+                ozet = trf("Sayı: {}", &[&dolu]);
             }
         }
         let pano = h.pano.as_ref().filter(|p| p.sayfa == h.kitap.etkin).map(|p| {
@@ -846,28 +847,28 @@ fn baglantiya_git(ui: &Uygulama, hedef: &str) {
         ad_git(ui, ic);
     } else if hedef.starts_with("http://") || hedef.starts_with("https://") || hedef.starts_with("mailto:") {
         if let Err(e) = std::process::Command::new("xdg-open").arg(hedef).spawn() {
-            crate::bildir(ui, format!("Bağlantı açılamadı: {e}"));
+            crate::bildir(ui, trf("Bağlantı açılamadı: {}", &[&e]));
         }
     } else {
-        crate::bildir(ui, format!("Bağlantı: {hedef}"));
+        crate::bildir(ui, trf("Bağlantı: {}", &[&hedef]));
     }
 }
 
 fn sayi_bicimi_adi(k: &str) -> &'static str {
     match k {
-        "" | "General" => "Genel",
-        gorunus::SAYI | "0.00" => "Sayı",
-        gorunus::BINLIK | "0" => "Tam sayı",
-        gorunus::PARA => "Para",
-        "@" => "Metin",
-        "0.00E+00" => "Bilimsel",
-        gorunus::TARIH => "Kısa tarih",
-        UZUN_TARIH => "Uzun tarih",
-        gorunus::SAAT | gorunus::SAAT_SN => "Saat",
-        k if k.contains('%') => "Yüzde",
-        k if k.contains(['₺', '$', '€']) => "Para",
-        k if k.contains(['y', 'd']) && !k.contains(['0', '#']) => "Tarih",
-        _ => "Özel",
+        "" | "General" => tr("Genel"),
+        gorunus::SAYI | "0.00" => tr("Sayı"),
+        gorunus::BINLIK | "0" => tr("Tam sayı"),
+        gorunus::PARA => tr("Para"),
+        "@" => tr("Metin"),
+        "0.00E+00" => tr("Bilimsel"),
+        gorunus::TARIH => tr("Kısa tarih"),
+        UZUN_TARIH => tr("Uzun tarih"),
+        gorunus::SAAT | gorunus::SAAT_SN => tr("Saat"),
+        k if k.contains('%') => tr("Yüzde"),
+        k if k.contains(['₺', '$', '€']) => tr("Para"),
+        k if k.contains(['y', 'd']) && !k.contains(['0', '#']) => tr("Tarih"),
+        _ => tr("Özel"),
     }
 }
 
@@ -919,7 +920,7 @@ fn gorunumu_sakla(ui: &Uygulama) {
 }
 
 fn durumu_goster(ui: &Uygulama) {
-    let (ad, degisik) = hal(|h| (h.yol.as_deref().map_or_else(|| "Adsız kitap".to_string(), crate::dosya::ad), h.degisik));
+    let (ad, degisik) = hal(|h| (h.yol.as_deref().map_or_else(|| tr("Adsız kitap").to_string(), crate::dosya::ad), h.degisik));
     t(ui).set_dosya_adi(ad.into());
     t(ui).set_degisik(degisik);
     crate::sekme::goster(ui);
@@ -1024,7 +1025,7 @@ fn girdiyi_coz(metin: &str, metin_bicimi: bool) -> Result<(Icerik, Option<&'stat
             m.push(')');
             e = formul::coz(&m, true);
         }
-        let e = e.map_err(|e| format!("Formülde hata: {e}"))?;
+        let e = e.map_err(|e| trf("Formülde hata: {}", &[&e]))?;
         let bicim = match formul::dis_islev(&e) {
             Some("TODAY" | "DATE" | "EDATE") => Some(gorunus::TARIH),
             Some("NOW") => Some(gorunus::TARIH_SAAT),
@@ -1502,7 +1503,7 @@ fn komut(ui: &Uygulama, k: &str) {
         "resim" => return crate::secici_ac(ui, crate::YolModu::TabloResim),
         "cizim-sil" => {
             if !nesne::sil(ui) {
-                crate::bildir(ui, "Silmek için eklediğiniz bir grafiğe ya da resme dokunun.");
+                crate::bildir(ui, tr("Silmek için eklediğiniz bir grafiğe ya da resme dokunun."));
             }
             return;
         }
@@ -1790,7 +1791,7 @@ fn birlestir(ui: &Uygulama) {
         h.yeni_stil(a.bas, &|st| st.yatay = Yatay::Orta);
         h.imlec = a.bas;
         h.uc = a.bas;
-        (silinen > 0).then(|| format!("Birleştirildi; yalnız sol üst hücrenin değeri kaldı ({silinen} değer silindi)."))
+        (silinen > 0).then(|| trf("Birleştirildi; yalnız sol üst hücrenin değeri kaldı ({} değer silindi).", &[&silinen]))
     });
     if let Some(m) = mesaj {
         crate::bildir(ui, m);
@@ -1928,7 +1929,7 @@ fn sirala(artan: bool) -> Result<(), String> {
 fn sirala_alan(h: &mut Hal, alan: Aralik, baslikli: bool, anahtar: u32, artan: bool) -> Result<(), String> {
     {
         if h.sayfa().birlesik.iter().any(|m| m.kesisir(&alan)) {
-            return Err("Birleştirilmiş hücre içeren aralık sıralanamaz.".to_string());
+            return Err(tr("Birleştirilmiş hücre içeren aralık sıralanamaz.").to_string());
         }
         let bas = alan.bas.satir + u32::from(baslikli);
         if bas > alan.son.satir {
@@ -2207,6 +2208,7 @@ fn yapistir(ui: &Uygulama, metin: &str) {
 
 // ---------------------------------------------------------------- işlev listesi
 
+// dil: tablo
 const KATEGORILER: [(&str, &[(&str, &str)]); 6] = [
     (
         "Matematik",
@@ -2326,11 +2328,11 @@ const KATEGORILER: [(&str, &[(&str, &str)]); 6] = [
 
 fn islev_kategori(ui: &Uygulama, k: i32) {
     let (baslik, liste): (&str, Vec<HtIslev>) = match KATEGORILER.get(k as usize) {
-        Some((b, l)) => (b, l.iter().map(|(a, c)| HtIslev { ad: (*a).into(), aciklama: (*c).into() }).collect()),
+        Some((b, l)) => (tr(b), l.iter().map(|(a, c)| HtIslev { ad: (*a).into(), aciklama: tr(c).into() }).collect()),
         None => {
-            let mut v: Vec<HtIslev> = KATEGORILER.iter().flat_map(|(_, l)| l.iter()).map(|(a, c)| HtIslev { ad: (*a).into(), aciklama: (*c).into() }).collect();
+            let mut v: Vec<HtIslev> = KATEGORILER.iter().flat_map(|(_, l)| l.iter()).map(|(a, c)| HtIslev { ad: (*a).into(), aciklama: tr(c).into() }).collect();
             v.sort_by(|a, b| hesap::turkce_sira(&a.ad, &b.ad));
-            ("Tüm işlevler", v)
+            (tr("Tüm işlevler"), v)
         }
     };
     t(ui).set_islev_basligi(baslik.into());
@@ -2381,13 +2383,13 @@ fn sayfa_sec(ui: &Uygulama, i: usize) {
 
 fn sayfa_adi_gecerli(ad: &str) -> Result<(), &'static str> {
     if ad.trim().is_empty() {
-        return Err("Sayfa adı boş olamaz.");
+        return Err(tr("Sayfa adı boş olamaz."));
     }
     if ad.chars().count() > 31 {
-        return Err("Sayfa adı en çok 31 karakter olabilir.");
+        return Err(tr("Sayfa adı en çok 31 karakter olabilir."));
     }
     if ad.contains(['[', ']', ':', '*', '?', '/', '\\']) || ad.starts_with('\'') || ad.ends_with('\'') {
-        return Err("Sayfa adında [ ] : * ? / \\ olamaz.");
+        return Err(tr("Sayfa adında [ ] : * ? / \\ olamaz."));
     }
     Ok(())
 }
@@ -2400,7 +2402,7 @@ fn sayfa_adlandir(ui: &Uygulama, i: usize, ad: &str) {
     }
     let sonuc = hal(|h| {
         if h.kitap.sayfa_bul(ad).is_some_and(|j| j != i) {
-            return Err("Bu adda bir sayfa zaten var.");
+            return Err(tr("Bu adda bir sayfa zaten var."));
         }
         h.geri_kaydet();
         let eski = std::mem::replace(&mut h.kitap.sayfalar[i].ad, ad.to_string());
@@ -2496,7 +2498,7 @@ fn ad_git(ui: &Uygulama, metin: &str) {
         match hal(|h| h.kitap.sayfa_bul(s)) {
             Some(i) => sayfa_sec(ui, i),
             None => {
-                crate::bildir(ui, format!("“{s}” adında sayfa yok."));
+                crate::bildir(ui, trf("“{}” adında sayfa yok.", &[&s]));
                 return;
             }
         }
@@ -2504,7 +2506,7 @@ fn ad_git(ui: &Uygulama, metin: &str) {
     match Aralik::coz(&ref_.to_uppercase()) {
         Some(a) => sec(ui, a.bas, a.son),
         None => {
-            crate::bildir(ui, format!("“{m}” geçerli bir hücre adresi değil (ör. B7 ya da A1:C5)."));
+            crate::bildir(ui, trf("“{}” geçerli bir hücre adresi değil (ör. B7 ya da A1:C5).", &[&m]));
             secimi_goster(ui);
         }
     }
@@ -2521,9 +2523,9 @@ pub(crate) fn zeka_baglam(en_cok_satir: u32, en_cok_sutun: u32) -> String {
     hal(|h| {
         let si = h.kitap.etkin;
         let sayfa = h.sayfa();
-        let mut m = format!("Sayfa: {}. Etkin hücre: {}. Seçim: {}.\n", sayfa.ad, h.imlec.a1(), h.secim().a1());
+        let mut m = trf("Sayfa: {}. Etkin hücre: {}. Seçim: {}.\n", &[&sayfa.ad, &h.imlec.a1(), &h.secim().a1()]);
         let Some(son) = sayfa.kullanilan() else {
-            m.push_str("(Sayfa boş.)");
+            m.push_str(tr("(Sayfa boş.)"));
             return m;
         };
         let satir_say = (son.satir + 1).min(en_cok_satir);
@@ -2552,7 +2554,7 @@ pub(crate) fn zeka_baglam(en_cok_satir: u32, en_cok_sutun: u32) -> String {
             m.push('\n');
         }
         if son.satir + 1 > satir_say || son.sutun + 1 > sutun_say {
-            m.push_str(&format!("(Tablo daha büyük: dolu alan A1:{}; yalnız başı gösterildi.)\n", son.a1()));
+            m.push_str(&trf("(Tablo daha büyük: dolu alan A1:{}; yalnız başı gösterildi.)\n", &[&son.a1()]));
         }
         m
     })
@@ -2567,7 +2569,7 @@ pub(crate) fn zeka_formul_dene(f: &str) -> Result<String, String> {
     let (icerik, _) = girdiyi_coz(f.trim(), false)?;
     match &icerik {
         Icerik::Formul(_) => Ok(gorunus::girdi_metni(&icerik, "")),
-        _ => Err("Yanıt bir formül değil.".into()),
+        _ => Err(tr("Yanıt bir formül değil.").into()),
     }
 }
 
@@ -2623,13 +2625,13 @@ pub fn yol() -> Option<PathBuf> {
 }
 
 pub fn dosya_adi() -> String {
-    hal(|h| h.yol.as_deref().map_or_else(|| "Adsız kitap".to_string(), crate::dosya::ad))
+    hal(|h| h.yol.as_deref().map_or_else(|| tr("Adsız kitap").to_string(), crate::dosya::ad))
 }
 
 pub fn onerilen_ad() -> String {
     hal(|h| match &h.yol {
         Some(y) => crate::dosya::ad(y),
-        None => "Adsız kitap.xlsx".into(),
+        None => tr("Adsız kitap.xlsx").into(),
     })
 }
 
@@ -2677,7 +2679,7 @@ pub struct Kayit {
 
 impl Kayit {
     pub fn ad(&self) -> String {
-        self.yol.as_deref().map_or_else(|| "Adsız kitap".to_string(), crate::dosya::ad)
+        self.yol.as_deref().map_or_else(|| tr("Adsız kitap").to_string(), crate::dosya::ad)
     }
     pub fn degisik(&self) -> bool {
         self.degisik
@@ -2728,7 +2730,7 @@ pub fn yoldan_ac(ui: &Uygulama, yol: PathBuf) {
     let bayt = match std::fs::read(&yol) {
         Ok(b) => b,
         Err(e) => {
-            crate::bildir(ui, format!("{} açılamadı: {e}", crate::dosya::ad(&yol)));
+            crate::bildir(ui, trf("{} açılamadı: {}", &[&crate::dosya::ad(&yol), &e]));
             return;
         }
     };
@@ -2740,7 +2742,7 @@ pub fn yoldan_ac(ui: &Uygulama, yol: PathBuf) {
     } else if uzanti == "ods" || ods::ods_mu(&bayt) {
         ods::oku(&bayt)
     } else if crate::ofis_sifre::sifreli_mi(&bayt) {
-        Err("Bu çalışma kitabı parolayla şifreli; parolalı Excel dosyaları henüz açılamıyor.".to_string())
+        Err(tr("Bu çalışma kitabı parolayla şifreli; parolalı Excel dosyaları henüz açılamıyor.").to_string())
     } else {
         xlsx::oku(&bayt).map(|o| (o.kitap, o.uyarilar))
     };
@@ -2752,7 +2754,7 @@ pub fn yoldan_ac(ui: &Uygulama, yol: PathBuf) {
                 crate::bildir(ui, uyarilar.join("; "));
             }
         }
-        Err(e) => crate::bildir(ui, format!("{} açılamadı: {e}", crate::dosya::ad(&yol))),
+        Err(e) => crate::bildir(ui, trf("{} açılamadı: {}", &[&crate::dosya::ad(&yol), &e])),
     }
 }
 
@@ -2769,13 +2771,13 @@ pub fn yola_kaydet(ui: &Uygulama, mut yol: PathBuf) -> bool {
     let sonuc: Result<Option<String>, String> = hal(|h| {
         if uzanti == "csv" || uzanti == "tsv" {
             std::fs::write(&yol, csv::yaz(&h.kitap)).map_err(|e| e.to_string())?;
-            Ok((h.kitap.sayfalar.len() > 1 || h.kitap.stiller.len() > 1 || h.sayfa().hucreler.values().any(|c| matches!(c.icerik, Icerik::Formul(_)))).then(|| "CSV yalnız etkin sayfanın görünen değerlerini saklar (formül, biçim ve diğer sayfalar yok)".to_string()))
+            Ok((h.kitap.sayfalar.len() > 1 || h.kitap.stiller.len() > 1 || h.sayfa().hucreler.values().any(|c| matches!(c.icerik, Icerik::Formul(_)))).then(|| tr("CSV yalnız etkin sayfanın görünen değerlerini saklar (formül, biçim ve diğer sayfalar yok)").to_string()))
         } else if uzanti == "ods" {
             let gecici = yol.with_extension("ods.yazit-gecici");
             let f = std::fs::File::create(&gecici).map_err(|e| e.to_string())?;
             let kayip = ods::yaz(&h.kitap, std::io::BufWriter::new(f))?;
             std::fs::rename(&gecici, &yol).map_err(|e| e.to_string())?;
-            Ok((!kayip.is_empty()).then(|| format!("ODS'ye aktarılmayanlar: {}", kayip.join(", "))))
+            Ok((!kayip.is_empty()).then(|| trf("ODS'ye aktarılmayanlar: {}", &[&kayip.join(", ")])))
         } else {
             let gecici = yol.with_extension("xlsx.yazit-gecici");
             let f = std::fs::File::create(&gecici).map_err(|e| e.to_string())?;
@@ -2792,12 +2794,12 @@ pub fn yola_kaydet(ui: &Uygulama, mut yol: PathBuf) -> bool {
             });
             durumu_goster(ui);
             if let Some(u) = uyari {
-                crate::bildir(ui, format!("Kaydedildi. {u}."));
+                crate::bildir(ui, trf("Kaydedildi. {}.", &[&u]));
             }
             true
         }
         Err(e) => {
-            crate::bildir(ui, format!("{} kaydedilemedi: {e}", crate::dosya::ad(&yol)));
+            crate::bildir(ui, trf("{} kaydedilemedi: {}", &[&crate::dosya::ad(&yol), &e]));
             false
         }
     }

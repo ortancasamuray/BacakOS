@@ -2,6 +2,7 @@
 //! işaretlenir, geçerli eşleşme seçilir; "Tümünü değiştir" tek geri alma
 //! adımıdır. Yalnız Yazıt'ın düzenleyebildiği paragraflarda arar.
 
+use bacak_sdk::dil::{tr, trf};
 use std::ops::Range;
 
 use slint::{Model, ModelRc, VecModel};
@@ -135,9 +136,9 @@ pub fn sayac(ui: &Uygulama) {
         }
         let n = d.bul.eslesmeler.len();
         match (n, gecerli(d)) {
-            (0, _) => "Bulunamadı".to_string(),
+            (0, _) => tr("Bulunamadı").to_string(),
             (_, Some(k)) => format!("{} / {n}", k + 1),
-            _ => format!("{n} sonuç"),
+            _ => trf("{} sonuç", &[&n]),
         }
     });
     ui.set_bul_durum(metin.into());
@@ -246,7 +247,7 @@ pub fn tumunu_degistir(ui: &Uygulama, yeni: &str) {
     let yeni = yeni.replace(['\r', '\n'], " ");
     let es = durum(|d| d.bul.eslesmeler.clone());
     if es.is_empty() {
-        return bildir(ui, "Bulunamadı.");
+        return bildir(ui, tr("Bulunamadı."));
     }
     let mut i = 0;
     while i < es.len() {
@@ -266,7 +267,7 @@ pub fn tumunu_degistir(ui: &Uygulama, yeni: &str) {
         d.capa = d.imlec;
     });
     crate::yazim::bitti(ui, false);
-    bildir(ui, format!("{} yerde değiştirildi.", es.len()));
+    bildir(ui, trf("{} yerde değiştirildi.", &[&es.len()]));
 }
 
 #[cfg(test)]

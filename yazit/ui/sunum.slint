@@ -151,7 +151,7 @@ export global SunumArayuz {
     in property <bool> b-numara;
 
     in-out property <int> sekme: 0;
-    in property <string> dosya-adi: "Adsız sunu";
+    in property <string> dosya-adi: @tr("Adsız sunu");
     in property <bool> degisik;
     in property <string> ozet;
     in property <[SnSekil]> sekiller;
@@ -262,8 +262,8 @@ export global SunumArayuz {
 global SunumRenk {
     out property <[color]> renkler: [#000000, #ffffff, #c00000, #ff0000, #ffc000, #ffff00, #92d050, #00b050, #00b0f0, #0070c0, #002060, #7030a0,
                                      #595959, #d9d9d9, #f4b183, #f8cbad, #ffe699, #fff2cc, #c5e0b4, #e2efda, #bdd7ee, #ddebf7, #b4c7e7, #e4dfec];
-    out property <[string]> adlar: ["Siyah", "Beyaz", "Koyu kırmızı", "Kırmızı", "Turuncu", "Sarı", "Açık yeşil", "Yeşil", "Açık mavi", "Mavi", "Lacivert", "Mor",
-                                    "Koyu gri", "Açık gri", "Somon", "Açık somon", "Altın", "Açık sarı", "Fıstık", "Açık yeşil", "Gök", "Buz mavisi", "Çelik mavisi", "Lila"];
+    out property <[string]> adlar: [@tr("Siyah"), @tr("Beyaz"), @tr("Koyu kırmızı"), @tr("Kırmızı"), @tr("Turuncu"), @tr("Sarı"), @tr("Açık yeşil"), @tr("Yeşil"), @tr("Açık mavi"), @tr("Mavi"), @tr("Lacivert"), @tr("Mor"),
+                                    @tr("Koyu gri"), @tr("Açık gri"), @tr("Somon"), @tr("Açık somon"), @tr("Altın"), @tr("Açık sarı"), @tr("Fıstık"), @tr("Açık yeşil"), @tr("Gök"), @tr("Buz mavisi"), @tr("Çelik mavisi"), @tr("Lila")];
 }
 
 // Yerleşim seçimi kartı (yeni slayt menüsü).
@@ -328,7 +328,7 @@ component TemaKarti inherits Rectangle {
     border-radius: BacakTema.yaricap-kucuk;
     background: dokunus.pressed ? BacakTema.vurgu.transparentize(55%) : dokunus.has-hover ? BacakTema.yuzey2 : transparent;
     accessible-role: button;
-    accessible-label: "Tema: " + root.tema.ad;
+    accessible-label: @tr("Tema: {}", root.tema.ad);
     Rectangle {
         x: 6px;
         y: 4px;
@@ -340,7 +340,7 @@ component TemaKarti inherits Rectangle {
         Text {
             x: 8px;
             y: 4px;
-            text: "Aa";
+            text: @tr("Aa");
             color: root.tema.baslik;
             font-size: 20px;
             font-weight: 700;
@@ -454,7 +454,7 @@ component GecisKarti inherits Rectangle {
     border-width: root.secili ? 1px : 0px;
     border-color: BacakTema.vurgu;
     accessible-role: button;
-    accessible-label: "Geçiş: " + root.ad;
+    accessible-label: @tr("Geçiş: {}", root.ad);
     Rectangle {
         x: 14px;
         y: 6px;
@@ -524,7 +524,7 @@ export component SunumBolumu inherits Rectangle {
     property <length> govde-y: root.cubuk-altta ? 0 : root.cubuk-boy;
     property <length> govde-h: root.height - root.cubuk-boy - root.durum-boy;
     property <length> not-boy: SunumArayuz.notlar-acik ? min(140px, root.govde-h * 0.35) : 0;
-    property <[string]> anim-adlari: ["Belir", "Solarak gir", "Uçarak gir", "Yakınlaş", "Nabız", "Dön", "Salla", "Yanıp sön", "Kaybol", "Solarak çık", "Uçarak çık", "Uzaklaş"];
+    property <[string]> anim-adlari: [@tr("Belir"), @tr("Solarak gir"), @tr("Uçarak gir"), @tr("Yakınlaş"), @tr("Nabız"), @tr("Dön"), @tr("Salla"), @tr("Yanıp sön"), @tr("Kaybol"), @tr("Solarak çık"), @tr("Uçarak çık"), @tr("Uzaklaş")];
     property <[string]> anim-harfleri: ["✦", "◐", "↑", "⤢", "◎", "↻", "≈", "✧", "✕", "◑", "↓", "⤡"];
     property <[color]> sinif-rengi: [#16a34a, #f59e0b, #dc2626];
     property <int> anim-menu-sinif;
@@ -534,7 +534,7 @@ export component SunumBolumu inherits Rectangle {
         let yuzde = Math.round(ms / 10);
         let tam = Math.floor(yuzde / 100);
         let kalan = Math.mod(yuzde, 100);
-        return kalan == 0 ? tam + " sn" : Math.mod(kalan, 10) == 0 ? tam + "," + (kalan / 10) + " sn" : tam + "," + (kalan < 10 ? "0" : "") + kalan + " sn";
+        return kalan == 0 ? @tr("{} sn", tam) : Math.mod(kalan, 10) == 0 ? @tr("{},{} sn", tam, (kalan / 10)) : @tr("{},{}{} sn", tam, (kalan < 10 ? "0" : ""), kalan);
     }
     property <length> slayt-menu-y;
     init => { odak.focus(); }
@@ -591,24 +591,24 @@ export component SunumBolumu inherits Rectangle {
                 padding-right: BacakTema.bosluk;
                 padding-top: 3px;
                 spacing: 2px;
-                SekmeDugme { metin: "Ana Sayfa"; secili: SunumArayuz.sekme == 0; tiklandi => { SunumArayuz.sekme = 0; } }
-                SekmeDugme { metin: "Ekle"; secili: SunumArayuz.sekme == 1; tiklandi => { SunumArayuz.sekme = 1; } }
-                SekmeDugme { metin: "Tasarım"; secili: SunumArayuz.sekme == 2; tiklandi => { SunumArayuz.sekme = 2; } }
-                SekmeDugme { metin: "Geçişler"; secili: SunumArayuz.sekme == 4; tiklandi => { SunumArayuz.sekme = 4; } }
-                SekmeDugme { metin: "Animasyonlar"; secili: SunumArayuz.sekme == 5; tiklandi => { SunumArayuz.sekme = 5; } }
-                SekmeDugme { metin: "Slayt Gösterisi"; secili: SunumArayuz.sekme == 3; tiklandi => { SunumArayuz.sekme = 3; } }
-                SekmeDugme { metin: "Yapay Zekâ"; secili: SunumArayuz.sekme == 8; tiklandi => { SunumArayuz.sekme = 8; } }
-                if SunumArayuz.tablo-secili: SekmeDugme { metin: "Tablo"; secili: SunumArayuz.sekme == 6; tiklandi => { SunumArayuz.sekme = 6; } }
-                if SunumArayuz.grafik-secili: SekmeDugme { metin: "Grafik"; secili: SunumArayuz.sekme == 7; tiklandi => { SunumArayuz.sekme = 7; } }
-                if SunumArayuz.medya-secili: SekmeDugme { metin: "Medya"; secili: SunumArayuz.sekme == 9; tiklandi => { SunumArayuz.sekme = 9; } }
+                SekmeDugme { metin: @tr("Ana Sayfa"); secili: SunumArayuz.sekme == 0; tiklandi => { SunumArayuz.sekme = 0; } }
+                SekmeDugme { metin: @tr("Ekle"); secili: SunumArayuz.sekme == 1; tiklandi => { SunumArayuz.sekme = 1; } }
+                SekmeDugme { metin: @tr("Tasarım"); secili: SunumArayuz.sekme == 2; tiklandi => { SunumArayuz.sekme = 2; } }
+                SekmeDugme { metin: @tr("Geçişler"); secili: SunumArayuz.sekme == 4; tiklandi => { SunumArayuz.sekme = 4; } }
+                SekmeDugme { metin: @tr("Animasyonlar"); secili: SunumArayuz.sekme == 5; tiklandi => { SunumArayuz.sekme = 5; } }
+                SekmeDugme { metin: @tr("Slayt Gösterisi"); secili: SunumArayuz.sekme == 3; tiklandi => { SunumArayuz.sekme = 3; } }
+                SekmeDugme { metin: @tr("Yapay Zekâ"); secili: SunumArayuz.sekme == 8; tiklandi => { SunumArayuz.sekme = 8; } }
+                if SunumArayuz.tablo-secili: SekmeDugme { metin: @tr("Tablo"); secili: SunumArayuz.sekme == 6; tiklandi => { SunumArayuz.sekme = 6; } }
+                if SunumArayuz.grafik-secili: SekmeDugme { metin: @tr("Grafik"); secili: SunumArayuz.sekme == 7; tiklandi => { SunumArayuz.sekme = 7; } }
+                if SunumArayuz.medya-secili: SekmeDugme { metin: @tr("Medya"); secili: SunumArayuz.sekme == 9; tiklandi => { SunumArayuz.sekme = 9; } }
                 Rectangle { horizontal-stretch: 1; }
-                KucukDugme { simge: Simge.oynat; ipucu: "Sunmaya başla (F5)"; tiklandi => { SunumArayuz.komut("basla"); } }
-                KucukDugme { simge: Simge.kaydet; ipucu: "Kaydet (Ctrl+S)"; tiklandi => { SunumArayuz.kaydet(); } }
-                KucukDugme { simge: Simge.geri; ipucu: "Geri al (Ctrl+Z)"; tiklandi => { SunumArayuz.komut("geri"); } }
-                KucukDugme { simge: Simge.yinele; ipucu: "Yinele (Ctrl+Y)"; tiklandi => { SunumArayuz.komut("yinele"); } }
+                KucukDugme { simge: Simge.oynat; ipucu: @tr("Sunmaya başla (F5)"); tiklandi => { SunumArayuz.komut("basla"); } }
+                KucukDugme { simge: Simge.kaydet; ipucu: @tr("Kaydet (Ctrl+S)"); tiklandi => { SunumArayuz.kaydet(); } }
+                KucukDugme { simge: Simge.geri; ipucu: @tr("Geri al (Ctrl+Z)"); tiklandi => { SunumArayuz.komut("geri"); } }
+                KucukDugme { simge: Simge.yinele; ipucu: @tr("Yinele (Ctrl+Y)"); tiklandi => { SunumArayuz.komut("yinele"); } }
                 KucukDugme {
                     simge: root.cubuk-altta ? Simge.cubuk-ust : Simge.cubuk-alt;
-                    ipucu: root.cubuk-altta ? "Şeridi üste taşı" : "Şeridi alta taşı";
+                    ipucu: root.cubuk-altta ? @tr("Şeridi üste taşı") : @tr("Şeridi alta taşı");
                     tiklandi => { root.cubuk-konum(!root.cubuk-altta); }
                 }
             }
@@ -647,47 +647,47 @@ export component SunumBolumu inherits Rectangle {
                     padding-bottom: 5px;
                     spacing: 2px;
                     alignment: start;
-                    AracDugme { simge: Simge.yeni; metin: "Yeni"; ipucu: "Yeni sunu"; tiklandi => { SunumArayuz.yeni(); } }
-                    AracDugme { simge: Simge.ac; metin: "Aç"; ipucu: "Aç (Ctrl+O)"; tiklandi => { SunumArayuz.ac(); } }
-                    AracDugme { simge: Simge.farkli; metin: "Farklı kaydet"; tiklandi => { SunumArayuz.farkli-kaydet(); } }
-                    AracDugme { simge: Simge.yazdir; metin: "PDF"; ipucu: "PDF olarak kaydet"; tiklandi => { SunumArayuz.komut("pdf"); } }
+                    AracDugme { simge: Simge.yeni; metin: @tr("Yeni"); ipucu: @tr("Yeni sunu"); tiklandi => { SunumArayuz.yeni(); } }
+                    AracDugme { simge: Simge.ac; metin: @tr("Aç"); ipucu: @tr("Aç (Ctrl+O)"); tiklandi => { SunumArayuz.ac(); } }
+                    AracDugme { simge: Simge.farkli; metin: @tr("Farklı kaydet"); tiklandi => { SunumArayuz.farkli-kaydet(); } }
+                    AracDugme { simge: Simge.yazdir; metin: @tr("PDF"); ipucu: @tr("PDF olarak kaydet"); tiklandi => { SunumArayuz.komut("pdf"); } }
                     Ayirac { }
-                    AracDugme { simge: Simge.bul; metin: "Bul"; ipucu: "Bul ve değiştir (Ctrl+F, Ctrl+H)"; secili: SunumArayuz.sb-acik; tiklandi => { SunumArayuz.komut(SunumArayuz.sb-acik ? "bul-kapat" : "bul"); } }
-                    AracDugme { simge: Simge.kes; metin: "Kes"; ipucu: "Kes (Ctrl+X)"; tiklandi => { SunumArayuz.komut("kes"); } }
-                    AracDugme { simge: Simge.kopyala; metin: "Kopyala"; ipucu: "Kopyala (Ctrl+C)"; tiklandi => { SunumArayuz.komut("kopyala"); } }
-                    AracDugme { simge: Simge.yapistir; metin: "Yapıştır"; ipucu: "Yapıştır (Ctrl+V)"; tiklandi => { SunumArayuz.komut("yapistir"); } }
+                    AracDugme { simge: Simge.bul; metin: @tr("Bul"); ipucu: @tr("Bul ve değiştir (Ctrl+F, Ctrl+H)"); secili: SunumArayuz.sb-acik; tiklandi => { SunumArayuz.komut(SunumArayuz.sb-acik ? "bul-kapat" : "bul"); } }
+                    AracDugme { simge: Simge.kes; metin: @tr("Kes"); ipucu: @tr("Kes (Ctrl+X)"); tiklandi => { SunumArayuz.komut("kes"); } }
+                    AracDugme { simge: Simge.kopyala; metin: @tr("Kopyala"); ipucu: @tr("Kopyala (Ctrl+C)"); tiklandi => { SunumArayuz.komut("kopyala"); } }
+                    AracDugme { simge: Simge.yapistir; metin: @tr("Yapıştır"); ipucu: @tr("Yapıştır (Ctrl+V)"); tiklandi => { SunumArayuz.komut("yapistir"); } }
                     Ayirac { }
-                    yeni-slayt-dugme := AracDugme { simge: Simge.slayt; metin: "Yeni slayt ▾"; tiklandi => { yerlesim-menu.show(); } }
+                    yeni-slayt-dugme := AracDugme { simge: Simge.slayt; metin: @tr("Yeni slayt ▾"); tiklandi => { yerlesim-menu.show(); } }
                     Ayirac { }
-                    AracDugme { harf: "K"; kalin: true; metin: "Kalın"; secili: SunumArayuz.b-kalin; ipucu: "Kalın (Ctrl+B)"; tiklandi => { SunumArayuz.komut("kalin"); } }
-                    AracDugme { harf: "İ"; italik: true; metin: "İtalik"; secili: SunumArayuz.b-italik; ipucu: "İtalik (Ctrl+I)"; tiklandi => { SunumArayuz.komut("italik"); } }
-                    AracDugme { harf: "A"; alti: true; metin: "Altı çizili"; secili: SunumArayuz.b-alti; ipucu: "Altı çizili (Ctrl+U)"; tiklandi => { SunumArayuz.komut("alti"); } }
-                    AracDugme { harf: "S"; ustu: true; metin: "Üstü çizili"; secili: SunumArayuz.b-ustu; tiklandi => { SunumArayuz.komut("ustu"); } }
-                    boyut-dugme := AracDugme { harf: SunumArayuz.b-boyut == "" ? "–" : SunumArayuz.b-boyut; metin: "Yazı boyu ▾"; tiklandi => { boyut-menu.show(); } }
-                    AracDugme { harf: "A+"; metin: "Büyüt"; ipucu: "Yazıyı büyüt"; tiklandi => { SunumArayuz.komut("buyut"); } }
-                    AracDugme { harf: "A−"; metin: "Küçült"; ipucu: "Yazıyı küçült"; tiklandi => { SunumArayuz.komut("kucult"); } }
-                    yazi-renk-dugme := AracDugme { harf: "A"; serit: SunumArayuz.b-renk.alpha == 0 ? #000000 : SunumArayuz.b-renk; metin: "Yazı rengi ▾"; tiklandi => { yazi-renk-menu.show(); } }
+                    AracDugme { harf: "K"; kalin: true; metin: @tr("Kalın"); secili: SunumArayuz.b-kalin; ipucu: @tr("Kalın (Ctrl+B)"); tiklandi => { SunumArayuz.komut("kalin"); } }
+                    AracDugme { harf: @tr("İ"); italik: true; metin: @tr("İtalik"); secili: SunumArayuz.b-italik; ipucu: @tr("İtalik (Ctrl+I)"); tiklandi => { SunumArayuz.komut("italik"); } }
+                    AracDugme { harf: "A"; alti: true; metin: @tr("Altı çizili"); secili: SunumArayuz.b-alti; ipucu: @tr("Altı çizili (Ctrl+U)"); tiklandi => { SunumArayuz.komut("alti"); } }
+                    AracDugme { harf: "S"; ustu: true; metin: @tr("Üstü çizili"); secili: SunumArayuz.b-ustu; tiklandi => { SunumArayuz.komut("ustu"); } }
+                    boyut-dugme := AracDugme { harf: SunumArayuz.b-boyut == "" ? "–" : SunumArayuz.b-boyut; metin: @tr("Yazı boyu ▾"); tiklandi => { boyut-menu.show(); } }
+                    AracDugme { harf: "A+"; metin: @tr("Büyüt"); ipucu: @tr("Yazıyı büyüt"); tiklandi => { SunumArayuz.komut("buyut"); } }
+                    AracDugme { harf: "A−"; metin: @tr("Küçült"); ipucu: @tr("Yazıyı küçült"); tiklandi => { SunumArayuz.komut("kucult"); } }
+                    yazi-renk-dugme := AracDugme { harf: "A"; serit: SunumArayuz.b-renk.alpha == 0 ? #000000 : SunumArayuz.b-renk; metin: @tr("Yazı rengi ▾"); tiklandi => { yazi-renk-menu.show(); } }
                     Ayirac { }
-                    AracDugme { simge: Simge.sola; metin: "Sola"; secili: SunumArayuz.b-hiza == 0; tiklandi => { SunumArayuz.komut("hiza:0"); } }
-                    AracDugme { simge: Simge.orta; metin: "Ortala"; secili: SunumArayuz.b-hiza == 1; tiklandi => { SunumArayuz.komut("hiza:1"); } }
-                    AracDugme { simge: Simge.saga; metin: "Sağa"; secili: SunumArayuz.b-hiza == 2; tiklandi => { SunumArayuz.komut("hiza:2"); } }
-                    AracDugme { simge: Simge.iki-yana; metin: "İki yana"; secili: SunumArayuz.b-hiza == 3; tiklandi => { SunumArayuz.komut("hiza:3"); } }
-                    aralik-dugme := AracDugme { simge: Simge.satir-araligi; metin: "Aralık ▾"; ipucu: "Satır aralığı ve paragraf boşluğu"; tiklandi => { aralik-menu.show(); } }
-                    AracDugme { simge: Simge.madde; metin: "Madde"; secili: SunumArayuz.b-madde; ipucu: "Madde imleri"; tiklandi => { SunumArayuz.komut("madde"); } }
-                    AracDugme { harf: "1."; metin: "Numara"; secili: SunumArayuz.b-numara; ipucu: "Numaralı liste"; tiklandi => { SunumArayuz.komut("numara"); } }
+                    AracDugme { simge: Simge.sola; metin: @tr("Sola"); secili: SunumArayuz.b-hiza == 0; tiklandi => { SunumArayuz.komut("hiza:0"); } }
+                    AracDugme { simge: Simge.orta; metin: @tr("Ortala"); secili: SunumArayuz.b-hiza == 1; tiklandi => { SunumArayuz.komut("hiza:1"); } }
+                    AracDugme { simge: Simge.saga; metin: @tr("Sağa"); secili: SunumArayuz.b-hiza == 2; tiklandi => { SunumArayuz.komut("hiza:2"); } }
+                    AracDugme { simge: Simge.iki-yana; metin: @tr("İki yana"); secili: SunumArayuz.b-hiza == 3; tiklandi => { SunumArayuz.komut("hiza:3"); } }
+                    aralik-dugme := AracDugme { simge: Simge.satir-araligi; metin: @tr("Aralık ▾"); ipucu: @tr("Satır aralığı ve paragraf boşluğu"); tiklandi => { aralik-menu.show(); } }
+                    AracDugme { simge: Simge.madde; metin: @tr("Madde"); secili: SunumArayuz.b-madde; ipucu: @tr("Madde imleri"); tiklandi => { SunumArayuz.komut("madde"); } }
+                    AracDugme { harf: "1."; metin: @tr("Numara"); secili: SunumArayuz.b-numara; ipucu: @tr("Numaralı liste"); tiklandi => { SunumArayuz.komut("numara"); } }
                     Ayirac { }
-                    dolgu-dugme := AracDugme { simge: Simge.dolgu; serit: SunumArayuz.b-dolgu; metin: "Dolgu ▾"; ipucu: "Şekil dolgu rengi"; tiklandi => { dolgu-menu.show(); } }
-                    cizgi-dugme := AracDugme { simge: Simge.kalem; serit: SunumArayuz.b-cizgi; metin: "Çizgi ▾"; ipucu: "Şekil çizgisi"; tiklandi => { cizgi-menu.show(); } }
-                    hizala-dugme := AracDugme { simge: Simge.hizala; metin: "Hizala ▾"; ipucu: "Nesneyi slayta göre hizala"; tiklandi => { hizala-menu.show(); } }
-                    AracDugme { simge: Simge.one-getir; metin: "Öne getir"; tiklandi => { SunumArayuz.komut("one"); } }
-                    AracDugme { simge: Simge.arkaya-gonder; metin: "Arkaya gönder"; tiklandi => { SunumArayuz.komut("arkaya"); } }
-                    AracDugme { simge: Simge.dondur-saga; metin: "Döndür"; ipucu: "90° sağa döndür"; tiklandi => { SunumArayuz.komut("don90"); } }
-                    AracDugme { simge: Simge.cevir-yatay; metin: "Yatay çevir"; tiklandi => { SunumArayuz.komut("cevir-yatay"); } }
-                    AracDugme { simge: Simge.cevir-dikey; metin: "Dikey çevir"; tiklandi => { SunumArayuz.komut("cevir-dikey"); } }
-                    AracDugme { simge: Simge.grupla; metin: "Grupla"; ipucu: "Seçili nesneleri grupla (Ctrl+G). Shift ile dokunarak ya da boş yerden çerçeve çizerek birden çok nesne seçilir."; tiklandi => { SunumArayuz.komut("grupla"); } }
-                    AracDugme { simge: Simge.grup-coz; metin: "Grubu çöz"; ipucu: "Grubu çöz (Ctrl+Shift+G)"; tiklandi => { SunumArayuz.komut("grup-coz"); } }
-                    AracDugme { simge: Simge.kopyala; metin: "Çoğalt"; ipucu: "Nesneyi çoğalt (Ctrl+D)"; tiklandi => { SunumArayuz.komut("cogalt"); } }
-                    AracDugme { simge: Simge.sil; metin: "Sil"; ipucu: "Nesneyi sil (Delete)"; tiklandi => { SunumArayuz.komut("sil"); } }
+                    dolgu-dugme := AracDugme { simge: Simge.dolgu; serit: SunumArayuz.b-dolgu; metin: @tr("Dolgu ▾"); ipucu: @tr("Şekil dolgu rengi"); tiklandi => { dolgu-menu.show(); } }
+                    cizgi-dugme := AracDugme { simge: Simge.kalem; serit: SunumArayuz.b-cizgi; metin: @tr("Çizgi ▾"); ipucu: @tr("Şekil çizgisi"); tiklandi => { cizgi-menu.show(); } }
+                    hizala-dugme := AracDugme { simge: Simge.hizala; metin: @tr("Hizala ▾"); ipucu: @tr("Nesneyi slayta göre hizala"); tiklandi => { hizala-menu.show(); } }
+                    AracDugme { simge: Simge.one-getir; metin: @tr("Öne getir"); tiklandi => { SunumArayuz.komut("one"); } }
+                    AracDugme { simge: Simge.arkaya-gonder; metin: @tr("Arkaya gönder"); tiklandi => { SunumArayuz.komut("arkaya"); } }
+                    AracDugme { simge: Simge.dondur-saga; metin: @tr("Döndür"); ipucu: @tr("90° sağa döndür"); tiklandi => { SunumArayuz.komut("don90"); } }
+                    AracDugme { simge: Simge.cevir-yatay; metin: @tr("Yatay çevir"); tiklandi => { SunumArayuz.komut("cevir-yatay"); } }
+                    AracDugme { simge: Simge.cevir-dikey; metin: @tr("Dikey çevir"); tiklandi => { SunumArayuz.komut("cevir-dikey"); } }
+                    AracDugme { simge: Simge.grupla; metin: @tr("Grupla"); ipucu: @tr("Seçili nesneleri grupla (Ctrl+G). Shift ile dokunarak ya da boş yerden çerçeve çizerek birden çok nesne seçilir."); tiklandi => { SunumArayuz.komut("grupla"); } }
+                    AracDugme { simge: Simge.grup-coz; metin: @tr("Grubu çöz"); ipucu: @tr("Grubu çöz (Ctrl+Shift+G)"); tiklandi => { SunumArayuz.komut("grup-coz"); } }
+                    AracDugme { simge: Simge.kopyala; metin: @tr("Çoğalt"); ipucu: @tr("Nesneyi çoğalt (Ctrl+D)"); tiklandi => { SunumArayuz.komut("cogalt"); } }
+                    AracDugme { simge: Simge.sil; metin: @tr("Sil"); ipucu: @tr("Nesneyi sil (Delete)"); tiklandi => { SunumArayuz.komut("sil"); } }
                 }
 
                 // ------------------------------------ Ekle
@@ -699,23 +699,23 @@ export component SunumBolumu inherits Rectangle {
                     padding-bottom: 5px;
                     spacing: 2px;
                     alignment: start;
-                    ekle-slayt-dugme := AracDugme { simge: Simge.slayt; metin: "Yeni slayt ▾"; tiklandi => { yerlesim-menu.show(); } }
-                    AracDugme { simge: Simge.slayt-cogalt; metin: "Slaytı çoğalt"; tiklandi => { SunumArayuz.komut("slayt-cogalt"); } }
+                    ekle-slayt-dugme := AracDugme { simge: Simge.slayt; metin: @tr("Yeni slayt ▾"); tiklandi => { yerlesim-menu.show(); } }
+                    AracDugme { simge: Simge.slayt-cogalt; metin: @tr("Slaytı çoğalt"); tiklandi => { SunumArayuz.komut("slayt-cogalt"); } }
                     Ayirac { }
-                    AracDugme { simge: Simge.metin-kutusu; metin: "Metin kutusu"; tiklandi => { SunumArayuz.komut("metin-kutusu"); } }
-                    sekil-dugme := AracDugme { simge: Simge.sekil; metin: "Şekil ▾"; tiklandi => { sekil-menu.show(); } }
-                    AracDugme { simge: Simge.cizgi; metin: "Çizgi"; tiklandi => { SunumArayuz.komut("cizgi"); } }
-                    AracDugme { simge: Simge.resim; metin: "Resim"; ipucu: "Dosyadan resim ekle"; tiklandi => { SunumArayuz.komut("resim"); } }
-                    tablo-dugme := AracDugme { simge: Simge.tablo; metin: "Tablo ▾"; tiklandi => { tablo-menu.show(); } }
-                    grafik-dugme := AracDugme { simge: Simge.grafik; metin: "Grafik ▾"; tiklandi => { grafik-menu.show(); } }
-                    AracDugme { simge: Simge.denklem; metin: "Denklem"; ipucu: "Denklem ekle (kesir, üs, kök)"; tiklandi => { SunumArayuz.komut("denklem"); } }
-                    AracDugme { simge: Simge.takvim; metin: "Takvim"; ipucu: "Sonsuz takvim: tarih seç ya da ayı tablo olarak ekle"; tiklandi => { Takvim.ac(); } }
+                    AracDugme { simge: Simge.metin-kutusu; metin: @tr("Metin kutusu"); tiklandi => { SunumArayuz.komut("metin-kutusu"); } }
+                    sekil-dugme := AracDugme { simge: Simge.sekil; metin: @tr("Şekil ▾"); tiklandi => { sekil-menu.show(); } }
+                    AracDugme { simge: Simge.cizgi; metin: @tr("Çizgi"); tiklandi => { SunumArayuz.komut("cizgi"); } }
+                    AracDugme { simge: Simge.resim; metin: @tr("Resim"); ipucu: @tr("Dosyadan resim ekle"); tiklandi => { SunumArayuz.komut("resim"); } }
+                    tablo-dugme := AracDugme { simge: Simge.tablo; metin: @tr("Tablo ▾"); tiklandi => { tablo-menu.show(); } }
+                    grafik-dugme := AracDugme { simge: Simge.grafik; metin: @tr("Grafik ▾"); tiklandi => { grafik-menu.show(); } }
+                    AracDugme { simge: Simge.denklem; metin: @tr("Denklem"); ipucu: @tr("Denklem ekle (kesir, üs, kök)"); tiklandi => { SunumArayuz.komut("denklem"); } }
+                    AracDugme { simge: Simge.takvim; metin: @tr("Takvim"); ipucu: @tr("Sonsuz takvim: tarih seç ya da ayı tablo olarak ekle"); tiklandi => { Takvim.ac(); } }
                     Ayirac { }
-                    AracDugme { simge: Simge.video; metin: "Video"; ipucu: "Dosyadan video ekle (MP4, WebM, MOV…)"; tiklandi => { SunumArayuz.komut("video"); } }
-                    AracDugme { simge: Simge.ses; metin: "Ses"; ipucu: "Dosyadan ses ekle (MP3, OGG, WAV…)"; tiklandi => { SunumArayuz.komut("ses"); } }
+                    AracDugme { simge: Simge.video; metin: @tr("Video"); ipucu: @tr("Dosyadan video ekle (MP4, WebM, MOV…)"); tiklandi => { SunumArayuz.komut("video"); } }
+                    AracDugme { simge: Simge.ses; metin: @tr("Ses"); ipucu: @tr("Dosyadan ses ekle (MP3, OGG, WAV…)"); tiklandi => { SunumArayuz.komut("ses"); } }
                     Ayirac { }
-                    AracDugme { simge: Simge.kopru; metin: "Bağlantı"; secili: SunumArayuz.b-kopru; ipucu: "Seçili nesneye bağlantı: web adresi ya da slayt (Ctrl+K)"; tiklandi => { SunumArayuz.komut("kopru"); } }
-                    AracDugme { simge: Simge.alt-bilgi; metin: "Üst/Alt bilgi"; ipucu: "Tarih, alt bilgi metni ve slayt numarası"; tiklandi => { SunumArayuz.komut("altbilgi"); } }
+                    AracDugme { simge: Simge.kopru; metin: @tr("Bağlantı"); secili: SunumArayuz.b-kopru; ipucu: @tr("Seçili nesneye bağlantı: web adresi ya da slayt (Ctrl+K)"); tiklandi => { SunumArayuz.komut("kopru"); } }
+                    AracDugme { simge: Simge.alt-bilgi; metin: @tr("Üst/Alt bilgi"); ipucu: @tr("Tarih, alt bilgi metni ve slayt numarası"); tiklandi => { SunumArayuz.komut("altbilgi"); } }
                 }
 
                 // ------------------------------------ Geçişler
@@ -727,23 +727,23 @@ export component SunumBolumu inherits Rectangle {
                     padding-bottom: 5px;
                     spacing: 2px;
                     alignment: start;
-                    for g[i] in ["Yok", "Solma", "İtme", "Örtme", "Silme", "Bölme"]: GecisKarti {
+                    for g[i] in [@tr("Yok"), @tr("Solma"), @tr("İtme"), @tr("Örtme"), @tr("Silme"), @tr("Bölme")]: GecisKarti {
                         tur: i - 1;
                         ad: g;
                         secili: SunumArayuz.gecis-tur == i - 1;
                         tiklandi => { SunumArayuz.komut("gecis:" + (i - 1)); }
                     }
                     Ayirac { }
-                    AracDugme { harf: "0,5"; metin: "Hızlı"; secili: SunumArayuz.gecis-tur >= 0 && SunumArayuz.gecis-sure <= 500; ipucu: "Geçiş süresi 0,5 saniye"; tiklandi => { SunumArayuz.komut("gecis-sure:500"); } }
-                    AracDugme { harf: "1"; metin: "Orta"; secili: SunumArayuz.gecis-tur >= 0 && SunumArayuz.gecis-sure > 500 && SunumArayuz.gecis-sure < 1500; ipucu: "Geçiş süresi 1 saniye"; tiklandi => { SunumArayuz.komut("gecis-sure:1000"); } }
-                    AracDugme { harf: "2"; metin: "Yavaş"; secili: SunumArayuz.gecis-tur >= 0 && SunumArayuz.gecis-sure >= 1500; ipucu: "Geçiş süresi 2 saniye"; tiklandi => { SunumArayuz.komut("gecis-sure:2000"); } }
+                    AracDugme { harf: "0,5"; metin: @tr("Hızlı"); secili: SunumArayuz.gecis-tur >= 0 && SunumArayuz.gecis-sure <= 500; ipucu: @tr("Geçiş süresi 0,5 saniye"); tiklandi => { SunumArayuz.komut("gecis-sure:500"); } }
+                    AracDugme { harf: "1"; metin: @tr("Orta"); secili: SunumArayuz.gecis-tur >= 0 && SunumArayuz.gecis-sure > 500 && SunumArayuz.gecis-sure < 1500; ipucu: @tr("Geçiş süresi 1 saniye"); tiklandi => { SunumArayuz.komut("gecis-sure:1000"); } }
+                    AracDugme { harf: "2"; metin: @tr("Yavaş"); secili: SunumArayuz.gecis-tur >= 0 && SunumArayuz.gecis-sure >= 1500; ipucu: @tr("Geçiş süresi 2 saniye"); tiklandi => { SunumArayuz.komut("gecis-sure:2000"); } }
                     Ayirac { }
-                    AracDugme { harf: "☝"; metin: "Tıklayınca"; secili: SunumArayuz.otomatik < 0; ipucu: "Yalnız tıklayınca ilerle"; tiklandi => { SunumArayuz.komut("otomatik:-1"); } }
-                    AracDugme { simge: Simge.saat; metin: "Otomatik"; secili: SunumArayuz.otomatik >= 0; ipucu: "Süre dolunca kendiliğinden ilerle"; tiklandi => { SunumArayuz.komut("otomatik:0"); } }
-                    if SunumArayuz.otomatik >= 0: SayiAyari { ad: "Bekle"; deger: root.saniye(SunumArayuz.otomatik); azalt => { SunumArayuz.komut("otomatik:-1000"); } arttir => { SunumArayuz.komut("otomatik:1000"); } }
+                    AracDugme { harf: "☝"; metin: @tr("Tıklayınca"); secili: SunumArayuz.otomatik < 0; ipucu: @tr("Yalnız tıklayınca ilerle"); tiklandi => { SunumArayuz.komut("otomatik:-1"); } }
+                    AracDugme { simge: Simge.saat; metin: @tr("Otomatik"); secili: SunumArayuz.otomatik >= 0; ipucu: @tr("Süre dolunca kendiliğinden ilerle"); tiklandi => { SunumArayuz.komut("otomatik:0"); } }
+                    if SunumArayuz.otomatik >= 0: SayiAyari { ad: @tr("Bekle"); deger: root.saniye(SunumArayuz.otomatik); azalt => { SunumArayuz.komut("otomatik:-1000"); } arttir => { SunumArayuz.komut("otomatik:1000"); } }
                     Ayirac { }
-                    AracDugme { simge: Simge.tumu; metin: "Tümüne uygula"; ipucu: "Bu geçişi ve zamanlamayı bütün slaytlara uygula"; tiklandi => { SunumArayuz.komut("gecis-tumune"); } }
-                    AracDugme { simge: Simge.oynat; metin: "Önizle"; ipucu: "Bu slayttan sun"; tiklandi => { SunumArayuz.komut("buradan"); } }
+                    AracDugme { simge: Simge.tumu; metin: @tr("Tümüne uygula"); ipucu: @tr("Bu geçişi ve zamanlamayı bütün slaytlara uygula"); tiklandi => { SunumArayuz.komut("gecis-tumune"); } }
+                    AracDugme { simge: Simge.oynat; metin: @tr("Önizle"); ipucu: @tr("Bu slayttan sun"); tiklandi => { SunumArayuz.komut("buradan"); } }
                 }
 
                 // ------------------------------------ Animasyonlar
@@ -755,11 +755,11 @@ export component SunumBolumu inherits Rectangle {
                     padding-bottom: 5px;
                     spacing: 2px;
                     alignment: start;
-                    for ad[k] in ["Giriş", "Vurgu", "Çıkış"]: AracDugme {
+                    for ad[k] in [@tr("Giriş"), @tr("Vurgu"), @tr("Çıkış")]: AracDugme {
                         property <int> e: SunumArayuz.anim-efekt[k];
                         harf: self.e < 0 ? ["＋", "＋", "＋"][k] : root.anim-harfleri[k * 4 + self.e];
                         metin: (self.e < 0 ? ad : root.anim-adlari[k * 4 + self.e]) + " ▾";
-                        ipucu: ad + " animasyonu";
+                        ipucu: @tr("{} animasyonu", ad);
                         secili: SunumArayuz.anim-sinif == k && self.e >= 0;
                         serit: self.e >= 0 ? root.sinif-rengi[k] : transparent;
                         tiklandi => {
@@ -769,24 +769,24 @@ export component SunumBolumu inherits Rectangle {
                             anim-menu.show();
                         }
                     }
-                    AracDugme { simge: Simge.sil; metin: "Kaldır"; ipucu: "Seçili animasyonu kaldır"; tiklandi => { SunumArayuz.komut("anim-kaldir"); } }
-                    AracDugme { harf: "—"; metin: "Hiçbiri"; ipucu: "Nesnenin bütün animasyonlarını kaldır"; tiklandi => { SunumArayuz.komut("anim-yok"); } }
+                    AracDugme { simge: Simge.sil; metin: @tr("Kaldır"); ipucu: @tr("Seçili animasyonu kaldır"); tiklandi => { SunumArayuz.komut("anim-kaldir"); } }
+                    AracDugme { harf: "—"; metin: @tr("Hiçbiri"); ipucu: @tr("Nesnenin bütün animasyonlarını kaldır"); tiklandi => { SunumArayuz.komut("anim-yok"); } }
                     Ayirac { }
-                    for t[i] in ["Tıklayınca", "Öncekiyle", "Öncekinden sonra"]: AracDugme {
+                    for t[i] in [@tr("Tıklayınca"), @tr("Öncekiyle"), @tr("Öncekinden sonra")]: AracDugme {
                         harf: ["☝", "⇉", "⇢"][i];
                         metin: t;
                         secili: SunumArayuz.anim-var && SunumArayuz.anim-tetik == i;
                         tiklandi => { SunumArayuz.komut("tetik:" + i); }
                     }
                     Ayirac { }
-                    SayiAyari { ad: "Gecikme"; deger: SunumArayuz.anim-var ? root.saniye(SunumArayuz.anim-gecikme) : "–"; azalt => { SunumArayuz.komut("gecikme:-250"); } arttir => { SunumArayuz.komut("gecikme:250"); } }
-                    if !SunumArayuz.anim-belir: SayiAyari { ad: "Süre"; deger: SunumArayuz.anim-var ? root.saniye(SunumArayuz.anim-sure) : "–"; azalt => { SunumArayuz.komut("anim-sure:-250"); } arttir => { SunumArayuz.komut("anim-sure:250"); } }
+                    SayiAyari { ad: @tr("Gecikme"); deger: SunumArayuz.anim-var ? root.saniye(SunumArayuz.anim-gecikme) : "–"; azalt => { SunumArayuz.komut("gecikme:-250"); } arttir => { SunumArayuz.komut("gecikme:250"); } }
+                    if !SunumArayuz.anim-belir: SayiAyari { ad: @tr("Süre"); deger: SunumArayuz.anim-var ? root.saniye(SunumArayuz.anim-sure) : "–"; azalt => { SunumArayuz.komut("anim-sure:-250"); } arttir => { SunumArayuz.komut("anim-sure:250"); } }
                     Ayirac { }
-                    AracDugme { harf: SunumArayuz.anim-sira > 0 ? SunumArayuz.anim-sira : "–"; metin: "Adım"; ipucu: "Kaçıncı tıklamada oynar"; }
-                    AracDugme { simge: Simge.onceki; metin: "Önce"; ipucu: "Animasyonu bir öne al"; tiklandi => { SunumArayuz.komut("anim-once"); } }
-                    AracDugme { simge: Simge.sonraki; metin: "Sonra"; ipucu: "Animasyonu bir sonraya al"; tiklandi => { SunumArayuz.komut("anim-sonra"); } }
+                    AracDugme { harf: SunumArayuz.anim-sira > 0 ? SunumArayuz.anim-sira : "–"; metin: @tr("Adım"); ipucu: @tr("Kaçıncı tıklamada oynar"); }
+                    AracDugme { simge: Simge.onceki; metin: @tr("Önce"); ipucu: @tr("Animasyonu bir öne al"); tiklandi => { SunumArayuz.komut("anim-once"); } }
+                    AracDugme { simge: Simge.sonraki; metin: @tr("Sonra"); ipucu: @tr("Animasyonu bir sonraya al"); tiklandi => { SunumArayuz.komut("anim-sonra"); } }
                     Ayirac { }
-                    AracDugme { simge: Simge.oynat; metin: "Önizle"; ipucu: "Bu slayttan sun"; tiklandi => { SunumArayuz.komut("buradan"); } }
+                    AracDugme { simge: Simge.oynat; metin: @tr("Önizle"); ipucu: @tr("Bu slayttan sun"); tiklandi => { SunumArayuz.komut("buradan"); } }
                 }
 
                 // ------------------------------------ Tablo (tablo seçiliyken)
@@ -798,22 +798,22 @@ export component SunumBolumu inherits Rectangle {
                     padding-bottom: 5px;
                     spacing: 2px;
                     alignment: start;
-                    AracDugme { simge: Simge.satir-ekle; metin: "Üste satır"; tiklandi => { SunumArayuz.komut("tablo-satir-ust"); } }
-                    AracDugme { simge: Simge.satir-ekle; metin: "Alta satır"; tiklandi => { SunumArayuz.komut("tablo-satir-alt"); } }
-                    AracDugme { simge: Simge.sutun-ekle; metin: "Sola sütun"; tiklandi => { SunumArayuz.komut("tablo-sutun-sol"); } }
-                    AracDugme { simge: Simge.sutun-ekle; metin: "Sağa sütun"; tiklandi => { SunumArayuz.komut("tablo-sutun-sag"); } }
-                    AracDugme { simge: Simge.satir-sil; metin: "Satırı sil"; tiklandi => { SunumArayuz.komut("tablo-satir-sil"); } }
-                    AracDugme { simge: Simge.sutun-sil; metin: "Sütunu sil"; tiklandi => { SunumArayuz.komut("tablo-sutun-sil"); } }
+                    AracDugme { simge: Simge.satir-ekle; metin: @tr("Üste satır"); tiklandi => { SunumArayuz.komut("tablo-satir-ust"); } }
+                    AracDugme { simge: Simge.satir-ekle; metin: @tr("Alta satır"); tiklandi => { SunumArayuz.komut("tablo-satir-alt"); } }
+                    AracDugme { simge: Simge.sutun-ekle; metin: @tr("Sola sütun"); tiklandi => { SunumArayuz.komut("tablo-sutun-sol"); } }
+                    AracDugme { simge: Simge.sutun-ekle; metin: @tr("Sağa sütun"); tiklandi => { SunumArayuz.komut("tablo-sutun-sag"); } }
+                    AracDugme { simge: Simge.satir-sil; metin: @tr("Satırı sil"); tiklandi => { SunumArayuz.komut("tablo-satir-sil"); } }
+                    AracDugme { simge: Simge.sutun-sil; metin: @tr("Sütunu sil"); tiklandi => { SunumArayuz.komut("tablo-sutun-sil"); } }
                     Ayirac { }
-                    AracDugme { simge: Simge.birlestir; metin: "Sağdakiyle birleştir"; tiklandi => { SunumArayuz.komut("tablo-birlestir-sag"); } }
-                    AracDugme { simge: Simge.birlestir; metin: "Alttakiyle birleştir"; tiklandi => { SunumArayuz.komut("tablo-birlestir-alt"); } }
-                    AracDugme { simge: Simge.kaydir; metin: "Birleşimi çöz"; tiklandi => { SunumArayuz.komut("tablo-coz"); } }
+                    AracDugme { simge: Simge.birlestir; metin: @tr("Sağdakiyle birleştir"); tiklandi => { SunumArayuz.komut("tablo-birlestir-sag"); } }
+                    AracDugme { simge: Simge.birlestir; metin: @tr("Alttakiyle birleştir"); tiklandi => { SunumArayuz.komut("tablo-birlestir-alt"); } }
+                    AracDugme { simge: Simge.kaydir; metin: @tr("Birleşimi çöz"); tiklandi => { SunumArayuz.komut("tablo-coz"); } }
                     Ayirac { }
-                    hucre-dolgu-dugme := AracDugme { simge: Simge.dolgu; metin: "Hücre rengi ▾"; ipucu: "Seçili hücrenin (yoksa bütün tablonun) dolgusu"; tiklandi => { hucre-dolgu-menu.show(); } }
-                    kenar-dugme := AracDugme { simge: Simge.kenarlik; metin: "Kenarlık ▾"; tiklandi => { kenar-menu.show(); } }
-                    AracDugme { simge: Simge.tema; metin: "Tema stili"; ipucu: "Tabloyu sunu temasıyla yeniden biçimle"; tiklandi => { SunumArayuz.komut("tablo-stil"); } }
+                    hucre-dolgu-dugme := AracDugme { simge: Simge.dolgu; metin: @tr("Hücre rengi ▾"); ipucu: @tr("Seçili hücrenin (yoksa bütün tablonun) dolgusu"); tiklandi => { hucre-dolgu-menu.show(); } }
+                    kenar-dugme := AracDugme { simge: Simge.kenarlik; metin: @tr("Kenarlık ▾"); tiklandi => { kenar-menu.show(); } }
+                    AracDugme { simge: Simge.tema; metin: @tr("Tema stili"); ipucu: @tr("Tabloyu sunu temasıyla yeniden biçimle"); tiklandi => { SunumArayuz.komut("tablo-stil"); } }
                     Ayirac { }
-                    AracDugme { simge: Simge.duzenle; metin: "Hücreyi yaz"; ipucu: "Seçili hücreyi düzenle (Enter)"; tiklandi => { SunumArayuz.komut("hucre-duzenle"); } }
+                    AracDugme { simge: Simge.duzenle; metin: @tr("Hücreyi yaz"); ipucu: @tr("Seçili hücreyi düzenle (Enter)"); tiklandi => { SunumArayuz.komut("hucre-duzenle"); } }
                 }
 
                 // ------------------------------------ Grafik (grafik seçiliyken)
@@ -825,16 +825,16 @@ export component SunumBolumu inherits Rectangle {
                     padding-bottom: 5px;
                     spacing: 2px;
                     alignment: start;
-                    AracDugme { simge: Simge.duzenle; metin: "Verileri düzenle"; tiklandi => { SunumArayuz.komut("veri-ac"); } }
+                    AracDugme { simge: Simge.duzenle; metin: @tr("Verileri düzenle"); tiklandi => { SunumArayuz.komut("veri-ac"); } }
                     Ayirac { }
-                    for t[i] in ["Sütun", "Çubuk", "Çizgi", "Pasta"]: AracDugme {
+                    for t[i] in [@tr("Sütun"), @tr("Çubuk"), @tr("Çizgi"), @tr("Pasta")]: AracDugme {
                         harf: ["▮▮", "▬", "⟋", "◔"][i];
                         metin: t;
                         secili: SunumArayuz.grafik-tur == i;
                         tiklandi => { SunumArayuz.komut("grafik-tur:" + i); }
                     }
                     Ayirac { }
-                    AracDugme { simge: Simge.liste; metin: "Gösterge"; secili: SunumArayuz.grafik-gosterge; ipucu: "Seri adlarını göster/gizle"; tiklandi => { SunumArayuz.komut("grafik-gosterge"); } }
+                    AracDugme { simge: Simge.liste; metin: @tr("Gösterge"); secili: SunumArayuz.grafik-gosterge; ipucu: @tr("Seri adlarını göster/gizle"); tiklandi => { SunumArayuz.komut("grafik-gosterge"); } }
                 }
 
                 // ------------------------------------ Medya (ses/video seçiliyken)
@@ -846,10 +846,10 @@ export component SunumBolumu inherits Rectangle {
                     padding-bottom: 5px;
                     spacing: 2px;
                     alignment: start;
-                    AracDugme { simge: Simge.oynat; metin: "Kendiliğinden"; secili: SunumArayuz.medya-oto; ipucu: "Slayt açılınca kendiliğinden başlasın (değilse dokununca)"; tiklandi => { SunumArayuz.komut("medya-oto"); } }
-                    AracDugme { simge: Simge.dongu; metin: "Döngü"; secili: SunumArayuz.medya-dongu; ipucu: "Bitince baştan başlasın"; tiklandi => { SunumArayuz.komut("medya-dongu"); } }
+                    AracDugme { simge: Simge.oynat; metin: @tr("Kendiliğinden"); secili: SunumArayuz.medya-oto; ipucu: @tr("Slayt açılınca kendiliğinden başlasın (değilse dokununca)"); tiklandi => { SunumArayuz.komut("medya-oto"); } }
+                    AracDugme { simge: Simge.dongu; metin: @tr("Döngü"); secili: SunumArayuz.medya-dongu; ipucu: @tr("Bitince baştan başlasın"); tiklandi => { SunumArayuz.komut("medya-dongu"); } }
                     Ayirac { }
-                    AracDugme { simge: Simge.sonraki; metin: "Önizle"; ipucu: "Bu slayttan sun; oynatmak için videoya dokunun"; tiklandi => { SunumArayuz.komut("buradan"); } }
+                    AracDugme { simge: Simge.sonraki; metin: @tr("Önizle"); ipucu: @tr("Bu slayttan sun; oynatmak için videoya dokunun"); tiklandi => { SunumArayuz.komut("buradan"); } }
                 }
 
                 // ------------------------------------ Tasarım
@@ -866,14 +866,14 @@ export component SunumBolumu inherits Rectangle {
                         tiklandi => { SunumArayuz.komut("tema:" + i); }
                     }
                     Ayirac { }
-                    arka-dugme := AracDugme { simge: Simge.sayfa-rengi; metin: "Arka plan ▾"; ipucu: "Bu slaydın arka plan rengi"; tiklandi => { arka-menu.show(); } }
-                    AracDugme { simge: Simge.arka-plan; metin: "Arka plan resmi"; tiklandi => { SunumArayuz.komut("arka-resim"); } }
-                    AracDugme { simge: Simge.tumu; metin: "Tümüne uygula"; ipucu: "Bu slaydın arka planını bütün slaytlara uygula"; tiklandi => { SunumArayuz.komut("arka-tumune"); } }
+                    arka-dugme := AracDugme { simge: Simge.sayfa-rengi; metin: @tr("Arka plan ▾"); ipucu: @tr("Bu slaydın arka plan rengi"); tiklandi => { arka-menu.show(); } }
+                    AracDugme { simge: Simge.arka-plan; metin: @tr("Arka plan resmi"); tiklandi => { SunumArayuz.komut("arka-resim"); } }
+                    AracDugme { simge: Simge.tumu; metin: @tr("Tümüne uygula"); ipucu: @tr("Bu slaydın arka planını bütün slaytlara uygula"); tiklandi => { SunumArayuz.komut("arka-tumune"); } }
                     Ayirac { }
-                    AracDugme { harf: "16:9"; metin: "Geniş"; secili: SunumArayuz.genis; ipucu: "Slayt boyutu 16:9"; tiklandi => { SunumArayuz.komut("oran:169"); } }
-                    AracDugme { harf: "4:3"; metin: "Standart"; secili: !SunumArayuz.genis; ipucu: "Slayt boyutu 4:3"; tiklandi => { SunumArayuz.komut("oran:43"); } }
+                    AracDugme { harf: "16:9"; metin: @tr("Geniş"); secili: SunumArayuz.genis; ipucu: @tr("Slayt boyutu 16:9"); tiklandi => { SunumArayuz.komut("oran:169"); } }
+                    AracDugme { harf: "4:3"; metin: @tr("Standart"); secili: !SunumArayuz.genis; ipucu: @tr("Slayt boyutu 4:3"); tiklandi => { SunumArayuz.komut("oran:43"); } }
                     Ayirac { }
-                    AracDugme { simge: Simge.asil-slayt; metin: SunumArayuz.asil-kip ? "Asıl slaytı kapat" : "Asıl slayt"; secili: SunumArayuz.asil-kip; ipucu: "Bütün slaytların arka planını, süslerini ve başlık/metin biçimini birlikte düzenle"; tiklandi => { SunumArayuz.komut("asil"); } }
+                    AracDugme { simge: Simge.asil-slayt; metin: SunumArayuz.asil-kip ? @tr("Asıl slaytı kapat") : @tr("Asıl slayt"); secili: SunumArayuz.asil-kip; ipucu: @tr("Bütün slaytların arka planını, süslerini ve başlık/metin biçimini birlikte düzenle"); tiklandi => { SunumArayuz.komut("asil"); } }
                 }
 
                 // ------------------------------------ Slayt Gösterisi
@@ -886,14 +886,14 @@ export component SunumBolumu inherits Rectangle {
                     padding-bottom: 5px;
                     spacing: 2px;
                     alignment: start;
-                    AracDugme { simge: Simge.oynat; metin: "Baştan başlat"; ipucu: "Baştan sun (F5)"; tiklandi => { SunumArayuz.komut("basla"); } }
-                    AracDugme { simge: Simge.sonraki; metin: "Bu slayttan"; ipucu: "Bu slayttan sun (Shift+F5)"; tiklandi => { SunumArayuz.komut("buradan"); } }
+                    AracDugme { simge: Simge.oynat; metin: @tr("Baştan başlat"); ipucu: @tr("Baştan sun (F5)"); tiklandi => { SunumArayuz.komut("basla"); } }
+                    AracDugme { simge: Simge.sonraki; metin: @tr("Bu slayttan"); ipucu: @tr("Bu slayttan sun (Shift+F5)"); tiklandi => { SunumArayuz.komut("buradan"); } }
                     Ayirac { }
                     AracDugme {
                         simge: Simge.gizle;
-                        metin: "Slaytı gizle";
+                        metin: @tr("Slaytı gizle");
                         secili: SunumArayuz.slaytlar.length > SunumArayuz.etkin && SunumArayuz.slaytlar[SunumArayuz.etkin].gizli;
-                        ipucu: "Sunarken bu slaytı atla";
+                        ipucu: @tr("Sunarken bu slaytı atla");
                         tiklandi => { SunumArayuz.komut("slayt-gizle"); }
                     }
                 }
@@ -1001,12 +1001,12 @@ export component SunumBolumu inherits Rectangle {
                 border-radius: BacakTema.yaricap-kucuk;
                 background: alt-yeni-dokunus.pressed ? BacakTema.vurgu.transparentize(55%) : alt-yeni-dokunus.has-hover ? BacakTema.yuzey2 : transparent;
                 accessible-role: button;
-                accessible-label: "Yeni slayt";
+                accessible-label: @tr("Yeni slayt");
                 HorizontalLayout {
                     alignment: center;
                     spacing: 8px;
                     Image { width: 20px; source: Simge.yeni; colorize: BacakTema.metin; image-fit: contain; }
-                    Text { text: "Yeni slayt"; color: BacakTema.metin; vertical-alignment: center; }
+                    Text { text: @tr("Yeni slayt"); color: BacakTema.metin; vertical-alignment: center; }
                 }
                 alt-yeni-dokunus := TouchArea {
                     mouse-cursor: pointer;
@@ -1081,7 +1081,7 @@ export component SunumBolumu inherits Rectangle {
                 padding-left: 16px;
                 padding-right: 4px;
                 spacing: 10px;
-                Text { text: "Asıl slayt düzenleniyor"; color: #ffffff; vertical-alignment: center; }
+                Text { text: @tr("Asıl slayt düzenleniyor"); color: #ffffff; vertical-alignment: center; }
                 Rectangle {
                     width: asil-kapat-yazi.preferred-width + 24px;
                     y: 4px;
@@ -1089,8 +1089,8 @@ export component SunumBolumu inherits Rectangle {
                     border-radius: 16px;
                     background: asil-kapat.pressed ? #1559a8 : #1f7ae0;
                     accessible-role: button;
-                    accessible-label: "Asıl slaytı kapat";
-                    asil-kapat-yazi := Text { text: "Kapat"; color: #ffffff; }
+                    accessible-label: @tr("Asıl slaytı kapat");
+                    asil-kapat-yazi := Text { text: @tr("Kapat"); color: #ffffff; }
                     asil-kapat := TouchArea { clicked => { SunumArayuz.komut("asil"); } }
                 }
             }
@@ -1222,7 +1222,7 @@ export component SunumBolumu inherits Rectangle {
                 border-radius: 18px;
                 background: tamam-dokunus.pressed ? #1559a8 : #1f7ae0;
                 accessible-role: button;
-                accessible-label: "Yazıyı bitir";
+                accessible-label: @tr("Yazıyı bitir");
                 Image { width: 20px; height: 20px; source: Simge.tamam; colorize: #ffffff; }
                 tamam-dokunus := TouchArea { clicked => { SunumArayuz.duzen-bitir(true); } }
             }
@@ -1240,7 +1240,7 @@ export component SunumBolumu inherits Rectangle {
         Text {
             x: 12px;
             y: 6px;
-            text: "Konuşmacı notları";
+            text: @tr("Konuşmacı notları");
             color: BacakTema.soluk;
             font-size: BacakTema.yazi-kucuk;
         }
@@ -1268,7 +1268,7 @@ export component SunumBolumu inherits Rectangle {
         if SunumArayuz.notlar == "" && !not-yazi.has-focus: Text {
             x: 12px;
             y: 26px;
-            text: "Not eklemek için dokunun";
+            text: @tr("Not eklemek için dokunun");
             color: BacakTema.soluk;
             font-size: 15px;
         }
@@ -1296,9 +1296,9 @@ export component SunumBolumu inherits Rectangle {
                 border-radius: 4px;
                 background: not-dokunus.pressed ? BacakTema.vurgu.transparentize(55%) : SunumArayuz.notlar-acik ? BacakTema.vurgu.transparentize(72%) : not-dokunus.has-hover ? BacakTema.yuzey2 : transparent;
                 accessible-role: button;
-                accessible-label: "Konuşmacı notları";
+                accessible-label: @tr("Konuşmacı notları");
                 not-etiket := Text {
-                    text: "Notlar";
+                    text: @tr("Notlar");
                     color: BacakTema.metin;
                     font-size: BacakTema.yazi-kucuk;
                     vertical-alignment: center;
@@ -1328,13 +1328,13 @@ export component SunumBolumu inherits Rectangle {
             VerticalLayout {
                 padding: 8px;
                 HorizontalLayout {
-                    YerlesimKarti { tur: 0; ad: "Başlık slaytı"; tiklandi => { SunumArayuz.komut("yeni-slayt:0"); } }
-                    YerlesimKarti { tur: 1; ad: "Başlık ve içerik"; tiklandi => { SunumArayuz.komut("yeni-slayt:1"); } }
-                    YerlesimKarti { tur: 2; ad: "Yalnız başlık"; tiklandi => { SunumArayuz.komut("yeni-slayt:2"); } }
+                    YerlesimKarti { tur: 0; ad: @tr("Başlık slaytı"); tiklandi => { SunumArayuz.komut("yeni-slayt:0"); } }
+                    YerlesimKarti { tur: 1; ad: @tr("Başlık ve içerik"); tiklandi => { SunumArayuz.komut("yeni-slayt:1"); } }
+                    YerlesimKarti { tur: 2; ad: @tr("Yalnız başlık"); tiklandi => { SunumArayuz.komut("yeni-slayt:2"); } }
                 }
                 HorizontalLayout {
-                    YerlesimKarti { tur: 3; ad: "İki içerik"; tiklandi => { SunumArayuz.komut("yeni-slayt:3"); } }
-                    YerlesimKarti { tur: 4; ad: "Boş"; tiklandi => { SunumArayuz.komut("yeni-slayt:4"); } }
+                    YerlesimKarti { tur: 3; ad: @tr("İki içerik"); tiklandi => { SunumArayuz.komut("yeni-slayt:3"); } }
+                    YerlesimKarti { tur: 4; ad: @tr("Boş"); tiklandi => { SunumArayuz.komut("yeni-slayt:4"); } }
                     Rectangle { width: 132px; }
                 }
             }
@@ -1410,7 +1410,7 @@ export component SunumBolumu inherits Rectangle {
         height: 48px + 9px + 4 * 62px + 8px;
         x: max(4px, min(yazi-renk-dugme.absolute-position.x - root.absolute-position.x, root.width - self.width - 4px));
         y: root.acilir-y(self.height);
-        RenkPaleti { hedef: 0; yok-metni: "Otomatik (siyah)"; secili-renk: SunumArayuz.b-renk; secildi => { yazi-renk-menu.close(); } }
+        RenkPaleti { hedef: 0; yok-metni: @tr("Otomatik (siyah)"); secili-renk: SunumArayuz.b-renk; secildi => { yazi-renk-menu.close(); } }
     }
 
     dolgu-menu := PopupWindow {
@@ -1418,7 +1418,7 @@ export component SunumBolumu inherits Rectangle {
         height: 48px + 9px + 4 * 62px + 8px;
         x: max(4px, min(dolgu-dugme.absolute-position.x - root.absolute-position.x, root.width - self.width - 4px));
         y: root.acilir-y(self.height);
-        RenkPaleti { hedef: 1; yok-metni: "Dolgu yok"; secili-renk: SunumArayuz.b-dolgu; secildi => { dolgu-menu.close(); } }
+        RenkPaleti { hedef: 1; yok-metni: @tr("Dolgu yok"); secili-renk: SunumArayuz.b-dolgu; secildi => { dolgu-menu.close(); } }
     }
 
     sb-cubuk := Rectangle {
@@ -1443,7 +1443,7 @@ export component SunumBolumu inherits Rectangle {
                 HorizontalLayout {
                     spacing: 6px;
                     sb-girdi := CubukGirdi {
-                        ipucu: "Bul";
+                        ipucu: @tr("Bul");
                         text <=> SunumArayuz.sb-aranan;
                         degisti => { SunumArayuz.sb-ara(); }
                         kabul => { SunumArayuz.sb-git(1); }
@@ -1457,15 +1457,15 @@ export component SunumBolumu inherits Rectangle {
                 }
                 if SunumArayuz.sb-degistir: HorizontalLayout {
                     spacing: 6px;
-                    CubukGirdi { ipucu: "Yerine"; text <=> SunumArayuz.sb-yeni; kabul => { SunumArayuz.sb-degistir-bir(); } vazgec => { SunumArayuz.sb-kapat(); } }
-                    BacakDugme { metin: "Değiştir"; tiklandi => { SunumArayuz.sb-degistir-bir(); } }
-                    BacakDugme { metin: "Tümünü"; birincil: true; tiklandi => { SunumArayuz.sb-tumunu(); } }
+                    CubukGirdi { ipucu: @tr("Yerine"); text <=> SunumArayuz.sb-yeni; kabul => { SunumArayuz.sb-degistir-bir(); } vazgec => { SunumArayuz.sb-kapat(); } }
+                    BacakDugme { metin: @tr("Değiştir"); tiklandi => { SunumArayuz.sb-degistir-bir(); } }
+                    BacakDugme { metin: @tr("Tümünü"); birincil: true; tiklandi => { SunumArayuz.sb-tumunu(); } }
                 }
                 HorizontalLayout {
                     spacing: 6px;
                     alignment: start;
-                    PivotCip { metin: "Aa"; secili: SunumArayuz.sb-bk; tiklandi => { SunumArayuz.sb-bk = !SunumArayuz.sb-bk; SunumArayuz.sb-ara(); } }
-                    PivotCip { metin: "Tam sözcük"; secili: SunumArayuz.sb-tam; tiklandi => { SunumArayuz.sb-tam = !SunumArayuz.sb-tam; SunumArayuz.sb-ara(); } }
+                    PivotCip { metin: @tr("Aa"); secili: SunumArayuz.sb-bk; tiklandi => { SunumArayuz.sb-bk = !SunumArayuz.sb-bk; SunumArayuz.sb-ara(); } }
+                    PivotCip { metin: @tr("Tam sözcük"); secili: SunumArayuz.sb-tam; tiklandi => { SunumArayuz.sb-tam = !SunumArayuz.sb-tam; SunumArayuz.sb-ara(); } }
                 }
             }
         }
@@ -1480,14 +1480,14 @@ export component SunumBolumu inherits Rectangle {
             VerticalLayout {
                 padding: 8px;
                 for a in [1.0, 1.15, 1.5, 2.0, 2.5, 3.0]: MenuSatiri {
-                    metin: a == 1.0 ? "1,0 (tek)" : a == 1.15 ? "1,15" : a == 1.5 ? "1,5" : a == 2.0 ? "2,0 (çift)" : a == 2.5 ? "2,5" : "3,0";
+                    metin: a == 1.0 ? @tr("1,0 (tek)") : a == 1.15 ? "1,15" : a == 1.5 ? "1,5" : a == 2.0 ? @tr("2,0 (çift)") : a == 2.5 ? "2,5" : "3,0";
                     secili: abs(SunumArayuz.b-aralik - a) < 0.01;
                     tiklandi => { SunumArayuz.komut("aralik:" + a); aralik-menu.close(); }
                 }
                 MenuAyirac { }
-                MenuSatiri { metin: "Paragraf öncesine 6 nk ekle"; tiklandi => { SunumArayuz.komut("once:6"); aralik-menu.close(); } }
-                MenuSatiri { metin: "Paragraf sonrasına 6 nk ekle"; tiklandi => { SunumArayuz.komut("sonra:6"); aralik-menu.close(); } }
-                MenuSatiri { metin: "Paragraf boşluklarını kaldır"; tiklandi => { SunumArayuz.komut("bosluk-yok"); aralik-menu.close(); } }
+                MenuSatiri { metin: @tr("Paragraf öncesine 6 nk ekle"); tiklandi => { SunumArayuz.komut("once:6"); aralik-menu.close(); } }
+                MenuSatiri { metin: @tr("Paragraf sonrasına 6 nk ekle"); tiklandi => { SunumArayuz.komut("sonra:6"); aralik-menu.close(); } }
+                MenuSatiri { metin: @tr("Paragraf boşluklarını kaldır"); tiklandi => { SunumArayuz.komut("bosluk-yok"); aralik-menu.close(); } }
             }
         }
     }
@@ -1500,13 +1500,13 @@ export component SunumBolumu inherits Rectangle {
         AcilirKart {
             VerticalLayout {
                 padding: 8px;
-                MenuSatiri { metin: "Sola hizala"; tiklandi => { SunumArayuz.komut("hizala:sol"); hizala-menu.close(); } }
-                MenuSatiri { metin: "Yatayda ortala"; tiklandi => { SunumArayuz.komut("hizala:orta"); hizala-menu.close(); } }
-                MenuSatiri { metin: "Sağa hizala"; tiklandi => { SunumArayuz.komut("hizala:sag"); hizala-menu.close(); } }
+                MenuSatiri { metin: @tr("Sola hizala"); tiklandi => { SunumArayuz.komut("hizala:sol"); hizala-menu.close(); } }
+                MenuSatiri { metin: @tr("Yatayda ortala"); tiklandi => { SunumArayuz.komut("hizala:orta"); hizala-menu.close(); } }
+                MenuSatiri { metin: @tr("Sağa hizala"); tiklandi => { SunumArayuz.komut("hizala:sag"); hizala-menu.close(); } }
                 MenuAyirac { }
-                MenuSatiri { metin: "Üste hizala"; tiklandi => { SunumArayuz.komut("hizala:ust"); hizala-menu.close(); } }
-                MenuSatiri { metin: "Dikeyde ortala"; tiklandi => { SunumArayuz.komut("hizala:dorta"); hizala-menu.close(); } }
-                MenuSatiri { metin: "Alta hizala"; tiklandi => { SunumArayuz.komut("hizala:alt"); hizala-menu.close(); } }
+                MenuSatiri { metin: @tr("Üste hizala"); tiklandi => { SunumArayuz.komut("hizala:ust"); hizala-menu.close(); } }
+                MenuSatiri { metin: @tr("Dikeyde ortala"); tiklandi => { SunumArayuz.komut("hizala:dorta"); hizala-menu.close(); } }
+                MenuSatiri { metin: @tr("Alta hizala"); tiklandi => { SunumArayuz.komut("hizala:alt"); hizala-menu.close(); } }
             }
         }
     }
@@ -1518,7 +1518,7 @@ export component SunumBolumu inherits Rectangle {
         y: root.acilir-y(self.height);
         AcilirKart {
             VerticalLayout {
-                RenkPaleti { hedef: 2; yok-metni: "Çizgi yok"; secili-renk: SunumArayuz.b-cizgi; secildi => { cizgi-menu.close(); } border-width: 0; drop-shadow-blur: 0; }
+                RenkPaleti { hedef: 2; yok-metni: @tr("Çizgi yok"); secili-renk: SunumArayuz.b-cizgi; secildi => { cizgi-menu.close(); } border-width: 0; drop-shadow-blur: 0; }
                 MenuAyirac { }
                 HorizontalLayout {
                     padding-left: 8px;
@@ -1529,7 +1529,7 @@ export component SunumBolumu inherits Rectangle {
                         border-radius: BacakTema.yaricap-kucuk;
                         background: kd.pressed ? BacakTema.vurgu.transparentize(55%) : kd.has-hover ? BacakTema.yuzey2 : transparent;
                         accessible-role: button;
-                        accessible-label: "Çizgi kalınlığı " + k + " punto";
+                        accessible-label: @tr("Çizgi kalınlığı {} punto", k);
                         Rectangle { x: 8px; width: parent.width - 16px; height: k * 1.4px; background: BacakTema.metin; }
                         kd := TouchArea { clicked => { SunumArayuz.komut("kalinlik:" + k); cizgi-menu.close(); } }
                     }
@@ -1543,7 +1543,7 @@ export component SunumBolumu inherits Rectangle {
         height: 48px + 9px + 4 * 62px + 8px;
         x: max(4px, min(arka-dugme.absolute-position.x - root.absolute-position.x, root.width - self.width - 4px));
         y: root.acilir-y(self.height);
-        RenkPaleti { hedef: 3; yok-metni: "Beyaz"; secili-renk: transparent; secildi => { arka-menu.close(); } }
+        RenkPaleti { hedef: 3; yok-metni: @tr("Beyaz"); secili-renk: transparent; secildi => { arka-menu.close(); } }
     }
 
     anim-menu := PopupWindow {
@@ -1556,7 +1556,7 @@ export component SunumBolumu inherits Rectangle {
                 padding: 8px;
                 Text {
                     height: 28px;
-                    text: ["Giriş", "Vurgu", "Çıkış"][root.anim-menu-sinif] + " animasyonu";
+                    text: @tr("{} animasyonu", [@tr("Giriş"), @tr("Vurgu"), @tr("Çıkış")][root.anim-menu-sinif]);
                     color: BacakTema.soluk;
                     font-size: BacakTema.yazi-kucuk;
                     vertical-alignment: center;
@@ -1590,7 +1590,7 @@ export component SunumBolumu inherits Rectangle {
                 padding: 8px;
                 Text {
                     height: 30px;
-                    text: (tablo-menu.uc + 1) + " × " + (tablo-menu.ur + 1) + " tablo";
+                    text: @tr("{} × {} tablo", (tablo-menu.uc + 1), (tablo-menu.ur + 1));
                     color: BacakTema.metin;
                     font-size: BacakTema.yazi-kucuk;
                     horizontal-alignment: center;
@@ -1631,7 +1631,7 @@ export component SunumBolumu inherits Rectangle {
         AcilirKart {
             HorizontalLayout {
                 padding: 8px;
-                for t[i] in ["Sütun", "Çubuk", "Çizgi", "Pasta"]: GrafikKarti {
+                for t[i] in [@tr("Sütun"), @tr("Çubuk"), @tr("Çizgi"), @tr("Pasta")]: GrafikKarti {
                     tur: i;
                     ad: t;
                     tiklandi => { SunumArayuz.komut("grafik:" + i); }
@@ -1645,7 +1645,7 @@ export component SunumBolumu inherits Rectangle {
         height: 48px + 9px + 4 * 62px + 8px;
         x: max(4px, min(hucre-dolgu-dugme.absolute-position.x - root.absolute-position.x, root.width - self.width - 4px));
         y: root.acilir-y(self.height);
-        RenkPaleti { hedef: 4; yok-metni: "Dolgu yok"; secili-renk: SunumArayuz.b-dolgu; secildi => { hucre-dolgu-menu.close(); } }
+        RenkPaleti { hedef: 4; yok-metni: @tr("Dolgu yok"); secili-renk: SunumArayuz.b-dolgu; secildi => { hucre-dolgu-menu.close(); } }
     }
 
     kenar-menu := PopupWindow {
@@ -1653,7 +1653,7 @@ export component SunumBolumu inherits Rectangle {
         height: 48px + 9px + 4 * 62px + 8px;
         x: max(4px, min(kenar-dugme.absolute-position.x - root.absolute-position.x, root.width - self.width - 4px));
         y: root.acilir-y(self.height);
-        RenkPaleti { hedef: 5; yok-metni: "Kenarlık yok"; secili-renk: SunumArayuz.b-cizgi; secildi => { kenar-menu.close(); } }
+        RenkPaleti { hedef: 5; yok-metni: @tr("Kenarlık yok"); secili-renk: SunumArayuz.b-cizgi; secildi => { kenar-menu.close(); } }
     }
 
     slayt-menu := PopupWindow {
@@ -1664,17 +1664,17 @@ export component SunumBolumu inherits Rectangle {
         AcilirKart {
             VerticalLayout {
                 padding: 4px;
-                MenuSatiri { simge: Simge.slayt-cogalt; metin: "Slaytı çoğalt"; tiklandi => { SunumArayuz.komut("slayt-cogalt"); } }
-                MenuSatiri { simge: Simge.yukari; metin: "Yukarı taşı"; etkin: SunumArayuz.etkin > 0; tiklandi => { SunumArayuz.slayt-tasi(SunumArayuz.etkin, SunumArayuz.etkin - 1); } }
-                MenuSatiri { simge: Simge.yukari; metin: "Aşağı taşı"; etkin: SunumArayuz.etkin < SunumArayuz.slaytlar.length - 1; tiklandi => { SunumArayuz.slayt-tasi(SunumArayuz.etkin, SunumArayuz.etkin + 1); } }
+                MenuSatiri { simge: Simge.slayt-cogalt; metin: @tr("Slaytı çoğalt"); tiklandi => { SunumArayuz.komut("slayt-cogalt"); } }
+                MenuSatiri { simge: Simge.yukari; metin: @tr("Yukarı taşı"); etkin: SunumArayuz.etkin > 0; tiklandi => { SunumArayuz.slayt-tasi(SunumArayuz.etkin, SunumArayuz.etkin - 1); } }
+                MenuSatiri { simge: Simge.yukari; metin: @tr("Aşağı taşı"); etkin: SunumArayuz.etkin < SunumArayuz.slaytlar.length - 1; tiklandi => { SunumArayuz.slayt-tasi(SunumArayuz.etkin, SunumArayuz.etkin + 1); } }
                 MenuSatiri {
                     simge: Simge.gizle;
-                    metin: SunumArayuz.slaytlar.length > SunumArayuz.etkin && SunumArayuz.slaytlar[SunumArayuz.etkin].gizli ? "Slaytı göster" : "Slaytı gizle";
+                    metin: SunumArayuz.slaytlar.length > SunumArayuz.etkin && SunumArayuz.slaytlar[SunumArayuz.etkin].gizli ? @tr("Slaytı göster") : @tr("Slaytı gizle");
                     tiklandi => { SunumArayuz.komut("slayt-gizle"); }
                 }
-                MenuSatiri { simge: Simge.oynat; metin: "Bu slayttan sun"; tiklandi => { SunumArayuz.komut("buradan"); } }
+                MenuSatiri { simge: Simge.oynat; metin: @tr("Bu slayttan sun"); tiklandi => { SunumArayuz.komut("buradan"); } }
                 MenuAyirac { }
-                MenuSatiri { simge: Simge.sil; metin: "Slaytı sil"; etkin: SunumArayuz.slaytlar.length > 1; tiklandi => { SunumArayuz.komut("slayt-sil"); } }
+                MenuSatiri { simge: Simge.sil; metin: @tr("Slaytı sil"); etkin: SunumArayuz.slaytlar.length > 1; tiklandi => { SunumArayuz.komut("slayt-sil"); } }
             }
         }
     }
@@ -1694,7 +1694,7 @@ export component SunumBolumu inherits Rectangle {
                 padding: 16px;
                 spacing: 10px;
                 Text {
-                    text: "Grafik verileri";
+                    text: @tr("Grafik verileri");
                     color: BacakTema.metin;
                     font-size: 18px;
                     font-weight: 700;
@@ -1702,7 +1702,7 @@ export component SunumBolumu inherits Rectangle {
                 HorizontalLayout {
                     spacing: 8px;
                     height: 40px;
-                    Text { text: "Başlık"; color: BacakTema.soluk; vertical-alignment: center; }
+                    Text { text: @tr("Başlık"); color: BacakTema.soluk; vertical-alignment: center; }
                     Rectangle {
                         border-width: 1px;
                         border-color: BacakTema.cizgi;
@@ -1719,7 +1719,7 @@ export component SunumBolumu inherits Rectangle {
                     }
                 }
                 Text {
-                    text: "İlk satır seri adları, ilk sütun kategoriler. Sayılarda virgül kullanılabilir.";
+                    text: @tr("İlk satır seri adları, ilk sütun kategoriler. Sayılarda virgül kullanılabilir.");
                     color: BacakTema.soluk;
                     font-size: BacakTema.yazi-kucuk;
                     wrap: word-wrap;
@@ -1756,13 +1756,13 @@ export component SunumBolumu inherits Rectangle {
                 HorizontalLayout {
                     spacing: 8px;
                     height: 44px;
-                    BacakDugme { metin: "+ Kategori"; tiklandi => { SunumArayuz.komut("veri-satir+"); } }
-                    BacakDugme { metin: "− Kategori"; tiklandi => { SunumArayuz.komut("veri-satir-"); } }
-                    BacakDugme { metin: "+ Seri"; tiklandi => { SunumArayuz.komut("veri-sutun+"); } }
-                    BacakDugme { metin: "− Seri"; tiklandi => { SunumArayuz.komut("veri-sutun-"); } }
+                    BacakDugme { metin: @tr("+ Kategori"); tiklandi => { SunumArayuz.komut(@tr("veri-satir+")); } }
+                    BacakDugme { metin: @tr("− Kategori"); tiklandi => { SunumArayuz.komut("veri-satir-"); } }
+                    BacakDugme { metin: @tr("+ Seri"); tiklandi => { SunumArayuz.komut(@tr("veri-sutun+")); } }
+                    BacakDugme { metin: @tr("− Seri"); tiklandi => { SunumArayuz.komut("veri-sutun-"); } }
                     Rectangle { horizontal-stretch: 1; }
-                    BacakDugme { metin: "İptal"; tiklandi => { SunumArayuz.veri-bitir(false); } }
-                    BacakDugme { metin: "Tamam"; birincil: true; tiklandi => { SunumArayuz.veri-bitir(true); } }
+                    BacakDugme { metin: @tr("İptal"); tiklandi => { SunumArayuz.veri-bitir(false); } }
+                    BacakDugme { metin: @tr("Tamam"); birincil: true; tiklandi => { SunumArayuz.veri-bitir(true); } }
                 }
             }
         }
@@ -1782,9 +1782,9 @@ export component SunumBolumu inherits Rectangle {
             kp-icerik := VerticalLayout {
                 padding: 16px;
                 spacing: 6px;
-                Text { text: "Bağlantı"; color: BacakTema.metin; font-size: 18px; font-weight: 700; }
-                Text { text: "Sunarken nesneye dokununca açılır."; color: BacakTema.soluk; font-size: BacakTema.yazi-kucuk; }
-                MenuSatiri { simge: SunumArayuz.kp-tur == 0 ? Simge.tamam : Simge.kutu-bos; metin: "Web adresi ya da e-posta"; tiklandi => { SunumArayuz.kp-tur = 0; } }
+                Text { text: @tr("Bağlantı"); color: BacakTema.metin; font-size: 18px; font-weight: 700; }
+                Text { text: @tr("Sunarken nesneye dokununca açılır."); color: BacakTema.soluk; font-size: BacakTema.yazi-kucuk; }
+                MenuSatiri { simge: SunumArayuz.kp-tur == 0 ? Simge.tamam : Simge.kutu-bos; metin: @tr("Web adresi ya da e-posta"); tiklandi => { SunumArayuz.kp-tur = 0; } }
                 if SunumArayuz.kp-tur == 0: CubukGirdi {
                     text <=> SunumArayuz.kp-adres;
                     ipucu: "https://… ya da ad@okul.k12.tr";
@@ -1793,15 +1793,15 @@ export component SunumBolumu inherits Rectangle {
                 }
                 HorizontalLayout {
                     spacing: 8px;
-                    MenuSatiri { horizontal-stretch: 1; simge: SunumArayuz.kp-tur == 1 ? Simge.tamam : Simge.kutu-bos; metin: "Bu sunudaki slayt"; tiklandi => { SunumArayuz.kp-tur = 1; } }
+                    MenuSatiri { horizontal-stretch: 1; simge: SunumArayuz.kp-tur == 1 ? Simge.tamam : Simge.kutu-bos; metin: @tr("Bu sunudaki slayt"); tiklandi => { SunumArayuz.kp-tur = 1; } }
                     if SunumArayuz.kp-tur == 1: SayiAyari {
-                        ad: "Slayt";
+                        ad: @tr("Slayt");
                         deger: SunumArayuz.kp-slayt;
                         azalt => { SunumArayuz.kp-slayt = max(1, SunumArayuz.kp-slayt - 1); }
                         arttir => { SunumArayuz.kp-slayt = min(SunumArayuz.slaytlar.length, SunumArayuz.kp-slayt + 1); }
                     }
                 }
-                for ad[i] in ["İlk slayt", "Önceki slayt", "Sonraki slayt", "Son slayt"]: MenuSatiri {
+                for ad[i] in [@tr("İlk slayt"), @tr("Önceki slayt"), @tr("Sonraki slayt"), @tr("Son slayt")]: MenuSatiri {
                     simge: SunumArayuz.kp-tur == i + 2 ? Simge.tamam : Simge.kutu-bos;
                     metin: ad;
                     tiklandi => { SunumArayuz.kp-tur = i + 2; }
@@ -1809,10 +1809,10 @@ export component SunumBolumu inherits Rectangle {
                 HorizontalLayout {
                     spacing: 8px;
                     height: 44px;
-                    if SunumArayuz.kp-var: BacakDugme { metin: "Bağlantıyı kaldır"; tiklandi => { SunumArayuz.kp-bitir(2); } }
+                    if SunumArayuz.kp-var: BacakDugme { metin: @tr("Bağlantıyı kaldır"); tiklandi => { SunumArayuz.kp-bitir(2); } }
                     Rectangle { horizontal-stretch: 1; }
-                    BacakDugme { metin: "İptal"; tiklandi => { SunumArayuz.kp-bitir(0); } }
-                    BacakDugme { metin: "Tamam"; birincil: true; tiklandi => { SunumArayuz.kp-bitir(1); } }
+                    BacakDugme { metin: @tr("İptal"); tiklandi => { SunumArayuz.kp-bitir(0); } }
+                    BacakDugme { metin: @tr("Tamam"); birincil: true; tiklandi => { SunumArayuz.kp-bitir(1); } }
                 }
             }
         }
@@ -1832,29 +1832,29 @@ export component SunumBolumu inherits Rectangle {
             ab-icerik := VerticalLayout {
                 padding: 16px;
                 spacing: 6px;
-                Text { text: "Üst ve alt bilgi"; color: BacakTema.metin; font-size: 18px; font-weight: 700; }
-                Text { text: "Bütün slaytların altında gösterilir."; color: BacakTema.soluk; font-size: BacakTema.yazi-kucuk; }
-                MenuSatiri { simge: SunumArayuz.ab-tarih ? Simge.tamam : Simge.kutu-bos; metin: "Tarih"; tiklandi => { SunumArayuz.ab-tarih = !SunumArayuz.ab-tarih; } }
+                Text { text: @tr("Üst ve alt bilgi"); color: BacakTema.metin; font-size: 18px; font-weight: 700; }
+                Text { text: @tr("Bütün slaytların altında gösterilir."); color: BacakTema.soluk; font-size: BacakTema.yazi-kucuk; }
+                MenuSatiri { simge: SunumArayuz.ab-tarih ? Simge.tamam : Simge.kutu-bos; metin: @tr("Tarih"); tiklandi => { SunumArayuz.ab-tarih = !SunumArayuz.ab-tarih; } }
                 if SunumArayuz.ab-tarih: HorizontalLayout {
                     padding-left: 36px;
                     spacing: 8px;
-                    MenuSatiri { width: 200px; simge: !SunumArayuz.ab-sabit ? Simge.tamam : Simge.kutu-bos; metin: "Sunulduğu gün"; tiklandi => { SunumArayuz.ab-sabit = false; } }
-                    MenuSatiri { width: 110px; simge: SunumArayuz.ab-sabit ? Simge.tamam : Simge.kutu-bos; metin: "Sabit"; tiklandi => { SunumArayuz.ab-sabit = true; } }
+                    MenuSatiri { width: 200px; simge: !SunumArayuz.ab-sabit ? Simge.tamam : Simge.kutu-bos; metin: @tr("Sunulduğu gün"); tiklandi => { SunumArayuz.ab-sabit = false; } }
+                    MenuSatiri { width: 110px; simge: SunumArayuz.ab-sabit ? Simge.tamam : Simge.kutu-bos; metin: @tr("Sabit"); tiklandi => { SunumArayuz.ab-sabit = true; } }
                     if SunumArayuz.ab-sabit: CubukGirdi { y: 4px; text <=> SunumArayuz.ab-tarih-metni; }
                 }
-                MenuSatiri { simge: SunumArayuz.ab-altbilgi ? Simge.tamam : Simge.kutu-bos; metin: "Alt bilgi"; tiklandi => { SunumArayuz.ab-altbilgi = !SunumArayuz.ab-altbilgi; } }
+                MenuSatiri { simge: SunumArayuz.ab-altbilgi ? Simge.tamam : Simge.kutu-bos; metin: @tr("Alt bilgi"); tiklandi => { SunumArayuz.ab-altbilgi = !SunumArayuz.ab-altbilgi; } }
                 if SunumArayuz.ab-altbilgi: HorizontalLayout {
                     padding-left: 36px;
-                    CubukGirdi { text <=> SunumArayuz.ab-metin; ipucu: "Okul adı, ders ya da konu"; kabul => { SunumArayuz.ab-bitir(true); } }
+                    CubukGirdi { text <=> SunumArayuz.ab-metin; ipucu: @tr("Okul adı, ders ya da konu"); kabul => { SunumArayuz.ab-bitir(true); } }
                 }
-                MenuSatiri { simge: SunumArayuz.ab-numara ? Simge.tamam : Simge.kutu-bos; metin: "Slayt numarası"; tiklandi => { SunumArayuz.ab-numara = !SunumArayuz.ab-numara; } }
-                MenuSatiri { simge: SunumArayuz.ab-baslik ? Simge.tamam : Simge.kutu-bos; metin: "Başlık slaytında gösterme"; tiklandi => { SunumArayuz.ab-baslik = !SunumArayuz.ab-baslik; } }
+                MenuSatiri { simge: SunumArayuz.ab-numara ? Simge.tamam : Simge.kutu-bos; metin: @tr("Slayt numarası"); tiklandi => { SunumArayuz.ab-numara = !SunumArayuz.ab-numara; } }
+                MenuSatiri { simge: SunumArayuz.ab-baslik ? Simge.tamam : Simge.kutu-bos; metin: @tr("Başlık slaytında gösterme"); tiklandi => { SunumArayuz.ab-baslik = !SunumArayuz.ab-baslik; } }
                 HorizontalLayout {
                     spacing: 8px;
                     height: 44px;
                     Rectangle { horizontal-stretch: 1; }
-                    BacakDugme { metin: "İptal"; tiklandi => { SunumArayuz.ab-bitir(false); } }
-                    BacakDugme { metin: "Uygula"; birincil: true; tiklandi => { SunumArayuz.ab-bitir(true); } }
+                    BacakDugme { metin: @tr("İptal"); tiklandi => { SunumArayuz.ab-bitir(false); } }
+                    BacakDugme { metin: @tr("Uygula"); birincil: true; tiklandi => { SunumArayuz.ab-bitir(true); } }
                 }
             }
         }
@@ -1874,16 +1874,16 @@ export component SunumBolumu inherits Rectangle {
             dk-icerik := VerticalLayout {
                 padding: 16px;
                 spacing: 8px;
-                Text { text: "Denklem"; color: BacakTema.metin; font-size: 18px; font-weight: 700; }
+                Text { text: @tr("Denklem"); color: BacakTema.metin; font-size: 18px; font-weight: 700; }
                 Text {
-                    text: "Yazım: a/b kesir, x^2 üs, x_1 alt simge, √(x) kök, (…) gruplar. Örnek: x=(-b±√(b^2-4ac))/(2a)";
+                    text: @tr("Yazım: a/b kesir, x^2 üs, x_1 alt simge, √(x) kök, (…) gruplar. Örnek: x=(-b±√(b^2-4ac))/(2a)");
                     color: BacakTema.soluk;
                     font-size: BacakTema.yazi-kucuk;
                     wrap: word-wrap;
                 }
                 dk-girdi := CubukGirdi {
                     text <=> SunumArayuz.dk-metin;
-                    ipucu: "Denklemi yazın";
+                    ipucu: @tr("Denklemi yazın");
                     degisti => { SunumArayuz.dk-yaz(); }
                     kabul => { SunumArayuz.dk-bitir(true); }
                     vazgec => { SunumArayuz.dk-bitir(false); }
@@ -1922,7 +1922,7 @@ export component SunumBolumu inherits Rectangle {
                         image-fit: contain;
                     }
                 }
-                Text { text: "Hazır denklemler"; color: BacakTema.soluk; font-size: BacakTema.yazi-kucuk; }
+                Text { text: @tr("Hazır denklemler"); color: BacakTema.soluk; font-size: BacakTema.yazi-kucuk; }
                 Flickable {
                     height: min(4 * 44px, SunumArayuz.dk-hazir.length * 44px);
                     content-height: SunumArayuz.dk-hazir.length * 44px;
@@ -1939,8 +1939,8 @@ export component SunumBolumu inherits Rectangle {
                     spacing: 8px;
                     height: 44px;
                     Rectangle { horizontal-stretch: 1; }
-                    BacakDugme { metin: "İptal"; tiklandi => { SunumArayuz.dk-bitir(false); } }
-                    BacakDugme { metin: "Tamam"; birincil: true; tiklandi => { SunumArayuz.dk-bitir(true); } }
+                    BacakDugme { metin: @tr("İptal"); tiklandi => { SunumArayuz.dk-bitir(false); } }
+                    BacakDugme { metin: @tr("Tamam"); birincil: true; tiklandi => { SunumArayuz.dk-bitir(true); } }
                 }
             }
         }
@@ -2038,7 +2038,7 @@ export component SunumBolumu inherits Rectangle {
             }
         }
         if SunumArayuz.bitti: Text {
-            text: "Sunu bitti. Çıkmak için dokunun.";
+            text: @tr("Sunu bitti. Çıkmak için dokunun.");
             color: #d1d5db;
             font-size: 22px;
             horizontal-alignment: center;
@@ -2068,7 +2068,7 @@ export component SunumBolumu inherits Rectangle {
                 x: 14px;
                 y: 12px;
                 width: parent.width - 28px;
-                text: SunumArayuz.sunum-notlari == "" ? "Bu slaytta not yok." : SunumArayuz.sunum-notlari;
+                text: SunumArayuz.sunum-notlari == "" ? @tr("Bu slaytta not yok.") : SunumArayuz.sunum-notlari;
                 color: SunumArayuz.sunum-notlari == "" ? #9ca3af : #ffffff;
                 font-size: 18px;
                 wrap: word-wrap;
@@ -2082,16 +2082,16 @@ export component SunumBolumu inherits Rectangle {
             height: 52px;
             width: self.preferred-width;
             spacing: 8px;
-            SunumDugmesi { simge: Simge.onceki; ipucu: "Önceki slayt"; tiklandi => { SunumArayuz.komut("sun-geri"); } }
-            SunumDugmesi { simge: Simge.sonraki; ipucu: "Sonraki slayt"; tiklandi => { SunumArayuz.komut("sun-ileri"); } }
-            SunumDugmesi { simge: Simge.kalem; ipucu: "Kalem"; secili: SunumArayuz.kalem; tiklandi => { SunumArayuz.kalem = !SunumArayuz.kalem; } }
+            SunumDugmesi { simge: Simge.onceki; ipucu: @tr("Önceki slayt"); tiklandi => { SunumArayuz.komut("sun-geri"); } }
+            SunumDugmesi { simge: Simge.sonraki; ipucu: @tr("Sonraki slayt"); tiklandi => { SunumArayuz.komut("sun-ileri"); } }
+            SunumDugmesi { simge: Simge.kalem; ipucu: @tr("Kalem"); secili: SunumArayuz.kalem; tiklandi => { SunumArayuz.kalem = !SunumArayuz.kalem; } }
             if SunumArayuz.kalem: HorizontalLayout {
                 spacing: 6px;
                 for r in [#e11d48, #facc15, #22c55e, #3b82f6, #ffffff, #000000]: Rectangle {
                     width: 40px;
                     height: 52px;
                     accessible-role: button;
-                    accessible-label: "Kalem rengi";
+                    accessible-label: @tr("Kalem rengi");
                     Rectangle {
                         width: 30px;
                         height: 30px;
@@ -2103,8 +2103,8 @@ export component SunumBolumu inherits Rectangle {
                     TouchArea { clicked => { SunumArayuz.kalem-renk = r; } }
                 }
             }
-            SunumDugmesi { simge: Simge.silgi; ipucu: "Çizimleri sil"; tiklandi => { SunumArayuz.komut("murekkep-sil"); } }
-            SunumDugmesi { simge: Simge.duzenle; ipucu: "Konuşmacı notları"; secili: SunumArayuz.not-goster; tiklandi => { SunumArayuz.not-goster = !SunumArayuz.not-goster; } }
+            SunumDugmesi { simge: Simge.silgi; ipucu: @tr("Çizimleri sil"); tiklandi => { SunumArayuz.komut("murekkep-sil"); } }
+            SunumDugmesi { simge: Simge.duzenle; ipucu: @tr("Konuşmacı notları"); secili: SunumArayuz.not-goster; tiklandi => { SunumArayuz.not-goster = !SunumArayuz.not-goster; } }
             Rectangle {
                 width: sayac.preferred-width + 24px;
                 border-radius: 26px;
@@ -2117,7 +2117,7 @@ export component SunumBolumu inherits Rectangle {
                     vertical-alignment: center;
                 }
             }
-            SunumDugmesi { simge: Simge.kapat; ipucu: "Sunumu bitir (Esc)"; tiklandi => { SunumArayuz.komut("sun-cik"); } }
+            SunumDugmesi { simge: Simge.kapat; ipucu: @tr("Sunumu bitir (Esc)"); tiklandi => { SunumArayuz.komut("sun-cik"); } }
         }
     }
 }

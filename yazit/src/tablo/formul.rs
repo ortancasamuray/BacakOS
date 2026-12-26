@@ -5,6 +5,7 @@
 //!   (`=EĞER(A1>0,5;"evet";"hayır")`); İngilizce adlar ve `,` ayırıcı da kabul edilir;
 //! - dosya (XLSX): İngilizce adlar, `,` ayırıcı, ondalık nokta.
 
+use bacak_sdk::dil::{tr, trf};
 use std::collections::HashMap;
 use std::rc::Rc;
 use std::sync::OnceLock;
@@ -216,7 +217,7 @@ fn sozlere_bol(s: &str, yerel: bool) -> Result<Vec<Soz>, CozHata> {
                 i += 1;
                 loop {
                     match k.get(i) {
-                        None => return Err(CozHata("Kapanmamış tırnak".into())),
+                        None => return Err(CozHata(tr("Kapanmamış tırnak").into())),
                         Some('"') if k.get(i + 1) == Some(&'"') => {
                             m.push('"');
                             i += 2;
@@ -239,7 +240,7 @@ fn sozlere_bol(s: &str, yerel: bool) -> Result<Vec<Soz>, CozHata> {
                 i += 1;
                 loop {
                     match k.get(i) {
-                        None => return Err(CozHata("Kapanmamış sayfa adı".into())),
+                        None => return Err(CozHata(tr("Kapanmamış sayfa adı").into())),
                         Some('\'') if k.get(i + 1) == Some(&'\'') => {
                             m.push('\'');
                             i += 2;
@@ -255,7 +256,7 @@ fn sozlere_bol(s: &str, yerel: bool) -> Result<Vec<Soz>, CozHata> {
                     }
                 }
                 if k.get(i) != Some(&'!') {
-                    return Err(CozHata("Sayfa adından sonra ! bekleniyordu".into()));
+                    return Err(CozHata(tr("Sayfa adından sonra ! bekleniyordu").into()));
                 }
                 i += 1;
                 let bas = i;
@@ -275,7 +276,7 @@ fn sozlere_bol(s: &str, yerel: bool) -> Result<Vec<Soz>, CozHata> {
                     }
                 }
                 let m: String = k[bas..i].iter().collect();
-                v.push(Soz::Hata(Hata::coz(&m).ok_or_else(|| CozHata(format!("Bilinmeyen hata değeri {m}")))?));
+                v.push(Soz::Hata(Hata::coz(&m).ok_or_else(|| CozHata(trf("Bilinmeyen hata değeri {}", &[&m])))?));
             }
             '0'..='9' => {
                 let bas = i;
@@ -319,7 +320,7 @@ fn sozlere_bol(s: &str, yerel: bool) -> Result<Vec<Soz>, CozHata> {
                     continue;
                 }
                 let m: String = k[bas..i].iter().map(|&c| if c == ',' { '.' } else { c }).collect();
-                v.push(Soz::Sayi(m.parse().map_err(|_| CozHata(format!("Sayı okunamadı: {m}")))?));
+                v.push(Soz::Sayi(m.parse().map_err(|_| CozHata(trf("Sayı okunamadı: {}", &[&m])))?));
             }
             '+' => {
                 v.push(Soz::Islec(Islec::Topla));
@@ -416,7 +417,7 @@ fn sozlere_bol(s: &str, yerel: bool) -> Result<Vec<Soz>, CozHata> {
                     v.push(Soz::Ad(None, ad));
                 }
             }
-            c => return Err(CozHata(format!("Beklenmeyen karakter: {c}"))),
+            c => return Err(CozHata(trf("Beklenmeyen karakter: {}", &[&c]))),
         }
     }
     Ok(v)
@@ -542,7 +543,7 @@ impl Cozucu {
             Some(Soz::AcP) => {
                 let e = self.ifade(0)?;
                 if self.al() != Some(Soz::KapaP) {
-                    return Err(CozHata("Kapanmamış parantez".into()));
+                    return Err(CozHata(tr("Kapanmamış parantez").into()));
                 }
                 Ok(Ifade::Parantez(Box::new(e)))
             }
@@ -563,7 +564,7 @@ impl Cozucu {
                             match self.al() {
                                 Some(Soz::Ayirici) => {}
                                 Some(Soz::KapaP) => break,
-                                _ => return Err(CozHata(format!("{ad} işlevinde kapanmamış parantez"))),
+                                _ => return Err(CozHata(trf("{} işlevinde kapanmamış parantez", &[&ad]))),
                             }
                         }
                     }
@@ -607,8 +608,8 @@ impl Cozucu {
                 }
                 Ok(Ifade::Ad(ad.into()))
             }
-            Some(s) => Err(CozHata(format!("Beklenmeyen öğe: {}", soz_metni(&s)))),
-            None => Err(CozHata("Formül eksik".into())),
+            Some(s) => Err(CozHata(trf("Beklenmeyen öğe: {}", &[&soz_metni(&s)]))),
+            None => Err(CozHata(tr("Formül eksik").into())),
         }
     }
 }
@@ -643,7 +644,7 @@ pub fn coz(s: &str, yerel: bool) -> Result<Ifade, CozHata> {
     let mut c = Cozucu { s: sozlere_bol(s, yerel)?, i: 0 };
     let e = c.ifade(0)?;
     if c.i < c.s.len() {
-        return Err(CozHata(format!("Fazladan öğe: {}", soz_metni(&c.s[c.i]))));
+        return Err(CozHata(trf("Fazladan öğe: {}", &[&soz_metni(&c.s[c.i])])));
     }
     Ok(e)
 }

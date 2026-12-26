@@ -12,6 +12,7 @@ pub mod oynatici;
 pub mod pptx;
 pub mod sekil;
 
+use bacak_sdk::dil::{tr, trf};
 use std::cell::RefCell;
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
@@ -665,7 +666,7 @@ fn kucukleri_goster(ui: &Uygulama) {
 fn durumu_goster(ui: &Uygulama) {
     let (ad, degisik, etkin, n, genis) = hal(|h| {
         (
-            h.yol.as_deref().map_or_else(|| "Adsız sunu".to_string(), crate::dosya::ad),
+            h.yol.as_deref().map_or_else(|| tr("Adsız sunu").to_string(), crate::dosya::ad),
             h.degisik,
             h.etkin,
             h.sunum.slaytlar.len(),
@@ -1157,7 +1158,7 @@ fn yaziya_uygula(ui: &Uygulama, f: impl Fn(&mut Yazi)) {
     if oldu {
         yenile(ui);
     } else if duzende.is_none() {
-        crate::bildir(ui, "Önce yazısı olan bir nesne seçin.");
+        crate::bildir(ui, tr("Önce yazısı olan bir nesne seçin."));
     }
     if let Some(i) = duzende {
         duzen_basla(ui, i, None);
@@ -1251,7 +1252,7 @@ fn nesneye_uygula(ui: &Uygulama, mut f: impl FnMut(&mut Nesne)) {
     if oldu {
         yenile(ui);
     } else {
-        crate::bildir(ui, "Önce bir nesne seçin.");
+        crate::bildir(ui, tr("Önce bir nesne seçin."));
     }
 }
 
@@ -1438,7 +1439,7 @@ fn grafik_ekle(ui: &Uygulama, tur: usize) {
 fn tablo_islem(ui: &Uygulama, ne: &str) {
     let hucre = hal(|h| h.hucre.unwrap_or((0, 0)));
     if !hal(|h| h.secili().is_some_and(|n| matches!(n.tur, Tur::Tablo(_)))) {
-        crate::bildir(ui, "Önce bir tablo seçin.");
+        crate::bildir(ui, tr("Önce bir tablo seçin."));
         return;
     }
     let tema = hal(|h| (TEMALAR[h.tema], h.yazi_tipi()));
@@ -1481,13 +1482,13 @@ fn tablo_islem(ui: &Uygulama, ne: &str) {
                     if komsu.0 < t.satir_sayisi() && komsu.1 < t.sutun_sayisi() && t.birlestir((r0, c0), komsu) {
                         yeni_hucre = Some((r0, c0));
                     } else {
-                        uyari = Some("Birleştirilecek komşu hücre yok.");
+                        uyari = Some(tr("Birleştirilecek komşu hücre yok."));
                     }
                     return;
                 }
                 "tablo-coz" => {
                     if !t.coz(r, c) {
-                        uyari = Some("Bu hücre birleştirilmiş değil.");
+                        uyari = Some(tr("Bu hücre birleştirilmiş değil."));
                     }
                     yeni_hucre = Some(t.koken(r, c));
                     return;
@@ -1557,7 +1558,7 @@ fn veri_ac(ui: &Uygulama) {
         Some(gr.baslik.clone())
     });
     let Some(baslik) = bilgi else {
-        crate::bildir(ui, "Önce bir grafik seçin.");
+        crate::bildir(ui, tr("Önce bir grafik seçin."));
         return;
     };
     veri_goster(ui);
@@ -1572,7 +1573,7 @@ fn veri_degistir(ui: &Uygulama, ne: &str) {
         let sutun = v.first().map_or(1, Vec::len);
         match ne {
             "veri-satir+" => {
-                let mut r = vec![format!("Kategori {}", v.len())];
+                let mut r = vec![trf("Kategori {}", &[&v.len()])];
                 r.resize(sutun, "0".into());
                 v.push(r);
             }
@@ -1581,7 +1582,7 @@ fn veri_degistir(ui: &Uygulama, ne: &str) {
             }
             "veri-sutun+" => {
                 for (i, r) in v.iter_mut().enumerate() {
-                    r.push(if i == 0 { format!("Seri {sutun}") } else { "0".into() });
+                    r.push(if i == 0 { trf("Seri {}", &[&sutun]) } else { "0".into() });
                 }
             }
             "veri-sutun-" if sutun > 2 => {
@@ -1665,7 +1666,7 @@ fn gecis_ayarla(ui: &Uygulama, f: impl Fn(&mut Option<Gecis>)) {
 /// Seçili nesnenin etkin sınıftaki animasyonunu değiştirir.
 fn anim_degistir(ui: &Uygulama, f: impl FnOnce(&mut Vec<Anim>, AnimSinif, u32)) {
     if !hal(|h| h.secim.is_some()) {
-        crate::bildir(ui, "Önce bir nesne seçin.");
+        crate::bildir(ui, tr("Önce bir nesne seçin."));
         return;
     }
     hal(|h| {
@@ -1699,7 +1700,7 @@ fn anim_sec(ui: &Uygulama, sinif: AnimSinif, efekt: Option<Efekt>) {
 fn anim_ayarla(ui: &Uygulama, f: impl FnOnce(&mut Anim)) {
     let sinif = hal(|h| h.anim_sinif);
     if !hal(|h| h.secili().is_some_and(|n| n.animler.iter().any(|a| a.sinif == sinif))) {
-        crate::bildir(ui, "Önce bir animasyon seçin.");
+        crate::bildir(ui, tr("Önce bir animasyon seçin."));
         return;
     }
     anim_degistir(ui, |v, s, _| {
@@ -1734,7 +1735,7 @@ fn anim_tasi(ui: &Uygulama, once: bool) {
 pub fn resim_ekle_yoldan(ui: &Uygulama, yol: &Path) {
     let r = std::fs::read(yol).ok().and_then(Resim::yeni);
     let Some(r) = r else {
-        crate::bildir(ui, format!("{} resim olarak açılamadı (PNG, JPEG, GIF, BMP).", crate::dosya::ad(yol)));
+        crate::bildir(ui, trf("{} resim olarak açılamadı (PNG, JPEG, GIF, BMP).", &[&crate::dosya::ad(yol)]));
         return;
     };
     let (pw, ph) = r.olcu().unwrap_or((400, 300));
@@ -1749,7 +1750,7 @@ pub fn resim_ekle_yoldan(ui: &Uygulama, yol: &Path) {
 
 pub fn arka_resmi_yoldan(ui: &Uygulama, yol: &Path) {
     let Some(r) = std::fs::read(yol).ok().and_then(Resim::yeni) else {
-        crate::bildir(ui, format!("{} resim olarak açılamadı (PNG, JPEG, GIF, BMP).", crate::dosya::ad(yol)));
+        crate::bildir(ui, trf("{} resim olarak açılamadı (PNG, JPEG, GIF, BMP).", &[&crate::dosya::ad(yol)]));
         return;
     };
     hal(|h| {
@@ -2178,7 +2179,7 @@ fn gruplandir(ui: &Uygulama) {
     if oldu {
         yenile(ui);
     } else {
-        crate::bildir(ui, "Gruplamak için en az iki nesne seçin: Shift ile dokunun ya da boş yerden çerçeve çizin.");
+        crate::bildir(ui, tr("Gruplamak için en az iki nesne seçin: Shift ile dokunun ya da boş yerden çerçeve çizin."));
     }
 }
 
@@ -2209,7 +2210,7 @@ fn grubu_coz(ui: &Uygulama) {
     if oldu.is_some() {
         yenile(ui);
     } else {
-        crate::bildir(ui, "Önce bir grup seçin.");
+        crate::bildir(ui, tr("Önce bir grup seçin."));
     }
 }
 
@@ -2220,7 +2221,7 @@ fn kp_ac(ui: &Uygulama) {
         duzen_bitir(ui, true);
     }
     let Some(k) = hal(|h| h.secili().map(|n| n.ilk_kopru().cloned())) else {
-        crate::bildir(ui, "Önce bağlantı verilecek nesneyi seçin.");
+        crate::bildir(ui, tr("Önce bağlantı verilecek nesneyi seçin."));
         return;
     };
     let a = g(ui);
@@ -2255,7 +2256,7 @@ fn kp_bitir(ui: &Uygulama, ne: i32) {
             0 => {
                 let mut adres = a.get_kp_adres().trim().to_string();
                 if adres.is_empty() {
-                    crate::bildir(ui, "Bağlantı adresi boş.");
+                    crate::bildir(ui, tr("Bağlantı adresi boş."));
                     return;
                 }
                 if !adres.contains(':') {
@@ -2285,11 +2286,11 @@ fn kopru_git(ui: &Uygulama, k: Kopru) {
     if let Kopru::Adres(a) = &k {
         let izinli = ["http://", "https://", "mailto:", "ftp://"].iter().any(|o| a.to_lowercase().starts_with(o));
         if !izinli {
-            crate::bildir(ui, format!("Bu bağlantı güvenlik için açılmadı: {a}"));
+            crate::bildir(ui, trf("Bu bağlantı güvenlik için açılmadı: {}", &[&a]));
             return;
         }
         if let Err(e) = std::process::Command::new("xdg-open").arg(&**a).spawn() {
-            crate::bildir(ui, format!("Bağlantı açılamadı: {e}"));
+            crate::bildir(ui, trf("Bağlantı açılamadı: {}", &[&e]));
         }
         return;
     }
@@ -2372,7 +2373,7 @@ fn dk_ac(ui: &Uygulama, i: Option<usize>) {
         i.and_then(|i| h.slayt().nesneler.get(i)).and_then(|n| if let Tur::Denklem(d) = &n.tur { Some(d.metin.clone()) } else { None })
     });
     let a = g(ui);
-    a.set_dk_hazir(ModelRc::new(VecModel::from(crate::denklem::HAZIR.iter().map(|(ad, m)| SharedString::from(format!("{ad}:  {m}"))).collect::<Vec<_>>())));
+    a.set_dk_hazir(ModelRc::new(VecModel::from(crate::denklem::HAZIR.iter().map(|(ad, m)| SharedString::from(format!("{}:  {m}", tr(ad)))).collect::<Vec<_>>())));
     a.set_dk_metin(metin.unwrap_or_default().into());
     dk_onizle(ui);
     a.set_dk_acik(true);
@@ -2427,13 +2428,13 @@ fn dk_bitir(ui: &Uygulama, kabul: bool) {
 pub fn medya_ekle_yoldan(ui: &Uygulama, yol: &Path) {
     let uzanti = yol.extension().and_then(|e| e.to_str()).map(str::to_lowercase).unwrap_or_default();
     let Some(video) = Medya::tur_bul(&uzanti) else {
-        crate::bildir(ui, format!("{} ses ya da video olarak tanınmadı (MP4, WebM, MOV, MP3, OGG, WAV…).", crate::dosya::ad(yol)));
+        crate::bildir(ui, trf("{} ses ya da video olarak tanınmadı (MP4, WebM, MOV, MP3, OGG, WAV…).", &[&crate::dosya::ad(yol)]));
         return;
     };
     let bayt = match std::fs::read(yol) {
         Ok(b) => b,
         Err(e) => {
-            crate::bildir(ui, format!("{} açılamadı: {e}", crate::dosya::ad(yol)));
+            crate::bildir(ui, trf("{} açılamadı: {}", &[&crate::dosya::ad(yol), &e]));
             return;
         }
     };
@@ -2462,7 +2463,7 @@ pub fn medya_ekle_yoldan(ui: &Uygulama, yol: &Path) {
     g(ui).set_sekme(9);
     secimi_goster(ui);
     if video && olcu.is_none() {
-        crate::bildir(ui, "Videonun karesi alınamadı; sunarken oynatmak için GStreamer eklentileri (gstreamer1.0-libav) gerekebilir.");
+        crate::bildir(ui, tr("Videonun karesi alınamadı; sunarken oynatmak için GStreamer eklentileri (gstreamer1.0-libav) gerekebilir."));
     }
 }
 
@@ -2522,7 +2523,7 @@ fn sun_medya(ui: &Uygulama, i: usize) {
                 }
             });
         }
-        Some(Err(e)) => crate::bildir(ui, format!("Oynatılamadı: {e}")),
+        Some(Err(e)) => crate::bildir(ui, trf("Oynatılamadı: {}", &[&e])),
         None => {}
     }
 }
@@ -2551,7 +2552,7 @@ fn medya_kare(ui: &Uygulama) {
         MEDYA_ZAMAN.with(|z| z.stop());
     }
     if let Some(e) = hatalar.first() {
-        crate::bildir(ui, format!("Oynatma hatası: {e}"));
+        crate::bildir(ui, trf("Oynatma hatası: {}", &[&e]));
     }
 }
 
@@ -2593,7 +2594,7 @@ fn asil_ac_kapa(ui: &Uygulama) {
         let mut asil = h.sunum.asil.clone();
         for n in &mut asil.nesneler {
             if let (Some(yer), Some(y)) = (n.yer, n.yazi.as_mut()) {
-                let ornek = if yer == YerTutucu::Baslik { "Asıl başlık stilini düzenlemek için dokunun" } else { "Asıl metin stilini düzenleyin" };
+                let ornek = if yer == YerTutucu::Baslik { tr("Asıl başlık stilini düzenlemek için dokunun") } else { tr("Asıl metin stilini düzenleyin") };
                 y.paragraflar.truncate(1);
                 let p = &mut y.paragraflar[0];
                 let b = p.bicim().clone();
@@ -2609,7 +2610,7 @@ fn asil_ac_kapa(ui: &Uygulama) {
     });
     g(ui).set_asil_kip(true);
     hepsini_yenile(ui);
-    crate::bildir(ui, "Asıl slayt: arka plan, süsler ve başlık/metin biçimi bütün slaytlara uygulanır.");
+    crate::bildir(ui, tr("Asıl slayt: arka plan, süsler ve başlık/metin biçimi bütün slaytlara uygulanır."));
 }
 
 /// Asıl slayt düzenlemesini bitirir; değişiklikler slaytlara yayılır. Açık değilse false.
@@ -2707,7 +2708,7 @@ fn asil_yay(eski: &Slayt, yeni: &Slayt, slaytlar: &mut [Slayt]) {
 fn asil_kipte(ui: &Uygulama) -> bool {
     let kipte = hal(|h| h.asil_kip.is_some());
     if kipte {
-        crate::bildir(ui, "Asıl slayt düzenleniyor; önce “Asıl slaytı kapat”a dokunun.");
+        crate::bildir(ui, tr("Asıl slayt düzenleniyor; önce “Asıl slaytı kapat”a dokunun."));
     }
     kipte
 }
@@ -2877,7 +2878,7 @@ fn komut(ui: &Uygulama, k: &str) {
                 }
             });
             hepsini_yenile(ui);
-            crate::bildir(ui, "Geçiş bütün slaytlara uygulandı.");
+            crate::bildir(ui, tr("Geçiş bütün slaytlara uygulandı."));
         }
         "anim-once" => anim_tasi(ui, true),
         "anim-sonra" => anim_tasi(ui, false),
@@ -2892,7 +2893,7 @@ fn komut(ui: &Uygulama, k: &str) {
                 }
             });
             hepsini_yenile(ui);
-            crate::bildir(ui, "Zamanlama bütün slaytlara uygulandı.");
+            crate::bildir(ui, tr("Zamanlama bütün slaytlara uygulandı."));
         }
         "tablo-satir-ust" | "tablo-satir-alt" | "tablo-sutun-sol" | "tablo-sutun-sag" | "tablo-satir-sil" | "tablo-sutun-sil" | "tablo-stil" | "tablo-birlestir-sag" | "tablo-birlestir-alt" | "tablo-coz" => tablo_islem(ui, k),
         "hucre-duzenle" => {
@@ -3080,7 +3081,7 @@ fn basla(ui: &Uygulama, from: usize) {
     }
     asil_kapat(ui);
     let Some(i) = hal(|h| gosterilen(&h.sunum, from, true).or_else(|| gosterilen(&h.sunum, 0, true))) else {
-        crate::bildir(ui, "Gösterilecek slayt yok (hepsi gizli).");
+        crate::bildir(ui, tr("Gösterilecek slayt yok (hepsi gizli)."));
         return;
     };
     let oran = hal(|h| {
@@ -3675,19 +3676,19 @@ pub fn pdf_yola(ui: &Uygulama, yol: &Path) {
     if yol.extension().and_then(|e| e.to_str()).is_none_or(|e| !e.eq_ignore_ascii_case("pdf")) {
         yol.set_extension("pdf");
     }
-    let (s, ad) = hal(|h| (h.sunum.clone(), h.yol.as_deref().and_then(|y| y.file_stem()).map_or_else(|| "Sunu".to_string(), |s| s.to_string_lossy().into_owned())));
+    let (s, ad) = hal(|h| (h.sunum.clone(), h.yol.as_deref().and_then(|y| y.file_stem()).map_or_else(|| tr("Sunu").to_string(), |s| s.to_string_lossy().into_owned())));
     if s.slaytlar.iter().all(|s| s.gizli) {
-        crate::bildir(ui, "Gösterilecek slayt yok (hepsi gizli).");
+        crate::bildir(ui, tr("Gösterilecek slayt yok (hepsi gizli)."));
         return;
     }
     match std::fs::write(&yol, pdf_bayt(&s, &ad)) {
-        Ok(()) => crate::bildir(ui, format!("{} kaydedildi.", crate::dosya::ad(&yol))),
-        Err(e) => crate::bildir(ui, format!("{} kaydedilemedi: {e}", crate::dosya::ad(&yol))),
+        Ok(()) => crate::bildir(ui, trf("{} kaydedildi.", &[&crate::dosya::ad(&yol)])),
+        Err(e) => crate::bildir(ui, trf("{} kaydedilemedi: {}", &[&crate::dosya::ad(&yol), &e])),
     }
 }
 
 pub fn onerilen_pdf_adi() -> String {
-    hal(|h| h.yol.as_deref().and_then(|y| y.file_stem()).map_or_else(|| "Adsız sunu.pdf".to_string(), |s| format!("{}.pdf", s.to_string_lossy())))
+    hal(|h| h.yol.as_deref().and_then(|y| y.file_stem()).map_or_else(|| tr("Adsız sunu.pdf").to_string(), |s| format!("{}.pdf", s.to_string_lossy())))
 }
 
 // ---------------------------------------------------------------- dosya ve sekmeler
@@ -3714,7 +3715,7 @@ fn slayt_metni(sl: &Slayt) -> String {
         }
     }
     if !sl.notlar.trim().is_empty() {
-        satirlar.push(format!("Konuşmacı notu: {}", sl.notlar.trim()));
+        satirlar.push(trf("Konuşmacı notu: {}", &[&sl.notlar.trim()]));
     }
     satirlar.join("\n")
 }
@@ -3759,7 +3760,7 @@ pub(crate) fn zeka_dikte(ui: &Uygulama, metin: &str) {
         return;
     }
     zeka_not_yaz(ui, metin, true);
-    crate::bildir(ui, "Seçili yazı kutusu yok: konuşmacı notlarına eklendi.");
+    crate::bildir(ui, tr("Seçili yazı kutusu yok: konuşmacı notlarına eklendi."));
 }
 
 /// Etkin slaytın konuşmacı notunu yazar (`ekle`: var olanın sonuna).
@@ -3833,13 +3834,13 @@ pub fn yol() -> Option<PathBuf> {
 }
 
 pub fn dosya_adi() -> String {
-    hal(|h| h.yol.as_deref().map_or_else(|| "Adsız sunu".to_string(), crate::dosya::ad))
+    hal(|h| h.yol.as_deref().map_or_else(|| tr("Adsız sunu").to_string(), crate::dosya::ad))
 }
 
 pub fn onerilen_ad() -> String {
     hal(|h| match &h.yol {
         Some(y) => crate::dosya::ad(y),
-        None => "Adsız sunu.pptx".into(),
+        None => tr("Adsız sunu.pptx").into(),
     })
 }
 
@@ -3882,7 +3883,7 @@ pub struct Kayit {
 
 impl Kayit {
     pub fn ad(&self) -> String {
-        self.yol.as_deref().map_or_else(|| "Adsız sunu".to_string(), crate::dosya::ad)
+        self.yol.as_deref().map_or_else(|| tr("Adsız sunu").to_string(), crate::dosya::ad)
     }
     pub fn degisik(&self) -> bool {
         self.degisik
@@ -3927,7 +3928,7 @@ pub fn yoldan_ac(ui: &Uygulama, yol: PathBuf) {
     let bayt = match std::fs::read(&yol) {
         Ok(b) => b,
         Err(e) => {
-            crate::bildir(ui, format!("{} açılamadı: {e}", crate::dosya::ad(&yol)));
+            crate::bildir(ui, trf("{} açılamadı: {}", &[&crate::dosya::ad(&yol), &e]));
             return;
         }
     };
@@ -3935,7 +3936,7 @@ pub fn yoldan_ac(ui: &Uygulama, yol: PathBuf) {
     let sonuc = if uzanti == "odp" || odp::odp_mi(&bayt) {
         odp::oku(&bayt)
     } else if crate::ofis_sifre::sifreli_mi(&bayt) {
-        Err("Bu sunu parolayla şifreli; parolalı PowerPoint dosyaları henüz açılamıyor.".to_string())
+        Err(tr("Bu sunu parolayla şifreli; parolalı PowerPoint dosyaları henüz açılamıyor.").to_string())
     } else {
         pptx::oku(&bayt)
     };
@@ -3944,10 +3945,10 @@ pub fn yoldan_ac(ui: &Uygulama, yol: PathBuf) {
             crate::sekme::yer_ac(ui, crate::sekme::Tur::Sunum);
             sunum_yukle(ui, o.sunum, Some(yol));
             if !o.uyarilar.is_empty() {
-                crate::bildir(ui, format!("Açıldı. Yazıt'ın gösteremediği: {}.", o.uyarilar.join(", ")));
+                crate::bildir(ui, trf("Açıldı. Yazıt'ın gösteremediği: {}.", &[&o.uyarilar.join(", ")]));
             }
         }
-        Err(e) => crate::bildir(ui, format!("{} açılamadı: {e}", crate::dosya::ad(&yol))),
+        Err(e) => crate::bildir(ui, trf("{} açılamadı: {}", &[&crate::dosya::ad(&yol), &e])),
     }
 }
 
@@ -3976,12 +3977,12 @@ pub fn yola_kaydet(ui: &Uygulama, mut yol: PathBuf) -> bool {
             });
             durumu_goster(ui);
             if !kayip.is_empty() {
-                crate::bildir(ui, format!("Kaydedildi. Kaydedilemeyen: {}.", kayip.join(", ")));
+                crate::bildir(ui, trf("Kaydedildi. Kaydedilemeyen: {}.", &[&kayip.join(", ")]));
             }
             true
         }
         Err(e) => {
-            crate::bildir(ui, format!("{} kaydedilemedi: {e}", crate::dosya::ad(&yol)));
+            crate::bildir(ui, trf("{} kaydedilemedi: {}", &[&crate::dosya::ad(&yol), &e]));
             false
         }
     }
@@ -3996,7 +3997,7 @@ fn sekil_simgeleri() -> Vec<SnSekil> {
             let y = sekil::yol(p, 20.0, if *p == "rightArrow" || *p == "leftArrow" || *p == "chevron" { 14.0 } else { 20.0 });
             let k = y.kutu().unwrap_or((0.0, 0.0, 20.0, 20.0));
             let (ox, oy) = (12.0 - (k.0 + k.2) / 2.0, 12.0 - (k.1 + k.3) / 2.0);
-            SnSekil { prst: (*p).into(), ad: (*ad).into(), yol: y.donustur(|x, yy| (x + ox, yy + oy)).svg().into() }
+            SnSekil { prst: (*p).into(), ad: tr(ad).into(), yol: y.donustur(|x, yy| (x + ox, yy + oy)).svg().into() }
         })
         .collect()
 }
@@ -4038,7 +4039,7 @@ pub fn kur(ui: &Uygulama) {
     a.set_tutamaclar(ModelRc::from(tutamaclar));
     a.set_sekiller(ModelRc::new(VecModel::from(sekil_simgeleri())));
     a.set_temalar(ModelRc::new(VecModel::from(
-        TEMALAR.iter().map(|t| SnTema { ad: t.ad.into(), arka: renk(t.arka), baslik: renk(t.baslik), yazi: renk(t.yazi), vurgu: renk(t.vurgu) }).collect::<Vec<_>>(),
+        TEMALAR.iter().map(|t| SnTema { ad: tr(t.ad).into(), arka: renk(t.arka), baslik: renk(t.baslik), yazi: renk(t.yazi), vurgu: renk(t.vurgu) }).collect::<Vec<_>>(),
     )));
     macro_rules! bagla {
         ($kayit:ident, |$ui:ident $(, $a:ident : $t:ty)*| $govde:expr) => {{

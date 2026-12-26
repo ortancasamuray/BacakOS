@@ -6,6 +6,7 @@
 //! şekiller kendi yollarıyla (`draw:enhanced-path`) yazıldığından her
 //! uygulamada aynı görünür.
 
+use bacak_sdk::dil::{tr, trf};
 use std::collections::HashMap;
 use std::io::{Read, Seek, Write};
 use std::rc::Rc;
@@ -496,7 +497,7 @@ impl Okuyucu<'_> {
                 for (i, c) in h.iter().skip(1).enumerate() {
                     if degerler.len() <= i {
                         degerler.resize(i + 1, Vec::new());
-                        adlar.resize(i + 1, format!("Seri {}", i + 1));
+                        adlar.resize(i + 1, trf("Seri {}", &[&(i + 1)]));
                     }
                     let v = oz(*c, "value").and_then(|v| v.parse().ok()).or_else(|| metni(*c).replace(',', ".").trim().parse().ok()).unwrap_or(0.0);
                     degerler[i].push(v);
@@ -779,8 +780,8 @@ impl Okuyucu<'_> {
                                 if bos_yer {
                                     return None;
                                 }
-                                self.uyarilar.push("desteklenmeyen biçimde resim (SVG/EMF)".into());
-                                Tur::Bilinmeyen("Resim (desteklenmeyen biçim)".into())
+                                self.uyarilar.push(tr("desteklenmeyen biçimde resim (SVG/EMF)").into());
+                                Tur::Bilinmeyen(tr("Resim (desteklenmeyen biçim)").into())
                             }
                         };
                         let mut n = Nesne::yeni(tur, x, y, w, h);
@@ -850,8 +851,8 @@ impl Okuyucu<'_> {
                         if let Some(d) = oz(ic, "href").and_then(|h| self.denklem_oku(h)) {
                             return Some(Nesne::yeni(Tur::Denklem(Rc::new(d)), x, y, w, h));
                         }
-                        self.uyarilar.push("grafik ya da gömülü nesne".into());
-                        Nesne::yeni(Tur::Bilinmeyen("Gömülü nesne — Yazıt'ta henüz gösterilemiyor".into()), x, y, w, h)
+                        self.uyarilar.push(tr("grafik ya da gömülü nesne").into());
+                        Nesne::yeni(Tur::Bilinmeyen(tr("Gömülü nesne — Yazıt'ta henüz gösterilemiyor").into()), x, y, w, h)
                     }
                     "plugin" => {
                         let href = oz(ic, "href").unwrap_or("").trim_start_matches("./");
@@ -864,8 +865,8 @@ impl Okuyucu<'_> {
                                 Nesne::yeni(Tur::Medya(Rc::new(Medya { bayt: bayt.as_slice().into(), uzanti, video, poster, oto: false, dongu })), x, y, w, h)
                             }
                             _ => {
-                                self.uyarilar.push("dışarıya bağlı ses/görüntü".into());
-                                Nesne::yeni(Tur::Bilinmeyen("Ses / görüntü".into()), x, y, w, h)
+                                self.uyarilar.push(tr("dışarıya bağlı ses/görüntü").into());
+                                Nesne::yeni(Tur::Bilinmeyen(tr("Ses / görüntü").into()), x, y, w, h)
                             }
                         }
                     }
@@ -1013,7 +1014,7 @@ fn cokgen_yolu(c: Node) -> Option<String> {
 }
 
 fn zip_oku<R: Read + Seek>(r: R) -> Result<HashMap<String, Vec<u8>>, String> {
-    let mut z = zip::ZipArchive::new(r).map_err(|e| format!("ODP paketi okunamadı: {e}"))?;
+    let mut z = zip::ZipArchive::new(r).map_err(|e| trf("ODP paketi okunamadı: {}", &[&e]))?;
     let mut m = HashMap::new();
     for i in 0..z.len() {
         let mut f = z.by_index(i).map_err(|e| e.to_string())?;
@@ -1030,10 +1031,10 @@ fn zip_oku<R: Read + Seek>(r: R) -> Result<HashMap<String, Vec<u8>>, String> {
 pub fn oku(bayt: &[u8]) -> Result<Okuma, String> {
     let dosyalar = zip_oku(std::io::Cursor::new(bayt))?;
     if dosyalar.get("META-INF/manifest.xml").is_some_and(|m| String::from_utf8_lossy(m).contains("encryption-data")) {
-        return Err("Bu sunum parolayla şifrelenmiş; Yazıt şifreli ODP sunumlarını henüz açamıyor.".into());
+        return Err(tr("Bu sunum parolayla şifrelenmiş; Yazıt şifreli ODP sunumlarını henüz açamıyor.").into());
     }
     let metin = |a: &str| dosyalar.get(a).map(|b| String::from_utf8_lossy(b).into_owned());
-    let icerik = metin("content.xml").ok_or("content.xml yok: bu bir ODP dosyası değil")?;
+    let icerik = metin("content.xml").ok_or(tr("content.xml yok: bu bir ODP dosyası değil"))?;
     let stiller_x = metin("styles.xml").unwrap_or_default();
     let cd = Document::parse(&icerik).map_err(|e| format!("content.xml bozuk: {e}"))?;
     let sd = Document::parse(&stiller_x).ok();
@@ -1044,7 +1045,7 @@ pub fn oku(bayt: &[u8]) -> Result<Okuma, String> {
     st.isle(&cd);
     let mut o = Okuyucu { st: &st, dosyalar: &dosyalar, uyarilar: Vec::new(), sayfa_adlari: Vec::new() };
     let mut sunum = Sunum::default();
-    let sunum_d = cd.descendants().find(|n| ad(*n) == "presentation").ok_or("office:presentation yok: bu bir sunum değil")?;
+    let sunum_d = cd.descendants().find(|n| ad(*n) == "presentation").ok_or(tr("office:presentation yok: bu bir sunum değil"))?;
     o.sayfa_adlari = sunum_d.children().filter(|n| ad(*n) == "page").map(|p| oz(p, "name").unwrap_or("").to_string()).collect();
     // Alt bilgi bildirimleri: ad → metin (tarihte: sabit mi).
     let mut altbilgi_metni: HashMap<String, String> = HashMap::new();

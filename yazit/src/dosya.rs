@@ -1,5 +1,6 @@
 //! Dosya biçimine göre açma/kaydetme.
 
+use bacak_sdk::dil::{tr, trf};
 use std::fs::File;
 use std::io::{Cursor, Write};
 use std::path::{Path, PathBuf};
@@ -61,15 +62,15 @@ pub enum AcHata {
 impl std::fmt::Display for AcHata {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
-            AcHata::ParolaGerekli => write!(f, "Belge parolayla şifreli."),
-            AcHata::YanlisParola => write!(f, "Parola yanlış."),
+            AcHata::ParolaGerekli => f.write_str(tr("Belge parolayla şifreli.")),
+            AcHata::YanlisParola => f.write_str(tr("Parola yanlış.")),
             AcHata::Diger(e) => write!(f, "{e}"),
         }
     }
 }
 
 pub fn ac(yol: &Path, parola: Option<&str>) -> Result<Acilis, AcHata> {
-    let hata = |e: &dyn std::fmt::Display| AcHata::Diger(format!("{} açılamadı: {e}", ad(yol)));
+    let hata = |e: &dyn std::fmt::Display| AcHata::Diger(trf("{} açılamadı: {}", &[&ad(yol), &e]));
     let bayt = std::fs::read(yol).map_err(|e| hata(&e))?;
     let duz = |belge| Acilis { belge, sifre: Sifre::Yok, eksik_alicilar: Vec::new(), imza: None, eimza: Vec::new(), bilgi: None };
     if Bicim::yoldan(yol) == Bicim::Metin && !ofis_sifre::sifreli_mi(&bayt) && !kuantum::kisiye_ozel_mi(&bayt) {
@@ -155,24 +156,24 @@ fn icerik_turu_ayarla(paket: Vec<u8>, sablon: bool) -> Result<Vec<u8>, String> {
 /// eski belgeyi bozmaz. İmza şifrelemeden önce atılır (açan doğrular).
 /// Kayıt biçimine aktarılamayan içerik türleri döner (ODT'de kalem izleri…).
 pub fn kaydet(belge: &Belge, yol: &Path, sifre: &Sifre, imzala: bool) -> Result<Vec<&'static str>, String> {
-    let hata = |e: &dyn std::fmt::Display| format!("{} kaydedilemedi: {e}", ad(yol));
+    let hata = |e: &dyn std::fmt::Display| trf("{} kaydedilemedi: {}", &[&ad(yol), &e]);
     let mut kayip = Vec::new();
     let bayt = match Bicim::yoldan(yol) {
-        Bicim::Udf => return Err(hata(&"UYAP evrakı (.udf) yazılamaz; .docx, .odt ya da .txt seçin")),
+        Bicim::Udf => return Err(hata(&tr("UYAP evrakı (.udf) yazılamaz; .docx, .odt ya da .txt seçin"))),
         Bicim::Metin => {
             if *sifre != Sifre::Yok || imzala {
-                return Err(hata(&"şifreleme ve imza düz metinde olmaz; .docx ya da .odt seçin"));
+                return Err(hata(&tr("şifreleme ve imza düz metinde olmaz; .docx ya da .odt seçin")));
             }
             belge.duz_metin().into_bytes()
         }
         Bicim::Odt => {
             if imzala {
-                return Err(hata(&"imza yalnız Word belgesinde (.docx) olur"));
+                return Err(hata(&tr("imza yalnız Word belgesinde (.docx) olur")));
             }
             let mut t = Cursor::new(Vec::new());
             kayip = odt::yaz(belge, &mut t).map_err(|e| hata(&e))?;
             if belge.koruma.is_some() {
-                kayip.push("belge koruması");
+                kayip.push(tr("belge koruması"));
             }
             let paket = t.into_inner();
             match sifre {
@@ -184,7 +185,7 @@ pub fn kaydet(belge: &Belge, yol: &Path, sifre: &Sifre, imzala: bool) -> Result<
         Bicim::Docx => {
             // ODT'den gelen, Word karşılığı olmayan öğeler (çizim, metin kutusu).
             if belge.paragraflar.iter().any(|p| p.odf.is_some() && p.ozgun.is_empty()) {
-                kayip.push("ODT çizimleri");
+                kayip.push(tr("ODT çizimleri"));
             }
             let mut t = Cursor::new(Vec::new());
             docx::yaz(belge, &mut t).map_err(|e| hata(&e))?;
@@ -192,7 +193,7 @@ pub fn kaydet(belge: &Belge, yol: &Path, sifre: &Sifre, imzala: bool) -> Result<
             let sablon = yol.extension().is_some_and(|e| e.eq_ignore_ascii_case("dotx"));
             let mut paket = icerik_turu_ayarla(t.into_inner(), sablon).map_err(|e| hata(&e))?;
             if imzala {
-                let ben = kuantum::kendi_anahtarim().ok_or_else(|| hata(&"imzalamak için önce Koruma sekmesinden anahtar oluşturun"))?;
+                let ben = kuantum::kendi_anahtarim().ok_or_else(|| hata(&tr("imzalamak için önce Koruma sekmesinden anahtar oluşturun")))?;
                 paket = kuantum::imzala(&paket, &ben).map_err(|e| hata(&e))?;
             }
             match sifre {

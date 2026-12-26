@@ -1,5 +1,6 @@
 //! Veri doğrulama: kurallar, girişte denetim, giriş iletisi, geçersizleri işaretleme.
 
+use bacak_sdk::dil::{tr, trf};
 use std::cell::Cell;
 
 use super::*;
@@ -125,26 +126,26 @@ pub fn aciklama(d: &Dogrulama) -> String {
     let g1 = gosterim(d, &d.f1);
     let g2 = gosterim(d, &d.f2);
     let ne = match &*d.tur {
-        "whole" => "bir tam sayı",
-        "decimal" => "bir sayı",
-        "date" => "bir tarih",
-        "time" => "bir saat",
-        "textLength" => "uzunlukta bir metin",
-        "list" => return "Listedeki değerlerden birini girin.".into(),
-        "custom" => return "Değer, kuralın formülünü sağlamıyor.".into(),
+        "whole" => tr("bir tam sayı"),
+        "decimal" => tr("bir sayı"),
+        "date" => tr("bir tarih"),
+        "time" => tr("bir saat"),
+        "textLength" => tr("uzunlukta bir metin"),
+        "list" => return tr("Listedeki değerlerden birini girin.").into(),
+        "custom" => return tr("Değer, kuralın formülünü sağlamıyor.").into(),
         _ => return String::new(),
     };
     let kosul = match &*d.islec {
-        "notBetween" => format!("{g1} ile {g2} dışında"),
-        "equal" => format!("{g1} değerine eşit"),
-        "notEqual" => format!("{g1} değerinden farklı"),
-        "greaterThan" => format!("{g1} değerinden büyük"),
-        "lessThan" => format!("{g1} değerinden küçük"),
-        "greaterThanOrEqual" => format!("en az {g1}"),
-        "lessThanOrEqual" => format!("en çok {g1}"),
-        _ => format!("{g1} ile {g2} arasında"),
+        "notBetween" => trf("{} ile {} dışında", &[&g1, &g2]),
+        "equal" => trf("{} değerine eşit", &[&g1]),
+        "notEqual" => trf("{} değerinden farklı", &[&g1]),
+        "greaterThan" => trf("{} değerinden büyük", &[&g1]),
+        "lessThan" => trf("{} değerinden küçük", &[&g1]),
+        "greaterThanOrEqual" => trf("en az {}", &[&g1]),
+        "lessThanOrEqual" => trf("en çok {}", &[&g1]),
+        _ => trf("{} ile {} arasında", &[&g1, &g2]),
     };
-    format!("{kosul} {ne} girin.")
+    trf("{} {} girin.", &[&kosul, &ne])
 }
 
 /// Kaydedilmiş formül metnini pencerede gösterilecek biçime çevirir.
@@ -177,22 +178,22 @@ pub fn girdiden(tur: &str, m: &str) -> Result<String, String> {
         return Ok(String::new());
     }
     if let Some(f) = m.strip_prefix('=').or((tur == "custom").then_some(m)) {
-        let e = formul::coz(f, true).map_err(|e| format!("Formülde hata: {e}"))?;
+        let e = formul::coz(f, true).map_err(|e| trf("Formülde hata: {}", &[&e]))?;
         return Ok(formul::yaz(&e, false));
     }
     if tur == "list" {
         if m.contains('"') {
-            return Err("Liste değerlerinde çift tırnak kullanılamaz.".into());
+            return Err(tr("Liste değerlerinde çift tırnak kullanılamaz.").into());
         }
         let ic = m.split(';').map(str::trim).filter(|p| !p.is_empty()).collect::<Vec<_>>().join(",");
         if ic.chars().count() > 255 {
-            return Err("Liste en çok 255 karakter olabilir; uzun listeler için bir hücre aralığı (=A1:A20) kullanın.".into());
+            return Err(tr("Liste en çok 255 karakter olabilir; uzun listeler için bir hücre aralığı (=A1:A20) kullanın.").into());
         }
         return Ok(format!("\"{ic}\""));
     }
     match gorunus::girdi_coz(m).0 {
         Icerik::Sayi(n) => Ok(formul::sayi_yaz(n, false)),
-        _ => Err(format!("“{m}” bir sayı, tarih ya da formül değil.")),
+        _ => Err(trf("“{}” bir sayı, tarih ya da formül değil.", &[&m])),
     }
 }
 
@@ -237,12 +238,12 @@ pub fn denetle(k: &Kitap, si: usize, a: Adres, deger: &Deger) -> Result<Option<S
     if !d.hata_goster || uyar_mi(k, si, d, a, deger) {
         return Ok(None);
     }
-    let mut ileti = if d.hata_ileti.trim().is_empty() { format!("Bu değer hücrenin doğrulama kuralına uymuyor. {}", aciklama(d)) } else { d.hata_ileti.clone() };
+    let mut ileti = if d.hata_ileti.trim().is_empty() { trf("Bu değer hücrenin doğrulama kuralına uymuyor. {}", &[&aciklama(d)]) } else { d.hata_ileti.clone() };
     if !d.hata_baslik.trim().is_empty() {
         ileti = format!("{}: {ileti}", d.hata_baslik.trim());
     }
     match &*d.hata_turu {
-        "warning" => Ok(Some(format!("Uyarı — {ileti}"))),
+        "warning" => Ok(Some(trf("Uyarı — {}", &[&ileti]))),
         "information" => Ok(Some(ileti)),
         _ => Err(ileti),
     }
@@ -297,7 +298,7 @@ pub fn daire(ui: &Uygulama, ac: bool) {
     DAIRE.set(ac);
     goster(ui);
     if ac && t(ui).get_dv_daireler().row_count() == 0 {
-        crate::bildir(ui, "Doğrulama kuralına uymayan hücre yok.");
+        crate::bildir(ui, tr("Doğrulama kuralına uymayan hücre yok."));
     }
 }
 
@@ -332,13 +333,13 @@ pub fn tamam(ui: &Uygulama) {
         let f2 = if iki { girdiden(tur, &g.get_dv_deger2())? } else { String::new() };
         if tur != "none" && f1.is_empty() {
             return Err(match tur {
-                "list" => "Liste için değerleri (; ile ayırarak) ya da bir aralık (=A1:A10) girin.".into(),
-                "custom" => "Özel kural için bir formül girin.".into(),
-                _ => "Bir değer girin.".into(),
+                "list" => tr("Liste için değerleri (; ile ayırarak) ya da bir aralık (=A1:A10) girin.").into(),
+                "custom" => tr("Özel kural için bir formül girin.").into(),
+                _ => tr("Bir değer girin.").into(),
             });
         }
         if iki && f2.is_empty() {
-            return Err("“Arasında” için en büyük değeri de girin.".into());
+            return Err(tr("“Arasında” için en büyük değeri de girin.").into());
         }
         let mut d = Dogrulama {
             araliklar: Vec::new(),
@@ -385,7 +386,7 @@ pub fn temizle(ui: &Uygulama) {
         aralik_bosalt(h.sayfa_mut(), alan);
     });
     t(ui).set_dv_acik(false);
-    crate::bildir(ui, "Seçimdeki doğrulama kuralları kaldırıldı.");
+    crate::bildir(ui, tr("Seçimdeki doğrulama kuralları kaldırıldı."));
     degisti(ui);
 }
 

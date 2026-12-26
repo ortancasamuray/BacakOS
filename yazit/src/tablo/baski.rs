@@ -1,5 +1,6 @@
 //! Hesap tablosunu kâğıda dökme: sayfalama, sayfa çizimi, üst/alt bilgi.
 
+use bacak_sdk::dil::tr;
 use crate::belge::Hiza;
 use crate::duzen::{self, DuzYazi};
 use crate::yazdir::{HazirSayfa, Tuval};
@@ -311,9 +312,9 @@ pub fn sayfalar(k: &Kitap, si: usize, dosya: &str) -> (Vec<HazirSayfa>, (f32, f3
 
 /// Yazdır penceresini etkin sayfa için açar.
 pub fn yazdir(ui: &Uygulama) {
-    let (ad, bos) = hal(|h| (h.yol.as_deref().map_or_else(|| "Adsız kitap".to_string(), crate::dosya::ad), baski_alani(h.sayfa()).is_none()));
+    let (ad, bos) = hal(|h| (h.yol.as_deref().map_or_else(|| tr("Adsız kitap").to_string(), crate::dosya::ad), baski_alani(h.sayfa()).is_none()));
     if bos {
-        return crate::bildir(ui, "Sayfa boş; yazdırılacak bir şey yok.");
+        return crate::bildir(ui, tr("Sayfa boş; yazdırılacak bir şey yok."));
     }
     let dosya = ad.clone();
     crate::yazdir::ac_ile(ui, ad, move |_| hal(|h| sayfalar(&h.kitap, h.kitap.etkin, &dosya)));

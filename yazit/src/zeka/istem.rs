@@ -1,5 +1,6 @@
 //! Yapay zekâ işlerinin istemleri ve yanıtlarının ayrıştırılması.
 
+use bacak_sdk::dil::{tr, trf};
 use super::saglayici::{Istek, Rol};
 use serde_json::Value;
 
@@ -7,6 +8,24 @@ const ORTAK: &str = "Sen Yazıt adlı ofis uygulamasında çalışan bir yazı y
 öğrencilere yardım ediyorsun. Türkçe yaz; Türkçe yazım ve noktalama kurallarına (TDK) uy. \
 Markdown kullanma: yıldız, diyez, ters tırnak ya da tablo işareti yazma. Yalnız istenen metni ver; \
 \"İşte metin:\" gibi giriş ya da sonda açıklama ekleme.";
+
+/// `ORTAK`; arayüz Türkçe değilse yanıt da o dilde istenir. Kullanıcının kendi
+/// metni üzerinde çalışan işler metnin dilini korur.
+fn ortak(metnin_dili: bool) -> String {
+    let dil = bacak_sdk::dil::etkin_ad();
+    match (bacak_sdk::dil::etkin(), metnin_dili) {
+        ("tr", _) => ORTAK.into(),
+        (_, true) => "You are a writing assistant inside the Yazıt office application, helping teachers and students. \
+            Answer in the language of the given text, following its spelling and punctuation rules. Do not use Markdown. \
+            Give only the requested text, without an introduction or a closing remark. The instructions are in Turkish."
+            .into(),
+        _ => format!(
+            "You are a writing assistant inside the Yazıt office application, helping teachers and students. \
+             Always answer in {dil}, following its spelling and punctuation rules. Do not use Markdown. \
+             Give only the requested text, without an introduction or a closing remark. The instructions are in Turkish."
+        ),
+    }
+}
 
 /// Metin bölümündeki seçim üzerinde yapılan işler.
 #[derive(Clone, Debug, PartialEq)]
@@ -24,14 +43,14 @@ pub enum MetinIsi {
 impl MetinIsi {
     pub fn baslik(&self) -> String {
         match self {
-            MetinIsi::Ozetle => "Özet".into(),
-            MetinIsi::Duzelt => "Yazım ve dil düzeltmesi".into(),
-            MetinIsi::Sadelestir => "Sadeleştirilmiş metin".into(),
-            MetinIsi::Uzat => "Genişletilmiş metin".into(),
-            MetinIsi::Resmi => "Resmî dil".into(),
-            MetinIsi::Cevir(d) => format!("Çeviri ({d})"),
-            MetinIsi::Devam => "Devamı".into(),
-            MetinIsi::Istek(_) => "Yanıt".into(),
+            MetinIsi::Ozetle => tr("Özet").into(),
+            MetinIsi::Duzelt => tr("Yazım ve dil düzeltmesi").into(),
+            MetinIsi::Sadelestir => tr("Sadeleştirilmiş metin").into(),
+            MetinIsi::Uzat => tr("Genişletilmiş metin").into(),
+            MetinIsi::Resmi => tr("Resmî dil").into(),
+            MetinIsi::Cevir(d) => trf("Çeviri ({})", &[&d]),
+            MetinIsi::Devam => tr("Devamı").into(),
+            MetinIsi::Istek(_) => tr("Yanıt").into(),
         }
     }
 
@@ -61,7 +80,7 @@ impl MetinIsi {
 
 pub fn metin_istegi(is: &MetinIsi, metin: &str) -> Istek {
     Istek {
-        sistem: ORTAK.into(),
+        sistem: ortak(true),
         mesajlar: vec![(Rol::Kullanici, format!("{}\n\n---\n{}\n---", is.talimat(), metin))],
         json: false,
         en_cok: 4096,
@@ -80,8 +99,9 @@ pub fn kisalt(metin: &str, en_cok: usize) -> String {
 
 /// "Belge hakkında sor" sohbetinin sistem istemi.
 pub fn sor_sistemi(bolum: &str, baglam: &str) -> String {
+    let ortak = ortak(false);
     format!(
-        "{ORTAK}\nKullanıcı şu an açık olan {bolum} hakkında soru soruyor ya da onunla ilgili bir şey istiyor \
+        "{ortak}\nKullanıcı şu an açık olan {bolum} hakkında soru soruyor ya da onunla ilgili bir şey istiyor \
          (soru hazırlama, özet, açıklama, sınav sorusu…). Yanıtını yalnız bu içeriğe dayandır; içerikte olmayan \
          bir bilgiyi uydurma, gerekirse içerikte bulunmadığını söyle. Kısa ve düz metin yaz; liste gerekiyorsa \
          satır başına \"- \" ya da \"1. \" koy.\n\n=== AÇIK İÇERİK ===\n{baglam}\n=== İÇERİK SONU ==="
@@ -100,7 +120,7 @@ pub fn sor_istegi(sistem: &str, gecmis: &[(bool, String)]) -> Istek {
 /// Sunumda etkin slayt için konuşmacı notu.
 pub fn not_istegi(slayt: &str) -> Istek {
     Istek {
-        sistem: ORTAK.into(),
+        sistem: ortak(true),
         mesajlar: vec![(
             Rol::Kullanici,
             format!("Aşağıdaki slaytı sunan öğretmenin söyleyeceği konuşmacı notunu yaz: 3-5 kısa cümle, konuşma dilinde, \
@@ -120,8 +140,12 @@ pub fn formul_istegi(aciklama: &str, baglam: &str) -> Istek {
         noktalı virgülle (;) ayır; ondalık ayırıcı virgüldür; metinleri çift tırnak içine al. Tablodaki gerçek \
         hücre adreslerini kullan; başlık satırını hesaba katma. Yanıtın ilk satırı yalnız formül olsun; ikinci \
         satırda formülün ne yaptığını tek kısa cümleyle Türkçe açıkla. Başka bir şey yazma.";
+    let sistem = match bacak_sdk::dil::etkin() {
+        "tr" => sistem.to_string(),
+        _ => format!("{sistem} Açıklamayı Türkçe değil, şu dilde yaz: {}.", bacak_sdk::dil::etkin_ad()),
+    };
     Istek {
-        sistem: sistem.into(),
+        sistem,
         mesajlar: vec![(Rol::Kullanici, format!("Tablo:\n{baglam}\n\nİstenen: {aciklama}"))],
         json: false,
         en_cok: 600,
@@ -180,8 +204,9 @@ pub struct SunuTaslagi {
 }
 
 pub fn sunu_istegi(konu: &str, kaynak: Option<&str>, slayt: usize) -> Istek {
+    let ortak = ortak(kaynak.is_some());
     let sistem = format!(
-        "{ORTAK}\nSen ders sunusu hazırlayan bir öğretmen yardımcısısın. Yanıtını YALNIZ şu biçimde geçerli bir JSON \
+        "{ortak}\nSen ders sunusu hazırlayan bir öğretmen yardımcısısın. Yanıtını YALNIZ şu biçimde geçerli bir JSON \
          nesnesi olarak ver, başka hiçbir şey yazma:\n\
          {{\"baslik\": \"Sunu başlığı\", \"alt_baslik\": \"Kısa alt başlık\", \"slaytlar\": [{{\"baslik\": \"Slayt başlığı\", \
          \"maddeler\": [\"kısa madde\", \"kısa madde\"], \"notlar\": \"Öğretmenin söyleyeceği 1-3 cümle\"}}]}}\n\
@@ -207,8 +232,8 @@ fn metin_al(v: &Value, anahtarlar: &[&str]) -> String {
 }
 
 pub fn sunu_ayikla(yanit: &str) -> Result<SunuTaslagi, String> {
-    let j = json_bul(yanit).ok_or("Yanıtta sunu bulunamadı; yeniden deneyin.")?;
-    let v: Value = serde_json::from_str(j).map_err(|_| "Yanıt geçerli bir sunu değil; yeniden deneyin.".to_string())?;
+    let j = json_bul(yanit).ok_or(tr("Yanıtta sunu bulunamadı; yeniden deneyin."))?;
+    let v: Value = serde_json::from_str(j).map_err(|_| tr("Yanıt geçerli bir sunu değil; yeniden deneyin.").to_string())?;
     let slaytlar: Vec<SunuSlayti> = v
         .get("slaytlar")
         .or_else(|| v.get("slides"))
@@ -231,7 +256,7 @@ pub fn sunu_ayikla(yanit: &str) -> Result<SunuTaslagi, String> {
         })
         .unwrap_or_default();
     if slaytlar.is_empty() {
-        return Err("Yanıtta slayt yok; yeniden deneyin.".into());
+        return Err(tr("Yanıtta slayt yok; yeniden deneyin.").into());
     }
     Ok(SunuTaslagi { baslik: metin_al(&v, &["baslik", "başlık", "title"]), alt_baslik: metin_al(&v, &["alt_baslik", "altbaslik", "subtitle"]), slaytlar })
 }

@@ -6,6 +6,7 @@
 //! slayta katılır. Yazarken her değer açıkça yazılır; paket tek ana slayt ve
 //! tek yerleşimle sıfırdan kurulur.
 
+use bacak_sdk::dil::{tr, trf};
 use std::collections::HashMap;
 use std::io::{Read, Seek, Write};
 use std::rc::Rc;
@@ -28,7 +29,7 @@ struct Paket {
 
 impl Paket {
     fn ac<R: Read + Seek>(r: R) -> Result<Paket, String> {
-        let mut z = zip::ZipArchive::new(r).map_err(|e| format!("PPTX paketi okunamadı: {e}"))?;
+        let mut z = zip::ZipArchive::new(r).map_err(|e| trf("PPTX paketi okunamadı: {}", &[&e]))?;
         let mut dosyalar = HashMap::new();
         for i in 0..z.len() {
             let mut f = z.by_index(i).map_err(|e| e.to_string())?;
@@ -1171,8 +1172,8 @@ impl Baglam<'_> {
             match poster {
                 Some(r) => Tur::Resim(r, kirp),
                 None => {
-                    self.uyarilar.push("desteklenmeyen biçimde resim (EMF/WMF/SVG)".into());
-                    Tur::Bilinmeyen("Resim (desteklenmeyen biçim)".into())
+                    self.uyarilar.push(tr("desteklenmeyen biçimde resim (EMF/WMF/SVG)").into());
+                    Tur::Bilinmeyen(tr("Resim (desteklenmeyen biçim)").into())
                 }
             }
         };
@@ -1199,7 +1200,7 @@ impl Baglam<'_> {
         let gomulu = nvpr.descendants().find(|n| n.tag_name().name() == "media").and_then(|m| r_kimlik(m, "embed"));
         let hedef = gomulu.or_else(|| r_kimlik(dugum, "link")).and_then(|r| p.rels.get(r)).map(|(h, _)| h.clone());
         let Some(bayt) = hedef.as_ref().and_then(|h| self.paket.dosyalar.get(h)).cloned() else {
-            self.uyarilar.push("dışarıya bağlı ses/video".into());
+            self.uyarilar.push(tr("dışarıya bağlı ses/video").into());
             return None;
         };
         let uzanti = hedef.as_deref().and_then(|h| h.rsplit('.').next()).unwrap_or(if video { "mp4" } else { "mp3" }).to_lowercase();
@@ -1289,15 +1290,15 @@ impl Baglam<'_> {
                 }
                 None => {
                     self.uyarilar.push("grafik".into());
-                    Tur::Bilinmeyen("Grafik — okunamadı".into())
+                    Tur::Bilinmeyen(tr("Grafik — okunamadı").into())
                 }
             }
         } else if uri.ends_with("/diagram") {
             self.uyarilar.push("SmartArt".into());
-            Tur::Bilinmeyen("SmartArt — Yazıt'ta gösterilemiyor".into())
+            Tur::Bilinmeyen(tr("SmartArt — Yazıt'ta gösterilemiyor").into())
         } else {
-            self.uyarilar.push("gömülü nesne".into());
-            Tur::Bilinmeyen("Gömülü nesne".into())
+            self.uyarilar.push(tr("gömülü nesne").into());
+            Tur::Bilinmeyen(tr("Gömülü nesne").into())
         };
         Some(Nesne::yeni(tur, x, y, w, h))
     }
@@ -1368,7 +1369,7 @@ impl Baglam<'_> {
         let formul = |n: Option<Node>| n.and_then(|n| n.descendants().find(|d| d.tag_name().name() == "f")).and_then(|f| f.text()).map(|t| t.trim().to_string()).filter(|t| !t.is_empty());
         let tum_seriler: Vec<(GrafikTur, Node)> = govdeler.iter().flat_map(|(t, g)| cocuklar(*g, "ser").map(move |s| (*t, s))).collect();
         for (si, (seri_turu, ser)) in tum_seriler.into_iter().enumerate() {
-            let ad = cocuk(ser, "tx").map(|t| t.descendants().filter(|n| matches!(n.tag_name().name(), "v" | "t")).filter_map(|n| n.text()).collect::<String>()).unwrap_or_else(|| format!("Seri {}", si + 1));
+            let ad = cocuk(ser, "tx").map(|t| t.descendants().filter(|n| matches!(n.tag_name().name(), "v" | "t")).filter_map(|n| n.text()).collect::<String>()).unwrap_or_else(|| trf("Seri {}", &[&(si + 1)]));
             let sppr = cocuk(ser, "spPr");
             // Düz renk, degradenin orta rengi ya da çizgi rengi.
             let renk = sppr
@@ -1684,7 +1685,7 @@ pub fn oku(bayt: &[u8]) -> Result<Okuma, String> {
         .find(|(_, t)| t == "officeDocument")
         .map(|(h, _)| h.clone())
         .unwrap_or_else(|| "ppt/presentation.xml".into());
-    let sx = paket.metin(&sunum_yolu).ok_or("ppt/presentation.xml yok: bu bir PowerPoint dosyası değil")?;
+    let sx = paket.metin(&sunum_yolu).ok_or(tr("ppt/presentation.xml yok: bu bir PowerPoint dosyası değil"))?;
     let sd = Document::parse(&sx).map_err(|e| format!("presentation.xml bozuk: {e}"))?;
     let kok = sd.root_element();
     let mut sunum = Sunum::default();
@@ -1705,7 +1706,7 @@ pub fn oku(bayt: &[u8]) -> Result<Okuma, String> {
     for sy in &slayt_yollari {
         let Some(x) = paket.metin(sy) else { continue };
         let Ok(d) = Document::parse(&x) else {
-            uyarilar.push(format!("{sy} okunamadı"));
+            uyarilar.push(trf("{} okunamadı", &[&sy]));
             continue;
         };
         let rels = paket.iliskiler(sy);
@@ -2375,13 +2376,13 @@ impl ParcaYazici<'_> {
         match &n.tur {
             Tur::Sekil(_) | Tur::Ozel(_) => {
                 let (ad, ph) = match n.yer {
-                    Some(YerTutucu::Baslik) => ("Başlık", r#"<p:ph type="title"/>"#.to_string()),
-                    Some(YerTutucu::AltBaslik) => ("Alt başlık", r#"<p:ph type="subTitle" idx="1"/>"#.to_string()),
+                    Some(YerTutucu::Baslik) => (tr("Başlık"), r#"<p:ph type="title"/>"#.to_string()),
+                    Some(YerTutucu::AltBaslik) => (tr("Alt başlık"), r#"<p:ph type="subTitle" idx="1"/>"#.to_string()),
                     Some(YerTutucu::Icerik) => {
                         self.icerik_sayac += 1;
-                        ("İçerik", format!(r#"<p:ph idx="{}"/>"#, self.icerik_sayac))
+                        (tr("İçerik"), format!(r#"<p:ph idx="{}"/>"#, self.icerik_sayac))
                     }
-                    None => ("Şekil", String::new()),
+                    None => (tr("Şekil"), String::new()),
                 };
                 let txbox = n.yer.is_none() && n.dolgu.is_none() && n.cizgi.is_none() && n.yazi.is_some() && matches!(&n.tur, Tur::Sekil(p) if &**p == "rect");
                 let cnv = self.cnvpr(id, ad, n);
@@ -2401,7 +2402,7 @@ impl ParcaYazici<'_> {
                 s.push_str("</p:sp>");
             }
             Tur::Cizgi => {
-                let cnv = self.cnvpr(id, "Çizgi", n);
+                let cnv = self.cnvpr(id, tr("Çizgi"), n);
                 s.push_str(&format!(r#"<p:cxnSp><p:nvCxnSpPr>{cnv}<p:cNvCxnSpPr/><p:nvPr/></p:nvCxnSpPr><p:spPr>"#));
                 s.push_str(&xfrm_xml(n, "a:xfrm"));
                 s.push_str(r#"<a:prstGeom prst="line"><a:avLst/></a:prstGeom>"#);
@@ -2410,7 +2411,7 @@ impl ParcaYazici<'_> {
             }
             Tur::Resim(r, kirp) => {
                 let rid = self.resim_rid(r);
-                let cnv = self.cnvpr(id, "Resim", n);
+                let cnv = self.cnvpr(id, tr("Resim"), n);
                 s.push_str(&format!(r#"<p:pic><p:nvPicPr>{cnv}<p:cNvPicPr><a:picLocks noChangeAspect="1"/></p:cNvPicPr><p:nvPr/></p:nvPicPr><p:blipFill><a:blip r:embed="{rid}"/>"#));
                 let k = |v: f64| (v * 100_000.0).round() as i64;
                 if kirp.iter().any(|v| *v != 0.0) {
@@ -2472,7 +2473,7 @@ impl ParcaYazici<'_> {
                 s.push_str(&format!(r#"<a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/chart"><c:chart xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart" r:id="{rid}"/></a:graphicData></a:graphic></p:graphicFrame>"#));
             }
             Tur::Grup(g) => {
-                let cnv = self.cnvpr(id, "Grup", n);
+                let cnv = self.cnvpr(id, tr("Grup"), n);
                 let (cx, cy, cw, ch) = g.ic;
                 let mut x = xfrm_xml(n, "a:xfrm");
                 x = x.replace("</a:xfrm>", &format!(r#"<a:chOff x="{cx}" y="{cy}"/><a:chExt cx="{cw}" cy="{ch}"/></a:xfrm>"#));
@@ -2493,7 +2494,7 @@ impl ParcaYazici<'_> {
                 let etiket = if m.video { "a:videoFile" } else { "a:audioFile" };
                 s.push_str(&format!(
                     r#"<p:pic><p:nvPicPr><p:cNvPr id="{id}" name="{} {id}"><a:hlinkClick r:id="" action="ppaction://media"/></p:cNvPr><p:cNvPicPr><a:picLocks noChangeAspect="1"/></p:cNvPicPr><p:nvPr><{etiket} r:link="{baglanti}"/><p:extLst><p:ext uri="{{DAA4B4D4-6D71-4841-9C94-3DA1E494CCC2}}"><p14:media xmlns:p14="http://schemas.microsoft.com/office/powerpoint/2010/main" r:embed="{gomulu}"/></p:ext></p:extLst></p:nvPr></p:nvPicPr><p:blipFill><a:blip r:embed="{rid}"/><a:stretch><a:fillRect/></a:stretch></p:blipFill><p:spPr>"#,
-                    if m.video { "Video" } else { "Ses" }
+                    if m.video { tr("Video") } else { tr("Ses") }
                 ));
                 s.push_str(&xfrm_xml(n, "a:xfrm"));
                 s.push_str(r#"<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr></p:pic>"#);
@@ -2566,7 +2567,7 @@ fn altbilgi_xml(s: &Sunum, i: usize, sayac: &mut u32) -> String {
         *sayac += 1;
         let id = *sayac;
         let (bx, by, bw, bh) = kutular[j];
-        let (ad, ph, algn) = [("Tarih", r#"<p:ph type="dt" sz="half" idx="10"/>"#, "l"), ("Alt bilgi", r#"<p:ph type="ftr" sz="quarter" idx="11"/>"#, "ctr"), ("Slayt numarası", r#"<p:ph type="sldNum" sz="quarter" idx="12"/>"#, "r")][j];
+        let (ad, ph, algn) = [(tr("Tarih"), r#"<p:ph type="dt" sz="half" idx="10"/>"#, "l"), (tr("Alt bilgi"), r#"<p:ph type="ftr" sz="quarter" idx="11"/>"#, "ctr"), (tr("Slayt numarası"), r#"<p:ph type="sldNum" sz="quarter" idx="12"/>"#, "r")][j];
         let govde = match j {
             0 if s.altbilgi.tarih_metni.trim().is_empty() => format!(r#"<a:fld id="{{B6F15528-21DE-4FAA-801E-634DDDAF4B2B}}" type="datetime1">{rpr}<a:t>{}</a:t></a:fld>"#, kac(m)),
             2 => format!(r#"<a:fld id="{{B6F15528-21DE-4FAA-801E-634DDDAF4B2C}}" type="slidenum">{rpr}<a:t>{}</a:t></a:fld>"#, kac(m)),
@@ -2703,9 +2704,9 @@ pub fn yaz<W: Write + Seek>(sun: &Sunum, w: W) -> Result<Vec<String>, String> {
     let yer_kutusu = |yer: YerTutucu, v: (i64, i64, i64, i64)| sun.asil_yeri(yer).map_or(v, |n| (n.x, n.y, n.en, n.boy));
     let (bx, by, bw, bh) = yer_kutusu(YerTutucu::Baslik, (w / 16, h / 20, w * 7 / 8, h * 18 / 100));
     let (ix, iy, iw, ih) = yer_kutusu(YerTutucu::Icerik, (w / 16, h * 27 / 100, w * 7 / 8, h * 63 / 100));
-    let mut yerler = format!("{}{}", yer_tutucu_sp(2, "Başlık", r#"<p:ph type="title"/>"#, bx, by, bw, bh), yer_tutucu_sp(3, "İçerik", r#"<p:ph type="body" idx="1"/>"#, ix, iy, iw, ih));
+    let mut yerler = format!("{}{}", yer_tutucu_sp(2, tr("Başlık"), r#"<p:ph type="title"/>"#, bx, by, bw, bh), yer_tutucu_sp(3, tr("İçerik"), r#"<p:ph type="body" idx="1"/>"#, ix, iy, iw, ih));
     let ak = super::ciz::altbilgi_kutulari(w, h);
-    for (j, (ad, ph)) in [("Tarih", r#"<p:ph type="dt" sz="half" idx="10"/>"#), ("Alt bilgi", r#"<p:ph type="ftr" sz="quarter" idx="11"/>"#), ("Slayt numarası", r#"<p:ph type="sldNum" sz="quarter" idx="12"/>"#)].iter().enumerate() {
+    for (j, (ad, ph)) in [(tr("Tarih"), r#"<p:ph type="dt" sz="half" idx="10"/>"#), (tr("Alt bilgi"), r#"<p:ph type="ftr" sz="quarter" idx="11"/>"#), (tr("Slayt numarası"), r#"<p:ph type="sldNum" sz="quarter" idx="12"/>"#)].iter().enumerate() {
         yerler.push_str(&yer_tutucu_sp(4 + j as u32, ad, ph, ak[j].0, ak[j].1, ak[j].2, ak[j].3));
     }
     asil_py.sayac = 10;

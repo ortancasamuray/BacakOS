@@ -8,6 +8,7 @@
 //! parça şifrelediği biçim de (`encrypted-package`, AES-256-GCM + Argon2id)
 //! açılır.
 
+use bacak_sdk::dil::tr;
 use std::collections::HashMap;
 use std::io::{Cursor, Read, Write};
 
@@ -27,7 +28,7 @@ pub enum Hata {
 impl std::fmt::Display for Hata {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
-            Hata::YanlisParola => write!(f, "Parola yanlış."),
+            Hata::YanlisParola => f.write_str(tr("Parola yanlış.")),
             Hata::Diger(e) => write!(f, "{e}"),
         }
     }
@@ -251,7 +252,7 @@ fn dosya_coz(s: &Sifreleme, veri: &[u8], parola: &str) -> Result<Vec<u8>, Hata> 
         use aes_gcm::aead::Aead;
         use aes_gcm::KeyInit;
         if anahtar.len() != 32 || s.iv.len() != 12 {
-            return Err(diger("ODT şifrelemesi tanınmadı."));
+            return Err(diger(tr("ODT şifrelemesi tanınmadı.")));
         }
         // W3C xmlenc11: şifreli veri IV ile başlar (IV manifest'te de yazılı).
         let iv: [u8; 12] = s.iv[..].try_into().map_err(diger)?;
@@ -259,7 +260,7 @@ fn dosya_coz(s: &Sifreleme, veri: &[u8], parola: &str) -> Result<Vec<u8>, Hata> 
         aes_gcm::Aes256Gcm::new_from_slice(&anahtar).map_err(diger)?.decrypt(&iv.into(), veri).map_err(|_| Hata::YanlisParola)?
     } else if s.algoritma.ends_with("aes256-cbc") {
         if anahtar.len() != 32 || s.iv.len() != 16 || !veri.len().is_multiple_of(16) || veri.is_empty() {
-            return Err(diger("ODT şifrelemesi tanınmadı."));
+            return Err(diger(tr("ODT şifrelemesi tanınmadı.")));
         }
         let mut v = veri.to_vec();
         crate::ofis_sifre::cbc_coz(&anahtar, &s.iv, &mut v);
@@ -285,7 +286,7 @@ fn dosya_coz(s: &Sifreleme, veri: &[u8], parola: &str) -> Result<Vec<u8>, Hata> 
         }
         v
     } else {
-        return Err(diger("Bu ODT eski bir şifrelemeyle (Blowfish) korunuyor; Yazıt açamıyor."));
+        return Err(diger(tr("Bu ODT eski bir şifrelemeyle (Blowfish) korunuyor; Yazıt açamıyor.")));
     };
     ac(&sik, s.boyut).ok_or(Hata::YanlisParola)
 }

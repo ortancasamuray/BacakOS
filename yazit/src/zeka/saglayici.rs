@@ -11,6 +11,7 @@
 //!
 //! Anahtarlar ayar dosyasında değil, `yz-anahtar-<tür>` dosyasında (0600) durur.
 
+use bacak_sdk::dil::{tr, trf};
 use serde_json::{json, Value};
 use std::io::{BufRead, BufReader, Read};
 use std::path::PathBuf;
@@ -48,8 +49,8 @@ impl Tur {
     pub fn ad(self) -> &'static str {
         match self {
             Tur::Ollama => "Ollama",
-            Tur::Yzsunucu => "Okul sunucusu",
-            Tur::OpenAi => "OpenAI uyumlu",
+            Tur::Yzsunucu => tr("Okul sunucusu"),
+            Tur::OpenAi => tr("OpenAI uyumlu"),
             Tur::Claude => "Claude",
         }
     }
@@ -228,14 +229,14 @@ fn ajan(sure: Duration) -> ureq::Agent {
 
 fn baglanti_hatasi(a: &Ayar, e: ureq::Error) -> String {
     let neden = match &e {
-        ureq::Error::Timeout(_) => "zaman aşımı".to_string(),
-        ureq::Error::Io(io) if io.kind() == std::io::ErrorKind::ConnectionRefused => "bağlantı reddedildi (hizmet çalışıyor mu?)".to_string(),
-        ureq::Error::HostNotFound => "adres bulunamadı".to_string(),
+        ureq::Error::Timeout(_) => tr("zaman aşımı").to_string(),
+        ureq::Error::Io(io) if io.kind() == std::io::ErrorKind::ConnectionRefused => tr("bağlantı reddedildi (hizmet çalışıyor mu?)").to_string(),
+        ureq::Error::HostNotFound => tr("adres bulunamadı").to_string(),
         x => x.to_string(),
     };
     match a.tur {
-        Tur::Ollama if neden.contains("reddedildi") => format!("Ollama'ya bağlanılamadı ({}). Ollama kurulu ve açık mı?", a.kok()),
-        _ => format!("{} sağlayıcısına bağlanılamadı: {neden}", a.tur.ad()),
+        Tur::Ollama if neden.contains("reddedildi") => trf("Ollama'ya bağlanılamadı ({}). Ollama kurulu ve açık mı?", &[&a.kok()]),
+        _ => trf("{} sağlayıcısına bağlanılamadı: {}", &[&a.tur.ad(), &neden]),
     }
 }
 
@@ -251,9 +252,9 @@ fn hata_iletisi(kod: u16, govde: &str) -> String {
         })
         .unwrap_or_else(|| govde.chars().take(300).collect());
     match kod {
-        401 | 403 => format!("Anahtar geçersiz ya da yetkisiz (HTTP {kod}): {ileti}"),
-        404 => format!("Bulunamadı (HTTP 404): {ileti}"),
-        429 => format!("Sağlayıcı çok fazla istek dedi (HTTP 429): {ileti}"),
+        401 | 403 => trf("Anahtar geçersiz ya da yetkisiz (HTTP {}): {}", &[&kod, &ileti]),
+        404 => trf("Bulunamadı (HTTP 404): {}", &[&ileti]),
+        429 => trf("Sağlayıcı çok fazla istek dedi (HTTP 429): {}", &[&ileti]),
         _ => format!("HTTP {kod}: {ileti}"),
     }
 }
@@ -301,11 +302,11 @@ impl DusunceSuzgeci {
 /// yanıt döner. `iptal` kurulursa okuma kesilir.
 pub fn sohbet(a: &Ayar, istek: &Istek, iptal: &AtomicBool, parca: &mut dyn FnMut(&str)) -> Result<String, String> {
     if a.tur.anahtar_gerekli() && a.anahtar.trim().is_empty() {
-        return Err(format!("{} için API anahtarı gerekli: Yapay Zekâ → Ayarlar.", a.tur.ad()));
+        return Err(trf("{} için API anahtarı gerekli: Yapay Zekâ → Ayarlar.", &[&a.tur.ad()]));
     }
     // Okul sunucusu tek model çalıştırır: ad gerekmez.
     if a.model.trim().is_empty() && a.tur != Tur::Yzsunucu {
-        return Err("Model seçilmedi: Yapay Zekâ → Ayarlar → “Modelleri getir”.".into());
+        return Err(tr("Model seçilmedi: Yapay Zekâ → Ayarlar → “Modelleri getir”.").into());
     }
     let mut suzgec = DusunceSuzgeci::default();
     let mut tumu = String::new();
@@ -322,7 +323,7 @@ pub fn sohbet(a: &Ayar, istek: &Istek, iptal: &AtomicBool, parca: &mut dyn FnMut
         Tur::Claude => claude(a, istek, iptal, &mut ver)?,
     }
     if iptal.load(Ordering::Relaxed) {
-        return Err("Durduruldu.".into());
+        return Err(tr("Durduruldu.").into());
     }
     Ok(tumu.trim().to_string())
 }
@@ -365,7 +366,7 @@ fn ollama(a: &Ayar, istek: &Istek, iptal: &AtomicBool, ver: &mut dyn FnMut(&str)
             return ollama(a, istek, iptal, ver, false);
         }
         if kod == 404 && m.contains("not found") {
-            return Err(format!("Ollama'da “{}” modeli yok. Terminalde: ollama pull {}", a.model.trim(), a.model.trim()));
+            return Err(trf("Ollama'da “{}” modeli yok. Terminalde: ollama pull {}", &[&a.model.trim(), &a.model.trim()]));
         }
         return Err(hata_iletisi(kod, &m));
     }
@@ -373,7 +374,7 @@ fn ollama(a: &Ayar, istek: &Istek, iptal: &AtomicBool, ver: &mut dyn FnMut(&str)
         if iptal.load(Ordering::Relaxed) {
             break;
         }
-        let satir = satir.map_err(|e| format!("Yanıt okunamadı: {e}"))?;
+        let satir = satir.map_err(|e| trf("Yanıt okunamadı: {}", &[&e]))?;
         let Ok(v) = serde_json::from_str::<Value>(&satir) else { continue };
         if let Some(h) = v.get("error").and_then(Value::as_str) {
             return Err(format!("Ollama: {h}"));
@@ -394,7 +395,7 @@ fn sse_oku(okuyucu: impl Read, iptal: &AtomicBool, mut isle: impl FnMut(&str) ->
         if iptal.load(Ordering::Relaxed) {
             break;
         }
-        let satir = satir.map_err(|e| format!("Yanıt okunamadı: {e}"))?;
+        let satir = satir.map_err(|e| trf("Yanıt okunamadı: {}", &[&e]))?;
         let Some(veri) = satir.strip_prefix("data:") else { continue };
         let veri = veri.trim();
         if veri == "[DONE]" {
@@ -437,14 +438,14 @@ fn openai(a: &Ayar, istek: &Istek, iptal: &AtomicBool, ver: &mut dyn FnMut(&str)
             return openai(a, &i, iptal, ver);
         }
         if a.tur == Tur::Yzsunucu && kod == 503 {
-            return Err("Okul sunucusu meşgul ya da model yükleniyor; biraz sonra yeniden deneyin.".into());
+            return Err(tr("Okul sunucusu meşgul ya da model yükleniyor; biraz sonra yeniden deneyin.").into());
         }
         return Err(hata_iletisi(kod, &m));
     }
     if !tur_bilgisi.contains("event-stream") {
-        let m = govde.with_config().limit(8 << 20).read_to_string().map_err(|e| format!("Yanıt okunamadı: {e}"))?;
-        let v: Value = serde_json::from_str(&m).map_err(|_| "Yanıt anlaşılamadı.".to_string())?;
-        let metin = v.pointer("/choices/0/message/content").and_then(Value::as_str).ok_or("Yanıtta metin yok.")?;
+        let m = govde.with_config().limit(8 << 20).read_to_string().map_err(|e| trf("Yanıt okunamadı: {}", &[&e]))?;
+        let v: Value = serde_json::from_str(&m).map_err(|_| tr("Yanıt anlaşılamadı.").to_string())?;
+        let metin = v.pointer("/choices/0/message/content").and_then(Value::as_str).ok_or(tr("Yanıtta metin yok."))?;
         ver(metin);
         return Ok(());
     }
@@ -505,12 +506,12 @@ fn claude(a: &Ayar, istek: &Istek, iptal: &AtomicBool, ver: &mut dyn FnMut(&str)
             }
             Some("message_delta") => {
                 if v.pointer("/delta/stop_reason").and_then(Value::as_str) == Some("refusal") {
-                    return Err("Claude bu isteği yanıtlamadı (güvenlik reddi).".into());
+                    return Err(tr("Claude bu isteği yanıtlamadı (güvenlik reddi).").into());
                 }
                 Ok(true)
             }
             Some("message_stop") => Ok(false),
-            Some("error") => Err(v.pointer("/error/message").and_then(Value::as_str).unwrap_or("Claude hatası").to_string()),
+            Some("error") => Err(v.pointer("/error/message").and_then(Value::as_str).unwrap_or(tr("Claude hatası")).to_string()),
             _ => Ok(true),
         }
     })
@@ -534,11 +535,11 @@ pub fn modeller(a: &Ayar) -> Result<Vec<String>, String> {
     }
     let yanit = r.call().map_err(|e| baglanti_hatasi(a, e))?;
     let kod = yanit.status().as_u16();
-    let m = yanit.into_body().with_config().limit(8 << 20).read_to_string().map_err(|e| format!("Yanıt okunamadı: {e}"))?;
+    let m = yanit.into_body().with_config().limit(8 << 20).read_to_string().map_err(|e| trf("Yanıt okunamadı: {}", &[&e]))?;
     if kod != 200 {
         return Err(hata_iletisi(kod, &m));
     }
-    let v: Value = serde_json::from_str(&m).map_err(|_| "Model listesi anlaşılamadı.".to_string())?;
+    let v: Value = serde_json::from_str(&m).map_err(|_| tr("Model listesi anlaşılamadı.").to_string())?;
     let anahtar = if a.tur == Tur::Ollama { "name" } else { "id" };
     let mut liste: Vec<String> = v
         .pointer(yol)

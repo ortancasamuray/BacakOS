@@ -1,6 +1,7 @@
 //! Koruma sekmesi: parolayla şifreleme (Word uyumlu), kişiye özel kuantum
 //! dayanıklı şifreleme, belge koruması ve sayısal imza.
 
+use bacak_sdk::dil::{tr, trf};
 use std::cell::RefCell;
 use std::path::{Path, PathBuf};
 use std::rc::Rc;
@@ -56,6 +57,7 @@ fn hal<R>(f: impl FnOnce(&mut Hal) -> R) -> R {
     HAL.with(|h| f(&mut h.borrow_mut()))
 }
 
+// dil: tablo
 const TURLER: [(&str, &str); 3] = [("Salt okunur", "readOnly"), ("Yalnız açıklama", "comments"), ("Yalnız form doldurma", "forms")];
 
 #[derive(Default)]
@@ -90,8 +92,8 @@ fn ac(ui: &Uygulama, p: Pencere, k: Kurulum) {
     ui.set_kr_bilgi(k.bilgi.into());
     ui.set_kr_kisi_listesi(k.kisi_listesi);
     ui.set_kr_hata(SharedString::new());
-    ui.set_kr_tamam_metin(if k.tamam.is_empty() { "Tamam" } else { k.tamam }.into());
-    ui.set_kr_vazgec(k.tamam != "Kapat");
+    ui.set_kr_tamam_metin(if k.tamam.is_empty() { tr("Tamam") } else { k.tamam }.into());
+    ui.set_kr_vazgec(k.tamam != tr("Kapat"));
     ui.set_kr_ek1(k.ek1.into());
     ui.set_kr_ek2(k.ek2.into());
     kisileri_goster(ui);
@@ -124,9 +126,9 @@ pub fn goster(ui: &Uygulama) {
     ui.set_k_sifreli(sifre != Sifre::Yok);
     ui.set_k_sifre_durumu(
         match &sifre {
-            Sifre::Yok => "Şifresiz".to_string(),
-            Sifre::Parola(_) => "Parolayla şifreli · AES-256, Word uyumlu".to_string(),
-            Sifre::Kisiler(k) => format!("Kişiye özel · {} kişi · kuantum dayanıklı", k.len()),
+            Sifre::Yok => tr("Şifresiz").to_string(),
+            Sifre::Parola(_) => tr("Parolayla şifreli · AES-256, Word uyumlu").to_string(),
+            Sifre::Kisiler(k) => trf("Kişiye özel · {} kişi · kuantum dayanıklı", &[&k.len()]),
         }
         .into(),
     );
@@ -134,21 +136,21 @@ pub fn goster(ui: &Uygulama) {
     ui.set_k_imzala(imzala);
     let (imza, eimzalar) = hal(|h| (h.imza.clone(), h.eimza.clone()));
     let mut metin = match &imza {
-        Some(i) if i.gecerli => format!("İmzalı: {} · {}", i.imzalayan.ad, i.tarih),
-        Some(_) => "İMZA GEÇERSİZ: belge imzadan sonra değiştirilmiş".to_string(),
-        None => "İmzasız".to_string(),
+        Some(i) if i.gecerli => trf("İmzalı: {} · {}", &[&i.imzalayan.ad, &i.tarih]),
+        Some(_) => tr("İMZA GEÇERSİZ: belge imzadan sonra değiştirilmiş").to_string(),
+        None => tr("İmzasız").to_string(),
     };
     if imzala && !imza.as_ref().is_some_and(|i| i.gecerli) {
-        metin = "Kaydedince imzalanacak (ML-DSA-65)".to_string();
+        metin = tr("Kaydedince imzalanacak (ML-DSA-65)").to_string();
     }
     ui.set_k_eimza_var(!eimzalar.is_empty());
     if !eimzalar.is_empty() && !imzala {
         // Uzun ad listesi şeridi taşırmasın; adlar ayrıntı penceresinde.
         metin = match eimzalar.len() {
             1 => eimza::ozet(&eimzalar),
-            n if eimzalar.iter().all(eimza::Imza::gecerli) => format!("{n} e-imza, hepsi geçerli"),
-            n if eimzalar.iter().any(eimza::gecersiz) => format!("{n} e-imza, GEÇERSİZ olan var"),
-            n => format!("{n} e-imza, kesinleşmeyen var"),
+            n if eimzalar.iter().all(eimza::Imza::gecerli) => trf("{} e-imza, hepsi geçerli", &[&n]),
+            n if eimzalar.iter().any(eimza::gecersiz) => trf("{} e-imza, GEÇERSİZ olan var", &[&n]),
+            n => trf("{} e-imza, kesinleşmeyen var", &[&n]),
         };
     }
     ui.set_k_imza_gecerli(imza.as_ref().is_some_and(|i| i.gecerli) || (!eimzalar.is_empty() && eimzalar.iter().all(eimza::Imza::gecerli)));
@@ -185,20 +187,20 @@ pub fn sifirla(ui: &Uygulama) {
 pub fn acildi(ui: &Uygulama, sifre: Sifre, imza: Option<ImzaDurumu>, eksik: Vec<String>) {
     let mut iletiler = Vec::new();
     match &sifre {
-        Sifre::Parola(_) => iletiler.push("Parolalı belge açıldı; kaydedince yine aynı parolayla şifrelenir.".to_string()),
-        Sifre::Kisiler(_) => iletiler.push("Kişiye özel şifreli belge açıldı.".to_string()),
+        Sifre::Parola(_) => iletiler.push(tr("Parolalı belge açıldı; kaydedince yine aynı parolayla şifrelenir.").to_string()),
+        Sifre::Kisiler(_) => iletiler.push(tr("Kişiye özel şifreli belge açıldı.").to_string()),
         Sifre::Yok => {}
     }
     if !eksik.is_empty() {
-        iletiler.push(format!("Şu alıcıların anahtarı sizde yok, kaydedince listeden çıkarlar: {}.", eksik.join(", ")));
+        iletiler.push(trf("Şu alıcıların anahtarı sizde yok, kaydedince listeden çıkarlar: {}.", &[&eksik.join(", ")]));
     }
     match &imza {
-        Some(i) if i.gecerli => iletiler.push(format!("İmza geçerli: {} ({}).", i.imzalayan.ad, i.imzalayan.parmak_izi())),
-        Some(_) => iletiler.push("Dikkat: imza geçersiz, belge imzalandıktan sonra değiştirilmiş.".to_string()),
+        Some(i) if i.gecerli => iletiler.push(trf("İmza geçerli: {} ({}).", &[&i.imzalayan.ad, &i.imzalayan.parmak_izi()])),
+        Some(_) => iletiler.push(tr("Dikkat: imza geçersiz, belge imzalandıktan sonra değiştirilmiş.").to_string()),
         None => {}
     }
     if durum(|d| d.koruma.is_some()) {
-        iletiler.push("Belge korumalı (salt okunur).".to_string());
+        iletiler.push(tr("Belge korumalı (salt okunur).").to_string());
     }
     durum(|d| d.sifre = sifre);
     hal(|h| h.imza = imza);
@@ -230,11 +232,11 @@ pub fn islem(ui: &Uygulama, ne: &str) {
             ui,
             Pencere::ParolaBelirle,
             Kurulum {
-                baslik: "Parolayla şifrele",
-                ipucu: "Belge AES-256 ile şifrelenir; Yazıt, Word ve LibreOffice bu parolayla açar. Parolayı unutursanız belge açılamaz.".into(),
-                parola1: "Parola",
-                parola2: "Parolayı yeniden yazın",
-                tamam: "Şifrele",
+                baslik: tr("Parolayla şifrele"),
+                ipucu: tr("Belge AES-256 ile şifrelenir; Yazıt, Word ve LibreOffice bu parolayla açar. Parolayı unutursanız belge açılamaz.").into(),
+                parola1: tr("Parola"),
+                parola2: tr("Parolayı yeniden yazın"),
+                tamam: tr("Şifrele"),
                 ..Default::default()
             },
         ),
@@ -243,18 +245,18 @@ pub fn islem(ui: &Uygulama, ne: &str) {
             durum(|d| d.sifre = Sifre::Yok);
             degisik_isaretle(ui);
             goster(ui);
-            bildir(ui, "Şifre kaldırıldı: kaydedince belge şifresiz yazılır.");
+            bildir(ui, tr("Şifre kaldırıldı: kaydedince belge şifresiz yazılır."));
         }
         "koru" => ac(
             ui,
             Pencere::Koru,
             Kurulum {
-                baslik: "Belgeyi koru",
-                ipucu: "Koruma Word'de de geçerlidir. Yazıt korumalı belgeyi salt okunur açar. Parola isteğe bağlıdır; verirseniz korumayı yalnız parolayı bilen kaldırır.".into(),
-                secenekler: TURLER.iter().map(|(a, _)| *a).collect(),
-                parola1: "Parola (isteğe bağlı)",
-                parola2: "Parolayı yeniden yazın",
-                tamam: "Koru",
+                baslik: tr("Belgeyi koru"),
+                ipucu: tr("Koruma Word'de de geçerlidir. Yazıt korumalı belgeyi salt okunur açar. Parola isteğe bağlıdır; verirseniz korumayı yalnız parolayı bilen kaldırır.").into(),
+                secenekler: TURLER.iter().map(|(a, _)| tr(a)).collect(),
+                parola1: tr("Parola (isteğe bağlı)"),
+                parola2: tr("Parolayı yeniden yazın"),
+                tamam: tr("Koru"),
                 ..Default::default()
             },
         ),
@@ -268,11 +270,11 @@ pub fn islem(ui: &Uygulama, ne: &str) {
             ui,
             Pencere::Kisiler,
             Kurulum {
-                baslik: "Kişiler",
-                ipucu: "Kişiye özel şifrelerken alıcı olarak seçebileceğiniz kişilerin açık anahtarları. Anahtar dosyasını (.yazit-anahtar) kişinin kendisinden alın ve parmak izini onunla karşılaştırın.".into(),
+                baslik: tr("Kişiler"),
+                ipucu: tr("Kişiye özel şifrelerken alıcı olarak seçebileceğiniz kişilerin açık anahtarları. Anahtar dosyasını (.yazit-anahtar) kişinin kendisinden alın ve parmak izini onunla karşılaştırın.").into(),
                 kisi_listesi: true,
-                tamam: "Kapat",
-                ek1: "Kişi ekle",
+                tamam: tr("Kapat"),
+                ek1: tr("Kişi ekle"),
                 ..Default::default()
             },
         )
@@ -291,23 +293,24 @@ fn eimza_ac(ui: &Uygulama) {
         ui,
         Pencere::EImza,
         Kurulum {
-            baslik: "E-imzalar",
-            ipucu: "Açılan özgün evrakın imzaları; Yazıt'ta yaptığınız değişiklikleri kapsamaz. Bilgi amaçlıdır, resmî doğrulama yerine geçmez.".into(),
+            baslik: tr("E-imzalar"),
+            ipucu: tr("Açılan özgün evrakın imzaları; Yazıt'ta yaptığınız değişiklikleri kapsamaz. Bilgi amaçlıdır, resmî doğrulama yerine geçmez.").into(),
             bilgi: eimza_bilgisi(),
-            tamam: "Kapat",
-            ek1: if denetlenir { IPTAL_DUGMESI } else { "" },
+            tamam: tr("Kapat"),
+            ek1: if denetlenir { tr(IPTAL_DUGMESI) } else { "" },
             ..Default::default()
         },
     );
 }
 
+// dil: tablo
 const IPTAL_DUGMESI: &str = "İptal durumunu denetle";
 
 /// Sertifika makamının iptal listesini indirir ve sonucu pencereye yazar.
 fn iptal_denetle(ui: &Uygulama) {
     let asil = hal(|h| h.eimza.clone());
     ui.set_kr_ek1(SharedString::new());
-    ui.set_kr_bilgi(format!("{}\n\nİptal listesi indiriliyor…", eimza_bilgisi()).into());
+    ui.set_kr_bilgi(trf("{}\n\nİptal listesi indiriliyor…", &[&eimza_bilgisi()]).into());
     let zayif = ui.as_weak();
     std::thread::spawn(move || {
         let mut yeni = asil.clone();
@@ -321,7 +324,7 @@ fn iptal_denetle(ui: &Uygulama) {
             if matches!(hal(|h| h.pencere.clone()), Some(Pencere::EImza)) {
                 ui.set_kr_bilgi(eimza_bilgisi().into());
                 if hal(|h| h.eimza.iter().any(|i| matches!(i.iptal, Iptal::Hata(_)))) {
-                    ui.set_kr_ek1("Yeniden dene".into());
+                    ui.set_kr_ek1(tr("Yeniden dene").into());
                 }
             }
         });
@@ -334,7 +337,7 @@ fn liste_indir(adres: &str) -> Result<Vec<u8>, String> {
         .tls_config(ureq::tls::TlsConfig::builder().root_certs(ureq::tls::RootCerts::PlatformVerifier).build())
         .build()
         .into();
-    let hata = |_| "iptal listesi indirilemedi, internet bağlantısını denetleyin".to_string();
+    let hata = |_| tr("iptal listesi indirilemedi, internet bağlantısını denetleyin").to_string();
     ag.get(adres).call().map_err(hata)?.into_body().into_with_config().limit(64 << 20).read_to_vec().map_err(hata)
 }
 
@@ -359,11 +362,11 @@ fn kisiye_ozel_ac(ui: &Uygulama) {
         ui,
         Pencere::KisiyeOzel,
         Kurulum {
-            baslik: "Kişiye özel şifrele",
-            ipucu: "Belgeyi yalnız seçtiğiniz kişiler Yazıt ile açabilir. Kuantum bilgisayarlara dayanıklı ML-KEM-768 (FIPS 203) ile X25519 birlikte kullanılır; belge AES-256-GCM ile şifrelenir. Word bu belgeyi açamaz.".into(),
+            baslik: tr("Kişiye özel şifrele"),
+            ipucu: tr("Belgeyi yalnız seçtiğiniz kişiler Yazıt ile açabilir. Kuantum bilgisayarlara dayanıklı ML-KEM-768 (FIPS 203) ile X25519 birlikte kullanılır; belge AES-256-GCM ile şifrelenir. Word bu belgeyi açamaz.").into(),
             kisi_listesi: true,
-            tamam: "Şifrele",
-            ek1: "Kişi ekle",
+            tamam: tr("Şifrele"),
+            ek1: tr("Kişi ekle"),
             ..Default::default()
         },
     );
@@ -377,7 +380,7 @@ fn koruma_kaldir_ac(ui: &Uygulama) {
     ac(
         ui,
         Pencere::KorumaKaldir,
-        Kurulum { baslik: "Korumayı kaldır", ipucu: "Korumayı koyan kişinin verdiği parolayı yazın.".into(), parola1: "Parola", tamam: "Kaldır", ..Default::default() },
+        Kurulum { baslik: tr("Korumayı kaldır"), ipucu: tr("Korumayı koyan kişinin verdiği parolayı yazın.").into(), parola1: tr("Parola"), tamam: tr("Kaldır"), ..Default::default() },
     );
 }
 
@@ -388,7 +391,7 @@ fn korumayi_kaldir(ui: &Uygulama) {
     });
     degisik_isaretle(ui);
     goster(ui);
-    bildir(ui, "Koruma kaldırıldı: belge düzenlenebilir.");
+    bildir(ui, tr("Koruma kaldırıldı: belge düzenlenebilir."));
 }
 
 fn imzala_degistir(ui: &Uygulama) {
@@ -396,7 +399,7 @@ fn imzala_degistir(ui: &Uygulama) {
         durum(|d| d.imzala = false);
         degisik_isaretle(ui);
         goster(ui);
-        return bildir(ui, "Kaydederken imzalanmayacak.");
+        return bildir(ui, tr("Kaydederken imzalanmayacak."));
     }
     if kuantum::kendi_anahtarim().is_none() {
         return anahtar_olustur_ac(ui, Some(Sonra::Imzala));
@@ -408,7 +411,7 @@ fn imzalamayi_ac(ui: &Uygulama) {
     durum(|d| d.imzala = true);
     degisik_isaretle(ui);
     goster(ui);
-    bildir(ui, "Kaydedince ML-DSA-65 ile imzalanacak. Word imzalı belgeyi yine açar.");
+    bildir(ui, tr("Kaydedince ML-DSA-65 ile imzalanacak. Word imzalı belgeyi yine açar."));
 }
 
 fn kullanici_adi() -> String {
@@ -429,21 +432,19 @@ fn kullanici_adi() -> String {
 fn anahtar_olustur_ac(ui: &Uygulama, sonra: Option<Sonra>) {
     hal(|h| h.sonra = sonra);
     let neden = match sonra {
-        Some(Sonra::KisiyeOzel) => "Kişiye özel şifreleme için önce kendi anahtarınız gerekir. ",
-        Some(Sonra::Imzala) => "İmzalamak için önce kendi anahtarınız gerekir. ",
+        Some(Sonra::KisiyeOzel) => tr("Kişiye özel şifreleme için önce kendi anahtarınız gerekir. "),
+        Some(Sonra::Imzala) => tr("İmzalamak için önce kendi anahtarınız gerekir. "),
         None => "",
     };
     ac(
         ui,
         Pencere::AnahtarOlustur,
         Kurulum {
-            baslik: "Anahtar oluştur",
-            ipucu: format!(
-                "{neden}Yazıt size kuantum dayanıklı bir anahtar çifti üretir (ML-KEM-768, X25519, ML-DSA-65). Gizli anahtar yalnız sizin okuyabileceğiniz bir dosyada kalır; açık anahtarı başkalarıyla paylaşırsınız."
-            ),
-            metin_etiket: "Adınız (imzada ve alıcı listelerinde görünür)",
+            baslik: tr("Anahtar oluştur"),
+            ipucu: trf("{}Yazıt size kuantum dayanıklı bir anahtar çifti üretir (ML-KEM-768, X25519, ML-DSA-65). Gizli anahtar yalnız sizin okuyabileceğiniz bir dosyada kalır; açık anahtarı başkalarıyla paylaşırsınız.", &[&neden]),
+            metin_etiket: tr("Adınız (imzada ve alıcı listelerinde görünür)"),
             metin: kullanici_adi(),
-            tamam: "Oluştur",
+            tamam: tr("Oluştur"),
             ..Default::default()
         },
     );
@@ -458,11 +459,11 @@ fn anahtarim_ac(ui: &Uygulama) {
         ui,
         Pencere::Anahtarim,
         Kurulum {
-            baslik: "Anahtarım",
-            ipucu: "Size kişiye özel belge göndermek isteyenlere açık anahtarınızı verin. Parmak izini telefonda ya da yüz yüze karşılaştırın.".into(),
+            baslik: tr("Anahtarım"),
+            ipucu: tr("Size kişiye özel belge göndermek isteyenlere açık anahtarınızı verin. Parmak izini telefonda ya da yüz yüze karşılaştırın.").into(),
             bilgi: format!("Ad: {}\nParmak izi: {}\nGizli anahtar: {}", a.ad, a.parmak_izi(), kuantum::dizin().join("anahtar").display()),
-            tamam: "Kapat",
-            ek1: "Açık anahtarı dışa aktar",
+            tamam: tr("Kapat"),
+            ek1: tr("Açık anahtarı dışa aktar"),
             ..Default::default()
         },
     );
@@ -533,7 +534,7 @@ pub fn kisi_sil(ui: &Uygulama, i: i32) {
         h.kisiler.remove(i);
     });
     kisileri_goster(ui);
-    bildir(ui, format!("{} kişilerden silindi.", k.ad));
+    bildir(ui, trf("{} kişilerden silindi.", &[&k.ad]));
 }
 
 pub fn iptal(ui: &Uygulama) {
@@ -558,7 +559,7 @@ pub fn tamam(ui: &Uygulama) {
     match p {
         Pencere::ParolaSor(yol) => {
             if p1.is_empty() {
-                return hata(ui, "Parolayı yazın.");
+                return hata(ui, tr("Parolayı yazın."));
             }
             match dosya::ac(&yol, Some(&p1)) {
                 Ok(a) => {
@@ -567,7 +568,7 @@ pub fn tamam(ui: &Uygulama) {
                 }
                 Err(dosya::AcHata::YanlisParola) => {
                     ui.set_kr_parola1(SharedString::new());
-                    hata(ui, "Parola yanlış. Büyük/küçük harfe dikkat edin.");
+                    hata(ui, tr("Parola yanlış. Büyük/küçük harfe dikkat edin."));
                 }
                 Err(e) => {
                     kapat(ui);
@@ -577,36 +578,36 @@ pub fn tamam(ui: &Uygulama) {
         }
         Pencere::ParolaBelirle => {
             if p1.is_empty() {
-                return hata(ui, "Parola boş olamaz.");
+                return hata(ui, tr("Parola boş olamaz."));
             }
             if p1 != p2 {
-                return hata(ui, "Parolalar aynı değil.");
+                return hata(ui, tr("Parolalar aynı değil."));
             }
             if p1.chars().count() < 6 {
-                return hata(ui, "Parola en az 6 karakter olmalı.");
+                return hata(ui, tr("Parola en az 6 karakter olmalı."));
             }
             kapat(ui);
             durum(|d| d.sifre = Sifre::Parola(p1));
             degisik_isaretle(ui);
             goster(ui);
-            bildir(ui, "Kaydedince belge parolayla şifrelenecek.");
+            bildir(ui, tr("Kaydedince belge parolayla şifrelenecek."));
         }
         Pencere::KisiyeOzel => {
             let alicilar: Vec<AcikAnahtar> = hal(|h| h.kisiler.iter().filter(|k| k.1).map(|k| k.0.clone()).collect());
             if alicilar.len() < 2 {
-                return hata(ui, "En az bir kişi seçin (siz her zaman alıcısınız).");
+                return hata(ui, tr("En az bir kişi seçin (siz her zaman alıcısınız)."));
             }
             kapat(ui);
             let n = alicilar.len() - 1;
             durum(|d| d.sifre = Sifre::Kisiler(alicilar));
             degisik_isaretle(ui);
             goster(ui);
-            bildir(ui, format!("Kaydedince belge size ve seçtiğiniz {n} kişiye özel şifrelenecek."));
+            bildir(ui, trf("Kaydedince belge size ve seçtiğiniz {} kişiye özel şifrelenecek.", &[&n]));
         }
         Pencere::Kisiler | Pencere::Anahtarim | Pencere::EImza => kapat(ui),
         Pencere::Koru => {
             if p1 != p2 {
-                return hata(ui, "Parolalar aynı değil.");
+                return hata(ui, tr("Parolalar aynı değil."));
             }
             let tur = TURLER[ui.get_kr_secenek().clamp(0, 2) as usize].1;
             kapat(ui);
@@ -616,13 +617,13 @@ pub fn tamam(ui: &Uygulama) {
             });
             degisik_isaretle(ui);
             goster(ui);
-            bildir(ui, "Belge korundu: artık salt okunur. Koruma Word'de de geçerlidir.");
+            bildir(ui, tr("Belge korundu: artık salt okunur. Koruma Word'de de geçerlidir."));
         }
         Pencere::KorumaKaldir => {
             let dogru = durum(|d| d.koruma.as_ref().is_none_or(|k| k.dogrula(&p1)));
             if !dogru {
                 ui.set_kr_parola1(SharedString::new());
-                return hata(ui, "Parola yanlış.");
+                return hata(ui, tr("Parola yanlış."));
             }
             kapat(ui);
             korumayi_kaldir(ui);
@@ -630,20 +631,20 @@ pub fn tamam(ui: &Uygulama) {
         Pencere::AnahtarOlustur => {
             let ad = ui.get_kr_metin().trim().to_string();
             if ad.is_empty() {
-                return hata(ui, "Adınızı yazın.");
+                return hata(ui, tr("Adınızı yazın."));
             }
             match kuantum::anahtar_olustur(&ad) {
                 Ok(k) => {
                     let sonra = hal(|h| h.sonra.take());
                     kapat(ui);
-                    bildir(ui, format!("Anahtarınız oluşturuldu. Parmak izi: {}", k.acik().parmak_izi()));
+                    bildir(ui, trf("Anahtarınız oluşturuldu. Parmak izi: {}", &[&k.acik().parmak_izi()]));
                     match sonra {
                         Some(Sonra::KisiyeOzel) => kisiye_ozel_ac(ui),
                         Some(Sonra::Imzala) => imzalamayi_ac(ui),
                         None => anahtarim_ac(ui),
                     }
                 }
-                Err(e) => hata(ui, &format!("Anahtar yazılamadı: {e}")),
+                Err(e) => hata(ui, &trf("Anahtar yazılamadı: {}", &[&e])),
             }
         }
     }
@@ -661,7 +662,7 @@ pub fn parola_sor(ui: &Uygulama, yol: PathBuf) {
         ac(
             &ui,
             Pencere::ParolaSor(yol),
-            Kurulum { baslik: "Parolalı belge", ipucu: format!("“{ad}” parolayla şifrelenmiş."), parola1: "Parola", tamam: "Aç", ..Default::default() },
+            Kurulum { baslik: tr("Parolalı belge"), ipucu: trf("“{}” parolayla şifrelenmiş.", &[&ad]), parola1: tr("Parola"), tamam: tr("Aç"), ..Default::default() },
         );
     });
 }
@@ -681,8 +682,8 @@ pub fn anahtar_ver_yola(ui: &Uygulama, yol: &Path) {
         yol.set_file_name(ad);
     }
     match std::fs::write(&yol, ben.acik().metin()) {
-        Ok(()) => bildir(ui, format!("Açık anahtarınız kaydedildi: {}", dosya::ad(&yol))),
-        Err(e) => bildir(ui, format!("Kaydedilemedi: {e}")),
+        Ok(()) => bildir(ui, trf("Açık anahtarınız kaydedildi: {}", &[&dosya::ad(&yol)])),
+        Err(e) => bildir(ui, trf("Kaydedilemedi: {}", &[&e])),
     }
 }
 
@@ -691,7 +692,7 @@ pub fn kisi_ekle_yoldan(ui: &Uygulama, yol: &Path) {
     let m = std::fs::read_to_string(yol).unwrap_or_default();
     if let (Some(b), Some(k)) = (&ben, AcikAnahtar::metinden(&m)) {
         if *b == k {
-            return bildir(ui, "Bu sizin kendi açık anahtarınız.");
+            return bildir(ui, tr("Bu sizin kendi açık anahtarınız."));
         }
     }
     match kuantum::kisi_ekle(yol) {
@@ -704,7 +705,7 @@ pub fn kisi_ekle_yoldan(ui: &Uygulama, yol: &Path) {
                 }
             });
             kisileri_goster(ui);
-            bildir(ui, format!("{} eklendi. Parmak izi: {}", k.ad, k.parmak_izi()));
+            bildir(ui, trf("{} eklendi. Parmak izi: {}", &[&k.ad, &k.parmak_izi()]));
         }
         Err(e) => bildir(ui, e),
     }

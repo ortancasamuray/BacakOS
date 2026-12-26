@@ -1,5 +1,6 @@
 //! Hesap tablosuna grafik ve resim ekleme; eklenen çizimi seçme, taşıma, silme.
 
+use bacak_sdk::dil::{tr, trf};
 use crate::sunum::model::{Grafik, GrafikTur, Nesne, Resim, Seri, Tur, GRAFIK_RENKLERI};
 use model::{Capa, Cizim, YeniCizim};
 
@@ -33,7 +34,7 @@ pub fn grafik_kur(k: &Kitap, si: usize, veri: Aralik, baslikli: bool, kategorili
         .into_iter()
         .enumerate()
         .map(|(i, c)| Seri {
-            ad: if baslikli { gorunen(Adres::yeni(veri.bas.satir, c)) } else { format!("Seri {}", i + 1) },
+            ad: if baslikli { gorunen(Adres::yeni(veri.bas.satir, c)) } else { trf("Seri {}", &[&(i + 1)]) },
             degerler: (ilk_satir..=veri.son.satir).map(|r| sayi(k, si, Adres::yeni(r, c)).unwrap_or(0.0)).collect(),
             renk: GRAFIK_RENKLERI[i % GRAFIK_RENKLERI.len()],
             tur: None,
@@ -55,10 +56,10 @@ fn veri_duzeni(h: &Hal) -> Result<(Aralik, bool, bool), &'static str> {
     let ilk_satir = veri.bas.satir + u32::from(baslikli);
     let sayili = (ilk_satir..=veri.son.satir).any(|r| (ilk_sutun..=veri.son.sutun).any(|c| sayi(k, si, Adres::yeni(r, c)).is_some()));
     if !sayili {
-        return Err("Grafik için sayı içeren bir aralık seçin.");
+        return Err(tr("Grafik için sayı içeren bir aralık seçin."));
     }
     if veri.satir_sayisi() > 2000 || veri.sutun_sayisi() > 60 {
-        return Err("Grafik en çok 2000 satır ve 60 sütundan çizilir.");
+        return Err(tr("Grafik en çok 2000 satır ve 60 sütundan çizilir."));
     }
     Ok((veri, baslikli, kategorili))
 }
@@ -108,7 +109,7 @@ pub fn resim_ekle_yoldan(ui: &Uygulama, yol: &Path) {
     let bayt = std::fs::read(yol).unwrap_or_default();
     let boyut = image::ImageReader::new(std::io::Cursor::new(&bayt)).with_guessed_format().ok().and_then(|r| r.into_dimensions().ok());
     let (Some(r), Some((w, hh))) = (Resim::yeni(bayt), boyut) else {
-        return crate::bildir(ui, "Resim açılamadı (PNG, JPEG, GIF ya da BMP olmalı).");
+        return crate::bildir(ui, tr("Resim açılamadı (PNG, JPEG, GIF ya da BMP olmalı)."));
     };
     let olcek = (480.0 / w as f32).min(360.0 / hh as f32).min(1.0);
     let (pw, ph) = ((w as f32 * olcek).max(8.0), (hh as f32 * olcek).max(8.0));

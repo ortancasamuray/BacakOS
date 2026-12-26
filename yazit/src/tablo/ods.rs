@@ -6,6 +6,7 @@
 //! dondurulmuş bölmeler ve etkin sayfa. Grafik, resim, koşullu biçim, doğrulama,
 //! pivot, mini grafik ve yazdırma ayarları ODS'ye aktarılmaz.
 
+use bacak_sdk::dil::{tr, trf};
 use std::collections::{BTreeMap, HashMap};
 use std::io::{Cursor, Read, Seek, Write};
 use std::rc::Rc;
@@ -384,7 +385,7 @@ fn zip_metni(z: &mut zip::ZipArchive<Cursor<&[u8]>>, ad: &str) -> Option<String>
 }
 
 fn ayristir(x: &str) -> Result<Document<'_>, String> {
-    Document::parse_with_options(x, roxmltree::ParsingOptions { allow_dtd: false, nodes_limit: u32::MAX, ..Default::default() }).map_err(|e| format!("XML okunamadı: {e}"))
+    Document::parse_with_options(x, roxmltree::ParsingOptions { allow_dtd: false, nodes_limit: u32::MAX, ..Default::default() }).map_err(|e| trf("XML okunamadı: {}", &[&e]))
 }
 
 /// Dondurulmuş bölme ve imleç ayarları (settings.xml).
@@ -417,9 +418,9 @@ fn ayarlar_oku(x: &str) -> Ayar {
 
 /// ODS paketini okur; (kitap, uyarılar).
 pub fn oku(bayt: &[u8]) -> Result<(Kitap, Vec<String>), String> {
-    let mut z = zip::ZipArchive::new(Cursor::new(bayt)).map_err(|e| format!("ODS paketi açılamadı: {e}"))?;
+    let mut z = zip::ZipArchive::new(Cursor::new(bayt)).map_err(|e| trf("ODS paketi açılamadı: {}", &[&e]))?;
     if zip_metni(&mut z, "META-INF/manifest.xml").is_some_and(|m| m.contains("encryption-data")) {
-        return Err("Bu ODS dosyası parolayla şifreli; parolalı ODS dosyaları henüz açılamıyor.".into());
+        return Err(tr("Bu ODS dosyası parolayla şifreli; parolalı ODS dosyaları henüz açılamıyor.").into());
     }
     let icerik = zip_metni(&mut z, "content.xml").ok_or("content.xml yok")?;
     let stiller_x = zip_metni(&mut z, "styles.xml").unwrap_or_default();
@@ -496,10 +497,10 @@ pub fn oku(bayt: &[u8]) -> Result<(Kitap, Vec<String>), String> {
         i
     };
 
-    let govde = d.root_element().children().find(|c| ad(c) == "body").and_then(|b| b.children().find(|c| ad(c) == "spreadsheet")).ok_or("Hesap tablosu gövdesi yok")?;
+    let govde = d.root_element().children().find(|c| ad(c) == "body").and_then(|b| b.children().find(|c| ad(c) == "spreadsheet")).ok_or(tr("Hesap tablosu gövdesi yok"))?;
     let mut formul_hatasi = 0;
     for t in govde.children().filter(|c| ad(c) == "table" && c.tag_name().namespace() == Some(TABLE)) {
-        let isim = oz(t, TABLE, "name").unwrap_or("Sayfa").to_string();
+        let isim = oz(t, TABLE, "name").unwrap_or(tr("Sayfa")).to_string();
         let mut s = Sayfa::yeni(isim.clone());
         if let Some(ts) = oz(t, TABLE, "style-name").and_then(|n| tablo_stilleri.get(n)) {
             if let Some(p) = ts.children().find(|c| ad(c) == "table-properties") {
@@ -687,7 +688,7 @@ pub fn oku(bayt: &[u8]) -> Result<(Kitap, Vec<String>), String> {
         kitap.sayfalar.push(s);
     }
     if kitap.sayfalar.is_empty() {
-        return Err("Dosyada sayfa yok.".into());
+        return Err(tr("Dosyada sayfa yok.").into());
     }
     if let Some(ne) = govde.children().find(|c| ad(c) == "named-expressions") {
         adlar_oku(ne, None, &mut kitap.adlar);
@@ -696,10 +697,10 @@ pub fn oku(bayt: &[u8]) -> Result<(Kitap, Vec<String>), String> {
         kitap.etkin = e;
     }
     if formul_hatasi > 0 {
-        uyarilar.push(format!("{formul_hatasi} formül çözülemedi; son hesaplanan değerleri gösteriliyor"));
+        uyarilar.push(trf("{} formül çözülemedi; son hesaplanan değerleri gösteriliyor", &[&formul_hatasi]));
     }
     if govde.descendants().any(|n| matches!(ad(&n), "frame" | "custom-shape")) {
-        uyarilar.push("grafik ve resimler gösterilmiyor".into());
+        uyarilar.push(tr("grafik ve resimler gösterilmiyor").into());
     }
     kitap.yeniden_hesapla();
     Ok((kitap, uyarilar))
@@ -1069,26 +1070,26 @@ pub fn yaz<W: Write + Seek>(k: &Kitap, w: W) -> Result<Vec<&'static str>, String
             kayip_ekle("grafikler");
         }
         if s.cizimler.iter().any(|c| c.nesneler.iter().any(|n| !matches!(n.tur, crate::sunum::model::Tur::Grafik(_)))) {
-            kayip_ekle("resim ve şekiller");
+            kayip_ekle(tr("resim ve şekiller"));
         }
         if !s.kosullu.is_empty() {
-            kayip_ekle("koşullu biçim");
+            kayip_ekle(tr("koşullu biçim"));
         }
         if !s.dogrulama.is_empty() {
-            kayip_ekle("veri doğrulama");
+            kayip_ekle(tr("veri doğrulama"));
         }
         if !s.pivotlar.is_empty() {
-            kayip_ekle("pivot tablolar (değerleri kalır)");
+            kayip_ekle(tr("pivot tablolar (değerleri kalır)"));
         }
         if !s.mini.is_empty() {
-            kayip_ekle("mini grafikler");
+            kayip_ekle(tr("mini grafikler"));
         }
         if s.suzgec.is_some() {
-            kayip_ekle("süzgeç");
+            kayip_ekle(tr("süzgeç"));
         }
     }
     if k.stiller.iter().any(|s| s.ozel_dolgu.is_some()) {
-        kayip_ekle("desen/degrade dolgular (düz renge çevrildi)");
+        kayip_ekle(tr("desen/degrade dolgular (düz renge çevrildi)"));
     }
 
     // Kullanılan biçimler → ce{i}, sayı stilleri → N{i}.

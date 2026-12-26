@@ -13,6 +13,7 @@ mod istem;
 pub mod saglayici;
 mod ses;
 
+use bacak_sdk::dil::{tr, trf};
 use std::cell::RefCell;
 use std::collections::HashMap;
 use std::rc::Rc;
@@ -27,6 +28,7 @@ use crate::{Uygulama, Yazit, Zeka, ZkMesaj, ZkSesModeli};
 use istem::MetinIsi;
 use saglayici::{Ayar, Istek, Tur};
 
+// dil: tablo
 const DILLER: [&str; 6] = ["İngilizce", "Almanca", "Fransızca", "Arapça", "Rusça", "Türkçe"];
 const SLAYT_SAYILARI: [usize; 4] = [5, 8, 10, 12];
 /// Yapay zekânın kurduğu sunuların teması (Deniz).
@@ -46,13 +48,13 @@ enum Hedef {
 impl Hedef {
     fn eylemler(&self) -> Vec<&'static str> {
         match self {
-            Hedef::Metin { tum: true, .. } => vec!["İmlece ekle", "Kopyala"],
-            Hedef::Metin { is: MetinIsi::Ozetle, .. } => vec!["Altına ekle", "Değiştir", "Kopyala"],
-            Hedef::Metin { .. } => vec!["Değiştir", "Altına ekle", "Kopyala"],
-            Hedef::Devam => vec!["İmlece ekle", "Kopyala"],
-            Hedef::Formul => vec!["Hücreye koy", "Kopyala"],
-            Hedef::Sunu => vec!["Sunuyu oluştur"],
-            Hedef::Not => vec!["Notlara yaz", "Kopyala"],
+            Hedef::Metin { tum: true, .. } => vec![tr("İmlece ekle"), tr("Kopyala")],
+            Hedef::Metin { is: MetinIsi::Ozetle, .. } => vec![tr("Altına ekle"), tr("Değiştir"), tr("Kopyala")],
+            Hedef::Metin { .. } => vec![tr("Değiştir"), tr("Altına ekle"), tr("Kopyala")],
+            Hedef::Devam => vec![tr("İmlece ekle"), tr("Kopyala")],
+            Hedef::Formul => vec![tr("Hücreye koy"), tr("Kopyala")],
+            Hedef::Sunu => vec![tr("Sunuyu oluştur")],
+            Hedef::Not => vec![tr("Notlara yaz"), tr("Kopyala")],
         }
     }
 }
@@ -192,7 +194,7 @@ pub fn kur(ui: &Uygulama) {
     bagla!(on_ses_indir, |ui, k: i32| ses_indir(&ui, k as usize));
     bagla!(on_ses_sil, |ui, k: i32| {
         if let Err(e) = dikte::sil(k as usize) {
-            ayar_durumu(&ui, &format!("Silinemedi: {e}"), true);
+            ayar_durumu(&ui, &trf("Silinemedi: {}", &[&e]), true);
         }
         ses_modellerini_goster(&ui);
     });
@@ -218,25 +220,25 @@ fn islem(ui: &Uygulama, k: &str) {
         "resmi" => metin_isi(ui, MetinIsi::Resmi, false),
         "cevir" => {
             let Some((a, b, metin, tum)) = kaynak(ui, false) else { return };
-            giris_ac(ui, Giris::Cevir { a, b, metin, tum }, "Çevir", "Hangi dile çevrilsin?", false, "", &DILLER, "Çevir");
+            giris_ac(ui, Giris::Cevir { a, b, metin, tum }, tr("Çevir"), tr("Hangi dile çevrilsin?"), false, "", &DILLER, tr("Çevir"));
         }
         "istek" => {
             let Some((a, b, metin, tum)) = kaynak(ui, true) else { return };
             giris_ac(
                 ui,
                 Giris::Istek { a, b, metin, tum },
-                "İstek yaz",
-                if tum { "Seçim yok: istek bütün belgeye uygulanır. Ne yapılsın?" } else { "Seçili metne ne yapılsın? Ör. “maddeler hâlinde yaz”, “5 soru çıkar”, “şiir gibi yaz”." },
+                tr("İstek yaz"),
+                if tum { tr("Seçim yok: istek bütün belgeye uygulanır. Ne yapılsın?") } else { tr("Seçili metne ne yapılsın? Ör. “maddeler hâlinde yaz”, “5 soru çıkar”, “şiir gibi yaz”.") },
                 true,
                 "",
                 &[],
-                "Gönder",
+                tr("Gönder"),
             );
         }
         "devam" => {
             let once = crate::yazim::zeka_imlecten_once(6000);
             if once.trim().is_empty() {
-                crate::bildir(ui, "İmleçten önce metin yok: önce birkaç cümle yazın.");
+                crate::bildir(ui, tr("İmleçten önce metin yok: önce birkaç cümle yazın."));
                 return;
             }
             calistir(ui, Hedef::Devam, istem::metin_istegi(&MetinIsi::Devam, &once));
@@ -244,21 +246,21 @@ fn islem(ui: &Uygulama, k: &str) {
         "sunu-belgeden" => {
             let m = crate::belge_duz_metni();
             if m.trim().is_empty() {
-                crate::bildir(ui, "Belge boş.");
+                crate::bildir(ui, tr("Belge boş."));
                 return;
             }
             let kaynak = istem::kisalt(&m, 14_000);
-            giris_ac(ui, Giris::Sunu { kaynak: Some(kaynak) }, "Belgeden sunu", "Belgenin içeriğinden yeni bir sunu hazırlanır ve yeni sekmede açılır. Kaç slayt olsun?", false, "Slayt sayısı", &["5", "8", "10", "12"], "Hazırla");
+            giris_ac(ui, Giris::Sunu { kaynak: Some(kaynak) }, tr("Belgeden sunu"), tr("Belgenin içeriğinden yeni bir sunu hazırlanır ve yeni sekmede açılır. Kaç slayt olsun?"), false, tr("Slayt sayısı"), &["5", "8", "10", "12"], tr("Hazırla"));
         }
-        "sunu" => giris_ac(ui, Giris::Sunu { kaynak: None }, "Konudan sunu", "Konuyu ve sınıfı yazın. Ör. “6. sınıf: Hücre ve bölünmeler”.", true, "Slayt sayısı", &["5", "8", "10", "12"], "Hazırla"),
+        "sunu" => giris_ac(ui, Giris::Sunu { kaynak: None }, tr("Konudan sunu"), tr("Konuyu ve sınıfı yazın. Ör. “6. sınıf: Hücre ve bölünmeler”."), true, tr("Slayt sayısı"), &["5", "8", "10", "12"], tr("Hazırla")),
         "formul" => {
             let hucre = crate::tablo::zeka_etkin_hucre();
-            giris_ac(ui, Giris::Formul, &format!("Formül yaz ({hucre})"), "Ne hesaplansın? Ör. “B, C ve D sütunlarının ortalaması”, “ortalama 50 ve üstüyse Geçti, değilse Kaldı yaz”.", true, "", &[], "Yaz");
+            giris_ac(ui, Giris::Formul, &trf("Formül yaz ({})", &[&hucre]), tr("Ne hesaplansın? Ör. “B, C ve D sütunlarının ortalaması”, “ortalama 50 ve üstüyse Geçti, değilse Kaldı yaz”."), true, "", &[], tr("Yaz"));
         }
         "not" => {
             let (_, metin) = crate::sunum::zeka_etkin_slayt();
             if metin.trim().is_empty() {
-                crate::bildir(ui, "Bu slaytta yazı yok.");
+                crate::bildir(ui, tr("Bu slaytta yazı yok."));
                 return;
             }
             calistir(ui, Hedef::Not, istem::not_istegi(&metin));
@@ -282,7 +284,7 @@ fn kaynak(ui: &Uygulama, belge_bossa: bool) -> Option<(Konum, Konum, String, boo
     match crate::yazim::zeka_kaynak(belge_bossa) {
         Some((a, b, m)) => Some((a, b, istem::kisalt(&m, 14_000), !secim_var && belge_bossa)),
         None => {
-            crate::bildir(ui, "Önce metni seçin ya da imleci bir paragrafa koyun.");
+            crate::bildir(ui, tr("Önce metni seçin ya da imleci bir paragrafa koyun."));
             None
         }
     }
@@ -303,8 +305,8 @@ fn giris_ac(ui: &Uygulama, g: Giris, baslik: &str, ipucu: &str, metinli: bool, s
     a.set_giris_metinli(metinli);
     a.set_giris_metin("".into());
     a.set_giris_secenek_etiket(secenek_etiket.into());
-    a.set_giris_secenekler(ModelRc::new(VecModel::from(secenekler.iter().map(|s| SharedString::from(*s)).collect::<Vec<_>>())));
-    a.set_giris_secenek(if secenekler.len() == 4 && secenek_etiket == "Slayt sayısı" { 1 } else { 0 });
+    a.set_giris_secenekler(ModelRc::new(VecModel::from(secenekler.iter().map(|s| SharedString::from(tr(s))).collect::<Vec<_>>())));
+    a.set_giris_secenek(if secenekler.len() == 4 && secenek_etiket == tr("Slayt sayısı") { 1 } else { 0 });
     a.set_giris_dugme(dugme.into());
     a.set_giris_acik(true);
 }
@@ -316,7 +318,7 @@ fn giris_tamam(ui: &Uygulama) {
     z(ui).set_giris_acik(false);
     match g {
         Giris::Cevir { a, b, metin: kaynak, tum } => {
-            let is = MetinIsi::Cevir(DILLER.get(secenek).copied().unwrap_or("İngilizce").into());
+            let is = MetinIsi::Cevir(DILLER.get(secenek).copied().unwrap_or(tr("İngilizce")).into());
             let istek = istem::metin_istegi(&is, &kaynak);
             calistir(ui, Hedef::Metin { is, a, b, tum }, istek);
         }
@@ -357,13 +359,9 @@ fn onayla_ve(ui: &Uygulama, devam: Box<dyn FnOnce(&Uygulama)>) {
     }
     hal(|h| h.bekleyen = Some(devam));
     z(ui).set_onay_metin(
-        format!(
-            "Seçtiğiniz içerik {} sağlayıcısına ({}) gönderilecek ve okul ağının dışına çıkacak. \
+        trf("Seçtiğiniz içerik {} sağlayıcısına ({}) gönderilecek ve okul ağının dışına çıkacak. \
              Öğrencilere ait kişisel verileri (ad, not, T.C. kimlik numarası…) göndermeyin (KVKK). \
-             Yerel çalışmak için Ayarlar'dan Ollama ya da Okul sunucusu seçebilirsiniz. Bu soru bu sağlayıcı için bir kez sorulur.",
-            ayar.tur.ad(),
-            ayar.adres
-        )
+             Yerel çalışmak için Ayarlar'dan Ollama ya da Okul sunucusu seçebilirsiniz. Bu soru bu sağlayıcı için bir kez sorulur.", &[&ayar.tur.ad(), &ayar.adres])
         .into(),
     );
     z(ui).set_onay_acik(true);
@@ -382,17 +380,17 @@ fn onay(ui: &Uygulama, evet: bool) {
 fn baslik(h: &Hedef) -> String {
     match h {
         Hedef::Metin { is, .. } => is.baslik(),
-        Hedef::Devam => "Devamı".into(),
-        Hedef::Formul => format!("Formül ({})", crate::tablo::zeka_etkin_hucre()),
-        Hedef::Sunu => "Sunu taslağı".into(),
-        Hedef::Not => "Konuşmacı notu".into(),
+        Hedef::Devam => tr("Devamı").into(),
+        Hedef::Formul => trf("Formül ({})", &[&crate::tablo::zeka_etkin_hucre()]),
+        Hedef::Sunu => tr("Sunu taslağı").into(),
+        Hedef::Not => tr("Konuşmacı notu").into(),
     }
 }
 
 /// İsteği sonuç penceresinde çalıştırır.
 fn calistir(ui: &Uygulama, hedef: Hedef, istek: Istek) {
     if hal(|h| h.calisiyor) {
-        crate::bildir(ui, "Önceki istek sürüyor.");
+        crate::bildir(ui, tr("Önceki istek sürüyor."));
         return;
     }
     onayla_ve(
@@ -401,7 +399,7 @@ fn calistir(ui: &Uygulama, hedef: Hedef, istek: Istek) {
             let a = z(ui);
             a.set_sonuc_baslik(baslik(&hedef).into());
             a.set_sonuc_metin("".into());
-            a.set_sonuc_bilgi(if matches!(hedef, Hedef::Sunu) { "Slaytlar hazırlanıyor…".into() } else { "".into() });
+            a.set_sonuc_bilgi(if matches!(hedef, Hedef::Sunu) { tr("Slaytlar hazırlanıyor…").into() } else { "".into() });
             a.set_sonuc_hata(false);
             a.set_sonuc_calisiyor(true);
             a.set_sonuc_eylemler(ModelRc::default());
@@ -431,7 +429,7 @@ fn calistir(ui: &Uygulama, hedef: Hedef, istek: Istek) {
                             return;
                         }
                         if sunu {
-                            z(&ui).set_sonuc_bilgi(format!("Slaytlar hazırlanıyor… ({} slayt)", istem::akistaki_slayt(&m)).into());
+                            z(&ui).set_sonuc_bilgi(trf("Slaytlar hazırlanıyor… ({} slayt)", &[&istem::akistaki_slayt(&m)]).into());
                         } else {
                             z(&ui).set_sonuc_metin(m.into());
                         }
@@ -461,7 +459,7 @@ fn bitti(ui: &Uygulama, kimlik: u64, sonuc: Result<String, String>) {
         a.set_sonuc_metin(m.into());
     };
     let yanit = match sonuc {
-        Ok(m) if m.trim().is_empty() => return hata("Yanıt boş geldi; yeniden deneyin.".into()),
+        Ok(m) if m.trim().is_empty() => return hata(tr("Yanıt boş geldi; yeniden deneyin.").into()),
         Ok(m) => m,
         Err(e) => return hata(e),
     };
@@ -471,11 +469,11 @@ fn bitti(ui: &Uygulama, kimlik: u64, sonuc: Result<String, String>) {
             Some((f, aciklama)) => match crate::tablo::zeka_formul_dene(&f) {
                 Ok(f) => {
                     a.set_sonuc_metin(if aciklama.is_empty() { f.into() } else { format!("{f}\n\n{aciklama}").into() });
-                    a.set_sonuc_bilgi(format!("Formül {} hücresine konur; ilk satırı değiştirebilirsiniz.", crate::tablo::zeka_etkin_hucre()).into());
+                    a.set_sonuc_bilgi(trf("Formül {} hücresine konur; ilk satırı değiştirebilirsiniz.", &[&crate::tablo::zeka_etkin_hucre()]).into());
                 }
-                Err(e) => return hata(format!("{e}\n\nYanıt:\n{yanit}")),
+                Err(e) => return hata(trf("{}\n\nYanıt:\n{}", &[&e, &yanit])),
             },
-            None => return hata(format!("Yanıtta formül bulunamadı.\n\nYanıt:\n{yanit}")),
+            None => return hata(trf("Yanıtta formül bulunamadı.\n\nYanıt:\n{}", &[&yanit])),
         },
         Hedef::Sunu => match istem::sunu_ayikla(&yanit) {
             Ok(t) => {
@@ -487,14 +485,14 @@ fn bitti(ui: &Uygulama, kimlik: u64, sonuc: Result<String, String>) {
                     }
                 }
                 a.set_sonuc_metin(ozet.trim_end().into());
-                a.set_sonuc_bilgi(format!("{} slayt (başlık slaytıyla). “Sunuyu oluştur” yeni sekmede açar; konuşmacı notları da yazılır.", t.slaytlar.len() + 1).into());
+                a.set_sonuc_bilgi(trf("{} slayt (başlık slaytıyla). “Sunuyu oluştur” yeni sekmede açar; konuşmacı notları da yazılır.", &[&(t.slaytlar.len() + 1)]).into());
                 hal(|h| h.taslak = Some(t));
             }
             Err(e) => return hata(e),
         },
         _ => {
             a.set_sonuc_metin(yanit.into());
-            a.set_sonuc_bilgi("Metni pencerede düzeltebilirsiniz; eylem düzeltilmiş hâli kullanır.".into());
+            a.set_sonuc_bilgi(tr("Metni pencerede düzeltebilirsiniz; eylem düzeltilmiş hâli kullanır.").into());
         }
     }
     a.set_sonuc_eylemler(eylemler(hedef.eylemler()));
@@ -514,16 +512,16 @@ fn sonuc_eylem(ui: &Uygulama, k: i32) {
     let Some(hedef) = hal(|h| h.son.as_ref().map(|(hd, _)| hd.clone())) else { return };
     let Some(eylem) = hedef.eylemler().get(k as usize).copied() else { return };
     let metin = z(ui).get_sonuc_metin().to_string();
-    if eylem == "Kopyala" {
+    if eylem == tr("Kopyala") {
         ui.invoke_panoya(metin.as_str().into());
-        crate::bildir(ui, "Panoya kopyalandı.");
+        crate::bildir(ui, tr("Panoya kopyalandı."));
         return;
     }
     z(ui).set_sonuc_acik(false);
     match (&hedef, eylem) {
-        (Hedef::Metin { a, b, .. }, "Değiştir") => crate::yazim::zeka_degistir(ui, *a, *b, &metin),
-        (Hedef::Metin { b, .. }, "Altına ekle") => crate::yazim::zeka_alta_ekle(ui, *b, &metin),
-        (_, "İmlece ekle") => crate::yazim::zeka_imlece_yaz(ui, metin.trim()),
+        (Hedef::Metin { a, b, .. }, e) if e == tr("Değiştir") => crate::yazim::zeka_degistir(ui, *a, *b, &metin),
+        (Hedef::Metin { b, .. }, e) if e == tr("Altına ekle") => crate::yazim::zeka_alta_ekle(ui, *b, &metin),
+        (_, e) if e == tr("İmlece ekle") => crate::yazim::zeka_imlece_yaz(ui, metin.trim()),
         (Hedef::Formul, _) => {
             let f = metin.lines().next().unwrap_or("").trim().to_string();
             crate::tablo::zeka_hucreye_koy(ui, &f);
@@ -543,17 +541,17 @@ fn sonuc_eylem(ui: &Uygulama, k: i32) {
 
 fn sor_konusu(ui: &Uygulama) -> String {
     match bolum(ui) {
-        1 => format!("Açık tablo: {}", crate::tablo::dosya_adi()),
-        2 => format!("Açık sunu: {}", crate::sunum::dosya_adi()),
-        _ => format!("Açık belge: {}", ui.get_dosya_adi()),
+        1 => trf("Açık tablo: {}", &[&crate::tablo::dosya_adi()]),
+        2 => trf("Açık sunu: {}", &[&crate::sunum::dosya_adi()]),
+        _ => trf("Açık belge: {}", &[&ui.get_dosya_adi()]),
     }
 }
 
 fn baglam(ui: &Uygulama) -> (String, &'static str) {
     match bolum(ui) {
-        1 => (crate::tablo::zeka_baglam(120, 26), "hesap tablosu"),
+        1 => (crate::tablo::zeka_baglam(120, 26), tr("hesap tablosu")),
         2 => (istem::kisalt(&crate::sunum::zeka_baglam(), 14_000), "sunu"),
-        _ => (istem::kisalt(&crate::belge_duz_metni(), 14_000), "metin belgesi"),
+        _ => (istem::kisalt(&crate::belge_duz_metni(), 14_000), tr("metin belgesi")),
     }
 }
 
@@ -639,7 +637,7 @@ fn sor_ekle(ui: &Uygulama, i: i32) {
             crate::yazim::zeka_alta_ekle(ui, k, &m);
         }
     }
-    crate::bildir(ui, "Belgeye eklendi.");
+    crate::bildir(ui, tr("Belgeye eklendi."));
 }
 
 // ------------------------------------------------------------------ dikte
@@ -654,13 +652,13 @@ fn dikte_degistir(ui: &Uygulama) {
 
 fn dikte_baslat(ui: &Uygulama) {
     if !dikte::islemci_uygun() {
-        crate::bildir(ui, "Bu bilgisayarın işlemcisi konuşmayı yazıya çevirmeyi desteklemiyor (AVX2 gerekli).");
+        crate::bildir(ui, tr("Bu bilgisayarın işlemcisi konuşmayı yazıya çevirmeyi desteklemiyor (AVX2 gerekli)."));
         return;
     }
     let model = ses_modeli();
     if !dikte::var_mi(model) {
         ayar_ac(ui);
-        ayar_durumu(ui, "Dikte için önce aşağıdan bir ses modeli indirin (bir kez; sonra internetsiz çalışır).", true);
+        ayar_durumu(ui, tr("Dikte için önce aşağıdan bir ses modeli indirin (bir kez; sonra internetsiz çalışır)."), true);
         return;
     }
     let kayit = match ses::Kayit::baslat() {
@@ -679,7 +677,7 @@ fn dikte_baslat(ui: &Uygulama) {
     };
     DIKTE_IPTAL.store(false, Ordering::Relaxed);
     z(ui).set_dikte_durum(1);
-    z(ui).set_dikte_bilgi("Dinliyorum… konuşun".into());
+    z(ui).set_dikte_bilgi(tr("Dinliyorum… konuşun").into());
     let zayif = ui.as_weak();
     hal(|h| {
         h.kayit = Some(kayit);
@@ -691,7 +689,7 @@ fn dikte_baslat(ui: &Uygulama) {
             let Some((seviye, sure, bitmeli)) = bilgi else { return };
             z(&ui).set_dikte_seviye(seviye.sqrt().min(1.0));
             let sn = sure as u32;
-            z(&ui).set_dikte_bilgi(format!("Dinliyorum… {}:{:02}", sn / 60, sn % 60).into());
+            z(&ui).set_dikte_bilgi(trf("Dinliyorum… {}:{}", &[&(sn / 60), &(format!("{:02}", sn % 60))]).into());
             if bitmeli {
                 dikte_bitir(&ui);
             }
@@ -710,12 +708,12 @@ fn dikte_bitir(ui: &Uygulama) {
     let kirpik = ses::sessizligi_kirp(&ornekler).to_vec();
     if kirpik.len() < ses::ORNEK_HIZI / 2 {
         z(ui).set_dikte_durum(0);
-        crate::bildir(ui, "Ses duyulmadı. Mikrofon açık mı? Ses düzeyini Kontrol Merkezi'nden denetleyin.");
+        crate::bildir(ui, tr("Ses duyulmadı. Mikrofon açık mı? Ses düzeyini Kontrol Merkezi'nden denetleyin."));
         return;
     }
     z(ui).set_dikte_durum(2);
     z(ui).set_dikte_seviye(0.0);
-    z(ui).set_dikte_bilgi("Yazıya çevriliyor…".into());
+    z(ui).set_dikte_bilgi(tr("Yazıya çevriliyor…").into());
     let model = ses_modeli();
     let zayif = ui.as_weak();
     std::thread::spawn(move || {
@@ -723,7 +721,7 @@ fn dikte_bitir(ui: &Uygulama) {
         let ilerleme = Box::new(move |p: i32| {
             let _ = z2.upgrade_in_event_loop(move |ui| {
                 if z(&ui).get_dikte_durum() == 2 {
-                    z(&ui).set_dikte_bilgi(format!("Yazıya çevriliyor… %{p}").into());
+                    z(&ui).set_dikte_bilgi(trf("Yazıya çevriliyor… %{}", &[&p]).into());
                 }
             });
         });
@@ -736,7 +734,7 @@ fn dikte_bitti(ui: &Uygulama, sonuc: Result<String, String>) {
     z(ui).set_dikte_durum(0);
     let metin = match sonuc {
         Ok(m) if m.is_empty() => {
-            crate::bildir(ui, "Konuşma anlaşılamadı; yeniden deneyin.");
+            crate::bildir(ui, tr("Konuşma anlaşılamadı; yeniden deneyin."));
             return;
         }
         Ok(m) => m,
@@ -780,8 +778,8 @@ fn ses_modellerini_goster(ui: &Uygulama) {
         .iter()
         .enumerate()
         .map(|(i, m)| ZkSesModeli {
-            ad: m.ad.into(),
-            aciklama: m.aciklama.into(),
+            ad: tr(m.ad).into(),
+            aciklama: tr(m.aciklama).into(),
             boyut: format!("{} MB", m.boyut / 1_000_000).into(),
             var: dikte::var_mi(i),
         })
@@ -848,7 +846,7 @@ fn modelleri_getir(ui: &Uygulama) {
             match sonuc {
                 Ok(v) if v.is_empty() => ayar_durumu(
                     &ui,
-                    if a.tur == Tur::Ollama { "Ollama'da model yok. Terminalde: ollama pull qwen3:8b" } else { "Sağlayıcı model listesi vermedi; adı elle yazın." },
+                    if a.tur == Tur::Ollama { tr("Ollama'da model yok. Terminalde: ollama pull qwen3:8b") } else { tr("Sağlayıcı model listesi vermedi; adı elle yazın.") },
                     true,
                 ),
                 Ok(v) => {
@@ -856,7 +854,7 @@ fn modelleri_getir(ui: &Uygulama) {
                         let tercih = v.iter().find(|m| m.to_lowercase().contains("qwen")).or_else(|| v.first()).cloned().unwrap_or_default();
                         z(&ui).set_ayar_model(tercih.into());
                     }
-                    ayar_durumu(&ui, &format!("{} model bulundu; birine dokunun.", v.len()), false);
+                    ayar_durumu(&ui, &trf("{} model bulundu; birine dokunun.", &[&v.len()]), false);
                     z(&ui).set_ayar_modeller(ModelRc::new(VecModel::from(v.into_iter().map(SharedString::from).collect::<Vec<_>>())));
                 }
                 Err(e) => ayar_durumu(&ui, &e, true),
@@ -877,7 +875,7 @@ fn baglanti_dene(ui: &Uygulama) {
         let _ = zayif.upgrade_in_event_loop(move |ui| {
             z(&ui).set_ayar_calisiyor(false);
             match sonuc {
-                Ok(m) => ayar_durumu(&ui, &format!("Bağlantı tamam ({sure:.1} sn): “{}”", m.chars().take(40).collect::<String>()), false),
+                Ok(m) => ayar_durumu(&ui, &trf("Bağlantı tamam ({} sn): “{}”", &[&format!("{:.1}", sure), &m.chars().take(40).collect::<String>()]), false),
                 Err(e) => ayar_durumu(&ui, &e, true),
             }
         });
@@ -887,23 +885,23 @@ fn baglanti_dene(ui: &Uygulama) {
 fn ayar_kaydet(ui: &Uygulama) {
     let a = alanlardan(ui);
     if a.adres.is_empty() {
-        ayar_durumu(ui, "Adres boş olamaz.", true);
+        ayar_durumu(ui, tr("Adres boş olamaz."), true);
         return;
     }
     // Yerel OpenAI uyumlu sunucular (LM Studio…) anahtarsız çalışır.
     if a.tur.anahtar_gerekli() && a.bulut_mu() && a.anahtar.is_empty() {
-        ayar_durumu(ui, "Bu sağlayıcı için API anahtarı gerekli.", true);
+        ayar_durumu(ui, tr("Bu sağlayıcı için API anahtarı gerekli."), true);
         return;
     }
     if let Err(e) = a.kaydet() {
-        ayar_durumu(ui, &format!("Kaydedilemedi: {e}"), true);
+        ayar_durumu(ui, &trf("Kaydedilemedi: {}", &[&e]), true);
         return;
     }
     let _ = crate::ayarlar::yaz("yz-ses-modeli", &z(ui).get_ses_model().to_string());
     hal(|h| h.ayar = a);
     saglayiciyi_goster(ui);
     z(ui).set_ayar_acik(false);
-    crate::bildir(ui, "Yapay zekâ ayarları kaydedildi.");
+    crate::bildir(ui, tr("Yapay zekâ ayarları kaydedildi."));
 }
 
 fn ses_indir(ui: &Uygulama, k: usize) {
@@ -916,7 +914,7 @@ fn ses_indir(ui: &Uygulama, k: usize) {
     });
     z(ui).set_ses_indirilen(k as i32);
     z(ui).set_ses_ilerleme(0.0);
-    ayar_durumu(ui, &format!("{} ses modeli indiriliyor…", dikte::MODELLER[k].ad), false);
+    ayar_durumu(ui, &trf("{} ses modeli indiriliyor…", &[&dikte::MODELLER[k].ad]), false);
     let zayif = ui.as_weak();
     std::thread::spawn(move || {
         let mut son = Instant::now();
@@ -933,7 +931,7 @@ fn ses_indir(ui: &Uygulama, k: usize) {
                 Ok(()) => {
                     z(&ui).set_ses_model(k as i32);
                     let _ = crate::ayarlar::yaz("yz-ses-modeli", &k.to_string());
-                    ayar_durumu(&ui, "Ses modeli indirildi: Dikte hazır.", false);
+                    ayar_durumu(&ui, tr("Ses modeli indirildi: Dikte hazır."), false);
                 }
                 Err(e) => ayar_durumu(&ui, &e, true),
             }

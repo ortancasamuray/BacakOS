@@ -1,6 +1,7 @@
 //! Tasarım sekmesi: kenar boşlukları, yönlendirme, kâğıt boyutu, satır
 //! numaraları, filigran ve sayfa rengi (Euro-Office'teki Tasarım sekmesi).
 
+use bacak_sdk::dil::tr;
 use crate::belge::{Filigran, Paragraf, Sayfa, Stil, Sutun, BOYUTLAR, FILIGRANLAR, KENARLAR, TWIP};
 use crate::{degisik_yap, durum, yeniden_diz, Uygulama};
 use slint::Model;
@@ -64,7 +65,7 @@ pub fn goster(ui: &Uygulama) {
         }
         None => ui.set_filigran("".into()),
     }
-    ui.set_filigran_sira(filigran.as_ref().and_then(|f| FILIGRANLAR.iter().position(|x| *x == f.metin)).map_or(-1, |i| i as i32));
+    ui.set_filigran_sira(filigran.as_ref().and_then(|f| FILIGRANLAR.iter().position(|x| *x == f.metin || tr(x) == f.metin)).map_or(-1, |i| i as i32));
 
     let yeni = (px(s.sol), s.metin_eni());
     let eski = ALAN.with(|a| a.replace(yeni));
@@ -105,7 +106,7 @@ pub fn uygula(ui: &Uygulama, tur: &str, deger: i32) {
             "renk" => s.renk = SAYFA_RENKLERI.get(deger as usize).copied(),
             "filigran" => {
                 let capraz = d.ust.filigran.as_ref().is_none_or(|f| f.capraz);
-                d.ust.filigran = FILIGRANLAR.get(deger as usize).map(|m| Filigran { metin: m.to_string(), capraz });
+                d.ust.filigran = FILIGRANLAR.get(deger as usize).map(|m| Filigran { metin: tr(m).to_string(), capraz });
             }
             "filigran-yon" => {
                 if let Some(f) = d.ust.filigran.as_mut() {

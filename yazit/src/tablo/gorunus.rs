@@ -5,7 +5,9 @@ use chrono::{Datelike, Duration, NaiveDate, Timelike};
 
 use super::model::{buyuk, Deger, Icerik};
 
+// dil: tablo
 pub const AYLAR: [&str; 12] = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
+// dil: tablo
 pub const GUNLER: [&str; 7] = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"];
 
 /// Tanınan girdilere verilen biçimler.

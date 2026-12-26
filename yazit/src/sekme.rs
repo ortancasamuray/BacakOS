@@ -4,6 +4,7 @@
 //! Hesap Tablosu: `tablo::Hal`); öbür sekmeler saklanmış kayıt tutar. Sekme
 //! değişince etkin belge saklanır, seçilenin kaydı canlı duruma geri konur.
 
+use bacak_sdk::dil::tr;
 use std::cell::{Cell, RefCell};
 use std::path::{Path, PathBuf};
 use std::rc::Rc;
@@ -92,7 +93,7 @@ pub fn bos_mu() -> bool {
 
 fn canli_ad(tur: Tur) -> String {
     match tur {
-        Tur::Metin => durum(|d| d.yol.as_deref().map_or_else(|| "Adsız belge".to_string(), dosya::ad)),
+        Tur::Metin => durum(|d| d.yol.as_deref().map_or_else(|| tr("Adsız belge").to_string(), dosya::ad)),
         Tur::Tablo => tablo::dosya_adi(),
         Tur::Sunum => sunum::dosya_adi(),
     }
@@ -169,7 +170,7 @@ fn metin_geri_yukle(ui: &Uygulama, k: MetinKayit) {
     crate::bul::yenile(ui);
     crate::kaynakca::guncelle(ui);
     crate::gorunum::basliklari_guncelle(ui);
-    ui.set_dosya_adi(k.yol.as_deref().map_or_else(|| "Adsız belge".to_string(), dosya::ad).into());
+    ui.set_dosya_adi(k.yol.as_deref().map_or_else(|| tr("Adsız belge").to_string(), dosya::ad).into());
     ui.set_degisik(k.degisik);
     crate::sayaci_guncelle(ui);
     crate::koruma::imza_koy(ui, k.imza);
@@ -216,7 +217,7 @@ pub fn goster(ui: &Uygulama) {
                 .map(|(i, s)| {
                     let (ad, degisik) = match &s.kayit {
                         _ if i == e => (canli_ad(s.tur), canli_degisik(s.tur)),
-                        Some(Kayit::Metin(k)) => (k.yol.as_deref().map_or_else(|| "Adsız belge".to_string(), dosya::ad), k.degisik),
+                        Some(Kayit::Metin(k)) => (k.yol.as_deref().map_or_else(|| tr("Adsız belge").to_string(), dosya::ad), k.degisik),
                         Some(Kayit::Tablo(k)) => (k.ad(), k.degisik()),
                         Some(Kayit::Sunum(k)) => (k.ad(), k.degisik()),
                         None => (String::new(), false),

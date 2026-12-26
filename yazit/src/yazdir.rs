@@ -6,6 +6,7 @@
 //! zaman açık renklidir (koyu belge yalnız ekrandadır), sayfa rengi basılmaz
 //! (Word'ün varsayılanı gibi).
 
+use bacak_sdk::dil::{tr, trf};
 use std::cell::{Cell, RefCell};
 use std::io::Write as _;
 use std::path::{Path, PathBuf};
@@ -338,7 +339,7 @@ fn resim_isi(p: &Paragraf, ic_x: f32, ic_en: f32, y: f32, isler: &mut Isler) -> 
             isler.push((y, Box::new(move |t| t.yapistir((w, h, &rgba), (x * S).round() as i32, (y * S).round() as i32, 0, h, 255))));
         }
         Err(_) => {
-            let d = duzen::duz_diz(&yazi("Resim gösterilemiyor", 12.0, SOLUK, Hiza::Orta), Some(en), S);
+            let d = duzen::duz_diz(&yazi(tr("Resim gösterilemiyor"), 12.0, SOLUK, Hiza::Orta), Some(en), S);
             let yy = y + (boy - d.boy) / 2.0;
             isler.push((yy, Box::new(move |t| t.dizim(&d, x * S, yy * S, 255))));
         }
@@ -488,7 +489,7 @@ fn notlar_blok(notlar: &[(String, String, bool)], o: &Olcu) -> Blok {
     let mut y = cizgi_y + 1.0 + 2.0;
     for (no, metin, son) in notlar {
         let n = duzen::duz_diz(&yazi(no, 11.0, VURGU, Hiza::Sol), Some(22.0), S);
-        let m = duzen::duz_diz(&yazi(&format!("{}{metin}", if *son { "Son not: " } else { "" }), 13.0, 0x374151, Hiza::Sol), Some((o.alan - 28.0).max(40.0)), S);
+        let m = duzen::duz_diz(&yazi(&format!("{}{metin}", if *son { tr("Son not: ") } else { "" }), 13.0, 0x374151, Hiza::Sol), Some((o.alan - 28.0).max(40.0)), S);
         let ny = y + 3.0;
         let boy = (m.boy + 6.0).max(30.0);
         isler.push((ny, Box::new(move |t| t.dizim(&n, sol * S, ny * S, 255))));
@@ -715,7 +716,7 @@ pub(crate) fn pdf(sayfalar: &[&HazirSayfa], pt: (f32, f32), px: (u32, u32), basl
     nesne(&mut v, 1, b"<< /Type /Catalog /Pages 2 0 R >>");
     let cocuklar: Vec<String> = (0..sayfalar.len()).map(|k| format!("{} 0 R", 4 + 3 * k)).collect();
     nesne(&mut v, 2, format!("<< /Type /Pages /Kids [{}] /Count {} >>", cocuklar.join(" "), sayfalar.len()).as_bytes());
-    nesne(&mut v, 3, format!("<< /Title {} /Producer {} >>", pdf_metni(baslik), pdf_metni("Yazıt")).as_bytes());
+    nesne(&mut v, 3, format!("<< /Title {} /Producer {} >>", pdf_metni(baslik), pdf_metni(tr("Yazıt"))).as_bytes());
     for (k, s) in sayfalar.iter().enumerate() {
         let (no, icerik, resim) = (4 + 3 * k, 5 + 3 * k, 6 + 3 * k);
         nesne(
@@ -760,11 +761,11 @@ fn aralik_coz(metin: &str, toplam: usize) -> Result<Vec<usize>, String> {
         };
         match (a, b) {
             (Some(a), Some(b)) if a <= b => v.extend(a - 1..b),
-            _ => return Err(format!("“{parca}” geçerli bir sayfa aralığı değil (belge {toplam} sayfa).")),
+            _ => return Err(trf("“{}” geçerli bir sayfa aralığı değil (belge {} sayfa).", &[&parca, &toplam])),
         }
     }
     if v.is_empty() {
-        return Err("Yazdırılacak sayfaları yazın, örneğin 1-3, 5.".into());
+        return Err(tr("Yazdırılacak sayfaları yazın, örneğin 1-3, 5.").into());
     }
     v.sort_unstable();
     v.dedup();
@@ -776,7 +777,7 @@ fn aralik_coz(metin: &str, toplam: usize) -> Result<Vec<usize>, String> {
 /// (yazıcılar, varsayılan); CUPS istemcisi yoksa hata.
 fn yazicilar() -> Result<(Vec<String>, Option<String>), String> {
     let calistir = |arg: &str| Command::new("lpstat").arg(arg).env("LC_ALL", "C").output();
-    let e = calistir("-e").map_err(|_| "Yazdırma sistemi (CUPS) kurulu değil.".to_string())?;
+    let e = calistir("-e").map_err(|_| tr("Yazdırma sistemi (CUPS) kurulu değil.").to_string())?;
     let liste: Vec<String> = String::from_utf8_lossy(&e.stdout).lines().map(|s| s.trim().to_string()).filter(|s| !s.is_empty()).collect();
     let varsayilan = calistir("-d")
         .ok()
@@ -798,7 +799,7 @@ thread_local! {
 }
 
 fn baslik() -> String {
-    durum(|d| d.yol.as_deref().map(crate::dosya::ad)).unwrap_or_else(|| "Adsız belge".into())
+    durum(|d| d.yol.as_deref().map(crate::dosya::ad)).unwrap_or_else(|| tr("Adsız belge").into())
 }
 
 fn onizleme_goster(ui: &Uygulama, sira: i32) {
@@ -837,7 +838,7 @@ pub(crate) fn ac_ile(ui: &Uygulama, baslik: String, uret: impl FnOnce(&Uygulama)
     ui.set_yz_sayfa(0);
     ui.set_yz_toplam(0);
     ui.set_yz_yazicilar(ModelRc::new(VecModel::from(Vec::<SharedString>::new())));
-    ui.set_yz_durum("Yazıcılar aranıyor…".into());
+    ui.set_yz_durum(tr("Yazıcılar aranıyor…").into());
     ui.set_yz_acik(true);
     HAL.with(|h| *h.borrow_mut() = None);
     YAZICILAR.with(|y| y.borrow_mut().clear());
@@ -848,9 +849,9 @@ pub(crate) fn ac_ile(ui: &Uygulama, baslik: String, uret: impl FnOnce(&Uygulama)
         let sonuc = yazicilar();
         let _ = zayif.upgrade_in_event_loop(move |ui| {
             let (liste, varsayilan, durum) = match sonuc {
-                Ok((l, _)) if l.is_empty() => (l, None, "Yazıcı bulunamadı. Yazıcı ayarlarından ekleyebilir ya da PDF olarak kaydedebilirsiniz.".to_string()),
+                Ok((l, _)) if l.is_empty() => (l, None, tr("Yazıcı bulunamadı. Yazıcı ayarlarından ekleyebilir ya da PDF olarak kaydedebilirsiniz.").to_string()),
                 Ok((l, v)) => (l, v, String::new()),
-                Err(e) => (Vec::new(), None, format!("{e} PDF olarak kaydedebilirsiniz.")),
+                Err(e) => (Vec::new(), None, trf("{} PDF olarak kaydedebilirsiniz.", &[&e])),
             };
             let secili = varsayilan.and_then(|v| liste.iter().position(|a| *a == v)).unwrap_or(0);
             ui.set_yz_yazici(secili as i32);
@@ -872,7 +873,7 @@ pub(crate) fn ac_ile(ui: &Uygulama, baslik: String, uret: impl FnOnce(&Uygulama)
         let (sayfalar, pt, px) = uret(&ui);
         if sayfalar.is_empty() {
             ui.set_yz_acik(false);
-            return bildir(&ui, "Yazdırılacak bir şey yok.");
+            return bildir(&ui, tr("Yazdırılacak bir şey yok."));
         }
         let toplam = sayfalar.len();
         let yazicilar = YAZICILAR.with(|y| y.borrow().clone());
@@ -892,7 +893,7 @@ thread_local! {
 fn secilen_pdf(ui: &Uygulama) -> Result<Vec<u8>, String> {
     HAL.with(|h| {
         let h = h.borrow();
-        let h = h.as_ref().ok_or("Sayfalar henüz hazır değil.")?;
+        let h = h.as_ref().ok_or(tr("Sayfalar henüz hazır değil."))?;
         let siralar = if ui.get_yz_tumu() { (0..h.sayfalar.len()).collect() } else { aralik_coz(&ui.get_yz_aralik(), h.sayfalar.len())? };
         let secilen: Vec<&HazirSayfa> = siralar.iter().filter_map(|i| h.sayfalar.get(*i)).collect();
         Ok(pdf(&secilen, h.pt, h.px, &h.baslik))
@@ -910,11 +911,11 @@ fn gonder(ui: &Uygulama) {
         (h.and_then(|h| h.yazicilar.get(ui.get_yz_yazici().max(0) as usize).cloned()), h.map(|h| h.baslik.clone()).unwrap_or_default())
     });
     let Some(yazici) = yazici else {
-        return ui.set_yz_hata("Yazıcı seçilmedi.".into());
+        return ui.set_yz_hata(tr("Yazıcı seçilmedi.").into());
     };
     let dosya = std::env::temp_dir().join(format!("yazit-yazdir-{}.pdf", std::process::id()));
     if let Err(e) = std::fs::write(&dosya, &veri) {
-        return ui.set_yz_hata(format!("Geçici dosya yazılamadı: {e}").into());
+        return ui.set_yz_hata(trf("Geçici dosya yazılamadı: {}", &[&e]).into());
     }
     let mut komut = Command::new("lp");
     komut.env("LC_ALL", "C").arg("-d").arg(&yazici).arg("-n").arg(ui.get_yz_kopya().clamp(1, 99).to_string()).arg("-t").arg(&baslik);
@@ -926,15 +927,15 @@ fn gonder(ui: &Uygulama) {
     }
     komut.arg(&dosya);
     kapat(ui);
-    bildir(ui, format!("{} yazıcısına gönderiliyor…", yazici.replace('_', " ")));
+    bildir(ui, trf("{} yazıcısına gönderiliyor…", &[&(yazici.replace('_', " "))]));
     let zayif = ui.as_weak();
     std::thread::spawn(move || {
         let sonuc = komut.output();
         let _ = std::fs::remove_file(&dosya);
         let ileti = match sonuc {
-            Ok(o) if o.status.success() => format!("Yazıcıya gönderildi: {}", yazici.replace('_', " ")),
-            Ok(o) => format!("Yazdırılamadı: {}", String::from_utf8_lossy(&o.stderr).trim()),
-            Err(e) => format!("Yazdırılamadı (lp çalışmadı): {e}"),
+            Ok(o) if o.status.success() => trf("Yazıcıya gönderildi: {}", &[&(yazici.replace('_', " "))]),
+            Ok(o) => trf("Yazdırılamadı: {}", &[&String::from_utf8_lossy(&o.stderr).trim()]),
+            Err(e) => trf("Yazdırılamadı (lp çalışmadı): {}", &[&e]),
         };
         let _ = zayif.upgrade_in_event_loop(move |ui| bildir(&ui, ileti));
     });
@@ -947,8 +948,8 @@ pub fn pdf_yola(ui: &Uygulama, yol: &Path) {
         yol.set_extension("pdf");
     }
     match secilen_pdf(ui).and_then(|v| std::fs::write(&yol, v).map_err(|e| e.to_string())) {
-        Ok(()) => bildir(ui, format!("PDF kaydedildi: {}", crate::dosya::ad(&yol))),
-        Err(e) => bildir(ui, format!("PDF kaydedilemedi: {e}")),
+        Ok(()) => bildir(ui, trf("PDF kaydedildi: {}", &[&crate::dosya::ad(&yol)])),
+        Err(e) => bildir(ui, trf("PDF kaydedilemedi: {}", &[&e])),
     }
 }
 
@@ -976,7 +977,7 @@ fn yazici_ayarlari(ui: &Uygulama) {
             return;
         }
     }
-    bildir(ui, "Yazıcı ayarları açılamadı.");
+    bildir(ui, tr("Yazıcı ayarları açılamadı."));
 }
 
 pub fn islem(ui: &Uygulama, ne: &str) {

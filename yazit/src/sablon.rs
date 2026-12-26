@@ -1,6 +1,7 @@
 //! Şablonlar: yerleşik okul belgeleri ve kullanıcının Şablonlar klasöründeki
 //! .dotx/.docx/.ott/.odt dosyaları. Şablondan açılan belge adsızdır.
 
+use bacak_sdk::dil::tr;
 use std::path::{Path, PathBuf};
 
 use slint::{ModelRc, SharedString, VecModel};
@@ -9,6 +10,7 @@ use crate::belge::{Aralik, Belge, Hiza, Kenarlik, Liste, Paragraf, Stil};
 use crate::{bildir, Uygulama};
 
 /// Yerleşik şablonların adı ve açıklaması.
+// dil: tablo
 pub const YERLESIK: [(&str, &str); 6] = [
     ("Dilekçe", "Müdürlüğe dilekçe"),
     ("Resmî yazı", "Sayı, konu, dağıtım"),
@@ -45,11 +47,11 @@ pub fn kullanici_sablonlari() -> Vec<PathBuf> {
 
 /// Başlangıç ekranındaki liste: yerleşikler, sonra kullanıcınınkiler.
 pub fn listele(ui: &Uygulama) {
-    let mut adlar: Vec<SharedString> = YERLESIK.iter().map(|(a, _)| SharedString::from(*a)).collect();
-    let mut aciklamalar: Vec<SharedString> = YERLESIK.iter().map(|(_, a)| SharedString::from(*a)).collect();
+    let mut adlar: Vec<SharedString> = YERLESIK.iter().map(|(a, _)| SharedString::from(tr(a))).collect();
+    let mut aciklamalar: Vec<SharedString> = YERLESIK.iter().map(|(_, a)| SharedString::from(tr(a))).collect();
     for p in kullanici_sablonlari() {
         adlar.push(p.file_stem().map(|s| s.to_string_lossy().into_owned()).unwrap_or_default().into());
-        aciklamalar.push("Şablonlarım".into());
+        aciklamalar.push(tr("Şablonlarım").into());
     }
     ui.set_sablon_adlari(ModelRc::new(VecModel::from(adlar)));
     ui.set_sablon_aciklamalari(ModelRc::new(VecModel::from(aciklamalar)));
@@ -72,7 +74,7 @@ pub fn ac(ui: &Uygulama, n: i32) {
 
 /// "Şablon olarak kaydet": Şablonlar klasöründe .dotx önerilir.
 pub fn kaydet_oner() -> (PathBuf, String) {
-    let ad = crate::durum(|d| d.yol.as_deref().and_then(Path::file_stem).map(|s| s.to_string_lossy().into_owned())).unwrap_or_else(|| "Şablonum".into());
+    let ad = crate::durum(|d| d.yol.as_deref().and_then(Path::file_stem).map(|s| s.to_string_lossy().into_owned())).unwrap_or_else(|| tr("Şablonum").into());
     let k = klasor();
     let _ = std::fs::create_dir_all(&k);
     (k.join(format!("{ad}.dotx")), format!("{ad}.dotx"))

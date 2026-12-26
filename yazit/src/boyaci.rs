@@ -1,6 +1,7 @@
 //! Biçim boyacısı: imleçteki karakter (ve paragraf) biçimi alınır, sonra
 //! seçilen metne uygulanır. Bir kez uygulanınca kapanır.
 
+use bacak_sdk::dil::tr;
 use std::cell::RefCell;
 
 use crate::belge::{self, Aralik, Bicim, Hiza, Kenarlik, Liste, Stil};
@@ -35,7 +36,7 @@ pub fn al(ui: &Uygulama) {
     let (a, _) = yazim::sirala(i, c);
     let Some((_, p)) = satir(a.p as i32) else { return };
     if !p.duz_mu() {
-        return bildir(ui, "Biçim yalnız düzenlenebilir metinden alınır.");
+        return bildir(ui, tr("Biçim yalnız düzenlenebilir metinden alınır."));
     }
     // Seçimin başındaki harf; seçimsizse imleçten önceki.
     let b = if i != c { a.b } else { a.b.saturating_sub(1) };
@@ -47,7 +48,7 @@ pub fn al(ui: &Uygulama) {
     bicim.kopru = None;
     bicim.alan = None;
     ayarla(ui, Some(Alinan { bicim, stil: p.stil, hiza: p.hiza, aralik: p.aralik, kenarlik: p.kenarlik, liste: p.liste }));
-    bildir(ui, "Biçim alındı: uygulanacak metni seçin (Esc vazgeçer).");
+    bildir(ui, tr("Biçim alındı: uygulanacak metni seçin (Esc vazgeçer)."));
 }
 
 pub fn vazgec(ui: &Uygulama) -> bool {

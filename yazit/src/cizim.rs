@@ -6,6 +6,7 @@
 //! (`wps:wsp` + `a:custGeom`, metnin önünde, sarmasız) yazılır; Yazıt kendi
 //! yazdığı izi `descr` işaretinden tanıyıp yeniden düzenlenebilir okur.
 
+use bacak_sdk::dil::tr;
 use roxmltree::Node;
 
 /// EMU / piksel (96 dpi, yakınlık 1).
@@ -425,7 +426,7 @@ fn bitir(ui: &Uygulama) {
         Some((i, d.yerler[i].0))
     });
     let Some((i, sy)) = yer else {
-        crate::bildir(ui, "Çizim için düzenlenebilir bir paragraf yok.");
+        crate::bildir(ui, tr("Çizim için düzenlenebilir bir paragraf yok."));
         yenile_iste();
         return;
     };
@@ -452,7 +453,7 @@ fn temizle(ui: &Uygulama) {
         yenile_iste();
         degisik_yap(ui, true);
     } else {
-        crate::bildir(ui, "Belgede çizim yok.");
+        crate::bildir(ui, tr("Belgede çizim yok."));
     }
 }
 

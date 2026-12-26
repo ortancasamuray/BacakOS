@@ -2,6 +2,7 @@
 //! düzey değiştirme. Numaralar Word'deki gibi grup (w:numId) ve düzey başına
 //! sayılır; araya liste dışı paragraf girmesi sayacı sıfırlamaz.
 
+use bacak_sdk::dil::tr;
 use std::collections::HashMap;
 
 use slint::Model;
@@ -270,7 +271,7 @@ pub fn komut(ui: &Uygulama, k: &str) {
         "madde" => sema_uygula(ui, 0),
         "artir" => {
             if !duzey_degistir(ui, true) {
-                crate::bildir(ui, "Düzey yalnız liste paragrafında değişir.");
+                crate::bildir(ui, tr("Düzey yalnız liste paragrafında değişir."));
             }
         }
         "azalt" => {

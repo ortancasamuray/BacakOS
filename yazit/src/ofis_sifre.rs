@@ -5,6 +5,7 @@
 //! - Belgeyi koru (`w:documentProtection`): Word'ün parola karması (eski
 //!   16 bitlik anahtar → onaltılık metin → SHA-512, 100 000 tur).
 
+use bacak_sdk::dil::{tr, trf};
 use std::io::{Cursor, Read, Write};
 
 use aes::cipher::{BlockCipherDecrypt, BlockCipherEncrypt, KeyInit};
@@ -34,9 +35,9 @@ pub enum Hata {
 impl std::fmt::Display for Hata {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
-            Hata::YanlisParola => write!(f, "parola yanlış"),
-            Hata::Bozuk(e) => write!(f, "şifreli dosya bozuk ({e})"),
-            Hata::Desteklenmiyor(e) => write!(f, "bu şifreleme desteklenmiyor ({e})"),
+            Hata::YanlisParola => f.write_str(tr("parola yanlış")),
+            Hata::Bozuk(e) => f.write_str(&trf("şifreli dosya bozuk ({})", &[&e])),
+            Hata::Desteklenmiyor(e) => f.write_str(&trf("bu şifreleme desteklenmiyor ({})", &[&e])),
         }
     }
 }
@@ -251,7 +252,7 @@ fn ole_yaz(bilgi: &[u8], paket: &[u8]) -> Vec<u8> {
 // ---------------------------------------------------------------- şifre çözme
 
 fn ozellik<'a>(d: &'a roxmltree::Node, ad: &str) -> Result<&'a str, Hata> {
-    d.attribute(ad).ok_or_else(|| bozuk(format!("{ad} yok")))
+    d.attribute(ad).ok_or_else(|| bozuk(trf("{} yok", &[&ad])))
 }
 
 fn b64(d: &roxmltree::Node, ad: &str) -> Result<Vec<u8>, Hata> {
@@ -262,13 +263,13 @@ pub fn coz(dosya: &[u8], parola: &str) -> Result<Vec<u8>, Hata> {
     let mut c = cfb::CompoundFile::open(Cursor::new(dosya)).map_err(bozuk)?;
     let oku = |c: &mut cfb::CompoundFile<Cursor<&[u8]>>, ad: &str| -> Result<Vec<u8>, Hata> {
         let mut v = Vec::new();
-        c.open_stream(ad).map_err(|_| Hata::Desteklenmiyor(format!("{ad} akışı yok")))?.read_to_end(&mut v).map_err(bozuk)?;
+        c.open_stream(ad).map_err(|_| Hata::Desteklenmiyor(trf("{} akışı yok", &[&ad])))?.read_to_end(&mut v).map_err(bozuk)?;
         Ok(v)
     };
     let bilgi = oku(&mut c, "/EncryptionInfo")?;
     let paket = oku(&mut c, "/EncryptedPackage")?;
     if bilgi.len() < 8 || bilgi[0..4] != [4, 0, 4, 0] {
-        return Err(Hata::Desteklenmiyor("yalnız Agile (Office 2010 ve sonrası) şifreleme açılır".into()));
+        return Err(Hata::Desteklenmiyor(tr("yalnız Agile (Office 2010 ve sonrası) şifreleme açılır").into()));
     }
     let xml = std::str::from_utf8(&bilgi[8..]).map_err(bozuk)?;
     let doc = roxmltree::Document::parse(xml).map_err(bozuk)?;
@@ -277,7 +278,7 @@ pub fn coz(dosya: &[u8], parola: &str) -> Result<Vec<u8>, Hata> {
     let anahtar = doc
         .descendants()
         .find(|n| n.has_tag_name("encryptedKey") && n.tag_name().namespace() == Some("http://schemas.microsoft.com/office/2006/keyEncryptor/password"))
-        .ok_or_else(|| Hata::Desteklenmiyor("parolasız (sertifikalı) şifreleme".into()))?;
+        .ok_or_else(|| Hata::Desteklenmiyor(tr("parolasız (sertifikalı) şifreleme").into()))?;
     for d in [&veri, &anahtar] {
         let alg = (ozellik(d, "cipherAlgorithm")?, ozellik(d, "hashAlgorithm")?, ozellik(d, "keyBits")?);
         if alg.0 != "AES" || alg.1 != "SHA512" || alg.2 != "256" {
@@ -286,12 +287,12 @@ pub fn coz(dosya: &[u8], parola: &str) -> Result<Vec<u8>, Hata> {
     }
     let tur: u32 = ozellik(&anahtar, "spinCount")?.parse().map_err(bozuk)?;
     if tur > 10_000_000 {
-        return Err(bozuk("tur sayısı çok büyük"));
+        return Err(bozuk(tr("tur sayısı çok büyük")));
     }
     let parola_tuzu = b64(&anahtar, "saltValue")?;
     let veri_tuzu = b64(&veri, "saltValue")?;
     if parola_tuzu.len() < 16 || veri_tuzu.len() < 16 {
-        return Err(bozuk("tuz kısa"));
+        return Err(bozuk(tr("tuz kısa")));
     }
     let h = parola_karmasi(parola, &parola_tuzu, tur);
     let blok = |ad: &str, bk: &[u8]| -> Result<Vec<u8>, Hata> {
@@ -322,16 +323,16 @@ pub fn coz(dosya: &[u8], parola: &str) -> Result<Vec<u8>, Hata> {
         cbc_coz(gizli, &iv(&veri_tuzu, &BK_BUTUNLUK_DEGER), &mut hd);
         let mut m = <Hmac<Sha512>>::new_from_slice(&hk[..64.min(hk.len())]).map_err(bozuk)?;
         m.update(&paket);
-        m.verify_slice(&hd[..64]).map_err(|_| bozuk("bütünlük denetimi tutmadı"))?;
+        m.verify_slice(&hd[..64]).map_err(|_| bozuk(tr("bütünlük denetimi tutmadı")))?;
     }
 
     if paket.len() < 8 {
-        return Err(bozuk("paket kısa"));
+        return Err(bozuk(tr("paket kısa")));
     }
     let uzunluk = u64::from_le_bytes(paket[..8].try_into().expect("8")) as usize;
     let govde = &paket[8..];
     if uzunluk > govde.len() {
-        return Err(bozuk("paket uzunluğu"));
+        return Err(bozuk(tr("paket uzunluğu")));
     }
     let mut cikti = Vec::with_capacity(govde.len());
     for (i, parca) in govde.chunks(BOLUM).enumerate() {

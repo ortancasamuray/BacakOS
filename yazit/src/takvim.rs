@@ -4,6 +4,7 @@
 //! Hesap Tablosu'nda yılı değişince kendini yenileyen sayfa da kurulur
 //! (bkz. `tablo/takvim.rs`).
 
+use bacak_sdk::dil::{tr, trf};
 use std::cell::Cell;
 
 use chrono::{Datelike, Duration, NaiveDate};
@@ -16,6 +17,7 @@ use crate::{Takvim, TkGun, Uygulama, Yazit};
 
 const ILK_YIL: i32 = 1;
 const SON_YIL: i32 = 9999;
+// dil: tablo
 const KISA_GUNLER: [&str; 7] = ["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"];
 /// Hafta sonu sütunlarının zemini.
 const HAFTA_SONU: u32 = 0xFDECEC;
@@ -51,16 +53,16 @@ pub fn haftalar(bas: NaiveDate) -> Vec<[u32; 7]> {
 }
 
 fn baslik(bas: NaiveDate) -> String {
-    format!("{} {}", AYLAR[bas.month0() as usize], bas.year())
+    format!("{} {}", tr(AYLAR[bas.month0() as usize]), bas.year())
 }
 
 fn gun_adi(t: NaiveDate) -> &'static str {
-    GUNLER[t.weekday().num_days_from_monday() as usize]
+    tr(GUNLER[t.weekday().num_days_from_monday() as usize])
 }
 
 /// 0 "23.12.2026", 1 "23 Aralık 2026", 2 gün adıyla.
 fn tarih_yaz(t: NaiveDate, bicim: i32) -> String {
-    let uzun = format!("{} {} {}", t.day(), AYLAR[t.month0() as usize], t.year());
+    let uzun = format!("{} {} {}", t.day(), tr(AYLAR[t.month0() as usize]), t.year());
     match bicim {
         0 => format!("{:02}.{:02}.{:04}", t.day(), t.month(), t.year()),
         1 => uzun,
@@ -71,11 +73,11 @@ fn tarih_yaz(t: NaiveDate, bicim: i32) -> String {
 /// Seçili günün bugüne uzaklığı.
 fn uzaklik(t: NaiveDate, bugun: NaiveDate) -> String {
     match (t - bugun).num_days() {
-        0 => "Bugün".into(),
-        1 => "Yarın".into(),
-        -1 => "Dün".into(),
-        n if n > 0 => format!("{n} gün sonra"),
-        n => format!("{} gün önce", -n),
+        0 => tr("Bugün").into(),
+        1 => tr("Yarın").into(),
+        -1 => tr("Dün").into(),
+        n if n > 0 => trf("{} gün sonra", &[&n]),
+        n => trf("{} gün önce", &[&-n]),
     }
 }
 
@@ -151,7 +153,7 @@ fn yila_git(ui: &Uygulama, metin: &str) {
             goster(ui);
             ui.global::<Takvim>().set_yil("".into());
         }
-        _ => crate::bildir(ui, format!("Yıl {ILK_YIL} ile {SON_YIL} arasında olmalı.")),
+        _ => crate::bildir(ui, trf("Yıl {} ile {} arasında olmalı.", &[&ILK_YIL, &SON_YIL])),
     }
 }
 
@@ -175,7 +177,7 @@ fn ay_tablosu(bas: NaiveDate, genis: bool, en: u32) -> cizelge::Tablo {
     b.dolgu = Some(cizelge::BASLIK_ZEMINI);
     for (g, ad) in KISA_GUNLER.iter().enumerate() {
         let h = &mut t.satirlar[1].hucreler[g];
-        h.paragraflar = vec![orta(ad, true)];
+        h.paragraflar = vec![orta(tr(ad), true)];
         h.dolgu = Some(if g >= 5 { HAFTA_SONU } else { 0xF3F5F9 });
     }
     for (r, gunler) in hafta.iter().enumerate() {
@@ -198,7 +200,7 @@ fn ay_tablosu(bas: NaiveDate, genis: bool, en: u32) -> cizelge::Tablo {
 fn ay_ekle(ui: &Uygulama) {
     let (bas, _) = HAL.get();
     if ui.global::<Yazit>().get_bolum() == 2 {
-        let mut satirlar = vec![KISA_GUNLER.map(String::from)];
+        let mut satirlar = vec![KISA_GUNLER.map(|g| tr(g).to_string())];
         satirlar.extend(haftalar(bas).iter().map(|h| h.map(|n| if n == 0 { String::new() } else { n.to_string() })));
         crate::sunum::takvim_ekle(ui, &baslik(bas), &satirlar);
     } else {

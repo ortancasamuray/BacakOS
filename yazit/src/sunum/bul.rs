@@ -1,6 +1,7 @@
 //! Sunumda bul/değiştir: slayt nesnelerinin, tablo hücrelerinin ve konuşmacı
 //! notlarının yazılarında arar; eşleşmeye gidince nesne seçilir.
 
+use bacak_sdk::dil::{tr, trf};
 use std::cell::RefCell;
 use std::ops::Range;
 
@@ -150,10 +151,10 @@ fn durum_yaz(ui: &Uygulama) {
     let metin = if a.get_sb_aranan().is_empty() {
         String::new()
     } else if n == 0 {
-        "Bulunamadı".into()
+        tr("Bulunamadı").into()
     } else {
         let yer = match k {
-            Some(Konum { yer: Yer::Notlar, slayt, .. }) => format!(" · {}. slayt notları", slayt + 1),
+            Some(Konum { yer: Yer::Notlar, slayt, .. }) => trf(" · {}. slayt notları", &[&(slayt + 1)]),
             Some(Konum { slayt, .. }) => format!(" · {}. slayt", slayt + 1),
             None => String::new(),
         };
@@ -282,7 +283,7 @@ pub fn tumunu(ui: &Uygulama) {
         hepsini_yenile(ui);
         notlari_goster(ui);
     }
-    g(ui).set_sb_durum(if n == 0 { "Bulunamadı".into() } else { format!("{n} yer değiştirildi").into() });
+    g(ui).set_sb_durum(if n == 0 { tr("Bulunamadı").into() } else { trf("{} yer değiştirildi", &[&n]).into() });
 }
 
 #[cfg(test)]

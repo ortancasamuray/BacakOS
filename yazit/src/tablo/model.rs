@@ -4,6 +4,7 @@
 //! başvurular hedef hücrenin mutlak konumunu tutar; `$` yalnız kopyalarken
 //! ve doldururken kaymayı belirler.
 
+use bacak_sdk::dil::tr;
 use std::cell::RefCell;
 use std::collections::{BTreeMap, HashMap};
 use std::rc::Rc;
@@ -652,11 +653,11 @@ impl Toplama {
 
     pub fn ad(self) -> &'static str {
         match self {
-            Toplama::Toplam => "Toplam",
+            Toplama::Toplam => tr("Toplam"),
             Toplama::Say => "Say",
             Toplama::Ortalama => "Ortalama",
-            Toplama::EnBuyuk => "En büyük",
-            Toplama::EnKucuk => "En küçük",
+            Toplama::EnBuyuk => tr("En büyük"),
+            Toplama::EnKucuk => tr("En küçük"),
         }
     }
 

@@ -2,6 +2,7 @@
 //! cetvel, durum çubuğu, şeridi sabitleme. Seçimler ayarlara yazılır.
 //! Yakınlaştırma ve sığdırma Slint tarafındadır.
 
+use bacak_sdk::dil::{tr, trf};
 use std::cell::Cell;
 
 use slint::{ComponentHandle, Model, ModelRc, VecModel};
@@ -56,7 +57,7 @@ pub fn kur(ui: &Uygulama) {
 
 fn kaydet(ui: &Uygulama, anahtar: &str, deger: &str) {
     if let Err(e) = ayarlar::yaz(anahtar, deger) {
-        bildir(ui, format!("Ayar kaydedilemedi: {e}"));
+        bildir(ui, trf("Ayar kaydedilemedi: {}", &[&e]));
     }
 }
 
@@ -89,7 +90,7 @@ pub fn islem(ui: &Uygulama, ne: &str) {
             ui.set_serit_gecici(!acik);
             bayrak_kaydet(ui, "serit-sabit", acik);
             if !acik {
-                bildir(ui, "Şerit artık sekmeye dokununca açılır, bir komuttan sonra kapanır.");
+                bildir(ui, tr("Şerit artık sekmeye dokununca açılır, bir komuttan sonra kapanır."));
             }
         }
         "koyu-belge" => {

@@ -1,5 +1,6 @@
 //! Otomatik süzgeç (XLSX `autoFilter`) ve satır/sütun gizleme.
 
+use bacak_sdk::dil::{tr, trf};
 use std::collections::BTreeMap;
 
 use super::*;
@@ -7,6 +8,7 @@ use crate::{HtSecenek, HtSuzDugme};
 use model::Suzgec;
 
 /// Boş hücreler süzgeç listesinde böyle görünür (değeri boş metindir).
+// dil: tablo
 pub const BOS: &str = "(Boşlar)";
 
 /// Açık süzgeç penceresi: sütun ve (değer, seçili) listesi.
@@ -91,10 +93,10 @@ pub fn ac_kapat(ui: &Uygulama) {
         let sec = h.secim();
         let alan = if sec.tek_mi() { gecerli_bolge(h) } else { sec };
         if alan.tek_mi() && !dolu(h.sayfa(), alan.bas) {
-            return Some("Süzmek için veri içeren bir hücre seçin.");
+            return Some(tr("Süzmek için veri içeren bir hücre seçin."));
         }
         if alan.sutun_sayisi() > 1000 {
-            return Some("Süzgeç en çok 1000 sütunluk alana konabilir.");
+            return Some(tr("Süzgeç en çok 1000 sütunluk alana konabilir."));
         }
         h.geri_kaydet();
         h.sayfa_mut().suzgec = Some(Suzgec { alan, ..Default::default() });
@@ -145,7 +147,7 @@ fn pencereyi_goster(ui: &Uygulama) {
     let tumu = ogeler.iter().all(|(_, s)| *s);
     t(ui).set_suzgec_tumu(tumu);
     t(ui).set_suzgec_ogeler(model(
-        ogeler.into_iter().map(|(m, secili)| HtSecenek { metin: if m.is_empty() { BOS.into() } else { m.into() }, secili }).collect(),
+        ogeler.into_iter().map(|(m, secili)| HtSecenek { metin: if m.is_empty() { tr(BOS).into() } else { m.into() }, secili }).collect(),
     ));
 }
 
@@ -171,7 +173,7 @@ pub fn pencere_ac(ui: &Uygulama, sutun: u32) {
         let izin = f.sutunlar.get(&ofset);
         let ogeler: Vec<(String, bool)> = v.into_iter().map(|(m, _)| { let s = izin.is_none_or(|i| i.contains(&m)); (m, s) }).collect();
         let baslik = gorunen(&h.kitap, si, Adres::yeni(f.alan.bas.satir, sutun));
-        (if baslik.is_empty() { format!("{} sütunu", sutun_adi(sutun)) } else { baslik }, ogeler)
+        (if baslik.is_empty() { trf("{} sütunu", &[&sutun_adi(sutun)]) } else { baslik }, ogeler)
     });
     t(ui).set_suzgec_baslik(baslik.into());
     PENCERE.set(Some((sutun, ogeler)));
@@ -264,9 +266,9 @@ pub fn gizle(ui: &Uygulama, satir: bool, goster: bool) {
         match (gizliler.is_empty(), hepsi) {
             (true, _) => {
                 h.geri.pop();
-                Some(if satir { "Gizli satır yok." } else { "Gizli sütun yok." })
+                Some(if satir { tr("Gizli satır yok.") } else { tr("Gizli sütun yok.") })
             }
-            (false, true) => Some(if satir { "Sayfadaki tüm gizli satırlar açıldı." } else { "Sayfadaki tüm gizli sütunlar açıldı." }),
+            (false, true) => Some(if satir { tr("Sayfadaki tüm gizli satırlar açıldı.") } else { tr("Sayfadaki tüm gizli sütunlar açıldı.") }),
             _ => None,
         }
     });

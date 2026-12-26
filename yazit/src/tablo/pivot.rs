@@ -1,5 +1,6 @@
 //! Pivot tablo: kaynak aralığı satır/sütun alanlarına göre gruplayıp özetler.
 
+use bacak_sdk::dil::{tr, trf};
 use std::collections::HashMap;
 
 use super::*;
@@ -65,7 +66,7 @@ pub fn alan_adlari(k: &Kitap, si: usize, kaynak: &Aralik) -> Vec<String> {
         .map(|c| {
             let m = suzgec::gorunen(k, si, Adres::yeni(kaynak.bas.satir, c));
             if m.is_empty() {
-                format!("Sütun {}", c - kaynak.bas.sutun + 1)
+                trf("Sütun {}", &[&(c - kaynak.bas.sutun + 1)])
             } else {
                 m
             }
@@ -150,11 +151,11 @@ type Birikimler = HashMap<(Vec<usize>, Option<usize>), Vec<Birikim>>;
 
 pub fn hesapla(k: &Kitap, p: &Pivot) -> Result<Cikti, &'static str> {
     if p.degerler.is_empty() {
-        return Err("En az bir değer alanı seçin.");
+        return Err(tr("En az bir değer alanı seçin."));
     }
-    let si = k.sayfa_bul(&p.kaynak_sayfa).ok_or("Pivot tablonun kaynak sayfası bulunamadı.")?;
+    let si = k.sayfa_bul(&p.kaynak_sayfa).ok_or(tr("Pivot tablonun kaynak sayfası bulunamadı."))?;
     let adlar = alan_adlari(k, si, &p.kaynak);
-    let kay = kayitlar(k, p).ok_or("Pivot tablonun kaynak sayfası bulunamadı.")?;
+    let kay = kayitlar(k, p).ok_or(tr("Pivot tablonun kaynak sayfası bulunamadı."))?;
     let m = p.degerler.len();
     let mut b: Birikimler = HashMap::new();
     for (sira, degerler) in kay.sira.iter().zip(&kay.degerler) {
@@ -200,7 +201,7 @@ pub fn hesapla(k: &Kitap, p: &Pivot) -> Result<Cikti, &'static str> {
         satirlar.push(ust);
         let mut ikinci: Vec<_> = p.satirlar.iter().map(|&f| metin(&adlar[f as usize], Gorunum::Baslik)).collect();
         ikinci.extend(sutun_ogeleri.iter().map(|(d, _)| (d.clone(), Gorunum::Baslik, false)));
-        ikinci.push(metin("Genel Toplam", Gorunum::Baslik));
+        ikinci.push(metin(tr("Genel Toplam"), Gorunum::Baslik));
         satirlar.push(ikinci);
     } else {
         let mut ust: Vec<_> = p.satirlar.iter().map(|&f| metin(&adlar[f as usize], Gorunum::Baslik)).collect();
@@ -235,7 +236,7 @@ pub fn hesapla(k: &Kitap, p: &Pivot) -> Result<Cikti, &'static str> {
                     satirlar.push(r);
                     ilk = false;
                 }
-                let mut r = vec![metin(&format!("{ad} Toplam"), Gorunum::AraToplam), (Deger::Bos, Gorunum::AraToplam, false)];
+                let mut r = vec![metin(&trf("{} Toplam", &[&ad]), Gorunum::AraToplam), (Deger::Bos, Gorunum::AraToplam, false)];
                 r.extend(degerler(&[a], Gorunum::AraToplam));
                 satirlar.push(r);
             }
@@ -243,7 +244,7 @@ pub fn hesapla(k: &Kitap, p: &Pivot) -> Result<Cikti, &'static str> {
     }
     let mut genel: Vec<_> = Vec::new();
     if nr > 0 {
-        genel.push(metin("Genel Toplam", Gorunum::GenelToplam));
+        genel.push(metin(tr("Genel Toplam"), Gorunum::GenelToplam));
         genel.extend((1..nr).map(|_| (Deger::Bos, Gorunum::GenelToplam, false)));
     }
     genel.extend(degerler(&[], Gorunum::GenelToplam));

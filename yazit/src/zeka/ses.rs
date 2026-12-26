@@ -2,6 +2,7 @@
 //! için sistemin kayıt aracı (PipeWire `pw-record`, PulseAudio `parecord`,
 //! ALSA `arecord`) ham PCM'i standart çıktıya yazar; biz okuruz.
 
+use bacak_sdk::dil::{tr, trf};
 use std::io::Read;
 use std::process::{Child, Command, Stdio};
 use std::sync::atomic::{AtomicBool, AtomicU32, Ordering};
@@ -47,7 +48,7 @@ fn komutlar() -> Vec<Command> {
 
 impl Kayit {
     pub fn baslat() -> Result<Kayit, String> {
-        let mut son_hata = "Kayıt aracı bulunamadı (pw-record, parecord ya da arecord).".to_string();
+        let mut son_hata = tr("Kayıt aracı bulunamadı (pw-record, parecord ya da arecord).").to_string();
         for mut k in komutlar() {
             let ad = k.get_program().to_string_lossy().into_owned();
             match k.stdin(Stdio::null()).stdout(Stdio::piped()).stderr(Stdio::null()).spawn() {
@@ -56,7 +57,7 @@ impl Kayit {
                     // Araç hemen çıkıyorsa (aygıt yok) sıradakini dene.
                     std::thread::sleep(std::time::Duration::from_millis(120));
                     if let Ok(Some(_)) = cocuk.try_wait() {
-                        son_hata = format!("{ad} kayda başlayamadı (mikrofon bağlı mı?).");
+                        son_hata = trf("{} kayda başlayamadı (mikrofon bağlı mı?).", &[&ad]);
                         continue;
                     }
                     let ornekler = Arc::new(Mutex::new(Vec::with_capacity(ORNEK_HIZI * 30)));
@@ -88,7 +89,7 @@ impl Kayit {
                     });
                     return Ok(Kayit { cocuk, ornekler, seviye, bitti, okuyucu: Some(okuyucu) });
                 }
-                Err(e) => son_hata = format!("{ad} çalıştırılamadı: {e}"),
+                Err(e) => son_hata = trf("{} çalıştırılamadı: {}", &[&ad, &e]),
             }
         }
         Err(son_hata)

@@ -1,5 +1,6 @@
 //! Mini grafikler (sparkline): hücre içinde çizgi, sütun ve kazanç/kayıp.
 
+use bacak_sdk::dil::{tr, trf};
 use std::cell::RefCell;
 use std::collections::HashMap;
 
@@ -345,13 +346,13 @@ fn secenekleri_al(g: &crate::Tablo, m: &mut MiniGrup) {
 /// Veri aralığını konum hücrelerine böler.
 pub fn bol(veri: Aralik, konum: Aralik) -> Result<Vec<(Adres, Aralik)>, &'static str> {
     if konum.satir_sayisi() > 1 && konum.sutun_sayisi() > 1 {
-        return Err("Konum tek satır ya da tek sütun olmalı.");
+        return Err(tr("Konum tek satır ya da tek sütun olmalı."));
     }
     let hucreler: Vec<Adres> = konum.hucreler().collect();
     let n = hucreler.len() as u32;
     if n == 1 {
         if veri.satir_sayisi() > 1 && veri.sutun_sayisi() > 1 {
-            return Err("Tek hücreye tek satır ya da tek sütunluk veri verilmeli.");
+            return Err(tr("Tek hücreye tek satır ya da tek sütunluk veri verilmeli."));
         }
         return Ok(vec![(hucreler[0], veri)]);
     }
@@ -361,7 +362,7 @@ pub fn bol(veri: Aralik, konum: Aralik) -> Result<Vec<(Adres, Aralik)>, &'static
     if veri.sutun_sayisi() == n {
         return Ok(hucreler.into_iter().enumerate().map(|(i, a)| (a, Aralik::iki(Adres::yeni(veri.bas.satir, veri.bas.sutun + i as u32), Adres::yeni(veri.son.satir, veri.bas.sutun + i as u32)))).collect());
     }
-    Err("Konumdaki hücre sayısı verinin satır ya da sütun sayısına eşit olmalı.")
+    Err(tr("Konumdaki hücre sayısı verinin satır ya da sütun sayısına eşit olmalı."))
 }
 
 pub fn tamam(ui: &Uygulama) {
@@ -370,7 +371,7 @@ pub fn tamam(ui: &Uygulama) {
         let imlec = h.imlec;
         let m = harita(h.sayfa());
         if g.get_mg_duzen() {
-            let Some(&(gi, _)) = m.get(&imlec) else { return Err("Mini grafik bulunamadı.".into()) };
+            let Some(&(gi, _)) = m.get(&imlec) else { return Err(tr("Mini grafik bulunamadı.").into()) };
             h.geri_kaydet();
             let s = h.sayfa_mut();
             secenekleri_al(&g, &mut s.mini[gi]);
@@ -379,8 +380,8 @@ pub fn tamam(ui: &Uygulama) {
             return Ok(());
         }
         let coz = |m: &str| Aralik::coz(&m.trim().trim_start_matches('=').replace('$', "").to_uppercase());
-        let veri = coz(&g.get_mg_veri()).ok_or("Veri aralığı geçerli değil (ör. B2:F7).")?;
-        let konum = coz(&g.get_mg_konum()).ok_or("Konum geçerli değil (ör. G2:G7).")?;
+        let veri = coz(&g.get_mg_veri()).ok_or(tr("Veri aralığı geçerli değil (ör. B2:F7)."))?;
+        let konum = coz(&g.get_mg_konum()).ok_or(tr("Konum geçerli değil (ör. G2:G7)."))?;
         let parcalar = bol(veri, konum)?;
         h.geri_kaydet();
         let mut grup = MiniGrup::default();
@@ -449,9 +450,9 @@ pub fn kaldir(ui: &Uygulama) {
     });
     g.set_mg_acik(false);
     if sayi == 0 {
-        crate::bildir(ui, "Seçimde mini grafik yok.");
+        crate::bildir(ui, tr("Seçimde mini grafik yok."));
     } else {
-        crate::bildir(ui, format!("{sayi} mini grafik kaldırıldı."));
+        crate::bildir(ui, trf("{} mini grafik kaldırıldı.", &[&sayi]));
         degisti(ui);
     }
 }

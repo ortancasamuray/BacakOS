@@ -3,6 +3,7 @@
 //! tema, stiller) çözüp her değeri açıkça buraya yazar; yazıcılar da açık
 //! değerlerle yazar.
 
+use bacak_sdk::dil::tr;
 use std::rc::Rc;
 
 pub const EMU_PT: f64 = 12_700.0;
@@ -803,14 +804,14 @@ impl PartialEq for Grafik {
 
 impl Grafik {
     pub fn ornek(tur: GrafikTur, yazi_rengi: u32) -> Grafik {
-        let kategoriler: Vec<String> = ["1. dönem", "2. dönem", "3. dönem", "4. dönem"].iter().map(|s| s.to_string()).collect();
+        let kategoriler: Vec<String> = [tr("1. dönem"), tr("2. dönem"), tr("3. dönem"), tr("4. dönem")].iter().map(|s| s.to_string()).collect();
         let seriler = if tur == GrafikTur::Pasta {
-            vec![Seri { ad: "Satış".into(), degerler: vec![8.2, 3.2, 1.4, 1.2], renk: GRAFIK_RENKLERI[0], tur: None }]
+            vec![Seri { ad: tr("Satış").into(), degerler: vec![8.2, 3.2, 1.4, 1.2], renk: GRAFIK_RENKLERI[0], tur: None }]
         } else {
             vec![
-                Seri { ad: "Seri 1".into(), degerler: vec![4.3, 2.5, 3.5, 4.5], renk: GRAFIK_RENKLERI[0], tur: None },
-                Seri { ad: "Seri 2".into(), degerler: vec![2.4, 4.4, 1.8, 2.8], renk: GRAFIK_RENKLERI[1], tur: None },
-                Seri { ad: "Seri 3".into(), degerler: vec![2.0, 2.0, 3.0, 5.0], renk: GRAFIK_RENKLERI[2], tur: None },
+                Seri { ad: tr("Seri 1").into(), degerler: vec![4.3, 2.5, 3.5, 4.5], renk: GRAFIK_RENKLERI[0], tur: None },
+                Seri { ad: tr("Seri 2").into(), degerler: vec![2.4, 4.4, 1.8, 2.8], renk: GRAFIK_RENKLERI[1], tur: None },
+                Seri { ad: tr("Seri 3").into(), degerler: vec![2.0, 2.0, 3.0, 5.0], renk: GRAFIK_RENKLERI[2], tur: None },
             ]
         };
         Grafik { baglar: None, tur, baslik: String::new(), kategoriler, seriler, dilim_renkleri: Vec::new(), gosterge: true, yazi_rengi }
@@ -1048,6 +1049,7 @@ pub struct Tema {
     pub yazi_tipi: Option<&'static str>,
 }
 
+// dil: tablo
 pub const TEMALAR: [Tema; 6] = [
     Tema { ad: "Beyaz", arka: 0xFFFFFF, baslik: 0x1F2937, yazi: 0x374151, vurgu: 0x2563EB, yazi_tipi: None },
     Tema { ad: "Gece", arka: 0x111827, baslik: 0xF9FAFB, yazi: 0xD1D5DB, vurgu: 0x60A5FA, yazi_tipi: None },

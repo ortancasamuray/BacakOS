@@ -14,6 +14,7 @@ pub enum Komut {
 pub struct Yol(pub Vec<Komut>);
 
 /// Ekle sekmesinin şekil galerisi: (prst, Türkçe ad).
+// dil: tablo
 pub const GALERI: [(&str, &str); 18] = [
     ("rect", "Dikdörtgen"),
     ("roundRect", "Yuvarlak köşeli dikdörtgen"),

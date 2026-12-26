@@ -1,6 +1,7 @@
 //! Hücre yorumları (Excel notları): köşe işareti, kart, ekle/düzenle/sil,
 //! XLSX `comments` + VML parçası, yeni Excel'in yanıtlı yorumları (okuma).
 
+use bacak_sdk::dil::tr;
 use std::cell::RefCell;
 
 use super::*;
@@ -250,7 +251,7 @@ pub fn sil(ui: &Uygulama) {
     });
     t(ui).set_yr_acik(false);
     if n == 0 {
-        crate::bildir(ui, "Seçimde yorum yok.");
+        crate::bildir(ui, tr("Seçimde yorum yok."));
     } else {
         degisti(ui);
     }

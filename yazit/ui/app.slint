@@ -5,10 +5,10 @@
 // TextInput (`girdi`) alır (ekran klavyesi ve giriş yöntemi onunla çalışır);
 // tuşlar `tus`, yazılan metin `yaz` ile Rust'a gider.
 
-import { BacakTema, BacakPencere, BacakDugme, BacakKart, BacakBaslik, BacakMetin, BacakHakkinda } from "@bacak";
+import { BacakDil, BacakTema, BacakPencere, BacakDugme, BacakKart, BacakBaslik, BacakMetin, BacakHakkinda } from "@bacak";
 import { ScrollView, LineEdit, TextEdit, ListView } from "std-widgets.slint";
 
-export { BacakTema }
+export { BacakDil, BacakTema }
 
 import { YorumKart, SayfaEk, HucreYeri, CizimParca, CizimYazi, CizgiVeri, SecimKutu, SutunAlani, SatirYeri, ParagrafVeri, BaslikVeri, KisiVeri, DpYer, DpOge, NotVeri, Aralik, Kagit, Simge, AracDugme, SekmeDugme, KucukDugme, SeritDugme, MenuSatiri, MenuAyirac, AcilirKart, GaleriSatiri, RenkDugme, KalinlikDugme, BulDugme, DpYerDugme, DpSatir, SecenekCipi, AralikKutusu, Ayirac, Yazit, BelgeSekmesi, BelgeSekmeleri, BaslangicKarti } from "ortak.slint";
 export { YorumKart, SayfaEk, HucreYeri, CizimParca, CizimYazi, CizgiVeri, SecimKutu, SutunAlani, SatirYeri, ParagrafVeri, BaslikVeri, KisiVeri, DpYer, DpOge, NotVeri, Aralik, Kagit, Simge, Yazit, BelgeSekmesi }
@@ -22,14 +22,14 @@ import { Takvim, TkGun, TakvimKatmani } from "takvim.slint";
 export { Takvim, TkGun }
 
 export component Uygulama inherits BacakPencere {
-    title: Yazit.baslangic ? "Yazıt" : Yazit.bolum == 2 ? (SunumArayuz.degisik ? "• " : "") + SunumArayuz.dosya-adi + " — Yazıt" : Yazit.bolum == 1 ? (Tablo.degisik ? "• " : "") + Tablo.dosya-adi + " — Yazıt" : (root.degisik ? "• " : "") + root.dosya-adi + " — Yazıt";
+    title: Yazit.baslangic ? @tr("Yazıt") : Yazit.bolum == 2 ? @tr("{}{} — Yazıt", (SunumArayuz.degisik ? "• " : ""), SunumArayuz.dosya-adi) : Yazit.bolum == 1 ? @tr("{}{} — Yazıt", (Tablo.degisik ? "• " : ""), Tablo.dosya-adi) : @tr("{}{} — Yazıt", (root.degisik ? "• " : ""), root.dosya-adi);
     preferred-width: 1000px;
     preferred-height: 760px;
     min-width: 520px;
     min-height: 360px;
 
     in property <[ParagrafVeri]> paragraflar;
-    in property <string> dosya-adi: "Adsız belge";
+    in property <string> dosya-adi: @tr("Adsız belge");
     in property <bool> degisik: false;
     in property <string> sayac;
     in property <string> bildiri;
@@ -112,7 +112,7 @@ export component Uygulama inherits BacakPencere {
     in property <[string]> dp-bicimler;
     in property <int> dp-bicim: 0;
     in property <string> dp-uyari;
-    in property <string> dp-onay-metni: "Kaydet";
+    in property <string> dp-onay-metni: @tr("Kaydet");
     in-out property <bool> dp-klasor-girdi: false;
     in-out property <string> dp-klasor-adi;
     // Kaydedilmemiş değişiklik sorusu.
@@ -186,7 +186,7 @@ export component Uygulama inherits BacakPencere {
     // Sayfalar arasındaki boşluk (yakınlıktan bağımsız).
     out property <length> sayfa-arasi: 24px;
     pure function no-yaz(bicim: int, k: int) -> string {
-        bicim == 1 ? "Sayfa " + (k + 1) : bicim == 2 ? "Sayfa " + (k + 1) + " / " + root.sayfa-sayisi : bicim == 3 ? "- " + (k + 1) + " -" : "" + (k + 1)
+        bicim == 1 ? @tr("Sayfa {}", (k + 1)) : bicim == 2 ? @tr("Sayfa {} / {}", (k + 1), root.sayfa-sayisi) : bicim == 3 ? "- " + (k + 1) + " -" : "" + (k + 1)
     }
     // Bölünen paragrafta, `y` noktasının ekrandaki yeri (bölmeden sonrası iner).
     pure function kay(i: int, y: float) -> float {
@@ -206,7 +206,7 @@ export component Uygulama inherits BacakPencere {
     in-out property <int> fosfor-renk: 4;
     in-out property <int> fosfor-kalinlik: 1;
     property <[color]> cizim-renkleri: [#1f1f1f, #d32f2f, #1565c0, #2e7d32, #ffd600, #7b1fa2];
-    property <[string]> cizim-renk-adlari: ["Siyah", "Kırmızı", "Mavi", "Yeşil", "Sarı", "Mor"];
+    property <[string]> cizim-renk-adlari: [@tr("Siyah"), @tr("Kırmızı"), @tr("Mavi"), @tr("Yeşil"), @tr("Sarı"), @tr("Mor")];
     in property <[CizgiVeri]> cizgiler;
     in property <CizgiVeri> canli;
     in property <bool> canli-var: false;
@@ -238,27 +238,27 @@ export component Uygulama inherits BacakPencere {
     in property <string> filigran-yol;
     in property <int> filigran-sira: -1;
     property <[color]> sayfa-renkleri: [#fff8dc, #e8f5e9, #e3f2fd, #fce4ec, #ede7f6, #f2f2f2, #ffe9d6, #e0f2f1];
-    property <[string]> sayfa-renk-adlari: ["Açık sarı", "Açık yeşil", "Açık mavi", "Açık pembe", "Lavanta", "Açık gri", "Şeftali", "Nane"];
-    property <[string]> kenar-adlari: ["Normal", "Dar", "Orta", "Geniş"];
-    property <[string]> kenar-aciklamalari: ["Her yanda 2,5 cm", "Her yanda 1,27 cm", "Üst/alt 2,54 · sol/sağ 1,91 cm", "Üst/alt 2,54 · sol/sağ 5,08 cm"];
+    property <[string]> sayfa-renk-adlari: [@tr("Açık sarı"), @tr("Açık yeşil"), @tr("Açık mavi"), @tr("Açık pembe"), @tr("Lavanta"), @tr("Açık gri"), @tr("Şeftali"), @tr("Nane")];
+    property <[string]> kenar-adlari: [@tr("Normal"), @tr("Dar"), @tr("Orta"), @tr("Geniş")];
+    property <[string]> kenar-aciklamalari: [@tr("Her yanda 2,5 cm"), @tr("Her yanda 1,27 cm"), @tr("Üst/alt 2,54 · sol/sağ 1,91 cm"), @tr("Üst/alt 2,54 · sol/sağ 5,08 cm")];
     // Önizlemedeki yazı alanı (kâğıdın oranı olarak sol, üst).
     property <[float]> kenar-sol-oran: [0.12, 0.06, 0.09, 0.24];
     property <[float]> kenar-ust-oran: [0.085, 0.045, 0.09, 0.09];
-    property <[string]> boyut-adlari: ["A4", "A5", "A3", "B5", "Letter", "Legal"];
-    property <[string]> boyut-aciklamalari: ["21 × 29,7 cm", "14,8 × 21 cm", "29,7 × 42 cm", "17,6 × 25 cm", "21,6 × 27,9 cm", "21,6 × 35,6 cm"];
+    property <[string]> boyut-adlari: ["A4", "A5", "A3", "B5", @tr("Letter"), @tr("Legal")];
+    property <[string]> boyut-aciklamalari: [@tr("21 × 29,7 cm"), @tr("14,8 × 21 cm"), @tr("29,7 × 42 cm"), @tr("17,6 × 25 cm"), @tr("21,6 × 27,9 cm"), @tr("21,6 × 35,6 cm")];
     property <[float]> boyut-oranlari: [1.414, 1.419, 1.414, 1.42, 1.294, 1.647];
-    property <[string]> filigranlar: ["TASLAK", "GİZLİ", "ÖRNEK", "ACELE", "KOPYALAMAYIN"];
+    property <[string]> filigranlar: [@tr("TASLAK"), @tr("GİZLİ"), @tr("ÖRNEK"), @tr("ACELE"), @tr("KOPYALAMAYIN")];
     // Yazının aktığı alanın (ilk sütunun) eni ve öbür sütunların yerleri.
     in property <float> metin-en-px: 604.7;
     in property <[SutunAlani]> sutun-alanlari;
     in property <int> sutun-sira: 0;
-    property <[string]> sutun-adlari: ["Bir", "İki", "Üç", "Sol", "Sağ"];
-    property <[string]> sutun-aciklamalari: ["Tek sütun", "Eşit iki sütun", "Eşit üç sütun", "Solda dar sütun", "Sağda dar sütun"];
+    property <[string]> sutun-adlari: [@tr("Bir"), @tr("İki"), @tr("Üç"), @tr("Sol"), @tr("Sağ")];
+    property <[string]> sutun-aciklamalari: [@tr("Tek sütun"), @tr("Eşit iki sütun"), @tr("Eşit üç sütun"), @tr("Solda dar sütun"), @tr("Sağda dar sütun")];
     // İmlecin paragrafının girinti ve aralıkları.
     in property <string> ar-sol: "0,00 cm";
     in property <string> ar-sag: "0,00 cm";
-    in property <string> ar-once: "0 pt";
-    in property <string> ar-sonra: "6 pt";
+    in property <string> ar-once: @tr("0 pt");
+    in property <string> ar-sonra: @tr("6 pt");
     in property <bool> ar-etkin: true;
     callback aralik(string, int);
 
@@ -286,7 +286,7 @@ export component Uygulama inherits BacakPencere {
     in property <int> b-dikey: 0;
     in property <string> b-punto: "11";
     in property <int> b-punto-yarim: 22;
-    in property <string> b-yazi-tipi: "Calibri";
+    in property <string> b-yazi-tipi: @tr("Calibri");
     in property <int> b-yazi-tipi-sira: 0;
     in property <color> b-renk: transparent;
     in property <color> b-vurgu: transparent;
@@ -319,7 +319,7 @@ export component Uygulama inherits BacakPencere {
     in property <string> kd-liste-etiket;
     in property <[string]> kd-liste;
     in-out property <int> kd-secili: -1;
-    in property <string> kd-tamam-metin: "Tamam";
+    in property <string> kd-tamam-metin: @tr("Tamam");
     in property <string> kd-ek1;
     in property <string> kd-ek2;
     callback kd-tamam();
@@ -344,8 +344,8 @@ export component Uygulama inherits BacakPencere {
     in property <string> yz-hata;
     // ---- Koruma
     callback koruma(string);
-    in property <string> k-sifre-durumu: "Şifresiz";
-    in property <string> k-imza-durumu: "İmzasız";
+    in property <string> k-sifre-durumu: @tr("Şifresiz");
+    in property <string> k-imza-durumu: @tr("İmzasız");
     in property <bool> k-imza-gecerli: false;
     in property <bool> k-imza-gecersiz: false;
     in property <bool> k-sifreli: false;
@@ -368,7 +368,7 @@ export component Uygulama inherits BacakPencere {
     in property <bool> kr-kisi-listesi: false;
     in property <[KisiVeri]> kr-kisiler;
     in property <string> kr-hata;
-    in property <string> kr-tamam-metin: "Tamam";
+    in property <string> kr-tamam-metin: @tr("Tamam");
     in property <bool> kr-vazgec: true;
     in property <string> kr-ek1;
     in property <string> kr-ek2;
@@ -434,7 +434,7 @@ export component Uygulama inherits BacakPencere {
     in property <[string]> tarihler;
     property <int> simge-sutun: 8;
     property <int> simge-grubu: 0;
-    property <[string]> simge-gruplari: ["Matematik", "Yunan", "Oklar", "Diğer"];
+    property <[string]> simge-gruplari: [@tr("Matematik"), @tr("Yunan"), @tr("Oklar"), @tr("Diğer")];
     property <[string]> s-mat: ["°", "±", "×", "÷", "=", "≠", "≈", "≡", "<", ">", "≤", "≥", "√", "∛", "∞", "π", "∑", "∏", "∫", "∂", "∆", "∇", "∈", "∉", "⊂", "⊃", "∩", "∪", "∅", "∀", "∃", "¬", "∧", "∨", "⇒", "⇔", "∠", "⊥", "∥", "%"];
     property <[string]> s-yunan: ["α", "β", "γ", "δ", "ε", "ζ", "η", "θ", "ι", "κ", "λ", "μ", "ν", "ξ", "ο", "π", "ρ", "σ", "τ", "υ", "φ", "χ", "ψ", "ω", "Γ", "Δ", "Θ", "Λ", "Π", "Σ", "Φ", "Ω"];
     property <[string]> s-ok: ["→", "←", "↑", "↓", "↔", "↕", "⇒", "⇐", "⇑", "⇓", "⇔", "↗", "↘", "↙", "↖", "↺"];
@@ -447,17 +447,17 @@ export component Uygulama inherits BacakPencere {
     in property <[string]> denklem-adlari;
     in property <[string]> denklem-gorunumleri;
     in property <[color]> palet;
-    property <[string]> grafik-adlari: ["Sütun", "Çubuk", "Çizgi", "Alan", "Pasta", "Halka"];
+    property <[string]> grafik-adlari: [@tr("Sütun"), @tr("Çubuk"), @tr("Çizgi"), @tr("Alan"), @tr("Pasta"), @tr("Halka")];
     property <[string]> grafik-yollari: ["M 6 40 L 6 24 L 14 24 L 14 40 Z M 20 40 L 20 10 L 28 10 L 28 40 Z M 34 40 L 34 18 L 42 18 L 42 40 Z", "M 6 6 L 30 6 L 30 14 L 6 14 Z M 6 20 L 42 20 L 42 28 L 6 28 Z M 6 34 L 22 34 L 22 42 L 6 42 Z", "M 4 36 L 16 22 L 28 30 L 44 10", "M 4 42 L 4 34 L 16 20 L 28 28 L 44 10 L 44 42 Z", "M 24 24 L 24 4 A 20 20 0 1 1 6 32 Z", "M 24 4 A 20 20 0 1 1 23.9 4 Z M 24 14 A 10 10 0 1 0 24.1 14 Z"];
-    property <[string]> kutu-adlari: ["Basit metin kutusu", "Renkli zemin", "Vurgulu çerçeve", "Alıntı", "Not kâğıdı"];
+    property <[string]> kutu-adlari: [@tr("Basit metin kutusu"), @tr("Renkli zemin"), @tr("Vurgulu çerçeve"), @tr("Alıntı"), @tr("Not kâğıdı")];
     property <[color]> kutu-zeminleri: [#ffffff, #DEEAF6, #F2F2F2, transparent, #FFF2CC];
     property <[color]> kutu-cerceveleri: [#404040, transparent, #4472C4, transparent, #FFC000];
-    property <[string]> sanat-adlari: ["Mavi dolgu", "Kırmızı, gölgeli", "İçi boş", "Altın, gölgeli", "Yeşil, konturlu", "Gri, gölgeli"];
+    property <[string]> sanat-adlari: [@tr("Mavi dolgu"), @tr("Kırmızı, gölgeli"), @tr("İçi boş"), @tr("Altın, gölgeli"), @tr("Yeşil, konturlu"), @tr("Gri, gölgeli")];
     property <[color]> sanat-renkleri: [#4472C4, #C00000, transparent, #BF9000, #70AD47, #7F7F7F];
     property <[bool]> sanat-golgeleri: [false, true, false, true, false, true];
     property <[color]> sanat-konturlari: [transparent, transparent, #404040, transparent, #385723, transparent];
-    property <[string]> numara-konumlari: ["Üstte, solda", "Üstte, ortada", "Üstte, sağda", "Altta, solda", "Altta, ortada", "Altta, sağda"];
-    property <[string]> numara-bicimleri: ["1", "Sayfa 1", "Sayfa 1 / N", "- 1 -"];
+    property <[string]> numara-konumlari: [@tr("Üstte, solda"), @tr("Üstte, ortada"), @tr("Üstte, sağda"), @tr("Altta, solda"), @tr("Altta, ortada"), @tr("Altta, sağda")];
+    property <[string]> numara-bicimleri: ["1", @tr("Sayfa 1"), @tr("Sayfa 1 / N"), "- 1 -"];
 
     callback sekil-ekle(int);
     callback grafik-ekle(int);
@@ -604,7 +604,7 @@ export component Uygulama inherits BacakPencere {
     }
 
     property <ParagrafVeri> ap: root.paragraflar[root.aktif];
-    property <[string]> stil-adlari: ["Normal", "Başlık 1", "Başlık 2", "Başlık 3", "Alıntı", "Madde"];
+    property <[string]> stil-adlari: [@tr("Normal"), @tr("Başlık 1"), @tr("Başlık 2"), @tr("Başlık 3"), @tr("Alıntı"), @tr("Madde")];
     property <length> sayfa-genislik: root.sayfa-en * 1px * root.olcek;
     // Sol kenar boşluğu (yazı alanının başı); öbürleri ayrı.
     property <length> kenar: root.kenar-sol-px * 1px * root.olcek;
@@ -753,23 +753,23 @@ export component Uygulama inherits BacakPencere {
                         padding-right: BacakTema.bosluk;
                         padding-top: 3px;
                         spacing: 2px;
-                        SekmeDugme { metin: "Ana Sayfa"; secili: root.sekme == 0 && root.serit-gorunur; tiklandi => { root.sekme-sec(0); } }
-                        SekmeDugme { metin: "Ekle"; secili: root.sekme == 1 && root.serit-gorunur; tiklandi => { root.sekme-sec(1); } }
-                        SekmeDugme { metin: "Çizim"; secili: root.sekme == 2 && root.serit-gorunur; tiklandi => { root.sekme-sec(2); } }
-                        SekmeDugme { metin: "Tasarım"; secili: root.sekme == 3 && root.serit-gorunur; tiklandi => { root.sekme-sec(3); } }
-                        SekmeDugme { metin: "Kaynakça"; secili: root.sekme == 4 && root.serit-gorunur; tiklandi => { root.sekme-sec(4); } }
-                        SekmeDugme { metin: "Gözden Geçir"; secili: root.sekme == 9 && root.serit-gorunur; tiklandi => { root.sekme-sec(9); } }
-                        SekmeDugme { metin: "Koruma"; secili: root.sekme == 5 && root.serit-gorunur; tiklandi => { root.sekme-sec(5); } }
-                        SekmeDugme { metin: "Görüntüle"; secili: root.sekme == 6 && root.serit-gorunur; tiklandi => { root.sekme-sec(6); } }
-                        SekmeDugme { metin: "Yapay Zekâ"; secili: root.sekme == 7 && root.serit-gorunur; tiklandi => { root.sekme-sec(7); } }
-                        if root.tablo-secili: SekmeDugme { metin: "Tablo"; secili: root.sekme == 8 && root.serit-gorunur; tiklandi => { root.sekme-sec(8); } }
+                        SekmeDugme { metin: @tr("Ana Sayfa"); secili: root.sekme == 0 && root.serit-gorunur; tiklandi => { root.sekme-sec(0); } }
+                        SekmeDugme { metin: @tr("Ekle"); secili: root.sekme == 1 && root.serit-gorunur; tiklandi => { root.sekme-sec(1); } }
+                        SekmeDugme { metin: @tr("Çizim"); secili: root.sekme == 2 && root.serit-gorunur; tiklandi => { root.sekme-sec(2); } }
+                        SekmeDugme { metin: @tr("Tasarım"); secili: root.sekme == 3 && root.serit-gorunur; tiklandi => { root.sekme-sec(3); } }
+                        SekmeDugme { metin: @tr("Kaynakça"); secili: root.sekme == 4 && root.serit-gorunur; tiklandi => { root.sekme-sec(4); } }
+                        SekmeDugme { metin: @tr("Gözden Geçir"); secili: root.sekme == 9 && root.serit-gorunur; tiklandi => { root.sekme-sec(9); } }
+                        SekmeDugme { metin: @tr("Koruma"); secili: root.sekme == 5 && root.serit-gorunur; tiklandi => { root.sekme-sec(5); } }
+                        SekmeDugme { metin: @tr("Görüntüle"); secili: root.sekme == 6 && root.serit-gorunur; tiklandi => { root.sekme-sec(6); } }
+                        SekmeDugme { metin: @tr("Yapay Zekâ"); secili: root.sekme == 7 && root.serit-gorunur; tiklandi => { root.sekme-sec(7); } }
+                        if root.tablo-secili: SekmeDugme { metin: @tr("Tablo"); secili: root.sekme == 8 && root.serit-gorunur; tiklandi => { root.sekme-sec(8); } }
                         Rectangle { horizontal-stretch: 1; }
-                        KucukDugme { simge: Simge.kaydet; ipucu: "Kaydet (Ctrl+S)"; tiklandi => { root.kaydet(); } }
-                        KucukDugme { simge: Simge.geri; ipucu: "Geri al (Ctrl+Z)"; tiklandi => { root.komut-ver("geri"); } }
-                        KucukDugme { simge: Simge.yinele; ipucu: "Yinele (Ctrl+Shift+Z)"; tiklandi => { root.komut-ver("yinele"); } }
+                        KucukDugme { simge: Simge.kaydet; ipucu: @tr("Kaydet (Ctrl+S)"); tiklandi => { root.kaydet(); } }
+                        KucukDugme { simge: Simge.geri; ipucu: @tr("Geri al (Ctrl+Z)"); tiklandi => { root.komut-ver("geri"); } }
+                        KucukDugme { simge: Simge.yinele; ipucu: @tr("Yinele (Ctrl+Shift+Z)"); tiklandi => { root.komut-ver("yinele"); } }
                         KucukDugme {
                             simge: root.cubuk-altta ? Simge.cubuk-ust : Simge.cubuk-alt;
-                            ipucu: root.cubuk-altta ? "Şeridi üste taşı" : "Şeridi alta taşı";
+                            ipucu: root.cubuk-altta ? @tr("Şeridi üste taşı") : @tr("Şeridi alta taşı");
                             tiklandi => {
                                 root.cubuk-altta = !root.cubuk-altta;
                                 root.cubuk-konum(root.cubuk-altta);
@@ -805,83 +805,83 @@ export component Uygulama inherits BacakPencere {
                         spacing: 2px;
                         alignment: start;
 
-                        AracDugme { simge: Simge.yeni; metin: "Yeni"; ipucu: "Yeni belge (Ctrl+N)"; tiklandi => { root.yeni(); } }
-                        AracDugme { simge: Simge.ac; metin: "Aç"; ipucu: "Aç (Ctrl+O)"; tiklandi => { root.ac(); } }
-                        AracDugme { simge: Simge.farkli; metin: "Farklı kaydet"; ipucu: "Farklı kaydet (Ctrl+Shift+S)"; tiklandi => { root.farkli-kaydet(); } }
-                        AracDugme { simge: Simge.sablon; metin: "Şablon olarak kaydet"; ipucu: "Belgeyi Şablonlar klasörüne .dotx olarak kaydet"; tiklandi => { root.sablon-kaydet(); } }
-                        AracDugme { simge: Simge.yazdir; metin: "Yazdır"; ipucu: "Yazdır ya da PDF olarak kaydet (Ctrl+P)"; tiklandi => { root.yazdir("ac"); } }
+                        AracDugme { simge: Simge.yeni; metin: @tr("Yeni"); ipucu: @tr("Yeni belge (Ctrl+N)"); tiklandi => { root.yeni(); } }
+                        AracDugme { simge: Simge.ac; metin: @tr("Aç"); ipucu: @tr("Aç (Ctrl+O)"); tiklandi => { root.ac(); } }
+                        AracDugme { simge: Simge.farkli; metin: @tr("Farklı kaydet"); ipucu: @tr("Farklı kaydet (Ctrl+Shift+S)"); tiklandi => { root.farkli-kaydet(); } }
+                        AracDugme { simge: Simge.sablon; metin: @tr("Şablon olarak kaydet"); ipucu: @tr("Belgeyi Şablonlar klasörüne .dotx olarak kaydet"); tiklandi => { root.sablon-kaydet(); } }
+                        AracDugme { simge: Simge.yazdir; metin: @tr("Yazdır"); ipucu: @tr("Yazdır ya da PDF olarak kaydet (Ctrl+P)"); tiklandi => { root.yazdir("ac"); } }
                         Ayirac { y: (parent.height - self.height) / 2; }
 
-                        AracDugme { simge: Simge.kes; metin: "Kes"; ipucu: "Kes (Ctrl+X)"; tiklandi => { root.komut-ver("kes"); } }
-                        AracDugme { simge: Simge.kopyala; metin: "Kopyala"; ipucu: "Kopyala (Ctrl+C)"; tiklandi => { root.komut-ver("kopyala"); } }
-                        AracDugme { simge: Simge.yapistir; metin: "Yapıştır"; ipucu: "Yapıştır (Ctrl+V)"; tiklandi => { root.komut-ver("yapistir"); } }
-                        AracDugme { simge: Simge.bul; metin: "Bul ve değiştir"; ipucu: "Bul ve değiştir (Ctrl+F)"; secili: root.bul-acik; tiklandi => { if (root.bul-acik) { root.bul-kapat(); } else { root.bul-ac(); } } }
+                        AracDugme { simge: Simge.kes; metin: @tr("Kes"); ipucu: @tr("Kes (Ctrl+X)"); tiklandi => { root.komut-ver("kes"); } }
+                        AracDugme { simge: Simge.kopyala; metin: @tr("Kopyala"); ipucu: @tr("Kopyala (Ctrl+C)"); tiklandi => { root.komut-ver("kopyala"); } }
+                        AracDugme { simge: Simge.yapistir; metin: @tr("Yapıştır"); ipucu: @tr("Yapıştır (Ctrl+V)"); tiklandi => { root.komut-ver("yapistir"); } }
+                        AracDugme { simge: Simge.bul; metin: @tr("Bul ve değiştir"); ipucu: @tr("Bul ve değiştir (Ctrl+F)"); secili: root.bul-acik; tiklandi => { if (root.bul-acik) { root.bul-kapat(); } else { root.bul-ac(); } } }
                         Ayirac { y: (parent.height - self.height) / 2; }
 
                         stil-dugme := AracDugme {
                             simge: Simge.stil;
                             metin: root.stil-adlari[root.ap.stil] + " ▾";
-                            ipucu: "Paragraf stili";
+                            ipucu: @tr("Paragraf stili");
                             min-width: 86px;
                             tiklandi => { stil-menu.show(); }
                         }
                         Ayirac { y: (parent.height - self.height) / 2; }
 
-                        AracDugme { harf: "K"; metin: "Kalın"; ipucu: "Kalın (Ctrl+B)"; kalin: true; secili: root.b-kalin; tiklandi => { root.bicim("kalin", 0); } }
-                        AracDugme { harf: "İ"; metin: "İtalik"; ipucu: "İtalik (Ctrl+I)"; italik: true; secili: root.b-italik; tiklandi => { root.bicim("italik", 0); } }
-                        AracDugme { harf: "A"; metin: "Altı çizili"; ipucu: "Altı çizili (Ctrl+U)"; alti: true; secili: root.b-alti; tiklandi => { root.bicim("alti", 0); } }
-                        AracDugme { harf: "S"; metin: "Üstü çizili"; ipucu: "Üstü çizili"; ustu: true; secili: root.b-ustu; tiklandi => { root.karakter("ustu", 0); } }
-                        AracDugme { harf: "x²"; metin: "Üst simge"; ipucu: "Üst simge (Ctrl+.)"; secili: root.b-dikey == 1; tiklandi => { root.karakter("ust-simge", 0); } }
-                        AracDugme { harf: "x₂"; metin: "Alt simge"; ipucu: "Alt simge (Ctrl+,)"; secili: root.b-dikey == 2; tiklandi => { root.karakter("alt-simge", 0); } }
+                        AracDugme { harf: "K"; metin: @tr("Kalın"); ipucu: @tr("Kalın (Ctrl+B)"); kalin: true; secili: root.b-kalin; tiklandi => { root.bicim("kalin", 0); } }
+                        AracDugme { harf: @tr("İ"); metin: @tr("İtalik"); ipucu: @tr("İtalik (Ctrl+I)"); italik: true; secili: root.b-italik; tiklandi => { root.bicim("italik", 0); } }
+                        AracDugme { harf: "A"; metin: @tr("Altı çizili"); ipucu: @tr("Altı çizili (Ctrl+U)"); alti: true; secili: root.b-alti; tiklandi => { root.bicim("alti", 0); } }
+                        AracDugme { harf: "S"; metin: @tr("Üstü çizili"); ipucu: @tr("Üstü çizili"); ustu: true; secili: root.b-ustu; tiklandi => { root.karakter("ustu", 0); } }
+                        AracDugme { harf: "x²"; metin: @tr("Üst simge"); ipucu: @tr("Üst simge (Ctrl+.)"); secili: root.b-dikey == 1; tiklandi => { root.karakter("ust-simge", 0); } }
+                        AracDugme { harf: "x₂"; metin: @tr("Alt simge"); ipucu: @tr("Alt simge (Ctrl+,)"); secili: root.b-dikey == 2; tiklandi => { root.karakter("alt-simge", 0); } }
                         Ayirac { y: (parent.height - self.height) / 2; }
 
                         yazi-tipi-dugme := AracDugme {
-                            harf: "Aa";
+                            harf: @tr("Aa");
                             aile: root.b-yazi-tipi-sira >= 0 ? root.yazi-tipi-aileleri[root.b-yazi-tipi-sira] : "";
                             metin: root.b-yazi-tipi + " ▾";
-                            ipucu: "Yazı tipi";
+                            ipucu: @tr("Yazı tipi");
                             tiklandi => { yazi-tipi-menu.show(); }
                         }
-                        punto-dugme := AracDugme { harf: root.b-punto; metin: "Punto ▾"; ipucu: "Yazı boyu"; tiklandi => { punto-menu.show(); } }
-                        AracDugme { harf: "A+"; metin: "Büyüt"; ipucu: "Yazıyı büyüt (Ctrl+])"; tiklandi => { root.karakter("buyut", 0); } }
-                        AracDugme { harf: "A−"; metin: "Küçült"; ipucu: "Yazıyı küçült (Ctrl+[)"; tiklandi => { root.karakter("kucult", 0); } }
+                        punto-dugme := AracDugme { harf: root.b-punto; metin: @tr("Punto ▾"); ipucu: @tr("Yazı boyu"); tiklandi => { punto-menu.show(); } }
+                        AracDugme { harf: "A+"; metin: @tr("Büyüt"); ipucu: @tr("Yazıyı büyüt (Ctrl+])"); tiklandi => { root.karakter("buyut", 0); } }
+                        AracDugme { harf: "A−"; metin: @tr("Küçült"); ipucu: @tr("Yazıyı küçült (Ctrl+[)"); tiklandi => { root.karakter("kucult", 0); } }
                         yazi-renk-dugme := AracDugme {
                             harf: "A";
                             serit: root.b-renk.alpha > 0 ? root.b-renk : BacakTema.metin;
-                            metin: "Yazı rengi ▾";
-                            ipucu: "Yazı rengi";
+                            metin: @tr("Yazı rengi ▾");
+                            ipucu: @tr("Yazı rengi");
                             tiklandi => { yazi-renk-menu.show(); }
                         }
                         vurgu-dugme := AracDugme {
                             simge: Simge.fosforlu;
                             serit: root.b-vurgu.alpha > 0 ? root.b-vurgu : #ffff00;
-                            metin: "Vurgu ▾";
-                            ipucu: "Vurgu rengi (fosforlu kalem gibi)";
+                            metin: @tr("Vurgu ▾");
+                            ipucu: @tr("Vurgu rengi (fosforlu kalem gibi)");
                             secili: root.b-vurgu.alpha > 0;
                             tiklandi => { vurgu-menu.show(); }
                         }
-                        harf-dugme := AracDugme { harf: "Aa"; metin: "Büyük/küçük ▾"; ipucu: "Büyük/küçük harf değiştir"; tiklandi => { harf-menu.show(); } }
-                        AracDugme { simge: Simge.isaretler; metin: "Göster/Gizle"; ipucu: "Biçimlendirme işaretleri ¶ (Ctrl+*)"; secili: root.isaretler-acik; tiklandi => { root.isaretler(); } }
-                        AracDugme { simge: Simge.bicim-boyacisi; metin: "Biçim boyacısı"; ipucu: "Biçimi kopyala, sonra uygulanacak metni seç"; secili: root.boyaci-acik; tiklandi => { root.boyaci(); } }
-                        AracDugme { simge: Simge.bicim-temizle; metin: "Biçimi temizle"; ipucu: "Karakter biçimini kaldır (Ctrl+Boşluk)"; tiklandi => { root.karakter("temizle", 0); } }
+                        harf-dugme := AracDugme { harf: @tr("Aa"); metin: @tr("Büyük/küçük ▾"); ipucu: @tr("Büyük/küçük harf değiştir"); tiklandi => { harf-menu.show(); } }
+                        AracDugme { simge: Simge.isaretler; metin: @tr("Göster/Gizle"); ipucu: @tr("Biçimlendirme işaretleri ¶ (Ctrl+*)"); secili: root.isaretler-acik; tiklandi => { root.isaretler(); } }
+                        AracDugme { simge: Simge.bicim-boyacisi; metin: @tr("Biçim boyacısı"); ipucu: @tr("Biçimi kopyala, sonra uygulanacak metni seç"); secili: root.boyaci-acik; tiklandi => { root.boyaci(); } }
+                        AracDugme { simge: Simge.bicim-temizle; metin: @tr("Biçimi temizle"); ipucu: @tr("Karakter biçimini kaldır (Ctrl+Boşluk)"); tiklandi => { root.karakter("temizle", 0); } }
                         Ayirac { y: (parent.height - self.height) / 2; }
 
-                        AracDugme { simge: Simge.sola; metin: "Sola"; ipucu: "Sola yasla (Ctrl+L)"; secili: root.ap.hiza == 0; tiklandi => { root.bicim("hiza", 0); } }
-                        AracDugme { simge: Simge.orta; metin: "Ortala"; ipucu: "Ortala (Ctrl+E)"; secili: root.ap.hiza == 1; tiklandi => { root.bicim("hiza", 1); } }
-                        AracDugme { simge: Simge.saga; metin: "Sağa"; ipucu: "Sağa yasla (Ctrl+R)"; secili: root.ap.hiza == 2; tiklandi => { root.bicim("hiza", 2); } }
-                        AracDugme { simge: Simge.iki-yana; metin: "İki yana"; ipucu: "İki yana yasla (Ctrl+J)"; secili: root.ap.hiza == 3; tiklandi => { root.bicim("hiza", 3); } }
-                        AracDugme { simge: Simge.madde; metin: "Madde"; ipucu: "Madde işareti"; secili: root.ap.liste-sema == 0; tiklandi => { root.liste("madde"); } }
-                        numara-dugme := AracDugme { simge: Simge.numarali; metin: "Numara ▾"; ipucu: "Numaralı ve çok düzeyli liste"; secili: root.ap.liste-sema > 0; tiklandi => { numara-menu.show(); } }
-                        AracDugme { simge: Simge.girinti-azalt; metin: "Düzey"; ipucu: "Liste düzeyini azalt (Shift+Tab)"; tiklandi => { root.liste("azalt"); } }
-                        AracDugme { simge: Simge.girinti-artir; metin: "Düzey"; ipucu: "Liste düzeyini artır (Tab)"; tiklandi => { root.liste("artir"); } }
-                        kenarlik-dugme := AracDugme { simge: Simge.kenarlik; metin: "Kenarlık ▾"; ipucu: "Paragraf kenarlığı"; secili: Math.mod(root.ap.kenar, 16) != 0; tiklandi => { kenarlik-menu.show(); } }
-                        golge-dugme := AracDugme { simge: Simge.golge; metin: "Gölge ▾"; ipucu: "Paragraf gölgelendirmesi"; secili: root.ap.golge.alpha > 0; tiklandi => { golge-menu.show(); } }
-                        satir-dugme := AracDugme { simge: Simge.satir-araligi; metin: "Satır aralığı ▾"; ipucu: "Satır aralığı"; tiklandi => { satir-menu.show(); } }
+                        AracDugme { simge: Simge.sola; metin: @tr("Sola"); ipucu: @tr("Sola yasla (Ctrl+L)"); secili: root.ap.hiza == 0; tiklandi => { root.bicim("hiza", 0); } }
+                        AracDugme { simge: Simge.orta; metin: @tr("Ortala"); ipucu: @tr("Ortala (Ctrl+E)"); secili: root.ap.hiza == 1; tiklandi => { root.bicim("hiza", 1); } }
+                        AracDugme { simge: Simge.saga; metin: @tr("Sağa"); ipucu: @tr("Sağa yasla (Ctrl+R)"); secili: root.ap.hiza == 2; tiklandi => { root.bicim("hiza", 2); } }
+                        AracDugme { simge: Simge.iki-yana; metin: @tr("İki yana"); ipucu: @tr("İki yana yasla (Ctrl+J)"); secili: root.ap.hiza == 3; tiklandi => { root.bicim("hiza", 3); } }
+                        AracDugme { simge: Simge.madde; metin: @tr("Madde"); ipucu: @tr("Madde işareti"); secili: root.ap.liste-sema == 0; tiklandi => { root.liste("madde"); } }
+                        numara-dugme := AracDugme { simge: Simge.numarali; metin: @tr("Numara ▾"); ipucu: @tr("Numaralı ve çok düzeyli liste"); secili: root.ap.liste-sema > 0; tiklandi => { numara-menu.show(); } }
+                        AracDugme { simge: Simge.girinti-azalt; metin: @tr("Düzey"); ipucu: @tr("Liste düzeyini azalt (Shift+Tab)"); tiklandi => { root.liste("azalt"); } }
+                        AracDugme { simge: Simge.girinti-artir; metin: @tr("Düzey"); ipucu: @tr("Liste düzeyini artır (Tab)"); tiklandi => { root.liste("artir"); } }
+                        kenarlik-dugme := AracDugme { simge: Simge.kenarlik; metin: @tr("Kenarlık ▾"); ipucu: @tr("Paragraf kenarlığı"); secili: Math.mod(root.ap.kenar, 16) != 0; tiklandi => { kenarlik-menu.show(); } }
+                        golge-dugme := AracDugme { simge: Simge.golge; metin: @tr("Gölge ▾"); ipucu: @tr("Paragraf gölgelendirmesi"); secili: root.ap.golge.alpha > 0; tiklandi => { golge-menu.show(); } }
+                        satir-dugme := AracDugme { simge: Simge.satir-araligi; metin: @tr("Satır aralığı ▾"); ipucu: @tr("Satır aralığı"); tiklandi => { satir-menu.show(); } }
                         Ayirac { y: (parent.height - self.height) / 2; }
 
-                        AracDugme { simge: Simge.uzaklas; metin: "Uzaklaştır"; ipucu: "Uzaklaştır (Ctrl+-)"; tiklandi => { root.yakinlastir(-0.1); } }
-                        AracDugme { simge: Simge.sigdir; metin: "%" + round(root.olcek * 100); ipucu: "Genişliğe sığdır / %100"; tiklandi => { root.sigdir(); } }
-                        AracDugme { simge: Simge.yakinlas; metin: "Yakınlaştır"; ipucu: "Yakınlaştır (Ctrl++)"; tiklandi => { root.yakinlastir(0.1); } }
+                        AracDugme { simge: Simge.uzaklas; metin: @tr("Uzaklaştır"); ipucu: @tr("Uzaklaştır (Ctrl+-)"); tiklandi => { root.yakinlastir(-0.1); } }
+                        AracDugme { simge: Simge.sigdir; metin: "%" + round(root.olcek * 100); ipucu: @tr("Genişliğe sığdır / %100"); tiklandi => { root.sigdir(); } }
+                        AracDugme { simge: Simge.yakinlas; metin: @tr("Yakınlaştır"); ipucu: @tr("Yakınlaştır (Ctrl++)"); tiklandi => { root.yakinlastir(0.1); } }
                     }
 
                     // ------------------------------------ Ekle
@@ -894,42 +894,42 @@ export component Uygulama inherits BacakPencere {
                         spacing: 2px;
                         alignment: start;
 
-                        tablo-dugme := AracDugme { simge: Simge.tablo; metin: "Tablo ▾"; ipucu: "Tablo ekle"; tiklandi => { root.tablo-secim-r = 0; root.tablo-secim-c = 0; tablo-menu.show(); } }
-                        AracDugme { simge: Simge.resim; metin: "Resim"; ipucu: "Dosyadan resim ekle"; tiklandi => { root.resim-ekle(); } }
-                        sekil-dugme := AracDugme { simge: Simge.sekil; metin: "Şekil ▾"; ipucu: "Şekil ekle"; tiklandi => { sekil-menu.show(); } }
-                        grafik-dugme := AracDugme { simge: Simge.grafik; metin: "Grafik ▾"; ipucu: "Grafik ekle"; tiklandi => { grafik-menu.show(); } }
+                        tablo-dugme := AracDugme { simge: Simge.tablo; metin: @tr("Tablo ▾"); ipucu: @tr("Tablo ekle"); tiklandi => { root.tablo-secim-r = 0; root.tablo-secim-c = 0; tablo-menu.show(); } }
+                        AracDugme { simge: Simge.resim; metin: @tr("Resim"); ipucu: @tr("Dosyadan resim ekle"); tiklandi => { root.resim-ekle(); } }
+                        sekil-dugme := AracDugme { simge: Simge.sekil; metin: @tr("Şekil ▾"); ipucu: @tr("Şekil ekle"); tiklandi => { sekil-menu.show(); } }
+                        grafik-dugme := AracDugme { simge: Simge.grafik; metin: @tr("Grafik ▾"); ipucu: @tr("Grafik ekle"); tiklandi => { grafik-menu.show(); } }
                         Ayirac { y: (parent.height - self.height) / 2; }
-                        AracDugme { simge: Simge.sayfa-sonu; metin: "Sayfa sonu"; ipucu: "Sonraki metin yeni sayfada başlar"; tiklandi => { root.blok-ekle(1); } }
-                        bolum-dugme := AracDugme { simge: Simge.bolum-sonu; metin: "Bölüm sonu ▾"; ipucu: "Yeni bölüm: kendi yönü, kenarları ve sütunları olur"; tiklandi => { bolum-menu.show(); } }
-                        AracDugme { simge: Simge.cizgi; metin: "Yatay çizgi"; ipucu: "Yatay çizgi ekle"; tiklandi => { root.blok-ekle(2); } }
+                        AracDugme { simge: Simge.sayfa-sonu; metin: @tr("Sayfa sonu"); ipucu: @tr("Sonraki metin yeni sayfada başlar"); tiklandi => { root.blok-ekle(1); } }
+                        bolum-dugme := AracDugme { simge: Simge.bolum-sonu; metin: @tr("Bölüm sonu ▾"); ipucu: @tr("Yeni bölüm: kendi yönü, kenarları ve sütunları olur"); tiklandi => { bolum-menu.show(); } }
+                        AracDugme { simge: Simge.cizgi; metin: @tr("Yatay çizgi"); ipucu: @tr("Yatay çizgi ekle"); tiklandi => { root.blok-ekle(2); } }
                         Ayirac { y: (parent.height - self.height) / 2; }
-                        AracDugme { simge: Simge.ust-bilgi; metin: "Üst bilgi"; ipucu: "Her sayfanın üstündeki yazı"; tiklandi => { root.bilgi-duzenle(true); } }
-                        AracDugme { simge: Simge.alt-bilgi; metin: "Alt bilgi"; ipucu: "Her sayfanın altındaki yazı"; tiklandi => { root.bilgi-duzenle(false); } }
-                        sayfa-no-dugme := AracDugme { simge: Simge.sayfa-no; metin: "Sayfa no ▾"; ipucu: "Sayfa numarası"; tiklandi => { sayfa-no-menu.show(); } }
+                        AracDugme { simge: Simge.ust-bilgi; metin: @tr("Üst bilgi"); ipucu: @tr("Her sayfanın üstündeki yazı"); tiklandi => { root.bilgi-duzenle(true); } }
+                        AracDugme { simge: Simge.alt-bilgi; metin: @tr("Alt bilgi"); ipucu: @tr("Her sayfanın altındaki yazı"); tiklandi => { root.bilgi-duzenle(false); } }
+                        sayfa-no-dugme := AracDugme { simge: Simge.sayfa-no; metin: @tr("Sayfa no ▾"); ipucu: @tr("Sayfa numarası"); tiklandi => { sayfa-no-menu.show(); } }
                         Ayirac { y: (parent.height - self.height) / 2; }
-                        kutu-dugme := AracDugme { simge: Simge.metin-kutusu; metin: "Metin kutusu ▾"; ipucu: "Metin kutusu ekle"; tiklandi => { kutu-menu.show(); } }
-                        sanat-dugme := AracDugme { simge: Simge.yazi-sanati; metin: "Yazı sanatı ▾"; ipucu: "Süslü başlık yazısı"; tiklandi => { sanat-menu.show(); } }
-                        buyuk-dugme := AracDugme { simge: Simge.buyuk-harf; metin: "Büyük harf ▾"; ipucu: "Paragrafın ilk harfini büyüt"; tiklandi => { buyuk-menu.show(); } }
-                        AracDugme { simge: Simge.dosyadan-metin; metin: "Dosyadan metin"; ipucu: "Başka bir belgenin metnini ekle"; tiklandi => { root.dosyadan-metin(); } }
+                        kutu-dugme := AracDugme { simge: Simge.metin-kutusu; metin: @tr("Metin kutusu ▾"); ipucu: @tr("Metin kutusu ekle"); tiklandi => { kutu-menu.show(); } }
+                        sanat-dugme := AracDugme { simge: Simge.yazi-sanati; metin: @tr("Yazı sanatı ▾"); ipucu: @tr("Süslü başlık yazısı"); tiklandi => { sanat-menu.show(); } }
+                        buyuk-dugme := AracDugme { simge: Simge.buyuk-harf; metin: @tr("Büyük harf ▾"); ipucu: @tr("Paragrafın ilk harfini büyüt"); tiklandi => { buyuk-menu.show(); } }
+                        AracDugme { simge: Simge.dosyadan-metin; metin: @tr("Dosyadan metin"); ipucu: @tr("Başka bir belgenin metnini ekle"); tiklandi => { root.dosyadan-metin(); } }
                         tarih-dugme := AracDugme {
                             simge: Simge.tarih;
-                            metin: "Tarih ve saat ▾";
-                            ipucu: "Bugünün tarihini ya da saati ekle";
+                            metin: @tr("Tarih ve saat ▾");
+                            ipucu: @tr("Bugünün tarihini ya da saati ekle");
                             tiklandi => {
                                 root.tarihleri-hazirla();
                                 tarih-menu.show();
                             }
                         }
-                        AracDugme { simge: Simge.takvim; metin: "Takvim"; ipucu: "Sonsuz takvim: tarih seç ya da ayı tablo olarak ekle"; tiklandi => { Takvim.ac(); } }
+                        AracDugme { simge: Simge.takvim; metin: @tr("Takvim"); ipucu: @tr("Sonsuz takvim: tarih seç ya da ayı tablo olarak ekle"); tiklandi => { Takvim.ac(); } }
                         Ayirac { y: (parent.height - self.height) / 2; }
-                        denklem-dugme := AracDugme { simge: Simge.denklem; metin: "Denklem ▾"; ipucu: "Matematik denklemi ekle"; tiklandi => { denklem-menu.show(); } }
-                        simge-dugme := AracDugme { simge: Simge.simge; metin: "Simge ▾"; ipucu: "Özel karakter ekle"; tiklandi => { simge-menu.show(); } }
+                        denklem-dugme := AracDugme { simge: Simge.denklem; metin: @tr("Denklem ▾"); ipucu: @tr("Matematik denklemi ekle"); tiklandi => { denklem-menu.show(); } }
+                        simge-dugme := AracDugme { simge: Simge.simge; metin: @tr("Simge ▾"); ipucu: @tr("Özel karakter ekle"); tiklandi => { simge-menu.show(); } }
                         Ayirac { y: (parent.height - self.height) / 2; }
-                        AracDugme { simge: Simge.onay; metin: "Onay kutusu"; ipucu: "İşaretlenebilir kutu"; tiklandi => { root.onay-ekle(); } }
-                        AracDugme { simge: Simge.liste; metin: "Açılır liste"; ipucu: "Seçeneklerden biri seçilir"; tiklandi => { root.liste-ekle(false); } }
-                        AracDugme { simge: Simge.acilan-kutu; metin: "Açılan kutu"; ipucu: "Seçenek seçilir ya da yazılır"; tiklandi => { root.liste-ekle(true); } }
-                        AracDugme { simge: Simge.metin-alani; metin: "Metin alanı"; ipucu: "Doldurulacak kutu (ad, okul…)"; tiklandi => { root.alan-ekle(false); } }
-                        AracDugme { simge: Simge.tarih-alani; metin: "Tarih alanı"; ipucu: "Doldurulacak tarih (gg.aa.yyyy)"; tiklandi => { root.alan-ekle(true); } }
+                        AracDugme { simge: Simge.onay; metin: @tr("Onay kutusu"); ipucu: @tr("İşaretlenebilir kutu"); tiklandi => { root.onay-ekle(); } }
+                        AracDugme { simge: Simge.liste; metin: @tr("Açılır liste"); ipucu: @tr("Seçeneklerden biri seçilir"); tiklandi => { root.liste-ekle(false); } }
+                        AracDugme { simge: Simge.acilan-kutu; metin: @tr("Açılan kutu"); ipucu: @tr("Seçenek seçilir ya da yazılır"); tiklandi => { root.liste-ekle(true); } }
+                        AracDugme { simge: Simge.metin-alani; metin: @tr("Metin alanı"); ipucu: @tr("Doldurulacak kutu (ad, okul…)"); tiklandi => { root.alan-ekle(false); } }
+                        AracDugme { simge: Simge.tarih-alani; metin: @tr("Tarih alanı"); ipucu: @tr("Doldurulacak tarih (gg.aa.yyyy)"); tiklandi => { root.alan-ekle(true); } }
                     }
 
                     // ------------------------------------ Çizim
@@ -942,10 +942,10 @@ export component Uygulama inherits BacakPencere {
                         spacing: 2px;
                         alignment: start;
 
-                        AracDugme { simge: Simge.sec; metin: "Seç"; ipucu: "Yazmaya dön (Esc)"; secili: root.cizim-araci == 0; tiklandi => { root.cizim-araci = 0; } }
-                        AracDugme { simge: Simge.kalem; metin: "Kalem"; ipucu: "Sayfaya kalemle çiz"; secili: root.cizim-araci == 1; tiklandi => { root.cizim-araci = 1; } }
-                        AracDugme { simge: Simge.fosforlu; metin: "Fosforlu"; ipucu: "Fosforlu kalemle işaretle"; secili: root.cizim-araci == 2; tiklandi => { root.cizim-araci = 2; } }
-                        AracDugme { simge: Simge.silgi; metin: "Silgi"; ipucu: "Dokunulan çizgiyi sil"; secili: root.cizim-araci == 3; tiklandi => { root.cizim-araci = 3; } }
+                        AracDugme { simge: Simge.sec; metin: @tr("Seç"); ipucu: @tr("Yazmaya dön (Esc)"); secili: root.cizim-araci == 0; tiklandi => { root.cizim-araci = 0; } }
+                        AracDugme { simge: Simge.kalem; metin: @tr("Kalem"); ipucu: @tr("Sayfaya kalemle çiz"); secili: root.cizim-araci == 1; tiklandi => { root.cizim-araci = 1; } }
+                        AracDugme { simge: Simge.fosforlu; metin: @tr("Fosforlu"); ipucu: @tr("Fosforlu kalemle işaretle"); secili: root.cizim-araci == 2; tiklandi => { root.cizim-araci = 2; } }
+                        AracDugme { simge: Simge.silgi; metin: @tr("Silgi"); ipucu: @tr("Dokunulan çizgiyi sil"); secili: root.cizim-araci == 3; tiklandi => { root.cizim-araci = 3; } }
                         Ayirac { y: (parent.height - self.height) / 2; }
 
                         for r[k] in root.cizim-renkleri: RenkDugme {
@@ -963,7 +963,7 @@ export component Uygulama inherits BacakPencere {
                         }
                         Ayirac { y: (parent.height - self.height) / 2; }
 
-                        for ad[k] in ["İnce", "Orta", "Kalın"]: KalinlikDugme {
+                        for ad[k] in [@tr("İnce"), @tr("Orta"), @tr("Kalın")]: KalinlikDugme {
                             metin: ad;
                             nokta: (k == 0 ? 4px : k == 1 ? 8px : 14px);
                             renk: root.cizim-araci == 2 ? root.cizim-renkleri[root.fosfor-renk] : root.cizim-renkleri[root.kalem-renk];
@@ -979,7 +979,7 @@ export component Uygulama inherits BacakPencere {
                         }
                         Ayirac { y: (parent.height - self.height) / 2; }
 
-                        AracDugme { simge: Simge.cizim-sil; metin: "Tümünü sil"; ipucu: "Belgedeki bütün çizimleri sil"; tiklandi => { root.cizim-temizle(); } }
+                        AracDugme { simge: Simge.cizim-sil; metin: @tr("Tümünü sil"); ipucu: @tr("Belgedeki bütün çizimleri sil"); tiklandi => { root.cizim-temizle(); } }
                     }
 
                     // ------------------------------------ Tasarım
@@ -992,32 +992,32 @@ export component Uygulama inherits BacakPencere {
                         spacing: 2px;
                         alignment: start;
 
-                        kenar-dugme := AracDugme { simge: Simge.kenar; metin: "Kenar boşlukları ▾"; ipucu: "Sayfa kenar boşlukları"; tiklandi => { kenar-menu.show(); } }
-                        yon-dugme := AracDugme { simge: Simge.yon; metin: (root.yatay ? "Yatay" : "Dikey") + " ▾"; ipucu: "Sayfa yönlendirmesi"; tiklandi => { yon-menu.show(); } }
+                        kenar-dugme := AracDugme { simge: Simge.kenar; metin: @tr("Kenar boşlukları ▾"); ipucu: @tr("Sayfa kenar boşlukları"); tiklandi => { kenar-menu.show(); } }
+                        yon-dugme := AracDugme { simge: Simge.yon; metin: (root.yatay ? @tr("Yatay") : @tr("Dikey")) + " ▾"; ipucu: @tr("Sayfa yönlendirmesi"); tiklandi => { yon-menu.show(); } }
                         sutun-dugme := AracDugme {
                             simge: Simge.sutunlar;
-                            metin: (root.sutun-sira >= 0 ? root.sutun-adlari[root.sutun-sira] + " sütun" : "Sütunlar") + " ▾";
-                            ipucu: "Sütunlar (Word'de metin sütunlara akar)";
+                            metin: (root.sutun-sira >= 0 ? @tr("{} sütun", root.sutun-adlari[root.sutun-sira]) : @tr("Sütunlar")) + " ▾";
+                            ipucu: @tr("Sütunlar (Word'de metin sütunlara akar)");
                             secili: root.sutun-sira != 0;
                             tiklandi => { sutun-menu.show(); }
                         }
                         boyut-dugme := AracDugme {
                             simge: Simge.boyut;
-                            metin: (root.boyut-sira >= 0 ? root.boyut-adlari[root.boyut-sira] : "Boyut") + " ▾";
-                            ipucu: "Kâğıt boyutu";
+                            metin: (root.boyut-sira >= 0 ? root.boyut-adlari[root.boyut-sira] : @tr("Boyut")) + " ▾";
+                            ipucu: @tr("Kâğıt boyutu");
                             tiklandi => { boyut-menu.show(); }
                         }
                         Ayirac { y: (parent.height - self.height) / 2; }
-                        AralikKutusu { baslik: "Sol girinti"; deger: root.ar-sol; etkin: root.ar-etkin; azalt => { root.aralik("sol", -1); } artir => { root.aralik("sol", 1); } }
-                        AralikKutusu { baslik: "Sağ girinti"; deger: root.ar-sag; etkin: root.ar-etkin; azalt => { root.aralik("sag", -1); } artir => { root.aralik("sag", 1); } }
-                        AralikKutusu { baslik: "Öncesinde boşluk"; deger: root.ar-once; etkin: root.ar-etkin; azalt => { root.aralik("once", -1); } artir => { root.aralik("once", 1); } }
-                        AralikKutusu { baslik: "Sonrasında boşluk"; deger: root.ar-sonra; etkin: root.ar-etkin; azalt => { root.aralik("sonra", -1); } artir => { root.aralik("sonra", 1); } }
+                        AralikKutusu { baslik: @tr("Sol girinti"); deger: root.ar-sol; etkin: root.ar-etkin; azalt => { root.aralik("sol", -1); } artir => { root.aralik("sol", 1); } }
+                        AralikKutusu { baslik: @tr("Sağ girinti"); deger: root.ar-sag; etkin: root.ar-etkin; azalt => { root.aralik("sag", -1); } artir => { root.aralik("sag", 1); } }
+                        AralikKutusu { baslik: @tr("Öncesinde boşluk"); deger: root.ar-once; etkin: root.ar-etkin; azalt => { root.aralik("once", -1); } artir => { root.aralik("once", 1); } }
+                        AralikKutusu { baslik: @tr("Sonrasında boşluk"); deger: root.ar-sonra; etkin: root.ar-etkin; azalt => { root.aralik("sonra", -1); } artir => { root.aralik("sonra", 1); } }
                         Ayirac { y: (parent.height - self.height) / 2; }
-                        AracDugme { simge: Simge.satir-no; metin: "Satır numaraları"; ipucu: "Satırları kenarda numarala"; secili: root.satir-no; tiklandi => { root.tasarim("satir-no", 0); } }
-                        AracDugme { simge: Simge.heceleme; metin: "Heceleme"; ipucu: "Otomatik heceleme: satır sonunda kelimeyi hecesinden böl"; secili: root.heceleme-acik; tiklandi => { root.heceleme(); } }
+                        AracDugme { simge: Simge.satir-no; metin: @tr("Satır numaraları"); ipucu: @tr("Satırları kenarda numarala"); secili: root.satir-no; tiklandi => { root.tasarim("satir-no", 0); } }
+                        AracDugme { simge: Simge.heceleme; metin: @tr("Heceleme"); ipucu: @tr("Otomatik heceleme: satır sonunda kelimeyi hecesinden böl"); secili: root.heceleme-acik; tiklandi => { root.heceleme(); } }
                         Ayirac { y: (parent.height - self.height) / 2; }
-                        filigran-dugme := AracDugme { simge: Simge.filigran; metin: "Filigran ▾"; ipucu: "Sayfanın arkasında soluk yazı"; secili: root.filigran != ""; tiklandi => { filigran-menu.show(); } }
-                        renk-dugme := AracDugme { simge: Simge.sayfa-rengi; metin: "Sayfa rengi ▾"; ipucu: "Sayfanın zemin rengi"; secili: root.sayfa-renk-sira >= 0; tiklandi => { renk-menu.show(); } }
+                        filigran-dugme := AracDugme { simge: Simge.filigran; metin: @tr("Filigran ▾"); ipucu: @tr("Sayfanın arkasında soluk yazı"); secili: root.filigran != ""; tiklandi => { filigran-menu.show(); } }
+                        renk-dugme := AracDugme { simge: Simge.sayfa-rengi; metin: @tr("Sayfa rengi ▾"); ipucu: @tr("Sayfanın zemin rengi"); secili: root.sayfa-renk-sira >= 0; tiklandi => { renk-menu.show(); } }
                     }
 
                     // ------------------------------------ Kaynakça
@@ -1030,19 +1030,19 @@ export component Uygulama inherits BacakPencere {
                         spacing: 2px;
                         alignment: start;
 
-                        icindekiler-dugme := AracDugme { simge: Simge.icindekiler; metin: "İçindekiler ▾"; ipucu: "Başlıklardan içindekiler tablosu"; tiklandi => { icindekiler-menu.show(); } }
+                        icindekiler-dugme := AracDugme { simge: Simge.icindekiler; metin: @tr("İçindekiler ▾"); ipucu: @tr("Başlıklardan içindekiler tablosu"); tiklandi => { icindekiler-menu.show(); } }
                         Ayirac { y: (parent.height - self.height) / 2; }
-                        AracDugme { simge: Simge.dipnot; metin: "Dipnot ekle"; ipucu: "İmlece dipnot ekle (sayfanın altında)"; tiklandi => { root.kaynakca("dipnot"); } }
-                        not-dugme := AracDugme { simge: Simge.son-not; metin: "Notlar ▾"; ipucu: "Son not, notlara git, notları sil"; tiklandi => { not-menu.show(); } }
+                        AracDugme { simge: Simge.dipnot; metin: @tr("Dipnot ekle"); ipucu: @tr("İmlece dipnot ekle (sayfanın altında)"); tiklandi => { root.kaynakca("dipnot"); } }
+                        not-dugme := AracDugme { simge: Simge.son-not; metin: @tr("Notlar ▾"); ipucu: @tr("Son not, notlara git, notları sil"); tiklandi => { not-menu.show(); } }
                         Ayirac { y: (parent.height - self.height) / 2; }
-                        AracDugme { simge: Simge.kopru; metin: "Köprü"; ipucu: "Web adresine ya da belgede bir yere bağlantı"; secili: root.imlecte-kopru; tiklandi => { root.kaynakca("kopru"); } }
-                        AracDugme { simge: Simge.yer-imi; metin: "Yer imi"; ipucu: "Paragrafa ad ver; köprü ve çapraz referans için"; tiklandi => { root.kaynakca("yer-imi"); } }
+                        AracDugme { simge: Simge.kopru; metin: @tr("Köprü"); ipucu: @tr("Web adresine ya da belgede bir yere bağlantı"); secili: root.imlecte-kopru; tiklandi => { root.kaynakca("kopru"); } }
+                        AracDugme { simge: Simge.yer-imi; metin: @tr("Yer imi"); ipucu: @tr("Paragrafa ad ver; köprü ve çapraz referans için"); tiklandi => { root.kaynakca("yer-imi"); } }
                         Ayirac { y: (parent.height - self.height) / 2; }
-                        AracDugme { simge: Simge.resim-yazisi; metin: "Resim yazısı"; ipucu: "Numaralı yazı: Şekil 1, Tablo 1…"; tiklandi => { root.kaynakca("resim-yazisi"); } }
-                        AracDugme { simge: Simge.capraz; metin: "Çapraz referans"; ipucu: "Başlık, şekil ya da yer imine başvuru"; tiklandi => { root.kaynakca("capraz"); } }
-                        figurler-dugme := AracDugme { simge: Simge.figurler; metin: "Figürler tablosu ▾"; ipucu: "Resim yazılarının listesi"; tiklandi => { figurler-menu.show(); } }
+                        AracDugme { simge: Simge.resim-yazisi; metin: @tr("Resim yazısı"); ipucu: @tr("Numaralı yazı: Şekil 1, Tablo 1…"); tiklandi => { root.kaynakca("resim-yazisi"); } }
+                        AracDugme { simge: Simge.capraz; metin: @tr("Çapraz referans"); ipucu: @tr("Başlık, şekil ya da yer imine başvuru"); tiklandi => { root.kaynakca("capraz"); } }
+                        figurler-dugme := AracDugme { simge: Simge.figurler; metin: @tr("Figürler tablosu ▾"); ipucu: @tr("Resim yazılarının listesi"); tiklandi => { figurler-menu.show(); } }
                         Ayirac { y: (parent.height - self.height) / 2; }
-                        adres-dugme := AracDugme { simge: Simge.adres-mektup; metin: "Adres mektup ▾"; ipucu: "Excel/CSV listesinden her kişiye ayrı sayfa (veli mektubu, karne notu…)"; secili: root.ab-sayi > 0; tiklandi => { adres-menu.show(); } }
+                        adres-dugme := AracDugme { simge: Simge.adres-mektup; metin: @tr("Adres mektup ▾"); ipucu: @tr("Excel/CSV listesinden her kişiye ayrı sayfa (veli mektubu, karne notu…)"); secili: root.ab-sayi > 0; tiklandi => { adres-menu.show(); } }
                     }
                     // ------------------------------------ Koruma
                     koruma-araclar := HorizontalLayout {
@@ -1054,17 +1054,17 @@ export component Uygulama inherits BacakPencere {
                         spacing: 2px;
                         alignment: start;
 
-                        AracDugme { simge: Simge.parola; metin: "Parolayla şifrele"; ipucu: "Word ile de açılır (AES-256)"; tiklandi => { root.koruma("parola"); } }
-                        AracDugme { simge: Simge.kuantum; metin: "Kişiye özel şifrele"; ipucu: "Kuantum dayanıklı (ML-KEM-768 + X25519); yalnız seçtiğiniz kişiler Yazıt ile açar"; tiklandi => { root.koruma("kisiye-ozel"); } }
-                        if root.k-sifreli: AracDugme { simge: Simge.sifre-kaldir; metin: "Şifreyi kaldır"; ipucu: "Sonraki kayıtta şifresiz yazılır"; tiklandi => { root.koruma("sifre-kaldir"); } }
+                        AracDugme { simge: Simge.parola; metin: @tr("Parolayla şifrele"); ipucu: @tr("Word ile de açılır (AES-256)"); tiklandi => { root.koruma("parola"); } }
+                        AracDugme { simge: Simge.kuantum; metin: @tr("Kişiye özel şifrele"); ipucu: @tr("Kuantum dayanıklı (ML-KEM-768 + X25519); yalnız seçtiğiniz kişiler Yazıt ile açar"); tiklandi => { root.koruma("kisiye-ozel"); } }
+                        if root.k-sifreli: AracDugme { simge: Simge.sifre-kaldir; metin: @tr("Şifreyi kaldır"); ipucu: @tr("Sonraki kayıtta şifresiz yazılır"); tiklandi => { root.koruma("sifre-kaldir"); } }
                         Ayirac { y: (parent.height - self.height) / 2; }
-                        if !root.k-korumali: AracDugme { simge: Simge.kalkan; metin: "Belgeyi koru"; ipucu: "Düzenlemeyi kısıtla (Word'de de geçerli)"; tiklandi => { root.koruma("koru"); } }
-                        if root.k-korumali: AracDugme { simge: Simge.kalkan-kaldir; metin: "Korumayı kaldır"; ipucu: "Belgeyi yeniden düzenlenebilir yap"; tiklandi => { root.koruma("koruma-kaldir"); } }
+                        if !root.k-korumali: AracDugme { simge: Simge.kalkan; metin: @tr("Belgeyi koru"); ipucu: @tr("Düzenlemeyi kısıtla (Word'de de geçerli)"); tiklandi => { root.koruma("koru"); } }
+                        if root.k-korumali: AracDugme { simge: Simge.kalkan-kaldir; metin: @tr("Korumayı kaldır"); ipucu: @tr("Belgeyi yeniden düzenlenebilir yap"); tiklandi => { root.koruma("koruma-kaldir"); } }
                         Ayirac { y: (parent.height - self.height) / 2; }
-                        AracDugme { simge: Simge.imza; metin: "Kaydederken imzala"; ipucu: "Sayısal imza (ML-DSA-65): belgenin değişmediğini ve kimden geldiğini gösterir"; secili: root.k-imzala; tiklandi => { root.koruma("imzala"); } }
-                        if root.k-eimza-var: AracDugme { simge: Simge.imza; metin: "E-imzalar"; ipucu: "UYAP evrakını kimlerin imzaladığı ve imzaların geçerliliği"; tiklandi => { root.koruma("e-imzalar"); } }
-                        AracDugme { simge: Simge.anahtar; metin: "Anahtarım"; ipucu: "Kendi anahtarınız: oluşturun, açık anahtarınızı paylaşın"; tiklandi => { root.koruma("anahtarim"); } }
-                        AracDugme { simge: Simge.kisiler; metin: "Kişiler"; ipucu: "Başkalarının açık anahtarları"; tiklandi => { root.koruma("kisiler"); } }
+                        AracDugme { simge: Simge.imza; metin: @tr("Kaydederken imzala"); ipucu: @tr("Sayısal imza (ML-DSA-65): belgenin değişmediğini ve kimden geldiğini gösterir"); secili: root.k-imzala; tiklandi => { root.koruma("imzala"); } }
+                        if root.k-eimza-var: AracDugme { simge: Simge.imza; metin: @tr("E-imzalar"); ipucu: @tr("UYAP evrakını kimlerin imzaladığı ve imzaların geçerliliği"); tiklandi => { root.koruma("e-imzalar"); } }
+                        AracDugme { simge: Simge.anahtar; metin: @tr("Anahtarım"); ipucu: @tr("Kendi anahtarınız: oluşturun, açık anahtarınızı paylaşın"); tiklandi => { root.koruma("anahtarim"); } }
+                        AracDugme { simge: Simge.kisiler; metin: @tr("Kişiler"); ipucu: @tr("Başkalarının açık anahtarları"); tiklandi => { root.koruma("kisiler"); } }
                         Ayirac { y: (parent.height - self.height) / 2; }
                         VerticalLayout {
                             alignment: center;
@@ -1092,24 +1092,24 @@ export component Uygulama inherits BacakPencere {
                         spacing: 2px;
                         alignment: start;
 
-                        AracDugme { simge: Simge.gezinti; metin: "Gezinti"; ipucu: "Başlıklar paneli: başlığa dokununca oraya gider"; secili: root.gezinti; tiklandi => { root.gorunum("gezinti"); } }
+                        AracDugme { simge: Simge.gezinti; metin: @tr("Gezinti"); ipucu: @tr("Başlıklar paneli: başlığa dokununca oraya gider"); secili: root.gezinti; tiklandi => { root.gorunum("gezinti"); } }
                         Ayirac { y: (parent.height - self.height) / 2; }
-                        AracDugme { simge: Simge.uzaklas; metin: "Uzaklaştır"; ipucu: "Uzaklaştır (Ctrl+-)"; tiklandi => { root.yakinlastir(-0.1); } }
-                        AracDugme { simge: Simge.yuzde100; metin: "%" + round(root.olcek * 100); ipucu: "Gerçek boyut (%100)"; secili: root.sigdirma == 0 && !root.oto-sigdir && root.yakinlik == 1.0; tiklandi => { root.yakinlik = 1.0; root.oto-sigdir = false; root.sigdirma = 0; } }
-                        AracDugme { simge: Simge.yakinlas; metin: "Yakınlaştır"; ipucu: "Yakınlaştır (Ctrl++)"; tiklandi => { root.yakinlastir(0.1); } }
-                        AracDugme { simge: Simge.sayfaya-sigdir; metin: "Sayfaya sığdır"; ipucu: "Bütün sayfa görünsün"; secili: root.sigdirma == 2; tiklandi => { root.sigdirma = root.sigdirma == 2 ? 0 : 2; } }
-                        AracDugme { simge: Simge.genislige-sigdir; metin: "Genişliğe sığdır"; ipucu: "Sayfa pencere genişliğini doldursun"; secili: root.sigdirma == 1; tiklandi => { root.sigdirma = root.sigdirma == 1 ? 0 : 1; } }
+                        AracDugme { simge: Simge.uzaklas; metin: @tr("Uzaklaştır"); ipucu: @tr("Uzaklaştır (Ctrl+-)"); tiklandi => { root.yakinlastir(-0.1); } }
+                        AracDugme { simge: Simge.yuzde100; metin: "%" + round(root.olcek * 100); ipucu: @tr("Gerçek boyut (%100)"); secili: root.sigdirma == 0 && !root.oto-sigdir && root.yakinlik == 1.0; tiklandi => { root.yakinlik = 1.0; root.oto-sigdir = false; root.sigdirma = 0; } }
+                        AracDugme { simge: Simge.yakinlas; metin: @tr("Yakınlaştır"); ipucu: @tr("Yakınlaştır (Ctrl++)"); tiklandi => { root.yakinlastir(0.1); } }
+                        AracDugme { simge: Simge.sayfaya-sigdir; metin: @tr("Sayfaya sığdır"); ipucu: @tr("Bütün sayfa görünsün"); secili: root.sigdirma == 2; tiklandi => { root.sigdirma = root.sigdirma == 2 ? 0 : 2; } }
+                        AracDugme { simge: Simge.genislige-sigdir; metin: @tr("Genişliğe sığdır"); ipucu: @tr("Sayfa pencere genişliğini doldursun"); secili: root.sigdirma == 1; tiklandi => { root.sigdirma = root.sigdirma == 1 ? 0 : 1; } }
                         Ayirac { y: (parent.height - self.height) / 2; }
-                        tema-dugme := AracDugme { simge: Simge.tema; metin: (root.tema-kipi == 1 ? "Açık" : root.tema-kipi == 2 ? "Koyu" : "Sistem") + " ▾"; ipucu: "Arayüz teması"; tiklandi => { tema-menu.show(); } }
-                        AracDugme { simge: Simge.koyu-belge; metin: "Koyu belge"; ipucu: "Kâğıdı koyu, yazıyı açık göster (dosya değişmez)"; secili: Kagit.koyu; tiklandi => { root.gorunum("koyu-belge"); } }
+                        tema-dugme := AracDugme { simge: Simge.tema; metin: (root.tema-kipi == 1 ? @tr("Açık") : root.tema-kipi == 2 ? @tr("Koyu") : @tr("Sistem")) + " ▾"; ipucu: @tr("Arayüz teması"); tiklandi => { tema-menu.show(); } }
+                        AracDugme { simge: Simge.koyu-belge; metin: @tr("Koyu belge"); ipucu: @tr("Kâğıdı koyu, yazıyı açık göster (dosya değişmez)"); secili: Kagit.koyu; tiklandi => { root.gorunum("koyu-belge"); } }
                         Ayirac { y: (parent.height - self.height) / 2; }
-                        AracDugme { simge: Simge.cetvel; metin: "Cetvel"; ipucu: "Yatay cetvel: kenar boşluklarını sürükleyerek değiştirin"; secili: root.cetvel; tiklandi => { root.gorunum("cetvel"); } }
-                        AracDugme { simge: Simge.durum-cubugu; metin: "Durum çubuğu"; ipucu: "Dosya adı ve kelime sayacı"; secili: root.durum-cubugu; tiklandi => { root.gorunum("durum-cubugu"); } }
-                        AracDugme { simge: Simge.serit; metin: "Şeridi sabitle"; ipucu: "Kapalıyken şerit sekmeye dokununca açılır, komuttan sonra kapanır"; secili: root.serit-sabit; tiklandi => { root.gorunum("serit-sabit"); } }
+                        AracDugme { simge: Simge.cetvel; metin: @tr("Cetvel"); ipucu: @tr("Yatay cetvel: kenar boşluklarını sürükleyerek değiştirin"); secili: root.cetvel; tiklandi => { root.gorunum("cetvel"); } }
+                        AracDugme { simge: Simge.durum-cubugu; metin: @tr("Durum çubuğu"); ipucu: @tr("Dosya adı ve kelime sayacı"); secili: root.durum-cubugu; tiklandi => { root.gorunum("durum-cubugu"); } }
+                        AracDugme { simge: Simge.serit; metin: @tr("Şeridi sabitle"); ipucu: @tr("Kapalıyken şerit sekmeye dokununca açılır, komuttan sonra kapanır"); secili: root.serit-sabit; tiklandi => { root.gorunum("serit-sabit"); } }
                         AracDugme {
                             simge: root.cubuk-altta ? Simge.cubuk-ust : Simge.cubuk-alt;
-                            metin: root.cubuk-altta ? "Şerit üste" : "Şerit alta";
-                            ipucu: "Şeridin yeri";
+                            metin: root.cubuk-altta ? @tr("Şerit üste") : @tr("Şerit alta");
+                            ipucu: @tr("Şeridin yeri");
                             tiklandi => {
                                 root.cubuk-altta = !root.cubuk-altta;
                                 root.cubuk-konum(root.cubuk-altta);
@@ -1128,23 +1128,23 @@ export component Uygulama inherits BacakPencere {
                         padding-bottom: 5px;
                         spacing: 2px;
                         alignment: start;
-                        AracDugme { simge: Simge.izle; metin: "Değişiklikleri izle"; secili: root.izle; ipucu: "Açıkken yazılan ve silinen metin işaretlenir"; tiklandi => { root.izleme("izle"); } }
-                        AracDugme { simge: Simge.onceki; metin: "Önceki"; ipucu: "Önceki değişikliği seç"; tiklandi => { root.izleme("onceki"); } }
-                        AracDugme { simge: Simge.sonraki; metin: "Sonraki"; ipucu: "Sonraki değişikliği seç"; tiklandi => { root.izleme("sonraki"); } }
-                        AracDugme { simge: Simge.tamam; metin: "Kabul et"; ipucu: "Seçili (ya da imleçteki) değişikliği kabul et"; tiklandi => { root.izleme("kabul"); } }
-                        AracDugme { simge: Simge.capraz; metin: "Reddet"; ipucu: "Seçili (ya da imleçteki) değişikliği geri çevir"; tiklandi => { root.izleme("reddet"); } }
-                        AracDugme { simge: Simge.kabul-tumu; metin: "Tümünü kabul et"; tiklandi => { root.izleme("hepsini-kabul"); } }
-                        AracDugme { simge: Simge.reddet-tumu; metin: "Tümünü reddet"; tiklandi => { root.izleme("hepsini-reddet"); } }
+                        AracDugme { simge: Simge.izle; metin: @tr("Değişiklikleri izle"); secili: root.izle; ipucu: @tr("Açıkken yazılan ve silinen metin işaretlenir"); tiklandi => { root.izleme("izle"); } }
+                        AracDugme { simge: Simge.onceki; metin: @tr("Önceki"); ipucu: @tr("Önceki değişikliği seç"); tiklandi => { root.izleme("onceki"); } }
+                        AracDugme { simge: Simge.sonraki; metin: @tr("Sonraki"); ipucu: @tr("Sonraki değişikliği seç"); tiklandi => { root.izleme("sonraki"); } }
+                        AracDugme { simge: Simge.tamam; metin: @tr("Kabul et"); ipucu: @tr("Seçili (ya da imleçteki) değişikliği kabul et"); tiklandi => { root.izleme("kabul"); } }
+                        AracDugme { simge: Simge.capraz; metin: @tr("Reddet"); ipucu: @tr("Seçili (ya da imleçteki) değişikliği geri çevir"); tiklandi => { root.izleme("reddet"); } }
+                        AracDugme { simge: Simge.kabul-tumu; metin: @tr("Tümünü kabul et"); tiklandi => { root.izleme("hepsini-kabul"); } }
+                        AracDugme { simge: Simge.reddet-tumu; metin: @tr("Tümünü reddet"); tiklandi => { root.izleme("hepsini-reddet"); } }
                         Ayirac { y: (parent.height - self.height) / 2; }
-                        AracDugme { simge: Simge.yorum; metin: "Yorum ekle"; ipucu: "Seçili metne yorum"; tiklandi => { root.izleme("yorum"); } }
-                        AracDugme { simge: Simge.yorum-sil; metin: "Yorumu sil"; ipucu: "İmleçteki ya da seçili yorumu sil"; tiklandi => { root.izleme("yorum-sil"); } }
-                        AracDugme { simge: Simge.sil; metin: "Tüm yorumları sil"; tiklandi => { root.izleme("yorumlari-sil"); } }
-                        AracDugme { simge: Simge.yorumlar; metin: "Yorumları göster"; secili: root.yorum-goster; tiklandi => { root.izleme("yorumlar"); } }
+                        AracDugme { simge: Simge.yorum; metin: @tr("Yorum ekle"); ipucu: @tr("Seçili metne yorum"); tiklandi => { root.izleme("yorum"); } }
+                        AracDugme { simge: Simge.yorum-sil; metin: @tr("Yorumu sil"); ipucu: @tr("İmleçteki ya da seçili yorumu sil"); tiklandi => { root.izleme("yorum-sil"); } }
+                        AracDugme { simge: Simge.sil; metin: @tr("Tüm yorumları sil"); tiklandi => { root.izleme("yorumlari-sil"); } }
+                        AracDugme { simge: Simge.yorumlar; metin: @tr("Yorumları göster"); secili: root.yorum-goster; tiklandi => { root.izleme("yorumlar"); } }
                         Ayirac { }
-                        AracDugme { simge: Simge.imla; metin: "Yazım denetimi"; secili: root.imla-acik; tiklandi => { root.imla("ac"); } }
-                        AracDugme { simge: Simge.duzelt; metin: "Sonraki hata"; tiklandi => { root.imla("sonraki"); } }
+                        AracDugme { simge: Simge.imla; metin: @tr("Yazım denetimi"); secili: root.imla-acik; tiklandi => { root.imla("ac"); } }
+                        AracDugme { simge: Simge.duzelt; metin: @tr("Sonraki hata"); tiklandi => { root.imla("sonraki"); } }
                         Ayirac { y: (parent.height - self.height) / 2; }
-                        AracDugme { simge: Simge.kisiler; metin: root.yazar; ipucu: "Değişiklik ve yorumlarda görünen ad"; tiklandi => { root.izleme("yazar"); } }
+                        AracDugme { simge: Simge.kisiler; metin: root.yazar; ipucu: @tr("Değişiklik ve yorumlarda görünen ad"); tiklandi => { root.izleme("yazar"); } }
                     }
 
                     // ------------------------------------ Tablo (imleç tablodayken)
@@ -1156,28 +1156,28 @@ export component Uygulama inherits BacakPencere {
                         padding-bottom: 5px;
                         spacing: 2px;
                         alignment: start;
-                        AracDugme { simge: Simge.satir-ekle; metin: "Üste satır"; tiklandi => { root.tablo("satir-ust"); } }
-                        AracDugme { simge: Simge.satir-ekle; metin: "Alta satır"; tiklandi => { root.tablo("satir-alt"); } }
-                        AracDugme { simge: Simge.sutun-ekle; metin: "Sola sütun"; tiklandi => { root.tablo("sutun-sol"); } }
-                        AracDugme { simge: Simge.sutun-ekle; metin: "Sağa sütun"; tiklandi => { root.tablo("sutun-sag"); } }
+                        AracDugme { simge: Simge.satir-ekle; metin: @tr("Üste satır"); tiklandi => { root.tablo("satir-ust"); } }
+                        AracDugme { simge: Simge.satir-ekle; metin: @tr("Alta satır"); tiklandi => { root.tablo("satir-alt"); } }
+                        AracDugme { simge: Simge.sutun-ekle; metin: @tr("Sola sütun"); tiklandi => { root.tablo("sutun-sol"); } }
+                        AracDugme { simge: Simge.sutun-ekle; metin: @tr("Sağa sütun"); tiklandi => { root.tablo("sutun-sag"); } }
                         Ayirac { y: (parent.height - self.height) / 2; }
-                        AracDugme { simge: Simge.satir-sil; metin: "Satırı sil"; tiklandi => { root.tablo("satir-sil"); } }
-                        AracDugme { simge: Simge.sutun-sil; metin: "Sütunu sil"; tiklandi => { root.tablo("sutun-sil"); } }
-                        AracDugme { simge: Simge.sil; metin: "Tabloyu sil"; tiklandi => { root.tablo("sil"); } }
+                        AracDugme { simge: Simge.satir-sil; metin: @tr("Satırı sil"); tiklandi => { root.tablo("satir-sil"); } }
+                        AracDugme { simge: Simge.sutun-sil; metin: @tr("Sütunu sil"); tiklandi => { root.tablo("sutun-sil"); } }
+                        AracDugme { simge: Simge.sil; metin: @tr("Tabloyu sil"); tiklandi => { root.tablo("sil"); } }
                         Ayirac { y: (parent.height - self.height) / 2; }
-                        AracDugme { simge: Simge.birlestir; metin: "Sağdakiyle birleştir"; tiklandi => { root.tablo("birlestir-sag"); } }
-                        AracDugme { simge: Simge.birlestir; metin: "Alttakiyle birleştir"; tiklandi => { root.tablo("birlestir-alt"); } }
-                        AracDugme { simge: Simge.kaydir; metin: "Birleşimi çöz"; tiklandi => { root.tablo("coz"); } }
+                        AracDugme { simge: Simge.birlestir; metin: @tr("Sağdakiyle birleştir"); tiklandi => { root.tablo("birlestir-sag"); } }
+                        AracDugme { simge: Simge.birlestir; metin: @tr("Alttakiyle birleştir"); tiklandi => { root.tablo("birlestir-alt"); } }
+                        AracDugme { simge: Simge.kaydir; metin: @tr("Birleşimi çöz"); tiklandi => { root.tablo("coz"); } }
                         Ayirac { y: (parent.height - self.height) / 2; }
-                        hucre-renk-dugme := AracDugme { simge: Simge.dolgu; metin: "Hücre rengi ▾"; ipucu: "Seçili hücrenin dolgusu"; tiklandi => { hucre-renk-menu.show(); } }
-                        tablo-kenar-dugme := AracDugme { simge: Simge.kenarlik; metin: "Kenarlık ▾"; ipucu: "Tablonun çizgileri"; tiklandi => { tablo-kenar-menu.show(); } }
-                        AracDugme { simge: Simge.stil; metin: "Başlık satırı"; secili: root.tablo-baslik; ipucu: "İlk satır zeminli ve kalın; her sayfada yinelenir"; tiklandi => { root.tablo("baslik"); } }
+                        hucre-renk-dugme := AracDugme { simge: Simge.dolgu; metin: @tr("Hücre rengi ▾"); ipucu: @tr("Seçili hücrenin dolgusu"); tiklandi => { hucre-renk-menu.show(); } }
+                        tablo-kenar-dugme := AracDugme { simge: Simge.kenarlik; metin: @tr("Kenarlık ▾"); ipucu: @tr("Tablonun çizgileri"); tiklandi => { tablo-kenar-menu.show(); } }
+                        AracDugme { simge: Simge.stil; metin: @tr("Başlık satırı"); secili: root.tablo-baslik; ipucu: @tr("İlk satır zeminli ve kalın; her sayfada yinelenir"); tiklandi => { root.tablo("baslik"); } }
                         Ayirac { y: (parent.height - self.height) / 2; }
-                        AracDugme { harf: "⇤⇥"; metin: "Sütunu daralt"; tiklandi => { root.tablo("daralt"); } }
-                        AracDugme { harf: "⇠⇢"; metin: "Sütunu genişlet"; tiklandi => { root.tablo("genislet"); } }
-                        AracDugme { simge: Simge.sutunlar; metin: "Sütunları eşitle"; tiklandi => { root.tablo("esitle"); } }
+                        AracDugme { harf: "⇤⇥"; metin: @tr("Sütunu daralt"); tiklandi => { root.tablo("daralt"); } }
+                        AracDugme { harf: "⇠⇢"; metin: @tr("Sütunu genişlet"); tiklandi => { root.tablo("genislet"); } }
+                        AracDugme { simge: Simge.sutunlar; metin: @tr("Sütunları eşitle"); tiklandi => { root.tablo("esitle"); } }
                         Ayirac { y: (parent.height - self.height) / 2; }
-                        AracDugme { simge: Simge.dosyadan-metin; metin: "Tabloyu metne"; ipucu: "Her satır bir paragraf olur, hücreler sekmeyle ayrılır"; tiklandi => { root.tablo("metne"); } }
+                        AracDugme { simge: Simge.dosyadan-metin; metin: @tr("Tabloyu metne"); ipucu: @tr("Her satır bir paragraf olur, hücreler sekmeyle ayrılır"); tiklandi => { root.tablo("metne"); } }
                     }
                     }
                 }
@@ -1290,7 +1290,7 @@ export component Uygulama inherits BacakPencere {
                         Text {
                             y: 8px * root.olcek;
                             width: parent.width;
-                            text: (k + 2) + ". sütun";
+                            text: @tr("{}. sütun", (k + 2));
                             color: #a0a7b4;
                             font-size: 11px * root.olcek;
                             horizontal-alignment: center;
@@ -1372,7 +1372,7 @@ export component Uygulama inherits BacakPencere {
                                 }
                                 dz-yazi := Text {
                                     x: 38px;
-                                    text: "Düzenle";
+                                    text: @tr("Düzenle");
                                     color: white;
                                     font-size: BacakTema.yazi;
                                     vertical-alignment: center;
@@ -1417,8 +1417,8 @@ export component Uygulama inherits BacakPencere {
                                     colorize: Kagit.soluk;
                                 }
                                 Text {
-                                    text: p.tur == 2 ? (p.etiket == "İçindekiler" || p.etiket == "Figürler tablosu" ? p.etiket + " — kendiliğinden oluşur; Kaynakça sekmesinden yenilenir" : p.etiket + " — Yazıt'ta düzenlenemez, olduğu gibi korunur")
-                                                     : "Korumalı: " + p.etiket;
+                                    text: p.tur == 2 ? (p.etiket == "İçindekiler" || p.etiket == "Figürler tablosu" ? @tr("{} — kendiliğinden oluşur; Kaynakça sekmesinden yenilenir", p.etiket) : @tr("{} — Yazıt'ta düzenlenemez, olduğu gibi korunur", p.etiket))
+                                                     : @tr("Korumalı: {}", p.etiket);
                                     color: Kagit.soluk;
                                     font-size: 11px * root.olcek;
                                     vertical-alignment: center;
@@ -1518,7 +1518,7 @@ export component Uygulama inherits BacakPencere {
                                     width: ss-yazi.preferred-width + 16px * root.olcek;
                                     background: Kagit.zemin;
                                     ss-yazi := Text {
-                                        text: "Sayfa sonu";
+                                        text: @tr("Sayfa sonu");
                                         color: Kagit.soluk;
                                         font-size: 11px * root.olcek;
                                         vertical-alignment: center;
@@ -1559,7 +1559,7 @@ export component Uygulama inherits BacakPencere {
                                     image-fit: fill;
                                 }
                                 if p.resim.width == 0: Text {
-                                    text: "Resim gösterilemiyor (belgede korunur)";
+                                    text: @tr("Resim gösterilemiyor (belgede korunur)");
                                     color: Kagit.soluk;
                                     font-size: 12px * root.olcek;
                                     horizontal-alignment: center;
@@ -1904,7 +1904,7 @@ export component Uygulama inherits BacakPencere {
                                     }
                                     Text {
                                         horizontal-stretch: 1;
-                                        text: (n.son ? "Son not: " : "") + n.metin;
+                                        text: (n.son ? @tr("Son not: ") : "") + n.metin;
                                         color: Kagit.koyu ? #c9ccd1 : #374151;
                                         font-size: 13px * root.olcek;
                                         wrap: word-wrap;
@@ -1988,15 +1988,15 @@ export component Uygulama inherits BacakPencere {
                             Text { text: k.yazar; color: BacakTema.metin; font-size: 13px; font-weight: 700; overflow: elide; horizontal-stretch: 1; }
                             Text { text: k.tarih; color: BacakTema.soluk; font-size: 11px; vertical-alignment: center; }
                         }
-                        if k.cozuldu: Text { text: "Çözüldü"; color: Kagit.vurgu; font-size: 11px; font-weight: 600; }
+                        if k.cozuldu: Text { text: @tr("Çözüldü"); color: Kagit.vurgu; font-size: 11px; font-weight: 600; }
                         Text { text: k.metin; color: BacakTema.metin; font-size: 13px; wrap: word-wrap; }
                         if k.secili: HorizontalLayout {
                             alignment: end;
                             spacing: 2px;
-                            if !k.yanit: AracDugme { simge: Simge.yorum; metin: "Yanıtla"; tiklandi => { root.izleme("yanitla:" + k.kimlik); } }
-                            if !k.yanit: AracDugme { simge: Simge.onay; metin: "Çözüldü"; secili: k.cozuldu; tiklandi => { root.izleme("coz:" + k.kimlik); } }
-                            AracDugme { simge: Simge.duzenle; metin: "Düzenle"; tiklandi => { root.izleme("duzenle:" + k.kimlik); } }
-                            AracDugme { simge: Simge.sil; metin: "Sil"; tiklandi => { root.izleme("sil:" + k.kimlik); } }
+                            if !k.yanit: AracDugme { simge: Simge.yorum; metin: @tr("Yanıtla"); tiklandi => { root.izleme("yanitla:" + k.kimlik); } }
+                            if !k.yanit: AracDugme { simge: Simge.onay; metin: @tr("Çözüldü"); secili: k.cozuldu; tiklandi => { root.izleme("coz:" + k.kimlik); } }
+                            AracDugme { simge: Simge.duzenle; metin: @tr("Düzenle"); tiklandi => { root.izleme("duzenle:" + k.kimlik); } }
+                            AracDugme { simge: Simge.sil; metin: @tr("Sil"); tiklandi => { root.izleme("sil:" + k.kimlik); } }
                         }
                     }
                 }
@@ -2084,7 +2084,7 @@ export component Uygulama inherits BacakPencere {
                             bul-girdi := LineEdit {
                                 min-height: 44px;
                                 horizontal-stretch: 1;
-                                placeholder-text: "Bul";
+                                placeholder-text: @tr("Bul");
                                 text <=> root.bul-aranan;
                                 edited(t) => { root.bul-ara(t); }
                                 accepted => { root.bul-git(1); }
@@ -2097,23 +2097,23 @@ export component Uygulama inherits BacakPencere {
                                 horizontal-alignment: center;
                                 vertical-alignment: center;
                             }
-                            BulDugme { metin: "↑"; ipucu: "Önceki"; tiklandi => { root.bul-git(-1); } }
-                            BulDugme { metin: "↓"; ipucu: "Sonraki (Enter)"; tiklandi => { root.bul-git(1); } }
-                            BulDugme { metin: "Aa"; ipucu: "Büyük/küçük harf duyarlı"; secili: root.bul-bk; tiklandi => { root.bul-secenek("buyuk-kucuk"); } }
-                            BulDugme { metin: "Söz"; ipucu: "Tam sözcük"; secili: root.bul-tam; tiklandi => { root.bul-secenek("tam-sozcuk"); } }
-                            BulDugme { metin: "✕"; ipucu: "Kapat (Esc)"; tiklandi => { root.bul-kapat(); } }
+                            BulDugme { metin: "↑"; ipucu: @tr("Önceki"); tiklandi => { root.bul-git(-1); } }
+                            BulDugme { metin: "↓"; ipucu: @tr("Sonraki (Enter)"); tiklandi => { root.bul-git(1); } }
+                            BulDugme { metin: @tr("Aa"); ipucu: @tr("Büyük/küçük harf duyarlı"); secili: root.bul-bk; tiklandi => { root.bul-secenek("buyuk-kucuk"); } }
+                            BulDugme { metin: @tr("Söz"); ipucu: @tr("Tam sözcük"); secili: root.bul-tam; tiklandi => { root.bul-secenek("tam-sozcuk"); } }
+                            BulDugme { metin: "✕"; ipucu: @tr("Kapat (Esc)"); tiklandi => { root.bul-kapat(); } }
                         }
                         HorizontalLayout {
                             spacing: 4px;
                             LineEdit {
                                 min-height: 44px;
                                 horizontal-stretch: 1;
-                                placeholder-text: "Şununla değiştir";
+                                placeholder-text: @tr("Şununla değiştir");
                                 text <=> root.bul-yeni;
                                 accepted => { root.bul-degistir(root.bul-yeni); }
                             }
-                            BacakDugme { metin: "Değiştir"; etkin: root.bul-aranan != ""; tiklandi => { root.bul-degistir(root.bul-yeni); } }
-                            BacakDugme { metin: "Tümünü değiştir"; etkin: root.bul-aranan != ""; tiklandi => { root.bul-tumunu(root.bul-yeni); } }
+                            BacakDugme { metin: @tr("Değiştir"); etkin: root.bul-aranan != ""; tiklandi => { root.bul-degistir(root.bul-yeni); } }
+                            BacakDugme { metin: @tr("Tümünü değiştir"); etkin: root.bul-aranan != ""; tiklandi => { root.bul-tumunu(root.bul-yeni); } }
                         }
                     }
                 }
@@ -2152,7 +2152,7 @@ export component Uygulama inherits BacakPencere {
                     text-cursor-width: 0px;
                     single-line: false;
                     accessible-role: text-input;
-                    accessible-label: "Belge";
+                    accessible-label: @tr("Belge");
                     edited => {
                         if (self.text != "") {
                             root.yaz(self.text);
@@ -2264,11 +2264,11 @@ export component Uygulama inherits BacakPencere {
                     padding: 8px;
                     spacing: 4px;
                     HorizontalLayout {
-                        Text { text: "Başlıklar"; color: BacakTema.metin; font-size: 16px; font-weight: 700; vertical-alignment: center; horizontal-stretch: 1; }
-                        KucukDugme { simge: Simge.kapat; ipucu: "Gezintiyi kapat"; tiklandi => { root.gorunum("gezinti"); } }
+                        Text { text: @tr("Başlıklar"); color: BacakTema.metin; font-size: 16px; font-weight: 700; vertical-alignment: center; horizontal-stretch: 1; }
+                        KucukDugme { simge: Simge.kapat; ipucu: @tr("Gezintiyi kapat"); tiklandi => { root.gorunum("gezinti"); } }
                     }
                     if root.basliklar.length == 0: Text {
-                        text: "Belgede başlık yok. Ana Sayfa'daki stil menüsünden Başlık 1–3 seçin.";
+                        text: @tr("Belgede başlık yok. Ana Sayfa'daki stil menüsünden Başlık 1–3 seçin.");
                         color: BacakTema.soluk;
                         wrap: word-wrap;
                         font-size: 14px;
@@ -2312,7 +2312,7 @@ export component Uygulama inherits BacakPencere {
                     padding-right: BacakTema.dolgu;
                     spacing: BacakTema.dolgu;
                     Text {
-                        text: root.dosya-adi + (root.degisik ? "  •  kaydedilmedi" : "");
+                        text: root.dosya-adi + (root.degisik ? @tr("  •  kaydedilmedi") : "");
                         color: BacakTema.soluk;
                         font-size: BacakTema.yazi-kucuk;
                         vertical-alignment: center;
@@ -2392,14 +2392,14 @@ export component Uygulama inherits BacakPencere {
             spacing: 28px;
             padding: 24px;
             Text {
-                text: "Yazıt";
+                text: @tr("Yazıt");
                 color: BacakTema.metin;
                 font-size: 34px;
                 font-weight: 700;
                 horizontal-alignment: center;
             }
             Text {
-                text: "Ne hazırlamak istersiniz?";
+                text: @tr("Ne hazırlamak istersiniz?");
                 color: BacakTema.soluk;
                 font-size: 18px;
                 horizontal-alignment: center;
@@ -2409,25 +2409,25 @@ export component Uygulama inherits BacakPencere {
                 spacing: 24px;
                 BaslangicKarti {
                     simge: Simge.dosya;
-                    baslik: "Metin";
-                    aciklama: "Yazı, ödev, dilekçe (DOCX, ODT)";
+                    baslik: @tr("Metin");
+                    aciklama: @tr("Yazı, ödev, dilekçe (DOCX, ODT)");
                     tiklandi => { Yazit.yeni-sekme(0); }
                 }
                 BaslangicKarti {
                     simge: Simge.tablo;
-                    baslik: "Hesap Tablosu";
-                    aciklama: "Not çizelgesi, hesap (XLSX, CSV)";
+                    baslik: @tr("Hesap Tablosu");
+                    aciklama: @tr("Not çizelgesi, hesap (XLSX, CSV)");
                     tiklandi => { Yazit.yeni-sekme(1); }
                 }
                 BaslangicKarti {
                     simge: Simge.sunum;
-                    baslik: "Sunum";
-                    aciklama: "Ders sunusu, slayt (PPTX, ODP)";
+                    baslik: @tr("Sunum");
+                    aciklama: @tr("Ders sunusu, slayt (PPTX, ODP)");
                     tiklandi => { Yazit.yeni-sekme(2); }
                 }
             }
             Text {
-                text: "Şablondan başla";
+                text: @tr("Şablondan başla");
                 color: BacakTema.soluk;
                 font-size: 16px;
                 horizontal-alignment: center;
@@ -2462,15 +2462,15 @@ export component Uygulama inherits BacakPencere {
                 alignment: center;
                 spacing: BacakTema.bosluk;
                 if Yazit.sekmeler.length > 0: BacakDugme {
-                    metin: "Vazgeç";
+                    metin: @tr("Vazgeç");
                     tiklandi => { Yazit.baslangic = false; }
                 }
                 BacakDugme {
-                    metin: "Dosya aç";
+                    metin: @tr("Dosya aç");
                     tiklandi => { root.ac(); }
                 }
                 BacakDugme {
-                    metin: "Hakkında";
+                    metin: @tr("Hakkında");
                     tiklandi => { Yazit.hakkinda = true; }
                 }
             }
@@ -2574,7 +2574,7 @@ export component Uygulama inherits BacakPencere {
                 spacing: 4px;
                 Text {
                     height: 22px;
-                    text: root.tablo-secim-r > 0 ? root.tablo-secim-r + " satır × " + root.tablo-secim-c + " sütun" : "Boyutu seçin";
+                    text: root.tablo-secim-r > 0 ? @tr("{} satır × {} sütun", root.tablo-secim-r, root.tablo-secim-c) : @tr("Boyutu seçin");
                     color: BacakTema.metin;
                     font-size: BacakTema.yazi;
                     horizontal-alignment: center;
@@ -2612,8 +2612,8 @@ export component Uygulama inherits BacakPencere {
                     }
                 }
                 MenuAyirac { }
-                MenuSatiri { simge: Simge.tablo; metin: "Büyük tablo (10 × 4)"; tiklandi => { root.tablo("ekle:10x4"); } }
-                MenuSatiri { simge: Simge.dosyadan-metin; metin: "Seçili metni tabloya dönüştür"; tiklandi => { root.tablo("metinden"); } }
+                MenuSatiri { simge: Simge.tablo; metin: @tr("Büyük tablo (10 × 4)"); tiklandi => { root.tablo("ekle:10x4"); } }
+                MenuSatiri { simge: Simge.dosyadan-metin; metin: @tr("Seçili metni tabloya dönüştür"); tiklandi => { root.tablo("metinden"); } }
             }
         }
     }
@@ -2626,14 +2626,14 @@ export component Uygulama inherits BacakPencere {
         AcilirKart {
             VerticalLayout {
                 padding: 4px;
-                MenuSatiri { simge: Simge.bos; metin: "Dolgu yok"; tiklandi => { root.tablo("dolgu:"); } }
+                MenuSatiri { simge: Simge.bos; metin: @tr("Dolgu yok"); tiklandi => { root.tablo("dolgu:"); } }
                 MenuAyirac { }
                 for satir[yy] in 2: HorizontalLayout {
                     padding-left: 4px;
                     for r[xx] in 4: RenkDugme {
                         renk: [#E7EEF8, #DEEBF7, #E2F0D9, #FFF2CC, #FBE5D6, #F2F2F2, #D9D9D9, #FCE4EC][yy * 4 + xx];
-                        ad: ["Açık mavi", "Mavi", "Yeşil", "Sarı", "Turuncu", "Açık gri", "Gri", "Pembe"][yy * 4 + xx];
-                        tiklandi => { root.tablo("dolgu:" + ["E7EEF8", "DEEBF7", "E2F0D9", "FFF2CC", "FBE5D6", "F2F2F2", "D9D9D9", "FCE4EC"][yy * 4 + xx]); }
+                        ad: [@tr("Açık mavi"), @tr("Mavi"), @tr("Yeşil"), @tr("Sarı"), @tr("Turuncu"), @tr("Açık gri"), @tr("Gri"), @tr("Pembe")][yy * 4 + xx];
+                        tiklandi => { root.tablo("dolgu:" + [@tr("E7EEF8"), @tr("DEEBF7"), "E2F0D9", @tr("FFF2CC"), @tr("FBE5D6"), "F2F2F2", "D9D9D9", @tr("FCE4EC")][yy * 4 + xx]); }
                     }
                 }
             }
@@ -2648,7 +2648,7 @@ export component Uygulama inherits BacakPencere {
         AcilirKart {
             VerticalLayout {
                 padding: 4px;
-                for t[n] in ["Bütün çizgiler", "Yalnız dış çerçeve", "Yalnız yatay çizgiler", "Çizgisiz"]: MenuSatiri {
+                for t[n] in [@tr("Bütün çizgiler"), @tr("Yalnız dış çerçeve"), @tr("Yalnız yatay çizgiler"), @tr("Çizgisiz")]: MenuSatiri {
                     simge: root.tablo-kenar == n ? Simge.tamam : Simge.bos;
                     metin: t;
                     tiklandi => { root.tablo("kenar:" + n); }
@@ -2738,7 +2738,7 @@ export component Uygulama inherits BacakPencere {
                         border-width: n == 2 ? 2.5px : 1px;
                         border-color: root.kutu-cerceveleri[n];
                         Text {
-                            text: n == 3 ? "“…”" : "Abc";
+                            text: n == 3 ? "“…”" : @tr("Abc");
                             color: n == 1 ? #1F3864 : n == 3 ? #595959 : #1a1c22;
                             font-italic: n == 3;
                             font-size: 12px;
@@ -2767,11 +2767,11 @@ export component Uygulama inherits BacakPencere {
                         width: 56px;
                         background: #ffffff;
                         border-radius: 4px;
-                        if root.sanat-golgeleri[n]: Text { x: 2px; y: 2px; width: parent.width; height: parent.height; text: "Aa"; color: #00000045; font-size: 26px; font-weight: 800; horizontal-alignment: center; vertical-alignment: center; }
+                        if root.sanat-golgeleri[n]: Text { x: 2px; y: 2px; width: parent.width; height: parent.height; text: @tr("Aa"); color: #00000045; font-size: 26px; font-weight: 800; horizontal-alignment: center; vertical-alignment: center; }
                         Text {
                             width: parent.width;
                             height: parent.height;
-                            text: "Aa";
+                            text: @tr("Aa");
                             color: n == 2 ? #ffffff : root.sanat-renkleri[n];
                             stroke: root.sanat-konturlari[n];
                             stroke-width: n == 2 || n == 4 ? 1.2px : 0px;
@@ -2794,13 +2794,13 @@ export component Uygulama inherits BacakPencere {
         AcilirKart {
             VerticalLayout {
                 padding: 4px;
-                for ad[n] in ["Yok", "Metne bırakılmış", "Kenar boşluğunda"]: GaleriSatiri {
+                for ad[n] in [@tr("Yok"), @tr("Metne bırakılmış"), @tr("Kenar boşluğunda")]: GaleriSatiri {
                     metin: ad;
                     secili: root.ap.buyuk == n;
                     tiklandi => { root.buyuk-harf(n); }
                     Text {
                         x: n == 2 ? 0px : 8px;
-                        text: n == 0 ? "Aa" : "A";
+                        text: n == 0 ? @tr("Aa") : "A";
                         color: BacakTema.metin;
                         font-size: n == 0 ? 16px : 30px;
                         vertical-alignment: center;
@@ -2820,8 +2820,8 @@ export component Uygulama inherits BacakPencere {
             VerticalLayout {
                 padding: 4px;
                 GaleriSatiri {
-                    metin: "Yeni denklem";
-                    alt-metin: "Kendiniz yazın";
+                    metin: @tr("Yeni denklem");
+                    alt-metin: @tr("Kendiniz yazın");
                     tiklandi => { root.denklem-ekle(-1); }
                     Image { x: 16px; width: 24px; height: 24px; y: 14px; source: Simge.denklem; colorize: BacakTema.metin; }
                 }
@@ -2902,7 +2902,7 @@ export component Uygulama inherits BacakPencere {
         AcilirKart {
             VerticalLayout {
                 padding: 4px;
-                MenuSatiri { simge: root.b-renk.alpha == 0 ? Simge.tamam : Simge.bos; metin: "Otomatik"; tiklandi => { root.karakter("renk", -1); } }
+                MenuSatiri { simge: root.b-renk.alpha == 0 ? Simge.tamam : Simge.bos; metin: @tr("Otomatik"); tiklandi => { root.karakter("renk", -1); } }
                 MenuAyirac { }
                 for satir[y] in 2: HorizontalLayout {
                     padding-left: 4px;
@@ -2925,7 +2925,7 @@ export component Uygulama inherits BacakPencere {
         AcilirKart {
             VerticalLayout {
                 padding: 4px;
-                MenuSatiri { simge: root.b-vurgu.alpha == 0 ? Simge.tamam : Simge.bos; metin: "Vurgu yok"; tiklandi => { root.karakter("vurgu", -1); } }
+                MenuSatiri { simge: root.b-vurgu.alpha == 0 ? Simge.tamam : Simge.bos; metin: @tr("Vurgu yok"); tiklandi => { root.karakter("vurgu", -1); } }
                 MenuAyirac { }
                 for satir[y] in 2: HorizontalLayout {
                     padding-left: 4px;
@@ -2948,10 +2948,10 @@ export component Uygulama inherits BacakPencere {
         AcilirKart {
             VerticalLayout {
                 padding: 4px;
-                MenuSatiri { metin: "Cümle düzeni."; tiklandi => { root.karakter("harf", 0); } }
-                MenuSatiri { metin: "küçük harf"; tiklandi => { root.karakter("harf", 1); } }
-                MenuSatiri { metin: "BÜYÜK HARF"; tiklandi => { root.karakter("harf", 2); } }
-                MenuSatiri { metin: "Her Sözcüğün İlk Harfi Büyük"; tiklandi => { root.karakter("harf", 3); } }
+                MenuSatiri { metin: @tr("Cümle düzeni."); tiklandi => { root.karakter("harf", 0); } }
+                MenuSatiri { metin: @tr("küçük harf"); tiklandi => { root.karakter("harf", 1); } }
+                MenuSatiri { metin: @tr("BÜYÜK HARF"); tiklandi => { root.karakter("harf", 2); } }
+                MenuSatiri { metin: @tr("Her Sözcüğün İlk Harfi Büyük"); tiklandi => { root.karakter("harf", 3); } }
             }
         }
     }
@@ -2964,9 +2964,9 @@ export component Uygulama inherits BacakPencere {
         AcilirKart {
             VerticalLayout {
                 padding: 4px;
-                MenuSatiri { metin: "Sistem"; sag: "masaüstüne uyar"; secili: root.tema-kipi == 0; tiklandi => { root.gorunum("tema-sistem"); } }
-                MenuSatiri { metin: "Açık"; secili: root.tema-kipi == 1; tiklandi => { root.gorunum("tema-acik"); } }
-                MenuSatiri { metin: "Koyu"; secili: root.tema-kipi == 2; tiklandi => { root.gorunum("tema-koyu"); } }
+                MenuSatiri { metin: @tr("Sistem"); sag: @tr("masaüstüne uyar"); secili: root.tema-kipi == 0; tiklandi => { root.gorunum("tema-sistem"); } }
+                MenuSatiri { metin: @tr("Açık"); secili: root.tema-kipi == 1; tiklandi => { root.gorunum("tema-acik"); } }
+                MenuSatiri { metin: @tr("Koyu"); secili: root.tema-kipi == 2; tiklandi => { root.gorunum("tema-koyu"); } }
             }
         }
     }
@@ -2979,9 +2979,9 @@ export component Uygulama inherits BacakPencere {
         AcilirKart {
             VerticalLayout {
                 padding: 4px;
-                MenuSatiri { simge: Simge.icindekiler; metin: "Ekle"; sag: "Başlık 1–3"; tiklandi => { root.kaynakca("icindekiler"); } }
-                MenuSatiri { simge: Simge.yinele; metin: "Yenile"; tiklandi => { root.kaynakca("icindekiler-yenile"); } }
-                MenuSatiri { simge: Simge.sil; metin: "Kaldır"; tiklandi => { root.kaynakca("icindekiler-kaldir"); } }
+                MenuSatiri { simge: Simge.icindekiler; metin: @tr("Ekle"); sag: @tr("Başlık 1–3"); tiklandi => { root.kaynakca("icindekiler"); } }
+                MenuSatiri { simge: Simge.yinele; metin: @tr("Yenile"); tiklandi => { root.kaynakca("icindekiler-yenile"); } }
+                MenuSatiri { simge: Simge.sil; metin: @tr("Kaldır"); tiklandi => { root.kaynakca("icindekiler-kaldir"); } }
             }
         }
     }
@@ -2994,11 +2994,11 @@ export component Uygulama inherits BacakPencere {
         AcilirKart {
             VerticalLayout {
                 padding: 4px;
-                MenuSatiri { simge: Simge.son-not; metin: "Son not ekle"; tiklandi => { root.kaynakca("son-not"); } }
-                MenuSatiri { simge: Simge.dipnot; metin: "Dipnotlara git"; tiklandi => { root.kaynakca("dipnotlara-git"); } }
-                MenuSatiri { simge: Simge.son-not; metin: "Son notlara git"; tiklandi => { root.kaynakca("son-notlara-git"); } }
+                MenuSatiri { simge: Simge.son-not; metin: @tr("Son not ekle"); tiklandi => { root.kaynakca("son-not"); } }
+                MenuSatiri { simge: Simge.dipnot; metin: @tr("Dipnotlara git"); tiklandi => { root.kaynakca("dipnotlara-git"); } }
+                MenuSatiri { simge: Simge.son-not; metin: @tr("Son notlara git"); tiklandi => { root.kaynakca("son-notlara-git"); } }
                 MenuAyirac { }
-                MenuSatiri { simge: Simge.sil; metin: "Tüm notları sil"; tiklandi => { root.kaynakca("notlari-sil"); } }
+                MenuSatiri { simge: Simge.sil; metin: @tr("Tüm notları sil"); tiklandi => { root.kaynakca("notlari-sil"); } }
             }
         }
     }
@@ -3011,8 +3011,8 @@ export component Uygulama inherits BacakPencere {
         AcilirKart {
             VerticalLayout {
                 padding: 4px;
-                MenuSatiri { simge: Simge.figurler; metin: "Ekle…"; tiklandi => { root.kaynakca("figurler"); } }
-                MenuSatiri { simge: Simge.yinele; metin: "Yenile"; tiklandi => { root.kaynakca("figurler-yenile"); } }
+                MenuSatiri { simge: Simge.figurler; metin: @tr("Ekle…"); tiklandi => { root.kaynakca("figurler"); } }
+                MenuSatiri { simge: Simge.yinele; metin: @tr("Yenile"); tiklandi => { root.kaynakca("figurler-yenile"); } }
             }
         }
     }
@@ -3062,7 +3062,7 @@ export component Uygulama inherits BacakPencere {
                 padding: 4px;
                 for k[n] in ["dis", "ust", "alt", "sol", "sag"]: MenuSatiri {
                     simge: Simge.kenarlik;
-                    metin: ["Dış kenarlıklar", "Üst kenarlık", "Alt kenarlık", "Sol kenarlık", "Sağ kenarlık"][n];
+                    metin: [@tr("Dış kenarlıklar"), @tr("Üst kenarlık"), @tr("Alt kenarlık"), @tr("Sol kenarlık"), @tr("Sağ kenarlık")][n];
                     secili: n == 0 ? Math.mod(root.ap.kenar, 16) == 15 && root.ap.kenar >= 64 : root.ap.kenar >= 64 && Math.mod(Math.floor(Math.mod(root.ap.kenar, 16) / [1, 1, 2, 4, 8][n]), 2) == 1;
                     tiklandi => {
                         root.kenar-komut(k);
@@ -3072,7 +3072,7 @@ export component Uygulama inherits BacakPencere {
                 MenuAyirac { }
                 MenuSatiri {
                     simge: Simge.bos;
-                    metin: "Kenarlık ve gölge yok";
+                    metin: @tr("Kenarlık ve gölge yok");
                     tiklandi => {
                         root.kenar-komut("yok");
                         kenarlik-menu.close();
@@ -3090,15 +3090,15 @@ export component Uygulama inherits BacakPencere {
         AcilirKart {
             VerticalLayout {
                 padding: 4px;
-                MenuSatiri { simge: Simge.bos; metin: "Gölge yok"; tiklandi => { root.kenar-komut("golge:"); golge-menu.close(); } }
+                MenuSatiri { simge: Simge.bos; metin: @tr("Gölge yok"); tiklandi => { root.kenar-komut("golge:"); golge-menu.close(); } }
                 MenuAyirac { }
                 for satir[yy] in 2: HorizontalLayout {
                     padding-left: 4px;
                     for r[xx] in 4: RenkDugme {
                         renk: [#E7EEF8, #DEEBF7, #E2F0D9, #FFF2CC, #FBE5D6, #F2F2F2, #D9D9D9, #FCE4EC][yy * 4 + xx];
-                        ad: ["Açık mavi", "Mavi", "Yeşil", "Sarı", "Turuncu", "Açık gri", "Gri", "Pembe"][yy * 4 + xx];
+                        ad: [@tr("Açık mavi"), @tr("Mavi"), @tr("Yeşil"), @tr("Sarı"), @tr("Turuncu"), @tr("Açık gri"), @tr("Gri"), @tr("Pembe")][yy * 4 + xx];
                         tiklandi => {
-                            root.kenar-komut("golge:" + ["E7EEF8", "DEEBF7", "E2F0D9", "FFF2CC", "FBE5D6", "F2F2F2", "D9D9D9", "FCE4EC"][yy * 4 + xx]);
+                            root.kenar-komut("golge:" + [@tr("E7EEF8"), @tr("DEEBF7"), "E2F0D9", @tr("FFF2CC"), @tr("FBE5D6"), "F2F2F2", "D9D9D9", @tr("FCE4EC")][yy * 4 + xx]);
                             golge-menu.close();
                         }
                     }
@@ -3115,7 +3115,7 @@ export component Uygulama inherits BacakPencere {
         AcilirKart {
             VerticalLayout {
                 padding: 4px;
-                for ad[i] in ["Sonraki sayfa", "Sürekli (aynı sayfada)", "Çift sayfa", "Tek sayfa"]: MenuSatiri {
+                for ad[i] in [@tr("Sonraki sayfa"), @tr("Sürekli (aynı sayfada)"), @tr("Çift sayfa"), @tr("Tek sayfa")]: MenuSatiri {
                     metin: ad;
                     tiklandi => { root.bolum-ekle(i); bolum-menu.close(); }
                 }
@@ -3132,13 +3132,13 @@ export component Uygulama inherits BacakPencere {
             VerticalLayout {
                 padding: 4px;
                 MenuSatiri {
-                    metin: root.ab-sayi > 0 ? "Veri: " + root.ab-dosya + " (" + root.ab-sayi + " kayıt)…" : "Veri dosyası seç (XLSX, CSV)…";
+                    metin: root.ab-sayi > 0 ? @tr("Veri: {} ({} kayıt)…", root.ab-dosya, root.ab-sayi) : @tr("Veri dosyası seç (XLSX, CSV)…");
                     tiklandi => { root.adres-mektup("veri"); adres-menu.close(); }
                 }
                 Text {
                     visible: root.ab-sayi > 0;
                     height: root.ab-sayi > 0 ? 30px : 0px;
-                    text: "   Alan ekle (imlece «Alan»):";
+                    text: @tr("   Alan ekle (imlece «Alan»):");
                     color: BacakTema.soluk;
                     font-size: 13px;
                     vertical-alignment: center;
@@ -3150,13 +3150,13 @@ export component Uygulama inherits BacakPencere {
                 MenuSatiri {
                     visible: root.ab-sayi > 0;
                     height: root.ab-sayi > 0 ? 48px : 0px;
-                    metin: "Birleştir: yeni belgede " + root.ab-sayi + " sayfa";
+                    metin: @tr("Birleştir: yeni belgede {} sayfa", root.ab-sayi);
                     tiklandi => { root.adres-mektup("birlestir"); adres-menu.close(); }
                 }
                 MenuSatiri {
                     visible: root.ab-sayi > 0;
                     height: root.ab-sayi > 0 ? 48px : 0px;
-                    metin: "Veriyi kaldır";
+                    metin: @tr("Veriyi kaldır");
                     tiklandi => { root.adres-mektup("kaldir"); adres-menu.close(); }
                 }
             }
@@ -3172,7 +3172,7 @@ export component Uygulama inherits BacakPencere {
             VerticalLayout {
                 padding: 4px;
                 for k in [100, 115, 150, 200, 250, 300]: MenuSatiri {
-                    metin: (k == 100 ? "1,0" : k == 115 ? "1,15" : k == 150 ? "1,5" : k == 200 ? "2,0" : k == 250 ? "2,5" : "3,0") + (k == 100 ? "  (tek)" : k == 200 ? "  (çift)" : "");
+                    metin: (k == 100 ? "1,0" : k == 115 ? "1,15" : k == 150 ? "1,5" : k == 200 ? "2,0" : k == 250 ? "2,5" : "3,0") + (k == 100 ? @tr("  (tek)") : k == 200 ? @tr("  (çift)") : "");
                     secili: root.ap.satir-kat == k;
                     tiklandi => {
                         root.aralik("satir", k);
@@ -3195,7 +3195,7 @@ export component Uygulama inherits BacakPencere {
                     visible: n > 0;
                     height: n > 0 ? 52px : 0px;
                     metin: ad;
-                    alt-metin: n == 6 ? "Hukuki: üst numaralar da yazılır" : "Tab ile alt düzey";
+                    alt-metin: n == 6 ? @tr("Hukuki: üst numaralar da yazılır") : @tr("Tab ile alt düzey");
                     secili: root.ap.liste-sema == n;
                     tiklandi => { root.liste("sema:" + n); }
                     Rectangle {
@@ -3264,7 +3264,7 @@ export component Uygulama inherits BacakPencere {
         AcilirKart {
             VerticalLayout {
                 padding: 4px;
-                for ad[n] in ["Dikey", "Yatay"]: GaleriSatiri {
+                for ad[n] in [@tr("Dikey"), @tr("Yatay")]: GaleriSatiri {
                     metin: ad;
                     secili: (n == 1) == root.yatay;
                     tiklandi => { root.tasarim("yon", n); }
@@ -3325,14 +3325,14 @@ export component Uygulama inherits BacakPencere {
                 MenuAyirac { }
                 MenuSatiri {
                     simge: root.filigran != "" && root.filigran-sira < 0 ? Simge.tamam : Simge.duzenle;
-                    metin: "Kendi yazınız…";
+                    metin: @tr("Kendi yazınız…");
                     tiklandi => { root.filigran-ozel(); }
                 }
                 MenuAyirac { }
-                MenuSatiri { simge: root.filigran-capraz ? Simge.tamam : Simge.bos; metin: "Çapraz"; etkin: root.filigran != ""; tiklandi => { root.tasarim("filigran-yon", 1); } }
-                MenuSatiri { simge: root.filigran-capraz ? Simge.bos : Simge.tamam; metin: "Yatay"; etkin: root.filigran != ""; tiklandi => { root.tasarim("filigran-yon", 0); } }
+                MenuSatiri { simge: root.filigran-capraz ? Simge.tamam : Simge.bos; metin: @tr("Çapraz"); etkin: root.filigran != ""; tiklandi => { root.tasarim("filigran-yon", 1); } }
+                MenuSatiri { simge: root.filigran-capraz ? Simge.bos : Simge.tamam; metin: @tr("Yatay"); etkin: root.filigran != ""; tiklandi => { root.tasarim("filigran-yon", 0); } }
                 MenuAyirac { }
-                MenuSatiri { simge: Simge.sil; metin: "Filigranı kaldır"; etkin: root.filigran != ""; tiklandi => { root.tasarim("filigran", -1); } }
+                MenuSatiri { simge: Simge.sil; metin: @tr("Filigranı kaldır"); etkin: root.filigran != ""; tiklandi => { root.tasarim("filigran", -1); } }
             }
         }
     }
@@ -3345,7 +3345,7 @@ export component Uygulama inherits BacakPencere {
         AcilirKart {
             VerticalLayout {
                 padding: 4px;
-                MenuSatiri { simge: root.sayfa-renk-sira < 0 ? Simge.tamam : Simge.bos; metin: "Renk yok"; tiklandi => { root.tasarim("renk", -1); } }
+                MenuSatiri { simge: root.sayfa-renk-sira < 0 ? Simge.tamam : Simge.bos; metin: @tr("Renk yok"); tiklandi => { root.tasarim("renk", -1); } }
                 MenuAyirac { }
                 for satir[y] in 2: HorizontalLayout {
                     padding-left: 4px;
@@ -3377,11 +3377,11 @@ export component Uygulama inherits BacakPencere {
                 MenuAyirac { }
                 for b[n] in root.numara-bicimleri: MenuSatiri {
                     simge: (root.ust-no == b || root.alt-no == b || ((root.ust-no == "Sayfa 1 / 1" || root.alt-no == "Sayfa 1 / 1") && n == 2)) ? Simge.tamam : Simge.bos;
-                    metin: "Biçim: " + b;
+                    metin: @tr("Biçim: {}", b);
                     tiklandi => { root.numara-bicimi(n); }
                 }
                 MenuAyirac { }
-                MenuSatiri { simge: Simge.sil; metin: "Sayfa numarasını kaldır"; etkin: root.ust-no != "" || root.alt-no != ""; tiklandi => { root.sayfa-numarasi(-1); } }
+                MenuSatiri { simge: Simge.sil; metin: @tr("Sayfa numarasını kaldır"); etkin: root.ust-no != "" || root.alt-no != ""; tiklandi => { root.sayfa-numarasi(-1); } }
             }
         }
     }
@@ -3403,7 +3403,7 @@ export component Uygulama inherits BacakPencere {
                     Image { x: 16px; width: 22px; height: 22px; y: 15px; source: root.paragraflar[root.liste-sira].nesne-deger == s ? Simge.tamam : Simge.bos; colorize: BacakTema.metin; }
                 }
                 if liste-menu.kutu: GaleriSatiri {
-                    metin: "Başka değer yaz…";
+                    metin: @tr("Başka değer yaz…");
                     tiklandi => { root.liste-baska(root.liste-sira); }
                     Image { x: 16px; width: 22px; height: 22px; y: 15px; source: Simge.duzenle; colorize: BacakTema.metin; }
                 }
@@ -3441,12 +3441,12 @@ export component Uygulama inherits BacakPencere {
                     padding-bottom: 6px;
                     spacing: 0px;
                     alignment: space-between;
-                    SeritDugme { metin: "K"; ipucu: "Kalın"; kalin: true; secili: root.b-kalin; tiklandi => { root.bicim("kalin", 0); } }
-                    SeritDugme { metin: "İ"; ipucu: "İtalik"; italik: true; secili: root.b-italik; tiklandi => { root.bicim("italik", 0); } }
-                    SeritDugme { metin: "A"; ipucu: "Altı çizili"; alti: true; secili: root.b-alti; tiklandi => { root.bicim("alti", 0); } }
-                    SeritDugme { simge: Simge.sola; ipucu: "Sola yasla"; secili: root.ap.hiza == 0; tiklandi => { root.bicim("hiza", 0); } }
-                    SeritDugme { simge: Simge.orta; ipucu: "Ortala"; secili: root.ap.hiza == 1; tiklandi => { root.bicim("hiza", 1); } }
-                    SeritDugme { simge: Simge.saga; ipucu: "Sağa yasla"; secili: root.ap.hiza == 2; tiklandi => { root.bicim("hiza", 2); } }
+                    SeritDugme { metin: "K"; ipucu: @tr("Kalın"); kalin: true; secili: root.b-kalin; tiklandi => { root.bicim("kalin", 0); } }
+                    SeritDugme { metin: @tr("İ"); ipucu: @tr("İtalik"); italik: true; secili: root.b-italik; tiklandi => { root.bicim("italik", 0); } }
+                    SeritDugme { metin: "A"; ipucu: @tr("Altı çizili"); alti: true; secili: root.b-alti; tiklandi => { root.bicim("alti", 0); } }
+                    SeritDugme { simge: Simge.sola; ipucu: @tr("Sola yasla"); secili: root.ap.hiza == 0; tiklandi => { root.bicim("hiza", 0); } }
+                    SeritDugme { simge: Simge.orta; ipucu: @tr("Ortala"); secili: root.ap.hiza == 1; tiklandi => { root.bicim("hiza", 1); } }
+                    SeritDugme { simge: Simge.saga; ipucu: @tr("Sağa yasla"); secili: root.ap.hiza == 2; tiklandi => { root.bicim("hiza", 2); } }
                 }
                 MenuAyirac { }
 
@@ -3458,44 +3458,44 @@ export component Uygulama inherits BacakPencere {
                     }
                     if root.imla-oneriler.length == 0: MenuSatiri {
                         simge: Simge.duzelt;
-                        metin: "Öneri yok";
+                        metin: @tr("Öneri yok");
                     }
-                    MenuSatiri { simge: Simge.gizle; metin: "Yok say"; tiklandi => { root.menu-imla("yoksay"); } }
-                    MenuSatiri { simge: Simge.sozluge-ekle; metin: "Sözlüğe ekle"; tiklandi => { root.menu-imla("ekle"); } }
+                    MenuSatiri { simge: Simge.gizle; metin: @tr("Yok say"); tiklandi => { root.menu-imla("yoksay"); } }
+                    MenuSatiri { simge: Simge.sozluge-ekle; metin: @tr("Sözlüğe ekle"); tiklandi => { root.menu-imla("ekle"); } }
                     MenuAyirac { }
                 }
                 if root.menu-sayfa == 0: VerticalLayout {
                     if root.ap.tur == 1: MenuSatiri {
                         simge: Simge.kilit-ac;
-                        metin: "Düzenlemeye aç";
+                        metin: @tr("Düzenlemeye aç");
                         // Kök işlevden: menü kapanınca bu satır yok edilir, işleyici yarıda kalmasın.
                         tiklandi => { root.menu-kilidi-ac(); }
                     }
                     if root.ap.blok == 4: MenuSatiri {
                         simge: Simge.duzenle;
-                        metin: "Düzenle";
+                        metin: @tr("Düzenle");
                         tiklandi => { root.menu-nesne-duzenle(); }
                     }
                     if root.ap.tur == 2: MenuSatiri {
                         simge: Simge.sil;
-                        metin: "Sil";
-                        sag: root.ap.blok != 0 ? "Del" : "";
+                        metin: @tr("Sil");
+                        sag: root.ap.blok != 0 ? @tr("Del") : "";
                         tiklandi => { root.menu-blok-sil(); }
                     }
                     if root.ap.tur != 0: MenuAyirac { }
-                    if root.imlecte-kopru: MenuSatiri { simge: Simge.kopru; metin: "Bağlantıyı aç"; tiklandi => { root.menu-kaynakca("kopru-git"); } }
-                    if root.imlecte-kopru: MenuSatiri { simge: Simge.duzenle; metin: "Köprüyü düzenle"; tiklandi => { root.menu-kaynakca("kopru"); } }
+                    if root.imlecte-kopru: MenuSatiri { simge: Simge.kopru; metin: @tr("Bağlantıyı aç"); tiklandi => { root.menu-kaynakca("kopru-git"); } }
+                    if root.imlecte-kopru: MenuSatiri { simge: Simge.duzenle; metin: @tr("Köprüyü düzenle"); tiklandi => { root.menu-kaynakca("kopru"); } }
                     if root.imlecte-kopru: MenuAyirac { }
-                    MenuSatiri { simge: Simge.kes; metin: "Kes"; sag: "Ctrl+X"; etkin: root.secim-var && root.ap.tur == 0; tiklandi => { root.menu-komut("kes"); } }
-                    MenuSatiri { simge: Simge.kopyala; metin: "Kopyala"; sag: "Ctrl+C"; etkin: root.secim-var; tiklandi => { root.menu-komut("kopyala"); } }
-                    MenuSatiri { simge: Simge.yapistir; metin: "Yapıştır"; sag: "Ctrl+V"; etkin: root.ap.tur == 0; tiklandi => { root.menu-komut("yapistir"); } }
+                    MenuSatiri { simge: Simge.kes; metin: @tr("Kes"); sag: @tr("Ctrl+X"); etkin: root.secim-var && root.ap.tur == 0; tiklandi => { root.menu-komut("kes"); } }
+                    MenuSatiri { simge: Simge.kopyala; metin: @tr("Kopyala"); sag: @tr("Ctrl+C"); etkin: root.secim-var; tiklandi => { root.menu-komut("kopyala"); } }
+                    MenuSatiri { simge: Simge.yapistir; metin: @tr("Yapıştır"); sag: @tr("Ctrl+V"); etkin: root.ap.tur == 0; tiklandi => { root.menu-komut("yapistir"); } }
                     MenuAyirac { }
-                    MenuSatiri { simge: Simge.tumu; metin: "Tümünü seç"; sag: "Ctrl+A"; tiklandi => { root.menu-komut("tumu"); } }
+                    MenuSatiri { simge: Simge.tumu; metin: @tr("Tümünü seç"); sag: @tr("Ctrl+A"); tiklandi => { root.menu-komut("tumu"); } }
                     MenuAyirac { }
-                    MenuSatiri { simge: Simge.stil; metin: "Stiller"; sag: root.stil-adlari[root.ap.stil] + "  ▸"; tiklandi => { root.menu-sayfa = 1; } }
+                    MenuSatiri { simge: Simge.stil; metin: @tr("Stiller"); sag: root.stil-adlari[root.ap.stil] + "  ▸"; tiklandi => { root.menu-sayfa = 1; } }
                     MenuSatiri {
                         simge: Simge.madde;
-                        metin: "Madde işareti";
+                        metin: @tr("Madde işareti");
                         secili: root.ap.stil == 5;
                         tiklandi => {
                             root.bicim("stil", 5);
@@ -3503,12 +3503,12 @@ export component Uygulama inherits BacakPencere {
                         }
                     }
                     MenuAyirac { }
-                    MenuSatiri { simge: Simge.geri; metin: "Geri al"; sag: "Ctrl+Z"; tiklandi => { root.menu-komut("geri"); } }
-                    MenuSatiri { simge: Simge.yinele; metin: "Yinele"; sag: "Ctrl+Shift+Z"; tiklandi => { root.menu-komut("yinele"); } }
+                    MenuSatiri { simge: Simge.geri; metin: @tr("Geri al"); sag: @tr("Ctrl+Z"); tiklandi => { root.menu-komut("geri"); } }
+                    MenuSatiri { simge: Simge.yinele; metin: @tr("Yinele"); sag: @tr("Ctrl+Shift+Z"); tiklandi => { root.menu-komut("yinele"); } }
                 }
 
                 if root.menu-sayfa == 1: VerticalLayout {
-                    MenuSatiri { simge: Simge.geri; metin: "Geri"; tiklandi => { root.menu-sayfa = 0; } }
+                    MenuSatiri { simge: Simge.geri; metin: @tr("Geri"); tiklandi => { root.menu-sayfa = 0; } }
                     for ad[k] in root.stil-adlari: MenuSatiri {
                         simge: k == root.ap.stil ? Simge.tamam : Simge.bos;
                         metin: ad;
@@ -3615,7 +3615,7 @@ export component Uygulama inherits BacakPencere {
                     border-color: BacakTema.cizgi;
                     border-radius: BacakTema.yaricap-kucuk;
                     if root.kd-liste.length == 0: Text {
-                        text: "(liste boş)";
+                        text: @tr("(liste boş)");
                         color: BacakTema.soluk;
                         horizontal-alignment: center;
                         vertical-alignment: center;
@@ -3638,7 +3638,7 @@ export component Uygulama inherits BacakPencere {
                     if root.kd-ek1 != "": BacakDugme { metin: root.kd-ek1; tiklandi => { root.kd-ek(1); } }
                     if root.kd-ek2 != "": BacakDugme { metin: root.kd-ek2; tiklandi => { root.kd-ek(2); } }
                     Rectangle { horizontal-stretch: 1; }
-                    BacakDugme { metin: "Vazgeç"; tiklandi => { root.kd-iptal(); } }
+                    BacakDugme { metin: @tr("Vazgeç"); tiklandi => { root.kd-iptal(); } }
                     BacakDugme { metin: root.kd-tamam-metin; birincil: true; tiklandi => { root.kd-tamam(); } }
                 }
             }
@@ -3724,7 +3724,7 @@ export component Uygulama inherits BacakPencere {
                     border-color: BacakTema.cizgi;
                     border-radius: BacakTema.yaricap-kucuk;
                     if root.kr-kisiler.length == 0: Text {
-                        text: "Henüz kişi yok: “Kişi ekle” ile açık anahtar dosyası (.yazit-anahtar) seçin.";
+                        text: @tr("Henüz kişi yok: “Kişi ekle” ile açık anahtar dosyası (.yazit-anahtar) seçin.");
                         color: BacakTema.soluk;
                         wrap: word-wrap;
                         width: parent.width - 24px;
@@ -3758,7 +3758,7 @@ export component Uygulama inherits BacakPencere {
                                     VerticalLayout {
                                         alignment: center;
                                         horizontal-stretch: 1;
-                                        Text { text: k.ben ? k.ad + " (siz)" : k.ad; color: BacakTema.metin; font-size: 16px; overflow: elide; }
+                                        Text { text: k.ben ? @tr("{} (siz)", k.ad) : k.ad; color: BacakTema.metin; font-size: 16px; overflow: elide; }
                                         Text { text: k.iz; color: BacakTema.soluk; font-size: 12px; font-family: "DejaVu Sans Mono"; }
                                     }
                                     if !k.ben: Rectangle {
@@ -3766,7 +3766,7 @@ export component Uygulama inherits BacakPencere {
                                         border-radius: 6px;
                                         background: sil-ta.pressed ? BacakTema.vurgu.transparentize(55%) : transparent;
                                         accessible-role: button;
-                                        accessible-label: "Kişiyi sil";
+                                        accessible-label: @tr("Kişiyi sil");
                                         Image { width: 22px; height: 22px; x: 13px; y: (parent.height - 22px) / 2; source: Simge.sil; colorize: BacakTema.metin; }
                                         sil-ta := TouchArea { clicked => { root.kr-kisi-sil(i); } }
                                     }
@@ -3781,7 +3781,7 @@ export component Uygulama inherits BacakPencere {
                     if root.kr-ek1 != "": BacakDugme { metin: root.kr-ek1; tiklandi => { root.kr-ek(1); } }
                     if root.kr-ek2 != "": BacakDugme { metin: root.kr-ek2; tiklandi => { root.kr-ek(2); } }
                     Rectangle { horizontal-stretch: 1; }
-                    if root.kr-vazgec: BacakDugme { metin: "Vazgeç"; tiklandi => { root.kr-iptal(); } }
+                    if root.kr-vazgec: BacakDugme { metin: @tr("Vazgeç"); tiklandi => { root.kr-iptal(); } }
                     BacakDugme { metin: root.kr-tamam-metin; birincil: true; tiklandi => { root.kr-tamam(); } }
                 }
             }
@@ -3805,7 +3805,7 @@ export component Uygulama inherits BacakPencere {
                 height: min(self.preferred-height, root.height - 32px);
                 x: (parent.width - self.width) / 2;
                 y: max(16px, (parent.height - self.height) / 2);
-                BacakBaslik { text: "Yazdır"; }
+                BacakBaslik { text: @tr("Yazdır"); }
                 HorizontalLayout {
                     spacing: 20px;
                     // Önizleme: sayfa sayfa, baskıda çıkacağı gibi.
@@ -3819,7 +3819,7 @@ export component Uygulama inherits BacakPencere {
                             border-radius: BacakTema.yaricap-kucuk;
                             background: BacakTema.yuzey2;
                             if !root.yz-hazir: Text {
-                                text: "Sayfalar hazırlanıyor…";
+                                text: @tr("Sayfalar hazırlanıyor…");
                                 color: BacakTema.soluk;
                                 font-size: 16px;
                                 horizontal-alignment: center;
@@ -3838,7 +3838,7 @@ export component Uygulama inherits BacakPencere {
                             alignment: center;
                             spacing: 8px;
                             height: BacakTema.dokunma;
-                            KucukDugme { simge: Simge.onceki; ipucu: "Önceki sayfa"; tiklandi => { root.yazdir("geri"); } }
+                            KucukDugme { simge: Simge.onceki; ipucu: @tr("Önceki sayfa"); tiklandi => { root.yazdir("geri"); } }
                             Text {
                                 min-width: 90px;
                                 text: root.yz-hazir ? (root.yz-sayfa + 1) + " / " + root.yz-toplam : "";
@@ -3847,14 +3847,14 @@ export component Uygulama inherits BacakPencere {
                                 horizontal-alignment: center;
                                 vertical-alignment: center;
                             }
-                            KucukDugme { simge: Simge.sonraki; ipucu: "Sonraki sayfa"; tiklandi => { root.yazdir("ileri"); } }
+                            KucukDugme { simge: Simge.sonraki; ipucu: @tr("Sonraki sayfa"); tiklandi => { root.yazdir("ileri"); } }
                         }
                     }
                     VerticalLayout {
                         horizontal-stretch: 3;
                         spacing: 10px;
                         alignment: start;
-                        BacakMetin { text: "Yazıcı"; }
+                        BacakMetin { text: @tr("Yazıcı"); }
                         if root.yz-durum != "": BacakMetin { text: root.yz-durum; soluk: true; wrap: word-wrap; }
                         if root.yz-yazicilar.length > 0: Rectangle {
                             height: min(4, root.yz-yazicilar.length) * 52px + 8px;
@@ -3888,41 +3888,41 @@ export component Uygulama inherits BacakPencere {
                         HorizontalLayout {
                             spacing: 8px;
                             alignment: start;
-                            Text { text: "Kopya"; min-width: 80px; color: BacakTema.metin; font-size: BacakTema.yazi; vertical-alignment: center; }
-                            BulDugme { metin: "−"; ipucu: "Bir kopya az"; tiklandi => { root.yz-kopya = max(1, root.yz-kopya - 1); } }
+                            Text { text: @tr("Kopya"); min-width: 80px; color: BacakTema.metin; font-size: BacakTema.yazi; vertical-alignment: center; }
+                            BulDugme { metin: "−"; ipucu: @tr("Bir kopya az"); tiklandi => { root.yz-kopya = max(1, root.yz-kopya - 1); } }
                             Text { text: root.yz-kopya; width: 44px; color: BacakTema.metin; font-size: 18px; horizontal-alignment: center; vertical-alignment: center; }
-                            BulDugme { metin: "+"; ipucu: "Bir kopya fazla"; tiklandi => { root.yz-kopya = min(99, root.yz-kopya + 1); } }
+                            BulDugme { metin: "+"; ipucu: @tr("Bir kopya fazla"); tiklandi => { root.yz-kopya = min(99, root.yz-kopya + 1); } }
                         }
-                        BacakMetin { text: "Sayfalar"; }
+                        BacakMetin { text: @tr("Sayfalar"); }
                         HorizontalLayout {
                             spacing: 6px;
                             alignment: start;
-                            SecenekCipi { metin: root.yz-toplam > 0 ? "Tümü (" + root.yz-toplam + ")" : "Tümü"; secili: root.yz-tumu; tiklandi => { root.yz-tumu = true; } }
-                            SecenekCipi { metin: "Seçilen sayfalar"; secili: !root.yz-tumu; tiklandi => { root.yz-tumu = false; aralik-girdi.focus(); } }
+                            SecenekCipi { metin: root.yz-toplam > 0 ? @tr("Tümü ({})", root.yz-toplam) : @tr("Tümü"); secili: root.yz-tumu; tiklandi => { root.yz-tumu = true; } }
+                            SecenekCipi { metin: @tr("Seçilen sayfalar"); secili: !root.yz-tumu; tiklandi => { root.yz-tumu = false; aralik-girdi.focus(); } }
                         }
                         aralik-girdi := LineEdit {
                             visible: !root.yz-tumu;
                             height: self.visible ? BacakTema.dokunma : 0px;
-                            placeholder-text: "Örnek: 1-3, 5";
+                            placeholder-text: @tr("Örnek: 1-3, 5");
                             text <=> root.yz-aralik;
                             accepted => { root.yazdir("gonder"); }
                         }
                         HorizontalLayout {
                             spacing: 6px;
                             alignment: start;
-                            SecenekCipi { metin: "Çift taraflı"; secili: root.yz-cift; tiklandi => { root.yz-cift = !root.yz-cift; } }
-                            SecenekCipi { metin: "Siyah-beyaz"; secili: root.yz-sb; tiklandi => { root.yz-sb = !root.yz-sb; } }
+                            SecenekCipi { metin: @tr("Çift taraflı"); secili: root.yz-cift; tiklandi => { root.yz-cift = !root.yz-cift; } }
+                            SecenekCipi { metin: @tr("Siyah-beyaz"); secili: root.yz-sb; tiklandi => { root.yz-sb = !root.yz-sb; } }
                         }
                     }
                 }
                 if root.yz-hata != "": Text { text: root.yz-hata; color: #c62828; font-size: 15px; wrap: word-wrap; }
                 HorizontalLayout {
                     spacing: BacakTema.bosluk;
-                    BacakDugme { metin: "Yazıcı ayarları"; tiklandi => { root.yazdir("ayarlar"); } }
+                    BacakDugme { metin: @tr("Yazıcı ayarları"); tiklandi => { root.yazdir("ayarlar"); } }
                     Rectangle { horizontal-stretch: 1; }
-                    BacakDugme { metin: "Vazgeç"; tiklandi => { root.yazdir("kapat"); } }
-                    BacakDugme { metin: "PDF olarak kaydet"; etkin: root.yz-hazir; tiklandi => { root.yazdir("pdf"); } }
-                    BacakDugme { metin: "Yazdır"; birincil: true; etkin: root.yz-hazir && root.yz-yazicilar.length > 0; tiklandi => { root.yazdir("gonder"); } }
+                    BacakDugme { metin: @tr("Vazgeç"); tiklandi => { root.yazdir("kapat"); } }
+                    BacakDugme { metin: @tr("PDF olarak kaydet"); etkin: root.yz-hazir; tiklandi => { root.yazdir("pdf"); } }
+                    BacakDugme { metin: @tr("Yazdır"); birincil: true; etkin: root.yz-hazir && root.yz-yazicilar.length > 0; tiklandi => { root.yazdir("gonder"); } }
                 }
             }
         }
@@ -3954,7 +3954,7 @@ export component Uygulama inherits BacakPencere {
                     KucukDugme {
                         height: BacakTema.dokunma;
                         simge: Simge.kapat;
-                        ipucu: "Kapat";
+                        ipucu: @tr("Kapat");
                         tiklandi => { root.dp-vazgec(); }
                     }
                 }
@@ -3979,7 +3979,7 @@ export component Uygulama inherits BacakPencere {
                     SeritDugme {
                         width: 56px;
                         simge: Simge.yukari;
-                        ipucu: "Üst klasör";
+                        ipucu: @tr("Üst klasör");
                         tiklandi => { root.dp-yukari(); }
                     }
                     Rectangle {
@@ -3998,7 +3998,7 @@ export component Uygulama inherits BacakPencere {
                     if root.dp-kaydet: SeritDugme {
                         width: 56px;
                         simge: Simge.yeni-klasor;
-                        ipucu: "Yeni klasör";
+                        ipucu: @tr("Yeni klasör");
                         tiklandi => {
                             root.dp-klasor-adi = "";
                             root.dp-klasor-girdi = true;
@@ -4011,12 +4011,12 @@ export component Uygulama inherits BacakPencere {
                         horizontal-stretch: 1;
                         min-height: BacakTema.dokunma;
                         text <=> root.dp-klasor-adi;
-                        placeholder-text: "Yeni klasörün adı";
+                        placeholder-text: @tr("Yeni klasörün adı");
                         accepted => { root.dp-yeni-klasor(self.text); }
                         init => { self.focus(); }
                     }
-                    BacakDugme { metin: "Vazgeç"; tiklandi => { root.dp-klasor-girdi = false; } }
-                    BacakDugme { metin: "Oluştur"; birincil: true; tiklandi => { root.dp-yeni-klasor(root.dp-klasor-adi); } }
+                    BacakDugme { metin: @tr("Vazgeç"); tiklandi => { root.dp-klasor-girdi = false; } }
+                    BacakDugme { metin: @tr("Oluştur"); birincil: true; tiklandi => { root.dp-yeni-klasor(root.dp-klasor-adi); } }
                 }
                 Rectangle {
                     vertical-stretch: 1;
@@ -4046,7 +4046,7 @@ export component Uygulama inherits BacakPencere {
                 if root.dp-kaydet: HorizontalLayout {
                     spacing: BacakTema.bosluk;
                     Text {
-                        text: "Dosya adı";
+                        text: @tr("Dosya adı");
                         color: BacakTema.metin;
                         vertical-alignment: center;
                     }
@@ -4054,7 +4054,7 @@ export component Uygulama inherits BacakPencere {
                         horizontal-stretch: 1;
                         min-height: BacakTema.dokunma;
                         text <=> root.dp-ad;
-                        placeholder-text: "Adsız belge";
+                        placeholder-text: @tr("Adsız belge");
                         edited => { root.dp-ad-degisti(); }
                         accepted => { root.dp-onay(); }
                     }
@@ -4066,7 +4066,7 @@ export component Uygulama inherits BacakPencere {
                         spacing: BacakTema.bosluk;
                         alignment: start;
                         Text {
-                            text: "Biçim";
+                            text: @tr("Biçim");
                             color: BacakTema.metin;
                             vertical-alignment: center;
                         }
@@ -4080,7 +4080,7 @@ export component Uygulama inherits BacakPencere {
                 HorizontalLayout {
                     alignment: end;
                     spacing: BacakTema.bosluk;
-                    BacakDugme { metin: "Vazgeç"; tiklandi => { root.dp-vazgec(); } }
+                    BacakDugme { metin: @tr("Vazgeç"); tiklandi => { root.dp-vazgec(); } }
                     if root.dp-kaydet: BacakDugme {
                         metin: root.dp-onay-metni;
                         birincil: true;
@@ -4164,22 +4164,22 @@ export component Uygulama inherits BacakPencere {
             if root.dz-boyut >= 0: HorizontalLayout {
                 spacing: BacakTema.bosluk;
                 alignment: start;
-                BacakDugme { metin: "Küçük"; birincil: root.dz-boyut == 0; tiklandi => { root.dz-boyut = 0; } }
-                BacakDugme { metin: "Orta"; birincil: root.dz-boyut == 1; tiklandi => { root.dz-boyut = 1; } }
-                BacakDugme { metin: "Büyük"; birincil: root.dz-boyut == 2; tiklandi => { root.dz-boyut = 2; } }
+                BacakDugme { metin: @tr("Küçük"); birincil: root.dz-boyut == 0; tiklandi => { root.dz-boyut = 0; } }
+                BacakDugme { metin: @tr("Orta"); birincil: root.dz-boyut == 1; tiklandi => { root.dz-boyut = 1; } }
+                BacakDugme { metin: @tr("Büyük"); birincil: root.dz-boyut == 2; tiklandi => { root.dz-boyut = 2; } }
             }
             if root.dz-hiza >= 0: HorizontalLayout {
                 spacing: 4px;
                 alignment: start;
-                SeritDugme { simge: Simge.sola; ipucu: "Sola"; secili: root.dz-hiza == 0; tiklandi => { root.dz-hiza = 0; } }
-                SeritDugme { simge: Simge.orta; ipucu: "Ortaya"; secili: root.dz-hiza == 1; tiklandi => { root.dz-hiza = 1; } }
-                SeritDugme { simge: Simge.saga; ipucu: "Sağa"; secili: root.dz-hiza == 2; tiklandi => { root.dz-hiza = 2; } }
+                SeritDugme { simge: Simge.sola; ipucu: @tr("Sola"); secili: root.dz-hiza == 0; tiklandi => { root.dz-hiza = 0; } }
+                SeritDugme { simge: Simge.orta; ipucu: @tr("Ortaya"); secili: root.dz-hiza == 1; tiklandi => { root.dz-hiza = 1; } }
+                SeritDugme { simge: Simge.saga; ipucu: @tr("Sağa"); secili: root.dz-hiza == 2; tiklandi => { root.dz-hiza = 2; } }
             }
             HorizontalLayout {
                 alignment: end;
                 spacing: BacakTema.bosluk;
-                BacakDugme { metin: "Vazgeç"; tiklandi => { root.dz-iptal(); } }
-                BacakDugme { metin: "Tamam"; birincil: true; tiklandi => { root.dz-tamam(); } }
+                BacakDugme { metin: @tr("Vazgeç"); tiklandi => { root.dz-iptal(); } }
+                BacakDugme { metin: @tr("Tamam"); birincil: true; tiklandi => { root.dz-tamam(); } }
             }
         }
     }
@@ -4193,14 +4193,14 @@ export component Uygulama inherits BacakPencere {
             height: self.preferred-height;
             x: (parent.width - self.width) / 2;
             y: (parent.height - self.height) / 3;
-            BacakBaslik { text: "Değişiklikler kaydedilsin mi?"; }
-            BacakMetin { text: "“" + root.soru-adi + "” içinde kaydedilmemiş değişiklikler var."; }
+            BacakBaslik { text: @tr("Değişiklikler kaydedilsin mi?"); }
+            BacakMetin { text: @tr("“{}” içinde kaydedilmemiş değişiklikler var.", root.soru-adi); }
             HorizontalLayout {
                 alignment: end;
                 spacing: BacakTema.bosluk;
-                BacakDugme { metin: "Vazgeç"; tiklandi => { root.soru-cevap(2); } }
-                BacakDugme { metin: "Kaydetme"; tehlike: true; tiklandi => { root.soru-cevap(1); } }
-                BacakDugme { metin: "Kaydet"; birincil: true; tiklandi => { root.soru-cevap(0); } }
+                BacakDugme { metin: @tr("Vazgeç"); tiklandi => { root.soru-cevap(2); } }
+                BacakDugme { metin: @tr("Kaydetme"); tehlike: true; tiklandi => { root.soru-cevap(1); } }
+                BacakDugme { metin: @tr("Kaydet"); birincil: true; tiklandi => { root.soru-cevap(0); } }
             }
         }
     }
@@ -4208,9 +4208,9 @@ export component Uygulama inherits BacakPencere {
     // ------------------------------------------------ Hakkında
     if Yazit.hakkinda: BacakHakkinda {
         simge: @image-url("../paket/yazit.svg");
-        ad: "Yazıt";
+        ad: @tr("Yazıt");
         surum: Yazit.surum;
-        aciklama: "Kelime işlemci, hesap tablosu ve sunum: dokunmatik tahtalar için belge düzenleyici.";
+        aciklama: @tr("Kelime işlemci, hesap tablosu ve sunum: dokunmatik tahtalar için belge düzenleyici.");
         baglanti(a) => { Yazit.baglanti-ac(a); }
         kapat => {
             Yazit.hakkinda = false;

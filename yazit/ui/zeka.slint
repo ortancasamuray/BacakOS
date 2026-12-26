@@ -50,7 +50,7 @@ export global Zeka {
     in property <string> giris-secenek-etiket;
     in property <[string]> giris-secenekler;
     in-out property <int> giris-secenek: 0;
-    in property <string> giris-dugme: "Tamam";
+    in property <string> giris-dugme: @tr("Tamam");
     callback giris-tamam();
     callback giris-kapat();
 
@@ -110,34 +110,34 @@ export component ZekaAraclari inherits HorizontalLayout {
 
     AracDugme {
         simge: Zeka.dikte-durum == 1 ? Simge.dur : Simge.mikrofon;
-        metin: Zeka.dikte-durum == 1 ? "Bitti" : "Dikte";
-        ipucu: "Konuşun, yazıya çevrilsin (ses bu bilgisayarda işlenir, dışarı gönderilmez)";
+        metin: Zeka.dikte-durum == 1 ? @tr("Bitti") : @tr("Dikte");
+        ipucu: @tr("Konuşun, yazıya çevrilsin (ses bu bilgisayarda işlenir, dışarı gönderilmez)");
         secili: Zeka.dikte-durum != 0;
         tiklandi => { Zeka.islem("dikte"); }
     }
     Ayirac { y: (parent.height - self.height) / 2; }
-    if root.bolum == 0: AracDugme { simge: Simge.ozet; metin: "Özetle"; ipucu: "Seçimi (seçim yoksa belgeyi) özetle"; tiklandi => { Zeka.islem("ozetle"); } }
-    if root.bolum == 0: AracDugme { simge: Simge.duzelt; metin: "Düzelt"; ipucu: "Yazım, noktalama ve dil bilgisi düzeltmesi"; tiklandi => { Zeka.islem("duzelt"); } }
-    if root.bolum == 0: AracDugme { simge: Simge.sadelestir; metin: "Sadeleştir"; ipucu: "Öğrencinin anlayacağı dille yeniden yaz"; tiklandi => { Zeka.islem("sadelestir"); } }
-    if root.bolum == 0: AracDugme { simge: Simge.uzat; metin: "Genişlet"; ipucu: "Konuyu açarak uzat"; tiklandi => { Zeka.islem("uzat"); } }
-    if root.bolum == 0: AracDugme { simge: Simge.resmi; metin: "Resmî dil"; ipucu: "Resmî yazışma üslubuna çevir"; tiklandi => { Zeka.islem("resmi"); } }
-    if root.bolum == 0: AracDugme { simge: Simge.cevir; metin: "Çevir"; ipucu: "Başka bir dile çevir"; tiklandi => { Zeka.islem("cevir"); } }
-    if root.bolum == 0: AracDugme { simge: Simge.devam; metin: "Devam et"; ipucu: "İmleçten önceki metnin devamını yaz"; tiklandi => { Zeka.islem("devam"); } }
-    if root.bolum == 0: AracDugme { simge: Simge.istek; metin: "İstek yaz"; ipucu: "Seçime kendi isteğinizi uygulayın"; tiklandi => { Zeka.islem("istek"); } }
+    if root.bolum == 0: AracDugme { simge: Simge.ozet; metin: @tr("Özetle"); ipucu: @tr("Seçimi (seçim yoksa belgeyi) özetle"); tiklandi => { Zeka.islem("ozetle"); } }
+    if root.bolum == 0: AracDugme { simge: Simge.duzelt; metin: @tr("Düzelt"); ipucu: @tr("Yazım, noktalama ve dil bilgisi düzeltmesi"); tiklandi => { Zeka.islem("duzelt"); } }
+    if root.bolum == 0: AracDugme { simge: Simge.sadelestir; metin: @tr("Sadeleştir"); ipucu: @tr("Öğrencinin anlayacağı dille yeniden yaz"); tiklandi => { Zeka.islem("sadelestir"); } }
+    if root.bolum == 0: AracDugme { simge: Simge.uzat; metin: @tr("Genişlet"); ipucu: @tr("Konuyu açarak uzat"); tiklandi => { Zeka.islem("uzat"); } }
+    if root.bolum == 0: AracDugme { simge: Simge.resmi; metin: @tr("Resmî dil"); ipucu: @tr("Resmî yazışma üslubuna çevir"); tiklandi => { Zeka.islem("resmi"); } }
+    if root.bolum == 0: AracDugme { simge: Simge.cevir; metin: @tr("Çevir"); ipucu: @tr("Başka bir dile çevir"); tiklandi => { Zeka.islem("cevir"); } }
+    if root.bolum == 0: AracDugme { simge: Simge.devam; metin: @tr("Devam et"); ipucu: @tr("İmleçten önceki metnin devamını yaz"); tiklandi => { Zeka.islem("devam"); } }
+    if root.bolum == 0: AracDugme { simge: Simge.istek; metin: @tr("İstek yaz"); ipucu: @tr("Seçime kendi isteğinizi uygulayın"); tiklandi => { Zeka.islem("istek"); } }
     if root.bolum == 0: Ayirac { y: (parent.height - self.height) / 2; }
-    if root.bolum == 0: AracDugme { simge: Simge.sunum; metin: "Sunuya dönüştür"; ipucu: "Bu belgeden ders sunusu hazırla"; tiklandi => { Zeka.islem("sunu-belgeden"); } }
-    if root.bolum == 1: AracDugme { simge: Simge.islev; metin: "Formül yaz"; ipucu: "Ne hesaplanacağını anlatın, formülü yazsın"; tiklandi => { Zeka.islem("formul"); } }
-    if root.bolum == 2: AracDugme { simge: Simge.zeka; metin: "Konudan sunu"; ipucu: "Bir konu yazın, slaytları hazırlasın"; tiklandi => { Zeka.islem("sunu"); } }
-    if root.bolum == 2: AracDugme { simge: Simge.istek; metin: "Not yaz"; ipucu: "Bu slayt için konuşmacı notu yaz"; tiklandi => { Zeka.islem("not"); } }
-    AracDugme { simge: Simge.sor; metin: "Sor"; ipucu: "Açık belge hakkında soru sorun"; secili: Zeka.sor-acik; tiklandi => { Zeka.islem("sor"); } }
+    if root.bolum == 0: AracDugme { simge: Simge.sunum; metin: @tr("Sunuya dönüştür"); ipucu: @tr("Bu belgeden ders sunusu hazırla"); tiklandi => { Zeka.islem("sunu-belgeden"); } }
+    if root.bolum == 1: AracDugme { simge: Simge.islev; metin: @tr("Formül yaz"); ipucu: @tr("Ne hesaplanacağını anlatın, formülü yazsın"); tiklandi => { Zeka.islem("formul"); } }
+    if root.bolum == 2: AracDugme { simge: Simge.zeka; metin: @tr("Konudan sunu"); ipucu: @tr("Bir konu yazın, slaytları hazırlasın"); tiklandi => { Zeka.islem("sunu"); } }
+    if root.bolum == 2: AracDugme { simge: Simge.istek; metin: @tr("Not yaz"); ipucu: @tr("Bu slayt için konuşmacı notu yaz"); tiklandi => { Zeka.islem("not"); } }
+    AracDugme { simge: Simge.sor; metin: @tr("Sor"); ipucu: @tr("Açık belge hakkında soru sorun"); secili: Zeka.sor-acik; tiklandi => { Zeka.islem("sor"); } }
     Ayirac { y: (parent.height - self.height) / 2; }
-    AracDugme { simge: Simge.ayar; metin: "Ayarlar"; ipucu: "Sağlayıcı, model ve dikte modeli"; tiklandi => { Zeka.islem("ayar"); } }
+    AracDugme { simge: Simge.ayar; metin: @tr("Ayarlar"); ipucu: @tr("Sağlayıcı, model ve dikte modeli"); tiklandi => { Zeka.islem("ayar"); } }
     VerticalLayout {
         alignment: center;
         padding-left: 8px;
         spacing: 2px;
         Text { text: Zeka.saglayici; color: BacakTema.metin; font-size: 14px; }
-        Text { text: Zeka.bulut ? "Bulut: metin dışarı gönderilir" : "Yerel: veriler dışarı çıkmaz"; color: Zeka.bulut ? BacakTema.uyari : BacakTema.basari; font-size: 12px; }
+        Text { text: Zeka.bulut ? @tr("Bulut: metin dışarı gönderilir") : @tr("Yerel: veriler dışarı çıkmaz"); color: Zeka.bulut ? BacakTema.uyari : BacakTema.basari; font-size: 12px; }
     }
 }
 
@@ -204,8 +204,8 @@ export component ZekaKatmani inherits Rectangle {
                 vertical-alignment: center;
                 overflow: elide;
             }
-            if Zeka.dikte-durum == 1: VerticalLayout { alignment: center; BacakDugme { metin: "Bitti"; birincil: true; tiklandi => { Zeka.islem("dikte"); } } }
-            VerticalLayout { alignment: center; YuvarlakDugme { simge: Simge.kapat; ipucu: "Vazgeç"; tiklandi => { Zeka.islem("dikte-iptal"); } } }
+            if Zeka.dikte-durum == 1: VerticalLayout { alignment: center; BacakDugme { metin: @tr("Bitti"); birincil: true; tiklandi => { Zeka.islem("dikte"); } } }
+            VerticalLayout { alignment: center; YuvarlakDugme { simge: Simge.kapat; ipucu: @tr("Vazgeç"); tiklandi => { Zeka.islem("dikte-iptal"); } } }
         }
     }
 
@@ -232,11 +232,11 @@ export component ZekaKatmani inherits Rectangle {
                     horizontal-stretch: 1;
                     padding-left: 6px;
                     alignment: center;
-                    Text { text: "Belge hakkında sor"; color: BacakTema.metin; font-size: 17px; font-weight: 700; }
+                    Text { text: @tr("Belge hakkında sor"); color: BacakTema.metin; font-size: 17px; font-weight: 700; }
                     Text { text: Zeka.sor-konu; color: BacakTema.soluk; font-size: 13px; overflow: elide; }
                 }
-                YuvarlakDugme { simge: Simge.sil; ipucu: "Sohbeti temizle"; etkin: Zeka.sohbet.length > 0 && !Zeka.sor-calisiyor; tiklandi => { Zeka.sor-temizle(); } }
-                YuvarlakDugme { simge: Simge.kapat; ipucu: "Kapat"; tiklandi => { Zeka.sor-acik = false; } }
+                YuvarlakDugme { simge: Simge.sil; ipucu: @tr("Sohbeti temizle"); etkin: Zeka.sohbet.length > 0 && !Zeka.sor-calisiyor; tiklandi => { Zeka.sor-temizle(); } }
+                YuvarlakDugme { simge: Simge.kapat; ipucu: @tr("Kapat"); tiklandi => { Zeka.sor-acik = false; } }
             }
             Rectangle { height: 1px; background: BacakTema.cizgi; }
             sohbet-kaydir := Flickable {
@@ -249,7 +249,7 @@ export component ZekaKatmani inherits Rectangle {
                     spacing: 8px;
                     alignment: start;
                     if Zeka.sohbet.length == 0: Text {
-                        text: "Açık belgeyle ilgili soru sorun ya da bir şey isteyin:\n• Bu metnin ana fikri ne?\n• Bu konudan 5 çoktan seçmeli soru hazırla.\n• Tablodaki en yüksek ortalama kimin?";
+                        text: @tr("Açık belgeyle ilgili soru sorun ya da bir şey isteyin:\n• Bu metnin ana fikri ne?\n• Bu konudan 5 çoktan seçmeli soru hazırla.\n• Tablodaki en yüksek ortalama kimin?");
                         color: BacakTema.soluk;
                         wrap: word-wrap;
                         font-size: 15px;
@@ -280,14 +280,14 @@ export component ZekaKatmani inherits Rectangle {
                                         height: 34px;
                                         border-radius: 17px;
                                         background: ekle-ta.pressed ? BacakTema.vurgu.transparentize(55%) : transparent;
-                                        ekle-yazi := Text { text: "Belgeye ekle"; color: BacakTema.vurgu; font-size: 13px; }
+                                        ekle-yazi := Text { text: @tr("Belgeye ekle"); color: BacakTema.vurgu; font-size: 13px; }
                                         ekle-ta := TouchArea { clicked => { Zeka.sor-ekle(i); } }
                                     }
                                 }
                             }
                         }
                     }
-                    if Zeka.sor-calisiyor: Text { text: "Yanıt yazılıyor…"; color: BacakTema.soluk; font-size: 13px; }
+                    if Zeka.sor-calisiyor: Text { text: @tr("Yanıt yazılıyor…"); color: BacakTema.soluk; font-size: 13px; }
                 }
             }
             HorizontalLayout {
@@ -298,15 +298,15 @@ export component ZekaKatmani inherits Rectangle {
                     sor-satir := LineEdit {
                         width: parent.width;
                         height: parent.height;
-                        placeholder-text: "Sorunuzu yazın…";
+                        placeholder-text: @tr("Sorunuzu yazın…");
                         text <=> Zeka.sor-girdi;
                         enabled: !Zeka.sor-calisiyor;
                         accepted => { Zeka.sor-gonder(); }
                     }
                 }
-                YuvarlakDugme { simge: Simge.mikrofon; ipucu: "Sesle sor"; secili: Zeka.dikte-durum == 1; tiklandi => { Zeka.islem("dikte"); } }
-                if !Zeka.sor-calisiyor: YuvarlakDugme { simge: Simge.gonder; ipucu: "Gönder"; secili: Zeka.sor-girdi != ""; etkin: Zeka.sor-girdi != ""; tiklandi => { Zeka.sor-gonder(); } }
-                if Zeka.sor-calisiyor: YuvarlakDugme { simge: Simge.dur; ipucu: "Durdur"; tiklandi => { Zeka.islem("durdur"); } }
+                YuvarlakDugme { simge: Simge.mikrofon; ipucu: @tr("Sesle sor"); secili: Zeka.dikte-durum == 1; tiklandi => { Zeka.islem("dikte"); } }
+                if !Zeka.sor-calisiyor: YuvarlakDugme { simge: Simge.gonder; ipucu: @tr("Gönder"); secili: Zeka.sor-girdi != ""; etkin: Zeka.sor-girdi != ""; tiklandi => { Zeka.sor-gonder(); } }
+                if Zeka.sor-calisiyor: YuvarlakDugme { simge: Simge.dur; ipucu: @tr("Durdur"); tiklandi => { Zeka.islem("durdur"); } }
             }
         }
     }
@@ -343,7 +343,7 @@ export component ZekaKatmani inherits Rectangle {
                         }
                         Timer { interval: 80ms; running: true; triggered => { self.running = false; giris-kutu.focus(); } }
                     }
-                    YuvarlakDugme { simge: Simge.mikrofon; ipucu: "Söyleyerek yazın"; secili: Zeka.dikte-durum == 1; tiklandi => { Zeka.islem("dikte"); } }
+                    YuvarlakDugme { simge: Simge.mikrofon; ipucu: @tr("Söyleyerek yazın"); secili: Zeka.dikte-durum == 1; tiklandi => { Zeka.islem("dikte"); } }
                 }
                 if Zeka.giris-secenekler.length > 0 && Zeka.giris-secenek-etiket != "": BacakMetin { text: Zeka.giris-secenek-etiket; }
                 if Zeka.giris-secenekler.length > 0: HorizontalLayout {
@@ -358,7 +358,7 @@ export component ZekaKatmani inherits Rectangle {
                 HorizontalLayout {
                     alignment: end;
                     spacing: BacakTema.bosluk;
-                    BacakDugme { metin: "Vazgeç"; tiklandi => { Zeka.giris-kapat(); } }
+                    BacakDugme { metin: @tr("Vazgeç"); tiklandi => { Zeka.giris-kapat(); } }
                     BacakDugme { metin: Zeka.giris-dugme; birincil: true; etkin: !Zeka.giris-metinli || Zeka.giris-metin != ""; tiklandi => { Zeka.giris-tamam(); } }
                 }
             }
@@ -404,11 +404,11 @@ export component ZekaKatmani inherits Rectangle {
                 if Zeka.sonuc-bilgi != "": BacakMetin { text: Zeka.sonuc-bilgi; soluk: true; wrap: word-wrap; }
                 HorizontalLayout {
                     spacing: BacakTema.bosluk;
-                    if Zeka.sonuc-calisiyor: Text { text: "Yazılıyor…"; color: BacakTema.soluk; vertical-alignment: center; }
+                    if Zeka.sonuc-calisiyor: Text { text: @tr("Yazılıyor…"); color: BacakTema.soluk; vertical-alignment: center; }
                     Rectangle { horizontal-stretch: 1; }
-                    if Zeka.sonuc-calisiyor: BacakDugme { metin: "Durdur"; tiklandi => { Zeka.islem("durdur"); } }
-                    if !Zeka.sonuc-calisiyor: BacakDugme { metin: "Kapat"; tiklandi => { Zeka.sonuc-kapat(); } }
-                    if !Zeka.sonuc-calisiyor: BacakDugme { metin: "Yeniden"; tiklandi => { Zeka.islem("yeniden"); } }
+                    if Zeka.sonuc-calisiyor: BacakDugme { metin: @tr("Durdur"); tiklandi => { Zeka.islem("durdur"); } }
+                    if !Zeka.sonuc-calisiyor: BacakDugme { metin: @tr("Kapat"); tiklandi => { Zeka.sonuc-kapat(); } }
+                    if !Zeka.sonuc-calisiyor: BacakDugme { metin: @tr("Yeniden"); tiklandi => { Zeka.islem("yeniden"); } }
                     if !Zeka.sonuc-calisiyor && !Zeka.sonuc-hata: HorizontalLayout {
                         spacing: BacakTema.bosluk;
                         for e[k] in Zeka.sonuc-eylemler: BacakDugme {
@@ -431,13 +431,13 @@ export component ZekaKatmani inherits Rectangle {
             height: self.preferred-height;
             x: (parent.width - self.width) / 2;
             y: (parent.height - self.height) / 3;
-            BacakBaslik { text: "Metin buluta gönderilecek"; }
+            BacakBaslik { text: @tr("Metin buluta gönderilecek"); }
             BacakMetin { text: Zeka.onay-metin; wrap: word-wrap; }
             HorizontalLayout {
                 alignment: end;
                 spacing: BacakTema.bosluk;
-                BacakDugme { metin: "Vazgeç"; tiklandi => { Zeka.onay(false); } }
-                BacakDugme { metin: "Anladım, gönder"; birincil: true; tiklandi => { Zeka.onay(true); } }
+                BacakDugme { metin: @tr("Vazgeç"); tiklandi => { Zeka.onay(false); } }
+                BacakDugme { metin: @tr("Anladım, gönder"); birincil: true; tiklandi => { Zeka.onay(true); } }
             }
         }
     }
@@ -466,27 +466,27 @@ export component ZekaKatmani inherits Rectangle {
                 VerticalLayout {
                     padding: BacakTema.dolgu;
                     spacing: BacakTema.bosluk;
-                    BacakBaslik { text: "Yapay Zekâ ayarları"; }
+                    BacakBaslik { text: @tr("Yapay Zekâ ayarları"); }
                     Flickable {
                         vertical-stretch: 1;
                         content-height: ayar-ici.preferred-height;
                         ayar-ici := VerticalLayout {
                             spacing: 10px;
                             alignment: start;
-                            Text { text: "Sağlayıcı"; color: BacakTema.metin; font-size: 16px; font-weight: 700; }
+                            Text { text: @tr("Sağlayıcı"); color: BacakTema.metin; font-size: 16px; font-weight: 700; }
                             HorizontalLayout {
                                 spacing: 6px;
                                 alignment: start;
-                                SecenekCipi { metin: "Ollama"; secili: Zeka.ayar-tur == 0; tiklandi => { Zeka.ayar-tur-sec(0); } }
-                                SecenekCipi { metin: "Okul sunucusu"; secili: Zeka.ayar-tur == 1; tiklandi => { Zeka.ayar-tur-sec(1); } }
-                                SecenekCipi { metin: "OpenAI uyumlu"; secili: Zeka.ayar-tur == 2; tiklandi => { Zeka.ayar-tur-sec(2); } }
-                                SecenekCipi { metin: "Claude"; secili: Zeka.ayar-tur == 3; tiklandi => { Zeka.ayar-tur-sec(3); } }
+                                SecenekCipi { metin: @tr("Ollama"); secili: Zeka.ayar-tur == 0; tiklandi => { Zeka.ayar-tur-sec(0); } }
+                                SecenekCipi { metin: @tr("Okul sunucusu"); secili: Zeka.ayar-tur == 1; tiklandi => { Zeka.ayar-tur-sec(1); } }
+                                SecenekCipi { metin: @tr("OpenAI uyumlu"); secili: Zeka.ayar-tur == 2; tiklandi => { Zeka.ayar-tur-sec(2); } }
+                                SecenekCipi { metin: @tr("Claude"); secili: Zeka.ayar-tur == 3; tiklandi => { Zeka.ayar-tur-sec(3); } }
                             }
                             Text {
-                                text: Zeka.ayar-tur == 0 ? "Model bu bilgisayarda (ya da ağdaki bir Ollama'da) çalışır; metin dışarı çıkmaz. Qwen gibi açık modeller: terminalde “ollama pull qwen3:8b”."
-                                    : Zeka.ayar-tur == 1 ? "Okulun yapay zekâ sunucusu (yzsunucu, Qwen3-VL). Metin okul ağında kalır. Adres tahtadaki /etc/tahta/yzsunucu dosyasından okunur."
-                                    : Zeka.ayar-tur == 2 ? "OpenAI, Gemini, Groq, DeepSeek, OpenRouter, Mistral ya da yerel LM Studio/llama-server. Bulut adreslerinde metin sağlayıcıya gönderilir."
-                                    : "Anthropic Claude. Metin Anthropic'e gönderilir. Anahtar: console.anthropic.com → API Keys.";
+                                text: Zeka.ayar-tur == 0 ? @tr("Model bu bilgisayarda (ya da ağdaki bir Ollama'da) çalışır; metin dışarı çıkmaz. Qwen gibi açık modeller: terminalde “ollama pull qwen3:8b”.")
+                                    : Zeka.ayar-tur == 1 ? @tr("Okulun yapay zekâ sunucusu (yzsunucu, Qwen3-VL). Metin okul ağında kalır. Adres tahtadaki /etc/tahta/yzsunucu dosyasından okunur.")
+                                    : Zeka.ayar-tur == 2 ? @tr("OpenAI, Gemini, Groq, DeepSeek, OpenRouter, Mistral ya da yerel LM Studio/llama-server. Bulut adreslerinde metin sağlayıcıya gönderilir.")
+                                    : @tr("Anthropic Claude. Metin Anthropic'e gönderilir. Anahtar: console.anthropic.com → API Keys.");
                                 color: BacakTema.soluk;
                                 wrap: word-wrap;
                                 font-size: 14px;
@@ -499,20 +499,20 @@ export component ZekaKatmani inherits Rectangle {
                                     for h[k] in Zeka.hazir-adlar: SecenekCipi { metin: h; tiklandi => { Zeka.ayar-hazir(k); } }
                                 }
                             }
-                            Text { text: "Adres"; color: BacakTema.metin; }
+                            Text { text: @tr("Adres"); color: BacakTema.metin; }
                             LineEdit { min-height: BacakTema.dokunma; text <=> Zeka.ayar-adres; }
-                            if Zeka.ayar-tur >= 2: Text { text: "API anahtarı"; color: BacakTema.metin; }
+                            if Zeka.ayar-tur >= 2: Text { text: @tr("API anahtarı"); color: BacakTema.metin; }
                             if Zeka.ayar-tur >= 2: LineEdit {
                                 min-height: BacakTema.dokunma;
                                 input-type: password;
-                                placeholder-text: Zeka.ayar-anahtar-kayitli ? "Kayıtlı (değiştirmek için yeni anahtarı yazın)" : "Anahtarı yapıştırın";
+                                placeholder-text: Zeka.ayar-anahtar-kayitli ? @tr("Kayıtlı (değiştirmek için yeni anahtarı yazın)") : @tr("Anahtarı yapıştırın");
                                 text <=> Zeka.ayar-anahtar;
                             }
-                            Text { text: "Model"; color: BacakTema.metin; }
+                            Text { text: @tr("Model"); color: BacakTema.metin; }
                             HorizontalLayout {
                                 spacing: 6px;
-                                LineEdit { horizontal-stretch: 1; min-height: BacakTema.dokunma; placeholder-text: "ör. qwen3:8b"; text <=> Zeka.ayar-model; }
-                                BacakDugme { metin: "Modelleri getir"; etkin: !Zeka.ayar-calisiyor; tiklandi => { Zeka.modelleri-getir(); } }
+                                LineEdit { horizontal-stretch: 1; min-height: BacakTema.dokunma; placeholder-text: @tr("ör. qwen3:8b"); text <=> Zeka.ayar-model; }
+                                BacakDugme { metin: @tr("Modelleri getir"); etkin: !Zeka.ayar-calisiyor; tiklandi => { Zeka.modelleri-getir(); } }
                             }
                             if Zeka.ayar-modeller.length > 0: Rectangle {
                                 height: min(200px, Zeka.ayar-modeller.length * 48px + 8px);
@@ -534,20 +534,20 @@ export component ZekaKatmani inherits Rectangle {
                             }
                             HorizontalLayout {
                                 spacing: 8px;
-                                BacakDugme { metin: "Bağlantıyı dene"; etkin: !Zeka.ayar-calisiyor; tiklandi => { Zeka.baglanti-dene(); } }
+                                BacakDugme { metin: @tr("Bağlantıyı dene"); etkin: !Zeka.ayar-calisiyor; tiklandi => { Zeka.baglanti-dene(); } }
                                 Text {
                                     horizontal-stretch: 1;
-                                    text: Zeka.ayar-calisiyor ? "Bekleyin…" : Zeka.ayar-durum;
+                                    text: Zeka.ayar-calisiyor ? @tr("Bekleyin…") : Zeka.ayar-durum;
                                     color: Zeka.ayar-durum-hata ? BacakTema.tehlike : BacakTema.soluk;
                                     wrap: word-wrap;
                                     vertical-alignment: center;
                                 }
                             }
                             Rectangle { height: 1px; background: BacakTema.cizgi; }
-                            Text { text: "Konuşmayı yazıya çevirme (Dikte)"; color: BacakTema.metin; font-size: 16px; font-weight: 700; }
+                            Text { text: @tr("Konuşmayı yazıya çevirme (Dikte)"); color: BacakTema.metin; font-size: 16px; font-weight: 700; }
                             Text {
-                                text: Zeka.islemci-uygun ? "Ses bu bilgisayarda (whisper.cpp) yazıya çevrilir, hiçbir yere gönderilmez. Bir kez indirilen model internetsiz çalışır."
-                                    : "Bu bilgisayarın işlemcisi dikteyi desteklemiyor (AVX2 gerekli).";
+                                text: Zeka.islemci-uygun ? @tr("Ses bu bilgisayarda (whisper.cpp) yazıya çevrilir, hiçbir yere gönderilmez. Bir kez indirilen model internetsiz çalışır.")
+                                    : @tr("Bu bilgisayarın işlemcisi dikteyi desteklemiyor (AVX2 gerekli).");
                                 color: Zeka.islemci-uygun ? BacakTema.soluk : BacakTema.tehlike;
                                 wrap: word-wrap;
                                 font-size: 14px;
@@ -567,7 +567,7 @@ export component ZekaKatmani inherits Rectangle {
                                         horizontal-stretch: 1;
                                         alignment: center;
                                         spacing: 2px;
-                                        Text { text: s.ad + "  ·  " + s.boyut + (s.var ? "  ·  indirildi" : ""); color: BacakTema.metin; font-size: 15px; }
+                                        Text { text: s.ad + "  ·  " + s.boyut + (s.var ? @tr("  ·  indirildi") : ""); color: BacakTema.metin; font-size: 15px; }
                                         Text { text: s.aciklama; color: BacakTema.soluk; font-size: 13px; overflow: elide; }
                                     }
                                     if Zeka.ses-indirilen == k: VerticalLayout {
@@ -581,9 +581,9 @@ export component ZekaKatmani inherits Rectangle {
                                         }
                                         Text { text: round(Zeka.ses-ilerleme * 100) + "%"; color: BacakTema.soluk; font-size: 12px; horizontal-alignment: center; }
                                     }
-                                    if Zeka.ses-indirilen == k: VerticalLayout { alignment: center; BacakDugme { metin: "Durdur"; tiklandi => { Zeka.ses-durdur(); } } }
-                                    if Zeka.ses-indirilen != k && !s.var: VerticalLayout { alignment: center; BacakDugme { metin: "İndir"; etkin: Zeka.ses-indirilen < 0; tiklandi => { Zeka.ses-indir(k); } } }
-                                    if Zeka.ses-indirilen != k && s.var: VerticalLayout { alignment: center; BacakDugme { metin: "Sil"; tehlike: true; tiklandi => { Zeka.ses-sil(k); } } }
+                                    if Zeka.ses-indirilen == k: VerticalLayout { alignment: center; BacakDugme { metin: @tr("Durdur"); tiklandi => { Zeka.ses-durdur(); } } }
+                                    if Zeka.ses-indirilen != k && !s.var: VerticalLayout { alignment: center; BacakDugme { metin: @tr("İndir"); etkin: Zeka.ses-indirilen < 0; tiklandi => { Zeka.ses-indir(k); } } }
+                                    if Zeka.ses-indirilen != k && s.var: VerticalLayout { alignment: center; BacakDugme { metin: @tr("Sil"); tehlike: true; tiklandi => { Zeka.ses-sil(k); } } }
                                 }
                             }
                         }
@@ -591,8 +591,8 @@ export component ZekaKatmani inherits Rectangle {
                     HorizontalLayout {
                         alignment: end;
                         spacing: BacakTema.bosluk;
-                        BacakDugme { metin: "Vazgeç"; tiklandi => { Zeka.ayar-kapat(); } }
-                        BacakDugme { metin: "Kaydet"; birincil: true; tiklandi => { Zeka.ayar-kaydet(); } }
+                        BacakDugme { metin: @tr("Vazgeç"); tiklandi => { Zeka.ayar-kapat(); } }
+                        BacakDugme { metin: @tr("Kaydet"); birincil: true; tiklandi => { Zeka.ayar-kaydet(); } }
                     }
                 }
             }

@@ -768,7 +768,7 @@ export component KalinlikDugme inherits Rectangle {
     in property <bool> secili: false;
     callback tiklandi();
 
-    min-width: 58px;
+    min-width: max(58px, yazi.preferred-width + 14px);
     height: 62px;
     border-radius: BacakTema.yaricap-kucuk;
     background: dokunus.pressed ? BacakTema.vurgu.transparentize(55%) : root.secili ? BacakTema.vurgu.transparentize(70%) : dokunus.has-hover ? BacakTema.yuzey2 : transparent;
@@ -790,7 +790,7 @@ export component KalinlikDugme inherits Rectangle {
         border-width: 1px;
         border-color: #ffffff40;
     }
-    Text {
+    yazi := Text {
         x: 0;
         y: 38px;
         width: parent.width;
@@ -954,7 +954,7 @@ export component AralikKutusu inherits VerticalLayout {
             border-radius: BacakTema.yaricap-kucuk;
             background: !root.etkin ? transparent : ta.pressed ? BacakTema.vurgu.transparentize(55%) : ta.has-hover ? BacakTema.yuzey2 : BacakTema.yuzey;
             accessible-role: button;
-            accessible-label: root.baslik + (y > 0 ? " artır" : " azalt");
+            accessible-label: root.baslik + (y > 0 ? @tr(" artır") : @tr(" azalt"));
             Text {
                 text: y > 0 ? "+" : "−";
                 color: root.etkin ? BacakTema.metin : BacakTema.soluk;
@@ -1098,7 +1098,7 @@ export component BelgeSekmeleri inherits Rectangle {
             border-radius: BacakTema.yaricap-kucuk;
             background: yeni-dokunus.pressed ? BacakTema.vurgu.transparentize(55%) : yeni-dokunus.has-hover ? BacakTema.yuzey2 : transparent;
             accessible-role: button;
-            accessible-label: "Yeni belge, hesap tablosu ya da sunum";
+            accessible-label: @tr("Yeni belge, hesap tablosu ya da sunum");
             Image {
                 x: 10px;
                 y: (parent.height - self.height) / 2;
@@ -1110,7 +1110,7 @@ export component BelgeSekmeleri inherits Rectangle {
             yeni-yazi := Text {
                 x: 36px;
                 y: (parent.height - self.height) / 2;
-                text: "Yeni";
+                text: @tr("Yeni");
                 color: BacakTema.metin;
             }
             yeni-dokunus := TouchArea {
@@ -1124,7 +1124,7 @@ export component BelgeSekmeleri inherits Rectangle {
             border-radius: BacakTema.yaricap-kucuk;
             background: hakkinda-dokunus.pressed ? BacakTema.vurgu.transparentize(55%) : hakkinda-dokunus.has-hover ? BacakTema.yuzey2 : transparent;
             accessible-role: button;
-            accessible-label: "Yazıt hakkında";
+            accessible-label: @tr("Yazıt hakkında");
             Image {
                 width: 20px;
                 height: 20px;

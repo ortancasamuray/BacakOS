@@ -6,6 +6,7 @@
 //! [`Tur::Blok`] ya da [`Tur::Kilitli`] olarak salt okunur kalır ve kaydederken
 //! olduğu gibi geri yazılır; değişmeyen paragraf da birebir yazılır.
 
+use bacak_sdk::dil::{tr, trf};
 use std::rc::Rc;
 use crate::cizim::Cizgi;
 
@@ -142,10 +143,10 @@ impl BolumTuru {
 
     pub fn ad(self) -> &'static str {
         match self {
-            BolumTuru::SonrakiSayfa => "Sonraki sayfa",
-            BolumTuru::Surekli => "Sürekli",
-            BolumTuru::CiftSayfa => "Çift sayfa",
-            BolumTuru::TekSayfa => "Tek sayfa",
+            BolumTuru::SonrakiSayfa => tr("Sonraki sayfa"),
+            BolumTuru::Surekli => tr("Sürekli"),
+            BolumTuru::CiftSayfa => tr("Çift sayfa"),
+            BolumTuru::TekSayfa => tr("Tek sayfa"),
         }
     }
 
@@ -213,6 +214,7 @@ pub struct YeniResim {
 }
 
 /// Word'ün vurgu (fosforlu kalem) renkleri: (DOCX adı, RGB, Türkçe ad).
+// dil: tablo
 pub const VURGULAR: [(&str, u32, &str); 8] = [
     ("yellow", 0xffff00, "Sarı"),
     ("green", 0x00ff00, "Yeşil"),
@@ -839,12 +841,12 @@ impl Paragraf {
     /// Yazıt'ta eklenen blok: özgün XML'i kendisi üretilir.
     pub fn yeni_blok(blok: BlokTuru, ham: String, resim: Option<Rc<Resim>>) -> Paragraf {
         let etiket = match blok {
-            BlokTuru::SayfaSonu => "Sayfa sonu",
-            BlokTuru::Cizgi => "Yatay çizgi",
-            BlokTuru::Resim => "Resim",
-            BlokTuru::Nesne => "Nesne",
-            BlokTuru::Tablo => "Tablo",
-            BlokTuru::BolumSonu => "Bölüm sonu",
+            BlokTuru::SayfaSonu => tr("Sayfa sonu"),
+            BlokTuru::Cizgi => tr("Yatay çizgi"),
+            BlokTuru::Resim => tr("Resim"),
+            BlokTuru::Nesne => tr("Nesne"),
+            BlokTuru::Tablo => tr("Tablo"),
+            BlokTuru::BolumSonu => tr("Bölüm sonu"),
             BlokTuru::Genel => "Blok",
         };
         Paragraf {
@@ -1104,6 +1106,7 @@ pub struct Filigran {
 }
 
 /// Hazır filigranlar.
+// dil: tablo
 pub const FILIGRANLAR: [&str; 5] = ["TASLAK", "GİZLİ", "ÖRNEK", "ACELE", "KOPYALAMAYIN"];
 
 /// Sayfa düzeni (son bölümün `w:sectPr`'si ve `w:background`). Ölçüler
@@ -1326,10 +1329,10 @@ impl Belge {
         let kilitli = self.paragraflar.iter().filter(|p| p.tur == Tur::Kilitli).count();
         let mut parcalar = Vec::new();
         if blok > 0 {
-            parcalar.push(format!("{blok} blok (tablo vb.)"));
+            parcalar.push(trf("{} blok (tablo vb.)", &[&blok]));
         }
         if kilitli > 0 {
-            parcalar.push(format!("{kilitli} korumalı paragraf"));
+            parcalar.push(trf("{} korumalı paragraf", &[&kilitli]));
         }
         (!parcalar.is_empty()).then(|| parcalar.join(", "))
     }

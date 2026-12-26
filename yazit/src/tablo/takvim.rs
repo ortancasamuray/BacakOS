@@ -2,6 +2,7 @@
 //! hücre değişince takvim yenilenir. Formüller Excel ve LibreOffice'te de
 //! çalışır (dil bağımlı METNEÇEVİR kodu ve dizi sabiti kullanılmaz).
 
+use bacak_sdk::dil::{tr, trf};
 use super::*;
 use chrono::NaiveDate;
 use gorunus::{AYLAR, GUNLER};
@@ -51,7 +52,7 @@ impl Kurucu<'_> {
         for g in 0..7u32 {
             let sonu = g >= 5;
             let renkli = |s: &Stil| Stil { renk: if sonu { Some(SONU_YAZI) } else { s.renk }, dolgu: if sonu { Some(SONU_ZEMIN) } else { s.dolgu }, ..s.clone() };
-            self.metin(r, c + g, adlar[g as usize], &renkli(&ad));
+            self.metin(r, c + g, tr(adlar[g as usize]), &renkli(&ad));
             for h in 0..6u32 {
                 // Ayın kaçıncı günü: hücre sırası + 2 - ilk günün hafta sırası (Pzt 1).
                 let n = format!("{}-WEEKDAY(DATE({yil},{ay},1),2)", h * 7 + g + 2);
@@ -71,11 +72,11 @@ fn dogrulama(a: Adres, tur: &str, f1: &str, f2: &str, ileti: &str) -> Dogrulama 
         f2: f2.into(),
         acilir: true,
         giris_goster: false,
-        giris_baslik: "Sonsuz takvim".into(),
+        giris_baslik: tr("Sonsuz takvim").into(),
         giris_ileti: ileti.into(),
         hata_goster: true,
         hata_turu: "stop".into(),
-        hata_baslik: "Sonsuz takvim".into(),
+        hata_baslik: tr("Sonsuz takvim").into(),
         hata_ileti: ileti.into(),
         ..Dogrulama::default()
     };
@@ -85,7 +86,7 @@ fn dogrulama(a: Adres, tur: &str, f1: &str, f2: &str, ileti: &str) -> Dogrulama 
 
 /// Takvim sayfasını kurar (kitaba eklemez).
 fn kur(kitap: &mut Kitap, yil: i32, ay: u32, yillik: bool) -> Sayfa {
-    let ad = (1..).map(|n| if n == 1 { "Takvim".to_string() } else { format!("Takvim {n}") }).find(|a| kitap.sayfa_bul(a).is_none()).unwrap_or_default();
+    let ad = (1..).map(|n| if n == 1 { tr("Takvim").to_string() } else { trf("Takvim {}", &[&n]) }).find(|a| kitap.sayfa_bul(a).is_none()).unwrap_or_default();
     let mut k = Kurucu { kitap, s: Sayfa::yeni(ad) };
     let ince = Some(Kenar { kalinlik: 1, renk: CIZGI });
     let kutu = Kenarlar { sol: ince, sag: ince, ust: ince, alt: ince };
@@ -93,9 +94,9 @@ fn kur(kitap: &mut Kitap, yil: i32, ay: u32, yillik: bool) -> Sayfa {
     let etiket = Stil { kalin: true, yatay: Yatay::Sag, dikey: Dikey::Orta, ..Stil::default() };
     let giris = Stil { kalin: true, boyut: 140, yatay: Yatay::Orta, dikey: Dikey::Orta, dolgu: Some(GIRIS_ZEMIN), kenar: kutu, ..Stil::default() };
     let kisa = ["Pt", "Sa", "Ça", "Pe", "Cu", "Ct", "Pz"];
-    let ay_adlari = AYLAR.map(|a| format!("\"{a}\"")).join(",");
+    let ay_adlari = AYLAR.map(|a| format!("\"{}\"", tr(a))).join(",");
     let yil = yil.clamp(ILK_YIL, SON_YIL);
-    let yil_ileti = format!("Yılı yazın ({ILK_YIL}–{SON_YIL}); takvim kendiliğinden yenilenir.");
+    let yil_ileti = trf("Yılı yazın ({}–{}); takvim kendiliğinden yenilenir.", &[&ILK_YIL, &SON_YIL]);
 
     k.s.kilavuz = false;
     k.s.satir_boy.insert(0, 44.0);
@@ -110,7 +111,7 @@ fn kur(kitap: &mut Kitap, yil: i32, ay: u32, yillik: bool) -> Sayfa {
     if yillik {
         // Yıl hücresi D2 (D2:F2 birleşik); üç sütunda on iki ay.
         k.koy(0, 0, formul_koy("$D$2&\" Takvimi\""), &buyuk);
-        k.metin(1, 0, "Yıl:", &etiket);
+        k.metin(1, 0, tr("Yıl:"), &etiket);
         k.birlestir(1, 0, 2);
         for c in 3..=5 {
             k.koy(1, c, Icerik::Bos, &giris);
@@ -127,7 +128,7 @@ fn kur(kitap: &mut Kitap, yil: i32, ay: u32, yillik: bool) -> Sayfa {
             for g in 0..7 {
                 k.koy(r, c + g, Icerik::Bos, &ay_basligi);
             }
-            k.metin(r, c, AYLAR[m as usize], &ay_basligi);
+            k.metin(r, c, tr(AYLAR[m as usize]), &ay_basligi);
             k.birlestir(r, c, c + 6);
             k.gunler(r + 1, c, "$D$2", &(m + 1).to_string(), &kisa, &gun);
         }
@@ -135,11 +136,11 @@ fn kur(kitap: &mut Kitap, yil: i32, ay: u32, yillik: bool) -> Sayfa {
     } else {
         // Yıl B2, ay D2.
         k.koy(0, 0, formul_koy(&format!("CHOOSE($D$2,{ay_adlari})&\" \"&$B$2")), &buyuk);
-        k.metin(1, 0, "Yıl:", &etiket);
+        k.metin(1, 0, tr("Yıl:"), &etiket);
         k.koy(1, 1, Icerik::Sayi(yil as f64), &giris);
         k.metin(1, 2, "Ay (1–12):", &etiket);
         k.koy(1, 3, Icerik::Sayi(ay as f64), &giris);
-        k.metin(1, 4, "Bugün:", &etiket);
+        k.metin(1, 4, tr("Bugün:"), &etiket);
         let bugun = Stil { yatay: Yatay::Orta, dikey: Dikey::Orta, sayi: "d mmmm yyyy".into(), ..Stil::default() };
         k.koy(1, 5, formul_koy("TODAY()"), &bugun);
         k.koy(1, 6, Icerik::Bos, &bugun);
@@ -154,7 +155,7 @@ fn kur(kitap: &mut Kitap, yil: i32, ay: u32, yillik: bool) -> Sayfa {
         let gun = Stil { kalin: true, boyut: 140, yatay: Yatay::Sol, dikey: Dikey::Ust, sayi: "d".into(), kenar: kutu, ..Stil::default() };
         k.gunler(3, 0, "$B$2", "$D$2", &GUNLER, &gun);
         k.s.dogrulama.push(dogrulama(Adres::yeni(1, 1), "whole", &ILK_YIL.to_string(), &SON_YIL.to_string(), &yil_ileti));
-        k.s.dogrulama.push(dogrulama(Adres::yeni(1, 3), "list", "\"1,2,3,4,5,6,7,8,9,10,11,12\"", "", "Ayı seçin (1–12); takvim kendiliğinden yenilenir."));
+        k.s.dogrulama.push(dogrulama(Adres::yeni(1, 3), "list", "\"1,2,3,4,5,6,7,8,9,10,11,12\"", "", tr("Ayı seçin (1–12); takvim kendiliğinden yenilenir.")));
     }
     k.s.dogrulama_degisti = true;
     k.s.duzen = SayfaDuzeni { yatay: !yillik, sigdir: Some((1, 1)), ortala_yatay: true, degisti: true, ..SayfaDuzeni::default() };
@@ -177,9 +178,9 @@ pub fn sayfa_ekle(ui: &Uygulama, yil: i32, ay: u32, yillik: bool) {
     degisti(ui);
     secimi_goster(ui);
     if !(ILK_YIL..=SON_YIL).contains(&yil) {
-        crate::bildir(ui, format!("Hesap tablosu takvimi {ILK_YIL}–{SON_YIL} yılları arasında çalışır."));
+        crate::bildir(ui, trf("Hesap tablosu takvimi {}–{} yılları arasında çalışır.", &[&ILK_YIL, &SON_YIL]));
     } else {
-        crate::bildir(ui, if yillik { "Sarı hücredeki yılı değiştirin; takvim yenilenir." } else { "Sarı hücrelerdeki yılı ya da ayı değiştirin; takvim yenilenir." });
+        crate::bildir(ui, if yillik { tr("Sarı hücredeki yılı değiştirin; takvim yenilenir.") } else { tr("Sarı hücrelerdeki yılı ya da ayı değiştirin; takvim yenilenir.") });
     }
 }
 
@@ -190,7 +191,7 @@ pub fn tarih_koy(ui: &Uygulama, t: NaiveDate, bicim: i32) {
     }
     let n = gorunus::tarih_sira(t);
     if n < 1.0 {
-        return crate::bildir(ui, "Hücrelerdeki tarihler 1900 yılından başlar.");
+        return crate::bildir(ui, tr("Hücrelerdeki tarihler 1900 yılından başlar."));
     }
     let kod = [gorunus::TARIH, "d mmmm yyyy", "d mmmm yyyy dddd"][bicim.clamp(0, 2) as usize];
     hal(|h| {

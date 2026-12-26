@@ -18,6 +18,7 @@ mod docx;
 mod odt;
 mod udf;
 mod odt_sifre;
+mod diller;
 mod dosya;
 mod cizim;
 mod bul;
@@ -42,6 +43,7 @@ mod sekme;
 mod sunum;
 mod zeka;
 
+use bacak_sdk::dil::{tr, trf};
 use std::cell::RefCell;
 use std::path::{Path, PathBuf};
 use std::rc::Rc;
@@ -272,7 +274,7 @@ fn veriye(d: &Durum, i: usize) -> ParagrafVeri {
         secimler: ModelRc::new(VecModel::from(secim_kutulari(d, i))),
         bulunanlar: ModelRc::new(VecModel::from(bul::kutular(d, i))),
         tur: p.tur.sira(),
-        etiket: p.etiket.as_str().into(),
+        etiket: tr(p.etiket.as_str()).into(),
         blok: p.blok.sira(),
         resim,
         resim_en: if p.nesne.is_some() { g.en } else { resim_en },
@@ -503,7 +505,7 @@ fn odakla(ui: &Uygulama, sira: usize, bayt: i32) {
 
 fn sayaci_guncelle(ui: &Uygulama) {
     let s = durum(|d| belge::sayac(&d.paragraflar));
-    ui.set_sayac(format!("{} kelime  ·  {} karakter", s.kelime, s.karakter).into());
+    ui.set_sayac(trf("{} kelime  ·  {} karakter", &[&s.kelime, &s.karakter]).into());
 }
 
 /// Belge değişti: geri alma yığınına önceki hal girer.
@@ -511,7 +513,7 @@ fn degisik_yap(ui: &Uygulama, degisik: bool) {
     // Korumalı belgede değişiklik geri çevrilir.
     if degisik && durum(|d| d.koruma.is_some()) {
         yazim::son_hale_don(ui);
-        bildir(ui, "Belge korumalı: düzenlemek için Koruma sekmesinden “Korumayı kaldır”ı seçin.");
+        bildir(ui, tr("Belge korumalı: düzenlemek için Koruma sekmesinden “Korumayı kaldır”ı seçin."));
         return;
     }
     if degisik {
@@ -568,7 +570,7 @@ fn belge_yukle(ui: &Uygulama, mut belge: Belge, yol: Option<PathBuf>) {
     bul::yenile(ui);
     kaynakca::guncelle(ui);
     gorunum::basliklari_guncelle(ui);
-    ui.set_dosya_adi(yol.as_deref().map_or_else(|| "Adsız belge".to_string(), dosya::ad).into());
+    ui.set_dosya_adi(yol.as_deref().map_or_else(|| tr("Adsız belge").to_string(), dosya::ad).into());
     durum(|d| d.yol = yol);
     degisik_yap(ui, false);
     yazim::geri_baslat();
@@ -580,7 +582,7 @@ fn belge_yukle(ui: &Uygulama, mut belge: Belge, yol: Option<PathBuf>) {
     if let Some(ozet) = belge.korunan_ozeti() {
         bildir(
             ui,
-            format!("Bu belgede Yazıt'ın düzenleyemediği içerik var ({ozet}). Bu bölümler korunur, kaydedince olduğu gibi kalır."),
+            trf("Bu belgede Yazıt'ın düzenleyemediği içerik var ({}). Bu bölümler korunur, kaydedince olduğu gibi kalır.", &[&ozet]),
         );
     }
 }
@@ -589,14 +591,11 @@ fn belge_yukle(ui: &Uygulama, mut belge: Belge, yol: Option<PathBuf>) {
 
 fn korumali_aciklama(p: &Paragraf) -> String {
     if p.tur == Tur::Blok && p.blok != BlokTuru::Genel {
-        return format!("{} seçildi. Silmek için Sil tuşuna basın ya da uzun basıp “Sil”i seçin.", p.etiket);
+        return trf("{} seçildi. Silmek için Sil tuşuna basın ya da uzun basıp “Sil”i seçin.", &[&tr(&p.etiket)]);
     }
     match p.tur {
-        Tur::Blok => format!("{}: Yazıt'ta düzenlenemez, belgede olduğu gibi korunur.", p.etiket),
-        _ => format!(
-            "Bu paragrafta Yazıt'ın gösteremediği içerik var ({}). Düzenlemek için uzun basıp “Düzenlemeye aç”ı seçin.",
-            p.etiket
-        ),
+        Tur::Blok => trf("{}: Yazıt'ta düzenlenemez, belgede olduğu gibi korunur.", &[&tr(&p.etiket)]),
+        _ => trf("Bu paragrafta Yazıt'ın gösteremediği içerik var ({}). Düzenlemek için uzun basıp “Düzenlemeye aç”ı seçin.", &[&tr(&p.etiket)]),
     }
 }
 
@@ -611,7 +610,7 @@ fn kilidi_ac(ui: &Uygulama, i: i32) {
     p.tur = Tur::Duz;
     koy(i, p);
     odakla(ui, i, -1);
-    bildir(ui, format!("Düzenlemeye açıldı. Bu paragrafı değiştirirseniz şunlar kaybolur: {neden}."));
+    bildir(ui, trf("Düzenlemeye açıldı. Bu paragrafı değiştirirseniz şunlar kaybolur: {}.", &[&neden]));
 }
 
 // ---------------------------------------------------------------- ekle
@@ -669,24 +668,24 @@ const RESIM_SINIRI: u64 = 50 << 20;
 
 fn resim_dosyasi(yol: &Path) -> Result<Resim, String> {
     use std::io::Read;
-    let f = std::fs::File::open(yol).map_err(|e| format!("Resim açılamadı: {e}"))?;
+    let f = std::fs::File::open(yol).map_err(|e| trf("Resim açılamadı: {}", &[&e]))?;
     let mut veri = Vec::new();
-    f.take(RESIM_SINIRI + 1).read_to_end(&mut veri).map_err(|e| format!("Resim okunamadı: {e}"))?;
+    f.take(RESIM_SINIRI + 1).read_to_end(&mut veri).map_err(|e| trf("Resim okunamadı: {}", &[&e]))?;
     if veri.len() as u64 > RESIM_SINIRI {
-        return Err("Resim çok büyük (en çok 50 MB).".into());
+        return Err(tr("Resim çok büyük (en çok 50 MB).").into());
     }
     let (uzanti, tur) = match image::guess_format(&veri) {
         Ok(image::ImageFormat::Png) => ("png", "image/png"),
         Ok(image::ImageFormat::Jpeg) => ("jpeg", "image/jpeg"),
         Ok(image::ImageFormat::Gif) => ("gif", "image/gif"),
         Ok(image::ImageFormat::Bmp) => ("bmp", "image/bmp"),
-        _ => return Err("Bu resim biçimi desteklenmiyor (PNG, JPEG, GIF, BMP).".into()),
+        _ => return Err(tr("Bu resim biçimi desteklenmiyor (PNG, JPEG, GIF, BMP).").into()),
     };
     let (en, boy) = image::ImageReader::new(std::io::Cursor::new(&veri))
         .with_guessed_format()
         .ok()
         .and_then(|r| r.into_dimensions().ok())
-        .ok_or("Resim bozuk.")?;
+        .ok_or(tr("Resim bozuk."))?;
     // Sayfa genişliğine (kenar boşlukları içi) sığdır.
     let olcek = (tasarim::metin_alani() / en as f32).min(1.0);
     let t = tekil();
@@ -718,8 +717,8 @@ use tablo::gorunus::{AYLAR, GUNLER};
 fn tarih_secenekleri() -> Vec<SharedString> {
     use chrono::{Datelike, Timelike};
     let n = chrono::Local::now();
-    let ay = AYLAR[n.month0() as usize];
-    let gun = GUNLER[n.weekday().num_days_from_monday() as usize];
+    let ay = tr(AYLAR[n.month0() as usize]);
+    let gun = tr(GUNLER[n.weekday().num_days_from_monday() as usize]);
     [
         format!("{:02}.{:02}.{}", n.day(), n.month(), n.year()),
         format!("{} {ay} {}", n.day(), n.year()),
@@ -769,7 +768,7 @@ fn kaydet(ui: &Uygulama) {
     match durum(|d| d.yol.clone()) {
         // UDF yalnız okunur: özgün evrak değişmesin diye başka biçimde kaydedilir.
         Some(yol) if dosya::Bicim::yoldan(&yol) == dosya::Bicim::Udf => {
-            bildir(ui, "UYAP evrakının (.udf) üzerine yazılmaz: Word, ODT ya da düz metin olarak kaydedin.");
+            bildir(ui, tr("UYAP evrakının (.udf) üzerine yazılmaz: Word, ODT ya da düz metin olarak kaydedin."));
             secici_ac(ui, YolModu::Kaydet);
         }
         Some(yol) => yola_kaydet(ui, yol),
@@ -789,13 +788,13 @@ fn yola_kaydet(ui: &Uygulama, mut yol: PathBuf) {
     match dosya::kaydet(&belge_al(), &yol, &sifre, imzala) {
         Ok(kayip) => {
             if !kayip.is_empty() {
-                bildir(ui, format!("Kaydedildi; bu biçimde saklanamayanlar: {}.", kayip.join(", ")));
+                bildir(ui, trf("Kaydedildi; bu biçimde saklanamayanlar: {}.", &[&kayip.join(", ")]));
             }
             koruma::kaydedildi(ui);
             if sablon::sablon_dosyasi_mi(&yol) {
                 sablon::listele(ui);
                 if kayip.is_empty() {
-                    bildir(ui, "Şablon kaydedildi: başlangıç ekranında “Şablondan başla” altında.");
+                    bildir(ui, tr("Şablon kaydedildi: başlangıç ekranında “Şablondan başla” altında."));
                 }
             }
             ui.set_dosya_adi(dosya::ad(&yol).into());
@@ -960,7 +959,7 @@ fn secici_ac(ui: &Uygulama, mod_: YolModu) {
         YolModu::Kaydet if belge_yolu.as_deref().is_some_and(|y| dosya::Bicim::yoldan(y) == dosya::Bicim::Udf) => {
             belge_yolu.as_deref().map(|y| dosya::ad(&y.with_extension("docx"))).unwrap_or_default()
         }
-        YolModu::Kaydet => belge_yolu.as_deref().map(dosya::ad).unwrap_or_else(|| "Adsız belge.docx".into()),
+        YolModu::Kaydet => belge_yolu.as_deref().map(dosya::ad).unwrap_or_else(|| tr("Adsız belge.docx").into()),
         YolModu::Pdf => yazdir::onerilen_pdf_adi(),
         YolModu::AnahtarVer => koruma::onerilen_anahtar_adi(),
         _ => String::new(),
@@ -994,6 +993,7 @@ fn yol_secildi(ui: &Uygulama, mod_: YolModu, yol: PathBuf) {
 // ---------------------------------------------------------------- kurulum
 
 fn main() -> Result<(), slint::PlatformError> {
+    bacak_sdk::dil::baslat(diller::KATALOGLAR);
     // Dock ve uygulama menüsü pencereyi bu kimlikle .desktop dosyasına eşler.
     let _ = slint::set_xdg_app_id("yazit");
 
@@ -1092,7 +1092,7 @@ fn main() -> Result<(), slint::PlatformError> {
         ui.set_heceleme_acik(acik);
         yeniden_diz();
         degisik_yap(&ui, true);
-        bildir(&ui, if acik { "Otomatik heceleme açık: satır sonundaki kelimeler hecesinden bölünür." } else { "Otomatik heceleme kapalı." });
+        bildir(&ui, if acik { tr("Otomatik heceleme açık: satır sonundaki kelimeler hecesinden bölünür.") } else { tr("Otomatik heceleme kapalı.") });
     });
     duzen::isaretler_ayarla(ayarlar::bayrak("bicim-isaretleri", false));
     ui.set_isaretler_acik(duzen::isaretler_acik());
@@ -1228,7 +1228,7 @@ fn main() -> Result<(), slint::PlatformError> {
     ui.set_cubuk_altta(ayarlar::cubuk_altta());
     bagla!(on_cubuk_konum, |ui, altta: bool| {
         if let Err(e) = ayarlar::cubuk_kaydet(altta) {
-            bildir(&ui, format!("Ayar kaydedilemedi: {e}"));
+            bildir(&ui, trf("Ayar kaydedilemedi: {}", &[&e]));
         }
     });
 
@@ -1274,6 +1274,10 @@ fn main() -> Result<(), slint::PlatformError> {
             sekme::goster(&ui);
         }
     }
+    bacak_sdk_slint::dil_bagla!(ui, BacakDil, |ui: Uygulama| {
+        sablon::listele(&ui);
+        bildir(&ui, tr("Dil değişti; bazı listeler Yazıt yeniden açılınca yenilenir.").to_string());
+    });
     ui.global::<Yazit>().set_surum(bacak_sdk_slint::bacak_sdk::surum!().into());
     ui.global::<Yazit>().on_baglanti_ac(|a| bacak_sdk_slint::bacak_sdk::hakkinda::adres_ac(&a));
     // Dosyasız açılış (ya da hiçbiri açılamadı): önce Metin mi Hesap Tablosu mu seçilir.

@@ -1,5 +1,6 @@
 //! Tanımlı adlar: ad kutusu, Adlar penceresi.
 
+use bacak_sdk::dil::{tr, trf};
 use super::*;
 use model::{ad_esit, TanimliAd};
 
@@ -7,22 +8,22 @@ use model::{ad_esit, TanimliAd};
 /// hücre adresine benzemez.
 pub fn ad_gecerli(ad: &str) -> Result<(), &'static str> {
     let mut k = ad.chars();
-    let Some(ilk) = k.next() else { return Err("Ad boş olamaz.") };
+    let Some(ilk) = k.next() else { return Err(tr("Ad boş olamaz.")) };
     if !(ilk.is_alphabetic() || ilk == '_' || ilk == '\\') {
-        return Err("Ad bir harf ya da alt çizgiyle başlamalı.");
+        return Err(tr("Ad bir harf ya da alt çizgiyle başlamalı."));
     }
     if !k.all(|c| c.is_alphanumeric() || matches!(c, '_' | '.' | '\\')) {
-        return Err("Adda boşluk ya da işaret olamaz (alt çizgi kullanın).");
+        return Err(tr("Adda boşluk ya da işaret olamaz (alt çizgi kullanın)."));
     }
     if ad.chars().count() > 255 {
-        return Err("Ad en çok 255 karakter olabilir.");
+        return Err(tr("Ad en çok 255 karakter olabilir."));
     }
     let b = ad.to_uppercase();
     if Adres::coz(&b).is_some() || Aralik::coz(&b).is_some() || matches!(b.as_str(), "R" | "C" | "TRUE" | "FALSE" | "DOĞRU" | "YANLIŞ") {
-        return Err("Ad bir hücre adresine benzememeli (ör. A1, R, C).");
+        return Err(tr("Ad bir hücre adresine benzememeli (ör. A1, R, C)."));
     }
     if b.starts_with('R') && b[1..].chars().next().is_some_and(|c| c.is_ascii_digit()) || b.starts_with('C') && b[1..].chars().all(|c| c.is_ascii_digit()) {
-        return Err("Ad bir hücre adresine benzememeli (ör. R1C1).");
+        return Err(tr("Ad bir hücre adresine benzememeli (ör. R1C1)."));
     }
     Ok(())
 }
@@ -61,7 +62,7 @@ pub fn ad_kutusu(ui: &Uygulama, m: &str) -> bool {
                 }
                 sec(ui, a.bas, a.son);
             }
-            None => crate::bildir(ui, format!("“{m}” adı bir aralık göstermiyor.")),
+            None => crate::bildir(ui, trf("“{}” adı bir aralık göstermiyor.", &[&m])),
         }
         return true;
     }
@@ -73,7 +74,7 @@ pub fn ad_kutusu(ui: &Uygulama, m: &str) -> bool {
         let f = secim_basvurusu(h);
         h.kitap.adlar.push(TanimliAd::yeni(m, None, f));
     });
-    crate::bildir(ui, format!("“{m}” adı seçime verildi."));
+    crate::bildir(ui, trf("“{}” adı seçime verildi.", &[&m]));
     degisti(ui);
     true
 }
@@ -99,7 +100,7 @@ fn goster(ui: &Uygulama) {
             .filter(|t| !t.gizli)
             .map(|t| crate::HtAd {
                 ad: t.ad.as_str().into(),
-                kapsam: t.kapsam.clone().unwrap_or_else(|| "Kitap".into()).into(),
+                kapsam: t.kapsam.clone().unwrap_or_else(|| tr("Kitap").into()).into(),
                 basvuru: gosterim(&t.formul).into(),
             })
             .collect()
@@ -164,11 +165,11 @@ pub fn kaydet(ui: &Uygulama) {
     let sonuc = hal(|h| -> Result<(), String> {
         ad_gecerli(&ad)?;
         let f = basv.strip_prefix('=').unwrap_or(&basv);
-        let e = formul::coz(f, true).map_err(|e| format!("Başvuruda hata: {e}"))?;
+        let e = formul::coz(f, true).map_err(|e| trf("Başvuruda hata: {}", &[&e]))?;
         let kapsam = g.get_tad_sayfa().then(|| h.sayfa().ad.clone());
         let duzenlenen = if secili >= 0 { gercek_sira(h, secili as usize) } else { None };
         if h.kitap.adlar.iter().enumerate().any(|(j, t)| Some(j) != duzenlenen && ad_esit(&t.ad, &ad) && t.kapsam == kapsam) {
-            return Err(format!("“{ad}” adı bu kapsamda zaten var."));
+            return Err(trf("“{}” adı bu kapsamda zaten var.", &[&ad]));
         }
         h.geri_kaydet();
         let mut yeni = TanimliAd::yeni(ad.clone(), kapsam, formul::yaz(&e, false));
@@ -216,7 +217,7 @@ pub fn git(ui: &Uygulama, i: usize) {
             }
             sec(ui, a.bas, a.son);
         }
-        None => crate::bildir(ui, "Bu ad bir aralık göstermiyor."),
+        None => crate::bildir(ui, tr("Bu ad bir aralık göstermiyor.")),
     }
 }
 
