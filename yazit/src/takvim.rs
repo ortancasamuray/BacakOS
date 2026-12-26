@@ -20,19 +20,19 @@ const SON_YIL: i32 = 9999;
 // dil: tablo
 const KISA_GUNLER: [&str; 7] = ["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"];
 /// Hafta sonu sütunlarının zemini.
-const HAFTA_SONU: u32 = 0xFDECEC;
+pub(crate) const HAFTA_SONU: u32 = 0xFDECEC;
 
 thread_local! {
     /// Görünen ayın ilk günü ve seçili gün.
     static HAL: Cell<(NaiveDate, NaiveDate)> = Cell::new((NaiveDate::default(), NaiveDate::default()));
 }
 
-fn ay_basi(t: NaiveDate) -> NaiveDate {
+pub(crate) fn ay_basi(t: NaiveDate) -> NaiveDate {
     t.with_day(1).unwrap_or(t)
 }
 
 /// `ay` ay sonrası (eksi: öncesi); sınır dışında en uçtaki ay.
-fn ay_kaydir(bas: NaiveDate, ay: i32) -> NaiveDate {
+pub(crate) fn ay_kaydir(bas: NaiveDate, ay: i32) -> NaiveDate {
     let n = (bas.year() * 12 + bas.month0() as i32 + ay).clamp(ILK_YIL * 12, SON_YIL * 12 + 11);
     NaiveDate::from_ymd_opt(n.div_euclid(12), n.rem_euclid(12) as u32 + 1, 1).unwrap_or(bas)
 }
@@ -52,7 +52,7 @@ pub fn haftalar(bas: NaiveDate) -> Vec<[u32; 7]> {
         .collect()
 }
 
-fn baslik(bas: NaiveDate) -> String {
+pub(crate) fn baslik(bas: NaiveDate) -> String {
     format!("{} {}", tr(AYLAR[bas.month0() as usize]), bas.year())
 }
 
@@ -61,7 +61,7 @@ fn gun_adi(t: NaiveDate) -> &'static str {
 }
 
 /// 0 "23.12.2026", 1 "23 Aralık 2026", 2 gün adıyla.
-fn tarih_yaz(t: NaiveDate, bicim: i32) -> String {
+pub(crate) fn tarih_yaz(t: NaiveDate, bicim: i32) -> String {
     let uzun = format!("{} {} {}", t.day(), tr(AYLAR[t.month0() as usize]), t.year());
     match bicim {
         0 => format!("{:02}.{:02}.{:04}", t.day(), t.month(), t.year()),
@@ -71,7 +71,7 @@ fn tarih_yaz(t: NaiveDate, bicim: i32) -> String {
 }
 
 /// Seçili günün bugüne uzaklığı.
-fn uzaklik(t: NaiveDate, bugun: NaiveDate) -> String {
+pub(crate) fn uzaklik(t: NaiveDate, bugun: NaiveDate) -> String {
     match (t - bugun).num_days() {
         0 => tr("Bugün").into(),
         1 => tr("Yarın").into(),
@@ -118,7 +118,12 @@ fn ac(ui: &Uygulama) {
 fn kapat(ui: &Uygulama) {
     let g = ui.global::<Takvim>();
     g.set_acik(false);
-    // Klavye belgeye dönsün.
+    odagi_geri_ver(ui);
+}
+
+/// Klavye belgeye dönsün.
+pub(crate) fn odagi_geri_ver(ui: &Uygulama) {
+    let g = ui.global::<Takvim>();
     if ui.global::<Yazit>().get_bolum() == 0 {
         ui.set_odak_surum(ui.get_odak_surum().wrapping_add(1));
     } else {

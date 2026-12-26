@@ -20,9 +20,11 @@ import { Zeka, ZkMesaj, ZkSesModeli, ZekaAraclari, ZekaKatmani } from "zeka.slin
 export { Zeka, ZkMesaj, ZkSesModeli }
 import { Takvim, TkGun, TakvimKatmani } from "takvim.slint";
 export { Takvim, TkGun }
+import { Ajanda, AjGun, AjKayit, AjandaKatmani } from "ajanda.slint";
+export { Ajanda, AjGun, AjKayit }
 
 export component Uygulama inherits BacakPencere {
-    title: Yazit.baslangic ? @tr("Yazıt") : Yazit.bolum == 2 ? @tr("{}{} — Yazıt", (SunumArayuz.degisik ? "• " : ""), SunumArayuz.dosya-adi) : Yazit.bolum == 1 ? @tr("{}{} — Yazıt", (Tablo.degisik ? "• " : ""), Tablo.dosya-adi) : @tr("{}{} — Yazıt", (root.degisik ? "• " : ""), root.dosya-adi);
+    title: Ajanda.acik ? @tr("Ajanda — Yazıt") : Yazit.baslangic ? @tr("Yazıt") : Yazit.bolum == 2 ? @tr("{}{} — Yazıt", (SunumArayuz.degisik ? "• " : ""), SunumArayuz.dosya-adi) : Yazit.bolum == 1 ? @tr("{}{} — Yazıt", (Tablo.degisik ? "• " : ""), Tablo.dosya-adi) : @tr("{}{} — Yazıt", (root.degisik ? "• " : ""), root.dosya-adi);
     preferred-width: 1000px;
     preferred-height: 760px;
     min-width: 520px;
@@ -2404,26 +2406,37 @@ export component Uygulama inherits BacakPencere {
                 font-size: 18px;
                 horizontal-alignment: center;
             }
-            HorizontalLayout {
+            kartlar := HorizontalLayout {
+                property <length> kart-en: min(230px, (root.width - 48px - 3 * self.spacing) / 4);
                 alignment: center;
                 spacing: 24px;
                 BaslangicKarti {
+                    width: kartlar.kart-en;
                     simge: Simge.dosya;
                     baslik: @tr("Metin");
                     aciklama: @tr("Yazı, ödev, dilekçe (DOCX, ODT)");
                     tiklandi => { Yazit.yeni-sekme(0); }
                 }
                 BaslangicKarti {
+                    width: kartlar.kart-en;
                     simge: Simge.tablo;
                     baslik: @tr("Hesap Tablosu");
                     aciklama: @tr("Not çizelgesi, hesap (XLSX, CSV)");
                     tiklandi => { Yazit.yeni-sekme(1); }
                 }
                 BaslangicKarti {
+                    width: kartlar.kart-en;
                     simge: Simge.sunum;
                     baslik: @tr("Sunum");
                     aciklama: @tr("Ders sunusu, slayt (PPTX, ODP)");
                     tiklandi => { Yazit.yeni-sekme(2); }
+                }
+                BaslangicKarti {
+                    width: kartlar.kart-en;
+                    simge: Simge.ajanda;
+                    baslik: @tr("Ajanda");
+                    aciklama: @tr("Günlük işler, hatırlatmalar");
+                    tiklandi => { Ajanda.ac(); }
                 }
             }
             Text {
@@ -3529,6 +3542,7 @@ export component Uygulama inherits BacakPencere {
     // ------------------------------------------------ yapay zekâ pencereleri
     ZekaKatmani { width: root.width; height: root.height; cubuk-altta: root.cubuk-altta; }
     TakvimKatmani { width: root.width; height: root.height; }
+    AjandaKatmani { width: root.width; height: root.height; }
 
     if root.bildiri != "": Rectangle {
         x: (parent.width - self.width) / 2;

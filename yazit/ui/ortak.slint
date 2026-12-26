@@ -323,6 +323,7 @@ export global Simge {
     out property <image> sayfa-sonu: @image-url("simge/sayfa-sonu.svg");
     out property <image> pivot: @image-url("simge/pivot.svg");
     out property <image> hedef: @image-url("simge/hedef.svg");
+    out property <image> ajanda: @image-url("simge/ajanda.svg");
     out property <image> takvim: @image-url("simge/takvim.svg");
     out property <image> mini-cizgi: @image-url("simge/mini-cizgi.svg");
     out property <image> mini-sutun: @image-url("simge/mini-sutun.svg");
@@ -1005,6 +1006,8 @@ export global Yazit {
     in-out property <bool> hakkinda: false;
     in property <string> surum;
     callback baglanti-ac(string);
+    /// Ajandayı açar (sekme satırındaki düğme).
+    callback ajanda-ac();
     in property <[BelgeSekmesi]> sekmeler;
     in property <int> etkin-sekme;
     callback sekme-sec(int);
@@ -1118,6 +1121,24 @@ export component BelgeSekmeleri inherits Rectangle {
                 clicked => { Yazit.baslangic = true; }
             }
         }
+        ajanda-dugme := Rectangle {
+            width: 42px;
+            height: 38px;
+            border-radius: BacakTema.yaricap-kucuk;
+            background: ajanda-dokunus.pressed ? BacakTema.vurgu.transparentize(55%) : ajanda-dokunus.has-hover ? BacakTema.yuzey2 : transparent;
+            accessible-role: button;
+            accessible-label: @tr("Ajanda");
+            Image {
+                width: 20px;
+                height: 20px;
+                source: Simge.ajanda;
+                colorize: BacakTema.metin;
+            }
+            ajanda-dokunus := TouchArea {
+                mouse-cursor: pointer;
+                clicked => { Yazit.ajanda-ac(); }
+            }
+        }
         hakkinda-dugme := Rectangle {
             width: 42px;
             height: 38px;
@@ -1170,6 +1191,7 @@ export component BaslangicKarti inherits Rectangle {
             font-size: 22px;
             font-weight: 700;
             horizontal-alignment: center;
+            wrap: word-wrap;
         }
         Text {
             text: root.aciklama;

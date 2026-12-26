@@ -11,9 +11,9 @@ Icon=yazit
 Terminal=false
 Categories=Office;WordProcessor;Spreadsheet;Presentation;
 MimeType=application/vnd.openxmlformats-officedocument.wordprocessingml.document;application/vnd.oasis.opendocument.text;application/vnd.openxmlformats-officedocument.wordprocessingml.template;application/vnd.oasis.opendocument.text-template;text/plain;text/markdown;application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;application/vnd.ms-excel.sheet.macroEnabled.12;text/csv;text/tab-separated-values;application/vnd.openxmlformats-officedocument.presentationml.presentation;application/vnd.oasis.opendocument.presentation;application/vnd.oasis.opendocument.spreadsheet;application/x-uyap-udf;
-Keywords=docx;word;belge;yazı;xlsx;excel;csv;hesap;tablo;pptx;odp;powerpoint;sunum;slayt;udf;uyap;
+Keywords=docx;word;belge;yazı;xlsx;excel;csv;hesap;tablo;pptx;odp;powerpoint;sunum;slayt;udf;uyap;ajanda;takvim;
 StartupWMClass=yazit
-Actions=metin;tablo;sunum;
+Actions=metin;tablo;sunum;ajanda;
 
 [Desktop Action metin]
 Name=New text document
@@ -29,3 +29,8 @@ Exec=yazit --tablo
 Name=New presentation
 Name[tr]=Yeni sunum
 Exec=yazit --sunum
+
+[Desktop Action ajanda]
+Name=Planner
+Name[tr]=Ajanda
+Exec=yazit --ajanda

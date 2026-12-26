@@ -216,6 +216,25 @@ sağ tık çoğalt/taşı/gizle/sil menüsünü açar), ortada slayt.
   yakınına (Solma/Nabız), alan/dağılım gibi grafikler sütuna çevrilir; yol animasyonları düşer. SmartArt, EMF/WMF/SVG resim gri kutu olarak görünür,
   açarken ve kaydederken bildirilir (kaydedince düşer). Şekiller ODP'ye kendi yollarıyla yazılır.
 
+## Ajanda
+
+Açılış ekranındaki **Ajanda** kartından, sekme satırındaki ajanda düğmesinden ya da
+`yazit --ajanda` ile açılır.
+
+- Ay görünümü (kayıtlı günlerde nokta), günün kayıtları ve **Yaklaşan** 30 gün.
+- Kayıt: başlık, gün, isteğe bağlı başlangıç/bitiş saati (`9`, `930`, `09:30`), not,
+  yineleme (her gün, hafta içi, her hafta, her ay, her yıl), hatırlatma. Ayın 31'i gibi her
+  ayda olmayan güne düşen yineleme o ay atlanır.
+- Yinelenen kayıtta "yapıldı" işareti yalnız o güne aittir; silerken yalnız bu gün, bu gün
+  ve sonrası ya da hepsi seçilir. Düzenleme bütün yinelemeleri değiştirir.
+- **Hatırlatma yalnız Yazıt açıkken** çıkar; kapalıyken geçenler (en çok 24 saatlik) açılışta
+  gösterilir. Sunum oynarken bekler. Yazıt önde değilse masaüstü bildirimi de gönderilir.
+- **Belge yap**: görünen ayı (ya da yaklaşanları) tablo olarak yeni metin belgesine döker;
+  oradan yazdırılır ya da kaydedilir.
+- Kayıtlar `~/.local/share/yazit/ajanda.ics` dosyasındadır (standart iCalendar, yalnız
+  kullanıcı okur; şifreli değildir). Dışarıdan eklenen ve gösterilemeyen kayıtlar (UTC/saat
+  dilimli, birden çok gün süren, karmaşık yinelemeli) silinmez, dosyada olduğu gibi kalır.
+
 ## Yapay Zekâ
 
 Her bölümün şeridinde **Yapay Zekâ** sekmesi vardır.

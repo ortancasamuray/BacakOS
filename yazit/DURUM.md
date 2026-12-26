@@ -499,6 +499,15 @@ simgeler, grafik, koşullu biçim, açılır listeler); ölçüt Euro-Office gö
 - Sertifikadaki T.C. kimlik numarası gösterilmez.
 - Test verisi sahtedir: `test-veri/eimza/uret.sh`.
 
+## Ajanda
+
+- `src/ajanda/defter.rs` kayıt modeli, yineleme ve iCalendar okuyucu/yazıcı; `mod.rs` arayüz
+  ve hatırlatma; `ui/ajanda.slint` pencere, kayıt formu, silme sorusu, hatırlatma kartı.
+- Her işlem dosyayı yeniden okuyup yazar (iki pencere birbirini ezmesin). Bozuk ya da yarım
+  dosya hatadır, üzerine yazılmaz.
+- Hatırlatma 20 sn'de bir denetlenir; son an `ayarlar` içinde `ajanda-son`. Arka plan servisi yok.
+- Yok: .ics içe aktarma penceresi, takvim eşitleme (CalDAV), çok günlük kayıt.
+
 ## Sınırlar / sıradaki işler
 
 - Sıradaki: dokunmatik seçim tutamaçları.

@@ -1,5 +1,6 @@
 //! Yazıt — BacakOS için Rust ve Slint ile yazılmış native kelime işlemci.
 
+mod ajanda;
 mod ayarlar;
 mod belge;
 mod cizelge;
@@ -1004,6 +1005,7 @@ fn main() -> Result<(), slint::PlatformError> {
     sekme::kur(&ui);
     zeka::kur(&ui);
     takvim::kur(&ui);
+    ajanda::kur(&ui);
 
     let satirlar = Rc::new(VecModel::<ParagrafVeri>::default());
     ui.set_paragraflar(ModelRc::from(satirlar.clone()));
@@ -1243,7 +1245,8 @@ fn main() -> Result<(), slint::PlatformError> {
     });
 
     // `yazit a.docx b.xlsx …`: her dosya kendi sekmesinde; olmayan .docx o yola
-    // kaydedilecek boş belge. `--metin`/`--tablo`/`--sunum` boş belgeyle başlar.
+    // kaydedilecek boş belge. `--metin`/`--tablo`/`--sunum` boş belgeyle başlar,
+    // `--ajanda` ajandayı açar.
     belge_yukle(&ui, Belge::default(), None);
     for arg in std::env::args_os().skip(1) {
         let yol = PathBuf::from(&arg);
@@ -1253,6 +1256,8 @@ fn main() -> Result<(), slint::PlatformError> {
             sekme::yeni(&ui, sekme::Tur::Tablo);
         } else if arg == "--sunum" {
             sekme::yeni(&ui, sekme::Tur::Sunum);
+        } else if arg == "--ajanda" {
+            ajanda::ac(&ui);
         } else if sekme::acik_sekmeye_gec(&ui, &mutlak(&yol)) {
         } else if tablo::tablo_dosyasi_mi(&yol) {
             if yol.exists() {

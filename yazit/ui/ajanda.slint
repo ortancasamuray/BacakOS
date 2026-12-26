@@ -1,0 +1,494 @@
+// Ajanda: ay görünümü, günün kayıtları, yaklaşanlar, kayıt penceresi ve
+// hatırlatma kartı. Bütün bölümlerin üstünde açılır; düğmeler altta
+// (akıllı tahtada üste el yetişmez).
+
+import { BacakTema, BacakDugme, BacakKart, BacakBaslik, BacakMetin } from "@bacak";
+import { TextEdit } from "std-widgets.slint";
+import { Simge, SecenekCipi, CubukGirdi, Yazit } from "ortak.slint";
+
+export struct AjGun {
+    gun: int,
+    bu-ay: bool,
+    bugun: bool,
+    hafta-sonu: bool,
+    secili: bool,
+    /// Kayıt sayısı; `bekleyen`: yapılmamış olan var.
+    sayi: int,
+    bekleyen: bool,
+}
+
+export struct AjKayit {
+    kimlik: string,
+    // "2026-12-26": yinelenen kaydın hangi günü
+    gun: string,
+    // Yaklaşanlar listesinde günün ilk kaydının üstündeki başlık
+    ust: string,
+    saat: string,
+    bitis: string,
+    baslik: string,
+    aciklama: string,
+    // Yineleme ve hatırlatma
+    bilgi: string,
+    tamam: bool,
+}
+
+export global Ajanda {
+    in-out property <bool> acik: false;
+    in property <string> baslik;
+    in property <[AjGun]> gunler;
+    in property <string> gun-metin;
+    in property <string> gun-bilgi;
+    in property <[AjKayit]> kayitlar;
+    in property <bool> yaklasan: false;
+    /// Dosya okunamadı: kayıt eklenemez.
+    in property <string> hata;
+
+    in-out property <bool> form-acik: false;
+    in property <bool> f-yeni;
+    in-out property <string> f-baslik;
+    in-out property <string> f-aciklama;
+    in property <string> f-gun;
+    in-out property <string> f-bas;
+    in-out property <string> f-bit;
+    in property <[string]> f-tekrarlar;
+    in-out property <int> f-tekrar;
+    in property <[string]> f-hatirlatmalar;
+    in-out property <int> f-hatirlat;
+    in property <string> f-hata;
+
+    /// Yinelenen kayıt silinirken: bu gün / bu gün ve sonrası / hepsi.
+    in-out property <bool> sil-acik: false;
+    in property <string> sil-baslik;
+    in property <bool> sil-yinelenen;
+
+    in property <[AjKayit]> hatirlatmalar;
+
+    callback ac();
+    callback kapat();
+    callback ay-kaydir(int);
+    callback gun-kaydir(int);
+    callback sec(int);
+    callback bugune-git();
+    callback yaklasan-sec(bool);
+    callback yeni();
+    callback duzenle(string, string);
+    callback tamamla(string, string);
+    callback belge-yap();
+    callback f-gun-kaydir(int);
+    callback f-saat-kaydir(bool, int);
+    callback f-saat-degisti();
+    callback f-kaydet();
+    callback f-sil();
+    callback sil(int);
+    callback hatirlatma-kapat();
+}
+
+component GunDugmesi inherits Rectangle {
+    in property <AjGun> g;
+    callback tiklandi();
+    border-radius: BacakTema.yaricap-kucuk;
+    background: g.secili ? BacakTema.vurgu : ta.pressed ? BacakTema.vurgu.transparentize(55%) : ta.has-hover ? BacakTema.yuzey2 : transparent;
+    border-width: g.bugun ? 2px : 0px;
+    border-color: BacakTema.vurgu;
+    accessible-role: button;
+    accessible-label: g.sayi > 0 ? @tr("{} ({} kayıt)", g.gun, g.sayi) : g.gun;
+    accessible-action-default => { root.tiklandi(); }
+    Text {
+        y: g.sayi > 0 ? -4px : 0px;
+        height: parent.height;
+        text: g.gun;
+        font-size: 17px;
+        font-weight: g.bugun || g.secili ? 700 : 400;
+        color: g.secili ? BacakTema.vurgu-metin : g.hafta-sonu ? BacakTema.tehlike : BacakTema.metin;
+        opacity: g.bu-ay || g.secili ? 1 : 0.4;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+    }
+    // Kayıt sayısı kadar nokta (en çok üç); hepsi yapıldıysa soluk.
+    for n in min(3, g.sayi): Rectangle {
+        x: (parent.width - (min(3, g.sayi) * 9px - 3px)) / 2 + n * 9px;
+        y: parent.height - 11px;
+        width: 6px;
+        height: 6px;
+        border-radius: 3px;
+        background: g.secili ? BacakTema.vurgu-metin : BacakTema.vurgu;
+        opacity: g.bekleyen ? 1 : 0.4;
+    }
+    ta := TouchArea { clicked => { root.tiklandi(); } }
+}
+
+component KayitSatiri inherits VerticalLayout {
+    in property <AjKayit> k;
+    if k.ust != "": Text {
+        height: 34px;
+        text: k.ust;
+        color: BacakTema.vurgu;
+        font-weight: 700;
+        font-size: 15px;
+        vertical-alignment: bottom;
+    }
+    Rectangle {
+        border-radius: BacakTema.yaricap-kucuk;
+        background: ta.pressed ? BacakTema.vurgu.transparentize(65%) : BacakTema.yuzey2;
+        accessible-role: button;
+        accessible-label: k.saat + " " + k.baslik;
+        accessible-action-default => { Ajanda.duzenle(k.kimlik, k.gun); }
+        ta := TouchArea { clicked => { Ajanda.duzenle(k.kimlik, k.gun); } }
+        HorizontalLayout {
+            padding-right: 12px;
+            spacing: 4px;
+            Rectangle {
+                width: 52px;
+                min-height: 56px;
+                accessible-role: checkbox;
+                accessible-label: @tr("Yapıldı");
+                accessible-checkable: true;
+                accessible-checked: k.tamam;
+                accessible-action-default => { Ajanda.tamamla(k.kimlik, k.gun); }
+                Rectangle {
+                    width: 26px;
+                    height: 26px;
+                    border-radius: 13px;
+                    border-width: 2px;
+                    border-color: k.tamam ? BacakTema.vurgu : BacakTema.soluk;
+                    background: k.tamam ? BacakTema.vurgu : transparent;
+                    if k.tamam: Image {
+                        width: 18px;
+                        height: 18px;
+                        source: Simge.tamam;
+                        colorize: BacakTema.vurgu-metin;
+                    }
+                }
+                TouchArea { clicked => { Ajanda.tamamla(k.kimlik, k.gun); } }
+            }
+            VerticalLayout {
+                width: 62px;
+                alignment: center;
+                Text { text: k.saat; color: BacakTema.metin; font-weight: 700; font-size: 15px; wrap: word-wrap; }
+                if k.bitis != "": Text { text: k.bitis; color: BacakTema.soluk; font-size: 13px; }
+            }
+            VerticalLayout {
+                horizontal-stretch: 1;
+                alignment: center;
+                padding-top: 8px;
+                padding-bottom: 8px;
+                spacing: 2px;
+                Text {
+                    text: k.baslik;
+                    color: k.tamam ? BacakTema.soluk : BacakTema.metin;
+                    font-size: 17px;
+                    font-weight: 600;
+                    wrap: word-wrap;
+                }
+                if k.aciklama != "": Text { text: k.aciklama; color: BacakTema.soluk; font-size: 14px; wrap: word-wrap; }
+                if k.bilgi != "": Text { text: k.bilgi; color: BacakTema.soluk; font-size: 12px; wrap: word-wrap; }
+            }
+        }
+    }
+}
+
+component AyGorunumu inherits VerticalLayout {
+    in property <length> gun-boy;
+    spacing: 8px;
+    alignment: start;
+    Text {
+        text: Ajanda.baslik;
+        color: BacakTema.metin;
+        font-size: 22px;
+        font-weight: 700;
+        horizontal-alignment: center;
+    }
+    SwipeGestureHandler {
+        handle-swipe-left: true;
+        handle-swipe-right: true;
+        swiped => { Ajanda.ay-kaydir(self.current-position.x < self.pressed-position.x ? 1 : -1); }
+        height: 26px + 6 * root.gun-boy;
+        property <length> sutun: self.width / 7;
+        for ad[k] in [@tr("Pzt"), @tr("Sal"), @tr("Çar"), @tr("Per"), @tr("Cum"), @tr("Cmt"), @tr("Paz")]: Text {
+            x: k * parent.sutun;
+            y: 0;
+            width: parent.sutun;
+            height: 26px;
+            text: ad;
+            color: k >= 5 ? BacakTema.tehlike : BacakTema.soluk;
+            font-weight: 600;
+            horizontal-alignment: center;
+            vertical-alignment: center;
+        }
+        for g[k] in Ajanda.gunler: GunDugmesi {
+            x: mod(k, 7) * parent.sutun + 1px;
+            y: 26px + floor(k / 7) * root.gun-boy + 1px;
+            width: parent.sutun - 2px;
+            height: root.gun-boy - 2px;
+            g: g;
+            tiklandi => { Ajanda.sec(k); }
+        }
+    }
+    HorizontalLayout {
+        spacing: 6px;
+        alignment: center;
+        BacakDugme { metin: "‹"; accessible-label: @tr("Önceki ay"); tiklandi => { Ajanda.ay-kaydir(-1); } }
+        BacakDugme { metin: @tr("Bugün"); tiklandi => { Ajanda.bugune-git(); } }
+        BacakDugme { metin: "›"; accessible-label: @tr("Sonraki ay"); tiklandi => { Ajanda.ay-kaydir(1); } }
+    }
+}
+
+component Liste inherits VerticalLayout {
+    spacing: 8px;
+    HorizontalLayout {
+        spacing: 8px;
+        VerticalLayout {
+            horizontal-stretch: 1;
+            alignment: center;
+            Text { text: Ajanda.gun-metin; color: BacakTema.metin; font-size: 19px; font-weight: 700; overflow: elide; }
+            Text { text: Ajanda.gun-bilgi; color: BacakTema.soluk; font-size: 14px; overflow: elide; }
+        }
+        SecenekCipi { metin: @tr("Gün"); secili: !Ajanda.yaklasan; tiklandi => { Ajanda.yaklasan-sec(false); } }
+        SecenekCipi { metin: @tr("Yaklaşan"); secili: Ajanda.yaklasan; tiklandi => { Ajanda.yaklasan-sec(true); } }
+    }
+    Flickable {
+        vertical-stretch: 1;
+        min-height: 60px;
+        content-height: max(self.height, ic.preferred-height);
+        ic := VerticalLayout {
+            width: parent.width;
+            alignment: start;
+            spacing: 6px;
+            for k in Ajanda.kayitlar: KayitSatiri { k: k; }
+            if Ajanda.kayitlar.length == 0: Text {
+                height: 90px;
+                text: Ajanda.hata != "" ? Ajanda.hata : Ajanda.yaklasan ? @tr("Önümüzdeki 30 günde kayıt yok.") : @tr("Bu günde kayıt yok.");
+                color: Ajanda.hata != "" ? BacakTema.tehlike : BacakTema.soluk;
+                font-size: 16px;
+                wrap: word-wrap;
+                horizontal-alignment: center;
+                vertical-alignment: center;
+            }
+        }
+    }
+}
+
+component Pencere inherits Rectangle {
+    property <bool> genis: root.width >= 820px;
+    background: BacakTema.yuzey;
+    TouchArea { }
+    public function odakla() { odak.focus(); }
+    init => { odak.focus(); }
+    odak := FocusScope {
+        key-pressed(e) => {
+            if (e.text == Key.Escape) { Ajanda.kapat(); }
+            if (e.text == Key.LeftArrow) { Ajanda.gun-kaydir(-1); }
+            if (e.text == Key.RightArrow) { Ajanda.gun-kaydir(1); }
+            if (e.text == Key.UpArrow) { Ajanda.gun-kaydir(-7); }
+            if (e.text == Key.DownArrow) { Ajanda.gun-kaydir(7); }
+            if (e.text == Key.PageUp) { Ajanda.ay-kaydir(-1); }
+            if (e.text == Key.PageDown) { Ajanda.ay-kaydir(1); }
+            if (e.text == Key.Return && Ajanda.hata == "") { Ajanda.yeni(); }
+            return accept;
+        }
+    }
+    // Pencere görünmeden alınan ilk odak (yazit --ajanda) tutmaz; yeniden al.
+    Timer {
+        interval: 200ms;
+        running: true;
+        triggered => {
+            self.running = false;
+            if (!Ajanda.form-acik && !Ajanda.sil-acik) { odak.focus(); }
+        }
+    }
+    VerticalLayout {
+        padding: 14px;
+        spacing: 12px;
+        if root.genis: HorizontalLayout {
+            vertical-stretch: 1;
+            spacing: 20px;
+            AyGorunumu {
+                width: min(520px, root.width * 45%);
+                gun-boy: max(34px, min(64px, (root.height - 230px) / 6));
+            }
+            Rectangle { width: 1px; background: BacakTema.cizgi; }
+            Liste { horizontal-stretch: 1; }
+        }
+        // Dar pencere: takvim üstte, liste altında.
+        if !root.genis: VerticalLayout {
+            vertical-stretch: 1;
+            spacing: 10px;
+            AyGorunumu { vertical-stretch: 0; gun-boy: max(30px, min(44px, (root.height - 400px) / 6)); }
+            Liste { vertical-stretch: 1; preferred-height: 100%; }
+        }
+        HorizontalLayout {
+            spacing: BacakTema.bosluk;
+            BacakDugme { metin: @tr("Kapat"); tiklandi => { Ajanda.kapat(); } }
+            Rectangle { horizontal-stretch: 1; }
+            BacakDugme { metin: @tr("Belge yap"); etkin: Ajanda.hata == ""; tiklandi => { Ajanda.belge-yap(); } }
+            BacakDugme { metin: @tr("Yeni kayıt"); birincil: true; etkin: Ajanda.hata == ""; tiklandi => { Ajanda.yeni(); } }
+        }
+    }
+}
+
+component SaatKutusu inherits HorizontalLayout {
+    in property <string> baslik;
+    in property <string> ipucu;
+    in-out property <string> deger;
+    in property <bool> bitis;
+    spacing: 4px;
+    Text { width: 84px; text: root.baslik; color: BacakTema.metin; vertical-alignment: center; }
+    BacakDugme { metin: "−"; accessible-label: @tr("15 dakika geri"); tiklandi => { Ajanda.f-saat-kaydir(root.bitis, -15); } }
+    CubukGirdi {
+        width: 104px;
+        height: 44px;
+        ipucu: root.ipucu;
+        text <=> root.deger;
+        degisti => { Ajanda.f-saat-degisti(); }
+        kabul => { Ajanda.f-kaydet(); }
+        vazgec => { Ajanda.form-acik = false; }
+    }
+    BacakDugme { metin: "+"; accessible-label: @tr("15 dakika ileri"); tiklandi => { Ajanda.f-saat-kaydir(root.bitis, 15); } }
+}
+
+// Sığmayınca alta geçen seçenek çipleri yerine yana kayan tek satır.
+component CipSatiri inherits Flickable {
+    in property <[string]> adlar;
+    in-out property <int> secili;
+    height: 44px;
+    content-width: max(self.width, cipler.preferred-width);
+    cipler := HorizontalLayout {
+        alignment: start;
+        spacing: 6px;
+        for ad[k] in root.adlar: SecenekCipi { metin: ad; secili: root.secili == k; tiklandi => { root.secili = k; } }
+    }
+}
+
+component Form inherits Rectangle {
+    background: #00000080;
+    TouchArea { }
+    init => { baslik.odakla(); }
+    BacakKart {
+        width: min(parent.width - 24px, 660px);
+        height: min(parent.height - 16px, icerik.preferred-height + 130px + (Ajanda.f-hata != "" ? 30px : 0px));
+        BacakBaslik { text: Ajanda.f-yeni ? @tr("Yeni kayıt") : @tr("Kaydı düzenle"); }
+        Flickable {
+            vertical-stretch: 1;
+            content-height: max(self.height, icerik.preferred-height);
+            icerik := VerticalLayout {
+                width: parent.width;
+                alignment: start;
+                spacing: 8px;
+                baslik := CubukGirdi {
+                    height: 48px;
+                    ipucu: @tr("Ne yapılacak?");
+                    text <=> Ajanda.f-baslik;
+                    kabul => { Ajanda.f-kaydet(); }
+                    vazgec => { Ajanda.form-acik = false; }
+                }
+                HorizontalLayout {
+                    spacing: 4px;
+                    Text { width: 84px; text: Ajanda.f-tekrar > 0 ? @tr("İlk gün") : @tr("Gün"); color: BacakTema.metin; vertical-alignment: center; }
+                    BacakDugme { metin: "‹"; accessible-label: @tr("Önceki gün"); tiklandi => { Ajanda.f-gun-kaydir(-1); } }
+                    Text { horizontal-stretch: 1; text: Ajanda.f-gun; color: BacakTema.metin; font-weight: 600; horizontal-alignment: center; vertical-alignment: center; overflow: elide; }
+                    BacakDugme { metin: "›"; accessible-label: @tr("Sonraki gün"); tiklandi => { Ajanda.f-gun-kaydir(1); } }
+                }
+                SaatKutusu { alignment: start; baslik: @tr("Başlangıç"); ipucu: @tr("Tüm gün"); deger <=> Ajanda.f-bas; }
+                // Yeri hep ayrılır: saat girilince düğmeler parmağın altından kaymasın.
+                SaatKutusu { visible: Ajanda.f-bas != ""; alignment: start; baslik: @tr("Bitiş"); ipucu: @tr("Yok"); bitis: true; deger <=> Ajanda.f-bit; }
+                BacakMetin { text: @tr("Yineleme"); soluk: true; }
+                CipSatiri { adlar: Ajanda.f-tekrarlar; secili <=> Ajanda.f-tekrar; }
+                BacakMetin { text: @tr("Hatırlatma (Yazıt açıkken)"); soluk: true; }
+                CipSatiri { adlar: Ajanda.f-hatirlatmalar; secili <=> Ajanda.f-hatirlat; }
+                Rectangle {
+                    height: 90px;
+                    TextEdit {
+                        width: parent.width;
+                        height: parent.height;
+                        text <=> Ajanda.f-aciklama;
+                        placeholder-text: @tr("Not");
+                        wrap: word-wrap;
+                    }
+                }
+            }
+        }
+        if Ajanda.f-hata != "": Text { text: Ajanda.f-hata; color: BacakTema.tehlike; wrap: word-wrap; }
+        HorizontalLayout {
+            spacing: BacakTema.bosluk;
+            if !Ajanda.f-yeni: BacakDugme { metin: @tr("Sil"); tehlike: true; tiklandi => { Ajanda.f-sil(); } }
+            Rectangle { horizontal-stretch: 1; }
+            BacakDugme { metin: @tr("Vazgeç"); tiklandi => { Ajanda.form-acik = false; } }
+            BacakDugme { metin: @tr("Kaydet"); birincil: true; tiklandi => { Ajanda.f-kaydet(); } }
+        }
+    }
+}
+
+component SilSorusu inherits Rectangle {
+    background: #00000080;
+    TouchArea { }
+    init => { sil-odak.focus(); }
+    sil-odak := FocusScope {
+        key-pressed(e) => {
+            if (e.text == Key.Escape) { Ajanda.sil-acik = false; }
+            return accept;
+        }
+    }
+    BacakKart {
+        width: min(parent.width - 24px, 460px);
+        height: self.preferred-height;
+        BacakBaslik { text: @tr("Kayıt silinsin mi?"); }
+        BacakMetin { text: Ajanda.sil-baslik; wrap: word-wrap; }
+        if Ajanda.sil-yinelenen: BacakDugme { metin: @tr("Yalnız bu gün"); tiklandi => { Ajanda.sil(0); } }
+        if Ajanda.sil-yinelenen: BacakDugme { metin: @tr("Bu gün ve sonrası"); tiklandi => { Ajanda.sil(1); } }
+        BacakDugme { metin: Ajanda.sil-yinelenen ? @tr("Bütün yinelemeler") : @tr("Sil"); tehlike: true; tiklandi => { Ajanda.sil(2); } }
+        BacakDugme { metin: @tr("Vazgeç"); tiklandi => { Ajanda.sil-acik = false; } }
+    }
+}
+
+export component AjandaKatmani inherits Rectangle {
+    if Ajanda.acik: pencere := Pencere {
+        width: root.width;
+        height: root.height;
+        // Form ya da soru kapanınca klavye takvime döner.
+        property <bool> ustte: Ajanda.form-acik || Ajanda.sil-acik;
+        changed ustte => { if (!self.ustte) { self.odakla(); } }
+    }
+    if Ajanda.acik && Ajanda.form-acik: Form { width: root.width; height: root.height; }
+    if Ajanda.acik && Ajanda.sil-acik: SilSorusu { width: root.width; height: root.height; }
+
+    // Hatırlatma: yazmayı bölmeden altta durur, odağı almaz.
+    if Ajanda.hatirlatmalar.length > 0: Rectangle {
+        width: min(root.width - 24px, 460px);
+        height: kart.preferred-height;
+        x: (root.width - self.width) / 2;
+        y: root.height - self.height - 16px;
+        TouchArea { }
+        kart := BacakKart {
+            width: 100%;
+            height: 100%;
+            drop-shadow-blur: 16px;
+            drop-shadow-color: #00000070;
+            border-color: BacakTema.vurgu;
+            HorizontalLayout {
+                spacing: 8px;
+                alignment: start;
+                Image { width: 22px; source: Simge.saat; colorize: BacakTema.vurgu; image-fit: contain; }
+                BacakBaslik { text: @tr("Hatırlatma"); }
+            }
+            // Çok sayıda birikmişse ilk dördü.
+            VerticalLayout {
+                for k[n] in Ajanda.hatirlatmalar: Text {
+                    visible: n < 4;
+                    height: n < 4 ? 26px : 0px;
+                    text: k.ust + " " + k.saat + " · " + k.baslik;
+                    color: BacakTema.metin;
+                    font-size: 16px;
+                    overflow: elide;
+                    vertical-alignment: center;
+                }
+            }
+            if Ajanda.hatirlatmalar.length > 4: BacakMetin { text: @tr("ve {} kayıt daha", Ajanda.hatirlatmalar.length - 4); soluk: true; }
+            HorizontalLayout {
+                spacing: BacakTema.bosluk;
+                alignment: end;
+                if !Ajanda.acik: BacakDugme { metin: @tr("Ajandayı aç"); tiklandi => { Ajanda.hatirlatma-kapat(); Ajanda.ac(); } }
+                BacakDugme { metin: @tr("Tamam"); birincil: true; tiklandi => { Ajanda.hatirlatma-kapat(); } }
+            }
+        }
+    }
+}
