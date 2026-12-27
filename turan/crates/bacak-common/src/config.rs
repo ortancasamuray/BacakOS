@@ -69,6 +69,25 @@ pub struct Autologin {
     pub delay_seconds: u32,
 }
 
+/// System fonts with Chinese letters, best first; egui's own have none.
+pub const CJK_FONTS: &[&str] = &[
+    "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+    "/usr/share/fonts/truetype/noto/NotoSansCJK-Regular.ttc",
+    "/usr/share/fonts/truetype/droid/DroidSansFallbackFull.ttf",
+];
+
+/// System fonts with Korean letters, best first.
+pub const HANGUL_FONTS: &[&str] = &[
+    "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+    "/usr/share/fonts/truetype/noto/NotoSansCJK-Regular.ttc",
+    "/usr/share/fonts/truetype/nanum/NanumGothic.ttf",
+];
+
+/// The first of `paths` that is installed.
+pub fn first_font(paths: &[&'static str]) -> Option<&'static str> {
+    paths.iter().copied().find(|p| std::path::Path::new(p).is_file())
+}
+
 /// UI language for the greeter and the daemon's user-facing messages: `auto`
 /// (the system language, `/etc/default/locale`) or a language code. See
 /// [`crate::i18n`] for the string table.
@@ -104,6 +123,9 @@ impl From<String> for Language {
             "tr" => Language::Tr,
             // The greeter's toolkit cannot join Arabic or Indic letters.
             "en" | "ar" | "hi" | "kn" | "ml" => Language::En,
+            // Without a font for them these would be empty boxes.
+            "ko" if first_font(HANGUL_FONTS).is_none() => Language::En,
+            "zh_CN" | "zh_TW" if first_font(CJK_FONTS).is_none() => Language::En,
             code => Language::Other(code),
         }
     }

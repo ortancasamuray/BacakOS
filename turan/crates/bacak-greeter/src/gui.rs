@@ -55,21 +55,21 @@ enum Evt {
     Fatal(String),
 }
 
-/// egui's own fonts have no Chinese or Korean; add a system one behind them.
+/// egui's own fonts have no Chinese or Korean; add the system's behind them.
 fn cjk_fonts() -> Option<egui::FontDefinitions> {
-    let data = [
-        "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
-        "/usr/share/fonts/truetype/noto/NotoSansCJK-Regular.ttc",
-        "/usr/share/fonts/truetype/droid/DroidSansFallbackFull.ttf",
-    ]
-    .iter()
-    .find_map(|p| std::fs::read(p).ok())?;
+    use bacak_common::config::{first_font, CJK_FONTS, HANGUL_FONTS};
+    let mut paths: Vec<_> = [CJK_FONTS, HANGUL_FONTS].into_iter().filter_map(first_font).collect();
+    paths.dedup();
     let mut fonts = egui::FontDefinitions::default();
-    fonts.font_data.insert("cjk".into(), egui::FontData::from_owned(data));
-    for family in fonts.families.values_mut() {
-        family.push("cjk".into());
+    let own = fonts.font_data.len();
+    for path in paths {
+        let Ok(data) = std::fs::read(path) else { continue };
+        fonts.font_data.insert(path.into(), egui::FontData::from_owned(data));
+        for family in fonts.families.values_mut() {
+            family.push(path.into());
+        }
     }
-    Some(fonts)
+    (fonts.font_data.len() > own).then_some(fonts)
 }
 
 /// Entry point used by `main` under `--features gui`.
