@@ -15,6 +15,8 @@ mod api;
 mod auth;
 mod ca;
 mod db;
+mod dil;
+mod diller;
 mod files;
 mod gateway;
 mod pins;

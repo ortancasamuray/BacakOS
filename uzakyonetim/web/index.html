@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Uzak Yönetim</title>
 <link rel="stylesheet" href="/app.css">
+<script src="/dil.js" defer></script>
 <script src="/app.js" defer></script>
 </head>
 <body>
@@ -18,6 +19,7 @@
     <p id="giris-hata" class="hata" hidden></p>
     <button type="submit" class="birincil">Giriş</button>
     <button type="button" id="unuttum" class="baglanti">Parolamı unuttum</button>
+    <select class="dil"></select>
   </form>
   <form id="kurtarma-formu" class="kart giris-kart" autocomplete="off" hidden>
     <h1>Parolamı unuttum</h1>
@@ -37,6 +39,7 @@
     <h1>Uzak Yönetim</h1>
     <p class="soluk">İlk kurulum — panel yöneticisini oluşturun</p>
     <div id="kurulum-icerik"></div>
+    <select class="dil"></select>
   </div>
 </main>
 
@@ -52,6 +55,7 @@
     </nav>
     <span class="bosluk"></span>
     <button id="makine-ekle" class="birincil">+ Makine ekle</button>
+    <select class="dil"></select>
     <span id="yonetici" class="soluk"></span>
     <button id="cikis">Çıkış</button>
   </header>
@@ -110,7 +114,7 @@
     <div class="kart dar">
       <h2>Panel yöneticileri</h2>
       <p class="soluk kucuk">Bu panele giriş yapabilen kişiler. Her biri kendi parolası ve Bacak Onay koduyla girer.</p>
-      <p class="uyari kucuk">Buradan eklenen kişi bilgisayarlarda hesap <strong>açmaz</strong>. Bir bilgisayara oturum açacak kullanıcı eklemek için Makineler'de o bilgisayarın kartındaki <strong>+ Kullanıcı ekle</strong> düğmesini kullanın.</p>
+      <p class="uyari kucuk">Buradan eklenen kişi bilgisayarlarda hesap açmaz. Bir bilgisayara oturum açacak kullanıcı eklemek için Makineler'de o bilgisayarın kartındaki "+ Kullanıcı ekle" düğmesini kullanın.</p>
       <table class="tablo"><tbody id="yonetici-satirlari"></tbody></table>
       <form id="yonetici-formu" autocomplete="off">
         <h3>Yeni panel yöneticisi</h3>

@@ -1,0 +1,1968 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: de\n"
+
+msgid "{} ekranı"
+msgstr "Screen of {}"
+
+msgid "Dil"
+msgstr "Language"
+
+msgid "Sistem dili"
+msgstr "Systemsprache"
+
+msgid "Oturum sona erdi"
+msgstr "The session has expired"
+
+msgid "Hata {}"
+msgstr "Error {}"
+
+msgid "hiç"
+msgstr "never"
+
+msgid "{} sn önce"
+msgstr "{} s ago"
+
+msgid "{} dk önce"
+msgstr "{} min ago"
+
+msgid "{} sa önce"
+msgstr "{} h ago"
+
+msgid "Yeni parolalar aynı değil."
+msgstr "The new passwords are not the same."
+
+msgid "Görüntü yok"
+msgstr "No image"
+
+msgid "Makine filodan çıkarılmış"
+msgstr "The machine was removed from the fleet"
+
+msgid "Makine çevrimdışı"
+msgstr "The machine is offline"
+
+msgid "Ajan bu özelliği desteklemiyor (uzakyonetim-ajan 0.1.0-14 ve sonrası gerekir)"
+msgstr "The agent doesn't support this (uzakyonetim-ajan 0.1.0-14 or later is needed)"
+
+msgid "Makinenin yerel politikası ad değiştirmeyi kapatıyor"
+msgstr "The machine's local policy forbids renaming"
+
+msgid "Bilgisayarın adını (hostname) değiştir"
+msgstr "Change the computer's name (hostname)"
+
+msgid "Adı değiştir"
+msgstr "Rename"
+
+msgid "Yeni bilgisayar adı"
+msgstr "New computer name"
+
+msgid "İngilizce harf, rakam ve kısa çizgi; Türkçe harf, boşluk ve nokta olmaz (ör. tahta-12, Lab1-Sinif3). "
+msgstr "English letters, digits and hyphens; no spaces or dots (e.g. board-12, Lab1-Class3). "
+
+msgid "Ad makinede hemen değişir; açık oturumlardaki bazı uygulamalar için oturumu kapatıp açmak ya da yeniden başlatmak gerekebilir."
+msgstr "The name changes on the machine at once; some applications in open sessions may need a new login or a restart."
+
+msgid "Vazgeç"
+msgstr "Abbrechen"
+
+msgid "Ad aynı."
+msgstr "The name is the same."
+
+msgid "{} — Bilgisayar adı"
+msgstr "{} — Computer name"
+
+msgid "Ajan bu özelliği desteklemiyor (uzakyonetim-ajan 0.1.0-15 ve sonrası gerekir)"
+msgstr "The agent doesn't support this (uzakyonetim-ajan 0.1.0-15 or later is needed)"
+
+msgid "Makinenin yerel politikası ağ ayarını kapatıyor"
+msgstr "The machine's local policy forbids network settings"
+
+msgid "Ethernet / Wi-Fi bağlantılarına statik IP ya da DHCP"
+msgstr "Static IP or DHCP for Ethernet / Wi-Fi connections"
+
+msgid "IP değiştir"
+msgstr "Change IP"
+
+msgid "Uygulanıyor"
+msgstr "Applying"
+
+msgid "Uygulandı"
+msgstr "Applied"
+
+msgid "Geri alındı"
+msgstr "Reverted"
+
+msgid "Hata"
+msgstr "Error"
+
+msgid "Bağlantılar yükleniyor…"
+msgstr "Loading connections…"
+
+msgid "{} — IP ayarı"
+msgstr "{} — IP settings"
+
+msgid "Yenile"
+msgstr "Aktualisieren"
+
+msgid "Geri"
+msgstr "Zurück"
+
+msgid "Son değişiklik ({}): "
+msgstr "Last change ({}): "
+
+msgid "Ethernet ya da Wi-Fi bağlantısı yok."
+msgstr "There is no Ethernet or Wi-Fi connection."
+
+msgid "ağ geçidi {}"
+msgstr "gateway {}"
+
+msgid "Statik: {}"
+msgstr "Static: {}"
+
+msgid "DHCP (otomatik)"
+msgstr "DHCP (automatic)"
+
+msgid "Yöntem: {}"
+msgstr "Method: {}"
+
+msgid "Şu an: {}"
+msgstr "Now: {}"
+
+msgid "adres yok"
+msgstr "no address"
+
+msgid "Etkin değil"
+msgstr "Not active"
+
+msgid "Ajan sunucuya bu bağlantıdan ulaşıyor"
+msgstr "The agent reaches the server through this connection"
+
+msgid "sunucu bağlantısı"
+msgstr "server connection"
+
+msgid "Düzenle"
+msgstr "Edit"
+
+msgid "IP adresi / ağ öneki"
+msgstr "IP address / prefix"
+
+msgid "Ağ geçidi (boş bırakılabilir)"
+msgstr "Gateway (may be left empty)"
+
+msgid "DNS sunucuları (boşlukla ayırın, en çok 3)"
+msgstr "DNS servers (separate with spaces, at most 3)"
+
+msgid "Otomatik (DHCP)"
+msgstr "Automatic (DHCP)"
+
+msgid "Statik IP"
+msgstr "Static IP"
+
+msgid "Bu bağlantı sunucuyla iletişimde kullanılıyor: adres değişince makine kısa süre çevrimdışı görünür. "
+msgstr "This connection is used to talk to the server: when the address changes the machine looks offline for a short time. "
+
+msgid "Yeni ayarla 60 saniye içinde sunucuya ulaşamazsa makine eski ayara kendiliğinden döner."
+msgstr "If it can't reach the server within 60 seconds with the new setting, the machine returns to the old one by itself."
+
+msgid "Bağlantı kısa süre kopup yeniden kurulur. Sunucuya ulaşılamazsa eski ayara dönülür."
+msgstr "The connection drops briefly and comes back. If the server can't be reached, the old setting is restored."
+
+msgid "Bağlantı şu an etkin değil: ayar kaydedilir, bir sonraki bağlanmada geçerli olur."
+msgstr "The connection is not active now: the setting is saved and applies the next time it connects."
+
+msgid "Uygula"
+msgstr "Apply"
+
+msgid "statik {}"
+msgstr "static {}"
+
+msgid "{} — \"{}\" bağlantısı {} olarak ayarlansın mı?\n\nMakine kısa süre çevrimdışı görünecek; sunucuya ulaşamazsa 60 sn içinde eski ayara döner."
+msgstr "{} — set the connection \"{}\" to {}?\n\nThe machine will look offline for a short time; if it can't reach the server it returns to the old setting within 60 s."
+
+msgid "Gönderildi: {}. Makine birkaç saniye içinde uygular; {} sn içinde sunucuya ulaşamazsa eski ayara döner. Sonucu görmek için yaklaşık bir dakika sonra \"Yenile\"ye basın."
+msgstr "Sent: {}. The machine applies it within a few seconds; if it can't reach the server within {} s it returns to the old setting. Press \"Refresh\" after about a minute to see the result."
+
+msgid "Kaydedildi: {} (bağlantı etkin olunca geçerli)."
+msgstr "Saved: {} (applies when the connection becomes active)."
+
+msgid "Kullanıcılar"
+msgstr "Users"
+
+msgid "Bu bilgisayarda yeni oturum hesabı aç (Bacak Onay ile)"
+msgstr "Open a new account on this computer (with Bacak Onay)"
+
+msgid "Makine çevrimdışı ya da yerel politikası hesap açmayı kapatıyor"
+msgstr "The machine is offline or its local policy forbids opening accounts"
+
+msgid "+ Kullanıcı ekle"
+msgstr "+ Add user"
+
+msgid "iptal"
+msgstr "cancel"
+
+msgid "Çevrimiçi"
+msgstr "Online"
+
+msgid "Son görülme: {}"
+msgstr "Last seen: {}"
+
+msgid "Oturum: {}"
+msgstr "Session: {}"
+
+msgid "Giriş ekranı"
+msgstr "Login screen"
+
+msgid "Süreci sonlandır"
+msgstr "End process"
+
+msgid "Cihazı engelle"
+msgstr "Block device"
+
+msgid "Karantinaya al"
+msgstr "Quarantine"
+
+msgid "Cihaza izin ver"
+msgstr "Allow the device"
+
+msgid "İzin listesine ekle"
+msgstr "Add to the allow list"
+
+msgid "Kargu: bağımsız (olaylar makinede kalır)"
+msgstr "Kargu: standalone (events stay on the machine)"
+
+msgid "Kargu: "
+msgstr "Kargu: "
+
+msgid "{} önemli olay (24 sa)"
+msgstr "{} important events (24 h)"
+
+msgid "son 24 saatte önemli olay yok"
+msgstr "no important events in the last 24 hours"
+
+msgid "Tüm makineler"
+msgstr "All machines"
+
+msgid "{}: {} — {}\nEylem makinede hemen uygulanır ve denetim kaydına yazılır."
+msgstr "{}: {} — {}\nThe action is applied on the machine at once and written to the audit log."
+
+msgid "Uygulanıyor…"
+msgstr "Applying…"
+
+msgid "Makinenin Kargu'su"
+msgstr "Kargu on the machine"
+
+msgid "skor {}"
+msgstr "score {}"
+
+msgid "YZ ({})"
+msgstr "AI ({})"
+
+msgid "kural motoru"
+msgstr "rule engine"
+
+msgid "Önerilen adımlar"
+msgstr "Suggested steps"
+
+msgid "Makine çevrimdışı."
+msgstr "The machine is offline."
+
+msgid "Bu makinenin yerel Kargu ayarı (uzak_eylem = {}) bu eylemleri sunucuya açmıyor."
+msgstr "This machine's local Kargu setting (uzak_eylem = {}) doesn't open these actions to the server."
+
+msgid "Ayrıntı"
+msgstr "Details"
+
+msgid "Olaylar"
+msgstr "Events"
+
+msgid "Durum"
+msgstr "Status"
+
+msgid "Portlar"
+msgstr "Ports"
+
+msgid "Cihazlar"
+msgstr "Devices"
+
+msgid "Karantina"
+msgstr "Quarantine"
+
+msgid "Yükleniyor…"
+msgstr "Wird geladen…"
+
+msgid "Kayıtlı olay yok."
+msgstr "No recorded events."
+
+msgid "yalnız izleme"
+msgstr "view only"
+
+msgid "koruyucu eylemler"
+msgstr "protective actions"
+
+msgid "tüm eylemler"
+msgstr "all actions"
+
+msgid "{} — Kargu"
+msgstr "{} — Kargu"
+
+msgid "Ekran"
+msgstr "Screen"
+
+msgid "Kargu {} · istemci kipi · sunucuya izin verilen: {}"
+msgstr "Kargu {} · client mode · allowed to the server: {}"
+
+msgid "Kayıt yok."
+msgstr "No records."
+
+msgid "Kargu {} · {} saattir çalışıyor"
+msgstr "Kargu {} · running for {} hours"
+
+msgid "Son 24 saat: {} kritik · {} yüksek · {} orta"
+msgstr "Last 24 hours: {} critical · {} high · {} medium"
+
+msgid "Politika: USB {} · çalıştırma {}"
+msgstr "Policy: USB {} · execution {}"
+
+msgid "Sertlik: {}/{} ayar uygun · YZ: {}"
+msgstr "Hardening: {}/{} settings in place · AI: {}"
+
+msgid "kapalı"
+msgstr "off"
+
+msgid "Proto"
+msgstr "Proto"
+
+msgid "Yerel"
+msgstr "Local"
+
+msgid "Uzak"
+msgstr "Remote"
+
+msgid "Süreç"
+msgstr "Process"
+
+msgid "Sonlandır"
+msgstr "End"
+
+msgid "Cihaz"
+msgstr "Device"
+
+msgid "Kimlik"
+msgstr "ID"
+
+msgid "Veri yolu"
+msgstr "Bus"
+
+msgid "Engelle"
+msgstr "Block"
+
+msgid "İzin ver"
+msgstr "Allow"
+
+msgid "Dosya"
+msgstr "File"
+
+msgid "Kaynak"
+msgstr "Quelle"
+
+msgid "Zaman"
+msgstr "Time"
+
+msgid "Boyut"
+msgstr "Größe"
+
+msgid "Kapat"
+msgstr "Schließen"
+
+msgid "Şimdi ekran al"
+msgstr "Take a screenshot now"
+
+msgid "{} filodan çıkarılsın mı? Ajanın sertifikası iptal edilir; yeniden eklemek için yeni katılım kodu gerekir."
+msgstr "Remove {} from the fleet? The agent's certificate is revoked; a new enrolment code is needed to add it again."
+
+msgid "Filodan çıkar"
+msgstr "Remove from the fleet"
+
+msgid "{} — Ekran"
+msgstr "{} — Screen"
+
+msgid "{} · ajan {} · kayıt {}"
+msgstr "{} · agent {} · recorded {}"
+
+msgid "geçmiş"
+msgstr "history"
+
+msgid "yükleniyor…"
+msgstr "loading…"
+
+msgid "statik"
+msgstr "static"
+
+msgid "makine çevrimdışı"
+msgstr "machine offline"
+
+msgid "ajan bildirmiyor (uzakyonetim-ajan 0.1.0-15 ve sonrası)"
+msgstr "not reported by the agent (uzakyonetim-ajan 0.1.0-15 or later)"
+
+msgid "Bilgisayar adı"
+msgstr "Computername"
+
+msgid "Kullanıcılar yükleniyor…"
+msgstr "Loading users…"
+
+msgid "{} — Kullanıcılar"
+msgstr "{} — Users"
+
+msgid "hesap açma"
+msgstr "opening accounts"
+
+msgid "hesap silme"
+msgstr "deleting accounts"
+
+msgid "ekran izleme"
+msgstr "screen monitoring"
+
+msgid "bilgisayar adı"
+msgstr "computer name"
+
+msgid "ağ ayarı"
+msgstr "network settings"
+
+msgid "Bu makinenin yerel politikası kapalı tutuyor: {}"
+msgstr "Switched off by this machine's local policy: {}"
+
+msgid "yalnız parola"
+msgstr "password only"
+
+msgid " yönetici"
+msgstr " administrator"
+
+msgid "Bacak Onay kaldır"
+msgstr "Remove Bacak Onay"
+
+msgid "Bacak Onay kur"
+msgstr "Set up Bacak Onay"
+
+msgid "Sil"
+msgstr "Löschen"
+
+msgid "Normal kullanıcı yok."
+msgstr "There are no ordinary users."
+
+msgid "{} için Bacak Onay kaldırılsın mı? Giriş yalnız parolayla yapılır."
+msgstr "Remove Bacak Onay for {}? Login will need only the password."
+
+msgid "{} hesabı {} makinesinden silinsin mi?\nEv dizini ve içindeki tüm dosyalar da silinir; geri alınamaz."
+msgstr "Delete the account {} from the machine {}?\nThe home folder and all files in it are deleted too; this can't be undone."
+
+msgid "Yeni hesap"
+msgstr "New account"
+
+msgid "Kullanıcı adı"
+msgstr "Benutzername"
+
+msgid "Ad Soyad"
+msgstr "Full name"
+
+msgid "Ayşe Yılmaz"
+msgstr "Ayşe Yılmaz"
+
+msgid "İlk parola (en az 8 karakter)"
+msgstr "First password (at least 8 characters)"
+
+msgid " Bacak Onay iki adımlı girişi kur"
+msgstr " Set up Bacak Onay two-step login"
+
+msgid " İlk girişte kendi parolasını belirlesin"
+msgstr " Ask for a new password at the first login"
+
+msgid "Önerilir: verdiğiniz ilk parola yalnız ilk giriş için geçerli olur, sonrasını siz de bilmezsiniz."
+msgstr "Recommended: the first password you give is valid only for the first login; after that even you don't know it."
+
+msgid "Hesabı aç"
+msgstr "Open the account"
+
+msgid "Telefondaki 6 haneli kod"
+msgstr "6-digit code on the phone"
+
+msgid "{} — Bacak Onay"
+msgstr "{} — Bacak Onay"
+
+msgid "✓ {}@{} için iki adımlı giriş etkin. Turan giriş ekranı paroladan sonra kodu soracak."
+msgstr "✓ Two-step login is active for {}@{}. The Turan login screen will ask for the code after the password."
+
+msgid "Kullanıcılara dön"
+msgstr "Back to users"
+
+msgid "Onayla ve etkinleştir"
+msgstr "Confirm and activate"
+
+msgid "{}@{} — Bacak Onay kaydı"
+msgstr "{}@{} — Bacak Onay enrolment"
+
+msgid "Kullanıcı telefonunda Bacak Onay → QR tara ile bu kodu okutsun, ardından uygulamada görünen kodu aşağıya girin."
+msgstr "Have the user scan this code on their phone with Bacak Onay → Scan QR, then enter the code shown in the app below."
+
+msgid "Bacak Onay QR kodu"
+msgstr "Bacak Onay QR code"
+
+msgid "Kamera yoksa elle giriş anahtarı:"
+msgstr "Key for manual entry if there is no camera:"
+
+msgid "Bu QR bir kez gösterilir ve sunucuda saklanmaz. 10 dakika içinde onaylanmazsa geçersiz olur."
+msgstr "This QR is shown once and not stored on the server. It becomes invalid if not confirmed within 10 minutes."
+
+msgid "Doğrulama kodu"
+msgstr "Verification code"
+
+msgid "giriş yaptı"
+msgstr "logged in"
+
+msgid "yanlış PIN"
+msgstr "wrong PIN"
+
+msgid "kilitliyken denedi"
+msgstr "tried while locked"
+
+msgid "hesap: {}"
+msgstr "account: {}"
+
+msgid "hiç kullanılmadı"
+msgstr "never used"
+
+msgid "Değiştir"
+msgstr "Change"
+
+msgid "desteklemiyor (eski ajan ya da yerel politika kapalı)"
+msgstr "not supported (old agent or local policy off)"
+
+msgid "henüz eşitlenmedi"
+msgstr "not synchronised yet"
+
+msgid "bağlanınca eşitlenecek"
+msgstr "will synchronise when connected"
+
+msgid "{} PIN geçerli · {}"
+msgstr "{} PINs valid · {}"
+
+msgid "Öğretmen"
+msgstr "Lehrkraft"
+
+msgid "Son giriş"
+msgstr "Last login"
+
+msgid "Değişiklik"
+msgstr "Change"
+
+msgid "Henüz giriş PIN'i yok."
+msgstr "There are no login PINs yet."
+
+msgid "Makinelerde durum"
+msgstr "Status on the machines"
+
+msgid "✓ Çevrimiçi makineler eşitlendi."
+msgstr "✓ Online machines synchronised."
+
+msgid "Şimdi eşitle"
+msgstr "Synchronise now"
+
+msgid "Son PIN girişleri (filo)"
+msgstr "Latest PIN logins (fleet)"
+
+msgid "kişisel PIN"
+msgstr "personal PIN"
+
+msgid "Henüz PIN ile giriş yok."
+msgstr "No PIN logins yet."
+
+msgid "{} — değiştir"
+msgstr "{} — change"
+
+msgid "Yeni giriş PIN'i"
+msgstr "New login PIN"
+
+msgid "Öğretmenin adı"
+msgstr "Name of the teacher"
+
+msgid "Açılacak hesap (her makinede bu adla)"
+msgstr "Account to open (same name on every machine)"
+
+msgid "Yeni PIN (boş: değişmez)"
+msgstr "New PIN (empty: unchanged)"
+
+msgid "PIN filodaki bütün makinelerde geçerlidir: o hesabın bulunduğu her makinenin Turan giriş ekranında Öğretmen → PIN ile Giriş. "
+msgstr "The PIN is valid on all machines of the fleet: Teacher → Log in with PIN on the Turan login screen of every machine that has the account. "
+
+msgid "Hesabın olmadığı ya da yönetici (sudo) olduğu makinede uygulanmaz. Aynı hesapta iki öğretmen aynı PIN'i kullanamaz. "
+msgstr "It is not applied on machines where the account doesn't exist or is an administrator (sudo). Two teachers can't use the same PIN for one account. "
+
+msgid "PIN yalnız özet olarak saklanır."
+msgstr "Only a digest of the PIN is stored."
+
+msgid "Kaydet"
+msgstr "Save"
+
+msgid "PIN'i tanımla"
+msgstr "Set the PIN"
+
+msgid "PIN'ler aynı değil"
+msgstr "The PINs are not the same"
+
+msgid "✓ {} için PIN güncellendi; çevrimiçi makinelere gönderiliyor."
+msgstr "✓ PIN updated for {}; sending to online machines."
+
+msgid "✓ {} için PIN tanımlandı; çevrimiçi makinelere gönderiliyor."
+msgstr "✓ PIN set for {}; sending to online machines."
+
+msgid "{} öğretmeninin giriş PIN'i bütün filodan silinsin mi?"
+msgstr "Delete the login PIN of teacher {} from the whole fleet?"
+
+msgid "✓ {} için PIN silindi; makinelerden kaldırılıyor."
+msgstr "✓ PIN deleted for {}; removing from the machines."
+
+msgid "Kopyalandı ✓"
+msgstr "Copied ✓"
+
+msgid "Elle kopyalayın"
+msgstr "Copy by hand"
+
+msgid "Komutu kopyala"
+msgstr "Copy command"
+
+msgid "Makine ekle"
+msgstr "Add machine"
+
+msgid "Eklenecek BacakOS makinesinde (uzakyonetim-ajan kurulu) şu komutu çalıştırın:"
+msgstr "Run this command on the BacakOS machine to add (with uzakyonetim-ajan installed):"
+
+msgid "Kod tek kullanımlıktır ve {} dakika geçerlidir. Sunucunun CA parmak izini içerir; makine yalnızca bu sunucuya bağlanır."
+msgstr "The code can be used once and is valid for {} minutes. It contains the server's CA fingerprint; the machine connects only to this server."
+
+msgid "Ardından makinede: sudo systemctl enable --now uzakyonetim-ajan"
+msgstr "Then on the machine: sudo systemctl enable --now uzakyonetim-ajan"
+
+msgid "Kaydedildi; bağlı makinelere hemen iletildi."
+msgstr "Saved; sent to connected machines at once."
+
+msgid "{} panel yöneticiliğinden çıkarılsın mı? Panelde açık oturumu hemen kapanır; bilgisayarlardaki hesaplara dokunulmaz."
+msgstr "Remove {} from the panel administrators? Their open panel session closes at once; accounts on the computers are not touched."
+
+msgid "Onayla"
+msgstr "Bestätigen"
+
+msgid "{}, telefonunda Bacak Onay → QR tara ile bu kodu okutsun, ardından uygulamadaki kodu girin."
+msgstr "Have {} scan this code on their phone with Bacak Onay → Scan QR, then enter the code from the app."
+
+msgid "10 dakika içinde onaylanmazsa geçersiz olur."
+msgstr "It becomes invalid if not confirmed within 10 minutes."
+
+msgid "{} — yeni panel yöneticisi"
+msgstr "{} — new panel administrator"
+
+msgid "✓ {} artık panele giriş yapabilir."
+msgstr "✓ {} can now log in to the panel."
+
+msgid "Henüz yönetici yok. Paket kurulumunun yazdığı kurulum bağlantısıyla açın."
+msgstr "There is no administrator yet. Open the setup link printed by the package installation."
+
+msgid "Bağlantıyı sunucuda görmek için:"
+msgstr "To see the link on the server:"
+
+msgid "ve adresin sonuna #kurulum=<jeton> ekleyin."
+msgstr "and add #kurulum=<token> to the end of the address."
+
+msgid "Parola (en az 12 karakter)"
+msgstr "Password (at least 12 characters)"
+
+msgid "Parola (tekrar)"
+msgstr "Passwort (wiederholen)"
+
+msgid "Devam"
+msgstr "Weiter"
+
+msgid "Parolalar eşleşmiyor."
+msgstr "Die Passwörter stimmen nicht überein."
+
+msgid "Uzak Yönetim"
+msgstr "Remote Management"
+
+msgid "BacakOS filo yönetimi"
+msgstr "BacakOS fleet management"
+
+msgid "Parola"
+msgstr "Passwort"
+
+msgid "Bacak Onay kodu"
+msgstr "Bacak Onay code"
+
+msgid "Giriş"
+msgstr "Entrance"
+
+msgid "Parolamı unuttum"
+msgstr "I forgot my password"
+
+msgid "Telefonunuzdaki Bacak Onay koduyla kimliğinizi doğrulayın ve yeni bir parola belirleyin. Panele yeni parola kaydedildikten sonra girilir; eski parolayla açılmış oturumlar kapanır."
+msgstr "Verify your identity with the Bacak Onay code on your phone and set a new password. You enter the panel after the new password is saved; sessions opened with the old password are closed."
+
+msgid "Yeni parola (en az 12 karakter)"
+msgstr "New password (at least 12 characters)"
+
+msgid "Yeni parola (tekrar)"
+msgstr "New password (again)"
+
+msgid "Parolayı değiştir ve gir"
+msgstr "Change the password and log in"
+
+msgid "Girişe dön"
+msgstr "Back to login"
+
+msgid "İlk kurulum — panel yöneticisini oluşturun"
+msgstr "First setup — create the panel administrator"
+
+msgid "Makineler"
+msgstr "Machines"
+
+msgid "Giriş PIN'leri"
+msgstr "Login PINs"
+
+msgid "Kargu"
+msgstr "Kargu"
+
+msgid "Denetim kaydı"
+msgstr "Audit log"
+
+msgid "Ayarlar"
+msgstr "Settings"
+
+msgid "+ Makine ekle"
+msgstr "+ Add machine"
+
+msgid "Çıkış"
+msgstr "Exit"
+
+msgid "Henüz makine yok. \"+ Makine ekle\" ile bir katılım kodu oluşturun."
+msgstr "There are no machines yet. Create an enrolment code with \"+ Add machine\"."
+
+msgid "Öğretmenlerin Turan giriş ekranında (Öğretmen → PIN ile Giriş) kullandığı PIN'ler. Burada tanımlanan PIN filodaki bütün makinelerde geçerlidir; her giriş hangi öğretmenin PIN'iyle ve hangi makinede yapıldığıyla birlikte kaydedilir (90 gün)."
+msgstr "The PINs teachers use on the Turan login screen (Teacher → Log in with PIN). A PIN set here is valid on all machines of the fleet; every login is recorded with the teacher whose PIN was used and the machine (90 days)."
+
+msgid "Makine"
+msgstr "Machine"
+
+msgid "En az önem"
+msgstr "Minimum severity"
+
+msgid "Hepsi"
+msgstr "All"
+
+msgid "Düşük"
+msgstr "Low"
+
+msgid "Orta"
+msgstr "Mittel"
+
+msgid "Yüksek"
+msgstr "High"
+
+msgid "Kritik"
+msgstr "Critical"
+
+msgid "Kargu koruma kalkanının olayları. Yalnız yerel yöneticinin Kargu panelinde \"Olayları Uzak Yönetim sunucusuna gönder\"i açtığı makinelerden gelir; bağımsız çalışan makinelerin olayları makineden çıkmaz. 30 gün saklanır."
+msgstr "Events of the Kargu shield. They come only from machines where the local administrator turned on \"Send events to the Remote Management server\" in the Kargu panel; events of standalone machines never leave them. Kept for 30 days."
+
+msgid "Bu süzgeçle olay yok."
+msgstr "No events match this filter."
+
+msgid "Önem"
+msgstr "Severity"
+
+msgid "Olay"
+msgstr "Event"
+
+msgid "Özne"
+msgstr "Subject"
+
+msgid "Yönetici"
+msgstr "Administrator"
+
+msgid "İşlem"
+msgstr "Operation"
+
+msgid "Sonuç"
+msgstr "Result"
+
+msgid "Ekran izleme"
+msgstr "Screen monitoring"
+
+msgid "Ekran görüntüsü aralığı"
+msgstr "Screenshot interval"
+
+msgid "Kapalı"
+msgstr "Off"
+
+msgid "30 saniye"
+msgstr "30 seconds"
+
+msgid "1 dakika"
+msgstr "1 minute"
+
+msgid "5 dakika"
+msgstr "5 minutes"
+
+msgid "15 dakika"
+msgstr "15 minutes"
+
+msgid "1 saat"
+msgstr "1 hour"
+
+msgid "İzleme açıkken makinelerin ekranında \"İzleniyor\" göstergesi görünür."
+msgstr "While monitoring is on, a \"Being monitored\" indicator is shown on the machines' screens."
+
+msgid "Panel yöneticileri"
+msgstr "Panel administrators"
+
+msgid "Bu panele giriş yapabilen kişiler. Her biri kendi parolası ve Bacak Onay koduyla girer."
+msgstr "The people who can log in to this panel. Each uses their own password and Bacak Onay code."
+
+msgid "Buradan eklenen kişi bilgisayarlarda hesap açmaz. Bir bilgisayara oturum açacak kullanıcı eklemek için Makineler'de o bilgisayarın kartındaki \"+ Kullanıcı ekle\" düğmesini kullanın."
+msgstr "A person added here gets no account on the computers. To add a user who will log in to a computer, use the \"+ Add user\" button on that computer's card under Machines."
+
+msgid "Yeni panel yöneticisi"
+msgstr "New panel administrator"
+
+msgid "Ekle"
+msgstr "Hinzufügen"
+
+msgid "nmcli çalıştırılamadı: {}"
+msgstr "could not run nmcli: {}"
+
+msgid "bağlantı etkinleşmedi"
+msgstr "the connection did not become active"
+
+msgid "statik {}, ağ geçidi {}"
+msgstr "static {}, gateway {}"
+
+msgid "bağlantı kimliği geçersiz"
+msgstr "invalid connection id"
+
+msgid "bağlantı bulunamadı (yalnız Ethernet ve Wi-Fi)"
+msgstr "connection not found (only Ethernet and Wi-Fi)"
+
+msgid "başka bir ağ değişikliği sürüyor; biraz sonra yeniden deneyin"
+msgstr "another network change is in progress; try again shortly"
+
+msgid "{} (bağlantı etkin değil; bir sonraki bağlanmada geçerli)"
+msgstr "{} (the connection is not active; applies next time it connects)"
+
+msgid "yeni ayarla {} sn içinde sunucuya ulaşılamadı"
+msgstr "could not reach the server within {} s with the new setting"
+
+msgid "{}: {}; eski ayara dönüldü"
+msgstr "{}: {}; returned to the old setting"
+
+msgid "{}: {}; eski ayar da kurulamadı: {}"
+msgstr "{}: {}; the old setting could not be restored either: {}"
+
+msgid "katılım kodu 'uzy1.' ile başlamalı"
+msgstr "the enrolment code must start with 'uzy1.'"
+
+msgid "katılım kodu bozuk"
+msgstr "the enrolment code is damaged"
+
+msgid "katılım kodundaki parmak izi geçersiz"
+msgstr "the fingerprint in the enrolment code is invalid"
+
+msgid "kargud'a bağlanılamadı: {}"
+msgstr "could not connect to kargud: {}"
+
+msgid "kargud yanıtı: {}"
+msgstr "answer from kargud: {}"
+
+msgid "kargud yanıt vermedi"
+msgstr "kargud did not answer"
+
+msgid "kargud hata döndürdü"
+msgstr "kargud returned an error"
+
+msgid "bu makinede Kargu çalışmıyor"
+msgstr "Kargu is not running on this machine"
+
+msgid "bu makinede Kargu bağımsız çalışıyor (calisma_kipi = bagimsiz)"
+msgstr "Kargu works standalone on this machine (calisma_kipi = bagimsiz)"
+
+msgid "geçersiz hedef"
+msgstr "invalid target"
+
+msgid "kargud bağlantıyı kapattı"
+msgstr "kargud closed the connection"
+
+msgid "kargud akışı kapandı"
+msgstr "the kargud stream closed"
+
+msgid "katılım kodu gerekli"
+msgstr "an enrolment code is needed"
+
+msgid "bu makine zaten kayıtlı; yeniden kaydetmek için --zorla ekleyin"
+msgstr "this machine is already enrolled; add --zorla to enrol again"
+
+msgid "sunucu yanıt vermedi"
+msgstr "the server did not answer"
+
+msgid "sunucu kaydı reddetti: {}"
+msgstr "the server refused the enrolment: {}"
+
+msgid "beklenmeyen yanıt"
+msgstr "unexpected answer"
+
+msgid "sunucunun gönderdiği CA sabitlenen parmak iziyle eşleşmiyor"
+msgstr "the CA sent by the server doesn't match the pinned fingerprint"
+
+msgid "kayıtlı değil — önce `kaydol`"
+msgstr "not enrolled — run `kaydol` first"
+
+msgid "bu makinenin yerel politikası {} işlemine izin vermiyor"
+msgstr "this machine's local policy doesn't allow: {}"
+
+msgid "giriş PIN'i"
+msgstr "login PIN"
+
+msgid "bilgisayar adı değiştirme"
+msgstr "renaming the computer"
+
+msgid "video"
+msgstr "video"
+
+msgid "{} bu makinede yönetici; Bacak Onay kaydını panelden değil, kendi masaüstünden (Kontrol Merkezi → Bacak Onay) yönetir"
+msgstr "{} is an administrator on this machine; they manage Bacak Onay enrolment from their own desktop (Control Centre → Bacak Onay), not from the panel"
+
+msgid "geçersiz kullanıcı adı: {}"
+msgstr "ungültiger Benutzername: {}"
+
+msgid "{} bu makinede normal bir kullanıcı değil"
+msgstr "{} is not an ordinary user on this machine"
+
+msgid "{} çalıştırılamadı: {}"
+msgstr "Could not run {}: {}"
+
+msgid "parola en az 8 karakter olmalı"
+msgstr "the password must have at least 8 characters"
+
+msgid "parola kontrol karakteri (satır sonu vb.) içeremez"
+msgstr "the password can't contain control characters (line breaks etc.)"
+
+msgid "bu makinenin giriş ekranı ilk girişte parola değiştirmeyi desteklemiyor (bacak-display-manager {} gerekli); makineyi güncelleyin ya da \"ilk girişte parolasını değiştirsin\" seçeneğini kaldırın"
+msgstr "the login screen of this machine doesn't support changing the password at first login (bacak-display-manager {} needed); update the machine or untick \"ask for a new password at the first login\""
+
+msgid "{} bu makinede yönetici; panelden silinemez"
+msgstr "{} is an administrator on this machine; can't be deleted from the panel"
+
+msgid "geçersiz bilgisayar adı"
+msgstr "invalid computer name"
+
+msgid "bekleyen kayıt yok — QR'ı yeniden oluşturun"
+msgstr "no pending enrolment — create the QR again"
+
+msgid "kayıt süresi doldu — QR'ı yeniden oluşturun"
+msgstr "the enrolment expired — create the QR again"
+
+msgid "kod tutmadı — telefonun saatini kontrol edip yeni kodu deneyin"
+msgstr "the code didn't match — check the phone's clock and try the new code"
+
+msgid "PIN deposu yazılamadı: {}"
+msgstr "could not write the PIN store: {}"
+
+msgid "en çok {} giriş PIN'i"
+msgstr "at most {} login PINs"
+
+msgid "geçersiz kimlik"
+msgstr "invalid id"
+
+msgid "geçersiz öğretmen adı"
+msgstr "invalid teacher name"
+
+msgid "geçersiz PIN özeti"
+msgstr "invalid PIN digest"
+
+msgid "bu makinede {} hesabı yok"
+msgstr "there is no account {} on this machine"
+
+msgid "{} bu makinede yönetici; yönetici hesaplarında PIN ile giriş yok"
+msgstr "{} is an administrator on this machine; administrators can't log in with a PIN"
+
+msgid "Wayland soketi bulunamadı"
+msgstr "Wayland socket not found"
+
+msgid "grim çalıştırılamadı: {}"
+msgstr "could not run grim: {}"
+
+msgid "PPM başlığı eksik"
+msgstr "PPM header missing"
+
+msgid "PPM değil (P6 bekleniyordu)"
+msgstr "not a PPM (P6 expected)"
+
+msgid "PPM başlığı bozuk"
+msgstr "the PPM header is damaged"
+
+msgid "PPM kısa: {} / {} bayt"
+msgstr "PPM too short: {} / {} bytes"
+
+msgid "sunucunun CA parmak izi katılım koduyla eşleşmiyor"
+msgstr "the server's CA fingerprint doesn't match the enrolment code"
+
+msgid "geçersiz sunucu adı: {}"
+msgstr "invalid server name: {}"
+
+msgid "özel anahtar okunamadı"
+msgstr "could not read the private key"
+
+msgid "{}: bağlantı zaman aşımı"
+msgstr "{}: connection timed out"
+
+msgid "IP adresi 192.168.1.50/24 biçiminde olmalı (ağ öneki 8–32)"
+msgstr "the IP address must look like 192.168.1.50/24 (prefix 8–32)"
+
+msgid "IP adresi ağın kendi adresi ya da yayın adresi olamaz"
+msgstr "the IP address can't be the network's own address or the broadcast address"
+
+msgid "ağ geçidi geçersiz"
+msgstr "invalid gateway"
+
+msgid "ağ geçidi IP adresiyle aynı ağda olmalı"
+msgstr "the gateway must be on the same network as the IP address"
+
+msgid "ağ geçidi bilgisayarın kendi adresi olamaz"
+msgstr "the gateway can't be the computer's own address"
+
+msgid "en çok 3 DNS sunucusu"
+msgstr "at most 3 DNS servers"
+
+msgid "DNS sunucusu geçersiz: {}"
+msgstr "invalid DNS server: {}"
+
+msgid "çerçeve çok büyük"
+msgstr "the frame is too large"
+
+msgid "çerçeve sınırı aşıldı"
+msgstr "frame limit exceeded"
+
+msgid "yönetici adı küçük harf/rakam/-/_ olmalı, harfle başlamalı (en fazla 32)"
+msgstr "the administrator name must be lowercase letters/digits/-/_ and start with a letter (at most 32)"
+
+msgid "parola en az 12 karakter olmalı"
+msgstr "the password must have at least 12 characters"
+
+msgid "kod 6 haneli olmalı"
+msgstr "the code must have 6 digits"
+
+msgid "kod tutmadı ya da QR'ın süresi doldu"
+msgstr "the code didn't match or the QR has expired"
+
+msgid "Çok fazla hatalı deneme. 15 dakika sonra tekrar deneyin."
+msgstr "Too many failed attempts. Try again in 15 minutes."
+
+msgid "kurulum zaten tamamlanmış; giriş yapın"
+msgstr "setup is already complete; log in"
+
+msgid "Kurulum bağlantısı geçersiz. Paket kurulumunun yazdığı bağlantıyı kullanın (sudo cat /var/lib/uzakyonetim-sunucu/kurulum-jetonu)."
+msgstr "The setup link is invalid. Use the link printed by the package installation (sudo cat /var/lib/uzakyonetim-sunucu/kurulum-jetonu)."
+
+msgid "{} zaten yönetici"
+msgstr "{} is already an administrator"
+
+msgid "kendi hesabınızı silemezsiniz"
+msgstr "you can't delete your own account"
+
+msgid "son yönetici silinemez"
+msgstr "the last administrator can't be deleted"
+
+msgid "yönetici bulunamadı"
+msgstr "administrator not found"
+
+msgid "geçersiz makine kimliği"
+msgstr "invalid machine id"
+
+msgid "kullanıcı adı küçük harf/rakam/-/_ olmalı, harfle başlamalı (en fazla 32)"
+msgstr "the user name must be lowercase letters/digits/-/_ and start with a letter (at most 32)"
+
+msgid "görüntü yok"
+msgstr "no image"
+
+msgid "bilgisayar adı 1–63 karakter olmalı: İngilizce harf, rakam ve '-'; '-' ile başlayıp bitemez, Türkçe harf, boşluk ve nokta olmaz"
+msgstr "a computer name must have 1–63 characters: English letters, digits and '-'; it can't start or end with '-', no spaces or dots"
+
+msgid "makine bulunamadı"
+msgstr "machine not found"
+
+msgid "bu makine ad değiştirmeyi desteklemiyor (eski ajan ya da yerel politika kapalı)"
+msgstr "this machine doesn't support renaming (old agent or local policy off)"
+
+msgid "bu makine ağ ayarını desteklemiyor (eski ajan ya da yerel politika kapalı)"
+msgstr "this machine doesn't support network settings (old agent or local policy off)"
+
+msgid "{}: statik {}, ağ geçidi {}, DNS {}"
+msgstr "{}: static {}, gateway {}, DNS {}"
+
+msgid "bu makinede Kargu yok ya da ajan Kargu desteği olmayan eski bir sürüm"
+msgstr "this machine has no Kargu, or its agent is an old version without Kargu support"
+
+msgid "bu makinede Kargu bağımsız çalışıyor; yerel yönetici 'Olayları sunucuya gönder'i açmalı"
+msgstr "Kargu works standalone on this machine; the local administrator must turn on 'Send events to the server'"
+
+msgid "geçersiz PIN kimliği"
+msgstr "invalid PIN id"
+
+msgid "öğretmen adı 1–64 karakter olmalı"
+msgstr "the teacher's name must have 1–64 characters"
+
+msgid "PIN 6–8 rakam olmalı"
+msgstr "the PIN must have 6–8 digits"
+
+msgid "PIN bulunamadı (silinmiş olabilir)"
+msgstr "PIN not found (it may have been deleted)"
+
+msgid "yeni öğretmen için PIN gerekli"
+msgstr "a new teacher needs a PIN"
+
+msgid "filoda en çok {} giriş PIN'i olabilir"
+msgstr "a fleet can have at most {} login PINs"
+
+msgid "{} hesabında \"{}\" adlı bir PIN zaten var"
+msgstr "the account {} already has a PIN named \"{}\""
+
+msgid "bu PIN bu hesapta başka bir öğretmende kullanılıyor; başka bir PIN seçin"
+msgstr "another teacher uses this PIN for this account; choose another PIN"
+
+msgid "bu PIN yeni hesapta başka bir öğretmende kullanılıyor"
+msgstr "another teacher uses this PIN for the new account"
+
+msgid "Uzak Yönetim CA"
+msgstr "Remote Management CA"
+
+msgid "ca.key: {} — önce `kurulum`"
+msgstr "ca.key: {} — run `kurulum` first"
+
+msgid "geçersiz ad: {}"
+msgstr "invalid name: {}"
+
+msgid "düşük"
+msgstr "low"
+
+msgid "yüksek"
+msgstr "high"
+
+msgid "kapandı"
+msgstr "closed"
+
+msgid "Ayşe"
+msgstr "Ayşe"
+
+msgid "makine şu an çevrimdışı"
+msgstr "the machine is offline now"
+
+msgid "bağlantı koptu"
+msgstr "the connection was lost"
+
+msgid "makine zamanında yanıt vermedi"
+msgstr "the machine did not answer in time"
+
+msgid "ilk çerçeve gelmedi"
+msgstr "the first frame did not arrive"
+
+msgid "bağlantı kapandı"
+msgstr "the connection was closed"
+
+msgid "tanınmayan ya da iptal edilmiş sertifika"
+msgstr "unknown or revoked certificate"
+
+msgid "katılım kodu geçersiz, kullanılmış ya da süresi dolmuş"
+msgstr "the enrolment code is invalid, used or expired"
+
+msgid "makine bu arada filodan çıkarıldı"
+msgstr "the machine was removed from the fleet meanwhile"
+
+msgid "bağlantı sunucu tarafından kesildi"
+msgstr "the server closed the connection"
+
+msgid "ajan sessiz kaldı"
+msgstr "the agent stayed silent"
+
+msgid "makine filoda değil"
+msgstr "the machine is not in the fleet"
+
+msgid "JPEG değil"
+msgstr "not a JPEG"
+
+msgid "en az bir --adres gerekli (ajanların sunucuya ulaşacağı ad ya da IP)"
+msgstr "at least one --adres is needed (the name or IP the agents reach the server at)"
+
+msgid "yönetici adı gerekli"
+msgstr "an administrator name is needed"
+
+msgid "yönetici adı küçük harf/rakam/-/_ olmalı"
+msgstr "the administrator name must be lowercase letters/digits/-/_"
+
+msgid "etkileşimli terminal gerekli"
+msgstr "an interactive terminal is needed"
+
+msgid "parolalar eşleşmiyor"
+msgstr "the passwords do not match"
+
+msgid "3 hatalı deneme; yönetici eklenmedi"
+msgstr "3 failed attempts; no administrator was added"
+
+msgid "ayar.json: {} — önce `kurulum`"
+msgstr "ayar.json: {} — run `kurulum` first"
+
+msgid "oturum açılmamış"
+msgstr "not logged in"
+
+msgid "CSRF doğrulaması başarısız"
+msgstr "CSRF check failed"
+
+msgid "Sunucu meşgul, birkaç saniye sonra tekrar deneyin."
+msgstr "The server is busy, try again in a few seconds."
+
+msgid "Kullanıcı adı, parola ya da Bacak Onay kodu hatalı."
+msgstr "Wrong user name, password or Bacak Onay code."
+
+msgid "yeni parola en az 12 karakter olmalı"
+msgstr "the new password must have at least 12 characters"
+
+msgid "Kullanıcı adı ya da Bacak Onay kodu hatalı."
+msgstr "Wrong user name or Bacak Onay code."
+
+msgid "aralık 0 (kapalı) ya da 10–3600 sn olmalı"
+msgstr "the interval must be 0 (off) or 10–3600 s"
+
+msgid "geçici bir dizinden (/tmp, /dev/shm, /var/tmp) çalışıyor; kötü amaçlı yazılımın tipik yeri"
+msgstr "runs from a temporary folder (/tmp, /dev/shm, /var/tmp); a typical place for malware"
+
+msgid "çalışan dosya diskten silinmiş; iz gizleme belirtisi"
+msgstr "the running file was deleted from disk; a sign of covering tracks"
+
+msgid "İndirilenler dizininden geliyor"
+msgstr "comes from the Downloads folder"
+
+msgid "root yetkisiyle çalışıyor"
+msgstr "runs as root"
+
+msgid "tüm ağ arayüzlerinde (0.0.0.0/::) dinliyor; ağdaki herkes ulaşabilir"
+msgstr "listens on all network interfaces (0.0.0.0/::); anyone on the network can reach it"
+
+msgid "genel internetteki bir adrese gidiyor"
+msgstr "goes to an address on the public internet"
+
+msgid "olağan dışı bir uzak porta bağlanıyor"
+msgstr "connects to an unusual remote port"
+
+msgid "bu süreç daha önce dış bağlantı kurmamıştı"
+msgstr "this process had never made an outside connection before"
+
+msgid "bir kabuğun girdi/çıktısı doğrudan ağ soketine bağlı; ters kabuk belirtisi"
+msgstr "a shell's input/output is tied directly to a network socket; a sign of a reverse shell"
+
+msgid "sürecin girdisi ve çıktısı doğrudan ağ soketine bağlı; uzaktan komut kanalı olabilir"
+msgstr "the process's input and output are tied directly to a network socket; may be a remote command channel"
+
+msgid "kabuk ya da betik yorumlayıcısı"
+msgstr "shell or script interpreter"
+
+msgid "internetten indirilen kod doğrudan kabuğa veriliyor (curl|sh)"
+msgstr "code downloaded from the internet is piped straight to a shell (curl|sh)"
+
+msgid "gizlenmiş (base64/hex) yük çözülüp çalıştırılıyor"
+msgstr "a hidden (base64/hex) payload is decoded and run"
+
+msgid "/dev/tcp ile ağ bağlantısı; ters kabuk kalıbı"
+msgstr "network connection through /dev/tcp; a reverse shell pattern"
+
+msgid "bilinen ters kabuk kalıbı (nc -e, socat exec, dup2+pty)"
+msgstr "known reverse shell pattern (nc -e, socat exec, dup2+pty)"
+
+msgid "içerik gizlenmiş/karartılmış"
+msgstr "the content is hidden/obfuscated"
+
+msgid "yetki yükseltme denemesi (setuid, sudoers, shadow)"
+msgstr "privilege escalation attempt (setuid, sudoers, shadow)"
+
+msgid "kalıcılık kurmaya çalışıyor (cron, systemd, autostart, ssh anahtarı)"
+msgstr "tries to make itself persistent (cron, systemd, autostart, ssh key)"
+
+msgid "/etc/ld.so.preload'a dokunuyor; tüm süreçlere kod enjekte edilebilir"
+msgstr "touches /etc/ld.so.preload; code can be injected into every process"
+
+msgid "LD_PRELOAD ile kitaplık enjeksiyonu"
+msgstr "library injection with LD_PRELOAD"
+
+msgid "günlük/geçmiş silerek iz gizliyor"
+msgstr "covers its tracks by deleting logs/history"
+
+msgid "güvenlik denetimlerini kapatmaya çalışıyor"
+msgstr "tries to turn off security controls"
+
+msgid "çekirdek modülü yüklüyor"
+msgstr "loads a kernel module"
+
+msgid "kripto para madencisi izleri"
+msgstr "signs of a cryptocurrency miner"
+
+msgid "kurulum paketi/çalıştırılabilir paket"
+msgstr "installer/executable package"
+
+msgid "çalıştırma izni verilmiş"
+msgstr "execute permission granted"
+
+msgid "derlenmiş Linux ikilisi"
+msgstr "compiled Linux binary"
+
+msgid "uzantısı belge/resim gibi görünüyor ama içi çalıştırılabilir"
+msgstr "the extension looks like a document/picture but it is executable inside"
+
+msgid "web tarayıcısı bir kabuk/indirici başlattı"
+msgstr "the web browser started a shell/downloader"
+
+msgid "başka bir süreç tarayıcı profiline (parolalar, çerezler) erişiyor"
+msgstr "another process is accessing the browser profile (passwords, cookies)"
+
+msgid "tarayıcı eklenti dizini değişti"
+msgstr "the browser extension folder changed"
+
+msgid "klavye/fare (HID) sınıfı; tuş vuruşu enjekte edebilir (BadUSB)"
+msgstr "keyboard/mouse (HID) class; can inject keystrokes (BadUSB)"
+
+msgid "aynı cihaz hem klavye hem depolama gibi davranıyor"
+msgstr "the same device acts as both a keyboard and storage"
+
+msgid "yığın depolama cihazı"
+msgstr "mass storage device"
+
+msgid "yeni ağ adaptörü; trafik başka yoldan çıkabilir"
+msgstr "new network adapter; traffic may take another route"
+
+msgid "Thunderbolt/PCI cihazı; doğrudan bellek erişimi (DMA) yapabilir"
+msgstr "Thunderbolt/PCI device; capable of direct memory access (DMA)"
+
+msgid "onaylı cihazlar listesinde değil"
+msgstr "not on the approved devices list"
+
+msgid "politika gereği yetkisiz bırakıldı"
+msgstr "left unauthorised by policy"
+
+msgid "Kargu'nun kendisini hedefliyor"
+msgstr "targets Kargu itself"
+
+msgid "bilinen bir hata ayıklayıcı"
+msgstr "a known debugger"
+
+msgid "yalnız kendi alt sürecini izliyor"
+msgstr "only watches its own child process"
+
+msgid "başka bir kullanıcının sürecine dokunuyor"
+msgstr "touches another user's process"
+
+msgid "sistem çözümleyicisini atlayarak DNS sorgusu"
+msgstr "DNS query bypassing the system resolver"
+
+msgid "giden trafik birden arttı"
+msgstr "outgoing traffic rose suddenly"
+
+msgid "güvenli bir ayar zayıflatıldı"
+msgstr "a security setting was weakened"
+
+msgid "Kargu dosyaları değiştirildi"
+msgstr "Kargu files were modified"
+
+msgid "izin listesinde"
+msgstr "on the allow list"
+
+msgid "gösterdiği yol gerçekte çalışan dosya değil; süreç kendi bağlama ad alanında başka bir dosyayı o yola bağlamış (kimlik gizleme)"
+msgstr "the path it shows is not the file actually running; the process bound another file to that path in its own mount namespace (identity hiding)"
+
+msgid "diske yazılmadan bellekten (memfd) çalıştırılıyor; dosyasız kötü amaçlı yazılım tekniği"
+msgstr "runs from memory (memfd) without being written to disk; a fileless malware technique"
+
+msgid "çekirdek olay kuyruğu taştı; bu sırada oluşan dosya/süreç olayları kaçırılmış olabilir"
+msgstr "the kernel event queue overflowed; file/process events may have been missed meanwhile"
+
+msgid "bilinmeyen süreç"
+msgstr "unknown process"
+
+msgid "{}{} yeni bir port dinlemeye açtı: {}"
+msgstr "{}{} started listening on a new port: {}"
+
+msgid "{}{} dışarıya bağlandı: {}"
+msgstr "{}{} connected to the outside: {}"
+
+msgid "Olası ters kabuk: {}{} → {}"
+msgstr "Possible reverse shell: {}{} → {}"
+
+msgid "Giden trafik ani yükseldi: {} ({})"
+msgstr "Outgoing traffic spiked: {} ({})"
+
+msgid "tüm arayüzler"
+msgstr "all interfaces"
+
+msgid "{}{} sistem dışı bir DNS sunucusuna soruyor: {}"
+msgstr "{}{} is asking a non-system DNS server: {}"
+
+msgid "Yeni cihaz takıldı: {} ({})"
+msgstr "New device attached: {} ({})"
+
+msgid "adsız cihaz"
+msgstr "unnamed device"
+
+msgid "Cihaz çıkarıldı: {}"
+msgstr "Device removed: {}"
+
+msgid "Şüpheli çalıştırma: {}{}"
+msgstr "Suspicious execution: {}{}"
+
+msgid "Çekirdek modülü yüklendi/yükleniyor: {}"
+msgstr "Kernel module loaded/loading: {}"
+
+msgid "{} başka bir sürece bağlandı (ptrace): {}"
+msgstr "{} attached to another process (ptrace): {}"
+
+msgid "bir süreç"
+msgstr "a process"
+
+msgid "Kitaplık enjeksiyonu (LD_PRELOAD): {}{}"
+msgstr "Library injection (LD_PRELOAD): {}{}"
+
+msgid "Riskli dosya oluştu: {}"
+msgstr "Risky file created: {}"
+
+msgid "Tarayıcı riski: {}"
+msgstr "Browser risk: {}"
+
+msgid "Çalıştırma engellendi: {}"
+msgstr "Execution blocked: {}"
+
+msgid "Sistem sertliği zayıf: {}"
+msgstr "System hardening is weak: {}"
+
+msgid "Süreci sonlandır (port kapanır)"
+msgstr "End the process (closes the port)"
+
+msgid "Süreci sonlandır (bağlantı kopar)"
+msgstr "End the process (drops the connection)"
+
+msgid "Tanıdık ve beklenen ise izin listesine ekle"
+msgstr "If it is familiar and expected, add it to the allow list"
+
+msgid "Süreci hemen sonlandır"
+msgstr "End the process at once"
+
+msgid "Dosyayı karantinaya al"
+msgstr "Quarantine the file"
+
+msgid "Dosyayı karantinaya al (çalıştırılamaz hale gelir)"
+msgstr "Quarantine the file (it can no longer be run)"
+
+msgid "Güvendiğiniz bir dosyaysa izin ver"
+msgstr "Allow it if it is a file you trust"
+
+msgid "Cihazı tanıyorsanız etkinleştir"
+msgstr "Enable the device if you recognise it"
+
+msgid "Cihazı devre dışı bırak"
+msgstr "Disable the device"
+
+msgid "Bu cihaza kalıcı olarak güven"
+msgstr "Trust this device permanently"
+
+msgid "Önerilen sertlik profilini uygula (kargu sertlestir)"
+msgstr "Apply the recommended hardening profile (kargu sertlestir)"
+
+msgid "`kargu portlar` ile en çok bağlantısı olan süreci bulun"
+msgstr "Find the process with the most connections with `kargu portlar`"
+
+msgid "`modinfo` ile modülün kaynağını doğrulayın; tanımıyorsanız yeniden başlatın"
+msgstr "Check where the module comes from with `modinfo`; restart if you don't recognise it"
+
+msgid "Kargu dosyalarını paket sürümüyle karşılaştırın ({})"
+msgstr "Compare the Kargu files with the package version ({})"
+
+msgid "Süreç ağacını ve dosyanın kaynağını inceleyin"
+msgstr "Examine the process tree and the origin of the file"
+
+msgid "Yeni dinlenen port saldırı yüzeyini büyütür; beklemediğiniz bir servisse arka kapı olabilir."
+msgstr "A new listening port widens the attack surface; if you didn't expect the service it may be a back door."
+
+msgid "Daha önce görülmemiş bir dış bağlantı; veri sızdırma ya da komuta sunucusu olabilir."
+msgstr "An outside connection never seen before; it may be data leakage or a command server."
+
+msgid "Ani giden trafik büyük bir veri sızdırmasının belirtisi olabilir."
+msgstr "Sudden outgoing traffic may be a sign of a large data leak."
+
+msgid "Sistem çözümleyicisini atlayan DNS, DNS tüneli ya da filtre atlatma olabilir."
+msgstr "DNS that bypasses the system resolver may be a DNS tunnel or an attempt to get around filtering."
+
+msgid "Tanınmayan donanım kötü amaçlı (BadUSB, ağ adaptörü) olabilir."
+msgstr "Unknown hardware may be malicious (BadUSB, network adapter)."
+
+msgid "Bilgi amaçlı."
+msgstr "For information."
+
+msgid "Çekirdek modülleri tam yetkiyle çalışır; rootkit'ler bu yolla yüklenir."
+msgstr "Kernel modules run with full privileges; rootkits are loaded this way."
+
+msgid "ptrace ile başka sürecin belleği okunup kod enjekte edilebilir."
+msgstr "With ptrace another process's memory can be read and code injected."
+
+msgid "LD_PRELOAD ile programlara gizlice kod yüklenebilir."
+msgstr "With LD_PRELOAD code can be loaded secretly into programs."
+
+msgid "Önerilen çekirdek güvenlik ayarlarından sapma istismarı kolaylaştırır."
+msgstr "Departing from the recommended kernel security settings makes exploitation easier."
+
+msgid "Kargu'nun kendi durum bildirimi."
+msgstr "Kargu's own status message."
+
+msgid "Bu davranış bilinen saldırı tekniklerine benziyor."
+msgstr "This behaviour resembles known attack techniques."
+
+msgid "çekirdek adreslerini gizler (KASLR atlatmayı zorlaştırır)"
+msgstr "hides kernel addresses (makes bypassing KASLR harder)"
+
+msgid "dmesg'i yalnız root okur"
+msgstr "only root can read dmesg"
+
+msgid "ayrıcalıksız eBPF kapalı (çok sayıda çekirdek açığının giriş yolu)"
+msgstr "unprivileged eBPF off (the entry point of many kernel vulnerabilities)"
+
+msgid "BPF JIT sertleştirme (JIT spraying)"
+msgstr "BPF JIT hardening (JIT spraying)"
+
+msgid "süreçler yalnız kendi çocuklarını ptrace edebilir"
+msgstr "processes can only ptrace their own children"
+
+msgid "perf olaylarını ayrıcalıksızlara kapatır"
+msgstr "closes perf events to unprivileged users"
+
+msgid "çalışırken başka çekirdek yüklenemez (yeniden başlatana dek geri alınamaz)"
+msgstr "another kernel can't be loaded while running (can't be undone until restart)"
+
+msgid "tty hat disiplini modüllerinin otomatik yüklenmesini kapatır"
+msgstr "turns off automatic loading of tty line discipline modules"
+
+msgid "yapışkan dizinlerde sembolik bağ saldırılarına karşı"
+msgstr "against symbolic link attacks in sticky directories"
+
+msgid "sabit bağ saldırılarına karşı"
+msgstr "against hard link attacks"
+
+msgid "/tmp FIFO saldırılarına karşı"
+msgstr "against /tmp FIFO attacks"
+
+msgid "/tmp dosya ele geçirme saldırılarına karşı"
+msgstr "against /tmp file takeover attacks"
+
+msgid "setuid programlar bellek dökümü bırakmaz"
+msgstr "setuid programs leave no core dump"
+
+msgid "SYN taşkınına karşı"
+msgstr "against SYN floods"
+
+msgid "sahte kaynak adresli paketleri düşürür"
+msgstr "drops packets with a forged source address"
+
+msgid "ICMP yönlendirmeleriyle trafik saptırmaya karşı"
+msgstr "against diverting traffic with ICMP redirects"
+
+msgid "ICMP yönlendirmeleri (yeni arayüzler)"
+msgstr "ICMP redirects (new interfaces)"
+
+msgid "IPv6 ICMP yönlendirmeleri"
+msgstr "IPv6 ICMP redirects"
+
+msgid "yönlendirici değilse ICMP yönlendirmesi göndermez"
+msgstr "sends no ICMP redirects unless it is a router"
+
+msgid "kaynak yönlendirmeli paketleri reddeder"
+msgstr "rejects source-routed packets"
+
+msgid "smurf saldırılarına karşı"
+msgstr "against smurf attacks"
+
+msgid "olanaksız adresli paketleri günlüğe yazar"
+msgstr "logs packets with impossible addresses"
+
+msgid "{} sertlik ayarı önerilenin altında"
+msgstr "{} hardening settings are below the recommendation"
+
+msgid "Çekirdek modülü yüklendi: {}"
+msgstr "Kernel module loaded: {}"
+
+msgid "Kargu dosyası değişti: {}"
+msgstr "Kargu file changed: {}"
+
+msgid "Süreç izleme başlatılamadı: {}"
+msgstr "Could not start process monitoring: {}"
+
+msgid "Süreç olayları taştı; çalışan süreçler yeniden taranıyor"
+msgstr "Process events overflowed; rescanning running processes"
+
+msgid "dinamik bağlayıcıyla"
+msgstr "with the dynamic linker"
+
+msgid "{} — {} çalıştırma durduruldu"
+msgstr "{} — {} execution stopped"
+
+msgid "{} çalıştırıldı"
+msgstr "{} was run"
+
+msgid "{} (dönemsel taramada bulundu)"
+msgstr "{} (found in the periodic scan)"
+
+msgid "izleme sınırına ulaşıldı"
+msgstr "the watch limit was reached"
+
+msgid "çekirdek inotify sınırı (fs.inotify.max_user_watches) doldu"
+msgstr "the kernel inotify limit (fs.inotify.max_user_watches) is full"
+
+msgid "Bazı dizinler izlenemiyor: {}"
+msgstr "Some folders can't be watched: {}"
+
+msgid "İndirilenler"
+msgstr "Downloads"
+
+msgid "Dosya izleme başlatılamadı"
+msgstr "Could not start file monitoring"
+
+msgid "Dosya olayları taştı; izlenen dizinler yeniden taranıyor"
+msgstr "File events overflowed; rescanning watched folders"
+
+msgid "İzlenen dizin kayboldu: {} (yeniden oluşursa izlenir)"
+msgstr "Watched folder disappeared: {} (watched again if recreated)"
+
+msgid "/etc/ld.so.preload değişti"
+msgstr "/etc/ld.so.preload changed"
+
+msgid "tarayıcı"
+msgstr "browser"
+
+msgid "{} eklentisi {}: {}"
+msgstr "{} extension {}: {}"
+
+msgid "{} oluştu"
+msgstr "{} created"
+
+msgid "adsız USB cihazı"
+msgstr "unnamed USB device"
+
+msgid "ses"
+msgstr "audio"
+
+msgid "iletişim (CDC)"
+msgstr "communication (CDC)"
+
+msgid "HID (klavye/fare)"
+msgstr "HID (keyboard/mouse)"
+
+msgid "görüntü"
+msgstr "imaging"
+
+msgid "yazıcı"
+msgstr "printer"
+
+msgid "yığın depolama"
+msgstr "mass storage"
+
+msgid "akıllı kart"
+msgstr "smart card"
+
+msgid "kablosuz denetleyici"
+msgstr "wireless controller"
+
+msgid "çok amaçlı"
+msgstr "multi-purpose"
+
+msgid "uygulamaya özel"
+msgstr "application-specific"
+
+msgid "üreticiye özel"
+msgstr "vendor-specific"
+
+msgid "diğer"
+msgstr "other"
+
+msgid "Cihaz izleme başlatılamadı: {}"
+msgstr "Could not start device monitoring: {}"
+
+msgid "{} (Kargu başlamadan önce takılmış)"
+msgstr "{} (attached before Kargu started)"
+
+msgid "{} çıkarıldı"
+msgstr "{} removed"
+
+msgid "USB cihazı"
+msgstr "USB device"
+
+msgid "Yeni ağ arayüzü: {}"
+msgstr "New network interface: {}"
+
+msgid "ağ arayüzü {}"
+msgstr "network interface {}"
+
+msgid "Yeni {} cihazı"
+msgstr "New {} device"
+
+msgid "{} takıldı"
+msgstr "{} attached"
+
+msgid "ilk açılışta takılı: {}"
+msgstr "attached at first start: {}"
+
+msgid "engelle politikasına geçerken takılı: {}"
+msgstr "attached when switching to the blocking policy: {}"
+
+msgid "{} {} portunu dinlemeye açtı"
+msgstr "{} started listening on port {}"
+
+msgid "{} girdi/çıktısı {} adresine bağlı"
+msgstr "{}: input/output tied to address {}"
+
+msgid "{} doğrudan {} DNS sunucusuna soruyor"
+msgstr "{} is asking DNS server {} directly"
+
+msgid "Giden trafik {} (ortalama {})"
+msgstr "Outgoing traffic {} (average {})"
+
+msgid "Çalıştırma denetimi başlatılamadı (engelle politikası etkisiz): {}"
+msgstr "Could not start execution control (the blocking policy has no effect): {}"
+
+msgid "Çalıştırma denetimi hiçbir dosya sistemine kurulamadı"
+msgstr "Execution control could not be set up on any file system"
+
+msgid "Çalıştırma denetimi {} dosya sisteminde etkin ({} süperblok, {} bağlama işareti)"
+msgstr "Execution control is active on {} file systems ({} superblocks, {} mount marks)"
+
+msgid "Çalıştırma denetimi şu yerlerde yalnız Kargu'nun kendi bağlama ad alanında etkili olabilir: {}"
+msgstr "Execution control may only be effective in Kargu's own mount namespace at: {}"
+
+msgid "{} çalıştırılması engellendi"
+msgstr "{}: execution blocked"
+
+msgid "izin listesine eklendi: {}"
+msgstr "added to the allow list: {}"
+
+msgid "sysctl uygulamak için: sudo kargu sertlestir"
+msgstr "to apply sysctl: sudo kargu sertlestir"
+
+msgid "'incele' elle yapılır"
+msgstr "'incele' is done by hand"
+
+msgid "başlangıç sayı olmalı"
+msgstr "start must be a number"
+
+msgid "pid sayı olmalı"
+msgstr "pid must be a number"
+
+msgid "bu süreç sonlandırılamaz"
+msgstr "this process can't be ended"
+
+msgid "süreç yok"
+msgstr "no such process"
+
+msgid "süreç değişmiş: PID artık başka bir sürece ait; sonlandırılmadı"
+msgstr "the process has changed: the PID now belongs to another process; not ended"
+
+msgid "systemd sonlandırılamaz"
+msgstr "systemd can't be ended"
+
+msgid "{} (PID {}) sonlandırıldı"
+msgstr "{} (PID {}) ended"
+
+msgid "{} (PID {}) zorla sonlandırıldı (SIGKILL)"
+msgstr "{} (PID {}) killed (SIGKILL)"
+
+msgid "geçersiz USB veri yolu kimliği"
+msgstr "invalid USB bus id"
+
+msgid "bu portta USB cihazı yok"
+msgstr "there is no USB device on this port"
+
+msgid "{} portundaki cihaz değişmiş ({}, {}); olaydaki cihaz değil, işlem yapılmadı"
+msgstr "the device on port {} has changed ({}, {}); it is not the device in the event, nothing was done"
+
+msgid "etkinleştirildi"
+msgstr "enabled"
+
+msgid "devre dışı bırakıldı"
+msgstr "disabled"
+
+msgid "yalnız /tmp, /var/tmp, /dev/shm, /run/user, /run/lock ve /home altındaki dosyalar karantinaya alınır (mutlak, '..' içermeyen yol)"
+msgstr "only files under /tmp, /var/tmp, /dev/shm, /run/user, /run/lock and /home are quarantined (absolute path without '..')"
+
+msgid "dosyanın birden çok sabit bağı var; elle inceleyin"
+msgstr "the file has several hard links; examine it by hand"
+
+msgid "dosya işlem sırasında değişti; karantina iptal edildi"
+msgstr "the file changed during the operation; quarantine cancelled"
+
+msgid "{} silinemedi: {}"
+msgstr "could not delete {}: {}"
+
+msgid "yetki yok: '{}' grubuna katılın"
+msgstr "not authorised: join the '{}' group"
+
+msgid "geçersiz JSON"
+msgstr "invalid JSON"
+
+msgid "#{} son {} olay arasında yok"
+msgstr "#{} is not among the last {} events"
+
+msgid "bu işlem için root ya da '{}' grubu gerekli"
+msgstr "this needs root or the '{}' group"
+
+msgid "{} ayar uygulandı, /etc/sysctl.d/99-kargu.conf yazıldı"
+msgstr "{} settings applied, /etc/sysctl.d/99-kargu.conf written"
+
+msgid "YZ kapalı (yz_etkin = hayir)"
+msgstr "AI is off (yz_etkin = hayir)"
+
+msgid "#{} bulunamadı"
+msgstr "#{} not found"
+
+msgid "#{} YZ'ye soruldu; yanıt olay akışında güncelleme olarak gelir"
+msgstr "#{} was sent to the AI; the answer arrives as an update in the event stream"
+
+msgid "analiz hattı hazır değil"
+msgstr "the analysis pipeline is not ready"
+
+msgid "{} = {} kaydedildi; Kargu yeniden başlıyor"
+msgstr "{} = {} saved; Kargu is restarting"
+
+msgid "uzak_abone yalnız root (Uzak Yönetim ajanı) içindir"
+msgstr "uzak_abone is only for root (the Remote Management agent)"
+
+msgid "Kargu bağımsız çalışıyor (calisma_kipi = bagimsiz); olaylar makineden çıkmaz"
+msgstr "Kargu works standalone (calisma_kipi = bagimsiz); events don't leave the machine"
+
+msgid "merkeze olay akışı başladı"
+msgstr "event stream to the centre started"
+
+msgid "olay akışı başladı"
+msgstr "event stream started"
+
+msgid "eylem için root ya da '{}' grubu gerekli"
+msgstr "actions need root or the '{}' group"
+
+msgid "bilinmeyen eylem"
+msgstr "unknown action"
+
+msgid "Kargu bağımsız çalışıyor; sunucu eylem isteyemez"
+msgstr "Kargu works standalone; the server can't request actions"
+
+msgid "bu makinenin yerel ayarı (uzak_eylem = {}) sunucunun '{}' istemesine izin vermiyor"
+msgstr "this machine's local setting (uzak_eylem = {}) doesn't allow the server to request '{}'"
+
+msgid "'{}' grubundasınız ama soket erişimi reddedildi; soket izinlerini denetleyin."
+msgstr "you are in the '{}' group but access to the socket was denied; check the socket permissions."
+
+msgid "'{}' grubuna eklendiniz ama bu oturum eklemeden önce açıldı. Oturumu kapatıp yeniden açın."
+msgstr "You were added to the '{}' group, but this session was opened before that. Log out and in again."
+
+msgid "'{}' grubunda değilsiniz: sudo gpasswd -a {} {}, ardından oturumu kapatıp açın."
+msgstr "You are not in the '{}' group: sudo gpasswd -a {} {}, then log out and in again."
+
+msgid "erişim reddedildi — {}"
+msgstr "access denied — {}"
+
+msgid "{}: {} — kargud çalışmıyor olabilir (sudo systemctl status kargud)"
+msgstr "{}: {} — kargud may not be running (sudo systemctl status kargud)"
+
+msgid "yanıt: {}"
+msgstr "answer: {}"
+
+msgid "izin listesinde yok: {} {}"
+msgstr "not on the allow list: {} {}"
+
+msgid "izin listesinden çıkarıldı: {} {}"
+msgstr "removed from the allow list: {} {}"
+
+msgid "geçersiz ad"
+msgstr "invalid name"
+
+msgid "kaynak yolu kaydı yok"
+msgstr "no record of the source path"
+
+msgid "kaynak yolu izinli alanda değil"
+msgstr "the source path is not in an allowed area"
+
+msgid "{} zaten var; önce onu taşıyın"
+msgstr "{} already exists; move it first"
+
+msgid "geri yüklendi (çalıştırma izni kaldırıldı): {}"
+msgstr "restored (execute permission removed): {}"
+
+msgid "kalıcı olarak silindi: {}"
+msgstr "permanently deleted: {}"
+
+msgid "'{}' panelden değiştirilemez"
+msgstr "'{}' can't be changed from the panel"
+
+msgid "geçersiz değer"
+msgstr "invalid value"
+
+msgid "KURULU"
+msgstr "ESTABLISHED"
+
+msgid "SYN_GÖNDERİLDİ"
+msgstr "SYN_SENT"
+
+msgid "DİNLİYOR"
+msgstr "LISTENING"
+
+msgid "AÇIK"
+msgstr "ON"
+
+msgid "BAĞLI"
+msgstr "CONNECTED"
+
+msgid "DİĞER"
+msgstr "OTHER"
+
+msgid "devre açık (YZ geçici olarak atlanıyor)"
+msgstr "circuit open (AI is being skipped for a while)"
+
+msgid "bağlanılamadı: {}"
+msgstr "could not connect: {}"
+
+msgid "zaman aşımı"
+msgstr "timed out"
+
+msgid "geçersiz yanıt: {}"
+msgstr "invalid answer: {}"
+
+msgid "adres çözülemedi"
+msgstr "could not resolve the address"
+
+msgid "{} adresindeki dinleyici beklenen YZ servisine ait değil (sahip uid {})"
+msgstr "the listener at {} does not belong to the expected AI service (owner uid {})"
+
+msgid "yanıt çok büyük"
+msgstr "the answer is too large"
+
+msgid "HTTP başlığı eksik"
+msgstr "HTTP header missing"
+
+msgid "durum satırı"
+msgstr "status line"
+
+msgid "içerik JSON değil: {}"
+msgstr "the content is not JSON: {}"
+
+msgid "{} (YZ notu, daha düşük risk gördü: {})"
+msgstr "{} (AI note, it saw a lower risk: {})"
+
+msgid "bilgi"
+msgstr "info"
+
+msgid "orta"
+msgstr "medium"
+
+msgid "kritik"
+msgstr "critical"

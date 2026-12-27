@@ -29,6 +29,7 @@ label input, label select { margin-top: 4px; color: var(--metin); font-size: 15p
 .giris-kart h1 { margin: 0; }
 .giris-kart button { width: 100%; margin-top: 8px; }
 .ust { display: flex; gap: 10px; align-items: center; padding: 10px 16px; background: var(--kart); border-bottom: 1px solid var(--cizgi); flex-wrap: wrap; }
+select.dil { width: auto; max-width: 180px; }
 .ust nav { display: flex; gap: 6px; }
 .sekme { background: transparent; border-color: transparent; }
 .sekme.etkin { border-color: var(--ege); }

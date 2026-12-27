@@ -218,6 +218,10 @@ dependencies = [
 ]
 
 [[package]]
+name = "bacak-dil"
+version = "0.1.0"
+
+[[package]]
 name = "bacakonay-core"
 version = "0.1.0"
 dependencies = [
@@ -1628,6 +1632,7 @@ dependencies = [
  "argon2",
  "axum",
  "axum-server",
+ "bacak-dil",
  "bacakonay-core",
  "base64",
  "env_logger",

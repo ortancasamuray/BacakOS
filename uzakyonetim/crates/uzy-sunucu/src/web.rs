@@ -69,6 +69,7 @@ impl FromRequestParts<Arc<App>> for Admin {
 pub fn router(app: Arc<App>) -> Router {
     Router::new()
         .route("/", get(|| async { static_file("text/html; charset=utf-8", INDEX_HTML) }))
+        .route("/dil.js", get(crate::dil::dil_js))
         .route("/app.js", get(|| async { static_file("text/javascript; charset=utf-8", APP_JS) }))
         .route("/app.css", get(|| async { static_file("text/css; charset=utf-8", APP_CSS) }))
         .route("/api/giris", post(login))
