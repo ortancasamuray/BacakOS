@@ -408,6 +408,10 @@ dependencies = [
 ]
 
 [[package]]
+name = "bacak-dil"
+version = "0.1.0"
+
+[[package]]
 name = "bacak-ipc"
 version = "0.1.0"
 dependencies = [
@@ -419,6 +423,7 @@ dependencies = [
 name = "bacak-sdk"
 version = "0.1.0"
 dependencies = [
+ "bacak-dil",
  "bacak-ipc",
  "freedesktop-icons",
  "serde",

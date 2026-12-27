@@ -4,8 +4,10 @@
 //! simülasyon, güncelleme arama ve kurulum işleri arka planda yürür ve
 //! sonuçlarını `slint::invoke_from_event_loop` ile geri yollar.
 
+mod diller;
 mod medya;
 
+use bacak_sdk::dil::{cozumle, tr, trf};
 use std::cell::RefCell;
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
@@ -153,6 +155,12 @@ fn renk(s: &str) -> Color {
 }
 
 /// Sürümü gösterim için kısaltır: Debian dönemi (epoch, "4:") atılır.
+/// Kuyruktaki işin metni aşama yerine geçen bir bekleme iletisi mi?
+fn bekleme_metni(metin: &str) -> bool {
+    let kilit = tr("Başka bir paket işlemi bitmeyi bekliyor ({}, {})");
+    metin == tr("Yetki bekleniyor") || metin.starts_with(kilit.split('{').next().unwrap_or(kilit))
+}
+
 fn surum_yazi(s: &str) -> String {
     match s.split_once(':') {
         Some((e, kalan)) if !e.is_empty() && e.bytes().all(|b| b.is_ascii_digit()) => kalan.to_string(),
@@ -457,7 +465,7 @@ impl Durum {
             raflar.extend(self.raf_sinirli(&ad, &alt, self.depo_sira.clone(), usize::MAX));
         }
         let editor: Vec<usize> = self.secimler.editor.clone().iter().filter_map(|id| self.kimlikten(id)).collect();
-        raflar.extend(self.raf("Editörün Seçimi", "Ekibimizin önerdikleri", editor));
+        raflar.extend(self.raf(tr("Editörün Seçimi"), tr("Ekibimizin önerdikleri"), editor));
 
         let mut dokunmatik: Vec<usize> = self.secimler.dokunmatik.clone().iter().filter_map(|id| self.kimlikten(id)).collect();
         let mut ek: Vec<usize> = (0..self.k.uygulamalar.len())
@@ -468,24 +476,24 @@ impl Durum {
             .collect();
         karistir(&mut ek, gun + 1);
         dokunmatik.extend(ek);
-        raflar.extend(self.raf("Popüler Dokunmatik Araçlar", "Parmak ve kalemle rahat kullanılanlar", dokunmatik));
+        raflar.extend(self.raf(tr("Popüler Dokunmatik Araçlar"), tr("Parmak ve kalemle rahat kullanılanlar"), dokunmatik));
 
         let mut egitim: Vec<usize> = self.secimler.egitim.clone().iter().filter_map(|id| self.kimlikten(id)).collect();
         egitim.extend(self.kategori_secimi(&[Kategori::Egitim], gun + 2));
-        raflar.extend(self.raf("Eğitim", "Fen, matematik, dil ve daha fazlası", egitim));
+        raflar.extend(self.raf(tr("Eğitim"), tr("Fen, matematik, dil ve daha fazlası"), egitim));
 
         let s = self.kategori_secimi(&[Kategori::Sistem, Kategori::Internet], gun + 3);
-        raflar.extend(self.raf("Sistem ve Ağ", "Bakım, güvenlik ve bağlantı araçları", s));
+        raflar.extend(self.raf(tr("Sistem ve Ağ"), tr("Bakım, güvenlik ve bağlantı araçları"), s));
         let s = self.kategori_secimi(&[Kategori::Grafik, Kategori::Medya], gun + 4);
-        raflar.extend(self.raf("Yaratıcılık", "Çizim, fotoğraf, ses ve video", s));
+        raflar.extend(self.raf(tr("Yaratıcılık"), tr("Çizim, fotoğraf, ses ve video"), s));
         let s = self.kategori_secimi(&[Kategori::Ofis], gun + 5);
-        raflar.extend(self.raf("Ofis ve Verimlilik", "", s));
+        raflar.extend(self.raf(tr("Ofis ve Verimlilik"), "", s));
         let s = self.kategori_secimi(&[Kategori::Oyun], gun + 6);
-        raflar.extend(self.raf("Oyunlar", "", s));
+        raflar.extend(self.raf(tr("Oyunlar"), "", s));
         if self.k.flatpak_var {
             let mut v: Vec<usize> = (0..self.k.uygulamalar.len()).filter(|&i| self.k.uygulamalar[i].flatpak_mi() && self.kaliteli(i)).collect();
             karistir(&mut v, gun + 7);
-            raflar.extend(self.raf("Flathub'dan", "Korumalı alanda çalışan Flatpak uygulamaları", v));
+            raflar.extend(self.raf(tr("Flathub'dan"), tr("Korumalı alanda çalışan Flatpak uygulamaları"), v));
         }
         g.set_raflar(ModelRc::from(Rc::new(VecModel::from(raflar))));
 
@@ -536,7 +544,7 @@ impl Durum {
             kart.ek = if g.eski.is_empty() {
                 surum_yazi(&g.yeni)
             } else if g.eski == g.yeni {
-                format!("{} (yeni yapı)", surum_yazi(&g.yeni))
+                trf("{} (yeni yapı)", &[&surum_yazi(&g.yeni)])
             } else {
                 format!("{} → {}", surum_yazi(&g.eski), surum_yazi(&g.yeni))
             }
@@ -552,14 +560,14 @@ impl Durum {
         self.m.guncellemeler.set_vec(uyg);
         if let Some(ui) = self.ui() {
             let ozet = if nu + np == 0 {
-                "Son denetim: az önce".to_string()
+                tr("Son denetim: az önce").to_string()
             } else {
                 let mut s = Vec::new();
                 if nu > 0 {
                     s.push(format!("{nu} uygulama"));
                 }
                 if np > 0 {
-                    s.push(format!("{np} sistem paketi"));
+                    s.push(trf("{} sistem paketi", &[&np]));
                 }
                 format!("{}{}", s.join(", "), if indirme > 0 { format!("  ·  indirilecek {}", boyut_yazi(indirme)) } else { String::new() })
             };
@@ -608,7 +616,7 @@ impl Durum {
                     }
                     None => (Default::default(), false, is.ad.clone()),
                 };
-                let asama_metni = if metin.starts_with("Başka") || metin == "Yetki bekleniyor" { metin.clone() } else { asama.metin().to_string() };
+                let asama_metni = if bekleme_metni(&metin) { metin.clone() } else { asama.metin().to_string() };
                 IsSatiri {
                     no: is.no as i32,
                     anahtar: is.anahtar.clone().into(),
@@ -635,7 +643,7 @@ impl Durum {
                 g.set_toplam_ilerleme(c.yuzde / 100.0);
             }
             None => {
-                g.set_calisan_metin(format!("{} iş sırada", self.isler.len()).into());
+                g.set_calisan_metin(trf("{} iş sırada", &[&self.isler.len()]).into());
                 g.set_toplam_ilerleme(0.0);
             }
         }
@@ -644,7 +652,7 @@ impl Durum {
     fn gecmisi_goster(&mut self) {
         let v: Vec<GecmisSatiri> = gecmis::oku(200)
             .into_iter()
-            .map(|k| GecmisSatiri { ad: k.ad.into(), eylem: k.eylem.into(), zaman: gecmis::tarih(k.zaman).into(), basarili: k.basarili, ileti: k.ileti.into(), kaynak: k.kaynak.into() })
+            .map(|k| GecmisSatiri { ad: k.ad.into(), eylem: tr(&k.eylem).into(), zaman: gecmis::tarih(k.zaman).into(), basarili: k.basarili, ileti: k.ileti.into(), kaynak: k.kaynak.into() })
             .collect();
         self.m.gecmis.set_vec(v);
     }
@@ -682,7 +690,7 @@ fn ara_calistir(d: &mut Durum) {
     let suzgecli = s.kategori.is_some() || s.flatpak.is_some() || s.yalniz_kurulu;
     if sorgu.trim().is_empty() && !suzgecli {
         d.m.sonuclar.set_vec(Vec::new());
-        g.set_sonuc_metni("Ad, açıklama ya da paket adıyla arayın; çiplerle daraltın.".into());
+        g.set_sonuc_metni(tr("Ad, açıklama ya da paket adıyla arayın; çiplerle daraltın.").into());
         return;
     }
     let sonuc = kume::katalog::ara(&d.k, &sorgu, &s, 300);
@@ -696,9 +704,9 @@ fn ara_calistir(d: &mut Durum) {
         .collect();
     d.m.sonuclar.set_vec(kartlar);
     g.set_sonuc_metni(match n {
-        0 => "Sonuç bulunamadı. \"Tüm paketler\" çipiyle uygulama olmayan paketleri de arayabilirsiniz.".into(),
-        300 => "İlk 300 sonuç".into(),
-        n => format!("{n} sonuç").into(),
+        0 => tr("Sonuç bulunamadı. \"Tüm paketler\" çipiyle uygulama olmayan paketleri de arayabilirsiniz.").into(),
+        300 => tr("İlk 300 sonuç").into(),
+        n => trf("{} sonuç", &[&n]).into(),
     });
 }
 
@@ -772,7 +780,7 @@ impl Durum {
         let g = ui.global::<Kume>();
         match self.is_durumu(&u) {
             Some(c) => {
-                let asama = if c.metin.starts_with("Başka") || c.metin == "Yetki bekleniyor" { c.metin.clone() } else { c.asama.metin().to_string() };
+                let asama = if bekleme_metni(&c.metin) { c.metin.clone() } else { c.asama.metin().to_string() };
                 g.set_d_asama(asama.into());
                 g.set_d_yuzde(c.yuzde / 100.0);
                 g.set_d_hiz(if c.hiz > 1.0 { format!("{}/sn", boyut_yazi(c.hiz as u64)) } else { String::new() }.into());
@@ -833,31 +841,31 @@ impl Durum {
                                 }
                             }
                             if !kurulu && indir > 0 {
-                                ozet.push(format!("İndirilecek: en çok {}", boyut_yazi(indir)));
+                                ozet.push(trf("İndirilecek: en çok {}", &[&boyut_yazi(indir)]));
                             }
                             if disk > 0 {
-                                ozet.push(format!("{}: {}", if kurulu { "Diskte kapladığı" } else { "Diskte kaplayacak" }, boyut_yazi(disk)));
+                                ozet.push(format!("{}: {}", if kurulu { tr("Diskte kapladığı") } else { tr("Diskte kaplayacak") }, boyut_yazi(disk)));
                             }
                         }
                         if !ortam.is_empty() {
                             let ad = ortam.split('/').next().unwrap_or(&ortam).to_string();
                             let surum = ortam.rsplit('/').next().unwrap_or("");
-                            ozet.push(format!("Çalışma ortamı: {ad} {surum} (kurulu değilse o da indirilir)"));
+                            ozet.push(trf("Çalışma ortamı: {} {} (kurulu değilse o da indirilir)", &[&ad, &surum]));
                         }
                         match &iz {
                             Err(e) => {
-                                izin.push("İzinler okunamadı.".into());
-                                uyari = format!("Uygulamanın izinleri okunamadı ({e}); izinleri görülmeden kurulum yapılmaz.");
+                                izin.push(tr("İzinler okunamadı.").into());
+                                uyari = trf("Uygulamanın izinleri okunamadı ({}); izinleri görülmeden kurulum yapılmaz.", &[&e]);
                             }
                             Ok(iz) => {
-                                let dikkat = iz.iter().any(|x| x.starts_with(flatpak::DIKKAT));
-                                izin.push(if dikkat { "Korumalı alanda (sandbox) çalışır, ancak bazı izinleri bu sınırı aşar:" } else { "Korumalı alanda (sandbox) çalışır; erişimi aşağıdakilerle sınırlıdır:" }.into());
+                                let dikkat = iz.iter().any(|x| x.starts_with(flatpak::dikkat()));
+                                izin.push(if dikkat { tr("Korumalı alanda (sandbox) çalışır, ancak bazı izinleri bu sınırı aşar:") } else { tr("Korumalı alanda (sandbox) çalışır; erişimi aşağıdakilerle sınırlıdır:") }.into());
                                 if iz.is_empty() {
-                                    izin.push("Özel bir izin istemiyor".into());
+                                    izin.push(tr("Özel bir izin istemiyor").into());
                                 }
                                 izin.extend(iz.iter().cloned());
                                 if dikkat {
-                                    uyari = "Bu uygulama korumalı alanın dışına çıkabilecek izinler istiyor (\"Dikkat\" ile işaretli). Yalnız güvendiğiniz uygulamaları kurun.".into();
+                                    uyari = tr("Bu uygulama korumalı alanın dışına çıkabilecek izinler istiyor (\"Dikkat\" ile işaretli). Yalnız güvendiğiniz uygulamaları kurun.").into();
                                 }
                             }
                         }
@@ -880,11 +888,11 @@ impl Durum {
                                 if kurulu {
                                     let disk = d.k.kurulu.get(&u.paket).map(|p| p.kurulu_boyut * 1024).unwrap_or(0);
                                     if disk > 0 {
-                                        ozet.push(format!("Diskte kapladığı: {}", boyut_yazi(disk)));
+                                        ozet.push(trf("Diskte kapladığı: {}", &[&boyut_yazi(disk)]));
                                     }
                                     let n = plan.kaldirilacak.len();
                                     if n > 1 {
-                                        ozet.push(format!("Kaldırılırsa {} paket daha kaldırılır", n - 1));
+                                        ozet.push(trf("Kaldırılırsa {} paket daha kaldırılır", &[&(n - 1)]));
                                     }
                                     ek = plan.kaldirilacak.iter().filter(|(a, _)| *a != u.paket).map(|(a, s)| format!("{a} ({s})")).collect();
                                 } else {
@@ -893,23 +901,23 @@ impl Durum {
                                     let indir: u64 = plan.indirilecek().filter(|a| !(yerel && *a == u.paket)).filter_map(|a| d.k.paketler.get(a)).map(|p| p.boyut).sum();
                                     let disk: u64 = plan.indirilecek().filter_map(|a| d.k.paketler.get(a)).map(|p| p.kurulu_boyut * 1024).sum();
                                     if plan.bos_mu() {
-                                        ozet.push("Paket zaten kurulu ya da yapılacak bir şey yok.".into());
+                                        ozet.push(tr("Paket zaten kurulu ya da yapılacak bir şey yok.").into());
                                     }
                                     if indir > 0 {
-                                        ozet.push(format!("İndirilecek: {}", boyut_yazi(indir)));
+                                        ozet.push(trf("İndirilecek: {}", &[&boyut_yazi(indir)]));
                                     }
                                     if disk > 0 {
-                                        ozet.push(format!("Diskte kaplayacak: {}", boyut_yazi(disk)));
+                                        ozet.push(trf("Diskte kaplayacak: {}", &[&boyut_yazi(disk)]));
                                     }
                                     let n = plan.kurulacak.len();
                                     if n > 1 {
-                                        ozet.push(format!("{} ek paket (bağımlılık) kurulacak", n - 1));
+                                        ozet.push(trf("{} ek paket (bağımlılık) kurulacak", &[&(n - 1)]));
                                     }
                                     if !plan.yukseltilecek.is_empty() {
-                                        ozet.push(format!("{} kurulu paket yükseltilecek", plan.yukseltilecek.len()));
+                                        ozet.push(trf("{} kurulu paket yükseltilecek", &[&plan.yukseltilecek.len()]));
                                     }
                                     if !plan.kaldirilacak.is_empty() {
-                                        ozet.push(format!("Kaldırılacak: {}", plan.kaldirilacak.iter().map(|(a, _)| a.as_str()).collect::<Vec<_>>().join(", ")));
+                                        ozet.push(trf("Kaldırılacak: {}", &[&(plan.kaldirilacak.iter().map(|(a, _)| a.as_str()).collect::<Vec<_>>().join(", "))]));
                                     }
                                     ek = plan.kurulacak.iter().filter(|(a, _)| *a != u.paket).map(|(a, s)| format!("{a} ({s})")).collect();
                                 }
@@ -918,17 +926,17 @@ impl Durum {
                                         korunan = true;
                                         engel = kurulu;
                                         uyari = if kurulu {
-                                            "Bu paket sistemin temel bir parçası; kaldırılamaz.".into()
+                                            tr("Bu paket sistemin temel bir parçası; kaldırılamaz.").into()
                                         } else {
-                                            format!("Bu kurulum temel sistem paketlerini kaldırırdı ({}); engellendi.", t.join(", "))
+                                            trf("Bu kurulum temel sistem paketlerini kaldırırdı ({}); engellendi.", &[&t.join(", ")])
                                         };
                                     }
                                     Karar::Onay(k, n) => {
                                         korunan = !k.is_empty();
                                         uyari = if k.is_empty() {
-                                            format!("Bu işlem {n} paketi kaldırır. Devam etmeden önce listeye göz atın.")
+                                            trf("Bu işlem {} paketi kaldırır. Devam etmeden önce listeye göz atın.", &[&n])
                                         } else {
-                                            format!("Dikkat: masaüstü ya da paket sistemi için önemli paketler etkilenir ({}). Kaldırmak sistemi kullanılamaz bırakabilir.", k.join(", "))
+                                            trf("Dikkat: masaüstü ya da paket sistemi için önemli paketler etkilenir ({}). Kaldırmak sistemi kullanılamaz bırakabilir.", &[&k.join(", ")])
                                         };
                                     }
                                     Karar::Temiz => {}
@@ -940,11 +948,11 @@ impl Durum {
                             }
                         }
                         if matches!(u.kaynak, Some(Kaynak::Deb(_))) {
-                            izin.push("Yerel dosya: imza denetimi yapılmaz; yalnız güvendiğiniz kaynaklardan kurun.".into());
+                            izin.push(tr("Yerel dosya: imza denetimi yapılmaz; yalnız güvendiğiniz kaynaklardan kurun.").into());
                         } else {
-                            izin.push("Depodan gelir; paketin imzası apt tarafından doğrulanır.".into());
+                            izin.push(tr("Depodan gelir; paketin imzası apt tarafından doğrulanır.").into());
                         }
-                        izin.push("Sistem paketi: korumalı alan olmadan, kullanıcının tüm yetkileriyle çalışır.".into());
+                        izin.push(tr("Sistem paketi: korumalı alan olmadan, kullanıcının tüm yetkileriyle çalışır.").into());
                     }
                 }
                 let liste = |v: Vec<String>| ModelRc::from(Rc::new(VecModel::from(v.into_iter().map(SharedString::from).collect::<Vec<_>>())));
@@ -975,7 +983,7 @@ impl Durum {
     /// Paket listesini yeniler (sırada zaten varsa bir şey yapmaz).
     fn liste_yenile(&mut self) {
         if !self.isler.iter().any(|c| c.is.anahtar == LISTE) {
-            self.ekle(LISTE, "Paket listesi", IsTuru::Yenile, Hedef::Apt(Komut::Yenile), 0);
+            self.ekle(LISTE, tr("Paket listesi"), IsTuru::Yenile, Hedef::Apt(Komut::Yenile), 0);
         }
     }
 
@@ -995,7 +1003,7 @@ impl Durum {
         if indirme.is_none() {
             self.liste_yenile();
         }
-        self.ekle(APPSTREAM, "Uygulama bilgileri", IsTuru::Kur, Hedef::Apt(Komut::Kur(vec!["appstream".into()])), indirme.unwrap_or(0));
+        self.ekle(APPSTREAM, tr("Uygulama bilgileri"), IsTuru::Kur, Hedef::Apt(Komut::Kur(vec!["appstream".into()])), indirme.unwrap_or(0));
     }
 
     fn onay_sor(&mut self, b: Bekleyen, baslik: &str, metin: &str, dugme: &str, tehlike: bool) {
@@ -1042,8 +1050,8 @@ impl Durum {
                             let hedef = Hedef::Flatpak(vec!["install".into(), "-y".into(), "--noninteractive".into(), "--".into(), r.clone(), u.paket.clone()]);
                             self.ekle(&u.anahtar, &u.ad, IsTuru::Kur, hedef, 0);
                         }
-                        Some(Some(false)) => self.bildir("İzinler okunamadığı için kurulum yapılmadı.", true),
-                        Some(None) => self.bildir("İzinler hesaplanıyor; biraz sonra yeniden deneyin.", false),
+                        Some(Some(false)) => self.bildir(tr("İzinler okunamadığı için kurulum yapılmadı."), true),
+                        Some(None) => self.bildir(tr("İzinler hesaplanıyor; biraz sonra yeniden deneyin."), false),
                         None => self.detay_ac(&u.anahtar),
                     }
                 }
@@ -1076,7 +1084,7 @@ impl Durum {
             },
             "kaldir" => match &u.kaynak {
                 Some(Kaynak::Flatpak(_)) => {
-                    self.onay_sor(Bekleyen::Kaldir { anahtar: u.anahtar.clone(), onayli: false }, &format!("{} kaldırılsın mı?", u.ad), "Uygulama kaldırılacak. Belgeleriniz silinmez.", "Kaldır", true);
+                    self.onay_sor(Bekleyen::Kaldir { anahtar: u.anahtar.clone(), onayli: false }, &trf("{} kaldırılsın mı?", &[&u.ad]), tr("Uygulama kaldırılacak. Belgeleriniz silinmez."), tr("Kaldır"), true);
                 }
                 _ => {
                     let paket = u.paket.clone();
@@ -1087,18 +1095,18 @@ impl Durum {
                         move |d, r| match r {
                             Err(e) => d.bildir(e, true),
                             Ok(plan) => match koruma::degerlendir(&plan, &d.k.kurulu) {
-                                Karar::Engel(t) => d.bildir(format!("{ad} kaldırılamaz: temel sistem paketleri etkilenir ({}).", t.join(", ")), true),
+                                Karar::Engel(t) => d.bildir(trf("{} kaldırılamaz: temel sistem paketleri etkilenir ({}).", &[&ad, &t.join(", ")]), true),
                                 karar => {
                                     let n = plan.kaldirilacak.len();
-                                    let mut metin = if n > 1 { format!("{ad} ile birlikte ona bağlı {} paket daha kaldırılacak:\n{}", n - 1, plan.kaldirilacak.iter().map(|(a, _)| a.as_str()).take(12).collect::<Vec<_>>().join(", ")) } else { format!("{ad} kaldırılacak.") };
-                                    metin.push_str("\nBelgeleriniz ve ayarlarınız silinmez.");
+                                    let mut metin = if n > 1 { trf("{} ile birlikte ona bağlı {} paket daha kaldırılacak:\n{}", &[&ad, &(n - 1), &(plan.kaldirilacak.iter().map(|(a, _)| a.as_str()).take(12).collect::<Vec<_>>().join(", "))]) } else { trf("{} kaldırılacak.", &[&ad]) };
+                                    metin.push_str(tr("\nBelgeleriniz ve ayarlarınız silinmez."));
                                     let (onayli, tehlike_metni) = match &karar {
-                                        Karar::Onay(k, _) if !k.is_empty() => (true, format!("\n\nDİKKAT: {} sistem için önemli. Kaldırmak masaüstünü ya da paket yönetimini bozabilir.", k.join(", "))),
+                                        Karar::Onay(k, _) if !k.is_empty() => (true, trf("\n\nDİKKAT: {} sistem için önemli. Kaldırmak masaüstünü ya da paket yönetimini bozabilir.", &[&k.join(", ")])),
                                         Karar::Onay(..) => (true, String::new()),
                                         _ => (false, String::new()),
                                     };
                                     metin.push_str(&tehlike_metni);
-                                    d.onay_sor(Bekleyen::Kaldir { anahtar, onayli }, &format!("{ad} kaldırılsın mı?"), &metin, if tehlike_metni.is_empty() { "Kaldır" } else { "Yine de kaldır" }, true);
+                                    d.onay_sor(Bekleyen::Kaldir { anahtar, onayli }, &trf("{} kaldırılsın mı?", &[&ad]), &metin, if tehlike_metni.is_empty() { tr("Kaldır") } else { tr("Yine de kaldır") }, true);
                                 }
                             },
                         },
@@ -1112,15 +1120,15 @@ impl Durum {
     fn kur_karar(&mut self, u: &Uygulama, plan: &Plan, karar: Karar) {
         let indirme: u64 = plan.indirilecek().filter_map(|a| self.k.paketler.get(a)).map(|p| p.boyut).sum();
         match karar {
-            Karar::Engel(t) => self.bildir(format!("{} kurulamaz: temel sistem paketlerini kaldırırdı ({}).", u.ad, t.join(", ")), true),
+            Karar::Engel(t) => self.bildir(trf("{} kurulamaz: temel sistem paketlerini kaldırırdı ({}).", &[&u.ad, &t.join(", ")]), true),
             Karar::Onay(..) => {
                 let liste = plan.kaldirilacak.iter().map(|(a, _)| a.as_str()).take(12).collect::<Vec<_>>().join(", ");
-                self.onay_sor(Bekleyen::Kur { anahtar: u.anahtar.clone(), indirme }, &format!("{} kurulsun mu?", u.ad), &format!("Bu kurulum şu paketleri kaldıracak: {liste}"), "Kur", false);
+                self.onay_sor(Bekleyen::Kur { anahtar: u.anahtar.clone(), indirme }, &trf("{} kurulsun mu?", &[&u.ad]), &trf("Bu kurulum şu paketleri kaldıracak: {}", &[&liste]), tr("Kur"), false);
             }
             Karar::Temiz => {
                 if !plan.kaldirilacak.is_empty() {
                     let liste = plan.kaldirilacak.iter().map(|(a, _)| a.as_str()).collect::<Vec<_>>().join(", ");
-                    self.onay_sor(Bekleyen::Kur { anahtar: u.anahtar.clone(), indirme }, &format!("{} kurulsun mu?", u.ad), &format!("Çakışma nedeniyle kaldırılacak: {liste}"), "Kur", false);
+                    self.onay_sor(Bekleyen::Kur { anahtar: u.anahtar.clone(), indirme }, &trf("{} kurulsun mu?", &[&u.ad]), &trf("Çakışma nedeniyle kaldırılacak: {}", &[&liste]), tr("Kur"), false);
                 } else {
                     self.kur_ekle(u, indirme);
                 }
@@ -1182,7 +1190,7 @@ impl Durum {
                 isler
                     .into_iter()
                     .map(|(anahtar, ad, id, uzak)| {
-                        let yeni = if uzak.is_empty() { Err("depo bilinmiyor".to_string()) } else { flatpak::yeni_izinler(&id, &uzak) };
+                        let yeni = if uzak.is_empty() { Err(tr("depo bilinmiyor").to_string()) } else { flatpak::yeni_izinler(&id, &uzak) };
                         (anahtar, ad, id, yeni)
                     })
                     .collect::<Vec<_>>()
@@ -1198,14 +1206,14 @@ impl Durum {
                             sor.push((anahtar, ad, id));
                         }
                         Err(e) => {
-                            metin.push(format!("{ad}: izinler okunamadı ({e})"));
+                            metin.push(format!("{ad}: {} ({e})", tr("izinler okunamadı")));
                             sor.push((anahtar, ad, id));
                         }
                     }
                 }
                 if !sor.is_empty() {
-                    let tehlike = metin.iter().any(|m| m.contains(flatpak::DIKKAT) || m.contains("okunamadı"));
-                    d.onay_sor(Bekleyen::FlatpakGuncelle(sor), "Yeni izinler", &format!("Güncelleme yeni izinler istiyor:\n{}", metin.join("\n")), "Yine de güncelle", tehlike);
+                    let tehlike = metin.iter().any(|m| m.contains(flatpak::dikkat()) || m.contains(tr("izinler okunamadı")));
+                    d.onay_sor(Bekleyen::FlatpakGuncelle(sor), tr("Yeni izinler"), &trf("Güncelleme yeni izinler istiyor:\n{}", &[&(metin.join("\n"))]), tr("Yine de güncelle"), tehlike);
                 }
             },
         );
@@ -1226,10 +1234,10 @@ impl Durum {
             move |d, r| match r {
                 Err(e) => d.bildir(e, true),
                 Ok(plan) => match koruma::degerlendir(&plan, &d.k.kurulu) {
-                    Karar::Engel(t) => d.bildir(format!("Güncelleme temel paketleri kaldırırdı ({}); yapılmadı.", t.join(", ")), true),
+                    Karar::Engel(t) => d.bildir(trf("Güncelleme temel paketleri kaldırırdı ({}); yapılmadı.", &[&t.join(", ")]), true),
                     Karar::Onay(..) => {
                         let liste = plan.kaldirilacak.iter().map(|(a, _)| a.as_str()).take(12).collect::<Vec<_>>().join(", ");
-                        d.onay_sor(Bekleyen::TumunuGuncelle { indirme }, "Tümü güncellensin mi?", &format!("Güncelleme şu paketleri kaldıracak: {liste}"), "Güncelle", false);
+                        d.onay_sor(Bekleyen::TumunuGuncelle { indirme }, tr("Tümü güncellensin mi?"), &trf("Güncelleme şu paketleri kaldıracak: {}", &[&liste]), tr("Güncelle"), false);
                     }
                     Karar::Temiz => d.tumunu_ekle(indirme),
                 },
@@ -1239,7 +1247,7 @@ impl Durum {
 
     fn tumunu_ekle(&mut self, indirme: u64) {
         if self.k.guncellemeler.iter().any(|g| g.kaynak == Kaynak::Apt) {
-            self.ekle(TUMU, "Sistem güncellemeleri", IsTuru::Guncelle, Hedef::Apt(Komut::TumunuYukselt), indirme);
+            self.ekle(TUMU, tr("Sistem güncellemeleri"), IsTuru::Guncelle, Hedef::Apt(Komut::TumunuYukselt), indirme);
         }
         let fp: Vec<(String, String, String, String)> = self
             .k
@@ -1285,12 +1293,14 @@ impl Durum {
             KuyrukOlayi::Kilit { no, pid, surec } => {
                 if let Some(c) = self.isler.iter_mut().find(|c| c.is.no == no) {
                     c.asama = Asama::Hazirlaniyor;
-                    c.metin = format!("Başka bir paket işlemi bitmeyi bekliyor ({surec}, {pid})");
+                    c.metin = trf("Başka bir paket işlemi bitmeyi bekliyor ({}, {})", &[&surec, &pid]);
                 }
                 self.isleri_goster();
                 self.detay_tazele();
             }
             KuyrukOlayi::Bitti { no, basarili, ileti } => {
+                // Yetkili yardımcının iletileri Türkçe gelir.
+                let ileti = cozumle(&ileti);
                 let Some(i) = self.isler.iter().position(|c| c.is.no == no) else { return };
                 let c = self.isler.remove(i);
                 let kaynak = match &c.is.hedef {
@@ -1303,15 +1313,15 @@ impl Durum {
                 if basarili {
                     let fiil = match c.is.tur {
                         IsTuru::Kur => "kuruldu",
-                        IsTuru::Kaldir => "kaldırıldı",
-                        IsTuru::Guncelle => "güncellendi",
+                        IsTuru::Kaldir => tr("kaldırıldı"),
+                        IsTuru::Guncelle => tr("güncellendi"),
                         IsTuru::Yenile => "yenilendi",
                     };
                     let metin = if c.is.anahtar == TUMU {
                         let n = self.k.guncellemeler.iter().filter(|g| g.kaynak == Kaynak::Apt).count();
-                        if n > 0 { format!("Sistem güncellendi ({n} paket).") } else { "Sistem güncellendi.".into() }
+                        if n > 0 { trf("Sistem güncellendi ({} paket).", &[&n]) } else { tr("Sistem güncellendi.").into() }
                     } else {
-                        format!("{} {fiil}.", c.is.ad)
+                        trf("{} {}.", &[&c.is.ad, &fiil])
                     };
                     self.bildir(metin, false);
                 } else {
@@ -1389,7 +1399,7 @@ impl Durum {
                     Ok(o) => Err(String::from_utf8_lossy(&o.stdout).lines().filter_map(protokol::Olay::coz).find_map(|x| match x {
                         protokol::Olay::Hata(m) => Some(m),
                         _ => None,
-                    }).unwrap_or_else(|| format!("çıkış kodu {:?}", o.status.code()))),
+                    }).unwrap_or_else(|| trf("çıkış kodu {}", &[&format!("{:?}", o.status.code())]))),
                     Err(e) => Err(e.to_string()),
                 }
             },
@@ -1516,7 +1526,7 @@ impl Durum {
         // Yardımcı protokolü satır tabanlı: denetim karakteri ya da UTF-8 dışı
         // bayt içeren yol tek bir komut olarak taşınamaz.
         if !protokol::deb_yolu_tasinabilir(&y) {
-            self.bildir("Bu dosyanın adı desteklenmeyen karakterler içeriyor; yeniden adlandırıp tekrar deneyin.", true);
+            self.bildir(tr("Bu dosyanın adı desteklenmeyen karakterler içeriyor; yeniden adlandırıp tekrar deneyin."), true);
             return;
         }
         let yol = y.clone();
@@ -1528,7 +1538,7 @@ impl Durum {
                     d.debler.insert(a.clone(), u);
                     d.detay_ac(&a);
                 }
-                None => d.bildir(format!("{} okunamadı: geçerli bir .deb paketi değil.", y.display()), true),
+                None => d.bildir(trf("{} okunamadı: geçerli bir .deb paketi değil.", &[&y.display()]), true),
             },
         );
     }
@@ -1560,7 +1570,7 @@ fn ac(u: &Uygulama) {
     } else if let Some(a) = u.masaustu.as_deref().and_then(bacak_sdk::masaustu::uygulama) {
         a.baslat(&[]).map(|_| ())
     } else {
-        Err(std::io::Error::other("başlatıcı yok"))
+        Err(std::io::Error::other(tr("başlatıcı yok")))
     };
     if let Err(e) = r {
         eprintln!("kume: {} açılamadı: {e}", u.ad);
@@ -1577,7 +1587,7 @@ fn deb_dosyalari() -> Vec<DebDosyasi> {
         }
     }
     if let Some(h) = std::env::var_os("HOME").map(PathBuf::from) {
-        dizinler.extend([h.join("İndirilenler"), h.join("Downloads"), h.clone()]);
+        dizinler.extend([h.join(tr("İndirilenler")), h.join("Downloads"), h.clone()]);
     }
     let mut v: Vec<(std::time::SystemTime, PathBuf, u64)> = Vec::new();
     for d in dizinler {
@@ -1605,6 +1615,7 @@ fn main() -> Result<(), slint::PlatformError> {
     unsafe {
         libc::prctl(libc::PR_SET_DUMPABLE, 0, 0, 0, 0);
     }
+    bacak_sdk::dil::baslat(diller::KATALOGLAR);
     let argumanlar: Vec<String> = std::env::args().skip(1).collect();
     let ui = KumePenceresi::new()?;
     // Platform bağlamı ancak ilk bileşenle kurulur: daha önce çağrılırsa
@@ -1613,6 +1624,14 @@ fn main() -> Result<(), slint::PlatformError> {
     // /proc/<pid>/exe'den de okuyamaz; rıhtımda genel simge çıkıyordu.
     let _ = slint::set_xdg_app_id("kume");
     bacak_sdk_slint::tema_bagla!(ui, BacakTema);
+    bacak_sdk_slint::dil_bagla!(ui, BacakDil, |_| ile(|d| {
+        d.kesfeti_kur();
+        d.guncellemeleri_kur();
+        d.isleri_goster();
+        d.gecmisi_goster();
+        d.kartlari_tazele();
+        ara_calistir(d);
+    }));
     ui.global::<Kume>().set_surum(bacak_sdk_slint::bacak_sdk::surum!().into());
     ui.global::<Kume>().on_baglanti_ac(|a| bacak_sdk_slint::bacak_sdk::hakkinda::adres_ac(&a));
 

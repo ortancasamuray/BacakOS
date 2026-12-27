@@ -1,5 +1,6 @@
 //! İşlem geçmişi: ~/.local/share/kume/gecmis.jsonl (satır başına bir kayıt).
 
+use bacak_sdk::dil::tr;
 use std::io::Write;
 use std::path::PathBuf;
 
@@ -56,9 +57,10 @@ pub fn simdi() -> i64 {
 
 /// "6 Ara 14:05" biçiminde yerel tarih (localtime_r).
 pub fn tarih(t: i64) -> String {
+    // dil: tablo
     const AYLAR: [&str; 12] = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"];
     let mut tm: libc::tm = unsafe { std::mem::zeroed() };
     let tt = t as libc::time_t;
     unsafe { libc::localtime_r(&tt, &mut tm) };
-    format!("{} {} {:02}:{:02}", tm.tm_mday, AYLAR[tm.tm_mon.clamp(0, 11) as usize], tm.tm_hour, tm.tm_min)
+    format!("{} {} {:02}:{:02}", tm.tm_mday, tr(AYLAR[tm.tm_mon.clamp(0, 11) as usize]), tm.tm_hour, tm.tm_min)
 }

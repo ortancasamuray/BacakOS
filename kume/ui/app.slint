@@ -10,10 +10,10 @@
 // Gezinti her ekranda altta (genişte düğmeler ortada). Tüm dokunma hedefleri
 // en az 48 px.
 
-import { BacakTema, BacakPencere, BacakHakkinda } from "@bacak";
+import { BacakTema, BacakPencere, BacakHakkinda, BacakDil } from "@bacak";
 import { ListView } from "std-widgets.slint";
 
-export { BacakTema }
+export { BacakDil, BacakTema }
 
 export struct Kart {
     anahtar: string,
@@ -112,7 +112,7 @@ export global Kume {
     // 0 Keşfet, 1 Kategoriler, 2 Ara, 3 Kitaplık
     in-out property <int> sayfa: 0;
     in property <bool> yukleniyor: true;
-    in property <string> yukleme-metni: "Katalog yükleniyor…";
+    in property <string> yukleme-metni: @tr("Katalog yükleniyor…");
     in property <bool> appstream-yok: false;
     // Paket kurulu ama veri yok: yalnız liste yenilenir.
     in property <bool> appstream-kurulu: false;
@@ -403,7 +403,7 @@ component KisaEylem inherits Rectangle {
     border-width: dolu && !calisiyor && !kuyrukta ? 0 : 1.5px;
     border-color: BacakTema.cizgi;
     metin := Text {
-        text: root.calisiyor ? Math.round(root.kart.ilerleme * 100) + "%" : root.kuyrukta ? "Sırada" : root.kart.durum == 2 ? "Güncelle" : root.kart.durum == 1 ? (root.kart.acilabilir ? "Aç" : "Kurulu") : "Kur";
+        text: root.calisiyor ? Math.round(root.kart.ilerleme * 100) + "%" : root.kuyrukta ? @tr("Sırada") : root.kart.durum == 2 ? @tr("Güncelle") : root.kart.durum == 1 ? (root.kart.acilabilir ? @tr("Aç") : @tr("Kurulu")) : @tr("Kur");
         color: root.dolu && !root.calisiyor && !root.kuyrukta ? BacakTema.vurgu-metin : root.kart.durum == 1 && !root.kart.acilabilir ? BacakTema.soluk : BacakTema.vurgu;
         font-size: 15px;
         font-weight: 600;
@@ -460,7 +460,7 @@ component RafKarti inherits Dokun {
         HorizontalLayout {
             spacing: 4px;
             Text {
-                text: root.kart.durum == 4 ? Math.round(root.kart.ilerleme * 100) + "%" : root.kart.durum == 3 ? "Sırada" : root.kart.durum == 2 ? "Güncelleme var" : root.kart.durum == 1 ? "Kurulu" : root.kart.ek != "" ? root.kart.ek : root.kart.kaynak;
+                text: root.kart.durum == 4 ? Math.round(root.kart.ilerleme * 100) + "%" : root.kart.durum == 3 ? @tr("Sırada") : root.kart.durum == 2 ? @tr("Güncelleme var") : root.kart.durum == 1 ? @tr("Kurulu") : root.kart.ek != "" ? root.kart.ek : root.kart.kaynak;
                 color: root.kart.durum >= 1 ? BacakTema.vurgu : BacakTema.soluk;
                 font-size: 13px;
                 overflow: elide;
@@ -593,8 +593,8 @@ component KesfetSayfasi inherits Flickable {
                         Text {
                             horizontal-stretch: 1;
                             text: Kume.appstream-kurulu
-                                ? "Uygulama bilgileri henüz indirilmemiş. Paket listesini yenileyin; şimdilik paketler adlarıyla listeleniyor."
-                                : "Uygulama bilgileri (AppStream) bulunamadı. Şimdilik paketler adlarıyla listeleniyor.";
+                                ? @tr("Uygulama bilgileri henüz indirilmemiş. Paket listesini yenileyin; şimdilik paketler adlarıyla listeleniyor.")
+                                : @tr("Uygulama bilgileri (AppStream) bulunamadı. Şimdilik paketler adlarıyla listeleniyor.");
                             color: BacakTema.metin;
                             wrap: word-wrap;
                             font-size: 14px;
@@ -603,7 +603,7 @@ component KesfetSayfasi inherits Flickable {
                         VerticalLayout {
                             alignment: center;
                             Dugme {
-                                metin: Kume.appstream-suruyor ? "Bekleyin…" : Kume.appstream-kurulu ? "Yenile" : "Kur";
+                                metin: Kume.appstream-suruyor ? @tr("Bekleyin…") : Kume.appstream-kurulu ? @tr("Yenile") : @tr("Kur");
                                 yol: Kume.appstream-kurulu ? Yol.yenile : Yol.indir;
                                 birincil: true;
                                 etkin: !Kume.appstream-suruyor;
@@ -640,7 +640,7 @@ component KesfetSayfasi inherits Flickable {
                     spacing: 8px;
                     alignment: end;
                     Text {
-                        text: "GÜNÜN UYGULAMASI";
+                        text: @tr("GÜNÜN UYGULAMASI");
                         color: #ffffffc0;
                         font-size: 13px;
                         font-weight: 700;
@@ -687,7 +687,7 @@ component KesfetSayfasi inherits Flickable {
         for r in Kume.raflar: Karusel { raf: r; }
 
         if !Kume.yukleniyor && Kume.raflar.length == 0 && !Kume.gunun-var: Text {
-            text: "Gösterilecek uygulama yok.";
+            text: @tr("Gösterilecek uygulama yok.");
             color: BacakTema.soluk;
             horizontal-alignment: center;
         }
@@ -726,7 +726,7 @@ component KategoriKutusu inherits Dokun {
             font-weight: 600;
         }
         Text {
-            text: root.k.sayi + " uygulama";
+            text: @tr("{} uygulama", root.k.sayi);
             color: BacakTema.soluk;
             font-size: 13px;
         }
@@ -772,7 +772,7 @@ component KategorilerSayfasi inherits Rectangle {
                 padding-top: 10px;
                 padding-bottom: 10px;
                 Dugme {
-                    metin: "Geri";
+                    metin: @tr("Geri");
                     yol: Yol.geri;
                     tiklandi => { Kume.kategori-acik = false; }
                 }
@@ -821,7 +821,7 @@ component AraSayfasi inherits VerticalLayout {
                         accepted => { Kume.ara(self.text); }
                     }
                     if Kume.sorgu == "": Text {
-                        text: "Uygulama ya da paket ara";
+                        text: @tr("Uygulama ya da paket ara");
                         color: BacakTema.soluk;
                         font-size: 19px;
                         vertical-alignment: center;
@@ -852,7 +852,7 @@ component AraSayfasi inherits VerticalLayout {
             padding-top: 6px;
             spacing: 8px;
             Cip {
-                metin: "Tümü";
+                metin: @tr("Tümü");
                 secili: Kume.suzgec-kaynak == 0 && Kume.suzgec-kategori == -1 && !Kume.tum-paketler && !Kume.yalniz-kurulu;
                 tiklandi => {
                     Kume.suzgec-kaynak = 0;
@@ -863,22 +863,22 @@ component AraSayfasi inherits VerticalLayout {
                 }
             }
             Cip {
-                metin: "Kurulu";
+                metin: @tr("Kurulu");
                 secili: Kume.yalniz-kurulu;
                 tiklandi => { Kume.yalniz-kurulu = !Kume.yalniz-kurulu; Kume.suzgec(); }
             }
             Cip {
-                metin: "APT";
+                metin: @tr("APT");
                 secili: Kume.suzgec-kaynak == 1;
                 tiklandi => { Kume.suzgec-kaynak = Kume.suzgec-kaynak == 1 ? 0 : 1; Kume.suzgec(); }
             }
             if Kume.flatpak-var: Cip {
-                metin: "Flatpak";
+                metin: @tr("Flatpak");
                 secili: Kume.suzgec-kaynak == 2;
                 tiklandi => { Kume.suzgec-kaynak = Kume.suzgec-kaynak == 2 ? 0 : 2; Kume.suzgec(); }
             }
             Cip {
-                metin: "Tüm paketler";
+                metin: @tr("Tüm paketler");
                 secili: Kume.tum-paketler;
                 tiklandi => { Kume.tum-paketler = !Kume.tum-paketler; Kume.suzgec(); }
             }
@@ -976,7 +976,7 @@ component IsSatiriGorunum inherits Rectangle {
                 overflow: elide;
             }
             Text {
-                text: root.is.calisiyor ? root.is.asama + (root.is.yuzde > 0 ? "  ·  " + Math.round(root.is.yuzde * 100) + "%" : "") + (root.is.hiz != "" ? "  ·  " + root.is.hiz : "") : root.is.eylem + " — sırada";
+                text: root.is.calisiyor ? root.is.asama + (root.is.yuzde > 0 ? "  ·  " + Math.round(root.is.yuzde * 100) + "%" : "") + (root.is.hiz != "" ? "  ·  " + root.is.hiz : "") : @tr("{} — sırada", root.is.eylem);
                 color: root.is.calisiyor ? BacakTema.vurgu : BacakTema.soluk;
                 font-size: 14px;
                 overflow: elide;
@@ -1001,24 +1001,24 @@ component KitaplikSayfasi inherits VerticalLayout {
         sekmeler := HorizontalLayout {
             padding-left: 8px;
             Sekme {
-                metin: "Güncellemeler";
+                metin: @tr("Güncellemeler");
                 rozet: Kume.guncellemeler.length;
                 secili: Kume.kitaplik-sekme == 0;
                 tiklandi => { Kume.kitaplik-sekme = 0; }
             }
             Sekme {
-                metin: "Kurulu";
+                metin: @tr("Kurulu");
                 secili: Kume.kitaplik-sekme == 1;
                 tiklandi => { Kume.kitaplik-sekme = 1; }
             }
             Sekme {
-                metin: "Kuyruk";
+                metin: @tr("Kuyruk");
                 rozet: Kume.is-sayisi;
                 secili: Kume.kitaplik-sekme == 2;
                 tiklandi => { Kume.kitaplik-sekme = 2; }
             }
             Sekme {
-                metin: "Geçmiş";
+                metin: @tr("Geçmiş");
                 secili: Kume.kitaplik-sekme == 3;
                 tiklandi => { Kume.kitaplik-sekme = 3; }
             }
@@ -1034,7 +1034,7 @@ component KitaplikSayfasi inherits VerticalLayout {
                 alignment: center;
                 horizontal-stretch: 1;
                 Text {
-                    text: Kume.guncelleme-araniyor ? "Güncellemeler aranıyor…" : Kume.guncellemeler.length == 0 ? "Sisteminiz güncel" : Kume.guncellemeler.length + " güncelleme hazır";
+                    text: Kume.guncelleme-araniyor ? @tr("Güncellemeler aranıyor…") : Kume.guncellemeler.length == 0 ? @tr("Sisteminiz güncel") : @tr("{} güncelleme hazır", Kume.guncellemeler.length);
                     color: BacakTema.metin;
                     font-size: 18px;
                     font-weight: 600;
@@ -1052,7 +1052,7 @@ component KitaplikSayfasi inherits VerticalLayout {
                 tiklandi => { Kume.liste-yenile(); }
             }
             if Kume.guncellemeler.length > 0: Dugme {
-                metin: Kume.guncelleme-suruyor ? "Güncelleniyor…" : "Tümünü Güncelle";
+                metin: Kume.guncelleme-suruyor ? @tr("Güncelleniyor…") : @tr("Tümünü Güncelle");
                 birincil: true;
                 etkin: !Kume.guncelleme-suruyor;
                 tiklandi => { Kume.tumunu-guncelle(); }
@@ -1069,14 +1069,14 @@ component KitaplikSayfasi inherits VerticalLayout {
             padding-left: 16px;
             spacing: 10px;
             Text {
-                text: Kume.kurulular.length + " kurulu uygulama";
+                text: @tr("{} kurulu uygulama", Kume.kurulular.length);
                 color: BacakTema.soluk;
                 font-size: 14px;
                 vertical-alignment: center;
                 horizontal-stretch: 1;
             }
             Dugme {
-                metin: ".deb dosyası kur";
+                metin: @tr(".deb dosyası kur");
                 yol: Yol.dosya;
                 tiklandi => { Kume.deb-listele(); Kume.deb-acik = true; }
             }
@@ -1088,7 +1088,7 @@ component KitaplikSayfasi inherits VerticalLayout {
     }
     if Kume.kitaplik-sekme == 2: VerticalLayout {
         if Kume.isler.length == 0: Text {
-            text: "Kuyrukta iş yok.";
+            text: @tr("Kuyrukta iş yok.");
             color: BacakTema.soluk;
             horizontal-alignment: center;
             vertical-alignment: center;
@@ -1101,7 +1101,7 @@ component KitaplikSayfasi inherits VerticalLayout {
     }
     if Kume.kitaplik-sekme == 3: VerticalLayout {
         if Kume.gecmis.length == 0: Text {
-            text: "Henüz işlem yapılmadı.";
+            text: @tr("Henüz işlem yapılmadı.");
             color: BacakTema.soluk;
             horizontal-alignment: center;
             vertical-alignment: center;
@@ -1192,7 +1192,7 @@ component DetaySayfasi inherits Rectangle {
             padding-bottom: 10px;
             spacing: 12px;
             Dugme {
-                metin: "Geri";
+                metin: @tr("Geri");
                 yol: Yol.geri;
                 tiklandi => { Kume.geri(); }
             }
@@ -1260,7 +1260,7 @@ component DetaySayfasi inherits Rectangle {
                 spacing: 8px;
                 alignment: start;
                 Text {
-                    text: "Kaynak:";
+                    text: @tr("Kaynak:");
                     color: BacakTema.soluk;
                     vertical-alignment: center;
                     font-size: 14px;
@@ -1282,17 +1282,17 @@ component DetaySayfasi inherits Rectangle {
                     padding-right: 8px;
                     BilgiKutusu {
                         ust: Kume.d.kaynak;
-                        alt: "Kaynak";
+                        alt: @tr("Kaynak");
                     }
                     Rectangle { width: 1px; background: BacakTema.cizgi; }
                     BilgiKutusu {
                         ust: Kume.d-surum != "" ? Kume.d-surum : "—";
-                        alt: "Sürüm";
+                        alt: @tr("Sürüm");
                     }
                     Rectangle { width: 1px; background: BacakTema.cizgi; }
                     BilgiKutusu {
                         ust: Kume.d.ek != "" ? Kume.d.ek : "—";
-                        alt: "Boyut";
+                        alt: @tr("Boyut");
                     }
                 }
             }
@@ -1302,7 +1302,7 @@ component DetaySayfasi inherits Rectangle {
                 spacing: 8px;
                 HorizontalLayout {
                     Text {
-                        text: Kume.d.durum == 3 ? "Sırada bekliyor" : Kume.d-asama;
+                        text: Kume.d.durum == 3 ? @tr("Sırada bekliyor") : Kume.d-asama;
                         color: BacakTema.metin;
                         font-size: 16px;
                         font-weight: 600;
@@ -1319,7 +1319,7 @@ component DetaySayfasi inherits Rectangle {
                     deger: Kume.d.durum == 4 ? Kume.d-yuzde : 0;
                 }
                 if Kume.d.durum == 3: Dugme {
-                    metin: "Vazgeç";
+                    metin: @tr("Vazgeç");
                     tiklandi => { Kume.eylem(Kume.d.anahtar, "iptal"); }
                 }
             }
@@ -1327,7 +1327,7 @@ component DetaySayfasi inherits Rectangle {
                 spacing: 12px;
                 if Kume.d.durum >= 1: Dugme {
                     buyuk: true;
-                    metin: "Kaldır";
+                    metin: @tr("Kaldır");
                     tehlike: true;
                     etkin: !Kume.d-engel;
                     horizontal-stretch: 1;
@@ -1336,7 +1336,7 @@ component DetaySayfasi inherits Rectangle {
                 if Kume.d.durum == 0: Dugme {
                     buyuk: true;
                     birincil: true;
-                    metin: "Kur";
+                    metin: @tr("Kur");
                     yol: Yol.indir;
                     etkin: !Kume.d-hesaplaniyor || Kume.d-uyari == "";
                     horizontal-stretch: 1;
@@ -1345,14 +1345,14 @@ component DetaySayfasi inherits Rectangle {
                 if Kume.d.durum == 2: Dugme {
                     buyuk: true;
                     birincil: true;
-                    metin: "Güncelle";
+                    metin: @tr("Güncelle");
                     horizontal-stretch: 1;
                     tiklandi => { Kume.eylem(Kume.d.anahtar, "guncelle"); }
                 }
                 if Kume.d.durum == 1 && Kume.d.acilabilir: Dugme {
                     buyuk: true;
                     birincil: true;
-                    metin: "Aç";
+                    metin: @tr("Aç");
                     horizontal-stretch: 1;
                     tiklandi => { Kume.eylem(Kume.d.anahtar, "ac"); }
                 }
@@ -1398,7 +1398,7 @@ component DetaySayfasi inherits Rectangle {
                             image-fit: cover;
                         }
                         if !e.dolu: Text {
-                            text: "Yükleniyor…";
+                            text: @tr("Yükleniyor…");
                             color: BacakTema.soluk;
                             horizontal-alignment: center;
                             vertical-alignment: center;
@@ -1411,7 +1411,7 @@ component DetaySayfasi inherits Rectangle {
             if Kume.d-aciklama != "": VerticalLayout {
                 spacing: 8px;
                 Text {
-                    text: "Hakkında";
+                    text: @tr("Hakkında");
                     color: BacakTema.metin;
                     font-size: 20px;
                     font-weight: 600;
@@ -1428,7 +1428,7 @@ component DetaySayfasi inherits Rectangle {
             VerticalLayout {
                 spacing: 8px;
                 Text {
-                    text: Kume.d.durum >= 1 ? "Kurulu paket" : "Kurulum özeti";
+                    text: Kume.d.durum >= 1 ? @tr("Kurulu paket") : @tr("Kurulum özeti");
                     color: BacakTema.metin;
                     font-size: 20px;
                     font-weight: 600;
@@ -1441,7 +1441,7 @@ component DetaySayfasi inherits Rectangle {
                         padding: 16px;
                         spacing: 8px;
                         if Kume.d-hesaplaniyor: Text {
-                            text: "Bağımlılıklar hesaplanıyor…";
+                            text: @tr("Bağımlılıklar hesaplanıyor…");
                             color: BacakTema.soluk;
                             font-size: 14px;
                         }
@@ -1458,7 +1458,7 @@ component DetaySayfasi inherits Rectangle {
                             HorizontalLayout {
                                 padding-left: 4px;
                                 Text {
-                                    text: (Kume.ek-paketler-acik ? "Ek paketleri gizle" : "Ek paketleri göster") + " (" + Kume.d-ek-paketler.length + ")";
+                                    text: (Kume.ek-paketler-acik ? @tr("Ek paketleri gizle") : @tr("Ek paketleri göster")) + " (" + Kume.d-ek-paketler.length + ")";
                                     color: BacakTema.vurgu;
                                     font-size: 15px;
                                     vertical-alignment: center;
@@ -1481,7 +1481,7 @@ component DetaySayfasi inherits Rectangle {
             if Kume.d-izinler.length > 0: VerticalLayout {
                 spacing: 8px;
                 Text {
-                    text: "İzinler ve erişim";
+                    text: @tr("İzinler ve erişim");
                     color: BacakTema.metin;
                     font-size: 20px;
                     font-weight: 600;
@@ -1517,19 +1517,19 @@ component DetaySayfasi inherits Rectangle {
             VerticalLayout {
                 spacing: 4px;
                 if Kume.d-paket != "": Text {
-                    text: "Paket: " + Kume.d-paket;
+                    text: @tr("Paket: {}", Kume.d-paket);
                     color: BacakTema.soluk;
                     font-size: 13px;
                     wrap: word-wrap;
                 }
                 if Kume.d-lisans != "": Text {
-                    text: "Lisans: " + Kume.d-lisans;
+                    text: @tr("Lisans: {}", Kume.d-lisans);
                     color: BacakTema.soluk;
                     font-size: 13px;
                     wrap: word-wrap;
                 }
                 if Kume.d-site != "": Text {
-                    text: "Web: " + Kume.d-site;
+                    text: @tr("Web: {}", Kume.d-site);
                     color: BacakTema.soluk;
                     font-size: 13px;
                     wrap: word-wrap;
@@ -1645,7 +1645,7 @@ component OnayPenceresi inherits Rectangle {
                 spacing: 12px;
                 Dugme {
                     buyuk: true;
-                    metin: "Vazgeç";
+                    metin: @tr("Vazgeç");
                     horizontal-stretch: 1;
                     tiklandi => { Kume.onay-yanit(false); }
                 }
@@ -1683,7 +1683,7 @@ component DebPenceresi inherits Rectangle {
                 padding-right: 8px;
                 height: 56px;
                 Text {
-                    text: ".deb dosyası seç";
+                    text: @tr(".deb dosyası seç");
                     color: BacakTema.metin;
                     font-size: 20px;
                     font-weight: 700;
@@ -1696,7 +1696,7 @@ component DebPenceresi inherits Rectangle {
                 }
             }
             if Kume.deb-dosyalari.length == 0: Text {
-                text: "İndirilenler ve ev dizininde .deb dosyası bulunamadı.\nDosya yöneticisinden bir .deb dosyasını Küme ile de açabilirsiniz.";
+                text: @tr("İndirilenler ve ev dizininde .deb dosyası bulunamadı.\nDosya yöneticisinden bir .deb dosyasını Küme ile de açabilirsiniz.");
                 color: BacakTema.soluk;
                 wrap: word-wrap;
                 horizontal-alignment: center;
@@ -1798,7 +1798,7 @@ component GezintiOgesi inherits Rectangle {
 // ------------------------------------------------------------------ pencere
 
 export component KumePenceresi inherits BacakPencere {
-    title: "Küme";
+    title: @tr("Küme");
     preferred-width: 1100px;
     preferred-height: 780px;
     min-width: 360px;
@@ -1831,7 +1831,7 @@ export component KumePenceresi inherits BacakPencere {
             padding-right: 12px;
             spacing: 12px;
             Text {
-                text: Kume.sayfa == 0 ? "Keşfet" : Kume.sayfa == 1 ? "Kategoriler" : Kume.sayfa == 2 ? "Ara" : "Kitaplık";
+                text: Kume.sayfa == 0 ? @tr("Keşfet") : Kume.sayfa == 1 ? @tr("Kategoriler") : Kume.sayfa == 2 ? @tr("Ara") : @tr("Kitaplık");
                 color: BacakTema.metin;
                 font-size: 24px;
                 font-weight: 700;
@@ -1931,10 +1931,10 @@ export component KumePenceresi inherits BacakPencere {
         HorizontalLayout {
             padding-top: 4px;
             alignment: center;
-            GezintiOgesi { metin: "Keşfet"; yol: Yol.kesfet; secili: Kume.sayfa == 0; width: root.oge; tiklandi => { root.git(0); } }
-            GezintiOgesi { metin: "Kategoriler"; yol: Yol.kategoriler; secili: Kume.sayfa == 1; width: root.oge; tiklandi => { root.git(1); } }
-            GezintiOgesi { metin: "Ara"; yol: Yol.ara; secili: Kume.sayfa == 2; width: root.oge; tiklandi => { root.git(2); } }
-            GezintiOgesi { metin: "Kitaplık"; yol: Yol.kitaplik; secili: Kume.sayfa == 3; rozet: root.rozet; width: root.oge; tiklandi => { root.git(3); } }
+            GezintiOgesi { metin: @tr("Keşfet"); yol: Yol.kesfet; secili: Kume.sayfa == 0; width: root.oge; tiklandi => { root.git(0); } }
+            GezintiOgesi { metin: @tr("Kategoriler"); yol: Yol.kategoriler; secili: Kume.sayfa == 1; width: root.oge; tiklandi => { root.git(1); } }
+            GezintiOgesi { metin: @tr("Ara"); yol: Yol.ara; secili: Kume.sayfa == 2; width: root.oge; tiklandi => { root.git(2); } }
+            GezintiOgesi { metin: @tr("Kitaplık"); yol: Yol.kitaplik; secili: Kume.sayfa == 3; rozet: root.rozet; width: root.oge; tiklandi => { root.git(3); } }
         }
     }
 
@@ -1953,9 +1953,9 @@ export component KumePenceresi inherits BacakPencere {
     if Kume.onay-acik: OnayPenceresi { }
     if Kume.hakkinda: BacakHakkinda {
         simge: @image-url("../paket/kume.svg");
-        ad: "Küme";
+        ad: @tr("Küme");
         surum: Kume.surum;
-        aciklama: "Dokunmatik uygulama mağazası ve paket yöneticisi (APT, Flatpak, .deb).";
+        aciklama: @tr("Dokunmatik uygulama mağazası ve paket yöneticisi (APT, Flatpak, .deb).");
         baglanti(a) => { Kume.baglanti-ac(a); }
         kapat => { Kume.hakkinda = false; }
     }

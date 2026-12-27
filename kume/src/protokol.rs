@@ -11,6 +11,7 @@
 //!   BITTI                   HATA <açıklama>
 //! stdin kapanınca yardımcı çıkar.
 
+use bacak_sdk::dil::{tr, trf};
 use std::path::PathBuf;
 
 use crate::apt::paket_adi_gecerli;
@@ -51,10 +52,10 @@ impl Komut {
         let paketler = || -> Result<Vec<String>, String> {
             let v: Vec<String> = kalan.split_whitespace().map(str::to_string).collect();
             if v.is_empty() {
-                return Err("paket adı yok".into());
+                return Err(tr("paket adı yok").into());
             }
             if let Some(x) = v.iter().find(|p| !paket_adi_gecerli(p)) {
-                return Err(format!("geçersiz paket adı: {x}"));
+                return Err(trf("geçersiz paket adı: {}", &[&x]));
             }
             Ok(v)
         };
@@ -69,7 +70,7 @@ impl Komut {
                 let y = PathBuf::from(kalan);
                 let dosya = std::fs::metadata(&y).map(|m| m.is_file()).unwrap_or(false);
                 if !deb_yolu_tasinabilir(&y) || !kalan.ends_with(".deb") || !dosya {
-                    return Err("geçersiz .deb yolu".into());
+                    return Err(tr("geçersiz .deb yolu").into());
                 }
                 Ok(Komut::Deb(y))
             }
@@ -112,12 +113,12 @@ impl Asama {
     }
     pub fn metin(self) -> &'static str {
         match self {
-            Asama::Hazirlaniyor => "Hazırlanıyor",
-            Asama::Indiriliyor => "İndiriliyor",
-            Asama::Aciliyor => "Paketler açılıyor",
-            Asama::Yapilandiriliyor => "Yapılandırılıyor",
-            Asama::Kaldiriliyor => "Kaldırılıyor",
-            Asama::ListeYenileniyor => "Paket listesi yenileniyor",
+            Asama::Hazirlaniyor => tr("Hazırlanıyor"),
+            Asama::Indiriliyor => tr("İndiriliyor"),
+            Asama::Aciliyor => tr("Paketler açılıyor"),
+            Asama::Yapilandiriliyor => tr("Yapılandırılıyor"),
+            Asama::Kaldiriliyor => tr("Kaldırılıyor"),
+            Asama::ListeYenileniyor => tr("Paket listesi yenileniyor"),
         }
     }
 }

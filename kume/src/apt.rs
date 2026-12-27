@@ -2,6 +2,7 @@
 //! güncellemeler ve dpkg kilidinin sahibi. Değişiklik yapan her şey
 //! `kume-yardimci` üzerinden gider.
 
+use bacak_sdk::dil::{tr, trf};
 use std::process::Command;
 
 /// `apt-get -s` çıktısından çıkan plan.
@@ -55,7 +56,7 @@ pub fn argumanlar(e: &Eylem, paketler: &[String]) -> Vec<String> {
 pub fn simule(e: &Eylem, paketler: &[String]) -> Result<Plan, String> {
     let cikti = apt_ortami(Command::new("apt-get").args(["-s", "-q", "-o", "Debug::NoLocking=1"]).args(argumanlar(e, paketler)))
         .output()
-        .map_err(|e| format!("apt-get çalıştırılamadı: {e}"))?;
+        .map_err(|e| trf("apt-get çalıştırılamadı: {}", &[&e]))?;
     let out = String::from_utf8_lossy(&cikti.stdout);
     let err = String::from_utf8_lossy(&cikti.stderr);
     if !cikti.status.success() {
@@ -90,35 +91,35 @@ pub fn plan_oku(out: &str) -> Plan {
 pub fn hata_metni(cikti: &str) -> String {
     let c = cikti;
     if c.contains("Could not get lock") || c.contains("Unable to acquire the dpkg frontend lock") || c.contains("is held by process") {
-        return "Başka bir paket işlemi sürüyor (dpkg kilitli). Bitince yeniden deneyin.".into();
+        return tr("Başka bir paket işlemi sürüyor (dpkg kilitli). Bitince yeniden deneyin.").into();
     }
     if c.contains("Unable to locate package") || c.contains("has no installation candidate") {
-        return "Paket depoda bulunamadı. Paket listesini yenileyip yeniden deneyin.".into();
+        return tr("Paket depoda bulunamadı. Paket listesini yenileyip yeniden deneyin.").into();
     }
     if c.contains("unmet dependencies") || c.contains("Unmet dependencies") {
         let ayrinti: Vec<&str> = c.lines().filter(|l| l.contains("Depends:") || l.contains("Conflicts:") || l.contains("Breaks:")).take(3).map(str::trim).collect();
-        return format!("Bağımlılıklar karşılanamıyor.{}", if ayrinti.is_empty() { String::new() } else { format!("\n{}", ayrinti.join("\n")) });
+        return trf("Bağımlılıklar karşılanamıyor.{}", &[&(if ayrinti.is_empty() { String::new() } else { format!("\n{}", ayrinti.join("\n")) })]);
     }
     if c.contains("You don't have enough free space") || c.contains("No space left on device") {
-        return "Diskte yeterli boş yer yok.".into();
+        return tr("Diskte yeterli boş yer yok.").into();
     }
     if c.contains("Failed to fetch") || c.contains("Temporary failure resolving") || c.contains("Could not resolve") || c.contains("Connection failed") {
-        return "Paketler indirilemedi: ağ bağlantısını denetleyin.".into();
+        return tr("Paketler indirilemedi: ağ bağlantısını denetleyin.").into();
     }
     if c.contains("dpkg was interrupted") {
-        return "Önceki bir kurulum yarım kalmış. Önce onarım gerekiyor (dpkg --configure -a).".into();
+        return tr("Önceki bir kurulum yarım kalmış. Önce onarım gerekiyor (dpkg --configure -a).").into();
     }
     if c.contains("not a valid DEB package") || c.contains("is not a Debian format archive") {
-        return "Dosya geçerli bir .deb paketi değil.".into();
+        return tr("Dosya geçerli bir .deb paketi değil.").into();
     }
     if c.contains("Essential packages") || c.contains("removing essential system-critical packages") {
-        return "Bu işlem temel sistem paketlerini kaldırırdı; engellendi.".into();
+        return tr("Bu işlem temel sistem paketlerini kaldırırdı; engellendi.").into();
     }
     c.lines()
         .rev()
         .find(|l| l.starts_with("E: "))
         .map(|l| l.trim_start_matches("E: ").to_string())
-        .unwrap_or_else(|| c.lines().rev().find(|l| !l.trim().is_empty()).unwrap_or("Bilinmeyen hata").trim().to_string())
+        .unwrap_or_else(|| c.lines().rev().find(|l| !l.trim().is_empty()).unwrap_or(tr("Bilinmeyen hata")).trim().to_string())
 }
 
 /// Bekleyen güncellemeler: (ad, eski, yeni).

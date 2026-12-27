@@ -1,6 +1,7 @@
 //! Katalog: depo paketleri + AppStream uygulamaları + kurulu paketler +
 //! bekleyen güncellemeler. Arka planda bir kez yüklenir, arayüz salt okur.
 
+use bacak_sdk::dil::tr;
 use std::collections::{HashMap, HashSet};
 use std::path::PathBuf;
 
@@ -55,14 +56,14 @@ pub const KATEGORILER: [Kategori; 8] = [
 impl Kategori {
     pub fn ad(self) -> &'static str {
         match self {
-            Kategori::Internet => "İnternet",
-            Kategori::Medya => "Medya",
-            Kategori::Grafik => "Grafik",
-            Kategori::Gelistirme => "Geliştirme",
-            Kategori::Ofis => "Ofis",
-            Kategori::Egitim => "Eğitim",
-            Kategori::Oyun => "Oyun",
-            Kategori::Sistem => "Sistem",
+            Kategori::Internet => tr("İnternet"),
+            Kategori::Medya => tr("Medya"),
+            Kategori::Grafik => tr("Grafik"),
+            Kategori::Gelistirme => tr("Geliştirme"),
+            Kategori::Ofis => tr("Ofis"),
+            Kategori::Egitim => tr("Eğitim"),
+            Kategori::Oyun => tr("Oyun"),
+            Kategori::Sistem => tr("Sistem"),
         }
     }
     /// secimler.json'daki kısa ad: internet, medya, grafik, gelistirme, ofis, egitim, oyun, sistem.

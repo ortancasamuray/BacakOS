@@ -5,6 +5,7 @@
 //! boşalana dek açık kalır (tek parola sorusu); boşalınca kapatılır, kök
 //! yetkili süreç ortada kalmaz.
 
+use bacak_sdk::dil::{tr, trf};
 use std::collections::VecDeque;
 use std::io::{BufRead, BufReader, Read, Write};
 use std::path::PathBuf;
@@ -25,10 +26,10 @@ pub enum IsTuru {
 impl IsTuru {
     pub fn metin(self) -> &'static str {
         match self {
-            IsTuru::Kur => "Kurulum",
-            IsTuru::Kaldir => "Kaldırma",
-            IsTuru::Guncelle => "Güncelleme",
-            IsTuru::Yenile => "Liste yenileme",
+            IsTuru::Kur => tr("Kurulum"),
+            IsTuru::Kaldir => tr("Kaldırma"),
+            IsTuru::Guncelle => tr("Güncelleme"),
+            IsTuru::Yenile => tr("Liste yenileme"),
         }
     }
 }
@@ -135,7 +136,7 @@ impl Yardimci {
             .stdout(Stdio::piped())
             .stderr(Stdio::piped())
             .spawn()
-            .map_err(|e| format!("Yetkili yardımcı başlatılamadı: {e}"))?;
+            .map_err(|e| trf("Yetkili yardımcı başlatılamadı: {}", &[&e]))?;
         // pkexec'in hata satırı nedeni söyler (araç yok / iptal / yetkisiz);
         // çıkış kodu üçünde de 127'dir. Çıktı yine Küme'nin stderr'ine aktarılır.
         let hata_metni = Arc::new(Mutex::new(String::new()));
@@ -188,15 +189,15 @@ impl Yardimci {
 /// (lxpolkit iptali "Request dismissed" değil "Not authorized" olarak bildirir).
 fn yetki_hatasi(kod: Option<i32>, stderr: &str) -> String {
     if stderr.contains("No authentication agent") {
-        "Yetkilendirme yapılamadı: Polkit kimlik doğrulama aracı çalışmıyor.".into()
+        tr("Yetkilendirme yapılamadı: Polkit kimlik doğrulama aracı çalışmıyor.").into()
     } else if kod == Some(126) || stderr.contains("dismissed") {
-        "Yetki verilmedi: parola sorusu iptal edildi.".into()
+        tr("Yetki verilmedi: parola sorusu iptal edildi.").into()
     } else if stderr.contains("Not authorized") {
-        "Yetki verilmedi: parola sorusu iptal edildi ya da parola doğrulanamadı.".into()
+        tr("Yetki verilmedi: parola sorusu iptal edildi ya da parola doğrulanamadı.").into()
     } else if kod == Some(127) {
-        "Yetki verilmedi.".into()
+        tr("Yetki verilmedi.").into()
     } else {
-        "Yetkili yardımcı başlatılamadı.".into()
+        tr("Yetkili yardımcı başlatılamadı.").into()
     }
 }
 
@@ -258,7 +259,7 @@ fn isci(o: Arc<Ortak>, olay: impl Fn(KuyrukOlayi)) {
 fn apt_isi(ortak: &mut Option<Yardimci>, is: &Is, k: &Komut, olay: &impl Fn(KuyrukOlayi)) -> Result<(), String> {
     // Yerel .deb her seferinde ayrı yetki ister; ortak yardımcı kullanılmaz.
     if matches!(k, Komut::Deb(_)) {
-        olay(KuyrukOlayi::Ilerleme { no: is.no, asama: Asama::Hazirlaniyor, yuzde: 0.0, hiz: 0.0, metin: "Yetki bekleniyor".into() });
+        olay(KuyrukOlayi::Ilerleme { no: is.no, asama: Asama::Hazirlaniyor, yuzde: 0.0, hiz: 0.0, metin: tr("Yetki bekleniyor").into() });
         let mut tek = Some(Yardimci::baslat(Some("--yerel"))?);
         let sonuc = komut_calistir(&mut tek, is, k, olay);
         tek.take().map(Yardimci::kapat);
@@ -273,7 +274,7 @@ fn apt_isi(ortak: &mut Option<Yardimci>, is: &Is, k: &Komut, olay: &impl Fn(Kuyr
         return sonuc;
     }
     if ortak.is_none() {
-        olay(KuyrukOlayi::Ilerleme { no: is.no, asama: Asama::Hazirlaniyor, yuzde: 0.0, hiz: 0.0, metin: "Yetki bekleniyor".into() });
+        olay(KuyrukOlayi::Ilerleme { no: is.no, asama: Asama::Hazirlaniyor, yuzde: 0.0, hiz: 0.0, metin: tr("Yetki bekleniyor").into() });
         *ortak = Some(Yardimci::baslat(None)?);
     }
     komut_calistir(ortak, is, k, olay)
@@ -283,7 +284,7 @@ fn komut_calistir(yardimci: &mut Option<Yardimci>, is: &Is, k: &Komut, olay: &im
     let y = yardimci.as_mut().unwrap();
     if writeln!(y.girdi, "{}", k.satir()).and_then(|_| y.girdi.flush()).is_err() {
         yardimci.take().map(Yardimci::kapat);
-        return Err("Yetkili yardımcıya ulaşılamadı.".into());
+        return Err(tr("Yetkili yardımcıya ulaşılamadı.").into());
     }
     olaylari_oku(yardimci, is, olay)
 }
@@ -297,7 +298,7 @@ fn olaylari_oku(yardimci: &mut Option<Yardimci>, is: &Is, olay: &impl Fn(KuyrukO
         satir.clear();
         if y.cikti.read_line(&mut satir).unwrap_or(0) == 0 {
             yardimci.take().map(Yardimci::kapat);
-            return Err("Yetkili yardımcı beklenmedik biçimde kapandı.".into());
+            return Err(tr("Yetkili yardımcı beklenmedik biçimde kapandı.").into());
         }
         match Olay::coz(&satir) {
             Some(Olay::Asama(a, yuzde, metin)) => {
@@ -322,7 +323,7 @@ fn flatpak_isi(is: &Is, argumanlar: &[String], olay: &impl Fn(KuyrukOlayi)) -> R
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
         .spawn()
-        .map_err(|e| format!("flatpak çalıştırılamadı: {e}"))?;
+        .map_err(|e| trf("flatpak çalıştırılamadı: {}", &[&e]))?;
     let mut hata_cikti = String::new();
     let mut err = c.stderr.take().unwrap();
     let hata_okuyucu = std::thread::spawn(move || {
@@ -352,7 +353,7 @@ fn flatpak_isi(is: &Is, argumanlar: &[String], olay: &impl Fn(KuyrukOlayi)) -> R
     if durum.success() {
         Ok(())
     } else {
-        let son = hata.lines().rev().find(|l| !l.trim().is_empty()).unwrap_or("flatpak başarısız oldu").trim();
+        let son = hata.lines().rev().find(|l| !l.trim().is_empty()).unwrap_or(tr("flatpak başarısız oldu")).trim();
         Err(son.trim_start_matches("error: ").trim_start_matches("Error: ").to_string())
     }
 }

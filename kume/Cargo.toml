@@ -44,7 +44,7 @@ maintainer = "Bacak Desktop Project <bilgi@anadolupanteri.org.tr>"
 section = "admin"
 priority = "optional"
 depends = "$auto, apt, appstream, pkexec | policykit-1, libwayland-client0, libwayland-cursor0, libxkbcommon0"
-recommends = "flatpak"
+recommends = "flatpak, fonts-nanum"
 assets = [
     ["target/release/kume", "usr/bin/", "755"],
     ["target/release/kume-yardimci", "usr/libexec/kume/", "755"],

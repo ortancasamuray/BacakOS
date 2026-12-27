@@ -15,6 +15,7 @@
 //! Olağan kip (`org.bacakos.kume.yonet`, yetki birkaç dakika tutulur) `DEB`
 //! komutunu reddeder: tutulan yetkiyle imzasız paket kök olarak kurulamaz.
 
+use bacak_sdk::dil::{tr, trf};
 use std::io::{BufRead, BufReader, Read, Write};
 use std::os::fd::{FromRawFd, RawFd};
 use std::os::unix::process::CommandExt;
@@ -60,10 +61,10 @@ fn main() {
         }
         let sonuc = match Komut::coz(&satir) {
             Ok(k @ Komut::Deb(_)) if yerel => calistir(&k, deneme),
-            Ok(Komut::Deb(_)) => Err("Yerel paketler ayrı yetkilendirme ister.".into()),
-            Ok(_) if yerel => Err("Bu kipte yalnız yerel paket kurulabilir.".into()),
+            Ok(Komut::Deb(_)) => Err(tr("Yerel paketler ayrı yetkilendirme ister.").into()),
+            Ok(_) if yerel => Err(tr("Bu kipte yalnız yerel paket kurulabilir.").into()),
             Ok(k) => calistir(&k, deneme),
-            Err(e) => Err(format!("Geçersiz istek: {e}")),
+            Err(e) => Err(trf("Geçersiz istek: {}", &[&e])),
         };
         yaz(match sonuc {
             Ok(()) => Olay::Bitti,
@@ -96,12 +97,12 @@ fn calistir(k: &Komut, deneme: bool) -> Result<(), String> {
         let kurulu = deb822::kurulu_paketler("/var/lib/dpkg/status");
         match koruma::degerlendir(&plan, &kurulu) {
             Karar::Temiz => {}
-            Karar::Engel(t) => return Err(format!("Temel sistem paketleri kaldırılacağı için işlem engellendi: {}", t.join(", "))),
+            Karar::Engel(t) => return Err(trf("Temel sistem paketleri kaldırılacağı için işlem engellendi: {}", &[&t.join(", ")])),
             Karar::Onay(korunan, n) => {
                 let onayli = matches!(k, Komut::Kaldir { onayli: true, .. });
                 if !onayli {
-                    let ne = if korunan.is_empty() { format!("{n} paket kaldırılacak") } else { format!("korunan paketler kaldırılacak: {}", korunan.join(", ")) };
-                    return Err(format!("Onay gerekiyor: {ne}."));
+                    let ne = if korunan.is_empty() { trf("{} paket kaldırılacak", &[&n]) } else { trf("korunan paketler kaldırılacak: {}", &[&korunan.join(", ")]) };
+                    return Err(trf("Onay gerekiyor: {}.", &[&ne]));
                 }
             }
         }
@@ -134,7 +135,7 @@ fn kilidi_bekle(deneme: bool) -> Result<(), String> {
         let sahip = if deneme { apt::kilit_sahibi() } else { kilit_tutan() };
         let Some((pid, ad)) = sahip else { return Ok(()) };
         if bas.elapsed() > Duration::from_secs(180) {
-            return Err(format!("Paket sistemi 3 dakikadır kilitli ({ad}, süreç {pid}). Sonra yeniden deneyin."));
+            return Err(trf("Paket sistemi 3 dakikadır kilitli ({}, süreç {}). Sonra yeniden deneyin.", &[&ad, &pid]));
         }
         if son_bildirim.is_none_or(|t| t.elapsed() > Duration::from_secs(2)) {
             yaz(Olay::Kilit(pid, ad));
@@ -164,7 +165,7 @@ fn kilit_tutan() -> Option<(u32, String)> {
 fn apt_get(argumanlar: &[String], liste: bool) -> Result<(), String> {
     let mut fd = [0 as RawFd; 2];
     if unsafe { libc::pipe2(fd.as_mut_ptr(), libc::O_CLOEXEC) } != 0 {
-        return Err("Boru açılamadı".into());
+        return Err(tr("Boru açılamadı").into());
     }
     let (oku_fd, yaz_fd) = (fd[0], fd[1]);
     let mut c = Command::new("apt-get");
@@ -180,7 +181,7 @@ fn apt_get(argumanlar: &[String], liste: bool) -> Result<(), String> {
             Ok(())
         });
     }
-    let mut surec = c.spawn().map_err(|e| format!("apt-get çalıştırılamadı: {e}"))?;
+    let mut surec = c.spawn().map_err(|e| trf("apt-get çalıştırılamadı: {}", &[&e]))?;
     unsafe { libc::close(yaz_fd) };
     let mut out = surec.stdout.take().unwrap();
     let mut err = surec.stderr.take().unwrap();
