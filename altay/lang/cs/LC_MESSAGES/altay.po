@@ -1,0 +1,753 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: cs\n"
+
+msgid "7z bulunamadı — `sudo apt install p7zip-full` komutuyla kurabilirsiniz"
+msgstr "7z nenalezeno — nainstalujete ho příkazem `sudo apt install p7zip-full`"
+
+msgid "7z çıkarma işlemi başarısız"
+msgstr "rozbalení 7z selhalo"
+
+msgid "7z başarısız"
+msgstr "7z selhal"
+
+msgid "tek dosya sıkıştırıcılar yalnızca bir dosya alır"
+msgstr "kompresory pro jeden soubor přijímají jen jeden soubor"
+
+msgid "{} başlatılamadı: {}"
+msgstr "{} nelze spustit: {}"
+
+msgid "{} başarısız"
+msgstr "{} selhal"
+
+msgid "compress başlatılamadı: {}"
+msgstr "compress nelze spustit: {}"
+
+msgid "Bağlanıyor…"
+msgstr "Připojování…"
+
+msgid "Bağlama başarısız: {}"
+msgstr "Připojení selhalo: {}"
+
+msgid "Çıkarılıyor…"
+msgstr "Vysouvání…"
+
+msgid "Çıkarıldı"
+msgstr "Vysunuto"
+
+msgid "Çıkarma başarısız: {}"
+msgstr "Vysunutí selhalo: {}"
+
+msgid "Erişim reddedildi: {}"
+msgstr "Přístup odepřen: {}"
+
+msgid "Geçersiz ağ adresi: {}"
+msgstr "Neplatná síťová adresa: {}"
+
+msgid "{} sunucusuna bağlanılıyor…"
+msgstr "Připojování k serveru {}…"
+
+msgid "İçe aktarılan yok"
+msgstr "Nic neimportováno"
+
+msgid "{} öğe içe aktarıldı"
+msgstr "Importované položky: {}"
+
+msgid "{}/{} içe aktarıldı — {}"
+msgstr "Importováno {}/{} — {}"
+
+msgid "Bu dosya için uygulama bulunamadı"
+msgstr "Pro tento soubor nebyla nalezena aplikace"
+
+msgid "“{}” şununla aç"
+msgstr "Otevřít „{}“ pomocí"
+
+msgid "{} ile açılıyor…"
+msgstr "Otevírá se v {}…"
+
+msgid "Açma başarısız: {}"
+msgstr "Otevření selhalo: {}"
+
+msgid "{} olarak yeniden adlandırıldı"
+msgstr "Přejmenováno na {}"
+
+msgid "Yeniden adlandırma başarısız: {}"
+msgstr "Přejmenování selhalo: {}"
+
+msgid "Yeniden adlandırmak için bir öğe seçin (F2)"
+msgstr "Vyberte položku k přejmenování (F2)"
+
+msgid "NFS paylaşımları için gvfs-backends paketi gerekli"
+msgstr "Sdílené složky NFS vyžadují balíček gvfs-backends"
+
+msgid "Sunucu bağlantıyı reddetti (hizmet çalışıyor mu?)"
+msgstr "Server odmítl připojení (běží služba?)"
+
+msgid "Sunucu zamanında yanıt vermedi"
+msgstr "Server neodpověděl včas"
+
+msgid "Sunucuya ulaşılamıyor: {}"
+msgstr "Server není dostupný: {}"
+
+msgid "Kullanıcı adı ya da parola yanlış"
+msgstr "Chybné uživatelské jméno nebo heslo"
+
+msgid "Parolayı girin"
+msgstr "Zadejte heslo"
+
+msgid "Sunucunun sertifikası kabul edilmedi"
+msgstr "Certifikát serveru nebyl přijat"
+
+msgid "Sunucuda “{}” adlı paylaşım yok (smb://sunucu/ paylaşımları listeler)"
+msgstr "Na serveru není sdílená složka „{}“ (smb://server/ vypíše sdílené složky)"
+
+msgid "Sunucu şifreleme (TLS) sunmuyor; şifresiz bağlanmak için ftp:// kullanın"
+msgstr "Server nenabízí šifrování (TLS); pro nešifrované připojení použijte ftp://"
+
+msgid "Sunucunun sertifikası daha önce kabul edilenden farklı — güvenlik için bağlanılmadı (~/.config/altay/known_certs)"
+msgstr "Certifikát serveru se liší od dříve přijatého — z bezpečnostních důvodů nepřipojeno (~/.config/altay/known_certs)"
+
+msgid "Sunucunun kimlik anahtarı değişmiş — güvenlik için bağlanılmadı (~/.ssh/known_hosts)"
+msgstr "Klíč serveru se změnil — z bezpečnostních důvodů nepřipojeno (~/.ssh/known_hosts)"
+
+msgid "Bağlanılamadı"
+msgstr "Nelze se připojit"
+
+msgid "Bağlanılamadı: {}"
+msgstr "Nelze se připojit: {}"
+
+msgid "Paylaşım bağlandı ama klasörü bulunamadı"
+msgstr "Sdílená složka připojena, ale nebyla nalezena"
+
+msgid "Geçersiz adres — smb://sunucu/paylaşım biçiminde yazın"
+msgstr "Neplatná adresa — zadejte smb://server/složka"
+
+msgid "{} öğe"
+msgstr "Položky: {}"
+
+msgid "(görsel çözülemedi)"
+msgstr "(obrázek nelze přečíst)"
+
+msgid "Klasör\n{} öğe\nToplam: {}"
+msgstr "Složka\nPoložky: {}\nCelkem: {}"
+
+msgid "PDF belgesi\nBoyut: {}\n(önizleme için poppler-utils ya da ghostscript kurun)"
+msgstr "Dokument PDF\nVelikost: {}\n(pro náhled nainstalujte poppler-utils nebo ghostscript)"
+
+msgid "Video\nBoyut: {}\n(önizleme için ffmpegthumbnailer ya da ffmpeg kurun)"
+msgstr "Video\nVelikost: {}\n(pro náhled nainstalujte ffmpegthumbnailer nebo ffmpeg)"
+
+msgid "Ses dosyası"
+msgstr "Zvukový soubor"
+
+msgid "Arşiv"
+msgstr "Archiv"
+
+msgid "Dosya"
+msgstr "Soubor"
+
+msgid "{}\nBoyut: {}"
+msgstr "{}\nVelikost: {}"
+
+msgid "Önizleme yok: erişim reddedildi"
+msgstr "Bez náhledu: přístup odepřen"
+
+msgid "Bu dosya türü için önizleme yok"
+msgstr "Pro tento typ souboru není náhled"
+
+msgid "Önizleme yok: dosya okunamadı ({})"
+msgstr "Bez náhledu: soubor nelze přečíst ({})"
+
+msgid "İzinler okunamadı"
+msgstr "Oprávnění nelze přečíst"
+
+msgid "İzinler güncellendi"
+msgstr "Oprávnění změněna"
+
+msgid "İzin reddedildi — bu dosya size ait değil. Yönetici olarak'ı kullanın."
+msgstr "Oprávnění odepřeno — tento soubor není váš. Použijte „Jako správce“."
+
+msgid "chmod başarısız: {}"
+msgstr "chmod selhal: {}"
+
+msgid "Yükseltilecek bir şey yok"
+msgstr "Se zvýšenými právy není co dělat"
+
+msgid "İzinler güncellendi (yükseltildi)"
+msgstr "Oprávnění změněna (jako správce)"
+
+msgid "Yükseltme başarısız: {}"
+msgstr "Zvýšení práv selhalo: {}"
+
+msgid "{} açılıyor…"
+msgstr "Otevírá se {}…"
+
+msgid "Arşiv okunamadı: {}"
+msgstr "Archiv nelze přečíst: {}"
+
+msgid "{} çıkarıldı"
+msgstr "{} rozbalen"
+
+msgid "Yükleniyor…"
+msgstr "Načítá se…"
+
+msgid "Klasör açılamadı: {}"
+msgstr "Složku nelze otevřít: {}"
+
+msgid "indeksli"
+msgstr "v indexu"
+
+msgid "dosyada"
+msgstr "v souboru"
+
+msgid "tarandı"
+msgstr "prohledáno"
+
+msgid "\"{}\" için {} sonuç ({})"
+msgstr "Výsledky pro \"{0}\": {1} ({2})"
+
+msgid "Taranıyor…"
+msgstr "Prohledává se…"
+
+msgid "{} arşiv"
+msgstr "Archivy: {}"
+
+msgid "Son dosyalar aranıyor…"
+msgstr "Hledají se nedávné soubory…"
+
+msgid "{} son dosya (son 30 gün)"
+msgstr "Nedávné soubory: {} (za 30 dní)"
+
+msgid "Yeni Klasör"
+msgstr "Nová složka"
+
+msgid "Oluşturma başarısız: {}"
+msgstr "Vytvoření selhalo: {}"
+
+msgid "Seçim yok"
+msgstr "Nic není vybráno"
+
+msgid "“{}” kalıcı olarak silinsin mi? Ağ paylaşımlarında çöp yok; geri alınamaz."
+msgstr "Trvale smazat „{}“? Síťové složky nemají koš; nelze vrátit zpět."
+
+msgid "{} öğe kalıcı olarak silinsin mi? Ağ paylaşımlarında çöp yok; geri alınamaz."
+msgstr "Trvale smazat položky ({})? Síťové složky nemají koš; nelze vrátit zpět."
+
+msgid "Kalıcı olarak sil"
+msgstr "Trvale smazat"
+
+msgid "“{}” çöpe taşınsın mı?"
+msgstr "Přesunout „{}“ do koše?"
+
+msgid "{} öğe çöpe taşınsın mı?"
+msgstr "Přesunout položky ({}) do koše?"
+
+msgid "Çöpe taşı"
+msgstr "Přesunout do koše"
+
+msgid "{} öğe çöpe taşındı"
+msgstr "Přesunuto do koše: {}"
+
+msgid "Çöpe atma başarısız: {}"
+msgstr "Přesun do koše selhal: {}"
+
+msgid "Siliniyor…"
+msgstr "Mazání…"
+
+msgid "{} öğe silindi"
+msgstr "Smazané položky: {}"
+
+msgid "Silme başarısız: {}"
+msgstr "Smazání selhalo: {}"
+
+msgid "Geri al"
+msgstr "Zpět"
+
+msgid "{} öğe geri yüklendi"
+msgstr "Obnovené položky: {}"
+
+msgid "Geri alma başarısız: {}"
+msgstr "Vrácení selhalo: {}"
+
+msgid "Sıkıştırılacak öğeleri seçin"
+msgstr "Vyberte položky ke komprimaci"
+
+msgid "Bir dosya adı girin (\"/\" içeremez)."
+msgstr "Zadejte název souboru (bez \"/\")."
+
+msgid "“{}” zaten var; başka bir ad seçin."
+msgstr "„{}“ už existuje; zvolte jiný název."
+
+msgid "Sıkıştırılıyor…"
+msgstr "Komprimace…"
+
+msgid "Sıkıştırma iptal edildi"
+msgstr "Komprimace zrušena"
+
+msgid "{} öğe sıkıştırıldı → {}"
+msgstr "Zkomprimované položky: {} → {}"
+
+msgid "Sıkıştırma başarısız: {}"
+msgstr "Komprimace selhala: {}"
+
+msgid "güvensiz arşiv öğesi, çıkarma durduruldu"
+msgstr "nebezpečná položka archivu, rozbalování zastaveno"
+
+msgid "arşiv parola korumalı"
+msgstr "archiv je chráněn heslem"
+
+msgid "desteklenmeyen arşiv biçimi"
+msgstr "nepodporovaný formát archivu"
+
+msgid "diskte yer kalmadı"
+msgstr "na disku není místo"
+
+msgid "disk kotası doldu"
+msgstr "kvóta disku vyčerpána"
+
+msgid "disk salt okunur"
+msgstr "disk je jen pro čtení"
+
+msgid "dosya bu disk için çok büyük"
+msgstr "soubor je pro tento disk příliš velký"
+
+msgid "izin yok"
+msgstr "nemáte oprávnění"
+
+msgid "dosya bulunamadı"
+msgstr "soubor nenalezen"
+
+msgid "Arşiv seçilmedi"
+msgstr "Není vybrán žádný archiv"
+
+msgid "Hazırlanıyor…"
+msgstr "Připravuje se…"
+
+msgid "{} arşiv çıkarıldı"
+msgstr "Rozbalené archivy: {}"
+
+msgid "{}/{} çıkarıldı — {}: {}"
+msgstr "Rozbaleno {}/{} — {}: {}"
+
+msgid "Yapılacak bir şey yok (aynı konum)"
+msgstr "Není co dělat (stejné umístění)"
+
+msgid "{} öğe taşınıyor → {} (#{})"
+msgstr "Přesouvání položek: {} → {} (č. {})"
+
+msgid "{} öğe kesildi (sistem panosuna da) — Bir klasöre yapıştırın"
+msgstr "Vyjmuté položky: {} (i do systémové schránky) — vložte je do složky"
+
+msgid "{} öğe kesildi — Bir klasöre yapıştırın"
+msgstr "Vyjmuté položky: {} — vložte je do složky"
+
+msgid "{} öğe kopyalandı (sistem panosuna da) — Bir klasöre yapıştırın"
+msgstr "Zkopírované položky: {} (i do systémové schránky) — vložte je do složky"
+
+msgid "{} öğe kopyalandı — Bir klasöre yapıştırın"
+msgstr "Zkopírované položky: {} — vložte je do složky"
+
+msgid "Pano boş"
+msgstr "Schránka je prázdná"
+
+msgid "Aktarım #{} başladı"
+msgstr "Přenos č. {} zahájen"
+
+msgid "Geri yüklenecek öğeleri seçin"
+msgstr "Vyberte položky k obnovení"
+
+msgid "{} öğe geri yüklendi; aynı yerden silinmiş {} eski kopya çöpte kaldı"
+msgstr "Obnovené položky: {}; starší kopie smazané ze stejného místa zůstaly v koši: {}"
+
+msgid "Geri yükleme başarısız: {}"
+msgstr "Obnovení selhalo: {}"
+
+msgid "Çöpü boşalt"
+msgstr "Vysypat koš"
+
+msgid "Çöpteki tüm öğeler kalıcı olarak silinecek. Bu işlem geri alınamaz."
+msgstr "Všechny položky v koši budou trvale smazány. Nelze vrátit zpět."
+
+msgid "Çöp boşaltıldı"
+msgstr "Koš vysypán"
+
+msgid "Boşaltma başarısız: {}"
+msgstr "Vysypání selhalo: {}"
+
+msgid "Sertifika kaydedilemedi: {}"
+msgstr "Certifikát nelze uložit: {}"
+
+msgid "{} sunucusunun sertifikası tanınmış bir yetkiliyle doğrulanamadı (sunucunun kendi sertifikası olabilir).\n\nSHA-256:\n{}\n\nYalnızca sunucunun yöneticisi bu parmak izini doğruluyorsa güvenin."
+msgstr "Certifikát serveru {} se nepodařilo ověřit u známé autority (může jít o vlastní certifikát serveru).\n\nSHA-256:\n{}\n\nDůvěřujte mu, jen pokud správce serveru tento otisk potvrdí."
+
+msgid "Sertifika doğrulanamadı"
+msgstr "Certifikát neověřen"
+
+msgid "Güven ve bağlan"
+msgstr "Důvěřovat a připojit"
+
+msgid "Çöp"
+msgstr "Koš"
+
+msgid "Çöp — {} öğe"
+msgstr "Koš — položky: {}"
+
+msgid "Klasörün bulunduğu aygıt kaldırıldı"
+msgstr "Zařízení s touto složkou bylo odpojeno"
+
+msgid "USB Depolama"
+msgstr "Úložiště USB"
+
+msgid "Sistem dili"
+msgstr "Jazyk systému"
+
+msgid " dosya"
+msgstr " souborů"
+
+msgid "Bağlan"
+msgstr "Připojit"
+
+msgid "İçe Aktar…"
+msgstr "Importovat…"
+
+msgid "Önizleme"
+msgstr "Náhled"
+
+msgid "Önizleme ✓"
+msgstr "Náhled ✓"
+
+msgid "Ara…"
+msgstr "Hledat…"
+
+msgid "Dosyalarda ara…"
+msgstr "Hledat v souborech…"
+
+msgid "Dosya içinde"
+msgstr "V souborech"
+
+msgid "YERLER"
+msgstr "MÍSTA"
+
+msgid "AYGITLAR"
+msgstr "ZAŘÍZENÍ"
+
+msgid "AĞ"
+msgstr "SÍŤ"
+
+msgid "İzinler: "
+msgstr "Oprávnění: "
+
+msgid "Çalıştırma iznini değiştir"
+msgstr "Změnit právo spouštění"
+
+msgid "Yönetici olarak"
+msgstr "Jako správce"
+
+msgid "Aktarımlar"
+msgstr "Přenosy"
+
+msgid "Bitenleri temizle"
+msgstr "Odstranit dokončené"
+
+msgid "Sunucuya bağlan"
+msgstr "Připojit k serveru"
+
+msgid "Adres"
+msgstr "Adresa"
+
+msgid "Parola"
+msgstr "Heslo"
+
+msgid "Kullanıcı adı (isteğe bağlı)"
+msgstr "Uživatelské jméno (nepovinné)"
+
+msgid "smb://sunucu/paylaşım"
+msgstr "smb://server/složka"
+
+msgid "Yol veya smb://sunucu/paylaşım"
+msgstr "Cesta nebo smb://server/složka"
+
+msgid "Parolayı anahtarlıkta sakla"
+msgstr "Uložit heslo do klíčenky"
+
+msgid "İptal"
+msgstr "Zrušit"
+
+msgid "Aç"
+msgstr "Otevřít"
+
+msgid "Klasörü aç"
+msgstr "Otevřít složku"
+
+msgid "Kopyala"
+msgstr "Kopírovat"
+
+msgid "Kes"
+msgstr "Vyjmout"
+
+msgid "Sıkıştır"
+msgstr "Komprimovat"
+
+msgid "Derleme çıktılarını ve önbellekleri hariç tut"
+msgstr "Vynechat výstupy sestavení a mezipaměti"
+
+msgid "Ek olarak hariç tut"
+msgstr "Vynechat také"
+
+msgid "örn. *.img, .git"
+msgstr "např. *.img, .git"
+
+msgid "Arşiv adı"
+msgstr "Název archivu"
+
+msgid "Yeniden adlandır…"
+msgstr "Přejmenovat…"
+
+msgid "Buraya çıkar"
+msgstr "Rozbalit sem"
+
+msgid "Yeniden adlandır"
+msgstr "Přejmenovat"
+
+msgid "Ayarlar"
+msgstr "Nastavení"
+
+msgid "HAKKINDA"
+msgstr "O APLIKACI"
+
+msgid "BacakOS dosya yöneticisi — GPL-3.0"
+msgstr "Správce souborů BacakOS — GPL-3.0"
+
+msgid "Gizli dosyaları göster"
+msgstr "Zobrazit skryté soubory"
+
+msgid "Koyu tema"
+msgstr "Tmavý motiv"
+
+msgid "Varsayılan görünüm"
+msgstr "Výchozí zobrazení"
+
+msgid "Dil"
+msgstr "Jazyk"
+
+msgid "Kapat"
+msgstr "Zavřít"
+
+msgid "Birlikte Aç…"
+msgstr "Otevřít pomocí…"
+
+msgid "Varsayılan yap"
+msgstr "Nastavit jako výchozí"
+
+msgid "Yapıştır"
+msgstr "Vložit"
+
+msgid "Seç"
+msgstr "Vybrat"
+
+msgid "Üst"
+msgstr "Nahoru"
+
+msgid "Ana dizin"
+msgstr "Domovská složka"
+
+msgid "Yenile"
+msgstr "Obnovit"
+
+msgid "Yakınlaştır"
+msgstr "Přiblížit"
+
+msgid "Uzaklaştır"
+msgstr "Oddálit"
+
+msgid "Duraklat"
+msgstr "Pozastavit"
+
+msgid "Devam et"
+msgstr "Pokračovat"
+
+msgid "Çıkar"
+msgstr "Vysunout"
+
+msgid "Yolu düzenle"
+msgstr "Upravit cestu"
+
+msgid "Son Dosyalar"
+msgstr "Nedávné soubory"
+
+msgid "KATEGORİLER"
+msgstr "KATEGORIE"
+
+msgid "Görseller"
+msgstr "Obrázky"
+
+msgid "Ses"
+msgstr "Zvuk"
+
+msgid "Videolar"
+msgstr "Videa"
+
+msgid "Belgeler"
+msgstr "Dokumenty"
+
+msgid "İndirilenler"
+msgstr "Stažené"
+
+msgid "Arşivler"
+msgstr "Archivy"
+
+msgid "Boyut"
+msgstr "Velikost"
+
+msgid "Tür"
+msgstr "Typ"
+
+msgid "Tarih"
+msgstr "Datum"
+
+msgid "Taşı"
+msgstr "Přesunout"
+
+msgid "Sil"
+msgstr "Smazat"
+
+msgid "Daha Fazla"
+msgstr "Více"
+
+msgid "Çıkart"
+msgstr "Rozbalit"
+
+msgid "Geri Yükle"
+msgstr "Obnovit"
+
+msgid "Çöpü Boşalt"
+msgstr "Vysypat koš"
+
+msgid "Dahili Depolama"
+msgstr "Vnitřní úložiště"
+
+msgid "Klasör"
+msgstr "Složka"
+
+msgid "MP3 sesi"
+msgstr "Zvuk MP3"
+
+msgid "FLAC sesi"
+msgstr "Zvuk FLAC"
+
+msgid "OGG sesi"
+msgstr "Zvuk OGG"
+
+msgid "WAV sesi"
+msgstr "Zvuk WAV"
+
+msgid "AAC sesi"
+msgstr "Zvuk AAC"
+
+msgid "M4A sesi"
+msgstr "Zvuk M4A"
+
+msgid "Opus sesi"
+msgstr "Zvuk Opus"
+
+msgid "MP4 videosu"
+msgstr "Video MP4"
+
+msgid "MKV videosu"
+msgstr "Video MKV"
+
+msgid "AVI videosu"
+msgstr "Video AVI"
+
+msgid "MOV videosu"
+msgstr "Video MOV"
+
+msgid "WebM videosu"
+msgstr "Video WebM"
+
+msgid "JPEG görüntüsü"
+msgstr "Obrázek JPEG"
+
+msgid "PNG görüntüsü"
+msgstr "Obrázek PNG"
+
+msgid "GIF görüntüsü"
+msgstr "Obrázek GIF"
+
+msgid "WebP görüntüsü"
+msgstr "Obrázek WebP"
+
+msgid "SVG görüntüsü"
+msgstr "Obrázek SVG"
+
+msgid "PDF belgesi"
+msgstr "Dokument PDF"
+
+msgid "Word belgesi"
+msgstr "Dokument Word"
+
+msgid "Excel çalışma sayfası"
+msgstr "Sešit Excel"
+
+msgid "Sunum"
+msgstr "Prezentace"
+
+msgid "ZIP arşivi"
+msgstr "Archiv ZIP"
+
+msgid "7-Zip arşivi"
+msgstr "Archiv 7-Zip"
+
+msgid "RAR arşivi"
+msgstr "Archiv RAR"
+
+msgid "Debian paketi"
+msgstr "Balíček Debianu"
+
+msgid "RPM paketi"
+msgstr "Balíček RPM"
+
+msgid "Metin dosyası"
+msgstr "Textový soubor"
+
+msgid "Günlük dosyası"
+msgstr "Soubor protokolu"
+
+msgid "Kabuk betiği"
+msgstr "Skript shellu"
+
+msgid "Rust kaynağı"
+msgstr "Zdrojový kód Rust"
+
+msgid "Python betiği"
+msgstr "Skript Pythonu"
+
+msgid "JavaScript"
+msgstr "JavaScript"
+
+msgid "TypeScript"
+msgstr "TypeScript"
+
+msgid "HTML belgesi"
+msgstr "Dokument HTML"
+
+msgid "CSS dosyası"
+msgstr "Soubor CSS"
+
+msgid "JSON verisi"
+msgstr "Data JSON"
+
+msgid "XML belgesi"
+msgstr "Dokument XML"
+
+msgid "Yapılandırma dosyası"
+msgstr "Konfigurační soubor"
+
+msgid "Altay"
+msgstr "Altay"
+
+msgid "Dosya Yöneticisi"
+msgstr "Správce souborů"
+
+msgid "Modern, dokunmatik dostu, korumalı dosya yöneticisi"
+msgstr "Moderní chráněný správce souborů pro dotykové obrazovky"

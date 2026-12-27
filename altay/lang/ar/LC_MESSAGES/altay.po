@@ -1,0 +1,753 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: ar\n"
+
+msgid "7z bulunamadı — `sudo apt install p7zip-full` komutuyla kurabilirsiniz"
+msgstr "لم يُعثر على 7z — يمكنك تثبيته بالأمر `sudo apt install p7zip-full`"
+
+msgid "7z çıkarma işlemi başarısız"
+msgstr "فشل الاستخراج بواسطة 7z"
+
+msgid "7z başarısız"
+msgstr "فشل 7z"
+
+msgid "tek dosya sıkıştırıcılar yalnızca bir dosya alır"
+msgstr "ضواغط الملف الواحد تقبل ملفًا واحدًا فقط"
+
+msgid "{} başlatılamadı: {}"
+msgstr "تعذّر تشغيل {}: {}"
+
+msgid "{} başarısız"
+msgstr "فشل {}"
+
+msgid "compress başlatılamadı: {}"
+msgstr "تعذّر تشغيل compress: {}"
+
+msgid "Bağlanıyor…"
+msgstr "جارٍ الاتصال…"
+
+msgid "Bağlama başarısız: {}"
+msgstr "فشل الوصل: {}"
+
+msgid "Çıkarılıyor…"
+msgstr "جارٍ الإخراج…"
+
+msgid "Çıkarıldı"
+msgstr "أُخرج"
+
+msgid "Çıkarma başarısız: {}"
+msgstr "فشل الإخراج: {}"
+
+msgid "Erişim reddedildi: {}"
+msgstr "رُفض الوصول: {}"
+
+msgid "Geçersiz ağ adresi: {}"
+msgstr "عنوان شبكة غير صالح: {}"
+
+msgid "{} sunucusuna bağlanılıyor…"
+msgstr "جارٍ الاتصال بالخادم {}…"
+
+msgid "İçe aktarılan yok"
+msgstr "لم يُستورد شيء"
+
+msgid "{} öğe içe aktarıldı"
+msgstr "العناصر المستوردة: {}"
+
+msgid "{}/{} içe aktarıldı — {}"
+msgstr "استُورد {}/{} — {}"
+
+msgid "Bu dosya için uygulama bulunamadı"
+msgstr "لم يُعثر على تطبيق لهذا الملف"
+
+msgid "“{}” şununla aç"
+msgstr "فتح «{}» بواسطة"
+
+msgid "{} ile açılıyor…"
+msgstr "جارٍ الفتح بواسطة {}…"
+
+msgid "Açma başarısız: {}"
+msgstr "تعذّر الفتح: {}"
+
+msgid "{} olarak yeniden adlandırıldı"
+msgstr "غُيّر الاسم إلى {}"
+
+msgid "Yeniden adlandırma başarısız: {}"
+msgstr "تعذّرت إعادة التسمية: {}"
+
+msgid "Yeniden adlandırmak için bir öğe seçin (F2)"
+msgstr "حدّد عنصرًا لإعادة تسميته (F2)"
+
+msgid "NFS paylaşımları için gvfs-backends paketi gerekli"
+msgstr "تحتاج مشاركات NFS إلى حزمة gvfs-backends"
+
+msgid "Sunucu bağlantıyı reddetti (hizmet çalışıyor mu?)"
+msgstr "رفض الخادم الاتصال (هل الخدمة تعمل؟)"
+
+msgid "Sunucu zamanında yanıt vermedi"
+msgstr "لم يستجب الخادم في الوقت المناسب"
+
+msgid "Sunucuya ulaşılamıyor: {}"
+msgstr "تعذّر الوصول إلى الخادم: {}"
+
+msgid "Kullanıcı adı ya da parola yanlış"
+msgstr "اسم المستخدم أو كلمة المرور خطأ"
+
+msgid "Parolayı girin"
+msgstr "أدخل كلمة المرور"
+
+msgid "Sunucunun sertifikası kabul edilmedi"
+msgstr "لم تُقبل شهادة الخادم"
+
+msgid "Sunucuda “{}” adlı paylaşım yok (smb://sunucu/ paylaşımları listeler)"
+msgstr "لا توجد مشاركة باسم «{}» على الخادم (يعرض smb://server/ المشاركات)"
+
+msgid "Sunucu şifreleme (TLS) sunmuyor; şifresiz bağlanmak için ftp:// kullanın"
+msgstr "لا يوفر الخادم التعمية (TLS)؛ للاتصال دون تعمية استخدم ftp://"
+
+msgid "Sunucunun sertifikası daha önce kabul edilenden farklı — güvenlik için bağlanılmadı (~/.config/altay/known_certs)"
+msgstr "تختلف شهادة الخادم عن المقبولة سابقًا — لم يتم الاتصال لأسباب أمنية (~/.config/altay/known_certs)"
+
+msgid "Sunucunun kimlik anahtarı değişmiş — güvenlik için bağlanılmadı (~/.ssh/known_hosts)"
+msgstr "تغيّر مفتاح هوية الخادم — لم يتم الاتصال لأسباب أمنية (~/.ssh/known_hosts)"
+
+msgid "Bağlanılamadı"
+msgstr "تعذّر الاتصال"
+
+msgid "Bağlanılamadı: {}"
+msgstr "تعذّر الاتصال: {}"
+
+msgid "Paylaşım bağlandı ama klasörü bulunamadı"
+msgstr "اتصلت المشاركة لكن لم يُعثر على مجلدها"
+
+msgid "Geçersiz adres — smb://sunucu/paylaşım biçiminde yazın"
+msgstr "عنوان غير صالح — اكتب smb://server/share"
+
+msgid "{} öğe"
+msgstr "العناصر: {}"
+
+msgid "(görsel çözülemedi)"
+msgstr "(تعذّرت قراءة الصورة)"
+
+msgid "Klasör\n{} öğe\nToplam: {}"
+msgstr "مجلد\nالعناصر: {}\nالإجمالي: {}"
+
+msgid "PDF belgesi\nBoyut: {}\n(önizleme için poppler-utils ya da ghostscript kurun)"
+msgstr "مستند PDF\nالحجم: {}\n(للمعاينة ثبّت poppler-utils أو ghostscript)"
+
+msgid "Video\nBoyut: {}\n(önizleme için ffmpegthumbnailer ya da ffmpeg kurun)"
+msgstr "فيديو\nالحجم: {}\n(للمعاينة ثبّت ffmpegthumbnailer أو ffmpeg)"
+
+msgid "Ses dosyası"
+msgstr "ملف صوتي"
+
+msgid "Arşiv"
+msgstr "أرشيف"
+
+msgid "Dosya"
+msgstr "ملف"
+
+msgid "{}\nBoyut: {}"
+msgstr "{}\nالحجم: {}"
+
+msgid "Önizleme yok: erişim reddedildi"
+msgstr "لا معاينة: رُفض الوصول"
+
+msgid "Bu dosya türü için önizleme yok"
+msgstr "لا معاينة لهذا النوع من الملفات"
+
+msgid "Önizleme yok: dosya okunamadı ({})"
+msgstr "لا معاينة: تعذّرت قراءة الملف ({})"
+
+msgid "İzinler okunamadı"
+msgstr "تعذّرت قراءة الأذونات"
+
+msgid "İzinler güncellendi"
+msgstr "حُدِّثت الأذونات"
+
+msgid "İzin reddedildi — bu dosya size ait değil. Yönetici olarak'ı kullanın."
+msgstr "رُفض الإذن — هذا الملف ليس لك. استخدم «كمدير»."
+
+msgid "chmod başarısız: {}"
+msgstr "فشل chmod: {}"
+
+msgid "Yükseltilecek bir şey yok"
+msgstr "لا يوجد ما يُنفَّذ بصلاحيات أعلى"
+
+msgid "İzinler güncellendi (yükseltildi)"
+msgstr "حُدِّثت الأذونات (كمدير)"
+
+msgid "Yükseltme başarısız: {}"
+msgstr "تعذّر رفع الصلاحيات: {}"
+
+msgid "{} açılıyor…"
+msgstr "جارٍ فتح {}…"
+
+msgid "Arşiv okunamadı: {}"
+msgstr "تعذّرت قراءة الأرشيف: {}"
+
+msgid "{} çıkarıldı"
+msgstr "استُخرج {}"
+
+msgid "Yükleniyor…"
+msgstr "جارٍ التحميل…"
+
+msgid "Klasör açılamadı: {}"
+msgstr "تعذّر فتح المجلد: {}"
+
+msgid "indeksli"
+msgstr "من الفهرس"
+
+msgid "dosyada"
+msgstr "داخل الملف"
+
+msgid "tarandı"
+msgstr "تم المسح"
+
+msgid "\"{}\" için {} sonuç ({})"
+msgstr "نتائج \"{0}\": {1} ({2})"
+
+msgid "Taranıyor…"
+msgstr "جارٍ المسح…"
+
+msgid "{} arşiv"
+msgstr "الأرشيفات: {}"
+
+msgid "Son dosyalar aranıyor…"
+msgstr "جارٍ البحث عن الملفات الحديثة…"
+
+msgid "{} son dosya (son 30 gün)"
+msgstr "الملفات الحديثة: {} (آخر 30 يومًا)"
+
+msgid "Yeni Klasör"
+msgstr "مجلد جديد"
+
+msgid "Oluşturma başarısız: {}"
+msgstr "تعذّر الإنشاء: {}"
+
+msgid "Seçim yok"
+msgstr "لا يوجد تحديد"
+
+msgid "“{}” kalıcı olarak silinsin mi? Ağ paylaşımlarında çöp yok; geri alınamaz."
+msgstr "حذف «{}» نهائيًا؟ لا سلة محذوفات في مشاركات الشبكة؛ لا يمكن التراجع."
+
+msgid "{} öğe kalıcı olarak silinsin mi? Ağ paylaşımlarında çöp yok; geri alınamaz."
+msgstr "حذف {} من العناصر نهائيًا؟ لا سلة محذوفات في مشاركات الشبكة؛ لا يمكن التراجع."
+
+msgid "Kalıcı olarak sil"
+msgstr "حذف نهائي"
+
+msgid "“{}” çöpe taşınsın mı?"
+msgstr "نقل «{}» إلى سلة المحذوفات؟"
+
+msgid "{} öğe çöpe taşınsın mı?"
+msgstr "نقل {} من العناصر إلى سلة المحذوفات؟"
+
+msgid "Çöpe taşı"
+msgstr "نقل إلى السلة"
+
+msgid "{} öğe çöpe taşındı"
+msgstr "نُقل إلى السلة: {}"
+
+msgid "Çöpe atma başarısız: {}"
+msgstr "تعذّر النقل إلى السلة: {}"
+
+msgid "Siliniyor…"
+msgstr "جارٍ الحذف…"
+
+msgid "{} öğe silindi"
+msgstr "العناصر المحذوفة: {}"
+
+msgid "Silme başarısız: {}"
+msgstr "تعذّر الحذف: {}"
+
+msgid "Geri al"
+msgstr "تراجع"
+
+msgid "{} öğe geri yüklendi"
+msgstr "العناصر المستعادة: {}"
+
+msgid "Geri alma başarısız: {}"
+msgstr "تعذّر التراجع: {}"
+
+msgid "Sıkıştırılacak öğeleri seçin"
+msgstr "حدّد العناصر المراد ضغطها"
+
+msgid "Bir dosya adı girin (\"/\" içeremez)."
+msgstr "أدخل اسم ملف (دون \"/\")."
+
+msgid "“{}” zaten var; başka bir ad seçin."
+msgstr "«{}» موجود بالفعل؛ اختر اسمًا آخر."
+
+msgid "Sıkıştırılıyor…"
+msgstr "جارٍ الضغط…"
+
+msgid "Sıkıştırma iptal edildi"
+msgstr "أُلغي الضغط"
+
+msgid "{} öğe sıkıştırıldı → {}"
+msgstr "العناصر المضغوطة: {} → {}"
+
+msgid "Sıkıştırma başarısız: {}"
+msgstr "فشل الضغط: {}"
+
+msgid "güvensiz arşiv öğesi, çıkarma durduruldu"
+msgstr "عنصر غير آمن في الأرشيف، أُوقف الاستخراج"
+
+msgid "arşiv parola korumalı"
+msgstr "الأرشيف محمي بكلمة مرور"
+
+msgid "desteklenmeyen arşiv biçimi"
+msgstr "صيغة أرشيف غير مدعومة"
+
+msgid "diskte yer kalmadı"
+msgstr "لم تعد هناك مساحة على القرص"
+
+msgid "disk kotası doldu"
+msgstr "نفدت حصة القرص"
+
+msgid "disk salt okunur"
+msgstr "القرص للقراءة فقط"
+
+msgid "dosya bu disk için çok büyük"
+msgstr "الملف أكبر من أن يسعه هذا القرص"
+
+msgid "izin yok"
+msgstr "لا إذن"
+
+msgid "dosya bulunamadı"
+msgstr "لم يُعثر على الملف"
+
+msgid "Arşiv seçilmedi"
+msgstr "لم يُحدَّد أي أرشيف"
+
+msgid "Hazırlanıyor…"
+msgstr "جارٍ التجهيز…"
+
+msgid "{} arşiv çıkarıldı"
+msgstr "الأرشيفات المستخرجة: {}"
+
+msgid "{}/{} çıkarıldı — {}: {}"
+msgstr "استُخرج {}/{} — {}: {}"
+
+msgid "Yapılacak bir şey yok (aynı konum)"
+msgstr "لا يوجد ما يُفعل (الموقع نفسه)"
+
+msgid "{} öğe taşınıyor → {} (#{})"
+msgstr "جارٍ نقل العناصر: {} → {} (رقم {})"
+
+msgid "{} öğe kesildi (sistem panosuna da) — Bir klasöre yapıştırın"
+msgstr "العناصر المقصوصة: {} (وفي حافظة النظام أيضًا) — ألصقها في مجلد"
+
+msgid "{} öğe kesildi — Bir klasöre yapıştırın"
+msgstr "العناصر المقصوصة: {} — ألصقها في مجلد"
+
+msgid "{} öğe kopyalandı (sistem panosuna da) — Bir klasöre yapıştırın"
+msgstr "العناصر المنسوخة: {} (وفي حافظة النظام أيضًا) — ألصقها في مجلد"
+
+msgid "{} öğe kopyalandı — Bir klasöre yapıştırın"
+msgstr "العناصر المنسوخة: {} — ألصقها في مجلد"
+
+msgid "Pano boş"
+msgstr "الحافظة فارغة"
+
+msgid "Aktarım #{} başladı"
+msgstr "بدأ النقل رقم {}"
+
+msgid "Geri yüklenecek öğeleri seçin"
+msgstr "حدّد العناصر المراد استعادتها"
+
+msgid "{} öğe geri yüklendi; aynı yerden silinmiş {} eski kopya çöpte kaldı"
+msgstr "العناصر المستعادة: {}؛ بقيت في السلة نسخ قديمة محذوفة من المكان نفسه: {}"
+
+msgid "Geri yükleme başarısız: {}"
+msgstr "تعذّرت الاستعادة: {}"
+
+msgid "Çöpü boşalt"
+msgstr "إفراغ السلة"
+
+msgid "Çöpteki tüm öğeler kalıcı olarak silinecek. Bu işlem geri alınamaz."
+msgstr "ستُحذف كل عناصر السلة نهائيًا. لا يمكن التراجع."
+
+msgid "Çöp boşaltıldı"
+msgstr "أُفرغت السلة"
+
+msgid "Boşaltma başarısız: {}"
+msgstr "تعذّر الإفراغ: {}"
+
+msgid "Sertifika kaydedilemedi: {}"
+msgstr "تعذّر حفظ الشهادة: {}"
+
+msgid "{} sunucusunun sertifikası tanınmış bir yetkiliyle doğrulanamadı (sunucunun kendi sertifikası olabilir).\n\nSHA-256:\n{}\n\nYalnızca sunucunun yöneticisi bu parmak izini doğruluyorsa güvenin."
+msgstr "تعذّر التحقق من شهادة الخادم {} لدى جهة معروفة (قد تكون شهادة الخادم الخاصة).\n\nSHA-256:\n{}\n\nلا تثق بها إلا إذا أكّد مدير الخادم هذه البصمة."
+
+msgid "Sertifika doğrulanamadı"
+msgstr "شهادة غير متحقق منها"
+
+msgid "Güven ve bağlan"
+msgstr "الوثوق والاتصال"
+
+msgid "Çöp"
+msgstr "سلة المحذوفات"
+
+msgid "Çöp — {} öğe"
+msgstr "سلة المحذوفات — العناصر: {}"
+
+msgid "Klasörün bulunduğu aygıt kaldırıldı"
+msgstr "أُزيل الجهاز الذي يحوي هذا المجلد"
+
+msgid "USB Depolama"
+msgstr "وحدة تخزين USB"
+
+msgid "Sistem dili"
+msgstr "لغة النظام"
+
+msgid " dosya"
+msgstr " ملفات"
+
+msgid "Bağlan"
+msgstr "اتصال"
+
+msgid "İçe Aktar…"
+msgstr "استيراد…"
+
+msgid "Önizleme"
+msgstr "معاينة"
+
+msgid "Önizleme ✓"
+msgstr "معاينة ✓"
+
+msgid "Ara…"
+msgstr "بحث…"
+
+msgid "Dosyalarda ara…"
+msgstr "بحث داخل الملفات…"
+
+msgid "Dosya içinde"
+msgstr "داخل الملفات"
+
+msgid "YERLER"
+msgstr "الأماكن"
+
+msgid "AYGITLAR"
+msgstr "الأجهزة"
+
+msgid "AĞ"
+msgstr "الشبكة"
+
+msgid "İzinler: "
+msgstr "الأذونات: "
+
+msgid "Çalıştırma iznini değiştir"
+msgstr "تغيير إذن التنفيذ"
+
+msgid "Yönetici olarak"
+msgstr "كمدير"
+
+msgid "Aktarımlar"
+msgstr "عمليات النقل"
+
+msgid "Bitenleri temizle"
+msgstr "مسح المنتهية"
+
+msgid "Sunucuya bağlan"
+msgstr "الاتصال بخادم"
+
+msgid "Adres"
+msgstr "العنوان"
+
+msgid "Parola"
+msgstr "كلمة المرور"
+
+msgid "Kullanıcı adı (isteğe bağlı)"
+msgstr "اسم المستخدم (اختياري)"
+
+msgid "smb://sunucu/paylaşım"
+msgstr "smb://server/share"
+
+msgid "Yol veya smb://sunucu/paylaşım"
+msgstr "مسار أو smb://server/share"
+
+msgid "Parolayı anahtarlıkta sakla"
+msgstr "حفظ كلمة المرور في سلسلة المفاتيح"
+
+msgid "İptal"
+msgstr "إلغاء"
+
+msgid "Aç"
+msgstr "فتح"
+
+msgid "Klasörü aç"
+msgstr "فتح المجلد"
+
+msgid "Kopyala"
+msgstr "نسخ"
+
+msgid "Kes"
+msgstr "قص"
+
+msgid "Sıkıştır"
+msgstr "ضغط"
+
+msgid "Derleme çıktılarını ve önbellekleri hariç tut"
+msgstr "استبعاد نواتج البناء والذاكرة المخبأة"
+
+msgid "Ek olarak hariç tut"
+msgstr "استبعاد أيضًا"
+
+msgid "örn. *.img, .git"
+msgstr "مثل *.img, .git"
+
+msgid "Arşiv adı"
+msgstr "اسم الأرشيف"
+
+msgid "Yeniden adlandır…"
+msgstr "إعادة التسمية…"
+
+msgid "Buraya çıkar"
+msgstr "استخراج هنا"
+
+msgid "Yeniden adlandır"
+msgstr "إعادة التسمية"
+
+msgid "Ayarlar"
+msgstr "الإعدادات"
+
+msgid "HAKKINDA"
+msgstr "حول"
+
+msgid "BacakOS dosya yöneticisi — GPL-3.0"
+msgstr "مدير ملفات BacakOS — GPL-3.0"
+
+msgid "Gizli dosyaları göster"
+msgstr "إظهار الملفات المخفية"
+
+msgid "Koyu tema"
+msgstr "سمة داكنة"
+
+msgid "Varsayılan görünüm"
+msgstr "العرض الافتراضي"
+
+msgid "Dil"
+msgstr "اللغة"
+
+msgid "Kapat"
+msgstr "إغلاق"
+
+msgid "Birlikte Aç…"
+msgstr "فتح بواسطة…"
+
+msgid "Varsayılan yap"
+msgstr "جعله الافتراضي"
+
+msgid "Yapıştır"
+msgstr "لصق"
+
+msgid "Seç"
+msgstr "تحديد"
+
+msgid "Üst"
+msgstr "لأعلى"
+
+msgid "Ana dizin"
+msgstr "المجلد الشخصي"
+
+msgid "Yenile"
+msgstr "تحديث"
+
+msgid "Yakınlaştır"
+msgstr "تكبير"
+
+msgid "Uzaklaştır"
+msgstr "تصغير"
+
+msgid "Duraklat"
+msgstr "إيقاف مؤقت"
+
+msgid "Devam et"
+msgstr "متابعة"
+
+msgid "Çıkar"
+msgstr "إخراج"
+
+msgid "Yolu düzenle"
+msgstr "تحرير المسار"
+
+msgid "Son Dosyalar"
+msgstr "الملفات الحديثة"
+
+msgid "KATEGORİLER"
+msgstr "الفئات"
+
+msgid "Görseller"
+msgstr "الصور"
+
+msgid "Ses"
+msgstr "الصوت"
+
+msgid "Videolar"
+msgstr "الفيديو"
+
+msgid "Belgeler"
+msgstr "المستندات"
+
+msgid "İndirilenler"
+msgstr "التنزيلات"
+
+msgid "Arşivler"
+msgstr "الأرشيفات"
+
+msgid "Boyut"
+msgstr "الحجم"
+
+msgid "Tür"
+msgstr "النوع"
+
+msgid "Tarih"
+msgstr "التاريخ"
+
+msgid "Taşı"
+msgstr "نقل"
+
+msgid "Sil"
+msgstr "حذف"
+
+msgid "Daha Fazla"
+msgstr "المزيد"
+
+msgid "Çıkart"
+msgstr "استخراج"
+
+msgid "Geri Yükle"
+msgstr "استعادة"
+
+msgid "Çöpü Boşalt"
+msgstr "إفراغ السلة"
+
+msgid "Dahili Depolama"
+msgstr "التخزين الداخلي"
+
+msgid "Klasör"
+msgstr "مجلد"
+
+msgid "MP3 sesi"
+msgstr "صوت MP3"
+
+msgid "FLAC sesi"
+msgstr "صوت FLAC"
+
+msgid "OGG sesi"
+msgstr "صوت OGG"
+
+msgid "WAV sesi"
+msgstr "صوت WAV"
+
+msgid "AAC sesi"
+msgstr "صوت AAC"
+
+msgid "M4A sesi"
+msgstr "صوت M4A"
+
+msgid "Opus sesi"
+msgstr "صوت Opus"
+
+msgid "MP4 videosu"
+msgstr "فيديو MP4"
+
+msgid "MKV videosu"
+msgstr "فيديو MKV"
+
+msgid "AVI videosu"
+msgstr "فيديو AVI"
+
+msgid "MOV videosu"
+msgstr "فيديو MOV"
+
+msgid "WebM videosu"
+msgstr "فيديو WebM"
+
+msgid "JPEG görüntüsü"
+msgstr "صورة JPEG"
+
+msgid "PNG görüntüsü"
+msgstr "صورة PNG"
+
+msgid "GIF görüntüsü"
+msgstr "صورة GIF"
+
+msgid "WebP görüntüsü"
+msgstr "صورة WebP"
+
+msgid "SVG görüntüsü"
+msgstr "صورة SVG"
+
+msgid "PDF belgesi"
+msgstr "مستند PDF"
+
+msgid "Word belgesi"
+msgstr "مستند Word"
+
+msgid "Excel çalışma sayfası"
+msgstr "مصنف Excel"
+
+msgid "Sunum"
+msgstr "عرض تقديمي"
+
+msgid "ZIP arşivi"
+msgstr "أرشيف ZIP"
+
+msgid "7-Zip arşivi"
+msgstr "أرشيف 7-Zip"
+
+msgid "RAR arşivi"
+msgstr "أرشيف RAR"
+
+msgid "Debian paketi"
+msgstr "حزمة ديبيان"
+
+msgid "RPM paketi"
+msgstr "حزمة RPM"
+
+msgid "Metin dosyası"
+msgstr "ملف نصي"
+
+msgid "Günlük dosyası"
+msgstr "ملف سجل"
+
+msgid "Kabuk betiği"
+msgstr "سكربت صدفة"
+
+msgid "Rust kaynağı"
+msgstr "شيفرة Rust"
+
+msgid "Python betiği"
+msgstr "سكربت Python"
+
+msgid "JavaScript"
+msgstr "JavaScript"
+
+msgid "TypeScript"
+msgstr "TypeScript"
+
+msgid "HTML belgesi"
+msgstr "مستند HTML"
+
+msgid "CSS dosyası"
+msgstr "ملف CSS"
+
+msgid "JSON verisi"
+msgstr "بيانات JSON"
+
+msgid "XML belgesi"
+msgstr "مستند XML"
+
+msgid "Yapılandırma dosyası"
+msgstr "ملف إعدادات"
+
+msgid "Altay"
+msgstr "Altay"
+
+msgid "Dosya Yöneticisi"
+msgstr "مدير الملفات"
+
+msgid "Modern, dokunmatik dostu, korumalı dosya yöneticisi"
+msgstr "مدير ملفات حديث ومحمي وملائم للمس"

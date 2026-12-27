@@ -1,0 +1,753 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: ru\n"
+
+msgid "7z bulunamadı — `sudo apt install p7zip-full` komutuyla kurabilirsiniz"
+msgstr "7z не найден — установите его командой `sudo apt install p7zip-full`"
+
+msgid "7z çıkarma işlemi başarısız"
+msgstr "сбой распаковки 7z"
+
+msgid "7z başarısız"
+msgstr "сбой 7z"
+
+msgid "tek dosya sıkıştırıcılar yalnızca bir dosya alır"
+msgstr "однофайловые архиваторы принимают только один файл"
+
+msgid "{} başlatılamadı: {}"
+msgstr "не удалось запустить {}: {}"
+
+msgid "{} başarısız"
+msgstr "сбой {}"
+
+msgid "compress başlatılamadı: {}"
+msgstr "не удалось запустить compress: {}"
+
+msgid "Bağlanıyor…"
+msgstr "Подключение…"
+
+msgid "Bağlama başarısız: {}"
+msgstr "Не удалось подключить: {}"
+
+msgid "Çıkarılıyor…"
+msgstr "Извлечение…"
+
+msgid "Çıkarıldı"
+msgstr "Извлечено"
+
+msgid "Çıkarma başarısız: {}"
+msgstr "Не удалось извлечь: {}"
+
+msgid "Erişim reddedildi: {}"
+msgstr "Доступ запрещён: {}"
+
+msgid "Geçersiz ağ adresi: {}"
+msgstr "Недопустимый сетевой адрес: {}"
+
+msgid "{} sunucusuna bağlanılıyor…"
+msgstr "Подключение к серверу {}…"
+
+msgid "İçe aktarılan yok"
+msgstr "Ничего не импортировано"
+
+msgid "{} öğe içe aktarıldı"
+msgstr "Импортировано объектов: {}"
+
+msgid "{}/{} içe aktarıldı — {}"
+msgstr "Импортировано {}/{} — {}"
+
+msgid "Bu dosya için uygulama bulunamadı"
+msgstr "Не найдено приложение для этого файла"
+
+msgid "“{}” şununla aç"
+msgstr "Открыть «{}» с помощью"
+
+msgid "{} ile açılıyor…"
+msgstr "Открытие в {}…"
+
+msgid "Açma başarısız: {}"
+msgstr "Не удалось открыть: {}"
+
+msgid "{} olarak yeniden adlandırıldı"
+msgstr "Переименовано в {}"
+
+msgid "Yeniden adlandırma başarısız: {}"
+msgstr "Не удалось переименовать: {}"
+
+msgid "Yeniden adlandırmak için bir öğe seçin (F2)"
+msgstr "Выберите объект для переименования (F2)"
+
+msgid "NFS paylaşımları için gvfs-backends paketi gerekli"
+msgstr "Для ресурсов NFS нужен пакет gvfs-backends"
+
+msgid "Sunucu bağlantıyı reddetti (hizmet çalışıyor mu?)"
+msgstr "Сервер отклонил подключение (работает ли служба?)"
+
+msgid "Sunucu zamanında yanıt vermedi"
+msgstr "Сервер не ответил вовремя"
+
+msgid "Sunucuya ulaşılamıyor: {}"
+msgstr "Сервер недоступен: {}"
+
+msgid "Kullanıcı adı ya da parola yanlış"
+msgstr "Неверное имя пользователя или пароль"
+
+msgid "Parolayı girin"
+msgstr "Введите пароль"
+
+msgid "Sunucunun sertifikası kabul edilmedi"
+msgstr "Сертификат сервера не принят"
+
+msgid "Sunucuda “{}” adlı paylaşım yok (smb://sunucu/ paylaşımları listeler)"
+msgstr "На сервере нет ресурса «{}» (smb://сервер/ показывает список)"
+
+msgid "Sunucu şifreleme (TLS) sunmuyor; şifresiz bağlanmak için ftp:// kullanın"
+msgstr "Сервер не поддерживает шифрование (TLS); для подключения без него используйте ftp://"
+
+msgid "Sunucunun sertifikası daha önce kabul edilenden farklı — güvenlik için bağlanılmadı (~/.config/altay/known_certs)"
+msgstr "Сертификат сервера отличается от принятого ранее — в целях безопасности подключение не выполнено (~/.config/altay/known_certs)"
+
+msgid "Sunucunun kimlik anahtarı değişmiş — güvenlik için bağlanılmadı (~/.ssh/known_hosts)"
+msgstr "Ключ сервера изменился — в целях безопасности подключение не выполнено (~/.ssh/known_hosts)"
+
+msgid "Bağlanılamadı"
+msgstr "Не удалось подключиться"
+
+msgid "Bağlanılamadı: {}"
+msgstr "Не удалось подключиться: {}"
+
+msgid "Paylaşım bağlandı ama klasörü bulunamadı"
+msgstr "Ресурс подключён, но папка не найдена"
+
+msgid "Geçersiz adres — smb://sunucu/paylaşım biçiminde yazın"
+msgstr "Недопустимый адрес — введите в виде smb://сервер/ресурс"
+
+msgid "{} öğe"
+msgstr "Объектов: {}"
+
+msgid "(görsel çözülemedi)"
+msgstr "(не удалось прочитать изображение)"
+
+msgid "Klasör\n{} öğe\nToplam: {}"
+msgstr "Папка\nОбъектов: {}\nВсего: {}"
+
+msgid "PDF belgesi\nBoyut: {}\n(önizleme için poppler-utils ya da ghostscript kurun)"
+msgstr "Документ PDF\nРазмер: {}\n(для просмотра установите poppler-utils или ghostscript)"
+
+msgid "Video\nBoyut: {}\n(önizleme için ffmpegthumbnailer ya da ffmpeg kurun)"
+msgstr "Видео\nРазмер: {}\n(для просмотра установите ffmpegthumbnailer или ffmpeg)"
+
+msgid "Ses dosyası"
+msgstr "Звуковой файл"
+
+msgid "Arşiv"
+msgstr "Архив"
+
+msgid "Dosya"
+msgstr "Файл"
+
+msgid "{}\nBoyut: {}"
+msgstr "{}\nРазмер: {}"
+
+msgid "Önizleme yok: erişim reddedildi"
+msgstr "Нет просмотра: доступ запрещён"
+
+msgid "Bu dosya türü için önizleme yok"
+msgstr "Нет просмотра для файлов этого типа"
+
+msgid "Önizleme yok: dosya okunamadı ({})"
+msgstr "Нет просмотра: не удалось прочитать файл ({})"
+
+msgid "İzinler okunamadı"
+msgstr "Не удалось прочитать права"
+
+msgid "İzinler güncellendi"
+msgstr "Права обновлены"
+
+msgid "İzin reddedildi — bu dosya size ait değil. Yönetici olarak'ı kullanın."
+msgstr "Нет прав — этот файл принадлежит не вам. Используйте «От имени администратора»."
+
+msgid "chmod başarısız: {}"
+msgstr "сбой chmod: {}"
+
+msgid "Yükseltilecek bir şey yok"
+msgstr "Нечего выполнять с повышенными правами"
+
+msgid "İzinler güncellendi (yükseltildi)"
+msgstr "Права обновлены (от имени администратора)"
+
+msgid "Yükseltme başarısız: {}"
+msgstr "Не удалось повысить права: {}"
+
+msgid "{} açılıyor…"
+msgstr "Открытие {}…"
+
+msgid "Arşiv okunamadı: {}"
+msgstr "Не удалось прочитать архив: {}"
+
+msgid "{} çıkarıldı"
+msgstr "{} распакован"
+
+msgid "Yükleniyor…"
+msgstr "Загрузка…"
+
+msgid "Klasör açılamadı: {}"
+msgstr "Не удалось открыть папку: {}"
+
+msgid "indeksli"
+msgstr "по индексу"
+
+msgid "dosyada"
+msgstr "в файле"
+
+msgid "tarandı"
+msgstr "просмотрено"
+
+msgid "\"{}\" için {} sonuç ({})"
+msgstr "Результатов по запросу \"{0}\": {1} ({2})"
+
+msgid "Taranıyor…"
+msgstr "Просмотр…"
+
+msgid "{} arşiv"
+msgstr "Архивов: {}"
+
+msgid "Son dosyalar aranıyor…"
+msgstr "Поиск недавних файлов…"
+
+msgid "{} son dosya (son 30 gün)"
+msgstr "Недавних файлов: {} (за 30 дней)"
+
+msgid "Yeni Klasör"
+msgstr "Новая папка"
+
+msgid "Oluşturma başarısız: {}"
+msgstr "Не удалось создать: {}"
+
+msgid "Seçim yok"
+msgstr "Ничего не выбрано"
+
+msgid "“{}” kalıcı olarak silinsin mi? Ağ paylaşımlarında çöp yok; geri alınamaz."
+msgstr "Удалить «{}» навсегда? На сетевых ресурсах нет корзины; отменить нельзя."
+
+msgid "{} öğe kalıcı olarak silinsin mi? Ağ paylaşımlarında çöp yok; geri alınamaz."
+msgstr "Удалить объекты ({}) навсегда? На сетевых ресурсах нет корзины; отменить нельзя."
+
+msgid "Kalıcı olarak sil"
+msgstr "Удалить навсегда"
+
+msgid "“{}” çöpe taşınsın mı?"
+msgstr "Переместить «{}» в корзину?"
+
+msgid "{} öğe çöpe taşınsın mı?"
+msgstr "Переместить объекты ({}) в корзину?"
+
+msgid "Çöpe taşı"
+msgstr "В корзину"
+
+msgid "{} öğe çöpe taşındı"
+msgstr "Перемещено в корзину: {}"
+
+msgid "Çöpe atma başarısız: {}"
+msgstr "Не удалось переместить в корзину: {}"
+
+msgid "Siliniyor…"
+msgstr "Удаление…"
+
+msgid "{} öğe silindi"
+msgstr "Удалено объектов: {}"
+
+msgid "Silme başarısız: {}"
+msgstr "Не удалось удалить: {}"
+
+msgid "Geri al"
+msgstr "Отменить"
+
+msgid "{} öğe geri yüklendi"
+msgstr "Восстановлено объектов: {}"
+
+msgid "Geri alma başarısız: {}"
+msgstr "Не удалось отменить: {}"
+
+msgid "Sıkıştırılacak öğeleri seçin"
+msgstr "Выберите объекты для сжатия"
+
+msgid "Bir dosya adı girin (\"/\" içeremez)."
+msgstr "Введите имя файла (без \"/\")."
+
+msgid "“{}” zaten var; başka bir ad seçin."
+msgstr "«{}» уже существует; выберите другое имя."
+
+msgid "Sıkıştırılıyor…"
+msgstr "Сжатие…"
+
+msgid "Sıkıştırma iptal edildi"
+msgstr "Сжатие отменено"
+
+msgid "{} öğe sıkıştırıldı → {}"
+msgstr "Сжато объектов: {} → {}"
+
+msgid "Sıkıştırma başarısız: {}"
+msgstr "Не удалось сжать: {}"
+
+msgid "güvensiz arşiv öğesi, çıkarma durduruldu"
+msgstr "небезопасный элемент архива, распаковка остановлена"
+
+msgid "arşiv parola korumalı"
+msgstr "архив защищён паролем"
+
+msgid "desteklenmeyen arşiv biçimi"
+msgstr "формат архива не поддерживается"
+
+msgid "diskte yer kalmadı"
+msgstr "на диске не осталось места"
+
+msgid "disk kotası doldu"
+msgstr "исчерпана дисковая квота"
+
+msgid "disk salt okunur"
+msgstr "диск только для чтения"
+
+msgid "dosya bu disk için çok büyük"
+msgstr "файл слишком велик для этого диска"
+
+msgid "izin yok"
+msgstr "нет прав"
+
+msgid "dosya bulunamadı"
+msgstr "файл не найден"
+
+msgid "Arşiv seçilmedi"
+msgstr "Архив не выбран"
+
+msgid "Hazırlanıyor…"
+msgstr "Подготовка…"
+
+msgid "{} arşiv çıkarıldı"
+msgstr "Распаковано архивов: {}"
+
+msgid "{}/{} çıkarıldı — {}: {}"
+msgstr "Распаковано {}/{} — {}: {}"
+
+msgid "Yapılacak bir şey yok (aynı konum)"
+msgstr "Делать нечего (то же место)"
+
+msgid "{} öğe taşınıyor → {} (#{})"
+msgstr "Перемещение объектов: {} → {} (№ {})"
+
+msgid "{} öğe kesildi (sistem panosuna da) — Bir klasöre yapıştırın"
+msgstr "Вырезано объектов: {} (и в системный буфер) — вставьте в папку"
+
+msgid "{} öğe kesildi — Bir klasöre yapıştırın"
+msgstr "Вырезано объектов: {} — вставьте в папку"
+
+msgid "{} öğe kopyalandı (sistem panosuna da) — Bir klasöre yapıştırın"
+msgstr "Скопировано объектов: {} (и в системный буфер) — вставьте в папку"
+
+msgid "{} öğe kopyalandı — Bir klasöre yapıştırın"
+msgstr "Скопировано объектов: {} — вставьте в папку"
+
+msgid "Pano boş"
+msgstr "Буфер обмена пуст"
+
+msgid "Aktarım #{} başladı"
+msgstr "Передача № {} начата"
+
+msgid "Geri yüklenecek öğeleri seçin"
+msgstr "Выберите объекты для восстановления"
+
+msgid "{} öğe geri yüklendi; aynı yerden silinmiş {} eski kopya çöpte kaldı"
+msgstr "Восстановлено объектов: {}; старых копий, удалённых из того же места, осталось в корзине: {}"
+
+msgid "Geri yükleme başarısız: {}"
+msgstr "Не удалось восстановить: {}"
+
+msgid "Çöpü boşalt"
+msgstr "Очистить корзину"
+
+msgid "Çöpteki tüm öğeler kalıcı olarak silinecek. Bu işlem geri alınamaz."
+msgstr "Все объекты в корзине будут удалены навсегда. Отменить это нельзя."
+
+msgid "Çöp boşaltıldı"
+msgstr "Корзина очищена"
+
+msgid "Boşaltma başarısız: {}"
+msgstr "Не удалось очистить: {}"
+
+msgid "Sertifika kaydedilemedi: {}"
+msgstr "Не удалось сохранить сертификат: {}"
+
+msgid "{} sunucusunun sertifikası tanınmış bir yetkiliyle doğrulanamadı (sunucunun kendi sertifikası olabilir).\n\nSHA-256:\n{}\n\nYalnızca sunucunun yöneticisi bu parmak izini doğruluyorsa güvenin."
+msgstr "Сертификат сервера {} не удалось проверить в известном центре (возможно, это собственный сертификат сервера).\n\nSHA-256:\n{}\n\nДоверяйте ему, только если администратор сервера подтвердит этот отпечаток."
+
+msgid "Sertifika doğrulanamadı"
+msgstr "Сертификат не проверен"
+
+msgid "Güven ve bağlan"
+msgstr "Доверять и подключиться"
+
+msgid "Çöp"
+msgstr "Корзина"
+
+msgid "Çöp — {} öğe"
+msgstr "Корзина — объектов: {}"
+
+msgid "Klasörün bulunduğu aygıt kaldırıldı"
+msgstr "Устройство с этой папкой отключено"
+
+msgid "USB Depolama"
+msgstr "USB-накопитель"
+
+msgid "Sistem dili"
+msgstr "Язык системы"
+
+msgid " dosya"
+msgstr " файлов"
+
+msgid "Bağlan"
+msgstr "Подключить"
+
+msgid "İçe Aktar…"
+msgstr "Импорт…"
+
+msgid "Önizleme"
+msgstr "Просмотр"
+
+msgid "Önizleme ✓"
+msgstr "Просмотр ✓"
+
+msgid "Ara…"
+msgstr "Поиск…"
+
+msgid "Dosyalarda ara…"
+msgstr "Поиск в файлах…"
+
+msgid "Dosya içinde"
+msgstr "В файлах"
+
+msgid "YERLER"
+msgstr "МЕСТА"
+
+msgid "AYGITLAR"
+msgstr "УСТРОЙСТВА"
+
+msgid "AĞ"
+msgstr "СЕТЬ"
+
+msgid "İzinler: "
+msgstr "Права: "
+
+msgid "Çalıştırma iznini değiştir"
+msgstr "Изменить право на выполнение"
+
+msgid "Yönetici olarak"
+msgstr "От имени администратора"
+
+msgid "Aktarımlar"
+msgstr "Передачи"
+
+msgid "Bitenleri temizle"
+msgstr "Убрать завершённые"
+
+msgid "Sunucuya bağlan"
+msgstr "Подключиться к серверу"
+
+msgid "Adres"
+msgstr "Адрес"
+
+msgid "Parola"
+msgstr "Пароль"
+
+msgid "Kullanıcı adı (isteğe bağlı)"
+msgstr "Имя пользователя (необязательно)"
+
+msgid "smb://sunucu/paylaşım"
+msgstr "smb://сервер/ресурс"
+
+msgid "Yol veya smb://sunucu/paylaşım"
+msgstr "Путь или smb://сервер/ресурс"
+
+msgid "Parolayı anahtarlıkta sakla"
+msgstr "Хранить пароль в связке ключей"
+
+msgid "İptal"
+msgstr "Отмена"
+
+msgid "Aç"
+msgstr "Открыть"
+
+msgid "Klasörü aç"
+msgstr "Открыть папку"
+
+msgid "Kopyala"
+msgstr "Копировать"
+
+msgid "Kes"
+msgstr "Вырезать"
+
+msgid "Sıkıştır"
+msgstr "Сжать"
+
+msgid "Derleme çıktılarını ve önbellekleri hariç tut"
+msgstr "Исключить результаты сборки и кэш"
+
+msgid "Ek olarak hariç tut"
+msgstr "Исключить также"
+
+msgid "örn. *.img, .git"
+msgstr "напр. *.img, .git"
+
+msgid "Arşiv adı"
+msgstr "Имя архива"
+
+msgid "Yeniden adlandır…"
+msgstr "Переименовать…"
+
+msgid "Buraya çıkar"
+msgstr "Распаковать сюда"
+
+msgid "Yeniden adlandır"
+msgstr "Переименовать"
+
+msgid "Ayarlar"
+msgstr "Настройки"
+
+msgid "HAKKINDA"
+msgstr "О ПРОГРАММЕ"
+
+msgid "BacakOS dosya yöneticisi — GPL-3.0"
+msgstr "Файловый менеджер BacakOS — GPL-3.0"
+
+msgid "Gizli dosyaları göster"
+msgstr "Показывать скрытые файлы"
+
+msgid "Koyu tema"
+msgstr "Тёмная тема"
+
+msgid "Varsayılan görünüm"
+msgstr "Вид по умолчанию"
+
+msgid "Dil"
+msgstr "Язык"
+
+msgid "Kapat"
+msgstr "Закрыть"
+
+msgid "Birlikte Aç…"
+msgstr "Открыть с помощью…"
+
+msgid "Varsayılan yap"
+msgstr "Сделать программой по умолчанию"
+
+msgid "Yapıştır"
+msgstr "Вставить"
+
+msgid "Seç"
+msgstr "Выбрать"
+
+msgid "Üst"
+msgstr "Вверх"
+
+msgid "Ana dizin"
+msgstr "Домашняя папка"
+
+msgid "Yenile"
+msgstr "Обновить"
+
+msgid "Yakınlaştır"
+msgstr "Увеличить"
+
+msgid "Uzaklaştır"
+msgstr "Уменьшить"
+
+msgid "Duraklat"
+msgstr "Приостановить"
+
+msgid "Devam et"
+msgstr "Продолжить"
+
+msgid "Çıkar"
+msgstr "Извлечь"
+
+msgid "Yolu düzenle"
+msgstr "Изменить путь"
+
+msgid "Son Dosyalar"
+msgstr "Недавние файлы"
+
+msgid "KATEGORİLER"
+msgstr "КАТЕГОРИИ"
+
+msgid "Görseller"
+msgstr "Изображения"
+
+msgid "Ses"
+msgstr "Звук"
+
+msgid "Videolar"
+msgstr "Видео"
+
+msgid "Belgeler"
+msgstr "Документы"
+
+msgid "İndirilenler"
+msgstr "Загрузки"
+
+msgid "Arşivler"
+msgstr "Архивы"
+
+msgid "Boyut"
+msgstr "Размер"
+
+msgid "Tür"
+msgstr "Тип"
+
+msgid "Tarih"
+msgstr "Дата"
+
+msgid "Taşı"
+msgstr "Переместить"
+
+msgid "Sil"
+msgstr "Удалить"
+
+msgid "Daha Fazla"
+msgstr "Ещё"
+
+msgid "Çıkart"
+msgstr "Распаковать"
+
+msgid "Geri Yükle"
+msgstr "Восстановить"
+
+msgid "Çöpü Boşalt"
+msgstr "Очистить корзину"
+
+msgid "Dahili Depolama"
+msgstr "Внутренняя память"
+
+msgid "Klasör"
+msgstr "Папка"
+
+msgid "MP3 sesi"
+msgstr "Аудио MP3"
+
+msgid "FLAC sesi"
+msgstr "Аудио FLAC"
+
+msgid "OGG sesi"
+msgstr "Аудио OGG"
+
+msgid "WAV sesi"
+msgstr "Аудио WAV"
+
+msgid "AAC sesi"
+msgstr "Аудио AAC"
+
+msgid "M4A sesi"
+msgstr "Аудио M4A"
+
+msgid "Opus sesi"
+msgstr "Аудио Opus"
+
+msgid "MP4 videosu"
+msgstr "Видео MP4"
+
+msgid "MKV videosu"
+msgstr "Видео MKV"
+
+msgid "AVI videosu"
+msgstr "Видео AVI"
+
+msgid "MOV videosu"
+msgstr "Видео MOV"
+
+msgid "WebM videosu"
+msgstr "Видео WebM"
+
+msgid "JPEG görüntüsü"
+msgstr "Изображение JPEG"
+
+msgid "PNG görüntüsü"
+msgstr "Изображение PNG"
+
+msgid "GIF görüntüsü"
+msgstr "Изображение GIF"
+
+msgid "WebP görüntüsü"
+msgstr "Изображение WebP"
+
+msgid "SVG görüntüsü"
+msgstr "Изображение SVG"
+
+msgid "PDF belgesi"
+msgstr "Документ PDF"
+
+msgid "Word belgesi"
+msgstr "Документ Word"
+
+msgid "Excel çalışma sayfası"
+msgstr "Книга Excel"
+
+msgid "Sunum"
+msgstr "Презентация"
+
+msgid "ZIP arşivi"
+msgstr "Архив ZIP"
+
+msgid "7-Zip arşivi"
+msgstr "Архив 7-Zip"
+
+msgid "RAR arşivi"
+msgstr "Архив RAR"
+
+msgid "Debian paketi"
+msgstr "Пакет Debian"
+
+msgid "RPM paketi"
+msgstr "Пакет RPM"
+
+msgid "Metin dosyası"
+msgstr "Текстовый файл"
+
+msgid "Günlük dosyası"
+msgstr "Файл журнала"
+
+msgid "Kabuk betiği"
+msgstr "Сценарий оболочки"
+
+msgid "Rust kaynağı"
+msgstr "Исходный код Rust"
+
+msgid "Python betiği"
+msgstr "Сценарий Python"
+
+msgid "JavaScript"
+msgstr "JavaScript"
+
+msgid "TypeScript"
+msgstr "TypeScript"
+
+msgid "HTML belgesi"
+msgstr "Документ HTML"
+
+msgid "CSS dosyası"
+msgstr "Файл CSS"
+
+msgid "JSON verisi"
+msgstr "Данные JSON"
+
+msgid "XML belgesi"
+msgstr "Документ XML"
+
+msgid "Yapılandırma dosyası"
+msgstr "Файл настроек"
+
+msgid "Altay"
+msgstr "Altay"
+
+msgid "Dosya Yöneticisi"
+msgstr "Файловый менеджер"
+
+msgid "Modern, dokunmatik dostu, korumalı dosya yöneticisi"
+msgstr "Современный защищённый файловый менеджер для сенсорных экранов"

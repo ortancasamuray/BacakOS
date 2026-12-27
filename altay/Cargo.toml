@@ -119,7 +119,7 @@ device mounting, gvfs network shares, previews, indexed + content search."""
 # services are hard dependencies too.
 depends = "$auto, libwayland-client0, libwayland-cursor0, libwayland-egl1, libxkbcommon0, libegl1, libgl1, p7zip-full, udisks2, fuse3, wl-clipboard"
 # Optional runtime helpers — the app degrades gracefully without them.
-recommends = "polkitd | policykit-1, xdg-desktop-portal, poppler-utils"
+recommends = "polkitd | policykit-1, xdg-desktop-portal, poppler-utils, fonts-nanum"
 # gvfs-backends: only NFS shares still go through gvfs (`gio mount`).
 suggests = "ffmpeg | ffmpegthumbnailer, ghostscript, gnome-keyring, gvfs-backends"
 assets = [

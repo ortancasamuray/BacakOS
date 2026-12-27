@@ -1,0 +1,753 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: hi\n"
+
+msgid "7z bulunamadı — `sudo apt install p7zip-full` komutuyla kurabilirsiniz"
+msgstr "7z नहीं मिला — इसे `sudo apt install p7zip-full` से इंस्टॉल कर सकते हैं"
+
+msgid "7z çıkarma işlemi başarısız"
+msgstr "7z से निकालना विफल रहा"
+
+msgid "7z başarısız"
+msgstr "7z विफल रहा"
+
+msgid "tek dosya sıkıştırıcılar yalnızca bir dosya alır"
+msgstr "एकल-फ़ाइल कंप्रेसर केवल एक फ़ाइल लेते हैं"
+
+msgid "{} başlatılamadı: {}"
+msgstr "{} शुरू नहीं हुआ: {}"
+
+msgid "{} başarısız"
+msgstr "{} विफल रहा"
+
+msgid "compress başlatılamadı: {}"
+msgstr "compress शुरू नहीं हुआ: {}"
+
+msgid "Bağlanıyor…"
+msgstr "कनेक्ट हो रहा है…"
+
+msgid "Bağlama başarısız: {}"
+msgstr "माउंट नहीं हुआ: {}"
+
+msgid "Çıkarılıyor…"
+msgstr "बाहर निकाला जा रहा है…"
+
+msgid "Çıkarıldı"
+msgstr "बाहर निकाला गया"
+
+msgid "Çıkarma başarısız: {}"
+msgstr "बाहर नहीं निकला: {}"
+
+msgid "Erişim reddedildi: {}"
+msgstr "पहुँच अस्वीकृत: {}"
+
+msgid "Geçersiz ağ adresi: {}"
+msgstr "अमान्य नेटवर्क पता: {}"
+
+msgid "{} sunucusuna bağlanılıyor…"
+msgstr "सर्वर {} से कनेक्ट हो रहा है…"
+
+msgid "İçe aktarılan yok"
+msgstr "कुछ आयात नहीं हुआ"
+
+msgid "{} öğe içe aktarıldı"
+msgstr "{} आइटम आयात हुए"
+
+msgid "{}/{} içe aktarıldı — {}"
+msgstr "{}/{} आयात हुए — {}"
+
+msgid "Bu dosya için uygulama bulunamadı"
+msgstr "इस फ़ाइल के लिए कोई ऐप नहीं मिला"
+
+msgid "“{}” şununla aç"
+msgstr "“{}” इससे खोलें"
+
+msgid "{} ile açılıyor…"
+msgstr "{} से खोला जा रहा है…"
+
+msgid "Açma başarısız: {}"
+msgstr "खुल नहीं सका: {}"
+
+msgid "{} olarak yeniden adlandırıldı"
+msgstr "नाम बदलकर {} किया गया"
+
+msgid "Yeniden adlandırma başarısız: {}"
+msgstr "नाम नहीं बदला: {}"
+
+msgid "Yeniden adlandırmak için bir öğe seçin (F2)"
+msgstr "नाम बदलने के लिए आइटम चुनें (F2)"
+
+msgid "NFS paylaşımları için gvfs-backends paketi gerekli"
+msgstr "NFS शेयर के लिए gvfs-backends पैकेज चाहिए"
+
+msgid "Sunucu bağlantıyı reddetti (hizmet çalışıyor mu?)"
+msgstr "सर्वर ने कनेक्शन अस्वीकार किया (क्या सेवा चल रही है?)"
+
+msgid "Sunucu zamanında yanıt vermedi"
+msgstr "सर्वर ने समय पर उत्तर नहीं दिया"
+
+msgid "Sunucuya ulaşılamıyor: {}"
+msgstr "सर्वर तक नहीं पहुँचा जा सका: {}"
+
+msgid "Kullanıcı adı ya da parola yanlış"
+msgstr "उपयोगकर्ता नाम या पासवर्ड गलत है"
+
+msgid "Parolayı girin"
+msgstr "पासवर्ड दर्ज करें"
+
+msgid "Sunucunun sertifikası kabul edilmedi"
+msgstr "सर्वर का प्रमाणपत्र स्वीकार नहीं हुआ"
+
+msgid "Sunucuda “{}” adlı paylaşım yok (smb://sunucu/ paylaşımları listeler)"
+msgstr "सर्वर पर “{}” नाम का शेयर नहीं है (smb://server/ शेयरों की सूची दिखाता है)"
+
+msgid "Sunucu şifreleme (TLS) sunmuyor; şifresiz bağlanmak için ftp:// kullanın"
+msgstr "सर्वर एन्क्रिप्शन (TLS) नहीं देता; बिना एन्क्रिप्शन के ftp:// का उपयोग करें"
+
+msgid "Sunucunun sertifikası daha önce kabul edilenden farklı — güvenlik için bağlanılmadı (~/.config/altay/known_certs)"
+msgstr "सर्वर का प्रमाणपत्र पहले स्वीकार किए गए से अलग है — सुरक्षा के लिए कनेक्ट नहीं किया (~/.config/altay/known_certs)"
+
+msgid "Sunucunun kimlik anahtarı değişmiş — güvenlik için bağlanılmadı (~/.ssh/known_hosts)"
+msgstr "सर्वर की पहचान कुंजी बदल गई है — सुरक्षा के लिए कनेक्ट नहीं किया (~/.ssh/known_hosts)"
+
+msgid "Bağlanılamadı"
+msgstr "कनेक्ट नहीं हो सका"
+
+msgid "Bağlanılamadı: {}"
+msgstr "कनेक्ट नहीं हो सका: {}"
+
+msgid "Paylaşım bağlandı ama klasörü bulunamadı"
+msgstr "शेयर जुड़ गया, पर उसका फ़ोल्डर नहीं मिला"
+
+msgid "Geçersiz adres — smb://sunucu/paylaşım biçiminde yazın"
+msgstr "अमान्य पता — smb://server/share के रूप में लिखें"
+
+msgid "{} öğe"
+msgstr "{} आइटम"
+
+msgid "(görsel çözülemedi)"
+msgstr "(चित्र पढ़ा नहीं जा सका)"
+
+msgid "Klasör\n{} öğe\nToplam: {}"
+msgstr "फ़ोल्डर\n{} आइटम\nकुल: {}"
+
+msgid "PDF belgesi\nBoyut: {}\n(önizleme için poppler-utils ya da ghostscript kurun)"
+msgstr "PDF दस्तावेज़\nआकार: {}\n(पूर्वावलोकन के लिए poppler-utils या ghostscript इंस्टॉल करें)"
+
+msgid "Video\nBoyut: {}\n(önizleme için ffmpegthumbnailer ya da ffmpeg kurun)"
+msgstr "वीडियो\nआकार: {}\n(पूर्वावलोकन के लिए ffmpegthumbnailer या ffmpeg इंस्टॉल करें)"
+
+msgid "Ses dosyası"
+msgstr "ऑडियो फ़ाइल"
+
+msgid "Arşiv"
+msgstr "आर्काइव"
+
+msgid "Dosya"
+msgstr "फ़ाइल"
+
+msgid "{}\nBoyut: {}"
+msgstr "{}\nआकार: {}"
+
+msgid "Önizleme yok: erişim reddedildi"
+msgstr "पूर्वावलोकन नहीं: पहुँच अस्वीकृत"
+
+msgid "Bu dosya türü için önizleme yok"
+msgstr "इस फ़ाइल प्रकार का पूर्वावलोकन नहीं है"
+
+msgid "Önizleme yok: dosya okunamadı ({})"
+msgstr "पूर्वावलोकन नहीं: फ़ाइल पढ़ी नहीं जा सकी ({})"
+
+msgid "İzinler okunamadı"
+msgstr "अनुमतियाँ पढ़ी नहीं जा सकीं"
+
+msgid "İzinler güncellendi"
+msgstr "अनुमतियाँ बदली गईं"
+
+msgid "İzin reddedildi — bu dosya size ait değil. Yönetici olarak'ı kullanın."
+msgstr "अनुमति अस्वीकृत — यह फ़ाइल आपकी नहीं है। “प्रशासक के रूप में” का उपयोग करें।"
+
+msgid "chmod başarısız: {}"
+msgstr "chmod विफल रहा: {}"
+
+msgid "Yükseltilecek bir şey yok"
+msgstr "उच्च अधिकार से करने को कुछ नहीं"
+
+msgid "İzinler güncellendi (yükseltildi)"
+msgstr "अनुमतियाँ बदली गईं (प्रशासक के रूप में)"
+
+msgid "Yükseltme başarısız: {}"
+msgstr "अधिकार नहीं बढ़ाए जा सके: {}"
+
+msgid "{} açılıyor…"
+msgstr "{} खोला जा रहा है…"
+
+msgid "Arşiv okunamadı: {}"
+msgstr "आर्काइव पढ़ा नहीं जा सका: {}"
+
+msgid "{} çıkarıldı"
+msgstr "{} निकाला गया"
+
+msgid "Yükleniyor…"
+msgstr "लोड हो रहा है…"
+
+msgid "Klasör açılamadı: {}"
+msgstr "फ़ोल्डर नहीं खुला: {}"
+
+msgid "indeksli"
+msgstr "सूची से"
+
+msgid "dosyada"
+msgstr "फ़ाइल में"
+
+msgid "tarandı"
+msgstr "स्कैन किया गया"
+
+msgid "\"{}\" için {} sonuç ({})"
+msgstr "\"{0}\" के लिए {1} परिणाम ({2})"
+
+msgid "Taranıyor…"
+msgstr "स्कैन हो रहा है…"
+
+msgid "{} arşiv"
+msgstr "{} आर्काइव"
+
+msgid "Son dosyalar aranıyor…"
+msgstr "हाल की फ़ाइलें खोजी जा रही हैं…"
+
+msgid "{} son dosya (son 30 gün)"
+msgstr "{} हाल की फ़ाइलें (पिछले 30 दिन)"
+
+msgid "Yeni Klasör"
+msgstr "नया फ़ोल्डर"
+
+msgid "Oluşturma başarısız: {}"
+msgstr "नहीं बन सका: {}"
+
+msgid "Seçim yok"
+msgstr "कुछ चुना नहीं है"
+
+msgid "“{}” kalıcı olarak silinsin mi? Ağ paylaşımlarında çöp yok; geri alınamaz."
+msgstr "“{}” हमेशा के लिए हटाएँ? नेटवर्क शेयर में रद्दी नहीं होती; इसे पूर्ववत नहीं किया जा सकता।"
+
+msgid "{} öğe kalıcı olarak silinsin mi? Ağ paylaşımlarında çöp yok; geri alınamaz."
+msgstr "{} आइटम हमेशा के लिए हटाएँ? नेटवर्क शेयर में रद्दी नहीं होती; इसे पूर्ववत नहीं किया जा सकता।"
+
+msgid "Kalıcı olarak sil"
+msgstr "हमेशा के लिए हटाएँ"
+
+msgid "“{}” çöpe taşınsın mı?"
+msgstr "“{}” को रद्दी में भेजें?"
+
+msgid "{} öğe çöpe taşınsın mı?"
+msgstr "{} आइटम रद्दी में भेजें?"
+
+msgid "Çöpe taşı"
+msgstr "रद्दी में भेजें"
+
+msgid "{} öğe çöpe taşındı"
+msgstr "{} आइटम रद्दी में भेजे गए"
+
+msgid "Çöpe atma başarısız: {}"
+msgstr "रद्दी में नहीं भेजा जा सका: {}"
+
+msgid "Siliniyor…"
+msgstr "हटाया जा रहा है…"
+
+msgid "{} öğe silindi"
+msgstr "{} आइटम हटाए गए"
+
+msgid "Silme başarısız: {}"
+msgstr "नहीं हटाया जा सका: {}"
+
+msgid "Geri al"
+msgstr "पूर्ववत करें"
+
+msgid "{} öğe geri yüklendi"
+msgstr "{} आइटम वापस लाए गए"
+
+msgid "Geri alma başarısız: {}"
+msgstr "पूर्ववत नहीं हुआ: {}"
+
+msgid "Sıkıştırılacak öğeleri seçin"
+msgstr "संपीड़ित करने के लिए आइटम चुनें"
+
+msgid "Bir dosya adı girin (\"/\" içeremez)."
+msgstr "फ़ाइल नाम दर्ज करें (बिना \"/\")।"
+
+msgid "“{}” zaten var; başka bir ad seçin."
+msgstr "“{}” पहले से मौजूद है; दूसरा नाम चुनें।"
+
+msgid "Sıkıştırılıyor…"
+msgstr "संपीड़ित हो रहा है…"
+
+msgid "Sıkıştırma iptal edildi"
+msgstr "संपीड़न रद्द किया गया"
+
+msgid "{} öğe sıkıştırıldı → {}"
+msgstr "{} आइटम संपीड़ित हुए → {}"
+
+msgid "Sıkıştırma başarısız: {}"
+msgstr "संपीड़न विफल रहा: {}"
+
+msgid "güvensiz arşiv öğesi, çıkarma durduruldu"
+msgstr "आर्काइव में असुरक्षित आइटम, निकालना रोका गया"
+
+msgid "arşiv parola korumalı"
+msgstr "आर्काइव पासवर्ड से सुरक्षित है"
+
+msgid "desteklenmeyen arşiv biçimi"
+msgstr "असमर्थित आर्काइव प्रारूप"
+
+msgid "diskte yer kalmadı"
+msgstr "डिस्क में जगह नहीं बची"
+
+msgid "disk kotası doldu"
+msgstr "डिस्क कोटा समाप्त"
+
+msgid "disk salt okunur"
+msgstr "डिस्क केवल पढ़ने योग्य है"
+
+msgid "dosya bu disk için çok büyük"
+msgstr "फ़ाइल इस डिस्क के लिए बहुत बड़ी है"
+
+msgid "izin yok"
+msgstr "अनुमति नहीं है"
+
+msgid "dosya bulunamadı"
+msgstr "फ़ाइल नहीं मिली"
+
+msgid "Arşiv seçilmedi"
+msgstr "कोई आर्काइव नहीं चुना"
+
+msgid "Hazırlanıyor…"
+msgstr "तैयार हो रहा है…"
+
+msgid "{} arşiv çıkarıldı"
+msgstr "{} आर्काइव निकाले गए"
+
+msgid "{}/{} çıkarıldı — {}: {}"
+msgstr "{}/{} निकाले गए — {}: {}"
+
+msgid "Yapılacak bir şey yok (aynı konum)"
+msgstr "करने को कुछ नहीं (वही स्थान)"
+
+msgid "{} öğe taşınıyor → {} (#{})"
+msgstr "{} आइटम ले जाए जा रहे हैं → {} (सं. {})"
+
+msgid "{} öğe kesildi (sistem panosuna da) — Bir klasöre yapıştırın"
+msgstr "{} आइटम काटे गए (सिस्टम क्लिपबोर्ड में भी) — किसी फ़ोल्डर में चिपकाएँ"
+
+msgid "{} öğe kesildi — Bir klasöre yapıştırın"
+msgstr "{} आइटम काटे गए — किसी फ़ोल्डर में चिपकाएँ"
+
+msgid "{} öğe kopyalandı (sistem panosuna da) — Bir klasöre yapıştırın"
+msgstr "{} आइटम कॉपी हुए (सिस्टम क्लिपबोर्ड में भी) — किसी फ़ोल्डर में चिपकाएँ"
+
+msgid "{} öğe kopyalandı — Bir klasöre yapıştırın"
+msgstr "{} आइटम कॉपी हुए — किसी फ़ोल्डर में चिपकाएँ"
+
+msgid "Pano boş"
+msgstr "क्लिपबोर्ड खाली है"
+
+msgid "Aktarım #{} başladı"
+msgstr "स्थानांतरण सं. {} शुरू हुआ"
+
+msgid "Geri yüklenecek öğeleri seçin"
+msgstr "वापस लाने के लिए आइटम चुनें"
+
+msgid "{} öğe geri yüklendi; aynı yerden silinmiş {} eski kopya çöpte kaldı"
+msgstr "{} आइटम वापस लाए गए; उसी जगह से हटाई गई {} पुरानी प्रतियाँ रद्दी में रह गईं"
+
+msgid "Geri yükleme başarısız: {}"
+msgstr "वापस नहीं लाया जा सका: {}"
+
+msgid "Çöpü boşalt"
+msgstr "रद्दी खाली करें"
+
+msgid "Çöpteki tüm öğeler kalıcı olarak silinecek. Bu işlem geri alınamaz."
+msgstr "रद्दी के सभी आइटम हमेशा के लिए हट जाएँगे। इसे पूर्ववत नहीं किया जा सकता।"
+
+msgid "Çöp boşaltıldı"
+msgstr "रद्दी खाली हुई"
+
+msgid "Boşaltma başarısız: {}"
+msgstr "खाली नहीं हो सकी: {}"
+
+msgid "Sertifika kaydedilemedi: {}"
+msgstr "प्रमाणपत्र सहेजा नहीं जा सका: {}"
+
+msgid "{} sunucusunun sertifikası tanınmış bir yetkiliyle doğrulanamadı (sunucunun kendi sertifikası olabilir).\n\nSHA-256:\n{}\n\nYalnızca sunucunun yöneticisi bu parmak izini doğruluyorsa güvenin."
+msgstr "सर्वर {} के प्रमाणपत्र की पुष्टि किसी मान्य संस्था से नहीं हो सकी (यह सर्वर का अपना प्रमाणपत्र हो सकता है)।\n\nSHA-256:\n{}\n\nइस पर तभी भरोसा करें जब सर्वर प्रशासक इस फ़िंगरप्रिंट की पुष्टि करे।"
+
+msgid "Sertifika doğrulanamadı"
+msgstr "प्रमाणपत्र की पुष्टि नहीं हुई"
+
+msgid "Güven ve bağlan"
+msgstr "भरोसा करें और कनेक्ट करें"
+
+msgid "Çöp"
+msgstr "रद्दी"
+
+msgid "Çöp — {} öğe"
+msgstr "रद्दी — {} आइटम"
+
+msgid "Klasörün bulunduğu aygıt kaldırıldı"
+msgstr "इस फ़ोल्डर वाला उपकरण हटा दिया गया"
+
+msgid "USB Depolama"
+msgstr "USB स्टोरेज"
+
+msgid "Sistem dili"
+msgstr "सिस्टम की भाषा"
+
+msgid " dosya"
+msgstr " फ़ाइलें"
+
+msgid "Bağlan"
+msgstr "कनेक्ट करें"
+
+msgid "İçe Aktar…"
+msgstr "आयात करें…"
+
+msgid "Önizleme"
+msgstr "पूर्वावलोकन"
+
+msgid "Önizleme ✓"
+msgstr "पूर्वावलोकन ✓"
+
+msgid "Ara…"
+msgstr "खोजें…"
+
+msgid "Dosyalarda ara…"
+msgstr "फ़ाइलों में खोजें…"
+
+msgid "Dosya içinde"
+msgstr "फ़ाइलों में"
+
+msgid "YERLER"
+msgstr "स्थान"
+
+msgid "AYGITLAR"
+msgstr "उपकरण"
+
+msgid "AĞ"
+msgstr "नेटवर्क"
+
+msgid "İzinler: "
+msgstr "अनुमतियाँ: "
+
+msgid "Çalıştırma iznini değiştir"
+msgstr "चलाने की अनुमति बदलें"
+
+msgid "Yönetici olarak"
+msgstr "प्रशासक के रूप में"
+
+msgid "Aktarımlar"
+msgstr "स्थानांतरण"
+
+msgid "Bitenleri temizle"
+msgstr "पूरे हुए हटाएँ"
+
+msgid "Sunucuya bağlan"
+msgstr "सर्वर से कनेक्ट करें"
+
+msgid "Adres"
+msgstr "पता"
+
+msgid "Parola"
+msgstr "पासवर्ड"
+
+msgid "Kullanıcı adı (isteğe bağlı)"
+msgstr "उपयोगकर्ता नाम (वैकल्पिक)"
+
+msgid "smb://sunucu/paylaşım"
+msgstr "smb://server/share"
+
+msgid "Yol veya smb://sunucu/paylaşım"
+msgstr "पथ या smb://server/share"
+
+msgid "Parolayı anahtarlıkta sakla"
+msgstr "पासवर्ड कीरिंग में सहेजें"
+
+msgid "İptal"
+msgstr "रद्द करें"
+
+msgid "Aç"
+msgstr "खोलें"
+
+msgid "Klasörü aç"
+msgstr "फ़ोल्डर खोलें"
+
+msgid "Kopyala"
+msgstr "कॉपी करें"
+
+msgid "Kes"
+msgstr "काटें"
+
+msgid "Sıkıştır"
+msgstr "संपीड़ित करें"
+
+msgid "Derleme çıktılarını ve önbellekleri hariç tut"
+msgstr "बिल्ड आउटपुट और कैश छोड़ें"
+
+msgid "Ek olarak hariç tut"
+msgstr "ये भी छोड़ें"
+
+msgid "örn. *.img, .git"
+msgstr "जैसे *.img, .git"
+
+msgid "Arşiv adı"
+msgstr "आर्काइव का नाम"
+
+msgid "Yeniden adlandır…"
+msgstr "नाम बदलें…"
+
+msgid "Buraya çıkar"
+msgstr "यहाँ निकालें"
+
+msgid "Yeniden adlandır"
+msgstr "नाम बदलें"
+
+msgid "Ayarlar"
+msgstr "सेटिंग"
+
+msgid "HAKKINDA"
+msgstr "परिचय"
+
+msgid "BacakOS dosya yöneticisi — GPL-3.0"
+msgstr "BacakOS फ़ाइल प्रबंधक — GPL-3.0"
+
+msgid "Gizli dosyaları göster"
+msgstr "छिपी फ़ाइलें दिखाएँ"
+
+msgid "Koyu tema"
+msgstr "गहरी थीम"
+
+msgid "Varsayılan görünüm"
+msgstr "डिफ़ॉल्ट दृश्य"
+
+msgid "Dil"
+msgstr "भाषा"
+
+msgid "Kapat"
+msgstr "बंद करें"
+
+msgid "Birlikte Aç…"
+msgstr "इससे खोलें…"
+
+msgid "Varsayılan yap"
+msgstr "डिफ़ॉल्ट बनाएँ"
+
+msgid "Yapıştır"
+msgstr "चिपकाएँ"
+
+msgid "Seç"
+msgstr "चुनें"
+
+msgid "Üst"
+msgstr "ऊपर"
+
+msgid "Ana dizin"
+msgstr "निजी फ़ोल्डर"
+
+msgid "Yenile"
+msgstr "ताज़ा करें"
+
+msgid "Yakınlaştır"
+msgstr "बड़ा करें"
+
+msgid "Uzaklaştır"
+msgstr "छोटा करें"
+
+msgid "Duraklat"
+msgstr "रोकें"
+
+msgid "Devam et"
+msgstr "जारी रखें"
+
+msgid "Çıkar"
+msgstr "बाहर निकालें"
+
+msgid "Yolu düzenle"
+msgstr "पथ संपादित करें"
+
+msgid "Son Dosyalar"
+msgstr "हाल की फ़ाइलें"
+
+msgid "KATEGORİLER"
+msgstr "श्रेणियाँ"
+
+msgid "Görseller"
+msgstr "चित्र"
+
+msgid "Ses"
+msgstr "ऑडियो"
+
+msgid "Videolar"
+msgstr "वीडियो"
+
+msgid "Belgeler"
+msgstr "दस्तावेज़"
+
+msgid "İndirilenler"
+msgstr "डाउनलोड"
+
+msgid "Arşivler"
+msgstr "आर्काइव"
+
+msgid "Boyut"
+msgstr "आकार"
+
+msgid "Tür"
+msgstr "प्रकार"
+
+msgid "Tarih"
+msgstr "तिथि"
+
+msgid "Taşı"
+msgstr "ले जाएँ"
+
+msgid "Sil"
+msgstr "मिटाएँ"
+
+msgid "Daha Fazla"
+msgstr "और"
+
+msgid "Çıkart"
+msgstr "निकालें"
+
+msgid "Geri Yükle"
+msgstr "वापस लाएँ"
+
+msgid "Çöpü Boşalt"
+msgstr "रद्दी खाली करें"
+
+msgid "Dahili Depolama"
+msgstr "आंतरिक स्टोरेज"
+
+msgid "Klasör"
+msgstr "फ़ोल्डर"
+
+msgid "MP3 sesi"
+msgstr "MP3 ऑडियो"
+
+msgid "FLAC sesi"
+msgstr "FLAC ऑडियो"
+
+msgid "OGG sesi"
+msgstr "OGG ऑडियो"
+
+msgid "WAV sesi"
+msgstr "WAV ऑडियो"
+
+msgid "AAC sesi"
+msgstr "AAC ऑडियो"
+
+msgid "M4A sesi"
+msgstr "M4A ऑडियो"
+
+msgid "Opus sesi"
+msgstr "Opus ऑडियो"
+
+msgid "MP4 videosu"
+msgstr "MP4 वीडियो"
+
+msgid "MKV videosu"
+msgstr "MKV वीडियो"
+
+msgid "AVI videosu"
+msgstr "AVI वीडियो"
+
+msgid "MOV videosu"
+msgstr "MOV वीडियो"
+
+msgid "WebM videosu"
+msgstr "WebM वीडियो"
+
+msgid "JPEG görüntüsü"
+msgstr "JPEG चित्र"
+
+msgid "PNG görüntüsü"
+msgstr "PNG चित्र"
+
+msgid "GIF görüntüsü"
+msgstr "GIF चित्र"
+
+msgid "WebP görüntüsü"
+msgstr "WebP चित्र"
+
+msgid "SVG görüntüsü"
+msgstr "SVG चित्र"
+
+msgid "PDF belgesi"
+msgstr "PDF दस्तावेज़"
+
+msgid "Word belgesi"
+msgstr "Word दस्तावेज़"
+
+msgid "Excel çalışma sayfası"
+msgstr "Excel वर्कबुक"
+
+msgid "Sunum"
+msgstr "प्रस्तुति"
+
+msgid "ZIP arşivi"
+msgstr "ZIP आर्काइव"
+
+msgid "7-Zip arşivi"
+msgstr "7-Zip आर्काइव"
+
+msgid "RAR arşivi"
+msgstr "RAR आर्काइव"
+
+msgid "Debian paketi"
+msgstr "डेबियन पैकेज"
+
+msgid "RPM paketi"
+msgstr "RPM पैकेज"
+
+msgid "Metin dosyası"
+msgstr "टेक्स्ट फ़ाइल"
+
+msgid "Günlük dosyası"
+msgstr "लॉग फ़ाइल"
+
+msgid "Kabuk betiği"
+msgstr "शेल स्क्रिप्ट"
+
+msgid "Rust kaynağı"
+msgstr "Rust स्रोत कोड"
+
+msgid "Python betiği"
+msgstr "Python स्क्रिप्ट"
+
+msgid "JavaScript"
+msgstr "JavaScript"
+
+msgid "TypeScript"
+msgstr "TypeScript"
+
+msgid "HTML belgesi"
+msgstr "HTML दस्तावेज़"
+
+msgid "CSS dosyası"
+msgstr "CSS फ़ाइल"
+
+msgid "JSON verisi"
+msgstr "JSON डेटा"
+
+msgid "XML belgesi"
+msgstr "XML दस्तावेज़"
+
+msgid "Yapılandırma dosyası"
+msgstr "कॉन्फ़िगरेशन फ़ाइल"
+
+msgid "Altay"
+msgstr "Altay"
+
+msgid "Dosya Yöneticisi"
+msgstr "फ़ाइल प्रबंधक"
+
+msgid "Modern, dokunmatik dostu, korumalı dosya yöneticisi"
+msgstr "आधुनिक, टच-अनुकूल और सुरक्षित फ़ाइल प्रबंधक"

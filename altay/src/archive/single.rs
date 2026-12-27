@@ -5,6 +5,7 @@
 //! These wrap exactly one file, so the "archive" has a single member whose name
 //! is the original file name with the compression suffix removed.
 
+use bacak_sdk::dil::{tr, trf};
 use std::io::{self, Read};
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
@@ -59,7 +60,7 @@ impl Backend for SingleBackend {
     ) -> Result<(), ArchiveError> {
         if sources.len() != 1 || sources[0].is_dir() {
             return Err(ArchiveError::Backend(
-                "tek dosya sıkıştırıcılar yalnızca bir dosya alır".into(),
+                tr("tek dosya sıkıştırıcılar yalnızca bir dosya alır").into(),
             ));
         }
         let mut input = std::fs::File::open(&sources[0])?;
@@ -130,7 +131,7 @@ fn pipe_compress(cmd: &str, args: &[&str], input: &mut dyn Read, out_path: &Path
         .stdout(out_file)
         .stderr(Stdio::null())
         .spawn()
-        .map_err(|e| ArchiveError::Backend(format!("{cmd} başlatılamadı: {e}")))?;
+        .map_err(|e| ArchiveError::Backend(trf("{} başlatılamadı: {}", &[&cmd, &e])))?;
     let n = io::copy(input, child.stdin.as_mut().unwrap())
         .map_err(|e| ArchiveError::Io(e))?;
     drop(child.stdin.take());
@@ -145,7 +146,7 @@ fn proc_decompress(cmd: &str, args: &[&str], path: &Path) -> Result<Box<dyn Read
         .stdout(Stdio::piped())
         .stderr(Stdio::null())
         .spawn()
-        .map_err(|e| ArchiveError::Backend(format!("{cmd} başlatılamadı: {e}")))?;
+        .map_err(|e| ArchiveError::Backend(trf("{} başlatılamadı: {}", &[&cmd, &e])))?;
     let stdout = child.stdout.take().unwrap();
     Ok(Box::new(ProcReader { stdout, child }))
 }
@@ -199,9 +200,9 @@ impl Backend for SinglePipedBackend {
             .stdout(out_file)
             .stderr(Stdio::null())
             .status()
-            .map_err(|e| ArchiveError::Backend(format!("{} başlatılamadı: {e}", self.decompress_cmd)))?;
+            .map_err(|e| ArchiveError::Backend(trf("{} başlatılamadı: {}", &[&self.decompress_cmd, &e])))?;
         if !status.success() {
-            return Err(ArchiveError::Backend(format!("{} başarısız", self.decompress_cmd)));
+            return Err(ArchiveError::Backend(trf("{} başarısız", &[&self.decompress_cmd])));
         }
         let n = std::fs::metadata(&out_path).map(|m| m.len()).unwrap_or(0);
         on_progress(Progress { bytes_done: n, bytes_total: n, files_done: 1, files_total: 1 });
@@ -217,7 +218,7 @@ impl Backend for SinglePipedBackend {
     ) -> Result<(), ArchiveError> {
         if sources.len() != 1 || sources[0].is_dir() {
             return Err(ArchiveError::Backend(
-                "tek dosya sıkıştırıcılar yalnızca bir dosya alır".into(),
+                tr("tek dosya sıkıştırıcılar yalnızca bir dosya alır").into(),
             ));
         }
         let mut args: Vec<&std::ffi::OsStr> = self.compress_args.iter().map(|s| s.as_ref()).collect();
@@ -228,9 +229,9 @@ impl Backend for SinglePipedBackend {
             .args(&args)
             .stderr(Stdio::null())
             .status()
-            .map_err(|e| ArchiveError::Backend(format!("{} başlatılamadı: {e}", self.compress_cmd)))?;
+            .map_err(|e| ArchiveError::Backend(trf("{} başlatılamadı: {}", &[&self.compress_cmd, &e])))?;
         if !status.success() {
-            return Err(ArchiveError::Backend(format!("{} başarısız", self.compress_cmd)));
+            return Err(ArchiveError::Backend(trf("{} başarısız", &[&self.compress_cmd])));
         }
         let n = std::fs::metadata(archive).map(|m| m.len()).unwrap_or(0);
         on_progress(Progress { bytes_done: n, bytes_total: n, files_done: 1, files_total: 1 });

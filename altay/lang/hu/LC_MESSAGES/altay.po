@@ -1,0 +1,753 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: hu\n"
+
+msgid "7z bulunamadı — `sudo apt install p7zip-full` komutuyla kurabilirsiniz"
+msgstr "A 7z nem található — telepítheti ezzel: `sudo apt install p7zip-full`"
+
+msgid "7z çıkarma işlemi başarısız"
+msgstr "a 7z kicsomagolás sikertelen"
+
+msgid "7z başarısız"
+msgstr "a 7z sikertelen"
+
+msgid "tek dosya sıkıştırıcılar yalnızca bir dosya alır"
+msgstr "az egyfájlos tömörítők csak egy fájlt fogadnak el"
+
+msgid "{} başlatılamadı: {}"
+msgstr "{} nem indítható: {}"
+
+msgid "{} başarısız"
+msgstr "{} sikertelen"
+
+msgid "compress başlatılamadı: {}"
+msgstr "a compress nem indítható: {}"
+
+msgid "Bağlanıyor…"
+msgstr "Kapcsolódás…"
+
+msgid "Bağlama başarısız: {}"
+msgstr "A csatolás sikertelen: {}"
+
+msgid "Çıkarılıyor…"
+msgstr "Kiadás…"
+
+msgid "Çıkarıldı"
+msgstr "Kiadva"
+
+msgid "Çıkarma başarısız: {}"
+msgstr "A kiadás sikertelen: {}"
+
+msgid "Erişim reddedildi: {}"
+msgstr "Hozzáférés megtagadva: {}"
+
+msgid "Geçersiz ağ adresi: {}"
+msgstr "Érvénytelen hálózati cím: {}"
+
+msgid "{} sunucusuna bağlanılıyor…"
+msgstr "Kapcsolódás a kiszolgálóhoz: {}…"
+
+msgid "İçe aktarılan yok"
+msgstr "Semmi sem lett importálva"
+
+msgid "{} öğe içe aktarıldı"
+msgstr "{} elem importálva"
+
+msgid "{}/{} içe aktarıldı — {}"
+msgstr "{}/{} importálva — {}"
+
+msgid "Bu dosya için uygulama bulunamadı"
+msgstr "Nincs alkalmazás ehhez a fájlhoz"
+
+msgid "“{}” şununla aç"
+msgstr "„{}” megnyitása ezzel"
+
+msgid "{} ile açılıyor…"
+msgstr "Megnyitás ezzel: {}…"
+
+msgid "Açma başarısız: {}"
+msgstr "A megnyitás sikertelen: {}"
+
+msgid "{} olarak yeniden adlandırıldı"
+msgstr "Átnevezve erre: {}"
+
+msgid "Yeniden adlandırma başarısız: {}"
+msgstr "Az átnevezés sikertelen: {}"
+
+msgid "Yeniden adlandırmak için bir öğe seçin (F2)"
+msgstr "Válasszon egy elemet az átnevezéshez (F2)"
+
+msgid "NFS paylaşımları için gvfs-backends paketi gerekli"
+msgstr "Az NFS-megosztásokhoz a gvfs-backends csomag szükséges"
+
+msgid "Sunucu bağlantıyı reddetti (hizmet çalışıyor mu?)"
+msgstr "A kiszolgáló elutasította a kapcsolatot (fut a szolgáltatás?)"
+
+msgid "Sunucu zamanında yanıt vermedi"
+msgstr "A kiszolgáló nem válaszolt időben"
+
+msgid "Sunucuya ulaşılamıyor: {}"
+msgstr "A kiszolgáló nem érhető el: {}"
+
+msgid "Kullanıcı adı ya da parola yanlış"
+msgstr "Hibás felhasználónév vagy jelszó"
+
+msgid "Parolayı girin"
+msgstr "Adja meg a jelszót"
+
+msgid "Sunucunun sertifikası kabul edilmedi"
+msgstr "A kiszolgáló tanúsítványa nem lett elfogadva"
+
+msgid "Sunucuda “{}” adlı paylaşım yok (smb://sunucu/ paylaşımları listeler)"
+msgstr "Nincs „{}” nevű megosztás a kiszolgálón (az smb://kiszolgáló/ felsorolja a megosztásokat)"
+
+msgid "Sunucu şifreleme (TLS) sunmuyor; şifresiz bağlanmak için ftp:// kullanın"
+msgstr "A kiszolgáló nem kínál titkosítást (TLS); titkosítatlan kapcsolathoz használja: ftp://"
+
+msgid "Sunucunun sertifikası daha önce kabul edilenden farklı — güvenlik için bağlanılmadı (~/.config/altay/known_certs)"
+msgstr "A kiszolgáló tanúsítványa eltér a korábban elfogadottól — biztonsági okból nem kapcsolódott (~/.config/altay/known_certs)"
+
+msgid "Sunucunun kimlik anahtarı değişmiş — güvenlik için bağlanılmadı (~/.ssh/known_hosts)"
+msgstr "A kiszolgáló azonosító kulcsa megváltozott — biztonsági okból nem kapcsolódott (~/.ssh/known_hosts)"
+
+msgid "Bağlanılamadı"
+msgstr "Nem lehet kapcsolódni"
+
+msgid "Bağlanılamadı: {}"
+msgstr "Nem lehet kapcsolódni: {}"
+
+msgid "Paylaşım bağlandı ama klasörü bulunamadı"
+msgstr "A megosztás csatlakoztatva, de a mappája nem található"
+
+msgid "Geçersiz adres — smb://sunucu/paylaşım biçiminde yazın"
+msgstr "Érvénytelen cím — így írja: smb://kiszolgáló/megosztás"
+
+msgid "{} öğe"
+msgstr "{} elem"
+
+msgid "(görsel çözülemedi)"
+msgstr "(a kép nem olvasható)"
+
+msgid "Klasör\n{} öğe\nToplam: {}"
+msgstr "Mappa\n{} elem\nÖsszesen: {}"
+
+msgid "PDF belgesi\nBoyut: {}\n(önizleme için poppler-utils ya da ghostscript kurun)"
+msgstr "PDF-dokumentum\nMéret: {}\n(előnézethez telepítse: poppler-utils vagy ghostscript)"
+
+msgid "Video\nBoyut: {}\n(önizleme için ffmpegthumbnailer ya da ffmpeg kurun)"
+msgstr "Videó\nMéret: {}\n(előnézethez telepítse: ffmpegthumbnailer vagy ffmpeg)"
+
+msgid "Ses dosyası"
+msgstr "Hangfájl"
+
+msgid "Arşiv"
+msgstr "Archívum"
+
+msgid "Dosya"
+msgstr "Fájl"
+
+msgid "{}\nBoyut: {}"
+msgstr "{}\nMéret: {}"
+
+msgid "Önizleme yok: erişim reddedildi"
+msgstr "Nincs előnézet: hozzáférés megtagadva"
+
+msgid "Bu dosya türü için önizleme yok"
+msgstr "Ehhez a fájltípushoz nincs előnézet"
+
+msgid "Önizleme yok: dosya okunamadı ({})"
+msgstr "Nincs előnézet: a fájl nem olvasható ({})"
+
+msgid "İzinler okunamadı"
+msgstr "Az engedélyek nem olvashatók"
+
+msgid "İzinler güncellendi"
+msgstr "Engedélyek módosítva"
+
+msgid "İzin reddedildi — bu dosya size ait değil. Yönetici olarak'ı kullanın."
+msgstr "Nincs jogosultság — ez a fájl nem az Öné. Használja: „Rendszergazdaként”."
+
+msgid "chmod başarısız: {}"
+msgstr "a chmod sikertelen: {}"
+
+msgid "Yükseltilecek bir şey yok"
+msgstr "Nincs emelt jogú tennivaló"
+
+msgid "İzinler güncellendi (yükseltildi)"
+msgstr "Engedélyek módosítva (rendszergazdaként)"
+
+msgid "Yükseltme başarısız: {}"
+msgstr "A jogosultság emelése sikertelen: {}"
+
+msgid "{} açılıyor…"
+msgstr "{} megnyitása…"
+
+msgid "Arşiv okunamadı: {}"
+msgstr "Az archívum nem olvasható: {}"
+
+msgid "{} çıkarıldı"
+msgstr "{} kicsomagolva"
+
+msgid "Yükleniyor…"
+msgstr "Betöltés…"
+
+msgid "Klasör açılamadı: {}"
+msgstr "A mappa nem nyitható meg: {}"
+
+msgid "indeksli"
+msgstr "indexből"
+
+msgid "dosyada"
+msgstr "fájlban"
+
+msgid "tarandı"
+msgstr "átnézve"
+
+msgid "\"{}\" için {} sonuç ({})"
+msgstr "{1} találat erre: \"{0}\" ({2})"
+
+msgid "Taranıyor…"
+msgstr "Átnézés…"
+
+msgid "{} arşiv"
+msgstr "{} archívum"
+
+msgid "Son dosyalar aranıyor…"
+msgstr "Legutóbbi fájlok keresése…"
+
+msgid "{} son dosya (son 30 gün)"
+msgstr "{} legutóbbi fájl (elmúlt 30 nap)"
+
+msgid "Yeni Klasör"
+msgstr "Új mappa"
+
+msgid "Oluşturma başarısız: {}"
+msgstr "A létrehozás sikertelen: {}"
+
+msgid "Seçim yok"
+msgstr "Nincs kijelölés"
+
+msgid "“{}” kalıcı olarak silinsin mi? Ağ paylaşımlarında çöp yok; geri alınamaz."
+msgstr "Véglegesen törli: „{}”? A hálózati megosztásokon nincs kuka; nem vonható vissza."
+
+msgid "{} öğe kalıcı olarak silinsin mi? Ağ paylaşımlarında çöp yok; geri alınamaz."
+msgstr "Véglegesen töröl {} elemet? A hálózati megosztásokon nincs kuka; nem vonható vissza."
+
+msgid "Kalıcı olarak sil"
+msgstr "Végleges törlés"
+
+msgid "“{}” çöpe taşınsın mı?"
+msgstr "A kukába helyezi: „{}”?"
+
+msgid "{} öğe çöpe taşınsın mı?"
+msgstr "A kukába helyez {} elemet?"
+
+msgid "Çöpe taşı"
+msgstr "Kukába"
+
+msgid "{} öğe çöpe taşındı"
+msgstr "{} elem a kukába került"
+
+msgid "Çöpe atma başarısız: {}"
+msgstr "A kukába helyezés sikertelen: {}"
+
+msgid "Siliniyor…"
+msgstr "Törlés…"
+
+msgid "{} öğe silindi"
+msgstr "{} elem törölve"
+
+msgid "Silme başarısız: {}"
+msgstr "A törlés sikertelen: {}"
+
+msgid "Geri al"
+msgstr "Visszavonás"
+
+msgid "{} öğe geri yüklendi"
+msgstr "{} elem visszaállítva"
+
+msgid "Geri alma başarısız: {}"
+msgstr "A visszavonás sikertelen: {}"
+
+msgid "Sıkıştırılacak öğeleri seçin"
+msgstr "Jelölje ki a tömörítendő elemeket"
+
+msgid "Bir dosya adı girin (\"/\" içeremez)."
+msgstr "Adjon meg fájlnevet (\"/\" nélkül)."
+
+msgid "“{}” zaten var; başka bir ad seçin."
+msgstr "„{}” már létezik; válasszon másik nevet."
+
+msgid "Sıkıştırılıyor…"
+msgstr "Tömörítés…"
+
+msgid "Sıkıştırma iptal edildi"
+msgstr "Tömörítés megszakítva"
+
+msgid "{} öğe sıkıştırıldı → {}"
+msgstr "{} elem tömörítve → {}"
+
+msgid "Sıkıştırma başarısız: {}"
+msgstr "A tömörítés sikertelen: {}"
+
+msgid "güvensiz arşiv öğesi, çıkarma durduruldu"
+msgstr "nem biztonságos elem az archívumban, kicsomagolás leállítva"
+
+msgid "arşiv parola korumalı"
+msgstr "az archívum jelszóval védett"
+
+msgid "desteklenmeyen arşiv biçimi"
+msgstr "nem támogatott archívumformátum"
+
+msgid "diskte yer kalmadı"
+msgstr "nincs több hely a lemezen"
+
+msgid "disk kotası doldu"
+msgstr "betelt a lemezkvóta"
+
+msgid "disk salt okunur"
+msgstr "a lemez csak olvasható"
+
+msgid "dosya bu disk için çok büyük"
+msgstr "a fájl túl nagy ehhez a lemezhez"
+
+msgid "izin yok"
+msgstr "nincs jogosultság"
+
+msgid "dosya bulunamadı"
+msgstr "a fájl nem található"
+
+msgid "Arşiv seçilmedi"
+msgstr "Nincs kijelölt archívum"
+
+msgid "Hazırlanıyor…"
+msgstr "Előkészítés…"
+
+msgid "{} arşiv çıkarıldı"
+msgstr "{} archívum kicsomagolva"
+
+msgid "{}/{} çıkarıldı — {}: {}"
+msgstr "{}/{} kicsomagolva — {}: {}"
+
+msgid "Yapılacak bir şey yok (aynı konum)"
+msgstr "Nincs tennivaló (ugyanaz a hely)"
+
+msgid "{} öğe taşınıyor → {} (#{})"
+msgstr "{} elem áthelyezése → {} (#{})"
+
+msgid "{} öğe kesildi (sistem panosuna da) — Bir klasöre yapıştırın"
+msgstr "{} elem kivágva (a rendszervágólapra is) — illessze be egy mappába"
+
+msgid "{} öğe kesildi — Bir klasöre yapıştırın"
+msgstr "{} elem kivágva — illessze be egy mappába"
+
+msgid "{} öğe kopyalandı (sistem panosuna da) — Bir klasöre yapıştırın"
+msgstr "{} elem másolva (a rendszervágólapra is) — illessze be egy mappába"
+
+msgid "{} öğe kopyalandı — Bir klasöre yapıştırın"
+msgstr "{} elem másolva — illessze be egy mappába"
+
+msgid "Pano boş"
+msgstr "A vágólap üres"
+
+msgid "Aktarım #{} başladı"
+msgstr "#{} átvitel elindult"
+
+msgid "Geri yüklenecek öğeleri seçin"
+msgstr "Jelölje ki a visszaállítandó elemeket"
+
+msgid "{} öğe geri yüklendi; aynı yerden silinmiş {} eski kopya çöpte kaldı"
+msgstr "{} elem visszaállítva; {} régi, ugyanonnan törölt másolat a kukában maradt"
+
+msgid "Geri yükleme başarısız: {}"
+msgstr "A visszaállítás sikertelen: {}"
+
+msgid "Çöpü boşalt"
+msgstr "Kuka ürítése"
+
+msgid "Çöpteki tüm öğeler kalıcı olarak silinecek. Bu işlem geri alınamaz."
+msgstr "A kuka minden eleme véglegesen törlődik. Nem vonható vissza."
+
+msgid "Çöp boşaltıldı"
+msgstr "Kuka kiürítve"
+
+msgid "Boşaltma başarısız: {}"
+msgstr "Az ürítés sikertelen: {}"
+
+msgid "Sertifika kaydedilemedi: {}"
+msgstr "A tanúsítvány nem menthető: {}"
+
+msgid "{} sunucusunun sertifikası tanınmış bir yetkiliyle doğrulanamadı (sunucunun kendi sertifikası olabilir).\n\nSHA-256:\n{}\n\nYalnızca sunucunun yöneticisi bu parmak izini doğruluyorsa güvenin."
+msgstr "A(z) {} kiszolgáló tanúsítványát nem sikerült ismert hitelesítőnél ellenőrizni (lehet a kiszolgáló saját tanúsítványa).\n\nSHA-256:\n{}\n\nCsak akkor bízzon benne, ha a kiszolgáló rendszergazdája megerősíti ezt az ujjlenyomatot."
+
+msgid "Sertifika doğrulanamadı"
+msgstr "Tanúsítvány nincs ellenőrizve"
+
+msgid "Güven ve bağlan"
+msgstr "Megbízom benne, kapcsolódás"
+
+msgid "Çöp"
+msgstr "Kuka"
+
+msgid "Çöp — {} öğe"
+msgstr "Kuka — {} elem"
+
+msgid "Klasörün bulunduğu aygıt kaldırıldı"
+msgstr "A mappát tartalmazó eszközt eltávolították"
+
+msgid "USB Depolama"
+msgstr "USB-tároló"
+
+msgid "Sistem dili"
+msgstr "Rendszernyelv"
+
+msgid " dosya"
+msgstr " fájl"
+
+msgid "Bağlan"
+msgstr "Kapcsolódás"
+
+msgid "İçe Aktar…"
+msgstr "Importálás…"
+
+msgid "Önizleme"
+msgstr "Előnézet"
+
+msgid "Önizleme ✓"
+msgstr "Előnézet ✓"
+
+msgid "Ara…"
+msgstr "Keresés…"
+
+msgid "Dosyalarda ara…"
+msgstr "Keresés a fájlokban…"
+
+msgid "Dosya içinde"
+msgstr "Fájlokban"
+
+msgid "YERLER"
+msgstr "HELYEK"
+
+msgid "AYGITLAR"
+msgstr "ESZKÖZÖK"
+
+msgid "AĞ"
+msgstr "HÁLÓZAT"
+
+msgid "İzinler: "
+msgstr "Engedélyek: "
+
+msgid "Çalıştırma iznini değiştir"
+msgstr "Futtatási jog módosítása"
+
+msgid "Yönetici olarak"
+msgstr "Rendszergazdaként"
+
+msgid "Aktarımlar"
+msgstr "Átvitelek"
+
+msgid "Bitenleri temizle"
+msgstr "Befejezettek törlése"
+
+msgid "Sunucuya bağlan"
+msgstr "Kapcsolódás kiszolgálóhoz"
+
+msgid "Adres"
+msgstr "Cím"
+
+msgid "Parola"
+msgstr "Jelszó"
+
+msgid "Kullanıcı adı (isteğe bağlı)"
+msgstr "Felhasználónév (nem kötelező)"
+
+msgid "smb://sunucu/paylaşım"
+msgstr "smb://kiszolgáló/megosztás"
+
+msgid "Yol veya smb://sunucu/paylaşım"
+msgstr "Útvonal vagy smb://kiszolgáló/megosztás"
+
+msgid "Parolayı anahtarlıkta sakla"
+msgstr "Jelszó tárolása a kulcstartóban"
+
+msgid "İptal"
+msgstr "Mégse"
+
+msgid "Aç"
+msgstr "Megnyitás"
+
+msgid "Klasörü aç"
+msgstr "Mappa megnyitása"
+
+msgid "Kopyala"
+msgstr "Másolás"
+
+msgid "Kes"
+msgstr "Kivágás"
+
+msgid "Sıkıştır"
+msgstr "Tömörítés"
+
+msgid "Derleme çıktılarını ve önbellekleri hariç tut"
+msgstr "Fordítási kimenetek és gyorsítótárak kihagyása"
+
+msgid "Ek olarak hariç tut"
+msgstr "További kihagyandók"
+
+msgid "örn. *.img, .git"
+msgstr "pl. *.img, .git"
+
+msgid "Arşiv adı"
+msgstr "Archívum neve"
+
+msgid "Yeniden adlandır…"
+msgstr "Átnevezés…"
+
+msgid "Buraya çıkar"
+msgstr "Kicsomagolás ide"
+
+msgid "Yeniden adlandır"
+msgstr "Átnevezés"
+
+msgid "Ayarlar"
+msgstr "Beállítások"
+
+msgid "HAKKINDA"
+msgstr "NÉVJEGY"
+
+msgid "BacakOS dosya yöneticisi — GPL-3.0"
+msgstr "BacakOS fájlkezelő — GPL-3.0"
+
+msgid "Gizli dosyaları göster"
+msgstr "Rejtett fájlok megjelenítése"
+
+msgid "Koyu tema"
+msgstr "Sötét téma"
+
+msgid "Varsayılan görünüm"
+msgstr "Alapértelmezett nézet"
+
+msgid "Dil"
+msgstr "Nyelv"
+
+msgid "Kapat"
+msgstr "Bezárás"
+
+msgid "Birlikte Aç…"
+msgstr "Megnyitás ezzel…"
+
+msgid "Varsayılan yap"
+msgstr "Legyen alapértelmezett"
+
+msgid "Yapıştır"
+msgstr "Beillesztés"
+
+msgid "Seç"
+msgstr "Kiválasztás"
+
+msgid "Üst"
+msgstr "Fel"
+
+msgid "Ana dizin"
+msgstr "Saját mappa"
+
+msgid "Yenile"
+msgstr "Frissítés"
+
+msgid "Yakınlaştır"
+msgstr "Nagyítás"
+
+msgid "Uzaklaştır"
+msgstr "Kicsinyítés"
+
+msgid "Duraklat"
+msgstr "Szünet"
+
+msgid "Devam et"
+msgstr "Folytatás"
+
+msgid "Çıkar"
+msgstr "Kiadás"
+
+msgid "Yolu düzenle"
+msgstr "Útvonal szerkesztése"
+
+msgid "Son Dosyalar"
+msgstr "Legutóbbi fájlok"
+
+msgid "KATEGORİLER"
+msgstr "KATEGÓRIÁK"
+
+msgid "Görseller"
+msgstr "Képek"
+
+msgid "Ses"
+msgstr "Hang"
+
+msgid "Videolar"
+msgstr "Videók"
+
+msgid "Belgeler"
+msgstr "Dokumentumok"
+
+msgid "İndirilenler"
+msgstr "Letöltések"
+
+msgid "Arşivler"
+msgstr "Archívumok"
+
+msgid "Boyut"
+msgstr "Méret"
+
+msgid "Tür"
+msgstr "Típus"
+
+msgid "Tarih"
+msgstr "Dátum"
+
+msgid "Taşı"
+msgstr "Áthelyezés"
+
+msgid "Sil"
+msgstr "Törlés"
+
+msgid "Daha Fazla"
+msgstr "Több"
+
+msgid "Çıkart"
+msgstr "Kicsomagolás"
+
+msgid "Geri Yükle"
+msgstr "Visszaállítás"
+
+msgid "Çöpü Boşalt"
+msgstr "Kuka ürítése"
+
+msgid "Dahili Depolama"
+msgstr "Belső tárhely"
+
+msgid "Klasör"
+msgstr "Mappa"
+
+msgid "MP3 sesi"
+msgstr "MP3 hang"
+
+msgid "FLAC sesi"
+msgstr "FLAC hang"
+
+msgid "OGG sesi"
+msgstr "OGG hang"
+
+msgid "WAV sesi"
+msgstr "WAV hang"
+
+msgid "AAC sesi"
+msgstr "AAC hang"
+
+msgid "M4A sesi"
+msgstr "M4A hang"
+
+msgid "Opus sesi"
+msgstr "Opus hang"
+
+msgid "MP4 videosu"
+msgstr "MP4 videó"
+
+msgid "MKV videosu"
+msgstr "MKV videó"
+
+msgid "AVI videosu"
+msgstr "AVI videó"
+
+msgid "MOV videosu"
+msgstr "MOV videó"
+
+msgid "WebM videosu"
+msgstr "WebM videó"
+
+msgid "JPEG görüntüsü"
+msgstr "JPEG kép"
+
+msgid "PNG görüntüsü"
+msgstr "PNG kép"
+
+msgid "GIF görüntüsü"
+msgstr "GIF kép"
+
+msgid "WebP görüntüsü"
+msgstr "WebP kép"
+
+msgid "SVG görüntüsü"
+msgstr "SVG kép"
+
+msgid "PDF belgesi"
+msgstr "PDF-dokumentum"
+
+msgid "Word belgesi"
+msgstr "Word-dokumentum"
+
+msgid "Excel çalışma sayfası"
+msgstr "Excel-munkafüzet"
+
+msgid "Sunum"
+msgstr "Bemutató"
+
+msgid "ZIP arşivi"
+msgstr "ZIP archívum"
+
+msgid "7-Zip arşivi"
+msgstr "7-Zip archívum"
+
+msgid "RAR arşivi"
+msgstr "RAR archívum"
+
+msgid "Debian paketi"
+msgstr "Debian csomag"
+
+msgid "RPM paketi"
+msgstr "RPM csomag"
+
+msgid "Metin dosyası"
+msgstr "Szövegfájl"
+
+msgid "Günlük dosyası"
+msgstr "Naplófájl"
+
+msgid "Kabuk betiği"
+msgstr "Shell-parancsfájl"
+
+msgid "Rust kaynağı"
+msgstr "Rust-forráskód"
+
+msgid "Python betiği"
+msgstr "Python-parancsfájl"
+
+msgid "JavaScript"
+msgstr "JavaScript"
+
+msgid "TypeScript"
+msgstr "TypeScript"
+
+msgid "HTML belgesi"
+msgstr "HTML-dokumentum"
+
+msgid "CSS dosyası"
+msgstr "CSS-fájl"
+
+msgid "JSON verisi"
+msgstr "JSON-adatok"
+
+msgid "XML belgesi"
+msgstr "XML-dokumentum"
+
+msgid "Yapılandırma dosyası"
+msgstr "Beállítófájl"
+
+msgid "Altay"
+msgstr "Altay"
+
+msgid "Dosya Yöneticisi"
+msgstr "Fájlkezelő"
+
+msgid "Modern, dokunmatik dostu, korumalı dosya yöneticisi"
+msgstr "Korszerű, érintésbarát, védett fájlkezelő"

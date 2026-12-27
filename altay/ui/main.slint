@@ -158,6 +158,8 @@ export global Icons {
 // ---- Localization -----------------------------------------------------------
 
 export global L {
+    in property <string> system-language: "Sistem dili";
+    in property <string> files-suffix: " dosya";
     in property <string> connect: "Bağlan";
     in property <string> import: "İçe Aktar";
     in property <string> preview: "Önizleme";
@@ -904,10 +906,14 @@ export component MainWindow inherits Window {
     in property <string> app-version;
     callback open-link(string);
     in-out property <bool> show-hidden-pref: false;
-    in-out property <string> lang: "tr";
+    // Dil seçimi: 0 = sistem dili, sonra SDK'nın dil listesi.
+    in property <[string]> lang-names;
+    in property <int> lang-index;
+    in property <string> lang-active;
+    property <bool> show-languages: false;
     callback set-show-hidden(bool);
     callback set-dark(bool);
-    callback set-language(string);
+    callback set-language(int);
     in property <[AppModel]> open-with-apps;
     in-out property <bool> show-open-with: false;
     in-out property <bool> ow-set-default: false;
@@ -1590,7 +1596,7 @@ export component MainWindow inherits Window {
                             Text {
                                 text: root.archive-load-fraction > 0
                                     ? Math.round(root.archive-load-fraction * 100) + "%"
-                                    : root.archive-loaded-count + " dosya";
+                                    : root.archive-loaded-count + L.files-suffix;
                                 color: Theme.accent;
                                 font-size: 11px;
                                 vertical-alignment: center;
@@ -1790,12 +1796,13 @@ export component MainWindow inherits Window {
                     checked: Theme.dark;
                     toggled => { Theme.dark = self.checked; root.set-dark(self.checked); }
                 }
-                Text { text: L.language; color: Theme.text-dim; font-size: 12px; }
+                Text { text: L.language + (L.language == "Language" ? "" : " / Language"); color: Theme.text-dim; font-size: 12px; }
                 HorizontalLayout {
-                    spacing: 8px; alignment: start;
-                    Button { text: "English"; primary: root.lang == "en"; clicked => { root.set-language("en"); } }
-                    Button { text: "Türkçe";  primary: root.lang == "tr"; clicked => { root.set-language("tr"); } }
-                    Button { text: "Español"; primary: root.lang == "es"; clicked => { root.set-language("es"); } }
+                    alignment: start;
+                    Button {
+                        text: root.lang-active + "  ▾";
+                        clicked => { root.show-languages = true; }
+                    }
                 }
                 Text { text: L.about; color: Theme.text-dim; font-size: 12px; }
                 HorizontalLayout {
@@ -1832,6 +1839,48 @@ export component MainWindow inherits Window {
                     alignment: end;
                     Button { text: L.close; clicked => { root.show-settings = false; } }
                 }
+            }
+        }
+    }
+
+    // ---- Language list ----
+    if show-languages : Rectangle {
+        width: root.width; height: root.height;
+        background: #00000099;
+        TouchArea { clicked => { root.show-languages = false; } }
+        Rectangle {
+            property <int> cols: root.width < 560px ? 2 : 4;
+            property <length> cell-w: (self.width - 32px - (self.cols - 1) * 8px) / self.cols;
+            property <length> cell-h: min(48px, (self.height - 32px - 56px) / Math.ceil(root.lang-names.length / self.cols) - 6px);
+            width: min(720px, root.width - 16px);
+            height: min(root.height - 16px, 88px + Math.ceil(root.lang-names.length / self.cols) * 54px);
+            x: (parent.width - self.width) / 2;
+            y: (parent.height - self.height) / 2;
+            background: Theme.surface;
+            border-radius: 14px;
+            TouchArea {}
+            for name[i] in root.lang-names : Rectangle {
+                x: 16px + Math.mod(i, parent.cols) * (parent.cell-w + 8px);
+                y: 16px + Math.floor(i / parent.cols) * (parent.cell-h + 6px);
+                width: parent.cell-w; height: parent.cell-h;
+                border-radius: 10px;
+                background: i == root.lang-index ? Theme.accent : Theme.bg;
+                Text {
+                    width: parent.width - 8px; height: parent.height;
+                    x: 4px;
+                    text: i == 0 ? L.system-language : name;
+                    color: i == root.lang-index ? white : Theme.text;
+                    font-size: 14px;
+                    horizontal-alignment: center; vertical-alignment: center;
+                    overflow: elide;
+                }
+                TouchArea { clicked => { root.set-language(i); root.show-languages = false; } }
+            }
+            Button {
+                x: (parent.width - self.width) / 2;
+                y: parent.height - self.height - 14px;
+                text: L.close;
+                clicked => { root.show-languages = false; }
             }
         }
     }

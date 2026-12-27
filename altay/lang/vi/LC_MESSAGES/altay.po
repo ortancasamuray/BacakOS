@@ -1,0 +1,753 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: vi\n"
+
+msgid "7z bulunamadı — `sudo apt install p7zip-full` komutuyla kurabilirsiniz"
+msgstr "Không tìm thấy 7z — có thể cài bằng `sudo apt install p7zip-full`"
+
+msgid "7z çıkarma işlemi başarısız"
+msgstr "giải nén bằng 7z thất bại"
+
+msgid "7z başarısız"
+msgstr "7z thất bại"
+
+msgid "tek dosya sıkıştırıcılar yalnızca bir dosya alır"
+msgstr "trình nén một tệp chỉ nhận một tệp"
+
+msgid "{} başlatılamadı: {}"
+msgstr "không khởi chạy được {}: {}"
+
+msgid "{} başarısız"
+msgstr "{} thất bại"
+
+msgid "compress başlatılamadı: {}"
+msgstr "không khởi chạy được compress: {}"
+
+msgid "Bağlanıyor…"
+msgstr "Đang kết nối…"
+
+msgid "Bağlama başarısız: {}"
+msgstr "Gắn thất bại: {}"
+
+msgid "Çıkarılıyor…"
+msgstr "Đang tháo…"
+
+msgid "Çıkarıldı"
+msgstr "Đã tháo"
+
+msgid "Çıkarma başarısız: {}"
+msgstr "Tháo thất bại: {}"
+
+msgid "Erişim reddedildi: {}"
+msgstr "Truy cập bị từ chối: {}"
+
+msgid "Geçersiz ağ adresi: {}"
+msgstr "Địa chỉ mạng không hợp lệ: {}"
+
+msgid "{} sunucusuna bağlanılıyor…"
+msgstr "Đang kết nối tới máy chủ {}…"
+
+msgid "İçe aktarılan yok"
+msgstr "Không nhập được gì"
+
+msgid "{} öğe içe aktarıldı"
+msgstr "Đã nhập {} mục"
+
+msgid "{}/{} içe aktarıldı — {}"
+msgstr "Đã nhập {}/{} — {}"
+
+msgid "Bu dosya için uygulama bulunamadı"
+msgstr "Không tìm thấy ứng dụng cho tệp này"
+
+msgid "“{}” şununla aç"
+msgstr "Mở “{}” bằng"
+
+msgid "{} ile açılıyor…"
+msgstr "Đang mở bằng {}…"
+
+msgid "Açma başarısız: {}"
+msgstr "Không mở được: {}"
+
+msgid "{} olarak yeniden adlandırıldı"
+msgstr "Đã đổi tên thành {}"
+
+msgid "Yeniden adlandırma başarısız: {}"
+msgstr "Không đổi tên được: {}"
+
+msgid "Yeniden adlandırmak için bir öğe seçin (F2)"
+msgstr "Chọn một mục để đổi tên (F2)"
+
+msgid "NFS paylaşımları için gvfs-backends paketi gerekli"
+msgstr "Chia sẻ NFS cần gói gvfs-backends"
+
+msgid "Sunucu bağlantıyı reddetti (hizmet çalışıyor mu?)"
+msgstr "Máy chủ từ chối kết nối (dịch vụ có đang chạy không?)"
+
+msgid "Sunucu zamanında yanıt vermedi"
+msgstr "Máy chủ không phản hồi kịp thời"
+
+msgid "Sunucuya ulaşılamıyor: {}"
+msgstr "Không liên lạc được với máy chủ: {}"
+
+msgid "Kullanıcı adı ya da parola yanlış"
+msgstr "Sai tên người dùng hoặc mật khẩu"
+
+msgid "Parolayı girin"
+msgstr "Nhập mật khẩu"
+
+msgid "Sunucunun sertifikası kabul edilmedi"
+msgstr "Chứng chỉ của máy chủ không được chấp nhận"
+
+msgid "Sunucuda “{}” adlı paylaşım yok (smb://sunucu/ paylaşımları listeler)"
+msgstr "Trên máy chủ không có chia sẻ “{}” (smb://máy-chủ/ liệt kê các chia sẻ)"
+
+msgid "Sunucu şifreleme (TLS) sunmuyor; şifresiz bağlanmak için ftp:// kullanın"
+msgstr "Máy chủ không hỗ trợ mã hóa (TLS); để kết nối không mã hóa hãy dùng ftp://"
+
+msgid "Sunucunun sertifikası daha önce kabul edilenden farklı — güvenlik için bağlanılmadı (~/.config/altay/known_certs)"
+msgstr "Chứng chỉ của máy chủ khác với chứng chỉ đã chấp nhận trước đây — không kết nối vì lý do bảo mật (~/.config/altay/known_certs)"
+
+msgid "Sunucunun kimlik anahtarı değişmiş — güvenlik için bağlanılmadı (~/.ssh/known_hosts)"
+msgstr "Khóa định danh của máy chủ đã đổi — không kết nối vì lý do bảo mật (~/.ssh/known_hosts)"
+
+msgid "Bağlanılamadı"
+msgstr "Không kết nối được"
+
+msgid "Bağlanılamadı: {}"
+msgstr "Không kết nối được: {}"
+
+msgid "Paylaşım bağlandı ama klasörü bulunamadı"
+msgstr "Đã kết nối chia sẻ nhưng không tìm thấy thư mục"
+
+msgid "Geçersiz adres — smb://sunucu/paylaşım biçiminde yazın"
+msgstr "Địa chỉ không hợp lệ — hãy viết smb://máy-chủ/chia-sẻ"
+
+msgid "{} öğe"
+msgstr "{} mục"
+
+msgid "(görsel çözülemedi)"
+msgstr "(không đọc được hình ảnh)"
+
+msgid "Klasör\n{} öğe\nToplam: {}"
+msgstr "Thư mục\n{} mục\nTổng: {}"
+
+msgid "PDF belgesi\nBoyut: {}\n(önizleme için poppler-utils ya da ghostscript kurun)"
+msgstr "Tài liệu PDF\nKích thước: {}\n(để xem trước, hãy cài poppler-utils hoặc ghostscript)"
+
+msgid "Video\nBoyut: {}\n(önizleme için ffmpegthumbnailer ya da ffmpeg kurun)"
+msgstr "Video\nKích thước: {}\n(để xem trước, hãy cài ffmpegthumbnailer hoặc ffmpeg)"
+
+msgid "Ses dosyası"
+msgstr "Tệp âm thanh"
+
+msgid "Arşiv"
+msgstr "Tệp nén"
+
+msgid "Dosya"
+msgstr "Tệp"
+
+msgid "{}\nBoyut: {}"
+msgstr "{}\nKích thước: {}"
+
+msgid "Önizleme yok: erişim reddedildi"
+msgstr "Không xem trước được: truy cập bị từ chối"
+
+msgid "Bu dosya türü için önizleme yok"
+msgstr "Không có xem trước cho loại tệp này"
+
+msgid "Önizleme yok: dosya okunamadı ({})"
+msgstr "Không xem trước được: không đọc được tệp ({})"
+
+msgid "İzinler okunamadı"
+msgstr "Không đọc được quyền"
+
+msgid "İzinler güncellendi"
+msgstr "Đã cập nhật quyền"
+
+msgid "İzin reddedildi — bu dosya size ait değil. Yönetici olarak'ı kullanın."
+msgstr "Không đủ quyền — tệp này không phải của bạn. Hãy dùng “Với quyền quản trị”."
+
+msgid "chmod başarısız: {}"
+msgstr "chmod thất bại: {}"
+
+msgid "Yükseltilecek bir şey yok"
+msgstr "Không có gì cần làm với quyền cao hơn"
+
+msgid "İzinler güncellendi (yükseltildi)"
+msgstr "Đã cập nhật quyền (với quyền quản trị)"
+
+msgid "Yükseltme başarısız: {}"
+msgstr "Không nâng được quyền: {}"
+
+msgid "{} açılıyor…"
+msgstr "Đang mở {}…"
+
+msgid "Arşiv okunamadı: {}"
+msgstr "Không đọc được tệp nén: {}"
+
+msgid "{} çıkarıldı"
+msgstr "Đã giải nén {}"
+
+msgid "Yükleniyor…"
+msgstr "Đang tải…"
+
+msgid "Klasör açılamadı: {}"
+msgstr "Không mở được thư mục: {}"
+
+msgid "indeksli"
+msgstr "theo chỉ mục"
+
+msgid "dosyada"
+msgstr "trong tệp"
+
+msgid "tarandı"
+msgstr "đã quét"
+
+msgid "\"{}\" için {} sonuç ({})"
+msgstr "{1} kết quả cho \"{0}\" ({2})"
+
+msgid "Taranıyor…"
+msgstr "Đang quét…"
+
+msgid "{} arşiv"
+msgstr "{} tệp nén"
+
+msgid "Son dosyalar aranıyor…"
+msgstr "Đang tìm tệp gần đây…"
+
+msgid "{} son dosya (son 30 gün)"
+msgstr "{} tệp gần đây (30 ngày qua)"
+
+msgid "Yeni Klasör"
+msgstr "Thư mục mới"
+
+msgid "Oluşturma başarısız: {}"
+msgstr "Không tạo được: {}"
+
+msgid "Seçim yok"
+msgstr "Chưa chọn gì"
+
+msgid "“{}” kalıcı olarak silinsin mi? Ağ paylaşımlarında çöp yok; geri alınamaz."
+msgstr "Xóa vĩnh viễn “{}”? Chia sẻ mạng không có thùng rác; không thể hoàn tác."
+
+msgid "{} öğe kalıcı olarak silinsin mi? Ağ paylaşımlarında çöp yok; geri alınamaz."
+msgstr "Xóa vĩnh viễn {} mục? Chia sẻ mạng không có thùng rác; không thể hoàn tác."
+
+msgid "Kalıcı olarak sil"
+msgstr "Xóa vĩnh viễn"
+
+msgid "“{}” çöpe taşınsın mı?"
+msgstr "Chuyển “{}” vào thùng rác?"
+
+msgid "{} öğe çöpe taşınsın mı?"
+msgstr "Chuyển {} mục vào thùng rác?"
+
+msgid "Çöpe taşı"
+msgstr "Chuyển vào thùng rác"
+
+msgid "{} öğe çöpe taşındı"
+msgstr "Đã chuyển {} mục vào thùng rác"
+
+msgid "Çöpe atma başarısız: {}"
+msgstr "Không chuyển được vào thùng rác: {}"
+
+msgid "Siliniyor…"
+msgstr "Đang xóa…"
+
+msgid "{} öğe silindi"
+msgstr "Đã xóa {} mục"
+
+msgid "Silme başarısız: {}"
+msgstr "Không xóa được: {}"
+
+msgid "Geri al"
+msgstr "Hoàn tác"
+
+msgid "{} öğe geri yüklendi"
+msgstr "Đã khôi phục {} mục"
+
+msgid "Geri alma başarısız: {}"
+msgstr "Không hoàn tác được: {}"
+
+msgid "Sıkıştırılacak öğeleri seçin"
+msgstr "Chọn các mục cần nén"
+
+msgid "Bir dosya adı girin (\"/\" içeremez)."
+msgstr "Nhập tên tệp (không có \"/\")."
+
+msgid "“{}” zaten var; başka bir ad seçin."
+msgstr "“{}” đã tồn tại; hãy chọn tên khác."
+
+msgid "Sıkıştırılıyor…"
+msgstr "Đang nén…"
+
+msgid "Sıkıştırma iptal edildi"
+msgstr "Đã hủy nén"
+
+msgid "{} öğe sıkıştırıldı → {}"
+msgstr "Đã nén {} mục → {}"
+
+msgid "Sıkıştırma başarısız: {}"
+msgstr "Nén thất bại: {}"
+
+msgid "güvensiz arşiv öğesi, çıkarma durduruldu"
+msgstr "mục không an toàn trong tệp nén, đã dừng giải nén"
+
+msgid "arşiv parola korumalı"
+msgstr "tệp nén được bảo vệ bằng mật khẩu"
+
+msgid "desteklenmeyen arşiv biçimi"
+msgstr "định dạng nén không được hỗ trợ"
+
+msgid "diskte yer kalmadı"
+msgstr "ổ đĩa hết dung lượng"
+
+msgid "disk kotası doldu"
+msgstr "hết hạn mức ổ đĩa"
+
+msgid "disk salt okunur"
+msgstr "ổ đĩa chỉ đọc"
+
+msgid "dosya bu disk için çok büyük"
+msgstr "tệp quá lớn đối với ổ đĩa này"
+
+msgid "izin yok"
+msgstr "không có quyền"
+
+msgid "dosya bulunamadı"
+msgstr "không tìm thấy tệp"
+
+msgid "Arşiv seçilmedi"
+msgstr "Chưa chọn tệp nén"
+
+msgid "Hazırlanıyor…"
+msgstr "Đang chuẩn bị…"
+
+msgid "{} arşiv çıkarıldı"
+msgstr "Đã giải nén {} tệp nén"
+
+msgid "{}/{} çıkarıldı — {}: {}"
+msgstr "Đã giải nén {}/{} — {}: {}"
+
+msgid "Yapılacak bir şey yok (aynı konum)"
+msgstr "Không có gì để làm (cùng vị trí)"
+
+msgid "{} öğe taşınıyor → {} (#{})"
+msgstr "Đang chuyển {} mục → {} (số {})"
+
+msgid "{} öğe kesildi (sistem panosuna da) — Bir klasöre yapıştırın"
+msgstr "Đã cắt {} mục (cả vào bảng tạm hệ thống) — hãy dán vào một thư mục"
+
+msgid "{} öğe kesildi — Bir klasöre yapıştırın"
+msgstr "Đã cắt {} mục — hãy dán vào một thư mục"
+
+msgid "{} öğe kopyalandı (sistem panosuna da) — Bir klasöre yapıştırın"
+msgstr "Đã sao chép {} mục (cả vào bảng tạm hệ thống) — hãy dán vào một thư mục"
+
+msgid "{} öğe kopyalandı — Bir klasöre yapıştırın"
+msgstr "Đã sao chép {} mục — hãy dán vào một thư mục"
+
+msgid "Pano boş"
+msgstr "Bảng tạm trống"
+
+msgid "Aktarım #{} başladı"
+msgstr "Đã bắt đầu lượt truyền số {}"
+
+msgid "Geri yüklenecek öğeleri seçin"
+msgstr "Chọn các mục cần khôi phục"
+
+msgid "{} öğe geri yüklendi; aynı yerden silinmiş {} eski kopya çöpte kaldı"
+msgstr "Đã khôi phục {} mục; {} bản cũ bị xóa từ cùng vị trí vẫn ở trong thùng rác"
+
+msgid "Geri yükleme başarısız: {}"
+msgstr "Không khôi phục được: {}"
+
+msgid "Çöpü boşalt"
+msgstr "Dọn thùng rác"
+
+msgid "Çöpteki tüm öğeler kalıcı olarak silinecek. Bu işlem geri alınamaz."
+msgstr "Mọi mục trong thùng rác sẽ bị xóa vĩnh viễn. Không thể hoàn tác."
+
+msgid "Çöp boşaltıldı"
+msgstr "Đã dọn thùng rác"
+
+msgid "Boşaltma başarısız: {}"
+msgstr "Không dọn được: {}"
+
+msgid "Sertifika kaydedilemedi: {}"
+msgstr "Không lưu được chứng chỉ: {}"
+
+msgid "{} sunucusunun sertifikası tanınmış bir yetkiliyle doğrulanamadı (sunucunun kendi sertifikası olabilir).\n\nSHA-256:\n{}\n\nYalnızca sunucunun yöneticisi bu parmak izini doğruluyorsa güvenin."
+msgstr "Không xác minh được chứng chỉ của máy chủ {} với tổ chức được công nhận (có thể là chứng chỉ riêng của máy chủ).\n\nSHA-256:\n{}\n\nChỉ tin cậy nếu quản trị viên máy chủ xác nhận dấu vân tay này."
+
+msgid "Sertifika doğrulanamadı"
+msgstr "Chứng chỉ chưa được xác minh"
+
+msgid "Güven ve bağlan"
+msgstr "Tin cậy và kết nối"
+
+msgid "Çöp"
+msgstr "Thùng rác"
+
+msgid "Çöp — {} öğe"
+msgstr "Thùng rác — {} mục"
+
+msgid "Klasörün bulunduğu aygıt kaldırıldı"
+msgstr "Thiết bị chứa thư mục này đã được tháo"
+
+msgid "USB Depolama"
+msgstr "Bộ nhớ USB"
+
+msgid "Sistem dili"
+msgstr "Ngôn ngữ hệ thống"
+
+msgid " dosya"
+msgstr " tệp"
+
+msgid "Bağlan"
+msgstr "Kết nối"
+
+msgid "İçe Aktar…"
+msgstr "Nhập…"
+
+msgid "Önizleme"
+msgstr "Xem trước"
+
+msgid "Önizleme ✓"
+msgstr "Xem trước ✓"
+
+msgid "Ara…"
+msgstr "Tìm…"
+
+msgid "Dosyalarda ara…"
+msgstr "Tìm trong tệp…"
+
+msgid "Dosya içinde"
+msgstr "Trong tệp"
+
+msgid "YERLER"
+msgstr "VỊ TRÍ"
+
+msgid "AYGITLAR"
+msgstr "THIẾT BỊ"
+
+msgid "AĞ"
+msgstr "MẠNG"
+
+msgid "İzinler: "
+msgstr "Quyền: "
+
+msgid "Çalıştırma iznini değiştir"
+msgstr "Đổi quyền thực thi"
+
+msgid "Yönetici olarak"
+msgstr "Với quyền quản trị"
+
+msgid "Aktarımlar"
+msgstr "Lượt truyền"
+
+msgid "Bitenleri temizle"
+msgstr "Xóa mục đã xong"
+
+msgid "Sunucuya bağlan"
+msgstr "Kết nối tới máy chủ"
+
+msgid "Adres"
+msgstr "Địa chỉ"
+
+msgid "Parola"
+msgstr "Mật khẩu"
+
+msgid "Kullanıcı adı (isteğe bağlı)"
+msgstr "Tên người dùng (tùy chọn)"
+
+msgid "smb://sunucu/paylaşım"
+msgstr "smb://máy-chủ/chia-sẻ"
+
+msgid "Yol veya smb://sunucu/paylaşım"
+msgstr "Đường dẫn hoặc smb://máy-chủ/chia-sẻ"
+
+msgid "Parolayı anahtarlıkta sakla"
+msgstr "Lưu mật khẩu vào chùm khóa"
+
+msgid "İptal"
+msgstr "Hủy"
+
+msgid "Aç"
+msgstr "Mở"
+
+msgid "Klasörü aç"
+msgstr "Mở thư mục"
+
+msgid "Kopyala"
+msgstr "Sao chép"
+
+msgid "Kes"
+msgstr "Cắt"
+
+msgid "Sıkıştır"
+msgstr "Nén"
+
+msgid "Derleme çıktılarını ve önbellekleri hariç tut"
+msgstr "Bỏ qua tệp biên dịch và bộ nhớ đệm"
+
+msgid "Ek olarak hariç tut"
+msgstr "Bỏ qua thêm"
+
+msgid "örn. *.img, .git"
+msgstr "vd: *.img, .git"
+
+msgid "Arşiv adı"
+msgstr "Tên tệp nén"
+
+msgid "Yeniden adlandır…"
+msgstr "Đổi tên…"
+
+msgid "Buraya çıkar"
+msgstr "Giải nén tại đây"
+
+msgid "Yeniden adlandır"
+msgstr "Đổi tên"
+
+msgid "Ayarlar"
+msgstr "Thiết lập"
+
+msgid "HAKKINDA"
+msgstr "GIỚI THIỆU"
+
+msgid "BacakOS dosya yöneticisi — GPL-3.0"
+msgstr "Trình quản lý tệp của BacakOS — GPL-3.0"
+
+msgid "Gizli dosyaları göster"
+msgstr "Hiện tệp ẩn"
+
+msgid "Koyu tema"
+msgstr "Giao diện tối"
+
+msgid "Varsayılan görünüm"
+msgstr "Kiểu xem mặc định"
+
+msgid "Dil"
+msgstr "Ngôn ngữ"
+
+msgid "Kapat"
+msgstr "Đóng"
+
+msgid "Birlikte Aç…"
+msgstr "Mở bằng…"
+
+msgid "Varsayılan yap"
+msgstr "Đặt làm mặc định"
+
+msgid "Yapıştır"
+msgstr "Dán"
+
+msgid "Seç"
+msgstr "Chọn"
+
+msgid "Üst"
+msgstr "Lên trên"
+
+msgid "Ana dizin"
+msgstr "Thư mục cá nhân"
+
+msgid "Yenile"
+msgstr "Tải lại"
+
+msgid "Yakınlaştır"
+msgstr "Phóng to"
+
+msgid "Uzaklaştır"
+msgstr "Thu nhỏ"
+
+msgid "Duraklat"
+msgstr "Tạm dừng"
+
+msgid "Devam et"
+msgstr "Tiếp tục"
+
+msgid "Çıkar"
+msgstr "Tháo"
+
+msgid "Yolu düzenle"
+msgstr "Sửa đường dẫn"
+
+msgid "Son Dosyalar"
+msgstr "Tệp gần đây"
+
+msgid "KATEGORİLER"
+msgstr "DANH MỤC"
+
+msgid "Görseller"
+msgstr "Hình ảnh"
+
+msgid "Ses"
+msgstr "Âm thanh"
+
+msgid "Videolar"
+msgstr "Video"
+
+msgid "Belgeler"
+msgstr "Tài liệu"
+
+msgid "İndirilenler"
+msgstr "Tải xuống"
+
+msgid "Arşivler"
+msgstr "Tệp nén"
+
+msgid "Boyut"
+msgstr "Kích thước"
+
+msgid "Tür"
+msgstr "Loại"
+
+msgid "Tarih"
+msgstr "Ngày"
+
+msgid "Taşı"
+msgstr "Di chuyển"
+
+msgid "Sil"
+msgstr "Xóa"
+
+msgid "Daha Fazla"
+msgstr "Thêm"
+
+msgid "Çıkart"
+msgstr "Giải nén"
+
+msgid "Geri Yükle"
+msgstr "Khôi phục"
+
+msgid "Çöpü Boşalt"
+msgstr "Dọn thùng rác"
+
+msgid "Dahili Depolama"
+msgstr "Bộ nhớ trong"
+
+msgid "Klasör"
+msgstr "Thư mục"
+
+msgid "MP3 sesi"
+msgstr "Âm thanh MP3"
+
+msgid "FLAC sesi"
+msgstr "Âm thanh FLAC"
+
+msgid "OGG sesi"
+msgstr "Âm thanh OGG"
+
+msgid "WAV sesi"
+msgstr "Âm thanh WAV"
+
+msgid "AAC sesi"
+msgstr "Âm thanh AAC"
+
+msgid "M4A sesi"
+msgstr "Âm thanh M4A"
+
+msgid "Opus sesi"
+msgstr "Âm thanh Opus"
+
+msgid "MP4 videosu"
+msgstr "Video MP4"
+
+msgid "MKV videosu"
+msgstr "Video MKV"
+
+msgid "AVI videosu"
+msgstr "Video AVI"
+
+msgid "MOV videosu"
+msgstr "Video MOV"
+
+msgid "WebM videosu"
+msgstr "Video WebM"
+
+msgid "JPEG görüntüsü"
+msgstr "Ảnh JPEG"
+
+msgid "PNG görüntüsü"
+msgstr "Ảnh PNG"
+
+msgid "GIF görüntüsü"
+msgstr "Ảnh GIF"
+
+msgid "WebP görüntüsü"
+msgstr "Ảnh WebP"
+
+msgid "SVG görüntüsü"
+msgstr "Ảnh SVG"
+
+msgid "PDF belgesi"
+msgstr "Tài liệu PDF"
+
+msgid "Word belgesi"
+msgstr "Tài liệu Word"
+
+msgid "Excel çalışma sayfası"
+msgstr "Bảng tính Excel"
+
+msgid "Sunum"
+msgstr "Bài trình chiếu"
+
+msgid "ZIP arşivi"
+msgstr "Tệp nén ZIP"
+
+msgid "7-Zip arşivi"
+msgstr "Tệp nén 7-Zip"
+
+msgid "RAR arşivi"
+msgstr "Tệp nén RAR"
+
+msgid "Debian paketi"
+msgstr "Gói Debian"
+
+msgid "RPM paketi"
+msgstr "Gói RPM"
+
+msgid "Metin dosyası"
+msgstr "Tệp văn bản"
+
+msgid "Günlük dosyası"
+msgstr "Tệp nhật ký"
+
+msgid "Kabuk betiği"
+msgstr "Tập lệnh shell"
+
+msgid "Rust kaynağı"
+msgstr "Mã nguồn Rust"
+
+msgid "Python betiği"
+msgstr "Tập lệnh Python"
+
+msgid "JavaScript"
+msgstr "JavaScript"
+
+msgid "TypeScript"
+msgstr "TypeScript"
+
+msgid "HTML belgesi"
+msgstr "Tài liệu HTML"
+
+msgid "CSS dosyası"
+msgstr "Tệp CSS"
+
+msgid "JSON verisi"
+msgstr "Dữ liệu JSON"
+
+msgid "XML belgesi"
+msgstr "Tài liệu XML"
+
+msgid "Yapılandırma dosyası"
+msgstr "Tệp cấu hình"
+
+msgid "Altay"
+msgstr "Altay"
+
+msgid "Dosya Yöneticisi"
+msgstr "Trình quản lý tệp"
+
+msgid "Modern, dokunmatik dostu, korumalı dosya yöneticisi"
+msgstr "Trình quản lý tệp hiện đại, thân thiện cảm ứng và được bảo vệ"

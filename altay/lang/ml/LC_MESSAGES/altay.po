@@ -1,0 +1,753 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: ml\n"
+
+msgid "7z bulunamadı — `sudo apt install p7zip-full` komutuyla kurabilirsiniz"
+msgstr "7z കണ്ടെത്തിയില്ല — `sudo apt install p7zip-full` ഉപയോഗിച്ച് ഇൻസ്റ്റാൾ ചെയ്യാം"
+
+msgid "7z çıkarma işlemi başarısız"
+msgstr "7z എക്സ്ട്രാക്ഷൻ പരാജയപ്പെട്ടു"
+
+msgid "7z başarısız"
+msgstr "7z പരാജയപ്പെട്ടു"
+
+msgid "tek dosya sıkıştırıcılar yalnızca bir dosya alır"
+msgstr "ഒറ്റ ഫയൽ കംപ്രസ്സറുകൾ ഒരു ഫയൽ മാത്രമേ സ്വീകരിക്കൂ"
+
+msgid "{} başlatılamadı: {}"
+msgstr "{} ആരംഭിക്കാനായില്ല: {}"
+
+msgid "{} başarısız"
+msgstr "{} പരാജയപ്പെട്ടു"
+
+msgid "compress başlatılamadı: {}"
+msgstr "compress ആരംഭിക്കാനായില്ല: {}"
+
+msgid "Bağlanıyor…"
+msgstr "ബന്ധിപ്പിക്കുന്നു…"
+
+msgid "Bağlama başarısız: {}"
+msgstr "മൗണ്ട് ചെയ്യാനായില്ല: {}"
+
+msgid "Çıkarılıyor…"
+msgstr "പുറത്തെടുക്കുന്നു…"
+
+msgid "Çıkarıldı"
+msgstr "പുറത്തെടുത്തു"
+
+msgid "Çıkarma başarısız: {}"
+msgstr "പുറത്തെടുക്കാനായില്ല: {}"
+
+msgid "Erişim reddedildi: {}"
+msgstr "പ്രവേശനം നിഷേധിച്ചു: {}"
+
+msgid "Geçersiz ağ adresi: {}"
+msgstr "അസാധുവായ നെറ്റ്‌വർക്ക് വിലാസം: {}"
+
+msgid "{} sunucusuna bağlanılıyor…"
+msgstr "സെർവർ {}-ലേക്ക് ബന്ധിപ്പിക്കുന്നു…"
+
+msgid "İçe aktarılan yok"
+msgstr "ഒന്നും ഇറക്കുമതി ചെയ്തില്ല"
+
+msgid "{} öğe içe aktarıldı"
+msgstr "{} ഇനങ്ങൾ ഇറക്കുമതി ചെയ്തു"
+
+msgid "{}/{} içe aktarıldı — {}"
+msgstr "{}/{} ഇറക്കുമതി ചെയ്തു — {}"
+
+msgid "Bu dosya için uygulama bulunamadı"
+msgstr "ഈ ഫയലിന് ആപ്പ് കണ്ടെത്തിയില്ല"
+
+msgid "“{}” şununla aç"
+msgstr "“{}” ഇതുപയോഗിച്ച് തുറക്കുക"
+
+msgid "{} ile açılıyor…"
+msgstr "{} ഉപയോഗിച്ച് തുറക്കുന്നു…"
+
+msgid "Açma başarısız: {}"
+msgstr "തുറക്കാനായില്ല: {}"
+
+msgid "{} olarak yeniden adlandırıldı"
+msgstr "പേര് {} എന്നാക്കി"
+
+msgid "Yeniden adlandırma başarısız: {}"
+msgstr "പേര് മാറ്റാനായില്ല: {}"
+
+msgid "Yeniden adlandırmak için bir öğe seçin (F2)"
+msgstr "പേര് മാറ്റാൻ ഒരു ഇനം തിരഞ്ഞെടുക്കുക (F2)"
+
+msgid "NFS paylaşımları için gvfs-backends paketi gerekli"
+msgstr "NFS പങ്കിടലുകൾക്ക് gvfs-backends പാക്കേജ് വേണം"
+
+msgid "Sunucu bağlantıyı reddetti (hizmet çalışıyor mu?)"
+msgstr "സെർവർ കണക്ഷൻ നിരസിച്ചു (സേവനം പ്രവർത്തിക്കുന്നുണ്ടോ?)"
+
+msgid "Sunucu zamanında yanıt vermedi"
+msgstr "സെർവർ സമയത്ത് പ്രതികരിച്ചില്ല"
+
+msgid "Sunucuya ulaşılamıyor: {}"
+msgstr "സെർവറിൽ എത്താനായില്ല: {}"
+
+msgid "Kullanıcı adı ya da parola yanlış"
+msgstr "ഉപയോക്തൃനാമമോ പാസ്‌വേഡോ തെറ്റാണ്"
+
+msgid "Parolayı girin"
+msgstr "പാസ്‌വേഡ് നൽകുക"
+
+msgid "Sunucunun sertifikası kabul edilmedi"
+msgstr "സെർവറിന്റെ സർട്ടിഫിക്കറ്റ് സ്വീകരിച്ചില്ല"
+
+msgid "Sunucuda “{}” adlı paylaşım yok (smb://sunucu/ paylaşımları listeler)"
+msgstr "സെർവറിൽ “{}” എന്ന പങ്കിടൽ ഇല്ല (smb://server/ പങ്കിടലുകൾ കാണിക്കും)"
+
+msgid "Sunucu şifreleme (TLS) sunmuyor; şifresiz bağlanmak için ftp:// kullanın"
+msgstr "സെർവർ എൻക്രിപ്ഷൻ (TLS) നൽകുന്നില്ല; എൻക്രിപ്ഷനില്ലാതെ ബന്ധിപ്പിക്കാൻ ftp:// ഉപയോഗിക്കുക"
+
+msgid "Sunucunun sertifikası daha önce kabul edilenden farklı — güvenlik için bağlanılmadı (~/.config/altay/known_certs)"
+msgstr "സെർവറിന്റെ സർട്ടിഫിക്കറ്റ് മുമ്പ് സ്വീകരിച്ചതിൽ നിന്ന് വ്യത്യസ്തമാണ് — സുരക്ഷയ്ക്കായി ബന്ധിപ്പിച്ചില്ല (~/.config/altay/known_certs)"
+
+msgid "Sunucunun kimlik anahtarı değişmiş — güvenlik için bağlanılmadı (~/.ssh/known_hosts)"
+msgstr "സെർവറിന്റെ തിരിച്ചറിയൽ കീ മാറി — സുരക്ഷയ്ക്കായി ബന്ധിപ്പിച്ചില്ല (~/.ssh/known_hosts)"
+
+msgid "Bağlanılamadı"
+msgstr "ബന്ധിപ്പിക്കാനായില്ല"
+
+msgid "Bağlanılamadı: {}"
+msgstr "ബന്ധിപ്പിക്കാനായില്ല: {}"
+
+msgid "Paylaşım bağlandı ama klasörü bulunamadı"
+msgstr "പങ്കിടൽ ബന്ധിപ്പിച്ചു, പക്ഷേ ഫോൾഡർ കണ്ടെത്തിയില്ല"
+
+msgid "Geçersiz adres — smb://sunucu/paylaşım biçiminde yazın"
+msgstr "അസാധുവായ വിലാസം — smb://server/share എന്ന് എഴുതുക"
+
+msgid "{} öğe"
+msgstr "{} ഇനങ്ങൾ"
+
+msgid "(görsel çözülemedi)"
+msgstr "(ചിത്രം വായിക്കാനായില്ല)"
+
+msgid "Klasör\n{} öğe\nToplam: {}"
+msgstr "ഫോൾഡർ\n{} ഇനങ്ങൾ\nആകെ: {}"
+
+msgid "PDF belgesi\nBoyut: {}\n(önizleme için poppler-utils ya da ghostscript kurun)"
+msgstr "PDF പ്രമാണം\nവലിപ്പം: {}\n(പ്രിവ്യൂവിനായി poppler-utils അല്ലെങ്കിൽ ghostscript ഇൻസ്റ്റാൾ ചെയ്യുക)"
+
+msgid "Video\nBoyut: {}\n(önizleme için ffmpegthumbnailer ya da ffmpeg kurun)"
+msgstr "വീഡിയോ\nവലിപ്പം: {}\n(പ്രിവ്യൂവിനായി ffmpegthumbnailer അല്ലെങ്കിൽ ffmpeg ഇൻസ്റ്റാൾ ചെയ്യുക)"
+
+msgid "Ses dosyası"
+msgstr "ശബ്ദ ഫയൽ"
+
+msgid "Arşiv"
+msgstr "ആർക്കൈവ്"
+
+msgid "Dosya"
+msgstr "ഫയൽ"
+
+msgid "{}\nBoyut: {}"
+msgstr "{}\nവലിപ്പം: {}"
+
+msgid "Önizleme yok: erişim reddedildi"
+msgstr "പ്രിവ്യൂ ഇല്ല: പ്രവേശനം നിഷേധിച്ചു"
+
+msgid "Bu dosya türü için önizleme yok"
+msgstr "ഈ തരം ഫയലിന് പ്രിവ്യൂ ഇല്ല"
+
+msgid "Önizleme yok: dosya okunamadı ({})"
+msgstr "പ്രിവ്യൂ ഇല്ല: ഫയൽ വായിക്കാനായില്ല ({})"
+
+msgid "İzinler okunamadı"
+msgstr "അനുമതികൾ വായിക്കാനായില്ല"
+
+msgid "İzinler güncellendi"
+msgstr "അനുമതികൾ പുതുക്കി"
+
+msgid "İzin reddedildi — bu dosya size ait değil. Yönetici olarak'ı kullanın."
+msgstr "അനുമതി നിഷേധിച്ചു — ഈ ഫയൽ നിങ്ങളുടേതല്ല. “അഡ്മിനിസ്ട്രേറ്ററായി” ഉപയോഗിക്കുക."
+
+msgid "chmod başarısız: {}"
+msgstr "chmod പരാജയപ്പെട്ടു: {}"
+
+msgid "Yükseltilecek bir şey yok"
+msgstr "ഉയർന്ന അവകാശങ്ങളോടെ ചെയ്യാൻ ഒന്നുമില്ല"
+
+msgid "İzinler güncellendi (yükseltildi)"
+msgstr "അനുമതികൾ പുതുക്കി (അഡ്മിനിസ്ട്രേറ്ററായി)"
+
+msgid "Yükseltme başarısız: {}"
+msgstr "അവകാശങ്ങൾ ഉയർത്താനായില്ല: {}"
+
+msgid "{} açılıyor…"
+msgstr "{} തുറക്കുന്നു…"
+
+msgid "Arşiv okunamadı: {}"
+msgstr "ആർക്കൈവ് വായിക്കാനായില്ല: {}"
+
+msgid "{} çıkarıldı"
+msgstr "{} എക്സ്ട്രാക്റ്റ് ചെയ്തു"
+
+msgid "Yükleniyor…"
+msgstr "ലോഡ് ചെയ്യുന്നു…"
+
+msgid "Klasör açılamadı: {}"
+msgstr "ഫോൾഡർ തുറക്കാനായില്ല: {}"
+
+msgid "indeksli"
+msgstr "സൂചികയിൽ നിന്ന്"
+
+msgid "dosyada"
+msgstr "ഫയലിൽ"
+
+msgid "tarandı"
+msgstr "പരിശോധിച്ചു"
+
+msgid "\"{}\" için {} sonuç ({})"
+msgstr "\"{0}\" എന്നതിന് {1} ഫലങ്ങൾ ({2})"
+
+msgid "Taranıyor…"
+msgstr "പരിശോധിക്കുന്നു…"
+
+msgid "{} arşiv"
+msgstr "{} ആർക്കൈവുകൾ"
+
+msgid "Son dosyalar aranıyor…"
+msgstr "സമീപകാല ഫയലുകൾ തിരയുന്നു…"
+
+msgid "{} son dosya (son 30 gün)"
+msgstr "{} സമീപകാല ഫയലുകൾ (കഴിഞ്ഞ 30 ദിവസം)"
+
+msgid "Yeni Klasör"
+msgstr "പുതിയ ഫോൾഡർ"
+
+msgid "Oluşturma başarısız: {}"
+msgstr "സൃഷ്ടിക്കാനായില്ല: {}"
+
+msgid "Seçim yok"
+msgstr "ഒന്നും തിരഞ്ഞെടുത്തിട്ടില്ല"
+
+msgid "“{}” kalıcı olarak silinsin mi? Ağ paylaşımlarında çöp yok; geri alınamaz."
+msgstr "“{}” ശാശ്വതമായി മായ്ക്കണോ? നെറ്റ്‌വർക്ക് പങ്കിടലുകളിൽ ചവറ്റുകുട്ടയില്ല; പഴയപടിയാക്കാനാവില്ല."
+
+msgid "{} öğe kalıcı olarak silinsin mi? Ağ paylaşımlarında çöp yok; geri alınamaz."
+msgstr "{} ഇനങ്ങൾ ശാശ്വതമായി മായ്ക്കണോ? നെറ്റ്‌വർക്ക് പങ്കിടലുകളിൽ ചവറ്റുകുട്ടയില്ല; പഴയപടിയാക്കാനാവില്ല."
+
+msgid "Kalıcı olarak sil"
+msgstr "ശാശ്വതമായി മായ്ക്കുക"
+
+msgid "“{}” çöpe taşınsın mı?"
+msgstr "“{}” ചവറ്റുകുട്ടയിലേക്ക് മാറ്റണോ?"
+
+msgid "{} öğe çöpe taşınsın mı?"
+msgstr "{} ഇനങ്ങൾ ചവറ്റുകുട്ടയിലേക്ക് മാറ്റണോ?"
+
+msgid "Çöpe taşı"
+msgstr "ചവറ്റുകുട്ടയിലേക്ക്"
+
+msgid "{} öğe çöpe taşındı"
+msgstr "{} ഇനങ്ങൾ ചവറ്റുകുട്ടയിലേക്ക് മാറ്റി"
+
+msgid "Çöpe atma başarısız: {}"
+msgstr "ചവറ്റുകുട്ടയിലേക്ക് മാറ്റാനായില്ല: {}"
+
+msgid "Siliniyor…"
+msgstr "മായ്ക്കുന്നു…"
+
+msgid "{} öğe silindi"
+msgstr "{} ഇനങ്ങൾ മായ്ച്ചു"
+
+msgid "Silme başarısız: {}"
+msgstr "മായ്ക്കാനായില്ല: {}"
+
+msgid "Geri al"
+msgstr "പഴയപടിയാക്കുക"
+
+msgid "{} öğe geri yüklendi"
+msgstr "{} ഇനങ്ങൾ വീണ്ടെടുത്തു"
+
+msgid "Geri alma başarısız: {}"
+msgstr "പഴയപടിയാക്കാനായില്ല: {}"
+
+msgid "Sıkıştırılacak öğeleri seçin"
+msgstr "കംപ്രസ്സ് ചെയ്യാൻ ഇനങ്ങൾ തിരഞ്ഞെടുക്കുക"
+
+msgid "Bir dosya adı girin (\"/\" içeremez)."
+msgstr "ഫയൽ പേര് നൽകുക (\"/\" ഇല്ലാതെ)."
+
+msgid "“{}” zaten var; başka bir ad seçin."
+msgstr "“{}” ഇതിനകം ഉണ്ട്; മറ്റൊരു പേര് തിരഞ്ഞെടുക്കുക."
+
+msgid "Sıkıştırılıyor…"
+msgstr "കംപ്രസ്സ് ചെയ്യുന്നു…"
+
+msgid "Sıkıştırma iptal edildi"
+msgstr "കംപ്രഷൻ റദ്ദാക്കി"
+
+msgid "{} öğe sıkıştırıldı → {}"
+msgstr "{} ഇനങ്ങൾ കംപ്രസ്സ് ചെയ്തു → {}"
+
+msgid "Sıkıştırma başarısız: {}"
+msgstr "കംപ്രസ്സ് ചെയ്യാനായില്ല: {}"
+
+msgid "güvensiz arşiv öğesi, çıkarma durduruldu"
+msgstr "ആർക്കൈവിൽ സുരക്ഷിതമല്ലാത്ത ഇനം, എക്സ്ട്രാക്ഷൻ നിർത്തി"
+
+msgid "arşiv parola korumalı"
+msgstr "ആർക്കൈവ് പാസ്‌വേഡ് കൊണ്ട് സംരക്ഷിതമാണ്"
+
+msgid "desteklenmeyen arşiv biçimi"
+msgstr "പിന്തുണയില്ലാത്ത ആർക്കൈവ് ഫോർമാറ്റ്"
+
+msgid "diskte yer kalmadı"
+msgstr "ഡിസ്കിൽ ഇടമില്ല"
+
+msgid "disk kotası doldu"
+msgstr "ഡിസ്ക് ക്വാട്ട തീർന്നു"
+
+msgid "disk salt okunur"
+msgstr "ഡിസ്ക് വായിക്കാൻ മാത്രമുള്ളതാണ്"
+
+msgid "dosya bu disk için çok büyük"
+msgstr "ഫയൽ ഈ ഡിസ്കിന് വളരെ വലുതാണ്"
+
+msgid "izin yok"
+msgstr "അനുമതിയില്ല"
+
+msgid "dosya bulunamadı"
+msgstr "ഫയൽ കണ്ടെത്തിയില്ല"
+
+msgid "Arşiv seçilmedi"
+msgstr "ആർക്കൈവ് തിരഞ്ഞെടുത്തിട്ടില്ല"
+
+msgid "Hazırlanıyor…"
+msgstr "തയ്യാറാക്കുന്നു…"
+
+msgid "{} arşiv çıkarıldı"
+msgstr "{} ആർക്കൈവുകൾ എക്സ്ട്രാക്റ്റ് ചെയ്തു"
+
+msgid "{}/{} çıkarıldı — {}: {}"
+msgstr "{}/{} എക്സ്ട്രാക്റ്റ് ചെയ്തു — {}: {}"
+
+msgid "Yapılacak bir şey yok (aynı konum)"
+msgstr "ഒന്നും ചെയ്യാനില്ല (അതേ സ്ഥാനം)"
+
+msgid "{} öğe taşınıyor → {} (#{})"
+msgstr "{} ഇനങ്ങൾ മാറ്റുന്നു → {} (നമ്പർ {})"
+
+msgid "{} öğe kesildi (sistem panosuna da) — Bir klasöre yapıştırın"
+msgstr "{} ഇനങ്ങൾ മുറിച്ചു (സിസ്റ്റം ക്ലിപ്ബോർഡിലേക്കും) — ഒരു ഫോൾഡറിൽ ഒട്ടിക്കുക"
+
+msgid "{} öğe kesildi — Bir klasöre yapıştırın"
+msgstr "{} ഇനങ്ങൾ മുറിച്ചു — ഒരു ഫോൾഡറിൽ ഒട്ടിക്കുക"
+
+msgid "{} öğe kopyalandı (sistem panosuna da) — Bir klasöre yapıştırın"
+msgstr "{} ഇനങ്ങൾ പകർത്തി (സിസ്റ്റം ക്ലിപ്ബോർഡിലേക്കും) — ഒരു ഫോൾഡറിൽ ഒട്ടിക്കുക"
+
+msgid "{} öğe kopyalandı — Bir klasöre yapıştırın"
+msgstr "{} ഇനങ്ങൾ പകർത്തി — ഒരു ഫോൾഡറിൽ ഒട്ടിക്കുക"
+
+msgid "Pano boş"
+msgstr "ക്ലിപ്ബോർഡ് ശൂന്യമാണ്"
+
+msgid "Aktarım #{} başladı"
+msgstr "കൈമാറ്റം നമ്പർ {} ആരംഭിച്ചു"
+
+msgid "Geri yüklenecek öğeleri seçin"
+msgstr "വീണ്ടെടുക്കാൻ ഇനങ്ങൾ തിരഞ്ഞെടുക്കുക"
+
+msgid "{} öğe geri yüklendi; aynı yerden silinmiş {} eski kopya çöpte kaldı"
+msgstr "{} ഇനങ്ങൾ വീണ്ടെടുത്തു; അതേ സ്ഥലത്തുനിന്ന് മായ്ച്ച {} പഴയ പകർപ്പുകൾ ചവറ്റുകുട്ടയിൽ ശേഷിക്കുന്നു"
+
+msgid "Geri yükleme başarısız: {}"
+msgstr "വീണ്ടെടുക്കാനായില്ല: {}"
+
+msgid "Çöpü boşalt"
+msgstr "ചവറ്റുകുട്ട ഒഴിക്കുക"
+
+msgid "Çöpteki tüm öğeler kalıcı olarak silinecek. Bu işlem geri alınamaz."
+msgstr "ചവറ്റുകുട്ടയിലെ എല്ലാ ഇനങ്ങളും ശാശ്വതമായി മായും. പഴയപടിയാക്കാനാവില്ല."
+
+msgid "Çöp boşaltıldı"
+msgstr "ചവറ്റുകുട്ട ഒഴിച്ചു"
+
+msgid "Boşaltma başarısız: {}"
+msgstr "ഒഴിക്കാനായില്ല: {}"
+
+msgid "Sertifika kaydedilemedi: {}"
+msgstr "സർട്ടിഫിക്കറ്റ് സൂക്ഷിക്കാനായില്ല: {}"
+
+msgid "{} sunucusunun sertifikası tanınmış bir yetkiliyle doğrulanamadı (sunucunun kendi sertifikası olabilir).\n\nSHA-256:\n{}\n\nYalnızca sunucunun yöneticisi bu parmak izini doğruluyorsa güvenin."
+msgstr "സെർവർ {}-ന്റെ സർട്ടിഫിക്കറ്റ് അംഗീകൃത സ്ഥാപനത്തിൽ പരിശോധിക്കാനായില്ല (ഇത് സെർവറിന്റെ സ്വന്തം സർട്ടിഫിക്കറ്റാകാം).\n\nSHA-256:\n{}\n\nസെർവർ അഡ്മിനിസ്ട്രേറ്റർ ഈ വിരലടയാളം സ്ഥിരീകരിച്ചാൽ മാത്രം വിശ്വസിക്കുക."
+
+msgid "Sertifika doğrulanamadı"
+msgstr "സർട്ടിഫിക്കറ്റ് പരിശോധിച്ചിട്ടില്ല"
+
+msgid "Güven ve bağlan"
+msgstr "വിശ്വസിച്ച് ബന്ധിപ്പിക്കുക"
+
+msgid "Çöp"
+msgstr "ചവറ്റുകുട്ട"
+
+msgid "Çöp — {} öğe"
+msgstr "ചവറ്റുകുട്ട — {} ഇനങ്ങൾ"
+
+msgid "Klasörün bulunduğu aygıt kaldırıldı"
+msgstr "ഈ ഫോൾഡറുള്ള ഉപകരണം നീക്കം ചെയ്തു"
+
+msgid "USB Depolama"
+msgstr "USB സംഭരണം"
+
+msgid "Sistem dili"
+msgstr "സിസ്റ്റം ഭാഷ"
+
+msgid " dosya"
+msgstr " ഫയലുകൾ"
+
+msgid "Bağlan"
+msgstr "ബന്ധിപ്പിക്കുക"
+
+msgid "İçe Aktar…"
+msgstr "ഇറക്കുമതി…"
+
+msgid "Önizleme"
+msgstr "പ്രിവ്യൂ"
+
+msgid "Önizleme ✓"
+msgstr "പ്രിവ്യൂ ✓"
+
+msgid "Ara…"
+msgstr "തിരയുക…"
+
+msgid "Dosyalarda ara…"
+msgstr "ഫയലുകളിൽ തിരയുക…"
+
+msgid "Dosya içinde"
+msgstr "ഫയലുകളിൽ"
+
+msgid "YERLER"
+msgstr "സ്ഥലങ്ങൾ"
+
+msgid "AYGITLAR"
+msgstr "ഉപകരണങ്ങൾ"
+
+msgid "AĞ"
+msgstr "നെറ്റ്‌വർക്ക്"
+
+msgid "İzinler: "
+msgstr "അനുമതികൾ: "
+
+msgid "Çalıştırma iznini değiştir"
+msgstr "പ്രവർത്തിപ്പിക്കാനുള്ള അനുമതി മാറ്റുക"
+
+msgid "Yönetici olarak"
+msgstr "അഡ്മിനിസ്ട്രേറ്ററായി"
+
+msgid "Aktarımlar"
+msgstr "കൈമാറ്റങ്ങൾ"
+
+msgid "Bitenleri temizle"
+msgstr "തീർന്നവ നീക്കുക"
+
+msgid "Sunucuya bağlan"
+msgstr "സെർവറിലേക്ക് ബന്ധിപ്പിക്കുക"
+
+msgid "Adres"
+msgstr "വിലാസം"
+
+msgid "Parola"
+msgstr "പാസ്‌വേഡ്"
+
+msgid "Kullanıcı adı (isteğe bağlı)"
+msgstr "ഉപയോക്തൃനാമം (ഐച്ഛികം)"
+
+msgid "smb://sunucu/paylaşım"
+msgstr "smb://server/share"
+
+msgid "Yol veya smb://sunucu/paylaşım"
+msgstr "പാത അല്ലെങ്കിൽ smb://server/share"
+
+msgid "Parolayı anahtarlıkta sakla"
+msgstr "പാസ്‌വേഡ് കീറിങ്ങിൽ സൂക്ഷിക്കുക"
+
+msgid "İptal"
+msgstr "റദ്ദാക്കുക"
+
+msgid "Aç"
+msgstr "തുറക്കുക"
+
+msgid "Klasörü aç"
+msgstr "ഫോൾഡർ തുറക്കുക"
+
+msgid "Kopyala"
+msgstr "പകർത്തുക"
+
+msgid "Kes"
+msgstr "മുറിക്കുക"
+
+msgid "Sıkıştır"
+msgstr "കംപ്രസ്സ് ചെയ്യുക"
+
+msgid "Derleme çıktılarını ve önbellekleri hariç tut"
+msgstr "ബിൽഡ് ഫലങ്ങളും കാഷെയും ഒഴിവാക്കുക"
+
+msgid "Ek olarak hariç tut"
+msgstr "ഇവയും ഒഴിവാക്കുക"
+
+msgid "örn. *.img, .git"
+msgstr "ഉദാ. *.img, .git"
+
+msgid "Arşiv adı"
+msgstr "ആർക്കൈവ് പേര്"
+
+msgid "Yeniden adlandır…"
+msgstr "പേര് മാറ്റുക…"
+
+msgid "Buraya çıkar"
+msgstr "ഇവിടെ എക്സ്ട്രാക്റ്റ് ചെയ്യുക"
+
+msgid "Yeniden adlandır"
+msgstr "പേര് മാറ്റുക"
+
+msgid "Ayarlar"
+msgstr "ക്രമീകരണങ്ങൾ"
+
+msgid "HAKKINDA"
+msgstr "ആമുഖം"
+
+msgid "BacakOS dosya yöneticisi — GPL-3.0"
+msgstr "BacakOS ഫയൽ മാനേജർ — GPL-3.0"
+
+msgid "Gizli dosyaları göster"
+msgstr "മറഞ്ഞിരിക്കുന്ന ഫയലുകൾ കാണിക്കുക"
+
+msgid "Koyu tema"
+msgstr "ഇരുണ്ട തീം"
+
+msgid "Varsayılan görünüm"
+msgstr "സ്ഥിര കാഴ്ച"
+
+msgid "Dil"
+msgstr "ഭാഷ"
+
+msgid "Kapat"
+msgstr "അടയ്ക്കുക"
+
+msgid "Birlikte Aç…"
+msgstr "ഇതുപയോഗിച്ച് തുറക്കുക…"
+
+msgid "Varsayılan yap"
+msgstr "സ്ഥിരമാക്കുക"
+
+msgid "Yapıştır"
+msgstr "ഒട്ടിക്കുക"
+
+msgid "Seç"
+msgstr "തിരഞ്ഞെടുക്കുക"
+
+msgid "Üst"
+msgstr "മുകളിലേക്ക്"
+
+msgid "Ana dizin"
+msgstr "സ്വകാര്യ ഫോൾഡർ"
+
+msgid "Yenile"
+msgstr "പുതുക്കുക"
+
+msgid "Yakınlaştır"
+msgstr "വലുതാക്കുക"
+
+msgid "Uzaklaştır"
+msgstr "ചെറുതാക്കുക"
+
+msgid "Duraklat"
+msgstr "താൽക്കാലികമായി നിർത്തുക"
+
+msgid "Devam et"
+msgstr "തുടരുക"
+
+msgid "Çıkar"
+msgstr "പുറത്തെടുക്കുക"
+
+msgid "Yolu düzenle"
+msgstr "പാത തിരുത്തുക"
+
+msgid "Son Dosyalar"
+msgstr "സമീപകാല ഫയലുകൾ"
+
+msgid "KATEGORİLER"
+msgstr "വിഭാഗങ്ങൾ"
+
+msgid "Görseller"
+msgstr "ചിത്രങ്ങൾ"
+
+msgid "Ses"
+msgstr "ശബ്ദം"
+
+msgid "Videolar"
+msgstr "വീഡിയോകൾ"
+
+msgid "Belgeler"
+msgstr "പ്രമാണങ്ങൾ"
+
+msgid "İndirilenler"
+msgstr "ഡൗൺലോഡുകൾ"
+
+msgid "Arşivler"
+msgstr "ആർക്കൈവുകൾ"
+
+msgid "Boyut"
+msgstr "വലുപ്പം"
+
+msgid "Tür"
+msgstr "തരം"
+
+msgid "Tarih"
+msgstr "തീയതി"
+
+msgid "Taşı"
+msgstr "മാറ്റുക"
+
+msgid "Sil"
+msgstr "മായ്ക്കുക"
+
+msgid "Daha Fazla"
+msgstr "കൂടുതൽ"
+
+msgid "Çıkart"
+msgstr "എക്സ്ട്രാക്റ്റ് ചെയ്യുക"
+
+msgid "Geri Yükle"
+msgstr "വീണ്ടെടുക്കുക"
+
+msgid "Çöpü Boşalt"
+msgstr "ചവറ്റുകുട്ട ഒഴിക്കുക"
+
+msgid "Dahili Depolama"
+msgstr "ആന്തരിക സംഭരണം"
+
+msgid "Klasör"
+msgstr "ഫോൾഡർ"
+
+msgid "MP3 sesi"
+msgstr "MP3 ഓഡിയോ"
+
+msgid "FLAC sesi"
+msgstr "FLAC ഓഡിയോ"
+
+msgid "OGG sesi"
+msgstr "OGG ഓഡിയോ"
+
+msgid "WAV sesi"
+msgstr "WAV ഓഡിയോ"
+
+msgid "AAC sesi"
+msgstr "AAC ഓഡിയോ"
+
+msgid "M4A sesi"
+msgstr "M4A ഓഡിയോ"
+
+msgid "Opus sesi"
+msgstr "Opus ഓഡിയോ"
+
+msgid "MP4 videosu"
+msgstr "MP4 വീഡിയോ"
+
+msgid "MKV videosu"
+msgstr "MKV വീഡിയോ"
+
+msgid "AVI videosu"
+msgstr "AVI വീഡിയോ"
+
+msgid "MOV videosu"
+msgstr "MOV വീഡിയോ"
+
+msgid "WebM videosu"
+msgstr "WebM വീഡിയോ"
+
+msgid "JPEG görüntüsü"
+msgstr "JPEG ചിത്രം"
+
+msgid "PNG görüntüsü"
+msgstr "PNG ചിത്രം"
+
+msgid "GIF görüntüsü"
+msgstr "GIF ചിത്രം"
+
+msgid "WebP görüntüsü"
+msgstr "WebP ചിത്രം"
+
+msgid "SVG görüntüsü"
+msgstr "SVG ചിത്രം"
+
+msgid "PDF belgesi"
+msgstr "PDF പ്രമാണം"
+
+msgid "Word belgesi"
+msgstr "Word പ്രമാണം"
+
+msgid "Excel çalışma sayfası"
+msgstr "Excel വർക്ക്ബുക്ക്"
+
+msgid "Sunum"
+msgstr "അവതരണം"
+
+msgid "ZIP arşivi"
+msgstr "ZIP ആർക്കൈവ്"
+
+msgid "7-Zip arşivi"
+msgstr "7-Zip ആർക്കൈവ്"
+
+msgid "RAR arşivi"
+msgstr "RAR ആർക്കൈവ്"
+
+msgid "Debian paketi"
+msgstr "ഡെബിയൻ പാക്കേജ്"
+
+msgid "RPM paketi"
+msgstr "RPM പാക്കേജ്"
+
+msgid "Metin dosyası"
+msgstr "ടെക്സ്റ്റ് ഫയൽ"
+
+msgid "Günlük dosyası"
+msgstr "ലോഗ് ഫയൽ"
+
+msgid "Kabuk betiği"
+msgstr "ഷെൽ സ്ക്രിപ്റ്റ്"
+
+msgid "Rust kaynağı"
+msgstr "Rust സോഴ്സ് കോഡ്"
+
+msgid "Python betiği"
+msgstr "Python സ്ക്രിപ്റ്റ്"
+
+msgid "JavaScript"
+msgstr "JavaScript"
+
+msgid "TypeScript"
+msgstr "TypeScript"
+
+msgid "HTML belgesi"
+msgstr "HTML പ്രമാണം"
+
+msgid "CSS dosyası"
+msgstr "CSS ഫയൽ"
+
+msgid "JSON verisi"
+msgstr "JSON ഡാറ്റ"
+
+msgid "XML belgesi"
+msgstr "XML പ്രമാണം"
+
+msgid "Yapılandırma dosyası"
+msgstr "ക്രമീകരണ ഫയൽ"
+
+msgid "Altay"
+msgstr "Altay"
+
+msgid "Dosya Yöneticisi"
+msgstr "ഫയൽ മാനേജർ"
+
+msgid "Modern, dokunmatik dostu, korumalı dosya yöneticisi"
+msgstr "ആധുനികവും ടച്ചിന് ഇണങ്ങിയതും സുരക്ഷിതവുമായ ഫയൽ മാനേജർ"

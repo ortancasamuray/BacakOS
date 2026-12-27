@@ -8,6 +8,7 @@
 //! List and extract work if `7z` is on PATH; create always returns Unsupported.
 //! If `7z` is missing the error message tells the user to install p7zip-full.
 
+use bacak_sdk::dil::tr;
 use std::path::{Path, PathBuf};
 
 use crate::filesystem::Progress;
@@ -17,6 +18,7 @@ use super::{check_listing, ArchiveError, Backend, Member, Options};
 pub struct CmdBackend;
 
 const TOOL: &str = "7z";
+// dil: tablo
 const MISSING: &str = "7z bulunamadı — `sudo apt install p7zip-full` komutuyla kurabilirsiniz";
 
 impl Backend for CmdBackend {
@@ -43,9 +45,9 @@ impl Backend for CmdBackend {
             .arg("--")
             .arg(archive)
             .status()
-            .map_err(|_| ArchiveError::Backend(MISSING.into()))?;
+            .map_err(|_| ArchiveError::Backend(tr(MISSING).into()))?;
         if !status.success() {
-            return Err(ArchiveError::Backend("7z çıkarma işlemi başarısız".into()));
+            return Err(ArchiveError::Backend(tr("7z çıkarma işlemi başarısız").into()));
         }
         on_progress(Progress { bytes_done: 0, bytes_total: 0, files_done: 1, files_total: 1 });
         Ok(())
@@ -74,10 +76,10 @@ fn list_7z(archive: &Path) -> Result<Vec<Listed>, ArchiveError> {
         .args(["l", "-slt", "--"])
         .arg(archive)
         .output()
-        .map_err(|_| ArchiveError::Backend(MISSING.into()))?;
+        .map_err(|_| ArchiveError::Backend(tr(MISSING).into()))?;
     if !out.status.success() {
         let msg = String::from_utf8_lossy(&out.stderr).trim().to_string();
-        return Err(ArchiveError::Backend(if msg.is_empty() { "7z başarısız".into() } else { msg }));
+        return Err(ArchiveError::Backend(if msg.is_empty() { tr("7z başarısız").into() } else { msg }));
     }
     Ok(parse_7z_list(&String::from_utf8_lossy(&out.stdout)))
 }

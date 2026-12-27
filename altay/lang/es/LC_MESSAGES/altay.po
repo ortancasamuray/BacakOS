@@ -1,0 +1,753 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: es\n"
+
+msgid "7z bulunamadı — `sudo apt install p7zip-full` komutuyla kurabilirsiniz"
+msgstr "No se encontró 7z — puede instalarlo con `sudo apt install p7zip-full`"
+
+msgid "7z çıkarma işlemi başarısız"
+msgstr "falló la extracción con 7z"
+
+msgid "7z başarısız"
+msgstr "7z ha fallado"
+
+msgid "tek dosya sıkıştırıcılar yalnızca bir dosya alır"
+msgstr "los compresores de un solo archivo aceptan solo un archivo"
+
+msgid "{} başlatılamadı: {}"
+msgstr "no se pudo iniciar {}: {}"
+
+msgid "{} başarısız"
+msgstr "{} ha fallado"
+
+msgid "compress başlatılamadı: {}"
+msgstr "no se pudo iniciar compress: {}"
+
+msgid "Bağlanıyor…"
+msgstr "Conectando…"
+
+msgid "Bağlama başarısız: {}"
+msgstr "No se pudo montar: {}"
+
+msgid "Çıkarılıyor…"
+msgstr "Expulsando…"
+
+msgid "Çıkarıldı"
+msgstr "Expulsado"
+
+msgid "Çıkarma başarısız: {}"
+msgstr "No se pudo expulsar: {}"
+
+msgid "Erişim reddedildi: {}"
+msgstr "Acceso denegado: {}"
+
+msgid "Geçersiz ağ adresi: {}"
+msgstr "Dirección de red no válida: {}"
+
+msgid "{} sunucusuna bağlanılıyor…"
+msgstr "Conectando con el servidor {}…"
+
+msgid "İçe aktarılan yok"
+msgstr "No se importó nada"
+
+msgid "{} öğe içe aktarıldı"
+msgstr "{} elementos importados"
+
+msgid "{}/{} içe aktarıldı — {}"
+msgstr "{}/{} importados — {}"
+
+msgid "Bu dosya için uygulama bulunamadı"
+msgstr "No se encontró ninguna aplicación para este archivo"
+
+msgid "“{}” şununla aç"
+msgstr "Abrir «{}» con"
+
+msgid "{} ile açılıyor…"
+msgstr "Abriendo con {}…"
+
+msgid "Açma başarısız: {}"
+msgstr "No se pudo abrir: {}"
+
+msgid "{} olarak yeniden adlandırıldı"
+msgstr "Nombre cambiado a {}"
+
+msgid "Yeniden adlandırma başarısız: {}"
+msgstr "No se pudo cambiar el nombre: {}"
+
+msgid "Yeniden adlandırmak için bir öğe seçin (F2)"
+msgstr "Seleccione un elemento para cambiarle el nombre (F2)"
+
+msgid "NFS paylaşımları için gvfs-backends paketi gerekli"
+msgstr "Los recursos NFS necesitan el paquete gvfs-backends"
+
+msgid "Sunucu bağlantıyı reddetti (hizmet çalışıyor mu?)"
+msgstr "El servidor rechazó la conexión (¿está en marcha el servicio?)"
+
+msgid "Sunucu zamanında yanıt vermedi"
+msgstr "El servidor no respondió a tiempo"
+
+msgid "Sunucuya ulaşılamıyor: {}"
+msgstr "No se puede contactar con el servidor: {}"
+
+msgid "Kullanıcı adı ya da parola yanlış"
+msgstr "Usuario o contraseña incorrectos"
+
+msgid "Parolayı girin"
+msgstr "Escriba la contraseña"
+
+msgid "Sunucunun sertifikası kabul edilmedi"
+msgstr "No se aceptó el certificado del servidor"
+
+msgid "Sunucuda “{}” adlı paylaşım yok (smb://sunucu/ paylaşımları listeler)"
+msgstr "No hay ningún recurso compartido «{}» en el servidor (smb://servidor/ muestra la lista)"
+
+msgid "Sunucu şifreleme (TLS) sunmuyor; şifresiz bağlanmak için ftp:// kullanın"
+msgstr "El servidor no ofrece cifrado (TLS); para conectarse sin cifrar use ftp://"
+
+msgid "Sunucunun sertifikası daha önce kabul edilenden farklı — güvenlik için bağlanılmadı (~/.config/altay/known_certs)"
+msgstr "El certificado del servidor es distinto del aceptado antes: no se conectó por seguridad (~/.config/altay/known_certs)"
+
+msgid "Sunucunun kimlik anahtarı değişmiş — güvenlik için bağlanılmadı (~/.ssh/known_hosts)"
+msgstr "La clave de identidad del servidor ha cambiado: no se conectó por seguridad (~/.ssh/known_hosts)"
+
+msgid "Bağlanılamadı"
+msgstr "No se pudo conectar"
+
+msgid "Bağlanılamadı: {}"
+msgstr "No se pudo conectar: {}"
+
+msgid "Paylaşım bağlandı ama klasörü bulunamadı"
+msgstr "Recurso conectado, pero no se encontró su carpeta"
+
+msgid "Geçersiz adres — smb://sunucu/paylaşım biçiminde yazın"
+msgstr "Dirección no válida: escriba smb://servidor/recurso"
+
+msgid "{} öğe"
+msgstr "{} elementos"
+
+msgid "(görsel çözülemedi)"
+msgstr "(no se pudo leer la imagen)"
+
+msgid "Klasör\n{} öğe\nToplam: {}"
+msgstr "Carpeta\n{} elementos\nTotal: {}"
+
+msgid "PDF belgesi\nBoyut: {}\n(önizleme için poppler-utils ya da ghostscript kurun)"
+msgstr "Documento PDF\nTamaño: {}\n(para la vista previa instale poppler-utils o ghostscript)"
+
+msgid "Video\nBoyut: {}\n(önizleme için ffmpegthumbnailer ya da ffmpeg kurun)"
+msgstr "Vídeo\nTamaño: {}\n(para la vista previa instale ffmpegthumbnailer o ffmpeg)"
+
+msgid "Ses dosyası"
+msgstr "Archivo de sonido"
+
+msgid "Arşiv"
+msgstr "Archivo comprimido"
+
+msgid "Dosya"
+msgstr "Archivo"
+
+msgid "{}\nBoyut: {}"
+msgstr "{}\nTamaño: {}"
+
+msgid "Önizleme yok: erişim reddedildi"
+msgstr "Sin vista previa: acceso denegado"
+
+msgid "Bu dosya türü için önizleme yok"
+msgstr "Sin vista previa para este tipo de archivo"
+
+msgid "Önizleme yok: dosya okunamadı ({})"
+msgstr "Sin vista previa: no se pudo leer el archivo ({})"
+
+msgid "İzinler okunamadı"
+msgstr "No se pudieron leer los permisos"
+
+msgid "İzinler güncellendi"
+msgstr "Permisos actualizados"
+
+msgid "İzin reddedildi — bu dosya size ait değil. Yönetici olarak'ı kullanın."
+msgstr "Permiso denegado: este archivo no es suyo. Use «Como administrador»."
+
+msgid "chmod başarısız: {}"
+msgstr "chmod ha fallado: {}"
+
+msgid "Yükseltilecek bir şey yok"
+msgstr "No hay nada que hacer con privilegios"
+
+msgid "İzinler güncellendi (yükseltildi)"
+msgstr "Permisos actualizados (con privilegios)"
+
+msgid "Yükseltme başarısız: {}"
+msgstr "No se obtuvieron privilegios: {}"
+
+msgid "{} açılıyor…"
+msgstr "Abriendo {}…"
+
+msgid "Arşiv okunamadı: {}"
+msgstr "No se pudo leer el archivo comprimido: {}"
+
+msgid "{} çıkarıldı"
+msgstr "{} extraído"
+
+msgid "Yükleniyor…"
+msgstr "Cargando…"
+
+msgid "Klasör açılamadı: {}"
+msgstr "No se pudo abrir la carpeta: {}"
+
+msgid "indeksli"
+msgstr "en el índice"
+
+msgid "dosyada"
+msgstr "en el archivo"
+
+msgid "tarandı"
+msgstr "revisado"
+
+msgid "\"{}\" için {} sonuç ({})"
+msgstr "{1} resultados para \"{0}\" ({2})"
+
+msgid "Taranıyor…"
+msgstr "Revisando…"
+
+msgid "{} arşiv"
+msgstr "{} archivos comprimidos"
+
+msgid "Son dosyalar aranıyor…"
+msgstr "Buscando archivos recientes…"
+
+msgid "{} son dosya (son 30 gün)"
+msgstr "{} archivos recientes (últimos 30 días)"
+
+msgid "Yeni Klasör"
+msgstr "Carpeta nueva"
+
+msgid "Oluşturma başarısız: {}"
+msgstr "No se pudo crear: {}"
+
+msgid "Seçim yok"
+msgstr "Sin selección"
+
+msgid "“{}” kalıcı olarak silinsin mi? Ağ paylaşımlarında çöp yok; geri alınamaz."
+msgstr "¿Eliminar «{}» definitivamente? Los recursos de red no tienen papelera; no se puede deshacer."
+
+msgid "{} öğe kalıcı olarak silinsin mi? Ağ paylaşımlarında çöp yok; geri alınamaz."
+msgstr "¿Eliminar {} elementos definitivamente? Los recursos de red no tienen papelera; no se puede deshacer."
+
+msgid "Kalıcı olarak sil"
+msgstr "Eliminar definitivamente"
+
+msgid "“{}” çöpe taşınsın mı?"
+msgstr "¿Mover «{}» a la papelera?"
+
+msgid "{} öğe çöpe taşınsın mı?"
+msgstr "¿Mover {} elementos a la papelera?"
+
+msgid "Çöpe taşı"
+msgstr "Mover a la papelera"
+
+msgid "{} öğe çöpe taşındı"
+msgstr "{} elementos movidos a la papelera"
+
+msgid "Çöpe atma başarısız: {}"
+msgstr "No se pudo mover a la papelera: {}"
+
+msgid "Siliniyor…"
+msgstr "Eliminando…"
+
+msgid "{} öğe silindi"
+msgstr "{} elementos eliminados"
+
+msgid "Silme başarısız: {}"
+msgstr "No se pudo eliminar: {}"
+
+msgid "Geri al"
+msgstr "Deshacer"
+
+msgid "{} öğe geri yüklendi"
+msgstr "{} elementos restaurados"
+
+msgid "Geri alma başarısız: {}"
+msgstr "No se pudo deshacer: {}"
+
+msgid "Sıkıştırılacak öğeleri seçin"
+msgstr "Seleccione los elementos que quiere comprimir"
+
+msgid "Bir dosya adı girin (\"/\" içeremez)."
+msgstr "Escriba un nombre de archivo (sin \"/\")."
+
+msgid "“{}” zaten var; başka bir ad seçin."
+msgstr "«{}» ya existe; elija otro nombre."
+
+msgid "Sıkıştırılıyor…"
+msgstr "Comprimiendo…"
+
+msgid "Sıkıştırma iptal edildi"
+msgstr "Compresión cancelada"
+
+msgid "{} öğe sıkıştırıldı → {}"
+msgstr "{} elementos comprimidos → {}"
+
+msgid "Sıkıştırma başarısız: {}"
+msgstr "No se pudo comprimir: {}"
+
+msgid "güvensiz arşiv öğesi, çıkarma durduruldu"
+msgstr "elemento no seguro en el archivo comprimido, extracción detenida"
+
+msgid "arşiv parola korumalı"
+msgstr "el archivo comprimido está protegido con contraseña"
+
+msgid "desteklenmeyen arşiv biçimi"
+msgstr "formato de archivo comprimido no compatible"
+
+msgid "diskte yer kalmadı"
+msgstr "no queda espacio en el disco"
+
+msgid "disk kotası doldu"
+msgstr "cuota de disco agotada"
+
+msgid "disk salt okunur"
+msgstr "el disco es de solo lectura"
+
+msgid "dosya bu disk için çok büyük"
+msgstr "el archivo es demasiado grande para este disco"
+
+msgid "izin yok"
+msgstr "sin permiso"
+
+msgid "dosya bulunamadı"
+msgstr "archivo no encontrado"
+
+msgid "Arşiv seçilmedi"
+msgstr "No hay ningún archivo comprimido seleccionado"
+
+msgid "Hazırlanıyor…"
+msgstr "Preparando…"
+
+msgid "{} arşiv çıkarıldı"
+msgstr "{} archivos comprimidos extraídos"
+
+msgid "{}/{} çıkarıldı — {}: {}"
+msgstr "{}/{} extraídos — {}: {}"
+
+msgid "Yapılacak bir şey yok (aynı konum)"
+msgstr "Nada que hacer (misma ubicación)"
+
+msgid "{} öğe taşınıyor → {} (#{})"
+msgstr "Moviendo {} elementos → {} (n.º {})"
+
+msgid "{} öğe kesildi (sistem panosuna da) — Bir klasöre yapıştırın"
+msgstr "{} elementos cortados (también al portapapeles del sistema): péguelos en una carpeta"
+
+msgid "{} öğe kesildi — Bir klasöre yapıştırın"
+msgstr "{} elementos cortados: péguelos en una carpeta"
+
+msgid "{} öğe kopyalandı (sistem panosuna da) — Bir klasöre yapıştırın"
+msgstr "{} elementos copiados (también al portapapeles del sistema): péguelos en una carpeta"
+
+msgid "{} öğe kopyalandı — Bir klasöre yapıştırın"
+msgstr "{} elementos copiados: péguelos en una carpeta"
+
+msgid "Pano boş"
+msgstr "El portapapeles está vacío"
+
+msgid "Aktarım #{} başladı"
+msgstr "Transferencia n.º {} iniciada"
+
+msgid "Geri yüklenecek öğeleri seçin"
+msgstr "Seleccione los elementos que quiere restaurar"
+
+msgid "{} öğe geri yüklendi; aynı yerden silinmiş {} eski kopya çöpte kaldı"
+msgstr "{} elementos restaurados; {} copias antiguas borradas del mismo lugar siguen en la papelera"
+
+msgid "Geri yükleme başarısız: {}"
+msgstr "No se pudo restaurar: {}"
+
+msgid "Çöpü boşalt"
+msgstr "Vaciar la papelera"
+
+msgid "Çöpteki tüm öğeler kalıcı olarak silinecek. Bu işlem geri alınamaz."
+msgstr "Se eliminarán definitivamente todos los elementos de la papelera. No se puede deshacer."
+
+msgid "Çöp boşaltıldı"
+msgstr "Papelera vaciada"
+
+msgid "Boşaltma başarısız: {}"
+msgstr "No se pudo vaciar: {}"
+
+msgid "Sertifika kaydedilemedi: {}"
+msgstr "No se pudo guardar el certificado: {}"
+
+msgid "{} sunucusunun sertifikası tanınmış bir yetkiliyle doğrulanamadı (sunucunun kendi sertifikası olabilir).\n\nSHA-256:\n{}\n\nYalnızca sunucunun yöneticisi bu parmak izini doğruluyorsa güvenin."
+msgstr "No se pudo verificar el certificado del servidor {} con una autoridad reconocida (puede ser el certificado propio del servidor).\n\nSHA-256:\n{}\n\nConfíe en él solo si el administrador del servidor confirma esta huella."
+
+msgid "Sertifika doğrulanamadı"
+msgstr "Certificado no verificado"
+
+msgid "Güven ve bağlan"
+msgstr "Confiar y conectar"
+
+msgid "Çöp"
+msgstr "Papelera"
+
+msgid "Çöp — {} öğe"
+msgstr "Papelera — {} elementos"
+
+msgid "Klasörün bulunduğu aygıt kaldırıldı"
+msgstr "Se retiró el dispositivo que contenía la carpeta"
+
+msgid "USB Depolama"
+msgstr "Almacenamiento USB"
+
+msgid "Sistem dili"
+msgstr "Idioma del sistema"
+
+msgid " dosya"
+msgstr " archivos"
+
+msgid "Bağlan"
+msgstr "Conectar"
+
+msgid "İçe Aktar…"
+msgstr "Importar…"
+
+msgid "Önizleme"
+msgstr "Vista previa"
+
+msgid "Önizleme ✓"
+msgstr "Vista previa ✓"
+
+msgid "Ara…"
+msgstr "Buscar…"
+
+msgid "Dosyalarda ara…"
+msgstr "Buscar en los archivos…"
+
+msgid "Dosya içinde"
+msgstr "Dentro del archivo"
+
+msgid "YERLER"
+msgstr "LUGARES"
+
+msgid "AYGITLAR"
+msgstr "DISPOSITIVOS"
+
+msgid "AĞ"
+msgstr "RED"
+
+msgid "İzinler: "
+msgstr "Permisos: "
+
+msgid "Çalıştırma iznini değiştir"
+msgstr "Cambiar el permiso de ejecución"
+
+msgid "Yönetici olarak"
+msgstr "Como administrador"
+
+msgid "Aktarımlar"
+msgstr "Transferencias"
+
+msgid "Bitenleri temizle"
+msgstr "Quitar las terminadas"
+
+msgid "Sunucuya bağlan"
+msgstr "Conectar con un servidor"
+
+msgid "Adres"
+msgstr "Dirección"
+
+msgid "Parola"
+msgstr "Contraseña"
+
+msgid "Kullanıcı adı (isteğe bağlı)"
+msgstr "Nombre de usuario (opcional)"
+
+msgid "smb://sunucu/paylaşım"
+msgstr "smb://servidor/recurso"
+
+msgid "Yol veya smb://sunucu/paylaşım"
+msgstr "Ruta o smb://servidor/recurso"
+
+msgid "Parolayı anahtarlıkta sakla"
+msgstr "Guardar la contraseña en el llavero"
+
+msgid "İptal"
+msgstr "Cancelar"
+
+msgid "Aç"
+msgstr "Abrir"
+
+msgid "Klasörü aç"
+msgstr "Abrir la carpeta"
+
+msgid "Kopyala"
+msgstr "Copiar"
+
+msgid "Kes"
+msgstr "Cortar"
+
+msgid "Sıkıştır"
+msgstr "Comprimir"
+
+msgid "Derleme çıktılarını ve önbellekleri hariç tut"
+msgstr "Excluir resultados de compilación y cachés"
+
+msgid "Ek olarak hariç tut"
+msgstr "Excluir además"
+
+msgid "örn. *.img, .git"
+msgstr "p. ej. *.img, .git"
+
+msgid "Arşiv adı"
+msgstr "Nombre del archivo comprimido"
+
+msgid "Yeniden adlandır…"
+msgstr "Cambiar nombre…"
+
+msgid "Buraya çıkar"
+msgstr "Extraer aquí"
+
+msgid "Yeniden adlandır"
+msgstr "Cambiar nombre"
+
+msgid "Ayarlar"
+msgstr "Ajustes"
+
+msgid "HAKKINDA"
+msgstr "ACERCA DE"
+
+msgid "BacakOS dosya yöneticisi — GPL-3.0"
+msgstr "Gestor de archivos de BacakOS — GPL-3.0"
+
+msgid "Gizli dosyaları göster"
+msgstr "Mostrar archivos ocultos"
+
+msgid "Koyu tema"
+msgstr "Tema oscuro"
+
+msgid "Varsayılan görünüm"
+msgstr "Vista predeterminada"
+
+msgid "Dil"
+msgstr "Idioma"
+
+msgid "Kapat"
+msgstr "Cerrar"
+
+msgid "Birlikte Aç…"
+msgstr "Abrir con…"
+
+msgid "Varsayılan yap"
+msgstr "Usar de forma predeterminada"
+
+msgid "Yapıştır"
+msgstr "Pegar"
+
+msgid "Seç"
+msgstr "Seleccionar"
+
+msgid "Üst"
+msgstr "Subir"
+
+msgid "Ana dizin"
+msgstr "Carpeta personal"
+
+msgid "Yenile"
+msgstr "Actualizar"
+
+msgid "Yakınlaştır"
+msgstr "Acercar"
+
+msgid "Uzaklaştır"
+msgstr "Alejar"
+
+msgid "Duraklat"
+msgstr "Pausar"
+
+msgid "Devam et"
+msgstr "Continuar"
+
+msgid "Çıkar"
+msgstr "Expulsar"
+
+msgid "Yolu düzenle"
+msgstr "Editar la ruta"
+
+msgid "Son Dosyalar"
+msgstr "Archivos recientes"
+
+msgid "KATEGORİLER"
+msgstr "CATEGORÍAS"
+
+msgid "Görseller"
+msgstr "Imágenes"
+
+msgid "Ses"
+msgstr "Sonido"
+
+msgid "Videolar"
+msgstr "Vídeos"
+
+msgid "Belgeler"
+msgstr "Documentos"
+
+msgid "İndirilenler"
+msgstr "Descargas"
+
+msgid "Arşivler"
+msgstr "Archivos comprimidos"
+
+msgid "Boyut"
+msgstr "Tamaño"
+
+msgid "Tür"
+msgstr "Tipo"
+
+msgid "Tarih"
+msgstr "Fecha"
+
+msgid "Taşı"
+msgstr "Mover"
+
+msgid "Sil"
+msgstr "Borrar"
+
+msgid "Daha Fazla"
+msgstr "Más"
+
+msgid "Çıkart"
+msgstr "Extraer"
+
+msgid "Geri Yükle"
+msgstr "Restaurar"
+
+msgid "Çöpü Boşalt"
+msgstr "Vaciar la papelera"
+
+msgid "Dahili Depolama"
+msgstr "Almacenamiento interno"
+
+msgid "Klasör"
+msgstr "Carpeta"
+
+msgid "MP3 sesi"
+msgstr "Audio MP3"
+
+msgid "FLAC sesi"
+msgstr "Audio FLAC"
+
+msgid "OGG sesi"
+msgstr "Audio OGG"
+
+msgid "WAV sesi"
+msgstr "Audio WAV"
+
+msgid "AAC sesi"
+msgstr "Audio AAC"
+
+msgid "M4A sesi"
+msgstr "Audio M4A"
+
+msgid "Opus sesi"
+msgstr "Audio Opus"
+
+msgid "MP4 videosu"
+msgstr "Vídeo MP4"
+
+msgid "MKV videosu"
+msgstr "Vídeo MKV"
+
+msgid "AVI videosu"
+msgstr "Vídeo AVI"
+
+msgid "MOV videosu"
+msgstr "Vídeo MOV"
+
+msgid "WebM videosu"
+msgstr "Vídeo WebM"
+
+msgid "JPEG görüntüsü"
+msgstr "Imagen JPEG"
+
+msgid "PNG görüntüsü"
+msgstr "Imagen PNG"
+
+msgid "GIF görüntüsü"
+msgstr "Imagen GIF"
+
+msgid "WebP görüntüsü"
+msgstr "Imagen WebP"
+
+msgid "SVG görüntüsü"
+msgstr "Imagen SVG"
+
+msgid "PDF belgesi"
+msgstr "Documento PDF"
+
+msgid "Word belgesi"
+msgstr "Documento de Word"
+
+msgid "Excel çalışma sayfası"
+msgstr "Libro de Excel"
+
+msgid "Sunum"
+msgstr "Presentación"
+
+msgid "ZIP arşivi"
+msgstr "Archivo ZIP"
+
+msgid "7-Zip arşivi"
+msgstr "Archivo 7-Zip"
+
+msgid "RAR arşivi"
+msgstr "Archivo RAR"
+
+msgid "Debian paketi"
+msgstr "Paquete Debian"
+
+msgid "RPM paketi"
+msgstr "Paquete RPM"
+
+msgid "Metin dosyası"
+msgstr "Archivo de texto"
+
+msgid "Günlük dosyası"
+msgstr "Archivo de registro"
+
+msgid "Kabuk betiği"
+msgstr "Guion de shell"
+
+msgid "Rust kaynağı"
+msgstr "Código fuente de Rust"
+
+msgid "Python betiği"
+msgstr "Guion de Python"
+
+msgid "JavaScript"
+msgstr "JavaScript"
+
+msgid "TypeScript"
+msgstr "TypeScript"
+
+msgid "HTML belgesi"
+msgstr "Documento HTML"
+
+msgid "CSS dosyası"
+msgstr "Archivo CSS"
+
+msgid "JSON verisi"
+msgstr "Datos JSON"
+
+msgid "XML belgesi"
+msgstr "Documento XML"
+
+msgid "Yapılandırma dosyası"
+msgstr "Archivo de configuración"
+
+msgid "Altay"
+msgstr "Altay"
+
+msgid "Dosya Yöneticisi"
+msgstr "Gestor de archivos"
+
+msgid "Modern, dokunmatik dostu, korumalı dosya yöneticisi"
+msgstr "Gestor de archivos moderno, táctil y protegido"

@@ -1,0 +1,753 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: zh_CN\n"
+
+msgid "7z bulunamadı — `sudo apt install p7zip-full` komutuyla kurabilirsiniz"
+msgstr "未找到 7z — 可用 `sudo apt install p7zip-full` 命令安装"
+
+msgid "7z çıkarma işlemi başarısız"
+msgstr "7z 解压失败"
+
+msgid "7z başarısız"
+msgstr "7z 失败"
+
+msgid "tek dosya sıkıştırıcılar yalnızca bir dosya alır"
+msgstr "单文件压缩程序只接受一个文件"
+
+msgid "{} başlatılamadı: {}"
+msgstr "无法启动 {}：{}"
+
+msgid "{} başarısız"
+msgstr "{} 失败"
+
+msgid "compress başlatılamadı: {}"
+msgstr "无法启动 compress：{}"
+
+msgid "Bağlanıyor…"
+msgstr "正在连接…"
+
+msgid "Bağlama başarısız: {}"
+msgstr "挂载失败：{}"
+
+msgid "Çıkarılıyor…"
+msgstr "正在弹出…"
+
+msgid "Çıkarıldı"
+msgstr "已弹出"
+
+msgid "Çıkarma başarısız: {}"
+msgstr "弹出失败：{}"
+
+msgid "Erişim reddedildi: {}"
+msgstr "访问被拒绝：{}"
+
+msgid "Geçersiz ağ adresi: {}"
+msgstr "无效的网络地址：{}"
+
+msgid "{} sunucusuna bağlanılıyor…"
+msgstr "正在连接服务器 {}…"
+
+msgid "İçe aktarılan yok"
+msgstr "未导入任何内容"
+
+msgid "{} öğe içe aktarıldı"
+msgstr "已导入 {} 项"
+
+msgid "{}/{} içe aktarıldı — {}"
+msgstr "已导入 {}/{} — {}"
+
+msgid "Bu dosya için uygulama bulunamadı"
+msgstr "未找到可打开此文件的应用"
+
+msgid "“{}” şununla aç"
+msgstr "打开“{}”的方式"
+
+msgid "{} ile açılıyor…"
+msgstr "正在用 {} 打开…"
+
+msgid "Açma başarısız: {}"
+msgstr "打开失败：{}"
+
+msgid "{} olarak yeniden adlandırıldı"
+msgstr "已重命名为 {}"
+
+msgid "Yeniden adlandırma başarısız: {}"
+msgstr "重命名失败：{}"
+
+msgid "Yeniden adlandırmak için bir öğe seçin (F2)"
+msgstr "请选择要重命名的项目（F2）"
+
+msgid "NFS paylaşımları için gvfs-backends paketi gerekli"
+msgstr "NFS 共享需要 gvfs-backends 软件包"
+
+msgid "Sunucu bağlantıyı reddetti (hizmet çalışıyor mu?)"
+msgstr "服务器拒绝了连接（服务是否在运行？）"
+
+msgid "Sunucu zamanında yanıt vermedi"
+msgstr "服务器未及时响应"
+
+msgid "Sunucuya ulaşılamıyor: {}"
+msgstr "无法连接服务器：{}"
+
+msgid "Kullanıcı adı ya da parola yanlış"
+msgstr "用户名或密码错误"
+
+msgid "Parolayı girin"
+msgstr "请输入密码"
+
+msgid "Sunucunun sertifikası kabul edilmedi"
+msgstr "服务器证书未被接受"
+
+msgid "Sunucuda “{}” adlı paylaşım yok (smb://sunucu/ paylaşımları listeler)"
+msgstr "服务器上没有名为“{}”的共享（smb://服务器/ 会列出共享）"
+
+msgid "Sunucu şifreleme (TLS) sunmuyor; şifresiz bağlanmak için ftp:// kullanın"
+msgstr "服务器不提供加密（TLS）；如需不加密连接，请使用 ftp://"
+
+msgid "Sunucunun sertifikası daha önce kabul edilenden farklı — güvenlik için bağlanılmadı (~/.config/altay/known_certs)"
+msgstr "服务器证书与之前接受的不同——出于安全考虑未连接（~/.config/altay/known_certs）"
+
+msgid "Sunucunun kimlik anahtarı değişmiş — güvenlik için bağlanılmadı (~/.ssh/known_hosts)"
+msgstr "服务器的身份密钥已更改——出于安全考虑未连接（~/.ssh/known_hosts）"
+
+msgid "Bağlanılamadı"
+msgstr "无法连接"
+
+msgid "Bağlanılamadı: {}"
+msgstr "无法连接：{}"
+
+msgid "Paylaşım bağlandı ama klasörü bulunamadı"
+msgstr "共享已连接，但未找到其文件夹"
+
+msgid "Geçersiz adres — smb://sunucu/paylaşım biçiminde yazın"
+msgstr "无效地址——请写成 smb://服务器/共享"
+
+msgid "{} öğe"
+msgstr "{} 项"
+
+msgid "(görsel çözülemedi)"
+msgstr "（无法读取图片）"
+
+msgid "Klasör\n{} öğe\nToplam: {}"
+msgstr "文件夹\n{} 项\n合计：{}"
+
+msgid "PDF belgesi\nBoyut: {}\n(önizleme için poppler-utils ya da ghostscript kurun)"
+msgstr "PDF 文档\n大小：{}\n（如需预览，请安装 poppler-utils 或 ghostscript）"
+
+msgid "Video\nBoyut: {}\n(önizleme için ffmpegthumbnailer ya da ffmpeg kurun)"
+msgstr "视频\n大小：{}\n（如需预览，请安装 ffmpegthumbnailer 或 ffmpeg）"
+
+msgid "Ses dosyası"
+msgstr "音频文件"
+
+msgid "Arşiv"
+msgstr "压缩包"
+
+msgid "Dosya"
+msgstr "文件"
+
+msgid "{}\nBoyut: {}"
+msgstr "{}\n大小：{}"
+
+msgid "Önizleme yok: erişim reddedildi"
+msgstr "无预览：访问被拒绝"
+
+msgid "Bu dosya türü için önizleme yok"
+msgstr "此类文件没有预览"
+
+msgid "Önizleme yok: dosya okunamadı ({})"
+msgstr "无预览：无法读取文件（{}）"
+
+msgid "İzinler okunamadı"
+msgstr "无法读取权限"
+
+msgid "İzinler güncellendi"
+msgstr "权限已更新"
+
+msgid "İzin reddedildi — bu dosya size ait değil. Yönetici olarak'ı kullanın."
+msgstr "权限被拒绝——此文件不属于您。请使用“以管理员身份”。"
+
+msgid "chmod başarısız: {}"
+msgstr "chmod 失败：{}"
+
+msgid "Yükseltilecek bir şey yok"
+msgstr "没有需要提升权限执行的操作"
+
+msgid "İzinler güncellendi (yükseltildi)"
+msgstr "权限已更新（以管理员身份）"
+
+msgid "Yükseltme başarısız: {}"
+msgstr "提升权限失败：{}"
+
+msgid "{} açılıyor…"
+msgstr "正在打开 {}…"
+
+msgid "Arşiv okunamadı: {}"
+msgstr "无法读取压缩包：{}"
+
+msgid "{} çıkarıldı"
+msgstr "已解压 {}"
+
+msgid "Yükleniyor…"
+msgstr "正在加载…"
+
+msgid "Klasör açılamadı: {}"
+msgstr "无法打开文件夹：{}"
+
+msgid "indeksli"
+msgstr "来自索引"
+
+msgid "dosyada"
+msgstr "文件内"
+
+msgid "tarandı"
+msgstr "已扫描"
+
+msgid "\"{}\" için {} sonuç ({})"
+msgstr "“{0}”有 {1} 个结果（{2}）"
+
+msgid "Taranıyor…"
+msgstr "正在扫描…"
+
+msgid "{} arşiv"
+msgstr "{} 个压缩包"
+
+msgid "Son dosyalar aranıyor…"
+msgstr "正在查找最近的文件…"
+
+msgid "{} son dosya (son 30 gün)"
+msgstr "{} 个最近的文件（最近 30 天）"
+
+msgid "Yeni Klasör"
+msgstr "新建文件夹"
+
+msgid "Oluşturma başarısız: {}"
+msgstr "创建失败：{}"
+
+msgid "Seçim yok"
+msgstr "未选择任何内容"
+
+msgid "“{}” kalıcı olarak silinsin mi? Ağ paylaşımlarında çöp yok; geri alınamaz."
+msgstr "永久删除“{}”？网络共享没有回收站；此操作无法撤销。"
+
+msgid "{} öğe kalıcı olarak silinsin mi? Ağ paylaşımlarında çöp yok; geri alınamaz."
+msgstr "永久删除 {} 项？网络共享没有回收站；此操作无法撤销。"
+
+msgid "Kalıcı olarak sil"
+msgstr "永久删除"
+
+msgid "“{}” çöpe taşınsın mı?"
+msgstr "将“{}”移到回收站？"
+
+msgid "{} öğe çöpe taşınsın mı?"
+msgstr "将 {} 项移到回收站？"
+
+msgid "Çöpe taşı"
+msgstr "移到回收站"
+
+msgid "{} öğe çöpe taşındı"
+msgstr "已将 {} 项移到回收站"
+
+msgid "Çöpe atma başarısız: {}"
+msgstr "移到回收站失败：{}"
+
+msgid "Siliniyor…"
+msgstr "正在删除…"
+
+msgid "{} öğe silindi"
+msgstr "已删除 {} 项"
+
+msgid "Silme başarısız: {}"
+msgstr "删除失败：{}"
+
+msgid "Geri al"
+msgstr "撤销"
+
+msgid "{} öğe geri yüklendi"
+msgstr "已还原 {} 项"
+
+msgid "Geri alma başarısız: {}"
+msgstr "撤销失败：{}"
+
+msgid "Sıkıştırılacak öğeleri seçin"
+msgstr "请选择要压缩的项目"
+
+msgid "Bir dosya adı girin (\"/\" içeremez)."
+msgstr "请输入文件名（不含“/”）。"
+
+msgid "“{}” zaten var; başka bir ad seçin."
+msgstr "“{}”已存在；请选择其他名称。"
+
+msgid "Sıkıştırılıyor…"
+msgstr "正在压缩…"
+
+msgid "Sıkıştırma iptal edildi"
+msgstr "已取消压缩"
+
+msgid "{} öğe sıkıştırıldı → {}"
+msgstr "已压缩 {} 项 → {}"
+
+msgid "Sıkıştırma başarısız: {}"
+msgstr "压缩失败：{}"
+
+msgid "güvensiz arşiv öğesi, çıkarma durduruldu"
+msgstr "压缩包中有不安全的条目，已停止解压"
+
+msgid "arşiv parola korumalı"
+msgstr "压缩包受密码保护"
+
+msgid "desteklenmeyen arşiv biçimi"
+msgstr "不支持的压缩包格式"
+
+msgid "diskte yer kalmadı"
+msgstr "磁盘空间不足"
+
+msgid "disk kotası doldu"
+msgstr "磁盘配额已用完"
+
+msgid "disk salt okunur"
+msgstr "磁盘为只读"
+
+msgid "dosya bu disk için çok büyük"
+msgstr "文件对此磁盘来说太大"
+
+msgid "izin yok"
+msgstr "没有权限"
+
+msgid "dosya bulunamadı"
+msgstr "未找到文件"
+
+msgid "Arşiv seçilmedi"
+msgstr "未选择压缩包"
+
+msgid "Hazırlanıyor…"
+msgstr "正在准备…"
+
+msgid "{} arşiv çıkarıldı"
+msgstr "已解压 {} 个压缩包"
+
+msgid "{}/{} çıkarıldı — {}: {}"
+msgstr "已解压 {}/{} — {}：{}"
+
+msgid "Yapılacak bir şey yok (aynı konum)"
+msgstr "无需操作（位置相同）"
+
+msgid "{} öğe taşınıyor → {} (#{})"
+msgstr "正在移动 {} 项 → {}（第 {} 号）"
+
+msgid "{} öğe kesildi (sistem panosuna da) — Bir klasöre yapıştırın"
+msgstr "已剪切 {} 项（也已放入系统剪贴板）——请粘贴到文件夹中"
+
+msgid "{} öğe kesildi — Bir klasöre yapıştırın"
+msgstr "已剪切 {} 项——请粘贴到文件夹中"
+
+msgid "{} öğe kopyalandı (sistem panosuna da) — Bir klasöre yapıştırın"
+msgstr "已复制 {} 项（也已放入系统剪贴板）——请粘贴到文件夹中"
+
+msgid "{} öğe kopyalandı — Bir klasöre yapıştırın"
+msgstr "已复制 {} 项——请粘贴到文件夹中"
+
+msgid "Pano boş"
+msgstr "剪贴板为空"
+
+msgid "Aktarım #{} başladı"
+msgstr "第 {} 号传输已开始"
+
+msgid "Geri yüklenecek öğeleri seçin"
+msgstr "请选择要还原的项目"
+
+msgid "{} öğe geri yüklendi; aynı yerden silinmiş {} eski kopya çöpte kaldı"
+msgstr "已还原 {} 项；从同一位置删除的 {} 个旧副本仍在回收站中"
+
+msgid "Geri yükleme başarısız: {}"
+msgstr "还原失败：{}"
+
+msgid "Çöpü boşalt"
+msgstr "清空回收站"
+
+msgid "Çöpteki tüm öğeler kalıcı olarak silinecek. Bu işlem geri alınamaz."
+msgstr "回收站中的所有项目将被永久删除。此操作无法撤销。"
+
+msgid "Çöp boşaltıldı"
+msgstr "回收站已清空"
+
+msgid "Boşaltma başarısız: {}"
+msgstr "清空失败：{}"
+
+msgid "Sertifika kaydedilemedi: {}"
+msgstr "无法保存证书：{}"
+
+msgid "{} sunucusunun sertifikası tanınmış bir yetkiliyle doğrulanamadı (sunucunun kendi sertifikası olabilir).\n\nSHA-256:\n{}\n\nYalnızca sunucunun yöneticisi bu parmak izini doğruluyorsa güvenin."
+msgstr "无法通过公认的机构验证服务器 {} 的证书（可能是服务器的自有证书）。\n\nSHA-256：\n{}\n\n只有在服务器管理员确认此指纹时才信任它。"
+
+msgid "Sertifika doğrulanamadı"
+msgstr "证书未验证"
+
+msgid "Güven ve bağlan"
+msgstr "信任并连接"
+
+msgid "Çöp"
+msgstr "回收站"
+
+msgid "Çöp — {} öğe"
+msgstr "回收站 — {} 项"
+
+msgid "Klasörün bulunduğu aygıt kaldırıldı"
+msgstr "包含此文件夹的设备已移除"
+
+msgid "USB Depolama"
+msgstr "USB 存储"
+
+msgid "Sistem dili"
+msgstr "系统语言"
+
+msgid " dosya"
+msgstr " 个文件"
+
+msgid "Bağlan"
+msgstr "连接"
+
+msgid "İçe Aktar…"
+msgstr "导入…"
+
+msgid "Önizleme"
+msgstr "预览"
+
+msgid "Önizleme ✓"
+msgstr "预览 ✓"
+
+msgid "Ara…"
+msgstr "搜索…"
+
+msgid "Dosyalarda ara…"
+msgstr "在文件中搜索…"
+
+msgid "Dosya içinde"
+msgstr "文件内"
+
+msgid "YERLER"
+msgstr "位置"
+
+msgid "AYGITLAR"
+msgstr "设备"
+
+msgid "AĞ"
+msgstr "网络"
+
+msgid "İzinler: "
+msgstr "权限： "
+
+msgid "Çalıştırma iznini değiştir"
+msgstr "更改执行权限"
+
+msgid "Yönetici olarak"
+msgstr "以管理员身份"
+
+msgid "Aktarımlar"
+msgstr "传输"
+
+msgid "Bitenleri temizle"
+msgstr "清除已完成"
+
+msgid "Sunucuya bağlan"
+msgstr "连接到服务器"
+
+msgid "Adres"
+msgstr "地址"
+
+msgid "Parola"
+msgstr "密码"
+
+msgid "Kullanıcı adı (isteğe bağlı)"
+msgstr "用户名（可选）"
+
+msgid "smb://sunucu/paylaşım"
+msgstr "smb://服务器/共享"
+
+msgid "Yol veya smb://sunucu/paylaşım"
+msgstr "路径或 smb://服务器/共享"
+
+msgid "Parolayı anahtarlıkta sakla"
+msgstr "将密码保存到密钥环"
+
+msgid "İptal"
+msgstr "取消"
+
+msgid "Aç"
+msgstr "打开"
+
+msgid "Klasörü aç"
+msgstr "打开文件夹"
+
+msgid "Kopyala"
+msgstr "复制"
+
+msgid "Kes"
+msgstr "剪切"
+
+msgid "Sıkıştır"
+msgstr "压缩"
+
+msgid "Derleme çıktılarını ve önbellekleri hariç tut"
+msgstr "排除编译输出和缓存"
+
+msgid "Ek olarak hariç tut"
+msgstr "另外排除"
+
+msgid "örn. *.img, .git"
+msgstr "例如 *.img, .git"
+
+msgid "Arşiv adı"
+msgstr "压缩包名称"
+
+msgid "Yeniden adlandır…"
+msgstr "重命名…"
+
+msgid "Buraya çıkar"
+msgstr "解压到此处"
+
+msgid "Yeniden adlandır"
+msgstr "重命名"
+
+msgid "Ayarlar"
+msgstr "设置"
+
+msgid "HAKKINDA"
+msgstr "关于"
+
+msgid "BacakOS dosya yöneticisi — GPL-3.0"
+msgstr "BacakOS 文件管理器 — GPL-3.0"
+
+msgid "Gizli dosyaları göster"
+msgstr "显示隐藏文件"
+
+msgid "Koyu tema"
+msgstr "深色主题"
+
+msgid "Varsayılan görünüm"
+msgstr "默认视图"
+
+msgid "Dil"
+msgstr "语言"
+
+msgid "Kapat"
+msgstr "关闭"
+
+msgid "Birlikte Aç…"
+msgstr "打开方式…"
+
+msgid "Varsayılan yap"
+msgstr "设为默认"
+
+msgid "Yapıştır"
+msgstr "粘贴"
+
+msgid "Seç"
+msgstr "选择"
+
+msgid "Üst"
+msgstr "向上"
+
+msgid "Ana dizin"
+msgstr "个人文件夹"
+
+msgid "Yenile"
+msgstr "刷新"
+
+msgid "Yakınlaştır"
+msgstr "放大"
+
+msgid "Uzaklaştır"
+msgstr "缩小"
+
+msgid "Duraklat"
+msgstr "暂停"
+
+msgid "Devam et"
+msgstr "继续"
+
+msgid "Çıkar"
+msgstr "弹出"
+
+msgid "Yolu düzenle"
+msgstr "编辑路径"
+
+msgid "Son Dosyalar"
+msgstr "最近的文件"
+
+msgid "KATEGORİLER"
+msgstr "类别"
+
+msgid "Görseller"
+msgstr "图片"
+
+msgid "Ses"
+msgstr "音频"
+
+msgid "Videolar"
+msgstr "视频"
+
+msgid "Belgeler"
+msgstr "文档"
+
+msgid "İndirilenler"
+msgstr "下载"
+
+msgid "Arşivler"
+msgstr "压缩包"
+
+msgid "Boyut"
+msgstr "大小"
+
+msgid "Tür"
+msgstr "类型"
+
+msgid "Tarih"
+msgstr "日期"
+
+msgid "Taşı"
+msgstr "移动"
+
+msgid "Sil"
+msgstr "删除"
+
+msgid "Daha Fazla"
+msgstr "更多"
+
+msgid "Çıkart"
+msgstr "解压"
+
+msgid "Geri Yükle"
+msgstr "还原"
+
+msgid "Çöpü Boşalt"
+msgstr "清空回收站"
+
+msgid "Dahili Depolama"
+msgstr "内部存储"
+
+msgid "Klasör"
+msgstr "文件夹"
+
+msgid "MP3 sesi"
+msgstr "MP3 音频"
+
+msgid "FLAC sesi"
+msgstr "FLAC 音频"
+
+msgid "OGG sesi"
+msgstr "OGG 音频"
+
+msgid "WAV sesi"
+msgstr "WAV 音频"
+
+msgid "AAC sesi"
+msgstr "AAC 音频"
+
+msgid "M4A sesi"
+msgstr "M4A 音频"
+
+msgid "Opus sesi"
+msgstr "Opus 音频"
+
+msgid "MP4 videosu"
+msgstr "MP4 视频"
+
+msgid "MKV videosu"
+msgstr "MKV 视频"
+
+msgid "AVI videosu"
+msgstr "AVI 视频"
+
+msgid "MOV videosu"
+msgstr "MOV 视频"
+
+msgid "WebM videosu"
+msgstr "WebM 视频"
+
+msgid "JPEG görüntüsü"
+msgstr "JPEG 图片"
+
+msgid "PNG görüntüsü"
+msgstr "PNG 图片"
+
+msgid "GIF görüntüsü"
+msgstr "GIF 图片"
+
+msgid "WebP görüntüsü"
+msgstr "WebP 图片"
+
+msgid "SVG görüntüsü"
+msgstr "SVG 图片"
+
+msgid "PDF belgesi"
+msgstr "PDF 文档"
+
+msgid "Word belgesi"
+msgstr "Word 文档"
+
+msgid "Excel çalışma sayfası"
+msgstr "Excel 工作簿"
+
+msgid "Sunum"
+msgstr "演示文稿"
+
+msgid "ZIP arşivi"
+msgstr "ZIP 压缩包"
+
+msgid "7-Zip arşivi"
+msgstr "7-Zip 压缩包"
+
+msgid "RAR arşivi"
+msgstr "RAR 压缩包"
+
+msgid "Debian paketi"
+msgstr "Debian 软件包"
+
+msgid "RPM paketi"
+msgstr "RPM 软件包"
+
+msgid "Metin dosyası"
+msgstr "文本文件"
+
+msgid "Günlük dosyası"
+msgstr "日志文件"
+
+msgid "Kabuk betiği"
+msgstr "Shell 脚本"
+
+msgid "Rust kaynağı"
+msgstr "Rust 源代码"
+
+msgid "Python betiği"
+msgstr "Python 脚本"
+
+msgid "JavaScript"
+msgstr "JavaScript"
+
+msgid "TypeScript"
+msgstr "TypeScript"
+
+msgid "HTML belgesi"
+msgstr "HTML 文档"
+
+msgid "CSS dosyası"
+msgstr "CSS 文件"
+
+msgid "JSON verisi"
+msgstr "JSON 数据"
+
+msgid "XML belgesi"
+msgstr "XML 文档"
+
+msgid "Yapılandırma dosyası"
+msgstr "配置文件"
+
+msgid "Altay"
+msgstr "Altay"
+
+msgid "Dosya Yöneticisi"
+msgstr "文件管理器"
+
+msgid "Modern, dokunmatik dostu, korumalı dosya yöneticisi"
+msgstr "现代、触控友好且受保护的文件管理器"

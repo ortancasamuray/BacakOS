@@ -3,6 +3,7 @@
 
 //! tar-family backend: plain tar plus gzip/bzip2/xz/zstd-wrapped tarballs.
 
+use bacak_sdk::dil::trf;
 use std::io::{self, Read, Write};
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
@@ -139,7 +140,7 @@ fn proc_reader(cmd: &str, args: &[&str], path: &Path) -> Result<Box<dyn Read>, A
         .stdout(Stdio::piped())
         .stderr(Stdio::null())
         .spawn()
-        .map_err(|e| ArchiveError::Backend(format!("{cmd} başlatılamadı: {e}")))?;
+        .map_err(|e| ArchiveError::Backend(trf("{} başlatılamadı: {}", &[&cmd, &e])))?;
     let stdout = child.stdout.take().unwrap();
     Ok(Box::new(ProcReader { stdout, child }))
 }
@@ -235,7 +236,7 @@ fn proc_sink(cmd: &str, args: &[&str], path: &Path) -> Result<Sink, ArchiveError
         .stdout(out_file)
         .stderr(Stdio::null())
         .spawn()
-        .map_err(|e| ArchiveError::Backend(format!("{cmd} başlatılamadı: {e}")))?;
+        .map_err(|e| ArchiveError::Backend(trf("{} başlatılamadı: {}", &[&cmd, &e])))?;
     let stdin = child.stdin.take().unwrap();
     Ok(Sink::Proc(ProcWriter { stdin, child }))
 }
@@ -279,7 +280,7 @@ fn compressing_sink(path: &Path, codec: Option<Codec>) -> Result<Sink, ArchiveEr
                 .stdout(out)
                 .stderr(Stdio::null())
                 .spawn()
-                .map_err(|e| ArchiveError::Backend(format!("compress başlatılamadı: {e}")))?;
+                .map_err(|e| ArchiveError::Backend(trf("compress başlatılamadı: {}", &[&e])))?;
             proc_sink_from_child(child)
         }
     })

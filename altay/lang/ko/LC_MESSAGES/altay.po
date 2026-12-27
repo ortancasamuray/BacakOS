@@ -1,0 +1,753 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: ko\n"
+
+msgid "7z bulunamadı — `sudo apt install p7zip-full` komutuyla kurabilirsiniz"
+msgstr "7z를 찾을 수 없음 — `sudo apt install p7zip-full` 명령으로 설치할 수 있습니다"
+
+msgid "7z çıkarma işlemi başarısız"
+msgstr "7z 압축 풀기 실패"
+
+msgid "7z başarısız"
+msgstr "7z 실패"
+
+msgid "tek dosya sıkıştırıcılar yalnızca bir dosya alır"
+msgstr "단일 파일 압축기는 파일 하나만 받습니다"
+
+msgid "{} başlatılamadı: {}"
+msgstr "{} 시작 실패: {}"
+
+msgid "{} başarısız"
+msgstr "{} 실패"
+
+msgid "compress başlatılamadı: {}"
+msgstr "compress 시작 실패: {}"
+
+msgid "Bağlanıyor…"
+msgstr "연결 중…"
+
+msgid "Bağlama başarısız: {}"
+msgstr "마운트 실패: {}"
+
+msgid "Çıkarılıyor…"
+msgstr "꺼내는 중…"
+
+msgid "Çıkarıldı"
+msgstr "꺼냄"
+
+msgid "Çıkarma başarısız: {}"
+msgstr "꺼내기 실패: {}"
+
+msgid "Erişim reddedildi: {}"
+msgstr "접근 거부됨: {}"
+
+msgid "Geçersiz ağ adresi: {}"
+msgstr "잘못된 네트워크 주소: {}"
+
+msgid "{} sunucusuna bağlanılıyor…"
+msgstr "서버 {}에 연결 중…"
+
+msgid "İçe aktarılan yok"
+msgstr "가져온 항목 없음"
+
+msgid "{} öğe içe aktarıldı"
+msgstr "항목 {}개를 가져옴"
+
+msgid "{}/{} içe aktarıldı — {}"
+msgstr "{}/{}개 가져옴 — {}"
+
+msgid "Bu dosya için uygulama bulunamadı"
+msgstr "이 파일을 열 앱을 찾을 수 없음"
+
+msgid "“{}” şununla aç"
+msgstr "“{}” 열기 프로그램"
+
+msgid "{} ile açılıyor…"
+msgstr "{}(으)로 여는 중…"
+
+msgid "Açma başarısız: {}"
+msgstr "열기 실패: {}"
+
+msgid "{} olarak yeniden adlandırıldı"
+msgstr "이름을 {}(으)로 바꿈"
+
+msgid "Yeniden adlandırma başarısız: {}"
+msgstr "이름 바꾸기 실패: {}"
+
+msgid "Yeniden adlandırmak için bir öğe seçin (F2)"
+msgstr "이름을 바꿀 항목을 선택하세요(F2)"
+
+msgid "NFS paylaşımları için gvfs-backends paketi gerekli"
+msgstr "NFS 공유에는 gvfs-backends 패키지가 필요합니다"
+
+msgid "Sunucu bağlantıyı reddetti (hizmet çalışıyor mu?)"
+msgstr "서버가 연결을 거부했습니다(서비스가 실행 중인가요?)"
+
+msgid "Sunucu zamanında yanıt vermedi"
+msgstr "서버가 제시간에 응답하지 않았습니다"
+
+msgid "Sunucuya ulaşılamıyor: {}"
+msgstr "서버에 연결할 수 없음: {}"
+
+msgid "Kullanıcı adı ya da parola yanlış"
+msgstr "사용자 이름 또는 암호가 틀림"
+
+msgid "Parolayı girin"
+msgstr "암호를 입력하세요"
+
+msgid "Sunucunun sertifikası kabul edilmedi"
+msgstr "서버 인증서가 승인되지 않았습니다"
+
+msgid "Sunucuda “{}” adlı paylaşım yok (smb://sunucu/ paylaşımları listeler)"
+msgstr "서버에 “{}” 공유가 없습니다(smb://서버/ 를 입력하면 공유 목록이 나옵니다)"
+
+msgid "Sunucu şifreleme (TLS) sunmuyor; şifresiz bağlanmak için ftp:// kullanın"
+msgstr "서버가 암호화(TLS)를 지원하지 않습니다. 암호화 없이 연결하려면 ftp:// 를 쓰세요"
+
+msgid "Sunucunun sertifikası daha önce kabul edilenden farklı — güvenlik için bağlanılmadı (~/.config/altay/known_certs)"
+msgstr "서버 인증서가 이전에 승인한 것과 다릅니다 — 보안을 위해 연결하지 않았습니다(~/.config/altay/known_certs)"
+
+msgid "Sunucunun kimlik anahtarı değişmiş — güvenlik için bağlanılmadı (~/.ssh/known_hosts)"
+msgstr "서버의 신원 키가 바뀌었습니다 — 보안을 위해 연결하지 않았습니다(~/.ssh/known_hosts)"
+
+msgid "Bağlanılamadı"
+msgstr "연결할 수 없음"
+
+msgid "Bağlanılamadı: {}"
+msgstr "연결할 수 없음: {}"
+
+msgid "Paylaşım bağlandı ama klasörü bulunamadı"
+msgstr "공유에 연결했지만 폴더를 찾을 수 없음"
+
+msgid "Geçersiz adres — smb://sunucu/paylaşım biçiminde yazın"
+msgstr "잘못된 주소 — smb://서버/공유 형식으로 쓰세요"
+
+msgid "{} öğe"
+msgstr "항목 {}개"
+
+msgid "(görsel çözülemedi)"
+msgstr "(사진을 읽을 수 없음)"
+
+msgid "Klasör\n{} öğe\nToplam: {}"
+msgstr "폴더\n항목 {}개\n합계: {}"
+
+msgid "PDF belgesi\nBoyut: {}\n(önizleme için poppler-utils ya da ghostscript kurun)"
+msgstr "PDF 문서\n크기: {}\n(미리 보려면 poppler-utils 또는 ghostscript를 설치하세요)"
+
+msgid "Video\nBoyut: {}\n(önizleme için ffmpegthumbnailer ya da ffmpeg kurun)"
+msgstr "동영상\n크기: {}\n(미리 보려면 ffmpegthumbnailer 또는 ffmpeg를 설치하세요)"
+
+msgid "Ses dosyası"
+msgstr "소리 파일"
+
+msgid "Arşiv"
+msgstr "압축 파일"
+
+msgid "Dosya"
+msgstr "파일"
+
+msgid "{}\nBoyut: {}"
+msgstr "{}\n크기: {}"
+
+msgid "Önizleme yok: erişim reddedildi"
+msgstr "미리 보기 없음: 접근 거부됨"
+
+msgid "Bu dosya türü için önizleme yok"
+msgstr "이 파일 형식은 미리 볼 수 없음"
+
+msgid "Önizleme yok: dosya okunamadı ({})"
+msgstr "미리 보기 없음: 파일을 읽을 수 없음({})"
+
+msgid "İzinler okunamadı"
+msgstr "권한을 읽을 수 없음"
+
+msgid "İzinler güncellendi"
+msgstr "권한을 바꿈"
+
+msgid "İzin reddedildi — bu dosya size ait değil. Yönetici olarak'ı kullanın."
+msgstr "권한 거부됨 — 이 파일은 내 파일이 아닙니다. “관리자로”를 쓰세요."
+
+msgid "chmod başarısız: {}"
+msgstr "chmod 실패: {}"
+
+msgid "Yükseltilecek bir şey yok"
+msgstr "높은 권한으로 할 일이 없음"
+
+msgid "İzinler güncellendi (yükseltildi)"
+msgstr "권한을 바꿈(관리자로)"
+
+msgid "Yükseltme başarısız: {}"
+msgstr "권한 상승 실패: {}"
+
+msgid "{} açılıyor…"
+msgstr "{} 여는 중…"
+
+msgid "Arşiv okunamadı: {}"
+msgstr "압축 파일을 읽을 수 없음: {}"
+
+msgid "{} çıkarıldı"
+msgstr "{} 압축을 풂"
+
+msgid "Yükleniyor…"
+msgstr "불러오는 중…"
+
+msgid "Klasör açılamadı: {}"
+msgstr "폴더를 열 수 없음: {}"
+
+msgid "indeksli"
+msgstr "색인됨"
+
+msgid "dosyada"
+msgstr "파일 안"
+
+msgid "tarandı"
+msgstr "훑어봄"
+
+msgid "\"{}\" için {} sonuç ({})"
+msgstr "\"{0}\" 검색 결과 {1}개 ({2})"
+
+msgid "Taranıyor…"
+msgstr "훑어보는 중…"
+
+msgid "{} arşiv"
+msgstr "압축 파일 {}개"
+
+msgid "Son dosyalar aranıyor…"
+msgstr "최근 파일 찾는 중…"
+
+msgid "{} son dosya (son 30 gün)"
+msgstr "최근 파일 {}개(최근 30일)"
+
+msgid "Yeni Klasör"
+msgstr "새 폴더"
+
+msgid "Oluşturma başarısız: {}"
+msgstr "만들기 실패: {}"
+
+msgid "Seçim yok"
+msgstr "선택한 항목 없음"
+
+msgid "“{}” kalıcı olarak silinsin mi? Ağ paylaşımlarında çöp yok; geri alınamaz."
+msgstr "“{}”을(를) 완전히 삭제할까요? 네트워크 공유에는 휴지통이 없어 되돌릴 수 없습니다."
+
+msgid "{} öğe kalıcı olarak silinsin mi? Ağ paylaşımlarında çöp yok; geri alınamaz."
+msgstr "항목 {}개를 완전히 삭제할까요? 네트워크 공유에는 휴지통이 없어 되돌릴 수 없습니다."
+
+msgid "Kalıcı olarak sil"
+msgstr "완전히 삭제"
+
+msgid "“{}” çöpe taşınsın mı?"
+msgstr "“{}”을(를) 휴지통으로 옮길까요?"
+
+msgid "{} öğe çöpe taşınsın mı?"
+msgstr "항목 {}개를 휴지통으로 옮길까요?"
+
+msgid "Çöpe taşı"
+msgstr "휴지통으로 이동"
+
+msgid "{} öğe çöpe taşındı"
+msgstr "항목 {}개를 휴지통으로 옮김"
+
+msgid "Çöpe atma başarısız: {}"
+msgstr "휴지통으로 옮기기 실패: {}"
+
+msgid "Siliniyor…"
+msgstr "삭제 중…"
+
+msgid "{} öğe silindi"
+msgstr "항목 {}개를 삭제함"
+
+msgid "Silme başarısız: {}"
+msgstr "삭제 실패: {}"
+
+msgid "Geri al"
+msgstr "실행 취소"
+
+msgid "{} öğe geri yüklendi"
+msgstr "항목 {}개를 복원함"
+
+msgid "Geri alma başarısız: {}"
+msgstr "실행 취소 실패: {}"
+
+msgid "Sıkıştırılacak öğeleri seçin"
+msgstr "압축할 항목을 선택하세요"
+
+msgid "Bir dosya adı girin (\"/\" içeremez)."
+msgstr "파일 이름을 입력하세요(\"/\" 제외)."
+
+msgid "“{}” zaten var; başka bir ad seçin."
+msgstr "“{}”이(가) 이미 있습니다. 다른 이름을 고르세요."
+
+msgid "Sıkıştırılıyor…"
+msgstr "압축 중…"
+
+msgid "Sıkıştırma iptal edildi"
+msgstr "압축 취소됨"
+
+msgid "{} öğe sıkıştırıldı → {}"
+msgstr "항목 {}개를 압축함 → {}"
+
+msgid "Sıkıştırma başarısız: {}"
+msgstr "압축 실패: {}"
+
+msgid "güvensiz arşiv öğesi, çıkarma durduruldu"
+msgstr "압축 파일에 안전하지 않은 항목이 있어 풀기를 멈춤"
+
+msgid "arşiv parola korumalı"
+msgstr "압축 파일이 암호로 보호됨"
+
+msgid "desteklenmeyen arşiv biçimi"
+msgstr "지원되지 않는 압축 형식"
+
+msgid "diskte yer kalmadı"
+msgstr "디스크 공간이 부족함"
+
+msgid "disk kotası doldu"
+msgstr "디스크 할당량을 다 씀"
+
+msgid "disk salt okunur"
+msgstr "디스크가 읽기 전용임"
+
+msgid "dosya bu disk için çok büyük"
+msgstr "파일이 이 디스크에 비해 너무 큼"
+
+msgid "izin yok"
+msgstr "권한 없음"
+
+msgid "dosya bulunamadı"
+msgstr "파일을 찾을 수 없음"
+
+msgid "Arşiv seçilmedi"
+msgstr "선택한 압축 파일 없음"
+
+msgid "Hazırlanıyor…"
+msgstr "준비하는 중…"
+
+msgid "{} arşiv çıkarıldı"
+msgstr "압축 파일 {}개를 풂"
+
+msgid "{}/{} çıkarıldı — {}: {}"
+msgstr "{}/{}개를 풂 — {}: {}"
+
+msgid "Yapılacak bir şey yok (aynı konum)"
+msgstr "할 일 없음(같은 위치)"
+
+msgid "{} öğe taşınıyor → {} (#{})"
+msgstr "항목 {}개 옮기는 중 → {} ({}번)"
+
+msgid "{} öğe kesildi (sistem panosuna da) — Bir klasöre yapıştırın"
+msgstr "항목 {}개를 잘라 냄(시스템 클립보드에도) — 폴더에 붙여 넣으세요"
+
+msgid "{} öğe kesildi — Bir klasöre yapıştırın"
+msgstr "항목 {}개를 잘라 냄 — 폴더에 붙여 넣으세요"
+
+msgid "{} öğe kopyalandı (sistem panosuna da) — Bir klasöre yapıştırın"
+msgstr "항목 {}개를 복사함(시스템 클립보드에도) — 폴더에 붙여 넣으세요"
+
+msgid "{} öğe kopyalandı — Bir klasöre yapıştırın"
+msgstr "항목 {}개를 복사함 — 폴더에 붙여 넣으세요"
+
+msgid "Pano boş"
+msgstr "클립보드가 비어 있음"
+
+msgid "Aktarım #{} başladı"
+msgstr "{}번 전송을 시작함"
+
+msgid "Geri yüklenecek öğeleri seçin"
+msgstr "복원할 항목을 선택하세요"
+
+msgid "{} öğe geri yüklendi; aynı yerden silinmiş {} eski kopya çöpte kaldı"
+msgstr "항목 {}개를 복원함. 같은 위치에서 지운 옛 사본 {}개는 휴지통에 남았습니다"
+
+msgid "Geri yükleme başarısız: {}"
+msgstr "복원 실패: {}"
+
+msgid "Çöpü boşalt"
+msgstr "휴지통 비우기"
+
+msgid "Çöpteki tüm öğeler kalıcı olarak silinecek. Bu işlem geri alınamaz."
+msgstr "휴지통의 모든 항목이 완전히 삭제됩니다. 되돌릴 수 없습니다."
+
+msgid "Çöp boşaltıldı"
+msgstr "휴지통을 비움"
+
+msgid "Boşaltma başarısız: {}"
+msgstr "비우기 실패: {}"
+
+msgid "Sertifika kaydedilemedi: {}"
+msgstr "인증서를 저장할 수 없음: {}"
+
+msgid "{} sunucusunun sertifikası tanınmış bir yetkiliyle doğrulanamadı (sunucunun kendi sertifikası olabilir).\n\nSHA-256:\n{}\n\nYalnızca sunucunun yöneticisi bu parmak izini doğruluyorsa güvenin."
+msgstr "서버 {}의 인증서를 알려진 기관에서 확인할 수 없습니다(서버 자체 인증서일 수 있습니다).\n\nSHA-256:\n{}\n\n서버 관리자가 이 지문을 확인해 준 경우에만 신뢰하세요."
+
+msgid "Sertifika doğrulanamadı"
+msgstr "확인되지 않은 인증서"
+
+msgid "Güven ve bağlan"
+msgstr "신뢰하고 연결"
+
+msgid "Çöp"
+msgstr "휴지통"
+
+msgid "Çöp — {} öğe"
+msgstr "휴지통 — 항목 {}개"
+
+msgid "Klasörün bulunduğu aygıt kaldırıldı"
+msgstr "이 폴더가 있는 장치가 제거됨"
+
+msgid "USB Depolama"
+msgstr "USB 저장소"
+
+msgid "Sistem dili"
+msgstr "시스템 언어"
+
+msgid " dosya"
+msgstr " 개 파일"
+
+msgid "Bağlan"
+msgstr "연결"
+
+msgid "İçe Aktar…"
+msgstr "가져오기…"
+
+msgid "Önizleme"
+msgstr "미리 보기"
+
+msgid "Önizleme ✓"
+msgstr "미리 보기 ✓"
+
+msgid "Ara…"
+msgstr "검색…"
+
+msgid "Dosyalarda ara…"
+msgstr "파일 안에서 검색…"
+
+msgid "Dosya içinde"
+msgstr "파일 안에서"
+
+msgid "YERLER"
+msgstr "위치"
+
+msgid "AYGITLAR"
+msgstr "장치"
+
+msgid "AĞ"
+msgstr "네트워크"
+
+msgid "İzinler: "
+msgstr "권한: "
+
+msgid "Çalıştırma iznini değiştir"
+msgstr "실행 권한 바꾸기"
+
+msgid "Yönetici olarak"
+msgstr "관리자로"
+
+msgid "Aktarımlar"
+msgstr "전송"
+
+msgid "Bitenleri temizle"
+msgstr "끝난 항목 지우기"
+
+msgid "Sunucuya bağlan"
+msgstr "서버에 연결"
+
+msgid "Adres"
+msgstr "주소"
+
+msgid "Parola"
+msgstr "암호"
+
+msgid "Kullanıcı adı (isteğe bağlı)"
+msgstr "사용자 이름(선택)"
+
+msgid "smb://sunucu/paylaşım"
+msgstr "smb://서버/공유"
+
+msgid "Yol veya smb://sunucu/paylaşım"
+msgstr "경로 또는 smb://서버/공유"
+
+msgid "Parolayı anahtarlıkta sakla"
+msgstr "암호를 키링에 저장"
+
+msgid "İptal"
+msgstr "취소"
+
+msgid "Aç"
+msgstr "열기"
+
+msgid "Klasörü aç"
+msgstr "폴더 열기"
+
+msgid "Kopyala"
+msgstr "복사"
+
+msgid "Kes"
+msgstr "잘라내기"
+
+msgid "Sıkıştır"
+msgstr "압축"
+
+msgid "Derleme çıktılarını ve önbellekleri hariç tut"
+msgstr "빌드 결과와 캐시 제외"
+
+msgid "Ek olarak hariç tut"
+msgstr "추가로 제외"
+
+msgid "örn. *.img, .git"
+msgstr "예: *.img, .git"
+
+msgid "Arşiv adı"
+msgstr "압축 파일 이름"
+
+msgid "Yeniden adlandır…"
+msgstr "이름 바꾸기…"
+
+msgid "Buraya çıkar"
+msgstr "여기에 풀기"
+
+msgid "Yeniden adlandır"
+msgstr "이름 바꾸기"
+
+msgid "Ayarlar"
+msgstr "설정"
+
+msgid "HAKKINDA"
+msgstr "정보"
+
+msgid "BacakOS dosya yöneticisi — GPL-3.0"
+msgstr "BacakOS 파일 관리자 — GPL-3.0"
+
+msgid "Gizli dosyaları göster"
+msgstr "숨긴 파일 보기"
+
+msgid "Koyu tema"
+msgstr "어두운 테마"
+
+msgid "Varsayılan görünüm"
+msgstr "기본 보기"
+
+msgid "Dil"
+msgstr "언어"
+
+msgid "Kapat"
+msgstr "닫기"
+
+msgid "Birlikte Aç…"
+msgstr "다른 앱으로 열기…"
+
+msgid "Varsayılan yap"
+msgstr "기본으로 설정"
+
+msgid "Yapıştır"
+msgstr "붙여넣기"
+
+msgid "Seç"
+msgstr "선택"
+
+msgid "Üst"
+msgstr "위로"
+
+msgid "Ana dizin"
+msgstr "개인 폴더"
+
+msgid "Yenile"
+msgstr "새로 고침"
+
+msgid "Yakınlaştır"
+msgstr "확대"
+
+msgid "Uzaklaştır"
+msgstr "축소"
+
+msgid "Duraklat"
+msgstr "일시 정지"
+
+msgid "Devam et"
+msgstr "계속"
+
+msgid "Çıkar"
+msgstr "꺼내기"
+
+msgid "Yolu düzenle"
+msgstr "경로 편집"
+
+msgid "Son Dosyalar"
+msgstr "최근 파일"
+
+msgid "KATEGORİLER"
+msgstr "분류"
+
+msgid "Görseller"
+msgstr "사진"
+
+msgid "Ses"
+msgstr "소리"
+
+msgid "Videolar"
+msgstr "동영상"
+
+msgid "Belgeler"
+msgstr "문서"
+
+msgid "İndirilenler"
+msgstr "다운로드"
+
+msgid "Arşivler"
+msgstr "압축 파일"
+
+msgid "Boyut"
+msgstr "크기"
+
+msgid "Tür"
+msgstr "종류"
+
+msgid "Tarih"
+msgstr "날짜"
+
+msgid "Taşı"
+msgstr "이동"
+
+msgid "Sil"
+msgstr "삭제"
+
+msgid "Daha Fazla"
+msgstr "더 보기"
+
+msgid "Çıkart"
+msgstr "압축 풀기"
+
+msgid "Geri Yükle"
+msgstr "복원"
+
+msgid "Çöpü Boşalt"
+msgstr "휴지통 비우기"
+
+msgid "Dahili Depolama"
+msgstr "내부 저장소"
+
+msgid "Klasör"
+msgstr "폴더"
+
+msgid "MP3 sesi"
+msgstr "MP3 오디오"
+
+msgid "FLAC sesi"
+msgstr "FLAC 오디오"
+
+msgid "OGG sesi"
+msgstr "OGG 오디오"
+
+msgid "WAV sesi"
+msgstr "WAV 오디오"
+
+msgid "AAC sesi"
+msgstr "AAC 오디오"
+
+msgid "M4A sesi"
+msgstr "M4A 오디오"
+
+msgid "Opus sesi"
+msgstr "Opus 오디오"
+
+msgid "MP4 videosu"
+msgstr "MP4 동영상"
+
+msgid "MKV videosu"
+msgstr "MKV 동영상"
+
+msgid "AVI videosu"
+msgstr "AVI 동영상"
+
+msgid "MOV videosu"
+msgstr "MOV 동영상"
+
+msgid "WebM videosu"
+msgstr "WebM 동영상"
+
+msgid "JPEG görüntüsü"
+msgstr "JPEG 이미지"
+
+msgid "PNG görüntüsü"
+msgstr "PNG 이미지"
+
+msgid "GIF görüntüsü"
+msgstr "GIF 이미지"
+
+msgid "WebP görüntüsü"
+msgstr "WebP 이미지"
+
+msgid "SVG görüntüsü"
+msgstr "SVG 이미지"
+
+msgid "PDF belgesi"
+msgstr "PDF 문서"
+
+msgid "Word belgesi"
+msgstr "Word 문서"
+
+msgid "Excel çalışma sayfası"
+msgstr "Excel 통합 문서"
+
+msgid "Sunum"
+msgstr "프레젠테이션"
+
+msgid "ZIP arşivi"
+msgstr "ZIP 압축 파일"
+
+msgid "7-Zip arşivi"
+msgstr "7-Zip 압축 파일"
+
+msgid "RAR arşivi"
+msgstr "RAR 압축 파일"
+
+msgid "Debian paketi"
+msgstr "데비안 패키지"
+
+msgid "RPM paketi"
+msgstr "RPM 패키지"
+
+msgid "Metin dosyası"
+msgstr "텍스트 파일"
+
+msgid "Günlük dosyası"
+msgstr "로그 파일"
+
+msgid "Kabuk betiği"
+msgstr "셸 스크립트"
+
+msgid "Rust kaynağı"
+msgstr "Rust 소스 코드"
+
+msgid "Python betiği"
+msgstr "Python 스크립트"
+
+msgid "JavaScript"
+msgstr "JavaScript"
+
+msgid "TypeScript"
+msgstr "TypeScript"
+
+msgid "HTML belgesi"
+msgstr "HTML 문서"
+
+msgid "CSS dosyası"
+msgstr "CSS 파일"
+
+msgid "JSON verisi"
+msgstr "JSON 데이터"
+
+msgid "XML belgesi"
+msgstr "XML 문서"
+
+msgid "Yapılandırma dosyası"
+msgstr "설정 파일"
+
+msgid "Altay"
+msgstr "Altay"
+
+msgid "Dosya Yöneticisi"
+msgstr "파일 관리자"
+
+msgid "Modern, dokunmatik dostu, korumalı dosya yöneticisi"
+msgstr "현대적이고 터치하기 편하며 보호되는 파일 관리자"

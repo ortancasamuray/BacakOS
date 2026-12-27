@@ -1,0 +1,753 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: uk\n"
+
+msgid "7z bulunamadı — `sudo apt install p7zip-full` komutuyla kurabilirsiniz"
+msgstr "7z не знайдено — встановіть його командою `sudo apt install p7zip-full`"
+
+msgid "7z çıkarma işlemi başarısız"
+msgstr "збій розпакування 7z"
+
+msgid "7z başarısız"
+msgstr "збій 7z"
+
+msgid "tek dosya sıkıştırıcılar yalnızca bir dosya alır"
+msgstr "однофайлові архіватори приймають лише один файл"
+
+msgid "{} başlatılamadı: {}"
+msgstr "не вдалося запустити {}: {}"
+
+msgid "{} başarısız"
+msgstr "збій {}"
+
+msgid "compress başlatılamadı: {}"
+msgstr "не вдалося запустити compress: {}"
+
+msgid "Bağlanıyor…"
+msgstr "Підключення…"
+
+msgid "Bağlama başarısız: {}"
+msgstr "Не вдалося змонтувати: {}"
+
+msgid "Çıkarılıyor…"
+msgstr "Виймання…"
+
+msgid "Çıkarıldı"
+msgstr "Вийнято"
+
+msgid "Çıkarma başarısız: {}"
+msgstr "Не вдалося вийняти: {}"
+
+msgid "Erişim reddedildi: {}"
+msgstr "Доступ заборонено: {}"
+
+msgid "Geçersiz ağ adresi: {}"
+msgstr "Неприпустима мережева адреса: {}"
+
+msgid "{} sunucusuna bağlanılıyor…"
+msgstr "Підключення до сервера {}…"
+
+msgid "İçe aktarılan yok"
+msgstr "Нічого не імпортовано"
+
+msgid "{} öğe içe aktarıldı"
+msgstr "Імпортовано об'єктів: {}"
+
+msgid "{}/{} içe aktarıldı — {}"
+msgstr "Імпортовано {}/{} — {}"
+
+msgid "Bu dosya için uygulama bulunamadı"
+msgstr "Не знайдено застосунку для цього файлу"
+
+msgid "“{}” şununla aç"
+msgstr "Відкрити «{}» за допомогою"
+
+msgid "{} ile açılıyor…"
+msgstr "Відкриття в {}…"
+
+msgid "Açma başarısız: {}"
+msgstr "Не вдалося відкрити: {}"
+
+msgid "{} olarak yeniden adlandırıldı"
+msgstr "Перейменовано на {}"
+
+msgid "Yeniden adlandırma başarısız: {}"
+msgstr "Не вдалося перейменувати: {}"
+
+msgid "Yeniden adlandırmak için bir öğe seçin (F2)"
+msgstr "Виберіть об'єкт для перейменування (F2)"
+
+msgid "NFS paylaşımları için gvfs-backends paketi gerekli"
+msgstr "Для ресурсів NFS потрібен пакунок gvfs-backends"
+
+msgid "Sunucu bağlantıyı reddetti (hizmet çalışıyor mu?)"
+msgstr "Сервер відхилив підключення (чи працює служба?)"
+
+msgid "Sunucu zamanında yanıt vermedi"
+msgstr "Сервер не відповів вчасно"
+
+msgid "Sunucuya ulaşılamıyor: {}"
+msgstr "Сервер недоступний: {}"
+
+msgid "Kullanıcı adı ya da parola yanlış"
+msgstr "Неправильне ім'я користувача або пароль"
+
+msgid "Parolayı girin"
+msgstr "Введіть пароль"
+
+msgid "Sunucunun sertifikası kabul edilmedi"
+msgstr "Сертифікат сервера не прийнято"
+
+msgid "Sunucuda “{}” adlı paylaşım yok (smb://sunucu/ paylaşımları listeler)"
+msgstr "На сервері немає ресурсу «{}» (smb://сервер/ показує список)"
+
+msgid "Sunucu şifreleme (TLS) sunmuyor; şifresiz bağlanmak için ftp:// kullanın"
+msgstr "Сервер не підтримує шифрування (TLS); для підключення без нього використовуйте ftp://"
+
+msgid "Sunucunun sertifikası daha önce kabul edilenden farklı — güvenlik için bağlanılmadı (~/.config/altay/known_certs)"
+msgstr "Сертифікат сервера відрізняється від прийнятого раніше — з міркувань безпеки підключення не виконано (~/.config/altay/known_certs)"
+
+msgid "Sunucunun kimlik anahtarı değişmiş — güvenlik için bağlanılmadı (~/.ssh/known_hosts)"
+msgstr "Ключ сервера змінився — з міркувань безпеки підключення не виконано (~/.ssh/known_hosts)"
+
+msgid "Bağlanılamadı"
+msgstr "Не вдалося підключитися"
+
+msgid "Bağlanılamadı: {}"
+msgstr "Не вдалося підключитися: {}"
+
+msgid "Paylaşım bağlandı ama klasörü bulunamadı"
+msgstr "Ресурс підключено, але теку не знайдено"
+
+msgid "Geçersiz adres — smb://sunucu/paylaşım biçiminde yazın"
+msgstr "Неприпустима адреса — введіть у вигляді smb://сервер/ресурс"
+
+msgid "{} öğe"
+msgstr "Об'єктів: {}"
+
+msgid "(görsel çözülemedi)"
+msgstr "(не вдалося прочитати зображення)"
+
+msgid "Klasör\n{} öğe\nToplam: {}"
+msgstr "Тека\nОб'єктів: {}\nУсього: {}"
+
+msgid "PDF belgesi\nBoyut: {}\n(önizleme için poppler-utils ya da ghostscript kurun)"
+msgstr "Документ PDF\nРозмір: {}\n(для перегляду встановіть poppler-utils або ghostscript)"
+
+msgid "Video\nBoyut: {}\n(önizleme için ffmpegthumbnailer ya da ffmpeg kurun)"
+msgstr "Відео\nРозмір: {}\n(для перегляду встановіть ffmpegthumbnailer або ffmpeg)"
+
+msgid "Ses dosyası"
+msgstr "Звуковий файл"
+
+msgid "Arşiv"
+msgstr "Архів"
+
+msgid "Dosya"
+msgstr "Файл"
+
+msgid "{}\nBoyut: {}"
+msgstr "{}\nРозмір: {}"
+
+msgid "Önizleme yok: erişim reddedildi"
+msgstr "Немає перегляду: доступ заборонено"
+
+msgid "Bu dosya türü için önizleme yok"
+msgstr "Немає перегляду для файлів цього типу"
+
+msgid "Önizleme yok: dosya okunamadı ({})"
+msgstr "Немає перегляду: не вдалося прочитати файл ({})"
+
+msgid "İzinler okunamadı"
+msgstr "Не вдалося прочитати права"
+
+msgid "İzinler güncellendi"
+msgstr "Права оновлено"
+
+msgid "İzin reddedildi — bu dosya size ait değil. Yönetici olarak'ı kullanın."
+msgstr "Немає прав — цей файл належить не вам. Скористайтеся «Від імені адміністратора»."
+
+msgid "chmod başarısız: {}"
+msgstr "збій chmod: {}"
+
+msgid "Yükseltilecek bir şey yok"
+msgstr "Нічого виконувати з підвищеними правами"
+
+msgid "İzinler güncellendi (yükseltildi)"
+msgstr "Права оновлено (від імені адміністратора)"
+
+msgid "Yükseltme başarısız: {}"
+msgstr "Не вдалося підвищити права: {}"
+
+msgid "{} açılıyor…"
+msgstr "Відкриття {}…"
+
+msgid "Arşiv okunamadı: {}"
+msgstr "Не вдалося прочитати архів: {}"
+
+msgid "{} çıkarıldı"
+msgstr "{} розпаковано"
+
+msgid "Yükleniyor…"
+msgstr "Завантаження…"
+
+msgid "Klasör açılamadı: {}"
+msgstr "Не вдалося відкрити теку: {}"
+
+msgid "indeksli"
+msgstr "за індексом"
+
+msgid "dosyada"
+msgstr "у файлі"
+
+msgid "tarandı"
+msgstr "переглянуто"
+
+msgid "\"{}\" için {} sonuç ({})"
+msgstr "Результатів за запитом \"{0}\": {1} ({2})"
+
+msgid "Taranıyor…"
+msgstr "Перегляд…"
+
+msgid "{} arşiv"
+msgstr "Архівів: {}"
+
+msgid "Son dosyalar aranıyor…"
+msgstr "Пошук нещодавніх файлів…"
+
+msgid "{} son dosya (son 30 gün)"
+msgstr "Нещодавніх файлів: {} (за 30 днів)"
+
+msgid "Yeni Klasör"
+msgstr "Нова тека"
+
+msgid "Oluşturma başarısız: {}"
+msgstr "Не вдалося створити: {}"
+
+msgid "Seçim yok"
+msgstr "Нічого не вибрано"
+
+msgid "“{}” kalıcı olarak silinsin mi? Ağ paylaşımlarında çöp yok; geri alınamaz."
+msgstr "Видалити «{}» назавжди? На мережевих ресурсах немає смітника; скасувати не можна."
+
+msgid "{} öğe kalıcı olarak silinsin mi? Ağ paylaşımlarında çöp yok; geri alınamaz."
+msgstr "Видалити об'єкти ({}) назавжди? На мережевих ресурсах немає смітника; скасувати не можна."
+
+msgid "Kalıcı olarak sil"
+msgstr "Видалити назавжди"
+
+msgid "“{}” çöpe taşınsın mı?"
+msgstr "Перемістити «{}» до смітника?"
+
+msgid "{} öğe çöpe taşınsın mı?"
+msgstr "Перемістити об'єкти ({}) до смітника?"
+
+msgid "Çöpe taşı"
+msgstr "До смітника"
+
+msgid "{} öğe çöpe taşındı"
+msgstr "Переміщено до смітника: {}"
+
+msgid "Çöpe atma başarısız: {}"
+msgstr "Не вдалося перемістити до смітника: {}"
+
+msgid "Siliniyor…"
+msgstr "Видалення…"
+
+msgid "{} öğe silindi"
+msgstr "Видалено об'єктів: {}"
+
+msgid "Silme başarısız: {}"
+msgstr "Не вдалося видалити: {}"
+
+msgid "Geri al"
+msgstr "Скасувати дію"
+
+msgid "{} öğe geri yüklendi"
+msgstr "Відновлено об'єктів: {}"
+
+msgid "Geri alma başarısız: {}"
+msgstr "Не вдалося скасувати дію: {}"
+
+msgid "Sıkıştırılacak öğeleri seçin"
+msgstr "Виберіть об'єкти для стиснення"
+
+msgid "Bir dosya adı girin (\"/\" içeremez)."
+msgstr "Введіть назву файлу (без \"/\")."
+
+msgid "“{}” zaten var; başka bir ad seçin."
+msgstr "«{}» уже існує; виберіть іншу назву."
+
+msgid "Sıkıştırılıyor…"
+msgstr "Стиснення…"
+
+msgid "Sıkıştırma iptal edildi"
+msgstr "Стиснення скасовано"
+
+msgid "{} öğe sıkıştırıldı → {}"
+msgstr "Стиснуто об'єктів: {} → {}"
+
+msgid "Sıkıştırma başarısız: {}"
+msgstr "Не вдалося стиснути: {}"
+
+msgid "güvensiz arşiv öğesi, çıkarma durduruldu"
+msgstr "небезпечний елемент архіву, розпакування зупинено"
+
+msgid "arşiv parola korumalı"
+msgstr "архів захищено паролем"
+
+msgid "desteklenmeyen arşiv biçimi"
+msgstr "формат архіву не підтримується"
+
+msgid "diskte yer kalmadı"
+msgstr "на диску не залишилося місця"
+
+msgid "disk kotası doldu"
+msgstr "вичерпано дискову квоту"
+
+msgid "disk salt okunur"
+msgstr "диск лише для читання"
+
+msgid "dosya bu disk için çok büyük"
+msgstr "файл завеликий для цього диска"
+
+msgid "izin yok"
+msgstr "немає прав"
+
+msgid "dosya bulunamadı"
+msgstr "файл не знайдено"
+
+msgid "Arşiv seçilmedi"
+msgstr "Архів не вибрано"
+
+msgid "Hazırlanıyor…"
+msgstr "Підготовка…"
+
+msgid "{} arşiv çıkarıldı"
+msgstr "Розпаковано архівів: {}"
+
+msgid "{}/{} çıkarıldı — {}: {}"
+msgstr "Розпаковано {}/{} — {}: {}"
+
+msgid "Yapılacak bir şey yok (aynı konum)"
+msgstr "Робити нічого (те саме місце)"
+
+msgid "{} öğe taşınıyor → {} (#{})"
+msgstr "Переміщення об'єктів: {} → {} (№ {})"
+
+msgid "{} öğe kesildi (sistem panosuna da) — Bir klasöre yapıştırın"
+msgstr "Вирізано об'єктів: {} (і в системний буфер) — вставте в теку"
+
+msgid "{} öğe kesildi — Bir klasöre yapıştırın"
+msgstr "Вирізано об'єктів: {} — вставте в теку"
+
+msgid "{} öğe kopyalandı (sistem panosuna da) — Bir klasöre yapıştırın"
+msgstr "Скопійовано об'єктів: {} (і в системний буфер) — вставте в теку"
+
+msgid "{} öğe kopyalandı — Bir klasöre yapıştırın"
+msgstr "Скопійовано об'єктів: {} — вставте в теку"
+
+msgid "Pano boş"
+msgstr "Буфер обміну порожній"
+
+msgid "Aktarım #{} başladı"
+msgstr "Передавання № {} розпочато"
+
+msgid "Geri yüklenecek öğeleri seçin"
+msgstr "Виберіть об'єкти для відновлення"
+
+msgid "{} öğe geri yüklendi; aynı yerden silinmiş {} eski kopya çöpte kaldı"
+msgstr "Відновлено об'єктів: {}; старих копій, видалених із того самого місця, залишилося в смітнику: {}"
+
+msgid "Geri yükleme başarısız: {}"
+msgstr "Не вдалося відновити: {}"
+
+msgid "Çöpü boşalt"
+msgstr "Очистити смітник"
+
+msgid "Çöpteki tüm öğeler kalıcı olarak silinecek. Bu işlem geri alınamaz."
+msgstr "Усі об'єкти в смітнику буде видалено назавжди. Скасувати це не можна."
+
+msgid "Çöp boşaltıldı"
+msgstr "Смітник очищено"
+
+msgid "Boşaltma başarısız: {}"
+msgstr "Не вдалося очистити: {}"
+
+msgid "Sertifika kaydedilemedi: {}"
+msgstr "Не вдалося зберегти сертифікат: {}"
+
+msgid "{} sunucusunun sertifikası tanınmış bir yetkiliyle doğrulanamadı (sunucunun kendi sertifikası olabilir).\n\nSHA-256:\n{}\n\nYalnızca sunucunun yöneticisi bu parmak izini doğruluyorsa güvenin."
+msgstr "Сертифікат сервера {} не вдалося перевірити у відомому центрі (можливо, це власний сертифікат сервера).\n\nSHA-256:\n{}\n\nДовіряйте йому, лише якщо адміністратор сервера підтвердить цей відбиток."
+
+msgid "Sertifika doğrulanamadı"
+msgstr "Сертифікат не перевірено"
+
+msgid "Güven ve bağlan"
+msgstr "Довіряти й підключитися"
+
+msgid "Çöp"
+msgstr "Смітник"
+
+msgid "Çöp — {} öğe"
+msgstr "Смітник — об'єктів: {}"
+
+msgid "Klasörün bulunduğu aygıt kaldırıldı"
+msgstr "Пристрій із цією текою від'єднано"
+
+msgid "USB Depolama"
+msgstr "USB-накопичувач"
+
+msgid "Sistem dili"
+msgstr "Мова системи"
+
+msgid " dosya"
+msgstr " файлів"
+
+msgid "Bağlan"
+msgstr "Підключити"
+
+msgid "İçe Aktar…"
+msgstr "Імпорт…"
+
+msgid "Önizleme"
+msgstr "Перегляд"
+
+msgid "Önizleme ✓"
+msgstr "Перегляд ✓"
+
+msgid "Ara…"
+msgstr "Пошук…"
+
+msgid "Dosyalarda ara…"
+msgstr "Пошук у файлах…"
+
+msgid "Dosya içinde"
+msgstr "У файлах"
+
+msgid "YERLER"
+msgstr "МІСЦЯ"
+
+msgid "AYGITLAR"
+msgstr "ПРИСТРОЇ"
+
+msgid "AĞ"
+msgstr "МЕРЕЖА"
+
+msgid "İzinler: "
+msgstr "Права: "
+
+msgid "Çalıştırma iznini değiştir"
+msgstr "Змінити право на виконання"
+
+msgid "Yönetici olarak"
+msgstr "Від імені адміністратора"
+
+msgid "Aktarımlar"
+msgstr "Передавання"
+
+msgid "Bitenleri temizle"
+msgstr "Прибрати завершені"
+
+msgid "Sunucuya bağlan"
+msgstr "Підключитися до сервера"
+
+msgid "Adres"
+msgstr "Адреса"
+
+msgid "Parola"
+msgstr "Пароль"
+
+msgid "Kullanıcı adı (isteğe bağlı)"
+msgstr "Ім'я користувача (необов'язково)"
+
+msgid "smb://sunucu/paylaşım"
+msgstr "smb://сервер/ресурс"
+
+msgid "Yol veya smb://sunucu/paylaşım"
+msgstr "Шлях або smb://сервер/ресурс"
+
+msgid "Parolayı anahtarlıkta sakla"
+msgstr "Зберігати пароль у в'язці ключів"
+
+msgid "İptal"
+msgstr "Скасувати"
+
+msgid "Aç"
+msgstr "Відкрити"
+
+msgid "Klasörü aç"
+msgstr "Відкрити теку"
+
+msgid "Kopyala"
+msgstr "Копіювати"
+
+msgid "Kes"
+msgstr "Вирізати"
+
+msgid "Sıkıştır"
+msgstr "Стиснути"
+
+msgid "Derleme çıktılarını ve önbellekleri hariç tut"
+msgstr "Вилучити результати збирання й кеш"
+
+msgid "Ek olarak hariç tut"
+msgstr "Вилучити також"
+
+msgid "örn. *.img, .git"
+msgstr "напр. *.img, .git"
+
+msgid "Arşiv adı"
+msgstr "Назва архіву"
+
+msgid "Yeniden adlandır…"
+msgstr "Перейменувати…"
+
+msgid "Buraya çıkar"
+msgstr "Розпакувати сюди"
+
+msgid "Yeniden adlandır"
+msgstr "Перейменувати"
+
+msgid "Ayarlar"
+msgstr "Налаштування"
+
+msgid "HAKKINDA"
+msgstr "ПРО ПРОГРАМУ"
+
+msgid "BacakOS dosya yöneticisi — GPL-3.0"
+msgstr "Файловий менеджер BacakOS — GPL-3.0"
+
+msgid "Gizli dosyaları göster"
+msgstr "Показувати приховані файли"
+
+msgid "Koyu tema"
+msgstr "Темна тема"
+
+msgid "Varsayılan görünüm"
+msgstr "Типовий вигляд"
+
+msgid "Dil"
+msgstr "Мова"
+
+msgid "Kapat"
+msgstr "Закрити"
+
+msgid "Birlikte Aç…"
+msgstr "Відкрити за допомогою…"
+
+msgid "Varsayılan yap"
+msgstr "Зробити типовою"
+
+msgid "Yapıştır"
+msgstr "Вставити"
+
+msgid "Seç"
+msgstr "Вибрати"
+
+msgid "Üst"
+msgstr "Вгору"
+
+msgid "Ana dizin"
+msgstr "Домашня тека"
+
+msgid "Yenile"
+msgstr "Оновити"
+
+msgid "Yakınlaştır"
+msgstr "Збільшити"
+
+msgid "Uzaklaştır"
+msgstr "Зменшити"
+
+msgid "Duraklat"
+msgstr "Призупинити"
+
+msgid "Devam et"
+msgstr "Продовжити"
+
+msgid "Çıkar"
+msgstr "Вийняти"
+
+msgid "Yolu düzenle"
+msgstr "Змінити шлях"
+
+msgid "Son Dosyalar"
+msgstr "Нещодавні файли"
+
+msgid "KATEGORİLER"
+msgstr "КАТЕГОРІЇ"
+
+msgid "Görseller"
+msgstr "Зображення"
+
+msgid "Ses"
+msgstr "Звук"
+
+msgid "Videolar"
+msgstr "Відео"
+
+msgid "Belgeler"
+msgstr "Документи"
+
+msgid "İndirilenler"
+msgstr "Завантаження"
+
+msgid "Arşivler"
+msgstr "Архіви"
+
+msgid "Boyut"
+msgstr "Розмір"
+
+msgid "Tür"
+msgstr "Тип"
+
+msgid "Tarih"
+msgstr "Дата"
+
+msgid "Taşı"
+msgstr "Перемістити"
+
+msgid "Sil"
+msgstr "Видалити"
+
+msgid "Daha Fazla"
+msgstr "Більше"
+
+msgid "Çıkart"
+msgstr "Розпакувати"
+
+msgid "Geri Yükle"
+msgstr "Відновити"
+
+msgid "Çöpü Boşalt"
+msgstr "Очистити смітник"
+
+msgid "Dahili Depolama"
+msgstr "Внутрішня пам'ять"
+
+msgid "Klasör"
+msgstr "Тека"
+
+msgid "MP3 sesi"
+msgstr "Аудіо MP3"
+
+msgid "FLAC sesi"
+msgstr "Аудіо FLAC"
+
+msgid "OGG sesi"
+msgstr "Аудіо OGG"
+
+msgid "WAV sesi"
+msgstr "Аудіо WAV"
+
+msgid "AAC sesi"
+msgstr "Аудіо AAC"
+
+msgid "M4A sesi"
+msgstr "Аудіо M4A"
+
+msgid "Opus sesi"
+msgstr "Аудіо Opus"
+
+msgid "MP4 videosu"
+msgstr "Відео MP4"
+
+msgid "MKV videosu"
+msgstr "Відео MKV"
+
+msgid "AVI videosu"
+msgstr "Відео AVI"
+
+msgid "MOV videosu"
+msgstr "Відео MOV"
+
+msgid "WebM videosu"
+msgstr "Відео WebM"
+
+msgid "JPEG görüntüsü"
+msgstr "Зображення JPEG"
+
+msgid "PNG görüntüsü"
+msgstr "Зображення PNG"
+
+msgid "GIF görüntüsü"
+msgstr "Зображення GIF"
+
+msgid "WebP görüntüsü"
+msgstr "Зображення WebP"
+
+msgid "SVG görüntüsü"
+msgstr "Зображення SVG"
+
+msgid "PDF belgesi"
+msgstr "Документ PDF"
+
+msgid "Word belgesi"
+msgstr "Документ Word"
+
+msgid "Excel çalışma sayfası"
+msgstr "Книга Excel"
+
+msgid "Sunum"
+msgstr "Презентація"
+
+msgid "ZIP arşivi"
+msgstr "Архів ZIP"
+
+msgid "7-Zip arşivi"
+msgstr "Архів 7-Zip"
+
+msgid "RAR arşivi"
+msgstr "Архів RAR"
+
+msgid "Debian paketi"
+msgstr "Пакунок Debian"
+
+msgid "RPM paketi"
+msgstr "Пакунок RPM"
+
+msgid "Metin dosyası"
+msgstr "Текстовий файл"
+
+msgid "Günlük dosyası"
+msgstr "Файл журналу"
+
+msgid "Kabuk betiği"
+msgstr "Сценарій оболонки"
+
+msgid "Rust kaynağı"
+msgstr "Вихідний код Rust"
+
+msgid "Python betiği"
+msgstr "Сценарій Python"
+
+msgid "JavaScript"
+msgstr "JavaScript"
+
+msgid "TypeScript"
+msgstr "TypeScript"
+
+msgid "HTML belgesi"
+msgstr "Документ HTML"
+
+msgid "CSS dosyası"
+msgstr "Файл CSS"
+
+msgid "JSON verisi"
+msgstr "Дані JSON"
+
+msgid "XML belgesi"
+msgstr "Документ XML"
+
+msgid "Yapılandırma dosyası"
+msgstr "Файл налаштувань"
+
+msgid "Altay"
+msgstr "Altay"
+
+msgid "Dosya Yöneticisi"
+msgstr "Файловий менеджер"
+
+msgid "Modern, dokunmatik dostu, korumalı dosya yöneticisi"
+msgstr "Сучасний захищений файловий менеджер для сенсорних екранів"

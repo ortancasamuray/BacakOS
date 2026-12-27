@@ -11,6 +11,7 @@ mod archive;
 mod config;
 mod desktop;
 mod devices;
+mod diller;
 mod exo;
 mod filesystem;
 mod network;
@@ -23,6 +24,7 @@ mod transfer;
 mod trash;
 mod userdirs;
 
+use bacak_sdk::dil::{tr, trf};
 use std::cell::RefCell;
 use std::collections::{HashMap, HashSet};
 use std::path::PathBuf;
@@ -191,6 +193,7 @@ impl AppState {
 }
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
+    bacak_sdk::dil::baslat(diller::KATALOGLAR);
     // Quiet zbus's very chatty socket-level INFO logs by default.
     env_logger::Builder::from_env(
         env_logger::Env::default().default_filter_or("info,zbus=warn,tracing=warn"),
@@ -232,9 +235,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             let _ = ui_w.upgrade_in_event_loop(move |ui| ui.global::<Theme>().set_dark(g.koyu));
         });
     }
-    let lang = if cfg.prefs.lang.is_empty() { detect_locale() } else { cfg.prefs.lang.clone() };
-    apply_language(&ui, &lang);
-    ui.set_lang(SharedString::from(lang));
+    ui.set_lang_names(ModelRc::new(VecModel::from(
+        std::iter::once("").chain(bacak_sdk::dil::DILLER.iter().map(|(_, ad)| *ad)).map(SharedString::from).collect::<Vec<_>>(),
+    )));
+    apply_language(&ui);
     sync_connections(&ui);
 
     // Sidebar storage rows and volumes: scanned off the UI thread (see
@@ -662,13 +666,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         ui.on_mount_volume(move |obj| {
             if let Some(ui) = ui_w.upgrade() {
                 let obj = obj.to_string();
-                ui.set_status_text(sx(&ui, "Mounting…", "Bağlanıyor…", "Montando…"));
+                ui.set_status_text(SharedString::from(tr("Bağlanıyor…")));
                 volume_in_background(&ui, &st, obj.clone(), move || devices::mount(&obj), |ui, _, result| match result {
                     Ok(mp) => {
                         // Navigate once the sandbox trusts the new mount point.
                         reload_roots_then(ui, move |ui, state| navigate(ui, state, &mp.to_string_lossy()));
                     }
-                    Err(e) => ui.set_status_text(sx(ui, format!("Mount failed: {e}"), format!("Bağlama başarısız: {e}"), format!("Error al montar: {e}"))),
+                    Err(e) => ui.set_status_text(SharedString::from(trf("Bağlama başarısız: {}", &[&e]))),
                 });
             }
         });
@@ -679,10 +683,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         ui.on_unmount_volume(move |obj| {
             if let Some(ui) = ui_w.upgrade() {
                 let obj = obj.to_string();
-                ui.set_status_text(sx(&ui, "Ejecting…", "Çıkarılıyor…", "Expulsando…"));
+                ui.set_status_text(SharedString::from(tr("Çıkarılıyor…")));
                 volume_in_background(&ui, &st, obj.clone(), move || devices::unmount(&obj), |ui, _, result| match result {
-                    Ok(()) => reload_roots_then(ui, |ui, _| ui.set_status_text(sx(ui, "Ejected", "Çıkarıldı", "Expulsado"))),
-                    Err(e) => ui.set_status_text(sx(ui, format!("Eject failed: {e}"), format!("Çıkarma başarısız: {e}"), format!("Error al expulsar: {e}"))),
+                    Ok(()) => reload_roots_then(ui, |ui, _| ui.set_status_text(SharedString::from(tr("Çıkarıldı")))),
+                    Err(e) => ui.set_status_text(SharedString::from(trf("Çıkarma başarısız: {}", &[&e]))),
                 });
             }
         });
@@ -738,13 +742,12 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         let ui_w = ui.as_weak();
         ui.set_app_version(bacak_sdk::surum!().into());
         ui.on_open_link(|a| bacak_sdk::hakkinda::adres_ac(&a));
-        ui.on_set_language(move |lang| {
+        let st = state.clone();
+        ui.on_set_language(move |i| {
+            bacak_sdk::dil::sec(if i <= 0 { "" } else { bacak_sdk::dil::DILLER.get(i as usize - 1).map_or("", |(k, _)| *k) });
             if let Some(ui) = ui_w.upgrade() {
-                apply_language(&ui, lang.as_str());
-                ui.set_lang(lang.clone());
-                let mut cfg = config::load();
-                cfg.prefs.lang = lang.to_string();
-                let _ = config::save(&cfg);
+                apply_language(&ui);
+                refresh_view(&ui, &st);
             }
         });
     }
@@ -904,7 +907,7 @@ fn navigate(ui: &MainWindow, state: &Rc<RefCell<AppState>>, target: &str) {
                 let s = state.borrow();
                 // Still resolving: neither entered nor superseded yet.
                 if s.nav_req == req && s.nav_done != req {
-                    ui.set_status_text(loading_text(&ui));
+                    ui.set_status_text(loading_text());
                 }
             }
         });
@@ -929,7 +932,7 @@ fn enter_dir(ui: &MainWindow, state: &Rc<RefCell<AppState>>, result: Result<secu
             show_listing(ui, state);
         }
         Err(e) => {
-            ui.set_status_text(sx(ui, format!("Access denied: {e}"), format!("Erişim reddedildi: {e}"), format!("Acceso denegado: {e}")));
+            ui.set_status_text(SharedString::from(trf("Erişim reddedildi: {}", &[&e])));
         }
     }
 }
@@ -938,7 +941,7 @@ fn enter_dir(ui: &MainWindow, state: &Rc<RefCell<AppState>>, result: Result<secu
 /// password if one is saved; otherwise opens the credential dialog on failure.
 fn mount_uri(ui: &MainWindow, state: &Rc<RefCell<AppState>>, uri: &str) {
     let Some(conn) = network::Connection::from_uri(uri) else {
-        ui.set_status_text(sx(ui, format!("Invalid network URI: {uri}"), format!("Geçersiz ağ adresi: {uri}"), format!("URI de red no válida: {uri}")));
+        ui.set_status_text(SharedString::from(trf("Geçersiz ağ adresi: {}", &[&uri])));
         return;
     };
     let key = conn.uri();
@@ -1006,7 +1009,7 @@ fn mount_in_background(
     if !state.borrow_mut().mounting.insert(uri.clone()) {
         return;
     }
-    ui.set_status_text(sx(ui, format!("Connecting to {}…", conn.host), format!("{} sunucusuna bağlanılıyor…", conn.host), format!("Conectando a {}…", conn.host)));
+    ui.set_status_text(SharedString::from(trf("{} sunucusuna bağlanılıyor…", &[&conn.host])));
     let weak = ui.as_weak();
     std::thread::Builder::new()
         .name("net-mount".into())
@@ -1048,7 +1051,7 @@ fn mount_in_background(
 fn import_files(ui: &MainWindow, state: &Rc<RefCell<AppState>>) {
     let files = portal::pick_files();
     if files.is_empty() {
-        ui.set_status_text(sx(ui, "Nothing imported", "İçe aktarılan yok", "No se importó nada"));
+        ui.set_status_text(SharedString::from(tr("İçe aktarılan yok")));
         return;
     }
     let dir = state.borrow().current.clone();
@@ -1069,9 +1072,9 @@ fn import_files(ui: &MainWindow, state: &Rc<RefCell<AppState>>) {
         }
     }
     if last_err.is_empty() {
-        ui.set_status_text(sx(ui, format!("Imported {ok} item(s)"), format!("{ok} öğe içe aktarıldı"), format!("{ok} elemento(s) importado(s)")));
+        ui.set_status_text(SharedString::from(trf("{} öğe içe aktarıldı", &[&ok])));
     } else {
-        ui.set_status_text(sx(ui, format!("Imported {ok}/{} — {last_err}", files.len()), format!("{ok}/{} içe aktarıldı — {last_err}", files.len()), format!("Importados {ok}/{} — {last_err}", files.len())));
+        ui.set_status_text(SharedString::from(trf("{}/{} içe aktarıldı — {}", &[&ok, &files.len(), &last_err])));
     }
     reload(ui, state);
 }
@@ -1157,12 +1160,7 @@ fn open_with_dialog(ui: &MainWindow, state: &Rc<RefCell<AppState>>) {
     };
     let apps = exo::apps_for(&state.borrow().sandbox, &path).unwrap_or_default();
     if apps.is_empty() {
-        ui.set_status_text(sx(
-            ui,
-            "No applications found for this file",
-            "Bu dosya için uygulama bulunamadı",
-            "No se encontraron aplicaciones para este archivo",
-        ));
+        ui.set_status_text(SharedString::from(tr("Bu dosya için uygulama bulunamadı")));
         return;
     }
     let default_id = exo::mime_type(&path).and_then(|m| exo::default_app(&m));
@@ -1181,12 +1179,7 @@ fn open_with_dialog(ui: &MainWindow, state: &Rc<RefCell<AppState>>) {
         .collect();
     state.borrow_mut().open_with_path = Some(path);
     ui.set_open_with_apps(ModelRc::new(VecModel::from(models)));
-    ui.set_ow_title(sx(
-        ui,
-        format!("Open “{name}” with"),
-        format!("“{name}” şununla aç"),
-        format!("Abrir “{name}” con"),
-    ));
+    ui.set_ow_title(SharedString::from(trf("“{}” şununla aç", &[&name])));
     ui.set_ow_set_default(false);
     ui.set_show_open_with(true);
 }
@@ -1202,18 +1195,8 @@ fn ow_pick(ui: &MainWindow, state: &Rc<RefCell<AppState>>, app_id: &str) {
     let res = exo::open_with(&state.borrow().sandbox, &path, app_id);
     ui.set_show_open_with(false);
     match res {
-        Ok(()) => ui.set_status_text(sx(
-            ui,
-            format!("Opening with {app_id}…"),
-            format!("{app_id} ile açılıyor…"),
-            format!("Abriendo con {app_id}…"),
-        )),
-        Err(e) => ui.set_status_text(sx(
-            ui,
-            format!("Open failed: {e}"),
-            format!("Açma başarısız: {e}"),
-            format!("Error al abrir: {e}"),
-        )),
+        Ok(()) => ui.set_status_text(SharedString::from(trf("{} ile açılıyor…", &[&app_id]))),
+        Err(e) => ui.set_status_text(SharedString::from(trf("Açma başarısız: {}", &[&e]))),
     }
 }
 
@@ -1243,9 +1226,9 @@ fn do_rename(ui: &MainWindow, state: &Rc<RefCell<AppState>>) {
         Ok(_) => {
             ui.set_show_rename(false);
             reload(ui, state);
-            ui.set_status_text(sx(ui, format!("Renamed to {new_name}"), format!("{new_name} olarak yeniden adlandırıldı"), format!("Renombrado a {new_name}")));
+            ui.set_status_text(SharedString::from(trf("{} olarak yeniden adlandırıldı", &[&new_name])));
         }
-        Err(e) => ui.set_status_text(sx(ui, format!("Rename failed: {e}"), format!("Yeniden adlandırma başarısız: {e}"), format!("Error al renombrar: {e}"))),
+        Err(e) => ui.set_status_text(SharedString::from(trf("Yeniden adlandırma başarısız: {}", &[&e]))),
     }
 }
 
@@ -1263,7 +1246,7 @@ fn key_rename(ui: &MainWindow, state: &Rc<RefCell<AppState>>) {
         ui.global::<ContextState>().set_index(i as i32);
         ctx_rename(ui, state);
     } else {
-        ui.set_status_text(sx(ui, "Select an item to rename (F2)", "Yeniden adlandırmak için bir öğe seçin (F2)", "Seleccione un elemento para renombrar (F2)"));
+        ui.set_status_text(SharedString::from(tr("Yeniden adlandırmak için bir öğe seçin (F2)")));
     }
 }
 
@@ -1329,90 +1312,35 @@ fn open_connect_prefilled(ui: &MainWindow, uri: &str, user: Option<&str>, err: &
     ui.set_connect_address(SharedString::from(uri));
     ui.set_connect_user(SharedString::from(user.unwrap_or_default()));
     ui.set_connect_password(SharedString::from(""));
-    ui.set_connect_error(network_error_text(ui, err));
+    ui.set_connect_error(network_error_text(err));
     ui.set_connect_save(true);
     ui.set_show_connect(true);
 }
 
 /// A failed mount, in the UI language. gio's own message (in the system
 /// language) says what went wrong: bad password, unreachable host, …
-fn network_error_text(ui: &MainWindow, err: &network::NetworkError) -> SharedString {
+fn network_error_text(err: &network::NetworkError) -> SharedString {
     match err {
-        network::NetworkError::BackendUnavailable => sx(
-            ui,
-            "NFS shares need the gvfs-backends package",
-            "NFS paylaşımları için gvfs-backends paketi gerekli",
-            "Los recursos NFS necesitan el paquete gvfs-backends",
-        ),
+        network::NetworkError::BackendUnavailable => SharedString::from(tr("NFS paylaşımları için gvfs-backends paketi gerekli")),
         network::NetworkError::Connect(e) => match e.kind() {
-            std::io::ErrorKind::ConnectionRefused => sx(
-                ui,
-                "The server refused the connection (is the service running?)",
-                "Sunucu bağlantıyı reddetti (hizmet çalışıyor mu?)",
-                "El servidor rechazó la conexión (¿está el servicio en marcha?)",
-            ),
-            std::io::ErrorKind::TimedOut => sx(
-                ui,
-                "The server did not answer in time",
-                "Sunucu zamanında yanıt vermedi",
-                "El servidor no respondió a tiempo",
-            ),
-            _ => sx(
-                ui,
-                format!("Cannot reach the server: {e}"),
-                format!("Sunucuya ulaşılamıyor: {e}"),
-                format!("No se puede llegar al servidor: {e}"),
-            ),
+            std::io::ErrorKind::ConnectionRefused => SharedString::from(tr("Sunucu bağlantıyı reddetti (hizmet çalışıyor mu?)")),
+            std::io::ErrorKind::TimedOut => SharedString::from(tr("Sunucu zamanında yanıt vermedi")),
+            _ => SharedString::from(trf("Sunucuya ulaşılamıyor: {}", &[&e])),
         },
-        network::NetworkError::AuthFailed => sx(
-            ui,
-            "Wrong user name or password",
-            "Kullanıcı adı ya da parola yanlış",
-            "Usuario o contraseña incorrectos",
-        ),
-        network::NetworkError::PasswordNeeded => sx(ui, "Enter the password", "Parolayı girin", "Introduzca la contraseña"),
-        network::NetworkError::UnknownCertificate { .. } => sx(
-            ui,
-            "The server's certificate was not accepted",
-            "Sunucunun sertifikası kabul edilmedi",
-            "No se aceptó el certificado del servidor",
-        ),
-        network::NetworkError::ShareNotFound(name) => sx(
-            ui,
-            format!("The server has no share named \u{201c}{name}\u{201d} (smb://server/ lists them)"),
-            format!("Sunucuda \u{201c}{name}\u{201d} adlı paylaşım yok (smb://sunucu/ paylaşımları listeler)"),
-            format!("El servidor no tiene un recurso llamado \u{201c}{name}\u{201d} (smb://servidor/ los lista)"),
-        ),
-        network::NetworkError::NoTls => sx(
-            ui,
-            "The server does not offer encryption (TLS); use ftp:// to connect without it",
-            "Sunucu şifreleme (TLS) sunmuyor; şifresiz bağlanmak için ftp:// kullanın",
-            "El servidor no ofrece cifrado (TLS); use ftp:// para conectar sin él",
-        ),
-        network::NetworkError::CertificateChanged => sx(
-            ui,
-            "The server's certificate differs from the one accepted before — not connecting, for safety (see ~/.config/altay/known_certs)",
-            "Sunucunun sertifikası daha önce kabul edilenden farklı — güvenlik için bağlanılmadı (~/.config/altay/known_certs)",
-            "El certificado del servidor difiere del aceptado antes — no se conecta, por seguridad (vea ~/.config/altay/known_certs)",
-        ),
-        network::NetworkError::HostKeyChanged => sx(
-            ui,
-            "The server's identity key has changed — not connecting, for safety (see ~/.ssh/known_hosts)",
-            "Sunucunun kimlik anahtarı değişmiş — güvenlik için bağlanılmadı (~/.ssh/known_hosts)",
-            "La clave de identidad del servidor ha cambiado — no se conecta, por seguridad (vea ~/.ssh/known_hosts)",
-        ),
+        network::NetworkError::AuthFailed => SharedString::from(tr("Kullanıcı adı ya da parola yanlış")),
+        network::NetworkError::PasswordNeeded => SharedString::from(tr("Parolayı girin")),
+        network::NetworkError::UnknownCertificate { .. } => SharedString::from(tr("Sunucunun sertifikası kabul edilmedi")),
+        network::NetworkError::ShareNotFound(name) => SharedString::from(trf("Sunucuda “{}” adlı paylaşım yok (smb://sunucu/ paylaşımları listeler)", &[&name])),
+        network::NetworkError::NoTls => SharedString::from(tr("Sunucu şifreleme (TLS) sunmuyor; şifresiz bağlanmak için ftp:// kullanın")),
+        network::NetworkError::CertificateChanged => SharedString::from(tr("Sunucunun sertifikası daha önce kabul edilenden farklı — güvenlik için bağlanılmadı (~/.config/altay/known_certs)")),
+        network::NetworkError::HostKeyChanged => SharedString::from(tr("Sunucunun kimlik anahtarı değişmiş — güvenlik için bağlanılmadı (~/.ssh/known_hosts)")),
         network::NetworkError::MountFailed(why) if why.is_empty() => {
-            sx(ui, "Could not connect", "Bağlanılamadı", "No se pudo conectar")
+            SharedString::from(tr("Bağlanılamadı"))
         }
         network::NetworkError::MountFailed(why) => {
-            sx(ui, format!("Could not connect: {why}"), format!("Bağlanılamadı: {why}"), format!("No se pudo conectar: {why}"))
+            SharedString::from(trf("Bağlanılamadı: {}", &[&why]))
         }
-        network::NetworkError::PathNotFound => sx(
-            ui,
-            "The share was mounted but its folder could not be found",
-            "Paylaşım bağlandı ama klasörü bulunamadı",
-            "El recurso se montó pero no se encontró su carpeta",
-        ),
+        network::NetworkError::PathNotFound => SharedString::from(tr("Paylaşım bağlandı ama klasörü bulunamadı")),
     }
 }
 
@@ -1425,12 +1353,7 @@ fn do_connect(ui: &MainWindow, state: &Rc<RefCell<AppState>>) {
     let save = ui.get_connect_save();
 
     let Some(mut conn) = network::Connection::from_uri(&address) else {
-        ui.set_connect_error(sx(
-            ui,
-            "Invalid address — use smb://host/share",
-            "Geçersiz adres — smb://sunucu/paylaşım biçiminde yazın",
-            "Dirección no válida — use smb://servidor/recurso",
-        ));
+        ui.set_connect_error(SharedString::from(tr("Geçersiz adres — smb://sunucu/paylaşım biçiminde yazın")));
         return;
     };
     if !user.is_empty() {
@@ -1445,7 +1368,7 @@ fn do_connect(ui: &MainWindow, state: &Rc<RefCell<AppState>>) {
             sync_connections(ui);
             reload_roots_then(ui, move |ui, state| navigate(ui, state, &local.to_string_lossy()));
         }
-        Err(e) => ui.set_connect_error(network_error_text(ui, &e)),
+        Err(e) => ui.set_connect_error(network_error_text(&e)),
     });
 }
 
@@ -1544,7 +1467,7 @@ fn fill_preview(ui: &MainWindow, state: &Rc<RefCell<AppState>>, entry: &Entry) {
     ui.set_preview_can_chmod(false);
     ui.set_preview_perms(SharedString::new());
     ui.set_preview_is_image(false);
-    ui.set_preview_text(loading_text(ui));
+    ui.set_preview_text(loading_text());
     let entry = entry.clone();
     let weak = ui.as_weak();
     std::thread::Builder::new()
@@ -1579,7 +1502,7 @@ fn fill_preview(ui: &MainWindow, state: &Rc<RefCell<AppState>>, entry: &Entry) {
 /// The pane's size line (a folder's item count once known) and date.
 fn set_preview_meta(ui: &MainWindow, entry: &Entry, count: Option<usize>) {
     let meta_size = match (entry.is_dir, count) {
-        (true, Some(n)) => sx(ui, format!("{n} items"), format!("{n} öğe"), format!("{n} elementos")).to_string(),
+        (true, Some(n)) => SharedString::from(trf("{} öğe", &[&n])).to_string(),
         (true, None) => "…".to_string(),
         (false, _) => humansize::format_size(entry.size, humansize::DECIMAL),
     };
@@ -1621,7 +1544,7 @@ fn show_preview_content(
                 }
                 Err(_) => {
                     ui.set_preview_is_image(false);
-                    ui.set_preview_text(sx(ui, "(could not decode image)", "(görsel çözülemedi)", "(no se pudo decodificar la imagen)"));
+                    ui.set_preview_text(SharedString::from(tr("(görsel çözülemedi)")));
                 }
             }
         }
@@ -1631,59 +1554,39 @@ fn show_preview_content(
         }
         (Ok(preview::Content::Info(info)), _) => {
             ui.set_preview_is_image(false);
-            ui.set_preview_text(preview_info_text(ui, &info));
+            ui.set_preview_text(preview_info_text(&info));
         }
         (Err(e), _) => {
             ui.set_preview_is_image(false);
-            ui.set_preview_text(preview_error_text(ui, &e));
+            ui.set_preview_text(preview_error_text(&e));
         }
     }
 }
 
 /// The pane's description of an entry it cannot show, in the UI language.
-fn preview_info_text(ui: &MainWindow, info: &preview::Info) -> SharedString {
+fn preview_info_text(info: &preview::Info) -> SharedString {
     use preview::{Info, PreviewKind};
     let size = |n: u64| humansize::format_size(n, humansize::DECIMAL);
     match *info {
-        Info::Folder { count, total } => sx(
-            ui,
-            format!("Folder\n{count} items\nTotal: {}", size(total)),
-            format!("Klasör\n{count} öğe\nToplam: {}", size(total)),
-            format!("Carpeta\n{count} elementos\nTotal: {}", size(total)),
-        ),
-        Info::NoRenderer { kind: PreviewKind::Pdf, size: n } => sx(
-            ui,
-            format!("PDF document\nSize: {}\n(install poppler-utils or ghostscript for a preview)", size(n)),
-            format!("PDF belgesi\nBoyut: {}\n(önizleme için poppler-utils ya da ghostscript kurun)", size(n)),
-            format!("Documento PDF\nTamaño: {}\n(instale poppler-utils o ghostscript para la vista previa)", size(n)),
-        ),
-        Info::NoRenderer { size: n, .. } => sx(
-            ui,
-            format!("Video\nSize: {}\n(install ffmpegthumbnailer or ffmpeg for a preview)", size(n)),
-            format!("Video\nBoyut: {}\n(önizleme için ffmpegthumbnailer ya da ffmpeg kurun)", size(n)),
-            format!("Vídeo\nTamaño: {}\n(instale ffmpegthumbnailer o ffmpeg para la vista previa)", size(n)),
-        ),
+        Info::Folder { count, total } => SharedString::from(trf("Klasör\n{} öğe\nToplam: {}", &[&count, &size(total)])),
+        Info::NoRenderer { kind: PreviewKind::Pdf, size: n } => SharedString::from(trf("PDF belgesi\nBoyut: {}\n(önizleme için poppler-utils ya da ghostscript kurun)", &[&size(n)])),
+        Info::NoRenderer { size: n, .. } => SharedString::from(trf("Video\nBoyut: {}\n(önizleme için ffmpegthumbnailer ya da ffmpeg kurun)", &[&size(n)])),
         Info::File { kind, size: n } => {
-            let (en, tr, es) = match kind {
-                PreviewKind::Audio => ("Audio file", "Ses dosyası", "Archivo de audio"),
-                PreviewKind::Archive => ("Archive", "Arşiv", "Archivo comprimido"),
-                _ => ("File", "Dosya", "Archivo"),
+            let tur = match kind {
+                PreviewKind::Audio => tr("Ses dosyası"),
+                PreviewKind::Archive => tr("Arşiv"),
+                _ => tr("Dosya"),
             };
-            sx(ui, format!("{en}\nSize: {}", size(n)), format!("{tr}\nBoyut: {}", size(n)), format!("{es}\nTamaño: {}", size(n)))
+            SharedString::from(trf("{}\nBoyut: {}", &[&tur, &size(n)]))
         }
     }
 }
 
-fn preview_error_text(ui: &MainWindow, err: &preview::PreviewError) -> SharedString {
+fn preview_error_text(err: &preview::PreviewError) -> SharedString {
     match err {
-        preview::PreviewError::Denied(_) => sx(ui, "No preview: access denied", "Önizleme yok: erişim reddedildi", "Sin vista previa: acceso denegado"),
-        preview::PreviewError::Unsupported => sx(ui, "No preview for this file type", "Bu dosya türü için önizleme yok", "Sin vista previa para este tipo de archivo"),
-        preview::PreviewError::Io(e) => sx(
-            ui,
-            format!("No preview: cannot read the file ({e})"),
-            format!("Önizleme yok: dosya okunamadı ({e})"),
-            format!("Sin vista previa: no se puede leer el archivo ({e})"),
-        ),
+        preview::PreviewError::Denied(_) => SharedString::from(tr("Önizleme yok: erişim reddedildi")),
+        preview::PreviewError::Unsupported => SharedString::from(tr("Bu dosya türü için önizleme yok")),
+        preview::PreviewError::Io(e) => SharedString::from(trf("Önizleme yok: dosya okunamadı ({})", &[&e])),
     }
 }
 
@@ -1752,7 +1655,7 @@ fn chmod_toggle_exec(ui: &MainWindow, state: &Rc<RefCell<AppState>>) {
     let Some(path) = state.borrow().preview_path.clone() else { return };
     let current = permissions::read(&state.borrow().sandbox, &path);
     let Ok(p) = current else {
-        ui.set_status_text(sx(ui, "Cannot read permissions", "İzinler okunamadı", "No se pueden leer los permisos"));
+        ui.set_status_text(SharedString::from(tr("İzinler okunamadı")));
         return;
     };
     let new_mode = if p.mode & 0o111 != 0 { p.mode & !0o111 } else { p.mode | 0o111 };
@@ -1762,26 +1665,21 @@ fn chmod_toggle_exec(ui: &MainWindow, state: &Rc<RefCell<AppState>>) {
             ui.set_preview_needs_elevation(false);
             state.borrow_mut().pending_chmod = None;
             refresh_preview_perms(ui, state, &path);
-            ui.set_status_text(sx(ui, "Permissions updated", "İzinler güncellendi", "Permisos actualizados"));
+            ui.set_status_text(SharedString::from(tr("İzinler güncellendi")));
         }
         Err(e) if e.is_permission_denied() => {
             state.borrow_mut().pending_chmod = Some((path, new_mode));
             ui.set_preview_needs_elevation(true);
-            ui.set_status_text(sx(
-                ui,
-                "Permission denied — you don't own this file. Use As administrator.",
-                "İzin reddedildi — bu dosya size ait değil. Yönetici olarak'ı kullanın.",
-                "Permiso denegado — no eres el propietario de este archivo. Usa Como administrador.",
-            ));
+            ui.set_status_text(SharedString::from(tr("İzin reddedildi — bu dosya size ait değil. Yönetici olarak'ı kullanın.")));
         }
-        Err(e) => ui.set_status_text(sx(ui, format!("chmod failed: {e}"), format!("chmod başarısız: {e}"), format!("chmod falló: {e}"))),
+        Err(e) => ui.set_status_text(SharedString::from(trf("chmod başarısız: {}", &[&e]))),
     }
 }
 
 /// Re-apply the pending chmod with PolicyKit elevation (`pkexec`).
 fn chmod_as_admin(ui: &MainWindow, state: &Rc<RefCell<AppState>>) {
     let Some((path, mode)) = state.borrow().pending_chmod.clone() else {
-        ui.set_status_text(sx(ui, "Nothing to elevate", "Yükseltilecek bir şey yok", "Nada que elevar"));
+        ui.set_status_text(SharedString::from(tr("Yükseltilecek bir şey yok")));
         return;
     };
     let res = permissions::set_mode_elevated(&state.borrow().sandbox, &path, mode);
@@ -1790,9 +1688,9 @@ fn chmod_as_admin(ui: &MainWindow, state: &Rc<RefCell<AppState>>) {
             ui.set_preview_needs_elevation(false);
             state.borrow_mut().pending_chmod = None;
             refresh_preview_perms(ui, state, &path);
-            ui.set_status_text(sx(ui, "Permissions updated (elevated)", "İzinler güncellendi (yükseltildi)", "Permisos actualizados (elevado)"));
+            ui.set_status_text(SharedString::from(tr("İzinler güncellendi (yükseltildi)")));
         }
-        Err(e) => ui.set_status_text(sx(ui, format!("Elevation failed: {e}"), format!("Yükseltme başarısız: {e}"), format!("Error de elevación: {e}"))),
+        Err(e) => ui.set_status_text(SharedString::from(trf("Yükseltme başarısız: {}", &[&e]))),
     }
 }
 
@@ -1820,8 +1718,8 @@ fn open_entry_real(ui: &MainWindow, state: &Rc<RefCell<AppState>>, idx: usize) {
         // Launch in the associated/default application (exo-utils opener,
         // falling back to xdg-open).
         match exo::open(&state.borrow().sandbox, &path) {
-            Ok(()) => ui.set_status_text(sx(ui, format!("Opening {}…", path.display()), format!("{} açılıyor…", path.display()), format!("Abriendo {}…", path.display()))),
-            Err(e) => ui.set_status_text(sx(ui, format!("Open failed: {e}"), format!("Açma başarısız: {e}"), format!("Error al abrir: {e}"))),
+            Ok(()) => ui.set_status_text(SharedString::from(trf("{} açılıyor…", &[&path.display()]))),
+            Err(e) => ui.set_status_text(SharedString::from(trf("Açma başarısız: {}", &[&e]))),
         }
     }
 }
@@ -1873,10 +1771,7 @@ fn open_archive_view(ui: &MainWindow, state: &Rc<RefCell<AppState>>, archive: &s
                 match result {
                     Err(e) => {
                         ui.set_in_archive(false);
-                        ui.set_status_text(sx(&ui,
-                            format!("Cannot read archive: {e}"),
-                            format!("Arşiv okunamadı: {e}"),
-                            format!("Error al leer: {e}")));
+                        ui.set_status_text(SharedString::from(trf("Arşiv okunamadı: {}", &[&e])));
                     }
                     Ok(members) => {
                         APP.with(|a| {
@@ -1900,7 +1795,7 @@ fn open_archive_view(ui: &MainWindow, state: &Rc<RefCell<AppState>>, archive: &s
                                 }).collect();
                                 let count = entries.len();
                                 state.borrow_mut().entries = entries;
-                                let msg = sx(&ui, format!("{count} items"), format!("{count} öğe"), format!("{count} elementos"));
+                                let msg = SharedString::from(trf("{} öğe", &[&count]));
                                 ui.set_status_text(msg);
                                 refresh_view(&ui, state);
                             }
@@ -1950,8 +1845,8 @@ fn extract_from_archive_view(ui: &MainWindow, state: &Rc<RefCell<AppState>>) {
                 },
             );
             let msg = match result {
-                Ok(()) => SharedString::from(format!("{arc_name} çıkarıldı")),
-                Err(e) => SharedString::from(format!("Çıkarma başarısız: {e}")),
+                Ok(()) => SharedString::from(trf("{} çıkarıldı", &[&arc_name])),
+                Err(e) => SharedString::from(trf("Çıkarma başarısız: {}", &[&e])),
             };
             let _ = weak.upgrade_in_event_loop(move |ui| {
                 ui.set_extract_active(false);
@@ -2008,7 +1903,7 @@ fn request_listing(ui: &MainWindow, state: &Rc<RefCell<AppState>>, keep: HashSet
             APP.with(|a| {
                 if let Some(state) = a.borrow().as_ref() {
                     if state.borrow().list_req == req && state.borrow().list_done != req {
-                        ui.set_status_text(loading_text(&ui));
+                        ui.set_status_text(loading_text());
                     }
                 }
             });
@@ -2030,8 +1925,8 @@ fn request_listing(ui: &MainWindow, state: &Rc<RefCell<AppState>>, keep: HashSet
         .ok();
 }
 
-fn loading_text(ui: &MainWindow) -> SharedString {
-    sx(ui, "Loading…", "Yükleniyor…", "Cargando…")
+fn loading_text() -> SharedString {
+    SharedString::from(tr("Yükleniyor…"))
 }
 
 /// Path bar, breadcrumbs and view flags for a folder listing.
@@ -2074,7 +1969,7 @@ fn apply_listing(
         s.list_done = req;
     }
     // The "Loading…" placeholder is replaced either way.
-    let announce = announce || ui.get_status_text() == loading_text(ui);
+    let announce = announce || ui.get_status_text() == loading_text();
     match listing {
         Ok(entries) => {
             let count = entries.len();
@@ -2091,12 +1986,12 @@ fn apply_listing(
             sync_preview(ui, state);
             show_listing_location(ui, state, dir);
             if announce {
-                ui.set_status_text(sx(ui, format!("{count} items"), format!("{count} öğe"), format!("{count} elementos")));
+                ui.set_status_text(SharedString::from(trf("{} öğe", &[&count])));
             }
             refresh_view(ui, state);
         }
         Err(e) => {
-            ui.set_status_text(sx(ui, format!("Cannot open folder: {e}"), format!("Klasör açılamadı: {e}"), format!("No se puede abrir la carpeta: {e}")));
+            ui.set_status_text(SharedString::from(trf("Klasör açılamadı: {}", &[&e])));
         }
     }
 }
@@ -2198,22 +2093,12 @@ fn run_search(ui: &MainWindow, state: &Rc<RefCell<AppState>>, term: &str) {
         s.selected.clear();
         leave_listing(&mut s);
     }
-    let how_tr = match how {
-        "indexed" => "indeksli",
-        "in files" => "dosyada",
-        _ => "tarandı",
+    let nasil = match how {
+        "indexed" => tr("indeksli"),
+        "in files" => tr("dosyada"),
+        _ => tr("tarandı"),
     };
-    let how_es = match how {
-        "indexed" => "indexado",
-        "in files" => "en archivos",
-        _ => "escaneado",
-    };
-    ui.set_status_text(sx(
-        ui,
-        format!("{count} results for \"{term}\" ({how})"),
-        format!("\"{term}\" için {count} sonuç ({how_tr})"),
-        format!("{count} resultados para \"{term}\" ({how_es})"),
-    ));
+    ui.set_status_text(SharedString::from(trf("\"{}\" için {} sonuç ({})", &[&term, &count, &nasil])));
     refresh_view(ui, state);
 }
 
@@ -2249,7 +2134,7 @@ fn show_category_files(
     ui.set_in_trash(false);
     ui.set_in_archive(false);
     refresh_view(ui, state);
-    ui.set_status_text(sx(ui, "Scanning…", "Taranıyor…", "Escaneando…"));
+    ui.set_status_text(SharedString::from(tr("Taranıyor…")));
 
     let (sandbox, index, show_hidden) = {
         let s = state.borrow();
@@ -2279,12 +2164,7 @@ fn show_category_files(
                         }
                         state.borrow_mut().entries = hits;
                         refresh_view(&ui, state);
-                        ui.set_status_text(sx(
-                            &ui,
-                            format!("{count} archives"),
-                            format!("{count} arşiv"),
-                            format!("{count} archivos comprimidos"),
-                        ));
+                        ui.set_status_text(SharedString::from(trf("{} arşiv", &[&count])));
                     }
                 });
             });
@@ -2313,7 +2193,7 @@ fn show_recent(ui: &MainWindow, state: &Rc<RefCell<AppState>>) {
     ui.set_in_trash(false);
     ui.set_in_archive(false);
     refresh_view(ui, state);
-    ui.set_status_text(sx(ui, "Looking for recent files…", "Son dosyalar aranıyor…", "Buscando archivos recientes…"));
+    ui.set_status_text(SharedString::from(tr("Son dosyalar aranıyor…")));
 
     let (sandbox, index) = {
         let s = state.borrow();
@@ -2338,12 +2218,7 @@ fn show_recent(ui: &MainWindow, state: &Rc<RefCell<AppState>>) {
                     let count = hits.len();
                     state.borrow_mut().entries = hits;
                     refresh_view(&ui, &state);
-                    ui.set_status_text(sx(
-                        &ui,
-                        format!("{count} recent files (last 30 days)"),
-                        format!("{count} son dosya (son 30 gün)"),
-                        format!("{count} archivos recientes (últimos 30 días)"),
-                    ));
+                    ui.set_status_text(SharedString::from(trf("{} son dosya (son 30 gün)", &[&count])));
                 });
             });
         })
@@ -2353,7 +2228,7 @@ fn show_recent(ui: &MainWindow, state: &Rc<RefCell<AppState>>) {
 fn make_new_folder(ui: &MainWindow, state: &Rc<RefCell<AppState>>) {
     let dir = state.borrow().current.clone();
     // Named in the interface language, like the button that creates it.
-    let base = sx(ui, "New Folder", "Yeni Klasör", "Nueva carpeta").to_string();
+    let base = SharedString::from(tr("Yeni Klasör")).to_string();
     let mut name = base.clone();
     let mut n = 2;
     while dir.join(&name).exists() {
@@ -2363,7 +2238,7 @@ fn make_new_folder(ui: &MainWindow, state: &Rc<RefCell<AppState>>) {
     let created = filesystem::create_dir(&state.borrow().sandbox, dir.join(&name));
     match created {
         Ok(_) => reload(ui, state),
-        Err(e) => ui.set_status_text(sx(ui, format!("Create failed: {e}"), format!("Oluşturma başarısız: {e}"), format!("Error al crear: {e}"))),
+        Err(e) => ui.set_status_text(SharedString::from(trf("Oluşturma başarısız: {}", &[&e]))),
     }
 }
 
@@ -2375,7 +2250,7 @@ fn trash_selected(ui: &MainWindow, state: &Rc<RefCell<AppState>>) {
         s.selected.iter().filter_map(|i| s.entries.get(*i)).map(|e| e.path.clone()).collect()
     };
     if paths.is_empty() {
-        ui.set_status_text(sx(ui, "Nothing selected", "Seçim yok", "Nada seleccionado"));
+        ui.set_status_text(SharedString::from(tr("Seçim yok")));
         return;
     }
     // A network share has no trash (one there would keep the server full and
@@ -2384,44 +2259,34 @@ fn trash_selected(ui: &MainWindow, state: &Rc<RefCell<AppState>>) {
         let message = match paths.as_slice() {
             [one] => {
                 let name = one.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
-                sx(
-                    ui,
-                    format!("Delete \u{201c}{name}\u{201d} permanently? Network shares have no Trash; this cannot be undone."),
-                    format!("\u{201c}{name}\u{201d} kalıcı olarak silinsin mi? Ağ paylaşımlarında çöp yok; geri alınamaz."),
-                    format!("¿Eliminar \u{201c}{name}\u{201d} permanentemente? Los recursos de red no tienen papelera; no se puede deshacer."),
-                )
+                SharedString::from(trf("“{}” kalıcı olarak silinsin mi? Ağ paylaşımlarında çöp yok; geri alınamaz.", &[&name]))
             }
             many => {
                 let n = many.len();
-                sx(
-                    ui,
-                    format!("Delete {n} items permanently? Network shares have no Trash; this cannot be undone."),
-                    format!("{n} öğe kalıcı olarak silinsin mi? Ağ paylaşımlarında çöp yok; geri alınamaz."),
-                    format!("¿Eliminar {n} elementos permanentemente? Los recursos de red no tienen papelera; no se puede deshacer."),
-                )
+                SharedString::from(trf("{} öğe kalıcı olarak silinsin mi? Ağ paylaşımlarında çöp yok; geri alınamaz.", &[&n]))
             }
         };
-        let action = sx(ui, "Delete Permanently", "Kalıcı olarak sil", "Eliminar permanentemente");
+        let action = SharedString::from(tr("Kalıcı olarak sil"));
         ask_confirm(ui, state, Confirm::Delete(paths), action.clone(), message, action);
         return;
     }
     let message = match paths.as_slice() {
         [one] => {
             let name = one.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
-            sx(ui, format!("Move \u{201c}{name}\u{201d} to the Trash?"), format!("\u{201c}{name}\u{201d} çöpe taşınsın mı?"), format!("¿Mover \u{201c}{name}\u{201d} a la papelera?"))
+            SharedString::from(trf("“{}” çöpe taşınsın mı?", &[&name]))
         }
         many => {
             let n = many.len();
-            sx(ui, format!("Move {n} items to the Trash?"), format!("{n} öğe çöpe taşınsın mı?"), format!("¿Mover {n} elementos a la papelera?"))
+            SharedString::from(trf("{} öğe çöpe taşınsın mı?", &[&n]))
         }
     };
     ask_confirm(
         ui,
         state,
         Confirm::Trash(paths),
-        sx(ui, "Move to Trash", "Çöpe taşı", "Mover a la papelera"),
+        SharedString::from(tr("Çöpe taşı")),
         message,
-        sx(ui, "Move to Trash", "Çöpe taşı", "Mover a la papelera"),
+        SharedString::from(tr("Çöpe taşı")),
     );
 }
 
@@ -2429,18 +2294,18 @@ fn do_trash(ui: &MainWindow, state: &Rc<RefCell<AppState>>, paths: Vec<PathBuf>)
     let trashed = trash::move_many_to_trash(&state.borrow().sandbox, &paths);
     match trashed {
         Ok(()) => {
-            ui.set_status_text(sx(ui, format!("Moved {} to Trash", paths.len()), format!("{} öğe çöpe taşındı", paths.len()), format!("{} movido(s) a la papelera", paths.len())));
+            ui.set_status_text(SharedString::from(trf("{} öğe çöpe taşındı", &[&paths.len()])));
             offer_undo(ui, state, paths);
             reload(ui, state);
         }
-        Err(e) => ui.set_status_text(sx(ui, format!("Trash failed: {e}"), format!("Çöpe atma başarısız: {e}"), format!("Error al enviar a la papelera: {e}"))),
+        Err(e) => ui.set_status_text(SharedString::from(trf("Çöpe atma başarısız: {}", &[&e]))),
     }
 }
 
 /// Delete `paths` for good, off the UI thread: on a network share every file
 /// of a folder is a round trip to the server.
 fn do_delete(ui: &MainWindow, state: &Rc<RefCell<AppState>>, paths: Vec<PathBuf>) {
-    ui.set_status_text(sx(ui, "Deleting…", "Siliniyor…", "Eliminando…"));
+    ui.set_status_text(SharedString::from(tr("Siliniyor…")));
     let sandbox = state.borrow().sandbox.clone();
     let weak = ui.as_weak();
     std::thread::Builder::new()
@@ -2452,8 +2317,8 @@ fn do_delete(ui: &MainWindow, state: &Rc<RefCell<AppState>>, paths: Vec<PathBuf>
                 APP.with(|a| {
                     if let Some(state) = a.borrow().as_ref() {
                         match failed {
-                            None => ui.set_status_text(sx(&ui, format!("Deleted {n} item(s)"), format!("{n} öğe silindi"), format!("{n} elemento(s) eliminado(s)"))),
-                            Some(e) => ui.set_status_text(sx(&ui, format!("Delete failed: {e}"), format!("Silme başarısız: {e}"), format!("Error al eliminar: {e}"))),
+                            None => ui.set_status_text(SharedString::from(trf("{} öğe silindi", &[&n]))),
+                            Some(e) => ui.set_status_text(SharedString::from(trf("Silme başarısız: {}", &[&e]))),
                         }
                         if state.borrow().listing {
                             reload(&ui, state);
@@ -2476,7 +2341,7 @@ fn offer_undo(ui: &MainWindow, state: &Rc<RefCell<AppState>>, paths: Vec<PathBuf
         s.undo_trash = Some(paths);
         s.undo_gen
     };
-    ui.set_undo_label(sx(ui, "Undo", "Geri al", "Deshacer"));
+    ui.set_undo_label(SharedString::from(tr("Geri al")));
     let weak = ui.as_weak();
     slint::Timer::single_shot(UNDO_FOR, move || {
         let Some(ui) = weak.upgrade() else { return };
@@ -2501,8 +2366,8 @@ fn undo_trash(ui: &MainWindow, state: &Rc<RefCell<AppState>>) {
     clear_undo(ui, state);
     let restored = trash::restore_latest(&state.borrow().sandbox, &paths);
     match restored {
-        Ok(n) => ui.set_status_text(sx(ui, format!("Restored {n} item(s)"), format!("{n} öğe geri yüklendi"), format!("{n} elemento(s) restaurado(s)"))),
-        Err(e) => ui.set_status_text(sx(ui, format!("Undo failed: {e}"), format!("Geri alma başarısız: {e}"), format!("Error al deshacer: {e}"))),
+        Ok(n) => ui.set_status_text(SharedString::from(trf("{} öğe geri yüklendi", &[&n]))),
+        Err(e) => ui.set_status_text(SharedString::from(trf("Geri alma başarısız: {}", &[&e]))),
     }
     if state.borrow().listing {
         reload(ui, state);
@@ -2519,7 +2384,7 @@ fn compress_selected(ui: &MainWindow, state: &Rc<RefCell<AppState>>) {
         (s.current.clone(), paths)
     };
     if paths.is_empty() {
-        ui.set_status_text(sx(ui, "Select items to compress", "Sıkıştırılacak öğeleri seçin", "Seleccione elementos para comprimir"));
+        ui.set_status_text(SharedString::from(tr("Sıkıştırılacak öğeleri seçin")));
         return;
     }
     let suggested = unique_path(&dir, &suggested_archive_stem(&dir, &paths), "zip");
@@ -2536,22 +2401,12 @@ fn compress_selected(ui: &MainWindow, state: &Rc<RefCell<AppState>>) {
 fn do_compress(ui: &MainWindow, state: &Rc<RefCell<AppState>>) {
     // Validate the name first; on error the dialog stays open with a reason.
     let Some(name) = archive_file_name(&ui.get_compress_name()) else {
-        ui.set_compress_error(sx(
-            ui,
-            "Enter a file name (it cannot contain \"/\").",
-            "Bir dosya adı girin (\"/\" içeremez).",
-            "Introduzca un nombre de archivo (no puede contener \"/\").",
-        ));
+        ui.set_compress_error(SharedString::from(tr("Bir dosya adı girin (\"/\" içeremez).")));
         return;
     };
     let target = state.borrow().current.join(&name);
     if target.symlink_metadata().is_ok() {
-        ui.set_compress_error(sx(
-            ui,
-            format!("\u{201c}{name}\u{201d} already exists; choose another name."),
-            format!("\u{201c}{name}\u{201d} zaten var; başka bir ad seçin."),
-            format!("\u{201c}{name}\u{201d} ya existe; elija otro nombre."),
-        ));
+        ui.set_compress_error(SharedString::from(trf("“{}” zaten var; başka bir ad seçin.", &[&name])));
         return;
     }
     ui.set_show_compress(false);
@@ -2571,7 +2426,7 @@ fn do_compress(ui: &MainWindow, state: &Rc<RefCell<AppState>>) {
         (paths, s.sandbox.clone())
     };
     if paths.is_empty() {
-        ui.set_status_text(sx(ui, "Select items to compress", "Sıkıştırılacak öğeleri seçin", "Seleccione elementos para comprimir"));
+        ui.set_status_text(SharedString::from(tr("Sıkıştırılacak öğeleri seçin")));
         return;
     }
     let count = paths.len();
@@ -2582,7 +2437,7 @@ fn do_compress(ui: &MainWindow, state: &Rc<RefCell<AppState>>) {
 
     ui.set_compress_active(true);
     ui.set_compress_fraction(0.0);
-    ui.set_compress_label(sx(ui, "Compressing…", "Sıkıştırılıyor…", "Comprimiendo…"));
+    ui.set_compress_label(SharedString::from(tr("Sıkıştırılıyor…")));
 
     // Compress on a background thread — a large directory would otherwise
     // block the UI thread and freeze the window. Progress and the final
@@ -2632,12 +2487,7 @@ fn do_compress(ui: &MainWindow, state: &Rc<RefCell<AppState>>) {
                 if cancelled {
                     // Remove the partial archive left behind by the abort.
                     let _ = std::fs::remove_file(&target_for_cleanup);
-                    ui.set_status_text(sx(
-                        &ui,
-                        "Compression cancelled",
-                        "Sıkıştırma iptal edildi",
-                        "Compresión cancelada",
-                    ));
+                    ui.set_status_text(SharedString::from(tr("Sıkıştırma iptal edildi")));
                     APP.with(|a| {
                         if let Some(state) = a.borrow().as_ref() {
                             reload(&ui, state);
@@ -2647,12 +2497,7 @@ fn do_compress(ui: &MainWindow, state: &Rc<RefCell<AppState>>) {
                 }
                 match result {
                     Ok(()) => {
-                        ui.set_status_text(sx(
-                            &ui,
-                            format!("Compressed {count} items → {target_name}"),
-                            format!("{count} öğe sıkıştırıldı → {target_name}"),
-                            format!("{count} elementos comprimidos → {target_name}"),
-                        ));
+                        ui.set_status_text(SharedString::from(trf("{} öğe sıkıştırıldı → {}", &[&count, &target_name])));
                         APP.with(|a| {
                             if let Some(state) = a.borrow().as_ref() {
                                 reload(&ui, state);
@@ -2663,13 +2508,8 @@ fn do_compress(ui: &MainWindow, state: &Rc<RefCell<AppState>>) {
                         log::warn!("compress into {} failed: {e}", target_for_cleanup.display());
                         // Don't leave a truncated, unreadable archive behind.
                         let _ = std::fs::remove_file(&target_for_cleanup);
-                        let why = describe_archive_error(&ui, &e);
-                        ui.set_status_text(sx(
-                            &ui,
-                            format!("Compress failed: {why}"),
-                            format!("Sıkıştırma başarısız: {why}"),
-                            format!("Error al comprimir: {why}"),
-                        ));
+                        let why = describe_archive_error(&e);
+                        ui.set_status_text(SharedString::from(trf("Sıkıştırma başarısız: {}", &[&why])));
                         APP.with(|a| {
                             if let Some(state) = a.borrow().as_ref() {
                                 reload(&ui, state);
@@ -2685,20 +2525,20 @@ fn do_compress(ui: &MainWindow, state: &Rc<RefCell<AppState>>) {
 /// A user-facing reason for an archive failure: common I/O causes (disk full,
 /// read-only medium, …) in plain words plus the file involved, instead of the
 /// raw OS message.
-fn describe_archive_error(ui: &MainWindow, e: &archive::ArchiveError) -> SharedString {
+fn describe_archive_error(e: &archive::ArchiveError) -> SharedString {
     match e {
         archive::ArchiveError::Unsafe(p) => {
             return SharedString::from(format!(
                 "{} ({})",
-                sx(ui, "unsafe archive entry, extraction stopped", "güvensiz arşiv öğesi, çıkarma durduruldu", "elemento inseguro, extracción detenida"),
+                SharedString::from(tr("güvensiz arşiv öğesi, çıkarma durduruldu")),
                 p.display()
             ))
         }
         archive::ArchiveError::PasswordRequired => {
-            return sx(ui, "the archive is password protected", "arşiv parola korumalı", "el archivo está protegido con contraseña")
+            return SharedString::from(tr("arşiv parola korumalı"))
         }
         archive::ArchiveError::Unsupported => {
-            return sx(ui, "unsupported archive format", "desteklenmeyen arşiv biçimi", "formato de archivo no compatible")
+            return SharedString::from(tr("desteklenmeyen arşiv biçimi"))
         }
         _ => {}
     }
@@ -2706,14 +2546,14 @@ fn describe_archive_error(ui: &MainWindow, e: &archive::ArchiveError) -> SharedS
         return SharedString::from(e.to_string());
     };
     let reason = match io.raw_os_error() {
-        Some(libc::ENOSPC) => Some(sx(ui, "no space left on the disk", "diskte yer kalmadı", "no queda espacio en el disco")),
-        Some(libc::EDQUOT) => Some(sx(ui, "disk quota exceeded", "disk kotası doldu", "cuota de disco excedida")),
-        Some(libc::EROFS) => Some(sx(ui, "the disk is read-only", "disk salt okunur", "el disco es de solo lectura")),
+        Some(libc::ENOSPC) => Some(SharedString::from(tr("diskte yer kalmadı"))),
+        Some(libc::EDQUOT) => Some(SharedString::from(tr("disk kotası doldu"))),
+        Some(libc::EROFS) => Some(SharedString::from(tr("disk salt okunur"))),
         // e.g. a file over 4 GiB on a FAT32 USB stick.
-        Some(libc::EFBIG) => Some(sx(ui, "file too large for this disk", "dosya bu disk için çok büyük", "archivo demasiado grande para este disco")),
+        Some(libc::EFBIG) => Some(SharedString::from(tr("dosya bu disk için çok büyük"))),
         _ => match io.kind() {
-            std::io::ErrorKind::PermissionDenied => Some(sx(ui, "permission denied", "izin yok", "permiso denegado")),
-            std::io::ErrorKind::NotFound => Some(sx(ui, "file not found", "dosya bulunamadı", "archivo no encontrado")),
+            std::io::ErrorKind::PermissionDenied => Some(SharedString::from(tr("izin yok"))),
+            std::io::ErrorKind::NotFound => Some(SharedString::from(tr("dosya bulunamadı"))),
             _ => None,
         },
     };
@@ -2737,13 +2577,13 @@ fn extract_selected(ui: &MainWindow, state: &Rc<RefCell<AppState>>) {
         (s.current.clone(), archives, s.sandbox.clone())
     };
     if archives.is_empty() {
-        ui.set_status_text(sx(ui, "No archive selected", "Arşiv seçilmedi", "Ningún archivo seleccionado"));
+        ui.set_status_text(SharedString::from(tr("Arşiv seçilmedi")));
         return;
     }
     let total = archives.len();
     ui.set_extract_active(true);
     ui.set_extract_fraction(0.0);
-    ui.set_extract_label(SharedString::from("Hazırlanıyor…"));
+    ui.set_extract_label(SharedString::from(tr("Hazırlanıyor…")));
 
     let weak = ui.as_weak();
     std::thread::Builder::new()
@@ -2794,15 +2634,10 @@ fn extract_selected(ui: &MainWindow, state: &Rc<RefCell<AppState>>) {
                 ui.set_extract_active(false);
                 ui.set_extract_fraction(0.0);
                 let msg = match &last_err {
-                    None => sx(&ui, format!("{ok} archive(s) extracted"), format!("{ok} arşiv çıkarıldı"), format!("{ok} archivo(s) extraído(s)")),
+                    None => SharedString::from(trf("{} arşiv çıkarıldı", &[&ok])),
                     Some((name, e)) => {
-                        let why = describe_archive_error(&ui, e);
-                        sx(
-                            &ui,
-                            format!("{ok}/{total} extracted — {name}: {why}"),
-                            format!("{ok}/{total} çıkarıldı — {name}: {why}"),
-                            format!("{ok}/{total} extraídos — {name}: {why}"),
-                        )
+                        let why = describe_archive_error(e);
+                        SharedString::from(trf("{}/{} çıkarıldı — {}: {}", &[&ok, &total, &name, &why]))
                     }
                 };
                 ui.set_status_text(msg);
@@ -2899,7 +2734,7 @@ fn perform_drop(ui: &MainWindow, state: &Rc<RefCell<AppState>>, source_index: i3
     if sources.iter().any(|src| {
         dest == *src || dest.starts_with(src) || src.parent() == Some(dest.as_path())
     }) {
-        ui.set_status_text(sx(ui, "Nothing to do (same location)", "Yapılacak bir şey yok (aynı konum)", "Nada que hacer (misma ubicación)"));
+        ui.set_status_text(SharedString::from(tr("Yapılacak bir şey yok (aynı konum)")));
         return;
     }
     let id = {
@@ -2907,12 +2742,7 @@ fn perform_drop(ui: &MainWindow, state: &Rc<RefCell<AppState>>, source_index: i3
         s.transfers.enqueue(&s.sandbox, sources.clone(), dest.clone(), transfer::Kind::Move)
     };
     let name = dest.file_name().unwrap_or_default().to_string_lossy().into_owned();
-    ui.set_status_text(sx(
-        ui,
-        format!("Moving {} item(s) → {name} (#{id})", sources.len()),
-        format!("{} öğe taşınıyor → {name} (#{id})", sources.len()),
-        format!("Moviendo {} elemento(s) → {name} (#{id})", sources.len()),
-    ));
+    ui.set_status_text(SharedString::from(trf("{} öğe taşınıyor → {} (#{})", &[&sources.len(), &name, &id])));
     sync_transfers(ui, state);
 }
 
@@ -2923,7 +2753,7 @@ fn stage_clipboard(ui: &MainWindow, state: &Rc<RefCell<AppState>>, kind: transfe
         s.selected.iter().filter_map(|i| s.entries.get(*i)).map(|e| e.path.clone()).collect()
     };
     if paths.is_empty() {
-        ui.set_status_text(sx(ui, "Nothing selected", "Seçim yok", "Nada seleccionado"));
+        ui.set_status_text(SharedString::from(tr("Seçim yok")));
         return;
     }
     let n = paths.len();
@@ -2932,22 +2762,13 @@ fn stage_clipboard(ui: &MainWindow, state: &Rc<RefCell<AppState>>, kind: transfe
     state.borrow_mut().clipboard = Some((paths, kind));
     ui.set_has_clipboard(true);
     let cut = kind == transfer::Kind::Move;
-    let en = format!(
-        "{} {n} item(s){} — Paste to a folder",
-        if cut { "Cut" } else { "Copied" },
-        if exported { " (also to system clipboard)" } else { "" },
-    );
-    let tr = format!(
-        "{n} öğe {}{} — Bir klasöre yapıştırın",
-        if cut { "kesildi" } else { "kopyalandı" },
-        if exported { " (sistem panosuna da)" } else { "" },
-    );
-    let es = format!(
-        "{n} elemento(s) {}{} — Pegar en una carpeta",
-        if cut { "cortado(s)" } else { "copiado(s)" },
-        if exported { " (también al portapapeles del sistema)" } else { "" },
-    );
-    ui.set_status_text(sx(ui, en, tr, es));
+    let ileti = match (cut, exported) {
+        (true, true) => trf("{} öğe kesildi (sistem panosuna da) — Bir klasöre yapıştırın", &[&n]),
+        (true, false) => trf("{} öğe kesildi — Bir klasöre yapıştırın", &[&n]),
+        (false, true) => trf("{} öğe kopyalandı (sistem panosuna da) — Bir klasöre yapıştırın", &[&n]),
+        (false, false) => trf("{} öğe kopyalandı — Bir klasöre yapıştırın", &[&n]),
+    };
+    ui.set_status_text(ileti.into());
 }
 
 /// Paste the clipboard into the current directory as a background transfer.
@@ -2964,7 +2785,7 @@ fn paste(ui: &MainWindow, state: &Rc<RefCell<AppState>>) {
                 (paths, if cut { transfer::Kind::Move } else { transfer::Kind::Copy })
             }
             None => {
-                ui.set_status_text(sx(ui, "Clipboard is empty", "Pano boş", "El portapapeles está vacío"));
+                ui.set_status_text(SharedString::from(tr("Pano boş")));
                 return;
             }
         },
@@ -2977,7 +2798,7 @@ fn paste(ui: &MainWindow, state: &Rc<RefCell<AppState>>) {
         state.borrow_mut().clipboard = None;
         ui.set_has_clipboard(false);
     }
-    ui.set_status_text(sx(ui, format!("Transfer #{id} started"), format!("Aktarım #{id} başladı"), format!("Transferencia n.º {id} iniciada")));
+    ui.set_status_text(SharedString::from(trf("Aktarım #{} başladı", &[&id])));
     sync_transfers(ui, state);
 }
 
@@ -3042,7 +2863,7 @@ fn restore_selected(ui: &MainWindow, state: &Rc<RefCell<AppState>>) {
         rows.iter().filter_map(|i| s.trash_items.get(*i)).cloned().collect()
     };
     if items.is_empty() {
-        ui.set_status_text(sx(ui, "Select items to restore", "Geri yüklenecek öğeleri seçin", "Seleccione elementos para restaurar"));
+        ui.set_status_text(SharedString::from(tr("Geri yüklenecek öğeleri seçin")));
         return;
     }
     let result = trash::restore_items(&state.borrow().sandbox, &items);
@@ -3050,15 +2871,10 @@ fn restore_selected(ui: &MainWindow, state: &Rc<RefCell<AppState>>) {
     load_trash(ui, state);
     match result {
         Ok(trash::Restored { restored: n, kept: 0 }) => {
-            ui.set_status_text(sx(ui, format!("Restored {n} item(s)"), format!("{n} öğe geri yüklendi"), format!("{n} elemento(s) restaurado(s)")));
+            ui.set_status_text(SharedString::from(trf("{} öğe geri yüklendi", &[&n])));
         }
-        Ok(trash::Restored { restored: n, kept }) => ui.set_status_text(sx(
-            ui,
-            format!("Restored {n} item(s); {kept} older copy(ies) of the same file stay in the Trash"),
-            format!("{n} öğe geri yüklendi; aynı yerden silinmiş {kept} eski kopya çöpte kaldı"),
-            format!("{n} elemento(s) restaurado(s); {kept} copia(s) anterior(es) siguen en la papelera"),
-        )),
-        Err(e) => ui.set_status_text(sx(ui, format!("Restore failed: {e}"), format!("Geri yükleme başarısız: {e}"), format!("Error al restaurar: {e}"))),
+        Ok(trash::Restored { restored: n, kept }) => ui.set_status_text(SharedString::from(trf("{} öğe geri yüklendi; aynı yerden silinmiş {} eski kopya çöpte kaldı", &[&n, &kept]))),
+        Err(e) => ui.set_status_text(SharedString::from(trf("Geri yükleme başarısız: {}", &[&e]))),
     }
 }
 
@@ -3068,14 +2884,9 @@ fn empty_trash(ui: &MainWindow, state: &Rc<RefCell<AppState>>) {
         ui,
         state,
         Confirm::EmptyTrash,
-        sx(ui, "Empty Trash", "Çöpü boşalt", "Vaciar papelera"),
-        sx(
-            ui,
-            "All items in the Trash will be deleted permanently. This cannot be undone.",
-            "Çöpteki tüm öğeler kalıcı olarak silinecek. Bu işlem geri alınamaz.",
-            "Todos los elementos de la papelera se eliminarán definitivamente. No se puede deshacer.",
-        ),
-        sx(ui, "Empty Trash", "Çöpü boşalt", "Vaciar papelera"),
+        SharedString::from(tr("Çöpü boşalt")),
+        SharedString::from(tr("Çöpteki tüm öğeler kalıcı olarak silinecek. Bu işlem geri alınamaz.")),
+        SharedString::from(tr("Çöpü boşalt")),
     );
 }
 
@@ -3084,10 +2895,10 @@ fn do_empty_trash(ui: &MainWindow, state: &Rc<RefCell<AppState>>) {
         Ok(()) => {
             // The trashed items are gone for good: nothing left to undo.
             clear_undo(ui, state);
-            ui.set_status_text(sx(ui, "Trash emptied", "Çöp boşaltıldı", "Papelera vaciada"));
+            ui.set_status_text(SharedString::from(tr("Çöp boşaltıldı")));
             load_trash(ui, state);
         }
-        Err(e) => ui.set_status_text(sx(ui, format!("Empty failed: {e}"), format!("Boşaltma başarısız: {e}"), format!("Error al vaciar: {e}"))),
+        Err(e) => ui.set_status_text(SharedString::from(trf("Boşaltma başarısız: {}", &[&e]))),
     }
 }
 
@@ -3115,7 +2926,7 @@ fn confirm_accepted(ui: &MainWindow, state: &Rc<RefCell<AppState>>) {
         Some(Confirm::EmptyTrash) => do_empty_trash(ui, state),
         Some(Confirm::TrustCertificate { conn, secret, host, port, fingerprint, done }) => {
             if let Err(e) = network::tls::trust(&host, port, &fingerprint) {
-                ui.set_status_text(sx(ui, format!("Could not save the certificate: {e}"), format!("Sertifika kaydedilemedi: {e}"), format!("No se pudo guardar el certificado: {e}")));
+                ui.set_status_text(SharedString::from(trf("Sertifika kaydedilemedi: {}", &[&e])));
                 return;
             }
             mount_in_background(ui, state, conn, secret, done);
@@ -3148,19 +2959,14 @@ fn ask_trust_certificate(
 ) {
     // 95 characters without a space would not wrap: two lines of 16 bytes.
     let fp = fingerprint.split(':').collect::<Vec<_>>().chunks(16).map(|c| c.join(":")).collect::<Vec<_>>().join("\n");
-    let message = sx(
-        ui,
-        format!("The certificate of {host} is not signed by a known authority (it may be the server's own).\n\nSHA-256:\n{fp}\n\nTrust it only if the server's administrator confirms this fingerprint."),
-        format!("{host} sunucusunun sertifikası tanınmış bir yetkiliyle doğrulanamadı (sunucunun kendi sertifikası olabilir).\n\nSHA-256:\n{fp}\n\nYalnızca sunucunun yöneticisi bu parmak izini doğruluyorsa güvenin."),
-        format!("El certificado de {host} no está firmado por una autoridad conocida (puede ser el propio del servidor).\n\nSHA-256:\n{fp}\n\nConfíe solo si el administrador del servidor confirma esta huella."),
-    );
+    let message = SharedString::from(trf("{} sunucusunun sertifikası tanınmış bir yetkiliyle doğrulanamadı (sunucunun kendi sertifikası olabilir).\n\nSHA-256:\n{}\n\nYalnızca sunucunun yöneticisi bu parmak izini doğruluyorsa güvenin.", &[&host, &fp]));
     ask_confirm(
         ui,
         state,
         Confirm::TrustCertificate { conn, secret, host, port, fingerprint, done },
-        sx(ui, "Unverified certificate", "Sertifika doğrulanamadı", "Certificado no verificado"),
+        SharedString::from(tr("Sertifika doğrulanamadı")),
         message,
-        sx(ui, "Trust and connect", "Güven ve bağlan", "Confiar y conectar"),
+        SharedString::from(tr("Güven ve bağlan")),
     );
 }
 
@@ -3190,11 +2996,11 @@ fn load_trash(ui: &MainWindow, state: &Rc<RefCell<AppState>>) {
     ui.set_current_path(SharedString::from("trash://"));
     ui.set_active_root_path(SharedString::from(""));
     ui.set_breadcrumbs(ModelRc::new(VecModel::from(vec![BreadcrumbModel {
-        label: sx(ui, "Trash", "Çöp", "Papelera"),
+        label: SharedString::from(tr("Çöp")),
         path: SharedString::from("trash://"),
     }])));
     ui.set_in_trash(true);
-    ui.set_status_text(sx(ui, format!("Trash — {count} items"), format!("Çöp — {count} öğe"), format!("Papelera — {count} elementos")));
+    ui.set_status_text(SharedString::from(trf("Çöp — {} öğe", &[&count])));
     refresh_view(ui, state);
 }
 
@@ -3232,7 +3038,7 @@ fn refresh_view(ui: &MainWindow, state: &Rc<RefCell<AppState>>) {
                 // contents, so linked folders are always recounted.
                 let key = e.modified.filter(|_| !e.is_symlink);
                 match key.and_then(|m| s.child_counts.get(&e.path).filter(|(t, _)| *t == m)) {
-                    Some((_, n)) => items_text(ui, *n),
+                    Some((_, n)) => items_text(*n),
                     None => {
                         pending.push((i, e.path.clone(), key));
                         SharedString::from("…")
@@ -3249,7 +3055,7 @@ fn refresh_view(ui: &MainWindow, state: &Rc<RefCell<AppState>>) {
                 is_symlink: e.is_symlink,
                 size_text,
                 modified_text: SharedString::from(format_time(e.modified)),
-                type_text: SharedString::from(type_text_for(ui, e)),
+                type_text: SharedString::from(type_text_for(e)),
                 kind: SharedString::from(kind_for(e)),
                 selected: s.selected.contains(&i),
                 has_icon: icon.is_some(),
@@ -3265,8 +3071,8 @@ fn refresh_view(ui: &MainWindow, state: &Rc<RefCell<AppState>>) {
     }
 }
 
-fn items_text(ui: &MainWindow, n: usize) -> SharedString {
-    sx(ui, format!("{n} items"), format!("{n} öğe"), format!("{n} elementos"))
+fn items_text(n: usize) -> SharedString {
+    SharedString::from(trf("{} öğe", &[&n]))
 }
 
 /// Count the items of `dirs` on a background thread and patch them into the
@@ -3330,7 +3136,7 @@ fn apply_child_counts(
         if let Some(rows) = rows {
             if let Some(mut data) = rows.row_data(row) {
                 if data.path.as_str() == path.to_string_lossy() {
-                    data.size_text = items_text(ui, n);
+                    data.size_text = items_text(n);
                     rows.set_row_data(row, data);
                 }
             }
@@ -3463,7 +3269,7 @@ fn leave_removed_dir(ui: &MainWindow, state: &Rc<RefCell<AppState>>, gone: &std:
         s.archive_path = None;
         s.selected.clear();
     }
-    ui.set_status_text(sx(ui, "The folder's device was removed", "Klasörün bulunduğu aygıt kaldırıldı", "Se quitó el dispositivo de la carpeta"));
+    ui.set_status_text(SharedString::from(tr("Klasörün bulunduğu aygıt kaldırıldı")));
     reload(ui, state);
 }
 
@@ -3474,7 +3280,7 @@ fn sync_volumes(ui: &MainWindow, volumes: Vec<(devices::Volume, (u64, u64))>) {
         .map(|(v, (used, total))| {
             let fraction = if total > 0 { (used as f32 / total as f32).clamp(0.0, 1.0) } else { 0.0 };
             let vol_label = if v.label.trim().is_empty() {
-                sx(ui, "USB Storage", "USB Depolama", "Almacenamiento USB").to_string()
+                SharedString::from(tr("USB Depolama")).to_string()
             } else {
                 v.label.clone()
             };
@@ -3494,155 +3300,100 @@ fn sync_volumes(ui: &MainWindow, volumes: Vec<(devices::Volume, (u64, u64))>) {
     ui.set_volumes(ModelRc::new(VecModel::from(models)));
 }
 
-/// Localized status text: returns the Turkish or English variant per the live
-/// UI language. Used for the transient status-bar messages.
-fn sx(ui: &MainWindow, en: impl Into<String>, tr: impl Into<String>, es: impl Into<String>) -> SharedString {
-    SharedString::from(match ui.get_lang().as_str() {
-        "tr" => tr.into(),
-        "es" => es.into(),
-        _ => en.into(),
-    })
-}
-
-/// Pick a default UI language from the locale environment when none is saved.
-/// Maps the system locale to one of the supported codes (en/tr/es).
-fn detect_locale() -> String {
-    // 1) Ortam değişkenleri (oturum tarafından set edilmişse)
-    for var in ["LC_ALL", "LC_MESSAGES", "LANG", "LANGUAGE"] {
-        if let Ok(v) = std::env::var(var) {
-            let v = v.to_lowercase();
-            if v.is_empty() || v == "c" || v == "posix" {
-                continue;
-            }
-            return locale_code(&v);
-        }
-    }
-    // 2) Sistem locale dosyaları (systemd servisleri /etc/default/locale okumaz)
-    for path in ["/etc/environment", "/etc/default/locale", "/etc/locale.conf"] {
-        if let Ok(text) = std::fs::read_to_string(path) {
-            for line in text.lines() {
-                let line = line.trim();
-                if let Some(val) = line.strip_prefix("LANG=") {
-                    let v = val.trim_matches('"').to_lowercase();
-                    if !v.is_empty() && v != "c" && v != "posix" {
-                        return locale_code(&v);
-                    }
-                }
-            }
-        }
-    }
-    "en".into()
-}
-
-fn locale_code(v: &str) -> String {
-    if v.starts_with("tr") {
-        "tr".into()
-    } else if v.starts_with("es") {
-        "es".into()
-    } else {
-        "en".into()
-    }
-}
-
 /// Push the chosen language's strings into the Slint `L` global. Sets every key
 /// for all languages so switching at runtime works in any direction.
-fn apply_language(ui: &MainWindow, lang: &str) {
+fn apply_language(ui: &MainWindow) {
     let l = ui.global::<L>();
-    let code = lang;
-    macro_rules! t {
-        ($setter:ident, $en:expr, $tr:expr, $es:expr) => {
-            l.$setter(SharedString::from(match code {
-                "tr" => $tr,
-                "es" => $es,
-                _ => $en,
-            }));
-        };
-    }
-    t!(set_connect, "Connect", "Bağlan", "Conectar");
-    t!(set_import, "Import…", "İçe Aktar…", "Importar…");
-    t!(set_preview, "Preview", "Önizleme", "Vista previa");
-    t!(set_preview_on, "Preview ✓", "Önizleme ✓", "Vista previa ✓");
-    t!(set_search_ph, "Search…", "Ara…", "Buscar…");
-    t!(set_search_files_ph, "Search in files…", "Dosyalarda ara…", "Buscar en archivos…");
-    t!(set_in_files, "In files", "Dosya içinde", "En archivos");
-    t!(set_places, "PLACES", "YERLER", "LUGARES");
-    t!(set_devices, "DEVICES", "AYGITLAR", "DISPOSITIVOS");
-    t!(set_usb_storage, "USB Storage", "USB Depolama", "Almacenamiento USB");
-    t!(set_network, "NETWORK", "AĞ", "RED");
-    t!(set_trash_place, "Trash", "Çöp", "Papelera");
-    t!(set_perms, "Permissions: ", "İzinler: ", "Permisos: ");
-    t!(set_toggle_exec, "Toggle executable", "Çalıştırma iznini değiştir", "Alternar ejecutable");
-    t!(set_as_admin, "As administrator", "Yönetici olarak", "Como administrador");
-    t!(set_transfers, "Transfers", "Aktarımlar", "Transferencias");
-    t!(set_clear_finished, "Clear finished", "Bitenleri temizle", "Borrar finalizadas");
-    t!(set_connect_to_server, "Connect to server", "Sunucuya bağlan", "Conectar al servidor");
-    t!(set_address, "Address", "Adres", "Dirección");
-    t!(set_password, "Password", "Parola", "Contraseña");
-    t!(set_username_ph, "Username (optional)", "Kullanıcı adı (isteğe bağlı)", "Usuario (opcional)");
-    t!(set_addr_ph, "smb://server/share", "smb://sunucu/paylaşım", "smb://servidor/recurso");
-    t!(set_path_ph, "Path or smb://server/share", "Yol veya smb://sunucu/paylaşım", "Ruta o smb://servidor/recurso");
-    t!(set_save_pw, "Save password in keyring", "Parolayı anahtarlıkta sakla", "Guardar contraseña en el llavero");
-    t!(set_cancel, "Cancel", "İptal", "Cancelar");
-    t!(set_connect_btn, "Connect", "Bağlan", "Conectar");
-    t!(set_open, "Open", "Aç", "Abrir");
-    t!(set_open_folder, "Open folder", "Klasörü aç", "Abrir carpeta");
-    t!(set_ctx_copy, "Copy", "Kopyala", "Copiar");
-    t!(set_ctx_cut, "Cut", "Kes", "Cortar");
-    t!(set_ctx_compress, "Compress", "Sıkıştır", "Comprimir");
-    t!(set_compress_skip_builds, "Leave out build output and caches", "Derleme çıktılarını ve önbellekleri hariç tut", "Excluir compilaciones y cachés");
-    t!(set_compress_exclude, "Also leave out", "Ek olarak hariç tut", "Excluir también");
-    t!(set_compress_exclude_ph, "e.g. *.img, .git", "örn. *.img, .git", "p. ej. *.img, .git");
-    t!(set_compress_name, "Archive name", "Arşiv adı", "Nombre del archivo");
-    t!(set_rename_item, "Rename…", "Yeniden adlandır…", "Renombrar…");
-    t!(set_extract_here, "Extract here", "Buraya çıkar", "Extraer aquí");
-    t!(set_move_to_trash, "Move to Trash", "Çöpe taşı", "Mover a la papelera");
-    t!(set_rename_title, "Rename", "Yeniden adlandır", "Renombrar");
-    t!(set_settings, "Settings", "Ayarlar", "Ajustes");
-    t!(set_about, "ABOUT", "HAKKINDA", "ACERCA DE");
-    t!(set_about_desc, "BacakOS file manager — GPL-3.0", "BacakOS dosya yöneticisi — GPL-3.0", "Gestor de archivos de BacakOS — GPL-3.0");
-    t!(set_show_hidden, "Show hidden files", "Gizli dosyaları göster", "Mostrar archivos ocultos");
-    t!(set_dark_mode, "Dark mode", "Koyu tema", "Modo oscuro");
-    t!(set_default_view, "Default view", "Varsayılan görünüm", "Vista predeterminada");
-    t!(set_language, "Language", "Dil", "Idioma");
-    t!(set_close, "Close", "Kapat", "Cerrar");
-    t!(set_open_with, "Open With…", "Birlikte Aç…", "Abrir con…");
-    t!(set_set_default, "Set as default", "Varsayılan yap", "Predeterminado");
-    t!(set_tip_paste, "Paste", "Yapıştır", "Pegar");
-    t!(set_tip_select, "Select", "Seç", "Seleccionar");
-    t!(set_tip_up, "Up", "Üst", "Arriba");
-    t!(set_tip_home, "Home", "Ana dizin", "Inicio");
-    t!(set_tip_refresh, "Refresh", "Yenile", "Actualizar");
-    t!(set_tip_zoom_in, "Zoom in", "Yakınlaştır", "Acercar");
-    t!(set_tip_zoom_out, "Zoom out", "Uzaklaştır", "Alejar");
-    t!(set_tip_pause, "Pause", "Duraklat", "Pausar");
-    t!(set_tip_resume, "Resume", "Devam et", "Reanudar");
-    t!(set_tip_eject, "Eject", "Çıkar", "Expulsar");
-    t!(set_tip_edit, "Edit path", "Yolu düzenle", "Editar ruta");
+    l.set_system_language(tr("Sistem dili").into());
+    l.set_files_suffix(tr(" dosya").into());
+    let secili = bacak_sdk::dil::secili();
+    ui.set_lang_index(bacak_sdk::dil::DILLER.iter().position(|(k, _)| *k == secili).map_or(0, |i| i as i32 + 1));
+    ui.set_lang_active(bacak_sdk::dil::etkin_ad().into());
+    l.set_connect(tr("Bağlan").into());
+    l.set_import(tr("İçe Aktar…").into());
+    l.set_preview(tr("Önizleme").into());
+    l.set_preview_on(tr("Önizleme ✓").into());
+    l.set_search_ph(tr("Ara…").into());
+    l.set_search_files_ph(tr("Dosyalarda ara…").into());
+    l.set_in_files(tr("Dosya içinde").into());
+    l.set_places(tr("YERLER").into());
+    l.set_devices(tr("AYGITLAR").into());
+    l.set_usb_storage(tr("USB Depolama").into());
+    l.set_network(tr("AĞ").into());
+    l.set_trash_place(tr("Çöp").into());
+    l.set_perms(tr("İzinler: ").into());
+    l.set_toggle_exec(tr("Çalıştırma iznini değiştir").into());
+    l.set_as_admin(tr("Yönetici olarak").into());
+    l.set_transfers(tr("Aktarımlar").into());
+    l.set_clear_finished(tr("Bitenleri temizle").into());
+    l.set_connect_to_server(tr("Sunucuya bağlan").into());
+    l.set_address(tr("Adres").into());
+    l.set_password(tr("Parola").into());
+    l.set_username_ph(tr("Kullanıcı adı (isteğe bağlı)").into());
+    l.set_addr_ph(tr("smb://sunucu/paylaşım").into());
+    l.set_path_ph(tr("Yol veya smb://sunucu/paylaşım").into());
+    l.set_save_pw(tr("Parolayı anahtarlıkta sakla").into());
+    l.set_cancel(tr("İptal").into());
+    l.set_connect_btn(tr("Bağlan").into());
+    l.set_open(tr("Aç").into());
+    l.set_open_folder(tr("Klasörü aç").into());
+    l.set_ctx_copy(tr("Kopyala").into());
+    l.set_ctx_cut(tr("Kes").into());
+    l.set_ctx_compress(tr("Sıkıştır").into());
+    l.set_compress_skip_builds(tr("Derleme çıktılarını ve önbellekleri hariç tut").into());
+    l.set_compress_exclude(tr("Ek olarak hariç tut").into());
+    l.set_compress_exclude_ph(tr("örn. *.img, .git").into());
+    l.set_compress_name(tr("Arşiv adı").into());
+    l.set_rename_item(tr("Yeniden adlandır…").into());
+    l.set_extract_here(tr("Buraya çıkar").into());
+    l.set_move_to_trash(tr("Çöpe taşı").into());
+    l.set_rename_title(tr("Yeniden adlandır").into());
+    l.set_settings(tr("Ayarlar").into());
+    l.set_about(tr("HAKKINDA").into());
+    l.set_about_desc(tr("BacakOS dosya yöneticisi — GPL-3.0").into());
+    l.set_show_hidden(tr("Gizli dosyaları göster").into());
+    l.set_dark_mode(tr("Koyu tema").into());
+    l.set_default_view(tr("Varsayılan görünüm").into());
+    l.set_language(tr("Dil").into());
+    l.set_close(tr("Kapat").into());
+    l.set_open_with(tr("Birlikte Aç…").into());
+    l.set_set_default(tr("Varsayılan yap").into());
+    l.set_tip_paste(tr("Yapıştır").into());
+    l.set_tip_select(tr("Seç").into());
+    l.set_tip_up(tr("Üst").into());
+    l.set_tip_home(tr("Ana dizin").into());
+    l.set_tip_refresh(tr("Yenile").into());
+    l.set_tip_zoom_in(tr("Yakınlaştır").into());
+    l.set_tip_zoom_out(tr("Uzaklaştır").into());
+    l.set_tip_pause(tr("Duraklat").into());
+    l.set_tip_resume(tr("Devam et").into());
+    l.set_tip_eject(tr("Çıkar").into());
+    l.set_tip_edit(tr("Yolu düzenle").into());
     // Sidebar sections
-    t!(set_recent, "Recent Files", "Son Dosyalar", "Archivos recientes");
-    t!(set_categories, "CATEGORIES", "KATEGORİLER", "CATEGORÍAS");
-    t!(set_cat_images, "Images", "Görseller", "Imágenes");
-    t!(set_cat_audio, "Audio", "Ses", "Audio");
-    t!(set_cat_videos, "Videos", "Videolar", "Videos");
-    t!(set_cat_docs, "Documents", "Belgeler", "Documentos");
-    t!(set_cat_downloads, "Downloads", "İndirilenler", "Descargas");
-    t!(set_cat_archives, "Archives", "Arşivler", "Archivos comprimidos");
+    l.set_recent(tr("Son Dosyalar").into());
+    l.set_categories(tr("KATEGORİLER").into());
+    l.set_cat_images(tr("Görseller").into());
+    l.set_cat_audio(tr("Ses").into());
+    l.set_cat_videos(tr("Videolar").into());
+    l.set_cat_docs(tr("Belgeler").into());
+    l.set_cat_downloads(tr("İndirilenler").into());
+    l.set_cat_archives(tr("Arşivler").into());
     // Column headers
-    t!(set_col_name, "Name", "Ad", "Nombre");
-    t!(set_col_size, "Size", "Boyut", "Tamaño");
-    t!(set_col_type, "Type", "Tür", "Tipo");
-    t!(set_col_date, "Date", "Tarih", "Fecha");
+    l.set_col_name(tr("Ad").into());
+    l.set_col_size(tr("Boyut").into());
+    l.set_col_type(tr("Tür").into());
+    l.set_col_date(tr("Tarih").into());
     // Bottom action bar
-    t!(set_act_move, "Move", "Taşı", "Mover");
-    t!(set_act_copy, "Copy", "Kopyala", "Copiar");
-    t!(set_act_paste, "Paste", "Yapıştır", "Pegar");
-    t!(set_act_delete, "Delete", "Sil", "Eliminar");
-    t!(set_act_more, "More", "Daha Fazla", "Más");
-    t!(set_act_compress, "Compress", "Sıkıştır", "Comprimir");
-    t!(set_act_extract, "Extract", "Çıkart", "Extraer");
-    t!(set_act_new_folder, "New Folder", "Yeni Klasör", "Nueva carpeta");
-    t!(set_act_restore, "Restore", "Geri Yükle", "Restaurar");
-    t!(set_act_empty_trash, "Empty Trash", "Çöpü Boşalt", "Vaciar papelera");
+    l.set_act_move(tr("Taşı").into());
+    l.set_act_copy(tr("Kopyala").into());
+    l.set_act_paste(tr("Yapıştır").into());
+    l.set_act_delete(tr("Sil").into());
+    l.set_act_more(tr("Daha Fazla").into());
+    l.set_act_compress(tr("Sıkıştır").into());
+    l.set_act_extract(tr("Çıkart").into());
+    l.set_act_new_folder(tr("Yeni Klasör").into());
+    l.set_act_restore(tr("Geri Yükle").into());
+    l.set_act_empty_trash(tr("Çöpü Boşalt").into());
 }
 
 /// `usage` holds (used, total) bytes per sandbox root, as [`scan_roots`]
@@ -3660,8 +3411,8 @@ fn populate_roots(ui: &MainWindow, state: &AppState, usage: &[(u64, u64)]) {
         .map(|(r, &(used, total))| {
             let fraction = if total > 0 { (used as f32 / total as f32).clamp(0.0, 1.0) } else { 0.0 };
             let label = match r.kind() {
-                RootKind::Home      => sx(ui, "Internal Storage", "Dahili Depolama", "Almacenamiento interno"),
-                RootKind::Removable => sx(ui, "USB Storage", "USB Depolama", "Almacenamiento USB"),
+                RootKind::Home      => SharedString::from(tr("Dahili Depolama")),
+                RootKind::Removable => SharedString::from(tr("USB Depolama")),
                 RootKind::Network   => SharedString::from(r.label()),
             };
             RootModel {
@@ -3689,7 +3440,7 @@ fn set_breadcrumbs(ui: &MainWindow, state: &Rc<RefCell<AppState>>, dir: &std::pa
     let mut segs = breadcrumb_segments(&state.borrow().sandbox, dir);
     // The home root reads like its sidebar row, in the UI language.
     if let Some(first) = segs.first_mut().filter(|(_, p)| std::path::Path::new(p) == home) {
-        first.0 = sx(ui, "Internal Storage", "Dahili Depolama", "Almacenamiento interno").to_string();
+        first.0 = SharedString::from(tr("Dahili Depolama")).to_string();
     }
     let models: Vec<BreadcrumbModel> = segs
         .into_iter()
@@ -3827,59 +3578,58 @@ fn load_file_icon(icon_name: &str) -> Option<slint::Image> {
 }
 
 /// Short type label shown in the Type column / badge.
-fn type_text_for(ui: &MainWindow, e: &Entry) -> String {
+fn type_text_for(e: &Entry) -> String {
     if e.is_dir {
-        return sx(ui, "Folder", "Klasör", "Carpeta").to_string();
+        return SharedString::from(tr("Klasör")).to_string();
     }
     if e.extension.is_empty() {
-        return sx(ui, "File", "Dosya", "Archivo").to_string();
+        return SharedString::from(tr("Dosya")).to_string();
     }
-    let s = |en, tr, es| sx(ui, en, tr, es).to_string();
     match e.extension.as_str() {
-        "mp3"  => s("MP3 audio",   "MP3 sesi",          "Audio MP3"),
-        "flac" => s("FLAC audio",  "FLAC sesi",         "Audio FLAC"),
-        "ogg"  => s("OGG audio",   "OGG sesi",          "Audio OGG"),
-        "wav"  => s("WAV audio",   "WAV sesi",          "Audio WAV"),
-        "aac"  => s("AAC audio",   "AAC sesi",          "Audio AAC"),
-        "m4a"  => s("M4A audio",   "M4A sesi",          "Audio M4A"),
-        "opus" => s("Opus audio",  "Opus sesi",         "Audio Opus"),
-        "mp4"  => s("MP4 video",   "MP4 videosu",       "Video MP4"),
-        "mkv"  => s("MKV video",   "MKV videosu",       "Video MKV"),
-        "avi"  => s("AVI video",   "AVI videosu",       "Video AVI"),
-        "mov"  => s("MOV video",   "MOV videosu",       "Video MOV"),
-        "webm" => s("WebM video",  "WebM videosu",      "Video WebM"),
-        "jpg" | "jpeg" => s("JPEG image", "JPEG görüntüsü", "Imagen JPEG"),
-        "png"  => s("PNG image",   "PNG görüntüsü",     "Imagen PNG"),
-        "gif"  => s("GIF image",   "GIF görüntüsü",     "Imagen GIF"),
-        "webp" => s("WebP image",  "WebP görüntüsü",    "Imagen WebP"),
-        "svg"  => s("SVG image",   "SVG görüntüsü",     "Imagen SVG"),
-        "pdf"  => s("PDF document","PDF belgesi",        "Documento PDF"),
-        "doc"  => s("Word document","Word belgesi",      "Documento Word"),
-        "docx" => s("Word document","Word belgesi",      "Documento Word"),
-        "xls"  => s("Spreadsheet", "Excel çalışma sayfası", "Hoja de cálculo"),
-        "xlsx" => s("Spreadsheet", "Excel çalışma sayfası", "Hoja de cálculo"),
-        "ppt"  => s("Presentation","Sunum",              "Presentación"),
-        "pptx" => s("Presentation","Sunum",              "Presentación"),
-        "zip"  => s("ZIP archive", "ZIP arşivi",         "Archivo ZIP"),
+        "mp3"  => tr("MP3 sesi").to_string(),
+        "flac" => tr("FLAC sesi").to_string(),
+        "ogg"  => tr("OGG sesi").to_string(),
+        "wav"  => tr("WAV sesi").to_string(),
+        "aac"  => tr("AAC sesi").to_string(),
+        "m4a"  => tr("M4A sesi").to_string(),
+        "opus" => tr("Opus sesi").to_string(),
+        "mp4"  => tr("MP4 videosu").to_string(),
+        "mkv"  => tr("MKV videosu").to_string(),
+        "avi"  => tr("AVI videosu").to_string(),
+        "mov"  => tr("MOV videosu").to_string(),
+        "webm" => tr("WebM videosu").to_string(),
+        "jpg" | "jpeg" => tr("JPEG görüntüsü").to_string(),
+        "png"  => tr("PNG görüntüsü").to_string(),
+        "gif"  => tr("GIF görüntüsü").to_string(),
+        "webp" => tr("WebP görüntüsü").to_string(),
+        "svg"  => tr("SVG görüntüsü").to_string(),
+        "pdf"  => tr("PDF belgesi").to_string(),
+        "doc"  => tr("Word belgesi").to_string(),
+        "docx" => tr("Word belgesi").to_string(),
+        "xls"  => tr("Excel çalışma sayfası").to_string(),
+        "xlsx" => tr("Excel çalışma sayfası").to_string(),
+        "ppt"  => tr("Sunum").to_string(),
+        "pptx" => tr("Sunum").to_string(),
+        "zip"  => tr("ZIP arşivi").to_string(),
         "gz" | "tar" | "bz2" | "xz" | "zst" =>
-                   s("Archive",    "Arşiv",              "Archivo comprimido"),
-        "7z"   => s("7-Zip archive","7-Zip arşivi",     "Archivo 7-Zip"),
-        "rar"  => s("RAR archive", "RAR arşivi",         "Archivo RAR"),
-        "deb"  => s("Debian package","Debian paketi",    "Paquete Debian"),
-        "rpm"  => s("RPM package", "RPM paketi",         "Paquete RPM"),
-        "txt"  => s("Text file",   "Metin dosyası",      "Archivo de texto"),
-        "log"  => s("Log file",    "Günlük dosyası",     "Archivo de registro"),
-        "sh" | "bash" => s("Shell script","Kabuk betiği","Script de shell"),
-        "rs"   => s("Rust source", "Rust kaynağı",       "Fuente Rust"),
-        "py"   => s("Python script","Python betiği",     "Script Python"),
-        "js"   => s("JavaScript",  "JavaScript",         "JavaScript"),
-        "ts"   => s("TypeScript",  "TypeScript",         "TypeScript"),
-        "html" | "htm" => s("HTML document","HTML belgesi","Documento HTML"),
-        "css"  => s("Stylesheet",  "CSS dosyası",        "Hoja de estilo"),
-        "json" => s("JSON data",   "JSON verisi",        "Datos JSON"),
-        "xml"  => s("XML document","XML belgesi",        "Documento XML"),
+                   tr("Arşiv").to_string(),
+        "7z"   => tr("7-Zip arşivi").to_string(),
+        "rar"  => tr("RAR arşivi").to_string(),
+        "deb"  => tr("Debian paketi").to_string(),
+        "rpm"  => tr("RPM paketi").to_string(),
+        "txt"  => tr("Metin dosyası").to_string(),
+        "log"  => tr("Günlük dosyası").to_string(),
+        "sh" | "bash" => tr("Kabuk betiği").to_string(),
+        "rs"   => tr("Rust kaynağı").to_string(),
+        "py"   => tr("Python betiği").to_string(),
+        "js"   => tr("JavaScript").to_string(),
+        "ts"   => tr("TypeScript").to_string(),
+        "html" | "htm" => tr("HTML belgesi").to_string(),
+        "css"  => tr("CSS dosyası").to_string(),
+        "json" => tr("JSON verisi").to_string(),
+        "xml"  => tr("XML belgesi").to_string(),
         "toml" | "yaml" | "yml" =>
-                   s("Config file","Yapılandırma dosyası","Archivo de configuración"),
+                   tr("Yapılandırma dosyası").to_string(),
         _ => e.extension.to_uppercase(),
     }
 }

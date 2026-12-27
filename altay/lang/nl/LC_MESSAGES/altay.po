@@ -1,0 +1,753 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: nl\n"
+
+msgid "7z bulunamadı — `sudo apt install p7zip-full` komutuyla kurabilirsiniz"
+msgstr "7z niet gevonden — installeer het met `sudo apt install p7zip-full`"
+
+msgid "7z çıkarma işlemi başarısız"
+msgstr "uitpakken met 7z mislukt"
+
+msgid "7z başarısız"
+msgstr "7z mislukt"
+
+msgid "tek dosya sıkıştırıcılar yalnızca bir dosya alır"
+msgstr "inpakprogramma's voor één bestand accepteren maar één bestand"
+
+msgid "{} başlatılamadı: {}"
+msgstr "kan {} niet starten: {}"
+
+msgid "{} başarısız"
+msgstr "{} mislukt"
+
+msgid "compress başlatılamadı: {}"
+msgstr "kan compress niet starten: {}"
+
+msgid "Bağlanıyor…"
+msgstr "Verbinden…"
+
+msgid "Bağlama başarısız: {}"
+msgstr "Aankoppelen mislukt: {}"
+
+msgid "Çıkarılıyor…"
+msgstr "Uitwerpen…"
+
+msgid "Çıkarıldı"
+msgstr "Uitgeworpen"
+
+msgid "Çıkarma başarısız: {}"
+msgstr "Uitwerpen mislukt: {}"
+
+msgid "Erişim reddedildi: {}"
+msgstr "Toegang geweigerd: {}"
+
+msgid "Geçersiz ağ adresi: {}"
+msgstr "Ongeldig netwerkadres: {}"
+
+msgid "{} sunucusuna bağlanılıyor…"
+msgstr "Verbinden met server {}…"
+
+msgid "İçe aktarılan yok"
+msgstr "Niets geïmporteerd"
+
+msgid "{} öğe içe aktarıldı"
+msgstr "{} items geïmporteerd"
+
+msgid "{}/{} içe aktarıldı — {}"
+msgstr "{}/{} geïmporteerd — {}"
+
+msgid "Bu dosya için uygulama bulunamadı"
+msgstr "Geen app gevonden voor dit bestand"
+
+msgid "“{}” şununla aç"
+msgstr "‘{}’ openen met"
+
+msgid "{} ile açılıyor…"
+msgstr "Openen met {}…"
+
+msgid "Açma başarısız: {}"
+msgstr "Openen mislukt: {}"
+
+msgid "{} olarak yeniden adlandırıldı"
+msgstr "Hernoemd naar {}"
+
+msgid "Yeniden adlandırma başarısız: {}"
+msgstr "Hernoemen mislukt: {}"
+
+msgid "Yeniden adlandırmak için bir öğe seçin (F2)"
+msgstr "Selecteer een item om te hernoemen (F2)"
+
+msgid "NFS paylaşımları için gvfs-backends paketi gerekli"
+msgstr "Voor NFS-shares is het pakket gvfs-backends nodig"
+
+msgid "Sunucu bağlantıyı reddetti (hizmet çalışıyor mu?)"
+msgstr "De server weigerde de verbinding (draait de dienst?)"
+
+msgid "Sunucu zamanında yanıt vermedi"
+msgstr "De server antwoordde niet op tijd"
+
+msgid "Sunucuya ulaşılamıyor: {}"
+msgstr "Server niet bereikbaar: {}"
+
+msgid "Kullanıcı adı ya da parola yanlış"
+msgstr "Onjuiste gebruikersnaam of onjuist wachtwoord"
+
+msgid "Parolayı girin"
+msgstr "Voer het wachtwoord in"
+
+msgid "Sunucunun sertifikası kabul edilmedi"
+msgstr "Het certificaat van de server is niet geaccepteerd"
+
+msgid "Sunucuda “{}” adlı paylaşım yok (smb://sunucu/ paylaşımları listeler)"
+msgstr "Er is geen share ‘{}’ op de server (smb://server/ toont de shares)"
+
+msgid "Sunucu şifreleme (TLS) sunmuyor; şifresiz bağlanmak için ftp:// kullanın"
+msgstr "De server biedt geen versleuteling (TLS); gebruik ftp:// om onversleuteld te verbinden"
+
+msgid "Sunucunun sertifikası daha önce kabul edilenden farklı — güvenlik için bağlanılmadı (~/.config/altay/known_certs)"
+msgstr "Het certificaat van de server verschilt van het eerder geaccepteerde — uit veiligheid niet verbonden (~/.config/altay/known_certs)"
+
+msgid "Sunucunun kimlik anahtarı değişmiş — güvenlik için bağlanılmadı (~/.ssh/known_hosts)"
+msgstr "De identiteitssleutel van de server is veranderd — uit veiligheid niet verbonden (~/.ssh/known_hosts)"
+
+msgid "Bağlanılamadı"
+msgstr "Kan niet verbinden"
+
+msgid "Bağlanılamadı: {}"
+msgstr "Kan niet verbinden: {}"
+
+msgid "Paylaşım bağlandı ama klasörü bulunamadı"
+msgstr "Share verbonden, maar de map is niet gevonden"
+
+msgid "Geçersiz adres — smb://sunucu/paylaşım biçiminde yazın"
+msgstr "Ongeldig adres — schrijf smb://server/share"
+
+msgid "{} öğe"
+msgstr "{} items"
+
+msgid "(görsel çözülemedi)"
+msgstr "(afbeelding niet leesbaar)"
+
+msgid "Klasör\n{} öğe\nToplam: {}"
+msgstr "Map\n{} items\nTotaal: {}"
+
+msgid "PDF belgesi\nBoyut: {}\n(önizleme için poppler-utils ya da ghostscript kurun)"
+msgstr "PDF-document\nGrootte: {}\n(installeer poppler-utils of ghostscript voor een voorbeeld)"
+
+msgid "Video\nBoyut: {}\n(önizleme için ffmpegthumbnailer ya da ffmpeg kurun)"
+msgstr "Video\nGrootte: {}\n(installeer ffmpegthumbnailer of ffmpeg voor een voorbeeld)"
+
+msgid "Ses dosyası"
+msgstr "Geluidsbestand"
+
+msgid "Arşiv"
+msgstr "Archief"
+
+msgid "Dosya"
+msgstr "Bestand"
+
+msgid "{}\nBoyut: {}"
+msgstr "{}\nGrootte: {}"
+
+msgid "Önizleme yok: erişim reddedildi"
+msgstr "Geen voorbeeld: toegang geweigerd"
+
+msgid "Bu dosya türü için önizleme yok"
+msgstr "Geen voorbeeld voor dit bestandstype"
+
+msgid "Önizleme yok: dosya okunamadı ({})"
+msgstr "Geen voorbeeld: bestand niet leesbaar ({})"
+
+msgid "İzinler okunamadı"
+msgstr "Kan de rechten niet lezen"
+
+msgid "İzinler güncellendi"
+msgstr "Rechten bijgewerkt"
+
+msgid "İzin reddedildi — bu dosya size ait değil. Yönetici olarak'ı kullanın."
+msgstr "Geen toestemming — dit bestand is niet van jou. Gebruik ‘Als beheerder’."
+
+msgid "chmod başarısız: {}"
+msgstr "chmod mislukt: {}"
+
+msgid "Yükseltilecek bir şey yok"
+msgstr "Niets te doen met verhoogde rechten"
+
+msgid "İzinler güncellendi (yükseltildi)"
+msgstr "Rechten bijgewerkt (als beheerder)"
+
+msgid "Yükseltme başarısız: {}"
+msgstr "Verhogen van rechten mislukt: {}"
+
+msgid "{} açılıyor…"
+msgstr "{} openen…"
+
+msgid "Arşiv okunamadı: {}"
+msgstr "Kan het archief niet lezen: {}"
+
+msgid "{} çıkarıldı"
+msgstr "{} uitgepakt"
+
+msgid "Yükleniyor…"
+msgstr "Laden…"
+
+msgid "Klasör açılamadı: {}"
+msgstr "Kan de map niet openen: {}"
+
+msgid "indeksli"
+msgstr "geïndexeerd"
+
+msgid "dosyada"
+msgstr "in bestand"
+
+msgid "tarandı"
+msgstr "doorzocht"
+
+msgid "\"{}\" için {} sonuç ({})"
+msgstr "{1} resultaten voor \"{0}\" ({2})"
+
+msgid "Taranıyor…"
+msgstr "Doorzoeken…"
+
+msgid "{} arşiv"
+msgstr "{} archieven"
+
+msgid "Son dosyalar aranıyor…"
+msgstr "Recente bestanden zoeken…"
+
+msgid "{} son dosya (son 30 gün)"
+msgstr "{} recente bestanden (afgelopen 30 dagen)"
+
+msgid "Yeni Klasör"
+msgstr "Nieuwe map"
+
+msgid "Oluşturma başarısız: {}"
+msgstr "Maken mislukt: {}"
+
+msgid "Seçim yok"
+msgstr "Niets geselecteerd"
+
+msgid "“{}” kalıcı olarak silinsin mi? Ağ paylaşımlarında çöp yok; geri alınamaz."
+msgstr "‘{}’ definitief verwijderen? Netwerkshares hebben geen prullenbak; dit kan niet ongedaan worden gemaakt."
+
+msgid "{} öğe kalıcı olarak silinsin mi? Ağ paylaşımlarında çöp yok; geri alınamaz."
+msgstr "{} items definitief verwijderen? Netwerkshares hebben geen prullenbak; dit kan niet ongedaan worden gemaakt."
+
+msgid "Kalıcı olarak sil"
+msgstr "Definitief verwijderen"
+
+msgid "“{}” çöpe taşınsın mı?"
+msgstr "‘{}’ naar de prullenbak verplaatsen?"
+
+msgid "{} öğe çöpe taşınsın mı?"
+msgstr "{} items naar de prullenbak verplaatsen?"
+
+msgid "Çöpe taşı"
+msgstr "Naar prullenbak"
+
+msgid "{} öğe çöpe taşındı"
+msgstr "{} items naar de prullenbak verplaatst"
+
+msgid "Çöpe atma başarısız: {}"
+msgstr "Verplaatsen naar de prullenbak mislukt: {}"
+
+msgid "Siliniyor…"
+msgstr "Verwijderen…"
+
+msgid "{} öğe silindi"
+msgstr "{} items verwijderd"
+
+msgid "Silme başarısız: {}"
+msgstr "Verwijderen mislukt: {}"
+
+msgid "Geri al"
+msgstr "Ongedaan maken"
+
+msgid "{} öğe geri yüklendi"
+msgstr "{} items teruggezet"
+
+msgid "Geri alma başarısız: {}"
+msgstr "Ongedaan maken mislukt: {}"
+
+msgid "Sıkıştırılacak öğeleri seçin"
+msgstr "Selecteer items om in te pakken"
+
+msgid "Bir dosya adı girin (\"/\" içeremez)."
+msgstr "Voer een bestandsnaam in (zonder \"/\")."
+
+msgid "“{}” zaten var; başka bir ad seçin."
+msgstr "‘{}’ bestaat al; kies een andere naam."
+
+msgid "Sıkıştırılıyor…"
+msgstr "Inpakken…"
+
+msgid "Sıkıştırma iptal edildi"
+msgstr "Inpakken geannuleerd"
+
+msgid "{} öğe sıkıştırıldı → {}"
+msgstr "{} items ingepakt → {}"
+
+msgid "Sıkıştırma başarısız: {}"
+msgstr "Inpakken mislukt: {}"
+
+msgid "güvensiz arşiv öğesi, çıkarma durduruldu"
+msgstr "onveilig item in het archief, uitpakken gestopt"
+
+msgid "arşiv parola korumalı"
+msgstr "het archief is beveiligd met een wachtwoord"
+
+msgid "desteklenmeyen arşiv biçimi"
+msgstr "archiefindeling niet ondersteund"
+
+msgid "diskte yer kalmadı"
+msgstr "geen schijfruimte meer"
+
+msgid "disk kotası doldu"
+msgstr "schijfquotum bereikt"
+
+msgid "disk salt okunur"
+msgstr "de schijf is alleen-lezen"
+
+msgid "dosya bu disk için çok büyük"
+msgstr "het bestand is te groot voor deze schijf"
+
+msgid "izin yok"
+msgstr "geen toestemming"
+
+msgid "dosya bulunamadı"
+msgstr "bestand niet gevonden"
+
+msgid "Arşiv seçilmedi"
+msgstr "Geen archief geselecteerd"
+
+msgid "Hazırlanıyor…"
+msgstr "Voorbereiden…"
+
+msgid "{} arşiv çıkarıldı"
+msgstr "{} archieven uitgepakt"
+
+msgid "{}/{} çıkarıldı — {}: {}"
+msgstr "{}/{} uitgepakt — {}: {}"
+
+msgid "Yapılacak bir şey yok (aynı konum)"
+msgstr "Niets te doen (zelfde locatie)"
+
+msgid "{} öğe taşınıyor → {} (#{})"
+msgstr "{} items verplaatsen → {} (nr. {})"
+
+msgid "{} öğe kesildi (sistem panosuna da) — Bir klasöre yapıştırın"
+msgstr "{} items geknipt (ook naar het systeemklembord) — plak ze in een map"
+
+msgid "{} öğe kesildi — Bir klasöre yapıştırın"
+msgstr "{} items geknipt — plak ze in een map"
+
+msgid "{} öğe kopyalandı (sistem panosuna da) — Bir klasöre yapıştırın"
+msgstr "{} items gekopieerd (ook naar het systeemklembord) — plak ze in een map"
+
+msgid "{} öğe kopyalandı — Bir klasöre yapıştırın"
+msgstr "{} items gekopieerd — plak ze in een map"
+
+msgid "Pano boş"
+msgstr "Het klembord is leeg"
+
+msgid "Aktarım #{} başladı"
+msgstr "Overdracht nr. {} gestart"
+
+msgid "Geri yüklenecek öğeleri seçin"
+msgstr "Selecteer items om terug te zetten"
+
+msgid "{} öğe geri yüklendi; aynı yerden silinmiş {} eski kopya çöpte kaldı"
+msgstr "{} items teruggezet; {} oude kopieën die op dezelfde plek zijn verwijderd bleven in de prullenbak"
+
+msgid "Geri yükleme başarısız: {}"
+msgstr "Terugzetten mislukt: {}"
+
+msgid "Çöpü boşalt"
+msgstr "Prullenbak legen"
+
+msgid "Çöpteki tüm öğeler kalıcı olarak silinecek. Bu işlem geri alınamaz."
+msgstr "Alle items in de prullenbak worden definitief verwijderd. Dit kan niet ongedaan worden gemaakt."
+
+msgid "Çöp boşaltıldı"
+msgstr "Prullenbak geleegd"
+
+msgid "Boşaltma başarısız: {}"
+msgstr "Legen mislukt: {}"
+
+msgid "Sertifika kaydedilemedi: {}"
+msgstr "Kan het certificaat niet opslaan: {}"
+
+msgid "{} sunucusunun sertifikası tanınmış bir yetkiliyle doğrulanamadı (sunucunun kendi sertifikası olabilir).\n\nSHA-256:\n{}\n\nYalnızca sunucunun yöneticisi bu parmak izini doğruluyorsa güvenin."
+msgstr "Het certificaat van server {} kon niet bij een bekende instantie worden gecontroleerd (het kan het eigen certificaat van de server zijn).\n\nSHA-256:\n{}\n\nVertrouw het alleen als de beheerder van de server deze vingerafdruk bevestigt."
+
+msgid "Sertifika doğrulanamadı"
+msgstr "Certificaat niet gecontroleerd"
+
+msgid "Güven ve bağlan"
+msgstr "Vertrouwen en verbinden"
+
+msgid "Çöp"
+msgstr "Prullenbak"
+
+msgid "Çöp — {} öğe"
+msgstr "Prullenbak — {} items"
+
+msgid "Klasörün bulunduğu aygıt kaldırıldı"
+msgstr "Het apparaat met deze map is verwijderd"
+
+msgid "USB Depolama"
+msgstr "USB-opslag"
+
+msgid "Sistem dili"
+msgstr "Systeemtaal"
+
+msgid " dosya"
+msgstr " bestanden"
+
+msgid "Bağlan"
+msgstr "Verbinden"
+
+msgid "İçe Aktar…"
+msgstr "Importeren…"
+
+msgid "Önizleme"
+msgstr "Voorbeeld"
+
+msgid "Önizleme ✓"
+msgstr "Voorbeeld ✓"
+
+msgid "Ara…"
+msgstr "Zoeken…"
+
+msgid "Dosyalarda ara…"
+msgstr "In bestanden zoeken…"
+
+msgid "Dosya içinde"
+msgstr "In bestanden"
+
+msgid "YERLER"
+msgstr "LOCATIES"
+
+msgid "AYGITLAR"
+msgstr "APPARATEN"
+
+msgid "AĞ"
+msgstr "NETWERK"
+
+msgid "İzinler: "
+msgstr "Rechten: "
+
+msgid "Çalıştırma iznini değiştir"
+msgstr "Uitvoerrecht wijzigen"
+
+msgid "Yönetici olarak"
+msgstr "Als beheerder"
+
+msgid "Aktarımlar"
+msgstr "Overdrachten"
+
+msgid "Bitenleri temizle"
+msgstr "Voltooide wissen"
+
+msgid "Sunucuya bağlan"
+msgstr "Verbinden met server"
+
+msgid "Adres"
+msgstr "Adres"
+
+msgid "Parola"
+msgstr "Wachtwoord"
+
+msgid "Kullanıcı adı (isteğe bağlı)"
+msgstr "Gebruikersnaam (optioneel)"
+
+msgid "smb://sunucu/paylaşım"
+msgstr "smb://server/share"
+
+msgid "Yol veya smb://sunucu/paylaşım"
+msgstr "Pad of smb://server/share"
+
+msgid "Parolayı anahtarlıkta sakla"
+msgstr "Wachtwoord in de sleutelbos bewaren"
+
+msgid "İptal"
+msgstr "Annuleren"
+
+msgid "Aç"
+msgstr "Openen"
+
+msgid "Klasörü aç"
+msgstr "Map openen"
+
+msgid "Kopyala"
+msgstr "Kopiëren"
+
+msgid "Kes"
+msgstr "Knippen"
+
+msgid "Sıkıştır"
+msgstr "Inpakken"
+
+msgid "Derleme çıktılarını ve önbellekleri hariç tut"
+msgstr "Buildresultaten en caches overslaan"
+
+msgid "Ek olarak hariç tut"
+msgstr "Ook overslaan"
+
+msgid "örn. *.img, .git"
+msgstr "bijv. *.img, .git"
+
+msgid "Arşiv adı"
+msgstr "Archiefnaam"
+
+msgid "Yeniden adlandır…"
+msgstr "Hernoemen…"
+
+msgid "Buraya çıkar"
+msgstr "Hier uitpakken"
+
+msgid "Yeniden adlandır"
+msgstr "Hernoemen"
+
+msgid "Ayarlar"
+msgstr "Instellingen"
+
+msgid "HAKKINDA"
+msgstr "OVER"
+
+msgid "BacakOS dosya yöneticisi — GPL-3.0"
+msgstr "Bestandsbeheer van BacakOS — GPL-3.0"
+
+msgid "Gizli dosyaları göster"
+msgstr "Verborgen bestanden tonen"
+
+msgid "Koyu tema"
+msgstr "Donker thema"
+
+msgid "Varsayılan görünüm"
+msgstr "Standaardweergave"
+
+msgid "Dil"
+msgstr "Taal"
+
+msgid "Kapat"
+msgstr "Sluiten"
+
+msgid "Birlikte Aç…"
+msgstr "Openen met…"
+
+msgid "Varsayılan yap"
+msgstr "Als standaard instellen"
+
+msgid "Yapıştır"
+msgstr "Plakken"
+
+msgid "Seç"
+msgstr "Kiezen"
+
+msgid "Üst"
+msgstr "Omhoog"
+
+msgid "Ana dizin"
+msgstr "Persoonlijke map"
+
+msgid "Yenile"
+msgstr "Vernieuwen"
+
+msgid "Yakınlaştır"
+msgstr "Inzoomen"
+
+msgid "Uzaklaştır"
+msgstr "Uitzoomen"
+
+msgid "Duraklat"
+msgstr "Pauzeren"
+
+msgid "Devam et"
+msgstr "Doorgaan"
+
+msgid "Çıkar"
+msgstr "Uitwerpen"
+
+msgid "Yolu düzenle"
+msgstr "Pad bewerken"
+
+msgid "Son Dosyalar"
+msgstr "Recente bestanden"
+
+msgid "KATEGORİLER"
+msgstr "CATEGORIEËN"
+
+msgid "Görseller"
+msgstr "Afbeeldingen"
+
+msgid "Ses"
+msgstr "Geluid"
+
+msgid "Videolar"
+msgstr "Video's"
+
+msgid "Belgeler"
+msgstr "Documenten"
+
+msgid "İndirilenler"
+msgstr "Downloads"
+
+msgid "Arşivler"
+msgstr "Archieven"
+
+msgid "Boyut"
+msgstr "Grootte"
+
+msgid "Tür"
+msgstr "Type"
+
+msgid "Tarih"
+msgstr "Datum"
+
+msgid "Taşı"
+msgstr "Verplaatsen"
+
+msgid "Sil"
+msgstr "Verwijderen"
+
+msgid "Daha Fazla"
+msgstr "Meer"
+
+msgid "Çıkart"
+msgstr "Uitpakken"
+
+msgid "Geri Yükle"
+msgstr "Terugzetten"
+
+msgid "Çöpü Boşalt"
+msgstr "Prullenbak legen"
+
+msgid "Dahili Depolama"
+msgstr "Interne opslag"
+
+msgid "Klasör"
+msgstr "Map"
+
+msgid "MP3 sesi"
+msgstr "MP3-audio"
+
+msgid "FLAC sesi"
+msgstr "FLAC-audio"
+
+msgid "OGG sesi"
+msgstr "OGG-audio"
+
+msgid "WAV sesi"
+msgstr "WAV-audio"
+
+msgid "AAC sesi"
+msgstr "AAC-audio"
+
+msgid "M4A sesi"
+msgstr "M4A-audio"
+
+msgid "Opus sesi"
+msgstr "Opus-audio"
+
+msgid "MP4 videosu"
+msgstr "MP4-video"
+
+msgid "MKV videosu"
+msgstr "MKV-video"
+
+msgid "AVI videosu"
+msgstr "AVI-video"
+
+msgid "MOV videosu"
+msgstr "MOV-video"
+
+msgid "WebM videosu"
+msgstr "WebM-video"
+
+msgid "JPEG görüntüsü"
+msgstr "JPEG-afbeelding"
+
+msgid "PNG görüntüsü"
+msgstr "PNG-afbeelding"
+
+msgid "GIF görüntüsü"
+msgstr "GIF-afbeelding"
+
+msgid "WebP görüntüsü"
+msgstr "WebP-afbeelding"
+
+msgid "SVG görüntüsü"
+msgstr "SVG-afbeelding"
+
+msgid "PDF belgesi"
+msgstr "PDF-document"
+
+msgid "Word belgesi"
+msgstr "Word-document"
+
+msgid "Excel çalışma sayfası"
+msgstr "Excel-werkmap"
+
+msgid "Sunum"
+msgstr "Presentatie"
+
+msgid "ZIP arşivi"
+msgstr "ZIP-archief"
+
+msgid "7-Zip arşivi"
+msgstr "7-Zip-archief"
+
+msgid "RAR arşivi"
+msgstr "RAR-archief"
+
+msgid "Debian paketi"
+msgstr "Debian-pakket"
+
+msgid "RPM paketi"
+msgstr "RPM-pakket"
+
+msgid "Metin dosyası"
+msgstr "Tekstbestand"
+
+msgid "Günlük dosyası"
+msgstr "Logbestand"
+
+msgid "Kabuk betiği"
+msgstr "Shellscript"
+
+msgid "Rust kaynağı"
+msgstr "Rust-broncode"
+
+msgid "Python betiği"
+msgstr "Python-script"
+
+msgid "JavaScript"
+msgstr "JavaScript"
+
+msgid "TypeScript"
+msgstr "TypeScript"
+
+msgid "HTML belgesi"
+msgstr "HTML-document"
+
+msgid "CSS dosyası"
+msgstr "CSS-bestand"
+
+msgid "JSON verisi"
+msgstr "JSON-gegevens"
+
+msgid "XML belgesi"
+msgstr "XML-document"
+
+msgid "Yapılandırma dosyası"
+msgstr "Configuratiebestand"
+
+msgid "Altay"
+msgstr "Altay"
+
+msgid "Dosya Yöneticisi"
+msgstr "Bestandsbeheer"
+
+msgid "Modern, dokunmatik dostu, korumalı dosya yöneticisi"
+msgstr "Modern, aanraakvriendelijk en beveiligd bestandsbeheer"

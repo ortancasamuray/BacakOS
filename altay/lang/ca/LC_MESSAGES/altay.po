@@ -1,0 +1,753 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: ca\n"
+
+msgid "7z bulunamadı — `sudo apt install p7zip-full` komutuyla kurabilirsiniz"
+msgstr "No s'ha trobat 7z — el podeu instal·lar amb `sudo apt install p7zip-full`"
+
+msgid "7z çıkarma işlemi başarısız"
+msgstr "ha fallat l'extracció amb 7z"
+
+msgid "7z başarısız"
+msgstr "el 7z ha fallat"
+
+msgid "tek dosya sıkıştırıcılar yalnızca bir dosya alır"
+msgstr "els compressors d'un sol fitxer només accepten un fitxer"
+
+msgid "{} başlatılamadı: {}"
+msgstr "no s'ha pogut iniciar {}: {}"
+
+msgid "{} başarısız"
+msgstr "{} ha fallat"
+
+msgid "compress başlatılamadı: {}"
+msgstr "no s'ha pogut iniciar compress: {}"
+
+msgid "Bağlanıyor…"
+msgstr "S'està connectant…"
+
+msgid "Bağlama başarısız: {}"
+msgstr "No s'ha pogut muntar: {}"
+
+msgid "Çıkarılıyor…"
+msgstr "S'està expulsant…"
+
+msgid "Çıkarıldı"
+msgstr "Expulsat"
+
+msgid "Çıkarma başarısız: {}"
+msgstr "No s'ha pogut expulsar: {}"
+
+msgid "Erişim reddedildi: {}"
+msgstr "Accés denegat: {}"
+
+msgid "Geçersiz ağ adresi: {}"
+msgstr "Adreça de xarxa no vàlida: {}"
+
+msgid "{} sunucusuna bağlanılıyor…"
+msgstr "S'està connectant al servidor {}…"
+
+msgid "İçe aktarılan yok"
+msgstr "No s'ha importat res"
+
+msgid "{} öğe içe aktarıldı"
+msgstr "{} elements importats"
+
+msgid "{}/{} içe aktarıldı — {}"
+msgstr "{}/{} importats — {}"
+
+msgid "Bu dosya için uygulama bulunamadı"
+msgstr "No s'ha trobat cap aplicació per a aquest fitxer"
+
+msgid "“{}” şununla aç"
+msgstr "Obre «{}» amb"
+
+msgid "{} ile açılıyor…"
+msgstr "S'està obrint amb {}…"
+
+msgid "Açma başarısız: {}"
+msgstr "No s'ha pogut obrir: {}"
+
+msgid "{} olarak yeniden adlandırıldı"
+msgstr "Nom canviat a {}"
+
+msgid "Yeniden adlandırma başarısız: {}"
+msgstr "No s'ha pogut canviar el nom: {}"
+
+msgid "Yeniden adlandırmak için bir öğe seçin (F2)"
+msgstr "Seleccioneu un element per canviar-ne el nom (F2)"
+
+msgid "NFS paylaşımları için gvfs-backends paketi gerekli"
+msgstr "Els recursos NFS necessiten el paquet gvfs-backends"
+
+msgid "Sunucu bağlantıyı reddetti (hizmet çalışıyor mu?)"
+msgstr "El servidor ha rebutjat la connexió (el servei està en marxa?)"
+
+msgid "Sunucu zamanında yanıt vermedi"
+msgstr "El servidor no ha respost a temps"
+
+msgid "Sunucuya ulaşılamıyor: {}"
+msgstr "No es pot contactar amb el servidor: {}"
+
+msgid "Kullanıcı adı ya da parola yanlış"
+msgstr "Nom d'usuari o contrasenya incorrectes"
+
+msgid "Parolayı girin"
+msgstr "Escriviu la contrasenya"
+
+msgid "Sunucunun sertifikası kabul edilmedi"
+msgstr "No s'ha acceptat el certificat del servidor"
+
+msgid "Sunucuda “{}” adlı paylaşım yok (smb://sunucu/ paylaşımları listeler)"
+msgstr "No hi ha cap recurs compartit «{}» al servidor (smb://servidor/ en mostra la llista)"
+
+msgid "Sunucu şifreleme (TLS) sunmuyor; şifresiz bağlanmak için ftp:// kullanın"
+msgstr "El servidor no ofereix xifratge (TLS); per connectar-vos sense xifrar feu servir ftp://"
+
+msgid "Sunucunun sertifikası daha önce kabul edilenden farklı — güvenlik için bağlanılmadı (~/.config/altay/known_certs)"
+msgstr "El certificat del servidor és diferent de l'acceptat abans — per seguretat no s'ha connectat (~/.config/altay/known_certs)"
+
+msgid "Sunucunun kimlik anahtarı değişmiş — güvenlik için bağlanılmadı (~/.ssh/known_hosts)"
+msgstr "La clau d'identitat del servidor ha canviat — per seguretat no s'ha connectat (~/.ssh/known_hosts)"
+
+msgid "Bağlanılamadı"
+msgstr "No s'ha pogut connectar"
+
+msgid "Bağlanılamadı: {}"
+msgstr "No s'ha pogut connectar: {}"
+
+msgid "Paylaşım bağlandı ama klasörü bulunamadı"
+msgstr "Recurs connectat, però no se n'ha trobat la carpeta"
+
+msgid "Geçersiz adres — smb://sunucu/paylaşım biçiminde yazın"
+msgstr "Adreça no vàlida — escriviu smb://servidor/recurs"
+
+msgid "{} öğe"
+msgstr "{} elements"
+
+msgid "(görsel çözülemedi)"
+msgstr "(no s'ha pogut llegir la imatge)"
+
+msgid "Klasör\n{} öğe\nToplam: {}"
+msgstr "Carpeta\n{} elements\nTotal: {}"
+
+msgid "PDF belgesi\nBoyut: {}\n(önizleme için poppler-utils ya da ghostscript kurun)"
+msgstr "Document PDF\nMida: {}\n(per a la previsualització instal·leu poppler-utils o ghostscript)"
+
+msgid "Video\nBoyut: {}\n(önizleme için ffmpegthumbnailer ya da ffmpeg kurun)"
+msgstr "Vídeo\nMida: {}\n(per a la previsualització instal·leu ffmpegthumbnailer o ffmpeg)"
+
+msgid "Ses dosyası"
+msgstr "Fitxer de so"
+
+msgid "Arşiv"
+msgstr "Arxiu"
+
+msgid "Dosya"
+msgstr "Fitxer"
+
+msgid "{}\nBoyut: {}"
+msgstr "{}\nMida: {}"
+
+msgid "Önizleme yok: erişim reddedildi"
+msgstr "Sense previsualització: accés denegat"
+
+msgid "Bu dosya türü için önizleme yok"
+msgstr "Sense previsualització per a aquest tipus de fitxer"
+
+msgid "Önizleme yok: dosya okunamadı ({})"
+msgstr "Sense previsualització: no s'ha pogut llegir el fitxer ({})"
+
+msgid "İzinler okunamadı"
+msgstr "No s'han pogut llegir els permisos"
+
+msgid "İzinler güncellendi"
+msgstr "Permisos actualitzats"
+
+msgid "İzin reddedildi — bu dosya size ait değil. Yönetici olarak'ı kullanın."
+msgstr "Permís denegat — aquest fitxer no és vostre. Feu servir «Com a administrador»."
+
+msgid "chmod başarısız: {}"
+msgstr "el chmod ha fallat: {}"
+
+msgid "Yükseltilecek bir şey yok"
+msgstr "No hi ha res a fer amb privilegis"
+
+msgid "İzinler güncellendi (yükseltildi)"
+msgstr "Permisos actualitzats (com a administrador)"
+
+msgid "Yükseltme başarısız: {}"
+msgstr "No s'han pogut obtenir privilegis: {}"
+
+msgid "{} açılıyor…"
+msgstr "S'està obrint {}…"
+
+msgid "Arşiv okunamadı: {}"
+msgstr "No s'ha pogut llegir l'arxiu: {}"
+
+msgid "{} çıkarıldı"
+msgstr "{} extret"
+
+msgid "Yükleniyor…"
+msgstr "S'està carregant…"
+
+msgid "Klasör açılamadı: {}"
+msgstr "No s'ha pogut obrir la carpeta: {}"
+
+msgid "indeksli"
+msgstr "a l'índex"
+
+msgid "dosyada"
+msgstr "al fitxer"
+
+msgid "tarandı"
+msgstr "revisat"
+
+msgid "\"{}\" için {} sonuç ({})"
+msgstr "{1} resultats per a \"{0}\" ({2})"
+
+msgid "Taranıyor…"
+msgstr "S'està revisant…"
+
+msgid "{} arşiv"
+msgstr "{} arxius"
+
+msgid "Son dosyalar aranıyor…"
+msgstr "S'estan cercant fitxers recents…"
+
+msgid "{} son dosya (son 30 gün)"
+msgstr "{} fitxers recents (últims 30 dies)"
+
+msgid "Yeni Klasör"
+msgstr "Carpeta nova"
+
+msgid "Oluşturma başarısız: {}"
+msgstr "No s'ha pogut crear: {}"
+
+msgid "Seçim yok"
+msgstr "Cap selecció"
+
+msgid "“{}” kalıcı olarak silinsin mi? Ağ paylaşımlarında çöp yok; geri alınamaz."
+msgstr "Voleu eliminar definitivament «{}»? Els recursos de xarxa no tenen paperera; no es pot desfer."
+
+msgid "{} öğe kalıcı olarak silinsin mi? Ağ paylaşımlarında çöp yok; geri alınamaz."
+msgstr "Voleu eliminar definitivament {} elements? Els recursos de xarxa no tenen paperera; no es pot desfer."
+
+msgid "Kalıcı olarak sil"
+msgstr "Elimina definitivament"
+
+msgid "“{}” çöpe taşınsın mı?"
+msgstr "Voleu moure «{}» a la paperera?"
+
+msgid "{} öğe çöpe taşınsın mı?"
+msgstr "Voleu moure {} elements a la paperera?"
+
+msgid "Çöpe taşı"
+msgstr "Mou a la paperera"
+
+msgid "{} öğe çöpe taşındı"
+msgstr "{} elements moguts a la paperera"
+
+msgid "Çöpe atma başarısız: {}"
+msgstr "No s'ha pogut moure a la paperera: {}"
+
+msgid "Siliniyor…"
+msgstr "S'està eliminant…"
+
+msgid "{} öğe silindi"
+msgstr "{} elements eliminats"
+
+msgid "Silme başarısız: {}"
+msgstr "No s'ha pogut eliminar: {}"
+
+msgid "Geri al"
+msgstr "Desfés"
+
+msgid "{} öğe geri yüklendi"
+msgstr "{} elements restaurats"
+
+msgid "Geri alma başarısız: {}"
+msgstr "No s'ha pogut desfer: {}"
+
+msgid "Sıkıştırılacak öğeleri seçin"
+msgstr "Seleccioneu els elements per comprimir"
+
+msgid "Bir dosya adı girin (\"/\" içeremez)."
+msgstr "Escriviu un nom de fitxer (sense \"/\")."
+
+msgid "“{}” zaten var; başka bir ad seçin."
+msgstr "«{}» ja existeix; trieu un altre nom."
+
+msgid "Sıkıştırılıyor…"
+msgstr "S'està comprimint…"
+
+msgid "Sıkıştırma iptal edildi"
+msgstr "S'ha cancel·lat la compressió"
+
+msgid "{} öğe sıkıştırıldı → {}"
+msgstr "{} elements comprimits → {}"
+
+msgid "Sıkıştırma başarısız: {}"
+msgstr "No s'ha pogut comprimir: {}"
+
+msgid "güvensiz arşiv öğesi, çıkarma durduruldu"
+msgstr "element no segur a l'arxiu, s'ha aturat l'extracció"
+
+msgid "arşiv parola korumalı"
+msgstr "l'arxiu està protegit amb contrasenya"
+
+msgid "desteklenmeyen arşiv biçimi"
+msgstr "format d'arxiu no admès"
+
+msgid "diskte yer kalmadı"
+msgstr "no queda espai al disc"
+
+msgid "disk kotası doldu"
+msgstr "s'ha exhaurit la quota de disc"
+
+msgid "disk salt okunur"
+msgstr "el disc és només de lectura"
+
+msgid "dosya bu disk için çok büyük"
+msgstr "el fitxer és massa gran per a aquest disc"
+
+msgid "izin yok"
+msgstr "sense permís"
+
+msgid "dosya bulunamadı"
+msgstr "no s'ha trobat el fitxer"
+
+msgid "Arşiv seçilmedi"
+msgstr "No hi ha cap arxiu seleccionat"
+
+msgid "Hazırlanıyor…"
+msgstr "S'està preparant…"
+
+msgid "{} arşiv çıkarıldı"
+msgstr "{} arxius extrets"
+
+msgid "{}/{} çıkarıldı — {}: {}"
+msgstr "{}/{} extrets — {}: {}"
+
+msgid "Yapılacak bir şey yok (aynı konum)"
+msgstr "Res a fer (mateixa ubicació)"
+
+msgid "{} öğe taşınıyor → {} (#{})"
+msgstr "S'estan movent {} elements → {} (núm. {})"
+
+msgid "{} öğe kesildi (sistem panosuna da) — Bir klasöre yapıştırın"
+msgstr "{} elements retallats (també al porta-retalls del sistema) — enganxeu-los en una carpeta"
+
+msgid "{} öğe kesildi — Bir klasöre yapıştırın"
+msgstr "{} elements retallats — enganxeu-los en una carpeta"
+
+msgid "{} öğe kopyalandı (sistem panosuna da) — Bir klasöre yapıştırın"
+msgstr "{} elements copiats (també al porta-retalls del sistema) — enganxeu-los en una carpeta"
+
+msgid "{} öğe kopyalandı — Bir klasöre yapıştırın"
+msgstr "{} elements copiats — enganxeu-los en una carpeta"
+
+msgid "Pano boş"
+msgstr "El porta-retalls és buit"
+
+msgid "Aktarım #{} başladı"
+msgstr "Ha començat la transferència núm. {}"
+
+msgid "Geri yüklenecek öğeleri seçin"
+msgstr "Seleccioneu els elements per restaurar"
+
+msgid "{} öğe geri yüklendi; aynı yerden silinmiş {} eski kopya çöpte kaldı"
+msgstr "{} elements restaurats; {} còpies antigues eliminades del mateix lloc continuen a la paperera"
+
+msgid "Geri yükleme başarısız: {}"
+msgstr "No s'ha pogut restaurar: {}"
+
+msgid "Çöpü boşalt"
+msgstr "Buida la paperera"
+
+msgid "Çöpteki tüm öğeler kalıcı olarak silinecek. Bu işlem geri alınamaz."
+msgstr "Tots els elements de la paperera s'eliminaran definitivament. No es pot desfer."
+
+msgid "Çöp boşaltıldı"
+msgstr "S'ha buidat la paperera"
+
+msgid "Boşaltma başarısız: {}"
+msgstr "No s'ha pogut buidar: {}"
+
+msgid "Sertifika kaydedilemedi: {}"
+msgstr "No s'ha pogut desar el certificat: {}"
+
+msgid "{} sunucusunun sertifikası tanınmış bir yetkiliyle doğrulanamadı (sunucunun kendi sertifikası olabilir).\n\nSHA-256:\n{}\n\nYalnızca sunucunun yöneticisi bu parmak izini doğruluyorsa güvenin."
+msgstr "No s'ha pogut verificar el certificat del servidor {} amb una autoritat reconeguda (pot ser el certificat propi del servidor).\n\nSHA-256:\n{}\n\nConfieu-hi només si l'administrador del servidor confirma aquesta empremta."
+
+msgid "Sertifika doğrulanamadı"
+msgstr "Certificat no verificat"
+
+msgid "Güven ve bağlan"
+msgstr "Confia-hi i connecta"
+
+msgid "Çöp"
+msgstr "Paperera"
+
+msgid "Çöp — {} öğe"
+msgstr "Paperera — {} elements"
+
+msgid "Klasörün bulunduğu aygıt kaldırıldı"
+msgstr "S'ha retirat el dispositiu que contenia la carpeta"
+
+msgid "USB Depolama"
+msgstr "Emmagatzematge USB"
+
+msgid "Sistem dili"
+msgstr "Llengua del sistema"
+
+msgid " dosya"
+msgstr " fitxers"
+
+msgid "Bağlan"
+msgstr "Connecta"
+
+msgid "İçe Aktar…"
+msgstr "Importa…"
+
+msgid "Önizleme"
+msgstr "Previsualització"
+
+msgid "Önizleme ✓"
+msgstr "Previsualització ✓"
+
+msgid "Ara…"
+msgstr "Cerca…"
+
+msgid "Dosyalarda ara…"
+msgstr "Cerca dins dels fitxers…"
+
+msgid "Dosya içinde"
+msgstr "Dins dels fitxers"
+
+msgid "YERLER"
+msgstr "LLOCS"
+
+msgid "AYGITLAR"
+msgstr "DISPOSITIUS"
+
+msgid "AĞ"
+msgstr "XARXA"
+
+msgid "İzinler: "
+msgstr "Permisos: "
+
+msgid "Çalıştırma iznini değiştir"
+msgstr "Canvia el permís d'execució"
+
+msgid "Yönetici olarak"
+msgstr "Com a administrador"
+
+msgid "Aktarımlar"
+msgstr "Transferències"
+
+msgid "Bitenleri temizle"
+msgstr "Treu les acabades"
+
+msgid "Sunucuya bağlan"
+msgstr "Connecta a un servidor"
+
+msgid "Adres"
+msgstr "Adreça"
+
+msgid "Parola"
+msgstr "Contrasenya"
+
+msgid "Kullanıcı adı (isteğe bağlı)"
+msgstr "Nom d'usuari (opcional)"
+
+msgid "smb://sunucu/paylaşım"
+msgstr "smb://servidor/recurs"
+
+msgid "Yol veya smb://sunucu/paylaşım"
+msgstr "Camí o smb://servidor/recurs"
+
+msgid "Parolayı anahtarlıkta sakla"
+msgstr "Desa la contrasenya a l'anell de claus"
+
+msgid "İptal"
+msgstr "Cancel·la"
+
+msgid "Aç"
+msgstr "Obre"
+
+msgid "Klasörü aç"
+msgstr "Obre la carpeta"
+
+msgid "Kopyala"
+msgstr "Copia"
+
+msgid "Kes"
+msgstr "Retalla"
+
+msgid "Sıkıştır"
+msgstr "Comprimeix"
+
+msgid "Derleme çıktılarını ve önbellekleri hariç tut"
+msgstr "Exclou resultats de compilació i memòries cau"
+
+msgid "Ek olarak hariç tut"
+msgstr "Exclou també"
+
+msgid "örn. *.img, .git"
+msgstr "p. ex. *.img, .git"
+
+msgid "Arşiv adı"
+msgstr "Nom de l'arxiu"
+
+msgid "Yeniden adlandır…"
+msgstr "Canvia el nom…"
+
+msgid "Buraya çıkar"
+msgstr "Extreu aquí"
+
+msgid "Yeniden adlandır"
+msgstr "Canvia el nom"
+
+msgid "Ayarlar"
+msgstr "Paràmetres"
+
+msgid "HAKKINDA"
+msgstr "QUANT A"
+
+msgid "BacakOS dosya yöneticisi — GPL-3.0"
+msgstr "Gestor de fitxers del BacakOS — GPL-3.0"
+
+msgid "Gizli dosyaları göster"
+msgstr "Mostra els fitxers ocults"
+
+msgid "Koyu tema"
+msgstr "Tema fosc"
+
+msgid "Varsayılan görünüm"
+msgstr "Vista predeterminada"
+
+msgid "Dil"
+msgstr "Llengua"
+
+msgid "Kapat"
+msgstr "Tanca"
+
+msgid "Birlikte Aç…"
+msgstr "Obre amb…"
+
+msgid "Varsayılan yap"
+msgstr "Fes predeterminat"
+
+msgid "Yapıştır"
+msgstr "Enganxa"
+
+msgid "Seç"
+msgstr "Selecciona"
+
+msgid "Üst"
+msgstr "Amunt"
+
+msgid "Ana dizin"
+msgstr "Carpeta personal"
+
+msgid "Yenile"
+msgstr "Actualitza"
+
+msgid "Yakınlaştır"
+msgstr "Amplia"
+
+msgid "Uzaklaştır"
+msgstr "Redueix"
+
+msgid "Duraklat"
+msgstr "Pausa"
+
+msgid "Devam et"
+msgstr "Continua"
+
+msgid "Çıkar"
+msgstr "Expulsa"
+
+msgid "Yolu düzenle"
+msgstr "Edita el camí"
+
+msgid "Son Dosyalar"
+msgstr "Fitxers recents"
+
+msgid "KATEGORİLER"
+msgstr "CATEGORIES"
+
+msgid "Görseller"
+msgstr "Imatges"
+
+msgid "Ses"
+msgstr "So"
+
+msgid "Videolar"
+msgstr "Vídeos"
+
+msgid "Belgeler"
+msgstr "Documents"
+
+msgid "İndirilenler"
+msgstr "Baixades"
+
+msgid "Arşivler"
+msgstr "Arxius"
+
+msgid "Boyut"
+msgstr "Mida"
+
+msgid "Tür"
+msgstr "Tipus"
+
+msgid "Tarih"
+msgstr "Data"
+
+msgid "Taşı"
+msgstr "Mou"
+
+msgid "Sil"
+msgstr "Suprimeix"
+
+msgid "Daha Fazla"
+msgstr "Més"
+
+msgid "Çıkart"
+msgstr "Extreu"
+
+msgid "Geri Yükle"
+msgstr "Restaura"
+
+msgid "Çöpü Boşalt"
+msgstr "Buida la paperera"
+
+msgid "Dahili Depolama"
+msgstr "Emmagatzematge intern"
+
+msgid "Klasör"
+msgstr "Carpeta"
+
+msgid "MP3 sesi"
+msgstr "Àudio MP3"
+
+msgid "FLAC sesi"
+msgstr "Àudio FLAC"
+
+msgid "OGG sesi"
+msgstr "Àudio OGG"
+
+msgid "WAV sesi"
+msgstr "Àudio WAV"
+
+msgid "AAC sesi"
+msgstr "Àudio AAC"
+
+msgid "M4A sesi"
+msgstr "Àudio M4A"
+
+msgid "Opus sesi"
+msgstr "Àudio Opus"
+
+msgid "MP4 videosu"
+msgstr "Vídeo MP4"
+
+msgid "MKV videosu"
+msgstr "Vídeo MKV"
+
+msgid "AVI videosu"
+msgstr "Vídeo AVI"
+
+msgid "MOV videosu"
+msgstr "Vídeo MOV"
+
+msgid "WebM videosu"
+msgstr "Vídeo WebM"
+
+msgid "JPEG görüntüsü"
+msgstr "Imatge JPEG"
+
+msgid "PNG görüntüsü"
+msgstr "Imatge PNG"
+
+msgid "GIF görüntüsü"
+msgstr "Imatge GIF"
+
+msgid "WebP görüntüsü"
+msgstr "Imatge WebP"
+
+msgid "SVG görüntüsü"
+msgstr "Imatge SVG"
+
+msgid "PDF belgesi"
+msgstr "Document PDF"
+
+msgid "Word belgesi"
+msgstr "Document del Word"
+
+msgid "Excel çalışma sayfası"
+msgstr "Llibre de l'Excel"
+
+msgid "Sunum"
+msgstr "Presentació"
+
+msgid "ZIP arşivi"
+msgstr "Arxiu ZIP"
+
+msgid "7-Zip arşivi"
+msgstr "Arxiu 7-Zip"
+
+msgid "RAR arşivi"
+msgstr "Arxiu RAR"
+
+msgid "Debian paketi"
+msgstr "Paquet Debian"
+
+msgid "RPM paketi"
+msgstr "Paquet RPM"
+
+msgid "Metin dosyası"
+msgstr "Fitxer de text"
+
+msgid "Günlük dosyası"
+msgstr "Fitxer de registre"
+
+msgid "Kabuk betiği"
+msgstr "Script de shell"
+
+msgid "Rust kaynağı"
+msgstr "Codi font Rust"
+
+msgid "Python betiği"
+msgstr "Script Python"
+
+msgid "JavaScript"
+msgstr "JavaScript"
+
+msgid "TypeScript"
+msgstr "TypeScript"
+
+msgid "HTML belgesi"
+msgstr "Document HTML"
+
+msgid "CSS dosyası"
+msgstr "Fitxer CSS"
+
+msgid "JSON verisi"
+msgstr "Dades JSON"
+
+msgid "XML belgesi"
+msgstr "Document XML"
+
+msgid "Yapılandırma dosyası"
+msgstr "Fitxer de configuració"
+
+msgid "Altay"
+msgstr "Altay"
+
+msgid "Dosya Yöneticisi"
+msgstr "Gestor de fitxers"
+
+msgid "Modern, dokunmatik dostu, korumalı dosya yöneticisi"
+msgstr "Gestor de fitxers modern, tàctil i protegit"

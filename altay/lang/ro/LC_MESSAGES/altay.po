@@ -1,0 +1,753 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: ro\n"
+
+msgid "7z bulunamadı — `sudo apt install p7zip-full` komutuyla kurabilirsiniz"
+msgstr "7z nu a fost găsit — îl puteți instala cu `sudo apt install p7zip-full`"
+
+msgid "7z çıkarma işlemi başarısız"
+msgstr "extragerea cu 7z a eșuat"
+
+msgid "7z başarısız"
+msgstr "7z a eșuat"
+
+msgid "tek dosya sıkıştırıcılar yalnızca bir dosya alır"
+msgstr "compresoarele pentru un singur fișier acceptă un singur fișier"
+
+msgid "{} başlatılamadı: {}"
+msgstr "{} nu poate fi pornit: {}"
+
+msgid "{} başarısız"
+msgstr "{} a eșuat"
+
+msgid "compress başlatılamadı: {}"
+msgstr "compress nu poate fi pornit: {}"
+
+msgid "Bağlanıyor…"
+msgstr "Se conectează…"
+
+msgid "Bağlama başarısız: {}"
+msgstr "Montarea a eșuat: {}"
+
+msgid "Çıkarılıyor…"
+msgstr "Se scoate…"
+
+msgid "Çıkarıldı"
+msgstr "Scos"
+
+msgid "Çıkarma başarısız: {}"
+msgstr "Scoaterea a eșuat: {}"
+
+msgid "Erişim reddedildi: {}"
+msgstr "Acces refuzat: {}"
+
+msgid "Geçersiz ağ adresi: {}"
+msgstr "Adresă de rețea nevalidă: {}"
+
+msgid "{} sunucusuna bağlanılıyor…"
+msgstr "Se conectează la serverul {}…"
+
+msgid "İçe aktarılan yok"
+msgstr "Nimic importat"
+
+msgid "{} öğe içe aktarıldı"
+msgstr "{} elemente importate"
+
+msgid "{}/{} içe aktarıldı — {}"
+msgstr "{}/{} importate — {}"
+
+msgid "Bu dosya için uygulama bulunamadı"
+msgstr "Nu s-a găsit nicio aplicație pentru acest fișier"
+
+msgid "“{}” şununla aç"
+msgstr "Deschide „{}” cu"
+
+msgid "{} ile açılıyor…"
+msgstr "Se deschide cu {}…"
+
+msgid "Açma başarısız: {}"
+msgstr "Deschiderea a eșuat: {}"
+
+msgid "{} olarak yeniden adlandırıldı"
+msgstr "Redenumit în {}"
+
+msgid "Yeniden adlandırma başarısız: {}"
+msgstr "Redenumirea a eșuat: {}"
+
+msgid "Yeniden adlandırmak için bir öğe seçin (F2)"
+msgstr "Selectați un element de redenumit (F2)"
+
+msgid "NFS paylaşımları için gvfs-backends paketi gerekli"
+msgstr "Partajările NFS au nevoie de pachetul gvfs-backends"
+
+msgid "Sunucu bağlantıyı reddetti (hizmet çalışıyor mu?)"
+msgstr "Serverul a refuzat conexiunea (serviciul rulează?)"
+
+msgid "Sunucu zamanında yanıt vermedi"
+msgstr "Serverul nu a răspuns la timp"
+
+msgid "Sunucuya ulaşılamıyor: {}"
+msgstr "Serverul nu este accesibil: {}"
+
+msgid "Kullanıcı adı ya da parola yanlış"
+msgstr "Nume de utilizator sau parolă greșită"
+
+msgid "Parolayı girin"
+msgstr "Introduceți parola"
+
+msgid "Sunucunun sertifikası kabul edilmedi"
+msgstr "Certificatul serverului nu a fost acceptat"
+
+msgid "Sunucuda “{}” adlı paylaşım yok (smb://sunucu/ paylaşımları listeler)"
+msgstr "Pe server nu există partajarea „{}” (smb://server/ listează partajările)"
+
+msgid "Sunucu şifreleme (TLS) sunmuyor; şifresiz bağlanmak için ftp:// kullanın"
+msgstr "Serverul nu oferă criptare (TLS); pentru o conexiune necriptată folosiți ftp://"
+
+msgid "Sunucunun sertifikası daha önce kabul edilenden farklı — güvenlik için bağlanılmadı (~/.config/altay/known_certs)"
+msgstr "Certificatul serverului diferă de cel acceptat anterior — din motive de securitate nu s-a conectat (~/.config/altay/known_certs)"
+
+msgid "Sunucunun kimlik anahtarı değişmiş — güvenlik için bağlanılmadı (~/.ssh/known_hosts)"
+msgstr "Cheia de identitate a serverului s-a schimbat — din motive de securitate nu s-a conectat (~/.ssh/known_hosts)"
+
+msgid "Bağlanılamadı"
+msgstr "Conectare imposibilă"
+
+msgid "Bağlanılamadı: {}"
+msgstr "Conectare imposibilă: {}"
+
+msgid "Paylaşım bağlandı ama klasörü bulunamadı"
+msgstr "Partajare conectată, dar dosarul nu a fost găsit"
+
+msgid "Geçersiz adres — smb://sunucu/paylaşım biçiminde yazın"
+msgstr "Adresă nevalidă — scrieți smb://server/partajare"
+
+msgid "{} öğe"
+msgstr "{} elemente"
+
+msgid "(görsel çözülemedi)"
+msgstr "(imaginea nu poate fi citită)"
+
+msgid "Klasör\n{} öğe\nToplam: {}"
+msgstr "Dosar\n{} elemente\nTotal: {}"
+
+msgid "PDF belgesi\nBoyut: {}\n(önizleme için poppler-utils ya da ghostscript kurun)"
+msgstr "Document PDF\nDimensiune: {}\n(pentru previzualizare instalați poppler-utils sau ghostscript)"
+
+msgid "Video\nBoyut: {}\n(önizleme için ffmpegthumbnailer ya da ffmpeg kurun)"
+msgstr "Video\nDimensiune: {}\n(pentru previzualizare instalați ffmpegthumbnailer sau ffmpeg)"
+
+msgid "Ses dosyası"
+msgstr "Fișier audio"
+
+msgid "Arşiv"
+msgstr "Arhivă"
+
+msgid "Dosya"
+msgstr "Fișier"
+
+msgid "{}\nBoyut: {}"
+msgstr "{}\nDimensiune: {}"
+
+msgid "Önizleme yok: erişim reddedildi"
+msgstr "Fără previzualizare: acces refuzat"
+
+msgid "Bu dosya türü için önizleme yok"
+msgstr "Fără previzualizare pentru acest tip de fișier"
+
+msgid "Önizleme yok: dosya okunamadı ({})"
+msgstr "Fără previzualizare: fișierul nu poate fi citit ({})"
+
+msgid "İzinler okunamadı"
+msgstr "Permisiunile nu pot fi citite"
+
+msgid "İzinler güncellendi"
+msgstr "Permisiuni actualizate"
+
+msgid "İzin reddedildi — bu dosya size ait değil. Yönetici olarak'ı kullanın."
+msgstr "Permisiune refuzată — acest fișier nu vă aparține. Folosiți „Ca administrator”."
+
+msgid "chmod başarısız: {}"
+msgstr "chmod a eșuat: {}"
+
+msgid "Yükseltilecek bir şey yok"
+msgstr "Nimic de făcut cu drepturi ridicate"
+
+msgid "İzinler güncellendi (yükseltildi)"
+msgstr "Permisiuni actualizate (ca administrator)"
+
+msgid "Yükseltme başarısız: {}"
+msgstr "Ridicarea drepturilor a eșuat: {}"
+
+msgid "{} açılıyor…"
+msgstr "Se deschide {}…"
+
+msgid "Arşiv okunamadı: {}"
+msgstr "Arhiva nu poate fi citită: {}"
+
+msgid "{} çıkarıldı"
+msgstr "{} extras"
+
+msgid "Yükleniyor…"
+msgstr "Se încarcă…"
+
+msgid "Klasör açılamadı: {}"
+msgstr "Dosarul nu poate fi deschis: {}"
+
+msgid "indeksli"
+msgstr "în index"
+
+msgid "dosyada"
+msgstr "în fișier"
+
+msgid "tarandı"
+msgstr "parcurs"
+
+msgid "\"{}\" için {} sonuç ({})"
+msgstr "{1} rezultate pentru \"{0}\" ({2})"
+
+msgid "Taranıyor…"
+msgstr "Se parcurge…"
+
+msgid "{} arşiv"
+msgstr "{} arhive"
+
+msgid "Son dosyalar aranıyor…"
+msgstr "Se caută fișierele recente…"
+
+msgid "{} son dosya (son 30 gün)"
+msgstr "{} fișiere recente (ultimele 30 de zile)"
+
+msgid "Yeni Klasör"
+msgstr "Dosar nou"
+
+msgid "Oluşturma başarısız: {}"
+msgstr "Crearea a eșuat: {}"
+
+msgid "Seçim yok"
+msgstr "Nimic selectat"
+
+msgid "“{}” kalıcı olarak silinsin mi? Ağ paylaşımlarında çöp yok; geri alınamaz."
+msgstr "Ștergeți definitiv „{}”? Partajările de rețea nu au coș de gunoi; nu se poate anula."
+
+msgid "{} öğe kalıcı olarak silinsin mi? Ağ paylaşımlarında çöp yok; geri alınamaz."
+msgstr "Ștergeți definitiv {} elemente? Partajările de rețea nu au coș de gunoi; nu se poate anula."
+
+msgid "Kalıcı olarak sil"
+msgstr "Șterge definitiv"
+
+msgid "“{}” çöpe taşınsın mı?"
+msgstr "Mutați „{}” la coșul de gunoi?"
+
+msgid "{} öğe çöpe taşınsın mı?"
+msgstr "Mutați {} elemente la coșul de gunoi?"
+
+msgid "Çöpe taşı"
+msgstr "Mută la coș"
+
+msgid "{} öğe çöpe taşındı"
+msgstr "{} elemente mutate la coș"
+
+msgid "Çöpe atma başarısız: {}"
+msgstr "Mutarea la coș a eșuat: {}"
+
+msgid "Siliniyor…"
+msgstr "Se șterge…"
+
+msgid "{} öğe silindi"
+msgstr "{} elemente șterse"
+
+msgid "Silme başarısız: {}"
+msgstr "Ștergerea a eșuat: {}"
+
+msgid "Geri al"
+msgstr "Anulează acțiunea"
+
+msgid "{} öğe geri yüklendi"
+msgstr "{} elemente restaurate"
+
+msgid "Geri alma başarısız: {}"
+msgstr "Anularea a eșuat: {}"
+
+msgid "Sıkıştırılacak öğeleri seçin"
+msgstr "Selectați elementele de comprimat"
+
+msgid "Bir dosya adı girin (\"/\" içeremez)."
+msgstr "Introduceți un nume de fișier (fără \"/\")."
+
+msgid "“{}” zaten var; başka bir ad seçin."
+msgstr "„{}” există deja; alegeți alt nume."
+
+msgid "Sıkıştırılıyor…"
+msgstr "Se comprimă…"
+
+msgid "Sıkıştırma iptal edildi"
+msgstr "Comprimare anulată"
+
+msgid "{} öğe sıkıştırıldı → {}"
+msgstr "{} elemente comprimate → {}"
+
+msgid "Sıkıştırma başarısız: {}"
+msgstr "Comprimarea a eșuat: {}"
+
+msgid "güvensiz arşiv öğesi, çıkarma durduruldu"
+msgstr "element nesigur în arhivă, extragerea a fost oprită"
+
+msgid "arşiv parola korumalı"
+msgstr "arhiva este protejată cu parolă"
+
+msgid "desteklenmeyen arşiv biçimi"
+msgstr "format de arhivă neacceptat"
+
+msgid "diskte yer kalmadı"
+msgstr "nu mai este spațiu pe disc"
+
+msgid "disk kotası doldu"
+msgstr "cota de disc s-a umplut"
+
+msgid "disk salt okunur"
+msgstr "discul este doar pentru citire"
+
+msgid "dosya bu disk için çok büyük"
+msgstr "fișierul este prea mare pentru acest disc"
+
+msgid "izin yok"
+msgstr "fără permisiune"
+
+msgid "dosya bulunamadı"
+msgstr "fișierul nu a fost găsit"
+
+msgid "Arşiv seçilmedi"
+msgstr "Nicio arhivă selectată"
+
+msgid "Hazırlanıyor…"
+msgstr "Se pregătește…"
+
+msgid "{} arşiv çıkarıldı"
+msgstr "{} arhive extrase"
+
+msgid "{}/{} çıkarıldı — {}: {}"
+msgstr "{}/{} extrase — {}: {}"
+
+msgid "Yapılacak bir şey yok (aynı konum)"
+msgstr "Nimic de făcut (aceeași locație)"
+
+msgid "{} öğe taşınıyor → {} (#{})"
+msgstr "Se mută {} elemente → {} (nr. {})"
+
+msgid "{} öğe kesildi (sistem panosuna da) — Bir klasöre yapıştırın"
+msgstr "{} elemente tăiate (și în clipboardul sistemului) — lipiți-le într-un dosar"
+
+msgid "{} öğe kesildi — Bir klasöre yapıştırın"
+msgstr "{} elemente tăiate — lipiți-le într-un dosar"
+
+msgid "{} öğe kopyalandı (sistem panosuna da) — Bir klasöre yapıştırın"
+msgstr "{} elemente copiate (și în clipboardul sistemului) — lipiți-le într-un dosar"
+
+msgid "{} öğe kopyalandı — Bir klasöre yapıştırın"
+msgstr "{} elemente copiate — lipiți-le într-un dosar"
+
+msgid "Pano boş"
+msgstr "Clipboardul este gol"
+
+msgid "Aktarım #{} başladı"
+msgstr "Transferul nr. {} a început"
+
+msgid "Geri yüklenecek öğeleri seçin"
+msgstr "Selectați elementele de restaurat"
+
+msgid "{} öğe geri yüklendi; aynı yerden silinmiş {} eski kopya çöpte kaldı"
+msgstr "{} elemente restaurate; {} copii vechi șterse din același loc au rămas la coș"
+
+msgid "Geri yükleme başarısız: {}"
+msgstr "Restaurarea a eșuat: {}"
+
+msgid "Çöpü boşalt"
+msgstr "Golește coșul"
+
+msgid "Çöpteki tüm öğeler kalıcı olarak silinecek. Bu işlem geri alınamaz."
+msgstr "Toate elementele din coș vor fi șterse definitiv. Nu se poate anula."
+
+msgid "Çöp boşaltıldı"
+msgstr "Coș golit"
+
+msgid "Boşaltma başarısız: {}"
+msgstr "Golirea a eșuat: {}"
+
+msgid "Sertifika kaydedilemedi: {}"
+msgstr "Certificatul nu a putut fi salvat: {}"
+
+msgid "{} sunucusunun sertifikası tanınmış bir yetkiliyle doğrulanamadı (sunucunun kendi sertifikası olabilir).\n\nSHA-256:\n{}\n\nYalnızca sunucunun yöneticisi bu parmak izini doğruluyorsa güvenin."
+msgstr "Certificatul serverului {} nu a putut fi verificat la o autoritate cunoscută (poate fi certificatul propriu al serverului).\n\nSHA-256:\n{}\n\nAcordați-i încredere doar dacă administratorul serverului confirmă această amprentă."
+
+msgid "Sertifika doğrulanamadı"
+msgstr "Certificat neverificat"
+
+msgid "Güven ve bağlan"
+msgstr "Acordă încredere și conectează"
+
+msgid "Çöp"
+msgstr "Coș de gunoi"
+
+msgid "Çöp — {} öğe"
+msgstr "Coș de gunoi — {} elemente"
+
+msgid "Klasörün bulunduğu aygıt kaldırıldı"
+msgstr "Dispozitivul cu acest dosar a fost scos"
+
+msgid "USB Depolama"
+msgstr "Stocare USB"
+
+msgid "Sistem dili"
+msgstr "Limba sistemului"
+
+msgid " dosya"
+msgstr " fișiere"
+
+msgid "Bağlan"
+msgstr "Conectează"
+
+msgid "İçe Aktar…"
+msgstr "Importă…"
+
+msgid "Önizleme"
+msgstr "Previzualizare"
+
+msgid "Önizleme ✓"
+msgstr "Previzualizare ✓"
+
+msgid "Ara…"
+msgstr "Caută…"
+
+msgid "Dosyalarda ara…"
+msgstr "Caută în fișiere…"
+
+msgid "Dosya içinde"
+msgstr "În fișiere"
+
+msgid "YERLER"
+msgstr "LOCURI"
+
+msgid "AYGITLAR"
+msgstr "DISPOZITIVE"
+
+msgid "AĞ"
+msgstr "REȚEA"
+
+msgid "İzinler: "
+msgstr "Permisiuni: "
+
+msgid "Çalıştırma iznini değiştir"
+msgstr "Schimbă dreptul de execuție"
+
+msgid "Yönetici olarak"
+msgstr "Ca administrator"
+
+msgid "Aktarımlar"
+msgstr "Transferuri"
+
+msgid "Bitenleri temizle"
+msgstr "Curăță cele terminate"
+
+msgid "Sunucuya bağlan"
+msgstr "Conectare la server"
+
+msgid "Adres"
+msgstr "Adresă"
+
+msgid "Parola"
+msgstr "Parolă"
+
+msgid "Kullanıcı adı (isteğe bağlı)"
+msgstr "Nume de utilizator (opțional)"
+
+msgid "smb://sunucu/paylaşım"
+msgstr "smb://server/partajare"
+
+msgid "Yol veya smb://sunucu/paylaşım"
+msgstr "Cale sau smb://server/partajare"
+
+msgid "Parolayı anahtarlıkta sakla"
+msgstr "Păstrează parola în inelul de chei"
+
+msgid "İptal"
+msgstr "Anulează"
+
+msgid "Aç"
+msgstr "Deschide"
+
+msgid "Klasörü aç"
+msgstr "Deschide dosarul"
+
+msgid "Kopyala"
+msgstr "Copiază"
+
+msgid "Kes"
+msgstr "Taie"
+
+msgid "Sıkıştır"
+msgstr "Comprimă"
+
+msgid "Derleme çıktılarını ve önbellekleri hariç tut"
+msgstr "Exclude rezultatele compilării și memoriile cache"
+
+msgid "Ek olarak hariç tut"
+msgstr "Exclude și"
+
+msgid "örn. *.img, .git"
+msgstr "de ex. *.img, .git"
+
+msgid "Arşiv adı"
+msgstr "Numele arhivei"
+
+msgid "Yeniden adlandır…"
+msgstr "Redenumește…"
+
+msgid "Buraya çıkar"
+msgstr "Extrage aici"
+
+msgid "Yeniden adlandır"
+msgstr "Redenumește"
+
+msgid "Ayarlar"
+msgstr "Setări"
+
+msgid "HAKKINDA"
+msgstr "DESPRE"
+
+msgid "BacakOS dosya yöneticisi — GPL-3.0"
+msgstr "Managerul de fișiere BacakOS — GPL-3.0"
+
+msgid "Gizli dosyaları göster"
+msgstr "Arată fișierele ascunse"
+
+msgid "Koyu tema"
+msgstr "Temă întunecată"
+
+msgid "Varsayılan görünüm"
+msgstr "Vizualizare implicită"
+
+msgid "Dil"
+msgstr "Limbă"
+
+msgid "Kapat"
+msgstr "Închide"
+
+msgid "Birlikte Aç…"
+msgstr "Deschide cu…"
+
+msgid "Varsayılan yap"
+msgstr "Stabilește ca implicit"
+
+msgid "Yapıştır"
+msgstr "Lipește"
+
+msgid "Seç"
+msgstr "Selectează"
+
+msgid "Üst"
+msgstr "Sus"
+
+msgid "Ana dizin"
+msgstr "Dosar personal"
+
+msgid "Yenile"
+msgstr "Reîncarcă"
+
+msgid "Yakınlaştır"
+msgstr "Mărește"
+
+msgid "Uzaklaştır"
+msgstr "Micșorează"
+
+msgid "Duraklat"
+msgstr "Pauză"
+
+msgid "Devam et"
+msgstr "Continuă"
+
+msgid "Çıkar"
+msgstr "Scoate"
+
+msgid "Yolu düzenle"
+msgstr "Editează calea"
+
+msgid "Son Dosyalar"
+msgstr "Fișiere recente"
+
+msgid "KATEGORİLER"
+msgstr "CATEGORII"
+
+msgid "Görseller"
+msgstr "Imagini"
+
+msgid "Ses"
+msgstr "Sunet"
+
+msgid "Videolar"
+msgstr "Videoclipuri"
+
+msgid "Belgeler"
+msgstr "Documente"
+
+msgid "İndirilenler"
+msgstr "Descărcări"
+
+msgid "Arşivler"
+msgstr "Arhive"
+
+msgid "Boyut"
+msgstr "Dimensiune"
+
+msgid "Tür"
+msgstr "Tip"
+
+msgid "Tarih"
+msgstr "Dată"
+
+msgid "Taşı"
+msgstr "Mută"
+
+msgid "Sil"
+msgstr "Șterge"
+
+msgid "Daha Fazla"
+msgstr "Mai mult"
+
+msgid "Çıkart"
+msgstr "Extrage"
+
+msgid "Geri Yükle"
+msgstr "Restaurează"
+
+msgid "Çöpü Boşalt"
+msgstr "Golește coșul"
+
+msgid "Dahili Depolama"
+msgstr "Stocare internă"
+
+msgid "Klasör"
+msgstr "Dosar"
+
+msgid "MP3 sesi"
+msgstr "Audio MP3"
+
+msgid "FLAC sesi"
+msgstr "Audio FLAC"
+
+msgid "OGG sesi"
+msgstr "Audio OGG"
+
+msgid "WAV sesi"
+msgstr "Audio WAV"
+
+msgid "AAC sesi"
+msgstr "Audio AAC"
+
+msgid "M4A sesi"
+msgstr "Audio M4A"
+
+msgid "Opus sesi"
+msgstr "Audio Opus"
+
+msgid "MP4 videosu"
+msgstr "Video MP4"
+
+msgid "MKV videosu"
+msgstr "Video MKV"
+
+msgid "AVI videosu"
+msgstr "Video AVI"
+
+msgid "MOV videosu"
+msgstr "Video MOV"
+
+msgid "WebM videosu"
+msgstr "Video WebM"
+
+msgid "JPEG görüntüsü"
+msgstr "Imagine JPEG"
+
+msgid "PNG görüntüsü"
+msgstr "Imagine PNG"
+
+msgid "GIF görüntüsü"
+msgstr "Imagine GIF"
+
+msgid "WebP görüntüsü"
+msgstr "Imagine WebP"
+
+msgid "SVG görüntüsü"
+msgstr "Imagine SVG"
+
+msgid "PDF belgesi"
+msgstr "Document PDF"
+
+msgid "Word belgesi"
+msgstr "Document Word"
+
+msgid "Excel çalışma sayfası"
+msgstr "Registru Excel"
+
+msgid "Sunum"
+msgstr "Prezentare"
+
+msgid "ZIP arşivi"
+msgstr "Arhivă ZIP"
+
+msgid "7-Zip arşivi"
+msgstr "Arhivă 7-Zip"
+
+msgid "RAR arşivi"
+msgstr "Arhivă RAR"
+
+msgid "Debian paketi"
+msgstr "Pachet Debian"
+
+msgid "RPM paketi"
+msgstr "Pachet RPM"
+
+msgid "Metin dosyası"
+msgstr "Fișier text"
+
+msgid "Günlük dosyası"
+msgstr "Fișier jurnal"
+
+msgid "Kabuk betiği"
+msgstr "Script shell"
+
+msgid "Rust kaynağı"
+msgstr "Cod sursă Rust"
+
+msgid "Python betiği"
+msgstr "Script Python"
+
+msgid "JavaScript"
+msgstr "JavaScript"
+
+msgid "TypeScript"
+msgstr "TypeScript"
+
+msgid "HTML belgesi"
+msgstr "Document HTML"
+
+msgid "CSS dosyası"
+msgstr "Fișier CSS"
+
+msgid "JSON verisi"
+msgstr "Date JSON"
+
+msgid "XML belgesi"
+msgstr "Document XML"
+
+msgid "Yapılandırma dosyası"
+msgstr "Fișier de configurare"
+
+msgid "Altay"
+msgstr "Altay"
+
+msgid "Dosya Yöneticisi"
+msgstr "Manager de fișiere"
+
+msgid "Modern, dokunmatik dostu, korumalı dosya yöneticisi"
+msgstr "Manager de fișiere modern, tactil și protejat"

@@ -1,0 +1,753 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: eu\n"
+
+msgid "7z bulunamadı — `sudo apt install p7zip-full` komutuyla kurabilirsiniz"
+msgstr "Ez da 7z aurkitu — instala dezakezu: `sudo apt install p7zip-full`"
+
+msgid "7z çıkarma işlemi başarısız"
+msgstr "7z bidezko ateratzeak huts egin du"
+
+msgid "7z başarısız"
+msgstr "7z-k huts egin du"
+
+msgid "tek dosya sıkıştırıcılar yalnızca bir dosya alır"
+msgstr "fitxategi bakarreko konprimatzaileek fitxategi bat bakarrik onartzen dute"
+
+msgid "{} başlatılamadı: {}"
+msgstr "ezin izan da {} abiarazi: {}"
+
+msgid "{} başarısız"
+msgstr "{} huts egin du"
+
+msgid "compress başlatılamadı: {}"
+msgstr "ezin izan da compress abiarazi: {}"
+
+msgid "Bağlanıyor…"
+msgstr "Konektatzen…"
+
+msgid "Bağlama başarısız: {}"
+msgstr "Ezin izan da muntatu: {}"
+
+msgid "Çıkarılıyor…"
+msgstr "Egozten…"
+
+msgid "Çıkarıldı"
+msgstr "Egotzita"
+
+msgid "Çıkarma başarısız: {}"
+msgstr "Ezin izan da egotzi: {}"
+
+msgid "Erişim reddedildi: {}"
+msgstr "Sarbidea ukatuta: {}"
+
+msgid "Geçersiz ağ adresi: {}"
+msgstr "Sareko helbide baliogabea: {}"
+
+msgid "{} sunucusuna bağlanılıyor…"
+msgstr "{} zerbitzariarekin konektatzen…"
+
+msgid "İçe aktarılan yok"
+msgstr "Ez da ezer inportatu"
+
+msgid "{} öğe içe aktarıldı"
+msgstr "{} elementu inportatuta"
+
+msgid "{}/{} içe aktarıldı — {}"
+msgstr "{}/{} inportatuta — {}"
+
+msgid "Bu dosya için uygulama bulunamadı"
+msgstr "Ez da aplikaziorik aurkitu fitxategi honetarako"
+
+msgid "“{}” şununla aç"
+msgstr "Ireki «{}» honekin"
+
+msgid "{} ile açılıyor…"
+msgstr "{} aplikazioarekin irekitzen…"
+
+msgid "Açma başarısız: {}"
+msgstr "Ezin izan da ireki: {}"
+
+msgid "{} olarak yeniden adlandırıldı"
+msgstr "Izen berria: {}"
+
+msgid "Yeniden adlandırma başarısız: {}"
+msgstr "Ezin izan da izena aldatu: {}"
+
+msgid "Yeniden adlandırmak için bir öğe seçin (F2)"
+msgstr "Hautatu elementu bat izena aldatzeko (F2)"
+
+msgid "NFS paylaşımları için gvfs-backends paketi gerekli"
+msgstr "NFS baliabideek gvfs-backends paketea behar dute"
+
+msgid "Sunucu bağlantıyı reddetti (hizmet çalışıyor mu?)"
+msgstr "Zerbitzariak konexioa ukatu du (zerbitzua martxan al dago?)"
+
+msgid "Sunucu zamanında yanıt vermedi"
+msgstr "Zerbitzariak ez du garaiz erantzun"
+
+msgid "Sunucuya ulaşılamıyor: {}"
+msgstr "Ezin da zerbitzariarekin konektatu: {}"
+
+msgid "Kullanıcı adı ya da parola yanlış"
+msgstr "Erabiltzaile-izen edo pasahitz okerra"
+
+msgid "Parolayı girin"
+msgstr "Idatzi pasahitza"
+
+msgid "Sunucunun sertifikası kabul edilmedi"
+msgstr "Zerbitzariaren ziurtagiria ez da onartu"
+
+msgid "Sunucuda “{}” adlı paylaşım yok (smb://sunucu/ paylaşımları listeler)"
+msgstr "Zerbitzarian ez dago «{}» izeneko baliabide partekaturik (smb://zerbitzaria/ helbideak zerrenda erakusten du)"
+
+msgid "Sunucu şifreleme (TLS) sunmuyor; şifresiz bağlanmak için ftp:// kullanın"
+msgstr "Zerbitzariak ez du zifratzerik eskaintzen (TLS); zifratu gabe konektatzeko erabili ftp://"
+
+msgid "Sunucunun sertifikası daha önce kabul edilenden farklı — güvenlik için bağlanılmadı (~/.config/altay/known_certs)"
+msgstr "Zerbitzariaren ziurtagiria lehen onartutakoaren desberdina da — segurtasunagatik ez da konektatu (~/.config/altay/known_certs)"
+
+msgid "Sunucunun kimlik anahtarı değişmiş — güvenlik için bağlanılmadı (~/.ssh/known_hosts)"
+msgstr "Zerbitzariaren identitate-gakoa aldatu da — segurtasunagatik ez da konektatu (~/.ssh/known_hosts)"
+
+msgid "Bağlanılamadı"
+msgstr "Ezin izan da konektatu"
+
+msgid "Bağlanılamadı: {}"
+msgstr "Ezin izan da konektatu: {}"
+
+msgid "Paylaşım bağlandı ama klasörü bulunamadı"
+msgstr "Baliabidea konektatuta, baina haren karpeta ez da aurkitu"
+
+msgid "Geçersiz adres — smb://sunucu/paylaşım biçiminde yazın"
+msgstr "Helbide baliogabea — idatzi smb://zerbitzaria/baliabidea"
+
+msgid "{} öğe"
+msgstr "{} elementu"
+
+msgid "(görsel çözülemedi)"
+msgstr "(ezin izan da irudia irakurri)"
+
+msgid "Klasör\n{} öğe\nToplam: {}"
+msgstr "Karpeta\n{} elementu\nGuztira: {}"
+
+msgid "PDF belgesi\nBoyut: {}\n(önizleme için poppler-utils ya da ghostscript kurun)"
+msgstr "PDF dokumentua\nTamaina: {}\n(aurrebistarako instalatu poppler-utils edo ghostscript)"
+
+msgid "Video\nBoyut: {}\n(önizleme için ffmpegthumbnailer ya da ffmpeg kurun)"
+msgstr "Bideoa\nTamaina: {}\n(aurrebistarako instalatu ffmpegthumbnailer edo ffmpeg)"
+
+msgid "Ses dosyası"
+msgstr "Audio-fitxategia"
+
+msgid "Arşiv"
+msgstr "Artxiboa"
+
+msgid "Dosya"
+msgstr "Fitxategia"
+
+msgid "{}\nBoyut: {}"
+msgstr "{}\nTamaina: {}"
+
+msgid "Önizleme yok: erişim reddedildi"
+msgstr "Aurrebistarik ez: sarbidea ukatuta"
+
+msgid "Bu dosya türü için önizleme yok"
+msgstr "Ez dago aurrebistarik fitxategi mota honetarako"
+
+msgid "Önizleme yok: dosya okunamadı ({})"
+msgstr "Aurrebistarik ez: ezin izan da fitxategia irakurri ({})"
+
+msgid "İzinler okunamadı"
+msgstr "Ezin izan dira baimenak irakurri"
+
+msgid "İzinler güncellendi"
+msgstr "Baimenak eguneratuta"
+
+msgid "İzin reddedildi — bu dosya size ait değil. Yönetici olarak'ı kullanın."
+msgstr "Baimena ukatuta — fitxategi hau ez da zurea. Erabili «Administratzaile gisa»."
+
+msgid "chmod başarısız: {}"
+msgstr "chmod-ek huts egin du: {}"
+
+msgid "Yükseltilecek bir şey yok"
+msgstr "Ez dago zer eginik pribilegioekin"
+
+msgid "İzinler güncellendi (yükseltildi)"
+msgstr "Baimenak eguneratuta (administratzaile gisa)"
+
+msgid "Yükseltme başarısız: {}"
+msgstr "Ezin izan dira pribilegioak lortu: {}"
+
+msgid "{} açılıyor…"
+msgstr "{} irekitzen…"
+
+msgid "Arşiv okunamadı: {}"
+msgstr "Ezin izan da artxiboa irakurri: {}"
+
+msgid "{} çıkarıldı"
+msgstr "{} atera da"
+
+msgid "Yükleniyor…"
+msgstr "Kargatzen…"
+
+msgid "Klasör açılamadı: {}"
+msgstr "Ezin izan da karpeta ireki: {}"
+
+msgid "indeksli"
+msgstr "indizean"
+
+msgid "dosyada"
+msgstr "fitxategian"
+
+msgid "tarandı"
+msgstr "arakatuta"
+
+msgid "\"{}\" için {} sonuç ({})"
+msgstr "{1} emaitza \"{0}\" bilaketarako ({2})"
+
+msgid "Taranıyor…"
+msgstr "Arakatzen…"
+
+msgid "{} arşiv"
+msgstr "{} artxibo"
+
+msgid "Son dosyalar aranıyor…"
+msgstr "Azken fitxategiak bilatzen…"
+
+msgid "{} son dosya (son 30 gün)"
+msgstr "{} azken fitxategi (azken 30 egunak)"
+
+msgid "Yeni Klasör"
+msgstr "Karpeta berria"
+
+msgid "Oluşturma başarısız: {}"
+msgstr "Ezin izan da sortu: {}"
+
+msgid "Seçim yok"
+msgstr "Hautapenik ez"
+
+msgid "“{}” kalıcı olarak silinsin mi? Ağ paylaşımlarında çöp yok; geri alınamaz."
+msgstr "«{}» betiko ezabatu? Sareko baliabideek ez dute zakarrontzirik; ezin da desegin."
+
+msgid "{} öğe kalıcı olarak silinsin mi? Ağ paylaşımlarında çöp yok; geri alınamaz."
+msgstr "{} elementu betiko ezabatu? Sareko baliabideek ez dute zakarrontzirik; ezin da desegin."
+
+msgid "Kalıcı olarak sil"
+msgstr "Ezabatu betiko"
+
+msgid "“{}” çöpe taşınsın mı?"
+msgstr "«{}» zakarrontzira eraman?"
+
+msgid "{} öğe çöpe taşınsın mı?"
+msgstr "{} elementu zakarrontzira eraman?"
+
+msgid "Çöpe taşı"
+msgstr "Eraman zakarrontzira"
+
+msgid "{} öğe çöpe taşındı"
+msgstr "{} elementu zakarrontzira eramanda"
+
+msgid "Çöpe atma başarısız: {}"
+msgstr "Ezin izan da zakarrontzira eraman: {}"
+
+msgid "Siliniyor…"
+msgstr "Ezabatzen…"
+
+msgid "{} öğe silindi"
+msgstr "{} elementu ezabatuta"
+
+msgid "Silme başarısız: {}"
+msgstr "Ezin izan da ezabatu: {}"
+
+msgid "Geri al"
+msgstr "Desegin"
+
+msgid "{} öğe geri yüklendi"
+msgstr "{} elementu leheneratuta"
+
+msgid "Geri alma başarısız: {}"
+msgstr "Ezin izan da desegin: {}"
+
+msgid "Sıkıştırılacak öğeleri seçin"
+msgstr "Hautatu konprimatzeko elementuak"
+
+msgid "Bir dosya adı girin (\"/\" içeremez)."
+msgstr "Idatzi fitxategi-izena (\"/\" gabe)."
+
+msgid "“{}” zaten var; başka bir ad seçin."
+msgstr "«{}» badago lehendik; aukeratu beste izen bat."
+
+msgid "Sıkıştırılıyor…"
+msgstr "Konprimatzen…"
+
+msgid "Sıkıştırma iptal edildi"
+msgstr "Konprimitzea bertan behera utzita"
+
+msgid "{} öğe sıkıştırıldı → {}"
+msgstr "{} elementu konprimituta → {}"
+
+msgid "Sıkıştırma başarısız: {}"
+msgstr "Ezin izan da konprimatu: {}"
+
+msgid "güvensiz arşiv öğesi, çıkarma durduruldu"
+msgstr "elementu ez-segurua artxiboan, ateratzea gelditu da"
+
+msgid "arşiv parola korumalı"
+msgstr "artxiboa pasahitzez babestuta dago"
+
+msgid "desteklenmeyen arşiv biçimi"
+msgstr "artxibo-formatu ez-onartua"
+
+msgid "diskte yer kalmadı"
+msgstr "ez da lekurik geratzen diskoan"
+
+msgid "disk kotası doldu"
+msgstr "diskoaren kuota agortuta"
+
+msgid "disk salt okunur"
+msgstr "diskoa irakurtzeko soilik da"
+
+msgid "dosya bu disk için çok büyük"
+msgstr "fitxategia handiegia da disko honetarako"
+
+msgid "izin yok"
+msgstr "baimenik ez"
+
+msgid "dosya bulunamadı"
+msgstr "fitxategia ez da aurkitu"
+
+msgid "Arşiv seçilmedi"
+msgstr "Ez dago artxiborik hautatuta"
+
+msgid "Hazırlanıyor…"
+msgstr "Prestatzen…"
+
+msgid "{} arşiv çıkarıldı"
+msgstr "{} artxibo aterata"
+
+msgid "{}/{} çıkarıldı — {}: {}"
+msgstr "{}/{} aterata — {}: {}"
+
+msgid "Yapılacak bir şey yok (aynı konum)"
+msgstr "Ez dago zereginik (kokapen bera)"
+
+msgid "{} öğe taşınıyor → {} (#{})"
+msgstr "{} elementu eramaten → {} ({} zk.)"
+
+msgid "{} öğe kesildi (sistem panosuna da) — Bir klasöre yapıştırın"
+msgstr "{} elementu moztuta (sistemaren arbelera ere bai) — itsatsi karpeta batean"
+
+msgid "{} öğe kesildi — Bir klasöre yapıştırın"
+msgstr "{} elementu moztuta — itsatsi karpeta batean"
+
+msgid "{} öğe kopyalandı (sistem panosuna da) — Bir klasöre yapıştırın"
+msgstr "{} elementu kopiatuta (sistemaren arbelera ere bai) — itsatsi karpeta batean"
+
+msgid "{} öğe kopyalandı — Bir klasöre yapıştırın"
+msgstr "{} elementu kopiatuta — itsatsi karpeta batean"
+
+msgid "Pano boş"
+msgstr "Arbela hutsik dago"
+
+msgid "Aktarım #{} başladı"
+msgstr "{} zk. transferentzia abiarazita"
+
+msgid "Geri yüklenecek öğeleri seçin"
+msgstr "Hautatu leheneratzeko elementuak"
+
+msgid "{} öğe geri yüklendi; aynı yerden silinmiş {} eski kopya çöpte kaldı"
+msgstr "{} elementu leheneratuta; leku beretik ezabatutako {} kopia zahar zakarrontzian geratu dira"
+
+msgid "Geri yükleme başarısız: {}"
+msgstr "Ezin izan da leheneratu: {}"
+
+msgid "Çöpü boşalt"
+msgstr "Hustu zakarrontzia"
+
+msgid "Çöpteki tüm öğeler kalıcı olarak silinecek. Bu işlem geri alınamaz."
+msgstr "Zakarrontziko elementu guztiak betiko ezabatuko dira. Ezin da desegin."
+
+msgid "Çöp boşaltıldı"
+msgstr "Zakarrontzia hustuta"
+
+msgid "Boşaltma başarısız: {}"
+msgstr "Ezin izan da hustu: {}"
+
+msgid "Sertifika kaydedilemedi: {}"
+msgstr "Ezin izan da ziurtagiria gorde: {}"
+
+msgid "{} sunucusunun sertifikası tanınmış bir yetkiliyle doğrulanamadı (sunucunun kendi sertifikası olabilir).\n\nSHA-256:\n{}\n\nYalnızca sunucunun yöneticisi bu parmak izini doğruluyorsa güvenin."
+msgstr "Ezin izan da {} zerbitzariaren ziurtagiria autoritate ezagun batekin egiaztatu (zerbitzariaren berezko ziurtagiria izan daiteke).\n\nSHA-256:\n{}\n\nFidatu bakarrik zerbitzariaren administratzaileak hatz-marka hau berresten badu."
+
+msgid "Sertifika doğrulanamadı"
+msgstr "Ziurtagiria egiaztatu gabe"
+
+msgid "Güven ve bağlan"
+msgstr "Fidatu eta konektatu"
+
+msgid "Çöp"
+msgstr "Zakarrontzia"
+
+msgid "Çöp — {} öğe"
+msgstr "Zakarrontzia — {} elementu"
+
+msgid "Klasörün bulunduğu aygıt kaldırıldı"
+msgstr "Karpeta zuen gailua kendu da"
+
+msgid "USB Depolama"
+msgstr "USB biltegiratzea"
+
+msgid "Sistem dili"
+msgstr "Sistemaren hizkuntza"
+
+msgid " dosya"
+msgstr " fitxategi"
+
+msgid "Bağlan"
+msgstr "Konektatu"
+
+msgid "İçe Aktar…"
+msgstr "Inportatu…"
+
+msgid "Önizleme"
+msgstr "Aurrebista"
+
+msgid "Önizleme ✓"
+msgstr "Aurrebista ✓"
+
+msgid "Ara…"
+msgstr "Bilatu…"
+
+msgid "Dosyalarda ara…"
+msgstr "Bilatu fitxategietan…"
+
+msgid "Dosya içinde"
+msgstr "Fitxategietan"
+
+msgid "YERLER"
+msgstr "LEKUAK"
+
+msgid "AYGITLAR"
+msgstr "GAILUAK"
+
+msgid "AĞ"
+msgstr "SAREA"
+
+msgid "İzinler: "
+msgstr "Baimenak: "
+
+msgid "Çalıştırma iznini değiştir"
+msgstr "Aldatu exekutatzeko baimena"
+
+msgid "Yönetici olarak"
+msgstr "Administratzaile gisa"
+
+msgid "Aktarımlar"
+msgstr "Transferentziak"
+
+msgid "Bitenleri temizle"
+msgstr "Garbitu amaitutakoak"
+
+msgid "Sunucuya bağlan"
+msgstr "Konektatu zerbitzari batekin"
+
+msgid "Adres"
+msgstr "Helbidea"
+
+msgid "Parola"
+msgstr "Pasahitza"
+
+msgid "Kullanıcı adı (isteğe bağlı)"
+msgstr "Erabiltzaile-izena (aukerakoa)"
+
+msgid "smb://sunucu/paylaşım"
+msgstr "smb://zerbitzaria/baliabidea"
+
+msgid "Yol veya smb://sunucu/paylaşım"
+msgstr "Bide-izena edo smb://zerbitzaria/baliabidea"
+
+msgid "Parolayı anahtarlıkta sakla"
+msgstr "Gorde pasahitza giltza-sortan"
+
+msgid "İptal"
+msgstr "Utzi"
+
+msgid "Aç"
+msgstr "Ireki"
+
+msgid "Klasörü aç"
+msgstr "Ireki karpeta"
+
+msgid "Kopyala"
+msgstr "Kopiatu"
+
+msgid "Kes"
+msgstr "Moztu"
+
+msgid "Sıkıştır"
+msgstr "Konprimatu"
+
+msgid "Derleme çıktılarını ve önbellekleri hariç tut"
+msgstr "Baztertu konpilazio-emaitzak eta cacheak"
+
+msgid "Ek olarak hariç tut"
+msgstr "Baztertu hau ere"
+
+msgid "örn. *.img, .git"
+msgstr "adib. *.img, .git"
+
+msgid "Arşiv adı"
+msgstr "Artxiboaren izena"
+
+msgid "Yeniden adlandır…"
+msgstr "Aldatu izena…"
+
+msgid "Buraya çıkar"
+msgstr "Atera hemen"
+
+msgid "Yeniden adlandır"
+msgstr "Aldatu izena"
+
+msgid "Ayarlar"
+msgstr "Ezarpenak"
+
+msgid "HAKKINDA"
+msgstr "HONI BURUZ"
+
+msgid "BacakOS dosya yöneticisi — GPL-3.0"
+msgstr "BacakOS fitxategi-kudeatzailea — GPL-3.0"
+
+msgid "Gizli dosyaları göster"
+msgstr "Erakutsi ezkutuko fitxategiak"
+
+msgid "Koyu tema"
+msgstr "Gai iluna"
+
+msgid "Varsayılan görünüm"
+msgstr "Ikuspegi lehenetsia"
+
+msgid "Dil"
+msgstr "Hizkuntza"
+
+msgid "Kapat"
+msgstr "Itxi"
+
+msgid "Birlikte Aç…"
+msgstr "Ireki honekin…"
+
+msgid "Varsayılan yap"
+msgstr "Ezarri lehenetsi gisa"
+
+msgid "Yapıştır"
+msgstr "Itsatsi"
+
+msgid "Seç"
+msgstr "Hautatu"
+
+msgid "Üst"
+msgstr "Gora"
+
+msgid "Ana dizin"
+msgstr "Karpeta pertsonala"
+
+msgid "Yenile"
+msgstr "Freskatu"
+
+msgid "Yakınlaştır"
+msgstr "Handitu"
+
+msgid "Uzaklaştır"
+msgstr "Txikitu"
+
+msgid "Duraklat"
+msgstr "Pausatu"
+
+msgid "Devam et"
+msgstr "Jarraitu"
+
+msgid "Çıkar"
+msgstr "Egotzi"
+
+msgid "Yolu düzenle"
+msgstr "Editatu bide-izena"
+
+msgid "Son Dosyalar"
+msgstr "Azken fitxategiak"
+
+msgid "KATEGORİLER"
+msgstr "KATEGORIAK"
+
+msgid "Görseller"
+msgstr "Irudiak"
+
+msgid "Ses"
+msgstr "Audioa"
+
+msgid "Videolar"
+msgstr "Bideoak"
+
+msgid "Belgeler"
+msgstr "Dokumentuak"
+
+msgid "İndirilenler"
+msgstr "Deskargak"
+
+msgid "Arşivler"
+msgstr "Artxiboak"
+
+msgid "Boyut"
+msgstr "Tamaina"
+
+msgid "Tür"
+msgstr "Mota"
+
+msgid "Tarih"
+msgstr "Data"
+
+msgid "Taşı"
+msgstr "Eraman"
+
+msgid "Sil"
+msgstr "Ezabatu"
+
+msgid "Daha Fazla"
+msgstr "Gehiago"
+
+msgid "Çıkart"
+msgstr "Atera"
+
+msgid "Geri Yükle"
+msgstr "Leheneratu"
+
+msgid "Çöpü Boşalt"
+msgstr "Hustu zakarrontzia"
+
+msgid "Dahili Depolama"
+msgstr "Barne-biltegiratzea"
+
+msgid "Klasör"
+msgstr "Karpeta"
+
+msgid "MP3 sesi"
+msgstr "MP3 audioa"
+
+msgid "FLAC sesi"
+msgstr "FLAC audioa"
+
+msgid "OGG sesi"
+msgstr "OGG audioa"
+
+msgid "WAV sesi"
+msgstr "WAV audioa"
+
+msgid "AAC sesi"
+msgstr "AAC audioa"
+
+msgid "M4A sesi"
+msgstr "M4A audioa"
+
+msgid "Opus sesi"
+msgstr "Opus audioa"
+
+msgid "MP4 videosu"
+msgstr "MP4 bideoa"
+
+msgid "MKV videosu"
+msgstr "MKV bideoa"
+
+msgid "AVI videosu"
+msgstr "AVI bideoa"
+
+msgid "MOV videosu"
+msgstr "MOV bideoa"
+
+msgid "WebM videosu"
+msgstr "WebM bideoa"
+
+msgid "JPEG görüntüsü"
+msgstr "JPEG irudia"
+
+msgid "PNG görüntüsü"
+msgstr "PNG irudia"
+
+msgid "GIF görüntüsü"
+msgstr "GIF irudia"
+
+msgid "WebP görüntüsü"
+msgstr "WebP irudia"
+
+msgid "SVG görüntüsü"
+msgstr "SVG irudia"
+
+msgid "PDF belgesi"
+msgstr "PDF dokumentua"
+
+msgid "Word belgesi"
+msgstr "Word dokumentua"
+
+msgid "Excel çalışma sayfası"
+msgstr "Excel liburua"
+
+msgid "Sunum"
+msgstr "Aurkezpena"
+
+msgid "ZIP arşivi"
+msgstr "ZIP artxiboa"
+
+msgid "7-Zip arşivi"
+msgstr "7-Zip artxiboa"
+
+msgid "RAR arşivi"
+msgstr "RAR artxiboa"
+
+msgid "Debian paketi"
+msgstr "Debian paketea"
+
+msgid "RPM paketi"
+msgstr "RPM paketea"
+
+msgid "Metin dosyası"
+msgstr "Testu-fitxategia"
+
+msgid "Günlük dosyası"
+msgstr "Erregistro-fitxategia"
+
+msgid "Kabuk betiği"
+msgstr "Shell scripta"
+
+msgid "Rust kaynağı"
+msgstr "Rust iturburu-kodea"
+
+msgid "Python betiği"
+msgstr "Python scripta"
+
+msgid "JavaScript"
+msgstr "JavaScript"
+
+msgid "TypeScript"
+msgstr "TypeScript"
+
+msgid "HTML belgesi"
+msgstr "HTML dokumentua"
+
+msgid "CSS dosyası"
+msgstr "CSS fitxategia"
+
+msgid "JSON verisi"
+msgstr "JSON datuak"
+
+msgid "XML belgesi"
+msgstr "XML dokumentua"
+
+msgid "Yapılandırma dosyası"
+msgstr "Konfigurazio-fitxategia"
+
+msgid "Altay"
+msgstr "Altay"
+
+msgid "Dosya Yöneticisi"
+msgstr "Fitxategi-kudeatzailea"
+
+msgid "Modern, dokunmatik dostu, korumalı dosya yöneticisi"
+msgstr "Fitxategi-kudeatzaile modernoa, ukipenerako egokia eta babestua"
