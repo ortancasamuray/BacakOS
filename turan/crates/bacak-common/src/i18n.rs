@@ -59,6 +59,7 @@ pub struct Ui {
     pub qr_not_enrolled: &'static str,
     pub pin_title: &'static str,
     pub qr_title: &'static str,
+    pub qr_renew: &'static str,
 }
 
 impl Language {
@@ -109,6 +110,7 @@ static TR: Ui = Ui {
     qr_not_enrolled: "Bu hesap Bacak Onay'a kayıtlı değil. PIN ile girin ya da oturumda Denetim Merkezi → Bacak Onay ile telefonu kaydedin.",
     pin_title: "Giriş PIN'inizi girin",
     qr_title: "Telefondaki Bacak Onay'da \"QR ile giriş\" ile okutun ya da kodu girin",
+    qr_renew: "QR'ın süresi doldu — yenilemek için dokunun",
 };
 
 static EN: Ui = Ui {
@@ -149,4 +151,5 @@ static EN: Ui = Ui {
     qr_not_enrolled: "This account is not enrolled in Bacak Onay. Use the PIN, or enroll the phone in Control Center → Bacak Onay.",
     pin_title: "Enter your login PIN",
     qr_title: "Scan with \"QR login\" in the Bacak Onay app, or type the code",
+    qr_renew: "The QR has expired — tap to renew it",
 };

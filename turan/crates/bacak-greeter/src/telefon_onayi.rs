@@ -42,6 +42,9 @@ const OKUMA_SURESI: Duration = Duration::from_secs(3);
 pub struct Oturum {
     pub uri: String,
     pub kod: Receiver<String>,
+    /// When the listener gives up: past this the QR leads nowhere and must
+    /// not stay on screen.
+    pub bitis: Instant,
     dur: Arc<AtomicBool>,
 }
 
@@ -72,13 +75,20 @@ impl Oturum {
         let d = dur.clone();
         let mut aad = AAD_ON.to_vec();
         aad.extend_from_slice(kullanici.as_bytes());
-        std::thread::spawn(move || dinle(dinleyici, anahtar, aad, d, tx));
-        Some(Oturum { uri, kod, dur })
+        let bitis = Instant::now() + SURE;
+        std::thread::spawn(move || dinle(dinleyici, anahtar, aad, bitis, d, tx));
+        Some(Oturum { uri, kod, bitis, dur })
     }
 }
 
-fn dinle(dinleyici: TcpListener, mut anahtar: [u8; 32], aad: Vec<u8>, dur: Arc<AtomicBool>, tx: Sender<String>) {
-    let son = Instant::now() + SURE;
+fn dinle(
+    dinleyici: TcpListener,
+    mut anahtar: [u8; 32],
+    aad: Vec<u8>,
+    son: Instant,
+    dur: Arc<AtomicBool>,
+    tx: Sender<String>,
+) {
     while !dur.load(Ordering::Relaxed) && Instant::now() < son {
         match dinleyici.accept() {
             Ok((mut s, _)) => {

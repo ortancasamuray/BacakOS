@@ -419,11 +419,7 @@ impl GreeterApp {
                         self.keypad_hide_until = None;
                         self.phase = Phase::Prompting;
                         if qr {
-                            self.telefon = telefon_onayi::Oturum::baslat(&self.selected_user).and_then(|o| {
-                                let resim = telefon_onayi::qr_resmi(&o.uri, 5)?;
-                                let doku = ctx.load_texture("bacakonay-qr", resim, egui::TextureOptions::NEAREST);
-                                Some((o, doku))
-                            });
+                            self.telefon_ac(ctx);
                         }
                     }
                 }
@@ -720,6 +716,16 @@ impl GreeterApp {
         self.osk_open = false;
         self.phase = Phase::Starting;
         let _ = self.cmd_tx.send(Cmd::StartStudent(user));
+    }
+
+    /// Start a phone-approval window for the code prompt and draw its QR.
+    /// `None` (no network) leaves just the keypad.
+    fn telefon_ac(&mut self, ctx: &egui::Context) {
+        self.telefon = telefon_onayi::Oturum::baslat(&self.selected_user).and_then(|o| {
+            let resim = telefon_onayi::qr_resmi(&o.uri, 5)?;
+            let doku = ctx.load_texture("bacakonay-qr", resim, egui::TextureOptions::NEAREST);
+            Some((o, doku))
+        });
     }
 
     fn submit_prompt(&mut self) {
@@ -1126,12 +1132,28 @@ impl GreeterApp {
         ui.add_space(6.0);
 
         // QR first (Bacak Onay): the phone answers the prompt by itself.
-        if let Some((_, doku)) = &self.telefon {
-            ui.vertical_centered(|ui| {
-                let kenar = (w * 0.7).min(240.0);
-                ui.add(egui::Image::new(egui::load::SizedTexture::new(doku.id(), [kenar, kenar])));
-            });
+        // Once its listener has given up, the QR would lead the phone to a
+        // closed port: show a renew button in its place instead.
+        let mut yenile = false;
+        if let Some((o, doku)) = &self.telefon {
+            let kenar = (w * 0.7).min(240.0);
+            let kalan = o.bitis.saturating_duration_since(std::time::Instant::now());
+            if kalan.is_zero() {
+                let dugme = egui::Button::new(egui::RichText::new(t.qr_renew).size(16.0).color(egui::Color32::WHITE))
+                    .fill(egui::Color32::from_rgb(110, 84, 200))
+                    .rounding(10.0)
+                    .wrap();
+                yenile = ui.add_sized([w, kenar.min(96.0)], dugme).clicked();
+            } else {
+                ui.vertical_centered(|ui| {
+                    ui.add(egui::Image::new(egui::load::SizedTexture::new(doku.id(), [kenar, kenar])));
+                });
+                ui.ctx().request_repaint_after(kalan);
+            }
             ui.add_space(10.0);
+        }
+        if yenile {
+            self.telefon_ac(ui.ctx());
         }
 
         let resp = ui.add_sized(
