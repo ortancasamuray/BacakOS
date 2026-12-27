@@ -2,6 +2,7 @@
 //! (via `mupdf`, the same crate/pattern `bacak-belge` uses) so each becomes
 //! a [`crate::board::Page`] the user can annotate over.
 
+use bacak_dil::trt;
 use std::sync::Arc;
 
 use anyhow::Context;
@@ -21,10 +22,10 @@ pub fn load_pdf_pages(path: &str) -> anyhow::Result<Vec<Arc<PdfImage>>> {
 
     let mut pages = Vec::with_capacity(page_count.max(0) as usize);
     for index in 0..page_count {
-        let page = doc.load_page(index).with_context(|| format!("sayfa {index} yüklenemedi"))?;
+        let page = doc.load_page(index).with_context(|| trt("sayfa {} yüklenemedi", &[&index]))?;
         let pixmap = page
             .to_pixmap(&matrix, &mupdf::Colorspace::device_rgb(), 0.0, true)
-            .with_context(|| format!("sayfa {index} render edilemedi"))?;
+            .with_context(|| trt("sayfa {} render edilemedi", &[&index]))?;
 
         let width = pixmap.width();
         let height = pixmap.height();

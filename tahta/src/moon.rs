@@ -15,13 +15,14 @@
 //!
 //! Figures are schematic (not to scale). "Tahtaya bas" stamps them.
 
+use bacak_dil::trt;
 use std::f32::consts::{FRAC_PI_2, PI, TAU};
 
 use glam::Vec2;
 
 use crate::font_atlas::{FontAtlas, GlyphVertex};
 use crate::ink::InkLine;
-use crate::marks::{self, push_rich, Anchor, Mark, Style};
+use crate::marks::{self, push_rich_in, Anchor, Mark, Style};
 use crate::motion::num;
 use crate::periodic::circle_points;
 use crate::stroke::{push_circle, push_line, push_rect, Vertex};
@@ -454,7 +455,7 @@ impl Moon {
         m.push(Mark::text(phase_name(age), big + Vec2::new(0.0, br + 18.0), 20.0, inked(COLOR_PICK), Anchor::Center));
         let phase_word = if age < 0.3 || (age - SYNODIC / 2.0).abs() < 0.3 || age > SYNODIC - 0.3 { "" } else if waxing(age) { "(büyüyen)" } else { "(küçülen)" };
         m.push(Mark::text(phase_word, big + Vec2::new(0.0, br + 46.0), 14.0, inked(COLOR_TEXT_DIM), Anchor::Center));
-        m.push(Mark::text(format!("Ay'ın yaşı {} gün", num(age, 1)), big + Vec2::new(0.0, -br - 34.0), 15.0, inked(COLOR_LINE), Anchor::Center));
+        m.push(Mark::text(trt("Ay'ın yaşı {} gün", &[&num(age, 1)]), big + Vec2::new(0.0, -br - 34.0), 15.0, inked(COLOR_LINE), Anchor::Center));
         m.push(Mark::text(if south { "Güney yarım küreden" } else { "Türkiye'den görünüş" }, big + Vec2::new(0.0, br + 76.0), 13.0, inked(COLOR_TEXT_DIM), Anchor::Center));
         m
     }
@@ -500,7 +501,7 @@ impl Moon {
             m.push(Mark::text(s, Vec2::new(x, y), 15.0, inked(color), Anchor::Center));
             y += 26.0;
         }
-        m.push(Mark::text(format!("{} gün", num(day, 1)), Vec2::new(rect.0.x + 18.0, rect.0.y + 14.0), 15.0, inked(COLOR_LINE), Anchor::Left));
+        m.push(Mark::text(trt("{} gün", &[&num(day, 1)]), Vec2::new(rect.0.x + 18.0, rect.0.y + 14.0), 15.0, inked(COLOR_LINE), Anchor::Left));
         m
     }
 
@@ -679,7 +680,7 @@ impl Moon {
         moon_ball(&mut m, mc, 14.0, Vec2::new(-1.0, 0.0));
         m.push(Mark::text("Ay", mc + Vec2::new(0.0, 18.0), 13.0, inked(COLOR_TEXT_DIM), Anchor::Center));
         m.push(Mark::dashed(vec![c + moon_dir * (er + 50.0), mc - moon_dir * 20.0], 1.0, inked(COLOR_AXIS)));
-        m.push(Mark::text(format!("{} - {} gün", phase_name(age), num(age, 1)), Vec2::new(rect.0.x + rect.1.x - 16.0, rect.0.y + 14.0), 15.0, inked(COLOR_LINE), Anchor::Right));
+        m.push(Mark::text(trt("{} - {} gün", &[&phase_name(age), &num(age, 1)]), Vec2::new(rect.0.x + rect.1.x - 16.0, rect.0.y + 14.0), 15.0, inked(COLOR_LINE), Anchor::Right));
         m.push(Mark::text("Ölçeksiz, abartılı", Vec2::new(rect.0.x + rect.1.x - 16.0, rect.0.y + rect.1.y - 26.0), 12.0, screen(COLOR_TEXT_DIM), Anchor::Right));
         m
     }
@@ -699,9 +700,9 @@ impl Moon {
             Mode::Phases => {
                 let (rise, transit, set) = rise_transit_set(age);
                 vec![
-                    (format!("{} · aydınlık %{}", phase_name(age), num(illumination(age) * 100.0, 0)), COLOR_PICK),
-                    (format!("Doğuş ≈ {} · en yüksek ≈ {}", clock(rise), clock(transit)), COLOR_TEXT),
-                    (format!("Batış ≈ {} (yaklaşık)", clock(set)), COLOR_TEXT),
+                    (trt("{} · aydınlık %{}", &[&phase_name(age), &(num(illumination(age) * 100.0, 0))]), COLOR_PICK),
+                    (trt("Doğuş ≈ {} · en yüksek ≈ {}", &[&clock(rise), &clock(transit)]), COLOR_TEXT),
+                    (trt("Batış ≈ {} (yaklaşık)", &[&clock(set)]), COLOR_TEXT),
                     ("Ay'ın hep yarısı aydınlıktır; Dünya'dan".into(), COLOR_TEXT_DIM),
                     ("bu yarının ne kadarı görünür, evreyi o".into(), COLOR_TEXT_DIM),
                     ("belirler. Evreler 29,5 günde tekrarlanır.".into(), COLOR_TEXT_DIM),
@@ -709,7 +710,7 @@ impl Moon {
                 ]
             }
             Mode::Rotation => vec![
-                (format!("Yörüngede {} gün (27,3 günde bir tur)", num(age, 1)), COLOR_TEXT),
+                (trt("Yörüngede {} gün (27,3 günde bir tur)", &[&num(age, 1)]), COLOR_TEXT),
                 ("Ay kendi ekseni çevresinde de 27,3".into(), COLOR_TEXT),
                 ("günde döner: eş zamanlı dönme.".into(), COLOR_TEXT),
                 ("Bu yüzden Ay'ın arka yüzü Dünya'dan".into(), COLOR_TEXT_DIM),
@@ -718,9 +719,9 @@ impl Moon {
                 ("Dünya da Güneş çevresinde ilerler.".into(), COLOR_TEXT_DIM),
             ],
             Mode::Eclipses => vec![
-                (format!("Ay, yörünge düzleminden {}° {}", num(self.beta.abs(), 1), if self.beta > 0.05 { "yukarıda" } else if self.beta < -0.05 { "aşağıda" } else { "(düğümde)" }), COLOR_TEXT),
-                (format!("Yeni Ay: {}", eclipse_text(solar_eclipse(self.beta), true)), COLOR_PICK),
-                (format!("Dolunay: {}", eclipse_text(lunar_eclipse(self.beta), false)), COLOR_PICK),
+                (trt("Ay, yörünge düzleminden {}° {}", &[&num(self.beta.abs(), 1), &(if self.beta > 0.05 { "yukarıda" } else if self.beta < -0.05 { "aşağıda" } else { "(düğümde)" })]), COLOR_TEXT),
+                (trt("Yeni Ay: {}", &[&eclipse_text(solar_eclipse(self.beta), true)]), COLOR_PICK),
+                (trt("Dolunay: {}", &[&eclipse_text(lunar_eclipse(self.beta), false)]), COLOR_PICK),
                 ("Ay'ın yörüngesi 5° eğik olduğundan çoğu".into(), COLOR_TEXT_DIM),
                 ("Yeni Ay ve Dolunay'da Ay gölgenin altından".into(), COLOR_TEXT_DIM),
                 ("ya da üstünden geçer. Tutulma için Ay".into(), COLOR_TEXT_DIM),
@@ -751,12 +752,12 @@ impl Moon {
     fn slider_text(&self, k: usize, age: f32) -> String {
         if k == 0 {
             if self.mode == Mode::Rotation {
-                format!("Gün {}", num(age, 1))
+                trt("Gün {}", &[&num(age, 1)])
             } else {
-                format!("Ay'ın yaşı {}", num(age, 1))
+                trt("Ay'ın yaşı {}", &[&num(age, 1)])
             }
         } else {
-            format!("Yükseklik {}°", num(self.beta, 1))
+            trt("Yükseklik {}°", &[&num(self.beta, 1)])
         }
     }
 
@@ -781,7 +782,7 @@ impl Moon {
         push_rect(self.position, Vec2::new(self.panel_width(), self.panel_height()), COLOR_PANEL_BG, v, i);
         let (header_pos, header_size) = self.header_rect();
         push_rect(header_pos, header_size, COLOR_HEADER, v, i);
-        font_atlas.push_text("Ay'ın hareketleri", header_pos + Vec2::new(PADDING, 10.0), 16.0, COLOR_TEXT, gv, gi);
+        font_atlas.push_title("Ay'ın hareketleri", header_pos + Vec2::new(PADDING, 10.0), gv, gi);
         let grip = header_pos + header_size / 2.0;
         for k in -1..=1 {
             push_circle(Vec2::new(grip.x + k as f32 * 10.0, grip.y), 2.0, COLOR_TEXT, 8, v, i);
@@ -830,7 +831,7 @@ impl Moon {
             while font_atlas.measure(line, h) > rsize.x - 24.0 && h > 11.0 {
                 h -= 0.5;
             }
-            push_rich(font_atlas, line, rpos + Vec2::new(12.0, 12.0 + k as f32 * 26.0), h, *color, Anchor::Left, gv, gi);
+            push_rich_in(font_atlas, line, rpos + Vec2::new(12.0, 12.0 + k as f32 * 26.0), h, rsize.x - 24.0, *color, gv, gi);
         }
         button(self.option_rect(), self.option_label(), if self.opt() { COLOR_KEY_ACTIVE } else { COLOR_KEY_IDLE }, font_atlas, v, i, gv, gi);
         let running = self.running_since.is_some();
@@ -990,8 +991,7 @@ fn button(
     while font_atlas.measure(label, h) > size.x - 10.0 && h > 11.0 {
         h -= 0.5;
     }
-    let w = font_atlas.measure(label, h);
-    font_atlas.push_text(label, pos + Vec2::new((size.x - w) / 2.0, (size.y - h) / 2.0), h, COLOR_TEXT, glyph_vertices, glyph_indices);
+    font_atlas.push_centered(label, pos, size, h, COLOR_TEXT, glyph_vertices, glyph_indices);
 }
 
 fn rect_contains((top_left, size): (Vec2, Vec2), point: Vec2) -> bool {

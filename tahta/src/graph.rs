@@ -420,7 +420,7 @@ impl Graph {
         push_rect(self.position, Vec2::new(self.panel_width(), self.panel_height()), COLOR_PANEL_BG, out_vertices, out_indices);
         let (header_pos, header_size) = self.header_rect();
         push_rect(header_pos, header_size, COLOR_HEADER, out_vertices, out_indices);
-        font_atlas.push_text("Grafik", header_pos + Vec2::new(PADDING, 10.0), 16.0, COLOR_TEXT, glyph_vertices, glyph_indices);
+        font_atlas.push_title("Grafik", header_pos + Vec2::new(PADDING, 10.0), glyph_vertices, glyph_indices);
         let grip_center = header_pos + header_size / 2.0;
         for i in -1..=1 {
             push_circle(Vec2::new(grip_center.x + i as f32 * 10.0, grip_center.y), 2.0, COLOR_TEXT, 8, out_vertices, out_indices);
@@ -480,8 +480,8 @@ impl Graph {
         let f = &self.formulas[i];
         let color = if f.is_empty() || self.parsed[i].is_some() { COLOR_TEXT } else { COLOR_TEXT_ERROR };
         let max_w = size.x - 26.0 - prefix_w - 16.0;
-        let shown = fit_text(f, max_w, true, |s| font_atlas.measure(s, text_h));
-        let w = font_atlas.push_text(&shown, text_pos + Vec2::new(prefix_w, 0.0), text_h, color, glyph_vertices, glyph_indices);
+        let shown = fit_text(f, max_w, true, |s| font_atlas.measure_raw(s, text_h));
+        let w = font_atlas.push_text_raw(&shown, text_pos + Vec2::new(prefix_w, 0.0), text_h, color, glyph_vertices, glyph_indices);
         if i == self.active {
             let x = text_pos.x + prefix_w + w + 2.0;
             push_line(Vec2::new(x, text_pos.y - 3.0), Vec2::new(x, text_pos.y + text_h + 3.0), 2.0, COLOR_TEXT, out_vertices, out_indices);
@@ -739,8 +739,8 @@ fn format_tick(v: f64, step: f64) -> String {
 }
 
 fn format_decimal(v: f64, decimals: usize) -> String {
-    let s = format!("{:.*}", decimals, v).replace('.', ",");
-    if s.trim_start_matches('-').chars().all(|c| c == '0' || c == ',') {
+    let s = crate::motion::decimal(format!("{:.*}", decimals, v));
+    if s.trim_start_matches('-').chars().all(|c| c == '0' || c == ',' || c == '.') {
         s.trim_start_matches('-').to_string()
     } else {
         s

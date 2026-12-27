@@ -11,6 +11,7 @@
 //! readings, a short-circuit warning, and dots that flow with the current.
 //! "Tahtaya bas" stamps the diagram with standard symbols (see `marks.rs`).
 
+use bacak_dil::trt;
 use glam::Vec2;
 
 use crate::font_atlas::{FontAtlas, GlyphVertex};
@@ -421,7 +422,7 @@ impl Circuit {
         let total = self.elements.iter().flatten().filter(|o| o.kind == el.kind).count();
         match el.kind {
             Kind::Cell | Kind::Switch | Kind::Ammeter | Kind::Voltmeter if total == 1 => el.kind.prefix().trim().to_string(),
-            Kind::Cell => format!("Pil {rank}"),
+            Kind::Cell => trt("Pil {}", &[&rank]),
             _ => format!("{}_{rank}", el.kind.prefix()),
         }
     }
@@ -806,7 +807,7 @@ impl Circuit {
         push_rect(self.position, Vec2::new(self.panel_width(), self.panel_height()), COLOR_PANEL_BG, v, i);
         let (header_pos, header_size) = self.header_rect();
         push_rect(header_pos, header_size, COLOR_HEADER, v, i);
-        font_atlas.push_text("Elektrik devresi", header_pos + Vec2::new(PADDING, 10.0), 16.0, COLOR_TEXT, gv, gi);
+        font_atlas.push_title("Elektrik devresi", header_pos + Vec2::new(PADDING, 10.0), gv, gi);
         let grip = header_pos + header_size / 2.0;
         for k in -1..=1 {
             push_circle(Vec2::new(grip.x + k as f32 * 10.0, grip.y), 2.0, COLOR_TEXT, 8, v, i);
@@ -948,12 +949,12 @@ impl Circuit {
         if main < 1e-4 {
             return vec!["Devre açık: akım geçmiyor.".into()];
         }
-        let mut out = vec![format!("Ana kol akımı: {} A", num(main, 2))];
+        let mut out = vec![trt("Ana kol akımı: {} A", &[&num(main, 2)])];
         if cells.len() == 1 {
             let emf = self.elements[cells[0]].unwrap().value;
             let req = num(emf / main, 2);
             let req = req.trim_end_matches('0').trim_end_matches(',');
-            out.push(format!("Eşdeğer direnç: R_{{eş}} = {req} Ω"));
+            out.push(trt("Eşdeğer direnç: R_{{eş}} = {} Ω", &[&req]));
         }
         out
     }
@@ -1044,8 +1045,7 @@ fn button(
 ) {
     push_rect(pos, size, color, out_vertices, out_indices);
     let h = 15.0;
-    let w = font_atlas.measure(label, h);
-    font_atlas.push_text(label, pos + Vec2::new((size.x - w) / 2.0, (size.y - h) / 2.0), h, COLOR_TEXT, glyph_vertices, glyph_indices);
+    font_atlas.push_centered(label, pos, size, h, COLOR_TEXT, glyph_vertices, glyph_indices);
 }
 
 fn rect_contains((top_left, size): (Vec2, Vec2), point: Vec2) -> bool {

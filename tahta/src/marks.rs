@@ -9,8 +9,8 @@
 
 use glam::Vec2;
 
-use crate::font_atlas::{FontAtlas, GlyphVertex};
-use crate::ink::{dash_polyline, densify, stroke_text, stroke_text_advance, InkLine};
+use crate::font_atlas::{fitted, FontAtlas, GlyphVertex, BUTTON_TEXT};
+use crate::ink::{dash_polyline, densify, stroke_text_advance, stroke_text_raw, InkLine};
 use crate::stroke::{push_circle, push_line, push_triangle, Vertex};
 
 /// Screen color, and whether the mark goes onto the board when stamped.
@@ -104,9 +104,16 @@ fn run_metrics(level: i8, h: f32) -> (f32, f32) {
     }
 }
 
-/// Lays `s` out from `pos` with `anchor`: each run's (text, top-left, size).
+/// Lays the translation of `s` out from `pos` with `anchor`: each run's (text, top-left, size),
+/// to be drawn as they are.
 pub fn layout_text(s: &str, pos: Vec2, h: f32, anchor: Anchor, advance: impl Fn(&str, f32) -> f32) -> Vec<(String, Vec2, f32)> {
-    let rs = runs(s);
+    let (shown, scale) = fitted(s, h, |t| runs(t).iter().map(|(t, l)| advance(t, run_metrics(*l, h).0)).sum());
+    layout_shown(shown, pos + Vec2::new(0.0, h * (1.0 - scale) * 0.6), h * scale, anchor, advance)
+}
+
+/// Lays out text that is already translated.
+fn layout_shown(shown: &str, pos: Vec2, h: f32, anchor: Anchor, advance: impl Fn(&str, f32) -> f32) -> Vec<(String, Vec2, f32)> {
+    let rs = runs(shown);
     let total: f32 = rs.iter().map(|(t, l)| advance(t, run_metrics(*l, h).0)).sum();
     let mut x = match anchor {
         Anchor::Left => pos.x,
@@ -123,14 +130,32 @@ pub fn layout_text(s: &str, pos: Vec2, h: f32, anchor: Anchor, advance: impl Fn(
     out
 }
 
+/// Draws a line of rich text in a panel `room` wide: Turkish at `h`, a
+/// translation as large as the room allows.
+#[allow(clippy::too_many_arguments)]
+pub fn push_rich_in(font: &FontAtlas, s: &str, pos: Vec2, h: f32, room: f32, color: [f32; 4], gv: &mut Vec<GlyphVertex>, gi: &mut Vec<u32>) {
+    let (shown, source) = bacak_dil::yazi::gosterim(s);
+    let width = |h: f32| runs(shown).iter().map(|(t, l)| font.measure_raw(t, run_metrics(*l, h).0)).sum::<f32>();
+    let fit = match source {
+        None => h,
+        Some(_) => {
+            let h = h.max(BUTTON_TEXT);
+            h * (room / width(h).max(1.0)).min(1.0)
+        }
+    };
+    for (t, p, size) in layout_shown(shown, pos + Vec2::new(0.0, (h - fit) * 0.6), fit, Anchor::Left, |t, h| font.measure_raw(t, h)) {
+        font.push_text_raw(&t, p, size, color, gv, gi);
+    }
+}
+
 /// Draws rich text in the real font; returns its width.
 #[allow(clippy::too_many_arguments)]
 pub fn push_rich(font_atlas: &FontAtlas, s: &str, pos: Vec2, h: f32, color: [f32; 4], anchor: Anchor, gv: &mut Vec<GlyphVertex>, gi: &mut Vec<u32>) -> f32 {
     let mut right = pos.x;
     let mut left = f32::INFINITY;
-    for (t, at, size) in layout_text(s, pos, h, anchor, |t, h| font_atlas.measure(t, h)) {
+    for (t, at, size) in layout_text(s, pos, h, anchor, |t, h| font_atlas.measure_raw(t, h)) {
         left = left.min(at.x);
-        right = right.max(at.x + font_atlas.push_text(&t, at, size, color, gv, gi));
+        right = right.max(at.x + font_atlas.push_text_raw(&t, at, size, color, gv, gi));
     }
     right - left.min(pos.x)
 }
@@ -219,7 +244,7 @@ pub fn to_ink(marks: &[Mark], ink: [f32; 4]) -> Vec<InkLine> {
             Mark::Dot { c, r, .. } => add(crate::periodic::circle_points(*c, *r, 16), 2.0),
             Mark::Text { s, pos, h, anchor, .. } => {
                 for (t, at, size) in layout_text(s, *pos, *h, *anchor, stroke_text_advance) {
-                    for g in stroke_text(&t, at, size) {
+                    for g in stroke_text_raw(&t, at, size) {
                         add(g, (size / 9.0).clamp(1.4, 2.2));
                     }
                 }

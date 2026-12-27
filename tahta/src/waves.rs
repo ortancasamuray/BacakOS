@@ -7,6 +7,7 @@
 //! antinodes for harmonic n). "Tahtaya bas" stamps the current frame
 //! (see `marks.rs`).
 
+use bacak_dil::trt;
 use std::f32::consts::{PI, TAU};
 
 use glam::Vec2;
@@ -554,8 +555,8 @@ impl Waves {
                 n += 1;
             }
             let (nodal, anti) = line_counts(d, lambda);
-            m.push(Mark::text(format!("{nodal} düğüm çizgisi"), rect.0 + Vec2::new(16.0, 44.0), 15.0, inked(COLOR_NODE), Anchor::Left));
-            m.push(Mark::text(format!("{anti} katar çizgisi"), rect.0 + Vec2::new(16.0, 66.0), 15.0, inked(COLOR_ANTI), Anchor::Left));
+            m.push(Mark::text(trt("{} düğüm çizgisi", &[&nodal]), rect.0 + Vec2::new(16.0, 44.0), 15.0, inked(COLOR_NODE), Anchor::Left));
+            m.push(Mark::text(trt("{} katar çizgisi", &[&anti]), rect.0 + Vec2::new(16.0, 66.0), 15.0, inked(COLOR_ANTI), Anchor::Left));
         }
         dim(&mut m, s1 + Vec2::new(0.0, 40.0), s2 + Vec2::new(0.0, 40.0), &format!("d = {} cm", num(d, 1)));
         m
@@ -618,7 +619,7 @@ impl Waves {
         // Block.
         let (tl, br) = (Vec2::new(face, floor - block.y), Vec2::new(face + block.x, floor));
         m.push(Mark::line(vec![tl, Vec2::new(br.x, tl.y), br, Vec2::new(tl.x, br.y), tl], 2.6, inked(COLOR_WAVE2)));
-        m.push(Mark::text(format!("{} kg", num(mass, 1)), (tl + br) / 2.0 - Vec2::new(0.0, 8.0), 15.0, inked(COLOR_WAVE2), Anchor::Center));
+        m.push(Mark::text(trt("{} kg", &[&num(mass, 1)]), (tl + br) / 2.0 - Vec2::new(0.0, 8.0), 15.0, inked(COLOR_WAVE2), Anchor::Center));
         // Equilibrium and ±A marks.
         for (xx, name) in [(-a, "-A"), (0.0, "O"), (a, "+A")] {
             let px = eq + xx * SPRING_PX;
@@ -766,13 +767,13 @@ impl Waves {
         let (a, b, c) = (self.v(0), self.v(1), self.v(2));
         match self.mode {
             Mode::Periodic => vec![
-                (format!("Hız: v = λ·f = {} m/s", num(a * b, 2)), COLOR_TEXT),
-                (format!("Periyot: T = 1/f = {} s", num(1.0 / b, 2)), COLOR_TEXT),
+                (trt("Hız: v = λ·f = {} m/s", &[&(num(a * b, 2))]), COLOR_TEXT),
+                (trt("Periyot: T = 1/f = {} s", &[&num(1.0 / b, 2)]), COLOR_TEXT),
                 ("Enine dalga: parçacıklar yukarı aşağı".into(), COLOR_TEXT_DIM),
                 ("titreşir, dalga sağa ilerler.".into(), COLOR_TEXT_DIM),
             ],
             Mode::Pulse => vec![
-                (format!("Atmanın hızı: v = {} m/s", num(c, 1)), COLOR_TEXT),
+                (trt("Atmanın hızı: v = {} m/s", &[&num(c, 1)]), COLOR_TEXT),
                 (if self.opt() { "Sabit uçtan yansıyan atma ters döner." } else { "Serbest uçtan yansıyan atma düz döner." }.into(), COLOR_WAVE2),
                 ("Yansımada hız, genişlik ve genlik".into(), COLOR_TEXT_DIM),
                 ("değişmez; üst üste binen atmalar toplanır.".into(), COLOR_TEXT_DIM),
@@ -780,8 +781,8 @@ impl Waves {
             Mode::Interference => {
                 let (nodal, anti) = line_counts(b, a);
                 vec![
-                    (format!("Dalga hızı: v = λ·f = {} cm/s", num(a * c, 2)), COLOR_TEXT),
-                    (format!("Düğüm çizgisi: {nodal}   Katar çizgisi: {anti}"), COLOR_TEXT),
+                    (trt("Dalga hızı: v = λ·f = {} cm/s", &[&(num(a * c, 2))]), COLOR_TEXT),
+                    (trt("Düğüm çizgisi: {}   Katar çizgisi: {}", &[&nodal, &anti]), COLOR_TEXT),
                     ("Düğüm: |K_1P − K_2P| = (n − 1/2)λ".into(), COLOR_NODE),
                     ("Katar: |K_1P − K_2P| = nλ".into(), COLOR_ANTI),
                 ]
@@ -791,16 +792,16 @@ impl Waves {
                 let w = TAU / t;
                 vec![
                     (format!("T = 2π√(m/k) = {} s", num(t, 2)), COLOR_TEXT),
-                    (format!("Frekans: f = {} Hz", num(1.0 / t, 2)), COLOR_TEXT),
+                    (trt("Frekans: f = {} Hz", &[&num(1.0 / t, 2)]), COLOR_TEXT),
                     (format!("v_{{max}} = Aω = {} m/s", num(c / 100.0 * w, 2)), COLOR_ANTI),
-                    (format!("Enerji: E = kA^2/2 = {} J", num(0.5 * b * (c / 100.0).powi(2), 3)), COLOR_TEXT),
+                    (trt("Enerji: E = kA^2/2 = {} J", &[&num(0.5 * b * (c / 100.0).powi(2), 3)]), COLOR_TEXT),
                 ]
             }
             Mode::Pendulum => {
                 let t = pendulum_period(a, self.g());
                 vec![
                     (format!("T = 2π√(L/g) = {} s", num(t, 2)), COLOR_TEXT),
-                    (format!("Frekans: f = {} Hz", num(1.0 / t, 2)), COLOR_TEXT),
+                    (trt("Frekans: f = {} Hz", &[&num(1.0 / t, 2)]), COLOR_TEXT),
                     ("Periyot kütleye ve (küçük açılarda)".into(), COLOR_TEXT_DIM),
                     ("genliğe bağlı değildir.".into(), COLOR_TEXT_DIM),
                 ]
@@ -809,8 +810,8 @@ impl Waves {
                 let n = a.round().max(1.0);
                 vec![
                     (format!("λ = 2L/n = {} m", num(2.0 * STRING_L / n, 2)), COLOR_TEXT),
-                    (format!("Frekans: f = n·v/2L = {} Hz", num(n * b / (2.0 * STRING_L), 1)), COLOR_TEXT),
-                    (format!("Düğüm (D): {}   Karın (K): {}", n as usize + 1, n as usize), COLOR_TEXT),
+                    (trt("Frekans: f = n·v/2L = {} Hz", &[&num(n * b / (2.0 * STRING_L), 1)]), COLOR_TEXT),
+                    (trt("Düğüm (D): {}   Karın (K): {}", &[&(n as usize + 1), &(n as usize)]), COLOR_TEXT),
                     ("Görüntü yavaşlatılmıştır.".into(), COLOR_TEXT_DIM),
                 ]
             }
@@ -830,7 +831,7 @@ impl Waves {
         push_rect(self.position, Vec2::new(self.panel_width(), self.panel_height()), COLOR_PANEL_BG, v, i);
         let (header_pos, header_size) = self.header_rect();
         push_rect(header_pos, header_size, COLOR_HEADER, v, i);
-        font_atlas.push_text("Dalgalar ve titreşim", header_pos + Vec2::new(PADDING, 10.0), 16.0, COLOR_TEXT, gv, gi);
+        font_atlas.push_title("Dalgalar ve titreşim", header_pos + Vec2::new(PADDING, 10.0), gv, gi);
         let grip = header_pos + header_size / 2.0;
         for k in -1..=1 {
             push_circle(Vec2::new(grip.x + k as f32 * 10.0, grip.y), 2.0, COLOR_TEXT, 8, v, i);
@@ -899,8 +900,7 @@ fn button(
     while font_atlas.measure(label, h) > size.x - 10.0 && h > 11.0 {
         h -= 0.5;
     }
-    let w = font_atlas.measure(label, h);
-    font_atlas.push_text(label, pos + Vec2::new((size.x - w) / 2.0, (size.y - h) / 2.0), h, COLOR_TEXT, glyph_vertices, glyph_indices);
+    font_atlas.push_centered(label, pos, size, h, COLOR_TEXT, glyph_vertices, glyph_indices);
 }
 
 fn rect_contains((top_left, size): (Vec2, Vec2), point: Vec2) -> bool {

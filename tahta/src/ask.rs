@@ -7,6 +7,7 @@
 //! `InputHandler::tick`) picks the answer up. Nothing is stored: the image
 //! lives only as long as the card.
 
+use bacak_dil::trt;
 use std::io::{Read, Write};
 use std::net::{TcpStream, ToSocketAddrs};
 use std::sync::mpsc::{self, Receiver, TryRecvError};
@@ -220,7 +221,7 @@ impl AskCard {
         let mut out = Vec::new();
         for paragraph in text.lines() {
             let c = if paragraph.starts_with("Sonuç") { COLOR_RESULT } else { color };
-            for line in wrap(paragraph, max_w, |s| font_atlas.measure(s, TEXT_PX)) {
+            for line in wrap(bacak_dil::tr(paragraph), max_w, |s| font_atlas.measure_raw(s, TEXT_PX)) {
                 out.push((line, c));
             }
         }
@@ -238,7 +239,7 @@ impl AskCard {
     ) {
         push_rect(self.position, self.size(), COLOR_PANEL_BG, out_vertices, out_indices);
         push_rect(self.header_pos(), Vec2::new(WIDTH, HEADER_H), COLOR_HEADER, out_vertices, out_indices);
-        let title = format!("Sor · {}", self.mode.label());
+        let title = trt("Sor · {}", &[&self.mode.label()]);
         font_atlas.push_text(&title, self.header_pos() + Vec2::new(PADDING, 14.0), 16.0, COLOR_TEXT, glyph_vertices, glyph_indices);
         let grip = self.header_pos() + Vec2::new(WIDTH / 2.0, HEADER_H / 2.0);
         for i in -1..=1 {
@@ -252,11 +253,11 @@ impl AskCard {
         let (body_pos, body_size) = self.body_rect();
         if let State::Waiting { since, .. } = &self.state {
             let dots = ((now - since) * 2.0) as usize % 4;
-            let msg = format!("Düşünüyor{}", ".".repeat(dots));
+            let msg = trt("Düşünüyor{}", &[&".".repeat(dots)]);
             font_atlas.push_text(&msg, body_pos + Vec2::new(0.0, 8.0), TEXT_PX, COLOR_DIM, glyph_vertices, glyph_indices);
             let elapsed = (now - since) as u32;
             if elapsed >= 5 {
-                let note = format!("{elapsed} sn · yanıt okulun sunucusunda hazırlanıyor");
+                let note = trt("{} sn · yanıt okulun sunucusunda hazırlanıyor", &[&elapsed]);
                 font_atlas.push_text(&note, body_pos + Vec2::new(0.0, 8.0 + LINE_H), 14.0, COLOR_DIM, glyph_vertices, glyph_indices);
             }
         } else {
@@ -267,7 +268,7 @@ impl AskCard {
                 if y < body_pos.y - 1.0 || y + LINE_H > body_pos.y + body_size.y + 1.0 {
                     continue;
                 }
-                font_atlas.push_text(line, Vec2::new(body_pos.x, y + 6.0), TEXT_PX, *color, glyph_vertices, glyph_indices);
+                font_atlas.push_text_raw(line, Vec2::new(body_pos.x, y + 6.0), TEXT_PX, *color, glyph_vertices, glyph_indices);
             }
             let content = lines.len() as f32 * LINE_H;
             if content > body_size.y {
@@ -419,15 +420,16 @@ fn parse_address(url: &str) -> Option<(String, u16)> {
 }
 
 fn post(url: &str, mode: Mode, png: &[u8]) -> Result<String, String> {
-    let unreachable = || format!("YZsunucu'ya ulaşılamadı ({url}).\nOkul sunucusunun açık olduğundan emin olun.");
-    let (host, port) = parse_address(url).ok_or_else(|| format!("Sunucu adresi geçersiz: {url}"))?;
+    let unreachable = || trt("YZsunucu'ya ulaşılamadı ({}).\nOkul sunucusunun açık olduğundan emin olun.", &[&url]);
+    let (host, port) = parse_address(url).ok_or_else(|| trt("Sunucu adresi geçersiz: {}", &[&url]))?;
     let addr = (host.as_str(), port).to_socket_addrs().map_err(|_| unreachable())?.next().ok_or_else(unreachable)?;
     let mut stream = TcpStream::connect_timeout(&addr, Duration::from_secs(4)).map_err(|_| unreachable())?;
     let _ = stream.set_read_timeout(Some(Duration::from_secs(240)));
     let _ = stream.set_write_timeout(Some(Duration::from_secs(20)));
     let head = format!(
-        "POST /sor?kip={} HTTP/1.1\r\nHost: {host}\r\nContent-Type: image/png\r\nContent-Length: {}\r\nConnection: close\r\n\r\n",
+        "POST /sor?kip={}&dil={} HTTP/1.1\r\nHost: {host}\r\nContent-Type: image/png\r\nContent-Length: {}\r\nConnection: close\r\n\r\n",
         mode.query(),
+        bacak_dil::etkin(),
         png.len()
     );
     stream.write_all(head.as_bytes()).and_then(|_| stream.write_all(png)).map_err(|_| unreachable())?;
@@ -446,9 +448,9 @@ fn post(url: &str, mode: Mode, png: &[u8]) -> Result<String, String> {
     if status == 200 {
         Ok(body)
     } else if body.is_empty() {
-        Err(format!("Sunucu hatası ({status})."))
+        Err(trt("Sunucu hatası ({}).", &[&status]))
     } else {
-        Err(body)
+        Err(bacak_dil::cozumle(&body))
     }
 }
 

@@ -1,0 +1,3207 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "Sistem dili"
+msgstr "System language"
+
+msgid "Kapat"
+msgstr "Close"
+
+msgid "Sürüm {}"
+msgstr "Version {}"
+
+msgid "Tahta"
+msgstr "Board"
+
+msgid "Etkileşimli tahtalar için ders tahtası."
+msgstr "A lesson board for interactive whiteboards."
+
+msgid "Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri"
+msgstr "Free software, released under the GNU GPL 3.0 or later"
+
+msgid "Çöz"
+msgstr "Solve"
+
+msgid "Açıkla"
+msgstr "Explain"
+
+msgid "İpucu"
+msgstr "Hint"
+
+msgid "Yanıt alınamadı."
+msgstr "No answer received."
+
+msgid "Sonuç"
+msgstr "Result"
+
+msgid "Sor · {}"
+msgstr "Ask · {}"
+
+msgid "Düşünüyor{}"
+msgstr "Thinking{}"
+
+msgid "{} sn · yanıt okulun sunucusunda hazırlanıyor"
+msgstr "{} s · the answer is being prepared on the school's server"
+
+msgid "YZsunucu'ya ulaşılamadı ({}).\nOkul sunucusunun açık olduğundan emin olun."
+msgstr "Could not reach YZsunucu ({}).\nMake sure the school server is on."
+
+msgid "Sunucu adresi geçersiz: {}"
+msgstr "Invalid server address: {}"
+
+msgid "Yanıt çok uzun sürdü, yeniden deneyin."
+msgstr "The answer took too long, try again."
+
+msgid "Sunucudan geçersiz yanıt."
+msgstr "Invalid answer from the server."
+
+msgid "Sunucu hatası ({})."
+msgstr "Server error ({})."
+
+msgid "Thomson"
+msgstr "Thomson"
+
+msgid "Rutherford"
+msgstr "Rutherford"
+
+msgid "Bohr"
+msgstr "Bohr"
+
+msgid "Modern"
+msgstr "Modern"
+
+msgid "Orbital diyagramı"
+msgstr "Orbital diagram"
+
+msgid "Lewis"
+msgstr "Lewis"
+
+msgid "Thomson (1897): Pozitif yük bir küreye dağılmıştır; elektronlar içinde üzümlü kekteki üzümler gibi durur."
+msgstr "Thomson (1897): Positive charge is spread over a sphere; the electrons sit in it like raisins in a cake."
+
+msgid "Rutherford (1911): Alfa taneciklerinin çoğu dümdüz geçer, azı sapar, çok azı geri döner. Pozitif yük ve kütle küçük bir çekirdektedir; atomun çoğu boşluktur."
+msgstr "Rutherford (1911): Most alpha particles go straight through, a few are deflected, very few bounce back. Positive charge and mass are in a small nucleus; most of the atom is empty space."
+
+msgid "Bohr (1913): Elektronlar çekirdek çevresinde belirli enerji düzeylerinde (katmanlarda) dolanır."
+msgstr "Bohr (1913): Electrons orbit the nucleus at certain energy levels (shells)."
+
+msgid "Modern atom modeli: Elektronun yeri kesin bilinemez; bulunma olasılığı bulut (orbital) olarak gösterilir."
+msgstr "Modern atomic model: The place of an electron can't be known exactly; the probability of finding it is shown as a cloud (orbital)."
+
+msgid "Orbital diyagramı: Her kutu bir orbitaldir. Hund kuralı: elektronlar önce orbitallere tek tek, aynı yönde yerleşir."
+msgstr "Orbital diagram: Each box is an orbital. Hund's rule: electrons first fill the orbitals one by one, with the same spin."
+
+msgid "Lewis gösterimi: Element sembolünün çevresine değerlik elektronları nokta olarak yazılır."
+msgstr "Lewis notation: Valence electrons are written as dots around the element symbol."
+
+msgid "1 orbital"
+msgstr "1 orbital"
+
+msgid "3 orbital"
+msgstr "3 orbitals"
+
+msgid "5 orbital"
+msgstr "5 orbitals"
+
+msgid "7 orbital"
+msgstr "7 orbitals"
+
+msgid "Lewis gösterimi baş grup (A) elementleri için kullanılır"
+msgstr "Lewis notation is used for main group (A) elements"
+
+msgid "Atom modeli"
+msgstr "Atomic model"
+
+msgid "{} iyonu"
+msgstr "{} ion"
+
+msgid "Yük: 0 (nötr)"
+msgstr "Charge: 0 (neutral)"
+
+msgid "Yük: {}{}"
+msgstr "Charge: {}{}"
+
+msgid "Proton"
+msgstr "Proton"
+
+msgid "Nötron"
+msgstr "Neutron"
+
+msgid "Elektron"
+msgstr "Electron"
+
+msgid "Katmanlar: {}"
+msgstr "Shells: {}"
+
+msgid "Hareketi durdur"
+msgstr "Stop the motion"
+
+msgid "Hareket ettir"
+msgstr "Set in motion"
+
+msgid "Tahtaya bas"
+msgstr "Put on the board"
+
+msgid "Marmara"
+msgstr "Marmara"
+
+msgid "Ege"
+msgstr "Aegean"
+
+msgid "Akdeniz"
+msgstr "Mediterranean"
+
+msgid "İç Anadolu"
+msgstr "Central Anatolia"
+
+msgid "Karadeniz"
+msgstr "Black Sea"
+
+msgid "Doğu Anadolu"
+msgstr "Eastern Anatolia"
+
+msgid "Güneydoğu Anadolu"
+msgstr "Southeastern Anatolia"
+
+msgid "Avrupa"
+msgstr "Europe"
+
+msgid "Asya"
+msgstr "Asia"
+
+msgid "Afrika"
+msgstr "Africa"
+
+msgid "Kuzey Amerika"
+msgstr "North America"
+
+msgid "Güney Amerika"
+msgstr "South America"
+
+msgid "Okyanusya"
+msgstr "Oceania"
+
+msgid "Türkiye"
+msgstr "Türkiye"
+
+msgid "Azerbaycan"
+msgstr "Azerbaijan"
+
+msgid "Tümü"
+msgstr "All"
+
+msgid "Güneydoğu"
+msgstr "Southeast"
+
+msgid "Komşularımız"
+msgstr "Our neighbours"
+
+msgid "Dünya"
+msgstr "Earth"
+
+msgid "{} dilsiz haritası"
+msgstr "Blank map: {}"
+
+msgid "Haritada bulun: {}"
+msgstr "Find on the map: {}"
+
+msgid "Bulun: {}"
+msgstr "Find: {}"
+
+msgid "Doğru {} · yanlış {}"
+msgstr "Right {} · wrong {}"
+
+msgid "Doğru: {}"
+msgstr "Correct: {}"
+
+msgid "{} değil, turuncu: {}"
+msgstr "Not {}, the orange one: {}"
+
+msgid "Bitirmek için \"Sınavı bitir\"."
+msgstr "Touch \"End quiz\" to finish."
+
+msgid "{} Bölgesi"
+msgstr "{} Region"
+
+msgid "Komşuları: {}"
+msgstr "Neighbours: {}"
+
+msgid "Kara komşuları: {}"
+msgstr "Land neighbours: {}"
+
+msgid "Bir yere dokunun."
+msgstr "Touch a place."
+
+msgid "Bölge düğmeleri haritayı o bölgeye yaklaştırır."
+msgstr "The region buttons zoom the map to that region."
+
+msgid "Dokunulan nokta: {}, {}"
+msgstr "Point touched: {}, {}"
+
+msgid "Dilsiz harita"
+msgstr "Blank map"
+
+msgid "Bölge renkleri"
+msgstr "Region colours"
+
+msgid "Kıta renkleri"
+msgstr "Continent colours"
+
+msgid "Adlar: kapalı"
+msgstr "Names: off"
+
+msgid "Adlar: açık"
+msgstr "Names: on"
+
+msgid "Plaka kodları"
+msgstr "Licence plate codes"
+
+msgid "Koordinat ağı"
+msgstr "Coordinate grid"
+
+msgid "Sınavı bitir"
+msgstr "End quiz"
+
+msgid "Bul (sınav)"
+msgstr "Find (quiz)"
+
+msgid "Pil "
+msgstr "Battery "
+
+msgid "Kablo"
+msgstr "Wire"
+
+msgid "Direnç"
+msgstr "Resistor"
+
+msgid "Ampul"
+msgstr "Bulb"
+
+msgid "Pil"
+msgstr "Battery"
+
+msgid "Anahtar"
+msgstr "Switch"
+
+msgid "Ampermetre"
+msgstr "Ammeter"
+
+msgid "Voltmetre"
+msgstr "Voltmeter"
+
+msgid "Sil"
+msgstr "Delete"
+
+msgid "Seri"
+msgstr "Series"
+
+msgid "Paralel"
+msgstr "Parallel"
+
+msgid "Karışık"
+msgstr "Mixed"
+
+msgid "Temizle"
+msgstr "Clear"
+
+msgid "Pil {}"
+msgstr "Battery {}"
+
+msgid "Elektrik devresi"
+msgstr "Electric circuit"
+
+msgid "Kısa devre! Pil uçları direnç olmadan birleşiyor."
+msgstr "Short circuit! The battery ends meet without a resistor."
+
+msgid "Kenarlara dokunun ya da noktalardan sürükleyerek kablo çizin"
+msgstr "Touch the edges or drag from the dots to draw wires"
+
+msgid "Silmek için elemana dokunun ya da üstünden sürükleyin"
+msgstr "Touch an element or drag over it to delete"
+
+msgid "Anahtara dokunarak açıp kapatın"
+msgstr "Touch the switch to open and close it"
+
+msgid "Seçili pile yeniden dokunursanız kutupları değişir"
+msgstr "Touch the selected battery again to swap its poles"
+
+msgid "Kenara dokunun: yerleştirir; yeniden dokunun: seçer"
+msgstr "Touch an edge: places; touch again: selects"
+
+msgid "Değerini değiştirmek için bir eleman seçin"
+msgstr "Select an element to change its value"
+
+msgid "Değer"
+msgstr "Value"
+
+msgid "Akım"
+msgstr "Current"
+
+msgid "Gerilim"
+msgstr "Voltage"
+
+msgid "Güç"
+msgstr "Power"
+
+msgid "Akım akışı"
+msgstr "Current flow"
+
+msgid "Değerler"
+msgstr "Values"
+
+msgid "Kısa devre: akım çok büyük,"
+msgstr "Short circuit: the current is very large,"
+
+msgid "pil ve kablolar zarar görür."
+msgstr "the battery and wires are damaged."
+
+msgid "Devrede pil yok."
+msgstr "There is no battery in the circuit."
+
+msgid "Devre açık: akım geçmiyor."
+msgstr "Open circuit: no current flows."
+
+msgid "Ana kol akımı: {} A"
+msgstr "Main current: {} A"
+
+msgid "Eşdeğer direnç: R_{{eş}} = {} Ω"
+msgstr "Equivalent resistance: R_{{eq}} = {} Ω"
+
+msgid "Rize"
+msgstr "Rize"
+
+msgid "Antalya"
+msgstr "Antalya"
+
+msgid "Ankara"
+msgstr "Ankara"
+
+msgid "Erzurum"
+msgstr "Erzurum"
+
+msgid "Singapur"
+msgstr "Singapore"
+
+msgid "Mumbai"
+msgstr "Mumbai"
+
+msgid "Kahire"
+msgstr "Cairo"
+
+msgid "Londra"
+msgstr "London"
+
+msgid "kış"
+msgstr "winter"
+
+msgid "Kutup iklimi"
+msgstr "Polar climate"
+
+msgid "Tundra iklimi"
+msgstr "Tundra climate"
+
+msgid "Çöl iklimi"
+msgstr "Desert climate"
+
+msgid "Ekvatoral iklim"
+msgstr "Equatorial climate"
+
+msgid "Muson iklimi"
+msgstr "Monsoon climate"
+
+msgid "Savan iklimi"
+msgstr "Savanna climate"
+
+msgid "Akdeniz iklimi"
+msgstr "Mediterranean climate"
+
+msgid "Karadeniz (ılıman okyanusal) iklimi"
+msgstr "Black Sea (temperate oceanic) climate"
+
+msgid "Sert karasal iklim"
+msgstr "Severe continental climate"
+
+msgid "Step (yarı kurak karasal) iklimi"
+msgstr "Steppe (semi-arid continental) climate"
+
+msgid "Karasal iklim"
+msgstr "Continental climate"
+
+msgid "{} iklim grafiği"
+msgstr "Climate graph of {}"
+
+msgid "{} ve {} iklim grafiği"
+msgstr "Climate graph of {} and {}"
+
+msgid "{} ve {}"
+msgstr "{} and {}"
+
+msgid "{} sıcaklık"
+msgstr "{} temperature"
+
+msgid "{} yağış"
+msgstr "{} rainfall"
+
+msgid "Sarı: kurak ay (P < 2T)"
+msgstr "Yellow: dry month (P < 2T)"
+
+msgid "Ortalama {} °C · fark {} °C"
+msgstr "Average {} °C · range {} °C"
+
+msgid "Yağış {} mm · en çok {}"
+msgstr "Rainfall {} mm · highest {}"
+
+msgid "Kurak ay: {} (P < 2T)"
+msgstr "Dry months: {} (P < 2T)"
+
+msgid "En sıcak {} °C · en soğuk {} °C"
+msgstr "Warmest {} °C · coldest {} °C"
+
+msgid "Değerler düzenlendi."
+msgstr "The values were edited."
+
+msgid "Yaklaşık uzun yıllar ortalaması."
+msgstr "Approximate long-term average."
+
+msgid "Düzenlemek için alttaki düğmeye dokunun."
+msgstr "Touch the button below to edit."
+
+msgid "Grafikte parmakla yağışı ayarlayın."
+msgstr "Set the rainfall on the graph with your finger."
+
+msgid "Grafikte parmakla sıcaklığı ayarlayın."
+msgstr "Set the temperature on the graph with your finger."
+
+msgid "Tip, basit kurallarla yapılmış bir tahmindir."
+msgstr "The type is an estimate made with simple rules."
+
+msgid "Şehir düğmeleri {} seçer."
+msgstr "The city buttons choose {}."
+
+msgid "B'yi"
+msgstr "B"
+
+msgid "A'yı"
+msgstr "A"
+
+msgid "İklim grafikleri"
+msgstr "Climate graphs"
+
+msgid "Sıcaklık–yağış"
+msgstr "Temperature–rainfall"
+
+msgid "Karşılaştır"
+msgstr "Compare"
+
+msgid "Düzenle: kapalı"
+msgstr "Edit: off"
+
+msgid "Düzenle: yağış"
+msgstr "Edit: rainfall"
+
+msgid "Düzenle: sıcaklık"
+msgstr "Edit: temperature"
+
+msgid "Şehir → B"
+msgstr "City → B"
+
+msgid "Şehir → A"
+msgstr "City → A"
+
+msgid "Değerleri sıfırla"
+msgstr "Reset values"
+
+msgid "İstanbul"
+msgstr "Istanbul"
+
+msgid "Van"
+msgstr "Van"
+
+msgid "Gökçeada"
+msgstr "Gökçeada"
+
+msgid "New York"
+msgstr "New York"
+
+msgid "Tokyo"
+msgstr "Tokyo"
+
+msgid "Rio"
+msgstr "Rio"
+
+msgid "{} (ertesi gün)"
+msgstr "{} (next day)"
+
+msgid "{} (önceki gün)"
+msgstr "{} (previous day)"
+
+msgid "{} dk"
+msgstr "{} min"
+
+msgid "{} sa"
+msgstr "{} h"
+
+msgid "{} sa {} dk"
+msgstr "{} h {} min"
+
+msgid "Enlem"
+msgstr "Latitude"
+
+msgid "Boylam ve saat"
+msgstr "Longitude and time"
+
+msgid "Saat dilimleri"
+msgstr "Time zones"
+
+msgid "Kutup Yıldızı"
+msgstr "Pole Star"
+
+msgid "Şehir saatleri"
+msgstr "City clocks"
+
+msgid "Enlem {}"
+msgstr "Latitude {}"
+
+msgid "A'da {}"
+msgstr "At A {}"
+
+msgid "Ekvator 0°"
+msgstr "Equator 0°"
+
+msgid "{} paraleli"
+msgstr "{} parallel"
+
+msgid "Ufuk"
+msgstr "Horizon"
+
+msgid "Kutup Yıldızı güneyden görünmez"
+msgstr "The Pole Star can't be seen from the south"
+
+msgid "Paralel uzunluğu"
+msgstr "Length of the parallel"
+
+msgid "1° boylam arası"
+msgstr "Between 1° of longitude"
+
+msgid "1° enlem arası"
+msgstr "Between 1° of latitude"
+
+msgid "yaklaşık 111 km"
+msgstr "about 111 km"
+
+msgid "Dönüş hızı"
+msgstr "Rotation speed"
+
+msgid "{} km/sa"
+msgstr "{} km/h"
+
+msgid "Güneş ışınları"
+msgstr "Sun rays"
+
+msgid "Boylam farkı {}°"
+msgstr "Longitude difference {}°"
+
+msgid "Saat farkı {}"
+msgstr "Time difference {}"
+
+msgid "Saat dilimleri (her biri 15°)"
+msgstr "Time zones (15° each)"
+
+msgid "Başlangıç meridyeni"
+msgstr "Prime meridian"
+
+msgid "Tarih değiştirme çizgisi (180°)"
+msgstr "International Date Line (180°)"
+
+msgid "Greenwich (UTC) {}"
+msgstr "Greenwich (UTC) {}"
+
+msgid "P {}: yerel saat {}"
+msgstr "P {}: local time {}"
+
+msgid "P'nin saat dilimi {}: {}"
+msgstr "Time zone of P {}: {}"
+
+msgid "Enlem {}: Ekvator'a açısal uzaklık"
+msgstr "Latitude {}: angular distance from the Equator"
+
+msgid "Kutup Yıldızı'nın ufuktan yüksekliği = enlem{}"
+msgstr "Height of the Pole Star above the horizon = latitude{}"
+
+msgid "Enlem arttıkça (kutuplara doğru):"
+msgstr "As latitude increases (towards the poles):"
+
+msgid "· güneş ışınlarının geliş açısı ve sıcaklık azalır,"
+msgstr "· the angle of the Sun's rays and the temperature fall,"
+
+msgid "· gece-gündüz süre farkı artar,"
+msgstr "· the difference between day and night length grows,"
+
+msgid "· paraleller kısalır, dönüş hızı azalır,"
+msgstr "· parallels get shorter, rotation slows down,"
+
+msgid "· yerçekimi artar (basıklık)."
+msgstr "· gravity increases (flattening)."
+
+msgid "doğuda: saati ileri"
+msgstr "east of A: its clock is ahead"
+
+msgid "batıda: saati geri"
+msgstr "west of A: its clock is behind"
+
+msgid "aynı meridyende"
+msgstr "on the same meridian as A"
+
+msgid "Boylam farkı = |{} − {}| = {}°"
+msgstr "Longitude difference = |{} − {}| = {}°"
+
+msgid "Saat farkı = {}° × 4 dk = {}"
+msgstr "Time difference = {}° × 4 min = {}"
+
+msgid "B, A'nın {}"
+msgstr "B is {}"
+
+msgid "A {} iken B {}"
+msgstr "When A is {}, B is {}"
+
+msgid "Dünya 24 saatte 360° döner: 1° = 4 dk."
+msgstr "The Earth turns 360° in 24 hours: 1° = 4 min."
+
+msgid "Türkiye 26°–45° D: 19° fark, 76 dk."
+msgstr "Türkiye 26°–45° E: 19° difference, 76 min."
+
+msgid "Güneş Türkiye'de önce doğuda doğar."
+msgstr "In Türkiye the Sun rises first in the east."
+
+msgid "P'de yerel saat {}, dilim saati {}"
+msgstr "At P local time {}, zone time {}"
+
+msgid "Fark {} ({})"
+msgstr "Difference {} ({})"
+
+msgid "dilim saati ileri"
+msgstr "zone time is ahead"
+
+msgid "dilim saati geri"
+msgstr "zone time is behind"
+
+msgid "Türkiye ortak saati UTC+3: 45° D"
+msgstr "Standard time of Türkiye is UTC+3: local time"
+
+msgid "meridyeninin yerel saati."
+msgstr "of the 45° E meridian."
+
+msgid "İstanbul'da (29° D) güneş öğlesi 13:04."
+msgstr "Solar noon in Istanbul (29° E) is 13:04."
+
+msgid "180° çizgisini batıya geçen bir gün ileri,"
+msgstr "Crossing the 180° line westward adds a day,"
+
+msgid "doğuya geçen bir gün geri alır."
+msgstr "crossing it eastward takes a day back."
+
+msgid "Koordinat ve yerel saat"
+msgstr "Coordinates and local time"
+
+msgid "Şehre dokunun"
+msgstr "Touch a city"
+
+msgid "Durdur"
+msgstr "Stop"
+
+msgid "Saati işlet"
+msgstr "Run the clock"
+
+msgid "Ocak"
+msgstr "January"
+
+msgid "Şubat"
+msgstr "February"
+
+msgid "Mart"
+msgstr "March"
+
+msgid "Nisan"
+msgstr "April"
+
+msgid "Mayıs"
+msgstr "May"
+
+msgid "Haziran"
+msgstr "June"
+
+msgid "Temmuz"
+msgstr "July"
+
+msgid "Ağustos"
+msgstr "August"
+
+msgid "Eylül"
+msgstr "September"
+
+msgid "Ekim"
+msgstr "October"
+
+msgid "Kasım"
+msgstr "November"
+
+msgid "Aralık"
+msgstr "December"
+
+msgid "Oca"
+msgstr "Jan"
+
+msgid "Şub"
+msgstr "Feb"
+
+msgid "Mar"
+msgstr "Mar"
+
+msgid "Nis"
+msgstr "Apr"
+
+msgid "May"
+msgstr "May"
+
+msgid "Haz"
+msgstr "Jun"
+
+msgid "Tem"
+msgstr "Jul"
+
+msgid "Ağu"
+msgstr "Aug"
+
+msgid "Eyl"
+msgstr "Sep"
+
+msgid "Eki"
+msgstr "Oct"
+
+msgid "Kas"
+msgstr "Nov"
+
+msgid "Ara"
+msgstr "Search"
+
+msgid "ilkbahar"
+msgstr "spring"
+
+msgid "yaz"
+msgstr "summer"
+
+msgid "sonbahar"
+msgstr "autumn"
+
+msgid "doğu"
+msgstr "east"
+
+msgid "kuzeydoğu"
+msgstr "north-east"
+
+msgid "kuzeybatı"
+msgstr "north-west"
+
+msgid "batı"
+msgstr "west"
+
+msgid "güneybatı"
+msgstr "south-west"
+
+msgid "güney"
+msgstr "south"
+
+msgid "güneydoğu"
+msgstr "south-east"
+
+msgid "Adana"
+msgstr "Adana"
+
+msgid "İzmir"
+msgstr "İzmir"
+
+msgid "Kayseri"
+msgstr "Kayseri"
+
+msgid "Sinop"
+msgstr "Sinop"
+
+msgid "Yıllık hareket"
+msgstr "Yearly motion"
+
+msgid "Aydınlanma"
+msgstr "Illumination"
+
+msgid "Gün uzunluğu"
+msgstr "Day length"
+
+msgid "Gölge ve saat"
+msgstr "Shadow and time"
+
+msgid "Günberi / Günöte"
+msgstr "Perihelion / Aphelion"
+
+msgid "Paralel adları"
+msgstr "Names of parallels"
+
+msgid "Güney yarım küre"
+msgstr "Southern hemisphere"
+
+msgid "Gün boyu gölge"
+msgstr "Shadow through the day"
+
+msgid "21 Mart"
+msgstr "21 March"
+
+msgid "Ekinoks"
+msgstr "Equinox"
+
+msgid "21 Haziran"
+msgstr "21 June"
+
+msgid "Gündönümü"
+msgstr "Solstice"
+
+msgid "23 Eylül"
+msgstr "23 September"
+
+msgid "21 Aralık"
+msgstr "21 December"
+
+msgid "Günberi (3 Ocak)"
+msgstr "Perihelion (3 January)"
+
+msgid "147 milyon km"
+msgstr "147 million km"
+
+msgid "Günöte (4 Temmuz)"
+msgstr "Aphelion (4 July)"
+
+msgid "152 milyon km"
+msgstr "152 million km"
+
+msgid "Eksen eğikliği 23°27'"
+msgstr "Axial tilt 23°27'"
+
+msgid "Aydınlanma çemberi"
+msgstr "Circle of illumination"
+
+msgid "Gündüz"
+msgstr "Day"
+
+msgid "Gece"
+msgstr "Night"
+
+msgid "Kuzey Kutup Dairesi"
+msgstr "Arctic Circle"
+
+msgid "Yengeç Dönencesi"
+msgstr "Tropic of Cancer"
+
+msgid "Ekvator"
+msgstr "Equator"
+
+msgid "Oğlak Dönencesi"
+msgstr "Tropic of Capricorn"
+
+msgid "Güney Kutup Dairesi"
+msgstr "Antarctic Circle"
+
+msgid "Işınlar dik: {}"
+msgstr "Rays are vertical: {}"
+
+msgid "doğmaz"
+msgstr "does not rise"
+
+msgid "Gün uzunluğu (saat)"
+msgstr "Day length (hours)"
+
+msgid "Öğle güneş açısı (°)"
+msgstr "Noon Sun angle (°)"
+
+msgid "Yandan"
+msgstr "From the side"
+
+msgid "Gölge {} m"
+msgstr "Shadow {} m"
+
+msgid "Güneş ufkun altında"
+msgstr "The Sun is below the horizon"
+
+msgid "Saat {}"
+msgstr "Time {}"
+
+msgid "Yukarıdan"
+msgstr "From above"
+
+msgid "{}: Kuzey'de {}, Güney'de {}"
+msgstr "{}: {} in the North, {} in the South"
+
+msgid "24 saat (kutup gündüzü)"
+msgstr "24 hours (polar day)"
+
+msgid "0 (kutup gecesi)"
+msgstr "0 (polar night)"
+
+msgid "{}: gündüz {}"
+msgstr "{}: daylight {}"
+
+msgid "Öğle güneş açısı: 90° − |{} − {}| = {}"
+msgstr "Noon Sun angle: 90° − |{} − {}| = {}"
+
+msgid "Güneş gün boyu doğmaz."
+msgstr "The Sun does not rise all day."
+
+msgid "Saat {}: Güneş yüksekliği {}"
+msgstr "Time {}: height of the Sun {}"
+
+msgid "1 m çubuğun gölgesi {} m, yönü {}"
+msgstr "The shadow of a 1 m stick is {} m, direction {}"
+
+msgid "Saat {}: Güneş ufkun altında"
+msgstr "Time {}: the Sun is below the horizon"
+
+msgid "Doğuş {} · batış {} (yerel saat)"
+msgstr "Sunrise {} · sunset {} (local time)"
+
+msgid "güneye"
+msgstr "south"
+
+msgid "Öğlen gölge oluşmaz (ışınlar dik)."
+msgstr "No shadow at noon (rays are vertical)."
+
+msgid "Öğlen gölge {} düşer, en kısadır."
+msgstr "At noon the shadow falls to the {} and is shortest."
+
+msgid "Eksen eğik olduğu için ışınların geliş"
+msgstr "Because the axis is tilted, the angle of the"
+
+msgid "açısı ve gün uzunluğu yıl boyu değişir:"
+msgstr "rays and the day length change through the year:"
+
+msgid "mevsimler oluşur. Dörtlerden birine"
+msgstr "this makes the seasons. Touch one of the"
+
+msgid "dokununca o tarihe gidilir."
+msgstr "four to go to that date."
+
+msgid "Ekvator'da gece ve gündüz hep eşittir."
+msgstr "At the Equator day and night are always equal."
+
+msgid "Ekinokslarda aydınlanma çemberi"
+msgstr "At the equinoxes the circle of illumination"
+
+msgid "kutuplardan geçer, her yerde 12 saat."
+msgstr "passes through the poles: 12 hours everywhere."
+
+msgid "Turuncu çizginin kesiksiz yeri gündüz."
+msgstr "The solid part of the orange line is day."
+
+msgid "Kutuplara gidildikçe gün uzunluğu"
+msgstr "Towards the poles the difference in day"
+
+msgid "farkı artar; Ekvator'da hep 12 saat."
+msgstr "length grows; at the Equator it is always 12 hours."
+
+msgid "Yarım kürelerde mevsimler terstir."
+msgstr "Seasons are opposite in the two hemispheres."
+
+msgid "Dünya'nın hareketleri"
+msgstr "Motions of the Earth"
+
+msgid "Başlat"
+msgstr "Start"
+
+msgid "Hidrojen"
+msgstr "Hydrogen"
+
+msgid "Helyum"
+msgstr "Helium"
+
+msgid "Lityum"
+msgstr "Lithium"
+
+msgid "Berilyum"
+msgstr "Beryllium"
+
+msgid "Bor"
+msgstr "Boron"
+
+msgid "Karbon"
+msgstr "Carbon"
+
+msgid "Azot"
+msgstr "Nitrogen"
+
+msgid "Oksijen"
+msgstr "Oxygen"
+
+msgid "Flor"
+msgstr "Fluorine"
+
+msgid "Neon"
+msgstr "Neon"
+
+msgid "Sodyum"
+msgstr "Sodium"
+
+msgid "Magnezyum"
+msgstr "Magnesium"
+
+msgid "Alüminyum"
+msgstr "Aluminium"
+
+msgid "Silisyum"
+msgstr "Silicon"
+
+msgid "Fosfor"
+msgstr "Phosphorus"
+
+msgid "Kükürt"
+msgstr "Sulfur"
+
+msgid "Klor"
+msgstr "Chlorine"
+
+msgid "Argon"
+msgstr "Argon"
+
+msgid "Potasyum"
+msgstr "Potassium"
+
+msgid "Kalsiyum"
+msgstr "Calcium"
+
+msgid "Skandiyum"
+msgstr "Scandium"
+
+msgid "Titanyum"
+msgstr "Titanium"
+
+msgid "Vanadyum"
+msgstr "Vanadium"
+
+msgid "Krom"
+msgstr "Chromium"
+
+msgid "Mangan"
+msgstr "Manganese"
+
+msgid "Demir"
+msgstr "Iron"
+
+msgid "Kobalt"
+msgstr "Cobalt"
+
+msgid "Nikel"
+msgstr "Nickel"
+
+msgid "Bakır"
+msgstr "Copper"
+
+msgid "Çinko"
+msgstr "Zinc"
+
+msgid "Galyum"
+msgstr "Gallium"
+
+msgid "Germanyum"
+msgstr "Germanium"
+
+msgid "Arsenik"
+msgstr "Arsenic"
+
+msgid "Selenyum"
+msgstr "Selenium"
+
+msgid "Brom"
+msgstr "Bromine"
+
+msgid "Kripton"
+msgstr "Krypton"
+
+msgid "Rubidyum"
+msgstr "Rubidium"
+
+msgid "Stronsiyum"
+msgstr "Strontium"
+
+msgid "İtriyum"
+msgstr "Yttrium"
+
+msgid "Zirkonyum"
+msgstr "Zirconium"
+
+msgid "Niyobyum"
+msgstr "Niobium"
+
+msgid "Molibden"
+msgstr "Molybdenum"
+
+msgid "Teknesyum"
+msgstr "Technetium"
+
+msgid "Rutenyum"
+msgstr "Ruthenium"
+
+msgid "Rodyum"
+msgstr "Rhodium"
+
+msgid "Paladyum"
+msgstr "Palladium"
+
+msgid "Gümüş"
+msgstr "Silver"
+
+msgid "Kadmiyum"
+msgstr "Cadmium"
+
+msgid "İndiyum"
+msgstr "Indium"
+
+msgid "Kalay"
+msgstr "Tin"
+
+msgid "Antimon"
+msgstr "Antimony"
+
+msgid "Tellür"
+msgstr "Tellurium"
+
+msgid "İyot"
+msgstr "Iodine"
+
+msgid "Ksenon"
+msgstr "Xenon"
+
+msgid "Sezyum"
+msgstr "Caesium"
+
+msgid "Baryum"
+msgstr "Barium"
+
+msgid "Lantan"
+msgstr "Lanthanum"
+
+msgid "Seryum"
+msgstr "Cerium"
+
+msgid "Praseodim"
+msgstr "Praseodymium"
+
+msgid "Neodim"
+msgstr "Neodymium"
+
+msgid "Prometyum"
+msgstr "Promethium"
+
+msgid "Samaryum"
+msgstr "Samarium"
+
+msgid "Evropiyum"
+msgstr "Europium"
+
+msgid "Gadolinyum"
+msgstr "Gadolinium"
+
+msgid "Terbiyum"
+msgstr "Terbium"
+
+msgid "Disprosyum"
+msgstr "Dysprosium"
+
+msgid "Holmiyum"
+msgstr "Holmium"
+
+msgid "Erbiyum"
+msgstr "Erbium"
+
+msgid "Tulyum"
+msgstr "Thulium"
+
+msgid "İterbiyum"
+msgstr "Ytterbium"
+
+msgid "Lutesyum"
+msgstr "Lutetium"
+
+msgid "Hafniyum"
+msgstr "Hafnium"
+
+msgid "Tantal"
+msgstr "Tantalum"
+
+msgid "Tungsten"
+msgstr "Tungsten"
+
+msgid "Renyum"
+msgstr "Rhenium"
+
+msgid "Osmiyum"
+msgstr "Osmium"
+
+msgid "İridyum"
+msgstr "Iridium"
+
+msgid "Platin"
+msgstr "Platinum"
+
+msgid "Altın"
+msgstr "Gold"
+
+msgid "Cıva"
+msgstr "Mercury"
+
+msgid "Talyum"
+msgstr "Thallium"
+
+msgid "Kurşun"
+msgstr "Lead"
+
+msgid "Bizmut"
+msgstr "Bismuth"
+
+msgid "Polonyum"
+msgstr "Polonium"
+
+msgid "Astatin"
+msgstr "Astatine"
+
+msgid "Radon"
+msgstr "Radon"
+
+msgid "Fransiyum"
+msgstr "Francium"
+
+msgid "Radyum"
+msgstr "Radium"
+
+msgid "Aktinyum"
+msgstr "Actinium"
+
+msgid "Toryum"
+msgstr "Thorium"
+
+msgid "Protaktinyum"
+msgstr "Protactinium"
+
+msgid "Uranyum"
+msgstr "Uranium"
+
+msgid "Neptünyum"
+msgstr "Neptunium"
+
+msgid "Plütonyum"
+msgstr "Plutonium"
+
+msgid "Amerikyum"
+msgstr "Americium"
+
+msgid "Küriyum"
+msgstr "Curium"
+
+msgid "Berkelyum"
+msgstr "Berkelium"
+
+msgid "Kaliforniyum"
+msgstr "Californium"
+
+msgid "Aynştaynyum"
+msgstr "Einsteinium"
+
+msgid "Fermiyum"
+msgstr "Fermium"
+
+msgid "Mendelevyum"
+msgstr "Mendelevium"
+
+msgid "Nobelyum"
+msgstr "Nobelium"
+
+msgid "Lavrensiyum"
+msgstr "Lawrencium"
+
+msgid "Rutherfordiyum"
+msgstr "Rutherfordium"
+
+msgid "Dubniyum"
+msgstr "Dubnium"
+
+msgid "Seaborgiyum"
+msgstr "Seaborgium"
+
+msgid "Bohriyum"
+msgstr "Bohrium"
+
+msgid "Hassiyum"
+msgstr "Hassium"
+
+msgid "Meitneriyum"
+msgstr "Meitnerium"
+
+msgid "Darmstadtiyum"
+msgstr "Darmstadtium"
+
+msgid "Röntgenyum"
+msgstr "Roentgenium"
+
+msgid "Kopernikyum"
+msgstr "Copernicium"
+
+msgid "Nihonyum"
+msgstr "Nihonium"
+
+msgid "Flerovyum"
+msgstr "Flerovium"
+
+msgid "Moskovyum"
+msgstr "Moscovium"
+
+msgid "Livermoryum"
+msgstr "Livermorium"
+
+msgid "Tennesin"
+msgstr "Tennessine"
+
+msgid "Oganesson"
+msgstr "Oganesson"
+
+msgid "Alkali metal"
+msgstr "Alkali metal"
+
+msgid "Toprak alkali"
+msgstr "Alkaline earth metal"
+
+msgid "Geçiş metali"
+msgstr "Transition metal"
+
+msgid "Zayıf metal"
+msgstr "Post-transition metal"
+
+msgid "Yarı metal"
+msgstr "Metalloid"
+
+msgid "Ametal"
+msgstr "Nonmetal"
+
+msgid "Halojen"
+msgstr "Halogen"
+
+msgid "Soy gaz"
+msgstr "Noble gas"
+
+msgid "Lantanit"
+msgstr "Lanthanide"
+
+msgid "Aktinit"
+msgstr "Actinide"
+
+msgid "Metal"
+msgstr "Metal"
+
+msgid "Gaz"
+msgstr "Gas"
+
+msgid "Sıvı"
+msgstr "Liquid"
+
+msgid "Katı"
+msgstr "Solid"
+
+msgid "Yatay düzlem"
+msgstr "Horizontal plane"
+
+msgid "Eğik düzlem"
+msgstr "Inclined plane"
+
+msgid "Vektör toplama"
+msgstr "Vector addition"
+
+msgid "1 kare = 1 birim"
+msgstr "1 square = 1 unit"
+
+msgid "Bileşke sıfır: vektörler birbirini dengeliyor"
+msgstr "Resultant is zero: the vectors balance each other"
+
+msgid "Bileşke R = {} birim"
+msgstr "Resultant R = {} units"
+
+msgid "   açı = {}°"
+msgstr "   angle = {}°"
+
+msgid "Cisim yerden kalkar (F_y > G)"
+msgstr "The object lifts off the ground (F_y > G)"
+
+msgid "Cisim duruyor (f_{{s,en çok}} = {} N)"
+msgstr "The object is at rest (f_{{s,max}} = {} N)"
+
+msgid "Cisim hızlanıyor"
+msgstr "The object is speeding up"
+
+msgid "Net kuvvet: {} N"
+msgstr "Net force: {} N"
+
+msgid "İvme: {} m/s^2"
+msgstr "Acceleration: {} m/s^2"
+
+msgid "Sürtünme: {} N ({})"
+msgstr "Friction: {} N ({})"
+
+msgid "Tepki kuvveti: {} N"
+msgstr "Normal force: {} N"
+
+msgid "Kuvvet ve vektörler"
+msgstr "Force and vectors"
+
+msgid "Okların uçlarını parmakla sürükleyin"
+msgstr "Drag the tips of the arrows with your finger"
+
+msgid "+ Vektör"
+msgstr "+ Vector"
+
+msgid "− Vektör"
+msgstr "− Vector"
+
+msgid "Uç uca"
+msgstr "Head to tail"
+
+msgid "Paralelkenar"
+msgstr "Parallelogram"
+
+msgid "Paralelkenar yöntemi iki vektörle"
+msgstr "The parallelogram method is drawn with two"
+
+msgid "çizilir; şimdilik uç uca gösteriliyor."
+msgstr "vectors; for now it is shown head to tail."
+
+msgid "Bileşke, ilk vektörün başlangıcından"
+msgstr "The resultant is the vector drawn from the start"
+
+msgid "son vektörün ucuna çizilen vektördür."
+msgstr "of the first vector to the tip of the last one."
+
+msgid "Bileşenler"
+msgstr "Components"
+
+msgid "Boyle (P·V)"
+msgstr "Boyle (P·V)"
+
+msgid "Charles (V/T)"
+msgstr "Charles (V/T)"
+
+msgid "Gay-Lussac (P/T)"
+msgstr "Gay-Lussac (P/T)"
+
+msgid "Avogadro (V/n)"
+msgstr "Avogadro (V/n)"
+
+msgid "İdeal gaz: PV = nRT"
+msgstr "Ideal gas: PV = nRT"
+
+msgid "P sabit"
+msgstr "P constant"
+
+msgid "V sabit"
+msgstr "V constant"
+
+msgid "T sabit"
+msgstr "T constant"
+
+msgid "P·V = sabit"
+msgstr "P·V = constant"
+
+msgid "V/T = sabit"
+msgstr "V/T = constant"
+
+msgid "P/T = sabit"
+msgstr "P/T = constant"
+
+msgid "V/n = sabit"
+msgstr "V/n = constant"
+
+msgid "Boyle yasası"
+msgstr "Boyle's law"
+
+msgid "Charles yasası"
+msgstr "Charles's law"
+
+msgid "Gay-Lussac yasası"
+msgstr "Gay-Lussac's law"
+
+msgid "Avogadro yasası"
+msgstr "Avogadro's law"
+
+msgid "İdeal gaz denklemi"
+msgstr "Ideal gas equation"
+
+msgid "P·V = {} atm·L (sabit)"
+msgstr "P·V = {} atm·L (constant)"
+
+msgid "T ve n sabitken P ile V ters orantılı."
+msgstr "At constant T and n, P and V are inversely proportional."
+
+msgid "V/T = {} L/K (sabit)"
+msgstr "V/T = {} L/K (constant)"
+
+msgid "P ve n sabitken V ile T doğru orantılı."
+msgstr "At constant P and n, V and T are directly proportional."
+
+msgid "P/T = {} atm/K (sabit)"
+msgstr "P/T = {} atm/K (constant)"
+
+msgid "V ve n sabitken P ile T doğru orantılı."
+msgstr "At constant V and n, P and T are directly proportional."
+
+msgid "V/n = {} L/mol (sabit)"
+msgstr "V/n = {} L/mol (constant)"
+
+msgid "Eşit hacimde eşit sayıda tanecik."
+msgstr "Equal volumes hold equal numbers of particles."
+
+msgid "NŞA (0 °C, 1 atm): 1 mol = 22,4 L"
+msgstr "STP (0 °C, 1 atm): 1 mol = 22.4 L"
+
+msgid "Gaz yasaları"
+msgstr "Gas laws"
+
+msgid "°C göster"
+msgstr "Show °C"
+
+msgid "Grafik"
+msgstr "Graph"
+
+msgid "Tahtadan oku"
+msgstr "Read from the board"
+
+msgid "Önceki tahta açıldı"
+msgstr "Previous board opened"
+
+msgid "Önceki tahta yok"
+msgstr "There is no previous board"
+
+msgid "Önceki tahta açılamadı"
+msgstr "Could not open the previous board"
+
+msgid "PDF açılıyor…"
+msgstr "Opening PDF…"
+
+msgid "yükleyici durdu"
+msgstr "the loader stopped"
+
+msgid "PDF açıldı"
+msgstr "PDF opened"
+
+msgid "PDF açılamadı"
+msgstr "Could not open the PDF"
+
+msgid "Ekran yeni sayfaya alındı"
+msgstr "The screen was placed on a new page"
+
+msgid "Ekran alınamadı"
+msgstr "Could not capture the screen"
+
+msgid "Sorunun çevresine bir dikdörtgen çizin"
+msgstr "Draw a rectangle around the question"
+
+msgid "Tarayıcı açılamadı"
+msgstr "Could not open the browser"
+
+msgid "Almak istediğiniz alanın çevresine bir dikdörtgen çizin"
+msgstr "Draw a rectangle around the area you want"
+
+msgid "Bu sayfada PDF yok · önce Aç'tan bir PDF açın"
+msgstr "There is no PDF on this page · first open a PDF from Open"
+
+msgid "Sayfa silindi · geri almak için Aç → Önceki tahta"
+msgstr "Page deleted · to undo: Open → Previous board"
+
+msgid "Bu sayfayı silmek için tekrar dokunun"
+msgstr "Touch again to delete this page"
+
+msgid "Yeni tahta"
+msgstr "New board"
+
+msgid "Yeni tahta için tekrar dokunun"
+msgstr "Touch again for a new board"
+
+msgid "PDF kaydedildi: Belgeler/tahta-pdf"
+msgstr "PDF saved: Documents/tahta-pdf"
+
+msgid "PDF kaydedilemedi"
+msgstr "Could not save the PDF"
+
+msgid "Formülün çevresine bir dikdörtgen çizin"
+msgstr "Draw a rectangle around the formula"
+
+msgid "Önce bir fonksiyon yazın"
+msgstr "Type a function first"
+
+msgid "Grafik tahtaya eklendi · sürükleyerek taşıyın"
+msgstr "Graph added to the board · drag to move it"
+
+msgid "Cisim tahtaya eklendi · sürükleyerek taşıyın"
+msgstr "Solid added to the board · drag to move it"
+
+msgid "{} tahtaya eklendi · sürükleyerek taşıyın"
+msgstr "{} added to the board · drag to move it"
+
+msgid "{} tahtaya eklendi · köşeden boyutlandırın"
+msgstr "{} added to the board · resize from the corner"
+
+msgid "Önce devreyi kurun"
+msgstr "Build the circuit first"
+
+msgid "Devre tahtaya eklendi · köşeden boyutlandırın"
+msgstr "Circuit added to the board · resize from the corner"
+
+msgid "Çizim tahtaya eklendi · köşeden boyutlandırın"
+msgstr "Drawing added to the board · resize from the corner"
+
+msgid "Önce hız ya da yükseklik verin"
+msgstr "Give a speed or a height first"
+
+msgid "Denklem tahtaya eklendi · sürükleyerek taşıyın"
+msgstr "Equation added to the board · drag to move it"
+
+msgid "Önce denklemi düzeltin: denkleştirilemedi"
+msgstr "Correct the equation first: it can't be balanced"
+
+msgid "Molekül tahtaya eklendi · sürükleyerek taşıyın"
+msgstr "Molecule added to the board · drag to move it"
+
+msgid "Atom modeli tahtaya eklendi · sürükleyerek taşıyın"
+msgstr "Atomic model added to the board · drag to move it"
+
+msgid "Okundu: y = {}"
+msgstr "Read: y = {}"
+
+msgid "Okundu: {} · tuşlarla düzeltin"
+msgstr "Read: {} · correct it with the keys"
+
+msgid "Çerçevede yazı bulunamadı"
+msgstr "No writing found in the frame"
+
+msgid "Çerçeve PDF sayfasının dışında"
+msgstr "The frame is outside the PDF page"
+
+msgid "Alan yeni sayfaya alındı · köşelerden boyutlandırın"
+msgstr "The area was placed on a new page · resize from the corners"
+
+msgid "Deney tüpü"
+msgstr "Test tube"
+
+msgid "Beher"
+msgstr "Beaker"
+
+msgid "Erlenmayer"
+msgstr "Erlenmeyer flask"
+
+msgid "Balon joje"
+msgstr "Volumetric flask"
+
+msgid "Dereceli silindir"
+msgstr "Measuring cylinder"
+
+msgid "Büret"
+msgstr "Burette"
+
+msgid "Pipet"
+msgstr "Pipette"
+
+msgid "Huni"
+msgstr "Funnel"
+
+msgid "Ayırma hunisi"
+msgstr "Separating funnel"
+
+msgid "Bunsen beki"
+msgstr "Bunsen burner"
+
+msgid "Üç ayak ve tel kafes"
+msgstr "Tripod and gauze"
+
+msgid "Termometre"
+msgstr "Thermometer"
+
+msgid "Damlalık"
+msgstr "Dropper"
+
+msgid "Petri kabı"
+msgstr "Petri dish"
+
+msgid "Havan ve havaneli"
+msgstr "Mortar and pestle"
+
+msgid "Spor (destek)"
+msgstr "Stand"
+
+msgid "Dibi yuvarlak balon"
+msgstr "Round-bottom flask"
+
+msgid "Titrasyon düzeneği"
+msgstr "Titration setup"
+
+msgid "Isıtma düzeneği"
+msgstr "Heating setup"
+
+msgid "Süzme düzeneği"
+msgstr "Filtration setup"
+
+msgid "Laboratuvar malzemeleri"
+msgstr "Laboratory equipment"
+
+msgid "Sıvı düzeyi"
+msgstr "Liquid level"
+
+msgid "Adını altına yaz"
+msgstr "Write its name below"
+
+msgid "Tahta — Dijital Beyaz Tahta"
+msgstr "Tahta — Digital Whiteboard"
+
+msgid "xdg-open çalıştırılamadı"
+msgstr "could not run xdg-open"
+
+msgid "BacakOS compositor'üne bağlanılamadı"
+msgstr "could not connect to the BacakOS compositor"
+
+msgid "pencereler alınamadı"
+msgstr "could not get the windows"
+
+msgid "ekran görüntüsü alınamadı"
+msgstr "could not take a screenshot"
+
+msgid "{} açılamadı"
+msgstr "could not open {}"
+
+msgid "PNG okunamadı"
+msgstr "could not read the PNG"
+
+msgid "PNG çözülemedi"
+msgstr "could not decode the PNG"
+
+msgid "beklenmeyen PNG renk türü"
+msgstr "unexpected PNG colour type"
+
+msgid "Doğrusal"
+msgstr "Linear"
+
+msgid "Apolar"
+msgstr "Nonpolar"
+
+msgid "HCl"
+msgstr "HCl"
+
+msgid "Hidrojen klorür"
+msgstr "Hydrogen chloride"
+
+msgid "Polar"
+msgstr "Polar"
+
+msgid "Kırık doğru (açısal)"
+msgstr "Bent (angular)"
+
+msgid "sp³"
+msgstr "sp³"
+
+msgid "Amonyak"
+msgstr "Ammonia"
+
+msgid "Üçgen piramit"
+msgstr "Trigonal pyramidal"
+
+msgid "Metan"
+msgstr "Methane"
+
+msgid "Düzgün dörtyüzlü"
+msgstr "Tetrahedral"
+
+msgid "Karbon dioksit"
+msgstr "Carbon dioxide"
+
+msgid "Berilyum klorür"
+msgstr "Beryllium chloride"
+
+msgid "Bor triflorür"
+msgstr "Boron trifluoride"
+
+msgid "Düzlem üçgen"
+msgstr "Trigonal planar"
+
+msgid "sp²"
+msgstr "sp²"
+
+msgid "Fosfor pentaklorür"
+msgstr "Phosphorus pentachloride"
+
+msgid "Üçgen çift piramit"
+msgstr "Trigonal bipyramidal"
+
+msgid "90° ve 120°"
+msgstr "90° and 120°"
+
+msgid "sp³d"
+msgstr "sp³d"
+
+msgid "Kükürt hekzaflorür"
+msgstr "Sulfur hexafluoride"
+
+msgid "Düzgün sekizyüzlü"
+msgstr "Octahedral"
+
+msgid "sp³d²"
+msgstr "sp³d²"
+
+msgid "Eten (etilen)"
+msgstr "Ethene (ethylene)"
+
+msgid "Düzlem üçgen (her C)"
+msgstr "Trigonal planar (each C)"
+
+msgid "Etin (asetilen)"
+msgstr "Ethyne (acetylene)"
+
+msgid "Benzen"
+msgstr "Benzene"
+
+msgid "Düzlem altıgen"
+msgstr "Planar hexagon"
+
+msgid "NaCl"
+msgstr "NaCl"
+
+msgid "Sodyum klorür kristali"
+msgstr "Sodium chloride crystal"
+
+msgid "Kübik örgü"
+msgstr "Cubic lattice"
+
+msgid "İyonik"
+msgstr "Ionic"
+
+msgid "Boşluk dolduran"
+msgstr "Space-filling"
+
+msgid "Bağ açısı"
+msgstr "Bond angle"
+
+msgid "Elektron çiftleri"
+msgstr "Electron pairs"
+
+msgid "Kendi kendine dön"
+msgstr "Spin by itself"
+
+msgid " ve "
+msgstr " and "
+
+msgid "Molekül"
+msgstr "Molecule"
+
+msgid "Döndürmek için sürükleyin"
+msgstr "Drag to rotate"
+
+msgid "Geometri"
+msgstr "Geometry"
+
+msgid "VSEPR"
+msgstr "VSEPR"
+
+msgid "Hibritleşme"
+msgstr "Hybridisation"
+
+msgid "Polarlık"
+msgstr "Polarity"
+
+msgid "Yeni Ay"
+msgstr "New Moon"
+
+msgid "İlk Dördün"
+msgstr "First Quarter"
+
+msgid "Dolunay"
+msgstr "Full Moon"
+
+msgid "Son Dördün"
+msgstr "Last Quarter"
+
+msgid "Hilal"
+msgstr "Crescent"
+
+msgid "Şişkin Ay"
+msgstr "Gibbous Moon"
+
+msgid "Evreler"
+msgstr "Phases"
+
+msgid "Eş zamanlı dönme"
+msgstr "Synchronous rotation"
+
+msgid "Tutulmalar"
+msgstr "Eclipses"
+
+msgid "Gelgit"
+msgstr "Tides"
+
+msgid "Dönmeseydi"
+msgstr "If it didn't rotate"
+
+msgid "Gölge adları"
+msgstr "Shadow names"
+
+msgid "Güneş etkisi"
+msgstr "Effect of the Sun"
+
+msgid "(büyüyen)"
+msgstr "(waxing)"
+
+msgid "(küçülen)"
+msgstr "(waning)"
+
+msgid "Ay'ın yaşı {} gün"
+msgstr "Age of the Moon {} days"
+
+msgid "Güney yarım küreden"
+msgstr "From the southern hemisphere"
+
+msgid "Türkiye'den görünüş"
+msgstr "Seen from Türkiye"
+
+msgid "dönmeseydi"
+msgstr "if it didn't rotate"
+
+msgid "Kırmızı işaret Ay'ın"
+msgstr "The red mark is always on"
+
+msgid "hep aynı yüzü."
+msgstr "the same face of the Moon."
+
+msgid "Dolanma: 27,3 gün"
+msgstr "Orbit: 27.3 days"
+
+msgid "Dönme: 27,3 gün"
+msgstr "Rotation: 27.3 days"
+
+msgid "Süreler eşit: Dünya'dan"
+msgstr "The times are equal: the same face"
+
+msgid "hep aynı yüz görünür."
+msgstr "is always seen from the Earth."
+
+msgid "{} gün"
+msgstr "{} days"
+
+msgid "Güneş tutulması (Yeni Ay)"
+msgstr "Solar eclipse (New Moon)"
+
+msgid "Tam gölge"
+msgstr "Umbra"
+
+msgid "Yarı gölge"
+msgstr "Penumbra"
+
+msgid "Ay tutulması (Dolunay)"
+msgstr "Lunar eclipse (Full Moon)"
+
+msgid "Düğüm"
+msgstr "Node"
+
+msgid "Ay'ın yörüngesi (5° eğik)"
+msgstr "Orbit of the Moon (tilted 5°)"
+
+msgid "Dünya'nın yörünge düzlemi"
+msgstr "Orbital plane of the Earth"
+
+msgid "Kabarma"
+msgstr "High tide"
+
+msgid "Alçalma"
+msgstr "Low tide"
+
+msgid "{} - {} gün"
+msgstr "{} - {} days"
+
+msgid "Ölçeksiz, abartılı"
+msgstr "Not to scale, exaggerated"
+
+msgid "{} · aydınlık %{}"
+msgstr "{} · {}% lit"
+
+msgid "Doğuş ≈ {} · en yüksek ≈ {}"
+msgstr "Rises ≈ {} · highest ≈ {}"
+
+msgid "Batış ≈ {} (yaklaşık)"
+msgstr "Sets ≈ {} (approx.)"
+
+msgid "Ay'ın hep yarısı aydınlıktır; Dünya'dan"
+msgstr "Half of the Moon is always lit; how much of"
+
+msgid "bu yarının ne kadarı görünür, evreyi o"
+msgstr "this half is seen from the Earth decides"
+
+msgid "belirler. Evreler 29,5 günde tekrarlanır."
+msgstr "the phase. Phases repeat every 29.5 days."
+
+msgid "Ay her gün ~50 dk geç doğar."
+msgstr "The Moon rises ~50 min later each day."
+
+msgid "Yörüngede {} gün (27,3 günde bir tur)"
+msgstr "Day {} of the orbit (one turn in 27.3 days)"
+
+msgid "Ay kendi ekseni çevresinde de 27,3"
+msgstr "The Moon also turns on its own axis in"
+
+msgid "günde döner: eş zamanlı dönme."
+msgstr "27.3 days: synchronous rotation."
+
+msgid "Bu yüzden Ay'ın arka yüzü Dünya'dan"
+msgstr "That is why the far side of the Moon is"
+
+msgid "hiç görülmez."
+msgstr "never seen from the Earth."
+
+msgid "Evreler 29,5 günde tekrarlanır: bu sürede"
+msgstr "Phases repeat every 29.5 days: meanwhile"
+
+msgid "Dünya da Güneş çevresinde ilerler."
+msgstr "the Earth also moves around the Sun."
+
+msgid "Ay, yörünge düzleminden {}° {}"
+msgstr "Moon and the orbital plane: {}° {}"
+
+msgid "yukarıda"
+msgstr "above"
+
+msgid "aşağıda"
+msgstr "below"
+
+msgid "(düğümde)"
+msgstr "(at the node)"
+
+msgid "Yeni Ay: {}"
+msgstr "New Moon: {}"
+
+msgid "Dolunay: {}"
+msgstr "Full Moon: {}"
+
+msgid "Ay'ın yörüngesi 5° eğik olduğundan çoğu"
+msgstr "As the Moon's orbit is tilted 5°, at most New"
+
+msgid "Yeni Ay ve Dolunay'da Ay gölgenin altından"
+msgstr "and Full Moons the Moon passes below or"
+
+msgid "ya da üstünden geçer. Tutulma için Ay"
+msgstr "above the shadow. For an eclipse the Moon"
+
+msgid "düğüm noktalarından birine yakın olmalı."
+msgstr "must be close to one of the nodes."
+
+msgid "En büyük gelgit: Ay ve Güneş aynı doğrultuda"
+msgstr "Spring tide: Moon and Sun in line"
+
+msgid "En küçük gelgit: Ay ve Güneş dik açıda"
+msgstr "Neap tide: Moon and Sun at a right angle"
+
+msgid "Ara gelgit"
+msgstr "Intermediate tide"
+
+msgid "Ay'ın çekimi Dünya'nın iki yanında"
+msgstr "The Moon's gravity raises the water on both"
+
+msgid "suyu kabartır: günde 2 kabarma, 2 alçalma"
+msgstr "sides of the Earth: 2 high and 2 low tides"
+
+msgid "(yaklaşık 12 sa 25 dk arayla)."
+msgstr "a day (about 12 h 25 min apart)."
+
+msgid "Güneş'in etkisi Ay'ınkinin yarısı kadardır."
+msgstr "The Sun's effect is half that of the Moon."
+
+msgid "Gelgit her gün ~50 dk gecikir."
+msgstr "Tides come ~50 min later each day."
+
+msgid "Gün {}"
+msgstr "Day {}"
+
+msgid "Ay'ın yaşı {}"
+msgstr "Age of the Moon {}"
+
+msgid "Yükseklik {}°"
+msgstr "Height {}°"
+
+msgid "Ay'ın hareketleri"
+msgstr "Motions of the Moon"
+
+msgid "tutulma olmaz"
+msgstr "no eclipse"
+
+msgid "tam Güneş tutulması"
+msgstr "total solar eclipse"
+
+msgid "parçalı Güneş tutulması"
+msgstr "partial solar eclipse"
+
+msgid "tam Ay tutulması"
+msgstr "total lunar eclipse"
+
+msgid "parçalı Ay tutulması"
+msgstr "partial lunar eclipse"
+
+msgid "yarı gölge tutulması"
+msgstr "penumbral eclipse"
+
+msgid "Güneş"
+msgstr "Sun"
+
+msgid "Serbest düşme"
+msgstr "Free fall"
+
+msgid "Düşey atış"
+msgstr "Vertical throw"
+
+msgid "Yatay atış"
+msgstr "Horizontal throw"
+
+msgid "Eğik atış"
+msgstr "Projectile motion"
+
+msgid "Mars"
+msgstr "Mars"
+
+msgid "Jüpiter"
+msgstr "Jupiter"
+
+msgid "Hız ya da yükseklik verin"
+msgstr "Give a speed or a height"
+
+msgid "Atış hareketleri"
+msgstr "Throwing motions"
+
+msgid "×{} hızlı"
+msgstr "×{} speed"
+
+msgid "Gezegen: {}  (g = {} m/s²)"
+msgstr "Planet: {}  (g = {} m/s²)"
+
+msgid "Uçuş süresi: {} s"
+msgstr "Flight time: {} s"
+
+msgid "Menzil: {} m"
+msgstr "Range: {} m"
+
+msgid "En yüksek nokta: {} m"
+msgstr "Highest point: {} m"
+
+msgid "Yere çarpma hızı: {} m/s"
+msgstr "Impact speed: {} m/s"
+
+msgid "Hız vektörleri"
+msgstr "Velocity vectors"
+
+msgid "Eşit zaman"
+msgstr "Equal time steps"
+
+msgid "Grafikler"
+msgstr "Graphs"
+
+msgid "Önceki tahta"
+msgstr "Previous board"
+
+msgid "Yedek · {}"
+msgstr "Backup · {}"
+
+msgid "Aç"
+msgstr "Open"
+
+msgid "PDF bulunamadı"
+msgstr "No PDF found"
+
+msgid "Belgeler, İndirilenler, Masaüstü ve USB bellekte aranır"
+msgstr "Documents, Downloads, Desktop and USB drives are searched"
+
+msgid "Belgeler"
+msgstr "Documents"
+
+msgid "İndirilenler"
+msgstr "Downloads"
+
+msgid "Masaüstü"
+msgstr "Desktop"
+
+msgid "USB: {}"
+msgstr "USB: {}"
+
+msgid "Düz ayna"
+msgstr "Plane mirror"
+
+msgid "Çukur ayna"
+msgstr "Concave mirror"
+
+msgid "Tümsek ayna"
+msgstr "Convex mirror"
+
+msgid "İnce kenarlı mercek"
+msgstr "Convex lens"
+
+msgid "Kalın kenarlı mercek"
+msgstr "Concave lens"
+
+msgid "Kırılma"
+msgstr "Refraction"
+
+msgid "Hava"
+msgstr "Air"
+
+msgid "Cam"
+msgstr "Glass"
+
+msgid "Elmas"
+msgstr "Diamond"
+
+msgid "Görüntü oluşmaz (ışınlar paralel)"
+msgstr "No image forms (the rays are parallel)"
+
+msgid "cisimle aynı boyda"
+msgstr "same size as the object"
+
+msgid "cisimden büyük"
+msgstr "larger than the object"
+
+msgid "cisimden küçük"
+msgstr "smaller than the object"
+
+msgid "Gerçek"
+msgstr "Real"
+
+msgid "Sanal"
+msgstr "Virtual"
+
+msgid "düz"
+msgstr "upright"
+
+msgid "Görüntü çerçevenin dışında"
+msgstr "The image is outside the frame"
+
+msgid "Tam yansıma"
+msgstr "Total internal reflection"
+
+msgid "Kırılma açısı: θ_2 = {}°"
+msgstr "Angle of refraction: θ_2 = {}°"
+
+msgid "Çok yoğun ortama geçiyor: normale yaklaşır"
+msgstr "Enters a denser medium: bends towards the normal"
+
+msgid "Az yoğun ortama geçiyor: normalden uzaklaşır"
+msgstr "Enters a less dense medium: bends away from the normal"
+
+msgid "Aynı ortam: kırılmadan geçer"
+msgstr "Same medium: passes without refraction"
+
+msgid "Tam yansıma: ışın kırılmadan geri döner"
+msgstr "Total internal reflection: the ray turns back without refraction"
+
+msgid "Sınır açısı: θ_s = {}°"
+msgstr "Critical angle: θ_c = {}°"
+
+msgid "Sınır açısı yok (ışık çok yoğun ortama geçiyor)"
+msgstr "No critical angle (light enters a denser medium)"
+
+msgid "Cisim odakta: görüntü oluşmaz,"
+msgstr "Object at the focus: no image forms,"
+
+msgid "yansıyan/kırılan ışınlar paraleldir."
+msgstr "the reflected/refracted rays are parallel."
+
+msgid "Görüntü uzaklığı: d' = {} cm"
+msgstr "Image distance: d' = {} cm"
+
+msgid "Görüntü boyu: h' = {} cm"
+msgstr "Image height: h' = {} cm"
+
+msgid "Büyütme: {}"
+msgstr "Magnification: {}"
+
+msgid "Optik"
+msgstr "Optics"
+
+msgid "Gelen ışını parmakla döndürün"
+msgstr "Turn the incoming ray with your finger"
+
+msgid "Cismi gövdesinden ya da ucundan sürükleyin"
+msgstr "Drag the object by its body or its tip"
+
+msgid "Üst ortam"
+msgstr "Upper medium"
+
+msgid "Alt ortam"
+msgstr "Lower medium"
+
+msgid "Düz aynada odak yoktur"
+msgstr "A plane mirror has no focus"
+
+msgid "Işınlar"
+msgstr "Rays"
+
+msgid "sayfa sayısı okunamadı"
+msgstr "could not read the number of pages"
+
+msgid "sayfa {} yüklenemedi"
+msgstr "could not load page {}"
+
+msgid "sayfa {} render edilemedi"
+msgstr "could not render page {}"
+
+msgid "PDF yolu UTF-8 değil"
+msgstr "the PDF path is not UTF-8"
+
+msgid "sayfa yüklenemedi"
+msgstr "could not load the page"
+
+msgid "sayfa boyutu okunamadı"
+msgstr "could not read the page size"
+
+msgid "boş bölge"
+msgstr "empty area"
+
+msgid "bölge çizilemedi"
+msgstr "could not draw the area"
+
+msgid "Sınıflar"
+msgstr "Classes"
+
+msgid "Metal / ametal"
+msgstr "Metal / nonmetal"
+
+msgid "Bloklar"
+msgstr "Blocks"
+
+msgid "s bloku"
+msgstr "s block"
+
+msgid "p bloku"
+msgstr "p block"
+
+msgid "d bloku"
+msgstr "d block"
+
+msgid "f bloku"
+msgstr "f block"
+
+msgid "{} ({}) · {}. periyot"
+msgstr "{} ({}) · period {}"
+
+msgid "{} · {}. periyot"
+msgstr "{} · period {}"
+
+msgid "Lantanitler"
+msgstr "Lanthanides"
+
+msgid "Aktinitler"
+msgstr "Actinides"
+
+msgid "Atom numarası"
+msgstr "Atomic number"
+
+msgid "Atom kütlesi"
+msgstr "Atomic mass"
+
+msgid "Grup"
+msgstr "Group"
+
+msgid "Blok"
+msgstr "Block"
+
+msgid "Hal (25 °C)"
+msgstr "State (25 °C)"
+
+msgid "Bilinmiyor"
+msgstr "Unknown"
+
+msgid "Elektronegatiflik"
+msgstr "Electronegativity"
+
+msgid "Proton / nötron"
+msgstr "Protons / neutrons"
+
+msgid "Periyodik tablo"
+msgstr "Periodic table"
+
+msgid "Elektron dizilimi"
+msgstr "Electron configuration"
+
+msgid "{} oluşturulamadı"
+msgstr "could not create {}"
+
+msgid "{} okunamadı"
+msgstr "could not read {}"
+
+msgid "tahta.bin açılamadı"
+msgstr "could not open tahta.bin"
+
+msgid "{} yazılamadı"
+msgstr "could not write {}"
+
+msgid "tahta dosyası değil ya da desteklenmeyen sürüm"
+msgstr "not a tahta file or an unsupported version"
+
+msgid "dosya beklenenden kısa"
+msgstr "the file is shorter than expected"
+
+msgid "Türkiye 1990"
+msgstr "Türkiye 1990"
+
+msgid "Türkiye 2023"
+msgstr "Türkiye 2023"
+
+msgid "Niger"
+msgstr "Niger"
+
+msgid "Hindistan"
+msgstr "India"
+
+msgid "Almanya"
+msgstr "Germany"
+
+msgid "Japonya"
+msgstr "Japan"
+
+msgid "Genişleyen piramit (genç nüfus)"
+msgstr "Expanding pyramid (young population)"
+
+msgid "Daralan piramit (yaşlı nüfus)"
+msgstr "Constrictive pyramid (old population)"
+
+msgid "Geçiş: taban daralmaya başlamış"
+msgstr "Transition: the base has started to narrow"
+
+msgid "Durağan piramit"
+msgstr "Stationary pyramid"
+
+msgid "1. evre: yüksek durağan"
+msgstr "Stage 1: high stationary"
+
+msgid "Doğum ve ölüm çok yüksek, nüfus yavaş artar."
+msgstr "Births and deaths are very high, the population grows slowly."
+
+msgid "2. evre: erken genişleme"
+msgstr "Stage 2: early expanding"
+
+msgid "Sağlık ve beslenme iyileşir, ölüm hızla düşer."
+msgstr "Health and nutrition improve, deaths fall fast."
+
+msgid "3. evre: geç genişleme"
+msgstr "Stage 3: late expanding"
+
+msgid "Kentleşme, eğitim: doğum da düşmeye başlar."
+msgstr "Urbanisation, education: births start to fall too."
+
+msgid "4. evre: düşük durağan"
+msgstr "Stage 4: low stationary"
+
+msgid "Doğum ve ölüm düşük, nüfus artışı durur."
+msgstr "Births and deaths are low, population growth stops."
+
+msgid "5. evre: azalma"
+msgstr "Stage 5: decline"
+
+msgid "Doğum ölümün altına iner, nüfus yaşlanır, azalır."
+msgstr "Births fall below deaths, the population ages and shrinks."
+
+msgid "{} nüfus piramidi"
+msgstr "Population pyramid of {}"
+
+msgid "Demografik dönüşüm"
+msgstr "Demographic transition"
+
+msgid "{} (düzenlendi)"
+msgstr "{} (edited)"
+
+msgid "%{}"
+msgstr "{}%"
+
+msgid "Doğum hızı"
+msgstr "Birth rate"
+
+msgid "Ölüm hızı"
+msgstr "Death rate"
+
+msgid "Nüfus"
+msgstr "Population"
+
+msgid "doğum"
+msgstr "births"
+
+msgid "ölüm"
+msgstr "deaths"
+
+msgid "nüfus"
+msgstr "population"
+
+msgid "Genç (0-14) %{} · yaşlı (65+) %{}"
+msgstr "Young (0-14) {}% · old (65+) {}%"
+
+msgid "Çalışma çağı (15-64) %{}"
+msgstr "Working age (15-64) {}%"
+
+msgid "Bağımlılık oranı: {} (100 çalışana)"
+msgstr "Dependency ratio: {} (per 100 workers)"
+
+msgid "Ortanca yaş ≈ {}"
+msgstr "Median age ≈ {}"
+
+msgid "Yaklaşık değerler."
+msgstr "Approximate values."
+
+msgid "Çubuğu parmakla uzatın ya da kısaltın."
+msgstr "Lengthen or shorten a bar with your finger."
+
+msgid "Doğum hızı ‰{} · ölüm hızı ‰{}"
+msgstr "Birth rate {}‰ · death rate {}‰"
+
+msgid "Doğal artış ‰{} (%{})"
+msgstr "Natural increase {}‰ ({}%)"
+
+msgid "Sağdaki şematik piramit bu hızlardan üretildi."
+msgstr "The schematic pyramid on the right is made from these rates."
+
+msgid "Türkiye bugün 3. evreden 4. evreye"
+msgstr "Türkiye is now moving from stage 3 to"
+
+msgid "geçmektedir; Japonya 5. evrededir."
+msgstr "stage 4; Japan is in stage 5."
+
+msgid "Nüfus piramidi"
+msgstr "Population pyramid"
+
+msgid "Evre {}"
+msgstr "Stage {}"
+
+msgid "Düzenle: açık"
+msgstr "Edit: on"
+
+msgid "Erkek %"
+msgstr "Male %"
+
+msgid "Kadın %"
+msgstr "Female %"
+
+msgid "Parantez kapanmamış"
+msgstr "Unclosed parenthesis"
+
+msgid "Fazla kapanan parantez"
+msgstr "Extra closing parenthesis"
+
+msgid "Bilinmeyen element: {}"
+msgstr "Unknown element: {}"
+
+msgid "Formülde beklenmeyen işaret: {}"
+msgstr "Unexpected sign in the formula: {}"
+
+msgid "Boş formül"
+msgstr "Empty formula"
+
+msgid "Birden çok ok (→) var"
+msgstr "There is more than one arrow (→)"
+
+msgid "Eksik madde (+ ya da → yanında boşluk)"
+msgstr "Missing substance (space beside + or →)"
+
+msgid "{} yalnız bir tarafta var"
+msgstr "{} is only on one side"
+
+msgid "Denkleştirilemedi"
+msgstr "Can't be balanced"
+
+msgid "Tek bir denkleştirme yok (madde fazla)"
+msgstr "There is no single way to balance it (too many substances)"
+
+msgid "Tepkime denkleştirme ve mol hesabı"
+msgstr "Balancing reactions and mole calculations"
+
+msgid "Denk ✓  "
+msgstr "Balanced ✓  "
+
+msgid "Denklemi yazın ya da hazır bir tepkime seçin, sonra Denkleştir'e dokunun."
+msgstr "Type the equation or choose a ready-made reaction, then touch Balance."
+
+msgid "Denkleştir"
+msgstr "Balance"
+
+msgid "Mol hesabı"
+msgstr "Mole calculation"
+
+msgid "Madde"
+msgstr "Substance"
+
+msgid "kütle (g)"
+msgstr "mass (g)"
+
+msgid "Miktarı bilinen maddeye dokunup değeri yazın."
+msgstr "Touch the substance whose amount is known and type the value."
+
+msgid "Önce denklemi denkleştirin."
+msgstr "Balance the equation first."
+
+msgid "Küp"
+msgstr "Cube"
+
+msgid "Dikdörtgenler pr."
+msgstr "Rectangular pr."
+
+msgid "Üçgen prizma"
+msgstr "Triangular prism"
+
+msgid "Altıgen prizma"
+msgstr "Hexagonal prism"
+
+msgid "Kare piramit"
+msgstr "Square pyramid"
+
+msgid "Dörtyüzlü"
+msgstr "Tetrahedron"
+
+msgid "Silindir"
+msgstr "Cylinder"
+
+msgid "Koni"
+msgstr "Cone"
+
+msgid "Küre"
+msgstr "Sphere"
+
+msgid "Yatay kesit"
+msgstr "Horizontal section"
+
+msgid "Dikey kesit"
+msgstr "Vertical section"
+
+msgid "Kesiti kaldır"
+msgstr "Remove the section"
+
+msgid "Harfler"
+msgstr "Letters"
+
+msgid "ABCDEFGHIJKL"
+msgstr "ABCDEFGHIJKL"
+
+msgid "Eşkenar üçgen"
+msgstr "Equilateral triangle"
+
+msgid "İkizkenar dik üçgen"
+msgstr "Isosceles right triangle"
+
+msgid "İkizkenar üçgen"
+msgstr "Isosceles triangle"
+
+msgid "Dik üçgen"
+msgstr "Right triangle"
+
+msgid "Çeşitkenar üçgen"
+msgstr "Scalene triangle"
+
+msgid "Kare"
+msgstr "Square"
+
+msgid "Dikdörtgen"
+msgstr "Rectangle"
+
+msgid "Eşkenar dörtgen"
+msgstr "Rhombus"
+
+msgid "Yamuk"
+msgstr "Trapezium"
+
+msgid "Dörtgen"
+msgstr "Quadrilateral"
+
+msgid "beşgen"
+msgstr "pentagon"
+
+msgid "altıgen"
+msgstr "hexagon"
+
+msgid "{}-gen"
+msgstr "{}-gon"
+
+msgid "Düzgün {}"
+msgstr "Regular {}"
+
+msgid "Bu üç nokta bir doğru üzerinde, başka nokta seçin"
+msgstr "These three points are on one line, choose another point"
+
+msgid "Daire"
+msgstr "Circle"
+
+msgid "Elips parçası"
+msgstr "Part of an ellipse"
+
+msgid "Elips"
+msgstr "Ellipse"
+
+msgid "Parabol"
+msgstr "Parabola"
+
+msgid "Hiperbol"
+msgstr "Hyperbola"
+
+msgid "Cisim ve kesit"
+msgstr "Solids and sections"
+
+msgid "Düzlem"
+msgstr "Plane"
+
+msgid "Sürükle: döndür · Kenara dokun: kesit noktası (3 nokta)"
+msgstr "Drag: rotate · Touch an edge: section point (3 points)"
+
+msgid "Kesit yok"
+msgstr "No section"
+
+msgid "Gerçek şekil"
+msgstr "True shape"
+
+msgid "Sayfa {}"
+msgstr "Page {}"
+
+msgid "Kalem"
+msgstr "Pen"
+
+msgid "El (kaydır)"
+msgstr "Hand (pan)"
+
+msgid "Silgi · tekrar dokun: nesne silgisi"
+msgstr "Eraser · touch again: object eraser"
+
+msgid "Nesne silgisi · tekrar dokun: silgi"
+msgstr "Object eraser · touch again: eraser"
+
+msgid "Pergel"
+msgstr "Compass"
+
+msgid "Kalem türü: tükenmez"
+msgstr "Pen type: ballpoint"
+
+msgid "Kalem türü: kaligrafi"
+msgstr "Pen type: calligraphy"
+
+msgid "Kalem türü: fosforlu"
+msgstr "Pen type: highlighter"
+
+msgid "Kalem türü: lazer işaretçi"
+msgstr "Pen type: laser pointer"
+
+msgid "Renk"
+msgstr "Colour"
+
+msgid "Geri al"
+msgstr "Undo"
+
+msgid "Yinele"
+msgstr "Redo"
+
+msgid "Çift bölge"
+msgstr "Split area"
+
+msgid "Cetvel"
+msgstr "Ruler"
+
+msgid "Gönye"
+msgstr "Set square"
+
+msgid "İletki"
+msgstr "Protractor"
+
+msgid "Hesap makinesi"
+msgstr "Calculator"
+
+msgid "Kronometre"
+msgstr "Stopwatch"
+
+msgid "Zar"
+msgstr "Dice"
+
+msgid "Spot ışığı"
+msgstr "Spotlight"
+
+msgid "Büyüteç"
+msgstr "Magnifier"
+
+msgid "Metin"
+msgstr "Text"
+
+msgid "Fonksiyon grafiği"
+msgstr "Function graph"
+
+msgid "3D cisim ve kesit"
+msgstr "3D solids and sections"
+
+msgid "Tepkime denkleştirme"
+msgstr "Balancing reactions"
+
+msgid "Laboratuvar"
+msgstr "Laboratory"
+
+msgid "Atış hareketi"
+msgstr "Projectile motion"
+
+msgid "Dalgalar ve titreşim"
+msgstr "Waves and vibration"
+
+msgid "Harita ve topoğrafya"
+msgstr "Maps and topography"
+
+msgid "Sor (yapay zekâ)"
+msgstr "Ask (artificial intelligence)"
+
+msgid "EBA'yı tarayıcıda aç"
+msgstr "Open EBA in the browser"
+
+msgid "Ekranı tahtaya al"
+msgstr "Capture the screen to the board"
+
+msgid "PDF alanını yeni sayfaya al"
+msgstr "Put a PDF area on a new page"
+
+msgid "Zemin"
+msgstr "Background"
+
+msgid "Önceki sayfa"
+msgstr "Previous page"
+
+msgid "Sonraki sayfa"
+msgstr "Next page"
+
+msgid "Sayfa"
+msgstr "Page"
+
+msgid "Bu sayfayı sil"
+msgstr "Delete this page"
+
+msgid "PDF olarak kaydet"
+msgstr "Save as PDF"
+
+msgid "Masaüstüne dön"
+msgstr "Return to the desktop"
+
+msgid "Hakkında"
+msgstr "About"
+
+msgid "Geometri: cetvel, gönye, iletki"
+msgstr "Geometry: ruler, set square, protractor"
+
+msgid "Etkinlik: hesap makinesi, kronometre, zar"
+msgstr "Activity: calculator, stopwatch, dice"
+
+msgid "Odak: spot ışığı, büyüteç"
+msgstr "Focus: spotlight, magnifier"
+
+msgid "Kimya"
+msgstr "Chemistry"
+
+msgid "Fizik"
+msgstr "Physics"
+
+msgid "Coğrafya"
+msgstr "Geography"
+
+msgid "Sayfa ve dosya"
+msgstr "Page and file"
+
+msgid "Tepe"
+msgstr "Hill"
+
+msgid "Boyun (geçit)"
+msgstr "Saddle (pass)"
+
+msgid "Sırt"
+msgstr "Ridge"
+
+msgid "Vadi ve akarsu"
+msgstr "Valley and river"
+
+msgid "Plato"
+msgstr "Plateau"
+
+msgid "Volkan ve krater"
+msgstr "Volcano and crater"
+
+msgid "Kıyı"
+msgstr "Coast"
+
+msgid "Çukur (dolin)"
+msgstr "Depression (doline)"
+
+msgid "Plan"
+msgstr "Plan"
+
+msgid "Büyük ölçekli harita"
+msgstr "Large-scale map"
+
+msgid "Orta ölçekli harita"
+msgstr "Medium-scale map"
+
+msgid "Küçük ölçekli harita"
+msgstr "Small-scale map"
+
+msgid "Eş yükselti ve profil"
+msgstr "Contours and profile"
+
+msgid "Ölçek"
+msgstr "Scale"
+
+msgid "Harita"
+msgstr "Map"
+
+msgid "Aralık {} m"
+msgstr "Interval {} m"
+
+msgid "Harita {} cm"
+msgstr "Map {} cm"
+
+msgid "Akarsu"
+msgstr "River"
+
+msgid "Deniz"
+msgstr "Sea"
+
+msgid "Alçak kıyı"
+msgstr "Low coast"
+
+msgid "Falez"
+msgstr "Cliff"
+
+msgid "Ölçek 1/{}   Eş yükselti aralığı {} m"
+msgstr "Scale 1/{}   Contour interval {} m"
+
+msgid "Profil A-B (dikey abartma ×{})"
+msgstr "Profile A-B (vertical exaggeration ×{})"
+
+msgid "Kesir ölçek 1/{}"
+msgstr "Ratio scale 1/{}"
+
+msgid "Haritada 1 cm = gerçekte {} cm = {}"
+msgstr "1 cm on the map = {} cm in reality = {}"
+
+msgid "Çizgi ölçek (1 bölme = 1 cm)"
+msgstr "Bar scale (1 division = 1 cm)"
+
+msgid " (küçültülmüş)"
+msgstr " (reduced)"
+
+msgid "Haritada {} cm{}"
+msgstr "{} cm on the map{}"
+
+msgid "Gerçek uzunluk = {} cm × {} = {}"
+msgstr "Real length = {} cm × {} = {}"
+
+msgid "Büyük ölçekli"
+msgstr "Large scale"
+
+msgid "Orta"
+msgstr "Medium"
+
+msgid "Küçük ölçekli"
+msgstr "Small scale"
+
+msgid "← ayrıntı artar"
+msgstr "← more detail"
+
+msgid "gösterilen alan genişler →"
+msgstr "larger area shown →"
+
+msgid "Türkiye doğu-batı yaklaşık 1.565 km: bu ölçekte haritada {}"
+msgstr "Türkiye is about 1,565 km from east to west: {} on the map at this scale"
+
+msgid "A {} · B {} · fark {} m"
+msgstr "A {} · B {} · difference {} m"
+
+msgid "AB haritada {} cm → gerçekte {}"
+msgstr "AB is {} cm on the map → {} in reality"
+
+msgid "Ortalama eğim = {} / {} = %{}"
+msgstr "Average slope = {} / {} = {}%"
+
+msgid "Profilde en yüksek nokta: {} m"
+msgstr "Highest point on the profile: {} m"
+
+msgid "A'dan B görülür."
+msgstr "B can be seen from A."
+
+msgid "A'dan B görülmez (arada yükselti var)."
+msgstr "B can't be seen from A (higher ground between)."
+
+msgid "Haritada 1 cm² = gerçekte {}"
+msgstr "1 cm² on the map = {} in reality"
+
+msgid "Payda küçüldükçe ölçek büyür,"
+msgstr "The smaller the denominator, the larger the scale:"
+
+msgid "ayrıntı artar, gösterilen alan küçülür."
+msgstr "more detail, smaller area shown."
+
+msgid "Gerçek = Harita × Payda"
+msgstr "Reality = Map × Denominator"
+
+msgid "Renkli"
+msgstr "Coloured"
+
+msgid "Yükselti değerleri"
+msgstr "Elevation values"
+
+msgid "Hazır ölçeklere ya da kaydırıcıya dokunun"
+msgstr "Touch the ready-made scales or the slider"
+
+msgid "Periyodik dalga"
+msgstr "Periodic wave"
+
+msgid "Atma ve yansıma"
+msgstr "Pulse and reflection"
+
+msgid "Su dalgası girişimi"
+msgstr "Water wave interference"
+
+msgid "Yay–kütle"
+msgstr "Spring–mass"
+
+msgid "Basit sarkaç"
+msgstr "Simple pendulum"
+
+msgid "Duran dalga"
+msgstr "Standing wave"
+
+msgid "Parçacık"
+msgstr "Particle"
+
+msgid "Sabit uç"
+msgstr "Fixed end"
+
+msgid "Serbest uç"
+msgstr "Free end"
+
+msgid "Düğüm çizgileri"
+msgstr "Nodal lines"
+
+msgid "Enerji"
+msgstr "Energy"
+
+msgid "Ay (g = 1,6)"
+msgstr "Moon (g = 1.6)"
+
+msgid "Dünya (g = 9,8)"
+msgstr "Earth (g = 9.8)"
+
+msgid "Zarf"
+msgstr "Envelope"
+
+msgid "Gelen atma"
+msgstr "Incident pulse"
+
+msgid "Yansıyan atma"
+msgstr "Reflected pulse"
+
+msgid "{} düğüm çizgisi"
+msgstr "{} nodal lines"
+
+msgid "{} katar çizgisi"
+msgstr "{} antinodal lines"
+
+msgid "Hız: v = λ·f = {} m/s"
+msgstr "Speed: v = λ·f = {} m/s"
+
+msgid "Periyot: T = 1/f = {} s"
+msgstr "Period: T = 1/f = {} s"
+
+msgid "Enine dalga: parçacıklar yukarı aşağı"
+msgstr "Transverse wave: the particles vibrate up and"
+
+msgid "titreşir, dalga sağa ilerler."
+msgstr "down, the wave travels to the right."
+
+msgid "Atmanın hızı: v = {} m/s"
+msgstr "Speed of the pulse: v = {} m/s"
+
+msgid "Sabit uçtan yansıyan atma ters döner."
+msgstr "A pulse reflected from a fixed end is inverted."
+
+msgid "Serbest uçtan yansıyan atma düz döner."
+msgstr "A pulse reflected from a free end stays upright."
+
+msgid "Yansımada hız, genişlik ve genlik"
+msgstr "Speed, width and amplitude don't change in"
+
+msgid "değişmez; üst üste binen atmalar toplanır."
+msgstr "reflection; overlapping pulses add up."
+
+msgid "Dalga hızı: v = λ·f = {} cm/s"
+msgstr "Wave speed: v = λ·f = {} cm/s"
+
+msgid "Düğüm çizgisi: {}   Katar çizgisi: {}"
+msgstr "Nodal lines: {}   Antinodal lines: {}"
+
+msgid "Düğüm: |K_1P − K_2P| = (n − 1/2)λ"
+msgstr "Node: |K_1P − K_2P| = (n − 1/2)λ"
+
+msgid "Katar: |K_1P − K_2P| = nλ"
+msgstr "Antinode: |K_1P − K_2P| = nλ"
+
+msgid "Frekans: f = {} Hz"
+msgstr "Frequency: f = {} Hz"
+
+msgid "v_{{max}} = Aω = {} m/s"
+msgstr "v_{{max}} = Aω = {} m/s"
+
+msgid "Enerji: E = kA^2/2 = {} J"
+msgstr "Energy: E = kA^2/2 = {} J"
+
+msgid "Periyot kütleye ve (küçük açılarda)"
+msgstr "The period doesn't depend on the mass or"
+
+msgid "genliğe bağlı değildir."
+msgstr "(at small angles) on the amplitude."
+
+msgid "Frekans: f = n·v/2L = {} Hz"
+msgstr "Frequency: f = n·v/2L = {} Hz"
+
+msgid "Düğüm (D): {}   Karın (K): {}"
+msgstr "Nodes (D): {}   Antinodes (K): {}"
+
+msgid "Görüntü yavaşlatılmıştır."
+msgstr "Shown in slow motion."
+
+msgid "kuzey"
+msgstr "north"
+
+msgid "kuzeye"
+msgstr "north"
+
+msgid "statik"
+msgstr "static"
+
+msgid "kinetik"
+msgstr "kinetic"
+
+msgid "sabit"
+msgstr "constant"
+
+msgid "ters"
+msgstr "inverted"
+
+msgid "normal"
+msgstr "normal"
+
+msgid "evre"
+msgstr "phase"
+
+msgid "yedigen"
+msgstr "heptagon"
+
+msgid "sekizgen"
+msgstr "octagon"
+
+msgid "deniz"
+msgstr "sea"
+
+msgid "Dijital Beyaz Tahta"
+msgstr "Digital Whiteboard"
+
+msgid "GPU hızlandırmalı, düşük gecikmeli dijital beyaz tahta"
+msgstr "A GPU-accelerated, low-latency digital whiteboard"

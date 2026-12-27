@@ -12,6 +12,7 @@
 //! - "Tahtaya bas" stamps the balanced equation, with each species'
 //!   moles and grams under it when an amount was given.
 
+use bacak_dil::trt;
 use std::collections::BTreeMap;
 
 use glam::Vec2;
@@ -103,11 +104,11 @@ pub fn parse_formula(f: &str) -> Result<BTreeMap<String, u32>, String> {
                     *i += 1;
                 }
                 if !el::ELEMENTS.iter().any(|e| e.0 == sym) {
-                    return Err(format!("Bilinmeyen element: {sym}"));
+                    return Err(trt("Bilinmeyen element: {}", &[&sym]));
                 }
                 BTreeMap::from([(sym, 1)])
             } else {
-                return Err(format!("Formülde beklenmeyen işaret: {c}"));
+                return Err(trt("Formülde beklenmeyen işaret: {}", &[&c]));
             };
             let mut n = 0u32;
             while *i < chars.len() && chars[*i].is_ascii_digit() {
@@ -226,7 +227,7 @@ pub fn balance(eq: &str) -> Result<Balanced, String> {
         let left = counts[..n_left].iter().any(|c| c.contains_key(e));
         let right = counts[n_left..].iter().any(|c| c.contains_key(e));
         if left != right {
-            return Err(format!("{e} yalnız bir tarafta var"));
+            return Err(trt("{} yalnız bir tarafta var", &[&e]));
         }
     }
     // Rows = elements, columns = species (products negative).
@@ -308,7 +309,7 @@ pub fn number(x: f64) -> String {
     let decimals = if x.abs() >= 100.0 { 1 } else if x.abs() >= 1.0 { 2 } else { 3 };
     let s = format!("{x:.decimals$}");
     let s = if s.contains('.') { s.trim_end_matches('0').trim_end_matches('.').to_string() } else { s };
-    s.replace('.', ",")
+    crate::motion::decimal(s)
 }
 
 // --- Panel -------------------------------------------------------------------
@@ -651,7 +652,7 @@ impl Reaction {
                 let (n, m) = am[i];
                 let center = start + (cw + fw) / 2.0;
                 let th = 26.0;
-                for (k, t) in [format!("{} mol", number(n)), format!("{} g", number(m))].iter().enumerate() {
+                for (k, t) in [trt("{} mol", &[&number(n)]), format!("{} g", number(m))].iter().enumerate() {
                     let w = stroke_text_width(t, th);
                     for g in stroke_text(t, Vec2::new(center - w / 2.0, y0 + h * 1.8 + k as f32 * th * 1.6), th) {
                         add(g, 2.0);
@@ -675,7 +676,7 @@ impl Reaction {
         push_rect(self.position, Vec2::new(self.panel_width(), self.panel_height()), COLOR_PANEL_BG, out_vertices, out_indices);
         let (header_pos, header_size) = self.header_rect();
         push_rect(header_pos, header_size, COLOR_HEADER, out_vertices, out_indices);
-        font_atlas.push_text("Tepkime denkleştirme ve mol hesabı", header_pos + Vec2::new(PADDING, 10.0), 16.0, COLOR_TEXT, glyph_vertices, glyph_indices);
+        font_atlas.push_title("Tepkime denkleştirme ve mol hesabı", header_pos + Vec2::new(PADDING, 10.0), glyph_vertices, glyph_indices);
         let grip = header_pos + header_size / 2.0;
         for i in -1..=1 {
             push_circle(Vec2::new(grip.x + i as f32 * 10.0, grip.y), 2.0, COLOR_TEXT, 8, out_vertices, out_indices);
@@ -840,8 +841,7 @@ fn button(
     glyph_indices: &mut Vec<u32>,
 ) {
     push_rect(pos, size, color, out_vertices, out_indices);
-    let w = font_atlas.measure(label, h);
-    font_atlas.push_text(label, pos + Vec2::new((size.x - w) / 2.0, (size.y - h) / 2.0), h, text_color, glyph_vertices, glyph_indices);
+    font_atlas.push_centered(label, pos, size, h, text_color, glyph_vertices, glyph_indices);
 }
 
 fn rect_contains((top_left, size): (Vec2, Vec2), point: Vec2) -> bool {

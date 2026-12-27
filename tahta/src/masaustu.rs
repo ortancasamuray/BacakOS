@@ -8,6 +8,7 @@
 //! (BacakOS IPC `ekran_goruntusu`) for what's behind Tahta's own window —
 //! just the web page when that's a browser — and adds it as a page.
 
+use bacak_dil::trt;
 use std::path::PathBuf;
 use std::sync::Arc;
 
@@ -54,7 +55,7 @@ pub fn capture_screen() -> anyhow::Result<Vec<Arc<PdfImage>>> {
 }
 
 fn decode_png(path: &std::path::Path) -> anyhow::Result<PdfImage> {
-    let file = std::fs::File::open(path).with_context(|| format!("{} açılamadı", path.display()))?;
+    let file = std::fs::File::open(path).with_context(|| trt("{} açılamadı", &[&path.display()]))?;
     let mut decoder = png::Decoder::new(std::io::BufReader::new(file));
     decoder.set_transformations(png::Transformations::normalize_to_color8());
     let mut reader = decoder.read_info().context("PNG okunamadı")?;

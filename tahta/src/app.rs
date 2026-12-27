@@ -205,6 +205,10 @@ impl App {
 
         let (normal_v, normal_i, highlight_v, highlight_i, page_image, pictures, content_ranges, glyph_v, glyph_i, layers) = self.input.collect_geometry(now);
 
+        if self.renderer.upload_glyphs(self.input.font_atlas()) {
+            self.window.request_redraw();
+        }
+
         match self.renderer.render(
             (&normal_v, &normal_i),
             (&highlight_v, &highlight_i),

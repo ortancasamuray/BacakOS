@@ -1,0 +1,3207 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: zh_TW\n"
+
+msgid "Sistem dili"
+msgstr "系統語言"
+
+msgid "Kapat"
+msgstr "關閉"
+
+msgid "Sürüm {}"
+msgstr "版本 {}"
+
+msgid "Tahta"
+msgstr "白板"
+
+msgid "Etkileşimli tahtalar için ders tahtası."
+msgstr "適用於互動式白板的授課白板。"
+
+msgid "Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri"
+msgstr "自由軟體：GNU GPL 3.0 或更新版本"
+
+msgid "Çöz"
+msgstr "求解"
+
+msgid "Açıkla"
+msgstr "講解"
+
+msgid "İpucu"
+msgstr "提示"
+
+msgid "Yanıt alınamadı."
+msgstr "未收到回答。"
+
+msgid "Sonuç"
+msgstr "結果"
+
+msgid "Sor · {}"
+msgstr "提問 · {}"
+
+msgid "Düşünüyor{}"
+msgstr "思考中{}"
+
+msgid "{} sn · yanıt okulun sunucusunda hazırlanıyor"
+msgstr "{} 秒 · 學校伺服器正在準備回答"
+
+msgid "YZsunucu'ya ulaşılamadı ({}).\nOkul sunucusunun açık olduğundan emin olun."
+msgstr "無法連線到 YZsunucu（{}）。\n請確認學校伺服器已開啟。"
+
+msgid "Sunucu adresi geçersiz: {}"
+msgstr "伺服器位址無效：{}"
+
+msgid "Yanıt çok uzun sürdü, yeniden deneyin."
+msgstr "回答花費時間過長，請重試。"
+
+msgid "Sunucudan geçersiz yanıt."
+msgstr "伺服器的回答無效。"
+
+msgid "Sunucu hatası ({})."
+msgstr "伺服器錯誤（{}）。"
+
+msgid "Thomson"
+msgstr "Thomson"
+
+msgid "Rutherford"
+msgstr "Rutherford"
+
+msgid "Bohr"
+msgstr "Bohr"
+
+msgid "Modern"
+msgstr "現代"
+
+msgid "Orbital diyagramı"
+msgstr "軌域圖"
+
+msgid "Lewis"
+msgstr "Lewis"
+
+msgid "Thomson (1897): Pozitif yük bir küreye dağılmıştır; elektronlar içinde üzümlü kekteki üzümler gibi durur."
+msgstr "湯姆森（1897）：正電荷分布在一個球體中，電子像蛋糕裡的葡萄乾一樣嵌在其中。"
+
+msgid "Rutherford (1911): Alfa taneciklerinin çoğu dümdüz geçer, azı sapar, çok azı geri döner. Pozitif yük ve kütle küçük bir çekirdektedir; atomun çoğu boşluktur."
+msgstr "拉塞福（1911）：大多數 α 粒子直接穿過，少數發生偏轉，極少數被彈回。正電荷和質量集中在很小的原子核中；原子的大部分是空的。"
+
+msgid "Bohr (1913): Elektronlar çekirdek çevresinde belirli enerji düzeylerinde (katmanlarda) dolanır."
+msgstr "波耳（1913）：電子在特定的能階（電子層）上繞原子核運動。"
+
+msgid "Modern atom modeli: Elektronun yeri kesin bilinemez; bulunma olasılığı bulut (orbital) olarak gösterilir."
+msgstr "現代原子模型：無法準確知道電子的位置；以雲（軌域）表示它出現的機率。"
+
+msgid "Orbital diyagramı: Her kutu bir orbitaldir. Hund kuralı: elektronlar önce orbitallere tek tek, aynı yönde yerleşir."
+msgstr "軌域圖：每個方格是一個軌域。洪德規則：電子先以相同自旋逐一占據各軌域。"
+
+msgid "Lewis gösterimi: Element sembolünün çevresine değerlik elektronları nokta olarak yazılır."
+msgstr "路易斯表示法：把價電子以點的形式寫在元素符號周圍。"
+
+msgid "1 orbital"
+msgstr "1 個軌域"
+
+msgid "3 orbital"
+msgstr "3 個軌域"
+
+msgid "5 orbital"
+msgstr "5 個軌域"
+
+msgid "7 orbital"
+msgstr "7 個軌域"
+
+msgid "Lewis gösterimi baş grup (A) elementleri için kullanılır"
+msgstr "路易斯表示法用於主族（A）元素"
+
+msgid "Atom modeli"
+msgstr "原子模型"
+
+msgid "{} iyonu"
+msgstr "{} 離子"
+
+msgid "Yük: 0 (nötr)"
+msgstr "電荷：0（中性）"
+
+msgid "Yük: {}{}"
+msgstr "電荷：{}{}"
+
+msgid "Proton"
+msgstr "質子"
+
+msgid "Nötron"
+msgstr "中子"
+
+msgid "Elektron"
+msgstr "電子"
+
+msgid "Katmanlar: {}"
+msgstr "電子層：{}"
+
+msgid "Hareketi durdur"
+msgstr "停止運動"
+
+msgid "Hareket ettir"
+msgstr "開始運動"
+
+msgid "Tahtaya bas"
+msgstr "放到白板上"
+
+msgid "Marmara"
+msgstr "馬爾馬拉"
+
+msgid "Ege"
+msgstr "愛琴海"
+
+msgid "Akdeniz"
+msgstr "地中海"
+
+msgid "İç Anadolu"
+msgstr "中安納托利亞"
+
+msgid "Karadeniz"
+msgstr "黑海"
+
+msgid "Doğu Anadolu"
+msgstr "東安納托利亞"
+
+msgid "Güneydoğu Anadolu"
+msgstr "東南安納托利亞"
+
+msgid "Avrupa"
+msgstr "歐洲"
+
+msgid "Asya"
+msgstr "亞洲"
+
+msgid "Afrika"
+msgstr "非洲"
+
+msgid "Kuzey Amerika"
+msgstr "北美洲"
+
+msgid "Güney Amerika"
+msgstr "南美洲"
+
+msgid "Okyanusya"
+msgstr "大洋洲"
+
+msgid "Türkiye"
+msgstr "土耳其"
+
+msgid "Azerbaycan"
+msgstr "亞塞拜然"
+
+msgid "Tümü"
+msgstr "全部"
+
+msgid "Güneydoğu"
+msgstr "東南部"
+
+msgid "Komşularımız"
+msgstr "我們的鄰國"
+
+msgid "Dünya"
+msgstr "地球"
+
+msgid "{} dilsiz haritası"
+msgstr "空白地圖：{}"
+
+msgid "Haritada bulun: {}"
+msgstr "在地圖上找出：{}"
+
+msgid "Bulun: {}"
+msgstr "找出：{}"
+
+msgid "Doğru {} · yanlış {}"
+msgstr "正確 {} · 錯誤 {}"
+
+msgid "Doğru: {}"
+msgstr "正確：{}"
+
+msgid "{} değil, turuncu: {}"
+msgstr "不是{}，而是橘色的：{}"
+
+msgid "Bitirmek için \"Sınavı bitir\"."
+msgstr "點按「結束測驗」即可結束。"
+
+msgid "{} Bölgesi"
+msgstr "{}地區"
+
+msgid "Komşuları: {}"
+msgstr "相鄰：{}"
+
+msgid "Kara komşuları: {}"
+msgstr "陸上鄰國：{}"
+
+msgid "Bir yere dokunun."
+msgstr "請點按一個位置。"
+
+msgid "Bölge düğmeleri haritayı o bölgeye yaklaştırır."
+msgstr "地區按鈕會將地圖放大到該地區。"
+
+msgid "Dokunulan nokta: {}, {}"
+msgstr "點按的位置：{}, {}"
+
+msgid "Dilsiz harita"
+msgstr "空白地圖"
+
+msgid "Bölge renkleri"
+msgstr "地區顏色"
+
+msgid "Kıta renkleri"
+msgstr "大洲顏色"
+
+msgid "Adlar: kapalı"
+msgstr "名稱：關"
+
+msgid "Adlar: açık"
+msgstr "名稱：開"
+
+msgid "Plaka kodları"
+msgstr "車牌代碼"
+
+msgid "Koordinat ağı"
+msgstr "座標網格"
+
+msgid "Sınavı bitir"
+msgstr "結束測驗"
+
+msgid "Bul (sınav)"
+msgstr "尋找（測驗）"
+
+msgid "Pil "
+msgstr "電池 "
+
+msgid "Kablo"
+msgstr "導線"
+
+msgid "Direnç"
+msgstr "電阻"
+
+msgid "Ampul"
+msgstr "燈泡"
+
+msgid "Pil"
+msgstr "電池"
+
+msgid "Anahtar"
+msgstr "開關"
+
+msgid "Ampermetre"
+msgstr "安培計"
+
+msgid "Voltmetre"
+msgstr "伏特計"
+
+msgid "Sil"
+msgstr "刪除"
+
+msgid "Seri"
+msgstr "串聯"
+
+msgid "Paralel"
+msgstr "並聯"
+
+msgid "Karışık"
+msgstr "混聯"
+
+msgid "Temizle"
+msgstr "清除"
+
+msgid "Pil {}"
+msgstr "電池 {}"
+
+msgid "Elektrik devresi"
+msgstr "電路"
+
+msgid "Kısa devre! Pil uçları direnç olmadan birleşiyor."
+msgstr "短路！電池兩極之間沒有電阻。"
+
+msgid "Kenarlara dokunun ya da noktalardan sürükleyerek kablo çizin"
+msgstr "點按邊線或從圓點拖曳來畫導線"
+
+msgid "Silmek için elemana dokunun ya da üstünden sürükleyin"
+msgstr "點按元件或從上面劃過即可刪除"
+
+msgid "Anahtara dokunarak açıp kapatın"
+msgstr "點按開關即可斷開或閉合"
+
+msgid "Seçili pile yeniden dokunursanız kutupları değişir"
+msgstr "再次點按所選電池可調換兩極"
+
+msgid "Kenara dokunun: yerleştirir; yeniden dokunun: seçer"
+msgstr "點按邊線：放置；再次點按：選取"
+
+msgid "Değerini değiştirmek için bir eleman seçin"
+msgstr "選取一個元件以變更其數值"
+
+msgid "Değer"
+msgstr "值"
+
+msgid "Akım"
+msgstr "電流"
+
+msgid "Gerilim"
+msgstr "電壓"
+
+msgid "Güç"
+msgstr "功率"
+
+msgid "Akım akışı"
+msgstr "電流流動"
+
+msgid "Değerler"
+msgstr "值"
+
+msgid "Kısa devre: akım çok büyük,"
+msgstr "短路：電流非常大，"
+
+msgid "pil ve kablolar zarar görür."
+msgstr "電池和導線會損壞。"
+
+msgid "Devrede pil yok."
+msgstr "電路中沒有電池。"
+
+msgid "Devre açık: akım geçmiyor."
+msgstr "斷路：沒有電流通過。"
+
+msgid "Ana kol akımı: {} A"
+msgstr "主幹電流：{} A"
+
+msgid "Eşdeğer direnç: R_{{eş}} = {} Ω"
+msgstr "等效電阻：R_{{等效}} = {} Ω"
+
+msgid "Rize"
+msgstr "Rize"
+
+msgid "Antalya"
+msgstr "Antalya"
+
+msgid "Ankara"
+msgstr "Ankara"
+
+msgid "Erzurum"
+msgstr "Erzurum"
+
+msgid "Singapur"
+msgstr "新加坡"
+
+msgid "Mumbai"
+msgstr "孟買"
+
+msgid "Kahire"
+msgstr "開羅"
+
+msgid "Londra"
+msgstr "倫敦"
+
+msgid "kış"
+msgstr "冬季"
+
+msgid "Kutup iklimi"
+msgstr "極地氣候"
+
+msgid "Tundra iklimi"
+msgstr "苔原氣候"
+
+msgid "Çöl iklimi"
+msgstr "沙漠氣候"
+
+msgid "Ekvatoral iklim"
+msgstr "赤道氣候"
+
+msgid "Muson iklimi"
+msgstr "季風氣候"
+
+msgid "Savan iklimi"
+msgstr "熱帶莽原氣候"
+
+msgid "Akdeniz iklimi"
+msgstr "地中海型氣候"
+
+msgid "Karadeniz (ılıman okyanusal) iklimi"
+msgstr "黑海（溫帶海洋性）氣候"
+
+msgid "Sert karasal iklim"
+msgstr "嚴酷的大陸性氣候"
+
+msgid "Step (yarı kurak karasal) iklimi"
+msgstr "草原（半乾燥大陸性）氣候"
+
+msgid "Karasal iklim"
+msgstr "大陸性氣候"
+
+msgid "{} iklim grafiği"
+msgstr "{} 氣候圖"
+
+msgid "{} ve {} iklim grafiği"
+msgstr "{} 與 {} 氣候圖"
+
+msgid "{} ve {}"
+msgstr "{} 與 {}"
+
+msgid "{} sıcaklık"
+msgstr "{} 氣溫"
+
+msgid "{} yağış"
+msgstr "{} 降水"
+
+msgid "Sarı: kurak ay (P < 2T)"
+msgstr "黃色：乾燥月份（P < 2T）"
+
+msgid "Ortalama {} °C · fark {} °C"
+msgstr "平均 {} °C · 年溫差 {} °C"
+
+msgid "Yağış {} mm · en çok {}"
+msgstr "降水 {} mm · 最高 {}"
+
+msgid "Kurak ay: {} (P < 2T)"
+msgstr "乾燥月數：{}（P < 2T）"
+
+msgid "En sıcak {} °C · en soğuk {} °C"
+msgstr "最熱 {} °C · 最冷 {} °C"
+
+msgid "Değerler düzenlendi."
+msgstr "數值已編輯。"
+
+msgid "Yaklaşık uzun yıllar ortalaması."
+msgstr "多年平均的近似值。"
+
+msgid "Düzenlemek için alttaki düğmeye dokunun."
+msgstr "點按下方按鈕即可編輯。"
+
+msgid "Grafikte parmakla yağışı ayarlayın."
+msgstr "用手指在圖上調整降水量。"
+
+msgid "Grafikte parmakla sıcaklığı ayarlayın."
+msgstr "用手指在圖上調整氣溫。"
+
+msgid "Tip, basit kurallarla yapılmış bir tahmindir."
+msgstr "類型是按簡單規則作出的估計。"
+
+msgid "Şehir düğmeleri {} seçer."
+msgstr "城市按鈕選擇 {}。"
+
+msgid "B'yi"
+msgstr "B"
+
+msgid "A'yı"
+msgstr "A"
+
+msgid "İklim grafikleri"
+msgstr "氣候圖"
+
+msgid "Sıcaklık–yağış"
+msgstr "氣溫–降水"
+
+msgid "Karşılaştır"
+msgstr "比較"
+
+msgid "Düzenle: kapalı"
+msgstr "編輯：關"
+
+msgid "Düzenle: yağış"
+msgstr "編輯：降水"
+
+msgid "Düzenle: sıcaklık"
+msgstr "編輯：氣溫"
+
+msgid "Şehir → B"
+msgstr "城市 → B"
+
+msgid "Şehir → A"
+msgstr "城市 → A"
+
+msgid "Değerleri sıfırla"
+msgstr "重設數值"
+
+msgid "İstanbul"
+msgstr "伊斯坦堡"
+
+msgid "Van"
+msgstr "Van"
+
+msgid "Gökçeada"
+msgstr "Gökçeada"
+
+msgid "New York"
+msgstr "紐約"
+
+msgid "Tokyo"
+msgstr "東京"
+
+msgid "Rio"
+msgstr "Rio"
+
+msgid "{} (ertesi gün)"
+msgstr "{}（隔天）"
+
+msgid "{} (önceki gün)"
+msgstr "{}（前一天）"
+
+msgid "{} dk"
+msgstr "{}分"
+
+msgid "{} sa"
+msgstr "{}小時"
+
+msgid "{} sa {} dk"
+msgstr "{}小時 {}分"
+
+msgid "Enlem"
+msgstr "緯度"
+
+msgid "Boylam ve saat"
+msgstr "經度與時間"
+
+msgid "Saat dilimleri"
+msgstr "時區"
+
+msgid "Kutup Yıldızı"
+msgstr "北極星"
+
+msgid "Şehir saatleri"
+msgstr "城市時鐘"
+
+msgid "Enlem {}"
+msgstr "緯度 {}"
+
+msgid "A'da {}"
+msgstr "A 處 {}"
+
+msgid "Ekvator 0°"
+msgstr "赤道 0°"
+
+msgid "{} paraleli"
+msgstr "{} 緯線"
+
+msgid "Ufuk"
+msgstr "地平線"
+
+msgid "Kutup Yıldızı güneyden görünmez"
+msgstr "在南半球看不到北極星"
+
+msgid "Paralel uzunluğu"
+msgstr "緯線長度"
+
+msgid "1° boylam arası"
+msgstr "經度 1° 的距離"
+
+msgid "1° enlem arası"
+msgstr "緯度 1° 的距離"
+
+msgid "yaklaşık 111 km"
+msgstr "約 111 km"
+
+msgid "Dönüş hızı"
+msgstr "自轉速度"
+
+msgid "{} km/sa"
+msgstr "{} km/h"
+
+msgid "Güneş ışınları"
+msgstr "太陽光線"
+
+msgid "Boylam farkı {}°"
+msgstr "經度差 {}°"
+
+msgid "Saat farkı {}"
+msgstr "時差 {}"
+
+msgid "Saat dilimleri (her biri 15°)"
+msgstr "時區（每個 15°）"
+
+msgid "Başlangıç meridyeni"
+msgstr "本初子午線"
+
+msgid "Tarih değiştirme çizgisi (180°)"
+msgstr "國際換日線（180°）"
+
+msgid "Greenwich (UTC) {}"
+msgstr "格林威治（UTC）{}"
+
+msgid "P {}: yerel saat {}"
+msgstr "P {}：地方時 {}"
+
+msgid "P'nin saat dilimi {}: {}"
+msgstr "P 的時區 {}：{}"
+
+msgid "Enlem {}: Ekvator'a açısal uzaklık"
+msgstr "緯度 {}：與赤道的角距離"
+
+msgid "Kutup Yıldızı'nın ufuktan yüksekliği = enlem{}"
+msgstr "北極星在地平線上的高度 = 緯度{}"
+
+msgid "Enlem arttıkça (kutuplara doğru):"
+msgstr "緯度越高（越靠近兩極）："
+
+msgid "· güneş ışınlarının geliş açısı ve sıcaklık azalır,"
+msgstr "· 太陽光線的入射角和氣溫越低，"
+
+msgid "· gece-gündüz süre farkı artar,"
+msgstr "· 晝夜長短之差越大，"
+
+msgid "· paraleller kısalır, dönüş hızı azalır,"
+msgstr "· 緯線越短，自轉速度越慢，"
+
+msgid "· yerçekimi artar (basıklık)."
+msgstr "· 重力越大（扁率）。"
+
+msgid "doğuda: saati ileri"
+msgstr "在 A 的東邊：時間較快"
+
+msgid "batıda: saati geri"
+msgstr "在 A 的西邊：時間較慢"
+
+msgid "aynı meridyende"
+msgstr "與 A 在同一經線上"
+
+msgid "Boylam farkı = |{} − {}| = {}°"
+msgstr "經度差 = |{} − {}| = {}°"
+
+msgid "Saat farkı = {}° × 4 dk = {}"
+msgstr "時差 = {}° × 4 分 = {}"
+
+msgid "B, A'nın {}"
+msgstr "B {}"
+
+msgid "A {} iken B {}"
+msgstr "A 為 {} 時，B 為 {}"
+
+msgid "Dünya 24 saatte 360° döner: 1° = 4 dk."
+msgstr "地球 24 小時自轉 360°：1° = 4 分。"
+
+msgid "Türkiye 26°–45° D: 19° fark, 76 dk."
+msgstr "土耳其 東經 26°–45°：相差 19°，76 分。"
+
+msgid "Güneş Türkiye'de önce doğuda doğar."
+msgstr "在土耳其，太陽先從東部升起。"
+
+msgid "P'de yerel saat {}, dilim saati {}"
+msgstr "P 的地方時 {}，區時 {}"
+
+msgid "Fark {} ({})"
+msgstr "相差 {}（{}）"
+
+msgid "dilim saati ileri"
+msgstr "區時較快"
+
+msgid "dilim saati geri"
+msgstr "區時較慢"
+
+msgid "Türkiye ortak saati UTC+3: 45° D"
+msgstr "土耳其標準時間 UTC+3："
+
+msgid "meridyeninin yerel saati."
+msgstr "即東經 45° 經線的地方時。"
+
+msgid "İstanbul'da (29° D) güneş öğlesi 13:04."
+msgstr "伊斯坦堡（東經 29°）的太陽正午為 13:04。"
+
+msgid "180° çizgisini batıya geçen bir gün ileri,"
+msgstr "向西越過 180° 線加一天，"
+
+msgid "doğuya geçen bir gün geri alır."
+msgstr "向東越過則減一天。"
+
+msgid "Koordinat ve yerel saat"
+msgstr "座標與地方時"
+
+msgid "Şehre dokunun"
+msgstr "點按一個城市"
+
+msgid "Durdur"
+msgstr "停止"
+
+msgid "Saati işlet"
+msgstr "讓時鐘走動"
+
+msgid "Ocak"
+msgstr "一月"
+
+msgid "Şubat"
+msgstr "二月"
+
+msgid "Mart"
+msgstr "三月"
+
+msgid "Nisan"
+msgstr "四月"
+
+msgid "Mayıs"
+msgstr "五月"
+
+msgid "Haziran"
+msgstr "六月"
+
+msgid "Temmuz"
+msgstr "七月"
+
+msgid "Ağustos"
+msgstr "八月"
+
+msgid "Eylül"
+msgstr "九月"
+
+msgid "Ekim"
+msgstr "十月"
+
+msgid "Kasım"
+msgstr "十一月"
+
+msgid "Aralık"
+msgstr "十二月"
+
+msgid "Oca"
+msgstr "1月"
+
+msgid "Şub"
+msgstr "2月"
+
+msgid "Mar"
+msgstr "3月"
+
+msgid "Nis"
+msgstr "4月"
+
+msgid "May"
+msgstr "5月"
+
+msgid "Haz"
+msgstr "6月"
+
+msgid "Tem"
+msgstr "7月"
+
+msgid "Ağu"
+msgstr "8月"
+
+msgid "Eyl"
+msgstr "9月"
+
+msgid "Eki"
+msgstr "10月"
+
+msgid "Kas"
+msgstr "11月"
+
+msgid "Ara"
+msgstr "搜尋"
+
+msgid "ilkbahar"
+msgstr "春季"
+
+msgid "yaz"
+msgstr "夏季"
+
+msgid "sonbahar"
+msgstr "秋季"
+
+msgid "doğu"
+msgstr "東"
+
+msgid "kuzeydoğu"
+msgstr "東北"
+
+msgid "kuzeybatı"
+msgstr "西北"
+
+msgid "batı"
+msgstr "西"
+
+msgid "güneybatı"
+msgstr "西南"
+
+msgid "güney"
+msgstr "南"
+
+msgid "güneydoğu"
+msgstr "東南"
+
+msgid "Adana"
+msgstr "Adana"
+
+msgid "İzmir"
+msgstr "İzmir"
+
+msgid "Kayseri"
+msgstr "Kayseri"
+
+msgid "Sinop"
+msgstr "Sinop"
+
+msgid "Yıllık hareket"
+msgstr "週年運動"
+
+msgid "Aydınlanma"
+msgstr "光照"
+
+msgid "Gün uzunluğu"
+msgstr "晝長"
+
+msgid "Gölge ve saat"
+msgstr "影子與時間"
+
+msgid "Günberi / Günöte"
+msgstr "近日點 / 遠日點"
+
+msgid "Paralel adları"
+msgstr "緯線名稱"
+
+msgid "Güney yarım küre"
+msgstr "南半球"
+
+msgid "Gün boyu gölge"
+msgstr "一天中的影子"
+
+msgid "21 Mart"
+msgstr "3 月 21 日"
+
+msgid "Ekinoks"
+msgstr "分點"
+
+msgid "21 Haziran"
+msgstr "6 月 21 日"
+
+msgid "Gündönümü"
+msgstr "至點"
+
+msgid "23 Eylül"
+msgstr "9 月 23 日"
+
+msgid "21 Aralık"
+msgstr "12 月 21 日"
+
+msgid "Günberi (3 Ocak)"
+msgstr "近日點（1 月 3 日）"
+
+msgid "147 milyon km"
+msgstr "1.47 億 km"
+
+msgid "Günöte (4 Temmuz)"
+msgstr "遠日點（7 月 4 日）"
+
+msgid "152 milyon km"
+msgstr "1.52 億 km"
+
+msgid "Eksen eğikliği 23°27'"
+msgstr "地軸傾角 23°27'"
+
+msgid "Aydınlanma çemberi"
+msgstr "晨昏圈"
+
+msgid "Gündüz"
+msgstr "白晝"
+
+msgid "Gece"
+msgstr "夜晚"
+
+msgid "Kuzey Kutup Dairesi"
+msgstr "北極圈"
+
+msgid "Yengeç Dönencesi"
+msgstr "北回歸線"
+
+msgid "Ekvator"
+msgstr "赤道"
+
+msgid "Oğlak Dönencesi"
+msgstr "南回歸線"
+
+msgid "Güney Kutup Dairesi"
+msgstr "南極圈"
+
+msgid "Işınlar dik: {}"
+msgstr "太陽直射：{}"
+
+msgid "doğmaz"
+msgstr "不升起"
+
+msgid "Gün uzunluğu (saat)"
+msgstr "晝長（小時）"
+
+msgid "Öğle güneş açısı (°)"
+msgstr "正午太陽高度（°）"
+
+msgid "Yandan"
+msgstr "側視"
+
+msgid "Gölge {} m"
+msgstr "影長 {} m"
+
+msgid "Güneş ufkun altında"
+msgstr "太陽在地平線以下"
+
+msgid "Saat {}"
+msgstr "時間 {}"
+
+msgid "Yukarıdan"
+msgstr "俯視"
+
+msgid "{}: Kuzey'de {}, Güney'de {}"
+msgstr "{}：北半球為{}，南半球為{}"
+
+msgid "24 saat (kutup gündüzü)"
+msgstr "24 小時（永晝）"
+
+msgid "0 (kutup gecesi)"
+msgstr "0（永夜）"
+
+msgid "{}: gündüz {}"
+msgstr "{}：晝長 {}"
+
+msgid "Öğle güneş açısı: 90° − |{} − {}| = {}"
+msgstr "正午太陽高度：90° − |{} − {}| = {}"
+
+msgid "Güneş gün boyu doğmaz."
+msgstr "太陽全天不升起。"
+
+msgid "Saat {}: Güneş yüksekliği {}"
+msgstr "時間 {}：太陽高度 {}"
+
+msgid "1 m çubuğun gölgesi {} m, yönü {}"
+msgstr "1 m 竿子的影長為 {} m，方向 {}"
+
+msgid "Saat {}: Güneş ufkun altında"
+msgstr "時間 {}：太陽在地平線以下"
+
+msgid "Doğuş {} · batış {} (yerel saat)"
+msgstr "日出 {} · 日落 {}（地方時）"
+
+msgid "güneye"
+msgstr "朝南"
+
+msgid "Öğlen gölge oluşmaz (ışınlar dik)."
+msgstr "正午沒有影子（太陽直射）。"
+
+msgid "Öğlen gölge {} düşer, en kısadır."
+msgstr "正午影子{}，且最短。"
+
+msgid "Eksen eğik olduğu için ışınların geliş"
+msgstr "由於地軸傾斜，太陽光的入射角"
+
+msgid "açısı ve gün uzunluğu yıl boyu değişir:"
+msgstr "和晝長在一年中不斷變化："
+
+msgid "mevsimler oluşur. Dörtlerden birine"
+msgstr "由此形成四季。點按四個位置"
+
+msgid "dokununca o tarihe gidilir."
+msgstr "之一即可跳到該日期。"
+
+msgid "Ekvator'da gece ve gündüz hep eşittir."
+msgstr "赤道上晝夜始終等長。"
+
+msgid "Ekinokslarda aydınlanma çemberi"
+msgstr "分點時晨昏圈通過兩極，"
+
+msgid "kutuplardan geçer, her yerde 12 saat."
+msgstr "各地晝長都是 12 小時。"
+
+msgid "Turuncu çizginin kesiksiz yeri gündüz."
+msgstr "橘色線的實線部分是白晝。"
+
+msgid "Kutuplara gidildikçe gün uzunluğu"
+msgstr "越靠近兩極，晝長變化越大；"
+
+msgid "farkı artar; Ekvator'da hep 12 saat."
+msgstr "赤道上始終為 12 小時。"
+
+msgid "Yarım kürelerde mevsimler terstir."
+msgstr "南北半球的季節相反。"
+
+msgid "Dünya'nın hareketleri"
+msgstr "地球的運動"
+
+msgid "Başlat"
+msgstr "開始"
+
+msgid "Hidrojen"
+msgstr "氫"
+
+msgid "Helyum"
+msgstr "氦"
+
+msgid "Lityum"
+msgstr "鋰"
+
+msgid "Berilyum"
+msgstr "鈹"
+
+msgid "Bor"
+msgstr "硼"
+
+msgid "Karbon"
+msgstr "碳"
+
+msgid "Azot"
+msgstr "氮"
+
+msgid "Oksijen"
+msgstr "氧"
+
+msgid "Flor"
+msgstr "氟"
+
+msgid "Neon"
+msgstr "氖"
+
+msgid "Sodyum"
+msgstr "鈉"
+
+msgid "Magnezyum"
+msgstr "鎂"
+
+msgid "Alüminyum"
+msgstr "鋁"
+
+msgid "Silisyum"
+msgstr "矽"
+
+msgid "Fosfor"
+msgstr "磷"
+
+msgid "Kükürt"
+msgstr "硫"
+
+msgid "Klor"
+msgstr "氯"
+
+msgid "Argon"
+msgstr "氬"
+
+msgid "Potasyum"
+msgstr "鉀"
+
+msgid "Kalsiyum"
+msgstr "鈣"
+
+msgid "Skandiyum"
+msgstr "鈧"
+
+msgid "Titanyum"
+msgstr "鈦"
+
+msgid "Vanadyum"
+msgstr "釩"
+
+msgid "Krom"
+msgstr "鉻"
+
+msgid "Mangan"
+msgstr "錳"
+
+msgid "Demir"
+msgstr "鐵"
+
+msgid "Kobalt"
+msgstr "鈷"
+
+msgid "Nikel"
+msgstr "鎳"
+
+msgid "Bakır"
+msgstr "銅"
+
+msgid "Çinko"
+msgstr "鋅"
+
+msgid "Galyum"
+msgstr "鎵"
+
+msgid "Germanyum"
+msgstr "鍺"
+
+msgid "Arsenik"
+msgstr "砷"
+
+msgid "Selenyum"
+msgstr "硒"
+
+msgid "Brom"
+msgstr "溴"
+
+msgid "Kripton"
+msgstr "氪"
+
+msgid "Rubidyum"
+msgstr "銣"
+
+msgid "Stronsiyum"
+msgstr "鍶"
+
+msgid "İtriyum"
+msgstr "釔"
+
+msgid "Zirkonyum"
+msgstr "鋯"
+
+msgid "Niyobyum"
+msgstr "鈮"
+
+msgid "Molibden"
+msgstr "鉬"
+
+msgid "Teknesyum"
+msgstr "鎝"
+
+msgid "Rutenyum"
+msgstr "釕"
+
+msgid "Rodyum"
+msgstr "銠"
+
+msgid "Paladyum"
+msgstr "鈀"
+
+msgid "Gümüş"
+msgstr "銀"
+
+msgid "Kadmiyum"
+msgstr "鎘"
+
+msgid "İndiyum"
+msgstr "銦"
+
+msgid "Kalay"
+msgstr "錫"
+
+msgid "Antimon"
+msgstr "銻"
+
+msgid "Tellür"
+msgstr "碲"
+
+msgid "İyot"
+msgstr "碘"
+
+msgid "Ksenon"
+msgstr "氙"
+
+msgid "Sezyum"
+msgstr "銫"
+
+msgid "Baryum"
+msgstr "鋇"
+
+msgid "Lantan"
+msgstr "鑭"
+
+msgid "Seryum"
+msgstr "鈰"
+
+msgid "Praseodim"
+msgstr "鐠"
+
+msgid "Neodim"
+msgstr "釹"
+
+msgid "Prometyum"
+msgstr "鉕"
+
+msgid "Samaryum"
+msgstr "釤"
+
+msgid "Evropiyum"
+msgstr "銪"
+
+msgid "Gadolinyum"
+msgstr "釓"
+
+msgid "Terbiyum"
+msgstr "鋱"
+
+msgid "Disprosyum"
+msgstr "鏑"
+
+msgid "Holmiyum"
+msgstr "鈥"
+
+msgid "Erbiyum"
+msgstr "鉺"
+
+msgid "Tulyum"
+msgstr "銩"
+
+msgid "İterbiyum"
+msgstr "鐿"
+
+msgid "Lutesyum"
+msgstr "鎦"
+
+msgid "Hafniyum"
+msgstr "鉿"
+
+msgid "Tantal"
+msgstr "鉭"
+
+msgid "Tungsten"
+msgstr "鎢"
+
+msgid "Renyum"
+msgstr "錸"
+
+msgid "Osmiyum"
+msgstr "鋨"
+
+msgid "İridyum"
+msgstr "銥"
+
+msgid "Platin"
+msgstr "鉑"
+
+msgid "Altın"
+msgstr "金色"
+
+msgid "Cıva"
+msgstr "汞"
+
+msgid "Talyum"
+msgstr "鉈"
+
+msgid "Kurşun"
+msgstr "鉛"
+
+msgid "Bizmut"
+msgstr "鉍"
+
+msgid "Polonyum"
+msgstr "釙"
+
+msgid "Astatin"
+msgstr "砈"
+
+msgid "Radon"
+msgstr "氡"
+
+msgid "Fransiyum"
+msgstr "鍅"
+
+msgid "Radyum"
+msgstr "鐳"
+
+msgid "Aktinyum"
+msgstr "錒"
+
+msgid "Toryum"
+msgstr "釷"
+
+msgid "Protaktinyum"
+msgstr "鏷"
+
+msgid "Uranyum"
+msgstr "鈾"
+
+msgid "Neptünyum"
+msgstr "錼"
+
+msgid "Plütonyum"
+msgstr "鈽"
+
+msgid "Amerikyum"
+msgstr "鋂"
+
+msgid "Küriyum"
+msgstr "鋦"
+
+msgid "Berkelyum"
+msgstr "鉳"
+
+msgid "Kaliforniyum"
+msgstr "鉲"
+
+msgid "Aynştaynyum"
+msgstr "鑀"
+
+msgid "Fermiyum"
+msgstr "鐨"
+
+msgid "Mendelevyum"
+msgstr "鍆"
+
+msgid "Nobelyum"
+msgstr "鍩"
+
+msgid "Lavrensiyum"
+msgstr "鐒"
+
+msgid "Rutherfordiyum"
+msgstr "鑪"
+
+msgid "Dubniyum"
+msgstr "𨧀"
+
+msgid "Seaborgiyum"
+msgstr "𨭎"
+
+msgid "Bohriyum"
+msgstr "𨨏"
+
+msgid "Hassiyum"
+msgstr "𨭆"
+
+msgid "Meitneriyum"
+msgstr "䥑"
+
+msgid "Darmstadtiyum"
+msgstr "鐽"
+
+msgid "Röntgenyum"
+msgstr "錀"
+
+msgid "Kopernikyum"
+msgstr "鎶"
+
+msgid "Nihonyum"
+msgstr "鉨"
+
+msgid "Flerovyum"
+msgstr "鈇"
+
+msgid "Moskovyum"
+msgstr "鏌"
+
+msgid "Livermoryum"
+msgstr "鉝"
+
+msgid "Tennesin"
+msgstr "鿬"
+
+msgid "Oganesson"
+msgstr "鿫"
+
+msgid "Alkali metal"
+msgstr "鹼金屬"
+
+msgid "Toprak alkali"
+msgstr "鹼土金屬"
+
+msgid "Geçiş metali"
+msgstr "過渡金屬"
+
+msgid "Zayıf metal"
+msgstr "後過渡金屬"
+
+msgid "Yarı metal"
+msgstr "類金屬"
+
+msgid "Ametal"
+msgstr "非金屬"
+
+msgid "Halojen"
+msgstr "鹵素"
+
+msgid "Soy gaz"
+msgstr "惰性氣體"
+
+msgid "Lantanit"
+msgstr "鑭系元素"
+
+msgid "Aktinit"
+msgstr "錒系元素"
+
+msgid "Metal"
+msgstr "金屬"
+
+msgid "Gaz"
+msgstr "氣體"
+
+msgid "Sıvı"
+msgstr "液體"
+
+msgid "Katı"
+msgstr "固體"
+
+msgid "Yatay düzlem"
+msgstr "水平面"
+
+msgid "Eğik düzlem"
+msgstr "斜面"
+
+msgid "Vektör toplama"
+msgstr "向量加法"
+
+msgid "1 kare = 1 birim"
+msgstr "1 格 = 1 單位"
+
+msgid "Bileşke sıfır: vektörler birbirini dengeliyor"
+msgstr "合向量為零：各向量互相平衡"
+
+msgid "Bileşke R = {} birim"
+msgstr "合向量 R = {} 單位"
+
+msgid "   açı = {}°"
+msgstr "   角度 = {}°"
+
+msgid "Cisim yerden kalkar (F_y > G)"
+msgstr "物體離開地面（F_y > G）"
+
+msgid "Cisim duruyor (f_{{s,en çok}} = {} N)"
+msgstr "物體靜止（f_{{s,最大}} = {} N）"
+
+msgid "Cisim hızlanıyor"
+msgstr "物體加速"
+
+msgid "Net kuvvet: {} N"
+msgstr "合力：{} N"
+
+msgid "İvme: {} m/s^2"
+msgstr "加速度：{} m/s^2"
+
+msgid "Sürtünme: {} N ({})"
+msgstr "摩擦力：{} N（{}）"
+
+msgid "Tepki kuvveti: {} N"
+msgstr "正向力：{} N"
+
+msgid "Kuvvet ve vektörler"
+msgstr "力與向量"
+
+msgid "Okların uçlarını parmakla sürükleyin"
+msgstr "用手指拖曳箭頭的尖端"
+
+msgid "+ Vektör"
+msgstr "+ 向量"
+
+msgid "− Vektör"
+msgstr "− 向量"
+
+msgid "Uç uca"
+msgstr "頭尾相接"
+
+msgid "Paralelkenar"
+msgstr "平行四邊形"
+
+msgid "Paralelkenar yöntemi iki vektörle"
+msgstr "平行四邊形法用兩個向量作圖；"
+
+msgid "çizilir; şimdilik uç uca gösteriliyor."
+msgstr "目前以頭尾相接方式顯示。"
+
+msgid "Bileşke, ilk vektörün başlangıcından"
+msgstr "合向量從第一個向量的起點"
+
+msgid "son vektörün ucuna çizilen vektördür."
+msgstr "指向最後一個向量的終點。"
+
+msgid "Bileşenler"
+msgstr "分量"
+
+msgid "Boyle (P·V)"
+msgstr "Boyle (P·V)"
+
+msgid "Charles (V/T)"
+msgstr "Charles (V/T)"
+
+msgid "Gay-Lussac (P/T)"
+msgstr "Gay-Lussac (P/T)"
+
+msgid "Avogadro (V/n)"
+msgstr "Avogadro (V/n)"
+
+msgid "İdeal gaz: PV = nRT"
+msgstr "理想氣體：PV = nRT"
+
+msgid "P sabit"
+msgstr "P 固定"
+
+msgid "V sabit"
+msgstr "V 固定"
+
+msgid "T sabit"
+msgstr "T 固定"
+
+msgid "P·V = sabit"
+msgstr "P·V = 常數"
+
+msgid "V/T = sabit"
+msgstr "V/T = 常數"
+
+msgid "P/T = sabit"
+msgstr "P/T = 常數"
+
+msgid "V/n = sabit"
+msgstr "V/n = 常數"
+
+msgid "Boyle yasası"
+msgstr "波以耳定律"
+
+msgid "Charles yasası"
+msgstr "查理定律"
+
+msgid "Gay-Lussac yasası"
+msgstr "給呂薩克定律"
+
+msgid "Avogadro yasası"
+msgstr "亞佛加厥定律"
+
+msgid "İdeal gaz denklemi"
+msgstr "理想氣體方程式"
+
+msgid "P·V = {} atm·L (sabit)"
+msgstr "P·V = {} atm·L（固定）"
+
+msgid "T ve n sabitken P ile V ters orantılı."
+msgstr "T 和 n 固定時，P 與 V 成反比。"
+
+msgid "V/T = {} L/K (sabit)"
+msgstr "V/T = {} L/K（固定）"
+
+msgid "P ve n sabitken V ile T doğru orantılı."
+msgstr "P 和 n 固定時，V 與 T 成正比。"
+
+msgid "P/T = {} atm/K (sabit)"
+msgstr "P/T = {} atm/K（固定）"
+
+msgid "V ve n sabitken P ile T doğru orantılı."
+msgstr "V 和 n 固定時，P 與 T 成正比。"
+
+msgid "V/n = {} L/mol (sabit)"
+msgstr "V/n = {} L/mol（固定）"
+
+msgid "Eşit hacimde eşit sayıda tanecik."
+msgstr "相同體積含有相同數目的粒子。"
+
+msgid "NŞA (0 °C, 1 atm): 1 mol = 22,4 L"
+msgstr "標準狀況（0 °C，1 atm）：1 mol = 22.4 L"
+
+msgid "Gaz yasaları"
+msgstr "氣體定律"
+
+msgid "°C göster"
+msgstr "顯示 °C"
+
+msgid "Grafik"
+msgstr "圖形"
+
+msgid "Tahtadan oku"
+msgstr "從白板讀取"
+
+msgid "Önceki tahta açıldı"
+msgstr "已開啟上一塊白板"
+
+msgid "Önceki tahta yok"
+msgstr "沒有上一塊白板"
+
+msgid "Önceki tahta açılamadı"
+msgstr "無法開啟上一塊白板"
+
+msgid "PDF açılıyor…"
+msgstr "正在開啟 PDF…"
+
+msgid "yükleyici durdu"
+msgstr "載入已停止"
+
+msgid "PDF açıldı"
+msgstr "PDF 已開啟"
+
+msgid "PDF açılamadı"
+msgstr "無法開啟 PDF"
+
+msgid "Ekran yeni sayfaya alındı"
+msgstr "螢幕已放到新頁面"
+
+msgid "Ekran alınamadı"
+msgstr "無法擷取螢幕"
+
+msgid "Sorunun çevresine bir dikdörtgen çizin"
+msgstr "請在題目周圍畫一個矩形"
+
+msgid "Tarayıcı açılamadı"
+msgstr "無法開啟瀏覽器"
+
+msgid "Almak istediğiniz alanın çevresine bir dikdörtgen çizin"
+msgstr "請在所需區域周圍畫一個矩形"
+
+msgid "Bu sayfada PDF yok · önce Aç'tan bir PDF açın"
+msgstr "此頁沒有 PDF · 請先從「開啟」中開啟 PDF"
+
+msgid "Sayfa silindi · geri almak için Aç → Önceki tahta"
+msgstr "頁面已刪除 · 復原：開啟 → 上一塊白板"
+
+msgid "Bu sayfayı silmek için tekrar dokunun"
+msgstr "再次點按以刪除此頁"
+
+msgid "Yeni tahta"
+msgstr "新白板"
+
+msgid "Yeni tahta için tekrar dokunun"
+msgstr "再次點按以新增白板"
+
+msgid "PDF kaydedildi: Belgeler/tahta-pdf"
+msgstr "PDF 已儲存：文件/tahta-pdf"
+
+msgid "PDF kaydedilemedi"
+msgstr "無法儲存 PDF"
+
+msgid "Formülün çevresine bir dikdörtgen çizin"
+msgstr "請在公式周圍畫一個矩形"
+
+msgid "Önce bir fonksiyon yazın"
+msgstr "請先輸入函數"
+
+msgid "Grafik tahtaya eklendi · sürükleyerek taşıyın"
+msgstr "圖形已加入白板 · 拖曳即可移動"
+
+msgid "Cisim tahtaya eklendi · sürükleyerek taşıyın"
+msgstr "立體已加入白板 · 拖曳即可移動"
+
+msgid "{} tahtaya eklendi · sürükleyerek taşıyın"
+msgstr "{} 已加入白板 · 拖曳即可移動"
+
+msgid "{} tahtaya eklendi · köşeden boyutlandırın"
+msgstr "{} 已加入白板 · 從角上調整大小"
+
+msgid "Önce devreyi kurun"
+msgstr "請先搭建電路"
+
+msgid "Devre tahtaya eklendi · köşeden boyutlandırın"
+msgstr "電路已加入白板 · 從角上調整大小"
+
+msgid "Çizim tahtaya eklendi · köşeden boyutlandırın"
+msgstr "繪圖已加入白板 · 從角上調整大小"
+
+msgid "Önce hız ya da yükseklik verin"
+msgstr "請先給出速度或高度"
+
+msgid "Denklem tahtaya eklendi · sürükleyerek taşıyın"
+msgstr "方程式已加入白板 · 拖曳即可移動"
+
+msgid "Önce denklemi düzeltin: denkleştirilemedi"
+msgstr "請先改正方程式：無法配平"
+
+msgid "Molekül tahtaya eklendi · sürükleyerek taşıyın"
+msgstr "分子已加入白板 · 拖曳即可移動"
+
+msgid "Atom modeli tahtaya eklendi · sürükleyerek taşıyın"
+msgstr "原子模型已加入白板 · 拖曳即可移動"
+
+msgid "Okundu: y = {}"
+msgstr "已讀取：y = {}"
+
+msgid "Okundu: {} · tuşlarla düzeltin"
+msgstr "已讀取：{} · 用按鍵改正"
+
+msgid "Çerçevede yazı bulunamadı"
+msgstr "框內找不到文字"
+
+msgid "Çerçeve PDF sayfasının dışında"
+msgstr "框在 PDF 頁面之外"
+
+msgid "Alan yeni sayfaya alındı · köşelerden boyutlandırın"
+msgstr "區域已放到新頁面 · 從四角調整大小"
+
+msgid "Deney tüpü"
+msgstr "試管"
+
+msgid "Beher"
+msgstr "燒杯"
+
+msgid "Erlenmayer"
+msgstr "錐形瓶"
+
+msgid "Balon joje"
+msgstr "容量瓶"
+
+msgid "Dereceli silindir"
+msgstr "量筒"
+
+msgid "Büret"
+msgstr "滴定管"
+
+msgid "Pipet"
+msgstr "移液管"
+
+msgid "Huni"
+msgstr "漏斗"
+
+msgid "Ayırma hunisi"
+msgstr "分液漏斗"
+
+msgid "Bunsen beki"
+msgstr "本生燈"
+
+msgid "Üç ayak ve tel kafes"
+msgstr "三腳架與陶瓷纖維網"
+
+msgid "Termometre"
+msgstr "溫度計"
+
+msgid "Damlalık"
+msgstr "滴管"
+
+msgid "Petri kabı"
+msgstr "培養皿"
+
+msgid "Havan ve havaneli"
+msgstr "研缽與杵"
+
+msgid "Spor (destek)"
+msgstr "鐵架"
+
+msgid "Dibi yuvarlak balon"
+msgstr "圓底燒瓶"
+
+msgid "Titrasyon düzeneği"
+msgstr "滴定裝置"
+
+msgid "Isıtma düzeneği"
+msgstr "加熱裝置"
+
+msgid "Süzme düzeneği"
+msgstr "過濾裝置"
+
+msgid "Laboratuvar malzemeleri"
+msgstr "實驗室器材"
+
+msgid "Sıvı düzeyi"
+msgstr "液面高度"
+
+msgid "Adını altına yaz"
+msgstr "在下方寫出名稱"
+
+msgid "Tahta — Dijital Beyaz Tahta"
+msgstr "Tahta — 數位白板"
+
+msgid "xdg-open çalıştırılamadı"
+msgstr "無法執行 xdg-open"
+
+msgid "BacakOS compositor'üne bağlanılamadı"
+msgstr "無法連線至 BacakOS 合成器"
+
+msgid "pencereler alınamadı"
+msgstr "無法取得視窗"
+
+msgid "ekran görüntüsü alınamadı"
+msgstr "無法擷取螢幕"
+
+msgid "{} açılamadı"
+msgstr "無法開啟 {}"
+
+msgid "PNG okunamadı"
+msgstr "無法讀取 PNG"
+
+msgid "PNG çözülemedi"
+msgstr "無法解碼 PNG"
+
+msgid "beklenmeyen PNG renk türü"
+msgstr "非預期的 PNG 色彩類型"
+
+msgid "Doğrusal"
+msgstr "直線形"
+
+msgid "Apolar"
+msgstr "非極性"
+
+msgid "HCl"
+msgstr "HCl"
+
+msgid "Hidrojen klorür"
+msgstr "氯化氫"
+
+msgid "Polar"
+msgstr "極性"
+
+msgid "Kırık doğru (açısal)"
+msgstr "彎曲形（角形）"
+
+msgid "sp³"
+msgstr "sp³"
+
+msgid "Amonyak"
+msgstr "氨"
+
+msgid "Üçgen piramit"
+msgstr "三角錐形"
+
+msgid "Metan"
+msgstr "甲烷"
+
+msgid "Düzgün dörtyüzlü"
+msgstr "正四面體形"
+
+msgid "Karbon dioksit"
+msgstr "二氧化碳"
+
+msgid "Berilyum klorür"
+msgstr "氯化鈹"
+
+msgid "Bor triflorür"
+msgstr "三氟化硼"
+
+msgid "Düzlem üçgen"
+msgstr "平面三角形"
+
+msgid "sp²"
+msgstr "sp²"
+
+msgid "Fosfor pentaklorür"
+msgstr "五氯化磷"
+
+msgid "Üçgen çift piramit"
+msgstr "雙三角錐形"
+
+msgid "90° ve 120°"
+msgstr "90° 和 120°"
+
+msgid "sp³d"
+msgstr "sp³d"
+
+msgid "Kükürt hekzaflorür"
+msgstr "六氟化硫"
+
+msgid "Düzgün sekizyüzlü"
+msgstr "正八面體形"
+
+msgid "sp³d²"
+msgstr "sp³d²"
+
+msgid "Eten (etilen)"
+msgstr "乙烯"
+
+msgid "Düzlem üçgen (her C)"
+msgstr "平面三角形（每個 C）"
+
+msgid "Etin (asetilen)"
+msgstr "乙炔"
+
+msgid "Benzen"
+msgstr "苯"
+
+msgid "Düzlem altıgen"
+msgstr "平面六邊形"
+
+msgid "NaCl"
+msgstr "NaCl"
+
+msgid "Sodyum klorür kristali"
+msgstr "氯化鈉晶體"
+
+msgid "Kübik örgü"
+msgstr "立方晶格"
+
+msgid "İyonik"
+msgstr "離子型"
+
+msgid "Boşluk dolduran"
+msgstr "空間填充"
+
+msgid "Bağ açısı"
+msgstr "鍵角"
+
+msgid "Elektron çiftleri"
+msgstr "電子對"
+
+msgid "Kendi kendine dön"
+msgstr "自動旋轉"
+
+msgid " ve "
+msgstr " 、 "
+
+msgid "Molekül"
+msgstr "分子"
+
+msgid "Döndürmek için sürükleyin"
+msgstr "拖曳即可旋轉"
+
+msgid "Geometri"
+msgstr "幾何形狀"
+
+msgid "VSEPR"
+msgstr "VSEPR"
+
+msgid "Hibritleşme"
+msgstr "混成"
+
+msgid "Polarlık"
+msgstr "極性類型"
+
+msgid "Yeni Ay"
+msgstr "新月"
+
+msgid "İlk Dördün"
+msgstr "上弦月"
+
+msgid "Dolunay"
+msgstr "滿月"
+
+msgid "Son Dördün"
+msgstr "下弦月"
+
+msgid "Hilal"
+msgstr "眉月"
+
+msgid "Şişkin Ay"
+msgstr "凸月"
+
+msgid "Evreler"
+msgstr "月相"
+
+msgid "Eş zamanlı dönme"
+msgstr "同步自轉"
+
+msgid "Tutulmalar"
+msgstr "日食與月食"
+
+msgid "Gelgit"
+msgstr "潮汐"
+
+msgid "Dönmeseydi"
+msgstr "假如不自轉"
+
+msgid "Gölge adları"
+msgstr "陰影名稱"
+
+msgid "Güneş etkisi"
+msgstr "太陽的影響"
+
+msgid "(büyüyen)"
+msgstr "（漸盈）"
+
+msgid "(küçülen)"
+msgstr "（漸虧）"
+
+msgid "Ay'ın yaşı {} gün"
+msgstr "月齡：{} 天"
+
+msgid "Güney yarım küreden"
+msgstr "從南半球看"
+
+msgid "Türkiye'den görünüş"
+msgstr "從土耳其看"
+
+msgid "dönmeseydi"
+msgstr "假如不自轉"
+
+msgid "Kırmızı işaret Ay'ın"
+msgstr "紅色標記始終位於"
+
+msgid "hep aynı yüzü."
+msgstr "月球的同一面。"
+
+msgid "Dolanma: 27,3 gün"
+msgstr "公轉：27.3 天"
+
+msgid "Dönme: 27,3 gün"
+msgstr "自轉：27.3 天"
+
+msgid "Süreler eşit: Dünya'dan"
+msgstr "週期相等：從地球上"
+
+msgid "hep aynı yüz görünür."
+msgstr "總是看到同一面。"
+
+msgid "{} gün"
+msgstr "{} 天"
+
+msgid "Güneş tutulması (Yeni Ay)"
+msgstr "日食（新月）"
+
+msgid "Tam gölge"
+msgstr "本影"
+
+msgid "Yarı gölge"
+msgstr "半影"
+
+msgid "Ay tutulması (Dolunay)"
+msgstr "月食（滿月）"
+
+msgid "Düğüm"
+msgstr "交點"
+
+msgid "Ay'ın yörüngesi (5° eğik)"
+msgstr "月球軌道（傾斜 5°）"
+
+msgid "Dünya'nın yörünge düzlemi"
+msgstr "地球軌道面"
+
+msgid "Kabarma"
+msgstr "漲潮"
+
+msgid "Alçalma"
+msgstr "退潮"
+
+msgid "{} - {} gün"
+msgstr "{} - {} 天"
+
+msgid "Ölçeksiz, abartılı"
+msgstr "未按比例，有誇大"
+
+msgid "{} · aydınlık %{}"
+msgstr "{} · 照亮 {}%"
+
+msgid "Doğuş ≈ {} · en yüksek ≈ {}"
+msgstr "升起 ≈ {} · 最高 ≈ {}"
+
+msgid "Batış ≈ {} (yaklaşık)"
+msgstr "落下 ≈ {}（約）"
+
+msgid "Ay'ın hep yarısı aydınlıktır; Dünya'dan"
+msgstr "月球總有一半被照亮；從地球上能看到"
+
+msgid "bu yarının ne kadarı görünür, evreyi o"
+msgstr "這一半的多少，決定了月相。"
+
+msgid "belirler. Evreler 29,5 günde tekrarlanır."
+msgstr "月相每 29.5 天重複一次。"
+
+msgid "Ay her gün ~50 dk geç doğar."
+msgstr "月球每天約晚 50 分鐘升起。"
+
+msgid "Yörüngede {} gün (27,3 günde bir tur)"
+msgstr "軌道第 {} 天（27.3 天一圈）"
+
+msgid "Ay kendi ekseni çevresinde de 27,3"
+msgstr "月球繞自身軸旋轉一周也是"
+
+msgid "günde döner: eş zamanlı dönme."
+msgstr "27.3 天：同步自轉。"
+
+msgid "Bu yüzden Ay'ın arka yüzü Dünya'dan"
+msgstr "因此從地球上永遠"
+
+msgid "hiç görülmez."
+msgstr "看不到月球背面。"
+
+msgid "Evreler 29,5 günde tekrarlanır: bu sürede"
+msgstr "月相每 29.5 天重複一次：在此期間"
+
+msgid "Dünya da Güneş çevresinde ilerler."
+msgstr "地球也在繞太陽前進。"
+
+msgid "Ay, yörünge düzleminden {}° {}"
+msgstr "月球與軌道面：{}° {}"
+
+msgid "yukarıda"
+msgstr "上方"
+
+msgid "aşağıda"
+msgstr "下方"
+
+msgid "(düğümde)"
+msgstr "（在交點）"
+
+msgid "Yeni Ay: {}"
+msgstr "新月：{}"
+
+msgid "Dolunay: {}"
+msgstr "滿月：{}"
+
+msgid "Ay'ın yörüngesi 5° eğik olduğundan çoğu"
+msgstr "月球軌道傾斜 5°，所以大多數新月和"
+
+msgid "Yeni Ay ve Dolunay'da Ay gölgenin altından"
+msgstr "滿月時，月球從影子的下方或上方經過。"
+
+msgid "ya da üstünden geçer. Tutulma için Ay"
+msgstr "要發生日食或月食，月球必須"
+
+msgid "düğüm noktalarından birine yakın olmalı."
+msgstr "靠近其中一個交點。"
+
+msgid "En büyük gelgit: Ay ve Güneş aynı doğrultuda"
+msgstr "大潮：月球與太陽成一直線"
+
+msgid "En küçük gelgit: Ay ve Güneş dik açıda"
+msgstr "小潮：月球與太陽成直角"
+
+msgid "Ara gelgit"
+msgstr "中潮"
+
+msgid "Ay'ın çekimi Dünya'nın iki yanında"
+msgstr "月球的引力使地球兩側的水隆起："
+
+msgid "suyu kabartır: günde 2 kabarma, 2 alçalma"
+msgstr "每天 2 次漲潮、2 次退潮"
+
+msgid "(yaklaşık 12 sa 25 dk arayla)."
+msgstr "（間隔約 12 小時 25 分）。"
+
+msgid "Güneş'in etkisi Ay'ınkinin yarısı kadardır."
+msgstr "太陽的影響是月球的一半。"
+
+msgid "Gelgit her gün ~50 dk gecikir."
+msgstr "潮汐每天約延後 50 分鐘。"
+
+msgid "Gün {}"
+msgstr "第 {} 天"
+
+msgid "Ay'ın yaşı {}"
+msgstr "月齡 {}"
+
+msgid "Yükseklik {}°"
+msgstr "高度 {}°"
+
+msgid "Ay'ın hareketleri"
+msgstr "月球的運動"
+
+msgid "tutulma olmaz"
+msgstr "無日食或月食"
+
+msgid "tam Güneş tutulması"
+msgstr "日全食"
+
+msgid "parçalı Güneş tutulması"
+msgstr "日偏食"
+
+msgid "tam Ay tutulması"
+msgstr "月全食"
+
+msgid "parçalı Ay tutulması"
+msgstr "月偏食"
+
+msgid "yarı gölge tutulması"
+msgstr "半影月食"
+
+msgid "Güneş"
+msgstr "太陽"
+
+msgid "Serbest düşme"
+msgstr "自由落體"
+
+msgid "Düşey atış"
+msgstr "鉛直拋射"
+
+msgid "Yatay atış"
+msgstr "水平拋射"
+
+msgid "Eğik atış"
+msgstr "斜向拋射"
+
+msgid "Mars"
+msgstr "火星"
+
+msgid "Jüpiter"
+msgstr "木星"
+
+msgid "Hız ya da yükseklik verin"
+msgstr "請給出速度或高度"
+
+msgid "Atış hareketleri"
+msgstr "拋體運動"
+
+msgid "×{} hızlı"
+msgstr "速度 ×{}"
+
+msgid "Gezegen: {}  (g = {} m/s²)"
+msgstr "行星：{}  (g = {} m/s²)"
+
+msgid "Uçuş süresi: {} s"
+msgstr "飛行時間：{} s"
+
+msgid "Menzil: {} m"
+msgstr "射程：{} m"
+
+msgid "En yüksek nokta: {} m"
+msgstr "最高點：{} m"
+
+msgid "Yere çarpma hızı: {} m/s"
+msgstr "落地速度：{} m/s"
+
+msgid "Hız vektörleri"
+msgstr "速度向量"
+
+msgid "Eşit zaman"
+msgstr "等時間間隔"
+
+msgid "Grafikler"
+msgstr "圖形"
+
+msgid "Önceki tahta"
+msgstr "上一塊白板"
+
+msgid "Yedek · {}"
+msgstr "備份 · {}"
+
+msgid "Aç"
+msgstr "開啟"
+
+msgid "PDF bulunamadı"
+msgstr "找不到 PDF"
+
+msgid "Belgeler, İndirilenler, Masaüstü ve USB bellekte aranır"
+msgstr "在文件、下載、桌面和隨身碟中尋找"
+
+msgid "Belgeler"
+msgstr "文件"
+
+msgid "İndirilenler"
+msgstr "下載"
+
+msgid "Masaüstü"
+msgstr "桌面"
+
+msgid "USB: {}"
+msgstr "USB: {}"
+
+msgid "Düz ayna"
+msgstr "平面鏡"
+
+msgid "Çukur ayna"
+msgstr "凹面鏡"
+
+msgid "Tümsek ayna"
+msgstr "凸面鏡"
+
+msgid "İnce kenarlı mercek"
+msgstr "凸透鏡"
+
+msgid "Kalın kenarlı mercek"
+msgstr "凹透鏡"
+
+msgid "Kırılma"
+msgstr "折射"
+
+msgid "Hava"
+msgstr "空氣"
+
+msgid "Cam"
+msgstr "玻璃"
+
+msgid "Elmas"
+msgstr "鑽石"
+
+msgid "Görüntü oluşmaz (ışınlar paralel)"
+msgstr "不成像（光線平行）"
+
+msgid "cisimle aynı boyda"
+msgstr "與物體等大"
+
+msgid "cisimden büyük"
+msgstr "比物體大"
+
+msgid "cisimden küçük"
+msgstr "比物體小"
+
+msgid "Gerçek"
+msgstr "實像"
+
+msgid "Sanal"
+msgstr "虛像"
+
+msgid "düz"
+msgstr "正立"
+
+msgid "Görüntü çerçevenin dışında"
+msgstr "像在框外"
+
+msgid "Tam yansıma"
+msgstr "全反射"
+
+msgid "Kırılma açısı: θ_2 = {}°"
+msgstr "折射角：θ_2 = {}°"
+
+msgid "Çok yoğun ortama geçiyor: normale yaklaşır"
+msgstr "進入光密介質：偏向法線"
+
+msgid "Az yoğun ortama geçiyor: normalden uzaklaşır"
+msgstr "進入光疏介質：偏離法線"
+
+msgid "Aynı ortam: kırılmadan geçer"
+msgstr "同一介質：不發生折射"
+
+msgid "Tam yansıma: ışın kırılmadan geri döner"
+msgstr "全反射：光線不折射而返回"
+
+msgid "Sınır açısı: θ_s = {}°"
+msgstr "臨界角：θ_c = {}°"
+
+msgid "Sınır açısı yok (ışık çok yoğun ortama geçiyor)"
+msgstr "無臨界角（光進入光密介質）"
+
+msgid "Cisim odakta: görüntü oluşmaz,"
+msgstr "物體在焦點：不成像，"
+
+msgid "yansıyan/kırılan ışınlar paraleldir."
+msgstr "反射/折射光線平行。"
+
+msgid "Görüntü uzaklığı: d' = {} cm"
+msgstr "像距：d' = {} cm"
+
+msgid "Görüntü boyu: h' = {} cm"
+msgstr "像高：h' = {} cm"
+
+msgid "Büyütme: {}"
+msgstr "放大率：{}"
+
+msgid "Optik"
+msgstr "光學"
+
+msgid "Gelen ışını parmakla döndürün"
+msgstr "用手指轉動入射光線"
+
+msgid "Cismi gövdesinden ya da ucundan sürükleyin"
+msgstr "拖曳物體的主體或頂端"
+
+msgid "Üst ortam"
+msgstr "上方介質"
+
+msgid "Alt ortam"
+msgstr "下方介質"
+
+msgid "Düz aynada odak yoktur"
+msgstr "平面鏡沒有焦點"
+
+msgid "Işınlar"
+msgstr "光線"
+
+msgid "sayfa sayısı okunamadı"
+msgstr "無法讀取頁數"
+
+msgid "sayfa {} yüklenemedi"
+msgstr "無法載入第 {} 頁"
+
+msgid "sayfa {} render edilemedi"
+msgstr "無法繪製第 {} 頁"
+
+msgid "PDF yolu UTF-8 değil"
+msgstr "PDF 路徑不是 UTF-8"
+
+msgid "sayfa yüklenemedi"
+msgstr "無法載入頁面"
+
+msgid "sayfa boyutu okunamadı"
+msgstr "無法讀取頁面大小"
+
+msgid "boş bölge"
+msgstr "空白區域"
+
+msgid "bölge çizilemedi"
+msgstr "無法繪製區域"
+
+msgid "Sınıflar"
+msgstr "類別"
+
+msgid "Metal / ametal"
+msgstr "金屬 / 非金屬"
+
+msgid "Bloklar"
+msgstr "分區"
+
+msgid "s bloku"
+msgstr "s 區"
+
+msgid "p bloku"
+msgstr "p 區"
+
+msgid "d bloku"
+msgstr "d 區"
+
+msgid "f bloku"
+msgstr "f 區"
+
+msgid "{} ({}) · {}. periyot"
+msgstr "{}（{}）· 第 {} 週期"
+
+msgid "{} · {}. periyot"
+msgstr "{} · 第 {} 週期"
+
+msgid "Lantanitler"
+msgstr "鑭系元素"
+
+msgid "Aktinitler"
+msgstr "錒系元素"
+
+msgid "Atom numarası"
+msgstr "原子序"
+
+msgid "Atom kütlesi"
+msgstr "原子量"
+
+msgid "Grup"
+msgstr "群組"
+
+msgid "Blok"
+msgstr "分區"
+
+msgid "Hal (25 °C)"
+msgstr "狀態（25 °C）"
+
+msgid "Bilinmiyor"
+msgstr "未知"
+
+msgid "Elektronegatiflik"
+msgstr "電負度"
+
+msgid "Proton / nötron"
+msgstr "質子 / 中子"
+
+msgid "Periyodik tablo"
+msgstr "元素週期表"
+
+msgid "Elektron dizilimi"
+msgstr "電子組態"
+
+msgid "{} oluşturulamadı"
+msgstr "無法建立 {}"
+
+msgid "{} okunamadı"
+msgstr "無法讀取 {}"
+
+msgid "tahta.bin açılamadı"
+msgstr "無法開啟 tahta.bin"
+
+msgid "{} yazılamadı"
+msgstr "無法寫入 {}"
+
+msgid "tahta dosyası değil ya da desteklenmeyen sürüm"
+msgstr "不是白板檔案或版本不受支援"
+
+msgid "dosya beklenenden kısa"
+msgstr "檔案比預期短"
+
+msgid "Türkiye 1990"
+msgstr "土耳其 1990"
+
+msgid "Türkiye 2023"
+msgstr "土耳其 2023"
+
+msgid "Niger"
+msgstr "尼日"
+
+msgid "Hindistan"
+msgstr "印度"
+
+msgid "Almanya"
+msgstr "德國"
+
+msgid "Japonya"
+msgstr "日本"
+
+msgid "Genişleyen piramit (genç nüfus)"
+msgstr "擴張型金字塔（年輕人口）"
+
+msgid "Daralan piramit (yaşlı nüfus)"
+msgstr "縮減型金字塔（老年人口）"
+
+msgid "Geçiş: taban daralmaya başlamış"
+msgstr "過渡：底部開始變窄"
+
+msgid "Durağan piramit"
+msgstr "靜止型金字塔"
+
+msgid "1. evre: yüksek durağan"
+msgstr "第 1 階段：高穩定"
+
+msgid "Doğum ve ölüm çok yüksek, nüfus yavaş artar."
+msgstr "出生和死亡都很高，人口成長緩慢。"
+
+msgid "2. evre: erken genişleme"
+msgstr "第 2 階段：早期擴張"
+
+msgid "Sağlık ve beslenme iyileşir, ölüm hızla düşer."
+msgstr "衛生和營養改善，死亡率迅速下降。"
+
+msgid "3. evre: geç genişleme"
+msgstr "第 3 階段：晚期擴張"
+
+msgid "Kentleşme, eğitim: doğum da düşmeye başlar."
+msgstr "都市化與教育：出生率也開始下降。"
+
+msgid "4. evre: düşük durağan"
+msgstr "第 4 階段：低穩定"
+
+msgid "Doğum ve ölüm düşük, nüfus artışı durur."
+msgstr "出生和死亡都低，人口停止成長。"
+
+msgid "5. evre: azalma"
+msgstr "第 5 階段：減少"
+
+msgid "Doğum ölümün altına iner, nüfus yaşlanır, azalır."
+msgstr "出生低於死亡，人口老化並減少。"
+
+msgid "{} nüfus piramidi"
+msgstr "人口金字塔：{}"
+
+msgid "Demografik dönüşüm"
+msgstr "人口轉型"
+
+msgid "{} (düzenlendi)"
+msgstr "{}（已編輯）"
+
+msgid "%{}"
+msgstr "{}%"
+
+msgid "Doğum hızı"
+msgstr "出生率"
+
+msgid "Ölüm hızı"
+msgstr "死亡率"
+
+msgid "Nüfus"
+msgstr "人口"
+
+msgid "doğum"
+msgstr "出生"
+
+msgid "ölüm"
+msgstr "死亡"
+
+msgid "nüfus"
+msgstr "人口"
+
+msgid "Genç (0-14) %{} · yaşlı (65+) %{}"
+msgstr "幼年（0-14）{}% · 老年（65+）{}%"
+
+msgid "Çalışma çağı (15-64) %{}"
+msgstr "工作年齡（15-64）{}%"
+
+msgid "Bağımlılık oranı: {} (100 çalışana)"
+msgstr "扶養比：{}（每 100 名工作年齡人口）"
+
+msgid "Ortanca yaş ≈ {}"
+msgstr "年齡中位數 ≈ {}"
+
+msgid "Yaklaşık değerler."
+msgstr "近似值。"
+
+msgid "Çubuğu parmakla uzatın ya da kısaltın."
+msgstr "用手指拉長或縮短長條。"
+
+msgid "Doğum hızı ‰{} · ölüm hızı ‰{}"
+msgstr "出生率 {}‰ · 死亡率 {}‰"
+
+msgid "Doğal artış ‰{} (%{})"
+msgstr "自然增加 {}‰（{}%）"
+
+msgid "Sağdaki şematik piramit bu hızlardan üretildi."
+msgstr "右側的示意金字塔由這些比率產生。"
+
+msgid "Türkiye bugün 3. evreden 4. evreye"
+msgstr "土耳其目前正從第 3 階段進入"
+
+msgid "geçmektedir; Japonya 5. evrededir."
+msgstr "第 4 階段；日本處於第 5 階段。"
+
+msgid "Nüfus piramidi"
+msgstr "人口金字塔"
+
+msgid "Evre {}"
+msgstr "第 {} 階段"
+
+msgid "Düzenle: açık"
+msgstr "編輯：開"
+
+msgid "Erkek %"
+msgstr "男 %"
+
+msgid "Kadın %"
+msgstr "女 %"
+
+msgid "Parantez kapanmamış"
+msgstr "括號未關閉"
+
+msgid "Fazla kapanan parantez"
+msgstr "多餘的右括號"
+
+msgid "Bilinmeyen element: {}"
+msgstr "未知元素：{}"
+
+msgid "Formülde beklenmeyen işaret: {}"
+msgstr "化學式中有非預期符號：{}"
+
+msgid "Boş formül"
+msgstr "化學式為空"
+
+msgid "Birden çok ok (→) var"
+msgstr "有多個箭頭（→）"
+
+msgid "Eksik madde (+ ya da → yanında boşluk)"
+msgstr "缺少物質（+ 或 → 旁為空）"
+
+msgid "{} yalnız bir tarafta var"
+msgstr "{} 只出現在一側"
+
+msgid "Denkleştirilemedi"
+msgstr "無法平衡"
+
+msgid "Tek bir denkleştirme yok (madde fazla)"
+msgstr "沒有唯一的平衡方式（物質過多）"
+
+msgid "Tepkime denkleştirme ve mol hesabı"
+msgstr "反應式平衡與莫耳計算"
+
+msgid "Denk ✓  "
+msgstr "已平衡 ✓  "
+
+msgid "Denklemi yazın ya da hazır bir tepkime seçin, sonra Denkleştir'e dokunun."
+msgstr "輸入反應式或選擇現成的反應，然後點按「平衡」。"
+
+msgid "Denkleştir"
+msgstr "平衡"
+
+msgid "Mol hesabı"
+msgstr "莫耳計算"
+
+msgid "Madde"
+msgstr "物質"
+
+msgid "kütle (g)"
+msgstr "質量 (g)"
+
+msgid "Miktarı bilinen maddeye dokunup değeri yazın."
+msgstr "點按已知量的物質並輸入數值。"
+
+msgid "Önce denklemi denkleştirin."
+msgstr "請先平衡反應式。"
+
+msgid "Küp"
+msgstr "正方體"
+
+msgid "Dikdörtgenler pr."
+msgstr "長方體"
+
+msgid "Üçgen prizma"
+msgstr "三角柱"
+
+msgid "Altıgen prizma"
+msgstr "六角柱"
+
+msgid "Kare piramit"
+msgstr "四角錐"
+
+msgid "Dörtyüzlü"
+msgstr "四面體"
+
+msgid "Silindir"
+msgstr "圓柱"
+
+msgid "Koni"
+msgstr "圓錐"
+
+msgid "Küre"
+msgstr "球"
+
+msgid "Yatay kesit"
+msgstr "水平截面"
+
+msgid "Dikey kesit"
+msgstr "垂直截面"
+
+msgid "Kesiti kaldır"
+msgstr "移除截面"
+
+msgid "Harfler"
+msgstr "字母"
+
+msgid "ABCDEFGHIJKL"
+msgstr "ABCDEFGHIJKL"
+
+msgid "Eşkenar üçgen"
+msgstr "正三角形"
+
+msgid "İkizkenar dik üçgen"
+msgstr "等腰直角三角形"
+
+msgid "İkizkenar üçgen"
+msgstr "等腰三角形"
+
+msgid "Dik üçgen"
+msgstr "直角三角形"
+
+msgid "Çeşitkenar üçgen"
+msgstr "不等邊三角形"
+
+msgid "Kare"
+msgstr "正方形"
+
+msgid "Dikdörtgen"
+msgstr "矩形"
+
+msgid "Eşkenar dörtgen"
+msgstr "菱形"
+
+msgid "Yamuk"
+msgstr "梯形"
+
+msgid "Dörtgen"
+msgstr "四邊形"
+
+msgid "beşgen"
+msgstr "五邊形"
+
+msgid "altıgen"
+msgstr "六邊形"
+
+msgid "{}-gen"
+msgstr "{} 邊形"
+
+msgid "Düzgün {}"
+msgstr "正{}"
+
+msgid "Bu üç nokta bir doğru üzerinde, başka nokta seçin"
+msgstr "這三點在一直線上，請選另一點"
+
+msgid "Daire"
+msgstr "圓"
+
+msgid "Elips parçası"
+msgstr "橢圓的一部分"
+
+msgid "Elips"
+msgstr "橢圓"
+
+msgid "Parabol"
+msgstr "拋物線"
+
+msgid "Hiperbol"
+msgstr "雙曲線"
+
+msgid "Cisim ve kesit"
+msgstr "立體與截面"
+
+msgid "Düzlem"
+msgstr "平面"
+
+msgid "Sürükle: döndür · Kenara dokun: kesit noktası (3 nokta)"
+msgstr "拖曳：旋轉 · 點按稜邊：截面點（3 點）"
+
+msgid "Kesit yok"
+msgstr "無截面"
+
+msgid "Gerçek şekil"
+msgstr "真實形狀"
+
+msgid "Sayfa {}"
+msgstr "第 {} 頁"
+
+msgid "Kalem"
+msgstr "筆"
+
+msgid "El (kaydır)"
+msgstr "手形（平移）"
+
+msgid "Silgi · tekrar dokun: nesne silgisi"
+msgstr "橡皮擦 · 再次點按：物件橡皮擦"
+
+msgid "Nesne silgisi · tekrar dokun: silgi"
+msgstr "物件橡皮擦 · 再次點按：橡皮擦"
+
+msgid "Pergel"
+msgstr "圓規"
+
+msgid "Kalem türü: tükenmez"
+msgstr "筆型：原子筆"
+
+msgid "Kalem türü: kaligrafi"
+msgstr "筆型：書法"
+
+msgid "Kalem türü: fosforlu"
+msgstr "筆型：螢光筆"
+
+msgid "Kalem türü: lazer işaretçi"
+msgstr "筆型：雷射筆"
+
+msgid "Renk"
+msgstr "色彩"
+
+msgid "Geri al"
+msgstr "復原"
+
+msgid "Yinele"
+msgstr "重做"
+
+msgid "Çift bölge"
+msgstr "分割區域"
+
+msgid "Cetvel"
+msgstr "尺規"
+
+msgid "Gönye"
+msgstr "三角板"
+
+msgid "İletki"
+msgstr "量角器"
+
+msgid "Hesap makinesi"
+msgstr "計算機"
+
+msgid "Kronometre"
+msgstr "碼錶"
+
+msgid "Zar"
+msgstr "骰子"
+
+msgid "Spot ışığı"
+msgstr "聚光燈"
+
+msgid "Büyüteç"
+msgstr "放大鏡"
+
+msgid "Metin"
+msgstr "文字"
+
+msgid "Fonksiyon grafiği"
+msgstr "函數圖形"
+
+msgid "3D cisim ve kesit"
+msgstr "3D 立體與截面"
+
+msgid "Tepkime denkleştirme"
+msgstr "反應式平衡"
+
+msgid "Laboratuvar"
+msgstr "實驗室"
+
+msgid "Atış hareketi"
+msgstr "拋體運動"
+
+msgid "Dalgalar ve titreşim"
+msgstr "波與振動"
+
+msgid "Harita ve topoğrafya"
+msgstr "地圖與地形"
+
+msgid "Sor (yapay zekâ)"
+msgstr "提問（人工智慧）"
+
+msgid "EBA'yı tarayıcıda aç"
+msgstr "在瀏覽器中開啟 EBA"
+
+msgid "Ekranı tahtaya al"
+msgstr "將螢幕放到白板"
+
+msgid "PDF alanını yeni sayfaya al"
+msgstr "將 PDF 區域放到新頁面"
+
+msgid "Zemin"
+msgstr "背景"
+
+msgid "Önceki sayfa"
+msgstr "上一頁"
+
+msgid "Sonraki sayfa"
+msgstr "下一頁"
+
+msgid "Sayfa"
+msgstr "頁"
+
+msgid "Bu sayfayı sil"
+msgstr "刪除此頁"
+
+msgid "PDF olarak kaydet"
+msgstr "另存為 PDF"
+
+msgid "Masaüstüne dön"
+msgstr "返回桌面"
+
+msgid "Hakkında"
+msgstr "關於"
+
+msgid "Geometri: cetvel, gönye, iletki"
+msgstr "幾何：直尺、三角板、量角器"
+
+msgid "Etkinlik: hesap makinesi, kronometre, zar"
+msgstr "活動：計算機、碼錶、骰子"
+
+msgid "Odak: spot ışığı, büyüteç"
+msgstr "聚焦：聚光燈、放大鏡"
+
+msgid "Kimya"
+msgstr "化學"
+
+msgid "Fizik"
+msgstr "物理"
+
+msgid "Coğrafya"
+msgstr "地理"
+
+msgid "Sayfa ve dosya"
+msgstr "頁面與檔案"
+
+msgid "Tepe"
+msgstr "山丘"
+
+msgid "Boyun (geçit)"
+msgstr "鞍部（埡口）"
+
+msgid "Sırt"
+msgstr "山脊"
+
+msgid "Vadi ve akarsu"
+msgstr "河谷與河流"
+
+msgid "Plato"
+msgstr "高原"
+
+msgid "Volkan ve krater"
+msgstr "火山與火山口"
+
+msgid "Kıyı"
+msgstr "海岸"
+
+msgid "Çukur (dolin)"
+msgstr "窪地（滲穴）"
+
+msgid "Plan"
+msgstr "平面圖"
+
+msgid "Büyük ölçekli harita"
+msgstr "大比例尺地圖"
+
+msgid "Orta ölçekli harita"
+msgstr "中比例尺地圖"
+
+msgid "Küçük ölçekli harita"
+msgstr "小比例尺地圖"
+
+msgid "Eş yükselti ve profil"
+msgstr "等高線與剖面"
+
+msgid "Ölçek"
+msgstr "比例尺"
+
+msgid "Harita"
+msgstr "地圖"
+
+msgid "Aralık {} m"
+msgstr "間隔 {} m"
+
+msgid "Harita {} cm"
+msgstr "地圖 {} cm"
+
+msgid "Akarsu"
+msgstr "河流"
+
+msgid "Deniz"
+msgstr "海洋"
+
+msgid "Alçak kıyı"
+msgstr "低海岸"
+
+msgid "Falez"
+msgstr "海崖"
+
+msgid "Ölçek 1/{}   Eş yükselti aralığı {} m"
+msgstr "比例尺 1/{}   等高距 {} m"
+
+msgid "Profil A-B (dikey abartma ×{})"
+msgstr "剖面 A-B（垂直誇大 ×{}）"
+
+msgid "Kesir ölçek 1/{}"
+msgstr "分數比例尺 1/{}"
+
+msgid "Haritada 1 cm = gerçekte {} cm = {}"
+msgstr "圖上 1 cm = 實地 {} cm = {}"
+
+msgid "Çizgi ölçek (1 bölme = 1 cm)"
+msgstr "圖示比例尺（1 格 = 1 cm）"
+
+msgid " (küçültülmüş)"
+msgstr " （已縮小）"
+
+msgid "Haritada {} cm{}"
+msgstr "圖上 {} cm{}"
+
+msgid "Gerçek uzunluk = {} cm × {} = {}"
+msgstr "實際長度 = {} cm × {} = {}"
+
+msgid "Büyük ölçekli"
+msgstr "大比例尺"
+
+msgid "Orta"
+msgstr "中"
+
+msgid "Küçük ölçekli"
+msgstr "小比例尺"
+
+msgid "← ayrıntı artar"
+msgstr "← 更詳細"
+
+msgid "gösterilen alan genişler →"
+msgstr "範圍更大 →"
+
+msgid "Türkiye doğu-batı yaklaşık 1.565 km: bu ölçekte haritada {}"
+msgstr "土耳其東西長約 1565 km：在此比例尺的地圖上為 {}"
+
+msgid "A {} · B {} · fark {} m"
+msgstr "A {} · B {} · 高差 {} m"
+
+msgid "AB haritada {} cm → gerçekte {}"
+msgstr "AB 圖上 {} cm → 實地 {}"
+
+msgid "Ortalama eğim = {} / {} = %{}"
+msgstr "平均坡度 = {} / {} = {}%"
+
+msgid "Profilde en yüksek nokta: {} m"
+msgstr "剖面最高點：{} m"
+
+msgid "A'dan B görülür."
+msgstr "從 A 能看到 B。"
+
+msgid "A'dan B görülmez (arada yükselti var)."
+msgstr "從 A 看不到 B（中間有高地）。"
+
+msgid "Haritada 1 cm² = gerçekte {}"
+msgstr "圖上 1 cm² = 實地 {}"
+
+msgid "Payda küçüldükçe ölçek büyür,"
+msgstr "分母越小，比例尺越大："
+
+msgid "ayrıntı artar, gösterilen alan küçülür."
+msgstr "內容更詳細，顯示範圍更小。"
+
+msgid "Gerçek = Harita × Payda"
+msgstr "實地 = 圖上 × 分母"
+
+msgid "Renkli"
+msgstr "分層設色"
+
+msgid "Yükselti değerleri"
+msgstr "高程數值"
+
+msgid "Hazır ölçeklere ya da kaydırıcıya dokunun"
+msgstr "點按現成的比例尺或滑桿"
+
+msgid "Periyodik dalga"
+msgstr "週期波"
+
+msgid "Atma ve yansıma"
+msgstr "脈衝與反射"
+
+msgid "Su dalgası girişimi"
+msgstr "水波干涉"
+
+msgid "Yay–kütle"
+msgstr "彈簧振子"
+
+msgid "Basit sarkaç"
+msgstr "單擺"
+
+msgid "Duran dalga"
+msgstr "駐波"
+
+msgid "Parçacık"
+msgstr "質點"
+
+msgid "Sabit uç"
+msgstr "固定端"
+
+msgid "Serbest uç"
+msgstr "自由端"
+
+msgid "Düğüm çizgileri"
+msgstr "節線"
+
+msgid "Enerji"
+msgstr "能量"
+
+msgid "Ay (g = 1,6)"
+msgstr "月球（g = 1.6）"
+
+msgid "Dünya (g = 9,8)"
+msgstr "地球（g = 9.8）"
+
+msgid "Zarf"
+msgstr "包絡線"
+
+msgid "Gelen atma"
+msgstr "入射脈衝"
+
+msgid "Yansıyan atma"
+msgstr "反射脈衝"
+
+msgid "{} düğüm çizgisi"
+msgstr "{} 條節線"
+
+msgid "{} katar çizgisi"
+msgstr "{} 條腹線"
+
+msgid "Hız: v = λ·f = {} m/s"
+msgstr "波速：v = λ·f = {} m/s"
+
+msgid "Periyot: T = 1/f = {} s"
+msgstr "週期：T = 1/f = {} s"
+
+msgid "Enine dalga: parçacıklar yukarı aşağı"
+msgstr "橫波：質點上下振動，"
+
+msgid "titreşir, dalga sağa ilerler."
+msgstr "波向右傳播。"
+
+msgid "Atmanın hızı: v = {} m/s"
+msgstr "脈衝速度：v = {} m/s"
+
+msgid "Sabit uçtan yansıyan atma ters döner."
+msgstr "從固定端反射的脈衝會倒轉。"
+
+msgid "Serbest uçtan yansıyan atma düz döner."
+msgstr "從自由端反射的脈衝不倒轉。"
+
+msgid "Yansımada hız, genişlik ve genlik"
+msgstr "反射時速度、寬度和振幅不變；"
+
+msgid "değişmez; üst üste binen atmalar toplanır."
+msgstr "重疊的脈衝相加。"
+
+msgid "Dalga hızı: v = λ·f = {} cm/s"
+msgstr "波速：v = λ·f = {} cm/s"
+
+msgid "Düğüm çizgisi: {}   Katar çizgisi: {}"
+msgstr "節線：{}   腹線：{}"
+
+msgid "Düğüm: |K_1P − K_2P| = (n − 1/2)λ"
+msgstr "波節：|K_1P − K_2P| = (n − 1/2)λ"
+
+msgid "Katar: |K_1P − K_2P| = nλ"
+msgstr "波腹：|K_1P − K_2P| = nλ"
+
+msgid "Frekans: f = {} Hz"
+msgstr "頻率：f = {} Hz"
+
+msgid "v_{{max}} = Aω = {} m/s"
+msgstr "v_{{max}} = Aω = {} m/s"
+
+msgid "Enerji: E = kA^2/2 = {} J"
+msgstr "能量：E = kA^2/2 = {} J"
+
+msgid "Periyot kütleye ve (küçük açılarda)"
+msgstr "週期與質量無關，"
+
+msgid "genliğe bağlı değildir."
+msgstr "（小角度時）也與振幅無關。"
+
+msgid "Frekans: f = n·v/2L = {} Hz"
+msgstr "頻率：f = n·v/2L = {} Hz"
+
+msgid "Düğüm (D): {}   Karın (K): {}"
+msgstr "波節 (D)：{}   波腹 (K)：{}"
+
+msgid "Görüntü yavaşlatılmıştır."
+msgstr "以慢動作顯示。"
+
+msgid "kuzey"
+msgstr "北"
+
+msgid "kuzeye"
+msgstr "朝北"
+
+msgid "statik"
+msgstr "靜態"
+
+msgid "kinetik"
+msgstr "動摩擦"
+
+msgid "sabit"
+msgstr "固定"
+
+msgid "ters"
+msgstr "倒立"
+
+msgid "normal"
+msgstr "法線"
+
+msgid "evre"
+msgstr "階段"
+
+msgid "yedigen"
+msgstr "七邊形"
+
+msgid "sekizgen"
+msgstr "八邊形"
+
+msgid "deniz"
+msgstr "海洋"
+
+msgid "Dijital Beyaz Tahta"
+msgstr "數位白板"
+
+msgid "GPU hızlandırmalı, düşük gecikmeli dijital beyaz tahta"
+msgstr "GPU 加速、低延遲的數位白板"

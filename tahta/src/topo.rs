@@ -12,13 +12,14 @@
 //!
 //! "Tahtaya bas" stamps the figure (see `marks.rs`).
 
+use bacak_dil::trt;
 use std::collections::HashMap;
 
 use glam::Vec2;
 
 use crate::font_atlas::{FontAtlas, GlyphVertex};
 use crate::ink::InkLine;
-use crate::marks::{self, push_rich, Anchor, Mark, Style};
+use crate::marks::{self, push_rich_in, Anchor, Mark, Style};
 use crate::motion::num;
 use crate::stroke::{push_circle, push_line, push_rect, Vertex};
 
@@ -313,11 +314,11 @@ pub fn length_text(m: f32) -> String {
     } else {
         let km = m / 1000.0;
         if km >= 1000.0 {
-            format!("{} km", thousands(km.round() as u64))
+            trt("{} km", &[&(thousands(km.round() as u64))])
         } else {
             let t = num(km, if km < 10.0 { 2 } else if km < 100.0 { 1 } else { 0 });
-            let t = if t.contains(',') { t.trim_end_matches('0').trim_end_matches(',').to_string() } else { t };
-            format!("{t} km")
+            let t = if t.contains([',', '.']) { t.trim_end_matches('0').trim_end_matches([',', '.']).to_string() } else { t };
+            trt("{} km", &[&t])
         }
     }
 }
@@ -566,10 +567,10 @@ impl Topo {
 
     fn slider_text(&self, k: usize) -> String {
         match (self.mode, k) {
-            (Mode::Contour, 0) => format!("Aralık {} m", num(self.interval(), 0)),
+            (Mode::Contour, 0) => trt("Aralık {} m", &[&num(self.interval(), 0)]),
             (Mode::Contour, _) => format!("1/{}", thousands(self.map_scale() as u64)),
             (Mode::Scale, 0) => format!("1/{}", thousands(self.scale() as u64)),
-            (Mode::Scale, _) => format!("Harita {} cm", num(self.length_cm, 1)),
+            (Mode::Scale, _) => trt("Harita {} cm", &[&num(self.length_cm, 1)]),
         }
     }
 
@@ -700,7 +701,7 @@ impl Topo {
             m.push(Mark::Dot { c: a, r: 18.0, style: screen(COLOR_PICK), filled: false });
             m.push(Mark::Dot { c: b, r: 18.0, style: screen(COLOR_PICK), filled: false });
         }
-        m.push(Mark::text(format!("Ölçek 1/{}   Eş yükselti aralığı {} m", thousands(self.map_scale() as u64), num(e, 0)), rect.0 + Vec2::new(20.0, 10.0), 14.0, inked(COLOR_TEXT_DIM), Anchor::Left));
+        m.push(Mark::text(trt("Ölçek 1/{}   Eş yükselti aralığı {} m", &[&(thousands(self.map_scale() as u64)), &num(e, 0)]), rect.0 + Vec2::new(20.0, 10.0), 14.0, inked(COLOR_TEXT_DIM), Anchor::Left));
         self.profile_marks(&mut m, rect, origin.y + size.y);
         m
     }
@@ -768,7 +769,7 @@ impl Topo {
         m.push(Mark::text("A", Vec2::new(left + 6.0, bottom + 4.0), 13.0, inked(COLOR_PICK), Anchor::Left));
         m.push(Mark::text("B", Vec2::new(right - 6.0, bottom + 4.0), 13.0, inked(COLOR_PICK), Anchor::Right));
         m.push(Mark::text(length_text(self.ab_meters()), Vec2::new((left + right) / 2.0, bottom + 4.0), 12.0, inked(COLOR_TEXT_DIM), Anchor::Center));
-        m.push(Mark::text(format!("Profil A-B (dikey abartma ×{})", num(self.exaggeration(&prof, right - left, bottom - top, y_hi - y_lo), 0)), Vec2::new(left + 6.0, top - 26.0), 13.0, inked(COLOR_TEXT_DIM), Anchor::Left));
+        m.push(Mark::text(trt("Profil A-B (dikey abartma ×{})", &[&(num(self.exaggeration(&prof, right - left, bottom - top, y_hi - y_lo), 0))]), Vec2::new(left + 6.0, top - 26.0), 13.0, inked(COLOR_TEXT_DIM), Anchor::Left));
     }
 
     /// How much taller the profile is drawn than true scale.
@@ -785,8 +786,8 @@ impl Topo {
         let w = rect.1.x - 80.0;
         let y = |f: f32| rect.0.y + rect.1.y * f;
         let unit_m = d as f32 / 100.0;
-        m.push(Mark::text(format!("Kesir ölçek 1/{}", thousands(d as u64)), Vec2::new(x0, y(0.04)), 24.0, inked(COLOR_TEXT), Anchor::Left));
-        m.push(Mark::text(format!("Haritada 1 cm = gerçekte {} cm = {}", thousands(d as u64), length_text(unit_m)), Vec2::new(x0, y(0.04) + 38.0), 16.0, inked(COLOR_TEXT_DIM), Anchor::Left));
+        m.push(Mark::text(trt("Kesir ölçek 1/{}", &[&(thousands(d as u64))]), Vec2::new(x0, y(0.04)), 24.0, inked(COLOR_TEXT), Anchor::Left));
+        m.push(Mark::text(trt("Haritada 1 cm = gerçekte {} cm = {}", &[&(thousands(d as u64)), &length_text(unit_m)]), Vec2::new(x0, y(0.04) + 38.0), 16.0, inked(COLOR_TEXT_DIM), Anchor::Left));
         // Line scale: one subdivided cm left of 0, five cm to the right.
         let cm = 80.0;
         let base = y(0.30);
@@ -832,8 +833,8 @@ impl Topo {
             m.push(Mark::line(vec![p - Vec2::new(0.0, 10.0), p + Vec2::new(0.0, 10.0)], 2.0, inked(COLOR_PICK)));
         }
         let note = if shrink < 1.0 { " (küçültülmüş)" } else { "" };
-        m.push(Mark::text(format!("Haritada {} cm{note}", num(self.length_cm, 1)), Vec2::new(a.x, my - 36.0), 15.0, inked(COLOR_PICK), Anchor::Left));
-        m.push(Mark::text(format!("Gerçek uzunluk = {} cm × {} = {}", num(self.length_cm, 1), thousands(d as u64), length_text(self.length_cm * unit_m)), Vec2::new(a.x, my + 18.0), 16.0, inked(COLOR_TEXT), Anchor::Left));
+        m.push(Mark::text(trt("Haritada {} cm{}", &[&num(self.length_cm, 1), &note]), Vec2::new(a.x, my - 36.0), 15.0, inked(COLOR_PICK), Anchor::Left));
+        m.push(Mark::text(trt("Gerçek uzunluk = {} cm × {} = {}", &[&num(self.length_cm, 1), &(thousands(d as u64)), &(length_text(self.length_cm * unit_m))]), Vec2::new(a.x, my + 18.0), 16.0, inked(COLOR_TEXT), Anchor::Left));
         // Scale classes on a log axis.
         let cy = y(0.76);
         let (lo, hi) = (3.0f32, (2e7f32).log10());
@@ -857,8 +858,8 @@ impl Topo {
         m.push(Mark::text("gösterilen alan genişler →", Vec2::new(x0 + w, cy - 24.0), 13.0, screen(COLOR_TEXT_DIM), Anchor::Right));
         // Türkiye at this scale.
         let tr_cm = TURKIYE_KM * 100_000.0 / d as f32;
-        let tr = if tr_cm >= 100.0 { format!("{} m", num(tr_cm / 100.0, if tr_cm < 1000.0 { 1 } else { 0 })) } else { format!("{} cm", num(tr_cm, 1)) };
-        m.push(Mark::text(format!("Türkiye doğu-batı yaklaşık 1.565 km: bu ölçekte haritada {tr}"), Vec2::new(x0, y(0.93)), 15.0, inked(COLOR_TEXT_DIM), Anchor::Left));
+        let tr = if tr_cm >= 100.0 { format!("{} m", num(tr_cm / 100.0, if tr_cm < 1000.0 { 1 } else { 0 })) } else { trt("{} cm", &[&num(tr_cm, 1)]) };
+        m.push(Mark::text(trt("Türkiye doğu-batı yaklaşık 1.565 km: bu ölçekte haritada {}", &[&tr]), Vec2::new(x0, y(0.93)), 15.0, inked(COLOR_TEXT_DIM), Anchor::Left));
         m
     }
 
@@ -883,20 +884,20 @@ impl Topo {
                 let see = visible(&prof);
                 let h = |v: f32| if v < 0.0 { "deniz".to_string() } else { format!("{} m", num(v, 0)) };
                 vec![
-                    (format!("A {} · B {} · fark {} m", h(ha), h(hb), num(dh.abs(), 0)), COLOR_TEXT),
-                    (format!("AB haritada {} cm → gerçekte {}", num(self.ends[0].distance(self.ends[1]), 1), length_text(dist)), COLOR_TEXT),
-                    (format!("Ortalama eğim = {} / {} = %{}", num(dh.abs(), 0), num(dist, 0), num(dh.abs() / dist.max(1.0) * 100.0, 1)), COLOR_TEXT),
-                    (format!("Profilde en yüksek nokta: {} m", num(top, 0)), COLOR_TEXT),
+                    (trt("A {} · B {} · fark {} m", &[&h(ha), &h(hb), &num(dh.abs(), 0)]), COLOR_TEXT),
+                    (trt("AB haritada {} cm → gerçekte {}", &[&num(self.ends[0].distance(self.ends[1]), 1), &length_text(dist)]), COLOR_TEXT),
+                    (trt("Ortalama eğim = {} / {} = %{}", &[&num(dh.abs(), 0), &num(dist, 0), &(num(dh.abs() / dist.max(1.0) * 100.0, 1))]), COLOR_TEXT),
+                    (trt("Profilde en yüksek nokta: {} m", &[&num(top, 0)]), COLOR_TEXT),
                     (if see { "A'dan B görülür.".to_string() } else { "A'dan B görülmez (arada yükselti var).".to_string() }, if see { COLOR_SEE } else { COLOR_PICK }),
                 ]
             }
             Mode::Scale => {
                 let d = self.scale() as f32;
                 let km2 = d * d / 1e10;
-                let area = if km2 < 0.01 { format!("{} m²", num(km2 * 1e6, 0)) } else if km2 < 100.0 { format!("{} km²", num(km2, 2)) } else { format!("{} km²", thousands(km2.round() as u64)) };
+                let area = if km2 < 0.01 { format!("{} m²", num(km2 * 1e6, 0)) } else if km2 < 100.0 { trt("{} km²", &[&num(km2, 2)]) } else { trt("{} km²", &[&(thousands(km2.round() as u64))]) };
                 vec![
                     (scale_class(self.scale()).to_string(), COLOR_SLIDER),
-                    (format!("Haritada 1 cm² = gerçekte {area}"), COLOR_TEXT),
+                    (trt("Haritada 1 cm² = gerçekte {}", &[&area]), COLOR_TEXT),
                     ("Payda küçüldükçe ölçek büyür,".into(), COLOR_TEXT_DIM),
                     ("ayrıntı artar, gösterilen alan küçülür.".into(), COLOR_TEXT_DIM),
                     ("Gerçek = Harita × Payda".into(), COLOR_TEXT_DIM),
@@ -917,7 +918,7 @@ impl Topo {
         push_rect(self.position, Vec2::new(self.panel_width(), self.panel_height()), COLOR_PANEL_BG, v, i);
         let (header_pos, header_size) = self.header_rect();
         push_rect(header_pos, header_size, COLOR_HEADER, v, i);
-        font_atlas.push_text("Harita ve topoğrafya", header_pos + Vec2::new(PADDING, 10.0), 16.0, COLOR_TEXT, gv, gi);
+        font_atlas.push_title("Harita ve topoğrafya", header_pos + Vec2::new(PADDING, 10.0), gv, gi);
         let grip = header_pos + header_size / 2.0;
         for k in -1..=1 {
             push_circle(Vec2::new(grip.x + k as f32 * 10.0, grip.y), 2.0, COLOR_TEXT, 8, v, i);
@@ -959,7 +960,7 @@ impl Topo {
             while font_atlas.measure(line, h) > rsize.x - 24.0 && h > 11.0 {
                 h -= 0.5;
             }
-            push_rich(font_atlas, line, rpos + Vec2::new(12.0, 10.0 + k as f32 * 24.0), h, *color, Anchor::Left, gv, gi);
+            push_rich_in(font_atlas, line, rpos + Vec2::new(12.0, 10.0 + k as f32 * 24.0), h, rsize.x - 24.0, *color, gv, gi);
         }
         if self.mode == Mode::Contour {
             button(self.half(5, 0), "Renkli", if self.tint { COLOR_KEY_ACTIVE } else { COLOR_KEY_IDLE }, font_atlas, v, i, gv, gi);
@@ -994,8 +995,7 @@ fn button(
     while font_atlas.measure(label, h) > size.x - 10.0 && h > 11.0 {
         h -= 0.5;
     }
-    let w = font_atlas.measure(label, h);
-    font_atlas.push_text(label, pos + Vec2::new((size.x - w) / 2.0, (size.y - h) / 2.0), h, COLOR_TEXT, glyph_vertices, glyph_indices);
+    font_atlas.push_centered(label, pos, size, h, COLOR_TEXT, glyph_vertices, glyph_indices);
 }
 
 fn rect_contains((top_left, size): (Vec2, Vec2), point: Vec2) -> bool {

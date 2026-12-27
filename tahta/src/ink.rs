@@ -4,6 +4,12 @@
 //! and letters (vertex names, element symbols) (the real-font `font_atlas` only draws screen-space
 //! UI text, never ink).
 
+use std::cell::RefCell;
+use std::collections::HashMap;
+use std::rc::Rc;
+
+use bacak_dil::yazi::Yazici;
+use crate::font_atlas::fitted;
 use glam::Vec2;
 
 /// One polyline to stamp onto the page, in screen space.
@@ -197,7 +203,16 @@ fn stroke_advance(c: char) -> f32 {
     }
 }
 
+/// Width of the translation of `text`; see `stroke_text`.
 pub fn stroke_text_width(text: &str, height: f32) -> f32 {
+    let (shown, scale) = fitted(text, height, |t| stroke_width_raw(t, height));
+    stroke_width_raw(shown, height * scale)
+}
+
+fn stroke_width_raw(text: &str, height: f32) -> f32 {
+    if !has_strokes(text) {
+        return traced(text, height).1;
+    }
     // The last glyph's ink ends at its box width, not at its advance.
     let advance: f32 = text.chars().map(stroke_advance).sum();
     match text.chars().last() {
@@ -209,10 +224,23 @@ pub fn stroke_text_width(text: &str, height: f32) -> f32 {
 /// Pen advance of `text` (where the next glyph would start), for laying
 /// out runs of different sizes one after another.
 pub fn stroke_text_advance(text: &str, height: f32) -> f32 {
+    if !has_strokes(text) {
+        return traced(text, height).1;
+    }
     text.chars().map(stroke_advance).sum::<f32>() * height
 }
 
+/// The translation of `text` as single-line strokes, made smaller where it
+/// is much wider than the Turkish.
 pub fn stroke_text(text: &str, top_left: Vec2, height: f32) -> Vec<Vec<Vec2>> {
+    let (shown, scale) = fitted(text, height, |t| stroke_width_raw(t, height));
+    stroke_text_raw(shown, top_left + Vec2::new(0.0, height * (1.0 - scale) * 0.6), height * scale)
+}
+
+pub fn stroke_text_raw(text: &str, top_left: Vec2, height: f32) -> Vec<Vec<Vec2>> {
+    if !has_strokes(text) {
+        return traced(text, height).0.iter().map(|l| l.iter().map(|&p| top_left + p * height).collect()).collect();
+    }
     let mut out = Vec::new();
     let mut x = 0.0;
     for c in text.chars() {
@@ -225,8 +253,145 @@ pub fn stroke_text(text: &str, top_left: Vec2, height: f32) -> Vec<Vec<Vec2>> {
     out
 }
 
+/// Whether every character has a stroke glyph; other alphabets are traced
+/// from the fonts instead.
+fn has_strokes(text: &str) -> bool {
+    text.chars().all(|c| c.is_whitespace() || !stroke_glyph(c).is_empty())
+}
+
+type Traced = Rc<Vec<Vec<Vec2>>>;
+
+thread_local! {
+    static WRITER: RefCell<Yazici> = RefCell::new(Yazici::yeni(crate::font_atlas::embedded_font(), false));
+    static TRACED: RefCell<HashMap<String, (Traced, f32)>> = RefCell::default();
+}
+
+/// Center lines of `text`'s glyphs for a cap height of 1 (top-left origin,
+/// y down), and its width at `height`.
+fn traced(text: &str, height: f32) -> (Traced, f32) {
+    const PX: u32 = 56;
+    const CAP: f32 = PX as f32 * 0.729;
+    if let Some((lines, w)) = TRACED.with_borrow(|t| t.get(text).cloned()) {
+        return (lines, w * height);
+    }
+    let (lines, width) = WRITER.with_borrow_mut(|w| {
+        let s = w.satir(text, PX);
+        let mut lines = Vec::new();
+        for y in &s.yerler {
+            let g = w.glif(y.font, y.glif, PX);
+            let at = Vec2::new(y.x + g.xmin as f32, CAP - y.y - (g.ymin + g.height as i32) as f32);
+            lines.extend(center_lines(&g.bitmap, g.width, g.height).into_iter().map(|l| l.into_iter().map(|p| (at + p) / CAP).collect()));
+        }
+        (Rc::new(lines), s.genislik / CAP)
+    });
+    TRACED.with_borrow_mut(|t| {
+        if t.len() > 500 {
+            t.clear();
+        }
+        t.insert(text.to_string(), (lines.clone(), width));
+    });
+    (lines, width * height)
+}
+
+/// Thins a coverage bitmap to one-pixel lines (Zhang–Suen) and follows them.
+fn center_lines(bitmap: &[u8], w: usize, h: usize) -> Vec<Vec<Vec2>> {
+    // One empty pixel all around, so neighbours always exist.
+    let (gw, gh) = (w + 2, h + 2);
+    let mut on = vec![false; gw * gh];
+    for y in 0..h {
+        for x in 0..w {
+            on[(y + 1) * gw + x + 1] = bitmap[y * w + x] > 110;
+        }
+    }
+    let ring = |i: usize| [i - gw, i - gw + 1, i + 1, i + gw + 1, i + gw, i + gw - 1, i - 1, i - gw - 1];
+    loop {
+        let mut changed = false;
+        for pass in 0..2 {
+            let mut gone = Vec::new();
+            for i in (0..on.len()).filter(|&i| on[i]) {
+                let n = ring(i).map(|k| on[k]);
+                let count = n.iter().filter(|b| **b).count();
+                let turns = (0..8).filter(|&k| !n[k] && n[(k + 1) % 8]).count();
+                let open = if pass == 0 { !(n[0] && n[2] && n[4]) && !(n[2] && n[4] && n[6]) } else { !(n[0] && n[2] && n[6]) && !(n[0] && n[4] && n[6]) };
+                if (2..=6).contains(&count) && turns == 1 && open {
+                    gone.push(i);
+                }
+            }
+            changed |= !gone.is_empty();
+            for i in gone {
+                on[i] = false;
+            }
+        }
+        if !changed {
+            break;
+        }
+    }
+    let point = |i: usize| Vec2::new((i % gw) as f32 - 0.5, (i / gw) as f32 - 0.5);
+    let ends: Vec<usize> = (0..on.len()).filter(|&i| on[i] && ring(i).iter().filter(|k| on[**k]).count() == 1).collect();
+    let mut used = vec![false; on.len()];
+    let mut lines = Vec::new();
+    for start in ends.into_iter().chain(0..on.len()) {
+        if !on[start] || used[start] {
+            continue;
+        }
+        // Start from the line this one branches off.
+        let mut path: Vec<usize> = ring(start).into_iter().filter(|&k| used[k]).take(1).collect();
+        let mut at = start;
+        loop {
+            used[at] = true;
+            path.push(at);
+            // Straight neighbours first: a diagonal would skip a corner.
+            let r = ring(at);
+            let Some(next) = [0, 2, 4, 6, 1, 3, 5, 7].map(|k| r[k]).into_iter().find(|&k| on[k] && !used[k]) else { break };
+            at = next;
+        }
+        // Close a loop, or join the line it runs into.
+        let last = *path.last().unwrap();
+        if let Some(&k) = ring(last).iter().find(|&&k| on[k] && used[k] && path.len() > 3 && k != path[path.len() - 2]) {
+            path.push(k);
+        }
+        let mut pts: Vec<Vec2> = path.into_iter().map(point).collect();
+        if pts.len() == 1 {
+            pts.push(pts[0] + Vec2::new(0.5, 0.0));
+        }
+        lines.push(simplify(&pts, 0.7));
+    }
+    lines
+}
+
+/// Drops the points closer than `tolerance` to the line without them.
+fn simplify(pts: &[Vec2], tolerance: f32) -> Vec<Vec2> {
+    let (Some(&a), Some(&b)) = (pts.first(), pts.last()) else { return Vec::new() };
+    let d = (b - a).normalize_or_zero();
+    let away = |p: Vec2| if d == Vec2::ZERO { p.distance(a) } else { (p - a).perp_dot(d).abs() };
+    let far = (1..pts.len().saturating_sub(1)).max_by(|&i, &j| away(pts[i]).total_cmp(&away(pts[j])));
+    match far.filter(|&i| away(pts[i]) > tolerance) {
+        Some(i) => {
+            let mut v = simplify(&pts[..=i], tolerance);
+            v.pop();
+            v.extend(simplify(&pts[i..], tolerance));
+            v
+        }
+        None => vec![a, b],
+    }
+}
+
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn other_alphabets_are_traced_from_the_font() {
+        assert!(has_strokes("Nüfus: 3"));
+        assert!(!has_strokes("Население"));
+        // An "L" of filled strokes becomes one line with its corner.
+        let (w, h) = (20, 30);
+        let bitmap: Vec<u8> = (0..w * h).map(|i| if i % w < 5 || i / w >= 25 { 255 } else { 0 }).collect();
+        let lines = center_lines(&bitmap, w, h);
+        let length: f32 = lines.iter().flat_map(|l| l.windows(2).map(|p| p[0].distance(p[1]))).sum();
+        assert!((32.0..50.0).contains(&length), "{length} {lines:?}");
+        let s = stroke_text_raw("Ж", Vec2::ZERO, 20.0);
+        assert!(!s.is_empty() && s.iter().flatten().all(|p| p.y > -2.0 && p.y < 22.0), "{s:?}");
+    }
+
     use super::*;
 
     #[test]

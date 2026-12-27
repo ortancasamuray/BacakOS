@@ -216,12 +216,11 @@ pub struct Renderer {
     magnifier_quad_vertex: wgpu::Buffer,
 
     /// Real-font text (currently just `textbox.rs`) — a single-channel
-    /// coverage atlas uploaded once at startup from `font_atlas.rs`,
+    /// coverage atlas filled from `font_atlas.rs` (`upload_glyphs`),
     /// sampled through its own alpha-blended pipeline since it's drawn
     /// as arbitrary glyph quads, not the fixed page/magnifier quad.
     glyph_pipeline: wgpu::RenderPipeline,
     glyph_batch: Batch,
-    #[allow(dead_code)] // kept alive for `glyph_bind_group`'s view
     glyph_atlas_texture: wgpu::Texture,
     glyph_bind_group: wgpu::BindGroup,
 }
@@ -543,14 +542,13 @@ impl Renderer {
             mapped_at_creation: false,
         });
 
-        // Font atlas: uploaded once here (never rewritten — `font_atlas.rs`
-        // rasterizes every glyph the text box can produce up front), a
+        // Font atlas: `upload_glyphs` fills it as texts need new glyphs. A
         // single-channel coverage texture reusing `page_texture_bgl`'s
         // shape (texture_2d<f32> + sampler — the layout doesn't care that
         // this one's R8Unorm instead of Rgba8UnormSrgb).
         let glyph_atlas_texture = device.create_texture(&wgpu::TextureDescriptor {
             label: Some("tahta_glyph_atlas_texture"),
-            size: wgpu::Extent3d { width: font_atlas.width, height: font_atlas.height, depth_or_array_layers: 1 },
+            size: wgpu::Extent3d { width: font_atlas.size().0, height: font_atlas.size().1, depth_or_array_layers: 1 },
             mip_level_count: 1,
             sample_count: 1,
             dimension: wgpu::TextureDimension::D2,
@@ -558,12 +556,6 @@ impl Renderer {
             usage: wgpu::TextureUsages::TEXTURE_BINDING | wgpu::TextureUsages::COPY_DST,
             view_formats: &[],
         });
-        queue.write_texture(
-            wgpu::ImageCopyTexture { texture: &glyph_atlas_texture, mip_level: 0, origin: wgpu::Origin3d::ZERO, aspect: wgpu::TextureAspect::All },
-            &font_atlas.pixels,
-            wgpu::ImageDataLayout { offset: 0, bytes_per_row: Some(font_atlas.width), rows_per_image: Some(font_atlas.height) },
-            wgpu::Extent3d { width: font_atlas.width, height: font_atlas.height, depth_or_array_layers: 1 },
-        );
         let glyph_atlas_view = glyph_atlas_texture.create_view(&wgpu::TextureViewDescriptor::default());
         let glyph_bind_group = device.create_bind_group(&wgpu::BindGroupDescriptor {
             label: Some("tahta_glyph_bind_group"),
@@ -792,6 +784,20 @@ impl Renderer {
     /// an offscreen texture first, then sampled into the lens circle
     /// between the content and chrome portions of the main pass — real
     /// pixels, not re-scaled vectors (see `magnifier.rs`).
+    /// Copies newly rasterized glyphs to the GPU; `true` when the frame has
+    /// to be drawn again (the atlas filled up and starts over).
+    pub fn upload_glyphs(&self, font_atlas: &FontAtlas) -> bool {
+        let (width, _) = font_atlas.size();
+        font_atlas.upload(|row, rows, pixels| {
+            self.queue.write_texture(
+                wgpu::ImageCopyTexture { texture: &self.glyph_atlas_texture, mip_level: 0, origin: wgpu::Origin3d { x: 0, y: row, z: 0 }, aspect: wgpu::TextureAspect::All },
+                pixels,
+                wgpu::ImageDataLayout { offset: 0, bytes_per_row: Some(width), rows_per_image: Some(rows) },
+                wgpu::Extent3d { width, height: rows, depth_or_array_layers: 1 },
+            );
+        })
+    }
+
     pub fn render(
         &mut self,
         normal: (&[Vertex], &[u32]),

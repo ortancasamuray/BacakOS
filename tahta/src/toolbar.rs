@@ -4,6 +4,7 @@
 //! reachable by tapping a button here. Buttons are sized well above the
 //! 48-64px floor for finger/chalk-stylus hit targets.
 
+use bacak_dil::trt;
 use glam::Vec2;
 
 use crate::board::{BoardBackground, GridPattern};
@@ -505,7 +506,7 @@ impl Toolbar {
         let dots = self.page_dot_centers(state.page_count);
         if let Some(i) = dots.iter().position(|c| (point.x - c.x).abs() <= PAGE_DOT_GAP / 2.0 && (point.y - c.y).abs() <= PAGE_DOT_ZONE / 2.0) {
             let c = dots[i];
-            return Some((format!("Sayfa {}", i + 1), (c - Vec2::splat(6.0), Vec2::splat(12.0))));
+            return Some((trt("Sayfa {}", &[&(i + 1)]), (c - Vec2::splat(6.0), Vec2::splat(12.0))));
         }
         let i = self.button_rects.iter().position(|r| rect_contains(*r, point))?;
         let label = match &ENTRIES[i] {

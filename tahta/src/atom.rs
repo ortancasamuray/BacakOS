@@ -16,10 +16,11 @@
 //! out or in. Every view is built as a list of `Shape`s, drawn on screen
 //! and, for "Tahtaya bas", turned into ink.
 
+use bacak_dil::trt;
 use glam::Vec2;
 
 use crate::elements as el;
-use crate::font_atlas::{FontAtlas, GlyphVertex};
+use crate::font_atlas::{wrap, FontAtlas, GlyphVertex};
 use crate::ink::{densify, stroke_text, stroke_text_width, InkLine};
 use crate::periodic::{bohr_rings, circle_points};
 use crate::stroke::{push_circle, push_line, push_rect, Vertex};
@@ -720,7 +721,7 @@ impl Atom {
         push_rect(self.position, Vec2::new(self.panel_width(), self.panel_height()), COLOR_PANEL_BG, out_vertices, out_indices);
         let (header_pos, header_size) = self.header_rect();
         push_rect(header_pos, header_size, COLOR_HEADER, out_vertices, out_indices);
-        font_atlas.push_text("Atom modeli", header_pos + Vec2::new(PADDING, 10.0), 16.0, COLOR_TEXT, glyph_vertices, glyph_indices);
+        font_atlas.push_title("Atom modeli", header_pos + Vec2::new(PADDING, 10.0), glyph_vertices, glyph_indices);
         let grip = header_pos + header_size / 2.0;
         for i in -1..=1 {
             push_circle(Vec2::new(grip.x + i as f32 * 10.0, grip.y), 2.0, COLOR_TEXT, 8, out_vertices, out_indices);
@@ -787,14 +788,14 @@ impl Atom {
         let formula = self.formula();
         let w = font_atlas.measure(&formula, 34.0);
         font_atlas.push_text(&formula, Vec2::new(mid - w / 2.0, self.side_top() + 2.0), 34.0, COLOR_TEXT, glyph_vertices, glyph_indices);
-        let name = if self.charge == 0 { el::name(self.z).to_string() } else { format!("{} iyonu", el::name(self.z)) };
+        let name = if self.charge == 0 { el::name(self.z).to_string() } else { trt("{} iyonu", &[&el::name(self.z)]) };
         let w = font_atlas.measure(&name, 15.0);
         font_atlas.push_text(&name, Vec2::new(mid - w / 2.0, self.side_top() + 44.0), 15.0, COLOR_TEXT_DIM, glyph_vertices, glyph_indices);
 
         let y = self.charge_row_y();
         let charge_text = match self.charge {
             0 => "Yük: 0 (nötr)".to_string(),
-            c => format!("Yük: {}{}", if c > 0 { "+" } else { "−" }, c.abs()),
+            c => trt("Yük: {}{}", &[&(if c > 0 { "+" } else { "−" }), &c.abs()]),
         };
         font_atlas.push_text(&charge_text, Vec2::new(x, y + 13.0), 16.0, COLOR_TEXT, glyph_vertices, glyph_indices);
         button(self.minus_rect(), "−", COLOR_KEY_IDLE, font_atlas, out_vertices, out_indices, glyph_vertices, glyph_indices);
@@ -819,7 +820,7 @@ impl Atom {
             ty += 20.0;
         }
         let shells = el::shells_of(&config).iter().map(|c| format!("{c})")).collect::<Vec<_>>().join(" ");
-        font_atlas.push_text(&format!("Katmanlar: {shells}"), Vec2::new(x, ty + 4.0), h, COLOR_TEXT_DIM, glyph_vertices, glyph_indices);
+        font_atlas.push_text(&trt("Katmanlar: {}", &[&shells]), Vec2::new(x, ty + 4.0), h, COLOR_TEXT_DIM, glyph_vertices, glyph_indices);
 
         if self.animated() {
             let label = if self.moving { "Hareketi durdur" } else { "Hareket ettir" };
@@ -827,23 +828,6 @@ impl Atom {
         }
         button(self.stamp_rect(), "Tahtaya bas", COLOR_KEY_STAMP, font_atlas, out_vertices, out_indices, glyph_vertices, glyph_indices);
     }
-}
-
-fn wrap(text: &str, max_w: f32, measure: impl Fn(&str) -> f32) -> Vec<String> {
-    let mut lines: Vec<String> = Vec::new();
-    let mut current = String::new();
-    for word in text.split(' ') {
-        let candidate = if current.is_empty() { word.to_string() } else { format!("{current} {word}") };
-        if measure(&candidate) > max_w && !current.is_empty() {
-            lines.push(std::mem::replace(&mut current, word.to_string()));
-        } else {
-            current = candidate;
-        }
-    }
-    if !current.is_empty() {
-        lines.push(current);
-    }
-    lines
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -859,8 +843,7 @@ fn button(
 ) {
     push_rect(pos, size, color, out_vertices, out_indices);
     let h = 15.0;
-    let w = font_atlas.measure(label, h);
-    font_atlas.push_text(label, pos + Vec2::new((size.x - w) / 2.0, (size.y - h) / 2.0), h, COLOR_TEXT, glyph_vertices, glyph_indices);
+    font_atlas.push_centered(label, pos, size, h, COLOR_TEXT, glyph_vertices, glyph_indices);
 }
 
 fn rect_contains((top_left, size): (Vec2, Vec2), point: Vec2) -> bool {

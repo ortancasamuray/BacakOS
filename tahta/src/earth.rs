@@ -11,13 +11,14 @@
 //! 21 Mart / 23 Eylül give exactly 0° and 21 Haziran / 21 Aralık exactly
 //! ±23°27', the values the curriculum uses; no refraction.
 
+use bacak_dil::trt;
 use std::f32::consts::{FRAC_PI_2, PI, TAU};
 
 use glam::Vec2;
 
 use crate::font_atlas::{FontAtlas, GlyphVertex};
 use crate::ink::InkLine;
-use crate::marks::{self, push_rich, Anchor, Mark, Style};
+use crate::marks::{self, push_rich_in, Anchor, Mark, Style};
 use crate::motion::num;
 use crate::periodic::circle_points;
 use crate::stroke::{push_circle, push_line, push_rect, Vertex};
@@ -46,7 +47,7 @@ const DAYS_PER_S: f32 = 20.0;
 const HOURS_PER_S: f32 = 1.0;
 
 const MONTH_DAYS: [u32; 12] = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
-const MONTHS: [&str; 12] = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
+pub(crate) const MONTHS: [&str; 12] = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
 const MONTHS_SHORT: [&str; 12] = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"];
 
 const COLOR_PANEL_BG: [f32; 4] = [0.12, 0.13, 0.17, 0.96];
@@ -173,19 +174,58 @@ pub fn dms(deg: f32) -> String {
     }
 }
 
+/// Letter of a compass direction (Turkish `K`, `D`, `G`, `B`) in the language
+/// in use. Not in the catalog: the same letters are symbols of other things.
+pub fn compass_letter(d: &'static str) -> &'static str {
+    let letters = match bacak_dil::etkin() {
+        "tr" => return d,
+        "de" | "nl" => ["N", "O", if bacak_dil::etkin() == "nl" { "Z" } else { "S" }, "W"],
+        "es" | "it" | "ca" | "oc" | "fr" => ["N", "E", "S", "O"],
+        "pt" => ["N", "E", "S", "O"],
+        "gl" => ["N", "L", "S", "O"],
+        "ro" => ["N", "E", "S", "V"],
+        "eu" => ["I", "E", "H", "M"],
+        "sv" => ["N", "Ö", "S", "V"],
+        "cs" => ["S", "V", "J", "Z"],
+        "hu" => ["É", "K", "D", "Ny"],
+        "ru" => ["С", "В", "Ю", "З"],
+        "uk" => ["Пн", "Сх", "Пд", "Зх"],
+        "ar" => ["ش", "ق", "ج", "غ"],
+        "vi" => ["B", "Đ", "N", "T"],
+        "ko" => ["북", "동", "남", "서"],
+        "zh_CN" => ["北", "东", "南", "西"],
+        "zh_TW" => ["北", "東", "南", "西"],
+        "hi" => ["उ", "पू", "द", "प"],
+        "kn" => ["ಉ", "ಪೂ", "ದ", "ಪ"],
+        "ml" => ["വ", "കി", "തെ", "പ"],
+        _ => ["N", "E", "S", "W"],
+    };
+    letters["KDGB".find(d).unwrap_or(0)]
+}
+
+/// The same after degrees: a Cyrillic "С" there would read as Celsius.
+pub fn degree_letter(d: &'static str) -> &'static str {
+    let k = "KDGB".find(d).unwrap_or(0);
+    match bacak_dil::etkin() {
+        "ru" => ["с. ш.", "в. д.", "ю. ш.", "з. д."][k],
+        "uk" => ["пн. ш.", "сх. д.", "пд. ш.", "зх. д."][k],
+        _ => compass_letter(d),
+    }
+}
+
 /// "40° K", "23°27' G", "0°".
 pub fn lat_name(lat: f32) -> String {
     if lat.abs() < 0.01 {
         "0°".into()
     } else {
-        format!("{} {}", dms(lat.abs()), if lat > 0.0 { "K" } else { "G" })
+        format!("{} {}", dms(lat.abs()), degree_letter(if lat > 0.0 { "K" } else { "G" }))
     }
 }
 
 /// "15 sa 30 dk".
 fn hours_text(h: f32) -> String {
     let total = (h * 60.0).round() as i32;
-    format!("{} sa {} dk", total / 60, total % 60)
+    trt("{} sa {} dk", &[&(total / 60), &(total % 60)])
 }
 
 /// "15:30" (ink font has ':' too).
@@ -194,10 +234,15 @@ fn clock(h: f32) -> String {
     format!("{:02}:{:02}", total / 60, total % 60)
 }
 
-fn season(day: f32, north: bool) -> &'static str {
+fn season(day: f32, north: bool) -> usize {
     let (q, _) = quarter(day);
     let q = if north { q } else { (q + 2) % 4 };
-    ["İlkbahar", "Yaz", "Sonbahar", "Kış"][q]
+    (q + 1) % 4
+}
+
+/// Season `k` counted from winter, inside a sentence.
+pub fn season_name(k: usize) -> String {
+    [bacak_dil::tr("kış"), bacak_dil::tr("ilkbahar"), bacak_dil::tr("yaz"), bacak_dil::tr("sonbahar")][k].to_string()
 }
 
 /// Eight-way compass name of a horizontal direction (east, north).
@@ -551,8 +596,8 @@ impl Earth {
         m.push(Mark::text("Gece", c + Vec2::new(r * 0.55, -r * 0.08), 15.0, screen(COLOR_TEXT_DIM), Anchor::Center));
         // Axis.
         m.push(Mark::line(vec![c - u * r * 1.22, c + u * r * 1.22], 2.0, inked(COLOR_LINE)));
-        m.push(Mark::text("K", c + u * (r * 1.22 + 6.0) + Vec2::new(0.0, -18.0), 15.0, inked(COLOR_LINE), Anchor::Center));
-        m.push(Mark::text("G", c - u * (r * 1.22 + 6.0) + Vec2::new(0.0, 2.0), 15.0, inked(COLOR_LINE), Anchor::Center));
+        m.push(Mark::text(compass_letter("K"), c + u * (r * 1.22 + 6.0) + Vec2::new(0.0, -18.0), 15.0, inked(COLOR_LINE), Anchor::Center));
+        m.push(Mark::text(compass_letter("G"), c - u * (r * 1.22 + 6.0) + Vec2::new(0.0, 2.0), 15.0, inked(COLOR_LINE), Anchor::Center));
         // Parallels.
         let chord = |lat: f32| {
             let (s, co) = lat.to_radians().sin_cos();
@@ -580,7 +625,7 @@ impl Earth {
         // Where the rays are vertical.
         let sub = c - Vec2::new(r, 0.0);
         m.push(Mark::Dot { c: sub, r: 5.0, style: inked(COLOR_SUN), filled: !ink });
-        m.push(Mark::text(format!("Işınlar dik: {}", lat_name(dec)), Vec2::new(x_start + 4.0, sub.y + if self.lat >= dec { 8.0 } else { -24.0 }), 14.0, inked(COLOR_SUN), Anchor::Left));
+        m.push(Mark::text(trt("Işınlar dik: {}", &[&lat_name(dec)]), Vec2::new(x_start + 4.0, sub.y + if self.lat >= dec { 8.0 } else { -24.0 }), 14.0, inked(COLOR_SUN), Anchor::Left));
         // The chosen latitude: its parallel, day part bright.
         let (a, b) = chord(self.lat);
         let (sl, cl) = self.lat.to_radians().sin_cos();
@@ -734,12 +779,12 @@ impl Earth {
                 m.push(Mark::line(arc, 1.4, inked(COLOR_SUN)));
                 m.push(Mark::text(dms(alt.round()), tip + Vec2::new(-50.0, -32.0), 14.0, inked(COLOR_SUN), Anchor::Right));
             }
-            let text = format!("Gölge {} m", num(len / stick, if len <= max { 2 } else { 1 }));
+            let text = trt("Gölge {} m", &[&(num(len / stick, if len <= max { 2 } else { 1 }))]);
             m.push(Mark::text(text, Vec2::new((foot.x + tip.x) / 2.0, ground + 14.0), 15.0, inked(COLOR_PICK), Anchor::Center));
         } else {
             m.push(Mark::text("Güneş ufkun altında", Vec2::new((foot.x + side_right) / 2.0, ground + 14.0), 15.0, inked(COLOR_TEXT_DIM), Anchor::Center));
         }
-        m.push(Mark::text(format!("Saat {}", clock(hour)), Vec2::new(rect.0.x + 18.0, rect.0.y + 40.0), 16.0, inked(COLOR_PICK), Anchor::Left));
+        m.push(Mark::text(trt("Saat {}", &[&clock(hour)]), Vec2::new(rect.0.x + 18.0, rect.0.y + 40.0), 16.0, inked(COLOR_PICK), Anchor::Left));
         // Top view: compass, stick at the center, shadow tip path.
         let c = rect.0 + Vec2::new(rect.1.x * 0.75, rect.1.y * 0.5);
         let rr = (rect.1.y * 0.36).min(rect.1.x * 0.22);
@@ -749,7 +794,7 @@ impl Earth {
         for (d, name) in [(Vec2::new(0.0, -1.0), "K"), (Vec2::new(1.0, 0.0), "D"), (Vec2::new(0.0, 1.0), "G"), (Vec2::new(-1.0, 0.0), "B")] {
             m.push(Mark::dashed(vec![c + d * 10.0, c + d * rr], 1.0, inked(COLOR_AXIS)));
             let at = c + d * (rr + 16.0) + Vec2::new(0.0, -8.0);
-            m.push(Mark::text(name, at, 15.0, inked(COLOR_LINE), Anchor::Center));
+            m.push(Mark::text(compass_letter(name), at, 15.0, inked(COLOR_LINE), Anchor::Center));
         }
         let to_screen = |v: Vec2| -> Vec2 {
             let v = if v.length() > 2.5 { v * (2.5 / v.length()) } else { v };
@@ -810,8 +855,8 @@ impl Earth {
         let dec = declination(day);
         let lat = self.lat;
         let mut out = vec![
-            (format!("{}: Kuzey'de {}, Güney'de {}", date_name(day), season(day, true).to_lowercase(), season(day, false).to_lowercase()), COLOR_TEXT),
-            (format!("Işınlar dik: {}", lat_name(dec)), COLOR_SUN),
+            (trt("{}: Kuzey'de {}, Güney'de {}", &[&date_name(day), &season_name(season(day, true)), &season_name(season(day, false))]), COLOR_TEXT),
+            (trt("Işınlar dik: {}", &[&lat_name(dec)]), COLOR_SUN),
         ];
         let place = match city(lat) {
             Some(c) => format!("{} ({c})", lat_name(lat)),
@@ -819,23 +864,23 @@ impl Earth {
         };
         let len = day_length(lat, dec);
         let len_text = if len >= 24.0 { "24 saat (kutup gündüzü)".to_string() } else if len <= 0.0 { "0 (kutup gecesi)".to_string() } else { hours_text(len) };
-        out.push((format!("{place}: gündüz {len_text}"), COLOR_TEXT));
+        out.push((trt("{}: gündüz {}", &[&place, &len_text]), COLOR_TEXT));
         let h = noon_altitude(lat, dec);
-        out.push((if h > 0.0 { format!("Öğle güneş açısı: 90° − |{} − {}| = {}", dms(lat), dms(dec), dms(h)) } else { "Güneş gün boyu doğmaz.".into() }, COLOR_PICK));
+        out.push((if h > 0.0 { trt("Öğle güneş açısı: 90° − |{} − {}| = {}", &[&dms(lat), &dms(dec), &dms(h)]) } else { "Güneş gün boyu doğmaz.".into() }, COLOR_PICK));
         match self.mode {
             Mode::Shadow => {
                 let (_, _, up) = sun_enu(lat, dec, hour);
                 if let Some(s) = shadow(lat, dec, hour) {
-                    out.push((format!("Saat {}: Güneş yüksekliği {}", clock(hour), dms(up.asin().to_degrees().round())), COLOR_TEXT));
-                    out.push((format!("1 m çubuğun gölgesi {} m, yönü {}", num(s.length(), 2), compass(s)), COLOR_TEXT));
+                    out.push((trt("Saat {}: Güneş yüksekliği {}", &[&clock(hour), &dms(up.asin().to_degrees().round())]), COLOR_TEXT));
+                    out.push((trt("1 m çubuğun gölgesi {} m, yönü {}", &[&num(s.length(), 2), &compass(s)]), COLOR_TEXT));
                 } else {
-                    out.push((format!("Saat {}: Güneş ufkun altında", clock(hour)), COLOR_TEXT_DIM));
+                    out.push((trt("Saat {}: Güneş ufkun altında", &[&clock(hour)]), COLOR_TEXT_DIM));
                 }
                 if len > 0.0 && len < 24.0 {
-                    out.push((format!("Doğuş {} · batış {} (yerel saat)", clock(12.0 - len / 2.0), clock(12.0 + len / 2.0)), COLOR_TEXT_DIM));
+                    out.push((trt("Doğuş {} · batış {} (yerel saat)", &[&(clock(12.0 - len / 2.0)), &(clock(12.0 + len / 2.0))]), COLOR_TEXT_DIM));
                 }
                 let noon_dir = if lat > dec + 0.01 { "kuzeye" } else if lat < dec - 0.01 { "güneye" } else { "" };
-                out.push((if noon_dir.is_empty() { "Öğlen gölge oluşmaz (ışınlar dik).".into() } else { format!("Öğlen gölge {noon_dir} düşer, en kısadır.") }, COLOR_TEXT_DIM));
+                out.push((if noon_dir.is_empty() { "Öğlen gölge oluşmaz (ışınlar dik).".into() } else { trt("Öğlen gölge {} düşer, en kısadır.", &[&noon_dir]) }, COLOR_TEXT_DIM));
             }
             Mode::Orbit => {
                 out.push(("Eksen eğik olduğu için ışınların geliş".into(), COLOR_TEXT_DIM));
@@ -862,7 +907,7 @@ impl Earth {
         match k {
             0 => date_name(day),
             1 => lat_name(self.lat),
-            _ => format!("Saat {}", clock(hour)),
+            _ => trt("Saat {}", &[&clock(hour)]),
         }
     }
 
@@ -887,7 +932,7 @@ impl Earth {
         push_rect(self.position, Vec2::new(self.panel_width(), self.panel_height()), COLOR_PANEL_BG, v, i);
         let (header_pos, header_size) = self.header_rect();
         push_rect(header_pos, header_size, COLOR_HEADER, v, i);
-        font_atlas.push_text("Dünya'nın hareketleri", header_pos + Vec2::new(PADDING, 10.0), 16.0, COLOR_TEXT, gv, gi);
+        font_atlas.push_title("Dünya'nın hareketleri", header_pos + Vec2::new(PADDING, 10.0), gv, gi);
         let grip = header_pos + header_size / 2.0;
         for k in -1..=1 {
             push_circle(Vec2::new(grip.x + k as f32 * 10.0, grip.y), 2.0, COLOR_TEXT, 8, v, i);
@@ -932,7 +977,7 @@ impl Earth {
             while font_atlas.measure(line, h) > rsize.x - 24.0 && h > 11.0 {
                 h -= 0.5;
             }
-            push_rich(font_atlas, line, rpos + Vec2::new(12.0, 12.0 + k as f32 * 26.0), h, *color, Anchor::Left, gv, gi);
+            push_rich_in(font_atlas, line, rpos + Vec2::new(12.0, 12.0 + k as f32 * 26.0), h, rsize.x - 24.0, *color, gv, gi);
         }
         button(self.option_rect(), self.option_label(), if self.opt() { COLOR_KEY_ACTIVE } else { COLOR_KEY_IDLE }, font_atlas, v, i, gv, gi);
         let running = self.running_since.is_some();
@@ -1015,8 +1060,7 @@ fn button(
     while font_atlas.measure(label, h) > size.x - 10.0 && h > 11.0 {
         h -= 0.5;
     }
-    let w = font_atlas.measure(label, h);
-    font_atlas.push_text(label, pos + Vec2::new((size.x - w) / 2.0, (size.y - h) / 2.0), h, COLOR_TEXT, glyph_vertices, glyph_indices);
+    font_atlas.push_centered(label, pos, size, h, COLOR_TEXT, glyph_vertices, glyph_indices);
 }
 
 fn rect_contains((top_left, size): (Vec2, Vec2), point: Vec2) -> bool {

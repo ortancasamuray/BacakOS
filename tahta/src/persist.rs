@@ -10,6 +10,7 @@
 //! the previous save intact. Laser-pointer marks aren't saved (they fade
 //! anyway); erased-to-nothing strokes are dropped.
 
+use bacak_dil::trt;
 use std::io::{Read, Write};
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU64, Ordering};
@@ -73,7 +74,7 @@ pub fn backup_dir() -> PathBuf {
 }
 
 pub fn save(dir: &Path, board: &BoardData) -> anyhow::Result<()> {
-    std::fs::create_dir_all(dir).with_context(|| format!("{} oluşturulamadı", dir.display()))?;
+    std::fs::create_dir_all(dir).with_context(|| trt("{} oluşturulamadı", &[&dir.display()]))?;
     let mut keep = vec![BOARD_FILE.to_string()];
     let images = board.pages.iter().flat_map(|p| p.pdf_image.iter().chain(p.pictures.iter().map(|q| &q.image)));
     for img in images {
@@ -110,7 +111,7 @@ pub fn load(dir: &Path) -> anyhow::Result<Option<BoardData>> {
     let bytes = match std::fs::read(&path) {
         Ok(b) => b,
         Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok(None),
-        Err(e) => return Err(e).with_context(|| format!("{} okunamadı", path.display())),
+        Err(e) => return Err(e).with_context(|| trt("{} okunamadı", &[&path.display()])),
     };
     let raw = unzlib(&bytes).context("tahta.bin açılamadı")?;
     decode(&raw, |key| {
@@ -140,7 +141,7 @@ fn write_atomic(path: &Path, bytes: &[u8]) -> anyhow::Result<()> {
     if res.is_err() {
         let _ = std::fs::remove_file(&tmp);
     }
-    res.with_context(|| format!("{} yazılamadı", path.display()))
+    res.with_context(|| trt("{} yazılamadı", &[&path.display()]))
 }
 
 fn zlib(raw: &[u8]) -> std::io::Result<Vec<u8>> {

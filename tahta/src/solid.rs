@@ -23,6 +23,7 @@
 //! shape (with angle labels) onto the page as ordinary ink, like
 //! `graph.rs`.
 
+use bacak_dil::trt;
 use std::collections::BTreeMap;
 
 use glam::{Mat3, Vec2, Vec3};
@@ -469,10 +470,10 @@ fn polygon_name(poly: &[Vec2]) -> String {
                 6 => "altıgen",
                 7 => "yedigen",
                 8 => "sekizgen",
-                _ => return format!("{n}-gen"),
+                _ => return trt("{}-gen", &[&n]),
             };
             if all_sides_equal && all_angles_equal {
-                format!("Düzgün {base}")
+                trt("Düzgün {}", &[&base])
             } else {
                 let mut c = base.chars();
                 c.next().map(|f| f.to_uppercase().collect::<String>() + c.as_str()).unwrap_or_default()
@@ -897,7 +898,7 @@ impl Solid {
         push_rect(self.position, Vec2::new(self.panel_width(), self.panel_height()), COLOR_PANEL_BG, out_vertices, out_indices);
         let (header_pos, header_size) = self.header_rect();
         push_rect(header_pos, header_size, COLOR_HEADER, out_vertices, out_indices);
-        font_atlas.push_text("Cisim ve kesit", header_pos + Vec2::new(PADDING, 10.0), 16.0, COLOR_TEXT, glyph_vertices, glyph_indices);
+        font_atlas.push_title("Cisim ve kesit", header_pos + Vec2::new(PADDING, 10.0), glyph_vertices, glyph_indices);
         let grip = header_pos + header_size / 2.0;
         for i in -1..=1 {
             push_circle(Vec2::new(grip.x + i as f32 * 10.0, grip.y), 2.0, COLOR_TEXT, 8, out_vertices, out_indices);
@@ -1141,8 +1142,7 @@ fn button(
 ) {
     push_rect(pos, size, color, out_vertices, out_indices);
     let h = 15.0;
-    let w = font_atlas.measure(label, h);
-    font_atlas.push_text(label, pos + Vec2::new((size.x - w) / 2.0, (size.y - h) / 2.0), h, COLOR_TEXT, glyph_vertices, glyph_indices);
+    font_atlas.push_centered(label, pos, size, h, COLOR_TEXT, glyph_vertices, glyph_indices);
 }
 
 fn rect_contains((top_left, size): (Vec2, Vec2), point: Vec2) -> bool {

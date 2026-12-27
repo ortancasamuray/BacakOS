@@ -621,25 +621,25 @@ impl Gas {
         match self.mode {
             Mode::Boyle => vec![
                 (format!("P = nRT/V = {} atm", num(p, 2)), COLOR_TEXT),
-                (format!("P·V = {} atm·L (sabit)", num(p * v, 2)), COLOR_TEXT),
+                (bacak_dil::trt("P·V = {} atm·L (sabit)", &[&num(p * v, 2)]), COLOR_TEXT),
                 ("P_1·V_1 = P_2·V_2".into(), COLOR_ACCENT),
                 ("T ve n sabitken P ile V ters orantılı.".into(), COLOR_TEXT_DIM),
             ],
             Mode::Charles => vec![
                 (format!("V = nRT/P = {} L", num(v, 2)), COLOR_TEXT),
-                (format!("V/T = {} L/K (sabit)", num(v / t, 4)), COLOR_TEXT),
+                (bacak_dil::trt("V/T = {} L/K (sabit)", &[&num(v / t, 4)]), COLOR_TEXT),
                 ("V_1/T_1 = V_2/T_2  (T kelvin)".into(), COLOR_ACCENT),
                 ("P ve n sabitken V ile T doğru orantılı.".into(), COLOR_TEXT_DIM),
             ],
             Mode::GayLussac => vec![
                 (format!("P = nRT/V = {} atm", num(p, 2)), COLOR_TEXT),
-                (format!("P/T = {} atm/K (sabit)", num(p / t, 4)), COLOR_TEXT),
+                (bacak_dil::trt("P/T = {} atm/K (sabit)", &[&num(p / t, 4)]), COLOR_TEXT),
                 ("P_1/T_1 = P_2/T_2  (T kelvin)".into(), COLOR_ACCENT),
                 ("V ve n sabitken P ile T doğru orantılı.".into(), COLOR_TEXT_DIM),
             ],
             Mode::Avogadro => vec![
                 (format!("V = nRT/P = {} L", num(v, 2)), COLOR_TEXT),
-                (format!("V/n = {} L/mol (sabit)", num(v / n, 2)), COLOR_TEXT),
+                (bacak_dil::trt("V/n = {} L/mol (sabit)", &[&num(v / n, 2)]), COLOR_TEXT),
                 ("V_1/n_1 = V_2/n_2".into(), COLOR_ACCENT),
                 ("Eşit hacimde eşit sayıda tanecik.".into(), COLOR_TEXT_DIM),
             ],
@@ -666,7 +666,7 @@ impl Gas {
         push_rect(self.position, Vec2::new(self.panel_width(), self.panel_height()), COLOR_PANEL_BG, v, i);
         let (header_pos, header_size) = self.header_rect();
         push_rect(header_pos, header_size, COLOR_HEADER, v, i);
-        font_atlas.push_text("Gaz yasaları", header_pos + Vec2::new(PADDING, 10.0), 16.0, COLOR_TEXT, gv, gi);
+        font_atlas.push_title("Gaz yasaları", header_pos + Vec2::new(PADDING, 10.0), gv, gi);
         let grip = header_pos + header_size / 2.0;
         for k in -1..=1 {
             push_circle(Vec2::new(grip.x + k as f32 * 10.0, grip.y), 2.0, COLOR_TEXT, 8, v, i);
@@ -734,8 +734,7 @@ fn button(
     while font_atlas.measure(label, h) > size.x - 10.0 && h > 11.0 {
         h -= 0.5;
     }
-    let w = font_atlas.measure(label, h);
-    font_atlas.push_text(label, pos + Vec2::new((size.x - w) / 2.0, (size.y - h) / 2.0), h, COLOR_TEXT, glyph_vertices, glyph_indices);
+    font_atlas.push_centered(label, pos, size, h, COLOR_TEXT, glyph_vertices, glyph_indices);
 }
 
 fn rect_contains((top_left, size): (Vec2, Vec2), point: Vec2) -> bool {

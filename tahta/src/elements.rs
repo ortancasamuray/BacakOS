@@ -141,7 +141,7 @@ pub fn name(z: u32) -> &'static str {
 /// Atomic mass as printed in Turkish (decimal comma), "[98]" for
 /// elements without a stable isotope.
 pub fn mass_text(z: u32) -> String {
-    ELEMENTS[z as usize - 1].2.replace('.', ",")
+    crate::motion::decimal(ELEMENTS[z as usize - 1].2.to_string())
 }
 
 /// Mass number used for the nucleus drawing (rounded atomic mass, or
@@ -153,7 +153,7 @@ pub fn mass_number(z: u32) -> u32 {
 
 pub fn electronegativity_text(z: u32) -> Option<String> {
     let en = ELEMENTS[z as usize - 1].3;
-    (!en.is_empty()).then(|| en.replace('.', ","))
+    (!en.is_empty()).then(|| crate::motion::decimal(en.to_string()))
 }
 
 /// Last atomic number of each period.

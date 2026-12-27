@@ -6,11 +6,12 @@
 //! zoom to one region (or Türkiye's neighbors), and a "find it on the
 //! map" quiz. "Tahtaya bas" stamps the outlines (see `marks.rs`).
 
+use bacak_dil::trt;
 use glam::Vec2;
 
 use crate::font_atlas::{FontAtlas, GlyphVertex};
 use crate::ink::InkLine;
-use crate::marks::{self, push_rich, Anchor, Mark, Style};
+use crate::marks::{self, push_rich_in, Anchor, Mark, Style};
 use crate::stroke::{push_circle, push_line, push_rect, Vertex};
 
 const HEADER_H: f32 = 36.0;
@@ -405,8 +406,8 @@ impl BlankMap {
             Mode::World => "Dünya",
         };
         match self.filter[self.mi()] {
-            None => format!("{place} dilsiz haritası"),
-            Some(g) => format!("{} dilsiz haritası", self.groups()[g + 1]),
+            None => trt("{} dilsiz haritası", &[&place]),
+            Some(g) => trt("{} dilsiz haritası", &[&(self.groups()[g + 1])]),
         }
     }
 
@@ -740,7 +741,7 @@ impl BlankMap {
         }
         // Title / quiz prompt.
         let title = match &self.quiz {
-            Some(q) => format!("Haritada bulun: {}", d.features[q.target].name),
+            Some(q) => trt("Haritada bulun: {}", &[&d.features[q.target].name]),
             None => self.mode_name(),
         };
         m.push(Mark::text(title, Vec2::new(rect.0.x + rect.1.x / 2.0, rect.0.y + 10.0), 18.0, if self.quiz.is_some() { screen(COLOR_PICK) } else { inked(COLOR_TEXT) }, Anchor::Center));
@@ -759,10 +760,10 @@ impl BlankMap {
         let d = self.data();
         let mut out = Vec::new();
         if let Some(q) = &self.quiz {
-            out.push((format!("Bulun: {}", d.features[q.target].name), COLOR_PICK));
-            out.push((format!("Doğru {} · yanlış {}", q.right, q.wrong), COLOR_TEXT));
+            out.push((trt("Bulun: {}", &[&d.features[q.target].name]), COLOR_PICK));
+            out.push((trt("Doğru {} · yanlış {}", &[&q.right, &q.wrong]), COLOR_TEXT));
             if let Some((tapped, correct, ok)) = q.last {
-                out.push((if ok { format!("Doğru: {}", d.features[correct].name) } else { format!("{} değil, turuncu: {}", d.features[tapped].name, d.features[correct].name) }, if ok { COLOR_RIGHT } else { COLOR_WRONG }));
+                out.push((if ok { trt("Doğru: {}", &[&d.features[correct].name]) } else { trt("{} değil, turuncu: {}", &[&d.features[tapped].name, &d.features[correct].name]) }, if ok { COLOR_RIGHT } else { COLOR_WRONG }));
             }
             out.push(("Bitirmek için \"Sınavı bitir\".".into(), COLOR_TEXT_DIM));
             return out;
@@ -773,10 +774,10 @@ impl BlankMap {
                 match self.mode {
                     Mode::Turkiye => {
                         out.push((format!("{} ({:02})", f.name, f.code), COLOR_PICK));
-                        out.push((format!("{} Bölgesi", REGIONS[f.group % 7]), COLOR_TEXT));
+                        out.push((trt("{} Bölgesi", &[&(REGIONS[f.group % 7])]), COLOR_TEXT));
                         let mut nb: Vec<String> = d.neighbors(k, 0.02).into_iter().map(|j| d.features[j].name.clone()).collect();
                         nb.sort();
-                        out.extend(wrap(&format!("Komşuları: {}", nb.join(", ")), 46).into_iter().map(|s| (s, COLOR_TEXT_DIM)));
+                        out.extend(wrap(&trt("Komşuları: {}", &[&nb.join(", ")]), 46).into_iter().map(|s| (s, COLOR_TEXT_DIM)));
                     }
                     Mode::World => {
                         out.push((f.name.clone(), COLOR_PICK));
@@ -784,7 +785,7 @@ impl BlankMap {
                         let mut nb: Vec<String> = d.land_neighbors(k).into_iter().map(|j| d.features[j].name.clone()).collect();
                         nb.sort();
                         if !nb.is_empty() {
-                            out.extend(wrap(&format!("Kara komşuları: {}", nb.join(", ")), 46).into_iter().map(|s| (s, COLOR_TEXT_DIM)));
+                            out.extend(wrap(&trt("Kara komşuları: {}", &[&nb.join(", ")]), 46).into_iter().map(|s| (s, COLOR_TEXT_DIM)));
                         }
                     }
                 }
@@ -795,7 +796,7 @@ impl BlankMap {
             }
         }
         if let Some(ll) = self.touched {
-            out.push((format!("Dokunulan nokta: {}, {}", lat_label(ll.y.round()), lon_label(ll.x.round())), COLOR_TEXT_DIM));
+            out.push((trt("Dokunulan nokta: {}, {}", &[&lat_label(ll.y.round()), &lon_label(ll.x.round())]), COLOR_TEXT_DIM));
         }
         out.truncate(7);
         out
@@ -813,7 +814,7 @@ impl BlankMap {
         push_rect(self.position, Vec2::new(self.panel_width(), self.panel_height()), COLOR_PANEL_BG, v, i);
         let (header_pos, header_size) = self.header_rect();
         push_rect(header_pos, header_size, COLOR_HEADER, v, i);
-        font_atlas.push_text("Dilsiz harita", header_pos + Vec2::new(PADDING, 10.0), 16.0, COLOR_TEXT, gv, gi);
+        font_atlas.push_title("Dilsiz harita", header_pos + Vec2::new(PADDING, 10.0), gv, gi);
         let grip = header_pos + header_size / 2.0;
         for k in -1..=1 {
             push_circle(Vec2::new(grip.x + k as f32 * 10.0, grip.y), 2.0, COLOR_TEXT, 8, v, i);
@@ -842,7 +843,7 @@ impl BlankMap {
             while font_atlas.measure(line, h) > rsize.x - 24.0 && h > 11.0 {
                 h -= 0.5;
             }
-            push_rich(font_atlas, line, rpos + Vec2::new(12.0, 10.0 + k as f32 * 24.0), h, *color, Anchor::Left, gv, gi);
+            push_rich_in(font_atlas, line, rpos + Vec2::new(12.0, 10.0 + k as f32 * 24.0), h, rsize.x - 24.0, *color, gv, gi);
         }
         let tint_label = if self.mode == Mode::Turkiye { "Bölge renkleri" } else { "Kıta renkleri" };
         button(self.half(3, 0), tint_label, if self.tint { COLOR_KEY_ACTIVE } else { COLOR_KEY_IDLE }, font_atlas, v, i, gv, gi);
@@ -891,7 +892,7 @@ fn lat_label(lat: f32) -> String {
     if d == 0 {
         "0°".into()
     } else {
-        format!("{d}° {}", if lat > 0.0 { "K" } else { "G" })
+        format!("{d}° {}", crate::earth::degree_letter(if lat > 0.0 { "K" } else { "G" }))
     }
 }
 
@@ -900,7 +901,7 @@ fn lon_label(lon: f32) -> String {
     if d == 0 || d == 180 {
         format!("{d}°")
     } else {
-        format!("{d}° {}", if lon > 0.0 { "D" } else { "B" })
+        format!("{d}° {}", crate::earth::degree_letter(if lon > 0.0 { "D" } else { "B" }))
     }
 }
 
@@ -937,8 +938,7 @@ fn button(
     while font_atlas.measure(label, h) > size.x - 10.0 && h > 11.0 {
         h -= 0.5;
     }
-    let w = font_atlas.measure(label, h);
-    font_atlas.push_text(label, pos + Vec2::new((size.x - w) / 2.0, (size.y - h) / 2.0), h, COLOR_TEXT, glyph_vertices, glyph_indices);
+    font_atlas.push_centered(label, pos, size, h, COLOR_TEXT, glyph_vertices, glyph_indices);
 }
 
 fn rect_contains((top_left, size): (Vec2, Vec2), point: Vec2) -> bool {

@@ -12,6 +12,7 @@
 //! Both the screen and the ink are drawn from one list of `Mark`s, so the
 //! stamp is exactly what the panel shows (minus the grid and tints).
 
+use bacak_dil::trt;
 use glam::Vec2;
 
 use crate::font_atlas::{FontAtlas, GlyphVertex};
@@ -172,10 +173,18 @@ fn dot_step(t_end: f32) -> f32 {
     [0.1f32, 0.2, 0.25, 0.5, 1.0, 2.0, 2.5, 5.0, 10.0].into_iter().find(|&c| t_end / c <= 10.0).unwrap_or(20.0)
 }
 
+/// Decimal separator of the active language: comma, or point where that is the custom.
+pub fn decimal(s: String) -> String {
+    match bacak_dil::etkin() {
+        "en" | "zh_CN" | "zh_TW" | "ko" | "ar" | "hi" | "kn" | "ml" => s,
+        _ => s.replace('.', ","),
+    }
+}
+
 /// Turkish decimal comma, no "-0".
 pub fn num(x: f32, decimals: usize) -> String {
-    let s = format!("{x:.decimals$}").replace('.', ",");
-    if s.starts_with('-') && s[1..].chars().all(|c| c == '0' || c == ',') {
+    let s = decimal(format!("{x:.decimals$}"));
+    if s.starts_with('-') && s[1..].chars().all(|c| c == '0' || c == ',' || c == '.') {
         s[1..].to_string()
     } else {
         s
@@ -185,7 +194,7 @@ pub fn num(x: f32, decimals: usize) -> String {
 /// Short number for axis labels: no trailing ",0".
 fn tick(x: f32) -> String {
     let s = num(x, 2);
-    let s = s.trim_end_matches('0').trim_end_matches(',');
+    let s = s.trim_end_matches('0').trim_end_matches([',', '.']);
     s.to_string()
 }
 
@@ -802,7 +811,7 @@ impl Motion {
         push_rect(self.position, Vec2::new(self.panel_width(), self.panel_height()), COLOR_PANEL_BG, v, i);
         let (header_pos, header_size) = self.header_rect();
         push_rect(header_pos, header_size, COLOR_HEADER, v, i);
-        font_atlas.push_text("Atış hareketleri", header_pos + Vec2::new(PADDING, 10.0), 16.0, COLOR_TEXT, gv, gi);
+        font_atlas.push_title("Atış hareketleri", header_pos + Vec2::new(PADDING, 10.0), gv, gi);
         let grip = header_pos + header_size / 2.0;
         for k in -1..=1 {
             push_circle(Vec2::new(grip.x + k as f32 * 10.0, grip.y), 2.0, COLOR_TEXT, 8, v, i);
@@ -832,13 +841,13 @@ impl Motion {
                 (format!("v_x = {} m/s", num(vel.x, 1)), COLOR_VX),
                 (format!("v_y = {} m/s", num(vel.y, 1)), COLOR_VY),
             ] {
-                for (t, at, size) in layout_text(&s, Vec2::new(x, y), 15.0, Anchor::Left, |t, h| font_atlas.measure(t, h)) {
-                    x = x.max(at.x + font_atlas.push_text(&t, at, size, col, gv, gi));
+                for (t, at, size) in layout_text(&s, Vec2::new(x, y), 15.0, Anchor::Left, |t, h| font_atlas.measure_raw(t, h)) {
+                    x = x.max(at.x + font_atlas.push_text_raw(&t, at, size, col, gv, gi));
                 }
                 x += 22.0;
             }
             if self.speedup() > 1.01 {
-                font_atlas.push_text(&format!("×{} hızlı", num(self.speedup(), 0)), Vec2::new(x, y + 1.0), 13.0, COLOR_TEXT_DIM, gv, gi);
+                font_atlas.push_text(&trt("×{} hızlı", &[&num(self.speedup(), 0)]), Vec2::new(x, y + 1.0), 13.0, COLOR_TEXT_DIM, gv, gi);
             }
         }
 
@@ -857,8 +866,8 @@ impl Motion {
                 Param::Angle => format!("θ = {}°", num(if on { val } else if self.kind == Kind::Vertical { 90.0 } else { 0.0 }, 0)),
                 Param::Height => format!("h = {} m", num(val, 0)),
             };
-            for (t, at, s) in layout_text(&label, pos + Vec2::new(12.0, 14.0), 16.0, Anchor::Left, |t, h| font_atlas.measure(t, h)) {
-                font_atlas.push_text(&t, at, s, if on { COLOR_TEXT } else { COLOR_TEXT_DIM }, gv, gi);
+            for (t, at, s) in layout_text(&label, pos + Vec2::new(12.0, 14.0), 16.0, Anchor::Left, |t, h| font_atlas.measure_raw(t, h)) {
+                font_atlas.push_text_raw(&t, at, s, if on { COLOR_TEXT } else { COLOR_TEXT_DIM }, gv, gi);
             }
             let (x0, x1, y) = self.slider_track(param);
             push_line(Vec2::new(x0, y), Vec2::new(x1, y), 4.0, COLOR_KEY_IDLE, v, i);
@@ -870,7 +879,7 @@ impl Motion {
             }
         }
         let (name, g) = PLANETS[self.planet];
-        button(self.planet_rect(), &format!("Gezegen: {name}  (g = {} m/s²)", num(g, 1)), COLOR_KEY_IDLE, font_atlas, v, i, gv, gi);
+        button(self.planet_rect(), &trt("Gezegen: {}  (g = {} m/s²)", &[&name, &num(g, 1)]), COLOR_KEY_IDLE, font_atlas, v, i, gv, gi);
 
         let (rpos, rsize) = self.slot_rect(5);
         push_rect(rpos, rsize, COLOR_FIELD, v, i);
@@ -878,10 +887,10 @@ impl Motion {
             vec!["Hız ya da yükseklik verin".into()]
         } else {
             vec![
-                format!("Uçuş süresi: {} s", num(shot.t_end, 2)),
-                format!("Menzil: {} m", num(shot.range(), 1)),
-                format!("En yüksek nokta: {} m", num(shot.peak(), 1)),
-                format!("Yere çarpma hızı: {} m/s", num(shot.impact_speed(), 1)),
+                trt("Uçuş süresi: {} s", &[&num(shot.t_end, 2)]),
+                trt("Menzil: {} m", &[&num(shot.range(), 1)]),
+                trt("En yüksek nokta: {} m", &[&num(shot.peak(), 1)]),
+                trt("Yere çarpma hızı: {} m/s", &[&num(shot.impact_speed(), 1)]),
             ]
         };
         for (k, line) in lines.iter().enumerate() {
@@ -910,8 +919,7 @@ fn button(
 ) {
     push_rect(pos, size, color, out_vertices, out_indices);
     let h = 15.0;
-    let w = font_atlas.measure(label, h);
-    font_atlas.push_text(label, pos + Vec2::new((size.x - w) / 2.0, (size.y - h) / 2.0), h, COLOR_TEXT, glyph_vertices, glyph_indices);
+    font_atlas.push_centered(label, pos, size, h, COLOR_TEXT, glyph_vertices, glyph_indices);
 }
 
 fn rect_contains((top_left, size): (Vec2, Vec2), point: Vec2) -> bool {

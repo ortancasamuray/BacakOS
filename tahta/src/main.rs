@@ -11,6 +11,7 @@ mod calculator;
 mod circuit;
 mod dice;
 mod digits;
+mod diller;
 mod elements;
 mod expr;
 mod font_atlas;
@@ -68,6 +69,7 @@ use crate::renderer::Renderer;
 
 fn main() {
     env_logger::init();
+    bacak_dil::baslat(diller::KATALOGLAR);
 
     let event_loop = EventLoop::new().expect("failed to create event loop");
     // Frames are drawn on demand: on input, and continuously (Poll) only
@@ -78,7 +80,7 @@ fn main() {
 
     let window = Arc::new(
         WindowBuilder::new()
-            .with_title("Tahta — Dijital Beyaz Tahta")
+            .with_title(bacak_dil::tr("Tahta — Dijital Beyaz Tahta"))
             .with_inner_size(winit::dpi::LogicalSize::new(1280.0, 800.0))
             // Opens straight into fullscreen — a classroom whiteboard is
             // meant to fill the panel, not sit in a resizable window.

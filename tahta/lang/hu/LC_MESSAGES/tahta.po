@@ -1,0 +1,3207 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: hu\n"
+
+msgid "Sistem dili"
+msgstr "Rendszernyelv"
+
+msgid "Kapat"
+msgstr "Bezárás"
+
+msgid "Sürüm {}"
+msgstr "{} verzió"
+
+msgid "Tahta"
+msgstr "Tábla"
+
+msgid "Etkileşimli tahtalar için ders tahtası."
+msgstr "Tanórai tábla interaktív táblákhoz."
+
+msgid "Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri"
+msgstr "Szabad szoftver: GNU GPL 3.0 vagy újabb"
+
+msgid "Çöz"
+msgstr "Megoldás"
+
+msgid "Açıkla"
+msgstr "Magyarázat"
+
+msgid "İpucu"
+msgstr "Tipp"
+
+msgid "Yanıt alınamadı."
+msgstr "Nem érkezett válasz."
+
+msgid "Sonuç"
+msgstr "Eredmény"
+
+msgid "Sor · {}"
+msgstr "Kérdés · {}"
+
+msgid "Düşünüyor{}"
+msgstr "Gondolkodik{}"
+
+msgid "{} sn · yanıt okulun sunucusunda hazırlanıyor"
+msgstr "{} mp · a válasz az iskola szerverén készül"
+
+msgid "YZsunucu'ya ulaşılamadı ({}).\nOkul sunucusunun açık olduğundan emin olun."
+msgstr "A YZsunucu nem érhető el ({}).\nEllenőrizze, hogy az iskola szervere be van-e kapcsolva."
+
+msgid "Sunucu adresi geçersiz: {}"
+msgstr "Érvénytelen szervercím: {}"
+
+msgid "Yanıt çok uzun sürdü, yeniden deneyin."
+msgstr "A válasz túl sokáig tartott, próbálja újra."
+
+msgid "Sunucudan geçersiz yanıt."
+msgstr "Érvénytelen válasz a szervertől."
+
+msgid "Sunucu hatası ({})."
+msgstr "Szerverhiba ({})."
+
+msgid "Thomson"
+msgstr "Thomson"
+
+msgid "Rutherford"
+msgstr "Rutherford"
+
+msgid "Bohr"
+msgstr "Bohr"
+
+msgid "Modern"
+msgstr "Modern"
+
+msgid "Orbital diyagramı"
+msgstr "Pályadiagram"
+
+msgid "Lewis"
+msgstr "Lewis"
+
+msgid "Thomson (1897): Pozitif yük bir küreye dağılmıştır; elektronlar içinde üzümlü kekteki üzümler gibi durur."
+msgstr "Thomson (1897): A pozitív töltés egy gömbben oszlik el; az elektronok úgy ülnek benne, mint mazsolák a kalácsban."
+
+msgid "Rutherford (1911): Alfa taneciklerinin çoğu dümdüz geçer, azı sapar, çok azı geri döner. Pozitif yük ve kütle küçük bir çekirdektedir; atomun çoğu boşluktur."
+msgstr "Rutherford (1911): A legtöbb alfa-részecske egyenesen áthalad, néhány eltérül, nagyon kevés visszapattan. A pozitív töltés és a tömeg egy kis atommagban van; az atom nagy része üres tér."
+
+msgid "Bohr (1913): Elektronlar çekirdek çevresinde belirli enerji düzeylerinde (katmanlarda) dolanır."
+msgstr "Bohr (1913): Az elektronok meghatározott energiaszinteken (héjakon) keringenek az atommag körül."
+
+msgid "Modern atom modeli: Elektronun yeri kesin bilinemez; bulunma olasılığı bulut (orbital) olarak gösterilir."
+msgstr "Modern atommodell: Az elektron helye nem ismerhető pontosan; megtalálási valószínűségét felhő (pálya) mutatja."
+
+msgid "Orbital diyagramı: Her kutu bir orbitaldir. Hund kuralı: elektronlar önce orbitallere tek tek, aynı yönde yerleşir."
+msgstr "Pályadiagram: Minden doboz egy pálya. Hund-szabály: az elektronok először egyesével, azonos spinnel töltik be a pályákat."
+
+msgid "Lewis gösterimi: Element sembolünün çevresine değerlik elektronları nokta olarak yazılır."
+msgstr "Lewis-jelölés: A vegyértékelektronokat pontokként írjuk az elem vegyjele köré."
+
+msgid "1 orbital"
+msgstr "1 pálya"
+
+msgid "3 orbital"
+msgstr "3 pálya"
+
+msgid "5 orbital"
+msgstr "5 pálya"
+
+msgid "7 orbital"
+msgstr "7 pálya"
+
+msgid "Lewis gösterimi baş grup (A) elementleri için kullanılır"
+msgstr "A Lewis-jelölést a főcsoportok (A) elemeinél használjuk"
+
+msgid "Atom modeli"
+msgstr "Atommodell"
+
+msgid "{} iyonu"
+msgstr "{}-ion"
+
+msgid "Yük: 0 (nötr)"
+msgstr "Töltés: 0 (semleges)"
+
+msgid "Yük: {}{}"
+msgstr "Töltés: {}{}"
+
+msgid "Proton"
+msgstr "Proton"
+
+msgid "Nötron"
+msgstr "Neutron"
+
+msgid "Elektron"
+msgstr "Elektron"
+
+msgid "Katmanlar: {}"
+msgstr "Héjak: {}"
+
+msgid "Hareketi durdur"
+msgstr "Mozgás leállítása"
+
+msgid "Hareket ettir"
+msgstr "Mozgás indítása"
+
+msgid "Tahtaya bas"
+msgstr "Táblára helyezés"
+
+msgid "Marmara"
+msgstr "Márvány-tengeri"
+
+msgid "Ege"
+msgstr "Égei-tengeri"
+
+msgid "Akdeniz"
+msgstr "Földközi-tengeri"
+
+msgid "İç Anadolu"
+msgstr "Közép-Anatólia"
+
+msgid "Karadeniz"
+msgstr "Fekete-tengeri"
+
+msgid "Doğu Anadolu"
+msgstr "Kelet-Anatólia"
+
+msgid "Güneydoğu Anadolu"
+msgstr "Délkelet-Anatólia"
+
+msgid "Avrupa"
+msgstr "Európa"
+
+msgid "Asya"
+msgstr "Ázsia"
+
+msgid "Afrika"
+msgstr "Afrika"
+
+msgid "Kuzey Amerika"
+msgstr "Észak-Amerika"
+
+msgid "Güney Amerika"
+msgstr "Dél-Amerika"
+
+msgid "Okyanusya"
+msgstr "Óceánia"
+
+msgid "Türkiye"
+msgstr "Törökország"
+
+msgid "Azerbaycan"
+msgstr "Azerbajdzsán"
+
+msgid "Tümü"
+msgstr "Mind"
+
+msgid "Güneydoğu"
+msgstr "Délkelet"
+
+msgid "Komşularımız"
+msgstr "Szomszédaink"
+
+msgid "Dünya"
+msgstr "Föld"
+
+msgid "{} dilsiz haritası"
+msgstr "Vaktérkép: {}"
+
+msgid "Haritada bulun: {}"
+msgstr "Keresse meg a térképen: {}"
+
+msgid "Bulun: {}"
+msgstr "Keresse meg: {}"
+
+msgid "Doğru {} · yanlış {}"
+msgstr "Helyes {} · hibás {}"
+
+msgid "Doğru: {}"
+msgstr "Helyes: {}"
+
+msgid "{} değil, turuncu: {}"
+msgstr "Nem {}, hanem a narancssárga: {}"
+
+msgid "Bitirmek için \"Sınavı bitir\"."
+msgstr "A befejezéshez érintse meg a „Kvíz befejezése” gombot."
+
+msgid "{} Bölgesi"
+msgstr "{} régió"
+
+msgid "Komşuları: {}"
+msgstr "Szomszédai: {}"
+
+msgid "Kara komşuları: {}"
+msgstr "Szárazföldi szomszédai: {}"
+
+msgid "Bir yere dokunun."
+msgstr "Érintsen meg egy helyet."
+
+msgid "Bölge düğmeleri haritayı o bölgeye yaklaştırır."
+msgstr "A régiógombok az adott régióra nagyítják a térképet."
+
+msgid "Dokunulan nokta: {}, {}"
+msgstr "Megérintett pont: {}, {}"
+
+msgid "Dilsiz harita"
+msgstr "Vaktérkép"
+
+msgid "Bölge renkleri"
+msgstr "Régiók színei"
+
+msgid "Kıta renkleri"
+msgstr "Kontinensek színei"
+
+msgid "Adlar: kapalı"
+msgstr "Nevek: ki"
+
+msgid "Adlar: açık"
+msgstr "Nevek: be"
+
+msgid "Plaka kodları"
+msgstr "Rendszámkódok"
+
+msgid "Koordinat ağı"
+msgstr "Koordináta-hálózat"
+
+msgid "Sınavı bitir"
+msgstr "Kvíz befejezése"
+
+msgid "Bul (sınav)"
+msgstr "Keresés (kvíz)"
+
+msgid "Pil "
+msgstr "Elem "
+
+msgid "Kablo"
+msgstr "Vezeték"
+
+msgid "Direnç"
+msgstr "Ellenállás"
+
+msgid "Ampul"
+msgstr "Izzó"
+
+msgid "Pil"
+msgstr "Elem"
+
+msgid "Anahtar"
+msgstr "Kapcsoló"
+
+msgid "Ampermetre"
+msgstr "Ampermérő"
+
+msgid "Voltmetre"
+msgstr "Voltmérő"
+
+msgid "Sil"
+msgstr "Törlés"
+
+msgid "Seri"
+msgstr "Soros"
+
+msgid "Paralel"
+msgstr "Párhuzamos"
+
+msgid "Karışık"
+msgstr "Vegyes"
+
+msgid "Temizle"
+msgstr "Törlés"
+
+msgid "Pil {}"
+msgstr "Elem {}"
+
+msgid "Elektrik devresi"
+msgstr "Elektromos áramkör"
+
+msgid "Kısa devre! Pil uçları direnç olmadan birleşiyor."
+msgstr "Rövidzárlat! Az elem sarkai ellenállás nélkül kapcsolódnak össze."
+
+msgid "Kenarlara dokunun ya da noktalardan sürükleyerek kablo çizin"
+msgstr "Érintse meg az éleket, vagy húzzon a pontoktól vezetékek rajzolásához"
+
+msgid "Silmek için elemana dokunun ya da üstünden sürükleyin"
+msgstr "Törléshez érintsen meg egy alkatrészt, vagy húzzon át rajta"
+
+msgid "Anahtara dokunarak açıp kapatın"
+msgstr "A kapcsolót érintéssel nyithatja és zárhatja"
+
+msgid "Seçili pile yeniden dokunursanız kutupları değişir"
+msgstr "A kijelölt elem újbóli megérintése felcseréli a sarkait"
+
+msgid "Kenara dokunun: yerleştirir; yeniden dokunun: seçer"
+msgstr "Érintsen meg egy élt: elhelyezés; újra érintve: kijelölés"
+
+msgid "Değerini değiştirmek için bir eleman seçin"
+msgstr "Az érték módosításához jelöljön ki egy alkatrészt"
+
+msgid "Değer"
+msgstr "Érték"
+
+msgid "Akım"
+msgstr "Áramerősség"
+
+msgid "Gerilim"
+msgstr "Feszültség"
+
+msgid "Güç"
+msgstr "Teljesítmény"
+
+msgid "Akım akışı"
+msgstr "Az áram folyása"
+
+msgid "Değerler"
+msgstr "Értékek"
+
+msgid "Kısa devre: akım çok büyük,"
+msgstr "Rövidzárlat: az áram nagyon nagy,"
+
+msgid "pil ve kablolar zarar görür."
+msgstr "az elem és a vezetékek károsodnak."
+
+msgid "Devrede pil yok."
+msgstr "Az áramkörben nincs elem."
+
+msgid "Devre açık: akım geçmiyor."
+msgstr "Nyitott áramkör: nem folyik áram."
+
+msgid "Ana kol akımı: {} A"
+msgstr "Főági áram: {} A"
+
+msgid "Eşdeğer direnç: R_{{eş}} = {} Ω"
+msgstr "Eredő ellenállás: R_{{e}} = {} Ω"
+
+msgid "Rize"
+msgstr "Rize"
+
+msgid "Antalya"
+msgstr "Antalya"
+
+msgid "Ankara"
+msgstr "Ankara"
+
+msgid "Erzurum"
+msgstr "Erzurum"
+
+msgid "Singapur"
+msgstr "Szingapúr"
+
+msgid "Mumbai"
+msgstr "Mumbai"
+
+msgid "Kahire"
+msgstr "Kairó"
+
+msgid "Londra"
+msgstr "London"
+
+msgid "kış"
+msgstr "tél"
+
+msgid "Kutup iklimi"
+msgstr "Sarkvidéki éghajlat"
+
+msgid "Tundra iklimi"
+msgstr "Tundra éghajlat"
+
+msgid "Çöl iklimi"
+msgstr "Sivatagi éghajlat"
+
+msgid "Ekvatoral iklim"
+msgstr "Egyenlítői éghajlat"
+
+msgid "Muson iklimi"
+msgstr "Monszun éghajlat"
+
+msgid "Savan iklimi"
+msgstr "Szavanna éghajlat"
+
+msgid "Akdeniz iklimi"
+msgstr "Mediterrán éghajlat"
+
+msgid "Karadeniz (ılıman okyanusal) iklimi"
+msgstr "Fekete-tengeri (mérsékelt óceáni) éghajlat"
+
+msgid "Sert karasal iklim"
+msgstr "Zord kontinentális éghajlat"
+
+msgid "Step (yarı kurak karasal) iklimi"
+msgstr "Sztyeppe (félszáraz kontinentális) éghajlat"
+
+msgid "Karasal iklim"
+msgstr "Kontinentális éghajlat"
+
+msgid "{} iklim grafiği"
+msgstr "Éghajlati diagram: {}"
+
+msgid "{} ve {} iklim grafiği"
+msgstr "Éghajlati diagram: {} és {}"
+
+msgid "{} ve {}"
+msgstr "{} és {}"
+
+msgid "{} sıcaklık"
+msgstr "{}: hőmérséklet"
+
+msgid "{} yağış"
+msgstr "{}: csapadék"
+
+msgid "Sarı: kurak ay (P < 2T)"
+msgstr "Sárga: száraz hónap (P < 2T)"
+
+msgid "Ortalama {} °C · fark {} °C"
+msgstr "Átlag {} °C · ingás {} °C"
+
+msgid "Yağış {} mm · en çok {}"
+msgstr "Csapadék {} mm · legtöbb {}"
+
+msgid "Kurak ay: {} (P < 2T)"
+msgstr "Száraz hónapok: {} (P < 2T)"
+
+msgid "En sıcak {} °C · en soğuk {} °C"
+msgstr "Legmelegebb {} °C · leghidegebb {} °C"
+
+msgid "Değerler düzenlendi."
+msgstr "Az értékeket módosították."
+
+msgid "Yaklaşık uzun yıllar ortalaması."
+msgstr "Hozzávetőleges sokévi átlag."
+
+msgid "Düzenlemek için alttaki düğmeye dokunun."
+msgstr "Szerkesztéshez érintse meg az alsó gombot."
+
+msgid "Grafikte parmakla yağışı ayarlayın."
+msgstr "Állítsa be ujjával a csapadékot a diagramon."
+
+msgid "Grafikte parmakla sıcaklığı ayarlayın."
+msgstr "Állítsa be ujjával a hőmérsékletet a diagramon."
+
+msgid "Tip, basit kurallarla yapılmış bir tahmindir."
+msgstr "A típus egyszerű szabályokkal készült becslés."
+
+msgid "Şehir düğmeleri {} seçer."
+msgstr "A városgombok ezt választják: {}."
+
+msgid "B'yi"
+msgstr "B"
+
+msgid "A'yı"
+msgstr "A"
+
+msgid "İklim grafikleri"
+msgstr "Éghajlati diagramok"
+
+msgid "Sıcaklık–yağış"
+msgstr "Hőmérséklet–csapadék"
+
+msgid "Karşılaştır"
+msgstr "Összehasonlítás"
+
+msgid "Düzenle: kapalı"
+msgstr "Szerkesztés: ki"
+
+msgid "Düzenle: yağış"
+msgstr "Szerkesztés: csapadék"
+
+msgid "Düzenle: sıcaklık"
+msgstr "Szerkesztés: hőmérséklet"
+
+msgid "Şehir → B"
+msgstr "Város → B"
+
+msgid "Şehir → A"
+msgstr "Város → A"
+
+msgid "Değerleri sıfırla"
+msgstr "Értékek visszaállítása"
+
+msgid "İstanbul"
+msgstr "Isztambul"
+
+msgid "Van"
+msgstr "Van"
+
+msgid "Gökçeada"
+msgstr "Gökçeada"
+
+msgid "New York"
+msgstr "New York"
+
+msgid "Tokyo"
+msgstr "Tokió"
+
+msgid "Rio"
+msgstr "Rio"
+
+msgid "{} (ertesi gün)"
+msgstr "{} (következő nap)"
+
+msgid "{} (önceki gün)"
+msgstr "{} (előző nap)"
+
+msgid "{} dk"
+msgstr "{} p"
+
+msgid "{} sa"
+msgstr "{} ó"
+
+msgid "{} sa {} dk"
+msgstr "{} ó {} p"
+
+msgid "Enlem"
+msgstr "Szélesség"
+
+msgid "Boylam ve saat"
+msgstr "Hosszúság és idő"
+
+msgid "Saat dilimleri"
+msgstr "Időzónák"
+
+msgid "Kutup Yıldızı"
+msgstr "Sarkcsillag"
+
+msgid "Şehir saatleri"
+msgstr "Városi órák"
+
+msgid "Enlem {}"
+msgstr "Szélesség: {}"
+
+msgid "A'da {}"
+msgstr "A-nál {}"
+
+msgid "Ekvator 0°"
+msgstr "Egyenlítő 0°"
+
+msgid "{} paraleli"
+msgstr "{} szélességi kör"
+
+msgid "Ufuk"
+msgstr "Horizont"
+
+msgid "Kutup Yıldızı güneyden görünmez"
+msgstr "A Sarkcsillag délről nem látható"
+
+msgid "Paralel uzunluğu"
+msgstr "A szélességi kör hossza"
+
+msgid "1° boylam arası"
+msgstr "1° hosszúság távolsága"
+
+msgid "1° enlem arası"
+msgstr "1° szélesség távolsága"
+
+msgid "yaklaşık 111 km"
+msgstr "kb. 111 km"
+
+msgid "Dönüş hızı"
+msgstr "Forgási sebesség"
+
+msgid "{} km/sa"
+msgstr "{} km/h"
+
+msgid "Güneş ışınları"
+msgstr "Napsugarak"
+
+msgid "Boylam farkı {}°"
+msgstr "Hosszúságkülönbség {}°"
+
+msgid "Saat farkı {}"
+msgstr "Időkülönbség {}"
+
+msgid "Saat dilimleri (her biri 15°)"
+msgstr "Időzónák (egyenként 15°)"
+
+msgid "Başlangıç meridyeni"
+msgstr "Kezdő délkör"
+
+msgid "Tarih değiştirme çizgisi (180°)"
+msgstr "Dátumválasztó vonal (180°)"
+
+msgid "Greenwich (UTC) {}"
+msgstr "Greenwich (UTC) {}"
+
+msgid "P {}: yerel saat {}"
+msgstr "P {}: helyi idő {}"
+
+msgid "P'nin saat dilimi {}: {}"
+msgstr "P időzónája {}: {}"
+
+msgid "Enlem {}: Ekvator'a açısal uzaklık"
+msgstr "Szélesség {}: szögtávolság az Egyenlítőtől"
+
+msgid "Kutup Yıldızı'nın ufuktan yüksekliği = enlem{}"
+msgstr "A Sarkcsillag horizont feletti magassága = szélesség{}"
+
+msgid "Enlem arttıkça (kutuplara doğru):"
+msgstr "A szélesség növekedésével (a sarkok felé):"
+
+msgid "· güneş ışınlarının geliş açısı ve sıcaklık azalır,"
+msgstr "· csökken a napsugarak beesési szöge és a hőmérséklet,"
+
+msgid "· gece-gündüz süre farkı artar,"
+msgstr "· nő a nappal és az éjszaka hosszának különbsége,"
+
+msgid "· paraleller kısalır, dönüş hızı azalır,"
+msgstr "· a szélességi körök rövidülnek, a forgási sebesség csökken,"
+
+msgid "· yerçekimi artar (basıklık)."
+msgstr "· nő a gravitáció (lapultság)."
+
+msgid "doğuda: saati ileri"
+msgstr "A-tól keletre: az órája előrébb jár"
+
+msgid "batıda: saati geri"
+msgstr "A-tól nyugatra: az órája hátrébb jár"
+
+msgid "aynı meridyende"
+msgstr "A-val azonos délkörön"
+
+msgid "Boylam farkı = |{} − {}| = {}°"
+msgstr "Hosszúságkülönbség = |{} − {}| = {}°"
+
+msgid "Saat farkı = {}° × 4 dk = {}"
+msgstr "Időkülönbség = {}° × 4 perc = {}"
+
+msgid "B, A'nın {}"
+msgstr "B helyzete: {}"
+
+msgid "A {} iken B {}"
+msgstr "Amikor A-ban {} van, B-ben {}"
+
+msgid "Dünya 24 saatte 360° döner: 1° = 4 dk."
+msgstr "A Föld 24 óra alatt 360°-ot fordul: 1° = 4 perc."
+
+msgid "Türkiye 26°–45° D: 19° fark, 76 dk."
+msgstr "Törökország k. h. 26°–45°: 19° különbség, 76 perc."
+
+msgid "Güneş Türkiye'de önce doğuda doğar."
+msgstr "Törökországban a Nap először keleten kel fel."
+
+msgid "P'de yerel saat {}, dilim saati {}"
+msgstr "P-ben a helyi idő {}, a zónaidő {}"
+
+msgid "Fark {} ({})"
+msgstr "Különbség {} ({})"
+
+msgid "dilim saati ileri"
+msgstr "a zónaidő előrébb jár"
+
+msgid "dilim saati geri"
+msgstr "a zónaidő hátrébb jár"
+
+msgid "Türkiye ortak saati UTC+3: 45° D"
+msgstr "Törökország hivatalos ideje UTC+3: a k. h. 45°"
+
+msgid "meridyeninin yerel saati."
+msgstr "délkörének helyi ideje."
+
+msgid "İstanbul'da (29° D) güneş öğlesi 13:04."
+msgstr "Isztambulban (k. h. 29°) a nap delelése 13:04."
+
+msgid "180° çizgisini batıya geçen bir gün ileri,"
+msgstr "A 180°-os vonalat nyugat felé átlépve egy napot nyerünk,"
+
+msgid "doğuya geçen bir gün geri alır."
+msgstr "kelet felé egy napot vesztünk."
+
+msgid "Koordinat ve yerel saat"
+msgstr "Koordináták és helyi idő"
+
+msgid "Şehre dokunun"
+msgstr "Érintsen meg egy várost"
+
+msgid "Durdur"
+msgstr "Leállítás"
+
+msgid "Saati işlet"
+msgstr "Óra indítása"
+
+msgid "Ocak"
+msgstr "Január"
+
+msgid "Şubat"
+msgstr "Február"
+
+msgid "Mart"
+msgstr "Március"
+
+msgid "Nisan"
+msgstr "Április"
+
+msgid "Mayıs"
+msgstr "Május"
+
+msgid "Haziran"
+msgstr "Június"
+
+msgid "Temmuz"
+msgstr "Július"
+
+msgid "Ağustos"
+msgstr "Augusztus"
+
+msgid "Eylül"
+msgstr "Szeptember"
+
+msgid "Ekim"
+msgstr "Október"
+
+msgid "Kasım"
+msgstr "November"
+
+msgid "Aralık"
+msgstr "December"
+
+msgid "Oca"
+msgstr "jan"
+
+msgid "Şub"
+msgstr "febr"
+
+msgid "Mar"
+msgstr "márc"
+
+msgid "Nis"
+msgstr "ápr"
+
+msgid "May"
+msgstr "máj"
+
+msgid "Haz"
+msgstr "jún"
+
+msgid "Tem"
+msgstr "júl"
+
+msgid "Ağu"
+msgstr "aug"
+
+msgid "Eyl"
+msgstr "szept"
+
+msgid "Eki"
+msgstr "okt"
+
+msgid "Kas"
+msgstr "nov"
+
+msgid "Ara"
+msgstr "Keresés"
+
+msgid "ilkbahar"
+msgstr "tavasz"
+
+msgid "yaz"
+msgstr "nyár"
+
+msgid "sonbahar"
+msgstr "ősz"
+
+msgid "doğu"
+msgstr "kelet"
+
+msgid "kuzeydoğu"
+msgstr "északkelet"
+
+msgid "kuzeybatı"
+msgstr "északnyugat"
+
+msgid "batı"
+msgstr "nyugat"
+
+msgid "güneybatı"
+msgstr "délnyugat"
+
+msgid "güney"
+msgstr "dél"
+
+msgid "güneydoğu"
+msgstr "délkelet"
+
+msgid "Adana"
+msgstr "Adana"
+
+msgid "İzmir"
+msgstr "İzmir"
+
+msgid "Kayseri"
+msgstr "Kayseri"
+
+msgid "Sinop"
+msgstr "Sinop"
+
+msgid "Yıllık hareket"
+msgstr "Éves mozgás"
+
+msgid "Aydınlanma"
+msgstr "Megvilágítás"
+
+msgid "Gün uzunluğu"
+msgstr "Nappal hossza"
+
+msgid "Gölge ve saat"
+msgstr "Árnyék és idő"
+
+msgid "Günberi / Günöte"
+msgstr "Napközel / Naptávol"
+
+msgid "Paralel adları"
+msgstr "Szélességi körök nevei"
+
+msgid "Güney yarım küre"
+msgstr "Déli félteke"
+
+msgid "Gün boyu gölge"
+msgstr "Árnyék a nap folyamán"
+
+msgid "21 Mart"
+msgstr "Március 21."
+
+msgid "Ekinoks"
+msgstr "Napéjegyenlőség"
+
+msgid "21 Haziran"
+msgstr "Június 21."
+
+msgid "Gündönümü"
+msgstr "Napforduló"
+
+msgid "23 Eylül"
+msgstr "Szeptember 23."
+
+msgid "21 Aralık"
+msgstr "December 21."
+
+msgid "Günberi (3 Ocak)"
+msgstr "Napközel (január 3.)"
+
+msgid "147 milyon km"
+msgstr "147 millió km"
+
+msgid "Günöte (4 Temmuz)"
+msgstr "Naptávol (július 4.)"
+
+msgid "152 milyon km"
+msgstr "152 millió km"
+
+msgid "Eksen eğikliği 23°27'"
+msgstr "Tengelyferdeség 23°27'"
+
+msgid "Aydınlanma çemberi"
+msgstr "Megvilágítási határ"
+
+msgid "Gündüz"
+msgstr "Nappal"
+
+msgid "Gece"
+msgstr "Éjszaka"
+
+msgid "Kuzey Kutup Dairesi"
+msgstr "Északi sarkkör"
+
+msgid "Yengeç Dönencesi"
+msgstr "Ráktérítő"
+
+msgid "Ekvator"
+msgstr "Egyenlítő"
+
+msgid "Oğlak Dönencesi"
+msgstr "Baktérítő"
+
+msgid "Güney Kutup Dairesi"
+msgstr "Déli sarkkör"
+
+msgid "Işınlar dik: {}"
+msgstr "Merőleges sugarak: {}"
+
+msgid "doğmaz"
+msgstr "nem kel fel"
+
+msgid "Gün uzunluğu (saat)"
+msgstr "Nappal hossza (óra)"
+
+msgid "Öğle güneş açısı (°)"
+msgstr "Nap magassága délben (°)"
+
+msgid "Yandan"
+msgstr "Oldalról"
+
+msgid "Gölge {} m"
+msgstr "Árnyék {} m"
+
+msgid "Güneş ufkun altında"
+msgstr "A Nap a horizont alatt van"
+
+msgid "Saat {}"
+msgstr "Idő: {}"
+
+msgid "Yukarıdan"
+msgstr "Felülről"
+
+msgid "{}: Kuzey'de {}, Güney'de {}"
+msgstr "{}: északon {}, délen {}"
+
+msgid "24 saat (kutup gündüzü)"
+msgstr "24 óra (sarki nappal)"
+
+msgid "0 (kutup gecesi)"
+msgstr "0 (sarki éjszaka)"
+
+msgid "{}: gündüz {}"
+msgstr "{}: nappal {}"
+
+msgid "Öğle güneş açısı: 90° − |{} − {}| = {}"
+msgstr "Nap magassága délben: 90° − |{} − {}| = {}"
+
+msgid "Güneş gün boyu doğmaz."
+msgstr "A Nap egész nap nem kel fel."
+
+msgid "Saat {}: Güneş yüksekliği {}"
+msgstr "Idő {}: a Nap magassága {}"
+
+msgid "1 m çubuğun gölgesi {} m, yönü {}"
+msgstr "Egy 1 m-es bot árnyéka {} m, iránya {}"
+
+msgid "Saat {}: Güneş ufkun altında"
+msgstr "Idő {}: a Nap a horizont alatt van"
+
+msgid "Doğuş {} · batış {} (yerel saat)"
+msgstr "Napkelte {} · napnyugta {} (helyi idő)"
+
+msgid "güneye"
+msgstr "dél felé"
+
+msgid "Öğlen gölge oluşmaz (ışınlar dik)."
+msgstr "Délben nincs árnyék (merőleges sugarak)."
+
+msgid "Öğlen gölge {} düşer, en kısadır."
+msgstr "Délben az árnyék {} esik, és a legrövidebb."
+
+msgid "Eksen eğik olduğu için ışınların geliş"
+msgstr "Mivel a tengely ferde, a sugarak szöge"
+
+msgid "açısı ve gün uzunluğu yıl boyu değişir:"
+msgstr "és a nappal hossza az év során változik:"
+
+msgid "mevsimler oluşur. Dörtlerden birine"
+msgstr "így jönnek létre az évszakok. A négy"
+
+msgid "dokununca o tarihe gidilir."
+msgstr "egyikét megérintve arra a dátumra ugrik."
+
+msgid "Ekvator'da gece ve gündüz hep eşittir."
+msgstr "Az Egyenlítőn a nappal és az éjszaka mindig egyenlő."
+
+msgid "Ekinokslarda aydınlanma çemberi"
+msgstr "Napéjegyenlőségkor a megvilágítási határ"
+
+msgid "kutuplardan geçer, her yerde 12 saat."
+msgstr "átmegy a sarkokon: mindenhol 12 óra."
+
+msgid "Turuncu çizginin kesiksiz yeri gündüz."
+msgstr "A narancssárga vonal folytonos része a nappal."
+
+msgid "Kutuplara gidildikçe gün uzunluğu"
+msgstr "A sarkok felé nő a nappalok hosszának"
+
+msgid "farkı artar; Ekvator'da hep 12 saat."
+msgstr "különbsége; az Egyenlítőn mindig 12 óra."
+
+msgid "Yarım kürelerde mevsimler terstir."
+msgstr "A két féltekén az évszakok ellentétesek."
+
+msgid "Dünya'nın hareketleri"
+msgstr "A Föld mozgásai"
+
+msgid "Başlat"
+msgstr "Indítás"
+
+msgid "Hidrojen"
+msgstr "Hidrogén"
+
+msgid "Helyum"
+msgstr "Hélium"
+
+msgid "Lityum"
+msgstr "Lítium"
+
+msgid "Berilyum"
+msgstr "Berillium"
+
+msgid "Bor"
+msgstr "Bór"
+
+msgid "Karbon"
+msgstr "Szén"
+
+msgid "Azot"
+msgstr "Nitrogén"
+
+msgid "Oksijen"
+msgstr "Oxigén"
+
+msgid "Flor"
+msgstr "Fluor"
+
+msgid "Neon"
+msgstr "Neon"
+
+msgid "Sodyum"
+msgstr "Nátrium"
+
+msgid "Magnezyum"
+msgstr "Magnézium"
+
+msgid "Alüminyum"
+msgstr "Alumínium"
+
+msgid "Silisyum"
+msgstr "Szilícium"
+
+msgid "Fosfor"
+msgstr "Foszfor"
+
+msgid "Kükürt"
+msgstr "Kén"
+
+msgid "Klor"
+msgstr "Klór"
+
+msgid "Argon"
+msgstr "Argon"
+
+msgid "Potasyum"
+msgstr "Kálium"
+
+msgid "Kalsiyum"
+msgstr "Kalcium"
+
+msgid "Skandiyum"
+msgstr "Szkandium"
+
+msgid "Titanyum"
+msgstr "Titán"
+
+msgid "Vanadyum"
+msgstr "Vanádium"
+
+msgid "Krom"
+msgstr "Króm"
+
+msgid "Mangan"
+msgstr "Mangán"
+
+msgid "Demir"
+msgstr "Vas"
+
+msgid "Kobalt"
+msgstr "Kobalt"
+
+msgid "Nikel"
+msgstr "Nikkel"
+
+msgid "Bakır"
+msgstr "Réz"
+
+msgid "Çinko"
+msgstr "Cink"
+
+msgid "Galyum"
+msgstr "Gallium"
+
+msgid "Germanyum"
+msgstr "Germánium"
+
+msgid "Arsenik"
+msgstr "Arzén"
+
+msgid "Selenyum"
+msgstr "Szelén"
+
+msgid "Brom"
+msgstr "Bróm"
+
+msgid "Kripton"
+msgstr "Kripton"
+
+msgid "Rubidyum"
+msgstr "Rubídium"
+
+msgid "Stronsiyum"
+msgstr "Stroncium"
+
+msgid "İtriyum"
+msgstr "Ittrium"
+
+msgid "Zirkonyum"
+msgstr "Cirkónium"
+
+msgid "Niyobyum"
+msgstr "Nióbium"
+
+msgid "Molibden"
+msgstr "Molibdén"
+
+msgid "Teknesyum"
+msgstr "Technécium"
+
+msgid "Rutenyum"
+msgstr "Ruténium"
+
+msgid "Rodyum"
+msgstr "Ródium"
+
+msgid "Paladyum"
+msgstr "Palládium"
+
+msgid "Gümüş"
+msgstr "Ezüst"
+
+msgid "Kadmiyum"
+msgstr "Kadmium"
+
+msgid "İndiyum"
+msgstr "Indium"
+
+msgid "Kalay"
+msgstr "Ón"
+
+msgid "Antimon"
+msgstr "Antimon"
+
+msgid "Tellür"
+msgstr "Tellúr"
+
+msgid "İyot"
+msgstr "Jód"
+
+msgid "Ksenon"
+msgstr "Xenon"
+
+msgid "Sezyum"
+msgstr "Cézium"
+
+msgid "Baryum"
+msgstr "Bárium"
+
+msgid "Lantan"
+msgstr "Lantán"
+
+msgid "Seryum"
+msgstr "Cérium"
+
+msgid "Praseodim"
+msgstr "Prazeodímium"
+
+msgid "Neodim"
+msgstr "Neodímium"
+
+msgid "Prometyum"
+msgstr "Prométium"
+
+msgid "Samaryum"
+msgstr "Szamárium"
+
+msgid "Evropiyum"
+msgstr "Európium"
+
+msgid "Gadolinyum"
+msgstr "Gadolínium"
+
+msgid "Terbiyum"
+msgstr "Terbium"
+
+msgid "Disprosyum"
+msgstr "Diszprózium"
+
+msgid "Holmiyum"
+msgstr "Holmium"
+
+msgid "Erbiyum"
+msgstr "Erbium"
+
+msgid "Tulyum"
+msgstr "Túlium"
+
+msgid "İterbiyum"
+msgstr "Itterbium"
+
+msgid "Lutesyum"
+msgstr "Lutécium"
+
+msgid "Hafniyum"
+msgstr "Hafnium"
+
+msgid "Tantal"
+msgstr "Tantál"
+
+msgid "Tungsten"
+msgstr "Volfrám"
+
+msgid "Renyum"
+msgstr "Rénium"
+
+msgid "Osmiyum"
+msgstr "Ozmium"
+
+msgid "İridyum"
+msgstr "Irídium"
+
+msgid "Platin"
+msgstr "Platina"
+
+msgid "Altın"
+msgstr "Arany"
+
+msgid "Cıva"
+msgstr "Higany"
+
+msgid "Talyum"
+msgstr "Tallium"
+
+msgid "Kurşun"
+msgstr "Ólom"
+
+msgid "Bizmut"
+msgstr "Bizmut"
+
+msgid "Polonyum"
+msgstr "Polónium"
+
+msgid "Astatin"
+msgstr "Asztácium"
+
+msgid "Radon"
+msgstr "Radon"
+
+msgid "Fransiyum"
+msgstr "Francium"
+
+msgid "Radyum"
+msgstr "Rádium"
+
+msgid "Aktinyum"
+msgstr "Aktínium"
+
+msgid "Toryum"
+msgstr "Tórium"
+
+msgid "Protaktinyum"
+msgstr "Protaktínium"
+
+msgid "Uranyum"
+msgstr "Urán"
+
+msgid "Neptünyum"
+msgstr "Neptúnium"
+
+msgid "Plütonyum"
+msgstr "Plutónium"
+
+msgid "Amerikyum"
+msgstr "Amerícium"
+
+msgid "Küriyum"
+msgstr "Kűrium"
+
+msgid "Berkelyum"
+msgstr "Berkélium"
+
+msgid "Kaliforniyum"
+msgstr "Kalifornium"
+
+msgid "Aynştaynyum"
+msgstr "Einsteinium"
+
+msgid "Fermiyum"
+msgstr "Fermium"
+
+msgid "Mendelevyum"
+msgstr "Mendelévium"
+
+msgid "Nobelyum"
+msgstr "Nobélium"
+
+msgid "Lavrensiyum"
+msgstr "Laurencium"
+
+msgid "Rutherfordiyum"
+msgstr "Rutherfordium"
+
+msgid "Dubniyum"
+msgstr "Dubnium"
+
+msgid "Seaborgiyum"
+msgstr "Seaborgium"
+
+msgid "Bohriyum"
+msgstr "Bohrium"
+
+msgid "Hassiyum"
+msgstr "Hasszium"
+
+msgid "Meitneriyum"
+msgstr "Meitnerium"
+
+msgid "Darmstadtiyum"
+msgstr "Darmstadtium"
+
+msgid "Röntgenyum"
+msgstr "Röntgenium"
+
+msgid "Kopernikyum"
+msgstr "Kopernícium"
+
+msgid "Nihonyum"
+msgstr "Nihónium"
+
+msgid "Flerovyum"
+msgstr "Fleróvium"
+
+msgid "Moskovyum"
+msgstr "Moszkóvium"
+
+msgid "Livermoryum"
+msgstr "Livermórium"
+
+msgid "Tennesin"
+msgstr "Tenesszium"
+
+msgid "Oganesson"
+msgstr "Oganeszon"
+
+msgid "Alkali metal"
+msgstr "Alkálifém"
+
+msgid "Toprak alkali"
+msgstr "Alkáliföldfém"
+
+msgid "Geçiş metali"
+msgstr "Átmenetifém"
+
+msgid "Zayıf metal"
+msgstr "p-mezős fém"
+
+msgid "Yarı metal"
+msgstr "Félfém"
+
+msgid "Ametal"
+msgstr "Nemfém"
+
+msgid "Halojen"
+msgstr "Halogén"
+
+msgid "Soy gaz"
+msgstr "Nemesgáz"
+
+msgid "Lantanit"
+msgstr "Lantanoida"
+
+msgid "Aktinit"
+msgstr "Aktinoida"
+
+msgid "Metal"
+msgstr "Fém"
+
+msgid "Gaz"
+msgstr "Gáz"
+
+msgid "Sıvı"
+msgstr "Folyadék"
+
+msgid "Katı"
+msgstr "Szilárd"
+
+msgid "Yatay düzlem"
+msgstr "Vízszintes sík"
+
+msgid "Eğik düzlem"
+msgstr "Lejtő"
+
+msgid "Vektör toplama"
+msgstr "Vektorok összeadása"
+
+msgid "1 kare = 1 birim"
+msgstr "1 négyzet = 1 egység"
+
+msgid "Bileşke sıfır: vektörler birbirini dengeliyor"
+msgstr "Az eredő nulla: a vektorok kiegyenlítik egymást"
+
+msgid "Bileşke R = {} birim"
+msgstr "Eredő R = {} egység"
+
+msgid "   açı = {}°"
+msgstr "   szög = {}°"
+
+msgid "Cisim yerden kalkar (F_y > G)"
+msgstr "A test felemelkedik a földről (F_y > G)"
+
+msgid "Cisim duruyor (f_{{s,en çok}} = {} N)"
+msgstr "A test nyugalomban van (f_{{s,max}} = {} N)"
+
+msgid "Cisim hızlanıyor"
+msgstr "A test gyorsul"
+
+msgid "Net kuvvet: {} N"
+msgstr "Eredő erő: {} N"
+
+msgid "İvme: {} m/s^2"
+msgstr "Gyorsulás: {} m/s^2"
+
+msgid "Sürtünme: {} N ({})"
+msgstr "Súrlódás: {} N ({})"
+
+msgid "Tepki kuvveti: {} N"
+msgstr "Nyomóerő: {} N"
+
+msgid "Kuvvet ve vektörler"
+msgstr "Erő és vektorok"
+
+msgid "Okların uçlarını parmakla sürükleyin"
+msgstr "Húzza ujjával a nyilak hegyét"
+
+msgid "+ Vektör"
+msgstr "+ Vektor"
+
+msgid "− Vektör"
+msgstr "− Vektor"
+
+msgid "Uç uca"
+msgstr "Láncszabály"
+
+msgid "Paralelkenar"
+msgstr "Paralelogramma"
+
+msgid "Paralelkenar yöntemi iki vektörle"
+msgstr "A paralelogramma-módszer két vektorral"
+
+msgid "çizilir; şimdilik uç uca gösteriliyor."
+msgstr "rajzolható; most láncszabály látható."
+
+msgid "Bileşke, ilk vektörün başlangıcından"
+msgstr "Az eredő az első vektor kezdőpontjából"
+
+msgid "son vektörün ucuna çizilen vektördür."
+msgstr "az utolsó hegyéhez mutat."
+
+msgid "Bileşenler"
+msgstr "Összetevők"
+
+msgid "Boyle (P·V)"
+msgstr "Boyle (P·V)"
+
+msgid "Charles (V/T)"
+msgstr "Charles (V/T)"
+
+msgid "Gay-Lussac (P/T)"
+msgstr "Gay-Lussac (P/T)"
+
+msgid "Avogadro (V/n)"
+msgstr "Avogadro (V/n)"
+
+msgid "İdeal gaz: PV = nRT"
+msgstr "Ideális gáz: PV = nRT"
+
+msgid "P sabit"
+msgstr "P állandó"
+
+msgid "V sabit"
+msgstr "V állandó"
+
+msgid "T sabit"
+msgstr "T állandó"
+
+msgid "P·V = sabit"
+msgstr "P·V = állandó"
+
+msgid "V/T = sabit"
+msgstr "V/T = állandó"
+
+msgid "P/T = sabit"
+msgstr "P/T = állandó"
+
+msgid "V/n = sabit"
+msgstr "V/n = állandó"
+
+msgid "Boyle yasası"
+msgstr "Boyle törvénye"
+
+msgid "Charles yasası"
+msgstr "Charles törvénye"
+
+msgid "Gay-Lussac yasası"
+msgstr "Gay-Lussac törvénye"
+
+msgid "Avogadro yasası"
+msgstr "Avogadro törvénye"
+
+msgid "İdeal gaz denklemi"
+msgstr "Ideális gáz állapotegyenlete"
+
+msgid "P·V = {} atm·L (sabit)"
+msgstr "P·V = {} atm·L (állandó)"
+
+msgid "T ve n sabitken P ile V ters orantılı."
+msgstr "Állandó T és n mellett P és V fordítottan arányos."
+
+msgid "V/T = {} L/K (sabit)"
+msgstr "V/T = {} L/K (állandó)"
+
+msgid "P ve n sabitken V ile T doğru orantılı."
+msgstr "Állandó P és n mellett V és T egyenesen arányos."
+
+msgid "P/T = {} atm/K (sabit)"
+msgstr "P/T = {} atm/K (állandó)"
+
+msgid "V ve n sabitken P ile T doğru orantılı."
+msgstr "Állandó V és n mellett P és T egyenesen arányos."
+
+msgid "V/n = {} L/mol (sabit)"
+msgstr "V/n = {} L/mol (állandó)"
+
+msgid "Eşit hacimde eşit sayıda tanecik."
+msgstr "Egyenlő térfogatban egyenlő számú részecske van."
+
+msgid "NŞA (0 °C, 1 atm): 1 mol = 22,4 L"
+msgstr "Normálállapot (0 °C, 1 atm): 1 mol = 22,4 L"
+
+msgid "Gaz yasaları"
+msgstr "Gáztörvények"
+
+msgid "°C göster"
+msgstr "°C mutatása"
+
+msgid "Grafik"
+msgstr "Grafikon"
+
+msgid "Tahtadan oku"
+msgstr "Olvasás a tábláról"
+
+msgid "Önceki tahta açıldı"
+msgstr "Az előző tábla megnyitva"
+
+msgid "Önceki tahta yok"
+msgstr "Nincs előző tábla"
+
+msgid "Önceki tahta açılamadı"
+msgstr "Az előző tábla nem nyitható meg"
+
+msgid "PDF açılıyor…"
+msgstr "PDF megnyitása…"
+
+msgid "yükleyici durdu"
+msgstr "a betöltés leállt"
+
+msgid "PDF açıldı"
+msgstr "PDF megnyitva"
+
+msgid "PDF açılamadı"
+msgstr "A PDF nem nyitható meg"
+
+msgid "Ekran yeni sayfaya alındı"
+msgstr "A képernyő új oldalra került"
+
+msgid "Ekran alınamadı"
+msgstr "A képernyő nem rögzíthető"
+
+msgid "Sorunun çevresine bir dikdörtgen çizin"
+msgstr "Rajzoljon téglalapot a kérdés köré"
+
+msgid "Tarayıcı açılamadı"
+msgstr "A böngésző nem nyitható meg"
+
+msgid "Almak istediğiniz alanın çevresine bir dikdörtgen çizin"
+msgstr "Rajzoljon téglalapot a kívánt terület köré"
+
+msgid "Bu sayfada PDF yok · önce Aç'tan bir PDF açın"
+msgstr "Ezen az oldalon nincs PDF · előbb nyisson meg egyet a Megnyitásból"
+
+msgid "Sayfa silindi · geri almak için Aç → Önceki tahta"
+msgstr "Oldal törölve · visszavonás: Megnyitás → Előző tábla"
+
+msgid "Bu sayfayı silmek için tekrar dokunun"
+msgstr "Az oldal törléséhez érintse meg újra"
+
+msgid "Yeni tahta"
+msgstr "Új tábla"
+
+msgid "Yeni tahta için tekrar dokunun"
+msgstr "Új táblához érintse meg újra"
+
+msgid "PDF kaydedildi: Belgeler/tahta-pdf"
+msgstr "PDF mentve: Dokumentumok/tahta-pdf"
+
+msgid "PDF kaydedilemedi"
+msgstr "A PDF nem menthető"
+
+msgid "Formülün çevresine bir dikdörtgen çizin"
+msgstr "Rajzoljon téglalapot a képlet köré"
+
+msgid "Önce bir fonksiyon yazın"
+msgstr "Előbb írjon be egy függvényt"
+
+msgid "Grafik tahtaya eklendi · sürükleyerek taşıyın"
+msgstr "Grafikon a táblára téve · húzással mozgatható"
+
+msgid "Cisim tahtaya eklendi · sürükleyerek taşıyın"
+msgstr "Test a táblára téve · húzással mozgatható"
+
+msgid "{} tahtaya eklendi · sürükleyerek taşıyın"
+msgstr "{} a táblára téve · húzással mozgatható"
+
+msgid "{} tahtaya eklendi · köşeden boyutlandırın"
+msgstr "{} a táblára téve · a saroknál méretezhető"
+
+msgid "Önce devreyi kurun"
+msgstr "Előbb építse meg az áramkört"
+
+msgid "Devre tahtaya eklendi · köşeden boyutlandırın"
+msgstr "Áramkör a táblára téve · a saroknál méretezhető"
+
+msgid "Çizim tahtaya eklendi · köşeden boyutlandırın"
+msgstr "Rajz a táblára téve · a saroknál méretezhető"
+
+msgid "Önce hız ya da yükseklik verin"
+msgstr "Előbb adjon meg sebességet vagy magasságot"
+
+msgid "Denklem tahtaya eklendi · sürükleyerek taşıyın"
+msgstr "Egyenlet a táblára téve · húzással mozgatható"
+
+msgid "Önce denklemi düzeltin: denkleştirilemedi"
+msgstr "Előbb javítsa az egyenletet: nem rendezhető"
+
+msgid "Molekül tahtaya eklendi · sürükleyerek taşıyın"
+msgstr "Molekula a táblára téve · húzással mozgatható"
+
+msgid "Atom modeli tahtaya eklendi · sürükleyerek taşıyın"
+msgstr "Atommodell a táblára téve · húzással mozgatható"
+
+msgid "Okundu: y = {}"
+msgstr "Beolvasva: y = {}"
+
+msgid "Okundu: {} · tuşlarla düzeltin"
+msgstr "Beolvasva: {} · javítsa a billentyűkkel"
+
+msgid "Çerçevede yazı bulunamadı"
+msgstr "A keretben nincs felismerhető írás"
+
+msgid "Çerçeve PDF sayfasının dışında"
+msgstr "A keret a PDF-oldalon kívül van"
+
+msgid "Alan yeni sayfaya alındı · köşelerden boyutlandırın"
+msgstr "A terület új oldalra került · a sarkoknál méretezhető"
+
+msgid "Deney tüpü"
+msgstr "Kémcső"
+
+msgid "Beher"
+msgstr "Főzőpohár"
+
+msgid "Erlenmayer"
+msgstr "Erlenmeyer-lombik"
+
+msgid "Balon joje"
+msgstr "Mérőlombik"
+
+msgid "Dereceli silindir"
+msgstr "Mérőhenger"
+
+msgid "Büret"
+msgstr "Büretta"
+
+msgid "Pipet"
+msgstr "Pipetta"
+
+msgid "Huni"
+msgstr "Tölcsér"
+
+msgid "Ayırma hunisi"
+msgstr "Választótölcsér"
+
+msgid "Bunsen beki"
+msgstr "Bunsen-égő"
+
+msgid "Üç ayak ve tel kafes"
+msgstr "Vasháromláb dróthálóval"
+
+msgid "Termometre"
+msgstr "Hőmérő"
+
+msgid "Damlalık"
+msgstr "Cseppentő"
+
+msgid "Petri kabı"
+msgstr "Petri-csésze"
+
+msgid "Havan ve havaneli"
+msgstr "Dörzsmozsár törővel"
+
+msgid "Spor (destek)"
+msgstr "Állvány"
+
+msgid "Dibi yuvarlak balon"
+msgstr "Gömblombik"
+
+msgid "Titrasyon düzeneği"
+msgstr "Titráló összeállítás"
+
+msgid "Isıtma düzeneği"
+msgstr "Melegítő összeállítás"
+
+msgid "Süzme düzeneği"
+msgstr "Szűrő összeállítás"
+
+msgid "Laboratuvar malzemeleri"
+msgstr "Laboratóriumi eszközök"
+
+msgid "Sıvı düzeyi"
+msgstr "Folyadékszint"
+
+msgid "Adını altına yaz"
+msgstr "Név kiírása alá"
+
+msgid "Tahta — Dijital Beyaz Tahta"
+msgstr "Tahta — Digitális tábla"
+
+msgid "xdg-open çalıştırılamadı"
+msgstr "az xdg-open nem futtatható"
+
+msgid "BacakOS compositor'üne bağlanılamadı"
+msgstr "nem lehet csatlakozni a BacakOS kompozitorhoz"
+
+msgid "pencereler alınamadı"
+msgstr "az ablakok nem kérdezhetők le"
+
+msgid "ekran görüntüsü alınamadı"
+msgstr "nem készíthető képernyőkép"
+
+msgid "{} açılamadı"
+msgstr "nem nyitható meg: {}"
+
+msgid "PNG okunamadı"
+msgstr "a PNG nem olvasható"
+
+msgid "PNG çözülemedi"
+msgstr "a PNG nem dekódolható"
+
+msgid "beklenmeyen PNG renk türü"
+msgstr "váratlan PNG-színtípus"
+
+msgid "Doğrusal"
+msgstr "Lineáris"
+
+msgid "Apolar"
+msgstr "Apoláris"
+
+msgid "HCl"
+msgstr "HCl"
+
+msgid "Hidrojen klorür"
+msgstr "Hidrogén-klorid"
+
+msgid "Polar"
+msgstr "Poláris"
+
+msgid "Kırık doğru (açısal)"
+msgstr "V alakú"
+
+msgid "sp³"
+msgstr "sp³"
+
+msgid "Amonyak"
+msgstr "Ammónia"
+
+msgid "Üçgen piramit"
+msgstr "Háromszög alapú piramis"
+
+msgid "Metan"
+msgstr "Metán"
+
+msgid "Düzgün dörtyüzlü"
+msgstr "Tetraéderes"
+
+msgid "Karbon dioksit"
+msgstr "Szén-dioxid"
+
+msgid "Berilyum klorür"
+msgstr "Berillium-klorid"
+
+msgid "Bor triflorür"
+msgstr "Bór-trifluorid"
+
+msgid "Düzlem üçgen"
+msgstr "Síkháromszöges"
+
+msgid "sp²"
+msgstr "sp²"
+
+msgid "Fosfor pentaklorür"
+msgstr "Foszfor-pentaklorid"
+
+msgid "Üçgen çift piramit"
+msgstr "Trigonális bipiramis"
+
+msgid "90° ve 120°"
+msgstr "90° és 120°"
+
+msgid "sp³d"
+msgstr "sp³d"
+
+msgid "Kükürt hekzaflorür"
+msgstr "Kén-hexafluorid"
+
+msgid "Düzgün sekizyüzlü"
+msgstr "Oktaéderes"
+
+msgid "sp³d²"
+msgstr "sp³d²"
+
+msgid "Eten (etilen)"
+msgstr "Etén (etilén)"
+
+msgid "Düzlem üçgen (her C)"
+msgstr "Síkháromszöges (minden C)"
+
+msgid "Etin (asetilen)"
+msgstr "Etin (acetilén)"
+
+msgid "Benzen"
+msgstr "Benzol"
+
+msgid "Düzlem altıgen"
+msgstr "Síkbeli hatszög"
+
+msgid "NaCl"
+msgstr "NaCl"
+
+msgid "Sodyum klorür kristali"
+msgstr "Nátrium-klorid-kristály"
+
+msgid "Kübik örgü"
+msgstr "Köbös rács"
+
+msgid "İyonik"
+msgstr "Ionos"
+
+msgid "Boşluk dolduran"
+msgstr "Kalottmodell"
+
+msgid "Bağ açısı"
+msgstr "Kötésszög"
+
+msgid "Elektron çiftleri"
+msgstr "Elektronpárok"
+
+msgid "Kendi kendine dön"
+msgstr "Magától forog"
+
+msgid " ve "
+msgstr " és "
+
+msgid "Molekül"
+msgstr "Molekula"
+
+msgid "Döndürmek için sürükleyin"
+msgstr "Forgatás húzással"
+
+msgid "Geometri"
+msgstr "Geometria"
+
+msgid "VSEPR"
+msgstr "VSEPR"
+
+msgid "Hibritleşme"
+msgstr "Hibridizáció"
+
+msgid "Polarlık"
+msgstr "Polaritás"
+
+msgid "Yeni Ay"
+msgstr "Újhold"
+
+msgid "İlk Dördün"
+msgstr "Első negyed"
+
+msgid "Dolunay"
+msgstr "Telihold"
+
+msgid "Son Dördün"
+msgstr "Utolsó negyed"
+
+msgid "Hilal"
+msgstr "Holdsarló"
+
+msgid "Şişkin Ay"
+msgstr "Domború hold"
+
+msgid "Evreler"
+msgstr "Fázisok"
+
+msgid "Eş zamanlı dönme"
+msgstr "Kötött keringés"
+
+msgid "Tutulmalar"
+msgstr "Fogyatkozások"
+
+msgid "Gelgit"
+msgstr "Árapály"
+
+msgid "Dönmeseydi"
+msgstr "Ha nem forogna"
+
+msgid "Gölge adları"
+msgstr "Árnyékok neve"
+
+msgid "Güneş etkisi"
+msgstr "A Nap hatása"
+
+msgid "(büyüyen)"
+msgstr "(növekvő)"
+
+msgid "(küçülen)"
+msgstr "(fogyó)"
+
+msgid "Ay'ın yaşı {} gün"
+msgstr "A Hold kora: {} nap"
+
+msgid "Güney yarım küreden"
+msgstr "A déli féltekéről"
+
+msgid "Türkiye'den görünüş"
+msgstr "Törökországból nézve"
+
+msgid "dönmeseydi"
+msgstr "ha nem forogna"
+
+msgid "Kırmızı işaret Ay'ın"
+msgstr "A piros jel mindig a Hold"
+
+msgid "hep aynı yüzü."
+msgstr "ugyanazon oldalán van."
+
+msgid "Dolanma: 27,3 gün"
+msgstr "Keringés: 27,3 nap"
+
+msgid "Dönme: 27,3 gün"
+msgstr "Forgás: 27,3 nap"
+
+msgid "Süreler eşit: Dünya'dan"
+msgstr "Egyenlő idők: a Földről mindig"
+
+msgid "hep aynı yüz görünür."
+msgstr "ugyanaz az oldal látszik."
+
+msgid "{} gün"
+msgstr "{} nap"
+
+msgid "Güneş tutulması (Yeni Ay)"
+msgstr "Napfogyatkozás (újhold)"
+
+msgid "Tam gölge"
+msgstr "Teljes árnyék"
+
+msgid "Yarı gölge"
+msgstr "Félárnyék"
+
+msgid "Ay tutulması (Dolunay)"
+msgstr "Holdfogyatkozás (telihold)"
+
+msgid "Düğüm"
+msgstr "Csomópont"
+
+msgid "Ay'ın yörüngesi (5° eğik)"
+msgstr "A Hold pályája (5°-kal dőlt)"
+
+msgid "Dünya'nın yörünge düzlemi"
+msgstr "A Föld pályasíkja"
+
+msgid "Kabarma"
+msgstr "Dagály"
+
+msgid "Alçalma"
+msgstr "Apály"
+
+msgid "{} - {} gün"
+msgstr "{} - {} nap"
+
+msgid "Ölçeksiz, abartılı"
+msgstr "Nem méretarányos, eltúlzott"
+
+msgid "{} · aydınlık %{}"
+msgstr "{} · megvilágítva: {}%"
+
+msgid "Doğuş ≈ {} · en yüksek ≈ {}"
+msgstr "Kelés ≈ {} · legmagasabban ≈ {}"
+
+msgid "Batış ≈ {} (yaklaşık)"
+msgstr "Nyugvás ≈ {} (közelítő)"
+
+msgid "Ay'ın hep yarısı aydınlıktır; Dünya'dan"
+msgstr "A Hold fele mindig megvilágított; hogy ebből"
+
+msgid "bu yarının ne kadarı görünür, evreyi o"
+msgstr "mennyi látszik a Földről, az adja a fázist."
+
+msgid "belirler. Evreler 29,5 günde tekrarlanır."
+msgstr "A fázisok 29,5 naponta ismétlődnek."
+
+msgid "Ay her gün ~50 dk geç doğar."
+msgstr "A Hold naponta ~50 perccel később kel."
+
+msgid "Yörüngede {} gün (27,3 günde bir tur)"
+msgstr "A keringés {}. napja (egy kör 27,3 nap)"
+
+msgid "Ay kendi ekseni çevresinde de 27,3"
+msgstr "A Hold a saját tengelye körül is 27,3 nap"
+
+msgid "günde döner: eş zamanlı dönme."
+msgstr "alatt fordul meg: kötött keringés."
+
+msgid "Bu yüzden Ay'ın arka yüzü Dünya'dan"
+msgstr "Ezért a Hold túlsó oldala"
+
+msgid "hiç görülmez."
+msgstr "a Földről soha nem látszik."
+
+msgid "Evreler 29,5 günde tekrarlanır: bu sürede"
+msgstr "A fázisok 29,5 naponta ismétlődnek: közben"
+
+msgid "Dünya da Güneş çevresinde ilerler."
+msgstr "a Föld is halad a Nap körül."
+
+msgid "Ay, yörünge düzleminden {}° {}"
+msgstr "A Hold a pályasíkhoz képest: {}° {}"
+
+msgid "yukarıda"
+msgstr "felette"
+
+msgid "aşağıda"
+msgstr "alatta"
+
+msgid "(düğümde)"
+msgstr "(a csomópontban)"
+
+msgid "Yeni Ay: {}"
+msgstr "Újhold: {}"
+
+msgid "Dolunay: {}"
+msgstr "Telihold: {}"
+
+msgid "Ay'ın yörüngesi 5° eğik olduğundan çoğu"
+msgstr "Mivel a Hold pályája 5°-kal dőlt, a legtöbb"
+
+msgid "Yeni Ay ve Dolunay'da Ay gölgenin altından"
+msgstr "új- és teliholdkor a Hold az árnyék alatt"
+
+msgid "ya da üstünden geçer. Tutulma için Ay"
+msgstr "vagy felett halad el. Fogyatkozáshoz"
+
+msgid "düğüm noktalarından birine yakın olmalı."
+msgstr "valamelyik csomópont közelében kell lennie."
+
+msgid "En büyük gelgit: Ay ve Güneş aynı doğrultuda"
+msgstr "Szökőár: a Hold és a Nap egy vonalban"
+
+msgid "En küçük gelgit: Ay ve Güneş dik açıda"
+msgstr "Vakár: a Hold és a Nap derékszögben"
+
+msgid "Ara gelgit"
+msgstr "Közepes árapály"
+
+msgid "Ay'ın çekimi Dünya'nın iki yanında"
+msgstr "A Hold vonzása a Föld két oldalán emeli meg"
+
+msgid "suyu kabartır: günde 2 kabarma, 2 alçalma"
+msgstr "a vizet: naponta 2 dagály és 2 apály"
+
+msgid "(yaklaşık 12 sa 25 dk arayla)."
+msgstr "(körülbelül 12 óra 25 percenként)."
+
+msgid "Güneş'in etkisi Ay'ınkinin yarısı kadardır."
+msgstr "A Nap hatása fele a Holdénak."
+
+msgid "Gelgit her gün ~50 dk gecikir."
+msgstr "Az árapály naponta ~50 percet késik."
+
+msgid "Gün {}"
+msgstr "{}. nap"
+
+msgid "Ay'ın yaşı {}"
+msgstr "A Hold kora {}"
+
+msgid "Yükseklik {}°"
+msgstr "Magasság {}°"
+
+msgid "Ay'ın hareketleri"
+msgstr "A Hold mozgásai"
+
+msgid "tutulma olmaz"
+msgstr "nincs fogyatkozás"
+
+msgid "tam Güneş tutulması"
+msgstr "teljes napfogyatkozás"
+
+msgid "parçalı Güneş tutulması"
+msgstr "részleges napfogyatkozás"
+
+msgid "tam Ay tutulması"
+msgstr "teljes holdfogyatkozás"
+
+msgid "parçalı Ay tutulması"
+msgstr "részleges holdfogyatkozás"
+
+msgid "yarı gölge tutulması"
+msgstr "félárnyékos fogyatkozás"
+
+msgid "Güneş"
+msgstr "Nap"
+
+msgid "Serbest düşme"
+msgstr "Szabadesés"
+
+msgid "Düşey atış"
+msgstr "Függőleges hajítás"
+
+msgid "Yatay atış"
+msgstr "Vízszintes hajítás"
+
+msgid "Eğik atış"
+msgstr "Ferde hajítás"
+
+msgid "Mars"
+msgstr "Mars"
+
+msgid "Jüpiter"
+msgstr "Jupiter"
+
+msgid "Hız ya da yükseklik verin"
+msgstr "Adjon meg sebességet vagy magasságot"
+
+msgid "Atış hareketleri"
+msgstr "Hajítások"
+
+msgid "×{} hızlı"
+msgstr "sebesség ×{}"
+
+msgid "Gezegen: {}  (g = {} m/s²)"
+msgstr "Bolygó: {}  (g = {} m/s²)"
+
+msgid "Uçuş süresi: {} s"
+msgstr "Repülési idő: {} s"
+
+msgid "Menzil: {} m"
+msgstr "Hajítási távolság: {} m"
+
+msgid "En yüksek nokta: {} m"
+msgstr "Legmagasabb pont: {} m"
+
+msgid "Yere çarpma hızı: {} m/s"
+msgstr "Becsapódási sebesség: {} m/s"
+
+msgid "Hız vektörleri"
+msgstr "Sebességvektorok"
+
+msgid "Eşit zaman"
+msgstr "Egyenlő időközök"
+
+msgid "Grafikler"
+msgstr "Grafikonok"
+
+msgid "Önceki tahta"
+msgstr "Előző tábla"
+
+msgid "Yedek · {}"
+msgstr "Mentés · {}"
+
+msgid "Aç"
+msgstr "Megnyitás"
+
+msgid "PDF bulunamadı"
+msgstr "Nem található PDF"
+
+msgid "Belgeler, İndirilenler, Masaüstü ve USB bellekte aranır"
+msgstr "Keresés helye: Dokumentumok, Letöltések, Asztal és USB-meghajtók"
+
+msgid "Belgeler"
+msgstr "Dokumentumok"
+
+msgid "İndirilenler"
+msgstr "Letöltések"
+
+msgid "Masaüstü"
+msgstr "Asztal"
+
+msgid "USB: {}"
+msgstr "USB: {}"
+
+msgid "Düz ayna"
+msgstr "Síktükör"
+
+msgid "Çukur ayna"
+msgstr "Homorú tükör"
+
+msgid "Tümsek ayna"
+msgstr "Domború tükör"
+
+msgid "İnce kenarlı mercek"
+msgstr "Gyűjtőlencse"
+
+msgid "Kalın kenarlı mercek"
+msgstr "Szórólencse"
+
+msgid "Kırılma"
+msgstr "Fénytörés"
+
+msgid "Hava"
+msgstr "Levegő"
+
+msgid "Cam"
+msgstr "Üveg"
+
+msgid "Elmas"
+msgstr "Gyémánt"
+
+msgid "Görüntü oluşmaz (ışınlar paralel)"
+msgstr "Nem keletkezik kép (a sugarak párhuzamosak)"
+
+msgid "cisimle aynı boyda"
+msgstr "a tárggyal azonos méretű"
+
+msgid "cisimden büyük"
+msgstr "a tárgynál nagyobb"
+
+msgid "cisimden küçük"
+msgstr "a tárgynál kisebb"
+
+msgid "Gerçek"
+msgstr "Valódi"
+
+msgid "Sanal"
+msgstr "Látszólagos"
+
+msgid "düz"
+msgstr "egyenes állású"
+
+msgid "Görüntü çerçevenin dışında"
+msgstr "A kép a kereten kívül van"
+
+msgid "Tam yansıma"
+msgstr "Teljes visszaverődés"
+
+msgid "Kırılma açısı: θ_2 = {}°"
+msgstr "Törési szög: θ_2 = {}°"
+
+msgid "Çok yoğun ortama geçiyor: normale yaklaşır"
+msgstr "Sűrűbb közegbe lép: a merőlegeshez törik"
+
+msgid "Az yoğun ortama geçiyor: normalden uzaklaşır"
+msgstr "Ritkább közegbe lép: a merőlegestől törik"
+
+msgid "Aynı ortam: kırılmadan geçer"
+msgstr "Azonos közeg: törés nélkül halad át"
+
+msgid "Tam yansıma: ışın kırılmadan geri döner"
+msgstr "Teljes visszaverődés: a sugár törés nélkül visszatér"
+
+msgid "Sınır açısı: θ_s = {}°"
+msgstr "Határszög: θ_c = {}°"
+
+msgid "Sınır açısı yok (ışık çok yoğun ortama geçiyor)"
+msgstr "Nincs határszög (a fény sűrűbb közegbe lép)"
+
+msgid "Cisim odakta: görüntü oluşmaz,"
+msgstr "Tárgy a fókuszban: nem keletkezik kép,"
+
+msgid "yansıyan/kırılan ışınlar paraleldir."
+msgstr "a visszavert/megtört sugarak párhuzamosak."
+
+msgid "Görüntü uzaklığı: d' = {} cm"
+msgstr "Képtávolság: d' = {} cm"
+
+msgid "Görüntü boyu: h' = {} cm"
+msgstr "Képméret: h' = {} cm"
+
+msgid "Büyütme: {}"
+msgstr "Nagyítás: {}"
+
+msgid "Optik"
+msgstr "Optika"
+
+msgid "Gelen ışını parmakla döndürün"
+msgstr "Forgassa a beeső sugarat az ujjával"
+
+msgid "Cismi gövdesinden ya da ucundan sürükleyin"
+msgstr "Húzza a tárgyat a testénél vagy a csúcsánál"
+
+msgid "Üst ortam"
+msgstr "Felső közeg"
+
+msgid "Alt ortam"
+msgstr "Alsó közeg"
+
+msgid "Düz aynada odak yoktur"
+msgstr "A síktükörnek nincs fókusza"
+
+msgid "Işınlar"
+msgstr "Sugarak"
+
+msgid "sayfa sayısı okunamadı"
+msgstr "az oldalszám nem olvasható"
+
+msgid "sayfa {} yüklenemedi"
+msgstr "a(z) {}. oldal nem tölthető be"
+
+msgid "sayfa {} render edilemedi"
+msgstr "a(z) {}. oldal nem jeleníthető meg"
+
+msgid "PDF yolu UTF-8 değil"
+msgstr "a PDF útvonala nem UTF-8"
+
+msgid "sayfa yüklenemedi"
+msgstr "az oldal nem tölthető be"
+
+msgid "sayfa boyutu okunamadı"
+msgstr "az oldalméret nem olvasható"
+
+msgid "boş bölge"
+msgstr "üres terület"
+
+msgid "bölge çizilemedi"
+msgstr "a terület nem rajzolható ki"
+
+msgid "Sınıflar"
+msgstr "Osztályok"
+
+msgid "Metal / ametal"
+msgstr "Fém / nemfém"
+
+msgid "Bloklar"
+msgstr "Mezők"
+
+msgid "s bloku"
+msgstr "s-mező"
+
+msgid "p bloku"
+msgstr "p-mező"
+
+msgid "d bloku"
+msgstr "d-mező"
+
+msgid "f bloku"
+msgstr "f-mező"
+
+msgid "{} ({}) · {}. periyot"
+msgstr "{} ({}) · {}. periódus"
+
+msgid "{} · {}. periyot"
+msgstr "{} · {}. periódus"
+
+msgid "Lantanitler"
+msgstr "Lantanoidák"
+
+msgid "Aktinitler"
+msgstr "Aktinoidák"
+
+msgid "Atom numarası"
+msgstr "Rendszám"
+
+msgid "Atom kütlesi"
+msgstr "Atomtömeg"
+
+msgid "Grup"
+msgstr "Csoport"
+
+msgid "Blok"
+msgstr "Mező"
+
+msgid "Hal (25 °C)"
+msgstr "Halmazállapot (25 °C)"
+
+msgid "Bilinmiyor"
+msgstr "Ismeretlen"
+
+msgid "Elektronegatiflik"
+msgstr "Elektronegativitás"
+
+msgid "Proton / nötron"
+msgstr "Protonok / neutronok"
+
+msgid "Periyodik tablo"
+msgstr "Periódusos rendszer"
+
+msgid "Elektron dizilimi"
+msgstr "Elektronszerkezet"
+
+msgid "{} oluşturulamadı"
+msgstr "{} nem hozható létre"
+
+msgid "{} okunamadı"
+msgstr "{} nem olvasható"
+
+msgid "tahta.bin açılamadı"
+msgstr "a tahta.bin nem nyitható meg"
+
+msgid "{} yazılamadı"
+msgstr "{} nem írható"
+
+msgid "tahta dosyası değil ya da desteklenmeyen sürüm"
+msgstr "nem táblafájl vagy nem támogatott verzió"
+
+msgid "dosya beklenenden kısa"
+msgstr "a fájl rövidebb a vártnál"
+
+msgid "Türkiye 1990"
+msgstr "Törökország 1990"
+
+msgid "Türkiye 2023"
+msgstr "Törökország 2023"
+
+msgid "Niger"
+msgstr "Niger"
+
+msgid "Hindistan"
+msgstr "India"
+
+msgid "Almanya"
+msgstr "Németország"
+
+msgid "Japonya"
+msgstr "Japán"
+
+msgid "Genişleyen piramit (genç nüfus)"
+msgstr "Bővülő piramis (fiatal népesség)"
+
+msgid "Daralan piramit (yaşlı nüfus)"
+msgstr "Szűkülő piramis (idős népesség)"
+
+msgid "Geçiş: taban daralmaya başlamış"
+msgstr "Átmenet: az alap szűkülni kezdett"
+
+msgid "Durağan piramit"
+msgstr "Állandósult piramis"
+
+msgid "1. evre: yüksek durağan"
+msgstr "1. szakasz: magas állandósult"
+
+msgid "Doğum ve ölüm çok yüksek, nüfus yavaş artar."
+msgstr "Nagyon sok születés és halálozás, lassú népességnövekedés."
+
+msgid "2. evre: erken genişleme"
+msgstr "2. szakasz: korai növekedés"
+
+msgid "Sağlık ve beslenme iyileşir, ölüm hızla düşer."
+msgstr "Javul az egészségügy és a táplálkozás, gyorsan csökken a halálozás."
+
+msgid "3. evre: geç genişleme"
+msgstr "3. szakasz: késői növekedés"
+
+msgid "Kentleşme, eğitim: doğum da düşmeye başlar."
+msgstr "Városiasodás, oktatás: a születések is csökkenni kezdenek."
+
+msgid "4. evre: düşük durağan"
+msgstr "4. szakasz: alacsony állandósult"
+
+msgid "Doğum ve ölüm düşük, nüfus artışı durur."
+msgstr "Kevés születés és halálozás, a növekedés megáll."
+
+msgid "5. evre: azalma"
+msgstr "5. szakasz: csökkenés"
+
+msgid "Doğum ölümün altına iner, nüfus yaşlanır, azalır."
+msgstr "Kevesebb születés, mint halálozás; a népesség öregszik és fogy."
+
+msgid "{} nüfus piramidi"
+msgstr "Korfa: {}"
+
+msgid "Demografik dönüşüm"
+msgstr "Demográfiai átmenet"
+
+msgid "{} (düzenlendi)"
+msgstr "{} (szerkesztett)"
+
+msgid "%{}"
+msgstr "{}%"
+
+msgid "Doğum hızı"
+msgstr "Születési arány"
+
+msgid "Ölüm hızı"
+msgstr "Halálozási arány"
+
+msgid "Nüfus"
+msgstr "Népesség"
+
+msgid "doğum"
+msgstr "születés"
+
+msgid "ölüm"
+msgstr "halálozás"
+
+msgid "nüfus"
+msgstr "népesség"
+
+msgid "Genç (0-14) %{} · yaşlı (65+) %{}"
+msgstr "Fiatal (0-14) {}% · idős (65+) {}%"
+
+msgid "Çalışma çağı (15-64) %{}"
+msgstr "Munkaképes korú (15-64) {}%"
+
+msgid "Bağımlılık oranı: {} (100 çalışana)"
+msgstr "Eltartottsági ráta: {} (100 munkaképes korúra)"
+
+msgid "Ortanca yaş ≈ {}"
+msgstr "Medián életkor ≈ {}"
+
+msgid "Yaklaşık değerler."
+msgstr "Közelítő értékek."
+
+msgid "Çubuğu parmakla uzatın ya da kısaltın."
+msgstr "Ujjával nyújtsa vagy rövidítse a sávot."
+
+msgid "Doğum hızı ‰{} · ölüm hızı ‰{}"
+msgstr "Születési arány {}‰ · halálozási arány {}‰"
+
+msgid "Doğal artış ‰{} (%{})"
+msgstr "Természetes szaporodás {}‰ ({}%)"
+
+msgid "Sağdaki şematik piramit bu hızlardan üretildi."
+msgstr "A jobb oldali vázlatos piramis ezekből az arányokból készült."
+
+msgid "Türkiye bugün 3. evreden 4. evreye"
+msgstr "Törökország ma a 3. szakaszból a 4.-be"
+
+msgid "geçmektedir; Japonya 5. evrededir."
+msgstr "lép; Japán az 5. szakaszban van."
+
+msgid "Nüfus piramidi"
+msgstr "Korfa"
+
+msgid "Evre {}"
+msgstr "{}. szakasz"
+
+msgid "Düzenle: açık"
+msgstr "Szerkesztés: be"
+
+msgid "Erkek %"
+msgstr "Férfi %"
+
+msgid "Kadın %"
+msgstr "Nő %"
+
+msgid "Parantez kapanmamış"
+msgstr "Lezáratlan zárójel"
+
+msgid "Fazla kapanan parantez"
+msgstr "Fölösleges záró zárójel"
+
+msgid "Bilinmeyen element: {}"
+msgstr "Ismeretlen elem: {}"
+
+msgid "Formülde beklenmeyen işaret: {}"
+msgstr "Váratlan jel a képletben: {}"
+
+msgid "Boş formül"
+msgstr "Üres képlet"
+
+msgid "Birden çok ok (→) var"
+msgstr "Egynél több nyíl (→) van"
+
+msgid "Eksik madde (+ ya da → yanında boşluk)"
+msgstr "Hiányzó anyag (üres hely a + vagy → mellett)"
+
+msgid "{} yalnız bir tarafta var"
+msgstr "{} csak az egyik oldalon van"
+
+msgid "Denkleştirilemedi"
+msgstr "Nem rendezhető"
+
+msgid "Tek bir denkleştirme yok (madde fazla)"
+msgstr "Nincs egyértelmű rendezés (túl sok anyag)"
+
+msgid "Tepkime denkleştirme ve mol hesabı"
+msgstr "Reakciók rendezése és mólszámítás"
+
+msgid "Denk ✓  "
+msgstr "Rendezve ✓  "
+
+msgid "Denklemi yazın ya da hazır bir tepkime seçin, sonra Denkleştir'e dokunun."
+msgstr "Írja be az egyenletet, vagy válasszon kész reakciót, majd érintse meg a Rendezés gombot."
+
+msgid "Denkleştir"
+msgstr "Rendezés"
+
+msgid "Mol hesabı"
+msgstr "Mólszámítás"
+
+msgid "Madde"
+msgstr "Anyag"
+
+msgid "kütle (g)"
+msgstr "tömeg (g)"
+
+msgid "Miktarı bilinen maddeye dokunup değeri yazın."
+msgstr "Érintse meg az ismert mennyiségű anyagot, és írja be az értéket."
+
+msgid "Önce denklemi denkleştirin."
+msgstr "Előbb rendezze az egyenletet."
+
+msgid "Küp"
+msgstr "Kocka"
+
+msgid "Dikdörtgenler pr."
+msgstr "Téglatest"
+
+msgid "Üçgen prizma"
+msgstr "Háromszög alapú hasáb"
+
+msgid "Altıgen prizma"
+msgstr "Hatszög alapú hasáb"
+
+msgid "Kare piramit"
+msgstr "Négyzet alapú gúla"
+
+msgid "Dörtyüzlü"
+msgstr "Tetraéder"
+
+msgid "Silindir"
+msgstr "Henger"
+
+msgid "Koni"
+msgstr "Kúp"
+
+msgid "Küre"
+msgstr "Gömb"
+
+msgid "Yatay kesit"
+msgstr "Vízszintes metszet"
+
+msgid "Dikey kesit"
+msgstr "Függőleges metszet"
+
+msgid "Kesiti kaldır"
+msgstr "Metszet eltávolítása"
+
+msgid "Harfler"
+msgstr "Betűk"
+
+msgid "ABCDEFGHIJKL"
+msgstr "ABCDEFGHIJKL"
+
+msgid "Eşkenar üçgen"
+msgstr "Szabályos háromszög"
+
+msgid "İkizkenar dik üçgen"
+msgstr "Egyenlő szárú derékszögű háromszög"
+
+msgid "İkizkenar üçgen"
+msgstr "Egyenlő szárú háromszög"
+
+msgid "Dik üçgen"
+msgstr "Derékszögű háromszög"
+
+msgid "Çeşitkenar üçgen"
+msgstr "Általános háromszög"
+
+msgid "Kare"
+msgstr "Négyzet"
+
+msgid "Dikdörtgen"
+msgstr "Téglalap"
+
+msgid "Eşkenar dörtgen"
+msgstr "Rombusz"
+
+msgid "Yamuk"
+msgstr "Trapéz"
+
+msgid "Dörtgen"
+msgstr "Négyszög"
+
+msgid "beşgen"
+msgstr "ötszög"
+
+msgid "altıgen"
+msgstr "hatszög"
+
+msgid "{}-gen"
+msgstr "{} oldalú sokszög"
+
+msgid "Düzgün {}"
+msgstr "Szabályos {}"
+
+msgid "Bu üç nokta bir doğru üzerinde, başka nokta seçin"
+msgstr "Ez a három pont egy egyenesen van, válasszon másikat"
+
+msgid "Daire"
+msgstr "Kör"
+
+msgid "Elips parçası"
+msgstr "Ellipszis része"
+
+msgid "Elips"
+msgstr "Ellipszis"
+
+msgid "Parabol"
+msgstr "Parabola"
+
+msgid "Hiperbol"
+msgstr "Hiperbola"
+
+msgid "Cisim ve kesit"
+msgstr "Testek és metszetek"
+
+msgid "Düzlem"
+msgstr "Sík"
+
+msgid "Sürükle: döndür · Kenara dokun: kesit noktası (3 nokta)"
+msgstr "Húzás: forgatás · Él érintése: metszéspont (3 pont)"
+
+msgid "Kesit yok"
+msgstr "Nincs metszet"
+
+msgid "Gerçek şekil"
+msgstr "Valódi alak"
+
+msgid "Sayfa {}"
+msgstr "{}. oldal"
+
+msgid "Kalem"
+msgstr "Toll"
+
+msgid "El (kaydır)"
+msgstr "Kéz (mozgatás)"
+
+msgid "Silgi · tekrar dokun: nesne silgisi"
+msgstr "Radír · újabb érintés: objektumradír"
+
+msgid "Nesne silgisi · tekrar dokun: silgi"
+msgstr "Objektumradír · újabb érintés: radír"
+
+msgid "Pergel"
+msgstr "Körző"
+
+msgid "Kalem türü: tükenmez"
+msgstr "Tolltípus: golyóstoll"
+
+msgid "Kalem türü: kaligrafi"
+msgstr "Tolltípus: kalligráfia"
+
+msgid "Kalem türü: fosforlu"
+msgstr "Tolltípus: szövegkiemelő"
+
+msgid "Kalem türü: lazer işaretçi"
+msgstr "Tolltípus: lézermutató"
+
+msgid "Renk"
+msgstr "Szín"
+
+msgid "Geri al"
+msgstr "Visszavonás"
+
+msgid "Yinele"
+msgstr "Mégis"
+
+msgid "Çift bölge"
+msgstr "Osztott terület"
+
+msgid "Cetvel"
+msgstr "Vonalzó"
+
+msgid "Gönye"
+msgstr "Derékszögű vonalzó"
+
+msgid "İletki"
+msgstr "Szögmérő"
+
+msgid "Hesap makinesi"
+msgstr "Számológép"
+
+msgid "Kronometre"
+msgstr "Stopper"
+
+msgid "Zar"
+msgstr "Dobókocka"
+
+msgid "Spot ışığı"
+msgstr "Reflektor"
+
+msgid "Büyüteç"
+msgstr "Nagyító"
+
+msgid "Metin"
+msgstr "Szöveg"
+
+msgid "Fonksiyon grafiği"
+msgstr "Függvénygrafikon"
+
+msgid "3D cisim ve kesit"
+msgstr "3D testek és metszetek"
+
+msgid "Tepkime denkleştirme"
+msgstr "Reakciók rendezése"
+
+msgid "Laboratuvar"
+msgstr "Laboratórium"
+
+msgid "Atış hareketi"
+msgstr "Hajítás"
+
+msgid "Dalgalar ve titreşim"
+msgstr "Hullámok és rezgések"
+
+msgid "Harita ve topoğrafya"
+msgstr "Térkép és domborzat"
+
+msgid "Sor (yapay zekâ)"
+msgstr "Kérdezés (mesterséges intelligencia)"
+
+msgid "EBA'yı tarayıcıda aç"
+msgstr "Az EBA megnyitása böngészőben"
+
+msgid "Ekranı tahtaya al"
+msgstr "Képernyő áthozása a táblára"
+
+msgid "PDF alanını yeni sayfaya al"
+msgstr "PDF-terület új oldalra helyezése"
+
+msgid "Zemin"
+msgstr "Háttér"
+
+msgid "Önceki sayfa"
+msgstr "Előző oldal"
+
+msgid "Sonraki sayfa"
+msgstr "Következő oldal"
+
+msgid "Sayfa"
+msgstr "Oldal"
+
+msgid "Bu sayfayı sil"
+msgstr "Az oldal törlése"
+
+msgid "PDF olarak kaydet"
+msgstr "Mentés PDF-ként"
+
+msgid "Masaüstüne dön"
+msgstr "Vissza az asztalra"
+
+msgid "Hakkında"
+msgstr "Névjegy"
+
+msgid "Geometri: cetvel, gönye, iletki"
+msgstr "Geometria: vonalzó, derékszögű vonalzó, szögmérő"
+
+msgid "Etkinlik: hesap makinesi, kronometre, zar"
+msgstr "Tevékenység: számológép, stopper, dobókocka"
+
+msgid "Odak: spot ışığı, büyüteç"
+msgstr "Fókusz: reflektor, nagyító"
+
+msgid "Kimya"
+msgstr "Kémia"
+
+msgid "Fizik"
+msgstr "Fizika"
+
+msgid "Coğrafya"
+msgstr "Földrajz"
+
+msgid "Sayfa ve dosya"
+msgstr "Oldal és fájl"
+
+msgid "Tepe"
+msgstr "Domb"
+
+msgid "Boyun (geçit)"
+msgstr "Nyereg (hágó)"
+
+msgid "Sırt"
+msgstr "Hegygerinc"
+
+msgid "Vadi ve akarsu"
+msgstr "Völgy és folyó"
+
+msgid "Plato"
+msgstr "Fennsík"
+
+msgid "Volkan ve krater"
+msgstr "Vulkán és kráter"
+
+msgid "Kıyı"
+msgstr "Tengerpart"
+
+msgid "Çukur (dolin)"
+msgstr "Mélyedés (dolina)"
+
+msgid "Plan"
+msgstr "Alaprajz"
+
+msgid "Büyük ölçekli harita"
+msgstr "Nagy méretarányú térkép"
+
+msgid "Orta ölçekli harita"
+msgstr "Közepes méretarányú térkép"
+
+msgid "Küçük ölçekli harita"
+msgstr "Kis méretarányú térkép"
+
+msgid "Eş yükselti ve profil"
+msgstr "Szintvonalak és szelvény"
+
+msgid "Ölçek"
+msgstr "Méretarány"
+
+msgid "Harita"
+msgstr "Térkép"
+
+msgid "Aralık {} m"
+msgstr "Köz: {} m"
+
+msgid "Harita {} cm"
+msgstr "Térkép {} cm"
+
+msgid "Akarsu"
+msgstr "Folyó"
+
+msgid "Deniz"
+msgstr "Tenger"
+
+msgid "Alçak kıyı"
+msgstr "Lapos part"
+
+msgid "Falez"
+msgstr "Magaspart"
+
+msgid "Ölçek 1/{}   Eş yükselti aralığı {} m"
+msgstr "Méretarány 1/{}   Szintköz {} m"
+
+msgid "Profil A-B (dikey abartma ×{})"
+msgstr "A-B szelvény (függőleges torzítás ×{})"
+
+msgid "Kesir ölçek 1/{}"
+msgstr "Számszerű méretarány 1/{}"
+
+msgid "Haritada 1 cm = gerçekte {} cm = {}"
+msgstr "1 cm a térképen = {} cm a valóságban = {}"
+
+msgid "Çizgi ölçek (1 bölme = 1 cm)"
+msgstr "Vonalas aránymérték (1 osztás = 1 cm)"
+
+msgid " (küçültülmüş)"
+msgstr " (kicsinyítve)"
+
+msgid "Haritada {} cm{}"
+msgstr "{} cm a térképen{}"
+
+msgid "Gerçek uzunluk = {} cm × {} = {}"
+msgstr "Valódi hossz = {} cm × {} = {}"
+
+msgid "Büyük ölçekli"
+msgstr "Nagy méretarány"
+
+msgid "Orta"
+msgstr "Közepes"
+
+msgid "Küçük ölçekli"
+msgstr "Kis méretarány"
+
+msgid "← ayrıntı artar"
+msgstr "← több részlet"
+
+msgid "gösterilen alan genişler →"
+msgstr "nagyobb terület →"
+
+msgid "Türkiye doğu-batı yaklaşık 1.565 km: bu ölçekte haritada {}"
+msgstr "Törökország kelet–nyugati hossza kb. 1565 km: ebben a méretarányban {} a térképen"
+
+msgid "A {} · B {} · fark {} m"
+msgstr "A {} · B {} · különbség {} m"
+
+msgid "AB haritada {} cm → gerçekte {}"
+msgstr "AB a térképen {} cm → a valóságban {}"
+
+msgid "Ortalama eğim = {} / {} = %{}"
+msgstr "Átlagos lejtés = {} / {} = {}%"
+
+msgid "Profilde en yüksek nokta: {} m"
+msgstr "A szelvény legmagasabb pontja: {} m"
+
+msgid "A'dan B görülür."
+msgstr "B látszik A-ból."
+
+msgid "A'dan B görülmez (arada yükselti var)."
+msgstr "B nem látszik A-ból (magaslat van közte)."
+
+msgid "Haritada 1 cm² = gerçekte {}"
+msgstr "1 cm² a térképen = {} a valóságban"
+
+msgid "Payda küçüldükçe ölçek büyür,"
+msgstr "Minél kisebb a nevező, annál nagyobb a"
+
+msgid "ayrıntı artar, gösterilen alan küçülür."
+msgstr "méretarány: több részlet, kisebb terület."
+
+msgid "Gerçek = Harita × Payda"
+msgstr "Valóság = Térkép × Nevező"
+
+msgid "Renkli"
+msgstr "Színes"
+
+msgid "Yükselti değerleri"
+msgstr "Magassági értékek"
+
+msgid "Hazır ölçeklere ya da kaydırıcıya dokunun"
+msgstr "Érintsen meg egy kész méretarányt vagy a csúszkát"
+
+msgid "Periyodik dalga"
+msgstr "Periodikus hullám"
+
+msgid "Atma ve yansıma"
+msgstr "Impulzus és visszaverődés"
+
+msgid "Su dalgası girişimi"
+msgstr "Vízhullámok interferenciája"
+
+msgid "Yay–kütle"
+msgstr "Rugó–tömeg"
+
+msgid "Basit sarkaç"
+msgstr "Fonálinga"
+
+msgid "Duran dalga"
+msgstr "Állóhullám"
+
+msgid "Parçacık"
+msgstr "Részecske"
+
+msgid "Sabit uç"
+msgstr "Rögzített vég"
+
+msgid "Serbest uç"
+msgstr "Szabad vég"
+
+msgid "Düğüm çizgileri"
+msgstr "Csomóvonalak"
+
+msgid "Enerji"
+msgstr "Energia"
+
+msgid "Ay (g = 1,6)"
+msgstr "Hold (g = 1,6)"
+
+msgid "Dünya (g = 9,8)"
+msgstr "Föld (g = 9,8)"
+
+msgid "Zarf"
+msgstr "Burkoló"
+
+msgid "Gelen atma"
+msgstr "Beeső impulzus"
+
+msgid "Yansıyan atma"
+msgstr "Visszavert impulzus"
+
+msgid "{} düğüm çizgisi"
+msgstr "Csomóvonalak: {}"
+
+msgid "{} katar çizgisi"
+msgstr "Duzzadóvonalak: {}"
+
+msgid "Hız: v = λ·f = {} m/s"
+msgstr "Sebesség: v = λ·f = {} m/s"
+
+msgid "Periyot: T = 1/f = {} s"
+msgstr "Periódusidő: T = 1/f = {} s"
+
+msgid "Enine dalga: parçacıklar yukarı aşağı"
+msgstr "Transzverzális hullám: a részecskék fel-le"
+
+msgid "titreşir, dalga sağa ilerler."
+msgstr "rezegnek, a hullám jobbra halad."
+
+msgid "Atmanın hızı: v = {} m/s"
+msgstr "Az impulzus sebessége: v = {} m/s"
+
+msgid "Sabit uçtan yansıyan atma ters döner."
+msgstr "Rögzített végen az impulzus megfordul."
+
+msgid "Serbest uçtan yansıyan atma düz döner."
+msgstr "Szabad végen az impulzus nem fordul meg."
+
+msgid "Yansımada hız, genişlik ve genlik"
+msgstr "A sebesség, szélesség és amplitúdó nem"
+
+msgid "değişmez; üst üste binen atmalar toplanır."
+msgstr "változik; az átfedő impulzusok összeadódnak."
+
+msgid "Dalga hızı: v = λ·f = {} cm/s"
+msgstr "Hullámsebesség: v = λ·f = {} cm/s"
+
+msgid "Düğüm çizgisi: {}   Katar çizgisi: {}"
+msgstr "Csomóvonal: {}   Duzzadóvonal: {}"
+
+msgid "Düğüm: |K_1P − K_2P| = (n − 1/2)λ"
+msgstr "Csomó: |K_1P − K_2P| = (n − 1/2)λ"
+
+msgid "Katar: |K_1P − K_2P| = nλ"
+msgstr "Duzzadóhely: |K_1P − K_2P| = nλ"
+
+msgid "Frekans: f = {} Hz"
+msgstr "Frekvencia: f = {} Hz"
+
+msgid "v_{{max}} = Aω = {} m/s"
+msgstr "v_{{max}} = Aω = {} m/s"
+
+msgid "Enerji: E = kA^2/2 = {} J"
+msgstr "Energia: E = kA^2/2 = {} J"
+
+msgid "Periyot kütleye ve (küçük açılarda)"
+msgstr "A periódusidő nem függ a tömegtől, és (kis"
+
+msgid "genliğe bağlı değildir."
+msgstr "szögeknél) az amplitúdótól sem."
+
+msgid "Frekans: f = n·v/2L = {} Hz"
+msgstr "Frekvencia: f = n·v/2L = {} Hz"
+
+msgid "Düğüm (D): {}   Karın (K): {}"
+msgstr "Csomók (D): {}   Duzzadóhelyek (K): {}"
+
+msgid "Görüntü yavaşlatılmıştır."
+msgstr "Lassítva látható."
+
+msgid "kuzey"
+msgstr "észak"
+
+msgid "kuzeye"
+msgstr "észak felé"
+
+msgid "statik"
+msgstr "rögzített"
+
+msgid "kinetik"
+msgstr "csúszási"
+
+msgid "sabit"
+msgstr "állandó"
+
+msgid "ters"
+msgstr "fordított"
+
+msgid "normal"
+msgstr "beesési merőleges"
+
+msgid "evre"
+msgstr "fázis"
+
+msgid "yedigen"
+msgstr "hétszög"
+
+msgid "sekizgen"
+msgstr "nyolcszög"
+
+msgid "deniz"
+msgstr "tenger"
+
+msgid "Dijital Beyaz Tahta"
+msgstr "Digitális tábla"
+
+msgid "GPU hızlandırmalı, düşük gecikmeli dijital beyaz tahta"
+msgstr "GPU-gyorsított, kis késleltetésű digitális tábla"

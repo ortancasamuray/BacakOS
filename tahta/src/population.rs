@@ -10,11 +10,12 @@
 //!
 //! "Tahtaya bas" stamps the figure (see `marks.rs`).
 
+use bacak_dil::trt;
 use glam::Vec2;
 
 use crate::font_atlas::{FontAtlas, GlyphVertex};
 use crate::ink::InkLine;
-use crate::marks::{self, push_rich, Anchor, Mark, Style};
+use crate::marks::{self, push_rich_in, Anchor, Mark, Style};
 use crate::motion::num;
 use crate::stroke::{push_circle, push_line, push_rect, Vertex};
 
@@ -240,7 +241,7 @@ impl Population {
 
     pub fn mode_name(&self) -> String {
         match self.mode {
-            Mode::Pyramid => format!("{} nüfus piramidi", presets()[self.preset].0),
+            Mode::Pyramid => trt("{} nüfus piramidi", &[&presets()[self.preset].0]),
             Mode::Transition => "Demografik dönüşüm".into(),
         }
     }
@@ -415,7 +416,7 @@ impl Population {
         let mut m = Vec::new();
         let f = pyramid_frame(rect);
         let scale = self.frozen.unwrap_or_else(|| self.scale());
-        let name = if self.edited { format!("{} (düzenlendi)", presets()[self.preset].0) } else { presets()[self.preset].0.to_string() };
+        let name = if self.edited { trt("{} (düzenlendi)", &[&presets()[self.preset].0]) } else { presets()[self.preset].0.to_string() };
         m.push(Mark::text(name, Vec2::new(f.cx, rect.0.y + 10.0), 18.0, inked(COLOR_TEXT), Anchor::Center));
         draw_pyramid(&mut m, &f, &self.men, &self.women, scale, true);
         // Age bands with their shares.
@@ -425,7 +426,7 @@ impl Population {
             let x = f.cx + f.gap + f.half_w + 20.0;
             m.push(Mark::line(vec![Vec2::new(x, y0 + 2.0), Vec2::new(x + 6.0, y0 + 2.0), Vec2::new(x + 6.0, y1 - 2.0), Vec2::new(x, y1 - 2.0)], 1.4, inked(COLOR_TEXT_DIM)));
             m.push(Mark::text(label, Vec2::new(x + 14.0, (y0 + y1) / 2.0 - 18.0), 13.0, inked(COLOR_TEXT_DIM), Anchor::Left));
-            m.push(Mark::text(format!("%{}", num(share, 1)), Vec2::new(x + 14.0, (y0 + y1) / 2.0 + 0.0), 14.0, inked(COLOR_TEXT), Anchor::Left));
+            m.push(Mark::text(trt("%{}", &[&num(share, 1)]), Vec2::new(x + 14.0, (y0 + y1) / 2.0 + 0.0), 14.0, inked(COLOR_TEXT), Anchor::Left));
         }
         m
     }
@@ -517,10 +518,10 @@ impl Population {
                 let f = figures(&self.men, &self.women);
                 vec![
                     (pyramid_type(&self.men, &self.women).to_string(), COLOR_TYPE),
-                    (format!("Genç (0-14) %{} · yaşlı (65+) %{}", num(f.young, 1), num(f.old, 1)), COLOR_TEXT),
-                    (format!("Çalışma çağı (15-64) %{}", num(f.working, 1)), COLOR_TEXT),
-                    (format!("Bağımlılık oranı: {} (100 çalışana)", num(f.dependency, 0)), COLOR_TEXT),
-                    (format!("Ortanca yaş ≈ {}", num(f.median_age, 0)), COLOR_TEXT),
+                    (trt("Genç (0-14) %{} · yaşlı (65+) %{}", &[&num(f.young, 1), &num(f.old, 1)]), COLOR_TEXT),
+                    (trt("Çalışma çağı (15-64) %{}", &[&num(f.working, 1)]), COLOR_TEXT),
+                    (trt("Bağımlılık oranı: {} (100 çalışana)", &[&num(f.dependency, 0)]), COLOR_TEXT),
+                    (trt("Ortanca yaş ≈ {}", &[&num(f.median_age, 0)]), COLOR_TEXT),
                     (if self.edited { "Değerler düzenlendi.".into() } else { "Yaklaşık değerler.".into() }, COLOR_TEXT_DIM),
                     (if self.edit { "Çubuğu parmakla uzatın ya da kısaltın.".into() } else { "Düzenlemek için alttaki düğmeye dokunun.".into() }, COLOR_TEXT_DIM),
                 ]
@@ -531,8 +532,8 @@ impl Population {
                 vec![
                     (st.0.to_string(), COLOR_TYPE),
                     (st.1.to_string(), COLOR_TEXT_DIM),
-                    (format!("Doğum hızı ‰{} · ölüm hızı ‰{}", num(b, 0), num(d, 0)), COLOR_TEXT),
-                    (format!("Doğal artış ‰{} (%{})", num(b - d, 1), num((b - d) / 10.0, 2)), if b >= d { COLOR_BIRTH } else { COLOR_DEATH }),
+                    (trt("Doğum hızı ‰{} · ölüm hızı ‰{}", &[&num(b, 0), &num(d, 0)]), COLOR_TEXT),
+                    (trt("Doğal artış ‰{} (%{})", &[&(num(b - d, 1)), &(num((b - d) / 10.0, 2))]), if b >= d { COLOR_BIRTH } else { COLOR_DEATH }),
                     ("Sağdaki şematik piramit bu hızlardan üretildi.".into(), COLOR_TEXT_DIM),
                     ("Türkiye bugün 3. evreden 4. evreye".into(), COLOR_TEXT_DIM),
                     ("geçmektedir; Japonya 5. evrededir.".into(), COLOR_TEXT_DIM),
@@ -553,7 +554,7 @@ impl Population {
         push_rect(self.position, Vec2::new(self.panel_width(), self.panel_height()), COLOR_PANEL_BG, v, i);
         let (header_pos, header_size) = self.header_rect();
         push_rect(header_pos, header_size, COLOR_HEADER, v, i);
-        font_atlas.push_text("Nüfus", header_pos + Vec2::new(PADDING, 10.0), 16.0, COLOR_TEXT, gv, gi);
+        font_atlas.push_title("Nüfus", header_pos + Vec2::new(PADDING, 10.0), gv, gi);
         let grip = header_pos + header_size / 2.0;
         for k in -1..=1 {
             push_circle(Vec2::new(grip.x + k as f32 * 10.0, grip.y), 2.0, COLOR_TEXT, 8, v, i);
@@ -578,7 +579,7 @@ impl Population {
         let (pos, size) = self.slot_rect(2);
         push_rect(pos, size, COLOR_FIELD, v, i);
         let used = self.mode == Mode::Transition;
-        font_atlas.push_text(&format!("Evre {}", stage_of(self.stage_x) + 1), pos + Vec2::new(12.0, 14.0), 16.0, if used { COLOR_TEXT } else { COLOR_TEXT_OFF }, gv, gi);
+        font_atlas.push_text(&trt("Evre {}", &[&(stage_of(self.stage_x) + 1)]), pos + Vec2::new(12.0, 14.0), 16.0, if used { COLOR_TEXT } else { COLOR_TEXT_OFF }, gv, gi);
         let (x0, x1, y) = self.slider_track();
         let x = x0 + (x1 - x0) * self.stage_x / 5.0;
         push_line(Vec2::new(x0, y), Vec2::new(x1, y), 4.0, COLOR_KEY_IDLE, v, i);
@@ -595,7 +596,7 @@ impl Population {
             while font_atlas.measure(line, h) > rsize.x - 24.0 && h > 11.0 {
                 h -= 0.5;
             }
-            push_rich(font_atlas, line, rpos + Vec2::new(12.0, 10.0 + k as f32 * 25.0), h, *color, Anchor::Left, gv, gi);
+            push_rich_in(font_atlas, line, rpos + Vec2::new(12.0, 10.0 + k as f32 * 25.0), h, rsize.x - 24.0, *color, gv, gi);
         }
         if self.mode == Mode::Pyramid {
             button(self.option_rect(), if self.edit { "Düzenle: açık" } else { "Düzenle: kapalı" }, if self.edit { COLOR_KEY_ACTIVE } else { COLOR_KEY_IDLE }, font_atlas, v, i, gv, gi);
@@ -695,8 +696,7 @@ fn button(
     while font_atlas.measure(label, h) > size.x - 10.0 && h > 11.0 {
         h -= 0.5;
     }
-    let w = font_atlas.measure(label, h);
-    font_atlas.push_text(label, pos + Vec2::new((size.x - w) / 2.0, (size.y - h) / 2.0), h, COLOR_TEXT, glyph_vertices, glyph_indices);
+    font_atlas.push_centered(label, pos, size, h, COLOR_TEXT, glyph_vertices, glyph_indices);
 }
 
 fn rect_contains((top_left, size): (Vec2, Vec2), point: Vec2) -> bool {

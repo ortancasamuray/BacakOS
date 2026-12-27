@@ -14,13 +14,14 @@
 //! Eight city buttons fill in coordinates in every mode. "Tahtaya bas"
 //! stamps the figure (see `marks.rs`).
 
+use bacak_dil::trt;
 use std::f32::consts::{FRAC_PI_2, PI, TAU};
 
 use glam::Vec2;
 
 use crate::font_atlas::{FontAtlas, GlyphVertex};
 use crate::ink::InkLine;
-use crate::marks::{self, push_rich, Anchor, Mark, Style};
+use crate::marks::{self, push_rich_in, Anchor, Mark, Style};
 use crate::motion::num;
 use crate::periodic::circle_points;
 use crate::stroke::{push_circle, push_line, push_rect, Vertex};
@@ -100,7 +101,7 @@ pub fn lat_name(lat: f32) -> String {
     if d == 0 {
         "0°".into()
     } else {
-        format!("{d}° {}", if lat > 0.0 { "K" } else { "G" })
+        format!("{d}° {}", crate::earth::degree_letter(if lat > 0.0 { "K" } else { "G" }))
     }
 }
 
@@ -110,7 +111,7 @@ pub fn lon_name(lon: f32) -> String {
     if d == 0 || d == 180 {
         format!("{d}°")
     } else {
-        format!("{d}° {}", if lon > 0.0 { "D" } else { "B" })
+        format!("{d}° {}", crate::earth::degree_letter(if lon > 0.0 { "D" } else { "B" }))
     }
 }
 
@@ -148,8 +149,8 @@ pub fn clock_day(h: f32) -> String {
     let t = format!("{:02}:{:02}", m / 60, m % 60);
     match day {
         0 => t,
-        d if d > 0 => format!("{t} (ertesi gün)"),
-        _ => format!("{t} (önceki gün)"),
+        d if d > 0 => trt("{} (ertesi gün)", &[&t]),
+        _ => trt("{} (önceki gün)", &[&t]),
     }
 }
 
@@ -162,11 +163,11 @@ fn clock(h: f32) -> String {
 fn duration(minutes: f32) -> String {
     let m = minutes.round() as i32;
     if m < 60 {
-        format!("{m} dk")
+        trt("{} dk", &[&m])
     } else if m % 60 == 0 {
-        format!("{} sa", m / 60)
+        trt("{} sa", &[&(m / 60)])
     } else {
-        format!("{} sa {} dk", m / 60, m % 60)
+        trt("{} sa {} dk", &[&(m / 60), &(m % 60)])
     }
 }
 
@@ -190,8 +191,8 @@ fn tr_zone() -> i32 {
 fn zone_name(z: i32) -> String {
     match z {
         0 => "UTC".into(),
-        z if z > 0 => format!("UTC+{z}"),
-        z => format!("UTC−{}", -z),
+        z if z > 0 => trt("UTC+{}", &[&z]),
+        z => trt("UTC−{}", &[&-z]),
     }
 }
 
@@ -454,12 +455,12 @@ impl Coords {
 
     fn slider_text(&self, k: usize, t: f32) -> (String, f32) {
         match (self.mode, k) {
-            (Mode::Latitude, 0) => (format!("Enlem {}", lat_name(self.lat)), (self.lat + 90.0) / 180.0),
+            (Mode::Latitude, 0) => (trt("Enlem {}", &[&lat_name(self.lat)]), (self.lat + 90.0) / 180.0),
             (Mode::Longitude, 0) => (format!("A {}", lon_name(self.lon_a)), (self.lon_a + 180.0) / 360.0),
             (Mode::Longitude, 1) => (format!("B {}", lon_name(self.lon_b)), (self.lon_b + 180.0) / 360.0),
-            (Mode::Longitude, 2) => (format!("A'da {}", clock(t)), t / 24.0),
+            (Mode::Longitude, 2) => (trt("A'da {}", &[&clock(t)]), t / 24.0),
             (Mode::Zones, 0) => (format!("P {}", lon_name(self.lon_p)), (self.lon_p + 180.0) / 360.0),
-            (Mode::Zones, 1) => (format!("UTC {}", clock(t)), t / 24.0),
+            (Mode::Zones, 1) => (trt("UTC {}", &[&clock(t)]), t / 24.0),
             _ => (String::new(), 0.0),
         }
     }
@@ -482,8 +483,8 @@ impl Coords {
         m.push(Mark::line(circle_points(c, r, 72), 2.4, inked(COLOR_LINE)));
         // Axis and equator.
         m.push(Mark::dashed(vec![c - Vec2::new(0.0, r + 26.0), c + Vec2::new(0.0, r + 26.0)], 1.4, inked(COLOR_AXIS)));
-        m.push(Mark::text("K", c - Vec2::new(0.0, r + 50.0), 15.0, inked(COLOR_LINE), Anchor::Center));
-        m.push(Mark::text("G", c + Vec2::new(0.0, r + 30.0), 15.0, inked(COLOR_LINE), Anchor::Center));
+        m.push(Mark::text(crate::earth::compass_letter("K"), c - Vec2::new(0.0, r + 50.0), 15.0, inked(COLOR_LINE), Anchor::Center));
+        m.push(Mark::text(crate::earth::compass_letter("G"), c + Vec2::new(0.0, r + 30.0), 15.0, inked(COLOR_LINE), Anchor::Center));
         m.push(Mark::line(vec![c - Vec2::new(r, 0.0), c + Vec2::new(r, 0.0)], 1.8, inked(COLOR_LINE)));
         m.push(Mark::text("Ekvator 0°", c + Vec2::new(-r + 10.0, 6.0), 13.0, inked(COLOR_TEXT_DIM), Anchor::Left));
         // Other parallels, dim.
@@ -499,7 +500,7 @@ impl Coords {
             m.push(Mark::dashed(vec![Vec2::new(c.x - (p.x - c.x), p.y), p], 1.6, inked(COLOR_A)));
             m.push(Mark::line(vec![on_axis, p], 2.0, inked(COLOR_B)));
             m.push(Mark::text("r·cos φ", (on_axis + p) / 2.0 + Vec2::new(0.0, if self.lat >= 0.0 { -22.0 } else { 6.0 }), 13.0, inked(COLOR_B), Anchor::Center));
-            m.push(Mark::text(format!("{} paraleli", lat_name(self.lat)), Vec2::new(c.x - (p.x - c.x) - 10.0, p.y - 8.0), 13.0, inked(COLOR_A), Anchor::Right));
+            m.push(Mark::text(trt("{} paraleli", &[&lat_name(self.lat)]), Vec2::new(c.x - (p.x - c.x) - 10.0, p.y - 8.0), 13.0, inked(COLOR_A), Anchor::Right));
         }
         m.push(Mark::line(vec![c, p], 2.2, inked(COLOR_A)));
         if self.lat.abs() > 0.5 {
@@ -547,13 +548,13 @@ impl Coords {
         };
         line(&mut m, format!("φ = {}", lat_name(self.lat)), 22.0, COLOR_A, 44.0);
         line(&mut m, "Paralel uzunluğu".into(), 13.0, COLOR_TEXT_DIM, 20.0);
-        line(&mut m, format!("{} km", thousands(parallel_km(self.lat).round() as u64)), 17.0, COLOR_TEXT, 34.0);
+        line(&mut m, trt("{} km", &[&(thousands(parallel_km(self.lat).round() as u64))]), 17.0, COLOR_TEXT, 34.0);
         line(&mut m, "1° boylam arası".into(), 13.0, COLOR_TEXT_DIM, 20.0);
-        line(&mut m, format!("{} km", num(degree_of_longitude_km(self.lat), 1)), 17.0, COLOR_TEXT, 34.0);
+        line(&mut m, trt("{} km", &[&num(degree_of_longitude_km(self.lat), 1)]), 17.0, COLOR_TEXT, 34.0);
         line(&mut m, "1° enlem arası".into(), 13.0, COLOR_TEXT_DIM, 20.0);
         line(&mut m, "yaklaşık 111 km".into(), 17.0, COLOR_TEXT, 34.0);
         line(&mut m, "Dönüş hızı".into(), 13.0, COLOR_TEXT_DIM, 20.0);
-        line(&mut m, format!("{} km/sa", thousands(rotation_kmh(self.lat).round() as u64)), 17.0, COLOR_TEXT, 34.0);
+        line(&mut m, trt("{} km/sa", &[&thousands(rotation_kmh(self.lat).round() as u64)]), 17.0, COLOR_TEXT, 34.0);
         m
     }
 
@@ -599,7 +600,7 @@ impl Coords {
             m.push(Mark::text(s, c + d * r * 0.88 + Vec2::new(0.0, -7.0), 12.0, screen(COLOR_TEXT_DIM), Anchor::Center));
         }
         m.push(Mark::Dot { c, r: 4.0, style: inked(COLOR_LINE), filled: true });
-        m.push(Mark::text("K", c + Vec2::new(8.0, 4.0), 13.0, inked(COLOR_LINE), Anchor::Left));
+        m.push(Mark::text(crate::earth::compass_letter("K"), c + Vec2::new(8.0, 4.0), 13.0, inked(COLOR_LINE), Anchor::Left));
         // Direction of rotation (west → east, counterclockwise).
         let rim = |a: f32| c + Vec2::new(a.cos(), -a.sin()) * (r + 64.0);
         m.push(Mark::line((0..=10).map(|k| rim(0.08 * PI + 0.1 * PI * k as f32 / 10.0)).collect(), 1.8, inked(COLOR_LINE)));
@@ -627,8 +628,8 @@ impl Coords {
         let x = rect.0.x + rect.1.x - 16.0;
         let tb = local_time(t, self.lon_a, self.lon_b);
         let items = [
-            (format!("Boylam farkı {}°", num(dl.abs(), 0)), 16.0, COLOR_TEXT),
-            (format!("Saat farkı {}", duration(dl.abs() * 4.0)), 16.0, COLOR_TEXT),
+            (trt("Boylam farkı {}°", &[&num(dl.abs(), 0)]), 16.0, COLOR_TEXT),
+            (trt("Saat farkı {}", &[&(duration(dl.abs() * 4.0))]), 16.0, COLOR_TEXT),
             (format!("A {}", clock(t)), 16.0, COLOR_A),
             (format!("B {}", clock_day(tb)), 16.0, COLOR_B),
         ];
@@ -676,7 +677,7 @@ impl Coords {
         m.push(Mark::line(vec![Vec2::new(ta, ty), Vec2::new(tb, ty), Vec2::new(tb, ty + 26.0), Vec2::new(ta, ty + 26.0), Vec2::new(ta, ty)], 1.6, inked(COLOR_A)));
         m.push(Mark::text("Türkiye", Vec2::new(tb + 6.0, ty + 6.0), 13.0, inked(COLOR_A), Anchor::Left));
         m.push(Mark::dashed(vec![Vec2::new(tb, ty - 18.0), Vec2::new(tb, ty)], 1.2, inked(COLOR_A)));
-        m.push(Mark::text("45° D", Vec2::new(tb, ty - 34.0), 11.0, inked(COLOR_A), Anchor::Center));
+        m.push(Mark::text(lon_name(45.0), Vec2::new(tb, ty - 34.0), 11.0, inked(COLOR_A), Anchor::Center));
         // City clocks (zone time).
         if self.opt() {
             let shown = CITIES.iter().filter(|(name, _, _)| !matches!(*name, "Ankara" | "Van" | "Gökçeada"));
@@ -699,9 +700,9 @@ impl Coords {
         let local = utc + self.lon_p / 15.0;
         let ry = top + h + 44.0;
         let lines = [
-            (format!("Greenwich (UTC) {}", clock(utc)), COLOR_TEXT),
-            (format!("P {}: yerel saat {}", lon_name(self.lon_p), clock_day(local)), COLOR_B),
-            (format!("P'nin saat dilimi {}: {}", zone_name(used_zone), clock_day(utc + used_zone as f32)), COLOR_B),
+            (trt("Greenwich (UTC) {}", &[&clock(utc)]), COLOR_TEXT),
+            (trt("P {}: yerel saat {}", &[&lon_name(self.lon_p), &clock_day(local)]), COLOR_B),
+            (trt("P'nin saat dilimi {}: {}", &[&zone_name(used_zone), &(clock_day(utc + used_zone as f32))]), COLOR_B),
         ];
         for (k, (s, color)) in lines.iter().enumerate() {
             m.push(Mark::text(s.clone(), Vec2::new(x0, ry + k as f32 * 26.0), 15.0, inked(*color), Anchor::Left));
@@ -722,8 +723,8 @@ impl Coords {
     fn result_lines(&self, t: f32) -> Vec<(String, [f32; 4])> {
         match self.mode {
             Mode::Latitude => vec![
-                (format!("Enlem {}: Ekvator'a açısal uzaklık", lat_name(self.lat)), COLOR_TEXT),
-                (format!("Kutup Yıldızı'nın ufuktan yüksekliği = enlem{}", if self.lat > 0.5 { format!(" ({})", lat_name(self.lat)) } else { String::new() }), COLOR_SUN),
+                (trt("Enlem {}: Ekvator'a açısal uzaklık", &[&lat_name(self.lat)]), COLOR_TEXT),
+                (trt("Kutup Yıldızı'nın ufuktan yüksekliği = enlem{}", &[&(if self.lat > 0.5 { format!(" ({})", lat_name(self.lat)) } else { String::new() })]), COLOR_SUN),
                 ("Enlem arttıkça (kutuplara doğru):".into(), COLOR_TEXT_DIM),
                 ("· güneş ışınlarının geliş açısı ve sıcaklık azalır,".into(), COLOR_TEXT_DIM),
                 ("· gece-gündüz süre farkı artar,".into(), COLOR_TEXT_DIM),
@@ -735,10 +736,10 @@ impl Coords {
                 let tb = local_time(t, self.lon_a, self.lon_b);
                 let side = if dl > 0.5 { "doğuda: saati ileri" } else if dl < -0.5 { "batıda: saati geri" } else { "aynı meridyende" };
                 vec![
-                    (format!("Boylam farkı = |{} − {}| = {}°", num(self.lon_b, 0), num(self.lon_a, 0), num(dl.abs(), 0)), COLOR_TEXT),
-                    (format!("Saat farkı = {}° × 4 dk = {}", num(dl.abs(), 0), duration(dl.abs() * 4.0)), COLOR_TEXT),
-                    (format!("B, A'nın {side}"), COLOR_B),
-                    (format!("A {} iken B {}", clock(t), clock_day(tb)), COLOR_B),
+                    (trt("Boylam farkı = |{} − {}| = {}°", &[&num(self.lon_b, 0), &num(self.lon_a, 0), &num(dl.abs(), 0)]), COLOR_TEXT),
+                    (trt("Saat farkı = {}° × 4 dk = {}", &[&num(dl.abs(), 0), &(duration(dl.abs() * 4.0))]), COLOR_TEXT),
+                    (trt("B, A'nın {}", &[&side]), COLOR_B),
+                    (trt("A {} iken B {}", &[&clock(t), &clock_day(tb)]), COLOR_B),
                     ("Dünya 24 saatte 360° döner: 1° = 4 dk.".into(), COLOR_TEXT_DIM),
                     ("Türkiye 26°–45° D: 19° fark, 76 dk.".into(), COLOR_TEXT_DIM),
                     ("Güneş Türkiye'de önce doğuda doğar.".into(), COLOR_TEXT_DIM),
@@ -750,8 +751,8 @@ impl Coords {
                 let used = if in_tr { tr_zone() } else { zone(self.lon_p) };
                 let diff = (t + used as f32 - local) * 60.0;
                 vec![
-                    (format!("P'de yerel saat {}, dilim saati {}", clock(local), clock(t + used as f32)), COLOR_B),
-                    (format!("Fark {} ({})", duration(diff.abs()), if diff >= 0.0 { "dilim saati ileri" } else { "dilim saati geri" }), COLOR_TEXT),
+                    (trt("P'de yerel saat {}, dilim saati {}", &[&clock(local), &(clock(t + used as f32))]), COLOR_B),
+                    (trt("Fark {} ({})", &[&duration(diff.abs()), &(if diff >= 0.0 { "dilim saati ileri" } else { "dilim saati geri" })]), COLOR_TEXT),
                     ("Türkiye ortak saati UTC+3: 45° D".into(), COLOR_A),
                     ("meridyeninin yerel saati.".into(), COLOR_A),
                     ("İstanbul'da (29° D) güneş öğlesi 13:04.".into(), COLOR_TEXT_DIM),
@@ -775,7 +776,7 @@ impl Coords {
         push_rect(self.position, Vec2::new(self.panel_width(), self.panel_height()), COLOR_PANEL_BG, v, i);
         let (header_pos, header_size) = self.header_rect();
         push_rect(header_pos, header_size, COLOR_HEADER, v, i);
-        font_atlas.push_text("Koordinat ve yerel saat", header_pos + Vec2::new(PADDING, 10.0), 16.0, COLOR_TEXT, gv, gi);
+        font_atlas.push_title("Koordinat ve yerel saat", header_pos + Vec2::new(PADDING, 10.0), gv, gi);
         let grip = header_pos + header_size / 2.0;
         for k in -1..=1 {
             push_circle(Vec2::new(grip.x + k as f32 * 10.0, grip.y), 2.0, COLOR_TEXT, 8, v, i);
@@ -818,7 +819,7 @@ impl Coords {
             while font_atlas.measure(line, h) > rsize.x - 24.0 && h > 11.0 {
                 h -= 0.5;
             }
-            push_rich(font_atlas, line, rpos + Vec2::new(12.0, 10.0 + k as f32 * 25.0), h, *color, Anchor::Left, gv, gi);
+            push_rich_in(font_atlas, line, rpos + Vec2::new(12.0, 10.0 + k as f32 * 25.0), h, rsize.x - 24.0, *color, gv, gi);
         }
         button(self.option_rect(), self.option_label(), if self.opt() { COLOR_KEY_ACTIVE } else { COLOR_KEY_IDLE }, font_atlas, v, i, gv, gi);
         let running = self.running_since.is_some();
@@ -867,8 +868,7 @@ fn button(
     while font_atlas.measure(label, h) > size.x - 10.0 && h > 11.0 {
         h -= 0.5;
     }
-    let w = font_atlas.measure(label, h);
-    font_atlas.push_text(label, pos + Vec2::new((size.x - w) / 2.0, (size.y - h) / 2.0), h, COLOR_TEXT, glyph_vertices, glyph_indices);
+    font_atlas.push_centered(label, pos, size, h, COLOR_TEXT, glyph_vertices, glyph_indices);
 }
 
 fn rect_contains((top_left, size): (Vec2, Vec2), point: Vec2) -> bool {

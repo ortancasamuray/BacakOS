@@ -4,6 +4,7 @@
 //! produce. `app.rs` is just winit glue; this is where "what does a touch
 //! actually do" is decided.
 
+use bacak_dil::trt;
 use std::collections::HashMap;
 use std::sync::Arc;
 
@@ -499,6 +500,7 @@ pub struct InputHandler {
     opener: Option<crate::opener::Opener>,
     /// The "Hakkında" card is open (modal, see `about.rs`).
     about_open: bool,
+    about: crate::about::About,
     /// Page images being made on their own thread — a PDF picked in the
     /// "Aç" panel (a long document takes seconds) or the screen grab —
     /// picked up by `tick`.
@@ -554,6 +556,10 @@ pub struct InputHandler {
 }
 
 impl InputHandler {
+    pub fn font_atlas(&self) -> &crate::font_atlas::FontAtlas {
+        &self.font_atlas
+    }
+
     pub fn new(screen_size: Vec2, font_atlas: Arc<crate::font_atlas::FontAtlas>) -> Self {
         Self {
             pages: vec![Page::new()],
@@ -628,6 +634,7 @@ impl InputHandler {
             picture_selection: None,
             opener: None,
             about_open: false,
+            about: Default::default(),
             loading: None,
             zone_enabled: false,
             zone_pens: [
@@ -1318,7 +1325,10 @@ impl InputHandler {
 
         // So is the "Hakkında" card: its button or a touch outside closes it.
         if self.about_open {
-            self.about_open = !crate::about::closes(self.screen_size, position);
+            if !self.about.press_at(self.screen_size, position) {
+                self.about_open = false;
+                self.about = Default::default();
+            }
             self.sessions.insert(id, PointerSession { role: PointerRole::Palm, start_pos: position, start_time: now });
             return;
         }
@@ -2819,7 +2829,7 @@ impl InputHandler {
         self.commit_ink(lines);
         self.toggle_periodic();
         let now = self.last_input_at.unwrap_or(0.0);
-        self.toast = Some((format!("{} tahtaya eklendi · sürükleyerek taşıyın", crate::elements::name(z)), now + 3.5));
+        self.toast = Some((trt("{} tahtaya eklendi · sürükleyerek taşıyın", &[&crate::elements::name(z)]), now + 3.5));
     }
 
     fn toggle_lab(&mut self) {
@@ -2848,7 +2858,7 @@ impl InputHandler {
         let lines = panel.stamp_lines(self.screen_size, self.stamp_ink());
         self.commit_ink(lines);
         self.toggle_gas();
-        self.toast = Some((format!("{name} tahtaya eklendi · köşeden boyutlandırın"), now + 3.5));
+        self.toast = Some((trt("{} tahtaya eklendi · köşeden boyutlandırın", &[&name]), now + 3.5));
     }
 
     fn stamp_lab(&mut self, now: f64) {
@@ -2857,7 +2867,7 @@ impl InputHandler {
         let lines = panel.stamp_lines(self.screen_size, self.stamp_ink());
         self.commit_ink(lines);
         self.toggle_lab();
-        self.toast = Some((format!("{name} tahtaya eklendi · köşeden boyutlandırın"), now + 3.5));
+        self.toast = Some((trt("{} tahtaya eklendi · köşeden boyutlandırın", &[&name]), now + 3.5));
     }
 
     fn toggle_waves(&mut self) {
@@ -2881,7 +2891,7 @@ impl InputHandler {
         let lines = panel.stamp_lines(self.screen_size, self.stamp_ink(), now);
         self.commit_ink(lines);
         self.toggle_waves();
-        self.toast = Some((format!("{name} tahtaya eklendi · köşeden boyutlandırın"), now + 3.5));
+        self.toast = Some((trt("{} tahtaya eklendi · köşeden boyutlandırın", &[&name]), now + 3.5));
     }
 
     fn toggle_earth(&mut self) {
@@ -2910,7 +2920,7 @@ impl InputHandler {
         let lines = panel.stamp_lines(self.screen_size, self.stamp_ink());
         self.commit_ink(lines);
         self.toggle_blankmap();
-        self.toast = Some((format!("{name} tahtaya eklendi · köşeden boyutlandırın"), now + 3.5));
+        self.toast = Some((trt("{} tahtaya eklendi · köşeden boyutlandırın", &[&name]), now + 3.5));
     }
 
     fn toggle_population(&mut self) {
@@ -2929,7 +2939,7 @@ impl InputHandler {
         let lines = panel.stamp_lines(self.screen_size, self.stamp_ink());
         self.commit_ink(lines);
         self.toggle_population();
-        self.toast = Some((format!("{name} tahtaya eklendi · köşeden boyutlandırın"), now + 3.5));
+        self.toast = Some((trt("{} tahtaya eklendi · köşeden boyutlandırın", &[&name]), now + 3.5));
     }
 
     fn toggle_climate(&mut self) {
@@ -2948,7 +2958,7 @@ impl InputHandler {
         let lines = panel.stamp_lines(self.screen_size, self.stamp_ink());
         self.commit_ink(lines);
         self.toggle_climate();
-        self.toast = Some((format!("{name} tahtaya eklendi · köşeden boyutlandırın"), now + 3.5));
+        self.toast = Some((trt("{} tahtaya eklendi · köşeden boyutlandırın", &[&name]), now + 3.5));
     }
 
     fn toggle_coords(&mut self) {
@@ -2967,7 +2977,7 @@ impl InputHandler {
         let lines = panel.stamp_lines(self.screen_size, self.stamp_ink(), now);
         self.commit_ink(lines);
         self.toggle_coords();
-        self.toast = Some((format!("{name} tahtaya eklendi · köşeden boyutlandırın"), now + 3.5));
+        self.toast = Some((trt("{} tahtaya eklendi · köşeden boyutlandırın", &[&name]), now + 3.5));
     }
 
     fn toggle_moon(&mut self) {
@@ -2986,7 +2996,7 @@ impl InputHandler {
         let lines = panel.stamp_lines(self.screen_size, self.stamp_ink(), now);
         self.commit_ink(lines);
         self.toggle_moon();
-        self.toast = Some((format!("{name} tahtaya eklendi · köşeden boyutlandırın"), now + 3.5));
+        self.toast = Some((trt("{} tahtaya eklendi · köşeden boyutlandırın", &[&name]), now + 3.5));
     }
 
     fn toggle_topo(&mut self) {
@@ -3005,7 +3015,7 @@ impl InputHandler {
         let lines = panel.stamp_lines(self.screen_size, self.stamp_ink());
         self.commit_ink(lines);
         self.toggle_topo();
-        self.toast = Some((format!("{name} tahtaya eklendi · köşeden boyutlandırın"), now + 3.5));
+        self.toast = Some((trt("{} tahtaya eklendi · köşeden boyutlandırın", &[&name]), now + 3.5));
     }
 
     fn stamp_earth(&mut self, now: f64) {
@@ -3014,7 +3024,7 @@ impl InputHandler {
         let lines = panel.stamp_lines(self.screen_size, self.stamp_ink(), now);
         self.commit_ink(lines);
         self.toggle_earth();
-        self.toast = Some((format!("{name} tahtaya eklendi · köşeden boyutlandırın"), now + 3.5));
+        self.toast = Some((trt("{} tahtaya eklendi · köşeden boyutlandırın", &[&name]), now + 3.5));
     }
 
     fn toggle_optics(&mut self) {
@@ -3033,7 +3043,7 @@ impl InputHandler {
         let lines = panel.stamp_lines(self.screen_size, self.stamp_ink());
         self.commit_ink(lines);
         self.toggle_optics();
-        self.toast = Some((format!("{name} tahtaya eklendi · köşeden boyutlandırın"), now + 3.5));
+        self.toast = Some((trt("{} tahtaya eklendi · köşeden boyutlandırın", &[&name]), now + 3.5));
     }
 
     fn toggle_circuit(&mut self) {
@@ -3074,7 +3084,7 @@ impl InputHandler {
         let lines = panel.stamp_lines(self.screen_size, self.stamp_ink(), now);
         self.commit_ink(lines);
         self.toggle_force();
-        self.toast = Some((format!("{name} tahtaya eklendi · köşeden boyutlandırın"), now + 3.5));
+        self.toast = Some((trt("{} tahtaya eklendi · köşeden boyutlandırın", &[&name]), now + 3.5));
     }
 
     fn toggle_motion(&mut self) {
@@ -3217,7 +3227,7 @@ impl InputHandler {
             Some(match crate::handwriting::recognize(&strokes) {
                 Some(text) => {
                     let ok = self.graph.as_mut().is_some_and(|g| g.set_formula(&text));
-                    if ok { format!("Okundu: y = {text}") } else { format!("Okundu: {text} · tuşlarla düzeltin") }
+                    if ok { trt("Okundu: y = {}", &[&text]) } else { trt("Okundu: {} · tuşlarla düzeltin", &[&text]) }
                 }
                 None => "Çerçevede yazı bulunamadı".to_string(),
             })
@@ -3876,7 +3886,7 @@ impl InputHandler {
             opener.render(self.screen_size, &self.font_atlas, &mut normal_v, &mut normal_i, &mut glyph_v, &mut glyph_i);
         }
         if self.about_open {
-            crate::about::render(self.screen_size, &self.font_atlas, &mut normal_v, &mut normal_i, &mut glyph_v, &mut glyph_i);
+            self.about.render(self.screen_size, &self.font_atlas, &mut normal_v, &mut normal_i, &mut glyph_v, &mut glyph_i);
         }
         katman.push((normal_i.len(), glyph_i.len()));
 

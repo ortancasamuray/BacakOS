@@ -12,6 +12,7 @@
 //! Refraction: drag the incoming ray or set θ₁; the media are picked
 //! from air, water, glass and diamond. "Tahtaya bas" stamps the diagram.
 
+use bacak_dil::trt;
 use glam::Vec2;
 
 use crate::font_atlas::{FontAtlas, GlyphVertex};
@@ -143,7 +144,7 @@ impl Image {
         }
         let m = self.magnification(h).abs();
         let size = if (m - 1.0).abs() < 0.005 { "cisimle aynı boyda" } else if m > 1.0 { "cisimden büyük" } else { "cisimden küçük" };
-        format!("{}, {}, {size}", if self.is_real() { "Gerçek" } else { "Sanal" }, if self.height < 0.0 { "ters" } else { "düz" })
+        trt("{}, {}, {}", &[&if self.is_real() { "Gerçek" } else { "Sanal" }, &if self.height < 0.0 { "ters" } else { "düz" }, &size])
     }
 }
 
@@ -805,7 +806,7 @@ impl Optics {
             let mut out = vec![("n_1 sinθ_1 = n_2 sinθ_2".to_string(), COLOR_TEXT_DIM)];
             match refract(n1, n2, self.incidence) {
                 Some(t2) => {
-                    out.push((format!("Kırılma açısı: θ_2 = {}°", num(t2, 1)), COLOR_RAYS[2]));
+                    out.push((trt("Kırılma açısı: θ_2 = {}°", &[&num(t2, 1)]), COLOR_RAYS[2]));
                     let how = if n2 > n1 {
                         "Çok yoğun ortama geçiyor: normale yaklaşır"
                     } else if n2 < n1 {
@@ -818,7 +819,7 @@ impl Optics {
                 None => out.push(("Tam yansıma: ışın kırılmadan geri döner".to_string(), COLOR_WARN)),
             }
             match critical_angle(n1, n2) {
-                Some(c) => out.push((format!("Sınır açısı: θ_s = {}°", num(c, 1)), COLOR_TEXT)),
+                Some(c) => out.push((trt("Sınır açısı: θ_s = {}°", &[&num(c, 1)]), COLOR_TEXT)),
                 None => out.push(("Sınır açısı yok (ışık çok yoğun ortama geçiyor)".to_string(), COLOR_TEXT_DIM)),
             }
             return out;
@@ -830,9 +831,9 @@ impl Optics {
             out.push(("yansıyan/kırılan ışınlar paraleldir.".to_string(), COLOR_WARN));
             return out;
         }
-        out.push((format!("Görüntü uzaklığı: d' = {} cm", num(img.distance.abs(), 1)), COLOR_IMAGE));
-        out.push((format!("Görüntü boyu: h' = {} cm", num(img.height.abs(), 1)), COLOR_IMAGE));
-        out.push((format!("Büyütme: {}", num(img.magnification(self.height).abs(), 2)), COLOR_TEXT));
+        out.push((trt("Görüntü uzaklığı: d' = {} cm", &[&num(img.distance.abs(), 1)]), COLOR_IMAGE));
+        out.push((trt("Görüntü boyu: h' = {} cm", &[&num(img.height.abs(), 1)]), COLOR_IMAGE));
+        out.push((trt("Büyütme: {}", &[&num(img.magnification(self.height).abs(), 2)]), COLOR_TEXT));
         out.push((img.nature(self.height), COLOR_TEXT));
         out
     }
@@ -849,7 +850,7 @@ impl Optics {
         push_rect(self.position, Vec2::new(self.panel_width(), self.panel_height()), COLOR_PANEL_BG, v, i);
         let (header_pos, header_size) = self.header_rect();
         push_rect(header_pos, header_size, COLOR_HEADER, v, i);
-        font_atlas.push_text("Optik", header_pos + Vec2::new(PADDING, 10.0), 16.0, COLOR_TEXT, gv, gi);
+        font_atlas.push_title("Optik", header_pos + Vec2::new(PADDING, 10.0), gv, gi);
         let grip = header_pos + header_size / 2.0;
         for k in -1..=1 {
             push_circle(Vec2::new(grip.x + k as f32 * 10.0, grip.y), 2.0, COLOR_TEXT, 8, v, i);
@@ -927,8 +928,7 @@ fn button(
     while font_atlas.measure(label, h) > size.x - 10.0 && h > 11.0 {
         h -= 0.5;
     }
-    let w = font_atlas.measure(label, h);
-    font_atlas.push_text(label, pos + Vec2::new((size.x - w) / 2.0, (size.y - h) / 2.0), h, COLOR_TEXT, glyph_vertices, glyph_indices);
+    font_atlas.push_centered(label, pos, size, h, COLOR_TEXT, glyph_vertices, glyph_indices);
 }
 
 fn rect_contains((top_left, size): (Vec2, Vec2), point: Vec2) -> bool {

@@ -186,7 +186,7 @@ impl TextBox {
         push_rect(disp_pos, disp_size, COLOR_DISPLAY_BG, out_vertices, out_indices);
         let text_h = disp_size.y * 0.6;
         let text_pos = disp_pos + Vec2::new(10.0, disp_size.y * 0.2);
-        let width = font_atlas.push_text(&self.text, text_pos, text_h, COLOR_DISPLAY_TEXT, glyph_vertices, glyph_indices);
+        let width = font_atlas.push_text_raw(&self.text, text_pos, text_h, COLOR_DISPLAY_TEXT, glyph_vertices, glyph_indices);
         // A static caret right after the last character — always-editable
         // hint; no blink state needed for a first pass.
         push_line(
@@ -233,9 +233,9 @@ fn draw_key_glyph(
             let text_h = size.y * 0.5;
             let mut buf = [0u8; 4];
             let s = shown.encode_utf8(&mut buf);
-            let w = font_atlas.measure(s, text_h);
+            let w = font_atlas.measure_raw(s, text_h);
             let pos = Vec2::new(center.x - w / 2.0, center.y - text_h / 2.0);
-            font_atlas.push_text(s, pos, text_h, COLOR_GLYPH, glyph_vertices, glyph_indices);
+            font_atlas.push_text_raw(s, pos, text_h, COLOR_GLYPH, glyph_vertices, glyph_indices);
         }
         Key::Space => {
             push_line(center + Vec2::new(-size.x * 0.28, 0.0), center + Vec2::new(size.x * 0.28, 0.0), 4.0, COLOR_GLYPH, out_vertices, out_indices);

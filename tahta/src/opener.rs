@@ -11,6 +11,7 @@
 //! Centered and modal like the radial menu: a touch inside picks a row
 //! or button, a touch anywhere else closes it.
 
+use bacak_dil::trt;
 use std::path::{Path, PathBuf};
 use std::time::SystemTime;
 
@@ -74,7 +75,7 @@ impl Opener {
             items.push(Item {
                 choice: Choice::Backup,
                 title: "Önceki tahta".to_string(),
-                detail: format!("Yedek · {}", format_time(modified)),
+                detail: trt("Yedek · {}", &[&format_time(modified)]),
             });
         }
         for (path, folder, modified) in find_pdfs(&search_roots()) {
@@ -188,8 +189,8 @@ impl Opener {
             let item = &self.items[index];
             let mark = if item.choice == Choice::Backup { COLOR_ACCENT } else { COLOR_PDF };
             push_rect(row_pos + Vec2::new(PADDING, 14.0), Vec2::new(6.0, ROW_H - 28.0), mark, out_v, out_i);
-            let title = fit_text(&item.title, text_w, false, |t| font.measure(t, 20.0));
-            font.push_text(&title, row_pos + Vec2::new(text_x, 10.0), 20.0, COLOR_TEXT, glyph_v, glyph_i);
+            let title = fit_text(&item.title, text_w, false, |t| font.measure_raw(t, 20.0));
+            font.push_text_raw(&title, row_pos + Vec2::new(text_x, 10.0), 20.0, COLOR_TEXT, glyph_v, glyph_i);
             let detail = fit_text(&item.detail, text_w, false, |t| font.measure(t, 14.0));
             font.push_text(&detail, row_pos + Vec2::new(text_x, 40.0), 14.0, COLOR_DETAIL, glyph_v, glyph_i);
         }
@@ -226,7 +227,7 @@ fn search_roots() -> Vec<(PathBuf, String)> {
         for base in [Path::new("/media").join(&user), Path::new("/run/media").join(&user)] {
             if let Ok(entries) = std::fs::read_dir(&base) {
                 for e in entries.flatten() {
-                    roots.push((e.path(), format!("USB: {}", e.file_name().to_string_lossy())));
+                    roots.push((e.path(), trt("USB: {}", &[&e.file_name().to_string_lossy()])));
                 }
             }
         }

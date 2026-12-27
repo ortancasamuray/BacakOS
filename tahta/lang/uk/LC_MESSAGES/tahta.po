@@ -1,0 +1,3207 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: uk\n"
+
+msgid "Sistem dili"
+msgstr "Мова системи"
+
+msgid "Kapat"
+msgstr "Закрити"
+
+msgid "Sürüm {}"
+msgstr "Версія {}"
+
+msgid "Tahta"
+msgstr "Дошка"
+
+msgid "Etkileşimli tahtalar için ders tahtası."
+msgstr "Навчальна дошка для інтерактивних дощок."
+
+msgid "Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri"
+msgstr "Вільна програма: GNU GPL 3.0 або новіша"
+
+msgid "Çöz"
+msgstr "Розв'язати"
+
+msgid "Açıkla"
+msgstr "Пояснити"
+
+msgid "İpucu"
+msgstr "Підказка"
+
+msgid "Yanıt alınamadı."
+msgstr "Відповіді не отримано."
+
+msgid "Sonuç"
+msgstr "Результат"
+
+msgid "Sor · {}"
+msgstr "Запитати · {}"
+
+msgid "Düşünüyor{}"
+msgstr "Думає{}"
+
+msgid "{} sn · yanıt okulun sunucusunda hazırlanıyor"
+msgstr "{} с · відповідь готується на сервері школи"
+
+msgid "YZsunucu'ya ulaşılamadı ({}).\nOkul sunucusunun açık olduğundan emin olun."
+msgstr "YZsunucu недоступний ({}).\nПереконайтеся, що сервер школи ввімкнено."
+
+msgid "Sunucu adresi geçersiz: {}"
+msgstr "Неправильна адреса сервера: {}"
+
+msgid "Yanıt çok uzun sürdü, yeniden deneyin."
+msgstr "Відповідь тривала надто довго, спробуйте ще раз."
+
+msgid "Sunucudan geçersiz yanıt."
+msgstr "Неправильна відповідь сервера."
+
+msgid "Sunucu hatası ({})."
+msgstr "Помилка сервера ({})."
+
+msgid "Thomson"
+msgstr "Thomson"
+
+msgid "Rutherford"
+msgstr "Rutherford"
+
+msgid "Bohr"
+msgstr "Bohr"
+
+msgid "Modern"
+msgstr "Сучасна"
+
+msgid "Orbital diyagramı"
+msgstr "Орбітальна діаграма"
+
+msgid "Lewis"
+msgstr "Lewis"
+
+msgid "Thomson (1897): Pozitif yük bir küreye dağılmıştır; elektronlar içinde üzümlü kekteki üzümler gibi durur."
+msgstr "Томсон (1897): додатний заряд розподілений по кулі; електрони сидять у ній, як родзинки в кексі."
+
+msgid "Rutherford (1911): Alfa taneciklerinin çoğu dümdüz geçer, azı sapar, çok azı geri döner. Pozitif yük ve kütle küçük bir çekirdektedir; atomun çoğu boşluktur."
+msgstr "Резерфорд (1911): більшість альфа-частинок проходить прямо, деякі відхиляються, дуже мало відскакує назад. Додатний заряд і маса зосереджені в малому ядрі; більша частина атома — порожнеча."
+
+msgid "Bohr (1913): Elektronlar çekirdek çevresinde belirli enerji düzeylerinde (katmanlarda) dolanır."
+msgstr "Бор (1913): електрони обертаються навколо ядра на певних енергетичних рівнях (оболонках)."
+
+msgid "Modern atom modeli: Elektronun yeri kesin bilinemez; bulunma olasılığı bulut (orbital) olarak gösterilir."
+msgstr "Сучасна модель атома: місце електрона не можна знати точно; ймовірність його перебування показують хмарою (орбіталлю)."
+
+msgid "Orbital diyagramı: Her kutu bir orbitaldir. Hund kuralı: elektronlar önce orbitallere tek tek, aynı yönde yerleşir."
+msgstr "Орбітальна діаграма: кожна клітинка — орбіталь. Правило Гунда: електрони спочатку займають орбіталі по одному, з однаковим спіном."
+
+msgid "Lewis gösterimi: Element sembolünün çevresine değerlik elektronları nokta olarak yazılır."
+msgstr "Запис Льюїса: валентні електрони зображують крапками навколо символу елемента."
+
+msgid "1 orbital"
+msgstr "1 орбіталь"
+
+msgid "3 orbital"
+msgstr "3 орбіталі"
+
+msgid "5 orbital"
+msgstr "5 орбіталей"
+
+msgid "7 orbital"
+msgstr "7 орбіталей"
+
+msgid "Lewis gösterimi baş grup (A) elementleri için kullanılır"
+msgstr "Запис Льюїса використовують для елементів головних груп (A)"
+
+msgid "Atom modeli"
+msgstr "Модель атома"
+
+msgid "{} iyonu"
+msgstr "Йон {}"
+
+msgid "Yük: 0 (nötr)"
+msgstr "Заряд: 0 (нейтральний)"
+
+msgid "Yük: {}{}"
+msgstr "Заряд: {}{}"
+
+msgid "Proton"
+msgstr "Протон"
+
+msgid "Nötron"
+msgstr "Нейтрон"
+
+msgid "Elektron"
+msgstr "Електрон"
+
+msgid "Katmanlar: {}"
+msgstr "Оболонки: {}"
+
+msgid "Hareketi durdur"
+msgstr "Зупинити рух"
+
+msgid "Hareket ettir"
+msgstr "Привести в рух"
+
+msgid "Tahtaya bas"
+msgstr "Помістити на дошку"
+
+msgid "Marmara"
+msgstr "Мармуровоморський"
+
+msgid "Ege"
+msgstr "Егейський"
+
+msgid "Akdeniz"
+msgstr "Середземноморський"
+
+msgid "İç Anadolu"
+msgstr "Центральна Анатолія"
+
+msgid "Karadeniz"
+msgstr "Чорноморський"
+
+msgid "Doğu Anadolu"
+msgstr "Східна Анатолія"
+
+msgid "Güneydoğu Anadolu"
+msgstr "Південно-Східна Анатолія"
+
+msgid "Avrupa"
+msgstr "Європа"
+
+msgid "Asya"
+msgstr "Азія"
+
+msgid "Afrika"
+msgstr "Африка"
+
+msgid "Kuzey Amerika"
+msgstr "Північна Америка"
+
+msgid "Güney Amerika"
+msgstr "Південна Америка"
+
+msgid "Okyanusya"
+msgstr "Океанія"
+
+msgid "Türkiye"
+msgstr "Туреччина"
+
+msgid "Azerbaycan"
+msgstr "Азербайджан"
+
+msgid "Tümü"
+msgstr "Усі"
+
+msgid "Güneydoğu"
+msgstr "Південний схід"
+
+msgid "Komşularımız"
+msgstr "Наші сусіди"
+
+msgid "Dünya"
+msgstr "Земля"
+
+msgid "{} dilsiz haritası"
+msgstr "Контурна карта: {}"
+
+msgid "Haritada bulun: {}"
+msgstr "Знайдіть на карті: {}"
+
+msgid "Bulun: {}"
+msgstr "Знайдіть: {}"
+
+msgid "Doğru {} · yanlış {}"
+msgstr "Правильно {} · неправильно {}"
+
+msgid "Doğru: {}"
+msgstr "Правильно: {}"
+
+msgid "{} değil, turuncu: {}"
+msgstr "Не {}, а помаранчевий: {}"
+
+msgid "Bitirmek için \"Sınavı bitir\"."
+msgstr "Щоб закінчити, натисніть «Завершити тест»."
+
+msgid "{} Bölgesi"
+msgstr "Регіон: {}"
+
+msgid "Komşuları: {}"
+msgstr "Сусіди: {}"
+
+msgid "Kara komşuları: {}"
+msgstr "Сусіди по суходолу: {}"
+
+msgid "Bir yere dokunun."
+msgstr "Торкніться якогось місця."
+
+msgid "Bölge düğmeleri haritayı o bölgeye yaklaştırır."
+msgstr "Кнопки регіонів наближають карту до вибраного регіону."
+
+msgid "Dokunulan nokta: {}, {}"
+msgstr "Вибрана точка: {}, {}"
+
+msgid "Dilsiz harita"
+msgstr "Контурна карта"
+
+msgid "Bölge renkleri"
+msgstr "Кольори регіонів"
+
+msgid "Kıta renkleri"
+msgstr "Кольори материків"
+
+msgid "Adlar: kapalı"
+msgstr "Назви: вимк."
+
+msgid "Adlar: açık"
+msgstr "Назви: увімк."
+
+msgid "Plaka kodları"
+msgstr "Автомобільні коди"
+
+msgid "Koordinat ağı"
+msgstr "Сітка координат"
+
+msgid "Sınavı bitir"
+msgstr "Завершити тест"
+
+msgid "Bul (sınav)"
+msgstr "Знайти (тест)"
+
+msgid "Pil "
+msgstr "Батарея "
+
+msgid "Kablo"
+msgstr "Провід"
+
+msgid "Direnç"
+msgstr "Резистор"
+
+msgid "Ampul"
+msgstr "Лампа"
+
+msgid "Pil"
+msgstr "Батарея"
+
+msgid "Anahtar"
+msgstr "Вимикач"
+
+msgid "Ampermetre"
+msgstr "Амперметр"
+
+msgid "Voltmetre"
+msgstr "Вольтметр"
+
+msgid "Sil"
+msgstr "Видалити"
+
+msgid "Seri"
+msgstr "Послідовно"
+
+msgid "Paralel"
+msgstr "Паралельно"
+
+msgid "Karışık"
+msgstr "Змішане"
+
+msgid "Temizle"
+msgstr "Очистити"
+
+msgid "Pil {}"
+msgstr "Батарея {}"
+
+msgid "Elektrik devresi"
+msgstr "Електричне коло"
+
+msgid "Kısa devre! Pil uçları direnç olmadan birleşiyor."
+msgstr "Коротке замикання! Полюси батареї з'єднані без опору."
+
+msgid "Kenarlara dokunun ya da noktalardan sürükleyerek kablo çizin"
+msgstr "Торкайтеся ребер або тягніть від точок, щоб малювати проводи"
+
+msgid "Silmek için elemana dokunun ya da üstünden sürükleyin"
+msgstr "Щоб видалити елемент, торкніться його або проведіть по ньому"
+
+msgid "Anahtara dokunarak açıp kapatın"
+msgstr "Торкніться вимикача, щоб розімкнути або замкнути його"
+
+msgid "Seçili pile yeniden dokunursanız kutupları değişir"
+msgstr "Торкніться вибраної батареї ще раз, щоб змінити полюси"
+
+msgid "Kenara dokunun: yerleştirir; yeniden dokunun: seçer"
+msgstr "Дотик до ребра: розмістити; ще дотик: вибрати"
+
+msgid "Değerini değiştirmek için bir eleman seçin"
+msgstr "Виберіть елемент, щоб змінити його значення"
+
+msgid "Değer"
+msgstr "Значення"
+
+msgid "Akım"
+msgstr "Сила струму"
+
+msgid "Gerilim"
+msgstr "Напруга"
+
+msgid "Güç"
+msgstr "Потужність"
+
+msgid "Akım akışı"
+msgstr "Рух струму"
+
+msgid "Değerler"
+msgstr "Значення"
+
+msgid "Kısa devre: akım çok büyük,"
+msgstr "Коротке замикання: струм дуже великий,"
+
+msgid "pil ve kablolar zarar görür."
+msgstr "батарея і проводи пошкоджуються."
+
+msgid "Devrede pil yok."
+msgstr "У колі немає батареї."
+
+msgid "Devre açık: akım geçmiyor."
+msgstr "Коло розімкнене: струм не йде."
+
+msgid "Ana kol akımı: {} A"
+msgstr "Загальний струм: {} А"
+
+msgid "Eşdeğer direnç: R_{{eş}} = {} Ω"
+msgstr "Еквівалентний опір: R_{{екв}} = {} Ом"
+
+msgid "Rize"
+msgstr "Rize"
+
+msgid "Antalya"
+msgstr "Antalya"
+
+msgid "Ankara"
+msgstr "Ankara"
+
+msgid "Erzurum"
+msgstr "Erzurum"
+
+msgid "Singapur"
+msgstr "Сінгапур"
+
+msgid "Mumbai"
+msgstr "Мумбаї"
+
+msgid "Kahire"
+msgstr "Каїр"
+
+msgid "Londra"
+msgstr "Лондон"
+
+msgid "kış"
+msgstr "зима"
+
+msgid "Kutup iklimi"
+msgstr "Полярний клімат"
+
+msgid "Tundra iklimi"
+msgstr "Клімат тундри"
+
+msgid "Çöl iklimi"
+msgstr "Клімат пустель"
+
+msgid "Ekvatoral iklim"
+msgstr "Екваторіальний клімат"
+
+msgid "Muson iklimi"
+msgstr "Мусонний клімат"
+
+msgid "Savan iklimi"
+msgstr "Клімат саван"
+
+msgid "Akdeniz iklimi"
+msgstr "Середземноморський клімат"
+
+msgid "Karadeniz (ılıman okyanusal) iklimi"
+msgstr "Чорноморський клімат (помірний морський)"
+
+msgid "Sert karasal iklim"
+msgstr "Різко континентальний клімат"
+
+msgid "Step (yarı kurak karasal) iklimi"
+msgstr "Клімат степів (напівпосушливий континентальний)"
+
+msgid "Karasal iklim"
+msgstr "Континентальний клімат"
+
+msgid "{} iklim grafiği"
+msgstr "Кліматограма: {}"
+
+msgid "{} ve {} iklim grafiği"
+msgstr "Кліматограма: {} і {}"
+
+msgid "{} ve {}"
+msgstr "{} і {}"
+
+msgid "{} sıcaklık"
+msgstr "{}: температура"
+
+msgid "{} yağış"
+msgstr "{}: опади"
+
+msgid "Sarı: kurak ay (P < 2T)"
+msgstr "Жовтий: посушливий місяць (P < 2T)"
+
+msgid "Ortalama {} °C · fark {} °C"
+msgstr "Середня {} °C · амплітуда {} °C"
+
+msgid "Yağış {} mm · en çok {}"
+msgstr "Опади {} мм · найбільше {}"
+
+msgid "Kurak ay: {} (P < 2T)"
+msgstr "Посушливі місяці: {} (P < 2T)"
+
+msgid "En sıcak {} °C · en soğuk {} °C"
+msgstr "Найтепліший {} °C · найхолодніший {} °C"
+
+msgid "Değerler düzenlendi."
+msgstr "Значення змінено."
+
+msgid "Yaklaşık uzun yıllar ortalaması."
+msgstr "Приблизне багаторічне середнє."
+
+msgid "Düzenlemek için alttaki düğmeye dokunun."
+msgstr "Щоб змінити, натисніть кнопку внизу."
+
+msgid "Grafikte parmakla yağışı ayarlayın."
+msgstr "Задайте опади на графіку пальцем."
+
+msgid "Grafikte parmakla sıcaklığı ayarlayın."
+msgstr "Задайте температуру на графіку пальцем."
+
+msgid "Tip, basit kurallarla yapılmış bir tahmindir."
+msgstr "Тип визначено приблизно за простими правилами."
+
+msgid "Şehir düğmeleri {} seçer."
+msgstr "Кнопки міст вибирають {}."
+
+msgid "B'yi"
+msgstr "B"
+
+msgid "A'yı"
+msgstr "A"
+
+msgid "İklim grafikleri"
+msgstr "Кліматограми"
+
+msgid "Sıcaklık–yağış"
+msgstr "Температура–опади"
+
+msgid "Karşılaştır"
+msgstr "Порівняти"
+
+msgid "Düzenle: kapalı"
+msgstr "Редагування: вимк."
+
+msgid "Düzenle: yağış"
+msgstr "Редагування: опади"
+
+msgid "Düzenle: sıcaklık"
+msgstr "Редагування: температура"
+
+msgid "Şehir → B"
+msgstr "Місто → B"
+
+msgid "Şehir → A"
+msgstr "Місто → A"
+
+msgid "Değerleri sıfırla"
+msgstr "Скинути значення"
+
+msgid "İstanbul"
+msgstr "Стамбул"
+
+msgid "Van"
+msgstr "Van"
+
+msgid "Gökçeada"
+msgstr "Gökçeada"
+
+msgid "New York"
+msgstr "Нью-Йорк"
+
+msgid "Tokyo"
+msgstr "Токіо"
+
+msgid "Rio"
+msgstr "Rio"
+
+msgid "{} (ertesi gün)"
+msgstr "{} (наступний день)"
+
+msgid "{} (önceki gün)"
+msgstr "{} (попередній день)"
+
+msgid "{} dk"
+msgstr "{} хв"
+
+msgid "{} sa"
+msgstr "{} год"
+
+msgid "{} sa {} dk"
+msgstr "{} год {} хв"
+
+msgid "Enlem"
+msgstr "Широта"
+
+msgid "Boylam ve saat"
+msgstr "Довгота і час"
+
+msgid "Saat dilimleri"
+msgstr "Часові пояси"
+
+msgid "Kutup Yıldızı"
+msgstr "Полярна зоря"
+
+msgid "Şehir saatleri"
+msgstr "Годинники міст"
+
+msgid "Enlem {}"
+msgstr "Широта {}"
+
+msgid "A'da {}"
+msgstr "У точці A {}"
+
+msgid "Ekvator 0°"
+msgstr "Екватор 0°"
+
+msgid "{} paraleli"
+msgstr "Паралель {}"
+
+msgid "Ufuk"
+msgstr "Горизонт"
+
+msgid "Kutup Yıldızı güneyden görünmez"
+msgstr "Полярну зорю не видно з півдня"
+
+msgid "Paralel uzunluğu"
+msgstr "Довжина паралелі"
+
+msgid "1° boylam arası"
+msgstr "Відстань в 1° довготи"
+
+msgid "1° enlem arası"
+msgstr "Відстань в 1° широти"
+
+msgid "yaklaşık 111 km"
+msgstr "близько 111 км"
+
+msgid "Dönüş hızı"
+msgstr "Швидкість обертання"
+
+msgid "{} km/sa"
+msgstr "{} км/год"
+
+msgid "Güneş ışınları"
+msgstr "Сонячні промені"
+
+msgid "Boylam farkı {}°"
+msgstr "Різниця довгот {}°"
+
+msgid "Saat farkı {}"
+msgstr "Різниця в часі {}"
+
+msgid "Saat dilimleri (her biri 15°)"
+msgstr "Часові пояси (по 15°)"
+
+msgid "Başlangıç meridyeni"
+msgstr "Початковий меридіан"
+
+msgid "Tarih değiştirme çizgisi (180°)"
+msgstr "Лінія зміни дат (180°)"
+
+msgid "Greenwich (UTC) {}"
+msgstr "Гринвіч (UTC) {}"
+
+msgid "P {}: yerel saat {}"
+msgstr "P {}: місцевий час {}"
+
+msgid "P'nin saat dilimi {}: {}"
+msgstr "Часовий пояс P {}: {}"
+
+msgid "Enlem {}: Ekvator'a açısal uzaklık"
+msgstr "Широта {}: кутова відстань від екватора"
+
+msgid "Kutup Yıldızı'nın ufuktan yüksekliği = enlem{}"
+msgstr "Висота Полярної зорі над горизонтом = широта{}"
+
+msgid "Enlem arttıkça (kutuplara doğru):"
+msgstr "Зі збільшенням широти (до полюсів):"
+
+msgid "· güneş ışınlarının geliş açısı ve sıcaklık azalır,"
+msgstr "· зменшуються кут падіння сонячних променів і температура,"
+
+msgid "· gece-gündüz süre farkı artar,"
+msgstr "· зростає різниця між тривалістю дня і ночі,"
+
+msgid "· paraleller kısalır, dönüş hızı azalır,"
+msgstr "· паралелі коротшають, швидкість обертання падає,"
+
+msgid "· yerçekimi artar (basıklık)."
+msgstr "· зростає сила тяжіння (сплюснутість)."
+
+msgid "doğuda: saati ileri"
+msgstr "на схід від A: годинник там попереду"
+
+msgid "batıda: saati geri"
+msgstr "на захід від A: годинник там відстає"
+
+msgid "aynı meridyende"
+msgstr "на одному меридіані з A"
+
+msgid "Boylam farkı = |{} − {}| = {}°"
+msgstr "Різниця довгот = |{} − {}| = {}°"
+
+msgid "Saat farkı = {}° × 4 dk = {}"
+msgstr "Різниця в часі = {}° × 4 хв = {}"
+
+msgid "B, A'nın {}"
+msgstr "B — {}"
+
+msgid "A {} iken B {}"
+msgstr "Коли в A {}, у B {}"
+
+msgid "Dünya 24 saatte 360° döner: 1° = 4 dk."
+msgstr "Земля обертається на 360° за 24 години: 1° = 4 хв."
+
+msgid "Türkiye 26°–45° D: 19° fark, 76 dk."
+msgstr "Туреччина 26°–45° сх. д.: різниця 19°, 76 хв."
+
+msgid "Güneş Türkiye'de önce doğuda doğar."
+msgstr "У Туреччині Сонце найраніше сходить на сході."
+
+msgid "P'de yerel saat {}, dilim saati {}"
+msgstr "У P місцевий час {}, поясний час {}"
+
+msgid "Fark {} ({})"
+msgstr "Різниця {} ({})"
+
+msgid "dilim saati ileri"
+msgstr "поясний час попереду"
+
+msgid "dilim saati geri"
+msgstr "поясний час відстає"
+
+msgid "Türkiye ortak saati UTC+3: 45° D"
+msgstr "Єдиний час Туреччини UTC+3: місцевий час"
+
+msgid "meridyeninin yerel saati."
+msgstr "меридіана 45° сх. д."
+
+msgid "İstanbul'da (29° D) güneş öğlesi 13:04."
+msgstr "У Стамбулі (29° сх. д.) сонячний полудень о 13:04."
+
+msgid "180° çizgisini batıya geçen bir gün ileri,"
+msgstr "Перетинаючи лінію 180° на захід, додають день,"
+
+msgid "doğuya geçen bir gün geri alır."
+msgstr "на схід — віднімають день."
+
+msgid "Koordinat ve yerel saat"
+msgstr "Координати і місцевий час"
+
+msgid "Şehre dokunun"
+msgstr "Торкніться міста"
+
+msgid "Durdur"
+msgstr "Зупинити"
+
+msgid "Saati işlet"
+msgstr "Запустити годинник"
+
+msgid "Ocak"
+msgstr "Січень"
+
+msgid "Şubat"
+msgstr "Лютий"
+
+msgid "Mart"
+msgstr "Березень"
+
+msgid "Nisan"
+msgstr "Квітень"
+
+msgid "Mayıs"
+msgstr "Травень"
+
+msgid "Haziran"
+msgstr "Червень"
+
+msgid "Temmuz"
+msgstr "Липень"
+
+msgid "Ağustos"
+msgstr "Серпень"
+
+msgid "Eylül"
+msgstr "Вересень"
+
+msgid "Ekim"
+msgstr "Жовтень"
+
+msgid "Kasım"
+msgstr "Листопад"
+
+msgid "Aralık"
+msgstr "Грудень"
+
+msgid "Oca"
+msgstr "січ"
+
+msgid "Şub"
+msgstr "лют"
+
+msgid "Mar"
+msgstr "бер"
+
+msgid "Nis"
+msgstr "кві"
+
+msgid "May"
+msgstr "тра"
+
+msgid "Haz"
+msgstr "чер"
+
+msgid "Tem"
+msgstr "лип"
+
+msgid "Ağu"
+msgstr "сер"
+
+msgid "Eyl"
+msgstr "вер"
+
+msgid "Eki"
+msgstr "жов"
+
+msgid "Kas"
+msgstr "лис"
+
+msgid "Ara"
+msgstr "Пошук"
+
+msgid "ilkbahar"
+msgstr "весна"
+
+msgid "yaz"
+msgstr "літо"
+
+msgid "sonbahar"
+msgstr "осінь"
+
+msgid "doğu"
+msgstr "схід"
+
+msgid "kuzeydoğu"
+msgstr "північний схід"
+
+msgid "kuzeybatı"
+msgstr "північний захід"
+
+msgid "batı"
+msgstr "захід"
+
+msgid "güneybatı"
+msgstr "південний захід"
+
+msgid "güney"
+msgstr "південь"
+
+msgid "güneydoğu"
+msgstr "південний схід"
+
+msgid "Adana"
+msgstr "Adana"
+
+msgid "İzmir"
+msgstr "İzmir"
+
+msgid "Kayseri"
+msgstr "Kayseri"
+
+msgid "Sinop"
+msgstr "Sinop"
+
+msgid "Yıllık hareket"
+msgstr "Річний рух"
+
+msgid "Aydınlanma"
+msgstr "Освітленість"
+
+msgid "Gün uzunluğu"
+msgstr "Тривалість дня"
+
+msgid "Gölge ve saat"
+msgstr "Тінь і час"
+
+msgid "Günberi / Günöte"
+msgstr "Перигелій / Афелій"
+
+msgid "Paralel adları"
+msgstr "Назви паралелей"
+
+msgid "Güney yarım küre"
+msgstr "Південна півкуля"
+
+msgid "Gün boyu gölge"
+msgstr "Тінь протягом дня"
+
+msgid "21 Mart"
+msgstr "21 березня"
+
+msgid "Ekinoks"
+msgstr "Рівнодення"
+
+msgid "21 Haziran"
+msgstr "21 червня"
+
+msgid "Gündönümü"
+msgstr "Сонцестояння"
+
+msgid "23 Eylül"
+msgstr "23 вересня"
+
+msgid "21 Aralık"
+msgstr "21 грудня"
+
+msgid "Günberi (3 Ocak)"
+msgstr "Перигелій (3 січня)"
+
+msgid "147 milyon km"
+msgstr "147 млн км"
+
+msgid "Günöte (4 Temmuz)"
+msgstr "Афелій (4 липня)"
+
+msgid "152 milyon km"
+msgstr "152 млн км"
+
+msgid "Eksen eğikliği 23°27'"
+msgstr "Нахил осі 23°27'"
+
+msgid "Aydınlanma çemberi"
+msgstr "Межа світла й тіні"
+
+msgid "Gündüz"
+msgstr "День"
+
+msgid "Gece"
+msgstr "Ніч"
+
+msgid "Kuzey Kutup Dairesi"
+msgstr "Північне полярне коло"
+
+msgid "Yengeç Dönencesi"
+msgstr "Північний тропік"
+
+msgid "Ekvator"
+msgstr "Екватор"
+
+msgid "Oğlak Dönencesi"
+msgstr "Південний тропік"
+
+msgid "Güney Kutup Dairesi"
+msgstr "Південне полярне коло"
+
+msgid "Işınlar dik: {}"
+msgstr "Промені прямовисні: {}"
+
+msgid "doğmaz"
+msgstr "не сходить"
+
+msgid "Gün uzunluğu (saat)"
+msgstr "Тривалість дня (години)"
+
+msgid "Öğle güneş açısı (°)"
+msgstr "Висота Сонця опівдні (°)"
+
+msgid "Yandan"
+msgstr "Збоку"
+
+msgid "Gölge {} m"
+msgstr "Тінь {} м"
+
+msgid "Güneş ufkun altında"
+msgstr "Сонце під горизонтом"
+
+msgid "Saat {}"
+msgstr "Час {}"
+
+msgid "Yukarıdan"
+msgstr "Згори"
+
+msgid "{}: Kuzey'de {}, Güney'de {}"
+msgstr "{}: на півночі {}, на півдні {}"
+
+msgid "24 saat (kutup gündüzü)"
+msgstr "24 години (полярний день)"
+
+msgid "0 (kutup gecesi)"
+msgstr "0 (полярна ніч)"
+
+msgid "{}: gündüz {}"
+msgstr "{}: світловий день {}"
+
+msgid "Öğle güneş açısı: 90° − |{} − {}| = {}"
+msgstr "Висота Сонця опівдні: 90° − |{} − {}| = {}"
+
+msgid "Güneş gün boyu doğmaz."
+msgstr "Сонце не сходить увесь день."
+
+msgid "Saat {}: Güneş yüksekliği {}"
+msgstr "Час {}: висота Сонця {}"
+
+msgid "1 m çubuğun gölgesi {} m, yönü {}"
+msgstr "Тінь жердини 1 м — {} м, напрямок: {}"
+
+msgid "Saat {}: Güneş ufkun altında"
+msgstr "Час {}: Сонце під горизонтом"
+
+msgid "Doğuş {} · batış {} (yerel saat)"
+msgstr "Схід {} · захід {} (місцевий час)"
+
+msgid "güneye"
+msgstr "на південь"
+
+msgid "Öğlen gölge oluşmaz (ışınlar dik)."
+msgstr "Опівдні тіні немає (промені прямовисні)."
+
+msgid "Öğlen gölge {} düşer, en kısadır."
+msgstr "Опівдні тінь падає {}, вона найкоротша."
+
+msgid "Eksen eğik olduğu için ışınların geliş"
+msgstr "Оскільки вісь нахилена, кут падіння променів"
+
+msgid "açısı ve gün uzunluğu yıl boyu değişir:"
+msgstr "і тривалість дня змінюються протягом року:"
+
+msgid "mevsimler oluşur. Dörtlerden birine"
+msgstr "так виникають пори року. Торкніться однієї"
+
+msgid "dokununca o tarihe gidilir."
+msgstr "з чотирьох, щоб перейти до цієї дати."
+
+msgid "Ekvator'da gece ve gündüz hep eşittir."
+msgstr "На екваторі день і ніч завжди рівні."
+
+msgid "Ekinokslarda aydınlanma çemberi"
+msgstr "У рівнодення межа світла й тіні"
+
+msgid "kutuplardan geçer, her yerde 12 saat."
+msgstr "проходить через полюси: усюди 12 годин."
+
+msgid "Turuncu çizginin kesiksiz yeri gündüz."
+msgstr "Суцільна частина помаранчевої лінії — день."
+
+msgid "Kutuplara gidildikçe gün uzunluğu"
+msgstr "До полюсів різниця в тривалості дня зростає;"
+
+msgid "farkı artar; Ekvator'da hep 12 saat."
+msgstr "на екваторі завжди 12 годин."
+
+msgid "Yarım kürelerde mevsimler terstir."
+msgstr "У півкулях пори року протилежні."
+
+msgid "Dünya'nın hareketleri"
+msgstr "Рухи Землі"
+
+msgid "Başlat"
+msgstr "Пуск"
+
+msgid "Hidrojen"
+msgstr "Водень"
+
+msgid "Helyum"
+msgstr "Гелій"
+
+msgid "Lityum"
+msgstr "Літій"
+
+msgid "Berilyum"
+msgstr "Берилій"
+
+msgid "Bor"
+msgstr "Бор"
+
+msgid "Karbon"
+msgstr "Вуглець"
+
+msgid "Azot"
+msgstr "Азот"
+
+msgid "Oksijen"
+msgstr "Кисень"
+
+msgid "Flor"
+msgstr "Фтор"
+
+msgid "Neon"
+msgstr "Неон"
+
+msgid "Sodyum"
+msgstr "Натрій"
+
+msgid "Magnezyum"
+msgstr "Магній"
+
+msgid "Alüminyum"
+msgstr "Алюміній"
+
+msgid "Silisyum"
+msgstr "Кремній"
+
+msgid "Fosfor"
+msgstr "Фосфор"
+
+msgid "Kükürt"
+msgstr "Сірка"
+
+msgid "Klor"
+msgstr "Хлор"
+
+msgid "Argon"
+msgstr "Аргон"
+
+msgid "Potasyum"
+msgstr "Калій"
+
+msgid "Kalsiyum"
+msgstr "Кальцій"
+
+msgid "Skandiyum"
+msgstr "Скандій"
+
+msgid "Titanyum"
+msgstr "Титан"
+
+msgid "Vanadyum"
+msgstr "Ванадій"
+
+msgid "Krom"
+msgstr "Хром"
+
+msgid "Mangan"
+msgstr "Манган"
+
+msgid "Demir"
+msgstr "Залізо"
+
+msgid "Kobalt"
+msgstr "Кобальт"
+
+msgid "Nikel"
+msgstr "Нікель"
+
+msgid "Bakır"
+msgstr "Мідь"
+
+msgid "Çinko"
+msgstr "Цинк"
+
+msgid "Galyum"
+msgstr "Галій"
+
+msgid "Germanyum"
+msgstr "Германій"
+
+msgid "Arsenik"
+msgstr "Арсен"
+
+msgid "Selenyum"
+msgstr "Селен"
+
+msgid "Brom"
+msgstr "Бром"
+
+msgid "Kripton"
+msgstr "Криптон"
+
+msgid "Rubidyum"
+msgstr "Рубідій"
+
+msgid "Stronsiyum"
+msgstr "Стронцій"
+
+msgid "İtriyum"
+msgstr "Ітрій"
+
+msgid "Zirkonyum"
+msgstr "Цирконій"
+
+msgid "Niyobyum"
+msgstr "Ніобій"
+
+msgid "Molibden"
+msgstr "Молібден"
+
+msgid "Teknesyum"
+msgstr "Технецій"
+
+msgid "Rutenyum"
+msgstr "Рутеній"
+
+msgid "Rodyum"
+msgstr "Родій"
+
+msgid "Paladyum"
+msgstr "Паладій"
+
+msgid "Gümüş"
+msgstr "Срібло"
+
+msgid "Kadmiyum"
+msgstr "Кадмій"
+
+msgid "İndiyum"
+msgstr "Індій"
+
+msgid "Kalay"
+msgstr "Олово"
+
+msgid "Antimon"
+msgstr "Стибій"
+
+msgid "Tellür"
+msgstr "Телур"
+
+msgid "İyot"
+msgstr "Йод"
+
+msgid "Ksenon"
+msgstr "Ксенон"
+
+msgid "Sezyum"
+msgstr "Цезій"
+
+msgid "Baryum"
+msgstr "Барій"
+
+msgid "Lantan"
+msgstr "Лантан"
+
+msgid "Seryum"
+msgstr "Церій"
+
+msgid "Praseodim"
+msgstr "Празеодим"
+
+msgid "Neodim"
+msgstr "Неодим"
+
+msgid "Prometyum"
+msgstr "Прометій"
+
+msgid "Samaryum"
+msgstr "Самарій"
+
+msgid "Evropiyum"
+msgstr "Європій"
+
+msgid "Gadolinyum"
+msgstr "Гадоліній"
+
+msgid "Terbiyum"
+msgstr "Тербій"
+
+msgid "Disprosyum"
+msgstr "Диспрозій"
+
+msgid "Holmiyum"
+msgstr "Гольмій"
+
+msgid "Erbiyum"
+msgstr "Ербій"
+
+msgid "Tulyum"
+msgstr "Тулій"
+
+msgid "İterbiyum"
+msgstr "Ітербій"
+
+msgid "Lutesyum"
+msgstr "Лютецій"
+
+msgid "Hafniyum"
+msgstr "Гафній"
+
+msgid "Tantal"
+msgstr "Тантал"
+
+msgid "Tungsten"
+msgstr "Вольфрам"
+
+msgid "Renyum"
+msgstr "Реній"
+
+msgid "Osmiyum"
+msgstr "Осмій"
+
+msgid "İridyum"
+msgstr "Іридій"
+
+msgid "Platin"
+msgstr "Платина"
+
+msgid "Altın"
+msgstr "Золотий"
+
+msgid "Cıva"
+msgstr "Ртуть"
+
+msgid "Talyum"
+msgstr "Талій"
+
+msgid "Kurşun"
+msgstr "Свинець"
+
+msgid "Bizmut"
+msgstr "Бісмут"
+
+msgid "Polonyum"
+msgstr "Полоній"
+
+msgid "Astatin"
+msgstr "Астат"
+
+msgid "Radon"
+msgstr "Радон"
+
+msgid "Fransiyum"
+msgstr "Францій"
+
+msgid "Radyum"
+msgstr "Радій"
+
+msgid "Aktinyum"
+msgstr "Актиній"
+
+msgid "Toryum"
+msgstr "Торій"
+
+msgid "Protaktinyum"
+msgstr "Протактиній"
+
+msgid "Uranyum"
+msgstr "Уран"
+
+msgid "Neptünyum"
+msgstr "Нептуній"
+
+msgid "Plütonyum"
+msgstr "Плутоній"
+
+msgid "Amerikyum"
+msgstr "Америцій"
+
+msgid "Küriyum"
+msgstr "Кюрій"
+
+msgid "Berkelyum"
+msgstr "Берклій"
+
+msgid "Kaliforniyum"
+msgstr "Каліфорній"
+
+msgid "Aynştaynyum"
+msgstr "Ейнштейній"
+
+msgid "Fermiyum"
+msgstr "Фермій"
+
+msgid "Mendelevyum"
+msgstr "Менделєвій"
+
+msgid "Nobelyum"
+msgstr "Нобелій"
+
+msgid "Lavrensiyum"
+msgstr "Лоуренсій"
+
+msgid "Rutherfordiyum"
+msgstr "Резерфордій"
+
+msgid "Dubniyum"
+msgstr "Дубній"
+
+msgid "Seaborgiyum"
+msgstr "Сіборгій"
+
+msgid "Bohriyum"
+msgstr "Борій"
+
+msgid "Hassiyum"
+msgstr "Гасій"
+
+msgid "Meitneriyum"
+msgstr "Мейтнерій"
+
+msgid "Darmstadtiyum"
+msgstr "Дармштадтій"
+
+msgid "Röntgenyum"
+msgstr "Рентгеній"
+
+msgid "Kopernikyum"
+msgstr "Коперницій"
+
+msgid "Nihonyum"
+msgstr "Ніхоній"
+
+msgid "Flerovyum"
+msgstr "Флеровій"
+
+msgid "Moskovyum"
+msgstr "Московій"
+
+msgid "Livermoryum"
+msgstr "Ліверморій"
+
+msgid "Tennesin"
+msgstr "Теннессин"
+
+msgid "Oganesson"
+msgstr "Оганесон"
+
+msgid "Alkali metal"
+msgstr "Лужний метал"
+
+msgid "Toprak alkali"
+msgstr "Лужноземельний метал"
+
+msgid "Geçiş metali"
+msgstr "Перехідний метал"
+
+msgid "Zayıf metal"
+msgstr "Постперехідний метал"
+
+msgid "Yarı metal"
+msgstr "Напівметал"
+
+msgid "Ametal"
+msgstr "Неметал"
+
+msgid "Halojen"
+msgstr "Галоген"
+
+msgid "Soy gaz"
+msgstr "Інертний газ"
+
+msgid "Lantanit"
+msgstr "Лантаноїд"
+
+msgid "Aktinit"
+msgstr "Актиноїд"
+
+msgid "Metal"
+msgstr "Метал"
+
+msgid "Gaz"
+msgstr "Газ"
+
+msgid "Sıvı"
+msgstr "Рідина"
+
+msgid "Katı"
+msgstr "Тверде"
+
+msgid "Yatay düzlem"
+msgstr "Горизонтальна площина"
+
+msgid "Eğik düzlem"
+msgstr "Похила площина"
+
+msgid "Vektör toplama"
+msgstr "Додавання векторів"
+
+msgid "1 kare = 1 birim"
+msgstr "1 клітинка = 1 одиниця"
+
+msgid "Bileşke sıfır: vektörler birbirini dengeliyor"
+msgstr "Рівнодійна дорівнює нулю: вектори врівноважені"
+
+msgid "Bileşke R = {} birim"
+msgstr "Рівнодійна R = {} од."
+
+msgid "   açı = {}°"
+msgstr "   кут = {}°"
+
+msgid "Cisim yerden kalkar (F_y > G)"
+msgstr "Тіло відривається від землі (F_y > G)"
+
+msgid "Cisim duruyor (f_{{s,en çok}} = {} N)"
+msgstr "Тіло в спокої (f_{{s,макс}} = {} Н)"
+
+msgid "Cisim hızlanıyor"
+msgstr "Тіло прискорюється"
+
+msgid "Net kuvvet: {} N"
+msgstr "Рівнодійна: {} Н"
+
+msgid "İvme: {} m/s^2"
+msgstr "Прискорення: {} м/с^2"
+
+msgid "Sürtünme: {} N ({})"
+msgstr "Тертя: {} Н ({})"
+
+msgid "Tepki kuvveti: {} N"
+msgstr "Сила реакції опори: {} Н"
+
+msgid "Kuvvet ve vektörler"
+msgstr "Сила і вектори"
+
+msgid "Okların uçlarını parmakla sürükleyin"
+msgstr "Тягніть кінці стрілок пальцем"
+
+msgid "+ Vektör"
+msgstr "+ Вектор"
+
+msgid "− Vektör"
+msgstr "− Вектор"
+
+msgid "Uç uca"
+msgstr "Правило трикутника"
+
+msgid "Paralelkenar"
+msgstr "Паралелограм"
+
+msgid "Paralelkenar yöntemi iki vektörle"
+msgstr "Правило паралелограма — для двох векторів;"
+
+msgid "çizilir; şimdilik uç uca gösteriliyor."
+msgstr "поки показано правило трикутника."
+
+msgid "Bileşke, ilk vektörün başlangıcından"
+msgstr "Рівнодійна йде від початку першого"
+
+msgid "son vektörün ucuna çizilen vektördür."
+msgstr "вектора до кінця останнього."
+
+msgid "Bileşenler"
+msgstr "Складові"
+
+msgid "Boyle (P·V)"
+msgstr "Boyle (P·V)"
+
+msgid "Charles (V/T)"
+msgstr "Charles (V/T)"
+
+msgid "Gay-Lussac (P/T)"
+msgstr "Gay-Lussac (P/T)"
+
+msgid "Avogadro (V/n)"
+msgstr "Avogadro (V/n)"
+
+msgid "İdeal gaz: PV = nRT"
+msgstr "Ідеальний газ: PV = nRT"
+
+msgid "P sabit"
+msgstr "P стале"
+
+msgid "V sabit"
+msgstr "V стале"
+
+msgid "T sabit"
+msgstr "T стале"
+
+msgid "P·V = sabit"
+msgstr "P·V = const"
+
+msgid "V/T = sabit"
+msgstr "V/T = const"
+
+msgid "P/T = sabit"
+msgstr "P/T = const"
+
+msgid "V/n = sabit"
+msgstr "V/n = const"
+
+msgid "Boyle yasası"
+msgstr "Закон Бойля"
+
+msgid "Charles yasası"
+msgstr "Закон Шарля"
+
+msgid "Gay-Lussac yasası"
+msgstr "Закон Гей-Люссака"
+
+msgid "Avogadro yasası"
+msgstr "Закон Авогадро"
+
+msgid "İdeal gaz denklemi"
+msgstr "Рівняння ідеального газу"
+
+msgid "P·V = {} atm·L (sabit)"
+msgstr "P·V = {} атм·л (стале)"
+
+msgid "T ve n sabitken P ile V ters orantılı."
+msgstr "За сталих T і n P і V обернено пропорційні."
+
+msgid "V/T = {} L/K (sabit)"
+msgstr "V/T = {} л/К (стале)"
+
+msgid "P ve n sabitken V ile T doğru orantılı."
+msgstr "За сталих P і n V і T прямо пропорційні."
+
+msgid "P/T = {} atm/K (sabit)"
+msgstr "P/T = {} атм/К (стале)"
+
+msgid "V ve n sabitken P ile T doğru orantılı."
+msgstr "За сталих V і n P і T прямо пропорційні."
+
+msgid "V/n = {} L/mol (sabit)"
+msgstr "V/n = {} л/моль (стале)"
+
+msgid "Eşit hacimde eşit sayıda tanecik."
+msgstr "В однакових об'ємах однакова кількість частинок."
+
+msgid "NŞA (0 °C, 1 atm): 1 mol = 22,4 L"
+msgstr "Н. у. (0 °C, 1 атм): 1 моль = 22,4 л"
+
+msgid "Gaz yasaları"
+msgstr "Газові закони"
+
+msgid "°C göster"
+msgstr "Показати °C"
+
+msgid "Grafik"
+msgstr "Графік"
+
+msgid "Tahtadan oku"
+msgstr "Прочитати з дошки"
+
+msgid "Önceki tahta açıldı"
+msgstr "Попередню дошку відкрито"
+
+msgid "Önceki tahta yok"
+msgstr "Попередньої дошки немає"
+
+msgid "Önceki tahta açılamadı"
+msgstr "Не вдалося відкрити попередню дошку"
+
+msgid "PDF açılıyor…"
+msgstr "Відкриття PDF…"
+
+msgid "yükleyici durdu"
+msgstr "завантаження зупинилося"
+
+msgid "PDF açıldı"
+msgstr "PDF відкрито"
+
+msgid "PDF açılamadı"
+msgstr "Не вдалося відкрити PDF"
+
+msgid "Ekran yeni sayfaya alındı"
+msgstr "Екран розміщено на новій сторінці"
+
+msgid "Ekran alınamadı"
+msgstr "Не вдалося зняти екран"
+
+msgid "Sorunun çevresine bir dikdörtgen çizin"
+msgstr "Обведіть запитання прямокутником"
+
+msgid "Tarayıcı açılamadı"
+msgstr "Не вдалося відкрити браузер"
+
+msgid "Almak istediğiniz alanın çevresine bir dikdörtgen çizin"
+msgstr "Обведіть потрібну ділянку прямокутником"
+
+msgid "Bu sayfada PDF yok · önce Aç'tan bir PDF açın"
+msgstr "На цій сторінці немає PDF · спершу відкрийте його через «Відкрити»"
+
+msgid "Sayfa silindi · geri almak için Aç → Önceki tahta"
+msgstr "Сторінку видалено · повернути: Відкрити → Попередня дошка"
+
+msgid "Bu sayfayı silmek için tekrar dokunun"
+msgstr "Торкніться ще раз, щоб видалити сторінку"
+
+msgid "Yeni tahta"
+msgstr "Нова дошка"
+
+msgid "Yeni tahta için tekrar dokunun"
+msgstr "Торкніться ще раз, щоб створити нову дошку"
+
+msgid "PDF kaydedildi: Belgeler/tahta-pdf"
+msgstr "PDF збережено: Документи/tahta-pdf"
+
+msgid "PDF kaydedilemedi"
+msgstr "Не вдалося зберегти PDF"
+
+msgid "Formülün çevresine bir dikdörtgen çizin"
+msgstr "Обведіть формулу прямокутником"
+
+msgid "Önce bir fonksiyon yazın"
+msgstr "Спершу введіть функцію"
+
+msgid "Grafik tahtaya eklendi · sürükleyerek taşıyın"
+msgstr "Графік додано на дошку · перетягніть, щоб перемістити"
+
+msgid "Cisim tahtaya eklendi · sürükleyerek taşıyın"
+msgstr "Тіло додано на дошку · перетягніть, щоб перемістити"
+
+msgid "{} tahtaya eklendi · sürükleyerek taşıyın"
+msgstr "{}: додано на дошку · перетягніть, щоб перемістити"
+
+msgid "{} tahtaya eklendi · köşeden boyutlandırın"
+msgstr "{}: додано на дошку · розмір змінюється за кут"
+
+msgid "Önce devreyi kurun"
+msgstr "Спершу складіть коло"
+
+msgid "Devre tahtaya eklendi · köşeden boyutlandırın"
+msgstr "Коло додано на дошку · розмір змінюється за кут"
+
+msgid "Çizim tahtaya eklendi · köşeden boyutlandırın"
+msgstr "Малюнок додано на дошку · розмір змінюється за кут"
+
+msgid "Önce hız ya da yükseklik verin"
+msgstr "Спершу задайте швидкість або висоту"
+
+msgid "Denklem tahtaya eklendi · sürükleyerek taşıyın"
+msgstr "Рівняння додано на дошку · перетягніть, щоб перемістити"
+
+msgid "Önce denklemi düzeltin: denkleştirilemedi"
+msgstr "Спершу виправте рівняння: його не можна зрівняти"
+
+msgid "Molekül tahtaya eklendi · sürükleyerek taşıyın"
+msgstr "Молекулу додано на дошку · перетягніть, щоб перемістити"
+
+msgid "Atom modeli tahtaya eklendi · sürükleyerek taşıyın"
+msgstr "Модель атома додано на дошку · перетягніть, щоб перемістити"
+
+msgid "Okundu: y = {}"
+msgstr "Прочитано: y = {}"
+
+msgid "Okundu: {} · tuşlarla düzeltin"
+msgstr "Прочитано: {} · виправте клавішами"
+
+msgid "Çerçevede yazı bulunamadı"
+msgstr "У рамці не знайдено напису"
+
+msgid "Çerçeve PDF sayfasının dışında"
+msgstr "Рамка поза сторінкою PDF"
+
+msgid "Alan yeni sayfaya alındı · köşelerden boyutlandırın"
+msgstr "Ділянку розміщено на новій сторінці · розмір змінюється за кути"
+
+msgid "Deney tüpü"
+msgstr "Пробірка"
+
+msgid "Beher"
+msgstr "Хімічна склянка"
+
+msgid "Erlenmayer"
+msgstr "Конічна колба"
+
+msgid "Balon joje"
+msgstr "Мірна колба"
+
+msgid "Dereceli silindir"
+msgstr "Мірний циліндр"
+
+msgid "Büret"
+msgstr "Бюретка"
+
+msgid "Pipet"
+msgstr "Піпетка"
+
+msgid "Huni"
+msgstr "Лійка"
+
+msgid "Ayırma hunisi"
+msgstr "Ділильна лійка"
+
+msgid "Bunsen beki"
+msgstr "Пальник Бунзена"
+
+msgid "Üç ayak ve tel kafes"
+msgstr "Триніжок із сіткою"
+
+msgid "Termometre"
+msgstr "Термометр"
+
+msgid "Damlalık"
+msgstr "Крапельниця"
+
+msgid "Petri kabı"
+msgstr "Чашка Петрі"
+
+msgid "Havan ve havaneli"
+msgstr "Ступка з товкачиком"
+
+msgid "Spor (destek)"
+msgstr "Штатив"
+
+msgid "Dibi yuvarlak balon"
+msgstr "Круглодонна колба"
+
+msgid "Titrasyon düzeneği"
+msgstr "Установка для титрування"
+
+msgid "Isıtma düzeneği"
+msgstr "Установка для нагрівання"
+
+msgid "Süzme düzeneği"
+msgstr "Установка для фільтрування"
+
+msgid "Laboratuvar malzemeleri"
+msgstr "Лабораторне обладнання"
+
+msgid "Sıvı düzeyi"
+msgstr "Рівень рідини"
+
+msgid "Adını altına yaz"
+msgstr "Підписати назву знизу"
+
+msgid "Tahta — Dijital Beyaz Tahta"
+msgstr "Tahta — цифрова дошка"
+
+msgid "xdg-open çalıştırılamadı"
+msgstr "не вдалося запустити xdg-open"
+
+msgid "BacakOS compositor'üne bağlanılamadı"
+msgstr "не вдалося під'єднатися до композитора BacakOS"
+
+msgid "pencereler alınamadı"
+msgstr "не вдалося отримати вікна"
+
+msgid "ekran görüntüsü alınamadı"
+msgstr "не вдалося зробити знімок екрана"
+
+msgid "{} açılamadı"
+msgstr "не вдалося відкрити: {}"
+
+msgid "PNG okunamadı"
+msgstr "не вдалося прочитати PNG"
+
+msgid "PNG çözülemedi"
+msgstr "не вдалося декодувати PNG"
+
+msgid "beklenmeyen PNG renk türü"
+msgstr "неочікуваний тип кольору PNG"
+
+msgid "Doğrusal"
+msgstr "Лінійна"
+
+msgid "Apolar"
+msgstr "Неполярна"
+
+msgid "HCl"
+msgstr "HCl"
+
+msgid "Hidrojen klorür"
+msgstr "Хлороводень"
+
+msgid "Polar"
+msgstr "Полярна"
+
+msgid "Kırık doğru (açısal)"
+msgstr "Кутова"
+
+msgid "sp³"
+msgstr "sp³"
+
+msgid "Amonyak"
+msgstr "Амоніак"
+
+msgid "Üçgen piramit"
+msgstr "Тригональна піраміда"
+
+msgid "Metan"
+msgstr "Метан"
+
+msgid "Düzgün dörtyüzlü"
+msgstr "Тетраедрична"
+
+msgid "Karbon dioksit"
+msgstr "Діоксид вуглецю"
+
+msgid "Berilyum klorür"
+msgstr "Хлорид берилію"
+
+msgid "Bor triflorür"
+msgstr "Трифторид бору"
+
+msgid "Düzlem üçgen"
+msgstr "Плоска тригональна"
+
+msgid "sp²"
+msgstr "sp²"
+
+msgid "Fosfor pentaklorür"
+msgstr "Пентахлорид фосфору"
+
+msgid "Üçgen çift piramit"
+msgstr "Тригональна біпіраміда"
+
+msgid "90° ve 120°"
+msgstr "90° і 120°"
+
+msgid "sp³d"
+msgstr "sp³d"
+
+msgid "Kükürt hekzaflorür"
+msgstr "Гексафторид сульфуру"
+
+msgid "Düzgün sekizyüzlü"
+msgstr "Октаедрична"
+
+msgid "sp³d²"
+msgstr "sp³d²"
+
+msgid "Eten (etilen)"
+msgstr "Етен (етилен)"
+
+msgid "Düzlem üçgen (her C)"
+msgstr "Плоска тригональна (кожен C)"
+
+msgid "Etin (asetilen)"
+msgstr "Етин (ацетилен)"
+
+msgid "Benzen"
+msgstr "Бензен"
+
+msgid "Düzlem altıgen"
+msgstr "Плоский шестикутник"
+
+msgid "NaCl"
+msgstr "NaCl"
+
+msgid "Sodyum klorür kristali"
+msgstr "Кристал хлориду натрію"
+
+msgid "Kübik örgü"
+msgstr "Кубічна ґратка"
+
+msgid "İyonik"
+msgstr "Йонна"
+
+msgid "Boşluk dolduran"
+msgstr "Об'ємна модель"
+
+msgid "Bağ açısı"
+msgstr "Валентний кут"
+
+msgid "Elektron çiftleri"
+msgstr "Електронні пари"
+
+msgid "Kendi kendine dön"
+msgstr "Обертати самостійно"
+
+msgid " ve "
+msgstr " і "
+
+msgid "Molekül"
+msgstr "Молекула"
+
+msgid "Döndürmek için sürükleyin"
+msgstr "Тягніть, щоб повернути"
+
+msgid "Geometri"
+msgstr "Геометрія"
+
+msgid "VSEPR"
+msgstr "VSEPR"
+
+msgid "Hibritleşme"
+msgstr "Гібридизація"
+
+msgid "Polarlık"
+msgstr "Полярність"
+
+msgid "Yeni Ay"
+msgstr "Новий місяць"
+
+msgid "İlk Dördün"
+msgstr "Перша чверть"
+
+msgid "Dolunay"
+msgstr "Повний місяць"
+
+msgid "Son Dördün"
+msgstr "Остання чверть"
+
+msgid "Hilal"
+msgstr "Серп Місяця"
+
+msgid "Şişkin Ay"
+msgstr "Опуклий Місяць"
+
+msgid "Evreler"
+msgstr "Фази"
+
+msgid "Eş zamanlı dönme"
+msgstr "Синхронне обертання"
+
+msgid "Tutulmalar"
+msgstr "Затемнення"
+
+msgid "Gelgit"
+msgstr "Припливи"
+
+msgid "Dönmeseydi"
+msgstr "Якби не обертався"
+
+msgid "Gölge adları"
+msgstr "Назви тіней"
+
+msgid "Güneş etkisi"
+msgstr "Вплив Сонця"
+
+msgid "(büyüyen)"
+msgstr "(зростає)"
+
+msgid "(küçülen)"
+msgstr "(спадає)"
+
+msgid "Ay'ın yaşı {} gün"
+msgstr "Вік Місяця, дні: {}"
+
+msgid "Güney yarım küreden"
+msgstr "З Південної півкулі"
+
+msgid "Türkiye'den görünüş"
+msgstr "Вигляд з Туреччини"
+
+msgid "dönmeseydi"
+msgstr "якби не обертався"
+
+msgid "Kırmızı işaret Ay'ın"
+msgstr "Червона позначка завжди"
+
+msgid "hep aynı yüzü."
+msgstr "на одному боці Місяця."
+
+msgid "Dolanma: 27,3 gün"
+msgstr "Обертання по орбіті: 27,3 дня"
+
+msgid "Dönme: 27,3 gün"
+msgstr "Обертання навколо осі: 27,3 дня"
+
+msgid "Süreler eşit: Dünya'dan"
+msgstr "Періоди рівні: із Землі завжди"
+
+msgid "hep aynı yüz görünür."
+msgstr "видно той самий бік."
+
+msgid "{} gün"
+msgstr "Дні: {}"
+
+msgid "Güneş tutulması (Yeni Ay)"
+msgstr "Сонячне затемнення (новий місяць)"
+
+msgid "Tam gölge"
+msgstr "Тінь"
+
+msgid "Yarı gölge"
+msgstr "Півтінь"
+
+msgid "Ay tutulması (Dolunay)"
+msgstr "Місячне затемнення (повний місяць)"
+
+msgid "Düğüm"
+msgstr "Вузол"
+
+msgid "Ay'ın yörüngesi (5° eğik)"
+msgstr "Орбіта Місяця (нахил 5°)"
+
+msgid "Dünya'nın yörünge düzlemi"
+msgstr "Площина орбіти Землі"
+
+msgid "Kabarma"
+msgstr "Приплив"
+
+msgid "Alçalma"
+msgstr "Відплив"
+
+msgid "{} - {} gün"
+msgstr "Дні: {} - {}"
+
+msgid "Ölçeksiz, abartılı"
+msgstr "Не в масштабі, перебільшено"
+
+msgid "{} · aydınlık %{}"
+msgstr "{} · освітлено {} %"
+
+msgid "Doğuş ≈ {} · en yüksek ≈ {}"
+msgstr "Схід ≈ {} · найвище ≈ {}"
+
+msgid "Batış ≈ {} (yaklaşık)"
+msgstr "Захід ≈ {} (приблизно)"
+
+msgid "Ay'ın hep yarısı aydınlıktır; Dünya'dan"
+msgstr "Половина Місяця завжди освітлена; яку її"
+
+msgid "bu yarının ne kadarı görünür, evreyi o"
+msgstr "частину видно із Землі, визначає фазу."
+
+msgid "belirler. Evreler 29,5 günde tekrarlanır."
+msgstr "Фази повторюються кожні 29,5 дня."
+
+msgid "Ay her gün ~50 dk geç doğar."
+msgstr "Місяць щодня сходить на ~50 хв пізніше."
+
+msgid "Yörüngede {} gün (27,3 günde bir tur)"
+msgstr "День обертання: {} (один оберт за 27,3 дня)"
+
+msgid "Ay kendi ekseni çevresinde de 27,3"
+msgstr "Місяць обертається і навколо своєї осі"
+
+msgid "günde döner: eş zamanlı dönme."
+msgstr "за 27,3 дня: синхронне обертання."
+
+msgid "Bu yüzden Ay'ın arka yüzü Dünya'dan"
+msgstr "Тому зворотний бік Місяця"
+
+msgid "hiç görülmez."
+msgstr "ніколи не видно із Землі."
+
+msgid "Evreler 29,5 günde tekrarlanır: bu sürede"
+msgstr "Фази повторюються кожні 29,5 дня: за цей час"
+
+msgid "Dünya da Güneş çevresinde ilerler."
+msgstr "і Земля рухається навколо Сонця."
+
+msgid "Ay, yörünge düzleminden {}° {}"
+msgstr "Місяць і площина орбіти: {}° {}"
+
+msgid "yukarıda"
+msgstr "вище"
+
+msgid "aşağıda"
+msgstr "нижче"
+
+msgid "(düğümde)"
+msgstr "(у вузлі)"
+
+msgid "Yeni Ay: {}"
+msgstr "Новий місяць: {}"
+
+msgid "Dolunay: {}"
+msgstr "Повний місяць: {}"
+
+msgid "Ay'ın yörüngesi 5° eğik olduğundan çoğu"
+msgstr "Орбіта Місяця нахилена на 5°, тому здебільшого"
+
+msgid "Yeni Ay ve Dolunay'da Ay gölgenin altından"
+msgstr "в новий і повний місяць він проходить нижче"
+
+msgid "ya da üstünden geçer. Tutulma için Ay"
+msgstr "або вище тіні. Для затемнення Місяць має"
+
+msgid "düğüm noktalarından birine yakın olmalı."
+msgstr "бути близько до одного з вузлів."
+
+msgid "En büyük gelgit: Ay ve Güneş aynı doğrultuda"
+msgstr "Сизигійний приплив: Місяць і Сонце на одній лінії"
+
+msgid "En küçük gelgit: Ay ve Güneş dik açıda"
+msgstr "Квадратурний приплив: Місяць і Сонце під прямим кутом"
+
+msgid "Ara gelgit"
+msgstr "Проміжний приплив"
+
+msgid "Ay'ın çekimi Dünya'nın iki yanında"
+msgstr "Тяжіння Місяця піднімає воду з двох боків"
+
+msgid "suyu kabartır: günde 2 kabarma, 2 alçalma"
+msgstr "Землі: 2 припливи і 2 відпливи на добу"
+
+msgid "(yaklaşık 12 sa 25 dk arayla)."
+msgstr "(приблизно через 12 год 25 хв)."
+
+msgid "Güneş'in etkisi Ay'ınkinin yarısı kadardır."
+msgstr "Вплив Сонця вдвічі слабший, ніж Місяця."
+
+msgid "Gelgit her gün ~50 dk gecikir."
+msgstr "Припливи щодня запізнюються на ~50 хв."
+
+msgid "Gün {}"
+msgstr "День {}"
+
+msgid "Ay'ın yaşı {}"
+msgstr "Вік Місяця {}"
+
+msgid "Yükseklik {}°"
+msgstr "Висота {}°"
+
+msgid "Ay'ın hareketleri"
+msgstr "Рухи Місяця"
+
+msgid "tutulma olmaz"
+msgstr "затемнення немає"
+
+msgid "tam Güneş tutulması"
+msgstr "повне сонячне затемнення"
+
+msgid "parçalı Güneş tutulması"
+msgstr "часткове сонячне затемнення"
+
+msgid "tam Ay tutulması"
+msgstr "повне місячне затемнення"
+
+msgid "parçalı Ay tutulması"
+msgstr "часткове місячне затемнення"
+
+msgid "yarı gölge tutulması"
+msgstr "півтіньове затемнення"
+
+msgid "Güneş"
+msgstr "Сонце"
+
+msgid "Serbest düşme"
+msgstr "Вільне падіння"
+
+msgid "Düşey atış"
+msgstr "Вертикальний кидок"
+
+msgid "Yatay atış"
+msgstr "Горизонтальний кидок"
+
+msgid "Eğik atış"
+msgstr "Кидок під кутом"
+
+msgid "Mars"
+msgstr "Марс"
+
+msgid "Jüpiter"
+msgstr "Юпітер"
+
+msgid "Hız ya da yükseklik verin"
+msgstr "Задайте швидкість або висоту"
+
+msgid "Atış hareketleri"
+msgstr "Рух кинутого тіла"
+
+msgid "×{} hızlı"
+msgstr "швидкість ×{}"
+
+msgid "Gezegen: {}  (g = {} m/s²)"
+msgstr "Планета: {}  (g = {} м/с²)"
+
+msgid "Uçuş süresi: {} s"
+msgstr "Час польоту: {} с"
+
+msgid "Menzil: {} m"
+msgstr "Дальність: {} м"
+
+msgid "En yüksek nokta: {} m"
+msgstr "Найвища точка: {} м"
+
+msgid "Yere çarpma hızı: {} m/s"
+msgstr "Швидкість удару: {} м/с"
+
+msgid "Hız vektörleri"
+msgstr "Вектори швидкості"
+
+msgid "Eşit zaman"
+msgstr "Рівні проміжки"
+
+msgid "Grafikler"
+msgstr "Графіки"
+
+msgid "Önceki tahta"
+msgstr "Попередня дошка"
+
+msgid "Yedek · {}"
+msgstr "Копія · {}"
+
+msgid "Aç"
+msgstr "Відкрити"
+
+msgid "PDF bulunamadı"
+msgstr "PDF не знайдено"
+
+msgid "Belgeler, İndirilenler, Masaüstü ve USB bellekte aranır"
+msgstr "Пошук ведеться в Документах, Завантаженнях, на Стільниці та USB-носіях"
+
+msgid "Belgeler"
+msgstr "Документи"
+
+msgid "İndirilenler"
+msgstr "Завантаження"
+
+msgid "Masaüstü"
+msgstr "Стільниця"
+
+msgid "USB: {}"
+msgstr "USB: {}"
+
+msgid "Düz ayna"
+msgstr "Плоске дзеркало"
+
+msgid "Çukur ayna"
+msgstr "Увігнуте дзеркало"
+
+msgid "Tümsek ayna"
+msgstr "Опукле дзеркало"
+
+msgid "İnce kenarlı mercek"
+msgstr "Збиральна лінза"
+
+msgid "Kalın kenarlı mercek"
+msgstr "Розсіювальна лінза"
+
+msgid "Kırılma"
+msgstr "Заломлення"
+
+msgid "Hava"
+msgstr "Повітря"
+
+msgid "Cam"
+msgstr "Скло"
+
+msgid "Elmas"
+msgstr "Алмаз"
+
+msgid "Görüntü oluşmaz (ışınlar paralel)"
+msgstr "Зображення немає (промені паралельні)"
+
+msgid "cisimle aynı boyda"
+msgstr "дорівнює предмету"
+
+msgid "cisimden büyük"
+msgstr "більше за предмет"
+
+msgid "cisimden küçük"
+msgstr "менше за предмет"
+
+msgid "Gerçek"
+msgstr "Дійсне"
+
+msgid "Sanal"
+msgstr "Уявне"
+
+msgid "düz"
+msgstr "пряме"
+
+msgid "Görüntü çerçevenin dışında"
+msgstr "Зображення поза рамкою"
+
+msgid "Tam yansıma"
+msgstr "Повне відбивання"
+
+msgid "Kırılma açısı: θ_2 = {}°"
+msgstr "Кут заломлення: θ_2 = {}°"
+
+msgid "Çok yoğun ortama geçiyor: normale yaklaşır"
+msgstr "У густіше середовище: промінь наближається до нормалі"
+
+msgid "Az yoğun ortama geçiyor: normalden uzaklaşır"
+msgstr "У рідше середовище: промінь віддаляється від нормалі"
+
+msgid "Aynı ortam: kırılmadan geçer"
+msgstr "Те саме середовище: проходить без заломлення"
+
+msgid "Tam yansıma: ışın kırılmadan geri döner"
+msgstr "Повне відбивання: промінь повертається без заломлення"
+
+msgid "Sınır açısı: θ_s = {}°"
+msgstr "Граничний кут: θ_c = {}°"
+
+msgid "Sınır açısı yok (ışık çok yoğun ortama geçiyor)"
+msgstr "Граничного кута немає (світло входить у густіше середовище)"
+
+msgid "Cisim odakta: görüntü oluşmaz,"
+msgstr "Предмет у фокусі: зображення немає,"
+
+msgid "yansıyan/kırılan ışınlar paraleldir."
+msgstr "відбиті/заломлені промені паралельні."
+
+msgid "Görüntü uzaklığı: d' = {} cm"
+msgstr "Відстань до зображення: d' = {} см"
+
+msgid "Görüntü boyu: h' = {} cm"
+msgstr "Розмір зображення: h' = {} см"
+
+msgid "Büyütme: {}"
+msgstr "Збільшення: {}"
+
+msgid "Optik"
+msgstr "Оптика"
+
+msgid "Gelen ışını parmakla döndürün"
+msgstr "Повертайте падаючий промінь пальцем"
+
+msgid "Cismi gövdesinden ya da ucundan sürükleyin"
+msgstr "Тягніть предмет за середину або за вершину"
+
+msgid "Üst ortam"
+msgstr "Верхнє середовище"
+
+msgid "Alt ortam"
+msgstr "Нижнє середовище"
+
+msgid "Düz aynada odak yoktur"
+msgstr "Плоске дзеркало не має фокуса"
+
+msgid "Işınlar"
+msgstr "Промені"
+
+msgid "sayfa sayısı okunamadı"
+msgstr "не вдалося прочитати кількість сторінок"
+
+msgid "sayfa {} yüklenemedi"
+msgstr "не вдалося завантажити сторінку {}"
+
+msgid "sayfa {} render edilemedi"
+msgstr "не вдалося відобразити сторінку {}"
+
+msgid "PDF yolu UTF-8 değil"
+msgstr "шлях до PDF не в UTF-8"
+
+msgid "sayfa yüklenemedi"
+msgstr "не вдалося завантажити сторінку"
+
+msgid "sayfa boyutu okunamadı"
+msgstr "не вдалося прочитати розмір сторінки"
+
+msgid "boş bölge"
+msgstr "порожня ділянка"
+
+msgid "bölge çizilemedi"
+msgstr "не вдалося намалювати ділянку"
+
+msgid "Sınıflar"
+msgstr "Класи"
+
+msgid "Metal / ametal"
+msgstr "Метал / неметал"
+
+msgid "Bloklar"
+msgstr "Блоки"
+
+msgid "s bloku"
+msgstr "s-блок"
+
+msgid "p bloku"
+msgstr "p-блок"
+
+msgid "d bloku"
+msgstr "d-блок"
+
+msgid "f bloku"
+msgstr "f-блок"
+
+msgid "{} ({}) · {}. periyot"
+msgstr "{} ({}) · період {}"
+
+msgid "{} · {}. periyot"
+msgstr "{} · період {}"
+
+msgid "Lantanitler"
+msgstr "Лантаноїди"
+
+msgid "Aktinitler"
+msgstr "Актиноїди"
+
+msgid "Atom numarası"
+msgstr "Атомний номер"
+
+msgid "Atom kütlesi"
+msgstr "Атомна маса"
+
+msgid "Grup"
+msgstr "Група"
+
+msgid "Blok"
+msgstr "Блок"
+
+msgid "Hal (25 °C)"
+msgstr "Стан (25 °C)"
+
+msgid "Bilinmiyor"
+msgstr "Невідомо"
+
+msgid "Elektronegatiflik"
+msgstr "Електронегативність"
+
+msgid "Proton / nötron"
+msgstr "Протони / нейтрони"
+
+msgid "Periyodik tablo"
+msgstr "Періодична таблиця"
+
+msgid "Elektron dizilimi"
+msgstr "Електронна конфігурація"
+
+msgid "{} oluşturulamadı"
+msgstr "не вдалося створити {}"
+
+msgid "{} okunamadı"
+msgstr "не вдалося прочитати {}"
+
+msgid "tahta.bin açılamadı"
+msgstr "не вдалося відкрити tahta.bin"
+
+msgid "{} yazılamadı"
+msgstr "не вдалося записати {}"
+
+msgid "tahta dosyası değil ya da desteklenmeyen sürüm"
+msgstr "це не файл дошки або версія не підтримується"
+
+msgid "dosya beklenenden kısa"
+msgstr "файл коротший, ніж очікувалося"
+
+msgid "Türkiye 1990"
+msgstr "Туреччина 1990"
+
+msgid "Türkiye 2023"
+msgstr "Туреччина 2023"
+
+msgid "Niger"
+msgstr "Нігер"
+
+msgid "Hindistan"
+msgstr "Індія"
+
+msgid "Almanya"
+msgstr "Німеччина"
+
+msgid "Japonya"
+msgstr "Японія"
+
+msgid "Genişleyen piramit (genç nüfus)"
+msgstr "Розширювана піраміда (молоде населення)"
+
+msgid "Daralan piramit (yaşlı nüfus)"
+msgstr "Звужувана піраміда (літнє населення)"
+
+msgid "Geçiş: taban daralmaya başlamış"
+msgstr "Перехід: основа почала звужуватися"
+
+msgid "Durağan piramit"
+msgstr "Стаціонарна піраміда"
+
+msgid "1. evre: yüksek durağan"
+msgstr "Фаза 1: висока стаціонарна"
+
+msgid "Doğum ve ölüm çok yüksek, nüfus yavaş artar."
+msgstr "Народжуваність і смертність дуже високі, населення зростає повільно."
+
+msgid "2. evre: erken genişleme"
+msgstr "Фаза 2: раннє зростання"
+
+msgid "Sağlık ve beslenme iyileşir, ölüm hızla düşer."
+msgstr "Здоров'я і харчування поліпшуються, смертність швидко падає."
+
+msgid "3. evre: geç genişleme"
+msgstr "Фаза 3: пізнє зростання"
+
+msgid "Kentleşme, eğitim: doğum da düşmeye başlar."
+msgstr "Урбанізація, освіта: народжуваність теж починає падати."
+
+msgid "4. evre: düşük durağan"
+msgstr "Фаза 4: низька стаціонарна"
+
+msgid "Doğum ve ölüm düşük, nüfus artışı durur."
+msgstr "Народжуваність і смертність низькі, зростання припиняється."
+
+msgid "5. evre: azalma"
+msgstr "Фаза 5: спад"
+
+msgid "Doğum ölümün altına iner, nüfus yaşlanır, azalır."
+msgstr "Народжуваність нижча за смертність, населення старіє і меншає."
+
+msgid "{} nüfus piramidi"
+msgstr "Піраміда населення: {}"
+
+msgid "Demografik dönüşüm"
+msgstr "Демографічний перехід"
+
+msgid "{} (düzenlendi)"
+msgstr "{} (змінено)"
+
+msgid "%{}"
+msgstr "{} %"
+
+msgid "Doğum hızı"
+msgstr "Народжуваність"
+
+msgid "Ölüm hızı"
+msgstr "Смертність"
+
+msgid "Nüfus"
+msgstr "Населення"
+
+msgid "doğum"
+msgstr "народження"
+
+msgid "ölüm"
+msgstr "смерті"
+
+msgid "nüfus"
+msgstr "населення"
+
+msgid "Genç (0-14) %{} · yaşlı (65+) %{}"
+msgstr "Молоді (0-14) {} % · літні (65+) {} %"
+
+msgid "Çalışma çağı (15-64) %{}"
+msgstr "Працездатні (15-64) {} %"
+
+msgid "Bağımlılık oranı: {} (100 çalışana)"
+msgstr "Демографічне навантаження: {} (на 100 працездатних)"
+
+msgid "Ortanca yaş ≈ {}"
+msgstr "Медіанний вік ≈ {}"
+
+msgid "Yaklaşık değerler."
+msgstr "Приблизні значення."
+
+msgid "Çubuğu parmakla uzatın ya da kısaltın."
+msgstr "Подовжте або вкоротіть смугу пальцем."
+
+msgid "Doğum hızı ‰{} · ölüm hızı ‰{}"
+msgstr "Народжуваність {} ‰ · смертність {} ‰"
+
+msgid "Doğal artış ‰{} (%{})"
+msgstr "Природний приріст {} ‰ ({} %)"
+
+msgid "Sağdaki şematik piramit bu hızlardan üretildi."
+msgstr "Схему піраміди праворуч побудовано за цими показниками."
+
+msgid "Türkiye bugün 3. evreden 4. evreye"
+msgstr "Туреччина зараз переходить із фази 3 до"
+
+msgid "geçmektedir; Japonya 5. evrededir."
+msgstr "фази 4; Японія перебуває у фазі 5."
+
+msgid "Nüfus piramidi"
+msgstr "Піраміда населення"
+
+msgid "Evre {}"
+msgstr "Фаза {}"
+
+msgid "Düzenle: açık"
+msgstr "Редагування: увімк."
+
+msgid "Erkek %"
+msgstr "Чоловіки %"
+
+msgid "Kadın %"
+msgstr "Жінки %"
+
+msgid "Parantez kapanmamış"
+msgstr "Незакрита дужка"
+
+msgid "Fazla kapanan parantez"
+msgstr "Зайва закривальна дужка"
+
+msgid "Bilinmeyen element: {}"
+msgstr "Невідомий елемент: {}"
+
+msgid "Formülde beklenmeyen işaret: {}"
+msgstr "Неочікуваний знак у формулі: {}"
+
+msgid "Boş formül"
+msgstr "Порожня формула"
+
+msgid "Birden çok ok (→) var"
+msgstr "Більше ніж одна стрілка (→)"
+
+msgid "Eksik madde (+ ya da → yanında boşluk)"
+msgstr "Немає речовини (порожнє місце біля + або →)"
+
+msgid "{} yalnız bir tarafta var"
+msgstr "{} є лише з одного боку"
+
+msgid "Denkleştirilemedi"
+msgstr "Не можна зрівняти"
+
+msgid "Tek bir denkleştirme yok (madde fazla)"
+msgstr "Немає однозначного розв'язку (забагато речовин)"
+
+msgid "Tepkime denkleştirme ve mol hesabı"
+msgstr "Зрівнювання реакцій і розрахунок молів"
+
+msgid "Denk ✓  "
+msgstr "Зрівняно ✓  "
+
+msgid "Denklemi yazın ya da hazır bir tepkime seçin, sonra Denkleştir'e dokunun."
+msgstr "Введіть рівняння або виберіть готову реакцію, потім торкніться «Зрівняти»."
+
+msgid "Denkleştir"
+msgstr "Зрівняти"
+
+msgid "Mol hesabı"
+msgstr "Розрахунок молів"
+
+msgid "Madde"
+msgstr "Речовина"
+
+msgid "kütle (g)"
+msgstr "маса (г)"
+
+msgid "Miktarı bilinen maddeye dokunup değeri yazın."
+msgstr "Торкніться речовини з відомою кількістю і введіть значення."
+
+msgid "Önce denklemi denkleştirin."
+msgstr "Спершу зрівняйте рівняння."
+
+msgid "Küp"
+msgstr "Куб"
+
+msgid "Dikdörtgenler pr."
+msgstr "Паралелепіпед"
+
+msgid "Üçgen prizma"
+msgstr "Трикутна призма"
+
+msgid "Altıgen prizma"
+msgstr "Шестикутна призма"
+
+msgid "Kare piramit"
+msgstr "Квадратна піраміда"
+
+msgid "Dörtyüzlü"
+msgstr "Тетраедр"
+
+msgid "Silindir"
+msgstr "Циліндр"
+
+msgid "Koni"
+msgstr "Конус"
+
+msgid "Küre"
+msgstr "Куля"
+
+msgid "Yatay kesit"
+msgstr "Горизонтальний переріз"
+
+msgid "Dikey kesit"
+msgstr "Вертикальний переріз"
+
+msgid "Kesiti kaldır"
+msgstr "Прибрати переріз"
+
+msgid "Harfler"
+msgstr "Літери"
+
+msgid "ABCDEFGHIJKL"
+msgstr "ABCDEFGHIJKL"
+
+msgid "Eşkenar üçgen"
+msgstr "Рівносторонній трикутник"
+
+msgid "İkizkenar dik üçgen"
+msgstr "Рівнобедрений прямокутний трикутник"
+
+msgid "İkizkenar üçgen"
+msgstr "Рівнобедрений трикутник"
+
+msgid "Dik üçgen"
+msgstr "Прямокутний трикутник"
+
+msgid "Çeşitkenar üçgen"
+msgstr "Різносторонній трикутник"
+
+msgid "Kare"
+msgstr "Квадрат"
+
+msgid "Dikdörtgen"
+msgstr "Прямокутник"
+
+msgid "Eşkenar dörtgen"
+msgstr "Ромб"
+
+msgid "Yamuk"
+msgstr "Трапеція"
+
+msgid "Dörtgen"
+msgstr "Чотирикутник"
+
+msgid "beşgen"
+msgstr "п'ятикутник"
+
+msgid "altıgen"
+msgstr "шестикутник"
+
+msgid "{}-gen"
+msgstr "{}-кутник"
+
+msgid "Düzgün {}"
+msgstr "Правильний {}"
+
+msgid "Bu üç nokta bir doğru üzerinde, başka nokta seçin"
+msgstr "Ці три точки лежать на одній прямій, виберіть іншу"
+
+msgid "Daire"
+msgstr "Круг"
+
+msgid "Elips parçası"
+msgstr "Частина еліпса"
+
+msgid "Elips"
+msgstr "Еліпс"
+
+msgid "Parabol"
+msgstr "Парабола"
+
+msgid "Hiperbol"
+msgstr "Гіпербола"
+
+msgid "Cisim ve kesit"
+msgstr "Тіла і перерізи"
+
+msgid "Düzlem"
+msgstr "Площина"
+
+msgid "Sürükle: döndür · Kenara dokun: kesit noktası (3 nokta)"
+msgstr "Тягнути: обертати · Торкнутися ребра: точка перерізу (3 точки)"
+
+msgid "Kesit yok"
+msgstr "Перерізу немає"
+
+msgid "Gerçek şekil"
+msgstr "Справжня форма"
+
+msgid "Sayfa {}"
+msgstr "Сторінка {}"
+
+msgid "Kalem"
+msgstr "Перо"
+
+msgid "El (kaydır)"
+msgstr "Рука (зсув)"
+
+msgid "Silgi · tekrar dokun: nesne silgisi"
+msgstr "Гумка · ще раз: гумка об'єктів"
+
+msgid "Nesne silgisi · tekrar dokun: silgi"
+msgstr "Гумка об'єктів · ще раз: гумка"
+
+msgid "Pergel"
+msgstr "Циркуль"
+
+msgid "Kalem türü: tükenmez"
+msgstr "Тип пера: кулькова ручка"
+
+msgid "Kalem türü: kaligrafi"
+msgstr "Тип пера: каліграфія"
+
+msgid "Kalem türü: fosforlu"
+msgstr "Тип пера: маркер"
+
+msgid "Kalem türü: lazer işaretçi"
+msgstr "Тип пера: лазерна указка"
+
+msgid "Renk"
+msgstr "Колір"
+
+msgid "Geri al"
+msgstr "Скасувати дію"
+
+msgid "Yinele"
+msgstr "Повторити"
+
+msgid "Çift bölge"
+msgstr "Розділена ділянка"
+
+msgid "Cetvel"
+msgstr "Лінійка"
+
+msgid "Gönye"
+msgstr "Косинець"
+
+msgid "İletki"
+msgstr "Транспортир"
+
+msgid "Hesap makinesi"
+msgstr "Калькулятор"
+
+msgid "Kronometre"
+msgstr "Секундомір"
+
+msgid "Zar"
+msgstr "Кубик"
+
+msgid "Spot ışığı"
+msgstr "Прожектор"
+
+msgid "Büyüteç"
+msgstr "Лупа"
+
+msgid "Metin"
+msgstr "Текст"
+
+msgid "Fonksiyon grafiği"
+msgstr "Графік функції"
+
+msgid "3D cisim ve kesit"
+msgstr "3D-тіла і перерізи"
+
+msgid "Tepkime denkleştirme"
+msgstr "Зрівнювання реакцій"
+
+msgid "Laboratuvar"
+msgstr "Лабораторія"
+
+msgid "Atış hareketi"
+msgstr "Рух кинутого тіла"
+
+msgid "Dalgalar ve titreşim"
+msgstr "Хвилі і коливання"
+
+msgid "Harita ve topoğrafya"
+msgstr "Карти і топографія"
+
+msgid "Sor (yapay zekâ)"
+msgstr "Запитати (штучний інтелект)"
+
+msgid "EBA'yı tarayıcıda aç"
+msgstr "Відкрити EBA в браузері"
+
+msgid "Ekranı tahtaya al"
+msgstr "Перенести екран на дошку"
+
+msgid "PDF alanını yeni sayfaya al"
+msgstr "Розмістити ділянку PDF на новій сторінці"
+
+msgid "Zemin"
+msgstr "Тло"
+
+msgid "Önceki sayfa"
+msgstr "Попередня сторінка"
+
+msgid "Sonraki sayfa"
+msgstr "Наступна сторінка"
+
+msgid "Sayfa"
+msgstr "Сторінка"
+
+msgid "Bu sayfayı sil"
+msgstr "Видалити цю сторінку"
+
+msgid "PDF olarak kaydet"
+msgstr "Зберегти як PDF"
+
+msgid "Masaüstüne dön"
+msgstr "Повернутися на стільницю"
+
+msgid "Hakkında"
+msgstr "Про програму"
+
+msgid "Geometri: cetvel, gönye, iletki"
+msgstr "Геометрія: лінійка, косинець, транспортир"
+
+msgid "Etkinlik: hesap makinesi, kronometre, zar"
+msgstr "Заняття: калькулятор, секундомір, кубик"
+
+msgid "Odak: spot ışığı, büyüteç"
+msgstr "Фокус: прожектор, лупа"
+
+msgid "Kimya"
+msgstr "Хімія"
+
+msgid "Fizik"
+msgstr "Фізика"
+
+msgid "Coğrafya"
+msgstr "Географія"
+
+msgid "Sayfa ve dosya"
+msgstr "Сторінка і файл"
+
+msgid "Tepe"
+msgstr "Пагорб"
+
+msgid "Boyun (geçit)"
+msgstr "Сідловина (перевал)"
+
+msgid "Sırt"
+msgstr "Хребет"
+
+msgid "Vadi ve akarsu"
+msgstr "Долина і річка"
+
+msgid "Plato"
+msgstr "Плато"
+
+msgid "Volkan ve krater"
+msgstr "Вулкан і кратер"
+
+msgid "Kıyı"
+msgstr "Узбережжя"
+
+msgid "Çukur (dolin)"
+msgstr "Западина (лійка)"
+
+msgid "Plan"
+msgstr "План"
+
+msgid "Büyük ölçekli harita"
+msgstr "Великомасштабна карта"
+
+msgid "Orta ölçekli harita"
+msgstr "Середньомасштабна карта"
+
+msgid "Küçük ölçekli harita"
+msgstr "Дрібномасштабна карта"
+
+msgid "Eş yükselti ve profil"
+msgstr "Горизонталі і профіль"
+
+msgid "Ölçek"
+msgstr "Масштаб"
+
+msgid "Harita"
+msgstr "Карта"
+
+msgid "Aralık {} m"
+msgstr "Інтервал {} м"
+
+msgid "Harita {} cm"
+msgstr "Карта {} см"
+
+msgid "Akarsu"
+msgstr "Річка"
+
+msgid "Deniz"
+msgstr "Море"
+
+msgid "Alçak kıyı"
+msgstr "Низький берег"
+
+msgid "Falez"
+msgstr "Кліф"
+
+msgid "Ölçek 1/{}   Eş yükselti aralığı {} m"
+msgstr "Масштаб 1/{}   Переріз рельєфу {} м"
+
+msgid "Profil A-B (dikey abartma ×{})"
+msgstr "Профіль A-B (вертикальне збільшення ×{})"
+
+msgid "Kesir ölçek 1/{}"
+msgstr "Числовий масштаб 1/{}"
+
+msgid "Haritada 1 cm = gerçekte {} cm = {}"
+msgstr "1 см на карті = {} см на місцевості = {}"
+
+msgid "Çizgi ölçek (1 bölme = 1 cm)"
+msgstr "Лінійний масштаб (1 поділка = 1 см)"
+
+msgid " (küçültülmüş)"
+msgstr " (зменшено)"
+
+msgid "Haritada {} cm{}"
+msgstr "{} см на карті{}"
+
+msgid "Gerçek uzunluk = {} cm × {} = {}"
+msgstr "Справжня довжина = {} см × {} = {}"
+
+msgid "Büyük ölçekli"
+msgstr "Великий масштаб"
+
+msgid "Orta"
+msgstr "Середній"
+
+msgid "Küçük ölçekli"
+msgstr "Дрібний масштаб"
+
+msgid "← ayrıntı artar"
+msgstr "← більше деталей"
+
+msgid "gösterilen alan genişler →"
+msgstr "більша площа →"
+
+msgid "Türkiye doğu-batı yaklaşık 1.565 km: bu ölçekte haritada {}"
+msgstr "Туреччина зі сходу на захід — близько 1565 км: у цьому масштабі {} на карті"
+
+msgid "A {} · B {} · fark {} m"
+msgstr "A {} · B {} · різниця {} м"
+
+msgid "AB haritada {} cm → gerçekte {}"
+msgstr "AB на карті {} см → на місцевості {}"
+
+msgid "Ortalama eğim = {} / {} = %{}"
+msgstr "Середній нахил = {} / {} = {} %"
+
+msgid "Profilde en yüksek nokta: {} m"
+msgstr "Найвища точка профілю: {} м"
+
+msgid "A'dan B görülür."
+msgstr "B видно з A."
+
+msgid "A'dan B görülmez (arada yükselti var)."
+msgstr "B не видно з A (між ними височина)."
+
+msgid "Haritada 1 cm² = gerçekte {}"
+msgstr "1 см² на карті = {} на місцевості"
+
+msgid "Payda küçüldükçe ölçek büyür,"
+msgstr "Що менший знаменник, то більший масштаб:"
+
+msgid "ayrıntı artar, gösterilen alan küçülür."
+msgstr "більше деталей, менша площа."
+
+msgid "Gerçek = Harita × Payda"
+msgstr "Місцевість = Карта × Знаменник"
+
+msgid "Renkli"
+msgstr "Кольорова"
+
+msgid "Yükselti değerleri"
+msgstr "Значення висот"
+
+msgid "Hazır ölçeklere ya da kaydırıcıya dokunun"
+msgstr "Торкніться готового масштабу або повзунка"
+
+msgid "Periyodik dalga"
+msgstr "Періодична хвиля"
+
+msgid "Atma ve yansıma"
+msgstr "Імпульс і відбивання"
+
+msgid "Su dalgası girişimi"
+msgstr "Інтерференція хвиль на воді"
+
+msgid "Yay–kütle"
+msgstr "Пружина–маса"
+
+msgid "Basit sarkaç"
+msgstr "Простий маятник"
+
+msgid "Duran dalga"
+msgstr "Стояча хвиля"
+
+msgid "Parçacık"
+msgstr "Частинка"
+
+msgid "Sabit uç"
+msgstr "Закріплений кінець"
+
+msgid "Serbest uç"
+msgstr "Вільний кінець"
+
+msgid "Düğüm çizgileri"
+msgstr "Вузлові лінії"
+
+msgid "Enerji"
+msgstr "Енергія"
+
+msgid "Ay (g = 1,6)"
+msgstr "Місяць (g = 1,6)"
+
+msgid "Dünya (g = 9,8)"
+msgstr "Земля (g = 9,8)"
+
+msgid "Zarf"
+msgstr "Обвідна"
+
+msgid "Gelen atma"
+msgstr "Падаючий імпульс"
+
+msgid "Yansıyan atma"
+msgstr "Відбитий імпульс"
+
+msgid "{} düğüm çizgisi"
+msgstr "Вузлові лінії: {}"
+
+msgid "{} katar çizgisi"
+msgstr "Лінії пучностей: {}"
+
+msgid "Hız: v = λ·f = {} m/s"
+msgstr "Швидкість: v = λ·f = {} м/с"
+
+msgid "Periyot: T = 1/f = {} s"
+msgstr "Період: T = 1/f = {} с"
+
+msgid "Enine dalga: parçacıklar yukarı aşağı"
+msgstr "Поперечна хвиля: частинки коливаються вгору"
+
+msgid "titreşir, dalga sağa ilerler."
+msgstr "і вниз, хвиля рухається праворуч."
+
+msgid "Atmanın hızı: v = {} m/s"
+msgstr "Швидкість імпульсу: v = {} м/с"
+
+msgid "Sabit uçtan yansıyan atma ters döner."
+msgstr "На закріпленому кінці імпульс перевертається."
+
+msgid "Serbest uçtan yansıyan atma düz döner."
+msgstr "На вільному кінці імпульс не перевертається."
+
+msgid "Yansımada hız, genişlik ve genlik"
+msgstr "Швидкість, ширина й амплітуда не змінюються;"
+
+msgid "değişmez; üst üste binen atmalar toplanır."
+msgstr "накладені імпульси додаються."
+
+msgid "Dalga hızı: v = λ·f = {} cm/s"
+msgstr "Швидкість хвилі: v = λ·f = {} см/с"
+
+msgid "Düğüm çizgisi: {}   Katar çizgisi: {}"
+msgstr "Вузлові лінії: {}   Лінії пучностей: {}"
+
+msgid "Düğüm: |K_1P − K_2P| = (n − 1/2)λ"
+msgstr "Вузол: |K_1P − K_2P| = (n − 1/2)λ"
+
+msgid "Katar: |K_1P − K_2P| = nλ"
+msgstr "Пучність: |K_1P − K_2P| = nλ"
+
+msgid "Frekans: f = {} Hz"
+msgstr "Частота: f = {} Гц"
+
+msgid "v_{{max}} = Aω = {} m/s"
+msgstr "v_{{max}} = Aω = {} m/s"
+
+msgid "Enerji: E = kA^2/2 = {} J"
+msgstr "Енергія: E = kA^2/2 = {} Дж"
+
+msgid "Periyot kütleye ve (küçük açılarda)"
+msgstr "Період не залежить від маси і (за малих"
+
+msgid "genliğe bağlı değildir."
+msgstr "кутів) від амплітуди."
+
+msgid "Frekans: f = n·v/2L = {} Hz"
+msgstr "Частота: f = n·v/2L = {} Гц"
+
+msgid "Düğüm (D): {}   Karın (K): {}"
+msgstr "Вузли (D): {}   Пучності (K): {}"
+
+msgid "Görüntü yavaşlatılmıştır."
+msgstr "Показано сповільнено."
+
+msgid "kuzey"
+msgstr "північ"
+
+msgid "kuzeye"
+msgstr "на північ"
+
+msgid "statik"
+msgstr "статична"
+
+msgid "kinetik"
+msgstr "ковзання"
+
+msgid "sabit"
+msgstr "стале"
+
+msgid "ters"
+msgstr "перевернуте"
+
+msgid "normal"
+msgstr "нормаль"
+
+msgid "evre"
+msgstr "фаза"
+
+msgid "yedigen"
+msgstr "семикутник"
+
+msgid "sekizgen"
+msgstr "восьмикутник"
+
+msgid "deniz"
+msgstr "море"
+
+msgid "Dijital Beyaz Tahta"
+msgstr "Цифрова дошка"
+
+msgid "GPU hızlandırmalı, düşük gecikmeli dijital beyaz tahta"
+msgstr "Цифрова дошка з прискоренням на GPU і малою затримкою"

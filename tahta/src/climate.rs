@@ -5,11 +5,12 @@
 //! whose values can be dragged by finger; and a mode comparing two places.
 //! "Tahtaya bas" stamps the graph (see `marks.rs`).
 
+use bacak_dil::trt;
 use glam::Vec2;
 
 use crate::font_atlas::{FontAtlas, GlyphVertex};
 use crate::ink::InkLine;
-use crate::marks::{self, push_rich, Anchor, Mark, Style};
+use crate::marks::{self, push_rich_in, Anchor, Mark, Style};
 use crate::motion::num;
 use crate::stroke::{push_circle, push_line, push_rect, Vertex};
 
@@ -24,6 +25,15 @@ const STAMP_W: f32 = 900.0;
 const STAMP_H: f32 = 560.0;
 
 const MONTHS: [&str; 12] = ["O", "Ş", "M", "N", "M", "H", "T", "A", "E", "E", "K", "A"];
+
+/// First letter of the month; its number where the month names have none.
+fn month_initial(k: usize) -> String {
+    match bacak_dil::etkin() {
+        "tr" => MONTHS[k].into(),
+        "ar" | "hi" | "kn" | "ko" | "ml" | "zh_CN" | "zh_TW" => (k + 1).to_string(),
+        _ => bacak_dil::tr(crate::earth::MONTHS[k]).chars().next().map(|c| c.to_uppercase().collect()).unwrap_or_default(),
+    }
+}
 
 /// A place: name, monthly mean temperature (°C), monthly precipitation (mm).
 #[derive(Clone, Debug, PartialEq)]
@@ -81,6 +91,7 @@ fn season_totals(pl: &Place) -> [f32; 4] {
     [s(11, 0, 1), s(2, 3, 4), s(5, 6, 7), s(8, 9, 10)]
 }
 
+#[cfg(test)]
 pub const SEASONS: [&str; 4] = ["kış", "ilkbahar", "yaz", "sonbahar"];
 
 /// A simple, curriculum-style guess of the climate type.
@@ -212,8 +223,8 @@ impl Climate {
 
     pub fn mode_name(&self) -> String {
         match self.mode {
-            Mode::Graph => format!("{} iklim grafiği", self.places[self.a].name),
-            Mode::Compare => format!("{} ve {} iklim grafiği", self.places[self.a].name, self.places[self.b].name),
+            Mode::Graph => trt("{} iklim grafiği", &[&self.places[self.a].name]),
+            Mode::Compare => trt("{} ve {} iklim grafiği", &[&self.places[self.a].name, &self.places[self.b].name]),
         }
     }
 
@@ -393,9 +404,9 @@ impl Climate {
         let compare = self.mode == Mode::Compare;
         // Title.
         let title = if compare {
-            format!("{} ve {}", a.name, self.places[self.b].name)
+            trt("{} ve {}", &[&a.name, &self.places[self.b].name])
         } else {
-            format!("{}: {}", a.name, climate_type(a))
+            trt("{}: {}", &[&a.name, &climate_type(a)])
         };
         m.push(Mark::text(title, Vec2::new(rect.0.x + rect.1.x / 2.0, rect.0.y + 12.0), 18.0, inked(COLOR_TEXT), Anchor::Center));
         // Dry months (graph mode).
@@ -423,7 +434,7 @@ impl Climate {
         m.push(Mark::text("°C", Vec2::new(left - 8.0, top - 30.0), 13.0, inked(COLOR_TEMP), Anchor::Right));
         m.push(Mark::text("mm", Vec2::new(right + 8.0, top - 30.0), 13.0, inked(COLOR_BAR), Anchor::Left));
         for k in 0..12 {
-            m.push(Mark::text(MONTHS[k], Vec2::new(x_mid(k), bottom + 8.0), 13.0, inked(COLOR_TEXT_DIM), Anchor::Center));
+            m.push(Mark::text(month_initial(k), Vec2::new(x_mid(k), bottom + 8.0), 13.0, inked(COLOR_TEXT_DIM), Anchor::Center));
         }
         // Bars.
         let series: Vec<(&Place, [f32; 4], [f32; 4])> = if compare {
@@ -457,10 +468,10 @@ impl Climate {
         let mut lx = left;
         for (pl, bar, temp) in &series {
             m.push(Mark::line(vec![Vec2::new(lx, ly + 7.0), Vec2::new(lx + 24.0, ly + 7.0)], 2.6, inked(*temp)));
-            m.push(Mark::text(format!("{} sıcaklık", pl.name), Vec2::new(lx + 30.0, ly), 13.0, inked(*temp), Anchor::Left));
+            m.push(Mark::text(trt("{} sıcaklık", &[&pl.name]), Vec2::new(lx + 30.0, ly), 13.0, inked(*temp), Anchor::Left));
             lx += 190.0;
             m.push(Mark::line(vec![Vec2::new(lx, ly + 14.0), Vec2::new(lx, ly), Vec2::new(lx + 14.0, ly), Vec2::new(lx + 14.0, ly + 14.0)], 1.4, inked(*bar)));
-            m.push(Mark::text(format!("{} yağış", pl.name), Vec2::new(lx + 20.0, ly), 13.0, inked(*bar), Anchor::Left));
+            m.push(Mark::text(trt("{} yağış", &[&pl.name]), Vec2::new(lx + 20.0, ly), 13.0, inked(*bar), Anchor::Left));
             lx += 180.0;
         }
         if !compare {
@@ -481,9 +492,9 @@ impl Climate {
         let summary = |pl: &Place| -> Vec<(String, [f32; 4])> {
             let s = stats(pl);
             vec![
-                (format!("{}: {}", pl.name, climate_type(pl)), COLOR_TYPE),
-                (format!("Ortalama {} °C · fark {} °C", num(s.mean_t, 1), num(s.max_t - s.min_t, 1)), COLOR_TEXT),
-                (format!("Yağış {} mm · en çok {}", num(s.total_p, 0), SEASONS[s.wettest]), COLOR_TEXT),
+                (trt("{}: {}", &[&pl.name, &climate_type(pl)]), COLOR_TYPE),
+                (trt("Ortalama {} °C · fark {} °C", &[&num(s.mean_t, 1), &(num(s.max_t - s.min_t, 1))]), COLOR_TEXT),
+                (trt("Yağış {} mm · en çok {}", &[&num(s.total_p, 0), &crate::earth::season_name(s.wettest)]), COLOR_TEXT),
             ]
         };
         match self.mode {
@@ -492,8 +503,8 @@ impl Climate {
                 let s = stats(pl);
                 let mut out = summary(pl);
                 let dry = s.dry.iter().filter(|&&d| d).count();
-                out.push((format!("Kurak ay: {dry} (P < 2T)"), COLOR_TEXT));
-                out.push((format!("En sıcak {} °C · en soğuk {} °C", num(s.max_t, 1), num(s.min_t, 1)), COLOR_TEXT_DIM));
+                out.push((trt("Kurak ay: {} (P < 2T)", &[&dry]), COLOR_TEXT));
+                out.push((trt("En sıcak {} °C · en soğuk {} °C", &[&num(s.max_t, 1), &num(s.min_t, 1)]), COLOR_TEXT_DIM));
                 out.push((if pl.edited { "Değerler düzenlendi.".into() } else { "Yaklaşık uzun yıllar ortalaması.".into() }, COLOR_TEXT_DIM));
                 out.push((match self.edit {
                     Edit::Off => "Düzenlemek için alttaki düğmeye dokunun.".into(),
@@ -508,7 +519,7 @@ impl Climate {
                 out.push((String::new(), COLOR_TEXT));
                 out.extend(summary(&self.places[self.b]));
                 out.push((String::new(), COLOR_TEXT));
-                out.push((format!("Şehir düğmeleri {} seçer.", if self.to_b { "B'yi" } else { "A'yı" }), COLOR_TEXT_DIM));
+                out.push((trt("Şehir düğmeleri {} seçer.", &[&(if self.to_b { "B'yi" } else { "A'yı" })]), COLOR_TEXT_DIM));
                 out
             }
         }
@@ -526,7 +537,7 @@ impl Climate {
         push_rect(self.position, Vec2::new(self.panel_width(), self.panel_height()), COLOR_PANEL_BG, v, i);
         let (header_pos, header_size) = self.header_rect();
         push_rect(header_pos, header_size, COLOR_HEADER, v, i);
-        font_atlas.push_text("İklim grafikleri", header_pos + Vec2::new(PADDING, 10.0), 16.0, COLOR_TEXT, gv, gi);
+        font_atlas.push_title("İklim grafikleri", header_pos + Vec2::new(PADDING, 10.0), gv, gi);
         let grip = header_pos + header_size / 2.0;
         for k in -1..=1 {
             push_circle(Vec2::new(grip.x + k as f32 * 10.0, grip.y), 2.0, COLOR_TEXT, 8, v, i);
@@ -562,7 +573,7 @@ impl Climate {
             while font_atlas.measure(line, h) > rsize.x - 24.0 && h > 11.0 {
                 h -= 0.5;
             }
-            push_rich(font_atlas, line, rpos + Vec2::new(12.0, 10.0 + k as f32 * 25.0), h, *color, Anchor::Left, gv, gi);
+            push_rich_in(font_atlas, line, rpos + Vec2::new(12.0, 10.0 + k as f32 * 25.0), h, rsize.x - 24.0, *color, gv, gi);
         }
         let (label, on) = match (self.mode, self.edit) {
             (Mode::Graph, Edit::Off) => ("Düzenle: kapalı", false),
@@ -597,8 +608,7 @@ fn button(
     while font_atlas.measure(label, h) > size.x - 10.0 && h > 11.0 {
         h -= 0.5;
     }
-    let w = font_atlas.measure(label, h);
-    font_atlas.push_text(label, pos + Vec2::new((size.x - w) / 2.0, (size.y - h) / 2.0), h, COLOR_TEXT, glyph_vertices, glyph_indices);
+    font_atlas.push_centered(label, pos, size, h, COLOR_TEXT, glyph_vertices, glyph_indices);
 }
 
 fn rect_contains((top_left, size): (Vec2, Vec2), point: Vec2) -> bool {

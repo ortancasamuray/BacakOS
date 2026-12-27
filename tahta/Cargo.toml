@@ -24,6 +24,7 @@ libc = "0.2"
 flate2 = "1"
 fontdue = "0.9"
 png = "0.17"
+bacak-dil = { path = "../BacakOsSDK/crates/bacak-dil", features = ["yazi"] }
 bacak-sdk = { path = "../BacakOsSDK/crates/bacak-sdk" }
 
 [profile.release]
@@ -39,7 +40,8 @@ copyright  = "2026, Bacak Desktop Project"
 section    = "graphics"
 priority   = "optional"
 extended-description = "BacakOS için GPU hızlandırmalı, düşük gecikmeli dijital beyaz tahta uygulaması. Dokunmatik okul tahtaları (Interactive Flat Panels) için tasarlandı."
-depends    = "$auto, libwayland-client0, libwayland-egl1, libxkbcommon0"
+depends    = "$auto, libwayland-client0, libwayland-egl1, libxkbcommon0, fontconfig"
+recommends = "fonts-nanum"
 assets = [
     ["target/release/tahta", "usr/bin/", "755"],
     ["desktop/tahta.desktop", "usr/share/applications/", "644"],

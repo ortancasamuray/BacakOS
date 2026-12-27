@@ -10,6 +10,7 @@
 //! rule, with the resultant and its components. "Tahtaya bas" stamps the
 //! figure as a movable, resizable ink drawing (see `marks.rs`).
 
+use bacak_dil::trt;
 use glam::Vec2;
 
 use crate::font_atlas::{FontAtlas, GlyphVertex};
@@ -547,7 +548,7 @@ impl Force {
         surface(&mut m, Vec2::new(gx0, ground), Vec2::new(gx1, ground));
         let (tl, br) = (c - BLOCK / 2.0, c + BLOCK / 2.0);
         m.push(Mark::line(vec![tl, Vec2::new(br.x, tl.y), br, Vec2::new(tl.x, br.y), tl], 2.5, ink_line()));
-        m.push(Mark::text(format!("{} kg", num(self.mass, 0)), Vec2::new(c.x + BLOCK.x / 2.0 - 10.0, br.y - 26.0), 14.0, ink_line(), Anchor::Right));
+        m.push(Mark::text(trt("{} kg", &[&num(self.mass, 0)]), Vec2::new(c.x + BLOCK.x / 2.0 - 10.0, br.y - 26.0), 14.0, ink_line(), Anchor::Right));
 
         // Forces from the center (screen: y down).
         let down = Vec2::new(0.0, 1.0);
@@ -757,8 +758,8 @@ impl Force {
             }
             let r = self.resultant();
             let len = ((r.0 * r.0 + r.1 * r.1) as f32).sqrt();
-            out.push((format!("Bileşke R = {} birim", num(len, 2)), COLOR_NET));
-            let angle = if r == (0, 0) { String::new() } else { format!("   açı = {}°", num((r.1 as f32).atan2(r.0 as f32).to_degrees(), 1)) };
+            out.push((trt("Bileşke R = {} birim", &[&num(len, 2)]), COLOR_NET));
+            let angle = if r == (0, 0) { String::new() } else { trt("   açı = {}°", &[&(num((r.1 as f32).atan2(r.0 as f32).to_degrees(), 1))]) };
             out.push((format!("R_x = {}   R_y = {}{angle}", r.0, r.1), COLOR_NET));
             return out;
         }
@@ -766,16 +767,16 @@ impl Force {
         let state = if s.lifted {
             "Cisim yerden kalkar (F_y > G)".to_string()
         } else if s.at_rest {
-            format!("Cisim duruyor (f_{{s,en çok}} = {} N)", num(s.friction_max, 1))
+            trt("Cisim duruyor (f_{{s,en çok}} = {} N)", &[&num(s.friction_max, 1)])
         } else {
             "Cisim hızlanıyor".to_string()
         };
         vec![
             (state, if s.at_rest { COLOR_TEXT } else { COLOR_NET }),
-            (format!("Net kuvvet: {} N", num(s.net.abs(), 1)), COLOR_TEXT),
-            (format!("İvme: {} m/s^2", num(s.accel.abs(), 2)), COLOR_TEXT),
-            (format!("Sürtünme: {} N ({})", num(s.friction, 1), if s.at_rest { "statik" } else { "kinetik" }), COLOR_FRICTION),
-            (format!("Tepki kuvveti: {} N", num(s.normal, 1)), COLOR_N),
+            (trt("Net kuvvet: {} N", &[&num(s.net.abs(), 1)]), COLOR_TEXT),
+            (trt("İvme: {} m/s^2", &[&num(s.accel.abs(), 2)]), COLOR_TEXT),
+            (trt("Sürtünme: {} N ({})", &[&num(s.friction, 1), &if s.at_rest { "statik" } else { "kinetik" }]), COLOR_FRICTION),
+            (trt("Tepki kuvveti: {} N", &[&num(s.normal, 1)]), COLOR_N),
         ]
     }
 
@@ -792,7 +793,7 @@ impl Force {
         push_rect(self.position, Vec2::new(self.panel_width(), self.panel_height()), COLOR_PANEL_BG, v, i);
         let (header_pos, header_size) = self.header_rect();
         push_rect(header_pos, header_size, COLOR_HEADER, v, i);
-        font_atlas.push_text("Kuvvet ve vektörler", header_pos + Vec2::new(PADDING, 10.0), 16.0, COLOR_TEXT, gv, gi);
+        font_atlas.push_title("Kuvvet ve vektörler", header_pos + Vec2::new(PADDING, 10.0), gv, gi);
         let grip = header_pos + header_size / 2.0;
         for k in -1..=1 {
             push_circle(Vec2::new(grip.x + k as f32 * 10.0, grip.y), 2.0, COLOR_TEXT, 8, v, i);
@@ -959,8 +960,7 @@ fn button(
 ) {
     push_rect(pos, size, color, out_vertices, out_indices);
     let h = 15.0;
-    let w = font_atlas.measure(label, h);
-    font_atlas.push_text(label, pos + Vec2::new((size.x - w) / 2.0, (size.y - h) / 2.0), h, COLOR_TEXT, glyph_vertices, glyph_indices);
+    font_atlas.push_centered(label, pos, size, h, COLOR_TEXT, glyph_vertices, glyph_indices);
 }
 
 fn rect_contains((top_left, size): (Vec2, Vec2), point: Vec2) -> bool {
