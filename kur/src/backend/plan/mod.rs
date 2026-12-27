@@ -14,6 +14,7 @@ mod rules;
 
 pub use rules::PlanError;
 
+use bacak_dil::{tr, trf};
 use anyhow::{bail, Result};
 
 use super::disk::{format_bytes, Disk, PartitionTable, GIB, MIB, MIN_DISK_BYTES};
@@ -395,46 +396,48 @@ impl Plan {
 
     /// Human-readable summary for the confirmation screen.
     pub fn describe(&self) -> String {
-        let mut out = format!("Hedef disk: {}\n\n", self.disk);
+        let mut out = trf("Hedef disk: {}", &[&self.disk]) + "\n\n";
 
         match &self.layout {
             Layout::Automatic(partitions) => {
-                out.push_str("Düzen: otomatik (disk tamamen silinecek)\n");
+                out.push_str(tr("Düzen: otomatik (disk tamamen silinecek)"));
+                out.push('\n');
                 for (i, part) in partitions.iter().enumerate() {
-                    let size = part.size_bytes.map_or("kalan alan".into(), format_bytes);
+                    let size = part.size_bytes.map_or_else(|| tr("kalan alan").into(), format_bytes);
                     out.push_str(&format!(
                         "  {}  {}  —  {size}  ({})\n",
                         self.partition_path(i + 1),
-                        part.role.label(),
-                        part.role.filesystem(),
+                        tr(part.role.label()),
+                        tr(part.role.filesystem()),
                     ));
                 }
             }
             Layout::Manual(m) => {
-                out.push_str("Düzen: elle (yalnızca seçilen bölümler değişecek)\n");
+                out.push_str(tr("Düzen: elle (yalnızca seçilen bölümler değişecek)"));
+                out.push('\n');
                 for a in &m.keep {
                     let action = if a.format {
-                        format!("biçimlendirilecek → {}", a.role.filesystem())
+                        trf("biçimlendirilecek → {}", &[&a.role.filesystem()])
                     } else {
-                        "korunacak".to_string()
+                        tr("korunacak").to_string()
                     };
                     out.push_str(&format!(
                         "  {}  {}  —  {}  ({action})\n",
                         a.device,
-                        a.role.label(),
+                        tr(a.role.label()),
                         format_bytes(a.size_bytes),
                     ));
                 }
                 for d in &m.delete {
-                    out.push_str(&format!("  {}  silinecek\n", d.device));
+                    out.push_str(&format!("  {}  {}\n", d.device, tr("silinecek")));
                 }
                 for c in &m.create {
                     out.push_str(&format!(
-                        "  {}  {}  —  {}  (yeni bölüm → {})\n",
+                        "  {}  {}  —  {}  ({})\n",
                         self.partition_path(c.number as usize),
-                        c.role.label(),
+                        tr(c.role.label()),
                         format_bytes(c.size_bytes),
-                        c.role.filesystem(),
+                        trf("yeni bölüm → {}", &[&c.role.filesystem()]),
                     ));
                 }
             }

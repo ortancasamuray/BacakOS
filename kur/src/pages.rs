@@ -14,10 +14,11 @@ use crate::backend::timezone;
 use crate::backend::user::Account;
 use crate::wizard::{RoleChoice, CREATE_ROLES};
 use crate::{
-    refresh_can_advance, strings, with_state, AppState, GapModel, MainWindow, PartitionModel,
+    refresh_can_advance, show_language, strings, with_state, AppState, GapModel, MainWindow, PartitionModel,
     PlannedCreateModel, SegmentModel,
 };
 
+use bacak_dil::{cozumle, tr, trf};
 use slint::{ComponentHandle, ModelRc, VecModel};
 
 // ---- Language ---------------------------------------------------------------
@@ -27,7 +28,10 @@ pub fn wire_language(ui: &MainWindow) {
     ui.on_locale_changed(move || {
         let ui = weak.unwrap();
         let index = ui.get_locale_index() as usize;
-        with_state(|state| sync_locale_derived(&ui, state, index));
+        with_state(|state| {
+            sync_locale_derived(&ui, state, index);
+            show_language(&ui, state);
+        });
     });
 }
 
@@ -180,7 +184,7 @@ pub fn refresh_disk_view(ui: &MainWindow) {
             .rows(&state.disks)
             .map(|row| PartitionModel {
                 path: row.partition.path.as_str().into(),
-                description: row.partition.describe().into(),
+                description: cozumle(&row.partition.describe()).into(),
                 role_index: row.role.index(),
                 format: row.format,
                 // Root always gets a fresh filesystem and a deleted partition
@@ -207,12 +211,12 @@ pub fn refresh_disk_view(ui: &MainWindow) {
         };
         let segments: Vec<SegmentModel> = raw_segments
             .into_iter()
-            .map(|s| SegmentModel { role_kind: s.role_kind, is_free: s.is_free, fraction: s.fraction, label: s.label.into() })
+            .map(|s| SegmentModel { role_kind: s.role_kind, is_free: s.is_free, fraction: s.fraction, label: cozumle(&s.label).into() })
             .collect();
         ui.set_disk_segments(ModelRc::new(VecModel::from(segments)));
 
         let gaps: Vec<GapModel> =
-            free.iter().map(|g| GapModel { description: format!("Boş alan — {}", g.size_text()).into() }).collect();
+            free.iter().map(|g| GapModel { description: trf("Boş alan — {}", &[&g.size_text()]).into() }).collect();
         ui.set_disk_gaps(ModelRc::new(VecModel::from(gaps)));
 
         let creates: Vec<PlannedCreateModel> = state
@@ -220,11 +224,9 @@ pub fn refresh_disk_view(ui: &MainWindow) {
             .creates()
             .iter()
             .map(|c| PlannedCreateModel {
-                description: format!(
+                description: trf(
                     "{} — {} (boş alanda #{})",
-                    RoleChoice::from_role(c.role).label(),
-                    disk::format_bytes(c.size_bytes),
-                    c.gap + 1,
+                    &[&tr(RoleChoice::from_role(c.role).label()), &disk::format_bytes(c.size_bytes), &(c.gap + 1)],
                 )
                 .into(),
             })
@@ -236,7 +238,7 @@ pub fn refresh_disk_view(ui: &MainWindow) {
         let message = match build_plan(state) {
             Ok(_) => String::new(),
             Err(_) if state.selection.disk.is_none() => String::new(),
-            Err(error) => error,
+            Err(error) => cozumle(&error),
         };
         ui.set_plan_error(message.into());
     });
@@ -287,7 +289,7 @@ pub fn wire_account(ui: &MainWindow) {
             {
                 String::new()
             }
-            Err(error) => error.to_string(),
+            Err(error) => cozumle(&error.to_string()),
         };
         ui.set_validation_error(message.into());
         refresh_can_advance(&ui);

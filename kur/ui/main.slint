@@ -15,8 +15,8 @@ import {
 export { Theme, StepModel, DiskModel, PartitionModel, SegmentModel, GapModel, PlannedCreateModel }
 
 export component MainWindow inherits Window {
-    in property <string> product-name: "Bacak";
-    title: root.product-name + " Kurulum";
+    in property <string> product-name: @tr("Bacak");
+    title: @tr("{} Kurulum", root.product-name);
     preferred-width: 1280px;
     preferred-height: 800px;
     min-width: 960px;
@@ -124,7 +124,7 @@ export component MainWindow inherits Window {
                             font-weight: 800;
                         }
                         Text {
-                            text: "Anadolu Panteri";
+                            text: @tr("Anadolu Panteri");
                             color: Theme.text-dim;
                             font-size: 14px;
                         }
@@ -148,7 +148,7 @@ export component MainWindow inherits Window {
                 Rectangle { vertical-stretch: 1; }
 
                 Text {
-                    text: "sürüm 0.1.0";
+                    text: @tr("sürüm 0.1.0");
                     color: Theme.text-dim;
                     font-size: 13px;
                 }
@@ -232,14 +232,14 @@ export component MainWindow inherits Window {
                 spacing: 12px;
                 TouchButton {
                     min-width: 180px;
-                    text: "‹  Geri";
+                    text: @tr("‹  Geri");
                     enabled: root.current-step > 0;
                     clicked => { root.back-clicked(); }
                 }
                 Rectangle { horizontal-stretch: 1; }
                 TouchButton {
                     min-width: 220px;
-                    text: "İleri  ›";
+                    text: @tr("İleri  ›");
                     primary: true;
                     enabled: root.can-advance;
                     clicked => { root.next-clicked(); }

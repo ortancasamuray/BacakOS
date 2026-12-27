@@ -309,7 +309,7 @@ export component Field inherits Rectangle {
 
             eye := TouchArea { clicked => { root.revealed = !root.revealed; } }
             Text {
-                text: root.revealed ? "Gizle" : "Göster";
+                text: root.revealed ? @tr("Gizle") : @tr("Göster");
                 color: Theme.accent;
                 font-size: 15px;
                 font-weight: 600;

@@ -1,0 +1,447 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: ru\n"
+
+msgid "Bacak"
+msgstr "Bacak"
+
+msgid "{} Kurulum"
+msgstr "Установка {}"
+
+msgid "Anadolu Panteri"
+msgstr "Anadolu Panteri"
+
+msgid "sürüm 0.1.0"
+msgstr "версия 0.1.0"
+
+msgid "‹  Geri"
+msgstr "‹  Назад"
+
+msgid "İleri  ›"
+msgstr "Далее  ›"
+
+msgid "Dil ve Klavye"
+msgstr "Язык и клавиатура"
+
+msgid "Kurulum ve kurulacak sistem bu ayarları kullanacak. Klavye düzeni dile göre önerilir; isterseniz değiştirin."
+msgstr "Эти настройки используют установщик и установленная система. Раскладка предлагается по языку; при желании измените её."
+
+msgid "Sistem dili"
+msgstr "Язык системы"
+
+msgid "Klavye düzeni"
+msgstr "Раскладка клавиатуры"
+
+msgid "Saat Dilimi"
+msgstr "Часовой пояс"
+
+msgid "Sistem saati bu dilime göre ayarlanacak. Listeyi parmağınızla kaydırın ya da arayın."
+msgstr "Системные часы будут идти по этому поясу. Прокрутите список пальцем или воспользуйтесь поиском."
+
+msgid "Ara — örn. Istanbul"
+msgstr "Поиск — напр. Istanbul"
+
+msgid "Temizle"
+msgstr "Очистить"
+
+msgid "Seçili: {}"
+msgstr "Выбрано: {}"
+
+msgid "Boyut"
+msgstr "Размер"
+
+msgid "Ekle"
+msgstr "Добавить"
+
+msgid "Disk Bölümleme"
+msgstr "Разметка диска"
+
+msgid "Var olan bölümlere görev atayın. Yalnızca biçimlendirmeyi açtığınız bölümler silinir."
+msgstr "Назначьте роли существующим разделам. Стираются только разделы, отмеченные для форматирования."
+
+msgid "Otomatik kurulum seçili diski tamamen siler ve GPT + ESP + ext4 kök düzeni oluşturur."
+msgstr "Автоматическая установка полностью стирает выбранный диск и создаёт GPT + ESP + корень ext4."
+
+msgid "{} — kurulum ortamı, kullanılamaz"
+msgstr "{} — установочный носитель, использовать нельзя"
+
+msgid " — çıkarılabilir"
+msgstr " — съёмный"
+
+msgid "Seçili diskte bölüm yok. Bir disk seçin."
+msgstr "На выбранном диске нет разделов. Выберите диск."
+
+msgid "Biçimlendir"
+msgstr "Форматировать"
+
+msgid "Boş alanlar — yeni bölüm oluşturun"
+msgstr "Свободное место — создать новые разделы"
+
+msgid "Planlanan yeni bölümler"
+msgstr "Запланированные новые разделы"
+
+msgid "Kaldır"
+msgstr "Убрать"
+
+msgid "Elle bölümleme (ileri düzey)"
+msgstr "Ручная разметка (для опытных)"
+
+msgid "Kullanıcı ve Sistem"
+msgstr "Пользователь и система"
+
+msgid "Yönetici yetkisi (sudo) bu kullanıcıya verilecek. Alana dokununca ekran klavyesi açılır."
+msgstr "Этот пользователь получит права администратора (sudo). При касании поля открывается экранная клавиатура."
+
+msgid "Kullanıcı adı"
+msgstr "Имя пользователя"
+
+msgid "Bilgisayar adı"
+msgstr "Имя компьютера"
+
+msgid "Parola"
+msgstr "Пароль"
+
+msgid "Çok zayıf"
+msgstr "Очень слабый"
+
+msgid "Zayıf"
+msgstr "Слабый"
+
+msgid "İyi"
+msgstr "Хороший"
+
+msgid "Güçlü"
+msgstr "Надёжный"
+
+msgid "Parola (tekrar)"
+msgstr "Пароль (ещё раз)"
+
+msgid "Parolalar eşleşiyor"
+msgstr "Пароли совпадают"
+
+msgid "Parolalar eşleşmiyor"
+msgstr "Пароли не совпадают"
+
+msgid "Giriş PIN'i (6–8 rakam)"
+msgstr "PIN для входа (6–8 цифр)"
+
+msgid "Giriş ekranında Öğretmen → PIN ile Giriş"
+msgstr "На экране входа: Учитель → Войти по PIN"
+
+msgid "PIN (tekrar)"
+msgstr "PIN (ещё раз)"
+
+msgid "PIN'ler eşleşiyor"
+msgstr "PIN совпадают"
+
+msgid "PIN'ler eşleşmiyor"
+msgstr "PIN не совпадают"
+
+msgid "root parolası kullanıcı parolasıyla aynı olsun"
+msgstr "пароль root такой же, как у пользователя"
+
+msgid "Kurulum Tamamlandı"
+msgstr "Установка завершена"
+
+msgid "Kurulum Başarısız"
+msgstr "Установка не удалась"
+
+msgid "Kuruluyor…"
+msgstr "Установка…"
+
+msgid "Özet"
+msgstr "Итог"
+
+msgid "Kurulum ortamını çıkarıp yeniden başlatabilirsiniz."
+msgstr "Можно извлечь установочный носитель и перезагрузиться."
+
+msgid "Başlamadan önce seçimlerinizi gözden geçirin. Bu işlem geri alınamaz."
+msgstr "Проверьте выбор перед началом. Это действие необратимо."
+
+msgid "İlk açılışta bir adım kaldı (Secure Boot)"
+msgstr "Остался один шаг при первом запуске (Secure Boot)"
+
+msgid "Dokunmatik sürücünün yüklenebilmesi için bu makinenin anahtarı onaylanmalı. Klavye gerekir.\n1. Yeniden başlatınca gelen mavi ekranda 10 saniye içinde bir tuşa basın.\n2. \"Enroll MOK\" → \"Continue\" → \"Yes\" seçin, yandaki kodu yazın, sonra \"Reboot\".\nEkran geçilirse kayıt sonradan istenebilir: sudo mokutil --import /var/lib/dkms/mok.pub"
+msgstr "Чтобы загрузился сенсорный драйвер, нужно подтвердить ключ этого компьютера. Понадобится клавиатура.\n1. После перезагрузки на синем экране нажмите любую клавишу в течение 10 секунд.\n2. Выберите \"Enroll MOK\" → \"Continue\" → \"Yes\", введите код, показанный рядом, затем \"Reboot\".\nЕсли экран пропущен, запрос можно повторить позже: sudo mokutil --import /var/lib/dkms/mok.pub"
+
+msgid "Kod"
+msgstr "Код"
+
+msgid "Kurulum yarıda kesilirse disk kullanılamaz durumda kalır."
+msgstr "Если прервать установку, диск станет непригодным."
+
+msgid "Yeniden Dene"
+msgstr "Повторить"
+
+msgid "Kurulumu Başlat"
+msgstr "Начать установку"
+
+msgid "İptal"
+msgstr "Отмена"
+
+msgid "Devam et"
+msgstr "Продолжить"
+
+msgid "Evet, iptal et"
+msgstr "Да, отменить"
+
+msgid "Yeniden Başlat"
+msgstr "Перезагрузить"
+
+msgid "Gizle"
+msgstr "Скрыть"
+
+msgid "Göster"
+msgstr "Показать"
+
+msgid "Bölümleme"
+msgstr "Разметка"
+
+msgid "Kullanıcı"
+msgstr "Пользователь"
+
+msgid "Kurulum"
+msgstr "Установка"
+
+msgid "Dil: {}"
+msgstr "Язык: {}"
+
+msgid "Klavye: {}"
+msgstr "Клавиатура: {}"
+
+msgid "Saat dilimi: {}"
+msgstr "Часовой пояс: {}"
+
+msgid "Bilgisayar adı: {}"
+msgstr "Имя компьютера: {}"
+
+msgid "Kullanıcı: {}"
+msgstr "Пользователь: {}"
+
+msgid "Önyükleme: {}"
+msgstr "Загрузка: {}"
+
+msgid "BIOS (eski)"
+msgstr "BIOS (старый)"
+
+msgid "⚠ Yukarıda biçimlendirilecek olarak işaretlenen bölümlerdeki TÜM veriler silinecek."
+msgstr "⚠ ВСЕ данные на разделах, отмеченных выше для форматирования, будут стёрты."
+
+msgid "İptal ediliyor…"
+msgstr "Отмена…"
+
+msgid "Kurulum başarısız: {}"
+msgstr "Установка не удалась: {}"
+
+msgid "Boş alan — {}"
+msgstr "Свободное место — {}"
+
+msgid "{} — {} (boş alanda #{})"
+msgstr "{} — {} (в свободном месте № {})"
+
+msgid "Hedef disk: {}"
+msgstr "Целевой диск: {}"
+
+msgid "Düzen: otomatik (disk tamamen silinecek)"
+msgstr "Схема: автоматическая (диск будет полностью стёрт)"
+
+msgid "kalan alan"
+msgstr "оставшееся место"
+
+msgid "Düzen: elle (yalnızca seçilen bölümler değişecek)"
+msgstr "Схема: ручная (изменятся только выбранные разделы)"
+
+msgid "biçimlendirilecek → {}"
+msgstr "будет отформатирован → {}"
+
+msgid "korunacak"
+msgstr "сохраняется"
+
+msgid "silinecek"
+msgstr "будет удалён"
+
+msgid "yeni bölüm → {}"
+msgstr "новый раздел → {}"
+
+msgid "Kullanma"
+msgstr "Не использовать"
+
+msgid "Kök dizin (/)"
+msgstr "Корень (/)"
+
+msgid "EFI (/boot/efi)"
+msgstr "EFI (/boot/efi)"
+
+msgid "Takas"
+msgstr "Подкачка"
+
+msgid "Sil"
+msgstr "Удалить"
+
+msgid "kurulum kullanıcı tarafından iptal edildi"
+msgstr "установка отменена пользователем"
+
+msgid "`{}` başlatılamadı"
+msgstr "не удалось запустить `{}`"
+
+msgid "alt sürecin çıktısı okunamadı"
+msgstr "не удалось прочитать вывод дочернего процесса"
+
+msgid "alt süreç beklenemedi"
+msgstr "не удалось дождаться дочернего процесса"
+
+msgid "stderr thread paniği"
+msgstr "сбой потока stderr"
+
+msgid "`{}` başarısız oldu ({}):\n{}"
+msgstr "ошибка `{}` ({}):\n{}"
+
+msgid "`{}` başarısız oldu ({}): {}"
+msgstr "ошибка `{}` ({}): {}"
+
+msgid "çıktı geçerli UTF-8 değil"
+msgstr "вывод не является корректным UTF-8"
+
+msgid "`{}` girdisine yazılamadı"
+msgstr "не удалось записать на вход `{}`"
+
+msgid "biçimlendirilmemiş"
+msgstr "не отформатирован"
+
+msgid "lsblk çalıştırılamadı — util-linux kurulu mu?"
+msgstr "не удалось запустить lsblk — установлен ли util-linux?"
+
+msgid "lsblk çıktısı ayrıştırılamadı"
+msgstr "не удалось разобрать вывод lsblk"
+
+msgid "Bilinmeyen aygıt"
+msgstr "Неизвестное устройство"
+
+msgid "sfdisk çıktısı ayrıştırılamadı"
+msgstr "не удалось разобрать вывод sfdisk"
+
+msgid "Disk bölümleniyor…"
+msgstr "Разметка диска…"
+
+msgid "Dosya sistemleri oluşturuluyor…"
+msgstr "Создание файловых систем…"
+
+msgid "Hedef bağlanıyor…"
+msgstr "Подключение цели…"
+
+msgid "Taban sistem kuruluyor…"
+msgstr "Установка базовой системы…"
+
+msgid "Sistem yapılandırılıyor…"
+msgstr "Настройка системы…"
+
+msgid "Çekirdek modülleri imzalanıyor…"
+msgstr "Подписывание модулей ядра…"
+
+msgid "Kullanıcı oluşturuluyor…"
+msgstr "Создание пользователя…"
+
+msgid "Önyükleyici kuruluyor…"
+msgstr "Установка загрузчика…"
+
+msgid "Temizleniyor…"
+msgstr "Очистка…"
+
+msgid "aşama başarısız: {}"
+msgstr "шаг не выполнен: {}"
+
+msgid "{} altında squashfs bulunamadı — canlı ortamdan mı çalıştırılıyor?"
+msgstr "в {} не найден squashfs — программа запущена из live-системы?"
+
+msgid "Arch tabanlı sistem: modül imzalama yok (Secure Boot kapalı olmalı)."
+msgstr "Система на основе Arch: модули не подписываются (Secure Boot должен быть выключен)."
+
+msgid "dkms yok: imzalanacak modül yok."
+msgstr "нет dkms: подписывать нечего."
+
+msgid "kalıptan gelen {} silindi"
+msgstr "{} из образа удалён"
+
+msgid "dkms status okunamadı"
+msgstr "не удалось прочитать состояние dkms"
+
+msgid "Kurulu DKMS modülü yok."
+msgstr "Модули DKMS не установлены."
+
+msgid "dkms yeni imzalama anahtarı üretmedi ({} yok)"
+msgstr "dkms не создал новый ключ подписи (нет {})"
+
+msgid "Modüller bu makineye özel anahtarla imzalandı."
+msgstr "Модули подписаны ключом, созданным для этого компьютера."
+
+msgid "Secure Boot: anahtar MOK kaydı için sıraya alındı."
+msgstr "Secure Boot: ключ ожидает регистрации MOK."
+
+msgid "UYARI: MOK kaydı istenemedi ({}). Kurulumdan sonra: sudo mokutil --import {}"
+msgstr "ВНИМАНИЕ: не удалось запросить регистрацию MOK ({}). После установки: sudo mokutil --import {}"
+
+msgid "Elle bölümleme: bölüm tablosu korunuyor."
+msgstr "Ручная разметка: таблица разделов сохраняется."
+
+msgid "{}: {} hazır"
+msgstr "{}: {} готов"
+
+msgid "kök bölüm planda yok"
+msgstr "в плане нет корневого раздела"
+
+msgid "Canlı ortam ayarları temizlendi."
+msgstr "Настройки live-системы удалены."
+
+msgid "canlı ortam kullanıcısı siliniyor: {}"
+msgstr "удаление live-пользователя: {}"
+
+msgid "pacman anahtarlığı oluşturuluyor…"
+msgstr "создание связки ключей pacman…"
+
+msgid "{} okunamadı"
+msgstr "не удалось прочитать {}"
+
+msgid "{} yazılamadı"
+msgstr "не удалось записать {}"
+
+msgid "kalıpta çekirdek yok ({}/*/vmlinuz)"
+msgstr "в образе нет ядра ({}/*/vmlinuz)"
+
+msgid "/etc/passwd okunamadı"
+msgstr "не удалось прочитать /etc/passwd"
+
+msgid "{} /etc/passwd içinde yok"
+msgstr "{} нет в /etc/passwd"
+
+msgid "{} oluşturulamadı"
+msgstr "не удалось создать {}"
+
+msgid "{} için UUID okunamadı"
+msgstr "не удалось прочитать UUID {}"
+
+msgid "{} okunamadı — tzdata kurulu mu?"
+msgstr "не удалось прочитать {} — установлен ли tzdata?"
+
+msgid "EFI Sistem Bölümü"
+msgstr "Системный раздел EFI"
+
+msgid "BIOS önyükleme bölümü"
+msgstr "Загрузочный раздел BIOS"
+
+msgid "Takas alanı"
+msgstr "Раздел подкачки"
+
+msgid "biçimlendirilmez"
+msgstr "не форматируется"
+
+msgid "{} kurulum için uygun değil (en az {} gerekli)"
+msgstr "{} не подходит для установки (нужно не менее {})"
+
+msgid "BacakOS Kur"
+msgstr "Установка BacakOS"
+
+msgid "Sistem Yükleyici"
+msgstr "Установщик системы"
+
+msgid "BacakOS'u sabit diske kurar"
+msgstr "Устанавливает BacakOS на жёсткий диск"

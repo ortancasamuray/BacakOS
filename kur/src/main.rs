@@ -10,6 +10,7 @@
 //! imports the UI, and the UI never runs a command.
 
 mod backend;
+mod diller;
 mod headless;
 mod pages;
 mod wizard;
@@ -19,6 +20,7 @@ use std::collections::VecDeque;
 use std::rc::Rc;
 
 use anyhow::Result;
+use bacak_dil::{cozumle, tr, trf};
 use slint::{Model, ModelRc, SharedString, VecModel};
 
 use backend::disk::{self, Disk};
@@ -106,6 +108,7 @@ fn main() -> Result<()> {
     APP.with(|app| *app.borrow_mut() = Some(state.clone()));
 
     populate(&ui, &mut state.borrow_mut());
+    show_language(&ui, &state.borrow());
     wire_navigation(&ui);
     pages::wire_language(&ui);
     pages::wire_timezone(&ui);
@@ -119,22 +122,13 @@ fn main() -> Result<()> {
 
 /// Push the initial model data into the UI.
 fn populate(ui: &MainWindow, state: &mut AppState) {
-    let steps = [
-        ("Dil ve Klavye", "🌐"),
-        ("Saat Dilimi", "🕐"),
-        ("Bölümleme", "💽"),
-        ("Kullanıcı", "👤"),
-        ("Kurulum", "⚙"),
-    ]
-    .map(|(title, glyph)| StepModel { title: title.into(), glyph: glyph.into(), done: false });
+    // The titles come with the language (`set_texts`).
+    let steps = ["🌐", "🕐", "💽", "👤", "⚙"]
+        .map(|glyph| StepModel { title: Default::default(), glyph: glyph.into(), done: false });
     ui.set_steps(ModelRc::new(VecModel::from(steps.to_vec())));
 
     ui.set_locale_labels(strings(state.locales.iter().map(|l| l.label.clone())));
     ui.set_keymaps(strings(state.keymaps.iter().cloned()));
-    ui.set_partition_roles(strings(RoleChoice::ALL.iter().map(|r| r.label().to_string())));
-    ui.set_create_roles(strings(
-        wizard::CREATE_ROLES.iter().map(|r| RoleChoice::from_role(*r).label().to_string()),
-    ));
 
     let default_locale = locale::default_locale_index(&state.locales);
     ui.set_locale_index(default_locale as i32);
@@ -145,7 +139,7 @@ fn populate(ui: &MainWindow, state: &mut AppState) {
         .iter()
         .map(|d| DiskModel {
             path: d.path.as_str().into(),
-            model: d.model.as_str().into(),
+            model: tr(&d.model).into(),
             size_text: d.size_text().into(),
             removable: d.removable,
             is_live_medium: d.is_live_medium,
@@ -157,6 +151,37 @@ fn populate(ui: &MainWindow, state: &mut AppState) {
 
     // Step 0 needs no input, so the user starts able to advance.
     ui.set_can_advance(true);
+}
+
+/// Shows the wizard in the system language picked on the first page: the
+/// `@tr` texts of the UI and the ones set from here.
+pub fn show_language(ui: &MainWindow, state: &AppState) {
+    let code = state.locales.get(ui.get_locale_index() as usize).map_or("tr", |l| l.code.as_str());
+    bacak_dil::kullan(diller::KATALOGLAR, code);
+    // Turkish is the source language: Slint selects it with "".
+    let slint_code = if bacak_dil::etkin() == "tr" { "" } else { bacak_dil::etkin() };
+    if let Err(error) = slint::select_bundled_translation(slint_code) {
+        log::warn!("{slint_code} çevirisi seçilemedi: {error}");
+    }
+    set_texts(ui);
+}
+
+/// Texts that come from Rust rather than from `@tr`.
+fn set_texts(ui: &MainWindow) {
+    // dil: tablo-blok
+    let titles = ["Dil ve Klavye", "Saat Dilimi", "Bölümleme", "Kullanıcı", "Kurulum"];
+    // dil: son
+    let steps = ui.get_steps();
+    for (i, title) in titles.iter().enumerate() {
+        if let Some(mut step) = steps.row_data(i) {
+            step.title = tr(title).into();
+            steps.set_row_data(i, step);
+        }
+    }
+    ui.set_partition_roles(strings(RoleChoice::ALL.iter().map(|r| tr(r.label()).to_string())));
+    ui.set_create_roles(strings(
+        wizard::CREATE_ROLES.iter().map(|r| tr(RoleChoice::from_role(*r).label()).to_string()),
+    ));
 }
 
 /// Wrap an iterator of owned `String`s as a Slint string model.
@@ -245,21 +270,24 @@ fn enter_install_step(ui: &MainWindow) {
 fn build_summary(ui: &MainWindow, state: &AppState) -> String {
     let plan = match pages::build_plan(state) {
         Ok(plan) => plan,
-        Err(error) => return error,
+        Err(error) => return cozumle(&error),
     };
     let locale = state.locales.get(ui.get_locale_index() as usize).map_or("-", |l| l.label.as_str());
     let keymap = state.keymaps.get(ui.get_keymap_index() as usize).map_or("-", String::as_str);
     let zone = state.zones.get(state.chosen_zone).map_or("-", |z| z.name.as_str());
 
-    format!(
-        "{}\nDil: {locale}\nKlavye: {keymap}\nSaat dilimi: {zone}\n\
-         Bilgisayar adı: {}\nKullanıcı: {}\nÖnyükleme: {}\n\n\
-         ⚠ Yukarıda biçimlendirilecek olarak işaretlenen bölümlerdeki TÜM veriler silinecek.",
-        plan.describe(),
-        ui.get_hostname(),
-        ui.get_username(),
-        if disk::is_uefi_boot() { "UEFI" } else { "BIOS (eski)" },
-    )
+    let lines = [
+        plan.describe().trim_end().to_string(),
+        trf("Dil: {}", &[&locale]),
+        trf("Klavye: {}", &[&keymap]),
+        trf("Saat dilimi: {}", &[&zone]),
+        trf("Bilgisayar adı: {}", &[&ui.get_hostname()]),
+        trf("Kullanıcı: {}", &[&ui.get_username()]),
+        trf("Önyükleme: {}", &[&if disk::is_uefi_boot() { "UEFI" } else { tr("BIOS (eski)") }]),
+        String::new(),
+        tr("⚠ Yukarıda biçimlendirilecek olarak işaretlenen bölümlerdeki TÜM veriler silinecek.").to_string(),
+    ];
+    lines.join("\n")
 }
 
 /// The start button demands a valid plan and a valid account. Installing from
@@ -272,10 +300,10 @@ fn build_summary(ui: &MainWindow, state: &AppState) -> String {
 fn refresh_can_start(ui: &MainWindow) {
     let reason = with_state(|state| {
         if let Err(error) = pages::build_plan(state) {
-            return error;
+            return cozumle(&error);
         }
         if let Err(error) = pages::account_from_ui(ui).validate(&ui.get_password_confirm(), &ui.get_pin_confirm()) {
-            return format!("{error}");
+            return cozumle(&error.to_string());
         }
         String::new()
     })
@@ -327,7 +355,7 @@ fn wire_install(ui: &MainWindow) {
                 handle.cancel();
             }
         });
-        ui.set_install_stage("İptal ediliyor…".into());
+        ui.set_install_stage(tr("İptal ediliyor…").into());
     });
 
     let weak = ui.as_weak();
@@ -390,7 +418,7 @@ fn build_config(ui: &MainWindow) -> Option<install::Config> {
 /// checkable by reading one function.
 fn apply_progress(ui: &MainWindow, progress: Progress) {
     match progress {
-        Progress::Stage { label } => ui.set_install_stage(label.into()),
+        Progress::Stage { label } => ui.set_install_stage(tr(&label).into()),
 
         Progress::Percent(value) => ui.set_install_progress(value),
 
@@ -427,7 +455,7 @@ fn apply_progress(ui: &MainWindow, progress: Progress) {
                     // Stay on the install page with the log visible: the failure
                     // reason is the last thing in it.
                     ui.set_install_failed(true);
-                    ui.set_install_stage(format!("Kurulum başarısız: {message}").into());
+                    ui.set_install_stage(trf("Kurulum başarısız: {}", &[&cozumle(&message)]).into());
                     refresh_can_start(ui);
                 }
             }

@@ -1,0 +1,447 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: eu\n"
+
+msgid "Bacak"
+msgstr "Bacak"
+
+msgid "{} Kurulum"
+msgstr "{} instalatzea"
+
+msgid "Anadolu Panteri"
+msgstr "Anadolu Panteri"
+
+msgid "sürüm 0.1.0"
+msgstr "0.1.0 bertsioa"
+
+msgid "‹  Geri"
+msgstr "‹  Atzera"
+
+msgid "İleri  ›"
+msgstr "Hurrengoa  ›"
+
+msgid "Dil ve Klavye"
+msgstr "Hizkuntza eta teklatua"
+
+msgid "Kurulum ve kurulacak sistem bu ayarları kullanacak. Klavye düzeni dile göre önerilir; isterseniz değiştirin."
+msgstr "Instalatzaileak eta instalatutako sistemak ezarpen hauek erabiliko dituzte. Teklatuaren diseinua hizkuntzaren arabera proposatzen da; nahi baduzu, aldatu."
+
+msgid "Sistem dili"
+msgstr "Sistemaren hizkuntza"
+
+msgid "Klavye düzeni"
+msgstr "Teklatuaren diseinua"
+
+msgid "Saat Dilimi"
+msgstr "Ordu-zona"
+
+msgid "Sistem saati bu dilime göre ayarlanacak. Listeyi parmağınızla kaydırın ya da arayın."
+msgstr "Sistemaren erlojuak zona hau jarraituko du. Mugitu zerrenda hatzarekin edo bilatu."
+
+msgid "Ara — örn. Istanbul"
+msgstr "Bilatu — adib. Istanbul"
+
+msgid "Temizle"
+msgstr "Garbitu"
+
+msgid "Seçili: {}"
+msgstr "Hautatua: {}"
+
+msgid "Boyut"
+msgstr "Tamaina"
+
+msgid "Ekle"
+msgstr "Gehitu"
+
+msgid "Disk Bölümleme"
+msgstr "Diskoa zatitzea"
+
+msgid "Var olan bölümlere görev atayın. Yalnızca biçimlendirmeyi açtığınız bölümler silinir."
+msgstr "Eman eginkizuna dauden partizioei. Formateatzeko markatutakoak bakarrik ezabatuko dira."
+
+msgid "Otomatik kurulum seçili diski tamamen siler ve GPT + ESP + ext4 kök düzeni oluşturur."
+msgstr "Instalazio automatikoak hautatutako disko osoa ezabatzen du eta GPT + ESP + ext4 erroa sortzen du."
+
+msgid "{} — kurulum ortamı, kullanılamaz"
+msgstr "{} — instalazio-euskarria, ezin da erabili"
+
+msgid " — çıkarılabilir"
+msgstr " — aldagarria"
+
+msgid "Seçili diskte bölüm yok. Bir disk seçin."
+msgstr "Hautatutako diskoak ez du partiziorik. Hautatu disko bat."
+
+msgid "Biçimlendir"
+msgstr "Formateatu"
+
+msgid "Boş alanlar — yeni bölüm oluşturun"
+msgstr "Leku librea — sortu partizio berriak"
+
+msgid "Planlanan yeni bölümler"
+msgstr "Aurreikusitako partizio berriak"
+
+msgid "Kaldır"
+msgstr "Kendu"
+
+msgid "Elle bölümleme (ileri düzey)"
+msgstr "Eskuzko partizioak (aurreratua)"
+
+msgid "Kullanıcı ve Sistem"
+msgstr "Erabiltzailea eta sistema"
+
+msgid "Yönetici yetkisi (sudo) bu kullanıcıya verilecek. Alana dokununca ekran klavyesi açılır."
+msgstr "Erabiltzaile honek administratzaile-baimenak (sudo) izango ditu. Eremu bat ukitzean pantailako teklatua irekiko da."
+
+msgid "Kullanıcı adı"
+msgstr "Erabiltzaile-izena"
+
+msgid "Bilgisayar adı"
+msgstr "Ordenagailuaren izena"
+
+msgid "Parola"
+msgstr "Pasahitza"
+
+msgid "Çok zayıf"
+msgstr "Oso ahula"
+
+msgid "Zayıf"
+msgstr "Ahula"
+
+msgid "İyi"
+msgstr "Ona"
+
+msgid "Güçlü"
+msgstr "Sendoa"
+
+msgid "Parola (tekrar)"
+msgstr "Pasahitza (berriro)"
+
+msgid "Parolalar eşleşiyor"
+msgstr "Pasahitzak bat datoz"
+
+msgid "Parolalar eşleşmiyor"
+msgstr "Pasahitzak ez datoz bat"
+
+msgid "Giriş PIN'i (6–8 rakam)"
+msgstr "Sartzeko PINa (6–8 digitu)"
+
+msgid "Giriş ekranında Öğretmen → PIN ile Giriş"
+msgstr "Sarrera-pantailan: Irakaslea → Sartu PIN bidez"
+
+msgid "PIN (tekrar)"
+msgstr "PINa (berriro)"
+
+msgid "PIN'ler eşleşiyor"
+msgstr "PINak bat datoz"
+
+msgid "PIN'ler eşleşmiyor"
+msgstr "PINak ez datoz bat"
+
+msgid "root parolası kullanıcı parolasıyla aynı olsun"
+msgstr "root pasahitza erabiltzailearenaren berdina izan dadila"
+
+msgid "Kurulum Tamamlandı"
+msgstr "Instalazioa amaitu da"
+
+msgid "Kurulum Başarısız"
+msgstr "Instalazioak huts egin du"
+
+msgid "Kuruluyor…"
+msgstr "Instalatzen…"
+
+msgid "Özet"
+msgstr "Laburpena"
+
+msgid "Kurulum ortamını çıkarıp yeniden başlatabilirsiniz."
+msgstr "Instalazio-euskarria kendu eta berrabiaraz dezakezu."
+
+msgid "Başlamadan önce seçimlerinizi gözden geçirin. Bu işlem geri alınamaz."
+msgstr "Hasi aurretik berrikusi aukerak. Ekintza hau ezin da desegin."
+
+msgid "İlk açılışta bir adım kaldı (Secure Boot)"
+msgstr "Urrats bat falta da lehen abioan (Secure Boot)"
+
+msgid "Dokunmatik sürücünün yüklenebilmesi için bu makinenin anahtarı onaylanmalı. Klavye gerekir.\n1. Yeniden başlatınca gelen mavi ekranda 10 saniye içinde bir tuşa basın.\n2. \"Enroll MOK\" → \"Continue\" → \"Yes\" seçin, yandaki kodu yazın, sonra \"Reboot\".\nEkran geçilirse kayıt sonradan istenebilir: sudo mokutil --import /var/lib/dkms/mok.pub"
+msgstr "Ukipen-kontrolatzailea kargatzeko makina honen gakoa onartu behar da. Teklatu bat behar da.\n1. Berrabiarazi ondoren, sakatu tekla bat 10 segundoko epean pantaila urdinean.\n2. Hautatu \"Enroll MOK\" → \"Continue\" → \"Yes\", idatzi alboko kodea eta gero \"Reboot\".\nPantaila galtzen baduzu, geroago eska dezakezu: sudo mokutil --import /var/lib/dkms/mok.pub"
+
+msgid "Kod"
+msgstr "Kodea"
+
+msgid "Kurulum yarıda kesilirse disk kullanılamaz durumda kalır."
+msgstr "Instalazioa eteten bada, diskoa erabilezin geratuko da."
+
+msgid "Yeniden Dene"
+msgstr "Saiatu berriro"
+
+msgid "Kurulumu Başlat"
+msgstr "Hasi instalazioa"
+
+msgid "İptal"
+msgstr "Utzi"
+
+msgid "Devam et"
+msgstr "Jarraitu"
+
+msgid "Evet, iptal et"
+msgstr "Bai, utzi"
+
+msgid "Yeniden Başlat"
+msgstr "Berrabiarazi"
+
+msgid "Gizle"
+msgstr "Ezkutatu"
+
+msgid "Göster"
+msgstr "Erakutsi"
+
+msgid "Bölümleme"
+msgstr "Partizioak"
+
+msgid "Kullanıcı"
+msgstr "Erabiltzailea"
+
+msgid "Kurulum"
+msgstr "Instalazioa"
+
+msgid "Dil: {}"
+msgstr "Hizkuntza: {}"
+
+msgid "Klavye: {}"
+msgstr "Teklatua: {}"
+
+msgid "Saat dilimi: {}"
+msgstr "Ordu-zona: {}"
+
+msgid "Bilgisayar adı: {}"
+msgstr "Ordenagailuaren izena: {}"
+
+msgid "Kullanıcı: {}"
+msgstr "Erabiltzailea: {}"
+
+msgid "Önyükleme: {}"
+msgstr "Abioa: {}"
+
+msgid "BIOS (eski)"
+msgstr "BIOS (zaharra)"
+
+msgid "⚠ Yukarıda biçimlendirilecek olarak işaretlenen bölümlerdeki TÜM veriler silinecek."
+msgstr "⚠ Goian formateatzeko markatutako partizioetako datu GUZTIAK ezabatuko dira."
+
+msgid "İptal ediliyor…"
+msgstr "Bertan behera uzten…"
+
+msgid "Kurulum başarısız: {}"
+msgstr "Instalazioak huts egin du: {}"
+
+msgid "Boş alan — {}"
+msgstr "Leku librea — {}"
+
+msgid "{} — {} (boş alanda #{})"
+msgstr "{} — {} ({}. leku librean)"
+
+msgid "Hedef disk: {}"
+msgstr "Helburuko diskoa: {}"
+
+msgid "Düzen: otomatik (disk tamamen silinecek)"
+msgstr "Diseinua: automatikoa (disko osoa ezabatuko da)"
+
+msgid "kalan alan"
+msgstr "gainerako lekua"
+
+msgid "Düzen: elle (yalnızca seçilen bölümler değişecek)"
+msgstr "Diseinua: eskuzkoa (hautatutako partizioak bakarrik aldatuko dira)"
+
+msgid "biçimlendirilecek → {}"
+msgstr "formateatuko da → {}"
+
+msgid "korunacak"
+msgstr "gordeko da"
+
+msgid "silinecek"
+msgstr "ezabatuko da"
+
+msgid "yeni bölüm → {}"
+msgstr "partizio berria → {}"
+
+msgid "Kullanma"
+msgstr "Ez erabili"
+
+msgid "Kök dizin (/)"
+msgstr "Erroa (/)"
+
+msgid "EFI (/boot/efi)"
+msgstr "EFI (/boot/efi)"
+
+msgid "Takas"
+msgstr "Trukatze-eremua"
+
+msgid "Sil"
+msgstr "Ezabatu"
+
+msgid "kurulum kullanıcı tarafından iptal edildi"
+msgstr "erabiltzaileak instalazioa bertan behera utzi du"
+
+msgid "`{}` başlatılamadı"
+msgstr "ezin izan da `{}` abiarazi"
+
+msgid "alt sürecin çıktısı okunamadı"
+msgstr "ezin izan da prozesu umearen irteera irakurri"
+
+msgid "alt süreç beklenemedi"
+msgstr "ezin izan zaio prozesu umeari itxaron"
+
+msgid "stderr thread paniği"
+msgstr "stderr hariak huts egin du"
+
+msgid "`{}` başarısız oldu ({}):\n{}"
+msgstr "`{}`(e)k huts egin du ({}):\n{}"
+
+msgid "`{}` başarısız oldu ({}): {}"
+msgstr "`{}`(e)k huts egin du ({}): {}"
+
+msgid "çıktı geçerli UTF-8 değil"
+msgstr "irteera ez da baliozko UTF-8"
+
+msgid "`{}` girdisine yazılamadı"
+msgstr "ezin izan da `{}`(r)en sarreran idatzi"
+
+msgid "biçimlendirilmemiş"
+msgstr "formateatu gabe"
+
+msgid "lsblk çalıştırılamadı — util-linux kurulu mu?"
+msgstr "ezin izan da lsblk exekutatu — instalatuta al dago util-linux?"
+
+msgid "lsblk çıktısı ayrıştırılamadı"
+msgstr "ezin izan da lsblk-ren irteera interpretatu"
+
+msgid "Bilinmeyen aygıt"
+msgstr "Gailu ezezaguna"
+
+msgid "sfdisk çıktısı ayrıştırılamadı"
+msgstr "ezin izan da sfdisk-en irteera interpretatu"
+
+msgid "Disk bölümleniyor…"
+msgstr "Diskoa zatitzen…"
+
+msgid "Dosya sistemleri oluşturuluyor…"
+msgstr "Fitxategi-sistemak sortzen…"
+
+msgid "Hedef bağlanıyor…"
+msgstr "Helburua muntatzen…"
+
+msgid "Taban sistem kuruluyor…"
+msgstr "Oinarrizko sistema instalatzen…"
+
+msgid "Sistem yapılandırılıyor…"
+msgstr "Sistema konfiguratzen…"
+
+msgid "Çekirdek modülleri imzalanıyor…"
+msgstr "Nukleoaren moduluak sinatzen…"
+
+msgid "Kullanıcı oluşturuluyor…"
+msgstr "Erabiltzailea sortzen…"
+
+msgid "Önyükleyici kuruluyor…"
+msgstr "Abiarazlea instalatzen…"
+
+msgid "Temizleniyor…"
+msgstr "Garbitzen…"
+
+msgid "aşama başarısız: {}"
+msgstr "urratsak huts egin du: {}"
+
+msgid "{} altında squashfs bulunamadı — canlı ortamdan mı çalıştırılıyor?"
+msgstr "ez da squashfs aurkitu hemen: {} — zuzeneko sistematik exekutatzen ari al da?"
+
+msgid "Arch tabanlı sistem: modül imzalama yok (Secure Boot kapalı olmalı)."
+msgstr "Arch oinarriko sistema: modulurik ez da sinatzen (Secure Boot itzalita egon behar da)."
+
+msgid "dkms yok: imzalanacak modül yok."
+msgstr "ez dago dkms-rik: ez dago sinatzeko modulurik."
+
+msgid "kalıptan gelen {} silindi"
+msgstr "{} iruditik ezabatu da"
+
+msgid "dkms status okunamadı"
+msgstr "ezin izan da dkms-ren egoera irakurri"
+
+msgid "Kurulu DKMS modülü yok."
+msgstr "Ez dago DKMS modulurik instalatuta."
+
+msgid "dkms yeni imzalama anahtarı üretmedi ({} yok)"
+msgstr "dkms-k ez du sinatzeko gako berririk sortu ({} falta da)"
+
+msgid "Modüller bu makineye özel anahtarla imzalandı."
+msgstr "Moduluak makina honen berariazko gakoarekin sinatu dira."
+
+msgid "Secure Boot: anahtar MOK kaydı için sıraya alındı."
+msgstr "Secure Boot: gakoa MOK erregistroaren zain dago."
+
+msgid "UYARI: MOK kaydı istenemedi ({}). Kurulumdan sonra: sudo mokutil --import {}"
+msgstr "ABISUA: ezin izan da MOK erregistroa eskatu ({}). Instalatu ondoren: sudo mokutil --import {}"
+
+msgid "Elle bölümleme: bölüm tablosu korunuyor."
+msgstr "Eskuzko partizioak: partizio-taula gordeko da."
+
+msgid "{}: {} hazır"
+msgstr "{}: {} prest"
+
+msgid "kök bölüm planda yok"
+msgstr "planean ez dago erro-partiziorik"
+
+msgid "Canlı ortam ayarları temizlendi."
+msgstr "Zuzeneko sistemaren ezarpenak garbitu dira."
+
+msgid "canlı ortam kullanıcısı siliniyor: {}"
+msgstr "zuzeneko erabiltzailea ezabatzen: {}"
+
+msgid "pacman anahtarlığı oluşturuluyor…"
+msgstr "pacman-en gako-sorta sortzen…"
+
+msgid "{} okunamadı"
+msgstr "ezin izan da irakurri: {}"
+
+msgid "{} yazılamadı"
+msgstr "ezin izan da idatzi: {}"
+
+msgid "kalıpta çekirdek yok ({}/*/vmlinuz)"
+msgstr "irudian ez dago nukleorik ({}/*/vmlinuz)"
+
+msgid "/etc/passwd okunamadı"
+msgstr "ezin izan da /etc/passwd irakurri"
+
+msgid "{} /etc/passwd içinde yok"
+msgstr "{} ez dago /etc/passwd fitxategian"
+
+msgid "{} oluşturulamadı"
+msgstr "ezin izan da sortu: {}"
+
+msgid "{} için UUID okunamadı"
+msgstr "ezin izan da {}(r)en UUIDa irakurri"
+
+msgid "{} okunamadı — tzdata kurulu mu?"
+msgstr "ezin izan da {} irakurri — instalatuta al dago tzdata?"
+
+msgid "EFI Sistem Bölümü"
+msgstr "EFI sistemaren partizioa"
+
+msgid "BIOS önyükleme bölümü"
+msgstr "BIOS abio-partizioa"
+
+msgid "Takas alanı"
+msgstr "Trukatze-eremua"
+
+msgid "biçimlendirilmez"
+msgstr "formateatu gabe"
+
+msgid "{} kurulum için uygun değil (en az {} gerekli)"
+msgstr "{} ez da egokia instalatzeko (gutxienez {} behar dira)"
+
+msgid "BacakOS Kur"
+msgstr "BacakOS instalatzailea"
+
+msgid "Sistem Yükleyici"
+msgstr "Sistemaren instalatzailea"
+
+msgid "BacakOS'u sabit diske kurar"
+msgstr "BacakOS disko gogorrean instalatzen du"

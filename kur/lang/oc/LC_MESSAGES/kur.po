@@ -1,0 +1,447 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: oc\n"
+
+msgid "Bacak"
+msgstr "Bacak"
+
+msgid "{} Kurulum"
+msgstr "Installacion de {}"
+
+msgid "Anadolu Panteri"
+msgstr "Anadolu Panteri"
+
+msgid "sürüm 0.1.0"
+msgstr "version 0.1.0"
+
+msgid "‹  Geri"
+msgstr "‹  Tornar"
+
+msgid "İleri  ›"
+msgstr "Seguent  ›"
+
+msgid "Dil ve Klavye"
+msgstr "Lenga e clavièr"
+
+msgid "Kurulum ve kurulacak sistem bu ayarları kullanacak. Klavye düzeni dile göre önerilir; isterseniz değiştirin."
+msgstr "L'installador e lo sistèma installat utilizaràn aquestes paramètres. La disposicion del clavièr es prepausada segon la lenga ; cambiatz-la se volètz."
+
+msgid "Sistem dili"
+msgstr "Lenga del sistèma"
+
+msgid "Klavye düzeni"
+msgstr "Disposicion del clavièr"
+
+msgid "Saat Dilimi"
+msgstr "Fus orari"
+
+msgid "Sistem saati bu dilime göre ayarlanacak. Listeyi parmağınızla kaydırın ya da arayın."
+msgstr "Lo relòtge del sistèma seguirà aqueste fus. Fasètz desfilar la lista amb lo det o cercatz."
+
+msgid "Ara — örn. Istanbul"
+msgstr "Cercar — p. ex. Istanbul"
+
+msgid "Temizle"
+msgstr "Escafar"
+
+msgid "Seçili: {}"
+msgstr "Seleccion : {}"
+
+msgid "Boyut"
+msgstr "Talha"
+
+msgid "Ekle"
+msgstr "Apondre"
+
+msgid "Disk Bölümleme"
+msgstr "Particionament del disc"
+
+msgid "Var olan bölümlere görev atayın. Yalnızca biçimlendirmeyi açtığınız bölümler silinir."
+msgstr "Donatz un ròtle a las particions existentas. Sonque las marcadas pel formatatge son escafadas."
+
+msgid "Otomatik kurulum seçili diski tamamen siler ve GPT + ESP + ext4 kök düzeni oluşturur."
+msgstr "L'installacion automatica escafa tot lo disc causit e crèa GPT + ESP + raiç ext4."
+
+msgid "{} — kurulum ortamı, kullanılamaz"
+msgstr "{} — supòrt d'installacion, inutilizable"
+
+msgid " — çıkarılabilir"
+msgstr " — amovible"
+
+msgid "Seçili diskte bölüm yok. Bir disk seçin."
+msgstr "Lo disc causit a pas de particions. Causissètz un disc."
+
+msgid "Biçimlendir"
+msgstr "Formatar"
+
+msgid "Boş alanlar — yeni bölüm oluşturun"
+msgstr "Espaci liure — crear de particions novèlas"
+
+msgid "Planlanan yeni bölümler"
+msgstr "Particions novèlas previstas"
+
+msgid "Kaldır"
+msgstr "Levar"
+
+msgid "Elle bölümleme (ileri düzey)"
+msgstr "Particionament manual (avançat)"
+
+msgid "Kullanıcı ve Sistem"
+msgstr "Utilizaire e sistèma"
+
+msgid "Yönetici yetkisi (sudo) bu kullanıcıya verilecek. Alana dokununca ekran klavyesi açılır."
+msgstr "Aqueste utilizaire aurà los dreches d'administrator (sudo). Lo clavièr a l'ecran se dobrís quand tocatz un camp."
+
+msgid "Kullanıcı adı"
+msgstr "Nom d'utilizaire"
+
+msgid "Bilgisayar adı"
+msgstr "Nom de l'ordenador"
+
+msgid "Parola"
+msgstr "Senhal"
+
+msgid "Çok zayıf"
+msgstr "Fòrça feble"
+
+msgid "Zayıf"
+msgstr "Feble"
+
+msgid "İyi"
+msgstr "Bon"
+
+msgid "Güçlü"
+msgstr "Fòrt"
+
+msgid "Parola (tekrar)"
+msgstr "Senhal (tornamai)"
+
+msgid "Parolalar eşleşiyor"
+msgstr "Los senhals correspondon"
+
+msgid "Parolalar eşleşmiyor"
+msgstr "Los senhals correspondon pas"
+
+msgid "Giriş PIN'i (6–8 rakam)"
+msgstr "PIN de connexion (6–8 chifras)"
+
+msgid "Giriş ekranında Öğretmen → PIN ile Giriş"
+msgstr "A l'ecran de connexion, Professor → Dintrar amb PIN"
+
+msgid "PIN (tekrar)"
+msgstr "PIN (tornamai)"
+
+msgid "PIN'ler eşleşiyor"
+msgstr "Los PIN correspondon"
+
+msgid "PIN'ler eşleşmiyor"
+msgstr "Los PIN correspondon pas"
+
+msgid "root parolası kullanıcı parolasıyla aynı olsun"
+msgstr "utilizar lo senhal de l'utilizaire tanben per root"
+
+msgid "Kurulum Tamamlandı"
+msgstr "Installacion acabada"
+
+msgid "Kurulum Başarısız"
+msgstr "L'installacion a fracassat"
+
+msgid "Kuruluyor…"
+msgstr "Installacion…"
+
+msgid "Özet"
+msgstr "Resumit"
+
+msgid "Kurulum ortamını çıkarıp yeniden başlatabilirsiniz."
+msgstr "Podètz levar lo supòrt d'installacion e reaviar."
+
+msgid "Başlamadan önce seçimlerinizi gözden geçirin. Bu işlem geri alınamaz."
+msgstr "Verificatz vòstras causidas abans de començar. Aquò se pòt pas anullar."
+
+msgid "İlk açılışta bir adım kaldı (Secure Boot)"
+msgstr "Demòra una etapa a la primièra aviada (Secure Boot)"
+
+msgid "Dokunmatik sürücünün yüklenebilmesi için bu makinenin anahtarı onaylanmalı. Klavye gerekir.\n1. Yeniden başlatınca gelen mavi ekranda 10 saniye içinde bir tuşa basın.\n2. \"Enroll MOK\" → \"Continue\" → \"Yes\" seçin, yandaki kodu yazın, sonra \"Reboot\".\nEkran geçilirse kayıt sonradan istenebilir: sudo mokutil --import /var/lib/dkms/mok.pub"
+msgstr "Per cargar lo pilòt tactil cal aprovar la clau d'aquesta maquina. Cal un clavièr.\n1. Aprèp lo reaviament, quichatz una tòca dins las 10 segondas sus l'ecran blau.\n2. Causissètz \"Enroll MOK\" → \"Continue\" → \"Yes\", picatz lo còdi del costat, puèi \"Reboot\".\nSe mancatz l'ecran, lo podètz tornar demandar : sudo mokutil --import /var/lib/dkms/mok.pub"
+
+msgid "Kod"
+msgstr "Còdi"
+
+msgid "Kurulum yarıda kesilirse disk kullanılamaz durumda kalır."
+msgstr "Se l'installacion es interrompuda, lo disc demòra inutilizable."
+
+msgid "Yeniden Dene"
+msgstr "Tornar ensajar"
+
+msgid "Kurulumu Başlat"
+msgstr "Començar l'installacion"
+
+msgid "İptal"
+msgstr "Anullar"
+
+msgid "Devam et"
+msgstr "Contunhar"
+
+msgid "Evet, iptal et"
+msgstr "Òc, anullar"
+
+msgid "Yeniden Başlat"
+msgstr "Reaviar"
+
+msgid "Gizle"
+msgstr "Amagar"
+
+msgid "Göster"
+msgstr "Mostrar"
+
+msgid "Bölümleme"
+msgstr "Particionament"
+
+msgid "Kullanıcı"
+msgstr "Utilizaire"
+
+msgid "Kurulum"
+msgstr "Installacion"
+
+msgid "Dil: {}"
+msgstr "Lenga : {}"
+
+msgid "Klavye: {}"
+msgstr "Clavièr : {}"
+
+msgid "Saat dilimi: {}"
+msgstr "Fus orari : {}"
+
+msgid "Bilgisayar adı: {}"
+msgstr "Nom de l'ordenador : {}"
+
+msgid "Kullanıcı: {}"
+msgstr "Utilizaire : {}"
+
+msgid "Önyükleme: {}"
+msgstr "Aviada : {}"
+
+msgid "BIOS (eski)"
+msgstr "BIOS (ancian)"
+
+msgid "⚠ Yukarıda biçimlendirilecek olarak işaretlenen bölümlerdeki TÜM veriler silinecek."
+msgstr "⚠ TOTAS las donadas de las particions marcadas çai sus pel formatatge seràn escafadas."
+
+msgid "İptal ediliyor…"
+msgstr "Anullacion…"
+
+msgid "Kurulum başarısız: {}"
+msgstr "L'installacion a fracassat : {}"
+
+msgid "Boş alan — {}"
+msgstr "Espaci liure — {}"
+
+msgid "{} — {} (boş alanda #{})"
+msgstr "{} — {} (dins l'espaci liure n° {})"
+
+msgid "Hedef disk: {}"
+msgstr "Disc cibla : {}"
+
+msgid "Düzen: otomatik (disk tamamen silinecek)"
+msgstr "Estructura : automatica (tot lo disc es escafat)"
+
+msgid "kalan alan"
+msgstr "espaci restant"
+
+msgid "Düzen: elle (yalnızca seçilen bölümler değişecek)"
+msgstr "Estructura : manuala (sonque las particions causidas càmbian)"
+
+msgid "biçimlendirilecek → {}"
+msgstr "de formatar → {}"
+
+msgid "korunacak"
+msgstr "conservada"
+
+msgid "silinecek"
+msgstr "de suprimir"
+
+msgid "yeni bölüm → {}"
+msgstr "particion novèla → {}"
+
+msgid "Kullanma"
+msgstr "Utilizar pas"
+
+msgid "Kök dizin (/)"
+msgstr "Raiç (/)"
+
+msgid "EFI (/boot/efi)"
+msgstr "EFI (/boot/efi)"
+
+msgid "Takas"
+msgstr "Escambi"
+
+msgid "Sil"
+msgstr "Suprimir"
+
+msgid "kurulum kullanıcı tarafından iptal edildi"
+msgstr "l'utilizaire a anullat l'installacion"
+
+msgid "`{}` başlatılamadı"
+msgstr "impossible d'aviar `{}`"
+
+msgid "alt sürecin çıktısı okunamadı"
+msgstr "impossible de legir la sortida del procèssus filh"
+
+msgid "alt süreç beklenemedi"
+msgstr "impossible d'esperar lo procèssus filh"
+
+msgid "stderr thread paniği"
+msgstr "error del fial stderr"
+
+msgid "`{}` başarısız oldu ({}):\n{}"
+msgstr "`{}` a fracassat ({}) :\n{}"
+
+msgid "`{}` başarısız oldu ({}): {}"
+msgstr "`{}` a fracassat ({}) : {}"
+
+msgid "çıktı geçerli UTF-8 değil"
+msgstr "la sortida es pas de l'UTF-8 valid"
+
+msgid "`{}` girdisine yazılamadı"
+msgstr "impossible d'escriure sus l'entrada de `{}`"
+
+msgid "biçimlendirilmemiş"
+msgstr "pas formatada"
+
+msgid "lsblk çalıştırılamadı — util-linux kurulu mu?"
+msgstr "impossible d'executar lsblk — util-linux es installat ?"
+
+msgid "lsblk çıktısı ayrıştırılamadı"
+msgstr "impossible d'interpretar la sortida de lsblk"
+
+msgid "Bilinmeyen aygıt"
+msgstr "Periferic desconegut"
+
+msgid "sfdisk çıktısı ayrıştırılamadı"
+msgstr "impossible d'interpretar la sortida de sfdisk"
+
+msgid "Disk bölümleniyor…"
+msgstr "Particionament del disc…"
+
+msgid "Dosya sistemleri oluşturuluyor…"
+msgstr "Creacion dels sistèmas de fichièrs…"
+
+msgid "Hedef bağlanıyor…"
+msgstr "Montatge de la cibla…"
+
+msgid "Taban sistem kuruluyor…"
+msgstr "Installacion del sistèma de basa…"
+
+msgid "Sistem yapılandırılıyor…"
+msgstr "Configuracion del sistèma…"
+
+msgid "Çekirdek modülleri imzalanıyor…"
+msgstr "Signatura dels moduls del nuclèu…"
+
+msgid "Kullanıcı oluşturuluyor…"
+msgstr "Creacion de l'utilizaire…"
+
+msgid "Önyükleyici kuruluyor…"
+msgstr "Installacion del cargador d'aviada…"
+
+msgid "Temizleniyor…"
+msgstr "Netejatge…"
+
+msgid "aşama başarısız: {}"
+msgstr "l'etapa a fracassat : {}"
+
+msgid "{} altında squashfs bulunamadı — canlı ortamdan mı çalıştırılıyor?"
+msgstr "cap de squashfs pas trobat dins {} — lo programa s'executa dempuèi lo sistèma live ?"
+
+msgid "Arch tabanlı sistem: modül imzalama yok (Secure Boot kapalı olmalı)."
+msgstr "Sistèma basat sus Arch : pas cap de signatura de moduls (Secure Boot deu èsser desactivat)."
+
+msgid "dkms yok: imzalanacak modül yok."
+msgstr "pas de dkms : i a pas de moduls de signar."
+
+msgid "kalıptan gelen {} silindi"
+msgstr "{} de l'imatge suprimit"
+
+msgid "dkms status okunamadı"
+msgstr "impossible de legir l'estat de dkms"
+
+msgid "Kurulu DKMS modülü yok."
+msgstr "I a pas cap de modul DKMS installat."
+
+msgid "dkms yeni imzalama anahtarı üretmedi ({} yok)"
+msgstr "dkms a pas creat de clau de signatura novèla (manca {})"
+
+msgid "Modüller bu makineye özel anahtarla imzalandı."
+msgstr "Los moduls son estats signats amb una clau pròpria d'aquesta maquina."
+
+msgid "Secure Boot: anahtar MOK kaydı için sıraya alındı."
+msgstr "Secure Boot : la clau espèra l'inscripcion MOK."
+
+msgid "UYARI: MOK kaydı istenemedi ({}). Kurulumdan sonra: sudo mokutil --import {}"
+msgstr "ATENCION : impossible de demandar l'inscripcion MOK ({}). Aprèp l'installacion : sudo mokutil --import {}"
+
+msgid "Elle bölümleme: bölüm tablosu korunuyor."
+msgstr "Particionament manual : la taula de particions es conservada."
+
+msgid "{}: {} hazır"
+msgstr "{} : {} prèst"
+
+msgid "kök bölüm planda yok"
+msgstr "i a pas de particion raiç dins lo plan"
+
+msgid "Canlı ortam ayarları temizlendi."
+msgstr "Paramètres del sistèma live netejats."
+
+msgid "canlı ortam kullanıcısı siliniyor: {}"
+msgstr "supression de l'utilizaire live : {}"
+
+msgid "pacman anahtarlığı oluşturuluyor…"
+msgstr "creacion del trossèl de claus de pacman…"
+
+msgid "{} okunamadı"
+msgstr "impossible de legir {}"
+
+msgid "{} yazılamadı"
+msgstr "impossible d'escriure {}"
+
+msgid "kalıpta çekirdek yok ({}/*/vmlinuz)"
+msgstr "i a pas de nuclèu dins l'imatge ({}/*/vmlinuz)"
+
+msgid "/etc/passwd okunamadı"
+msgstr "impossible de legir /etc/passwd"
+
+msgid "{} /etc/passwd içinde yok"
+msgstr "{} es pas dins /etc/passwd"
+
+msgid "{} oluşturulamadı"
+msgstr "impossible de crear {}"
+
+msgid "{} için UUID okunamadı"
+msgstr "impossible de legir l'UUID de {}"
+
+msgid "{} okunamadı — tzdata kurulu mu?"
+msgstr "impossible de legir {} — tzdata es installat ?"
+
+msgid "EFI Sistem Bölümü"
+msgstr "Particion sistèma EFI"
+
+msgid "BIOS önyükleme bölümü"
+msgstr "Particion d'aviada BIOS"
+
+msgid "Takas alanı"
+msgstr "Espaci d'escambi"
+
+msgid "biçimlendirilmez"
+msgstr "pas formatada"
+
+msgid "{} kurulum için uygun değil (en az {} gerekli)"
+msgstr "{} conven pas per l'installacion (cal almens {})"
+
+msgid "BacakOS Kur"
+msgstr "Installador de BacakOS"
+
+msgid "Sistem Yükleyici"
+msgstr "Installador del sistèma"
+
+msgid "BacakOS'u sabit diske kurar"
+msgstr "Installa BacakOS sul disc dur"

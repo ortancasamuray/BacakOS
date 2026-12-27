@@ -1,0 +1,447 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: de\n"
+
+msgid "Bacak"
+msgstr "Bacak"
+
+msgid "{} Kurulum"
+msgstr "{} Installation"
+
+msgid "Anadolu Panteri"
+msgstr "Anadolu Panteri"
+
+msgid "sürüm 0.1.0"
+msgstr "Version 0.1.0"
+
+msgid "‹  Geri"
+msgstr "‹  Zurück"
+
+msgid "İleri  ›"
+msgstr "Weiter  ›"
+
+msgid "Dil ve Klavye"
+msgstr "Sprache und Tastatur"
+
+msgid "Kurulum ve kurulacak sistem bu ayarları kullanacak. Klavye düzeni dile göre önerilir; isterseniz değiştirin."
+msgstr "Das Installationsprogramm und das installierte System verwenden diese Einstellungen. Das Tastaturlayout wird nach der Sprache vorgeschlagen; ändern Sie es bei Bedarf."
+
+msgid "Sistem dili"
+msgstr "Systemsprache"
+
+msgid "Klavye düzeni"
+msgstr "Tastaturlayout"
+
+msgid "Saat Dilimi"
+msgstr "Zeitzone"
+
+msgid "Sistem saati bu dilime göre ayarlanacak. Listeyi parmağınızla kaydırın ya da arayın."
+msgstr "Die Systemuhr richtet sich nach dieser Zone. Scrollen Sie die Liste mit dem Finger oder suchen Sie."
+
+msgid "Ara — örn. Istanbul"
+msgstr "Suchen — z. B. Istanbul"
+
+msgid "Temizle"
+msgstr "Leeren"
+
+msgid "Seçili: {}"
+msgstr "Ausgewählt: {}"
+
+msgid "Boyut"
+msgstr "Größe"
+
+msgid "Ekle"
+msgstr "Hinzufügen"
+
+msgid "Disk Bölümleme"
+msgstr "Festplatte partitionieren"
+
+msgid "Var olan bölümlere görev atayın. Yalnızca biçimlendirmeyi açtığınız bölümler silinir."
+msgstr "Weisen Sie vorhandenen Partitionen Aufgaben zu. Nur zum Formatieren markierte Partitionen werden gelöscht."
+
+msgid "Otomatik kurulum seçili diski tamamen siler ve GPT + ESP + ext4 kök düzeni oluşturur."
+msgstr "Die automatische Installation löscht die gewählte Festplatte vollständig und legt GPT + ESP + ext4-Root an."
+
+msgid "{} — kurulum ortamı, kullanılamaz"
+msgstr "{} — Installationsmedium, nicht verwendbar"
+
+msgid " — çıkarılabilir"
+msgstr " — entfernbar"
+
+msgid "Seçili diskte bölüm yok. Bir disk seçin."
+msgstr "Auf der gewählten Festplatte gibt es keine Partitionen. Wählen Sie eine Festplatte."
+
+msgid "Biçimlendir"
+msgstr "Formatieren"
+
+msgid "Boş alanlar — yeni bölüm oluşturun"
+msgstr "Freier Speicher — neue Partitionen anlegen"
+
+msgid "Planlanan yeni bölümler"
+msgstr "Geplante neue Partitionen"
+
+msgid "Kaldır"
+msgstr "Entfernen"
+
+msgid "Elle bölümleme (ileri düzey)"
+msgstr "Manuell partitionieren (fortgeschritten)"
+
+msgid "Kullanıcı ve Sistem"
+msgstr "Benutzer und System"
+
+msgid "Yönetici yetkisi (sudo) bu kullanıcıya verilecek. Alana dokununca ekran klavyesi açılır."
+msgstr "Dieser Benutzer erhält Administratorrechte (sudo). Beim Berühren eines Feldes öffnet sich die Bildschirmtastatur."
+
+msgid "Kullanıcı adı"
+msgstr "Benutzername"
+
+msgid "Bilgisayar adı"
+msgstr "Computername"
+
+msgid "Parola"
+msgstr "Passwort"
+
+msgid "Çok zayıf"
+msgstr "Sehr schwach"
+
+msgid "Zayıf"
+msgstr "Schwach"
+
+msgid "İyi"
+msgstr "Gut"
+
+msgid "Güçlü"
+msgstr "Stark"
+
+msgid "Parola (tekrar)"
+msgstr "Passwort (wiederholen)"
+
+msgid "Parolalar eşleşiyor"
+msgstr "Die Passwörter stimmen überein"
+
+msgid "Parolalar eşleşmiyor"
+msgstr "Die Passwörter stimmen nicht überein"
+
+msgid "Giriş PIN'i (6–8 rakam)"
+msgstr "Anmelde-PIN (6–8 Ziffern)"
+
+msgid "Giriş ekranında Öğretmen → PIN ile Giriş"
+msgstr "Im Anmeldebildschirm Lehrkraft → Mit PIN anmelden"
+
+msgid "PIN (tekrar)"
+msgstr "PIN (wiederholen)"
+
+msgid "PIN'ler eşleşiyor"
+msgstr "Die PINs stimmen überein"
+
+msgid "PIN'ler eşleşmiyor"
+msgstr "Die PINs stimmen nicht überein"
+
+msgid "root parolası kullanıcı parolasıyla aynı olsun"
+msgstr "Root-Passwort gleich dem Benutzerpasswort"
+
+msgid "Kurulum Tamamlandı"
+msgstr "Installation abgeschlossen"
+
+msgid "Kurulum Başarısız"
+msgstr "Installation fehlgeschlagen"
+
+msgid "Kuruluyor…"
+msgstr "Wird installiert…"
+
+msgid "Özet"
+msgstr "Zusammenfassung"
+
+msgid "Kurulum ortamını çıkarıp yeniden başlatabilirsiniz."
+msgstr "Sie können das Installationsmedium entfernen und neu starten."
+
+msgid "Başlamadan önce seçimlerinizi gözden geçirin. Bu işlem geri alınamaz."
+msgstr "Prüfen Sie Ihre Auswahl, bevor Sie beginnen. Dies kann nicht rückgängig gemacht werden."
+
+msgid "İlk açılışta bir adım kaldı (Secure Boot)"
+msgstr "Ein Schritt bleibt beim ersten Start (Secure Boot)"
+
+msgid "Dokunmatik sürücünün yüklenebilmesi için bu makinenin anahtarı onaylanmalı. Klavye gerekir.\n1. Yeniden başlatınca gelen mavi ekranda 10 saniye içinde bir tuşa basın.\n2. \"Enroll MOK\" → \"Continue\" → \"Yes\" seçin, yandaki kodu yazın, sonra \"Reboot\".\nEkran geçilirse kayıt sonradan istenebilir: sudo mokutil --import /var/lib/dkms/mok.pub"
+msgstr "Damit der Touch-Treiber geladen werden kann, muss der Schlüssel dieses Geräts bestätigt werden. Eine Tastatur ist nötig.\n1. Drücken Sie nach dem Neustart auf dem blauen Bildschirm innerhalb von 10 Sekunden eine Taste.\n2. Wählen Sie \"Enroll MOK\" → \"Continue\" → \"Yes\", geben Sie den nebenstehenden Code ein, dann \"Reboot\".\nWenn Sie den Bildschirm verpassen, geht es später mit: sudo mokutil --import /var/lib/dkms/mok.pub"
+
+msgid "Kod"
+msgstr "Code"
+
+msgid "Kurulum yarıda kesilirse disk kullanılamaz durumda kalır."
+msgstr "Wird die Installation unterbrochen, ist die Festplatte unbrauchbar."
+
+msgid "Yeniden Dene"
+msgstr "Erneut versuchen"
+
+msgid "Kurulumu Başlat"
+msgstr "Installation starten"
+
+msgid "İptal"
+msgstr "Abbrechen"
+
+msgid "Devam et"
+msgstr "Fortfahren"
+
+msgid "Evet, iptal et"
+msgstr "Ja, abbrechen"
+
+msgid "Yeniden Başlat"
+msgstr "Neu starten"
+
+msgid "Gizle"
+msgstr "Ausblenden"
+
+msgid "Göster"
+msgstr "Anzeigen"
+
+msgid "Bölümleme"
+msgstr "Partitionierung"
+
+msgid "Kullanıcı"
+msgstr "Benutzer"
+
+msgid "Kurulum"
+msgstr "Installation"
+
+msgid "Dil: {}"
+msgstr "Sprache: {}"
+
+msgid "Klavye: {}"
+msgstr "Tastatur: {}"
+
+msgid "Saat dilimi: {}"
+msgstr "Zeitzone: {}"
+
+msgid "Bilgisayar adı: {}"
+msgstr "Computername: {}"
+
+msgid "Kullanıcı: {}"
+msgstr "Benutzer: {}"
+
+msgid "Önyükleme: {}"
+msgstr "Start: {}"
+
+msgid "BIOS (eski)"
+msgstr "BIOS (alt)"
+
+msgid "⚠ Yukarıda biçimlendirilecek olarak işaretlenen bölümlerdeki TÜM veriler silinecek."
+msgstr "⚠ ALLE Daten auf den oben zum Formatieren markierten Partitionen werden gelöscht."
+
+msgid "İptal ediliyor…"
+msgstr "Wird abgebrochen…"
+
+msgid "Kurulum başarısız: {}"
+msgstr "Installation fehlgeschlagen: {}"
+
+msgid "Boş alan — {}"
+msgstr "Freier Speicher — {}"
+
+msgid "{} — {} (boş alanda #{})"
+msgstr "{} — {} (im freien Speicher #{})"
+
+msgid "Hedef disk: {}"
+msgstr "Zielfestplatte: {}"
+
+msgid "Düzen: otomatik (disk tamamen silinecek)"
+msgstr "Aufteilung: automatisch (Festplatte wird vollständig gelöscht)"
+
+msgid "kalan alan"
+msgstr "restlicher Speicher"
+
+msgid "Düzen: elle (yalnızca seçilen bölümler değişecek)"
+msgstr "Aufteilung: manuell (nur die gewählten Partitionen ändern sich)"
+
+msgid "biçimlendirilecek → {}"
+msgstr "wird formatiert → {}"
+
+msgid "korunacak"
+msgstr "bleibt erhalten"
+
+msgid "silinecek"
+msgstr "wird gelöscht"
+
+msgid "yeni bölüm → {}"
+msgstr "neue Partition → {}"
+
+msgid "Kullanma"
+msgstr "Nicht verwenden"
+
+msgid "Kök dizin (/)"
+msgstr "Wurzel (/)"
+
+msgid "EFI (/boot/efi)"
+msgstr "EFI (/boot/efi)"
+
+msgid "Takas"
+msgstr "Swap"
+
+msgid "Sil"
+msgstr "Löschen"
+
+msgid "kurulum kullanıcı tarafından iptal edildi"
+msgstr "die Installation wurde vom Benutzer abgebrochen"
+
+msgid "`{}` başlatılamadı"
+msgstr "`{}` konnte nicht gestartet werden"
+
+msgid "alt sürecin çıktısı okunamadı"
+msgstr "Ausgabe des Unterprozesses nicht lesbar"
+
+msgid "alt süreç beklenemedi"
+msgstr "auf den Unterprozess konnte nicht gewartet werden"
+
+msgid "stderr thread paniği"
+msgstr "stderr-Thread abgestürzt"
+
+msgid "`{}` başarısız oldu ({}):\n{}"
+msgstr "`{}` fehlgeschlagen ({}):\n{}"
+
+msgid "`{}` başarısız oldu ({}): {}"
+msgstr "`{}` fehlgeschlagen ({}): {}"
+
+msgid "çıktı geçerli UTF-8 değil"
+msgstr "Ausgabe ist kein gültiges UTF-8"
+
+msgid "`{}` girdisine yazılamadı"
+msgstr "Eingabe von `{}` nicht beschreibbar"
+
+msgid "biçimlendirilmemiş"
+msgstr "nicht formatiert"
+
+msgid "lsblk çalıştırılamadı — util-linux kurulu mu?"
+msgstr "lsblk ließ sich nicht starten — ist util-linux installiert?"
+
+msgid "lsblk çıktısı ayrıştırılamadı"
+msgstr "Ausgabe von lsblk nicht auswertbar"
+
+msgid "Bilinmeyen aygıt"
+msgstr "Unbekanntes Gerät"
+
+msgid "sfdisk çıktısı ayrıştırılamadı"
+msgstr "Ausgabe von sfdisk nicht auswertbar"
+
+msgid "Disk bölümleniyor…"
+msgstr "Festplatte wird partitioniert…"
+
+msgid "Dosya sistemleri oluşturuluyor…"
+msgstr "Dateisysteme werden angelegt…"
+
+msgid "Hedef bağlanıyor…"
+msgstr "Ziel wird eingehängt…"
+
+msgid "Taban sistem kuruluyor…"
+msgstr "Basissystem wird installiert…"
+
+msgid "Sistem yapılandırılıyor…"
+msgstr "System wird eingerichtet…"
+
+msgid "Çekirdek modülleri imzalanıyor…"
+msgstr "Kernelmodule werden signiert…"
+
+msgid "Kullanıcı oluşturuluyor…"
+msgstr "Benutzer wird angelegt…"
+
+msgid "Önyükleyici kuruluyor…"
+msgstr "Bootloader wird installiert…"
+
+msgid "Temizleniyor…"
+msgstr "Aufräumen…"
+
+msgid "aşama başarısız: {}"
+msgstr "Schritt fehlgeschlagen: {}"
+
+msgid "{} altında squashfs bulunamadı — canlı ortamdan mı çalıştırılıyor?"
+msgstr "kein squashfs unter {} gefunden — läuft das Programm im Live-System?"
+
+msgid "Arch tabanlı sistem: modül imzalama yok (Secure Boot kapalı olmalı)."
+msgstr "Arch-basiertes System: keine Modulsignierung (Secure Boot muss aus sein)."
+
+msgid "dkms yok: imzalanacak modül yok."
+msgstr "kein dkms: keine Module zu signieren."
+
+msgid "kalıptan gelen {} silindi"
+msgstr "{} aus dem Abbild gelöscht"
+
+msgid "dkms status okunamadı"
+msgstr "dkms-Status nicht lesbar"
+
+msgid "Kurulu DKMS modülü yok."
+msgstr "Keine DKMS-Module installiert."
+
+msgid "dkms yeni imzalama anahtarı üretmedi ({} yok)"
+msgstr "dkms hat keinen neuen Signierschlüssel erzeugt ({} fehlt)"
+
+msgid "Modüller bu makineye özel anahtarla imzalandı."
+msgstr "Die Module wurden mit einem eigenen Schlüssel dieses Geräts signiert."
+
+msgid "Secure Boot: anahtar MOK kaydı için sıraya alındı."
+msgstr "Secure Boot: Schlüssel für die MOK-Registrierung vorgemerkt."
+
+msgid "UYARI: MOK kaydı istenemedi ({}). Kurulumdan sonra: sudo mokutil --import {}"
+msgstr "WARNUNG: MOK-Registrierung nicht möglich ({}). Nach der Installation: sudo mokutil --import {}"
+
+msgid "Elle bölümleme: bölüm tablosu korunuyor."
+msgstr "Manuelle Partitionierung: Die Partitionstabelle bleibt erhalten."
+
+msgid "{}: {} hazır"
+msgstr "{}: {} bereit"
+
+msgid "kök bölüm planda yok"
+msgstr "keine Root-Partition im Plan"
+
+msgid "Canlı ortam ayarları temizlendi."
+msgstr "Einstellungen des Live-Systems entfernt."
+
+msgid "canlı ortam kullanıcısı siliniyor: {}"
+msgstr "Live-Benutzer wird gelöscht: {}"
+
+msgid "pacman anahtarlığı oluşturuluyor…"
+msgstr "pacman-Schlüsselbund wird angelegt…"
+
+msgid "{} okunamadı"
+msgstr "{} nicht lesbar"
+
+msgid "{} yazılamadı"
+msgstr "{} nicht beschreibbar"
+
+msgid "kalıpta çekirdek yok ({}/*/vmlinuz)"
+msgstr "kein Kernel im Abbild ({}/*/vmlinuz)"
+
+msgid "/etc/passwd okunamadı"
+msgstr "/etc/passwd nicht lesbar"
+
+msgid "{} /etc/passwd içinde yok"
+msgstr "{} steht nicht in /etc/passwd"
+
+msgid "{} oluşturulamadı"
+msgstr "{} konnte nicht angelegt werden"
+
+msgid "{} için UUID okunamadı"
+msgstr "UUID von {} nicht lesbar"
+
+msgid "{} okunamadı — tzdata kurulu mu?"
+msgstr "{} nicht lesbar — ist tzdata installiert?"
+
+msgid "EFI Sistem Bölümü"
+msgstr "EFI-Systempartition"
+
+msgid "BIOS önyükleme bölümü"
+msgstr "BIOS-Bootpartition"
+
+msgid "Takas alanı"
+msgstr "Swap-Bereich"
+
+msgid "biçimlendirilmez"
+msgstr "nicht formatiert"
+
+msgid "{} kurulum için uygun değil (en az {} gerekli)"
+msgstr "{} ist für die Installation ungeeignet (mindestens {} nötig)"
+
+msgid "BacakOS Kur"
+msgstr "BacakOS-Installation"
+
+msgid "Sistem Yükleyici"
+msgstr "Systeminstallation"
+
+msgid "BacakOS'u sabit diske kurar"
+msgstr "Installiert BacakOS auf der Festplatte"

@@ -1,0 +1,447 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: ro\n"
+
+msgid "Bacak"
+msgstr "Bacak"
+
+msgid "{} Kurulum"
+msgstr "Instalare {}"
+
+msgid "Anadolu Panteri"
+msgstr "Anadolu Panteri"
+
+msgid "sürüm 0.1.0"
+msgstr "versiunea 0.1.0"
+
+msgid "‹  Geri"
+msgstr "‹  Înapoi"
+
+msgid "İleri  ›"
+msgstr "Înainte  ›"
+
+msgid "Dil ve Klavye"
+msgstr "Limbă și tastatură"
+
+msgid "Kurulum ve kurulacak sistem bu ayarları kullanacak. Klavye düzeni dile göre önerilir; isterseniz değiştirin."
+msgstr "Programul de instalare și sistemul instalat vor folosi aceste setări. Aranjamentul tastaturii este propus după limbă; schimbați-l dacă doriți."
+
+msgid "Sistem dili"
+msgstr "Limba sistemului"
+
+msgid "Klavye düzeni"
+msgstr "Aranjamentul tastaturii"
+
+msgid "Saat Dilimi"
+msgstr "Fus orar"
+
+msgid "Sistem saati bu dilime göre ayarlanacak. Listeyi parmağınızla kaydırın ya da arayın."
+msgstr "Ceasul sistemului va urma acest fus. Derulați lista cu degetul sau căutați."
+
+msgid "Ara — örn. Istanbul"
+msgstr "Căutare — de ex. Istanbul"
+
+msgid "Temizle"
+msgstr "Golește"
+
+msgid "Seçili: {}"
+msgstr "Selectat: {}"
+
+msgid "Boyut"
+msgstr "Dimensiune"
+
+msgid "Ekle"
+msgstr "Adaugă"
+
+msgid "Disk Bölümleme"
+msgstr "Partiționarea discului"
+
+msgid "Var olan bölümlere görev atayın. Yalnızca biçimlendirmeyi açtığınız bölümler silinir."
+msgstr "Atribuiți roluri partițiilor existente. Se șterg doar cele marcate pentru formatare."
+
+msgid "Otomatik kurulum seçili diski tamamen siler ve GPT + ESP + ext4 kök düzeni oluşturur."
+msgstr "Instalarea automată șterge complet discul ales și creează GPT + ESP + rădăcină ext4."
+
+msgid "{} — kurulum ortamı, kullanılamaz"
+msgstr "{} — suport de instalare, nu poate fi folosit"
+
+msgid " — çıkarılabilir"
+msgstr " — detașabil"
+
+msgid "Seçili diskte bölüm yok. Bir disk seçin."
+msgstr "Discul ales nu are partiții. Alegeți un disc."
+
+msgid "Biçimlendir"
+msgstr "Formatează"
+
+msgid "Boş alanlar — yeni bölüm oluşturun"
+msgstr "Spațiu liber — creează partiții noi"
+
+msgid "Planlanan yeni bölümler"
+msgstr "Partiții noi planificate"
+
+msgid "Kaldır"
+msgstr "Elimină"
+
+msgid "Elle bölümleme (ileri düzey)"
+msgstr "Partiționare manuală (avansat)"
+
+msgid "Kullanıcı ve Sistem"
+msgstr "Utilizator și sistem"
+
+msgid "Yönetici yetkisi (sudo) bu kullanıcıya verilecek. Alana dokununca ekran klavyesi açılır."
+msgstr "Acest utilizator va avea drepturi de administrator (sudo). Tastatura de pe ecran se deschide când atingeți un câmp."
+
+msgid "Kullanıcı adı"
+msgstr "Nume de utilizator"
+
+msgid "Bilgisayar adı"
+msgstr "Numele calculatorului"
+
+msgid "Parola"
+msgstr "Parolă"
+
+msgid "Çok zayıf"
+msgstr "Foarte slabă"
+
+msgid "Zayıf"
+msgstr "Slabă"
+
+msgid "İyi"
+msgstr "Bună"
+
+msgid "Güçlü"
+msgstr "Puternică"
+
+msgid "Parola (tekrar)"
+msgstr "Parolă (din nou)"
+
+msgid "Parolalar eşleşiyor"
+msgstr "Parolele coincid"
+
+msgid "Parolalar eşleşmiyor"
+msgstr "Parolele nu coincid"
+
+msgid "Giriş PIN'i (6–8 rakam)"
+msgstr "PIN de intrare (6–8 cifre)"
+
+msgid "Giriş ekranında Öğretmen → PIN ile Giriş"
+msgstr "În ecranul de intrare, Profesor → Intrare cu PIN"
+
+msgid "PIN (tekrar)"
+msgstr "PIN (din nou)"
+
+msgid "PIN'ler eşleşiyor"
+msgstr "PIN-urile coincid"
+
+msgid "PIN'ler eşleşmiyor"
+msgstr "PIN-urile nu coincid"
+
+msgid "root parolası kullanıcı parolasıyla aynı olsun"
+msgstr "parola root să fie aceeași cu a utilizatorului"
+
+msgid "Kurulum Tamamlandı"
+msgstr "Instalare încheiată"
+
+msgid "Kurulum Başarısız"
+msgstr "Instalarea a eșuat"
+
+msgid "Kuruluyor…"
+msgstr "Se instalează…"
+
+msgid "Özet"
+msgstr "Rezumat"
+
+msgid "Kurulum ortamını çıkarıp yeniden başlatabilirsiniz."
+msgstr "Puteți scoate suportul de instalare și reporni."
+
+msgid "Başlamadan önce seçimlerinizi gözden geçirin. Bu işlem geri alınamaz."
+msgstr "Verificați alegerile înainte de a începe. Operația nu poate fi anulată."
+
+msgid "İlk açılışta bir adım kaldı (Secure Boot)"
+msgstr "A mai rămas un pas la prima pornire (Secure Boot)"
+
+msgid "Dokunmatik sürücünün yüklenebilmesi için bu makinenin anahtarı onaylanmalı. Klavye gerekir.\n1. Yeniden başlatınca gelen mavi ekranda 10 saniye içinde bir tuşa basın.\n2. \"Enroll MOK\" → \"Continue\" → \"Yes\" seçin, yandaki kodu yazın, sonra \"Reboot\".\nEkran geçilirse kayıt sonradan istenebilir: sudo mokutil --import /var/lib/dkms/mok.pub"
+msgstr "Pentru a încărca driverul tactil trebuie aprobată cheia acestui calculator. Este nevoie de o tastatură.\n1. După repornire, apăsați o tastă în 10 secunde pe ecranul albastru.\n2. Alegeți \"Enroll MOK\" → \"Continue\" → \"Yes\", scrieți codul alăturat, apoi \"Reboot\".\nDacă pierdeți ecranul, îl puteți cere mai târziu: sudo mokutil --import /var/lib/dkms/mok.pub"
+
+msgid "Kod"
+msgstr "Cod"
+
+msgid "Kurulum yarıda kesilirse disk kullanılamaz durumda kalır."
+msgstr "Dacă instalarea este întreruptă, discul rămâne inutilizabil."
+
+msgid "Yeniden Dene"
+msgstr "Încearcă din nou"
+
+msgid "Kurulumu Başlat"
+msgstr "Pornește instalarea"
+
+msgid "İptal"
+msgstr "Anulează"
+
+msgid "Devam et"
+msgstr "Continuă"
+
+msgid "Evet, iptal et"
+msgstr "Da, anulează"
+
+msgid "Yeniden Başlat"
+msgstr "Repornește"
+
+msgid "Gizle"
+msgstr "Ascunde"
+
+msgid "Göster"
+msgstr "Arată"
+
+msgid "Bölümleme"
+msgstr "Partiționare"
+
+msgid "Kullanıcı"
+msgstr "Utilizator"
+
+msgid "Kurulum"
+msgstr "Instalare"
+
+msgid "Dil: {}"
+msgstr "Limbă: {}"
+
+msgid "Klavye: {}"
+msgstr "Tastatură: {}"
+
+msgid "Saat dilimi: {}"
+msgstr "Fus orar: {}"
+
+msgid "Bilgisayar adı: {}"
+msgstr "Numele calculatorului: {}"
+
+msgid "Kullanıcı: {}"
+msgstr "Utilizator: {}"
+
+msgid "Önyükleme: {}"
+msgstr "Pornire: {}"
+
+msgid "BIOS (eski)"
+msgstr "BIOS (vechi)"
+
+msgid "⚠ Yukarıda biçimlendirilecek olarak işaretlenen bölümlerdeki TÜM veriler silinecek."
+msgstr "⚠ TOATE datele de pe partițiile marcate mai sus pentru formatare vor fi șterse."
+
+msgid "İptal ediliyor…"
+msgstr "Se anulează…"
+
+msgid "Kurulum başarısız: {}"
+msgstr "Instalarea a eșuat: {}"
+
+msgid "Boş alan — {}"
+msgstr "Spațiu liber — {}"
+
+msgid "{} — {} (boş alanda #{})"
+msgstr "{} — {} (în spațiul liber nr. {})"
+
+msgid "Hedef disk: {}"
+msgstr "Disc țintă: {}"
+
+msgid "Düzen: otomatik (disk tamamen silinecek)"
+msgstr "Structură: automată (discul se șterge complet)"
+
+msgid "kalan alan"
+msgstr "spațiu rămas"
+
+msgid "Düzen: elle (yalnızca seçilen bölümler değişecek)"
+msgstr "Structură: manuală (se schimbă doar partițiile alese)"
+
+msgid "biçimlendirilecek → {}"
+msgstr "se formatează → {}"
+
+msgid "korunacak"
+msgstr "se păstrează"
+
+msgid "silinecek"
+msgstr "se șterge"
+
+msgid "yeni bölüm → {}"
+msgstr "partiție nouă → {}"
+
+msgid "Kullanma"
+msgstr "Nu folosi"
+
+msgid "Kök dizin (/)"
+msgstr "Rădăcină (/)"
+
+msgid "EFI (/boot/efi)"
+msgstr "EFI (/boot/efi)"
+
+msgid "Takas"
+msgstr "Swap"
+
+msgid "Sil"
+msgstr "Șterge"
+
+msgid "kurulum kullanıcı tarafından iptal edildi"
+msgstr "instalarea a fost anulată de utilizator"
+
+msgid "`{}` başlatılamadı"
+msgstr "`{}` nu a putut fi pornit"
+
+msgid "alt sürecin çıktısı okunamadı"
+msgstr "ieșirea procesului copil nu poate fi citită"
+
+msgid "alt süreç beklenemedi"
+msgstr "nu se poate aștepta procesul copil"
+
+msgid "stderr thread paniği"
+msgstr "eroare în firul stderr"
+
+msgid "`{}` başarısız oldu ({}):\n{}"
+msgstr "`{}` a eșuat ({}):\n{}"
+
+msgid "`{}` başarısız oldu ({}): {}"
+msgstr "`{}` a eșuat ({}): {}"
+
+msgid "çıktı geçerli UTF-8 değil"
+msgstr "ieșirea nu este UTF-8 valid"
+
+msgid "`{}` girdisine yazılamadı"
+msgstr "nu se poate scrie la intrarea `{}`"
+
+msgid "biçimlendirilmemiş"
+msgstr "neformatată"
+
+msgid "lsblk çalıştırılamadı — util-linux kurulu mu?"
+msgstr "lsblk nu poate fi rulat — este instalat util-linux?"
+
+msgid "lsblk çıktısı ayrıştırılamadı"
+msgstr "ieșirea lsblk nu poate fi interpretată"
+
+msgid "Bilinmeyen aygıt"
+msgstr "Dispozitiv necunoscut"
+
+msgid "sfdisk çıktısı ayrıştırılamadı"
+msgstr "ieșirea sfdisk nu poate fi interpretată"
+
+msgid "Disk bölümleniyor…"
+msgstr "Se partiționează discul…"
+
+msgid "Dosya sistemleri oluşturuluyor…"
+msgstr "Se creează sistemele de fișiere…"
+
+msgid "Hedef bağlanıyor…"
+msgstr "Se montează ținta…"
+
+msgid "Taban sistem kuruluyor…"
+msgstr "Se instalează sistemul de bază…"
+
+msgid "Sistem yapılandırılıyor…"
+msgstr "Se configurează sistemul…"
+
+msgid "Çekirdek modülleri imzalanıyor…"
+msgstr "Se semnează modulele nucleului…"
+
+msgid "Kullanıcı oluşturuluyor…"
+msgstr "Se creează utilizatorul…"
+
+msgid "Önyükleyici kuruluyor…"
+msgstr "Se instalează încărcătorul de pornire…"
+
+msgid "Temizleniyor…"
+msgstr "Se face curățenie…"
+
+msgid "aşama başarısız: {}"
+msgstr "pasul a eșuat: {}"
+
+msgid "{} altında squashfs bulunamadı — canlı ortamdan mı çalıştırılıyor?"
+msgstr "nu există squashfs în {} — programul rulează din sistemul live?"
+
+msgid "Arch tabanlı sistem: modül imzalama yok (Secure Boot kapalı olmalı)."
+msgstr "Sistem bazat pe Arch: fără semnarea modulelor (Secure Boot trebuie să fie oprit)."
+
+msgid "dkms yok: imzalanacak modül yok."
+msgstr "fără dkms: nu sunt module de semnat."
+
+msgid "kalıptan gelen {} silindi"
+msgstr "{} șters din imagine"
+
+msgid "dkms status okunamadı"
+msgstr "starea dkms nu poate fi citită"
+
+msgid "Kurulu DKMS modülü yok."
+msgstr "Nu există module DKMS instalate."
+
+msgid "dkms yeni imzalama anahtarı üretmedi ({} yok)"
+msgstr "dkms nu a creat o cheie nouă de semnare (lipsește {})"
+
+msgid "Modüller bu makineye özel anahtarla imzalandı."
+msgstr "Modulele au fost semnate cu o cheie proprie acestui calculator."
+
+msgid "Secure Boot: anahtar MOK kaydı için sıraya alındı."
+msgstr "Secure Boot: cheia așteaptă înregistrarea MOK."
+
+msgid "UYARI: MOK kaydı istenemedi ({}). Kurulumdan sonra: sudo mokutil --import {}"
+msgstr "ATENȚIE: înregistrarea MOK nu a putut fi cerută ({}). După instalare: sudo mokutil --import {}"
+
+msgid "Elle bölümleme: bölüm tablosu korunuyor."
+msgstr "Partiționare manuală: tabela de partiții se păstrează."
+
+msgid "{}: {} hazır"
+msgstr "{}: {} gata"
+
+msgid "kök bölüm planda yok"
+msgstr "nu există partiție rădăcină în plan"
+
+msgid "Canlı ortam ayarları temizlendi."
+msgstr "Setările sistemului live au fost curățate."
+
+msgid "canlı ortam kullanıcısı siliniyor: {}"
+msgstr "se șterge utilizatorul live: {}"
+
+msgid "pacman anahtarlığı oluşturuluyor…"
+msgstr "se creează inelul de chei pacman…"
+
+msgid "{} okunamadı"
+msgstr "{} nu poate fi citit"
+
+msgid "{} yazılamadı"
+msgstr "{} nu poate fi scris"
+
+msgid "kalıpta çekirdek yok ({}/*/vmlinuz)"
+msgstr "nu există nucleu în imagine ({}/*/vmlinuz)"
+
+msgid "/etc/passwd okunamadı"
+msgstr "/etc/passwd nu poate fi citit"
+
+msgid "{} /etc/passwd içinde yok"
+msgstr "{} nu este în /etc/passwd"
+
+msgid "{} oluşturulamadı"
+msgstr "{} nu a putut fi creat"
+
+msgid "{} için UUID okunamadı"
+msgstr "UUID-ul pentru {} nu poate fi citit"
+
+msgid "{} okunamadı — tzdata kurulu mu?"
+msgstr "{} nu poate fi citit — este instalat tzdata?"
+
+msgid "EFI Sistem Bölümü"
+msgstr "Partiție de sistem EFI"
+
+msgid "BIOS önyükleme bölümü"
+msgstr "Partiție de pornire BIOS"
+
+msgid "Takas alanı"
+msgstr "Spațiu swap"
+
+msgid "biçimlendirilmez"
+msgstr "nu se formatează"
+
+msgid "{} kurulum için uygun değil (en az {} gerekli)"
+msgstr "{} nu este potrivit pentru instalare (sunt necesari cel puțin {})"
+
+msgid "BacakOS Kur"
+msgstr "Instalare BacakOS"
+
+msgid "Sistem Yükleyici"
+msgstr "Program de instalare a sistemului"
+
+msgid "BacakOS'u sabit diske kurar"
+msgstr "Instalează BacakOS pe discul fix"

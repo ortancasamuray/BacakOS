@@ -1,0 +1,447 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: ml\n"
+
+msgid "Bacak"
+msgstr "Bacak"
+
+msgid "{} Kurulum"
+msgstr "{} ഇൻസ്റ്റലേഷൻ"
+
+msgid "Anadolu Panteri"
+msgstr "Anadolu Panteri"
+
+msgid "sürüm 0.1.0"
+msgstr "പതിപ്പ് 0.1.0"
+
+msgid "‹  Geri"
+msgstr "‹  പിന്നോട്ട്"
+
+msgid "İleri  ›"
+msgstr "അടുത്തത്  ›"
+
+msgid "Dil ve Klavye"
+msgstr "ഭാഷയും കീബോർഡും"
+
+msgid "Kurulum ve kurulacak sistem bu ayarları kullanacak. Klavye düzeni dile göre önerilir; isterseniz değiştirin."
+msgstr "ഇൻസ്റ്റാളറും ഇൻസ്റ്റാൾ ചെയ്യുന്ന സിസ്റ്റവും ഈ ക്രമീകരണങ്ങൾ ഉപയോഗിക്കും. കീബോർഡ് വിന്യാസം ഭാഷയനുസരിച്ച് നിർദേശിക്കുന്നു; വേണമെങ്കിൽ മാറ്റാം."
+
+msgid "Sistem dili"
+msgstr "സിസ്റ്റം ഭാഷ"
+
+msgid "Klavye düzeni"
+msgstr "കീബോർഡ് വിന്യാസം"
+
+msgid "Saat Dilimi"
+msgstr "സമയ മേഖല"
+
+msgid "Sistem saati bu dilime göre ayarlanacak. Listeyi parmağınızla kaydırın ya da arayın."
+msgstr "സിസ്റ്റം ക്ലോക്ക് ഈ മേഖല പിന്തുടരും. പട്ടിക വിരൽകൊണ്ട് നീക്കുക അല്ലെങ്കിൽ തിരയുക."
+
+msgid "Ara — örn. Istanbul"
+msgstr "തിരയുക — ഉദാ. Istanbul"
+
+msgid "Temizle"
+msgstr "മായ്ക്കുക"
+
+msgid "Seçili: {}"
+msgstr "തിരഞ്ഞെടുത്തത്: {}"
+
+msgid "Boyut"
+msgstr "വലുപ്പം"
+
+msgid "Ekle"
+msgstr "ചേർക്കുക"
+
+msgid "Disk Bölümleme"
+msgstr "ഡിസ്ക് വിഭജനം"
+
+msgid "Var olan bölümlere görev atayın. Yalnızca biçimlendirmeyi açtığınız bölümler silinir."
+msgstr "നിലവിലുള്ള പാർട്ടീഷനുകൾക്ക് ചുമതല നൽകുക. ഫോർമാറ്റ് ചെയ്യാൻ അടയാളപ്പെടുത്തിയവ മാത്രമേ മായ്ക്കൂ."
+
+msgid "Otomatik kurulum seçili diski tamamen siler ve GPT + ESP + ext4 kök düzeni oluşturur."
+msgstr "സ്വയം ഇൻസ്റ്റലേഷൻ തിരഞ്ഞെടുത്ത ഡിസ്ക് പൂർണമായി മായ്ച്ച് GPT + ESP + ext4 റൂട്ട് ഉണ്ടാക്കുന്നു."
+
+msgid "{} — kurulum ortamı, kullanılamaz"
+msgstr "{} — ഇൻസ്റ്റലേഷൻ മീഡിയ, ഉപയോഗിക്കാനാവില്ല"
+
+msgid " — çıkarılabilir"
+msgstr " — നീക്കാവുന്നത്"
+
+msgid "Seçili diskte bölüm yok. Bir disk seçin."
+msgstr "തിരഞ്ഞെടുത്ത ഡിസ്കിൽ പാർട്ടീഷനുകളില്ല. ഒരു ഡിസ്ക് തിരഞ്ഞെടുക്കുക."
+
+msgid "Biçimlendir"
+msgstr "ഫോർമാറ്റ് ചെയ്യുക"
+
+msgid "Boş alanlar — yeni bölüm oluşturun"
+msgstr "ഒഴിഞ്ഞ ഇടം — പുതിയ പാർട്ടീഷനുകൾ ഉണ്ടാക്കുക"
+
+msgid "Planlanan yeni bölümler"
+msgstr "ആസൂത്രണം ചെയ്ത പുതിയ പാർട്ടീഷനുകൾ"
+
+msgid "Kaldır"
+msgstr "നീക്കം ചെയ്യുക"
+
+msgid "Elle bölümleme (ileri düzey)"
+msgstr "സ്വമേധയാ വിഭജനം (വിപുലമായത്)"
+
+msgid "Kullanıcı ve Sistem"
+msgstr "ഉപയോക്താവും സിസ്റ്റവും"
+
+msgid "Yönetici yetkisi (sudo) bu kullanıcıya verilecek. Alana dokununca ekran klavyesi açılır."
+msgstr "ഈ ഉപയോക്താവിന് അഡ്മിനിസ്ട്രേറ്റർ അവകാശം (sudo) ലഭിക്കും. കള്ളിയിൽ തൊടുമ്പോൾ സ്ക്രീൻ കീബോർഡ് തുറക്കും."
+
+msgid "Kullanıcı adı"
+msgstr "ഉപയോക്തൃനാമം"
+
+msgid "Bilgisayar adı"
+msgstr "കമ്പ്യൂട്ടറിന്റെ പേര്"
+
+msgid "Parola"
+msgstr "പാസ്‌വേഡ്"
+
+msgid "Çok zayıf"
+msgstr "വളരെ ദുർബലം"
+
+msgid "Zayıf"
+msgstr "ദുർബലം"
+
+msgid "İyi"
+msgstr "നല്ലത്"
+
+msgid "Güçlü"
+msgstr "ശക്തം"
+
+msgid "Parola (tekrar)"
+msgstr "പാസ്‌വേഡ് (വീണ്ടും)"
+
+msgid "Parolalar eşleşiyor"
+msgstr "പാസ്‌വേഡുകൾ യോജിക്കുന്നു"
+
+msgid "Parolalar eşleşmiyor"
+msgstr "പാസ്‌വേഡുകൾ യോജിക്കുന്നില്ല"
+
+msgid "Giriş PIN'i (6–8 rakam)"
+msgstr "ലോഗിൻ PIN (6–8 അക്കം)"
+
+msgid "Giriş ekranında Öğretmen → PIN ile Giriş"
+msgstr "ലോഗിൻ സ്ക്രീനിൽ അധ്യാപകൻ → PIN ഉപയോഗിച്ച് ലോഗിൻ"
+
+msgid "PIN (tekrar)"
+msgstr "PIN (വീണ്ടും)"
+
+msgid "PIN'ler eşleşiyor"
+msgstr "PIN-കൾ യോജിക്കുന്നു"
+
+msgid "PIN'ler eşleşmiyor"
+msgstr "PIN-കൾ യോജിക്കുന്നില്ല"
+
+msgid "root parolası kullanıcı parolasıyla aynı olsun"
+msgstr "root പാസ്‌വേഡ് ഉപയോക്താവിന്റേതുതന്നെ ആകട്ടെ"
+
+msgid "Kurulum Tamamlandı"
+msgstr "ഇൻസ്റ്റലേഷൻ പൂർത്തിയായി"
+
+msgid "Kurulum Başarısız"
+msgstr "ഇൻസ്റ്റലേഷൻ പരാജയപ്പെട്ടു"
+
+msgid "Kuruluyor…"
+msgstr "ഇൻസ്റ്റാൾ ചെയ്യുന്നു…"
+
+msgid "Özet"
+msgstr "സംഗ്രഹം"
+
+msgid "Kurulum ortamını çıkarıp yeniden başlatabilirsiniz."
+msgstr "ഇൻസ്റ്റലേഷൻ മീഡിയ നീക്കി കമ്പ്യൂട്ടർ വീണ്ടും തുടങ്ങാം."
+
+msgid "Başlamadan önce seçimlerinizi gözden geçirin. Bu işlem geri alınamaz."
+msgstr "തുടങ്ങും മുമ്പ് തിരഞ്ഞെടുപ്പുകൾ പരിശോധിക്കുക. ഇത് പഴയപടിയാക്കാനാവില്ല."
+
+msgid "İlk açılışta bir adım kaldı (Secure Boot)"
+msgstr "ആദ്യ തുടക്കത്തിൽ ഒരു ഘട്ടം ബാക്കിയുണ്ട് (Secure Boot)"
+
+msgid "Dokunmatik sürücünün yüklenebilmesi için bu makinenin anahtarı onaylanmalı. Klavye gerekir.\n1. Yeniden başlatınca gelen mavi ekranda 10 saniye içinde bir tuşa basın.\n2. \"Enroll MOK\" → \"Continue\" → \"Yes\" seçin, yandaki kodu yazın, sonra \"Reboot\".\nEkran geçilirse kayıt sonradan istenebilir: sudo mokutil --import /var/lib/dkms/mok.pub"
+msgstr "ടച്ച് ഡ്രൈവർ ലോഡ് ചെയ്യാൻ ഈ കമ്പ്യൂട്ടറിന്റെ കീ അംഗീകരിക്കണം. കീബോർഡ് വേണം.\n1. വീണ്ടും തുടങ്ങിയ ശേഷം നീല സ്ക്രീനിൽ 10 സെക്കൻഡിനുള്ളിൽ ഏതെങ്കിലും കീ അമർത്തുക.\n2. \"Enroll MOK\" → \"Continue\" → \"Yes\" തിരഞ്ഞെടുത്ത് അടുത്തുള്ള കോഡ് എഴുതുക, പിന്നെ \"Reboot\".\nസ്ക്രീൻ നഷ്ടപ്പെട്ടാൽ പിന്നീട് ആവശ്യപ്പെടാം: sudo mokutil --import /var/lib/dkms/mok.pub"
+
+msgid "Kod"
+msgstr "കോഡ്"
+
+msgid "Kurulum yarıda kesilirse disk kullanılamaz durumda kalır."
+msgstr "ഇൻസ്റ്റലേഷൻ മുടങ്ങിയാൽ ഡിസ്ക് ഉപയോഗശൂന്യമാകും."
+
+msgid "Yeniden Dene"
+msgstr "വീണ്ടും ശ്രമിക്കുക"
+
+msgid "Kurulumu Başlat"
+msgstr "ഇൻസ്റ്റലേഷൻ തുടങ്ങുക"
+
+msgid "İptal"
+msgstr "റദ്ദാക്കുക"
+
+msgid "Devam et"
+msgstr "തുടരുക"
+
+msgid "Evet, iptal et"
+msgstr "അതെ, റദ്ദാക്കുക"
+
+msgid "Yeniden Başlat"
+msgstr "വീണ്ടും തുടങ്ങുക"
+
+msgid "Gizle"
+msgstr "മറയ്ക്കുക"
+
+msgid "Göster"
+msgstr "കാണിക്കുക"
+
+msgid "Bölümleme"
+msgstr "വിഭജനം"
+
+msgid "Kullanıcı"
+msgstr "ഉപയോക്താവ്"
+
+msgid "Kurulum"
+msgstr "ഇൻസ്റ്റലേഷൻ"
+
+msgid "Dil: {}"
+msgstr "ഭാഷ: {}"
+
+msgid "Klavye: {}"
+msgstr "കീബോർഡ്: {}"
+
+msgid "Saat dilimi: {}"
+msgstr "സമയ മേഖല: {}"
+
+msgid "Bilgisayar adı: {}"
+msgstr "കമ്പ്യൂട്ടറിന്റെ പേര്: {}"
+
+msgid "Kullanıcı: {}"
+msgstr "ഉപയോക്താവ്: {}"
+
+msgid "Önyükleme: {}"
+msgstr "ബൂട്ട്: {}"
+
+msgid "BIOS (eski)"
+msgstr "BIOS (പഴയത്)"
+
+msgid "⚠ Yukarıda biçimlendirilecek olarak işaretlenen bölümlerdeki TÜM veriler silinecek."
+msgstr "⚠ മുകളിൽ ഫോർമാറ്റ് ചെയ്യാൻ അടയാളപ്പെടുത്തിയ പാർട്ടീഷനുകളിലെ എല്ലാ വിവരങ്ങളും മായ്ക്കപ്പെടും."
+
+msgid "İptal ediliyor…"
+msgstr "റദ്ദാക്കുന്നു…"
+
+msgid "Kurulum başarısız: {}"
+msgstr "ഇൻസ്റ്റലേഷൻ പരാജയപ്പെട്ടു: {}"
+
+msgid "Boş alan — {}"
+msgstr "ഒഴിഞ്ഞ ഇടം — {}"
+
+msgid "{} — {} (boş alanda #{})"
+msgstr "{} — {} (ഒഴിഞ്ഞ ഇടം #{}-ൽ)"
+
+msgid "Hedef disk: {}"
+msgstr "ലക്ഷ്യ ഡിസ്ക്: {}"
+
+msgid "Düzen: otomatik (disk tamamen silinecek)"
+msgstr "ഘടന: സ്വയം (ഡിസ്ക് പൂർണമായി മായ്ക്കും)"
+
+msgid "kalan alan"
+msgstr "ബാക്കിയുള്ള ഇടം"
+
+msgid "Düzen: elle (yalnızca seçilen bölümler değişecek)"
+msgstr "ഘടന: സ്വമേധയാ (തിരഞ്ഞെടുത്ത പാർട്ടീഷനുകൾ മാത്രം മാറും)"
+
+msgid "biçimlendirilecek → {}"
+msgstr "ഫോർമാറ്റ് ചെയ്യും → {}"
+
+msgid "korunacak"
+msgstr "നിലനിർത്തും"
+
+msgid "silinecek"
+msgstr "നീക്കം ചെയ്യും"
+
+msgid "yeni bölüm → {}"
+msgstr "പുതിയ പാർട്ടീഷൻ → {}"
+
+msgid "Kullanma"
+msgstr "ഉപയോഗിക്കരുത്"
+
+msgid "Kök dizin (/)"
+msgstr "റൂട്ട് (/)"
+
+msgid "EFI (/boot/efi)"
+msgstr "EFI (/boot/efi)"
+
+msgid "Takas"
+msgstr "സ്വാപ്പ്"
+
+msgid "Sil"
+msgstr "മായ്ക്കുക"
+
+msgid "kurulum kullanıcı tarafından iptal edildi"
+msgstr "ഉപയോക്താവ് ഇൻസ്റ്റലേഷൻ റദ്ദാക്കി"
+
+msgid "`{}` başlatılamadı"
+msgstr "`{}` തുടങ്ങാനായില്ല"
+
+msgid "alt sürecin çıktısı okunamadı"
+msgstr "ഉപപ്രക്രിയയുടെ ഔട്ട്പുട്ട് വായിക്കാനായില്ല"
+
+msgid "alt süreç beklenemedi"
+msgstr "ഉപപ്രക്രിയയ്ക്കായി കാത്തിരിക്കാനായില്ല"
+
+msgid "stderr thread paniği"
+msgstr "stderr ത്രെഡ് തകരാറിലായി"
+
+msgid "`{}` başarısız oldu ({}):\n{}"
+msgstr "`{}` പരാജയപ്പെട്ടു ({}):\n{}"
+
+msgid "`{}` başarısız oldu ({}): {}"
+msgstr "`{}` പരാജയപ്പെട്ടു ({}): {}"
+
+msgid "çıktı geçerli UTF-8 değil"
+msgstr "ഔട്ട്പുട്ട് സാധുവായ UTF-8 അല്ല"
+
+msgid "`{}` girdisine yazılamadı"
+msgstr "`{}`-ന്റെ ഇൻപുട്ടിലേക്ക് എഴുതാനായില്ല"
+
+msgid "biçimlendirilmemiş"
+msgstr "ഫോർമാറ്റ് ചെയ്തിട്ടില്ല"
+
+msgid "lsblk çalıştırılamadı — util-linux kurulu mu?"
+msgstr "lsblk പ്രവർത്തിപ്പിക്കാനായില്ല — util-linux ഇൻസ്റ്റാൾ ചെയ്തിട്ടുണ്ടോ?"
+
+msgid "lsblk çıktısı ayrıştırılamadı"
+msgstr "lsblk ഔട്ട്പുട്ട് മനസ്സിലാക്കാനായില്ല"
+
+msgid "Bilinmeyen aygıt"
+msgstr "അജ്ഞാത ഉപകരണം"
+
+msgid "sfdisk çıktısı ayrıştırılamadı"
+msgstr "sfdisk ഔട്ട്പുട്ട് മനസ്സിലാക്കാനായില്ല"
+
+msgid "Disk bölümleniyor…"
+msgstr "ഡിസ്ക് വിഭജിക്കുന്നു…"
+
+msgid "Dosya sistemleri oluşturuluyor…"
+msgstr "ഫയൽ സിസ്റ്റങ്ങൾ ഉണ്ടാക്കുന്നു…"
+
+msgid "Hedef bağlanıyor…"
+msgstr "ലക്ഷ്യം മൗണ്ട് ചെയ്യുന്നു…"
+
+msgid "Taban sistem kuruluyor…"
+msgstr "അടിസ്ഥാന സിസ്റ്റം ഇൻസ്റ്റാൾ ചെയ്യുന്നു…"
+
+msgid "Sistem yapılandırılıyor…"
+msgstr "സിസ്റ്റം ക്രമീകരിക്കുന്നു…"
+
+msgid "Çekirdek modülleri imzalanıyor…"
+msgstr "കേർണൽ മൊഡ്യൂളുകളിൽ ഒപ്പിടുന്നു…"
+
+msgid "Kullanıcı oluşturuluyor…"
+msgstr "ഉപയോക്താവിനെ ഉണ്ടാക്കുന്നു…"
+
+msgid "Önyükleyici kuruluyor…"
+msgstr "ബൂട്ട് ലോഡർ ഇൻസ്റ്റാൾ ചെയ്യുന്നു…"
+
+msgid "Temizleniyor…"
+msgstr "വൃത്തിയാക്കുന്നു…"
+
+msgid "aşama başarısız: {}"
+msgstr "ഘട്ടം പരാജയപ്പെട്ടു: {}"
+
+msgid "{} altında squashfs bulunamadı — canlı ortamdan mı çalıştırılıyor?"
+msgstr "{}-ൽ squashfs കണ്ടെത്തിയില്ല — ലൈവ് സിസ്റ്റത്തിൽ നിന്നാണോ പ്രവർത്തിക്കുന്നത്?"
+
+msgid "Arch tabanlı sistem: modül imzalama yok (Secure Boot kapalı olmalı)."
+msgstr "Arch അധിഷ്ഠിത സിസ്റ്റം: മൊഡ്യൂൾ ഒപ്പിടൽ ഇല്ല (Secure Boot ഓഫായിരിക്കണം)."
+
+msgid "dkms yok: imzalanacak modül yok."
+msgstr "dkms ഇല്ല: ഒപ്പിടാൻ മൊഡ്യൂളുകളില്ല."
+
+msgid "kalıptan gelen {} silindi"
+msgstr "ഇമേജിൽ നിന്ന് {} നീക്കി"
+
+msgid "dkms status okunamadı"
+msgstr "dkms നില വായിക്കാനായില്ല"
+
+msgid "Kurulu DKMS modülü yok."
+msgstr "DKMS മൊഡ്യൂളുകളൊന്നും ഇൻസ്റ്റാൾ ചെയ്തിട്ടില്ല."
+
+msgid "dkms yeni imzalama anahtarı üretmedi ({} yok)"
+msgstr "dkms പുതിയ ഒപ്പിടൽ കീ ഉണ്ടാക്കിയില്ല ({} ഇല്ല)"
+
+msgid "Modüller bu makineye özel anahtarla imzalandı."
+msgstr "ഈ കമ്പ്യൂട്ടറിന്റെ സ്വന്തം കീ ഉപയോഗിച്ച് മൊഡ്യൂളുകളിൽ ഒപ്പിട്ടു."
+
+msgid "Secure Boot: anahtar MOK kaydı için sıraya alındı."
+msgstr "Secure Boot: കീ MOK രജിസ്ട്രേഷനായി കാത്തിരിക്കുന്നു."
+
+msgid "UYARI: MOK kaydı istenemedi ({}). Kurulumdan sonra: sudo mokutil --import {}"
+msgstr "മുന്നറിയിപ്പ്: MOK രജിസ്ട്രേഷൻ ആവശ്യപ്പെടാനായില്ല ({}). ഇൻസ്റ്റലേഷനു ശേഷം: sudo mokutil --import {}"
+
+msgid "Elle bölümleme: bölüm tablosu korunuyor."
+msgstr "സ്വമേധയാ വിഭജനം: പാർട്ടീഷൻ പട്ടിക നിലനിർത്തും."
+
+msgid "{}: {} hazır"
+msgstr "{}: {} തയ്യാർ"
+
+msgid "kök bölüm planda yok"
+msgstr "പദ്ധതിയിൽ റൂട്ട് പാർട്ടീഷൻ ഇല്ല"
+
+msgid "Canlı ortam ayarları temizlendi."
+msgstr "ലൈവ് സിസ്റ്റത്തിന്റെ ക്രമീകരണങ്ങൾ നീക്കി."
+
+msgid "canlı ortam kullanıcısı siliniyor: {}"
+msgstr "ലൈവ് ഉപയോക്താവിനെ നീക്കുന്നു: {}"
+
+msgid "pacman anahtarlığı oluşturuluyor…"
+msgstr "pacman കീറിംഗ് ഉണ്ടാക്കുന്നു…"
+
+msgid "{} okunamadı"
+msgstr "{} വായിക്കാനായില്ല"
+
+msgid "{} yazılamadı"
+msgstr "{} എഴുതാനായില്ല"
+
+msgid "kalıpta çekirdek yok ({}/*/vmlinuz)"
+msgstr "ഇമേജിൽ കേർണൽ ഇല്ല ({}/*/vmlinuz)"
+
+msgid "/etc/passwd okunamadı"
+msgstr "/etc/passwd വായിക്കാനായില്ല"
+
+msgid "{} /etc/passwd içinde yok"
+msgstr "{} /etc/passwd-ൽ ഇല്ല"
+
+msgid "{} oluşturulamadı"
+msgstr "{} ഉണ്ടാക്കാനായില്ല"
+
+msgid "{} için UUID okunamadı"
+msgstr "{}-ന്റെ UUID വായിക്കാനായില്ല"
+
+msgid "{} okunamadı — tzdata kurulu mu?"
+msgstr "{} വായിക്കാനായില്ല — tzdata ഇൻസ്റ്റാൾ ചെയ്തിട്ടുണ്ടോ?"
+
+msgid "EFI Sistem Bölümü"
+msgstr "EFI സിസ്റ്റം പാർട്ടീഷൻ"
+
+msgid "BIOS önyükleme bölümü"
+msgstr "BIOS ബൂട്ട് പാർട്ടീഷൻ"
+
+msgid "Takas alanı"
+msgstr "സ്വാപ്പ് ഇടം"
+
+msgid "biçimlendirilmez"
+msgstr "ഫോർമാറ്റ് ചെയ്യില്ല"
+
+msgid "{} kurulum için uygun değil (en az {} gerekli)"
+msgstr "{} ഇൻസ്റ്റലേഷന് അനുയോജ്യമല്ല (കുറഞ്ഞത് {} വേണം)"
+
+msgid "BacakOS Kur"
+msgstr "BacakOS ഇൻസ്റ്റാളർ"
+
+msgid "Sistem Yükleyici"
+msgstr "സിസ്റ്റം ഇൻസ്റ്റാളർ"
+
+msgid "BacakOS'u sabit diske kurar"
+msgstr "BacakOS ഹാർഡ് ഡിസ്കിൽ ഇൻസ്റ്റാൾ ചെയ്യുന്നു"

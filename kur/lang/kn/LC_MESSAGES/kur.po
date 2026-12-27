@@ -1,0 +1,447 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: kn\n"
+
+msgid "Bacak"
+msgstr "Bacak"
+
+msgid "{} Kurulum"
+msgstr "{} ಸ್ಥಾಪನೆ"
+
+msgid "Anadolu Panteri"
+msgstr "Anadolu Panteri"
+
+msgid "sürüm 0.1.0"
+msgstr "ಆವೃತ್ತಿ 0.1.0"
+
+msgid "‹  Geri"
+msgstr "‹  ಹಿಂದೆ"
+
+msgid "İleri  ›"
+msgstr "ಮುಂದೆ  ›"
+
+msgid "Dil ve Klavye"
+msgstr "ಭಾಷೆ ಮತ್ತು ಕೀಲಿಮಣೆ"
+
+msgid "Kurulum ve kurulacak sistem bu ayarları kullanacak. Klavye düzeni dile göre önerilir; isterseniz değiştirin."
+msgstr "ಸ್ಥಾಪಕ ಮತ್ತು ಸ್ಥಾಪಿಸಲಾಗುವ ವ್ಯವಸ್ಥೆ ಈ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಬಳಸುತ್ತವೆ. ಕೀಲಿಮಣೆ ವಿನ್ಯಾಸವನ್ನು ಭಾಷೆಗೆ ಅನುಗುಣವಾಗಿ ಸೂಚಿಸಲಾಗುತ್ತದೆ; ಬೇಕಿದ್ದರೆ ಬದಲಿಸಿ."
+
+msgid "Sistem dili"
+msgstr "ವ್ಯವಸ್ಥೆಯ ಭಾಷೆ"
+
+msgid "Klavye düzeni"
+msgstr "ಕೀಲಿಮಣೆ ವಿನ್ಯಾಸ"
+
+msgid "Saat Dilimi"
+msgstr "ಸಮಯ ವಲಯ"
+
+msgid "Sistem saati bu dilime göre ayarlanacak. Listeyi parmağınızla kaydırın ya da arayın."
+msgstr "ವ್ಯವಸ್ಥೆಯ ಗಡಿಯಾರ ಈ ವಲಯವನ್ನು ಅನುಸರಿಸುತ್ತದೆ. ಪಟ್ಟಿಯನ್ನು ಬೆರಳಿನಿಂದ ಸರಿಸಿ ಅಥವಾ ಹುಡುಕಿ."
+
+msgid "Ara — örn. Istanbul"
+msgstr "ಹುಡುಕಿ — ಉದಾ. Istanbul"
+
+msgid "Temizle"
+msgstr "ತೆರವುಗೊಳಿಸಿ"
+
+msgid "Seçili: {}"
+msgstr "ಆಯ್ಕೆ: {}"
+
+msgid "Boyut"
+msgstr "ಗಾತ್ರ"
+
+msgid "Ekle"
+msgstr "ಸೇರಿಸಿ"
+
+msgid "Disk Bölümleme"
+msgstr "ಡಿಸ್ಕ್ ವಿಭಜನೆ"
+
+msgid "Var olan bölümlere görev atayın. Yalnızca biçimlendirmeyi açtığınız bölümler silinir."
+msgstr "ಇರುವ ವಿಭಾಗಗಳಿಗೆ ಕಾರ್ಯ ನಿಗದಿಪಡಿಸಿ. ಫಾರ್ಮ್ಯಾಟ್‌ಗೆ ಗುರುತಿಸಿದ ವಿಭಾಗಗಳು ಮಾತ್ರ ಅಳಿಯುತ್ತವೆ."
+
+msgid "Otomatik kurulum seçili diski tamamen siler ve GPT + ESP + ext4 kök düzeni oluşturur."
+msgstr "ಸ್ವಯಂಚಾಲಿತ ಸ್ಥಾಪನೆ ಆಯ್ದ ಡಿಸ್ಕನ್ನು ಸಂಪೂರ್ಣ ಅಳಿಸಿ GPT + ESP + ext4 ರೂಟ್ ರಚಿಸುತ್ತದೆ."
+
+msgid "{} — kurulum ortamı, kullanılamaz"
+msgstr "{} — ಸ್ಥಾಪನಾ ಮಾಧ್ಯಮ, ಬಳಸಲಾಗದು"
+
+msgid " — çıkarılabilir"
+msgstr " — ತೆಗೆಯಬಹುದಾದ"
+
+msgid "Seçili diskte bölüm yok. Bir disk seçin."
+msgstr "ಆಯ್ದ ಡಿಸ್ಕ್‌ನಲ್ಲಿ ವಿಭಾಗಗಳಿಲ್ಲ. ಡಿಸ್ಕ್ ಆಯ್ಕೆಮಾಡಿ."
+
+msgid "Biçimlendir"
+msgstr "ಫಾರ್ಮ್ಯಾಟ್ ಮಾಡಿ"
+
+msgid "Boş alanlar — yeni bölüm oluşturun"
+msgstr "ಖಾಲಿ ಜಾಗ — ಹೊಸ ವಿಭಾಗಗಳನ್ನು ರಚಿಸಿ"
+
+msgid "Planlanan yeni bölümler"
+msgstr "ಯೋಜಿತ ಹೊಸ ವಿಭಾಗಗಳು"
+
+msgid "Kaldır"
+msgstr "ತೆಗೆದುಹಾಕಿ"
+
+msgid "Elle bölümleme (ileri düzey)"
+msgstr "ಕೈಯಾರೆ ವಿಭಜನೆ (ಸುಧಾರಿತ)"
+
+msgid "Kullanıcı ve Sistem"
+msgstr "ಬಳಕೆದಾರ ಮತ್ತು ವ್ಯವಸ್ಥೆ"
+
+msgid "Yönetici yetkisi (sudo) bu kullanıcıya verilecek. Alana dokununca ekran klavyesi açılır."
+msgstr "ಈ ಬಳಕೆದಾರರಿಗೆ ನಿರ್ವಾಹಕ ಹಕ್ಕುಗಳು (sudo) ದೊರೆಯುತ್ತವೆ. ಕ್ಷೇತ್ರವನ್ನು ಸ್ಪರ್ಶಿಸಿದಾಗ ತೆರೆಯ ಕೀಲಿಮಣೆ ತೆರೆಯುತ್ತದೆ."
+
+msgid "Kullanıcı adı"
+msgstr "ಬಳಕೆದಾರ ಹೆಸರು"
+
+msgid "Bilgisayar adı"
+msgstr "ಗಣಕದ ಹೆಸರು"
+
+msgid "Parola"
+msgstr "ಪಾಸ್‌ವರ್ಡ್"
+
+msgid "Çok zayıf"
+msgstr "ಬಹಳ ದುರ್ಬಲ"
+
+msgid "Zayıf"
+msgstr "ದುರ್ಬಲ"
+
+msgid "İyi"
+msgstr "ಉತ್ತಮ"
+
+msgid "Güçlü"
+msgstr "ಬಲವಾದ"
+
+msgid "Parola (tekrar)"
+msgstr "ಪಾಸ್‌ವರ್ಡ್ (ಮತ್ತೆ)"
+
+msgid "Parolalar eşleşiyor"
+msgstr "ಪಾಸ್‌ವರ್ಡ್‌ಗಳು ಹೊಂದಿಕೆಯಾಗುತ್ತವೆ"
+
+msgid "Parolalar eşleşmiyor"
+msgstr "ಪಾಸ್‌ವರ್ಡ್‌ಗಳು ಹೊಂದಿಕೆಯಾಗುತ್ತಿಲ್ಲ"
+
+msgid "Giriş PIN'i (6–8 rakam)"
+msgstr "ಲಾಗಿನ್ PIN (6–8 ಅಂಕಿಗಳು)"
+
+msgid "Giriş ekranında Öğretmen → PIN ile Giriş"
+msgstr "ಲಾಗಿನ್ ತೆರೆಯಲ್ಲಿ ಶಿಕ್ಷಕ → PIN ಮೂಲಕ ಲಾಗಿನ್"
+
+msgid "PIN (tekrar)"
+msgstr "PIN (ಮತ್ತೆ)"
+
+msgid "PIN'ler eşleşiyor"
+msgstr "PIN ಗಳು ಹೊಂದಿಕೆಯಾಗುತ್ತವೆ"
+
+msgid "PIN'ler eşleşmiyor"
+msgstr "PIN ಗಳು ಹೊಂದಿಕೆಯಾಗುತ್ತಿಲ್ಲ"
+
+msgid "root parolası kullanıcı parolasıyla aynı olsun"
+msgstr "root ಪಾಸ್‌ವರ್ಡ್ ಬಳಕೆದಾರರದ್ದೇ ಆಗಿರಲಿ"
+
+msgid "Kurulum Tamamlandı"
+msgstr "ಸ್ಥಾಪನೆ ಪೂರ್ಣಗೊಂಡಿದೆ"
+
+msgid "Kurulum Başarısız"
+msgstr "ಸ್ಥಾಪನೆ ವಿಫಲವಾಯಿತು"
+
+msgid "Kuruluyor…"
+msgstr "ಸ್ಥಾಪಿಸಲಾಗುತ್ತಿದೆ…"
+
+msgid "Özet"
+msgstr "ಸಾರಾಂಶ"
+
+msgid "Kurulum ortamını çıkarıp yeniden başlatabilirsiniz."
+msgstr "ಸ್ಥಾಪನಾ ಮಾಧ್ಯಮವನ್ನು ತೆಗೆದು ಮರುಪ್ರಾರಂಭಿಸಬಹುದು."
+
+msgid "Başlamadan önce seçimlerinizi gözden geçirin. Bu işlem geri alınamaz."
+msgstr "ಆರಂಭಿಸುವ ಮೊದಲು ನಿಮ್ಮ ಆಯ್ಕೆಗಳನ್ನು ಪರಿಶೀಲಿಸಿ. ಇದನ್ನು ಹಿಂತೆಗೆದುಕೊಳ್ಳಲಾಗದು."
+
+msgid "İlk açılışta bir adım kaldı (Secure Boot)"
+msgstr "ಮೊದಲ ಪ್ರಾರಂಭದಲ್ಲಿ ಒಂದು ಹಂತ ಬಾಕಿಯಿದೆ (Secure Boot)"
+
+msgid "Dokunmatik sürücünün yüklenebilmesi için bu makinenin anahtarı onaylanmalı. Klavye gerekir.\n1. Yeniden başlatınca gelen mavi ekranda 10 saniye içinde bir tuşa basın.\n2. \"Enroll MOK\" → \"Continue\" → \"Yes\" seçin, yandaki kodu yazın, sonra \"Reboot\".\nEkran geçilirse kayıt sonradan istenebilir: sudo mokutil --import /var/lib/dkms/mok.pub"
+msgstr "ಸ್ಪರ್ಶ ಚಾಲಕ ಲೋಡ್ ಆಗಲು ಈ ಯಂತ್ರದ ಕೀಲಿಯನ್ನು ಅನುಮೋದಿಸಬೇಕು. ಕೀಲಿಮಣೆ ಅಗತ್ಯ.\n1. ಮರುಪ್ರಾರಂಭದ ನಂತರ ನೀಲಿ ತೆರೆಯಲ್ಲಿ 10 ಸೆಕೆಂಡಿನೊಳಗೆ ಯಾವುದಾದರೂ ಕೀಲಿ ಒತ್ತಿ.\n2. \"Enroll MOK\" → \"Continue\" → \"Yes\" ಆಯ್ಕೆಮಾಡಿ, ಪಕ್ಕದ ಕೋಡ್ ಬರೆದು \"Reboot\" ಆಯ್ಕೆಮಾಡಿ.\nತೆರೆ ತಪ್ಪಿಹೋದರೆ ನಂತರ ಕೇಳಬಹುದು: sudo mokutil --import /var/lib/dkms/mok.pub"
+
+msgid "Kod"
+msgstr "ಕೋಡ್"
+
+msgid "Kurulum yarıda kesilirse disk kullanılamaz durumda kalır."
+msgstr "ಸ್ಥಾಪನೆ ಮಧ್ಯದಲ್ಲಿ ನಿಂತರೆ ಡಿಸ್ಕ್ ಬಳಸಲಾಗದಂತಾಗುತ್ತದೆ."
+
+msgid "Yeniden Dene"
+msgstr "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ"
+
+msgid "Kurulumu Başlat"
+msgstr "ಸ್ಥಾಪನೆ ಆರಂಭಿಸಿ"
+
+msgid "İptal"
+msgstr "ರದ್ದುಮಾಡಿ"
+
+msgid "Devam et"
+msgstr "ಮುಂದುವರಿಸಿ"
+
+msgid "Evet, iptal et"
+msgstr "ಹೌದು, ರದ್ದುಮಾಡಿ"
+
+msgid "Yeniden Başlat"
+msgstr "ಮರುಪ್ರಾರಂಭಿಸಿ"
+
+msgid "Gizle"
+msgstr "ಮರೆಮಾಡಿ"
+
+msgid "Göster"
+msgstr "ತೋರಿಸಿ"
+
+msgid "Bölümleme"
+msgstr "ವಿಭಜನೆ"
+
+msgid "Kullanıcı"
+msgstr "ಬಳಕೆದಾರ"
+
+msgid "Kurulum"
+msgstr "ಸ್ಥಾಪನೆ"
+
+msgid "Dil: {}"
+msgstr "ಭಾಷೆ: {}"
+
+msgid "Klavye: {}"
+msgstr "ಕೀಲಿಮಣೆ: {}"
+
+msgid "Saat dilimi: {}"
+msgstr "ಸಮಯ ವಲಯ: {}"
+
+msgid "Bilgisayar adı: {}"
+msgstr "ಗಣಕದ ಹೆಸರು: {}"
+
+msgid "Kullanıcı: {}"
+msgstr "ಬಳಕೆದಾರ: {}"
+
+msgid "Önyükleme: {}"
+msgstr "ಬೂಟ್: {}"
+
+msgid "BIOS (eski)"
+msgstr "BIOS (ಹಳೆಯದು)"
+
+msgid "⚠ Yukarıda biçimlendirilecek olarak işaretlenen bölümlerdeki TÜM veriler silinecek."
+msgstr "⚠ ಮೇಲೆ ಫಾರ್ಮ್ಯಾಟ್‌ಗೆ ಗುರುತಿಸಿದ ವಿಭಾಗಗಳ ಎಲ್ಲಾ ದತ್ತಾಂಶ ಅಳಿಯುತ್ತದೆ."
+
+msgid "İptal ediliyor…"
+msgstr "ರದ್ದುಮಾಡಲಾಗುತ್ತಿದೆ…"
+
+msgid "Kurulum başarısız: {}"
+msgstr "ಸ್ಥಾಪನೆ ವಿಫಲ: {}"
+
+msgid "Boş alan — {}"
+msgstr "ಖಾಲಿ ಜಾಗ — {}"
+
+msgid "{} — {} (boş alanda #{})"
+msgstr "{} — {} (ಖಾಲಿ ಜಾಗ #{} ನಲ್ಲಿ)"
+
+msgid "Hedef disk: {}"
+msgstr "ಗುರಿ ಡಿಸ್ಕ್: {}"
+
+msgid "Düzen: otomatik (disk tamamen silinecek)"
+msgstr "ವಿನ್ಯಾಸ: ಸ್ವಯಂಚಾಲಿತ (ಡಿಸ್ಕ್ ಸಂಪೂರ್ಣ ಅಳಿಯುತ್ತದೆ)"
+
+msgid "kalan alan"
+msgstr "ಉಳಿದ ಜಾಗ"
+
+msgid "Düzen: elle (yalnızca seçilen bölümler değişecek)"
+msgstr "ವಿನ್ಯಾಸ: ಕೈಯಾರೆ (ಆಯ್ದ ವಿಭಾಗಗಳು ಮಾತ್ರ ಬದಲಾಗುತ್ತವೆ)"
+
+msgid "biçimlendirilecek → {}"
+msgstr "ಫಾರ್ಮ್ಯಾಟ್ ಆಗುತ್ತದೆ → {}"
+
+msgid "korunacak"
+msgstr "ಉಳಿಸಲಾಗುತ್ತದೆ"
+
+msgid "silinecek"
+msgstr "ಅಳಿಸಲಾಗುತ್ತದೆ"
+
+msgid "yeni bölüm → {}"
+msgstr "ಹೊಸ ವಿಭಾಗ → {}"
+
+msgid "Kullanma"
+msgstr "ಬಳಸಬೇಡಿ"
+
+msgid "Kök dizin (/)"
+msgstr "ರೂಟ್ (/)"
+
+msgid "EFI (/boot/efi)"
+msgstr "EFI (/boot/efi)"
+
+msgid "Takas"
+msgstr "ಸ್ವಾಪ್"
+
+msgid "Sil"
+msgstr "ಅಳಿಸಿ"
+
+msgid "kurulum kullanıcı tarafından iptal edildi"
+msgstr "ಬಳಕೆದಾರರು ಸ್ಥಾಪನೆಯನ್ನು ರದ್ದುಮಾಡಿದರು"
+
+msgid "`{}` başlatılamadı"
+msgstr "`{}` ಆರಂಭಿಸಲಾಗಲಿಲ್ಲ"
+
+msgid "alt sürecin çıktısı okunamadı"
+msgstr "ಉಪಪ್ರಕ್ರಿಯೆಯ ಔಟ್‌ಪುಟ್ ಓದಲಾಗಲಿಲ್ಲ"
+
+msgid "alt süreç beklenemedi"
+msgstr "ಉಪಪ್ರಕ್ರಿಯೆಗಾಗಿ ಕಾಯಲಾಗಲಿಲ್ಲ"
+
+msgid "stderr thread paniği"
+msgstr "stderr ಥ್ರೆಡ್ ಕುಸಿದಿದೆ"
+
+msgid "`{}` başarısız oldu ({}):\n{}"
+msgstr "`{}` ವಿಫಲವಾಯಿತು ({}):\n{}"
+
+msgid "`{}` başarısız oldu ({}): {}"
+msgstr "`{}` ವಿಫಲವಾಯಿತು ({}): {}"
+
+msgid "çıktı geçerli UTF-8 değil"
+msgstr "ಔಟ್‌ಪುಟ್ ಮಾನ್ಯ UTF-8 ಅಲ್ಲ"
+
+msgid "`{}` girdisine yazılamadı"
+msgstr "`{}` ನ ಇನ್‌ಪುಟ್‌ಗೆ ಬರೆಯಲಾಗಲಿಲ್ಲ"
+
+msgid "biçimlendirilmemiş"
+msgstr "ಫಾರ್ಮ್ಯಾಟ್ ಆಗಿಲ್ಲ"
+
+msgid "lsblk çalıştırılamadı — util-linux kurulu mu?"
+msgstr "lsblk ಚಲಾಯಿಸಲಾಗಲಿಲ್ಲ — util-linux ಸ್ಥಾಪಿತವಾಗಿದೆಯೇ?"
+
+msgid "lsblk çıktısı ayrıştırılamadı"
+msgstr "lsblk ಔಟ್‌ಪುಟ್ ಅರ್ಥೈಸಲಾಗಲಿಲ್ಲ"
+
+msgid "Bilinmeyen aygıt"
+msgstr "ಅಪರಿಚಿತ ಸಾಧನ"
+
+msgid "sfdisk çıktısı ayrıştırılamadı"
+msgstr "sfdisk ಔಟ್‌ಪುಟ್ ಅರ್ಥೈಸಲಾಗಲಿಲ್ಲ"
+
+msgid "Disk bölümleniyor…"
+msgstr "ಡಿಸ್ಕ್ ವಿಭಜಿಸಲಾಗುತ್ತಿದೆ…"
+
+msgid "Dosya sistemleri oluşturuluyor…"
+msgstr "ಕಡತ ವ್ಯವಸ್ಥೆಗಳನ್ನು ರಚಿಸಲಾಗುತ್ತಿದೆ…"
+
+msgid "Hedef bağlanıyor…"
+msgstr "ಗುರಿಯನ್ನು ಜೋಡಿಸಲಾಗುತ್ತಿದೆ…"
+
+msgid "Taban sistem kuruluyor…"
+msgstr "ಮೂಲ ವ್ಯವಸ್ಥೆ ಸ್ಥಾಪಿಸಲಾಗುತ್ತಿದೆ…"
+
+msgid "Sistem yapılandırılıyor…"
+msgstr "ವ್ಯವಸ್ಥೆಯನ್ನು ಹೊಂದಿಸಲಾಗುತ್ತಿದೆ…"
+
+msgid "Çekirdek modülleri imzalanıyor…"
+msgstr "ಕರ್ನಲ್ ಮಾಡ್ಯೂಲ್‌ಗಳಿಗೆ ಸಹಿ ಮಾಡಲಾಗುತ್ತಿದೆ…"
+
+msgid "Kullanıcı oluşturuluyor…"
+msgstr "ಬಳಕೆದಾರರನ್ನು ರಚಿಸಲಾಗುತ್ತಿದೆ…"
+
+msgid "Önyükleyici kuruluyor…"
+msgstr "ಬೂಟ್ ಲೋಡರ್ ಸ್ಥಾಪಿಸಲಾಗುತ್ತಿದೆ…"
+
+msgid "Temizleniyor…"
+msgstr "ಸ್ವಚ್ಛಗೊಳಿಸಲಾಗುತ್ತಿದೆ…"
+
+msgid "aşama başarısız: {}"
+msgstr "ಹಂತ ವಿಫಲ: {}"
+
+msgid "{} altında squashfs bulunamadı — canlı ortamdan mı çalıştırılıyor?"
+msgstr "{} ನಲ್ಲಿ squashfs ಸಿಗಲಿಲ್ಲ — ಲೈವ್ ವ್ಯವಸ್ಥೆಯಿಂದ ಚಲಾಯಿಸಲಾಗುತ್ತಿದೆಯೇ?"
+
+msgid "Arch tabanlı sistem: modül imzalama yok (Secure Boot kapalı olmalı)."
+msgstr "Arch ಆಧಾರಿತ ವ್ಯವಸ್ಥೆ: ಮಾಡ್ಯೂಲ್ ಸಹಿ ಇಲ್ಲ (Secure Boot ಆಫ್ ಇರಬೇಕು)."
+
+msgid "dkms yok: imzalanacak modül yok."
+msgstr "dkms ಇಲ್ಲ: ಸಹಿ ಮಾಡಲು ಮಾಡ್ಯೂಲ್‌ಗಳಿಲ್ಲ."
+
+msgid "kalıptan gelen {} silindi"
+msgstr "ಚಿತ್ರಿಕೆಯಿಂದ {} ಅಳಿಸಲಾಗಿದೆ"
+
+msgid "dkms status okunamadı"
+msgstr "dkms ಸ್ಥಿತಿ ಓದಲಾಗಲಿಲ್ಲ"
+
+msgid "Kurulu DKMS modülü yok."
+msgstr "DKMS ಮಾಡ್ಯೂಲ್‌ಗಳು ಸ್ಥಾಪಿತವಾಗಿಲ್ಲ."
+
+msgid "dkms yeni imzalama anahtarı üretmedi ({} yok)"
+msgstr "dkms ಹೊಸ ಸಹಿ ಕೀಲಿ ರಚಿಸಲಿಲ್ಲ ({} ಇಲ್ಲ)"
+
+msgid "Modüller bu makineye özel anahtarla imzalandı."
+msgstr "ಈ ಯಂತ್ರದ ಸ್ವಂತ ಕೀಲಿಯಿಂದ ಮಾಡ್ಯೂಲ್‌ಗಳಿಗೆ ಸಹಿ ಮಾಡಲಾಗಿದೆ."
+
+msgid "Secure Boot: anahtar MOK kaydı için sıraya alındı."
+msgstr "Secure Boot: ಕೀಲಿ MOK ನೋಂದಣಿಗಾಗಿ ಕಾಯುತ್ತಿದೆ."
+
+msgid "UYARI: MOK kaydı istenemedi ({}). Kurulumdan sonra: sudo mokutil --import {}"
+msgstr "ಎಚ್ಚರಿಕೆ: MOK ನೋಂದಣಿ ಕೋರಲಾಗಲಿಲ್ಲ ({}). ಸ್ಥಾಪನೆಯ ನಂತರ: sudo mokutil --import {}"
+
+msgid "Elle bölümleme: bölüm tablosu korunuyor."
+msgstr "ಕೈಯಾರೆ ವಿಭಜನೆ: ವಿಭಾಗ ಕೋಷ್ಟಕ ಉಳಿಯುತ್ತದೆ."
+
+msgid "{}: {} hazır"
+msgstr "{}: {} ಸಿದ್ಧ"
+
+msgid "kök bölüm planda yok"
+msgstr "ಯೋಜನೆಯಲ್ಲಿ ರೂಟ್ ವಿಭಾಗವಿಲ್ಲ"
+
+msgid "Canlı ortam ayarları temizlendi."
+msgstr "ಲೈವ್ ವ್ಯವಸ್ಥೆಯ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ತೆರವುಗೊಳಿಸಲಾಗಿದೆ."
+
+msgid "canlı ortam kullanıcısı siliniyor: {}"
+msgstr "ಲೈವ್ ಬಳಕೆದಾರರನ್ನು ಅಳಿಸಲಾಗುತ್ತಿದೆ: {}"
+
+msgid "pacman anahtarlığı oluşturuluyor…"
+msgstr "pacman ಕೀಲಿಗುಚ್ಛ ರಚಿಸಲಾಗುತ್ತಿದೆ…"
+
+msgid "{} okunamadı"
+msgstr "{} ಓದಲಾಗಲಿಲ್ಲ"
+
+msgid "{} yazılamadı"
+msgstr "{} ಬರೆಯಲಾಗಲಿಲ್ಲ"
+
+msgid "kalıpta çekirdek yok ({}/*/vmlinuz)"
+msgstr "ಚಿತ್ರಿಕೆಯಲ್ಲಿ ಕರ್ನಲ್ ಇಲ್ಲ ({}/*/vmlinuz)"
+
+msgid "/etc/passwd okunamadı"
+msgstr "/etc/passwd ಓದಲಾಗಲಿಲ್ಲ"
+
+msgid "{} /etc/passwd içinde yok"
+msgstr "{} /etc/passwd ನಲ್ಲಿ ಇಲ್ಲ"
+
+msgid "{} oluşturulamadı"
+msgstr "{} ರಚಿಸಲಾಗಲಿಲ್ಲ"
+
+msgid "{} için UUID okunamadı"
+msgstr "{} ನ UUID ಓದಲಾಗಲಿಲ್ಲ"
+
+msgid "{} okunamadı — tzdata kurulu mu?"
+msgstr "{} ಓದಲಾಗಲಿಲ್ಲ — tzdata ಸ್ಥಾಪಿತವಾಗಿದೆಯೇ?"
+
+msgid "EFI Sistem Bölümü"
+msgstr "EFI ವ್ಯವಸ್ಥೆ ವಿಭಾಗ"
+
+msgid "BIOS önyükleme bölümü"
+msgstr "BIOS ಬೂಟ್ ವಿಭಾಗ"
+
+msgid "Takas alanı"
+msgstr "ಸ್ವಾಪ್ ಪ್ರದೇಶ"
+
+msgid "biçimlendirilmez"
+msgstr "ಫಾರ್ಮ್ಯಾಟ್ ಆಗುವುದಿಲ್ಲ"
+
+msgid "{} kurulum için uygun değil (en az {} gerekli)"
+msgstr "{} ಸ್ಥಾಪನೆಗೆ ಸೂಕ್ತವಲ್ಲ (ಕನಿಷ್ಠ {} ಬೇಕು)"
+
+msgid "BacakOS Kur"
+msgstr "BacakOS ಸ್ಥಾಪಕ"
+
+msgid "Sistem Yükleyici"
+msgstr "ವ್ಯವಸ್ಥೆ ಸ್ಥಾಪಕ"
+
+msgid "BacakOS'u sabit diske kurar"
+msgstr "BacakOS ಅನ್ನು ಹಾರ್ಡ್ ಡಿಸ್ಕ್‌ಗೆ ಸ್ಥಾಪಿಸುತ್ತದೆ"

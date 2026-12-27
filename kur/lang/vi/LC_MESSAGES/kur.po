@@ -1,0 +1,447 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: vi\n"
+
+msgid "Bacak"
+msgstr "Bacak"
+
+msgid "{} Kurulum"
+msgstr "Cài đặt {}"
+
+msgid "Anadolu Panteri"
+msgstr "Anadolu Panteri"
+
+msgid "sürüm 0.1.0"
+msgstr "phiên bản 0.1.0"
+
+msgid "‹  Geri"
+msgstr "‹  Quay lại"
+
+msgid "İleri  ›"
+msgstr "Tiếp  ›"
+
+msgid "Dil ve Klavye"
+msgstr "Ngôn ngữ và bàn phím"
+
+msgid "Kurulum ve kurulacak sistem bu ayarları kullanacak. Klavye düzeni dile göre önerilir; isterseniz değiştirin."
+msgstr "Trình cài đặt và hệ thống được cài sẽ dùng các thiết lập này. Bố cục bàn phím được gợi ý theo ngôn ngữ; bạn có thể thay đổi."
+
+msgid "Sistem dili"
+msgstr "Ngôn ngữ hệ thống"
+
+msgid "Klavye düzeni"
+msgstr "Bố cục bàn phím"
+
+msgid "Saat Dilimi"
+msgstr "Múi giờ"
+
+msgid "Sistem saati bu dilime göre ayarlanacak. Listeyi parmağınızla kaydırın ya da arayın."
+msgstr "Đồng hồ hệ thống sẽ theo múi giờ này. Cuộn danh sách bằng ngón tay hoặc tìm kiếm."
+
+msgid "Ara — örn. Istanbul"
+msgstr "Tìm — ví dụ: Istanbul"
+
+msgid "Temizle"
+msgstr "Xóa sạch"
+
+msgid "Seçili: {}"
+msgstr "Đã chọn: {}"
+
+msgid "Boyut"
+msgstr "Kích thước"
+
+msgid "Ekle"
+msgstr "Thêm"
+
+msgid "Disk Bölümleme"
+msgstr "Phân vùng ổ đĩa"
+
+msgid "Var olan bölümlere görev atayın. Yalnızca biçimlendirmeyi açtığınız bölümler silinir."
+msgstr "Gán vai trò cho các phân vùng hiện có. Chỉ những phân vùng bạn đánh dấu định dạng mới bị xóa."
+
+msgid "Otomatik kurulum seçili diski tamamen siler ve GPT + ESP + ext4 kök düzeni oluşturur."
+msgstr "Cài đặt tự động sẽ xóa toàn bộ ổ đĩa đã chọn và tạo GPT + ESP + phân vùng gốc ext4."
+
+msgid "{} — kurulum ortamı, kullanılamaz"
+msgstr "{} — phương tiện cài đặt, không dùng được"
+
+msgid " — çıkarılabilir"
+msgstr " — tháo rời được"
+
+msgid "Seçili diskte bölüm yok. Bir disk seçin."
+msgstr "Ổ đĩa đã chọn không có phân vùng nào. Hãy chọn ổ đĩa."
+
+msgid "Biçimlendir"
+msgstr "Định dạng"
+
+msgid "Boş alanlar — yeni bölüm oluşturun"
+msgstr "Vùng trống — tạo phân vùng mới"
+
+msgid "Planlanan yeni bölümler"
+msgstr "Các phân vùng mới dự kiến"
+
+msgid "Kaldır"
+msgstr "Gỡ bỏ"
+
+msgid "Elle bölümleme (ileri düzey)"
+msgstr "Phân vùng thủ công (nâng cao)"
+
+msgid "Kullanıcı ve Sistem"
+msgstr "Người dùng và hệ thống"
+
+msgid "Yönetici yetkisi (sudo) bu kullanıcıya verilecek. Alana dokununca ekran klavyesi açılır."
+msgstr "Người dùng này sẽ có quyền quản trị (sudo). Bàn phím ảo mở ra khi bạn chạm vào ô nhập."
+
+msgid "Kullanıcı adı"
+msgstr "Tên người dùng"
+
+msgid "Bilgisayar adı"
+msgstr "Tên máy tính"
+
+msgid "Parola"
+msgstr "Mật khẩu"
+
+msgid "Çok zayıf"
+msgstr "Rất yếu"
+
+msgid "Zayıf"
+msgstr "Yếu"
+
+msgid "İyi"
+msgstr "Tốt"
+
+msgid "Güçlü"
+msgstr "Mạnh"
+
+msgid "Parola (tekrar)"
+msgstr "Mật khẩu (nhập lại)"
+
+msgid "Parolalar eşleşiyor"
+msgstr "Các mật khẩu khớp nhau"
+
+msgid "Parolalar eşleşmiyor"
+msgstr "Các mật khẩu không khớp nhau"
+
+msgid "Giriş PIN'i (6–8 rakam)"
+msgstr "PIN đăng nhập (6–8 chữ số)"
+
+msgid "Giriş ekranında Öğretmen → PIN ile Giriş"
+msgstr "Trên màn hình đăng nhập: Giáo viên → Đăng nhập bằng PIN"
+
+msgid "PIN (tekrar)"
+msgstr "PIN (nhập lại)"
+
+msgid "PIN'ler eşleşiyor"
+msgstr "Các mã PIN khớp nhau"
+
+msgid "PIN'ler eşleşmiyor"
+msgstr "Các mã PIN không khớp nhau"
+
+msgid "root parolası kullanıcı parolasıyla aynı olsun"
+msgstr "dùng mật khẩu người dùng cho cả root"
+
+msgid "Kurulum Tamamlandı"
+msgstr "Cài đặt hoàn tất"
+
+msgid "Kurulum Başarısız"
+msgstr "Cài đặt không thành công"
+
+msgid "Kuruluyor…"
+msgstr "Đang cài đặt…"
+
+msgid "Özet"
+msgstr "Tóm tắt"
+
+msgid "Kurulum ortamını çıkarıp yeniden başlatabilirsiniz."
+msgstr "Bạn có thể tháo phương tiện cài đặt và khởi động lại."
+
+msgid "Başlamadan önce seçimlerinizi gözden geçirin. Bu işlem geri alınamaz."
+msgstr "Hãy xem lại các lựa chọn trước khi bắt đầu. Không thể hoàn tác thao tác này."
+
+msgid "İlk açılışta bir adım kaldı (Secure Boot)"
+msgstr "Còn một bước ở lần khởi động đầu tiên (Secure Boot)"
+
+msgid "Dokunmatik sürücünün yüklenebilmesi için bu makinenin anahtarı onaylanmalı. Klavye gerekir.\n1. Yeniden başlatınca gelen mavi ekranda 10 saniye içinde bir tuşa basın.\n2. \"Enroll MOK\" → \"Continue\" → \"Yes\" seçin, yandaki kodu yazın, sonra \"Reboot\".\nEkran geçilirse kayıt sonradan istenebilir: sudo mokutil --import /var/lib/dkms/mok.pub"
+msgstr "Để nạp trình điều khiển cảm ứng, phải chấp thuận khóa của máy này. Cần có bàn phím.\n1. Sau khi khởi động lại, nhấn một phím trong vòng 10 giây trên màn hình xanh.\n2. Chọn \"Enroll MOK\" → \"Continue\" → \"Yes\", gõ mã bên cạnh, rồi \"Reboot\".\nNếu lỡ màn hình đó, bạn có thể yêu cầu lại sau: sudo mokutil --import /var/lib/dkms/mok.pub"
+
+msgid "Kod"
+msgstr "Mã"
+
+msgid "Kurulum yarıda kesilirse disk kullanılamaz durumda kalır."
+msgstr "Nếu việc cài đặt bị gián đoạn, ổ đĩa sẽ không dùng được."
+
+msgid "Yeniden Dene"
+msgstr "Thử lại"
+
+msgid "Kurulumu Başlat"
+msgstr "Bắt đầu cài đặt"
+
+msgid "İptal"
+msgstr "Hủy"
+
+msgid "Devam et"
+msgstr "Tiếp tục"
+
+msgid "Evet, iptal et"
+msgstr "Có, hủy"
+
+msgid "Yeniden Başlat"
+msgstr "Khởi động lại"
+
+msgid "Gizle"
+msgstr "Ẩn"
+
+msgid "Göster"
+msgstr "Hiện"
+
+msgid "Bölümleme"
+msgstr "Phân vùng"
+
+msgid "Kullanıcı"
+msgstr "Người dùng"
+
+msgid "Kurulum"
+msgstr "Cài đặt"
+
+msgid "Dil: {}"
+msgstr "Ngôn ngữ: {}"
+
+msgid "Klavye: {}"
+msgstr "Bàn phím: {}"
+
+msgid "Saat dilimi: {}"
+msgstr "Múi giờ: {}"
+
+msgid "Bilgisayar adı: {}"
+msgstr "Tên máy tính: {}"
+
+msgid "Kullanıcı: {}"
+msgstr "Người dùng: {}"
+
+msgid "Önyükleme: {}"
+msgstr "Khởi động: {}"
+
+msgid "BIOS (eski)"
+msgstr "BIOS (cũ)"
+
+msgid "⚠ Yukarıda biçimlendirilecek olarak işaretlenen bölümlerdeki TÜM veriler silinecek."
+msgstr "⚠ TOÀN BỘ dữ liệu trên các phân vùng được đánh dấu định dạng ở trên sẽ bị xóa."
+
+msgid "İptal ediliyor…"
+msgstr "Đang hủy…"
+
+msgid "Kurulum başarısız: {}"
+msgstr "Cài đặt không thành công: {}"
+
+msgid "Boş alan — {}"
+msgstr "Vùng trống — {}"
+
+msgid "{} — {} (boş alanda #{})"
+msgstr "{} — {} (trong vùng trống số {})"
+
+msgid "Hedef disk: {}"
+msgstr "Ổ đĩa đích: {}"
+
+msgid "Düzen: otomatik (disk tamamen silinecek)"
+msgstr "Bố cục: tự động (xóa toàn bộ ổ đĩa)"
+
+msgid "kalan alan"
+msgstr "phần còn lại"
+
+msgid "Düzen: elle (yalnızca seçilen bölümler değişecek)"
+msgstr "Bố cục: thủ công (chỉ các phân vùng đã chọn thay đổi)"
+
+msgid "biçimlendirilecek → {}"
+msgstr "sẽ định dạng → {}"
+
+msgid "korunacak"
+msgstr "giữ nguyên"
+
+msgid "silinecek"
+msgstr "sẽ xóa"
+
+msgid "yeni bölüm → {}"
+msgstr "phân vùng mới → {}"
+
+msgid "Kullanma"
+msgstr "Không dùng"
+
+msgid "Kök dizin (/)"
+msgstr "Gốc (/)"
+
+msgid "EFI (/boot/efi)"
+msgstr "EFI (/boot/efi)"
+
+msgid "Takas"
+msgstr "Hoán đổi"
+
+msgid "Sil"
+msgstr "Xóa"
+
+msgid "kurulum kullanıcı tarafından iptal edildi"
+msgstr "người dùng đã hủy cài đặt"
+
+msgid "`{}` başlatılamadı"
+msgstr "không khởi chạy được `{}`"
+
+msgid "alt sürecin çıktısı okunamadı"
+msgstr "không đọc được đầu ra của tiến trình con"
+
+msgid "alt süreç beklenemedi"
+msgstr "không chờ được tiến trình con"
+
+msgid "stderr thread paniği"
+msgstr "luồng stderr bị lỗi"
+
+msgid "`{}` başarısız oldu ({}):\n{}"
+msgstr "`{}` thất bại ({}):\n{}"
+
+msgid "`{}` başarısız oldu ({}): {}"
+msgstr "`{}` thất bại ({}): {}"
+
+msgid "çıktı geçerli UTF-8 değil"
+msgstr "đầu ra không phải UTF-8 hợp lệ"
+
+msgid "`{}` girdisine yazılamadı"
+msgstr "không ghi được vào đầu vào của `{}`"
+
+msgid "biçimlendirilmemiş"
+msgstr "chưa định dạng"
+
+msgid "lsblk çalıştırılamadı — util-linux kurulu mu?"
+msgstr "không chạy được lsblk — đã cài util-linux chưa?"
+
+msgid "lsblk çıktısı ayrıştırılamadı"
+msgstr "không phân tích được đầu ra của lsblk"
+
+msgid "Bilinmeyen aygıt"
+msgstr "Thiết bị không rõ"
+
+msgid "sfdisk çıktısı ayrıştırılamadı"
+msgstr "không phân tích được đầu ra của sfdisk"
+
+msgid "Disk bölümleniyor…"
+msgstr "Đang phân vùng ổ đĩa…"
+
+msgid "Dosya sistemleri oluşturuluyor…"
+msgstr "Đang tạo hệ thống tệp…"
+
+msgid "Hedef bağlanıyor…"
+msgstr "Đang gắn đích…"
+
+msgid "Taban sistem kuruluyor…"
+msgstr "Đang cài hệ thống cơ sở…"
+
+msgid "Sistem yapılandırılıyor…"
+msgstr "Đang cấu hình hệ thống…"
+
+msgid "Çekirdek modülleri imzalanıyor…"
+msgstr "Đang ký các mô-đun nhân…"
+
+msgid "Kullanıcı oluşturuluyor…"
+msgstr "Đang tạo người dùng…"
+
+msgid "Önyükleyici kuruluyor…"
+msgstr "Đang cài trình nạp khởi động…"
+
+msgid "Temizleniyor…"
+msgstr "Đang dọn dẹp…"
+
+msgid "aşama başarısız: {}"
+msgstr "bước thất bại: {}"
+
+msgid "{} altında squashfs bulunamadı — canlı ortamdan mı çalıştırılıyor?"
+msgstr "không tìm thấy squashfs trong {} — có đang chạy từ hệ thống live không?"
+
+msgid "Arch tabanlı sistem: modül imzalama yok (Secure Boot kapalı olmalı)."
+msgstr "Hệ thống dựa trên Arch: không ký mô-đun (phải tắt Secure Boot)."
+
+msgid "dkms yok: imzalanacak modül yok."
+msgstr "không có dkms: không có mô-đun nào để ký."
+
+msgid "kalıptan gelen {} silindi"
+msgstr "đã xóa {} khỏi ảnh hệ thống"
+
+msgid "dkms status okunamadı"
+msgstr "không đọc được trạng thái dkms"
+
+msgid "Kurulu DKMS modülü yok."
+msgstr "Không có mô-đun DKMS nào được cài."
+
+msgid "dkms yeni imzalama anahtarı üretmedi ({} yok)"
+msgstr "dkms không tạo khóa ký mới (thiếu {})"
+
+msgid "Modüller bu makineye özel anahtarla imzalandı."
+msgstr "Các mô-đun đã được ký bằng khóa riêng của máy này."
+
+msgid "Secure Boot: anahtar MOK kaydı için sıraya alındı."
+msgstr "Secure Boot: khóa đang chờ đăng ký MOK."
+
+msgid "UYARI: MOK kaydı istenemedi ({}). Kurulumdan sonra: sudo mokutil --import {}"
+msgstr "CẢNH BÁO: không yêu cầu được đăng ký MOK ({}). Sau khi cài đặt: sudo mokutil --import {}"
+
+msgid "Elle bölümleme: bölüm tablosu korunuyor."
+msgstr "Phân vùng thủ công: giữ nguyên bảng phân vùng."
+
+msgid "{}: {} hazır"
+msgstr "{}: {} đã sẵn sàng"
+
+msgid "kök bölüm planda yok"
+msgstr "kế hoạch không có phân vùng gốc"
+
+msgid "Canlı ortam ayarları temizlendi."
+msgstr "Đã dọn các thiết lập của hệ thống live."
+
+msgid "canlı ortam kullanıcısı siliniyor: {}"
+msgstr "đang xóa người dùng live: {}"
+
+msgid "pacman anahtarlığı oluşturuluyor…"
+msgstr "đang tạo chùm khóa pacman…"
+
+msgid "{} okunamadı"
+msgstr "không đọc được {}"
+
+msgid "{} yazılamadı"
+msgstr "không ghi được {}"
+
+msgid "kalıpta çekirdek yok ({}/*/vmlinuz)"
+msgstr "ảnh hệ thống không có nhân ({}/*/vmlinuz)"
+
+msgid "/etc/passwd okunamadı"
+msgstr "không đọc được /etc/passwd"
+
+msgid "{} /etc/passwd içinde yok"
+msgstr "{} không có trong /etc/passwd"
+
+msgid "{} oluşturulamadı"
+msgstr "không tạo được {}"
+
+msgid "{} için UUID okunamadı"
+msgstr "không đọc được UUID của {}"
+
+msgid "{} okunamadı — tzdata kurulu mu?"
+msgstr "không đọc được {} — đã cài tzdata chưa?"
+
+msgid "EFI Sistem Bölümü"
+msgstr "Phân vùng hệ thống EFI"
+
+msgid "BIOS önyükleme bölümü"
+msgstr "Phân vùng khởi động BIOS"
+
+msgid "Takas alanı"
+msgstr "Vùng hoán đổi"
+
+msgid "biçimlendirilmez"
+msgstr "không định dạng"
+
+msgid "{} kurulum için uygun değil (en az {} gerekli)"
+msgstr "{} không phù hợp để cài đặt (cần ít nhất {})"
+
+msgid "BacakOS Kur"
+msgstr "Trình cài đặt BacakOS"
+
+msgid "Sistem Yükleyici"
+msgstr "Trình cài đặt hệ thống"
+
+msgid "BacakOS'u sabit diske kurar"
+msgstr "Cài BacakOS vào ổ cứng"

@@ -1,0 +1,447 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: hi\n"
+
+msgid "Bacak"
+msgstr "Bacak"
+
+msgid "{} Kurulum"
+msgstr "{} इंस्टॉलेशन"
+
+msgid "Anadolu Panteri"
+msgstr "Anadolu Panteri"
+
+msgid "sürüm 0.1.0"
+msgstr "संस्करण 0.1.0"
+
+msgid "‹  Geri"
+msgstr "‹  वापस"
+
+msgid "İleri  ›"
+msgstr "आगे  ›"
+
+msgid "Dil ve Klavye"
+msgstr "भाषा और कीबोर्ड"
+
+msgid "Kurulum ve kurulacak sistem bu ayarları kullanacak. Klavye düzeni dile göre önerilir; isterseniz değiştirin."
+msgstr "इंस्टॉलर और इंस्टॉल होने वाला सिस्टम यही सेटिंग इस्तेमाल करेंगे। कीबोर्ड लेआउट भाषा के अनुसार सुझाया जाता है; चाहें तो बदलें।"
+
+msgid "Sistem dili"
+msgstr "सिस्टम की भाषा"
+
+msgid "Klavye düzeni"
+msgstr "कीबोर्ड लेआउट"
+
+msgid "Saat Dilimi"
+msgstr "समय क्षेत्र"
+
+msgid "Sistem saati bu dilime göre ayarlanacak. Listeyi parmağınızla kaydırın ya da arayın."
+msgstr "सिस्टम की घड़ी इसी क्षेत्र के अनुसार चलेगी। सूची को उँगली से खिसकाएँ या खोजें।"
+
+msgid "Ara — örn. Istanbul"
+msgstr "खोजें — जैसे Istanbul"
+
+msgid "Temizle"
+msgstr "साफ़ करें"
+
+msgid "Seçili: {}"
+msgstr "चुना गया: {}"
+
+msgid "Boyut"
+msgstr "आकार"
+
+msgid "Ekle"
+msgstr "जोड़ें"
+
+msgid "Disk Bölümleme"
+msgstr "डिस्क विभाजन"
+
+msgid "Var olan bölümlere görev atayın. Yalnızca biçimlendirmeyi açtığınız bölümler silinir."
+msgstr "मौजूदा विभाजनों को काम सौंपें। केवल फ़ॉर्मैट के लिए चुने गए विभाजन मिटेंगे।"
+
+msgid "Otomatik kurulum seçili diski tamamen siler ve GPT + ESP + ext4 kök düzeni oluşturur."
+msgstr "स्वचालित इंस्टॉलेशन चुनी हुई डिस्क को पूरी तरह मिटाकर GPT + ESP + ext4 रूट बनाता है।"
+
+msgid "{} — kurulum ortamı, kullanılamaz"
+msgstr "{} — इंस्टॉलेशन मीडिया, इस्तेमाल नहीं हो सकता"
+
+msgid " — çıkarılabilir"
+msgstr " — हटाने योग्य"
+
+msgid "Seçili diskte bölüm yok. Bir disk seçin."
+msgstr "चुनी हुई डिस्क पर कोई विभाजन नहीं है। डिस्क चुनें।"
+
+msgid "Biçimlendir"
+msgstr "फ़ॉर्मैट करें"
+
+msgid "Boş alanlar — yeni bölüm oluşturun"
+msgstr "खाली जगह — नए विभाजन बनाएँ"
+
+msgid "Planlanan yeni bölümler"
+msgstr "नियोजित नए विभाजन"
+
+msgid "Kaldır"
+msgstr "हटाएँ"
+
+msgid "Elle bölümleme (ileri düzey)"
+msgstr "हाथ से विभाजन (उन्नत)"
+
+msgid "Kullanıcı ve Sistem"
+msgstr "उपयोगकर्ता और सिस्टम"
+
+msgid "Yönetici yetkisi (sudo) bu kullanıcıya verilecek. Alana dokununca ekran klavyesi açılır."
+msgstr "इस उपयोगकर्ता को व्यवस्थापक अधिकार (sudo) मिलेंगे। खाने को छूने पर ऑन-स्क्रीन कीबोर्ड खुलता है।"
+
+msgid "Kullanıcı adı"
+msgstr "उपयोगकर्ता नाम"
+
+msgid "Bilgisayar adı"
+msgstr "कंप्यूटर का नाम"
+
+msgid "Parola"
+msgstr "पासवर्ड"
+
+msgid "Çok zayıf"
+msgstr "बहुत कमज़ोर"
+
+msgid "Zayıf"
+msgstr "कमज़ोर"
+
+msgid "İyi"
+msgstr "अच्छा"
+
+msgid "Güçlü"
+msgstr "मज़बूत"
+
+msgid "Parola (tekrar)"
+msgstr "पासवर्ड (फिर से)"
+
+msgid "Parolalar eşleşiyor"
+msgstr "पासवर्ड मेल खाते हैं"
+
+msgid "Parolalar eşleşmiyor"
+msgstr "पासवर्ड मेल नहीं खाते"
+
+msgid "Giriş PIN'i (6–8 rakam)"
+msgstr "लॉगिन PIN (6–8 अंक)"
+
+msgid "Giriş ekranında Öğretmen → PIN ile Giriş"
+msgstr "लॉगिन स्क्रीन पर शिक्षक → PIN से लॉगिन"
+
+msgid "PIN (tekrar)"
+msgstr "PIN (फिर से)"
+
+msgid "PIN'ler eşleşiyor"
+msgstr "PIN मेल खाते हैं"
+
+msgid "PIN'ler eşleşmiyor"
+msgstr "PIN मेल नहीं खाते"
+
+msgid "root parolası kullanıcı parolasıyla aynı olsun"
+msgstr "root का पासवर्ड उपयोगकर्ता जैसा ही रखें"
+
+msgid "Kurulum Tamamlandı"
+msgstr "इंस्टॉलेशन पूरा हुआ"
+
+msgid "Kurulum Başarısız"
+msgstr "इंस्टॉलेशन विफल रहा"
+
+msgid "Kuruluyor…"
+msgstr "इंस्टॉल हो रहा है…"
+
+msgid "Özet"
+msgstr "सारांश"
+
+msgid "Kurulum ortamını çıkarıp yeniden başlatabilirsiniz."
+msgstr "इंस्टॉलेशन मीडिया निकालकर कंप्यूटर फिर से चालू कर सकते हैं।"
+
+msgid "Başlamadan önce seçimlerinizi gözden geçirin. Bu işlem geri alınamaz."
+msgstr "शुरू करने से पहले अपने चुनाव जाँच लें। यह काम वापस नहीं किया जा सकता।"
+
+msgid "İlk açılışta bir adım kaldı (Secure Boot)"
+msgstr "पहली बार चालू करने पर एक चरण बाकी है (Secure Boot)"
+
+msgid "Dokunmatik sürücünün yüklenebilmesi için bu makinenin anahtarı onaylanmalı. Klavye gerekir.\n1. Yeniden başlatınca gelen mavi ekranda 10 saniye içinde bir tuşa basın.\n2. \"Enroll MOK\" → \"Continue\" → \"Yes\" seçin, yandaki kodu yazın, sonra \"Reboot\".\nEkran geçilirse kayıt sonradan istenebilir: sudo mokutil --import /var/lib/dkms/mok.pub"
+msgstr "टच ड्राइवर लोड होने के लिए इस मशीन की कुंजी को मंज़ूरी देनी होगी। कीबोर्ड चाहिए।\n1. फिर से चालू होने पर नीली स्क्रीन में 10 सेकंड के भीतर कोई कुंजी दबाएँ।\n2. \"Enroll MOK\" → \"Continue\" → \"Yes\" चुनें, बगल का कोड लिखें, फिर \"Reboot\"।\nस्क्रीन निकल जाए तो बाद में फिर माँग सकते हैं: sudo mokutil --import /var/lib/dkms/mok.pub"
+
+msgid "Kod"
+msgstr "कोड"
+
+msgid "Kurulum yarıda kesilirse disk kullanılamaz durumda kalır."
+msgstr "इंस्टॉलेशन बीच में रुका तो डिस्क बेकार हो जाएगी।"
+
+msgid "Yeniden Dene"
+msgstr "फिर कोशिश करें"
+
+msgid "Kurulumu Başlat"
+msgstr "इंस्टॉलेशन शुरू करें"
+
+msgid "İptal"
+msgstr "रद्द करें"
+
+msgid "Devam et"
+msgstr "जारी रखें"
+
+msgid "Evet, iptal et"
+msgstr "हाँ, रद्द करें"
+
+msgid "Yeniden Başlat"
+msgstr "फिर से चालू करें"
+
+msgid "Gizle"
+msgstr "छिपाएँ"
+
+msgid "Göster"
+msgstr "दिखाएँ"
+
+msgid "Bölümleme"
+msgstr "विभाजन"
+
+msgid "Kullanıcı"
+msgstr "उपयोगकर्ता"
+
+msgid "Kurulum"
+msgstr "इंस्टॉलेशन"
+
+msgid "Dil: {}"
+msgstr "भाषा: {}"
+
+msgid "Klavye: {}"
+msgstr "कीबोर्ड: {}"
+
+msgid "Saat dilimi: {}"
+msgstr "समय क्षेत्र: {}"
+
+msgid "Bilgisayar adı: {}"
+msgstr "कंप्यूटर का नाम: {}"
+
+msgid "Kullanıcı: {}"
+msgstr "उपयोगकर्ता: {}"
+
+msgid "Önyükleme: {}"
+msgstr "बूट: {}"
+
+msgid "BIOS (eski)"
+msgstr "BIOS (पुराना)"
+
+msgid "⚠ Yukarıda biçimlendirilecek olarak işaretlenen bölümlerdeki TÜM veriler silinecek."
+msgstr "⚠ ऊपर फ़ॉर्मैट के लिए चुने गए विभाजनों का सारा डेटा मिट जाएगा।"
+
+msgid "İptal ediliyor…"
+msgstr "रद्द हो रहा है…"
+
+msgid "Kurulum başarısız: {}"
+msgstr "इंस्टॉलेशन विफल: {}"
+
+msgid "Boş alan — {}"
+msgstr "खाली जगह — {}"
+
+msgid "{} — {} (boş alanda #{})"
+msgstr "{} — {} (खाली जगह #{} में)"
+
+msgid "Hedef disk: {}"
+msgstr "लक्ष्य डिस्क: {}"
+
+msgid "Düzen: otomatik (disk tamamen silinecek)"
+msgstr "लेआउट: स्वचालित (पूरी डिस्क मिटेगी)"
+
+msgid "kalan alan"
+msgstr "बची हुई जगह"
+
+msgid "Düzen: elle (yalnızca seçilen bölümler değişecek)"
+msgstr "लेआउट: हाथ से (केवल चुने गए विभाजन बदलेंगे)"
+
+msgid "biçimlendirilecek → {}"
+msgstr "फ़ॉर्मैट होगा → {}"
+
+msgid "korunacak"
+msgstr "रखा जाएगा"
+
+msgid "silinecek"
+msgstr "मिटाया जाएगा"
+
+msgid "yeni bölüm → {}"
+msgstr "नया विभाजन → {}"
+
+msgid "Kullanma"
+msgstr "इस्तेमाल न करें"
+
+msgid "Kök dizin (/)"
+msgstr "रूट (/)"
+
+msgid "EFI (/boot/efi)"
+msgstr "EFI (/boot/efi)"
+
+msgid "Takas"
+msgstr "स्वैप"
+
+msgid "Sil"
+msgstr "मिटाएँ"
+
+msgid "kurulum kullanıcı tarafından iptal edildi"
+msgstr "उपयोगकर्ता ने इंस्टॉलेशन रद्द किया"
+
+msgid "`{}` başlatılamadı"
+msgstr "`{}` शुरू नहीं हो सका"
+
+msgid "alt sürecin çıktısı okunamadı"
+msgstr "चाइल्ड प्रोसेस का आउटपुट नहीं पढ़ा जा सका"
+
+msgid "alt süreç beklenemedi"
+msgstr "चाइल्ड प्रोसेस की प्रतीक्षा नहीं हो सकी"
+
+msgid "stderr thread paniği"
+msgstr "stderr थ्रेड क्रैश हुआ"
+
+msgid "`{}` başarısız oldu ({}):\n{}"
+msgstr "`{}` विफल ({}):\n{}"
+
+msgid "`{}` başarısız oldu ({}): {}"
+msgstr "`{}` विफल ({}): {}"
+
+msgid "çıktı geçerli UTF-8 değil"
+msgstr "आउटपुट मान्य UTF-8 नहीं है"
+
+msgid "`{}` girdisine yazılamadı"
+msgstr "`{}` के इनपुट में नहीं लिखा जा सका"
+
+msgid "biçimlendirilmemiş"
+msgstr "फ़ॉर्मैट नहीं है"
+
+msgid "lsblk çalıştırılamadı — util-linux kurulu mu?"
+msgstr "lsblk नहीं चला — क्या util-linux इंस्टॉल है?"
+
+msgid "lsblk çıktısı ayrıştırılamadı"
+msgstr "lsblk का आउटपुट समझा नहीं जा सका"
+
+msgid "Bilinmeyen aygıt"
+msgstr "अज्ञात डिवाइस"
+
+msgid "sfdisk çıktısı ayrıştırılamadı"
+msgstr "sfdisk का आउटपुट समझा नहीं जा सका"
+
+msgid "Disk bölümleniyor…"
+msgstr "डिस्क का विभाजन हो रहा है…"
+
+msgid "Dosya sistemleri oluşturuluyor…"
+msgstr "फ़ाइल सिस्टम बन रहे हैं…"
+
+msgid "Hedef bağlanıyor…"
+msgstr "लक्ष्य माउंट हो रहा है…"
+
+msgid "Taban sistem kuruluyor…"
+msgstr "मूल सिस्टम इंस्टॉल हो रहा है…"
+
+msgid "Sistem yapılandırılıyor…"
+msgstr "सिस्टम सेट हो रहा है…"
+
+msgid "Çekirdek modülleri imzalanıyor…"
+msgstr "कर्नेल मॉड्यूल पर हस्ताक्षर हो रहे हैं…"
+
+msgid "Kullanıcı oluşturuluyor…"
+msgstr "उपयोगकर्ता बन रहा है…"
+
+msgid "Önyükleyici kuruluyor…"
+msgstr "बूट लोडर इंस्टॉल हो रहा है…"
+
+msgid "Temizleniyor…"
+msgstr "सफ़ाई हो रही है…"
+
+msgid "aşama başarısız: {}"
+msgstr "चरण विफल: {}"
+
+msgid "{} altında squashfs bulunamadı — canlı ortamdan mı çalıştırılıyor?"
+msgstr "{} में squashfs नहीं मिला — क्या यह लाइव सिस्टम से चल रहा है?"
+
+msgid "Arch tabanlı sistem: modül imzalama yok (Secure Boot kapalı olmalı)."
+msgstr "Arch आधारित सिस्टम: मॉड्यूल पर हस्ताक्षर नहीं होते (Secure Boot बंद होना चाहिए)।"
+
+msgid "dkms yok: imzalanacak modül yok."
+msgstr "dkms नहीं है: हस्ताक्षर के लिए कोई मॉड्यूल नहीं।"
+
+msgid "kalıptan gelen {} silindi"
+msgstr "इमेज से {} हटाया गया"
+
+msgid "dkms status okunamadı"
+msgstr "dkms की स्थिति नहीं पढ़ी जा सकी"
+
+msgid "Kurulu DKMS modülü yok."
+msgstr "कोई DKMS मॉड्यूल इंस्टॉल नहीं है।"
+
+msgid "dkms yeni imzalama anahtarı üretmedi ({} yok)"
+msgstr "dkms ने नई हस्ताक्षर कुंजी नहीं बनाई ({} नहीं है)"
+
+msgid "Modüller bu makineye özel anahtarla imzalandı."
+msgstr "मॉड्यूल पर इसी मशीन की कुंजी से हस्ताक्षर किए गए।"
+
+msgid "Secure Boot: anahtar MOK kaydı için sıraya alındı."
+msgstr "Secure Boot: कुंजी MOK पंजीकरण की प्रतीक्षा में है।"
+
+msgid "UYARI: MOK kaydı istenemedi ({}). Kurulumdan sonra: sudo mokutil --import {}"
+msgstr "चेतावनी: MOK पंजीकरण का अनुरोध नहीं हो सका ({})। इंस्टॉलेशन के बाद: sudo mokutil --import {}"
+
+msgid "Elle bölümleme: bölüm tablosu korunuyor."
+msgstr "हाथ से विभाजन: विभाजन तालिका बनी रहेगी।"
+
+msgid "{}: {} hazır"
+msgstr "{}: {} तैयार"
+
+msgid "kök bölüm planda yok"
+msgstr "योजना में रूट विभाजन नहीं है"
+
+msgid "Canlı ortam ayarları temizlendi."
+msgstr "लाइव सिस्टम की सेटिंग साफ़ की गईं।"
+
+msgid "canlı ortam kullanıcısı siliniyor: {}"
+msgstr "लाइव उपयोगकर्ता हटाया जा रहा है: {}"
+
+msgid "pacman anahtarlığı oluşturuluyor…"
+msgstr "pacman कीरिंग बन रही है…"
+
+msgid "{} okunamadı"
+msgstr "{} नहीं पढ़ा जा सका"
+
+msgid "{} yazılamadı"
+msgstr "{} नहीं लिखा जा सका"
+
+msgid "kalıpta çekirdek yok ({}/*/vmlinuz)"
+msgstr "इमेज में कर्नेल नहीं है ({}/*/vmlinuz)"
+
+msgid "/etc/passwd okunamadı"
+msgstr "/etc/passwd नहीं पढ़ा जा सका"
+
+msgid "{} /etc/passwd içinde yok"
+msgstr "{} /etc/passwd में नहीं है"
+
+msgid "{} oluşturulamadı"
+msgstr "{} नहीं बनाया जा सका"
+
+msgid "{} için UUID okunamadı"
+msgstr "{} का UUID नहीं पढ़ा जा सका"
+
+msgid "{} okunamadı — tzdata kurulu mu?"
+msgstr "{} नहीं पढ़ा जा सका — क्या tzdata इंस्टॉल है?"
+
+msgid "EFI Sistem Bölümü"
+msgstr "EFI सिस्टम विभाजन"
+
+msgid "BIOS önyükleme bölümü"
+msgstr "BIOS बूट विभाजन"
+
+msgid "Takas alanı"
+msgstr "स्वैप क्षेत्र"
+
+msgid "biçimlendirilmez"
+msgstr "फ़ॉर्मैट नहीं होगा"
+
+msgid "{} kurulum için uygun değil (en az {} gerekli)"
+msgstr "{} इंस्टॉलेशन के लिए उपयुक्त नहीं है (कम से कम {} चाहिए)"
+
+msgid "BacakOS Kur"
+msgstr "BacakOS इंस्टॉलर"
+
+msgid "Sistem Yükleyici"
+msgstr "सिस्टम इंस्टॉलर"
+
+msgid "BacakOS'u sabit diske kurar"
+msgstr "BacakOS को हार्ड डिस्क पर इंस्टॉल करता है"

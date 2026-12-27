@@ -1,0 +1,447 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: zh_TW\n"
+
+msgid "Bacak"
+msgstr "Bacak"
+
+msgid "{} Kurulum"
+msgstr "安裝 {}"
+
+msgid "Anadolu Panteri"
+msgstr "Anadolu Panteri"
+
+msgid "sürüm 0.1.0"
+msgstr "版本 0.1.0"
+
+msgid "‹  Geri"
+msgstr "‹  返回"
+
+msgid "İleri  ›"
+msgstr "下一步  ›"
+
+msgid "Dil ve Klavye"
+msgstr "語言和鍵盤"
+
+msgid "Kurulum ve kurulacak sistem bu ayarları kullanacak. Klavye düzeni dile göre önerilir; isterseniz değiştirin."
+msgstr "安裝程式和裝好的系統都會使用這些設定。鍵盤佈局按語言推薦；如有需要可以更改。"
+
+msgid "Sistem dili"
+msgstr "系統語言"
+
+msgid "Klavye düzeni"
+msgstr "鍵盤佈局"
+
+msgid "Saat Dilimi"
+msgstr "時區"
+
+msgid "Sistem saati bu dilime göre ayarlanacak. Listeyi parmağınızla kaydırın ya da arayın."
+msgstr "系統時鐘將使用此時區。用手指滾動列表或搜尋。"
+
+msgid "Ara — örn. Istanbul"
+msgstr "搜尋 — 例如 Istanbul"
+
+msgid "Temizle"
+msgstr "清除"
+
+msgid "Seçili: {}"
+msgstr "已選擇：{}"
+
+msgid "Boyut"
+msgstr "大小"
+
+msgid "Ekle"
+msgstr "新增"
+
+msgid "Disk Bölümleme"
+msgstr "磁碟分割區"
+
+msgid "Var olan bölümlere görev atayın. Yalnızca biçimlendirmeyi açtığınız bölümler silinir."
+msgstr "為現有分割區指定用途。只有標記為格式化的分割區會被清除。"
+
+msgid "Otomatik kurulum seçili diski tamamen siler ve GPT + ESP + ext4 kök düzeni oluşturur."
+msgstr "自動安裝會清除整個所選磁碟，並建立 GPT + ESP + ext4 根分割區。"
+
+msgid "{} — kurulum ortamı, kullanılamaz"
+msgstr "{} — 安裝介質，無法使用"
+
+msgid " — çıkarılabilir"
+msgstr " — 可移動"
+
+msgid "Seçili diskte bölüm yok. Bir disk seçin."
+msgstr "所選磁碟上沒有分割區。請選擇磁碟。"
+
+msgid "Biçimlendir"
+msgstr "格式化"
+
+msgid "Boş alanlar — yeni bölüm oluşturun"
+msgstr "可用空間 — 建立新分割區"
+
+msgid "Planlanan yeni bölümler"
+msgstr "計劃的新分割區"
+
+msgid "Kaldır"
+msgstr "移除"
+
+msgid "Elle bölümleme (ileri düzey)"
+msgstr "手動分割區（高階）"
+
+msgid "Kullanıcı ve Sistem"
+msgstr "使用者和系統"
+
+msgid "Yönetici yetkisi (sudo) bu kullanıcıya verilecek. Alana dokununca ekran klavyesi açılır."
+msgstr "此使用者將獲得管理員許可權 (sudo)。觸控輸入框會開啟螢幕鍵盤。"
+
+msgid "Kullanıcı adı"
+msgstr "使用者名稱"
+
+msgid "Bilgisayar adı"
+msgstr "計算機名稱"
+
+msgid "Parola"
+msgstr "密碼"
+
+msgid "Çok zayıf"
+msgstr "非常弱"
+
+msgid "Zayıf"
+msgstr "弱"
+
+msgid "İyi"
+msgstr "良好"
+
+msgid "Güçlü"
+msgstr "強"
+
+msgid "Parola (tekrar)"
+msgstr "密碼（再次輸入）"
+
+msgid "Parolalar eşleşiyor"
+msgstr "兩次密碼一致"
+
+msgid "Parolalar eşleşmiyor"
+msgstr "兩次密碼不一致"
+
+msgid "Giriş PIN'i (6–8 rakam)"
+msgstr "登入 PIN（6–8 位數字）"
+
+msgid "Giriş ekranında Öğretmen → PIN ile Giriş"
+msgstr "登入螢幕：教師 → 用 PIN 登入"
+
+msgid "PIN (tekrar)"
+msgstr "PIN（再次輸入）"
+
+msgid "PIN'ler eşleşiyor"
+msgstr "兩次 PIN 一致"
+
+msgid "PIN'ler eşleşmiyor"
+msgstr "兩次 PIN 不一致"
+
+msgid "root parolası kullanıcı parolasıyla aynı olsun"
+msgstr "root 密碼與使用者密碼相同"
+
+msgid "Kurulum Tamamlandı"
+msgstr "安裝完成"
+
+msgid "Kurulum Başarısız"
+msgstr "安裝失敗"
+
+msgid "Kuruluyor…"
+msgstr "正在安裝…"
+
+msgid "Özet"
+msgstr "摘要"
+
+msgid "Kurulum ortamını çıkarıp yeniden başlatabilirsiniz."
+msgstr "您可以取出安裝介質並重新啟動。"
+
+msgid "Başlamadan önce seçimlerinizi gözden geçirin. Bu işlem geri alınamaz."
+msgstr "開始前請檢查您的選擇。此操作無法復原。"
+
+msgid "İlk açılışta bir adım kaldı (Secure Boot)"
+msgstr "首次啟動時還有一步（Secure Boot）"
+
+msgid "Dokunmatik sürücünün yüklenebilmesi için bu makinenin anahtarı onaylanmalı. Klavye gerekir.\n1. Yeniden başlatınca gelen mavi ekranda 10 saniye içinde bir tuşa basın.\n2. \"Enroll MOK\" → \"Continue\" → \"Yes\" seçin, yandaki kodu yazın, sonra \"Reboot\".\nEkran geçilirse kayıt sonradan istenebilir: sudo mokutil --import /var/lib/dkms/mok.pub"
+msgstr "要載入觸控驅動，必須批准本機的金鑰。需要鍵盤。\n1. 重新啟動後，在藍色螢幕上於 10 秒內按任意鍵。\n2. 選擇 \"Enroll MOK\" → \"Continue\" → \"Yes\"，輸入旁邊的代碼，然後選擇 \"Reboot\"。\n如果錯過該螢幕，以後可以重新申請：sudo mokutil --import /var/lib/dkms/mok.pub"
+
+msgid "Kod"
+msgstr "代碼"
+
+msgid "Kurulum yarıda kesilirse disk kullanılamaz durumda kalır."
+msgstr "如果安裝中斷，磁碟將無法使用。"
+
+msgid "Yeniden Dene"
+msgstr "重試"
+
+msgid "Kurulumu Başlat"
+msgstr "開始安裝"
+
+msgid "İptal"
+msgstr "取消"
+
+msgid "Devam et"
+msgstr "繼續"
+
+msgid "Evet, iptal et"
+msgstr "是，取消"
+
+msgid "Yeniden Başlat"
+msgstr "重新啟動"
+
+msgid "Gizle"
+msgstr "隱藏"
+
+msgid "Göster"
+msgstr "顯示"
+
+msgid "Bölümleme"
+msgstr "分割區"
+
+msgid "Kullanıcı"
+msgstr "使用者"
+
+msgid "Kurulum"
+msgstr "安裝"
+
+msgid "Dil: {}"
+msgstr "語言：{}"
+
+msgid "Klavye: {}"
+msgstr "鍵盤：{}"
+
+msgid "Saat dilimi: {}"
+msgstr "時區：{}"
+
+msgid "Bilgisayar adı: {}"
+msgstr "計算機名稱：{}"
+
+msgid "Kullanıcı: {}"
+msgstr "使用者：{}"
+
+msgid "Önyükleme: {}"
+msgstr "引導：{}"
+
+msgid "BIOS (eski)"
+msgstr "BIOS（舊式）"
+
+msgid "⚠ Yukarıda biçimlendirilecek olarak işaretlenen bölümlerdeki TÜM veriler silinecek."
+msgstr "⚠ 上面標記為格式化的分割區中的所有資料都將被清除。"
+
+msgid "İptal ediliyor…"
+msgstr "正在取消…"
+
+msgid "Kurulum başarısız: {}"
+msgstr "安裝失敗：{}"
+
+msgid "Boş alan — {}"
+msgstr "可用空間 — {}"
+
+msgid "{} — {} (boş alanda #{})"
+msgstr "{} — {}（位於可用空間 #{}）"
+
+msgid "Hedef disk: {}"
+msgstr "目標磁碟：{}"
+
+msgid "Düzen: otomatik (disk tamamen silinecek)"
+msgstr "佈局：自動（清除整個磁碟）"
+
+msgid "kalan alan"
+msgstr "剩餘空間"
+
+msgid "Düzen: elle (yalnızca seçilen bölümler değişecek)"
+msgstr "佈局：手動（僅更改所選分割區）"
+
+msgid "biçimlendirilecek → {}"
+msgstr "將格式化 → {}"
+
+msgid "korunacak"
+msgstr "保留"
+
+msgid "silinecek"
+msgstr "將刪除"
+
+msgid "yeni bölüm → {}"
+msgstr "新分割區 → {}"
+
+msgid "Kullanma"
+msgstr "不使用"
+
+msgid "Kök dizin (/)"
+msgstr "根目錄 (/)"
+
+msgid "EFI (/boot/efi)"
+msgstr "EFI (/boot/efi)"
+
+msgid "Takas"
+msgstr "交換空間"
+
+msgid "Sil"
+msgstr "刪除"
+
+msgid "kurulum kullanıcı tarafından iptal edildi"
+msgstr "使用者取消了安裝"
+
+msgid "`{}` başlatılamadı"
+msgstr "無法啟動 `{}`"
+
+msgid "alt sürecin çıktısı okunamadı"
+msgstr "無法讀取子程序的輸出"
+
+msgid "alt süreç beklenemedi"
+msgstr "無法等待子程序"
+
+msgid "stderr thread paniği"
+msgstr "stderr 執行緒崩潰"
+
+msgid "`{}` başarısız oldu ({}):\n{}"
+msgstr "`{}` 失敗（{}）：\n{}"
+
+msgid "`{}` başarısız oldu ({}): {}"
+msgstr "`{}` 失敗（{}）：{}"
+
+msgid "çıktı geçerli UTF-8 değil"
+msgstr "輸出不是有效的 UTF-8"
+
+msgid "`{}` girdisine yazılamadı"
+msgstr "無法寫入 `{}` 的輸入"
+
+msgid "biçimlendirilmemiş"
+msgstr "未格式化"
+
+msgid "lsblk çalıştırılamadı — util-linux kurulu mu?"
+msgstr "無法執行 lsblk — 是否已安裝 util-linux？"
+
+msgid "lsblk çıktısı ayrıştırılamadı"
+msgstr "無法解析 lsblk 的輸出"
+
+msgid "Bilinmeyen aygıt"
+msgstr "未知裝置"
+
+msgid "sfdisk çıktısı ayrıştırılamadı"
+msgstr "無法解析 sfdisk 的輸出"
+
+msgid "Disk bölümleniyor…"
+msgstr "正在給磁碟分割區…"
+
+msgid "Dosya sistemleri oluşturuluyor…"
+msgstr "正在建立檔案系統…"
+
+msgid "Hedef bağlanıyor…"
+msgstr "正在掛載目標…"
+
+msgid "Taban sistem kuruluyor…"
+msgstr "正在安裝基本系統…"
+
+msgid "Sistem yapılandırılıyor…"
+msgstr "正在配置系統…"
+
+msgid "Çekirdek modülleri imzalanıyor…"
+msgstr "正在簽名核心模組…"
+
+msgid "Kullanıcı oluşturuluyor…"
+msgstr "正在建立使用者…"
+
+msgid "Önyükleyici kuruluyor…"
+msgstr "正在安裝載入程式…"
+
+msgid "Temizleniyor…"
+msgstr "正在清理…"
+
+msgid "aşama başarısız: {}"
+msgstr "步驟失敗：{}"
+
+msgid "{} altında squashfs bulunamadı — canlı ortamdan mı çalıştırılıyor?"
+msgstr "在 {} 下找不到 squashfs — 是否從Live 系統執行？"
+
+msgid "Arch tabanlı sistem: modül imzalama yok (Secure Boot kapalı olmalı)."
+msgstr "基於 Arch 的系統：不對模組簽名（必須關閉 Secure Boot）。"
+
+msgid "dkms yok: imzalanacak modül yok."
+msgstr "沒有 dkms：沒有要簽名的模組。"
+
+msgid "kalıptan gelen {} silindi"
+msgstr "已刪除映像中的 {}"
+
+msgid "dkms status okunamadı"
+msgstr "無法讀取 dkms 狀態"
+
+msgid "Kurulu DKMS modülü yok."
+msgstr "未安裝 DKMS 模組。"
+
+msgid "dkms yeni imzalama anahtarı üretmedi ({} yok)"
+msgstr "dkms 沒有生成新的簽名金鑰（缺少 {}）"
+
+msgid "Modüller bu makineye özel anahtarla imzalandı."
+msgstr "模組已用本機專用金鑰簽名。"
+
+msgid "Secure Boot: anahtar MOK kaydı için sıraya alındı."
+msgstr "Secure Boot：金鑰已排隊等待 MOK 註冊。"
+
+msgid "UYARI: MOK kaydı istenemedi ({}). Kurulumdan sonra: sudo mokutil --import {}"
+msgstr "警告：無法申請 MOK 註冊（{}）。安裝後請執行：sudo mokutil --import {}"
+
+msgid "Elle bölümleme: bölüm tablosu korunuyor."
+msgstr "手動分割區：保留分割區表。"
+
+msgid "{}: {} hazır"
+msgstr "{}：{} 已就緒"
+
+msgid "kök bölüm planda yok"
+msgstr "計劃中沒有根分割區"
+
+msgid "Canlı ortam ayarları temizlendi."
+msgstr "已清理Live 系統的設定。"
+
+msgid "canlı ortam kullanıcısı siliniyor: {}"
+msgstr "正在刪除Live 系統使用者：{}"
+
+msgid "pacman anahtarlığı oluşturuluyor…"
+msgstr "正在建立 pacman 金鑰環…"
+
+msgid "{} okunamadı"
+msgstr "無法讀取 {}"
+
+msgid "{} yazılamadı"
+msgstr "無法寫入 {}"
+
+msgid "kalıpta çekirdek yok ({}/*/vmlinuz)"
+msgstr "映像中沒有核心（{}/*/vmlinuz）"
+
+msgid "/etc/passwd okunamadı"
+msgstr "無法讀取 /etc/passwd"
+
+msgid "{} /etc/passwd içinde yok"
+msgstr "{} 不在 /etc/passwd 中"
+
+msgid "{} oluşturulamadı"
+msgstr "無法建立 {}"
+
+msgid "{} için UUID okunamadı"
+msgstr "無法讀取 {} 的 UUID"
+
+msgid "{} okunamadı — tzdata kurulu mu?"
+msgstr "無法讀取 {} — 是否已安裝 tzdata？"
+
+msgid "EFI Sistem Bölümü"
+msgstr "EFI 系統分割區"
+
+msgid "BIOS önyükleme bölümü"
+msgstr "BIOS 引導分割區"
+
+msgid "Takas alanı"
+msgstr "交換空間"
+
+msgid "biçimlendirilmez"
+msgstr "不格式化"
+
+msgid "{} kurulum için uygun değil (en az {} gerekli)"
+msgstr "{} 不適合安裝（至少需要 {}）"
+
+msgid "BacakOS Kur"
+msgstr "BacakOS 安裝程式"
+
+msgid "Sistem Yükleyici"
+msgstr "系統安裝程式"
+
+msgid "BacakOS'u sabit diske kurar"
+msgstr "將 BacakOS 安裝到硬碟"

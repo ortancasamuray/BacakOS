@@ -21,6 +21,9 @@ slint = { version = "1.8", default-features = false, features = [
     "renderer-software",
 ] }
 
+# Shared translations (26 languages).
+bacak-dil = { path = "../BacakOsSDK/crates/bacak-dil" }
+
 # Error handling
 anyhow = "1"
 thiserror = "1"

@@ -1,0 +1,447 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: cs\n"
+
+msgid "Bacak"
+msgstr "Bacak"
+
+msgid "{} Kurulum"
+msgstr "Instalace {}"
+
+msgid "Anadolu Panteri"
+msgstr "Anadolu Panteri"
+
+msgid "sürüm 0.1.0"
+msgstr "verze 0.1.0"
+
+msgid "‹  Geri"
+msgstr "‹  Zpět"
+
+msgid "İleri  ›"
+msgstr "Další  ›"
+
+msgid "Dil ve Klavye"
+msgstr "Jazyk a klávesnice"
+
+msgid "Kurulum ve kurulacak sistem bu ayarları kullanacak. Klavye düzeni dile göre önerilir; isterseniz değiştirin."
+msgstr "Instalátor i nainstalovaný systém použijí tato nastavení. Rozložení klávesnice je navrženo podle jazyka; můžete ho změnit."
+
+msgid "Sistem dili"
+msgstr "Jazyk systému"
+
+msgid "Klavye düzeni"
+msgstr "Rozložení klávesnice"
+
+msgid "Saat Dilimi"
+msgstr "Časové pásmo"
+
+msgid "Sistem saati bu dilime göre ayarlanacak. Listeyi parmağınızla kaydırın ya da arayın."
+msgstr "Systémové hodiny se budou řídit tímto pásmem. Posouvejte seznam prstem, nebo hledejte."
+
+msgid "Ara — örn. Istanbul"
+msgstr "Hledat — např. Istanbul"
+
+msgid "Temizle"
+msgstr "Vymazat"
+
+msgid "Seçili: {}"
+msgstr "Vybráno: {}"
+
+msgid "Boyut"
+msgstr "Velikost"
+
+msgid "Ekle"
+msgstr "Přidat"
+
+msgid "Disk Bölümleme"
+msgstr "Rozdělení disku"
+
+msgid "Var olan bölümlere görev atayın. Yalnızca biçimlendirmeyi açtığınız bölümler silinir."
+msgstr "Přiřaďte úlohy existujícím oddílům. Smažou se jen oddíly označené k formátování."
+
+msgid "Otomatik kurulum seçili diski tamamen siler ve GPT + ESP + ext4 kök düzeni oluşturur."
+msgstr "Automatická instalace smaže celý vybraný disk a vytvoří GPT + ESP + kořen ext4."
+
+msgid "{} — kurulum ortamı, kullanılamaz"
+msgstr "{} — instalační médium, nelze použít"
+
+msgid " — çıkarılabilir"
+msgstr " — vyměnitelný"
+
+msgid "Seçili diskte bölüm yok. Bir disk seçin."
+msgstr "Na vybraném disku nejsou oddíly. Vyberte disk."
+
+msgid "Biçimlendir"
+msgstr "Formátovat"
+
+msgid "Boş alanlar — yeni bölüm oluşturun"
+msgstr "Volné místo — vytvořit nové oddíly"
+
+msgid "Planlanan yeni bölümler"
+msgstr "Plánované nové oddíly"
+
+msgid "Kaldır"
+msgstr "Odebrat"
+
+msgid "Elle bölümleme (ileri düzey)"
+msgstr "Ruční rozdělení (pokročilé)"
+
+msgid "Kullanıcı ve Sistem"
+msgstr "Uživatel a systém"
+
+msgid "Yönetici yetkisi (sudo) bu kullanıcıya verilecek. Alana dokununca ekran klavyesi açılır."
+msgstr "Tento uživatel získá práva správce (sudo). Po klepnutí do pole se otevře klávesnice na obrazovce."
+
+msgid "Kullanıcı adı"
+msgstr "Uživatelské jméno"
+
+msgid "Bilgisayar adı"
+msgstr "Název počítače"
+
+msgid "Parola"
+msgstr "Heslo"
+
+msgid "Çok zayıf"
+msgstr "Velmi slabé"
+
+msgid "Zayıf"
+msgstr "Slabé"
+
+msgid "İyi"
+msgstr "Dobré"
+
+msgid "Güçlü"
+msgstr "Silné"
+
+msgid "Parola (tekrar)"
+msgstr "Heslo (znovu)"
+
+msgid "Parolalar eşleşiyor"
+msgstr "Hesla se shodují"
+
+msgid "Parolalar eşleşmiyor"
+msgstr "Hesla se neshodují"
+
+msgid "Giriş PIN'i (6–8 rakam)"
+msgstr "Přihlašovací PIN (6–8 číslic)"
+
+msgid "Giriş ekranında Öğretmen → PIN ile Giriş"
+msgstr "Na přihlašovací obrazovce Učitel → Přihlásit se PINem"
+
+msgid "PIN (tekrar)"
+msgstr "PIN (znovu)"
+
+msgid "PIN'ler eşleşiyor"
+msgstr "PINy se shodují"
+
+msgid "PIN'ler eşleşmiyor"
+msgstr "PINy se neshodují"
+
+msgid "root parolası kullanıcı parolasıyla aynı olsun"
+msgstr "heslo root stejné jako heslo uživatele"
+
+msgid "Kurulum Tamamlandı"
+msgstr "Instalace dokončena"
+
+msgid "Kurulum Başarısız"
+msgstr "Instalace se nezdařila"
+
+msgid "Kuruluyor…"
+msgstr "Instaluje se…"
+
+msgid "Özet"
+msgstr "Souhrn"
+
+msgid "Kurulum ortamını çıkarıp yeniden başlatabilirsiniz."
+msgstr "Můžete vyjmout instalační médium a restartovat."
+
+msgid "Başlamadan önce seçimlerinizi gözden geçirin. Bu işlem geri alınamaz."
+msgstr "Před začátkem zkontrolujte své volby. Tuto akci nelze vrátit."
+
+msgid "İlk açılışta bir adım kaldı (Secure Boot)"
+msgstr "Při prvním spuštění zbývá jeden krok (Secure Boot)"
+
+msgid "Dokunmatik sürücünün yüklenebilmesi için bu makinenin anahtarı onaylanmalı. Klavye gerekir.\n1. Yeniden başlatınca gelen mavi ekranda 10 saniye içinde bir tuşa basın.\n2. \"Enroll MOK\" → \"Continue\" → \"Yes\" seçin, yandaki kodu yazın, sonra \"Reboot\".\nEkran geçilirse kayıt sonradan istenebilir: sudo mokutil --import /var/lib/dkms/mok.pub"
+msgstr "Aby se načetl ovladač dotyku, musí být schválen klíč tohoto počítače. Je potřeba klávesnice.\n1. Po restartu stiskněte na modré obrazovce do 10 sekund libovolnou klávesu.\n2. Zvolte \"Enroll MOK\" → \"Continue\" → \"Yes\", zadejte kód uvedený vedle a pak \"Reboot\".\nPokud obrazovku propásnete, lze o ni požádat později: sudo mokutil --import /var/lib/dkms/mok.pub"
+
+msgid "Kod"
+msgstr "Kód"
+
+msgid "Kurulum yarıda kesilirse disk kullanılamaz durumda kalır."
+msgstr "Přeruší-li se instalace, disk zůstane nepoužitelný."
+
+msgid "Yeniden Dene"
+msgstr "Zkusit znovu"
+
+msgid "Kurulumu Başlat"
+msgstr "Spustit instalaci"
+
+msgid "İptal"
+msgstr "Zrušit"
+
+msgid "Devam et"
+msgstr "Pokračovat"
+
+msgid "Evet, iptal et"
+msgstr "Ano, zrušit"
+
+msgid "Yeniden Başlat"
+msgstr "Restartovat"
+
+msgid "Gizle"
+msgstr "Skrýt"
+
+msgid "Göster"
+msgstr "Zobrazit"
+
+msgid "Bölümleme"
+msgstr "Rozdělení"
+
+msgid "Kullanıcı"
+msgstr "Uživatel"
+
+msgid "Kurulum"
+msgstr "Instalace"
+
+msgid "Dil: {}"
+msgstr "Jazyk: {}"
+
+msgid "Klavye: {}"
+msgstr "Klávesnice: {}"
+
+msgid "Saat dilimi: {}"
+msgstr "Časové pásmo: {}"
+
+msgid "Bilgisayar adı: {}"
+msgstr "Název počítače: {}"
+
+msgid "Kullanıcı: {}"
+msgstr "Uživatel: {}"
+
+msgid "Önyükleme: {}"
+msgstr "Zavádění: {}"
+
+msgid "BIOS (eski)"
+msgstr "BIOS (starší)"
+
+msgid "⚠ Yukarıda biçimlendirilecek olarak işaretlenen bölümlerdeki TÜM veriler silinecek."
+msgstr "⚠ VŠECHNA data na oddílech označených výše k formátování budou smazána."
+
+msgid "İptal ediliyor…"
+msgstr "Ruší se…"
+
+msgid "Kurulum başarısız: {}"
+msgstr "Instalace se nezdařila: {}"
+
+msgid "Boş alan — {}"
+msgstr "Volné místo — {}"
+
+msgid "{} — {} (boş alanda #{})"
+msgstr "{} — {} (ve volném místě č. {})"
+
+msgid "Hedef disk: {}"
+msgstr "Cílový disk: {}"
+
+msgid "Düzen: otomatik (disk tamamen silinecek)"
+msgstr "Rozvržení: automatické (celý disk bude smazán)"
+
+msgid "kalan alan"
+msgstr "zbývající místo"
+
+msgid "Düzen: elle (yalnızca seçilen bölümler değişecek)"
+msgstr "Rozvržení: ruční (změní se jen vybrané oddíly)"
+
+msgid "biçimlendirilecek → {}"
+msgstr "naformátuje se → {}"
+
+msgid "korunacak"
+msgstr "zachová se"
+
+msgid "silinecek"
+msgstr "smaže se"
+
+msgid "yeni bölüm → {}"
+msgstr "nový oddíl → {}"
+
+msgid "Kullanma"
+msgstr "Nepoužívat"
+
+msgid "Kök dizin (/)"
+msgstr "Kořen (/)"
+
+msgid "EFI (/boot/efi)"
+msgstr "EFI (/boot/efi)"
+
+msgid "Takas"
+msgstr "Odkládací oddíl"
+
+msgid "Sil"
+msgstr "Smazat"
+
+msgid "kurulum kullanıcı tarafından iptal edildi"
+msgstr "instalaci zrušil uživatel"
+
+msgid "`{}` başlatılamadı"
+msgstr "`{}` nelze spustit"
+
+msgid "alt sürecin çıktısı okunamadı"
+msgstr "výstup podprocesu nelze přečíst"
+
+msgid "alt süreç beklenemedi"
+msgstr "na podproces nelze čekat"
+
+msgid "stderr thread paniği"
+msgstr "selhání vlákna stderr"
+
+msgid "`{}` başarısız oldu ({}):\n{}"
+msgstr "`{}` selhalo ({}):\n{}"
+
+msgid "`{}` başarısız oldu ({}): {}"
+msgstr "`{}` selhalo ({}): {}"
+
+msgid "çıktı geçerli UTF-8 değil"
+msgstr "výstup není platné UTF-8"
+
+msgid "`{}` girdisine yazılamadı"
+msgstr "na vstup `{}` nelze zapisovat"
+
+msgid "biçimlendirilmemiş"
+msgstr "nenaformátováno"
+
+msgid "lsblk çalıştırılamadı — util-linux kurulu mu?"
+msgstr "lsblk nelze spustit — je nainstalován util-linux?"
+
+msgid "lsblk çıktısı ayrıştırılamadı"
+msgstr "výstup lsblk nelze zpracovat"
+
+msgid "Bilinmeyen aygıt"
+msgstr "Neznámé zařízení"
+
+msgid "sfdisk çıktısı ayrıştırılamadı"
+msgstr "výstup sfdisk nelze zpracovat"
+
+msgid "Disk bölümleniyor…"
+msgstr "Rozděluje se disk…"
+
+msgid "Dosya sistemleri oluşturuluyor…"
+msgstr "Vytvářejí se systémy souborů…"
+
+msgid "Hedef bağlanıyor…"
+msgstr "Připojuje se cíl…"
+
+msgid "Taban sistem kuruluyor…"
+msgstr "Instaluje se základní systém…"
+
+msgid "Sistem yapılandırılıyor…"
+msgstr "Nastavuje se systém…"
+
+msgid "Çekirdek modülleri imzalanıyor…"
+msgstr "Podepisují se moduly jádra…"
+
+msgid "Kullanıcı oluşturuluyor…"
+msgstr "Vytváří se uživatel…"
+
+msgid "Önyükleyici kuruluyor…"
+msgstr "Instaluje se zavaděč…"
+
+msgid "Temizleniyor…"
+msgstr "Uklízí se…"
+
+msgid "aşama başarısız: {}"
+msgstr "krok selhal: {}"
+
+msgid "{} altında squashfs bulunamadı — canlı ortamdan mı çalıştırılıyor?"
+msgstr "v {} nebyl nalezen squashfs — běží program z live systému?"
+
+msgid "Arch tabanlı sistem: modül imzalama yok (Secure Boot kapalı olmalı)."
+msgstr "Systém založený na Archi: moduly se nepodepisují (Secure Boot musí být vypnutý)."
+
+msgid "dkms yok: imzalanacak modül yok."
+msgstr "chybí dkms: není co podepisovat."
+
+msgid "kalıptan gelen {} silindi"
+msgstr "{} z obrazu smazáno"
+
+msgid "dkms status okunamadı"
+msgstr "stav dkms nelze přečíst"
+
+msgid "Kurulu DKMS modülü yok."
+msgstr "Nejsou nainstalovány žádné moduly DKMS."
+
+msgid "dkms yeni imzalama anahtarı üretmedi ({} yok)"
+msgstr "dkms nevytvořil nový podpisový klíč (chybí {})"
+
+msgid "Modüller bu makineye özel anahtarla imzalandı."
+msgstr "Moduly byly podepsány klíčem vytvořeným pro tento počítač."
+
+msgid "Secure Boot: anahtar MOK kaydı için sıraya alındı."
+msgstr "Secure Boot: klíč čeká na registraci MOK."
+
+msgid "UYARI: MOK kaydı istenemedi ({}). Kurulumdan sonra: sudo mokutil --import {}"
+msgstr "VAROVÁNÍ: o registraci MOK nelze požádat ({}). Po instalaci: sudo mokutil --import {}"
+
+msgid "Elle bölümleme: bölüm tablosu korunuyor."
+msgstr "Ruční rozdělení: tabulka oddílů zůstává zachována."
+
+msgid "{}: {} hazır"
+msgstr "{}: {} připraveno"
+
+msgid "kök bölüm planda yok"
+msgstr "v plánu chybí kořenový oddíl"
+
+msgid "Canlı ortam ayarları temizlendi."
+msgstr "Nastavení live systému odstraněna."
+
+msgid "canlı ortam kullanıcısı siliniyor: {}"
+msgstr "maže se live uživatel: {}"
+
+msgid "pacman anahtarlığı oluşturuluyor…"
+msgstr "vytváří se klíčenka pacmanu…"
+
+msgid "{} okunamadı"
+msgstr "{} nelze přečíst"
+
+msgid "{} yazılamadı"
+msgstr "{} nelze zapsat"
+
+msgid "kalıpta çekirdek yok ({}/*/vmlinuz)"
+msgstr "v obrazu není jádro ({}/*/vmlinuz)"
+
+msgid "/etc/passwd okunamadı"
+msgstr "/etc/passwd nelze přečíst"
+
+msgid "{} /etc/passwd içinde yok"
+msgstr "{} není v /etc/passwd"
+
+msgid "{} oluşturulamadı"
+msgstr "{} nelze vytvořit"
+
+msgid "{} için UUID okunamadı"
+msgstr "UUID pro {} nelze přečíst"
+
+msgid "{} okunamadı — tzdata kurulu mu?"
+msgstr "{} nelze přečíst — je nainstalována tzdata?"
+
+msgid "EFI Sistem Bölümü"
+msgstr "Systémový oddíl EFI"
+
+msgid "BIOS önyükleme bölümü"
+msgstr "Zaváděcí oddíl BIOS"
+
+msgid "Takas alanı"
+msgstr "Odkládací prostor"
+
+msgid "biçimlendirilmez"
+msgstr "neformátuje se"
+
+msgid "{} kurulum için uygun değil (en az {} gerekli)"
+msgstr "{} se nehodí k instalaci (potřeba alespoň {})"
+
+msgid "BacakOS Kur"
+msgstr "Instalátor BacakOS"
+
+msgid "Sistem Yükleyici"
+msgstr "Instalátor systému"
+
+msgid "BacakOS'u sabit diske kurar"
+msgstr "Nainstaluje BacakOS na pevný disk"

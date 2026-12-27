@@ -80,8 +80,8 @@ export component LanguagePage inherits VerticalLayout {
     spacing: Theme.gap;
 
     Heading {
-        title: "Dil ve Klavye";
-        subtitle: "Kurulum ve kurulacak sistem bu ayarları kullanacak. Klavye düzeni dile göre önerilir; isterseniz değiştirin.";
+        title: @tr("Dil ve Klavye");
+        subtitle: @tr("Kurulum ve kurulacak sistem bu ayarları kullanacak. Klavye düzeni dile göre önerilir; isterseniz değiştirin.");
     }
 
     HorizontalLayout {
@@ -91,7 +91,7 @@ export component LanguagePage inherits VerticalLayout {
         VerticalLayout {
             horizontal-stretch: 3;
             spacing: 8px;
-            Label { text: "Sistem dili"; }
+            Label { text: @tr("Sistem dili"); }
             ChoiceList {
                 vertical-stretch: 1;
                 model: root.locale-labels;
@@ -106,7 +106,7 @@ export component LanguagePage inherits VerticalLayout {
         VerticalLayout {
             horizontal-stretch: 2;
             spacing: 8px;
-            Label { text: "Klavye düzeni"; }
+            Label { text: @tr("Klavye düzeni"); }
             ChoiceList {
                 vertical-stretch: 1;
                 model: root.keymaps;
@@ -130,20 +130,20 @@ export component TimezonePage inherits VerticalLayout {
     spacing: Theme.gap;
 
     Heading {
-        title: "Saat Dilimi";
-        subtitle: "Sistem saati bu dilime göre ayarlanacak. Listeyi parmağınızla kaydırın ya da arayın.";
+        title: @tr("Saat Dilimi");
+        subtitle: @tr("Sistem saati bu dilime göre ayarlanacak. Listeyi parmağınızla kaydırın ya da arayın.");
     }
 
     HorizontalLayout {
         spacing: 10px;
         Field {
             horizontal-stretch: 1;
-            placeholder: "Ara — örn. Istanbul";
+            placeholder: @tr("Ara — örn. Istanbul");
             text <=> root.query;
             edited(text) => { root.filter-changed(text); }
         }
         if root.query != "": TouchButton {
-            text: "Temizle";
+            text: @tr("Temizle");
             clicked => {
                 root.query = "";
                 root.filter-changed("");
@@ -158,7 +158,7 @@ export component TimezonePage inherits VerticalLayout {
         selected(i) => { root.zone-selected(i); }
     }
 
-    Notice { text: "Seçili: " + root.selected-zone; kind: 0; }
+    Notice { text: @tr("Seçili: {}", root.selected-zone); kind: 0; }
 }
 
 /// The proportional, colour-coded strip showing how a disk's space is used —
@@ -258,7 +258,7 @@ component GapRow inherits Card {
             }
             Field {
                 width: 130px;
-                placeholder: "Boyut";
+                placeholder: @tr("Boyut");
                 input-type: InputType.decimal;
                 text <=> root.size;
             }
@@ -267,14 +267,14 @@ component GapRow inherits Card {
                 clicked => { root.size = (Math.floor(root.size-value) + 1) + ""; }
             }
             Text {
-                text: "GiB";
+                text: @tr("GiB");
                 color: Theme.text-dim;
                 font-size: Theme.font-body;
                 vertical-alignment: center;
             }
             Rectangle { horizontal-stretch: 1; }
             TouchButton {
-                text: "Ekle";
+                text: @tr("Ekle");
                 primary: true;
                 enabled: root.size-value > 0;
                 clicked => {
@@ -308,10 +308,10 @@ export component DiskPage inherits VerticalLayout {
     spacing: 12px;
 
     Heading {
-        title: "Disk Bölümleme";
+        title: @tr("Disk Bölümleme");
         subtitle: root.manual-mode
-            ? "Var olan bölümlere görev atayın. Yalnızca biçimlendirmeyi açtığınız bölümler silinir."
-            : "Otomatik kurulum seçili diski tamamen siler ve GPT + ESP + ext4 kök düzeni oluşturur.";
+            ? @tr("Var olan bölümlere görev atayın. Yalnızca biçimlendirmeyi açtığınız bölümler silinir.")
+            : @tr("Otomatik kurulum seçili diski tamamen siler ve GPT + ESP + ext4 kök düzeni oluşturur.");
     }
 
     // --- Disk chooser. Shrinks to a fixed strip once the manual editor
@@ -377,8 +377,8 @@ export component DiskPage inherits VerticalLayout {
                         }
                         Text {
                             text: disk.is-live-medium
-                                ? disk.size-text + " — kurulum ortamı, kullanılamaz"
-                                : disk.size-text + (disk.removable ? " — çıkarılabilir" : "");
+                                ? @tr("{} — kurulum ortamı, kullanılamaz", disk.size-text)
+                                : disk.size-text + (disk.removable ? @tr(" — çıkarılabilir") : "");
                             color: disk.is-live-medium ? Theme.danger : Theme.text-dim;
                             font-size: 15px;
                         }
@@ -397,7 +397,7 @@ export component DiskPage inherits VerticalLayout {
             spacing: 10px;
 
             if partitions.length == 0 && gaps.length == 0: Text {
-                text: "Seçili diskte bölüm yok. Bir disk seçin.";
+                text: @tr("Seçili diskte bölüm yok. Bir disk seçin.");
                 color: Theme.text-dim;
                 font-size: 16px;
                 wrap: word-wrap;
@@ -427,7 +427,7 @@ export component DiskPage inherits VerticalLayout {
                     }
 
                     ToggleRow {
-                        text: "Biçimlendir";
+                        text: @tr("Biçimlendir");
                         checked: part.format;
                         enabled: part.format-enabled;
                         toggled(on) => { root.format-toggled(i, on); }
@@ -435,14 +435,14 @@ export component DiskPage inherits VerticalLayout {
                 }
             }
 
-            if gaps.length > 0: Label { text: "Boş alanlar — yeni bölüm oluşturun"; }
+            if gaps.length > 0: Label { text: @tr("Boş alanlar — yeni bölüm oluşturun"); }
             for gap[i] in gaps: GapRow {
                 description: gap.description;
                 create-roles: root.create-roles;
                 add(role-index, size-text) => { root.create-partition(i, role-index, size-text); }
             }
 
-            if creates.length > 0: Label { text: "Planlanan yeni bölümler"; }
+            if creates.length > 0: Label { text: @tr("Planlanan yeni bölümler"); }
             for c[i] in creates: Card {
                 HorizontalLayout {
                     padding: 10px;
@@ -457,7 +457,7 @@ export component DiskPage inherits VerticalLayout {
                         wrap: word-wrap;
                     }
                     TouchButton {
-                        text: "Kaldır";
+                        text: @tr("Kaldır");
                         clicked => { root.remove-create(i); }
                     }
                 }
@@ -468,7 +468,7 @@ export component DiskPage inherits VerticalLayout {
     Notice { text: root.plan-error; kind: 2; }
 
     ToggleRow {
-        text: "Elle bölümleme (ileri düzey)";
+        text: @tr("Elle bölümleme (ileri düzey)");
         checked: root.manual-mode;
         toggled(on) => { root.manual-toggled(on); }
     }
@@ -494,8 +494,8 @@ export component UserPage inherits VerticalLayout {
     spacing: 14px;
 
     Heading {
-        title: "Kullanıcı ve Sistem";
-        subtitle: "Yönetici yetkisi (sudo) bu kullanıcıya verilecek. Alana dokununca ekran klavyesi açılır.";
+        title: @tr("Kullanıcı ve Sistem");
+        subtitle: @tr("Yönetici yetkisi (sudo) bu kullanıcıya verilecek. Alana dokununca ekran klavyesi açılır.");
     }
 
     // Two columns: on a 16:9 board a single column of four 60 px fields
@@ -509,7 +509,7 @@ export component UserPage inherits VerticalLayout {
             preferred-width: 0px;
             min-width: 0px;
             spacing: 8px;
-            Label { text: "Kullanıcı adı"; }
+            Label { text: @tr("Kullanıcı adı"); }
             Field {
                 placeholder: "kullanici";
                 text <=> root.username;
@@ -522,7 +522,7 @@ export component UserPage inherits VerticalLayout {
             preferred-width: 0px;
             min-width: 0px;
             spacing: 8px;
-            Label { text: "Bilgisayar adı"; }
+            Label { text: @tr("Bilgisayar adı"); }
             Field {
                 placeholder: "bacakos";
                 text <=> root.hostname;
@@ -541,7 +541,7 @@ export component UserPage inherits VerticalLayout {
             min-width: 0px;
             alignment: start;
             spacing: 8px;
-            Label { text: "Parola"; }
+            Label { text: @tr("Parola"); }
             Field {
                 secret: true;
                 text <=> root.password;
@@ -560,7 +560,7 @@ export component UserPage inherits VerticalLayout {
                 }
             }
             Text {
-                text: root.password == "" ? " " : ["Çok zayıf", "Çok zayıf", "Zayıf", "İyi", "Güçlü"][Math.clamp(root.password-score, 0, 4)];
+                text: root.password == "" ? " " : [@tr("Çok zayıf"), @tr("Çok zayıf"), @tr("Zayıf"), @tr("İyi"), @tr("Güçlü")][Math.clamp(root.password-score, 0, 4)];
                 color: root.password-score < 3 ? Theme.danger : Theme.success;
                 font-size: Theme.font-label;
             }
@@ -572,14 +572,14 @@ export component UserPage inherits VerticalLayout {
             min-width: 0px;
             alignment: start;
             spacing: 8px;
-            Label { text: "Parola (tekrar)"; }
+            Label { text: @tr("Parola (tekrar)"); }
             Field {
                 secret: true;
                 text <=> root.password-confirm;
                 edited => { root.changed(); }
             }
             Text {
-                text: root.password-confirm == "" ? " " : (root.password-confirm == root.password ? "Parolalar eşleşiyor" : "Parolalar eşleşmiyor");
+                text: root.password-confirm == "" ? " " : (root.password-confirm == root.password ? @tr("Parolalar eşleşiyor") : @tr("Parolalar eşleşmiyor"));
                 color: root.password-confirm == root.password ? Theme.success : Theme.danger;
                 font-size: Theme.font-label;
             }
@@ -596,7 +596,7 @@ export component UserPage inherits VerticalLayout {
             min-width: 0px;
             alignment: start;
             spacing: 8px;
-            Label { text: "Giriş PIN'i (6–8 rakam)"; }
+            Label { text: @tr("Giriş PIN'i (6–8 rakam)"); }
             Field {
                 secret: true;
                 input-type: InputType.number;
@@ -604,7 +604,7 @@ export component UserPage inherits VerticalLayout {
                 edited => { root.changed(); }
             }
             Text {
-                text: "Giriş ekranında Öğretmen → PIN ile Giriş";
+                text: @tr("Giriş ekranında Öğretmen → PIN ile Giriş");
                 color: Theme.text-dim;
                 font-size: Theme.font-label;
                 wrap: word-wrap;
@@ -618,7 +618,7 @@ export component UserPage inherits VerticalLayout {
             min-width: 0px;
             alignment: start;
             spacing: 8px;
-            Label { text: "PIN (tekrar)"; }
+            Label { text: @tr("PIN (tekrar)"); }
             Field {
                 secret: true;
                 input-type: InputType.number;
@@ -626,7 +626,7 @@ export component UserPage inherits VerticalLayout {
                 edited => { root.changed(); }
             }
             Text {
-                text: root.pin-confirm == "" ? " " : (root.pin-confirm == root.pin ? "PIN'ler eşleşiyor" : "PIN'ler eşleşmiyor");
+                text: root.pin-confirm == "" ? " " : (root.pin-confirm == root.pin ? @tr("PIN'ler eşleşiyor") : @tr("PIN'ler eşleşmiyor"));
                 color: root.pin-confirm == root.pin ? Theme.success : Theme.danger;
                 font-size: Theme.font-label;
             }
@@ -634,7 +634,7 @@ export component UserPage inherits VerticalLayout {
     }
 
     ToggleRow {
-        text: "root parolası kullanıcı parolasıyla aynı olsun";
+        text: @tr("root parolası kullanıcı parolasıyla aynı olsun");
         checked: root.root-same-password;
         toggled(on) => {
             root.root-same-password = on;
@@ -669,10 +669,10 @@ export component InstallPage inherits VerticalLayout {
     spacing: Theme.gap;
 
     Heading {
-        title: finished ? "Kurulum Tamamlandı" : (failed ? "Kurulum Başarısız" : (running ? "Kuruluyor…" : "Özet"));
+        title: finished ? @tr("Kurulum Tamamlandı") : (failed ? @tr("Kurulum Başarısız") : (running ? @tr("Kuruluyor…") : @tr("Özet")));
         subtitle: finished
-            ? "Kurulum ortamını çıkarıp yeniden başlatabilirsiniz."
-            : ((running || failed) ? stage-label : "Başlamadan önce seçimlerinizi gözden geçirin. Bu işlem geri alınamaz.");
+            ? @tr("Kurulum ortamını çıkarıp yeniden başlatabilirsiniz.")
+            : ((running || failed) ? stage-label : @tr("Başlamadan önce seçimlerinizi gözden geçirin. Bu işlem geri alınamaz."));
     }
 
     if !running && !finished && !failed: VerticalLayout {
@@ -741,16 +741,13 @@ export component InstallPage inherits VerticalLayout {
                     horizontal-stretch: 1;
                     spacing: 6px;
                     Text {
-                        text: "İlk açılışta bir adım kaldı (Secure Boot)";
+                        text: @tr("İlk açılışta bir adım kaldı (Secure Boot)");
                         color: Theme.warning;
                         font-size: 18px;
                         font-weight: 700;
                     }
                     Text {
-                        text: "Dokunmatik sürücünün yüklenebilmesi için bu makinenin anahtarı onaylanmalı. Klavye gerekir.\n"
-                            + "1. Yeniden başlatınca gelen mavi ekranda 10 saniye içinde bir tuşa basın.\n"
-                            + "2. \"Enroll MOK\" → \"Continue\" → \"Yes\" seçin, yandaki kodu yazın, sonra \"Reboot\".\n"
-                            + "Ekran geçilirse kayıt sonradan istenebilir: sudo mokutil --import /var/lib/dkms/mok.pub";
+                        text: @tr("Dokunmatik sürücünün yüklenebilmesi için bu makinenin anahtarı onaylanmalı. Klavye gerekir.\n1. Yeniden başlatınca gelen mavi ekranda 10 saniye içinde bir tuşa basın.\n2. \"Enroll MOK\" → \"Continue\" → \"Yes\" seçin, yandaki kodu yazın, sonra \"Reboot\".\nEkran geçilirse kayıt sonradan istenebilir: sudo mokutil --import /var/lib/dkms/mok.pub");
                         color: Theme.text;
                         font-size: 15px;
                         wrap: word-wrap;
@@ -761,7 +758,7 @@ export component InstallPage inherits VerticalLayout {
                     alignment: center;
                     spacing: 4px;
                     Text {
-                        text: "Kod";
+                        text: @tr("Kod");
                         color: Theme.text-dim;
                         font-size: Theme.font-label;
                         horizontal-alignment: center;
@@ -798,7 +795,7 @@ export component InstallPage inherits VerticalLayout {
     HorizontalLayout {
         spacing: 12px;
         if running && root.confirm-cancel: Text {
-            text: "Kurulum yarıda kesilirse disk kullanılamaz durumda kalır.";
+            text: @tr("Kurulum yarıda kesilirse disk kullanılamaz durumda kalır.");
             color: Theme.warning;
             font-size: 15px;
             vertical-alignment: center;
@@ -809,7 +806,7 @@ export component InstallPage inherits VerticalLayout {
 
         if !running && !finished: TouchButton {
             min-width: 240px;
-            text: root.failed ? "Yeniden Dene" : "Kurulumu Başlat";
+            text: root.failed ? @tr("Yeniden Dene") : @tr("Kurulumu Başlat");
             primary: true;
             enabled: root.can-start;
             clicked => {
@@ -819,17 +816,17 @@ export component InstallPage inherits VerticalLayout {
         }
         if running && !root.confirm-cancel: TouchButton {
             min-width: 180px;
-            text: "İptal";
+            text: @tr("İptal");
             clicked => { root.confirm-cancel = true; }
         }
         if running && root.confirm-cancel: TouchButton {
             min-width: 160px;
-            text: "Devam et";
+            text: @tr("Devam et");
             clicked => { root.confirm-cancel = false; }
         }
         if running && root.confirm-cancel: TouchButton {
             min-width: 180px;
-            text: "Evet, iptal et";
+            text: @tr("Evet, iptal et");
             danger: true;
             clicked => {
                 root.confirm-cancel = false;
@@ -838,7 +835,7 @@ export component InstallPage inherits VerticalLayout {
         }
         if finished: TouchButton {
             min-width: 240px;
-            text: "Yeniden Başlat";
+            text: @tr("Yeniden Başlat");
             primary: true;
             clicked => { root.reboot(); }
         }

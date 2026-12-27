@@ -1,0 +1,447 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: hu\n"
+
+msgid "Bacak"
+msgstr "Bacak"
+
+msgid "{} Kurulum"
+msgstr "{} telepítése"
+
+msgid "Anadolu Panteri"
+msgstr "Anadolu Panteri"
+
+msgid "sürüm 0.1.0"
+msgstr "0.1.0 verzió"
+
+msgid "‹  Geri"
+msgstr "‹  Vissza"
+
+msgid "İleri  ›"
+msgstr "Tovább  ›"
+
+msgid "Dil ve Klavye"
+msgstr "Nyelv és billentyűzet"
+
+msgid "Kurulum ve kurulacak sistem bu ayarları kullanacak. Klavye düzeni dile göre önerilir; isterseniz değiştirin."
+msgstr "A telepítő és a telepített rendszer ezeket a beállításokat használja. A kiosztást a nyelv alapján ajánljuk; szükség esetén módosítsa."
+
+msgid "Sistem dili"
+msgstr "Rendszernyelv"
+
+msgid "Klavye düzeni"
+msgstr "Billentyűzetkiosztás"
+
+msgid "Saat Dilimi"
+msgstr "Időzóna"
+
+msgid "Sistem saati bu dilime göre ayarlanacak. Listeyi parmağınızla kaydırın ya da arayın."
+msgstr "A rendszeróra ezt a zónát követi. Görgesse ujjal a listát, vagy keressen."
+
+msgid "Ara — örn. Istanbul"
+msgstr "Keresés — pl. Istanbul"
+
+msgid "Temizle"
+msgstr "Törlés"
+
+msgid "Seçili: {}"
+msgstr "Kiválasztva: {}"
+
+msgid "Boyut"
+msgstr "Méret"
+
+msgid "Ekle"
+msgstr "Hozzáadás"
+
+msgid "Disk Bölümleme"
+msgstr "Lemez particionálása"
+
+msgid "Var olan bölümlere görev atayın. Yalnızca biçimlendirmeyi açtığınız bölümler silinir."
+msgstr "Rendeljen szerepet a meglévő partíciókhoz. Csak a formázásra kijelölt partíciók törlődnek."
+
+msgid "Otomatik kurulum seçili diski tamamen siler ve GPT + ESP + ext4 kök düzeni oluşturur."
+msgstr "Az automatikus telepítés a teljes kiválasztott lemezt törli, és GPT + ESP + ext4 gyökér elrendezést hoz létre."
+
+msgid "{} — kurulum ortamı, kullanılamaz"
+msgstr "{} — telepítő adathordozó, nem használható"
+
+msgid " — çıkarılabilir"
+msgstr " — cserélhető"
+
+msgid "Seçili diskte bölüm yok. Bir disk seçin."
+msgstr "A kiválasztott lemezen nincs partíció. Válasszon lemezt."
+
+msgid "Biçimlendir"
+msgstr "Formázás"
+
+msgid "Boş alanlar — yeni bölüm oluşturun"
+msgstr "Szabad helyek — új partíciók létrehozása"
+
+msgid "Planlanan yeni bölümler"
+msgstr "Tervezett új partíciók"
+
+msgid "Kaldır"
+msgstr "Eltávolítás"
+
+msgid "Elle bölümleme (ileri düzey)"
+msgstr "Kézi particionálás (haladó)"
+
+msgid "Kullanıcı ve Sistem"
+msgstr "Felhasználó és rendszer"
+
+msgid "Yönetici yetkisi (sudo) bu kullanıcıya verilecek. Alana dokununca ekran klavyesi açılır."
+msgstr "Ez a felhasználó rendszergazdai jogot (sudo) kap. Egy mező megérintésekor megnyílik a képernyő-billentyűzet."
+
+msgid "Kullanıcı adı"
+msgstr "Felhasználónév"
+
+msgid "Bilgisayar adı"
+msgstr "Számítógép neve"
+
+msgid "Parola"
+msgstr "Jelszó"
+
+msgid "Çok zayıf"
+msgstr "Nagyon gyenge"
+
+msgid "Zayıf"
+msgstr "Gyenge"
+
+msgid "İyi"
+msgstr "Jó"
+
+msgid "Güçlü"
+msgstr "Erős"
+
+msgid "Parola (tekrar)"
+msgstr "Jelszó (újra)"
+
+msgid "Parolalar eşleşiyor"
+msgstr "A jelszavak egyeznek"
+
+msgid "Parolalar eşleşmiyor"
+msgstr "A jelszavak nem egyeznek"
+
+msgid "Giriş PIN'i (6–8 rakam)"
+msgstr "Belépési PIN (6–8 számjegy)"
+
+msgid "Giriş ekranında Öğretmen → PIN ile Giriş"
+msgstr "A belépési képernyőn Tanár → Belépés PIN-kóddal"
+
+msgid "PIN (tekrar)"
+msgstr "PIN (újra)"
+
+msgid "PIN'ler eşleşiyor"
+msgstr "A PIN-kódok egyeznek"
+
+msgid "PIN'ler eşleşmiyor"
+msgstr "A PIN-kódok nem egyeznek"
+
+msgid "root parolası kullanıcı parolasıyla aynı olsun"
+msgstr "a root jelszava legyen azonos a felhasználóéval"
+
+msgid "Kurulum Tamamlandı"
+msgstr "A telepítés befejeződött"
+
+msgid "Kurulum Başarısız"
+msgstr "A telepítés sikertelen"
+
+msgid "Kuruluyor…"
+msgstr "Telepítés…"
+
+msgid "Özet"
+msgstr "Összegzés"
+
+msgid "Kurulum ortamını çıkarıp yeniden başlatabilirsiniz."
+msgstr "Kiveheti a telepítő adathordozót, és újraindíthat."
+
+msgid "Başlamadan önce seçimlerinizi gözden geçirin. Bu işlem geri alınamaz."
+msgstr "Kezdés előtt ellenőrizze a választásait. A művelet nem vonható vissza."
+
+msgid "İlk açılışta bir adım kaldı (Secure Boot)"
+msgstr "Az első indításkor még egy lépés van hátra (Secure Boot)"
+
+msgid "Dokunmatik sürücünün yüklenebilmesi için bu makinenin anahtarı onaylanmalı. Klavye gerekir.\n1. Yeniden başlatınca gelen mavi ekranda 10 saniye içinde bir tuşa basın.\n2. \"Enroll MOK\" → \"Continue\" → \"Yes\" seçin, yandaki kodu yazın, sonra \"Reboot\".\nEkran geçilirse kayıt sonradan istenebilir: sudo mokutil --import /var/lib/dkms/mok.pub"
+msgstr "Az érintés-illesztőprogram betöltéséhez jóvá kell hagyni a gép kulcsát. Billentyűzet szükséges.\n1. Újraindítás után a kék képernyőn 10 másodpercen belül nyomjon meg egy billentyűt.\n2. Válassza az \"Enroll MOK\" → \"Continue\" → \"Yes\" pontokat, írja be az itt látható kódot, majd \"Reboot\".\nHa lemarad a képernyőről, később is kérheti: sudo mokutil --import /var/lib/dkms/mok.pub"
+
+msgid "Kod"
+msgstr "Kód"
+
+msgid "Kurulum yarıda kesilirse disk kullanılamaz durumda kalır."
+msgstr "Ha a telepítés megszakad, a lemez használhatatlan marad."
+
+msgid "Yeniden Dene"
+msgstr "Próbálja újra"
+
+msgid "Kurulumu Başlat"
+msgstr "Telepítés indítása"
+
+msgid "İptal"
+msgstr "Mégse"
+
+msgid "Devam et"
+msgstr "Folytatás"
+
+msgid "Evet, iptal et"
+msgstr "Igen, megszakítom"
+
+msgid "Yeniden Başlat"
+msgstr "Újraindítás"
+
+msgid "Gizle"
+msgstr "Elrejtés"
+
+msgid "Göster"
+msgstr "Megjelenítés"
+
+msgid "Bölümleme"
+msgstr "Particionálás"
+
+msgid "Kullanıcı"
+msgstr "Felhasználó"
+
+msgid "Kurulum"
+msgstr "Telepítés"
+
+msgid "Dil: {}"
+msgstr "Nyelv: {}"
+
+msgid "Klavye: {}"
+msgstr "Billentyűzet: {}"
+
+msgid "Saat dilimi: {}"
+msgstr "Időzóna: {}"
+
+msgid "Bilgisayar adı: {}"
+msgstr "Számítógép neve: {}"
+
+msgid "Kullanıcı: {}"
+msgstr "Felhasználó: {}"
+
+msgid "Önyükleme: {}"
+msgstr "Rendszerindítás: {}"
+
+msgid "BIOS (eski)"
+msgstr "BIOS (régi)"
+
+msgid "⚠ Yukarıda biçimlendirilecek olarak işaretlenen bölümlerdeki TÜM veriler silinecek."
+msgstr "⚠ A fent formázásra kijelölt partíciók MINDEN adata törlődik."
+
+msgid "İptal ediliyor…"
+msgstr "Megszakítás…"
+
+msgid "Kurulum başarısız: {}"
+msgstr "A telepítés sikertelen: {}"
+
+msgid "Boş alan — {}"
+msgstr "Szabad hely — {}"
+
+msgid "{} — {} (boş alanda #{})"
+msgstr "{} — {} (a(z) {}. szabad helyen)"
+
+msgid "Hedef disk: {}"
+msgstr "Céllemez: {}"
+
+msgid "Düzen: otomatik (disk tamamen silinecek)"
+msgstr "Elrendezés: automatikus (a teljes lemez törlődik)"
+
+msgid "kalan alan"
+msgstr "fennmaradó hely"
+
+msgid "Düzen: elle (yalnızca seçilen bölümler değişecek)"
+msgstr "Elrendezés: kézi (csak a kiválasztott partíciók változnak)"
+
+msgid "biçimlendirilecek → {}"
+msgstr "formázandó → {}"
+
+msgid "korunacak"
+msgstr "megmarad"
+
+msgid "silinecek"
+msgstr "törlendő"
+
+msgid "yeni bölüm → {}"
+msgstr "új partíció → {}"
+
+msgid "Kullanma"
+msgstr "Ne használja"
+
+msgid "Kök dizin (/)"
+msgstr "Gyökér (/)"
+
+msgid "EFI (/boot/efi)"
+msgstr "EFI (/boot/efi)"
+
+msgid "Takas"
+msgstr "Cserehely"
+
+msgid "Sil"
+msgstr "Törlés"
+
+msgid "kurulum kullanıcı tarafından iptal edildi"
+msgstr "a telepítést a felhasználó megszakította"
+
+msgid "`{}` başlatılamadı"
+msgstr "a(z) `{}` nem indítható"
+
+msgid "alt sürecin çıktısı okunamadı"
+msgstr "az alfolyamat kimenete nem olvasható"
+
+msgid "alt süreç beklenemedi"
+msgstr "az alfolyamatra nem lehet várakozni"
+
+msgid "stderr thread paniği"
+msgstr "az stderr szál összeomlott"
+
+msgid "`{}` başarısız oldu ({}):\n{}"
+msgstr "`{}` sikertelen ({}):\n{}"
+
+msgid "`{}` başarısız oldu ({}): {}"
+msgstr "`{}` sikertelen ({}): {}"
+
+msgid "çıktı geçerli UTF-8 değil"
+msgstr "a kimenet nem érvényes UTF-8"
+
+msgid "`{}` girdisine yazılamadı"
+msgstr "a(z) `{}` bemenetére nem lehet írni"
+
+msgid "biçimlendirilmemiş"
+msgstr "nincs formázva"
+
+msgid "lsblk çalıştırılamadı — util-linux kurulu mu?"
+msgstr "az lsblk nem futtatható — telepítve van az util-linux?"
+
+msgid "lsblk çıktısı ayrıştırılamadı"
+msgstr "az lsblk kimenete nem értelmezhető"
+
+msgid "Bilinmeyen aygıt"
+msgstr "Ismeretlen eszköz"
+
+msgid "sfdisk çıktısı ayrıştırılamadı"
+msgstr "az sfdisk kimenete nem értelmezhető"
+
+msgid "Disk bölümleniyor…"
+msgstr "Lemez particionálása…"
+
+msgid "Dosya sistemleri oluşturuluyor…"
+msgstr "Fájlrendszerek létrehozása…"
+
+msgid "Hedef bağlanıyor…"
+msgstr "Cél csatolása…"
+
+msgid "Taban sistem kuruluyor…"
+msgstr "Alaprendszer telepítése…"
+
+msgid "Sistem yapılandırılıyor…"
+msgstr "Rendszer beállítása…"
+
+msgid "Çekirdek modülleri imzalanıyor…"
+msgstr "Kernelmodulok aláírása…"
+
+msgid "Kullanıcı oluşturuluyor…"
+msgstr "Felhasználó létrehozása…"
+
+msgid "Önyükleyici kuruluyor…"
+msgstr "Rendszerbetöltő telepítése…"
+
+msgid "Temizleniyor…"
+msgstr "Takarítás…"
+
+msgid "aşama başarısız: {}"
+msgstr "a lépés sikertelen: {}"
+
+msgid "{} altında squashfs bulunamadı — canlı ortamdan mı çalıştırılıyor?"
+msgstr "nincs squashfs itt: {} — élő rendszerből fut?"
+
+msgid "Arch tabanlı sistem: modül imzalama yok (Secure Boot kapalı olmalı)."
+msgstr "Arch-alapú rendszer: nincs modulaláírás (a Secure Boot legyen kikapcsolva)."
+
+msgid "dkms yok: imzalanacak modül yok."
+msgstr "nincs dkms: nincs aláírandó modul."
+
+msgid "kalıptan gelen {} silindi"
+msgstr "{} törölve a rendszerképből"
+
+msgid "dkms status okunamadı"
+msgstr "a dkms állapota nem olvasható"
+
+msgid "Kurulu DKMS modülü yok."
+msgstr "Nincs telepített DKMS-modul."
+
+msgid "dkms yeni imzalama anahtarı üretmedi ({} yok)"
+msgstr "a dkms nem hozott létre új aláírókulcsot (hiányzik: {})"
+
+msgid "Modüller bu makineye özel anahtarla imzalandı."
+msgstr "A modulokat ennek a gépnek a saját kulcsával írtuk alá."
+
+msgid "Secure Boot: anahtar MOK kaydı için sıraya alındı."
+msgstr "Secure Boot: a kulcs MOK-regisztrációra vár."
+
+msgid "UYARI: MOK kaydı istenemedi ({}). Kurulumdan sonra: sudo mokutil --import {}"
+msgstr "FIGYELEM: a MOK-regisztráció nem kérhető ({}). Telepítés után: sudo mokutil --import {}"
+
+msgid "Elle bölümleme: bölüm tablosu korunuyor."
+msgstr "Kézi particionálás: a partíciós tábla megmarad."
+
+msgid "{}: {} hazır"
+msgstr "{}: {} kész"
+
+msgid "kök bölüm planda yok"
+msgstr "nincs gyökérpartíció a tervben"
+
+msgid "Canlı ortam ayarları temizlendi."
+msgstr "Az élő rendszer beállításai törölve."
+
+msgid "canlı ortam kullanıcısı siliniyor: {}"
+msgstr "élő rendszer felhasználójának törlése: {}"
+
+msgid "pacman anahtarlığı oluşturuluyor…"
+msgstr "pacman kulcstartó létrehozása…"
+
+msgid "{} okunamadı"
+msgstr "{} nem olvasható"
+
+msgid "{} yazılamadı"
+msgstr "{} nem írható"
+
+msgid "kalıpta çekirdek yok ({}/*/vmlinuz)"
+msgstr "nincs kernel a rendszerképben ({}/*/vmlinuz)"
+
+msgid "/etc/passwd okunamadı"
+msgstr "az /etc/passwd nem olvasható"
+
+msgid "{} /etc/passwd içinde yok"
+msgstr "{} nincs az /etc/passwd fájlban"
+
+msgid "{} oluşturulamadı"
+msgstr "{} nem hozható létre"
+
+msgid "{} için UUID okunamadı"
+msgstr "{} UUID-je nem olvasható"
+
+msgid "{} okunamadı — tzdata kurulu mu?"
+msgstr "{} nem olvasható — telepítve van a tzdata?"
+
+msgid "EFI Sistem Bölümü"
+msgstr "EFI rendszerpartíció"
+
+msgid "BIOS önyükleme bölümü"
+msgstr "BIOS indítópartíció"
+
+msgid "Takas alanı"
+msgstr "Cserehely"
+
+msgid "biçimlendirilmez"
+msgstr "nem formázandó"
+
+msgid "{} kurulum için uygun değil (en az {} gerekli)"
+msgstr "{} nem alkalmas a telepítésre (legalább {} szükséges)"
+
+msgid "BacakOS Kur"
+msgstr "BacakOS telepítő"
+
+msgid "Sistem Yükleyici"
+msgstr "Rendszertelepítő"
+
+msgid "BacakOS'u sabit diske kurar"
+msgstr "Telepíti a BacakOS-t a merevlemezre"

@@ -1,0 +1,447 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: ar\n"
+
+msgid "Bacak"
+msgstr "Bacak"
+
+msgid "{} Kurulum"
+msgstr "تثبيت {}"
+
+msgid "Anadolu Panteri"
+msgstr "Anadolu Panteri"
+
+msgid "sürüm 0.1.0"
+msgstr "الإصدار 0.1.0"
+
+msgid "‹  Geri"
+msgstr "‹  رجوع"
+
+msgid "İleri  ›"
+msgstr "التالي  ›"
+
+msgid "Dil ve Klavye"
+msgstr "اللغة ولوحة المفاتيح"
+
+msgid "Kurulum ve kurulacak sistem bu ayarları kullanacak. Klavye düzeni dile göre önerilir; isterseniz değiştirin."
+msgstr "سيستخدم برنامج التثبيت والنظام المثبَّت هذه الإعدادات. يُقترح تخطيط لوحة المفاتيح حسب اللغة؛ ويمكنك تغييره."
+
+msgid "Sistem dili"
+msgstr "لغة النظام"
+
+msgid "Klavye düzeni"
+msgstr "تخطيط لوحة المفاتيح"
+
+msgid "Saat Dilimi"
+msgstr "المنطقة الزمنية"
+
+msgid "Sistem saati bu dilime göre ayarlanacak. Listeyi parmağınızla kaydırın ya da arayın."
+msgstr "ستتبع ساعة النظام هذه المنطقة. مرّر القائمة بإصبعك أو ابحث."
+
+msgid "Ara — örn. Istanbul"
+msgstr "بحث — مثال: Istanbul"
+
+msgid "Temizle"
+msgstr "مسح"
+
+msgid "Seçili: {}"
+msgstr "المحدد: {}"
+
+msgid "Boyut"
+msgstr "الحجم"
+
+msgid "Ekle"
+msgstr "إضافة"
+
+msgid "Disk Bölümleme"
+msgstr "تقسيم القرص"
+
+msgid "Var olan bölümlere görev atayın. Yalnızca biçimlendirmeyi açtığınız bölümler silinir."
+msgstr "حدّد وظائف الأقسام الموجودة. لا تُمحى إلا الأقسام التي تختار تهيئتها."
+
+msgid "Otomatik kurulum seçili diski tamamen siler ve GPT + ESP + ext4 kök düzeni oluşturur."
+msgstr "يمحو التثبيت التلقائي القرص المحدد كاملًا وينشئ GPT + ESP + جذر ext4."
+
+msgid "{} — kurulum ortamı, kullanılamaz"
+msgstr "{} — وسيط التثبيت، لا يمكن استخدامه"
+
+msgid " — çıkarılabilir"
+msgstr " — قابل للإزالة"
+
+msgid "Seçili diskte bölüm yok. Bir disk seçin."
+msgstr "لا توجد أقسام على القرص المحدد. اختر قرصًا."
+
+msgid "Biçimlendir"
+msgstr "تهيئة"
+
+msgid "Boş alanlar — yeni bölüm oluşturun"
+msgstr "مساحات فارغة — إنشاء أقسام جديدة"
+
+msgid "Planlanan yeni bölümler"
+msgstr "الأقسام الجديدة المخطط لها"
+
+msgid "Kaldır"
+msgstr "إزالة"
+
+msgid "Elle bölümleme (ileri düzey)"
+msgstr "تقسيم يدوي (متقدم)"
+
+msgid "Kullanıcı ve Sistem"
+msgstr "المستخدم والنظام"
+
+msgid "Yönetici yetkisi (sudo) bu kullanıcıya verilecek. Alana dokununca ekran klavyesi açılır."
+msgstr "سيحصل هذا المستخدم على صلاحيات المدير (sudo). تُفتح لوحة المفاتيح على الشاشة عند لمس الحقل."
+
+msgid "Kullanıcı adı"
+msgstr "اسم المستخدم"
+
+msgid "Bilgisayar adı"
+msgstr "اسم الحاسوب"
+
+msgid "Parola"
+msgstr "كلمة المرور"
+
+msgid "Çok zayıf"
+msgstr "ضعيفة جدًا"
+
+msgid "Zayıf"
+msgstr "ضعيفة"
+
+msgid "İyi"
+msgstr "جيدة"
+
+msgid "Güçlü"
+msgstr "قوية"
+
+msgid "Parola (tekrar)"
+msgstr "كلمة المرور (مرة أخرى)"
+
+msgid "Parolalar eşleşiyor"
+msgstr "كلمتا المرور متطابقتان"
+
+msgid "Parolalar eşleşmiyor"
+msgstr "كلمتا المرور غير متطابقتين"
+
+msgid "Giriş PIN'i (6–8 rakam)"
+msgstr "رمز PIN للدخول (6–8 أرقام)"
+
+msgid "Giriş ekranında Öğretmen → PIN ile Giriş"
+msgstr "في شاشة الدخول: معلّم → الدخول برمز PIN"
+
+msgid "PIN (tekrar)"
+msgstr "رمز PIN (مرة أخرى)"
+
+msgid "PIN'ler eşleşiyor"
+msgstr "رمزا PIN متطابقان"
+
+msgid "PIN'ler eşleşmiyor"
+msgstr "رمزا PIN غير متطابقين"
+
+msgid "root parolası kullanıcı parolasıyla aynı olsun"
+msgstr "اجعل كلمة مرور root مثل كلمة مرور المستخدم"
+
+msgid "Kurulum Tamamlandı"
+msgstr "اكتمل التثبيت"
+
+msgid "Kurulum Başarısız"
+msgstr "فشل التثبيت"
+
+msgid "Kuruluyor…"
+msgstr "جارٍ التثبيت…"
+
+msgid "Özet"
+msgstr "ملخص"
+
+msgid "Kurulum ortamını çıkarıp yeniden başlatabilirsiniz."
+msgstr "يمكنك إخراج وسيط التثبيت وإعادة التشغيل."
+
+msgid "Başlamadan önce seçimlerinizi gözden geçirin. Bu işlem geri alınamaz."
+msgstr "راجع اختياراتك قبل البدء. لا يمكن التراجع عن هذه العملية."
+
+msgid "İlk açılışta bir adım kaldı (Secure Boot)"
+msgstr "بقيت خطوة واحدة عند أول إقلاع (Secure Boot)"
+
+msgid "Dokunmatik sürücünün yüklenebilmesi için bu makinenin anahtarı onaylanmalı. Klavye gerekir.\n1. Yeniden başlatınca gelen mavi ekranda 10 saniye içinde bir tuşa basın.\n2. \"Enroll MOK\" → \"Continue\" → \"Yes\" seçin, yandaki kodu yazın, sonra \"Reboot\".\nEkran geçilirse kayıt sonradan istenebilir: sudo mokutil --import /var/lib/dkms/mok.pub"
+msgstr "لتحميل مشغّل اللمس يجب اعتماد مفتاح هذا الجهاز. يلزم وجود لوحة مفاتيح.\n1. بعد إعادة التشغيل اضغط أي مفتاح خلال 10 ثوانٍ في الشاشة الزرقاء.\n2. اختر \"Enroll MOK\" → \"Continue\" → \"Yes\"، ثم اكتب الرمز المجاور، ثم \"Reboot\".\nإذا فاتتك الشاشة يمكنك طلبها لاحقًا: sudo mokutil --import /var/lib/dkms/mok.pub"
+
+msgid "Kod"
+msgstr "الرمز"
+
+msgid "Kurulum yarıda kesilirse disk kullanılamaz durumda kalır."
+msgstr "إذا انقطع التثبيت يصبح القرص غير صالح للاستخدام."
+
+msgid "Yeniden Dene"
+msgstr "إعادة المحاولة"
+
+msgid "Kurulumu Başlat"
+msgstr "بدء التثبيت"
+
+msgid "İptal"
+msgstr "إلغاء"
+
+msgid "Devam et"
+msgstr "متابعة"
+
+msgid "Evet, iptal et"
+msgstr "نعم، إلغاء"
+
+msgid "Yeniden Başlat"
+msgstr "إعادة التشغيل"
+
+msgid "Gizle"
+msgstr "إخفاء"
+
+msgid "Göster"
+msgstr "إظهار"
+
+msgid "Bölümleme"
+msgstr "التقسيم"
+
+msgid "Kullanıcı"
+msgstr "المستخدم"
+
+msgid "Kurulum"
+msgstr "التثبيت"
+
+msgid "Dil: {}"
+msgstr "اللغة: {}"
+
+msgid "Klavye: {}"
+msgstr "لوحة المفاتيح: {}"
+
+msgid "Saat dilimi: {}"
+msgstr "المنطقة الزمنية: {}"
+
+msgid "Bilgisayar adı: {}"
+msgstr "اسم الحاسوب: {}"
+
+msgid "Kullanıcı: {}"
+msgstr "المستخدم: {}"
+
+msgid "Önyükleme: {}"
+msgstr "الإقلاع: {}"
+
+msgid "BIOS (eski)"
+msgstr "BIOS (قديم)"
+
+msgid "⚠ Yukarıda biçimlendirilecek olarak işaretlenen bölümlerdeki TÜM veriler silinecek."
+msgstr "⚠ ستُمحى جميع البيانات في الأقسام المحددة أعلاه للتهيئة."
+
+msgid "İptal ediliyor…"
+msgstr "جارٍ الإلغاء…"
+
+msgid "Kurulum başarısız: {}"
+msgstr "فشل التثبيت: {}"
+
+msgid "Boş alan — {}"
+msgstr "مساحة فارغة — {}"
+
+msgid "{} — {} (boş alanda #{})"
+msgstr "{} — {} (في المساحة الفارغة رقم {})"
+
+msgid "Hedef disk: {}"
+msgstr "القرص الهدف: {}"
+
+msgid "Düzen: otomatik (disk tamamen silinecek)"
+msgstr "التخطيط: تلقائي (يُمحى القرص كاملًا)"
+
+msgid "kalan alan"
+msgstr "المساحة المتبقية"
+
+msgid "Düzen: elle (yalnızca seçilen bölümler değişecek)"
+msgstr "التخطيط: يدوي (تتغير الأقسام المحددة فقط)"
+
+msgid "biçimlendirilecek → {}"
+msgstr "سيُهيَّأ → {}"
+
+msgid "korunacak"
+msgstr "سيُحفظ"
+
+msgid "silinecek"
+msgstr "سيُحذف"
+
+msgid "yeni bölüm → {}"
+msgstr "قسم جديد → {}"
+
+msgid "Kullanma"
+msgstr "عدم الاستخدام"
+
+msgid "Kök dizin (/)"
+msgstr "الجذر (/)"
+
+msgid "EFI (/boot/efi)"
+msgstr "EFI (/boot/efi)"
+
+msgid "Takas"
+msgstr "التبديل"
+
+msgid "Sil"
+msgstr "حذف"
+
+msgid "kurulum kullanıcı tarafından iptal edildi"
+msgstr "ألغى المستخدم التثبيت"
+
+msgid "`{}` başlatılamadı"
+msgstr "تعذّر تشغيل `{}`"
+
+msgid "alt sürecin çıktısı okunamadı"
+msgstr "تعذّرت قراءة خرج العملية الفرعية"
+
+msgid "alt süreç beklenemedi"
+msgstr "تعذّر انتظار العملية الفرعية"
+
+msgid "stderr thread paniği"
+msgstr "انهار خيط stderr"
+
+msgid "`{}` başarısız oldu ({}):\n{}"
+msgstr "فشل `{}` ({}):\n{}"
+
+msgid "`{}` başarısız oldu ({}): {}"
+msgstr "فشل `{}` ({}): {}"
+
+msgid "çıktı geçerli UTF-8 değil"
+msgstr "الخرج ليس UTF-8 صالحًا"
+
+msgid "`{}` girdisine yazılamadı"
+msgstr "تعذّرت الكتابة إلى دخل `{}`"
+
+msgid "biçimlendirilmemiş"
+msgstr "غير مهيّأ"
+
+msgid "lsblk çalıştırılamadı — util-linux kurulu mu?"
+msgstr "تعذّر تشغيل lsblk — هل util-linux مثبَّت؟"
+
+msgid "lsblk çıktısı ayrıştırılamadı"
+msgstr "تعذّر تحليل خرج lsblk"
+
+msgid "Bilinmeyen aygıt"
+msgstr "جهاز غير معروف"
+
+msgid "sfdisk çıktısı ayrıştırılamadı"
+msgstr "تعذّر تحليل خرج sfdisk"
+
+msgid "Disk bölümleniyor…"
+msgstr "جارٍ تقسيم القرص…"
+
+msgid "Dosya sistemleri oluşturuluyor…"
+msgstr "جارٍ إنشاء أنظمة الملفات…"
+
+msgid "Hedef bağlanıyor…"
+msgstr "جارٍ ربط الهدف…"
+
+msgid "Taban sistem kuruluyor…"
+msgstr "جارٍ تثبيت النظام الأساسي…"
+
+msgid "Sistem yapılandırılıyor…"
+msgstr "جارٍ ضبط النظام…"
+
+msgid "Çekirdek modülleri imzalanıyor…"
+msgstr "جارٍ توقيع وحدات النواة…"
+
+msgid "Kullanıcı oluşturuluyor…"
+msgstr "جارٍ إنشاء المستخدم…"
+
+msgid "Önyükleyici kuruluyor…"
+msgstr "جارٍ تثبيت محمّل الإقلاع…"
+
+msgid "Temizleniyor…"
+msgstr "جارٍ التنظيف…"
+
+msgid "aşama başarısız: {}"
+msgstr "فشلت الخطوة: {}"
+
+msgid "{} altında squashfs bulunamadı — canlı ortamdan mı çalıştırılıyor?"
+msgstr "لم يُعثر على squashfs في {} — هل يعمل البرنامج من النظام الحي؟"
+
+msgid "Arch tabanlı sistem: modül imzalama yok (Secure Boot kapalı olmalı)."
+msgstr "نظام مبني على Arch: لا تُوقَّع الوحدات (يجب إيقاف Secure Boot)."
+
+msgid "dkms yok: imzalanacak modül yok."
+msgstr "لا يوجد dkms: لا وحدات لتوقيعها."
+
+msgid "kalıptan gelen {} silindi"
+msgstr "حُذف {} من الصورة"
+
+msgid "dkms status okunamadı"
+msgstr "تعذّرت قراءة حالة dkms"
+
+msgid "Kurulu DKMS modülü yok."
+msgstr "لا توجد وحدات DKMS مثبَّتة."
+
+msgid "dkms yeni imzalama anahtarı üretmedi ({} yok)"
+msgstr "لم ينشئ dkms مفتاح توقيع جديدًا (‏{} غير موجود)"
+
+msgid "Modüller bu makineye özel anahtarla imzalandı."
+msgstr "وُقّعت الوحدات بمفتاح خاص بهذا الجهاز."
+
+msgid "Secure Boot: anahtar MOK kaydı için sıraya alındı."
+msgstr "Secure Boot: المفتاح في انتظار تسجيل MOK."
+
+msgid "UYARI: MOK kaydı istenemedi ({}). Kurulumdan sonra: sudo mokutil --import {}"
+msgstr "تحذير: تعذّر طلب تسجيل MOK ({}). بعد التثبيت: sudo mokutil --import {}"
+
+msgid "Elle bölümleme: bölüm tablosu korunuyor."
+msgstr "تقسيم يدوي: يُحفظ جدول الأقسام."
+
+msgid "{}: {} hazır"
+msgstr "{}: {} جاهز"
+
+msgid "kök bölüm planda yok"
+msgstr "لا يوجد قسم جذر في الخطة"
+
+msgid "Canlı ortam ayarları temizlendi."
+msgstr "نُظّفت إعدادات النظام الحي."
+
+msgid "canlı ortam kullanıcısı siliniyor: {}"
+msgstr "جارٍ حذف مستخدم النظام الحي: {}"
+
+msgid "pacman anahtarlığı oluşturuluyor…"
+msgstr "جارٍ إنشاء حلقة مفاتيح pacman…"
+
+msgid "{} okunamadı"
+msgstr "تعذّرت قراءة {}"
+
+msgid "{} yazılamadı"
+msgstr "تعذّرت كتابة {}"
+
+msgid "kalıpta çekirdek yok ({}/*/vmlinuz)"
+msgstr "لا توجد نواة في الصورة ({}/*/vmlinuz)"
+
+msgid "/etc/passwd okunamadı"
+msgstr "تعذّرت قراءة /etc/passwd"
+
+msgid "{} /etc/passwd içinde yok"
+msgstr "{} غير موجود في /etc/passwd"
+
+msgid "{} oluşturulamadı"
+msgstr "تعذّر إنشاء {}"
+
+msgid "{} için UUID okunamadı"
+msgstr "تعذّرت قراءة UUID لـ {}"
+
+msgid "{} okunamadı — tzdata kurulu mu?"
+msgstr "تعذّرت قراءة {} — هل tzdata مثبَّت؟"
+
+msgid "EFI Sistem Bölümü"
+msgstr "قسم نظام EFI"
+
+msgid "BIOS önyükleme bölümü"
+msgstr "قسم إقلاع BIOS"
+
+msgid "Takas alanı"
+msgstr "مساحة التبديل"
+
+msgid "biçimlendirilmez"
+msgstr "بلا تهيئة"
+
+msgid "{} kurulum için uygun değil (en az {} gerekli)"
+msgstr "{} غير مناسب للتثبيت (يلزم {} على الأقل)"
+
+msgid "BacakOS Kur"
+msgstr "تثبيت BacakOS"
+
+msgid "Sistem Yükleyici"
+msgstr "مثبّت النظام"
+
+msgid "BacakOS'u sabit diske kurar"
+msgstr "يثبّت BacakOS على القرص الصلب"
