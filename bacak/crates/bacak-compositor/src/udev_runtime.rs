@@ -641,6 +641,7 @@ pub fn run() -> Result<()> {
 
     crate::signals::install();
     crate::launcher::init();
+    crate::dil::baslat();
 
     info!(
         targets = loop_data.targets.len(),

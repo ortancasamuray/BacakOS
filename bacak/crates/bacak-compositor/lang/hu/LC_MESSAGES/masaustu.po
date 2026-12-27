@@ -1,0 +1,588 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: hu\n"
+
+msgid "{} çalıştırılamadı"
+msgstr "A(z) {} nem futtatható"
+
+msgid "Bağlandı: {}"
+msgstr "Kapcsolódva: {}"
+
+msgid "Parola yanlış"
+msgstr "Hibás jelszó"
+
+msgid "Bağlanılamadı"
+msgstr "Nem lehet kapcsolódni"
+
+msgid "Bağlanılamadı: {}"
+msgstr "Nem lehet kapcsolódni: {}"
+
+msgid "Wi-Fi arayüzü bulunamadı"
+msgstr "Nem található Wi-Fi-csatoló"
+
+msgid "wpa_supplicant bağlantı soketi yok — Wi-Fi etkinleştirin"
+msgstr "Nincs wpa_supplicant-foglalat — kapcsolja be a Wi-Fit"
+
+msgid "Ağ eklenemedi: {}"
+msgstr "A hálózat nem adható hozzá: {}"
+
+msgid "zaman aşımı"
+msgstr "időtúllépés"
+
+msgid "ağ aygıtı yok"
+msgstr "nincs hálózati eszköz"
+
+msgid "Ayarlar"
+msgstr "Beállítások"
+
+msgid "Pazartesi"
+msgstr "Hétfő"
+
+msgid "Salı"
+msgstr "Kedd"
+
+msgid "Çarşamba"
+msgstr "Szerda"
+
+msgid "Perşembe"
+msgstr "Csütörtök"
+
+msgid "Cuma"
+msgstr "Péntek"
+
+msgid "Cumartesi"
+msgstr "Szombat"
+
+msgid "Pazar"
+msgstr "Vasárnap"
+
+msgid "{} Ocak"
+msgstr "január {}."
+
+msgid "{} Şubat"
+msgstr "február {}."
+
+msgid "{} Mart"
+msgstr "március {}."
+
+msgid "{} Nisan"
+msgstr "április {}."
+
+msgid "{} Mayıs"
+msgstr "május {}."
+
+msgid "{} Haziran"
+msgstr "június {}."
+
+msgid "{} Temmuz"
+msgstr "július {}."
+
+msgid "{} Ağustos"
+msgstr "augusztus {}."
+
+msgid "{} Eylül"
+msgstr "szeptember {}."
+
+msgid "{} Ekim"
+msgstr "október {}."
+
+msgid "{} Kasım"
+msgstr "november {}."
+
+msgid "{} Aralık"
+msgstr "december {}."
+
+msgid "{}, {}"
+msgstr "{1}, {0}"
+
+msgid "Sil"
+msgstr "Törlés"
+
+msgid "Tamam"
+msgstr "OK"
+
+msgid "İptal"
+msgstr "Mégse"
+
+msgid "Giriş PIN'i belirleyin"
+msgstr "Adja meg a belépési PIN-t"
+
+msgid "PIN'i yeniden girin"
+msgstr "Írja be újra a PIN-t"
+
+msgid "6–8 rakam. Turan giriş ekranında parola yerine kullanılır."
+msgstr "6–8 számjegy. A Turan belépési képernyőjén a jelszó helyett használható."
+
+msgid "Aynı PIN'i bir kez daha girin."
+msgstr "Írja be még egyszer ugyanazt a PIN-t."
+
+msgid "Öğrenci Modu"
+msgstr "Tanulói mód"
+
+msgid "Bu uygulama öğrenci modunda kapalı."
+msgstr "Ez az alkalmazás tanulói módban nem érhető el."
+
+msgid "Uygulama başlatılamadı (bwrap kurulu mu?)."
+msgstr "Az alkalmazás nem indítható (telepítve van a bwrap?)."
+
+msgid "İzin verilmeyen bir pencere kapatıldı."
+msgstr "Egy nem engedélyezett ablak bezárult."
+
+msgid "PIN 6 ile 8 rakam arasında olmalı."
+msgstr "A PIN 6–8 számjegyű legyen."
+
+msgid "Giriş PIN'i kaydedildi"
+msgstr "Belépési PIN mentve"
+
+msgid "Turan giriş ekranında \"PIN ile Giriş\" ile kullanabilirsiniz."
+msgstr "A Turan belépési képernyőjén a(z) „Belépés PIN-kóddal” gombbal használható."
+
+msgid "PIN kaydedilemedi."
+msgstr "A PIN nem menthető."
+
+msgid "PIN'ler aynı değil, baştan girin."
+msgstr "A PIN-ek nem egyeznek, kezdje újra."
+
+msgid "{} bulunamadı"
+msgstr "{} nem található"
+
+msgid "geçersiz pair.json: {}"
+msgstr "érvénytelen pair.json: {}"
+
+msgid "sunucu eşleşmeyi reddetti: PIN yanlış, çok fazla hatalı deneme (biraz bekleyin) ya da bilgisayara başka bir cihaz bağlı"
+msgstr "a kiszolgáló elutasította a párosítást: hibás PIN, túl sok próbálkozás (várjon egy kicsit), vagy más eszköz csatlakozik a számítógéphez"
+
+msgid "eşleşme doğrulaması başarısız — yanlış PIN ya da güvenilmeyen bağlantı"
+msgstr "a párosítás nem ellenőrizhető — hibás PIN vagy nem megbízható kapcsolat"
+
+msgid "Bağlanıyor…"
+msgstr "Kapcsolódás…"
+
+msgid "Bağlantı hatası: {}"
+msgstr "Kapcsolódási hiba: {}"
+
+msgid "Bağlandı — {}x{}"
+msgstr "Kapcsolódva — {}x{}"
+
+msgid "Oturum sonlandırıldı."
+msgstr "A munkamenet véget ért."
+
+msgid "Kapat"
+msgstr "Bezárás"
+
+msgid "Uygulamalar"
+msgstr "Alkalmazások"
+
+msgid "Genel Bakış"
+msgstr "Áttekintés"
+
+msgid "Ekran Görüntüsü"
+msgstr "Képernyőkép"
+
+msgid "Ekran görüntüsü kaydedildi"
+msgstr "Képernyőkép mentve"
+
+msgid "Ekran görüntüsü alınamadı"
+msgstr "A képernyőkép nem sikerült"
+
+msgid "{} (örn. {})"
+msgstr "{} (pl. {})"
+
+msgid "Ağ geçidi"
+msgstr "Átjáró"
+
+msgid "Statik IP"
+msgstr "Rögzített IP"
+
+msgid "IP adresi"
+msgstr "IP-cím"
+
+msgid "Kopyala"
+msgstr "Másolás"
+
+msgid "Yapıştır"
+msgstr "Beillesztés"
+
+msgid "Tümünü Seç"
+msgstr "Összes kijelölése"
+
+msgid "Ara"
+msgstr "Keresés"
+
+msgid "Tümü"
+msgstr "Mind"
+
+msgid "Sistem"
+msgstr "Rendszer"
+
+msgid "İnternet"
+msgstr "Internet"
+
+msgid "Medya"
+msgstr "Média"
+
+msgid "Ofis"
+msgstr "Iroda"
+
+msgid "Geliştirme"
+msgstr "Fejlesztés"
+
+msgid "Araçlar"
+msgstr "Eszközök"
+
+msgid "Eğitim"
+msgstr "Oktatás"
+
+msgid "Oyunlar"
+msgstr "Játékok"
+
+msgid "Kategoriler"
+msgstr "Kategóriák"
+
+msgid "Uygulamalar içinde ara…"
+msgstr "Alkalmazások keresése…"
+
+msgid "Açık"
+msgstr "Be"
+
+msgid "Kapalı"
+msgstr "Kikapcsolva"
+
+msgid "Bağlı değil"
+msgstr "Nincs kapcsolat"
+
+msgid "Karanlık Mod"
+msgstr "Sötét mód"
+
+msgid "Ses Çıkışı"
+msgstr "Hangkimenet"
+
+msgid "Mikrofon"
+msgstr "Mikrofon"
+
+msgid "Parlaklık"
+msgstr "Fényerő"
+
+msgid "Cihaz"
+msgstr "Eszköz"
+
+msgid "Masaüstü Ayarları"
+msgstr "Asztal beállításai"
+
+msgid "Çıkış (Öğrenci Modunu Kapat)"
+msgstr "Kijelentkezés (tanulói mód vége)"
+
+msgid "Uzak Masaüstü"
+msgstr "Távoli asztal"
+
+msgid "Yeniden"
+msgstr "Újraindítás"
+
+msgid "Çıkış"
+msgstr "Kijelentkezés"
+
+msgid "Bağlı"
+msgstr "Kapcsolódva"
+
+msgid "%{}"
+msgstr "{}%"
+
+msgid "Emin misiniz?"
+msgstr "Biztos benne?"
+
+msgid "Aranıyor…"
+msgstr "Keresés…"
+
+msgid "Ağ Ayarları"
+msgstr "Hálózati beállítások"
+
+msgid "Yükleniyor…"
+msgstr "Betöltés…"
+
+msgid "Sistem tarafından yönetiliyor (NM dışı)"
+msgstr "A rendszer kezeli (nem NM)"
+
+msgid "Bağlantıyı aç/kapat"
+msgstr "Kapcsolat be/ki"
+
+msgid "Otomatik yeniden bağlan"
+msgstr "Automatikus újrakapcsolódás"
+
+msgid "DHCP (otomatik)"
+msgstr "DHCP (automatikus)"
+
+msgid "‹ Geri"
+msgstr "‹ Vissza"
+
+msgid "Ağ bulunamadı"
+msgstr "Nem található hálózat"
+
+msgid "{} ağ bulundu"
+msgstr "{} hálózat található"
+
+msgid "Kilitli"
+msgstr "Védett"
+
+msgid "Bağlı  ·  %{}"
+msgstr "Kapcsolódva  ·  {}%"
+
+msgid "Parola gerekli"
+msgstr "Jelszó szükséges"
+
+msgid "Parola"
+msgstr "Jelszó"
+
+msgid "Bağlan"
+msgstr "Kapcsolódás"
+
+msgid "Parola girin"
+msgstr "Írja be a jelszót"
+
+msgid "Uygula"
+msgstr "Alkalmaz"
+
+msgid "İleri"
+msgstr "Tovább"
+
+msgid "Cihaz bulunamadı"
+msgstr "Nem található eszköz"
+
+msgid "Ses Çıkış Cihazı"
+msgstr "Hangkimeneti eszköz"
+
+msgid "Mikrofon Cihazı"
+msgstr "Mikrofoneszköz"
+
+msgid "Uzakel'e Bağlan"
+msgstr "Kapcsolódás az Uzakelhez"
+
+msgid "Uzakel daemon çalışmıyor"
+msgstr "Az Uzakel szolgáltatás nem fut"
+
+msgid "Eşleşmeleri unut"
+msgstr "Párosítások elfelejtése"
+
+msgid "Eşleşmiş telefonlar unutuldu; yeniden eşleşmeleri gerekir."
+msgstr "A párosított telefonok törölve; újra kell őket párosítani."
+
+msgid "Eşleşmeler unutulamadı."
+msgstr "A párosítások nem törölhetők."
+
+msgid "Bağlanıyor: {}…"
+msgstr "Kapcsolódás: {}…"
+
+msgid "Tek parmak sürükle → pencereyi taşı"
+msgstr "Húzás egy ujjal → ablak mozgatása"
+
+msgid "İki parmak çift dokun → tam ekran"
+msgstr "Dupla koppintás két ujjal → teljes képernyő"
+
+msgid "Üç parmak kaydır → çalışma alanı değiştir"
+msgstr "Húzás három ujjal → munkaterület váltása"
+
+msgid "İki parmakla 4 hızlı dokunuş → terminal aç"
+msgstr "4 gyors koppintás két ujjal → terminál megnyitása"
+
+msgid "Anladım"
+msgstr "Értem"
+
+msgid "Hemen"
+msgstr "Most"
+
+msgid "{} sn"
+msgstr "{} mp"
+
+msgid "Tüm Ekran"
+msgstr "Teljes képernyő"
+
+msgid "Pencere"
+msgstr "Ablak"
+
+msgid "Bölge"
+msgstr "Terület"
+
+msgid "Gecikme"
+msgstr "Késleltetés"
+
+msgid "Çek"
+msgstr "Felvétel"
+
+msgid "Tümünü kapat"
+msgstr "Összes bezárása"
+
+msgid "Öne Getir"
+msgstr "Előrehozás"
+
+msgid "Küçült"
+msgstr "Kis méret"
+
+msgid "{}. alana taşı"
+msgstr "Áthelyezés ide: {}. munkaterület"
+
+msgid "Sabitlemeyi Kaldır"
+msgstr "Rögzítés feloldása"
+
+msgid "Sabitle"
+msgstr "Rögzítés"
+
+msgid "Başlat"
+msgstr "Indítás"
+
+msgid "Taranıyor…"
+msgstr "Átnézés…"
+
+msgid "Kaydedilemedi: {}"
+msgstr "Nem sikerült menteni: {}"
+
+msgid "Bağlanamadı: {}"
+msgstr "Nem lehet kapcsolódni: {}"
+
+msgid "Görünüm"
+msgstr "Megjelenés"
+
+msgid "Çözünürlük"
+msgstr "Felbontás"
+
+msgid "Yazı Tipi"
+msgstr "Betűtípus"
+
+msgid "Otomatik"
+msgstr "Automatikus"
+
+msgid "İkon Seti"
+msgstr "Ikonkészlet"
+
+msgid "Sistem dili"
+msgstr "Rendszernyelv"
+
+msgid "Dil"
+msgstr "Nyelv"
+
+msgid "Duvar Kağıdı"
+msgstr "Háttérkép"
+
+msgid "Seçilmedi"
+msgstr "Nincs kiválasztva"
+
+msgid "Resim Yolu"
+msgstr "Kép útvonala"
+
+msgid "Bilgisayar Adı"
+msgstr "Számítógép neve"
+
+msgid "Otomatik Giriş"
+msgstr "Automatikus bejelentkezés"
+
+msgid "Güvenlik"
+msgstr "Biztonság"
+
+msgid "Parola Değiştir"
+msgstr "Jelszó módosítása"
+
+msgid "Giriş PIN'ini Değiştir"
+msgstr "Belépési PIN módosítása"
+
+msgid "Giriş PIN'i Belirle"
+msgstr "Belépési PIN megadása"
+
+msgid "Belirlenmiş"
+msgstr "Megadva"
+
+msgid "Yok"
+msgstr "Nincs megadva"
+
+msgid "Root Parolası Gerekli"
+msgstr "Root-jelszó szükséges"
+
+msgid "Onayla"
+msgstr "Megerősítés"
+
+msgid "Otomatik (en yüksek)"
+msgstr "Automatikus (legnagyobb)"
+
+msgid "Sistem Varsayılanı"
+msgstr "Rendszer alapértelmezése"
+
+msgid "Yeni açılanlarda geçerli"
+msgstr "Az újonnan megnyitottakra"
+
+msgid "Dil kaydedilemedi"
+msgstr "A nyelv nem mentődött"
+
+msgid "Çözünürlük uygulanıyor…"
+msgstr "Felbontás alkalmazása…"
+
+msgid "Yazı tipi uygulandı"
+msgstr "Betűtípus alkalmazva"
+
+msgid "İkon seti uygulandı"
+msgstr "Ikonkészlet alkalmazva"
+
+msgid "Doğrulanıyor…"
+msgstr "Ellenőrzés…"
+
+msgid "Resim kaldırıldı"
+msgstr "Kép eltávolítva"
+
+msgid "Resim yükleniyor…"
+msgstr "Kép betöltése…"
+
+msgid "Yeni Parolayı Onayla"
+msgstr "Erősítse meg az új jelszót"
+
+msgid "Parolalar eşleşmiyor"
+msgstr "A jelszavak nem egyeznek"
+
+msgid "Uygulanıyor…"
+msgstr "Alkalmazás…"
+
+msgid "Yeni Parola"
+msgstr "Új jelszó"
+
+msgid "Yanlış parola"
+msgstr "Hibás jelszó"
+
+msgid "Bilgisayar adı güncellendi"
+msgstr "Számítógép neve módosítva"
+
+msgid "Hata: değiştirilemedi"
+msgstr "Hiba: nem módosult"
+
+msgid "Otomatik giriş güncellendi"
+msgstr "Automatikus bejelentkezés módosítva"
+
+msgid "Parola güncellendi"
+msgstr "Jelszó módosítva"
+
+msgid "Hata: parola değiştirilemedi"
+msgstr "Hiba: a jelszó nem módosult"
+
+msgid "Resim uygulandı"
+msgstr "Kép alkalmazva"
+
+msgid "Hata: resim yüklenemedi"
+msgstr "Hiba: a kép nem tölthető be"
+
+msgid "Resim Seç"
+msgstr "Kép választása"
+
+msgid "Ana Dizin"
+msgstr "Saját mappa"
+
+msgid "Üst Dizin"
+msgstr "Szülőmappa"
+
+msgid "Yukarı"
+msgstr "Fel"
+
+msgid "Aşağı"
+msgstr "Le"
+
+msgid "İzleniyor"
+msgstr "Megfigyelve"
+
+msgid "Kapat|güç"
+msgstr "Kikapcsolás"
+
+msgid "Açık|ağ"
+msgstr "Nyílt"

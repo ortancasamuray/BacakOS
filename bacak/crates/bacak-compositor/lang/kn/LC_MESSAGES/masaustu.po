@@ -1,0 +1,588 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: kn\n"
+
+msgid "{} çalıştırılamadı"
+msgstr "{} ಚಲಾಯಿಸಲಾಗಲಿಲ್ಲ"
+
+msgid "Bağlandı: {}"
+msgstr "ಸಂಪರ್ಕಗೊಂಡಿದೆ: {}"
+
+msgid "Parola yanlış"
+msgstr "ತಪ್ಪು ಪಾಸ್‌ವರ್ಡ್"
+
+msgid "Bağlanılamadı"
+msgstr "ಸಂಪರ್ಕಿಸಲಾಗಲಿಲ್ಲ"
+
+msgid "Bağlanılamadı: {}"
+msgstr "ಸಂಪರ್ಕಿಸಲಾಗಲಿಲ್ಲ: {}"
+
+msgid "Wi-Fi arayüzü bulunamadı"
+msgstr "Wi-Fi ಇಂಟರ್‌ಫೇಸ್ ಸಿಗಲಿಲ್ಲ"
+
+msgid "wpa_supplicant bağlantı soketi yok — Wi-Fi etkinleştirin"
+msgstr "wpa_supplicant ಸಾಕೆಟ್ ಇಲ್ಲ — Wi-Fi ಆನ್ ಮಾಡಿ"
+
+msgid "Ağ eklenemedi: {}"
+msgstr "ನೆಟ್‌ವರ್ಕ್ ಸೇರಿಸಲಾಗಲಿಲ್ಲ: {}"
+
+msgid "zaman aşımı"
+msgstr "ಸಮಯ ಮೀರಿದೆ"
+
+msgid "ağ aygıtı yok"
+msgstr "ನೆಟ್‌ವರ್ಕ್ ಸಾಧನವಿಲ್ಲ"
+
+msgid "Ayarlar"
+msgstr "ಸೆಟ್ಟಿಂಗ್‌ಗಳು"
+
+msgid "Pazartesi"
+msgstr "ಸೋಮವಾರ"
+
+msgid "Salı"
+msgstr "ಮಂಗಳವಾರ"
+
+msgid "Çarşamba"
+msgstr "ಬುಧವಾರ"
+
+msgid "Perşembe"
+msgstr "ಗುರುವಾರ"
+
+msgid "Cuma"
+msgstr "ಶುಕ್ರವಾರ"
+
+msgid "Cumartesi"
+msgstr "ಶನಿವಾರ"
+
+msgid "Pazar"
+msgstr "ಭಾನುವಾರ"
+
+msgid "{} Ocak"
+msgstr "{} ಜನವರಿ"
+
+msgid "{} Şubat"
+msgstr "{} ಫೆಬ್ರವರಿ"
+
+msgid "{} Mart"
+msgstr "{} ಮಾರ್ಚ್"
+
+msgid "{} Nisan"
+msgstr "{} ಏಪ್ರಿಲ್"
+
+msgid "{} Mayıs"
+msgstr "{} ಮೇ"
+
+msgid "{} Haziran"
+msgstr "{} ಜೂನ್"
+
+msgid "{} Temmuz"
+msgstr "{} ಜುಲೈ"
+
+msgid "{} Ağustos"
+msgstr "{} ಆಗಸ್ಟ್"
+
+msgid "{} Eylül"
+msgstr "{} ಸೆಪ್ಟೆಂಬರ್"
+
+msgid "{} Ekim"
+msgstr "{} ಅಕ್ಟೋಬರ್"
+
+msgid "{} Kasım"
+msgstr "{} ನವೆಂಬರ್"
+
+msgid "{} Aralık"
+msgstr "{} ಡಿಸೆಂಬರ್"
+
+msgid "{}, {}"
+msgstr "{}, {}"
+
+msgid "Sil"
+msgstr "ಅಳಿಸಿ"
+
+msgid "Tamam"
+msgstr "ಸರಿ"
+
+msgid "İptal"
+msgstr "ರದ್ದುಮಾಡಿ"
+
+msgid "Giriş PIN'i belirleyin"
+msgstr "ಲಾಗಿನ್ PIN ಹೊಂದಿಸಿ"
+
+msgid "PIN'i yeniden girin"
+msgstr "PIN ಮತ್ತೆ ನಮೂದಿಸಿ"
+
+msgid "6–8 rakam. Turan giriş ekranında parola yerine kullanılır."
+msgstr "6–8 ಅಂಕೆಗಳು. Turan ಲಾಗಿನ್ ಪರದೆಯಲ್ಲಿ ಪಾಸ್‌ವರ್ಡ್ ಬದಲು ಬಳಸಲಾಗುತ್ತದೆ."
+
+msgid "Aynı PIN'i bir kez daha girin."
+msgstr "ಅದೇ PIN ಅನ್ನು ಇನ್ನೊಮ್ಮೆ ನಮೂದಿಸಿ."
+
+msgid "Öğrenci Modu"
+msgstr "ವಿದ್ಯಾರ್ಥಿ ವಿಧಾನ"
+
+msgid "Bu uygulama öğrenci modunda kapalı."
+msgstr "ಈ ಆ್ಯಪ್ ವಿದ್ಯಾರ್ಥಿ ಮೋಡ್‌ನಲ್ಲಿ ಲಭ್ಯವಿಲ್ಲ."
+
+msgid "Uygulama başlatılamadı (bwrap kurulu mu?)."
+msgstr "ಆ್ಯಪ್ ಪ್ರಾರಂಭಿಸಲಾಗಲಿಲ್ಲ (bwrap ಸ್ಥಾಪಿತವಾಗಿದೆಯೇ?)."
+
+msgid "İzin verilmeyen bir pencere kapatıldı."
+msgstr "ಅನುಮತಿಯಿಲ್ಲದ ವಿಂಡೋ ಮುಚ್ಚಲಾಗಿದೆ."
+
+msgid "PIN 6 ile 8 rakam arasında olmalı."
+msgstr "PIN 6 ರಿಂದ 8 ಅಂಕೆಗಳಿರಬೇಕು."
+
+msgid "Giriş PIN'i kaydedildi"
+msgstr "ಲಾಗಿನ್ PIN ಉಳಿಸಲಾಗಿದೆ"
+
+msgid "Turan giriş ekranında \"PIN ile Giriş\" ile kullanabilirsiniz."
+msgstr "ಇದನ್ನು Turan ಲಾಗಿನ್ ಪರದೆಯಲ್ಲಿ \"PIN ಮೂಲಕ ಲಾಗಿನ್\" ಮೂಲಕ ಬಳಸಬಹುದು."
+
+msgid "PIN kaydedilemedi."
+msgstr "PIN ಉಳಿಸಲಾಗಲಿಲ್ಲ."
+
+msgid "PIN'ler aynı değil, baştan girin."
+msgstr "PIN ಗಳು ಹೊಂದಿಕೆಯಾಗಲಿಲ್ಲ, ಮತ್ತೆ ಪ್ರಾರಂಭಿಸಿ."
+
+msgid "{} bulunamadı"
+msgstr "{} ಸಿಗಲಿಲ್ಲ"
+
+msgid "geçersiz pair.json: {}"
+msgstr "ಅಮಾನ್ಯ pair.json: {}"
+
+msgid "sunucu eşleşmeyi reddetti: PIN yanlış, çok fazla hatalı deneme (biraz bekleyin) ya da bilgisayara başka bir cihaz bağlı"
+msgstr "ಸರ್ವರ್ ಜೋಡಣೆಯನ್ನು ನಿರಾಕರಿಸಿದೆ: ತಪ್ಪು PIN, ಹೆಚ್ಚು ವಿಫಲ ಪ್ರಯತ್ನಗಳು (ಸ್ವಲ್ಪ ಕಾಯಿರಿ) ಅಥವಾ ಕಂಪ್ಯೂಟರ್‌ಗೆ ಬೇರೆ ಸಾಧನ ಸಂಪರ್ಕಗೊಂಡಿದೆ"
+
+msgid "eşleşme doğrulaması başarısız — yanlış PIN ya da güvenilmeyen bağlantı"
+msgstr "ಜೋಡಣೆ ಪರಿಶೀಲಿಸಲಾಗಲಿಲ್ಲ — ತಪ್ಪು PIN ಅಥವಾ ವಿಶ್ವಾಸಾರ್ಹವಲ್ಲದ ಸಂಪರ್ಕ"
+
+msgid "Bağlanıyor…"
+msgstr "ಸಂಪರ್ಕಿಸಲಾಗುತ್ತಿದೆ…"
+
+msgid "Bağlantı hatası: {}"
+msgstr "ಸಂಪರ್ಕ ದೋಷ: {}"
+
+msgid "Bağlandı — {}x{}"
+msgstr "ಸಂಪರ್ಕಗೊಂಡಿದೆ — {}x{}"
+
+msgid "Oturum sonlandırıldı."
+msgstr "ಸೆಷನ್ ಮುಗಿದಿದೆ."
+
+msgid "Kapat"
+msgstr "ಮುಚ್ಚಿ"
+
+msgid "Uygulamalar"
+msgstr "ಆ್ಯಪ್‌ಗಳು"
+
+msgid "Genel Bakış"
+msgstr "ಅವಲೋಕನ"
+
+msgid "Ekran Görüntüsü"
+msgstr "ಸ್ಕ್ರೀನ್‌ಶಾಟ್"
+
+msgid "Ekran görüntüsü kaydedildi"
+msgstr "ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ಉಳಿಸಲಾಗಿದೆ"
+
+msgid "Ekran görüntüsü alınamadı"
+msgstr "ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ತೆಗೆಯಲಾಗಲಿಲ್ಲ"
+
+msgid "{} (örn. {})"
+msgstr "{} (ಉದಾ. {})"
+
+msgid "Ağ geçidi"
+msgstr "ಗೇಟ್‌ವೇ"
+
+msgid "Statik IP"
+msgstr "ಸ್ಥಿರ IP"
+
+msgid "IP adresi"
+msgstr "IP ವಿಳಾಸ"
+
+msgid "Kopyala"
+msgstr "ನಕಲಿಸಿ"
+
+msgid "Yapıştır"
+msgstr "ಅಂಟಿಸಿ"
+
+msgid "Tümünü Seç"
+msgstr "ಎಲ್ಲ ಆಯ್ಕೆಮಾಡಿ"
+
+msgid "Ara"
+msgstr "ಹುಡುಕಿ"
+
+msgid "Tümü"
+msgstr "ಎಲ್ಲಾ"
+
+msgid "Sistem"
+msgstr "ಸಿಸ್ಟಂ"
+
+msgid "İnternet"
+msgstr "ಇಂಟರ್ನೆಟ್"
+
+msgid "Medya"
+msgstr "ಮಾಧ್ಯಮ"
+
+msgid "Ofis"
+msgstr "ಕಚೇರಿ"
+
+msgid "Geliştirme"
+msgstr "ಅಭಿವೃದ್ಧಿ"
+
+msgid "Araçlar"
+msgstr "ಪರಿಕರಗಳು"
+
+msgid "Eğitim"
+msgstr "ಶಿಕ್ಷಣ"
+
+msgid "Oyunlar"
+msgstr "ಆಟಗಳು"
+
+msgid "Kategoriler"
+msgstr "ವರ್ಗಗಳು"
+
+msgid "Uygulamalar içinde ara…"
+msgstr "ಆ್ಯಪ್‌ಗಳಲ್ಲಿ ಹುಡುಕಿ…"
+
+msgid "Açık"
+msgstr "ಆನ್"
+
+msgid "Kapalı"
+msgstr "ಆಫ್"
+
+msgid "Bağlı değil"
+msgstr "ಸಂಪರ್ಕವಿಲ್ಲ"
+
+msgid "Karanlık Mod"
+msgstr "ಡಾರ್ಕ್ ಮೋಡ್"
+
+msgid "Ses Çıkışı"
+msgstr "ಧ್ವನಿ ಔಟ್‌ಪುಟ್"
+
+msgid "Mikrofon"
+msgstr "ಮೈಕ್ರೊಫೋನ್"
+
+msgid "Parlaklık"
+msgstr "ಪ್ರಕಾಶ"
+
+msgid "Cihaz"
+msgstr "ಸಾಧನ"
+
+msgid "Masaüstü Ayarları"
+msgstr "ಡೆಸ್ಕ್‌ಟಾಪ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳು"
+
+msgid "Çıkış (Öğrenci Modunu Kapat)"
+msgstr "ಲಾಗ್ ಔಟ್ (ವಿದ್ಯಾರ್ಥಿ ಮೋಡ್ ಮುಗಿಸಿ)"
+
+msgid "Uzak Masaüstü"
+msgstr "ರಿಮೋಟ್ ಡೆಸ್ಕ್‌ಟಾಪ್"
+
+msgid "Yeniden"
+msgstr "ಮರುಪ್ರಾರಂಭಿಸಿ"
+
+msgid "Çıkış"
+msgstr "ಲಾಗ್ ಔಟ್"
+
+msgid "Bağlı"
+msgstr "ಸಂಪರ್ಕಗೊಂಡಿದೆ"
+
+msgid "%{}"
+msgstr "{}%"
+
+msgid "Emin misiniz?"
+msgstr "ನಿಮಗೆ ಖಚಿತವೇ?"
+
+msgid "Aranıyor…"
+msgstr "ಹುಡುಕಲಾಗುತ್ತಿದೆ…"
+
+msgid "Ağ Ayarları"
+msgstr "ನೆಟ್‌ವರ್ಕ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳು"
+
+msgid "Yükleniyor…"
+msgstr "ಲೋಡ್ ಆಗುತ್ತಿದೆ…"
+
+msgid "Sistem tarafından yönetiliyor (NM dışı)"
+msgstr "ಸಿಸ್ಟಂ ನಿರ್ವಹಿಸುತ್ತದೆ (NM ಅಲ್ಲ)"
+
+msgid "Bağlantıyı aç/kapat"
+msgstr "ಸಂಪರ್ಕ ಆನ್/ಆಫ್"
+
+msgid "Otomatik yeniden bağlan"
+msgstr "ಸ್ವಯಂ ಮರುಸಂಪರ್ಕ"
+
+msgid "DHCP (otomatik)"
+msgstr "DHCP (ಸ್ವಯಂಚಾಲಿತ)"
+
+msgid "‹ Geri"
+msgstr "‹ ಹಿಂದೆ"
+
+msgid "Ağ bulunamadı"
+msgstr "ನೆಟ್‌ವರ್ಕ್‌ಗಳು ಸಿಗಲಿಲ್ಲ"
+
+msgid "{} ağ bulundu"
+msgstr "{} ನೆಟ್‌ವರ್ಕ್‌ಗಳು ಸಿಕ್ಕಿವೆ"
+
+msgid "Kilitli"
+msgstr "ಸುರಕ್ಷಿತ"
+
+msgid "Bağlı  ·  %{}"
+msgstr "ಸಂಪರ್ಕಗೊಂಡಿದೆ  ·  {}%"
+
+msgid "Parola gerekli"
+msgstr "ಪಾಸ್‌ವರ್ಡ್ ಬೇಕು"
+
+msgid "Parola"
+msgstr "ಪಾಸ್‌ವರ್ಡ್"
+
+msgid "Bağlan"
+msgstr "ಸಂಪರ್ಕಿಸಿ"
+
+msgid "Parola girin"
+msgstr "ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ"
+
+msgid "Uygula"
+msgstr "ಅನ್ವಯಿಸಿ"
+
+msgid "İleri"
+msgstr "ಮುಂದೆ"
+
+msgid "Cihaz bulunamadı"
+msgstr "ಸಾಧನ ಸಿಗಲಿಲ್ಲ"
+
+msgid "Ses Çıkış Cihazı"
+msgstr "ಧ್ವನಿ ಔಟ್‌ಪುಟ್ ಸಾಧನ"
+
+msgid "Mikrofon Cihazı"
+msgstr "ಮೈಕ್ರೊಫೋನ್ ಸಾಧನ"
+
+msgid "Uzakel'e Bağlan"
+msgstr "Uzakel ಗೆ ಸಂಪರ್ಕಿಸಿ"
+
+msgid "Uzakel daemon çalışmıyor"
+msgstr "Uzakel ಸೇವೆ ಚಾಲನೆಯಲ್ಲಿಲ್ಲ"
+
+msgid "Eşleşmeleri unut"
+msgstr "ಜೋಡಣೆಗಳನ್ನು ಮರೆಯಿರಿ"
+
+msgid "Eşleşmiş telefonlar unutuldu; yeniden eşleşmeleri gerekir."
+msgstr "ಜೋಡಿಸಿದ ಫೋನ್‌ಗಳನ್ನು ಮರೆಯಲಾಗಿದೆ; ಅವನ್ನು ಮತ್ತೆ ಜೋಡಿಸಬೇಕು."
+
+msgid "Eşleşmeler unutulamadı."
+msgstr "ಜೋಡಣೆಗಳನ್ನು ಮರೆಯಲಾಗಲಿಲ್ಲ."
+
+msgid "Bağlanıyor: {}…"
+msgstr "ಸಂಪರ್ಕಿಸಲಾಗುತ್ತಿದೆ: {}…"
+
+msgid "Tek parmak sürükle → pencereyi taşı"
+msgstr "ಒಂದು ಬೆರಳಿನಿಂದ ಎಳೆಯಿರಿ → ವಿಂಡೋ ಸರಿಸಿ"
+
+msgid "İki parmak çift dokun → tam ekran"
+msgstr "ಎರಡು ಬೆರಳಿನಿಂದ ಎರಡು ಬಾರಿ ತಟ್ಟಿ → ಪೂರ್ಣ ಪರದೆ"
+
+msgid "Üç parmak kaydır → çalışma alanı değiştir"
+msgstr "ಮೂರು ಬೆರಳಿನಿಂದ ಸರಿಸಿ → ಕಾರ್ಯಸ್ಥಳ ಬದಲಿಸಿ"
+
+msgid "İki parmakla 4 hızlı dokunuş → terminal aç"
+msgstr "ಎರಡು ಬೆರಳಿನಿಂದ ಬೇಗ 4 ಬಾರಿ ತಟ್ಟಿ → ಟರ್ಮಿನಲ್ ತೆರೆಯಿರಿ"
+
+msgid "Anladım"
+msgstr "ಅರ್ಥವಾಯಿತು"
+
+msgid "Hemen"
+msgstr "ತಕ್ಷಣ"
+
+msgid "{} sn"
+msgstr "{} ಸೆ"
+
+msgid "Tüm Ekran"
+msgstr "ಪೂರ್ಣ ಪರದೆ"
+
+msgid "Pencere"
+msgstr "ಕಿಟಕಿ"
+
+msgid "Bölge"
+msgstr "ಪ್ರದೇಶ"
+
+msgid "Gecikme"
+msgstr "ವಿಳಂಬ"
+
+msgid "Çek"
+msgstr "ಸೆರೆಹಿಡಿ"
+
+msgid "Tümünü kapat"
+msgstr "ಎಲ್ಲವನ್ನೂ ಮುಚ್ಚಿ"
+
+msgid "Öne Getir"
+msgstr "ಮುಂದೆ ತನ್ನಿ"
+
+msgid "Küçült"
+msgstr "ಕುಗ್ಗಿಸಿ"
+
+msgid "{}. alana taşı"
+msgstr "ಕಾರ್ಯಸ್ಥಳ {} ಗೆ ಸರಿಸಿ"
+
+msgid "Sabitlemeyi Kaldır"
+msgstr "ಪಿನ್ ತೆಗೆಯಿರಿ"
+
+msgid "Sabitle"
+msgstr "ಪಿನ್ ಮಾಡಿ"
+
+msgid "Başlat"
+msgstr "ಆರಂಭಿಸಿ"
+
+msgid "Taranıyor…"
+msgstr "ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ…"
+
+msgid "Kaydedilemedi: {}"
+msgstr "ಉಳಿಸಲಾಗಲಿಲ್ಲ: {}"
+
+msgid "Bağlanamadı: {}"
+msgstr "ಸಂಪರ್ಕಿಸಲಾಗಲಿಲ್ಲ: {}"
+
+msgid "Görünüm"
+msgstr "ನೋಟ"
+
+msgid "Çözünürlük"
+msgstr "ರೆಸಲ್ಯೂಷನ್"
+
+msgid "Yazı Tipi"
+msgstr "ಫಾಂಟ್"
+
+msgid "Otomatik"
+msgstr "ಸ್ವಯಂಚಾಲಿತ"
+
+msgid "İkon Seti"
+msgstr "ಐಕಾನ್ ಸೆಟ್"
+
+msgid "Sistem dili"
+msgstr "ವ್ಯವಸ್ಥೆಯ ಭಾಷೆ"
+
+msgid "Dil"
+msgstr "ಭಾಷೆ"
+
+msgid "Duvar Kağıdı"
+msgstr "ವಾಲ್‌ಪೇಪರ್"
+
+msgid "Seçilmedi"
+msgstr "ಆರಿಸಿಲ್ಲ"
+
+msgid "Resim Yolu"
+msgstr "ಚಿತ್ರದ ಮಾರ್ಗ"
+
+msgid "Bilgisayar Adı"
+msgstr "ಕಂಪ್ಯೂಟರ್ ಹೆಸರು"
+
+msgid "Otomatik Giriş"
+msgstr "ಸ್ವಯಂ ಲಾಗಿನ್"
+
+msgid "Güvenlik"
+msgstr "ಭದ್ರತೆ"
+
+msgid "Parola Değiştir"
+msgstr "ಪಾಸ್‌ವರ್ಡ್ ಬದಲಿಸಿ"
+
+msgid "Giriş PIN'ini Değiştir"
+msgstr "ಲಾಗಿನ್ PIN ಬದಲಿಸಿ"
+
+msgid "Giriş PIN'i Belirle"
+msgstr "ಲಾಗಿನ್ PIN ಹೊಂದಿಸಿ"
+
+msgid "Belirlenmiş"
+msgstr "ಹೊಂದಿಸಲಾಗಿದೆ"
+
+msgid "Yok"
+msgstr "ಹೊಂದಿಸಿಲ್ಲ"
+
+msgid "Root Parolası Gerekli"
+msgstr "Root ಪಾಸ್‌ವರ್ಡ್ ಬೇಕು"
+
+msgid "Onayla"
+msgstr "ದೃಢಪಡಿಸಿ"
+
+msgid "Otomatik (en yüksek)"
+msgstr "ಸ್ವಯಂ (ಗರಿಷ್ಠ)"
+
+msgid "Sistem Varsayılanı"
+msgstr "ಸಿಸ್ಟಂ ಡೀಫಾಲ್ಟ್"
+
+msgid "Yeni açılanlarda geçerli"
+msgstr "ಹೊಸದಾಗಿ ತೆರೆಯುವವಕ್ಕೆ"
+
+msgid "Dil kaydedilemedi"
+msgstr "ಭಾಷೆ ಉಳಿಸಲಾಗಲಿಲ್ಲ"
+
+msgid "Çözünürlük uygulanıyor…"
+msgstr "ರೆಸಲ್ಯೂಷನ್ ಅನ್ವಯಿಸಲಾಗುತ್ತಿದೆ…"
+
+msgid "Yazı tipi uygulandı"
+msgstr "ಫಾಂಟ್ ಅನ್ವಯಿಸಲಾಗಿದೆ"
+
+msgid "İkon seti uygulandı"
+msgstr "ಐಕಾನ್‌ಗಳನ್ನು ಅನ್ವಯಿಸಲಾಗಿದೆ"
+
+msgid "Doğrulanıyor…"
+msgstr "ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ…"
+
+msgid "Resim kaldırıldı"
+msgstr "ಚಿತ್ರ ತೆಗೆಯಲಾಗಿದೆ"
+
+msgid "Resim yükleniyor…"
+msgstr "ಚಿತ್ರ ಲೋಡ್ ಆಗುತ್ತಿದೆ…"
+
+msgid "Yeni Parolayı Onayla"
+msgstr "ಹೊಸ ಪಾಸ್‌ವರ್ಡ್ ದೃಢಪಡಿಸಿ"
+
+msgid "Parolalar eşleşmiyor"
+msgstr "ಪಾಸ್‌ವರ್ಡ್‌ಗಳು ಹೊಂದಿಕೆಯಾಗುತ್ತಿಲ್ಲ"
+
+msgid "Uygulanıyor…"
+msgstr "ಅನ್ವಯಿಸಲಾಗುತ್ತಿದೆ…"
+
+msgid "Yeni Parola"
+msgstr "ಹೊಸ ಪಾಸ್‌ವರ್ಡ್"
+
+msgid "Yanlış parola"
+msgstr "ತಪ್ಪು ಪಾಸ್‌ವರ್ಡ್"
+
+msgid "Bilgisayar adı güncellendi"
+msgstr "ಕಂಪ್ಯೂಟರ್ ಹೆಸರು ಬದಲಾಗಿದೆ"
+
+msgid "Hata: değiştirilemedi"
+msgstr "ದೋಷ: ಬದಲಾಗಲಿಲ್ಲ"
+
+msgid "Otomatik giriş güncellendi"
+msgstr "ಸ್ವಯಂ ಲಾಗಿನ್ ಬದಲಾಗಿದೆ"
+
+msgid "Parola güncellendi"
+msgstr "ಪಾಸ್‌ವರ್ಡ್ ಬದಲಾಗಿದೆ"
+
+msgid "Hata: parola değiştirilemedi"
+msgstr "ದೋಷ: ಪಾಸ್‌ವರ್ಡ್ ಬದಲಾಗಲಿಲ್ಲ"
+
+msgid "Resim uygulandı"
+msgstr "ಚಿತ್ರ ಅನ್ವಯಿಸಲಾಗಿದೆ"
+
+msgid "Hata: resim yüklenemedi"
+msgstr "ದೋಷ: ಚಿತ್ರ ಲೋಡ್ ಆಗಲಿಲ್ಲ"
+
+msgid "Resim Seç"
+msgstr "ಚಿತ್ರ ಆರಿಸಿ"
+
+msgid "Ana Dizin"
+msgstr "ಹೋಮ್ ಫೋಲ್ಡರ್"
+
+msgid "Üst Dizin"
+msgstr "ಮೇಲಿನ ಫೋಲ್ಡರ್"
+
+msgid "Yukarı"
+msgstr "ಮೇಲೆ"
+
+msgid "Aşağı"
+msgstr "ಕೆಳಗೆ"
+
+msgid "İzleniyor"
+msgstr "ವೀಕ್ಷಿಸಲಾಗುತ್ತಿದೆ"
+
+msgid "Kapat|güç"
+msgstr "ಆಫ್ ಮಾಡಿ"
+
+msgid "Açık|ağ"
+msgstr "ಮುಕ್ತ"

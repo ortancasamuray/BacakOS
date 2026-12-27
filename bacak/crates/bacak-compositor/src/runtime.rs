@@ -185,6 +185,7 @@ pub fn run() -> Result<()> {
     let config_watch = crate::config::ConfigWatcher::start();
     crate::signals::install();
     crate::launcher::init();
+    crate::dil::baslat();
 
     // Calloop loop hosting the XWayland source + X11 window manager. Unlike the
     // udev backend (whose calloop data is `LoopData`), here `BacakState` is the

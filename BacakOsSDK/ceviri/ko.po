@@ -17965,3 +17965,432 @@ msgstr "덧셈 게임"
 
 msgid "Kapat@turan"
 msgstr "끄기"
+
+msgid "{} çalıştırılamadı"
+msgstr "{}을(를) 실행할 수 없음"
+
+msgid "Bağlandı: {}"
+msgstr "연결됨: {}"
+
+msgid "Parola yanlış"
+msgstr "잘못된 암호"
+
+msgid "Wi-Fi arayüzü bulunamadı"
+msgstr "Wi-Fi 인터페이스를 찾을 수 없음"
+
+msgid "wpa_supplicant bağlantı soketi yok — Wi-Fi etkinleştirin"
+msgstr "wpa_supplicant 소켓이 없음 — Wi-Fi를 켜세요"
+
+msgid "Ağ eklenemedi: {}"
+msgstr "네트워크를 추가할 수 없음: {}"
+
+msgid "ağ aygıtı yok"
+msgstr "네트워크 장치 없음"
+
+msgid "{} Ocak"
+msgstr "1월 {}일"
+
+msgid "{} Şubat"
+msgstr "2월 {}일"
+
+msgid "{} Mart"
+msgstr "3월 {}일"
+
+msgid "{} Nisan"
+msgstr "4월 {}일"
+
+msgid "{} Mayıs"
+msgstr "5월 {}일"
+
+msgid "{} Haziran"
+msgstr "6월 {}일"
+
+msgid "{} Temmuz"
+msgstr "7월 {}일"
+
+msgid "{} Ağustos"
+msgstr "8월 {}일"
+
+msgid "{} Eylül"
+msgstr "9월 {}일"
+
+msgid "{} Ekim"
+msgstr "10월 {}일"
+
+msgid "{} Kasım"
+msgstr "11월 {}일"
+
+msgid "{} Aralık"
+msgstr "12월 {}일"
+
+msgid "{}, {}"
+msgstr "{1} {0}"
+
+msgid "Giriş PIN'i belirleyin"
+msgstr "로그인 PIN 설정"
+
+msgid "PIN'i yeniden girin"
+msgstr "PIN 다시 입력"
+
+msgid "6–8 rakam. Turan giriş ekranında parola yerine kullanılır."
+msgstr "숫자 6~8자리. Turan 로그인 화면에서 암호 대신 사용합니다."
+
+msgid "Aynı PIN'i bir kez daha girin."
+msgstr "같은 PIN을 한 번 더 입력하세요."
+
+msgid "Bu uygulama öğrenci modunda kapalı."
+msgstr "이 앱은 학생 모드에서 사용할 수 없습니다."
+
+msgid "Uygulama başlatılamadı (bwrap kurulu mu?)."
+msgstr "앱을 시작할 수 없습니다(bwrap이 설치되어 있나요?)."
+
+msgid "İzin verilmeyen bir pencere kapatıldı."
+msgstr "허용되지 않은 창을 닫았습니다."
+
+msgid "PIN 6 ile 8 rakam arasında olmalı."
+msgstr "PIN은 숫자 6~8자리여야 합니다."
+
+msgid "Giriş PIN'i kaydedildi"
+msgstr "로그인 PIN이 저장됨"
+
+msgid "Turan giriş ekranında \"PIN ile Giriş\" ile kullanabilirsiniz."
+msgstr "Turan 로그인 화면에서 \"PIN으로 로그인\"(으)로 사용할 수 있습니다."
+
+msgid "PIN kaydedilemedi."
+msgstr "PIN을 저장할 수 없습니다."
+
+msgid "PIN'ler aynı değil, baştan girin."
+msgstr "PIN이 일치하지 않습니다. 처음부터 다시 입력하세요."
+
+msgid "{} bulunamadı"
+msgstr "{}을(를) 찾을 수 없음"
+
+msgid "geçersiz pair.json: {}"
+msgstr "잘못된 pair.json: {}"
+
+msgid "sunucu eşleşmeyi reddetti: PIN yanlış, çok fazla hatalı deneme (biraz bekleyin) ya da bilgisayara başka bir cihaz bağlı"
+msgstr "서버가 페어링을 거부함: PIN이 틀렸거나 시도 횟수가 너무 많거나(잠시 기다리세요) 다른 장치가 컴퓨터에 연결되어 있음"
+
+msgid "eşleşme doğrulaması başarısız — yanlış PIN ya da güvenilmeyen bağlantı"
+msgstr "페어링을 확인할 수 없음 — 잘못된 PIN 또는 신뢰할 수 없는 연결"
+
+msgid "Bağlantı hatası: {}"
+msgstr "연결 오류: {}"
+
+msgid "Bağlandı — {}x{}"
+msgstr "연결됨 — {}x{}"
+
+msgid "Oturum sonlandırıldı."
+msgstr "세션이 종료되었습니다."
+
+msgid "Uygulamalar"
+msgstr "앱"
+
+msgid "Genel Bakış"
+msgstr "개요"
+
+msgid "Ekran Görüntüsü"
+msgstr "스크린샷"
+
+msgid "Ekran görüntüsü kaydedildi"
+msgstr "스크린샷 저장됨"
+
+msgid "Ekran görüntüsü alınamadı"
+msgstr "스크린샷을 찍을 수 없음"
+
+msgid "{} (örn. {})"
+msgstr "{} (예: {})"
+
+msgid "Ağ geçidi"
+msgstr "게이트웨이"
+
+msgid "IP adresi"
+msgstr "IP 주소"
+
+msgid "Araçlar"
+msgstr "도구"
+
+msgid "Uygulamalar içinde ara…"
+msgstr "앱 검색…"
+
+msgid "Bağlı değil"
+msgstr "연결 안 됨"
+
+msgid "Karanlık Mod"
+msgstr "다크 모드"
+
+msgid "Ses Çıkışı"
+msgstr "소리 출력"
+
+msgid "Mikrofon"
+msgstr "마이크"
+
+msgid "Masaüstü Ayarları"
+msgstr "바탕 화면 설정"
+
+msgid "Çıkış (Öğrenci Modunu Kapat)"
+msgstr "로그아웃(학생 모드 종료)"
+
+msgid "Uzak Masaüstü"
+msgstr "원격 데스크톱"
+
+msgid "Bağlı"
+msgstr "연결됨"
+
+msgid "Aranıyor…"
+msgstr "검색 중…"
+
+msgid "Ağ Ayarları"
+msgstr "네트워크 설정"
+
+msgid "Sistem tarafından yönetiliyor (NM dışı)"
+msgstr "시스템에서 관리함(NM 아님)"
+
+msgid "Bağlantıyı aç/kapat"
+msgstr "연결 켜기/끄기"
+
+msgid "Otomatik yeniden bağlan"
+msgstr "자동으로 다시 연결"
+
+msgid "Ağ bulunamadı"
+msgstr "네트워크를 찾을 수 없음"
+
+msgid "{} ağ bulundu"
+msgstr "네트워크 {}개 찾음"
+
+msgid "Kilitli"
+msgstr "보안"
+
+msgid "Parola gerekli"
+msgstr "암호 필요"
+
+msgid "Parola girin"
+msgstr "암호 입력"
+
+msgid "Cihaz bulunamadı"
+msgstr "장치를 찾을 수 없음"
+
+msgid "Ses Çıkış Cihazı"
+msgstr "소리 출력 장치"
+
+msgid "Mikrofon Cihazı"
+msgstr "마이크 장치"
+
+msgid "Uzakel'e Bağlan"
+msgstr "Uzakel에 연결"
+
+msgid "Uzakel daemon çalışmıyor"
+msgstr "Uzakel 서비스가 실행 중이 아님"
+
+msgid "Eşleşmeleri unut"
+msgstr "페어링 지우기"
+
+msgid "Eşleşmiş telefonlar unutuldu; yeniden eşleşmeleri gerekir."
+msgstr "페어링된 휴대폰을 지웠습니다. 다시 페어링해야 합니다."
+
+msgid "Eşleşmeler unutulamadı."
+msgstr "페어링을 지울 수 없습니다."
+
+msgid "Bağlanıyor: {}…"
+msgstr "연결 중: {}…"
+
+msgid "Tek parmak sürükle → pencereyi taşı"
+msgstr "한 손가락으로 끌기 → 창 이동"
+
+msgid "İki parmak çift dokun → tam ekran"
+msgstr "두 손가락으로 두 번 탭 → 전체 화면"
+
+msgid "Üç parmak kaydır → çalışma alanı değiştir"
+msgstr "세 손가락으로 밀기 → 작업 공간 전환"
+
+msgid "İki parmakla 4 hızlı dokunuş → terminal aç"
+msgstr "두 손가락으로 빠르게 4번 탭 → 터미널 열기"
+
+msgid "Anladım"
+msgstr "알겠습니다"
+
+msgid "Hemen"
+msgstr "바로"
+
+msgid "Tüm Ekran"
+msgstr "전체 화면"
+
+msgid "Bölge"
+msgstr "영역"
+
+msgid "Çek"
+msgstr "찍기"
+
+msgid "Tümünü kapat"
+msgstr "모두 닫기"
+
+msgid "Öne Getir"
+msgstr "앞으로 가져오기"
+
+msgid "{}. alana taşı"
+msgstr "작업 공간 {}(으)로 이동"
+
+msgid "Sabitlemeyi Kaldır"
+msgstr "고정 해제"
+
+msgid "Sabitle"
+msgstr "고정"
+
+msgid "Çözünürlük"
+msgstr "해상도"
+
+msgid "Yazı Tipi"
+msgstr "글꼴"
+
+msgid "İkon Seti"
+msgstr "아이콘 세트"
+
+msgid "Duvar Kağıdı"
+msgstr "배경 화면"
+
+msgid "Seçilmedi"
+msgstr "선택 안 됨"
+
+msgid "Resim Yolu"
+msgstr "이미지 경로"
+
+msgid "Bilgisayar Adı"
+msgstr "컴퓨터 이름"
+
+msgid "Otomatik Giriş"
+msgstr "자동 로그인"
+
+msgid "Güvenlik"
+msgstr "보안"
+
+msgid "Parola Değiştir"
+msgstr "암호 변경"
+
+msgid "Giriş PIN'ini Değiştir"
+msgstr "로그인 PIN 변경"
+
+msgid "Giriş PIN'i Belirle"
+msgstr "로그인 PIN 설정"
+
+msgid "Belirlenmiş"
+msgstr "설정됨"
+
+msgid "Root Parolası Gerekli"
+msgstr "root 암호 필요"
+
+msgid "Otomatik (en yüksek)"
+msgstr "자동(최고)"
+
+msgid "Sistem Varsayılanı"
+msgstr "시스템 기본값"
+
+msgid "Yeni açılanlarda geçerli"
+msgstr "새로 여는 앱에 적용"
+
+msgid "Dil kaydedilemedi"
+msgstr "언어를 저장할 수 없음"
+
+msgid "Çözünürlük uygulanıyor…"
+msgstr "해상도 적용 중…"
+
+msgid "Yazı tipi uygulandı"
+msgstr "글꼴 적용됨"
+
+msgid "İkon seti uygulandı"
+msgstr "아이콘 세트 적용됨"
+
+msgid "Doğrulanıyor…"
+msgstr "확인 중…"
+
+msgid "Resim kaldırıldı"
+msgstr "이미지 제거됨"
+
+msgid "Resim yükleniyor…"
+msgstr "이미지 불러오는 중…"
+
+msgid "Yeni Parolayı Onayla"
+msgstr "새 암호 확인"
+
+msgid "Bilgisayar adı güncellendi"
+msgstr "컴퓨터 이름 변경됨"
+
+msgid "Hata: değiştirilemedi"
+msgstr "오류: 변경할 수 없음"
+
+msgid "Otomatik giriş güncellendi"
+msgstr "자동 로그인 변경됨"
+
+msgid "Parola güncellendi"
+msgstr "암호 변경됨"
+
+msgid "Hata: parola değiştirilemedi"
+msgstr "오류: 암호를 변경할 수 없음"
+
+msgid "Resim uygulandı"
+msgstr "이미지 적용됨"
+
+msgid "Hata: resim yüklenemedi"
+msgstr "오류: 이미지를 불러올 수 없음"
+
+msgid "Resim Seç"
+msgstr "이미지 선택"
+
+msgid "Ana Dizin"
+msgstr "홈 폴더"
+
+msgid "Üst Dizin"
+msgstr "상위 폴더"
+
+msgid "Yukarı"
+msgstr "위로"
+
+msgid "Aşağı"
+msgstr "아래로"
+
+msgid "İzleniyor"
+msgstr "화면 보는 중"
+
+msgid "Açık@masaustu"
+msgstr "켜짐"
+
+msgid "Açık|ağ"
+msgstr "개방"
+
+msgid "Parlaklık@masaustu"
+msgstr "밝기"
+
+msgid "Çıkış@masaustu"
+msgstr "로그아웃"
+
+msgid "İleri@masaustu"
+msgstr "다음"
+
+msgid "Küçült@masaustu"
+msgstr "최소화"
+
+msgid "Görünüm@masaustu"
+msgstr "모양"
+
+msgid "Onayla@masaustu"
+msgstr "확인"
+
+msgid "Yok@masaustu"
+msgstr "설정 안 됨"
+
+msgid "Kapat|güç"
+msgstr "끄기"
+
+msgid "Yeniden@masaustu"
+msgstr "다시 시작"
+
+msgid "Bağlı  ·  %{}"
+msgstr "연결됨  ·  {}%"
+
+msgid "Bağlanamadı: {}"
+msgstr "연결할 수 없음: {}"
+
+msgid "Yeni Parola"
+msgstr "새 암호"
+
+msgid "Yanlış parola"
+msgstr "잘못된 암호"

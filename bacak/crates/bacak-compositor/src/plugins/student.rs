@@ -27,6 +27,7 @@ use smithay::backend::renderer::gles::GlesRenderer;
 use smithay::backend::renderer::Color32F;
 
 use super::{Plugin, PluginCtx};
+use crate::dil::tr;
 use crate::render::BacakElements;
 use crate::state::BacakState;
 use crate::student::{self, PinRecord, Policy, SandboxEnv};
@@ -145,23 +146,23 @@ pub fn pad_layout(screen: Rect) -> PadLayout {
 fn key_text(k: PadKey) -> String {
     match k {
         PadKey::Digit(d) => d.to_string(),
-        PadKey::Back => "Sil".into(),
-        PadKey::Ok => "Tamam".into(),
-        PadKey::Cancel => "İptal".into(),
+        PadKey::Back => tr("Sil").into(),
+        PadKey::Ok => tr("Tamam").into(),
+        PadKey::Cancel => tr("İptal").into(),
     }
 }
 
 fn title_text(m: PadMode) -> &'static str {
     match m {
-        PadMode::NewPin => "Giriş PIN'i belirleyin",
-        PadMode::ConfirmPin => "PIN'i yeniden girin",
+        PadMode::NewPin => tr("Giriş PIN'i belirleyin"),
+        PadMode::ConfirmPin => tr("PIN'i yeniden girin"),
     }
 }
 
 fn default_message(m: PadMode) -> &'static str {
     match m {
-        PadMode::NewPin => "6–8 rakam. Turan giriş ekranında parola yerine kullanılır.",
-        PadMode::ConfirmPin => "Aynı PIN'i bir kez daha girin.",
+        PadMode::NewPin => tr("6–8 rakam. Turan giriş ekranında parola yerine kullanılır."),
+        PadMode::ConfirmPin => tr("Aynı PIN'i bir kez daha girin."),
     }
 }
 
@@ -263,7 +264,7 @@ impl BacakState {
         let out = self.pointer_output().or_else(|| self.wm.primary_output());
         if !self.student.policy.allows_app(app_id) {
             if let Some(out) = out {
-                self.show_toast(out, "Öğrenci Modu", "Bu uygulama öğrenci modunda kapalı.");
+                self.show_toast(out, tr("Öğrenci Modu"), tr("Bu uygulama öğrenci modunda kapalı."));
             }
             return false;
         }
@@ -284,7 +285,7 @@ impl BacakState {
             }
             None => {
                 if let Some(out) = out {
-                    self.show_toast(out, "Öğrenci Modu", "Uygulama başlatılamadı (bwrap kurulu mu?).");
+                    self.show_toast(out, tr("Öğrenci Modu"), tr("Uygulama başlatılamadı (bwrap kurulu mu?)."));
                 }
                 false
             }
@@ -337,7 +338,7 @@ impl BacakState {
                 }
                 tracing::warn!(window = id, ?pid, ?exe, "öğrenci modu: izinsiz program kapatıldı");
                 if let Some(out) = self.pointer_output().or_else(|| self.wm.primary_output()) {
-                    self.show_toast(out, "Öğrenci Modu", "İzin verilmeyen bir pencere kapatıldı.");
+                    self.show_toast(out, tr("Öğrenci Modu"), tr("İzin verilmeyen bir pencere kapatıldı."));
                 }
                 true
             }
@@ -438,7 +439,7 @@ impl BacakState {
                         self.student_rebuild_pad();
                     } else {
                         pad.entered.clear();
-                        self.student_set_message("PIN 6 ile 8 rakam arasında olmalı.", true);
+                        self.student_set_message(tr("PIN 6 ile 8 rakam arasında olmalı."), true);
                     }
                 }
                 PadMode::ConfirmPin => {
@@ -448,18 +449,18 @@ impl BacakState {
                             Ok(()) => {
                                 self.student.pad = None;
                                 tracing::info!("giriş PIN'i kaydedildi");
-                                self.show_toast(out, "Giriş PIN'i kaydedildi", "Turan giriş ekranında \"PIN ile Giriş\" ile kullanabilirsiniz.");
+                                self.show_toast(out, tr("Giriş PIN'i kaydedildi"), tr("Turan giriş ekranında \"PIN ile Giriş\" ile kullanabilirsiniz."));
                             }
                             Err(e) => {
                                 tracing::error!(error = %e, "öğrenci PIN'i kaydedilemedi");
-                                self.student_set_message("PIN kaydedilemedi.", true);
+                                self.student_set_message(tr("PIN kaydedilemedi."), true);
                             }
                         }
                     } else {
                         pad.entered.clear();
                         pad.first = None;
                         pad.mode = PadMode::NewPin;
-                        self.student_set_message("PIN'ler aynı değil, baştan girin.", true);
+                        self.student_set_message(tr("PIN'ler aynı değil, baştan girin."), true);
                     }
                 }
             },

@@ -1,0 +1,588 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: vi\n"
+
+msgid "{} çalıştırılamadı"
+msgstr "Không chạy được {}"
+
+msgid "Bağlandı: {}"
+msgstr "Đã kết nối: {}"
+
+msgid "Parola yanlış"
+msgstr "Sai mật khẩu"
+
+msgid "Bağlanılamadı"
+msgstr "Không kết nối được"
+
+msgid "Bağlanılamadı: {}"
+msgstr "Không kết nối được: {}"
+
+msgid "Wi-Fi arayüzü bulunamadı"
+msgstr "Không tìm thấy giao diện Wi-Fi"
+
+msgid "wpa_supplicant bağlantı soketi yok — Wi-Fi etkinleştirin"
+msgstr "Không có socket wpa_supplicant — hãy bật Wi-Fi"
+
+msgid "Ağ eklenemedi: {}"
+msgstr "Không thêm được mạng: {}"
+
+msgid "zaman aşımı"
+msgstr "hết thời gian chờ"
+
+msgid "ağ aygıtı yok"
+msgstr "không có thiết bị mạng"
+
+msgid "Ayarlar"
+msgstr "Thiết lập"
+
+msgid "Pazartesi"
+msgstr "Thứ Hai"
+
+msgid "Salı"
+msgstr "Thứ Ba"
+
+msgid "Çarşamba"
+msgstr "Thứ Tư"
+
+msgid "Perşembe"
+msgstr "Thứ Năm"
+
+msgid "Cuma"
+msgstr "Thứ Sáu"
+
+msgid "Cumartesi"
+msgstr "Thứ Bảy"
+
+msgid "Pazar"
+msgstr "Chủ Nhật"
+
+msgid "{} Ocak"
+msgstr "{} tháng 1"
+
+msgid "{} Şubat"
+msgstr "{} tháng 2"
+
+msgid "{} Mart"
+msgstr "{} tháng 3"
+
+msgid "{} Nisan"
+msgstr "{} tháng 4"
+
+msgid "{} Mayıs"
+msgstr "{} tháng 5"
+
+msgid "{} Haziran"
+msgstr "{} tháng 6"
+
+msgid "{} Temmuz"
+msgstr "{} tháng 7"
+
+msgid "{} Ağustos"
+msgstr "{} tháng 8"
+
+msgid "{} Eylül"
+msgstr "{} tháng 9"
+
+msgid "{} Ekim"
+msgstr "{} tháng 10"
+
+msgid "{} Kasım"
+msgstr "{} tháng 11"
+
+msgid "{} Aralık"
+msgstr "{} tháng 12"
+
+msgid "{}, {}"
+msgstr "{}, {}"
+
+msgid "Sil"
+msgstr "Xóa"
+
+msgid "Tamam"
+msgstr "OK"
+
+msgid "İptal"
+msgstr "Hủy"
+
+msgid "Giriş PIN'i belirleyin"
+msgstr "Đặt mã PIN đăng nhập"
+
+msgid "PIN'i yeniden girin"
+msgstr "Nhập lại mã PIN"
+
+msgid "6–8 rakam. Turan giriş ekranında parola yerine kullanılır."
+msgstr "6–8 chữ số. Dùng thay mật khẩu ở màn hình đăng nhập Turan."
+
+msgid "Aynı PIN'i bir kez daha girin."
+msgstr "Nhập lại đúng mã PIN đó một lần nữa."
+
+msgid "Öğrenci Modu"
+msgstr "Chế độ học sinh"
+
+msgid "Bu uygulama öğrenci modunda kapalı."
+msgstr "Ứng dụng này không dùng được ở chế độ học sinh."
+
+msgid "Uygulama başlatılamadı (bwrap kurulu mu?)."
+msgstr "Không khởi động được ứng dụng (đã cài bwrap chưa?)."
+
+msgid "İzin verilmeyen bir pencere kapatıldı."
+msgstr "Một cửa sổ không được phép đã bị đóng."
+
+msgid "PIN 6 ile 8 rakam arasında olmalı."
+msgstr "Mã PIN phải có từ 6 đến 8 chữ số."
+
+msgid "Giriş PIN'i kaydedildi"
+msgstr "Đã lưu mã PIN đăng nhập"
+
+msgid "Turan giriş ekranında \"PIN ile Giriş\" ile kullanabilirsiniz."
+msgstr "Bạn có thể dùng nó với \"Đăng nhập bằng PIN\" ở màn hình đăng nhập Turan."
+
+msgid "PIN kaydedilemedi."
+msgstr "Không lưu được mã PIN."
+
+msgid "PIN'ler aynı değil, baştan girin."
+msgstr "Hai mã PIN không khớp, hãy làm lại từ đầu."
+
+msgid "{} bulunamadı"
+msgstr "Không tìm thấy {}"
+
+msgid "geçersiz pair.json: {}"
+msgstr "pair.json không hợp lệ: {}"
+
+msgid "sunucu eşleşmeyi reddetti: PIN yanlış, çok fazla hatalı deneme (biraz bekleyin) ya da bilgisayara başka bir cihaz bağlı"
+msgstr "máy chủ từ chối ghép đôi: sai mã PIN, thử sai quá nhiều lần (hãy chờ một chút) hoặc có thiết bị khác đang kết nối với máy tính"
+
+msgid "eşleşme doğrulaması başarısız — yanlış PIN ya da güvenilmeyen bağlantı"
+msgstr "không xác minh được việc ghép đôi — sai mã PIN hoặc kết nối không tin cậy"
+
+msgid "Bağlanıyor…"
+msgstr "Đang kết nối…"
+
+msgid "Bağlantı hatası: {}"
+msgstr "Lỗi kết nối: {}"
+
+msgid "Bağlandı — {}x{}"
+msgstr "Đã kết nối — {}x{}"
+
+msgid "Oturum sonlandırıldı."
+msgstr "Phiên đã kết thúc."
+
+msgid "Kapat"
+msgstr "Đóng"
+
+msgid "Uygulamalar"
+msgstr "Ứng dụng"
+
+msgid "Genel Bakış"
+msgstr "Tổng quan"
+
+msgid "Ekran Görüntüsü"
+msgstr "Ảnh màn hình"
+
+msgid "Ekran görüntüsü kaydedildi"
+msgstr "Đã lưu ảnh màn hình"
+
+msgid "Ekran görüntüsü alınamadı"
+msgstr "Không chụp được màn hình"
+
+msgid "{} (örn. {})"
+msgstr "{} (vd. {})"
+
+msgid "Ağ geçidi"
+msgstr "Cổng mạng"
+
+msgid "Statik IP"
+msgstr "IP tĩnh"
+
+msgid "IP adresi"
+msgstr "Địa chỉ IP"
+
+msgid "Kopyala"
+msgstr "Sao chép"
+
+msgid "Yapıştır"
+msgstr "Dán"
+
+msgid "Tümünü Seç"
+msgstr "Chọn tất cả"
+
+msgid "Ara"
+msgstr "Tìm kiếm"
+
+msgid "Tümü"
+msgstr "Tất cả"
+
+msgid "Sistem"
+msgstr "Hệ thống"
+
+msgid "İnternet"
+msgstr "Internet"
+
+msgid "Medya"
+msgstr "Đa phương tiện"
+
+msgid "Ofis"
+msgstr "Văn phòng"
+
+msgid "Geliştirme"
+msgstr "Lập trình"
+
+msgid "Araçlar"
+msgstr "Công cụ"
+
+msgid "Eğitim"
+msgstr "Giáo dục"
+
+msgid "Oyunlar"
+msgstr "Trò chơi"
+
+msgid "Kategoriler"
+msgstr "Danh mục"
+
+msgid "Uygulamalar içinde ara…"
+msgstr "Tìm ứng dụng…"
+
+msgid "Açık"
+msgstr "Bật"
+
+msgid "Kapalı"
+msgstr "Tắt"
+
+msgid "Bağlı değil"
+msgstr "Chưa kết nối"
+
+msgid "Karanlık Mod"
+msgstr "Chế độ tối"
+
+msgid "Ses Çıkışı"
+msgstr "Đầu ra âm thanh"
+
+msgid "Mikrofon"
+msgstr "Micrô"
+
+msgid "Parlaklık"
+msgstr "Độ sáng"
+
+msgid "Cihaz"
+msgstr "Thiết bị"
+
+msgid "Masaüstü Ayarları"
+msgstr "Cài đặt màn hình nền"
+
+msgid "Çıkış (Öğrenci Modunu Kapat)"
+msgstr "Đăng xuất (tắt chế độ học sinh)"
+
+msgid "Uzak Masaüstü"
+msgstr "Màn hình từ xa"
+
+msgid "Yeniden"
+msgstr "Khởi động lại"
+
+msgid "Çıkış"
+msgstr "Đăng xuất"
+
+msgid "Bağlı"
+msgstr "Đã kết nối"
+
+msgid "%{}"
+msgstr "{}%"
+
+msgid "Emin misiniz?"
+msgstr "Bạn có chắc không?"
+
+msgid "Aranıyor…"
+msgstr "Đang tìm…"
+
+msgid "Ağ Ayarları"
+msgstr "Cài đặt mạng"
+
+msgid "Yükleniyor…"
+msgstr "Đang tải…"
+
+msgid "Sistem tarafından yönetiliyor (NM dışı)"
+msgstr "Do hệ thống quản lý (không phải NM)"
+
+msgid "Bağlantıyı aç/kapat"
+msgstr "Bật/tắt kết nối"
+
+msgid "Otomatik yeniden bağlan"
+msgstr "Tự động kết nối lại"
+
+msgid "DHCP (otomatik)"
+msgstr "DHCP (tự động)"
+
+msgid "‹ Geri"
+msgstr "‹ Quay lại"
+
+msgid "Ağ bulunamadı"
+msgstr "Không tìm thấy mạng"
+
+msgid "{} ağ bulundu"
+msgstr "Tìm thấy {} mạng"
+
+msgid "Kilitli"
+msgstr "Có mật khẩu"
+
+msgid "Bağlı  ·  %{}"
+msgstr "Đã kết nối  ·  {}%"
+
+msgid "Parola gerekli"
+msgstr "Cần mật khẩu"
+
+msgid "Parola"
+msgstr "Mật khẩu"
+
+msgid "Bağlan"
+msgstr "Kết nối"
+
+msgid "Parola girin"
+msgstr "Nhập mật khẩu"
+
+msgid "Uygula"
+msgstr "Áp dụng"
+
+msgid "İleri"
+msgstr "Tiếp"
+
+msgid "Cihaz bulunamadı"
+msgstr "Không tìm thấy thiết bị"
+
+msgid "Ses Çıkış Cihazı"
+msgstr "Thiết bị đầu ra âm thanh"
+
+msgid "Mikrofon Cihazı"
+msgstr "Thiết bị micrô"
+
+msgid "Uzakel'e Bağlan"
+msgstr "Kết nối với Uzakel"
+
+msgid "Uzakel daemon çalışmıyor"
+msgstr "Dịch vụ Uzakel không chạy"
+
+msgid "Eşleşmeleri unut"
+msgstr "Quên các ghép đôi"
+
+msgid "Eşleşmiş telefonlar unutuldu; yeniden eşleşmeleri gerekir."
+msgstr "Đã quên các điện thoại đã ghép đôi; chúng cần được ghép đôi lại."
+
+msgid "Eşleşmeler unutulamadı."
+msgstr "Không quên được các ghép đôi."
+
+msgid "Bağlanıyor: {}…"
+msgstr "Đang kết nối: {}…"
+
+msgid "Tek parmak sürükle → pencereyi taşı"
+msgstr "Kéo bằng một ngón → di chuyển cửa sổ"
+
+msgid "İki parmak çift dokun → tam ekran"
+msgstr "Chạm đúp bằng hai ngón → toàn màn hình"
+
+msgid "Üç parmak kaydır → çalışma alanı değiştir"
+msgstr "Vuốt bằng ba ngón → đổi không gian làm việc"
+
+msgid "İki parmakla 4 hızlı dokunuş → terminal aç"
+msgstr "Chạm nhanh 4 lần bằng hai ngón → mở terminal"
+
+msgid "Anladım"
+msgstr "Đã hiểu"
+
+msgid "Hemen"
+msgstr "Ngay"
+
+msgid "{} sn"
+msgstr "{} giây"
+
+msgid "Tüm Ekran"
+msgstr "Toàn màn hình"
+
+msgid "Pencere"
+msgstr "Cửa sổ"
+
+msgid "Bölge"
+msgstr "Vùng"
+
+msgid "Gecikme"
+msgstr "Độ trễ"
+
+msgid "Çek"
+msgstr "Chụp"
+
+msgid "Tümünü kapat"
+msgstr "Đóng tất cả"
+
+msgid "Öne Getir"
+msgstr "Đưa ra trước"
+
+msgid "Küçült"
+msgstr "Thu nhỏ"
+
+msgid "{}. alana taşı"
+msgstr "Chuyển đến không gian {}"
+
+msgid "Sabitlemeyi Kaldır"
+msgstr "Bỏ ghim"
+
+msgid "Sabitle"
+msgstr "Ghim"
+
+msgid "Başlat"
+msgstr "Bắt đầu"
+
+msgid "Taranıyor…"
+msgstr "Đang quét…"
+
+msgid "Kaydedilemedi: {}"
+msgstr "Không lưu được: {}"
+
+msgid "Bağlanamadı: {}"
+msgstr "Không kết nối được: {}"
+
+msgid "Görünüm"
+msgstr "Giao diện"
+
+msgid "Çözünürlük"
+msgstr "Độ phân giải"
+
+msgid "Yazı Tipi"
+msgstr "Phông chữ"
+
+msgid "Otomatik"
+msgstr "Tự động"
+
+msgid "İkon Seti"
+msgstr "Bộ biểu tượng"
+
+msgid "Sistem dili"
+msgstr "Ngôn ngữ hệ thống"
+
+msgid "Dil"
+msgstr "Ngôn ngữ"
+
+msgid "Duvar Kağıdı"
+msgstr "Hình nền"
+
+msgid "Seçilmedi"
+msgstr "Chưa chọn"
+
+msgid "Resim Yolu"
+msgstr "Đường dẫn ảnh"
+
+msgid "Bilgisayar Adı"
+msgstr "Tên máy tính"
+
+msgid "Otomatik Giriş"
+msgstr "Tự động đăng nhập"
+
+msgid "Güvenlik"
+msgstr "Bảo mật"
+
+msgid "Parola Değiştir"
+msgstr "Đổi mật khẩu"
+
+msgid "Giriş PIN'ini Değiştir"
+msgstr "Đổi mã PIN đăng nhập"
+
+msgid "Giriş PIN'i Belirle"
+msgstr "Đặt mã PIN đăng nhập"
+
+msgid "Belirlenmiş"
+msgstr "Đã đặt"
+
+msgid "Yok"
+msgstr "Chưa đặt"
+
+msgid "Root Parolası Gerekli"
+msgstr "Cần mật khẩu root"
+
+msgid "Onayla"
+msgstr "Xác nhận"
+
+msgid "Otomatik (en yüksek)"
+msgstr "Tự động (cao nhất)"
+
+msgid "Sistem Varsayılanı"
+msgstr "Mặc định hệ thống"
+
+msgid "Yeni açılanlarda geçerli"
+msgstr "Áp dụng khi mở mới"
+
+msgid "Dil kaydedilemedi"
+msgstr "Chưa lưu được ngôn ngữ"
+
+msgid "Çözünürlük uygulanıyor…"
+msgstr "Đang áp dụng độ phân giải…"
+
+msgid "Yazı tipi uygulandı"
+msgstr "Đã áp dụng phông chữ"
+
+msgid "İkon seti uygulandı"
+msgstr "Đã áp dụng biểu tượng"
+
+msgid "Doğrulanıyor…"
+msgstr "Đang kiểm tra…"
+
+msgid "Resim kaldırıldı"
+msgstr "Đã bỏ ảnh"
+
+msgid "Resim yükleniyor…"
+msgstr "Đang tải ảnh…"
+
+msgid "Yeni Parolayı Onayla"
+msgstr "Xác nhận mật khẩu mới"
+
+msgid "Parolalar eşleşmiyor"
+msgstr "Các mật khẩu không khớp nhau"
+
+msgid "Uygulanıyor…"
+msgstr "Đang áp dụng…"
+
+msgid "Yeni Parola"
+msgstr "Mật khẩu mới"
+
+msgid "Yanlış parola"
+msgstr "Sai mật khẩu"
+
+msgid "Bilgisayar adı güncellendi"
+msgstr "Đã đổi tên máy tính"
+
+msgid "Hata: değiştirilemedi"
+msgstr "Lỗi: chưa thay đổi"
+
+msgid "Otomatik giriş güncellendi"
+msgstr "Đã đổi tự động đăng nhập"
+
+msgid "Parola güncellendi"
+msgstr "Đã đổi mật khẩu"
+
+msgid "Hata: parola değiştirilemedi"
+msgstr "Lỗi: chưa đổi được mật khẩu"
+
+msgid "Resim uygulandı"
+msgstr "Đã áp dụng ảnh"
+
+msgid "Hata: resim yüklenemedi"
+msgstr "Lỗi: không tải được ảnh"
+
+msgid "Resim Seç"
+msgstr "Chọn ảnh"
+
+msgid "Ana Dizin"
+msgstr "Thư mục nhà"
+
+msgid "Üst Dizin"
+msgstr "Thư mục cha"
+
+msgid "Yukarı"
+msgstr "Lên"
+
+msgid "Aşağı"
+msgstr "Xuống"
+
+msgid "İzleniyor"
+msgstr "Đang bị theo dõi"
+
+msgid "Kapat|güç"
+msgstr "Tắt máy"
+
+msgid "Açık|ağ"
+msgstr "Mở"

@@ -17974,3 +17974,432 @@ msgstr "Juego de sumas"
 
 msgid "Kapat@turan"
 msgstr "Apagar"
+
+msgid "{} çalıştırılamadı"
+msgstr "No se pudo ejecutar {}"
+
+msgid "Bağlandı: {}"
+msgstr "Conectado: {}"
+
+msgid "Parola yanlış"
+msgstr "Contraseña incorrecta"
+
+msgid "Wi-Fi arayüzü bulunamadı"
+msgstr "No se encontró una interfaz wifi"
+
+msgid "wpa_supplicant bağlantı soketi yok — Wi-Fi etkinleştirin"
+msgstr "No hay socket de wpa_supplicant: active la wifi"
+
+msgid "Ağ eklenemedi: {}"
+msgstr "No se pudo añadir la red: {}"
+
+msgid "ağ aygıtı yok"
+msgstr "sin dispositivo de red"
+
+msgid "{} Ocak"
+msgstr "{} de enero"
+
+msgid "{} Şubat"
+msgstr "{} de febrero"
+
+msgid "{} Mart"
+msgstr "{} de marzo"
+
+msgid "{} Nisan"
+msgstr "{} de abril"
+
+msgid "{} Mayıs"
+msgstr "{} de mayo"
+
+msgid "{} Haziran"
+msgstr "{} de junio"
+
+msgid "{} Temmuz"
+msgstr "{} de julio"
+
+msgid "{} Ağustos"
+msgstr "{} de agosto"
+
+msgid "{} Eylül"
+msgstr "{} de septiembre"
+
+msgid "{} Ekim"
+msgstr "{} de octubre"
+
+msgid "{} Kasım"
+msgstr "{} de noviembre"
+
+msgid "{} Aralık"
+msgstr "{} de diciembre"
+
+msgid "{}, {}"
+msgstr "{}, {}"
+
+msgid "Giriş PIN'i belirleyin"
+msgstr "Defina el PIN de acceso"
+
+msgid "PIN'i yeniden girin"
+msgstr "Vuelva a escribir el PIN"
+
+msgid "6–8 rakam. Turan giriş ekranında parola yerine kullanılır."
+msgstr "De 6 a 8 cifras. Sustituye a la contraseña en la pantalla de acceso de Turan."
+
+msgid "Aynı PIN'i bir kez daha girin."
+msgstr "Escriba el mismo PIN otra vez."
+
+msgid "Bu uygulama öğrenci modunda kapalı."
+msgstr "Esta aplicación no está disponible en el modo de alumno."
+
+msgid "Uygulama başlatılamadı (bwrap kurulu mu?)."
+msgstr "No se pudo iniciar la aplicación (¿está instalado bwrap?)."
+
+msgid "İzin verilmeyen bir pencere kapatıldı."
+msgstr "Se cerró una ventana no permitida."
+
+msgid "PIN 6 ile 8 rakam arasında olmalı."
+msgstr "El PIN debe tener de 6 a 8 cifras."
+
+msgid "Giriş PIN'i kaydedildi"
+msgstr "PIN de acceso guardado"
+
+msgid "Turan giriş ekranında \"PIN ile Giriş\" ile kullanabilirsiniz."
+msgstr "Puede usarlo con «Entrar con PIN» en la pantalla de acceso de Turan."
+
+msgid "PIN kaydedilemedi."
+msgstr "No se pudo guardar el PIN."
+
+msgid "PIN'ler aynı değil, baştan girin."
+msgstr "Los PIN no coinciden, empiece de nuevo."
+
+msgid "{} bulunamadı"
+msgstr "No se encontró {}"
+
+msgid "geçersiz pair.json: {}"
+msgstr "pair.json no válido: {}"
+
+msgid "sunucu eşleşmeyi reddetti: PIN yanlış, çok fazla hatalı deneme (biraz bekleyin) ya da bilgisayara başka bir cihaz bağlı"
+msgstr "el servidor rechazó el emparejamiento: PIN erróneo, demasiados intentos (espere un poco) u otro dispositivo está conectado al equipo"
+
+msgid "eşleşme doğrulaması başarısız — yanlış PIN ya da güvenilmeyen bağlantı"
+msgstr "no se pudo verificar el emparejamiento: PIN erróneo o conexión no fiable"
+
+msgid "Bağlantı hatası: {}"
+msgstr "Error de conexión: {}"
+
+msgid "Bağlandı — {}x{}"
+msgstr "Conectado: {}x{}"
+
+msgid "Oturum sonlandırıldı."
+msgstr "La sesión ha terminado."
+
+msgid "Uygulamalar"
+msgstr "Aplicaciones"
+
+msgid "Genel Bakış"
+msgstr "Vista general"
+
+msgid "Ekran Görüntüsü"
+msgstr "Captura de pantalla"
+
+msgid "Ekran görüntüsü kaydedildi"
+msgstr "Captura de pantalla guardada"
+
+msgid "Ekran görüntüsü alınamadı"
+msgstr "No se pudo capturar la pantalla"
+
+msgid "{} (örn. {})"
+msgstr "{} (p. ej., {})"
+
+msgid "Ağ geçidi"
+msgstr "Puerta de enlace"
+
+msgid "IP adresi"
+msgstr "Dirección IP"
+
+msgid "Araçlar"
+msgstr "Herramientas"
+
+msgid "Uygulamalar içinde ara…"
+msgstr "Buscar aplicaciones…"
+
+msgid "Bağlı değil"
+msgstr "Sin conexión"
+
+msgid "Karanlık Mod"
+msgstr "Modo oscuro"
+
+msgid "Ses Çıkışı"
+msgstr "Salida de sonido"
+
+msgid "Mikrofon"
+msgstr "Micrófono"
+
+msgid "Masaüstü Ayarları"
+msgstr "Ajustes del escritorio"
+
+msgid "Çıkış (Öğrenci Modunu Kapat)"
+msgstr "Cerrar sesión (salir del modo de alumno)"
+
+msgid "Uzak Masaüstü"
+msgstr "Escritorio remoto"
+
+msgid "Bağlı"
+msgstr "Conectado"
+
+msgid "Aranıyor…"
+msgstr "Buscando…"
+
+msgid "Ağ Ayarları"
+msgstr "Ajustes de red"
+
+msgid "Sistem tarafından yönetiliyor (NM dışı)"
+msgstr "Gestionado por el sistema (no NM)"
+
+msgid "Bağlantıyı aç/kapat"
+msgstr "Activar o cortar la conexión"
+
+msgid "Otomatik yeniden bağlan"
+msgstr "Reconectar automáticamente"
+
+msgid "Ağ bulunamadı"
+msgstr "No se encontraron redes"
+
+msgid "{} ağ bulundu"
+msgstr "{} redes encontradas"
+
+msgid "Kilitli"
+msgstr "Protegida"
+
+msgid "Parola gerekli"
+msgstr "Contraseña necesaria"
+
+msgid "Parola girin"
+msgstr "Escriba la contraseña"
+
+msgid "Cihaz bulunamadı"
+msgstr "No se encontró ningún dispositivo"
+
+msgid "Ses Çıkış Cihazı"
+msgstr "Dispositivo de salida de sonido"
+
+msgid "Mikrofon Cihazı"
+msgstr "Dispositivo de micrófono"
+
+msgid "Uzakel'e Bağlan"
+msgstr "Conectar con Uzakel"
+
+msgid "Uzakel daemon çalışmıyor"
+msgstr "El servicio Uzakel no está en marcha"
+
+msgid "Eşleşmeleri unut"
+msgstr "Olvidar emparejamientos"
+
+msgid "Eşleşmiş telefonlar unutuldu; yeniden eşleşmeleri gerekir."
+msgstr "Se olvidaron los teléfonos emparejados; tendrán que emparejarse de nuevo."
+
+msgid "Eşleşmeler unutulamadı."
+msgstr "No se pudieron olvidar los emparejamientos."
+
+msgid "Bağlanıyor: {}…"
+msgstr "Conectando: {}…"
+
+msgid "Tek parmak sürükle → pencereyi taşı"
+msgstr "Arrastrar con un dedo → mover la ventana"
+
+msgid "İki parmak çift dokun → tam ekran"
+msgstr "Tocar dos veces con dos dedos → pantalla completa"
+
+msgid "Üç parmak kaydır → çalışma alanı değiştir"
+msgstr "Deslizar con tres dedos → cambiar de espacio de trabajo"
+
+msgid "İki parmakla 4 hızlı dokunuş → terminal aç"
+msgstr "4 toques rápidos con dos dedos → abrir un terminal"
+
+msgid "Anladım"
+msgstr "Entendido"
+
+msgid "Hemen"
+msgstr "Ahora"
+
+msgid "Tüm Ekran"
+msgstr "Toda la pantalla"
+
+msgid "Bölge"
+msgstr "Zona"
+
+msgid "Çek"
+msgstr "Capturar"
+
+msgid "Tümünü kapat"
+msgstr "Cerrar todo"
+
+msgid "Öne Getir"
+msgstr "Traer al frente"
+
+msgid "{}. alana taşı"
+msgstr "Mover al espacio {}"
+
+msgid "Sabitlemeyi Kaldır"
+msgstr "Desanclar"
+
+msgid "Sabitle"
+msgstr "Anclar"
+
+msgid "Çözünürlük"
+msgstr "Resolución"
+
+msgid "Yazı Tipi"
+msgstr "Tipo de letra"
+
+msgid "İkon Seti"
+msgstr "Tema de iconos"
+
+msgid "Duvar Kağıdı"
+msgstr "Fondo de pantalla"
+
+msgid "Seçilmedi"
+msgstr "Sin elegir"
+
+msgid "Resim Yolu"
+msgstr "Ruta de la imagen"
+
+msgid "Bilgisayar Adı"
+msgstr "Nombre del equipo"
+
+msgid "Otomatik Giriş"
+msgstr "Inicio de sesión automático"
+
+msgid "Güvenlik"
+msgstr "Seguridad"
+
+msgid "Parola Değiştir"
+msgstr "Cambiar contraseña"
+
+msgid "Giriş PIN'ini Değiştir"
+msgstr "Cambiar PIN de acceso"
+
+msgid "Giriş PIN'i Belirle"
+msgstr "Definir PIN de acceso"
+
+msgid "Belirlenmiş"
+msgstr "Definido"
+
+msgid "Root Parolası Gerekli"
+msgstr "Se necesita la contraseña de root"
+
+msgid "Otomatik (en yüksek)"
+msgstr "Automática (la más alta)"
+
+msgid "Sistem Varsayılanı"
+msgstr "Predeterminado del sistema"
+
+msgid "Yeni açılanlarda geçerli"
+msgstr "Para lo que se abra ahora"
+
+msgid "Dil kaydedilemedi"
+msgstr "Idioma no guardado"
+
+msgid "Çözünürlük uygulanıyor…"
+msgstr "Aplicando la resolución…"
+
+msgid "Yazı tipi uygulandı"
+msgstr "Tipo de letra aplicado"
+
+msgid "İkon seti uygulandı"
+msgstr "Tema de iconos aplicado"
+
+msgid "Doğrulanıyor…"
+msgstr "Comprobando…"
+
+msgid "Resim kaldırıldı"
+msgstr "Imagen quitada"
+
+msgid "Resim yükleniyor…"
+msgstr "Cargando la imagen…"
+
+msgid "Yeni Parolayı Onayla"
+msgstr "Confirme la contraseña nueva"
+
+msgid "Bilgisayar adı güncellendi"
+msgstr "Nombre del equipo actualizado"
+
+msgid "Hata: değiştirilemedi"
+msgstr "Error: no se cambió"
+
+msgid "Otomatik giriş güncellendi"
+msgstr "Inicio automático actualizado"
+
+msgid "Parola güncellendi"
+msgstr "Contraseña actualizada"
+
+msgid "Hata: parola değiştirilemedi"
+msgstr "Error: contraseña no cambiada"
+
+msgid "Resim uygulandı"
+msgstr "Imagen aplicada"
+
+msgid "Hata: resim yüklenemedi"
+msgstr "Error: imagen no cargada"
+
+msgid "Resim Seç"
+msgstr "Elegir imagen"
+
+msgid "Ana Dizin"
+msgstr "Carpeta personal"
+
+msgid "Üst Dizin"
+msgstr "Superior"
+
+msgid "Yukarı"
+msgstr "Arriba"
+
+msgid "Aşağı"
+msgstr "Abajo"
+
+msgid "İzleniyor"
+msgstr "En observación"
+
+msgid "Açık@masaustu"
+msgstr "Activado"
+
+msgid "Açık|ağ"
+msgstr "Abierta"
+
+msgid "Parlaklık@masaustu"
+msgstr "Brillo"
+
+msgid "Çıkış@masaustu"
+msgstr "Cerrar sesión"
+
+msgid "İleri@masaustu"
+msgstr "Siguiente"
+
+msgid "Küçült@masaustu"
+msgstr "Minimizar"
+
+msgid "Görünüm@masaustu"
+msgstr "Apariencia"
+
+msgid "Onayla@masaustu"
+msgstr "Confirmar"
+
+msgid "Yok@masaustu"
+msgstr "Sin definir"
+
+msgid "Kapat|güç"
+msgstr "Apagar"
+
+msgid "Yeniden@masaustu"
+msgstr "Reiniciar"
+
+msgid "Bağlı  ·  %{}"
+msgstr "Conectado  ·  {} %"
+
+msgid "Bağlanamadı: {}"
+msgstr "No se pudo conectar: {}"
+
+msgid "Yeni Parola"
+msgstr "Contraseña nueva"
+
+msgid "Yanlış parola"
+msgstr "Contraseña incorrecta"

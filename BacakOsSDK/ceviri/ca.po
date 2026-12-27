@@ -17965,3 +17965,432 @@ msgstr "Joc de sumes"
 
 msgid "Kapat@turan"
 msgstr "Apaga"
+
+msgid "{} çalıştırılamadı"
+msgstr "No s'ha pogut executar {}"
+
+msgid "Bağlandı: {}"
+msgstr "Connectat: {}"
+
+msgid "Parola yanlış"
+msgstr "Contrasenya incorrecta"
+
+msgid "Wi-Fi arayüzü bulunamadı"
+msgstr "No s'ha trobat cap interfície Wi-Fi"
+
+msgid "wpa_supplicant bağlantı soketi yok — Wi-Fi etkinleştirin"
+msgstr "No hi ha cap sòcol de wpa_supplicant: activeu la Wi-Fi"
+
+msgid "Ağ eklenemedi: {}"
+msgstr "No s'ha pogut afegir la xarxa: {}"
+
+msgid "ağ aygıtı yok"
+msgstr "cap dispositiu de xarxa"
+
+msgid "{} Ocak"
+msgstr "{} de gener"
+
+msgid "{} Şubat"
+msgstr "{} de febrer"
+
+msgid "{} Mart"
+msgstr "{} de març"
+
+msgid "{} Nisan"
+msgstr "{} d'abril"
+
+msgid "{} Mayıs"
+msgstr "{} de maig"
+
+msgid "{} Haziran"
+msgstr "{} de juny"
+
+msgid "{} Temmuz"
+msgstr "{} de juliol"
+
+msgid "{} Ağustos"
+msgstr "{} d'agost"
+
+msgid "{} Eylül"
+msgstr "{} de setembre"
+
+msgid "{} Ekim"
+msgstr "{} d'octubre"
+
+msgid "{} Kasım"
+msgstr "{} de novembre"
+
+msgid "{} Aralık"
+msgstr "{} de desembre"
+
+msgid "{}, {}"
+msgstr "{}, {}"
+
+msgid "Giriş PIN'i belirleyin"
+msgstr "Definiu el PIN d'accés"
+
+msgid "PIN'i yeniden girin"
+msgstr "Torneu a escriure el PIN"
+
+msgid "6–8 rakam. Turan giriş ekranında parola yerine kullanılır."
+msgstr "De 6 a 8 xifres. Substitueix la contrasenya a la pantalla d'accés de Turan."
+
+msgid "Aynı PIN'i bir kez daha girin."
+msgstr "Escriviu el mateix PIN una altra vegada."
+
+msgid "Bu uygulama öğrenci modunda kapalı."
+msgstr "Aquesta aplicació no està disponible en el mode d'alumne."
+
+msgid "Uygulama başlatılamadı (bwrap kurulu mu?)."
+msgstr "No s'ha pogut iniciar l'aplicació (hi ha bwrap instal·lat?)."
+
+msgid "İzin verilmeyen bir pencere kapatıldı."
+msgstr "S'ha tancat una finestra no permesa."
+
+msgid "PIN 6 ile 8 rakam arasında olmalı."
+msgstr "El PIN ha de tenir de 6 a 8 xifres."
+
+msgid "Giriş PIN'i kaydedildi"
+msgstr "S'ha desat el PIN d'accés"
+
+msgid "Turan giriş ekranında \"PIN ile Giriş\" ile kullanabilirsiniz."
+msgstr "El podeu fer servir amb «Entra amb PIN» a la pantalla d'accés de Turan."
+
+msgid "PIN kaydedilemedi."
+msgstr "No s'ha pogut desar el PIN."
+
+msgid "PIN'ler aynı değil, baştan girin."
+msgstr "Els PIN no coincideixen, torneu a començar."
+
+msgid "{} bulunamadı"
+msgstr "No s'ha trobat {}"
+
+msgid "geçersiz pair.json: {}"
+msgstr "pair.json no vàlid: {}"
+
+msgid "sunucu eşleşmeyi reddetti: PIN yanlış, çok fazla hatalı deneme (biraz bekleyin) ya da bilgisayara başka bir cihaz bağlı"
+msgstr "el servidor ha rebutjat l'aparellament: PIN incorrecte, massa intents (espereu una mica) o un altre dispositiu està connectat a l'ordinador"
+
+msgid "eşleşme doğrulaması başarısız — yanlış PIN ya da güvenilmeyen bağlantı"
+msgstr "no s'ha pogut verificar l'aparellament: PIN incorrecte o connexió no fiable"
+
+msgid "Bağlantı hatası: {}"
+msgstr "Error de connexió: {}"
+
+msgid "Bağlandı — {}x{}"
+msgstr "Connectat: {}x{}"
+
+msgid "Oturum sonlandırıldı."
+msgstr "La sessió ha acabat."
+
+msgid "Uygulamalar"
+msgstr "Aplicacions"
+
+msgid "Genel Bakış"
+msgstr "Vista general"
+
+msgid "Ekran Görüntüsü"
+msgstr "Captura de pantalla"
+
+msgid "Ekran görüntüsü kaydedildi"
+msgstr "S'ha desat la captura de pantalla"
+
+msgid "Ekran görüntüsü alınamadı"
+msgstr "No s'ha pogut capturar la pantalla"
+
+msgid "{} (örn. {})"
+msgstr "{} (p. ex., {})"
+
+msgid "Ağ geçidi"
+msgstr "Passarel·la"
+
+msgid "IP adresi"
+msgstr "Adreça IP"
+
+msgid "Araçlar"
+msgstr "Eines"
+
+msgid "Uygulamalar içinde ara…"
+msgstr "Cerca aplicacions…"
+
+msgid "Bağlı değil"
+msgstr "Sense connexió"
+
+msgid "Karanlık Mod"
+msgstr "Mode fosc"
+
+msgid "Ses Çıkışı"
+msgstr "Sortida de so"
+
+msgid "Mikrofon"
+msgstr "Micròfon"
+
+msgid "Masaüstü Ayarları"
+msgstr "Configuració de l'escriptori"
+
+msgid "Çıkış (Öğrenci Modunu Kapat)"
+msgstr "Tanca la sessió (surt del mode d'alumne)"
+
+msgid "Uzak Masaüstü"
+msgstr "Escriptori remot"
+
+msgid "Bağlı"
+msgstr "Connectat"
+
+msgid "Aranıyor…"
+msgstr "S'està cercant…"
+
+msgid "Ağ Ayarları"
+msgstr "Configuració de xarxa"
+
+msgid "Sistem tarafından yönetiliyor (NM dışı)"
+msgstr "Gestionat pel sistema (no NM)"
+
+msgid "Bağlantıyı aç/kapat"
+msgstr "Activa o talla la connexió"
+
+msgid "Otomatik yeniden bağlan"
+msgstr "Torna a connectar automàticament"
+
+msgid "Ağ bulunamadı"
+msgstr "No s'ha trobat cap xarxa"
+
+msgid "{} ağ bulundu"
+msgstr "{} xarxes trobades"
+
+msgid "Kilitli"
+msgstr "Protegida"
+
+msgid "Parola gerekli"
+msgstr "Cal la contrasenya"
+
+msgid "Parola girin"
+msgstr "Escriviu la contrasenya"
+
+msgid "Cihaz bulunamadı"
+msgstr "No s'ha trobat cap dispositiu"
+
+msgid "Ses Çıkış Cihazı"
+msgstr "Dispositiu de sortida de so"
+
+msgid "Mikrofon Cihazı"
+msgstr "Dispositiu de micròfon"
+
+msgid "Uzakel'e Bağlan"
+msgstr "Connecta amb Uzakel"
+
+msgid "Uzakel daemon çalışmıyor"
+msgstr "El servei Uzakel no està en marxa"
+
+msgid "Eşleşmeleri unut"
+msgstr "Oblida els aparellaments"
+
+msgid "Eşleşmiş telefonlar unutuldu; yeniden eşleşmeleri gerekir."
+msgstr "S'han oblidat els telèfons aparellats; caldrà tornar-los a aparellar."
+
+msgid "Eşleşmeler unutulamadı."
+msgstr "No s'han pogut oblidar els aparellaments."
+
+msgid "Bağlanıyor: {}…"
+msgstr "S'està connectant: {}…"
+
+msgid "Tek parmak sürükle → pencereyi taşı"
+msgstr "Arrossega amb un dit → mou la finestra"
+
+msgid "İki parmak çift dokun → tam ekran"
+msgstr "Toca dues vegades amb dos dits → pantalla completa"
+
+msgid "Üç parmak kaydır → çalışma alanı değiştir"
+msgstr "Llisca amb tres dits → canvia d'espai de treball"
+
+msgid "İki parmakla 4 hızlı dokunuş → terminal aç"
+msgstr "4 tocs ràpids amb dos dits → obre un terminal"
+
+msgid "Anladım"
+msgstr "Entesos"
+
+msgid "Hemen"
+msgstr "Ara"
+
+msgid "Tüm Ekran"
+msgstr "Tota la pantalla"
+
+msgid "Bölge"
+msgstr "Zona"
+
+msgid "Çek"
+msgstr "Captura"
+
+msgid "Tümünü kapat"
+msgstr "Tanca-ho tot"
+
+msgid "Öne Getir"
+msgstr "Porta al davant"
+
+msgid "{}. alana taşı"
+msgstr "Mou a l'espai {}"
+
+msgid "Sabitlemeyi Kaldır"
+msgstr "Desancora"
+
+msgid "Sabitle"
+msgstr "Ancora"
+
+msgid "Çözünürlük"
+msgstr "Resolució"
+
+msgid "Yazı Tipi"
+msgstr "Tipus de lletra"
+
+msgid "İkon Seti"
+msgstr "Joc d'icones"
+
+msgid "Duvar Kağıdı"
+msgstr "Fons de pantalla"
+
+msgid "Seçilmedi"
+msgstr "Sense triar"
+
+msgid "Resim Yolu"
+msgstr "Camí de la imatge"
+
+msgid "Bilgisayar Adı"
+msgstr "Nom de l'ordinador"
+
+msgid "Otomatik Giriş"
+msgstr "Inici de sessió automàtic"
+
+msgid "Güvenlik"
+msgstr "Seguretat"
+
+msgid "Parola Değiştir"
+msgstr "Canvia la contrasenya"
+
+msgid "Giriş PIN'ini Değiştir"
+msgstr "Canvia el PIN d'accés"
+
+msgid "Giriş PIN'i Belirle"
+msgstr "Defineix el PIN d'accés"
+
+msgid "Belirlenmiş"
+msgstr "Definit"
+
+msgid "Root Parolası Gerekli"
+msgstr "Cal la contrasenya de root"
+
+msgid "Otomatik (en yüksek)"
+msgstr "Automàtica (la més alta)"
+
+msgid "Sistem Varsayılanı"
+msgstr "Predeterminat del sistema"
+
+msgid "Yeni açılanlarda geçerli"
+msgstr "Per al que s'obri ara"
+
+msgid "Dil kaydedilemedi"
+msgstr "Llengua no desada"
+
+msgid "Çözünürlük uygulanıyor…"
+msgstr "S'està aplicant la resolució…"
+
+msgid "Yazı tipi uygulandı"
+msgstr "S'ha aplicat el tipus de lletra"
+
+msgid "İkon seti uygulandı"
+msgstr "S'han aplicat les icones"
+
+msgid "Doğrulanıyor…"
+msgstr "S'està comprovant…"
+
+msgid "Resim kaldırıldı"
+msgstr "S'ha tret la imatge"
+
+msgid "Resim yükleniyor…"
+msgstr "S'està carregant la imatge…"
+
+msgid "Yeni Parolayı Onayla"
+msgstr "Confirmeu la contrasenya nova"
+
+msgid "Bilgisayar adı güncellendi"
+msgstr "S'ha actualitzat el nom de l'ordinador"
+
+msgid "Hata: değiştirilemedi"
+msgstr "Error: no s'ha canviat"
+
+msgid "Otomatik giriş güncellendi"
+msgstr "S'ha actualitzat l'inici automàtic"
+
+msgid "Parola güncellendi"
+msgstr "S'ha actualitzat la contrasenya"
+
+msgid "Hata: parola değiştirilemedi"
+msgstr "Error: contrasenya no canviada"
+
+msgid "Resim uygulandı"
+msgstr "S'ha aplicat la imatge"
+
+msgid "Hata: resim yüklenemedi"
+msgstr "Error: imatge no carregada"
+
+msgid "Resim Seç"
+msgstr "Tria una imatge"
+
+msgid "Ana Dizin"
+msgstr "Carpeta personal"
+
+msgid "Üst Dizin"
+msgstr "Superior"
+
+msgid "Yukarı"
+msgstr "Amunt"
+
+msgid "Aşağı"
+msgstr "Avall"
+
+msgid "İzleniyor"
+msgstr "En observació"
+
+msgid "Açık@masaustu"
+msgstr "Activat"
+
+msgid "Açık|ağ"
+msgstr "Oberta"
+
+msgid "Parlaklık@masaustu"
+msgstr "Brillantor"
+
+msgid "Çıkış@masaustu"
+msgstr "Tanca la sessió"
+
+msgid "İleri@masaustu"
+msgstr "Següent"
+
+msgid "Küçült@masaustu"
+msgstr "Minimitza"
+
+msgid "Görünüm@masaustu"
+msgstr "Aparença"
+
+msgid "Onayla@masaustu"
+msgstr "Confirma"
+
+msgid "Yok@masaustu"
+msgstr "Sense definir"
+
+msgid "Kapat|güç"
+msgstr "Apaga"
+
+msgid "Yeniden@masaustu"
+msgstr "Reinicia"
+
+msgid "Bağlı  ·  %{}"
+msgstr "Connectat  ·  {} %"
+
+msgid "Bağlanamadı: {}"
+msgstr "No s'ha pogut connectar: {}"
+
+msgid "Yeni Parola"
+msgstr "Contrasenya nova"
+
+msgid "Yanlış parola"
+msgstr "Contrasenya incorrecta"

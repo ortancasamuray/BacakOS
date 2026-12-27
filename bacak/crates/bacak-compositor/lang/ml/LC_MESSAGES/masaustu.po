@@ -1,0 +1,588 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: ml\n"
+
+msgid "{} çalıştırılamadı"
+msgstr "{} പ്രവർത്തിപ്പിക്കാനായില്ല"
+
+msgid "Bağlandı: {}"
+msgstr "കണക്റ്റ് ചെയ്തു: {}"
+
+msgid "Parola yanlış"
+msgstr "തെറ്റായ പാസ്‌വേഡ്"
+
+msgid "Bağlanılamadı"
+msgstr "ബന്ധിപ്പിക്കാനായില്ല"
+
+msgid "Bağlanılamadı: {}"
+msgstr "ബന്ധിപ്പിക്കാനായില്ല: {}"
+
+msgid "Wi-Fi arayüzü bulunamadı"
+msgstr "Wi-Fi ഇന്റർഫേസ് കണ്ടെത്തിയില്ല"
+
+msgid "wpa_supplicant bağlantı soketi yok — Wi-Fi etkinleştirin"
+msgstr "wpa_supplicant സോക്കറ്റ് ഇല്ല — Wi-Fi ഓണാക്കുക"
+
+msgid "Ağ eklenemedi: {}"
+msgstr "നെറ്റ്‌വർക്ക് ചേർക്കാനായില്ല: {}"
+
+msgid "zaman aşımı"
+msgstr "സമയം കഴിഞ്ഞു"
+
+msgid "ağ aygıtı yok"
+msgstr "നെറ്റ്‌വർക്ക് ഉപകരണം ഇല്ല"
+
+msgid "Ayarlar"
+msgstr "ക്രമീകരണങ്ങൾ"
+
+msgid "Pazartesi"
+msgstr "തിങ്കൾ"
+
+msgid "Salı"
+msgstr "ചൊവ്വ"
+
+msgid "Çarşamba"
+msgstr "ബുധൻ"
+
+msgid "Perşembe"
+msgstr "വ്യാഴം"
+
+msgid "Cuma"
+msgstr "വെള്ളി"
+
+msgid "Cumartesi"
+msgstr "ശനി"
+
+msgid "Pazar"
+msgstr "ഞായർ"
+
+msgid "{} Ocak"
+msgstr "{} ജനുവരി"
+
+msgid "{} Şubat"
+msgstr "{} ഫെബ്രുവരി"
+
+msgid "{} Mart"
+msgstr "{} മാർച്ച്"
+
+msgid "{} Nisan"
+msgstr "{} ഏപ്രിൽ"
+
+msgid "{} Mayıs"
+msgstr "{} മേയ്"
+
+msgid "{} Haziran"
+msgstr "{} ജൂൺ"
+
+msgid "{} Temmuz"
+msgstr "{} ജൂലൈ"
+
+msgid "{} Ağustos"
+msgstr "{} ഓഗസ്റ്റ്"
+
+msgid "{} Eylül"
+msgstr "{} സെപ്റ്റംബർ"
+
+msgid "{} Ekim"
+msgstr "{} ഒക്ടോബർ"
+
+msgid "{} Kasım"
+msgstr "{} നവംബർ"
+
+msgid "{} Aralık"
+msgstr "{} ഡിസംബർ"
+
+msgid "{}, {}"
+msgstr "{}, {}"
+
+msgid "Sil"
+msgstr "മായ്ക്കുക"
+
+msgid "Tamam"
+msgstr "ശരി"
+
+msgid "İptal"
+msgstr "റദ്ദാക്കുക"
+
+msgid "Giriş PIN'i belirleyin"
+msgstr "ലോഗിൻ PIN സജ്ജമാക്കുക"
+
+msgid "PIN'i yeniden girin"
+msgstr "PIN വീണ്ടും നൽകുക"
+
+msgid "6–8 rakam. Turan giriş ekranında parola yerine kullanılır."
+msgstr "6–8 അക്കങ്ങൾ. Turan ലോഗിൻ സ്ക്രീനിൽ പാസ്‌വേഡിനു പകരം ഉപയോഗിക്കുന്നു."
+
+msgid "Aynı PIN'i bir kez daha girin."
+msgstr "അതേ PIN ഒരിക്കൽ കൂടി നൽകുക."
+
+msgid "Öğrenci Modu"
+msgstr "വിദ്യാർത്ഥി മോഡ്"
+
+msgid "Bu uygulama öğrenci modunda kapalı."
+msgstr "ഈ ആപ്പ് വിദ്യാർഥി മോഡിൽ ലഭ്യമല്ല."
+
+msgid "Uygulama başlatılamadı (bwrap kurulu mu?)."
+msgstr "ആപ്പ് തുടങ്ങാനായില്ല (bwrap ഇൻസ്റ്റാൾ ചെയ്തിട്ടുണ്ടോ?)."
+
+msgid "İzin verilmeyen bir pencere kapatıldı."
+msgstr "അനുവദിക്കാത്ത ഒരു വിൻഡോ അടച്ചു."
+
+msgid "PIN 6 ile 8 rakam arasında olmalı."
+msgstr "PIN 6 മുതൽ 8 വരെ അക്കങ്ങൾ ആയിരിക്കണം."
+
+msgid "Giriş PIN'i kaydedildi"
+msgstr "ലോഗിൻ PIN സേവ് ചെയ്തു"
+
+msgid "Turan giriş ekranında \"PIN ile Giriş\" ile kullanabilirsiniz."
+msgstr "Turan ലോഗിൻ സ്ക്രീനിൽ \"PIN ഉപയോഗിച്ച് ലോഗിൻ\" ഉപയോഗിച്ച് ഇത് നൽകാം."
+
+msgid "PIN kaydedilemedi."
+msgstr "PIN സേവ് ചെയ്യാനായില്ല."
+
+msgid "PIN'ler aynı değil, baştan girin."
+msgstr "PIN-കൾ യോജിക്കുന്നില്ല, വീണ്ടും തുടങ്ങുക."
+
+msgid "{} bulunamadı"
+msgstr "{} കണ്ടെത്തിയില്ല"
+
+msgid "geçersiz pair.json: {}"
+msgstr "അസാധുവായ pair.json: {}"
+
+msgid "sunucu eşleşmeyi reddetti: PIN yanlış, çok fazla hatalı deneme (biraz bekleyin) ya da bilgisayara başka bir cihaz bağlı"
+msgstr "സെർവർ ജോടിയാക്കൽ നിരസിച്ചു: തെറ്റായ PIN, വളരെയധികം ശ്രമങ്ങൾ (അൽപ്പം കാത്തിരിക്കുക) അല്ലെങ്കിൽ കമ്പ്യൂട്ടറിൽ മറ്റൊരു ഉപകരണം കണക്റ്റ് ചെയ്തിട്ടുണ്ട്"
+
+msgid "eşleşme doğrulaması başarısız — yanlış PIN ya da güvenilmeyen bağlantı"
+msgstr "ജോടിയാക്കൽ സ്ഥിരീകരിക്കാനായില്ല — തെറ്റായ PIN അല്ലെങ്കിൽ വിശ്വസനീയമല്ലാത്ത കണക്ഷൻ"
+
+msgid "Bağlanıyor…"
+msgstr "ബന്ധിപ്പിക്കുന്നു…"
+
+msgid "Bağlantı hatası: {}"
+msgstr "കണക്ഷൻ പിശക്: {}"
+
+msgid "Bağlandı — {}x{}"
+msgstr "കണക്റ്റ് ചെയ്തു — {}x{}"
+
+msgid "Oturum sonlandırıldı."
+msgstr "സെഷൻ അവസാനിച്ചു."
+
+msgid "Kapat"
+msgstr "അടയ്ക്കുക"
+
+msgid "Uygulamalar"
+msgstr "ആപ്പുകൾ"
+
+msgid "Genel Bakış"
+msgstr "അവലോകനം"
+
+msgid "Ekran Görüntüsü"
+msgstr "സ്ക്രീൻഷോട്ട്"
+
+msgid "Ekran görüntüsü kaydedildi"
+msgstr "സ്ക്രീൻഷോട്ട് സേവ് ചെയ്തു"
+
+msgid "Ekran görüntüsü alınamadı"
+msgstr "സ്ക്രീൻഷോട്ട് എടുക്കാനായില്ല"
+
+msgid "{} (örn. {})"
+msgstr "{} (ഉദാ. {})"
+
+msgid "Ağ geçidi"
+msgstr "ഗേറ്റ്‌വേ"
+
+msgid "Statik IP"
+msgstr "സ്ഥിര IP"
+
+msgid "IP adresi"
+msgstr "IP വിലാസം"
+
+msgid "Kopyala"
+msgstr "പകർത്തുക"
+
+msgid "Yapıştır"
+msgstr "ഒട്ടിക്കുക"
+
+msgid "Tümünü Seç"
+msgstr "എല്ലാം തിരഞ്ഞെടുക്കുക"
+
+msgid "Ara"
+msgstr "തിരയുക"
+
+msgid "Tümü"
+msgstr "എല്ലാം"
+
+msgid "Sistem"
+msgstr "സിസ്റ്റം"
+
+msgid "İnternet"
+msgstr "ഇന്റർനെറ്റ്"
+
+msgid "Medya"
+msgstr "മീഡിയ"
+
+msgid "Ofis"
+msgstr "ഓഫീസ്"
+
+msgid "Geliştirme"
+msgstr "വികസനം"
+
+msgid "Araçlar"
+msgstr "ടൂളുകൾ"
+
+msgid "Eğitim"
+msgstr "വിദ്യാഭ്യാസം"
+
+msgid "Oyunlar"
+msgstr "ഗെയിമുകൾ"
+
+msgid "Kategoriler"
+msgstr "വിഭാഗങ്ങൾ"
+
+msgid "Uygulamalar içinde ara…"
+msgstr "ആപ്പുകൾ തിരയുക…"
+
+msgid "Açık"
+msgstr "ഓൺ"
+
+msgid "Kapalı"
+msgstr "ഓഫ്"
+
+msgid "Bağlı değil"
+msgstr "കണക്റ്റ് ചെയ്തിട്ടില്ല"
+
+msgid "Karanlık Mod"
+msgstr "ഡാർക്ക് മോഡ്"
+
+msgid "Ses Çıkışı"
+msgstr "ശബ്ദ ഔട്ട്പുട്ട്"
+
+msgid "Mikrofon"
+msgstr "മൈക്രോഫോൺ"
+
+msgid "Parlaklık"
+msgstr "തെളിച്ചം"
+
+msgid "Cihaz"
+msgstr "ഉപകരണം"
+
+msgid "Masaüstü Ayarları"
+msgstr "ഡെസ്ക്ടോപ്പ് ക്രമീകരണങ്ങൾ"
+
+msgid "Çıkış (Öğrenci Modunu Kapat)"
+msgstr "ലോഗ് ഔട്ട് (വിദ്യാർഥി മോഡ് അവസാനിപ്പിക്കുക)"
+
+msgid "Uzak Masaüstü"
+msgstr "റിമോട്ട് ഡെസ്ക്ടോപ്പ്"
+
+msgid "Yeniden"
+msgstr "വീണ്ടും തുടങ്ങുക"
+
+msgid "Çıkış"
+msgstr "ലോഗ് ഔട്ട്"
+
+msgid "Bağlı"
+msgstr "കണക്റ്റ് ചെയ്തു"
+
+msgid "%{}"
+msgstr "{}%"
+
+msgid "Emin misiniz?"
+msgstr "ഉറപ്പാണോ?"
+
+msgid "Aranıyor…"
+msgstr "തിരയുന്നു…"
+
+msgid "Ağ Ayarları"
+msgstr "നെറ്റ്‌വർക്ക് ക്രമീകരണങ്ങൾ"
+
+msgid "Yükleniyor…"
+msgstr "ലോഡ് ചെയ്യുന്നു…"
+
+msgid "Sistem tarafından yönetiliyor (NM dışı)"
+msgstr "സിസ്റ്റം നിയന്ത്രിക്കുന്നു (NM അല്ല)"
+
+msgid "Bağlantıyı aç/kapat"
+msgstr "കണക്ഷൻ ഓൺ/ഓഫ്"
+
+msgid "Otomatik yeniden bağlan"
+msgstr "തനിയെ വീണ്ടും കണക്റ്റ് ചെയ്യുക"
+
+msgid "DHCP (otomatik)"
+msgstr "DHCP (സ്വയം)"
+
+msgid "‹ Geri"
+msgstr "‹ പിന്നോട്ട്"
+
+msgid "Ağ bulunamadı"
+msgstr "നെറ്റ്‌വർക്കുകൾ കണ്ടെത്തിയില്ല"
+
+msgid "{} ağ bulundu"
+msgstr "{} നെറ്റ്‌വർക്കുകൾ കണ്ടെത്തി"
+
+msgid "Kilitli"
+msgstr "സുരക്ഷിതം"
+
+msgid "Bağlı  ·  %{}"
+msgstr "കണക്റ്റ് ചെയ്തു  ·  {}%"
+
+msgid "Parola gerekli"
+msgstr "പാസ്‌വേഡ് വേണം"
+
+msgid "Parola"
+msgstr "പാസ്‌വേഡ്"
+
+msgid "Bağlan"
+msgstr "ബന്ധിപ്പിക്കുക"
+
+msgid "Parola girin"
+msgstr "പാസ്‌വേഡ് നൽകുക"
+
+msgid "Uygula"
+msgstr "പ്രയോഗിക്കുക"
+
+msgid "İleri"
+msgstr "അടുത്തത്"
+
+msgid "Cihaz bulunamadı"
+msgstr "ഉപകരണം കണ്ടെത്തിയില്ല"
+
+msgid "Ses Çıkış Cihazı"
+msgstr "ശബ്ദ ഔട്ട്പുട്ട് ഉപകരണം"
+
+msgid "Mikrofon Cihazı"
+msgstr "മൈക്രോഫോൺ ഉപകരണം"
+
+msgid "Uzakel'e Bağlan"
+msgstr "Uzakel-ലേക്ക് കണക്റ്റ് ചെയ്യുക"
+
+msgid "Uzakel daemon çalışmıyor"
+msgstr "Uzakel സേവനം പ്രവർത്തിക്കുന്നില്ല"
+
+msgid "Eşleşmeleri unut"
+msgstr "ജോടിയാക്കലുകൾ മറക്കുക"
+
+msgid "Eşleşmiş telefonlar unutuldu; yeniden eşleşmeleri gerekir."
+msgstr "ജോടിയാക്കിയ ഫോണുകൾ മറന്നു; അവ വീണ്ടും ജോടിയാക്കണം."
+
+msgid "Eşleşmeler unutulamadı."
+msgstr "ജോടിയാക്കലുകൾ മറക്കാനായില്ല."
+
+msgid "Bağlanıyor: {}…"
+msgstr "കണക്റ്റ് ചെയ്യുന്നു: {}…"
+
+msgid "Tek parmak sürükle → pencereyi taşı"
+msgstr "ഒരു വിരൽ കൊണ്ട് വലിക്കുക → വിൻഡോ നീക്കുക"
+
+msgid "İki parmak çift dokun → tam ekran"
+msgstr "രണ്ട് വിരൽ കൊണ്ട് രണ്ടുതവണ തൊടുക → പൂർണ സ്ക്രീൻ"
+
+msgid "Üç parmak kaydır → çalışma alanı değiştir"
+msgstr "മൂന്ന് വിരൽ കൊണ്ട് നീക്കുക → വർക്ക്സ്പേസ് മാറ്റുക"
+
+msgid "İki parmakla 4 hızlı dokunuş → terminal aç"
+msgstr "രണ്ട് വിരൽ കൊണ്ട് വേഗത്തിൽ 4 തവണ തൊടുക → ടെർമിനൽ തുറക്കുക"
+
+msgid "Anladım"
+msgstr "മനസ്സിലായി"
+
+msgid "Hemen"
+msgstr "ഉടൻ"
+
+msgid "{} sn"
+msgstr "{} സെ"
+
+msgid "Tüm Ekran"
+msgstr "മുഴുവൻ സ്ക്രീൻ"
+
+msgid "Pencere"
+msgstr "ജാലകം"
+
+msgid "Bölge"
+msgstr "ഭാഗം"
+
+msgid "Gecikme"
+msgstr "താമസം"
+
+msgid "Çek"
+msgstr "പകർത്തുക"
+
+msgid "Tümünü kapat"
+msgstr "എല്ലാം അടയ്ക്കുക"
+
+msgid "Öne Getir"
+msgstr "മുന്നിലേക്ക് കൊണ്ടുവരിക"
+
+msgid "Küçült"
+msgstr "ചെറുതാക്കുക"
+
+msgid "{}. alana taşı"
+msgstr "വർക്ക്സ്പേസ് {}-ലേക്ക് നീക്കുക"
+
+msgid "Sabitlemeyi Kaldır"
+msgstr "പിൻ മാറ്റുക"
+
+msgid "Sabitle"
+msgstr "പിൻ ചെയ്യുക"
+
+msgid "Başlat"
+msgstr "തുടങ്ങുക"
+
+msgid "Taranıyor…"
+msgstr "പരിശോധിക്കുന്നു…"
+
+msgid "Kaydedilemedi: {}"
+msgstr "സൂക്ഷിക്കാനായില്ല: {}"
+
+msgid "Bağlanamadı: {}"
+msgstr "ബന്ധിപ്പിക്കാനായില്ല: {}"
+
+msgid "Görünüm"
+msgstr "രൂപം"
+
+msgid "Çözünürlük"
+msgstr "റെസല്യൂഷൻ"
+
+msgid "Yazı Tipi"
+msgstr "ഫോണ്ട്"
+
+msgid "Otomatik"
+msgstr "സ്വയം"
+
+msgid "İkon Seti"
+msgstr "ഐക്കൺ സെറ്റ്"
+
+msgid "Sistem dili"
+msgstr "സിസ്റ്റം ഭാഷ"
+
+msgid "Dil"
+msgstr "ഭാഷ"
+
+msgid "Duvar Kağıdı"
+msgstr "വാൾപേപ്പർ"
+
+msgid "Seçilmedi"
+msgstr "തിരഞ്ഞെടുത്തിട്ടില്ല"
+
+msgid "Resim Yolu"
+msgstr "ചിത്രത്തിന്റെ പാത"
+
+msgid "Bilgisayar Adı"
+msgstr "കമ്പ്യൂട്ടറിന്റെ പേര്"
+
+msgid "Otomatik Giriş"
+msgstr "സ്വയം ലോഗിൻ"
+
+msgid "Güvenlik"
+msgstr "സുരക്ഷ"
+
+msgid "Parola Değiştir"
+msgstr "പാസ്‌വേഡ് മാറ്റുക"
+
+msgid "Giriş PIN'ini Değiştir"
+msgstr "ലോഗിൻ PIN മാറ്റുക"
+
+msgid "Giriş PIN'i Belirle"
+msgstr "ലോഗിൻ PIN സജ്ജമാക്കുക"
+
+msgid "Belirlenmiş"
+msgstr "സജ്ജമാക്കി"
+
+msgid "Yok"
+msgstr "സജ്ജമാക്കിയിട്ടില്ല"
+
+msgid "Root Parolası Gerekli"
+msgstr "Root പാസ്‌വേഡ് വേണം"
+
+msgid "Onayla"
+msgstr "സ്ഥിരീകരിക്കുക"
+
+msgid "Otomatik (en yüksek)"
+msgstr "സ്വയം (ഏറ്റവും ഉയർന്നത്)"
+
+msgid "Sistem Varsayılanı"
+msgstr "സിസ്റ്റം ഡിഫോൾട്ട്"
+
+msgid "Yeni açılanlarda geçerli"
+msgstr "പുതുതായി തുറക്കുന്നവയ്ക്ക്"
+
+msgid "Dil kaydedilemedi"
+msgstr "ഭാഷ സേവ് ചെയ്തില്ല"
+
+msgid "Çözünürlük uygulanıyor…"
+msgstr "റെസല്യൂഷൻ പ്രയോഗിക്കുന്നു…"
+
+msgid "Yazı tipi uygulandı"
+msgstr "ഫോണ്ട് പ്രയോഗിച്ചു"
+
+msgid "İkon seti uygulandı"
+msgstr "ഐക്കണുകൾ പ്രയോഗിച്ചു"
+
+msgid "Doğrulanıyor…"
+msgstr "പരിശോധിക്കുന്നു…"
+
+msgid "Resim kaldırıldı"
+msgstr "ചിത്രം നീക്കി"
+
+msgid "Resim yükleniyor…"
+msgstr "ചിത്രം ലോഡ് ചെയ്യുന്നു…"
+
+msgid "Yeni Parolayı Onayla"
+msgstr "പുതിയ പാസ്‌വേഡ് സ്ഥിരീകരിക്കുക"
+
+msgid "Parolalar eşleşmiyor"
+msgstr "പാസ്‌വേഡുകൾ യോജിക്കുന്നില്ല"
+
+msgid "Uygulanıyor…"
+msgstr "പ്രയോഗിക്കുന്നു…"
+
+msgid "Yeni Parola"
+msgstr "പുതിയ പാസ്‌വേഡ്"
+
+msgid "Yanlış parola"
+msgstr "തെറ്റായ പാസ്‌വേഡ്"
+
+msgid "Bilgisayar adı güncellendi"
+msgstr "കമ്പ്യൂട്ടറിന്റെ പേര് മാറ്റി"
+
+msgid "Hata: değiştirilemedi"
+msgstr "പിശക്: മാറ്റാനായില്ല"
+
+msgid "Otomatik giriş güncellendi"
+msgstr "സ്വയം ലോഗിൻ മാറ്റി"
+
+msgid "Parola güncellendi"
+msgstr "പാസ്‌വേഡ് മാറ്റി"
+
+msgid "Hata: parola değiştirilemedi"
+msgstr "പിശക്: പാസ്‌വേഡ് മാറ്റാനായില്ല"
+
+msgid "Resim uygulandı"
+msgstr "ചിത്രം പ്രയോഗിച്ചു"
+
+msgid "Hata: resim yüklenemedi"
+msgstr "പിശക്: ചിത്രം ലോഡ് ആയില്ല"
+
+msgid "Resim Seç"
+msgstr "ചിത്രം തിരഞ്ഞെടുക്കുക"
+
+msgid "Ana Dizin"
+msgstr "ഹോം ഫോൾഡർ"
+
+msgid "Üst Dizin"
+msgstr "മുകളിലെ ഫോൾഡർ"
+
+msgid "Yukarı"
+msgstr "മുകളിലേക്ക്"
+
+msgid "Aşağı"
+msgstr "താഴേക്ക്"
+
+msgid "İzleniyor"
+msgstr "നിരീക്ഷിക്കുന്നു"
+
+msgid "Kapat|güç"
+msgstr "ഓഫ് ചെയ്യുക"
+
+msgid "Açık|ağ"
+msgstr "തുറന്നത്"

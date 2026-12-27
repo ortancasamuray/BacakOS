@@ -53,6 +53,7 @@ use smithay::backend::renderer::element::texture::TextureBuffer;
 use smithay::utils::{Buffer as BufferCoord, Logical, Physical, Point, Rectangle, Scale, Size, Transform};
 use std::time::Instant;
 
+use crate::dil::tr;
 use crate::state::BacakState;
 use crate::wm::{OutputId, Rect, WinState, WindowId, WorkspaceId};
 
@@ -1084,10 +1085,10 @@ pub(crate) fn render_dock(
         } else {
             let label = match e.window {
                 Some(id) => window_title(state, id),
-                None if e.app == crate::state::APPS_BUTTON_APP => "Uygulamalar".to_string(),
-                None if e.app == crate::state::RECENTS_BUTTON_APP => "Genel Bakış".to_string(),
-                None if e.app == crate::state::SETTINGS_BUTTON_APP => "Ayarlar".to_string(),
-                None if e.app == crate::state::SCREENSHOT_BUTTON_APP => "Ekran Görüntüsü".to_string(),
+                None if e.app == crate::state::APPS_BUTTON_APP => tr("Uygulamalar").to_string(),
+                None if e.app == crate::state::RECENTS_BUTTON_APP => tr("Genel Bakış").to_string(),
+                None if e.app == crate::state::SETTINGS_BUTTON_APP => tr("Ayarlar").to_string(),
+                None if e.app == crate::state::SCREENSHOT_BUTTON_APP => tr("Ekran Görüntüsü").to_string(),
                 // A pinned shortcut: show its `.desktop` Name (Turkish if the
                 // file has `Name[tr]=`), falling back to the raw app id.
                 None => crate::icons::resolve_app_name(&e.app).unwrap_or_else(|| e.app.clone()),
@@ -4182,11 +4183,11 @@ pub fn process_pending_screenshot(state: &mut BacakState, renderer: &mut GlesRen
                 .map(|h| h.to_string_lossy().into_owned())
                 .and_then(|h| full.strip_prefix(&h).map(|rest| format!("~{rest}")))
                 .unwrap_or_else(|| full.clone());
-            state.show_toast(req.output, "❏  Ekran görüntüsü kaydedildi", &friendly);
+            state.show_toast(req.output, &format!("❏  {}", tr("Ekran görüntüsü kaydedildi")), &friendly);
             tracing::info!(path = %path.display(), "screenshot saved + copied to clipboard");
         }
         None => {
-            state.show_toast(req.output, "Ekran görüntüsü alınamadı", "");
+            state.show_toast(req.output, tr("Ekran görüntüsü alınamadı"), "");
             tracing::warn!("screenshot capture failed");
         }
     }

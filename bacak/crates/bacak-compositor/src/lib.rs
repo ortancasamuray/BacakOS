@@ -57,6 +57,10 @@ pub mod xwayland;
 #[cfg(feature = "runtime")]
 pub mod grab;
 
+/// The desktop's language and translations.
+pub mod dil;
+mod diller;
+
 #[cfg(feature = "runtime")]
 pub mod selection;
 

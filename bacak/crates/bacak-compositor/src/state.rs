@@ -87,6 +87,7 @@ pub trait SyncobjLoopHandle {
     );
 }
 
+use crate::dil::{anlam, tr, trf};
 use crate::animation::{AnimEnd, SlideAnim, Spring, WindowAnim};
 use crate::carousel::{self, DragAxis};
 use crate::config::DockEdge;
@@ -1382,20 +1383,20 @@ pub const WIFI_EYE_W: f32 = 52.0;
 pub const WIFI_GEAR_W: f32 = 44.0;
 
 /// Placeholder shown in the static-IP box for each step.
-fn static_field_hint(step: u8) -> &'static str {
+fn static_field_hint(step: u8) -> String {
     match step {
-        0 => "IP/prefix (örn. 192.168.1.50/24)",
-        1 => "Ağ geçidi (örn. 192.168.1.1)",
-        _ => "DNS (örn. 8.8.8.8)",
+        0 => trf("{} (örn. {})", &[&"IP/prefix", &"192.168.1.50/24"]),
+        1 => trf("{} (örn. {})", &[&tr("Ağ geçidi"), &"192.168.1.1"]),
+        _ => trf("{} (örn. {})", &[&"DNS", &"8.8.8.8"]),
     }
 }
 
 /// Title for each static-IP step.
-fn static_field_title(step: u8) -> &'static str {
+fn static_field_title(step: u8) -> String {
     match step {
-        0 => "Statik IP · IP adresi",
-        1 => "Statik IP · Ağ geçidi",
-        _ => "Statik IP · DNS",
+        0 => format!("{} · {}", tr("Statik IP"), tr("IP adresi")),
+        1 => format!("{} · {}", tr("Statik IP"), tr("Ağ geçidi")),
+        _ => format!("{} · DNS", tr("Statik IP")),
     }
 }
 /// Gap between the touch point and the menu (it floats *above* the finger so
@@ -3248,15 +3249,18 @@ impl BacakState {
     /// hit-test needs no font; see [`SEL_MENU_CHAR_W`].
     fn build_selection_menu(&self, out: OutputId, ax: f32, ay: f32) -> FloatingMenu {
         let defs = [
-            ("Kopyala", SelectionAction::Copy, "edit-copy"),
-            ("Yapıştır", SelectionAction::Paste, "edit-paste"),
-            ("Tümünü Seç", SelectionAction::SelectAll, "edit-select-all"),
-            ("Ara", SelectionAction::Search, "edit-find"),
+            (tr("Kopyala"), SelectionAction::Copy, "edit-copy"),
+            (tr("Yapıştır"), SelectionAction::Paste, "edit-paste"),
+            (tr("Tümünü Seç"), SelectionAction::SelectAll, "edit-select-all"),
+            (tr("Ara"), SelectionAction::Search, "edit-find"),
         ];
         let mut items = Vec::with_capacity(defs.len());
         let mut widths = Vec::with_capacity(defs.len());
         for (label, action, icon) in defs {
-            let w = 2.0 * SEL_MENU_BTN_PAD + label.chars().count() as f32 * SEL_MENU_CHAR_W;
+            let est = label.chars().count() as f32 * SEL_MENU_CHAR_W;
+            // Chinese and Korean letters are wider than the estimate.
+            let real = self.text.as_ref().map_or(0.0, |t| t.text_width(label, 16.0));
+            let w = 2.0 * SEL_MENU_BTN_PAD + est.max(real);
             widths.push(w);
             items.push(FloatingMenuItem { label: label.to_string(), action, icon });
         }
@@ -4433,6 +4437,7 @@ impl BacakState {
         self.uzakel_panel = None;
         self.remote_desktop_panel = None;
         self.close_overview();
+        crate::dil::yenile();
         let mut all = crate::icons::list_desktop_apps();
         if self.student.active {
             all.retain(|(id, _, _)| self.student.apps.contains(id));
@@ -4469,15 +4474,15 @@ impl BacakState {
         // All possible category tabs. "Tümü" (mask 0) is always shown.
         // The rest are shown only when at least one installed app matches.
         let all_cat_defs: &[(&str, u8)] = &[
-            ("Tümü",       0),
-            ("Sistem",     crate::icons::CAT_SYSTEM),
-            ("İnternet",   crate::icons::CAT_INTERNET),
-            ("Medya",      crate::icons::CAT_MEDIA),
-            ("Ofis",       crate::icons::CAT_OFFICE),
-            ("Geliştirme", crate::icons::CAT_DEVELOPMENT),
-            ("Araçlar",    crate::icons::CAT_UTILITY),
-            ("Eğitim",     crate::icons::CAT_EDUCATION),
-            ("Oyunlar",    crate::icons::CAT_GAME),
+            (tr("Tümü"),       0),
+            (tr("Sistem"),     crate::icons::CAT_SYSTEM),
+            (tr("İnternet"),   crate::icons::CAT_INTERNET),
+            (tr("Medya"),      crate::icons::CAT_MEDIA),
+            (tr("Ofis"),       crate::icons::CAT_OFFICE),
+            (tr("Geliştirme"), crate::icons::CAT_DEVELOPMENT),
+            (tr("Araçlar"),    crate::icons::CAT_UTILITY),
+            (tr("Eğitim"),     crate::icons::CAT_EDUCATION),
+            (tr("Oyunlar"),    crate::icons::CAT_GAME),
         ];
         let cat_defs: Vec<(&str, u8)> = all_cat_defs
             .iter()
@@ -4557,7 +4562,7 @@ impl BacakState {
         // Sidebar contents: heading + a row per category.
         let header = cc_rasterize(
             self.text.as_ref(),
-            "Kategoriler",
+            tr("Kategoriler"),
             APPS_MENU_LABEL_PX - 2.0,
             [120, 128, 140],
             (sidebar_w - 2.0 * pad).max(1.0) as usize,
@@ -4583,7 +4588,7 @@ impl BacakState {
             .collect();
 
         let query_label = if query.is_empty() {
-            cc_rasterize(self.text.as_ref(), "Uygulamalar içinde ara…", APPS_MENU_LABEL_PX + 1.0, [120, 128, 140], (search.w - 24.0).max(1.0) as usize)
+            cc_rasterize(self.text.as_ref(), tr("Uygulamalar içinde ara…"), APPS_MENU_LABEL_PX + 1.0, [120, 128, 140], (search.w - 24.0).max(1.0) as usize)
         } else {
             cc_rasterize(self.text.as_ref(), &query, APPS_MENU_LABEL_PX + 1.0, [236, 239, 245], (search.w - 24.0).max(1.0) as usize)
         };
@@ -4901,6 +4906,7 @@ impl BacakState {
     /// row, a dark-mode toggle, brightness + volume sliders, and a power
     /// row (shut down / restart / log out).
     fn open_control_center(&mut self, out: OutputId) {
+        crate::dil::yenile();
         // The dock overlays are mutually exclusive.
         self.drop_apps_menu();
         self.wifi_panel = None;
@@ -5046,9 +5052,9 @@ impl BacakState {
         // --- State tiles: live status under the name ---
         let state_tile = |action: CcAction, max_w: usize| {
             let (name, status) = match action {
-                CcAction::WifiToggle => ("Wi-Fi", if wifi_on { ssid.clone().unwrap_or_else(|| "Açık".into()) } else { "Kapalı".into() }),
-                CcAction::EthernetSettings => ("Ethernet", "Bağlı değil".to_string()),
-                _ => ("Karanlık Mod", if self.dark_mode { "Açık" } else { "Kapalı" }.to_string()),
+                CcAction::WifiToggle => ("Wi-Fi", if wifi_on { ssid.clone().unwrap_or_else(|| tr("Açık").into()) } else { tr("Kapalı").into() }),
+                CcAction::EthernetSettings => ("Ethernet", tr("Bağlı değil").to_string()),
+                _ => (tr("Karanlık Mod"), if self.dark_mode { tr("Açık") } else { tr("Kapalı") }.to_string()),
             };
             CcTile {
                 rect: Rect::new(0.0, 0.0, 0.0, 0.0),
@@ -5064,9 +5070,9 @@ impl BacakState {
         // --- Sliders; output and microphone with their device picker ---
         for action in sliders {
             let (name, device) = match action {
-                CcAction::Volume => ("Ses Çıkışı", Some(CcAction::AudioSettings)),
-                CcAction::MicVolume => ("Mikrofon", Some(CcAction::MicSettings)),
-                _ => ("Parlaklık", None),
+                CcAction::Volume => (tr("Ses Çıkışı"), Some(CcAction::AudioSettings)),
+                CcAction::MicVolume => (tr("Mikrofon"), Some(CcAction::MicSettings)),
+                _ => (tr("Parlaklık"), None),
             };
             let sw = if device.is_some() { inner - dev - gap } else { inner };
             tiles.push(CcTile {
@@ -5081,7 +5087,7 @@ impl BacakState {
                     rect: Rect::new(cx + sw + gap, y, dev, sl),
                     action: device,
                     kind: CcKind::Button { danger: false },
-                    label: cc_rasterize(text, "Cihaz", z(13.0), LABEL, (dev - z(8.0)).max(1.0) as usize),
+                    label: cc_rasterize(text, tr("Cihaz"), z(13.0), LABEL, (dev - z(8.0)).max(1.0) as usize),
                     sub: None,
                 });
             }
@@ -5091,12 +5097,12 @@ impl BacakState {
         // --- Shortcuts ---
         let shortcut = |action: CcAction, max_w: usize| {
             let name = match action {
-                CcAction::Screenshot => "Ekran Görüntüsü",
-                CcAction::DesktopSettings => "Masaüstü Ayarları",
+                CcAction::Screenshot => tr("Ekran Görüntüsü"),
+                CcAction::DesktopSettings => tr("Masaüstü Ayarları"),
                 CcAction::UzakelConnect => "Uzakel",
                 CcAction::BacakOnay => "Bacak Onay",
-                CcAction::StudentLogout => "Çıkış (Öğrenci Modunu Kapat)",
-                _ => "Uzak Masaüstü",
+                CcAction::StudentLogout => tr("Çıkış (Öğrenci Modunu Kapat)"),
+                _ => tr("Uzak Masaüstü"),
             };
             CcTile {
                 rect: Rect::new(0.0, 0.0, 0.0, 0.0),
@@ -5115,21 +5121,21 @@ impl BacakState {
             action: CcAction::PowerOff,
             kind: CcKind::Button { danger: true },
             // On the red button: light text in both themes.
-            label: cc_rasterize(text, "Kapat", z(13.0), CC_LABEL_DARK, bw),
+            label: cc_rasterize(text, anlam("Kapat|güç"), z(13.0), CC_LABEL_DARK, bw),
             sub: None,
         });
         tiles.push(CcTile {
             rect: Rect::new(cx + btn_w + gap, y, btn_w, pr),
             action: CcAction::Reboot,
             kind: CcKind::Button { danger: false },
-            label: cc_rasterize(text, "Yeniden", z(13.0), LABEL, bw),
+            label: cc_rasterize(text, tr("Yeniden"), z(13.0), LABEL, bw),
             sub: None,
         });
         tiles.push(CcTile {
             rect: Rect::new(cx + 2.0 * (btn_w + gap), y, btn_w, pr),
             action: CcAction::Logout,
             kind: CcKind::Button { danger: false },
-            label: cc_rasterize(text, "Çıkış", z(13.0), LABEL, bw),
+            label: cc_rasterize(text, tr("Çıkış"), z(13.0), LABEL, bw),
             sub: None,
         });
         }
@@ -5186,11 +5192,11 @@ impl BacakState {
         #[allow(non_snake_case)]
         let (LABEL, _) = cc_text_colors(self.dark_mode);
         let wifi_sub_text = if snap.wifi_on {
-            snap.ssid.clone().unwrap_or_else(|| "Açık".to_string())
+            snap.ssid.clone().unwrap_or_else(|| tr("Açık").to_string())
         } else {
-            "Kapalı".to_string()
+            tr("Kapalı").to_string()
         };
-        let eth_sub_text = if snap.eth_connected { "Bağlı" } else { "Bağlı değil" };
+        let eth_sub_text = if snap.eth_connected { tr("Bağlı") } else { tr("Bağlı değil") };
         let text = self.text.as_ref();
         let z = self.control_center.as_ref().map(|cc| cc.zoom).unwrap_or(1.0);
         let wifi_sub = cc_rasterize(text, &wifi_sub_text, 12.0 * z, LABEL, (150.0 * z) as usize);
@@ -5240,7 +5246,7 @@ impl BacakState {
             .filter(|(_, t)| t.kind == CcKind::Slider)
             .map(|(i, t)| {
                 let pct = (self.cc_slider_level(t.action) * 100.0).round() as u32;
-                (i, cc_rasterize(self.text.as_ref(), &format!("%{pct}"), 13.0 * z, sub, (60.0 * z) as usize))
+                (i, cc_rasterize(self.text.as_ref(), &trf("%{}", &[&pct]), 13.0 * z, sub, (60.0 * z) as usize))
             })
             .collect();
         if let Some(cc) = self.control_center.as_mut() {
@@ -5270,16 +5276,16 @@ impl BacakState {
             .enumerate()
             .filter_map(|(i, t)| {
                 let name = match t.action {
-                    CcAction::PowerOff => "Kapat",
-                    CcAction::Reboot => "Yeniden",
-                    CcAction::Logout => "Çıkış",
+                    CcAction::PowerOff => anlam("Kapat|güç"),
+                    CcAction::Reboot => tr("Yeniden"),
+                    CcAction::Logout => tr("Çıkış"),
                     _ => return None,
                 };
                 let on = armed == Some(t.action);
                 let w = (t.rect.w - 8.0 * z).max(1.0) as usize;
                 // Light text on red: the armed one, and "Kapat" always.
                 let col = if on || t.action == CcAction::PowerOff { CC_LABEL_DARK } else { label_col };
-                let sub = if on { cc_rasterize(text, "Emin misiniz?", 11.0 * z, CC_LABEL_DARK, w) } else { None };
+                let sub = if on { cc_rasterize(text, tr("Emin misiniz?"), 11.0 * z, CC_LABEL_DARK, w) } else { None };
                 Some((i, cc_rasterize(text, name, 13.0 * z, col, w), sub))
             })
             .collect();
@@ -5388,7 +5394,7 @@ impl BacakState {
         if crate::controls::wifi_enabled() {
             self.wifi_start_scan(out);
         } else {
-            self.build_wifi_panel(out, Vec::new(), Some("Kapalı".to_string()), false, false);
+            self.build_wifi_panel(out, Vec::new(), Some(tr("Kapalı").to_string()), false, false);
         }
     }
 
@@ -5396,7 +5402,7 @@ impl BacakState {
     /// rescan never blocks the compositor; an empty first pass is retried once
     /// in case the radio only just came up).
     fn wifi_start_scan(&mut self, out: OutputId) {
-        self.build_wifi_panel(out, Vec::new(), Some("Aranıyor…".to_string()), true, true);
+        self.build_wifi_panel(out, Vec::new(), Some(tr("Aranıyor…").to_string()), true, true);
         let (tx, rx) = std::sync::mpsc::channel();
         std::thread::spawn(move || {
             // Stage 1: paint the cached list instantly.
@@ -5431,7 +5437,7 @@ impl BacakState {
         if on {
             crate::controls::set_wifi(false);
             self.wifi_rx = None;
-            self.build_wifi_panel(out, Vec::new(), Some("Kapalı".to_string()), false, false);
+            self.build_wifi_panel(out, Vec::new(), Some(tr("Kapalı").to_string()), false, false);
         } else {
             crate::controls::set_wifi(true);
             self.wifi_start_scan(out);
@@ -5502,14 +5508,14 @@ impl BacakState {
         let panel = Rect::new(bx, by, W, panel_h);
         let cx = bx + PAD;
 
-        let title_text = if eth { "Ethernet" } else { "Ağ Ayarları" };
+        let title_text = if eth { "Ethernet" } else { tr("Ağ Ayarları") };
         let title = cc_rasterize(text, title_text, 17.0, LABEL, inner as usize);
         let status_text = if loading {
-            "Yükleniyor…".to_string()
+            tr("Yükleniyor…").to_string()
         } else if read_only {
-            "Sistem tarafından yönetiliyor (NM dışı)".to_string()
+            tr("Sistem tarafından yönetiliyor (NM dışı)").to_string()
         } else if eth {
-            let st = if d.connected { "Bağlı" } else { "Bağlı değil" };
+            let st = if d.connected { tr("Bağlı") } else { tr("Bağlı değil") };
             if d.conn.is_empty() { st.to_string() } else { format!("{} · {}", d.conn, st) }
         } else {
             d.conn.clone()
@@ -5530,9 +5536,9 @@ impl BacakState {
         if !read_only {
             // 1. Ethernet: link on/off; Wi-Fi: auto-reconnect.
             let (row1_label, row1_action) = if eth {
-                ("Bağlantıyı aç/kapat", WifiAction::ToggleLink)
+                (tr("Bağlantıyı aç/kapat"), WifiAction::ToggleLink)
             } else {
-                ("Otomatik yeniden bağlan", WifiAction::ToggleAutoconnect)
+                (tr("Otomatik yeniden bağlan"), WifiAction::ToggleAutoconnect)
             };
             rows.push(WifiRow {
                 rect: Rect::new(cx, y, inner, ROW_H),
@@ -5546,7 +5552,7 @@ impl BacakState {
             rows.push(WifiRow {
                 rect: Rect::new(cx, y, inner, ROW_H),
                 action: WifiAction::SetDhcp,
-                label: cc_rasterize(text, "DHCP (otomatik)", 15.0, LABEL, lw),
+                label: cc_rasterize(text, tr("DHCP (otomatik)"), 15.0, LABEL, lw),
                 meta: None,
                 active: d.dhcp,
             });
@@ -5554,7 +5560,7 @@ impl BacakState {
             rows.push(WifiRow {
                 rect: Rect::new(cx, y, inner, ROW_H),
                 action: WifiAction::SetStatic,
-                label: cc_rasterize(text, "Statik IP", 15.0, LABEL, lw),
+                label: cc_rasterize(text, tr("Statik IP"), 15.0, LABEL, lw),
                 meta: None,
                 active: !d.dhcp,
             });
@@ -5576,7 +5582,7 @@ impl BacakState {
         rows.push(WifiRow {
             rect: Rect::new(cx, y, inner, ROW_H),
             action: WifiAction::Back,
-            label: cc_rasterize(text, "‹ Geri", 15.0, LABEL, lw),
+            label: cc_rasterize(text, tr("‹ Geri"), 15.0, LABEL, lw),
             meta: None,
             active: false,
         });
@@ -5664,9 +5670,9 @@ impl BacakState {
         let title = cc_rasterize(text, "Wi-Fi", 17.0, LABEL, (inner - SWITCH_W - 12.0).max(1.0) as usize);
         let status_text = status.unwrap_or_else(|| {
             if nets.is_empty() {
-                "Ağ bulunamadı".to_string()
+                tr("Ağ bulunamadı").to_string()
             } else {
-                format!("{} ağ bulundu", nets.len())
+                trf("{} ağ bulundu", &[&nets.len()])
             }
         });
         let status = cc_rasterize(text, &status_text, 12.0, SUB, inner as usize);
@@ -5681,11 +5687,11 @@ impl BacakState {
             let rect = Rect::new(cx, y, inner, ROW_H);
             let (lbl_col, meta_col) = if net.active { (DARK, DARK_SUB) } else { (LABEL, SUB) };
             let label = cc_rasterize(text, &net.ssid, 15.0, lbl_col, lw);
-            let lock = if net.secured { "Kilitli" } else { "Açık" };
+            let lock = if net.secured { tr("Kilitli") } else { anlam("Açık|ağ") };
             let meta_text = if net.active {
-                format!("Bağlı  ·  %{}", net.signal)
+                trf("Bağlı  ·  %{}", &[&net.signal])
             } else {
-                format!("%{}  ·  {}", net.signal, lock)
+                format!("{}  ·  {}", trf("%{}", &[&net.signal]), lock)
             };
             let meta = cc_rasterize(text, &meta_text, 12.0, meta_col, lw);
             // The connected network opens its details screen; others connect.
@@ -5702,7 +5708,7 @@ impl BacakState {
         rows.push(WifiRow {
             rect: Rect::new(cx, y, inner, ROW_H),
             action: WifiAction::ClosePanel,
-            label: cc_rasterize(text, "Kapat", 15.0, LABEL, lw),
+            label: cc_rasterize(text, tr("Kapat"), 15.0, LABEL, lw),
             meta: None,
             active: false,
         });
@@ -5767,9 +5773,9 @@ impl BacakState {
         let cx = bx + PAD;
 
         let title = cc_rasterize(text, &ssid, 17.0, LABEL, inner as usize);
-        let status = cc_rasterize(text, "Parola gerekli", 13.0, SUB, inner as usize);
+        let status = cc_rasterize(text, tr("Parola gerekli"), 13.0, SUB, inner as usize);
         // Empty field → grey placeholder; the eye reveals it once typed.
-        let pw_text = cc_rasterize(text, "Parola", 15.0, SUB, tw);
+        let pw_text = cc_rasterize(text, tr("Parola"), 15.0, SUB, tw);
 
         let mut y = by + PAD + CH + GAP + STH + GAP;
         let pw_field = Rect::new(cx, y, inner, ROW_H);
@@ -5777,7 +5783,7 @@ impl BacakState {
         let connect = WifiRow {
             rect: Rect::new(cx, y, inner, ROW_H),
             action: WifiAction::PwConnect,
-            label: cc_rasterize(text, "Bağlan", 15.0, LABEL, lw),
+            label: cc_rasterize(text, tr("Bağlan"), 15.0, LABEL, lw),
             meta: None,
             active: true, // accent tint
         };
@@ -5785,7 +5791,7 @@ impl BacakState {
         let cancel = WifiRow {
             rect: Rect::new(cx, y, inner, ROW_H),
             action: WifiAction::PwCancel,
-            label: cc_rasterize(text, "İptal", 15.0, LABEL, lw),
+            label: cc_rasterize(text, tr("İptal"), 15.0, LABEL, lw),
             meta: None,
             active: false,
         };
@@ -5857,14 +5863,14 @@ impl BacakState {
         let tw = (380.0_f32 - 2.0 * 16.0 - 14.0 - WIFI_EYE_W).max(1.0) as usize;
         let (s, col) = if let Some((step, fresh)) = static_step {
             if n == 0 {
-                (static_field_hint(step).to_string(), SUB)
+                (static_field_hint(step), SUB)
             } else if fresh {
                 (buf, SELECTED)
             } else {
                 (buf, LABEL)
             }
         } else if n == 0 {
-            ("Parola".to_string(), SUB)
+            (tr("Parola").to_string(), SUB)
         } else if show {
             (buf, LABEL)
         } else {
@@ -5929,7 +5935,7 @@ impl BacakState {
         if pw.is_empty() {
             // An empty password on a secured network yields a confusing
             // "key-mgmt is missing" from nmcli — just prompt instead.
-            self.wifi_set_status("Parola girin");
+            self.wifi_set_status(tr("Parola girin"));
             return; // keep the keyboard up
         }
         self.osk_hide();
@@ -6021,7 +6027,7 @@ impl BacakState {
         let panel = Rect::new(bx, by, W, panel_h);
         let cx = bx + PAD;
 
-        let title = cc_rasterize(text, static_field_title(entry.step), 16.0, LABEL, inner as usize);
+        let title = cc_rasterize(text, &static_field_title(entry.step), 16.0, LABEL, inner as usize);
         let prog = |v: &str| if v.is_empty() { "…".to_string() } else { v.to_string() };
         let status_text = format!("IP: {}   GW: {}", prog(&entry.ip), prog(&entry.gateway));
         let status = cc_rasterize(text, &status_text, 12.0, SUB, inner as usize);
@@ -6029,7 +6035,7 @@ impl BacakState {
         let mut y = by + PAD + CH + GAP + STH + GAP;
         let pw_field = Rect::new(cx, y, inner, ROW_H);
         y += ROW_H + GAP;
-        let next_label = if entry.step >= 2 { "Uygula" } else { "İleri" };
+        let next_label = if entry.step >= 2 { tr("Uygula") } else { tr("İleri") };
         let next = WifiRow {
             rect: Rect::new(cx, y, inner, ROW_H),
             action: WifiAction::StaticNext,
@@ -6041,7 +6047,7 @@ impl BacakState {
         let cancel = WifiRow {
             rect: Rect::new(cx, y, inner, ROW_H),
             action: WifiAction::StaticCancel,
-            label: cc_rasterize(text, "İptal", 15.0, LABEL, lw),
+            label: cc_rasterize(text, tr("İptal"), 15.0, LABEL, lw),
             meta: None,
             active: false,
         };
@@ -6223,7 +6229,7 @@ impl BacakState {
 
         let mut sinks = crate::controls::list_sinks();
         Self::keep_audio_rows(&mut sinks, Self::rows_that_fit(area.h - 2.0 * m - fixed_h, ROW_H, GAP));
-        let status_text = if sinks.is_empty() { Some("Cihaz bulunamadı") } else { None };
+        let status_text = if sinks.is_empty() { Some(tr("Cihaz bulunamadı")) } else { None };
 
         let row_count = sinks.len() as f32;
         let sink_block = if sinks.is_empty() {
@@ -6239,7 +6245,7 @@ impl BacakState {
 
         let cx = bx + PAD;
         let inner = W - 2.0 * PAD;
-        let title = cc_rasterize(text, "Ses Çıkış Cihazı", 15.0, LABEL, inner as usize);
+        let title = cc_rasterize(text, tr("Ses Çıkış Cihazı"), 15.0, LABEL, inner as usize);
         let status = status_text.and_then(|t| cc_rasterize(text, t, 14.0, SUB, inner as usize));
 
         let mut rows = Vec::new();
@@ -6270,7 +6276,7 @@ impl BacakState {
         rows.push(AudioRow {
             rect: Rect::new(cx, ry, inner, CLOSE_H),
             action: AudioAction::Close,
-            label: cc_rasterize(text, "Kapat", 15.0, LABEL, inner as usize),
+            label: cc_rasterize(text, tr("Kapat"), 15.0, LABEL, inner as usize),
             is_default: false,
         });
 
@@ -6346,7 +6352,7 @@ impl BacakState {
 
         let mut sources = crate::controls::list_sources();
         Self::keep_audio_rows(&mut sources, Self::rows_that_fit(area.h - 2.0 * m - fixed_h, ROW_H, GAP));
-        let status_text = if sources.is_empty() { Some("Cihaz bulunamadı") } else { None };
+        let status_text = if sources.is_empty() { Some(tr("Cihaz bulunamadı")) } else { None };
         let status = status_text.and_then(|t| cc_rasterize(text, t, 14.0, SUB, (W - 2.0 * PAD) as usize));
 
         let sink_block = if sources.is_empty() {
@@ -6362,7 +6368,7 @@ impl BacakState {
 
         let cx = bx + PAD;
         let inner = W - 2.0 * PAD;
-        let title = cc_rasterize(text, "Mikrofon Cihazı", 15.0, LABEL, inner as usize);
+        let title = cc_rasterize(text, tr("Mikrofon Cihazı"), 15.0, LABEL, inner as usize);
 
         let mut rows = Vec::new();
         let mut ry = by + PAD + TITLE_H + GAP;
@@ -6389,7 +6395,7 @@ impl BacakState {
         rows.push(AudioRow {
             rect: Rect::new(cx, ry, inner, CLOSE_H),
             action: AudioAction::Close,
-            label: cc_rasterize(text, "Kapat", 15.0, LABEL, inner as usize),
+            label: cc_rasterize(text, tr("Kapat"), 15.0, LABEL, inner as usize),
             is_default: false,
         });
 
@@ -6477,7 +6483,7 @@ impl BacakState {
         const SUB: [u8; 3] = [170, 178, 196];
         let inner = W - 2.0 * PAD;
 
-        let title = cc_rasterize(text, "Uzakel'e Bağlan", 16.0, LABEL, inner as usize);
+        let title = cc_rasterize(text, tr("Uzakel'e Bağlan"), 16.0, LABEL, inner as usize);
 
         let state = self.read_uzakel_pairing_state();
         let (qr, status_text) = match &state {
@@ -6507,7 +6513,7 @@ impl BacakState {
                 let status = format!("{daemon_name} · {address} · PIN {pin:06}");
                 (bitmap, status)
             }
-            None => (None, "Uzakel daemon çalışmıyor".to_string()),
+            None => (None, tr("Uzakel daemon çalışmıyor").to_string()),
         };
         let status = cc_rasterize(text, &status_text, 12.5, SUB, inner as usize);
 
@@ -6525,10 +6531,10 @@ impl BacakState {
         let cx = bx + PAD;
         let close_y = by + panel_h - PAD - CLOSE_H;
         let close_rect = Rect::new(cx, close_y, inner, CLOSE_H);
-        let close_label = cc_rasterize(text, "Kapat", 15.0, LABEL, inner as usize);
+        let close_label = cc_rasterize(text, tr("Kapat"), 15.0, LABEL, inner as usize);
         let forget_rect = running.then(|| Rect::new(cx, close_y - GAP - CLOSE_H, inner, CLOSE_H));
         let forget_label = if running {
-            cc_rasterize(text, "Eşleşmeleri unut", 15.0, LABEL, inner as usize)
+            cc_rasterize(text, tr("Eşleşmeleri unut"), 15.0, LABEL, inner as usize)
         } else {
             None
         };
@@ -6557,9 +6563,9 @@ impl BacakState {
         if panel.forget_rect.is_some_and(|r| r.contains(px, py)) {
             let argv = ["uzakel-daemon".to_string(), "eslesmeleri-unut".to_string()];
             if crate::launcher::spawn_detached(&argv) {
-                self.show_toast(panel.output, "Uzakel", "Eşleşmiş telefonlar unutuldu; yeniden eşleşmeleri gerekir.");
+                self.show_toast(panel.output, "Uzakel", tr("Eşleşmiş telefonlar unutuldu; yeniden eşleşmeleri gerekir."));
             } else {
-                self.show_toast(panel.output, "Uzakel", "Eşleşmeler unutulamadı.");
+                self.show_toast(panel.output, "Uzakel", tr("Eşleşmeler unutulamadı."));
             }
         }
         true
@@ -6579,7 +6585,7 @@ impl BacakState {
         if let Some(p) = self.wifi_panel.as_mut() {
             p.connecting = Some(ssid.clone());
         }
-        self.wifi_set_status(&format!("Bağlanıyor: {ssid}…"));
+        self.wifi_set_status(&trf("Bağlanıyor: {}…", &[&ssid]));
     }
 
     /// Handle a press while the Wi-Fi picker is open. Tap a network → connect;
@@ -6874,10 +6880,10 @@ impl BacakState {
         const SUB: [u8; 3] = [198, 204, 218];
         let cap = |s: &str| cc_rasterize(text, s, 14.0, SUB, STAGE_W as usize);
         let captions = [
-            cap("Tek parmak sürükle → pencereyi taşı"),
-            cap("İki parmak çift dokun → tam ekran"),
-            cap("Üç parmak kaydır → çalışma alanı değiştir"),
-            cap("İki parmakla 4 hızlı dokunuş → terminal aç"),
+            cap(tr("Tek parmak sürükle → pencereyi taşı")),
+            cap(tr("İki parmak çift dokun → tam ekran")),
+            cap(tr("Üç parmak kaydır → çalışma alanı değiştir")),
+            cap(tr("İki parmakla 4 hızlı dokunuş → terminal aç")),
         ];
 
         self.onboarding_dialog = Some(OnboardingDialog {
@@ -6886,7 +6892,7 @@ impl BacakState {
             panel,
             stage,
             dismiss,
-            l_dismiss: cc_rasterize(text, "Anladım", 15.0, LABEL, (BTN_W - 12.0) as usize),
+            l_dismiss: cc_rasterize(text, tr("Anladım"), 15.0, LABEL, (BTN_W - 12.0) as usize),
             captions,
             l_terminal: cc_rasterize(
                 text,
@@ -6962,7 +6968,7 @@ impl BacakState {
         let text = self.text.as_ref();
         const LABEL: [u8; 3] = [232, 236, 244];
         const SUB: [u8; 3] = [170, 178, 196];
-        let delay_lbls = ["Hemen", "3 sn", "5 sn", "10 sn"]
+        let delay_lbls = [tr("Hemen").to_string(), trf("{} sn", &[&3]), trf("{} sn", &[&5]), trf("{} sn", &[&10])]
             .iter()
             .map(|s| cc_rasterize(text, s, 13.0, LABEL, (dw - 6.0) as usize))
             .collect();
@@ -6978,14 +6984,14 @@ impl BacakState {
             cancel,
             sel: ShotScope::Whole,
             sel_delay: 0,
-            title: cc_rasterize(text, "Ekran Görüntüsü", 17.0, LABEL, inner as usize),
-            l_whole: cc_rasterize(text, "Tüm Ekran", 14.0, LABEL, (mw - 12.0) as usize),
-            l_window: cc_rasterize(text, "Pencere", 14.0, LABEL, (mw - 12.0) as usize),
-            l_region: cc_rasterize(text, "Bölge", 14.0, LABEL, (mw - 12.0) as usize),
-            l_delay: cc_rasterize(text, "Gecikme", 12.0, SUB, inner as usize),
+            title: cc_rasterize(text, tr("Ekran Görüntüsü"), 17.0, LABEL, inner as usize),
+            l_whole: cc_rasterize(text, tr("Tüm Ekran"), 14.0, LABEL, (mw - 12.0) as usize),
+            l_window: cc_rasterize(text, tr("Pencere"), 14.0, LABEL, (mw - 12.0) as usize),
+            l_region: cc_rasterize(text, tr("Bölge"), 14.0, LABEL, (mw - 12.0) as usize),
+            l_delay: cc_rasterize(text, tr("Gecikme"), 12.0, SUB, inner as usize),
             delay_lbls,
-            l_capture: cc_rasterize(text, "❏  Çek", 15.0, LABEL, (aw - 12.0) as usize),
-            l_cancel: cc_rasterize(text, "İptal", 14.0, LABEL, (aw - 12.0) as usize),
+            l_capture: cc_rasterize(text, &format!("❏  {}", tr("Çek")), 15.0, LABEL, (aw - 12.0) as usize),
+            l_cancel: cc_rasterize(text, tr("İptal"), 14.0, LABEL, (aw - 12.0) as usize),
         });
     }
 
@@ -7411,7 +7417,7 @@ impl BacakState {
             pill_h,
         );
         let close_all_label =
-            cc_rasterize(text, "Tümünü kapat", 15.0, label_color, pill_w as usize);
+            cc_rasterize(text, tr("Tümünü kapat"), 15.0, label_color, pill_w as usize);
         self.overview = Some(Overview {
             output: out,
             cards,
@@ -7713,18 +7719,18 @@ impl BacakState {
         match entry.window {
             Some(id) => {
                 items.push(DockMenuItem {
-                    label: "Öne Getir".into(),
+                    label: tr("Öne Getir").into(),
                     action: DockMenuAction::Activate(id),
                 });
                 let win = self.wm.all_windows().into_iter().find(|w| w.id == id);
                 if win.as_ref().is_some_and(|w| !matches!(w.state, WinState::Minimized)) {
                     items.push(DockMenuItem {
-                        label: "Küçült".into(),
+                        label: tr("Küçült").into(),
                         action: DockMenuAction::Minimize(id),
                     });
                 }
                 items.push(DockMenuItem {
-                    label: "Kapat".into(),
+                    label: tr("Kapat").into(),
                     action: DockMenuAction::CloseWindow(id),
                 });
                 // Touch has no Super+Shift+N: send the window to another
@@ -7736,16 +7742,16 @@ impl BacakState {
                 if let Some(here) = here {
                     for i in (0..crate::wm::WORKSPACE_COUNT).filter(|&i| i != here) {
                         items.push(DockMenuItem {
-                            label: format!("{}. alana taşı", i + 1),
+                            label: trf("{}. alana taşı", &[&(i + 1)]),
                             action: DockMenuAction::MoveToWorkspace(id, i),
                         });
                     }
                 }
                 items.push(DockMenuItem {
                     label: if pinned {
-                        "Sabitlemeyi Kaldır".into()
+                        tr("Sabitlemeyi Kaldır").into()
                     } else {
-                        "Sabitle".into()
+                        tr("Sabitle").into()
                     },
                     action: if pinned {
                         DockMenuAction::Unpin(entry.app.clone())
@@ -7756,11 +7762,11 @@ impl BacakState {
             }
             None => {
                 items.push(DockMenuItem {
-                    label: "Başlat".into(),
+                    label: tr("Başlat").into(),
                     action: DockMenuAction::Launch(entry.app.clone()),
                 });
                 items.push(DockMenuItem {
-                    label: "Sabitlemeyi Kaldır".into(),
+                    label: tr("Sabitlemeyi Kaldır").into(),
                     action: DockMenuAction::Unpin(entry.app.clone()),
                 });
             }
@@ -8795,7 +8801,7 @@ impl BacakState {
                     // First paint from cache; keep `wifi_rx` open + scanning so
                     // the fresh pass (real signals) still lands.
                     if let Some(out) = self.wifi_panel.as_ref().map(|w| w.output) {
-                        self.build_wifi_panel(out, nets, Some("Taranıyor…".to_string()), true, true);
+                        self.build_wifi_panel(out, nets, Some(tr("Taranıyor…").to_string()), true, true);
                     }
                     still_running = true;
                 }
@@ -8818,7 +8824,7 @@ impl BacakState {
                     if let Some((out, eth)) = self.wifi_panel.as_ref().map(|w| (w.output, w.eth)) {
                         self.build_wifi_details_panel(out, details, false, eth);
                         if let Some(e) = err {
-                            self.wifi_set_error(&format!("Kaydedilemedi: {e}"));
+                            self.wifi_set_error(&trf("Kaydedilemedi: {}", &[&e]));
                         }
                     }
                     still_running = true;
@@ -8841,7 +8847,7 @@ impl BacakState {
                             self.build_wifi_panel(
                                 out,
                                 nets,
-                                Some(format!("Bağlandı: {ssid}")),
+                                Some(trf("Bağlandı: {}", &[&ssid])),
                                 false,
                                 true,
                             );
@@ -8851,7 +8857,7 @@ impl BacakState {
                             self.enter_wifi_password(out, ssid);
                             self.wifi_set_status(&msg);
                         } else {
-                            self.wifi_set_status(&format!("Bağlanamadı: {msg}"));
+                            self.wifi_set_status(&trf("Bağlanamadı: {}", &[&msg]));
                         }
                     }
                     still_running = true; // one more frame to show the result
@@ -9706,17 +9712,6 @@ fn ds_language_name(code: &str) -> &'static str {
     bacak_dil::DILLER.iter().find(|(k, _)| *k == code).map_or("Türkçe", |(_, name)| name)
 }
 
-/// Language that applications use while none is saved: they get our `LANG`,
-/// or `/etc/default/locale` when we have none (see `launcher.rs`).
-fn ds_system_language() -> &'static str {
-    let locale = ["LANGUAGE", "LC_ALL", "LC_MESSAGES", "LANG"]
-        .iter()
-        .filter_map(|v| std::env::var(v).ok())
-        .find(|v| !v.is_empty())
-        .or_else(|| crate::icons::default_locale_lang(&std::fs::read_to_string("/etc/default/locale").ok()?));
-    bacak_dil::yerelden(locale.as_deref().unwrap_or_default())
-}
-
 /// Names the UI font cannot draw (missing letters, or letters that change
 /// shape), as white 26 px pictures: they show without the fonts installed.
 fn ds_language_picture(code: &str) -> Option<&'static [u8]> {
@@ -9763,6 +9758,7 @@ impl BacakState {
     // -- open / close --------------------------------------------------------
 
     pub fn open_desktop_settings(&mut self, out: OutputId) {
+        crate::dil::yenile();
         tracing::info!("open_desktop_settings: output={:?} text={}", out, self.text.is_some());
         self.drop_apps_menu();
         self.wifi_panel = None;
@@ -9806,7 +9802,7 @@ impl BacakState {
         rows.push(DsRow {
             rect: Rect::new(0.0, y, inner, HDR_H),
             action: DsAction::ToggleDarkMode, // not tappable — section header
-            label: ds_rasterize(text, "── Görünüm ──", 12.0, HDR, iw),
+            label: ds_rasterize(text, &format!("── {} ──", tr("Görünüm")), 12.0, HDR, iw),
             value_label: None,
             swatch: None,
             is_toggle: false,
@@ -9817,7 +9813,7 @@ impl BacakState {
         rows.push(DsRow {
             rect: Rect::new(0.0, y, inner, ROW_H),
             action: DsAction::ToggleDarkMode,
-            label: ds_rasterize(text, "Karanlık Mod", 15.0, LABEL, iw / 2),
+            label: ds_rasterize(text, tr("Karanlık Mod"), 15.0, LABEL, iw / 2),
             value_label: None,
             swatch: None,
             is_toggle: true,
@@ -9832,7 +9828,7 @@ impl BacakState {
             rows.push(DsRow {
                 rect: Rect::new(0.0, y, inner, ROW_H),
                 action: DsAction::OpenResolutionList,
-                label: ds_rasterize(text, "Çözünürlük", 15.0, LABEL, iw / 2),
+                label: ds_rasterize(text, tr("Çözünürlük"), 15.0, LABEL, iw / 2),
                 value_label: ds_rasterize(text, &cur, 12.0, SUB, iw / 2),
                 swatch: None,
                 is_toggle: false,
@@ -9843,18 +9839,18 @@ impl BacakState {
 
         // Font row
         let font_val = if self.config.font.is_empty() {
-            "Sistem".to_string()
+            tr("Sistem").to_string()
         } else {
             std::path::Path::new(&self.config.font)
                 .file_stem()
                 .and_then(|s| s.to_str())
-                .unwrap_or("Sistem")
+                .unwrap_or(tr("Sistem"))
                 .to_string()
         };
         rows.push(DsRow {
             rect: Rect::new(0.0, y, inner, ROW_H),
             action: DsAction::OpenFontList,
-            label: ds_rasterize(text, "Yazı Tipi", 15.0, LABEL, iw / 2),
+            label: ds_rasterize(text, tr("Yazı Tipi"), 15.0, LABEL, iw / 2),
             value_label: ds_rasterize(text, &font_val, 12.0, SUB, iw / 2),
             swatch: None,
             is_toggle: false,
@@ -9863,11 +9859,11 @@ impl BacakState {
         y += ROW_H + GAP;
 
         // Icon theme row
-        let theme_val = if self.config.icon_theme.is_empty() { "Otomatik" } else { &self.config.icon_theme };
+        let theme_val = if self.config.icon_theme.is_empty() { tr("Otomatik") } else { &self.config.icon_theme };
         rows.push(DsRow {
             rect: Rect::new(0.0, y, inner, ROW_H),
             action: DsAction::OpenIconThemeList,
-            label: ds_rasterize(text, "İkon Seti", 15.0, LABEL, iw / 2),
+            label: ds_rasterize(text, tr("İkon Seti"), 15.0, LABEL, iw / 2),
             value_label: ds_rasterize(text, theme_val, 12.0, SUB, iw / 2),
             swatch: None,
             is_toggle: false,
@@ -9877,11 +9873,11 @@ impl BacakState {
 
         // Language of the BacakOS applications
         let saved = bacak_dil::secili();
-        let lang = if saved.is_empty() { "Sistem dili" } else { ds_language_name(&saved) };
+        let lang = if saved.is_empty() { tr("Sistem dili") } else { ds_language_name(&saved) };
         rows.push(DsRow {
             rect: Rect::new(0.0, y, inner, ROW_H),
             action: DsAction::OpenLanguageList,
-            label: ds_rasterize(text, "Dil", 15.0, LABEL, iw / 2),
+            label: ds_rasterize(text, tr("Dil"), 15.0, LABEL, iw / 2),
             value_label: ds_language_label(text, lang, &saved, 12.0, SUB, iw / 2),
             swatch: None,
             is_toggle: false,
@@ -9892,7 +9888,7 @@ impl BacakState {
         rows.push(DsRow {
             rect: Rect::new(0.0, y, inner, HDR_H),
             action: DsAction::SetWallpaper(0), // placeholder — section label
-            label: ds_rasterize(text, "Duvar Kağıdı", 13.0, SUB, iw),
+            label: ds_rasterize(text, tr("Duvar Kağıdı"), 13.0, SUB, iw),
             value_label: None,
             swatch: None,
             is_toggle: false,
@@ -9916,12 +9912,12 @@ impl BacakState {
         y += SWATCH_ROW + GAP;
 
         // Wallpaper image path row
-        let img_val = self.config.wallpaper_image.as_deref().unwrap_or("Seçilmedi");
+        let img_val = self.config.wallpaper_image.as_deref().unwrap_or(tr("Seçilmedi"));
         let img_val_label = ds_rasterize(text, img_val, 12.0, SUB, iw / 2);
         rows.push(DsRow {
             rect: Rect::new(0.0, y, inner, ROW_H),
             action: DsAction::SetWallpaperImage,
-            label: ds_rasterize(text, "Resim Yolu", 15.0, LABEL, iw / 2),
+            label: ds_rasterize(text, tr("Resim Yolu"), 15.0, LABEL, iw / 2),
             value_label: img_val_label,
             swatch: None,
             is_toggle: false,
@@ -9933,7 +9929,7 @@ impl BacakState {
         rows.push(DsRow {
             rect: Rect::new(0.0, y, inner, HDR_H),
             action: DsAction::EditHostname,
-            label: ds_rasterize(text, "── Sistem ──", 12.0, HDR, iw),
+            label: ds_rasterize(text, &format!("── {} ──", tr("Sistem")), 12.0, HDR, iw),
             value_label: None,
             swatch: None,
             is_toggle: false,
@@ -9945,7 +9941,7 @@ impl BacakState {
         rows.push(DsRow {
             rect: Rect::new(0.0, y, inner, ROW_H),
             action: DsAction::EditHostname,
-            label: ds_rasterize(text, "Bilgisayar Adı", 15.0, LABEL, iw / 2),
+            label: ds_rasterize(text, tr("Bilgisayar Adı"), 15.0, LABEL, iw / 2),
             value_label: hn_val,
             swatch: None,
             is_toggle: false,
@@ -9956,7 +9952,7 @@ impl BacakState {
         rows.push(DsRow {
             rect: Rect::new(0.0, y, inner, ROW_H),
             action: DsAction::ToggleAutoLogin,
-            label: ds_rasterize(text, "Otomatik Giriş", 15.0, LABEL, iw / 2),
+            label: ds_rasterize(text, tr("Otomatik Giriş"), 15.0, LABEL, iw / 2),
             value_label: None,
             swatch: None,
             is_toggle: true,
@@ -9968,7 +9964,7 @@ impl BacakState {
         rows.push(DsRow {
             rect: Rect::new(0.0, y, inner, HDR_H),
             action: DsAction::ChangePassword,
-            label: ds_rasterize(text, "── Güvenlik ──", 12.0, HDR, iw),
+            label: ds_rasterize(text, &format!("── {} ──", tr("Güvenlik")), 12.0, HDR, iw),
             value_label: None,
             swatch: None,
             is_toggle: false,
@@ -9979,7 +9975,7 @@ impl BacakState {
         rows.push(DsRow {
             rect: Rect::new(0.0, y, inner, ROW_H),
             action: DsAction::ChangePassword,
-            label: ds_rasterize(text, "Parola Değiştir", 15.0, LABEL, iw),
+            label: ds_rasterize(text, tr("Parola Değiştir"), 15.0, LABEL, iw),
             value_label: None,
             swatch: None,
             is_toggle: false,
@@ -9995,19 +9991,19 @@ impl BacakState {
             action: DsAction::LoginPin,
             label: ds_rasterize(
                 text,
-                if has_pin { "Giriş PIN'ini Değiştir" } else { "Giriş PIN'i Belirle" },
+                if has_pin { tr("Giriş PIN'ini Değiştir") } else { tr("Giriş PIN'i Belirle") },
                 15.0,
                 LABEL,
                 iw / 2,
             ),
-            value_label: ds_rasterize(text, if has_pin { "Belirlenmiş" } else { "Yok" }, 12.0, SUB, iw / 2),
+            value_label: ds_rasterize(text, if has_pin { tr("Belirlenmiş") } else { tr("Yok") }, 12.0, SUB, iw / 2),
             swatch: None,
             is_toggle: false,
             toggled: false,
         });
         y += ROW_H + GAP;
 
-        self.ds_assemble_panel(out, bounds, rows, y, "Masaüstü Ayarları");
+        self.ds_assemble_panel(out, bounds, rows, y, tr("Masaüstü Ayarları"));
     }
 
     /// Lay out a Desktop Settings page: centre a `W`-wide panel on
@@ -10063,9 +10059,9 @@ impl BacakState {
         let entry_cancel_rect = auth_cancel_rect;
 
         let title = ds_rasterize(text, title_str, 16.0, [232, 236, 244], iw);
-        let auth_title_label = ds_rasterize(text, "Root Parolası Gerekli", 15.0, [232, 236, 244], A_W as usize);
-        let auth_ok_label = ds_rasterize(text, "Onayla", 14.0, [232, 236, 244], btn_w as usize);
-        let auth_cancel_label = ds_rasterize(text, "İptal", 14.0, [232, 236, 244], btn_w as usize);
+        let auth_title_label = ds_rasterize(text, tr("Root Parolası Gerekli"), 15.0, [232, 236, 244], A_W as usize);
+        let auth_ok_label = ds_rasterize(text, tr("Onayla"), 14.0, [232, 236, 244], btn_w as usize);
+        let auth_cancel_label = ds_rasterize(text, tr("İptal"), 14.0, [232, 236, 244], btn_w as usize);
         let entry_ok_label = auth_ok_label.clone();
         let entry_cancel_label = auth_cancel_label.clone();
 
@@ -10133,7 +10129,7 @@ impl BacakState {
         rows.push(DsRow {
             rect: Rect::new(0.0, y, inner, HDR_H),
             action: DsAction::BackToMain,
-            label: ds_rasterize(text, "‹ Geri", 14.0, SUB, iw),
+            label: ds_rasterize(text, tr("‹ Geri"), 14.0, SUB, iw),
             value_label: None,
             swatch: None,
             is_toggle: false,
@@ -10145,7 +10141,7 @@ impl BacakState {
         rows.push(DsRow {
             rect: Rect::new(0.0, y, inner, ROW_H),
             action: DsAction::ResolutionAuto,
-            label: ds_rasterize(text, "Otomatik (en yüksek)", 14.0, LABEL, iw - 60),
+            label: ds_rasterize(text, tr("Otomatik (en yüksek)"), 14.0, LABEL, iw - 60),
             value_label: if has_override { None } else { ds_rasterize(text, "✓", 14.0, [80, 200, 120], 40) },
             swatch: None,
             is_toggle: false,
@@ -10167,7 +10163,7 @@ impl BacakState {
             y += ROW_H + GAP;
         }
 
-        self.ds_assemble_panel(out, bounds, rows, y, "Çözünürlük");
+        self.ds_assemble_panel(out, bounds, rows, y, tr("Çözünürlük"));
     }
 
     /// Build the font-picker page: an "auto" row plus one row per `.ttf`/
@@ -10198,7 +10194,7 @@ impl BacakState {
         rows.push(DsRow {
             rect: Rect::new(0.0, y, inner, HDR_H),
             action: DsAction::BackToMain,
-            label: ds_rasterize(text, "‹ Geri", 14.0, SUB, iw),
+            label: ds_rasterize(text, tr("‹ Geri"), 14.0, SUB, iw),
             value_label: None,
             swatch: None,
             is_toggle: false,
@@ -10209,7 +10205,7 @@ impl BacakState {
         rows.push(DsRow {
             rect: Rect::new(0.0, y, inner, ROW_H),
             action: DsAction::FontAuto,
-            label: ds_rasterize(text, "Sistem Varsayılanı", 14.0, LABEL, iw - 60),
+            label: ds_rasterize(text, tr("Sistem Varsayılanı"), 14.0, LABEL, iw - 60),
             value_label: if current.is_empty() { ds_rasterize(text, "✓", 14.0, [80, 200, 120], 40) } else { None },
             swatch: None,
             is_toggle: false,
@@ -10232,7 +10228,7 @@ impl BacakState {
         }
 
         self.ds_font_list = fonts;
-        self.ds_assemble_panel(out, bounds, rows, y, "Yazı Tipi");
+        self.ds_assemble_panel(out, bounds, rows, y, tr("Yazı Tipi"));
     }
 
     /// Build the icon-theme-picker page: an "auto" row plus one row per
@@ -10264,7 +10260,7 @@ impl BacakState {
         rows.push(DsRow {
             rect: Rect::new(0.0, y, inner, HDR_H),
             action: DsAction::BackToMain,
-            label: ds_rasterize(text, "‹ Geri", 14.0, SUB, iw),
+            label: ds_rasterize(text, tr("‹ Geri"), 14.0, SUB, iw),
             value_label: None,
             swatch: None,
             is_toggle: false,
@@ -10275,7 +10271,7 @@ impl BacakState {
         rows.push(DsRow {
             rect: Rect::new(0.0, y, inner, ROW_H),
             action: DsAction::IconThemeAuto,
-            label: ds_rasterize(text, "Otomatik", 14.0, LABEL, iw - 60),
+            label: ds_rasterize(text, tr("Otomatik"), 14.0, LABEL, iw - 60),
             value_label: if current.is_empty() { ds_rasterize(text, "✓", 14.0, [80, 200, 120], 40) } else { None },
             swatch: None,
             is_toggle: false,
@@ -10298,7 +10294,7 @@ impl BacakState {
         }
 
         self.ds_icon_theme_list = themes;
-        self.ds_assemble_panel(out, bounds, rows, y, "İkon Seti");
+        self.ds_assemble_panel(out, bounds, rows, y, tr("İkon Seti"));
     }
 
     /// Build the language page: "system language" plus every language of the
@@ -10324,18 +10320,18 @@ impl BacakState {
         rows.push(row(
             Rect::new(0.0, y, INNER, HDR_H),
             DsAction::BackToMain,
-            ds_rasterize(text, "‹ Geri", 14.0, SUB, INNER as usize),
+            ds_rasterize(text, tr("‹ Geri"), 14.0, SUB, INNER as usize),
             None,
             false,
         ));
         y += HDR_H + GAP;
 
         let auto = saved.is_empty();
-        let system = ds_system_language();
+        let system = crate::dil::sistem_dili();
         rows.push(row(
             Rect::new(0.0, y, INNER, ROW_H),
             DsAction::LanguageAuto,
-            ds_rasterize(text, "Sistem dili", 14.0, LABEL, INNER as usize / 2),
+            ds_rasterize(text, tr("Sistem dili"), 14.0, LABEL, INNER as usize / 2),
             ds_language_label(text, ds_language_name(system), system, 13.0, if auto { LABEL } else { SUB }, INNER as usize / 2),
             auto,
         ));
@@ -10354,18 +10350,21 @@ impl BacakState {
         }
         y += bacak_dil::DILLER.len().div_ceil(COLS) as f32 * (ROW_H + GAP);
 
-        self.ds_assemble_panel(out, bounds, rows, y, "Dil");
+        self.ds_assemble_panel(out, bounds, rows, y, tr("Dil"));
     }
 
     /// Save the language of the BacakOS applications (`""`: the system
     /// language). They read it when they start.
     fn ds_set_language(&mut self, code: &str) {
         let Some(out) = self.desktop_settings.as_ref().map(|d| d.output) else { return };
-        bacak_dil::sec(code);
-        let ok = bacak_dil::secili() == code;
+        let ok = crate::dil::sec(code);
+        // Labels kept across panels were drawn in the old language.
+        self.cc_last = None;
+        self.monitor_label = None;
+        self.monitor_active = false;
         self.open_desktop_settings(out);
         if let Some(ds) = self.desktop_settings.as_mut() {
-            let msg = if ok { "Yeni açılanlarda geçerli" } else { "Dil kaydedilemedi" };
+            let msg = if ok { tr("Yeni açılanlarda geçerli") } else { tr("Dil kaydedilemedi") };
             ds.status = ds_rasterize(&self.text, msg, 13.0, [170, 178, 196], 176);
             ds.status_ok = ok;
         }
@@ -10422,7 +10421,7 @@ impl BacakState {
                             row.toggled = j == i;
                         }
                         if had_image && matches!(row.action, DsAction::SetWallpaperImage) {
-                            row.value_label = ds_rasterize(&self.text, "Seçilmedi", 12.0, [170, 178, 196], 200);
+                            row.value_label = ds_rasterize(&self.text, tr("Seçilmedi"), 12.0, [170, 178, 196], 200);
                         }
                     }
                 }
@@ -10458,7 +10457,7 @@ impl BacakState {
                         // reopens the panel at the new geometry when done.
                         self.open_desktop_settings(out);
                         if let Some(ds) = self.desktop_settings.as_mut() {
-                            ds.status = ds_rasterize(&self.text, "Çözünürlük uygulanıyor…", 13.0, [170, 178, 196], 300);
+                            ds.status = ds_rasterize(&self.text, tr("Çözünürlük uygulanıyor…"), 13.0, [170, 178, 196], 300);
                             ds.status_ok = true;
                         }
                     }
@@ -10480,7 +10479,7 @@ impl BacakState {
                         self.output_mode_dirty = true;
                         self.open_desktop_settings(out);
                         if let Some(ds) = self.desktop_settings.as_mut() {
-                            ds.status = ds_rasterize(&self.text, "Çözünürlük uygulanıyor…", 13.0, [170, 178, 196], 300);
+                            ds.status = ds_rasterize(&self.text, tr("Çözünürlük uygulanıyor…"), 13.0, [170, 178, 196], 300);
                             ds.status_ok = true;
                         }
                     }
@@ -10502,7 +10501,7 @@ impl BacakState {
                     self.text = TextRenderer::load_with_override(&self.config.font);
                     self.open_desktop_settings(out);
                     if let Some(ds) = self.desktop_settings.as_mut() {
-                        ds.status = ds_rasterize(&self.text, "Yazı tipi uygulandı", 13.0, [170, 178, 196], 300);
+                        ds.status = ds_rasterize(&self.text, tr("Yazı tipi uygulandı"), 13.0, [170, 178, 196], 300);
                         ds.status_ok = true;
                     }
                 }
@@ -10535,7 +10534,7 @@ impl BacakState {
                     self.icon_cache.lock().clear();
                     self.open_desktop_settings(out);
                     if let Some(ds) = self.desktop_settings.as_mut() {
-                        ds.status = ds_rasterize(&self.text, "İkon seti uygulandı", 13.0, [170, 178, 196], 300);
+                        ds.status = ds_rasterize(&self.text, tr("İkon seti uygulandı"), 13.0, [170, 178, 196], 300);
                         ds.status_ok = true;
                     }
                 }
@@ -10646,7 +10645,7 @@ impl BacakState {
         });
         self.ds_rx = Some(rx);
         if let Some(ds) = self.desktop_settings.as_mut() {
-            ds.status = ds_rasterize(&None, "Doğrulanıyor…", 13.0, [170, 178, 196], 300);
+            ds.status = ds_rasterize(&self.text, tr("Doğrulanıyor…"), 13.0, [170, 178, 196], 300);
         }
     }
 
@@ -10679,12 +10678,12 @@ impl BacakState {
                     let _ = self.config.save();
                     if let Some(ds) = self.desktop_settings.as_mut() {
                         ds.mode = DsMode::Main;
-                        ds.status = ds_rasterize(&self.text, "Resim kaldırıldı", 13.0, [170, 178, 196], 300);
+                        ds.status = ds_rasterize(&self.text, tr("Resim kaldırıldı"), 13.0, [170, 178, 196], 300);
                         ds.status_ok = true;
                         // Update row value label.
                         for row in &mut ds.rows {
                             if matches!(row.action, DsAction::SetWallpaperImage) {
-                                row.value_label = ds_rasterize(&self.text, "Seçilmedi", 12.0, [170, 178, 196], 200);
+                                row.value_label = ds_rasterize(&self.text, tr("Seçilmedi"), 12.0, [170, 178, 196], 200);
                             }
                         }
                     }
@@ -10698,7 +10697,7 @@ impl BacakState {
                     self.wallpaper_failed = None;
                     if let Some(ds) = self.desktop_settings.as_mut() {
                         ds.mode = DsMode::Main;
-                        ds.status = ds_rasterize(&self.text, "Resim yükleniyor…", 13.0, [170, 178, 196], 300);
+                        ds.status = ds_rasterize(&self.text, tr("Resim yükleniyor…"), 13.0, [170, 178, 196], 300);
                         ds.status_ok = false;
                         for row in &mut ds.rows {
                             if matches!(row.action, DsAction::SetWallpaperImage) {
@@ -10722,7 +10721,7 @@ impl BacakState {
                         if let Some(ds) = self.desktop_settings.as_mut() {
                             ds.mode = DsMode::PwChange { phase: 1, new_pw: buf };
                             ds.text_buf.clear();
-                            ds.entry_field_label = ds_rasterize(&self.text, "Yeni Parolayı Onayla", 13.0, [170, 178, 196], 300);
+                            ds.entry_field_label = ds_rasterize(&self.text, tr("Yeni Parolayı Onayla"), 13.0, [170, 178, 196], 300);
                         }
                         return true;
                     }
@@ -10730,7 +10729,7 @@ impl BacakState {
                     if buf != new_pw {
                         if let Some(ds) = self.desktop_settings.as_mut() {
                             let col = [230, 80, 80];
-                            ds.status = ds_rasterize(&self.text, "Parolalar eşleşmiyor", 13.0, col, 300);
+                            ds.status = ds_rasterize(&self.text, tr("Parolalar eşleşmiyor"), 13.0, col, 300);
                             ds.status_ok = false;
                         }
                         return true;
@@ -10785,7 +10784,7 @@ impl BacakState {
                         if let (Some(ds), Some(out)) = (self.desktop_settings.as_mut(), out) {
                             ds.text_buf = hostname;
                             ds.mode = DsMode::HostnameEntry { original: ds.text_buf.clone() };
-                            ds.entry_field_label = ds_rasterize(&self.text, "Bilgisayar Adı", 13.0, [170, 178, 196], 300);
+                            ds.entry_field_label = ds_rasterize(&self.text, tr("Bilgisayar Adı"), 13.0, [170, 178, 196], 300);
                             ds.status = None;
                             let _ = ds;
                             // Open OSK for entry
@@ -10810,7 +10809,7 @@ impl BacakState {
                         self.ds_rx = Some(rx);
                         if let Some(ds) = self.desktop_settings.as_mut() {
                             ds.mode = DsMode::Main;
-                            ds.status = ds_rasterize(&self.text, "Uygulanıyor…", 13.0, [170, 178, 196], 300);
+                            ds.status = ds_rasterize(&self.text, tr("Uygulanıyor…"), 13.0, [170, 178, 196], 300);
                         }
                     }
                     DsAction::ChangePassword => {
@@ -10818,7 +10817,7 @@ impl BacakState {
                         if let (Some(ds), Some(out)) = (self.desktop_settings.as_mut(), out) {
                             ds.text_buf.clear();
                             ds.mode = DsMode::PwChange { phase: 0, new_pw: String::new() };
-                            ds.entry_field_label = ds_rasterize(&self.text, "Yeni Parola", 13.0, [170, 178, 196], 300);
+                            ds.entry_field_label = ds_rasterize(&self.text, tr("Yeni Parola"), 13.0, [170, 178, 196], 300);
                             ds.status = None;
                             let _ = ds;
                             self.ds_open_entry_osk(out);
@@ -10830,7 +10829,7 @@ impl BacakState {
             DsResult::AuthFail => {
                 if let Some(ds) = self.desktop_settings.as_mut() {
                     let col = [230, 80, 80];
-                    ds.status = ds_rasterize(&self.text, "Yanlış parola", 13.0, col, 300);
+                    ds.status = ds_rasterize(&self.text, tr("Yanlış parola"), 13.0, col, 300);
                     ds.status_ok = false;
                     ds.auth_buf.clear();
                     ds.auth_pw_label = None;
@@ -10839,9 +10838,9 @@ impl BacakState {
             DsResult::HostnameSet(ok) => {
                 if let Some(ds) = self.desktop_settings.as_mut() {
                     let (text, col) = if ok {
-                        ("Bilgisayar adı güncellendi", [80, 200, 120_u8])
+                        (tr("Bilgisayar adı güncellendi"), [80, 200, 120_u8])
                     } else {
-                        ("Hata: değiştirilemedi", [230_u8, 80, 80])
+                        (tr("Hata: değiştirilemedi"), [230_u8, 80, 80])
                     };
                     ds.mode = DsMode::Main;
                     ds.text_buf.clear();
@@ -10860,9 +10859,9 @@ impl BacakState {
                         }
                     }
                     let (text, col) = if ok {
-                        ("Otomatik giriş güncellendi", [80, 200, 120_u8])
+                        (tr("Otomatik giriş güncellendi"), [80, 200, 120_u8])
                     } else {
-                        ("Hata: değiştirilemedi", [230_u8, 80, 80])
+                        (tr("Hata: değiştirilemedi"), [230_u8, 80, 80])
                     };
                     ds.status = ds_rasterize(&self.text, text, 13.0, col, 300);
                     ds.status_ok = ok;
@@ -10873,9 +10872,9 @@ impl BacakState {
                     ds.mode = DsMode::Main;
                     ds.text_buf.clear();
                     let (text, col) = if ok {
-                        ("Parola güncellendi", [80, 200, 120_u8])
+                        (tr("Parola güncellendi"), [80, 200, 120_u8])
                     } else {
-                        ("Hata: parola değiştirilemedi", [230_u8, 80, 80])
+                        (tr("Hata: parola değiştirilemedi"), [230_u8, 80, 80])
                     };
                     ds.status = ds_rasterize(&self.text, text, 13.0, col, 300);
                     ds.status_ok = ok;
@@ -10936,7 +10935,7 @@ impl BacakState {
                         self.wallpaper_cache.insert((w, h), buf);
                         redraw = true;
                         if let Some(ds) = self.desktop_settings.as_mut() {
-                            ds.status = ds_rasterize(&self.text, "Resim uygulandı", 13.0, [80, 200, 120], 300);
+                            ds.status = ds_rasterize(&self.text, tr("Resim uygulandı"), 13.0, [80, 200, 120], 300);
                             ds.status_ok = true;
                         }
                     }
@@ -10947,7 +10946,7 @@ impl BacakState {
                         self.wallpaper_failed = Some(path);
                         redraw = true;
                         if let Some(ds) = self.desktop_settings.as_mut() {
-                            ds.status = ds_rasterize(&self.text, "Hata: resim yüklenemedi", 13.0, [230, 80, 80], 300);
+                            ds.status = ds_rasterize(&self.text, tr("Hata: resim yüklenemedi"), 13.0, [230, 80, 80], 300);
                             ds.status_ok = false;
                         }
                     }
@@ -11115,13 +11114,13 @@ impl BacakState {
         let entries = Self::fb_build_entries_for(&initial_dir, &self.text, ROW_H);
         let scroll_max = (entries.len() as f32 * ROW_H - list_h).max(0.0);
 
-        let title_label      = ds_rasterize(&self.text, "Resim Seç",                        14.0, [220, 230, 255], 400);
+        let title_label      = ds_rasterize(&self.text, tr("Resim Seç"),                        14.0, [220, 230, 255], 400);
         let path_label       = ds_rasterize(&self.text, &Self::fb_short_path(&initial_dir), 11.0, [140, 150, 170], 430);
-        let cancel_label     = ds_rasterize(&self.text, "İptal",                            12.0, [200, 210, 230],  80);
-        let home_label       = ds_rasterize(&self.text, "Ana Dizin",                        12.0, [170, 210, 255],  90);
-        let up_label         = ds_rasterize(&self.text, "Ust Dizin",                        12.0, [170, 200, 255],  82);
-        let scroll_up_label  = ds_rasterize(&self.text, "Yukari",                           12.0, [200, 220, 255],  72);
-        let scroll_dn_label  = ds_rasterize(&self.text, "Asagi",                            12.0, [200, 220, 255],  72);
+        let cancel_label     = ds_rasterize(&self.text, tr("İptal"),                            12.0, [200, 210, 230],  80);
+        let home_label       = ds_rasterize(&self.text, tr("Ana Dizin"),                        12.0, [170, 210, 255],  90);
+        let up_label         = ds_rasterize(&self.text, tr("Üst Dizin"),                        12.0, [170, 200, 255],  82);
+        let scroll_up_label  = ds_rasterize(&self.text, tr("Yukarı"),                           12.0, [200, 220, 255],  72);
+        let scroll_dn_label  = ds_rasterize(&self.text, tr("Aşağı"),                            12.0, [200, 220, 255],  72);
 
         const ICON_SZ: u32 = 28;
         let icon_folder = fb_load_icon("folder",           ICON_SZ);
@@ -11174,7 +11173,7 @@ impl BacakState {
         // ".." parent entry
         if let Some(parent) = dir.parent() {
             entries.push(FbEntry {
-                label: ds_rasterize(text, "..  (üst dizin)", 12.0, [160, 168, 190], 380),
+                label: ds_rasterize(text, &format!("..  ({})", tr("Üst Dizin")), 12.0, [160, 168, 190], 380),
                 name: "..".to_string(),
                 path: parent.to_path_buf(),
                 is_dir: true,
@@ -11259,7 +11258,7 @@ impl BacakState {
             self.file_browser = None;
             // wallpaper_tick decodes it into wallpaper_cache asynchronously.
             if let Some(ds) = self.desktop_settings.as_mut() {
-                ds.status = ds_rasterize(&self.text, "Resim yükleniyor...", 13.0, [170, 178, 196], 300);
+                ds.status = ds_rasterize(&self.text, tr("Resim yükleniyor…"), 13.0, [170, 178, 196], 300);
                 ds.status_ok = true;
                 let short = std::path::Path::new(&path_str)
                     .file_name()
@@ -11540,7 +11539,7 @@ impl BacakState {
         }
         self.monitor_active = active;
         if active && self.monitor_label.is_none() {
-            self.monitor_label = cc_rasterize(self.text.as_ref(), "İzleniyor", 13.0, [255, 255, 255], 200);
+            self.monitor_label = cc_rasterize(self.text.as_ref(), tr("İzleniyor"), 13.0, [255, 255, 255], 200);
         }
         tracing::info!(active, "uzak yönetim ekran izleme durumu değişti");
         true

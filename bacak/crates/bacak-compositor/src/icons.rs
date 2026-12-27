@@ -326,17 +326,17 @@ fn parse_icon_key(path: &Path) -> Option<String> {
 }
 
 /// The human display name for an app id, read from its `.desktop` `Name=` key,
-/// preferring the Turkish localisation `Name[tr]=` when present. `None` when
+/// preferring the localisation of the current language when present. `None` when
 /// there's no matching `.desktop` entry — callers fall back to the raw app id.
 pub fn resolve_app_name(app_id: &str) -> Option<String> {
     desktop_display_name(&find_desktop_file(app_id)?)
 }
 
-/// `.desktop` display name: the Turkish `Name[tr]=` when present, else `Name=`.
+/// `.desktop` display name: `Name[…]=` of our language when present, else `Name=`.
 /// Shared by the app menu list and [`resolve_app_name`] so both show the same
 /// name (the menu used to read only `Name=` and showed English names).
 fn desktop_display_name(path: &Path) -> Option<String> {
-    desktop_entry_value(path, "Name[tr]").or_else(|| desktop_entry_value(path, "Name"))
+    crate::dil::ad_anahtarlari().iter().find_map(|k| desktop_entry_value(path, k))
 }
 
 /// `LANG` from the text of `/etc/default/locale` (`LANG="tr_TR.UTF-8"`,

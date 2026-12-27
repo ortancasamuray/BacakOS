@@ -17965,3 +17965,432 @@ msgstr "Hra se sčítáním"
 
 msgid "Kapat@turan"
 msgstr "Vypnout"
+
+msgid "{} çalıştırılamadı"
+msgstr "{} se nepodařilo spustit"
+
+msgid "Bağlandı: {}"
+msgstr "Připojeno: {}"
+
+msgid "Parola yanlış"
+msgstr "Nesprávné heslo"
+
+msgid "Wi-Fi arayüzü bulunamadı"
+msgstr "Nenalezeno žádné rozhraní Wi-Fi"
+
+msgid "wpa_supplicant bağlantı soketi yok — Wi-Fi etkinleştirin"
+msgstr "Chybí socket wpa_supplicant — zapněte Wi-Fi"
+
+msgid "Ağ eklenemedi: {}"
+msgstr "Síť se nepodařilo přidat: {}"
+
+msgid "ağ aygıtı yok"
+msgstr "žádné síťové zařízení"
+
+msgid "{} Ocak"
+msgstr "{}. ledna"
+
+msgid "{} Şubat"
+msgstr "{}. února"
+
+msgid "{} Mart"
+msgstr "{}. března"
+
+msgid "{} Nisan"
+msgstr "{}. dubna"
+
+msgid "{} Mayıs"
+msgstr "{}. května"
+
+msgid "{} Haziran"
+msgstr "{}. června"
+
+msgid "{} Temmuz"
+msgstr "{}. července"
+
+msgid "{} Ağustos"
+msgstr "{}. srpna"
+
+msgid "{} Eylül"
+msgstr "{}. září"
+
+msgid "{} Ekim"
+msgstr "{}. října"
+
+msgid "{} Kasım"
+msgstr "{}. listopadu"
+
+msgid "{} Aralık"
+msgstr "{}. prosince"
+
+msgid "{}, {}"
+msgstr "{} {}"
+
+msgid "Giriş PIN'i belirleyin"
+msgstr "Nastavte přihlašovací PIN"
+
+msgid "PIN'i yeniden girin"
+msgstr "Zadejte PIN znovu"
+
+msgid "6–8 rakam. Turan giriş ekranında parola yerine kullanılır."
+msgstr "6–8 číslic. Nahrazuje heslo na přihlašovací obrazovce Turan."
+
+msgid "Aynı PIN'i bir kez daha girin."
+msgstr "Zadejte stejný PIN ještě jednou."
+
+msgid "Bu uygulama öğrenci modunda kapalı."
+msgstr "Tato aplikace není v režimu žáka dostupná."
+
+msgid "Uygulama başlatılamadı (bwrap kurulu mu?)."
+msgstr "Aplikaci se nepodařilo spustit (je nainstalován bwrap?)."
+
+msgid "İzin verilmeyen bir pencere kapatıldı."
+msgstr "Nepovolené okno bylo zavřeno."
+
+msgid "PIN 6 ile 8 rakam arasında olmalı."
+msgstr "PIN musí mít 6 až 8 číslic."
+
+msgid "Giriş PIN'i kaydedildi"
+msgstr "Přihlašovací PIN uložen"
+
+msgid "Turan giriş ekranında \"PIN ile Giriş\" ile kullanabilirsiniz."
+msgstr "Použijete ho přes „Přihlásit se PINem“ na přihlašovací obrazovce Turan."
+
+msgid "PIN kaydedilemedi."
+msgstr "PIN se nepodařilo uložit."
+
+msgid "PIN'ler aynı değil, baştan girin."
+msgstr "PINy se neshodují, začněte znovu."
+
+msgid "{} bulunamadı"
+msgstr "{} nenalezeno"
+
+msgid "geçersiz pair.json: {}"
+msgstr "neplatný pair.json: {}"
+
+msgid "sunucu eşleşmeyi reddetti: PIN yanlış, çok fazla hatalı deneme (biraz bekleyin) ya da bilgisayara başka bir cihaz bağlı"
+msgstr "server odmítl párování: nesprávný PIN, příliš mnoho pokusů (chvíli počkejte) nebo je k počítači připojeno jiné zařízení"
+
+msgid "eşleşme doğrulaması başarısız — yanlış PIN ya da güvenilmeyen bağlantı"
+msgstr "párování se nepodařilo ověřit — nesprávný PIN nebo nedůvěryhodné spojení"
+
+msgid "Bağlantı hatası: {}"
+msgstr "Chyba spojení: {}"
+
+msgid "Bağlandı — {}x{}"
+msgstr "Připojeno — {}x{}"
+
+msgid "Oturum sonlandırıldı."
+msgstr "Relace byla ukončena."
+
+msgid "Uygulamalar"
+msgstr "Aplikace"
+
+msgid "Genel Bakış"
+msgstr "Přehled"
+
+msgid "Ekran Görüntüsü"
+msgstr "Snímek obrazovky"
+
+msgid "Ekran görüntüsü kaydedildi"
+msgstr "Snímek obrazovky uložen"
+
+msgid "Ekran görüntüsü alınamadı"
+msgstr "Snímek obrazovky se nezdařil"
+
+msgid "{} (örn. {})"
+msgstr "{} (např. {})"
+
+msgid "Ağ geçidi"
+msgstr "Brána"
+
+msgid "IP adresi"
+msgstr "IP adresa"
+
+msgid "Araçlar"
+msgstr "Nástroje"
+
+msgid "Uygulamalar içinde ara…"
+msgstr "Hledat aplikace…"
+
+msgid "Bağlı değil"
+msgstr "Nepřipojeno"
+
+msgid "Karanlık Mod"
+msgstr "Tmavý režim"
+
+msgid "Ses Çıkışı"
+msgstr "Zvukový výstup"
+
+msgid "Mikrofon"
+msgstr "Mikrofon"
+
+msgid "Masaüstü Ayarları"
+msgstr "Nastavení plochy"
+
+msgid "Çıkış (Öğrenci Modunu Kapat)"
+msgstr "Odhlásit (ukončit režim žáka)"
+
+msgid "Uzak Masaüstü"
+msgstr "Vzdálená plocha"
+
+msgid "Bağlı"
+msgstr "Připojeno"
+
+msgid "Aranıyor…"
+msgstr "Hledání…"
+
+msgid "Ağ Ayarları"
+msgstr "Nastavení sítě"
+
+msgid "Sistem tarafından yönetiliyor (NM dışı)"
+msgstr "Spravuje systém (ne NM)"
+
+msgid "Bağlantıyı aç/kapat"
+msgstr "Zapnout/vypnout spojení"
+
+msgid "Otomatik yeniden bağlan"
+msgstr "Znovu připojovat automaticky"
+
+msgid "Ağ bulunamadı"
+msgstr "Nenalezeny žádné sítě"
+
+msgid "{} ağ bulundu"
+msgstr "Nalezené sítě: {}"
+
+msgid "Kilitli"
+msgstr "Zabezpečená"
+
+msgid "Parola gerekli"
+msgstr "Je potřeba heslo"
+
+msgid "Parola girin"
+msgstr "Zadejte heslo"
+
+msgid "Cihaz bulunamadı"
+msgstr "Nenalezeno žádné zařízení"
+
+msgid "Ses Çıkış Cihazı"
+msgstr "Zařízení zvukového výstupu"
+
+msgid "Mikrofon Cihazı"
+msgstr "Zařízení mikrofonu"
+
+msgid "Uzakel'e Bağlan"
+msgstr "Připojit k Uzakel"
+
+msgid "Uzakel daemon çalışmıyor"
+msgstr "Služba Uzakel neběží"
+
+msgid "Eşleşmeleri unut"
+msgstr "Zapomenout párování"
+
+msgid "Eşleşmiş telefonlar unutuldu; yeniden eşleşmeleri gerekir."
+msgstr "Spárované telefony byly zapomenuty; je třeba je spárovat znovu."
+
+msgid "Eşleşmeler unutulamadı."
+msgstr "Párování se nepodařilo zapomenout."
+
+msgid "Bağlanıyor: {}…"
+msgstr "Připojování: {}…"
+
+msgid "Tek parmak sürükle → pencereyi taşı"
+msgstr "Táhnout jedním prstem → přesunout okno"
+
+msgid "İki parmak çift dokun → tam ekran"
+msgstr "Dvakrát klepnout dvěma prsty → celá obrazovka"
+
+msgid "Üç parmak kaydır → çalışma alanı değiştir"
+msgstr "Přejet třemi prsty → změnit plochu"
+
+msgid "İki parmakla 4 hızlı dokunuş → terminal aç"
+msgstr "4 rychlá klepnutí dvěma prsty → otevřít terminál"
+
+msgid "Anladım"
+msgstr "Rozumím"
+
+msgid "Hemen"
+msgstr "Hned"
+
+msgid "Tüm Ekran"
+msgstr "Celá obrazovka"
+
+msgid "Bölge"
+msgstr "Oblast"
+
+msgid "Çek"
+msgstr "Vyfotit"
+
+msgid "Tümünü kapat"
+msgstr "Zavřít vše"
+
+msgid "Öne Getir"
+msgstr "Přenést dopředu"
+
+msgid "{}. alana taşı"
+msgstr "Přesunout na plochu {}"
+
+msgid "Sabitlemeyi Kaldır"
+msgstr "Odepnout"
+
+msgid "Sabitle"
+msgstr "Připnout"
+
+msgid "Çözünürlük"
+msgstr "Rozlišení"
+
+msgid "Yazı Tipi"
+msgstr "Písmo"
+
+msgid "İkon Seti"
+msgstr "Sada ikon"
+
+msgid "Duvar Kağıdı"
+msgstr "Tapeta"
+
+msgid "Seçilmedi"
+msgstr "Nevybráno"
+
+msgid "Resim Yolu"
+msgstr "Cesta k obrázku"
+
+msgid "Bilgisayar Adı"
+msgstr "Název počítače"
+
+msgid "Otomatik Giriş"
+msgstr "Automatické přihlášení"
+
+msgid "Güvenlik"
+msgstr "Zabezpečení"
+
+msgid "Parola Değiştir"
+msgstr "Změnit heslo"
+
+msgid "Giriş PIN'ini Değiştir"
+msgstr "Změnit přihlašovací PIN"
+
+msgid "Giriş PIN'i Belirle"
+msgstr "Nastavit přihlašovací PIN"
+
+msgid "Belirlenmiş"
+msgstr "Nastaven"
+
+msgid "Root Parolası Gerekli"
+msgstr "Je potřeba heslo roota"
+
+msgid "Otomatik (en yüksek)"
+msgstr "Automaticky (nejvyšší)"
+
+msgid "Sistem Varsayılanı"
+msgstr "Výchozí systémové"
+
+msgid "Yeni açılanlarda geçerli"
+msgstr "Platí pro nově otevřené"
+
+msgid "Dil kaydedilemedi"
+msgstr "Jazyk se neuložil"
+
+msgid "Çözünürlük uygulanıyor…"
+msgstr "Používá se rozlišení…"
+
+msgid "Yazı tipi uygulandı"
+msgstr "Písmo použito"
+
+msgid "İkon seti uygulandı"
+msgstr "Sada ikon použita"
+
+msgid "Doğrulanıyor…"
+msgstr "Ověřování…"
+
+msgid "Resim kaldırıldı"
+msgstr "Obrázek odebrán"
+
+msgid "Resim yükleniyor…"
+msgstr "Načítání obrázku…"
+
+msgid "Yeni Parolayı Onayla"
+msgstr "Potvrďte nové heslo"
+
+msgid "Bilgisayar adı güncellendi"
+msgstr "Název počítače změněn"
+
+msgid "Hata: değiştirilemedi"
+msgstr "Chyba: nezměněno"
+
+msgid "Otomatik giriş güncellendi"
+msgstr "Automatické přihlášení změněno"
+
+msgid "Parola güncellendi"
+msgstr "Heslo změněno"
+
+msgid "Hata: parola değiştirilemedi"
+msgstr "Chyba: heslo nezměněno"
+
+msgid "Resim uygulandı"
+msgstr "Obrázek použit"
+
+msgid "Hata: resim yüklenemedi"
+msgstr "Chyba: obrázek se nenačetl"
+
+msgid "Resim Seç"
+msgstr "Vybrat obrázek"
+
+msgid "Ana Dizin"
+msgstr "Domovská složka"
+
+msgid "Üst Dizin"
+msgstr "Nadřazená"
+
+msgid "Yukarı"
+msgstr "Nahoru"
+
+msgid "Aşağı"
+msgstr "Dolů"
+
+msgid "İzleniyor"
+msgstr "Sledováno"
+
+msgid "Açık@masaustu"
+msgstr "Zapnuto"
+
+msgid "Açık|ağ"
+msgstr "Otevřená"
+
+msgid "Parlaklık@masaustu"
+msgstr "Jas"
+
+msgid "Çıkış@masaustu"
+msgstr "Odhlásit"
+
+msgid "İleri@masaustu"
+msgstr "Další"
+
+msgid "Küçült@masaustu"
+msgstr "Minimalizovat"
+
+msgid "Görünüm@masaustu"
+msgstr "Vzhled"
+
+msgid "Onayla@masaustu"
+msgstr "Potvrdit"
+
+msgid "Yok@masaustu"
+msgstr "Nenastaven"
+
+msgid "Kapat|güç"
+msgstr "Vypnout"
+
+msgid "Yeniden@masaustu"
+msgstr "Restartovat"
+
+msgid "Bağlı  ·  %{}"
+msgstr "Připojeno  ·  {} %"
+
+msgid "Bağlanamadı: {}"
+msgstr "Nelze se připojit: {}"
+
+msgid "Yeni Parola"
+msgstr "Nové heslo"
+
+msgid "Yanlış parola"
+msgstr "Nesprávné heslo"

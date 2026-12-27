@@ -17968,3 +17968,432 @@ msgstr "加法游戏"
 
 msgid "Kapat@turan"
 msgstr "关机"
+
+msgid "{} çalıştırılamadı"
+msgstr "无法运行 {}"
+
+msgid "Bağlandı: {}"
+msgstr "已连接：{}"
+
+msgid "Parola yanlış"
+msgstr "密码错误"
+
+msgid "Wi-Fi arayüzü bulunamadı"
+msgstr "找不到 Wi-Fi 接口"
+
+msgid "wpa_supplicant bağlantı soketi yok — Wi-Fi etkinleştirin"
+msgstr "没有 wpa_supplicant 套接字 — 请打开 Wi-Fi"
+
+msgid "Ağ eklenemedi: {}"
+msgstr "无法添加网络：{}"
+
+msgid "ağ aygıtı yok"
+msgstr "没有网络设备"
+
+msgid "{} Ocak"
+msgstr "1月{}日"
+
+msgid "{} Şubat"
+msgstr "2月{}日"
+
+msgid "{} Mart"
+msgstr "3月{}日"
+
+msgid "{} Nisan"
+msgstr "4月{}日"
+
+msgid "{} Mayıs"
+msgstr "5月{}日"
+
+msgid "{} Haziran"
+msgstr "6月{}日"
+
+msgid "{} Temmuz"
+msgstr "7月{}日"
+
+msgid "{} Ağustos"
+msgstr "8月{}日"
+
+msgid "{} Eylül"
+msgstr "9月{}日"
+
+msgid "{} Ekim"
+msgstr "10月{}日"
+
+msgid "{} Kasım"
+msgstr "11月{}日"
+
+msgid "{} Aralık"
+msgstr "12月{}日"
+
+msgid "{}, {}"
+msgstr "{1} {0}"
+
+msgid "Giriş PIN'i belirleyin"
+msgstr "设置登录 PIN"
+
+msgid "PIN'i yeniden girin"
+msgstr "再次输入 PIN"
+
+msgid "6–8 rakam. Turan giriş ekranında parola yerine kullanılır."
+msgstr "6–8 位数字。在 Turan 登录界面代替密码使用。"
+
+msgid "Aynı PIN'i bir kez daha girin."
+msgstr "请再输入一次相同的 PIN。"
+
+msgid "Bu uygulama öğrenci modunda kapalı."
+msgstr "此应用在学生模式下不可用。"
+
+msgid "Uygulama başlatılamadı (bwrap kurulu mu?)."
+msgstr "无法启动应用（是否已安装 bwrap？）。"
+
+msgid "İzin verilmeyen bir pencere kapatıldı."
+msgstr "已关闭一个不允许的窗口。"
+
+msgid "PIN 6 ile 8 rakam arasında olmalı."
+msgstr "PIN 必须为 6 到 8 位数字。"
+
+msgid "Giriş PIN'i kaydedildi"
+msgstr "登录 PIN 已保存"
+
+msgid "Turan giriş ekranında \"PIN ile Giriş\" ile kullanabilirsiniz."
+msgstr "可在 Turan 登录界面通过“用 PIN 登录”使用。"
+
+msgid "PIN kaydedilemedi."
+msgstr "无法保存 PIN。"
+
+msgid "PIN'ler aynı değil, baştan girin."
+msgstr "两次 PIN 不一致，请重新开始。"
+
+msgid "{} bulunamadı"
+msgstr "找不到 {}"
+
+msgid "geçersiz pair.json: {}"
+msgstr "无效的 pair.json：{}"
+
+msgid "sunucu eşleşmeyi reddetti: PIN yanlış, çok fazla hatalı deneme (biraz bekleyin) ya da bilgisayara başka bir cihaz bağlı"
+msgstr "服务器拒绝配对：PIN 错误、失败次数过多（请稍候）或有其他设备已连接到该计算机"
+
+msgid "eşleşme doğrulaması başarısız — yanlış PIN ya da güvenilmeyen bağlantı"
+msgstr "无法验证配对 — PIN 错误或连接不可信"
+
+msgid "Bağlantı hatası: {}"
+msgstr "连接错误：{}"
+
+msgid "Bağlandı — {}x{}"
+msgstr "已连接 — {}x{}"
+
+msgid "Oturum sonlandırıldı."
+msgstr "会话已结束。"
+
+msgid "Uygulamalar"
+msgstr "应用"
+
+msgid "Genel Bakış"
+msgstr "概览"
+
+msgid "Ekran Görüntüsü"
+msgstr "截图"
+
+msgid "Ekran görüntüsü kaydedildi"
+msgstr "截图已保存"
+
+msgid "Ekran görüntüsü alınamadı"
+msgstr "无法截图"
+
+msgid "{} (örn. {})"
+msgstr "{}（例如 {}）"
+
+msgid "Ağ geçidi"
+msgstr "网关"
+
+msgid "IP adresi"
+msgstr "IP 地址"
+
+msgid "Araçlar"
+msgstr "工具"
+
+msgid "Uygulamalar içinde ara…"
+msgstr "搜索应用…"
+
+msgid "Bağlı değil"
+msgstr "未连接"
+
+msgid "Karanlık Mod"
+msgstr "深色模式"
+
+msgid "Ses Çıkışı"
+msgstr "声音输出"
+
+msgid "Mikrofon"
+msgstr "麦克风"
+
+msgid "Masaüstü Ayarları"
+msgstr "桌面设置"
+
+msgid "Çıkış (Öğrenci Modunu Kapat)"
+msgstr "注销（退出学生模式）"
+
+msgid "Uzak Masaüstü"
+msgstr "远程桌面"
+
+msgid "Bağlı"
+msgstr "已连接"
+
+msgid "Aranıyor…"
+msgstr "正在搜索…"
+
+msgid "Ağ Ayarları"
+msgstr "网络设置"
+
+msgid "Sistem tarafından yönetiliyor (NM dışı)"
+msgstr "由系统管理（非 NM）"
+
+msgid "Bağlantıyı aç/kapat"
+msgstr "打开/关闭连接"
+
+msgid "Otomatik yeniden bağlan"
+msgstr "自动重新连接"
+
+msgid "Ağ bulunamadı"
+msgstr "未找到网络"
+
+msgid "{} ağ bulundu"
+msgstr "找到 {} 个网络"
+
+msgid "Kilitli"
+msgstr "已加密"
+
+msgid "Parola gerekli"
+msgstr "需要密码"
+
+msgid "Parola girin"
+msgstr "请输入密码"
+
+msgid "Cihaz bulunamadı"
+msgstr "未找到设备"
+
+msgid "Ses Çıkış Cihazı"
+msgstr "声音输出设备"
+
+msgid "Mikrofon Cihazı"
+msgstr "麦克风设备"
+
+msgid "Uzakel'e Bağlan"
+msgstr "连接到 Uzakel"
+
+msgid "Uzakel daemon çalışmıyor"
+msgstr "Uzakel 服务未运行"
+
+msgid "Eşleşmeleri unut"
+msgstr "清除配对"
+
+msgid "Eşleşmiş telefonlar unutuldu; yeniden eşleşmeleri gerekir."
+msgstr "已清除配对的手机；需要重新配对。"
+
+msgid "Eşleşmeler unutulamadı."
+msgstr "无法清除配对。"
+
+msgid "Bağlanıyor: {}…"
+msgstr "正在连接：{}…"
+
+msgid "Tek parmak sürükle → pencereyi taşı"
+msgstr "单指拖动 → 移动窗口"
+
+msgid "İki parmak çift dokun → tam ekran"
+msgstr "双指双击 → 全屏"
+
+msgid "Üç parmak kaydır → çalışma alanı değiştir"
+msgstr "三指滑动 → 切换工作区"
+
+msgid "İki parmakla 4 hızlı dokunuş → terminal aç"
+msgstr "双指快速点按 4 次 → 打开终端"
+
+msgid "Anladım"
+msgstr "知道了"
+
+msgid "Hemen"
+msgstr "立即"
+
+msgid "Tüm Ekran"
+msgstr "整个屏幕"
+
+msgid "Bölge"
+msgstr "区域"
+
+msgid "Çek"
+msgstr "截取"
+
+msgid "Tümünü kapat"
+msgstr "全部关闭"
+
+msgid "Öne Getir"
+msgstr "置于前面"
+
+msgid "{}. alana taşı"
+msgstr "移到工作区 {}"
+
+msgid "Sabitlemeyi Kaldır"
+msgstr "取消固定"
+
+msgid "Sabitle"
+msgstr "固定"
+
+msgid "Çözünürlük"
+msgstr "分辨率"
+
+msgid "Yazı Tipi"
+msgstr "字体"
+
+msgid "İkon Seti"
+msgstr "图标集"
+
+msgid "Duvar Kağıdı"
+msgstr "壁纸"
+
+msgid "Seçilmedi"
+msgstr "未选择"
+
+msgid "Resim Yolu"
+msgstr "图片路径"
+
+msgid "Bilgisayar Adı"
+msgstr "计算机名称"
+
+msgid "Otomatik Giriş"
+msgstr "自动登录"
+
+msgid "Güvenlik"
+msgstr "安全"
+
+msgid "Parola Değiştir"
+msgstr "更改密码"
+
+msgid "Giriş PIN'ini Değiştir"
+msgstr "更改登录 PIN"
+
+msgid "Giriş PIN'i Belirle"
+msgstr "设置登录 PIN"
+
+msgid "Belirlenmiş"
+msgstr "已设置"
+
+msgid "Root Parolası Gerekli"
+msgstr "需要 root 密码"
+
+msgid "Otomatik (en yüksek)"
+msgstr "自动（最高）"
+
+msgid "Sistem Varsayılanı"
+msgstr "系统默认"
+
+msgid "Yeni açılanlarda geçerli"
+msgstr "对新打开的应用生效"
+
+msgid "Dil kaydedilemedi"
+msgstr "无法保存语言"
+
+msgid "Çözünürlük uygulanıyor…"
+msgstr "正在应用分辨率…"
+
+msgid "Yazı tipi uygulandı"
+msgstr "字体已应用"
+
+msgid "İkon seti uygulandı"
+msgstr "图标集已应用"
+
+msgid "Doğrulanıyor…"
+msgstr "正在验证…"
+
+msgid "Resim kaldırıldı"
+msgstr "图片已移除"
+
+msgid "Resim yükleniyor…"
+msgstr "正在加载图片…"
+
+msgid "Yeni Parolayı Onayla"
+msgstr "确认新密码"
+
+msgid "Bilgisayar adı güncellendi"
+msgstr "计算机名称已更新"
+
+msgid "Hata: değiştirilemedi"
+msgstr "错误：无法更改"
+
+msgid "Otomatik giriş güncellendi"
+msgstr "自动登录已更新"
+
+msgid "Parola güncellendi"
+msgstr "密码已更新"
+
+msgid "Hata: parola değiştirilemedi"
+msgstr "错误：无法更改密码"
+
+msgid "Resim uygulandı"
+msgstr "图片已应用"
+
+msgid "Hata: resim yüklenemedi"
+msgstr "错误：无法加载图片"
+
+msgid "Resim Seç"
+msgstr "选择图片"
+
+msgid "Ana Dizin"
+msgstr "主目录"
+
+msgid "Üst Dizin"
+msgstr "上级目录"
+
+msgid "Yukarı"
+msgstr "向上"
+
+msgid "Aşağı"
+msgstr "向下"
+
+msgid "İzleniyor"
+msgstr "正在被查看"
+
+msgid "Açık@masaustu"
+msgstr "开"
+
+msgid "Açık|ağ"
+msgstr "开放"
+
+msgid "Parlaklık@masaustu"
+msgstr "亮度"
+
+msgid "Çıkış@masaustu"
+msgstr "注销"
+
+msgid "İleri@masaustu"
+msgstr "下一步"
+
+msgid "Küçült@masaustu"
+msgstr "最小化"
+
+msgid "Görünüm@masaustu"
+msgstr "外观"
+
+msgid "Onayla@masaustu"
+msgstr "确认"
+
+msgid "Yok@masaustu"
+msgstr "未设置"
+
+msgid "Kapat|güç"
+msgstr "关机"
+
+msgid "Yeniden@masaustu"
+msgstr "重新启动"
+
+msgid "Bağlı  ·  %{}"
+msgstr "已连接  ·  {}%"
+
+msgid "Bağlanamadı: {}"
+msgstr "无法连接：{}"
+
+msgid "Yeni Parola"
+msgstr "新密码"
+
+msgid "Yanlış parola"
+msgstr "密码错误"

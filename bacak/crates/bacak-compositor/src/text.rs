@@ -17,6 +17,106 @@
 
 use fontdue::{Font, FontSettings};
 
+/// See the note where the plain path uses it.
+fn coverage_lut() -> [u8; 256] {
+    const COVERAGE_GAMMA: f32 = 0.72;
+    let mut l = [0u8; 256];
+    for (i, slot) in l.iter_mut().enumerate() {
+        let v = (i as f32 / 255.0).powf(COVERAGE_GAMMA);
+        *slot = (v * 255.0).round().clamp(0.0, 255.0) as u8;
+    }
+    l
+}
+
+/// Lines the UI font alone cannot draw — Arabic, Indic scripts, Chinese,
+/// Korean — shaped with the system's fonts.
+struct Shaper {
+    /// Language it was made for: Chinese and Japanese share code points that
+    /// are drawn differently.
+    language: &'static str,
+    fonts: cosmic_text::FontSystem,
+    swash: cosmic_text::SwashCache,
+}
+
+/// Made on first use: finding the system's fonts takes a while, and with
+/// Latin text it is never needed.
+static SHAPER: std::sync::Mutex<Option<Shaper>> = std::sync::Mutex::new(None);
+
+fn with_shaper<T>(f: impl FnOnce(&mut Shaper) -> T) -> Option<T> {
+    let mut s = SHAPER.lock().ok()?;
+    let language = bacak_dil::etkin();
+    if s.as_ref().is_some_and(|s| s.language != language) {
+        *s = None;
+    }
+    Some(f(s.get_or_insert_with(|| {
+        let mut db = cosmic_text::fontdb::Database::new();
+        db.load_system_fonts();
+        db.set_sans_serif_family("DejaVu Sans");
+        Shaper {
+            language,
+            fonts: cosmic_text::FontSystem::new_with_locale_and_db(language.replace('_', "-"), db),
+            swash: cosmic_text::SwashCache::new(),
+        }
+    })))
+}
+
+/// Whether the installed fonts have every letter of `text`.
+pub fn can_draw(text: &str) -> bool {
+    if text.is_ascii() {
+        return true;
+    }
+    with_shaper(|s| {
+        let b = s.layout(text, 16.0, 20.0);
+        let complete = b.layout_runs().all(|r| r.glyphs.iter().all(|g| g.glyph_id != 0));
+        complete
+    })
+    .unwrap_or(false)
+}
+
+impl Shaper {
+    fn layout(&mut self, text: &str, px: f32, line: f32) -> cosmic_text::Buffer {
+        use cosmic_text::{Align, Attrs, Buffer, Family, Metrics, Shaping};
+        let mut b = Buffer::new(&mut self.fonts, Metrics::new(px, line));
+        b.set_size(&mut self.fonts, None, None);
+        b.set_text(&mut self.fonts, text, &Attrs::new().family(Family::SansSerif), Shaping::Advanced, Some(Align::Left));
+        b.shape_until_scroll(&mut self.fonts, false);
+        b
+    }
+
+    fn width(&mut self, text: &str, px: f32) -> f32 {
+        self.layout(text, px, px * 1.2).layout_runs().map(|r| r.line_w).fold(0.0, f32::max)
+    }
+
+    /// Like [`TextRenderer::rasterize_line`], one line `height` high.
+    fn rasterize(&mut self, text: &str, px: f32, height: usize, color: [u8; 3], max_w: usize) -> Option<(Vec<u8>, usize, usize)> {
+        let mut shown = text.to_string();
+        let mut width = self.width(&shown, px);
+        let mut keep = text.chars().count();
+        while width > max_w as f32 && keep > 1 {
+            keep = ((keep as f32 * max_w as f32 / width) as usize).clamp(1, keep - 1);
+            shown = text.chars().take(keep).chain(['\u{2026}']).collect();
+            width = self.width(&shown, px);
+        }
+        let buffer = self.layout(&shown, px, height as f32);
+        let w = (width.ceil() as usize + 1).min(max_w);
+        let mut buf = vec![0u8; w * height * 4];
+        let lut = coverage_lut();
+        let ink = cosmic_text::Color::rgb(color[0], color[1], color[2]);
+        buffer.draw(&mut self.fonts, &mut self.swash, ink, |x, y, _, _, c| {
+            let (Ok(x), Ok(y)) = (usize::try_from(x), usize::try_from(y)) else { return };
+            let cov = lut[c.a() as usize];
+            if x >= w || y >= height || cov == 0 {
+                return;
+            }
+            let i = (y * w + x) * 4;
+            if cov >= buf[i + 3] {
+                buf[i..i + 4].copy_from_slice(&[c.r(), c.g(), c.b(), cov]);
+            }
+        });
+        buf.iter().skip(3).step_by(4).any(|a| *a > 0).then_some((buf, w, height))
+    }
+}
+
 /// System font search path. Liberation Sans is the most reliably
 /// present on Debian/Ubuntu (it's a base metric-compatible font);
 /// the rest cover Arch / Fedora / minimal images. First hit wins.
@@ -148,8 +248,21 @@ impl TextRenderer {
         out
     }
 
+    /// Whether `text` has letters this font lacks or that change shape.
+    fn needs_shaping(&self, text: &str) -> bool {
+        text.chars().any(|c| {
+            !c.is_whitespace()
+                && !c.is_control()
+                && (matches!(c as u32, 0x590..=0x8ff | 0x900..=0xdff | 0xfb1d..=0xfdff | 0xfe70..=0xfeff)
+                    || self.font.lookup_glyph_index(c) == 0)
+        })
+    }
+
     /// Pen advance of `text` at `px` (same measure `rasterize_line` fits by).
     pub fn text_width(&self, text: &str, px: f32) -> f32 {
+        if self.needs_shaping(text) {
+            return with_shaper(|s| s.width(text, px)).unwrap_or(0.0);
+        }
         text.chars().map(|c| self.font.metrics(c, px).advance_width).sum()
     }
 
@@ -181,7 +294,20 @@ impl TextRenderer {
             return None;
         }
 
+        // A translation may be longer than the Turkish label the layout was
+        // made for: draw it up to a third smaller before cutting it.
+        let px = if crate::dil::ceviri_mi(text) {
+            let fit = max_w as f32 / self.text_width(trimmed, px).max(1.0);
+            px * (fit * 0.99).clamp(0.66, 1.0)
+        } else {
+            px
+        };
+
         let lm = self.font.horizontal_line_metrics(px)?;
+        if self.needs_shaping(trimmed) {
+            let height = (lm.ascent - lm.descent).ceil().max(1.0) as usize;
+            return with_shaper(|s| s.rasterize(trimmed, px, height, color, max_w)).flatten();
+        }
         let ascent = lm.ascent.ceil() as i32;
         // `descent` is negative (below baseline). Total rows span the
         // full ascent + |descent| so descenders aren't clipped.
@@ -270,15 +396,7 @@ impl TextRenderer {
         // < 1 lifts the low/mid coverage so glyph edges read crisp and
         // the text gains perceived weight without going blocky. Built
         // once per label (rasterisation is off the per-frame path).
-        const COVERAGE_GAMMA: f32 = 0.72;
-        let lut: [u8; 256] = {
-            let mut l = [0u8; 256];
-            for (i, slot) in l.iter_mut().enumerate() {
-                let v = (i as f32 / 255.0).powf(COVERAGE_GAMMA);
-                *slot = (v * 255.0).round().clamp(0.0, 255.0) as u8;
-            }
-            l
-        };
+        let lut = coverage_lut();
 
         // Second pass: blit coverage into the RGBA buffer.
         let mut buf = vec![0u8; width * height * 4];
@@ -345,6 +463,21 @@ fn scan_font_dir(dir: &std::path::Path, depth: u32, out: &mut Vec<(String, Strin
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn complex_scripts_are_shaped() {
+        let Some(tr) = font_or_skip() else { return };
+        for s in ["العربية", "हिन्दी", "简体中文"] {
+            if !can_draw(s) {
+                continue; // no such font installed
+            }
+            let (buf, w, h) = tr.rasterize_line(s, 26.0, [255, 255, 255], 400).unwrap();
+            assert_eq!(buf.len(), w * h * 4);
+            assert!(w > 20, "{s}: {w}");
+            let (_, cut, _) = tr.rasterize_line(s, 26.0, [255, 255, 255], w / 2).unwrap();
+            assert!(cut <= w / 2);
+        }
+    }
 
     /// Best-effort: load whatever system font exists. Skipped (returns
     /// early, test passes vacuously) on a font-less CI image rather

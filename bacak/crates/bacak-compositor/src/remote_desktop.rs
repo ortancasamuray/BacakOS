@@ -61,6 +61,7 @@ use smithay::backend::allocator::Fourcc;
 use smithay::backend::renderer::element::memory::MemoryRenderBuffer;
 use smithay::utils::Transform;
 
+use crate::dil::{tr, trf};
 use crate::decode_h264::H264Decoder;
 use crate::state::{BacakState, LABEL_SUPERSAMPLE};
 use crate::text::TextRenderer;
@@ -95,8 +96,8 @@ fn pair_config_path() -> std::path::PathBuf {
 
 fn read_pair_config() -> Result<PairConfig, String> {
     let path = pair_config_path();
-    let raw = std::fs::read_to_string(&path).map_err(|_| format!("{} bulunamadı", path.display()))?;
-    serde_json::from_str(&raw).map_err(|e| format!("geçersiz pair.json: {e}"))
+    let raw = std::fs::read_to_string(&path).map_err(|_| trf("{} bulunamadı", &[&path.display()]))?;
+    serde_json::from_str(&raw).map_err(|e| trf("geçersiz pair.json: {}", &[&e]))
 }
 
 struct DecodedFrame {
@@ -320,7 +321,7 @@ async fn run(
                 Ok(Message::PairResponse { accepted: true, server_pubkey, confirm_tag, screen_width, screen_height }) => {
                     break (server_pubkey, confirm_tag, (screen_width, screen_height));
                 }
-                Ok(Message::PairResponse { accepted: false, .. }) => anyhow::bail!("sunucu eşleşmeyi reddetti: PIN yanlış, çok fazla hatalı deneme (biraz bekleyin) ya da bilgisayara başka bir cihaz bağlı"),
+                Ok(Message::PairResponse { accepted: false, .. }) => anyhow::bail!(tr("sunucu eşleşmeyi reddetti: PIN yanlış, çok fazla hatalı deneme (biraz bekleyin) ya da bilgisayara başka bir cihaz bağlı")),
                 _ => {}
             }
         }
@@ -328,7 +329,7 @@ async fn run(
 
     let material = client_keypair.derive(server_pubkey, pin, client_pubkey, server_pubkey);
     if material.confirm_tag != confirm_tag {
-        anyhow::bail!("eşleşme doğrulaması başarısız — yanlış PIN ya da güvenilmeyen bağlantı");
+        anyhow::bail!(tr("eşleşme doğrulaması başarısız — yanlış PIN ya da güvenilmeyen bağlantı"));
     }
     let video_keys = material.channel_keys("video");
     let input_keys = material.channel_keys("input");
@@ -404,10 +405,10 @@ const MOUSE_SLOT: i32 = -1;
 impl BacakState {
     fn remote_desktop_status_text(status: &SessionStatus) -> String {
         match status {
-            SessionStatus::Connecting => "Bağlanıyor…".to_string(),
-            SessionStatus::Failed(e) => format!("Bağlantı hatası: {e}"),
-            SessionStatus::Connected { width, height } => format!("Bağlandı — {width}x{height}"),
-            SessionStatus::Ended => "Oturum sonlandırıldı.".to_string(),
+            SessionStatus::Connecting => tr("Bağlanıyor…").to_string(),
+            SessionStatus::Failed(e) => trf("Bağlantı hatası: {}", &[&e]),
+            SessionStatus::Connected { width, height } => trf("Bağlandı — {}x{}", &[width, height]),
+            SessionStatus::Ended => tr("Oturum sonlandırıldı.").to_string(),
         }
     }
 
@@ -433,7 +434,7 @@ impl BacakState {
 
         let text = self.text.as_ref();
         const LABEL: [u8; 3] = [232, 236, 244];
-        let close_label = rasterize(text, "Kapat", 14.0, LABEL, 100);
+        let close_label = rasterize(text, tr("Kapat"), 14.0, LABEL, 100);
 
         // Generated here, not read from config — see the module doc's "Who
         // generates the pairing PIN". Shown large below so the operator at

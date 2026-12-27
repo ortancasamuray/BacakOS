@@ -17965,3 +17965,432 @@ msgstr "Additions-Spiel"
 
 msgid "Kapat@turan"
 msgstr "Ausschalten"
+
+msgid "{} çalıştırılamadı"
+msgstr "{} konnte nicht ausgeführt werden"
+
+msgid "Bağlandı: {}"
+msgstr "Verbunden: {}"
+
+msgid "Parola yanlış"
+msgstr "Falsches Passwort"
+
+msgid "Wi-Fi arayüzü bulunamadı"
+msgstr "Keine WLAN-Schnittstelle gefunden"
+
+msgid "wpa_supplicant bağlantı soketi yok — Wi-Fi etkinleştirin"
+msgstr "Kein wpa_supplicant-Socket — schalten Sie das WLAN ein"
+
+msgid "Ağ eklenemedi: {}"
+msgstr "Netzwerk konnte nicht hinzugefügt werden: {}"
+
+msgid "ağ aygıtı yok"
+msgstr "kein Netzwerkgerät"
+
+msgid "{} Ocak"
+msgstr "{}. Januar"
+
+msgid "{} Şubat"
+msgstr "{}. Februar"
+
+msgid "{} Mart"
+msgstr "{}. März"
+
+msgid "{} Nisan"
+msgstr "{}. April"
+
+msgid "{} Mayıs"
+msgstr "{}. Mai"
+
+msgid "{} Haziran"
+msgstr "{}. Juni"
+
+msgid "{} Temmuz"
+msgstr "{}. Juli"
+
+msgid "{} Ağustos"
+msgstr "{}. August"
+
+msgid "{} Eylül"
+msgstr "{}. September"
+
+msgid "{} Ekim"
+msgstr "{}. Oktober"
+
+msgid "{} Kasım"
+msgstr "{}. November"
+
+msgid "{} Aralık"
+msgstr "{}. Dezember"
+
+msgid "{}, {}"
+msgstr "{}, {}"
+
+msgid "Giriş PIN'i belirleyin"
+msgstr "Anmelde-PIN festlegen"
+
+msgid "PIN'i yeniden girin"
+msgstr "PIN erneut eingeben"
+
+msgid "6–8 rakam. Turan giriş ekranında parola yerine kullanılır."
+msgstr "6–8 Ziffern. Wird auf dem Turan-Anmeldebildschirm statt des Passworts verwendet."
+
+msgid "Aynı PIN'i bir kez daha girin."
+msgstr "Geben Sie dieselbe PIN noch einmal ein."
+
+msgid "Bu uygulama öğrenci modunda kapalı."
+msgstr "Diese Anwendung ist im Schülermodus gesperrt."
+
+msgid "Uygulama başlatılamadı (bwrap kurulu mu?)."
+msgstr "Die Anwendung konnte nicht gestartet werden (ist bwrap installiert?)."
+
+msgid "İzin verilmeyen bir pencere kapatıldı."
+msgstr "Ein nicht erlaubtes Fenster wurde geschlossen."
+
+msgid "PIN 6 ile 8 rakam arasında olmalı."
+msgstr "Die PIN muss 6 bis 8 Ziffern haben."
+
+msgid "Giriş PIN'i kaydedildi"
+msgstr "Anmelde-PIN gespeichert"
+
+msgid "Turan giriş ekranında \"PIN ile Giriş\" ile kullanabilirsiniz."
+msgstr "Sie können sie auf dem Turan-Anmeldebildschirm mit \"Mit PIN anmelden\" verwenden."
+
+msgid "PIN kaydedilemedi."
+msgstr "Die PIN konnte nicht gespeichert werden."
+
+msgid "PIN'ler aynı değil, baştan girin."
+msgstr "Die PINs stimmen nicht überein, beginnen Sie von vorn."
+
+msgid "{} bulunamadı"
+msgstr "{} nicht gefunden"
+
+msgid "geçersiz pair.json: {}"
+msgstr "ungültige pair.json: {}"
+
+msgid "sunucu eşleşmeyi reddetti: PIN yanlış, çok fazla hatalı deneme (biraz bekleyin) ya da bilgisayara başka bir cihaz bağlı"
+msgstr "der Server hat die Kopplung abgelehnt: falsche PIN, zu viele Fehlversuche (warten Sie etwas) oder ein anderes Gerät ist mit dem Computer verbunden"
+
+msgid "eşleşme doğrulaması başarısız — yanlış PIN ya da güvenilmeyen bağlantı"
+msgstr "Kopplung konnte nicht bestätigt werden — falsche PIN oder nicht vertrauenswürdige Verbindung"
+
+msgid "Bağlantı hatası: {}"
+msgstr "Verbindungsfehler: {}"
+
+msgid "Bağlandı — {}x{}"
+msgstr "Verbunden — {}x{}"
+
+msgid "Oturum sonlandırıldı."
+msgstr "Die Sitzung wurde beendet."
+
+msgid "Uygulamalar"
+msgstr "Anwendungen"
+
+msgid "Genel Bakış"
+msgstr "Übersicht"
+
+msgid "Ekran Görüntüsü"
+msgstr "Bildschirmfoto"
+
+msgid "Ekran görüntüsü kaydedildi"
+msgstr "Bildschirmfoto gespeichert"
+
+msgid "Ekran görüntüsü alınamadı"
+msgstr "Bildschirmfoto fehlgeschlagen"
+
+msgid "{} (örn. {})"
+msgstr "{} (z. B. {})"
+
+msgid "Ağ geçidi"
+msgstr "Gateway"
+
+msgid "IP adresi"
+msgstr "IP-Adresse"
+
+msgid "Araçlar"
+msgstr "Werkzeuge"
+
+msgid "Uygulamalar içinde ara…"
+msgstr "Anwendungen suchen…"
+
+msgid "Bağlı değil"
+msgstr "Nicht verbunden"
+
+msgid "Karanlık Mod"
+msgstr "Dunkler Modus"
+
+msgid "Ses Çıkışı"
+msgstr "Tonausgabe"
+
+msgid "Mikrofon"
+msgstr "Mikrofon"
+
+msgid "Masaüstü Ayarları"
+msgstr "Desktop-Einstellungen"
+
+msgid "Çıkış (Öğrenci Modunu Kapat)"
+msgstr "Abmelden (Schülermodus beenden)"
+
+msgid "Uzak Masaüstü"
+msgstr "Entfernter Desktop"
+
+msgid "Bağlı"
+msgstr "Verbunden"
+
+msgid "Aranıyor…"
+msgstr "Suche läuft…"
+
+msgid "Ağ Ayarları"
+msgstr "Netzwerkeinstellungen"
+
+msgid "Sistem tarafından yönetiliyor (NM dışı)"
+msgstr "Vom System verwaltet (nicht NM)"
+
+msgid "Bağlantıyı aç/kapat"
+msgstr "Verbindung ein/aus"
+
+msgid "Otomatik yeniden bağlan"
+msgstr "Automatisch neu verbinden"
+
+msgid "Ağ bulunamadı"
+msgstr "Keine Netzwerke gefunden"
+
+msgid "{} ağ bulundu"
+msgstr "{} Netzwerke gefunden"
+
+msgid "Kilitli"
+msgstr "Gesichert"
+
+msgid "Parola gerekli"
+msgstr "Passwort erforderlich"
+
+msgid "Parola girin"
+msgstr "Passwort eingeben"
+
+msgid "Cihaz bulunamadı"
+msgstr "Kein Gerät gefunden"
+
+msgid "Ses Çıkış Cihazı"
+msgstr "Tonausgabegerät"
+
+msgid "Mikrofon Cihazı"
+msgstr "Mikrofongerät"
+
+msgid "Uzakel'e Bağlan"
+msgstr "Mit Uzakel verbinden"
+
+msgid "Uzakel daemon çalışmıyor"
+msgstr "Der Uzakel-Dienst läuft nicht"
+
+msgid "Eşleşmeleri unut"
+msgstr "Kopplungen vergessen"
+
+msgid "Eşleşmiş telefonlar unutuldu; yeniden eşleşmeleri gerekir."
+msgstr "Die gekoppelten Telefone wurden vergessen; sie müssen neu gekoppelt werden."
+
+msgid "Eşleşmeler unutulamadı."
+msgstr "Die Kopplungen konnten nicht vergessen werden."
+
+msgid "Bağlanıyor: {}…"
+msgstr "Verbindung: {}…"
+
+msgid "Tek parmak sürükle → pencereyi taşı"
+msgstr "Mit einem Finger ziehen → Fenster verschieben"
+
+msgid "İki parmak çift dokun → tam ekran"
+msgstr "Mit zwei Fingern doppeltippen → Vollbild"
+
+msgid "Üç parmak kaydır → çalışma alanı değiştir"
+msgstr "Mit drei Fingern wischen → Arbeitsfläche wechseln"
+
+msgid "İki parmakla 4 hızlı dokunuş → terminal aç"
+msgstr "4-mal schnell mit zwei Fingern tippen → Terminal öffnen"
+
+msgid "Anladım"
+msgstr "Verstanden"
+
+msgid "Hemen"
+msgstr "Sofort"
+
+msgid "Tüm Ekran"
+msgstr "Ganzer Bildschirm"
+
+msgid "Bölge"
+msgstr "Bereich"
+
+msgid "Çek"
+msgstr "Aufnehmen"
+
+msgid "Tümünü kapat"
+msgstr "Alle schließen"
+
+msgid "Öne Getir"
+msgstr "In den Vordergrund"
+
+msgid "{}. alana taşı"
+msgstr "Auf Arbeitsfläche {} verschieben"
+
+msgid "Sabitlemeyi Kaldır"
+msgstr "Lösen"
+
+msgid "Sabitle"
+msgstr "Anheften"
+
+msgid "Çözünürlük"
+msgstr "Auflösung"
+
+msgid "Yazı Tipi"
+msgstr "Schriftart"
+
+msgid "İkon Seti"
+msgstr "Symbolsatz"
+
+msgid "Duvar Kağıdı"
+msgstr "Hintergrundbild"
+
+msgid "Seçilmedi"
+msgstr "Nicht ausgewählt"
+
+msgid "Resim Yolu"
+msgstr "Bildpfad"
+
+msgid "Bilgisayar Adı"
+msgstr "Computername"
+
+msgid "Otomatik Giriş"
+msgstr "Automatische Anmeldung"
+
+msgid "Güvenlik"
+msgstr "Sicherheit"
+
+msgid "Parola Değiştir"
+msgstr "Passwort ändern"
+
+msgid "Giriş PIN'ini Değiştir"
+msgstr "Anmelde-PIN ändern"
+
+msgid "Giriş PIN'i Belirle"
+msgstr "Anmelde-PIN festlegen"
+
+msgid "Belirlenmiş"
+msgstr "Festgelegt"
+
+msgid "Root Parolası Gerekli"
+msgstr "Root-Passwort erforderlich"
+
+msgid "Otomatik (en yüksek)"
+msgstr "Automatisch (höchste)"
+
+msgid "Sistem Varsayılanı"
+msgstr "Systemstandard"
+
+msgid "Yeni açılanlarda geçerli"
+msgstr "Gilt für neu Geöffnetes"
+
+msgid "Dil kaydedilemedi"
+msgstr "Sprache nicht gespeichert"
+
+msgid "Çözünürlük uygulanıyor…"
+msgstr "Auflösung wird angewendet…"
+
+msgid "Yazı tipi uygulandı"
+msgstr "Schriftart angewendet"
+
+msgid "İkon seti uygulandı"
+msgstr "Symbolsatz angewendet"
+
+msgid "Doğrulanıyor…"
+msgstr "Wird geprüft…"
+
+msgid "Resim kaldırıldı"
+msgstr "Bild entfernt"
+
+msgid "Resim yükleniyor…"
+msgstr "Bild wird geladen…"
+
+msgid "Yeni Parolayı Onayla"
+msgstr "Neues Passwort bestätigen"
+
+msgid "Bilgisayar adı güncellendi"
+msgstr "Computername aktualisiert"
+
+msgid "Hata: değiştirilemedi"
+msgstr "Fehler: nicht geändert"
+
+msgid "Otomatik giriş güncellendi"
+msgstr "Automatische Anmeldung aktualisiert"
+
+msgid "Parola güncellendi"
+msgstr "Passwort aktualisiert"
+
+msgid "Hata: parola değiştirilemedi"
+msgstr "Fehler: Passwort nicht geändert"
+
+msgid "Resim uygulandı"
+msgstr "Bild angewendet"
+
+msgid "Hata: resim yüklenemedi"
+msgstr "Fehler: Bild nicht geladen"
+
+msgid "Resim Seç"
+msgstr "Bild auswählen"
+
+msgid "Ana Dizin"
+msgstr "Persönlich"
+
+msgid "Üst Dizin"
+msgstr "Übergeordnet"
+
+msgid "Yukarı"
+msgstr "Hoch"
+
+msgid "Aşağı"
+msgstr "Runter"
+
+msgid "İzleniyor"
+msgstr "Wird beobachtet"
+
+msgid "Açık@masaustu"
+msgstr "Ein"
+
+msgid "Açık|ağ"
+msgstr "Offen"
+
+msgid "Parlaklık@masaustu"
+msgstr "Helligkeit"
+
+msgid "Çıkış@masaustu"
+msgstr "Abmelden"
+
+msgid "İleri@masaustu"
+msgstr "Weiter"
+
+msgid "Küçült@masaustu"
+msgstr "Minimieren"
+
+msgid "Görünüm@masaustu"
+msgstr "Darstellung"
+
+msgid "Onayla@masaustu"
+msgstr "Bestätigen"
+
+msgid "Yok@masaustu"
+msgstr "Nicht festgelegt"
+
+msgid "Kapat|güç"
+msgstr "Ausschalten"
+
+msgid "Yeniden@masaustu"
+msgstr "Neu starten"
+
+msgid "Bağlı  ·  %{}"
+msgstr "Verbunden  ·  {} %"
+
+msgid "Bağlanamadı: {}"
+msgstr "Verbindung nicht möglich: {}"
+
+msgid "Yeni Parola"
+msgstr "Neues Passwort"
+
+msgid "Yanlış parola"
+msgstr "Falsches Passwort"

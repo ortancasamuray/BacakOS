@@ -17965,3 +17965,432 @@ msgstr "لعبة الجمع"
 
 msgid "Kapat@turan"
 msgstr "إيقاف التشغيل"
+
+msgid "{} çalıştırılamadı"
+msgstr "تعذر تشغيل {}"
+
+msgid "Bağlandı: {}"
+msgstr "متصل: {}"
+
+msgid "Parola yanlış"
+msgstr "كلمة المرور خاطئة"
+
+msgid "Wi-Fi arayüzü bulunamadı"
+msgstr "لم يُعثر على واجهة Wi-Fi"
+
+msgid "wpa_supplicant bağlantı soketi yok — Wi-Fi etkinleştirin"
+msgstr "لا يوجد مقبس wpa_supplicant — شغّل Wi-Fi"
+
+msgid "Ağ eklenemedi: {}"
+msgstr "تعذرت إضافة الشبكة: {}"
+
+msgid "ağ aygıtı yok"
+msgstr "لا يوجد جهاز شبكة"
+
+msgid "{} Ocak"
+msgstr "{} يناير"
+
+msgid "{} Şubat"
+msgstr "{} فبراير"
+
+msgid "{} Mart"
+msgstr "{} مارس"
+
+msgid "{} Nisan"
+msgstr "{} أبريل"
+
+msgid "{} Mayıs"
+msgstr "{} مايو"
+
+msgid "{} Haziran"
+msgstr "{} يونيو"
+
+msgid "{} Temmuz"
+msgstr "{} يوليو"
+
+msgid "{} Ağustos"
+msgstr "{} أغسطس"
+
+msgid "{} Eylül"
+msgstr "{} سبتمبر"
+
+msgid "{} Ekim"
+msgstr "{} أكتوبر"
+
+msgid "{} Kasım"
+msgstr "{} نوفمبر"
+
+msgid "{} Aralık"
+msgstr "{} ديسمبر"
+
+msgid "{}, {}"
+msgstr "{}، {}"
+
+msgid "Giriş PIN'i belirleyin"
+msgstr "حدد رمز PIN للدخول"
+
+msgid "PIN'i yeniden girin"
+msgstr "أدخل رمز PIN مرة أخرى"
+
+msgid "6–8 rakam. Turan giriş ekranında parola yerine kullanılır."
+msgstr "من 6 إلى 8 أرقام. يُستخدم بدلًا من كلمة المرور في شاشة دخول Turan."
+
+msgid "Aynı PIN'i bir kez daha girin."
+msgstr "أدخل رمز PIN نفسه مرة أخرى."
+
+msgid "Bu uygulama öğrenci modunda kapalı."
+msgstr "هذا التطبيق غير متاح في وضع الطالب."
+
+msgid "Uygulama başlatılamadı (bwrap kurulu mu?)."
+msgstr "تعذر تشغيل التطبيق (هل bwrap مثبت؟)."
+
+msgid "İzin verilmeyen bir pencere kapatıldı."
+msgstr "أُغلقت نافذة غير مسموح بها."
+
+msgid "PIN 6 ile 8 rakam arasında olmalı."
+msgstr "يجب أن يتكون رمز PIN من 6 إلى 8 أرقام."
+
+msgid "Giriş PIN'i kaydedildi"
+msgstr "حُفظ رمز PIN للدخول"
+
+msgid "Turan giriş ekranında \"PIN ile Giriş\" ile kullanabilirsiniz."
+msgstr "يمكنك استخدامه مع \"الدخول برمز PIN\" في شاشة دخول Turan."
+
+msgid "PIN kaydedilemedi."
+msgstr "تعذر حفظ رمز PIN."
+
+msgid "PIN'ler aynı değil, baştan girin."
+msgstr "الرمزان غير متطابقين، ابدأ من جديد."
+
+msgid "{} bulunamadı"
+msgstr "لم يُعثر على {}"
+
+msgid "geçersiz pair.json: {}"
+msgstr "ملف pair.json غير صالح: {}"
+
+msgid "sunucu eşleşmeyi reddetti: PIN yanlış, çok fazla hatalı deneme (biraz bekleyin) ya da bilgisayara başka bir cihaz bağlı"
+msgstr "رفض الخادم الاقتران: رمز PIN خاطئ أو محاولات كثيرة (انتظر قليلًا) أو جهاز آخر متصل بالحاسوب"
+
+msgid "eşleşme doğrulaması başarısız — yanlış PIN ya da güvenilmeyen bağlantı"
+msgstr "تعذر التحقق من الاقتران — رمز PIN خاطئ أو اتصال غير موثوق"
+
+msgid "Bağlantı hatası: {}"
+msgstr "خطأ في الاتصال: {}"
+
+msgid "Bağlandı — {}x{}"
+msgstr "متصل — {}x{}"
+
+msgid "Oturum sonlandırıldı."
+msgstr "انتهت الجلسة."
+
+msgid "Uygulamalar"
+msgstr "التطبيقات"
+
+msgid "Genel Bakış"
+msgstr "نظرة عامة"
+
+msgid "Ekran Görüntüsü"
+msgstr "لقطة شاشة"
+
+msgid "Ekran görüntüsü kaydedildi"
+msgstr "حُفظت لقطة الشاشة"
+
+msgid "Ekran görüntüsü alınamadı"
+msgstr "تعذر التقاط الشاشة"
+
+msgid "{} (örn. {})"
+msgstr "{} (مثل {})"
+
+msgid "Ağ geçidi"
+msgstr "البوابة"
+
+msgid "IP adresi"
+msgstr "عنوان IP"
+
+msgid "Araçlar"
+msgstr "الأدوات"
+
+msgid "Uygulamalar içinde ara…"
+msgstr "ابحث في التطبيقات…"
+
+msgid "Bağlı değil"
+msgstr "غير متصل"
+
+msgid "Karanlık Mod"
+msgstr "الوضع الداكن"
+
+msgid "Ses Çıkışı"
+msgstr "خرج الصوت"
+
+msgid "Mikrofon"
+msgstr "الميكروفون"
+
+msgid "Masaüstü Ayarları"
+msgstr "إعدادات سطح المكتب"
+
+msgid "Çıkış (Öğrenci Modunu Kapat)"
+msgstr "تسجيل الخروج (إنهاء وضع الطالب)"
+
+msgid "Uzak Masaüstü"
+msgstr "سطح المكتب البعيد"
+
+msgid "Bağlı"
+msgstr "متصل"
+
+msgid "Aranıyor…"
+msgstr "جارٍ البحث…"
+
+msgid "Ağ Ayarları"
+msgstr "إعدادات الشبكة"
+
+msgid "Sistem tarafından yönetiliyor (NM dışı)"
+msgstr "يديره النظام (ليس NM)"
+
+msgid "Bağlantıyı aç/kapat"
+msgstr "تشغيل/إيقاف الاتصال"
+
+msgid "Otomatik yeniden bağlan"
+msgstr "إعادة الاتصال تلقائيًا"
+
+msgid "Ağ bulunamadı"
+msgstr "لم يُعثر على شبكات"
+
+msgid "{} ağ bulundu"
+msgstr "عدد الشبكات: {}"
+
+msgid "Kilitli"
+msgstr "محمية"
+
+msgid "Parola gerekli"
+msgstr "كلمة المرور مطلوبة"
+
+msgid "Parola girin"
+msgstr "أدخل كلمة المرور"
+
+msgid "Cihaz bulunamadı"
+msgstr "لم يُعثر على جهاز"
+
+msgid "Ses Çıkış Cihazı"
+msgstr "جهاز خرج الصوت"
+
+msgid "Mikrofon Cihazı"
+msgstr "جهاز الميكروفون"
+
+msgid "Uzakel'e Bağlan"
+msgstr "الاتصال بـ Uzakel"
+
+msgid "Uzakel daemon çalışmıyor"
+msgstr "خدمة Uzakel لا تعمل"
+
+msgid "Eşleşmeleri unut"
+msgstr "نسيان الاقترانات"
+
+msgid "Eşleşmiş telefonlar unutuldu; yeniden eşleşmeleri gerekir."
+msgstr "نُسيت الهواتف المقترنة؛ يجب إقرانها من جديد."
+
+msgid "Eşleşmeler unutulamadı."
+msgstr "تعذر نسيان الاقترانات."
+
+msgid "Bağlanıyor: {}…"
+msgstr "جارٍ الاتصال: {}…"
+
+msgid "Tek parmak sürükle → pencereyi taşı"
+msgstr "السحب بإصبع واحد ← نقل النافذة"
+
+msgid "İki parmak çift dokun → tam ekran"
+msgstr "نقرتان بإصبعين ← ملء الشاشة"
+
+msgid "Üç parmak kaydır → çalışma alanı değiştir"
+msgstr "السحب بثلاثة أصابع ← تغيير مساحة العمل"
+
+msgid "İki parmakla 4 hızlı dokunuş → terminal aç"
+msgstr "4 نقرات سريعة بإصبعين ← فتح الطرفية"
+
+msgid "Anladım"
+msgstr "فهمت"
+
+msgid "Hemen"
+msgstr "فورًا"
+
+msgid "Tüm Ekran"
+msgstr "الشاشة كاملة"
+
+msgid "Bölge"
+msgstr "منطقة"
+
+msgid "Çek"
+msgstr "التقاط"
+
+msgid "Tümünü kapat"
+msgstr "إغلاق الكل"
+
+msgid "Öne Getir"
+msgstr "إحضار للأمام"
+
+msgid "{}. alana taşı"
+msgstr "نقل إلى المساحة {}"
+
+msgid "Sabitlemeyi Kaldır"
+msgstr "إلغاء التثبيت"
+
+msgid "Sabitle"
+msgstr "تثبيت"
+
+msgid "Çözünürlük"
+msgstr "الدقة"
+
+msgid "Yazı Tipi"
+msgstr "الخط"
+
+msgid "İkon Seti"
+msgstr "مجموعة الأيقونات"
+
+msgid "Duvar Kağıdı"
+msgstr "الخلفية"
+
+msgid "Seçilmedi"
+msgstr "لم يُحدد"
+
+msgid "Resim Yolu"
+msgstr "مسار الصورة"
+
+msgid "Bilgisayar Adı"
+msgstr "اسم الحاسوب"
+
+msgid "Otomatik Giriş"
+msgstr "الدخول التلقائي"
+
+msgid "Güvenlik"
+msgstr "الأمان"
+
+msgid "Parola Değiştir"
+msgstr "تغيير كلمة المرور"
+
+msgid "Giriş PIN'ini Değiştir"
+msgstr "تغيير رمز PIN للدخول"
+
+msgid "Giriş PIN'i Belirle"
+msgstr "تحديد رمز PIN للدخول"
+
+msgid "Belirlenmiş"
+msgstr "محدد"
+
+msgid "Root Parolası Gerekli"
+msgstr "كلمة مرور root مطلوبة"
+
+msgid "Otomatik (en yüksek)"
+msgstr "تلقائي (الأعلى)"
+
+msgid "Sistem Varsayılanı"
+msgstr "افتراضي النظام"
+
+msgid "Yeni açılanlarda geçerli"
+msgstr "لما يُفتح من جديد"
+
+msgid "Dil kaydedilemedi"
+msgstr "تعذر حفظ اللغة"
+
+msgid "Çözünürlük uygulanıyor…"
+msgstr "جارٍ تطبيق الدقة…"
+
+msgid "Yazı tipi uygulandı"
+msgstr "طُبق الخط"
+
+msgid "İkon seti uygulandı"
+msgstr "طُبقت الأيقونات"
+
+msgid "Doğrulanıyor…"
+msgstr "جارٍ التحقق…"
+
+msgid "Resim kaldırıldı"
+msgstr "أُزيلت الصورة"
+
+msgid "Resim yükleniyor…"
+msgstr "جارٍ تحميل الصورة…"
+
+msgid "Yeni Parolayı Onayla"
+msgstr "أكّد كلمة المرور الجديدة"
+
+msgid "Bilgisayar adı güncellendi"
+msgstr "حُدّث اسم الحاسوب"
+
+msgid "Hata: değiştirilemedi"
+msgstr "خطأ: لم يتغير"
+
+msgid "Otomatik giriş güncellendi"
+msgstr "حُدّث الدخول التلقائي"
+
+msgid "Parola güncellendi"
+msgstr "حُدّثت كلمة المرور"
+
+msgid "Hata: parola değiştirilemedi"
+msgstr "خطأ: لم تتغير كلمة المرور"
+
+msgid "Resim uygulandı"
+msgstr "طُبقت الصورة"
+
+msgid "Hata: resim yüklenemedi"
+msgstr "خطأ: تعذر تحميل الصورة"
+
+msgid "Resim Seç"
+msgstr "اختيار صورة"
+
+msgid "Ana Dizin"
+msgstr "المجلد الرئيسي"
+
+msgid "Üst Dizin"
+msgstr "المجلد الأعلى"
+
+msgid "Yukarı"
+msgstr "أعلى"
+
+msgid "Aşağı"
+msgstr "أسفل"
+
+msgid "İzleniyor"
+msgstr "تحت المراقبة"
+
+msgid "Açık@masaustu"
+msgstr "مفعّل"
+
+msgid "Açık|ağ"
+msgstr "مفتوحة"
+
+msgid "Parlaklık@masaustu"
+msgstr "السطوع"
+
+msgid "Çıkış@masaustu"
+msgstr "تسجيل الخروج"
+
+msgid "İleri@masaustu"
+msgstr "التالي"
+
+msgid "Küçült@masaustu"
+msgstr "تصغير"
+
+msgid "Görünüm@masaustu"
+msgstr "المظهر"
+
+msgid "Onayla@masaustu"
+msgstr "تأكيد"
+
+msgid "Yok@masaustu"
+msgstr "غير محدد"
+
+msgid "Kapat|güç"
+msgstr "إيقاف التشغيل"
+
+msgid "Yeniden@masaustu"
+msgstr "إعادة التشغيل"
+
+msgid "Bağlı  ·  %{}"
+msgstr "متصل  ·  {}%"
+
+msgid "Bağlanamadı: {}"
+msgstr "تعذّر الاتصال: {}"
+
+msgid "Yeni Parola"
+msgstr "كلمة مرور جديدة"
+
+msgid "Yanlış parola"
+msgstr "كلمة المرور خاطئة"

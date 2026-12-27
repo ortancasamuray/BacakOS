@@ -17965,3 +17965,432 @@ msgstr "जोड़ का खेल"
 
 msgid "Kapat@turan"
 msgstr "बंद करें"
+
+msgid "{} çalıştırılamadı"
+msgstr "{} नहीं चल सका"
+
+msgid "Bağlandı: {}"
+msgstr "कनेक्ट हुआ: {}"
+
+msgid "Parola yanlış"
+msgstr "गलत पासवर्ड"
+
+msgid "Wi-Fi arayüzü bulunamadı"
+msgstr "कोई Wi-Fi इंटरफ़ेस नहीं मिला"
+
+msgid "wpa_supplicant bağlantı soketi yok — Wi-Fi etkinleştirin"
+msgstr "wpa_supplicant सॉकेट नहीं है — Wi-Fi चालू करें"
+
+msgid "Ağ eklenemedi: {}"
+msgstr "नेटवर्क नहीं जोड़ा जा सका: {}"
+
+msgid "ağ aygıtı yok"
+msgstr "कोई नेटवर्क डिवाइस नहीं"
+
+msgid "{} Ocak"
+msgstr "{} जनवरी"
+
+msgid "{} Şubat"
+msgstr "{} फ़रवरी"
+
+msgid "{} Mart"
+msgstr "{} मार्च"
+
+msgid "{} Nisan"
+msgstr "{} अप्रैल"
+
+msgid "{} Mayıs"
+msgstr "{} मई"
+
+msgid "{} Haziran"
+msgstr "{} जून"
+
+msgid "{} Temmuz"
+msgstr "{} जुलाई"
+
+msgid "{} Ağustos"
+msgstr "{} अगस्त"
+
+msgid "{} Eylül"
+msgstr "{} सितंबर"
+
+msgid "{} Ekim"
+msgstr "{} अक्टूबर"
+
+msgid "{} Kasım"
+msgstr "{} नवंबर"
+
+msgid "{} Aralık"
+msgstr "{} दिसंबर"
+
+msgid "{}, {}"
+msgstr "{}, {}"
+
+msgid "Giriş PIN'i belirleyin"
+msgstr "लॉगिन PIN तय करें"
+
+msgid "PIN'i yeniden girin"
+msgstr "PIN फिर से डालें"
+
+msgid "6–8 rakam. Turan giriş ekranında parola yerine kullanılır."
+msgstr "6–8 अंक। Turan लॉगिन स्क्रीन पर पासवर्ड की जगह काम आता है।"
+
+msgid "Aynı PIN'i bir kez daha girin."
+msgstr "वही PIN एक बार और डालें।"
+
+msgid "Bu uygulama öğrenci modunda kapalı."
+msgstr "यह ऐप छात्र मोड में उपलब्ध नहीं है।"
+
+msgid "Uygulama başlatılamadı (bwrap kurulu mu?)."
+msgstr "ऐप शुरू नहीं हो सका (क्या bwrap इंस्टॉल है?)।"
+
+msgid "İzin verilmeyen bir pencere kapatıldı."
+msgstr "एक अस्वीकृत विंडो बंद की गई।"
+
+msgid "PIN 6 ile 8 rakam arasında olmalı."
+msgstr "PIN में 6 से 8 अंक होने चाहिए।"
+
+msgid "Giriş PIN'i kaydedildi"
+msgstr "लॉगिन PIN सहेजा गया"
+
+msgid "Turan giriş ekranında \"PIN ile Giriş\" ile kullanabilirsiniz."
+msgstr "इसे Turan लॉगिन स्क्रीन पर \"PIN से लॉगिन\" के साथ इस्तेमाल करें।"
+
+msgid "PIN kaydedilemedi."
+msgstr "PIN नहीं सहेजा जा सका।"
+
+msgid "PIN'ler aynı değil, baştan girin."
+msgstr "PIN मेल नहीं खाते, फिर से शुरू करें।"
+
+msgid "{} bulunamadı"
+msgstr "{} नहीं मिला"
+
+msgid "geçersiz pair.json: {}"
+msgstr "अमान्य pair.json: {}"
+
+msgid "sunucu eşleşmeyi reddetti: PIN yanlış, çok fazla hatalı deneme (biraz bekleyin) ya da bilgisayara başka bir cihaz bağlı"
+msgstr "सर्वर ने पेयरिंग अस्वीकार की: गलत PIN, बहुत अधिक गलत प्रयास (थोड़ा रुकें) या कंप्यूटर से कोई और डिवाइस जुड़ा है"
+
+msgid "eşleşme doğrulaması başarısız — yanlış PIN ya da güvenilmeyen bağlantı"
+msgstr "पेयरिंग की पुष्टि नहीं हुई — गलत PIN या अविश्वसनीय कनेक्शन"
+
+msgid "Bağlantı hatası: {}"
+msgstr "कनेक्शन त्रुटि: {}"
+
+msgid "Bağlandı — {}x{}"
+msgstr "कनेक्ट हुआ — {}x{}"
+
+msgid "Oturum sonlandırıldı."
+msgstr "सत्र समाप्त हो गया।"
+
+msgid "Uygulamalar"
+msgstr "ऐप"
+
+msgid "Genel Bakış"
+msgstr "अवलोकन"
+
+msgid "Ekran Görüntüsü"
+msgstr "स्क्रीनशॉट"
+
+msgid "Ekran görüntüsü kaydedildi"
+msgstr "स्क्रीनशॉट सहेजा गया"
+
+msgid "Ekran görüntüsü alınamadı"
+msgstr "स्क्रीनशॉट नहीं लिया जा सका"
+
+msgid "{} (örn. {})"
+msgstr "{} (जैसे {})"
+
+msgid "Ağ geçidi"
+msgstr "गेटवे"
+
+msgid "IP adresi"
+msgstr "IP पता"
+
+msgid "Araçlar"
+msgstr "टूल"
+
+msgid "Uygulamalar içinde ara…"
+msgstr "ऐप खोजें…"
+
+msgid "Bağlı değil"
+msgstr "कनेक्ट नहीं है"
+
+msgid "Karanlık Mod"
+msgstr "डार्क मोड"
+
+msgid "Ses Çıkışı"
+msgstr "ध्वनि आउटपुट"
+
+msgid "Mikrofon"
+msgstr "माइक्रोफ़ोन"
+
+msgid "Masaüstü Ayarları"
+msgstr "डेस्कटॉप सेटिंग"
+
+msgid "Çıkış (Öğrenci Modunu Kapat)"
+msgstr "लॉग आउट (छात्र मोड बंद करें)"
+
+msgid "Uzak Masaüstü"
+msgstr "रिमोट डेस्कटॉप"
+
+msgid "Bağlı"
+msgstr "कनेक्ट है"
+
+msgid "Aranıyor…"
+msgstr "खोज जारी…"
+
+msgid "Ağ Ayarları"
+msgstr "नेटवर्क सेटिंग"
+
+msgid "Sistem tarafından yönetiliyor (NM dışı)"
+msgstr "सिस्टम द्वारा प्रबंधित (NM नहीं)"
+
+msgid "Bağlantıyı aç/kapat"
+msgstr "कनेक्शन चालू/बंद"
+
+msgid "Otomatik yeniden bağlan"
+msgstr "अपने आप फिर जुड़ें"
+
+msgid "Ağ bulunamadı"
+msgstr "कोई नेटवर्क नहीं मिला"
+
+msgid "{} ağ bulundu"
+msgstr "{} नेटवर्क मिले"
+
+msgid "Kilitli"
+msgstr "सुरक्षित"
+
+msgid "Parola gerekli"
+msgstr "पासवर्ड चाहिए"
+
+msgid "Parola girin"
+msgstr "पासवर्ड डालें"
+
+msgid "Cihaz bulunamadı"
+msgstr "कोई डिवाइस नहीं मिला"
+
+msgid "Ses Çıkış Cihazı"
+msgstr "ध्वनि आउटपुट डिवाइस"
+
+msgid "Mikrofon Cihazı"
+msgstr "माइक्रोफ़ोन डिवाइस"
+
+msgid "Uzakel'e Bağlan"
+msgstr "Uzakel से जुड़ें"
+
+msgid "Uzakel daemon çalışmıyor"
+msgstr "Uzakel सेवा नहीं चल रही"
+
+msgid "Eşleşmeleri unut"
+msgstr "पेयरिंग भूलें"
+
+msgid "Eşleşmiş telefonlar unutuldu; yeniden eşleşmeleri gerekir."
+msgstr "पेयर किए फ़ोन भुला दिए गए; उन्हें फिर से पेयर करना होगा।"
+
+msgid "Eşleşmeler unutulamadı."
+msgstr "पेयरिंग नहीं भुलाई जा सकी।"
+
+msgid "Bağlanıyor: {}…"
+msgstr "कनेक्ट हो रहा है: {}…"
+
+msgid "Tek parmak sürükle → pencereyi taşı"
+msgstr "एक उँगली से खींचें → विंडो खिसकाएँ"
+
+msgid "İki parmak çift dokun → tam ekran"
+msgstr "दो उँगलियों से दो बार छुएँ → पूरी स्क्रीन"
+
+msgid "Üç parmak kaydır → çalışma alanı değiştir"
+msgstr "तीन उँगलियों से सरकाएँ → कार्यस्थान बदलें"
+
+msgid "İki parmakla 4 hızlı dokunuş → terminal aç"
+msgstr "दो उँगलियों से 4 बार जल्दी छुएँ → टर्मिनल खोलें"
+
+msgid "Anladım"
+msgstr "समझ गया"
+
+msgid "Hemen"
+msgstr "तुरंत"
+
+msgid "Tüm Ekran"
+msgstr "पूरी स्क्रीन"
+
+msgid "Bölge"
+msgstr "क्षेत्र"
+
+msgid "Çek"
+msgstr "खींचें"
+
+msgid "Tümünü kapat"
+msgstr "सब बंद करें"
+
+msgid "Öne Getir"
+msgstr "आगे लाएँ"
+
+msgid "{}. alana taşı"
+msgstr "कार्यस्थान {} में ले जाएँ"
+
+msgid "Sabitlemeyi Kaldır"
+msgstr "पिन हटाएँ"
+
+msgid "Sabitle"
+msgstr "पिन करें"
+
+msgid "Çözünürlük"
+msgstr "रिज़ॉल्यूशन"
+
+msgid "Yazı Tipi"
+msgstr "फ़ॉन्ट"
+
+msgid "İkon Seti"
+msgstr "आइकन सेट"
+
+msgid "Duvar Kağıdı"
+msgstr "वॉलपेपर"
+
+msgid "Seçilmedi"
+msgstr "नहीं चुना"
+
+msgid "Resim Yolu"
+msgstr "चित्र का पथ"
+
+msgid "Bilgisayar Adı"
+msgstr "कंप्यूटर का नाम"
+
+msgid "Otomatik Giriş"
+msgstr "स्वचालित लॉगिन"
+
+msgid "Güvenlik"
+msgstr "सुरक्षा"
+
+msgid "Parola Değiştir"
+msgstr "पासवर्ड बदलें"
+
+msgid "Giriş PIN'ini Değiştir"
+msgstr "लॉगिन PIN बदलें"
+
+msgid "Giriş PIN'i Belirle"
+msgstr "लॉगिन PIN तय करें"
+
+msgid "Belirlenmiş"
+msgstr "तय है"
+
+msgid "Root Parolası Gerekli"
+msgstr "Root पासवर्ड चाहिए"
+
+msgid "Otomatik (en yüksek)"
+msgstr "स्वचालित (सबसे अधिक)"
+
+msgid "Sistem Varsayılanı"
+msgstr "सिस्टम डिफ़ॉल्ट"
+
+msgid "Yeni açılanlarda geçerli"
+msgstr "नए खुलने वालों पर लागू"
+
+msgid "Dil kaydedilemedi"
+msgstr "भाषा नहीं सहेजी गई"
+
+msgid "Çözünürlük uygulanıyor…"
+msgstr "रिज़ॉल्यूशन लागू हो रहा है…"
+
+msgid "Yazı tipi uygulandı"
+msgstr "फ़ॉन्ट लागू हुआ"
+
+msgid "İkon seti uygulandı"
+msgstr "आइकन सेट लागू हुआ"
+
+msgid "Doğrulanıyor…"
+msgstr "जाँच जारी…"
+
+msgid "Resim kaldırıldı"
+msgstr "चित्र हटाया गया"
+
+msgid "Resim yükleniyor…"
+msgstr "चित्र लोड हो रहा है…"
+
+msgid "Yeni Parolayı Onayla"
+msgstr "नए पासवर्ड की पुष्टि करें"
+
+msgid "Bilgisayar adı güncellendi"
+msgstr "कंप्यूटर का नाम बदला गया"
+
+msgid "Hata: değiştirilemedi"
+msgstr "त्रुटि: नहीं बदला"
+
+msgid "Otomatik giriş güncellendi"
+msgstr "स्वचालित लॉगिन बदला गया"
+
+msgid "Parola güncellendi"
+msgstr "पासवर्ड बदला गया"
+
+msgid "Hata: parola değiştirilemedi"
+msgstr "त्रुटि: पासवर्ड नहीं बदला"
+
+msgid "Resim uygulandı"
+msgstr "चित्र लागू हुआ"
+
+msgid "Hata: resim yüklenemedi"
+msgstr "त्रुटि: चित्र लोड नहीं हुआ"
+
+msgid "Resim Seç"
+msgstr "चित्र चुनें"
+
+msgid "Ana Dizin"
+msgstr "होम फ़ोल्डर"
+
+msgid "Üst Dizin"
+msgstr "ऊपरी फ़ोल्डर"
+
+msgid "Yukarı"
+msgstr "ऊपर"
+
+msgid "Aşağı"
+msgstr "नीचे"
+
+msgid "İzleniyor"
+msgstr "देखा जा रहा है"
+
+msgid "Açık@masaustu"
+msgstr "चालू"
+
+msgid "Açık|ağ"
+msgstr "खुला"
+
+msgid "Parlaklık@masaustu"
+msgstr "चमक"
+
+msgid "Çıkış@masaustu"
+msgstr "लॉग आउट"
+
+msgid "İleri@masaustu"
+msgstr "आगे"
+
+msgid "Küçült@masaustu"
+msgstr "छोटा करें"
+
+msgid "Görünüm@masaustu"
+msgstr "रूप"
+
+msgid "Onayla@masaustu"
+msgstr "पुष्टि करें"
+
+msgid "Yok@masaustu"
+msgstr "तय नहीं"
+
+msgid "Kapat|güç"
+msgstr "बंद करें"
+
+msgid "Yeniden@masaustu"
+msgstr "फिर से चालू करें"
+
+msgid "Bağlı  ·  %{}"
+msgstr "कनेक्ट है  ·  {}%"
+
+msgid "Bağlanamadı: {}"
+msgstr "कनेक्ट नहीं हो सका: {}"
+
+msgid "Yeni Parola"
+msgstr "नया पासवर्ड"
+
+msgid "Yanlış parola"
+msgstr "गलत पासवर्ड"

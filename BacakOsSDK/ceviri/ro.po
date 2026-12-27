@@ -17965,3 +17965,432 @@ msgstr "Jocul adunării"
 
 msgid "Kapat@turan"
 msgstr "Oprește"
+
+msgid "{} çalıştırılamadı"
+msgstr "{} nu a putut fi rulat"
+
+msgid "Bağlandı: {}"
+msgstr "Conectat: {}"
+
+msgid "Parola yanlış"
+msgstr "Parolă greșită"
+
+msgid "Wi-Fi arayüzü bulunamadı"
+msgstr "Nu s-a găsit nicio interfață Wi-Fi"
+
+msgid "wpa_supplicant bağlantı soketi yok — Wi-Fi etkinleştirin"
+msgstr "Lipsește socketul wpa_supplicant — porniți Wi-Fi"
+
+msgid "Ağ eklenemedi: {}"
+msgstr "Rețeaua nu a putut fi adăugată: {}"
+
+msgid "ağ aygıtı yok"
+msgstr "niciun dispozitiv de rețea"
+
+msgid "{} Ocak"
+msgstr "{} ianuarie"
+
+msgid "{} Şubat"
+msgstr "{} februarie"
+
+msgid "{} Mart"
+msgstr "{} martie"
+
+msgid "{} Nisan"
+msgstr "{} aprilie"
+
+msgid "{} Mayıs"
+msgstr "{} mai"
+
+msgid "{} Haziran"
+msgstr "{} iunie"
+
+msgid "{} Temmuz"
+msgstr "{} iulie"
+
+msgid "{} Ağustos"
+msgstr "{} august"
+
+msgid "{} Eylül"
+msgstr "{} septembrie"
+
+msgid "{} Ekim"
+msgstr "{} octombrie"
+
+msgid "{} Kasım"
+msgstr "{} noiembrie"
+
+msgid "{} Aralık"
+msgstr "{} decembrie"
+
+msgid "{}, {}"
+msgstr "{}, {}"
+
+msgid "Giriş PIN'i belirleyin"
+msgstr "Stabiliți PIN-ul de autentificare"
+
+msgid "PIN'i yeniden girin"
+msgstr "Introduceți din nou PIN-ul"
+
+msgid "6–8 rakam. Turan giriş ekranında parola yerine kullanılır."
+msgstr "6–8 cifre. Înlocuiește parola pe ecranul de autentificare Turan."
+
+msgid "Aynı PIN'i bir kez daha girin."
+msgstr "Introduceți același PIN încă o dată."
+
+msgid "Bu uygulama öğrenci modunda kapalı."
+msgstr "Această aplicație nu este disponibilă în modul elev."
+
+msgid "Uygulama başlatılamadı (bwrap kurulu mu?)."
+msgstr "Aplicația nu a putut fi pornită (este instalat bwrap?)."
+
+msgid "İzin verilmeyen bir pencere kapatıldı."
+msgstr "A fost închisă o fereastră nepermisă."
+
+msgid "PIN 6 ile 8 rakam arasında olmalı."
+msgstr "PIN-ul trebuie să aibă între 6 și 8 cifre."
+
+msgid "Giriş PIN'i kaydedildi"
+msgstr "PIN-ul de autentificare a fost salvat"
+
+msgid "Turan giriş ekranında \"PIN ile Giriş\" ile kullanabilirsiniz."
+msgstr "Îl puteți folosi cu „Intrare cu PIN” pe ecranul de autentificare Turan."
+
+msgid "PIN kaydedilemedi."
+msgstr "PIN-ul nu a putut fi salvat."
+
+msgid "PIN'ler aynı değil, baştan girin."
+msgstr "PIN-urile nu coincid, luați-o de la capăt."
+
+msgid "{} bulunamadı"
+msgstr "{} nu a fost găsit"
+
+msgid "geçersiz pair.json: {}"
+msgstr "pair.json nevalid: {}"
+
+msgid "sunucu eşleşmeyi reddetti: PIN yanlış, çok fazla hatalı deneme (biraz bekleyin) ya da bilgisayara başka bir cihaz bağlı"
+msgstr "serverul a refuzat asocierea: PIN greșit, prea multe încercări (așteptați puțin) sau alt dispozitiv este conectat la calculator"
+
+msgid "eşleşme doğrulaması başarısız — yanlış PIN ya da güvenilmeyen bağlantı"
+msgstr "asocierea nu a putut fi verificată — PIN greșit sau conexiune nesigură"
+
+msgid "Bağlantı hatası: {}"
+msgstr "Eroare de conexiune: {}"
+
+msgid "Bağlandı — {}x{}"
+msgstr "Conectat — {}x{}"
+
+msgid "Oturum sonlandırıldı."
+msgstr "Sesiunea s-a încheiat."
+
+msgid "Uygulamalar"
+msgstr "Aplicații"
+
+msgid "Genel Bakış"
+msgstr "Privire de ansamblu"
+
+msgid "Ekran Görüntüsü"
+msgstr "Captură de ecran"
+
+msgid "Ekran görüntüsü kaydedildi"
+msgstr "Captura de ecran a fost salvată"
+
+msgid "Ekran görüntüsü alınamadı"
+msgstr "Captura de ecran a eșuat"
+
+msgid "{} (örn. {})"
+msgstr "{} (de ex. {})"
+
+msgid "Ağ geçidi"
+msgstr "Poartă de acces"
+
+msgid "IP adresi"
+msgstr "Adresă IP"
+
+msgid "Araçlar"
+msgstr "Instrumente"
+
+msgid "Uygulamalar içinde ara…"
+msgstr "Căutați aplicații…"
+
+msgid "Bağlı değil"
+msgstr "Neconectat"
+
+msgid "Karanlık Mod"
+msgstr "Mod întunecat"
+
+msgid "Ses Çıkışı"
+msgstr "Ieșire audio"
+
+msgid "Mikrofon"
+msgstr "Microfon"
+
+msgid "Masaüstü Ayarları"
+msgstr "Setări desktop"
+
+msgid "Çıkış (Öğrenci Modunu Kapat)"
+msgstr "Deconectare (ieșire din modul elev)"
+
+msgid "Uzak Masaüstü"
+msgstr "Desktop la distanță"
+
+msgid "Bağlı"
+msgstr "Conectat"
+
+msgid "Aranıyor…"
+msgstr "Se caută…"
+
+msgid "Ağ Ayarları"
+msgstr "Setări de rețea"
+
+msgid "Sistem tarafından yönetiliyor (NM dışı)"
+msgstr "Administrat de sistem (nu NM)"
+
+msgid "Bağlantıyı aç/kapat"
+msgstr "Conexiune pornită/oprită"
+
+msgid "Otomatik yeniden bağlan"
+msgstr "Reconectare automată"
+
+msgid "Ağ bulunamadı"
+msgstr "Nu s-au găsit rețele"
+
+msgid "{} ağ bulundu"
+msgstr "{} rețele găsite"
+
+msgid "Kilitli"
+msgstr "Securizată"
+
+msgid "Parola gerekli"
+msgstr "Este necesară parola"
+
+msgid "Parola girin"
+msgstr "Introduceți parola"
+
+msgid "Cihaz bulunamadı"
+msgstr "Nu s-a găsit niciun dispozitiv"
+
+msgid "Ses Çıkış Cihazı"
+msgstr "Dispozitiv de ieșire audio"
+
+msgid "Mikrofon Cihazı"
+msgstr "Dispozitiv microfon"
+
+msgid "Uzakel'e Bağlan"
+msgstr "Conectare la Uzakel"
+
+msgid "Uzakel daemon çalışmıyor"
+msgstr "Serviciul Uzakel nu rulează"
+
+msgid "Eşleşmeleri unut"
+msgstr "Uită asocierile"
+
+msgid "Eşleşmiş telefonlar unutuldu; yeniden eşleşmeleri gerekir."
+msgstr "Telefoanele asociate au fost uitate; trebuie asociate din nou."
+
+msgid "Eşleşmeler unutulamadı."
+msgstr "Asocierile nu au putut fi uitate."
+
+msgid "Bağlanıyor: {}…"
+msgstr "Se conectează: {}…"
+
+msgid "Tek parmak sürükle → pencereyi taşı"
+msgstr "Trageți cu un deget → mutați fereastra"
+
+msgid "İki parmak çift dokun → tam ekran"
+msgstr "Atingeți de două ori cu două degete → ecran complet"
+
+msgid "Üç parmak kaydır → çalışma alanı değiştir"
+msgstr "Glisați cu trei degete → schimbați spațiul de lucru"
+
+msgid "İki parmakla 4 hızlı dokunuş → terminal aç"
+msgstr "4 atingeri rapide cu două degete → deschideți un terminal"
+
+msgid "Anladım"
+msgstr "Am înțeles"
+
+msgid "Hemen"
+msgstr "Acum"
+
+msgid "Tüm Ekran"
+msgstr "Tot ecranul"
+
+msgid "Bölge"
+msgstr "Zonă"
+
+msgid "Çek"
+msgstr "Captură"
+
+msgid "Tümünü kapat"
+msgstr "Închide tot"
+
+msgid "Öne Getir"
+msgstr "Adu în față"
+
+msgid "{}. alana taşı"
+msgstr "Mută în spațiul {}"
+
+msgid "Sabitlemeyi Kaldır"
+msgstr "Anulează fixarea"
+
+msgid "Sabitle"
+msgstr "Fixează"
+
+msgid "Çözünürlük"
+msgstr "Rezoluție"
+
+msgid "Yazı Tipi"
+msgstr "Font"
+
+msgid "İkon Seti"
+msgstr "Set de pictograme"
+
+msgid "Duvar Kağıdı"
+msgstr "Imagine de fundal"
+
+msgid "Seçilmedi"
+msgstr "Neales"
+
+msgid "Resim Yolu"
+msgstr "Calea imaginii"
+
+msgid "Bilgisayar Adı"
+msgstr "Numele calculatorului"
+
+msgid "Otomatik Giriş"
+msgstr "Autentificare automată"
+
+msgid "Güvenlik"
+msgstr "Securitate"
+
+msgid "Parola Değiştir"
+msgstr "Schimbă parola"
+
+msgid "Giriş PIN'ini Değiştir"
+msgstr "Schimbă PIN-ul"
+
+msgid "Giriş PIN'i Belirle"
+msgstr "Stabilește PIN-ul"
+
+msgid "Belirlenmiş"
+msgstr "Stabilit"
+
+msgid "Root Parolası Gerekli"
+msgstr "Este necesară parola root"
+
+msgid "Otomatik (en yüksek)"
+msgstr "Automată (cea mai mare)"
+
+msgid "Sistem Varsayılanı"
+msgstr "Implicit din sistem"
+
+msgid "Yeni açılanlarda geçerli"
+msgstr "La următoarea deschidere"
+
+msgid "Dil kaydedilemedi"
+msgstr "Limba nu a fost salvată"
+
+msgid "Çözünürlük uygulanıyor…"
+msgstr "Se aplică rezoluția…"
+
+msgid "Yazı tipi uygulandı"
+msgstr "Font aplicat"
+
+msgid "İkon seti uygulandı"
+msgstr "Pictograme aplicate"
+
+msgid "Doğrulanıyor…"
+msgstr "Se verifică…"
+
+msgid "Resim kaldırıldı"
+msgstr "Imagine eliminată"
+
+msgid "Resim yükleniyor…"
+msgstr "Se încarcă imaginea…"
+
+msgid "Yeni Parolayı Onayla"
+msgstr "Confirmați parola nouă"
+
+msgid "Bilgisayar adı güncellendi"
+msgstr "Numele calculatorului a fost schimbat"
+
+msgid "Hata: değiştirilemedi"
+msgstr "Eroare: neschimbat"
+
+msgid "Otomatik giriş güncellendi"
+msgstr "Autentificarea automată a fost schimbată"
+
+msgid "Parola güncellendi"
+msgstr "Parola a fost schimbată"
+
+msgid "Hata: parola değiştirilemedi"
+msgstr "Eroare: parola nu a fost schimbată"
+
+msgid "Resim uygulandı"
+msgstr "Imagine aplicată"
+
+msgid "Hata: resim yüklenemedi"
+msgstr "Eroare: imaginea nu s-a încărcat"
+
+msgid "Resim Seç"
+msgstr "Alegeți imaginea"
+
+msgid "Ana Dizin"
+msgstr "Dosar personal"
+
+msgid "Üst Dizin"
+msgstr "Superior"
+
+msgid "Yukarı"
+msgstr "Sus"
+
+msgid "Aşağı"
+msgstr "Jos"
+
+msgid "İzleniyor"
+msgstr "Sub observație"
+
+msgid "Açık@masaustu"
+msgstr "Pornit"
+
+msgid "Açık|ağ"
+msgstr "Deschisă"
+
+msgid "Parlaklık@masaustu"
+msgstr "Luminozitate"
+
+msgid "Çıkış@masaustu"
+msgstr "Deconectare"
+
+msgid "İleri@masaustu"
+msgstr "Înainte"
+
+msgid "Küçült@masaustu"
+msgstr "Minimizează"
+
+msgid "Görünüm@masaustu"
+msgstr "Aspect"
+
+msgid "Onayla@masaustu"
+msgstr "Confirmă"
+
+msgid "Yok@masaustu"
+msgstr "Nestabilit"
+
+msgid "Kapat|güç"
+msgstr "Oprește"
+
+msgid "Yeniden@masaustu"
+msgstr "Repornește"
+
+msgid "Bağlı  ·  %{}"
+msgstr "Conectat  ·  {}%"
+
+msgid "Bağlanamadı: {}"
+msgstr "Conectare imposibilă: {}"
+
+msgid "Yeni Parola"
+msgstr "Parolă nouă"
+
+msgid "Yanlış parola"
+msgstr "Parolă greșită"

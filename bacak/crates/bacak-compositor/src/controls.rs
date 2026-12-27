@@ -14,6 +14,7 @@
 
 #![cfg(feature = "runtime")]
 
+use crate::dil::{tr, trf};
 use std::io::Read;
 use std::process::{Command, Stdio};
 
@@ -159,15 +160,15 @@ fn nm_wifi_connect(dev: &str, ssid: &str, password: Option<&str>) -> (bool, Stri
     }
     args.extend_from_slice(&["ifname", dev]);
     let Some((_, err)) = capture_both(NMCLI, &args) else {
-        return (false, "nmcli çalıştırılamadı".to_string());
+        return (false, trf("{} çalıştırılamadı", &[&"nmcli"]).to_string());
     };
     if nm_connected(dev) && wifi_ssid().as_deref() == Some(ssid) {
-        return (true, format!("Bağlandı: {ssid}"));
+        return (true, trf("Bağlandı: {}", &[&ssid]));
     }
     tracing::warn!(ssid, stderr = %err, "nmcli wifi connect failed");
     // "Secrets were required" / psk errors: the password was wrong.
     if err.contains("ecrets") || err.contains("psk") {
-        return (false, "Parola yanlış".to_string());
+        return (false, tr("Parola yanlış").to_string());
     }
     let line = err.lines().next().unwrap_or("").trim();
     let line = line
@@ -176,9 +177,9 @@ fn nm_wifi_connect(dev: &str, ssid: &str, password: Option<&str>) -> (bool, Stri
         .unwrap_or(line)
         .trim();
     if line.is_empty() {
-        (false, "Bağlanılamadı".to_string())
+        (false, tr("Bağlanılamadı").to_string())
     } else {
-        (false, format!("Bağlanılamadı: {line}"))
+        (false, trf("Bağlanılamadı: {}", &[&line]))
     }
 }
 
@@ -398,23 +399,23 @@ pub fn wifi_rescan_trigger() {
 /// else wpa_cli). Blocking — run on a background thread.
 pub fn wifi_connect(ssid: &str, password: Option<&str>) -> (bool, String) {
     let Some(dev) = wifi_device_sysfs() else {
-        return (false, "Wi-Fi arayüzü bulunamadı".to_string());
+        return (false, tr("Wi-Fi arayüzü bulunamadı").to_string());
     };
     if nm_manages(&dev) {
         return nm_wifi_connect(&dev, ssid, password);
     }
     if !wpa_socket_exists(&dev) {
-        return (false, "wpa_supplicant bağlantı soketi yok — Wi-Fi etkinleştirin".to_string());
+        return (false, tr("wpa_supplicant bağlantı soketi yok — Wi-Fi etkinleştirin").to_string());
     }
 
     // Add a new network slot and get its ID.
     let id_out = match wpa_cli(&dev, &["add_network"]) {
         Some(s) => s,
-        None => return (false, "wpa_cli hatası".to_string()),
+        None => return (false, trf("{} çalıştırılamadı", &[&"wpa_cli"]).to_string()),
     };
     let net_id = id_out.trim();
     if net_id.parse::<u32>().is_err() {
-        return (false, format!("Ağ eklenemedi: {net_id}"));
+        return (false, trf("Ağ eklenemedi: {}", &[&net_id]));
     }
 
     // SSID must be double-quoted in wpa_cli set_network.
@@ -438,14 +439,14 @@ pub fn wifi_connect(ssid: &str, password: Option<&str>) -> (bool, String) {
             if out.contains("wpa_state=COMPLETED") {
                 // Request DHCP for the new connection.
                 run_ok("dhcpcd", &["-n", &dev]);
-                return (true, format!("Bağlandı: {ssid}"));
+                return (true, trf("Bağlandı: {}", &[&ssid]));
             }
         }
     }
 
     // Clean up the failed network slot.
     let _ = wpa_cli(&dev, &["remove_network", net_id]);
-    (false, "Bağlanılamadı".to_string())
+    (false, tr("Bağlanılamadı").to_string())
 }
 
 // ----- Wi-Fi connection details (the active network) -------------------
@@ -719,7 +720,7 @@ fn nm_modify_and_up(conn: &str, settings: &[&str]) -> Result<(), String> {
     let mut args = vec!["connection", "modify", conn];
     args.extend_from_slice(settings);
     let Some((_, err)) = capture_both(NMCLI, &args) else {
-        return Err("nmcli çalıştırılamadı".to_string());
+        return Err(trf("{} çalıştırılamadı", &[&"nmcli"]).to_string());
     };
     // Exit status is unreadable (SIGCHLD ignored); stderr may be a mere warning.
     if !err.is_empty() {
@@ -746,7 +747,7 @@ fn nmcli_error(stderr: &str) -> Option<String> {
     let reason = line.rsplit(": ").next().unwrap_or(line).trim();
     Some(match reason {
         "Insufficient privileges" => "yetki yok".to_string(),
-        r if r.contains("Timeout") => "zaman aşımı".to_string(),
+        r if r.contains("Timeout") => tr("zaman aşımı").to_string(),
         r => r.to_string(),
     })
 }
@@ -767,8 +768,8 @@ pub fn wifi_set_dhcp(conn: &str) -> Result<(), String> {
             &["ipv4.method", "auto", "ipv4.addresses", "", "ipv4.gateway", "", "ipv4.dns", ""],
         );
     }
-    let Some(dev) = wifi_device_sysfs() else { return Err("ağ aygıtı yok".to_string()) };
-    if run_ok("dhcpcd", &["-n", &dev]) { Ok(()) } else { Err("dhcpcd çalıştırılamadı".to_string()) }
+    let Some(dev) = wifi_device_sysfs() else { return Err(tr("ağ aygıtı yok").to_string()) };
+    if run_ok("dhcpcd", &["-n", &dev]) { Ok(()) } else { Err(trf("{} çalıştırılamadı", &[&"dhcpcd"]).to_string()) }
 }
 
 /// A static address with its prefix; a bare address defaults to /24 (NM would
@@ -796,7 +797,7 @@ pub fn wifi_set_static(conn: &str, ip_prefix: &str, gateway: &str, dns: &str) ->
             ],
         );
     }
-    let Some(dev) = wifi_device_sysfs() else { return Err("ağ aygıtı yok".to_string()) };
+    let Some(dev) = wifi_device_sysfs() else { return Err(tr("ağ aygıtı yok").to_string()) };
     run_ok(IP, &["addr", "add", ip_prefix, "dev", &dev]);
     if !gateway.is_empty() {
         run_ok(IP, &["route", "replace", "default", "via", gateway, "dev", &dev]);
@@ -1173,15 +1174,10 @@ pub fn wifi_release_to_autoconnect() {
 /// Localised "HH:MM · Weekday DD Month" header line, via `date(1)` so we
 /// pull in no calendar/timezone crate. Empty string on failure.
 ///
-/// `date(1)` picks weekday/month names from `LC_TIME`, which the compositor
-/// process doesn't otherwise set — under whatever locale the session
-/// inherits (often `C`/`C.UTF-8`), `%A`/`%B` come out in English even on a
-/// Turkish system. Force `tr_TR.UTF-8` explicitly rather than relying on the
-/// ambient environment.
+/// Weekday and month names are ours: the system may not have the locale.
 pub fn datetime() -> String {
     let mut child = match Command::new("date")
-        .args(["+%H:%M  ·  %A, %d %B"])
-        .env("LC_TIME", "tr_TR.UTF-8")
+        .args(["+%H:%M %u %-d %-m"])
         .stdin(Stdio::null())
         .stderr(Stdio::null())
         .stdout(Stdio::piped())
@@ -1194,15 +1190,29 @@ pub fn datetime() -> String {
     match child.stdout.take() {
         Some(mut out) => {
             let _ = out.read_to_string(&mut s);
-            s.trim().to_string()
+            clock_text(s.trim()).unwrap_or_default()
         }
         None => String::new(),
     }
 }
 
+/// "19:32 7 27 12" (time, weekday, day, month) → "19:32  ·  Pazar, 27 Aralık".
+fn clock_text(s: &str) -> Option<String> {
+    let mut p = s.split(' ');
+    let time = p.next()?;
+    let date = crate::dil::tarih(p.next()?.parse().ok()?, p.next()?.parse().ok()?, p.next()?.parse().ok()?)?;
+    Some(format!("{time}  ·  {date}"))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn clock_names_day_and_month() {
+        assert_eq!(clock_text("19:32 7 27 12").as_deref(), Some("19:32  ·  Pazar, 27 Aralık"));
+        assert_eq!(clock_text(""), None);
+    }
 
     #[test]
     fn nm_scan_is_parsed_deduped_and_unescaped() {

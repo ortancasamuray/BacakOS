@@ -17965,3 +17965,432 @@ msgstr "Batuketa-jokoa"
 
 msgid "Kapat@turan"
 msgstr "Itzali"
+
+msgid "{} çalıştırılamadı"
+msgstr "Ezin izan da {} exekutatu"
+
+msgid "Bağlandı: {}"
+msgstr "Konektatuta: {}"
+
+msgid "Parola yanlış"
+msgstr "Pasahitz okerra"
+
+msgid "Wi-Fi arayüzü bulunamadı"
+msgstr "Ez da Wi-Fi interfazerik aurkitu"
+
+msgid "wpa_supplicant bağlantı soketi yok — Wi-Fi etkinleştirin"
+msgstr "Ez dago wpa_supplicant socketik — piztu Wi-Fia"
+
+msgid "Ağ eklenemedi: {}"
+msgstr "Ezin izan da sarea gehitu: {}"
+
+msgid "ağ aygıtı yok"
+msgstr "sare-gailurik ez"
+
+msgid "{} Ocak"
+msgstr "urtarrilak {}"
+
+msgid "{} Şubat"
+msgstr "otsailak {}"
+
+msgid "{} Mart"
+msgstr "martxoak {}"
+
+msgid "{} Nisan"
+msgstr "apirilak {}"
+
+msgid "{} Mayıs"
+msgstr "maiatzak {}"
+
+msgid "{} Haziran"
+msgstr "ekainak {}"
+
+msgid "{} Temmuz"
+msgstr "uztailak {}"
+
+msgid "{} Ağustos"
+msgstr "abuztuak {}"
+
+msgid "{} Eylül"
+msgstr "irailak {}"
+
+msgid "{} Ekim"
+msgstr "urriak {}"
+
+msgid "{} Kasım"
+msgstr "azaroak {}"
+
+msgid "{} Aralık"
+msgstr "abenduak {}"
+
+msgid "{}, {}"
+msgstr "{}, {}"
+
+msgid "Giriş PIN'i belirleyin"
+msgstr "Ezarri sarrerako PINa"
+
+msgid "PIN'i yeniden girin"
+msgstr "Idatzi berriro PINa"
+
+msgid "6–8 rakam. Turan giriş ekranında parola yerine kullanılır."
+msgstr "6–8 zifra. Turan sarrera-pantailan pasahitzaren ordez erabiltzen da."
+
+msgid "Aynı PIN'i bir kez daha girin."
+msgstr "Idatzi PIN bera beste behin."
+
+msgid "Bu uygulama öğrenci modunda kapalı."
+msgstr "Aplikazio hau ez dago erabilgarri ikasle moduan."
+
+msgid "Uygulama başlatılamadı (bwrap kurulu mu?)."
+msgstr "Ezin izan da aplikazioa abiarazi (bwrap instalatuta dago?)."
+
+msgid "İzin verilmeyen bir pencere kapatıldı."
+msgstr "Baimenik gabeko leiho bat itxi da."
+
+msgid "PIN 6 ile 8 rakam arasında olmalı."
+msgstr "PINak 6 eta 8 zifra artean izan behar ditu."
+
+msgid "Giriş PIN'i kaydedildi"
+msgstr "Sarrerako PINa gorde da"
+
+msgid "Turan giriş ekranında \"PIN ile Giriş\" ile kullanabilirsiniz."
+msgstr "Turan sarrera-pantailan \"Sartu PIN bidez\" aukerarekin erabil dezakezu."
+
+msgid "PIN kaydedilemedi."
+msgstr "Ezin izan da PINa gorde."
+
+msgid "PIN'ler aynı değil, baştan girin."
+msgstr "PINak ez datoz bat, hasi berriro."
+
+msgid "{} bulunamadı"
+msgstr "Ez da {} aurkitu"
+
+msgid "geçersiz pair.json: {}"
+msgstr "pair.json baliogabea: {}"
+
+msgid "sunucu eşleşmeyi reddetti: PIN yanlış, çok fazla hatalı deneme (biraz bekleyin) ya da bilgisayara başka bir cihaz bağlı"
+msgstr "zerbitzariak parekatzea ukatu du: PIN okerra, saiakera gehiegi (itxaron pixka bat) edo beste gailu bat dago ordenagailura konektatuta"
+
+msgid "eşleşme doğrulaması başarısız — yanlış PIN ya da güvenilmeyen bağlantı"
+msgstr "ezin izan da parekatzea egiaztatu — PIN okerra edo konexio ez-fidagarria"
+
+msgid "Bağlantı hatası: {}"
+msgstr "Konexio-errorea: {}"
+
+msgid "Bağlandı — {}x{}"
+msgstr "Konektatuta — {}x{}"
+
+msgid "Oturum sonlandırıldı."
+msgstr "Saioa amaitu da."
+
+msgid "Uygulamalar"
+msgstr "Aplikazioak"
+
+msgid "Genel Bakış"
+msgstr "Ikuspegi orokorra"
+
+msgid "Ekran Görüntüsü"
+msgstr "Pantaila-argazkia"
+
+msgid "Ekran görüntüsü kaydedildi"
+msgstr "Pantaila-argazkia gorde da"
+
+msgid "Ekran görüntüsü alınamadı"
+msgstr "Ezin izan da pantaila-argazkia egin"
+
+msgid "{} (örn. {})"
+msgstr "{} (adib. {})"
+
+msgid "Ağ geçidi"
+msgstr "Atebidea"
+
+msgid "IP adresi"
+msgstr "IP helbidea"
+
+msgid "Araçlar"
+msgstr "Tresnak"
+
+msgid "Uygulamalar içinde ara…"
+msgstr "Bilatu aplikazioak…"
+
+msgid "Bağlı değil"
+msgstr "Konektatu gabe"
+
+msgid "Karanlık Mod"
+msgstr "Modu iluna"
+
+msgid "Ses Çıkışı"
+msgstr "Soinu-irteera"
+
+msgid "Mikrofon"
+msgstr "Mikrofonoa"
+
+msgid "Masaüstü Ayarları"
+msgstr "Mahaigainaren ezarpenak"
+
+msgid "Çıkış (Öğrenci Modunu Kapat)"
+msgstr "Amaitu saioa (irten ikasle modutik)"
+
+msgid "Uzak Masaüstü"
+msgstr "Urruneko mahaigaina"
+
+msgid "Bağlı"
+msgstr "Konektatuta"
+
+msgid "Aranıyor…"
+msgstr "Bilatzen…"
+
+msgid "Ağ Ayarları"
+msgstr "Sarearen ezarpenak"
+
+msgid "Sistem tarafından yönetiliyor (NM dışı)"
+msgstr "Sistemak kudeatua (NM ez)"
+
+msgid "Bağlantıyı aç/kapat"
+msgstr "Konexioa piztu/itzali"
+
+msgid "Otomatik yeniden bağlan"
+msgstr "Berriro konektatu automatikoki"
+
+msgid "Ağ bulunamadı"
+msgstr "Ez da sarerik aurkitu"
+
+msgid "{} ağ bulundu"
+msgstr "{} sare aurkitu dira"
+
+msgid "Kilitli"
+msgstr "Babestua"
+
+msgid "Parola gerekli"
+msgstr "Pasahitza behar da"
+
+msgid "Parola girin"
+msgstr "Idatzi pasahitza"
+
+msgid "Cihaz bulunamadı"
+msgstr "Ez da gailurik aurkitu"
+
+msgid "Ses Çıkış Cihazı"
+msgstr "Soinu-irteerako gailua"
+
+msgid "Mikrofon Cihazı"
+msgstr "Mikrofono-gailua"
+
+msgid "Uzakel'e Bağlan"
+msgstr "Konektatu Uzakel-era"
+
+msgid "Uzakel daemon çalışmıyor"
+msgstr "Uzakel zerbitzua ez dago martxan"
+
+msgid "Eşleşmeleri unut"
+msgstr "Ahaztu parekatzeak"
+
+msgid "Eşleşmiş telefonlar unutuldu; yeniden eşleşmeleri gerekir."
+msgstr "Parekatutako telefonoak ahaztu dira; berriro parekatu behar dira."
+
+msgid "Eşleşmeler unutulamadı."
+msgstr "Ezin izan dira parekatzeak ahaztu."
+
+msgid "Bağlanıyor: {}…"
+msgstr "Konektatzen: {}…"
+
+msgid "Tek parmak sürükle → pencereyi taşı"
+msgstr "Arrastatu hatz batekin → mugitu leihoa"
+
+msgid "İki parmak çift dokun → tam ekran"
+msgstr "Ukitu birritan bi hatzekin → pantaila osoa"
+
+msgid "Üç parmak kaydır → çalışma alanı değiştir"
+msgstr "Irristatu hiru hatzekin → aldatu laneko eremua"
+
+msgid "İki parmakla 4 hızlı dokunuş → terminal aç"
+msgstr "4 ukitu azkar bi hatzekin → ireki terminala"
+
+msgid "Anladım"
+msgstr "Ulertuta"
+
+msgid "Hemen"
+msgstr "Orain"
+
+msgid "Tüm Ekran"
+msgstr "Pantaila osoa"
+
+msgid "Bölge"
+msgstr "Eremua"
+
+msgid "Çek"
+msgstr "Atera"
+
+msgid "Tümünü kapat"
+msgstr "Itxi dena"
+
+msgid "Öne Getir"
+msgstr "Ekarri aurrera"
+
+msgid "{}. alana taşı"
+msgstr "Eraman {}. eremura"
+
+msgid "Sabitlemeyi Kaldır"
+msgstr "Askatu"
+
+msgid "Sabitle"
+msgstr "Ainguratu"
+
+msgid "Çözünürlük"
+msgstr "Bereizmena"
+
+msgid "Yazı Tipi"
+msgstr "Letra-tipoa"
+
+msgid "İkon Seti"
+msgstr "Ikono-sorta"
+
+msgid "Duvar Kağıdı"
+msgstr "Horma-papera"
+
+msgid "Seçilmedi"
+msgstr "Hautatu gabe"
+
+msgid "Resim Yolu"
+msgstr "Irudiaren bidea"
+
+msgid "Bilgisayar Adı"
+msgstr "Ordenagailuaren izena"
+
+msgid "Otomatik Giriş"
+msgstr "Saio-hasiera automatikoa"
+
+msgid "Güvenlik"
+msgstr "Segurtasuna"
+
+msgid "Parola Değiştir"
+msgstr "Aldatu pasahitza"
+
+msgid "Giriş PIN'ini Değiştir"
+msgstr "Aldatu sarrerako PINa"
+
+msgid "Giriş PIN'i Belirle"
+msgstr "Ezarri sarrerako PINa"
+
+msgid "Belirlenmiş"
+msgstr "Ezarrita"
+
+msgid "Root Parolası Gerekli"
+msgstr "Root pasahitza behar da"
+
+msgid "Otomatik (en yüksek)"
+msgstr "Automatikoa (handiena)"
+
+msgid "Sistem Varsayılanı"
+msgstr "Sistemaren lehenetsia"
+
+msgid "Yeni açılanlarda geçerli"
+msgstr "Irekitzen diren berrietan"
+
+msgid "Dil kaydedilemedi"
+msgstr "Hizkuntza ez da gorde"
+
+msgid "Çözünürlük uygulanıyor…"
+msgstr "Bereizmena aplikatzen…"
+
+msgid "Yazı tipi uygulandı"
+msgstr "Letra-tipoa aplikatu da"
+
+msgid "İkon seti uygulandı"
+msgstr "Ikonoak aplikatu dira"
+
+msgid "Doğrulanıyor…"
+msgstr "Egiaztatzen…"
+
+msgid "Resim kaldırıldı"
+msgstr "Irudia kendu da"
+
+msgid "Resim yükleniyor…"
+msgstr "Irudia kargatzen…"
+
+msgid "Yeni Parolayı Onayla"
+msgstr "Berretsi pasahitz berria"
+
+msgid "Bilgisayar adı güncellendi"
+msgstr "Ordenagailuaren izena eguneratu da"
+
+msgid "Hata: değiştirilemedi"
+msgstr "Errorea: ez da aldatu"
+
+msgid "Otomatik giriş güncellendi"
+msgstr "Saio-hasiera automatikoa eguneratu da"
+
+msgid "Parola güncellendi"
+msgstr "Pasahitza eguneratu da"
+
+msgid "Hata: parola değiştirilemedi"
+msgstr "Errorea: pasahitza ez da aldatu"
+
+msgid "Resim uygulandı"
+msgstr "Irudia aplikatu da"
+
+msgid "Hata: resim yüklenemedi"
+msgstr "Errorea: irudia ez da kargatu"
+
+msgid "Resim Seç"
+msgstr "Hautatu irudia"
+
+msgid "Ana Dizin"
+msgstr "Karpeta nagusia"
+
+msgid "Üst Dizin"
+msgstr "Gurasoa"
+
+msgid "Yukarı"
+msgstr "Gora"
+
+msgid "Aşağı"
+msgstr "Behera"
+
+msgid "İzleniyor"
+msgstr "Behatzen"
+
+msgid "Açık@masaustu"
+msgstr "Piztuta"
+
+msgid "Açık|ağ"
+msgstr "Irekia"
+
+msgid "Parlaklık@masaustu"
+msgstr "Distira"
+
+msgid "Çıkış@masaustu"
+msgstr "Amaitu saioa"
+
+msgid "İleri@masaustu"
+msgstr "Hurrengoa"
+
+msgid "Küçült@masaustu"
+msgstr "Minimizatu"
+
+msgid "Görünüm@masaustu"
+msgstr "Itxura"
+
+msgid "Onayla@masaustu"
+msgstr "Berretsi"
+
+msgid "Yok@masaustu"
+msgstr "Ezarri gabe"
+
+msgid "Kapat|güç"
+msgstr "Itzali"
+
+msgid "Yeniden@masaustu"
+msgstr "Berrabiarazi"
+
+msgid "Bağlı  ·  %{}"
+msgstr "Konektatuta  ·  % {}"
+
+msgid "Bağlanamadı: {}"
+msgstr "Ezin izan da konektatu: {}"
+
+msgid "Yeni Parola"
+msgstr "Pasahitz berria"
+
+msgid "Yanlış parola"
+msgstr "Pasahitz okerra"

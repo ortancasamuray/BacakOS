@@ -17965,3 +17965,432 @@ msgstr "Optelspel"
 
 msgid "Kapat@turan"
 msgstr "Uitschakelen"
+
+msgid "{} çalıştırılamadı"
+msgstr "{} kon niet worden uitgevoerd"
+
+msgid "Bağlandı: {}"
+msgstr "Verbonden: {}"
+
+msgid "Parola yanlış"
+msgstr "Verkeerd wachtwoord"
+
+msgid "Wi-Fi arayüzü bulunamadı"
+msgstr "Geen wifi-interface gevonden"
+
+msgid "wpa_supplicant bağlantı soketi yok — Wi-Fi etkinleştirin"
+msgstr "Geen wpa_supplicant-socket — zet wifi aan"
+
+msgid "Ağ eklenemedi: {}"
+msgstr "Netwerk kon niet worden toegevoegd: {}"
+
+msgid "ağ aygıtı yok"
+msgstr "geen netwerkapparaat"
+
+msgid "{} Ocak"
+msgstr "{} januari"
+
+msgid "{} Şubat"
+msgstr "{} februari"
+
+msgid "{} Mart"
+msgstr "{} maart"
+
+msgid "{} Nisan"
+msgstr "{} april"
+
+msgid "{} Mayıs"
+msgstr "{} mei"
+
+msgid "{} Haziran"
+msgstr "{} juni"
+
+msgid "{} Temmuz"
+msgstr "{} juli"
+
+msgid "{} Ağustos"
+msgstr "{} augustus"
+
+msgid "{} Eylül"
+msgstr "{} september"
+
+msgid "{} Ekim"
+msgstr "{} oktober"
+
+msgid "{} Kasım"
+msgstr "{} november"
+
+msgid "{} Aralık"
+msgstr "{} december"
+
+msgid "{}, {}"
+msgstr "{} {}"
+
+msgid "Giriş PIN'i belirleyin"
+msgstr "Stel je pincode in"
+
+msgid "PIN'i yeniden girin"
+msgstr "Voer de pincode opnieuw in"
+
+msgid "6–8 rakam. Turan giriş ekranında parola yerine kullanılır."
+msgstr "6–8 cijfers. Vervangt het wachtwoord op het aanmeldscherm van Turan."
+
+msgid "Aynı PIN'i bir kez daha girin."
+msgstr "Voer dezelfde pincode nog een keer in."
+
+msgid "Bu uygulama öğrenci modunda kapalı."
+msgstr "Deze toepassing is niet beschikbaar in leerlingmodus."
+
+msgid "Uygulama başlatılamadı (bwrap kurulu mu?)."
+msgstr "De toepassing kon niet worden gestart (is bwrap geïnstalleerd?)."
+
+msgid "İzin verilmeyen bir pencere kapatıldı."
+msgstr "Een niet-toegestaan venster is gesloten."
+
+msgid "PIN 6 ile 8 rakam arasında olmalı."
+msgstr "De pincode moet 6 tot 8 cijfers hebben."
+
+msgid "Giriş PIN'i kaydedildi"
+msgstr "Pincode opgeslagen"
+
+msgid "Turan giriş ekranında \"PIN ile Giriş\" ile kullanabilirsiniz."
+msgstr "Je kunt hem gebruiken met \"Aanmelden met pincode\" op het aanmeldscherm van Turan."
+
+msgid "PIN kaydedilemedi."
+msgstr "De pincode kon niet worden opgeslagen."
+
+msgid "PIN'ler aynı değil, baştan girin."
+msgstr "De pincodes komen niet overeen, begin opnieuw."
+
+msgid "{} bulunamadı"
+msgstr "{} niet gevonden"
+
+msgid "geçersiz pair.json: {}"
+msgstr "ongeldige pair.json: {}"
+
+msgid "sunucu eşleşmeyi reddetti: PIN yanlış, çok fazla hatalı deneme (biraz bekleyin) ya da bilgisayara başka bir cihaz bağlı"
+msgstr "de server weigerde de koppeling: verkeerde pincode, te veel pogingen (wacht even) of er is een ander apparaat met de computer verbonden"
+
+msgid "eşleşme doğrulaması başarısız — yanlış PIN ya da güvenilmeyen bağlantı"
+msgstr "koppeling kon niet worden gecontroleerd — verkeerde pincode of onbetrouwbare verbinding"
+
+msgid "Bağlantı hatası: {}"
+msgstr "Verbindingsfout: {}"
+
+msgid "Bağlandı — {}x{}"
+msgstr "Verbonden — {}x{}"
+
+msgid "Oturum sonlandırıldı."
+msgstr "De sessie is beëindigd."
+
+msgid "Uygulamalar"
+msgstr "Toepassingen"
+
+msgid "Genel Bakış"
+msgstr "Overzicht"
+
+msgid "Ekran Görüntüsü"
+msgstr "Schermafbeelding"
+
+msgid "Ekran görüntüsü kaydedildi"
+msgstr "Schermafbeelding opgeslagen"
+
+msgid "Ekran görüntüsü alınamadı"
+msgstr "Schermafbeelding mislukt"
+
+msgid "{} (örn. {})"
+msgstr "{} (bijv. {})"
+
+msgid "Ağ geçidi"
+msgstr "Gateway"
+
+msgid "IP adresi"
+msgstr "IP-adres"
+
+msgid "Araçlar"
+msgstr "Hulpmiddelen"
+
+msgid "Uygulamalar içinde ara…"
+msgstr "Toepassingen zoeken…"
+
+msgid "Bağlı değil"
+msgstr "Niet verbonden"
+
+msgid "Karanlık Mod"
+msgstr "Donkere modus"
+
+msgid "Ses Çıkışı"
+msgstr "Geluidsuitvoer"
+
+msgid "Mikrofon"
+msgstr "Microfoon"
+
+msgid "Masaüstü Ayarları"
+msgstr "Bureaubladinstellingen"
+
+msgid "Çıkış (Öğrenci Modunu Kapat)"
+msgstr "Afmelden (leerlingmodus afsluiten)"
+
+msgid "Uzak Masaüstü"
+msgstr "Extern bureaublad"
+
+msgid "Bağlı"
+msgstr "Verbonden"
+
+msgid "Aranıyor…"
+msgstr "Zoeken…"
+
+msgid "Ağ Ayarları"
+msgstr "Netwerkinstellingen"
+
+msgid "Sistem tarafından yönetiliyor (NM dışı)"
+msgstr "Beheerd door het systeem (niet NM)"
+
+msgid "Bağlantıyı aç/kapat"
+msgstr "Verbinding aan/uit"
+
+msgid "Otomatik yeniden bağlan"
+msgstr "Automatisch opnieuw verbinden"
+
+msgid "Ağ bulunamadı"
+msgstr "Geen netwerken gevonden"
+
+msgid "{} ağ bulundu"
+msgstr "{} netwerken gevonden"
+
+msgid "Kilitli"
+msgstr "Beveiligd"
+
+msgid "Parola gerekli"
+msgstr "Wachtwoord vereist"
+
+msgid "Parola girin"
+msgstr "Voer het wachtwoord in"
+
+msgid "Cihaz bulunamadı"
+msgstr "Geen apparaat gevonden"
+
+msgid "Ses Çıkış Cihazı"
+msgstr "Apparaat voor geluidsuitvoer"
+
+msgid "Mikrofon Cihazı"
+msgstr "Microfoonapparaat"
+
+msgid "Uzakel'e Bağlan"
+msgstr "Verbinden met Uzakel"
+
+msgid "Uzakel daemon çalışmıyor"
+msgstr "De Uzakel-dienst draait niet"
+
+msgid "Eşleşmeleri unut"
+msgstr "Koppelingen vergeten"
+
+msgid "Eşleşmiş telefonlar unutuldu; yeniden eşleşmeleri gerekir."
+msgstr "De gekoppelde telefoons zijn vergeten; ze moeten opnieuw worden gekoppeld."
+
+msgid "Eşleşmeler unutulamadı."
+msgstr "De koppelingen konden niet worden vergeten."
+
+msgid "Bağlanıyor: {}…"
+msgstr "Verbinden: {}…"
+
+msgid "Tek parmak sürükle → pencereyi taşı"
+msgstr "Slepen met één vinger → venster verplaatsen"
+
+msgid "İki parmak çift dokun → tam ekran"
+msgstr "Dubbeltikken met twee vingers → volledig scherm"
+
+msgid "Üç parmak kaydır → çalışma alanı değiştir"
+msgstr "Vegen met drie vingers → ander werkblad"
+
+msgid "İki parmakla 4 hızlı dokunuş → terminal aç"
+msgstr "4 keer snel tikken met twee vingers → terminal openen"
+
+msgid "Anladım"
+msgstr "Begrepen"
+
+msgid "Hemen"
+msgstr "Nu"
+
+msgid "Tüm Ekran"
+msgstr "Hele scherm"
+
+msgid "Bölge"
+msgstr "Gebied"
+
+msgid "Çek"
+msgstr "Vastleggen"
+
+msgid "Tümünü kapat"
+msgstr "Alles sluiten"
+
+msgid "Öne Getir"
+msgstr "Naar voren halen"
+
+msgid "{}. alana taşı"
+msgstr "Naar werkblad {} verplaatsen"
+
+msgid "Sabitlemeyi Kaldır"
+msgstr "Losmaken"
+
+msgid "Sabitle"
+msgstr "Vastmaken"
+
+msgid "Çözünürlük"
+msgstr "Resolutie"
+
+msgid "Yazı Tipi"
+msgstr "Lettertype"
+
+msgid "İkon Seti"
+msgstr "Pictogrammenset"
+
+msgid "Duvar Kağıdı"
+msgstr "Achtergrond"
+
+msgid "Seçilmedi"
+msgstr "Niet gekozen"
+
+msgid "Resim Yolu"
+msgstr "Pad van afbeelding"
+
+msgid "Bilgisayar Adı"
+msgstr "Computernaam"
+
+msgid "Otomatik Giriş"
+msgstr "Automatisch aanmelden"
+
+msgid "Güvenlik"
+msgstr "Beveiliging"
+
+msgid "Parola Değiştir"
+msgstr "Wachtwoord wijzigen"
+
+msgid "Giriş PIN'ini Değiştir"
+msgstr "Pincode wijzigen"
+
+msgid "Giriş PIN'i Belirle"
+msgstr "Pincode instellen"
+
+msgid "Belirlenmiş"
+msgstr "Ingesteld"
+
+msgid "Root Parolası Gerekli"
+msgstr "Rootwachtwoord vereist"
+
+msgid "Otomatik (en yüksek)"
+msgstr "Automatisch (hoogste)"
+
+msgid "Sistem Varsayılanı"
+msgstr "Systeemstandaard"
+
+msgid "Yeni açılanlarda geçerli"
+msgstr "Geldt voor nieuw geopende"
+
+msgid "Dil kaydedilemedi"
+msgstr "Taal niet opgeslagen"
+
+msgid "Çözünürlük uygulanıyor…"
+msgstr "Resolutie wordt toegepast…"
+
+msgid "Yazı tipi uygulandı"
+msgstr "Lettertype toegepast"
+
+msgid "İkon seti uygulandı"
+msgstr "Pictogrammen toegepast"
+
+msgid "Doğrulanıyor…"
+msgstr "Controleren…"
+
+msgid "Resim kaldırıldı"
+msgstr "Afbeelding verwijderd"
+
+msgid "Resim yükleniyor…"
+msgstr "Afbeelding laden…"
+
+msgid "Yeni Parolayı Onayla"
+msgstr "Bevestig het nieuwe wachtwoord"
+
+msgid "Bilgisayar adı güncellendi"
+msgstr "Computernaam bijgewerkt"
+
+msgid "Hata: değiştirilemedi"
+msgstr "Fout: niet gewijzigd"
+
+msgid "Otomatik giriş güncellendi"
+msgstr "Automatisch aanmelden bijgewerkt"
+
+msgid "Parola güncellendi"
+msgstr "Wachtwoord bijgewerkt"
+
+msgid "Hata: parola değiştirilemedi"
+msgstr "Fout: wachtwoord niet gewijzigd"
+
+msgid "Resim uygulandı"
+msgstr "Afbeelding toegepast"
+
+msgid "Hata: resim yüklenemedi"
+msgstr "Fout: afbeelding niet geladen"
+
+msgid "Resim Seç"
+msgstr "Afbeelding kiezen"
+
+msgid "Ana Dizin"
+msgstr "Thuismap"
+
+msgid "Üst Dizin"
+msgstr "Bovenliggend"
+
+msgid "Yukarı"
+msgstr "Omhoog"
+
+msgid "Aşağı"
+msgstr "Omlaag"
+
+msgid "İzleniyor"
+msgstr "Wordt bekeken"
+
+msgid "Açık@masaustu"
+msgstr "Aan"
+
+msgid "Açık|ağ"
+msgstr "Open"
+
+msgid "Parlaklık@masaustu"
+msgstr "Helderheid"
+
+msgid "Çıkış@masaustu"
+msgstr "Afmelden"
+
+msgid "İleri@masaustu"
+msgstr "Volgende"
+
+msgid "Küçült@masaustu"
+msgstr "Minimaliseren"
+
+msgid "Görünüm@masaustu"
+msgstr "Weergave"
+
+msgid "Onayla@masaustu"
+msgstr "Bevestigen"
+
+msgid "Yok@masaustu"
+msgstr "Niet ingesteld"
+
+msgid "Kapat|güç"
+msgstr "Uitschakelen"
+
+msgid "Yeniden@masaustu"
+msgstr "Herstarten"
+
+msgid "Bağlı  ·  %{}"
+msgstr "Verbonden  ·  {}%"
+
+msgid "Bağlanamadı: {}"
+msgstr "Kan niet verbinden: {}"
+
+msgid "Yeni Parola"
+msgstr "Nieuw wachtwoord"
+
+msgid "Yanlış parola"
+msgstr "Verkeerd wachtwoord"

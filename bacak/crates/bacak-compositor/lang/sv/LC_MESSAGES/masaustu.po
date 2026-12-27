@@ -1,0 +1,588 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: sv\n"
+
+msgid "{} çalıştırılamadı"
+msgstr "{} kunde inte köras"
+
+msgid "Bağlandı: {}"
+msgstr "Ansluten: {}"
+
+msgid "Parola yanlış"
+msgstr "Fel lösenord"
+
+msgid "Bağlanılamadı"
+msgstr "Det gick inte att ansluta"
+
+msgid "Bağlanılamadı: {}"
+msgstr "Det gick inte att ansluta: {}"
+
+msgid "Wi-Fi arayüzü bulunamadı"
+msgstr "Inget wifi-gränssnitt hittades"
+
+msgid "wpa_supplicant bağlantı soketi yok — Wi-Fi etkinleştirin"
+msgstr "Ingen wpa_supplicant-socket — slå på wifi"
+
+msgid "Ağ eklenemedi: {}"
+msgstr "Nätverket kunde inte läggas till: {}"
+
+msgid "zaman aşımı"
+msgstr "tidsgränsen nådd"
+
+msgid "ağ aygıtı yok"
+msgstr "ingen nätverksenhet"
+
+msgid "Ayarlar"
+msgstr "Inställningar"
+
+msgid "Pazartesi"
+msgstr "Måndag"
+
+msgid "Salı"
+msgstr "Tisdag"
+
+msgid "Çarşamba"
+msgstr "Onsdag"
+
+msgid "Perşembe"
+msgstr "Torsdag"
+
+msgid "Cuma"
+msgstr "Fredag"
+
+msgid "Cumartesi"
+msgstr "Lördag"
+
+msgid "Pazar"
+msgstr "Söndag"
+
+msgid "{} Ocak"
+msgstr "{} januari"
+
+msgid "{} Şubat"
+msgstr "{} februari"
+
+msgid "{} Mart"
+msgstr "{} mars"
+
+msgid "{} Nisan"
+msgstr "{} april"
+
+msgid "{} Mayıs"
+msgstr "{} maj"
+
+msgid "{} Haziran"
+msgstr "{} juni"
+
+msgid "{} Temmuz"
+msgstr "{} juli"
+
+msgid "{} Ağustos"
+msgstr "{} augusti"
+
+msgid "{} Eylül"
+msgstr "{} september"
+
+msgid "{} Ekim"
+msgstr "{} oktober"
+
+msgid "{} Kasım"
+msgstr "{} november"
+
+msgid "{} Aralık"
+msgstr "{} december"
+
+msgid "{}, {}"
+msgstr "{} {}"
+
+msgid "Sil"
+msgstr "Ta bort"
+
+msgid "Tamam"
+msgstr "OK"
+
+msgid "İptal"
+msgstr "Avbryt"
+
+msgid "Giriş PIN'i belirleyin"
+msgstr "Ange en inloggnings-PIN"
+
+msgid "PIN'i yeniden girin"
+msgstr "Ange PIN-koden igen"
+
+msgid "6–8 rakam. Turan giriş ekranında parola yerine kullanılır."
+msgstr "6–8 siffror. Används i stället för lösenordet på Turans inloggningsskärm."
+
+msgid "Aynı PIN'i bir kez daha girin."
+msgstr "Ange samma PIN en gång till."
+
+msgid "Öğrenci Modu"
+msgstr "Elevläge"
+
+msgid "Bu uygulama öğrenci modunda kapalı."
+msgstr "Programmet är inte tillgängligt i elevläge."
+
+msgid "Uygulama başlatılamadı (bwrap kurulu mu?)."
+msgstr "Programmet kunde inte startas (är bwrap installerat?)."
+
+msgid "İzin verilmeyen bir pencere kapatıldı."
+msgstr "Ett otillåtet fönster stängdes."
+
+msgid "PIN 6 ile 8 rakam arasında olmalı."
+msgstr "PIN-koden måste ha 6 till 8 siffror."
+
+msgid "Giriş PIN'i kaydedildi"
+msgstr "Inloggnings-PIN sparad"
+
+msgid "Turan giriş ekranında \"PIN ile Giriş\" ile kullanabilirsiniz."
+msgstr "Du kan använda den med \"Logga in med PIN\" på Turans inloggningsskärm."
+
+msgid "PIN kaydedilemedi."
+msgstr "PIN-koden kunde inte sparas."
+
+msgid "PIN'ler aynı değil, baştan girin."
+msgstr "PIN-koderna stämmer inte överens, börja om."
+
+msgid "{} bulunamadı"
+msgstr "{} hittades inte"
+
+msgid "geçersiz pair.json: {}"
+msgstr "ogiltig pair.json: {}"
+
+msgid "sunucu eşleşmeyi reddetti: PIN yanlış, çok fazla hatalı deneme (biraz bekleyin) ya da bilgisayara başka bir cihaz bağlı"
+msgstr "servern nekade parkopplingen: fel PIN, för många försök (vänta en stund) eller så är en annan enhet ansluten till datorn"
+
+msgid "eşleşme doğrulaması başarısız — yanlış PIN ya da güvenilmeyen bağlantı"
+msgstr "parkopplingen kunde inte verifieras — fel PIN eller opålitlig anslutning"
+
+msgid "Bağlanıyor…"
+msgstr "Ansluter…"
+
+msgid "Bağlantı hatası: {}"
+msgstr "Anslutningsfel: {}"
+
+msgid "Bağlandı — {}x{}"
+msgstr "Ansluten — {}x{}"
+
+msgid "Oturum sonlandırıldı."
+msgstr "Sessionen avslutades."
+
+msgid "Kapat"
+msgstr "Stäng"
+
+msgid "Uygulamalar"
+msgstr "Program"
+
+msgid "Genel Bakış"
+msgstr "Översikt"
+
+msgid "Ekran Görüntüsü"
+msgstr "Skärmbild"
+
+msgid "Ekran görüntüsü kaydedildi"
+msgstr "Skärmbilden sparades"
+
+msgid "Ekran görüntüsü alınamadı"
+msgstr "Skärmbilden misslyckades"
+
+msgid "{} (örn. {})"
+msgstr "{} (t.ex. {})"
+
+msgid "Ağ geçidi"
+msgstr "Gateway"
+
+msgid "Statik IP"
+msgstr "Fast IP"
+
+msgid "IP adresi"
+msgstr "IP-adress"
+
+msgid "Kopyala"
+msgstr "Kopiera"
+
+msgid "Yapıştır"
+msgstr "Klistra in"
+
+msgid "Tümünü Seç"
+msgstr "Markera alla"
+
+msgid "Ara"
+msgstr "Sök"
+
+msgid "Tümü"
+msgstr "Alla"
+
+msgid "Sistem"
+msgstr "System"
+
+msgid "İnternet"
+msgstr "Internet"
+
+msgid "Medya"
+msgstr "Media"
+
+msgid "Ofis"
+msgstr "Kontor"
+
+msgid "Geliştirme"
+msgstr "Utveckling"
+
+msgid "Araçlar"
+msgstr "Verktyg"
+
+msgid "Eğitim"
+msgstr "Utbildning"
+
+msgid "Oyunlar"
+msgstr "Spel"
+
+msgid "Kategoriler"
+msgstr "Kategorier"
+
+msgid "Uygulamalar içinde ara…"
+msgstr "Sök program…"
+
+msgid "Açık"
+msgstr "På"
+
+msgid "Kapalı"
+msgstr "Av"
+
+msgid "Bağlı değil"
+msgstr "Inte ansluten"
+
+msgid "Karanlık Mod"
+msgstr "Mörkt läge"
+
+msgid "Ses Çıkışı"
+msgstr "Ljudutgång"
+
+msgid "Mikrofon"
+msgstr "Mikrofon"
+
+msgid "Parlaklık"
+msgstr "Ljusstyrka"
+
+msgid "Cihaz"
+msgstr "Enhet"
+
+msgid "Masaüstü Ayarları"
+msgstr "Skrivbordsinställningar"
+
+msgid "Çıkış (Öğrenci Modunu Kapat)"
+msgstr "Logga ut (avsluta elevläget)"
+
+msgid "Uzak Masaüstü"
+msgstr "Fjärrskrivbord"
+
+msgid "Yeniden"
+msgstr "Starta om"
+
+msgid "Çıkış"
+msgstr "Logga ut"
+
+msgid "Bağlı"
+msgstr "Ansluten"
+
+msgid "%{}"
+msgstr "{} %"
+
+msgid "Emin misiniz?"
+msgstr "Är du säker?"
+
+msgid "Aranıyor…"
+msgstr "Söker…"
+
+msgid "Ağ Ayarları"
+msgstr "Nätverksinställningar"
+
+msgid "Yükleniyor…"
+msgstr "Läser in…"
+
+msgid "Sistem tarafından yönetiliyor (NM dışı)"
+msgstr "Hanteras av systemet (inte NM)"
+
+msgid "Bağlantıyı aç/kapat"
+msgstr "Anslutning på/av"
+
+msgid "Otomatik yeniden bağlan"
+msgstr "Återanslut automatiskt"
+
+msgid "DHCP (otomatik)"
+msgstr "DHCP (automatiskt)"
+
+msgid "‹ Geri"
+msgstr "‹ Tillbaka"
+
+msgid "Ağ bulunamadı"
+msgstr "Inga nätverk hittades"
+
+msgid "{} ağ bulundu"
+msgstr "{} nätverk hittades"
+
+msgid "Kilitli"
+msgstr "Skyddat"
+
+msgid "Bağlı  ·  %{}"
+msgstr "Ansluten  ·  {} %"
+
+msgid "Parola gerekli"
+msgstr "Lösenord krävs"
+
+msgid "Parola"
+msgstr "Lösenord"
+
+msgid "Bağlan"
+msgstr "Anslut"
+
+msgid "Parola girin"
+msgstr "Ange lösenordet"
+
+msgid "Uygula"
+msgstr "Tillämpa"
+
+msgid "İleri"
+msgstr "Nästa"
+
+msgid "Cihaz bulunamadı"
+msgstr "Ingen enhet hittades"
+
+msgid "Ses Çıkış Cihazı"
+msgstr "Enhet för ljudutgång"
+
+msgid "Mikrofon Cihazı"
+msgstr "Mikrofonenhet"
+
+msgid "Uzakel'e Bağlan"
+msgstr "Anslut till Uzakel"
+
+msgid "Uzakel daemon çalışmıyor"
+msgstr "Uzakel-tjänsten körs inte"
+
+msgid "Eşleşmeleri unut"
+msgstr "Glöm parkopplingar"
+
+msgid "Eşleşmiş telefonlar unutuldu; yeniden eşleşmeleri gerekir."
+msgstr "De parkopplade telefonerna har glömts; de måste parkopplas igen."
+
+msgid "Eşleşmeler unutulamadı."
+msgstr "Parkopplingarna kunde inte glömmas."
+
+msgid "Bağlanıyor: {}…"
+msgstr "Ansluter: {}…"
+
+msgid "Tek parmak sürükle → pencereyi taşı"
+msgstr "Dra med ett finger → flytta fönstret"
+
+msgid "İki parmak çift dokun → tam ekran"
+msgstr "Dubbeltryck med två fingrar → helskärm"
+
+msgid "Üç parmak kaydır → çalışma alanı değiştir"
+msgstr "Svep med tre fingrar → byt arbetsyta"
+
+msgid "İki parmakla 4 hızlı dokunuş → terminal aç"
+msgstr "4 snabba tryck med två fingrar → öppna en terminal"
+
+msgid "Anladım"
+msgstr "Jag förstår"
+
+msgid "Hemen"
+msgstr "Nu"
+
+msgid "{} sn"
+msgstr "{} s"
+
+msgid "Tüm Ekran"
+msgstr "Hela skärmen"
+
+msgid "Pencere"
+msgstr "Fönster"
+
+msgid "Bölge"
+msgstr "Område"
+
+msgid "Gecikme"
+msgstr "Fördröjning"
+
+msgid "Çek"
+msgstr "Ta bild"
+
+msgid "Tümünü kapat"
+msgstr "Stäng alla"
+
+msgid "Öne Getir"
+msgstr "Lägg överst"
+
+msgid "Küçült"
+msgstr "Minimera"
+
+msgid "{}. alana taşı"
+msgstr "Flytta till arbetsyta {}"
+
+msgid "Sabitlemeyi Kaldır"
+msgstr "Lossa"
+
+msgid "Sabitle"
+msgstr "Fäst"
+
+msgid "Başlat"
+msgstr "Starta"
+
+msgid "Taranıyor…"
+msgstr "Söker igenom…"
+
+msgid "Kaydedilemedi: {}"
+msgstr "Det gick inte att spara: {}"
+
+msgid "Bağlanamadı: {}"
+msgstr "Det gick inte att ansluta: {}"
+
+msgid "Görünüm"
+msgstr "Utseende"
+
+msgid "Çözünürlük"
+msgstr "Upplösning"
+
+msgid "Yazı Tipi"
+msgstr "Typsnitt"
+
+msgid "Otomatik"
+msgstr "Automatisk"
+
+msgid "İkon Seti"
+msgstr "Ikontema"
+
+msgid "Sistem dili"
+msgstr "Systemspråk"
+
+msgid "Dil"
+msgstr "Språk"
+
+msgid "Duvar Kağıdı"
+msgstr "Bakgrundsbild"
+
+msgid "Seçilmedi"
+msgstr "Inte vald"
+
+msgid "Resim Yolu"
+msgstr "Bildens sökväg"
+
+msgid "Bilgisayar Adı"
+msgstr "Datornamn"
+
+msgid "Otomatik Giriş"
+msgstr "Automatisk inloggning"
+
+msgid "Güvenlik"
+msgstr "Säkerhet"
+
+msgid "Parola Değiştir"
+msgstr "Byt lösenord"
+
+msgid "Giriş PIN'ini Değiştir"
+msgstr "Byt inloggnings-PIN"
+
+msgid "Giriş PIN'i Belirle"
+msgstr "Ange inloggnings-PIN"
+
+msgid "Belirlenmiş"
+msgstr "Angiven"
+
+msgid "Yok"
+msgstr "Inte angiven"
+
+msgid "Root Parolası Gerekli"
+msgstr "Root-lösenord krävs"
+
+msgid "Onayla"
+msgstr "Bekräfta"
+
+msgid "Otomatik (en yüksek)"
+msgstr "Automatisk (högsta)"
+
+msgid "Sistem Varsayılanı"
+msgstr "Systemets standard"
+
+msgid "Yeni açılanlarda geçerli"
+msgstr "Gäller nyöppnade program"
+
+msgid "Dil kaydedilemedi"
+msgstr "Språket sparades inte"
+
+msgid "Çözünürlük uygulanıyor…"
+msgstr "Använder upplösningen…"
+
+msgid "Yazı tipi uygulandı"
+msgstr "Typsnittet används"
+
+msgid "İkon seti uygulandı"
+msgstr "Ikontemat används"
+
+msgid "Doğrulanıyor…"
+msgstr "Kontrollerar…"
+
+msgid "Resim kaldırıldı"
+msgstr "Bilden togs bort"
+
+msgid "Resim yükleniyor…"
+msgstr "Läser in bilden…"
+
+msgid "Yeni Parolayı Onayla"
+msgstr "Bekräfta nytt lösenord"
+
+msgid "Parolalar eşleşmiyor"
+msgstr "Lösenorden stämmer inte överens"
+
+msgid "Uygulanıyor…"
+msgstr "Tillämpar…"
+
+msgid "Yeni Parola"
+msgstr "Nytt lösenord"
+
+msgid "Yanlış parola"
+msgstr "Fel lösenord"
+
+msgid "Bilgisayar adı güncellendi"
+msgstr "Datornamnet uppdaterat"
+
+msgid "Hata: değiştirilemedi"
+msgstr "Fel: ändrades inte"
+
+msgid "Otomatik giriş güncellendi"
+msgstr "Automatisk inloggning uppdaterad"
+
+msgid "Parola güncellendi"
+msgstr "Lösenordet uppdaterat"
+
+msgid "Hata: parola değiştirilemedi"
+msgstr "Fel: lösenordet ändrades inte"
+
+msgid "Resim uygulandı"
+msgstr "Bilden används"
+
+msgid "Hata: resim yüklenemedi"
+msgstr "Fel: bilden lästes inte in"
+
+msgid "Resim Seç"
+msgstr "Välj bild"
+
+msgid "Ana Dizin"
+msgstr "Hemmapp"
+
+msgid "Üst Dizin"
+msgstr "Överordnad"
+
+msgid "Yukarı"
+msgstr "Upp"
+
+msgid "Aşağı"
+msgstr "Ner"
+
+msgid "İzleniyor"
+msgstr "Övervakas"
+
+msgid "Kapat|güç"
+msgstr "Stäng av"
+
+msgid "Açık|ağ"
+msgstr "Öppet"

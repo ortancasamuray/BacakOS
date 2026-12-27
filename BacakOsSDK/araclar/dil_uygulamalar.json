@@ -845,5 +845,21 @@
   "masaustu": [
    "sessions/bacak.desktop"
   ]
+ },
+ "masaustu": {
+  "dizin": "bacak/crates/bacak-compositor",
+  "po": "masaustu",
+  "kaynak": [
+   "src/**/*.rs"
+  ],
+  "tur": "bacak_dil",
+  "diller": "src/diller.rs",
+  "ek": [
+   "Kapat|güç",
+   "Açık|ağ",
+   "{}, {}",
+   "Bağlı  ·  %{}",
+   "%{}"
+  ]
  }
 }

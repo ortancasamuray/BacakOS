@@ -1,0 +1,588 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: gl\n"
+
+msgid "{} çalıştırılamadı"
+msgstr "Non se puido executar {}"
+
+msgid "Bağlandı: {}"
+msgstr "Conectado: {}"
+
+msgid "Parola yanlış"
+msgstr "Contrasinal incorrecto"
+
+msgid "Bağlanılamadı"
+msgstr "Non se puido conectar"
+
+msgid "Bağlanılamadı: {}"
+msgstr "Non se puido conectar: {}"
+
+msgid "Wi-Fi arayüzü bulunamadı"
+msgstr "Non se atopou ningunha interface wifi"
+
+msgid "wpa_supplicant bağlantı soketi yok — Wi-Fi etkinleştirin"
+msgstr "Non hai socket de wpa_supplicant: active a wifi"
+
+msgid "Ağ eklenemedi: {}"
+msgstr "Non se puido engadir a rede: {}"
+
+msgid "zaman aşımı"
+msgstr "tempo esgotado"
+
+msgid "ağ aygıtı yok"
+msgstr "sen dispositivo de rede"
+
+msgid "Ayarlar"
+msgstr "Axustes"
+
+msgid "Pazartesi"
+msgstr "Luns"
+
+msgid "Salı"
+msgstr "Martes"
+
+msgid "Çarşamba"
+msgstr "Mércores"
+
+msgid "Perşembe"
+msgstr "Xoves"
+
+msgid "Cuma"
+msgstr "Venres"
+
+msgid "Cumartesi"
+msgstr "Sábado"
+
+msgid "Pazar"
+msgstr "Domingo"
+
+msgid "{} Ocak"
+msgstr "{} de xaneiro"
+
+msgid "{} Şubat"
+msgstr "{} de febreiro"
+
+msgid "{} Mart"
+msgstr "{} de marzo"
+
+msgid "{} Nisan"
+msgstr "{} de abril"
+
+msgid "{} Mayıs"
+msgstr "{} de maio"
+
+msgid "{} Haziran"
+msgstr "{} de xuño"
+
+msgid "{} Temmuz"
+msgstr "{} de xullo"
+
+msgid "{} Ağustos"
+msgstr "{} de agosto"
+
+msgid "{} Eylül"
+msgstr "{} de setembro"
+
+msgid "{} Ekim"
+msgstr "{} de outubro"
+
+msgid "{} Kasım"
+msgstr "{} de novembro"
+
+msgid "{} Aralık"
+msgstr "{} de decembro"
+
+msgid "{}, {}"
+msgstr "{}, {}"
+
+msgid "Sil"
+msgstr "Eliminar"
+
+msgid "Tamam"
+msgstr "Aceptar"
+
+msgid "İptal"
+msgstr "Cancelar"
+
+msgid "Giriş PIN'i belirleyin"
+msgstr "Defina o PIN de acceso"
+
+msgid "PIN'i yeniden girin"
+msgstr "Volva escribir o PIN"
+
+msgid "6–8 rakam. Turan giriş ekranında parola yerine kullanılır."
+msgstr "De 6 a 8 cifras. Substitúe o contrasinal na pantalla de acceso de Turan."
+
+msgid "Aynı PIN'i bir kez daha girin."
+msgstr "Escriba o mesmo PIN outra vez."
+
+msgid "Öğrenci Modu"
+msgstr "Modo de alumno"
+
+msgid "Bu uygulama öğrenci modunda kapalı."
+msgstr "Esta aplicación non está dispoñible no modo de alumno."
+
+msgid "Uygulama başlatılamadı (bwrap kurulu mu?)."
+msgstr "Non se puido iniciar a aplicación (está instalado bwrap?)."
+
+msgid "İzin verilmeyen bir pencere kapatıldı."
+msgstr "Pechouse unha xanela non permitida."
+
+msgid "PIN 6 ile 8 rakam arasında olmalı."
+msgstr "O PIN debe ter de 6 a 8 cifras."
+
+msgid "Giriş PIN'i kaydedildi"
+msgstr "PIN de acceso gardado"
+
+msgid "Turan giriş ekranında \"PIN ile Giriş\" ile kullanabilirsiniz."
+msgstr "Pode usalo con «Entrar con PIN» na pantalla de acceso de Turan."
+
+msgid "PIN kaydedilemedi."
+msgstr "Non se puido gardar o PIN."
+
+msgid "PIN'ler aynı değil, baştan girin."
+msgstr "Os PIN non coinciden, comece de novo."
+
+msgid "{} bulunamadı"
+msgstr "Non se atopou {}"
+
+msgid "geçersiz pair.json: {}"
+msgstr "pair.json non válido: {}"
+
+msgid "sunucu eşleşmeyi reddetti: PIN yanlış, çok fazla hatalı deneme (biraz bekleyin) ya da bilgisayara başka bir cihaz bağlı"
+msgstr "o servidor rexeitou o emparellamento: PIN incorrecto, demasiados intentos (agarde un pouco) ou outro dispositivo está conectado ao computador"
+
+msgid "eşleşme doğrulaması başarısız — yanlış PIN ya da güvenilmeyen bağlantı"
+msgstr "non se puido verificar o emparellamento: PIN incorrecto ou conexión non fiable"
+
+msgid "Bağlanıyor…"
+msgstr "Conectando…"
+
+msgid "Bağlantı hatası: {}"
+msgstr "Erro de conexión: {}"
+
+msgid "Bağlandı — {}x{}"
+msgstr "Conectado: {}x{}"
+
+msgid "Oturum sonlandırıldı."
+msgstr "A sesión rematou."
+
+msgid "Kapat"
+msgstr "Pechar"
+
+msgid "Uygulamalar"
+msgstr "Aplicacións"
+
+msgid "Genel Bakış"
+msgstr "Vista xeral"
+
+msgid "Ekran Görüntüsü"
+msgstr "Captura de pantalla"
+
+msgid "Ekran görüntüsü kaydedildi"
+msgstr "Captura de pantalla gardada"
+
+msgid "Ekran görüntüsü alınamadı"
+msgstr "Non se puido capturar a pantalla"
+
+msgid "{} (örn. {})"
+msgstr "{} (p. ex., {})"
+
+msgid "Ağ geçidi"
+msgstr "Pasarela"
+
+msgid "Statik IP"
+msgstr "IP fixa"
+
+msgid "IP adresi"
+msgstr "Enderezo IP"
+
+msgid "Kopyala"
+msgstr "Copiar"
+
+msgid "Yapıştır"
+msgstr "Pegar"
+
+msgid "Tümünü Seç"
+msgstr "Seleccionar todo"
+
+msgid "Ara"
+msgstr "Buscar"
+
+msgid "Tümü"
+msgstr "Todo"
+
+msgid "Sistem"
+msgstr "Sistema"
+
+msgid "İnternet"
+msgstr "Internet"
+
+msgid "Medya"
+msgstr "Multimedia"
+
+msgid "Ofis"
+msgstr "Oficina"
+
+msgid "Geliştirme"
+msgstr "Desenvolvemento"
+
+msgid "Araçlar"
+msgstr "Ferramentas"
+
+msgid "Eğitim"
+msgstr "Educación"
+
+msgid "Oyunlar"
+msgstr "Xogos"
+
+msgid "Kategoriler"
+msgstr "Categorías"
+
+msgid "Uygulamalar içinde ara…"
+msgstr "Buscar aplicacións…"
+
+msgid "Açık"
+msgstr "Activado"
+
+msgid "Kapalı"
+msgstr "Desactivado"
+
+msgid "Bağlı değil"
+msgstr "Sen conexión"
+
+msgid "Karanlık Mod"
+msgstr "Modo escuro"
+
+msgid "Ses Çıkışı"
+msgstr "Saída de son"
+
+msgid "Mikrofon"
+msgstr "Micrófono"
+
+msgid "Parlaklık"
+msgstr "Brillo"
+
+msgid "Cihaz"
+msgstr "Dispositivo"
+
+msgid "Masaüstü Ayarları"
+msgstr "Axustes do escritorio"
+
+msgid "Çıkış (Öğrenci Modunu Kapat)"
+msgstr "Pechar sesión (saír do modo de alumno)"
+
+msgid "Uzak Masaüstü"
+msgstr "Escritorio remoto"
+
+msgid "Yeniden"
+msgstr "Reiniciar"
+
+msgid "Çıkış"
+msgstr "Pechar sesión"
+
+msgid "Bağlı"
+msgstr "Conectado"
+
+msgid "%{}"
+msgstr "{} %"
+
+msgid "Emin misiniz?"
+msgstr "Seguro?"
+
+msgid "Aranıyor…"
+msgstr "Buscando…"
+
+msgid "Ağ Ayarları"
+msgstr "Axustes de rede"
+
+msgid "Yükleniyor…"
+msgstr "Cargando…"
+
+msgid "Sistem tarafından yönetiliyor (NM dışı)"
+msgstr "Xestionado polo sistema (non NM)"
+
+msgid "Bağlantıyı aç/kapat"
+msgstr "Activar ou cortar a conexión"
+
+msgid "Otomatik yeniden bağlan"
+msgstr "Reconectar automaticamente"
+
+msgid "DHCP (otomatik)"
+msgstr "DHCP (automático)"
+
+msgid "‹ Geri"
+msgstr "‹ Atrás"
+
+msgid "Ağ bulunamadı"
+msgstr "Non se atoparon redes"
+
+msgid "{} ağ bulundu"
+msgstr "{} redes atopadas"
+
+msgid "Kilitli"
+msgstr "Protexida"
+
+msgid "Bağlı  ·  %{}"
+msgstr "Conectado  ·  {} %"
+
+msgid "Parola gerekli"
+msgstr "Cómpre o contrasinal"
+
+msgid "Parola"
+msgstr "Contrasinal"
+
+msgid "Bağlan"
+msgstr "Conectar"
+
+msgid "Parola girin"
+msgstr "Escriba o contrasinal"
+
+msgid "Uygula"
+msgstr "Aplicar"
+
+msgid "İleri"
+msgstr "Seguinte"
+
+msgid "Cihaz bulunamadı"
+msgstr "Non se atopou ningún dispositivo"
+
+msgid "Ses Çıkış Cihazı"
+msgstr "Dispositivo de saída de son"
+
+msgid "Mikrofon Cihazı"
+msgstr "Dispositivo de micrófono"
+
+msgid "Uzakel'e Bağlan"
+msgstr "Conectar con Uzakel"
+
+msgid "Uzakel daemon çalışmıyor"
+msgstr "O servizo Uzakel non está en marcha"
+
+msgid "Eşleşmeleri unut"
+msgstr "Esquecer emparellamentos"
+
+msgid "Eşleşmiş telefonlar unutuldu; yeniden eşleşmeleri gerekir."
+msgstr "Esquecéronse os teléfonos emparellados; terán que emparellarse de novo."
+
+msgid "Eşleşmeler unutulamadı."
+msgstr "Non se puideron esquecer os emparellamentos."
+
+msgid "Bağlanıyor: {}…"
+msgstr "Conectando: {}…"
+
+msgid "Tek parmak sürükle → pencereyi taşı"
+msgstr "Arrastrar cun dedo → mover a xanela"
+
+msgid "İki parmak çift dokun → tam ekran"
+msgstr "Tocar dúas veces con dous dedos → pantalla completa"
+
+msgid "Üç parmak kaydır → çalışma alanı değiştir"
+msgstr "Esvarar con tres dedos → cambiar de espazo de traballo"
+
+msgid "İki parmakla 4 hızlı dokunuş → terminal aç"
+msgstr "4 toques rápidos con dous dedos → abrir un terminal"
+
+msgid "Anladım"
+msgstr "Entendido"
+
+msgid "Hemen"
+msgstr "Agora"
+
+msgid "{} sn"
+msgstr "{} s"
+
+msgid "Tüm Ekran"
+msgstr "Toda a pantalla"
+
+msgid "Pencere"
+msgstr "Xanela"
+
+msgid "Bölge"
+msgstr "Zona"
+
+msgid "Gecikme"
+msgstr "Atraso"
+
+msgid "Çek"
+msgstr "Capturar"
+
+msgid "Tümünü kapat"
+msgstr "Pechar todo"
+
+msgid "Öne Getir"
+msgstr "Traer á fronte"
+
+msgid "Küçült"
+msgstr "Minimizar"
+
+msgid "{}. alana taşı"
+msgstr "Mover ao espazo {}"
+
+msgid "Sabitlemeyi Kaldır"
+msgstr "Desancorar"
+
+msgid "Sabitle"
+msgstr "Ancorar"
+
+msgid "Başlat"
+msgstr "Iniciar"
+
+msgid "Taranıyor…"
+msgstr "Revisando…"
+
+msgid "Kaydedilemedi: {}"
+msgstr "Non se puido gardar: {}"
+
+msgid "Bağlanamadı: {}"
+msgstr "Non se puido conectar: {}"
+
+msgid "Görünüm"
+msgstr "Aparencia"
+
+msgid "Çözünürlük"
+msgstr "Resolución"
+
+msgid "Yazı Tipi"
+msgstr "Tipo de letra"
+
+msgid "Otomatik"
+msgstr "Automático"
+
+msgid "İkon Seti"
+msgstr "Conxunto de iconas"
+
+msgid "Sistem dili"
+msgstr "Idioma do sistema"
+
+msgid "Dil"
+msgstr "Lingua"
+
+msgid "Duvar Kağıdı"
+msgstr "Fondo de pantalla"
+
+msgid "Seçilmedi"
+msgstr "Sen escoller"
+
+msgid "Resim Yolu"
+msgstr "Ruta da imaxe"
+
+msgid "Bilgisayar Adı"
+msgstr "Nome do computador"
+
+msgid "Otomatik Giriş"
+msgstr "Inicio de sesión automático"
+
+msgid "Güvenlik"
+msgstr "Seguridade"
+
+msgid "Parola Değiştir"
+msgstr "Cambiar contrasinal"
+
+msgid "Giriş PIN'ini Değiştir"
+msgstr "Cambiar PIN de acceso"
+
+msgid "Giriş PIN'i Belirle"
+msgstr "Definir PIN de acceso"
+
+msgid "Belirlenmiş"
+msgstr "Definido"
+
+msgid "Yok"
+msgstr "Sen definir"
+
+msgid "Root Parolası Gerekli"
+msgstr "Cómpre o contrasinal de root"
+
+msgid "Onayla"
+msgstr "Confirmar"
+
+msgid "Otomatik (en yüksek)"
+msgstr "Automática (a máis alta)"
+
+msgid "Sistem Varsayılanı"
+msgstr "Predeterminado do sistema"
+
+msgid "Yeni açılanlarda geçerli"
+msgstr "Para o que se abra agora"
+
+msgid "Dil kaydedilemedi"
+msgstr "Idioma non gardado"
+
+msgid "Çözünürlük uygulanıyor…"
+msgstr "Aplicando a resolución…"
+
+msgid "Yazı tipi uygulandı"
+msgstr "Tipo de letra aplicado"
+
+msgid "İkon seti uygulandı"
+msgstr "Iconas aplicadas"
+
+msgid "Doğrulanıyor…"
+msgstr "Comprobando…"
+
+msgid "Resim kaldırıldı"
+msgstr "Imaxe retirada"
+
+msgid "Resim yükleniyor…"
+msgstr "Cargando a imaxe…"
+
+msgid "Yeni Parolayı Onayla"
+msgstr "Confirme o novo contrasinal"
+
+msgid "Parolalar eşleşmiyor"
+msgstr "Os contrasinais non coinciden"
+
+msgid "Uygulanıyor…"
+msgstr "Aplicando…"
+
+msgid "Yeni Parola"
+msgstr "Contrasinal novo"
+
+msgid "Yanlış parola"
+msgstr "Contrasinal incorrecto"
+
+msgid "Bilgisayar adı güncellendi"
+msgstr "Nome do computador actualizado"
+
+msgid "Hata: değiştirilemedi"
+msgstr "Erro: non se cambiou"
+
+msgid "Otomatik giriş güncellendi"
+msgstr "Inicio automático actualizado"
+
+msgid "Parola güncellendi"
+msgstr "Contrasinal actualizado"
+
+msgid "Hata: parola değiştirilemedi"
+msgstr "Erro: contrasinal non cambiado"
+
+msgid "Resim uygulandı"
+msgstr "Imaxe aplicada"
+
+msgid "Hata: resim yüklenemedi"
+msgstr "Erro: imaxe non cargada"
+
+msgid "Resim Seç"
+msgstr "Escoller imaxe"
+
+msgid "Ana Dizin"
+msgstr "Cartafol persoal"
+
+msgid "Üst Dizin"
+msgstr "Superior"
+
+msgid "Yukarı"
+msgstr "Arriba"
+
+msgid "Aşağı"
+msgstr "Abaixo"
+
+msgid "İzleniyor"
+msgstr "En observación"
+
+msgid "Kapat|güç"
+msgstr "Apagar"
+
+msgid "Açık|ağ"
+msgstr "Aberta"

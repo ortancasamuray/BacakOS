@@ -17971,3 +17971,432 @@ msgstr "Игра «Сложение»"
 
 msgid "Kapat@turan"
 msgstr "Выключить"
+
+msgid "{} çalıştırılamadı"
+msgstr "Не удалось запустить {}"
+
+msgid "Bağlandı: {}"
+msgstr "Подключено: {}"
+
+msgid "Parola yanlış"
+msgstr "Неверный пароль"
+
+msgid "Wi-Fi arayüzü bulunamadı"
+msgstr "Интерфейс Wi-Fi не найден"
+
+msgid "wpa_supplicant bağlantı soketi yok — Wi-Fi etkinleştirin"
+msgstr "Нет сокета wpa_supplicant — включите Wi-Fi"
+
+msgid "Ağ eklenemedi: {}"
+msgstr "Не удалось добавить сеть: {}"
+
+msgid "ağ aygıtı yok"
+msgstr "нет сетевого устройства"
+
+msgid "{} Ocak"
+msgstr "{} января"
+
+msgid "{} Şubat"
+msgstr "{} февраля"
+
+msgid "{} Mart"
+msgstr "{} марта"
+
+msgid "{} Nisan"
+msgstr "{} апреля"
+
+msgid "{} Mayıs"
+msgstr "{} мая"
+
+msgid "{} Haziran"
+msgstr "{} июня"
+
+msgid "{} Temmuz"
+msgstr "{} июля"
+
+msgid "{} Ağustos"
+msgstr "{} августа"
+
+msgid "{} Eylül"
+msgstr "{} сентября"
+
+msgid "{} Ekim"
+msgstr "{} октября"
+
+msgid "{} Kasım"
+msgstr "{} ноября"
+
+msgid "{} Aralık"
+msgstr "{} декабря"
+
+msgid "{}, {}"
+msgstr "{}, {}"
+
+msgid "Giriş PIN'i belirleyin"
+msgstr "Задайте PIN для входа"
+
+msgid "PIN'i yeniden girin"
+msgstr "Введите PIN ещё раз"
+
+msgid "6–8 rakam. Turan giriş ekranında parola yerine kullanılır."
+msgstr "6–8 цифр. Заменяет пароль на экране входа Turan."
+
+msgid "Aynı PIN'i bir kez daha girin."
+msgstr "Введите тот же PIN ещё раз."
+
+msgid "Bu uygulama öğrenci modunda kapalı."
+msgstr "Это приложение недоступно в режиме ученика."
+
+msgid "Uygulama başlatılamadı (bwrap kurulu mu?)."
+msgstr "Не удалось запустить приложение (установлен ли bwrap?)."
+
+msgid "İzin verilmeyen bir pencere kapatıldı."
+msgstr "Неразрешённое окно было закрыто."
+
+msgid "PIN 6 ile 8 rakam arasında olmalı."
+msgstr "PIN должен содержать от 6 до 8 цифр."
+
+msgid "Giriş PIN'i kaydedildi"
+msgstr "PIN для входа сохранён"
+
+msgid "Turan giriş ekranında \"PIN ile Giriş\" ile kullanabilirsiniz."
+msgstr "Используйте его через «Войти по PIN» на экране входа Turan."
+
+msgid "PIN kaydedilemedi."
+msgstr "Не удалось сохранить PIN."
+
+msgid "PIN'ler aynı değil, baştan girin."
+msgstr "PIN не совпадают, начните заново."
+
+msgid "{} bulunamadı"
+msgstr "Не найдено: {}"
+
+msgid "geçersiz pair.json: {}"
+msgstr "неверный pair.json: {}"
+
+msgid "sunucu eşleşmeyi reddetti: PIN yanlış, çok fazla hatalı deneme (biraz bekleyin) ya da bilgisayara başka bir cihaz bağlı"
+msgstr "сервер отклонил сопряжение: неверный PIN, слишком много попыток (подождите немного) или к компьютеру подключено другое устройство"
+
+msgid "eşleşme doğrulaması başarısız — yanlış PIN ya da güvenilmeyen bağlantı"
+msgstr "не удалось проверить сопряжение — неверный PIN или ненадёжное соединение"
+
+msgid "Bağlantı hatası: {}"
+msgstr "Ошибка соединения: {}"
+
+msgid "Bağlandı — {}x{}"
+msgstr "Подключено — {}x{}"
+
+msgid "Oturum sonlandırıldı."
+msgstr "Сеанс завершён."
+
+msgid "Uygulamalar"
+msgstr "Приложения"
+
+msgid "Genel Bakış"
+msgstr "Обзор"
+
+msgid "Ekran Görüntüsü"
+msgstr "Снимок экрана"
+
+msgid "Ekran görüntüsü kaydedildi"
+msgstr "Снимок экрана сохранён"
+
+msgid "Ekran görüntüsü alınamadı"
+msgstr "Не удалось сделать снимок экрана"
+
+msgid "{} (örn. {})"
+msgstr "{} (напр., {})"
+
+msgid "Ağ geçidi"
+msgstr "Шлюз"
+
+msgid "IP adresi"
+msgstr "IP-адрес"
+
+msgid "Araçlar"
+msgstr "Инструменты"
+
+msgid "Uygulamalar içinde ara…"
+msgstr "Поиск приложений…"
+
+msgid "Bağlı değil"
+msgstr "Не подключено"
+
+msgid "Karanlık Mod"
+msgstr "Тёмный режим"
+
+msgid "Ses Çıkışı"
+msgstr "Вывод звука"
+
+msgid "Mikrofon"
+msgstr "Микрофон"
+
+msgid "Masaüstü Ayarları"
+msgstr "Настройки рабочего стола"
+
+msgid "Çıkış (Öğrenci Modunu Kapat)"
+msgstr "Выйти (завершить режим ученика)"
+
+msgid "Uzak Masaüstü"
+msgstr "Удалённый рабочий стол"
+
+msgid "Bağlı"
+msgstr "Подключено"
+
+msgid "Aranıyor…"
+msgstr "Поиск…"
+
+msgid "Ağ Ayarları"
+msgstr "Настройки сети"
+
+msgid "Sistem tarafından yönetiliyor (NM dışı)"
+msgstr "Управляется системой (не NM)"
+
+msgid "Bağlantıyı aç/kapat"
+msgstr "Включить/отключить соединение"
+
+msgid "Otomatik yeniden bağlan"
+msgstr "Подключаться автоматически"
+
+msgid "Ağ bulunamadı"
+msgstr "Сети не найдены"
+
+msgid "{} ağ bulundu"
+msgstr "Найдено сетей: {}"
+
+msgid "Kilitli"
+msgstr "Защищённая"
+
+msgid "Parola gerekli"
+msgstr "Нужен пароль"
+
+msgid "Parola girin"
+msgstr "Введите пароль"
+
+msgid "Cihaz bulunamadı"
+msgstr "Устройство не найдено"
+
+msgid "Ses Çıkış Cihazı"
+msgstr "Устройство вывода звука"
+
+msgid "Mikrofon Cihazı"
+msgstr "Устройство микрофона"
+
+msgid "Uzakel'e Bağlan"
+msgstr "Подключиться к Uzakel"
+
+msgid "Uzakel daemon çalışmıyor"
+msgstr "Служба Uzakel не запущена"
+
+msgid "Eşleşmeleri unut"
+msgstr "Забыть сопряжения"
+
+msgid "Eşleşmiş telefonlar unutuldu; yeniden eşleşmeleri gerekir."
+msgstr "Сопряжённые телефоны забыты; их нужно подключить заново."
+
+msgid "Eşleşmeler unutulamadı."
+msgstr "Не удалось забыть сопряжения."
+
+msgid "Bağlanıyor: {}…"
+msgstr "Подключение: {}…"
+
+msgid "Tek parmak sürükle → pencereyi taşı"
+msgstr "Потяните одним пальцем → переместить окно"
+
+msgid "İki parmak çift dokun → tam ekran"
+msgstr "Дважды коснитесь двумя пальцами → полный экран"
+
+msgid "Üç parmak kaydır → çalışma alanı değiştir"
+msgstr "Проведите тремя пальцами → сменить рабочую область"
+
+msgid "İki parmakla 4 hızlı dokunuş → terminal aç"
+msgstr "4 быстрых касания двумя пальцами → открыть терминал"
+
+msgid "Anladım"
+msgstr "Понятно"
+
+msgid "Hemen"
+msgstr "Сразу"
+
+msgid "Tüm Ekran"
+msgstr "Весь экран"
+
+msgid "Bölge"
+msgstr "Область"
+
+msgid "Çek"
+msgstr "Снять"
+
+msgid "Tümünü kapat"
+msgstr "Закрыть все"
+
+msgid "Öne Getir"
+msgstr "На передний план"
+
+msgid "{}. alana taşı"
+msgstr "Переместить в область {}"
+
+msgid "Sabitlemeyi Kaldır"
+msgstr "Открепить"
+
+msgid "Sabitle"
+msgstr "Закрепить"
+
+msgid "Çözünürlük"
+msgstr "Разрешение"
+
+msgid "Yazı Tipi"
+msgstr "Шрифт"
+
+msgid "İkon Seti"
+msgstr "Набор значков"
+
+msgid "Duvar Kağıdı"
+msgstr "Обои"
+
+msgid "Seçilmedi"
+msgstr "Не выбрано"
+
+msgid "Resim Yolu"
+msgstr "Путь к изображению"
+
+msgid "Bilgisayar Adı"
+msgstr "Имя компьютера"
+
+msgid "Otomatik Giriş"
+msgstr "Автоматический вход"
+
+msgid "Güvenlik"
+msgstr "Безопасность"
+
+msgid "Parola Değiştir"
+msgstr "Сменить пароль"
+
+msgid "Giriş PIN'ini Değiştir"
+msgstr "Сменить PIN для входа"
+
+msgid "Giriş PIN'i Belirle"
+msgstr "Задать PIN для входа"
+
+msgid "Belirlenmiş"
+msgstr "Задан"
+
+msgid "Root Parolası Gerekli"
+msgstr "Нужен пароль root"
+
+msgid "Otomatik (en yüksek)"
+msgstr "Автоматически (наибольшее)"
+
+msgid "Sistem Varsayılanı"
+msgstr "По умолчанию"
+
+msgid "Yeni açılanlarda geçerli"
+msgstr "Для вновь открытых"
+
+msgid "Dil kaydedilemedi"
+msgstr "Язык не сохранён"
+
+msgid "Çözünürlük uygulanıyor…"
+msgstr "Применение разрешения…"
+
+msgid "Yazı tipi uygulandı"
+msgstr "Шрифт применён"
+
+msgid "İkon seti uygulandı"
+msgstr "Значки применены"
+
+msgid "Doğrulanıyor…"
+msgstr "Проверка…"
+
+msgid "Resim kaldırıldı"
+msgstr "Изображение убрано"
+
+msgid "Resim yükleniyor…"
+msgstr "Загрузка изображения…"
+
+msgid "Yeni Parolayı Onayla"
+msgstr "Подтвердите новый пароль"
+
+msgid "Bilgisayar adı güncellendi"
+msgstr "Имя компьютера изменено"
+
+msgid "Hata: değiştirilemedi"
+msgstr "Ошибка: не изменено"
+
+msgid "Otomatik giriş güncellendi"
+msgstr "Автоматический вход изменён"
+
+msgid "Parola güncellendi"
+msgstr "Пароль изменён"
+
+msgid "Hata: parola değiştirilemedi"
+msgstr "Ошибка: пароль не изменён"
+
+msgid "Resim uygulandı"
+msgstr "Изображение применено"
+
+msgid "Hata: resim yüklenemedi"
+msgstr "Ошибка: изображение не загружено"
+
+msgid "Resim Seç"
+msgstr "Выбор изображения"
+
+msgid "Ana Dizin"
+msgstr "Домашняя"
+
+msgid "Üst Dizin"
+msgstr "Выше"
+
+msgid "Yukarı"
+msgstr "Вверх"
+
+msgid "Aşağı"
+msgstr "Вниз"
+
+msgid "İzleniyor"
+msgstr "Идёт наблюдение"
+
+msgid "Açık@masaustu"
+msgstr "Вкл."
+
+msgid "Açık|ağ"
+msgstr "Открытая"
+
+msgid "Parlaklık@masaustu"
+msgstr "Яркость"
+
+msgid "Çıkış@masaustu"
+msgstr "Выйти"
+
+msgid "İleri@masaustu"
+msgstr "Далее"
+
+msgid "Küçült@masaustu"
+msgstr "Свернуть"
+
+msgid "Görünüm@masaustu"
+msgstr "Внешний вид"
+
+msgid "Onayla@masaustu"
+msgstr "Подтвердить"
+
+msgid "Yok@masaustu"
+msgstr "Не задан"
+
+msgid "Kapat|güç"
+msgstr "Выключить"
+
+msgid "Yeniden@masaustu"
+msgstr "Перезагрузить"
+
+msgid "Bağlı  ·  %{}"
+msgstr "Подключено  ·  {} %"
+
+msgid "Bağlanamadı: {}"
+msgstr "Не удалось подключиться: {}"
+
+msgid "Yeni Parola"
+msgstr "Новый пароль"
+
+msgid "Yanlış parola"
+msgstr "Неверный пароль"

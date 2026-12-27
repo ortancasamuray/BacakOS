@@ -17974,3 +17974,432 @@ msgstr "Гра «Додавання»"
 
 msgid "Kapat@turan"
 msgstr "Вимкнути"
+
+msgid "{} çalıştırılamadı"
+msgstr "Не вдалося запустити {}"
+
+msgid "Bağlandı: {}"
+msgstr "Під'єднано: {}"
+
+msgid "Parola yanlış"
+msgstr "Неправильний пароль"
+
+msgid "Wi-Fi arayüzü bulunamadı"
+msgstr "Інтерфейс Wi-Fi не знайдено"
+
+msgid "wpa_supplicant bağlantı soketi yok — Wi-Fi etkinleştirin"
+msgstr "Немає сокета wpa_supplicant — увімкніть Wi-Fi"
+
+msgid "Ağ eklenemedi: {}"
+msgstr "Не вдалося додати мережу: {}"
+
+msgid "ağ aygıtı yok"
+msgstr "немає мережевого пристрою"
+
+msgid "{} Ocak"
+msgstr "{} січня"
+
+msgid "{} Şubat"
+msgstr "{} лютого"
+
+msgid "{} Mart"
+msgstr "{} березня"
+
+msgid "{} Nisan"
+msgstr "{} квітня"
+
+msgid "{} Mayıs"
+msgstr "{} травня"
+
+msgid "{} Haziran"
+msgstr "{} червня"
+
+msgid "{} Temmuz"
+msgstr "{} липня"
+
+msgid "{} Ağustos"
+msgstr "{} серпня"
+
+msgid "{} Eylül"
+msgstr "{} вересня"
+
+msgid "{} Ekim"
+msgstr "{} жовтня"
+
+msgid "{} Kasım"
+msgstr "{} листопада"
+
+msgid "{} Aralık"
+msgstr "{} грудня"
+
+msgid "{}, {}"
+msgstr "{}, {}"
+
+msgid "Giriş PIN'i belirleyin"
+msgstr "Задайте PIN для входу"
+
+msgid "PIN'i yeniden girin"
+msgstr "Введіть PIN ще раз"
+
+msgid "6–8 rakam. Turan giriş ekranında parola yerine kullanılır."
+msgstr "6–8 цифр. Замінює пароль на екрані входу Turan."
+
+msgid "Aynı PIN'i bir kez daha girin."
+msgstr "Введіть той самий PIN ще раз."
+
+msgid "Bu uygulama öğrenci modunda kapalı."
+msgstr "Ця програма недоступна в режимі учня."
+
+msgid "Uygulama başlatılamadı (bwrap kurulu mu?)."
+msgstr "Не вдалося запустити програму (чи встановлено bwrap?)."
+
+msgid "İzin verilmeyen bir pencere kapatıldı."
+msgstr "Недозволене вікно закрито."
+
+msgid "PIN 6 ile 8 rakam arasında olmalı."
+msgstr "PIN має містити від 6 до 8 цифр."
+
+msgid "Giriş PIN'i kaydedildi"
+msgstr "PIN для входу збережено"
+
+msgid "Turan giriş ekranında \"PIN ile Giriş\" ile kullanabilirsiniz."
+msgstr "Використовуйте його через «Увійти за PIN» на екрані входу Turan."
+
+msgid "PIN kaydedilemedi."
+msgstr "Не вдалося зберегти PIN."
+
+msgid "PIN'ler aynı değil, baştan girin."
+msgstr "PIN не збігаються, почніть знову."
+
+msgid "{} bulunamadı"
+msgstr "Не знайдено: {}"
+
+msgid "geçersiz pair.json: {}"
+msgstr "неправильний pair.json: {}"
+
+msgid "sunucu eşleşmeyi reddetti: PIN yanlış, çok fazla hatalı deneme (biraz bekleyin) ya da bilgisayara başka bir cihaz bağlı"
+msgstr "сервер відхилив сполучення: неправильний PIN, забагато спроб (зачекайте трохи) або до комп'ютера під'єднано інший пристрій"
+
+msgid "eşleşme doğrulaması başarısız — yanlış PIN ya da güvenilmeyen bağlantı"
+msgstr "не вдалося перевірити сполучення — неправильний PIN або ненадійне з'єднання"
+
+msgid "Bağlantı hatası: {}"
+msgstr "Помилка з'єднання: {}"
+
+msgid "Bağlandı — {}x{}"
+msgstr "Під'єднано — {}x{}"
+
+msgid "Oturum sonlandırıldı."
+msgstr "Сеанс завершено."
+
+msgid "Uygulamalar"
+msgstr "Програми"
+
+msgid "Genel Bakış"
+msgstr "Огляд"
+
+msgid "Ekran Görüntüsü"
+msgstr "Знімок екрана"
+
+msgid "Ekran görüntüsü kaydedildi"
+msgstr "Знімок екрана збережено"
+
+msgid "Ekran görüntüsü alınamadı"
+msgstr "Не вдалося зробити знімок екрана"
+
+msgid "{} (örn. {})"
+msgstr "{} (напр., {})"
+
+msgid "Ağ geçidi"
+msgstr "Шлюз"
+
+msgid "IP adresi"
+msgstr "IP-адреса"
+
+msgid "Araçlar"
+msgstr "Інструменти"
+
+msgid "Uygulamalar içinde ara…"
+msgstr "Пошук програм…"
+
+msgid "Bağlı değil"
+msgstr "Не під'єднано"
+
+msgid "Karanlık Mod"
+msgstr "Темний режим"
+
+msgid "Ses Çıkışı"
+msgstr "Виведення звуку"
+
+msgid "Mikrofon"
+msgstr "Мікрофон"
+
+msgid "Masaüstü Ayarları"
+msgstr "Налаштування стільниці"
+
+msgid "Çıkış (Öğrenci Modunu Kapat)"
+msgstr "Вийти (завершити режим учня)"
+
+msgid "Uzak Masaüstü"
+msgstr "Віддалена стільниця"
+
+msgid "Bağlı"
+msgstr "Під'єднано"
+
+msgid "Aranıyor…"
+msgstr "Пошук…"
+
+msgid "Ağ Ayarları"
+msgstr "Налаштування мережі"
+
+msgid "Sistem tarafından yönetiliyor (NM dışı)"
+msgstr "Керується системою (не NM)"
+
+msgid "Bağlantıyı aç/kapat"
+msgstr "Увімкнути/вимкнути з'єднання"
+
+msgid "Otomatik yeniden bağlan"
+msgstr "Під'єднуватися автоматично"
+
+msgid "Ağ bulunamadı"
+msgstr "Мереж не знайдено"
+
+msgid "{} ağ bulundu"
+msgstr "Знайдено мереж: {}"
+
+msgid "Kilitli"
+msgstr "Захищена"
+
+msgid "Parola gerekli"
+msgstr "Потрібен пароль"
+
+msgid "Parola girin"
+msgstr "Введіть пароль"
+
+msgid "Cihaz bulunamadı"
+msgstr "Пристрій не знайдено"
+
+msgid "Ses Çıkış Cihazı"
+msgstr "Пристрій виведення звуку"
+
+msgid "Mikrofon Cihazı"
+msgstr "Пристрій мікрофона"
+
+msgid "Uzakel'e Bağlan"
+msgstr "Під'єднатися до Uzakel"
+
+msgid "Uzakel daemon çalışmıyor"
+msgstr "Служба Uzakel не працює"
+
+msgid "Eşleşmeleri unut"
+msgstr "Забути сполучення"
+
+msgid "Eşleşmiş telefonlar unutuldu; yeniden eşleşmeleri gerekir."
+msgstr "Сполучені телефони забуто; їх потрібно сполучити знову."
+
+msgid "Eşleşmeler unutulamadı."
+msgstr "Не вдалося забути сполучення."
+
+msgid "Bağlanıyor: {}…"
+msgstr "Під'єднання: {}…"
+
+msgid "Tek parmak sürükle → pencereyi taşı"
+msgstr "Потягніть одним пальцем → перемістити вікно"
+
+msgid "İki parmak çift dokun → tam ekran"
+msgstr "Двічі торкніться двома пальцями → повний екран"
+
+msgid "Üç parmak kaydır → çalışma alanı değiştir"
+msgstr "Проведіть трьома пальцями → змінити робочий простір"
+
+msgid "İki parmakla 4 hızlı dokunuş → terminal aç"
+msgstr "4 швидкі дотики двома пальцями → відкрити термінал"
+
+msgid "Anladım"
+msgstr "Зрозуміло"
+
+msgid "Hemen"
+msgstr "Одразу"
+
+msgid "Tüm Ekran"
+msgstr "Увесь екран"
+
+msgid "Bölge"
+msgstr "Ділянка"
+
+msgid "Çek"
+msgstr "Зняти"
+
+msgid "Tümünü kapat"
+msgstr "Закрити все"
+
+msgid "Öne Getir"
+msgstr "На передній план"
+
+msgid "{}. alana taşı"
+msgstr "Перемістити до простору {}"
+
+msgid "Sabitlemeyi Kaldır"
+msgstr "Відкріпити"
+
+msgid "Sabitle"
+msgstr "Закріпити"
+
+msgid "Çözünürlük"
+msgstr "Роздільність"
+
+msgid "Yazı Tipi"
+msgstr "Шрифт"
+
+msgid "İkon Seti"
+msgstr "Набір значків"
+
+msgid "Duvar Kağıdı"
+msgstr "Шпалери"
+
+msgid "Seçilmedi"
+msgstr "Не вибрано"
+
+msgid "Resim Yolu"
+msgstr "Шлях до зображення"
+
+msgid "Bilgisayar Adı"
+msgstr "Ім'я комп'ютера"
+
+msgid "Otomatik Giriş"
+msgstr "Автоматичний вхід"
+
+msgid "Güvenlik"
+msgstr "Безпека"
+
+msgid "Parola Değiştir"
+msgstr "Змінити пароль"
+
+msgid "Giriş PIN'ini Değiştir"
+msgstr "Змінити PIN для входу"
+
+msgid "Giriş PIN'i Belirle"
+msgstr "Задати PIN для входу"
+
+msgid "Belirlenmiş"
+msgstr "Задано"
+
+msgid "Root Parolası Gerekli"
+msgstr "Потрібен пароль root"
+
+msgid "Otomatik (en yüksek)"
+msgstr "Автоматично (найбільша)"
+
+msgid "Sistem Varsayılanı"
+msgstr "Типово для системи"
+
+msgid "Yeni açılanlarda geçerli"
+msgstr "Для щойно відкритих"
+
+msgid "Dil kaydedilemedi"
+msgstr "Мову не збережено"
+
+msgid "Çözünürlük uygulanıyor…"
+msgstr "Застосування роздільності…"
+
+msgid "Yazı tipi uygulandı"
+msgstr "Шрифт застосовано"
+
+msgid "İkon seti uygulandı"
+msgstr "Значки застосовано"
+
+msgid "Doğrulanıyor…"
+msgstr "Перевірка…"
+
+msgid "Resim kaldırıldı"
+msgstr "Зображення прибрано"
+
+msgid "Resim yükleniyor…"
+msgstr "Завантаження зображення…"
+
+msgid "Yeni Parolayı Onayla"
+msgstr "Підтвердьте новий пароль"
+
+msgid "Bilgisayar adı güncellendi"
+msgstr "Ім'я комп'ютера змінено"
+
+msgid "Hata: değiştirilemedi"
+msgstr "Помилка: не змінено"
+
+msgid "Otomatik giriş güncellendi"
+msgstr "Автоматичний вхід змінено"
+
+msgid "Parola güncellendi"
+msgstr "Пароль змінено"
+
+msgid "Hata: parola değiştirilemedi"
+msgstr "Помилка: пароль не змінено"
+
+msgid "Resim uygulandı"
+msgstr "Зображення застосовано"
+
+msgid "Hata: resim yüklenemedi"
+msgstr "Помилка: зображення не завантажено"
+
+msgid "Resim Seç"
+msgstr "Вибір зображення"
+
+msgid "Ana Dizin"
+msgstr "Домівка"
+
+msgid "Üst Dizin"
+msgstr "Вище"
+
+msgid "Yukarı"
+msgstr "Вгору"
+
+msgid "Aşağı"
+msgstr "Вниз"
+
+msgid "İzleniyor"
+msgstr "Триває спостереження"
+
+msgid "Açık@masaustu"
+msgstr "Увімк."
+
+msgid "Açık|ağ"
+msgstr "Відкрита"
+
+msgid "Parlaklık@masaustu"
+msgstr "Яскравість"
+
+msgid "Çıkış@masaustu"
+msgstr "Вийти"
+
+msgid "İleri@masaustu"
+msgstr "Далі"
+
+msgid "Küçült@masaustu"
+msgstr "Згорнути"
+
+msgid "Görünüm@masaustu"
+msgstr "Вигляд"
+
+msgid "Onayla@masaustu"
+msgstr "Підтвердити"
+
+msgid "Yok@masaustu"
+msgstr "Не задано"
+
+msgid "Kapat|güç"
+msgstr "Вимкнути"
+
+msgid "Yeniden@masaustu"
+msgstr "Перезавантажити"
+
+msgid "Bağlı  ·  %{}"
+msgstr "Під'єднано  ·  {} %"
+
+msgid "Bağlanamadı: {}"
+msgstr "Не вдалося підключитися: {}"
+
+msgid "Yeni Parola"
+msgstr "Новий пароль"
+
+msgid "Yanlış parola"
+msgstr "Неправильний пароль"
