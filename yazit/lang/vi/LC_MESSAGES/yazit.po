@@ -3,103 +3,103 @@ msgstr "Content-Type: text/plain; charset=UTF-8\n"
 "Language: vi\n"
 
 msgid "{} ({} kayıt)"
-msgstr "{} (entries: {})"
+msgstr "{} (số mục: {})"
 
 msgid "Yapıldı"
-msgstr "Done"
+msgstr "Đã làm"
 
 msgid "Pzt"
-msgstr "Mon"
+msgstr "T2"
 
 msgid "Sal"
-msgstr "Tue"
+msgstr "T3"
 
 msgid "Çar"
-msgstr "Wed"
+msgstr "T4"
 
 msgid "Per"
-msgstr "Thu"
+msgstr "T5"
 
 msgid "Cum"
-msgstr "Fri"
+msgstr "T6"
 
 msgid "Cmt"
-msgstr "Sat"
+msgstr "T7"
 
 msgid "Paz"
-msgstr "Sun"
+msgstr "CN"
 
 msgid "Önceki ay"
-msgstr "Previous month"
+msgstr "Tháng trước"
 
 msgid "Bugün"
-msgstr "Today"
+msgstr "Hôm nay"
 
 msgid "Sonraki ay"
-msgstr "Next month"
+msgstr "Tháng sau"
 
 msgid "Gün"
-msgstr "Day"
+msgstr "Ngày"
 
 msgid "Yaklaşan"
-msgstr "Upcoming"
+msgstr "Sắp tới"
 
 msgid "Önümüzdeki 30 günde kayıt yok."
-msgstr "No entries in the next 30 days."
+msgstr "Không có mục nào trong 30 ngày tới."
 
 msgid "Bu günde kayıt yok."
-msgstr "No entries on this day."
+msgstr "Không có mục nào trong ngày này."
 
 msgid "Kapat"
 msgstr "Đóng"
 
 msgid "Belge yap"
-msgstr "Make document"
+msgstr "Tạo tài liệu"
 
 msgid "Yeni kayıt"
-msgstr "New entry"
+msgstr "Mục mới"
 
 msgid "15 dakika geri"
-msgstr "15 minutes earlier"
+msgstr "Sớm hơn 15 phút"
 
 msgid "15 dakika ileri"
-msgstr "15 minutes later"
+msgstr "Muộn hơn 15 phút"
 
 msgid "Kaydı düzenle"
-msgstr "Edit entry"
+msgstr "Sửa mục"
 
 msgid "Ne yapılacak?"
-msgstr "What needs doing?"
+msgstr "Cần làm gì?"
 
 msgid "İlk gün"
-msgstr "First day"
+msgstr "Ngày đầu tiên"
 
 msgid "Önceki gün"
-msgstr "Previous day"
+msgstr "Ngày trước"
 
 msgid "Sonraki gün"
-msgstr "Next day"
+msgstr "Ngày sau"
 
 msgid "Başlangıç"
-msgstr "Start"
+msgstr "Bắt đầu"
 
 msgid "Tüm gün"
-msgstr "All day"
+msgstr "Cả ngày"
 
 msgid "Bitiş"
-msgstr "End"
+msgstr "Kết thúc"
 
 msgid "Yok"
 msgstr "Không"
 
 msgid "Yineleme"
-msgstr "Repeat"
+msgstr "Lặp lại"
 
 msgid "Hatırlatma (Yazıt açıkken)"
-msgstr "Reminder (while Yazıt is open)"
+msgstr "Nhắc nhở (khi Yazıt đang mở)"
 
 msgid "Not"
-msgstr "Note"
+msgstr "Ghi chú"
 
 msgid "Sil"
 msgstr "Xóa"
@@ -111,31 +111,31 @@ msgid "Kaydet"
 msgstr "Lưu"
 
 msgid "Kayıt silinsin mi?"
-msgstr "Delete this entry?"
+msgstr "Xóa mục này?"
 
 msgid "Yalnız bu gün"
-msgstr "Only this day"
+msgstr "Chỉ ngày này"
 
 msgid "Bu gün ve sonrası"
-msgstr "This day and later"
+msgstr "Ngày này và về sau"
 
 msgid "Bütün yinelemeler"
-msgstr "All repeats"
+msgstr "Mọi lần lặp"
 
 msgid "Hatırlatma"
-msgstr "Reminder"
+msgstr "Nhắc nhở"
 
 msgid "ve {} kayıt daha"
-msgstr "and {} more"
+msgstr "và {} mục nữa"
 
 msgid "Ajandayı aç"
-msgstr "Open planner"
+msgstr "Mở sổ lịch"
 
 msgid "Tamam"
 msgstr "OK"
 
 msgid "Ajanda — Yazıt"
-msgstr "Planner — Yazıt"
+msgstr "Sổ lịch — Yazıt"
 
 msgid "Yazıt"
 msgstr "Yazıt"
@@ -1275,10 +1275,10 @@ msgid "Ders sunusu, slayt (PPTX, ODP)"
 msgstr "Bài trình chiếu, trang chiếu (PPTX, ODP)"
 
 msgid "Ajanda"
-msgstr "Planner"
+msgstr "Sổ lịch"
 
 msgid "Günlük işler, hatırlatmalar"
-msgstr "Daily tasks, reminders"
+msgstr "Việc hằng ngày, nhắc nhở"
 
 msgid "Şablondan başla"
 msgstr "Bắt đầu từ mẫu"
@@ -1697,6 +1697,15 @@ msgstr "Bay ra"
 msgid "Uzaklaş"
 msgstr "Thu nhỏ"
 
+msgid "{} sn"
+msgstr "{} giây"
+
+msgid "{},{} sn"
+msgstr "{},{} giây"
+
+msgid "{},{}{} sn"
+msgstr "{},{}{} giây"
+
 msgid "Geçişler"
 msgstr "Chuyển trang"
 
@@ -1707,7 +1716,7 @@ msgid "Slayt Gösterisi"
 msgstr "Trình chiếu"
 
 msgid "Grafik"
-msgstr "Đồ họa"
+msgstr "Biểu đồ"
 
 msgid "Medya"
 msgstr "Đa phương tiện"
@@ -2397,157 +2406,157 @@ msgid "Çizimi sil"
 msgstr "Xóa hình vẽ"
 
 msgid "Seçili grafiği ya da resmi sil (Delete)"
-msgstr "Delete the selected chart or picture (Delete)"
+msgstr "Xóa biểu đồ hoặc hình đã chọn (Delete)"
 
 msgid "Önizleme, yazıcı, PDF (Ctrl+P)"
-msgstr "Preview, printer, PDF (Ctrl+P)"
+msgstr "Xem trước, máy in, PDF (Ctrl+P)"
 
 msgid "Kenarlar ▾"
-msgstr "Margins ▾"
+msgstr "Lề ▾"
 
 msgid "Kâğıt ▾"
-msgstr "Paper ▾"
+msgstr "Giấy ▾"
 
 msgid "Ölçek ve sayfaya sığdırma"
-msgstr "Scale and fit to page"
+msgstr "Tỉ lệ và vừa trang"
 
 msgid "Yazdırma alanı"
-msgstr "Print area"
+msgstr "Vùng in"
 
 msgid "Seçimi yazdırma alanı yap (tek hücrede kaldırır)"
-msgstr "Make the selection the print area (a single cell removes it)"
+msgstr "Đặt vùng chọn làm vùng in (một ô duy nhất sẽ bỏ vùng in)"
 
 msgid "Başlıkları yinele"
-msgstr "Repeat headings"
+msgstr "Lặp lại tiêu đề"
 
 msgid "Seçili satırlar her sayfada basılır"
-msgstr "The selected rows are printed on every page"
+msgstr "Các hàng đã chọn được in trên mỗi trang"
 
 msgid "Kılavuzu yazdır"
-msgstr "Print gridlines"
+msgstr "In đường lưới"
 
 msgid "Yatay ortala"
-msgstr "Centre horizontally"
+msgstr "Căn giữa ngang"
 
 msgid "Tabloyu sayfada ortala"
-msgstr "Centre the table on the page"
+msgstr "Căn bảng vào giữa trang"
 
 msgid "Üst bilgi ▾"
-msgstr "Header ▾"
+msgstr "Đầu trang ▾"
 
 msgid "Alt bilgi ▾"
-msgstr "Footer ▾"
+msgstr "Chân trang ▾"
 
 msgid "Süz"
-msgstr "Filter"
+msgstr "Lọc"
 
 msgid "Başlık satırına süzgeç düğmeleri koy / kaldır"
-msgstr "Add/remove filter buttons on the header row"
+msgstr "Đặt / bỏ nút lọc ở hàng tiêu đề"
 
 msgid "Süzgeci temizle"
-msgstr "Clear filter"
+msgstr "Xóa bộ lọc"
 
 msgid "Tüm satırları yeniden göster"
-msgstr "Show all rows again"
+msgstr "Hiện lại mọi hàng"
 
 msgid "Veri doğrulama"
-msgstr "Data validation"
+msgstr "Kiểm tra dữ liệu"
 
 msgid "Seçime izin verilen değerleri belirle"
-msgstr "Set the values allowed in the selection"
+msgstr "Đặt các giá trị được phép trong vùng chọn"
 
 msgid "Geçersizleri işaretle"
-msgstr "Mark invalid"
+msgstr "Đánh dấu không hợp lệ"
 
 msgid "Kurala uymayan hücreleri daire içine al"
-msgstr "Circle the cells that break the rule"
+msgstr "Khoanh tròn các ô vi phạm quy tắc"
 
 msgid "Hedef ara"
-msgstr "Goal seek"
+msgstr "Tìm mục tiêu"
 
 msgid "Formülün istenen sonucu vermesi için giriş değerini bul"
-msgstr "Find the input value that gives the wanted formula result"
+msgstr "Tìm giá trị đầu vào cho kết quả công thức mong muốn"
 
 msgid "Pivot tablo"
-msgstr "Pivot table"
+msgstr "Bảng tổng hợp"
 
 msgid "Seçili veriyi özetle (pivot içindeyken düzenler)"
-msgstr "Summarise the selected data (edits when inside a pivot)"
+msgstr "Tóm tắt dữ liệu đã chọn (nếu ở trong bảng tổng hợp thì sửa)"
 
 msgid "Pivotları yenile"
-msgstr "Refresh pivots"
+msgstr "Làm mới bảng tổng hợp"
 
 msgid "Kaynak verideki değişiklikleri pivot tablolara yansıt"
-msgstr "Bring changes in the source data into the pivot tables"
+msgstr "Đưa thay đổi của dữ liệu nguồn vào các bảng tổng hợp"
 
 msgid "Satırları gizle"
-msgstr "Hide rows"
+msgstr "Ẩn hàng"
 
 msgid "Satırları göster"
-msgstr "Show rows"
+msgstr "Hiện hàng"
 
 msgid "Seçimdeki gizli satırları aç"
-msgstr "Show the hidden rows in the selection"
+msgstr "Hiện các hàng ẩn trong vùng chọn"
 
 msgid "Sütunları gizle"
-msgstr "Hide columns"
+msgstr "Ẩn cột"
 
 msgid "Sütunları göster"
-msgstr "Show columns"
+msgstr "Hiện cột"
 
 msgid "Seçimdeki gizli sütunları aç"
-msgstr "Show the hidden columns in the selection"
+msgstr "Hiện các cột ẩn trong vùng chọn"
 
 msgid "Kılavuz çizgileri"
-msgstr "Gridlines"
+msgstr "Đường lưới"
 
 msgid "Sütunu sığdır"
-msgstr "Fit column"
+msgstr "Vừa cột"
 
 msgid "Seçili sütunları içeriğe göre genişlet"
-msgstr "Widen the selected columns to fit their content"
+msgstr "Nới các cột đã chọn theo nội dung"
 
 msgid "Vazgeç (Esc)"
-msgstr "Cancel (Esc)"
+msgstr "Hủy (Esc)"
 
 msgid "Tamam (Enter)"
 msgstr "OK (Enter)"
 
 msgid "Yeni sayfa"
-msgstr "New sheet"
+msgstr "Trang tính mới"
 
 msgid "Sayı"
-msgstr "Number"
+msgstr "Số"
 
 msgid "Tam sayı"
-msgstr "Whole number"
+msgstr "Số nguyên"
 
 msgid "Kısa tarih"
-msgstr "Short date"
+msgstr "Ngày ngắn"
 
 msgid "Uzun tarih"
-msgstr "Long date"
+msgstr "Ngày dài"
 
 msgid "4 Aralık 2026 Cuma"
-msgstr "Friday, 4 December 2026"
+msgstr "Thứ Sáu, 4 tháng 12, 2026"
 
 msgid "Saat"
-msgstr "Time"
+msgstr "Giờ"
 
 msgid "Bilimsel"
-msgstr "Scientific"
+msgstr "Khoa học"
 
 msgid "Tüm kenarlıklar"
-msgstr "All borders"
+msgstr "Mọi đường viền"
 
 msgid "Kalın dış kenarlık"
-msgstr "Thick outer border"
+msgstr "Viền ngoài dày"
 
 msgid "Kalın alt kenarlık"
-msgstr "Thick bottom border"
+msgstr "Viền dưới dày"
 
 msgid "Çift alt (toplam satırı)"
-msgstr "Double bottom (total row)"
+msgstr "Viền dưới đôi (hàng tổng)"
 
 msgid "TOPLA"
 msgstr "SUM"
@@ -2556,880 +2565,874 @@ msgid "ORTALAMA"
 msgstr "AVERAGE"
 
 msgid "Say"
-msgstr "Count"
+msgstr "Đếm"
 
 msgid "BAĞ_DEĞ_SAY"
 msgstr "COUNT"
 
 msgid "En büyük"
-msgstr "Largest"
+msgstr "Lớn nhất"
 
 msgid "MAK"
 msgstr "MAX"
 
 msgid "En küçük"
-msgstr "Smallest"
+msgstr "Nhỏ nhất"
 
 msgid "MİN"
 msgstr "MIN"
 
 msgid "Aşağı doldur"
-msgstr "Fill down"
+msgstr "Điền xuống"
 
 msgid "Sağa doldur"
-msgstr "Fill right"
+msgstr "Điền sang phải"
 
 msgid "Seri doldur (1, 2, 3…)"
-msgstr "Fill series (1, 2, 3…)"
+msgstr "Điền chuỗi (1, 2, 3…)"
 
 msgid "İçeriği temizle"
-msgstr "Clear contents"
+msgstr "Xóa nội dung"
 
 msgid "Delete"
 msgstr "Delete"
 
 msgid "Tümünü temizle"
-msgstr "Clear all"
+msgstr "Xóa hết"
 
 msgid "Normal (1,9 / 1,8 cm)"
-msgstr "Normal (1.9 / 1.8 cm)"
+msgstr "Thường (1,9 / 1,8 cm)"
 
 msgid "Dar (0,6 / 1,9 cm)"
-msgstr "Narrow (0.6 / 1.9 cm)"
+msgstr "Hẹp (0,6 / 1,9 cm)"
 
 msgid "Geniş (2,5 cm)"
-msgstr "Wide (2.5 cm)"
+msgstr "Rộng (2,5 cm)"
 
 msgid "Sayfayı tek sayfaya sığdır"
-msgstr "Fit the sheet on one page"
+msgstr "Vừa trang tính vào một trang"
 
 msgid "Tüm sütunları bir sayfaya sığdır"
-msgstr "Fit all columns on one page"
+msgstr "Vừa mọi cột vào một trang"
 
 msgid "Tüm satırları bir sayfaya sığdır"
-msgstr "Fit all rows on one page"
+msgstr "Vừa mọi hàng vào một trang"
 
 msgid "Sayfa 1 / 3"
-msgstr "Page 1 / 3"
+msgstr "Trang 1 / 3"
 
 msgid "Sayfa adı"
-msgstr "Sheet name"
+msgstr "Tên trang tính"
 
 msgid "Sayfa adı · tarih"
-msgstr "Sheet name · date"
+msgstr "Tên trang tính · ngày"
 
 msgid "Dosya adı · sayfa no"
-msgstr "File name · page no."
+msgstr "Tên tệp · số trang"
 
 msgid "A → Z sırala"
-msgstr "Sort A → Z"
+msgstr "Sắp xếp A → Z"
 
 msgid "Z → A sırala"
-msgstr "Sort Z → A"
+msgstr "Sắp xếp Z → A"
 
 msgid "(Tümünü seç)"
-msgstr "(Select all)"
+msgstr "(Chọn tất cả)"
 
 msgid "Yeniden adlandır"
 msgstr "Đổi tên"
 
 msgid "Sola taşı"
-msgstr "Move left"
+msgstr "Chuyển sang trái"
 
 msgid "Sağa taşı"
-msgstr "Move right"
+msgstr "Chuyển sang phải"
 
 msgid "Sayfayı sil"
-msgstr "Delete sheet"
+msgstr "Xóa trang tính"
 
 msgid "Değerler"
-msgstr "Values"
+msgstr "Giá trị"
 
 msgid "Bütün kitap"
-msgstr "Whole workbook"
+msgstr "Toàn bộ sổ tính"
 
 msgid "Tüm hücre"
-msgstr "Entire cell"
+msgstr "Toàn bộ ô"
 
 msgid "Mini grafiği düzenle"
-msgstr "Edit sparkline"
+msgstr "Sửa biểu đồ thu nhỏ"
 
 msgid "Mini grafik ekle"
-msgstr "Insert sparkline"
+msgstr "Chèn biểu đồ thu nhỏ"
 
 msgid "Değişiklik bu gruptaki bütün mini grafiklere uygulanır."
-msgstr "The change applies to all sparklines in this group."
+msgstr "Thay đổi áp dụng cho mọi biểu đồ thu nhỏ trong nhóm này."
 
 msgid "Her konum hücresine verinin bir satırı (ya da sütunu) çizilir."
-msgstr "One row (or column) of the data is drawn in each location cell."
+msgstr "Mỗi ô vị trí vẽ một hàng (hoặc cột) dữ liệu."
 
 msgid "Veri aralığı"
-msgstr "Data range"
+msgstr "Vùng dữ liệu"
 
 msgid "ör. B2:F7"
-msgstr "e.g. B2:F7"
+msgstr "vd. B2:F7"
 
 msgid "Konum (mini grafiklerin hücreleri)"
-msgstr "Location (the cells of the sparklines)"
+msgstr "Vị trí (các ô của biểu đồ thu nhỏ)"
 
 msgid "ör. G2:G7"
-msgstr "e.g. G2:G7"
+msgstr "vd. G2:G7"
 
 msgid "Vurgulanacak noktalar"
-msgstr "Points to highlight"
+msgstr "Các điểm cần làm nổi bật"
 
 msgid "En yüksek"
-msgstr "Highest"
+msgstr "Cao nhất"
 
 msgid "En düşük"
-msgstr "Lowest"
+msgstr "Thấp nhất"
 
 msgid "Negatif"
-msgstr "Negative"
+msgstr "Âm"
 
 msgid "İlk"
-msgstr "First"
+msgstr "Đầu tiên"
 
 msgid "Son"
-msgstr "Last"
+msgstr "Cuối cùng"
 
 msgid "Bütün noktalar"
-msgstr "All points"
+msgstr "Mọi điểm"
 
 msgid "Grubu kaldır"
-msgstr "Remove the group"
+msgstr "Bỏ nhóm này"
 
 msgid "Seçimdekileri kaldır"
-msgstr "Remove those in the selection"
+msgstr "Bỏ các biểu đồ trong vùng chọn"
 
 msgid "Yorumu düzenle — "
-msgstr "Edit comment — "
+msgstr "Sửa nhận xét — "
 
 msgid "Yorum ekle — "
-msgstr "Add comment — "
+msgstr "Thêm nhận xét — "
 
 msgid "Yorumunuzu yazın"
-msgstr "Type your comment"
+msgstr "Nhập nhận xét của bạn"
 
 msgid "Formül hücresinin istenen değeri vermesi için değişecek hücrenin değeri bulunur."
-msgstr "Finds the value of the changing cell that makes the formula cell give the wanted value."
+msgstr "Tìm giá trị của ô thay đổi để ô công thức cho giá trị mong muốn."
 
 msgid "Formül hücresi"
-msgstr "Formula cell"
+msgstr "Ô công thức"
 
 msgid "ör. C10"
-msgstr "e.g. C10"
+msgstr "vd. C10"
 
 msgid "İstenen değer"
-msgstr "Wanted value"
+msgstr "Giá trị mong muốn"
 
 msgid "ör. 85"
-msgstr "e.g. 85"
+msgstr "vd. 85"
 
 msgid "Değişecek hücre"
-msgstr "Changing cell"
+msgstr "Ô thay đổi"
 
 msgid "ör. B4"
-msgstr "e.g. B4"
+msgstr "vd. B4"
 
 msgid "Tanımlı adlar"
-msgstr "Defined names"
+msgstr "Các tên đã đặt"
 
 msgid "Formüllerde başvuru yerine ad kullanılabilir: =TOPLA(Notlar). Ad kutusuna yeni bir ad yazmak da seçimi o adla tanımlar."
-msgstr "A name can be used in formulas instead of a reference: =SUM(Grades). Typing a new name in the name box also gives the selection that name."
+msgstr "Trong công thức có thể dùng tên thay cho tham chiếu: =SUM(Diem). Gõ tên mới vào hộp tên cũng đặt tên đó cho vùng chọn."
 
 msgid "Başvuru (=Sayfa1!$A$1:$A$10)"
-msgstr "Reference (=Sheet1!$A$1:$A$10)"
+msgstr "Tham chiếu (=Sheet1!$A$1:$A$10)"
 
 msgid "Yalnız bu sayfa"
-msgstr "This sheet only"
+msgstr "Chỉ trang tính này"
 
 msgid "Güncelle"
 msgstr "Cập nhật"
 
 msgid "Henüz tanımlı ad yok."
-msgstr "No defined names yet."
+msgstr "Chưa có tên nào."
 
 msgid "Git"
-msgstr "Go"
+msgstr "Đi tới"
 
 msgid "Veri doğrulama · {}"
-msgstr "Data validation · {}"
+msgstr "Kiểm tra dữ liệu · {}"
 
 msgid "İzin verilen"
-msgstr "Allowed"
+msgstr "Cho phép"
 
 msgid "Her değer"
-msgstr "Any value"
+msgstr "Mọi giá trị"
 
 msgid "Ondalık"
-msgstr "Decimal"
+msgstr "Số thập phân"
 
 msgid "Liste"
-msgstr "List"
+msgstr "Danh sách"
 
 msgid "Metin uzunluğu"
-msgstr "Text length"
+msgstr "Độ dài văn bản"
 
 msgid "Özel"
-msgstr "Custom"
+msgstr "Tùy chỉnh"
 
 msgid "arasında"
-msgstr "between"
+msgstr "trong khoảng"
 
 msgid "arasında değil"
-msgstr "not between"
+msgstr "ngoài khoảng"
 
 msgid "eşit"
-msgstr "equal to"
+msgstr "bằng"
 
 msgid "eşit değil"
-msgstr "not equal to"
+msgstr "khác"
 
 msgid "büyük"
-msgstr "greater than"
+msgstr "lớn hơn"
 
 msgid "küçük"
-msgstr "less than"
+msgstr "nhỏ hơn"
 
 msgid "büyük/eşit"
-msgstr "greater than or equal"
+msgstr "lớn hơn hoặc bằng"
 
 msgid "küçük/eşit"
-msgstr "less than or equal"
+msgstr "nhỏ hơn hoặc bằng"
 
 msgid "Kaynak: değerleri ; ile ayırın ya da aralık girin (=$A$1:$A$10)"
-msgstr "Source: separate the values with ; or enter a range (=$A$1:$A$10)"
+msgstr "Nguồn: ngăn cách các giá trị bằng ; hoặc nhập vùng (=$A$1:$A$10)"
 
 msgid "Formül (DOĞRU olan değerler kabul edilir), ör. =A1>0"
-msgstr "Formula (values that give TRUE are accepted), e.g. =A1>0"
+msgstr "Công thức (chấp nhận giá trị cho TRUE), vd. =A1>0"
 
 msgid "Değer"
-msgstr "Value"
+msgstr "Giá trị"
 
 msgid " (gg.aa.yyyy ya da =formül)"
-msgstr " (dd.mm.yyyy or =formula)"
+msgstr " (nn.tt.nnnn hoặc =công thức)"
 
 msgid " (ss:dd ya da =formül)"
-msgstr " (hh:mm or =formula)"
+msgstr " (gg:pp hoặc =công thức)"
 
 msgid " (sayı ya da =formül)"
-msgstr " (number or =formula)"
+msgstr " (số hoặc =công thức)"
 
 msgid "Boş hücrelere izin ver"
-msgstr "Allow empty cells"
+msgstr "Cho phép ô trống"
 
 msgid "Açılır liste göster"
-msgstr "Show drop-down list"
+msgstr "Hiện danh sách thả xuống"
 
 msgid "Giriş iletisi (hücre seçilince gösterilir)"
-msgstr "Input message (shown when the cell is selected)"
+msgstr "Thông báo khi nhập (hiện khi chọn ô)"
 
 msgid "İleti"
-msgstr "Message"
+msgstr "Thông báo"
 
 msgid "Hata uyarısı (kurala uymayan değer girilince)"
-msgstr "Error alert (when a value that breaks the rule is entered)"
+msgstr "Cảnh báo lỗi (khi nhập giá trị vi phạm quy tắc)"
 
 msgid "Durdur"
-msgstr "Stop"
+msgstr "Dừng"
 
 msgid "Uyarı"
-msgstr "Warning"
+msgstr "Cảnh báo"
 
 msgid "Bilgi"
-msgstr "Information"
+msgstr "Thông tin"
 
 msgid "İleti (boşsa kural açıklanır)"
-msgstr "Message (if empty, the rule is explained)"
+msgstr "Thông báo (nếu trống thì giải thích quy tắc)"
 
 msgid "Pivot tabloyu düzenle"
-msgstr "Edit pivot table"
+msgstr "Sửa bảng tổng hợp"
 
 msgid "Kaynak: {} · Satır ve sütun alanları gruplar, değer alanları özetlenir. Özetleme işlevini değiştirmek için değer düğmesindeki ada dokunun."
-msgstr "Source: {} · Row and column fields group, value fields are summarised. Touch the name on the value button to change the summary function."
+msgstr "Nguồn: {} · Trường hàng và cột dùng để nhóm, trường giá trị được tóm tắt. Chạm vào tên trên nút giá trị để đổi hàm tóm tắt."
 
 msgid "Satır {}"
-msgstr "Row {}"
+msgstr "Hàng {}"
 
 msgid "Satır"
-msgstr "Row"
+msgstr "Hàng"
 
 msgid "Sayfanın adı"
-msgstr "Name of the sheet"
+msgstr "Tên trang tính này"
 
 msgid "Önceki yıl"
-msgstr "Previous year"
+msgstr "Năm trước"
 
 msgid "Sonraki yıl"
-msgstr "Next year"
+msgstr "Năm sau"
 
 msgid "Yıl"
-msgstr "Year"
+msgstr "Năm"
 
 msgid "Not yeri"
-msgstr "Space for notes"
+msgstr "Chỗ ghi chú"
 
 msgid "Ayı tablo ekle"
-msgstr "Insert month as table"
+msgstr "Chèn tháng dạng bảng"
 
 msgid "Aylık takvim"
-msgstr "Monthly calendar"
+msgstr "Lịch tháng"
 
 msgid "Yıllık takvim"
-msgstr "Yearly calendar"
+msgstr "Lịch năm"
 
 msgid "Tarihi yaz"
-msgstr "Write the date"
+msgstr "Ghi ngày"
 
 msgid "Bitti"
-msgstr "Done"
+msgstr "Xong"
 
 msgid "Dikte"
-msgstr "Dictation"
+msgstr "Đọc chính tả"
 
 msgid "Konuşun, yazıya çevrilsin (ses bu bilgisayarda işlenir, dışarı gönderilmez)"
-msgstr "Speak and it is typed (sound is processed on this computer, not sent out)"
+msgstr "Hãy nói, lời nói được gõ thành chữ (âm thanh xử lý trên máy này, không gửi ra ngoài)"
 
 msgid "Özetle"
-msgstr "Summarise"
+msgstr "Tóm tắt"
 
 msgid "Seçimi (seçim yoksa belgeyi) özetle"
-msgstr "Summarise the selection (or the document if nothing is selected)"
+msgstr "Tóm tắt vùng chọn (hoặc cả tài liệu nếu không chọn)"
 
 msgid "Düzelt"
-msgstr "Correct"
+msgstr "Sửa lỗi"
 
 msgid "Yazım, noktalama ve dil bilgisi düzeltmesi"
-msgstr "Correct spelling, punctuation and grammar"
+msgstr "Sửa chính tả, dấu câu và ngữ pháp"
 
 msgid "Sadeleştir"
-msgstr "Simplify"
+msgstr "Đơn giản hóa"
 
 msgid "Öğrencinin anlayacağı dille yeniden yaz"
-msgstr "Rewrite in language students understand"
+msgstr "Viết lại bằng ngôn ngữ học sinh hiểu được"
 
 msgid "Genişlet"
-msgstr "Expand"
+msgstr "Mở rộng"
 
 msgid "Konuyu açarak uzat"
-msgstr "Lengthen by developing the topic"
+msgstr "Viết dài hơn bằng cách triển khai chủ đề"
 
 msgid "Resmî dil"
-msgstr "Formal language"
+msgstr "Văn phong trang trọng"
 
 msgid "Resmî yazışma üslubuna çevir"
-msgstr "Turn into formal correspondence style"
+msgstr "Chuyển sang văn phong công văn"
 
 msgid "Çevir"
-msgstr "Translate"
+msgstr "Dịch"
 
 msgid "Başka bir dile çevir"
-msgstr "Translate into another language"
+msgstr "Dịch sang ngôn ngữ khác"
 
 msgid "Devam et"
 msgstr "Tiếp tục"
 
 msgid "İmleçten önceki metnin devamını yaz"
-msgstr "Continue the text before the cursor"
+msgstr "Viết tiếp đoạn văn trước con trỏ"
 
 msgid "İstek yaz"
-msgstr "Write a request"
+msgstr "Viết yêu cầu"
 
 msgid "Seçime kendi isteğinizi uygulayın"
-msgstr "Apply your own request to the selection"
+msgstr "Áp dụng yêu cầu riêng của bạn cho vùng chọn"
 
 msgid "Sunuya dönüştür"
-msgstr "Turn into a presentation"
+msgstr "Chuyển thành bài trình chiếu"
 
 msgid "Bu belgeden ders sunusu hazırla"
-msgstr "Prepare a lesson presentation from this document"
+msgstr "Soạn bài trình chiếu cho tiết học từ tài liệu này"
 
 msgid "Formül yaz"
-msgstr "Write formula"
+msgstr "Viết công thức"
 
 msgid "Ne hesaplanacağını anlatın, formülü yazsın"
-msgstr "Say what to calculate and let it write the formula"
+msgstr "Mô tả cần tính gì, công thức sẽ được viết"
 
 msgid "Konudan sunu"
-msgstr "Presentation from topic"
+msgstr "Trình chiếu từ chủ đề"
 
 msgid "Bir konu yazın, slaytları hazırlasın"
-msgstr "Type a topic and let it prepare the slides"
+msgstr "Nhập chủ đề, các trang chiếu sẽ được soạn"
 
 msgid "Not yaz"
-msgstr "Write notes"
+msgstr "Viết ghi chú"
 
 msgid "Bu slayt için konuşmacı notu yaz"
-msgstr "Write speaker notes for this slide"
+msgstr "Viết ghi chú người nói cho trang chiếu này"
 
 msgid "Sor"
-msgstr "Ask"
+msgstr "Hỏi"
 
 msgid "Açık belge hakkında soru sorun"
-msgstr "Ask questions about the open document"
+msgstr "Đặt câu hỏi về tài liệu đang mở"
 
 msgid "Ayarlar"
 msgstr "Thiết lập"
 
 msgid "Sağlayıcı, model ve dikte modeli"
-msgstr "Provider, model and dictation model"
+msgstr "Nhà cung cấp, mô hình và mô hình đọc chính tả"
 
 msgid "Bulut: metin dışarı gönderilir"
-msgstr "Cloud: text is sent out"
+msgstr "Đám mây: văn bản được gửi ra ngoài"
 
 msgid "Yerel: veriler dışarı çıkmaz"
-msgstr "Local: data stays here"
+msgstr "Cục bộ: dữ liệu không rời khỏi đây"
 
 msgid "Belge hakkında sor"
-msgstr "Ask about the document"
+msgstr "Hỏi về tài liệu"
 
 msgid "Sohbeti temizle"
-msgstr "Clear the chat"
+msgstr "Xóa cuộc trò chuyện"
 
 msgid "Açık belgeyle ilgili soru sorun ya da bir şey isteyin:\n• Bu metnin ana fikri ne?\n• Bu konudan 5 çoktan seçmeli soru hazırla.\n• Tablodaki en yüksek ortalama kimin?"
-msgstr "Ask a question about the open document or request something:\n• What is the main idea of this text?\n• Prepare 5 multiple-choice questions on this topic.\n• Who has the highest average in the table?"
+msgstr "Hãy hỏi về tài liệu đang mở hoặc yêu cầu điều gì đó:\n• Ý chính của văn bản này là gì?\n• Soạn 5 câu hỏi trắc nghiệm về chủ đề này.\n• Ai có điểm trung bình cao nhất trong bảng?"
 
 msgid "Belgeye ekle"
-msgstr "Add to document"
+msgstr "Thêm vào tài liệu"
 
 msgid "Yanıt yazılıyor…"
-msgstr "Writing the answer…"
+msgstr "Đang viết câu trả lời…"
 
 msgid "Sorunuzu yazın…"
-msgstr "Type your question…"
+msgstr "Nhập câu hỏi của bạn…"
 
 msgid "Sesle sor"
-msgstr "Ask by voice"
+msgstr "Hỏi bằng giọng nói"
 
 msgid "Gönder"
 msgstr "Gửi"
 
 msgid "Söyleyerek yazın"
-msgstr "Type by speaking"
+msgstr "Viết bằng cách nói"
 
 msgid "Yazılıyor…"
-msgstr "Writing…"
+msgstr "Đang viết…"
 
 msgid "Yeniden"
-msgstr "Again"
+msgstr "Làm lại"
 
 msgid "Metin buluta gönderilecek"
-msgstr "The text will be sent to the cloud"
+msgstr "Văn bản sẽ được gửi lên đám mây"
 
 msgid "Anladım, gönder"
-msgstr "I understand, send"
+msgstr "Tôi hiểu, gửi"
 
 msgid "Yapay Zekâ ayarları"
-msgstr "Artificial Intelligence settings"
+msgstr "Cài đặt trí tuệ nhân tạo"
 
 msgid "Sağlayıcı"
-msgstr "Provider"
+msgstr "Nhà cung cấp"
 
 msgid "Ollama"
 msgstr "Ollama"
 
 msgid "Okul sunucusu"
-msgstr "School server"
+msgstr "Máy chủ của trường"
 
 msgid "OpenAI uyumlu"
-msgstr "OpenAI compatible"
+msgstr "Tương thích OpenAI"
 
 msgid "Claude"
 msgstr "Claude"
 
 msgid "Model bu bilgisayarda (ya da ağdaki bir Ollama'da) çalışır; metin dışarı çıkmaz. Qwen gibi açık modeller: terminalde “ollama pull qwen3:8b”."
-msgstr "The model runs on this computer (or an Ollama on the network); the text doesn't leave. Open models such as Qwen: “ollama pull qwen3:8b” in a terminal."
+msgstr "Mô hình chạy trên máy này (hoặc trên Ollama trong mạng); văn bản không gửi ra ngoài. Mô hình mở như Qwen: “ollama pull qwen3:8b” trong terminal."
 
 msgid "Okulun yapay zekâ sunucusu (yzsunucu, Qwen3-VL). Metin okul ağında kalır. Adres tahtadaki /etc/tahta/yzsunucu dosyasından okunur."
-msgstr "The school's AI server (yzsunucu, Qwen3-VL). The text stays on the school network. The address is read from /etc/tahta/yzsunucu on the board."
+msgstr "Máy chủ AI của trường (yzsunucu, Qwen3-VL). Văn bản ở lại trong mạng của trường. Địa chỉ được đọc từ /etc/tahta/yzsunucu trên bảng."
 
 msgid "OpenAI, Gemini, Groq, DeepSeek, OpenRouter, Mistral ya da yerel LM Studio/llama-server. Bulut adreslerinde metin sağlayıcıya gönderilir."
-msgstr "OpenAI, Gemini, Groq, DeepSeek, OpenRouter, Mistral or a local LM Studio/llama-server. With cloud addresses the text is sent to the provider."
+msgstr "OpenAI, Gemini, Groq, DeepSeek, OpenRouter, Mistral hoặc LM Studio/llama-server cục bộ. Với địa chỉ đám mây, văn bản được gửi tới nhà cung cấp."
 
 msgid "Anthropic Claude. Metin Anthropic'e gönderilir. Anahtar: console.anthropic.com → API Keys."
-msgstr "Anthropic Claude. The text is sent to Anthropic. Key: console.anthropic.com → API Keys."
+msgstr "Anthropic Claude. Văn bản được gửi tới Anthropic. Khóa: console.anthropic.com → API Keys."
 
 msgid "Adres"
 msgstr "Địa chỉ"
 
 msgid "API anahtarı"
-msgstr "API key"
+msgstr "Khóa API"
 
 msgid "Kayıtlı (değiştirmek için yeni anahtarı yazın)"
-msgstr "Saved (type a new key to change it)"
+msgstr "Đã lưu (nhập khóa mới để thay đổi)"
 
 msgid "Anahtarı yapıştırın"
-msgstr "Paste the key"
+msgstr "Dán khóa"
 
 msgid "Model"
 msgstr "Mô hình"
 
 msgid "ör. qwen3:8b"
-msgstr "e.g. qwen3:8b"
+msgstr "vd. qwen3:8b"
 
 msgid "Modelleri getir"
-msgstr "Get models"
+msgstr "Lấy danh sách mô hình"
 
 msgid "Bağlantıyı dene"
-msgstr "Test the connection"
+msgstr "Thử kết nối"
 
 msgid "Bekleyin…"
 msgstr "Vui lòng đợi…"
 
 msgid "Konuşmayı yazıya çevirme (Dikte)"
-msgstr "Speech to text (Dictation)"
+msgstr "Giọng nói thành chữ (Đọc chính tả)"
 
 msgid "Ses bu bilgisayarda (whisper.cpp) yazıya çevrilir, hiçbir yere gönderilmez. Bir kez indirilen model internetsiz çalışır."
-msgstr "Speech is turned into text on this computer (whisper.cpp) and sent nowhere. Once downloaded, the model works without the internet."
+msgstr "Giọng nói được chuyển thành chữ ngay trên máy này (whisper.cpp), không gửi đi đâu. Đã tải xuống một lần thì mô hình chạy không cần internet."
 
 msgid "Bu bilgisayarın işlemcisi dikteyi desteklemiyor (AVX2 gerekli)."
-msgstr "This computer's processor doesn't support dictation (AVX2 required)."
+msgstr "Bộ xử lý của máy này không hỗ trợ đọc chính tả (cần AVX2)."
 
 msgid "  ·  indirildi"
-msgstr "  ·  downloaded"
+msgstr "  ·  đã tải xuống"
 
 msgid "İndir"
 msgstr "Tải xuống"
 
 msgid "Yinelenmez"
-msgstr "Does not repeat"
+msgstr "Không lặp lại"
 
 msgid "Her gün"
-msgstr "Every day"
+msgstr "Mỗi ngày"
 
 msgid "Hafta içi"
-msgstr "Weekdays"
+msgstr "Ngày trong tuần"
 
 msgid "Her hafta"
-msgstr "Every week"
+msgstr "Mỗi tuần"
 
 msgid "Her ay"
-msgstr "Every month"
+msgstr "Mỗi tháng"
 
 msgid "Her yıl"
-msgstr "Every year"
+msgstr "Mỗi năm"
 
 msgid "Ajanda dosyası bozuk ya da yarım"
-msgstr "The planner file is damaged or incomplete"
+msgstr "Tệp sổ lịch bị hỏng hoặc không đầy đủ"
 
 msgid "Ajanda okunamadı ({}): {}"
-msgstr "Could not read the planner ({}): {}"
+msgstr "Không đọc được sổ lịch ({}): {}"
 
 msgid "Ajanda kaydedilemedi: {}"
-msgstr "Could not save the planner: {}"
+msgstr "Không lưu được sổ lịch: {}"
 
 msgid "Vaktinde"
-msgstr "On time"
+msgstr "Đúng giờ"
 
 msgid "10 dakika önce"
-msgstr "10 minutes before"
+msgstr "Trước 10 phút"
 
 msgid "1 saat önce"
-msgstr "1 hour before"
+msgstr "Trước 1 giờ"
 
 msgid "1 gün önce"
-msgstr "1 day before"
+msgstr "Trước 1 ngày"
 
 msgid "O gün 08.00"
-msgstr "That day at 08:00"
+msgstr "Trong ngày lúc 08:00"
 
 msgid "Bir gün önce 08.00"
-msgstr "The day before at 08:00"
+msgstr "Ngày hôm trước lúc 08:00"
 
 msgid "Hatırlatma: {}"
-msgstr "Reminder: {}"
+msgstr "Nhắc nhở: {}"
 
 msgid "Yaklaşan kayıtlar"
-msgstr "Upcoming entries"
+msgstr "Các mục sắp tới"
 
 msgid "Önümüzdeki {} gün"
-msgstr "Next {} days"
+msgstr "{} ngày tới"
 
 msgid "Ne yapılacağını yazın."
-msgstr "Enter what needs doing."
+msgstr "Hãy nhập việc cần làm."
 
 msgid "Saat anlaşılmadı; 09:30 gibi yazın."
-msgstr "Time not understood; write it like 09:30."
+msgstr "Không hiểu giờ; hãy viết như 09:30."
 
 msgid "Bitiş saati başlangıçtan sonra olmalı."
-msgstr "The end time must be after the start."
+msgstr "Giờ kết thúc phải sau giờ bắt đầu."
 
 msgid "Kayıt"
-msgstr "Entry"
+msgstr "Mục"
 
 msgid "Ajanda — yaklaşan kayıtlar"
-msgstr "Planner — upcoming entries"
+msgstr "Sổ lịch — các mục sắp tới"
 
 msgid "Ajanda — {}"
-msgstr "Planner — {}"
+msgstr "Sổ lịch — {}"
 
 msgid "Bu ayda kayıt yok."
-msgstr "No entries in this month."
+msgstr "Không có mục nào trong tháng này."
 
 msgid "Sürekli"
-msgstr "Continuous"
+msgstr "Liên tục"
 
 msgid "Turkuaz"
-msgstr "Turquoise"
+msgstr "Xanh ngọc"
 
 msgid "Koyu sarı"
-msgstr "Dark yellow"
+msgstr "Vàng đậm"
 
 msgid "Nesne"
-msgstr "Object"
+msgstr "Đối tượng"
 
 msgid "Bölüm sonu"
-msgstr "Section break"
+msgstr "Ngắt phần"
 
 msgid "{} blok (tablo vb.)"
-msgstr "{} blocks (tables etc.)"
+msgstr "{} khối (bảng, v.v.)"
 
 msgid "{} korumalı paragraf"
-msgstr "{} protected paragraphs"
+msgstr "{} đoạn được bảo vệ"
 
 msgid "Varsayılan"
-msgstr "Default"
+msgstr "Mặc định"
 
 msgid "Bu paragraf Yazıt'ta düzenlenemez."
-msgstr "This paragraph can't be edited in Yazıt."
+msgstr "Không thể sửa đoạn này trong Yazıt."
 
 msgid "Önce metni seçin."
-msgstr "Select the text first."
+msgstr "Hãy chọn văn bản trước."
 
 msgid "Veri dosyasında sayfa yok."
-msgstr "The data file has no sheets."
+msgstr "Tệp dữ liệu không có trang tính."
 
 msgid "Veri dosyası boş."
-msgstr "The data file is empty."
+msgstr "Tệp dữ liệu trống."
 
 msgid "İlk satırda alan adları (Ad, Soyad…) olmalı."
-msgstr "The first row must have field names (Name, Surname…)."
+msgstr "Hàng đầu tiên phải có tên trường (Tên, Họ…)."
 
 msgid "Başlık satırının altında kayıt yok."
-msgstr "There are no records below the header row."
+msgstr "Không có bản ghi nào dưới hàng tiêu đề."
 
 msgid "{} açılamadı: {}"
-msgstr "Could not open {}: {}"
+msgstr "Không mở được {}: {}"
 
 msgid "{} okunamadı: {}"
-msgstr "Could not read {}: {}"
+msgstr "Không đọc được {}: {}"
 
 msgid "{}: {} kayıt, {} alan. Alanları Adres mektup menüsünden ekleyin."
-msgstr "{}: {} records, {} fields. Insert the fields from the Mail merge menu."
+msgstr "{}: {} bản ghi, {} trường. Hãy chèn các trường từ menu Trộn thư."
 
 msgid "Önce veri dosyası seçin (XLSX ya da CSV)."
-msgstr "Choose a data file first (XLSX or CSV)."
+msgstr "Hãy chọn tệp dữ liệu trước (XLSX hoặc CSV)."
 
 msgid "Belgede «Alan» yok: Adres mektup menüsünden alan ekleyin."
-msgstr "The document has no «Field»: insert a field from the Mail merge menu."
+msgstr "Tài liệu không có «Trường»: hãy chèn từ menu Trộn thư."
 
 msgid "{} kayıt birleştirildi: her biri ayrı sayfada. Yazdırabilir ya da PDF olarak kaydedebilirsiniz."
-msgstr "{} records merged: each on its own page. You can print or save as PDF."
+msgstr "Đã trộn {} bản ghi: mỗi bản ghi trên một trang riêng. Bạn có thể in hoặc lưu thành PDF."
 
 msgid "Bölüm sonu ({}) · yukarıdaki bölüm: {}"
-msgstr "Section break ({}) · section above: {}"
+msgstr "Ngắt phần ({}) · phần phía trên: {}"
 
 msgid "Bu bölüm: {}. Ekranda son bölümün sayfa düzeni gösterilir; bölüm ayarı kaydedilen dosyada geçerlidir."
-msgstr "This section: {}. The screen shows the page layout of the last section; the section setting applies in the saved file."
+msgstr "Phần này: {}. Màn hình hiện bố cục trang của phần cuối; cài đặt phần có hiệu lực trong tệp đã lưu."
 
 msgid "Biçim yalnız düzenlenebilir metinden alınır."
-msgstr "The format can only be taken from editable text."
+msgstr "Chỉ có thể lấy định dạng từ văn bản sửa được."
 
 msgid "Biçim alındı: uygulanacak metni seçin (Esc vazgeçer)."
-msgstr "Format copied: select the text to apply it to (Esc cancels)."
+msgstr "Đã lấy định dạng: chọn văn bản cần áp dụng (Esc để hủy)."
 
 msgid "Bulunamadı"
-msgstr "Not found"
+msgstr "Không tìm thấy"
 
 msgid "{} sonuç"
 msgstr "{} kết quả"
 
 msgid "Bulunamadı."
-msgstr "Not found."
+msgstr "Không tìm thấy."
 
 msgid "{} yerde değiştirildi."
-msgstr "Replaced in {} places."
+msgstr "Đã thay ở {} chỗ."
 
 msgid "Tablo · {}×{}"
-msgstr "Table · {}×{}"
+msgstr "Bảng · {}×{}"
 
 msgid "Belge korumalı: düzenlemek için Koruma sekmesinden “Korumayı kaldır”ı seçin."
-msgstr "The document is protected: choose “Remove protection” on the Protection tab to edit."
+msgstr "Tài liệu được bảo vệ: để sửa, chọn “Bỏ bảo vệ” ở thẻ Bảo vệ."
 
 msgid "Önce bir tablo hücresine dokunun."
-msgstr "Touch a table cell first."
+msgstr "Hãy chạm vào một ô của bảng trước."
 
 msgid "Bu hücreler birleştirilemez (yanındaki/altındaki hücre yok ya da boyutları farklı)."
-msgstr "These cells can't be merged (there is no cell beside/below or the sizes differ)."
+msgstr "Không thể gộp các ô này (không có ô bên cạnh/bên dưới hoặc kích thước khác nhau)."
 
 msgid "Tabloya dönüştürmek için düz metin paragrafları seçin (hücreleri sekme ya da ; ayırır)."
-msgstr "Select plain text paragraphs to turn into a table (cells separated by tab or ;)."
+msgstr "Chọn các đoạn văn bản thuần để chuyển thành bảng (các ô cách nhau bằng tab hoặc ;)."
 
 msgid "Çizim için düzenlenebilir bir paragraf yok."
-msgstr "There is no editable paragraph to draw on."
+msgstr "Không có đoạn nào sửa được để vẽ."
 
 msgid "Belgede çizim yok."
-msgstr "The document has no drawings."
+msgstr "Tài liệu không có hình vẽ."
 
 msgid "Dairenin alanı"
-msgstr "Area of a circle"
+msgstr "Diện tích hình tròn"
 
 msgid "Pisagor teoremi"
-msgstr "Pythagorean theorem"
+msgstr "Định lý Pythagoras"
 
 msgid "İkinci derece denklemin kökleri"
-msgstr "Roots of a quadratic equation"
+msgstr "Nghiệm của phương trình bậc hai"
 
 msgid "İki terim toplamının karesi"
-msgstr "Square of a sum of two terms"
+msgstr "Bình phương của một tổng hai số hạng"
 
 msgid "Doğrunun eğimi"
-msgstr "Slope of a line"
+msgstr "Hệ số góc của đường thẳng"
 
 msgid "Newton'un ikinci yasası"
-msgstr "Newton's second law"
+msgstr "Định luật II Newton"
 
 msgid "Kütle-enerji eşdeğerliği"
-msgstr "Mass–energy equivalence"
+msgstr "Sự tương đương khối lượng–năng lượng"
 
 msgid "Ardışık sayıların toplamı"
-msgstr "Sum of consecutive numbers"
+msgstr "Tổng các số liên tiếp"
 
 msgid "DOCX paketi okunamadı: {}"
-msgstr "Could not read the DOCX package: {}"
+msgstr "Không đọc được gói DOCX: {}"
 
 msgid "DOCX içeriği bozuk: {}"
-msgstr "The DOCX content is damaged: {}"
+msgstr "Nội dung DOCX bị hỏng: {}"
 
 msgid "Belge çok büyük"
-msgstr "The document is too large"
+msgstr "Tài liệu quá lớn"
 
 msgid "Bu bir Word belgesi değil (word/document.xml yok)"
-msgstr "This is not a Word document (no word/document.xml)"
-
-msgid "Sayfa"
-msgstr "Page"
+msgstr "Đây không phải tài liệu Word (thiếu word/document.xml)"
 
 msgid "Belge gövdesi (w:body) yok"
-msgstr "There is no document body (w:body)"
+msgstr "Thiếu phần thân tài liệu (w:body)"
 
 msgid "İçindekiler"
-msgstr "Contents"
+msgstr "Mục lục"
 
 msgid "Kapak sayfası"
-msgstr "Cover page"
+msgstr "Trang bìa"
 
 msgid "İçerik denetimi"
-msgstr "Content control"
+msgstr "Điều khiển nội dung"
 
 msgid "Korunan içerik"
-msgstr "Protected content"
+msgstr "Nội dung được bảo vệ"
 
 msgid "korunan içerik"
-msgstr "protected content"
+msgstr "nội dung được bảo vệ"
 
 msgid "sayfa sonu"
-msgstr "page break"
+msgstr "ngắt trang"
 
 msgid "konumlu sekme"
-msgstr "positional tab"
+msgstr "tab định vị"
 
 msgid "ruby metni"
-msgstr "ruby text"
+msgstr "chữ ruby"
 
 msgid "formül"
-msgstr "formula"
+msgstr "công thức"
 
 msgid "köprü"
-msgstr "link"
+msgstr "liên kết"
 
 msgid "değişiklik izleme"
-msgstr "change tracking"
+msgstr "theo dõi thay đổi"
 
 msgid "içerik denetimi"
-msgstr "content control"
-
-msgid "Alt"
-msgstr "Bottom"
+msgstr "điều khiển nội dung"
 
 msgid "Belge parolayla şifreli."
-msgstr "The document is encrypted with a password."
+msgstr "Tài liệu được mã hóa bằng mật khẩu."
 
 msgid "Parola yanlış."
 msgstr "Sai mật khẩu."
 
 msgid "{} kaydedilemedi: {}"
-msgstr "Could not save {}: {}"
+msgstr "Không lưu được {}: {}"
 
 msgid "UYAP evrakı (.udf) yazılamaz; .docx, .odt ya da .txt seçin"
-msgstr "UYAP documents (.udf) can't be written; choose .docx, .odt or .txt"
+msgstr "không thể ghi tài liệu UYAP (.udf); hãy chọn .docx, .odt hoặc .txt"
 
 msgid "şifreleme ve imza düz metinde olmaz; .docx ya da .odt seçin"
-msgstr "plain text can't have encryption or signatures; choose .docx or .odt"
+msgstr "văn bản thuần không thể có mã hóa hay chữ ký; hãy chọn .docx hoặc .odt"
 
 msgid "imza yalnız Word belgesinde (.docx) olur"
-msgstr "only Word documents (.docx) can have a signature"
+msgstr "chỉ tài liệu Word (.docx) mới có chữ ký"
 
 msgid "belge koruması"
-msgstr "document protection"
+msgstr "bảo vệ tài liệu"
 
 msgid "ODT çizimleri"
-msgstr "ODT drawings"
+msgstr "hình vẽ ODT"
 
 msgid "imzalamak için önce Koruma sekmesinden anahtar oluşturun"
-msgstr "to sign, first create a key on the Protection tab"
+msgstr "để ký, trước tiên hãy tạo khóa ở thẻ Bảo vệ"
 
 msgid "Word belgesi (.docx)"
-msgstr "Word document (.docx)"
+msgstr "Tài liệu Word (.docx)"
 
 msgid "OpenDocument metni (.odt)"
-msgstr "OpenDocument text (.odt)"
+msgstr "Văn bản OpenDocument (.odt)"
 
 msgid "Düz metin (.txt)"
-msgstr "Plain text (.txt)"
+msgstr "Văn bản thuần (.txt)"
 
 msgid "Word şablonu (.dotx)"
-msgstr "Word template (.dotx)"
+msgstr "Mẫu Word (.dotx)"
 
 msgid "PDF (.pdf)"
 msgstr "PDF (.pdf)"
 
 msgid "Yazıt açık anahtarı (.yazit-anahtar)"
-msgstr "Yazıt public key (.yazit-anahtar)"
+msgstr "Khóa công khai Yazıt (.yazit-anahtar)"
 
 msgid "Excel çalışma kitabı (.xlsx)"
-msgstr "Excel workbook (.xlsx)"
+msgstr "Sổ tính Excel (.xlsx)"
 
 msgid "OpenDocument hesap tablosu (.ods)"
-msgstr "OpenDocument spreadsheet (.ods)"
+msgstr "Bảng tính OpenDocument (.ods)"
 
 msgid "CSV, noktalı virgüllü (.csv)"
-msgstr "CSV, semicolon-separated (.csv)"
+msgstr "CSV, ngăn cách bằng dấu chấm phẩy (.csv)"
 
 msgid "PowerPoint sunusu (.pptx)"
-msgstr "PowerPoint presentation (.pptx)"
+msgstr "Bản trình chiếu PowerPoint (.pptx)"
 
 msgid "OpenDocument sunusu (.odp)"
-msgstr "OpenDocument presentation (.odp)"
+msgstr "Bản trình chiếu OpenDocument (.odp)"
 
 msgid "Belge aç"
-msgstr "Open document"
+msgstr "Mở tài liệu"
 
 msgid "Resim ekle"
-msgstr "Insert picture"
+msgstr "Chèn hình"
 
 msgid "Ses ya da video ekle"
-msgstr "Insert sound or video"
+msgstr "Chèn âm thanh hoặc video"
 
 msgid "Adres mektup: veri dosyası (ilk satır alan adları)"
-msgstr "Mail merge: data file (first row holds field names)"
+msgstr "Trộn thư: tệp dữ liệu (hàng đầu là tên trường)"
 
 msgid "Kişi ekle: açık anahtar dosyası"
-msgstr "Add person: public key file"
+msgstr "Thêm người: tệp khóa công khai"
 
 msgid "Açık anahtarı dışa aktar"
-msgstr "Export the public key"
+msgstr "Xuất khóa công khai"
 
 msgid "Belgeler"
 msgstr "Tài liệu"
@@ -3444,2416 +3447,2482 @@ msgid "Resimler"
 msgstr "Hình ảnh"
 
 msgid "Belgenin klasörü"
-msgstr "The document's folder"
+msgstr "Thư mục của tài liệu"
 
 msgid "Videolar"
 msgstr "Video"
 
 msgid "Bu klasör açılamadı: {}"
-msgstr "Could not open this folder: {}"
+msgstr "Không mở được thư mục này: {}"
 
 msgid "Bu klasörde bu biçimde dosya yok."
-msgstr "There are no files of this format in this folder."
+msgstr "Thư mục này không có tệp định dạng này."
 
 msgid "Bu klasörde açılabilecek dosya yok."
-msgstr "There are no files that can be opened in this folder."
+msgstr "Thư mục này không có tệp nào mở được."
 
 msgid "Klasör adı boş olamaz, \"/\" içeremez."
-msgstr "A folder name can't be empty or contain \"/\"."
+msgstr "Tên thư mục không được để trống và không được chứa \"/\"."
 
 msgid "Klasör oluşturulamadı: {}"
-msgstr "Could not create the folder: {}"
+msgstr "Không tạo được thư mục: {}"
 
 msgid "Dosya adını yazın."
-msgstr "Type the file name."
+msgstr "Hãy nhập tên tệp."
 
 msgid "Geçerli bir dosya adı yazın."
-msgstr "Type a valid file name."
+msgstr "Hãy nhập tên tệp hợp lệ."
 
 msgid "Klasör yok: {}"
-msgstr "No such folder: {}"
+msgstr "Không có thư mục: {}"
 
 msgid "Bu adda bir klasör var; başka bir ad yazın."
-msgstr "There is a folder with this name; type another name."
+msgstr "Đã có thư mục mang tên này; hãy nhập tên khác."
 
 msgid "“{}” zaten var. Üzerine yazmak için yeniden dokunun."
-msgstr "“{}” already exists. Touch again to overwrite."
+msgstr "“{}” đã tồn tại. Chạm lần nữa để ghi đè."
 
 msgid "Üzerine yaz"
-msgstr "Overwrite"
+msgstr "Ghi đè"
 
 msgid "Bilinmeyen"
-msgstr "Unknown"
+msgstr "Không rõ"
 
 msgid " (seri imza)"
-msgstr " (countersignature)"
+msgstr " (chữ ký xác nhận)"
 
 msgid "\n  Geçerli: evrak imzadan sonra değişmemiş."
-msgstr "\n  Valid: the document has not changed since it was signed."
+msgstr "\n  Hợp lệ: tài liệu không thay đổi kể từ khi ký."
 
 msgid "\n  GEÇERSİZ: sertifika imzadan önce iptal edilmiş."
-msgstr "\n  INVALID: the certificate was revoked before signing."
+msgstr "\n  KHÔNG HỢP LỆ: chứng thư bị thu hồi trước khi ký."
 
 msgid "\n  Kesinleşmedi: {}."
-msgstr "\n  Not conclusive: {}."
+msgstr "\n  Chưa kết luận: {}."
 
 msgid "\n  GEÇERSİZ: {}."
-msgstr "\n  INVALID: {}."
+msgstr "\n  KHÔNG HỢP LỆ: {}."
 
 msgid "\n  İmza tarihi (imzalayanın beyanı): {}"
-msgstr "\n  Signing date (as stated by the signer): {}"
+msgstr "\n  Ngày ký (theo khai báo của người ký): {}"
 
 msgid "\n  Sertifikayı veren: {}"
-msgstr "\n  Certificate issued by: {}"
+msgstr "\n  Chứng thư được cấp bởi: {}"
 
 msgid "\n  İptal durumu: denetlenmedi"
-msgstr "\n  Revocation status: not checked"
+msgstr "\n  Trạng thái thu hồi: chưa kiểm tra"
 
 msgid "\n  İptal durumu: iptal edilmemiş (liste: {})"
-msgstr "\n  Revocation status: not revoked (list: {})"
+msgstr "\n  Trạng thái thu hồi: chưa bị thu hồi (danh sách: {})"
 
 msgid "\n  İptal durumu: {} tarihinde, imzadan sonra iptal edilmiş"
-msgstr "\n  Revocation status: revoked on {}, after signing"
+msgstr "\n  Trạng thái thu hồi: bị thu hồi ngày {}, sau khi ký"
 
 msgid "\n  İptal durumu: {} tarihinde iptal edilmiş"
-msgstr "\n  Revocation status: revoked on {}"
+msgstr "\n  Trạng thái thu hồi: bị thu hồi ngày {}"
 
 msgid "\n  İptal durumu: denetlenemedi ({})"
-msgstr "\n  Revocation status: could not be checked ({})"
+msgstr "\n  Trạng thái thu hồi: không kiểm tra được ({})"
 
 msgid "E-İMZA GEÇERSİZ: {}"
-msgstr "E-SIGNATURE INVALID: {}"
+msgstr "CHỮ KÝ ĐIỆN TỬ KHÔNG HỢP LỆ: {}"
 
 msgid "E-imza geçerli: {}"
-msgstr "E-signature valid: {}"
+msgstr "Chữ ký điện tử hợp lệ: {}"
 
 msgid "E-imza kesinleşmedi: {}"
-msgstr "E-signature not conclusive: {}"
+msgstr "Chữ ký điện tử chưa kết luận: {}"
 
 msgid "imza dosyası okunamadı"
-msgstr "could not read the signature file"
+msgstr "không đọc được tệp chữ ký"
 
 msgid "imza dosyasında imza yok"
-msgstr "there is no signature in the signature file"
+msgstr "tệp chữ ký không có chữ ký nào"
 
 msgid "imzalanan içerik gösterilen evraktan farklı"
-msgstr "the signed content differs from the document shown"
+msgstr "nội dung đã ký khác với tài liệu đang hiển thị"
 
 msgid "imza kaydı okunamadı"
-msgstr "could not read the signature record"
+msgstr "không đọc được bản ghi chữ ký"
 
 msgid "çok fazla iç içe imza"
-msgstr "too many nested signatures"
+msgstr "quá nhiều chữ ký lồng nhau"
 
 msgid "imzalayanın sertifikası evrakta yok"
-msgstr "the signer's certificate is not in the document"
+msgstr "chứng thư của người ký không có trong tài liệu"
 
 msgid "imzanın özet algoritması desteklenmiyor"
-msgstr "the digest algorithm of the signature is not supported"
+msgstr "thuật toán băm của chữ ký không được hỗ trợ"
 
 msgid "evrak imzadan sonra değiştirilmiş"
-msgstr "the document was changed after signing"
+msgstr "tài liệu đã bị thay đổi sau khi ký"
 
 msgid "içerik türü imzadakinden farklı"
-msgstr "the content type differs from the one in the signature"
+msgstr "kiểu nội dung khác với kiểu ghi trong chữ ký"
 
 msgid "imza algoritması desteklenmiyor"
-msgstr "the signature algorithm is not supported"
+msgstr "thuật toán chữ ký không được hỗ trợ"
 
 msgid "imza, evrak ve sertifikayla tutmuyor"
-msgstr "the signature doesn't match the document and certificate"
+msgstr "chữ ký không khớp với tài liệu và chứng thư"
 
 msgid "imzada başka bir sertifika belirtilmiş"
-msgstr "the signature names another certificate"
+msgstr "chữ ký ghi một chứng thư khác"
 
 msgid "evrak imzayla tutuyor ama sertifikayı veren makam Yazıt'ta tanımlı değil, imzalayanın kimliği doğrulanamadı"
-msgstr "the document matches the signature, but the issuing authority is not known to Yazıt, so the signer's identity could not be verified"
+msgstr "tài liệu khớp với chữ ký nhưng Yazıt không biết cơ quan cấp chứng thư; không xác minh được danh tính người ký"
 
 msgid "sertifika imza atmaya yetkili değil"
-msgstr "the certificate is not authorised for signing"
+msgstr "chứng thư không được phép dùng để ký"
 
 msgid "imza tarihi yok, sertifikanın o gün geçerli olduğu bilinemiyor"
-msgstr "no signing date, so it is unknown whether the certificate was valid that day"
+msgstr "không có ngày ký nên không biết hôm đó chứng thư có hiệu lực hay không"
 
 msgid "imza tarihi gelecekte"
-msgstr "the signing date is in the future"
+msgstr "ngày ký ở tương lai"
 
 msgid "sertifika imza tarihinde geçerli değilmiş"
-msgstr "the certificate was not valid on the signing date"
+msgstr "chứng thư không có hiệu lực vào ngày ký"
 
 msgid "sertifikada iptal listesinin adresi yok"
-msgstr "the certificate has no revocation list address"
+msgstr "chứng thư không có địa chỉ danh sách thu hồi"
 
 msgid "sertifikayı veren tanınmıyor"
-msgstr "the certificate issuer is not recognised"
+msgstr "không nhận ra bên cấp chứng thư"
 
 msgid "iptal listesi doğrulanamadı"
-msgstr "could not verify the revocation list"
+msgstr "không xác minh được danh sách thu hồi"
 
 msgid "iptal listesinin süresi dolmuş"
-msgstr "the revocation list has expired"
+msgstr "danh sách thu hồi đã hết hạn"
 
 msgid "iptal listesi okunamadı"
-msgstr "could not read the revocation list"
+msgstr "không đọc được danh sách thu hồi"
 
 msgid "sertifikanın süresi dolmuş, artık listede tutulmuyor"
-msgstr "the certificate has expired and is no longer kept on the list"
+msgstr "chứng thư đã hết hạn và không còn được giữ trong danh sách"
 
 msgid "Denklem yazmak için dokunun"
-msgstr "Touch to write an equation"
+msgstr "Chạm để viết phương trình"
 
 msgid "Bir öğe seçin"
-msgstr "Choose an item"
+msgstr "Chọn một mục"
 
 msgid "Şekli düzenle"
-msgstr "Edit shape"
+msgstr "Sửa hình"
 
 msgid "Şeklin içindeki yazı"
-msgstr "Text inside the shape"
+msgstr "Chữ bên trong hình"
 
 msgid "Kutudaki metin"
-msgstr "Text in the box"
+msgstr "Chữ trong hộp"
 
 msgid "Yazı sanatı"
 msgstr "WordArt"
 
 msgid "Yazı"
-msgstr "Text"
+msgstr "Chữ"
 
 msgid "Grafik verisi"
-msgstr "Chart data"
+msgstr "Dữ liệu biểu đồ"
 
 msgid "Her satıra bir etiket ve değer yazın, örneğin “Ocak: 12”."
-msgstr "Write a label and a value on each line, for example “January: 12”."
+msgstr "Mỗi dòng viết một nhãn và một giá trị, ví dụ “Tháng 1: 12”."
 
 msgid "Veriler"
-msgstr "Data"
+msgstr "Dữ liệu"
 
 msgid "^ üs, _ alt simge, / kesir, √ kök, ( ) gruplama. Örnek: x=(-b±√(b^2-4ac))/(2a)"
-msgstr "^ power, _ subscript, / fraction, √ root, ( ) grouping. Example: x=(-b±√(b^2-4ac))/(2a)"
+msgstr "^ lũy thừa, _ chỉ số dưới, / phân số, √ căn, ( ) nhóm. Ví dụ: x=(-b±√(b^2-4ac))/(2a)"
 
 msgid "Kutunun yanındaki yazı"
-msgstr "Text next to the box"
+msgstr "Chữ bên cạnh ô"
 
 msgid "Seçeneklerden biri seçilir ya da başka bir değer yazılabilir."
-msgstr "One of the options is chosen or another value can be typed."
+msgstr "Chọn một trong các tùy chọn hoặc nhập giá trị khác."
 
 msgid "Yalnız seçeneklerden biri seçilebilir."
-msgstr "Only one of the options can be chosen."
+msgstr "Chỉ có thể chọn một trong các tùy chọn."
 
 msgid "Etiket"
-msgstr "Label"
+msgstr "Nhãn"
 
 msgid "Seçenekler (her satıra bir tane)"
-msgstr "Options (one per line)"
+msgstr "Tùy chọn (mỗi dòng một mục)"
 
 msgid "Alanın önündeki yazı. Alanı doldurmak için kutusuna dokunun."
-msgstr "Text before the field. Touch the box to fill in the field."
+msgstr "Chữ đứng trước trường. Chạm vào ô để điền trường."
 
 msgid "Veri okunamadı: her satıra “Etiket: değer” yazın. Önceki veri korundu."
-msgstr "Could not read the data: write “Label: value” on each line. The previous data was kept."
+msgstr "Không đọc được dữ liệu: viết “Nhãn: giá trị” trên mỗi dòng. Dữ liệu trước đó được giữ lại."
 
 msgid "Tarih gg.aa.yyyy biçiminde olmalı (örnek: 10.12.2026)."
-msgstr "The date must be in the form dd.mm.yyyy (example: 10.12.2026)."
+msgstr "Ngày phải có dạng nn.tt.nnnn (ví dụ: 10.12.2026)."
 
 msgid "Her sayfanın {} görünür.{}"
-msgstr "Appears {} of every page.{}"
+msgstr "Hiện ở {} mỗi trang.{}"
 
 msgid "üstünde"
-msgstr "at the top"
+msgstr "đầu"
 
 msgid "altında"
-msgstr "at the bottom"
+msgstr "cuối"
 
 msgid " Değiştirirseniz belgenin özgün bilgisinin yerine bu yazılır."
-msgstr " If you change it, this replaces the original in the document."
+msgstr " Nếu bạn thay đổi, nội dung này thay cho thông tin gốc của tài liệu."
 
 msgid "Filigran"
-msgstr "Watermark"
+msgstr "Hình mờ"
 
 msgid "Her sayfanın ortasında soluk görünür. Boş bırakırsanız filigran kaldırılır."
-msgstr "Appears faintly in the middle of every page. Leave empty to remove the watermark."
+msgstr "Hiện mờ ở giữa mỗi trang. Để trống để bỏ hình mờ."
 
 msgid "Büyük harf yalnız metin paragrafına uygulanır."
-msgstr "A drop cap can only be applied to a text paragraph."
+msgstr "Chữ cái lớn đầu đoạn chỉ áp dụng cho đoạn văn bản."
 
 msgid "Paragraf bir harfle başlamıyor."
-msgstr "The paragraph doesn't start with a letter."
+msgstr "Đoạn không bắt đầu bằng chữ cái."
 
 msgid "Bu belge parolayla şifreli: önce kendisini açın."
-msgstr "This document is encrypted with a password: open it on its own first."
+msgstr "Tài liệu này được mã hóa bằng mật khẩu: hãy mở riêng nó trước."
 
 msgid "Dosyada eklenecek metin bulunamadı."
-msgstr "No text to insert was found in the file."
+msgstr "Không tìm thấy văn bản để chèn trong tệp."
 
 msgid "{} paragraf eklendi."
-msgstr "{} paragraphs inserted."
+msgstr "Đã chèn {} đoạn."
 
 msgid " {} paragraf yalnız metin olarak alındı."
-msgstr " {} paragraphs were taken as text only."
+msgstr " {} đoạn chỉ được lấy dưới dạng văn bản."
 
 msgid " {} bölüm (tablo, resim vb.) alınamadı."
-msgstr " {} parts (tables, pictures etc.) could not be taken."
+msgstr " Không lấy được {} phần (bảng, hình, v.v.)."
 
 msgid "Metninizi buraya yazın."
-msgstr "Type your text here."
+msgstr "Hãy nhập văn bản của bạn vào đây."
 
 msgid "Yazı Sanatı"
 msgstr "WordArt"
 
 msgid "Seçenek"
-msgstr "Option"
+msgstr "Tùy chọn"
 
 msgid "Adı Soyadı"
-msgstr "Full name"
+msgstr "Họ và tên"
 
 msgid "Alanı doldur"
-msgstr "Fill in the field"
+msgstr "Điền trường"
 
 msgid "gg.aa.yyyy biçiminde (örnek: 10.12.2026)."
-msgstr "In the form dd.mm.yyyy (example: 10.12.2026)."
+msgstr "Theo dạng nn.tt.nnnn (ví dụ: 10.12.2026)."
 
 msgid "Birinci seçenek"
-msgstr "First option"
+msgstr "Tùy chọn thứ nhất"
 
 msgid "İkinci seçenek"
-msgstr "Second option"
+msgstr "Tùy chọn thứ hai"
 
 msgid "Üçüncü seçenek"
-msgstr "Third option"
+msgstr "Tùy chọn thứ ba"
 
 msgid "Seçim"
-msgstr "Choice"
+msgstr "Lựa chọn"
 
 msgid "Başka değer"
-msgstr "Another value"
+msgstr "Giá trị khác"
 
 msgid "Ayar kaydedilemedi: {}"
-msgstr "Could not save the setting: {}"
+msgstr "Không lưu được cài đặt: {}"
 
 msgid "Şerit artık sekmeye dokununca açılır, bir komuttan sonra kapanır."
-msgstr "The ribbon now opens when you touch a tab and closes after a command."
+msgstr "Giờ dải lệnh mở khi chạm vào thẻ và đóng sau một lệnh."
 
 msgid "Türkçe sözlük bulunamadı: hunspell-tr paketini kurun."
-msgstr "Turkish dictionary not found: install the hunspell-tr package."
+msgstr "Không tìm thấy từ điển tiếng Thổ Nhĩ Kỳ: hãy cài gói hunspell-tr."
 
 msgid "Kullanıcı sözlüğü kaydedilemedi."
-msgstr "Could not save the user dictionary."
+msgstr "Không lưu được từ điển người dùng."
 
 msgid "Sözlük yükleniyor…"
-msgstr "Loading the dictionary…"
+msgstr "Đang tải từ điển…"
 
 msgid "Öneriler için kelimeye uzun basın ya da sağ tıklayın."
-msgstr "Press and hold the word or right-click for suggestions."
+msgstr "Nhấn giữ từ hoặc nhấp chuột phải để xem gợi ý."
 
 msgid "Yazım hatası bulunamadı."
-msgstr "No spelling errors found."
+msgstr "Không tìm thấy lỗi chính tả."
 
 msgid "“{}” sözlüğe eklendi."
-msgstr "“{}” added to the dictionary."
+msgstr "Đã thêm “{}” vào từ điển."
 
 msgid "Sonrasında değişiklik yok."
-msgstr "There are no changes after this."
+msgstr "Sau chỗ này không có thay đổi."
 
 msgid "Öncesinde değişiklik yok."
-msgstr "There are no changes before this."
+msgstr "Trước chỗ này không có thay đổi."
 
 msgid "Burada izlenen değişiklik yok."
-msgstr "There is no tracked change here."
+msgstr "Ở đây không có thay đổi được theo dõi."
 
 msgid "Yorum için önce metin seçin."
-msgstr "Select text first to add a comment."
+msgstr "Để nhận xét, hãy chọn văn bản trước."
 
 msgid "Seçili metne bağlı bir not; sayfanın sağında görünür."
-msgstr "A note tied to the selected text; it appears on the right of the page."
+msgstr "Ghi chú gắn với văn bản đã chọn; hiện ở bên phải trang."
 
 msgid "Yorum çözüldü olarak işaretlendi."
-msgstr "The comment was marked as resolved."
+msgstr "Đã đánh dấu nhận xét là đã giải quyết."
 
 msgid "Yorum yeniden açıldı."
-msgstr "The comment was reopened."
+msgstr "Đã mở lại nhận xét."
 
 msgid "İmleç bir yorumun üstünde değil."
-msgstr "The cursor is not on a comment."
+msgstr "Con trỏ không nằm trên nhận xét."
 
 msgid "Değişiklikler izleniyor: yazılan ve silinen metin işaretlenir."
-msgstr "Changes are being tracked: typed and deleted text is marked."
+msgstr "Đang theo dõi thay đổi: văn bản gõ vào và xóa đi được đánh dấu."
 
 msgid "Değişiklik izleme kapandı."
-msgstr "Change tracking is off."
+msgstr "Đã tắt theo dõi thay đổi."
 
 msgid "Belgede yorum yok."
-msgstr "The document has no comments."
+msgstr "Tài liệu không có nhận xét."
 
 msgid "Yazar adı"
-msgstr "Author name"
+msgstr "Tên tác giả"
 
 msgid "Değişiklikler ve yorumlar bu adla işaretlenir."
-msgstr "Changes and comments are marked with this name."
+msgstr "Các thay đổi và nhận xét được ghi bằng tên này."
 
 msgid "Yorumu düzenle"
-msgstr "Edit comment"
+msgstr "Sửa nhận xét"
 
 msgid "Boş bırakırsanız yorum silinir."
-msgstr "If you leave it empty the comment is deleted."
+msgstr "Nếu để trống, nhận xét sẽ bị xóa."
 
 msgid "Yanıt yorumun altında görünür."
-msgstr "The reply appears below the comment."
+msgstr "Câu trả lời hiện bên dưới nhận xét."
 
 msgid "Yanıt"
-msgstr "Reply"
+msgstr "Trả lời"
 
 msgid "Şekil"
-msgstr "Figure"
+msgstr "Hình"
 
 msgid "(boş not)"
-msgstr "(empty note)"
+msgstr "(chú thích trống)"
 
 msgid "Önce listeden bir yer imi seçin."
-msgstr "Choose a bookmark from the list first."
+msgstr "Hãy chọn một dấu trang trong danh sách trước."
 
 msgid "Köprü yalnız düzenlenebilir paragrafa eklenir."
-msgstr "A link can only be added to an editable paragraph."
+msgstr "Chỉ có thể thêm liên kết vào đoạn sửa được."
 
 msgid "Web adresine ya da bu belgedeki bir yer imine bağlantı."
-msgstr "A link to a web address or a bookmark in this document."
+msgstr "Liên kết tới địa chỉ web hoặc dấu trang trong tài liệu này."
 
 msgid "Görünen metin"
-msgstr "Displayed text"
+msgstr "Văn bản hiển thị"
 
 msgid "Web adresi"
-msgstr "Web address"
+msgstr "Địa chỉ web"
 
 msgid "Bu belgede"
-msgstr "In this document"
+msgstr "Trong tài liệu này"
 
 msgid "Yer imi ya da başlık"
-msgstr "Bookmark or heading"
+msgstr "Dấu trang hoặc tiêu đề"
 
 msgid "Köprüyü kaldır"
-msgstr "Remove link"
+msgstr "Bỏ liên kết"
 
 msgid "Yer imi: {}"
-msgstr "Bookmark: {}"
+msgstr "Dấu trang: {}"
 
 msgid "Listeden bir yer imi ya da başlık seçin."
-msgstr "Choose a bookmark or heading from the list."
+msgstr "Chọn một dấu trang hoặc tiêu đề trong danh sách."
 
 msgid "Adres yazın."
-msgstr "Type an address."
+msgstr "Hãy nhập địa chỉ."
 
 msgid "Bu adres açılmadı: {}"
-msgstr "This address was not opened: {}"
+msgstr "Địa chỉ này không được mở: {}"
 
 msgid "Açılıyor: {}"
-msgstr "Opening: {}"
+msgstr "Đang mở: {}"
 
 msgid "Adres açılamadı: {}"
-msgstr "Could not open the address: {}"
+msgstr "Không mở được địa chỉ: {}"
 
 msgid "Yer imi imlecin bulunduğu paragrafa eklenir. Ad harfle başlar, boşluk içermez."
-msgstr "The bookmark is added to the paragraph with the cursor. The name starts with a letter and has no spaces."
+msgstr "Dấu trang được thêm vào đoạn có con trỏ. Tên bắt đầu bằng chữ cái và không có dấu cách."
 
 msgid "Yer imi adı"
-msgstr "Bookmark name"
+msgstr "Tên dấu trang"
 
 msgid "Belgedeki yer imleri"
-msgstr "Bookmarks in the document"
+msgstr "Các dấu trang trong tài liệu"
 
 msgid "Yer imi adı harfle başlamalı."
-msgstr "A bookmark name must start with a letter."
+msgstr "Tên dấu trang phải bắt đầu bằng chữ cái."
 
 msgid "Yer imi düzenlenebilir bir paragrafa eklenir."
-msgstr "A bookmark is added to an editable paragraph."
+msgstr "Dấu trang được thêm vào đoạn sửa được."
 
 msgid "Bu adda bir yer imi belgede zaten var."
-msgstr "There is already a bookmark with this name in the document."
+msgstr "Trong tài liệu đã có dấu trang mang tên này."
 
 msgid "“{}” yer imi eklendi."
-msgstr "Bookmark “{}” added."
+msgstr "Đã thêm dấu trang “{}”."
 
 msgid "Bu yer imi birden çok paragrafa yayılıyor; Yazıt'ta silinemez."
-msgstr "This bookmark spans several paragraphs; it can't be deleted in Yazıt."
+msgstr "Dấu trang này trải qua nhiều đoạn; không thể xóa trong Yazıt."
 
 msgid "“{}” yer imi bulunamadı."
-msgstr "Bookmark “{}” not found."
+msgstr "Không tìm thấy dấu trang “{}”."
 
 msgid "Not yalnız düzenlenebilir paragrafa eklenir."
-msgstr "A note can only be added to an editable paragraph."
+msgstr "Chỉ có thể thêm chú thích vào đoạn sửa được."
 
 msgid "Son not"
-msgstr "Endnote"
+msgstr "Chú thích cuối tài liệu"
 
 msgid "Dipnot"
-msgstr "Footnote"
+msgstr "Chú thích chân trang"
 
 msgid "{} numaralı {}. Word'de {}."
-msgstr "{1} number {0}. In Word it is {2}."
+msgstr "{1} số {0}. Trong Word nó nằm {2}."
 
 msgid "belgenin sonunda"
-msgstr "at the end of the document"
+msgstr "ở cuối tài liệu"
 
 msgid "sayfanın altında"
-msgstr "at the bottom of the page"
+msgstr "ở cuối trang"
 
 msgid "Not metni"
-msgstr "Note text"
+msgstr "Nội dung chú thích"
 
 msgid "Notu sil"
-msgstr "Delete note"
+msgstr "Xóa chú thích"
 
 msgid "Belgede son not yok."
-msgstr "The document has no endnotes."
+msgstr "Tài liệu không có chú thích cuối."
 
 msgid "Belgede dipnot yok."
-msgstr "The document has no footnotes."
+msgstr "Tài liệu không có chú thích chân trang."
 
 msgid "Belgede silinecek not yok."
-msgstr "There are no notes to delete in the document."
+msgstr "Tài liệu không có chú thích để xóa."
 
 msgid "{} not silindi."
-msgstr "{} notes deleted."
+msgstr "Đã xóa {} chú thích."
 
 msgid "İmlecin bulunduğu paragrafın altına numaralı yazı eklenir (Şekil 1: …). Numaralar kendiliğinden güncellenir."
-msgstr "Numbered text is added below the paragraph with the cursor (Figure 1: …). Numbers update by themselves."
+msgstr "Dòng chữ đánh số được thêm dưới đoạn có con trỏ (Hình 1: …). Các số tự cập nhật."
 
 msgid "Çapraz referans düzenlenebilir bir paragrafa eklenir."
-msgstr "A cross-reference is added to an editable paragraph."
+msgstr "Tham chiếu chéo được thêm vào đoạn sửa được."
 
 msgid "Seçtiğiniz yerin metni imlece eklenir; o yer değişince kendiliğinden güncellenir."
-msgstr "The text of the place you choose is added at the cursor; it updates by itself when that place changes."
+msgstr "Nội dung của chỗ bạn chọn được thêm tại con trỏ; tự cập nhật khi chỗ đó thay đổi."
 
 msgid "Neye başvurulsun?"
-msgstr "What should it refer to?"
+msgstr "Tham chiếu tới đâu?"
 
 msgid "Listeden bir yer seçin."
-msgstr "Choose a place from the list."
+msgstr "Chọn một chỗ trong danh sách."
 
 msgid "Bu yer düzenlenemediği için başvurulamaz."
-msgstr "This place can't be referred to because it can't be edited."
+msgstr "Không thể tham chiếu tới chỗ này vì không sửa được."
 
 msgid "Figürler tablosu"
-msgstr "Table of figures"
+msgstr "Danh mục hình"
 
 msgid "Belgede başlık yok."
-msgstr "The document has no headings."
+msgstr "Tài liệu không có tiêu đề."
 
 msgid "Belgede bu etiketli resim yazısı yok."
-msgstr "The document has no captions with this label."
+msgstr "Tài liệu không có chú thích ảnh với nhãn này."
 
 msgid "Yenilenecek tablo yok."
-msgstr "There is no table to refresh."
+msgstr "Không có mục lục nào để làm mới."
 
 msgid "Tablo yenilendi."
-msgstr "Table refreshed."
+msgstr "Đã làm mới mục lục."
 
 msgid "{} tablo yenilendi."
-msgstr "{} tables refreshed."
+msgstr "Đã làm mới {} mục lục."
 
 msgid "Belgede içindekiler tablosu yok."
-msgstr "The document has no table of contents."
+msgstr "Tài liệu không có mục lục."
 
 msgid "Seçilen etiketli resim yazılarının listesi imlece eklenir; varsa yenilenir."
-msgstr "A list of captions with the chosen label is added at the cursor; an existing one is refreshed."
+msgstr "Danh sách chú thích có nhãn đã chọn được thêm tại con trỏ; nếu đã có thì được làm mới."
 
 msgid "Belgede figürler tablosu yok."
-msgstr "The document has no table of figures."
+msgstr "Tài liệu không có danh mục hình."
 
 msgid "Figürler tablosu yenilendi."
-msgstr "Table of figures refreshed."
+msgstr "Đã làm mới danh mục hình."
 
 msgid "Salt okunur"
-msgstr "Read-only"
+msgstr "Chỉ đọc"
 
 msgid "Yalnız açıklama"
-msgstr "Comments only"
+msgstr "Chỉ nhận xét"
 
 msgid "Yalnız form doldurma"
-msgstr "Filling in forms only"
+msgstr "Chỉ điền biểu mẫu"
 
 msgid "Parolayla şifreli · AES-256, Word uyumlu"
-msgstr "Password-encrypted · AES-256, Word compatible"
+msgstr "Mã hóa bằng mật khẩu · AES-256, tương thích Word"
 
 msgid "Kişiye özel · {} kişi · kuantum dayanıklı"
-msgstr "Encrypted for people · {} people · quantum-resistant"
+msgstr "Mã hóa cho từng người · {} người · kháng lượng tử"
 
 msgid "İmzalı: {} · {}"
-msgstr "Signed: {} · {}"
+msgstr "Người ký: {} · {}"
 
 msgid "İMZA GEÇERSİZ: belge imzadan sonra değiştirilmiş"
-msgstr "SIGNATURE INVALID: the document was changed after signing"
+msgstr "CHỮ KÝ KHÔNG HỢP LỆ: tài liệu bị thay đổi sau khi ký"
 
 msgid "Kaydedince imzalanacak (ML-DSA-65)"
-msgstr "Will be signed when saved (ML-DSA-65)"
+msgstr "Sẽ được ký khi lưu (ML-DSA-65)"
 
 msgid "{} e-imza, hepsi geçerli"
-msgstr "{} e-signatures, all valid"
+msgstr "{} chữ ký điện tử, tất cả hợp lệ"
 
 msgid "{} e-imza, GEÇERSİZ olan var"
-msgstr "{} e-signatures, some INVALID"
+msgstr "{} chữ ký điện tử, có chữ ký KHÔNG HỢP LỆ"
 
 msgid "{} e-imza, kesinleşmeyen var"
-msgstr "{} e-signatures, some not conclusive"
+msgstr "{} chữ ký điện tử, có chữ ký chưa kết luận"
 
 msgid "Parolalı belge açıldı; kaydedince yine aynı parolayla şifrelenir."
-msgstr "The password-protected document was opened; it is encrypted with the same password when saved."
+msgstr "Đã mở tài liệu có mật khẩu; khi lưu sẽ mã hóa lại bằng cùng mật khẩu."
 
 msgid "Kişiye özel şifreli belge açıldı."
-msgstr "The document encrypted for you was opened."
+msgstr "Đã mở tài liệu mã hóa dành cho bạn."
 
 msgid "Şu alıcıların anahtarı sizde yok, kaydedince listeden çıkarlar: {}."
-msgstr "You don't have the keys of these recipients, they will be dropped when you save: {}."
+msgstr "Bạn không có khóa của những người nhận này; khi lưu họ sẽ ra khỏi danh sách: {}."
 
 msgid "İmza geçerli: {} ({})."
-msgstr "Signature valid: {} ({})."
+msgstr "Chữ ký hợp lệ: {} ({})."
 
 msgid "Dikkat: imza geçersiz, belge imzalandıktan sonra değiştirilmiş."
-msgstr "Warning: the signature is invalid, the document was changed after signing."
+msgstr "Chú ý: chữ ký không hợp lệ, tài liệu bị thay đổi sau khi ký."
 
 msgid "Belge korumalı (salt okunur)."
-msgstr "The document is protected (read-only)."
+msgstr "Tài liệu được bảo vệ (chỉ đọc)."
 
 msgid "Belge AES-256 ile şifrelenir; Yazıt, Word ve LibreOffice bu parolayla açar. Parolayı unutursanız belge açılamaz."
-msgstr "The document is encrypted with AES-256; Yazıt, Word and LibreOffice open it with this password. If you forget the password the document can't be opened."
+msgstr "Tài liệu được mã hóa bằng AES-256; Yazıt, Word và LibreOffice mở được bằng mật khẩu này. Nếu quên mật khẩu thì không mở được tài liệu."
 
 msgid "Parola"
 msgstr "Mật khẩu"
 
 msgid "Parolayı yeniden yazın"
-msgstr "Type the password again"
+msgstr "Nhập lại mật khẩu"
 
 msgid "Şifrele"
-msgstr "Encrypt"
+msgstr "Mã hóa"
 
 msgid "Şifre kaldırıldı: kaydedince belge şifresiz yazılır."
-msgstr "Encryption removed: the document is written unencrypted when saved."
+msgstr "Đã bỏ mã hóa: khi lưu, tài liệu được ghi không mã hóa."
 
 msgid "Koruma Word'de de geçerlidir. Yazıt korumalı belgeyi salt okunur açar. Parola isteğe bağlıdır; verirseniz korumayı yalnız parolayı bilen kaldırır."
-msgstr "Protection works in Word too. Yazıt opens a protected document read-only. The password is optional; if you set one, only those who know it can remove the protection."
+msgstr "Bảo vệ cũng có hiệu lực trong Word. Yazıt mở tài liệu được bảo vệ ở chế độ chỉ đọc. Mật khẩu là tùy chọn; nếu đặt, chỉ người biết mật khẩu mới bỏ được bảo vệ."
 
 msgid "Parola (isteğe bağlı)"
-msgstr "Password (optional)"
+msgstr "Mật khẩu (tùy chọn)"
 
 msgid "Koru"
-msgstr "Protect"
+msgstr "Bảo vệ tài liệu"
 
 msgid "Kişiye özel şifrelerken alıcı olarak seçebileceğiniz kişilerin açık anahtarları. Anahtar dosyasını (.yazit-anahtar) kişinin kendisinden alın ve parmak izini onunla karşılaştırın."
-msgstr "Public keys of the people you can choose as recipients when encrypting. Get the key file (.yazit-anahtar) from the person directly and compare the fingerprint with them."
+msgstr "Khóa công khai của những người bạn có thể chọn làm người nhận. Hãy lấy tệp khóa (.yazit-anahtar) từ chính người đó và đối chiếu dấu vân tay với họ."
 
 msgid "Kişi ekle"
-msgstr "Add person"
+msgstr "Thêm người"
 
 msgid "Açılan özgün evrakın imzaları; Yazıt'ta yaptığınız değişiklikleri kapsamaz. Bilgi amaçlıdır, resmî doğrulama yerine geçmez."
-msgstr "Signatures of the original document that was opened; they don't cover changes you make in Yazıt. For information only, not a substitute for official verification."
+msgstr "Chữ ký của tài liệu gốc đã mở; không bao gồm thay đổi bạn làm trong Yazıt. Chỉ để tham khảo, không thay cho xác minh chính thức."
 
 msgid "İptal durumunu denetle"
-msgstr "Check revocation status"
+msgstr "Kiểm tra trạng thái thu hồi"
 
 msgid "{}\n\nİptal listesi indiriliyor…"
-msgstr "{}\n\nDownloading the revocation list…"
+msgstr "{}\n\nĐang tải danh sách thu hồi…"
 
 msgid "Yeniden dene"
-msgstr "Try again"
+msgstr "Thử lại"
 
 msgid "iptal listesi indirilemedi, internet bağlantısını denetleyin"
-msgstr "could not download the revocation list, check the internet connection"
+msgstr "không tải được danh sách thu hồi, hãy kiểm tra kết nối internet"
 
 msgid "Belgeyi yalnız seçtiğiniz kişiler Yazıt ile açabilir. Kuantum bilgisayarlara dayanıklı ML-KEM-768 (FIPS 203) ile X25519 birlikte kullanılır; belge AES-256-GCM ile şifrelenir. Word bu belgeyi açamaz."
-msgstr "Only the people you choose can open the document, with Yazıt. Quantum-resistant ML-KEM-768 (FIPS 203) is used together with X25519; the document is encrypted with AES-256-GCM. Word can't open this document."
+msgstr "Chỉ những người bạn chọn mới mở được tài liệu bằng Yazıt. ML-KEM-768 (FIPS 203) kháng lượng tử được dùng cùng X25519; tài liệu được mã hóa bằng AES-256-GCM. Word không mở được tài liệu này."
 
 msgid "Korumayı koyan kişinin verdiği parolayı yazın."
-msgstr "Type the password given by the person who set the protection."
+msgstr "Nhập mật khẩu do người đặt bảo vệ cung cấp."
 
 msgid "Koruma kaldırıldı: belge düzenlenebilir."
-msgstr "Protection removed: the document can be edited."
+msgstr "Đã bỏ bảo vệ: có thể sửa tài liệu."
 
 msgid "Kaydederken imzalanmayacak."
-msgstr "It will not be signed when saved."
+msgstr "Sẽ không được ký khi lưu."
 
 msgid "Kaydedince ML-DSA-65 ile imzalanacak. Word imzalı belgeyi yine açar."
-msgstr "It will be signed with ML-DSA-65 when saved. Word can still open a signed document."
+msgstr "Sẽ được ký bằng ML-DSA-65 khi lưu. Word vẫn mở được tài liệu đã ký."
 
 msgid "Kişiye özel şifreleme için önce kendi anahtarınız gerekir. "
-msgstr "You need your own key first to encrypt for people. "
+msgstr "Để mã hóa cho từng người, trước hết bạn cần khóa của mình. "
 
 msgid "İmzalamak için önce kendi anahtarınız gerekir. "
-msgstr "You need your own key first to sign. "
+msgstr "Để ký, trước hết bạn cần khóa của mình. "
 
 msgid "Anahtar oluştur"
-msgstr "Create key"
+msgstr "Tạo khóa"
 
 msgid "{}Yazıt size kuantum dayanıklı bir anahtar çifti üretir (ML-KEM-768, X25519, ML-DSA-65). Gizli anahtar yalnız sizin okuyabileceğiniz bir dosyada kalır; açık anahtarı başkalarıyla paylaşırsınız."
-msgstr "{}Yazıt creates a quantum-resistant key pair for you (ML-KEM-768, X25519, ML-DSA-65). The secret key stays in a file only you can read; you share the public key with others."
+msgstr "{}Yazıt tạo cho bạn một cặp khóa kháng lượng tử (ML-KEM-768, X25519, ML-DSA-65). Khóa bí mật nằm trong tệp chỉ bạn đọc được; khóa công khai bạn chia sẻ với người khác."
 
 msgid "Adınız (imzada ve alıcı listelerinde görünür)"
-msgstr "Your name (shown in signatures and recipient lists)"
+msgstr "Tên của bạn (hiện trong chữ ký và danh sách người nhận)"
 
 msgid "Size kişiye özel belge göndermek isteyenlere açık anahtarınızı verin. Parmak izini telefonda ya da yüz yüze karşılaştırın."
-msgstr "Give your public key to those who want to send you documents encrypted for you. Compare the fingerprint by phone or face to face."
+msgstr "Đưa khóa công khai cho người muốn gửi tài liệu mã hóa cho bạn. Đối chiếu dấu vân tay qua điện thoại hoặc trực tiếp."
 
 msgid "{} kişilerden silindi."
-msgstr "{} was deleted from people."
+msgstr "Đã xóa {} khỏi danh sách người."
 
 msgid "Parolayı yazın."
-msgstr "Type the password."
+msgstr "Hãy nhập mật khẩu."
 
 msgid "Parola yanlış. Büyük/küçük harfe dikkat edin."
-msgstr "Wrong password. Mind upper and lower case."
+msgstr "Sai mật khẩu. Chú ý chữ hoa và chữ thường."
 
 msgid "Parola boş olamaz."
-msgstr "The password can't be empty."
+msgstr "Mật khẩu không được để trống."
 
 msgid "Parolalar aynı değil."
-msgstr "The passwords are not the same."
+msgstr "Hai mật khẩu không giống nhau."
 
 msgid "Parola en az 6 karakter olmalı."
-msgstr "The password must have at least 6 characters."
+msgstr "Mật khẩu phải có ít nhất 6 ký tự."
 
 msgid "Kaydedince belge parolayla şifrelenecek."
-msgstr "The document will be encrypted with the password when saved."
+msgstr "Khi lưu, tài liệu sẽ được mã hóa bằng mật khẩu."
 
 msgid "En az bir kişi seçin (siz her zaman alıcısınız)."
-msgstr "Choose at least one person (you are always a recipient)."
+msgstr "Chọn ít nhất một người (bạn luôn là người nhận)."
 
 msgid "Kaydedince belge size ve seçtiğiniz {} kişiye özel şifrelenecek."
-msgstr "The document will be encrypted for you and the {} people you chose when saved."
+msgstr "Khi lưu, tài liệu sẽ được mã hóa cho bạn và {} người đã chọn."
 
 msgid "Belge korundu: artık salt okunur. Koruma Word'de de geçerlidir."
-msgstr "The document is protected: it is now read-only. Protection works in Word too."
+msgstr "Tài liệu đã được bảo vệ: giờ chỉ đọc. Bảo vệ cũng có hiệu lực trong Word."
 
 msgid "Adınızı yazın."
-msgstr "Type your name."
+msgstr "Hãy nhập tên của bạn."
 
 msgid "Anahtarınız oluşturuldu. Parmak izi: {}"
-msgstr "Your key was created. Fingerprint: {}"
+msgstr "Đã tạo khóa của bạn. Dấu vân tay: {}"
 
 msgid "Anahtar yazılamadı: {}"
-msgstr "Could not write the key: {}"
+msgstr "Không ghi được khóa: {}"
 
 msgid "Parolalı belge"
-msgstr "Password-protected document"
+msgstr "Tài liệu có mật khẩu"
 
 msgid "“{}” parolayla şifrelenmiş."
-msgstr "“{}” is encrypted with a password."
+msgstr "“{}” được mã hóa bằng mật khẩu."
 
 msgid "Açık anahtarınız kaydedildi: {}"
-msgstr "Your public key was saved: {}"
+msgstr "Đã lưu khóa công khai của bạn: {}"
 
 msgid "Kaydedilemedi: {}"
-msgstr "Could not save: {}"
+msgstr "Không lưu được: {}"
 
 msgid "Bu sizin kendi açık anahtarınız."
-msgstr "This is your own public key."
+msgstr "Đây là khóa công khai của chính bạn."
 
 msgid "{} eklendi. Parmak izi: {}"
-msgstr "{} added. Fingerprint: {}"
+msgstr "Đã thêm {}. Dấu vân tay: {}"
 
 msgid "Okunamadı: {}"
-msgstr "Could not read: {}"
+msgstr "Không đọc được: {}"
 
 msgid "Bu dosya bir Yazıt açık anahtarı değil."
-msgstr "This file is not a Yazıt public key."
+msgstr "Tệp này không phải khóa công khai Yazıt."
 
 msgid "şifreli dosya bozuk ({})"
-msgstr "the encrypted file is damaged ({})"
+msgstr "tệp mã hóa bị hỏng ({})"
 
 msgid "bu belge kişiye özel şifreli; açmak için Yazıt anahtarınız gerekir"
-msgstr "this document is encrypted for specific people; you need your Yazıt key to open it"
+msgstr "tài liệu này được mã hóa cho những người nhất định; bạn cần khóa Yazıt của mình để mở"
 
 msgid "bu belge size şifrelenmemiş"
-msgstr "this document was not encrypted for you"
+msgstr "tài liệu này không được mã hóa cho bạn"
 
 msgid "En az bir alıcı gerekli."
-msgstr "At least one recipient is needed."
+msgstr "Cần ít nhất một người nhận."
 
 msgid "{} adlı kişinin anahtarı bozuk."
-msgstr "The key of {} is damaged."
+msgstr "Khóa của {} bị hỏng."
 
 msgid "şifreleme"
-msgstr "encryption"
+msgstr "mã hóa"
 
 msgid "başlık"
-msgstr "header"
+msgstr "phần đầu"
 
 msgid "sürüm"
-msgstr "version"
+msgstr "phiên bản"
 
 msgid "alıcı satırı"
-msgstr "recipient row"
+msgstr "dòng người nhận"
 
 msgid "kapsül"
-msgstr "capsule"
+msgstr "nang khóa"
 
 msgid "anahtar açılmadı"
-msgstr "the key could not be opened"
+msgstr "không mở được khóa"
 
 msgid "içerik doğrulanamadı (kurcalanmış olabilir)"
-msgstr "the content could not be verified (it may have been tampered with)"
+msgstr "không xác minh được nội dung (có thể đã bị can thiệp)"
 
 msgid "paket çok büyük"
-msgstr "the package is too large"
+msgstr "gói quá lớn"
 
 msgid "Düzey yalnız liste paragrafında değişir."
-msgstr "The level can only be changed in a list paragraph."
+msgstr "Cấp chỉ thay đổi được trong đoạn danh sách."
+
+msgid "yorum"
+msgstr "nhận xét"
+
+msgid "dipnot"
+msgstr "cước chú"
 
 msgid "{} kelime  ·  {} karakter"
-msgstr "{} words  ·  {} characters"
+msgstr "{} từ  ·  {} ký tự"
 
 msgid "Bu belgede Yazıt'ın düzenleyemediği içerik var ({}). Bu bölümler korunur, kaydedince olduğu gibi kalır."
-msgstr "This document has content Yazıt can't edit ({}). These parts are protected and stay as they are when you save."
+msgstr "Tài liệu này có nội dung Yazıt không sửa được ({}). Các phần này được bảo vệ và giữ nguyên khi lưu."
 
 msgid "{} seçildi. Silmek için Sil tuşuna basın ya da uzun basıp “Sil”i seçin."
-msgstr "{} selected. To delete it press Delete, or press and hold and choose “Delete”."
+msgstr "Đã chọn {}. Để xóa, nhấn Delete, hoặc nhấn giữ rồi chọn “Xóa”."
 
 msgid "{}: Yazıt'ta düzenlenemez, belgede olduğu gibi korunur."
-msgstr "{}: can't be edited in Yazıt, kept in the document as it is."
+msgstr "{}: không sửa được trong Yazıt, được giữ nguyên trong tài liệu."
 
 msgid "Bu paragrafta Yazıt'ın gösteremediği içerik var ({}). Düzenlemek için uzun basıp “Düzenlemeye aç”ı seçin."
-msgstr "This paragraph has content Yazıt can't show ({}). To edit, press and hold and choose “Allow editing”."
+msgstr "Đoạn này có nội dung Yazıt không hiển thị được ({}). Để sửa, nhấn giữ rồi chọn “Cho phép chỉnh sửa”."
 
 msgid "Düzenlemeye açıldı. Bu paragrafı değiştirirseniz şunlar kaybolur: {}."
-msgstr "Opened for editing. If you change this paragraph, these are lost: {}."
+msgstr "Đã cho phép chỉnh sửa. Nếu bạn thay đổi đoạn này, sẽ mất: {}."
 
 msgid "Resim açılamadı: {}"
-msgstr "Could not open the picture: {}"
+msgstr "Không mở được hình: {}"
 
 msgid "Resim okunamadı: {}"
-msgstr "Could not read the picture: {}"
+msgstr "Không đọc được hình: {}"
 
 msgid "Resim çok büyük (en çok 50 MB)."
-msgstr "The picture is too large (at most 50 MB)."
+msgstr "Hình quá lớn (tối đa 50 MB)."
 
 msgid "Bu resim biçimi desteklenmiyor (PNG, JPEG, GIF, BMP)."
-msgstr "This picture format is not supported (PNG, JPEG, GIF, BMP)."
+msgstr "Định dạng hình này không được hỗ trợ (PNG, JPEG, GIF, BMP)."
 
 msgid "Resim bozuk."
-msgstr "The picture is damaged."
+msgstr "Hình bị hỏng."
 
 msgid "UYAP evrakının (.udf) üzerine yazılmaz: Word, ODT ya da düz metin olarak kaydedin."
-msgstr "A UYAP document (.udf) is not overwritten: save it as Word, ODT or plain text."
+msgstr "Không ghi đè tài liệu UYAP (.udf): hãy lưu thành Word, ODT hoặc văn bản thuần."
 
 msgid "Kaydedildi; bu biçimde saklanamayanlar: {}."
-msgstr "Saved; what this format can't store: {}."
+msgstr "Đã lưu; định dạng này không giữ được: {}."
 
 msgid "Şablon kaydedildi: başlangıç ekranında “Şablondan başla” altında."
-msgstr "Template saved: find it on the start screen under “Start from a template”."
+msgstr "Đã lưu mẫu: ở màn hình đầu, trong mục “Bắt đầu từ mẫu”."
 
 msgid "Adsız belge.docx"
-msgstr "Untitled document.docx"
+msgstr "Tài liệu chưa đặt tên.docx"
 
 msgid "Otomatik heceleme açık: satır sonundaki kelimeler hecesinden bölünür."
-msgstr "Automatic hyphenation on: words at line ends are split by syllable."
+msgstr "Đã bật tự động gạch nối: từ ở cuối dòng được ngắt theo âm tiết."
 
 msgid "Otomatik heceleme kapalı."
-msgstr "Automatic hyphenation off."
+msgstr "Đã tắt tự động gạch nối."
 
 msgid "Dil değişti; bazı listeler Yazıt yeniden açılınca yenilenir."
-msgstr "The language changed; some lists are refreshed when Yazıt is opened again."
+msgstr "Đã đổi ngôn ngữ; một số danh sách sẽ làm mới khi mở lại Yazıt."
 
 msgid "Sütun grafiği"
-msgstr "Column chart"
+msgstr "Biểu đồ cột"
 
 msgid "Çubuk grafiği"
-msgstr "Bar chart"
+msgstr "Biểu đồ thanh"
 
 msgid "Çizgi grafiği"
-msgstr "Line chart"
+msgstr "Biểu đồ đường"
 
 msgid "Alan grafiği"
-msgstr "Area chart"
+msgstr "Biểu đồ vùng"
 
 msgid "Pasta grafiği"
-msgstr "Pie chart"
+msgstr "Biểu đồ tròn"
 
 msgid "Halka grafiği"
-msgstr "Doughnut chart"
+msgstr "Biểu đồ vành khuyên"
 
 msgid "Tarih seçmek için dokunun"
-msgstr "Touch to choose a date"
+msgstr "Chạm để chọn ngày"
 
 msgid "Metin yazmak için dokunun"
-msgstr "Touch to type text"
+msgstr "Chạm để nhập văn bản"
 
 msgid "Dikdörtgen"
-msgstr "Rectangle"
+msgstr "Hình chữ nhật"
 
 msgid "Yuvarlak köşeli dikdörtgen"
-msgstr "Rounded rectangle"
+msgstr "Hình chữ nhật bo góc"
 
 msgid "Elips"
-msgstr "Ellipse"
+msgstr "Hình elip"
 
 msgid "Üçgen"
-msgstr "Triangle"
+msgstr "Hình tam giác"
 
 msgid "Dik üçgen"
-msgstr "Right triangle"
+msgstr "Tam giác vuông"
 
 msgid "Eşkenar dörtgen"
-msgstr "Rhombus"
+msgstr "Hình thoi"
 
 msgid "Beşgen"
-msgstr "Pentagon"
+msgstr "Hình ngũ giác"
 
 msgid "Altıgen"
-msgstr "Hexagon"
+msgstr "Hình lục giác"
 
 msgid "Yıldız"
-msgstr "Star"
+msgstr "Ngôi sao"
 
 msgid "Sağ ok"
-msgstr "Right arrow"
+msgstr "Mũi tên phải"
 
 msgid "Sol ok"
-msgstr "Left arrow"
+msgstr "Mũi tên trái"
 
 msgid "Kalp"
-msgstr "Heart"
+msgstr "Trái tim"
 
 msgid "Konuşma balonu"
-msgstr "Speech bubble"
+msgstr "Bong bóng thoại"
 
 msgid "Artı"
-msgstr "Plus"
+msgstr "Dấu cộng"
 
 msgid "Grafik başlığı"
-msgstr "Chart title"
+msgstr "Tiêu đề biểu đồ"
+
+msgid "Ocak"
+msgstr "Tháng Một"
 
 msgid "Şubat"
-msgstr "February"
+msgstr "Tháng Hai"
+
+msgid "Mart"
+msgstr "Tháng Ba"
+
+msgid "Nisan"
+msgstr "Tháng Tư"
 
 msgid "Veri yok"
-msgstr "No data"
+msgstr "Không có dữ liệu"
 
 msgid "Bir öğe seçin."
-msgstr "Choose an item."
+msgstr "Chọn một mục."
 
 msgid "ODT paketi okunamadı: {}"
-msgstr "Could not read the ODT package: {}"
+msgstr "Không đọc được gói ODT: {}"
 
 msgid "Dizin"
-msgstr "Index"
+msgstr "Bảng chú dẫn"
 
 msgid "ODT paketi çok büyük."
-msgstr "The ODT package is too large."
+msgstr "Gói ODT quá lớn."
 
 msgid "ODT paketinde {} yok."
-msgstr "There is no {} in the ODT package."
+msgstr "Gói ODT không có {}."
 
 msgid "Bu bir metin belgesi değil (office:text yok)."
-msgstr "This is not a text document (no office:text)."
+msgstr "Đây không phải tài liệu văn bản (không có office:text)."
 
 msgid "satır içi resimler"
-msgstr "inline pictures"
+msgstr "hình trong dòng"
+
+msgid "yorumlar"
+msgstr "nhận xét"
 
 msgid "Word formülleri"
-msgstr "Word equations"
+msgstr "công thức Word"
 
 msgid "Word dipnotları"
-msgstr "Word footnotes"
+msgstr "chú thích chân trang Word"
 
 msgid "değişiklik"
-msgstr "change"
+msgstr "thay đổi"
 
 msgid "izlenen değişiklikler"
-msgstr "tracked changes"
+msgstr "các thay đổi được theo dõi"
+
+msgid "çizim"
+msgstr "hình vẽ"
+
+msgid "resim"
+msgstr "hình"
+
+msgid "bölümlerin ayrı sayfa düzeni"
+msgstr "bố cục trang riêng của các phần"
 
 msgid "ODT şifrelemesi tanınmadı."
-msgstr "The ODT encryption was not recognised."
+msgstr "Không nhận ra kiểu mã hóa ODT."
 
 msgid "Bu ODT eski bir şifrelemeyle (Blowfish) korunuyor; Yazıt açamıyor."
-msgstr "This ODT is protected with an old encryption (Blowfish); Yazıt can't open it."
+msgstr "Tệp ODT này được bảo vệ bằng kiểu mã hóa cũ (Blowfish); Yazıt không mở được."
 
 msgid "parola yanlış"
-msgstr "wrong password"
+msgstr "sai mật khẩu"
 
 msgid "bu şifreleme desteklenmiyor ({})"
-msgstr "this encryption is not supported ({})"
+msgstr "kiểu mã hóa này không được hỗ trợ ({})"
 
 msgid "{} yok"
-msgstr "no {}"
+msgstr "không có {}"
 
 msgid "{} akışı yok"
-msgstr "no {} stream"
+msgstr "không có luồng {}"
 
 msgid "yalnız Agile (Office 2010 ve sonrası) şifreleme açılır"
-msgstr "only Agile encryption (Office 2010 and later) can be opened"
+msgstr "chỉ mở được mã hóa Agile (Office 2010 trở lên)"
 
 msgid "parolasız (sertifikalı) şifreleme"
-msgstr "encryption without a password (with a certificate)"
+msgstr "mã hóa không dùng mật khẩu (dùng chứng thư)"
 
 msgid "tur sayısı çok büyük"
-msgstr "the number of rounds is too large"
+msgstr "số vòng quá lớn"
 
 msgid "tuz kısa"
-msgstr "the salt is too short"
+msgstr "salt quá ngắn"
 
 msgid "bütünlük denetimi tutmadı"
-msgstr "the integrity check failed"
+msgstr "kiểm tra toàn vẹn thất bại"
 
 msgid "paket kısa"
-msgstr "the package is too short"
+msgstr "gói quá ngắn"
 
 msgid "paket uzunluğu"
-msgstr "package length"
+msgstr "độ dài gói"
 
 msgid "Dilekçe"
-msgstr "Petition"
+msgstr "Đơn"
 
 msgid "Müdürlüğe dilekçe"
-msgstr "Petition to the school office"
+msgstr "Đơn gửi ban giám hiệu"
 
 msgid "Resmî yazı"
-msgstr "Official letter"
+msgstr "Công văn"
 
 msgid "Sayı, konu, dağıtım"
-msgstr "Number, subject, distribution"
+msgstr "Số, chủ đề, nơi nhận"
 
 msgid "Sınav kâğıdı"
-msgstr "Exam paper"
+msgstr "Đề thi"
 
 msgid "Bilgiler ve sorular"
-msgstr "Details and questions"
+msgstr "Thông tin và câu hỏi"
 
 msgid "Ders planı"
-msgstr "Lesson plan"
+msgstr "Giáo án"
 
 msgid "Kazanımlar ve süreç"
-msgstr "Objectives and steps"
+msgstr "Mục tiêu và tiến trình"
 
 msgid "Rapor"
-msgstr "Report"
+msgstr "Báo cáo"
 
 msgid "Bölümlü rapor"
-msgstr "Report with sections"
+msgstr "Báo cáo có phần mục"
 
 msgid "Mektup"
-msgstr "Letter"
+msgstr "Thư"
 
 msgid "Kişisel mektup"
-msgstr "Personal letter"
+msgstr "Thư cá nhân"
 
 msgid "Şablonlarım"
-msgstr "My templates"
+msgstr "Mẫu của tôi"
 
 msgid "Şablonum"
-msgstr "My template"
+msgstr "Mẫu riêng"
 
 msgid " · {}. slayt notları"
-msgstr " · notes of slide {}"
+msgstr " · ghi chú trang chiếu {}"
 
 msgid "{} yer değiştirildi"
-msgstr "{} replaced"
+msgstr "Đã thay {}"
 
 msgid "Başlık eklemek için dokunun"
-msgstr "Touch to add a title"
+msgstr "Chạm để thêm tiêu đề"
 
 msgid "Alt başlık eklemek için dokunun"
-msgstr "Touch to add a subtitle"
+msgstr "Chạm để thêm tiêu đề phụ"
 
 msgid "Metin eklemek için dokunun"
-msgstr "Touch to add text"
+msgstr "Chạm để thêm văn bản"
+
+msgid "Slayt {} / {}"
+msgstr "Trang chiếu {} / {}"
 
 msgid "Önce yazısı olan bir nesne seçin."
-msgstr "First select an object with text."
+msgstr "Hãy chọn một đối tượng có chữ trước."
 
 msgid "Önce bir nesne seçin."
-msgstr "Select an object first."
+msgstr "Hãy chọn một đối tượng trước."
 
 msgid "Önce bir tablo seçin."
-msgstr "Select a table first."
+msgstr "Hãy chọn một bảng trước."
 
 msgid "Birleştirilecek komşu hücre yok."
-msgstr "There is no neighbouring cell to merge."
+msgstr "Không có ô liền kề để gộp."
 
 msgid "Bu hücre birleştirilmiş değil."
-msgstr "This cell is not merged."
+msgstr "Ô này không phải ô gộp."
 
 msgid "Önce bir grafik seçin."
-msgstr "Select a chart first."
+msgstr "Hãy chọn một biểu đồ trước."
 
 msgid "Kategori {}"
-msgstr "Category {}"
+msgstr "Hạng mục {}"
 
 msgid "Seri {}"
-msgstr "Series {}"
+msgstr "Chuỗi {}"
 
 msgid "Önce bir animasyon seçin."
-msgstr "Select an animation first."
+msgstr "Hãy chọn một hiệu ứng động trước."
 
 msgid "{} resim olarak açılamadı (PNG, JPEG, GIF, BMP)."
-msgstr "{} could not be opened as a picture (PNG, JPEG, GIF, BMP)."
+msgstr "Không mở được {} như hình (PNG, JPEG, GIF, BMP)."
 
 msgid "Gruplamak için en az iki nesne seçin: Shift ile dokunun ya da boş yerden çerçeve çizin."
-msgstr "Select at least two objects to group: touch with Shift or draw a frame from an empty spot."
+msgstr "Để nhóm, chọn ít nhất hai đối tượng: chạm cùng Shift hoặc kéo khung từ chỗ trống."
 
 msgid "Önce bir grup seçin."
-msgstr "Select a group first."
+msgstr "Hãy chọn một nhóm trước."
 
 msgid "Önce bağlantı verilecek nesneyi seçin."
-msgstr "First select the object to give a link to."
+msgstr "Hãy chọn đối tượng cần gắn liên kết trước."
 
 msgid "Bağlantı adresi boş."
-msgstr "The link address is empty."
+msgstr "Địa chỉ liên kết để trống."
 
 msgid "Bu bağlantı güvenlik için açılmadı: {}"
-msgstr "This link was not opened for safety: {}"
+msgstr "Vì an toàn, liên kết này không được mở: {}"
 
 msgid "Bağlantı açılamadı: {}"
-msgstr "Could not open the link: {}"
+msgstr "Không mở được liên kết: {}"
 
 msgid "{} ses ya da video olarak tanınmadı (MP4, WebM, MOV, MP3, OGG, WAV…)."
-msgstr "{} was not recognised as sound or video (MP4, WebM, MOV, MP3, OGG, WAV…)."
+msgstr "Không nhận ra {} là âm thanh hay video (MP4, WebM, MOV, MP3, OGG, WAV…)."
 
 msgid "Videonun karesi alınamadı; sunarken oynatmak için GStreamer eklentileri (gstreamer1.0-libav) gerekebilir."
-msgstr "Could not get a frame of the video; GStreamer plugins (gstreamer1.0-libav) may be needed to play it while presenting."
+msgstr "Không lấy được khung hình của video; để phát khi trình chiếu có thể cần các phần bổ trợ GStreamer (gstreamer1.0-libav)."
 
 msgid "Oynatılamadı: {}"
-msgstr "Could not play: {}"
+msgstr "Không phát được: {}"
 
 msgid "Oynatma hatası: {}"
-msgstr "Playback error: {}"
+msgstr "Lỗi phát: {}"
 
 msgid "Asıl başlık stilini düzenlemek için dokunun"
-msgstr "Touch to edit the master title style"
+msgstr "Chạm để sửa kiểu tiêu đề của trang chủ đạo"
 
 msgid "Asıl metin stilini düzenleyin"
-msgstr "Edit the master text style"
+msgstr "Sửa kiểu văn bản của trang chủ đạo"
 
 msgid "Asıl slayt: arka plan, süsler ve başlık/metin biçimi bütün slaytlara uygulanır."
-msgstr "Slide master: background, decorations and title/text format are applied to all slides."
+msgstr "Trang chủ đạo: nền, trang trí và định dạng tiêu đề/văn bản áp dụng cho mọi trang chiếu."
 
 msgid "Asıl slayt düzenleniyor; önce “Asıl slaytı kapat”a dokunun."
-msgstr "The slide master is being edited; first touch “Close the slide master”."
+msgstr "Đang sửa trang chủ đạo; trước hết hãy chạm “Đóng trang chủ đạo”."
 
 msgid "Geçiş bütün slaytlara uygulandı."
-msgstr "The transition was applied to all slides."
+msgstr "Đã áp dụng hiệu ứng chuyển cho mọi trang chiếu."
 
 msgid "Zamanlama bütün slaytlara uygulandı."
-msgstr "The timing was applied to all slides."
+msgstr "Đã áp dụng thời gian cho mọi trang chiếu."
 
 msgid "Gösterilecek slayt yok (hepsi gizli)."
-msgstr "There is no slide to show (all are hidden)."
+msgstr "Không có trang chiếu nào để trình chiếu (tất cả đang ẩn)."
 
 msgid "Sunu"
-msgstr "Presentation"
+msgstr "Bài trình chiếu"
 
 msgid "{} kaydedildi."
-msgstr "{} saved."
+msgstr "Đã lưu {}."
 
 msgid "Adsız sunu.pdf"
-msgstr "Untitled presentation.pdf"
+msgstr "Bài trình chiếu chưa đặt tên.pdf"
 
 msgid "Konuşmacı notu: {}"
-msgstr "Speaker note: {}"
+msgstr "Ghi chú người nói: {}"
 
 msgid "Seçili yazı kutusu yok: konuşmacı notlarına eklendi."
-msgstr "No text box is selected: added to the speaker notes."
+msgstr "Chưa chọn hộp văn bản: đã thêm vào ghi chú người nói."
 
 msgid "Adsız sunu.pptx"
-msgstr "Untitled presentation.pptx"
+msgstr "Bài trình chiếu chưa đặt tên.pptx"
 
 msgid "Bu sunu parolayla şifreli; parolalı PowerPoint dosyaları henüz açılamıyor."
-msgstr "This presentation is encrypted with a password; password-protected PowerPoint files can't be opened yet."
+msgstr "Bài trình chiếu này được mã hóa bằng mật khẩu; chưa mở được tệp PowerPoint có mật khẩu."
 
 msgid "Açıldı. Yazıt'ın gösteremediği: {}."
-msgstr "Opened. What Yazıt can't show: {}."
+msgstr "Đã mở. Yazıt không hiển thị được: {}."
 
 msgid "Kaydedildi. Kaydedilemeyen: {}."
-msgstr "Saved. What could not be saved: {}."
+msgstr "Đã lưu. Không lưu được: {}."
 
 msgid "1. dönem"
-msgstr "Quarter 1"
+msgstr "Quý 1"
 
 msgid "2. dönem"
-msgstr "Quarter 2"
+msgstr "Quý 2"
 
 msgid "3. dönem"
-msgstr "Quarter 3"
+msgstr "Quý 3"
 
 msgid "4. dönem"
-msgstr "Quarter 4"
+msgstr "Quý 4"
 
 msgid "Satış"
-msgstr "Sales"
+msgstr "Doanh số"
 
 msgid "Seri 1"
-msgstr "Series 1"
+msgstr "Chuỗi 1"
 
 msgid "Seri 2"
-msgstr "Series 2"
+msgstr "Chuỗi 2"
 
 msgid "Seri 3"
-msgstr "Series 3"
+msgstr "Chuỗi 3"
 
 msgid "Gece"
-msgstr "Night"
+msgstr "Đêm"
 
 msgid "Deniz"
-msgstr "Sea"
+msgstr "Biển"
 
 msgid "Kâğıt"
-msgstr "Paper"
+msgstr "Giấy"
 
 msgid "Orman"
-msgstr "Forest"
+msgstr "Rừng"
 
 msgid "Gül"
-msgstr "Rose"
+msgstr "Hoa hồng"
 
 msgid "desteklenmeyen biçimde resim (SVG/EMF)"
-msgstr "picture in an unsupported format (SVG/EMF)"
+msgstr "hình ở định dạng không hỗ trợ (SVG/EMF)"
 
 msgid "Resim (desteklenmeyen biçim)"
-msgstr "Picture (unsupported format)"
+msgstr "Hình (định dạng không hỗ trợ)"
 
 msgid "grafik ya da gömülü nesne"
-msgstr "chart or embedded object"
+msgstr "biểu đồ hoặc đối tượng nhúng"
 
 msgid "Gömülü nesne — Yazıt'ta henüz gösterilemiyor"
-msgstr "Embedded object — can't be shown in Yazıt yet"
+msgstr "Đối tượng nhúng — chưa hiển thị được trong Yazıt"
 
 msgid "dışarıya bağlı ses/görüntü"
-msgstr "externally linked sound/video"
+msgstr "âm thanh/phim liên kết ngoài"
 
 msgid "Ses / görüntü"
-msgstr "Sound / video"
+msgstr "Âm thanh / video"
 
 msgid "ODP paketi okunamadı: {}"
-msgstr "Could not read the ODP package: {}"
+msgstr "Không đọc được gói ODP: {}"
 
 msgid "Bu sunum parolayla şifrelenmiş; Yazıt şifreli ODP sunumlarını henüz açamıyor."
-msgstr "This presentation is encrypted with a password; Yazıt can't open encrypted ODP presentations yet."
+msgstr "Bài trình chiếu này được mã hóa bằng mật khẩu; Yazıt chưa mở được bài ODP đã mã hóa."
 
 msgid "content.xml yok: bu bir ODP dosyası değil"
-msgstr "no content.xml: this is not an ODP file"
+msgstr "không có content.xml: đây không phải tệp ODP"
 
 msgid "office:presentation yok: bu bir sunum değil"
-msgstr "no office:presentation: this is not a presentation"
+msgstr "không có office:presentation: đây không phải bài trình chiếu"
 
 msgid "GStreamer başlatılamadı"
-msgstr "Could not start GStreamer"
+msgstr "Không khởi động được GStreamer"
 
 msgid "geçici dosya yazılamadı"
-msgstr "could not write a temporary file"
+msgstr "không ghi được tệp tạm"
 
 msgid "dosya yolu"
-msgstr "file path"
+msgstr "đường dẫn tệp"
 
 msgid "playbin yok (gstreamer1.0-plugins-base)"
-msgstr "no playbin (gstreamer1.0-plugins-base)"
+msgstr "không có playbin (gstreamer1.0-plugins-base)"
 
 msgid "PPTX paketi okunamadı: {}"
-msgstr "Could not read the PPTX package: {}"
+msgstr "Không đọc được gói PPTX: {}"
 
 msgid "desteklenmeyen biçimde resim (EMF/WMF/SVG)"
-msgstr "picture in an unsupported format (EMF/WMF/SVG)"
+msgstr "hình ở định dạng không hỗ trợ (EMF/WMF/SVG)"
 
 msgid "dışarıya bağlı ses/video"
-msgstr "externally linked sound/video"
+msgstr "âm thanh/video liên kết ngoài"
 
 msgid "Grafik — okunamadı"
-msgstr "Chart — could not be read"
+msgstr "Biểu đồ — không đọc được"
 
 msgid "SmartArt — Yazıt'ta gösterilemiyor"
-msgstr "SmartArt — can't be shown in Yazıt"
+msgstr "SmartArt — không hiển thị được trong Yazıt"
 
 msgid "gömülü nesne"
-msgstr "embedded object"
+msgstr "đối tượng nhúng"
 
 msgid "Gömülü nesne"
-msgstr "Embedded object"
+msgstr "Đối tượng nhúng"
 
 msgid "ppt/presentation.xml yok: bu bir PowerPoint dosyası değil"
-msgstr "no ppt/presentation.xml: this is not a PowerPoint file"
+msgstr "không có ppt/presentation.xml: đây không phải tệp PowerPoint"
 
 msgid "{} okunamadı"
 msgstr "không đọc được {}"
 
 msgid "Alt başlık"
-msgstr "Subtitle"
+msgstr "Tiêu đề phụ"
 
 msgid "İçerik"
-msgstr "Content"
+msgstr "Nội dung"
 
 msgid "Grup"
-msgstr "Group"
+msgstr "Nhóm"
 
 msgid "Yukarı ok"
-msgstr "Up arrow"
+msgstr "Mũi tên lên"
 
 msgid "Aşağı ok"
-msgstr "Down arrow"
+msgstr "Mũi tên xuống"
 
 msgid "Köşeli ok"
-msgstr "Elbow arrow"
+msgstr "Mũi tên gấp khúc"
 
 msgid "Paralelkenar"
-msgstr "Parallelogram"
+msgstr "Hình bình hành"
 
 msgid "Ad boş olamaz."
-msgstr "The name can't be empty."
+msgstr "Tên không được để trống."
 
 msgid "Ad bir harf ya da alt çizgiyle başlamalı."
-msgstr "The name must start with a letter or an underscore."
+msgstr "Tên phải bắt đầu bằng chữ cái hoặc dấu gạch dưới."
 
 msgid "Adda boşluk ya da işaret olamaz (alt çizgi kullanın)."
-msgstr "The name can't have spaces or signs (use an underscore)."
+msgstr "Tên không được có dấu cách hay ký hiệu (hãy dùng dấu gạch dưới)."
 
 msgid "Ad en çok 255 karakter olabilir."
-msgstr "The name can have at most 255 characters."
+msgstr "Tên có tối đa 255 ký tự."
 
 msgid "Ad bir hücre adresine benzememeli (ör. A1, R, C)."
-msgstr "The name must not look like a cell address (e.g. A1, R, C)."
+msgstr "Tên không được giống địa chỉ ô (vd. A1, R, C)."
 
 msgid "Ad bir hücre adresine benzememeli (ör. R1C1)."
-msgstr "The name must not look like a cell address (e.g. R1C1)."
+msgstr "Tên không được giống địa chỉ ô (vd. R1C1)."
 
 msgid "“{}” adı bir aralık göstermiyor."
-msgstr "The name “{}” doesn't refer to a range."
+msgstr "Tên “{}” không chỉ tới một vùng."
 
 msgid "“{}” adı seçime verildi."
-msgstr "The selection was named “{}”."
+msgstr "Đã đặt tên vùng chọn là “{}”."
 
 msgid "Kitap"
-msgstr "Workbook"
+msgstr "Sổ tính"
 
 msgid "Başvuruda hata: {}"
-msgstr "Error in the reference: {}"
+msgstr "Lỗi trong tham chiếu: {}"
 
 msgid "“{}” adı bu kapsamda zaten var."
-msgstr "The name “{}” already exists in this scope."
+msgstr "Tên “{}” đã có trong phạm vi này."
 
 msgid "Bu ad bir aralık göstermiyor."
-msgstr "This name doesn't refer to a range."
+msgstr "Tên này không chỉ tới một vùng."
 
 msgid "Sayfa boş; yazdırılacak bir şey yok."
-msgstr "The sheet is empty; there is nothing to print."
+msgstr "Trang tính trống; không có gì để in."
+
+msgid "Yazdırma alanı kaldırıldı; dolu hücrelerin hepsi yazdırılır."
+msgstr "Đã bỏ vùng in; mọi ô có dữ liệu sẽ được in."
+
+msgid "Seçili satırlar her sayfanın başında yinelenecek."
+msgstr "Các hàng đã chọn sẽ lặp lại ở đầu mỗi trang."
+
+msgid "Bir sayfaya sığsın"
+msgstr "Vừa một trang"
+
+msgid "Sütunlar sığsın"
+msgstr "Vừa các cột"
+
+msgid "Satırlar sığsın"
+msgstr "Vừa các hàng"
+
+msgid "{}×{} sayfa"
+msgstr "{}×{} trang"
 
 msgid "{} eşleşme"
-msgstr "{} matches"
+msgstr "{} kết quả khớp"
 
 msgid "“{}” bulunamadı."
-msgstr "“{}” not found."
+msgstr "Không tìm thấy “{}”."
 
 msgid " {} hücre değiştirilemedi ({})."
-msgstr " {} cells could not be changed ({})."
+msgstr " Không thay đổi được {} ô ({})."
 
 msgid "{} hücrede değiştirildi.{} Geri al ile dönülür."
-msgstr "Replaced in {} cells.{} Use Undo to go back."
+msgstr "Đã thay trong {} ô.{} Dùng Hoàn tác để quay lại."
 
 msgid "bir tam sayı"
-msgstr "a whole number"
+msgstr "một số nguyên"
 
 msgid "bir sayı"
-msgstr "a number"
+msgstr "một số"
 
 msgid "bir tarih"
-msgstr "a date"
+msgstr "một ngày"
 
 msgid "bir saat"
-msgstr "a time"
+msgstr "một giờ"
 
 msgid "uzunlukta bir metin"
-msgstr "characters of text"
+msgstr "độ dài văn bản tính bằng ký tự"
 
 msgid "Listedeki değerlerden birini girin."
-msgstr "Enter one of the values on the list."
+msgstr "Hãy nhập một trong các giá trị của danh sách."
 
 msgid "Değer, kuralın formülünü sağlamıyor."
-msgstr "The value doesn't satisfy the rule's formula."
+msgstr "Giá trị không thỏa công thức của quy tắc."
 
 msgid "{} ile {} dışında"
-msgstr "outside {} to {}"
+msgstr "ngoài khoảng {} đến {}"
 
 msgid "{} değerine eşit"
-msgstr "equal to {}"
+msgstr "bằng {}"
 
 msgid "{} değerinden farklı"
-msgstr "different from {}"
+msgstr "khác {}"
 
 msgid "{} değerinden büyük"
-msgstr "greater than {}"
+msgstr "lớn hơn {}"
 
 msgid "{} değerinden küçük"
-msgstr "less than {}"
+msgstr "nhỏ hơn {}"
 
 msgid "en az {}"
-msgstr "at least {}"
+msgstr "ít nhất {}"
 
 msgid "en çok {}"
-msgstr "at most {}"
+msgstr "nhiều nhất {}"
 
 msgid "{} ile {} arasında"
-msgstr "between {} and {}"
+msgstr "từ {} đến {}"
 
 msgid "{} {} girin."
-msgstr "Enter: {1}, {0}."
+msgstr "Hãy nhập: {1}, {0}."
 
 msgid "Formülde hata: {}"
-msgstr "Error in the formula: {}"
+msgstr "Lỗi trong công thức: {}"
 
 msgid "Liste değerlerinde çift tırnak kullanılamaz."
-msgstr "Double quotes can't be used in list values."
+msgstr "Không dùng được dấu ngoặc kép trong giá trị của danh sách."
 
 msgid "Liste en çok 255 karakter olabilir; uzun listeler için bir hücre aralığı (=A1:A20) kullanın."
-msgstr "A list can have at most 255 characters; for long lists use a cell range (=A1:A20)."
+msgstr "Danh sách có tối đa 255 ký tự; với danh sách dài hãy dùng vùng ô (=A1:A20)."
 
 msgid "“{}” bir sayı, tarih ya da formül değil."
-msgstr "“{}” is not a number, date or formula."
+msgstr "“{}” không phải là số, ngày hay công thức."
 
 msgid "Bu değer hücrenin doğrulama kuralına uymuyor. {}"
-msgstr "This value breaks the validation rule of the cell. {}"
+msgstr "Giá trị này vi phạm quy tắc kiểm tra của ô. {}"
 
 msgid "Uyarı — {}"
-msgstr "Warning — {}"
+msgstr "Cảnh báo — {}"
 
 msgid "Doğrulama kuralına uymayan hücre yok."
-msgstr "No cells break the validation rule."
+msgstr "Không có ô nào vi phạm quy tắc kiểm tra."
 
 msgid "Liste için değerleri (; ile ayırarak) ya da bir aralık (=A1:A10) girin."
-msgstr "Enter the values for the list (separated by ;) or a range (=A1:A10)."
+msgstr "Nhập các giá trị của danh sách (cách nhau bằng ;) hoặc một vùng (=A1:A10)."
 
 msgid "Özel kural için bir formül girin."
-msgstr "Enter a formula for the custom rule."
+msgstr "Nhập công thức cho quy tắc tùy chỉnh."
 
 msgid "Bir değer girin."
-msgstr "Enter a value."
+msgstr "Hãy nhập một giá trị."
 
 msgid "“Arasında” için en büyük değeri de girin."
-msgstr "For “between”, enter the largest value too."
+msgstr "Với “trong khoảng”, hãy nhập cả giá trị lớn nhất."
 
 msgid "Seçimdeki doğrulama kuralları kaldırıldı."
-msgstr "The validation rules in the selection were removed."
+msgstr "Đã bỏ các quy tắc kiểm tra trong vùng chọn."
 
 msgid "Kapanmamış tırnak"
-msgstr "Unclosed quote"
+msgstr "Dấu ngoặc kép chưa đóng"
 
 msgid "Kapanmamış sayfa adı"
-msgstr "Unclosed sheet name"
+msgstr "Tên trang tính chưa đóng"
 
 msgid "Sayfa adından sonra ! bekleniyordu"
-msgstr "! was expected after the sheet name"
+msgstr "Cần có ! sau tên trang tính"
 
 msgid "Bilinmeyen hata değeri {}"
-msgstr "Unknown error value {}"
+msgstr "Giá trị lỗi không xác định {}"
 
 msgid "Sayı okunamadı: {}"
-msgstr "Could not read the number: {}"
+msgstr "Không đọc được số: {}"
 
 msgid "Beklenmeyen karakter: {}"
-msgstr "Unexpected character: {}"
+msgstr "Ký tự không mong đợi: {}"
 
 msgid "Kapanmamış parantez"
-msgstr "Unclosed parenthesis"
+msgstr "Dấu ngoặc chưa đóng"
 
 msgid "{} işlevinde kapanmamış parantez"
-msgstr "Unclosed parenthesis in function {}"
+msgstr "Dấu ngoặc chưa đóng trong hàm {}"
 
 msgid "Beklenmeyen öğe: {}"
-msgstr "Unexpected item: {}"
+msgstr "Phần tử không mong đợi: {}"
 
 msgid "Formül eksik"
-msgstr "The formula is incomplete"
+msgstr "Công thức chưa đầy đủ"
 
 msgid "Fazladan öğe: {}"
-msgstr "Extra item: {}"
-
-msgid "Ocak"
-msgstr "January"
-
-msgid "Mart"
-msgstr "March"
-
-msgid "Nisan"
-msgstr "April"
+msgstr "Phần tử thừa: {}"
 
 msgid "Mayıs"
-msgstr "May"
+msgstr "Tháng Năm"
 
 msgid "Haziran"
-msgstr "June"
+msgstr "Tháng Sáu"
 
 msgid "Temmuz"
-msgstr "July"
+msgstr "Tháng Bảy"
 
 msgid "Ağustos"
-msgstr "August"
+msgstr "Tháng Tám"
 
 msgid "Eylül"
-msgstr "September"
+msgstr "Tháng Chín"
 
 msgid "Ekim"
-msgstr "October"
+msgstr "Tháng Mười"
 
 msgid "Kasım"
-msgstr "November"
+msgstr "Tháng Mười Một"
 
 msgid "Aralık"
-msgstr "December"
+msgstr "Tháng Mười Hai"
 
 msgid "Pazartesi"
-msgstr "Monday"
+msgstr "Thứ Hai"
 
 msgid "Salı"
-msgstr "Tuesday"
+msgstr "Thứ Ba"
 
 msgid "Çarşamba"
-msgstr "Wednesday"
+msgstr "Thứ Tư"
 
 msgid "Perşembe"
-msgstr "Thursday"
+msgstr "Thứ Năm"
 
 msgid "Cuma"
-msgstr "Friday"
+msgstr "Thứ Sáu"
 
 msgid "Cumartesi"
-msgstr "Saturday"
+msgstr "Thứ Bảy"
 
 msgid "Pazar"
-msgstr "Sunday"
+msgstr "Chủ Nhật"
 
 msgid "Değişecek hücre sayı içermeli."
-msgstr "The changing cell must contain a number."
+msgstr "Ô thay đổi phải chứa một số."
 
 msgid "Hedef hücre sayı vermiyor."
-msgstr "The goal cell doesn't give a number."
+msgstr "Ô đích không cho ra số."
 
 msgid "Çözüm bulunamadı: hedef değere ulaşan bir giriş değeri yok gibi görünüyor."
-msgstr "No solution found: there seems to be no input value that reaches the goal."
+msgstr "Không tìm thấy lời giải: có vẻ không có giá trị đầu vào nào đạt được đích."
 
 msgid "Çözüm bulunamadı."
-msgstr "No solution found."
+msgstr "Không tìm thấy lời giải."
 
 msgid "Hedef hücre geçerli bir adres değil (ör. C10)."
-msgstr "The goal cell is not a valid address (e.g. C10)."
+msgstr "Ô đích không phải địa chỉ hợp lệ (vd. C10)."
 
 msgid "Değişecek hücre geçerli bir adres değil (ör. B2)."
-msgstr "The changing cell is not a valid address (e.g. B2)."
+msgstr "Ô thay đổi không phải địa chỉ hợp lệ (vd. B2)."
 
 msgid "Hedef değer bir sayı olmalı."
-msgstr "The goal value must be a number."
+msgstr "Giá trị đích phải là một số."
 
 msgid "Hedef hücre bir formül içermeli."
-msgstr "The goal cell must contain a formula."
+msgstr "Ô đích phải chứa công thức."
 
 msgid "Değişecek hücre formül değil, bir sayı içermeli."
-msgstr "The changing cell must contain a number, not a formula."
+msgstr "Ô thay đổi phải chứa số, không phải công thức."
 
 msgid "Çözüm bulundu: {} = {} ({} = {}). Geri al ile eski değere dönülür."
-msgstr "Solution found: {} = {} ({} = {}). Use Undo to return to the old value."
+msgstr "Đã tìm thấy lời giải: {} = {} ({} = {}). Dùng Hoàn tác để về giá trị cũ."
 
 msgid "Konum tek satır ya da tek sütun olmalı."
-msgstr "The location must be a single row or a single column."
+msgstr "Vị trí phải là một hàng hoặc một cột duy nhất."
 
 msgid "Tek hücreye tek satır ya da tek sütunluk veri verilmeli."
-msgstr "A single cell needs data of a single row or a single column."
+msgstr "Một ô duy nhất cần dữ liệu của một hàng hoặc một cột."
 
 msgid "Konumdaki hücre sayısı verinin satır ya da sütun sayısına eşit olmalı."
-msgstr "The number of cells in the location must equal the number of rows or columns of the data."
+msgstr "Số ô của vị trí phải bằng số hàng hoặc số cột của dữ liệu."
 
 msgid "Mini grafik bulunamadı."
-msgstr "Sparkline not found."
+msgstr "Không tìm thấy biểu đồ thu nhỏ."
 
 msgid "Veri aralığı geçerli değil (ör. B2:F7)."
-msgstr "The data range is not valid (e.g. B2:F7)."
+msgstr "Vùng dữ liệu không hợp lệ (vd. B2:F7)."
 
 msgid "Konum geçerli değil (ör. G2:G7)."
-msgstr "The location is not valid (e.g. G2:G7)."
+msgstr "Vị trí không hợp lệ (vd. G2:G7)."
 
 msgid "Seçimde mini grafik yok."
-msgstr "There are no sparklines in the selection."
+msgstr "Vùng chọn không có biểu đồ thu nhỏ."
 
 msgid "{} mini grafik kaldırıldı."
-msgstr "{} sparklines removed."
+msgstr "Đã bỏ {} biểu đồ thu nhỏ."
 
 msgid "Ortalama: {}    Sayı: {}    Toplam: {}"
-msgstr "Average: {}    Count: {}    Sum: {}"
+msgstr "Trung bình: {}    Số lượng: {}    Tổng: {}"
 
 msgid "Sayı: {}"
-msgstr "Count: {}"
+msgstr "Số lượng: {}"
 
 msgid "Bağlantı: {}"
-msgstr "Link: {}"
+msgstr "Liên kết: {}"
 
 msgid "Silmek için eklediğiniz bir grafiğe ya da resme dokunun."
-msgstr "To delete, touch a chart or picture you added."
+msgstr "Để xóa, chạm vào biểu đồ hoặc hình bạn đã thêm."
 
 msgid "Birleştirildi; yalnız sol üst hücrenin değeri kaldı ({} değer silindi)."
-msgstr "Merged; only the value of the top left cell was kept ({} values deleted)."
+msgstr "Đã gộp; chỉ giữ giá trị của ô trên cùng bên trái (đã xóa {} giá trị)."
 
 msgid "Birleştirilmiş hücre içeren aralık sıralanamaz."
-msgstr "A range with merged cells can't be sorted."
+msgstr "Không thể sắp xếp vùng có ô gộp."
 
 msgid "Sayıları toplar: TOPLA(A1:A10)"
-msgstr "Adds numbers: TOPLA(A1:A10)"
+msgstr "Cộng các số: SUM(A1:A10)"
 
 msgid "Ölçüte uyanları toplar: ETOPLA(A:A;\">50\")"
-msgstr "Adds values that match a criterion: ETOPLA(A:A;\">50\")"
+msgstr "Cộng các giá trị thỏa một điều kiện: SUMIF(A:A;\">50\")"
 
 msgid "Birden çok ölçüte uyanları toplar"
-msgstr "Adds values that match several criteria"
+msgstr "Cộng các giá trị thỏa nhiều điều kiện"
 
 msgid "Sayıları çarpar"
-msgstr "Multiplies numbers"
+msgstr "Nhân các số"
 
 msgid "Aralıkları çarpıp toplar"
-msgstr "Multiplies ranges and adds the products"
+msgstr "Nhân các vùng rồi cộng các tích"
 
 msgid "Belirtilen basamağa yuvarlar: YUVARLA(A1;2)"
-msgstr "Rounds to the given number of digits: YUVARLA(A1;2)"
+msgstr "Làm tròn tới số chữ số đã cho: ROUND(A1;2)"
 
 msgid "Yukarı yuvarlar"
-msgstr "Rounds up"
+msgstr "Làm tròn lên"
 
 msgid "Aşağı yuvarlar"
-msgstr "Rounds down"
+msgstr "Làm tròn xuống"
 
 msgid "Aşağıdaki tam sayıya indirir"
-msgstr "Rounds down to an integer"
+msgstr "Làm tròn xuống số nguyên"
 
 msgid "Mutlak değer"
-msgstr "Absolute value"
+msgstr "Giá trị tuyệt đối"
 
 msgid "Karekök"
-msgstr "Square root"
+msgstr "Căn bậc hai"
 
 msgid "Üs alır: KUVVET(2;10)"
-msgstr "Raises to a power: KUVVET(2;10)"
+msgstr "Lũy thừa: POWER(2;10)"
 
 msgid "Bölümden kalan"
-msgstr "Remainder of a division"
+msgstr "Số dư của phép chia"
 
 msgid "π sayısı"
-msgstr "The number π"
+msgstr "Số π"
 
 msgid "En büyük ortak bölen"
-msgstr "Greatest common divisor"
+msgstr "Ước chung lớn nhất"
 
 msgid "En küçük ortak kat"
-msgstr "Least common multiple"
+msgstr "Bội chung nhỏ nhất"
 
 msgid "Faktöriyel"
-msgstr "Factorial"
+msgstr "Giai thừa"
 
 msgid "İki sayı arasında rastgele tam sayı"
-msgstr "Random integer between two numbers"
+msgstr "Số nguyên ngẫu nhiên giữa hai số"
 
 msgid "Aritmetik ortalama"
-msgstr "Arithmetic mean"
+msgstr "Trung bình cộng"
 
 msgid "Ölçüte uyanların ortalaması"
-msgstr "Average of values that match a criterion"
+msgstr "Trung bình các giá trị thỏa một điều kiện"
 
 msgid "En küçük değer"
-msgstr "Smallest value"
+msgstr "Giá trị nhỏ nhất"
 
 msgid "En büyük değer"
-msgstr "Largest value"
+msgstr "Giá trị lớn nhất"
 
 msgid "Sayı içeren hücreleri sayar"
-msgstr "Counts cells that contain numbers"
+msgstr "Đếm các ô chứa số"
 
 msgid "Dolu hücreleri sayar"
-msgstr "Counts non-empty cells"
+msgstr "Đếm các ô không trống"
 
 msgid "Boş hücreleri sayar"
-msgstr "Counts empty cells"
+msgstr "Đếm các ô trống"
 
 msgid "Ölçüte uyan hücreleri sayar: EĞERSAY(B:B;\">=50\")"
-msgstr "Counts cells that match a criterion: EĞERSAY(B:B;\">=50\")"
+msgstr "Đếm các ô thỏa một điều kiện: COUNTIF(B:B;\">=50\")"
 
 msgid "Birden çok ölçüte uyanları sayar"
-msgstr "Counts cells that match several criteria"
+msgstr "Đếm các ô thỏa nhiều điều kiện"
 
 msgid "Ortanca (medyan)"
-msgstr "Median"
+msgstr "Trung vị"
 
 msgid "En sık geçen değer (mod)"
-msgstr "Most frequent value (mode)"
+msgstr "Giá trị xuất hiện nhiều nhất (mốt)"
 
 msgid "Örnek standart sapma"
-msgstr "Sample standard deviation"
+msgstr "Độ lệch chuẩn của mẫu"
 
 msgid "Örnek varyans"
-msgstr "Sample variance"
+msgstr "Phương sai của mẫu"
 
 msgid "Değerin sıralamadaki yeri"
-msgstr "Rank of a value"
+msgstr "Thứ hạng của một giá trị"
 
 msgid "k. en büyük değer"
-msgstr "k-th largest value"
+msgstr "Giá trị lớn thứ k"
 
 msgid "k. en küçük değer"
-msgstr "k-th smallest value"
+msgstr "Giá trị nhỏ thứ k"
 
 msgid "Koşula göre iki değerden birini verir: EĞER(A1>=50;\"Geçti\";\"Kaldı\")"
-msgstr "Gives one of two values by a condition: EĞER(A1>=50;\"Pass\";\"Fail\")"
+msgstr "Cho một trong hai giá trị theo điều kiện: IF(A1>=50;\"Đạt\";\"Không đạt\")"
 
 msgid "Sırayla koşulları dener"
-msgstr "Tries conditions in order"
+msgstr "Thử lần lượt các điều kiện"
 
 msgid "Hepsi doğruysa DOĞRU"
-msgstr "DOĞRU (true) if all are true"
+msgstr "TRUE nếu tất cả đều đúng"
 
 msgid "Biri doğruysa DOĞRU"
-msgstr "DOĞRU (true) if any is true"
+msgstr "TRUE nếu có một điều kiện đúng"
 
 msgid "Tersini verir"
-msgstr "Gives the opposite"
+msgstr "Cho giá trị ngược lại"
 
 msgid "Hata varsa başka değer verir"
-msgstr "Gives another value if there is an error"
+msgstr "Cho giá trị khác nếu có lỗi"
 
 msgid "Hücre boşsa DOĞRU"
-msgstr "DOĞRU (true) if the cell is empty"
+msgstr "TRUE nếu ô trống"
 
 msgid "Değer sayıysa DOĞRU"
-msgstr "DOĞRU (true) if the value is a number"
+msgstr "TRUE nếu giá trị là số"
 
 msgid "Değer metinse DOĞRU"
-msgstr "DOĞRU (true) if the value is text"
+msgstr "TRUE nếu giá trị là văn bản"
 
 msgid "Değer hataysa DOĞRU"
-msgstr "DOĞRU (true) if the value is an error"
+msgstr "TRUE nếu giá trị là lỗi"
 
 msgid "Metinleri birleştirir"
-msgstr "Joins texts"
+msgstr "Nối các văn bản"
 
 msgid "Ayırıcıyla birleştirir"
-msgstr "Joins texts with a separator"
+msgstr "Nối các văn bản bằng dấu phân cách"
 
 msgid "Soldan karakter alır"
-msgstr "Takes characters from the left"
+msgstr "Lấy ký tự từ bên trái"
 
 msgid "Sağdan karakter alır"
-msgstr "Takes characters from the right"
+msgstr "Lấy ký tự từ bên phải"
 
 msgid "Ortadan karakter alır"
-msgstr "Takes characters from the middle"
+msgstr "Lấy ký tự ở giữa"
 
 msgid "Karakter sayısı"
-msgstr "Number of characters"
+msgstr "Số ký tự"
 
 msgid "Büyük harfe çevirir"
-msgstr "Converts to upper case"
+msgstr "Đổi sang chữ hoa"
 
 msgid "Küçük harfe çevirir"
-msgstr "Converts to lower case"
+msgstr "Đổi sang chữ thường"
 
 msgid "Sözcüklerin ilk harfini büyütür"
-msgstr "Capitalises the first letter of each word"
+msgstr "Viết hoa chữ cái đầu mỗi từ"
 
 msgid "Fazla boşlukları siler"
-msgstr "Removes extra spaces"
+msgstr "Bỏ các dấu cách thừa"
 
 msgid "Metnin bir parçasını değiştirir"
-msgstr "Replaces part of a text"
+msgstr "Thay một phần của văn bản"
 
 msgid "Metin içinde arar (harf duyarlı)"
-msgstr "Searches in a text (case-sensitive)"
+msgstr "Tìm trong văn bản (phân biệt hoa thường)"
 
 msgid "Metin içinde arar"
-msgstr "Searches in a text"
+msgstr "Tìm trong văn bản"
 
 msgid "Sayıyı biçimli metne çevirir: METNEÇEVİR(A1;\"gg.aa.yyyy\")"
-msgstr "Converts a number to formatted text: METNEÇEVİR(A1;\"gg.aa.yyyy\")"
+msgstr "Đổi số thành văn bản có định dạng: TEXT(A1;\"dd.mm.yyyy\")"
 
 msgid "Metni sayıya çevirir"
-msgstr "Converts text to a number"
+msgstr "Đổi văn bản thành số"
 
 msgid "Metni tekrarlar"
-msgstr "Repeats a text"
+msgstr "Lặp lại văn bản"
 
 msgid "Bugünün tarihi"
-msgstr "Today's date"
+msgstr "Ngày hôm nay"
 
 msgid "Şimdiki tarih ve saat"
-msgstr "Current date and time"
+msgstr "Ngày giờ hiện tại"
 
 msgid "Yıl, ay, günden tarih: TARİH(2026;12;4)"
-msgstr "Date from year, month, day: TARİH(2026;12;4)"
+msgstr "Ngày từ năm, tháng, ngày: DATE(2026;12;4)"
 
 msgid "Tarihin yılı"
-msgstr "Year of a date"
+msgstr "Năm của ngày"
 
 msgid "Tarihin ayı"
-msgstr "Month of a date"
+msgstr "Tháng của ngày"
 
 msgid "Tarihin günü"
-msgstr "Day of a date"
+msgstr "Ngày trong tháng"
 
 msgid "Haftanın kaçıncı günü"
-msgstr "Day of the week as a number"
+msgstr "Số thứ tự của ngày trong tuần"
 
 msgid "İki tarih arası: ETARİHLİ(A1;B1;\"Y\")"
-msgstr "Time between two dates: ETARİHLİ(A1;B1;\"Y\")"
+msgstr "Thời gian giữa hai ngày: DATEDIF(A1;B1;\"Y\")"
 
 msgid "İki tarih arasındaki gün"
-msgstr "Days between two dates"
+msgstr "Số ngày giữa hai ngày"
 
 msgid "Ay ekler"
-msgstr "Adds months"
+msgstr "Cộng thêm tháng"
 
 msgid "İş günü sayısı"
-msgstr "Number of working days"
+msgstr "Số ngày làm việc"
 
 msgid "Saat, dakika, saniyeden saat"
-msgstr "Time from hours, minutes, seconds"
+msgstr "Giờ từ giờ, phút, giây"
 
 msgid "Saati verir"
-msgstr "Gives the hour"
+msgstr "Cho giờ"
 
 msgid "Dakikayı verir"
-msgstr "Gives the minute"
+msgstr "Cho phút"
 
 msgid "İlk sütunda arayıp yandaki değeri verir: DÜŞEYARA(A2;D:E;2;YANLIŞ)"
-msgstr "Looks in the first column and gives the value beside it: DÜŞEYARA(A2;D:E;2;YANLIŞ)"
+msgstr "Tìm trong cột đầu và cho giá trị bên cạnh: VLOOKUP(A2;D:E;2;FALSE)"
 
 msgid "İlk satırda arar"
-msgstr "Looks in the first row"
+msgstr "Tìm trong hàng đầu"
 
 msgid "Bir aralıkta arayıp diğerinden verir"
-msgstr "Looks in one range and gives the value from another"
+msgstr "Tìm trong một vùng và cho giá trị từ vùng khác"
 
 msgid "Aralıktaki konumun değeri"
-msgstr "Value at a position in a range"
+msgstr "Giá trị ở một vị trí trong vùng"
 
 msgid "Değerin aralıktaki sırası"
-msgstr "Position of a value in a range"
+msgstr "Vị trí của một giá trị trong vùng"
 
 msgid "Listeden seçer"
-msgstr "Chooses from a list"
+msgstr "Chọn từ danh sách"
 
 msgid "Yaklaşık arama"
-msgstr "Approximate lookup"
+msgstr "Tìm gần đúng"
 
 msgid "Satır numarası"
-msgstr "Row number"
+msgstr "Số thứ tự hàng"
 
 msgid "Sütun numarası"
-msgstr "Column number"
+msgstr "Số thứ tự cột"
 
 msgid "Aralıktaki satır sayısı"
-msgstr "Number of rows in a range"
+msgstr "Số hàng trong vùng"
 
 msgid "Sayfa adı boş olamaz."
-msgstr "The sheet name can't be empty."
+msgstr "Tên trang tính không được để trống."
 
 msgid "Sayfa adı en çok 31 karakter olabilir."
-msgstr "The sheet name can have at most 31 characters."
+msgstr "Tên trang tính có tối đa 31 ký tự."
 
 msgid "Sayfa adında [ ] : * ? / \\ olamaz."
-msgstr "A sheet name can't contain [ ] : * ? / \\."
+msgstr "Tên trang tính không được chứa [ ] : * ? / \\."
 
 msgid "Bu adda bir sayfa zaten var."
-msgstr "There is already a sheet with this name."
+msgstr "Đã có trang tính mang tên này."
 
 msgid "“{}” adında sayfa yok."
-msgstr "There is no sheet named “{}”."
+msgstr "Không có trang tính nào tên “{}”."
 
 msgid "“{}” geçerli bir hücre adresi değil (ör. B7 ya da A1:C5)."
-msgstr "“{}” is not a valid cell address (e.g. B7 or A1:C5)."
+msgstr "“{}” không phải địa chỉ ô hợp lệ (vd. B7 hoặc A1:C5)."
 
 msgid "Sayfa: {}. Etkin hücre: {}. Seçim: {}.\n"
-msgstr "Sheet: {}. Active cell: {}. Selection: {}.\n"
+msgstr "Trang tính: {}. Ô hiện hành: {}. Vùng chọn: {}.\n"
 
 msgid "(Sayfa boş.)"
-msgstr "(The sheet is empty.)"
+msgstr "(Trang tính trống.)"
 
 msgid "(Tablo daha büyük: dolu alan A1:{}; yalnız başı gösterildi.)\n"
-msgstr "(The table is larger: filled area A1:{}; only the beginning is shown.)\n"
+msgstr "(Bảng lớn hơn: vùng có dữ liệu A1:{}; chỉ hiện phần đầu.)\n"
 
 msgid "Yanıt bir formül değil."
-msgstr "The answer is not a formula."
+msgstr "Câu trả lời không phải công thức."
 
 msgid "Adsız kitap.xlsx"
-msgstr "Untitled workbook.xlsx"
+msgstr "Sổ tính không tên.xlsx"
 
 msgid "Bu çalışma kitabı parolayla şifreli; parolalı Excel dosyaları henüz açılamıyor."
-msgstr "This workbook is encrypted with a password; password-protected Excel files can't be opened yet."
+msgstr "Sổ tính này được mã hóa bằng mật khẩu; chưa thể mở tệp Excel có mật khẩu."
 
 msgid "CSV yalnız etkin sayfanın görünen değerlerini saklar (formül, biçim ve diğer sayfalar yok)"
-msgstr "CSV only stores the displayed values of the active sheet (no formulas, formats or other sheets)"
+msgstr "CSV chỉ lưu các giá trị hiển thị của trang tính hiện hành (không có công thức, định dạng hay trang khác)"
 
 msgid "ODS'ye aktarılmayanlar: {}"
-msgstr "Not transferred to ODS: {}"
+msgstr "Không chuyển sang ODS: {}"
 
 msgid "Kaydedildi. {}."
-msgstr "Saved. {}."
+msgstr "Đã lưu. {}."
+
+msgid "Sayfa{}"
+msgstr "Trang tính{}"
 
 msgid "Grafik için sayı içeren bir aralık seçin."
-msgstr "Select a range with numbers for the chart."
+msgstr "Hãy chọn vùng có số để làm biểu đồ."
 
 msgid "Grafik en çok 2000 satır ve 60 sütundan çizilir."
-msgstr "A chart is drawn from at most 2000 rows and 60 columns."
+msgstr "Biểu đồ được vẽ từ tối đa 2000 hàng và 60 cột."
 
 msgid "Resim açılamadı (PNG, JPEG, GIF ya da BMP olmalı)."
-msgstr "Could not open the picture (it must be PNG, JPEG, GIF or BMP)."
+msgstr "Không mở được hình (phải là PNG, JPEG, GIF hoặc BMP)."
 
 msgid "XML okunamadı: {}"
-msgstr "Could not read the XML: {}"
+msgstr "Không đọc được XML: {}"
 
 msgid "ODS paketi açılamadı: {}"
-msgstr "Could not open the ODS package: {}"
+msgstr "Không mở được gói ODS: {}"
 
 msgid "Bu ODS dosyası parolayla şifreli; parolalı ODS dosyaları henüz açılamıyor."
-msgstr "This ODS file is encrypted with a password; password-protected ODS files can't be opened yet."
+msgstr "Tệp ODS này được mã hóa bằng mật khẩu; chưa thể mở tệp ODS có mật khẩu."
 
 msgid "Hesap tablosu gövdesi yok"
-msgstr "There is no spreadsheet body"
+msgstr "Thiếu phần nội dung bảng tính"
+
+msgid "Sayfa"
+msgstr "Trang"
 
 msgid "Dosyada sayfa yok."
-msgstr "There are no sheets in the file."
+msgstr "Tệp không có trang tính nào."
 
 msgid "{} formül çözülemedi; son hesaplanan değerleri gösteriliyor"
-msgstr "{} formulas could not be worked out; their last calculated values are shown"
+msgstr "Không tính được {} công thức; đang hiện giá trị tính lần cuối"
 
 msgid "grafik ve resimler gösterilmiyor"
-msgstr "charts and pictures are not shown"
+msgstr "không hiện biểu đồ và hình"
+
+msgid "grafikler"
+msgstr "biểu đồ"
 
 msgid "resim ve şekiller"
-msgstr "pictures and shapes"
+msgstr "hình và hình khối"
 
 msgid "koşullu biçim"
-msgstr "conditional formatting"
+msgstr "định dạng có điều kiện"
 
 msgid "veri doğrulama"
-msgstr "data validation"
+msgstr "kiểm tra dữ liệu"
 
 msgid "pivot tablolar (değerleri kalır)"
-msgstr "pivot tables (their values stay)"
+msgstr "bảng tổng hợp (giá trị vẫn giữ)"
 
 msgid "mini grafikler"
-msgstr "sparklines"
+msgstr "biểu đồ thu nhỏ"
 
 msgid "süzgeç"
-msgstr "filter"
+msgstr "bộ lọc"
 
 msgid "desen/degrade dolgular (düz renge çevrildi)"
-msgstr "pattern/gradient fills (turned into a plain colour)"
+msgstr "kiểu tô hoa văn/chuyển màu (đã đổi thành một màu)"
 
 msgid "Sütun {}"
-msgstr "Column {}"
+msgstr "Cột {}"
 
 msgid "En az bir değer alanı seçin."
-msgstr "Choose at least one value field."
+msgstr "Hãy chọn ít nhất một trường giá trị."
 
 msgid "Pivot tablonun kaynak sayfası bulunamadı."
-msgstr "The source sheet of the pivot table was not found."
+msgstr "Không tìm thấy trang tính nguồn của bảng tổng hợp."
 
 msgid "Genel Toplam"
-msgstr "Grand Total"
+msgstr "Tổng cộng"
 
 msgid "{} Toplam"
-msgstr "{} Total"
+msgstr "Tổng {}"
+
+msgid "Pivot tablo için başlık satırı olan, en az iki satırlık bir veri alanı seçin."
+msgstr "Để tạo bảng tổng hợp, hãy chọn vùng dữ liệu có hàng tiêu đề và ít nhất hai hàng."
+
+msgid "Pivot tablo kaynağı en çok 200 sütun olabilir."
+msgstr "Nguồn của bảng tổng hợp có tối đa 200 cột."
+
+msgid "En çok iki satır alanı seçilebilir."
+msgstr "Có thể chọn tối đa hai trường hàng."
+
+msgid "Sütun alanı varken tek değer alanı kullanılabilir."
+msgstr "Khi có trường cột, chỉ dùng được một trường giá trị."
+
+msgid "Sütun alanı için bir satır alanı da seçin."
+msgstr "Với trường cột, hãy chọn cả một trường hàng."
+
+msgid "Kitapta pivot tablo yok."
+msgstr "Sổ tính không có bảng tổng hợp nào."
 
 msgid "(Boşlar)"
-msgstr "(Blanks)"
+msgstr "(Trống)"
 
 msgid "Süzmek için veri içeren bir hücre seçin."
-msgstr "Select a cell with data to filter."
+msgstr "Để lọc, hãy chọn một ô có dữ liệu."
 
 msgid "Süzgeç en çok 1000 sütunluk alana konabilir."
-msgstr "A filter can cover at most 1000 columns."
+msgstr "Bộ lọc có thể bao tối đa 1000 cột."
 
 msgid "{} sütunu"
-msgstr "Column {}"
+msgstr "Cột {}"
 
 msgid "Gizli satır yok."
-msgstr "There are no hidden rows."
+msgstr "Không có hàng ẩn."
 
 msgid "Gizli sütun yok."
-msgstr "There are no hidden columns."
+msgstr "Không có cột ẩn."
 
 msgid "Sayfadaki tüm gizli satırlar açıldı."
-msgstr "All hidden rows on the sheet are shown."
+msgstr "Đã hiện mọi hàng ẩn trong trang tính."
 
 msgid "Sayfadaki tüm gizli sütunlar açıldı."
-msgstr "All hidden columns on the sheet are shown."
+msgstr "Đã hiện mọi cột ẩn trong trang tính."
 
 msgid "Sonsuz takvim"
-msgstr "Perpetual calendar"
+msgstr "Lịch vạn niên"
 
 msgid "Takvim {}"
-msgstr "Calendar {}"
+msgstr "Lịch {}"
 
 msgid "Yılı yazın ({}–{}); takvim kendiliğinden yenilenir."
-msgstr "Type the year ({}–{}); the calendar updates itself."
+msgstr "Hãy gõ năm ({}–{}); lịch tự cập nhật."
 
 msgid "Yıl:"
-msgstr "Year:"
+msgstr "Năm:"
 
 msgid "Bugün:"
-msgstr "Today:"
+msgstr "Hôm nay:"
 
 msgid "Ayı seçin (1–12); takvim kendiliğinden yenilenir."
-msgstr "Choose the month (1–12); the calendar updates itself."
+msgstr "Hãy chọn tháng (1–12); lịch tự cập nhật."
 
 msgid "Hesap tablosu takvimi {}–{} yılları arasında çalışır."
-msgstr "The spreadsheet calendar works between the years {}–{}."
+msgstr "Lịch trong bảng tính hoạt động trong các năm {}–{}."
 
 msgid "Sarı hücredeki yılı değiştirin; takvim yenilenir."
-msgstr "Change the year in the yellow cell; the calendar updates."
+msgstr "Hãy đổi năm trong ô màu vàng; lịch sẽ cập nhật."
 
 msgid "Sarı hücrelerdeki yılı ya da ayı değiştirin; takvim yenilenir."
-msgstr "Change the year or month in the yellow cells; the calendar updates."
+msgstr "Hãy đổi năm hoặc tháng trong các ô màu vàng; lịch sẽ cập nhật."
 
 msgid "Hücrelerdeki tarihler 1900 yılından başlar."
-msgstr "Dates in cells start from the year 1900."
+msgstr "Ngày trong ô bắt đầu từ năm 1900."
 
 msgid "XLSX paketi okunamadı: {}"
-msgstr "Could not read the XLSX package: {}"
+msgstr "Không đọc được gói XLSX: {}"
 
 msgid "xl/workbook.xml yok; bu bir Excel çalışma kitabı değil"
-msgstr "no xl/workbook.xml; this is not an Excel workbook"
+msgstr "không có xl/workbook.xml; đây không phải sổ tính Excel"
 
 msgid "{} sayfası bozuk: {}"
-msgstr "sheet {} is damaged: {}"
+msgstr "trang tính {} bị hỏng: {}"
 
 msgid "{}: {} formül çözülemedi, son hesaplanan değeri kaldı"
-msgstr "{}: {} formulas could not be worked out, their last calculated values were kept"
+msgstr "{}: không tính được {} công thức, đã giữ giá trị tính lần cuối"
 
 msgid "styles.xml içinde {} yok"
-msgstr "there is no {} in styles.xml"
+msgstr "trong styles.xml không có {}"
 
 msgid "styles.xml içinde fonts yok"
-msgstr "there are no fonts in styles.xml"
+msgstr "trong styles.xml không có phông chữ (fonts)"
 
 msgid "XLSX yazılamadı: {}"
-msgstr "Could not write XLSX: {}"
+msgstr "Không ghi được XLSX: {}"
 
 msgid "Seçimde yorum yok."
-msgstr "There are no comments in the selection."
+msgstr "Vùng chọn không có nhận xét."
 
 msgid "Yarın"
-msgstr "Tomorrow"
+msgstr "Ngày mai"
 
 msgid "Dün"
-msgstr "Yesterday"
+msgstr "Hôm qua"
 
 msgid "{} gün sonra"
-msgstr "in {} days"
+msgstr "{} ngày nữa"
 
 msgid "{} gün önce"
-msgstr "{} days ago"
+msgstr "{} ngày trước"
 
 msgid "Yıl {} ile {} arasında olmalı."
-msgstr "The year must be between {} and {}."
+msgstr "Năm phải nằm giữa {} và {}."
 
 msgid "UYAP evrakının içeriği (content.xml) bulunamadı"
-msgstr "The content of the UYAP document (content.xml) was not found"
+msgstr "Không tìm thấy nội dung của tài liệu UYAP (content.xml)"
 
 msgid "UYAP evrakı açıldı; özgün dosya değiştirilmez."
-msgstr "UYAP document opened; the original file is not changed."
+msgstr "Đã mở tài liệu UYAP; tệp gốc không bị thay đổi."
 
 msgid " {}. Ayrıntı: Koruma sekmesi, E-imzalar."
-msgstr " {}. Details: Protection tab, E-signatures."
+msgstr " {}. Chi tiết: thẻ Bảo vệ, Chữ ký điện tử."
 
 msgid " Gösterilemeyen: {}."
-msgstr " What can't be shown: {}."
+msgstr " Không hiện được: {}."
 
 msgid "UYAP evrakının XML'i bozuk: {}"
-msgstr "The XML of the UYAP document is damaged: {}"
+msgstr "XML của tài liệu UYAP bị hỏng: {}"
 
 msgid "bu bir UYAP evrakı (UDF) değil"
-msgstr "this is not a UYAP document (UDF)"
+msgstr "đây không phải tài liệu UYAP (UDF)"
 
 msgid "arka plan resmi"
-msgstr "background picture"
+msgstr "hình nền"
 
 msgid "tablonun fazla sütunları"
-msgstr "extra columns of the table"
+msgstr "các cột thừa của bảng"
 
 msgid "üst/alt bilgideki resim"
-msgstr "picture in the header/footer"
+msgstr "hình ở đầu trang hoặc chân trang"
 
 msgid "Resim gösterilemiyor"
-msgstr "The picture can't be shown"
+msgstr "Không hiện được hình"
 
 msgid "“{}” geçerli bir sayfa aralığı değil (belge {} sayfa)."
-msgstr "“{}” is not a valid page range (the document has {} pages)."
+msgstr "“{}” không phải khoảng trang hợp lệ (tài liệu có {} trang)."
 
 msgid "Yazdırılacak sayfaları yazın, örneğin 1-3, 5."
-msgstr "Type the pages to print, for example 1-3, 5."
+msgstr "Hãy gõ các trang cần in, ví dụ 1-3, 5."
 
 msgid "Yazdırma sistemi (CUPS) kurulu değil."
-msgstr "The printing system (CUPS) is not installed."
+msgstr "Chưa cài hệ thống in (CUPS)."
 
 msgid "Yazıcılar aranıyor…"
-msgstr "Looking for printers…"
+msgstr "Đang tìm máy in…"
 
 msgid "Yazıcı bulunamadı. Yazıcı ayarlarından ekleyebilir ya da PDF olarak kaydedebilirsiniz."
-msgstr "No printer found. You can add one in the printer settings or save as PDF."
+msgstr "Không tìm thấy máy in. Bạn có thể thêm trong thiết lập máy in hoặc lưu thành PDF."
 
 msgid "{} PDF olarak kaydedebilirsiniz."
-msgstr "{} You can save as PDF."
+msgstr "{} Bạn có thể lưu thành PDF."
 
 msgid "Yazdırılacak bir şey yok."
-msgstr "There is nothing to print."
+msgstr "Không có gì để in."
 
 msgid "Sayfalar henüz hazır değil."
-msgstr "The pages are not ready yet."
+msgstr "Các trang chưa sẵn sàng."
 
 msgid "Yazıcı seçilmedi."
-msgstr "No printer chosen."
+msgstr "Chưa chọn máy in."
 
 msgid "Geçici dosya yazılamadı: {}"
-msgstr "Could not write a temporary file: {}"
+msgstr "Không ghi được tệp tạm: {}"
 
 msgid "{} yazıcısına gönderiliyor…"
-msgstr "Sending to printer {}…"
+msgstr "Đang gửi tới máy in {}…"
 
 msgid "Yazıcıya gönderildi: {}"
-msgstr "Sent to the printer: {}"
+msgstr "Đã gửi tới máy in: {}"
 
 msgid "Yazdırılamadı: {}"
-msgstr "Could not print: {}"
+msgstr "Không in được: {}"
 
 msgid "Yazdırılamadı (lp çalışmadı): {}"
-msgstr "Could not print (lp did not run): {}"
+msgstr "Không in được (lp không chạy): {}"
 
 msgid "PDF kaydedildi: {}"
-msgstr "PDF saved: {}"
+msgstr "Đã lưu PDF: {}"
 
 msgid "PDF kaydedilemedi: {}"
-msgstr "Could not save the PDF: {}"
+msgstr "Không lưu được PDF: {}"
 
 msgid "Yazıcı ayarları açılamadı."
-msgstr "Could not open the printer settings."
+msgstr "Không mở được thiết lập máy in."
 
 msgid "Geri alınacak bir şey yok."
-msgstr "There is nothing to undo."
+msgstr "Không có gì để hoàn tác."
 
 msgid "Üstteki bölüm korumalı; bu paragrafla birleştirilemez."
-msgstr "The section above is protected; it can't be merged with this paragraph."
+msgstr "Phần phía trên được bảo vệ; không thể gộp với đoạn này."
 
 msgid "Zayıf bilgisayarlar için; Türkçede hata yapabilir"
-msgstr "For weak computers; may make mistakes in Turkish"
+msgstr "Cho máy tính yếu; có thể sai khi nhận tiếng Thổ Nhĩ Kỳ"
 
 msgid "Dengeli"
-msgstr "Balanced"
+msgstr "Cân bằng"
 
 msgid "Önerilen: Türkçede iyi, tahtada kabul edilir hızda"
-msgstr "Recommended: good in Turkish, acceptable speed on a board"
+msgstr "Khuyên dùng: tốt với tiếng Thổ Nhĩ Kỳ, tốc độ chấp nhận được trên bảng"
 
 msgid "En iyi"
-msgstr "Best"
+msgstr "Tốt nhất"
 
 msgid "En doğru; güçlü işlemci ister, yavaş olabilir"
-msgstr "Most accurate; needs a strong processor and may be slow"
+msgstr "Chính xác nhất; cần bộ xử lý mạnh và có thể chậm"
 
 msgid "Bilinmeyen model."
-msgstr "Unknown model."
+msgstr "Mô hình không xác định."
 
 msgid "Ev dizini bulunamadı."
-msgstr "Home folder not found."
+msgstr "Không tìm thấy thư mục cá nhân."
 
 msgid "İndirilemedi: {}"
 msgstr "Không tải về được: {}"
 
 msgid "İndirme durduruldu."
-msgstr "Download stopped."
+msgstr "Đã dừng tải xuống."
 
 msgid "İndirme kesildi: {}"
-msgstr "Download interrupted: {}"
+msgstr "Tải xuống bị ngắt: {}"
 
 msgid "Yazılamadı: {}"
-msgstr "Could not write: {}"
+msgstr "Không ghi được: {}"
 
 msgid "İndirilen dosya bozuk (doğrulama tutmadı); yeniden deneyin."
-msgstr "The downloaded file is damaged (verification failed); try again."
+msgstr "Tệp tải về bị hỏng (kiểm tra không khớp); hãy thử lại."
 
 msgid "Bu bilgisayarın işlemcisi konuşmayı yazıya çevirmeyi desteklemiyor (AVX2 gerekli)."
-msgstr "This computer's processor doesn't support speech to text (AVX2 required)."
+msgstr "Bộ xử lý của máy này không hỗ trợ chuyển lời nói thành văn bản (cần AVX2)."
 
 msgid "Ses modeli indirilmemiş: Yapay Zekâ → Ayarlar."
-msgstr "No voice model downloaded: Artificial Intelligence → Settings."
+msgstr "Chưa tải mô hình giọng nói: Trí tuệ nhân tạo → Thiết lập."
 
 msgid "Ses modeli yüklenemedi: {}"
-msgstr "Could not load the voice model: {}"
+msgstr "Không nạp được mô hình giọng nói: {}"
 
 msgid "Durduruldu."
-msgstr "Stopped."
+msgstr "Đã dừng."
 
 msgid "Yazıya çevrilemedi: {}"
-msgstr "Could not turn it into text: {}"
+msgstr "Không chuyển được thành văn bản: {}"
 
 msgid "Özet"
 msgstr "Tóm tắt"
 
 msgid "Yazım ve dil düzeltmesi"
-msgstr "Spelling and language correction"
+msgstr "Sửa chính tả và ngôn ngữ"
 
 msgid "Sadeleştirilmiş metin"
-msgstr "Simplified text"
+msgstr "Văn bản đã giản lược"
 
 msgid "Genişletilmiş metin"
-msgstr "Expanded text"
+msgstr "Văn bản đã mở rộng"
 
 msgid "Çeviri ({})"
-msgstr "Translation ({})"
+msgstr "Bản dịch ({})"
 
 msgid "Devamı"
-msgstr "Continuation"
+msgstr "Phần tiếp theo"
 
 msgid "Yanıtta sunu bulunamadı; yeniden deneyin."
-msgstr "No presentation was found in the answer; try again."
+msgstr "Không tìm thấy bài trình chiếu trong câu trả lời; hãy thử lại."
 
 msgid "Yanıt geçerli bir sunu değil; yeniden deneyin."
-msgstr "The answer is not a valid presentation; try again."
+msgstr "Câu trả lời không phải bài trình chiếu hợp lệ; hãy thử lại."
 
 msgid "Yanıtta slayt yok; yeniden deneyin."
-msgstr "There are no slides in the answer; try again."
+msgstr "Câu trả lời không có trang chiếu nào; hãy thử lại."
 
 msgid "İngilizce"
-msgstr "English"
+msgstr "Tiếng Anh"
 
 msgid "Almanca"
-msgstr "German"
+msgstr "Tiếng Đức"
 
 msgid "Fransızca"
-msgstr "French"
+msgstr "Tiếng Pháp"
 
 msgid "Arapça"
-msgstr "Arabic"
+msgstr "Tiếng Ả Rập"
 
 msgid "Rusça"
-msgstr "Russian"
+msgstr "Tiếng Nga"
 
 msgid "Türkçe"
-msgstr "Turkish"
+msgstr "Tiếng Thổ Nhĩ Kỳ"
 
 msgid "İmlece ekle"
-msgstr "Insert at the cursor"
+msgstr "Chèn tại con trỏ"
 
 msgid "Altına ekle"
-msgstr "Insert below"
+msgstr "Chèn bên dưới"
 
 msgid "Hücreye koy"
-msgstr "Put in the cell"
+msgstr "Đặt vào ô"
 
 msgid "Sunuyu oluştur"
-msgstr "Create the presentation"
+msgstr "Tạo bài trình chiếu"
 
 msgid "Notlara yaz"
-msgstr "Write to the notes"
+msgstr "Ghi vào ghi chú"
 
 msgid "Silinemedi: {}"
-msgstr "Could not delete: {}"
+msgstr "Không xóa được: {}"
 
 msgid "Hangi dile çevrilsin?"
-msgstr "Which language should it be translated into?"
+msgstr "Dịch sang ngôn ngữ nào?"
 
 msgid "Seçim yok: istek bütün belgeye uygulanır. Ne yapılsın?"
-msgstr "Nothing selected: the request applies to the whole document. What should be done?"
+msgstr "Không có vùng chọn: yêu cầu áp dụng cho cả tài liệu. Cần làm gì?"
 
 msgid "Seçili metne ne yapılsın? Ör. “maddeler hâlinde yaz”, “5 soru çıkar”, “şiir gibi yaz”."
-msgstr "What should be done with the selected text? E.g. “write as bullet points”, “make 5 questions”, “write it as a poem”."
+msgstr "Cần làm gì với văn bản đã chọn? Vd. “viết thành gạch đầu dòng”, “soạn 5 câu hỏi”, “viết như một bài thơ”."
 
 msgid "İmleçten önce metin yok: önce birkaç cümle yazın."
-msgstr "There is no text before the cursor: write a few sentences first."
+msgstr "Không có văn bản trước con trỏ: hãy viết vài câu trước."
 
 msgid "Belge boş."
-msgstr "The document is empty."
+msgstr "Tài liệu trống."
 
 msgid "Belgeden sunu"
-msgstr "Presentation from document"
+msgstr "Trình chiếu từ tài liệu"
 
 msgid "Belgenin içeriğinden yeni bir sunu hazırlanır ve yeni sekmede açılır. Kaç slayt olsun?"
-msgstr "A new presentation is prepared from the document and opened in a new tab. How many slides?"
+msgstr "Một bài trình chiếu mới được soạn từ nội dung tài liệu và mở trong thẻ mới. Bao nhiêu trang chiếu?"
 
 msgid "Slayt sayısı"
-msgstr "Number of slides"
+msgstr "Số trang chiếu"
 
 msgid "Hazırla"
-msgstr "Prepare"
+msgstr "Chuẩn bị"
 
 msgid "Konuyu ve sınıfı yazın. Ör. “6. sınıf: Hücre ve bölünmeler”."
-msgstr "Type the topic and the grade. E.g. “Grade 6: Cells and cell division”."
+msgstr "Hãy gõ chủ đề và lớp. Vd. “Lớp 6: Tế bào và sự phân chia”."
 
 msgid "Formül yaz ({})"
-msgstr "Write formula ({})"
+msgstr "Viết công thức ({})"
 
 msgid "Ne hesaplansın? Ör. “B, C ve D sütunlarının ortalaması”, “ortalama 50 ve üstüyse Geçti, değilse Kaldı yaz”."
-msgstr "What should be calculated? E.g. “the average of columns B, C and D”, “write Pass if the average is 50 or more, otherwise Fail”."
+msgstr "Cần tính gì? Vd. “trung bình các cột B, C và D”, “ghi Đạt nếu trung bình từ 50 trở lên, nếu không ghi Không đạt”."
 
 msgid "Yaz"
-msgstr "Write"
+msgstr "Viết"
 
 msgid "Bu slaytta yazı yok."
-msgstr "There is no text on this slide."
+msgstr "Trang chiếu này không có văn bản."
 
 msgid "Önce metni seçin ya da imleci bir paragrafa koyun."
-msgstr "Select the text first or put the cursor in a paragraph."
+msgstr "Hãy chọn văn bản trước hoặc đặt con trỏ vào một đoạn."
 
 msgid "Seçtiğiniz içerik {} sağlayıcısına ({}) gönderilecek ve okul ağının dışına çıkacak. Öğrencilere ait kişisel verileri (ad, not, T.C. kimlik numarası…) göndermeyin (KVKK). Yerel çalışmak için Ayarlar'dan Ollama ya da Okul sunucusu seçebilirsiniz. Bu soru bu sağlayıcı için bir kez sorulur."
-msgstr "The content you chose will be sent to the provider {} ({}) and leave the school network. Don't send students' personal data (name, grades, ID number…). To work locally you can choose Ollama or School server in Settings. This question is asked once for this provider."
+msgstr "Nội dung đã chọn sẽ được gửi tới nhà cung cấp {} ({}) và ra khỏi mạng của trường. Đừng gửi dữ liệu cá nhân của học sinh (tên, điểm, số định danh…). Để làm việc cục bộ, bạn có thể chọn Ollama hoặc Máy chủ của trường trong Thiết lập. Câu hỏi này chỉ hiện một lần cho nhà cung cấp này."
 
 msgid "Formül ({})"
-msgstr "Formula ({})"
+msgstr "Công thức ({})"
 
 msgid "Sunu taslağı"
-msgstr "Presentation draft"
+msgstr "Bản nháp trình chiếu"
 
 msgid "Konuşmacı notu"
-msgstr "Speaker note"
+msgstr "Ghi chú của người nói"
 
 msgid "Önceki istek sürüyor."
-msgstr "The previous request is still running."
+msgstr "Yêu cầu trước vẫn đang chạy."
 
 msgid "Slaytlar hazırlanıyor…"
-msgstr "Preparing slides…"
+msgstr "Đang chuẩn bị trang chiếu…"
 
 msgid "Slaytlar hazırlanıyor… ({} slayt)"
-msgstr "Preparing slides… ({} slides)"
+msgstr "Đang chuẩn bị trang chiếu… ({} trang chiếu)"
 
 msgid "Yanıt boş geldi; yeniden deneyin."
-msgstr "The answer came back empty; try again."
+msgstr "Câu trả lời trống; hãy thử lại."
 
 msgid "Formül {} hücresine konur; ilk satırı değiştirebilirsiniz."
-msgstr "The formula goes into cell {}; you can change the first line."
+msgstr "Công thức sẽ vào ô {}; bạn có thể sửa dòng đầu."
 
 msgid "{}\n\nYanıt:\n{}"
-msgstr "{}\n\nAnswer:\n{}"
+msgstr "{}\n\nTrả lời:\n{}"
 
 msgid "Yanıtta formül bulunamadı.\n\nYanıt:\n{}"
-msgstr "No formula was found in the answer.\n\nAnswer:\n{}"
+msgstr "Không tìm thấy công thức trong câu trả lời.\n\nTrả lời:\n{}"
 
 msgid "{} slayt (başlık slaytıyla). “Sunuyu oluştur” yeni sekmede açar; konuşmacı notları da yazılır."
-msgstr "{} slides (with the title slide). “Create the presentation” opens it in a new tab; speaker notes are written too."
+msgstr "{} trang chiếu (kể cả trang tiêu đề). “Tạo bài trình chiếu” sẽ mở trong thẻ mới; ghi chú của người nói cũng được ghi."
 
 msgid "Metni pencerede düzeltebilirsiniz; eylem düzeltilmiş hâli kullanır."
-msgstr "You can correct the text in the window; the action uses the corrected version."
+msgstr "Bạn có thể sửa văn bản trong cửa sổ; thao tác sẽ dùng bản đã sửa."
 
 msgid "Panoya kopyalandı."
-msgstr "Copied to the clipboard."
+msgstr "Đã chép vào bảng tạm."
 
 msgid "Açık tablo: {}"
-msgstr "Open table: {}"
+msgstr "Bảng tính đang mở: {}"
 
 msgid "Açık sunu: {}"
-msgstr "Open presentation: {}"
+msgstr "Bài trình chiếu đang mở: {}"
 
 msgid "Açık belge: {}"
-msgstr "Open document: {}"
+msgstr "Tài liệu đang mở: {}"
 
 msgid "hesap tablosu"
-msgstr "spreadsheet"
+msgstr "bảng tính"
 
 msgid "metin belgesi"
-msgstr "text document"
+msgstr "tài liệu văn bản"
 
 msgid "Belgeye eklendi."
-msgstr "Added to the document."
+msgstr "Đã thêm vào tài liệu."
 
 msgid "Dikte için önce aşağıdan bir ses modeli indirin (bir kez; sonra internetsiz çalışır)."
-msgstr "For dictation, first download a voice model below (once; it then works without the internet)."
+msgstr "Để đọc chính tả, trước hết hãy tải một mô hình giọng nói bên dưới (một lần; sau đó chạy không cần internet)."
 
 msgid "Dinliyorum… konuşun"
-msgstr "Listening… speak"
+msgstr "Đang nghe… hãy nói"
 
 msgid "Dinliyorum… {}:{}"
-msgstr "Listening… {}:{}"
+msgstr "Đang nghe… {}:{}"
 
 msgid "Ses duyulmadı. Mikrofon açık mı? Ses düzeyini Kontrol Merkezi'nden denetleyin."
-msgstr "No sound heard. Is the microphone on? Check the sound level in the Control Centre."
+msgstr "Không nghe thấy gì. Micro đã bật chưa? Hãy kiểm tra mức âm trong Trung tâm điều khiển."
 
 msgid "Yazıya çevriliyor…"
-msgstr "Turning into text…"
+msgstr "Đang chuyển thành văn bản…"
 
 msgid "Yazıya çevriliyor… %{}"
-msgstr "Turning into text… {}%"
+msgstr "Đang chuyển thành văn bản… {}%"
 
 msgid "Konuşma anlaşılamadı; yeniden deneyin."
-msgstr "The speech could not be understood; try again."
+msgstr "Không hiểu lời nói; hãy thử lại."
 
 msgid "Ollama'da model yok. Terminalde: ollama pull qwen3:8b"
-msgstr "No model in Ollama. In a terminal: ollama pull qwen3:8b"
+msgstr "Ollama không có mô hình nào. Trong terminal: ollama pull qwen3:8b"
 
 msgid "Sağlayıcı model listesi vermedi; adı elle yazın."
-msgstr "The provider gave no model list; type the name yourself."
+msgstr "Nhà cung cấp không đưa danh sách mô hình; hãy tự gõ tên."
 
 msgid "{} model bulundu; birine dokunun."
-msgstr "{} models found; touch one."
+msgstr "Tìm thấy {} mô hình; hãy chạm vào một."
 
 msgid "Bağlantı tamam ({} sn): “{}”"
-msgstr "Connection OK ({} s): “{}”"
+msgstr "Kết nối tốt ({} giây): “{}”"
 
 msgid "Adres boş olamaz."
-msgstr "The address can't be empty."
+msgstr "Địa chỉ không được để trống."
 
 msgid "Bu sağlayıcı için API anahtarı gerekli."
-msgstr "This provider needs an API key."
+msgstr "Nhà cung cấp này cần khóa API."
 
 msgid "Yapay zekâ ayarları kaydedildi."
-msgstr "Artificial intelligence settings saved."
+msgstr "Đã lưu thiết lập trí tuệ nhân tạo."
 
 msgid "{} ses modeli indiriliyor…"
-msgstr "Downloading the {} voice model…"
+msgstr "Đang tải mô hình giọng nói {}…"
 
 msgid "Ses modeli indirildi: Dikte hazır."
-msgstr "Voice model downloaded: Dictation is ready."
+msgstr "Đã tải mô hình giọng nói: đọc chính tả đã sẵn sàng."
 
 msgid "zaman aşımı"
 msgstr "hết thời gian chờ"
 
 msgid "bağlantı reddedildi (hizmet çalışıyor mu?)"
-msgstr "connection refused (is the service running?)"
+msgstr "kết nối bị từ chối (dịch vụ có đang chạy không?)"
 
 msgid "adres bulunamadı"
-msgstr "address not found"
+msgstr "không tìm thấy địa chỉ"
 
 msgid "Ollama'ya bağlanılamadı ({}). Ollama kurulu ve açık mı?"
-msgstr "Could not connect to Ollama ({}). Is Ollama installed and running?"
+msgstr "Không kết nối được với Ollama ({}). Ollama đã cài và đang mở chưa?"
 
 msgid "{} sağlayıcısına bağlanılamadı: {}"
-msgstr "Could not connect to the provider {}: {}"
+msgstr "Không kết nối được với nhà cung cấp {}: {}"
 
 msgid "Anahtar geçersiz ya da yetkisiz (HTTP {}): {}"
-msgstr "The key is invalid or not authorised (HTTP {}): {}"
+msgstr "Khóa không hợp lệ hoặc không có quyền (HTTP {}): {}"
 
 msgid "Bulunamadı (HTTP 404): {}"
-msgstr "Not found (HTTP 404): {}"
+msgstr "Không tìm thấy (HTTP 404): {}"
 
 msgid "Sağlayıcı çok fazla istek dedi (HTTP 429): {}"
-msgstr "The provider said too many requests (HTTP 429): {}"
+msgstr "Nhà cung cấp báo quá nhiều yêu cầu (HTTP 429): {}"
 
 msgid "{} için API anahtarı gerekli: Yapay Zekâ → Ayarlar."
-msgstr "{} needs an API key: Artificial Intelligence → Settings."
+msgstr "{} cần khóa API: Trí tuệ nhân tạo → Thiết lập."
 
 msgid "Model seçilmedi: Yapay Zekâ → Ayarlar → “Modelleri getir”."
-msgstr "No model chosen: Artificial Intelligence → Settings → “Get models”."
+msgstr "Chưa chọn mô hình: Trí tuệ nhân tạo → Thiết lập → “Lấy danh sách mô hình”."
 
 msgid "Ollama'da “{}” modeli yok. Terminalde: ollama pull {}"
-msgstr "There is no “{}” model in Ollama. In a terminal: ollama pull {}"
+msgstr "Ollama không có mô hình “{}”. Trong terminal: ollama pull {}"
 
 msgid "Yanıt okunamadı: {}"
-msgstr "Could not read the answer: {}"
+msgstr "Không đọc được câu trả lời: {}"
 
 msgid "Okul sunucusu meşgul ya da model yükleniyor; biraz sonra yeniden deneyin."
-msgstr "The school server is busy or the model is loading; try again shortly."
+msgstr "Máy chủ của trường đang bận hoặc mô hình đang nạp; hãy thử lại sau ít lâu."
 
 msgid "Yanıt anlaşılamadı."
-msgstr "The answer could not be understood."
+msgstr "Không hiểu câu trả lời."
 
 msgid "Yanıtta metin yok."
-msgstr "There is no text in the answer."
+msgstr "Câu trả lời không có văn bản."
 
 msgid "Claude bu isteği yanıtlamadı (güvenlik reddi)."
-msgstr "Claude did not answer this request (safety refusal)."
+msgstr "Claude không trả lời yêu cầu này (từ chối vì lý do an toàn)."
 
 msgid "Claude hatası"
-msgstr "Claude error"
+msgstr "Lỗi Claude"
 
 msgid "Model listesi anlaşılamadı."
-msgstr "The model list could not be understood."
+msgstr "Không hiểu danh sách mô hình."
 
 msgid "Kayıt aracı bulunamadı (pw-record, parecord ya da arecord)."
-msgstr "No recording tool found (pw-record, parecord or arecord)."
+msgstr "Không tìm thấy công cụ ghi âm (pw-record, parecord hoặc arecord)."
 
 msgid "{} kayda başlayamadı (mikrofon bağlı mı?)."
-msgstr "{} could not start recording (is a microphone connected?)."
+msgstr "{} không bắt đầu ghi âm được (đã cắm micro chưa?)."
 
 msgid "{} çalıştırılamadı: {}"
 msgstr "Không chạy được {}: {}"
@@ -5868,16 +5937,16 @@ msgid "Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri."
 msgstr "Phần mềm tự do: GNU GPL 3.0 trở lên."
 
 msgid "Kelime İşlemci"
-msgstr "Word Processor"
+msgstr "Trình soạn thảo văn bản"
 
 msgid "Belge yaz ve düzenle"
-msgstr "Write and edit documents"
+msgstr "Viết và sửa tài liệu"
 
 msgid "Yeni metin belgesi"
-msgstr "New text document"
+msgstr "Tài liệu văn bản mới"
 
 msgid "Yeni hesap tablosu"
-msgstr "New spreadsheet"
+msgstr "Bảng tính mới"
 
 msgid "Yeni sunum"
-msgstr "New presentation"
+msgstr "Bài trình chiếu mới"

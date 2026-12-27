@@ -676,7 +676,7 @@ fn durumu_goster(ui: &Uygulama) {
     let a = g(ui);
     a.set_dosya_adi(ad.into());
     a.set_degisik(degisik);
-    a.set_ozet(format!("Slayt {} / {n}", etkin + 1).into());
+    a.set_ozet(trf("Slayt {} / {}", &[&(etkin + 1), &n]).into());
     a.set_genis(genis);
     a.set_etkin(etkin as i32);
     notlari_goster(ui);

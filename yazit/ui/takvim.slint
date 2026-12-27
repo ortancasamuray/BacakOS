@@ -80,7 +80,7 @@ component Pencere inherits Rectangle {
         }
     }
     Rectangle {
-        width: min(parent.width - 24px, 580px);
+        width: min(parent.width - 24px, max(580px, kutu.min-width));
         height: min(parent.height - 16px, kutu.preferred-height);
         background: BacakTema.yuzey;
         border-radius: BacakTema.yaricap;

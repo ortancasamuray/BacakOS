@@ -3,103 +3,103 @@ msgstr "Content-Type: text/plain; charset=UTF-8\n"
 "Language: de\n"
 
 msgid "{} ({} kayıt)"
-msgstr "{} (entries: {})"
+msgstr "{} (Einträge: {})"
 
 msgid "Yapıldı"
-msgstr "Done"
+msgstr "Erledigt"
 
 msgid "Pzt"
-msgstr "Mon"
+msgstr "Mo"
 
 msgid "Sal"
-msgstr "Tue"
+msgstr "Di"
 
 msgid "Çar"
-msgstr "Wed"
+msgstr "Mi"
 
 msgid "Per"
-msgstr "Thu"
+msgstr "Do"
 
 msgid "Cum"
-msgstr "Fri"
+msgstr "Fr"
 
 msgid "Cmt"
-msgstr "Sat"
+msgstr "Sa"
 
 msgid "Paz"
-msgstr "Sun"
+msgstr "So"
 
 msgid "Önceki ay"
-msgstr "Previous month"
+msgstr "Voriger Monat"
 
 msgid "Bugün"
-msgstr "Today"
+msgstr "Heute"
 
 msgid "Sonraki ay"
-msgstr "Next month"
+msgstr "Nächster Monat"
 
 msgid "Gün"
-msgstr "Day"
+msgstr "Tag"
 
 msgid "Yaklaşan"
-msgstr "Upcoming"
+msgstr "Anstehend"
 
 msgid "Önümüzdeki 30 günde kayıt yok."
-msgstr "No entries in the next 30 days."
+msgstr "Keine Einträge in den nächsten 30 Tagen."
 
 msgid "Bu günde kayıt yok."
-msgstr "No entries on this day."
+msgstr "Keine Einträge an diesem Tag."
 
 msgid "Kapat"
 msgstr "Schließen"
 
 msgid "Belge yap"
-msgstr "Make document"
+msgstr "Dokument erstellen"
 
 msgid "Yeni kayıt"
-msgstr "New entry"
+msgstr "Neuer Eintrag"
 
 msgid "15 dakika geri"
-msgstr "15 minutes earlier"
+msgstr "15 Minuten früher"
 
 msgid "15 dakika ileri"
-msgstr "15 minutes later"
+msgstr "15 Minuten später"
 
 msgid "Kaydı düzenle"
-msgstr "Edit entry"
+msgstr "Eintrag bearbeiten"
 
 msgid "Ne yapılacak?"
-msgstr "What needs doing?"
+msgstr "Was ist zu tun?"
 
 msgid "İlk gün"
-msgstr "First day"
+msgstr "Erster Tag"
 
 msgid "Önceki gün"
-msgstr "Previous day"
+msgstr "Vorheriger Tag"
 
 msgid "Sonraki gün"
-msgstr "Next day"
+msgstr "Nächster Tag"
 
 msgid "Başlangıç"
-msgstr "Start"
+msgstr "Beginn"
 
 msgid "Tüm gün"
-msgstr "All day"
+msgstr "Ganztägig"
 
 msgid "Bitiş"
-msgstr "End"
+msgstr "Ende"
 
 msgid "Yok"
 msgstr "Keine"
 
 msgid "Yineleme"
-msgstr "Repeat"
+msgstr "Wiederholung"
 
 msgid "Hatırlatma (Yazıt açıkken)"
-msgstr "Reminder (while Yazıt is open)"
+msgstr "Erinnerung (solange Yazıt geöffnet ist)"
 
 msgid "Not"
-msgstr "Note"
+msgstr "Notiz"
 
 msgid "Sil"
 msgstr "Löschen"
@@ -111,31 +111,31 @@ msgid "Kaydet"
 msgstr "Speichern"
 
 msgid "Kayıt silinsin mi?"
-msgstr "Delete this entry?"
+msgstr "Eintrag löschen?"
 
 msgid "Yalnız bu gün"
-msgstr "Only this day"
+msgstr "Nur dieser Tag"
 
 msgid "Bu gün ve sonrası"
-msgstr "This day and later"
+msgstr "Dieser Tag und danach"
 
 msgid "Bütün yinelemeler"
-msgstr "All repeats"
+msgstr "Alle Wiederholungen"
 
 msgid "Hatırlatma"
-msgstr "Reminder"
+msgstr "Erinnerung"
 
 msgid "ve {} kayıt daha"
-msgstr "and {} more"
+msgstr "und {} weitere"
 
 msgid "Ajandayı aç"
-msgstr "Open planner"
+msgstr "Planer öffnen"
 
 msgid "Tamam"
 msgstr "OK"
 
 msgid "Ajanda — Yazıt"
-msgstr "Planner — Yazıt"
+msgstr "Planer — Yazıt"
 
 msgid "Yazıt"
 msgstr "Yazıt"
@@ -942,7 +942,7 @@ msgid "Excel/CSV listesinden her kişiye ayrı sayfa (veli mektubu, karne notu�
 msgstr "Eigene Seite für jede Person aus einer Excel-/CSV-Liste (Elternbrief, Zeugnisnotiz …)"
 
 msgid "Parolayla şifrele"
-msgstr "Mit Kennwort verschlüsseln"
+msgstr "Mit Passwort verschlüsseln"
 
 msgid "Word ile de açılır (AES-256)"
 msgstr "Lässt sich auch mit Word öffnen (AES-256)"
@@ -1275,10 +1275,10 @@ msgid "Ders sunusu, slayt (PPTX, ODP)"
 msgstr "Unterrichtspräsentation, Folien (PPTX, ODP)"
 
 msgid "Ajanda"
-msgstr "Planner"
+msgstr "Planer"
 
 msgid "Günlük işler, hatırlatmalar"
-msgstr "Daily tasks, reminders"
+msgstr "Tägliche Aufgaben, Erinnerungen"
 
 msgid "Şablondan başla"
 msgstr "Mit einer Vorlage beginnen"
@@ -1697,6 +1697,15 @@ msgstr "Hinausfliegen"
 msgid "Uzaklaş"
 msgstr "Verkleinernd"
 
+msgid "{} sn"
+msgstr "{} s"
+
+msgid "{},{} sn"
+msgstr "{},{} s"
+
+msgid "{},{}{} sn"
+msgstr "{},{}{} s"
+
 msgid "Geçişler"
 msgstr "Übergänge"
 
@@ -1707,7 +1716,7 @@ msgid "Slayt Gösterisi"
 msgstr "Bildschirmpräsentation"
 
 msgid "Grafik"
-msgstr "Grafik"
+msgstr "Diagramm"
 
 msgid "Medya"
 msgstr "Medien"
@@ -2703,733 +2712,727 @@ msgid "Seçimdekileri kaldır"
 msgstr "In der Auswahl entfernen"
 
 msgid "Yorumu düzenle — "
-msgstr "Edit comment — "
+msgstr "Kommentar bearbeiten — "
 
 msgid "Yorum ekle — "
-msgstr "Add comment — "
+msgstr "Kommentar hinzufügen — "
 
 msgid "Yorumunuzu yazın"
-msgstr "Type your comment"
+msgstr "Kommentar eingeben"
 
 msgid "Formül hücresinin istenen değeri vermesi için değişecek hücrenin değeri bulunur."
-msgstr "Finds the value of the changing cell that makes the formula cell give the wanted value."
+msgstr "Es wird der Wert der veränderbaren Zelle gesucht, mit dem die Formelzelle den gewünschten Wert liefert."
 
 msgid "Formül hücresi"
-msgstr "Formula cell"
+msgstr "Formelzelle"
 
 msgid "ör. C10"
-msgstr "e.g. C10"
+msgstr "z. B. C10"
 
 msgid "İstenen değer"
-msgstr "Wanted value"
+msgstr "Gewünschter Wert"
 
 msgid "ör. 85"
-msgstr "e.g. 85"
+msgstr "z. B. 85"
 
 msgid "Değişecek hücre"
-msgstr "Changing cell"
+msgstr "Veränderbare Zelle"
 
 msgid "ör. B4"
-msgstr "e.g. B4"
+msgstr "z. B. B4"
 
 msgid "Tanımlı adlar"
-msgstr "Defined names"
+msgstr "Festgelegte Namen"
 
 msgid "Formüllerde başvuru yerine ad kullanılabilir: =TOPLA(Notlar). Ad kutusuna yeni bir ad yazmak da seçimi o adla tanımlar."
-msgstr "A name can be used in formulas instead of a reference: =SUM(Grades). Typing a new name in the name box also gives the selection that name."
+msgstr "In Formeln kann statt eines Bezugs ein Name stehen: =SUM(Noten). Ein neuer Name im Namenfeld benennt ebenfalls die Auswahl."
 
 msgid "Başvuru (=Sayfa1!$A$1:$A$10)"
-msgstr "Reference (=Sheet1!$A$1:$A$10)"
+msgstr "Bezug (=Sheet1!$A$1:$A$10)"
 
 msgid "Yalnız bu sayfa"
-msgstr "This sheet only"
+msgstr "Nur dieses Blatt"
 
 msgid "Güncelle"
 msgstr "Aktualisieren"
 
 msgid "Henüz tanımlı ad yok."
-msgstr "No defined names yet."
+msgstr "Noch keine festgelegten Namen."
 
 msgid "Git"
-msgstr "Go"
+msgstr "Gehe zu"
 
 msgid "Veri doğrulama · {}"
-msgstr "Data validation · {}"
+msgstr "Datenüberprüfung · {}"
 
 msgid "İzin verilen"
-msgstr "Allowed"
+msgstr "Erlaubt"
 
 msgid "Her değer"
-msgstr "Any value"
+msgstr "Jeder Wert"
 
 msgid "Ondalık"
-msgstr "Decimal"
+msgstr "Dezimalzahl"
 
 msgid "Liste"
-msgstr "List"
+msgstr "Liste"
 
 msgid "Metin uzunluğu"
-msgstr "Text length"
+msgstr "Textlänge"
 
 msgid "Özel"
-msgstr "Custom"
+msgstr "Benutzerdefiniert"
 
 msgid "arasında"
-msgstr "between"
+msgstr "zwischen"
 
 msgid "arasında değil"
-msgstr "not between"
+msgstr "nicht zwischen"
 
 msgid "eşit"
-msgstr "equal to"
+msgstr "gleich"
 
 msgid "eşit değil"
-msgstr "not equal to"
+msgstr "ungleich"
 
 msgid "büyük"
-msgstr "greater than"
+msgstr "größer als"
 
 msgid "küçük"
-msgstr "less than"
+msgstr "kleiner als"
 
 msgid "büyük/eşit"
-msgstr "greater than or equal"
+msgstr "größer oder gleich"
 
 msgid "küçük/eşit"
-msgstr "less than or equal"
+msgstr "kleiner oder gleich"
 
 msgid "Kaynak: değerleri ; ile ayırın ya da aralık girin (=$A$1:$A$10)"
-msgstr "Source: separate the values with ; or enter a range (=$A$1:$A$10)"
+msgstr "Quelle: Werte mit ; trennen oder einen Bereich eingeben (=$A$1:$A$10)"
 
 msgid "Formül (DOĞRU olan değerler kabul edilir), ör. =A1>0"
-msgstr "Formula (values that give TRUE are accepted), e.g. =A1>0"
+msgstr "Formel (Werte mit Ergebnis TRUE sind erlaubt), z. B. =A1>0"
 
 msgid "Değer"
-msgstr "Value"
+msgstr "Wert"
 
 msgid " (gg.aa.yyyy ya da =formül)"
-msgstr " (dd.mm.yyyy or =formula)"
+msgstr " (TT.MM.JJJJ oder =Formel)"
 
 msgid " (ss:dd ya da =formül)"
-msgstr " (hh:mm or =formula)"
+msgstr " (hh:mm oder =Formel)"
 
 msgid " (sayı ya da =formül)"
-msgstr " (number or =formula)"
+msgstr " (Zahl oder =Formel)"
 
 msgid "Boş hücrelere izin ver"
-msgstr "Allow empty cells"
+msgstr "Leere Zellen erlauben"
 
 msgid "Açılır liste göster"
-msgstr "Show drop-down list"
+msgstr "Dropdownliste anzeigen"
 
 msgid "Giriş iletisi (hücre seçilince gösterilir)"
-msgstr "Input message (shown when the cell is selected)"
+msgstr "Eingabemeldung (erscheint, wenn die Zelle ausgewählt ist)"
 
 msgid "İleti"
-msgstr "Message"
+msgstr "Meldung"
 
 msgid "Hata uyarısı (kurala uymayan değer girilince)"
-msgstr "Error alert (when a value that breaks the rule is entered)"
+msgstr "Fehlermeldung (bei einem Wert, der gegen die Regel verstößt)"
 
 msgid "Durdur"
-msgstr "Stop"
+msgstr "Stopp"
 
 msgid "Uyarı"
-msgstr "Warning"
+msgstr "Warnung"
 
 msgid "Bilgi"
 msgstr "Information"
 
 msgid "İleti (boşsa kural açıklanır)"
-msgstr "Message (if empty, the rule is explained)"
+msgstr "Meldung (leer: die Regel wird erklärt)"
 
 msgid "Pivot tabloyu düzenle"
-msgstr "Edit pivot table"
+msgstr "Pivot-Tabelle bearbeiten"
 
 msgid "Kaynak: {} · Satır ve sütun alanları gruplar, değer alanları özetlenir. Özetleme işlevini değiştirmek için değer düğmesindeki ada dokunun."
-msgstr "Source: {} · Row and column fields group, value fields are summarised. Touch the name on the value button to change the summary function."
+msgstr "Quelle: {} · Zeilen- und Spaltenfelder gruppieren, Wertfelder werden zusammengefasst. Zum Ändern der Funktion den Namen auf der Wertschaltfläche antippen."
 
 msgid "Satır {}"
-msgstr "Row {}"
+msgstr "Zeile {}"
 
 msgid "Satır"
-msgstr "Row"
+msgstr "Zeile"
 
 msgid "Sayfanın adı"
-msgstr "Name of the sheet"
+msgstr "Name des Blatts"
 
 msgid "Önceki yıl"
-msgstr "Previous year"
+msgstr "Voriges Jahr"
 
 msgid "Sonraki yıl"
-msgstr "Next year"
+msgstr "Nächstes Jahr"
 
 msgid "Yıl"
-msgstr "Year"
+msgstr "Jahr"
 
 msgid "Not yeri"
-msgstr "Space for notes"
+msgstr "Platz für Notizen"
 
 msgid "Ayı tablo ekle"
-msgstr "Insert month as table"
+msgstr "Monat als Tabelle einfügen"
 
 msgid "Aylık takvim"
-msgstr "Monthly calendar"
+msgstr "Monatskalender"
 
 msgid "Yıllık takvim"
-msgstr "Yearly calendar"
+msgstr "Jahreskalender"
 
 msgid "Tarihi yaz"
-msgstr "Write the date"
+msgstr "Datum schreiben"
 
 msgid "Bitti"
-msgstr "Done"
+msgstr "Fertig"
 
 msgid "Dikte"
-msgstr "Dictation"
+msgstr "Diktat"
 
 msgid "Konuşun, yazıya çevrilsin (ses bu bilgisayarda işlenir, dışarı gönderilmez)"
-msgstr "Speak and it is typed (sound is processed on this computer, not sent out)"
+msgstr "Sprechen Sie, der Text wird geschrieben (Ton wird auf diesem Computer verarbeitet und nicht gesendet)"
 
 msgid "Özetle"
-msgstr "Summarise"
+msgstr "Zusammenfassen"
 
 msgid "Seçimi (seçim yoksa belgeyi) özetle"
-msgstr "Summarise the selection (or the document if nothing is selected)"
+msgstr "Auswahl zusammenfassen (ohne Auswahl das Dokument)"
 
 msgid "Düzelt"
-msgstr "Correct"
+msgstr "Korrigieren"
 
 msgid "Yazım, noktalama ve dil bilgisi düzeltmesi"
-msgstr "Correct spelling, punctuation and grammar"
+msgstr "Rechtschreibung, Zeichensetzung und Grammatik korrigieren"
 
 msgid "Sadeleştir"
-msgstr "Simplify"
+msgstr "Vereinfachen"
 
 msgid "Öğrencinin anlayacağı dille yeniden yaz"
-msgstr "Rewrite in language students understand"
+msgstr "In für Lernende verständlicher Sprache neu schreiben"
 
 msgid "Genişlet"
-msgstr "Expand"
+msgstr "Erweitern"
 
 msgid "Konuyu açarak uzat"
-msgstr "Lengthen by developing the topic"
+msgstr "Thema ausführen und verlängern"
 
 msgid "Resmî dil"
-msgstr "Formal language"
+msgstr "Amtssprache"
 
 msgid "Resmî yazışma üslubuna çevir"
-msgstr "Turn into formal correspondence style"
+msgstr "In den Stil amtlicher Schreiben umwandeln"
 
 msgid "Çevir"
-msgstr "Translate"
+msgstr "Übersetzen"
 
 msgid "Başka bir dile çevir"
-msgstr "Translate into another language"
+msgstr "In eine andere Sprache übersetzen"
 
 msgid "Devam et"
 msgstr "Fortfahren"
 
 msgid "İmleçten önceki metnin devamını yaz"
-msgstr "Continue the text before the cursor"
+msgstr "Text vor der Schreibmarke fortsetzen"
 
 msgid "İstek yaz"
-msgstr "Write a request"
+msgstr "Anweisung schreiben"
 
 msgid "Seçime kendi isteğinizi uygulayın"
-msgstr "Apply your own request to the selection"
+msgstr "Eigene Anweisung auf die Auswahl anwenden"
 
 msgid "Sunuya dönüştür"
-msgstr "Turn into a presentation"
+msgstr "In Präsentation umwandeln"
 
 msgid "Bu belgeden ders sunusu hazırla"
-msgstr "Prepare a lesson presentation from this document"
+msgstr "Aus diesem Dokument eine Unterrichtspräsentation erstellen"
 
 msgid "Formül yaz"
-msgstr "Write formula"
+msgstr "Formel schreiben"
 
 msgid "Ne hesaplanacağını anlatın, formülü yazsın"
-msgstr "Say what to calculate and let it write the formula"
+msgstr "Beschreiben Sie die Berechnung, die Formel wird geschrieben"
 
 msgid "Konudan sunu"
-msgstr "Presentation from topic"
+msgstr "Präsentation zum Thema"
 
 msgid "Bir konu yazın, slaytları hazırlasın"
-msgstr "Type a topic and let it prepare the slides"
+msgstr "Thema eingeben, die Folien werden erstellt"
 
 msgid "Not yaz"
-msgstr "Write notes"
+msgstr "Notizen schreiben"
 
 msgid "Bu slayt için konuşmacı notu yaz"
-msgstr "Write speaker notes for this slide"
+msgstr "Vortragsnotizen für diese Folie schreiben"
 
 msgid "Sor"
-msgstr "Ask"
+msgstr "Fragen"
 
 msgid "Açık belge hakkında soru sorun"
-msgstr "Ask questions about the open document"
+msgstr "Fragen zum geöffneten Dokument stellen"
 
 msgid "Ayarlar"
 msgstr "Einstellungen"
 
 msgid "Sağlayıcı, model ve dikte modeli"
-msgstr "Provider, model and dictation model"
+msgstr "Anbieter, Modell und Diktatmodell"
 
 msgid "Bulut: metin dışarı gönderilir"
-msgstr "Cloud: text is sent out"
+msgstr "Cloud: Text wird nach außen gesendet"
 
 msgid "Yerel: veriler dışarı çıkmaz"
-msgstr "Local: data stays here"
+msgstr "Lokal: Daten bleiben hier"
 
 msgid "Belge hakkında sor"
-msgstr "Ask about the document"
+msgstr "Zum Dokument fragen"
 
 msgid "Sohbeti temizle"
-msgstr "Clear the chat"
+msgstr "Chat leeren"
 
 msgid "Açık belgeyle ilgili soru sorun ya da bir şey isteyin:\n• Bu metnin ana fikri ne?\n• Bu konudan 5 çoktan seçmeli soru hazırla.\n• Tablodaki en yüksek ortalama kimin?"
-msgstr "Ask a question about the open document or request something:\n• What is the main idea of this text?\n• Prepare 5 multiple-choice questions on this topic.\n• Who has the highest average in the table?"
+msgstr "Stellen Sie eine Frage zum geöffneten Dokument oder bitten Sie um etwas:\n• Was ist die Hauptaussage dieses Textes?\n• Erstelle 5 Multiple-Choice-Fragen zu diesem Thema.\n• Wer hat in der Tabelle den höchsten Durchschnitt?"
 
 msgid "Belgeye ekle"
-msgstr "Add to document"
+msgstr "In Dokument einfügen"
 
 msgid "Yanıt yazılıyor…"
-msgstr "Writing the answer…"
+msgstr "Antwort wird geschrieben…"
 
 msgid "Sorunuzu yazın…"
-msgstr "Type your question…"
+msgstr "Frage eingeben…"
 
 msgid "Sesle sor"
-msgstr "Ask by voice"
+msgstr "Per Sprache fragen"
 
 msgid "Gönder"
 msgstr "Senden"
 
 msgid "Söyleyerek yazın"
-msgstr "Type by speaking"
+msgstr "Durch Sprechen schreiben"
 
 msgid "Yazılıyor…"
-msgstr "Writing…"
+msgstr "Wird geschrieben…"
 
 msgid "Yeniden"
-msgstr "Again"
+msgstr "Erneut"
 
 msgid "Metin buluta gönderilecek"
-msgstr "The text will be sent to the cloud"
+msgstr "Der Text wird in die Cloud gesendet"
 
 msgid "Anladım, gönder"
-msgstr "I understand, send"
+msgstr "Verstanden, senden"
 
 msgid "Yapay Zekâ ayarları"
-msgstr "Artificial Intelligence settings"
+msgstr "KI-Einstellungen"
 
 msgid "Sağlayıcı"
-msgstr "Provider"
+msgstr "Anbieter"
 
 msgid "Ollama"
 msgstr "Ollama"
 
 msgid "Okul sunucusu"
-msgstr "School server"
+msgstr "Schulserver"
 
 msgid "OpenAI uyumlu"
-msgstr "OpenAI compatible"
+msgstr "OpenAI-kompatibel"
 
 msgid "Claude"
 msgstr "Claude"
 
 msgid "Model bu bilgisayarda (ya da ağdaki bir Ollama'da) çalışır; metin dışarı çıkmaz. Qwen gibi açık modeller: terminalde “ollama pull qwen3:8b”."
-msgstr "The model runs on this computer (or an Ollama on the network); the text doesn't leave. Open models such as Qwen: “ollama pull qwen3:8b” in a terminal."
+msgstr "Das Modell läuft auf diesem Computer (oder einem Ollama im Netzwerk); der Text wird nicht nach außen gesendet. Offene Modelle wie Qwen: im Terminal „ollama pull qwen3:8b“."
 
 msgid "Okulun yapay zekâ sunucusu (yzsunucu, Qwen3-VL). Metin okul ağında kalır. Adres tahtadaki /etc/tahta/yzsunucu dosyasından okunur."
-msgstr "The school's AI server (yzsunucu, Qwen3-VL). The text stays on the school network. The address is read from /etc/tahta/yzsunucu on the board."
+msgstr "Der KI-Server der Schule (yzsunucu, Qwen3-VL). Der Text bleibt im Schulnetz. Die Adresse wird aus /etc/tahta/yzsunucu auf der Tafel gelesen."
 
 msgid "OpenAI, Gemini, Groq, DeepSeek, OpenRouter, Mistral ya da yerel LM Studio/llama-server. Bulut adreslerinde metin sağlayıcıya gönderilir."
-msgstr "OpenAI, Gemini, Groq, DeepSeek, OpenRouter, Mistral or a local LM Studio/llama-server. With cloud addresses the text is sent to the provider."
+msgstr "OpenAI, Gemini, Groq, DeepSeek, OpenRouter, Mistral oder ein lokales LM Studio/llama-server. Bei Cloud-Adressen wird der Text an den Anbieter gesendet."
 
 msgid "Anthropic Claude. Metin Anthropic'e gönderilir. Anahtar: console.anthropic.com → API Keys."
-msgstr "Anthropic Claude. The text is sent to Anthropic. Key: console.anthropic.com → API Keys."
+msgstr "Anthropic Claude. Der Text wird an Anthropic gesendet. Schlüssel: console.anthropic.com → API Keys."
 
 msgid "Adres"
 msgstr "Adresse"
 
 msgid "API anahtarı"
-msgstr "API key"
+msgstr "API-Schlüssel"
 
 msgid "Kayıtlı (değiştirmek için yeni anahtarı yazın)"
-msgstr "Saved (type a new key to change it)"
+msgstr "Gespeichert (zum Ändern neuen Schlüssel eingeben)"
 
 msgid "Anahtarı yapıştırın"
-msgstr "Paste the key"
+msgstr "Schlüssel einfügen"
 
 msgid "Model"
 msgstr "Modell"
 
 msgid "ör. qwen3:8b"
-msgstr "e.g. qwen3:8b"
+msgstr "z. B. qwen3:8b"
 
 msgid "Modelleri getir"
-msgstr "Get models"
+msgstr "Modelle abrufen"
 
 msgid "Bağlantıyı dene"
-msgstr "Test the connection"
+msgstr "Verbindung testen"
 
 msgid "Bekleyin…"
 msgstr "Bitte warten…"
 
 msgid "Konuşmayı yazıya çevirme (Dikte)"
-msgstr "Speech to text (Dictation)"
+msgstr "Sprache in Text (Diktat)"
 
 msgid "Ses bu bilgisayarda (whisper.cpp) yazıya çevrilir, hiçbir yere gönderilmez. Bir kez indirilen model internetsiz çalışır."
-msgstr "Speech is turned into text on this computer (whisper.cpp) and sent nowhere. Once downloaded, the model works without the internet."
+msgstr "Sprache wird auf diesem Computer (whisper.cpp) in Text umgewandelt und nirgendwohin gesendet. Einmal heruntergeladen, funktioniert das Modell ohne Internet."
 
 msgid "Bu bilgisayarın işlemcisi dikteyi desteklemiyor (AVX2 gerekli)."
-msgstr "This computer's processor doesn't support dictation (AVX2 required)."
+msgstr "Der Prozessor dieses Computers unterstützt das Diktat nicht (AVX2 erforderlich)."
 
 msgid "  ·  indirildi"
-msgstr "  ·  downloaded"
+msgstr "  ·  heruntergeladen"
 
 msgid "İndir"
 msgstr "Herunterladen"
 
 msgid "Yinelenmez"
-msgstr "Does not repeat"
+msgstr "Keine Wiederholung"
 
 msgid "Her gün"
-msgstr "Every day"
+msgstr "Jeden Tag"
 
 msgid "Hafta içi"
-msgstr "Weekdays"
+msgstr "Werktags"
 
 msgid "Her hafta"
-msgstr "Every week"
+msgstr "Jede Woche"
 
 msgid "Her ay"
-msgstr "Every month"
+msgstr "Jeden Monat"
 
 msgid "Her yıl"
-msgstr "Every year"
+msgstr "Jedes Jahr"
 
 msgid "Ajanda dosyası bozuk ya da yarım"
-msgstr "The planner file is damaged or incomplete"
+msgstr "Die Planerdatei ist beschädigt oder unvollständig"
 
 msgid "Ajanda okunamadı ({}): {}"
-msgstr "Could not read the planner ({}): {}"
+msgstr "Planer konnte nicht gelesen werden ({}): {}"
 
 msgid "Ajanda kaydedilemedi: {}"
-msgstr "Could not save the planner: {}"
+msgstr "Planer konnte nicht gespeichert werden: {}"
 
 msgid "Vaktinde"
-msgstr "On time"
+msgstr "Pünktlich"
 
 msgid "10 dakika önce"
-msgstr "10 minutes before"
+msgstr "10 Minuten vorher"
 
 msgid "1 saat önce"
-msgstr "1 hour before"
+msgstr "1 Stunde vorher"
 
 msgid "1 gün önce"
-msgstr "1 day before"
+msgstr "1 Tag vorher"
 
 msgid "O gün 08.00"
-msgstr "That day at 08:00"
+msgstr "Am selben Tag um 08:00"
 
 msgid "Bir gün önce 08.00"
-msgstr "The day before at 08:00"
+msgstr "Am Vortag um 08:00"
 
 msgid "Hatırlatma: {}"
-msgstr "Reminder: {}"
+msgstr "Erinnerung: {}"
 
 msgid "Yaklaşan kayıtlar"
-msgstr "Upcoming entries"
+msgstr "Anstehende Einträge"
 
 msgid "Önümüzdeki {} gün"
-msgstr "Next {} days"
+msgstr "Nächste {} Tage"
 
 msgid "Ne yapılacağını yazın."
-msgstr "Enter what needs doing."
+msgstr "Geben Sie ein, was zu tun ist."
 
 msgid "Saat anlaşılmadı; 09:30 gibi yazın."
-msgstr "Time not understood; write it like 09:30."
+msgstr "Uhrzeit nicht verstanden; schreiben Sie sie wie 09:30."
 
 msgid "Bitiş saati başlangıçtan sonra olmalı."
-msgstr "The end time must be after the start."
+msgstr "Das Ende muss nach dem Beginn liegen."
 
 msgid "Kayıt"
-msgstr "Entry"
+msgstr "Eintrag"
 
 msgid "Ajanda — yaklaşan kayıtlar"
-msgstr "Planner — upcoming entries"
+msgstr "Planer — anstehende Einträge"
 
 msgid "Ajanda — {}"
-msgstr "Planner — {}"
+msgstr "Planer — {}"
 
 msgid "Bu ayda kayıt yok."
-msgstr "No entries in this month."
+msgstr "Keine Einträge in diesem Monat."
 
 msgid "Sürekli"
-msgstr "Continuous"
+msgstr "Fortlaufend"
 
 msgid "Turkuaz"
-msgstr "Turquoise"
+msgstr "Türkis"
 
 msgid "Koyu sarı"
-msgstr "Dark yellow"
+msgstr "Dunkelgelb"
 
 msgid "Nesne"
-msgstr "Object"
+msgstr "Objekt"
 
 msgid "Bölüm sonu"
-msgstr "Section break"
+msgstr "Abschnittsumbruch"
 
 msgid "{} blok (tablo vb.)"
-msgstr "{} blocks (tables etc.)"
+msgstr "{} Blöcke (Tabellen usw.)"
 
 msgid "{} korumalı paragraf"
-msgstr "{} protected paragraphs"
+msgstr "{} geschützte Absätze"
 
 msgid "Varsayılan"
-msgstr "Default"
+msgstr "Standard"
 
 msgid "Bu paragraf Yazıt'ta düzenlenemez."
-msgstr "This paragraph can't be edited in Yazıt."
+msgstr "Dieser Absatz kann in Yazıt nicht bearbeitet werden."
 
 msgid "Önce metni seçin."
-msgstr "Select the text first."
+msgstr "Wählen Sie zuerst den Text aus."
 
 msgid "Veri dosyasında sayfa yok."
-msgstr "The data file has no sheets."
+msgstr "Die Datendatei enthält kein Blatt."
 
 msgid "Veri dosyası boş."
-msgstr "The data file is empty."
+msgstr "Die Datendatei ist leer."
 
 msgid "İlk satırda alan adları (Ad, Soyad…) olmalı."
-msgstr "The first row must have field names (Name, Surname…)."
+msgstr "In der ersten Zeile müssen Feldnamen stehen (Name, Nachname…)."
 
 msgid "Başlık satırının altında kayıt yok."
-msgstr "There are no records below the header row."
+msgstr "Unter der Kopfzeile stehen keine Datensätze."
 
 msgid "{} açılamadı: {}"
-msgstr "Could not open {}: {}"
+msgstr "{} konnte nicht geöffnet werden: {}"
 
 msgid "{} okunamadı: {}"
-msgstr "Could not read {}: {}"
+msgstr "{} konnte nicht gelesen werden: {}"
 
 msgid "{}: {} kayıt, {} alan. Alanları Adres mektup menüsünden ekleyin."
-msgstr "{}: {} records, {} fields. Insert the fields from the Mail merge menu."
+msgstr "{}: {} Datensätze, {} Felder. Fügen Sie die Felder über das Menü Seriendruck ein."
 
 msgid "Önce veri dosyası seçin (XLSX ya da CSV)."
-msgstr "Choose a data file first (XLSX or CSV)."
+msgstr "Wählen Sie zuerst eine Datendatei (XLSX oder CSV)."
 
 msgid "Belgede «Alan» yok: Adres mektup menüsünden alan ekleyin."
-msgstr "The document has no «Field»: insert a field from the Mail merge menu."
+msgstr "Das Dokument enthält kein «Feld»: Fügen Sie eines über das Menü Seriendruck ein."
 
 msgid "{} kayıt birleştirildi: her biri ayrı sayfada. Yazdırabilir ya da PDF olarak kaydedebilirsiniz."
-msgstr "{} records merged: each on its own page. You can print or save as PDF."
+msgstr "{} Datensätze zusammengeführt: jeder auf einer eigenen Seite. Sie können drucken oder als PDF speichern."
 
 msgid "Bölüm sonu ({}) · yukarıdaki bölüm: {}"
-msgstr "Section break ({}) · section above: {}"
+msgstr "Abschnittsumbruch ({}) · Abschnitt darüber: {}"
 
 msgid "Bu bölüm: {}. Ekranda son bölümün sayfa düzeni gösterilir; bölüm ayarı kaydedilen dosyada geçerlidir."
-msgstr "This section: {}. The screen shows the page layout of the last section; the section setting applies in the saved file."
+msgstr "Dieser Abschnitt: {}. Der Bildschirm zeigt das Seitenlayout des letzten Abschnitts; die Abschnittseinstellung gilt in der gespeicherten Datei."
 
 msgid "Biçim yalnız düzenlenebilir metinden alınır."
-msgstr "The format can only be taken from editable text."
+msgstr "Das Format kann nur von bearbeitbarem Text übernommen werden."
 
 msgid "Biçim alındı: uygulanacak metni seçin (Esc vazgeçer)."
-msgstr "Format copied: select the text to apply it to (Esc cancels)."
+msgstr "Format übernommen: Wählen Sie den Zieltext aus (Esc bricht ab)."
 
 msgid "Bulunamadı"
-msgstr "Not found"
+msgstr "Nicht gefunden"
 
 msgid "{} sonuç"
 msgstr "{} Ergebnisse"
 
 msgid "Bulunamadı."
-msgstr "Not found."
+msgstr "Nicht gefunden."
 
 msgid "{} yerde değiştirildi."
-msgstr "Replaced in {} places."
+msgstr "An {} Stellen ersetzt."
 
 msgid "Tablo · {}×{}"
-msgstr "Table · {}×{}"
+msgstr "Tabelle · {}×{}"
 
 msgid "Belge korumalı: düzenlemek için Koruma sekmesinden “Korumayı kaldır”ı seçin."
-msgstr "The document is protected: choose “Remove protection” on the Protection tab to edit."
+msgstr "Das Dokument ist geschützt: Wählen Sie zum Bearbeiten „Schutz aufheben“ auf der Registerkarte Schutz."
 
 msgid "Önce bir tablo hücresine dokunun."
-msgstr "Touch a table cell first."
+msgstr "Tippen Sie zuerst auf eine Tabellenzelle."
 
 msgid "Bu hücreler birleştirilemez (yanındaki/altındaki hücre yok ya da boyutları farklı)."
-msgstr "These cells can't be merged (there is no cell beside/below or the sizes differ)."
+msgstr "Diese Zellen können nicht verbunden werden (keine Zelle daneben/darunter oder unterschiedliche Größen)."
 
 msgid "Tabloya dönüştürmek için düz metin paragrafları seçin (hücreleri sekme ya da ; ayırır)."
-msgstr "Select plain text paragraphs to turn into a table (cells separated by tab or ;)."
+msgstr "Wählen Sie Absätze mit reinem Text, um sie in eine Tabelle umzuwandeln (Zellen durch Tabulator oder ; getrennt)."
 
 msgid "Çizim için düzenlenebilir bir paragraf yok."
-msgstr "There is no editable paragraph to draw on."
+msgstr "Es gibt keinen bearbeitbaren Absatz für die Zeichnung."
 
 msgid "Belgede çizim yok."
-msgstr "The document has no drawings."
+msgstr "Das Dokument enthält keine Zeichnungen."
 
 msgid "Dairenin alanı"
-msgstr "Area of a circle"
+msgstr "Flächeninhalt des Kreises"
 
 msgid "Pisagor teoremi"
-msgstr "Pythagorean theorem"
+msgstr "Satz des Pythagoras"
 
 msgid "İkinci derece denklemin kökleri"
-msgstr "Roots of a quadratic equation"
+msgstr "Lösungen der quadratischen Gleichung"
 
 msgid "İki terim toplamının karesi"
-msgstr "Square of a sum of two terms"
+msgstr "Quadrat einer Summe aus zwei Gliedern"
 
 msgid "Doğrunun eğimi"
-msgstr "Slope of a line"
+msgstr "Steigung der Geraden"
 
 msgid "Newton'un ikinci yasası"
-msgstr "Newton's second law"
+msgstr "Zweites newtonsches Gesetz"
 
 msgid "Kütle-enerji eşdeğerliği"
-msgstr "Mass–energy equivalence"
+msgstr "Äquivalenz von Masse und Energie"
 
 msgid "Ardışık sayıların toplamı"
-msgstr "Sum of consecutive numbers"
+msgstr "Summe aufeinanderfolgender Zahlen"
 
 msgid "DOCX paketi okunamadı: {}"
-msgstr "Could not read the DOCX package: {}"
+msgstr "DOCX-Paket konnte nicht gelesen werden: {}"
 
 msgid "DOCX içeriği bozuk: {}"
-msgstr "The DOCX content is damaged: {}"
+msgstr "DOCX-Inhalt ist beschädigt: {}"
 
 msgid "Belge çok büyük"
-msgstr "The document is too large"
+msgstr "Das Dokument ist zu groß"
 
 msgid "Bu bir Word belgesi değil (word/document.xml yok)"
-msgstr "This is not a Word document (no word/document.xml)"
-
-msgid "Sayfa"
-msgstr "Page"
+msgstr "Dies ist kein Word-Dokument (word/document.xml fehlt)"
 
 msgid "Belge gövdesi (w:body) yok"
-msgstr "There is no document body (w:body)"
+msgstr "Dokumentkörper (w:body) fehlt"
 
 msgid "İçindekiler"
-msgstr "Contents"
+msgstr "Inhaltsverzeichnis"
 
 msgid "Kapak sayfası"
-msgstr "Cover page"
+msgstr "Deckblatt"
 
 msgid "İçerik denetimi"
-msgstr "Content control"
+msgstr "Inhaltssteuerelement"
 
 msgid "Korunan içerik"
-msgstr "Protected content"
+msgstr "Geschützter Inhalt"
 
 msgid "korunan içerik"
-msgstr "protected content"
+msgstr "geschützter Inhalt"
 
 msgid "sayfa sonu"
-msgstr "page break"
+msgstr "Seitenumbruch"
 
 msgid "konumlu sekme"
-msgstr "positional tab"
+msgstr "positionierter Tabulator"
 
 msgid "ruby metni"
-msgstr "ruby text"
+msgstr "Ruby-Text"
 
 msgid "formül"
-msgstr "formula"
+msgstr "Formel"
 
 msgid "köprü"
-msgstr "link"
+msgstr "Link"
 
 msgid "değişiklik izleme"
-msgstr "change tracking"
+msgstr "Änderungsverfolgung"
 
 msgid "içerik denetimi"
-msgstr "content control"
-
-msgid "Alt"
-msgstr "Bottom"
+msgstr "Inhaltssteuerelement"
 
 msgid "Belge parolayla şifreli."
-msgstr "The document is encrypted with a password."
+msgstr "Das Dokument ist mit einem Passwort verschlüsselt."
 
 msgid "Parola yanlış."
 msgstr "Falsches Passwort."
 
 msgid "{} kaydedilemedi: {}"
-msgstr "Could not save {}: {}"
+msgstr "{} konnte nicht gespeichert werden: {}"
 
 msgid "UYAP evrakı (.udf) yazılamaz; .docx, .odt ya da .txt seçin"
-msgstr "UYAP documents (.udf) can't be written; choose .docx, .odt or .txt"
+msgstr "UYAP-Dokumente (.udf) können nicht geschrieben werden; wählen Sie .docx, .odt oder .txt"
 
 msgid "şifreleme ve imza düz metinde olmaz; .docx ya da .odt seçin"
-msgstr "plain text can't have encryption or signatures; choose .docx or .odt"
+msgstr "reiner Text kann weder Verschlüsselung noch Signatur enthalten; wählen Sie .docx oder .odt"
 
 msgid "imza yalnız Word belgesinde (.docx) olur"
-msgstr "only Word documents (.docx) can have a signature"
+msgstr "nur Word-Dokumente (.docx) können eine Signatur enthalten"
 
 msgid "belge koruması"
-msgstr "document protection"
+msgstr "Dokumentschutz"
 
 msgid "ODT çizimleri"
-msgstr "ODT drawings"
+msgstr "ODT-Zeichnungen"
 
 msgid "imzalamak için önce Koruma sekmesinden anahtar oluşturun"
-msgstr "to sign, first create a key on the Protection tab"
+msgstr "erstellen Sie zum Signieren zuerst einen Schlüssel auf der Registerkarte Schutz"
 
 msgid "Word belgesi (.docx)"
-msgstr "Word document (.docx)"
+msgstr "Word-Dokument (.docx)"
 
 msgid "OpenDocument metni (.odt)"
-msgstr "OpenDocument text (.odt)"
+msgstr "OpenDocument-Text (.odt)"
 
 msgid "Düz metin (.txt)"
-msgstr "Plain text (.txt)"
+msgstr "Reiner Text (.txt)"
 
 msgid "Word şablonu (.dotx)"
-msgstr "Word template (.dotx)"
+msgstr "Word-Vorlage (.dotx)"
 
 msgid "PDF (.pdf)"
 msgstr "PDF (.pdf)"
 
 msgid "Yazıt açık anahtarı (.yazit-anahtar)"
-msgstr "Yazıt public key (.yazit-anahtar)"
+msgstr "Öffentlicher Yazıt-Schlüssel (.yazit-anahtar)"
 
 msgid "Excel çalışma kitabı (.xlsx)"
-msgstr "Excel workbook (.xlsx)"
+msgstr "Excel-Arbeitsmappe (.xlsx)"
 
 msgid "OpenDocument hesap tablosu (.ods)"
-msgstr "OpenDocument spreadsheet (.ods)"
+msgstr "OpenDocument-Tabelle (.ods)"
 
 msgid "CSV, noktalı virgüllü (.csv)"
-msgstr "CSV, semicolon-separated (.csv)"
+msgstr "CSV, durch Semikolon getrennt (.csv)"
 
 msgid "PowerPoint sunusu (.pptx)"
-msgstr "PowerPoint presentation (.pptx)"
+msgstr "PowerPoint-Präsentation (.pptx)"
 
 msgid "OpenDocument sunusu (.odp)"
-msgstr "OpenDocument presentation (.odp)"
+msgstr "OpenDocument-Präsentation (.odp)"
 
 msgid "Belge aç"
-msgstr "Open document"
+msgstr "Dokument öffnen"
 
 msgid "Resim ekle"
-msgstr "Insert picture"
+msgstr "Bild einfügen"
 
 msgid "Ses ya da video ekle"
-msgstr "Insert sound or video"
+msgstr "Audio oder Video einfügen"
 
 msgid "Adres mektup: veri dosyası (ilk satır alan adları)"
-msgstr "Mail merge: data file (first row holds field names)"
+msgstr "Seriendruck: Datendatei (erste Zeile enthält Feldnamen)"
 
 msgid "Kişi ekle: açık anahtar dosyası"
-msgstr "Add person: public key file"
+msgstr "Person hinzufügen: Datei mit öffentlichem Schlüssel"
 
 msgid "Açık anahtarı dışa aktar"
-msgstr "Export the public key"
+msgstr "Öffentlichen Schlüssel exportieren"
 
 msgid "Belgeler"
 msgstr "Dokumente"
@@ -3444,175 +3447,175 @@ msgid "Resimler"
 msgstr "Bilder"
 
 msgid "Belgenin klasörü"
-msgstr "The document's folder"
+msgstr "Ordner des Dokuments"
 
 msgid "Videolar"
 msgstr "Videos"
 
 msgid "Bu klasör açılamadı: {}"
-msgstr "Could not open this folder: {}"
+msgstr "Dieser Ordner konnte nicht geöffnet werden: {}"
 
 msgid "Bu klasörde bu biçimde dosya yok."
-msgstr "There are no files of this format in this folder."
+msgstr "In diesem Ordner gibt es keine Datei in diesem Format."
 
 msgid "Bu klasörde açılabilecek dosya yok."
-msgstr "There are no files that can be opened in this folder."
+msgstr "In diesem Ordner gibt es keine Datei, die geöffnet werden kann."
 
 msgid "Klasör adı boş olamaz, \"/\" içeremez."
-msgstr "A folder name can't be empty or contain \"/\"."
+msgstr "Ein Ordnername darf nicht leer sein und kein \"/\" enthalten."
 
 msgid "Klasör oluşturulamadı: {}"
-msgstr "Could not create the folder: {}"
+msgstr "Ordner konnte nicht erstellt werden: {}"
 
 msgid "Dosya adını yazın."
-msgstr "Type the file name."
+msgstr "Geben Sie den Dateinamen ein."
 
 msgid "Geçerli bir dosya adı yazın."
-msgstr "Type a valid file name."
+msgstr "Geben Sie einen gültigen Dateinamen ein."
 
 msgid "Klasör yok: {}"
-msgstr "No such folder: {}"
+msgstr "Ordner nicht vorhanden: {}"
 
 msgid "Bu adda bir klasör var; başka bir ad yazın."
-msgstr "There is a folder with this name; type another name."
+msgstr "Es gibt einen Ordner mit diesem Namen; wählen Sie einen anderen."
 
 msgid "“{}” zaten var. Üzerine yazmak için yeniden dokunun."
-msgstr "“{}” already exists. Touch again to overwrite."
+msgstr "„{}“ ist bereits vorhanden. Zum Überschreiben erneut tippen."
 
 msgid "Üzerine yaz"
-msgstr "Overwrite"
+msgstr "Überschreiben"
 
 msgid "Bilinmeyen"
-msgstr "Unknown"
+msgstr "Unbekannt"
 
 msgid " (seri imza)"
-msgstr " (countersignature)"
+msgstr " (Gegensignatur)"
 
 msgid "\n  Geçerli: evrak imzadan sonra değişmemiş."
-msgstr "\n  Valid: the document has not changed since it was signed."
+msgstr "\n  Gültig: Das Dokument wurde seit der Signatur nicht verändert."
 
 msgid "\n  GEÇERSİZ: sertifika imzadan önce iptal edilmiş."
-msgstr "\n  INVALID: the certificate was revoked before signing."
+msgstr "\n  UNGÜLTIG: Das Zertifikat wurde vor der Signatur widerrufen."
 
 msgid "\n  Kesinleşmedi: {}."
-msgstr "\n  Not conclusive: {}."
+msgstr "\n  Nicht eindeutig: {}."
 
 msgid "\n  GEÇERSİZ: {}."
-msgstr "\n  INVALID: {}."
+msgstr "\n  UNGÜLTIG: {}."
 
 msgid "\n  İmza tarihi (imzalayanın beyanı): {}"
-msgstr "\n  Signing date (as stated by the signer): {}"
+msgstr "\n  Signaturdatum (Angabe des Unterzeichners): {}"
 
 msgid "\n  Sertifikayı veren: {}"
-msgstr "\n  Certificate issued by: {}"
+msgstr "\n  Zertifikat ausgestellt von: {}"
 
 msgid "\n  İptal durumu: denetlenmedi"
-msgstr "\n  Revocation status: not checked"
+msgstr "\n  Sperrstatus: nicht geprüft"
 
 msgid "\n  İptal durumu: iptal edilmemiş (liste: {})"
-msgstr "\n  Revocation status: not revoked (list: {})"
+msgstr "\n  Sperrstatus: nicht widerrufen (Liste: {})"
 
 msgid "\n  İptal durumu: {} tarihinde, imzadan sonra iptal edilmiş"
-msgstr "\n  Revocation status: revoked on {}, after signing"
+msgstr "\n  Sperrstatus: am {} widerrufen, nach der Signatur"
 
 msgid "\n  İptal durumu: {} tarihinde iptal edilmiş"
-msgstr "\n  Revocation status: revoked on {}"
+msgstr "\n  Sperrstatus: am {} widerrufen"
 
 msgid "\n  İptal durumu: denetlenemedi ({})"
-msgstr "\n  Revocation status: could not be checked ({})"
+msgstr "\n  Sperrstatus: konnte nicht geprüft werden ({})"
 
 msgid "E-İMZA GEÇERSİZ: {}"
-msgstr "E-SIGNATURE INVALID: {}"
+msgstr "E-SIGNATUR UNGÜLTIG: {}"
 
 msgid "E-imza geçerli: {}"
-msgstr "E-signature valid: {}"
+msgstr "E-Signatur gültig: {}"
 
 msgid "E-imza kesinleşmedi: {}"
-msgstr "E-signature not conclusive: {}"
+msgstr "E-Signatur nicht eindeutig: {}"
 
 msgid "imza dosyası okunamadı"
-msgstr "could not read the signature file"
+msgstr "Signaturdatei konnte nicht gelesen werden"
 
 msgid "imza dosyasında imza yok"
-msgstr "there is no signature in the signature file"
+msgstr "die Signaturdatei enthält keine Signatur"
 
 msgid "imzalanan içerik gösterilen evraktan farklı"
-msgstr "the signed content differs from the document shown"
+msgstr "der signierte Inhalt weicht vom angezeigten Dokument ab"
 
 msgid "imza kaydı okunamadı"
-msgstr "could not read the signature record"
+msgstr "Signatureintrag konnte nicht gelesen werden"
 
 msgid "çok fazla iç içe imza"
-msgstr "too many nested signatures"
+msgstr "zu viele verschachtelte Signaturen"
 
 msgid "imzalayanın sertifikası evrakta yok"
-msgstr "the signer's certificate is not in the document"
+msgstr "das Zertifikat des Unterzeichners ist nicht im Dokument"
 
 msgid "imzanın özet algoritması desteklenmiyor"
-msgstr "the digest algorithm of the signature is not supported"
+msgstr "der Hash-Algorithmus der Signatur wird nicht unterstützt"
 
 msgid "evrak imzadan sonra değiştirilmiş"
-msgstr "the document was changed after signing"
+msgstr "das Dokument wurde nach der Signatur verändert"
 
 msgid "içerik türü imzadakinden farklı"
-msgstr "the content type differs from the one in the signature"
+msgstr "der Inhaltstyp weicht von dem in der Signatur ab"
 
 msgid "imza algoritması desteklenmiyor"
-msgstr "the signature algorithm is not supported"
+msgstr "der Signaturalgorithmus wird nicht unterstützt"
 
 msgid "imza, evrak ve sertifikayla tutmuyor"
-msgstr "the signature doesn't match the document and certificate"
+msgstr "die Signatur passt nicht zu Dokument und Zertifikat"
 
 msgid "imzada başka bir sertifika belirtilmiş"
-msgstr "the signature names another certificate"
+msgstr "in der Signatur ist ein anderes Zertifikat angegeben"
 
 msgid "evrak imzayla tutuyor ama sertifikayı veren makam Yazıt'ta tanımlı değil, imzalayanın kimliği doğrulanamadı"
-msgstr "the document matches the signature, but the issuing authority is not known to Yazıt, so the signer's identity could not be verified"
+msgstr "das Dokument passt zur Signatur, aber die ausstellende Stelle ist Yazıt nicht bekannt; die Identität des Unterzeichners konnte nicht bestätigt werden"
 
 msgid "sertifika imza atmaya yetkili değil"
-msgstr "the certificate is not authorised for signing"
+msgstr "das Zertifikat berechtigt nicht zum Signieren"
 
 msgid "imza tarihi yok, sertifikanın o gün geçerli olduğu bilinemiyor"
-msgstr "no signing date, so it is unknown whether the certificate was valid that day"
+msgstr "kein Signaturdatum, daher ist unbekannt, ob das Zertifikat an dem Tag gültig war"
 
 msgid "imza tarihi gelecekte"
-msgstr "the signing date is in the future"
+msgstr "das Signaturdatum liegt in der Zukunft"
 
 msgid "sertifika imza tarihinde geçerli değilmiş"
-msgstr "the certificate was not valid on the signing date"
+msgstr "das Zertifikat war am Signaturdatum nicht gültig"
 
 msgid "sertifikada iptal listesinin adresi yok"
-msgstr "the certificate has no revocation list address"
+msgstr "das Zertifikat enthält keine Adresse einer Sperrliste"
 
 msgid "sertifikayı veren tanınmıyor"
-msgstr "the certificate issuer is not recognised"
+msgstr "der Aussteller des Zertifikats ist nicht bekannt"
 
 msgid "iptal listesi doğrulanamadı"
-msgstr "could not verify the revocation list"
+msgstr "die Sperrliste konnte nicht überprüft werden"
 
 msgid "iptal listesinin süresi dolmuş"
-msgstr "the revocation list has expired"
+msgstr "die Sperrliste ist abgelaufen"
 
 msgid "iptal listesi okunamadı"
-msgstr "could not read the revocation list"
+msgstr "die Sperrliste konnte nicht gelesen werden"
 
 msgid "sertifikanın süresi dolmuş, artık listede tutulmuyor"
-msgstr "the certificate has expired and is no longer kept on the list"
+msgstr "das Zertifikat ist abgelaufen und wird nicht mehr in der Liste geführt"
 
 msgid "Denklem yazmak için dokunun"
-msgstr "Touch to write an equation"
+msgstr "Tippen, um eine Gleichung zu schreiben"
 
 msgid "Bir öğe seçin"
-msgstr "Choose an item"
+msgstr "Wählen Sie ein Element"
 
 msgid "Şekli düzenle"
-msgstr "Edit shape"
+msgstr "Form bearbeiten"
 
 msgid "Şeklin içindeki yazı"
-msgstr "Text inside the shape"
+msgstr "Text in der Form"
 
 msgid "Kutudaki metin"
-msgstr "Text in the box"
+msgstr "Text im Feld"
 
 msgid "Yazı sanatı"
 msgstr "WordArt"
@@ -3621,82 +3624,82 @@ msgid "Yazı"
 msgstr "Text"
 
 msgid "Grafik verisi"
-msgstr "Chart data"
+msgstr "Diagrammdaten"
 
 msgid "Her satıra bir etiket ve değer yazın, örneğin “Ocak: 12”."
-msgstr "Write a label and a value on each line, for example “January: 12”."
+msgstr "Schreiben Sie in jede Zeile eine Beschriftung und einen Wert, z. B. „Januar: 12“."
 
 msgid "Veriler"
-msgstr "Data"
+msgstr "Daten"
 
 msgid "^ üs, _ alt simge, / kesir, √ kök, ( ) gruplama. Örnek: x=(-b±√(b^2-4ac))/(2a)"
-msgstr "^ power, _ subscript, / fraction, √ root, ( ) grouping. Example: x=(-b±√(b^2-4ac))/(2a)"
+msgstr "^ Potenz, _ Tiefstellung, / Bruch, √ Wurzel, ( ) Gruppierung. Beispiel: x=(-b±√(b^2-4ac))/(2a)"
 
 msgid "Kutunun yanındaki yazı"
-msgstr "Text next to the box"
+msgstr "Text neben dem Kästchen"
 
 msgid "Seçeneklerden biri seçilir ya da başka bir değer yazılabilir."
-msgstr "One of the options is chosen or another value can be typed."
+msgstr "Eine Option wird gewählt oder ein anderer Wert kann eingegeben werden."
 
 msgid "Yalnız seçeneklerden biri seçilebilir."
-msgstr "Only one of the options can be chosen."
+msgstr "Es kann nur eine der Optionen gewählt werden."
 
 msgid "Etiket"
-msgstr "Label"
+msgstr "Beschriftung"
 
 msgid "Seçenekler (her satıra bir tane)"
-msgstr "Options (one per line)"
+msgstr "Optionen (eine pro Zeile)"
 
 msgid "Alanın önündeki yazı. Alanı doldurmak için kutusuna dokunun."
-msgstr "Text before the field. Touch the box to fill in the field."
+msgstr "Text vor dem Feld. Tippen Sie auf das Kästchen, um das Feld auszufüllen."
 
 msgid "Veri okunamadı: her satıra “Etiket: değer” yazın. Önceki veri korundu."
-msgstr "Could not read the data: write “Label: value” on each line. The previous data was kept."
+msgstr "Daten nicht lesbar: Schreiben Sie in jede Zeile „Beschriftung: Wert“. Die bisherigen Daten bleiben erhalten."
 
 msgid "Tarih gg.aa.yyyy biçiminde olmalı (örnek: 10.12.2026)."
-msgstr "The date must be in the form dd.mm.yyyy (example: 10.12.2026)."
+msgstr "Das Datum muss die Form TT.MM.JJJJ haben (Beispiel: 10.12.2026)."
 
 msgid "Her sayfanın {} görünür.{}"
-msgstr "Appears {} of every page.{}"
+msgstr "Erscheint {} jeder Seite.{}"
 
 msgid "üstünde"
-msgstr "at the top"
+msgstr "oben auf"
 
 msgid "altında"
-msgstr "at the bottom"
+msgstr "unten auf"
 
 msgid " Değiştirirseniz belgenin özgün bilgisinin yerine bu yazılır."
-msgstr " If you change it, this replaces the original in the document."
+msgstr " Bei einer Änderung ersetzt dies die ursprüngliche Angabe im Dokument."
 
 msgid "Filigran"
-msgstr "Watermark"
+msgstr "Wasserzeichen"
 
 msgid "Her sayfanın ortasında soluk görünür. Boş bırakırsanız filigran kaldırılır."
-msgstr "Appears faintly in the middle of every page. Leave empty to remove the watermark."
+msgstr "Erscheint blass in der Mitte jeder Seite. Leer lassen, um das Wasserzeichen zu entfernen."
 
 msgid "Büyük harf yalnız metin paragrafına uygulanır."
-msgstr "A drop cap can only be applied to a text paragraph."
+msgstr "Ein Initial ist nur in einem Textabsatz möglich."
 
 msgid "Paragraf bir harfle başlamıyor."
-msgstr "The paragraph doesn't start with a letter."
+msgstr "Der Absatz beginnt nicht mit einem Buchstaben."
 
 msgid "Bu belge parolayla şifreli: önce kendisini açın."
-msgstr "This document is encrypted with a password: open it on its own first."
+msgstr "Dieses Dokument ist mit einem Passwort verschlüsselt: Öffnen Sie es zuerst selbst."
 
 msgid "Dosyada eklenecek metin bulunamadı."
-msgstr "No text to insert was found in the file."
+msgstr "In der Datei wurde kein einzufügender Text gefunden."
 
 msgid "{} paragraf eklendi."
-msgstr "{} paragraphs inserted."
+msgstr "{} Absätze eingefügt."
 
 msgid " {} paragraf yalnız metin olarak alındı."
-msgstr " {} paragraphs were taken as text only."
+msgstr " {} Absätze wurden nur als Text übernommen."
 
 msgid " {} bölüm (tablo, resim vb.) alınamadı."
-msgstr " {} parts (tables, pictures etc.) could not be taken."
+msgstr " {} Teile (Tabellen, Bilder usw.) konnten nicht übernommen werden."
 
 msgid "Metninizi buraya yazın."
-msgstr "Type your text here."
+msgstr "Geben Sie hier Ihren Text ein."
 
 msgid "Yazı Sanatı"
 msgstr "WordArt"
@@ -3705,1177 +3708,1216 @@ msgid "Seçenek"
 msgstr "Option"
 
 msgid "Adı Soyadı"
-msgstr "Full name"
+msgstr "Vor- und Nachname"
 
 msgid "Alanı doldur"
-msgstr "Fill in the field"
+msgstr "Feld ausfüllen"
 
 msgid "gg.aa.yyyy biçiminde (örnek: 10.12.2026)."
-msgstr "In the form dd.mm.yyyy (example: 10.12.2026)."
+msgstr "In der Form TT.MM.JJJJ (Beispiel: 10.12.2026)."
 
 msgid "Birinci seçenek"
-msgstr "First option"
+msgstr "Erste Option"
 
 msgid "İkinci seçenek"
-msgstr "Second option"
+msgstr "Zweite Option"
 
 msgid "Üçüncü seçenek"
-msgstr "Third option"
+msgstr "Dritte Option"
 
 msgid "Seçim"
-msgstr "Choice"
+msgstr "Auswahl"
 
 msgid "Başka değer"
-msgstr "Another value"
+msgstr "Anderer Wert"
 
 msgid "Ayar kaydedilemedi: {}"
-msgstr "Could not save the setting: {}"
+msgstr "Einstellung konnte nicht gespeichert werden: {}"
 
 msgid "Şerit artık sekmeye dokununca açılır, bir komuttan sonra kapanır."
-msgstr "The ribbon now opens when you touch a tab and closes after a command."
+msgstr "Das Menüband öffnet sich jetzt beim Antippen einer Registerkarte und schließt sich nach einem Befehl."
 
 msgid "Türkçe sözlük bulunamadı: hunspell-tr paketini kurun."
-msgstr "Turkish dictionary not found: install the hunspell-tr package."
+msgstr "Türkisches Wörterbuch nicht gefunden: Installieren Sie das Paket hunspell-tr."
 
 msgid "Kullanıcı sözlüğü kaydedilemedi."
-msgstr "Could not save the user dictionary."
+msgstr "Benutzerwörterbuch konnte nicht gespeichert werden."
 
 msgid "Sözlük yükleniyor…"
-msgstr "Loading the dictionary…"
+msgstr "Wörterbuch wird geladen…"
 
 msgid "Öneriler için kelimeye uzun basın ya da sağ tıklayın."
-msgstr "Press and hold the word or right-click for suggestions."
+msgstr "Für Vorschläge lange auf das Wort drücken oder rechtsklicken."
 
 msgid "Yazım hatası bulunamadı."
-msgstr "No spelling errors found."
+msgstr "Keine Rechtschreibfehler gefunden."
 
 msgid "“{}” sözlüğe eklendi."
-msgstr "“{}” added to the dictionary."
+msgstr "„{}“ zum Wörterbuch hinzugefügt."
 
 msgid "Sonrasında değişiklik yok."
-msgstr "There are no changes after this."
+msgstr "Danach gibt es keine Änderungen."
 
 msgid "Öncesinde değişiklik yok."
-msgstr "There are no changes before this."
+msgstr "Davor gibt es keine Änderungen."
 
 msgid "Burada izlenen değişiklik yok."
-msgstr "There is no tracked change here."
+msgstr "Hier gibt es keine verfolgte Änderung."
 
 msgid "Yorum için önce metin seçin."
-msgstr "Select text first to add a comment."
+msgstr "Wählen Sie für einen Kommentar zuerst Text aus."
 
 msgid "Seçili metne bağlı bir not; sayfanın sağında görünür."
-msgstr "A note tied to the selected text; it appears on the right of the page."
+msgstr "Eine Notiz zum ausgewählten Text; sie erscheint rechts neben der Seite."
 
 msgid "Yorum çözüldü olarak işaretlendi."
-msgstr "The comment was marked as resolved."
+msgstr "Der Kommentar wurde als erledigt markiert."
 
 msgid "Yorum yeniden açıldı."
-msgstr "The comment was reopened."
+msgstr "Der Kommentar wurde wieder geöffnet."
 
 msgid "İmleç bir yorumun üstünde değil."
-msgstr "The cursor is not on a comment."
+msgstr "Die Schreibmarke steht nicht auf einem Kommentar."
 
 msgid "Değişiklikler izleniyor: yazılan ve silinen metin işaretlenir."
-msgstr "Changes are being tracked: typed and deleted text is marked."
+msgstr "Änderungen werden verfolgt: geschriebener und gelöschter Text wird markiert."
 
 msgid "Değişiklik izleme kapandı."
-msgstr "Change tracking is off."
+msgstr "Änderungsverfolgung ist ausgeschaltet."
 
 msgid "Belgede yorum yok."
-msgstr "The document has no comments."
+msgstr "Das Dokument enthält keine Kommentare."
 
 msgid "Yazar adı"
-msgstr "Author name"
+msgstr "Name des Autors"
 
 msgid "Değişiklikler ve yorumlar bu adla işaretlenir."
-msgstr "Changes and comments are marked with this name."
+msgstr "Änderungen und Kommentare werden mit diesem Namen gekennzeichnet."
 
 msgid "Yorumu düzenle"
-msgstr "Edit comment"
+msgstr "Kommentar bearbeiten"
 
 msgid "Boş bırakırsanız yorum silinir."
-msgstr "If you leave it empty the comment is deleted."
+msgstr "Wenn Sie nichts eingeben, wird der Kommentar gelöscht."
 
 msgid "Yanıt yorumun altında görünür."
-msgstr "The reply appears below the comment."
+msgstr "Die Antwort erscheint unter dem Kommentar."
 
 msgid "Yanıt"
-msgstr "Reply"
+msgstr "Antwort"
 
 msgid "Şekil"
-msgstr "Figure"
+msgstr "Abbildung"
 
 msgid "(boş not)"
-msgstr "(empty note)"
+msgstr "(leere Notiz)"
 
 msgid "Önce listeden bir yer imi seçin."
-msgstr "Choose a bookmark from the list first."
+msgstr "Wählen Sie zuerst eine Textmarke aus der Liste."
 
 msgid "Köprü yalnız düzenlenebilir paragrafa eklenir."
-msgstr "A link can only be added to an editable paragraph."
+msgstr "Ein Link kann nur in einen bearbeitbaren Absatz eingefügt werden."
 
 msgid "Web adresine ya da bu belgedeki bir yer imine bağlantı."
-msgstr "A link to a web address or a bookmark in this document."
+msgstr "Link zu einer Webadresse oder einer Textmarke in diesem Dokument."
 
 msgid "Görünen metin"
-msgstr "Displayed text"
+msgstr "Angezeigter Text"
 
 msgid "Web adresi"
-msgstr "Web address"
+msgstr "Webadresse"
 
 msgid "Bu belgede"
-msgstr "In this document"
+msgstr "In diesem Dokument"
 
 msgid "Yer imi ya da başlık"
-msgstr "Bookmark or heading"
+msgstr "Textmarke oder Überschrift"
 
 msgid "Köprüyü kaldır"
-msgstr "Remove link"
+msgstr "Link entfernen"
 
 msgid "Yer imi: {}"
-msgstr "Bookmark: {}"
+msgstr "Textmarke: {}"
 
 msgid "Listeden bir yer imi ya da başlık seçin."
-msgstr "Choose a bookmark or heading from the list."
+msgstr "Wählen Sie eine Textmarke oder Überschrift aus der Liste."
 
 msgid "Adres yazın."
-msgstr "Type an address."
+msgstr "Geben Sie eine Adresse ein."
 
 msgid "Bu adres açılmadı: {}"
-msgstr "This address was not opened: {}"
+msgstr "Diese Adresse wurde nicht geöffnet: {}"
 
 msgid "Açılıyor: {}"
-msgstr "Opening: {}"
+msgstr "Wird geöffnet: {}"
 
 msgid "Adres açılamadı: {}"
-msgstr "Could not open the address: {}"
+msgstr "Adresse konnte nicht geöffnet werden: {}"
 
 msgid "Yer imi imlecin bulunduğu paragrafa eklenir. Ad harfle başlar, boşluk içermez."
-msgstr "The bookmark is added to the paragraph with the cursor. The name starts with a letter and has no spaces."
+msgstr "Die Textmarke wird dem Absatz mit der Schreibmarke hinzugefügt. Der Name beginnt mit einem Buchstaben und enthält keine Leerzeichen."
 
 msgid "Yer imi adı"
-msgstr "Bookmark name"
+msgstr "Name der Textmarke"
 
 msgid "Belgedeki yer imleri"
-msgstr "Bookmarks in the document"
+msgstr "Textmarken im Dokument"
 
 msgid "Yer imi adı harfle başlamalı."
-msgstr "A bookmark name must start with a letter."
+msgstr "Der Name einer Textmarke muss mit einem Buchstaben beginnen."
 
 msgid "Yer imi düzenlenebilir bir paragrafa eklenir."
-msgstr "A bookmark is added to an editable paragraph."
+msgstr "Eine Textmarke wird in einen bearbeitbaren Absatz eingefügt."
 
 msgid "Bu adda bir yer imi belgede zaten var."
-msgstr "There is already a bookmark with this name in the document."
+msgstr "Im Dokument gibt es bereits eine Textmarke mit diesem Namen."
 
 msgid "“{}” yer imi eklendi."
-msgstr "Bookmark “{}” added."
+msgstr "Textmarke „{}“ hinzugefügt."
 
 msgid "Bu yer imi birden çok paragrafa yayılıyor; Yazıt'ta silinemez."
-msgstr "This bookmark spans several paragraphs; it can't be deleted in Yazıt."
+msgstr "Diese Textmarke umfasst mehrere Absätze und kann in Yazıt nicht gelöscht werden."
 
 msgid "“{}” yer imi bulunamadı."
-msgstr "Bookmark “{}” not found."
+msgstr "Textmarke „{}“ nicht gefunden."
 
 msgid "Not yalnız düzenlenebilir paragrafa eklenir."
-msgstr "A note can only be added to an editable paragraph."
+msgstr "Eine Notiz kann nur in einen bearbeitbaren Absatz eingefügt werden."
 
 msgid "Son not"
 msgstr "Endnote"
 
 msgid "Dipnot"
-msgstr "Footnote"
+msgstr "Fußnote"
 
 msgid "{} numaralı {}. Word'de {}."
-msgstr "{1} number {0}. In Word it is {2}."
+msgstr "{1} Nummer {0}. In Word steht sie {2}."
 
 msgid "belgenin sonunda"
-msgstr "at the end of the document"
+msgstr "am Ende des Dokuments"
 
 msgid "sayfanın altında"
-msgstr "at the bottom of the page"
+msgstr "unten auf der Seite"
 
 msgid "Not metni"
-msgstr "Note text"
+msgstr "Notiztext"
 
 msgid "Notu sil"
-msgstr "Delete note"
+msgstr "Notiz löschen"
 
 msgid "Belgede son not yok."
-msgstr "The document has no endnotes."
+msgstr "Das Dokument enthält keine Endnoten."
 
 msgid "Belgede dipnot yok."
-msgstr "The document has no footnotes."
+msgstr "Das Dokument enthält keine Fußnoten."
 
 msgid "Belgede silinecek not yok."
-msgstr "There are no notes to delete in the document."
+msgstr "Das Dokument enthält keine zu löschenden Notizen."
 
 msgid "{} not silindi."
-msgstr "{} notes deleted."
+msgstr "{} Notizen gelöscht."
 
 msgid "İmlecin bulunduğu paragrafın altına numaralı yazı eklenir (Şekil 1: …). Numaralar kendiliğinden güncellenir."
-msgstr "Numbered text is added below the paragraph with the cursor (Figure 1: …). Numbers update by themselves."
+msgstr "Unter dem Absatz mit der Schreibmarke wird nummerierter Text eingefügt (Abbildung 1: …). Die Nummern aktualisieren sich selbst."
 
 msgid "Çapraz referans düzenlenebilir bir paragrafa eklenir."
-msgstr "A cross-reference is added to an editable paragraph."
+msgstr "Ein Querverweis wird in einen bearbeitbaren Absatz eingefügt."
 
 msgid "Seçtiğiniz yerin metni imlece eklenir; o yer değişince kendiliğinden güncellenir."
-msgstr "The text of the place you choose is added at the cursor; it updates by itself when that place changes."
+msgstr "Der Text der gewählten Stelle wird an der Schreibmarke eingefügt; er aktualisiert sich, wenn sich die Stelle ändert."
 
 msgid "Neye başvurulsun?"
-msgstr "What should it refer to?"
+msgstr "Worauf soll verwiesen werden?"
 
 msgid "Listeden bir yer seçin."
-msgstr "Choose a place from the list."
+msgstr "Wählen Sie eine Stelle aus der Liste."
 
 msgid "Bu yer düzenlenemediği için başvurulamaz."
-msgstr "This place can't be referred to because it can't be edited."
+msgstr "Auf diese Stelle kann nicht verwiesen werden, weil sie nicht bearbeitbar ist."
 
 msgid "Figürler tablosu"
-msgstr "Table of figures"
+msgstr "Abbildungsverzeichnis"
 
 msgid "Belgede başlık yok."
-msgstr "The document has no headings."
+msgstr "Das Dokument enthält keine Überschriften."
 
 msgid "Belgede bu etiketli resim yazısı yok."
-msgstr "The document has no captions with this label."
+msgstr "Das Dokument enthält keine Beschriftung dieser Art."
 
 msgid "Yenilenecek tablo yok."
-msgstr "There is no table to refresh."
+msgstr "Es gibt kein Verzeichnis zum Aktualisieren."
 
 msgid "Tablo yenilendi."
-msgstr "Table refreshed."
+msgstr "Verzeichnis aktualisiert."
 
 msgid "{} tablo yenilendi."
-msgstr "{} tables refreshed."
+msgstr "{} Verzeichnisse aktualisiert."
 
 msgid "Belgede içindekiler tablosu yok."
-msgstr "The document has no table of contents."
+msgstr "Das Dokument enthält kein Inhaltsverzeichnis."
 
 msgid "Seçilen etiketli resim yazılarının listesi imlece eklenir; varsa yenilenir."
-msgstr "A list of captions with the chosen label is added at the cursor; an existing one is refreshed."
+msgstr "Die Liste der Beschriftungen dieser Art wird an der Schreibmarke eingefügt; eine vorhandene wird aktualisiert."
 
 msgid "Belgede figürler tablosu yok."
-msgstr "The document has no table of figures."
+msgstr "Das Dokument enthält kein Abbildungsverzeichnis."
 
 msgid "Figürler tablosu yenilendi."
-msgstr "Table of figures refreshed."
+msgstr "Abbildungsverzeichnis aktualisiert."
 
 msgid "Salt okunur"
-msgstr "Read-only"
+msgstr "Schreibgeschützt"
 
 msgid "Yalnız açıklama"
-msgstr "Comments only"
+msgstr "Nur Kommentare"
 
 msgid "Yalnız form doldurma"
-msgstr "Filling in forms only"
+msgstr "Nur Formulare ausfüllen"
 
 msgid "Parolayla şifreli · AES-256, Word uyumlu"
-msgstr "Password-encrypted · AES-256, Word compatible"
+msgstr "Mit Passwort verschlüsselt · AES-256, Word-kompatibel"
 
 msgid "Kişiye özel · {} kişi · kuantum dayanıklı"
-msgstr "Encrypted for people · {} people · quantum-resistant"
+msgstr "Für Personen verschlüsselt · {} Personen · quantenresistent"
 
 msgid "İmzalı: {} · {}"
-msgstr "Signed: {} · {}"
+msgstr "Signiert: {} · {}"
 
 msgid "İMZA GEÇERSİZ: belge imzadan sonra değiştirilmiş"
-msgstr "SIGNATURE INVALID: the document was changed after signing"
+msgstr "SIGNATUR UNGÜLTIG: Das Dokument wurde nach der Signatur verändert"
 
 msgid "Kaydedince imzalanacak (ML-DSA-65)"
-msgstr "Will be signed when saved (ML-DSA-65)"
+msgstr "Wird beim Speichern signiert (ML-DSA-65)"
 
 msgid "{} e-imza, hepsi geçerli"
-msgstr "{} e-signatures, all valid"
+msgstr "{} E-Signaturen, alle gültig"
 
 msgid "{} e-imza, GEÇERSİZ olan var"
-msgstr "{} e-signatures, some INVALID"
+msgstr "{} E-Signaturen, UNGÜLTIGE darunter"
 
 msgid "{} e-imza, kesinleşmeyen var"
-msgstr "{} e-signatures, some not conclusive"
+msgstr "{} E-Signaturen, nicht eindeutige darunter"
 
 msgid "Parolalı belge açıldı; kaydedince yine aynı parolayla şifrelenir."
-msgstr "The password-protected document was opened; it is encrypted with the same password when saved."
+msgstr "Das passwortgeschützte Dokument wurde geöffnet; beim Speichern wird es wieder mit demselben Passwort verschlüsselt."
 
 msgid "Kişiye özel şifreli belge açıldı."
-msgstr "The document encrypted for you was opened."
+msgstr "Das für Sie verschlüsselte Dokument wurde geöffnet."
 
 msgid "Şu alıcıların anahtarı sizde yok, kaydedince listeden çıkarlar: {}."
-msgstr "You don't have the keys of these recipients, they will be dropped when you save: {}."
+msgstr "Die Schlüssel dieser Empfänger haben Sie nicht, beim Speichern entfallen sie: {}."
 
 msgid "İmza geçerli: {} ({})."
-msgstr "Signature valid: {} ({})."
+msgstr "Signatur gültig: {} ({})."
 
 msgid "Dikkat: imza geçersiz, belge imzalandıktan sonra değiştirilmiş."
-msgstr "Warning: the signature is invalid, the document was changed after signing."
+msgstr "Achtung: Die Signatur ist ungültig, das Dokument wurde nach der Signatur verändert."
 
 msgid "Belge korumalı (salt okunur)."
-msgstr "The document is protected (read-only)."
+msgstr "Das Dokument ist geschützt (schreibgeschützt)."
 
 msgid "Belge AES-256 ile şifrelenir; Yazıt, Word ve LibreOffice bu parolayla açar. Parolayı unutursanız belge açılamaz."
-msgstr "The document is encrypted with AES-256; Yazıt, Word and LibreOffice open it with this password. If you forget the password the document can't be opened."
+msgstr "Das Dokument wird mit AES-256 verschlüsselt; Yazıt, Word und LibreOffice öffnen es mit diesem Passwort. Ohne das Passwort kann das Dokument nicht geöffnet werden."
 
 msgid "Parola"
 msgstr "Passwort"
 
 msgid "Parolayı yeniden yazın"
-msgstr "Type the password again"
+msgstr "Passwort erneut eingeben"
 
 msgid "Şifrele"
-msgstr "Encrypt"
+msgstr "Verschlüsseln"
 
 msgid "Şifre kaldırıldı: kaydedince belge şifresiz yazılır."
-msgstr "Encryption removed: the document is written unencrypted when saved."
+msgstr "Verschlüsselung entfernt: Beim Speichern wird das Dokument unverschlüsselt geschrieben."
 
 msgid "Koruma Word'de de geçerlidir. Yazıt korumalı belgeyi salt okunur açar. Parola isteğe bağlıdır; verirseniz korumayı yalnız parolayı bilen kaldırır."
-msgstr "Protection works in Word too. Yazıt opens a protected document read-only. The password is optional; if you set one, only those who know it can remove the protection."
+msgstr "Der Schutz gilt auch in Word. Yazıt öffnet geschützte Dokumente schreibgeschützt. Das Passwort ist freiwillig; mit Passwort kann nur den Schutz aufheben, wer es kennt."
 
 msgid "Parola (isteğe bağlı)"
-msgstr "Password (optional)"
+msgstr "Passwort (freiwillig)"
 
 msgid "Koru"
-msgstr "Protect"
+msgstr "Schützen"
 
 msgid "Kişiye özel şifrelerken alıcı olarak seçebileceğiniz kişilerin açık anahtarları. Anahtar dosyasını (.yazit-anahtar) kişinin kendisinden alın ve parmak izini onunla karşılaştırın."
-msgstr "Public keys of the people you can choose as recipients when encrypting. Get the key file (.yazit-anahtar) from the person directly and compare the fingerprint with them."
+msgstr "Öffentliche Schlüssel der Personen, die Sie beim Verschlüsseln als Empfänger wählen können. Holen Sie die Schlüsseldatei (.yazit-anahtar) bei der Person selbst und vergleichen Sie mit ihr den Fingerabdruck."
 
 msgid "Kişi ekle"
-msgstr "Add person"
+msgstr "Person hinzufügen"
 
 msgid "Açılan özgün evrakın imzaları; Yazıt'ta yaptığınız değişiklikleri kapsamaz. Bilgi amaçlıdır, resmî doğrulama yerine geçmez."
-msgstr "Signatures of the original document that was opened; they don't cover changes you make in Yazıt. For information only, not a substitute for official verification."
+msgstr "Signaturen des geöffneten Originaldokuments; Ihre Änderungen in Yazıt sind nicht abgedeckt. Nur zur Information, kein Ersatz für eine amtliche Prüfung."
 
 msgid "İptal durumunu denetle"
-msgstr "Check revocation status"
+msgstr "Sperrstatus prüfen"
 
 msgid "{}\n\nİptal listesi indiriliyor…"
-msgstr "{}\n\nDownloading the revocation list…"
+msgstr "{}\n\nSperrliste wird heruntergeladen…"
 
 msgid "Yeniden dene"
-msgstr "Try again"
+msgstr "Erneut versuchen"
 
 msgid "iptal listesi indirilemedi, internet bağlantısını denetleyin"
-msgstr "could not download the revocation list, check the internet connection"
+msgstr "Sperrliste konnte nicht heruntergeladen werden, prüfen Sie die Internetverbindung"
 
 msgid "Belgeyi yalnız seçtiğiniz kişiler Yazıt ile açabilir. Kuantum bilgisayarlara dayanıklı ML-KEM-768 (FIPS 203) ile X25519 birlikte kullanılır; belge AES-256-GCM ile şifrelenir. Word bu belgeyi açamaz."
-msgstr "Only the people you choose can open the document, with Yazıt. Quantum-resistant ML-KEM-768 (FIPS 203) is used together with X25519; the document is encrypted with AES-256-GCM. Word can't open this document."
+msgstr "Nur die von Ihnen gewählten Personen können das Dokument mit Yazıt öffnen. Das quantenresistente ML-KEM-768 (FIPS 203) wird zusammen mit X25519 verwendet; das Dokument wird mit AES-256-GCM verschlüsselt. Word kann es nicht öffnen."
 
 msgid "Korumayı koyan kişinin verdiği parolayı yazın."
-msgstr "Type the password given by the person who set the protection."
+msgstr "Geben Sie das Passwort der Person ein, die den Schutz gesetzt hat."
 
 msgid "Koruma kaldırıldı: belge düzenlenebilir."
-msgstr "Protection removed: the document can be edited."
+msgstr "Schutz aufgehoben: Das Dokument kann bearbeitet werden."
 
 msgid "Kaydederken imzalanmayacak."
-msgstr "It will not be signed when saved."
+msgstr "Wird beim Speichern nicht signiert."
 
 msgid "Kaydedince ML-DSA-65 ile imzalanacak. Word imzalı belgeyi yine açar."
-msgstr "It will be signed with ML-DSA-65 when saved. Word can still open a signed document."
+msgstr "Wird beim Speichern mit ML-DSA-65 signiert. Word kann signierte Dokumente weiterhin öffnen."
 
 msgid "Kişiye özel şifreleme için önce kendi anahtarınız gerekir. "
-msgstr "You need your own key first to encrypt for people. "
+msgstr "Zum Verschlüsseln für Personen benötigen Sie zuerst einen eigenen Schlüssel. "
 
 msgid "İmzalamak için önce kendi anahtarınız gerekir. "
-msgstr "You need your own key first to sign. "
+msgstr "Zum Signieren benötigen Sie zuerst einen eigenen Schlüssel. "
 
 msgid "Anahtar oluştur"
-msgstr "Create key"
+msgstr "Schlüssel erstellen"
 
 msgid "{}Yazıt size kuantum dayanıklı bir anahtar çifti üretir (ML-KEM-768, X25519, ML-DSA-65). Gizli anahtar yalnız sizin okuyabileceğiniz bir dosyada kalır; açık anahtarı başkalarıyla paylaşırsınız."
-msgstr "{}Yazıt creates a quantum-resistant key pair for you (ML-KEM-768, X25519, ML-DSA-65). The secret key stays in a file only you can read; you share the public key with others."
+msgstr "{}Yazıt erzeugt für Sie ein quantenresistentes Schlüsselpaar (ML-KEM-768, X25519, ML-DSA-65). Der geheime Schlüssel bleibt in einer Datei, die nur Sie lesen können; den öffentlichen geben Sie weiter."
 
 msgid "Adınız (imzada ve alıcı listelerinde görünür)"
-msgstr "Your name (shown in signatures and recipient lists)"
+msgstr "Ihr Name (erscheint in Signaturen und Empfängerlisten)"
 
 msgid "Size kişiye özel belge göndermek isteyenlere açık anahtarınızı verin. Parmak izini telefonda ya da yüz yüze karşılaştırın."
-msgstr "Give your public key to those who want to send you documents encrypted for you. Compare the fingerprint by phone or face to face."
+msgstr "Geben Sie Ihren öffentlichen Schlüssel allen, die Ihnen verschlüsselte Dokumente senden möchten. Vergleichen Sie den Fingerabdruck am Telefon oder persönlich."
 
 msgid "{} kişilerden silindi."
-msgstr "{} was deleted from people."
+msgstr "{} wurde aus den Personen gelöscht."
 
 msgid "Parolayı yazın."
-msgstr "Type the password."
+msgstr "Geben Sie das Passwort ein."
 
 msgid "Parola yanlış. Büyük/küçük harfe dikkat edin."
-msgstr "Wrong password. Mind upper and lower case."
+msgstr "Falsches Passwort. Achten Sie auf Groß- und Kleinschreibung."
 
 msgid "Parola boş olamaz."
-msgstr "The password can't be empty."
+msgstr "Das Passwort darf nicht leer sein."
 
 msgid "Parolalar aynı değil."
-msgstr "The passwords are not the same."
+msgstr "Die Passwörter stimmen nicht überein."
 
 msgid "Parola en az 6 karakter olmalı."
-msgstr "The password must have at least 6 characters."
+msgstr "Das Passwort muss mindestens 6 Zeichen haben."
 
 msgid "Kaydedince belge parolayla şifrelenecek."
-msgstr "The document will be encrypted with the password when saved."
+msgstr "Beim Speichern wird das Dokument mit dem Passwort verschlüsselt."
 
 msgid "En az bir kişi seçin (siz her zaman alıcısınız)."
-msgstr "Choose at least one person (you are always a recipient)."
+msgstr "Wählen Sie mindestens eine Person (Sie selbst sind immer Empfänger)."
 
 msgid "Kaydedince belge size ve seçtiğiniz {} kişiye özel şifrelenecek."
-msgstr "The document will be encrypted for you and the {} people you chose when saved."
+msgstr "Beim Speichern wird das Dokument für Sie und die {} gewählten Personen verschlüsselt."
 
 msgid "Belge korundu: artık salt okunur. Koruma Word'de de geçerlidir."
-msgstr "The document is protected: it is now read-only. Protection works in Word too."
+msgstr "Dokument geschützt: Es ist jetzt schreibgeschützt. Der Schutz gilt auch in Word."
 
 msgid "Adınızı yazın."
-msgstr "Type your name."
+msgstr "Geben Sie Ihren Namen ein."
 
 msgid "Anahtarınız oluşturuldu. Parmak izi: {}"
-msgstr "Your key was created. Fingerprint: {}"
+msgstr "Ihr Schlüssel wurde erstellt. Fingerabdruck: {}"
 
 msgid "Anahtar yazılamadı: {}"
-msgstr "Could not write the key: {}"
+msgstr "Schlüssel konnte nicht geschrieben werden: {}"
 
 msgid "Parolalı belge"
-msgstr "Password-protected document"
+msgstr "Passwortgeschütztes Dokument"
 
 msgid "“{}” parolayla şifrelenmiş."
-msgstr "“{}” is encrypted with a password."
+msgstr "„{}“ ist mit einem Passwort verschlüsselt."
 
 msgid "Açık anahtarınız kaydedildi: {}"
-msgstr "Your public key was saved: {}"
+msgstr "Ihr öffentlicher Schlüssel wurde gespeichert: {}"
 
 msgid "Kaydedilemedi: {}"
-msgstr "Could not save: {}"
+msgstr "Konnte nicht gespeichert werden: {}"
 
 msgid "Bu sizin kendi açık anahtarınız."
-msgstr "This is your own public key."
+msgstr "Das ist Ihr eigener öffentlicher Schlüssel."
 
 msgid "{} eklendi. Parmak izi: {}"
-msgstr "{} added. Fingerprint: {}"
+msgstr "{} hinzugefügt. Fingerabdruck: {}"
 
 msgid "Okunamadı: {}"
-msgstr "Could not read: {}"
+msgstr "Konnte nicht gelesen werden: {}"
 
 msgid "Bu dosya bir Yazıt açık anahtarı değil."
-msgstr "This file is not a Yazıt public key."
+msgstr "Diese Datei ist kein öffentlicher Yazıt-Schlüssel."
 
 msgid "şifreli dosya bozuk ({})"
-msgstr "the encrypted file is damaged ({})"
+msgstr "die verschlüsselte Datei ist beschädigt ({})"
 
 msgid "bu belge kişiye özel şifreli; açmak için Yazıt anahtarınız gerekir"
-msgstr "this document is encrypted for specific people; you need your Yazıt key to open it"
+msgstr "dieses Dokument ist für bestimmte Personen verschlüsselt; zum Öffnen brauchen Sie Ihren Yazıt-Schlüssel"
 
 msgid "bu belge size şifrelenmemiş"
-msgstr "this document was not encrypted for you"
+msgstr "dieses Dokument wurde nicht für Sie verschlüsselt"
 
 msgid "En az bir alıcı gerekli."
-msgstr "At least one recipient is needed."
+msgstr "Mindestens ein Empfänger ist nötig."
 
 msgid "{} adlı kişinin anahtarı bozuk."
-msgstr "The key of {} is damaged."
+msgstr "Der Schlüssel von {} ist beschädigt."
 
 msgid "şifreleme"
-msgstr "encryption"
+msgstr "Verschlüsselung"
 
 msgid "başlık"
-msgstr "header"
+msgstr "Kopf"
 
 msgid "sürüm"
-msgstr "version"
+msgstr "Version"
 
 msgid "alıcı satırı"
-msgstr "recipient row"
+msgstr "Empfängerzeile"
 
 msgid "kapsül"
-msgstr "capsule"
+msgstr "Kapsel"
 
 msgid "anahtar açılmadı"
-msgstr "the key could not be opened"
+msgstr "der Schlüssel konnte nicht geöffnet werden"
 
 msgid "içerik doğrulanamadı (kurcalanmış olabilir)"
-msgstr "the content could not be verified (it may have been tampered with)"
+msgstr "der Inhalt konnte nicht bestätigt werden (möglicherweise manipuliert)"
 
 msgid "paket çok büyük"
-msgstr "the package is too large"
+msgstr "das Paket ist zu groß"
 
 msgid "Düzey yalnız liste paragrafında değişir."
-msgstr "The level can only be changed in a list paragraph."
+msgstr "Die Ebene lässt sich nur in einem Listenabsatz ändern."
+
+msgid "yorum"
+msgstr "Kommentar"
+
+msgid "dipnot"
+msgstr "Fußnote"
 
 msgid "{} kelime  ·  {} karakter"
-msgstr "{} words  ·  {} characters"
+msgstr "{} Wörter  ·  {} Zeichen"
 
 msgid "Bu belgede Yazıt'ın düzenleyemediği içerik var ({}). Bu bölümler korunur, kaydedince olduğu gibi kalır."
-msgstr "This document has content Yazıt can't edit ({}). These parts are protected and stay as they are when you save."
+msgstr "Dieses Dokument enthält Inhalte, die Yazıt nicht bearbeiten kann ({}). Sie werden geschützt und bleiben beim Speichern unverändert."
 
 msgid "{} seçildi. Silmek için Sil tuşuna basın ya da uzun basıp “Sil”i seçin."
-msgstr "{} selected. To delete it press Delete, or press and hold and choose “Delete”."
+msgstr "{} ausgewählt. Zum Löschen Entf drücken oder lange drücken und „Löschen“ wählen."
 
 msgid "{}: Yazıt'ta düzenlenemez, belgede olduğu gibi korunur."
-msgstr "{}: can't be edited in Yazıt, kept in the document as it is."
+msgstr "{}: kann in Yazıt nicht bearbeitet werden, bleibt im Dokument unverändert."
 
 msgid "Bu paragrafta Yazıt'ın gösteremediği içerik var ({}). Düzenlemek için uzun basıp “Düzenlemeye aç”ı seçin."
-msgstr "This paragraph has content Yazıt can't show ({}). To edit, press and hold and choose “Allow editing”."
+msgstr "Dieser Absatz enthält Inhalte, die Yazıt nicht anzeigen kann ({}). Zum Bearbeiten lange drücken und „Bearbeitung zulassen“ wählen."
 
 msgid "Düzenlemeye açıldı. Bu paragrafı değiştirirseniz şunlar kaybolur: {}."
-msgstr "Opened for editing. If you change this paragraph, these are lost: {}."
+msgstr "Bearbeitung zugelassen. Wenn Sie diesen Absatz ändern, geht verloren: {}."
 
 msgid "Resim açılamadı: {}"
-msgstr "Could not open the picture: {}"
+msgstr "Bild konnte nicht geöffnet werden: {}"
 
 msgid "Resim okunamadı: {}"
-msgstr "Could not read the picture: {}"
+msgstr "Bild konnte nicht gelesen werden: {}"
 
 msgid "Resim çok büyük (en çok 50 MB)."
-msgstr "The picture is too large (at most 50 MB)."
+msgstr "Das Bild ist zu groß (höchstens 50 MB)."
 
 msgid "Bu resim biçimi desteklenmiyor (PNG, JPEG, GIF, BMP)."
-msgstr "This picture format is not supported (PNG, JPEG, GIF, BMP)."
+msgstr "Dieses Bildformat wird nicht unterstützt (PNG, JPEG, GIF, BMP)."
 
 msgid "Resim bozuk."
-msgstr "The picture is damaged."
+msgstr "Das Bild ist beschädigt."
 
 msgid "UYAP evrakının (.udf) üzerine yazılmaz: Word, ODT ya da düz metin olarak kaydedin."
-msgstr "A UYAP document (.udf) is not overwritten: save it as Word, ODT or plain text."
+msgstr "UYAP-Dokumente (.udf) werden nicht überschrieben: Speichern Sie als Word, ODT oder reinen Text."
 
 msgid "Kaydedildi; bu biçimde saklanamayanlar: {}."
-msgstr "Saved; what this format can't store: {}."
+msgstr "Gespeichert; in diesem Format nicht speicherbar: {}."
 
 msgid "Şablon kaydedildi: başlangıç ekranında “Şablondan başla” altında."
-msgstr "Template saved: find it on the start screen under “Start from a template”."
+msgstr "Vorlage gespeichert: auf dem Startbildschirm unter „Mit einer Vorlage beginnen“."
 
 msgid "Adsız belge.docx"
-msgstr "Untitled document.docx"
+msgstr "Unbenanntes Dokument.docx"
 
 msgid "Otomatik heceleme açık: satır sonundaki kelimeler hecesinden bölünür."
-msgstr "Automatic hyphenation on: words at line ends are split by syllable."
+msgstr "Automatische Silbentrennung ein: Wörter am Zeilenende werden nach Silben getrennt."
 
 msgid "Otomatik heceleme kapalı."
-msgstr "Automatic hyphenation off."
+msgstr "Automatische Silbentrennung aus."
 
 msgid "Dil değişti; bazı listeler Yazıt yeniden açılınca yenilenir."
-msgstr "The language changed; some lists are refreshed when Yazıt is opened again."
+msgstr "Sprache geändert; einige Listen werden erst beim nächsten Start von Yazıt erneuert."
 
 msgid "Sütun grafiği"
-msgstr "Column chart"
+msgstr "Säulendiagramm"
 
 msgid "Çubuk grafiği"
-msgstr "Bar chart"
+msgstr "Balkendiagramm"
 
 msgid "Çizgi grafiği"
-msgstr "Line chart"
+msgstr "Liniendiagramm"
 
 msgid "Alan grafiği"
-msgstr "Area chart"
+msgstr "Flächendiagramm"
 
 msgid "Pasta grafiği"
-msgstr "Pie chart"
+msgstr "Kreisdiagramm"
 
 msgid "Halka grafiği"
-msgstr "Doughnut chart"
+msgstr "Ringdiagramm"
 
 msgid "Tarih seçmek için dokunun"
-msgstr "Touch to choose a date"
+msgstr "Tippen, um ein Datum zu wählen"
 
 msgid "Metin yazmak için dokunun"
-msgstr "Touch to type text"
+msgstr "Tippen, um Text einzugeben"
 
 msgid "Dikdörtgen"
-msgstr "Rectangle"
+msgstr "Rechteck"
 
 msgid "Yuvarlak köşeli dikdörtgen"
-msgstr "Rounded rectangle"
+msgstr "Abgerundetes Rechteck"
 
 msgid "Elips"
 msgstr "Ellipse"
 
 msgid "Üçgen"
-msgstr "Triangle"
+msgstr "Dreieck"
 
 msgid "Dik üçgen"
-msgstr "Right triangle"
+msgstr "Rechtwinkliges Dreieck"
 
 msgid "Eşkenar dörtgen"
-msgstr "Rhombus"
+msgstr "Raute"
 
 msgid "Beşgen"
-msgstr "Pentagon"
+msgstr "Fünfeck"
 
 msgid "Altıgen"
-msgstr "Hexagon"
+msgstr "Sechseck"
 
 msgid "Yıldız"
-msgstr "Star"
+msgstr "Stern"
 
 msgid "Sağ ok"
-msgstr "Right arrow"
+msgstr "Pfeil nach rechts"
 
 msgid "Sol ok"
-msgstr "Left arrow"
+msgstr "Pfeil nach links"
 
 msgid "Kalp"
-msgstr "Heart"
+msgstr "Herz"
 
 msgid "Konuşma balonu"
-msgstr "Speech bubble"
+msgstr "Sprechblase"
 
 msgid "Artı"
 msgstr "Plus"
 
 msgid "Grafik başlığı"
-msgstr "Chart title"
+msgstr "Diagrammtitel"
+
+msgid "Ocak"
+msgstr "Januar"
 
 msgid "Şubat"
-msgstr "February"
+msgstr "Februar"
+
+msgid "Mart"
+msgstr "März"
+
+msgid "Nisan"
+msgstr "April"
 
 msgid "Veri yok"
-msgstr "No data"
+msgstr "Keine Daten"
 
 msgid "Bir öğe seçin."
-msgstr "Choose an item."
+msgstr "Wählen Sie ein Element."
 
 msgid "ODT paketi okunamadı: {}"
-msgstr "Could not read the ODT package: {}"
+msgstr "ODT-Paket konnte nicht gelesen werden: {}"
 
 msgid "Dizin"
 msgstr "Index"
 
 msgid "ODT paketi çok büyük."
-msgstr "The ODT package is too large."
+msgstr "Das ODT-Paket ist zu groß."
 
 msgid "ODT paketinde {} yok."
-msgstr "There is no {} in the ODT package."
+msgstr "Im ODT-Paket fehlt {}."
 
 msgid "Bu bir metin belgesi değil (office:text yok)."
-msgstr "This is not a text document (no office:text)."
+msgstr "Das ist kein Textdokument (office:text fehlt)."
 
 msgid "satır içi resimler"
-msgstr "inline pictures"
+msgstr "Bilder im Text"
+
+msgid "yorumlar"
+msgstr "Kommentare"
 
 msgid "Word formülleri"
-msgstr "Word equations"
+msgstr "Word-Formeln"
 
 msgid "Word dipnotları"
-msgstr "Word footnotes"
+msgstr "Word-Fußnoten"
 
 msgid "değişiklik"
-msgstr "change"
+msgstr "Änderung"
 
 msgid "izlenen değişiklikler"
-msgstr "tracked changes"
+msgstr "verfolgte Änderungen"
+
+msgid "çizim"
+msgstr "Zeichnung"
+
+msgid "resim"
+msgstr "Bild"
+
+msgid "bölümlerin ayrı sayfa düzeni"
+msgstr "eigenes Seitenlayout der Abschnitte"
 
 msgid "ODT şifrelemesi tanınmadı."
-msgstr "The ODT encryption was not recognised."
+msgstr "Die ODT-Verschlüsselung wurde nicht erkannt."
 
 msgid "Bu ODT eski bir şifrelemeyle (Blowfish) korunuyor; Yazıt açamıyor."
-msgstr "This ODT is protected with an old encryption (Blowfish); Yazıt can't open it."
+msgstr "Diese ODT-Datei ist mit einer alten Verschlüsselung (Blowfish) geschützt; Yazıt kann sie nicht öffnen."
 
 msgid "parola yanlış"
-msgstr "wrong password"
+msgstr "falsches Passwort"
 
 msgid "bu şifreleme desteklenmiyor ({})"
-msgstr "this encryption is not supported ({})"
+msgstr "diese Verschlüsselung wird nicht unterstützt ({})"
 
 msgid "{} yok"
-msgstr "no {}"
+msgstr "{} fehlt"
 
 msgid "{} akışı yok"
-msgstr "no {} stream"
+msgstr "Datenstrom {} fehlt"
 
 msgid "yalnız Agile (Office 2010 ve sonrası) şifreleme açılır"
-msgstr "only Agile encryption (Office 2010 and later) can be opened"
+msgstr "nur Agile-Verschlüsselung (Office 2010 und neuer) kann geöffnet werden"
 
 msgid "parolasız (sertifikalı) şifreleme"
-msgstr "encryption without a password (with a certificate)"
+msgstr "Verschlüsselung ohne Passwort (mit Zertifikat)"
 
 msgid "tur sayısı çok büyük"
-msgstr "the number of rounds is too large"
+msgstr "die Rundenzahl ist zu groß"
 
 msgid "tuz kısa"
-msgstr "the salt is too short"
+msgstr "das Salt ist zu kurz"
 
 msgid "bütünlük denetimi tutmadı"
-msgstr "the integrity check failed"
+msgstr "die Integritätsprüfung ist fehlgeschlagen"
 
 msgid "paket kısa"
-msgstr "the package is too short"
+msgstr "das Paket ist zu kurz"
 
 msgid "paket uzunluğu"
-msgstr "package length"
+msgstr "Paketlänge"
 
 msgid "Dilekçe"
-msgstr "Petition"
+msgstr "Antrag"
 
 msgid "Müdürlüğe dilekçe"
-msgstr "Petition to the school office"
+msgstr "Antrag an die Schulleitung"
 
 msgid "Resmî yazı"
-msgstr "Official letter"
+msgstr "Amtliches Schreiben"
 
 msgid "Sayı, konu, dağıtım"
-msgstr "Number, subject, distribution"
+msgstr "Nummer, Betreff, Verteiler"
 
 msgid "Sınav kâğıdı"
-msgstr "Exam paper"
+msgstr "Klassenarbeit"
 
 msgid "Bilgiler ve sorular"
-msgstr "Details and questions"
+msgstr "Angaben und Fragen"
 
 msgid "Ders planı"
-msgstr "Lesson plan"
+msgstr "Unterrichtsplan"
 
 msgid "Kazanımlar ve süreç"
-msgstr "Objectives and steps"
+msgstr "Lernziele und Ablauf"
 
 msgid "Rapor"
-msgstr "Report"
+msgstr "Bericht"
 
 msgid "Bölümlü rapor"
-msgstr "Report with sections"
+msgstr "Bericht mit Abschnitten"
 
 msgid "Mektup"
-msgstr "Letter"
+msgstr "Brief"
 
 msgid "Kişisel mektup"
-msgstr "Personal letter"
+msgstr "Persönlicher Brief"
 
 msgid "Şablonlarım"
-msgstr "My templates"
+msgstr "Meine Vorlagen"
 
 msgid "Şablonum"
-msgstr "My template"
+msgstr "Meine Vorlage"
 
 msgid " · {}. slayt notları"
-msgstr " · notes of slide {}"
+msgstr " · Notizen zu Folie {}"
 
 msgid "{} yer değiştirildi"
-msgstr "{} replaced"
+msgstr "{} ersetzt"
 
 msgid "Başlık eklemek için dokunun"
-msgstr "Touch to add a title"
+msgstr "Tippen, um einen Titel hinzuzufügen"
 
 msgid "Alt başlık eklemek için dokunun"
-msgstr "Touch to add a subtitle"
+msgstr "Tippen, um einen Untertitel hinzuzufügen"
 
 msgid "Metin eklemek için dokunun"
-msgstr "Touch to add text"
+msgstr "Tippen, um Text hinzuzufügen"
+
+msgid "Slayt {} / {}"
+msgstr "Folie {} / {}"
 
 msgid "Önce yazısı olan bir nesne seçin."
-msgstr "First select an object with text."
+msgstr "Wählen Sie zuerst ein Objekt mit Text."
 
 msgid "Önce bir nesne seçin."
-msgstr "Select an object first."
+msgstr "Wählen Sie zuerst ein Objekt."
 
 msgid "Önce bir tablo seçin."
-msgstr "Select a table first."
+msgstr "Wählen Sie zuerst eine Tabelle."
 
 msgid "Birleştirilecek komşu hücre yok."
-msgstr "There is no neighbouring cell to merge."
+msgstr "Keine benachbarte Zelle zum Verbinden."
 
 msgid "Bu hücre birleştirilmiş değil."
-msgstr "This cell is not merged."
+msgstr "Diese Zelle ist nicht verbunden."
 
 msgid "Önce bir grafik seçin."
-msgstr "Select a chart first."
+msgstr "Wählen Sie zuerst ein Diagramm."
 
 msgid "Kategori {}"
-msgstr "Category {}"
+msgstr "Kategorie {}"
 
 msgid "Seri {}"
-msgstr "Series {}"
+msgstr "Datenreihe {}"
 
 msgid "Önce bir animasyon seçin."
-msgstr "Select an animation first."
+msgstr "Wählen Sie zuerst eine Animation."
 
 msgid "{} resim olarak açılamadı (PNG, JPEG, GIF, BMP)."
-msgstr "{} could not be opened as a picture (PNG, JPEG, GIF, BMP)."
+msgstr "{} konnte nicht als Bild geöffnet werden (PNG, JPEG, GIF, BMP)."
 
 msgid "Gruplamak için en az iki nesne seçin: Shift ile dokunun ya da boş yerden çerçeve çizin."
-msgstr "Select at least two objects to group: touch with Shift or draw a frame from an empty spot."
+msgstr "Wählen Sie zum Gruppieren mindestens zwei Objekte: mit Umschalt antippen oder von einer freien Stelle aus einen Rahmen ziehen."
 
 msgid "Önce bir grup seçin."
-msgstr "Select a group first."
+msgstr "Wählen Sie zuerst eine Gruppe."
 
 msgid "Önce bağlantı verilecek nesneyi seçin."
-msgstr "First select the object to give a link to."
+msgstr "Wählen Sie zuerst das Objekt für den Link."
 
 msgid "Bağlantı adresi boş."
-msgstr "The link address is empty."
+msgstr "Die Linkadresse ist leer."
 
 msgid "Bu bağlantı güvenlik için açılmadı: {}"
-msgstr "This link was not opened for safety: {}"
+msgstr "Dieser Link wurde aus Sicherheitsgründen nicht geöffnet: {}"
 
 msgid "Bağlantı açılamadı: {}"
-msgstr "Could not open the link: {}"
+msgstr "Link konnte nicht geöffnet werden: {}"
 
 msgid "{} ses ya da video olarak tanınmadı (MP4, WebM, MOV, MP3, OGG, WAV…)."
-msgstr "{} was not recognised as sound or video (MP4, WebM, MOV, MP3, OGG, WAV…)."
+msgstr "{} wurde nicht als Ton oder Video erkannt (MP4, WebM, MOV, MP3, OGG, WAV…)."
 
 msgid "Videonun karesi alınamadı; sunarken oynatmak için GStreamer eklentileri (gstreamer1.0-libav) gerekebilir."
-msgstr "Could not get a frame of the video; GStreamer plugins (gstreamer1.0-libav) may be needed to play it while presenting."
+msgstr "Aus dem Video konnte kein Bild gelesen werden; zum Abspielen beim Vorführen sind eventuell GStreamer-Plugins (gstreamer1.0-libav) nötig."
 
 msgid "Oynatılamadı: {}"
-msgstr "Could not play: {}"
+msgstr "Konnte nicht abgespielt werden: {}"
 
 msgid "Oynatma hatası: {}"
-msgstr "Playback error: {}"
+msgstr "Wiedergabefehler: {}"
 
 msgid "Asıl başlık stilini düzenlemek için dokunun"
-msgstr "Touch to edit the master title style"
+msgstr "Tippen, um das Titelformat des Masters zu bearbeiten"
 
 msgid "Asıl metin stilini düzenleyin"
-msgstr "Edit the master text style"
+msgstr "Textformat des Masters bearbeiten"
 
 msgid "Asıl slayt: arka plan, süsler ve başlık/metin biçimi bütün slaytlara uygulanır."
-msgstr "Slide master: background, decorations and title/text format are applied to all slides."
+msgstr "Folienmaster: Hintergrund, Verzierungen und Titel-/Textformat gelten für alle Folien."
 
 msgid "Asıl slayt düzenleniyor; önce “Asıl slaytı kapat”a dokunun."
-msgstr "The slide master is being edited; first touch “Close the slide master”."
+msgstr "Der Folienmaster wird bearbeitet; tippen Sie zuerst auf „Folienmaster schließen“."
 
 msgid "Geçiş bütün slaytlara uygulandı."
-msgstr "The transition was applied to all slides."
+msgstr "Der Übergang wurde auf alle Folien angewendet."
 
 msgid "Zamanlama bütün slaytlara uygulandı."
-msgstr "The timing was applied to all slides."
+msgstr "Die Zeiteinstellung wurde auf alle Folien angewendet."
 
 msgid "Gösterilecek slayt yok (hepsi gizli)."
-msgstr "There is no slide to show (all are hidden)."
+msgstr "Keine Folie zum Anzeigen (alle sind ausgeblendet)."
 
 msgid "Sunu"
-msgstr "Presentation"
+msgstr "Präsentation"
 
 msgid "{} kaydedildi."
-msgstr "{} saved."
+msgstr "{} gespeichert."
 
 msgid "Adsız sunu.pdf"
-msgstr "Untitled presentation.pdf"
+msgstr "Unbenannte Präsentation.pdf"
 
 msgid "Konuşmacı notu: {}"
-msgstr "Speaker note: {}"
+msgstr "Vortragsnotiz: {}"
 
 msgid "Seçili yazı kutusu yok: konuşmacı notlarına eklendi."
-msgstr "No text box is selected: added to the speaker notes."
+msgstr "Kein Textfeld ausgewählt: zu den Vortragsnotizen hinzugefügt."
 
 msgid "Adsız sunu.pptx"
-msgstr "Untitled presentation.pptx"
+msgstr "Unbenannte Präsentation.pptx"
 
 msgid "Bu sunu parolayla şifreli; parolalı PowerPoint dosyaları henüz açılamıyor."
-msgstr "This presentation is encrypted with a password; password-protected PowerPoint files can't be opened yet."
+msgstr "Diese Präsentation ist mit einem Passwort verschlüsselt; PowerPoint-Dateien mit Passwort lassen sich noch nicht öffnen."
 
 msgid "Açıldı. Yazıt'ın gösteremediği: {}."
-msgstr "Opened. What Yazıt can't show: {}."
+msgstr "Geöffnet. Yazıt kann nicht anzeigen: {}."
 
 msgid "Kaydedildi. Kaydedilemeyen: {}."
-msgstr "Saved. What could not be saved: {}."
+msgstr "Gespeichert. Nicht gespeichert werden konnte: {}."
 
 msgid "1. dönem"
-msgstr "Quarter 1"
+msgstr "1. Quartal"
 
 msgid "2. dönem"
-msgstr "Quarter 2"
+msgstr "2. Quartal"
 
 msgid "3. dönem"
-msgstr "Quarter 3"
+msgstr "3. Quartal"
 
 msgid "4. dönem"
-msgstr "Quarter 4"
+msgstr "4. Quartal"
 
 msgid "Satış"
-msgstr "Sales"
+msgstr "Verkauf"
 
 msgid "Seri 1"
-msgstr "Series 1"
+msgstr "Datenreihe 1"
 
 msgid "Seri 2"
-msgstr "Series 2"
+msgstr "Datenreihe 2"
 
 msgid "Seri 3"
-msgstr "Series 3"
+msgstr "Datenreihe 3"
 
 msgid "Gece"
-msgstr "Night"
+msgstr "Nacht"
 
 msgid "Deniz"
-msgstr "Sea"
+msgstr "Meer"
 
 msgid "Kâğıt"
-msgstr "Paper"
+msgstr "Papier"
 
 msgid "Orman"
-msgstr "Forest"
+msgstr "Wald"
 
 msgid "Gül"
 msgstr "Rose"
 
 msgid "desteklenmeyen biçimde resim (SVG/EMF)"
-msgstr "picture in an unsupported format (SVG/EMF)"
+msgstr "Bild in nicht unterstütztem Format (SVG/EMF)"
 
 msgid "Resim (desteklenmeyen biçim)"
-msgstr "Picture (unsupported format)"
+msgstr "Bild (nicht unterstütztes Format)"
 
 msgid "grafik ya da gömülü nesne"
-msgstr "chart or embedded object"
+msgstr "Diagramm oder eingebettetes Objekt"
 
 msgid "Gömülü nesne — Yazıt'ta henüz gösterilemiyor"
-msgstr "Embedded object — can't be shown in Yazıt yet"
+msgstr "Eingebettetes Objekt — kann in Yazıt noch nicht angezeigt werden"
 
 msgid "dışarıya bağlı ses/görüntü"
-msgstr "externally linked sound/video"
+msgstr "extern verknüpfter Ton/Film"
 
 msgid "Ses / görüntü"
-msgstr "Sound / video"
+msgstr "Ton / Film"
 
 msgid "ODP paketi okunamadı: {}"
-msgstr "Could not read the ODP package: {}"
+msgstr "ODP-Paket konnte nicht gelesen werden: {}"
 
 msgid "Bu sunum parolayla şifrelenmiş; Yazıt şifreli ODP sunumlarını henüz açamıyor."
-msgstr "This presentation is encrypted with a password; Yazıt can't open encrypted ODP presentations yet."
+msgstr "Diese Präsentation ist mit einem Passwort verschlüsselt; Yazıt kann verschlüsselte ODP-Präsentationen noch nicht öffnen."
 
 msgid "content.xml yok: bu bir ODP dosyası değil"
-msgstr "no content.xml: this is not an ODP file"
+msgstr "content.xml fehlt: Das ist keine ODP-Datei"
 
 msgid "office:presentation yok: bu bir sunum değil"
-msgstr "no office:presentation: this is not a presentation"
+msgstr "office:presentation fehlt: Das ist keine Präsentation"
 
 msgid "GStreamer başlatılamadı"
-msgstr "Could not start GStreamer"
+msgstr "GStreamer konnte nicht gestartet werden"
 
 msgid "geçici dosya yazılamadı"
-msgstr "could not write a temporary file"
+msgstr "temporäre Datei konnte nicht geschrieben werden"
 
 msgid "dosya yolu"
-msgstr "file path"
+msgstr "Dateipfad"
 
 msgid "playbin yok (gstreamer1.0-plugins-base)"
-msgstr "no playbin (gstreamer1.0-plugins-base)"
+msgstr "playbin fehlt (gstreamer1.0-plugins-base)"
 
 msgid "PPTX paketi okunamadı: {}"
-msgstr "Could not read the PPTX package: {}"
+msgstr "PPTX-Paket konnte nicht gelesen werden: {}"
 
 msgid "desteklenmeyen biçimde resim (EMF/WMF/SVG)"
-msgstr "picture in an unsupported format (EMF/WMF/SVG)"
+msgstr "Bild in nicht unterstütztem Format (EMF/WMF/SVG)"
 
 msgid "dışarıya bağlı ses/video"
-msgstr "externally linked sound/video"
+msgstr "extern verknüpfter Ton/Video"
 
 msgid "Grafik — okunamadı"
-msgstr "Chart — could not be read"
+msgstr "Diagramm — nicht lesbar"
 
 msgid "SmartArt — Yazıt'ta gösterilemiyor"
-msgstr "SmartArt — can't be shown in Yazıt"
+msgstr "SmartArt — kann in Yazıt nicht angezeigt werden"
 
 msgid "gömülü nesne"
-msgstr "embedded object"
+msgstr "eingebettetes Objekt"
 
 msgid "Gömülü nesne"
-msgstr "Embedded object"
+msgstr "Eingebettetes Objekt"
 
 msgid "ppt/presentation.xml yok: bu bir PowerPoint dosyası değil"
-msgstr "no ppt/presentation.xml: this is not a PowerPoint file"
+msgstr "ppt/presentation.xml fehlt: Das ist keine PowerPoint-Datei"
 
 msgid "{} okunamadı"
 msgstr "{} nicht lesbar"
 
 msgid "Alt başlık"
-msgstr "Subtitle"
+msgstr "Untertitel"
 
 msgid "İçerik"
-msgstr "Content"
+msgstr "Inhalt"
 
 msgid "Grup"
-msgstr "Group"
+msgstr "Gruppe"
 
 msgid "Yukarı ok"
-msgstr "Up arrow"
+msgstr "Pfeil nach oben"
 
 msgid "Aşağı ok"
-msgstr "Down arrow"
+msgstr "Pfeil nach unten"
 
 msgid "Köşeli ok"
-msgstr "Elbow arrow"
+msgstr "Gewinkelter Pfeil"
 
 msgid "Paralelkenar"
-msgstr "Parallelogram"
+msgstr "Parallelogramm"
 
 msgid "Ad boş olamaz."
-msgstr "The name can't be empty."
+msgstr "Der Name darf nicht leer sein."
 
 msgid "Ad bir harf ya da alt çizgiyle başlamalı."
-msgstr "The name must start with a letter or an underscore."
+msgstr "Der Name muss mit einem Buchstaben oder Unterstrich beginnen."
 
 msgid "Adda boşluk ya da işaret olamaz (alt çizgi kullanın)."
-msgstr "The name can't have spaces or signs (use an underscore)."
+msgstr "Der Name darf keine Leer- oder Sonderzeichen enthalten (Unterstrich verwenden)."
 
 msgid "Ad en çok 255 karakter olabilir."
-msgstr "The name can have at most 255 characters."
+msgstr "Der Name darf höchstens 255 Zeichen haben."
 
 msgid "Ad bir hücre adresine benzememeli (ör. A1, R, C)."
-msgstr "The name must not look like a cell address (e.g. A1, R, C)."
+msgstr "Der Name darf nicht wie eine Zelladresse aussehen (z. B. A1, R, C)."
 
 msgid "Ad bir hücre adresine benzememeli (ör. R1C1)."
-msgstr "The name must not look like a cell address (e.g. R1C1)."
+msgstr "Der Name darf nicht wie eine Zelladresse aussehen (z. B. R1C1)."
 
 msgid "“{}” adı bir aralık göstermiyor."
-msgstr "The name “{}” doesn't refer to a range."
+msgstr "Der Name „{}“ bezeichnet keinen Bereich."
 
 msgid "“{}” adı seçime verildi."
-msgstr "The selection was named “{}”."
+msgstr "Die Auswahl heißt jetzt „{}“."
 
 msgid "Kitap"
-msgstr "Workbook"
+msgstr "Arbeitsmappe"
 
 msgid "Başvuruda hata: {}"
-msgstr "Error in the reference: {}"
+msgstr "Fehler im Bezug: {}"
 
 msgid "“{}” adı bu kapsamda zaten var."
-msgstr "The name “{}” already exists in this scope."
+msgstr "Der Name „{}“ existiert in diesem Gültigkeitsbereich bereits."
 
 msgid "Bu ad bir aralık göstermiyor."
-msgstr "This name doesn't refer to a range."
+msgstr "Dieser Name bezeichnet keinen Bereich."
 
 msgid "Sayfa boş; yazdırılacak bir şey yok."
-msgstr "The sheet is empty; there is nothing to print."
+msgstr "Das Blatt ist leer; es gibt nichts zu drucken."
+
+msgid "Yazdırma alanı kaldırıldı; dolu hücrelerin hepsi yazdırılır."
+msgstr "Druckbereich entfernt; alle gefüllten Zellen werden gedruckt."
+
+msgid "Seçili satırlar her sayfanın başında yinelenecek."
+msgstr "Die ausgewählten Zeilen werden oben auf jeder Seite wiederholt."
+
+msgid "Bir sayfaya sığsın"
+msgstr "Auf eine Seite anpassen"
+
+msgid "Sütunlar sığsın"
+msgstr "Spalten anpassen"
+
+msgid "Satırlar sığsın"
+msgstr "Zeilen anpassen"
+
+msgid "{}×{} sayfa"
+msgstr "{}×{} Seiten"
 
 msgid "{} eşleşme"
-msgstr "{} matches"
+msgstr "{} Treffer"
 
 msgid "“{}” bulunamadı."
-msgstr "“{}” not found."
+msgstr "„{}“ nicht gefunden."
 
 msgid " {} hücre değiştirilemedi ({})."
-msgstr " {} cells could not be changed ({})."
+msgstr " {} Zellen konnten nicht geändert werden ({})."
 
 msgid "{} hücrede değiştirildi.{} Geri al ile dönülür."
-msgstr "Replaced in {} cells.{} Use Undo to go back."
+msgstr "In {} Zellen ersetzt.{} Mit Rückgängig zurücknehmen."
 
 msgid "bir tam sayı"
-msgstr "a whole number"
+msgstr "eine ganze Zahl"
 
 msgid "bir sayı"
-msgstr "a number"
+msgstr "eine Zahl"
 
 msgid "bir tarih"
-msgstr "a date"
+msgstr "ein Datum"
 
 msgid "bir saat"
-msgstr "a time"
+msgstr "eine Uhrzeit"
 
 msgid "uzunlukta bir metin"
-msgstr "characters of text"
+msgstr "Textlänge in Zeichen"
 
 msgid "Listedeki değerlerden birini girin."
-msgstr "Enter one of the values on the list."
+msgstr "Geben Sie einen der Werte aus der Liste ein."
 
 msgid "Değer, kuralın formülünü sağlamıyor."
-msgstr "The value doesn't satisfy the rule's formula."
+msgstr "Der Wert erfüllt die Formel der Regel nicht."
 
 msgid "{} ile {} dışında"
-msgstr "outside {} to {}"
+msgstr "außerhalb von {} bis {}"
 
 msgid "{} değerine eşit"
-msgstr "equal to {}"
+msgstr "gleich {}"
 
 msgid "{} değerinden farklı"
-msgstr "different from {}"
+msgstr "ungleich {}"
 
 msgid "{} değerinden büyük"
-msgstr "greater than {}"
+msgstr "größer als {}"
 
 msgid "{} değerinden küçük"
-msgstr "less than {}"
+msgstr "kleiner als {}"
 
 msgid "en az {}"
-msgstr "at least {}"
+msgstr "mindestens {}"
 
 msgid "en çok {}"
-msgstr "at most {}"
+msgstr "höchstens {}"
 
 msgid "{} ile {} arasında"
-msgstr "between {} and {}"
+msgstr "zwischen {} und {}"
 
 msgid "{} {} girin."
-msgstr "Enter: {1}, {0}."
+msgstr "Eingabe: {1}, {0}."
 
 msgid "Formülde hata: {}"
-msgstr "Error in the formula: {}"
+msgstr "Fehler in der Formel: {}"
 
 msgid "Liste değerlerinde çift tırnak kullanılamaz."
-msgstr "Double quotes can't be used in list values."
+msgstr "In Listenwerten sind keine doppelten Anführungszeichen erlaubt."
 
 msgid "Liste en çok 255 karakter olabilir; uzun listeler için bir hücre aralığı (=A1:A20) kullanın."
-msgstr "A list can have at most 255 characters; for long lists use a cell range (=A1:A20)."
+msgstr "Eine Liste darf höchstens 255 Zeichen haben; für lange Listen einen Zellbereich verwenden (=A1:A20)."
 
 msgid "“{}” bir sayı, tarih ya da formül değil."
-msgstr "“{}” is not a number, date or formula."
+msgstr "„{}“ ist keine Zahl, kein Datum und keine Formel."
 
 msgid "Bu değer hücrenin doğrulama kuralına uymuyor. {}"
-msgstr "This value breaks the validation rule of the cell. {}"
+msgstr "Dieser Wert verletzt die Überprüfungsregel der Zelle. {}"
 
 msgid "Uyarı — {}"
-msgstr "Warning — {}"
+msgstr "Warnung — {}"
 
 msgid "Doğrulama kuralına uymayan hücre yok."
-msgstr "No cells break the validation rule."
+msgstr "Keine Zelle verletzt die Überprüfungsregel."
 
 msgid "Liste için değerleri (; ile ayırarak) ya da bir aralık (=A1:A10) girin."
-msgstr "Enter the values for the list (separated by ;) or a range (=A1:A10)."
+msgstr "Geben Sie die Werte der Liste (mit ; getrennt) oder einen Bereich (=A1:A10) ein."
 
 msgid "Özel kural için bir formül girin."
-msgstr "Enter a formula for the custom rule."
+msgstr "Geben Sie für die eigene Regel eine Formel ein."
 
 msgid "Bir değer girin."
-msgstr "Enter a value."
+msgstr "Geben Sie einen Wert ein."
 
 msgid "“Arasında” için en büyük değeri de girin."
-msgstr "For “between”, enter the largest value too."
+msgstr "Geben Sie für „zwischen“ auch den größten Wert ein."
 
 msgid "Seçimdeki doğrulama kuralları kaldırıldı."
-msgstr "The validation rules in the selection were removed."
+msgstr "Die Überprüfungsregeln in der Auswahl wurden entfernt."
 
 msgid "Kapanmamış tırnak"
-msgstr "Unclosed quote"
+msgstr "Nicht geschlossenes Anführungszeichen"
 
 msgid "Kapanmamış sayfa adı"
-msgstr "Unclosed sheet name"
+msgstr "Nicht geschlossener Blattname"
 
 msgid "Sayfa adından sonra ! bekleniyordu"
-msgstr "! was expected after the sheet name"
+msgstr "Nach dem Blattnamen wurde ! erwartet"
 
 msgid "Bilinmeyen hata değeri {}"
-msgstr "Unknown error value {}"
+msgstr "Unbekannter Fehlerwert {}"
 
 msgid "Sayı okunamadı: {}"
-msgstr "Could not read the number: {}"
+msgstr "Zahl nicht lesbar: {}"
 
 msgid "Beklenmeyen karakter: {}"
-msgstr "Unexpected character: {}"
+msgstr "Unerwartetes Zeichen: {}"
 
 msgid "Kapanmamış parantez"
-msgstr "Unclosed parenthesis"
+msgstr "Nicht geschlossene Klammer"
 
 msgid "{} işlevinde kapanmamış parantez"
-msgstr "Unclosed parenthesis in function {}"
+msgstr "Nicht geschlossene Klammer in der Funktion {}"
 
 msgid "Beklenmeyen öğe: {}"
-msgstr "Unexpected item: {}"
+msgstr "Unerwartetes Element: {}"
 
 msgid "Formül eksik"
-msgstr "The formula is incomplete"
+msgstr "Die Formel ist unvollständig"
 
 msgid "Fazladan öğe: {}"
-msgstr "Extra item: {}"
-
-msgid "Ocak"
-msgstr "January"
-
-msgid "Mart"
-msgstr "March"
-
-msgid "Nisan"
-msgstr "April"
+msgstr "Überzähliges Element: {}"
 
 msgid "Mayıs"
-msgstr "May"
+msgstr "Mai"
 
 msgid "Haziran"
-msgstr "June"
+msgstr "Juni"
 
 msgid "Temmuz"
-msgstr "July"
+msgstr "Juli"
 
 msgid "Ağustos"
 msgstr "August"
@@ -4884,976 +4926,1003 @@ msgid "Eylül"
 msgstr "September"
 
 msgid "Ekim"
-msgstr "October"
+msgstr "Oktober"
 
 msgid "Kasım"
 msgstr "November"
 
 msgid "Aralık"
-msgstr "December"
+msgstr "Dezember"
 
 msgid "Pazartesi"
-msgstr "Monday"
+msgstr "Montag"
 
 msgid "Salı"
-msgstr "Tuesday"
+msgstr "Dienstag"
 
 msgid "Çarşamba"
-msgstr "Wednesday"
+msgstr "Mittwoch"
 
 msgid "Perşembe"
-msgstr "Thursday"
+msgstr "Donnerstag"
 
 msgid "Cuma"
-msgstr "Friday"
+msgstr "Freitag"
 
 msgid "Cumartesi"
-msgstr "Saturday"
+msgstr "Samstag"
 
 msgid "Pazar"
-msgstr "Sunday"
+msgstr "Sonntag"
 
 msgid "Değişecek hücre sayı içermeli."
-msgstr "The changing cell must contain a number."
+msgstr "Die veränderbare Zelle muss eine Zahl enthalten."
 
 msgid "Hedef hücre sayı vermiyor."
-msgstr "The goal cell doesn't give a number."
+msgstr "Die Zielzelle ergibt keine Zahl."
 
 msgid "Çözüm bulunamadı: hedef değere ulaşan bir giriş değeri yok gibi görünüyor."
-msgstr "No solution found: there seems to be no input value that reaches the goal."
+msgstr "Keine Lösung gefunden: Es scheint keinen Eingabewert zu geben, der den Zielwert erreicht."
 
 msgid "Çözüm bulunamadı."
-msgstr "No solution found."
+msgstr "Keine Lösung gefunden."
 
 msgid "Hedef hücre geçerli bir adres değil (ör. C10)."
-msgstr "The goal cell is not a valid address (e.g. C10)."
+msgstr "Die Zielzelle ist keine gültige Adresse (z. B. C10)."
 
 msgid "Değişecek hücre geçerli bir adres değil (ör. B2)."
-msgstr "The changing cell is not a valid address (e.g. B2)."
+msgstr "Die veränderbare Zelle ist keine gültige Adresse (z. B. B2)."
 
 msgid "Hedef değer bir sayı olmalı."
-msgstr "The goal value must be a number."
+msgstr "Der Zielwert muss eine Zahl sein."
 
 msgid "Hedef hücre bir formül içermeli."
-msgstr "The goal cell must contain a formula."
+msgstr "Die Zielzelle muss eine Formel enthalten."
 
 msgid "Değişecek hücre formül değil, bir sayı içermeli."
-msgstr "The changing cell must contain a number, not a formula."
+msgstr "Die veränderbare Zelle muss eine Zahl enthalten, keine Formel."
 
 msgid "Çözüm bulundu: {} = {} ({} = {}). Geri al ile eski değere dönülür."
-msgstr "Solution found: {} = {} ({} = {}). Use Undo to return to the old value."
+msgstr "Lösung gefunden: {} = {} ({} = {}). Mit Rückgängig zum alten Wert zurück."
 
 msgid "Konum tek satır ya da tek sütun olmalı."
-msgstr "The location must be a single row or a single column."
+msgstr "Die Position muss eine einzelne Zeile oder Spalte sein."
 
 msgid "Tek hücreye tek satır ya da tek sütunluk veri verilmeli."
-msgstr "A single cell needs data of a single row or a single column."
+msgstr "Eine einzelne Zelle braucht Daten aus einer einzelnen Zeile oder Spalte."
 
 msgid "Konumdaki hücre sayısı verinin satır ya da sütun sayısına eşit olmalı."
-msgstr "The number of cells in the location must equal the number of rows or columns of the data."
+msgstr "Die Anzahl der Zellen der Position muss der Zeilen- oder Spaltenzahl der Daten entsprechen."
 
 msgid "Mini grafik bulunamadı."
-msgstr "Sparkline not found."
+msgstr "Sparkline nicht gefunden."
 
 msgid "Veri aralığı geçerli değil (ör. B2:F7)."
-msgstr "The data range is not valid (e.g. B2:F7)."
+msgstr "Der Datenbereich ist ungültig (z. B. B2:F7)."
 
 msgid "Konum geçerli değil (ör. G2:G7)."
-msgstr "The location is not valid (e.g. G2:G7)."
+msgstr "Die Position ist ungültig (z. B. G2:G7)."
 
 msgid "Seçimde mini grafik yok."
-msgstr "There are no sparklines in the selection."
+msgstr "Die Auswahl enthält keine Sparklines."
 
 msgid "{} mini grafik kaldırıldı."
-msgstr "{} sparklines removed."
+msgstr "{} Sparklines entfernt."
 
 msgid "Ortalama: {}    Sayı: {}    Toplam: {}"
-msgstr "Average: {}    Count: {}    Sum: {}"
+msgstr "Mittelwert: {}    Anzahl: {}    Summe: {}"
 
 msgid "Sayı: {}"
-msgstr "Count: {}"
+msgstr "Anzahl: {}"
 
 msgid "Bağlantı: {}"
 msgstr "Link: {}"
 
 msgid "Silmek için eklediğiniz bir grafiğe ya da resme dokunun."
-msgstr "To delete, touch a chart or picture you added."
+msgstr "Tippen Sie zum Löschen auf ein eingefügtes Diagramm oder Bild."
 
 msgid "Birleştirildi; yalnız sol üst hücrenin değeri kaldı ({} değer silindi)."
-msgstr "Merged; only the value of the top left cell was kept ({} values deleted)."
+msgstr "Verbunden; nur der Wert der Zelle oben links blieb erhalten ({} Werte gelöscht)."
 
 msgid "Birleştirilmiş hücre içeren aralık sıralanamaz."
-msgstr "A range with merged cells can't be sorted."
+msgstr "Ein Bereich mit verbundenen Zellen kann nicht sortiert werden."
 
 msgid "Sayıları toplar: TOPLA(A1:A10)"
-msgstr "Adds numbers: TOPLA(A1:A10)"
+msgstr "Addiert Zahlen: SUM(A1:A10)"
 
 msgid "Ölçüte uyanları toplar: ETOPLA(A:A;\">50\")"
-msgstr "Adds values that match a criterion: ETOPLA(A:A;\">50\")"
+msgstr "Addiert Werte, die ein Kriterium erfüllen: SUMIF(A:A;\">50\")"
 
 msgid "Birden çok ölçüte uyanları toplar"
-msgstr "Adds values that match several criteria"
+msgstr "Addiert Werte, die mehrere Kriterien erfüllen"
 
 msgid "Sayıları çarpar"
-msgstr "Multiplies numbers"
+msgstr "Multipliziert Zahlen"
 
 msgid "Aralıkları çarpıp toplar"
-msgstr "Multiplies ranges and adds the products"
+msgstr "Multipliziert Bereiche und addiert die Produkte"
 
 msgid "Belirtilen basamağa yuvarlar: YUVARLA(A1;2)"
-msgstr "Rounds to the given number of digits: YUVARLA(A1;2)"
+msgstr "Rundet auf die angegebene Stellenzahl: ROUND(A1;2)"
 
 msgid "Yukarı yuvarlar"
-msgstr "Rounds up"
+msgstr "Rundet auf"
 
 msgid "Aşağı yuvarlar"
-msgstr "Rounds down"
+msgstr "Rundet ab"
 
 msgid "Aşağıdaki tam sayıya indirir"
-msgstr "Rounds down to an integer"
+msgstr "Rundet auf die nächstkleinere ganze Zahl ab"
 
 msgid "Mutlak değer"
-msgstr "Absolute value"
+msgstr "Absolutwert"
 
 msgid "Karekök"
-msgstr "Square root"
+msgstr "Quadratwurzel"
 
 msgid "Üs alır: KUVVET(2;10)"
-msgstr "Raises to a power: KUVVET(2;10)"
+msgstr "Potenziert: POWER(2;10)"
 
 msgid "Bölümden kalan"
-msgstr "Remainder of a division"
+msgstr "Rest einer Division"
 
 msgid "π sayısı"
-msgstr "The number π"
+msgstr "Die Zahl π"
 
 msgid "En büyük ortak bölen"
-msgstr "Greatest common divisor"
+msgstr "Größter gemeinsamer Teiler"
 
 msgid "En küçük ortak kat"
-msgstr "Least common multiple"
+msgstr "Kleinstes gemeinsames Vielfaches"
 
 msgid "Faktöriyel"
-msgstr "Factorial"
+msgstr "Fakultät"
 
 msgid "İki sayı arasında rastgele tam sayı"
-msgstr "Random integer between two numbers"
+msgstr "Zufällige ganze Zahl zwischen zwei Zahlen"
 
 msgid "Aritmetik ortalama"
-msgstr "Arithmetic mean"
+msgstr "Arithmetisches Mittel"
 
 msgid "Ölçüte uyanların ortalaması"
-msgstr "Average of values that match a criterion"
+msgstr "Mittelwert der Werte, die ein Kriterium erfüllen"
 
 msgid "En küçük değer"
-msgstr "Smallest value"
+msgstr "Kleinster Wert"
 
 msgid "En büyük değer"
-msgstr "Largest value"
+msgstr "Größter Wert"
 
 msgid "Sayı içeren hücreleri sayar"
-msgstr "Counts cells that contain numbers"
+msgstr "Zählt Zellen mit Zahlen"
 
 msgid "Dolu hücreleri sayar"
-msgstr "Counts non-empty cells"
+msgstr "Zählt nicht leere Zellen"
 
 msgid "Boş hücreleri sayar"
-msgstr "Counts empty cells"
+msgstr "Zählt leere Zellen"
 
 msgid "Ölçüte uyan hücreleri sayar: EĞERSAY(B:B;\">=50\")"
-msgstr "Counts cells that match a criterion: EĞERSAY(B:B;\">=50\")"
+msgstr "Zählt Zellen, die ein Kriterium erfüllen: COUNTIF(B:B;\">=50\")"
 
 msgid "Birden çok ölçüte uyanları sayar"
-msgstr "Counts cells that match several criteria"
+msgstr "Zählt Zellen, die mehrere Kriterien erfüllen"
 
 msgid "Ortanca (medyan)"
 msgstr "Median"
 
 msgid "En sık geçen değer (mod)"
-msgstr "Most frequent value (mode)"
+msgstr "Häufigster Wert (Modus)"
 
 msgid "Örnek standart sapma"
-msgstr "Sample standard deviation"
+msgstr "Standardabweichung der Stichprobe"
 
 msgid "Örnek varyans"
-msgstr "Sample variance"
+msgstr "Varianz der Stichprobe"
 
 msgid "Değerin sıralamadaki yeri"
-msgstr "Rank of a value"
+msgstr "Rang eines Werts"
 
 msgid "k. en büyük değer"
-msgstr "k-th largest value"
+msgstr "k-größter Wert"
 
 msgid "k. en küçük değer"
-msgstr "k-th smallest value"
+msgstr "k-kleinster Wert"
 
 msgid "Koşula göre iki değerden birini verir: EĞER(A1>=50;\"Geçti\";\"Kaldı\")"
-msgstr "Gives one of two values by a condition: EĞER(A1>=50;\"Pass\";\"Fail\")"
+msgstr "Liefert je nach Bedingung einen von zwei Werten: IF(A1>=50;\"Bestanden\";\"Nicht bestanden\")"
 
 msgid "Sırayla koşulları dener"
-msgstr "Tries conditions in order"
+msgstr "Prüft Bedingungen der Reihe nach"
 
 msgid "Hepsi doğruysa DOĞRU"
-msgstr "DOĞRU (true) if all are true"
+msgstr "TRUE, wenn alle wahr sind"
 
 msgid "Biri doğruysa DOĞRU"
-msgstr "DOĞRU (true) if any is true"
+msgstr "TRUE, wenn mindestens eine wahr ist"
 
 msgid "Tersini verir"
-msgstr "Gives the opposite"
+msgstr "Kehrt den Wert um"
 
 msgid "Hata varsa başka değer verir"
-msgstr "Gives another value if there is an error"
+msgstr "Liefert bei einem Fehler einen anderen Wert"
 
 msgid "Hücre boşsa DOĞRU"
-msgstr "DOĞRU (true) if the cell is empty"
+msgstr "TRUE, wenn die Zelle leer ist"
 
 msgid "Değer sayıysa DOĞRU"
-msgstr "DOĞRU (true) if the value is a number"
+msgstr "TRUE, wenn der Wert eine Zahl ist"
 
 msgid "Değer metinse DOĞRU"
-msgstr "DOĞRU (true) if the value is text"
+msgstr "TRUE, wenn der Wert Text ist"
 
 msgid "Değer hataysa DOĞRU"
-msgstr "DOĞRU (true) if the value is an error"
+msgstr "TRUE, wenn der Wert ein Fehler ist"
 
 msgid "Metinleri birleştirir"
-msgstr "Joins texts"
+msgstr "Verbindet Texte"
 
 msgid "Ayırıcıyla birleştirir"
-msgstr "Joins texts with a separator"
+msgstr "Verbindet Texte mit Trennzeichen"
 
 msgid "Soldan karakter alır"
-msgstr "Takes characters from the left"
+msgstr "Zeichen von links"
 
 msgid "Sağdan karakter alır"
-msgstr "Takes characters from the right"
+msgstr "Zeichen von rechts"
 
 msgid "Ortadan karakter alır"
-msgstr "Takes characters from the middle"
+msgstr "Zeichen aus der Mitte"
 
 msgid "Karakter sayısı"
-msgstr "Number of characters"
+msgstr "Anzahl der Zeichen"
 
 msgid "Büyük harfe çevirir"
-msgstr "Converts to upper case"
+msgstr "Wandelt in Großbuchstaben um"
 
 msgid "Küçük harfe çevirir"
-msgstr "Converts to lower case"
+msgstr "Wandelt in Kleinbuchstaben um"
 
 msgid "Sözcüklerin ilk harfini büyütür"
-msgstr "Capitalises the first letter of each word"
+msgstr "Schreibt den ersten Buchstaben jedes Worts groß"
 
 msgid "Fazla boşlukları siler"
-msgstr "Removes extra spaces"
+msgstr "Entfernt überflüssige Leerzeichen"
 
 msgid "Metnin bir parçasını değiştirir"
-msgstr "Replaces part of a text"
+msgstr "Ersetzt einen Teil eines Texts"
 
 msgid "Metin içinde arar (harf duyarlı)"
-msgstr "Searches in a text (case-sensitive)"
+msgstr "Sucht im Text (Groß-/Kleinschreibung beachten)"
 
 msgid "Metin içinde arar"
-msgstr "Searches in a text"
+msgstr "Sucht im Text"
 
 msgid "Sayıyı biçimli metne çevirir: METNEÇEVİR(A1;\"gg.aa.yyyy\")"
-msgstr "Converts a number to formatted text: METNEÇEVİR(A1;\"gg.aa.yyyy\")"
+msgstr "Wandelt eine Zahl in formatierten Text um: TEXT(A1;\"dd.mm.yyyy\")"
 
 msgid "Metni sayıya çevirir"
-msgstr "Converts text to a number"
+msgstr "Wandelt Text in eine Zahl um"
 
 msgid "Metni tekrarlar"
-msgstr "Repeats a text"
+msgstr "Wiederholt einen Text"
 
 msgid "Bugünün tarihi"
-msgstr "Today's date"
+msgstr "Heutiges Datum"
 
 msgid "Şimdiki tarih ve saat"
-msgstr "Current date and time"
+msgstr "Aktuelles Datum und Uhrzeit"
 
 msgid "Yıl, ay, günden tarih: TARİH(2026;12;4)"
-msgstr "Date from year, month, day: TARİH(2026;12;4)"
+msgstr "Datum aus Jahr, Monat, Tag: DATE(2026;12;4)"
 
 msgid "Tarihin yılı"
-msgstr "Year of a date"
+msgstr "Jahr eines Datums"
 
 msgid "Tarihin ayı"
-msgstr "Month of a date"
+msgstr "Monat eines Datums"
 
 msgid "Tarihin günü"
-msgstr "Day of a date"
+msgstr "Tag eines Datums"
 
 msgid "Haftanın kaçıncı günü"
-msgstr "Day of the week as a number"
+msgstr "Wochentag als Zahl"
 
 msgid "İki tarih arası: ETARİHLİ(A1;B1;\"Y\")"
-msgstr "Time between two dates: ETARİHLİ(A1;B1;\"Y\")"
+msgstr "Zeit zwischen zwei Daten: DATEDIF(A1;B1;\"Y\")"
 
 msgid "İki tarih arasındaki gün"
-msgstr "Days between two dates"
+msgstr "Tage zwischen zwei Daten"
 
 msgid "Ay ekler"
-msgstr "Adds months"
+msgstr "Addiert Monate"
 
 msgid "İş günü sayısı"
-msgstr "Number of working days"
+msgstr "Anzahl der Arbeitstage"
 
 msgid "Saat, dakika, saniyeden saat"
-msgstr "Time from hours, minutes, seconds"
+msgstr "Uhrzeit aus Stunden, Minuten, Sekunden"
 
 msgid "Saati verir"
-msgstr "Gives the hour"
+msgstr "Liefert die Stunde"
 
 msgid "Dakikayı verir"
-msgstr "Gives the minute"
+msgstr "Liefert die Minute"
 
 msgid "İlk sütunda arayıp yandaki değeri verir: DÜŞEYARA(A2;D:E;2;YANLIŞ)"
-msgstr "Looks in the first column and gives the value beside it: DÜŞEYARA(A2;D:E;2;YANLIŞ)"
+msgstr "Sucht in der ersten Spalte und liefert den Wert daneben: VLOOKUP(A2;D:E;2;FALSE)"
 
 msgid "İlk satırda arar"
-msgstr "Looks in the first row"
+msgstr "Sucht in der ersten Zeile"
 
 msgid "Bir aralıkta arayıp diğerinden verir"
-msgstr "Looks in one range and gives the value from another"
+msgstr "Sucht in einem Bereich und liefert den Wert aus einem anderen"
 
 msgid "Aralıktaki konumun değeri"
-msgstr "Value at a position in a range"
+msgstr "Wert an einer Position im Bereich"
 
 msgid "Değerin aralıktaki sırası"
-msgstr "Position of a value in a range"
+msgstr "Position eines Werts im Bereich"
 
 msgid "Listeden seçer"
-msgstr "Chooses from a list"
+msgstr "Wählt aus einer Liste"
 
 msgid "Yaklaşık arama"
-msgstr "Approximate lookup"
+msgstr "Ungefähre Suche"
 
 msgid "Satır numarası"
-msgstr "Row number"
+msgstr "Zeilennummer"
 
 msgid "Sütun numarası"
-msgstr "Column number"
+msgstr "Spaltennummer"
 
 msgid "Aralıktaki satır sayısı"
-msgstr "Number of rows in a range"
+msgstr "Anzahl der Zeilen im Bereich"
 
 msgid "Sayfa adı boş olamaz."
-msgstr "The sheet name can't be empty."
+msgstr "Der Blattname darf nicht leer sein."
 
 msgid "Sayfa adı en çok 31 karakter olabilir."
-msgstr "The sheet name can have at most 31 characters."
+msgstr "Der Blattname darf höchstens 31 Zeichen haben."
 
 msgid "Sayfa adında [ ] : * ? / \\ olamaz."
-msgstr "A sheet name can't contain [ ] : * ? / \\."
+msgstr "Ein Blattname darf [ ] : * ? / \\ nicht enthalten."
 
 msgid "Bu adda bir sayfa zaten var."
-msgstr "There is already a sheet with this name."
+msgstr "Es gibt bereits ein Blatt mit diesem Namen."
 
 msgid "“{}” adında sayfa yok."
-msgstr "There is no sheet named “{}”."
+msgstr "Es gibt kein Blatt namens „{}“."
 
 msgid "“{}” geçerli bir hücre adresi değil (ör. B7 ya da A1:C5)."
-msgstr "“{}” is not a valid cell address (e.g. B7 or A1:C5)."
+msgstr "„{}“ ist keine gültige Zelladresse (z. B. B7 oder A1:C5)."
 
 msgid "Sayfa: {}. Etkin hücre: {}. Seçim: {}.\n"
-msgstr "Sheet: {}. Active cell: {}. Selection: {}.\n"
+msgstr "Blatt: {}. Aktive Zelle: {}. Auswahl: {}.\n"
 
 msgid "(Sayfa boş.)"
-msgstr "(The sheet is empty.)"
+msgstr "(Das Blatt ist leer.)"
 
 msgid "(Tablo daha büyük: dolu alan A1:{}; yalnız başı gösterildi.)\n"
-msgstr "(The table is larger: filled area A1:{}; only the beginning is shown.)\n"
+msgstr "(Die Tabelle ist größer: gefüllter Bereich A1:{}; nur der Anfang wird gezeigt.)\n"
 
 msgid "Yanıt bir formül değil."
-msgstr "The answer is not a formula."
+msgstr "Die Antwort ist keine Formel."
 
 msgid "Adsız kitap.xlsx"
-msgstr "Untitled workbook.xlsx"
+msgstr "Unbenannte Arbeitsmappe.xlsx"
 
 msgid "Bu çalışma kitabı parolayla şifreli; parolalı Excel dosyaları henüz açılamıyor."
-msgstr "This workbook is encrypted with a password; password-protected Excel files can't be opened yet."
+msgstr "Diese Arbeitsmappe ist mit einem Passwort verschlüsselt; Excel-Dateien mit Passwort können noch nicht geöffnet werden."
 
 msgid "CSV yalnız etkin sayfanın görünen değerlerini saklar (formül, biçim ve diğer sayfalar yok)"
-msgstr "CSV only stores the displayed values of the active sheet (no formulas, formats or other sheets)"
+msgstr "CSV speichert nur die angezeigten Werte des aktiven Blatts (keine Formeln, Formate oder andere Blätter)"
 
 msgid "ODS'ye aktarılmayanlar: {}"
-msgstr "Not transferred to ODS: {}"
+msgstr "Nicht nach ODS übertragen: {}"
 
 msgid "Kaydedildi. {}."
-msgstr "Saved. {}."
+msgstr "Gespeichert. {}."
+
+msgid "Sayfa{}"
+msgstr "Tabelle{}"
 
 msgid "Grafik için sayı içeren bir aralık seçin."
-msgstr "Select a range with numbers for the chart."
+msgstr "Wählen Sie für das Diagramm einen Bereich mit Zahlen."
 
 msgid "Grafik en çok 2000 satır ve 60 sütundan çizilir."
-msgstr "A chart is drawn from at most 2000 rows and 60 columns."
+msgstr "Ein Diagramm wird aus höchstens 2000 Zeilen und 60 Spalten gezeichnet."
 
 msgid "Resim açılamadı (PNG, JPEG, GIF ya da BMP olmalı)."
-msgstr "Could not open the picture (it must be PNG, JPEG, GIF or BMP)."
+msgstr "Das Bild konnte nicht geöffnet werden (es muss PNG, JPEG, GIF oder BMP sein)."
 
 msgid "XML okunamadı: {}"
-msgstr "Could not read the XML: {}"
+msgstr "XML konnte nicht gelesen werden: {}"
 
 msgid "ODS paketi açılamadı: {}"
-msgstr "Could not open the ODS package: {}"
+msgstr "Das ODS-Paket konnte nicht geöffnet werden: {}"
 
 msgid "Bu ODS dosyası parolayla şifreli; parolalı ODS dosyaları henüz açılamıyor."
-msgstr "This ODS file is encrypted with a password; password-protected ODS files can't be opened yet."
+msgstr "Diese ODS-Datei ist mit einem Passwort verschlüsselt; ODS-Dateien mit Passwort können noch nicht geöffnet werden."
 
 msgid "Hesap tablosu gövdesi yok"
-msgstr "There is no spreadsheet body"
+msgstr "Kein Tabelleninhalt vorhanden"
+
+msgid "Sayfa"
+msgstr "Seite"
 
 msgid "Dosyada sayfa yok."
-msgstr "There are no sheets in the file."
+msgstr "Die Datei enthält keine Blätter."
 
 msgid "{} formül çözülemedi; son hesaplanan değerleri gösteriliyor"
-msgstr "{} formulas could not be worked out; their last calculated values are shown"
+msgstr "{} Formeln konnten nicht berechnet werden; ihre zuletzt berechneten Werte werden gezeigt"
 
 msgid "grafik ve resimler gösterilmiyor"
-msgstr "charts and pictures are not shown"
+msgstr "Diagramme und Bilder werden nicht gezeigt"
+
+msgid "grafikler"
+msgstr "Diagramme"
 
 msgid "resim ve şekiller"
-msgstr "pictures and shapes"
+msgstr "Bilder und Formen"
 
 msgid "koşullu biçim"
-msgstr "conditional formatting"
+msgstr "bedingte Formatierung"
 
 msgid "veri doğrulama"
-msgstr "data validation"
+msgstr "Datenüberprüfung"
 
 msgid "pivot tablolar (değerleri kalır)"
-msgstr "pivot tables (their values stay)"
+msgstr "Pivot-Tabellen (ihre Werte bleiben)"
 
 msgid "mini grafikler"
-msgstr "sparklines"
+msgstr "Sparklines"
 
 msgid "süzgeç"
-msgstr "filter"
+msgstr "Filter"
 
 msgid "desen/degrade dolgular (düz renge çevrildi)"
-msgstr "pattern/gradient fills (turned into a plain colour)"
+msgstr "Muster-/Verlaufsfüllungen (in einfache Farbe umgewandelt)"
 
 msgid "Sütun {}"
-msgstr "Column {}"
+msgstr "Spalte {}"
 
 msgid "En az bir değer alanı seçin."
-msgstr "Choose at least one value field."
+msgstr "Wählen Sie mindestens ein Wertfeld."
 
 msgid "Pivot tablonun kaynak sayfası bulunamadı."
-msgstr "The source sheet of the pivot table was not found."
+msgstr "Das Quellblatt der Pivot-Tabelle wurde nicht gefunden."
 
 msgid "Genel Toplam"
-msgstr "Grand Total"
+msgstr "Gesamtergebnis"
 
 msgid "{} Toplam"
-msgstr "{} Total"
+msgstr "{} Ergebnis"
+
+msgid "Pivot tablo için başlık satırı olan, en az iki satırlık bir veri alanı seçin."
+msgstr "Wählen Sie für eine Pivot-Tabelle einen Datenbereich mit Kopfzeile und mindestens zwei Zeilen."
+
+msgid "Pivot tablo kaynağı en çok 200 sütun olabilir."
+msgstr "Die Quelle einer Pivot-Tabelle darf höchstens 200 Spalten haben."
+
+msgid "En çok iki satır alanı seçilebilir."
+msgstr "Es können höchstens zwei Zeilenfelder gewählt werden."
+
+msgid "Sütun alanı varken tek değer alanı kullanılabilir."
+msgstr "Mit einem Spaltenfeld ist nur ein Wertfeld möglich."
+
+msgid "Sütun alanı için bir satır alanı da seçin."
+msgstr "Wählen Sie zum Spaltenfeld auch ein Zeilenfeld."
+
+msgid "Kitapta pivot tablo yok."
+msgstr "Die Arbeitsmappe enthält keine Pivot-Tabelle."
 
 msgid "(Boşlar)"
-msgstr "(Blanks)"
+msgstr "(Leer)"
 
 msgid "Süzmek için veri içeren bir hücre seçin."
-msgstr "Select a cell with data to filter."
+msgstr "Wählen Sie zum Filtern eine Zelle mit Daten."
 
 msgid "Süzgeç en çok 1000 sütunluk alana konabilir."
-msgstr "A filter can cover at most 1000 columns."
+msgstr "Ein Filter kann höchstens 1000 Spalten umfassen."
 
 msgid "{} sütunu"
-msgstr "Column {}"
+msgstr "Spalte {}"
 
 msgid "Gizli satır yok."
-msgstr "There are no hidden rows."
+msgstr "Keine ausgeblendeten Zeilen."
 
 msgid "Gizli sütun yok."
-msgstr "There are no hidden columns."
+msgstr "Keine ausgeblendeten Spalten."
 
 msgid "Sayfadaki tüm gizli satırlar açıldı."
-msgstr "All hidden rows on the sheet are shown."
+msgstr "Alle ausgeblendeten Zeilen des Blatts werden angezeigt."
 
 msgid "Sayfadaki tüm gizli sütunlar açıldı."
-msgstr "All hidden columns on the sheet are shown."
+msgstr "Alle ausgeblendeten Spalten des Blatts werden angezeigt."
 
 msgid "Sonsuz takvim"
-msgstr "Perpetual calendar"
+msgstr "Ewiger Kalender"
 
 msgid "Takvim {}"
-msgstr "Calendar {}"
+msgstr "Kalender {}"
 
 msgid "Yılı yazın ({}–{}); takvim kendiliğinden yenilenir."
-msgstr "Type the year ({}–{}); the calendar updates itself."
+msgstr "Geben Sie das Jahr ein ({}–{}); der Kalender aktualisiert sich selbst."
 
 msgid "Yıl:"
-msgstr "Year:"
+msgstr "Jahr:"
 
 msgid "Bugün:"
-msgstr "Today:"
+msgstr "Heute:"
 
 msgid "Ayı seçin (1–12); takvim kendiliğinden yenilenir."
-msgstr "Choose the month (1–12); the calendar updates itself."
+msgstr "Wählen Sie den Monat (1–12); der Kalender aktualisiert sich selbst."
 
 msgid "Hesap tablosu takvimi {}–{} yılları arasında çalışır."
-msgstr "The spreadsheet calendar works between the years {}–{}."
+msgstr "Der Tabellenkalender funktioniert zwischen den Jahren {}–{}."
 
 msgid "Sarı hücredeki yılı değiştirin; takvim yenilenir."
-msgstr "Change the year in the yellow cell; the calendar updates."
+msgstr "Ändern Sie das Jahr in der gelben Zelle; der Kalender wird aktualisiert."
 
 msgid "Sarı hücrelerdeki yılı ya da ayı değiştirin; takvim yenilenir."
-msgstr "Change the year or month in the yellow cells; the calendar updates."
+msgstr "Ändern Sie Jahr oder Monat in den gelben Zellen; der Kalender wird aktualisiert."
 
 msgid "Hücrelerdeki tarihler 1900 yılından başlar."
-msgstr "Dates in cells start from the year 1900."
+msgstr "Datumswerte in Zellen beginnen mit dem Jahr 1900."
 
 msgid "XLSX paketi okunamadı: {}"
-msgstr "Could not read the XLSX package: {}"
+msgstr "Das XLSX-Paket konnte nicht gelesen werden: {}"
 
 msgid "xl/workbook.xml yok; bu bir Excel çalışma kitabı değil"
-msgstr "no xl/workbook.xml; this is not an Excel workbook"
+msgstr "xl/workbook.xml fehlt; das ist keine Excel-Arbeitsmappe"
 
 msgid "{} sayfası bozuk: {}"
-msgstr "sheet {} is damaged: {}"
+msgstr "Blatt {} ist beschädigt: {}"
 
 msgid "{}: {} formül çözülemedi, son hesaplanan değeri kaldı"
-msgstr "{}: {} formulas could not be worked out, their last calculated values were kept"
+msgstr "{}: {} Formeln konnten nicht berechnet werden, ihre zuletzt berechneten Werte blieben erhalten"
 
 msgid "styles.xml içinde {} yok"
-msgstr "there is no {} in styles.xml"
+msgstr "In styles.xml fehlt {}"
 
 msgid "styles.xml içinde fonts yok"
-msgstr "there are no fonts in styles.xml"
+msgstr "In styles.xml fehlen die Schriften (fonts)"
 
 msgid "XLSX yazılamadı: {}"
-msgstr "Could not write XLSX: {}"
+msgstr "XLSX konnte nicht geschrieben werden: {}"
 
 msgid "Seçimde yorum yok."
-msgstr "There are no comments in the selection."
+msgstr "Die Auswahl enthält keine Kommentare."
 
 msgid "Yarın"
-msgstr "Tomorrow"
+msgstr "Morgen"
 
 msgid "Dün"
-msgstr "Yesterday"
+msgstr "Gestern"
 
 msgid "{} gün sonra"
-msgstr "in {} days"
+msgstr "in {} Tagen"
 
 msgid "{} gün önce"
-msgstr "{} days ago"
+msgstr "vor {} Tagen"
 
 msgid "Yıl {} ile {} arasında olmalı."
-msgstr "The year must be between {} and {}."
+msgstr "Das Jahr muss zwischen {} und {} liegen."
 
 msgid "UYAP evrakının içeriği (content.xml) bulunamadı"
-msgstr "The content of the UYAP document (content.xml) was not found"
+msgstr "Der Inhalt des UYAP-Dokuments (content.xml) wurde nicht gefunden"
 
 msgid "UYAP evrakı açıldı; özgün dosya değiştirilmez."
-msgstr "UYAP document opened; the original file is not changed."
+msgstr "UYAP-Dokument geöffnet; die Originaldatei wird nicht verändert."
 
 msgid " {}. Ayrıntı: Koruma sekmesi, E-imzalar."
-msgstr " {}. Details: Protection tab, E-signatures."
+msgstr " {}. Einzelheiten: Registerkarte Schutz, E-Signaturen."
 
 msgid " Gösterilemeyen: {}."
-msgstr " What can't be shown: {}."
+msgstr " Nicht darstellbar: {}."
 
 msgid "UYAP evrakının XML'i bozuk: {}"
-msgstr "The XML of the UYAP document is damaged: {}"
+msgstr "Das XML des UYAP-Dokuments ist beschädigt: {}"
 
 msgid "bu bir UYAP evrakı (UDF) değil"
-msgstr "this is not a UYAP document (UDF)"
+msgstr "Das ist kein UYAP-Dokument (UDF)"
 
 msgid "arka plan resmi"
-msgstr "background picture"
+msgstr "Hintergrundbild"
 
 msgid "tablonun fazla sütunları"
-msgstr "extra columns of the table"
+msgstr "überzählige Spalten der Tabelle"
 
 msgid "üst/alt bilgideki resim"
-msgstr "picture in the header/footer"
+msgstr "Bild in der Kopf-/Fußzeile"
 
 msgid "Resim gösterilemiyor"
-msgstr "The picture can't be shown"
+msgstr "Das Bild kann nicht gezeigt werden"
 
 msgid "“{}” geçerli bir sayfa aralığı değil (belge {} sayfa)."
-msgstr "“{}” is not a valid page range (the document has {} pages)."
+msgstr "„{}“ ist kein gültiger Seitenbereich (das Dokument hat {} Seiten)."
 
 msgid "Yazdırılacak sayfaları yazın, örneğin 1-3, 5."
-msgstr "Type the pages to print, for example 1-3, 5."
+msgstr "Geben Sie die zu druckenden Seiten ein, zum Beispiel 1-3, 5."
 
 msgid "Yazdırma sistemi (CUPS) kurulu değil."
-msgstr "The printing system (CUPS) is not installed."
+msgstr "Das Drucksystem (CUPS) ist nicht installiert."
 
 msgid "Yazıcılar aranıyor…"
-msgstr "Looking for printers…"
+msgstr "Drucker werden gesucht…"
 
 msgid "Yazıcı bulunamadı. Yazıcı ayarlarından ekleyebilir ya da PDF olarak kaydedebilirsiniz."
-msgstr "No printer found. You can add one in the printer settings or save as PDF."
+msgstr "Kein Drucker gefunden. Sie können in den Druckereinstellungen einen hinzufügen oder als PDF speichern."
 
 msgid "{} PDF olarak kaydedebilirsiniz."
-msgstr "{} You can save as PDF."
+msgstr "{} Sie können als PDF speichern."
 
 msgid "Yazdırılacak bir şey yok."
-msgstr "There is nothing to print."
+msgstr "Es gibt nichts zu drucken."
 
 msgid "Sayfalar henüz hazır değil."
-msgstr "The pages are not ready yet."
+msgstr "Die Seiten sind noch nicht bereit."
 
 msgid "Yazıcı seçilmedi."
-msgstr "No printer chosen."
+msgstr "Kein Drucker gewählt."
 
 msgid "Geçici dosya yazılamadı: {}"
-msgstr "Could not write a temporary file: {}"
+msgstr "Temporäre Datei konnte nicht geschrieben werden: {}"
 
 msgid "{} yazıcısına gönderiliyor…"
-msgstr "Sending to printer {}…"
+msgstr "Wird an Drucker {} gesendet…"
 
 msgid "Yazıcıya gönderildi: {}"
-msgstr "Sent to the printer: {}"
+msgstr "An den Drucker gesendet: {}"
 
 msgid "Yazdırılamadı: {}"
-msgstr "Could not print: {}"
+msgstr "Konnte nicht gedruckt werden: {}"
 
 msgid "Yazdırılamadı (lp çalışmadı): {}"
-msgstr "Could not print (lp did not run): {}"
+msgstr "Konnte nicht gedruckt werden (lp lief nicht): {}"
 
 msgid "PDF kaydedildi: {}"
-msgstr "PDF saved: {}"
+msgstr "PDF gespeichert: {}"
 
 msgid "PDF kaydedilemedi: {}"
-msgstr "Could not save the PDF: {}"
+msgstr "PDF konnte nicht gespeichert werden: {}"
 
 msgid "Yazıcı ayarları açılamadı."
-msgstr "Could not open the printer settings."
+msgstr "Die Druckereinstellungen konnten nicht geöffnet werden."
 
 msgid "Geri alınacak bir şey yok."
-msgstr "There is nothing to undo."
+msgstr "Es gibt nichts rückgängig zu machen."
 
 msgid "Üstteki bölüm korumalı; bu paragrafla birleştirilemez."
-msgstr "The section above is protected; it can't be merged with this paragraph."
+msgstr "Der Abschnitt darüber ist geschützt; er kann nicht mit diesem Absatz verbunden werden."
 
 msgid "Zayıf bilgisayarlar için; Türkçede hata yapabilir"
-msgstr "For weak computers; may make mistakes in Turkish"
+msgstr "Für schwache Computer; kann im Türkischen Fehler machen"
 
 msgid "Dengeli"
-msgstr "Balanced"
+msgstr "Ausgewogen"
 
 msgid "Önerilen: Türkçede iyi, tahtada kabul edilir hızda"
-msgstr "Recommended: good in Turkish, acceptable speed on a board"
+msgstr "Empfohlen: gut im Türkischen, an der Tafel annehmbar schnell"
 
 msgid "En iyi"
-msgstr "Best"
+msgstr "Am besten"
 
 msgid "En doğru; güçlü işlemci ister, yavaş olabilir"
-msgstr "Most accurate; needs a strong processor and may be slow"
+msgstr "Am genauesten; braucht einen starken Prozessor und kann langsam sein"
 
 msgid "Bilinmeyen model."
-msgstr "Unknown model."
+msgstr "Unbekanntes Modell."
 
 msgid "Ev dizini bulunamadı."
-msgstr "Home folder not found."
+msgstr "Persönlicher Ordner nicht gefunden."
 
 msgid "İndirilemedi: {}"
 msgstr "Herunterladen fehlgeschlagen: {}"
 
 msgid "İndirme durduruldu."
-msgstr "Download stopped."
+msgstr "Download angehalten."
 
 msgid "İndirme kesildi: {}"
-msgstr "Download interrupted: {}"
+msgstr "Download abgebrochen: {}"
 
 msgid "Yazılamadı: {}"
-msgstr "Could not write: {}"
+msgstr "Konnte nicht geschrieben werden: {}"
 
 msgid "İndirilen dosya bozuk (doğrulama tutmadı); yeniden deneyin."
-msgstr "The downloaded file is damaged (verification failed); try again."
+msgstr "Die heruntergeladene Datei ist beschädigt (Prüfung fehlgeschlagen); versuchen Sie es erneut."
 
 msgid "Bu bilgisayarın işlemcisi konuşmayı yazıya çevirmeyi desteklemiyor (AVX2 gerekli)."
-msgstr "This computer's processor doesn't support speech to text (AVX2 required)."
+msgstr "Der Prozessor dieses Computers unterstützt keine Spracherkennung (AVX2 erforderlich)."
 
 msgid "Ses modeli indirilmemiş: Yapay Zekâ → Ayarlar."
-msgstr "No voice model downloaded: Artificial Intelligence → Settings."
+msgstr "Kein Sprachmodell heruntergeladen: Künstliche Intelligenz → Einstellungen."
 
 msgid "Ses modeli yüklenemedi: {}"
-msgstr "Could not load the voice model: {}"
+msgstr "Das Sprachmodell konnte nicht geladen werden: {}"
 
 msgid "Durduruldu."
-msgstr "Stopped."
+msgstr "Angehalten."
 
 msgid "Yazıya çevrilemedi: {}"
-msgstr "Could not turn it into text: {}"
+msgstr "Konnte nicht in Text umgewandelt werden: {}"
 
 msgid "Özet"
 msgstr "Zusammenfassung"
 
 msgid "Yazım ve dil düzeltmesi"
-msgstr "Spelling and language correction"
+msgstr "Rechtschreib- und Sprachkorrektur"
 
 msgid "Sadeleştirilmiş metin"
-msgstr "Simplified text"
+msgstr "Vereinfachter Text"
 
 msgid "Genişletilmiş metin"
-msgstr "Expanded text"
+msgstr "Erweiterter Text"
 
 msgid "Çeviri ({})"
-msgstr "Translation ({})"
+msgstr "Übersetzung ({})"
 
 msgid "Devamı"
-msgstr "Continuation"
+msgstr "Fortsetzung"
 
 msgid "Yanıtta sunu bulunamadı; yeniden deneyin."
-msgstr "No presentation was found in the answer; try again."
+msgstr "In der Antwort wurde keine Präsentation gefunden; versuchen Sie es erneut."
 
 msgid "Yanıt geçerli bir sunu değil; yeniden deneyin."
-msgstr "The answer is not a valid presentation; try again."
+msgstr "Die Antwort ist keine gültige Präsentation; versuchen Sie es erneut."
 
 msgid "Yanıtta slayt yok; yeniden deneyin."
-msgstr "There are no slides in the answer; try again."
+msgstr "Die Antwort enthält keine Folien; versuchen Sie es erneut."
 
 msgid "İngilizce"
-msgstr "English"
+msgstr "Englisch"
 
 msgid "Almanca"
-msgstr "German"
+msgstr "Deutsch"
 
 msgid "Fransızca"
-msgstr "French"
+msgstr "Französisch"
 
 msgid "Arapça"
-msgstr "Arabic"
+msgstr "Arabisch"
 
 msgid "Rusça"
-msgstr "Russian"
+msgstr "Russisch"
 
 msgid "Türkçe"
-msgstr "Turkish"
+msgstr "Türkisch"
 
 msgid "İmlece ekle"
-msgstr "Insert at the cursor"
+msgstr "Am Cursor einfügen"
 
 msgid "Altına ekle"
-msgstr "Insert below"
+msgstr "Darunter einfügen"
 
 msgid "Hücreye koy"
-msgstr "Put in the cell"
+msgstr "In die Zelle schreiben"
 
 msgid "Sunuyu oluştur"
-msgstr "Create the presentation"
+msgstr "Präsentation erstellen"
 
 msgid "Notlara yaz"
-msgstr "Write to the notes"
+msgstr "In die Notizen schreiben"
 
 msgid "Silinemedi: {}"
-msgstr "Could not delete: {}"
+msgstr "Konnte nicht gelöscht werden: {}"
 
 msgid "Hangi dile çevrilsin?"
-msgstr "Which language should it be translated into?"
+msgstr "In welche Sprache soll übersetzt werden?"
 
 msgid "Seçim yok: istek bütün belgeye uygulanır. Ne yapılsın?"
-msgstr "Nothing selected: the request applies to the whole document. What should be done?"
+msgstr "Keine Auswahl: Die Anfrage gilt für das ganze Dokument. Was soll geschehen?"
 
 msgid "Seçili metne ne yapılsın? Ör. “maddeler hâlinde yaz”, “5 soru çıkar”, “şiir gibi yaz”."
-msgstr "What should be done with the selected text? E.g. “write as bullet points”, “make 5 questions”, “write it as a poem”."
+msgstr "Was soll mit dem ausgewählten Text geschehen? Z. B. „als Stichpunkte schreiben“, „5 Fragen erstellen“, „wie ein Gedicht schreiben“."
 
 msgid "İmleçten önce metin yok: önce birkaç cümle yazın."
-msgstr "There is no text before the cursor: write a few sentences first."
+msgstr "Vor dem Cursor steht kein Text: Schreiben Sie zuerst ein paar Sätze."
 
 msgid "Belge boş."
-msgstr "The document is empty."
+msgstr "Das Dokument ist leer."
 
 msgid "Belgeden sunu"
-msgstr "Presentation from document"
+msgstr "Präsentation aus Dokument"
 
 msgid "Belgenin içeriğinden yeni bir sunu hazırlanır ve yeni sekmede açılır. Kaç slayt olsun?"
-msgstr "A new presentation is prepared from the document and opened in a new tab. How many slides?"
+msgstr "Aus dem Inhalt des Dokuments wird eine neue Präsentation erstellt und in einer neuen Registerkarte geöffnet. Wie viele Folien?"
 
 msgid "Slayt sayısı"
-msgstr "Number of slides"
+msgstr "Anzahl der Folien"
 
 msgid "Hazırla"
-msgstr "Prepare"
+msgstr "Erstellen"
 
 msgid "Konuyu ve sınıfı yazın. Ör. “6. sınıf: Hücre ve bölünmeler”."
-msgstr "Type the topic and the grade. E.g. “Grade 6: Cells and cell division”."
+msgstr "Geben Sie Thema und Klasse ein. Z. B. „Klasse 6: Zelle und Zellteilung“."
 
 msgid "Formül yaz ({})"
-msgstr "Write formula ({})"
+msgstr "Formel schreiben ({})"
 
 msgid "Ne hesaplansın? Ör. “B, C ve D sütunlarının ortalaması”, “ortalama 50 ve üstüyse Geçti, değilse Kaldı yaz”."
-msgstr "What should be calculated? E.g. “the average of columns B, C and D”, “write Pass if the average is 50 or more, otherwise Fail”."
+msgstr "Was soll berechnet werden? Z. B. „Mittelwert der Spalten B, C und D“, „bei Mittelwert ab 50 Bestanden, sonst Nicht bestanden schreiben“."
 
 msgid "Yaz"
-msgstr "Write"
+msgstr "Schreiben"
 
 msgid "Bu slaytta yazı yok."
-msgstr "There is no text on this slide."
+msgstr "Auf dieser Folie steht kein Text."
 
 msgid "Önce metni seçin ya da imleci bir paragrafa koyun."
-msgstr "Select the text first or put the cursor in a paragraph."
+msgstr "Wählen Sie zuerst den Text aus oder setzen Sie den Cursor in einen Absatz."
 
 msgid "Seçtiğiniz içerik {} sağlayıcısına ({}) gönderilecek ve okul ağının dışına çıkacak. Öğrencilere ait kişisel verileri (ad, not, T.C. kimlik numarası…) göndermeyin (KVKK). Yerel çalışmak için Ayarlar'dan Ollama ya da Okul sunucusu seçebilirsiniz. Bu soru bu sağlayıcı için bir kez sorulur."
-msgstr "The content you chose will be sent to the provider {} ({}) and leave the school network. Don't send students' personal data (name, grades, ID number…). To work locally you can choose Ollama or School server in Settings. This question is asked once for this provider."
+msgstr "Der gewählte Inhalt wird an den Anbieter {} ({}) gesendet und verlässt das Schulnetz. Senden Sie keine personenbezogenen Daten von Schülerinnen und Schülern (Name, Noten, Ausweisnummer…). Um lokal zu arbeiten, können Sie in den Einstellungen Ollama oder Schulserver wählen. Diese Frage wird für diesen Anbieter einmal gestellt."
 
 msgid "Formül ({})"
-msgstr "Formula ({})"
+msgstr "Formel ({})"
 
 msgid "Sunu taslağı"
-msgstr "Presentation draft"
+msgstr "Entwurf der Präsentation"
 
 msgid "Konuşmacı notu"
-msgstr "Speaker note"
+msgstr "Vortragsnotiz"
 
 msgid "Önceki istek sürüyor."
-msgstr "The previous request is still running."
+msgstr "Die vorige Anfrage läuft noch."
 
 msgid "Slaytlar hazırlanıyor…"
-msgstr "Preparing slides…"
+msgstr "Folien werden erstellt…"
 
 msgid "Slaytlar hazırlanıyor… ({} slayt)"
-msgstr "Preparing slides… ({} slides)"
+msgstr "Folien werden erstellt… ({} Folien)"
 
 msgid "Yanıt boş geldi; yeniden deneyin."
-msgstr "The answer came back empty; try again."
+msgstr "Die Antwort war leer; versuchen Sie es erneut."
 
 msgid "Formül {} hücresine konur; ilk satırı değiştirebilirsiniz."
-msgstr "The formula goes into cell {}; you can change the first line."
+msgstr "Die Formel kommt in Zelle {}; die erste Zeile können Sie ändern."
 
 msgid "{}\n\nYanıt:\n{}"
-msgstr "{}\n\nAnswer:\n{}"
+msgstr "{}\n\nAntwort:\n{}"
 
 msgid "Yanıtta formül bulunamadı.\n\nYanıt:\n{}"
-msgstr "No formula was found in the answer.\n\nAnswer:\n{}"
+msgstr "In der Antwort wurde keine Formel gefunden.\n\nAntwort:\n{}"
 
 msgid "{} slayt (başlık slaytıyla). “Sunuyu oluştur” yeni sekmede açar; konuşmacı notları da yazılır."
-msgstr "{} slides (with the title slide). “Create the presentation” opens it in a new tab; speaker notes are written too."
+msgstr "{} Folien (mit Titelfolie). „Präsentation erstellen“ öffnet sie in einer neuen Registerkarte; Vortragsnotizen werden ebenfalls geschrieben."
 
 msgid "Metni pencerede düzeltebilirsiniz; eylem düzeltilmiş hâli kullanır."
-msgstr "You can correct the text in the window; the action uses the corrected version."
+msgstr "Sie können den Text im Fenster korrigieren; die Aktion verwendet die korrigierte Fassung."
 
 msgid "Panoya kopyalandı."
-msgstr "Copied to the clipboard."
+msgstr "In die Zwischenablage kopiert."
 
 msgid "Açık tablo: {}"
-msgstr "Open table: {}"
+msgstr "Geöffnete Tabelle: {}"
 
 msgid "Açık sunu: {}"
-msgstr "Open presentation: {}"
+msgstr "Geöffnete Präsentation: {}"
 
 msgid "Açık belge: {}"
-msgstr "Open document: {}"
+msgstr "Geöffnetes Dokument: {}"
 
 msgid "hesap tablosu"
-msgstr "spreadsheet"
+msgstr "Tabelle"
 
 msgid "metin belgesi"
-msgstr "text document"
+msgstr "Textdokument"
 
 msgid "Belgeye eklendi."
-msgstr "Added to the document."
+msgstr "Zum Dokument hinzugefügt."
 
 msgid "Dikte için önce aşağıdan bir ses modeli indirin (bir kez; sonra internetsiz çalışır)."
-msgstr "For dictation, first download a voice model below (once; it then works without the internet)."
+msgstr "Laden Sie für das Diktat zuerst unten ein Sprachmodell herunter (einmalig; danach geht es ohne Internet)."
 
 msgid "Dinliyorum… konuşun"
-msgstr "Listening… speak"
+msgstr "Ich höre zu… sprechen Sie"
 
 msgid "Dinliyorum… {}:{}"
-msgstr "Listening… {}:{}"
+msgstr "Ich höre zu… {}:{}"
 
 msgid "Ses duyulmadı. Mikrofon açık mı? Ses düzeyini Kontrol Merkezi'nden denetleyin."
-msgstr "No sound heard. Is the microphone on? Check the sound level in the Control Centre."
+msgstr "Nichts zu hören. Ist das Mikrofon an? Prüfen Sie den Pegel im Kontrollzentrum."
 
 msgid "Yazıya çevriliyor…"
-msgstr "Turning into text…"
+msgstr "Wird in Text umgewandelt…"
 
 msgid "Yazıya çevriliyor… %{}"
-msgstr "Turning into text… {}%"
+msgstr "Wird in Text umgewandelt… {} %"
 
 msgid "Konuşma anlaşılamadı; yeniden deneyin."
-msgstr "The speech could not be understood; try again."
+msgstr "Die Sprache wurde nicht verstanden; versuchen Sie es erneut."
 
 msgid "Ollama'da model yok. Terminalde: ollama pull qwen3:8b"
-msgstr "No model in Ollama. In a terminal: ollama pull qwen3:8b"
+msgstr "Kein Modell in Ollama. Im Terminal: ollama pull qwen3:8b"
 
 msgid "Sağlayıcı model listesi vermedi; adı elle yazın."
-msgstr "The provider gave no model list; type the name yourself."
+msgstr "Der Anbieter lieferte keine Modellliste; geben Sie den Namen selbst ein."
 
 msgid "{} model bulundu; birine dokunun."
-msgstr "{} models found; touch one."
+msgstr "{} Modelle gefunden; tippen Sie auf eines."
 
 msgid "Bağlantı tamam ({} sn): “{}”"
-msgstr "Connection OK ({} s): “{}”"
+msgstr "Verbindung in Ordnung ({} s): „{}“"
 
 msgid "Adres boş olamaz."
-msgstr "The address can't be empty."
+msgstr "Die Adresse darf nicht leer sein."
 
 msgid "Bu sağlayıcı için API anahtarı gerekli."
-msgstr "This provider needs an API key."
+msgstr "Dieser Anbieter braucht einen API-Schlüssel."
 
 msgid "Yapay zekâ ayarları kaydedildi."
-msgstr "Artificial intelligence settings saved."
+msgstr "Einstellungen der künstlichen Intelligenz gespeichert."
 
 msgid "{} ses modeli indiriliyor…"
-msgstr "Downloading the {} voice model…"
+msgstr "Sprachmodell {} wird heruntergeladen…"
 
 msgid "Ses modeli indirildi: Dikte hazır."
-msgstr "Voice model downloaded: Dictation is ready."
+msgstr "Sprachmodell heruntergeladen: Das Diktat ist bereit."
 
 msgid "zaman aşımı"
 msgstr "Zeitüberschreitung"
 
 msgid "bağlantı reddedildi (hizmet çalışıyor mu?)"
-msgstr "connection refused (is the service running?)"
+msgstr "Verbindung abgelehnt (läuft der Dienst?)"
 
 msgid "adres bulunamadı"
-msgstr "address not found"
+msgstr "Adresse nicht gefunden"
 
 msgid "Ollama'ya bağlanılamadı ({}). Ollama kurulu ve açık mı?"
-msgstr "Could not connect to Ollama ({}). Is Ollama installed and running?"
+msgstr "Verbindung zu Ollama nicht möglich ({}). Ist Ollama installiert und gestartet?"
 
 msgid "{} sağlayıcısına bağlanılamadı: {}"
-msgstr "Could not connect to the provider {}: {}"
+msgstr "Verbindung zum Anbieter {} nicht möglich: {}"
 
 msgid "Anahtar geçersiz ya da yetkisiz (HTTP {}): {}"
-msgstr "The key is invalid or not authorised (HTTP {}): {}"
+msgstr "Der Schlüssel ist ungültig oder nicht berechtigt (HTTP {}): {}"
 
 msgid "Bulunamadı (HTTP 404): {}"
-msgstr "Not found (HTTP 404): {}"
+msgstr "Nicht gefunden (HTTP 404): {}"
 
 msgid "Sağlayıcı çok fazla istek dedi (HTTP 429): {}"
-msgstr "The provider said too many requests (HTTP 429): {}"
+msgstr "Der Anbieter meldet zu viele Anfragen (HTTP 429): {}"
 
 msgid "{} için API anahtarı gerekli: Yapay Zekâ → Ayarlar."
-msgstr "{} needs an API key: Artificial Intelligence → Settings."
+msgstr "{} braucht einen API-Schlüssel: Künstliche Intelligenz → Einstellungen."
 
 msgid "Model seçilmedi: Yapay Zekâ → Ayarlar → “Modelleri getir”."
-msgstr "No model chosen: Artificial Intelligence → Settings → “Get models”."
+msgstr "Kein Modell gewählt: Künstliche Intelligenz → Einstellungen → „Modelle abrufen“."
 
 msgid "Ollama'da “{}” modeli yok. Terminalde: ollama pull {}"
-msgstr "There is no “{}” model in Ollama. In a terminal: ollama pull {}"
+msgstr "In Ollama gibt es kein Modell „{}“. Im Terminal: ollama pull {}"
 
 msgid "Yanıt okunamadı: {}"
-msgstr "Could not read the answer: {}"
+msgstr "Die Antwort konnte nicht gelesen werden: {}"
 
 msgid "Okul sunucusu meşgul ya da model yükleniyor; biraz sonra yeniden deneyin."
-msgstr "The school server is busy or the model is loading; try again shortly."
+msgstr "Der Schulserver ist beschäftigt oder das Modell wird geladen; versuchen Sie es etwas später erneut."
 
 msgid "Yanıt anlaşılamadı."
-msgstr "The answer could not be understood."
+msgstr "Die Antwort wurde nicht verstanden."
 
 msgid "Yanıtta metin yok."
-msgstr "There is no text in the answer."
+msgstr "Die Antwort enthält keinen Text."
 
 msgid "Claude bu isteği yanıtlamadı (güvenlik reddi)."
-msgstr "Claude did not answer this request (safety refusal)."
+msgstr "Claude hat diese Anfrage nicht beantwortet (aus Sicherheitsgründen abgelehnt)."
 
 msgid "Claude hatası"
-msgstr "Claude error"
+msgstr "Claude-Fehler"
 
 msgid "Model listesi anlaşılamadı."
-msgstr "The model list could not be understood."
+msgstr "Die Modellliste wurde nicht verstanden."
 
 msgid "Kayıt aracı bulunamadı (pw-record, parecord ya da arecord)."
-msgstr "No recording tool found (pw-record, parecord or arecord)."
+msgstr "Kein Aufnahmeprogramm gefunden (pw-record, parecord oder arecord)."
 
 msgid "{} kayda başlayamadı (mikrofon bağlı mı?)."
-msgstr "{} could not start recording (is a microphone connected?)."
+msgstr "{} konnte die Aufnahme nicht starten (ist ein Mikrofon angeschlossen?)."
 
 msgid "{} çalıştırılamadı: {}"
 msgstr "{} konnte nicht ausgeführt werden: {}"
@@ -5868,16 +5937,16 @@ msgid "Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri."
 msgstr "Freie Software unter GNU GPL 3.0 oder neuer."
 
 msgid "Kelime İşlemci"
-msgstr "Word Processor"
+msgstr "Textverarbeitung"
 
 msgid "Belge yaz ve düzenle"
-msgstr "Write and edit documents"
+msgstr "Dokumente schreiben und bearbeiten"
 
 msgid "Yeni metin belgesi"
-msgstr "New text document"
+msgstr "Neues Textdokument"
 
 msgid "Yeni hesap tablosu"
-msgstr "New spreadsheet"
+msgstr "Neue Tabelle"
 
 msgid "Yeni sunum"
-msgstr "New presentation"
+msgstr "Neue Präsentation"

@@ -93,7 +93,7 @@ fn kur(kitap: &mut Kitap, yil: i32, ay: u32, yillik: bool) -> Sayfa {
     let buyuk = Stil { kalin: true, boyut: 200, renk: Some(0xFFFFFF), dolgu: Some(BASLIK), yatay: Yatay::Orta, dikey: Dikey::Orta, ..Stil::default() };
     let etiket = Stil { kalin: true, yatay: Yatay::Sag, dikey: Dikey::Orta, ..Stil::default() };
     let giris = Stil { kalin: true, boyut: 140, yatay: Yatay::Orta, dikey: Dikey::Orta, dolgu: Some(GIRIS_ZEMIN), kenar: kutu, ..Stil::default() };
-    let kisa = ["Pt", "Sa", "Ça", "Pe", "Cu", "Ct", "Pz"];
+    let kisa = if super::formul::turkce_adlar() { ["Pt", "Sa", "Ça", "Pe", "Cu", "Ct", "Pz"] } else { crate::takvim::KISA_GUNLER.map(tr) };
     let ay_adlari = AYLAR.map(|a| format!("\"{}\"", tr(a))).join(",");
     let yil = yil.clamp(ILK_YIL, SON_YIL);
     let yil_ileti = trf("Yılı yazın ({}–{}); takvim kendiliğinden yenilenir.", &[&ILK_YIL, &SON_YIL]);

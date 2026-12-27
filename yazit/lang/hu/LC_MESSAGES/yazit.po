@@ -3,103 +3,103 @@ msgstr "Content-Type: text/plain; charset=UTF-8\n"
 "Language: hu\n"
 
 msgid "{} ({} kayıt)"
-msgstr "{} (entries: {})"
+msgstr "{} (bejegyzések: {})"
 
 msgid "Yapıldı"
-msgstr "Done"
+msgstr "Kész"
 
 msgid "Pzt"
-msgstr "Mon"
+msgstr "H"
 
 msgid "Sal"
-msgstr "Tue"
+msgstr "K"
 
 msgid "Çar"
-msgstr "Wed"
+msgstr "Sze"
 
 msgid "Per"
-msgstr "Thu"
+msgstr "Cs"
 
 msgid "Cum"
-msgstr "Fri"
+msgstr "P"
 
 msgid "Cmt"
-msgstr "Sat"
+msgstr "Szo"
 
 msgid "Paz"
-msgstr "Sun"
+msgstr "V"
 
 msgid "Önceki ay"
-msgstr "Previous month"
+msgstr "Előző hónap"
 
 msgid "Bugün"
-msgstr "Today"
+msgstr "Ma"
 
 msgid "Sonraki ay"
-msgstr "Next month"
+msgstr "Következő hónap"
 
 msgid "Gün"
-msgstr "Day"
+msgstr "Nap"
 
 msgid "Yaklaşan"
-msgstr "Upcoming"
+msgstr "Közelgő"
 
 msgid "Önümüzdeki 30 günde kayıt yok."
-msgstr "No entries in the next 30 days."
+msgstr "A következő 30 napban nincs bejegyzés."
 
 msgid "Bu günde kayıt yok."
-msgstr "No entries on this day."
+msgstr "Ezen a napon nincs bejegyzés."
 
 msgid "Kapat"
 msgstr "Bezárás"
 
 msgid "Belge yap"
-msgstr "Make document"
+msgstr "Dokumentum készítése"
 
 msgid "Yeni kayıt"
-msgstr "New entry"
+msgstr "Új bejegyzés"
 
 msgid "15 dakika geri"
-msgstr "15 minutes earlier"
+msgstr "15 perccel korábban"
 
 msgid "15 dakika ileri"
-msgstr "15 minutes later"
+msgstr "15 perccel később"
 
 msgid "Kaydı düzenle"
-msgstr "Edit entry"
+msgstr "Bejegyzés szerkesztése"
 
 msgid "Ne yapılacak?"
-msgstr "What needs doing?"
+msgstr "Mi a teendő?"
 
 msgid "İlk gün"
-msgstr "First day"
+msgstr "Első nap"
 
 msgid "Önceki gün"
-msgstr "Previous day"
+msgstr "Előző nap"
 
 msgid "Sonraki gün"
-msgstr "Next day"
+msgstr "Következő nap"
 
 msgid "Başlangıç"
-msgstr "Start"
+msgstr "Kezdés"
 
 msgid "Tüm gün"
-msgstr "All day"
+msgstr "Egész nap"
 
 msgid "Bitiş"
-msgstr "End"
+msgstr "Befejezés"
 
 msgid "Yok"
 msgstr "Nincs"
 
 msgid "Yineleme"
-msgstr "Repeat"
+msgstr "Ismétlődés"
 
 msgid "Hatırlatma (Yazıt açıkken)"
-msgstr "Reminder (while Yazıt is open)"
+msgstr "Emlékeztető (amíg a Yazıt nyitva van)"
 
 msgid "Not"
-msgstr "Note"
+msgstr "Jegyzet"
 
 msgid "Sil"
 msgstr "Törlés"
@@ -111,31 +111,31 @@ msgid "Kaydet"
 msgstr "Mentés"
 
 msgid "Kayıt silinsin mi?"
-msgstr "Delete this entry?"
+msgstr "Törli ezt a bejegyzést?"
 
 msgid "Yalnız bu gün"
-msgstr "Only this day"
+msgstr "Csak ez a nap"
 
 msgid "Bu gün ve sonrası"
-msgstr "This day and later"
+msgstr "Ez a nap és a továbbiak"
 
 msgid "Bütün yinelemeler"
-msgstr "All repeats"
+msgstr "Minden ismétlődés"
 
 msgid "Hatırlatma"
-msgstr "Reminder"
+msgstr "Emlékeztető"
 
 msgid "ve {} kayıt daha"
-msgstr "and {} more"
+msgstr "és még {}"
 
 msgid "Ajandayı aç"
-msgstr "Open planner"
+msgstr "Határidőnapló megnyitása"
 
 msgid "Tamam"
 msgstr "OK"
 
 msgid "Ajanda — Yazıt"
-msgstr "Planner — Yazıt"
+msgstr "Határidőnapló — Yazıt"
 
 msgid "Yazıt"
 msgstr "Yazıt"
@@ -1275,10 +1275,10 @@ msgid "Ders sunusu, slayt (PPTX, ODP)"
 msgstr "Órai bemutató, diák (PPTX, ODP)"
 
 msgid "Ajanda"
-msgstr "Planner"
+msgstr "Határidőnapló"
 
 msgid "Günlük işler, hatırlatmalar"
-msgstr "Daily tasks, reminders"
+msgstr "Napi teendők, emlékeztetők"
 
 msgid "Şablondan başla"
 msgstr "Kezdés sablonból"
@@ -1697,6 +1697,15 @@ msgstr "Kirepülés"
 msgid "Uzaklaş"
 msgstr "Kicsinyítés"
 
+msgid "{} sn"
+msgstr "{} mp"
+
+msgid "{},{} sn"
+msgstr "{},{} mp"
+
+msgid "{},{}{} sn"
+msgstr "{},{}{} mp"
+
 msgid "Geçişler"
 msgstr "Áttűnések"
 
@@ -1707,7 +1716,7 @@ msgid "Slayt Gösterisi"
 msgstr "Diavetítés"
 
 msgid "Grafik"
-msgstr "Grafika"
+msgstr "Diagram"
 
 msgid "Medya"
 msgstr "Média"
@@ -2703,733 +2712,727 @@ msgid "Seçimdekileri kaldır"
 msgstr "A kijelölésben lévők eltávolítása"
 
 msgid "Yorumu düzenle — "
-msgstr "Edit comment — "
+msgstr "Megjegyzés szerkesztése — "
 
 msgid "Yorum ekle — "
-msgstr "Add comment — "
+msgstr "Megjegyzés hozzáadása — "
 
 msgid "Yorumunuzu yazın"
-msgstr "Type your comment"
+msgstr "Írja be a megjegyzését"
 
 msgid "Formül hücresinin istenen değeri vermesi için değişecek hücrenin değeri bulunur."
-msgstr "Finds the value of the changing cell that makes the formula cell give the wanted value."
+msgstr "A módosuló cella azon értékét keresi, amellyel a képletcella a kívánt értéket adja."
 
 msgid "Formül hücresi"
-msgstr "Formula cell"
+msgstr "Képletcella"
 
 msgid "ör. C10"
-msgstr "e.g. C10"
+msgstr "pl. C10"
 
 msgid "İstenen değer"
-msgstr "Wanted value"
+msgstr "Kívánt érték"
 
 msgid "ör. 85"
-msgstr "e.g. 85"
+msgstr "pl. 85"
 
 msgid "Değişecek hücre"
-msgstr "Changing cell"
+msgstr "Módosuló cella"
 
 msgid "ör. B4"
-msgstr "e.g. B4"
+msgstr "pl. B4"
 
 msgid "Tanımlı adlar"
-msgstr "Defined names"
+msgstr "Megadott nevek"
 
 msgid "Formüllerde başvuru yerine ad kullanılabilir: =TOPLA(Notlar). Ad kutusuna yeni bir ad yazmak da seçimi o adla tanımlar."
-msgstr "A name can be used in formulas instead of a reference: =SUM(Grades). Typing a new name in the name box also gives the selection that name."
+msgstr "A képletekben hivatkozás helyett név is használható: =SUM(Jegyek). A névmezőbe írt új név is elnevezi a kijelölést."
 
 msgid "Başvuru (=Sayfa1!$A$1:$A$10)"
-msgstr "Reference (=Sheet1!$A$1:$A$10)"
+msgstr "Hivatkozás (=Sheet1!$A$1:$A$10)"
 
 msgid "Yalnız bu sayfa"
-msgstr "This sheet only"
+msgstr "Csak ez a munkalap"
 
 msgid "Güncelle"
 msgstr "Frissítés"
 
 msgid "Henüz tanımlı ad yok."
-msgstr "No defined names yet."
+msgstr "Még nincs megadott név."
 
 msgid "Git"
-msgstr "Go"
+msgstr "Ugrás"
 
 msgid "Veri doğrulama · {}"
-msgstr "Data validation · {}"
+msgstr "Adatérvényesítés · {}"
 
 msgid "İzin verilen"
-msgstr "Allowed"
+msgstr "Megengedett"
 
 msgid "Her değer"
-msgstr "Any value"
+msgstr "Bármilyen érték"
 
 msgid "Ondalık"
-msgstr "Decimal"
+msgstr "Tizedes tört"
 
 msgid "Liste"
-msgstr "List"
+msgstr "Lista"
 
 msgid "Metin uzunluğu"
-msgstr "Text length"
+msgstr "Szöveghossz"
 
 msgid "Özel"
-msgstr "Custom"
+msgstr "Egyéni"
 
 msgid "arasında"
-msgstr "between"
+msgstr "között"
 
 msgid "arasında değil"
-msgstr "not between"
+msgstr "nem között"
 
 msgid "eşit"
-msgstr "equal to"
+msgstr "egyenlő"
 
 msgid "eşit değil"
-msgstr "not equal to"
+msgstr "nem egyenlő"
 
 msgid "büyük"
-msgstr "greater than"
+msgstr "nagyobb mint"
 
 msgid "küçük"
-msgstr "less than"
+msgstr "kisebb mint"
 
 msgid "büyük/eşit"
-msgstr "greater than or equal"
+msgstr "nagyobb vagy egyenlő"
 
 msgid "küçük/eşit"
-msgstr "less than or equal"
+msgstr "kisebb vagy egyenlő"
 
 msgid "Kaynak: değerleri ; ile ayırın ya da aralık girin (=$A$1:$A$10)"
-msgstr "Source: separate the values with ; or enter a range (=$A$1:$A$10)"
+msgstr "Forrás: az értékeket ; válassza el, vagy adjon meg tartományt (=$A$1:$A$10)"
 
 msgid "Formül (DOĞRU olan değerler kabul edilir), ör. =A1>0"
-msgstr "Formula (values that give TRUE are accepted), e.g. =A1>0"
+msgstr "Képlet (a TRUE eredményű értékek elfogadottak), pl. =A1>0"
 
 msgid "Değer"
-msgstr "Value"
+msgstr "Érték"
 
 msgid " (gg.aa.yyyy ya da =formül)"
-msgstr " (dd.mm.yyyy or =formula)"
+msgstr " (nn.hh.éééé vagy =képlet)"
 
 msgid " (ss:dd ya da =formül)"
-msgstr " (hh:mm or =formula)"
+msgstr " (óó:pp vagy =képlet)"
 
 msgid " (sayı ya da =formül)"
-msgstr " (number or =formula)"
+msgstr " (szám vagy =képlet)"
 
 msgid "Boş hücrelere izin ver"
-msgstr "Allow empty cells"
+msgstr "Üres cellák engedélyezése"
 
 msgid "Açılır liste göster"
-msgstr "Show drop-down list"
+msgstr "Legördülő lista megjelenítése"
 
 msgid "Giriş iletisi (hücre seçilince gösterilir)"
-msgstr "Input message (shown when the cell is selected)"
+msgstr "Beviteli üzenet (a cella kijelölésekor látható)"
 
 msgid "İleti"
-msgstr "Message"
+msgstr "Üzenet"
 
 msgid "Hata uyarısı (kurala uymayan değer girilince)"
-msgstr "Error alert (when a value that breaks the rule is entered)"
+msgstr "Hibajelzés (a szabályt sértő érték beírásakor)"
 
 msgid "Durdur"
-msgstr "Stop"
+msgstr "Leállítás"
 
 msgid "Uyarı"
-msgstr "Warning"
+msgstr "Figyelmeztetés"
 
 msgid "Bilgi"
-msgstr "Information"
+msgstr "Információ"
 
 msgid "İleti (boşsa kural açıklanır)"
-msgstr "Message (if empty, the rule is explained)"
+msgstr "Üzenet (ha üres, a szabály magyarázata látszik)"
 
 msgid "Pivot tabloyu düzenle"
-msgstr "Edit pivot table"
+msgstr "Kimutatás szerkesztése"
 
 msgid "Kaynak: {} · Satır ve sütun alanları gruplar, değer alanları özetlenir. Özetleme işlevini değiştirmek için değer düğmesindeki ada dokunun."
-msgstr "Source: {} · Row and column fields group, value fields are summarised. Touch the name on the value button to change the summary function."
+msgstr "Forrás: {} · A sor- és oszlopmezők csoportosítanak, az értékmezők összesítve jelennek meg. Az összesítő függvény módosításához érintse meg az értékgombon lévő nevet."
 
 msgid "Satır {}"
-msgstr "Row {}"
+msgstr "{}. sor"
 
 msgid "Satır"
-msgstr "Row"
+msgstr "Sor"
 
 msgid "Sayfanın adı"
-msgstr "Name of the sheet"
+msgstr "A munkalap neve"
 
 msgid "Önceki yıl"
-msgstr "Previous year"
+msgstr "Előző év"
 
 msgid "Sonraki yıl"
-msgstr "Next year"
+msgstr "Következő év"
 
 msgid "Yıl"
-msgstr "Year"
+msgstr "Év"
 
 msgid "Not yeri"
-msgstr "Space for notes"
+msgstr "Hely jegyzeteknek"
 
 msgid "Ayı tablo ekle"
-msgstr "Insert month as table"
+msgstr "Hónap beszúrása táblázatként"
 
 msgid "Aylık takvim"
-msgstr "Monthly calendar"
+msgstr "Havi naptár"
 
 msgid "Yıllık takvim"
-msgstr "Yearly calendar"
+msgstr "Éves naptár"
 
 msgid "Tarihi yaz"
-msgstr "Write the date"
+msgstr "Dátum beírása"
 
 msgid "Bitti"
-msgstr "Done"
+msgstr "Kész"
 
 msgid "Dikte"
-msgstr "Dictation"
+msgstr "Diktálás"
 
 msgid "Konuşun, yazıya çevrilsin (ses bu bilgisayarda işlenir, dışarı gönderilmez)"
-msgstr "Speak and it is typed (sound is processed on this computer, not sent out)"
+msgstr "Beszéljen, és szöveggé alakul (a hangot ez a számítógép dolgozza fel, nem küldi ki)"
 
 msgid "Özetle"
-msgstr "Summarise"
+msgstr "Összefoglalás"
 
 msgid "Seçimi (seçim yoksa belgeyi) özetle"
-msgstr "Summarise the selection (or the document if nothing is selected)"
+msgstr "A kijelölés (vagy kijelölés nélkül a dokumentum) összefoglalása"
 
 msgid "Düzelt"
-msgstr "Correct"
+msgstr "Javítás"
 
 msgid "Yazım, noktalama ve dil bilgisi düzeltmesi"
-msgstr "Correct spelling, punctuation and grammar"
+msgstr "Helyesírás, írásjelek és nyelvtan javítása"
 
 msgid "Sadeleştir"
-msgstr "Simplify"
+msgstr "Egyszerűsítés"
 
 msgid "Öğrencinin anlayacağı dille yeniden yaz"
-msgstr "Rewrite in language students understand"
+msgstr "Átírás a tanulók számára érthető nyelvre"
 
 msgid "Genişlet"
-msgstr "Expand"
+msgstr "Bővítés"
 
 msgid "Konuyu açarak uzat"
-msgstr "Lengthen by developing the topic"
+msgstr "Hosszabbítás a téma kifejtésével"
 
 msgid "Resmî dil"
-msgstr "Formal language"
+msgstr "Hivatalos nyelv"
 
 msgid "Resmî yazışma üslubuna çevir"
-msgstr "Turn into formal correspondence style"
+msgstr "Átalakítás hivatalos levelek stílusára"
 
 msgid "Çevir"
-msgstr "Translate"
+msgstr "Fordítás"
 
 msgid "Başka bir dile çevir"
-msgstr "Translate into another language"
+msgstr "Fordítás más nyelvre"
 
 msgid "Devam et"
 msgstr "Folytatás"
 
 msgid "İmleçten önceki metnin devamını yaz"
-msgstr "Continue the text before the cursor"
+msgstr "A kurzor előtti szöveg folytatása"
 
 msgid "İstek yaz"
-msgstr "Write a request"
+msgstr "Kérés írása"
 
 msgid "Seçime kendi isteğinizi uygulayın"
-msgstr "Apply your own request to the selection"
+msgstr "Alkalmazza saját kérését a kijelölésre"
 
 msgid "Sunuya dönüştür"
-msgstr "Turn into a presentation"
+msgstr "Átalakítás bemutatóvá"
 
 msgid "Bu belgeden ders sunusu hazırla"
-msgstr "Prepare a lesson presentation from this document"
+msgstr "Órai bemutató készítése ebből a dokumentumból"
 
 msgid "Formül yaz"
-msgstr "Write formula"
+msgstr "Képlet írása"
 
 msgid "Ne hesaplanacağını anlatın, formülü yazsın"
-msgstr "Say what to calculate and let it write the formula"
+msgstr "Mondja el, mit kell kiszámítani, és elkészül a képlet"
 
 msgid "Konudan sunu"
-msgstr "Presentation from topic"
+msgstr "Bemutató témából"
 
 msgid "Bir konu yazın, slaytları hazırlasın"
-msgstr "Type a topic and let it prepare the slides"
+msgstr "Írjon be egy témát, és elkészülnek a diák"
 
 msgid "Not yaz"
-msgstr "Write notes"
+msgstr "Jegyzet írása"
 
 msgid "Bu slayt için konuşmacı notu yaz"
-msgstr "Write speaker notes for this slide"
+msgstr "Előadói jegyzet írása ehhez a diához"
 
 msgid "Sor"
-msgstr "Ask"
+msgstr "Kérdezés"
 
 msgid "Açık belge hakkında soru sorun"
-msgstr "Ask questions about the open document"
+msgstr "Kérdezzen a megnyitott dokumentumról"
 
 msgid "Ayarlar"
 msgstr "Beállítások"
 
 msgid "Sağlayıcı, model ve dikte modeli"
-msgstr "Provider, model and dictation model"
+msgstr "Szolgáltató, modell és diktálási modell"
 
 msgid "Bulut: metin dışarı gönderilir"
-msgstr "Cloud: text is sent out"
+msgstr "Felhő: a szöveg kikerül a gépről"
 
 msgid "Yerel: veriler dışarı çıkmaz"
-msgstr "Local: data stays here"
+msgstr "Helyi: az adatok nem hagyják el a gépet"
 
 msgid "Belge hakkında sor"
-msgstr "Ask about the document"
+msgstr "Kérdés a dokumentumról"
 
 msgid "Sohbeti temizle"
-msgstr "Clear the chat"
+msgstr "Csevegés törlése"
 
 msgid "Açık belgeyle ilgili soru sorun ya da bir şey isteyin:\n• Bu metnin ana fikri ne?\n• Bu konudan 5 çoktan seçmeli soru hazırla.\n• Tablodaki en yüksek ortalama kimin?"
-msgstr "Ask a question about the open document or request something:\n• What is the main idea of this text?\n• Prepare 5 multiple-choice questions on this topic.\n• Who has the highest average in the table?"
+msgstr "Tegyen fel kérdést a megnyitott dokumentumról, vagy kérjen valamit:\n• Mi a szöveg fő gondolata?\n• Készíts 5 feleletválasztós kérdést erről a témáról.\n• Kinek a legmagasabb az átlaga a táblázatban?"
 
 msgid "Belgeye ekle"
-msgstr "Add to document"
+msgstr "Hozzáadás a dokumentumhoz"
 
 msgid "Yanıt yazılıyor…"
-msgstr "Writing the answer…"
+msgstr "A válasz írása…"
 
 msgid "Sorunuzu yazın…"
-msgstr "Type your question…"
+msgstr "Írja be a kérdését…"
 
 msgid "Sesle sor"
-msgstr "Ask by voice"
+msgstr "Kérdezés hanggal"
 
 msgid "Gönder"
 msgstr "Küldés"
 
 msgid "Söyleyerek yazın"
-msgstr "Type by speaking"
+msgstr "Írás beszéddel"
 
 msgid "Yazılıyor…"
-msgstr "Writing…"
+msgstr "Írás…"
 
 msgid "Yeniden"
-msgstr "Again"
+msgstr "Újra"
 
 msgid "Metin buluta gönderilecek"
-msgstr "The text will be sent to the cloud"
+msgstr "A szöveg a felhőbe kerül"
 
 msgid "Anladım, gönder"
-msgstr "I understand, send"
+msgstr "Értem, küldés"
 
 msgid "Yapay Zekâ ayarları"
-msgstr "Artificial Intelligence settings"
+msgstr "Mesterséges intelligencia beállításai"
 
 msgid "Sağlayıcı"
-msgstr "Provider"
+msgstr "Szolgáltató"
 
 msgid "Ollama"
 msgstr "Ollama"
 
 msgid "Okul sunucusu"
-msgstr "School server"
+msgstr "Iskolai kiszolgáló"
 
 msgid "OpenAI uyumlu"
-msgstr "OpenAI compatible"
+msgstr "OpenAI-kompatibilis"
 
 msgid "Claude"
 msgstr "Claude"
 
 msgid "Model bu bilgisayarda (ya da ağdaki bir Ollama'da) çalışır; metin dışarı çıkmaz. Qwen gibi açık modeller: terminalde “ollama pull qwen3:8b”."
-msgstr "The model runs on this computer (or an Ollama on the network); the text doesn't leave. Open models such as Qwen: “ollama pull qwen3:8b” in a terminal."
+msgstr "A modell ezen a számítógépen (vagy a hálózat egyik Ollamáján) fut; a szöveg nem kerül ki. Nyílt modellek, például Qwen: „ollama pull qwen3:8b” a terminálban."
 
 msgid "Okulun yapay zekâ sunucusu (yzsunucu, Qwen3-VL). Metin okul ağında kalır. Adres tahtadaki /etc/tahta/yzsunucu dosyasından okunur."
-msgstr "The school's AI server (yzsunucu, Qwen3-VL). The text stays on the school network. The address is read from /etc/tahta/yzsunucu on the board."
+msgstr "Az iskola MI-kiszolgálója (yzsunucu, Qwen3-VL). A szöveg az iskolai hálózaton marad. A cím a tábla /etc/tahta/yzsunucu fájljából olvasható."
 
 msgid "OpenAI, Gemini, Groq, DeepSeek, OpenRouter, Mistral ya da yerel LM Studio/llama-server. Bulut adreslerinde metin sağlayıcıya gönderilir."
-msgstr "OpenAI, Gemini, Groq, DeepSeek, OpenRouter, Mistral or a local LM Studio/llama-server. With cloud addresses the text is sent to the provider."
+msgstr "OpenAI, Gemini, Groq, DeepSeek, OpenRouter, Mistral vagy helyi LM Studio/llama-server. Felhőcím esetén a szöveg a szolgáltatóhoz kerül."
 
 msgid "Anthropic Claude. Metin Anthropic'e gönderilir. Anahtar: console.anthropic.com → API Keys."
-msgstr "Anthropic Claude. The text is sent to Anthropic. Key: console.anthropic.com → API Keys."
+msgstr "Anthropic Claude. A szöveg az Anthropichoz kerül. Kulcs: console.anthropic.com → API Keys."
 
 msgid "Adres"
 msgstr "Cím"
 
 msgid "API anahtarı"
-msgstr "API key"
+msgstr "API-kulcs"
 
 msgid "Kayıtlı (değiştirmek için yeni anahtarı yazın)"
-msgstr "Saved (type a new key to change it)"
+msgstr "Mentve (módosításhoz írjon be új kulcsot)"
 
 msgid "Anahtarı yapıştırın"
-msgstr "Paste the key"
+msgstr "Illessze be a kulcsot"
 
 msgid "Model"
 msgstr "Modell"
 
 msgid "ör. qwen3:8b"
-msgstr "e.g. qwen3:8b"
+msgstr "pl. qwen3:8b"
 
 msgid "Modelleri getir"
-msgstr "Get models"
+msgstr "Modellek lekérése"
 
 msgid "Bağlantıyı dene"
-msgstr "Test the connection"
+msgstr "Kapcsolat kipróbálása"
 
 msgid "Bekleyin…"
 msgstr "Várjon…"
 
 msgid "Konuşmayı yazıya çevirme (Dikte)"
-msgstr "Speech to text (Dictation)"
+msgstr "Beszédből szöveg (Diktálás)"
 
 msgid "Ses bu bilgisayarda (whisper.cpp) yazıya çevrilir, hiçbir yere gönderilmez. Bir kez indirilen model internetsiz çalışır."
-msgstr "Speech is turned into text on this computer (whisper.cpp) and sent nowhere. Once downloaded, the model works without the internet."
+msgstr "A beszéd ezen a számítógépen (whisper.cpp) alakul szöveggé, és sehová sem kerül. A letöltött modell internet nélkül is működik."
 
 msgid "Bu bilgisayarın işlemcisi dikteyi desteklemiyor (AVX2 gerekli)."
-msgstr "This computer's processor doesn't support dictation (AVX2 required)."
+msgstr "A számítógép processzora nem támogatja a diktálást (AVX2 szükséges)."
 
 msgid "  ·  indirildi"
-msgstr "  ·  downloaded"
+msgstr "  ·  letöltve"
 
 msgid "İndir"
 msgstr "Letöltés"
 
 msgid "Yinelenmez"
-msgstr "Does not repeat"
+msgstr "Nem ismétlődik"
 
 msgid "Her gün"
-msgstr "Every day"
+msgstr "Minden nap"
 
 msgid "Hafta içi"
-msgstr "Weekdays"
+msgstr "Hétköznap"
 
 msgid "Her hafta"
-msgstr "Every week"
+msgstr "Minden héten"
 
 msgid "Her ay"
-msgstr "Every month"
+msgstr "Minden hónapban"
 
 msgid "Her yıl"
-msgstr "Every year"
+msgstr "Minden évben"
 
 msgid "Ajanda dosyası bozuk ya da yarım"
-msgstr "The planner file is damaged or incomplete"
+msgstr "A határidőnapló fájlja sérült vagy hiányos"
 
 msgid "Ajanda okunamadı ({}): {}"
-msgstr "Could not read the planner ({}): {}"
+msgstr "Nem sikerült beolvasni a határidőnaplót ({}): {}"
 
 msgid "Ajanda kaydedilemedi: {}"
-msgstr "Could not save the planner: {}"
+msgstr "Nem sikerült menteni a határidőnaplót: {}"
 
 msgid "Vaktinde"
-msgstr "On time"
+msgstr "Pontosan"
 
 msgid "10 dakika önce"
-msgstr "10 minutes before"
+msgstr "10 perccel előtte"
 
 msgid "1 saat önce"
-msgstr "1 hour before"
+msgstr "1 órával előtte"
 
 msgid "1 gün önce"
-msgstr "1 day before"
+msgstr "1 nappal előtte"
 
 msgid "O gün 08.00"
-msgstr "That day at 08:00"
+msgstr "Aznap 08:00-kor"
 
 msgid "Bir gün önce 08.00"
-msgstr "The day before at 08:00"
+msgstr "Előző nap 08:00-kor"
 
 msgid "Hatırlatma: {}"
-msgstr "Reminder: {}"
+msgstr "Emlékeztető: {}"
 
 msgid "Yaklaşan kayıtlar"
-msgstr "Upcoming entries"
+msgstr "Közelgő bejegyzések"
 
 msgid "Önümüzdeki {} gün"
-msgstr "Next {} days"
+msgstr "Következő {} nap"
 
 msgid "Ne yapılacağını yazın."
-msgstr "Enter what needs doing."
+msgstr "Írja be a teendőt."
 
 msgid "Saat anlaşılmadı; 09:30 gibi yazın."
-msgstr "Time not understood; write it like 09:30."
+msgstr "Az időpont nem értelmezhető; így írja: 09:30."
 
 msgid "Bitiş saati başlangıçtan sonra olmalı."
-msgstr "The end time must be after the start."
+msgstr "A befejezésnek a kezdés után kell lennie."
 
 msgid "Kayıt"
-msgstr "Entry"
+msgstr "Bejegyzés"
 
 msgid "Ajanda — yaklaşan kayıtlar"
-msgstr "Planner — upcoming entries"
+msgstr "Határidőnapló — közelgő bejegyzések"
 
 msgid "Ajanda — {}"
-msgstr "Planner — {}"
+msgstr "Határidőnapló — {}"
 
 msgid "Bu ayda kayıt yok."
-msgstr "No entries in this month."
+msgstr "Ebben a hónapban nincs bejegyzés."
 
 msgid "Sürekli"
-msgstr "Continuous"
+msgstr "Folyamatos"
 
 msgid "Turkuaz"
-msgstr "Turquoise"
+msgstr "Türkiz"
 
 msgid "Koyu sarı"
-msgstr "Dark yellow"
+msgstr "Sötétsárga"
 
 msgid "Nesne"
-msgstr "Object"
+msgstr "Objektum"
 
 msgid "Bölüm sonu"
-msgstr "Section break"
+msgstr "Szakasztörés"
 
 msgid "{} blok (tablo vb.)"
-msgstr "{} blocks (tables etc.)"
+msgstr "{} blokk (táblázat stb.)"
 
 msgid "{} korumalı paragraf"
-msgstr "{} protected paragraphs"
+msgstr "{} védett bekezdés"
 
 msgid "Varsayılan"
-msgstr "Default"
+msgstr "Alapértelmezett"
 
 msgid "Bu paragraf Yazıt'ta düzenlenemez."
-msgstr "This paragraph can't be edited in Yazıt."
+msgstr "Ez a bekezdés a Yazıtban nem szerkeszthető."
 
 msgid "Önce metni seçin."
-msgstr "Select the text first."
+msgstr "Előbb jelölje ki a szöveget."
 
 msgid "Veri dosyasında sayfa yok."
-msgstr "The data file has no sheets."
+msgstr "Az adatfájlban nincs munkalap."
 
 msgid "Veri dosyası boş."
-msgstr "The data file is empty."
+msgstr "Az adatfájl üres."
 
 msgid "İlk satırda alan adları (Ad, Soyad…) olmalı."
-msgstr "The first row must have field names (Name, Surname…)."
+msgstr "Az első sorban mezőneveknek kell állniuk (Vezetéknév, Utónév…)."
 
 msgid "Başlık satırının altında kayıt yok."
-msgstr "There are no records below the header row."
+msgstr "A fejlécsor alatt nincs rekord."
 
 msgid "{} açılamadı: {}"
-msgstr "Could not open {}: {}"
+msgstr "Nem sikerült megnyitni: {}: {}"
 
 msgid "{} okunamadı: {}"
-msgstr "Could not read {}: {}"
+msgstr "Nem sikerült beolvasni: {}: {}"
 
 msgid "{}: {} kayıt, {} alan. Alanları Adres mektup menüsünden ekleyin."
-msgstr "{}: {} records, {} fields. Insert the fields from the Mail merge menu."
+msgstr "{}: {} rekord, {} mező. A mezőket a Körlevél menüből szúrja be."
 
 msgid "Önce veri dosyası seçin (XLSX ya da CSV)."
-msgstr "Choose a data file first (XLSX or CSV)."
+msgstr "Előbb válasszon adatfájlt (XLSX vagy CSV)."
 
 msgid "Belgede «Alan» yok: Adres mektup menüsünden alan ekleyin."
-msgstr "The document has no «Field»: insert a field from the Mail merge menu."
+msgstr "A dokumentumban nincs «Mező»: szúrjon be egyet a Körlevél menüből."
 
 msgid "{} kayıt birleştirildi: her biri ayrı sayfada. Yazdırabilir ya da PDF olarak kaydedebilirsiniz."
-msgstr "{} records merged: each on its own page. You can print or save as PDF."
+msgstr "{} rekord egyesítve: mindegyik külön oldalon. Kinyomtathatja vagy PDF-ként mentheti."
 
 msgid "Bölüm sonu ({}) · yukarıdaki bölüm: {}"
-msgstr "Section break ({}) · section above: {}"
+msgstr "Szakasztörés ({}) · a fenti szakasz: {}"
 
 msgid "Bu bölüm: {}. Ekranda son bölümün sayfa düzeni gösterilir; bölüm ayarı kaydedilen dosyada geçerlidir."
-msgstr "This section: {}. The screen shows the page layout of the last section; the section setting applies in the saved file."
+msgstr "Ez a szakasz: {}. A képernyő az utolsó szakasz oldalelrendezését mutatja; a szakasz beállítása a mentett fájlban érvényes."
 
 msgid "Biçim yalnız düzenlenebilir metinden alınır."
-msgstr "The format can only be taken from editable text."
+msgstr "Formátum csak szerkeszthető szövegről másolható."
 
 msgid "Biçim alındı: uygulanacak metni seçin (Esc vazgeçer)."
-msgstr "Format copied: select the text to apply it to (Esc cancels)."
+msgstr "Formátum átvéve: jelölje ki a formázandó szöveget (Esc: mégse)."
 
 msgid "Bulunamadı"
-msgstr "Not found"
+msgstr "Nincs találat"
 
 msgid "{} sonuç"
 msgstr "{} találat"
 
 msgid "Bulunamadı."
-msgstr "Not found."
+msgstr "Nincs találat."
 
 msgid "{} yerde değiştirildi."
-msgstr "Replaced in {} places."
+msgstr "{} helyen cserélve."
 
 msgid "Tablo · {}×{}"
-msgstr "Table · {}×{}"
+msgstr "Táblázat · {}×{}"
 
 msgid "Belge korumalı: düzenlemek için Koruma sekmesinden “Korumayı kaldır”ı seçin."
-msgstr "The document is protected: choose “Remove protection” on the Protection tab to edit."
+msgstr "A dokumentum védett: a szerkesztéshez válassza a Védelem lapon a „Védelem feloldása” lehetőséget."
 
 msgid "Önce bir tablo hücresine dokunun."
-msgstr "Touch a table cell first."
+msgstr "Előbb érintsen meg egy táblázatcellát."
 
 msgid "Bu hücreler birleştirilemez (yanındaki/altındaki hücre yok ya da boyutları farklı)."
-msgstr "These cells can't be merged (there is no cell beside/below or the sizes differ)."
+msgstr "Ezek a cellák nem egyesíthetők (nincs mellettük/alattuk cella, vagy eltérő a méretük)."
 
 msgid "Tabloya dönüştürmek için düz metin paragrafları seçin (hücreleri sekme ya da ; ayırır)."
-msgstr "Select plain text paragraphs to turn into a table (cells separated by tab or ;)."
+msgstr "Jelöljön ki egyszerű szöveges bekezdéseket a táblázattá alakításhoz (a cellákat tabulátor vagy ; választja el)."
 
 msgid "Çizim için düzenlenebilir bir paragraf yok."
-msgstr "There is no editable paragraph to draw on."
+msgstr "Nincs szerkeszthető bekezdés a rajzoláshoz."
 
 msgid "Belgede çizim yok."
-msgstr "The document has no drawings."
+msgstr "A dokumentumban nincs rajz."
 
 msgid "Dairenin alanı"
-msgstr "Area of a circle"
+msgstr "A kör területe"
 
 msgid "Pisagor teoremi"
-msgstr "Pythagorean theorem"
+msgstr "Pitagorasz-tétel"
 
 msgid "İkinci derece denklemin kökleri"
-msgstr "Roots of a quadratic equation"
+msgstr "A másodfokú egyenlet gyökei"
 
 msgid "İki terim toplamının karesi"
-msgstr "Square of a sum of two terms"
+msgstr "Kéttagú összeg négyzete"
 
 msgid "Doğrunun eğimi"
-msgstr "Slope of a line"
+msgstr "Az egyenes meredeksége"
 
 msgid "Newton'un ikinci yasası"
-msgstr "Newton's second law"
+msgstr "Newton második törvénye"
 
 msgid "Kütle-enerji eşdeğerliği"
-msgstr "Mass–energy equivalence"
+msgstr "Tömeg–energia ekvivalencia"
 
 msgid "Ardışık sayıların toplamı"
-msgstr "Sum of consecutive numbers"
+msgstr "Egymást követő számok összege"
 
 msgid "DOCX paketi okunamadı: {}"
-msgstr "Could not read the DOCX package: {}"
+msgstr "A DOCX-csomag nem olvasható: {}"
 
 msgid "DOCX içeriği bozuk: {}"
-msgstr "The DOCX content is damaged: {}"
+msgstr "A DOCX tartalma sérült: {}"
 
 msgid "Belge çok büyük"
-msgstr "The document is too large"
+msgstr "A dokumentum túl nagy"
 
 msgid "Bu bir Word belgesi değil (word/document.xml yok)"
-msgstr "This is not a Word document (no word/document.xml)"
-
-msgid "Sayfa"
-msgstr "Page"
+msgstr "Ez nem Word-dokumentum (hiányzik a word/document.xml)"
 
 msgid "Belge gövdesi (w:body) yok"
-msgstr "There is no document body (w:body)"
+msgstr "Hiányzik a dokumentum törzse (w:body)"
 
 msgid "İçindekiler"
-msgstr "Contents"
+msgstr "Tartalomjegyzék"
 
 msgid "Kapak sayfası"
-msgstr "Cover page"
+msgstr "Címlap"
 
 msgid "İçerik denetimi"
-msgstr "Content control"
+msgstr "Tartalomvezérlő"
 
 msgid "Korunan içerik"
-msgstr "Protected content"
+msgstr "Védett tartalom"
 
 msgid "korunan içerik"
-msgstr "protected content"
+msgstr "védett tartalom"
 
 msgid "sayfa sonu"
-msgstr "page break"
+msgstr "oldaltörés"
 
 msgid "konumlu sekme"
-msgstr "positional tab"
+msgstr "pozícionált tabulátor"
 
 msgid "ruby metni"
-msgstr "ruby text"
+msgstr "ruby szöveg"
 
 msgid "formül"
-msgstr "formula"
+msgstr "képlet"
 
 msgid "köprü"
-msgstr "link"
+msgstr "hivatkozás"
 
 msgid "değişiklik izleme"
-msgstr "change tracking"
+msgstr "változáskövetés"
 
 msgid "içerik denetimi"
-msgstr "content control"
-
-msgid "Alt"
-msgstr "Bottom"
+msgstr "tartalomvezérlő"
 
 msgid "Belge parolayla şifreli."
-msgstr "The document is encrypted with a password."
+msgstr "A dokumentum jelszóval titkosított."
 
 msgid "Parola yanlış."
 msgstr "Hibás jelszó."
 
 msgid "{} kaydedilemedi: {}"
-msgstr "Could not save {}: {}"
+msgstr "Nem sikerült menteni: {}: {}"
 
 msgid "UYAP evrakı (.udf) yazılamaz; .docx, .odt ya da .txt seçin"
-msgstr "UYAP documents (.udf) can't be written; choose .docx, .odt or .txt"
+msgstr "UYAP-irat (.udf) nem írható; válasszon .docx, .odt vagy .txt formátumot"
 
 msgid "şifreleme ve imza düz metinde olmaz; .docx ya da .odt seçin"
-msgstr "plain text can't have encryption or signatures; choose .docx or .odt"
+msgstr "egyszerű szövegben nem lehet titkosítás és aláírás; válasszon .docx vagy .odt formátumot"
 
 msgid "imza yalnız Word belgesinde (.docx) olur"
-msgstr "only Word documents (.docx) can have a signature"
+msgstr "aláírás csak Word-dokumentumban (.docx) lehet"
 
 msgid "belge koruması"
-msgstr "document protection"
+msgstr "dokumentumvédelem"
 
 msgid "ODT çizimleri"
-msgstr "ODT drawings"
+msgstr "ODT-rajzok"
 
 msgid "imzalamak için önce Koruma sekmesinden anahtar oluşturun"
-msgstr "to sign, first create a key on the Protection tab"
+msgstr "az aláíráshoz előbb hozzon létre kulcsot a Védelem lapon"
 
 msgid "Word belgesi (.docx)"
-msgstr "Word document (.docx)"
+msgstr "Word-dokumentum (.docx)"
 
 msgid "OpenDocument metni (.odt)"
-msgstr "OpenDocument text (.odt)"
+msgstr "OpenDocument-szöveg (.odt)"
 
 msgid "Düz metin (.txt)"
-msgstr "Plain text (.txt)"
+msgstr "Egyszerű szöveg (.txt)"
 
 msgid "Word şablonu (.dotx)"
-msgstr "Word template (.dotx)"
+msgstr "Word-sablon (.dotx)"
 
 msgid "PDF (.pdf)"
 msgstr "PDF (.pdf)"
 
 msgid "Yazıt açık anahtarı (.yazit-anahtar)"
-msgstr "Yazıt public key (.yazit-anahtar)"
+msgstr "Yazıt nyilvános kulcs (.yazit-anahtar)"
 
 msgid "Excel çalışma kitabı (.xlsx)"
-msgstr "Excel workbook (.xlsx)"
+msgstr "Excel-munkafüzet (.xlsx)"
 
 msgid "OpenDocument hesap tablosu (.ods)"
-msgstr "OpenDocument spreadsheet (.ods)"
+msgstr "OpenDocument-munkafüzet (.ods)"
 
 msgid "CSV, noktalı virgüllü (.csv)"
-msgstr "CSV, semicolon-separated (.csv)"
+msgstr "CSV, pontosvesszővel tagolt (.csv)"
 
 msgid "PowerPoint sunusu (.pptx)"
-msgstr "PowerPoint presentation (.pptx)"
+msgstr "PowerPoint-bemutató (.pptx)"
 
 msgid "OpenDocument sunusu (.odp)"
-msgstr "OpenDocument presentation (.odp)"
+msgstr "OpenDocument-bemutató (.odp)"
 
 msgid "Belge aç"
-msgstr "Open document"
+msgstr "Dokumentum megnyitása"
 
 msgid "Resim ekle"
-msgstr "Insert picture"
+msgstr "Kép beszúrása"
 
 msgid "Ses ya da video ekle"
-msgstr "Insert sound or video"
+msgstr "Hang vagy videó beszúrása"
 
 msgid "Adres mektup: veri dosyası (ilk satır alan adları)"
-msgstr "Mail merge: data file (first row holds field names)"
+msgstr "Körlevél: adatfájl (az első sorban a mezőnevek)"
 
 msgid "Kişi ekle: açık anahtar dosyası"
-msgstr "Add person: public key file"
+msgstr "Személy hozzáadása: nyilvános kulcs fájlja"
 
 msgid "Açık anahtarı dışa aktar"
-msgstr "Export the public key"
+msgstr "Nyilvános kulcs exportálása"
 
 msgid "Belgeler"
 msgstr "Dokumentumok"
@@ -3444,1447 +3447,1486 @@ msgid "Resimler"
 msgstr "Képek"
 
 msgid "Belgenin klasörü"
-msgstr "The document's folder"
+msgstr "A dokumentum mappája"
 
 msgid "Videolar"
 msgstr "Videók"
 
 msgid "Bu klasör açılamadı: {}"
-msgstr "Could not open this folder: {}"
+msgstr "Ez a mappa nem nyitható meg: {}"
 
 msgid "Bu klasörde bu biçimde dosya yok."
-msgstr "There are no files of this format in this folder."
+msgstr "Ebben a mappában nincs ilyen formátumú fájl."
 
 msgid "Bu klasörde açılabilecek dosya yok."
-msgstr "There are no files that can be opened in this folder."
+msgstr "Ebben a mappában nincs megnyitható fájl."
 
 msgid "Klasör adı boş olamaz, \"/\" içeremez."
-msgstr "A folder name can't be empty or contain \"/\"."
+msgstr "A mappanév nem lehet üres, és nem tartalmazhat \"/\" jelet."
 
 msgid "Klasör oluşturulamadı: {}"
-msgstr "Could not create the folder: {}"
+msgstr "Nem sikerült létrehozni a mappát: {}"
 
 msgid "Dosya adını yazın."
-msgstr "Type the file name."
+msgstr "Írja be a fájlnevet."
 
 msgid "Geçerli bir dosya adı yazın."
-msgstr "Type a valid file name."
+msgstr "Írjon be érvényes fájlnevet."
 
 msgid "Klasör yok: {}"
-msgstr "No such folder: {}"
+msgstr "Nincs ilyen mappa: {}"
 
 msgid "Bu adda bir klasör var; başka bir ad yazın."
-msgstr "There is a folder with this name; type another name."
+msgstr "Van ilyen nevű mappa; írjon be másik nevet."
 
 msgid "“{}” zaten var. Üzerine yazmak için yeniden dokunun."
-msgstr "“{}” already exists. Touch again to overwrite."
+msgstr "„{}” már létezik. Felülíráshoz érintse meg újra."
 
 msgid "Üzerine yaz"
-msgstr "Overwrite"
+msgstr "Felülírás"
 
 msgid "Bilinmeyen"
-msgstr "Unknown"
+msgstr "Ismeretlen"
 
 msgid " (seri imza)"
-msgstr " (countersignature)"
+msgstr " (ellenjegyzés)"
 
 msgid "\n  Geçerli: evrak imzadan sonra değişmemiş."
-msgstr "\n  Valid: the document has not changed since it was signed."
+msgstr "\n  Érvényes: a dokumentum az aláírás óta nem változott."
 
 msgid "\n  GEÇERSİZ: sertifika imzadan önce iptal edilmiş."
-msgstr "\n  INVALID: the certificate was revoked before signing."
+msgstr "\n  ÉRVÉNYTELEN: a tanúsítványt az aláírás előtt visszavonták."
 
 msgid "\n  Kesinleşmedi: {}."
-msgstr "\n  Not conclusive: {}."
+msgstr "\n  Nem egyértelmű: {}."
 
 msgid "\n  GEÇERSİZ: {}."
-msgstr "\n  INVALID: {}."
+msgstr "\n  ÉRVÉNYTELEN: {}."
 
 msgid "\n  İmza tarihi (imzalayanın beyanı): {}"
-msgstr "\n  Signing date (as stated by the signer): {}"
+msgstr "\n  Az aláírás dátuma (az aláíró közlése szerint): {}"
 
 msgid "\n  Sertifikayı veren: {}"
-msgstr "\n  Certificate issued by: {}"
+msgstr "\n  A tanúsítvány kibocsátója: {}"
 
 msgid "\n  İptal durumu: denetlenmedi"
-msgstr "\n  Revocation status: not checked"
+msgstr "\n  Visszavonási állapot: nem ellenőrzött"
 
 msgid "\n  İptal durumu: iptal edilmemiş (liste: {})"
-msgstr "\n  Revocation status: not revoked (list: {})"
+msgstr "\n  Visszavonási állapot: nincs visszavonva (lista: {})"
 
 msgid "\n  İptal durumu: {} tarihinde, imzadan sonra iptal edilmiş"
-msgstr "\n  Revocation status: revoked on {}, after signing"
+msgstr "\n  Visszavonási állapot: visszavonva: {}, az aláírás után"
 
 msgid "\n  İptal durumu: {} tarihinde iptal edilmiş"
-msgstr "\n  Revocation status: revoked on {}"
+msgstr "\n  Visszavonási állapot: visszavonva: {}"
 
 msgid "\n  İptal durumu: denetlenemedi ({})"
-msgstr "\n  Revocation status: could not be checked ({})"
+msgstr "\n  Visszavonási állapot: nem ellenőrizhető ({})"
 
 msgid "E-İMZA GEÇERSİZ: {}"
-msgstr "E-SIGNATURE INVALID: {}"
+msgstr "E-ALÁÍRÁS ÉRVÉNYTELEN: {}"
 
 msgid "E-imza geçerli: {}"
-msgstr "E-signature valid: {}"
+msgstr "E-aláírás érvényes: {}"
 
 msgid "E-imza kesinleşmedi: {}"
-msgstr "E-signature not conclusive: {}"
+msgstr "E-aláírás nem egyértelmű: {}"
 
 msgid "imza dosyası okunamadı"
-msgstr "could not read the signature file"
+msgstr "az aláírásfájl nem olvasható"
 
 msgid "imza dosyasında imza yok"
-msgstr "there is no signature in the signature file"
+msgstr "az aláírásfájlban nincs aláírás"
 
 msgid "imzalanan içerik gösterilen evraktan farklı"
-msgstr "the signed content differs from the document shown"
+msgstr "az aláírt tartalom eltér a megjelenített dokumentumtól"
 
 msgid "imza kaydı okunamadı"
-msgstr "could not read the signature record"
+msgstr "az aláírási bejegyzés nem olvasható"
 
 msgid "çok fazla iç içe imza"
-msgstr "too many nested signatures"
+msgstr "túl sok egymásba ágyazott aláírás"
 
 msgid "imzalayanın sertifikası evrakta yok"
-msgstr "the signer's certificate is not in the document"
+msgstr "az aláíró tanúsítványa nincs a dokumentumban"
 
 msgid "imzanın özet algoritması desteklenmiyor"
-msgstr "the digest algorithm of the signature is not supported"
+msgstr "az aláírás kivonatoló algoritmusa nem támogatott"
 
 msgid "evrak imzadan sonra değiştirilmiş"
-msgstr "the document was changed after signing"
+msgstr "a dokumentumot az aláírás után módosították"
 
 msgid "içerik türü imzadakinden farklı"
-msgstr "the content type differs from the one in the signature"
+msgstr "a tartalomtípus eltér az aláírásban szereplőtől"
 
 msgid "imza algoritması desteklenmiyor"
-msgstr "the signature algorithm is not supported"
+msgstr "az aláírási algoritmus nem támogatott"
 
 msgid "imza, evrak ve sertifikayla tutmuyor"
-msgstr "the signature doesn't match the document and certificate"
+msgstr "az aláírás nem egyezik a dokumentummal és a tanúsítvánnyal"
 
 msgid "imzada başka bir sertifika belirtilmiş"
-msgstr "the signature names another certificate"
+msgstr "az aláírás másik tanúsítványt jelöl meg"
 
 msgid "evrak imzayla tutuyor ama sertifikayı veren makam Yazıt'ta tanımlı değil, imzalayanın kimliği doğrulanamadı"
-msgstr "the document matches the signature, but the issuing authority is not known to Yazıt, so the signer's identity could not be verified"
+msgstr "a dokumentum egyezik az aláírással, de a kibocsátót a Yazıt nem ismeri; az aláíró személyazonossága nem igazolható"
 
 msgid "sertifika imza atmaya yetkili değil"
-msgstr "the certificate is not authorised for signing"
+msgstr "a tanúsítvány nem jogosít aláírásra"
 
 msgid "imza tarihi yok, sertifikanın o gün geçerli olduğu bilinemiyor"
-msgstr "no signing date, so it is unknown whether the certificate was valid that day"
+msgstr "nincs aláírási dátum, ezért nem tudni, hogy a tanúsítvány aznap érvényes volt-e"
 
 msgid "imza tarihi gelecekte"
-msgstr "the signing date is in the future"
+msgstr "az aláírás dátuma jövőbeli"
 
 msgid "sertifika imza tarihinde geçerli değilmiş"
-msgstr "the certificate was not valid on the signing date"
+msgstr "a tanúsítvány az aláírás napján nem volt érvényes"
 
 msgid "sertifikada iptal listesinin adresi yok"
-msgstr "the certificate has no revocation list address"
+msgstr "a tanúsítványban nincs visszavonási lista címe"
 
 msgid "sertifikayı veren tanınmıyor"
-msgstr "the certificate issuer is not recognised"
+msgstr "a tanúsítvány kibocsátója nem ismert"
 
 msgid "iptal listesi doğrulanamadı"
-msgstr "could not verify the revocation list"
+msgstr "a visszavonási lista nem ellenőrizhető"
 
 msgid "iptal listesinin süresi dolmuş"
-msgstr "the revocation list has expired"
+msgstr "a visszavonási lista lejárt"
 
 msgid "iptal listesi okunamadı"
-msgstr "could not read the revocation list"
+msgstr "a visszavonási lista nem olvasható"
 
 msgid "sertifikanın süresi dolmuş, artık listede tutulmuyor"
-msgstr "the certificate has expired and is no longer kept on the list"
+msgstr "a tanúsítvány lejárt, és már nem szerepel a listán"
 
 msgid "Denklem yazmak için dokunun"
-msgstr "Touch to write an equation"
+msgstr "Érintse meg egyenlet írásához"
 
 msgid "Bir öğe seçin"
-msgstr "Choose an item"
+msgstr "Válasszon egy elemet"
 
 msgid "Şekli düzenle"
-msgstr "Edit shape"
+msgstr "Alakzat szerkesztése"
 
 msgid "Şeklin içindeki yazı"
-msgstr "Text inside the shape"
+msgstr "Az alakzatban lévő szöveg"
 
 msgid "Kutudaki metin"
-msgstr "Text in the box"
+msgstr "A mezőben lévő szöveg"
 
 msgid "Yazı sanatı"
 msgstr "WordArt"
 
 msgid "Yazı"
-msgstr "Text"
+msgstr "Szöveg"
 
 msgid "Grafik verisi"
-msgstr "Chart data"
+msgstr "Diagram adatai"
 
 msgid "Her satıra bir etiket ve değer yazın, örneğin “Ocak: 12”."
-msgstr "Write a label and a value on each line, for example “January: 12”."
+msgstr "Írjon minden sorba egy címkét és egy értéket, például „Január: 12”."
 
 msgid "Veriler"
-msgstr "Data"
+msgstr "Adatok"
 
 msgid "^ üs, _ alt simge, / kesir, √ kök, ( ) gruplama. Örnek: x=(-b±√(b^2-4ac))/(2a)"
-msgstr "^ power, _ subscript, / fraction, √ root, ( ) grouping. Example: x=(-b±√(b^2-4ac))/(2a)"
+msgstr "^ hatvány, _ alsó index, / tört, √ gyök, ( ) csoportosítás. Példa: x=(-b±√(b^2-4ac))/(2a)"
 
 msgid "Kutunun yanındaki yazı"
-msgstr "Text next to the box"
+msgstr "A négyzet melletti szöveg"
 
 msgid "Seçeneklerden biri seçilir ya da başka bir değer yazılabilir."
-msgstr "One of the options is chosen or another value can be typed."
+msgstr "A lehetőségek egyike választható, vagy más érték is beírható."
 
 msgid "Yalnız seçeneklerden biri seçilebilir."
-msgstr "Only one of the options can be chosen."
+msgstr "Csak egy lehetőség választható."
 
 msgid "Etiket"
-msgstr "Label"
+msgstr "Címke"
 
 msgid "Seçenekler (her satıra bir tane)"
-msgstr "Options (one per line)"
+msgstr "Lehetőségek (soronként egy)"
 
 msgid "Alanın önündeki yazı. Alanı doldurmak için kutusuna dokunun."
-msgstr "Text before the field. Touch the box to fill in the field."
+msgstr "A mező előtti szöveg. A mező kitöltéséhez érintse meg a négyzetet."
 
 msgid "Veri okunamadı: her satıra “Etiket: değer” yazın. Önceki veri korundu."
-msgstr "Could not read the data: write “Label: value” on each line. The previous data was kept."
+msgstr "Az adatok nem olvashatók: minden sorba ezt írja: „Címke: érték”. A korábbi adatok megmaradtak."
 
 msgid "Tarih gg.aa.yyyy biçiminde olmalı (örnek: 10.12.2026)."
-msgstr "The date must be in the form dd.mm.yyyy (example: 10.12.2026)."
+msgstr "A dátum alakja nn.hh.éééé legyen (példa: 10.12.2026)."
 
 msgid "Her sayfanın {} görünür.{}"
-msgstr "Appears {} of every page.{}"
+msgstr "Minden oldal {} látható.{}"
 
 msgid "üstünde"
-msgstr "at the top"
+msgstr "tetején"
 
 msgid "altında"
-msgstr "at the bottom"
+msgstr "alján"
 
 msgid " Değiştirirseniz belgenin özgün bilgisinin yerine bu yazılır."
-msgstr " If you change it, this replaces the original in the document."
+msgstr " Ha módosítja, ez lép a dokumentum eredeti adata helyére."
 
 msgid "Filigran"
-msgstr "Watermark"
+msgstr "Vízjel"
 
 msgid "Her sayfanın ortasında soluk görünür. Boş bırakırsanız filigran kaldırılır."
-msgstr "Appears faintly in the middle of every page. Leave empty to remove the watermark."
+msgstr "Halványan látható minden oldal közepén. A vízjel eltávolításához hagyja üresen."
 
 msgid "Büyük harf yalnız metin paragrafına uygulanır."
-msgstr "A drop cap can only be applied to a text paragraph."
+msgstr "Iniciálé csak szöveges bekezdésre alkalmazható."
 
 msgid "Paragraf bir harfle başlamıyor."
-msgstr "The paragraph doesn't start with a letter."
+msgstr "A bekezdés nem betűvel kezdődik."
 
 msgid "Bu belge parolayla şifreli: önce kendisini açın."
-msgstr "This document is encrypted with a password: open it on its own first."
+msgstr "Ez a dokumentum jelszóval titkosított: előbb nyissa meg külön."
 
 msgid "Dosyada eklenecek metin bulunamadı."
-msgstr "No text to insert was found in the file."
+msgstr "A fájlban nincs beszúrható szöveg."
 
 msgid "{} paragraf eklendi."
-msgstr "{} paragraphs inserted."
+msgstr "{} bekezdés beszúrva."
 
 msgid " {} paragraf yalnız metin olarak alındı."
-msgstr " {} paragraphs were taken as text only."
+msgstr " {} bekezdés csak szövegként került be."
 
 msgid " {} bölüm (tablo, resim vb.) alınamadı."
-msgstr " {} parts (tables, pictures etc.) could not be taken."
+msgstr " {} részt (táblázat, kép stb.) nem sikerült átvenni."
 
 msgid "Metninizi buraya yazın."
-msgstr "Type your text here."
+msgstr "Ide írja a szöveget."
 
 msgid "Yazı Sanatı"
 msgstr "WordArt"
 
 msgid "Seçenek"
-msgstr "Option"
+msgstr "Lehetőség"
 
 msgid "Adı Soyadı"
-msgstr "Full name"
+msgstr "Teljes név"
 
 msgid "Alanı doldur"
-msgstr "Fill in the field"
+msgstr "Mező kitöltése"
 
 msgid "gg.aa.yyyy biçiminde (örnek: 10.12.2026)."
-msgstr "In the form dd.mm.yyyy (example: 10.12.2026)."
+msgstr "nn.hh.éééé alakban (példa: 10.12.2026)."
 
 msgid "Birinci seçenek"
-msgstr "First option"
+msgstr "Első lehetőség"
 
 msgid "İkinci seçenek"
-msgstr "Second option"
+msgstr "Második lehetőség"
 
 msgid "Üçüncü seçenek"
-msgstr "Third option"
+msgstr "Harmadik lehetőség"
 
 msgid "Seçim"
-msgstr "Choice"
+msgstr "Választás"
 
 msgid "Başka değer"
-msgstr "Another value"
+msgstr "Más érték"
 
 msgid "Ayar kaydedilemedi: {}"
-msgstr "Could not save the setting: {}"
+msgstr "Nem sikerült menteni a beállítást: {}"
 
 msgid "Şerit artık sekmeye dokununca açılır, bir komuttan sonra kapanır."
-msgstr "The ribbon now opens when you touch a tab and closes after a command."
+msgstr "A szalag mostantól egy lap érintésére nyílik meg, és parancs után bezárul."
 
 msgid "Türkçe sözlük bulunamadı: hunspell-tr paketini kurun."
-msgstr "Turkish dictionary not found: install the hunspell-tr package."
+msgstr "Nem található a török szótár: telepítse a hunspell-tr csomagot."
 
 msgid "Kullanıcı sözlüğü kaydedilemedi."
-msgstr "Could not save the user dictionary."
+msgstr "Nem sikerült menteni a felhasználói szótárat."
 
 msgid "Sözlük yükleniyor…"
-msgstr "Loading the dictionary…"
+msgstr "Szótár betöltése…"
 
 msgid "Öneriler için kelimeye uzun basın ya da sağ tıklayın."
-msgstr "Press and hold the word or right-click for suggestions."
+msgstr "A javaslatokhoz tartsa nyomva a szót, vagy kattintson rá jobb gombbal."
 
 msgid "Yazım hatası bulunamadı."
-msgstr "No spelling errors found."
+msgstr "Nem található helyesírási hiba."
 
 msgid "“{}” sözlüğe eklendi."
-msgstr "“{}” added to the dictionary."
+msgstr "„{}” hozzáadva a szótárhoz."
 
 msgid "Sonrasında değişiklik yok."
-msgstr "There are no changes after this."
+msgstr "Ezután nincs változás."
 
 msgid "Öncesinde değişiklik yok."
-msgstr "There are no changes before this."
+msgstr "Ez előtt nincs változás."
 
 msgid "Burada izlenen değişiklik yok."
-msgstr "There is no tracked change here."
+msgstr "Itt nincs követett változás."
 
 msgid "Yorum için önce metin seçin."
-msgstr "Select text first to add a comment."
+msgstr "Megjegyzéshez előbb jelöljön ki szöveget."
 
 msgid "Seçili metne bağlı bir not; sayfanın sağında görünür."
-msgstr "A note tied to the selected text; it appears on the right of the page."
+msgstr "A kijelölt szöveghez kötött jegyzet; az oldal jobb szélén látható."
 
 msgid "Yorum çözüldü olarak işaretlendi."
-msgstr "The comment was marked as resolved."
+msgstr "A megjegyzés megoldottnak jelölve."
 
 msgid "Yorum yeniden açıldı."
-msgstr "The comment was reopened."
+msgstr "A megjegyzés újra megnyitva."
 
 msgid "İmleç bir yorumun üstünde değil."
-msgstr "The cursor is not on a comment."
+msgstr "A kurzor nem megjegyzésen áll."
 
 msgid "Değişiklikler izleniyor: yazılan ve silinen metin işaretlenir."
-msgstr "Changes are being tracked: typed and deleted text is marked."
+msgstr "Változáskövetés bekapcsolva: a beírt és törölt szöveg meg van jelölve."
 
 msgid "Değişiklik izleme kapandı."
-msgstr "Change tracking is off."
+msgstr "A változáskövetés kikapcsolva."
 
 msgid "Belgede yorum yok."
-msgstr "The document has no comments."
+msgstr "A dokumentumban nincs megjegyzés."
 
 msgid "Yazar adı"
-msgstr "Author name"
+msgstr "A szerző neve"
 
 msgid "Değişiklikler ve yorumlar bu adla işaretlenir."
-msgstr "Changes and comments are marked with this name."
+msgstr "A változások és megjegyzések ezzel a névvel szerepelnek."
 
 msgid "Yorumu düzenle"
-msgstr "Edit comment"
+msgstr "Megjegyzés szerkesztése"
 
 msgid "Boş bırakırsanız yorum silinir."
-msgstr "If you leave it empty the comment is deleted."
+msgstr "Ha üresen hagyja, a megjegyzés törlődik."
 
 msgid "Yanıt yorumun altında görünür."
-msgstr "The reply appears below the comment."
+msgstr "A válasz a megjegyzés alatt látható."
 
 msgid "Yanıt"
-msgstr "Reply"
+msgstr "Válasz"
 
 msgid "Şekil"
-msgstr "Figure"
+msgstr "Ábra"
 
 msgid "(boş not)"
-msgstr "(empty note)"
+msgstr "(üres jegyzet)"
 
 msgid "Önce listeden bir yer imi seçin."
-msgstr "Choose a bookmark from the list first."
+msgstr "Előbb válasszon könyvjelzőt a listából."
 
 msgid "Köprü yalnız düzenlenebilir paragrafa eklenir."
-msgstr "A link can only be added to an editable paragraph."
+msgstr "Hivatkozás csak szerkeszthető bekezdésbe szúrható be."
 
 msgid "Web adresine ya da bu belgedeki bir yer imine bağlantı."
-msgstr "A link to a web address or a bookmark in this document."
+msgstr "Hivatkozás webcímre vagy a dokumentum egyik könyvjelzőjére."
 
 msgid "Görünen metin"
-msgstr "Displayed text"
+msgstr "Megjelenő szöveg"
 
 msgid "Web adresi"
-msgstr "Web address"
+msgstr "Webcím"
 
 msgid "Bu belgede"
-msgstr "In this document"
+msgstr "Ebben a dokumentumban"
 
 msgid "Yer imi ya da başlık"
-msgstr "Bookmark or heading"
+msgstr "Könyvjelző vagy címsor"
 
 msgid "Köprüyü kaldır"
-msgstr "Remove link"
+msgstr "Hivatkozás eltávolítása"
 
 msgid "Yer imi: {}"
-msgstr "Bookmark: {}"
+msgstr "Könyvjelző: {}"
 
 msgid "Listeden bir yer imi ya da başlık seçin."
-msgstr "Choose a bookmark or heading from the list."
+msgstr "Válasszon könyvjelzőt vagy címsort a listából."
 
 msgid "Adres yazın."
-msgstr "Type an address."
+msgstr "Írjon be egy címet."
 
 msgid "Bu adres açılmadı: {}"
-msgstr "This address was not opened: {}"
+msgstr "Ez a cím nem lett megnyitva: {}"
 
 msgid "Açılıyor: {}"
-msgstr "Opening: {}"
+msgstr "Megnyitás: {}"
 
 msgid "Adres açılamadı: {}"
-msgstr "Could not open the address: {}"
+msgstr "Nem sikerült megnyitni a címet: {}"
 
 msgid "Yer imi imlecin bulunduğu paragrafa eklenir. Ad harfle başlar, boşluk içermez."
-msgstr "The bookmark is added to the paragraph with the cursor. The name starts with a letter and has no spaces."
+msgstr "A könyvjelző a kurzort tartalmazó bekezdésbe kerül. A név betűvel kezdődik, és nincs benne szóköz."
 
 msgid "Yer imi adı"
-msgstr "Bookmark name"
+msgstr "Könyvjelző neve"
 
 msgid "Belgedeki yer imleri"
-msgstr "Bookmarks in the document"
+msgstr "A dokumentum könyvjelzői"
 
 msgid "Yer imi adı harfle başlamalı."
-msgstr "A bookmark name must start with a letter."
+msgstr "A könyvjelző nevének betűvel kell kezdődnie."
 
 msgid "Yer imi düzenlenebilir bir paragrafa eklenir."
-msgstr "A bookmark is added to an editable paragraph."
+msgstr "Könyvjelző szerkeszthető bekezdésbe kerül."
 
 msgid "Bu adda bir yer imi belgede zaten var."
-msgstr "There is already a bookmark with this name in the document."
+msgstr "A dokumentumban már van ilyen nevű könyvjelző."
 
 msgid "“{}” yer imi eklendi."
-msgstr "Bookmark “{}” added."
+msgstr "„{}” könyvjelző hozzáadva."
 
 msgid "Bu yer imi birden çok paragrafa yayılıyor; Yazıt'ta silinemez."
-msgstr "This bookmark spans several paragraphs; it can't be deleted in Yazıt."
+msgstr "Ez a könyvjelző több bekezdésre terjed ki; a Yazıtban nem törölhető."
 
 msgid "“{}” yer imi bulunamadı."
-msgstr "Bookmark “{}” not found."
+msgstr "„{}” könyvjelző nem található."
 
 msgid "Not yalnız düzenlenebilir paragrafa eklenir."
-msgstr "A note can only be added to an editable paragraph."
+msgstr "Jegyzet csak szerkeszthető bekezdésbe szúrható be."
 
 msgid "Son not"
-msgstr "Endnote"
+msgstr "Végjegyzet"
 
 msgid "Dipnot"
-msgstr "Footnote"
+msgstr "Lábjegyzet"
 
 msgid "{} numaralı {}. Word'de {}."
-msgstr "{1} number {0}. In Word it is {2}."
+msgstr "{1}, {0}. szám. A Wordben {2} található."
 
 msgid "belgenin sonunda"
-msgstr "at the end of the document"
+msgstr "a dokumentum végén"
 
 msgid "sayfanın altında"
-msgstr "at the bottom of the page"
+msgstr "az oldal alján"
 
 msgid "Not metni"
-msgstr "Note text"
+msgstr "A jegyzet szövege"
 
 msgid "Notu sil"
-msgstr "Delete note"
+msgstr "Jegyzet törlése"
 
 msgid "Belgede son not yok."
-msgstr "The document has no endnotes."
+msgstr "A dokumentumban nincs végjegyzet."
 
 msgid "Belgede dipnot yok."
-msgstr "The document has no footnotes."
+msgstr "A dokumentumban nincs lábjegyzet."
 
 msgid "Belgede silinecek not yok."
-msgstr "There are no notes to delete in the document."
+msgstr "A dokumentumban nincs törölhető jegyzet."
 
 msgid "{} not silindi."
-msgstr "{} notes deleted."
+msgstr "{} jegyzet törölve."
 
 msgid "İmlecin bulunduğu paragrafın altına numaralı yazı eklenir (Şekil 1: …). Numaralar kendiliğinden güncellenir."
-msgstr "Numbered text is added below the paragraph with the cursor (Figure 1: …). Numbers update by themselves."
+msgstr "A kurzort tartalmazó bekezdés alá számozott felirat kerül (Ábra 1: …). A számok maguktól frissülnek."
 
 msgid "Çapraz referans düzenlenebilir bir paragrafa eklenir."
-msgstr "A cross-reference is added to an editable paragraph."
+msgstr "Kereszthivatkozás szerkeszthető bekezdésbe kerül."
 
 msgid "Seçtiğiniz yerin metni imlece eklenir; o yer değişince kendiliğinden güncellenir."
-msgstr "The text of the place you choose is added at the cursor; it updates by itself when that place changes."
+msgstr "A választott hely szövege a kurzorhoz kerül; magától frissül, ha a hely változik."
 
 msgid "Neye başvurulsun?"
-msgstr "What should it refer to?"
+msgstr "Mire hivatkozzon?"
 
 msgid "Listeden bir yer seçin."
-msgstr "Choose a place from the list."
+msgstr "Válasszon helyet a listából."
 
 msgid "Bu yer düzenlenemediği için başvurulamaz."
-msgstr "This place can't be referred to because it can't be edited."
+msgstr "Erre a helyre nem lehet hivatkozni, mert nem szerkeszthető."
 
 msgid "Figürler tablosu"
-msgstr "Table of figures"
+msgstr "Ábrajegyzék"
 
 msgid "Belgede başlık yok."
-msgstr "The document has no headings."
+msgstr "A dokumentumban nincs címsor."
 
 msgid "Belgede bu etiketli resim yazısı yok."
-msgstr "The document has no captions with this label."
+msgstr "A dokumentumban nincs ilyen címkéjű felirat."
 
 msgid "Yenilenecek tablo yok."
-msgstr "There is no table to refresh."
+msgstr "Nincs frissíthető jegyzék."
 
 msgid "Tablo yenilendi."
-msgstr "Table refreshed."
+msgstr "Jegyzék frissítve."
 
 msgid "{} tablo yenilendi."
-msgstr "{} tables refreshed."
+msgstr "{} jegyzék frissítve."
 
 msgid "Belgede içindekiler tablosu yok."
-msgstr "The document has no table of contents."
+msgstr "A dokumentumban nincs tartalomjegyzék."
 
 msgid "Seçilen etiketli resim yazılarının listesi imlece eklenir; varsa yenilenir."
-msgstr "A list of captions with the chosen label is added at the cursor; an existing one is refreshed."
+msgstr "A választott címkéjű feliratok listája a kurzorhoz kerül; a meglévő frissül."
 
 msgid "Belgede figürler tablosu yok."
-msgstr "The document has no table of figures."
+msgstr "A dokumentumban nincs ábrajegyzék."
 
 msgid "Figürler tablosu yenilendi."
-msgstr "Table of figures refreshed."
+msgstr "Ábrajegyzék frissítve."
 
 msgid "Salt okunur"
-msgstr "Read-only"
+msgstr "Csak olvasható"
 
 msgid "Yalnız açıklama"
-msgstr "Comments only"
+msgstr "Csak megjegyzések"
 
 msgid "Yalnız form doldurma"
-msgstr "Filling in forms only"
+msgstr "Csak űrlapkitöltés"
 
 msgid "Parolayla şifreli · AES-256, Word uyumlu"
-msgstr "Password-encrypted · AES-256, Word compatible"
+msgstr "Jelszóval titkosítva · AES-256, Word-kompatibilis"
 
 msgid "Kişiye özel · {} kişi · kuantum dayanıklı"
-msgstr "Encrypted for people · {} people · quantum-resistant"
+msgstr "Személyeknek titkosítva · {} személy · kvantumbiztos"
 
 msgid "İmzalı: {} · {}"
-msgstr "Signed: {} · {}"
+msgstr "Aláírva: {} · {}"
 
 msgid "İMZA GEÇERSİZ: belge imzadan sonra değiştirilmiş"
-msgstr "SIGNATURE INVALID: the document was changed after signing"
+msgstr "AZ ALÁÍRÁS ÉRVÉNYTELEN: a dokumentumot az aláírás után módosították"
 
 msgid "Kaydedince imzalanacak (ML-DSA-65)"
-msgstr "Will be signed when saved (ML-DSA-65)"
+msgstr "Mentéskor aláírja (ML-DSA-65)"
 
 msgid "{} e-imza, hepsi geçerli"
-msgstr "{} e-signatures, all valid"
+msgstr "{} e-aláírás, mind érvényes"
 
 msgid "{} e-imza, GEÇERSİZ olan var"
-msgstr "{} e-signatures, some INVALID"
+msgstr "{} e-aláírás, van köztük ÉRVÉNYTELEN"
 
 msgid "{} e-imza, kesinleşmeyen var"
-msgstr "{} e-signatures, some not conclusive"
+msgstr "{} e-aláírás, van köztük nem egyértelmű"
 
 msgid "Parolalı belge açıldı; kaydedince yine aynı parolayla şifrelenir."
-msgstr "The password-protected document was opened; it is encrypted with the same password when saved."
+msgstr "A jelszavas dokumentum megnyitva; mentéskor ugyanazzal a jelszóval titkosítja."
 
 msgid "Kişiye özel şifreli belge açıldı."
-msgstr "The document encrypted for you was opened."
+msgstr "Az Önnek titkosított dokumentum megnyitva."
 
 msgid "Şu alıcıların anahtarı sizde yok, kaydedince listeden çıkarlar: {}."
-msgstr "You don't have the keys of these recipients, they will be dropped when you save: {}."
+msgstr "Ezeknek a címzetteknek a kulcsa nincs meg Önnél; mentéskor kikerülnek a listából: {}."
 
 msgid "İmza geçerli: {} ({})."
-msgstr "Signature valid: {} ({})."
+msgstr "Az aláírás érvényes: {} ({})."
 
 msgid "Dikkat: imza geçersiz, belge imzalandıktan sonra değiştirilmiş."
-msgstr "Warning: the signature is invalid, the document was changed after signing."
+msgstr "Figyelem: az aláírás érvénytelen, a dokumentumot az aláírás után módosították."
 
 msgid "Belge korumalı (salt okunur)."
-msgstr "The document is protected (read-only)."
+msgstr "A dokumentum védett (csak olvasható)."
 
 msgid "Belge AES-256 ile şifrelenir; Yazıt, Word ve LibreOffice bu parolayla açar. Parolayı unutursanız belge açılamaz."
-msgstr "The document is encrypted with AES-256; Yazıt, Word and LibreOffice open it with this password. If you forget the password the document can't be opened."
+msgstr "A dokumentumot AES-256 titkosítja; a Yazıt, a Word és a LibreOffice ezzel a jelszóval nyitja meg. Ha elfelejti a jelszót, a dokumentum nem nyitható meg."
 
 msgid "Parola"
 msgstr "Jelszó"
 
 msgid "Parolayı yeniden yazın"
-msgstr "Type the password again"
+msgstr "Írja be újra a jelszót"
 
 msgid "Şifrele"
-msgstr "Encrypt"
+msgstr "Titkosítás"
 
 msgid "Şifre kaldırıldı: kaydedince belge şifresiz yazılır."
-msgstr "Encryption removed: the document is written unencrypted when saved."
+msgstr "Titkosítás eltávolítva: mentéskor a dokumentum titkosítás nélkül íródik ki."
 
 msgid "Koruma Word'de de geçerlidir. Yazıt korumalı belgeyi salt okunur açar. Parola isteğe bağlıdır; verirseniz korumayı yalnız parolayı bilen kaldırır."
-msgstr "Protection works in Word too. Yazıt opens a protected document read-only. The password is optional; if you set one, only those who know it can remove the protection."
+msgstr "A védelem a Wordben is érvényes. A Yazıt a védett dokumentumot csak olvasásra nyitja meg. A jelszó nem kötelező; ha megadja, a védelmet csak az oldhatja fel, aki ismeri."
 
 msgid "Parola (isteğe bağlı)"
-msgstr "Password (optional)"
+msgstr "Jelszó (nem kötelező)"
 
 msgid "Koru"
-msgstr "Protect"
+msgstr "Védelem bekapcsolása"
 
 msgid "Kişiye özel şifrelerken alıcı olarak seçebileceğiniz kişilerin açık anahtarları. Anahtar dosyasını (.yazit-anahtar) kişinin kendisinden alın ve parmak izini onunla karşılaştırın."
-msgstr "Public keys of the people you can choose as recipients when encrypting. Get the key file (.yazit-anahtar) from the person directly and compare the fingerprint with them."
+msgstr "Azoknak a nyilvános kulcsai, akiket címzettként választhat. A kulcsfájlt (.yazit-anahtar) magától az illetőtől kérje el, és egyeztesse vele az ujjlenyomatot."
 
 msgid "Kişi ekle"
-msgstr "Add person"
+msgstr "Személy hozzáadása"
 
 msgid "Açılan özgün evrakın imzaları; Yazıt'ta yaptığınız değişiklikleri kapsamaz. Bilgi amaçlıdır, resmî doğrulama yerine geçmez."
-msgstr "Signatures of the original document that was opened; they don't cover changes you make in Yazıt. For information only, not a substitute for official verification."
+msgstr "A megnyitott eredeti dokumentum aláírásai; a Yazıtban végzett módosításokra nem terjednek ki. Csak tájékoztatás, nem helyettesíti a hivatalos ellenőrzést."
 
 msgid "İptal durumunu denetle"
-msgstr "Check revocation status"
+msgstr "Visszavonási állapot ellenőrzése"
 
 msgid "{}\n\nİptal listesi indiriliyor…"
-msgstr "{}\n\nDownloading the revocation list…"
+msgstr "{}\n\nVisszavonási lista letöltése…"
 
 msgid "Yeniden dene"
-msgstr "Try again"
+msgstr "Próbálja újra"
 
 msgid "iptal listesi indirilemedi, internet bağlantısını denetleyin"
-msgstr "could not download the revocation list, check the internet connection"
+msgstr "a visszavonási lista nem tölthető le, ellenőrizze az internetkapcsolatot"
 
 msgid "Belgeyi yalnız seçtiğiniz kişiler Yazıt ile açabilir. Kuantum bilgisayarlara dayanıklı ML-KEM-768 (FIPS 203) ile X25519 birlikte kullanılır; belge AES-256-GCM ile şifrelenir. Word bu belgeyi açamaz."
-msgstr "Only the people you choose can open the document, with Yazıt. Quantum-resistant ML-KEM-768 (FIPS 203) is used together with X25519; the document is encrypted with AES-256-GCM. Word can't open this document."
+msgstr "A dokumentumot csak a kiválasztott személyek nyithatják meg a Yazıttal. A kvantumbiztos ML-KEM-768 (FIPS 203) az X25519-cel együtt működik; a dokumentumot AES-256-GCM titkosítja. A Word ezt a dokumentumot nem tudja megnyitni."
 
 msgid "Korumayı koyan kişinin verdiği parolayı yazın."
-msgstr "Type the password given by the person who set the protection."
+msgstr "Írja be a védelmet beállító személytől kapott jelszót."
 
 msgid "Koruma kaldırıldı: belge düzenlenebilir."
-msgstr "Protection removed: the document can be edited."
+msgstr "Védelem feloldva: a dokumentum szerkeszthető."
 
 msgid "Kaydederken imzalanmayacak."
-msgstr "It will not be signed when saved."
+msgstr "Mentéskor nem lesz aláírva."
 
 msgid "Kaydedince ML-DSA-65 ile imzalanacak. Word imzalı belgeyi yine açar."
-msgstr "It will be signed with ML-DSA-65 when saved. Word can still open a signed document."
+msgstr "Mentéskor ML-DSA-65 aláírást kap. A Word az aláírt dokumentumot továbbra is megnyitja."
 
 msgid "Kişiye özel şifreleme için önce kendi anahtarınız gerekir. "
-msgstr "You need your own key first to encrypt for people. "
+msgstr "Személyeknek való titkosításhoz előbb saját kulcs kell. "
 
 msgid "İmzalamak için önce kendi anahtarınız gerekir. "
-msgstr "You need your own key first to sign. "
+msgstr "Aláíráshoz előbb saját kulcs kell. "
 
 msgid "Anahtar oluştur"
-msgstr "Create key"
+msgstr "Kulcs létrehozása"
 
 msgid "{}Yazıt size kuantum dayanıklı bir anahtar çifti üretir (ML-KEM-768, X25519, ML-DSA-65). Gizli anahtar yalnız sizin okuyabileceğiniz bir dosyada kalır; açık anahtarı başkalarıyla paylaşırsınız."
-msgstr "{}Yazıt creates a quantum-resistant key pair for you (ML-KEM-768, X25519, ML-DSA-65). The secret key stays in a file only you can read; you share the public key with others."
+msgstr "{}A Yazıt kvantumbiztos kulcspárt hoz létre Önnek (ML-KEM-768, X25519, ML-DSA-65). A titkos kulcs egy csak Ön által olvasható fájlban marad; a nyilvánosat megosztja másokkal."
 
 msgid "Adınız (imzada ve alıcı listelerinde görünür)"
-msgstr "Your name (shown in signatures and recipient lists)"
+msgstr "Az Ön neve (az aláírásokban és a címzettlistákban látható)"
 
 msgid "Size kişiye özel belge göndermek isteyenlere açık anahtarınızı verin. Parmak izini telefonda ya da yüz yüze karşılaştırın."
-msgstr "Give your public key to those who want to send you documents encrypted for you. Compare the fingerprint by phone or face to face."
+msgstr "Adja oda nyilvános kulcsát azoknak, akik titkosított dokumentumot küldenének Önnek. Az ujjlenyomatot telefonon vagy személyesen egyeztessék."
 
 msgid "{} kişilerden silindi."
-msgstr "{} was deleted from people."
+msgstr "{} törölve a személyek közül."
 
 msgid "Parolayı yazın."
-msgstr "Type the password."
+msgstr "Írja be a jelszót."
 
 msgid "Parola yanlış. Büyük/küçük harfe dikkat edin."
-msgstr "Wrong password. Mind upper and lower case."
+msgstr "Hibás jelszó. Ügyeljen a kis- és nagybetűkre."
 
 msgid "Parola boş olamaz."
-msgstr "The password can't be empty."
+msgstr "A jelszó nem lehet üres."
 
 msgid "Parolalar aynı değil."
-msgstr "The passwords are not the same."
+msgstr "A jelszavak nem egyeznek."
 
 msgid "Parola en az 6 karakter olmalı."
-msgstr "The password must have at least 6 characters."
+msgstr "A jelszó legalább 6 karakter legyen."
 
 msgid "Kaydedince belge parolayla şifrelenecek."
-msgstr "The document will be encrypted with the password when saved."
+msgstr "Mentéskor a dokumentum jelszóval titkosítva lesz."
 
 msgid "En az bir kişi seçin (siz her zaman alıcısınız)."
-msgstr "Choose at least one person (you are always a recipient)."
+msgstr "Válasszon legalább egy személyt (Ön mindig címzett)."
 
 msgid "Kaydedince belge size ve seçtiğiniz {} kişiye özel şifrelenecek."
-msgstr "The document will be encrypted for you and the {} people you chose when saved."
+msgstr "Mentéskor a dokumentum Önnek és a kiválasztott {} személynek lesz titkosítva."
 
 msgid "Belge korundu: artık salt okunur. Koruma Word'de de geçerlidir."
-msgstr "The document is protected: it is now read-only. Protection works in Word too."
+msgstr "Dokumentum védve: mostantól csak olvasható. A védelem a Wordben is érvényes."
 
 msgid "Adınızı yazın."
-msgstr "Type your name."
+msgstr "Írja be a nevét."
 
 msgid "Anahtarınız oluşturuldu. Parmak izi: {}"
-msgstr "Your key was created. Fingerprint: {}"
+msgstr "A kulcsa elkészült. Ujjlenyomat: {}"
 
 msgid "Anahtar yazılamadı: {}"
-msgstr "Could not write the key: {}"
+msgstr "Nem sikerült kiírni a kulcsot: {}"
 
 msgid "Parolalı belge"
-msgstr "Password-protected document"
+msgstr "Jelszavas dokumentum"
 
 msgid "“{}” parolayla şifrelenmiş."
-msgstr "“{}” is encrypted with a password."
+msgstr "„{}” jelszóval titkosított."
 
 msgid "Açık anahtarınız kaydedildi: {}"
-msgstr "Your public key was saved: {}"
+msgstr "Nyilvános kulcsa mentve: {}"
 
 msgid "Kaydedilemedi: {}"
-msgstr "Could not save: {}"
+msgstr "Nem sikerült menteni: {}"
 
 msgid "Bu sizin kendi açık anahtarınız."
-msgstr "This is your own public key."
+msgstr "Ez az Ön saját nyilvános kulcsa."
 
 msgid "{} eklendi. Parmak izi: {}"
-msgstr "{} added. Fingerprint: {}"
+msgstr "{} hozzáadva. Ujjlenyomat: {}"
 
 msgid "Okunamadı: {}"
-msgstr "Could not read: {}"
+msgstr "Nem olvasható: {}"
 
 msgid "Bu dosya bir Yazıt açık anahtarı değil."
-msgstr "This file is not a Yazıt public key."
+msgstr "Ez a fájl nem Yazıt nyilvános kulcs."
 
 msgid "şifreli dosya bozuk ({})"
-msgstr "the encrypted file is damaged ({})"
+msgstr "a titkosított fájl sérült ({})"
 
 msgid "bu belge kişiye özel şifreli; açmak için Yazıt anahtarınız gerekir"
-msgstr "this document is encrypted for specific people; you need your Yazıt key to open it"
+msgstr "ez a dokumentum meghatározott személyeknek titkosított; megnyitásához az Ön Yazıt-kulcsa kell"
 
 msgid "bu belge size şifrelenmemiş"
-msgstr "this document was not encrypted for you"
+msgstr "ezt a dokumentumot nem Önnek titkosították"
 
 msgid "En az bir alıcı gerekli."
-msgstr "At least one recipient is needed."
+msgstr "Legalább egy címzett kell."
 
 msgid "{} adlı kişinin anahtarı bozuk."
-msgstr "The key of {} is damaged."
+msgstr "{} kulcsa sérült."
 
 msgid "şifreleme"
-msgstr "encryption"
+msgstr "titkosítás"
 
 msgid "başlık"
-msgstr "header"
+msgstr "fejléc"
 
 msgid "sürüm"
-msgstr "version"
+msgstr "verzió"
 
 msgid "alıcı satırı"
-msgstr "recipient row"
+msgstr "címzettsor"
 
 msgid "kapsül"
-msgstr "capsule"
+msgstr "kapszula"
 
 msgid "anahtar açılmadı"
-msgstr "the key could not be opened"
+msgstr "a kulcs nem nyitható meg"
 
 msgid "içerik doğrulanamadı (kurcalanmış olabilir)"
-msgstr "the content could not be verified (it may have been tampered with)"
+msgstr "a tartalom nem ellenőrizhető (lehet, hogy módosították)"
 
 msgid "paket çok büyük"
-msgstr "the package is too large"
+msgstr "a csomag túl nagy"
 
 msgid "Düzey yalnız liste paragrafında değişir."
-msgstr "The level can only be changed in a list paragraph."
+msgstr "A szint csak listabekezdésben módosítható."
+
+msgid "yorum"
+msgstr "megjegyzés"
+
+msgid "dipnot"
+msgstr "lábjegyzet"
 
 msgid "{} kelime  ·  {} karakter"
-msgstr "{} words  ·  {} characters"
+msgstr "{} szó  ·  {} karakter"
 
 msgid "Bu belgede Yazıt'ın düzenleyemediği içerik var ({}). Bu bölümler korunur, kaydedince olduğu gibi kalır."
-msgstr "This document has content Yazıt can't edit ({}). These parts are protected and stay as they are when you save."
+msgstr "A dokumentumban olyan tartalom van, amelyet a Yazıt nem tud szerkeszteni ({}). Ezek a részek védettek, mentéskor változatlanok maradnak."
 
 msgid "{} seçildi. Silmek için Sil tuşuna basın ya da uzun basıp “Sil”i seçin."
-msgstr "{} selected. To delete it press Delete, or press and hold and choose “Delete”."
+msgstr "{} kijelölve. Törléshez nyomja meg a Delete billentyűt, vagy tartsa nyomva és válassza a „Törlés” parancsot."
 
 msgid "{}: Yazıt'ta düzenlenemez, belgede olduğu gibi korunur."
-msgstr "{}: can't be edited in Yazıt, kept in the document as it is."
+msgstr "{}: a Yazıtban nem szerkeszthető, a dokumentumban változatlan marad."
 
 msgid "Bu paragrafta Yazıt'ın gösteremediği içerik var ({}). Düzenlemek için uzun basıp “Düzenlemeye aç”ı seçin."
-msgstr "This paragraph has content Yazıt can't show ({}). To edit, press and hold and choose “Allow editing”."
+msgstr "Ebben a bekezdésben olyan tartalom van, amelyet a Yazıt nem tud megjeleníteni ({}). Szerkesztéshez tartsa nyomva, és válassza a „Szerkesztés engedélyezése” parancsot."
 
 msgid "Düzenlemeye açıldı. Bu paragrafı değiştirirseniz şunlar kaybolur: {}."
-msgstr "Opened for editing. If you change this paragraph, these are lost: {}."
+msgstr "Szerkesztés engedélyezve. Ha módosítja a bekezdést, ez elvész: {}."
 
 msgid "Resim açılamadı: {}"
-msgstr "Could not open the picture: {}"
+msgstr "A kép nem nyitható meg: {}"
 
 msgid "Resim okunamadı: {}"
-msgstr "Could not read the picture: {}"
+msgstr "A kép nem olvasható: {}"
 
 msgid "Resim çok büyük (en çok 50 MB)."
-msgstr "The picture is too large (at most 50 MB)."
+msgstr "A kép túl nagy (legfeljebb 50 MB)."
 
 msgid "Bu resim biçimi desteklenmiyor (PNG, JPEG, GIF, BMP)."
-msgstr "This picture format is not supported (PNG, JPEG, GIF, BMP)."
+msgstr "Ez a képformátum nem támogatott (PNG, JPEG, GIF, BMP)."
 
 msgid "Resim bozuk."
-msgstr "The picture is damaged."
+msgstr "A kép sérült."
 
 msgid "UYAP evrakının (.udf) üzerine yazılmaz: Word, ODT ya da düz metin olarak kaydedin."
-msgstr "A UYAP document (.udf) is not overwritten: save it as Word, ODT or plain text."
+msgstr "UYAP-irat (.udf) nem írható felül: mentse Word, ODT vagy egyszerű szöveg formátumban."
 
 msgid "Kaydedildi; bu biçimde saklanamayanlar: {}."
-msgstr "Saved; what this format can't store: {}."
+msgstr "Mentve; ebben a formátumban nem tárolható: {}."
 
 msgid "Şablon kaydedildi: başlangıç ekranında “Şablondan başla” altında."
-msgstr "Template saved: find it on the start screen under “Start from a template”."
+msgstr "Sablon mentve: a kezdőképernyőn a „Kezdés sablonból” alatt."
 
 msgid "Adsız belge.docx"
-msgstr "Untitled document.docx"
+msgstr "Névtelen dokumentum.docx"
 
 msgid "Otomatik heceleme açık: satır sonundaki kelimeler hecesinden bölünür."
-msgstr "Automatic hyphenation on: words at line ends are split by syllable."
+msgstr "Automatikus elválasztás be: a sorvégi szavak szótagonként törnek."
 
 msgid "Otomatik heceleme kapalı."
-msgstr "Automatic hyphenation off."
+msgstr "Automatikus elválasztás ki."
 
 msgid "Dil değişti; bazı listeler Yazıt yeniden açılınca yenilenir."
-msgstr "The language changed; some lists are refreshed when Yazıt is opened again."
+msgstr "A nyelv megváltozott; néhány lista a Yazıt újranyitásakor frissül."
 
 msgid "Sütun grafiği"
-msgstr "Column chart"
+msgstr "Oszlopdiagram"
 
 msgid "Çubuk grafiği"
-msgstr "Bar chart"
+msgstr "Sávdiagram"
 
 msgid "Çizgi grafiği"
-msgstr "Line chart"
+msgstr "Vonaldiagram"
 
 msgid "Alan grafiği"
-msgstr "Area chart"
+msgstr "Területdiagram"
 
 msgid "Pasta grafiği"
-msgstr "Pie chart"
+msgstr "Kördiagram"
 
 msgid "Halka grafiği"
-msgstr "Doughnut chart"
+msgstr "Perecdiagram"
 
 msgid "Tarih seçmek için dokunun"
-msgstr "Touch to choose a date"
+msgstr "Érintse meg dátum választásához"
 
 msgid "Metin yazmak için dokunun"
-msgstr "Touch to type text"
+msgstr "Érintse meg szöveg írásához"
 
 msgid "Dikdörtgen"
-msgstr "Rectangle"
+msgstr "Téglalap"
 
 msgid "Yuvarlak köşeli dikdörtgen"
-msgstr "Rounded rectangle"
+msgstr "Lekerekített téglalap"
 
 msgid "Elips"
-msgstr "Ellipse"
+msgstr "Ellipszis"
 
 msgid "Üçgen"
-msgstr "Triangle"
+msgstr "Háromszög"
 
 msgid "Dik üçgen"
-msgstr "Right triangle"
+msgstr "Derékszögű háromszög"
 
 msgid "Eşkenar dörtgen"
-msgstr "Rhombus"
+msgstr "Rombusz"
 
 msgid "Beşgen"
-msgstr "Pentagon"
+msgstr "Ötszög"
 
 msgid "Altıgen"
-msgstr "Hexagon"
+msgstr "Hatszög"
 
 msgid "Yıldız"
-msgstr "Star"
+msgstr "Csillag"
 
 msgid "Sağ ok"
-msgstr "Right arrow"
+msgstr "Jobbra nyíl"
 
 msgid "Sol ok"
-msgstr "Left arrow"
+msgstr "Balra nyíl"
 
 msgid "Kalp"
-msgstr "Heart"
+msgstr "Szív"
 
 msgid "Konuşma balonu"
-msgstr "Speech bubble"
+msgstr "Szövegbuborék"
 
 msgid "Artı"
-msgstr "Plus"
+msgstr "Plusz"
 
 msgid "Grafik başlığı"
-msgstr "Chart title"
+msgstr "Diagramcím"
+
+msgid "Ocak"
+msgstr "Január"
 
 msgid "Şubat"
-msgstr "February"
+msgstr "Február"
+
+msgid "Mart"
+msgstr "Március"
+
+msgid "Nisan"
+msgstr "Április"
 
 msgid "Veri yok"
-msgstr "No data"
+msgstr "Nincs adat"
 
 msgid "Bir öğe seçin."
-msgstr "Choose an item."
+msgstr "Válasszon elemet."
 
 msgid "ODT paketi okunamadı: {}"
-msgstr "Could not read the ODT package: {}"
+msgstr "Az ODT-csomag nem olvasható: {}"
 
 msgid "Dizin"
-msgstr "Index"
+msgstr "Tárgymutató"
 
 msgid "ODT paketi çok büyük."
-msgstr "The ODT package is too large."
+msgstr "Az ODT-csomag túl nagy."
 
 msgid "ODT paketinde {} yok."
-msgstr "There is no {} in the ODT package."
+msgstr "Az ODT-csomagból hiányzik: {}."
 
 msgid "Bu bir metin belgesi değil (office:text yok)."
-msgstr "This is not a text document (no office:text)."
+msgstr "Ez nem szöveges dokumentum (nincs office:text)."
 
 msgid "satır içi resimler"
-msgstr "inline pictures"
+msgstr "szövegközi képek"
+
+msgid "yorumlar"
+msgstr "megjegyzések"
 
 msgid "Word formülleri"
-msgstr "Word equations"
+msgstr "Word-egyenletek"
 
 msgid "Word dipnotları"
-msgstr "Word footnotes"
+msgstr "Word-lábjegyzetek"
 
 msgid "değişiklik"
-msgstr "change"
+msgstr "változás"
 
 msgid "izlenen değişiklikler"
-msgstr "tracked changes"
+msgstr "követett változások"
+
+msgid "çizim"
+msgstr "rajz"
+
+msgid "resim"
+msgstr "kép"
+
+msgid "bölümlerin ayrı sayfa düzeni"
+msgstr "a szakaszok saját oldalbeállítása"
 
 msgid "ODT şifrelemesi tanınmadı."
-msgstr "The ODT encryption was not recognised."
+msgstr "Az ODT titkosítása nem ismerhető fel."
 
 msgid "Bu ODT eski bir şifrelemeyle (Blowfish) korunuyor; Yazıt açamıyor."
-msgstr "This ODT is protected with an old encryption (Blowfish); Yazıt can't open it."
+msgstr "Ezt az ODT-t régi titkosítás (Blowfish) védi; a Yazıt nem tudja megnyitni."
 
 msgid "parola yanlış"
-msgstr "wrong password"
+msgstr "hibás jelszó"
 
 msgid "bu şifreleme desteklenmiyor ({})"
-msgstr "this encryption is not supported ({})"
+msgstr "ez a titkosítás nem támogatott ({})"
 
 msgid "{} yok"
-msgstr "no {}"
+msgstr "hiányzik: {}"
 
 msgid "{} akışı yok"
-msgstr "no {} stream"
+msgstr "hiányzó adatfolyam: {}"
 
 msgid "yalnız Agile (Office 2010 ve sonrası) şifreleme açılır"
-msgstr "only Agile encryption (Office 2010 and later) can be opened"
+msgstr "csak az Agile titkosítás (Office 2010 és újabb) nyitható meg"
 
 msgid "parolasız (sertifikalı) şifreleme"
-msgstr "encryption without a password (with a certificate)"
+msgstr "jelszó nélküli (tanúsítványos) titkosítás"
 
 msgid "tur sayısı çok büyük"
-msgstr "the number of rounds is too large"
+msgstr "a körök száma túl nagy"
 
 msgid "tuz kısa"
-msgstr "the salt is too short"
+msgstr "a só túl rövid"
 
 msgid "bütünlük denetimi tutmadı"
-msgstr "the integrity check failed"
+msgstr "az épségellenőrzés sikertelen"
 
 msgid "paket kısa"
-msgstr "the package is too short"
+msgstr "a csomag túl rövid"
 
 msgid "paket uzunluğu"
-msgstr "package length"
+msgstr "csomaghossz"
 
 msgid "Dilekçe"
-msgstr "Petition"
+msgstr "Kérvény"
 
 msgid "Müdürlüğe dilekçe"
-msgstr "Petition to the school office"
+msgstr "Kérvény az igazgatóságnak"
 
 msgid "Resmî yazı"
-msgstr "Official letter"
+msgstr "Hivatalos levél"
 
 msgid "Sayı, konu, dağıtım"
-msgstr "Number, subject, distribution"
+msgstr "Szám, tárgy, elosztás"
 
 msgid "Sınav kâğıdı"
-msgstr "Exam paper"
+msgstr "Vizsgalap"
 
 msgid "Bilgiler ve sorular"
-msgstr "Details and questions"
+msgstr "Adatok és kérdések"
 
 msgid "Ders planı"
-msgstr "Lesson plan"
+msgstr "Óravázlat"
 
 msgid "Kazanımlar ve süreç"
-msgstr "Objectives and steps"
+msgstr "Célok és menet"
 
 msgid "Rapor"
-msgstr "Report"
+msgstr "Jelentés"
 
 msgid "Bölümlü rapor"
-msgstr "Report with sections"
+msgstr "Tagolt jelentés"
 
 msgid "Mektup"
-msgstr "Letter"
+msgstr "Levél"
 
 msgid "Kişisel mektup"
-msgstr "Personal letter"
+msgstr "Magánlevél"
 
 msgid "Şablonlarım"
-msgstr "My templates"
+msgstr "Sablonjaim"
 
 msgid "Şablonum"
-msgstr "My template"
+msgstr "Sablonom"
 
 msgid " · {}. slayt notları"
-msgstr " · notes of slide {}"
+msgstr " · {}. dia jegyzetei"
 
 msgid "{} yer değiştirildi"
-msgstr "{} replaced"
+msgstr "{} csere történt"
 
 msgid "Başlık eklemek için dokunun"
-msgstr "Touch to add a title"
+msgstr "Érintse meg cím hozzáadásához"
 
 msgid "Alt başlık eklemek için dokunun"
-msgstr "Touch to add a subtitle"
+msgstr "Érintse meg alcím hozzáadásához"
 
 msgid "Metin eklemek için dokunun"
-msgstr "Touch to add text"
+msgstr "Érintse meg szöveg hozzáadásához"
+
+msgid "Slayt {} / {}"
+msgstr "{} / {}. dia"
 
 msgid "Önce yazısı olan bir nesne seçin."
-msgstr "First select an object with text."
+msgstr "Előbb jelöljön ki egy szöveges objektumot."
 
 msgid "Önce bir nesne seçin."
-msgstr "Select an object first."
+msgstr "Előbb jelöljön ki egy objektumot."
 
 msgid "Önce bir tablo seçin."
-msgstr "Select a table first."
+msgstr "Előbb jelöljön ki egy táblázatot."
 
 msgid "Birleştirilecek komşu hücre yok."
-msgstr "There is no neighbouring cell to merge."
+msgstr "Nincs egyesíthető szomszédos cella."
 
 msgid "Bu hücre birleştirilmiş değil."
-msgstr "This cell is not merged."
+msgstr "Ez a cella nincs egyesítve."
 
 msgid "Önce bir grafik seçin."
-msgstr "Select a chart first."
+msgstr "Előbb jelöljön ki egy diagramot."
 
 msgid "Kategori {}"
-msgstr "Category {}"
+msgstr "{}. kategória"
 
 msgid "Seri {}"
-msgstr "Series {}"
+msgstr "{}. adatsor"
 
 msgid "Önce bir animasyon seçin."
-msgstr "Select an animation first."
+msgstr "Előbb jelöljön ki egy animációt."
 
 msgid "{} resim olarak açılamadı (PNG, JPEG, GIF, BMP)."
-msgstr "{} could not be opened as a picture (PNG, JPEG, GIF, BMP)."
+msgstr "{} nem nyitható meg képként (PNG, JPEG, GIF, BMP)."
 
 msgid "Gruplamak için en az iki nesne seçin: Shift ile dokunun ya da boş yerden çerçeve çizin."
-msgstr "Select at least two objects to group: touch with Shift or draw a frame from an empty spot."
+msgstr "Csoportosításhoz jelöljön ki legalább két objektumot: érintse meg Shifttel, vagy húzzon keretet üres helyről."
 
 msgid "Önce bir grup seçin."
-msgstr "Select a group first."
+msgstr "Előbb jelöljön ki egy csoportot."
 
 msgid "Önce bağlantı verilecek nesneyi seçin."
-msgstr "First select the object to give a link to."
+msgstr "Előbb jelölje ki a hivatkozást kapó objektumot."
 
 msgid "Bağlantı adresi boş."
-msgstr "The link address is empty."
+msgstr "A hivatkozás címe üres."
 
 msgid "Bu bağlantı güvenlik için açılmadı: {}"
-msgstr "This link was not opened for safety: {}"
+msgstr "Biztonsági okból ez a hivatkozás nem nyílt meg: {}"
 
 msgid "Bağlantı açılamadı: {}"
-msgstr "Could not open the link: {}"
+msgstr "A hivatkozás nem nyitható meg: {}"
 
 msgid "{} ses ya da video olarak tanınmadı (MP4, WebM, MOV, MP3, OGG, WAV…)."
-msgstr "{} was not recognised as sound or video (MP4, WebM, MOV, MP3, OGG, WAV…)."
+msgstr "{} nem ismerhető fel hangként vagy videóként (MP4, WebM, MOV, MP3, OGG, WAV…)."
 
 msgid "Videonun karesi alınamadı; sunarken oynatmak için GStreamer eklentileri (gstreamer1.0-libav) gerekebilir."
-msgstr "Could not get a frame of the video; GStreamer plugins (gstreamer1.0-libav) may be needed to play it while presenting."
+msgstr "A videóból nem nyerhető ki kép; a vetítés közbeni lejátszáshoz GStreamer-bővítmények (gstreamer1.0-libav) kellhetnek."
 
 msgid "Oynatılamadı: {}"
-msgstr "Could not play: {}"
+msgstr "Nem játszható le: {}"
 
 msgid "Oynatma hatası: {}"
-msgstr "Playback error: {}"
+msgstr "Lejátszási hiba: {}"
 
 msgid "Asıl başlık stilini düzenlemek için dokunun"
-msgstr "Touch to edit the master title style"
+msgstr "Érintse meg a diaminta címstílusának szerkesztéséhez"
 
 msgid "Asıl metin stilini düzenleyin"
-msgstr "Edit the master text style"
+msgstr "Szerkessze a diaminta szövegstílusát"
 
 msgid "Asıl slayt: arka plan, süsler ve başlık/metin biçimi bütün slaytlara uygulanır."
-msgstr "Slide master: background, decorations and title/text format are applied to all slides."
+msgstr "Diaminta: a háttér, a díszek és a cím-/szövegformátum minden diára érvényes."
 
 msgid "Asıl slayt düzenleniyor; önce “Asıl slaytı kapat”a dokunun."
-msgstr "The slide master is being edited; first touch “Close the slide master”."
+msgstr "A diaminta szerkesztés alatt áll; előbb érintse meg a „Diaminta bezárása” gombot."
 
 msgid "Geçiş bütün slaytlara uygulandı."
-msgstr "The transition was applied to all slides."
+msgstr "Az áttűnés minden diára alkalmazva."
 
 msgid "Zamanlama bütün slaytlara uygulandı."
-msgstr "The timing was applied to all slides."
+msgstr "Az időzítés minden diára alkalmazva."
 
 msgid "Gösterilecek slayt yok (hepsi gizli)."
-msgstr "There is no slide to show (all are hidden)."
+msgstr "Nincs megjeleníthető dia (mind rejtett)."
 
 msgid "Sunu"
-msgstr "Presentation"
+msgstr "Bemutató"
 
 msgid "{} kaydedildi."
-msgstr "{} saved."
+msgstr "{} mentve."
 
 msgid "Adsız sunu.pdf"
-msgstr "Untitled presentation.pdf"
+msgstr "Névtelen bemutató.pdf"
 
 msgid "Konuşmacı notu: {}"
-msgstr "Speaker note: {}"
+msgstr "Előadói jegyzet: {}"
 
 msgid "Seçili yazı kutusu yok: konuşmacı notlarına eklendi."
-msgstr "No text box is selected: added to the speaker notes."
+msgstr "Nincs kijelölt szövegdoboz: az előadói jegyzetekhez került."
 
 msgid "Adsız sunu.pptx"
-msgstr "Untitled presentation.pptx"
+msgstr "Névtelen bemutató.pptx"
 
 msgid "Bu sunu parolayla şifreli; parolalı PowerPoint dosyaları henüz açılamıyor."
-msgstr "This presentation is encrypted with a password; password-protected PowerPoint files can't be opened yet."
+msgstr "Ez a bemutató jelszóval titkosított; a jelszavas PowerPoint-fájlok még nem nyithatók meg."
 
 msgid "Açıldı. Yazıt'ın gösteremediği: {}."
-msgstr "Opened. What Yazıt can't show: {}."
+msgstr "Megnyitva. A Yazıt nem tudja megjeleníteni: {}."
 
 msgid "Kaydedildi. Kaydedilemeyen: {}."
-msgstr "Saved. What could not be saved: {}."
+msgstr "Mentve. Nem menthető: {}."
 
 msgid "1. dönem"
-msgstr "Quarter 1"
+msgstr "1. negyedév"
 
 msgid "2. dönem"
-msgstr "Quarter 2"
+msgstr "2. negyedév"
 
 msgid "3. dönem"
-msgstr "Quarter 3"
+msgstr "3. negyedév"
 
 msgid "4. dönem"
-msgstr "Quarter 4"
+msgstr "4. negyedév"
 
 msgid "Satış"
-msgstr "Sales"
+msgstr "Eladás"
 
 msgid "Seri 1"
-msgstr "Series 1"
+msgstr "1. adatsor"
 
 msgid "Seri 2"
-msgstr "Series 2"
+msgstr "2. adatsor"
 
 msgid "Seri 3"
-msgstr "Series 3"
+msgstr "3. adatsor"
 
 msgid "Gece"
-msgstr "Night"
+msgstr "Éjszaka"
 
 msgid "Deniz"
-msgstr "Sea"
+msgstr "Tenger"
 
 msgid "Kâğıt"
-msgstr "Paper"
+msgstr "Papír"
 
 msgid "Orman"
-msgstr "Forest"
+msgstr "Erdő"
 
 msgid "Gül"
-msgstr "Rose"
+msgstr "Rózsa"
 
 msgid "desteklenmeyen biçimde resim (SVG/EMF)"
-msgstr "picture in an unsupported format (SVG/EMF)"
+msgstr "nem támogatott formátumú kép (SVG/EMF)"
 
 msgid "Resim (desteklenmeyen biçim)"
-msgstr "Picture (unsupported format)"
+msgstr "Kép (nem támogatott formátum)"
 
 msgid "grafik ya da gömülü nesne"
-msgstr "chart or embedded object"
+msgstr "diagram vagy beágyazott objektum"
 
 msgid "Gömülü nesne — Yazıt'ta henüz gösterilemiyor"
-msgstr "Embedded object — can't be shown in Yazıt yet"
+msgstr "Beágyazott objektum — a Yazıtban még nem jeleníthető meg"
 
 msgid "dışarıya bağlı ses/görüntü"
-msgstr "externally linked sound/video"
+msgstr "külső hivatkozású hang/film"
 
 msgid "Ses / görüntü"
-msgstr "Sound / video"
+msgstr "Hang / videó"
 
 msgid "ODP paketi okunamadı: {}"
-msgstr "Could not read the ODP package: {}"
+msgstr "Az ODP-csomag nem olvasható: {}"
 
 msgid "Bu sunum parolayla şifrelenmiş; Yazıt şifreli ODP sunumlarını henüz açamıyor."
-msgstr "This presentation is encrypted with a password; Yazıt can't open encrypted ODP presentations yet."
+msgstr "Ez a bemutató jelszóval titkosított; a Yazıt még nem tud titkosított ODP-bemutatót megnyitni."
 
 msgid "content.xml yok: bu bir ODP dosyası değil"
-msgstr "no content.xml: this is not an ODP file"
+msgstr "nincs content.xml: ez nem ODP-fájl"
 
 msgid "office:presentation yok: bu bir sunum değil"
-msgstr "no office:presentation: this is not a presentation"
+msgstr "nincs office:presentation: ez nem bemutató"
 
 msgid "GStreamer başlatılamadı"
-msgstr "Could not start GStreamer"
+msgstr "A GStreamer nem indítható el"
 
 msgid "geçici dosya yazılamadı"
-msgstr "could not write a temporary file"
+msgstr "nem írható ideiglenes fájl"
 
 msgid "dosya yolu"
-msgstr "file path"
+msgstr "fájl elérési útja"
 
 msgid "playbin yok (gstreamer1.0-plugins-base)"
-msgstr "no playbin (gstreamer1.0-plugins-base)"
+msgstr "nincs playbin (gstreamer1.0-plugins-base)"
 
 msgid "PPTX paketi okunamadı: {}"
-msgstr "Could not read the PPTX package: {}"
+msgstr "A PPTX-csomag nem olvasható: {}"
 
 msgid "desteklenmeyen biçimde resim (EMF/WMF/SVG)"
-msgstr "picture in an unsupported format (EMF/WMF/SVG)"
+msgstr "nem támogatott formátumú kép (EMF/WMF/SVG)"
 
 msgid "dışarıya bağlı ses/video"
-msgstr "externally linked sound/video"
+msgstr "külső hivatkozású hang/videó"
 
 msgid "Grafik — okunamadı"
-msgstr "Chart — could not be read"
+msgstr "Diagram — nem olvasható"
 
 msgid "SmartArt — Yazıt'ta gösterilemiyor"
-msgstr "SmartArt — can't be shown in Yazıt"
+msgstr "SmartArt — a Yazıtban nem jeleníthető meg"
 
 msgid "gömülü nesne"
-msgstr "embedded object"
+msgstr "beágyazott objektum"
 
 msgid "Gömülü nesne"
-msgstr "Embedded object"
+msgstr "Beágyazott objektum"
 
 msgid "ppt/presentation.xml yok: bu bir PowerPoint dosyası değil"
-msgstr "no ppt/presentation.xml: this is not a PowerPoint file"
+msgstr "nincs ppt/presentation.xml: ez nem PowerPoint-fájl"
 
 msgid "{} okunamadı"
 msgstr "{} nem olvasható"
 
 msgid "Alt başlık"
-msgstr "Subtitle"
+msgstr "Alcím"
 
 msgid "İçerik"
-msgstr "Content"
+msgstr "Tartalom"
 
 msgid "Grup"
-msgstr "Group"
+msgstr "Csoport"
 
 msgid "Yukarı ok"
-msgstr "Up arrow"
+msgstr "Felfelé nyíl"
 
 msgid "Aşağı ok"
-msgstr "Down arrow"
+msgstr "Lefelé nyíl"
 
 msgid "Köşeli ok"
-msgstr "Elbow arrow"
+msgstr "Könyöknyíl"
 
 msgid "Paralelkenar"
-msgstr "Parallelogram"
+msgstr "Paralelogramma"
 
 msgid "Ad boş olamaz."
-msgstr "The name can't be empty."
+msgstr "A név nem lehet üres."
 
 msgid "Ad bir harf ya da alt çizgiyle başlamalı."
-msgstr "The name must start with a letter or an underscore."
+msgstr "A névnek betűvel vagy aláhúzással kell kezdődnie."
 
 msgid "Adda boşluk ya da işaret olamaz (alt çizgi kullanın)."
-msgstr "The name can't have spaces or signs (use an underscore)."
+msgstr "A névben nem lehet szóköz vagy írásjel (használjon aláhúzást)."
 
 msgid "Ad en çok 255 karakter olabilir."
-msgstr "The name can have at most 255 characters."
+msgstr "A név legfeljebb 255 karakter lehet."
 
 msgid "Ad bir hücre adresine benzememeli (ör. A1, R, C)."
-msgstr "The name must not look like a cell address (e.g. A1, R, C)."
+msgstr "A név ne hasonlítson cellacímre (pl. A1, R, C)."
 
 msgid "Ad bir hücre adresine benzememeli (ör. R1C1)."
-msgstr "The name must not look like a cell address (e.g. R1C1)."
+msgstr "A név ne hasonlítson cellacímre (pl. R1C1)."
 
 msgid "“{}” adı bir aralık göstermiyor."
-msgstr "The name “{}” doesn't refer to a range."
+msgstr "A(z) „{}” név nem tartományt jelöl."
 
 msgid "“{}” adı seçime verildi."
-msgstr "The selection was named “{}”."
+msgstr "A kijelölés neve „{}” lett."
 
 msgid "Kitap"
-msgstr "Workbook"
+msgstr "Munkafüzet"
 
 msgid "Başvuruda hata: {}"
-msgstr "Error in the reference: {}"
+msgstr "Hiba a hivatkozásban: {}"
 
 msgid "“{}” adı bu kapsamda zaten var."
-msgstr "The name “{}” already exists in this scope."
+msgstr "A(z) „{}” név már létezik ebben a hatókörben."
 
 msgid "Bu ad bir aralık göstermiyor."
-msgstr "This name doesn't refer to a range."
+msgstr "Ez a név nem tartományt jelöl."
 
 msgid "Sayfa boş; yazdırılacak bir şey yok."
-msgstr "The sheet is empty; there is nothing to print."
+msgstr "A lap üres; nincs mit nyomtatni."
+
+msgid "Yazdırma alanı kaldırıldı; dolu hücrelerin hepsi yazdırılır."
+msgstr "A nyomtatási terület törölve; minden kitöltött cella nyomtatásra kerül."
+
+msgid "Seçili satırlar her sayfanın başında yinelenecek."
+msgstr "A kijelölt sorok minden oldal tetején ismétlődnek."
+
+msgid "Bir sayfaya sığsın"
+msgstr "Illesztés egy oldalra"
+
+msgid "Sütunlar sığsın"
+msgstr "Oszlopok illesztése"
+
+msgid "Satırlar sığsın"
+msgstr "Sorok illesztése"
+
+msgid "{}×{} sayfa"
+msgstr "{}×{} oldal"
 
 msgid "{} eşleşme"
-msgstr "{} matches"
+msgstr "{} találat"
 
 msgid "“{}” bulunamadı."
-msgstr "“{}” not found."
+msgstr "„{}” nem található."
 
 msgid " {} hücre değiştirilemedi ({})."
-msgstr " {} cells could not be changed ({})."
+msgstr " {} cella nem módosítható ({})."
 
 msgid "{} hücrede değiştirildi.{} Geri al ile dönülür."
-msgstr "Replaced in {} cells.{} Use Undo to go back."
+msgstr "Csere {} cellában.{} A Visszavonással visszaállítható."
 
 msgid "bir tam sayı"
-msgstr "a whole number"
+msgstr "egész szám"
 
 msgid "bir sayı"
-msgstr "a number"
+msgstr "szám"
 
 msgid "bir tarih"
-msgstr "a date"
+msgstr "dátum"
 
 msgid "bir saat"
-msgstr "a time"
+msgstr "időpont"
 
 msgid "uzunlukta bir metin"
-msgstr "characters of text"
+msgstr "szöveghossz karakterben"
 
 msgid "Listedeki değerlerden birini girin."
-msgstr "Enter one of the values on the list."
+msgstr "Írja be a lista egyik értékét."
 
 msgid "Değer, kuralın formülünü sağlamıyor."
-msgstr "The value doesn't satisfy the rule's formula."
+msgstr "Az érték nem teljesíti a szabály képletét."
 
 msgid "{} ile {} dışında"
-msgstr "outside {} to {}"
+msgstr "a(z) {} – {} tartományon kívül"
 
 msgid "{} değerine eşit"
-msgstr "equal to {}"
+msgstr "egyenlő: {}"
 
 msgid "{} değerinden farklı"
-msgstr "different from {}"
+msgstr "nem egyenlő: {}"
 
 msgid "{} değerinden büyük"
-msgstr "greater than {}"
+msgstr "nagyobb, mint {}"
 
 msgid "{} değerinden küçük"
-msgstr "less than {}"
+msgstr "kisebb, mint {}"
 
 msgid "en az {}"
-msgstr "at least {}"
+msgstr "legalább {}"
 
 msgid "en çok {}"
-msgstr "at most {}"
+msgstr "legfeljebb {}"
 
 msgid "{} ile {} arasında"
-msgstr "between {} and {}"
+msgstr "{} és {} között"
 
 msgid "{} {} girin."
-msgstr "Enter: {1}, {0}."
+msgstr "Adja meg: {1}, {0}."
 
 msgid "Formülde hata: {}"
-msgstr "Error in the formula: {}"
+msgstr "Hiba a képletben: {}"
 
 msgid "Liste değerlerinde çift tırnak kullanılamaz."
-msgstr "Double quotes can't be used in list values."
+msgstr "A lista értékeiben nem használható idézőjel."
 
 msgid "Liste en çok 255 karakter olabilir; uzun listeler için bir hücre aralığı (=A1:A20) kullanın."
-msgstr "A list can have at most 255 characters; for long lists use a cell range (=A1:A20)."
+msgstr "A lista legfeljebb 255 karakter lehet; hosszú listához használjon cellatartományt (=A1:A20)."
 
 msgid "“{}” bir sayı, tarih ya da formül değil."
-msgstr "“{}” is not a number, date or formula."
+msgstr "„{}” nem szám, dátum vagy képlet."
 
 msgid "Bu değer hücrenin doğrulama kuralına uymuyor. {}"
-msgstr "This value breaks the validation rule of the cell. {}"
+msgstr "Ez az érték megsérti a cella érvényesítési szabályát. {}"
 
 msgid "Uyarı — {}"
-msgstr "Warning — {}"
+msgstr "Figyelmeztetés — {}"
 
 msgid "Doğrulama kuralına uymayan hücre yok."
-msgstr "No cells break the validation rule."
+msgstr "Egyetlen cella sem sérti az érvényesítési szabályt."
 
 msgid "Liste için değerleri (; ile ayırarak) ya da bir aralık (=A1:A10) girin."
-msgstr "Enter the values for the list (separated by ;) or a range (=A1:A10)."
+msgstr "Adja meg a lista értékeit (; jellel elválasztva) vagy egy tartományt (=A1:A10)."
 
 msgid "Özel kural için bir formül girin."
-msgstr "Enter a formula for the custom rule."
+msgstr "Adjon meg képletet az egyéni szabályhoz."
 
 msgid "Bir değer girin."
-msgstr "Enter a value."
+msgstr "Adjon meg értéket."
 
 msgid "“Arasında” için en büyük değeri de girin."
-msgstr "For “between”, enter the largest value too."
+msgstr "A „között” feltételhez a legnagyobb értéket is adja meg."
 
 msgid "Seçimdeki doğrulama kuralları kaldırıldı."
-msgstr "The validation rules in the selection were removed."
+msgstr "A kijelölés érvényesítési szabályai eltávolítva."
 
 msgid "Kapanmamış tırnak"
-msgstr "Unclosed quote"
+msgstr "Lezáratlan idézőjel"
 
 msgid "Kapanmamış sayfa adı"
-msgstr "Unclosed sheet name"
+msgstr "Lezáratlan lapnév"
 
 msgid "Sayfa adından sonra ! bekleniyordu"
-msgstr "! was expected after the sheet name"
+msgstr "A lapnév után ! kellene"
 
 msgid "Bilinmeyen hata değeri {}"
-msgstr "Unknown error value {}"
+msgstr "Ismeretlen hibaérték: {}"
 
 msgid "Sayı okunamadı: {}"
-msgstr "Could not read the number: {}"
+msgstr "A szám nem olvasható: {}"
 
 msgid "Beklenmeyen karakter: {}"
-msgstr "Unexpected character: {}"
+msgstr "Váratlan karakter: {}"
 
 msgid "Kapanmamış parantez"
-msgstr "Unclosed parenthesis"
+msgstr "Lezáratlan zárójel"
 
 msgid "{} işlevinde kapanmamış parantez"
-msgstr "Unclosed parenthesis in function {}"
+msgstr "Lezáratlan zárójel a(z) {} függvényben"
 
 msgid "Beklenmeyen öğe: {}"
-msgstr "Unexpected item: {}"
+msgstr "Váratlan elem: {}"
 
 msgid "Formül eksik"
-msgstr "The formula is incomplete"
+msgstr "A képlet hiányos"
 
 msgid "Fazladan öğe: {}"
-msgstr "Extra item: {}"
-
-msgid "Ocak"
-msgstr "January"
-
-msgid "Mart"
-msgstr "March"
-
-msgid "Nisan"
-msgstr "April"
+msgstr "Fölösleges elem: {}"
 
 msgid "Mayıs"
-msgstr "May"
+msgstr "Május"
 
 msgid "Haziran"
-msgstr "June"
+msgstr "Június"
 
 msgid "Temmuz"
-msgstr "July"
+msgstr "Július"
 
 msgid "Ağustos"
-msgstr "August"
+msgstr "Augusztus"
 
 msgid "Eylül"
-msgstr "September"
+msgstr "Szeptember"
 
 msgid "Ekim"
-msgstr "October"
+msgstr "Október"
 
 msgid "Kasım"
 msgstr "November"
@@ -4893,967 +4935,994 @@ msgid "Aralık"
 msgstr "December"
 
 msgid "Pazartesi"
-msgstr "Monday"
+msgstr "Hétfő"
 
 msgid "Salı"
-msgstr "Tuesday"
+msgstr "Kedd"
 
 msgid "Çarşamba"
-msgstr "Wednesday"
+msgstr "Szerda"
 
 msgid "Perşembe"
-msgstr "Thursday"
+msgstr "Csütörtök"
 
 msgid "Cuma"
-msgstr "Friday"
+msgstr "Péntek"
 
 msgid "Cumartesi"
-msgstr "Saturday"
+msgstr "Szombat"
 
 msgid "Pazar"
-msgstr "Sunday"
+msgstr "Vasárnap"
 
 msgid "Değişecek hücre sayı içermeli."
-msgstr "The changing cell must contain a number."
+msgstr "A módosuló cellának számot kell tartalmaznia."
 
 msgid "Hedef hücre sayı vermiyor."
-msgstr "The goal cell doesn't give a number."
+msgstr "A célcella nem számot ad."
 
 msgid "Çözüm bulunamadı: hedef değere ulaşan bir giriş değeri yok gibi görünüyor."
-msgstr "No solution found: there seems to be no input value that reaches the goal."
+msgstr "Nincs megoldás: úgy tűnik, nincs olyan bemeneti érték, amely eléri a célt."
 
 msgid "Çözüm bulunamadı."
-msgstr "No solution found."
+msgstr "Nincs megoldás."
 
 msgid "Hedef hücre geçerli bir adres değil (ör. C10)."
-msgstr "The goal cell is not a valid address (e.g. C10)."
+msgstr "A célcella címe érvénytelen (pl. C10)."
 
 msgid "Değişecek hücre geçerli bir adres değil (ör. B2)."
-msgstr "The changing cell is not a valid address (e.g. B2)."
+msgstr "A módosuló cella címe érvénytelen (pl. B2)."
 
 msgid "Hedef değer bir sayı olmalı."
-msgstr "The goal value must be a number."
+msgstr "A célértéknek számnak kell lennie."
 
 msgid "Hedef hücre bir formül içermeli."
-msgstr "The goal cell must contain a formula."
+msgstr "A célcellának képletet kell tartalmaznia."
 
 msgid "Değişecek hücre formül değil, bir sayı içermeli."
-msgstr "The changing cell must contain a number, not a formula."
+msgstr "A módosuló cellának számot kell tartalmaznia, nem képletet."
 
 msgid "Çözüm bulundu: {} = {} ({} = {}). Geri al ile eski değere dönülür."
-msgstr "Solution found: {} = {} ({} = {}). Use Undo to return to the old value."
+msgstr "Megoldás: {} = {} ({} = {}). A Visszavonással visszatér a régi érték."
 
 msgid "Konum tek satır ya da tek sütun olmalı."
-msgstr "The location must be a single row or a single column."
+msgstr "A hely egyetlen sor vagy egyetlen oszlop legyen."
 
 msgid "Tek hücreye tek satır ya da tek sütunluk veri verilmeli."
-msgstr "A single cell needs data of a single row or a single column."
+msgstr "Egyetlen cellához egyetlen sor vagy oszlop adatai kellenek."
 
 msgid "Konumdaki hücre sayısı verinin satır ya da sütun sayısına eşit olmalı."
-msgstr "The number of cells in the location must equal the number of rows or columns of the data."
+msgstr "A hely celláinak száma egyezzen az adatok sorainak vagy oszlopainak számával."
 
 msgid "Mini grafik bulunamadı."
-msgstr "Sparkline not found."
+msgstr "Az értékgörbe nem található."
 
 msgid "Veri aralığı geçerli değil (ör. B2:F7)."
-msgstr "The data range is not valid (e.g. B2:F7)."
+msgstr "Az adattartomány érvénytelen (pl. B2:F7)."
 
 msgid "Konum geçerli değil (ör. G2:G7)."
-msgstr "The location is not valid (e.g. G2:G7)."
+msgstr "A hely érvénytelen (pl. G2:G7)."
 
 msgid "Seçimde mini grafik yok."
-msgstr "There are no sparklines in the selection."
+msgstr "A kijelölésben nincs értékgörbe."
 
 msgid "{} mini grafik kaldırıldı."
-msgstr "{} sparklines removed."
+msgstr "{} értékgörbe eltávolítva."
 
 msgid "Ortalama: {}    Sayı: {}    Toplam: {}"
-msgstr "Average: {}    Count: {}    Sum: {}"
+msgstr "Átlag: {}    Darab: {}    Összeg: {}"
 
 msgid "Sayı: {}"
-msgstr "Count: {}"
+msgstr "Darab: {}"
 
 msgid "Bağlantı: {}"
-msgstr "Link: {}"
+msgstr "Hivatkozás: {}"
 
 msgid "Silmek için eklediğiniz bir grafiğe ya da resme dokunun."
-msgstr "To delete, touch a chart or picture you added."
+msgstr "Törléshez érintsen meg egy hozzáadott diagramot vagy képet."
 
 msgid "Birleştirildi; yalnız sol üst hücrenin değeri kaldı ({} değer silindi)."
-msgstr "Merged; only the value of the top left cell was kept ({} values deleted)."
+msgstr "Egyesítve; csak a bal felső cella értéke maradt meg ({} érték törölve)."
 
 msgid "Birleştirilmiş hücre içeren aralık sıralanamaz."
-msgstr "A range with merged cells can't be sorted."
+msgstr "Egyesített cellákat tartalmazó tartomány nem rendezhető."
 
 msgid "Sayıları toplar: TOPLA(A1:A10)"
-msgstr "Adds numbers: TOPLA(A1:A10)"
+msgstr "Számokat ad össze: SUM(A1:A10)"
 
 msgid "Ölçüte uyanları toplar: ETOPLA(A:A;\">50\")"
-msgstr "Adds values that match a criterion: ETOPLA(A:A;\">50\")"
+msgstr "A feltételnek megfelelő értékeket adja össze: SUMIF(A:A;\">50\")"
 
 msgid "Birden çok ölçüte uyanları toplar"
-msgstr "Adds values that match several criteria"
+msgstr "A több feltételnek megfelelő értékeket adja össze"
 
 msgid "Sayıları çarpar"
-msgstr "Multiplies numbers"
+msgstr "Számokat szoroz össze"
 
 msgid "Aralıkları çarpıp toplar"
-msgstr "Multiplies ranges and adds the products"
+msgstr "Tartományokat szoroz, majd a szorzatokat összeadja"
 
 msgid "Belirtilen basamağa yuvarlar: YUVARLA(A1;2)"
-msgstr "Rounds to the given number of digits: YUVARLA(A1;2)"
+msgstr "A megadott számjegyre kerekít: ROUND(A1;2)"
 
 msgid "Yukarı yuvarlar"
-msgstr "Rounds up"
+msgstr "Felfelé kerekít"
 
 msgid "Aşağı yuvarlar"
-msgstr "Rounds down"
+msgstr "Lefelé kerekít"
 
 msgid "Aşağıdaki tam sayıya indirir"
-msgstr "Rounds down to an integer"
+msgstr "Lefelé kerekít egész számra"
 
 msgid "Mutlak değer"
-msgstr "Absolute value"
+msgstr "Abszolút érték"
 
 msgid "Karekök"
-msgstr "Square root"
+msgstr "Négyzetgyök"
 
 msgid "Üs alır: KUVVET(2;10)"
-msgstr "Raises to a power: KUVVET(2;10)"
+msgstr "Hatványoz: POWER(2;10)"
 
 msgid "Bölümden kalan"
-msgstr "Remainder of a division"
+msgstr "Osztás maradéka"
 
 msgid "π sayısı"
-msgstr "The number π"
+msgstr "A π szám"
 
 msgid "En büyük ortak bölen"
-msgstr "Greatest common divisor"
+msgstr "Legnagyobb közös osztó"
 
 msgid "En küçük ortak kat"
-msgstr "Least common multiple"
+msgstr "Legkisebb közös többszörös"
 
 msgid "Faktöriyel"
-msgstr "Factorial"
+msgstr "Faktoriális"
 
 msgid "İki sayı arasında rastgele tam sayı"
-msgstr "Random integer between two numbers"
+msgstr "Véletlen egész szám két szám között"
 
 msgid "Aritmetik ortalama"
-msgstr "Arithmetic mean"
+msgstr "Számtani közép"
 
 msgid "Ölçüte uyanların ortalaması"
-msgstr "Average of values that match a criterion"
+msgstr "A feltételnek megfelelő értékek átlaga"
 
 msgid "En küçük değer"
-msgstr "Smallest value"
+msgstr "Legkisebb érték"
 
 msgid "En büyük değer"
-msgstr "Largest value"
+msgstr "Legnagyobb érték"
 
 msgid "Sayı içeren hücreleri sayar"
-msgstr "Counts cells that contain numbers"
+msgstr "A számot tartalmazó cellákat számolja meg"
 
 msgid "Dolu hücreleri sayar"
-msgstr "Counts non-empty cells"
+msgstr "A nem üres cellákat számolja meg"
 
 msgid "Boş hücreleri sayar"
-msgstr "Counts empty cells"
+msgstr "Az üres cellákat számolja meg"
 
 msgid "Ölçüte uyan hücreleri sayar: EĞERSAY(B:B;\">=50\")"
-msgstr "Counts cells that match a criterion: EĞERSAY(B:B;\">=50\")"
+msgstr "A feltételnek megfelelő cellákat számolja meg: COUNTIF(B:B;\">=50\")"
 
 msgid "Birden çok ölçüte uyanları sayar"
-msgstr "Counts cells that match several criteria"
+msgstr "A több feltételnek megfelelő cellákat számolja meg"
 
 msgid "Ortanca (medyan)"
-msgstr "Median"
+msgstr "Medián"
 
 msgid "En sık geçen değer (mod)"
-msgstr "Most frequent value (mode)"
+msgstr "Leggyakoribb érték (módusz)"
 
 msgid "Örnek standart sapma"
-msgstr "Sample standard deviation"
+msgstr "Minta szórása"
 
 msgid "Örnek varyans"
-msgstr "Sample variance"
+msgstr "Minta varianciája"
 
 msgid "Değerin sıralamadaki yeri"
-msgstr "Rank of a value"
+msgstr "Érték rangsorbeli helye"
 
 msgid "k. en büyük değer"
-msgstr "k-th largest value"
+msgstr "k-adik legnagyobb érték"
 
 msgid "k. en küçük değer"
-msgstr "k-th smallest value"
+msgstr "k-adik legkisebb érték"
 
 msgid "Koşula göre iki değerden birini verir: EĞER(A1>=50;\"Geçti\";\"Kaldı\")"
-msgstr "Gives one of two values by a condition: EĞER(A1>=50;\"Pass\";\"Fail\")"
+msgstr "Feltétel szerint két érték egyikét adja: IF(A1>=50;\"Megfelelt\";\"Nem felelt meg\")"
 
 msgid "Sırayla koşulları dener"
-msgstr "Tries conditions in order"
+msgstr "Sorban próbálja a feltételeket"
 
 msgid "Hepsi doğruysa DOĞRU"
-msgstr "DOĞRU (true) if all are true"
+msgstr "TRUE, ha mind igaz"
 
 msgid "Biri doğruysa DOĞRU"
-msgstr "DOĞRU (true) if any is true"
+msgstr "TRUE, ha valamelyik igaz"
 
 msgid "Tersini verir"
-msgstr "Gives the opposite"
+msgstr "Az ellenkezőjét adja"
 
 msgid "Hata varsa başka değer verir"
-msgstr "Gives another value if there is an error"
+msgstr "Hiba esetén más értéket ad"
 
 msgid "Hücre boşsa DOĞRU"
-msgstr "DOĞRU (true) if the cell is empty"
+msgstr "TRUE, ha a cella üres"
 
 msgid "Değer sayıysa DOĞRU"
-msgstr "DOĞRU (true) if the value is a number"
+msgstr "TRUE, ha az érték szám"
 
 msgid "Değer metinse DOĞRU"
-msgstr "DOĞRU (true) if the value is text"
+msgstr "TRUE, ha az érték szöveg"
 
 msgid "Değer hataysa DOĞRU"
-msgstr "DOĞRU (true) if the value is an error"
+msgstr "TRUE, ha az érték hiba"
 
 msgid "Metinleri birleştirir"
-msgstr "Joins texts"
+msgstr "Szövegeket fűz össze"
 
 msgid "Ayırıcıyla birleştirir"
-msgstr "Joins texts with a separator"
+msgstr "Szövegeket fűz össze elválasztóval"
 
 msgid "Soldan karakter alır"
-msgstr "Takes characters from the left"
+msgstr "Karakterek balról"
 
 msgid "Sağdan karakter alır"
-msgstr "Takes characters from the right"
+msgstr "Karakterek jobbról"
 
 msgid "Ortadan karakter alır"
-msgstr "Takes characters from the middle"
+msgstr "Karakterek középről"
 
 msgid "Karakter sayısı"
-msgstr "Number of characters"
+msgstr "Karakterek száma"
 
 msgid "Büyük harfe çevirir"
-msgstr "Converts to upper case"
+msgstr "Nagybetűssé alakít"
 
 msgid "Küçük harfe çevirir"
-msgstr "Converts to lower case"
+msgstr "Kisbetűssé alakít"
 
 msgid "Sözcüklerin ilk harfini büyütür"
-msgstr "Capitalises the first letter of each word"
+msgstr "Minden szó első betűjét nagyra cseréli"
 
 msgid "Fazla boşlukları siler"
-msgstr "Removes extra spaces"
+msgstr "Eltávolítja a fölösleges szóközöket"
 
 msgid "Metnin bir parçasını değiştirir"
-msgstr "Replaces part of a text"
+msgstr "Kicseréli a szöveg egy részét"
 
 msgid "Metin içinde arar (harf duyarlı)"
-msgstr "Searches in a text (case-sensitive)"
+msgstr "Szövegben keres (kis- és nagybetű számít)"
 
 msgid "Metin içinde arar"
-msgstr "Searches in a text"
+msgstr "Szövegben keres"
 
 msgid "Sayıyı biçimli metne çevirir: METNEÇEVİR(A1;\"gg.aa.yyyy\")"
-msgstr "Converts a number to formatted text: METNEÇEVİR(A1;\"gg.aa.yyyy\")"
+msgstr "Számot formázott szöveggé alakít: TEXT(A1;\"dd.mm.yyyy\")"
 
 msgid "Metni sayıya çevirir"
-msgstr "Converts text to a number"
+msgstr "Szöveget számmá alakít"
 
 msgid "Metni tekrarlar"
-msgstr "Repeats a text"
+msgstr "Szöveget ismétel"
 
 msgid "Bugünün tarihi"
-msgstr "Today's date"
+msgstr "A mai dátum"
 
 msgid "Şimdiki tarih ve saat"
-msgstr "Current date and time"
+msgstr "Az aktuális dátum és idő"
 
 msgid "Yıl, ay, günden tarih: TARİH(2026;12;4)"
-msgstr "Date from year, month, day: TARİH(2026;12;4)"
+msgstr "Dátum évből, hónapból, napból: DATE(2026;12;4)"
 
 msgid "Tarihin yılı"
-msgstr "Year of a date"
+msgstr "A dátum éve"
 
 msgid "Tarihin ayı"
-msgstr "Month of a date"
+msgstr "A dátum hónapja"
 
 msgid "Tarihin günü"
-msgstr "Day of a date"
+msgstr "A dátum napja"
 
 msgid "Haftanın kaçıncı günü"
-msgstr "Day of the week as a number"
+msgstr "A hét napjának sorszáma"
 
 msgid "İki tarih arası: ETARİHLİ(A1;B1;\"Y\")"
-msgstr "Time between two dates: ETARİHLİ(A1;B1;\"Y\")"
+msgstr "Két dátum közötti idő: DATEDIF(A1;B1;\"Y\")"
 
 msgid "İki tarih arasındaki gün"
-msgstr "Days between two dates"
+msgstr "Napok két dátum között"
 
 msgid "Ay ekler"
-msgstr "Adds months"
+msgstr "Hónapokat ad hozzá"
 
 msgid "İş günü sayısı"
-msgstr "Number of working days"
+msgstr "Munkanapok száma"
 
 msgid "Saat, dakika, saniyeden saat"
-msgstr "Time from hours, minutes, seconds"
+msgstr "Idő órából, percből, másodpercből"
 
 msgid "Saati verir"
-msgstr "Gives the hour"
+msgstr "Az órát adja"
 
 msgid "Dakikayı verir"
-msgstr "Gives the minute"
+msgstr "A percet adja"
 
 msgid "İlk sütunda arayıp yandaki değeri verir: DÜŞEYARA(A2;D:E;2;YANLIŞ)"
-msgstr "Looks in the first column and gives the value beside it: DÜŞEYARA(A2;D:E;2;YANLIŞ)"
+msgstr "Az első oszlopban keres, és a mellette lévő értéket adja: VLOOKUP(A2;D:E;2;FALSE)"
 
 msgid "İlk satırda arar"
-msgstr "Looks in the first row"
+msgstr "Az első sorban keres"
 
 msgid "Bir aralıkta arayıp diğerinden verir"
-msgstr "Looks in one range and gives the value from another"
+msgstr "Az egyik tartományban keres, és a másikból ad értéket"
 
 msgid "Aralıktaki konumun değeri"
-msgstr "Value at a position in a range"
+msgstr "A tartomány adott helyén álló érték"
 
 msgid "Değerin aralıktaki sırası"
-msgstr "Position of a value in a range"
+msgstr "Érték helye a tartományban"
 
 msgid "Listeden seçer"
-msgstr "Chooses from a list"
+msgstr "Listából választ"
 
 msgid "Yaklaşık arama"
-msgstr "Approximate lookup"
+msgstr "Közelítő keresés"
 
 msgid "Satır numarası"
-msgstr "Row number"
+msgstr "Sor száma"
 
 msgid "Sütun numarası"
-msgstr "Column number"
+msgstr "Oszlop száma"
 
 msgid "Aralıktaki satır sayısı"
-msgstr "Number of rows in a range"
+msgstr "A tartomány sorainak száma"
 
 msgid "Sayfa adı boş olamaz."
-msgstr "The sheet name can't be empty."
+msgstr "A lap neve nem lehet üres."
 
 msgid "Sayfa adı en çok 31 karakter olabilir."
-msgstr "The sheet name can have at most 31 characters."
+msgstr "A lap neve legfeljebb 31 karakter lehet."
 
 msgid "Sayfa adında [ ] : * ? / \\ olamaz."
-msgstr "A sheet name can't contain [ ] : * ? / \\."
+msgstr "A lap nevében nem lehet [ ] : * ? / \\."
 
 msgid "Bu adda bir sayfa zaten var."
-msgstr "There is already a sheet with this name."
+msgstr "Már van ilyen nevű lap."
 
 msgid "“{}” adında sayfa yok."
-msgstr "There is no sheet named “{}”."
+msgstr "Nincs „{}” nevű lap."
 
 msgid "“{}” geçerli bir hücre adresi değil (ör. B7 ya da A1:C5)."
-msgstr "“{}” is not a valid cell address (e.g. B7 or A1:C5)."
+msgstr "„{}” nem érvényes cellacím (pl. B7 vagy A1:C5)."
 
 msgid "Sayfa: {}. Etkin hücre: {}. Seçim: {}.\n"
-msgstr "Sheet: {}. Active cell: {}. Selection: {}.\n"
+msgstr "Lap: {}. Aktív cella: {}. Kijelölés: {}.\n"
 
 msgid "(Sayfa boş.)"
-msgstr "(The sheet is empty.)"
+msgstr "(A lap üres.)"
 
 msgid "(Tablo daha büyük: dolu alan A1:{}; yalnız başı gösterildi.)\n"
-msgstr "(The table is larger: filled area A1:{}; only the beginning is shown.)\n"
+msgstr "(A táblázat nagyobb: kitöltött terület A1:{}; csak az eleje látszik.)\n"
 
 msgid "Yanıt bir formül değil."
-msgstr "The answer is not a formula."
+msgstr "A válasz nem képlet."
 
 msgid "Adsız kitap.xlsx"
-msgstr "Untitled workbook.xlsx"
+msgstr "Névtelen munkafüzet.xlsx"
 
 msgid "Bu çalışma kitabı parolayla şifreli; parolalı Excel dosyaları henüz açılamıyor."
-msgstr "This workbook is encrypted with a password; password-protected Excel files can't be opened yet."
+msgstr "Ez a munkafüzet jelszóval titkosított; jelszavas Excel-fájlok még nem nyithatók meg."
 
 msgid "CSV yalnız etkin sayfanın görünen değerlerini saklar (formül, biçim ve diğer sayfalar yok)"
-msgstr "CSV only stores the displayed values of the active sheet (no formulas, formats or other sheets)"
+msgstr "A CSV csak az aktív lap megjelenített értékeit tárolja (képletek, formátumok és más lapok nélkül)"
 
 msgid "ODS'ye aktarılmayanlar: {}"
-msgstr "Not transferred to ODS: {}"
+msgstr "Nem került át az ODS-be: {}"
 
 msgid "Kaydedildi. {}."
-msgstr "Saved. {}."
+msgstr "Mentve. {}."
+
+msgid "Sayfa{}"
+msgstr "Munka{}"
 
 msgid "Grafik için sayı içeren bir aralık seçin."
-msgstr "Select a range with numbers for the chart."
+msgstr "A diagramhoz jelöljön ki számokat tartalmazó tartományt."
 
 msgid "Grafik en çok 2000 satır ve 60 sütundan çizilir."
-msgstr "A chart is drawn from at most 2000 rows and 60 columns."
+msgstr "A diagram legfeljebb 2000 sorból és 60 oszlopból készül."
 
 msgid "Resim açılamadı (PNG, JPEG, GIF ya da BMP olmalı)."
-msgstr "Could not open the picture (it must be PNG, JPEG, GIF or BMP)."
+msgstr "A kép nem nyitható meg (PNG, JPEG, GIF vagy BMP legyen)."
 
 msgid "XML okunamadı: {}"
-msgstr "Could not read the XML: {}"
+msgstr "Az XML nem olvasható: {}"
 
 msgid "ODS paketi açılamadı: {}"
-msgstr "Could not open the ODS package: {}"
+msgstr "Az ODS-csomag nem nyitható meg: {}"
 
 msgid "Bu ODS dosyası parolayla şifreli; parolalı ODS dosyaları henüz açılamıyor."
-msgstr "This ODS file is encrypted with a password; password-protected ODS files can't be opened yet."
+msgstr "Ez az ODS-fájl jelszóval titkosított; jelszavas ODS-fájlok még nem nyithatók meg."
 
 msgid "Hesap tablosu gövdesi yok"
-msgstr "There is no spreadsheet body"
+msgstr "Hiányzik a táblázat tartalma"
+
+msgid "Sayfa"
+msgstr "Oldal"
 
 msgid "Dosyada sayfa yok."
-msgstr "There are no sheets in the file."
+msgstr "A fájlban nincsenek lapok."
 
 msgid "{} formül çözülemedi; son hesaplanan değerleri gösteriliyor"
-msgstr "{} formulas could not be worked out; their last calculated values are shown"
+msgstr "{} képlet nem számítható ki; az utoljára kiszámított értékek látszanak"
 
 msgid "grafik ve resimler gösterilmiyor"
-msgstr "charts and pictures are not shown"
+msgstr "a diagramok és képek nem jelennek meg"
+
+msgid "grafikler"
+msgstr "diagramok"
 
 msgid "resim ve şekiller"
-msgstr "pictures and shapes"
+msgstr "képek és alakzatok"
 
 msgid "koşullu biçim"
-msgstr "conditional formatting"
+msgstr "feltételes formázás"
 
 msgid "veri doğrulama"
-msgstr "data validation"
+msgstr "adatérvényesítés"
 
 msgid "pivot tablolar (değerleri kalır)"
-msgstr "pivot tables (their values stay)"
+msgstr "kimutatások (az értékek megmaradnak)"
 
 msgid "mini grafikler"
-msgstr "sparklines"
+msgstr "értékgörbék"
 
 msgid "süzgeç"
-msgstr "filter"
+msgstr "szűrő"
 
 msgid "desen/degrade dolgular (düz renge çevrildi)"
-msgstr "pattern/gradient fills (turned into a plain colour)"
+msgstr "mintás/színátmenetes kitöltések (egyszínűvé alakítva)"
 
 msgid "Sütun {}"
-msgstr "Column {}"
+msgstr "{} oszlop"
 
 msgid "En az bir değer alanı seçin."
-msgstr "Choose at least one value field."
+msgstr "Válasszon legalább egy értékmezőt."
 
 msgid "Pivot tablonun kaynak sayfası bulunamadı."
-msgstr "The source sheet of the pivot table was not found."
+msgstr "A kimutatás forráslapja nem található."
 
 msgid "Genel Toplam"
-msgstr "Grand Total"
+msgstr "Végösszeg"
 
 msgid "{} Toplam"
-msgstr "{} Total"
+msgstr "{} összesen"
+
+msgid "Pivot tablo için başlık satırı olan, en az iki satırlık bir veri alanı seçin."
+msgstr "Kimutatáshoz jelöljön ki egy fejlécsort és legalább két sort tartalmazó adattartományt."
+
+msgid "Pivot tablo kaynağı en çok 200 sütun olabilir."
+msgstr "A kimutatás forrása legfeljebb 200 oszlopos lehet."
+
+msgid "En çok iki satır alanı seçilebilir."
+msgstr "Legfeljebb két sormező választható."
+
+msgid "Sütun alanı varken tek değer alanı kullanılabilir."
+msgstr "Oszlopmezővel csak egy értékmező használható."
+
+msgid "Sütun alanı için bir satır alanı da seçin."
+msgstr "Az oszlopmezőhöz válasszon sormezőt is."
+
+msgid "Kitapta pivot tablo yok."
+msgstr "A munkafüzetben nincs kimutatás."
 
 msgid "(Boşlar)"
-msgstr "(Blanks)"
+msgstr "(Üresek)"
 
 msgid "Süzmek için veri içeren bir hücre seçin."
-msgstr "Select a cell with data to filter."
+msgstr "A szűréshez jelöljön ki egy adatot tartalmazó cellát."
 
 msgid "Süzgeç en çok 1000 sütunluk alana konabilir."
-msgstr "A filter can cover at most 1000 columns."
+msgstr "A szűrő legfeljebb 1000 oszlopra terjedhet ki."
 
 msgid "{} sütunu"
-msgstr "Column {}"
+msgstr "{} oszlop"
 
 msgid "Gizli satır yok."
-msgstr "There are no hidden rows."
+msgstr "Nincsenek rejtett sorok."
 
 msgid "Gizli sütun yok."
-msgstr "There are no hidden columns."
+msgstr "Nincsenek rejtett oszlopok."
 
 msgid "Sayfadaki tüm gizli satırlar açıldı."
-msgstr "All hidden rows on the sheet are shown."
+msgstr "A lap összes rejtett sora látható."
 
 msgid "Sayfadaki tüm gizli sütunlar açıldı."
-msgstr "All hidden columns on the sheet are shown."
+msgstr "A lap összes rejtett oszlopa látható."
 
 msgid "Sonsuz takvim"
-msgstr "Perpetual calendar"
+msgstr "Öröknaptár"
 
 msgid "Takvim {}"
-msgstr "Calendar {}"
+msgstr "Naptár {}"
 
 msgid "Yılı yazın ({}–{}); takvim kendiliğinden yenilenir."
-msgstr "Type the year ({}–{}); the calendar updates itself."
+msgstr "Írja be az évet ({}–{}); a naptár magától frissül."
 
 msgid "Yıl:"
-msgstr "Year:"
+msgstr "Év:"
 
 msgid "Bugün:"
-msgstr "Today:"
+msgstr "Ma:"
 
 msgid "Ayı seçin (1–12); takvim kendiliğinden yenilenir."
-msgstr "Choose the month (1–12); the calendar updates itself."
+msgstr "Válassza ki a hónapot (1–12); a naptár magától frissül."
 
 msgid "Hesap tablosu takvimi {}–{} yılları arasında çalışır."
-msgstr "The spreadsheet calendar works between the years {}–{}."
+msgstr "A táblázat naptára a(z) {}–{} évek között működik."
 
 msgid "Sarı hücredeki yılı değiştirin; takvim yenilenir."
-msgstr "Change the year in the yellow cell; the calendar updates."
+msgstr "Módosítsa az évet a sárga cellában; a naptár frissül."
 
 msgid "Sarı hücrelerdeki yılı ya da ayı değiştirin; takvim yenilenir."
-msgstr "Change the year or month in the yellow cells; the calendar updates."
+msgstr "Módosítsa az évet vagy a hónapot a sárga cellákban; a naptár frissül."
 
 msgid "Hücrelerdeki tarihler 1900 yılından başlar."
-msgstr "Dates in cells start from the year 1900."
+msgstr "A cellák dátumai 1900-tól kezdődnek."
 
 msgid "XLSX paketi okunamadı: {}"
-msgstr "Could not read the XLSX package: {}"
+msgstr "Az XLSX-csomag nem olvasható: {}"
 
 msgid "xl/workbook.xml yok; bu bir Excel çalışma kitabı değil"
-msgstr "no xl/workbook.xml; this is not an Excel workbook"
+msgstr "nincs xl/workbook.xml; ez nem Excel-munkafüzet"
 
 msgid "{} sayfası bozuk: {}"
-msgstr "sheet {} is damaged: {}"
+msgstr "a(z) {} lap sérült: {}"
 
 msgid "{}: {} formül çözülemedi, son hesaplanan değeri kaldı"
-msgstr "{}: {} formulas could not be worked out, their last calculated values were kept"
+msgstr "{}: {} képlet nem számítható ki, az utoljára kiszámított értékek maradtak"
 
 msgid "styles.xml içinde {} yok"
-msgstr "there is no {} in styles.xml"
+msgstr "a styles.xml fájlból hiányzik: {}"
 
 msgid "styles.xml içinde fonts yok"
-msgstr "there are no fonts in styles.xml"
+msgstr "a styles.xml fájlból hiányoznak a betűtípusok (fonts)"
 
 msgid "XLSX yazılamadı: {}"
-msgstr "Could not write XLSX: {}"
+msgstr "Az XLSX nem írható: {}"
 
 msgid "Seçimde yorum yok."
-msgstr "There are no comments in the selection."
+msgstr "A kijelölésben nincs megjegyzés."
 
 msgid "Yarın"
-msgstr "Tomorrow"
+msgstr "Holnap"
 
 msgid "Dün"
-msgstr "Yesterday"
+msgstr "Tegnap"
 
 msgid "{} gün sonra"
-msgstr "in {} days"
+msgstr "{} nap múlva"
 
 msgid "{} gün önce"
-msgstr "{} days ago"
+msgstr "{} napja"
 
 msgid "Yıl {} ile {} arasında olmalı."
-msgstr "The year must be between {} and {}."
+msgstr "Az évnek {} és {} között kell lennie."
 
 msgid "UYAP evrakının içeriği (content.xml) bulunamadı"
-msgstr "The content of the UYAP document (content.xml) was not found"
+msgstr "A UYAP-irat tartalma (content.xml) nem található"
 
 msgid "UYAP evrakı açıldı; özgün dosya değiştirilmez."
-msgstr "UYAP document opened; the original file is not changed."
+msgstr "A UYAP-irat megnyitva; az eredeti fájl nem változik."
 
 msgid " {}. Ayrıntı: Koruma sekmesi, E-imzalar."
-msgstr " {}. Details: Protection tab, E-signatures."
+msgstr " {}. Részletek: Védelem lap, E-aláírások."
 
 msgid " Gösterilemeyen: {}."
-msgstr " What can't be shown: {}."
+msgstr " Nem jeleníthető meg: {}."
 
 msgid "UYAP evrakının XML'i bozuk: {}"
-msgstr "The XML of the UYAP document is damaged: {}"
+msgstr "A UYAP-irat XML-je sérült: {}"
 
 msgid "bu bir UYAP evrakı (UDF) değil"
-msgstr "this is not a UYAP document (UDF)"
+msgstr "ez nem UYAP-irat (UDF)"
 
 msgid "arka plan resmi"
-msgstr "background picture"
+msgstr "háttérkép"
 
 msgid "tablonun fazla sütunları"
-msgstr "extra columns of the table"
+msgstr "a táblázat fölösleges oszlopai"
 
 msgid "üst/alt bilgideki resim"
-msgstr "picture in the header/footer"
+msgstr "kép az élőfejben vagy élőlábban"
 
 msgid "Resim gösterilemiyor"
-msgstr "The picture can't be shown"
+msgstr "A kép nem jeleníthető meg"
 
 msgid "“{}” geçerli bir sayfa aralığı değil (belge {} sayfa)."
-msgstr "“{}” is not a valid page range (the document has {} pages)."
+msgstr "„{}” nem érvényes oldaltartomány (a dokumentum {} oldalas)."
 
 msgid "Yazdırılacak sayfaları yazın, örneğin 1-3, 5."
-msgstr "Type the pages to print, for example 1-3, 5."
+msgstr "Írja be a nyomtatandó oldalakat, például 1-3, 5."
 
 msgid "Yazdırma sistemi (CUPS) kurulu değil."
-msgstr "The printing system (CUPS) is not installed."
+msgstr "A nyomtatási rendszer (CUPS) nincs telepítve."
 
 msgid "Yazıcılar aranıyor…"
-msgstr "Looking for printers…"
+msgstr "Nyomtatók keresése…"
 
 msgid "Yazıcı bulunamadı. Yazıcı ayarlarından ekleyebilir ya da PDF olarak kaydedebilirsiniz."
-msgstr "No printer found. You can add one in the printer settings or save as PDF."
+msgstr "Nem található nyomtató. A nyomtatóbeállításokban hozzáadhat egyet, vagy mentheti PDF-ként."
 
 msgid "{} PDF olarak kaydedebilirsiniz."
-msgstr "{} You can save as PDF."
+msgstr "{} Mentheti PDF-ként."
 
 msgid "Yazdırılacak bir şey yok."
-msgstr "There is nothing to print."
+msgstr "Nincs mit nyomtatni."
 
 msgid "Sayfalar henüz hazır değil."
-msgstr "The pages are not ready yet."
+msgstr "Az oldalak még nem készültek el."
 
 msgid "Yazıcı seçilmedi."
-msgstr "No printer chosen."
+msgstr "Nincs nyomtató kiválasztva."
 
 msgid "Geçici dosya yazılamadı: {}"
-msgstr "Could not write a temporary file: {}"
+msgstr "Az ideiglenes fájl nem írható: {}"
 
 msgid "{} yazıcısına gönderiliyor…"
-msgstr "Sending to printer {}…"
+msgstr "Küldés a(z) {} nyomtatóra…"
 
 msgid "Yazıcıya gönderildi: {}"
-msgstr "Sent to the printer: {}"
+msgstr "Nyomtatóra küldve: {}"
 
 msgid "Yazdırılamadı: {}"
-msgstr "Could not print: {}"
+msgstr "Nem sikerült nyomtatni: {}"
 
 msgid "Yazdırılamadı (lp çalışmadı): {}"
-msgstr "Could not print (lp did not run): {}"
+msgstr "Nem sikerült nyomtatni (az lp nem indult el): {}"
 
 msgid "PDF kaydedildi: {}"
-msgstr "PDF saved: {}"
+msgstr "PDF mentve: {}"
 
 msgid "PDF kaydedilemedi: {}"
-msgstr "Could not save the PDF: {}"
+msgstr "A PDF nem menthető: {}"
 
 msgid "Yazıcı ayarları açılamadı."
-msgstr "Could not open the printer settings."
+msgstr "A nyomtatóbeállítások nem nyithatók meg."
 
 msgid "Geri alınacak bir şey yok."
-msgstr "There is nothing to undo."
+msgstr "Nincs mit visszavonni."
 
 msgid "Üstteki bölüm korumalı; bu paragrafla birleştirilemez."
-msgstr "The section above is protected; it can't be merged with this paragraph."
+msgstr "A fölötte lévő szakasz védett; nem egyesíthető ezzel a bekezdéssel."
 
 msgid "Zayıf bilgisayarlar için; Türkçede hata yapabilir"
-msgstr "For weak computers; may make mistakes in Turkish"
+msgstr "Gyenge gépekhez; törökül hibázhat"
 
 msgid "Dengeli"
-msgstr "Balanced"
+msgstr "Kiegyensúlyozott"
 
 msgid "Önerilen: Türkçede iyi, tahtada kabul edilir hızda"
-msgstr "Recommended: good in Turkish, acceptable speed on a board"
+msgstr "Ajánlott: törökül jó, táblán elfogadható sebességű"
 
 msgid "En iyi"
-msgstr "Best"
+msgstr "Legjobb"
 
 msgid "En doğru; güçlü işlemci ister, yavaş olabilir"
-msgstr "Most accurate; needs a strong processor and may be slow"
+msgstr "A legpontosabb; erős processzort igényel, és lassú lehet"
 
 msgid "Bilinmeyen model."
-msgstr "Unknown model."
+msgstr "Ismeretlen modell."
 
 msgid "Ev dizini bulunamadı."
-msgstr "Home folder not found."
+msgstr "A saját mappa nem található."
 
 msgid "İndirilemedi: {}"
 msgstr "Nem tölthető le: {}"
 
 msgid "İndirme durduruldu."
-msgstr "Download stopped."
+msgstr "Letöltés leállítva."
 
 msgid "İndirme kesildi: {}"
-msgstr "Download interrupted: {}"
+msgstr "A letöltés megszakadt: {}"
 
 msgid "Yazılamadı: {}"
-msgstr "Could not write: {}"
+msgstr "Nem írható: {}"
 
 msgid "İndirilen dosya bozuk (doğrulama tutmadı); yeniden deneyin."
-msgstr "The downloaded file is damaged (verification failed); try again."
+msgstr "A letöltött fájl sérült (az ellenőrzés nem sikerült); próbálja újra."
 
 msgid "Bu bilgisayarın işlemcisi konuşmayı yazıya çevirmeyi desteklemiyor (AVX2 gerekli)."
-msgstr "This computer's processor doesn't support speech to text (AVX2 required)."
+msgstr "A gép processzora nem támogatja a beszéd szöveggé alakítását (AVX2 szükséges)."
 
 msgid "Ses modeli indirilmemiş: Yapay Zekâ → Ayarlar."
-msgstr "No voice model downloaded: Artificial Intelligence → Settings."
+msgstr "Nincs letöltött hangmodell: Mesterséges intelligencia → Beállítások."
 
 msgid "Ses modeli yüklenemedi: {}"
-msgstr "Could not load the voice model: {}"
+msgstr "A hangmodell nem tölthető be: {}"
 
 msgid "Durduruldu."
-msgstr "Stopped."
+msgstr "Leállítva."
 
 msgid "Yazıya çevrilemedi: {}"
-msgstr "Could not turn it into text: {}"
+msgstr "Nem alakítható szöveggé: {}"
 
 msgid "Özet"
 msgstr "Összegzés"
 
 msgid "Yazım ve dil düzeltmesi"
-msgstr "Spelling and language correction"
+msgstr "Helyesírási és nyelvi javítás"
 
 msgid "Sadeleştirilmiş metin"
-msgstr "Simplified text"
+msgstr "Egyszerűsített szöveg"
 
 msgid "Genişletilmiş metin"
-msgstr "Expanded text"
+msgstr "Bővített szöveg"
 
 msgid "Çeviri ({})"
-msgstr "Translation ({})"
+msgstr "Fordítás ({})"
 
 msgid "Devamı"
-msgstr "Continuation"
+msgstr "Folytatás"
 
 msgid "Yanıtta sunu bulunamadı; yeniden deneyin."
-msgstr "No presentation was found in the answer; try again."
+msgstr "A válaszban nincs bemutató; próbálja újra."
 
 msgid "Yanıt geçerli bir sunu değil; yeniden deneyin."
-msgstr "The answer is not a valid presentation; try again."
+msgstr "A válasz nem érvényes bemutató; próbálja újra."
 
 msgid "Yanıtta slayt yok; yeniden deneyin."
-msgstr "There are no slides in the answer; try again."
+msgstr "A válaszban nincsenek diák; próbálja újra."
 
 msgid "İngilizce"
-msgstr "English"
+msgstr "Angol"
 
 msgid "Almanca"
-msgstr "German"
+msgstr "Német"
 
 msgid "Fransızca"
-msgstr "French"
+msgstr "Francia"
 
 msgid "Arapça"
-msgstr "Arabic"
+msgstr "Arab"
 
 msgid "Rusça"
-msgstr "Russian"
+msgstr "Orosz"
 
 msgid "Türkçe"
-msgstr "Turkish"
+msgstr "Török"
 
 msgid "İmlece ekle"
-msgstr "Insert at the cursor"
+msgstr "Beszúrás a kurzorhoz"
 
 msgid "Altına ekle"
-msgstr "Insert below"
+msgstr "Beszúrás alá"
 
 msgid "Hücreye koy"
-msgstr "Put in the cell"
+msgstr "Cellába helyezés"
 
 msgid "Sunuyu oluştur"
-msgstr "Create the presentation"
+msgstr "Bemutató létrehozása"
 
 msgid "Notlara yaz"
-msgstr "Write to the notes"
+msgstr "Írás a jegyzetekbe"
 
 msgid "Silinemedi: {}"
-msgstr "Could not delete: {}"
+msgstr "Nem törölhető: {}"
 
 msgid "Hangi dile çevrilsin?"
-msgstr "Which language should it be translated into?"
+msgstr "Milyen nyelvre fordítsuk?"
 
 msgid "Seçim yok: istek bütün belgeye uygulanır. Ne yapılsın?"
-msgstr "Nothing selected: the request applies to the whole document. What should be done?"
+msgstr "Nincs kijelölés: a kérés az egész dokumentumra vonatkozik. Mi történjen?"
 
 msgid "Seçili metne ne yapılsın? Ör. “maddeler hâlinde yaz”, “5 soru çıkar”, “şiir gibi yaz”."
-msgstr "What should be done with the selected text? E.g. “write as bullet points”, “make 5 questions”, “write it as a poem”."
+msgstr "Mi történjen a kijelölt szöveggel? Pl. „írd pontokba szedve”, „készíts 5 kérdést”, „írd versként”."
 
 msgid "İmleçten önce metin yok: önce birkaç cümle yazın."
-msgstr "There is no text before the cursor: write a few sentences first."
+msgstr "Nincs szöveg a kurzor előtt: írjon először néhány mondatot."
 
 msgid "Belge boş."
-msgstr "The document is empty."
+msgstr "A dokumentum üres."
 
 msgid "Belgeden sunu"
-msgstr "Presentation from document"
+msgstr "Bemutató dokumentumból"
 
 msgid "Belgenin içeriğinden yeni bir sunu hazırlanır ve yeni sekmede açılır. Kaç slayt olsun?"
-msgstr "A new presentation is prepared from the document and opened in a new tab. How many slides?"
+msgstr "A dokumentum tartalmából új bemutató készül, és új lapon nyílik meg. Hány dia legyen?"
 
 msgid "Slayt sayısı"
-msgstr "Number of slides"
+msgstr "Diák száma"
 
 msgid "Hazırla"
-msgstr "Prepare"
+msgstr "Elkészítés"
 
 msgid "Konuyu ve sınıfı yazın. Ör. “6. sınıf: Hücre ve bölünmeler”."
-msgstr "Type the topic and the grade. E.g. “Grade 6: Cells and cell division”."
+msgstr "Írja be a témát és az osztályt. Pl. „6. osztály: a sejt és osztódása”."
 
 msgid "Formül yaz ({})"
-msgstr "Write formula ({})"
+msgstr "Képlet írása ({})"
 
 msgid "Ne hesaplansın? Ör. “B, C ve D sütunlarının ortalaması”, “ortalama 50 ve üstüyse Geçti, değilse Kaldı yaz”."
-msgstr "What should be calculated? E.g. “the average of columns B, C and D”, “write Pass if the average is 50 or more, otherwise Fail”."
+msgstr "Mit kell kiszámítani? Pl. „a B, C és D oszlop átlaga”, „ha az átlag legalább 50, írd: Megfelelt, különben: Nem felelt meg”."
 
 msgid "Yaz"
-msgstr "Write"
+msgstr "Írás"
 
 msgid "Bu slaytta yazı yok."
-msgstr "There is no text on this slide."
+msgstr "Ezen a dián nincs szöveg."
 
 msgid "Önce metni seçin ya da imleci bir paragrafa koyun."
-msgstr "Select the text first or put the cursor in a paragraph."
+msgstr "Előbb jelölje ki a szöveget, vagy tegye a kurzort egy bekezdésbe."
 
 msgid "Seçtiğiniz içerik {} sağlayıcısına ({}) gönderilecek ve okul ağının dışına çıkacak. Öğrencilere ait kişisel verileri (ad, not, T.C. kimlik numarası…) göndermeyin (KVKK). Yerel çalışmak için Ayarlar'dan Ollama ya da Okul sunucusu seçebilirsiniz. Bu soru bu sağlayıcı için bir kez sorulur."
-msgstr "The content you chose will be sent to the provider {} ({}) and leave the school network. Don't send students' personal data (name, grades, ID number…). To work locally you can choose Ollama or School server in Settings. This question is asked once for this provider."
+msgstr "A kiválasztott tartalmat a program elküldi a(z) {} szolgáltatónak ({}), és az elhagyja az iskolai hálózatot. Ne küldjön tanulói személyes adatokat (név, jegyek, azonosító szám…). Helyi munkához a Beállítások alatt az Ollama vagy az Iskolai kiszolgáló választható. Ez a kérdés szolgáltatónként egyszer jelenik meg."
 
 msgid "Formül ({})"
-msgstr "Formula ({})"
+msgstr "Képlet ({})"
 
 msgid "Sunu taslağı"
-msgstr "Presentation draft"
+msgstr "Bemutatóvázlat"
 
 msgid "Konuşmacı notu"
-msgstr "Speaker note"
+msgstr "Előadói jegyzet"
 
 msgid "Önceki istek sürüyor."
-msgstr "The previous request is still running."
+msgstr "Az előző kérés még folyamatban van."
 
 msgid "Slaytlar hazırlanıyor…"
-msgstr "Preparing slides…"
+msgstr "Diák készítése…"
 
 msgid "Slaytlar hazırlanıyor… ({} slayt)"
-msgstr "Preparing slides… ({} slides)"
+msgstr "Diák készítése… ({} dia)"
 
 msgid "Yanıt boş geldi; yeniden deneyin."
-msgstr "The answer came back empty; try again."
+msgstr "A válasz üres; próbálja újra."
 
 msgid "Formül {} hücresine konur; ilk satırı değiştirebilirsiniz."
-msgstr "The formula goes into cell {}; you can change the first line."
+msgstr "A képlet a(z) {} cellába kerül; az első sort módosíthatja."
 
 msgid "{}\n\nYanıt:\n{}"
-msgstr "{}\n\nAnswer:\n{}"
+msgstr "{}\n\nVálasz:\n{}"
 
 msgid "Yanıtta formül bulunamadı.\n\nYanıt:\n{}"
-msgstr "No formula was found in the answer.\n\nAnswer:\n{}"
+msgstr "A válaszban nincs képlet.\n\nVálasz:\n{}"
 
 msgid "{} slayt (başlık slaytıyla). “Sunuyu oluştur” yeni sekmede açar; konuşmacı notları da yazılır."
-msgstr "{} slides (with the title slide). “Create the presentation” opens it in a new tab; speaker notes are written too."
+msgstr "{} dia (a címdiával). A „Bemutató létrehozása” új lapon nyitja meg; az előadói jegyzetek is bekerülnek."
 
 msgid "Metni pencerede düzeltebilirsiniz; eylem düzeltilmiş hâli kullanır."
-msgstr "You can correct the text in the window; the action uses the corrected version."
+msgstr "A szöveget az ablakban javíthatja; a művelet a javított változatot használja."
 
 msgid "Panoya kopyalandı."
-msgstr "Copied to the clipboard."
+msgstr "A vágólapra másolva."
 
 msgid "Açık tablo: {}"
-msgstr "Open table: {}"
+msgstr "Megnyitott táblázat: {}"
 
 msgid "Açık sunu: {}"
-msgstr "Open presentation: {}"
+msgstr "Megnyitott bemutató: {}"
 
 msgid "Açık belge: {}"
-msgstr "Open document: {}"
+msgstr "Megnyitott dokumentum: {}"
 
 msgid "hesap tablosu"
-msgstr "spreadsheet"
+msgstr "táblázat"
 
 msgid "metin belgesi"
-msgstr "text document"
+msgstr "szöveges dokumentum"
 
 msgid "Belgeye eklendi."
-msgstr "Added to the document."
+msgstr "Hozzáadva a dokumentumhoz."
 
 msgid "Dikte için önce aşağıdan bir ses modeli indirin (bir kez; sonra internetsiz çalışır)."
-msgstr "For dictation, first download a voice model below (once; it then works without the internet)."
+msgstr "A diktáláshoz előbb töltsön le lent egy hangmodellt (egyszer; utána internet nélkül működik)."
 
 msgid "Dinliyorum… konuşun"
-msgstr "Listening… speak"
+msgstr "Figyelek… beszéljen"
 
 msgid "Dinliyorum… {}:{}"
-msgstr "Listening… {}:{}"
+msgstr "Figyelek… {}:{}"
 
 msgid "Ses duyulmadı. Mikrofon açık mı? Ses düzeyini Kontrol Merkezi'nden denetleyin."
-msgstr "No sound heard. Is the microphone on? Check the sound level in the Control Centre."
+msgstr "Nem hallatszott semmi. Be van kapcsolva a mikrofon? Ellenőrizze a hangerőt a Vezérlőközpontban."
 
 msgid "Yazıya çevriliyor…"
-msgstr "Turning into text…"
+msgstr "Átalakítás szöveggé…"
 
 msgid "Yazıya çevriliyor… %{}"
-msgstr "Turning into text… {}%"
+msgstr "Átalakítás szöveggé… {}%"
 
 msgid "Konuşma anlaşılamadı; yeniden deneyin."
-msgstr "The speech could not be understood; try again."
+msgstr "A beszéd nem volt érthető; próbálja újra."
 
 msgid "Ollama'da model yok. Terminalde: ollama pull qwen3:8b"
-msgstr "No model in Ollama. In a terminal: ollama pull qwen3:8b"
+msgstr "Nincs modell az Ollamában. Terminálban: ollama pull qwen3:8b"
 
 msgid "Sağlayıcı model listesi vermedi; adı elle yazın."
-msgstr "The provider gave no model list; type the name yourself."
+msgstr "A szolgáltató nem adott modelllistát; írja be a nevet kézzel."
 
 msgid "{} model bulundu; birine dokunun."
-msgstr "{} models found; touch one."
+msgstr "{} modell található; érintsen meg egyet."
 
 msgid "Bağlantı tamam ({} sn): “{}”"
-msgstr "Connection OK ({} s): “{}”"
+msgstr "A kapcsolat rendben ({} mp): „{}”"
 
 msgid "Adres boş olamaz."
-msgstr "The address can't be empty."
+msgstr "A cím nem lehet üres."
 
 msgid "Bu sağlayıcı için API anahtarı gerekli."
-msgstr "This provider needs an API key."
+msgstr "Ehhez a szolgáltatóhoz API-kulcs kell."
 
 msgid "Yapay zekâ ayarları kaydedildi."
-msgstr "Artificial intelligence settings saved."
+msgstr "A mesterséges intelligencia beállításai mentve."
 
 msgid "{} ses modeli indiriliyor…"
-msgstr "Downloading the {} voice model…"
+msgstr "A(z) {} hangmodell letöltése…"
 
 msgid "Ses modeli indirildi: Dikte hazır."
-msgstr "Voice model downloaded: Dictation is ready."
+msgstr "Hangmodell letöltve: a diktálás használható."
 
 msgid "zaman aşımı"
 msgstr "időtúllépés"
 
 msgid "bağlantı reddedildi (hizmet çalışıyor mu?)"
-msgstr "connection refused (is the service running?)"
+msgstr "a kapcsolat elutasítva (fut a szolgáltatás?)"
 
 msgid "adres bulunamadı"
-msgstr "address not found"
+msgstr "a cím nem található"
 
 msgid "Ollama'ya bağlanılamadı ({}). Ollama kurulu ve açık mı?"
-msgstr "Could not connect to Ollama ({}). Is Ollama installed and running?"
+msgstr "Nem sikerült csatlakozni az Ollamához ({}). Telepítve van és fut az Ollama?"
 
 msgid "{} sağlayıcısına bağlanılamadı: {}"
-msgstr "Could not connect to the provider {}: {}"
+msgstr "Nem sikerült csatlakozni a(z) {} szolgáltatóhoz: {}"
 
 msgid "Anahtar geçersiz ya da yetkisiz (HTTP {}): {}"
-msgstr "The key is invalid or not authorised (HTTP {}): {}"
+msgstr "A kulcs érvénytelen vagy nem jogosult (HTTP {}): {}"
 
 msgid "Bulunamadı (HTTP 404): {}"
-msgstr "Not found (HTTP 404): {}"
+msgstr "Nem található (HTTP 404): {}"
 
 msgid "Sağlayıcı çok fazla istek dedi (HTTP 429): {}"
-msgstr "The provider said too many requests (HTTP 429): {}"
+msgstr "A szolgáltató túl sok kérést jelez (HTTP 429): {}"
 
 msgid "{} için API anahtarı gerekli: Yapay Zekâ → Ayarlar."
-msgstr "{} needs an API key: Artificial Intelligence → Settings."
+msgstr "API-kulcs kell ehhez: {}. Mesterséges intelligencia → Beállítások."
 
 msgid "Model seçilmedi: Yapay Zekâ → Ayarlar → “Modelleri getir”."
-msgstr "No model chosen: Artificial Intelligence → Settings → “Get models”."
+msgstr "Nincs modell kiválasztva: Mesterséges intelligencia → Beállítások → „Modellek lekérése”."
 
 msgid "Ollama'da “{}” modeli yok. Terminalde: ollama pull {}"
-msgstr "There is no “{}” model in Ollama. In a terminal: ollama pull {}"
+msgstr "Az Ollamában nincs „{}” modell. Terminálban: ollama pull {}"
 
 msgid "Yanıt okunamadı: {}"
-msgstr "Could not read the answer: {}"
+msgstr "A válasz nem olvasható: {}"
 
 msgid "Okul sunucusu meşgul ya da model yükleniyor; biraz sonra yeniden deneyin."
-msgstr "The school server is busy or the model is loading; try again shortly."
+msgstr "Az iskolai kiszolgáló foglalt, vagy a modell töltődik; próbálja újra kicsit később."
 
 msgid "Yanıt anlaşılamadı."
-msgstr "The answer could not be understood."
+msgstr "A válasz nem értelmezhető."
 
 msgid "Yanıtta metin yok."
-msgstr "There is no text in the answer."
+msgstr "A válaszban nincs szöveg."
 
 msgid "Claude bu isteği yanıtlamadı (güvenlik reddi)."
-msgstr "Claude did not answer this request (safety refusal)."
+msgstr "A Claude nem válaszolt erre a kérésre (biztonsági elutasítás)."
 
 msgid "Claude hatası"
-msgstr "Claude error"
+msgstr "Claude-hiba"
 
 msgid "Model listesi anlaşılamadı."
-msgstr "The model list could not be understood."
+msgstr "A modelllista nem értelmezhető."
 
 msgid "Kayıt aracı bulunamadı (pw-record, parecord ya da arecord)."
-msgstr "No recording tool found (pw-record, parecord or arecord)."
+msgstr "Nincs felvevőeszköz (pw-record, parecord vagy arecord)."
 
 msgid "{} kayda başlayamadı (mikrofon bağlı mı?)."
-msgstr "{} could not start recording (is a microphone connected?)."
+msgstr "A(z) {} nem tudta elindítani a felvételt (csatlakozik mikrofon?)."
 
 msgid "{} çalıştırılamadı: {}"
 msgstr "{} nem futtatható: {}"
@@ -5868,16 +5937,16 @@ msgid "Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri."
 msgstr "Szabad szoftver: GNU GPL 3.0 vagy újabb."
 
 msgid "Kelime İşlemci"
-msgstr "Word Processor"
+msgstr "Szövegszerkesztő"
 
 msgid "Belge yaz ve düzenle"
-msgstr "Write and edit documents"
+msgstr "Dokumentumok írása és szerkesztése"
 
 msgid "Yeni metin belgesi"
-msgstr "New text document"
+msgstr "Új szöveges dokumentum"
 
 msgid "Yeni hesap tablosu"
-msgstr "New spreadsheet"
+msgstr "Új táblázat"
 
 msgid "Yeni sunum"
-msgstr "New presentation"
+msgstr "Új bemutató"

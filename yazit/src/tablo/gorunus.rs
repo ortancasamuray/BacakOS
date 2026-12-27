@@ -64,18 +64,14 @@ pub struct Gorunus {
 }
 
 pub fn mantik_metni(b: bool) -> &'static str {
-    if b {
-        "DOĞRU"
-    } else {
-        "YANLIŞ"
-    }
+    super::formul::mantik_yerel(b)
 }
 
 pub fn bicimle(d: &Deger, kod: &str) -> Gorunus {
     match d {
         Deger::Bos => Gorunus::default(),
         Deger::Mantik(b) => Gorunus { metin: mantik_metni(*b).into(), renk: None },
-        Deger::Hata(h) => Gorunus { metin: h.tr().into(), renk: None },
+        Deger::Hata(h) => Gorunus { metin: h.yerel().into(), renk: None },
         Deger::Metin(m) => {
             let bolumler = bolumlere_ayir(kod);
             match bolumler.get(3).or_else(|| bolumler.first().filter(|b| b.contains('@'))) {
@@ -628,11 +624,11 @@ fn tarih_bicimle(n: f64, b: &str) -> String {
                 i += u;
             }
             'a' if k[i..].iter().take(5).collect::<String>().eq_ignore_ascii_case("AM/PM") => {
-                ogeler.push(('L', 0, if saat < 12 { "ÖÖ" } else { "ÖS" }.into()));
+                ogeler.push(('L', 0, match (super::formul::turkce_adlar(), saat < 12) { (true, true) => "ÖÖ", (true, _) => "ÖS", (_, true) => "AM", _ => "PM" }.into()));
                 i += 5;
             }
             'a' if k[i..].iter().take(3).collect::<String>().eq_ignore_ascii_case("A/P") => {
-                ogeler.push(('L', 0, if saat < 12 { "Ö" } else { "S" }.into()));
+                ogeler.push(('L', 0, match (super::formul::turkce_adlar(), saat < 12) { (true, true) => "Ö", (true, _) => "S", (_, true) => "A", _ => "P" }.into()));
                 i += 3;
             }
             '.' if k.get(i + 1) == Some(&'0') => {
@@ -874,7 +870,7 @@ pub fn girdi_metni(icerik: &Icerik, kod: &str) -> String {
             }
         }
         Icerik::Mantik(b) => mantik_metni(*b).into(),
-        Icerik::Hata(h) => h.tr().into(),
+        Icerik::Hata(h) => h.yerel().into(),
         Icerik::Formul(e) => format!("={}", super::formul::yaz(e, true)),
     }
 }

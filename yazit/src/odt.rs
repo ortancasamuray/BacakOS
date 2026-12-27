@@ -19,7 +19,7 @@ use roxmltree::{Document, Node};
 
 use crate::belge::{
     Alan, AlanTuru, Aralik, Belge, Bicim, Bilgi, BlokTuru, Dikey, Dilim, Filigran, Hiza, Kopru, Not, OdfHam, Paragraf, Resim, Sayfa, Stil,
-    Durak, DurakTuru, Liste, Satir, Sutun, Tur, YeniResim, NUMARA_BICIMLERI, TWIP, VURGULAR,
+    Durak, DurakTuru, Liste, Satir, Sutun, Tur, YeniResim, TWIP, VURGULAR,
 };
 use crate::cizim::Cizgi;
 use crate::nesne::Nesne;
@@ -1295,9 +1295,19 @@ fn bilgi_oku(okuyucu: &mut Okuyucu, n: Node) -> Bilgi {
             b.numara = Some(hiza);
             // "Sayfa 1 / N", "- 1 -", "Sayfa 1", "1" biçimlerinden hangisi.
             let duz = metin.trim();
-            let (bicim, kalan) = [("Sayfa \u{1} / \u{2}", 2), ("Sayfa \u{1} /\u{2}", 2), ("- \u{1} -", 3), ("Sayfa \u{1}", 1), ("\u{1}", 0)]
+            // Belge başka bir dilde yazılmış olabilir: etkin dilin kalıbı da denenir.
+            let yerel = |b: usize| crate::belge::numara_kalibi(b).replacen('1', "\u{1}", 1).replace('N', "\u{2}");
+            let (bicim, kalan) = [
+                (yerel(2), 2),
+                ("Sayfa \u{1} / \u{2}".into(), 2),
+                ("Sayfa \u{1} /\u{2}".into(), 2),
+                ("- \u{1} -".into(), 3),
+                (yerel(1), 1),
+                ("Sayfa \u{1}".into(), 1),
+                ("\u{1}".into(), 0),
+            ]
                 .iter()
-                .find_map(|(k, b)| duz.find(k).map(|i| (*b, format!("{}{}", &duz[..i], &duz[i + k.len()..]))))
+                .find_map(|(k, b): &(String, usize)| duz.find(k.as_str()).map(|i| (*b, format!("{}{}", &duz[..i], &duz[i + k.len()..]))))
                 .unwrap_or((0, duz.replace(['\u{1}', '\u{2}'], "")));
             b.bicim = bicim;
             let kalan = kalan.trim().to_string();
@@ -1960,7 +1970,7 @@ impl<'a> Yazici<'a> {
         x.push_str(if etiket == "h" { "</text:h>" } else { "</text:p>" });
         // Word'den gelen kilitli paragrafın içindeki öğeler yazıya dönüşmez.
         if p.tur == Tur::Kilitli {
-            for (anahtar, ad) in [("resim", tr("satır içi resimler")), ("yorum", "yorumlar"), (tr("formül"), tr("Word formülleri")), ("dipnot", tr("Word dipnotları")), (tr("değişiklik"), tr("izlenen değişiklikler"))] {
+            for (anahtar, ad) in [("resim", tr("satır içi resimler")), ("yorum", tr("yorumlar")), (tr("formül"), tr("Word formülleri")), ("dipnot", tr("Word dipnotları")), (tr("değişiklik"), tr("izlenen değişiklikler"))] {
                 if p.etiket.contains(anahtar) {
                     self.kayip.insert(ad);
                 }
@@ -2165,7 +2175,7 @@ impl<'a> Yazici<'a> {
                     x.push_str("</text:p>");
                 }
                 None => {
-                    self.kayip.insert("çizim");
+                    self.kayip.insert(tr("çizim"));
                 }
             },
             Some(Nesne::Denklem(d)) => {
@@ -2205,7 +2215,7 @@ impl<'a> Yazici<'a> {
                         x.push_str("</text:p>");
                     }
                     None => {
-                        self.kayip.insert("resim");
+                        self.kayip.insert(tr("resim"));
                     }
                 }
             }
@@ -2262,7 +2272,7 @@ impl<'a> Yazici<'a> {
             if let Some(g) = gecisler[sira] {
                 kirma |= g.yeni_sayfa();
                 if crate::bolum::sayfasi(p) != (Sayfa { tur: crate::bolum::sayfasi(p).tur, degisti: false, renk: None, ..self.belge.sayfa.clone() }) {
-                    self.kayip.insert("bölümlerin ayrı sayfa düzeni");
+                    self.kayip.insert(tr("bölümlerin ayrı sayfa düzeni"));
                 }
                 continue;
             }
@@ -2413,7 +2423,7 @@ fn bilgi_xml(b: &Bilgi, ust: bool, sayfa: &Sayfa, otomatik: &mut Vec<String>, do
     let etiket = if ust { "header" } else { "footer" };
     let stil = if ust { "Header" } else { "Footer" };
     let numara = b.numara.map(|h| {
-        let bicim = NUMARA_BICIMLERI[b.bicim.min(3)];
+        let bicim = crate::belge::numara_kalibi(b.bicim);
         let sayfa_no = r#"<text:page-number text:select-page="current">1</text:page-number>"#;
         let toplam = r#"<text:page-count>1</text:page-count>"#;
         (bicim.replacen('1', "\u{1}", 1).replace('N', "\u{2}").replace('\u{1}', sayfa_no).replace('\u{2}', toplam), h)

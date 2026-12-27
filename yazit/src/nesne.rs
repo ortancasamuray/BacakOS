@@ -501,7 +501,7 @@ impl Grafik {
         Grafik {
             tur,
             baslik: tr("Grafik başlığı").into(),
-            etiketler: ["Ocak", tr("Şubat"), "Mart", "Nisan"].map(String::from).to_vec(),
+            etiketler: [tr("Ocak"), tr("Şubat"), tr("Mart"), tr("Nisan")].map(String::from).to_vec(),
             degerler: vec![12.0, 19.0, 8.0, 15.0],
             ..Default::default()
         }
@@ -858,7 +858,7 @@ fn kutu_icerigi(metin: &str, rpr: &str, jc: &str) -> String {
 impl Cizim {
     fn ad_isareti(&self) -> String {
         match self.tur {
-            CizimTuru::Sekil => format!("Yazit:sekil:{}", SEKILLER.get(self.geo).map_or(tr("Şekil"), |s| s.0)),
+            CizimTuru::Sekil => format!("Yazit:sekil:{}", SEKILLER.get(self.geo).map_or("Şekil", |s| s.0)),
             CizimTuru::Kutu => format!("Yazit:kutu:{}", self.stil),
             CizimTuru::Sanat => format!("Yazit:sanat:{}", self.stil),
         }

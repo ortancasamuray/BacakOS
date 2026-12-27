@@ -483,10 +483,10 @@ pub fn ac(ui: &Uygulama) {
         let sec = h.secim();
         let kaynak = if sec.tek_mi() { gecerli_bolge(h) } else { sec };
         if kaynak.son.satir <= kaynak.bas.satir {
-            return Err("Pivot tablo için başlık satırı olan, en az iki satırlık bir veri alanı seçin.");
+            return Err(tr("Pivot tablo için başlık satırı olan, en az iki satırlık bir veri alanı seçin."));
         }
         if kaynak.sutun_sayisi() > 200 {
-            return Err("Pivot tablo kaynağı en çok 200 sütun olabilir.");
+            return Err(tr("Pivot tablo kaynağı en çok 200 sütun olabilir."));
         }
         let adlar = alan_adlari(&h.kitap, si, &kaynak);
         // Öneri: ilk metin sütunu satıra, son sayı sütunu değere.
@@ -520,7 +520,7 @@ pub fn rol(ui: &Uygulama, i: usize, rol: u8) {
         let eski = *ts.roller.get(i)?;
         let yeni = if eski == rol { 0 } else { rol };
         if yeni == 1 && ts.satir_sira.len() >= 2 {
-            return Some("En çok iki satır alanı seçilebilir.");
+            return Some(tr("En çok iki satır alanı seçilebilir."));
         }
         if yeni == 2 {
             // Tek sütun alanı.
@@ -561,11 +561,11 @@ pub fn tamam(ui: &Uygulama) {
     let degerler: Vec<(u32, Toplama)> = (0..ts.adlar.len()).filter(|&i| ts.roller[i] == 3).map(|i| (i as u32, ts.toplama[i])).collect();
     let sutun = (0..ts.adlar.len()).find(|&i| ts.roller[i] == 2).map(|i| i as u32);
     let hata = if degerler.is_empty() {
-        Some("En az bir değer alanı seçin.")
+        Some(tr("En az bir değer alanı seçin."))
     } else if sutun.is_some() && degerler.len() > 1 {
-        Some("Sütun alanı varken tek değer alanı kullanılabilir.")
+        Some(tr("Sütun alanı varken tek değer alanı kullanılabilir."))
     } else if sutun.is_some() && ts.satir_sira.is_empty() {
-        Some("Sütun alanı için bir satır alanı da seçin.")
+        Some(tr("Sütun alanı için bir satır alanı da seçin."))
     } else {
         None
     };
@@ -634,7 +634,7 @@ pub fn yenile(ui: &Uygulama) {
         hepsini_yenile(&mut h.kitap)
     });
     if n == 0 {
-        return crate::bildir(ui, "Kitapta pivot tablo yok.");
+        return crate::bildir(ui, tr("Kitapta pivot tablo yok."));
     }
     crate::bildir(ui, format!("{n} pivot tablo yenilendi."));
     degisti(ui);

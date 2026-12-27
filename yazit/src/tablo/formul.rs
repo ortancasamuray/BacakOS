@@ -113,6 +113,29 @@ pub struct IslevAdi {
     pub xlfn: bool,
 }
 
+/// Türkçe arayüzde işlevler Türkçe Excel adlarıyla, diğer dillerde İngilizce
+/// gösterilir. Okurken ikisi de geçerlidir; dosyada hep İngilizce saklanır.
+pub fn turkce_adlar() -> bool {
+    bacak_sdk::dil::etkin() == "tr"
+}
+
+impl IslevAdi {
+    /// Ekranda gösterilen ad.
+    pub fn yerel(&self) -> &'static str {
+        if turkce_adlar() { self.tr } else { self.en }
+    }
+}
+
+/// Mantık değerinin ekranda gösterilen adı.
+pub fn mantik_yerel(b: bool) -> &'static str {
+    match (b, turkce_adlar()) {
+        (true, true) => "DOĞRU",
+        (false, true) => "YANLIŞ",
+        (true, false) => "TRUE",
+        (false, false) => "FALSE",
+    }
+}
+
 macro_rules! islevler {
     ($( $en:literal $tr:literal $($x:ident)? ),* $(,)?) => {
         &[ $( IslevAdi { en: $en, tr: $tr, xlfn: islevler!(@x $($x)?) } ),* ]
@@ -672,7 +695,7 @@ pub fn sayi_yaz(n: f64, yerel: bool) -> String {
     }
 }
 
-/// İfadeyi yazar: yerelde Türkçe adlar ve `;`, dosyada İngilizce, `,`.
+/// İfadeyi yazar: yerelde arayüz dilinin adları ve `;`, dosyada İngilizce, `,`.
 pub fn yaz(e: &Ifade, yerel: bool) -> String {
     let mut s = String::new();
     yaz_ic(e, yerel, &mut s);
@@ -691,12 +714,11 @@ fn yaz_ic(e: &Ifade, yerel: bool, s: &mut String) {
             s.push('"');
         }
         Ifade::Mantik(b) => s.push_str(match (b, yerel) {
-            (true, true) => "DOĞRU",
-            (false, true) => "YANLIŞ",
+            (b, true) => mantik_yerel(*b),
             (true, false) => "TRUE",
             (false, false) => "FALSE",
         }),
-        Ifade::Hata(h) => s.push_str(if yerel { h.tr() } else { h.en() }),
+        Ifade::Hata(h) => s.push_str(if yerel { h.yerel() } else { h.en() }),
         Ifade::Basv(b) => {
             s.push_str(&sayfa_on(&b.sayfa));
             s.push_str(&basv_yaz(b));
@@ -736,7 +758,7 @@ fn yaz_ic(e: &Ifade, yerel: bool, s: &mut String) {
         }
         Ifade::Islev(sira, ad, arglar) => {
             match (sira, yerel) {
-                (Some(i), true) => s.push_str(ISLEVLER[*i].tr),
+                (Some(i), true) => s.push_str(ISLEVLER[*i].yerel()),
                 (Some(i), false) => {
                     if ISLEVLER[*i].xlfn {
                         s.push_str("_xlfn.");

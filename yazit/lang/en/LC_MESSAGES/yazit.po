@@ -1697,6 +1697,15 @@ msgstr "Fly out"
 msgid "Uzaklaş"
 msgstr "Zoom out"
 
+msgid "{} sn"
+msgstr "{} s"
+
+msgid "{},{} sn"
+msgstr "{},{} s"
+
+msgid "{},{}{} sn"
+msgstr "{},{}{} s"
+
 msgid "Geçişler"
 msgstr "Transitions"
 
@@ -1707,7 +1716,7 @@ msgid "Slayt Gösterisi"
 msgstr "Slide Show"
 
 msgid "Grafik"
-msgstr "Graphics"
+msgstr "Chart"
 
 msgid "Medya"
 msgstr "Media"
@@ -3308,9 +3317,6 @@ msgstr "The document is too large"
 msgid "Bu bir Word belgesi değil (word/document.xml yok)"
 msgstr "This is not a Word document (no word/document.xml)"
 
-msgid "Sayfa"
-msgstr "Page"
-
 msgid "Belge gövdesi (w:body) yok"
 msgstr "There is no document body (w:body)"
 
@@ -3349,9 +3355,6 @@ msgstr "change tracking"
 
 msgid "içerik denetimi"
 msgstr "content control"
-
-msgid "Alt"
-msgstr "Bottom"
 
 msgid "Belge parolayla şifreli."
 msgstr "The document is encrypted with a password."
@@ -4196,6 +4199,12 @@ msgstr "the package is too large"
 msgid "Düzey yalnız liste paragrafında değişir."
 msgstr "The level can only be changed in a list paragraph."
 
+msgid "yorum"
+msgstr "comment"
+
+msgid "dipnot"
+msgstr "footnote"
+
 msgid "{} kelime  ·  {} karakter"
 msgstr "{} words  ·  {} characters"
 
@@ -4319,8 +4328,17 @@ msgstr "Plus"
 msgid "Grafik başlığı"
 msgstr "Chart title"
 
+msgid "Ocak"
+msgstr "January"
+
 msgid "Şubat"
 msgstr "February"
+
+msgid "Mart"
+msgstr "March"
+
+msgid "Nisan"
+msgstr "April"
 
 msgid "Veri yok"
 msgstr "No data"
@@ -4346,6 +4364,9 @@ msgstr "This is not a text document (no office:text)."
 msgid "satır içi resimler"
 msgstr "inline pictures"
 
+msgid "yorumlar"
+msgstr "comments"
+
 msgid "Word formülleri"
 msgstr "Word equations"
 
@@ -4357,6 +4378,15 @@ msgstr "change"
 
 msgid "izlenen değişiklikler"
 msgstr "tracked changes"
+
+msgid "çizim"
+msgstr "drawing"
+
+msgid "resim"
+msgstr "picture"
+
+msgid "bölümlerin ayrı sayfa düzeni"
+msgstr "separate page layout of sections"
 
 msgid "ODT şifrelemesi tanınmadı."
 msgstr "The ODT encryption was not recognised."
@@ -4453,6 +4483,9 @@ msgstr "Touch to add a subtitle"
 
 msgid "Metin eklemek için dokunun"
 msgstr "Touch to add text"
+
+msgid "Slayt {} / {}"
+msgstr "Slide {} / {}"
 
 msgid "Önce yazısı olan bir nesne seçin."
 msgstr "First select an object with text."
@@ -4730,6 +4763,24 @@ msgstr "This name doesn't refer to a range."
 msgid "Sayfa boş; yazdırılacak bir şey yok."
 msgstr "The sheet is empty; there is nothing to print."
 
+msgid "Yazdırma alanı kaldırıldı; dolu hücrelerin hepsi yazdırılır."
+msgstr "Print area removed; all filled cells will be printed."
+
+msgid "Seçili satırlar her sayfanın başında yinelenecek."
+msgstr "The selected rows will repeat at the top of every page."
+
+msgid "Bir sayfaya sığsın"
+msgstr "Fit on one page"
+
+msgid "Sütunlar sığsın"
+msgstr "Fit columns"
+
+msgid "Satırlar sığsın"
+msgstr "Fit rows"
+
+msgid "{}×{} sayfa"
+msgstr "{}×{} pages"
+
 msgid "{} eşleşme"
 msgstr "{} matches"
 
@@ -4859,15 +4910,6 @@ msgstr "The formula is incomplete"
 msgid "Fazladan öğe: {}"
 msgstr "Extra item: {}"
 
-msgid "Ocak"
-msgstr "January"
-
-msgid "Mart"
-msgstr "March"
-
-msgid "Nisan"
-msgstr "April"
-
 msgid "Mayıs"
 msgstr "May"
 
@@ -4986,10 +5028,10 @@ msgid "Birleştirilmiş hücre içeren aralık sıralanamaz."
 msgstr "A range with merged cells can't be sorted."
 
 msgid "Sayıları toplar: TOPLA(A1:A10)"
-msgstr "Adds numbers: TOPLA(A1:A10)"
+msgstr "Adds numbers: SUM(A1:A10)"
 
 msgid "Ölçüte uyanları toplar: ETOPLA(A:A;\">50\")"
-msgstr "Adds values that match a criterion: ETOPLA(A:A;\">50\")"
+msgstr "Adds values that match a criterion: SUMIF(A:A;\">50\")"
 
 msgid "Birden çok ölçüte uyanları toplar"
 msgstr "Adds values that match several criteria"
@@ -5001,7 +5043,7 @@ msgid "Aralıkları çarpıp toplar"
 msgstr "Multiplies ranges and adds the products"
 
 msgid "Belirtilen basamağa yuvarlar: YUVARLA(A1;2)"
-msgstr "Rounds to the given number of digits: YUVARLA(A1;2)"
+msgstr "Rounds to the given number of digits: ROUND(A1;2)"
 
 msgid "Yukarı yuvarlar"
 msgstr "Rounds up"
@@ -5019,7 +5061,7 @@ msgid "Karekök"
 msgstr "Square root"
 
 msgid "Üs alır: KUVVET(2;10)"
-msgstr "Raises to a power: KUVVET(2;10)"
+msgstr "Raises to a power: POWER(2;10)"
 
 msgid "Bölümden kalan"
 msgstr "Remainder of a division"
@@ -5061,7 +5103,7 @@ msgid "Boş hücreleri sayar"
 msgstr "Counts empty cells"
 
 msgid "Ölçüte uyan hücreleri sayar: EĞERSAY(B:B;\">=50\")"
-msgstr "Counts cells that match a criterion: EĞERSAY(B:B;\">=50\")"
+msgstr "Counts cells that match a criterion: COUNTIF(B:B;\">=50\")"
 
 msgid "Birden çok ölçüte uyanları sayar"
 msgstr "Counts cells that match several criteria"
@@ -5088,16 +5130,16 @@ msgid "k. en küçük değer"
 msgstr "k-th smallest value"
 
 msgid "Koşula göre iki değerden birini verir: EĞER(A1>=50;\"Geçti\";\"Kaldı\")"
-msgstr "Gives one of two values by a condition: EĞER(A1>=50;\"Pass\";\"Fail\")"
+msgstr "Gives one of two values by a condition: IF(A1>=50;\"Pass\";\"Fail\")"
 
 msgid "Sırayla koşulları dener"
 msgstr "Tries conditions in order"
 
 msgid "Hepsi doğruysa DOĞRU"
-msgstr "DOĞRU (true) if all are true"
+msgstr "TRUE if all are true"
 
 msgid "Biri doğruysa DOĞRU"
-msgstr "DOĞRU (true) if any is true"
+msgstr "TRUE if any is true"
 
 msgid "Tersini verir"
 msgstr "Gives the opposite"
@@ -5106,16 +5148,16 @@ msgid "Hata varsa başka değer verir"
 msgstr "Gives another value if there is an error"
 
 msgid "Hücre boşsa DOĞRU"
-msgstr "DOĞRU (true) if the cell is empty"
+msgstr "TRUE if the cell is empty"
 
 msgid "Değer sayıysa DOĞRU"
-msgstr "DOĞRU (true) if the value is a number"
+msgstr "TRUE if the value is a number"
 
 msgid "Değer metinse DOĞRU"
-msgstr "DOĞRU (true) if the value is text"
+msgstr "TRUE if the value is text"
 
 msgid "Değer hataysa DOĞRU"
-msgstr "DOĞRU (true) if the value is an error"
+msgstr "TRUE if the value is an error"
 
 msgid "Metinleri birleştirir"
 msgstr "Joins texts"
@@ -5157,7 +5199,7 @@ msgid "Metin içinde arar"
 msgstr "Searches in a text"
 
 msgid "Sayıyı biçimli metne çevirir: METNEÇEVİR(A1;\"gg.aa.yyyy\")"
-msgstr "Converts a number to formatted text: METNEÇEVİR(A1;\"gg.aa.yyyy\")"
+msgstr "Converts a number to formatted text: TEXT(A1;\"dd.mm.yyyy\")"
 
 msgid "Metni sayıya çevirir"
 msgstr "Converts text to a number"
@@ -5172,7 +5214,7 @@ msgid "Şimdiki tarih ve saat"
 msgstr "Current date and time"
 
 msgid "Yıl, ay, günden tarih: TARİH(2026;12;4)"
-msgstr "Date from year, month, day: TARİH(2026;12;4)"
+msgstr "Date from year, month, day: DATE(2026;12;4)"
 
 msgid "Tarihin yılı"
 msgstr "Year of a date"
@@ -5187,7 +5229,7 @@ msgid "Haftanın kaçıncı günü"
 msgstr "Day of the week as a number"
 
 msgid "İki tarih arası: ETARİHLİ(A1;B1;\"Y\")"
-msgstr "Time between two dates: ETARİHLİ(A1;B1;\"Y\")"
+msgstr "Time between two dates: DATEDIF(A1;B1;\"Y\")"
 
 msgid "İki tarih arasındaki gün"
 msgstr "Days between two dates"
@@ -5208,7 +5250,7 @@ msgid "Dakikayı verir"
 msgstr "Gives the minute"
 
 msgid "İlk sütunda arayıp yandaki değeri verir: DÜŞEYARA(A2;D:E;2;YANLIŞ)"
-msgstr "Looks in the first column and gives the value beside it: DÜŞEYARA(A2;D:E;2;YANLIŞ)"
+msgstr "Looks in the first column and gives the value beside it: VLOOKUP(A2;D:E;2;FALSE)"
 
 msgid "İlk satırda arar"
 msgstr "Looks in the first row"
@@ -5282,6 +5324,9 @@ msgstr "Not transferred to ODS: {}"
 msgid "Kaydedildi. {}."
 msgstr "Saved. {}."
 
+msgid "Sayfa{}"
+msgstr "Sheet{}"
+
 msgid "Grafik için sayı içeren bir aralık seçin."
 msgstr "Select a range with numbers for the chart."
 
@@ -5303,6 +5348,9 @@ msgstr "This ODS file is encrypted with a password; password-protected ODS files
 msgid "Hesap tablosu gövdesi yok"
 msgstr "There is no spreadsheet body"
 
+msgid "Sayfa"
+msgstr "Page"
+
 msgid "Dosyada sayfa yok."
 msgstr "There are no sheets in the file."
 
@@ -5311,6 +5359,9 @@ msgstr "{} formulas could not be worked out; their last calculated values are sh
 
 msgid "grafik ve resimler gösterilmiyor"
 msgstr "charts and pictures are not shown"
+
+msgid "grafikler"
+msgstr "charts"
 
 msgid "resim ve şekiller"
 msgstr "pictures and shapes"
@@ -5347,6 +5398,24 @@ msgstr "Grand Total"
 
 msgid "{} Toplam"
 msgstr "{} Total"
+
+msgid "Pivot tablo için başlık satırı olan, en az iki satırlık bir veri alanı seçin."
+msgstr "For a pivot table, select a data range with a header row and at least two rows."
+
+msgid "Pivot tablo kaynağı en çok 200 sütun olabilir."
+msgstr "A pivot table source can have at most 200 columns."
+
+msgid "En çok iki satır alanı seçilebilir."
+msgstr "At most two row fields can be chosen."
+
+msgid "Sütun alanı varken tek değer alanı kullanılabilir."
+msgstr "With a column field, only one value field can be used."
+
+msgid "Sütun alanı için bir satır alanı da seçin."
+msgstr "For a column field, choose a row field too."
+
+msgid "Kitapta pivot tablo yok."
+msgstr "There is no pivot table in the workbook."
 
 msgid "(Boşlar)"
 msgstr "(Blanks)"

@@ -20,6 +20,12 @@ def test_basi(t):
     return m.start() if m else len(t)
 
 
+def testsiz(t):
+    """Test modülleri aynı uzunlukta boşlukla değiştirilir: konumlar kaymaz, dosyanın kalanı okunur."""
+    return re.sub(r'#\[cfg\(test\)\]\s*(?:pub )?mod \w+\s*\{.*?\n\}',
+                  lambda m: re.sub(r'[^\n]', ' ', m[0]), t, flags=re.S)
+
+
 def turkce(s):
     s = re.sub(r'\{[^}]*\}', '', s)
     return bool(re.search(r'[çğıöşüÇĞİÖŞÜâî]', s) or re.search(r'[A-Za-zА-я]{2,}', s))

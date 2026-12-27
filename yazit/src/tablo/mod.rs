@@ -2049,7 +2049,7 @@ fn metin_ilerlet(m: &str, k: i64) -> String {
 }
 
 fn oto_toplam(ui: &Uygulama, islev: &str) {
-    let tr = formul::ISLEVLER.iter().find(|f| f.en == islev).map_or("TOPLA", |f| f.tr);
+    let tr = formul::ISLEVLER.iter().find(|f| f.en == islev).map_or("SUM", |f| f.yerel());
     let sec = hal(|h| h.secim());
     if sec.tek_mi() {
         // Yukarıdaki (yoksa soldaki) sayıları kapsayan formül, onay için düzenlemede.
@@ -2328,15 +2328,20 @@ const KATEGORILER: [(&str, &[(&str, &str)]); 6] = [
 
 fn islev_kategori(ui: &Uygulama, k: i32) {
     let (baslik, liste): (&str, Vec<HtIslev>) = match KATEGORILER.get(k as usize) {
-        Some((b, l)) => (tr(b), l.iter().map(|(a, c)| HtIslev { ad: (*a).into(), aciklama: tr(c).into() }).collect()),
+        Some((b, l)) => (tr(b), l.iter().map(|(a, c)| HtIslev { ad: islev_yerel(a).into(), aciklama: tr(c).into() }).collect()),
         None => {
-            let mut v: Vec<HtIslev> = KATEGORILER.iter().flat_map(|(_, l)| l.iter()).map(|(a, c)| HtIslev { ad: (*a).into(), aciklama: tr(c).into() }).collect();
+            let mut v: Vec<HtIslev> = KATEGORILER.iter().flat_map(|(_, l)| l.iter()).map(|(a, c)| HtIslev { ad: islev_yerel(a).into(), aciklama: tr(c).into() }).collect();
             v.sort_by(|a, b| hesap::turkce_sira(&a.ad, &b.ad));
             (tr("Tüm işlevler"), v)
         }
     };
     t(ui).set_islev_basligi(baslik.into());
     t(ui).set_islevler(model(liste));
+}
+
+/// Listedeki Türkçe adın arayüz dilindeki karşılığı.
+fn islev_yerel(ad: &'static str) -> &'static str {
+    formul::islev_bul(ad).map_or(ad, |i| formul::ISLEVLER[i].yerel())
 }
 
 fn islev_ekle(ui: &Uygulama, ad: &str) {
@@ -2736,8 +2741,8 @@ pub fn yoldan_ac(ui: &Uygulama, yol: PathBuf) {
     };
     let uzanti = yol.extension().and_then(|e| e.to_str()).map(str::to_lowercase).unwrap_or_default();
     let sonuc = if uzanti == "csv" || uzanti == "tsv" {
-        let ad = yol.file_stem().map(|s| s.to_string_lossy().chars().take(31).collect::<String>()).unwrap_or_else(|| "Sayfa1".into());
-        let ad = if sayfa_adi_gecerli(&ad).is_ok() { ad } else { "Sayfa1".into() };
+        let ad = yol.file_stem().map(|s| s.to_string_lossy().chars().take(31).collect::<String>()).unwrap_or_else(|| model::varsayilan_sayfa_adi(1));
+        let ad = if sayfa_adi_gecerli(&ad).is_ok() { ad } else { model::varsayilan_sayfa_adi(1) };
         Ok((csv::oku(&bayt, &ad), Vec::new()))
     } else if uzanti == "ods" || ods::ods_mu(&bayt) {
         ods::oku(&bayt)
@@ -3045,6 +3050,16 @@ pub fn kur(ui: &Uygulama) {
 #[cfg(test)]
 mod testler {
     use super::*;
+
+    /// Listedeki her ad işlev tablosunda aynı Türkçe adla bulunur (diğer dillerde
+    /// gösterilen İngilizce ad doğru satırdan gelsin).
+    #[test]
+    fn islev_listesi_adlari() {
+        for (a, _) in KATEGORILER.iter().flat_map(|(_, l)| l.iter()) {
+            let i = formul::islev_bul(a).unwrap_or_else(|| panic!("{a}"));
+            assert_eq!(formul::ISLEVLER[i].tr, *a);
+        }
+    }
 
     #[test]
     fn ondalik() {

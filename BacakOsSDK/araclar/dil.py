@@ -18,7 +18,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from dil_cevir import TOK, test_basi  # noqa: E402
+from dil_cevir import TOK, testsiz  # noqa: E402
 from dil_rust import GUNLUK, GUNLUK_IC, ic, sabitler  # noqa: E402
 from dil_slint import yazi_mi  # noqa: E402
 
@@ -61,14 +61,14 @@ def po_yaz(yol, kod, girdiler):
 
 def rust_yazilari(t, havuz, haric):
     """tr/trf/trt çağrıları ve `// dil: tablo` işaretli sabitler; `havuz` ise bütün yazılar."""
-    son = test_basi(t)
+    t = testsiz(t)
     tablo = []
     for a, b in sabitler(t):
         if re.search(r'// dil: tablo[^\n]*\n(?:\s*(?://|#\[)[^\n]*\n)*\s*$', t[max(0, a - 400):a]):
             tablo.append((a, b))
     for m in re.finditer(r'// dil: tablo-blok(.*?)// dil: son', t, re.S):
         tablo.append(m.span())
-    for m in TOK.finditer(t, 0, son):
+    for m in TOK.finditer(t):
         if m['s'] is None:
             continue
         s, a = coz(m['s']), m.start()
@@ -149,6 +149,8 @@ def cevrilmez(s):
         return True
     if re.search(r'→', s) and re.fullmatch(r'[A-Za-z0-9()+→ ]+', s) or re.fullmatch(r'(?:[A-Z][a-z]?[₂₃₄₅₆23456]*)+[A-Z₂₃₄₅₆23456][₂₃₄₅₆23456]*', s) and re.search('[₂-₆2-6]', s):
         return True
+    if re.search(r'(?<![^\W\d_])(?:sa|dk|sn)(?![^\W\d_])', s):  # Türkçe birim kısaltmaları
+        return False
     kalan = re.sub(BIRIM, ' ', re.sub(r'\{\d*\}', ' ', s))
     return not re.search(r'[^\W\d_]{2,}', kalan)
 
@@ -173,11 +175,13 @@ def topla(ad):
             for s in yazilar:
                 if s.strip():
                     k[s] = None
+    # Türkçe harfi olmayan küçük harfli kelimeler anahtar sanılır; ekranda görünenler elle yazılır.
+    k.update(dict.fromkeys(u.get('ek', [])))
     # Başka süreçlerin (servis, yardımcı) Türkçe iletileri: `cozumle` ile çevrilir.
     for d in u.get('gelen', []):
         for f in sorted((KOK / u['dizin']).glob(d)):
             t = f.read_text(encoding='utf-8')
-            for m in TOK.finditer(t, 0, test_basi(t)):
+            for m in TOK.finditer(testsiz(t)):
                 s, a = m['s'], m.start()
                 if s is None or len(s) > 300 or not (re.search('[çğıöşüÇĞİÖŞÜ]', s) or s in u.get('gelen_ek', [])) or s in haric:
                     continue
@@ -232,6 +236,12 @@ def hata(i, c):
     return None
 
 
+def ozel(b, ad):
+    """Aynı Türkçe kelimenin bu uygulamadaki ayrı anlamı: bellekte `Kas@vucut`."""
+    son = '@' + ad
+    return {**b, **{i[:-len(son)]: c for i, c in b.items() if i.endswith(son) and c}}
+
+
 def uret(ad):
     u = UYGULAMALAR[ad]
     if u.get('po') is None:
@@ -248,6 +258,7 @@ def uret(ad):
         # Çevirisi eksik yazı Türkçe değil İngilizce görünür.
         b = {**en, **{i: c for i, c in b.items() if c}}
         var.append(kod)
+        b = ozel(b, ad)
         g = [(i, b[i]) for i in yazilar if b.get(i)]
         eksik += len(yazilar) - len(g)
         if not u.get('json'):
@@ -258,6 +269,7 @@ def uret(ad):
         h.mkdir(parents=True, exist_ok=True)
         for kod in var:
             b = {**en, **{i: c for i, c in po_oku(BELLEK / f'{kod}.po').items() if c}}
+            b = ozel(b, ad)
             (h / f'{kod}.json').write_text(json.dumps({i: b[i] for i in yazilar if b.get(i)}, ensure_ascii=False, indent=0) + '\n', encoding='utf-8')
         if u.get('diller'):
             geri = '../' * (len(Path(u['diller']).parts) - 1)

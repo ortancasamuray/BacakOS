@@ -186,6 +186,17 @@ thread_local! {
 
 /// UI iş parçacığındaki durumla çalışır. Ödünç kısa tutulmalı: içinden Slint
 /// geri çağrısı tetikleyen bir şey yapılmamalı.
+/// Kilitli içeriğin etkin dildeki adı; docx.rs birden çok nedeni ", " ile birleştirir.
+fn etiket_adi(etiket: &str) -> String {
+    let ad = |e| match e {
+        "yorum" => tr("yorum").to_string(),
+        "dipnot" => tr("dipnot").to_string(),
+        e => tr(e).to_string(),
+    };
+    let tam = tr(etiket);
+    if tam != etiket { tam.to_string() } else { etiket.split(", ").map(ad).collect::<Vec<_>>().join(", ") }
+}
+
 fn durum<R>(f: impl FnOnce(&mut Durum) -> R) -> R {
     DURUM.with(|d| f(d.borrow_mut().as_mut().expect("durum kurulmadı")))
 }
@@ -275,7 +286,7 @@ fn veriye(d: &Durum, i: usize) -> ParagrafVeri {
         secimler: ModelRc::new(VecModel::from(secim_kutulari(d, i))),
         bulunanlar: ModelRc::new(VecModel::from(bul::kutular(d, i))),
         tur: p.tur.sira(),
-        etiket: tr(p.etiket.as_str()).into(),
+        etiket: etiket_adi(&p.etiket).into(),
         blok: p.blok.sira(),
         resim,
         resim_en: if p.nesne.is_some() { g.en } else { resim_en },
@@ -592,11 +603,11 @@ fn belge_yukle(ui: &Uygulama, mut belge: Belge, yol: Option<PathBuf>) {
 
 fn korumali_aciklama(p: &Paragraf) -> String {
     if p.tur == Tur::Blok && p.blok != BlokTuru::Genel {
-        return trf("{} seçildi. Silmek için Sil tuşuna basın ya da uzun basıp “Sil”i seçin.", &[&tr(&p.etiket)]);
+        return trf("{} seçildi. Silmek için Sil tuşuna basın ya da uzun basıp “Sil”i seçin.", &[&etiket_adi(&p.etiket)]);
     }
     match p.tur {
-        Tur::Blok => trf("{}: Yazıt'ta düzenlenemez, belgede olduğu gibi korunur.", &[&tr(&p.etiket)]),
-        _ => trf("Bu paragrafta Yazıt'ın gösteremediği içerik var ({}). Düzenlemek için uzun basıp “Düzenlemeye aç”ı seçin.", &[&tr(&p.etiket)]),
+        Tur::Blok => trf("{}: Yazıt'ta düzenlenemez, belgede olduğu gibi korunur.", &[&etiket_adi(&p.etiket)]),
+        _ => trf("Bu paragrafta Yazıt'ın gösteremediği içerik var ({}). Düzenlemek için uzun basıp “Düzenlemeye aç”ı seçin.", &[&etiket_adi(&p.etiket)]),
     }
 }
 

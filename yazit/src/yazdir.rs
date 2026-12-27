@@ -15,7 +15,7 @@ use std::time::Duration;
 
 use slint::{ComponentHandle, ModelRc, SharedString, VecModel};
 
-use crate::belge::{Bilgi, BlokTuru, Hiza, Paragraf, Sayfa, Stil, Tur, NUMARA_BICIMLERI, TWIP};
+use crate::belge::{Bilgi, BlokTuru, Hiza, Paragraf, Sayfa, Stil, Tur, TWIP};
 use crate::duzen::{self, DuzYazi};
 use crate::nesne::Nesne;
 use crate::{bildir, durum, Uygulama};
@@ -517,11 +517,11 @@ fn numara(b: &Bilgi, no: usize, toplam: usize) -> String {
     if b.numara.is_none() {
         return String::new();
     }
-    NUMARA_BICIMLERI[b.bicim.min(3)].replacen('1', "\u{1}", 1).replace('N', &toplam.to_string()).replace('\u{1}', &no.to_string())
+    crate::belge::numara_kalibi(b.bicim).replacen('1', "\u{1}", 1).replace('N', &toplam.to_string()).replace('\u{1}', &no.to_string())
 }
 
 fn toplam_gerekli(b: &Bilgi) -> bool {
-    b.numara.is_some() && NUMARA_BICIMLERI[b.bicim.min(3)].contains('N')
+    b.numara.is_some() && crate::belge::numara_kalibi(b.bicim).contains('N')
 }
 
 struct Girdi {
@@ -1016,6 +1016,36 @@ mod testler {
         assert!(aralik_coz("4", 3).is_err());
         assert!(aralik_coz("3-1", 3).is_err());
         assert!(aralik_coz(" ", 3).is_err());
+    }
+
+    /// Dil bütün süreçte ortaktır: öbür testleri bozmasın diye tek başına çalıştırılır
+    /// (`cargo test numara_butun_dillerde -- --ignored`).
+    #[test]
+    #[ignore]
+    fn numara_butun_dillerde() {
+        for (kod, _) in crate::diller::KATALOGLAR {
+            bacak_sdk::dil::kullan(crate::diller::KATALOGLAR, kod);
+            for bicim in 0..4 {
+                let mut b = crate::belge::Belge::yeni(vec![Paragraf::yeni("a")]);
+                b.alt = Bilgi { numara: Some(Hiza::Orta), bicim, degisti: true, ..Default::default() };
+                let y = numara(&b.alt, 3, 7);
+                assert!(y.contains('3') && (y.contains('7') == (bicim == 2)) && !y.contains('N'), "{kod} {y}");
+                for odt in [false, true] {
+                    let mut t = std::io::Cursor::new(Vec::new());
+                    let geri = if odt {
+                        crate::odt::yaz(&b, &mut t).unwrap();
+                        crate::odt::oku(t).unwrap()
+                    } else {
+                        crate::docx::yaz(&b, &mut t).unwrap();
+                        crate::docx::oku(t).unwrap()
+                    };
+                    assert_eq!((geri.alt.numara, geri.alt.bicim, geri.alt.metin.as_str()), (Some(Hiza::Orta), bicim, ""), "{kod} odt={odt}");
+                }
+            }
+            // Yeni sayfanın adı geçerli ve formülde çözülebilir olmalı.
+            let ad = crate::tablo::model::varsayilan_sayfa_adi(1);
+            assert!(ad.ends_with('1') && ad.chars().count() <= 31, "{kod} {ad}");
+        }
     }
 
     #[test]

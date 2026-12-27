@@ -18,7 +18,7 @@ use crate::{Takvim, TkGun, Uygulama, Yazit};
 const ILK_YIL: i32 = 1;
 const SON_YIL: i32 = 9999;
 // dil: tablo
-const KISA_GUNLER: [&str; 7] = ["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"];
+pub(crate) const KISA_GUNLER: [&str; 7] = ["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"];
 /// Hafta sonu sütunlarının zemini.
 pub(crate) const HAFTA_SONU: u32 = 0xFDECEC;
 

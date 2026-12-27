@@ -1,6 +1,6 @@
 //! Hesap tablosunu kâğıda dökme: sayfalama, sayfa çizimi, üst/alt bilgi.
 
-use bacak_sdk::dil::tr;
+use bacak_sdk::dil::{tr, trf};
 use crate::belge::Hiza;
 use crate::duzen::{self, DuzYazi};
 use crate::yazdir::{HazirSayfa, Tuval};
@@ -385,23 +385,31 @@ pub fn ayarla(ui: &Uygulama, ad: &str, deger: &str) {
             },
             "sd-alan" if tek => {
                 d.alan = None;
-                ileti = Some("Yazdırma alanı kaldırıldı; dolu hücrelerin hepsi yazdırılır.");
+                ileti = Some(tr("Yazdırma alanı kaldırıldı; dolu hücrelerin hepsi yazdırılır."));
             }
             "sd-alan" => d.alan = Some(sec),
             "sd-alan-temizle" => d.alan = None,
             "sd-tekrar" => {
                 d.tekrar = Some((sec.bas.satir, sec.son.satir.min(sec.bas.satir + 20)));
-                ileti = Some("Seçili satırlar her sayfanın başında yinelenecek.");
+                ileti = Some(tr("Seçili satırlar her sayfanın başında yinelenecek."));
             }
             "sd-tekrar-temizle" => d.tekrar = None,
             "sd-kilavuz" => d.kilavuz = !d.kilavuz,
             "sd-ortala" => d.ortala_yatay = !d.ortala_yatay,
             "sd-ust" | "sd-alt" => {
-                let kod = ["", "&CSayfa &P / &N", "&C&A", "&C&F", "&L&A&R&D", "&L&F&RSayfa &P"].get(n.clamp(0, 5) as usize).copied().unwrap_or("");
+                let kalip = |b| crate::belge::numara_kalibi(b).replacen('1', "&P", 1).replace('N', "&N");
+                let kod = match n {
+                    1 => format!("&C{}", kalip(2)),
+                    2 => "&C&A".to_string(),
+                    3 => "&C&F".to_string(),
+                    4 => "&L&A&R&D".to_string(),
+                    5 => format!("&L&F&R{}", kalip(1)),
+                    _ => String::new(),
+                };
                 if ad == "sd-ust" {
-                    d.ust_bilgi = kod.to_string();
+                    d.ust_bilgi = kod;
                 } else {
-                    d.alt_bilgi = kod.to_string();
+                    d.alt_bilgi = kod;
                 }
             }
             _ => {}
@@ -454,10 +462,10 @@ pub fn goster(ui: &Uygulama) {
     }
     .into());
     g.set_sd_olcek(match d.sigdir {
-        Some((1, 1)) => "Tek sayfa".to_string(),
-        Some((1, 0)) => "Sütunlar sığsın".to_string(),
-        Some((0, 1)) => "Satırlar sığsın".to_string(),
-        Some((w, hh)) => format!("{w}×{hh} sayfa"),
+        Some((1, 1)) => tr("Bir sayfaya sığsın").to_string(),
+        Some((1, 0)) => tr("Sütunlar sığsın").to_string(),
+        Some((0, 1)) => tr("Satırlar sığsın").to_string(),
+        Some((w, hh)) => trf("{}×{} sayfa", &[&w, &hh]),
         None => format!("%{}", d.olcek),
     }
     .into());

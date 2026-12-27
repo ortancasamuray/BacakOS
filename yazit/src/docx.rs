@@ -187,7 +187,7 @@ fn bilgileri_oku(belge: &mut Belge, parcalar: &[(String, Vec<u8>)], hedef: &dyn 
                 bilgi.numara = Some(hiza);
                 bilgi.bicim = if alanlar.contains("NUMPAGES") {
                     2
-                } else if metin.contains("Sayfa") || metin.contains(tr("Sayfa")) {
+                } else if metin.contains("Sayfa") || metin.contains(crate::belge::numara_kalibi(1).trim_matches(|c: char| !c.is_alphabetic())) {
                     1
                 } else if metin.trim().starts_with('-') {
                     3
@@ -2048,10 +2048,24 @@ fn bilgi_xml(b: &Bilgi, ust: bool) -> String {
     if let Some(h) = b.numara {
         let metin = |t: &str| format!(r#"<w:r><w:t xml:space="preserve">{t}</w:t></w:r>"#);
         let govde = match b.bicim {
-            1 => metin("Sayfa ") + &alan("PAGE"),
-            2 => metin("Sayfa ") + &alan("PAGE") + &metin(" / ") + &alan("NUMPAGES"),
-            3 => metin("- ") + &alan("PAGE") + &metin(" -"),
-            _ => alan("PAGE"),
+            0 => alan("PAGE"),
+            b => {
+                // "Sayfa 1 / N" kalıbını metin ve alan parçalarına böl.
+                let kalip = crate::belge::numara_kalibi(b);
+                let mut parcalar = String::new();
+                let mut bas = 0;
+                for (i, c) in kalip.char_indices().filter(|(_, c)| matches!(c, '1' | 'N')) {
+                    if i > bas {
+                        parcalar += &metin(&kalip[bas..i]);
+                    }
+                    parcalar += &alan(if c == '1' { "PAGE" } else { "NUMPAGES" });
+                    bas = i + 1;
+                }
+                if bas < kalip.len() {
+                    parcalar += &metin(&kalip[bas..]);
+                }
+                parcalar
+            }
         };
         x.push_str(&format!("<w:p><w:pPr>{}</w:pPr>{govde}</w:p>", hiza_jc(h)));
         bos = false;
@@ -2127,7 +2141,7 @@ fn ek_parcalar(belge: &Belge, yeni: bool) -> (Vec<EkParca>, Vec<(&'static str, O
     let zaman = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_nanos() as u64);
     let mut basvuru = Vec::new();
     for (b, ust) in [(&belge.ust, true), (&belge.alt, false)] {
-        let (etiket, tur, kisa) = if ust { ("headerReference", "header", "Ust") } else { ("footerReference", "footer", tr("Alt")) };
+        let (etiket, tur, kisa) = if ust { ("headerReference", "header", "Ust") } else { ("footerReference", "footer", "Alt") };
         if !(b.degisti || yeni) {
             continue;
         }

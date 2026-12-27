@@ -1076,7 +1076,15 @@ pub struct Kaynak {
 }
 
 /// Sayfa numarasının yazılışı.
-pub const NUMARA_BICIMLERI: [&str; 4] = ["1", "Sayfa 1", "Sayfa 1 / N", "- 1 -"];
+const NUMARA_BICIMLERI: [&str; 4] = ["1", "Sayfa 1", "Sayfa 1 / N", "- 1 -"];
+
+/// Numara biçiminin etkin dildeki kalıbı: "1" sayfa numarası, "N" toplam.
+pub fn numara_kalibi(bicim: usize) -> &'static str {
+    match bicim {
+        b @ (1 | 2) => tr(NUMARA_BICIMLERI[b]),
+        b => NUMARA_BICIMLERI[b.min(3)],
+    }
+}
 
 /// Üst ya da alt bilgi (bütün sayfalarda).
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
@@ -1263,12 +1271,12 @@ impl Bilgi {
         self.metin.trim().is_empty() && self.numara.is_none() && self.filigran.is_none()
     }
 
-    /// Numaranın 1. sayfadaki görünüşü (menüde seçili biçim).
+    /// Numara biçiminin kalıbı (menüde seçili biçim); numara yoksa boş.
     pub fn numara_metni(&self) -> String {
         if self.numara.is_none() {
             return String::new();
         }
-        NUMARA_BICIMLERI[self.bicim.min(3)].replace('N', "1")
+        numara_kalibi(self.bicim).to_string()
     }
 }
 

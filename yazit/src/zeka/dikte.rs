@@ -166,7 +166,9 @@ pub fn cevir(i: usize, ornekler: &[f32], iptal: &'static AtomicBool, ilerleme: B
     let (_, baglam) = b.as_ref().expect("yüklendi");
     let mut durum = baglam.create_state().map_err(|e| format!("whisper: {e}"))?;
     let mut p = FullParams::new(SamplingStrategy::Greedy { best_of: 1 });
-    p.set_language(Some("tr"));
+    // Konuşma arayüz dilinde beklenir ("zh_CN" → "zh").
+    let dil = bacak_sdk::dil::etkin();
+    p.set_language(Some(dil.split('_').next().unwrap_or("tr")));
     let is_parcacigi = std::thread::available_parallelism().map_or(4, |n| n.get()).clamp(1, 8);
     p.set_n_threads(is_parcacigi as i32);
     p.set_print_progress(false);

@@ -1067,7 +1067,7 @@ pub fn yaz<W: Write + Seek>(k: &Kitap, w: W) -> Result<Vec<&'static str>, String
     };
     for s in &k.sayfalar {
         if s.cizimler.iter().any(|c| c.nesneler.iter().any(|n| matches!(n.tur, crate::sunum::model::Tur::Grafik(_)))) {
-            kayip_ekle("grafikler");
+            kayip_ekle(tr("grafikler"));
         }
         if s.cizimler.iter().any(|c| c.nesneler.iter().any(|n| !matches!(n.tur, crate::sunum::model::Tur::Grafik(_)))) {
             kayip_ekle(tr("resim ve şekiller"));

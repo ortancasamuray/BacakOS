@@ -3,103 +3,103 @@ msgstr "Content-Type: text/plain; charset=UTF-8\n"
 "Language: ro\n"
 
 msgid "{} ({} kayıt)"
-msgstr "{} (entries: {})"
+msgstr "{} (înregistrări: {})"
 
 msgid "Yapıldı"
-msgstr "Done"
+msgstr "Făcut"
 
 msgid "Pzt"
-msgstr "Mon"
+msgstr "Lun"
 
 msgid "Sal"
-msgstr "Tue"
+msgstr "Mar"
 
 msgid "Çar"
-msgstr "Wed"
+msgstr "Mie"
 
 msgid "Per"
-msgstr "Thu"
+msgstr "Joi"
 
 msgid "Cum"
-msgstr "Fri"
+msgstr "Vin"
 
 msgid "Cmt"
-msgstr "Sat"
+msgstr "Sâm"
 
 msgid "Paz"
-msgstr "Sun"
+msgstr "Dum"
 
 msgid "Önceki ay"
-msgstr "Previous month"
+msgstr "Luna anterioară"
 
 msgid "Bugün"
-msgstr "Today"
+msgstr "Astăzi"
 
 msgid "Sonraki ay"
-msgstr "Next month"
+msgstr "Luna următoare"
 
 msgid "Gün"
-msgstr "Day"
+msgstr "Zi"
 
 msgid "Yaklaşan"
-msgstr "Upcoming"
+msgstr "Urmează"
 
 msgid "Önümüzdeki 30 günde kayıt yok."
-msgstr "No entries in the next 30 days."
+msgstr "Nicio înregistrare în următoarele 30 de zile."
 
 msgid "Bu günde kayıt yok."
-msgstr "No entries on this day."
+msgstr "Nicio înregistrare în această zi."
 
 msgid "Kapat"
 msgstr "Închide"
 
 msgid "Belge yap"
-msgstr "Make document"
+msgstr "Creează document"
 
 msgid "Yeni kayıt"
-msgstr "New entry"
+msgstr "Înregistrare nouă"
 
 msgid "15 dakika geri"
-msgstr "15 minutes earlier"
+msgstr "Cu 15 minute mai devreme"
 
 msgid "15 dakika ileri"
-msgstr "15 minutes later"
+msgstr "Cu 15 minute mai târziu"
 
 msgid "Kaydı düzenle"
-msgstr "Edit entry"
+msgstr "Editează înregistrarea"
 
 msgid "Ne yapılacak?"
-msgstr "What needs doing?"
+msgstr "Ce este de făcut?"
 
 msgid "İlk gün"
-msgstr "First day"
+msgstr "Prima zi"
 
 msgid "Önceki gün"
-msgstr "Previous day"
+msgstr "Ziua anterioară"
 
 msgid "Sonraki gün"
-msgstr "Next day"
+msgstr "Ziua următoare"
 
 msgid "Başlangıç"
-msgstr "Start"
+msgstr "Început"
 
 msgid "Tüm gün"
-msgstr "All day"
+msgstr "Toată ziua"
 
 msgid "Bitiş"
-msgstr "End"
+msgstr "Sfârșit"
 
 msgid "Yok"
 msgstr "Fără"
 
 msgid "Yineleme"
-msgstr "Repeat"
+msgstr "Repetare"
 
 msgid "Hatırlatma (Yazıt açıkken)"
-msgstr "Reminder (while Yazıt is open)"
+msgstr "Memento (cât timp Yazıt este deschis)"
 
 msgid "Not"
-msgstr "Note"
+msgstr "Notă"
 
 msgid "Sil"
 msgstr "Șterge"
@@ -111,31 +111,31 @@ msgid "Kaydet"
 msgstr "Salvează"
 
 msgid "Kayıt silinsin mi?"
-msgstr "Delete this entry?"
+msgstr "Ștergeți această înregistrare?"
 
 msgid "Yalnız bu gün"
-msgstr "Only this day"
+msgstr "Doar această zi"
 
 msgid "Bu gün ve sonrası"
-msgstr "This day and later"
+msgstr "Această zi și următoarele"
 
 msgid "Bütün yinelemeler"
-msgstr "All repeats"
+msgstr "Toate repetările"
 
 msgid "Hatırlatma"
-msgstr "Reminder"
+msgstr "Memento"
 
 msgid "ve {} kayıt daha"
-msgstr "and {} more"
+msgstr "și încă {}"
 
 msgid "Ajandayı aç"
-msgstr "Open planner"
+msgstr "Deschide agenda"
 
 msgid "Tamam"
 msgstr "OK"
 
 msgid "Ajanda — Yazıt"
-msgstr "Planner — Yazıt"
+msgstr "Agendă — Yazıt"
 
 msgid "Yazıt"
 msgstr "Yazıt"
@@ -1275,10 +1275,10 @@ msgid "Ders sunusu, slayt (PPTX, ODP)"
 msgstr "Prezentare pentru lecție, diapozitive (PPTX, ODP)"
 
 msgid "Ajanda"
-msgstr "Planner"
+msgstr "Agendă"
 
 msgid "Günlük işler, hatırlatmalar"
-msgstr "Daily tasks, reminders"
+msgstr "Treburi zilnice, mementouri"
 
 msgid "Şablondan başla"
 msgstr "Începe de la un șablon"
@@ -1697,6 +1697,15 @@ msgstr "Ieșire în zbor"
 msgid "Uzaklaş"
 msgstr "Depărtare"
 
+msgid "{} sn"
+msgstr "{} s"
+
+msgid "{},{} sn"
+msgstr "{},{} s"
+
+msgid "{},{}{} sn"
+msgstr "{},{}{} s"
+
 msgid "Geçişler"
 msgstr "Tranziții"
 
@@ -1707,7 +1716,7 @@ msgid "Slayt Gösterisi"
 msgstr "Expunere diapozitive"
 
 msgid "Grafik"
-msgstr "Grafică"
+msgstr "Diagramă"
 
 msgid "Medya"
 msgstr "Multimedia"
@@ -2703,733 +2712,727 @@ msgid "Seçimdekileri kaldır"
 msgstr "Elimină cele din selecție"
 
 msgid "Yorumu düzenle — "
-msgstr "Edit comment — "
+msgstr "Editează comentariul — "
 
 msgid "Yorum ekle — "
-msgstr "Add comment — "
+msgstr "Adaugă comentariu — "
 
 msgid "Yorumunuzu yazın"
-msgstr "Type your comment"
+msgstr "Scrieți comentariul"
 
 msgid "Formül hücresinin istenen değeri vermesi için değişecek hücrenin değeri bulunur."
-msgstr "Finds the value of the changing cell that makes the formula cell give the wanted value."
+msgstr "Se caută valoarea celulei variabile pentru care celula cu formulă dă valoarea dorită."
 
 msgid "Formül hücresi"
-msgstr "Formula cell"
+msgstr "Celula cu formulă"
 
 msgid "ör. C10"
-msgstr "e.g. C10"
+msgstr "ex. C10"
 
 msgid "İstenen değer"
-msgstr "Wanted value"
+msgstr "Valoarea dorită"
 
 msgid "ör. 85"
-msgstr "e.g. 85"
+msgstr "ex. 85"
 
 msgid "Değişecek hücre"
-msgstr "Changing cell"
+msgstr "Celula variabilă"
 
 msgid "ör. B4"
-msgstr "e.g. B4"
+msgstr "ex. B4"
 
 msgid "Tanımlı adlar"
-msgstr "Defined names"
+msgstr "Nume definite"
 
 msgid "Formüllerde başvuru yerine ad kullanılabilir: =TOPLA(Notlar). Ad kutusuna yeni bir ad yazmak da seçimi o adla tanımlar."
-msgstr "A name can be used in formulas instead of a reference: =SUM(Grades). Typing a new name in the name box also gives the selection that name."
+msgstr "În formule se poate folosi un nume în locul unei referințe: =SUM(Note). Și scrierea unui nume nou în caseta de nume denumește selecția."
 
 msgid "Başvuru (=Sayfa1!$A$1:$A$10)"
-msgstr "Reference (=Sheet1!$A$1:$A$10)"
+msgstr "Referință (=Sheet1!$A$1:$A$10)"
 
 msgid "Yalnız bu sayfa"
-msgstr "This sheet only"
+msgstr "Doar această foaie"
 
 msgid "Güncelle"
 msgstr "Actualizează"
 
 msgid "Henüz tanımlı ad yok."
-msgstr "No defined names yet."
+msgstr "Încă nu există nume definite."
 
 msgid "Git"
-msgstr "Go"
+msgstr "Mergi"
 
 msgid "Veri doğrulama · {}"
-msgstr "Data validation · {}"
+msgstr "Validare date · {}"
 
 msgid "İzin verilen"
-msgstr "Allowed"
+msgstr "Permis"
 
 msgid "Her değer"
-msgstr "Any value"
+msgstr "Orice valoare"
 
 msgid "Ondalık"
-msgstr "Decimal"
+msgstr "Zecimal"
 
 msgid "Liste"
-msgstr "List"
+msgstr "Listă"
 
 msgid "Metin uzunluğu"
-msgstr "Text length"
+msgstr "Lungimea textului"
 
 msgid "Özel"
-msgstr "Custom"
+msgstr "Personalizat"
 
 msgid "arasında"
-msgstr "between"
+msgstr "între"
 
 msgid "arasında değil"
-msgstr "not between"
+msgstr "nu între"
 
 msgid "eşit"
-msgstr "equal to"
+msgstr "egal cu"
 
 msgid "eşit değil"
-msgstr "not equal to"
+msgstr "diferit de"
 
 msgid "büyük"
-msgstr "greater than"
+msgstr "mai mare decât"
 
 msgid "küçük"
-msgstr "less than"
+msgstr "mai mic decât"
 
 msgid "büyük/eşit"
-msgstr "greater than or equal"
+msgstr "mai mare sau egal"
 
 msgid "küçük/eşit"
-msgstr "less than or equal"
+msgstr "mai mic sau egal"
 
 msgid "Kaynak: değerleri ; ile ayırın ya da aralık girin (=$A$1:$A$10)"
-msgstr "Source: separate the values with ; or enter a range (=$A$1:$A$10)"
+msgstr "Sursă: separați valorile cu ; sau scrieți un interval (=$A$1:$A$10)"
 
 msgid "Formül (DOĞRU olan değerler kabul edilir), ör. =A1>0"
-msgstr "Formula (values that give TRUE are accepted), e.g. =A1>0"
+msgstr "Formulă (se acceptă valorile care dau TRUE), ex. =A1>0"
 
 msgid "Değer"
-msgstr "Value"
+msgstr "Valoare"
 
 msgid " (gg.aa.yyyy ya da =formül)"
-msgstr " (dd.mm.yyyy or =formula)"
+msgstr " (zz.ll.aaaa sau =formulă)"
 
 msgid " (ss:dd ya da =formül)"
-msgstr " (hh:mm or =formula)"
+msgstr " (hh:mm sau =formulă)"
 
 msgid " (sayı ya da =formül)"
-msgstr " (number or =formula)"
+msgstr " (număr sau =formulă)"
 
 msgid "Boş hücrelere izin ver"
-msgstr "Allow empty cells"
+msgstr "Permite celule goale"
 
 msgid "Açılır liste göster"
-msgstr "Show drop-down list"
+msgstr "Arată lista derulantă"
 
 msgid "Giriş iletisi (hücre seçilince gösterilir)"
-msgstr "Input message (shown when the cell is selected)"
+msgstr "Mesaj de introducere (apare când celula e selectată)"
 
 msgid "İleti"
-msgstr "Message"
+msgstr "Mesaj"
 
 msgid "Hata uyarısı (kurala uymayan değer girilince)"
-msgstr "Error alert (when a value that breaks the rule is entered)"
+msgstr "Avertizare de eroare (la introducerea unei valori care încalcă regula)"
 
 msgid "Durdur"
-msgstr "Stop"
+msgstr "Oprire"
 
 msgid "Uyarı"
-msgstr "Warning"
+msgstr "Avertisment"
 
 msgid "Bilgi"
-msgstr "Information"
+msgstr "Informație"
 
 msgid "İleti (boşsa kural açıklanır)"
-msgstr "Message (if empty, the rule is explained)"
+msgstr "Mesaj (dacă e gol, se explică regula)"
 
 msgid "Pivot tabloyu düzenle"
-msgstr "Edit pivot table"
+msgstr "Editează tabelul pivot"
 
 msgid "Kaynak: {} · Satır ve sütun alanları gruplar, değer alanları özetlenir. Özetleme işlevini değiştirmek için değer düğmesindeki ada dokunun."
-msgstr "Source: {} · Row and column fields group, value fields are summarised. Touch the name on the value button to change the summary function."
+msgstr "Sursă: {} · Câmpurile de rând și coloană grupează, câmpurile de valoare se rezumă. Pentru a schimba funcția, atingeți numele de pe butonul de valoare."
 
 msgid "Satır {}"
-msgstr "Row {}"
+msgstr "Rând {}"
 
 msgid "Satır"
-msgstr "Row"
+msgstr "Rând"
 
 msgid "Sayfanın adı"
-msgstr "Name of the sheet"
+msgstr "Numele acestei foi"
 
 msgid "Önceki yıl"
-msgstr "Previous year"
+msgstr "Anul anterior"
 
 msgid "Sonraki yıl"
-msgstr "Next year"
+msgstr "Anul următor"
 
 msgid "Yıl"
-msgstr "Year"
+msgstr "An"
 
 msgid "Not yeri"
-msgstr "Space for notes"
+msgstr "Loc pentru note"
 
 msgid "Ayı tablo ekle"
-msgstr "Insert month as table"
+msgstr "Inserează luna ca tabel"
 
 msgid "Aylık takvim"
-msgstr "Monthly calendar"
+msgstr "Calendar lunar"
 
 msgid "Yıllık takvim"
-msgstr "Yearly calendar"
+msgstr "Calendar anual"
 
 msgid "Tarihi yaz"
-msgstr "Write the date"
+msgstr "Scrie data"
 
 msgid "Bitti"
-msgstr "Done"
+msgstr "Gata"
 
 msgid "Dikte"
-msgstr "Dictation"
+msgstr "Dictare"
 
 msgid "Konuşun, yazıya çevrilsin (ses bu bilgisayarda işlenir, dışarı gönderilmez)"
-msgstr "Speak and it is typed (sound is processed on this computer, not sent out)"
+msgstr "Vorbiți și textul se scrie (sunetul se prelucrează pe acest calculator, nu se trimite)"
 
 msgid "Özetle"
-msgstr "Summarise"
+msgstr "Rezumă"
 
 msgid "Seçimi (seçim yoksa belgeyi) özetle"
-msgstr "Summarise the selection (or the document if nothing is selected)"
+msgstr "Rezumă selecția (sau documentul, dacă nu e nimic selectat)"
 
 msgid "Düzelt"
-msgstr "Correct"
+msgstr "Corectează"
 
 msgid "Yazım, noktalama ve dil bilgisi düzeltmesi"
-msgstr "Correct spelling, punctuation and grammar"
+msgstr "Corectează ortografia, punctuația și gramatica"
 
 msgid "Sadeleştir"
-msgstr "Simplify"
+msgstr "Simplifică"
 
 msgid "Öğrencinin anlayacağı dille yeniden yaz"
-msgstr "Rewrite in language students understand"
+msgstr "Rescrie într-un limbaj pe înțelesul elevului"
 
 msgid "Genişlet"
-msgstr "Expand"
+msgstr "Extinde"
 
 msgid "Konuyu açarak uzat"
-msgstr "Lengthen by developing the topic"
+msgstr "Lungește dezvoltând subiectul"
 
 msgid "Resmî dil"
-msgstr "Formal language"
+msgstr "Limbaj oficial"
 
 msgid "Resmî yazışma üslubuna çevir"
-msgstr "Turn into formal correspondence style"
+msgstr "Transformă în stilul corespondenței oficiale"
 
 msgid "Çevir"
-msgstr "Translate"
+msgstr "Tradu"
 
 msgid "Başka bir dile çevir"
-msgstr "Translate into another language"
+msgstr "Tradu în altă limbă"
 
 msgid "Devam et"
 msgstr "Continuă"
 
 msgid "İmleçten önceki metnin devamını yaz"
-msgstr "Continue the text before the cursor"
+msgstr "Continuă textul dinaintea cursorului"
 
 msgid "İstek yaz"
-msgstr "Write a request"
+msgstr "Scrie o cerință"
 
 msgid "Seçime kendi isteğinizi uygulayın"
-msgstr "Apply your own request to the selection"
+msgstr "Aplicați propria cerință selecției"
 
 msgid "Sunuya dönüştür"
-msgstr "Turn into a presentation"
+msgstr "Transformă în prezentare"
 
 msgid "Bu belgeden ders sunusu hazırla"
-msgstr "Prepare a lesson presentation from this document"
+msgstr "Pregătește o prezentare de lecție din acest document"
 
 msgid "Formül yaz"
-msgstr "Write formula"
+msgstr "Scrie formula"
 
 msgid "Ne hesaplanacağını anlatın, formülü yazsın"
-msgstr "Say what to calculate and let it write the formula"
+msgstr "Spuneți ce trebuie calculat și formula se scrie"
 
 msgid "Konudan sunu"
-msgstr "Presentation from topic"
+msgstr "Prezentare pe o temă"
 
 msgid "Bir konu yazın, slaytları hazırlasın"
-msgstr "Type a topic and let it prepare the slides"
+msgstr "Scrieți o temă și se pregătesc diapozitivele"
 
 msgid "Not yaz"
-msgstr "Write notes"
+msgstr "Scrie note"
 
 msgid "Bu slayt için konuşmacı notu yaz"
-msgstr "Write speaker notes for this slide"
+msgstr "Scrie notele vorbitorului pentru acest diapozitiv"
 
 msgid "Sor"
-msgstr "Ask"
+msgstr "Întreabă"
 
 msgid "Açık belge hakkında soru sorun"
-msgstr "Ask questions about the open document"
+msgstr "Puneți întrebări despre documentul deschis"
 
 msgid "Ayarlar"
 msgstr "Setări"
 
 msgid "Sağlayıcı, model ve dikte modeli"
-msgstr "Provider, model and dictation model"
+msgstr "Furnizor, model și model de dictare"
 
 msgid "Bulut: metin dışarı gönderilir"
-msgstr "Cloud: text is sent out"
+msgstr "Cloud: textul este trimis în afară"
 
 msgid "Yerel: veriler dışarı çıkmaz"
-msgstr "Local: data stays here"
+msgstr "Local: datele nu ies de aici"
 
 msgid "Belge hakkında sor"
-msgstr "Ask about the document"
+msgstr "Întreabă despre document"
 
 msgid "Sohbeti temizle"
-msgstr "Clear the chat"
+msgstr "Golește conversația"
 
 msgid "Açık belgeyle ilgili soru sorun ya da bir şey isteyin:\n• Bu metnin ana fikri ne?\n• Bu konudan 5 çoktan seçmeli soru hazırla.\n• Tablodaki en yüksek ortalama kimin?"
-msgstr "Ask a question about the open document or request something:\n• What is the main idea of this text?\n• Prepare 5 multiple-choice questions on this topic.\n• Who has the highest average in the table?"
+msgstr "Puneți o întrebare despre documentul deschis sau cereți ceva:\n• Care este ideea principală a acestui text?\n• Pregătește 5 întrebări cu variante de răspuns pe această temă.\n• Cine are cea mai mare medie din tabel?"
 
 msgid "Belgeye ekle"
-msgstr "Add to document"
+msgstr "Adaugă în document"
 
 msgid "Yanıt yazılıyor…"
-msgstr "Writing the answer…"
+msgstr "Se scrie răspunsul…"
 
 msgid "Sorunuzu yazın…"
-msgstr "Type your question…"
+msgstr "Scrieți întrebarea…"
 
 msgid "Sesle sor"
-msgstr "Ask by voice"
+msgstr "Întreabă cu vocea"
 
 msgid "Gönder"
 msgstr "Trimite"
 
 msgid "Söyleyerek yazın"
-msgstr "Type by speaking"
+msgstr "Scrie vorbind"
 
 msgid "Yazılıyor…"
-msgstr "Writing…"
+msgstr "Se scrie…"
 
 msgid "Yeniden"
-msgstr "Again"
+msgstr "Din nou"
 
 msgid "Metin buluta gönderilecek"
-msgstr "The text will be sent to the cloud"
+msgstr "Textul va fi trimis în cloud"
 
 msgid "Anladım, gönder"
-msgstr "I understand, send"
+msgstr "Am înțeles, trimite"
 
 msgid "Yapay Zekâ ayarları"
-msgstr "Artificial Intelligence settings"
+msgstr "Setări inteligență artificială"
 
 msgid "Sağlayıcı"
-msgstr "Provider"
+msgstr "Furnizor"
 
 msgid "Ollama"
 msgstr "Ollama"
 
 msgid "Okul sunucusu"
-msgstr "School server"
+msgstr "Serverul școlii"
 
 msgid "OpenAI uyumlu"
-msgstr "OpenAI compatible"
+msgstr "Compatibil OpenAI"
 
 msgid "Claude"
 msgstr "Claude"
 
 msgid "Model bu bilgisayarda (ya da ağdaki bir Ollama'da) çalışır; metin dışarı çıkmaz. Qwen gibi açık modeller: terminalde “ollama pull qwen3:8b”."
-msgstr "The model runs on this computer (or an Ollama on the network); the text doesn't leave. Open models such as Qwen: “ollama pull qwen3:8b” in a terminal."
+msgstr "Modelul rulează pe acest calculator (sau pe un Ollama din rețea); textul nu iese în afară. Modele deschise precum Qwen: „ollama pull qwen3:8b” într-un terminal."
 
 msgid "Okulun yapay zekâ sunucusu (yzsunucu, Qwen3-VL). Metin okul ağında kalır. Adres tahtadaki /etc/tahta/yzsunucu dosyasından okunur."
-msgstr "The school's AI server (yzsunucu, Qwen3-VL). The text stays on the school network. The address is read from /etc/tahta/yzsunucu on the board."
+msgstr "Serverul IA al școlii (yzsunucu, Qwen3-VL). Textul rămâne în rețeaua școlii. Adresa se citește din /etc/tahta/yzsunucu de pe tablă."
 
 msgid "OpenAI, Gemini, Groq, DeepSeek, OpenRouter, Mistral ya da yerel LM Studio/llama-server. Bulut adreslerinde metin sağlayıcıya gönderilir."
-msgstr "OpenAI, Gemini, Groq, DeepSeek, OpenRouter, Mistral or a local LM Studio/llama-server. With cloud addresses the text is sent to the provider."
+msgstr "OpenAI, Gemini, Groq, DeepSeek, OpenRouter, Mistral sau un LM Studio/llama-server local. La adresele din cloud, textul este trimis furnizorului."
 
 msgid "Anthropic Claude. Metin Anthropic'e gönderilir. Anahtar: console.anthropic.com → API Keys."
-msgstr "Anthropic Claude. The text is sent to Anthropic. Key: console.anthropic.com → API Keys."
+msgstr "Anthropic Claude. Textul este trimis la Anthropic. Cheie: console.anthropic.com → API Keys."
 
 msgid "Adres"
 msgstr "Adresă"
 
 msgid "API anahtarı"
-msgstr "API key"
+msgstr "Cheie API"
 
 msgid "Kayıtlı (değiştirmek için yeni anahtarı yazın)"
-msgstr "Saved (type a new key to change it)"
+msgstr "Salvată (scrieți o cheie nouă pentru a o schimba)"
 
 msgid "Anahtarı yapıştırın"
-msgstr "Paste the key"
+msgstr "Lipiți cheia"
 
 msgid "Model"
 msgstr "Model"
 
 msgid "ör. qwen3:8b"
-msgstr "e.g. qwen3:8b"
+msgstr "ex. qwen3:8b"
 
 msgid "Modelleri getir"
-msgstr "Get models"
+msgstr "Obține modelele"
 
 msgid "Bağlantıyı dene"
-msgstr "Test the connection"
+msgstr "Testează conexiunea"
 
 msgid "Bekleyin…"
 msgstr "Așteptați…"
 
 msgid "Konuşmayı yazıya çevirme (Dikte)"
-msgstr "Speech to text (Dictation)"
+msgstr "Voce în text (Dictare)"
 
 msgid "Ses bu bilgisayarda (whisper.cpp) yazıya çevrilir, hiçbir yere gönderilmez. Bir kez indirilen model internetsiz çalışır."
-msgstr "Speech is turned into text on this computer (whisper.cpp) and sent nowhere. Once downloaded, the model works without the internet."
+msgstr "Vocea este transformată în text pe acest calculator (whisper.cpp) și nu este trimisă nicăieri. Odată descărcat, modelul merge fără internet."
 
 msgid "Bu bilgisayarın işlemcisi dikteyi desteklemiyor (AVX2 gerekli)."
-msgstr "This computer's processor doesn't support dictation (AVX2 required)."
+msgstr "Procesorul acestui calculator nu acceptă dictarea (este nevoie de AVX2)."
 
 msgid "  ·  indirildi"
-msgstr "  ·  downloaded"
+msgstr "  ·  descărcat"
 
 msgid "İndir"
 msgstr "Descarcă"
 
 msgid "Yinelenmez"
-msgstr "Does not repeat"
+msgstr "Nu se repetă"
 
 msgid "Her gün"
-msgstr "Every day"
+msgstr "În fiecare zi"
 
 msgid "Hafta içi"
-msgstr "Weekdays"
+msgstr "Zile lucrătoare"
 
 msgid "Her hafta"
-msgstr "Every week"
+msgstr "În fiecare săptămână"
 
 msgid "Her ay"
-msgstr "Every month"
+msgstr "În fiecare lună"
 
 msgid "Her yıl"
-msgstr "Every year"
+msgstr "În fiecare an"
 
 msgid "Ajanda dosyası bozuk ya da yarım"
-msgstr "The planner file is damaged or incomplete"
+msgstr "Fișierul agendei este deteriorat sau incomplet"
 
 msgid "Ajanda okunamadı ({}): {}"
-msgstr "Could not read the planner ({}): {}"
+msgstr "Agenda nu a putut fi citită ({}): {}"
 
 msgid "Ajanda kaydedilemedi: {}"
-msgstr "Could not save the planner: {}"
+msgstr "Agenda nu a putut fi salvată: {}"
 
 msgid "Vaktinde"
-msgstr "On time"
+msgstr "La timp"
 
 msgid "10 dakika önce"
-msgstr "10 minutes before"
+msgstr "Cu 10 minute înainte"
 
 msgid "1 saat önce"
-msgstr "1 hour before"
+msgstr "Cu 1 oră înainte"
 
 msgid "1 gün önce"
-msgstr "1 day before"
+msgstr "Cu 1 zi înainte"
 
 msgid "O gün 08.00"
-msgstr "That day at 08:00"
+msgstr "În acea zi la 08:00"
 
 msgid "Bir gün önce 08.00"
-msgstr "The day before at 08:00"
+msgstr "Cu o zi înainte la 08:00"
 
 msgid "Hatırlatma: {}"
-msgstr "Reminder: {}"
+msgstr "Memento: {}"
 
 msgid "Yaklaşan kayıtlar"
-msgstr "Upcoming entries"
+msgstr "Înregistrări viitoare"
 
 msgid "Önümüzdeki {} gün"
-msgstr "Next {} days"
+msgstr "Următoarele {} zile"
 
 msgid "Ne yapılacağını yazın."
-msgstr "Enter what needs doing."
+msgstr "Scrieți ce este de făcut."
 
 msgid "Saat anlaşılmadı; 09:30 gibi yazın."
-msgstr "Time not understood; write it like 09:30."
+msgstr "Ora nu a fost înțeleasă; scrieți-o ca 09:30."
 
 msgid "Bitiş saati başlangıçtan sonra olmalı."
-msgstr "The end time must be after the start."
+msgstr "Ora de sfârșit trebuie să fie după început."
 
 msgid "Kayıt"
-msgstr "Entry"
+msgstr "Înregistrare"
 
 msgid "Ajanda — yaklaşan kayıtlar"
-msgstr "Planner — upcoming entries"
+msgstr "Agendă — înregistrări viitoare"
 
 msgid "Ajanda — {}"
-msgstr "Planner — {}"
+msgstr "Agendă — {}"
 
 msgid "Bu ayda kayıt yok."
-msgstr "No entries in this month."
+msgstr "Nicio înregistrare în această lună."
 
 msgid "Sürekli"
-msgstr "Continuous"
+msgstr "Continuu"
 
 msgid "Turkuaz"
-msgstr "Turquoise"
+msgstr "Turcoaz"
 
 msgid "Koyu sarı"
-msgstr "Dark yellow"
+msgstr "Galben închis"
 
 msgid "Nesne"
-msgstr "Object"
+msgstr "Obiect"
 
 msgid "Bölüm sonu"
-msgstr "Section break"
+msgstr "Sfârșit de secțiune"
 
 msgid "{} blok (tablo vb.)"
-msgstr "{} blocks (tables etc.)"
+msgstr "{} blocuri (tabele etc.)"
 
 msgid "{} korumalı paragraf"
-msgstr "{} protected paragraphs"
+msgstr "{} paragrafe protejate"
 
 msgid "Varsayılan"
-msgstr "Default"
+msgstr "Implicit"
 
 msgid "Bu paragraf Yazıt'ta düzenlenemez."
-msgstr "This paragraph can't be edited in Yazıt."
+msgstr "Acest paragraf nu poate fi editat în Yazıt."
 
 msgid "Önce metni seçin."
-msgstr "Select the text first."
+msgstr "Selectați mai întâi textul."
 
 msgid "Veri dosyasında sayfa yok."
-msgstr "The data file has no sheets."
+msgstr "Fișierul de date nu are nicio foaie."
 
 msgid "Veri dosyası boş."
-msgstr "The data file is empty."
+msgstr "Fișierul de date este gol."
 
 msgid "İlk satırda alan adları (Ad, Soyad…) olmalı."
-msgstr "The first row must have field names (Name, Surname…)."
+msgstr "Primul rând trebuie să conțină numele câmpurilor (Prenume, Nume…)."
 
 msgid "Başlık satırının altında kayıt yok."
-msgstr "There are no records below the header row."
+msgstr "Nu există înregistrări sub rândul de antet."
 
 msgid "{} açılamadı: {}"
-msgstr "Could not open {}: {}"
+msgstr "{} nu a putut fi deschis: {}"
 
 msgid "{} okunamadı: {}"
-msgstr "Could not read {}: {}"
+msgstr "{} nu a putut fi citit: {}"
 
 msgid "{}: {} kayıt, {} alan. Alanları Adres mektup menüsünden ekleyin."
-msgstr "{}: {} records, {} fields. Insert the fields from the Mail merge menu."
+msgstr "{}: {} înregistrări, {} câmpuri. Inserați câmpurile din meniul Îmbinare corespondență."
 
 msgid "Önce veri dosyası seçin (XLSX ya da CSV)."
-msgstr "Choose a data file first (XLSX or CSV)."
+msgstr "Alegeți mai întâi un fișier de date (XLSX sau CSV)."
 
 msgid "Belgede «Alan» yok: Adres mektup menüsünden alan ekleyin."
-msgstr "The document has no «Field»: insert a field from the Mail merge menu."
+msgstr "Documentul nu are niciun «Câmp»: inserați unul din meniul Îmbinare corespondență."
 
 msgid "{} kayıt birleştirildi: her biri ayrı sayfada. Yazdırabilir ya da PDF olarak kaydedebilirsiniz."
-msgstr "{} records merged: each on its own page. You can print or save as PDF."
+msgstr "{} înregistrări îmbinate: fiecare pe pagina ei. Puteți tipări sau salva ca PDF."
 
 msgid "Bölüm sonu ({}) · yukarıdaki bölüm: {}"
-msgstr "Section break ({}) · section above: {}"
+msgstr "Sfârșit de secțiune ({}) · secțiunea de mai sus: {}"
 
 msgid "Bu bölüm: {}. Ekranda son bölümün sayfa düzeni gösterilir; bölüm ayarı kaydedilen dosyada geçerlidir."
-msgstr "This section: {}. The screen shows the page layout of the last section; the section setting applies in the saved file."
+msgstr "Această secțiune: {}. Ecranul arată aspectul de pagină al ultimei secțiuni; setarea secțiunii este valabilă în fișierul salvat."
 
 msgid "Biçim yalnız düzenlenebilir metinden alınır."
-msgstr "The format can only be taken from editable text."
+msgstr "Formatul se poate copia doar din text editabil."
 
 msgid "Biçim alındı: uygulanacak metni seçin (Esc vazgeçer)."
-msgstr "Format copied: select the text to apply it to (Esc cancels)."
+msgstr "Format copiat: selectați textul căruia i se aplică (Esc renunță)."
 
 msgid "Bulunamadı"
-msgstr "Not found"
+msgstr "Negăsit"
 
 msgid "{} sonuç"
 msgstr "{} rezultate"
 
 msgid "Bulunamadı."
-msgstr "Not found."
+msgstr "Nu s-a găsit."
 
 msgid "{} yerde değiştirildi."
-msgstr "Replaced in {} places."
+msgstr "Înlocuit în {} locuri."
 
 msgid "Tablo · {}×{}"
-msgstr "Table · {}×{}"
+msgstr "Tabel · {}×{}"
 
 msgid "Belge korumalı: düzenlemek için Koruma sekmesinden “Korumayı kaldır”ı seçin."
-msgstr "The document is protected: choose “Remove protection” on the Protection tab to edit."
+msgstr "Documentul este protejat: pentru editare alegeți „Elimină protecția” din fila Protecție."
 
 msgid "Önce bir tablo hücresine dokunun."
-msgstr "Touch a table cell first."
+msgstr "Atingeți mai întâi o celulă din tabel."
 
 msgid "Bu hücreler birleştirilemez (yanındaki/altındaki hücre yok ya da boyutları farklı)."
-msgstr "These cells can't be merged (there is no cell beside/below or the sizes differ)."
+msgstr "Aceste celule nu pot fi îmbinate (nu există celulă alături/dedesubt sau dimensiunile diferă)."
 
 msgid "Tabloya dönüştürmek için düz metin paragrafları seçin (hücreleri sekme ya da ; ayırır)."
-msgstr "Select plain text paragraphs to turn into a table (cells separated by tab or ;)."
+msgstr "Selectați paragrafe de text simplu pentru a le transforma în tabel (celule separate prin tab sau ;)."
 
 msgid "Çizim için düzenlenebilir bir paragraf yok."
-msgstr "There is no editable paragraph to draw on."
+msgstr "Nu există un paragraf editabil pe care să desenați."
 
 msgid "Belgede çizim yok."
-msgstr "The document has no drawings."
+msgstr "Documentul nu are desene."
 
 msgid "Dairenin alanı"
-msgstr "Area of a circle"
+msgstr "Aria cercului"
 
 msgid "Pisagor teoremi"
-msgstr "Pythagorean theorem"
+msgstr "Teorema lui Pitagora"
 
 msgid "İkinci derece denklemin kökleri"
-msgstr "Roots of a quadratic equation"
+msgstr "Rădăcinile ecuației de gradul al doilea"
 
 msgid "İki terim toplamının karesi"
-msgstr "Square of a sum of two terms"
+msgstr "Pătratul sumei a doi termeni"
 
 msgid "Doğrunun eğimi"
-msgstr "Slope of a line"
+msgstr "Panta dreptei"
 
 msgid "Newton'un ikinci yasası"
-msgstr "Newton's second law"
+msgstr "Legea a doua a lui Newton"
 
 msgid "Kütle-enerji eşdeğerliği"
-msgstr "Mass–energy equivalence"
+msgstr "Echivalența masă-energie"
 
 msgid "Ardışık sayıların toplamı"
-msgstr "Sum of consecutive numbers"
+msgstr "Suma numerelor consecutive"
 
 msgid "DOCX paketi okunamadı: {}"
-msgstr "Could not read the DOCX package: {}"
+msgstr "Pachetul DOCX nu a putut fi citit: {}"
 
 msgid "DOCX içeriği bozuk: {}"
-msgstr "The DOCX content is damaged: {}"
+msgstr "Conținutul DOCX este deteriorat: {}"
 
 msgid "Belge çok büyük"
-msgstr "The document is too large"
+msgstr "Documentul este prea mare"
 
 msgid "Bu bir Word belgesi değil (word/document.xml yok)"
-msgstr "This is not a Word document (no word/document.xml)"
-
-msgid "Sayfa"
-msgstr "Page"
+msgstr "Nu este un document Word (lipsește word/document.xml)"
 
 msgid "Belge gövdesi (w:body) yok"
-msgstr "There is no document body (w:body)"
+msgstr "Lipsește corpul documentului (w:body)"
 
 msgid "İçindekiler"
-msgstr "Contents"
+msgstr "Cuprins"
 
 msgid "Kapak sayfası"
-msgstr "Cover page"
+msgstr "Pagină de copertă"
 
 msgid "İçerik denetimi"
-msgstr "Content control"
+msgstr "Control de conținut"
 
 msgid "Korunan içerik"
-msgstr "Protected content"
+msgstr "Conținut protejat"
 
 msgid "korunan içerik"
-msgstr "protected content"
+msgstr "conținut protejat"
 
 msgid "sayfa sonu"
-msgstr "page break"
+msgstr "sfârșit de pagină"
 
 msgid "konumlu sekme"
-msgstr "positional tab"
+msgstr "tabulator pozițional"
 
 msgid "ruby metni"
-msgstr "ruby text"
+msgstr "text ruby"
 
 msgid "formül"
-msgstr "formula"
+msgstr "formulă"
 
 msgid "köprü"
-msgstr "link"
+msgstr "legătură"
 
 msgid "değişiklik izleme"
-msgstr "change tracking"
+msgstr "urmărirea modificărilor"
 
 msgid "içerik denetimi"
-msgstr "content control"
-
-msgid "Alt"
-msgstr "Bottom"
+msgstr "control de conținut"
 
 msgid "Belge parolayla şifreli."
-msgstr "The document is encrypted with a password."
+msgstr "Documentul este criptat cu parolă."
 
 msgid "Parola yanlış."
 msgstr "Parolă greșită."
 
 msgid "{} kaydedilemedi: {}"
-msgstr "Could not save {}: {}"
+msgstr "{} nu a putut fi salvat: {}"
 
 msgid "UYAP evrakı (.udf) yazılamaz; .docx, .odt ya da .txt seçin"
-msgstr "UYAP documents (.udf) can't be written; choose .docx, .odt or .txt"
+msgstr "documentele UYAP (.udf) nu pot fi scrise; alegeți .docx, .odt sau .txt"
 
 msgid "şifreleme ve imza düz metinde olmaz; .docx ya da .odt seçin"
-msgstr "plain text can't have encryption or signatures; choose .docx or .odt"
+msgstr "textul simplu nu poate avea criptare sau semnătură; alegeți .docx sau .odt"
 
 msgid "imza yalnız Word belgesinde (.docx) olur"
-msgstr "only Word documents (.docx) can have a signature"
+msgstr "doar documentele Word (.docx) pot avea semnătură"
 
 msgid "belge koruması"
-msgstr "document protection"
+msgstr "protecția documentului"
 
 msgid "ODT çizimleri"
-msgstr "ODT drawings"
+msgstr "desene ODT"
 
 msgid "imzalamak için önce Koruma sekmesinden anahtar oluşturun"
-msgstr "to sign, first create a key on the Protection tab"
+msgstr "pentru a semna, creați mai întâi o cheie în fila Protecție"
 
 msgid "Word belgesi (.docx)"
-msgstr "Word document (.docx)"
+msgstr "Document Word (.docx)"
 
 msgid "OpenDocument metni (.odt)"
-msgstr "OpenDocument text (.odt)"
+msgstr "Text OpenDocument (.odt)"
 
 msgid "Düz metin (.txt)"
-msgstr "Plain text (.txt)"
+msgstr "Text simplu (.txt)"
 
 msgid "Word şablonu (.dotx)"
-msgstr "Word template (.dotx)"
+msgstr "Șablon Word (.dotx)"
 
 msgid "PDF (.pdf)"
 msgstr "PDF (.pdf)"
 
 msgid "Yazıt açık anahtarı (.yazit-anahtar)"
-msgstr "Yazıt public key (.yazit-anahtar)"
+msgstr "Cheie publică Yazıt (.yazit-anahtar)"
 
 msgid "Excel çalışma kitabı (.xlsx)"
-msgstr "Excel workbook (.xlsx)"
+msgstr "Registru Excel (.xlsx)"
 
 msgid "OpenDocument hesap tablosu (.ods)"
-msgstr "OpenDocument spreadsheet (.ods)"
+msgstr "Foaie de calcul OpenDocument (.ods)"
 
 msgid "CSV, noktalı virgüllü (.csv)"
-msgstr "CSV, semicolon-separated (.csv)"
+msgstr "CSV, separat prin punct și virgulă (.csv)"
 
 msgid "PowerPoint sunusu (.pptx)"
-msgstr "PowerPoint presentation (.pptx)"
+msgstr "Prezentare PowerPoint (.pptx)"
 
 msgid "OpenDocument sunusu (.odp)"
-msgstr "OpenDocument presentation (.odp)"
+msgstr "Prezentare OpenDocument (.odp)"
 
 msgid "Belge aç"
-msgstr "Open document"
+msgstr "Deschide document"
 
 msgid "Resim ekle"
-msgstr "Insert picture"
+msgstr "Inserează imagine"
 
 msgid "Ses ya da video ekle"
-msgstr "Insert sound or video"
+msgstr "Inserează sunet sau video"
 
 msgid "Adres mektup: veri dosyası (ilk satır alan adları)"
-msgstr "Mail merge: data file (first row holds field names)"
+msgstr "Îmbinare corespondență: fișier de date (primul rând are numele câmpurilor)"
 
 msgid "Kişi ekle: açık anahtar dosyası"
-msgstr "Add person: public key file"
+msgstr "Adaugă persoană: fișier cu cheia publică"
 
 msgid "Açık anahtarı dışa aktar"
-msgstr "Export the public key"
+msgstr "Exportă cheia publică"
 
 msgid "Belgeler"
 msgstr "Documente"
@@ -3444,175 +3447,175 @@ msgid "Resimler"
 msgstr "Imagini"
 
 msgid "Belgenin klasörü"
-msgstr "The document's folder"
+msgstr "Dosarul documentului"
 
 msgid "Videolar"
 msgstr "Videoclipuri"
 
 msgid "Bu klasör açılamadı: {}"
-msgstr "Could not open this folder: {}"
+msgstr "Acest dosar nu a putut fi deschis: {}"
 
 msgid "Bu klasörde bu biçimde dosya yok."
-msgstr "There are no files of this format in this folder."
+msgstr "În acest dosar nu există fișiere în acest format."
 
 msgid "Bu klasörde açılabilecek dosya yok."
-msgstr "There are no files that can be opened in this folder."
+msgstr "În acest dosar nu există fișiere care pot fi deschise."
 
 msgid "Klasör adı boş olamaz, \"/\" içeremez."
-msgstr "A folder name can't be empty or contain \"/\"."
+msgstr "Numele dosarului nu poate fi gol și nu poate conține \"/\"."
 
 msgid "Klasör oluşturulamadı: {}"
-msgstr "Could not create the folder: {}"
+msgstr "Dosarul nu a putut fi creat: {}"
 
 msgid "Dosya adını yazın."
-msgstr "Type the file name."
+msgstr "Scrieți numele fișierului."
 
 msgid "Geçerli bir dosya adı yazın."
-msgstr "Type a valid file name."
+msgstr "Scrieți un nume de fișier valid."
 
 msgid "Klasör yok: {}"
-msgstr "No such folder: {}"
+msgstr "Dosar inexistent: {}"
 
 msgid "Bu adda bir klasör var; başka bir ad yazın."
-msgstr "There is a folder with this name; type another name."
+msgstr "Există un dosar cu acest nume; scrieți alt nume."
 
 msgid "“{}” zaten var. Üzerine yazmak için yeniden dokunun."
-msgstr "“{}” already exists. Touch again to overwrite."
+msgstr "„{}” există deja. Atingeți din nou pentru a suprascrie."
 
 msgid "Üzerine yaz"
-msgstr "Overwrite"
+msgstr "Suprascrie"
 
 msgid "Bilinmeyen"
-msgstr "Unknown"
+msgstr "Necunoscut"
 
 msgid " (seri imza)"
-msgstr " (countersignature)"
+msgstr " (contrasemnătură)"
 
 msgid "\n  Geçerli: evrak imzadan sonra değişmemiş."
-msgstr "\n  Valid: the document has not changed since it was signed."
+msgstr "\n  Validă: documentul nu s-a schimbat după semnare."
 
 msgid "\n  GEÇERSİZ: sertifika imzadan önce iptal edilmiş."
-msgstr "\n  INVALID: the certificate was revoked before signing."
+msgstr "\n  NEVALIDĂ: certificatul a fost revocat înainte de semnare."
 
 msgid "\n  Kesinleşmedi: {}."
-msgstr "\n  Not conclusive: {}."
+msgstr "\n  Neconcludentă: {}."
 
 msgid "\n  GEÇERSİZ: {}."
-msgstr "\n  INVALID: {}."
+msgstr "\n  NEVALIDĂ: {}."
 
 msgid "\n  İmza tarihi (imzalayanın beyanı): {}"
-msgstr "\n  Signing date (as stated by the signer): {}"
+msgstr "\n  Data semnării (declarată de semnatar): {}"
 
 msgid "\n  Sertifikayı veren: {}"
-msgstr "\n  Certificate issued by: {}"
+msgstr "\n  Certificat emis de: {}"
 
 msgid "\n  İptal durumu: denetlenmedi"
-msgstr "\n  Revocation status: not checked"
+msgstr "\n  Stare de revocare: neverificată"
 
 msgid "\n  İptal durumu: iptal edilmemiş (liste: {})"
-msgstr "\n  Revocation status: not revoked (list: {})"
+msgstr "\n  Stare de revocare: nerevocat (listă: {})"
 
 msgid "\n  İptal durumu: {} tarihinde, imzadan sonra iptal edilmiş"
-msgstr "\n  Revocation status: revoked on {}, after signing"
+msgstr "\n  Stare de revocare: revocat la {}, după semnare"
 
 msgid "\n  İptal durumu: {} tarihinde iptal edilmiş"
-msgstr "\n  Revocation status: revoked on {}"
+msgstr "\n  Stare de revocare: revocat la {}"
 
 msgid "\n  İptal durumu: denetlenemedi ({})"
-msgstr "\n  Revocation status: could not be checked ({})"
+msgstr "\n  Stare de revocare: nu a putut fi verificată ({})"
 
 msgid "E-İMZA GEÇERSİZ: {}"
-msgstr "E-SIGNATURE INVALID: {}"
+msgstr "SEMNĂTURĂ ELECTRONICĂ NEVALIDĂ: {}"
 
 msgid "E-imza geçerli: {}"
-msgstr "E-signature valid: {}"
+msgstr "Semnătură electronică validă: {}"
 
 msgid "E-imza kesinleşmedi: {}"
-msgstr "E-signature not conclusive: {}"
+msgstr "Semnătură electronică neconcludentă: {}"
 
 msgid "imza dosyası okunamadı"
-msgstr "could not read the signature file"
+msgstr "fișierul de semnătură nu a putut fi citit"
 
 msgid "imza dosyasında imza yok"
-msgstr "there is no signature in the signature file"
+msgstr "nu există nicio semnătură în fișierul de semnătură"
 
 msgid "imzalanan içerik gösterilen evraktan farklı"
-msgstr "the signed content differs from the document shown"
+msgstr "conținutul semnat diferă de documentul afișat"
 
 msgid "imza kaydı okunamadı"
-msgstr "could not read the signature record"
+msgstr "înregistrarea semnăturii nu a putut fi citită"
 
 msgid "çok fazla iç içe imza"
-msgstr "too many nested signatures"
+msgstr "prea multe semnături imbricate"
 
 msgid "imzalayanın sertifikası evrakta yok"
-msgstr "the signer's certificate is not in the document"
+msgstr "certificatul semnatarului nu este în document"
 
 msgid "imzanın özet algoritması desteklenmiyor"
-msgstr "the digest algorithm of the signature is not supported"
+msgstr "algoritmul de rezumat al semnăturii nu este acceptat"
 
 msgid "evrak imzadan sonra değiştirilmiş"
-msgstr "the document was changed after signing"
+msgstr "documentul a fost modificat după semnare"
 
 msgid "içerik türü imzadakinden farklı"
-msgstr "the content type differs from the one in the signature"
+msgstr "tipul de conținut diferă de cel din semnătură"
 
 msgid "imza algoritması desteklenmiyor"
-msgstr "the signature algorithm is not supported"
+msgstr "algoritmul de semnare nu este acceptat"
 
 msgid "imza, evrak ve sertifikayla tutmuyor"
-msgstr "the signature doesn't match the document and certificate"
+msgstr "semnătura nu corespunde documentului și certificatului"
 
 msgid "imzada başka bir sertifika belirtilmiş"
-msgstr "the signature names another certificate"
+msgstr "semnătura indică alt certificat"
 
 msgid "evrak imzayla tutuyor ama sertifikayı veren makam Yazıt'ta tanımlı değil, imzalayanın kimliği doğrulanamadı"
-msgstr "the document matches the signature, but the issuing authority is not known to Yazıt, so the signer's identity could not be verified"
+msgstr "documentul corespunde semnăturii, dar autoritatea emitentă nu este cunoscută de Yazıt; identitatea semnatarului nu a putut fi verificată"
 
 msgid "sertifika imza atmaya yetkili değil"
-msgstr "the certificate is not authorised for signing"
+msgstr "certificatul nu este autorizat pentru semnare"
 
 msgid "imza tarihi yok, sertifikanın o gün geçerli olduğu bilinemiyor"
-msgstr "no signing date, so it is unknown whether the certificate was valid that day"
+msgstr "nu există data semnării, deci nu se știe dacă certificatul era valabil în acea zi"
 
 msgid "imza tarihi gelecekte"
-msgstr "the signing date is in the future"
+msgstr "data semnării este în viitor"
 
 msgid "sertifika imza tarihinde geçerli değilmiş"
-msgstr "the certificate was not valid on the signing date"
+msgstr "certificatul nu era valabil la data semnării"
 
 msgid "sertifikada iptal listesinin adresi yok"
-msgstr "the certificate has no revocation list address"
+msgstr "certificatul nu are adresa unei liste de revocare"
 
 msgid "sertifikayı veren tanınmıyor"
-msgstr "the certificate issuer is not recognised"
+msgstr "emitentul certificatului nu este recunoscut"
 
 msgid "iptal listesi doğrulanamadı"
-msgstr "could not verify the revocation list"
+msgstr "lista de revocare nu a putut fi verificată"
 
 msgid "iptal listesinin süresi dolmuş"
-msgstr "the revocation list has expired"
+msgstr "lista de revocare a expirat"
 
 msgid "iptal listesi okunamadı"
-msgstr "could not read the revocation list"
+msgstr "lista de revocare nu a putut fi citită"
 
 msgid "sertifikanın süresi dolmuş, artık listede tutulmuyor"
-msgstr "the certificate has expired and is no longer kept on the list"
+msgstr "certificatul a expirat și nu mai este păstrat în listă"
 
 msgid "Denklem yazmak için dokunun"
-msgstr "Touch to write an equation"
+msgstr "Atingeți pentru a scrie o ecuație"
 
 msgid "Bir öğe seçin"
-msgstr "Choose an item"
+msgstr "Alegeți un element"
 
 msgid "Şekli düzenle"
-msgstr "Edit shape"
+msgstr "Editează forma"
 
 msgid "Şeklin içindeki yazı"
-msgstr "Text inside the shape"
+msgstr "Text în interiorul formei"
 
 msgid "Kutudaki metin"
-msgstr "Text in the box"
+msgstr "Textul din casetă"
 
 msgid "Yazı sanatı"
 msgstr "WordArt"
@@ -3621,676 +3624,682 @@ msgid "Yazı"
 msgstr "Text"
 
 msgid "Grafik verisi"
-msgstr "Chart data"
+msgstr "Datele diagramei"
 
 msgid "Her satıra bir etiket ve değer yazın, örneğin “Ocak: 12”."
-msgstr "Write a label and a value on each line, for example “January: 12”."
+msgstr "Scrieți pe fiecare rând o etichetă și o valoare, de exemplu „Ianuarie: 12”."
 
 msgid "Veriler"
-msgstr "Data"
+msgstr "Date"
 
 msgid "^ üs, _ alt simge, / kesir, √ kök, ( ) gruplama. Örnek: x=(-b±√(b^2-4ac))/(2a)"
-msgstr "^ power, _ subscript, / fraction, √ root, ( ) grouping. Example: x=(-b±√(b^2-4ac))/(2a)"
+msgstr "^ putere, _ indice, / fracție, √ radical, ( ) grupare. Exemplu: x=(-b±√(b^2-4ac))/(2a)"
 
 msgid "Kutunun yanındaki yazı"
-msgstr "Text next to the box"
+msgstr "Text lângă casetă"
 
 msgid "Seçeneklerden biri seçilir ya da başka bir değer yazılabilir."
-msgstr "One of the options is chosen or another value can be typed."
+msgstr "Se alege una dintre opțiuni sau se poate scrie altă valoare."
 
 msgid "Yalnız seçeneklerden biri seçilebilir."
-msgstr "Only one of the options can be chosen."
+msgstr "Se poate alege doar una dintre opțiuni."
 
 msgid "Etiket"
-msgstr "Label"
+msgstr "Etichetă"
 
 msgid "Seçenekler (her satıra bir tane)"
-msgstr "Options (one per line)"
+msgstr "Opțiuni (una pe rând)"
 
 msgid "Alanın önündeki yazı. Alanı doldurmak için kutusuna dokunun."
-msgstr "Text before the field. Touch the box to fill in the field."
+msgstr "Textul dinaintea câmpului. Atingeți caseta pentru a completa câmpul."
 
 msgid "Veri okunamadı: her satıra “Etiket: değer” yazın. Önceki veri korundu."
-msgstr "Could not read the data: write “Label: value” on each line. The previous data was kept."
+msgstr "Datele nu au putut fi citite: scrieți „Etichetă: valoare” pe fiecare rând. Datele anterioare s-au păstrat."
 
 msgid "Tarih gg.aa.yyyy biçiminde olmalı (örnek: 10.12.2026)."
-msgstr "The date must be in the form dd.mm.yyyy (example: 10.12.2026)."
+msgstr "Data trebuie să aibă forma zz.ll.aaaa (exemplu: 10.12.2026)."
 
 msgid "Her sayfanın {} görünür.{}"
-msgstr "Appears {} of every page.{}"
+msgstr "Apare {} fiecărei pagini.{}"
 
 msgid "üstünde"
-msgstr "at the top"
+msgstr "în partea de sus a"
 
 msgid "altında"
-msgstr "at the bottom"
+msgstr "în partea de jos a"
 
 msgid " Değiştirirseniz belgenin özgün bilgisinin yerine bu yazılır."
-msgstr " If you change it, this replaces the original in the document."
+msgstr " Dacă o schimbați, aceasta înlocuiește informația originală din document."
 
 msgid "Filigran"
-msgstr "Watermark"
+msgstr "Filigran"
 
 msgid "Her sayfanın ortasında soluk görünür. Boş bırakırsanız filigran kaldırılır."
-msgstr "Appears faintly in the middle of every page. Leave empty to remove the watermark."
+msgstr "Apare estompat în mijlocul fiecărei pagini. Lăsați gol pentru a elimina filigranul."
 
 msgid "Büyük harf yalnız metin paragrafına uygulanır."
-msgstr "A drop cap can only be applied to a text paragraph."
+msgstr "Letrina se aplică doar unui paragraf de text."
 
 msgid "Paragraf bir harfle başlamıyor."
-msgstr "The paragraph doesn't start with a letter."
+msgstr "Paragraful nu începe cu o literă."
 
 msgid "Bu belge parolayla şifreli: önce kendisini açın."
-msgstr "This document is encrypted with a password: open it on its own first."
+msgstr "Acest document este criptat cu parolă: deschideți-l mai întâi separat."
 
 msgid "Dosyada eklenecek metin bulunamadı."
-msgstr "No text to insert was found in the file."
+msgstr "Nu s-a găsit în fișier text de inserat."
 
 msgid "{} paragraf eklendi."
-msgstr "{} paragraphs inserted."
+msgstr "{} paragrafe inserate."
 
 msgid " {} paragraf yalnız metin olarak alındı."
-msgstr " {} paragraphs were taken as text only."
+msgstr " {} paragrafe au fost preluate doar ca text."
 
 msgid " {} bölüm (tablo, resim vb.) alınamadı."
-msgstr " {} parts (tables, pictures etc.) could not be taken."
+msgstr " {} părți (tabele, imagini etc.) nu au putut fi preluate."
 
 msgid "Metninizi buraya yazın."
-msgstr "Type your text here."
+msgstr "Scrieți textul aici."
 
 msgid "Yazı Sanatı"
 msgstr "WordArt"
 
 msgid "Seçenek"
-msgstr "Option"
+msgstr "Opțiune"
 
 msgid "Adı Soyadı"
-msgstr "Full name"
+msgstr "Nume și prenume"
 
 msgid "Alanı doldur"
-msgstr "Fill in the field"
+msgstr "Completează câmpul"
 
 msgid "gg.aa.yyyy biçiminde (örnek: 10.12.2026)."
-msgstr "In the form dd.mm.yyyy (example: 10.12.2026)."
+msgstr "În forma zz.ll.aaaa (exemplu: 10.12.2026)."
 
 msgid "Birinci seçenek"
-msgstr "First option"
+msgstr "Prima opțiune"
 
 msgid "İkinci seçenek"
-msgstr "Second option"
+msgstr "A doua opțiune"
 
 msgid "Üçüncü seçenek"
-msgstr "Third option"
+msgstr "A treia opțiune"
 
 msgid "Seçim"
-msgstr "Choice"
+msgstr "Alegere"
 
 msgid "Başka değer"
-msgstr "Another value"
+msgstr "Altă valoare"
 
 msgid "Ayar kaydedilemedi: {}"
-msgstr "Could not save the setting: {}"
+msgstr "Setarea nu a putut fi salvată: {}"
 
 msgid "Şerit artık sekmeye dokununca açılır, bir komuttan sonra kapanır."
-msgstr "The ribbon now opens when you touch a tab and closes after a command."
+msgstr "Acum panglica se deschide la atingerea unei file și se închide după o comandă."
 
 msgid "Türkçe sözlük bulunamadı: hunspell-tr paketini kurun."
-msgstr "Turkish dictionary not found: install the hunspell-tr package."
+msgstr "Dicționarul turc nu a fost găsit: instalați pachetul hunspell-tr."
 
 msgid "Kullanıcı sözlüğü kaydedilemedi."
-msgstr "Could not save the user dictionary."
+msgstr "Dicționarul utilizatorului nu a putut fi salvat."
 
 msgid "Sözlük yükleniyor…"
-msgstr "Loading the dictionary…"
+msgstr "Se încarcă dicționarul…"
 
 msgid "Öneriler için kelimeye uzun basın ya da sağ tıklayın."
-msgstr "Press and hold the word or right-click for suggestions."
+msgstr "Pentru sugestii țineți apăsat cuvântul sau faceți clic dreapta."
 
 msgid "Yazım hatası bulunamadı."
-msgstr "No spelling errors found."
+msgstr "Nu s-au găsit greșeli de ortografie."
 
 msgid "“{}” sözlüğe eklendi."
-msgstr "“{}” added to the dictionary."
+msgstr "„{}” a fost adăugat în dicționar."
 
 msgid "Sonrasında değişiklik yok."
-msgstr "There are no changes after this."
+msgstr "După aceasta nu există modificări."
 
 msgid "Öncesinde değişiklik yok."
-msgstr "There are no changes before this."
+msgstr "Înainte de aceasta nu există modificări."
 
 msgid "Burada izlenen değişiklik yok."
-msgstr "There is no tracked change here."
+msgstr "Aici nu există nicio modificare urmărită."
 
 msgid "Yorum için önce metin seçin."
-msgstr "Select text first to add a comment."
+msgstr "Pentru comentariu selectați mai întâi un text."
 
 msgid "Seçili metne bağlı bir not; sayfanın sağında görünür."
-msgstr "A note tied to the selected text; it appears on the right of the page."
+msgstr "O notă legată de textul selectat; apare în dreapta paginii."
 
 msgid "Yorum çözüldü olarak işaretlendi."
-msgstr "The comment was marked as resolved."
+msgstr "Comentariul a fost marcat ca rezolvat."
 
 msgid "Yorum yeniden açıldı."
-msgstr "The comment was reopened."
+msgstr "Comentariul a fost redeschis."
 
 msgid "İmleç bir yorumun üstünde değil."
-msgstr "The cursor is not on a comment."
+msgstr "Cursorul nu este pe un comentariu."
 
 msgid "Değişiklikler izleniyor: yazılan ve silinen metin işaretlenir."
-msgstr "Changes are being tracked: typed and deleted text is marked."
+msgstr "Modificările sunt urmărite: textul scris și cel șters sunt marcate."
 
 msgid "Değişiklik izleme kapandı."
-msgstr "Change tracking is off."
+msgstr "Urmărirea modificărilor este oprită."
 
 msgid "Belgede yorum yok."
-msgstr "The document has no comments."
+msgstr "Documentul nu are comentarii."
 
 msgid "Yazar adı"
-msgstr "Author name"
+msgstr "Numele autorului"
 
 msgid "Değişiklikler ve yorumlar bu adla işaretlenir."
-msgstr "Changes and comments are marked with this name."
+msgstr "Modificările și comentariile sunt marcate cu acest nume."
 
 msgid "Yorumu düzenle"
-msgstr "Edit comment"
+msgstr "Editează comentariul"
 
 msgid "Boş bırakırsanız yorum silinir."
-msgstr "If you leave it empty the comment is deleted."
+msgstr "Dacă lăsați gol, comentariul se șterge."
 
 msgid "Yanıt yorumun altında görünür."
-msgstr "The reply appears below the comment."
+msgstr "Răspunsul apare sub comentariu."
 
 msgid "Yanıt"
-msgstr "Reply"
+msgstr "Răspuns"
 
 msgid "Şekil"
-msgstr "Figure"
+msgstr "Figura"
 
 msgid "(boş not)"
-msgstr "(empty note)"
+msgstr "(notă goală)"
 
 msgid "Önce listeden bir yer imi seçin."
-msgstr "Choose a bookmark from the list first."
+msgstr "Alegeți mai întâi un marcaj din listă."
 
 msgid "Köprü yalnız düzenlenebilir paragrafa eklenir."
-msgstr "A link can only be added to an editable paragraph."
+msgstr "O legătură se poate adăuga doar într-un paragraf editabil."
 
 msgid "Web adresine ya da bu belgedeki bir yer imine bağlantı."
-msgstr "A link to a web address or a bookmark in this document."
+msgstr "Legătură către o adresă web sau un marcaj din acest document."
 
 msgid "Görünen metin"
-msgstr "Displayed text"
+msgstr "Text afișat"
 
 msgid "Web adresi"
-msgstr "Web address"
+msgstr "Adresă web"
 
 msgid "Bu belgede"
-msgstr "In this document"
+msgstr "În acest document"
 
 msgid "Yer imi ya da başlık"
-msgstr "Bookmark or heading"
+msgstr "Marcaj sau titlu"
 
 msgid "Köprüyü kaldır"
-msgstr "Remove link"
+msgstr "Elimină legătura"
 
 msgid "Yer imi: {}"
-msgstr "Bookmark: {}"
+msgstr "Marcaj: {}"
 
 msgid "Listeden bir yer imi ya da başlık seçin."
-msgstr "Choose a bookmark or heading from the list."
+msgstr "Alegeți un marcaj sau un titlu din listă."
 
 msgid "Adres yazın."
-msgstr "Type an address."
+msgstr "Scrieți o adresă."
 
 msgid "Bu adres açılmadı: {}"
-msgstr "This address was not opened: {}"
+msgstr "Această adresă nu a fost deschisă: {}"
 
 msgid "Açılıyor: {}"
-msgstr "Opening: {}"
+msgstr "Se deschide: {}"
 
 msgid "Adres açılamadı: {}"
-msgstr "Could not open the address: {}"
+msgstr "Adresa nu a putut fi deschisă: {}"
 
 msgid "Yer imi imlecin bulunduğu paragrafa eklenir. Ad harfle başlar, boşluk içermez."
-msgstr "The bookmark is added to the paragraph with the cursor. The name starts with a letter and has no spaces."
+msgstr "Marcajul se adaugă la paragraful în care se află cursorul. Numele începe cu o literă și nu conține spații."
 
 msgid "Yer imi adı"
-msgstr "Bookmark name"
+msgstr "Numele marcajului"
 
 msgid "Belgedeki yer imleri"
-msgstr "Bookmarks in the document"
+msgstr "Marcajele din document"
 
 msgid "Yer imi adı harfle başlamalı."
-msgstr "A bookmark name must start with a letter."
+msgstr "Numele marcajului trebuie să înceapă cu o literă."
 
 msgid "Yer imi düzenlenebilir bir paragrafa eklenir."
-msgstr "A bookmark is added to an editable paragraph."
+msgstr "Un marcaj se adaugă într-un paragraf editabil."
 
 msgid "Bu adda bir yer imi belgede zaten var."
-msgstr "There is already a bookmark with this name in the document."
+msgstr "În document există deja un marcaj cu acest nume."
 
 msgid "“{}” yer imi eklendi."
-msgstr "Bookmark “{}” added."
+msgstr "Marcajul „{}” a fost adăugat."
 
 msgid "Bu yer imi birden çok paragrafa yayılıyor; Yazıt'ta silinemez."
-msgstr "This bookmark spans several paragraphs; it can't be deleted in Yazıt."
+msgstr "Acest marcaj cuprinde mai multe paragrafe; nu poate fi șters în Yazıt."
 
 msgid "“{}” yer imi bulunamadı."
-msgstr "Bookmark “{}” not found."
+msgstr "Marcajul „{}” nu a fost găsit."
 
 msgid "Not yalnız düzenlenebilir paragrafa eklenir."
-msgstr "A note can only be added to an editable paragraph."
+msgstr "O notă se poate adăuga doar într-un paragraf editabil."
 
 msgid "Son not"
-msgstr "Endnote"
+msgstr "Notă de final"
 
 msgid "Dipnot"
-msgstr "Footnote"
+msgstr "Notă de subsol"
 
 msgid "{} numaralı {}. Word'de {}."
-msgstr "{1} number {0}. In Word it is {2}."
+msgstr "{1} numărul {0}. În Word se află {2}."
 
 msgid "belgenin sonunda"
-msgstr "at the end of the document"
+msgstr "la sfârșitul documentului"
 
 msgid "sayfanın altında"
-msgstr "at the bottom of the page"
+msgstr "în josul paginii"
 
 msgid "Not metni"
-msgstr "Note text"
+msgstr "Textul notei"
 
 msgid "Notu sil"
-msgstr "Delete note"
+msgstr "Șterge nota"
 
 msgid "Belgede son not yok."
-msgstr "The document has no endnotes."
+msgstr "Documentul nu are note de final."
 
 msgid "Belgede dipnot yok."
-msgstr "The document has no footnotes."
+msgstr "Documentul nu are note de subsol."
 
 msgid "Belgede silinecek not yok."
-msgstr "There are no notes to delete in the document."
+msgstr "Documentul nu are note de șters."
 
 msgid "{} not silindi."
-msgstr "{} notes deleted."
+msgstr "{} note șterse."
 
 msgid "İmlecin bulunduğu paragrafın altına numaralı yazı eklenir (Şekil 1: …). Numaralar kendiliğinden güncellenir."
-msgstr "Numbered text is added below the paragraph with the cursor (Figure 1: …). Numbers update by themselves."
+msgstr "Sub paragraful cu cursorul se adaugă un text numerotat (Figura 1: …). Numerele se actualizează singure."
 
 msgid "Çapraz referans düzenlenebilir bir paragrafa eklenir."
-msgstr "A cross-reference is added to an editable paragraph."
+msgstr "O referință încrucișată se adaugă într-un paragraf editabil."
 
 msgid "Seçtiğiniz yerin metni imlece eklenir; o yer değişince kendiliğinden güncellenir."
-msgstr "The text of the place you choose is added at the cursor; it updates by itself when that place changes."
+msgstr "Textul locului ales se adaugă la cursor; se actualizează singur când acel loc se schimbă."
 
 msgid "Neye başvurulsun?"
-msgstr "What should it refer to?"
+msgstr "La ce să se facă trimitere?"
 
 msgid "Listeden bir yer seçin."
-msgstr "Choose a place from the list."
+msgstr "Alegeți un loc din listă."
 
 msgid "Bu yer düzenlenemediği için başvurulamaz."
-msgstr "This place can't be referred to because it can't be edited."
+msgstr "Nu se poate face trimitere la acest loc deoarece nu este editabil."
 
 msgid "Figürler tablosu"
-msgstr "Table of figures"
+msgstr "Tabel de figuri"
 
 msgid "Belgede başlık yok."
-msgstr "The document has no headings."
+msgstr "Documentul nu are titluri."
 
 msgid "Belgede bu etiketli resim yazısı yok."
-msgstr "The document has no captions with this label."
+msgstr "Documentul nu are legende cu această etichetă."
 
 msgid "Yenilenecek tablo yok."
-msgstr "There is no table to refresh."
+msgstr "Nu există niciun tabel de actualizat."
 
 msgid "Tablo yenilendi."
-msgstr "Table refreshed."
+msgstr "Tabel actualizat."
 
 msgid "{} tablo yenilendi."
-msgstr "{} tables refreshed."
+msgstr "{} tabele actualizate."
 
 msgid "Belgede içindekiler tablosu yok."
-msgstr "The document has no table of contents."
+msgstr "Documentul nu are cuprins."
 
 msgid "Seçilen etiketli resim yazılarının listesi imlece eklenir; varsa yenilenir."
-msgstr "A list of captions with the chosen label is added at the cursor; an existing one is refreshed."
+msgstr "Lista legendelor cu eticheta aleasă se adaugă la cursor; dacă există, se actualizează."
 
 msgid "Belgede figürler tablosu yok."
-msgstr "The document has no table of figures."
+msgstr "Documentul nu are tabel de figuri."
 
 msgid "Figürler tablosu yenilendi."
-msgstr "Table of figures refreshed."
+msgstr "Tabelul de figuri a fost actualizat."
 
 msgid "Salt okunur"
-msgstr "Read-only"
+msgstr "Doar citire"
 
 msgid "Yalnız açıklama"
-msgstr "Comments only"
+msgstr "Doar comentarii"
 
 msgid "Yalnız form doldurma"
-msgstr "Filling in forms only"
+msgstr "Doar completarea formularelor"
 
 msgid "Parolayla şifreli · AES-256, Word uyumlu"
-msgstr "Password-encrypted · AES-256, Word compatible"
+msgstr "Criptat cu parolă · AES-256, compatibil cu Word"
 
 msgid "Kişiye özel · {} kişi · kuantum dayanıklı"
-msgstr "Encrypted for people · {} people · quantum-resistant"
+msgstr "Criptat pentru persoane · {} persoane · rezistent la calculul cuantic"
 
 msgid "İmzalı: {} · {}"
-msgstr "Signed: {} · {}"
+msgstr "Semnat: {} · {}"
 
 msgid "İMZA GEÇERSİZ: belge imzadan sonra değiştirilmiş"
-msgstr "SIGNATURE INVALID: the document was changed after signing"
+msgstr "SEMNĂTURĂ NEVALIDĂ: documentul a fost modificat după semnare"
 
 msgid "Kaydedince imzalanacak (ML-DSA-65)"
-msgstr "Will be signed when saved (ML-DSA-65)"
+msgstr "Va fi semnat la salvare (ML-DSA-65)"
 
 msgid "{} e-imza, hepsi geçerli"
-msgstr "{} e-signatures, all valid"
+msgstr "{} semnături electronice, toate valide"
 
 msgid "{} e-imza, GEÇERSİZ olan var"
-msgstr "{} e-signatures, some INVALID"
+msgstr "{} semnături electronice, unele NEVALIDE"
 
 msgid "{} e-imza, kesinleşmeyen var"
-msgstr "{} e-signatures, some not conclusive"
+msgstr "{} semnături electronice, unele neconcludente"
 
 msgid "Parolalı belge açıldı; kaydedince yine aynı parolayla şifrelenir."
-msgstr "The password-protected document was opened; it is encrypted with the same password when saved."
+msgstr "Documentul cu parolă a fost deschis; la salvare se criptează cu aceeași parolă."
 
 msgid "Kişiye özel şifreli belge açıldı."
-msgstr "The document encrypted for you was opened."
+msgstr "Documentul criptat pentru dvs. a fost deschis."
 
 msgid "Şu alıcıların anahtarı sizde yok, kaydedince listeden çıkarlar: {}."
-msgstr "You don't have the keys of these recipients, they will be dropped when you save: {}."
+msgstr "Nu aveți cheile acestor destinatari; la salvare vor ieși din listă: {}."
 
 msgid "İmza geçerli: {} ({})."
-msgstr "Signature valid: {} ({})."
+msgstr "Semnătură validă: {} ({})."
 
 msgid "Dikkat: imza geçersiz, belge imzalandıktan sonra değiştirilmiş."
-msgstr "Warning: the signature is invalid, the document was changed after signing."
+msgstr "Atenție: semnătura nu este validă, documentul a fost modificat după semnare."
 
 msgid "Belge korumalı (salt okunur)."
-msgstr "The document is protected (read-only)."
+msgstr "Documentul este protejat (doar citire)."
 
 msgid "Belge AES-256 ile şifrelenir; Yazıt, Word ve LibreOffice bu parolayla açar. Parolayı unutursanız belge açılamaz."
-msgstr "The document is encrypted with AES-256; Yazıt, Word and LibreOffice open it with this password. If you forget the password the document can't be opened."
+msgstr "Documentul se criptează cu AES-256; Yazıt, Word și LibreOffice îl deschid cu această parolă. Dacă uitați parola, documentul nu mai poate fi deschis."
 
 msgid "Parola"
 msgstr "Parolă"
 
 msgid "Parolayı yeniden yazın"
-msgstr "Type the password again"
+msgstr "Scrieți din nou parola"
 
 msgid "Şifrele"
-msgstr "Encrypt"
+msgstr "Criptează"
 
 msgid "Şifre kaldırıldı: kaydedince belge şifresiz yazılır."
-msgstr "Encryption removed: the document is written unencrypted when saved."
+msgstr "Criptare eliminată: la salvare documentul se scrie necriptat."
 
 msgid "Koruma Word'de de geçerlidir. Yazıt korumalı belgeyi salt okunur açar. Parola isteğe bağlıdır; verirseniz korumayı yalnız parolayı bilen kaldırır."
-msgstr "Protection works in Word too. Yazıt opens a protected document read-only. The password is optional; if you set one, only those who know it can remove the protection."
+msgstr "Protecția este valabilă și în Word. Yazıt deschide documentele protejate doar pentru citire. Parola este opțională; dacă puneți una, doar cine o știe poate elimina protecția."
 
 msgid "Parola (isteğe bağlı)"
-msgstr "Password (optional)"
+msgstr "Parolă (opțional)"
 
 msgid "Koru"
-msgstr "Protect"
+msgstr "Protejează"
 
 msgid "Kişiye özel şifrelerken alıcı olarak seçebileceğiniz kişilerin açık anahtarları. Anahtar dosyasını (.yazit-anahtar) kişinin kendisinden alın ve parmak izini onunla karşılaştırın."
-msgstr "Public keys of the people you can choose as recipients when encrypting. Get the key file (.yazit-anahtar) from the person directly and compare the fingerprint with them."
+msgstr "Cheile publice ale persoanelor pe care le puteți alege ca destinatari. Luați fișierul cheii (.yazit-anahtar) chiar de la persoană și comparați amprenta cu ea."
 
 msgid "Kişi ekle"
-msgstr "Add person"
+msgstr "Adaugă persoană"
 
 msgid "Açılan özgün evrakın imzaları; Yazıt'ta yaptığınız değişiklikleri kapsamaz. Bilgi amaçlıdır, resmî doğrulama yerine geçmez."
-msgstr "Signatures of the original document that was opened; they don't cover changes you make in Yazıt. For information only, not a substitute for official verification."
+msgstr "Semnăturile documentului original deschis; nu acoperă modificările făcute în Yazıt. Doar cu titlu informativ, nu înlocuiește verificarea oficială."
 
 msgid "İptal durumunu denetle"
-msgstr "Check revocation status"
+msgstr "Verifică starea de revocare"
 
 msgid "{}\n\nİptal listesi indiriliyor…"
-msgstr "{}\n\nDownloading the revocation list…"
+msgstr "{}\n\nSe descarcă lista de revocare…"
 
 msgid "Yeniden dene"
-msgstr "Try again"
+msgstr "Încearcă din nou"
 
 msgid "iptal listesi indirilemedi, internet bağlantısını denetleyin"
-msgstr "could not download the revocation list, check the internet connection"
+msgstr "lista de revocare nu a putut fi descărcată, verificați conexiunea la internet"
 
 msgid "Belgeyi yalnız seçtiğiniz kişiler Yazıt ile açabilir. Kuantum bilgisayarlara dayanıklı ML-KEM-768 (FIPS 203) ile X25519 birlikte kullanılır; belge AES-256-GCM ile şifrelenir. Word bu belgeyi açamaz."
-msgstr "Only the people you choose can open the document, with Yazıt. Quantum-resistant ML-KEM-768 (FIPS 203) is used together with X25519; the document is encrypted with AES-256-GCM. Word can't open this document."
+msgstr "Doar persoanele alese pot deschide documentul, cu Yazıt. ML-KEM-768 (FIPS 203), rezistent la calculul cuantic, se folosește împreună cu X25519; documentul se criptează cu AES-256-GCM. Word nu poate deschide acest document."
 
 msgid "Korumayı koyan kişinin verdiği parolayı yazın."
-msgstr "Type the password given by the person who set the protection."
+msgstr "Scrieți parola dată de cel care a pus protecția."
 
 msgid "Koruma kaldırıldı: belge düzenlenebilir."
-msgstr "Protection removed: the document can be edited."
+msgstr "Protecție eliminată: documentul poate fi editat."
 
 msgid "Kaydederken imzalanmayacak."
-msgstr "It will not be signed when saved."
+msgstr "Nu va fi semnat la salvare."
 
 msgid "Kaydedince ML-DSA-65 ile imzalanacak. Word imzalı belgeyi yine açar."
-msgstr "It will be signed with ML-DSA-65 when saved. Word can still open a signed document."
+msgstr "Va fi semnat cu ML-DSA-65 la salvare. Word deschide în continuare documentele semnate."
 
 msgid "Kişiye özel şifreleme için önce kendi anahtarınız gerekir. "
-msgstr "You need your own key first to encrypt for people. "
+msgstr "Pentru a cripta pentru persoane aveți nevoie mai întâi de propria cheie. "
 
 msgid "İmzalamak için önce kendi anahtarınız gerekir. "
-msgstr "You need your own key first to sign. "
+msgstr "Pentru a semna aveți nevoie mai întâi de propria cheie. "
 
 msgid "Anahtar oluştur"
-msgstr "Create key"
+msgstr "Creează cheie"
 
 msgid "{}Yazıt size kuantum dayanıklı bir anahtar çifti üretir (ML-KEM-768, X25519, ML-DSA-65). Gizli anahtar yalnız sizin okuyabileceğiniz bir dosyada kalır; açık anahtarı başkalarıyla paylaşırsınız."
-msgstr "{}Yazıt creates a quantum-resistant key pair for you (ML-KEM-768, X25519, ML-DSA-65). The secret key stays in a file only you can read; you share the public key with others."
+msgstr "{}Yazıt vă creează o pereche de chei rezistentă la calculul cuantic (ML-KEM-768, X25519, ML-DSA-65). Cheia secretă rămâne într-un fișier pe care doar dvs. îl puteți citi; cheia publică o împărtășiți altora."
 
 msgid "Adınız (imzada ve alıcı listelerinde görünür)"
-msgstr "Your name (shown in signatures and recipient lists)"
+msgstr "Numele dvs. (vizibil în semnături și listele de destinatari)"
 
 msgid "Size kişiye özel belge göndermek isteyenlere açık anahtarınızı verin. Parmak izini telefonda ya da yüz yüze karşılaştırın."
-msgstr "Give your public key to those who want to send you documents encrypted for you. Compare the fingerprint by phone or face to face."
+msgstr "Dați cheia publică celor care vor să vă trimită documente criptate pentru dvs. Comparați amprenta la telefon sau față în față."
 
 msgid "{} kişilerden silindi."
-msgstr "{} was deleted from people."
+msgstr "{} a fost șters din persoane."
 
 msgid "Parolayı yazın."
-msgstr "Type the password."
+msgstr "Scrieți parola."
 
 msgid "Parola yanlış. Büyük/küçük harfe dikkat edin."
-msgstr "Wrong password. Mind upper and lower case."
+msgstr "Parolă greșită. Atenție la litere mari și mici."
 
 msgid "Parola boş olamaz."
-msgstr "The password can't be empty."
+msgstr "Parola nu poate fi goală."
 
 msgid "Parolalar aynı değil."
-msgstr "The passwords are not the same."
+msgstr "Parolele nu coincid."
 
 msgid "Parola en az 6 karakter olmalı."
-msgstr "The password must have at least 6 characters."
+msgstr "Parola trebuie să aibă cel puțin 6 caractere."
 
 msgid "Kaydedince belge parolayla şifrelenecek."
-msgstr "The document will be encrypted with the password when saved."
+msgstr "La salvare documentul va fi criptat cu parola."
 
 msgid "En az bir kişi seçin (siz her zaman alıcısınız)."
-msgstr "Choose at least one person (you are always a recipient)."
+msgstr "Alegeți cel puțin o persoană (dvs. sunteți mereu destinatar)."
 
 msgid "Kaydedince belge size ve seçtiğiniz {} kişiye özel şifrelenecek."
-msgstr "The document will be encrypted for you and the {} people you chose when saved."
+msgstr "La salvare documentul va fi criptat pentru dvs. și cele {} persoane alese."
 
 msgid "Belge korundu: artık salt okunur. Koruma Word'de de geçerlidir."
-msgstr "The document is protected: it is now read-only. Protection works in Word too."
+msgstr "Document protejat: acum este doar pentru citire. Protecția este valabilă și în Word."
 
 msgid "Adınızı yazın."
-msgstr "Type your name."
+msgstr "Scrieți numele dvs."
 
 msgid "Anahtarınız oluşturuldu. Parmak izi: {}"
-msgstr "Your key was created. Fingerprint: {}"
+msgstr "Cheia dvs. a fost creată. Amprentă: {}"
 
 msgid "Anahtar yazılamadı: {}"
-msgstr "Could not write the key: {}"
+msgstr "Cheia nu a putut fi scrisă: {}"
 
 msgid "Parolalı belge"
-msgstr "Password-protected document"
+msgstr "Document cu parolă"
 
 msgid "“{}” parolayla şifrelenmiş."
-msgstr "“{}” is encrypted with a password."
+msgstr "„{}” este criptat cu parolă."
 
 msgid "Açık anahtarınız kaydedildi: {}"
-msgstr "Your public key was saved: {}"
+msgstr "Cheia dvs. publică a fost salvată: {}"
 
 msgid "Kaydedilemedi: {}"
-msgstr "Could not save: {}"
+msgstr "Nu s-a putut salva: {}"
 
 msgid "Bu sizin kendi açık anahtarınız."
-msgstr "This is your own public key."
+msgstr "Aceasta este propria dvs. cheie publică."
 
 msgid "{} eklendi. Parmak izi: {}"
-msgstr "{} added. Fingerprint: {}"
+msgstr "{} adăugat. Amprentă: {}"
 
 msgid "Okunamadı: {}"
-msgstr "Could not read: {}"
+msgstr "Nu s-a putut citi: {}"
 
 msgid "Bu dosya bir Yazıt açık anahtarı değil."
-msgstr "This file is not a Yazıt public key."
+msgstr "Acest fișier nu este o cheie publică Yazıt."
 
 msgid "şifreli dosya bozuk ({})"
-msgstr "the encrypted file is damaged ({})"
+msgstr "fișierul criptat este deteriorat ({})"
 
 msgid "bu belge kişiye özel şifreli; açmak için Yazıt anahtarınız gerekir"
-msgstr "this document is encrypted for specific people; you need your Yazıt key to open it"
+msgstr "acest document este criptat pentru anumite persoane; pentru a-l deschide aveți nevoie de cheia dvs. Yazıt"
 
 msgid "bu belge size şifrelenmemiş"
-msgstr "this document was not encrypted for you"
+msgstr "acest document nu a fost criptat pentru dvs."
 
 msgid "En az bir alıcı gerekli."
-msgstr "At least one recipient is needed."
+msgstr "Este nevoie de cel puțin un destinatar."
 
 msgid "{} adlı kişinin anahtarı bozuk."
-msgstr "The key of {} is damaged."
+msgstr "Cheia lui {} este deteriorată."
 
 msgid "şifreleme"
-msgstr "encryption"
+msgstr "criptare"
 
 msgid "başlık"
-msgstr "header"
+msgstr "antet"
 
 msgid "sürüm"
-msgstr "version"
+msgstr "versiune"
 
 msgid "alıcı satırı"
-msgstr "recipient row"
+msgstr "rând de destinatar"
 
 msgid "kapsül"
-msgstr "capsule"
+msgstr "capsulă"
 
 msgid "anahtar açılmadı"
-msgstr "the key could not be opened"
+msgstr "cheia nu a putut fi deschisă"
 
 msgid "içerik doğrulanamadı (kurcalanmış olabilir)"
-msgstr "the content could not be verified (it may have been tampered with)"
+msgstr "conținutul nu a putut fi verificat (e posibil să fi fost modificat)"
 
 msgid "paket çok büyük"
-msgstr "the package is too large"
+msgstr "pachetul este prea mare"
 
 msgid "Düzey yalnız liste paragrafında değişir."
-msgstr "The level can only be changed in a list paragraph."
+msgstr "Nivelul se schimbă doar într-un paragraf de listă."
+
+msgid "yorum"
+msgstr "comentariu"
+
+msgid "dipnot"
+msgstr "notă de subsol"
 
 msgid "{} kelime  ·  {} karakter"
-msgstr "{} words  ·  {} characters"
+msgstr "{} cuvinte  ·  {} caractere"
 
 msgid "Bu belgede Yazıt'ın düzenleyemediği içerik var ({}). Bu bölümler korunur, kaydedince olduğu gibi kalır."
-msgstr "This document has content Yazıt can't edit ({}). These parts are protected and stay as they are when you save."
+msgstr "Acest document are conținut pe care Yazıt nu îl poate edita ({}). Aceste părți sunt protejate și rămân la fel la salvare."
 
 msgid "{} seçildi. Silmek için Sil tuşuna basın ya da uzun basıp “Sil”i seçin."
-msgstr "{} selected. To delete it press Delete, or press and hold and choose “Delete”."
+msgstr "{} selectat. Pentru ștergere apăsați Delete sau apăsați lung și alegeți „Șterge”."
 
 msgid "{}: Yazıt'ta düzenlenemez, belgede olduğu gibi korunur."
-msgstr "{}: can't be edited in Yazıt, kept in the document as it is."
+msgstr "{}: nu poate fi editat în Yazıt, rămâne la fel în document."
 
 msgid "Bu paragrafta Yazıt'ın gösteremediği içerik var ({}). Düzenlemek için uzun basıp “Düzenlemeye aç”ı seçin."
-msgstr "This paragraph has content Yazıt can't show ({}). To edit, press and hold and choose “Allow editing”."
+msgstr "Acest paragraf are conținut pe care Yazıt nu îl poate afișa ({}). Pentru editare apăsați lung și alegeți „Permite editarea”."
 
 msgid "Düzenlemeye açıldı. Bu paragrafı değiştirirseniz şunlar kaybolur: {}."
-msgstr "Opened for editing. If you change this paragraph, these are lost: {}."
+msgstr "Editare permisă. Dacă modificați acest paragraf, se pierd: {}."
 
 msgid "Resim açılamadı: {}"
-msgstr "Could not open the picture: {}"
+msgstr "Imaginea nu a putut fi deschisă: {}"
 
 msgid "Resim okunamadı: {}"
-msgstr "Could not read the picture: {}"
+msgstr "Imaginea nu a putut fi citită: {}"
 
 msgid "Resim çok büyük (en çok 50 MB)."
-msgstr "The picture is too large (at most 50 MB)."
+msgstr "Imaginea este prea mare (cel mult 50 MB)."
 
 msgid "Bu resim biçimi desteklenmiyor (PNG, JPEG, GIF, BMP)."
-msgstr "This picture format is not supported (PNG, JPEG, GIF, BMP)."
+msgstr "Acest format de imagine nu este acceptat (PNG, JPEG, GIF, BMP)."
 
 msgid "Resim bozuk."
-msgstr "The picture is damaged."
+msgstr "Imaginea este deteriorată."
 
 msgid "UYAP evrakının (.udf) üzerine yazılmaz: Word, ODT ya da düz metin olarak kaydedin."
-msgstr "A UYAP document (.udf) is not overwritten: save it as Word, ODT or plain text."
+msgstr "Un document UYAP (.udf) nu se suprascrie: salvați-l ca Word, ODT sau text simplu."
 
 msgid "Kaydedildi; bu biçimde saklanamayanlar: {}."
-msgstr "Saved; what this format can't store: {}."
+msgstr "Salvat; acest format nu poate păstra: {}."
 
 msgid "Şablon kaydedildi: başlangıç ekranında “Şablondan başla” altında."
-msgstr "Template saved: find it on the start screen under “Start from a template”."
+msgstr "Șablon salvat: pe ecranul de pornire, la „Începe de la un șablon”."
 
 msgid "Adsız belge.docx"
-msgstr "Untitled document.docx"
+msgstr "Document fără titlu.docx"
 
 msgid "Otomatik heceleme açık: satır sonundaki kelimeler hecesinden bölünür."
-msgstr "Automatic hyphenation on: words at line ends are split by syllable."
+msgstr "Despărțire automată pornită: cuvintele de la capătul rândului se despart în silabe."
 
 msgid "Otomatik heceleme kapalı."
-msgstr "Automatic hyphenation off."
+msgstr "Despărțire automată oprită."
 
 msgid "Dil değişti; bazı listeler Yazıt yeniden açılınca yenilenir."
-msgstr "The language changed; some lists are refreshed when Yazıt is opened again."
+msgstr "Limba s-a schimbat; unele liste se reînnoiesc la următoarea deschidere a Yazıt."
 
 msgid "Sütun grafiği"
-msgstr "Column chart"
+msgstr "Diagramă cu coloane"
 
 msgid "Çubuk grafiği"
-msgstr "Bar chart"
+msgstr "Diagramă cu bare"
 
 msgid "Çizgi grafiği"
-msgstr "Line chart"
+msgstr "Diagramă cu linii"
 
 msgid "Alan grafiği"
-msgstr "Area chart"
+msgstr "Diagramă cu arii"
 
 msgid "Pasta grafiği"
-msgstr "Pie chart"
+msgstr "Diagramă circulară"
 
 msgid "Halka grafiği"
-msgstr "Doughnut chart"
+msgstr "Diagramă inelară"
 
 msgid "Tarih seçmek için dokunun"
-msgstr "Touch to choose a date"
+msgstr "Atingeți pentru a alege o dată"
 
 msgid "Metin yazmak için dokunun"
-msgstr "Touch to type text"
+msgstr "Atingeți pentru a scrie text"
 
 msgid "Dikdörtgen"
-msgstr "Rectangle"
+msgstr "Dreptunghi"
 
 msgid "Yuvarlak köşeli dikdörtgen"
-msgstr "Rounded rectangle"
+msgstr "Dreptunghi rotunjit"
 
 msgid "Elips"
-msgstr "Ellipse"
+msgstr "Elipsă"
 
 msgid "Üçgen"
-msgstr "Triangle"
+msgstr "Triunghi"
 
 msgid "Dik üçgen"
-msgstr "Right triangle"
+msgstr "Triunghi dreptunghic"
 
 msgid "Eşkenar dörtgen"
-msgstr "Rhombus"
+msgstr "Romb"
 
 msgid "Beşgen"
 msgstr "Pentagon"
@@ -4299,1561 +4308,1621 @@ msgid "Altıgen"
 msgstr "Hexagon"
 
 msgid "Yıldız"
-msgstr "Star"
+msgstr "Stea"
 
 msgid "Sağ ok"
-msgstr "Right arrow"
+msgstr "Săgeată dreapta"
 
 msgid "Sol ok"
-msgstr "Left arrow"
+msgstr "Săgeată stânga"
 
 msgid "Kalp"
-msgstr "Heart"
+msgstr "Inimă"
 
 msgid "Konuşma balonu"
-msgstr "Speech bubble"
+msgstr "Balon de dialog"
 
 msgid "Artı"
 msgstr "Plus"
 
 msgid "Grafik başlığı"
-msgstr "Chart title"
+msgstr "Titlul diagramei"
+
+msgid "Ocak"
+msgstr "Ianuarie"
 
 msgid "Şubat"
-msgstr "February"
+msgstr "Februarie"
+
+msgid "Mart"
+msgstr "Martie"
+
+msgid "Nisan"
+msgstr "Aprilie"
 
 msgid "Veri yok"
-msgstr "No data"
+msgstr "Fără date"
 
 msgid "Bir öğe seçin."
-msgstr "Choose an item."
+msgstr "Alegeți un element."
 
 msgid "ODT paketi okunamadı: {}"
-msgstr "Could not read the ODT package: {}"
+msgstr "Pachetul ODT nu a putut fi citit: {}"
 
 msgid "Dizin"
 msgstr "Index"
 
 msgid "ODT paketi çok büyük."
-msgstr "The ODT package is too large."
+msgstr "Pachetul ODT este prea mare."
 
 msgid "ODT paketinde {} yok."
-msgstr "There is no {} in the ODT package."
+msgstr "Din pachetul ODT lipsește {}."
 
 msgid "Bu bir metin belgesi değil (office:text yok)."
-msgstr "This is not a text document (no office:text)."
+msgstr "Acesta nu este un document text (lipsește office:text)."
 
 msgid "satır içi resimler"
-msgstr "inline pictures"
+msgstr "imagini în text"
+
+msgid "yorumlar"
+msgstr "comentarii"
 
 msgid "Word formülleri"
-msgstr "Word equations"
+msgstr "ecuații Word"
 
 msgid "Word dipnotları"
-msgstr "Word footnotes"
+msgstr "note de subsol Word"
 
 msgid "değişiklik"
-msgstr "change"
+msgstr "modificare"
 
 msgid "izlenen değişiklikler"
-msgstr "tracked changes"
+msgstr "modificări urmărite"
+
+msgid "çizim"
+msgstr "desen"
+
+msgid "resim"
+msgstr "imagine"
+
+msgid "bölümlerin ayrı sayfa düzeni"
+msgstr "aspectul de pagină propriu secțiunilor"
 
 msgid "ODT şifrelemesi tanınmadı."
-msgstr "The ODT encryption was not recognised."
+msgstr "Criptarea ODT nu a fost recunoscută."
 
 msgid "Bu ODT eski bir şifrelemeyle (Blowfish) korunuyor; Yazıt açamıyor."
-msgstr "This ODT is protected with an old encryption (Blowfish); Yazıt can't open it."
+msgstr "Acest ODT este protejat cu o criptare veche (Blowfish); Yazıt nu îl poate deschide."
 
 msgid "parola yanlış"
-msgstr "wrong password"
+msgstr "parolă greșită"
 
 msgid "bu şifreleme desteklenmiyor ({})"
-msgstr "this encryption is not supported ({})"
+msgstr "această criptare nu este acceptată ({})"
 
 msgid "{} yok"
-msgstr "no {}"
+msgstr "lipsește {}"
 
 msgid "{} akışı yok"
-msgstr "no {} stream"
+msgstr "lipsește fluxul {}"
 
 msgid "yalnız Agile (Office 2010 ve sonrası) şifreleme açılır"
-msgstr "only Agile encryption (Office 2010 and later) can be opened"
+msgstr "se poate deschide doar criptarea Agile (Office 2010 și ulterior)"
 
 msgid "parolasız (sertifikalı) şifreleme"
-msgstr "encryption without a password (with a certificate)"
+msgstr "criptare fără parolă (cu certificat)"
 
 msgid "tur sayısı çok büyük"
-msgstr "the number of rounds is too large"
+msgstr "numărul de runde este prea mare"
 
 msgid "tuz kısa"
-msgstr "the salt is too short"
+msgstr "sarea este prea scurtă"
 
 msgid "bütünlük denetimi tutmadı"
-msgstr "the integrity check failed"
+msgstr "verificarea integrității a eșuat"
 
 msgid "paket kısa"
-msgstr "the package is too short"
+msgstr "pachetul este prea scurt"
 
 msgid "paket uzunluğu"
-msgstr "package length"
+msgstr "lungimea pachetului"
 
 msgid "Dilekçe"
-msgstr "Petition"
+msgstr "Cerere"
 
 msgid "Müdürlüğe dilekçe"
-msgstr "Petition to the school office"
+msgstr "Cerere către direcțiune"
 
 msgid "Resmî yazı"
-msgstr "Official letter"
+msgstr "Adresă oficială"
 
 msgid "Sayı, konu, dağıtım"
-msgstr "Number, subject, distribution"
+msgstr "Număr, subiect, difuzare"
 
 msgid "Sınav kâğıdı"
-msgstr "Exam paper"
+msgstr "Foaie de examen"
 
 msgid "Bilgiler ve sorular"
-msgstr "Details and questions"
+msgstr "Date și întrebări"
 
 msgid "Ders planı"
-msgstr "Lesson plan"
+msgstr "Plan de lecție"
 
 msgid "Kazanımlar ve süreç"
-msgstr "Objectives and steps"
+msgstr "Obiective și desfășurare"
 
 msgid "Rapor"
-msgstr "Report"
+msgstr "Raport"
 
 msgid "Bölümlü rapor"
-msgstr "Report with sections"
+msgstr "Raport cu secțiuni"
 
 msgid "Mektup"
-msgstr "Letter"
+msgstr "Scrisoare"
 
 msgid "Kişisel mektup"
-msgstr "Personal letter"
+msgstr "Scrisoare personală"
 
 msgid "Şablonlarım"
-msgstr "My templates"
+msgstr "Șabloanele mele"
 
 msgid "Şablonum"
-msgstr "My template"
+msgstr "Șablonul meu"
 
 msgid " · {}. slayt notları"
-msgstr " · notes of slide {}"
+msgstr " · notele diapozitivului {}"
 
 msgid "{} yer değiştirildi"
-msgstr "{} replaced"
+msgstr "{} înlocuit"
 
 msgid "Başlık eklemek için dokunun"
-msgstr "Touch to add a title"
+msgstr "Atingeți pentru a adăuga un titlu"
 
 msgid "Alt başlık eklemek için dokunun"
-msgstr "Touch to add a subtitle"
+msgstr "Atingeți pentru a adăuga un subtitlu"
 
 msgid "Metin eklemek için dokunun"
-msgstr "Touch to add text"
+msgstr "Atingeți pentru a adăuga text"
+
+msgid "Slayt {} / {}"
+msgstr "Diapozitiv {} / {}"
 
 msgid "Önce yazısı olan bir nesne seçin."
-msgstr "First select an object with text."
+msgstr "Selectați mai întâi un obiect cu text."
 
 msgid "Önce bir nesne seçin."
-msgstr "Select an object first."
+msgstr "Selectați mai întâi un obiect."
 
 msgid "Önce bir tablo seçin."
-msgstr "Select a table first."
+msgstr "Selectați mai întâi un tabel."
 
 msgid "Birleştirilecek komşu hücre yok."
-msgstr "There is no neighbouring cell to merge."
+msgstr "Nu există o celulă vecină de îmbinat."
 
 msgid "Bu hücre birleştirilmiş değil."
-msgstr "This cell is not merged."
+msgstr "Această celulă nu este îmbinată."
 
 msgid "Önce bir grafik seçin."
-msgstr "Select a chart first."
+msgstr "Selectați mai întâi o diagramă."
 
 msgid "Kategori {}"
-msgstr "Category {}"
+msgstr "Categoria {}"
 
 msgid "Seri {}"
-msgstr "Series {}"
+msgstr "Seria {}"
 
 msgid "Önce bir animasyon seçin."
-msgstr "Select an animation first."
+msgstr "Selectați mai întâi o animație."
 
 msgid "{} resim olarak açılamadı (PNG, JPEG, GIF, BMP)."
-msgstr "{} could not be opened as a picture (PNG, JPEG, GIF, BMP)."
+msgstr "{} nu a putut fi deschis ca imagine (PNG, JPEG, GIF, BMP)."
 
 msgid "Gruplamak için en az iki nesne seçin: Shift ile dokunun ya da boş yerden çerçeve çizin."
-msgstr "Select at least two objects to group: touch with Shift or draw a frame from an empty spot."
+msgstr "Pentru grupare selectați cel puțin două obiecte: atingeți cu Shift sau trasați un cadru dintr-un loc gol."
 
 msgid "Önce bir grup seçin."
-msgstr "Select a group first."
+msgstr "Selectați mai întâi un grup."
 
 msgid "Önce bağlantı verilecek nesneyi seçin."
-msgstr "First select the object to give a link to."
+msgstr "Selectați mai întâi obiectul care primește legătura."
 
 msgid "Bağlantı adresi boş."
-msgstr "The link address is empty."
+msgstr "Adresa legăturii este goală."
 
 msgid "Bu bağlantı güvenlik için açılmadı: {}"
-msgstr "This link was not opened for safety: {}"
+msgstr "Această legătură nu a fost deschisă din motive de siguranță: {}"
 
 msgid "Bağlantı açılamadı: {}"
-msgstr "Could not open the link: {}"
+msgstr "Legătura nu a putut fi deschisă: {}"
 
 msgid "{} ses ya da video olarak tanınmadı (MP4, WebM, MOV, MP3, OGG, WAV…)."
-msgstr "{} was not recognised as sound or video (MP4, WebM, MOV, MP3, OGG, WAV…)."
+msgstr "{} nu a fost recunoscut ca sunet sau video (MP4, WebM, MOV, MP3, OGG, WAV…)."
 
 msgid "Videonun karesi alınamadı; sunarken oynatmak için GStreamer eklentileri (gstreamer1.0-libav) gerekebilir."
-msgstr "Could not get a frame of the video; GStreamer plugins (gstreamer1.0-libav) may be needed to play it while presenting."
+msgstr "Nu s-a putut obține un cadru din video; pentru redare în prezentare pot fi necesare modulele GStreamer (gstreamer1.0-libav)."
 
 msgid "Oynatılamadı: {}"
-msgstr "Could not play: {}"
+msgstr "Nu s-a putut reda: {}"
 
 msgid "Oynatma hatası: {}"
-msgstr "Playback error: {}"
+msgstr "Eroare de redare: {}"
 
 msgid "Asıl başlık stilini düzenlemek için dokunun"
-msgstr "Touch to edit the master title style"
+msgstr "Atingeți pentru a edita stilul de titlu al coordonatorului"
 
 msgid "Asıl metin stilini düzenleyin"
-msgstr "Edit the master text style"
+msgstr "Editați stilul de text al coordonatorului"
 
 msgid "Asıl slayt: arka plan, süsler ve başlık/metin biçimi bütün slaytlara uygulanır."
-msgstr "Slide master: background, decorations and title/text format are applied to all slides."
+msgstr "Coordonator: fundalul, ornamentele și formatul titlurilor și textelor se aplică tuturor diapozitivelor."
 
 msgid "Asıl slayt düzenleniyor; önce “Asıl slaytı kapat”a dokunun."
-msgstr "The slide master is being edited; first touch “Close the slide master”."
+msgstr "Coordonatorul este în editare; atingeți mai întâi „Închide coordonatorul”."
 
 msgid "Geçiş bütün slaytlara uygulandı."
-msgstr "The transition was applied to all slides."
+msgstr "Tranziția a fost aplicată tuturor diapozitivelor."
 
 msgid "Zamanlama bütün slaytlara uygulandı."
-msgstr "The timing was applied to all slides."
+msgstr "Temporizarea a fost aplicată tuturor diapozitivelor."
 
 msgid "Gösterilecek slayt yok (hepsi gizli)."
-msgstr "There is no slide to show (all are hidden)."
+msgstr "Nu există diapozitive de afișat (toate sunt ascunse)."
 
 msgid "Sunu"
-msgstr "Presentation"
+msgstr "Prezentare"
 
 msgid "{} kaydedildi."
-msgstr "{} saved."
+msgstr "{} salvat."
 
 msgid "Adsız sunu.pdf"
-msgstr "Untitled presentation.pdf"
+msgstr "Prezentare fără titlu.pdf"
 
 msgid "Konuşmacı notu: {}"
-msgstr "Speaker note: {}"
+msgstr "Nota vorbitorului: {}"
 
 msgid "Seçili yazı kutusu yok: konuşmacı notlarına eklendi."
-msgstr "No text box is selected: added to the speaker notes."
+msgstr "Nicio casetă text selectată: s-a adăugat la notele vorbitorului."
 
 msgid "Adsız sunu.pptx"
-msgstr "Untitled presentation.pptx"
+msgstr "Prezentare fără titlu.pptx"
 
 msgid "Bu sunu parolayla şifreli; parolalı PowerPoint dosyaları henüz açılamıyor."
-msgstr "This presentation is encrypted with a password; password-protected PowerPoint files can't be opened yet."
+msgstr "Această prezentare este criptată cu parolă; fișierele PowerPoint cu parolă nu pot fi deschise încă."
 
 msgid "Açıldı. Yazıt'ın gösteremediği: {}."
-msgstr "Opened. What Yazıt can't show: {}."
+msgstr "Deschis. Yazıt nu poate afișa: {}."
 
 msgid "Kaydedildi. Kaydedilemeyen: {}."
-msgstr "Saved. What could not be saved: {}."
+msgstr "Salvat. Nu s-a putut salva: {}."
 
 msgid "1. dönem"
-msgstr "Quarter 1"
+msgstr "Trimestrul 1"
 
 msgid "2. dönem"
-msgstr "Quarter 2"
+msgstr "Trimestrul 2"
 
 msgid "3. dönem"
-msgstr "Quarter 3"
+msgstr "Trimestrul 3"
 
 msgid "4. dönem"
-msgstr "Quarter 4"
+msgstr "Trimestrul 4"
 
 msgid "Satış"
-msgstr "Sales"
+msgstr "Vânzări"
 
 msgid "Seri 1"
-msgstr "Series 1"
+msgstr "Seria 1"
 
 msgid "Seri 2"
-msgstr "Series 2"
+msgstr "Seria 2"
 
 msgid "Seri 3"
-msgstr "Series 3"
+msgstr "Seria 3"
 
 msgid "Gece"
-msgstr "Night"
+msgstr "Noapte"
 
 msgid "Deniz"
-msgstr "Sea"
+msgstr "Mare"
 
 msgid "Kâğıt"
-msgstr "Paper"
+msgstr "Hârtie"
 
 msgid "Orman"
-msgstr "Forest"
+msgstr "Pădure"
 
 msgid "Gül"
-msgstr "Rose"
+msgstr "Trandafir"
 
 msgid "desteklenmeyen biçimde resim (SVG/EMF)"
-msgstr "picture in an unsupported format (SVG/EMF)"
+msgstr "imagine într-un format neacceptat (SVG/EMF)"
 
 msgid "Resim (desteklenmeyen biçim)"
-msgstr "Picture (unsupported format)"
+msgstr "Imagine (format neacceptat)"
 
 msgid "grafik ya da gömülü nesne"
-msgstr "chart or embedded object"
+msgstr "diagramă sau obiect încorporat"
 
 msgid "Gömülü nesne — Yazıt'ta henüz gösterilemiyor"
-msgstr "Embedded object — can't be shown in Yazıt yet"
+msgstr "Obiect încorporat — încă nu poate fi afișat în Yazıt"
 
 msgid "dışarıya bağlı ses/görüntü"
-msgstr "externally linked sound/video"
+msgstr "sunet/film cu legătură externă"
 
 msgid "Ses / görüntü"
-msgstr "Sound / video"
+msgstr "Sunet / video"
 
 msgid "ODP paketi okunamadı: {}"
-msgstr "Could not read the ODP package: {}"
+msgstr "Pachetul ODP nu a putut fi citit: {}"
 
 msgid "Bu sunum parolayla şifrelenmiş; Yazıt şifreli ODP sunumlarını henüz açamıyor."
-msgstr "This presentation is encrypted with a password; Yazıt can't open encrypted ODP presentations yet."
+msgstr "Această prezentare este criptată cu parolă; Yazıt nu poate deschide încă prezentări ODP criptate."
 
 msgid "content.xml yok: bu bir ODP dosyası değil"
-msgstr "no content.xml: this is not an ODP file"
+msgstr "lipsește content.xml: nu este un fișier ODP"
 
 msgid "office:presentation yok: bu bir sunum değil"
-msgstr "no office:presentation: this is not a presentation"
+msgstr "lipsește office:presentation: nu este o prezentare"
 
 msgid "GStreamer başlatılamadı"
-msgstr "Could not start GStreamer"
+msgstr "GStreamer nu a putut fi pornit"
 
 msgid "geçici dosya yazılamadı"
-msgstr "could not write a temporary file"
+msgstr "nu s-a putut scrie un fișier temporar"
 
 msgid "dosya yolu"
-msgstr "file path"
+msgstr "calea fișierului"
 
 msgid "playbin yok (gstreamer1.0-plugins-base)"
-msgstr "no playbin (gstreamer1.0-plugins-base)"
+msgstr "lipsește playbin (gstreamer1.0-plugins-base)"
 
 msgid "PPTX paketi okunamadı: {}"
-msgstr "Could not read the PPTX package: {}"
+msgstr "Pachetul PPTX nu a putut fi citit: {}"
 
 msgid "desteklenmeyen biçimde resim (EMF/WMF/SVG)"
-msgstr "picture in an unsupported format (EMF/WMF/SVG)"
+msgstr "imagine într-un format neacceptat (EMF/WMF/SVG)"
 
 msgid "dışarıya bağlı ses/video"
-msgstr "externally linked sound/video"
+msgstr "sunet/video cu legătură externă"
 
 msgid "Grafik — okunamadı"
-msgstr "Chart — could not be read"
+msgstr "Diagramă — nu a putut fi citită"
 
 msgid "SmartArt — Yazıt'ta gösterilemiyor"
-msgstr "SmartArt — can't be shown in Yazıt"
+msgstr "SmartArt — nu poate fi afișat în Yazıt"
 
 msgid "gömülü nesne"
-msgstr "embedded object"
+msgstr "obiect încorporat"
 
 msgid "Gömülü nesne"
-msgstr "Embedded object"
+msgstr "Obiect încorporat"
 
 msgid "ppt/presentation.xml yok: bu bir PowerPoint dosyası değil"
-msgstr "no ppt/presentation.xml: this is not a PowerPoint file"
+msgstr "lipsește ppt/presentation.xml: nu este un fișier PowerPoint"
 
 msgid "{} okunamadı"
 msgstr "{} nu poate fi citit"
 
 msgid "Alt başlık"
-msgstr "Subtitle"
+msgstr "Subtitlu"
 
 msgid "İçerik"
-msgstr "Content"
+msgstr "Conținut"
 
 msgid "Grup"
-msgstr "Group"
+msgstr "Grup"
 
 msgid "Yukarı ok"
-msgstr "Up arrow"
+msgstr "Săgeată sus"
 
 msgid "Aşağı ok"
-msgstr "Down arrow"
+msgstr "Săgeată jos"
 
 msgid "Köşeli ok"
-msgstr "Elbow arrow"
+msgstr "Săgeată cotită"
 
 msgid "Paralelkenar"
-msgstr "Parallelogram"
+msgstr "Paralelogram"
 
 msgid "Ad boş olamaz."
-msgstr "The name can't be empty."
+msgstr "Numele nu poate fi gol."
 
 msgid "Ad bir harf ya da alt çizgiyle başlamalı."
-msgstr "The name must start with a letter or an underscore."
+msgstr "Numele trebuie să înceapă cu o literă sau o liniuță de subliniere."
 
 msgid "Adda boşluk ya da işaret olamaz (alt çizgi kullanın)."
-msgstr "The name can't have spaces or signs (use an underscore)."
+msgstr "Numele nu poate avea spații sau semne (folosiți liniuța de subliniere)."
 
 msgid "Ad en çok 255 karakter olabilir."
-msgstr "The name can have at most 255 characters."
+msgstr "Numele poate avea cel mult 255 de caractere."
 
 msgid "Ad bir hücre adresine benzememeli (ör. A1, R, C)."
-msgstr "The name must not look like a cell address (e.g. A1, R, C)."
+msgstr "Numele nu trebuie să semene cu o adresă de celulă (de ex. A1, R, C)."
 
 msgid "Ad bir hücre adresine benzememeli (ör. R1C1)."
-msgstr "The name must not look like a cell address (e.g. R1C1)."
+msgstr "Numele nu trebuie să semene cu o adresă de celulă (de ex. R1C1)."
 
 msgid "“{}” adı bir aralık göstermiyor."
-msgstr "The name “{}” doesn't refer to a range."
+msgstr "Numele „{}” nu indică o zonă."
 
 msgid "“{}” adı seçime verildi."
-msgstr "The selection was named “{}”."
+msgstr "Selecția a fost numită „{}”."
 
 msgid "Kitap"
-msgstr "Workbook"
+msgstr "Registru de lucru"
 
 msgid "Başvuruda hata: {}"
-msgstr "Error in the reference: {}"
+msgstr "Eroare în referință: {}"
 
 msgid "“{}” adı bu kapsamda zaten var."
-msgstr "The name “{}” already exists in this scope."
+msgstr "Numele „{}” există deja în acest domeniu."
 
 msgid "Bu ad bir aralık göstermiyor."
-msgstr "This name doesn't refer to a range."
+msgstr "Acest nume nu indică o zonă."
 
 msgid "Sayfa boş; yazdırılacak bir şey yok."
-msgstr "The sheet is empty; there is nothing to print."
+msgstr "Foaia este goală; nu este nimic de imprimat."
+
+msgid "Yazdırma alanı kaldırıldı; dolu hücrelerin hepsi yazdırılır."
+msgstr "Zona de tipărire a fost eliminată; se vor tipări toate celulele completate."
+
+msgid "Seçili satırlar her sayfanın başında yinelenecek."
+msgstr "Rândurile selectate se vor repeta la începutul fiecărei pagini."
+
+msgid "Bir sayfaya sığsın"
+msgstr "Potrivește pe o pagină"
+
+msgid "Sütunlar sığsın"
+msgstr "Potrivește coloanele"
+
+msgid "Satırlar sığsın"
+msgstr "Potrivește rândurile"
+
+msgid "{}×{} sayfa"
+msgstr "{}×{} pagini"
 
 msgid "{} eşleşme"
-msgstr "{} matches"
+msgstr "{} potriviri"
 
 msgid "“{}” bulunamadı."
-msgstr "“{}” not found."
+msgstr "„{}” nu a fost găsit."
 
 msgid " {} hücre değiştirilemedi ({})."
-msgstr " {} cells could not be changed ({})."
+msgstr " {} celule nu au putut fi modificate ({})."
 
 msgid "{} hücrede değiştirildi.{} Geri al ile dönülür."
-msgstr "Replaced in {} cells.{} Use Undo to go back."
+msgstr "Înlocuit în {} celule.{} Folosiți Anulează acțiunea pentru a reveni."
 
 msgid "bir tam sayı"
-msgstr "a whole number"
+msgstr "un număr întreg"
 
 msgid "bir sayı"
-msgstr "a number"
+msgstr "un număr"
 
 msgid "bir tarih"
-msgstr "a date"
+msgstr "o dată"
 
 msgid "bir saat"
-msgstr "a time"
+msgstr "o oră"
 
 msgid "uzunlukta bir metin"
-msgstr "characters of text"
+msgstr "lungimea textului în caractere"
 
 msgid "Listedeki değerlerden birini girin."
-msgstr "Enter one of the values on the list."
+msgstr "Introduceți una dintre valorile din listă."
 
 msgid "Değer, kuralın formülünü sağlamıyor."
-msgstr "The value doesn't satisfy the rule's formula."
+msgstr "Valoarea nu îndeplinește formula regulii."
 
 msgid "{} ile {} dışında"
-msgstr "outside {} to {}"
+msgstr "în afara {} – {}"
 
 msgid "{} değerine eşit"
-msgstr "equal to {}"
+msgstr "egal cu {}"
 
 msgid "{} değerinden farklı"
-msgstr "different from {}"
+msgstr "diferit de {}"
 
 msgid "{} değerinden büyük"
-msgstr "greater than {}"
+msgstr "mai mare decât {}"
 
 msgid "{} değerinden küçük"
-msgstr "less than {}"
+msgstr "mai mic decât {}"
 
 msgid "en az {}"
-msgstr "at least {}"
+msgstr "cel puțin {}"
 
 msgid "en çok {}"
-msgstr "at most {}"
+msgstr "cel mult {}"
 
 msgid "{} ile {} arasında"
-msgstr "between {} and {}"
+msgstr "între {} și {}"
 
 msgid "{} {} girin."
-msgstr "Enter: {1}, {0}."
+msgstr "Introduceți: {1}, {0}."
 
 msgid "Formülde hata: {}"
-msgstr "Error in the formula: {}"
+msgstr "Eroare în formulă: {}"
 
 msgid "Liste değerlerinde çift tırnak kullanılamaz."
-msgstr "Double quotes can't be used in list values."
+msgstr "În valorile listei nu se pot folosi ghilimele duble."
 
 msgid "Liste en çok 255 karakter olabilir; uzun listeler için bir hücre aralığı (=A1:A20) kullanın."
-msgstr "A list can have at most 255 characters; for long lists use a cell range (=A1:A20)."
+msgstr "O listă poate avea cel mult 255 de caractere; pentru liste lungi folosiți o zonă de celule (=A1:A20)."
 
 msgid "“{}” bir sayı, tarih ya da formül değil."
-msgstr "“{}” is not a number, date or formula."
+msgstr "„{}” nu este un număr, o dată sau o formulă."
 
 msgid "Bu değer hücrenin doğrulama kuralına uymuyor. {}"
-msgstr "This value breaks the validation rule of the cell. {}"
+msgstr "Această valoare nu respectă regula de validare a celulei. {}"
 
 msgid "Uyarı — {}"
-msgstr "Warning — {}"
+msgstr "Avertisment — {}"
 
 msgid "Doğrulama kuralına uymayan hücre yok."
-msgstr "No cells break the validation rule."
+msgstr "Nicio celulă nu încalcă regula de validare."
 
 msgid "Liste için değerleri (; ile ayırarak) ya da bir aralık (=A1:A10) girin."
-msgstr "Enter the values for the list (separated by ;) or a range (=A1:A10)."
+msgstr "Introduceți valorile listei (separate prin ;) sau o zonă (=A1:A10)."
 
 msgid "Özel kural için bir formül girin."
-msgstr "Enter a formula for the custom rule."
+msgstr "Introduceți o formulă pentru regula personalizată."
 
 msgid "Bir değer girin."
-msgstr "Enter a value."
+msgstr "Introduceți o valoare."
 
 msgid "“Arasında” için en büyük değeri de girin."
-msgstr "For “between”, enter the largest value too."
+msgstr "Pentru „între” introduceți și valoarea cea mai mare."
 
 msgid "Seçimdeki doğrulama kuralları kaldırıldı."
-msgstr "The validation rules in the selection were removed."
+msgstr "Regulile de validare din selecție au fost eliminate."
 
 msgid "Kapanmamış tırnak"
-msgstr "Unclosed quote"
+msgstr "Ghilimele neînchise"
 
 msgid "Kapanmamış sayfa adı"
-msgstr "Unclosed sheet name"
+msgstr "Nume de foaie neînchis"
 
 msgid "Sayfa adından sonra ! bekleniyordu"
-msgstr "! was expected after the sheet name"
+msgstr "Se aștepta ! după numele foii"
 
 msgid "Bilinmeyen hata değeri {}"
-msgstr "Unknown error value {}"
+msgstr "Valoare de eroare necunoscută {}"
 
 msgid "Sayı okunamadı: {}"
-msgstr "Could not read the number: {}"
+msgstr "Numărul nu a putut fi citit: {}"
 
 msgid "Beklenmeyen karakter: {}"
-msgstr "Unexpected character: {}"
+msgstr "Caracter neașteptat: {}"
 
 msgid "Kapanmamış parantez"
-msgstr "Unclosed parenthesis"
+msgstr "Paranteză neînchisă"
 
 msgid "{} işlevinde kapanmamış parantez"
-msgstr "Unclosed parenthesis in function {}"
+msgstr "Paranteză neînchisă în funcția {}"
 
 msgid "Beklenmeyen öğe: {}"
-msgstr "Unexpected item: {}"
+msgstr "Element neașteptat: {}"
 
 msgid "Formül eksik"
-msgstr "The formula is incomplete"
+msgstr "Formula este incompletă"
 
 msgid "Fazladan öğe: {}"
-msgstr "Extra item: {}"
-
-msgid "Ocak"
-msgstr "January"
-
-msgid "Mart"
-msgstr "March"
-
-msgid "Nisan"
-msgstr "April"
+msgstr "Element în plus: {}"
 
 msgid "Mayıs"
-msgstr "May"
+msgstr "Mai"
 
 msgid "Haziran"
-msgstr "June"
+msgstr "Iunie"
 
 msgid "Temmuz"
-msgstr "July"
+msgstr "Iulie"
 
 msgid "Ağustos"
 msgstr "August"
 
 msgid "Eylül"
-msgstr "September"
+msgstr "Septembrie"
 
 msgid "Ekim"
-msgstr "October"
+msgstr "Octombrie"
 
 msgid "Kasım"
-msgstr "November"
+msgstr "Noiembrie"
 
 msgid "Aralık"
-msgstr "December"
+msgstr "Decembrie"
 
 msgid "Pazartesi"
-msgstr "Monday"
+msgstr "Luni"
 
 msgid "Salı"
-msgstr "Tuesday"
+msgstr "Marți"
 
 msgid "Çarşamba"
-msgstr "Wednesday"
+msgstr "Miercuri"
 
 msgid "Perşembe"
-msgstr "Thursday"
+msgstr "Joi"
 
 msgid "Cuma"
-msgstr "Friday"
+msgstr "Vineri"
 
 msgid "Cumartesi"
-msgstr "Saturday"
+msgstr "Sâmbătă"
 
 msgid "Pazar"
-msgstr "Sunday"
+msgstr "Duminică"
 
 msgid "Değişecek hücre sayı içermeli."
-msgstr "The changing cell must contain a number."
+msgstr "Celula variabilă trebuie să conțină un număr."
 
 msgid "Hedef hücre sayı vermiyor."
-msgstr "The goal cell doesn't give a number."
+msgstr "Celula țintă nu dă un număr."
 
 msgid "Çözüm bulunamadı: hedef değere ulaşan bir giriş değeri yok gibi görünüyor."
-msgstr "No solution found: there seems to be no input value that reaches the goal."
+msgstr "Nicio soluție: se pare că nicio valoare de intrare nu atinge ținta."
 
 msgid "Çözüm bulunamadı."
-msgstr "No solution found."
+msgstr "Nu s-a găsit nicio soluție."
 
 msgid "Hedef hücre geçerli bir adres değil (ör. C10)."
-msgstr "The goal cell is not a valid address (e.g. C10)."
+msgstr "Celula țintă nu este o adresă validă (de ex. C10)."
 
 msgid "Değişecek hücre geçerli bir adres değil (ör. B2)."
-msgstr "The changing cell is not a valid address (e.g. B2)."
+msgstr "Celula variabilă nu este o adresă validă (de ex. B2)."
 
 msgid "Hedef değer bir sayı olmalı."
-msgstr "The goal value must be a number."
+msgstr "Valoarea țintă trebuie să fie un număr."
 
 msgid "Hedef hücre bir formül içermeli."
-msgstr "The goal cell must contain a formula."
+msgstr "Celula țintă trebuie să conțină o formulă."
 
 msgid "Değişecek hücre formül değil, bir sayı içermeli."
-msgstr "The changing cell must contain a number, not a formula."
+msgstr "Celula variabilă trebuie să conțină un număr, nu o formulă."
 
 msgid "Çözüm bulundu: {} = {} ({} = {}). Geri al ile eski değere dönülür."
-msgstr "Solution found: {} = {} ({} = {}). Use Undo to return to the old value."
+msgstr "Soluție găsită: {} = {} ({} = {}). Folosiți Anulează acțiunea pentru a reveni la valoarea veche."
 
 msgid "Konum tek satır ya da tek sütun olmalı."
-msgstr "The location must be a single row or a single column."
+msgstr "Locația trebuie să fie un singur rând sau o singură coloană."
 
 msgid "Tek hücreye tek satır ya da tek sütunluk veri verilmeli."
-msgstr "A single cell needs data of a single row or a single column."
+msgstr "O singură celulă are nevoie de date dintr-un singur rând sau coloană."
 
 msgid "Konumdaki hücre sayısı verinin satır ya da sütun sayısına eşit olmalı."
-msgstr "The number of cells in the location must equal the number of rows or columns of the data."
+msgstr "Numărul de celule din locație trebuie să fie egal cu numărul de rânduri sau coloane ale datelor."
 
 msgid "Mini grafik bulunamadı."
-msgstr "Sparkline not found."
+msgstr "Diagrama sparkline nu a fost găsită."
 
 msgid "Veri aralığı geçerli değil (ör. B2:F7)."
-msgstr "The data range is not valid (e.g. B2:F7)."
+msgstr "Zona de date nu este validă (de ex. B2:F7)."
 
 msgid "Konum geçerli değil (ör. G2:G7)."
-msgstr "The location is not valid (e.g. G2:G7)."
+msgstr "Locația nu este validă (de ex. G2:G7)."
 
 msgid "Seçimde mini grafik yok."
-msgstr "There are no sparklines in the selection."
+msgstr "În selecție nu există diagrame sparkline."
 
 msgid "{} mini grafik kaldırıldı."
-msgstr "{} sparklines removed."
+msgstr "{} diagrame sparkline eliminate."
 
 msgid "Ortalama: {}    Sayı: {}    Toplam: {}"
-msgstr "Average: {}    Count: {}    Sum: {}"
+msgstr "Medie: {}    Număr: {}    Sumă: {}"
 
 msgid "Sayı: {}"
-msgstr "Count: {}"
+msgstr "Număr: {}"
 
 msgid "Bağlantı: {}"
-msgstr "Link: {}"
+msgstr "Legătură: {}"
 
 msgid "Silmek için eklediğiniz bir grafiğe ya da resme dokunun."
-msgstr "To delete, touch a chart or picture you added."
+msgstr "Pentru ștergere atingeți o diagramă sau o imagine adăugată de dvs."
 
 msgid "Birleştirildi; yalnız sol üst hücrenin değeri kaldı ({} değer silindi)."
-msgstr "Merged; only the value of the top left cell was kept ({} values deleted)."
+msgstr "Îmbinat; a rămas doar valoarea celulei din stânga sus ({} valori șterse)."
 
 msgid "Birleştirilmiş hücre içeren aralık sıralanamaz."
-msgstr "A range with merged cells can't be sorted."
+msgstr "O zonă cu celule îmbinate nu poate fi sortată."
 
 msgid "Sayıları toplar: TOPLA(A1:A10)"
-msgstr "Adds numbers: TOPLA(A1:A10)"
+msgstr "Adună numere: SUM(A1:A10)"
 
 msgid "Ölçüte uyanları toplar: ETOPLA(A:A;\">50\")"
-msgstr "Adds values that match a criterion: ETOPLA(A:A;\">50\")"
+msgstr "Adună valorile care îndeplinesc un criteriu: SUMIF(A:A;\">50\")"
 
 msgid "Birden çok ölçüte uyanları toplar"
-msgstr "Adds values that match several criteria"
+msgstr "Adună valorile care îndeplinesc mai multe criterii"
 
 msgid "Sayıları çarpar"
-msgstr "Multiplies numbers"
+msgstr "Înmulțește numere"
 
 msgid "Aralıkları çarpıp toplar"
-msgstr "Multiplies ranges and adds the products"
+msgstr "Înmulțește zone și adună produsele"
 
 msgid "Belirtilen basamağa yuvarlar: YUVARLA(A1;2)"
-msgstr "Rounds to the given number of digits: YUVARLA(A1;2)"
+msgstr "Rotunjește la numărul de cifre dat: ROUND(A1;2)"
 
 msgid "Yukarı yuvarlar"
-msgstr "Rounds up"
+msgstr "Rotunjește în sus"
 
 msgid "Aşağı yuvarlar"
-msgstr "Rounds down"
+msgstr "Rotunjește în jos"
 
 msgid "Aşağıdaki tam sayıya indirir"
-msgstr "Rounds down to an integer"
+msgstr "Rotunjește în jos la întreg"
 
 msgid "Mutlak değer"
-msgstr "Absolute value"
+msgstr "Valoare absolută"
 
 msgid "Karekök"
-msgstr "Square root"
+msgstr "Rădăcină pătrată"
 
 msgid "Üs alır: KUVVET(2;10)"
-msgstr "Raises to a power: KUVVET(2;10)"
+msgstr "Ridică la putere: POWER(2;10)"
 
 msgid "Bölümden kalan"
-msgstr "Remainder of a division"
+msgstr "Restul unei împărțiri"
 
 msgid "π sayısı"
-msgstr "The number π"
+msgstr "Numărul π"
 
 msgid "En büyük ortak bölen"
-msgstr "Greatest common divisor"
+msgstr "Cel mai mare divizor comun"
 
 msgid "En küçük ortak kat"
-msgstr "Least common multiple"
+msgstr "Cel mai mic multiplu comun"
 
 msgid "Faktöriyel"
 msgstr "Factorial"
 
 msgid "İki sayı arasında rastgele tam sayı"
-msgstr "Random integer between two numbers"
+msgstr "Număr întreg aleator între două numere"
 
 msgid "Aritmetik ortalama"
-msgstr "Arithmetic mean"
+msgstr "Medie aritmetică"
 
 msgid "Ölçüte uyanların ortalaması"
-msgstr "Average of values that match a criterion"
+msgstr "Media valorilor care îndeplinesc un criteriu"
 
 msgid "En küçük değer"
-msgstr "Smallest value"
+msgstr "Cea mai mică valoare"
 
 msgid "En büyük değer"
-msgstr "Largest value"
+msgstr "Cea mai mare valoare"
 
 msgid "Sayı içeren hücreleri sayar"
-msgstr "Counts cells that contain numbers"
+msgstr "Numără celulele cu numere"
 
 msgid "Dolu hücreleri sayar"
-msgstr "Counts non-empty cells"
+msgstr "Numără celulele nevide"
 
 msgid "Boş hücreleri sayar"
-msgstr "Counts empty cells"
+msgstr "Numără celulele goale"
 
 msgid "Ölçüte uyan hücreleri sayar: EĞERSAY(B:B;\">=50\")"
-msgstr "Counts cells that match a criterion: EĞERSAY(B:B;\">=50\")"
+msgstr "Numără celulele care îndeplinesc un criteriu: COUNTIF(B:B;\">=50\")"
 
 msgid "Birden çok ölçüte uyanları sayar"
-msgstr "Counts cells that match several criteria"
+msgstr "Numără celulele care îndeplinesc mai multe criterii"
 
 msgid "Ortanca (medyan)"
-msgstr "Median"
+msgstr "Mediană"
 
 msgid "En sık geçen değer (mod)"
-msgstr "Most frequent value (mode)"
+msgstr "Cea mai frecventă valoare (mod)"
 
 msgid "Örnek standart sapma"
-msgstr "Sample standard deviation"
+msgstr "Abaterea standard a eșantionului"
 
 msgid "Örnek varyans"
-msgstr "Sample variance"
+msgstr "Varianța eșantionului"
 
 msgid "Değerin sıralamadaki yeri"
-msgstr "Rank of a value"
+msgstr "Rangul unei valori"
 
 msgid "k. en büyük değer"
-msgstr "k-th largest value"
+msgstr "A k-a cea mai mare valoare"
 
 msgid "k. en küçük değer"
-msgstr "k-th smallest value"
+msgstr "A k-a cea mai mică valoare"
 
 msgid "Koşula göre iki değerden birini verir: EĞER(A1>=50;\"Geçti\";\"Kaldı\")"
-msgstr "Gives one of two values by a condition: EĞER(A1>=50;\"Pass\";\"Fail\")"
+msgstr "Dă una din două valori după o condiție: IF(A1>=50;\"Promovat\";\"Respins\")"
 
 msgid "Sırayla koşulları dener"
-msgstr "Tries conditions in order"
+msgstr "Încearcă condițiile pe rând"
 
 msgid "Hepsi doğruysa DOĞRU"
-msgstr "DOĞRU (true) if all are true"
+msgstr "TRUE dacă toate sunt adevărate"
 
 msgid "Biri doğruysa DOĞRU"
-msgstr "DOĞRU (true) if any is true"
+msgstr "TRUE dacă una este adevărată"
 
 msgid "Tersini verir"
-msgstr "Gives the opposite"
+msgstr "Dă opusul"
 
 msgid "Hata varsa başka değer verir"
-msgstr "Gives another value if there is an error"
+msgstr "Dă altă valoare dacă există o eroare"
 
 msgid "Hücre boşsa DOĞRU"
-msgstr "DOĞRU (true) if the cell is empty"
+msgstr "TRUE dacă celula este goală"
 
 msgid "Değer sayıysa DOĞRU"
-msgstr "DOĞRU (true) if the value is a number"
+msgstr "TRUE dacă valoarea este un număr"
 
 msgid "Değer metinse DOĞRU"
-msgstr "DOĞRU (true) if the value is text"
+msgstr "TRUE dacă valoarea este text"
 
 msgid "Değer hataysa DOĞRU"
-msgstr "DOĞRU (true) if the value is an error"
+msgstr "TRUE dacă valoarea este o eroare"
 
 msgid "Metinleri birleştirir"
-msgstr "Joins texts"
+msgstr "Unește texte"
 
 msgid "Ayırıcıyla birleştirir"
-msgstr "Joins texts with a separator"
+msgstr "Unește texte cu un separator"
 
 msgid "Soldan karakter alır"
-msgstr "Takes characters from the left"
+msgstr "Ia caractere din stânga"
 
 msgid "Sağdan karakter alır"
-msgstr "Takes characters from the right"
+msgstr "Ia caractere din dreapta"
 
 msgid "Ortadan karakter alır"
-msgstr "Takes characters from the middle"
+msgstr "Ia caractere din mijloc"
 
 msgid "Karakter sayısı"
-msgstr "Number of characters"
+msgstr "Numărul de caractere"
 
 msgid "Büyük harfe çevirir"
-msgstr "Converts to upper case"
+msgstr "Transformă în majuscule"
 
 msgid "Küçük harfe çevirir"
-msgstr "Converts to lower case"
+msgstr "Transformă în minuscule"
 
 msgid "Sözcüklerin ilk harfini büyütür"
-msgstr "Capitalises the first letter of each word"
+msgstr "Scrie cu majusculă prima literă a fiecărui cuvânt"
 
 msgid "Fazla boşlukları siler"
-msgstr "Removes extra spaces"
+msgstr "Elimină spațiile în plus"
 
 msgid "Metnin bir parçasını değiştirir"
-msgstr "Replaces part of a text"
+msgstr "Înlocuiește o parte dintr-un text"
 
 msgid "Metin içinde arar (harf duyarlı)"
-msgstr "Searches in a text (case-sensitive)"
+msgstr "Caută într-un text (ține cont de majuscule)"
 
 msgid "Metin içinde arar"
-msgstr "Searches in a text"
+msgstr "Caută într-un text"
 
 msgid "Sayıyı biçimli metne çevirir: METNEÇEVİR(A1;\"gg.aa.yyyy\")"
-msgstr "Converts a number to formatted text: METNEÇEVİR(A1;\"gg.aa.yyyy\")"
+msgstr "Transformă un număr în text formatat: TEXT(A1;\"dd.mm.yyyy\")"
 
 msgid "Metni sayıya çevirir"
-msgstr "Converts text to a number"
+msgstr "Transformă un text în număr"
 
 msgid "Metni tekrarlar"
-msgstr "Repeats a text"
+msgstr "Repetă un text"
 
 msgid "Bugünün tarihi"
-msgstr "Today's date"
+msgstr "Data de azi"
 
 msgid "Şimdiki tarih ve saat"
-msgstr "Current date and time"
+msgstr "Data și ora curente"
 
 msgid "Yıl, ay, günden tarih: TARİH(2026;12;4)"
-msgstr "Date from year, month, day: TARİH(2026;12;4)"
+msgstr "Dată din an, lună și zi: DATE(2026;12;4)"
 
 msgid "Tarihin yılı"
-msgstr "Year of a date"
+msgstr "Anul unei date"
 
 msgid "Tarihin ayı"
-msgstr "Month of a date"
+msgstr "Luna unei date"
 
 msgid "Tarihin günü"
-msgstr "Day of a date"
+msgstr "Ziua unei date"
 
 msgid "Haftanın kaçıncı günü"
-msgstr "Day of the week as a number"
+msgstr "Numărul zilei din săptămână"
 
 msgid "İki tarih arası: ETARİHLİ(A1;B1;\"Y\")"
-msgstr "Time between two dates: ETARİHLİ(A1;B1;\"Y\")"
+msgstr "Timpul dintre două date: DATEDIF(A1;B1;\"Y\")"
 
 msgid "İki tarih arasındaki gün"
-msgstr "Days between two dates"
+msgstr "Zilele dintre două date"
 
 msgid "Ay ekler"
-msgstr "Adds months"
+msgstr "Adaugă luni"
 
 msgid "İş günü sayısı"
-msgstr "Number of working days"
+msgstr "Numărul de zile lucrătoare"
 
 msgid "Saat, dakika, saniyeden saat"
-msgstr "Time from hours, minutes, seconds"
+msgstr "Oră din ore, minute și secunde"
 
 msgid "Saati verir"
-msgstr "Gives the hour"
+msgstr "Dă ora"
 
 msgid "Dakikayı verir"
-msgstr "Gives the minute"
+msgstr "Dă minutele"
 
 msgid "İlk sütunda arayıp yandaki değeri verir: DÜŞEYARA(A2;D:E;2;YANLIŞ)"
-msgstr "Looks in the first column and gives the value beside it: DÜŞEYARA(A2;D:E;2;YANLIŞ)"
+msgstr "Caută în prima coloană și dă valoarea de alături: VLOOKUP(A2;D:E;2;FALSE)"
 
 msgid "İlk satırda arar"
-msgstr "Looks in the first row"
+msgstr "Caută în primul rând"
 
 msgid "Bir aralıkta arayıp diğerinden verir"
-msgstr "Looks in one range and gives the value from another"
+msgstr "Caută într-o zonă și dă valoarea din alta"
 
 msgid "Aralıktaki konumun değeri"
-msgstr "Value at a position in a range"
+msgstr "Valoarea de la o poziție din zonă"
 
 msgid "Değerin aralıktaki sırası"
-msgstr "Position of a value in a range"
+msgstr "Poziția unei valori în zonă"
 
 msgid "Listeden seçer"
-msgstr "Chooses from a list"
+msgstr "Alege dintr-o listă"
 
 msgid "Yaklaşık arama"
-msgstr "Approximate lookup"
+msgstr "Căutare aproximativă"
 
 msgid "Satır numarası"
-msgstr "Row number"
+msgstr "Numărul rândului"
 
 msgid "Sütun numarası"
-msgstr "Column number"
+msgstr "Numărul coloanei"
 
 msgid "Aralıktaki satır sayısı"
-msgstr "Number of rows in a range"
+msgstr "Numărul de rânduri din zonă"
 
 msgid "Sayfa adı boş olamaz."
-msgstr "The sheet name can't be empty."
+msgstr "Numele foii nu poate fi gol."
 
 msgid "Sayfa adı en çok 31 karakter olabilir."
-msgstr "The sheet name can have at most 31 characters."
+msgstr "Numele foii poate avea cel mult 31 de caractere."
 
 msgid "Sayfa adında [ ] : * ? / \\ olamaz."
-msgstr "A sheet name can't contain [ ] : * ? / \\."
+msgstr "Numele unei foi nu poate conține [ ] : * ? / \\."
 
 msgid "Bu adda bir sayfa zaten var."
-msgstr "There is already a sheet with this name."
+msgstr "Există deja o foaie cu acest nume."
 
 msgid "“{}” adında sayfa yok."
-msgstr "There is no sheet named “{}”."
+msgstr "Nu există nicio foaie numită „{}”."
 
 msgid "“{}” geçerli bir hücre adresi değil (ör. B7 ya da A1:C5)."
-msgstr "“{}” is not a valid cell address (e.g. B7 or A1:C5)."
+msgstr "„{}” nu este o adresă de celulă validă (de ex. B7 sau A1:C5)."
 
 msgid "Sayfa: {}. Etkin hücre: {}. Seçim: {}.\n"
-msgstr "Sheet: {}. Active cell: {}. Selection: {}.\n"
+msgstr "Foaie: {}. Celula activă: {}. Selecție: {}.\n"
 
 msgid "(Sayfa boş.)"
-msgstr "(The sheet is empty.)"
+msgstr "(Foaia este goală.)"
 
 msgid "(Tablo daha büyük: dolu alan A1:{}; yalnız başı gösterildi.)\n"
-msgstr "(The table is larger: filled area A1:{}; only the beginning is shown.)\n"
+msgstr "(Tabelul este mai mare: zona completată A1:{}; se arată doar începutul.)\n"
 
 msgid "Yanıt bir formül değil."
-msgstr "The answer is not a formula."
+msgstr "Răspunsul nu este o formulă."
 
 msgid "Adsız kitap.xlsx"
-msgstr "Untitled workbook.xlsx"
+msgstr "Registru fără titlu.xlsx"
 
 msgid "Bu çalışma kitabı parolayla şifreli; parolalı Excel dosyaları henüz açılamıyor."
-msgstr "This workbook is encrypted with a password; password-protected Excel files can't be opened yet."
+msgstr "Acest registru este criptat cu parolă; fișierele Excel cu parolă nu pot fi deschise încă."
 
 msgid "CSV yalnız etkin sayfanın görünen değerlerini saklar (formül, biçim ve diğer sayfalar yok)"
-msgstr "CSV only stores the displayed values of the active sheet (no formulas, formats or other sheets)"
+msgstr "CSV păstrează doar valorile afișate ale foii active (fără formule, formate sau alte foi)"
 
 msgid "ODS'ye aktarılmayanlar: {}"
-msgstr "Not transferred to ODS: {}"
+msgstr "Netransferat în ODS: {}"
 
 msgid "Kaydedildi. {}."
-msgstr "Saved. {}."
+msgstr "Salvat. {}."
+
+msgid "Sayfa{}"
+msgstr "Foaie{}"
 
 msgid "Grafik için sayı içeren bir aralık seçin."
-msgstr "Select a range with numbers for the chart."
+msgstr "Selectați o zonă cu numere pentru diagramă."
 
 msgid "Grafik en çok 2000 satır ve 60 sütundan çizilir."
-msgstr "A chart is drawn from at most 2000 rows and 60 columns."
+msgstr "O diagramă se desenează din cel mult 2000 de rânduri și 60 de coloane."
 
 msgid "Resim açılamadı (PNG, JPEG, GIF ya da BMP olmalı)."
-msgstr "Could not open the picture (it must be PNG, JPEG, GIF or BMP)."
+msgstr "Imaginea nu a putut fi deschisă (trebuie să fie PNG, JPEG, GIF sau BMP)."
 
 msgid "XML okunamadı: {}"
-msgstr "Could not read the XML: {}"
+msgstr "XML-ul nu a putut fi citit: {}"
 
 msgid "ODS paketi açılamadı: {}"
-msgstr "Could not open the ODS package: {}"
+msgstr "Pachetul ODS nu a putut fi deschis: {}"
 
 msgid "Bu ODS dosyası parolayla şifreli; parolalı ODS dosyaları henüz açılamıyor."
-msgstr "This ODS file is encrypted with a password; password-protected ODS files can't be opened yet."
+msgstr "Acest fișier ODS este criptat cu parolă; fișierele ODS cu parolă nu pot fi deschise încă."
 
 msgid "Hesap tablosu gövdesi yok"
-msgstr "There is no spreadsheet body"
+msgstr "Lipsește corpul foii de calcul"
+
+msgid "Sayfa"
+msgstr "Pagină"
 
 msgid "Dosyada sayfa yok."
-msgstr "There are no sheets in the file."
+msgstr "Fișierul nu are foi."
 
 msgid "{} formül çözülemedi; son hesaplanan değerleri gösteriliyor"
-msgstr "{} formulas could not be worked out; their last calculated values are shown"
+msgstr "{} formule nu au putut fi calculate; se arată ultimele valori calculate"
 
 msgid "grafik ve resimler gösterilmiyor"
-msgstr "charts and pictures are not shown"
+msgstr "diagramele și imaginile nu sunt afișate"
+
+msgid "grafikler"
+msgstr "diagrame"
 
 msgid "resim ve şekiller"
-msgstr "pictures and shapes"
+msgstr "imagini și forme"
 
 msgid "koşullu biçim"
-msgstr "conditional formatting"
+msgstr "formatare condiționată"
 
 msgid "veri doğrulama"
-msgstr "data validation"
+msgstr "validarea datelor"
 
 msgid "pivot tablolar (değerleri kalır)"
-msgstr "pivot tables (their values stay)"
+msgstr "tabele pivot (valorile rămân)"
 
 msgid "mini grafikler"
-msgstr "sparklines"
+msgstr "diagrame sparkline"
 
 msgid "süzgeç"
-msgstr "filter"
+msgstr "filtru"
 
 msgid "desen/degrade dolgular (düz renge çevrildi)"
-msgstr "pattern/gradient fills (turned into a plain colour)"
+msgstr "umpleri cu model/degrade (transformate în culoare simplă)"
 
 msgid "Sütun {}"
-msgstr "Column {}"
+msgstr "Coloana {}"
 
 msgid "En az bir değer alanı seçin."
-msgstr "Choose at least one value field."
+msgstr "Alegeți cel puțin un câmp de valori."
 
 msgid "Pivot tablonun kaynak sayfası bulunamadı."
-msgstr "The source sheet of the pivot table was not found."
+msgstr "Foaia sursă a tabelului pivot nu a fost găsită."
 
 msgid "Genel Toplam"
-msgstr "Grand Total"
+msgstr "Total general"
 
 msgid "{} Toplam"
-msgstr "{} Total"
+msgstr "Total {}"
+
+msgid "Pivot tablo için başlık satırı olan, en az iki satırlık bir veri alanı seçin."
+msgstr "Pentru un tabel pivot selectați o zonă de date cu rând de antet și cel puțin două rânduri."
+
+msgid "Pivot tablo kaynağı en çok 200 sütun olabilir."
+msgstr "Sursa unui tabel pivot poate avea cel mult 200 de coloane."
+
+msgid "En çok iki satır alanı seçilebilir."
+msgstr "Se pot alege cel mult două câmpuri de rând."
+
+msgid "Sütun alanı varken tek değer alanı kullanılabilir."
+msgstr "Cu un câmp de coloană se poate folosi un singur câmp de valori."
+
+msgid "Sütun alanı için bir satır alanı da seçin."
+msgstr "Pentru un câmp de coloană alegeți și un câmp de rând."
+
+msgid "Kitapta pivot tablo yok."
+msgstr "Registrul nu conține niciun tabel pivot."
 
 msgid "(Boşlar)"
-msgstr "(Blanks)"
+msgstr "(Goale)"
 
 msgid "Süzmek için veri içeren bir hücre seçin."
-msgstr "Select a cell with data to filter."
+msgstr "Pentru filtrare selectați o celulă cu date."
 
 msgid "Süzgeç en çok 1000 sütunluk alana konabilir."
-msgstr "A filter can cover at most 1000 columns."
+msgstr "Un filtru poate acoperi cel mult 1000 de coloane."
 
 msgid "{} sütunu"
-msgstr "Column {}"
+msgstr "Coloana {}"
 
 msgid "Gizli satır yok."
-msgstr "There are no hidden rows."
+msgstr "Nu există rânduri ascunse."
 
 msgid "Gizli sütun yok."
-msgstr "There are no hidden columns."
+msgstr "Nu există coloane ascunse."
 
 msgid "Sayfadaki tüm gizli satırlar açıldı."
-msgstr "All hidden rows on the sheet are shown."
+msgstr "Toate rândurile ascunse din foaie sunt afișate."
 
 msgid "Sayfadaki tüm gizli sütunlar açıldı."
-msgstr "All hidden columns on the sheet are shown."
+msgstr "Toate coloanele ascunse din foaie sunt afișate."
 
 msgid "Sonsuz takvim"
-msgstr "Perpetual calendar"
+msgstr "Calendar perpetuu"
 
 msgid "Takvim {}"
 msgstr "Calendar {}"
 
 msgid "Yılı yazın ({}–{}); takvim kendiliğinden yenilenir."
-msgstr "Type the year ({}–{}); the calendar updates itself."
+msgstr "Scrieți anul ({}–{}); calendarul se actualizează singur."
 
 msgid "Yıl:"
-msgstr "Year:"
+msgstr "An:"
 
 msgid "Bugün:"
-msgstr "Today:"
+msgstr "Azi:"
 
 msgid "Ayı seçin (1–12); takvim kendiliğinden yenilenir."
-msgstr "Choose the month (1–12); the calendar updates itself."
+msgstr "Alegeți luna (1–12); calendarul se actualizează singur."
 
 msgid "Hesap tablosu takvimi {}–{} yılları arasında çalışır."
-msgstr "The spreadsheet calendar works between the years {}–{}."
+msgstr "Calendarul foii de calcul funcționează între anii {}–{}."
 
 msgid "Sarı hücredeki yılı değiştirin; takvim yenilenir."
-msgstr "Change the year in the yellow cell; the calendar updates."
+msgstr "Schimbați anul în celula galbenă; calendarul se actualizează."
 
 msgid "Sarı hücrelerdeki yılı ya da ayı değiştirin; takvim yenilenir."
-msgstr "Change the year or month in the yellow cells; the calendar updates."
+msgstr "Schimbați anul sau luna în celulele galbene; calendarul se actualizează."
 
 msgid "Hücrelerdeki tarihler 1900 yılından başlar."
-msgstr "Dates in cells start from the year 1900."
+msgstr "Datele din celule încep cu anul 1900."
 
 msgid "XLSX paketi okunamadı: {}"
-msgstr "Could not read the XLSX package: {}"
+msgstr "Pachetul XLSX nu a putut fi citit: {}"
 
 msgid "xl/workbook.xml yok; bu bir Excel çalışma kitabı değil"
-msgstr "no xl/workbook.xml; this is not an Excel workbook"
+msgstr "lipsește xl/workbook.xml; acesta nu este un registru Excel"
 
 msgid "{} sayfası bozuk: {}"
-msgstr "sheet {} is damaged: {}"
+msgstr "foaia {} este deteriorată: {}"
 
 msgid "{}: {} formül çözülemedi, son hesaplanan değeri kaldı"
-msgstr "{}: {} formulas could not be worked out, their last calculated values were kept"
+msgstr "{}: {} formule nu au putut fi calculate, au rămas ultimele valori calculate"
 
 msgid "styles.xml içinde {} yok"
-msgstr "there is no {} in styles.xml"
+msgstr "lipsește {} din styles.xml"
 
 msgid "styles.xml içinde fonts yok"
-msgstr "there are no fonts in styles.xml"
+msgstr "lipsesc fonturile (fonts) din styles.xml"
 
 msgid "XLSX yazılamadı: {}"
-msgstr "Could not write XLSX: {}"
+msgstr "XLSX nu a putut fi scris: {}"
 
 msgid "Seçimde yorum yok."
-msgstr "There are no comments in the selection."
+msgstr "Nu există comentarii în selecție."
 
 msgid "Yarın"
-msgstr "Tomorrow"
+msgstr "Mâine"
 
 msgid "Dün"
-msgstr "Yesterday"
+msgstr "Ieri"
 
 msgid "{} gün sonra"
-msgstr "in {} days"
+msgstr "peste {} zile"
 
 msgid "{} gün önce"
-msgstr "{} days ago"
+msgstr "acum {} zile"
 
 msgid "Yıl {} ile {} arasında olmalı."
-msgstr "The year must be between {} and {}."
+msgstr "Anul trebuie să fie între {} și {}."
 
 msgid "UYAP evrakının içeriği (content.xml) bulunamadı"
-msgstr "The content of the UYAP document (content.xml) was not found"
+msgstr "Conținutul documentului UYAP (content.xml) nu a fost găsit"
 
 msgid "UYAP evrakı açıldı; özgün dosya değiştirilmez."
-msgstr "UYAP document opened; the original file is not changed."
+msgstr "Document UYAP deschis; fișierul original nu se modifică."
 
 msgid " {}. Ayrıntı: Koruma sekmesi, E-imzalar."
-msgstr " {}. Details: Protection tab, E-signatures."
+msgstr " {}. Detalii: fila Protecție, Semnături electronice."
 
 msgid " Gösterilemeyen: {}."
-msgstr " What can't be shown: {}."
+msgstr " Nu se poate afișa: {}."
 
 msgid "UYAP evrakının XML'i bozuk: {}"
-msgstr "The XML of the UYAP document is damaged: {}"
+msgstr "XML-ul documentului UYAP este deteriorat: {}"
 
 msgid "bu bir UYAP evrakı (UDF) değil"
-msgstr "this is not a UYAP document (UDF)"
+msgstr "acesta nu este un document UYAP (UDF)"
 
 msgid "arka plan resmi"
-msgstr "background picture"
+msgstr "imagine de fundal"
 
 msgid "tablonun fazla sütunları"
-msgstr "extra columns of the table"
+msgstr "coloane în plus ale tabelului"
 
 msgid "üst/alt bilgideki resim"
-msgstr "picture in the header/footer"
+msgstr "imagine în antet sau subsol"
 
 msgid "Resim gösterilemiyor"
-msgstr "The picture can't be shown"
+msgstr "Imaginea nu poate fi afișată"
 
 msgid "“{}” geçerli bir sayfa aralığı değil (belge {} sayfa)."
-msgstr "“{}” is not a valid page range (the document has {} pages)."
+msgstr "„{}” nu este un interval de pagini valid (documentul are {} pagini)."
 
 msgid "Yazdırılacak sayfaları yazın, örneğin 1-3, 5."
-msgstr "Type the pages to print, for example 1-3, 5."
+msgstr "Scrieți paginile de tipărit, de exemplu 1-3, 5."
 
 msgid "Yazdırma sistemi (CUPS) kurulu değil."
-msgstr "The printing system (CUPS) is not installed."
+msgstr "Sistemul de tipărire (CUPS) nu este instalat."
 
 msgid "Yazıcılar aranıyor…"
-msgstr "Looking for printers…"
+msgstr "Se caută imprimante…"
 
 msgid "Yazıcı bulunamadı. Yazıcı ayarlarından ekleyebilir ya da PDF olarak kaydedebilirsiniz."
-msgstr "No printer found. You can add one in the printer settings or save as PDF."
+msgstr "Nu s-a găsit nicio imprimantă. Puteți adăuga una din setările imprimantei sau salva ca PDF."
 
 msgid "{} PDF olarak kaydedebilirsiniz."
-msgstr "{} You can save as PDF."
+msgstr "{} Puteți salva ca PDF."
 
 msgid "Yazdırılacak bir şey yok."
-msgstr "There is nothing to print."
+msgstr "Nu este nimic de tipărit."
 
 msgid "Sayfalar henüz hazır değil."
-msgstr "The pages are not ready yet."
+msgstr "Paginile nu sunt încă gata."
 
 msgid "Yazıcı seçilmedi."
-msgstr "No printer chosen."
+msgstr "Nu s-a ales nicio imprimantă."
 
 msgid "Geçici dosya yazılamadı: {}"
-msgstr "Could not write a temporary file: {}"
+msgstr "Fișierul temporar nu a putut fi scris: {}"
 
 msgid "{} yazıcısına gönderiliyor…"
-msgstr "Sending to printer {}…"
+msgstr "Se trimite la imprimanta {}…"
 
 msgid "Yazıcıya gönderildi: {}"
-msgstr "Sent to the printer: {}"
+msgstr "Trimis la imprimantă: {}"
 
 msgid "Yazdırılamadı: {}"
-msgstr "Could not print: {}"
+msgstr "Nu s-a putut tipări: {}"
 
 msgid "Yazdırılamadı (lp çalışmadı): {}"
-msgstr "Could not print (lp did not run): {}"
+msgstr "Nu s-a putut tipări (lp nu a pornit): {}"
 
 msgid "PDF kaydedildi: {}"
-msgstr "PDF saved: {}"
+msgstr "PDF salvat: {}"
 
 msgid "PDF kaydedilemedi: {}"
-msgstr "Could not save the PDF: {}"
+msgstr "PDF-ul nu a putut fi salvat: {}"
 
 msgid "Yazıcı ayarları açılamadı."
-msgstr "Could not open the printer settings."
+msgstr "Setările imprimantei nu au putut fi deschise."
 
 msgid "Geri alınacak bir şey yok."
-msgstr "There is nothing to undo."
+msgstr "Nu este nimic de anulat."
 
 msgid "Üstteki bölüm korumalı; bu paragrafla birleştirilemez."
-msgstr "The section above is protected; it can't be merged with this paragraph."
+msgstr "Secțiunea de deasupra este protejată; nu poate fi unită cu acest paragraf."
 
 msgid "Zayıf bilgisayarlar için; Türkçede hata yapabilir"
-msgstr "For weak computers; may make mistakes in Turkish"
+msgstr "Pentru calculatoare slabe; poate greși în turcă"
 
 msgid "Dengeli"
-msgstr "Balanced"
+msgstr "Echilibrat"
 
 msgid "Önerilen: Türkçede iyi, tahtada kabul edilir hızda"
-msgstr "Recommended: good in Turkish, acceptable speed on a board"
+msgstr "Recomandat: bun în turcă, viteză acceptabilă pe tablă"
 
 msgid "En iyi"
-msgstr "Best"
+msgstr "Cel mai bun"
 
 msgid "En doğru; güçlü işlemci ister, yavaş olabilir"
-msgstr "Most accurate; needs a strong processor and may be slow"
+msgstr "Cel mai exact; cere un procesor puternic și poate fi lent"
 
 msgid "Bilinmeyen model."
-msgstr "Unknown model."
+msgstr "Model necunoscut."
 
 msgid "Ev dizini bulunamadı."
-msgstr "Home folder not found."
+msgstr "Dosarul personal nu a fost găsit."
 
 msgid "İndirilemedi: {}"
 msgstr "Nu s-a putut descărca: {}"
 
 msgid "İndirme durduruldu."
-msgstr "Download stopped."
+msgstr "Descărcare oprită."
 
 msgid "İndirme kesildi: {}"
-msgstr "Download interrupted: {}"
+msgstr "Descărcare întreruptă: {}"
 
 msgid "Yazılamadı: {}"
-msgstr "Could not write: {}"
+msgstr "Nu s-a putut scrie: {}"
 
 msgid "İndirilen dosya bozuk (doğrulama tutmadı); yeniden deneyin."
-msgstr "The downloaded file is damaged (verification failed); try again."
+msgstr "Fișierul descărcat este deteriorat (verificarea a eșuat); încercați din nou."
 
 msgid "Bu bilgisayarın işlemcisi konuşmayı yazıya çevirmeyi desteklemiyor (AVX2 gerekli)."
-msgstr "This computer's processor doesn't support speech to text (AVX2 required)."
+msgstr "Procesorul acestui calculator nu permite transformarea vorbirii în text (este necesar AVX2)."
 
 msgid "Ses modeli indirilmemiş: Yapay Zekâ → Ayarlar."
-msgstr "No voice model downloaded: Artificial Intelligence → Settings."
+msgstr "Niciun model de voce descărcat: Inteligență artificială → Setări."
 
 msgid "Ses modeli yüklenemedi: {}"
-msgstr "Could not load the voice model: {}"
+msgstr "Modelul de voce nu a putut fi încărcat: {}"
 
 msgid "Durduruldu."
-msgstr "Stopped."
+msgstr "Oprit."
 
 msgid "Yazıya çevrilemedi: {}"
-msgstr "Could not turn it into text: {}"
+msgstr "Nu s-a putut transforma în text: {}"
 
 msgid "Özet"
 msgstr "Rezumat"
 
 msgid "Yazım ve dil düzeltmesi"
-msgstr "Spelling and language correction"
+msgstr "Corectare ortografică și lingvistică"
 
 msgid "Sadeleştirilmiş metin"
-msgstr "Simplified text"
+msgstr "Text simplificat"
 
 msgid "Genişletilmiş metin"
-msgstr "Expanded text"
+msgstr "Text extins"
 
 msgid "Çeviri ({})"
-msgstr "Translation ({})"
+msgstr "Traducere ({})"
 
 msgid "Devamı"
-msgstr "Continuation"
+msgstr "Continuare"
 
 msgid "Yanıtta sunu bulunamadı; yeniden deneyin."
-msgstr "No presentation was found in the answer; try again."
+msgstr "Nu s-a găsit nicio prezentare în răspuns; încercați din nou."
 
 msgid "Yanıt geçerli bir sunu değil; yeniden deneyin."
-msgstr "The answer is not a valid presentation; try again."
+msgstr "Răspunsul nu este o prezentare validă; încercați din nou."
 
 msgid "Yanıtta slayt yok; yeniden deneyin."
-msgstr "There are no slides in the answer; try again."
+msgstr "Răspunsul nu are diapozitive; încercați din nou."
 
 msgid "İngilizce"
-msgstr "English"
+msgstr "Engleză"
 
 msgid "Almanca"
-msgstr "German"
+msgstr "Germană"
 
 msgid "Fransızca"
-msgstr "French"
+msgstr "Franceză"
 
 msgid "Arapça"
-msgstr "Arabic"
+msgstr "Arabă"
 
 msgid "Rusça"
-msgstr "Russian"
+msgstr "Rusă"
 
 msgid "Türkçe"
-msgstr "Turkish"
+msgstr "Turcă"
 
 msgid "İmlece ekle"
-msgstr "Insert at the cursor"
+msgstr "Inserează la cursor"
 
 msgid "Altına ekle"
-msgstr "Insert below"
+msgstr "Inserează dedesubt"
 
 msgid "Hücreye koy"
-msgstr "Put in the cell"
+msgstr "Pune în celulă"
 
 msgid "Sunuyu oluştur"
-msgstr "Create the presentation"
+msgstr "Creează prezentarea"
 
 msgid "Notlara yaz"
-msgstr "Write to the notes"
+msgstr "Scrie în note"
 
 msgid "Silinemedi: {}"
-msgstr "Could not delete: {}"
+msgstr "Nu s-a putut șterge: {}"
 
 msgid "Hangi dile çevrilsin?"
-msgstr "Which language should it be translated into?"
+msgstr "În ce limbă se traduce?"
 
 msgid "Seçim yok: istek bütün belgeye uygulanır. Ne yapılsın?"
-msgstr "Nothing selected: the request applies to the whole document. What should be done?"
+msgstr "Fără selecție: cererea se aplică întregului document. Ce trebuie făcut?"
 
 msgid "Seçili metne ne yapılsın? Ör. “maddeler hâlinde yaz”, “5 soru çıkar”, “şiir gibi yaz”."
-msgstr "What should be done with the selected text? E.g. “write as bullet points”, “make 5 questions”, “write it as a poem”."
+msgstr "Ce trebuie făcut cu textul selectat? De ex. „scrie ca listă”, „pregătește 5 întrebări”, „scrie ca o poezie”."
 
 msgid "İmleçten önce metin yok: önce birkaç cümle yazın."
-msgstr "There is no text before the cursor: write a few sentences first."
+msgstr "Nu există text înaintea cursorului: scrieți întâi câteva propoziții."
 
 msgid "Belge boş."
-msgstr "The document is empty."
+msgstr "Documentul este gol."
 
 msgid "Belgeden sunu"
-msgstr "Presentation from document"
+msgstr "Prezentare din document"
 
 msgid "Belgenin içeriğinden yeni bir sunu hazırlanır ve yeni sekmede açılır. Kaç slayt olsun?"
-msgstr "A new presentation is prepared from the document and opened in a new tab. How many slides?"
+msgstr "Din conținutul documentului se pregătește o prezentare nouă, deschisă într-o filă nouă. Câte diapozitive?"
 
 msgid "Slayt sayısı"
-msgstr "Number of slides"
+msgstr "Numărul de diapozitive"
 
 msgid "Hazırla"
-msgstr "Prepare"
+msgstr "Pregătește"
 
 msgid "Konuyu ve sınıfı yazın. Ör. “6. sınıf: Hücre ve bölünmeler”."
-msgstr "Type the topic and the grade. E.g. “Grade 6: Cells and cell division”."
+msgstr "Scrieți subiectul și clasa. De ex. „Clasa a 6-a: celula și diviziunea ei”."
 
 msgid "Formül yaz ({})"
-msgstr "Write formula ({})"
+msgstr "Scrie formulă ({})"
 
 msgid "Ne hesaplansın? Ör. “B, C ve D sütunlarının ortalaması”, “ortalama 50 ve üstüyse Geçti, değilse Kaldı yaz”."
-msgstr "What should be calculated? E.g. “the average of columns B, C and D”, “write Pass if the average is 50 or more, otherwise Fail”."
+msgstr "Ce trebuie calculat? De ex. „media coloanelor B, C și D”, „scrie Promovat dacă media este cel puțin 50, altfel Respins”."
 
 msgid "Yaz"
-msgstr "Write"
+msgstr "Scrie"
 
 msgid "Bu slaytta yazı yok."
-msgstr "There is no text on this slide."
+msgstr "Pe acest diapozitiv nu există text."
 
 msgid "Önce metni seçin ya da imleci bir paragrafa koyun."
-msgstr "Select the text first or put the cursor in a paragraph."
+msgstr "Selectați întâi textul sau puneți cursorul într-un paragraf."
 
 msgid "Seçtiğiniz içerik {} sağlayıcısına ({}) gönderilecek ve okul ağının dışına çıkacak. Öğrencilere ait kişisel verileri (ad, not, T.C. kimlik numarası…) göndermeyin (KVKK). Yerel çalışmak için Ayarlar'dan Ollama ya da Okul sunucusu seçebilirsiniz. Bu soru bu sağlayıcı için bir kez sorulur."
-msgstr "The content you chose will be sent to the provider {} ({}) and leave the school network. Don't send students' personal data (name, grades, ID number…). To work locally you can choose Ollama or School server in Settings. This question is asked once for this provider."
+msgstr "Conținutul ales va fi trimis furnizorului {} ({}) și va ieși din rețeaua școlii. Nu trimiteți date personale ale elevilor (nume, note, număr de identitate…). Pentru a lucra local puteți alege Ollama sau Serverul școlii în Setări. Această întrebare se pune o singură dată pentru acest furnizor."
 
 msgid "Formül ({})"
-msgstr "Formula ({})"
+msgstr "Formulă ({})"
 
 msgid "Sunu taslağı"
-msgstr "Presentation draft"
+msgstr "Schița prezentării"
 
 msgid "Konuşmacı notu"
-msgstr "Speaker note"
+msgstr "Nota vorbitorului"
 
 msgid "Önceki istek sürüyor."
-msgstr "The previous request is still running."
+msgstr "Cererea anterioară este încă în curs."
 
 msgid "Slaytlar hazırlanıyor…"
-msgstr "Preparing slides…"
+msgstr "Se pregătesc diapozitivele…"
 
 msgid "Slaytlar hazırlanıyor… ({} slayt)"
-msgstr "Preparing slides… ({} slides)"
+msgstr "Se pregătesc diapozitivele… ({} diapozitive)"
 
 msgid "Yanıt boş geldi; yeniden deneyin."
-msgstr "The answer came back empty; try again."
+msgstr "Răspunsul a venit gol; încercați din nou."
 
 msgid "Formül {} hücresine konur; ilk satırı değiştirebilirsiniz."
-msgstr "The formula goes into cell {}; you can change the first line."
+msgstr "Formula se pune în celula {}; puteți modifica prima linie."
 
 msgid "{}\n\nYanıt:\n{}"
-msgstr "{}\n\nAnswer:\n{}"
+msgstr "{}\n\nRăspuns:\n{}"
 
 msgid "Yanıtta formül bulunamadı.\n\nYanıt:\n{}"
-msgstr "No formula was found in the answer.\n\nAnswer:\n{}"
+msgstr "Nu s-a găsit nicio formulă în răspuns.\n\nRăspuns:\n{}"
 
 msgid "{} slayt (başlık slaytıyla). “Sunuyu oluştur” yeni sekmede açar; konuşmacı notları da yazılır."
-msgstr "{} slides (with the title slide). “Create the presentation” opens it in a new tab; speaker notes are written too."
+msgstr "{} diapozitive (cu cel de titlu). „Creează prezentarea” o deschide într-o filă nouă; se scriu și notele vorbitorului."
 
 msgid "Metni pencerede düzeltebilirsiniz; eylem düzeltilmiş hâli kullanır."
-msgstr "You can correct the text in the window; the action uses the corrected version."
+msgstr "Puteți corecta textul în fereastră; acțiunea folosește varianta corectată."
 
 msgid "Panoya kopyalandı."
-msgstr "Copied to the clipboard."
+msgstr "Copiat în clipboard."
 
 msgid "Açık tablo: {}"
-msgstr "Open table: {}"
+msgstr "Foaie de calcul deschisă: {}"
 
 msgid "Açık sunu: {}"
-msgstr "Open presentation: {}"
+msgstr "Prezentare deschisă: {}"
 
 msgid "Açık belge: {}"
-msgstr "Open document: {}"
+msgstr "Document deschis: {}"
 
 msgid "hesap tablosu"
-msgstr "spreadsheet"
+msgstr "foaie de calcul"
 
 msgid "metin belgesi"
-msgstr "text document"
+msgstr "document text"
 
 msgid "Belgeye eklendi."
-msgstr "Added to the document."
+msgstr "Adăugat în document."
 
 msgid "Dikte için önce aşağıdan bir ses modeli indirin (bir kez; sonra internetsiz çalışır)."
-msgstr "For dictation, first download a voice model below (once; it then works without the internet)."
+msgstr "Pentru dictare descărcați întâi un model de voce de mai jos (o singură dată; apoi funcționează fără internet)."
 
 msgid "Dinliyorum… konuşun"
-msgstr "Listening… speak"
+msgstr "Ascult… vorbiți"
 
 msgid "Dinliyorum… {}:{}"
-msgstr "Listening… {}:{}"
+msgstr "Ascult… {}:{}"
 
 msgid "Ses duyulmadı. Mikrofon açık mı? Ses düzeyini Kontrol Merkezi'nden denetleyin."
-msgstr "No sound heard. Is the microphone on? Check the sound level in the Control Centre."
+msgstr "Nu s-a auzit nimic. Este pornit microfonul? Verificați nivelul sunetului în Centrul de control."
 
 msgid "Yazıya çevriliyor…"
-msgstr "Turning into text…"
+msgstr "Se transformă în text…"
 
 msgid "Yazıya çevriliyor… %{}"
-msgstr "Turning into text… {}%"
+msgstr "Se transformă în text… {}%"
 
 msgid "Konuşma anlaşılamadı; yeniden deneyin."
-msgstr "The speech could not be understood; try again."
+msgstr "Vorbirea nu a fost înțeleasă; încercați din nou."
 
 msgid "Ollama'da model yok. Terminalde: ollama pull qwen3:8b"
-msgstr "No model in Ollama. In a terminal: ollama pull qwen3:8b"
+msgstr "Niciun model în Ollama. Într-un terminal: ollama pull qwen3:8b"
 
 msgid "Sağlayıcı model listesi vermedi; adı elle yazın."
-msgstr "The provider gave no model list; type the name yourself."
+msgstr "Furnizorul nu a dat o listă de modele; scrieți numele manual."
 
 msgid "{} model bulundu; birine dokunun."
-msgstr "{} models found; touch one."
+msgstr "{} modele găsite; atingeți unul."
 
 msgid "Bağlantı tamam ({} sn): “{}”"
-msgstr "Connection OK ({} s): “{}”"
+msgstr "Conexiune reușită ({} s): „{}”"
 
 msgid "Adres boş olamaz."
-msgstr "The address can't be empty."
+msgstr "Adresa nu poate fi goală."
 
 msgid "Bu sağlayıcı için API anahtarı gerekli."
-msgstr "This provider needs an API key."
+msgstr "Acest furnizor are nevoie de o cheie API."
 
 msgid "Yapay zekâ ayarları kaydedildi."
-msgstr "Artificial intelligence settings saved."
+msgstr "Setările inteligenței artificiale au fost salvate."
 
 msgid "{} ses modeli indiriliyor…"
-msgstr "Downloading the {} voice model…"
+msgstr "Se descarcă modelul de voce {}…"
 
 msgid "Ses modeli indirildi: Dikte hazır."
-msgstr "Voice model downloaded: Dictation is ready."
+msgstr "Model de voce descărcat: dictarea este gata."
 
 msgid "zaman aşımı"
 msgstr "timp expirat"
 
 msgid "bağlantı reddedildi (hizmet çalışıyor mu?)"
-msgstr "connection refused (is the service running?)"
+msgstr "conexiune refuzată (funcționează serviciul?)"
 
 msgid "adres bulunamadı"
-msgstr "address not found"
+msgstr "adresa nu a fost găsită"
 
 msgid "Ollama'ya bağlanılamadı ({}). Ollama kurulu ve açık mı?"
-msgstr "Could not connect to Ollama ({}). Is Ollama installed and running?"
+msgstr "Nu s-a putut face conexiunea la Ollama ({}). Este Ollama instalat și pornit?"
 
 msgid "{} sağlayıcısına bağlanılamadı: {}"
-msgstr "Could not connect to the provider {}: {}"
+msgstr "Nu s-a putut face conexiunea la furnizorul {}: {}"
 
 msgid "Anahtar geçersiz ya da yetkisiz (HTTP {}): {}"
-msgstr "The key is invalid or not authorised (HTTP {}): {}"
+msgstr "Cheia nu este validă sau nu are drepturi (HTTP {}): {}"
 
 msgid "Bulunamadı (HTTP 404): {}"
-msgstr "Not found (HTTP 404): {}"
+msgstr "Negăsit (HTTP 404): {}"
 
 msgid "Sağlayıcı çok fazla istek dedi (HTTP 429): {}"
-msgstr "The provider said too many requests (HTTP 429): {}"
+msgstr "Furnizorul semnalează prea multe cereri (HTTP 429): {}"
 
 msgid "{} için API anahtarı gerekli: Yapay Zekâ → Ayarlar."
-msgstr "{} needs an API key: Artificial Intelligence → Settings."
+msgstr "{} are nevoie de o cheie API: Inteligență artificială → Setări."
 
 msgid "Model seçilmedi: Yapay Zekâ → Ayarlar → “Modelleri getir”."
-msgstr "No model chosen: Artificial Intelligence → Settings → “Get models”."
+msgstr "Niciun model ales: Inteligență artificială → Setări → „Obține modelele”."
 
 msgid "Ollama'da “{}” modeli yok. Terminalde: ollama pull {}"
-msgstr "There is no “{}” model in Ollama. In a terminal: ollama pull {}"
+msgstr "Nu există modelul „{}” în Ollama. Într-un terminal: ollama pull {}"
 
 msgid "Yanıt okunamadı: {}"
-msgstr "Could not read the answer: {}"
+msgstr "Răspunsul nu a putut fi citit: {}"
 
 msgid "Okul sunucusu meşgul ya da model yükleniyor; biraz sonra yeniden deneyin."
-msgstr "The school server is busy or the model is loading; try again shortly."
+msgstr "Serverul școlii este ocupat sau modelul se încarcă; încercați din nou puțin mai târziu."
 
 msgid "Yanıt anlaşılamadı."
-msgstr "The answer could not be understood."
+msgstr "Răspunsul nu a fost înțeles."
 
 msgid "Yanıtta metin yok."
-msgstr "There is no text in the answer."
+msgstr "Răspunsul nu conține text."
 
 msgid "Claude bu isteği yanıtlamadı (güvenlik reddi)."
-msgstr "Claude did not answer this request (safety refusal)."
+msgstr "Claude nu a răspuns la această cerere (refuz de siguranță)."
 
 msgid "Claude hatası"
-msgstr "Claude error"
+msgstr "Eroare Claude"
 
 msgid "Model listesi anlaşılamadı."
-msgstr "The model list could not be understood."
+msgstr "Lista de modele nu a fost înțeleasă."
 
 msgid "Kayıt aracı bulunamadı (pw-record, parecord ya da arecord)."
-msgstr "No recording tool found (pw-record, parecord or arecord)."
+msgstr "Niciun instrument de înregistrare găsit (pw-record, parecord sau arecord)."
 
 msgid "{} kayda başlayamadı (mikrofon bağlı mı?)."
-msgstr "{} could not start recording (is a microphone connected?)."
+msgstr "{} nu a putut începe înregistrarea (este conectat un microfon?)."
 
 msgid "{} çalıştırılamadı: {}"
 msgstr "{} nu a putut fi rulat: {}"
@@ -5868,16 +5937,16 @@ msgid "Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri."
 msgstr "Software liber: GNU GPL 3.0 sau ulterioară."
 
 msgid "Kelime İşlemci"
-msgstr "Word Processor"
+msgstr "Procesor de texte"
 
 msgid "Belge yaz ve düzenle"
-msgstr "Write and edit documents"
+msgstr "Scrieți și editați documente"
 
 msgid "Yeni metin belgesi"
-msgstr "New text document"
+msgstr "Document text nou"
 
 msgid "Yeni hesap tablosu"
-msgstr "New spreadsheet"
+msgstr "Foaie de calcul nouă"
 
 msgid "Yeni sunum"
-msgstr "New presentation"
+msgstr "Prezentare nouă"

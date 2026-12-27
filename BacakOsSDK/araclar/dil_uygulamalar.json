@@ -444,6 +444,7 @@
   ]
  },
  "tahta": {
+  "ek": ["%{}", "kuzey", "kuzeye", "statik", "kinetik", "sabit", "ters", "normal", "evre", "yedigen", "sekizgen", "deniz"],
   "dizin": "tahta",
   "po": "tahta",
   "kaynak": [
@@ -473,6 +474,7 @@
   "tur": "bacak_dil"
  },
  "gunessistemi": {
+  "ek": ["yok", "bilinmiyor", "evet", "durduruldu", "Dokunmatik tahtalar için etkileşimli 3B Güneş Sistemi modeli."],
   "dizin": "gunessistemi",
   "po": "gunessistemi",
   "kaynak": [
@@ -503,6 +505,7 @@
   "tur": "bacak_dil"
  },
  "vucut": {
+  "ek": ["saydam", "Dokunmatik tahtalar için etkileşimli 3B anatomi atlası."],
   "dizin": "vucut",
   "po": "vucut",
   "kaynak": [

@@ -3,103 +3,103 @@ msgstr "Content-Type: text/plain; charset=UTF-8\n"
 "Language: ko\n"
 
 msgid "{} ({} kayıt)"
-msgstr "{} (entries: {})"
+msgstr "{} (항목: {})"
 
 msgid "Yapıldı"
-msgstr "Done"
+msgstr "완료함"
 
 msgid "Pzt"
-msgstr "Mon"
+msgstr "월"
 
 msgid "Sal"
-msgstr "Tue"
+msgstr "화"
 
 msgid "Çar"
-msgstr "Wed"
+msgstr "수"
 
 msgid "Per"
-msgstr "Thu"
+msgstr "목"
 
 msgid "Cum"
-msgstr "Fri"
+msgstr "금"
 
 msgid "Cmt"
-msgstr "Sat"
+msgstr "토"
 
 msgid "Paz"
-msgstr "Sun"
+msgstr "일"
 
 msgid "Önceki ay"
-msgstr "Previous month"
+msgstr "이전 달"
 
 msgid "Bugün"
-msgstr "Today"
+msgstr "오늘"
 
 msgid "Sonraki ay"
-msgstr "Next month"
+msgstr "다음 달"
 
 msgid "Gün"
-msgstr "Day"
+msgstr "일"
 
 msgid "Yaklaşan"
-msgstr "Upcoming"
+msgstr "다가오는 일정"
 
 msgid "Önümüzdeki 30 günde kayıt yok."
-msgstr "No entries in the next 30 days."
+msgstr "앞으로 30일 동안 일정이 없습니다."
 
 msgid "Bu günde kayıt yok."
-msgstr "No entries on this day."
+msgstr "이 날에는 일정이 없습니다."
 
 msgid "Kapat"
 msgstr "닫기"
 
 msgid "Belge yap"
-msgstr "Make document"
+msgstr "문서 만들기"
 
 msgid "Yeni kayıt"
-msgstr "New entry"
+msgstr "새 일정"
 
 msgid "15 dakika geri"
-msgstr "15 minutes earlier"
+msgstr "15분 앞으로"
 
 msgid "15 dakika ileri"
-msgstr "15 minutes later"
+msgstr "15분 뒤로"
 
 msgid "Kaydı düzenle"
-msgstr "Edit entry"
+msgstr "일정 편집"
 
 msgid "Ne yapılacak?"
-msgstr "What needs doing?"
+msgstr "무엇을 해야 하나요?"
 
 msgid "İlk gün"
-msgstr "First day"
+msgstr "첫날"
 
 msgid "Önceki gün"
-msgstr "Previous day"
+msgstr "전날"
 
 msgid "Sonraki gün"
-msgstr "Next day"
+msgstr "다음 날"
 
 msgid "Başlangıç"
-msgstr "Start"
+msgstr "시작"
 
 msgid "Tüm gün"
-msgstr "All day"
+msgstr "종일"
 
 msgid "Bitiş"
-msgstr "End"
+msgstr "종료"
 
 msgid "Yok"
 msgstr "없음"
 
 msgid "Yineleme"
-msgstr "Repeat"
+msgstr "반복"
 
 msgid "Hatırlatma (Yazıt açıkken)"
-msgstr "Reminder (while Yazıt is open)"
+msgstr "알림 (Yazıt이 열려 있는 동안)"
 
 msgid "Not"
-msgstr "Note"
+msgstr "메모"
 
 msgid "Sil"
 msgstr "삭제"
@@ -111,31 +111,31 @@ msgid "Kaydet"
 msgstr "저장"
 
 msgid "Kayıt silinsin mi?"
-msgstr "Delete this entry?"
+msgstr "이 일정을 삭제할까요?"
 
 msgid "Yalnız bu gün"
-msgstr "Only this day"
+msgstr "이 날만"
 
 msgid "Bu gün ve sonrası"
-msgstr "This day and later"
+msgstr "이 날부터 이후 모두"
 
 msgid "Bütün yinelemeler"
-msgstr "All repeats"
+msgstr "모든 반복"
 
 msgid "Hatırlatma"
-msgstr "Reminder"
+msgstr "알림"
 
 msgid "ve {} kayıt daha"
-msgstr "and {} more"
+msgstr "외 {}개"
 
 msgid "Ajandayı aç"
-msgstr "Open planner"
+msgstr "일정표 열기"
 
 msgid "Tamam"
 msgstr "확인"
 
 msgid "Ajanda — Yazıt"
-msgstr "Planner — Yazıt"
+msgstr "일정표 — Yazıt"
 
 msgid "Yazıt"
 msgstr "Yazıt"
@@ -1275,10 +1275,10 @@ msgid "Ders sunusu, slayt (PPTX, ODP)"
 msgstr "수업 프레젠테이션, 슬라이드 (PPTX, ODP)"
 
 msgid "Ajanda"
-msgstr "Planner"
+msgstr "일정표"
 
 msgid "Günlük işler, hatırlatmalar"
-msgstr "Daily tasks, reminders"
+msgstr "하루 할 일, 알림"
 
 msgid "Şablondan başla"
 msgstr "서식 파일로 시작"
@@ -1697,6 +1697,15 @@ msgstr "날아가기"
 msgid "Uzaklaş"
 msgstr "축소"
 
+msgid "{} sn"
+msgstr "{}초"
+
+msgid "{},{} sn"
+msgstr "{},{}초"
+
+msgid "{},{}{} sn"
+msgstr "{},{}{}초"
+
 msgid "Geçişler"
 msgstr "전환"
 
@@ -1707,7 +1716,7 @@ msgid "Slayt Gösterisi"
 msgstr "슬라이드 쇼"
 
 msgid "Grafik"
-msgstr "그래픽"
+msgstr "차트"
 
 msgid "Medya"
 msgstr "미디어"
@@ -2397,157 +2406,157 @@ msgid "Çizimi sil"
 msgstr "그림 삭제"
 
 msgid "Seçili grafiği ya da resmi sil (Delete)"
-msgstr "Delete the selected chart or picture (Delete)"
+msgstr "선택한 차트나 그림 삭제 (Delete)"
 
 msgid "Önizleme, yazıcı, PDF (Ctrl+P)"
-msgstr "Preview, printer, PDF (Ctrl+P)"
+msgstr "미리 보기, 프린터, PDF (Ctrl+P)"
 
 msgid "Kenarlar ▾"
-msgstr "Margins ▾"
+msgstr "여백 ▾"
 
 msgid "Kâğıt ▾"
-msgstr "Paper ▾"
+msgstr "용지 ▾"
 
 msgid "Ölçek ve sayfaya sığdırma"
-msgstr "Scale and fit to page"
+msgstr "배율 및 페이지에 맞춤"
 
 msgid "Yazdırma alanı"
-msgstr "Print area"
+msgstr "인쇄 영역"
 
 msgid "Seçimi yazdırma alanı yap (tek hücrede kaldırır)"
-msgstr "Make the selection the print area (a single cell removes it)"
+msgstr "선택 영역을 인쇄 영역으로 지정 (셀 하나면 해제)"
 
 msgid "Başlıkları yinele"
-msgstr "Repeat headings"
+msgstr "머리글 반복"
 
 msgid "Seçili satırlar her sayfada basılır"
-msgstr "The selected rows are printed on every page"
+msgstr "선택한 행을 모든 페이지에 인쇄"
 
 msgid "Kılavuzu yazdır"
-msgstr "Print gridlines"
+msgstr "눈금선 인쇄"
 
 msgid "Yatay ortala"
-msgstr "Centre horizontally"
+msgstr "가로 가운데"
 
 msgid "Tabloyu sayfada ortala"
-msgstr "Centre the table on the page"
+msgstr "표를 페이지 가운데에 맞춤"
 
 msgid "Üst bilgi ▾"
-msgstr "Header ▾"
+msgstr "머리글 ▾"
 
 msgid "Alt bilgi ▾"
-msgstr "Footer ▾"
+msgstr "바닥글 ▾"
 
 msgid "Süz"
-msgstr "Filter"
+msgstr "필터"
 
 msgid "Başlık satırına süzgeç düğmeleri koy / kaldır"
-msgstr "Add/remove filter buttons on the header row"
+msgstr "머리글 행에 필터 단추 넣기 / 빼기"
 
 msgid "Süzgeci temizle"
-msgstr "Clear filter"
+msgstr "필터 지우기"
 
 msgid "Tüm satırları yeniden göster"
-msgstr "Show all rows again"
+msgstr "모든 행 다시 표시"
 
 msgid "Veri doğrulama"
-msgstr "Data validation"
+msgstr "데이터 유효성 검사"
 
 msgid "Seçime izin verilen değerleri belirle"
-msgstr "Set the values allowed in the selection"
+msgstr "선택 영역에 허용할 값 지정"
 
 msgid "Geçersizleri işaretle"
-msgstr "Mark invalid"
+msgstr "잘못된 값 표시"
 
 msgid "Kurala uymayan hücreleri daire içine al"
-msgstr "Circle the cells that break the rule"
+msgstr "규칙에 맞지 않는 셀에 동그라미"
 
 msgid "Hedef ara"
-msgstr "Goal seek"
+msgstr "목표값 찾기"
 
 msgid "Formülün istenen sonucu vermesi için giriş değerini bul"
-msgstr "Find the input value that gives the wanted formula result"
+msgstr "수식이 원하는 결과를 내는 입력값 찾기"
 
 msgid "Pivot tablo"
-msgstr "Pivot table"
+msgstr "피벗 테이블"
 
 msgid "Seçili veriyi özetle (pivot içindeyken düzenler)"
-msgstr "Summarise the selected data (edits when inside a pivot)"
+msgstr "선택한 데이터 요약 (피벗 안에서는 편집)"
 
 msgid "Pivotları yenile"
-msgstr "Refresh pivots"
+msgstr "피벗 새로 고침"
 
 msgid "Kaynak verideki değişiklikleri pivot tablolara yansıt"
-msgstr "Bring changes in the source data into the pivot tables"
+msgstr "원본 데이터의 변경 내용을 피벗 테이블에 반영"
 
 msgid "Satırları gizle"
-msgstr "Hide rows"
+msgstr "행 숨기기"
 
 msgid "Satırları göster"
-msgstr "Show rows"
+msgstr "행 표시"
 
 msgid "Seçimdeki gizli satırları aç"
-msgstr "Show the hidden rows in the selection"
+msgstr "선택 영역의 숨은 행 표시"
 
 msgid "Sütunları gizle"
-msgstr "Hide columns"
+msgstr "열 숨기기"
 
 msgid "Sütunları göster"
-msgstr "Show columns"
+msgstr "열 표시"
 
 msgid "Seçimdeki gizli sütunları aç"
-msgstr "Show the hidden columns in the selection"
+msgstr "선택 영역의 숨은 열 표시"
 
 msgid "Kılavuz çizgileri"
-msgstr "Gridlines"
+msgstr "눈금선"
 
 msgid "Sütunu sığdır"
-msgstr "Fit column"
+msgstr "열 너비 맞춤"
 
 msgid "Seçili sütunları içeriğe göre genişlet"
-msgstr "Widen the selected columns to fit their content"
+msgstr "선택한 열을 내용에 맞게 넓히기"
 
 msgid "Vazgeç (Esc)"
-msgstr "Cancel (Esc)"
+msgstr "취소 (Esc)"
 
 msgid "Tamam (Enter)"
-msgstr "OK (Enter)"
+msgstr "확인 (Enter)"
 
 msgid "Yeni sayfa"
-msgstr "New sheet"
+msgstr "새 시트"
 
 msgid "Sayı"
-msgstr "Number"
+msgstr "숫자"
 
 msgid "Tam sayı"
-msgstr "Whole number"
+msgstr "정수"
 
 msgid "Kısa tarih"
-msgstr "Short date"
+msgstr "짧은 날짜"
 
 msgid "Uzun tarih"
-msgstr "Long date"
+msgstr "긴 날짜"
 
 msgid "4 Aralık 2026 Cuma"
-msgstr "Friday, 4 December 2026"
+msgstr "2026년 12월 4일 금요일"
 
 msgid "Saat"
-msgstr "Time"
+msgstr "시간"
 
 msgid "Bilimsel"
-msgstr "Scientific"
+msgstr "지수"
 
 msgid "Tüm kenarlıklar"
-msgstr "All borders"
+msgstr "모든 테두리"
 
 msgid "Kalın dış kenarlık"
-msgstr "Thick outer border"
+msgstr "굵은 바깥쪽 테두리"
 
 msgid "Kalın alt kenarlık"
-msgstr "Thick bottom border"
+msgstr "굵은 아래쪽 테두리"
 
 msgid "Çift alt (toplam satırı)"
-msgstr "Double bottom (total row)"
+msgstr "아래쪽 이중 (합계 행)"
 
 msgid "TOPLA"
 msgstr "SUM"
@@ -2556,880 +2565,874 @@ msgid "ORTALAMA"
 msgstr "AVERAGE"
 
 msgid "Say"
-msgstr "Count"
+msgstr "개수"
 
 msgid "BAĞ_DEĞ_SAY"
 msgstr "COUNT"
 
 msgid "En büyük"
-msgstr "Largest"
+msgstr "최댓값"
 
 msgid "MAK"
 msgstr "MAX"
 
 msgid "En küçük"
-msgstr "Smallest"
+msgstr "최솟값"
 
 msgid "MİN"
 msgstr "MIN"
 
 msgid "Aşağı doldur"
-msgstr "Fill down"
+msgstr "아래로 채우기"
 
 msgid "Sağa doldur"
-msgstr "Fill right"
+msgstr "오른쪽으로 채우기"
 
 msgid "Seri doldur (1, 2, 3…)"
-msgstr "Fill series (1, 2, 3…)"
+msgstr "연속 채우기 (1, 2, 3…)"
 
 msgid "İçeriği temizle"
-msgstr "Clear contents"
+msgstr "내용 지우기"
 
 msgid "Delete"
 msgstr "Delete"
 
 msgid "Tümünü temizle"
-msgstr "Clear all"
+msgstr "모두 지우기"
 
 msgid "Normal (1,9 / 1,8 cm)"
-msgstr "Normal (1.9 / 1.8 cm)"
+msgstr "보통 (1.9 / 1.8 cm)"
 
 msgid "Dar (0,6 / 1,9 cm)"
-msgstr "Narrow (0.6 / 1.9 cm)"
+msgstr "좁게 (0.6 / 1.9 cm)"
 
 msgid "Geniş (2,5 cm)"
-msgstr "Wide (2.5 cm)"
+msgstr "넓게 (2.5 cm)"
 
 msgid "Sayfayı tek sayfaya sığdır"
-msgstr "Fit the sheet on one page"
+msgstr "시트를 한 페이지에 맞춤"
 
 msgid "Tüm sütunları bir sayfaya sığdır"
-msgstr "Fit all columns on one page"
+msgstr "모든 열을 한 페이지에 맞춤"
 
 msgid "Tüm satırları bir sayfaya sığdır"
-msgstr "Fit all rows on one page"
+msgstr "모든 행을 한 페이지에 맞춤"
 
 msgid "Sayfa 1 / 3"
-msgstr "Page 1 / 3"
+msgstr "1 / 3 페이지"
 
 msgid "Sayfa adı"
-msgstr "Sheet name"
+msgstr "시트 이름"
 
 msgid "Sayfa adı · tarih"
-msgstr "Sheet name · date"
+msgstr "시트 이름 · 날짜"
 
 msgid "Dosya adı · sayfa no"
-msgstr "File name · page no."
+msgstr "파일 이름 · 페이지 번호"
 
 msgid "A → Z sırala"
-msgstr "Sort A → Z"
+msgstr "A → Z 정렬"
 
 msgid "Z → A sırala"
-msgstr "Sort Z → A"
+msgstr "Z → A 정렬"
 
 msgid "(Tümünü seç)"
-msgstr "(Select all)"
+msgstr "(모두 선택)"
 
 msgid "Yeniden adlandır"
 msgstr "이름 바꾸기"
 
 msgid "Sola taşı"
-msgstr "Move left"
+msgstr "왼쪽으로 이동"
 
 msgid "Sağa taşı"
-msgstr "Move right"
+msgstr "오른쪽으로 이동"
 
 msgid "Sayfayı sil"
-msgstr "Delete sheet"
+msgstr "시트 삭제"
 
 msgid "Değerler"
-msgstr "Values"
+msgstr "값"
 
 msgid "Bütün kitap"
-msgstr "Whole workbook"
+msgstr "통합 문서 전체"
 
 msgid "Tüm hücre"
-msgstr "Entire cell"
+msgstr "셀 전체"
 
 msgid "Mini grafiği düzenle"
-msgstr "Edit sparkline"
+msgstr "스파크라인 편집"
 
 msgid "Mini grafik ekle"
-msgstr "Insert sparkline"
+msgstr "스파크라인 삽입"
 
 msgid "Değişiklik bu gruptaki bütün mini grafiklere uygulanır."
-msgstr "The change applies to all sparklines in this group."
+msgstr "변경 내용은 이 그룹의 모든 스파크라인에 적용됩니다."
 
 msgid "Her konum hücresine verinin bir satırı (ya da sütunu) çizilir."
-msgstr "One row (or column) of the data is drawn in each location cell."
+msgstr "위치 셀마다 데이터의 한 행(또는 열)이 그려집니다."
 
 msgid "Veri aralığı"
-msgstr "Data range"
+msgstr "데이터 범위"
 
 msgid "ör. B2:F7"
-msgstr "e.g. B2:F7"
+msgstr "예: B2:F7"
 
 msgid "Konum (mini grafiklerin hücreleri)"
-msgstr "Location (the cells of the sparklines)"
+msgstr "위치 (스파크라인 셀)"
 
 msgid "ör. G2:G7"
-msgstr "e.g. G2:G7"
+msgstr "예: G2:G7"
 
 msgid "Vurgulanacak noktalar"
-msgstr "Points to highlight"
+msgstr "강조할 점"
 
 msgid "En yüksek"
-msgstr "Highest"
+msgstr "가장 높은 점"
 
 msgid "En düşük"
-msgstr "Lowest"
+msgstr "가장 낮은 점"
 
 msgid "Negatif"
-msgstr "Negative"
+msgstr "음수"
 
 msgid "İlk"
-msgstr "First"
+msgstr "첫 점"
 
 msgid "Son"
-msgstr "Last"
+msgstr "마지막 점"
 
 msgid "Bütün noktalar"
-msgstr "All points"
+msgstr "모든 점"
 
 msgid "Grubu kaldır"
-msgstr "Remove the group"
+msgstr "그룹 제거"
 
 msgid "Seçimdekileri kaldır"
-msgstr "Remove those in the selection"
+msgstr "선택 영역의 항목 제거"
 
 msgid "Yorumu düzenle — "
-msgstr "Edit comment — "
+msgstr "메모 편집 — "
 
 msgid "Yorum ekle — "
-msgstr "Add comment — "
+msgstr "메모 추가 — "
 
 msgid "Yorumunuzu yazın"
-msgstr "Type your comment"
+msgstr "메모를 입력하세요"
 
 msgid "Formül hücresinin istenen değeri vermesi için değişecek hücrenin değeri bulunur."
-msgstr "Finds the value of the changing cell that makes the formula cell give the wanted value."
+msgstr "수식 셀이 원하는 값을 내도록 바꿀 셀의 값을 찾습니다."
 
 msgid "Formül hücresi"
-msgstr "Formula cell"
+msgstr "수식 셀"
 
 msgid "ör. C10"
-msgstr "e.g. C10"
+msgstr "예: C10"
 
 msgid "İstenen değer"
-msgstr "Wanted value"
+msgstr "원하는 값"
 
 msgid "ör. 85"
-msgstr "e.g. 85"
+msgstr "예: 85"
 
 msgid "Değişecek hücre"
-msgstr "Changing cell"
+msgstr "바꿀 셀"
 
 msgid "ör. B4"
-msgstr "e.g. B4"
+msgstr "예: B4"
 
 msgid "Tanımlı adlar"
-msgstr "Defined names"
+msgstr "정의된 이름"
 
 msgid "Formüllerde başvuru yerine ad kullanılabilir: =TOPLA(Notlar). Ad kutusuna yeni bir ad yazmak da seçimi o adla tanımlar."
-msgstr "A name can be used in formulas instead of a reference: =SUM(Grades). Typing a new name in the name box also gives the selection that name."
+msgstr "수식에서 참조 대신 이름을 쓸 수 있습니다: =SUM(점수). 이름 상자에 새 이름을 입력해도 선택 영역에 그 이름이 지정됩니다."
 
 msgid "Başvuru (=Sayfa1!$A$1:$A$10)"
-msgstr "Reference (=Sheet1!$A$1:$A$10)"
+msgstr "참조 (=Sheet1!$A$1:$A$10)"
 
 msgid "Yalnız bu sayfa"
-msgstr "This sheet only"
+msgstr "이 시트만"
 
 msgid "Güncelle"
 msgstr "업데이트"
 
 msgid "Henüz tanımlı ad yok."
-msgstr "No defined names yet."
+msgstr "아직 정의된 이름이 없습니다."
 
 msgid "Git"
-msgstr "Go"
+msgstr "이동"
 
 msgid "Veri doğrulama · {}"
-msgstr "Data validation · {}"
+msgstr "데이터 유효성 검사 · {}"
 
 msgid "İzin verilen"
-msgstr "Allowed"
+msgstr "허용"
 
 msgid "Her değer"
-msgstr "Any value"
+msgstr "모든 값"
 
 msgid "Ondalık"
-msgstr "Decimal"
+msgstr "소수"
 
 msgid "Liste"
-msgstr "List"
+msgstr "목록"
 
 msgid "Metin uzunluğu"
-msgstr "Text length"
+msgstr "텍스트 길이"
 
 msgid "Özel"
-msgstr "Custom"
+msgstr "사용자 지정"
 
 msgid "arasında"
-msgstr "between"
+msgstr "사이에 있음"
 
 msgid "arasında değil"
-msgstr "not between"
+msgstr "사이에 없음"
 
 msgid "eşit"
-msgstr "equal to"
+msgstr "같음"
 
 msgid "eşit değil"
-msgstr "not equal to"
+msgstr "같지 않음"
 
 msgid "büyük"
-msgstr "greater than"
+msgstr "보다 큼"
 
 msgid "küçük"
-msgstr "less than"
+msgstr "보다 작음"
 
 msgid "büyük/eşit"
-msgstr "greater than or equal"
+msgstr "크거나 같음"
 
 msgid "küçük/eşit"
-msgstr "less than or equal"
+msgstr "작거나 같음"
 
 msgid "Kaynak: değerleri ; ile ayırın ya da aralık girin (=$A$1:$A$10)"
-msgstr "Source: separate the values with ; or enter a range (=$A$1:$A$10)"
+msgstr "원본: 값을 ;로 구분하거나 범위를 입력하세요 (=$A$1:$A$10)"
 
 msgid "Formül (DOĞRU olan değerler kabul edilir), ör. =A1>0"
-msgstr "Formula (values that give TRUE are accepted), e.g. =A1>0"
+msgstr "수식 (TRUE가 되는 값만 허용), 예: =A1>0"
 
 msgid "Değer"
-msgstr "Value"
+msgstr "값"
 
 msgid " (gg.aa.yyyy ya da =formül)"
-msgstr " (dd.mm.yyyy or =formula)"
+msgstr " (dd.mm.yyyy 또는 =수식)"
 
 msgid " (ss:dd ya da =formül)"
-msgstr " (hh:mm or =formula)"
+msgstr " (hh:mm 또는 =수식)"
 
 msgid " (sayı ya da =formül)"
-msgstr " (number or =formula)"
+msgstr " (숫자 또는 =수식)"
 
 msgid "Boş hücrelere izin ver"
-msgstr "Allow empty cells"
+msgstr "빈 셀 허용"
 
 msgid "Açılır liste göster"
-msgstr "Show drop-down list"
+msgstr "드롭다운 목록 표시"
 
 msgid "Giriş iletisi (hücre seçilince gösterilir)"
-msgstr "Input message (shown when the cell is selected)"
+msgstr "입력 메시지 (셀을 선택하면 표시)"
 
 msgid "İleti"
-msgstr "Message"
+msgstr "메시지"
 
 msgid "Hata uyarısı (kurala uymayan değer girilince)"
-msgstr "Error alert (when a value that breaks the rule is entered)"
+msgstr "오류 경고 (규칙에 맞지 않는 값을 입력할 때)"
 
 msgid "Durdur"
-msgstr "Stop"
+msgstr "중지"
 
 msgid "Uyarı"
-msgstr "Warning"
+msgstr "경고"
 
 msgid "Bilgi"
-msgstr "Information"
+msgstr "정보"
 
 msgid "İleti (boşsa kural açıklanır)"
-msgstr "Message (if empty, the rule is explained)"
+msgstr "메시지 (비워 두면 규칙을 설명)"
 
 msgid "Pivot tabloyu düzenle"
-msgstr "Edit pivot table"
+msgstr "피벗 테이블 편집"
 
 msgid "Kaynak: {} · Satır ve sütun alanları gruplar, değer alanları özetlenir. Özetleme işlevini değiştirmek için değer düğmesindeki ada dokunun."
-msgstr "Source: {} · Row and column fields group, value fields are summarised. Touch the name on the value button to change the summary function."
+msgstr "원본: {} · 행과 열 필드는 묶고, 값 필드는 요약합니다. 요약 함수를 바꾸려면 값 단추의 이름을 터치하세요."
 
 msgid "Satır {}"
-msgstr "Row {}"
+msgstr "행 {}"
 
 msgid "Satır"
-msgstr "Row"
+msgstr "행"
 
 msgid "Sayfanın adı"
-msgstr "Name of the sheet"
+msgstr "이 시트의 이름"
 
 msgid "Önceki yıl"
-msgstr "Previous year"
+msgstr "이전 해"
 
 msgid "Sonraki yıl"
-msgstr "Next year"
+msgstr "다음 해"
 
 msgid "Yıl"
-msgstr "Year"
+msgstr "연도"
 
 msgid "Not yeri"
-msgstr "Space for notes"
+msgstr "메모할 자리"
 
 msgid "Ayı tablo ekle"
-msgstr "Insert month as table"
+msgstr "한 달을 표로 삽입"
 
 msgid "Aylık takvim"
-msgstr "Monthly calendar"
+msgstr "월간 달력"
 
 msgid "Yıllık takvim"
-msgstr "Yearly calendar"
+msgstr "연간 달력"
 
 msgid "Tarihi yaz"
-msgstr "Write the date"
+msgstr "날짜 쓰기"
 
 msgid "Bitti"
-msgstr "Done"
+msgstr "완료"
 
 msgid "Dikte"
-msgstr "Dictation"
+msgstr "받아쓰기"
 
 msgid "Konuşun, yazıya çevrilsin (ses bu bilgisayarda işlenir, dışarı gönderilmez)"
-msgstr "Speak and it is typed (sound is processed on this computer, not sent out)"
+msgstr "말하면 글로 바뀝니다 (소리는 이 컴퓨터에서 처리되며 밖으로 보내지 않음)"
 
 msgid "Özetle"
-msgstr "Summarise"
+msgstr "요약"
 
 msgid "Seçimi (seçim yoksa belgeyi) özetle"
-msgstr "Summarise the selection (or the document if nothing is selected)"
+msgstr "선택 영역 요약 (선택이 없으면 문서 전체)"
 
 msgid "Düzelt"
-msgstr "Correct"
+msgstr "교정"
 
 msgid "Yazım, noktalama ve dil bilgisi düzeltmesi"
-msgstr "Correct spelling, punctuation and grammar"
+msgstr "맞춤법, 문장 부호, 문법 교정"
 
 msgid "Sadeleştir"
-msgstr "Simplify"
+msgstr "쉽게 바꾸기"
 
 msgid "Öğrencinin anlayacağı dille yeniden yaz"
-msgstr "Rewrite in language students understand"
+msgstr "학생이 이해할 수 있는 말로 다시 쓰기"
 
 msgid "Genişlet"
-msgstr "Expand"
+msgstr "늘려 쓰기"
 
 msgid "Konuyu açarak uzat"
-msgstr "Lengthen by developing the topic"
+msgstr "주제를 풀어 길게 쓰기"
 
 msgid "Resmî dil"
-msgstr "Formal language"
+msgstr "공식 문체"
 
 msgid "Resmî yazışma üslubuna çevir"
-msgstr "Turn into formal correspondence style"
+msgstr "공문서 문체로 바꾸기"
 
 msgid "Çevir"
-msgstr "Translate"
+msgstr "번역"
 
 msgid "Başka bir dile çevir"
-msgstr "Translate into another language"
+msgstr "다른 언어로 번역"
 
 msgid "Devam et"
 msgstr "계속"
 
 msgid "İmleçten önceki metnin devamını yaz"
-msgstr "Continue the text before the cursor"
+msgstr "커서 앞의 글을 이어서 쓰기"
 
 msgid "İstek yaz"
-msgstr "Write a request"
+msgstr "요청 쓰기"
 
 msgid "Seçime kendi isteğinizi uygulayın"
-msgstr "Apply your own request to the selection"
+msgstr "선택 영역에 직접 쓴 요청 적용"
 
 msgid "Sunuya dönüştür"
-msgstr "Turn into a presentation"
+msgstr "프레젠테이션으로 변환"
 
 msgid "Bu belgeden ders sunusu hazırla"
-msgstr "Prepare a lesson presentation from this document"
+msgstr "이 문서로 수업 프레젠테이션 준비"
 
 msgid "Formül yaz"
-msgstr "Write formula"
+msgstr "수식 쓰기"
 
 msgid "Ne hesaplanacağını anlatın, formülü yazsın"
-msgstr "Say what to calculate and let it write the formula"
+msgstr "무엇을 계산할지 설명하면 수식을 써 줌"
 
 msgid "Konudan sunu"
-msgstr "Presentation from topic"
+msgstr "주제로 프레젠테이션 만들기"
 
 msgid "Bir konu yazın, slaytları hazırlasın"
-msgstr "Type a topic and let it prepare the slides"
+msgstr "주제를 쓰면 슬라이드를 준비"
 
 msgid "Not yaz"
-msgstr "Write notes"
+msgstr "노트 쓰기"
 
 msgid "Bu slayt için konuşmacı notu yaz"
-msgstr "Write speaker notes for this slide"
+msgstr "이 슬라이드의 발표자 노트 쓰기"
 
 msgid "Sor"
-msgstr "Ask"
+msgstr "질문"
 
 msgid "Açık belge hakkında soru sorun"
-msgstr "Ask questions about the open document"
+msgstr "열린 문서에 대해 질문하세요"
 
 msgid "Ayarlar"
 msgstr "설정"
 
 msgid "Sağlayıcı, model ve dikte modeli"
-msgstr "Provider, model and dictation model"
+msgstr "제공자, 모델, 받아쓰기 모델"
 
 msgid "Bulut: metin dışarı gönderilir"
-msgstr "Cloud: text is sent out"
+msgstr "클라우드: 텍스트가 밖으로 전송됨"
 
 msgid "Yerel: veriler dışarı çıkmaz"
-msgstr "Local: data stays here"
+msgstr "로컬: 데이터가 밖으로 나가지 않음"
 
 msgid "Belge hakkında sor"
-msgstr "Ask about the document"
+msgstr "문서에 대해 질문"
 
 msgid "Sohbeti temizle"
-msgstr "Clear the chat"
+msgstr "대화 지우기"
 
 msgid "Açık belgeyle ilgili soru sorun ya da bir şey isteyin:\n• Bu metnin ana fikri ne?\n• Bu konudan 5 çoktan seçmeli soru hazırla.\n• Tablodaki en yüksek ortalama kimin?"
-msgstr "Ask a question about the open document or request something:\n• What is the main idea of this text?\n• Prepare 5 multiple-choice questions on this topic.\n• Who has the highest average in the table?"
+msgstr "열린 문서에 대해 질문하거나 요청하세요:\n• 이 글의 중심 생각은 무엇인가요?\n• 이 주제로 객관식 문제 5개를 만들어 줘.\n• 표에서 평균이 가장 높은 사람은 누구인가요?"
 
 msgid "Belgeye ekle"
-msgstr "Add to document"
+msgstr "문서에 추가"
 
 msgid "Yanıt yazılıyor…"
-msgstr "Writing the answer…"
+msgstr "답변 작성 중…"
 
 msgid "Sorunuzu yazın…"
-msgstr "Type your question…"
+msgstr "질문을 입력하세요…"
 
 msgid "Sesle sor"
-msgstr "Ask by voice"
+msgstr "음성으로 질문"
 
 msgid "Gönder"
 msgstr "보내기"
 
 msgid "Söyleyerek yazın"
-msgstr "Type by speaking"
+msgstr "말로 쓰기"
 
 msgid "Yazılıyor…"
-msgstr "Writing…"
+msgstr "작성 중…"
 
 msgid "Yeniden"
-msgstr "Again"
+msgstr "다시"
 
 msgid "Metin buluta gönderilecek"
-msgstr "The text will be sent to the cloud"
+msgstr "텍스트가 클라우드로 전송됩니다"
 
 msgid "Anladım, gönder"
-msgstr "I understand, send"
+msgstr "이해했습니다, 보내기"
 
 msgid "Yapay Zekâ ayarları"
-msgstr "Artificial Intelligence settings"
+msgstr "인공지능 설정"
 
 msgid "Sağlayıcı"
-msgstr "Provider"
+msgstr "제공자"
 
 msgid "Ollama"
 msgstr "Ollama"
 
 msgid "Okul sunucusu"
-msgstr "School server"
+msgstr "학교 서버"
 
 msgid "OpenAI uyumlu"
-msgstr "OpenAI compatible"
+msgstr "OpenAI 호환"
 
 msgid "Claude"
 msgstr "Claude"
 
 msgid "Model bu bilgisayarda (ya da ağdaki bir Ollama'da) çalışır; metin dışarı çıkmaz. Qwen gibi açık modeller: terminalde “ollama pull qwen3:8b”."
-msgstr "The model runs on this computer (or an Ollama on the network); the text doesn't leave. Open models such as Qwen: “ollama pull qwen3:8b” in a terminal."
+msgstr "모델이 이 컴퓨터(또는 네트워크의 Ollama)에서 실행되며 텍스트는 밖으로 나가지 않습니다. Qwen 같은 공개 모델: 터미널에서 “ollama pull qwen3:8b”."
 
 msgid "Okulun yapay zekâ sunucusu (yzsunucu, Qwen3-VL). Metin okul ağında kalır. Adres tahtadaki /etc/tahta/yzsunucu dosyasından okunur."
-msgstr "The school's AI server (yzsunucu, Qwen3-VL). The text stays on the school network. The address is read from /etc/tahta/yzsunucu on the board."
+msgstr "학교의 AI 서버(yzsunucu, Qwen3-VL)입니다. 텍스트는 학교 네트워크 안에 머뭅니다. 주소는 전자칠판의 /etc/tahta/yzsunucu 파일에서 읽습니다."
 
 msgid "OpenAI, Gemini, Groq, DeepSeek, OpenRouter, Mistral ya da yerel LM Studio/llama-server. Bulut adreslerinde metin sağlayıcıya gönderilir."
-msgstr "OpenAI, Gemini, Groq, DeepSeek, OpenRouter, Mistral or a local LM Studio/llama-server. With cloud addresses the text is sent to the provider."
+msgstr "OpenAI, Gemini, Groq, DeepSeek, OpenRouter, Mistral 또는 로컬 LM Studio/llama-server. 클라우드 주소를 쓰면 텍스트가 제공자에게 전송됩니다."
 
 msgid "Anthropic Claude. Metin Anthropic'e gönderilir. Anahtar: console.anthropic.com → API Keys."
-msgstr "Anthropic Claude. The text is sent to Anthropic. Key: console.anthropic.com → API Keys."
+msgstr "Anthropic Claude. 텍스트가 Anthropic으로 전송됩니다. 키: console.anthropic.com → API Keys."
 
 msgid "Adres"
 msgstr "주소"
 
 msgid "API anahtarı"
-msgstr "API key"
+msgstr "API 키"
 
 msgid "Kayıtlı (değiştirmek için yeni anahtarı yazın)"
-msgstr "Saved (type a new key to change it)"
+msgstr "저장됨 (바꾸려면 새 키를 입력하세요)"
 
 msgid "Anahtarı yapıştırın"
-msgstr "Paste the key"
+msgstr "키를 붙여 넣으세요"
 
 msgid "Model"
 msgstr "모델"
 
 msgid "ör. qwen3:8b"
-msgstr "e.g. qwen3:8b"
+msgstr "예: qwen3:8b"
 
 msgid "Modelleri getir"
-msgstr "Get models"
+msgstr "모델 가져오기"
 
 msgid "Bağlantıyı dene"
-msgstr "Test the connection"
+msgstr "연결 확인"
 
 msgid "Bekleyin…"
 msgstr "기다리세요…"
 
 msgid "Konuşmayı yazıya çevirme (Dikte)"
-msgstr "Speech to text (Dictation)"
+msgstr "음성을 글로 (받아쓰기)"
 
 msgid "Ses bu bilgisayarda (whisper.cpp) yazıya çevrilir, hiçbir yere gönderilmez. Bir kez indirilen model internetsiz çalışır."
-msgstr "Speech is turned into text on this computer (whisper.cpp) and sent nowhere. Once downloaded, the model works without the internet."
+msgstr "음성은 이 컴퓨터(whisper.cpp)에서 글로 바뀌며 어디로도 보내지 않습니다. 한 번 내려받은 모델은 인터넷 없이 작동합니다."
 
 msgid "Bu bilgisayarın işlemcisi dikteyi desteklemiyor (AVX2 gerekli)."
-msgstr "This computer's processor doesn't support dictation (AVX2 required)."
+msgstr "이 컴퓨터의 프로세서는 받아쓰기를 지원하지 않습니다 (AVX2 필요)."
 
 msgid "  ·  indirildi"
-msgstr "  ·  downloaded"
+msgstr "  ·  내려받음"
 
 msgid "İndir"
 msgstr "다운로드"
 
 msgid "Yinelenmez"
-msgstr "Does not repeat"
+msgstr "반복 안 함"
 
 msgid "Her gün"
-msgstr "Every day"
+msgstr "매일"
 
 msgid "Hafta içi"
-msgstr "Weekdays"
+msgstr "평일"
 
 msgid "Her hafta"
-msgstr "Every week"
+msgstr "매주"
 
 msgid "Her ay"
-msgstr "Every month"
+msgstr "매월"
 
 msgid "Her yıl"
-msgstr "Every year"
+msgstr "매년"
 
 msgid "Ajanda dosyası bozuk ya da yarım"
-msgstr "The planner file is damaged or incomplete"
+msgstr "일정표 파일이 손상되었거나 불완전합니다"
 
 msgid "Ajanda okunamadı ({}): {}"
-msgstr "Could not read the planner ({}): {}"
+msgstr "일정표를 읽을 수 없습니다 ({}): {}"
 
 msgid "Ajanda kaydedilemedi: {}"
-msgstr "Could not save the planner: {}"
+msgstr "일정표를 저장할 수 없습니다: {}"
 
 msgid "Vaktinde"
-msgstr "On time"
+msgstr "정시"
 
 msgid "10 dakika önce"
-msgstr "10 minutes before"
+msgstr "10분 전"
 
 msgid "1 saat önce"
-msgstr "1 hour before"
+msgstr "1시간 전"
 
 msgid "1 gün önce"
-msgstr "1 day before"
+msgstr "1일 전"
 
 msgid "O gün 08.00"
-msgstr "That day at 08:00"
+msgstr "당일 08:00"
 
 msgid "Bir gün önce 08.00"
-msgstr "The day before at 08:00"
+msgstr "전날 08:00"
 
 msgid "Hatırlatma: {}"
-msgstr "Reminder: {}"
+msgstr "알림: {}"
 
 msgid "Yaklaşan kayıtlar"
-msgstr "Upcoming entries"
+msgstr "다가오는 일정 목록"
 
 msgid "Önümüzdeki {} gün"
-msgstr "Next {} days"
+msgstr "앞으로 {}일"
 
 msgid "Ne yapılacağını yazın."
-msgstr "Enter what needs doing."
+msgstr "할 일을 입력하세요."
 
 msgid "Saat anlaşılmadı; 09:30 gibi yazın."
-msgstr "Time not understood; write it like 09:30."
+msgstr "시간을 이해할 수 없습니다. 09:30처럼 쓰세요."
 
 msgid "Bitiş saati başlangıçtan sonra olmalı."
-msgstr "The end time must be after the start."
+msgstr "종료 시간은 시작 시간보다 뒤여야 합니다."
 
 msgid "Kayıt"
-msgstr "Entry"
+msgstr "일정"
 
 msgid "Ajanda — yaklaşan kayıtlar"
-msgstr "Planner — upcoming entries"
+msgstr "일정표 — 다가오는 일정"
 
 msgid "Ajanda — {}"
-msgstr "Planner — {}"
+msgstr "일정표 — {}"
 
 msgid "Bu ayda kayıt yok."
-msgstr "No entries in this month."
+msgstr "이 달에는 일정이 없습니다."
 
 msgid "Sürekli"
-msgstr "Continuous"
+msgstr "이어서"
 
 msgid "Turkuaz"
-msgstr "Turquoise"
+msgstr "청록색"
 
 msgid "Koyu sarı"
-msgstr "Dark yellow"
+msgstr "진한 노란색"
 
 msgid "Nesne"
-msgstr "Object"
+msgstr "개체"
 
 msgid "Bölüm sonu"
-msgstr "Section break"
+msgstr "구역 나누기"
 
 msgid "{} blok (tablo vb.)"
-msgstr "{} blocks (tables etc.)"
+msgstr "블록 {}개 (표 등)"
 
 msgid "{} korumalı paragraf"
-msgstr "{} protected paragraphs"
+msgstr "보호된 단락 {}개"
 
 msgid "Varsayılan"
-msgstr "Default"
+msgstr "기본값"
 
 msgid "Bu paragraf Yazıt'ta düzenlenemez."
-msgstr "This paragraph can't be edited in Yazıt."
+msgstr "이 단락은 Yazıt에서 편집할 수 없습니다."
 
 msgid "Önce metni seçin."
-msgstr "Select the text first."
+msgstr "먼저 텍스트를 선택하세요."
 
 msgid "Veri dosyasında sayfa yok."
-msgstr "The data file has no sheets."
+msgstr "데이터 파일에 시트가 없습니다."
 
 msgid "Veri dosyası boş."
-msgstr "The data file is empty."
+msgstr "데이터 파일이 비어 있습니다."
 
 msgid "İlk satırda alan adları (Ad, Soyad…) olmalı."
-msgstr "The first row must have field names (Name, Surname…)."
+msgstr "첫 행에 필드 이름(이름, 성…)이 있어야 합니다."
 
 msgid "Başlık satırının altında kayıt yok."
-msgstr "There are no records below the header row."
+msgstr "머리글 행 아래에 레코드가 없습니다."
 
 msgid "{} açılamadı: {}"
-msgstr "Could not open {}: {}"
+msgstr "{} 파일을 열 수 없습니다: {}"
 
 msgid "{} okunamadı: {}"
-msgstr "Could not read {}: {}"
+msgstr "{} 파일을 읽을 수 없습니다: {}"
 
 msgid "{}: {} kayıt, {} alan. Alanları Adres mektup menüsünden ekleyin."
-msgstr "{}: {} records, {} fields. Insert the fields from the Mail merge menu."
+msgstr "{}: 레코드 {}개, 필드 {}개. 편지 병합 메뉴에서 필드를 삽입하세요."
 
 msgid "Önce veri dosyası seçin (XLSX ya da CSV)."
-msgstr "Choose a data file first (XLSX or CSV)."
+msgstr "먼저 데이터 파일(XLSX 또는 CSV)을 선택하세요."
 
 msgid "Belgede «Alan» yok: Adres mektup menüsünden alan ekleyin."
-msgstr "The document has no «Field»: insert a field from the Mail merge menu."
+msgstr "문서에 «필드»가 없습니다: 편지 병합 메뉴에서 삽입하세요."
 
 msgid "{} kayıt birleştirildi: her biri ayrı sayfada. Yazdırabilir ya da PDF olarak kaydedebilirsiniz."
-msgstr "{} records merged: each on its own page. You can print or save as PDF."
+msgstr "레코드 {}개를 병합했습니다: 각각 별도 페이지에 있습니다. 인쇄하거나 PDF로 저장할 수 있습니다."
 
 msgid "Bölüm sonu ({}) · yukarıdaki bölüm: {}"
-msgstr "Section break ({}) · section above: {}"
+msgstr "구역 나누기 ({}) · 위 구역: {}"
 
 msgid "Bu bölüm: {}. Ekranda son bölümün sayfa düzeni gösterilir; bölüm ayarı kaydedilen dosyada geçerlidir."
-msgstr "This section: {}. The screen shows the page layout of the last section; the section setting applies in the saved file."
+msgstr "이 구역: {}. 화면에는 마지막 구역의 페이지 레이아웃이 표시되며, 구역 설정은 저장된 파일에 적용됩니다."
 
 msgid "Biçim yalnız düzenlenebilir metinden alınır."
-msgstr "The format can only be taken from editable text."
+msgstr "서식은 편집할 수 있는 텍스트에서만 복사할 수 있습니다."
 
 msgid "Biçim alındı: uygulanacak metni seçin (Esc vazgeçer)."
-msgstr "Format copied: select the text to apply it to (Esc cancels)."
+msgstr "서식을 복사했습니다: 적용할 텍스트를 선택하세요 (Esc 취소)."
 
 msgid "Bulunamadı"
-msgstr "Not found"
+msgstr "찾을 수 없음"
 
 msgid "{} sonuç"
 msgstr "결과 {}개"
 
 msgid "Bulunamadı."
-msgstr "Not found."
+msgstr "찾을 수 없습니다."
 
 msgid "{} yerde değiştirildi."
-msgstr "Replaced in {} places."
+msgstr "{}곳을 바꿨습니다."
 
 msgid "Tablo · {}×{}"
-msgstr "Table · {}×{}"
+msgstr "표 · {}×{}"
 
 msgid "Belge korumalı: düzenlemek için Koruma sekmesinden “Korumayı kaldır”ı seçin."
-msgstr "The document is protected: choose “Remove protection” on the Protection tab to edit."
+msgstr "문서가 보호되어 있습니다: 편집하려면 보호 탭에서 “보호 해제”를 선택하세요."
 
 msgid "Önce bir tablo hücresine dokunun."
-msgstr "Touch a table cell first."
+msgstr "먼저 표의 셀을 터치하세요."
 
 msgid "Bu hücreler birleştirilemez (yanındaki/altındaki hücre yok ya da boyutları farklı)."
-msgstr "These cells can't be merged (there is no cell beside/below or the sizes differ)."
+msgstr "이 셀들은 병합할 수 없습니다 (옆/아래에 셀이 없거나 크기가 다름)."
 
 msgid "Tabloya dönüştürmek için düz metin paragrafları seçin (hücreleri sekme ya da ; ayırır)."
-msgstr "Select plain text paragraphs to turn into a table (cells separated by tab or ;)."
+msgstr "표로 바꿀 일반 텍스트 단락을 선택하세요 (셀은 탭이나 ;로 구분)."
 
 msgid "Çizim için düzenlenebilir bir paragraf yok."
-msgstr "There is no editable paragraph to draw on."
+msgstr "그릴 수 있는 편집 가능한 단락이 없습니다."
 
 msgid "Belgede çizim yok."
-msgstr "The document has no drawings."
+msgstr "문서에 그리기가 없습니다."
 
 msgid "Dairenin alanı"
-msgstr "Area of a circle"
+msgstr "원의 넓이"
 
 msgid "Pisagor teoremi"
-msgstr "Pythagorean theorem"
+msgstr "피타고라스 정리"
 
 msgid "İkinci derece denklemin kökleri"
-msgstr "Roots of a quadratic equation"
+msgstr "이차방정식의 근"
 
 msgid "İki terim toplamının karesi"
-msgstr "Square of a sum of two terms"
+msgstr "두 항의 합의 제곱"
 
 msgid "Doğrunun eğimi"
-msgstr "Slope of a line"
+msgstr "직선의 기울기"
 
 msgid "Newton'un ikinci yasası"
-msgstr "Newton's second law"
+msgstr "뉴턴의 제2법칙"
 
 msgid "Kütle-enerji eşdeğerliği"
-msgstr "Mass–energy equivalence"
+msgstr "질량-에너지 등가"
 
 msgid "Ardışık sayıların toplamı"
-msgstr "Sum of consecutive numbers"
+msgstr "연속한 수의 합"
 
 msgid "DOCX paketi okunamadı: {}"
-msgstr "Could not read the DOCX package: {}"
+msgstr "DOCX 패키지를 읽을 수 없습니다: {}"
 
 msgid "DOCX içeriği bozuk: {}"
-msgstr "The DOCX content is damaged: {}"
+msgstr "DOCX 내용이 손상되었습니다: {}"
 
 msgid "Belge çok büyük"
-msgstr "The document is too large"
+msgstr "문서가 너무 큽니다"
 
 msgid "Bu bir Word belgesi değil (word/document.xml yok)"
-msgstr "This is not a Word document (no word/document.xml)"
-
-msgid "Sayfa"
-msgstr "Page"
+msgstr "Word 문서가 아닙니다 (word/document.xml 없음)"
 
 msgid "Belge gövdesi (w:body) yok"
-msgstr "There is no document body (w:body)"
+msgstr "문서 본문(w:body)이 없습니다"
 
 msgid "İçindekiler"
-msgstr "Contents"
+msgstr "목차"
 
 msgid "Kapak sayfası"
-msgstr "Cover page"
+msgstr "표지"
 
 msgid "İçerik denetimi"
-msgstr "Content control"
+msgstr "콘텐츠 컨트롤"
 
 msgid "Korunan içerik"
-msgstr "Protected content"
+msgstr "보호된 내용"
 
 msgid "korunan içerik"
-msgstr "protected content"
+msgstr "보호된 내용"
 
 msgid "sayfa sonu"
-msgstr "page break"
+msgstr "페이지 나누기"
 
 msgid "konumlu sekme"
-msgstr "positional tab"
+msgstr "위치 지정 탭"
 
 msgid "ruby metni"
-msgstr "ruby text"
+msgstr "루비 텍스트"
 
 msgid "formül"
-msgstr "formula"
+msgstr "수식"
 
 msgid "köprü"
-msgstr "link"
+msgstr "링크"
 
 msgid "değişiklik izleme"
-msgstr "change tracking"
+msgstr "변경 내용 추적"
 
 msgid "içerik denetimi"
-msgstr "content control"
-
-msgid "Alt"
-msgstr "Bottom"
+msgstr "콘텐츠 컨트롤"
 
 msgid "Belge parolayla şifreli."
-msgstr "The document is encrypted with a password."
+msgstr "문서가 암호로 암호화되어 있습니다."
 
 msgid "Parola yanlış."
 msgstr "암호가 틀렸습니다."
 
 msgid "{} kaydedilemedi: {}"
-msgstr "Could not save {}: {}"
+msgstr "{} 파일을 저장할 수 없습니다: {}"
 
 msgid "UYAP evrakı (.udf) yazılamaz; .docx, .odt ya da .txt seçin"
-msgstr "UYAP documents (.udf) can't be written; choose .docx, .odt or .txt"
+msgstr "UYAP 문서(.udf)는 저장할 수 없습니다. .docx, .odt 또는 .txt를 선택하세요"
 
 msgid "şifreleme ve imza düz metinde olmaz; .docx ya da .odt seçin"
-msgstr "plain text can't have encryption or signatures; choose .docx or .odt"
+msgstr "일반 텍스트에는 암호화나 서명을 넣을 수 없습니다. .docx 또는 .odt를 선택하세요"
 
 msgid "imza yalnız Word belgesinde (.docx) olur"
-msgstr "only Word documents (.docx) can have a signature"
+msgstr "서명은 Word 문서(.docx)에만 넣을 수 있습니다"
 
 msgid "belge koruması"
-msgstr "document protection"
+msgstr "문서 보호"
 
 msgid "ODT çizimleri"
-msgstr "ODT drawings"
+msgstr "ODT 그리기"
 
 msgid "imzalamak için önce Koruma sekmesinden anahtar oluşturun"
-msgstr "to sign, first create a key on the Protection tab"
+msgstr "서명하려면 먼저 보호 탭에서 키를 만드세요"
 
 msgid "Word belgesi (.docx)"
-msgstr "Word document (.docx)"
+msgstr "Word 문서 (.docx)"
 
 msgid "OpenDocument metni (.odt)"
-msgstr "OpenDocument text (.odt)"
+msgstr "OpenDocument 텍스트 (.odt)"
 
 msgid "Düz metin (.txt)"
-msgstr "Plain text (.txt)"
+msgstr "일반 텍스트 (.txt)"
 
 msgid "Word şablonu (.dotx)"
-msgstr "Word template (.dotx)"
+msgstr "Word 서식 파일 (.dotx)"
 
 msgid "PDF (.pdf)"
 msgstr "PDF (.pdf)"
 
 msgid "Yazıt açık anahtarı (.yazit-anahtar)"
-msgstr "Yazıt public key (.yazit-anahtar)"
+msgstr "Yazıt 공개 키 (.yazit-anahtar)"
 
 msgid "Excel çalışma kitabı (.xlsx)"
-msgstr "Excel workbook (.xlsx)"
+msgstr "Excel 통합 문서 (.xlsx)"
 
 msgid "OpenDocument hesap tablosu (.ods)"
-msgstr "OpenDocument spreadsheet (.ods)"
+msgstr "OpenDocument 스프레드시트 (.ods)"
 
 msgid "CSV, noktalı virgüllü (.csv)"
-msgstr "CSV, semicolon-separated (.csv)"
+msgstr "CSV, 세미콜론으로 구분 (.csv)"
 
 msgid "PowerPoint sunusu (.pptx)"
-msgstr "PowerPoint presentation (.pptx)"
+msgstr "PowerPoint 프레젠테이션 (.pptx)"
 
 msgid "OpenDocument sunusu (.odp)"
-msgstr "OpenDocument presentation (.odp)"
+msgstr "OpenDocument 프레젠테이션 (.odp)"
 
 msgid "Belge aç"
-msgstr "Open document"
+msgstr "문서 열기"
 
 msgid "Resim ekle"
-msgstr "Insert picture"
+msgstr "그림 삽입"
 
 msgid "Ses ya da video ekle"
-msgstr "Insert sound or video"
+msgstr "소리나 동영상 삽입"
 
 msgid "Adres mektup: veri dosyası (ilk satır alan adları)"
-msgstr "Mail merge: data file (first row holds field names)"
+msgstr "편지 병합: 데이터 파일 (첫 행은 필드 이름)"
 
 msgid "Kişi ekle: açık anahtar dosyası"
-msgstr "Add person: public key file"
+msgstr "사람 추가: 공개 키 파일"
 
 msgid "Açık anahtarı dışa aktar"
-msgstr "Export the public key"
+msgstr "공개 키 내보내기"
 
 msgid "Belgeler"
 msgstr "문서"
@@ -3444,2416 +3447,2482 @@ msgid "Resimler"
 msgstr "사진"
 
 msgid "Belgenin klasörü"
-msgstr "The document's folder"
+msgstr "문서의 폴더"
 
 msgid "Videolar"
 msgstr "동영상"
 
 msgid "Bu klasör açılamadı: {}"
-msgstr "Could not open this folder: {}"
+msgstr "이 폴더를 열 수 없습니다: {}"
 
 msgid "Bu klasörde bu biçimde dosya yok."
-msgstr "There are no files of this format in this folder."
+msgstr "이 폴더에는 이 형식의 파일이 없습니다."
 
 msgid "Bu klasörde açılabilecek dosya yok."
-msgstr "There are no files that can be opened in this folder."
+msgstr "이 폴더에는 열 수 있는 파일이 없습니다."
 
 msgid "Klasör adı boş olamaz, \"/\" içeremez."
-msgstr "A folder name can't be empty or contain \"/\"."
+msgstr "폴더 이름은 비워 둘 수 없고 \"/\"를 포함할 수 없습니다."
 
 msgid "Klasör oluşturulamadı: {}"
-msgstr "Could not create the folder: {}"
+msgstr "폴더를 만들 수 없습니다: {}"
 
 msgid "Dosya adını yazın."
-msgstr "Type the file name."
+msgstr "파일 이름을 입력하세요."
 
 msgid "Geçerli bir dosya adı yazın."
-msgstr "Type a valid file name."
+msgstr "올바른 파일 이름을 입력하세요."
 
 msgid "Klasör yok: {}"
-msgstr "No such folder: {}"
+msgstr "폴더가 없습니다: {}"
 
 msgid "Bu adda bir klasör var; başka bir ad yazın."
-msgstr "There is a folder with this name; type another name."
+msgstr "이 이름의 폴더가 있습니다. 다른 이름을 입력하세요."
 
 msgid "“{}” zaten var. Üzerine yazmak için yeniden dokunun."
-msgstr "“{}” already exists. Touch again to overwrite."
+msgstr "“{}” 파일이 이미 있습니다. 덮어쓰려면 다시 터치하세요."
 
 msgid "Üzerine yaz"
-msgstr "Overwrite"
+msgstr "덮어쓰기"
 
 msgid "Bilinmeyen"
-msgstr "Unknown"
+msgstr "알 수 없음"
 
 msgid " (seri imza)"
-msgstr " (countersignature)"
+msgstr " (부서명)"
 
 msgid "\n  Geçerli: evrak imzadan sonra değişmemiş."
-msgstr "\n  Valid: the document has not changed since it was signed."
+msgstr "\n  유효: 서명 후 문서가 바뀌지 않았습니다."
 
 msgid "\n  GEÇERSİZ: sertifika imzadan önce iptal edilmiş."
-msgstr "\n  INVALID: the certificate was revoked before signing."
+msgstr "\n  무효: 서명 전에 인증서가 폐지되었습니다."
 
 msgid "\n  Kesinleşmedi: {}."
-msgstr "\n  Not conclusive: {}."
+msgstr "\n  확정되지 않음: {}."
 
 msgid "\n  GEÇERSİZ: {}."
-msgstr "\n  INVALID: {}."
+msgstr "\n  무효: {}."
 
 msgid "\n  İmza tarihi (imzalayanın beyanı): {}"
-msgstr "\n  Signing date (as stated by the signer): {}"
+msgstr "\n  서명 날짜 (서명자가 밝힌 날짜): {}"
 
 msgid "\n  Sertifikayı veren: {}"
-msgstr "\n  Certificate issued by: {}"
+msgstr "\n  인증서 발급자: {}"
 
 msgid "\n  İptal durumu: denetlenmedi"
-msgstr "\n  Revocation status: not checked"
+msgstr "\n  폐지 상태: 확인하지 않음"
 
 msgid "\n  İptal durumu: iptal edilmemiş (liste: {})"
-msgstr "\n  Revocation status: not revoked (list: {})"
+msgstr "\n  폐지 상태: 폐지되지 않음 (목록: {})"
 
 msgid "\n  İptal durumu: {} tarihinde, imzadan sonra iptal edilmiş"
-msgstr "\n  Revocation status: revoked on {}, after signing"
+msgstr "\n  폐지 상태: {}에 폐지됨, 서명 이후"
 
 msgid "\n  İptal durumu: {} tarihinde iptal edilmiş"
-msgstr "\n  Revocation status: revoked on {}"
+msgstr "\n  폐지 상태: {}에 폐지됨"
 
 msgid "\n  İptal durumu: denetlenemedi ({})"
-msgstr "\n  Revocation status: could not be checked ({})"
+msgstr "\n  폐지 상태: 확인할 수 없음 ({})"
 
 msgid "E-İMZA GEÇERSİZ: {}"
-msgstr "E-SIGNATURE INVALID: {}"
+msgstr "전자 서명 무효: {}"
 
 msgid "E-imza geçerli: {}"
-msgstr "E-signature valid: {}"
+msgstr "전자 서명 유효: {}"
 
 msgid "E-imza kesinleşmedi: {}"
-msgstr "E-signature not conclusive: {}"
+msgstr "전자 서명 확정되지 않음: {}"
 
 msgid "imza dosyası okunamadı"
-msgstr "could not read the signature file"
+msgstr "서명 파일을 읽을 수 없음"
 
 msgid "imza dosyasında imza yok"
-msgstr "there is no signature in the signature file"
+msgstr "서명 파일에 서명이 없음"
 
 msgid "imzalanan içerik gösterilen evraktan farklı"
-msgstr "the signed content differs from the document shown"
+msgstr "서명된 내용이 표시된 문서와 다름"
 
 msgid "imza kaydı okunamadı"
-msgstr "could not read the signature record"
+msgstr "서명 기록을 읽을 수 없음"
 
 msgid "çok fazla iç içe imza"
-msgstr "too many nested signatures"
+msgstr "중첩된 서명이 너무 많음"
 
 msgid "imzalayanın sertifikası evrakta yok"
-msgstr "the signer's certificate is not in the document"
+msgstr "서명자의 인증서가 문서에 없음"
 
 msgid "imzanın özet algoritması desteklenmiyor"
-msgstr "the digest algorithm of the signature is not supported"
+msgstr "서명의 해시 알고리즘이 지원되지 않음"
 
 msgid "evrak imzadan sonra değiştirilmiş"
-msgstr "the document was changed after signing"
+msgstr "서명 후 문서가 변경됨"
 
 msgid "içerik türü imzadakinden farklı"
-msgstr "the content type differs from the one in the signature"
+msgstr "콘텐츠 형식이 서명에 적힌 것과 다름"
 
 msgid "imza algoritması desteklenmiyor"
-msgstr "the signature algorithm is not supported"
+msgstr "서명 알고리즘이 지원되지 않음"
 
 msgid "imza, evrak ve sertifikayla tutmuyor"
-msgstr "the signature doesn't match the document and certificate"
+msgstr "서명이 문서 및 인증서와 맞지 않음"
 
 msgid "imzada başka bir sertifika belirtilmiş"
-msgstr "the signature names another certificate"
+msgstr "서명에 다른 인증서가 지정되어 있음"
 
 msgid "evrak imzayla tutuyor ama sertifikayı veren makam Yazıt'ta tanımlı değil, imzalayanın kimliği doğrulanamadı"
-msgstr "the document matches the signature, but the issuing authority is not known to Yazıt, so the signer's identity could not be verified"
+msgstr "문서는 서명과 일치하지만 Yazıt이 발급 기관을 알지 못해 서명자의 신원을 확인할 수 없음"
 
 msgid "sertifika imza atmaya yetkili değil"
-msgstr "the certificate is not authorised for signing"
+msgstr "인증서에 서명 권한이 없음"
 
 msgid "imza tarihi yok, sertifikanın o gün geçerli olduğu bilinemiyor"
-msgstr "no signing date, so it is unknown whether the certificate was valid that day"
+msgstr "서명 날짜가 없어 그날 인증서가 유효했는지 알 수 없음"
 
 msgid "imza tarihi gelecekte"
-msgstr "the signing date is in the future"
+msgstr "서명 날짜가 미래임"
 
 msgid "sertifika imza tarihinde geçerli değilmiş"
-msgstr "the certificate was not valid on the signing date"
+msgstr "서명 날짜에 인증서가 유효하지 않았음"
 
 msgid "sertifikada iptal listesinin adresi yok"
-msgstr "the certificate has no revocation list address"
+msgstr "인증서에 폐지 목록 주소가 없음"
 
 msgid "sertifikayı veren tanınmıyor"
-msgstr "the certificate issuer is not recognised"
+msgstr "인증서 발급자를 알 수 없음"
 
 msgid "iptal listesi doğrulanamadı"
-msgstr "could not verify the revocation list"
+msgstr "폐지 목록을 검증할 수 없음"
 
 msgid "iptal listesinin süresi dolmuş"
-msgstr "the revocation list has expired"
+msgstr "폐지 목록이 만료됨"
 
 msgid "iptal listesi okunamadı"
-msgstr "could not read the revocation list"
+msgstr "폐지 목록을 읽을 수 없음"
 
 msgid "sertifikanın süresi dolmuş, artık listede tutulmuyor"
-msgstr "the certificate has expired and is no longer kept on the list"
+msgstr "인증서가 만료되어 더 이상 목록에 보관되지 않음"
 
 msgid "Denklem yazmak için dokunun"
-msgstr "Touch to write an equation"
+msgstr "터치하여 방정식 쓰기"
 
 msgid "Bir öğe seçin"
-msgstr "Choose an item"
+msgstr "항목을 선택하세요"
 
 msgid "Şekli düzenle"
-msgstr "Edit shape"
+msgstr "도형 편집"
 
 msgid "Şeklin içindeki yazı"
-msgstr "Text inside the shape"
+msgstr "도형 안의 텍스트"
 
 msgid "Kutudaki metin"
-msgstr "Text in the box"
+msgstr "상자 안의 텍스트"
 
 msgid "Yazı sanatı"
 msgstr "WordArt"
 
 msgid "Yazı"
-msgstr "Text"
+msgstr "텍스트"
 
 msgid "Grafik verisi"
-msgstr "Chart data"
+msgstr "차트 데이터"
 
 msgid "Her satıra bir etiket ve değer yazın, örneğin “Ocak: 12”."
-msgstr "Write a label and a value on each line, for example “January: 12”."
+msgstr "줄마다 레이블과 값을 쓰세요. 예: “1월: 12”."
 
 msgid "Veriler"
-msgstr "Data"
+msgstr "데이터"
 
 msgid "^ üs, _ alt simge, / kesir, √ kök, ( ) gruplama. Örnek: x=(-b±√(b^2-4ac))/(2a)"
-msgstr "^ power, _ subscript, / fraction, √ root, ( ) grouping. Example: x=(-b±√(b^2-4ac))/(2a)"
+msgstr "^ 거듭제곱, _ 아래 첨자, / 분수, √ 근호, ( ) 묶기. 예: x=(-b±√(b^2-4ac))/(2a)"
 
 msgid "Kutunun yanındaki yazı"
-msgstr "Text next to the box"
+msgstr "상자 옆의 텍스트"
 
 msgid "Seçeneklerden biri seçilir ya da başka bir değer yazılabilir."
-msgstr "One of the options is chosen or another value can be typed."
+msgstr "선택 항목 중 하나를 고르거나 다른 값을 입력할 수 있습니다."
 
 msgid "Yalnız seçeneklerden biri seçilebilir."
-msgstr "Only one of the options can be chosen."
+msgstr "선택 항목 중 하나만 고를 수 있습니다."
 
 msgid "Etiket"
-msgstr "Label"
+msgstr "레이블"
 
 msgid "Seçenekler (her satıra bir tane)"
-msgstr "Options (one per line)"
+msgstr "선택 항목 (한 줄에 하나)"
 
 msgid "Alanın önündeki yazı. Alanı doldurmak için kutusuna dokunun."
-msgstr "Text before the field. Touch the box to fill in the field."
+msgstr "필드 앞의 텍스트입니다. 필드를 채우려면 상자를 터치하세요."
 
 msgid "Veri okunamadı: her satıra “Etiket: değer” yazın. Önceki veri korundu."
-msgstr "Could not read the data: write “Label: value” on each line. The previous data was kept."
+msgstr "데이터를 읽을 수 없습니다: 줄마다 “레이블: 값”을 쓰세요. 이전 데이터는 유지되었습니다."
 
 msgid "Tarih gg.aa.yyyy biçiminde olmalı (örnek: 10.12.2026)."
-msgstr "The date must be in the form dd.mm.yyyy (example: 10.12.2026)."
+msgstr "날짜는 dd.mm.yyyy 형식이어야 합니다 (예: 10.12.2026)."
 
 msgid "Her sayfanın {} görünür.{}"
-msgstr "Appears {} of every page.{}"
+msgstr "모든 페이지의 {} 표시됩니다.{}"
 
 msgid "üstünde"
-msgstr "at the top"
+msgstr "위쪽에"
 
 msgid "altında"
-msgstr "at the bottom"
+msgstr "아래쪽에"
 
 msgid " Değiştirirseniz belgenin özgün bilgisinin yerine bu yazılır."
-msgstr " If you change it, this replaces the original in the document."
+msgstr " 바꾸면 문서의 원래 정보 대신 이 내용이 들어갑니다."
 
 msgid "Filigran"
-msgstr "Watermark"
+msgstr "워터마크"
 
 msgid "Her sayfanın ortasında soluk görünür. Boş bırakırsanız filigran kaldırılır."
-msgstr "Appears faintly in the middle of every page. Leave empty to remove the watermark."
+msgstr "모든 페이지 가운데에 흐리게 표시됩니다. 비워 두면 워터마크가 제거됩니다."
 
 msgid "Büyük harf yalnız metin paragrafına uygulanır."
-msgstr "A drop cap can only be applied to a text paragraph."
+msgstr "첫 글자 장식은 텍스트 단락에만 적용할 수 있습니다."
 
 msgid "Paragraf bir harfle başlamıyor."
-msgstr "The paragraph doesn't start with a letter."
+msgstr "단락이 글자로 시작하지 않습니다."
 
 msgid "Bu belge parolayla şifreli: önce kendisini açın."
-msgstr "This document is encrypted with a password: open it on its own first."
+msgstr "이 문서는 암호로 암호화되어 있습니다: 먼저 그 문서를 따로 여세요."
 
 msgid "Dosyada eklenecek metin bulunamadı."
-msgstr "No text to insert was found in the file."
+msgstr "파일에서 삽입할 텍스트를 찾지 못했습니다."
 
 msgid "{} paragraf eklendi."
-msgstr "{} paragraphs inserted."
+msgstr "단락 {}개를 삽입했습니다."
 
 msgid " {} paragraf yalnız metin olarak alındı."
-msgstr " {} paragraphs were taken as text only."
+msgstr " 단락 {}개는 텍스트로만 가져왔습니다."
 
 msgid " {} bölüm (tablo, resim vb.) alınamadı."
-msgstr " {} parts (tables, pictures etc.) could not be taken."
+msgstr " {}개 부분(표, 그림 등)은 가져오지 못했습니다."
 
 msgid "Metninizi buraya yazın."
-msgstr "Type your text here."
+msgstr "여기에 텍스트를 입력하세요."
 
 msgid "Yazı Sanatı"
 msgstr "WordArt"
 
 msgid "Seçenek"
-msgstr "Option"
+msgstr "선택 항목"
 
 msgid "Adı Soyadı"
-msgstr "Full name"
+msgstr "성명"
 
 msgid "Alanı doldur"
-msgstr "Fill in the field"
+msgstr "필드 채우기"
 
 msgid "gg.aa.yyyy biçiminde (örnek: 10.12.2026)."
-msgstr "In the form dd.mm.yyyy (example: 10.12.2026)."
+msgstr "dd.mm.yyyy 형식 (예: 10.12.2026)."
 
 msgid "Birinci seçenek"
-msgstr "First option"
+msgstr "첫 번째 선택 항목"
 
 msgid "İkinci seçenek"
-msgstr "Second option"
+msgstr "두 번째 선택 항목"
 
 msgid "Üçüncü seçenek"
-msgstr "Third option"
+msgstr "세 번째 선택 항목"
 
 msgid "Seçim"
-msgstr "Choice"
+msgstr "선택"
 
 msgid "Başka değer"
-msgstr "Another value"
+msgstr "다른 값"
 
 msgid "Ayar kaydedilemedi: {}"
-msgstr "Could not save the setting: {}"
+msgstr "설정을 저장할 수 없습니다: {}"
 
 msgid "Şerit artık sekmeye dokununca açılır, bir komuttan sonra kapanır."
-msgstr "The ribbon now opens when you touch a tab and closes after a command."
+msgstr "이제 리본은 탭을 터치하면 열리고 명령 뒤에 닫힙니다."
 
 msgid "Türkçe sözlük bulunamadı: hunspell-tr paketini kurun."
-msgstr "Turkish dictionary not found: install the hunspell-tr package."
+msgstr "튀르키예어 사전을 찾을 수 없습니다: hunspell-tr 패키지를 설치하세요."
 
 msgid "Kullanıcı sözlüğü kaydedilemedi."
-msgstr "Could not save the user dictionary."
+msgstr "사용자 사전을 저장할 수 없습니다."
 
 msgid "Sözlük yükleniyor…"
-msgstr "Loading the dictionary…"
+msgstr "사전 불러오는 중…"
 
 msgid "Öneriler için kelimeye uzun basın ya da sağ tıklayın."
-msgstr "Press and hold the word or right-click for suggestions."
+msgstr "추천 단어를 보려면 단어를 길게 누르거나 오른쪽 단추로 클릭하세요."
 
 msgid "Yazım hatası bulunamadı."
-msgstr "No spelling errors found."
+msgstr "맞춤법 오류가 없습니다."
 
 msgid "“{}” sözlüğe eklendi."
-msgstr "“{}” added to the dictionary."
+msgstr "“{}”을(를) 사전에 추가했습니다."
 
 msgid "Sonrasında değişiklik yok."
-msgstr "There are no changes after this."
+msgstr "이 뒤에는 변경 내용이 없습니다."
 
 msgid "Öncesinde değişiklik yok."
-msgstr "There are no changes before this."
+msgstr "이 앞에는 변경 내용이 없습니다."
 
 msgid "Burada izlenen değişiklik yok."
-msgstr "There is no tracked change here."
+msgstr "여기에는 추적된 변경 내용이 없습니다."
 
 msgid "Yorum için önce metin seçin."
-msgstr "Select text first to add a comment."
+msgstr "메모를 달려면 먼저 텍스트를 선택하세요."
 
 msgid "Seçili metne bağlı bir not; sayfanın sağında görünür."
-msgstr "A note tied to the selected text; it appears on the right of the page."
+msgstr "선택한 텍스트에 연결된 메모로, 페이지 오른쪽에 표시됩니다."
 
 msgid "Yorum çözüldü olarak işaretlendi."
-msgstr "The comment was marked as resolved."
+msgstr "메모를 해결됨으로 표시했습니다."
 
 msgid "Yorum yeniden açıldı."
-msgstr "The comment was reopened."
+msgstr "메모를 다시 열었습니다."
 
 msgid "İmleç bir yorumun üstünde değil."
-msgstr "The cursor is not on a comment."
+msgstr "커서가 메모 위에 있지 않습니다."
 
 msgid "Değişiklikler izleniyor: yazılan ve silinen metin işaretlenir."
-msgstr "Changes are being tracked: typed and deleted text is marked."
+msgstr "변경 내용 추적 중: 입력하고 삭제한 텍스트가 표시됩니다."
 
 msgid "Değişiklik izleme kapandı."
-msgstr "Change tracking is off."
+msgstr "변경 내용 추적이 꺼졌습니다."
 
 msgid "Belgede yorum yok."
-msgstr "The document has no comments."
+msgstr "문서에 메모가 없습니다."
 
 msgid "Yazar adı"
-msgstr "Author name"
+msgstr "작성자 이름"
 
 msgid "Değişiklikler ve yorumlar bu adla işaretlenir."
-msgstr "Changes and comments are marked with this name."
+msgstr "변경 내용과 메모가 이 이름으로 표시됩니다."
 
 msgid "Yorumu düzenle"
-msgstr "Edit comment"
+msgstr "메모 편집"
 
 msgid "Boş bırakırsanız yorum silinir."
-msgstr "If you leave it empty the comment is deleted."
+msgstr "비워 두면 메모가 삭제됩니다."
 
 msgid "Yanıt yorumun altında görünür."
-msgstr "The reply appears below the comment."
+msgstr "답글은 메모 아래에 표시됩니다."
 
 msgid "Yanıt"
-msgstr "Reply"
+msgstr "답글"
 
 msgid "Şekil"
-msgstr "Figure"
+msgstr "그림"
 
 msgid "(boş not)"
-msgstr "(empty note)"
+msgstr "(빈 주석)"
 
 msgid "Önce listeden bir yer imi seçin."
-msgstr "Choose a bookmark from the list first."
+msgstr "먼저 목록에서 책갈피를 선택하세요."
 
 msgid "Köprü yalnız düzenlenebilir paragrafa eklenir."
-msgstr "A link can only be added to an editable paragraph."
+msgstr "링크는 편집할 수 있는 단락에만 추가할 수 있습니다."
 
 msgid "Web adresine ya da bu belgedeki bir yer imine bağlantı."
-msgstr "A link to a web address or a bookmark in this document."
+msgstr "웹 주소나 이 문서의 책갈피로 가는 링크입니다."
 
 msgid "Görünen metin"
-msgstr "Displayed text"
+msgstr "표시할 텍스트"
 
 msgid "Web adresi"
-msgstr "Web address"
+msgstr "웹 주소"
 
 msgid "Bu belgede"
-msgstr "In this document"
+msgstr "이 문서에서"
 
 msgid "Yer imi ya da başlık"
-msgstr "Bookmark or heading"
+msgstr "책갈피 또는 제목"
 
 msgid "Köprüyü kaldır"
-msgstr "Remove link"
+msgstr "링크 제거"
 
 msgid "Yer imi: {}"
-msgstr "Bookmark: {}"
+msgstr "책갈피: {}"
 
 msgid "Listeden bir yer imi ya da başlık seçin."
-msgstr "Choose a bookmark or heading from the list."
+msgstr "목록에서 책갈피나 제목을 선택하세요."
 
 msgid "Adres yazın."
-msgstr "Type an address."
+msgstr "주소를 입력하세요."
 
 msgid "Bu adres açılmadı: {}"
-msgstr "This address was not opened: {}"
+msgstr "이 주소는 열지 않았습니다: {}"
 
 msgid "Açılıyor: {}"
-msgstr "Opening: {}"
+msgstr "여는 중: {}"
 
 msgid "Adres açılamadı: {}"
-msgstr "Could not open the address: {}"
+msgstr "주소를 열 수 없습니다: {}"
 
 msgid "Yer imi imlecin bulunduğu paragrafa eklenir. Ad harfle başlar, boşluk içermez."
-msgstr "The bookmark is added to the paragraph with the cursor. The name starts with a letter and has no spaces."
+msgstr "책갈피는 커서가 있는 단락에 추가됩니다. 이름은 글자로 시작하고 공백이 없어야 합니다."
 
 msgid "Yer imi adı"
-msgstr "Bookmark name"
+msgstr "책갈피 이름"
 
 msgid "Belgedeki yer imleri"
-msgstr "Bookmarks in the document"
+msgstr "문서의 책갈피"
 
 msgid "Yer imi adı harfle başlamalı."
-msgstr "A bookmark name must start with a letter."
+msgstr "책갈피 이름은 글자로 시작해야 합니다."
 
 msgid "Yer imi düzenlenebilir bir paragrafa eklenir."
-msgstr "A bookmark is added to an editable paragraph."
+msgstr "책갈피는 편집할 수 있는 단락에 추가됩니다."
 
 msgid "Bu adda bir yer imi belgede zaten var."
-msgstr "There is already a bookmark with this name in the document."
+msgstr "이 이름의 책갈피가 문서에 이미 있습니다."
 
 msgid "“{}” yer imi eklendi."
-msgstr "Bookmark “{}” added."
+msgstr "책갈피 “{}”을(를) 추가했습니다."
 
 msgid "Bu yer imi birden çok paragrafa yayılıyor; Yazıt'ta silinemez."
-msgstr "This bookmark spans several paragraphs; it can't be deleted in Yazıt."
+msgstr "이 책갈피는 여러 단락에 걸쳐 있어 Yazıt에서 삭제할 수 없습니다."
 
 msgid "“{}” yer imi bulunamadı."
-msgstr "Bookmark “{}” not found."
+msgstr "책갈피 “{}”을(를) 찾을 수 없습니다."
 
 msgid "Not yalnız düzenlenebilir paragrafa eklenir."
-msgstr "A note can only be added to an editable paragraph."
+msgstr "주석은 편집할 수 있는 단락에만 추가할 수 있습니다."
 
 msgid "Son not"
-msgstr "Endnote"
+msgstr "미주"
 
 msgid "Dipnot"
-msgstr "Footnote"
+msgstr "각주"
 
 msgid "{} numaralı {}. Word'de {}."
-msgstr "{1} number {0}. In Word it is {2}."
+msgstr "{1} {0}번. Word에서는 {2} 표시됩니다."
 
 msgid "belgenin sonunda"
-msgstr "at the end of the document"
+msgstr "문서 끝에"
 
 msgid "sayfanın altında"
-msgstr "at the bottom of the page"
+msgstr "페이지 아래쪽에"
 
 msgid "Not metni"
-msgstr "Note text"
+msgstr "주석 텍스트"
 
 msgid "Notu sil"
-msgstr "Delete note"
+msgstr "주석 삭제"
 
 msgid "Belgede son not yok."
-msgstr "The document has no endnotes."
+msgstr "문서에 미주가 없습니다."
 
 msgid "Belgede dipnot yok."
-msgstr "The document has no footnotes."
+msgstr "문서에 각주가 없습니다."
 
 msgid "Belgede silinecek not yok."
-msgstr "There are no notes to delete in the document."
+msgstr "문서에 삭제할 주석이 없습니다."
 
 msgid "{} not silindi."
-msgstr "{} notes deleted."
+msgstr "주석 {}개를 삭제했습니다."
 
 msgid "İmlecin bulunduğu paragrafın altına numaralı yazı eklenir (Şekil 1: …). Numaralar kendiliğinden güncellenir."
-msgstr "Numbered text is added below the paragraph with the cursor (Figure 1: …). Numbers update by themselves."
+msgstr "커서가 있는 단락 아래에 번호가 붙은 글이 추가됩니다 (그림 1: …). 번호는 자동으로 갱신됩니다."
 
 msgid "Çapraz referans düzenlenebilir bir paragrafa eklenir."
-msgstr "A cross-reference is added to an editable paragraph."
+msgstr "상호 참조는 편집할 수 있는 단락에 추가됩니다."
 
 msgid "Seçtiğiniz yerin metni imlece eklenir; o yer değişince kendiliğinden güncellenir."
-msgstr "The text of the place you choose is added at the cursor; it updates by itself when that place changes."
+msgstr "선택한 위치의 텍스트가 커서에 추가되며, 그 위치가 바뀌면 자동으로 갱신됩니다."
 
 msgid "Neye başvurulsun?"
-msgstr "What should it refer to?"
+msgstr "무엇을 참조할까요?"
 
 msgid "Listeden bir yer seçin."
-msgstr "Choose a place from the list."
+msgstr "목록에서 위치를 선택하세요."
 
 msgid "Bu yer düzenlenemediği için başvurulamaz."
-msgstr "This place can't be referred to because it can't be edited."
+msgstr "편집할 수 없는 위치라서 참조할 수 없습니다."
 
 msgid "Figürler tablosu"
-msgstr "Table of figures"
+msgstr "그림 목차"
 
 msgid "Belgede başlık yok."
-msgstr "The document has no headings."
+msgstr "문서에 제목이 없습니다."
 
 msgid "Belgede bu etiketli resim yazısı yok."
-msgstr "The document has no captions with this label."
+msgstr "문서에 이 레이블의 캡션이 없습니다."
 
 msgid "Yenilenecek tablo yok."
-msgstr "There is no table to refresh."
+msgstr "새로 고칠 목차가 없습니다."
 
 msgid "Tablo yenilendi."
-msgstr "Table refreshed."
+msgstr "목차를 새로 고쳤습니다."
 
 msgid "{} tablo yenilendi."
-msgstr "{} tables refreshed."
+msgstr "목차 {}개를 새로 고쳤습니다."
 
 msgid "Belgede içindekiler tablosu yok."
-msgstr "The document has no table of contents."
+msgstr "문서에 목차가 없습니다."
 
 msgid "Seçilen etiketli resim yazılarının listesi imlece eklenir; varsa yenilenir."
-msgstr "A list of captions with the chosen label is added at the cursor; an existing one is refreshed."
+msgstr "선택한 레이블의 캡션 목록이 커서에 추가되며, 이미 있으면 새로 고쳐집니다."
 
 msgid "Belgede figürler tablosu yok."
-msgstr "The document has no table of figures."
+msgstr "문서에 그림 목차가 없습니다."
 
 msgid "Figürler tablosu yenilendi."
-msgstr "Table of figures refreshed."
+msgstr "그림 목차를 새로 고쳤습니다."
 
 msgid "Salt okunur"
-msgstr "Read-only"
+msgstr "읽기 전용"
 
 msgid "Yalnız açıklama"
-msgstr "Comments only"
+msgstr "메모만"
 
 msgid "Yalnız form doldurma"
-msgstr "Filling in forms only"
+msgstr "양식 채우기만"
 
 msgid "Parolayla şifreli · AES-256, Word uyumlu"
-msgstr "Password-encrypted · AES-256, Word compatible"
+msgstr "암호로 암호화됨 · AES-256, Word 호환"
 
 msgid "Kişiye özel · {} kişi · kuantum dayanıklı"
-msgstr "Encrypted for people · {} people · quantum-resistant"
+msgstr "개인별 암호화 · {}명 · 양자 내성"
 
 msgid "İmzalı: {} · {}"
-msgstr "Signed: {} · {}"
+msgstr "서명자: {} · {}"
 
 msgid "İMZA GEÇERSİZ: belge imzadan sonra değiştirilmiş"
-msgstr "SIGNATURE INVALID: the document was changed after signing"
+msgstr "서명 무효: 서명 후 문서가 변경됨"
 
 msgid "Kaydedince imzalanacak (ML-DSA-65)"
-msgstr "Will be signed when saved (ML-DSA-65)"
+msgstr "저장할 때 서명됩니다 (ML-DSA-65)"
 
 msgid "{} e-imza, hepsi geçerli"
-msgstr "{} e-signatures, all valid"
+msgstr "전자 서명 {}개, 모두 유효"
 
 msgid "{} e-imza, GEÇERSİZ olan var"
-msgstr "{} e-signatures, some INVALID"
+msgstr "전자 서명 {}개, 무효인 것이 있음"
 
 msgid "{} e-imza, kesinleşmeyen var"
-msgstr "{} e-signatures, some not conclusive"
+msgstr "전자 서명 {}개, 확정되지 않은 것이 있음"
 
 msgid "Parolalı belge açıldı; kaydedince yine aynı parolayla şifrelenir."
-msgstr "The password-protected document was opened; it is encrypted with the same password when saved."
+msgstr "암호가 걸린 문서를 열었습니다. 저장하면 같은 암호로 다시 암호화됩니다."
 
 msgid "Kişiye özel şifreli belge açıldı."
-msgstr "The document encrypted for you was opened."
+msgstr "나에게 암호화된 문서를 열었습니다."
 
 msgid "Şu alıcıların anahtarı sizde yok, kaydedince listeden çıkarlar: {}."
-msgstr "You don't have the keys of these recipients, they will be dropped when you save: {}."
+msgstr "이 받는 사람들의 키가 없어 저장하면 목록에서 빠집니다: {}."
 
 msgid "İmza geçerli: {} ({})."
-msgstr "Signature valid: {} ({})."
+msgstr "서명 유효: {} ({})."
 
 msgid "Dikkat: imza geçersiz, belge imzalandıktan sonra değiştirilmiş."
-msgstr "Warning: the signature is invalid, the document was changed after signing."
+msgstr "주의: 서명이 무효입니다. 서명 후 문서가 변경되었습니다."
 
 msgid "Belge korumalı (salt okunur)."
-msgstr "The document is protected (read-only)."
+msgstr "문서가 보호되어 있습니다 (읽기 전용)."
 
 msgid "Belge AES-256 ile şifrelenir; Yazıt, Word ve LibreOffice bu parolayla açar. Parolayı unutursanız belge açılamaz."
-msgstr "The document is encrypted with AES-256; Yazıt, Word and LibreOffice open it with this password. If you forget the password the document can't be opened."
+msgstr "문서는 AES-256으로 암호화되며 Yazıt, Word, LibreOffice에서 이 암호로 엽니다. 암호를 잊으면 문서를 열 수 없습니다."
 
 msgid "Parola"
 msgstr "암호"
 
 msgid "Parolayı yeniden yazın"
-msgstr "Type the password again"
+msgstr "암호를 다시 입력하세요"
 
 msgid "Şifrele"
-msgstr "Encrypt"
+msgstr "암호화"
 
 msgid "Şifre kaldırıldı: kaydedince belge şifresiz yazılır."
-msgstr "Encryption removed: the document is written unencrypted when saved."
+msgstr "암호화를 해제했습니다: 저장하면 문서가 암호화 없이 기록됩니다."
 
 msgid "Koruma Word'de de geçerlidir. Yazıt korumalı belgeyi salt okunur açar. Parola isteğe bağlıdır; verirseniz korumayı yalnız parolayı bilen kaldırır."
-msgstr "Protection works in Word too. Yazıt opens a protected document read-only. The password is optional; if you set one, only those who know it can remove the protection."
+msgstr "보호는 Word에서도 적용됩니다. Yazıt은 보호된 문서를 읽기 전용으로 엽니다. 암호는 선택 사항이며, 지정하면 암호를 아는 사람만 보호를 해제할 수 있습니다."
 
 msgid "Parola (isteğe bağlı)"
-msgstr "Password (optional)"
+msgstr "암호 (선택 사항)"
 
 msgid "Koru"
-msgstr "Protect"
+msgstr "보호하기"
 
 msgid "Kişiye özel şifrelerken alıcı olarak seçebileceğiniz kişilerin açık anahtarları. Anahtar dosyasını (.yazit-anahtar) kişinin kendisinden alın ve parmak izini onunla karşılaştırın."
-msgstr "Public keys of the people you can choose as recipients when encrypting. Get the key file (.yazit-anahtar) from the person directly and compare the fingerprint with them."
+msgstr "암호화할 때 받는 사람으로 고를 수 있는 사람들의 공개 키입니다. 키 파일(.yazit-anahtar)은 본인에게서 직접 받고 지문을 함께 비교하세요."
 
 msgid "Kişi ekle"
-msgstr "Add person"
+msgstr "사람 추가"
 
 msgid "Açılan özgün evrakın imzaları; Yazıt'ta yaptığınız değişiklikleri kapsamaz. Bilgi amaçlıdır, resmî doğrulama yerine geçmez."
-msgstr "Signatures of the original document that was opened; they don't cover changes you make in Yazıt. For information only, not a substitute for official verification."
+msgstr "열린 원본 문서의 서명입니다. Yazıt에서 바꾼 내용은 포함하지 않습니다. 참고용이며 공식 검증을 대신하지 않습니다."
 
 msgid "İptal durumunu denetle"
-msgstr "Check revocation status"
+msgstr "폐지 상태 확인"
 
 msgid "{}\n\nİptal listesi indiriliyor…"
-msgstr "{}\n\nDownloading the revocation list…"
+msgstr "{}\n\n폐지 목록 내려받는 중…"
 
 msgid "Yeniden dene"
-msgstr "Try again"
+msgstr "다시 시도"
 
 msgid "iptal listesi indirilemedi, internet bağlantısını denetleyin"
-msgstr "could not download the revocation list, check the internet connection"
+msgstr "폐지 목록을 내려받을 수 없습니다. 인터넷 연결을 확인하세요"
 
 msgid "Belgeyi yalnız seçtiğiniz kişiler Yazıt ile açabilir. Kuantum bilgisayarlara dayanıklı ML-KEM-768 (FIPS 203) ile X25519 birlikte kullanılır; belge AES-256-GCM ile şifrelenir. Word bu belgeyi açamaz."
-msgstr "Only the people you choose can open the document, with Yazıt. Quantum-resistant ML-KEM-768 (FIPS 203) is used together with X25519; the document is encrypted with AES-256-GCM. Word can't open this document."
+msgstr "선택한 사람만 Yazıt으로 문서를 열 수 있습니다. 양자 내성 ML-KEM-768(FIPS 203)을 X25519와 함께 쓰며, 문서는 AES-256-GCM으로 암호화됩니다. Word에서는 이 문서를 열 수 없습니다."
 
 msgid "Korumayı koyan kişinin verdiği parolayı yazın."
-msgstr "Type the password given by the person who set the protection."
+msgstr "보호를 설정한 사람이 알려 준 암호를 입력하세요."
 
 msgid "Koruma kaldırıldı: belge düzenlenebilir."
-msgstr "Protection removed: the document can be edited."
+msgstr "보호를 해제했습니다: 문서를 편집할 수 있습니다."
 
 msgid "Kaydederken imzalanmayacak."
-msgstr "It will not be signed when saved."
+msgstr "저장할 때 서명하지 않습니다."
 
 msgid "Kaydedince ML-DSA-65 ile imzalanacak. Word imzalı belgeyi yine açar."
-msgstr "It will be signed with ML-DSA-65 when saved. Word can still open a signed document."
+msgstr "저장할 때 ML-DSA-65로 서명합니다. Word에서도 서명된 문서를 열 수 있습니다."
 
 msgid "Kişiye özel şifreleme için önce kendi anahtarınız gerekir. "
-msgstr "You need your own key first to encrypt for people. "
+msgstr "개인별 암호화를 하려면 먼저 본인의 키가 필요합니다. "
 
 msgid "İmzalamak için önce kendi anahtarınız gerekir. "
-msgstr "You need your own key first to sign. "
+msgstr "서명하려면 먼저 본인의 키가 필요합니다. "
 
 msgid "Anahtar oluştur"
-msgstr "Create key"
+msgstr "키 만들기"
 
 msgid "{}Yazıt size kuantum dayanıklı bir anahtar çifti üretir (ML-KEM-768, X25519, ML-DSA-65). Gizli anahtar yalnız sizin okuyabileceğiniz bir dosyada kalır; açık anahtarı başkalarıyla paylaşırsınız."
-msgstr "{}Yazıt creates a quantum-resistant key pair for you (ML-KEM-768, X25519, ML-DSA-65). The secret key stays in a file only you can read; you share the public key with others."
+msgstr "{}Yazıt이 양자 내성 키 쌍(ML-KEM-768, X25519, ML-DSA-65)을 만들어 줍니다. 비밀 키는 본인만 읽을 수 있는 파일에 남고, 공개 키는 다른 사람과 공유합니다."
 
 msgid "Adınız (imzada ve alıcı listelerinde görünür)"
-msgstr "Your name (shown in signatures and recipient lists)"
+msgstr "이름 (서명과 받는 사람 목록에 표시)"
 
 msgid "Size kişiye özel belge göndermek isteyenlere açık anahtarınızı verin. Parmak izini telefonda ya da yüz yüze karşılaştırın."
-msgstr "Give your public key to those who want to send you documents encrypted for you. Compare the fingerprint by phone or face to face."
+msgstr "나에게 암호화된 문서를 보내려는 사람에게 공개 키를 주세요. 지문은 전화나 직접 만나서 비교하세요."
 
 msgid "{} kişilerden silindi."
-msgstr "{} was deleted from people."
+msgstr "{}을(를) 사람 목록에서 삭제했습니다."
 
 msgid "Parolayı yazın."
-msgstr "Type the password."
+msgstr "암호를 입력하세요."
 
 msgid "Parola yanlış. Büyük/küçük harfe dikkat edin."
-msgstr "Wrong password. Mind upper and lower case."
+msgstr "암호가 틀렸습니다. 대문자와 소문자를 확인하세요."
 
 msgid "Parola boş olamaz."
-msgstr "The password can't be empty."
+msgstr "암호는 비워 둘 수 없습니다."
 
 msgid "Parolalar aynı değil."
-msgstr "The passwords are not the same."
+msgstr "암호가 서로 다릅니다."
 
 msgid "Parola en az 6 karakter olmalı."
-msgstr "The password must have at least 6 characters."
+msgstr "암호는 6자 이상이어야 합니다."
 
 msgid "Kaydedince belge parolayla şifrelenecek."
-msgstr "The document will be encrypted with the password when saved."
+msgstr "저장하면 문서가 암호로 암호화됩니다."
 
 msgid "En az bir kişi seçin (siz her zaman alıcısınız)."
-msgstr "Choose at least one person (you are always a recipient)."
+msgstr "한 명 이상 선택하세요 (본인은 항상 받는 사람입니다)."
 
 msgid "Kaydedince belge size ve seçtiğiniz {} kişiye özel şifrelenecek."
-msgstr "The document will be encrypted for you and the {} people you chose when saved."
+msgstr "저장하면 문서가 본인과 선택한 {}명에게 암호화됩니다."
 
 msgid "Belge korundu: artık salt okunur. Koruma Word'de de geçerlidir."
-msgstr "The document is protected: it is now read-only. Protection works in Word too."
+msgstr "문서를 보호했습니다: 이제 읽기 전용입니다. 보호는 Word에서도 적용됩니다."
 
 msgid "Adınızı yazın."
-msgstr "Type your name."
+msgstr "이름을 입력하세요."
 
 msgid "Anahtarınız oluşturuldu. Parmak izi: {}"
-msgstr "Your key was created. Fingerprint: {}"
+msgstr "키를 만들었습니다. 지문: {}"
 
 msgid "Anahtar yazılamadı: {}"
-msgstr "Could not write the key: {}"
+msgstr "키를 기록할 수 없습니다: {}"
 
 msgid "Parolalı belge"
-msgstr "Password-protected document"
+msgstr "암호가 걸린 문서"
 
 msgid "“{}” parolayla şifrelenmiş."
-msgstr "“{}” is encrypted with a password."
+msgstr "“{}” 문서는 암호로 암호화되어 있습니다."
 
 msgid "Açık anahtarınız kaydedildi: {}"
-msgstr "Your public key was saved: {}"
+msgstr "공개 키를 저장했습니다: {}"
 
 msgid "Kaydedilemedi: {}"
-msgstr "Could not save: {}"
+msgstr "저장할 수 없습니다: {}"
 
 msgid "Bu sizin kendi açık anahtarınız."
-msgstr "This is your own public key."
+msgstr "본인의 공개 키입니다."
 
 msgid "{} eklendi. Parmak izi: {}"
-msgstr "{} added. Fingerprint: {}"
+msgstr "{} 추가됨. 지문: {}"
 
 msgid "Okunamadı: {}"
-msgstr "Could not read: {}"
+msgstr "읽을 수 없습니다: {}"
 
 msgid "Bu dosya bir Yazıt açık anahtarı değil."
-msgstr "This file is not a Yazıt public key."
+msgstr "이 파일은 Yazıt 공개 키가 아닙니다."
 
 msgid "şifreli dosya bozuk ({})"
-msgstr "the encrypted file is damaged ({})"
+msgstr "암호화된 파일이 손상되었습니다 ({})"
 
 msgid "bu belge kişiye özel şifreli; açmak için Yazıt anahtarınız gerekir"
-msgstr "this document is encrypted for specific people; you need your Yazıt key to open it"
+msgstr "이 문서는 특정인에게 암호화되어 있어 열려면 본인의 Yazıt 키가 필요합니다"
 
 msgid "bu belge size şifrelenmemiş"
-msgstr "this document was not encrypted for you"
+msgstr "이 문서는 나에게 암호화되지 않았습니다"
 
 msgid "En az bir alıcı gerekli."
-msgstr "At least one recipient is needed."
+msgstr "받는 사람이 한 명 이상 필요합니다."
 
 msgid "{} adlı kişinin anahtarı bozuk."
-msgstr "The key of {} is damaged."
+msgstr "{}의 키가 손상되었습니다."
 
 msgid "şifreleme"
-msgstr "encryption"
+msgstr "암호화"
 
 msgid "başlık"
-msgstr "header"
+msgstr "머리글"
 
 msgid "sürüm"
-msgstr "version"
+msgstr "버전"
 
 msgid "alıcı satırı"
-msgstr "recipient row"
+msgstr "받는 사람 행"
 
 msgid "kapsül"
-msgstr "capsule"
+msgstr "캡슐"
 
 msgid "anahtar açılmadı"
-msgstr "the key could not be opened"
+msgstr "키를 열 수 없습니다"
 
 msgid "içerik doğrulanamadı (kurcalanmış olabilir)"
-msgstr "the content could not be verified (it may have been tampered with)"
+msgstr "내용을 검증할 수 없습니다 (변조되었을 수 있음)"
 
 msgid "paket çok büyük"
-msgstr "the package is too large"
+msgstr "패키지가 너무 큽니다"
 
 msgid "Düzey yalnız liste paragrafında değişir."
-msgstr "The level can only be changed in a list paragraph."
+msgstr "수준은 목록 단락에서만 바꿀 수 있습니다."
+
+msgid "yorum"
+msgstr "메모"
+
+msgid "dipnot"
+msgstr "각주"
 
 msgid "{} kelime  ·  {} karakter"
-msgstr "{} words  ·  {} characters"
+msgstr "단어 {}개  ·  {}자"
 
 msgid "Bu belgede Yazıt'ın düzenleyemediği içerik var ({}). Bu bölümler korunur, kaydedince olduğu gibi kalır."
-msgstr "This document has content Yazıt can't edit ({}). These parts are protected and stay as they are when you save."
+msgstr "이 문서에는 Yazıt이 편집할 수 없는 내용({})이 있습니다. 이 부분은 보호되며 저장해도 그대로 유지됩니다."
 
 msgid "{} seçildi. Silmek için Sil tuşuna basın ya da uzun basıp “Sil”i seçin."
-msgstr "{} selected. To delete it press Delete, or press and hold and choose “Delete”."
+msgstr "{} 선택됨. 삭제하려면 Delete를 누르거나 길게 눌러 “삭제”를 선택하세요."
 
 msgid "{}: Yazıt'ta düzenlenemez, belgede olduğu gibi korunur."
-msgstr "{}: can't be edited in Yazıt, kept in the document as it is."
+msgstr "{}: Yazıt에서 편집할 수 없으며 문서에 그대로 유지됩니다."
 
 msgid "Bu paragrafta Yazıt'ın gösteremediği içerik var ({}). Düzenlemek için uzun basıp “Düzenlemeye aç”ı seçin."
-msgstr "This paragraph has content Yazıt can't show ({}). To edit, press and hold and choose “Allow editing”."
+msgstr "이 단락에는 Yazıt이 표시할 수 없는 내용({})이 있습니다. 편집하려면 길게 눌러 “편집 허용”을 선택하세요."
 
 msgid "Düzenlemeye açıldı. Bu paragrafı değiştirirseniz şunlar kaybolur: {}."
-msgstr "Opened for editing. If you change this paragraph, these are lost: {}."
+msgstr "편집을 허용했습니다. 이 단락을 바꾸면 다음이 사라집니다: {}."
 
 msgid "Resim açılamadı: {}"
-msgstr "Could not open the picture: {}"
+msgstr "그림을 열 수 없습니다: {}"
 
 msgid "Resim okunamadı: {}"
-msgstr "Could not read the picture: {}"
+msgstr "그림을 읽을 수 없습니다: {}"
 
 msgid "Resim çok büyük (en çok 50 MB)."
-msgstr "The picture is too large (at most 50 MB)."
+msgstr "그림이 너무 큽니다 (최대 50 MB)."
 
 msgid "Bu resim biçimi desteklenmiyor (PNG, JPEG, GIF, BMP)."
-msgstr "This picture format is not supported (PNG, JPEG, GIF, BMP)."
+msgstr "지원되지 않는 그림 형식입니다 (PNG, JPEG, GIF, BMP)."
 
 msgid "Resim bozuk."
-msgstr "The picture is damaged."
+msgstr "그림이 손상되었습니다."
 
 msgid "UYAP evrakının (.udf) üzerine yazılmaz: Word, ODT ya da düz metin olarak kaydedin."
-msgstr "A UYAP document (.udf) is not overwritten: save it as Word, ODT or plain text."
+msgstr "UYAP 문서(.udf)는 덮어쓰지 않습니다: Word, ODT 또는 일반 텍스트로 저장하세요."
 
 msgid "Kaydedildi; bu biçimde saklanamayanlar: {}."
-msgstr "Saved; what this format can't store: {}."
+msgstr "저장했습니다. 이 형식에 저장할 수 없는 것: {}."
 
 msgid "Şablon kaydedildi: başlangıç ekranında “Şablondan başla” altında."
-msgstr "Template saved: find it on the start screen under “Start from a template”."
+msgstr "서식 파일을 저장했습니다: 시작 화면의 “서식 파일로 시작” 아래에 있습니다."
 
 msgid "Adsız belge.docx"
-msgstr "Untitled document.docx"
+msgstr "제목 없는 문서.docx"
 
 msgid "Otomatik heceleme açık: satır sonundaki kelimeler hecesinden bölünür."
-msgstr "Automatic hyphenation on: words at line ends are split by syllable."
+msgstr "자동 하이픈 넣기 켜짐: 줄 끝의 단어를 음절로 나눕니다."
 
 msgid "Otomatik heceleme kapalı."
-msgstr "Automatic hyphenation off."
+msgstr "자동 하이픈 넣기 꺼짐."
 
 msgid "Dil değişti; bazı listeler Yazıt yeniden açılınca yenilenir."
-msgstr "The language changed; some lists are refreshed when Yazıt is opened again."
+msgstr "언어를 바꿨습니다. 일부 목록은 Yazıt을 다시 열면 갱신됩니다."
 
 msgid "Sütun grafiği"
-msgstr "Column chart"
+msgstr "세로 막대형 차트"
 
 msgid "Çubuk grafiği"
-msgstr "Bar chart"
+msgstr "가로 막대형 차트"
 
 msgid "Çizgi grafiği"
-msgstr "Line chart"
+msgstr "꺾은선형 차트"
 
 msgid "Alan grafiği"
-msgstr "Area chart"
+msgstr "영역형 차트"
 
 msgid "Pasta grafiği"
-msgstr "Pie chart"
+msgstr "원형 차트"
 
 msgid "Halka grafiği"
-msgstr "Doughnut chart"
+msgstr "도넛형 차트"
 
 msgid "Tarih seçmek için dokunun"
-msgstr "Touch to choose a date"
+msgstr "날짜를 선택하려면 터치하세요"
 
 msgid "Metin yazmak için dokunun"
-msgstr "Touch to type text"
+msgstr "텍스트를 입력하려면 터치하세요"
 
 msgid "Dikdörtgen"
-msgstr "Rectangle"
+msgstr "직사각형"
 
 msgid "Yuvarlak köşeli dikdörtgen"
-msgstr "Rounded rectangle"
+msgstr "모서리가 둥근 직사각형"
 
 msgid "Elips"
-msgstr "Ellipse"
+msgstr "타원"
 
 msgid "Üçgen"
-msgstr "Triangle"
+msgstr "삼각형"
 
 msgid "Dik üçgen"
-msgstr "Right triangle"
+msgstr "직각 삼각형"
 
 msgid "Eşkenar dörtgen"
-msgstr "Rhombus"
+msgstr "마름모"
 
 msgid "Beşgen"
-msgstr "Pentagon"
+msgstr "오각형"
 
 msgid "Altıgen"
-msgstr "Hexagon"
+msgstr "육각형"
 
 msgid "Yıldız"
-msgstr "Star"
+msgstr "별"
 
 msgid "Sağ ok"
-msgstr "Right arrow"
+msgstr "오른쪽 화살표"
 
 msgid "Sol ok"
-msgstr "Left arrow"
+msgstr "왼쪽 화살표"
 
 msgid "Kalp"
-msgstr "Heart"
+msgstr "하트"
 
 msgid "Konuşma balonu"
-msgstr "Speech bubble"
+msgstr "말풍선"
 
 msgid "Artı"
-msgstr "Plus"
+msgstr "더하기"
 
 msgid "Grafik başlığı"
-msgstr "Chart title"
+msgstr "차트 제목"
+
+msgid "Ocak"
+msgstr "1월"
 
 msgid "Şubat"
-msgstr "February"
+msgstr "2월"
+
+msgid "Mart"
+msgstr "3월"
+
+msgid "Nisan"
+msgstr "4월"
 
 msgid "Veri yok"
-msgstr "No data"
+msgstr "데이터 없음"
 
 msgid "Bir öğe seçin."
-msgstr "Choose an item."
+msgstr "항목을 선택하세요."
 
 msgid "ODT paketi okunamadı: {}"
-msgstr "Could not read the ODT package: {}"
+msgstr "ODT 패키지를 읽을 수 없습니다: {}"
 
 msgid "Dizin"
-msgstr "Index"
+msgstr "색인"
 
 msgid "ODT paketi çok büyük."
-msgstr "The ODT package is too large."
+msgstr "ODT 패키지가 너무 큽니다."
 
 msgid "ODT paketinde {} yok."
-msgstr "There is no {} in the ODT package."
+msgstr "ODT 패키지에 {}이(가) 없습니다."
 
 msgid "Bu bir metin belgesi değil (office:text yok)."
-msgstr "This is not a text document (no office:text)."
+msgstr "텍스트 문서가 아닙니다 (office:text 없음)."
 
 msgid "satır içi resimler"
-msgstr "inline pictures"
+msgstr "글 안의 그림"
+
+msgid "yorumlar"
+msgstr "메모"
 
 msgid "Word formülleri"
-msgstr "Word equations"
+msgstr "Word 수식"
 
 msgid "Word dipnotları"
-msgstr "Word footnotes"
+msgstr "Word 각주"
 
 msgid "değişiklik"
-msgstr "change"
+msgstr "변경"
 
 msgid "izlenen değişiklikler"
-msgstr "tracked changes"
+msgstr "추적된 변경 내용"
+
+msgid "çizim"
+msgstr "그리기"
+
+msgid "resim"
+msgstr "그림"
+
+msgid "bölümlerin ayrı sayfa düzeni"
+msgstr "구역별 페이지 레이아웃"
 
 msgid "ODT şifrelemesi tanınmadı."
-msgstr "The ODT encryption was not recognised."
+msgstr "ODT 암호화를 인식하지 못했습니다."
 
 msgid "Bu ODT eski bir şifrelemeyle (Blowfish) korunuyor; Yazıt açamıyor."
-msgstr "This ODT is protected with an old encryption (Blowfish); Yazıt can't open it."
+msgstr "이 ODT는 오래된 암호화(Blowfish)로 보호되어 있어 Yazıt에서 열 수 없습니다."
 
 msgid "parola yanlış"
-msgstr "wrong password"
+msgstr "암호가 틀렸습니다"
 
 msgid "bu şifreleme desteklenmiyor ({})"
-msgstr "this encryption is not supported ({})"
+msgstr "지원되지 않는 암호화입니다 ({})"
 
 msgid "{} yok"
-msgstr "no {}"
+msgstr "{} 없음"
 
 msgid "{} akışı yok"
-msgstr "no {} stream"
+msgstr "{} 스트림 없음"
 
 msgid "yalnız Agile (Office 2010 ve sonrası) şifreleme açılır"
-msgstr "only Agile encryption (Office 2010 and later) can be opened"
+msgstr "Agile 암호화(Office 2010 이후)만 열 수 있습니다"
 
 msgid "parolasız (sertifikalı) şifreleme"
-msgstr "encryption without a password (with a certificate)"
+msgstr "암호 없는 암호화 (인증서 사용)"
 
 msgid "tur sayısı çok büyük"
-msgstr "the number of rounds is too large"
+msgstr "반복 횟수가 너무 많습니다"
 
 msgid "tuz kısa"
-msgstr "the salt is too short"
+msgstr "솔트가 너무 짧습니다"
 
 msgid "bütünlük denetimi tutmadı"
-msgstr "the integrity check failed"
+msgstr "무결성 검사에 실패했습니다"
 
 msgid "paket kısa"
-msgstr "the package is too short"
+msgstr "패키지가 너무 짧습니다"
 
 msgid "paket uzunluğu"
-msgstr "package length"
+msgstr "패키지 길이"
 
 msgid "Dilekçe"
-msgstr "Petition"
+msgstr "신청서"
 
 msgid "Müdürlüğe dilekçe"
-msgstr "Petition to the school office"
+msgstr "학교에 내는 신청서"
 
 msgid "Resmî yazı"
-msgstr "Official letter"
+msgstr "공문"
 
 msgid "Sayı, konu, dağıtım"
-msgstr "Number, subject, distribution"
+msgstr "번호, 제목, 배포처"
 
 msgid "Sınav kâğıdı"
-msgstr "Exam paper"
+msgstr "시험지"
 
 msgid "Bilgiler ve sorular"
-msgstr "Details and questions"
+msgstr "정보와 문제"
 
 msgid "Ders planı"
-msgstr "Lesson plan"
+msgstr "수업 계획"
 
 msgid "Kazanımlar ve süreç"
-msgstr "Objectives and steps"
+msgstr "목표와 과정"
 
 msgid "Rapor"
-msgstr "Report"
+msgstr "보고서"
 
 msgid "Bölümlü rapor"
-msgstr "Report with sections"
+msgstr "구역이 있는 보고서"
 
 msgid "Mektup"
-msgstr "Letter"
+msgstr "편지"
 
 msgid "Kişisel mektup"
-msgstr "Personal letter"
+msgstr "개인 편지"
 
 msgid "Şablonlarım"
-msgstr "My templates"
+msgstr "내 서식 파일 모음"
 
 msgid "Şablonum"
-msgstr "My template"
+msgstr "내 서식 파일"
 
 msgid " · {}. slayt notları"
-msgstr " · notes of slide {}"
+msgstr " · 슬라이드 {} 노트"
 
 msgid "{} yer değiştirildi"
-msgstr "{} replaced"
+msgstr "{} 바뀜"
 
 msgid "Başlık eklemek için dokunun"
-msgstr "Touch to add a title"
+msgstr "제목을 추가하려면 터치하세요"
 
 msgid "Alt başlık eklemek için dokunun"
-msgstr "Touch to add a subtitle"
+msgstr "부제목을 추가하려면 터치하세요"
 
 msgid "Metin eklemek için dokunun"
-msgstr "Touch to add text"
+msgstr "텍스트를 추가하려면 터치하세요"
+
+msgid "Slayt {} / {}"
+msgstr "슬라이드 {} / {}"
 
 msgid "Önce yazısı olan bir nesne seçin."
-msgstr "First select an object with text."
+msgstr "먼저 글이 있는 개체를 선택하세요."
 
 msgid "Önce bir nesne seçin."
-msgstr "Select an object first."
+msgstr "먼저 개체를 선택하세요."
 
 msgid "Önce bir tablo seçin."
-msgstr "Select a table first."
+msgstr "먼저 표를 선택하세요."
 
 msgid "Birleştirilecek komşu hücre yok."
-msgstr "There is no neighbouring cell to merge."
+msgstr "병합할 이웃 셀이 없습니다."
 
 msgid "Bu hücre birleştirilmiş değil."
-msgstr "This cell is not merged."
+msgstr "이 셀은 병합되어 있지 않습니다."
 
 msgid "Önce bir grafik seçin."
-msgstr "Select a chart first."
+msgstr "먼저 차트를 선택하세요."
 
 msgid "Kategori {}"
-msgstr "Category {}"
+msgstr "항목 {}"
 
 msgid "Seri {}"
-msgstr "Series {}"
+msgstr "계열 {}"
 
 msgid "Önce bir animasyon seçin."
-msgstr "Select an animation first."
+msgstr "먼저 애니메이션을 선택하세요."
 
 msgid "{} resim olarak açılamadı (PNG, JPEG, GIF, BMP)."
-msgstr "{} could not be opened as a picture (PNG, JPEG, GIF, BMP)."
+msgstr "{}을(를) 그림으로 열 수 없습니다 (PNG, JPEG, GIF, BMP)."
 
 msgid "Gruplamak için en az iki nesne seçin: Shift ile dokunun ya da boş yerden çerçeve çizin."
-msgstr "Select at least two objects to group: touch with Shift or draw a frame from an empty spot."
+msgstr "그룹으로 묶으려면 개체를 둘 이상 선택하세요: Shift를 누른 채 터치하거나 빈 곳에서 틀을 그리세요."
 
 msgid "Önce bir grup seçin."
-msgstr "Select a group first."
+msgstr "먼저 그룹을 선택하세요."
 
 msgid "Önce bağlantı verilecek nesneyi seçin."
-msgstr "First select the object to give a link to."
+msgstr "먼저 링크를 넣을 개체를 선택하세요."
 
 msgid "Bağlantı adresi boş."
-msgstr "The link address is empty."
+msgstr "링크 주소가 비어 있습니다."
 
 msgid "Bu bağlantı güvenlik için açılmadı: {}"
-msgstr "This link was not opened for safety: {}"
+msgstr "안전을 위해 이 링크를 열지 않았습니다: {}"
 
 msgid "Bağlantı açılamadı: {}"
-msgstr "Could not open the link: {}"
+msgstr "링크를 열 수 없습니다: {}"
 
 msgid "{} ses ya da video olarak tanınmadı (MP4, WebM, MOV, MP3, OGG, WAV…)."
-msgstr "{} was not recognised as sound or video (MP4, WebM, MOV, MP3, OGG, WAV…)."
+msgstr "{}을(를) 소리나 동영상으로 인식하지 못했습니다 (MP4, WebM, MOV, MP3, OGG, WAV…)."
 
 msgid "Videonun karesi alınamadı; sunarken oynatmak için GStreamer eklentileri (gstreamer1.0-libav) gerekebilir."
-msgstr "Could not get a frame of the video; GStreamer plugins (gstreamer1.0-libav) may be needed to play it while presenting."
+msgstr "동영상 화면을 가져올 수 없습니다. 발표 중 재생하려면 GStreamer 플러그인(gstreamer1.0-libav)이 필요할 수 있습니다."
 
 msgid "Oynatılamadı: {}"
-msgstr "Could not play: {}"
+msgstr "재생할 수 없습니다: {}"
 
 msgid "Oynatma hatası: {}"
-msgstr "Playback error: {}"
+msgstr "재생 오류: {}"
 
 msgid "Asıl başlık stilini düzenlemek için dokunun"
-msgstr "Touch to edit the master title style"
+msgstr "마스터 제목 스타일을 편집하려면 터치하세요"
 
 msgid "Asıl metin stilini düzenleyin"
-msgstr "Edit the master text style"
+msgstr "마스터 텍스트 스타일을 편집하세요"
 
 msgid "Asıl slayt: arka plan, süsler ve başlık/metin biçimi bütün slaytlara uygulanır."
-msgstr "Slide master: background, decorations and title/text format are applied to all slides."
+msgstr "슬라이드 마스터: 배경, 장식, 제목/텍스트 서식이 모든 슬라이드에 적용됩니다."
 
 msgid "Asıl slayt düzenleniyor; önce “Asıl slaytı kapat”a dokunun."
-msgstr "The slide master is being edited; first touch “Close the slide master”."
+msgstr "슬라이드 마스터를 편집 중입니다. 먼저 “슬라이드 마스터 닫기”를 터치하세요."
 
 msgid "Geçiş bütün slaytlara uygulandı."
-msgstr "The transition was applied to all slides."
+msgstr "전환을 모든 슬라이드에 적용했습니다."
 
 msgid "Zamanlama bütün slaytlara uygulandı."
-msgstr "The timing was applied to all slides."
+msgstr "시간 설정을 모든 슬라이드에 적용했습니다."
 
 msgid "Gösterilecek slayt yok (hepsi gizli)."
-msgstr "There is no slide to show (all are hidden)."
+msgstr "표시할 슬라이드가 없습니다 (모두 숨겨짐)."
 
 msgid "Sunu"
-msgstr "Presentation"
+msgstr "프레젠테이션"
 
 msgid "{} kaydedildi."
-msgstr "{} saved."
+msgstr "{} 저장됨."
 
 msgid "Adsız sunu.pdf"
-msgstr "Untitled presentation.pdf"
+msgstr "제목 없는 프레젠테이션.pdf"
 
 msgid "Konuşmacı notu: {}"
-msgstr "Speaker note: {}"
+msgstr "발표자 노트: {}"
 
 msgid "Seçili yazı kutusu yok: konuşmacı notlarına eklendi."
-msgstr "No text box is selected: added to the speaker notes."
+msgstr "선택한 텍스트 상자가 없어 발표자 노트에 추가했습니다."
 
 msgid "Adsız sunu.pptx"
-msgstr "Untitled presentation.pptx"
+msgstr "제목 없는 프레젠테이션.pptx"
 
 msgid "Bu sunu parolayla şifreli; parolalı PowerPoint dosyaları henüz açılamıyor."
-msgstr "This presentation is encrypted with a password; password-protected PowerPoint files can't be opened yet."
+msgstr "이 프레젠테이션은 암호로 암호화되어 있습니다. 암호가 걸린 PowerPoint 파일은 아직 열 수 없습니다."
 
 msgid "Açıldı. Yazıt'ın gösteremediği: {}."
-msgstr "Opened. What Yazıt can't show: {}."
+msgstr "열었습니다. Yazıt이 표시할 수 없는 것: {}."
 
 msgid "Kaydedildi. Kaydedilemeyen: {}."
-msgstr "Saved. What could not be saved: {}."
+msgstr "저장했습니다. 저장하지 못한 것: {}."
 
 msgid "1. dönem"
-msgstr "Quarter 1"
+msgstr "1분기"
 
 msgid "2. dönem"
-msgstr "Quarter 2"
+msgstr "2분기"
 
 msgid "3. dönem"
-msgstr "Quarter 3"
+msgstr "3분기"
 
 msgid "4. dönem"
-msgstr "Quarter 4"
+msgstr "4분기"
 
 msgid "Satış"
-msgstr "Sales"
+msgstr "판매"
 
 msgid "Seri 1"
-msgstr "Series 1"
+msgstr "계열 1"
 
 msgid "Seri 2"
-msgstr "Series 2"
+msgstr "계열 2"
 
 msgid "Seri 3"
-msgstr "Series 3"
+msgstr "계열 3"
 
 msgid "Gece"
-msgstr "Night"
+msgstr "밤"
 
 msgid "Deniz"
-msgstr "Sea"
+msgstr "바다"
 
 msgid "Kâğıt"
-msgstr "Paper"
+msgstr "종이"
 
 msgid "Orman"
-msgstr "Forest"
+msgstr "숲"
 
 msgid "Gül"
-msgstr "Rose"
+msgstr "장미"
 
 msgid "desteklenmeyen biçimde resim (SVG/EMF)"
-msgstr "picture in an unsupported format (SVG/EMF)"
+msgstr "지원되지 않는 형식의 그림 (SVG/EMF)"
 
 msgid "Resim (desteklenmeyen biçim)"
-msgstr "Picture (unsupported format)"
+msgstr "그림 (지원되지 않는 형식)"
 
 msgid "grafik ya da gömülü nesne"
-msgstr "chart or embedded object"
+msgstr "차트 또는 포함된 개체"
 
 msgid "Gömülü nesne — Yazıt'ta henüz gösterilemiyor"
-msgstr "Embedded object — can't be shown in Yazıt yet"
+msgstr "포함된 개체 — 아직 Yazıt에서 표시할 수 없음"
 
 msgid "dışarıya bağlı ses/görüntü"
-msgstr "externally linked sound/video"
+msgstr "외부에 연결된 소리/영상"
 
 msgid "Ses / görüntü"
-msgstr "Sound / video"
+msgstr "소리 / 동영상"
 
 msgid "ODP paketi okunamadı: {}"
-msgstr "Could not read the ODP package: {}"
+msgstr "ODP 패키지를 읽을 수 없습니다: {}"
 
 msgid "Bu sunum parolayla şifrelenmiş; Yazıt şifreli ODP sunumlarını henüz açamıyor."
-msgstr "This presentation is encrypted with a password; Yazıt can't open encrypted ODP presentations yet."
+msgstr "이 프레젠테이션은 암호로 암호화되어 있습니다. Yazıt은 아직 암호화된 ODP 프레젠테이션을 열 수 없습니다."
 
 msgid "content.xml yok: bu bir ODP dosyası değil"
-msgstr "no content.xml: this is not an ODP file"
+msgstr "content.xml 없음: ODP 파일이 아닙니다"
 
 msgid "office:presentation yok: bu bir sunum değil"
-msgstr "no office:presentation: this is not a presentation"
+msgstr "office:presentation 없음: 프레젠테이션이 아닙니다"
 
 msgid "GStreamer başlatılamadı"
-msgstr "Could not start GStreamer"
+msgstr "GStreamer를 시작할 수 없습니다"
 
 msgid "geçici dosya yazılamadı"
-msgstr "could not write a temporary file"
+msgstr "임시 파일을 쓸 수 없습니다"
 
 msgid "dosya yolu"
-msgstr "file path"
+msgstr "파일 경로"
 
 msgid "playbin yok (gstreamer1.0-plugins-base)"
-msgstr "no playbin (gstreamer1.0-plugins-base)"
+msgstr "playbin 없음 (gstreamer1.0-plugins-base)"
 
 msgid "PPTX paketi okunamadı: {}"
-msgstr "Could not read the PPTX package: {}"
+msgstr "PPTX 패키지를 읽을 수 없습니다: {}"
 
 msgid "desteklenmeyen biçimde resim (EMF/WMF/SVG)"
-msgstr "picture in an unsupported format (EMF/WMF/SVG)"
+msgstr "지원되지 않는 형식의 그림 (EMF/WMF/SVG)"
 
 msgid "dışarıya bağlı ses/video"
-msgstr "externally linked sound/video"
+msgstr "외부에 연결된 소리/동영상"
 
 msgid "Grafik — okunamadı"
-msgstr "Chart — could not be read"
+msgstr "차트 — 읽을 수 없음"
 
 msgid "SmartArt — Yazıt'ta gösterilemiyor"
-msgstr "SmartArt — can't be shown in Yazıt"
+msgstr "SmartArt — Yazıt에서 표시할 수 없음"
 
 msgid "gömülü nesne"
-msgstr "embedded object"
+msgstr "포함된 개체"
 
 msgid "Gömülü nesne"
-msgstr "Embedded object"
+msgstr "포함된 개체"
 
 msgid "ppt/presentation.xml yok: bu bir PowerPoint dosyası değil"
-msgstr "no ppt/presentation.xml: this is not a PowerPoint file"
+msgstr "ppt/presentation.xml 없음: PowerPoint 파일이 아닙니다"
 
 msgid "{} okunamadı"
 msgstr "{}을(를) 읽지 못했습니다"
 
 msgid "Alt başlık"
-msgstr "Subtitle"
+msgstr "부제목"
 
 msgid "İçerik"
-msgstr "Content"
+msgstr "내용"
 
 msgid "Grup"
-msgstr "Group"
+msgstr "그룹"
 
 msgid "Yukarı ok"
-msgstr "Up arrow"
+msgstr "위쪽 화살표"
 
 msgid "Aşağı ok"
-msgstr "Down arrow"
+msgstr "아래쪽 화살표"
 
 msgid "Köşeli ok"
-msgstr "Elbow arrow"
+msgstr "꺾인 화살표"
 
 msgid "Paralelkenar"
-msgstr "Parallelogram"
+msgstr "평행사변형"
 
 msgid "Ad boş olamaz."
-msgstr "The name can't be empty."
+msgstr "이름은 비워 둘 수 없습니다."
 
 msgid "Ad bir harf ya da alt çizgiyle başlamalı."
-msgstr "The name must start with a letter or an underscore."
+msgstr "이름은 글자나 밑줄로 시작해야 합니다."
 
 msgid "Adda boşluk ya da işaret olamaz (alt çizgi kullanın)."
-msgstr "The name can't have spaces or signs (use an underscore)."
+msgstr "이름에는 공백이나 기호를 쓸 수 없습니다 (밑줄을 쓰세요)."
 
 msgid "Ad en çok 255 karakter olabilir."
-msgstr "The name can have at most 255 characters."
+msgstr "이름은 최대 255자입니다."
 
 msgid "Ad bir hücre adresine benzememeli (ör. A1, R, C)."
-msgstr "The name must not look like a cell address (e.g. A1, R, C)."
+msgstr "이름이 셀 주소처럼 보이면 안 됩니다 (예: A1, R, C)."
 
 msgid "Ad bir hücre adresine benzememeli (ör. R1C1)."
-msgstr "The name must not look like a cell address (e.g. R1C1)."
+msgstr "이름이 셀 주소처럼 보이면 안 됩니다 (예: R1C1)."
 
 msgid "“{}” adı bir aralık göstermiyor."
-msgstr "The name “{}” doesn't refer to a range."
+msgstr "이름 “{}”은(는) 범위를 가리키지 않습니다."
 
 msgid "“{}” adı seçime verildi."
-msgstr "The selection was named “{}”."
+msgstr "선택 영역에 “{}” 이름을 붙였습니다."
 
 msgid "Kitap"
-msgstr "Workbook"
+msgstr "통합 문서"
 
 msgid "Başvuruda hata: {}"
-msgstr "Error in the reference: {}"
+msgstr "참조 오류: {}"
 
 msgid "“{}” adı bu kapsamda zaten var."
-msgstr "The name “{}” already exists in this scope."
+msgstr "이름 “{}”은(는) 이 범위에 이미 있습니다."
 
 msgid "Bu ad bir aralık göstermiyor."
-msgstr "This name doesn't refer to a range."
+msgstr "이 이름은 범위를 가리키지 않습니다."
 
 msgid "Sayfa boş; yazdırılacak bir şey yok."
-msgstr "The sheet is empty; there is nothing to print."
+msgstr "시트가 비어 있어 인쇄할 것이 없습니다."
+
+msgid "Yazdırma alanı kaldırıldı; dolu hücrelerin hepsi yazdırılır."
+msgstr "인쇄 영역을 없앴습니다. 채워진 셀을 모두 인쇄합니다."
+
+msgid "Seçili satırlar her sayfanın başında yinelenecek."
+msgstr "선택한 행이 모든 쪽의 맨 위에 반복됩니다."
+
+msgid "Bir sayfaya sığsın"
+msgstr "한 쪽에 맞춤"
+
+msgid "Sütunlar sığsın"
+msgstr "열 맞춤"
+
+msgid "Satırlar sığsın"
+msgstr "행 맞춤"
+
+msgid "{}×{} sayfa"
+msgstr "{}×{}쪽"
 
 msgid "{} eşleşme"
-msgstr "{} matches"
+msgstr "{}개 일치"
 
 msgid "“{}” bulunamadı."
-msgstr "“{}” not found."
+msgstr "“{}”을(를) 찾을 수 없습니다."
 
 msgid " {} hücre değiştirilemedi ({})."
-msgstr " {} cells could not be changed ({})."
+msgstr " 셀 {}개는 바꿀 수 없었습니다 ({})."
 
 msgid "{} hücrede değiştirildi.{} Geri al ile dönülür."
-msgstr "Replaced in {} cells.{} Use Undo to go back."
+msgstr "셀 {}개에서 바꿨습니다.{} 되돌리려면 실행 취소를 쓰세요."
 
 msgid "bir tam sayı"
-msgstr "a whole number"
+msgstr "정수"
 
 msgid "bir sayı"
-msgstr "a number"
+msgstr "숫자"
 
 msgid "bir tarih"
-msgstr "a date"
+msgstr "날짜"
 
 msgid "bir saat"
-msgstr "a time"
+msgstr "시간"
 
 msgid "uzunlukta bir metin"
-msgstr "characters of text"
+msgstr "텍스트 길이(글자 수)"
 
 msgid "Listedeki değerlerden birini girin."
-msgstr "Enter one of the values on the list."
+msgstr "목록에 있는 값 중 하나를 입력하세요."
 
 msgid "Değer, kuralın formülünü sağlamıyor."
-msgstr "The value doesn't satisfy the rule's formula."
+msgstr "값이 규칙의 수식을 만족하지 않습니다."
 
 msgid "{} ile {} dışında"
-msgstr "outside {} to {}"
+msgstr "{}~{} 범위 밖"
 
 msgid "{} değerine eşit"
-msgstr "equal to {}"
+msgstr "{}와(과) 같음"
 
 msgid "{} değerinden farklı"
-msgstr "different from {}"
+msgstr "{}와(과) 다름"
 
 msgid "{} değerinden büyük"
-msgstr "greater than {}"
+msgstr "{}보다 큼"
 
 msgid "{} değerinden küçük"
-msgstr "less than {}"
+msgstr "{}보다 작음"
 
 msgid "en az {}"
-msgstr "at least {}"
+msgstr "{} 이상"
 
 msgid "en çok {}"
-msgstr "at most {}"
+msgstr "{} 이하"
 
 msgid "{} ile {} arasında"
-msgstr "between {} and {}"
+msgstr "{}~{} 사이"
 
 msgid "{} {} girin."
-msgstr "Enter: {1}, {0}."
+msgstr "입력: {1}, {0}."
 
 msgid "Formülde hata: {}"
-msgstr "Error in the formula: {}"
+msgstr "수식 오류: {}"
 
 msgid "Liste değerlerinde çift tırnak kullanılamaz."
-msgstr "Double quotes can't be used in list values."
+msgstr "목록 값에는 큰따옴표를 쓸 수 없습니다."
 
 msgid "Liste en çok 255 karakter olabilir; uzun listeler için bir hücre aralığı (=A1:A20) kullanın."
-msgstr "A list can have at most 255 characters; for long lists use a cell range (=A1:A20)."
+msgstr "목록은 최대 255자입니다. 긴 목록에는 셀 범위(=A1:A20)를 쓰세요."
 
 msgid "“{}” bir sayı, tarih ya da formül değil."
-msgstr "“{}” is not a number, date or formula."
+msgstr "“{}”은(는) 숫자, 날짜, 수식이 아닙니다."
 
 msgid "Bu değer hücrenin doğrulama kuralına uymuyor. {}"
-msgstr "This value breaks the validation rule of the cell. {}"
+msgstr "이 값은 셀의 유효성 규칙에 맞지 않습니다. {}"
 
 msgid "Uyarı — {}"
-msgstr "Warning — {}"
+msgstr "경고 — {}"
 
 msgid "Doğrulama kuralına uymayan hücre yok."
-msgstr "No cells break the validation rule."
+msgstr "유효성 규칙에 맞지 않는 셀이 없습니다."
 
 msgid "Liste için değerleri (; ile ayırarak) ya da bir aralık (=A1:A10) girin."
-msgstr "Enter the values for the list (separated by ;) or a range (=A1:A10)."
+msgstr "목록 값(;로 구분)이나 범위(=A1:A10)를 입력하세요."
 
 msgid "Özel kural için bir formül girin."
-msgstr "Enter a formula for the custom rule."
+msgstr "사용자 지정 규칙의 수식을 입력하세요."
 
 msgid "Bir değer girin."
-msgstr "Enter a value."
+msgstr "값을 입력하세요."
 
 msgid "“Arasında” için en büyük değeri de girin."
-msgstr "For “between”, enter the largest value too."
+msgstr "“사이에 있음”에는 가장 큰 값도 입력하세요."
 
 msgid "Seçimdeki doğrulama kuralları kaldırıldı."
-msgstr "The validation rules in the selection were removed."
+msgstr "선택 영역의 유효성 규칙을 제거했습니다."
 
 msgid "Kapanmamış tırnak"
-msgstr "Unclosed quote"
+msgstr "닫히지 않은 따옴표"
 
 msgid "Kapanmamış sayfa adı"
-msgstr "Unclosed sheet name"
+msgstr "닫히지 않은 시트 이름"
 
 msgid "Sayfa adından sonra ! bekleniyordu"
-msgstr "! was expected after the sheet name"
+msgstr "시트 이름 뒤에 !가 와야 합니다"
 
 msgid "Bilinmeyen hata değeri {}"
-msgstr "Unknown error value {}"
+msgstr "알 수 없는 오류 값 {}"
 
 msgid "Sayı okunamadı: {}"
-msgstr "Could not read the number: {}"
+msgstr "숫자를 읽을 수 없습니다: {}"
 
 msgid "Beklenmeyen karakter: {}"
-msgstr "Unexpected character: {}"
+msgstr "예상치 못한 문자: {}"
 
 msgid "Kapanmamış parantez"
-msgstr "Unclosed parenthesis"
+msgstr "닫히지 않은 괄호"
 
 msgid "{} işlevinde kapanmamış parantez"
-msgstr "Unclosed parenthesis in function {}"
+msgstr "함수 {}에 닫히지 않은 괄호"
 
 msgid "Beklenmeyen öğe: {}"
-msgstr "Unexpected item: {}"
+msgstr "예상치 못한 항목: {}"
 
 msgid "Formül eksik"
-msgstr "The formula is incomplete"
+msgstr "수식이 완성되지 않았습니다"
 
 msgid "Fazladan öğe: {}"
-msgstr "Extra item: {}"
-
-msgid "Ocak"
-msgstr "January"
-
-msgid "Mart"
-msgstr "March"
-
-msgid "Nisan"
-msgstr "April"
+msgstr "남는 항목: {}"
 
 msgid "Mayıs"
-msgstr "May"
+msgstr "5월"
 
 msgid "Haziran"
-msgstr "June"
+msgstr "6월"
 
 msgid "Temmuz"
-msgstr "July"
+msgstr "7월"
 
 msgid "Ağustos"
-msgstr "August"
+msgstr "8월"
 
 msgid "Eylül"
-msgstr "September"
+msgstr "9월"
 
 msgid "Ekim"
-msgstr "October"
+msgstr "10월"
 
 msgid "Kasım"
-msgstr "November"
+msgstr "11월"
 
 msgid "Aralık"
-msgstr "December"
+msgstr "12월"
 
 msgid "Pazartesi"
-msgstr "Monday"
+msgstr "월요일"
 
 msgid "Salı"
-msgstr "Tuesday"
+msgstr "화요일"
 
 msgid "Çarşamba"
-msgstr "Wednesday"
+msgstr "수요일"
 
 msgid "Perşembe"
-msgstr "Thursday"
+msgstr "목요일"
 
 msgid "Cuma"
-msgstr "Friday"
+msgstr "금요일"
 
 msgid "Cumartesi"
-msgstr "Saturday"
+msgstr "토요일"
 
 msgid "Pazar"
-msgstr "Sunday"
+msgstr "일요일"
 
 msgid "Değişecek hücre sayı içermeli."
-msgstr "The changing cell must contain a number."
+msgstr "바꿀 셀에는 숫자가 있어야 합니다."
 
 msgid "Hedef hücre sayı vermiyor."
-msgstr "The goal cell doesn't give a number."
+msgstr "목표 셀이 숫자를 내지 않습니다."
 
 msgid "Çözüm bulunamadı: hedef değere ulaşan bir giriş değeri yok gibi görünüyor."
-msgstr "No solution found: there seems to be no input value that reaches the goal."
+msgstr "해를 찾을 수 없습니다: 목표에 이르는 입력값이 없는 것 같습니다."
 
 msgid "Çözüm bulunamadı."
-msgstr "No solution found."
+msgstr "해를 찾을 수 없습니다."
 
 msgid "Hedef hücre geçerli bir adres değil (ör. C10)."
-msgstr "The goal cell is not a valid address (e.g. C10)."
+msgstr "목표 셀이 올바른 주소가 아닙니다 (예: C10)."
 
 msgid "Değişecek hücre geçerli bir adres değil (ör. B2)."
-msgstr "The changing cell is not a valid address (e.g. B2)."
+msgstr "바꿀 셀이 올바른 주소가 아닙니다 (예: B2)."
 
 msgid "Hedef değer bir sayı olmalı."
-msgstr "The goal value must be a number."
+msgstr "목표 값은 숫자여야 합니다."
 
 msgid "Hedef hücre bir formül içermeli."
-msgstr "The goal cell must contain a formula."
+msgstr "목표 셀에는 수식이 있어야 합니다."
 
 msgid "Değişecek hücre formül değil, bir sayı içermeli."
-msgstr "The changing cell must contain a number, not a formula."
+msgstr "바꿀 셀에는 수식이 아니라 숫자가 있어야 합니다."
 
 msgid "Çözüm bulundu: {} = {} ({} = {}). Geri al ile eski değere dönülür."
-msgstr "Solution found: {} = {} ({} = {}). Use Undo to return to the old value."
+msgstr "해를 찾았습니다: {} = {} ({} = {}). 이전 값으로 돌아가려면 실행 취소를 쓰세요."
 
 msgid "Konum tek satır ya da tek sütun olmalı."
-msgstr "The location must be a single row or a single column."
+msgstr "위치는 한 행이나 한 열이어야 합니다."
 
 msgid "Tek hücreye tek satır ya da tek sütunluk veri verilmeli."
-msgstr "A single cell needs data of a single row or a single column."
+msgstr "셀 하나에는 한 행이나 한 열의 데이터가 필요합니다."
 
 msgid "Konumdaki hücre sayısı verinin satır ya da sütun sayısına eşit olmalı."
-msgstr "The number of cells in the location must equal the number of rows or columns of the data."
+msgstr "위치의 셀 수는 데이터의 행 또는 열 수와 같아야 합니다."
 
 msgid "Mini grafik bulunamadı."
-msgstr "Sparkline not found."
+msgstr "스파크라인을 찾을 수 없습니다."
 
 msgid "Veri aralığı geçerli değil (ör. B2:F7)."
-msgstr "The data range is not valid (e.g. B2:F7)."
+msgstr "데이터 범위가 올바르지 않습니다 (예: B2:F7)."
 
 msgid "Konum geçerli değil (ör. G2:G7)."
-msgstr "The location is not valid (e.g. G2:G7)."
+msgstr "위치가 올바르지 않습니다 (예: G2:G7)."
 
 msgid "Seçimde mini grafik yok."
-msgstr "There are no sparklines in the selection."
+msgstr "선택 영역에 스파크라인이 없습니다."
 
 msgid "{} mini grafik kaldırıldı."
-msgstr "{} sparklines removed."
+msgstr "스파크라인 {}개를 제거했습니다."
 
 msgid "Ortalama: {}    Sayı: {}    Toplam: {}"
-msgstr "Average: {}    Count: {}    Sum: {}"
+msgstr "평균: {}    개수: {}    합계: {}"
 
 msgid "Sayı: {}"
-msgstr "Count: {}"
+msgstr "개수: {}"
 
 msgid "Bağlantı: {}"
-msgstr "Link: {}"
+msgstr "링크: {}"
 
 msgid "Silmek için eklediğiniz bir grafiğe ya da resme dokunun."
-msgstr "To delete, touch a chart or picture you added."
+msgstr "삭제하려면 추가한 차트나 그림을 터치하세요."
 
 msgid "Birleştirildi; yalnız sol üst hücrenin değeri kaldı ({} değer silindi)."
-msgstr "Merged; only the value of the top left cell was kept ({} values deleted)."
+msgstr "병합했습니다. 왼쪽 위 셀의 값만 남았습니다 (값 {}개 삭제)."
 
 msgid "Birleştirilmiş hücre içeren aralık sıralanamaz."
-msgstr "A range with merged cells can't be sorted."
+msgstr "병합된 셀이 있는 범위는 정렬할 수 없습니다."
 
 msgid "Sayıları toplar: TOPLA(A1:A10)"
-msgstr "Adds numbers: TOPLA(A1:A10)"
+msgstr "숫자를 더합니다: SUM(A1:A10)"
 
 msgid "Ölçüte uyanları toplar: ETOPLA(A:A;\">50\")"
-msgstr "Adds values that match a criterion: ETOPLA(A:A;\">50\")"
+msgstr "조건에 맞는 값을 더합니다: SUMIF(A:A;\">50\")"
 
 msgid "Birden çok ölçüte uyanları toplar"
-msgstr "Adds values that match several criteria"
+msgstr "여러 조건에 맞는 값을 더합니다"
 
 msgid "Sayıları çarpar"
-msgstr "Multiplies numbers"
+msgstr "숫자를 곱합니다"
 
 msgid "Aralıkları çarpıp toplar"
-msgstr "Multiplies ranges and adds the products"
+msgstr "범위를 곱한 뒤 곱을 더합니다"
 
 msgid "Belirtilen basamağa yuvarlar: YUVARLA(A1;2)"
-msgstr "Rounds to the given number of digits: YUVARLA(A1;2)"
+msgstr "지정한 자릿수로 반올림합니다: ROUND(A1;2)"
 
 msgid "Yukarı yuvarlar"
-msgstr "Rounds up"
+msgstr "올림합니다"
 
 msgid "Aşağı yuvarlar"
-msgstr "Rounds down"
+msgstr "내림합니다"
 
 msgid "Aşağıdaki tam sayıya indirir"
-msgstr "Rounds down to an integer"
+msgstr "정수로 내림합니다"
 
 msgid "Mutlak değer"
-msgstr "Absolute value"
+msgstr "절댓값"
 
 msgid "Karekök"
-msgstr "Square root"
+msgstr "제곱근"
 
 msgid "Üs alır: KUVVET(2;10)"
-msgstr "Raises to a power: KUVVET(2;10)"
+msgstr "거듭제곱합니다: POWER(2;10)"
 
 msgid "Bölümden kalan"
-msgstr "Remainder of a division"
+msgstr "나눗셈의 나머지"
 
 msgid "π sayısı"
-msgstr "The number π"
+msgstr "원주율 π"
 
 msgid "En büyük ortak bölen"
-msgstr "Greatest common divisor"
+msgstr "최대공약수"
 
 msgid "En küçük ortak kat"
-msgstr "Least common multiple"
+msgstr "최소공배수"
 
 msgid "Faktöriyel"
-msgstr "Factorial"
+msgstr "계승"
 
 msgid "İki sayı arasında rastgele tam sayı"
-msgstr "Random integer between two numbers"
+msgstr "두 수 사이의 임의의 정수"
 
 msgid "Aritmetik ortalama"
-msgstr "Arithmetic mean"
+msgstr "산술 평균"
 
 msgid "Ölçüte uyanların ortalaması"
-msgstr "Average of values that match a criterion"
+msgstr "조건에 맞는 값의 평균"
 
 msgid "En küçük değer"
-msgstr "Smallest value"
+msgstr "가장 작은 값"
 
 msgid "En büyük değer"
-msgstr "Largest value"
+msgstr "가장 큰 값"
 
 msgid "Sayı içeren hücreleri sayar"
-msgstr "Counts cells that contain numbers"
+msgstr "숫자가 있는 셀을 셉니다"
 
 msgid "Dolu hücreleri sayar"
-msgstr "Counts non-empty cells"
+msgstr "비어 있지 않은 셀을 셉니다"
 
 msgid "Boş hücreleri sayar"
-msgstr "Counts empty cells"
+msgstr "빈 셀을 셉니다"
 
 msgid "Ölçüte uyan hücreleri sayar: EĞERSAY(B:B;\">=50\")"
-msgstr "Counts cells that match a criterion: EĞERSAY(B:B;\">=50\")"
+msgstr "조건에 맞는 셀을 셉니다: COUNTIF(B:B;\">=50\")"
 
 msgid "Birden çok ölçüte uyanları sayar"
-msgstr "Counts cells that match several criteria"
+msgstr "여러 조건에 맞는 셀을 셉니다"
 
 msgid "Ortanca (medyan)"
-msgstr "Median"
+msgstr "중앙값"
 
 msgid "En sık geçen değer (mod)"
-msgstr "Most frequent value (mode)"
+msgstr "가장 자주 나오는 값 (최빈값)"
 
 msgid "Örnek standart sapma"
-msgstr "Sample standard deviation"
+msgstr "표본 표준 편차"
 
 msgid "Örnek varyans"
-msgstr "Sample variance"
+msgstr "표본 분산"
 
 msgid "Değerin sıralamadaki yeri"
-msgstr "Rank of a value"
+msgstr "값의 순위"
 
 msgid "k. en büyük değer"
-msgstr "k-th largest value"
+msgstr "k번째로 큰 값"
 
 msgid "k. en küçük değer"
-msgstr "k-th smallest value"
+msgstr "k번째로 작은 값"
 
 msgid "Koşula göre iki değerden birini verir: EĞER(A1>=50;\"Geçti\";\"Kaldı\")"
-msgstr "Gives one of two values by a condition: EĞER(A1>=50;\"Pass\";\"Fail\")"
+msgstr "조건에 따라 두 값 중 하나를 냅니다: IF(A1>=50;\"합격\";\"불합격\")"
 
 msgid "Sırayla koşulları dener"
-msgstr "Tries conditions in order"
+msgstr "조건을 차례로 시험합니다"
 
 msgid "Hepsi doğruysa DOĞRU"
-msgstr "DOĞRU (true) if all are true"
+msgstr "모두 참이면 TRUE"
 
 msgid "Biri doğruysa DOĞRU"
-msgstr "DOĞRU (true) if any is true"
+msgstr "하나라도 참이면 TRUE"
 
 msgid "Tersini verir"
-msgstr "Gives the opposite"
+msgstr "반대 값을 냅니다"
 
 msgid "Hata varsa başka değer verir"
-msgstr "Gives another value if there is an error"
+msgstr "오류가 있으면 다른 값을 냅니다"
 
 msgid "Hücre boşsa DOĞRU"
-msgstr "DOĞRU (true) if the cell is empty"
+msgstr "셀이 비어 있으면 TRUE"
 
 msgid "Değer sayıysa DOĞRU"
-msgstr "DOĞRU (true) if the value is a number"
+msgstr "값이 숫자이면 TRUE"
 
 msgid "Değer metinse DOĞRU"
-msgstr "DOĞRU (true) if the value is text"
+msgstr "값이 텍스트이면 TRUE"
 
 msgid "Değer hataysa DOĞRU"
-msgstr "DOĞRU (true) if the value is an error"
+msgstr "값이 오류이면 TRUE"
 
 msgid "Metinleri birleştirir"
-msgstr "Joins texts"
+msgstr "텍스트를 이어 붙입니다"
 
 msgid "Ayırıcıyla birleştirir"
-msgstr "Joins texts with a separator"
+msgstr "구분 기호로 텍스트를 이어 붙입니다"
 
 msgid "Soldan karakter alır"
-msgstr "Takes characters from the left"
+msgstr "왼쪽에서 문자를 가져옵니다"
 
 msgid "Sağdan karakter alır"
-msgstr "Takes characters from the right"
+msgstr "오른쪽에서 문자를 가져옵니다"
 
 msgid "Ortadan karakter alır"
-msgstr "Takes characters from the middle"
+msgstr "가운데에서 문자를 가져옵니다"
 
 msgid "Karakter sayısı"
-msgstr "Number of characters"
+msgstr "글자 수"
 
 msgid "Büyük harfe çevirir"
-msgstr "Converts to upper case"
+msgstr "대문자로 바꿉니다"
 
 msgid "Küçük harfe çevirir"
-msgstr "Converts to lower case"
+msgstr "소문자로 바꿉니다"
 
 msgid "Sözcüklerin ilk harfini büyütür"
-msgstr "Capitalises the first letter of each word"
+msgstr "단어마다 첫 글자를 대문자로 바꿉니다"
 
 msgid "Fazla boşlukları siler"
-msgstr "Removes extra spaces"
+msgstr "불필요한 공백을 지웁니다"
 
 msgid "Metnin bir parçasını değiştirir"
-msgstr "Replaces part of a text"
+msgstr "텍스트 일부를 바꿉니다"
 
 msgid "Metin içinde arar (harf duyarlı)"
-msgstr "Searches in a text (case-sensitive)"
+msgstr "텍스트에서 찾습니다 (대/소문자 구분)"
 
 msgid "Metin içinde arar"
-msgstr "Searches in a text"
+msgstr "텍스트에서 찾습니다"
 
 msgid "Sayıyı biçimli metne çevirir: METNEÇEVİR(A1;\"gg.aa.yyyy\")"
-msgstr "Converts a number to formatted text: METNEÇEVİR(A1;\"gg.aa.yyyy\")"
+msgstr "숫자를 서식 있는 텍스트로 바꿉니다: TEXT(A1;\"dd.mm.yyyy\")"
 
 msgid "Metni sayıya çevirir"
-msgstr "Converts text to a number"
+msgstr "텍스트를 숫자로 바꿉니다"
 
 msgid "Metni tekrarlar"
-msgstr "Repeats a text"
+msgstr "텍스트를 반복합니다"
 
 msgid "Bugünün tarihi"
-msgstr "Today's date"
+msgstr "오늘 날짜"
 
 msgid "Şimdiki tarih ve saat"
-msgstr "Current date and time"
+msgstr "현재 날짜와 시간"
 
 msgid "Yıl, ay, günden tarih: TARİH(2026;12;4)"
-msgstr "Date from year, month, day: TARİH(2026;12;4)"
+msgstr "연, 월, 일로 날짜 만들기: DATE(2026;12;4)"
 
 msgid "Tarihin yılı"
-msgstr "Year of a date"
+msgstr "날짜의 연도"
 
 msgid "Tarihin ayı"
-msgstr "Month of a date"
+msgstr "날짜의 월"
 
 msgid "Tarihin günü"
-msgstr "Day of a date"
+msgstr "날짜의 일"
 
 msgid "Haftanın kaçıncı günü"
-msgstr "Day of the week as a number"
+msgstr "요일 번호"
 
 msgid "İki tarih arası: ETARİHLİ(A1;B1;\"Y\")"
-msgstr "Time between two dates: ETARİHLİ(A1;B1;\"Y\")"
+msgstr "두 날짜 사이의 기간: DATEDIF(A1;B1;\"Y\")"
 
 msgid "İki tarih arasındaki gün"
-msgstr "Days between two dates"
+msgstr "두 날짜 사이의 일수"
 
 msgid "Ay ekler"
-msgstr "Adds months"
+msgstr "개월을 더합니다"
 
 msgid "İş günü sayısı"
-msgstr "Number of working days"
+msgstr "근무일 수"
 
 msgid "Saat, dakika, saniyeden saat"
-msgstr "Time from hours, minutes, seconds"
+msgstr "시, 분, 초로 시간 만들기"
 
 msgid "Saati verir"
-msgstr "Gives the hour"
+msgstr "시를 냅니다"
 
 msgid "Dakikayı verir"
-msgstr "Gives the minute"
+msgstr "분을 냅니다"
 
 msgid "İlk sütunda arayıp yandaki değeri verir: DÜŞEYARA(A2;D:E;2;YANLIŞ)"
-msgstr "Looks in the first column and gives the value beside it: DÜŞEYARA(A2;D:E;2;YANLIŞ)"
+msgstr "첫 열에서 찾아 옆 값을 냅니다: VLOOKUP(A2;D:E;2;FALSE)"
 
 msgid "İlk satırda arar"
-msgstr "Looks in the first row"
+msgstr "첫 행에서 찾습니다"
 
 msgid "Bir aralıkta arayıp diğerinden verir"
-msgstr "Looks in one range and gives the value from another"
+msgstr "한 범위에서 찾아 다른 범위의 값을 냅니다"
 
 msgid "Aralıktaki konumun değeri"
-msgstr "Value at a position in a range"
+msgstr "범위 안 위치의 값"
 
 msgid "Değerin aralıktaki sırası"
-msgstr "Position of a value in a range"
+msgstr "범위 안에서 값의 위치"
 
 msgid "Listeden seçer"
-msgstr "Chooses from a list"
+msgstr "목록에서 고릅니다"
 
 msgid "Yaklaşık arama"
-msgstr "Approximate lookup"
+msgstr "근사 찾기"
 
 msgid "Satır numarası"
-msgstr "Row number"
+msgstr "행 번호"
 
 msgid "Sütun numarası"
-msgstr "Column number"
+msgstr "열 번호"
 
 msgid "Aralıktaki satır sayısı"
-msgstr "Number of rows in a range"
+msgstr "범위의 행 수"
 
 msgid "Sayfa adı boş olamaz."
-msgstr "The sheet name can't be empty."
+msgstr "시트 이름은 비워 둘 수 없습니다."
 
 msgid "Sayfa adı en çok 31 karakter olabilir."
-msgstr "The sheet name can have at most 31 characters."
+msgstr "시트 이름은 최대 31자입니다."
 
 msgid "Sayfa adında [ ] : * ? / \\ olamaz."
-msgstr "A sheet name can't contain [ ] : * ? / \\."
+msgstr "시트 이름에는 [ ] : * ? / \\ 를 쓸 수 없습니다."
 
 msgid "Bu adda bir sayfa zaten var."
-msgstr "There is already a sheet with this name."
+msgstr "같은 이름의 시트가 이미 있습니다."
 
 msgid "“{}” adında sayfa yok."
-msgstr "There is no sheet named “{}”."
+msgstr "“{}”라는 시트가 없습니다."
 
 msgid "“{}” geçerli bir hücre adresi değil (ör. B7 ya da A1:C5)."
-msgstr "“{}” is not a valid cell address (e.g. B7 or A1:C5)."
+msgstr "“{}”은(는) 올바른 셀 주소가 아닙니다 (예: B7 또는 A1:C5)."
 
 msgid "Sayfa: {}. Etkin hücre: {}. Seçim: {}.\n"
-msgstr "Sheet: {}. Active cell: {}. Selection: {}.\n"
+msgstr "시트: {}. 활성 셀: {}. 선택: {}.\n"
 
 msgid "(Sayfa boş.)"
-msgstr "(The sheet is empty.)"
+msgstr "(시트가 비어 있습니다.)"
 
 msgid "(Tablo daha büyük: dolu alan A1:{}; yalnız başı gösterildi.)\n"
-msgstr "(The table is larger: filled area A1:{}; only the beginning is shown.)\n"
+msgstr "(표가 더 큽니다: 채워진 영역 A1:{}; 앞부분만 표시합니다.)\n"
 
 msgid "Yanıt bir formül değil."
-msgstr "The answer is not a formula."
+msgstr "답이 수식이 아닙니다."
 
 msgid "Adsız kitap.xlsx"
-msgstr "Untitled workbook.xlsx"
+msgstr "제목 없는 통합 문서.xlsx"
 
 msgid "Bu çalışma kitabı parolayla şifreli; parolalı Excel dosyaları henüz açılamıyor."
-msgstr "This workbook is encrypted with a password; password-protected Excel files can't be opened yet."
+msgstr "이 통합 문서는 암호로 보호되어 있습니다. 암호가 있는 Excel 파일은 아직 열 수 없습니다."
 
 msgid "CSV yalnız etkin sayfanın görünen değerlerini saklar (formül, biçim ve diğer sayfalar yok)"
-msgstr "CSV only stores the displayed values of the active sheet (no formulas, formats or other sheets)"
+msgstr "CSV는 활성 시트에 표시된 값만 저장합니다 (수식, 서식, 다른 시트 제외)"
 
 msgid "ODS'ye aktarılmayanlar: {}"
-msgstr "Not transferred to ODS: {}"
+msgstr "ODS로 옮기지 않은 항목: {}"
 
 msgid "Kaydedildi. {}."
-msgstr "Saved. {}."
+msgstr "저장했습니다. {}."
+
+msgid "Sayfa{}"
+msgstr "시트{}"
 
 msgid "Grafik için sayı içeren bir aralık seçin."
-msgstr "Select a range with numbers for the chart."
+msgstr "차트에 쓸 숫자가 있는 범위를 선택하세요."
 
 msgid "Grafik en çok 2000 satır ve 60 sütundan çizilir."
-msgstr "A chart is drawn from at most 2000 rows and 60 columns."
+msgstr "차트는 최대 2000행, 60열로 그립니다."
 
 msgid "Resim açılamadı (PNG, JPEG, GIF ya da BMP olmalı)."
-msgstr "Could not open the picture (it must be PNG, JPEG, GIF or BMP)."
+msgstr "그림을 열 수 없습니다 (PNG, JPEG, GIF, BMP여야 합니다)."
 
 msgid "XML okunamadı: {}"
-msgstr "Could not read the XML: {}"
+msgstr "XML을 읽을 수 없습니다: {}"
 
 msgid "ODS paketi açılamadı: {}"
-msgstr "Could not open the ODS package: {}"
+msgstr "ODS 패키지를 열 수 없습니다: {}"
 
 msgid "Bu ODS dosyası parolayla şifreli; parolalı ODS dosyaları henüz açılamıyor."
-msgstr "This ODS file is encrypted with a password; password-protected ODS files can't be opened yet."
+msgstr "이 ODS 파일은 암호로 보호되어 있습니다. 암호가 있는 ODS 파일은 아직 열 수 없습니다."
 
 msgid "Hesap tablosu gövdesi yok"
-msgstr "There is no spreadsheet body"
+msgstr "스프레드시트 본문이 없습니다"
+
+msgid "Sayfa"
+msgstr "페이지"
 
 msgid "Dosyada sayfa yok."
-msgstr "There are no sheets in the file."
+msgstr "파일에 시트가 없습니다."
 
 msgid "{} formül çözülemedi; son hesaplanan değerleri gösteriliyor"
-msgstr "{} formulas could not be worked out; their last calculated values are shown"
+msgstr "수식 {}개를 계산할 수 없어 마지막으로 계산된 값을 표시합니다"
 
 msgid "grafik ve resimler gösterilmiyor"
-msgstr "charts and pictures are not shown"
+msgstr "차트와 그림은 표시되지 않습니다"
+
+msgid "grafikler"
+msgstr "차트"
 
 msgid "resim ve şekiller"
-msgstr "pictures and shapes"
+msgstr "그림과 도형"
 
 msgid "koşullu biçim"
-msgstr "conditional formatting"
+msgstr "조건부 서식"
 
 msgid "veri doğrulama"
-msgstr "data validation"
+msgstr "데이터 유효성 검사"
 
 msgid "pivot tablolar (değerleri kalır)"
-msgstr "pivot tables (their values stay)"
+msgstr "피벗 테이블 (값은 남음)"
 
 msgid "mini grafikler"
-msgstr "sparklines"
+msgstr "스파크라인"
 
 msgid "süzgeç"
-msgstr "filter"
+msgstr "필터"
 
 msgid "desen/degrade dolgular (düz renge çevrildi)"
-msgstr "pattern/gradient fills (turned into a plain colour)"
+msgstr "무늬/그라데이션 채우기 (단색으로 바꿈)"
 
 msgid "Sütun {}"
-msgstr "Column {}"
+msgstr "{} 열"
 
 msgid "En az bir değer alanı seçin."
-msgstr "Choose at least one value field."
+msgstr "값 필드를 하나 이상 고르세요."
 
 msgid "Pivot tablonun kaynak sayfası bulunamadı."
-msgstr "The source sheet of the pivot table was not found."
+msgstr "피벗 테이블의 원본 시트를 찾을 수 없습니다."
 
 msgid "Genel Toplam"
-msgstr "Grand Total"
+msgstr "총합계"
 
 msgid "{} Toplam"
-msgstr "{} Total"
+msgstr "{} 합계"
+
+msgid "Pivot tablo için başlık satırı olan, en az iki satırlık bir veri alanı seçin."
+msgstr "피벗 테이블을 만들려면 머리글 행이 있고 두 행 이상인 데이터 범위를 선택하세요."
+
+msgid "Pivot tablo kaynağı en çok 200 sütun olabilir."
+msgstr "피벗 테이블의 원본은 최대 200열입니다."
+
+msgid "En çok iki satır alanı seçilebilir."
+msgstr "행 필드는 최대 두 개까지 고를 수 있습니다."
+
+msgid "Sütun alanı varken tek değer alanı kullanılabilir."
+msgstr "열 필드가 있으면 값 필드는 하나만 쓸 수 있습니다."
+
+msgid "Sütun alanı için bir satır alanı da seçin."
+msgstr "열 필드를 쓰려면 행 필드도 고르세요."
+
+msgid "Kitapta pivot tablo yok."
+msgstr "통합 문서에 피벗 테이블이 없습니다."
 
 msgid "(Boşlar)"
-msgstr "(Blanks)"
+msgstr "(비어 있음)"
 
 msgid "Süzmek için veri içeren bir hücre seçin."
-msgstr "Select a cell with data to filter."
+msgstr "필터를 쓰려면 데이터가 있는 셀을 선택하세요."
 
 msgid "Süzgeç en çok 1000 sütunluk alana konabilir."
-msgstr "A filter can cover at most 1000 columns."
+msgstr "필터는 최대 1000열까지 적용됩니다."
 
 msgid "{} sütunu"
-msgstr "Column {}"
+msgstr "{} 열"
 
 msgid "Gizli satır yok."
-msgstr "There are no hidden rows."
+msgstr "숨긴 행이 없습니다."
 
 msgid "Gizli sütun yok."
-msgstr "There are no hidden columns."
+msgstr "숨긴 열이 없습니다."
 
 msgid "Sayfadaki tüm gizli satırlar açıldı."
-msgstr "All hidden rows on the sheet are shown."
+msgstr "시트의 숨긴 행을 모두 표시했습니다."
 
 msgid "Sayfadaki tüm gizli sütunlar açıldı."
-msgstr "All hidden columns on the sheet are shown."
+msgstr "시트의 숨긴 열을 모두 표시했습니다."
 
 msgid "Sonsuz takvim"
-msgstr "Perpetual calendar"
+msgstr "만년 달력"
 
 msgid "Takvim {}"
-msgstr "Calendar {}"
+msgstr "달력 {}"
 
 msgid "Yılı yazın ({}–{}); takvim kendiliğinden yenilenir."
-msgstr "Type the year ({}–{}); the calendar updates itself."
+msgstr "연도를 입력하세요 ({}–{}). 달력은 저절로 바뀝니다."
 
 msgid "Yıl:"
-msgstr "Year:"
+msgstr "연도:"
 
 msgid "Bugün:"
-msgstr "Today:"
+msgstr "오늘:"
 
 msgid "Ayı seçin (1–12); takvim kendiliğinden yenilenir."
-msgstr "Choose the month (1–12); the calendar updates itself."
+msgstr "월을 고르세요 (1–12). 달력은 저절로 바뀝니다."
 
 msgid "Hesap tablosu takvimi {}–{} yılları arasında çalışır."
-msgstr "The spreadsheet calendar works between the years {}–{}."
+msgstr "스프레드시트 달력은 {}–{}년 사이에서 작동합니다."
 
 msgid "Sarı hücredeki yılı değiştirin; takvim yenilenir."
-msgstr "Change the year in the yellow cell; the calendar updates."
+msgstr "노란 셀의 연도를 바꾸면 달력이 바뀝니다."
 
 msgid "Sarı hücrelerdeki yılı ya da ayı değiştirin; takvim yenilenir."
-msgstr "Change the year or month in the yellow cells; the calendar updates."
+msgstr "노란 셀의 연도나 월을 바꾸면 달력이 바뀝니다."
 
 msgid "Hücrelerdeki tarihler 1900 yılından başlar."
-msgstr "Dates in cells start from the year 1900."
+msgstr "셀의 날짜는 1900년부터 시작합니다."
 
 msgid "XLSX paketi okunamadı: {}"
-msgstr "Could not read the XLSX package: {}"
+msgstr "XLSX 패키지를 읽을 수 없습니다: {}"
 
 msgid "xl/workbook.xml yok; bu bir Excel çalışma kitabı değil"
-msgstr "no xl/workbook.xml; this is not an Excel workbook"
+msgstr "xl/workbook.xml이 없습니다. Excel 통합 문서가 아닙니다"
 
 msgid "{} sayfası bozuk: {}"
-msgstr "sheet {} is damaged: {}"
+msgstr "시트 {}이(가) 손상되었습니다: {}"
 
 msgid "{}: {} formül çözülemedi, son hesaplanan değeri kaldı"
-msgstr "{}: {} formulas could not be worked out, their last calculated values were kept"
+msgstr "{}: 수식 {}개를 계산할 수 없어 마지막으로 계산된 값을 남겼습니다"
 
 msgid "styles.xml içinde {} yok"
-msgstr "there is no {} in styles.xml"
+msgstr "styles.xml에 {}이(가) 없습니다"
 
 msgid "styles.xml içinde fonts yok"
-msgstr "there are no fonts in styles.xml"
+msgstr "styles.xml에 글꼴(fonts)이 없습니다"
 
 msgid "XLSX yazılamadı: {}"
-msgstr "Could not write XLSX: {}"
+msgstr "XLSX를 쓸 수 없습니다: {}"
 
 msgid "Seçimde yorum yok."
-msgstr "There are no comments in the selection."
+msgstr "선택 영역에 메모가 없습니다."
 
 msgid "Yarın"
-msgstr "Tomorrow"
+msgstr "내일"
 
 msgid "Dün"
-msgstr "Yesterday"
+msgstr "어제"
 
 msgid "{} gün sonra"
-msgstr "in {} days"
+msgstr "{}일 후"
 
 msgid "{} gün önce"
-msgstr "{} days ago"
+msgstr "{}일 전"
 
 msgid "Yıl {} ile {} arasında olmalı."
-msgstr "The year must be between {} and {}."
+msgstr "연도는 {}에서 {} 사이여야 합니다."
 
 msgid "UYAP evrakının içeriği (content.xml) bulunamadı"
-msgstr "The content of the UYAP document (content.xml) was not found"
+msgstr "UYAP 문서의 내용(content.xml)을 찾을 수 없습니다"
 
 msgid "UYAP evrakı açıldı; özgün dosya değiştirilmez."
-msgstr "UYAP document opened; the original file is not changed."
+msgstr "UYAP 문서를 열었습니다. 원본 파일은 바뀌지 않습니다."
 
 msgid " {}. Ayrıntı: Koruma sekmesi, E-imzalar."
-msgstr " {}. Details: Protection tab, E-signatures."
+msgstr " {}. 자세히: 보호 탭, 전자 서명."
 
 msgid " Gösterilemeyen: {}."
-msgstr " What can't be shown: {}."
+msgstr " 표시할 수 없는 항목: {}."
 
 msgid "UYAP evrakının XML'i bozuk: {}"
-msgstr "The XML of the UYAP document is damaged: {}"
+msgstr "UYAP 문서의 XML이 손상되었습니다: {}"
 
 msgid "bu bir UYAP evrakı (UDF) değil"
-msgstr "this is not a UYAP document (UDF)"
+msgstr "UYAP 문서(UDF)가 아닙니다"
 
 msgid "arka plan resmi"
-msgstr "background picture"
+msgstr "배경 그림"
 
 msgid "tablonun fazla sütunları"
-msgstr "extra columns of the table"
+msgstr "표의 남는 열"
 
 msgid "üst/alt bilgideki resim"
-msgstr "picture in the header/footer"
+msgstr "머리글/바닥글의 그림"
 
 msgid "Resim gösterilemiyor"
-msgstr "The picture can't be shown"
+msgstr "그림을 표시할 수 없습니다"
 
 msgid "“{}” geçerli bir sayfa aralığı değil (belge {} sayfa)."
-msgstr "“{}” is not a valid page range (the document has {} pages)."
+msgstr "“{}”은(는) 올바른 쪽 범위가 아닙니다 (문서는 {}쪽)."
 
 msgid "Yazdırılacak sayfaları yazın, örneğin 1-3, 5."
-msgstr "Type the pages to print, for example 1-3, 5."
+msgstr "인쇄할 쪽을 입력하세요. 예: 1-3, 5."
 
 msgid "Yazdırma sistemi (CUPS) kurulu değil."
-msgstr "The printing system (CUPS) is not installed."
+msgstr "인쇄 시스템(CUPS)이 설치되어 있지 않습니다."
 
 msgid "Yazıcılar aranıyor…"
-msgstr "Looking for printers…"
+msgstr "프린터를 찾는 중…"
 
 msgid "Yazıcı bulunamadı. Yazıcı ayarlarından ekleyebilir ya da PDF olarak kaydedebilirsiniz."
-msgstr "No printer found. You can add one in the printer settings or save as PDF."
+msgstr "프린터를 찾을 수 없습니다. 프린터 설정에서 추가하거나 PDF로 저장할 수 있습니다."
 
 msgid "{} PDF olarak kaydedebilirsiniz."
-msgstr "{} You can save as PDF."
+msgstr "{} PDF로 저장할 수 있습니다."
 
 msgid "Yazdırılacak bir şey yok."
-msgstr "There is nothing to print."
+msgstr "인쇄할 것이 없습니다."
 
 msgid "Sayfalar henüz hazır değil."
-msgstr "The pages are not ready yet."
+msgstr "쪽이 아직 준비되지 않았습니다."
 
 msgid "Yazıcı seçilmedi."
-msgstr "No printer chosen."
+msgstr "프린터를 고르지 않았습니다."
 
 msgid "Geçici dosya yazılamadı: {}"
-msgstr "Could not write a temporary file: {}"
+msgstr "임시 파일을 쓸 수 없습니다: {}"
 
 msgid "{} yazıcısına gönderiliyor…"
-msgstr "Sending to printer {}…"
+msgstr "프린터 {}(으)로 보내는 중…"
 
 msgid "Yazıcıya gönderildi: {}"
-msgstr "Sent to the printer: {}"
+msgstr "프린터로 보냈습니다: {}"
 
 msgid "Yazdırılamadı: {}"
-msgstr "Could not print: {}"
+msgstr "인쇄할 수 없습니다: {}"
 
 msgid "Yazdırılamadı (lp çalışmadı): {}"
-msgstr "Could not print (lp did not run): {}"
+msgstr "인쇄할 수 없습니다 (lp가 실행되지 않음): {}"
 
 msgid "PDF kaydedildi: {}"
-msgstr "PDF saved: {}"
+msgstr "PDF를 저장했습니다: {}"
 
 msgid "PDF kaydedilemedi: {}"
-msgstr "Could not save the PDF: {}"
+msgstr "PDF를 저장할 수 없습니다: {}"
 
 msgid "Yazıcı ayarları açılamadı."
-msgstr "Could not open the printer settings."
+msgstr "프린터 설정을 열 수 없습니다."
 
 msgid "Geri alınacak bir şey yok."
-msgstr "There is nothing to undo."
+msgstr "되돌릴 것이 없습니다."
 
 msgid "Üstteki bölüm korumalı; bu paragrafla birleştirilemez."
-msgstr "The section above is protected; it can't be merged with this paragraph."
+msgstr "위 구역은 보호되어 있어 이 단락과 합칠 수 없습니다."
 
 msgid "Zayıf bilgisayarlar için; Türkçede hata yapabilir"
-msgstr "For weak computers; may make mistakes in Turkish"
+msgstr "성능이 낮은 컴퓨터용. 튀르키예어에서 틀릴 수 있음"
 
 msgid "Dengeli"
-msgstr "Balanced"
+msgstr "균형"
 
 msgid "Önerilen: Türkçede iyi, tahtada kabul edilir hızda"
-msgstr "Recommended: good in Turkish, acceptable speed on a board"
+msgstr "권장: 튀르키예어에 좋고 칠판에서도 쓸 만한 속도"
 
 msgid "En iyi"
-msgstr "Best"
+msgstr "최고"
 
 msgid "En doğru; güçlü işlemci ister, yavaş olabilir"
-msgstr "Most accurate; needs a strong processor and may be slow"
+msgstr "가장 정확함. 강력한 프로세서가 필요하고 느릴 수 있음"
 
 msgid "Bilinmeyen model."
-msgstr "Unknown model."
+msgstr "알 수 없는 모델입니다."
 
 msgid "Ev dizini bulunamadı."
-msgstr "Home folder not found."
+msgstr "홈 폴더를 찾을 수 없습니다."
 
 msgid "İndirilemedi: {}"
 msgstr "다운로드하지 못했습니다: {}"
 
 msgid "İndirme durduruldu."
-msgstr "Download stopped."
+msgstr "다운로드를 멈췄습니다."
 
 msgid "İndirme kesildi: {}"
-msgstr "Download interrupted: {}"
+msgstr "다운로드가 끊겼습니다: {}"
 
 msgid "Yazılamadı: {}"
-msgstr "Could not write: {}"
+msgstr "쓸 수 없습니다: {}"
 
 msgid "İndirilen dosya bozuk (doğrulama tutmadı); yeniden deneyin."
-msgstr "The downloaded file is damaged (verification failed); try again."
+msgstr "내려받은 파일이 손상되었습니다 (검증 실패). 다시 시도하세요."
 
 msgid "Bu bilgisayarın işlemcisi konuşmayı yazıya çevirmeyi desteklemiyor (AVX2 gerekli)."
-msgstr "This computer's processor doesn't support speech to text (AVX2 required)."
+msgstr "이 컴퓨터의 프로세서는 음성을 글로 바꾸는 기능을 지원하지 않습니다 (AVX2 필요)."
 
 msgid "Ses modeli indirilmemiş: Yapay Zekâ → Ayarlar."
-msgstr "No voice model downloaded: Artificial Intelligence → Settings."
+msgstr "내려받은 음성 모델이 없습니다: 인공지능 → 설정."
 
 msgid "Ses modeli yüklenemedi: {}"
-msgstr "Could not load the voice model: {}"
+msgstr "음성 모델을 불러올 수 없습니다: {}"
 
 msgid "Durduruldu."
-msgstr "Stopped."
+msgstr "멈췄습니다."
 
 msgid "Yazıya çevrilemedi: {}"
-msgstr "Could not turn it into text: {}"
+msgstr "글로 바꿀 수 없습니다: {}"
 
 msgid "Özet"
 msgstr "요약"
 
 msgid "Yazım ve dil düzeltmesi"
-msgstr "Spelling and language correction"
+msgstr "맞춤법과 표현 교정"
 
 msgid "Sadeleştirilmiş metin"
-msgstr "Simplified text"
+msgstr "쉽게 바꾼 글"
 
 msgid "Genişletilmiş metin"
-msgstr "Expanded text"
+msgstr "늘려 쓴 글"
 
 msgid "Çeviri ({})"
-msgstr "Translation ({})"
+msgstr "번역 ({})"
 
 msgid "Devamı"
-msgstr "Continuation"
+msgstr "이어 쓰기"
 
 msgid "Yanıtta sunu bulunamadı; yeniden deneyin."
-msgstr "No presentation was found in the answer; try again."
+msgstr "답에 프레젠테이션이 없습니다. 다시 시도하세요."
 
 msgid "Yanıt geçerli bir sunu değil; yeniden deneyin."
-msgstr "The answer is not a valid presentation; try again."
+msgstr "답이 올바른 프레젠테이션이 아닙니다. 다시 시도하세요."
 
 msgid "Yanıtta slayt yok; yeniden deneyin."
-msgstr "There are no slides in the answer; try again."
+msgstr "답에 슬라이드가 없습니다. 다시 시도하세요."
 
 msgid "İngilizce"
-msgstr "English"
+msgstr "영어"
 
 msgid "Almanca"
-msgstr "German"
+msgstr "독일어"
 
 msgid "Fransızca"
-msgstr "French"
+msgstr "프랑스어"
 
 msgid "Arapça"
-msgstr "Arabic"
+msgstr "아랍어"
 
 msgid "Rusça"
-msgstr "Russian"
+msgstr "러시아어"
 
 msgid "Türkçe"
-msgstr "Turkish"
+msgstr "튀르키예어"
 
 msgid "İmlece ekle"
-msgstr "Insert at the cursor"
+msgstr "커서 위치에 넣기"
 
 msgid "Altına ekle"
-msgstr "Insert below"
+msgstr "아래에 넣기"
 
 msgid "Hücreye koy"
-msgstr "Put in the cell"
+msgstr "셀에 넣기"
 
 msgid "Sunuyu oluştur"
-msgstr "Create the presentation"
+msgstr "프레젠테이션 만들기"
 
 msgid "Notlara yaz"
-msgstr "Write to the notes"
+msgstr "노트에 쓰기"
 
 msgid "Silinemedi: {}"
-msgstr "Could not delete: {}"
+msgstr "삭제할 수 없습니다: {}"
 
 msgid "Hangi dile çevrilsin?"
-msgstr "Which language should it be translated into?"
+msgstr "어떤 언어로 번역할까요?"
 
 msgid "Seçim yok: istek bütün belgeye uygulanır. Ne yapılsın?"
-msgstr "Nothing selected: the request applies to the whole document. What should be done?"
+msgstr "선택 없음: 요청이 문서 전체에 적용됩니다. 무엇을 할까요?"
 
 msgid "Seçili metne ne yapılsın? Ör. “maddeler hâlinde yaz”, “5 soru çıkar”, “şiir gibi yaz”."
-msgstr "What should be done with the selected text? E.g. “write as bullet points”, “make 5 questions”, “write it as a poem”."
+msgstr "선택한 글로 무엇을 할까요? 예: “항목으로 정리하기”, “문제 5개 만들기”, “시처럼 쓰기”."
 
 msgid "İmleçten önce metin yok: önce birkaç cümle yazın."
-msgstr "There is no text before the cursor: write a few sentences first."
+msgstr "커서 앞에 글이 없습니다. 먼저 몇 문장을 쓰세요."
 
 msgid "Belge boş."
-msgstr "The document is empty."
+msgstr "문서가 비어 있습니다."
 
 msgid "Belgeden sunu"
-msgstr "Presentation from document"
+msgstr "문서로 프레젠테이션 만들기"
 
 msgid "Belgenin içeriğinden yeni bir sunu hazırlanır ve yeni sekmede açılır. Kaç slayt olsun?"
-msgstr "A new presentation is prepared from the document and opened in a new tab. How many slides?"
+msgstr "문서 내용으로 새 프레젠테이션을 만들어 새 탭에서 엽니다. 슬라이드는 몇 장으로 할까요?"
 
 msgid "Slayt sayısı"
-msgstr "Number of slides"
+msgstr "슬라이드 수"
 
 msgid "Hazırla"
-msgstr "Prepare"
+msgstr "준비"
 
 msgid "Konuyu ve sınıfı yazın. Ör. “6. sınıf: Hücre ve bölünmeler”."
-msgstr "Type the topic and the grade. E.g. “Grade 6: Cells and cell division”."
+msgstr "주제와 학년을 쓰세요. 예: “6학년: 세포와 세포 분열”."
 
 msgid "Formül yaz ({})"
-msgstr "Write formula ({})"
+msgstr "수식 쓰기 ({})"
 
 msgid "Ne hesaplansın? Ör. “B, C ve D sütunlarının ortalaması”, “ortalama 50 ve üstüyse Geçti, değilse Kaldı yaz”."
-msgstr "What should be calculated? E.g. “the average of columns B, C and D”, “write Pass if the average is 50 or more, otherwise Fail”."
+msgstr "무엇을 계산할까요? 예: “B, C, D 열의 평균”, “평균이 50 이상이면 합격, 아니면 불합격이라고 쓰기”."
 
 msgid "Yaz"
-msgstr "Write"
+msgstr "쓰기"
 
 msgid "Bu slaytta yazı yok."
-msgstr "There is no text on this slide."
+msgstr "이 슬라이드에는 글이 없습니다."
 
 msgid "Önce metni seçin ya da imleci bir paragrafa koyun."
-msgstr "Select the text first or put the cursor in a paragraph."
+msgstr "먼저 글을 선택하거나 커서를 단락에 두세요."
 
 msgid "Seçtiğiniz içerik {} sağlayıcısına ({}) gönderilecek ve okul ağının dışına çıkacak. Öğrencilere ait kişisel verileri (ad, not, T.C. kimlik numarası…) göndermeyin (KVKK). Yerel çalışmak için Ayarlar'dan Ollama ya da Okul sunucusu seçebilirsiniz. Bu soru bu sağlayıcı için bir kez sorulur."
-msgstr "The content you chose will be sent to the provider {} ({}) and leave the school network. Don't send students' personal data (name, grades, ID number…). To work locally you can choose Ollama or School server in Settings. This question is asked once for this provider."
+msgstr "고른 내용은 제공자 {}({})(으)로 전송되어 학교 네트워크 밖으로 나갑니다. 학생의 개인 정보(이름, 성적, 신분 번호…)를 보내지 마세요. 로컬에서 작업하려면 설정에서 Ollama나 학교 서버를 고를 수 있습니다. 이 질문은 이 제공자에 대해 한 번만 표시됩니다."
 
 msgid "Formül ({})"
-msgstr "Formula ({})"
+msgstr "수식 ({})"
 
 msgid "Sunu taslağı"
-msgstr "Presentation draft"
+msgstr "프레젠테이션 초안"
 
 msgid "Konuşmacı notu"
-msgstr "Speaker note"
+msgstr "발표자 노트"
 
 msgid "Önceki istek sürüyor."
-msgstr "The previous request is still running."
+msgstr "이전 요청이 아직 진행 중입니다."
 
 msgid "Slaytlar hazırlanıyor…"
-msgstr "Preparing slides…"
+msgstr "슬라이드 준비 중…"
 
 msgid "Slaytlar hazırlanıyor… ({} slayt)"
-msgstr "Preparing slides… ({} slides)"
+msgstr "슬라이드 준비 중… ({}장)"
 
 msgid "Yanıt boş geldi; yeniden deneyin."
-msgstr "The answer came back empty; try again."
+msgstr "답이 비어 있습니다. 다시 시도하세요."
 
 msgid "Formül {} hücresine konur; ilk satırı değiştirebilirsiniz."
-msgstr "The formula goes into cell {}; you can change the first line."
+msgstr "수식은 {} 셀에 들어갑니다. 첫 줄은 바꿀 수 있습니다."
 
 msgid "{}\n\nYanıt:\n{}"
-msgstr "{}\n\nAnswer:\n{}"
+msgstr "{}\n\n답:\n{}"
 
 msgid "Yanıtta formül bulunamadı.\n\nYanıt:\n{}"
-msgstr "No formula was found in the answer.\n\nAnswer:\n{}"
+msgstr "답에서 수식을 찾을 수 없습니다.\n\n답:\n{}"
 
 msgid "{} slayt (başlık slaytıyla). “Sunuyu oluştur” yeni sekmede açar; konuşmacı notları da yazılır."
-msgstr "{} slides (with the title slide). “Create the presentation” opens it in a new tab; speaker notes are written too."
+msgstr "슬라이드 {}장 (제목 슬라이드 포함). “프레젠테이션 만들기”를 누르면 새 탭에서 열리고 발표자 노트도 기록됩니다."
 
 msgid "Metni pencerede düzeltebilirsiniz; eylem düzeltilmiş hâli kullanır."
-msgstr "You can correct the text in the window; the action uses the corrected version."
+msgstr "창에서 글을 고칠 수 있습니다. 고친 내용이 사용됩니다."
 
 msgid "Panoya kopyalandı."
-msgstr "Copied to the clipboard."
+msgstr "클립보드에 복사했습니다."
 
 msgid "Açık tablo: {}"
-msgstr "Open table: {}"
+msgstr "열린 스프레드시트: {}"
 
 msgid "Açık sunu: {}"
-msgstr "Open presentation: {}"
+msgstr "열린 프레젠테이션: {}"
 
 msgid "Açık belge: {}"
-msgstr "Open document: {}"
+msgstr "열린 문서: {}"
 
 msgid "hesap tablosu"
-msgstr "spreadsheet"
+msgstr "스프레드시트"
 
 msgid "metin belgesi"
-msgstr "text document"
+msgstr "텍스트 문서"
 
 msgid "Belgeye eklendi."
-msgstr "Added to the document."
+msgstr "문서에 추가했습니다."
 
 msgid "Dikte için önce aşağıdan bir ses modeli indirin (bir kez; sonra internetsiz çalışır)."
-msgstr "For dictation, first download a voice model below (once; it then works without the internet)."
+msgstr "받아쓰기를 하려면 먼저 아래에서 음성 모델을 내려받으세요 (한 번만. 그 뒤로는 인터넷 없이 작동)."
 
 msgid "Dinliyorum… konuşun"
-msgstr "Listening… speak"
+msgstr "듣는 중… 말씀하세요"
 
 msgid "Dinliyorum… {}:{}"
-msgstr "Listening… {}:{}"
+msgstr "듣는 중… {}:{}"
 
 msgid "Ses duyulmadı. Mikrofon açık mı? Ses düzeyini Kontrol Merkezi'nden denetleyin."
-msgstr "No sound heard. Is the microphone on? Check the sound level in the Control Centre."
+msgstr "소리가 들리지 않습니다. 마이크가 켜져 있나요? 제어 센터에서 음량을 확인하세요."
 
 msgid "Yazıya çevriliyor…"
-msgstr "Turning into text…"
+msgstr "글로 바꾸는 중…"
 
 msgid "Yazıya çevriliyor… %{}"
-msgstr "Turning into text… {}%"
+msgstr "글로 바꾸는 중… {}%"
 
 msgid "Konuşma anlaşılamadı; yeniden deneyin."
-msgstr "The speech could not be understood; try again."
+msgstr "말을 알아듣지 못했습니다. 다시 시도하세요."
 
 msgid "Ollama'da model yok. Terminalde: ollama pull qwen3:8b"
-msgstr "No model in Ollama. In a terminal: ollama pull qwen3:8b"
+msgstr "Ollama에 모델이 없습니다. 터미널에서: ollama pull qwen3:8b"
 
 msgid "Sağlayıcı model listesi vermedi; adı elle yazın."
-msgstr "The provider gave no model list; type the name yourself."
+msgstr "제공자가 모델 목록을 주지 않았습니다. 이름을 직접 입력하세요."
 
 msgid "{} model bulundu; birine dokunun."
-msgstr "{} models found; touch one."
+msgstr "모델 {}개를 찾았습니다. 하나를 터치하세요."
 
 msgid "Bağlantı tamam ({} sn): “{}”"
-msgstr "Connection OK ({} s): “{}”"
+msgstr "연결 정상 ({}초): “{}”"
 
 msgid "Adres boş olamaz."
-msgstr "The address can't be empty."
+msgstr "주소는 비워 둘 수 없습니다."
 
 msgid "Bu sağlayıcı için API anahtarı gerekli."
-msgstr "This provider needs an API key."
+msgstr "이 제공자에는 API 키가 필요합니다."
 
 msgid "Yapay zekâ ayarları kaydedildi."
-msgstr "Artificial intelligence settings saved."
+msgstr "인공지능 설정을 저장했습니다."
 
 msgid "{} ses modeli indiriliyor…"
-msgstr "Downloading the {} voice model…"
+msgstr "음성 모델 {} 내려받는 중…"
 
 msgid "Ses modeli indirildi: Dikte hazır."
-msgstr "Voice model downloaded: Dictation is ready."
+msgstr "음성 모델을 내려받았습니다. 받아쓰기를 쓸 수 있습니다."
 
 msgid "zaman aşımı"
 msgstr "시간 초과"
 
 msgid "bağlantı reddedildi (hizmet çalışıyor mu?)"
-msgstr "connection refused (is the service running?)"
+msgstr "연결이 거부됨 (서비스가 실행 중인가요?)"
 
 msgid "adres bulunamadı"
-msgstr "address not found"
+msgstr "주소를 찾을 수 없음"
 
 msgid "Ollama'ya bağlanılamadı ({}). Ollama kurulu ve açık mı?"
-msgstr "Could not connect to Ollama ({}). Is Ollama installed and running?"
+msgstr "Ollama에 연결할 수 없습니다 ({}). Ollama가 설치되어 실행 중인가요?"
 
 msgid "{} sağlayıcısına bağlanılamadı: {}"
-msgstr "Could not connect to the provider {}: {}"
+msgstr "제공자 {}에 연결할 수 없습니다: {}"
 
 msgid "Anahtar geçersiz ya da yetkisiz (HTTP {}): {}"
-msgstr "The key is invalid or not authorised (HTTP {}): {}"
+msgstr "키가 올바르지 않거나 권한이 없습니다 (HTTP {}): {}"
 
 msgid "Bulunamadı (HTTP 404): {}"
-msgstr "Not found (HTTP 404): {}"
+msgstr "찾을 수 없음 (HTTP 404): {}"
 
 msgid "Sağlayıcı çok fazla istek dedi (HTTP 429): {}"
-msgstr "The provider said too many requests (HTTP 429): {}"
+msgstr "제공자가 요청이 너무 많다고 합니다 (HTTP 429): {}"
 
 msgid "{} için API anahtarı gerekli: Yapay Zekâ → Ayarlar."
-msgstr "{} needs an API key: Artificial Intelligence → Settings."
+msgstr "{}에는 API 키가 필요합니다: 인공지능 → 설정."
 
 msgid "Model seçilmedi: Yapay Zekâ → Ayarlar → “Modelleri getir”."
-msgstr "No model chosen: Artificial Intelligence → Settings → “Get models”."
+msgstr "모델을 고르지 않았습니다: 인공지능 → 설정 → “모델 가져오기”."
 
 msgid "Ollama'da “{}” modeli yok. Terminalde: ollama pull {}"
-msgstr "There is no “{}” model in Ollama. In a terminal: ollama pull {}"
+msgstr "Ollama에 “{}” 모델이 없습니다. 터미널에서: ollama pull {}"
 
 msgid "Yanıt okunamadı: {}"
-msgstr "Could not read the answer: {}"
+msgstr "답을 읽을 수 없습니다: {}"
 
 msgid "Okul sunucusu meşgul ya da model yükleniyor; biraz sonra yeniden deneyin."
-msgstr "The school server is busy or the model is loading; try again shortly."
+msgstr "학교 서버가 바쁘거나 모델을 불러오는 중입니다. 잠시 뒤 다시 시도하세요."
 
 msgid "Yanıt anlaşılamadı."
-msgstr "The answer could not be understood."
+msgstr "답을 해석할 수 없습니다."
 
 msgid "Yanıtta metin yok."
-msgstr "There is no text in the answer."
+msgstr "답에 글이 없습니다."
 
 msgid "Claude bu isteği yanıtlamadı (güvenlik reddi)."
-msgstr "Claude did not answer this request (safety refusal)."
+msgstr "Claude가 이 요청에 답하지 않았습니다 (안전상 거부)."
 
 msgid "Claude hatası"
-msgstr "Claude error"
+msgstr "Claude 오류"
 
 msgid "Model listesi anlaşılamadı."
-msgstr "The model list could not be understood."
+msgstr "모델 목록을 해석할 수 없습니다."
 
 msgid "Kayıt aracı bulunamadı (pw-record, parecord ya da arecord)."
-msgstr "No recording tool found (pw-record, parecord or arecord)."
+msgstr "녹음 도구를 찾을 수 없습니다 (pw-record, parecord 또는 arecord)."
 
 msgid "{} kayda başlayamadı (mikrofon bağlı mı?)."
-msgstr "{} could not start recording (is a microphone connected?)."
+msgstr "{}이(가) 녹음을 시작하지 못했습니다 (마이크가 연결되어 있나요?)."
 
 msgid "{} çalıştırılamadı: {}"
 msgstr "{} 실행 실패: {}"
@@ -5868,16 +5937,16 @@ msgid "Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri."
 msgstr "자유 소프트웨어: GNU GPL 3.0 이상."
 
 msgid "Kelime İşlemci"
-msgstr "Word Processor"
+msgstr "워드 프로세서"
 
 msgid "Belge yaz ve düzenle"
-msgstr "Write and edit documents"
+msgstr "문서 작성과 편집"
 
 msgid "Yeni metin belgesi"
-msgstr "New text document"
+msgstr "새 텍스트 문서"
 
 msgid "Yeni hesap tablosu"
-msgstr "New spreadsheet"
+msgstr "새 스프레드시트"
 
 msgid "Yeni sunum"
-msgstr "New presentation"
+msgstr "새 프레젠테이션"

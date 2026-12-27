@@ -295,7 +295,7 @@ impl<'a, 'i> Okuyucu<'a, 'i> {
                         RESIM_KARAKTERI.to_string()
                     }
                     None => {
-                        self.eksikler.push("resim");
+                        self.eksikler.push(tr("resim"));
                         continue;
                     }
                 }

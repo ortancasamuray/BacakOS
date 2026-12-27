@@ -133,6 +133,11 @@ pub fn not_istegi(slayt: &str) -> Istek {
 
 // ------------------------------------------------------------------ formül
 
+const TURKCE_ISLEVLER: &str = "Excel'in Türkçe işlev adlarını kullan (TOPLA, ORTALAMA, EĞER, EĞERSAY, ETOPLA, \
+        DÜŞEYARA, ÇAPRAZARA, YUVARLA, MAK, MİN, BİRLEŞTİR, BUGÜN, VE, YADA, ÇOKEĞERSAY…)";
+const INGILIZCE_ISLEVLER: &str = "Excel'in İngilizce işlev adlarını kullan (SUM, AVERAGE, IF, COUNTIF, SUMIF, \
+        VLOOKUP, XLOOKUP, ROUND, MAX, MIN, CONCATENATE, TODAY, AND, OR, COUNTIFS…)";
+
 pub fn formul_istegi(aciklama: &str, baglam: &str) -> Istek {
     let sistem = "Sen bir hesap tablosu uzmanısın. Kullanıcının Türkçe anlattığı hesap için TEK bir formül yaz. \
         Kurallar: formül = ile başlar; Excel'in Türkçe işlev adlarını kullan (TOPLA, ORTALAMA, EĞER, EĞERSAY, ETOPLA, \
@@ -140,9 +145,14 @@ pub fn formul_istegi(aciklama: &str, baglam: &str) -> Istek {
         noktalı virgülle (;) ayır; ondalık ayırıcı virgüldür; metinleri çift tırnak içine al. Tablodaki gerçek \
         hücre adreslerini kullan; başlık satırını hesaba katma. Yanıtın ilk satırı yalnız formül olsun; ikinci \
         satırda formülün ne yaptığını tek kısa cümleyle Türkçe açıkla. Başka bir şey yazma.";
+    debug_assert!(sistem.contains(TURKCE_ISLEVLER));
     let sistem = match bacak_sdk::dil::etkin() {
         "tr" => sistem.to_string(),
-        _ => format!("{sistem} Açıklamayı Türkçe değil, şu dilde yaz: {}.", bacak_sdk::dil::etkin_ad()),
+        _ => {
+            // Arayüz Türkçe değilken işlev adları İngilizce gösterilir (formul::turkce_adlar).
+            let sistem = sistem.replace("Kullanıcının Türkçe anlattığı", "Kullanıcının anlattığı").replace(TURKCE_ISLEVLER, INGILIZCE_ISLEVLER);
+            format!("{sistem} Açıklamayı Türkçe değil, şu dilde yaz: {}.", bacak_sdk::dil::etkin_ad())
+        }
     };
     Istek {
         sistem,

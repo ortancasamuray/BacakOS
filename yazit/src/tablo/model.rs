@@ -4,7 +4,7 @@
 //! başvurular hedef hücrenin mutlak konumunu tutar; `$` yalnız kopyalarken
 //! ve doldururken kaymayı belirler.
 
-use bacak_sdk::dil::tr;
+use bacak_sdk::dil::{tr, trf};
 use std::cell::RefCell;
 use std::collections::{BTreeMap, HashMap};
 use std::rc::Rc;
@@ -153,6 +153,11 @@ impl Hata {
             Hata::Bos => "#BOŞ!",
             Hata::Dongu => "#DÖNGÜ!",
         }
+    }
+
+    /// Ekranda gösterilen ad: Türkçe arayüzde Türkçe, diğer dillerde İngilizce.
+    pub fn yerel(self) -> &'static str {
+        if super::formul::turkce_adlar() { self.tr() } else { self.en() }
     }
 
     /// Dosyada saklanan (İngilizce) ad.
@@ -957,6 +962,11 @@ pub fn ad_esit(a: &str, b: &str) -> bool {
     a.chars().count() == b.chars().count() && a.chars().zip(b.chars()).all(|(x, y)| x == y || x.to_uppercase().eq(y.to_uppercase()))
 }
 
+/// "Sayfa1", "Sheet1", "Tabelle1"…: yeni sayfanın etkin dildeki adı.
+pub fn varsayilan_sayfa_adi(n: usize) -> String {
+    trf("Sayfa{}", &[&n])
+}
+
 impl Default for Kitap {
     fn default() -> Kitap {
         Kitap::yeni()
@@ -965,7 +975,7 @@ impl Default for Kitap {
 
 impl Kitap {
     pub fn yeni() -> Kitap {
-        let mut k = Kitap { sayfalar: vec![Sayfa::yeni("Sayfa1")], etkin: 0, stiller: Vec::new(), stil_sira: HashMap::new(), onbellek: RefCell::default(), ozgun: None, adlar: Vec::new() };
+        let mut k = Kitap { sayfalar: vec![Sayfa::yeni(varsayilan_sayfa_adi(1))], etkin: 0, stiller: Vec::new(), stil_sira: HashMap::new(), onbellek: RefCell::default(), ozgun: None, adlar: Vec::new() };
         k.stil_ekle(Stil::default());
         k
     }
@@ -1001,7 +1011,7 @@ impl Kitap {
     }
 
     pub fn yeni_sayfa_adi(&self) -> String {
-        (1..).map(|n| format!("Sayfa{n}")).find(|a| self.sayfa_bul(a).is_none()).unwrap_or_default()
+        (1..).map(|n| varsayilan_sayfa_adi(n)).find(|a| self.sayfa_bul(a).is_none()).unwrap_or_default()
     }
 }
 

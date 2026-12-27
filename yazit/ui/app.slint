@@ -3389,7 +3389,7 @@ export component Uygulama inherits BacakPencere {
                 }
                 MenuAyirac { }
                 for b[n] in root.numara-bicimleri: MenuSatiri {
-                    simge: (root.ust-no == b || root.alt-no == b || ((root.ust-no == "Sayfa 1 / 1" || root.alt-no == "Sayfa 1 / 1") && n == 2)) ? Simge.tamam : Simge.bos;
+                    simge: (root.ust-no == b || root.alt-no == b) ? Simge.tamam : Simge.bos;
                     metin: @tr("Biçim: {}", b);
                     tiklandi => { root.numara-bicimi(n); }
                 }

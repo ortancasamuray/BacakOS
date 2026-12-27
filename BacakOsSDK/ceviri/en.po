@@ -4683,7 +4683,7 @@ msgid "Sayfa yönlendirmesi"
 msgstr "Page orientation"
 
 msgid "{} sütun"
-msgstr "{} columns"
+msgstr "Columns: {}"
 
 msgid "Sütunlar"
 msgstr "Columns"
@@ -5256,10 +5256,10 @@ msgid "Veriyi kaldır"
 msgstr "Remove the data"
 
 msgid "  (tek)"
-msgstr "  (odd)"
+msgstr "  (single)"
 
 msgid "  (çift)"
-msgstr "  (even)"
+msgstr "  (double)"
 
 msgid "Hukuki: üst numaralar da yazılır"
 msgstr "Legal: upper numbers are written too"
@@ -9519,7 +9519,7 @@ msgid "Pil"
 msgstr "Battery"
 
 msgid "Anahtar"
-msgstr "Switch"
+msgstr "Key"
 
 msgid "Ampermetre"
 msgstr "Ammeter"
@@ -12980,8 +12980,8 @@ msgstr "M4 red dwarf"
 msgid "Yılancı"
 msgstr "Ophiuchus"
 
-msgid "Gökyüzünde konumu en hızlı değişen yıldız: her yıl Ay'ın görünen çapının yaklaşık yarısı kadar kayar. Yaklaşık 10 milyar yaşında, çok yaşlı bir yıldızdır. 2024–2025'te dört küçük gezegeni bulundu."
-msgstr "The star whose position in the sky changes fastest: every year it shifts by a small fraction of the Moon's apparent width. It is very old, about 10 billion years. Four small planets were found in 2024–2025."
+msgid "Gökyüzünde konumu en hızlı değişen yıldız: yaklaşık 180 yılda Ay'ın görünen çapı kadar yer değiştirir. Yaklaşık 10 milyar yaşında, çok yaşlı bir yıldızdır. 2024–2025'te dört küçük gezegeni bulundu."
+msgstr "The star whose position in the sky changes fastest: in about 180 years it shifts by the Moon's apparent width. It is very old, about 10 billion years. Four small planets were found in 2024–2025."
 
 msgid "Barnard d"
 msgstr "Barnard d"
@@ -17577,10 +17577,10 @@ msgid "Pazar"
 msgstr "Sunday"
 
 msgid "Sayıları toplar: TOPLA(A1:A10)"
-msgstr "Adds numbers: TOPLA(A1:A10)"
+msgstr "Adds numbers: SUM(A1:A10)"
 
 msgid "Ölçüte uyanları toplar: ETOPLA(A:A;\">50\")"
-msgstr "Adds values that match a criterion: ETOPLA(A:A;\">50\")"
+msgstr "Adds values that match a criterion: SUMIF(A:A;\">50\")"
 
 msgid "Birden çok ölçüte uyanları toplar"
 msgstr "Adds values that match several criteria"
@@ -17592,7 +17592,7 @@ msgid "Aralıkları çarpıp toplar"
 msgstr "Multiplies ranges and adds the products"
 
 msgid "Belirtilen basamağa yuvarlar: YUVARLA(A1;2)"
-msgstr "Rounds to the given number of digits: YUVARLA(A1;2)"
+msgstr "Rounds to the given number of digits: ROUND(A1;2)"
 
 msgid "Yukarı yuvarlar"
 msgstr "Rounds up"
@@ -17610,7 +17610,7 @@ msgid "Karekök"
 msgstr "Square root"
 
 msgid "Üs alır: KUVVET(2;10)"
-msgstr "Raises to a power: KUVVET(2;10)"
+msgstr "Raises to a power: POWER(2;10)"
 
 msgid "Bölümden kalan"
 msgstr "Remainder of a division"
@@ -17652,7 +17652,7 @@ msgid "Boş hücreleri sayar"
 msgstr "Counts empty cells"
 
 msgid "Ölçüte uyan hücreleri sayar: EĞERSAY(B:B;\">=50\")"
-msgstr "Counts cells that match a criterion: EĞERSAY(B:B;\">=50\")"
+msgstr "Counts cells that match a criterion: COUNTIF(B:B;\">=50\")"
 
 msgid "Birden çok ölçüte uyanları sayar"
 msgstr "Counts cells that match several criteria"
@@ -17679,16 +17679,16 @@ msgid "k. en küçük değer"
 msgstr "k-th smallest value"
 
 msgid "Koşula göre iki değerden birini verir: EĞER(A1>=50;\"Geçti\";\"Kaldı\")"
-msgstr "Gives one of two values by a condition: EĞER(A1>=50;\"Pass\";\"Fail\")"
+msgstr "Gives one of two values by a condition: IF(A1>=50;\"Pass\";\"Fail\")"
 
 msgid "Sırayla koşulları dener"
 msgstr "Tries conditions in order"
 
 msgid "Hepsi doğruysa DOĞRU"
-msgstr "DOĞRU (true) if all are true"
+msgstr "TRUE if all are true"
 
 msgid "Biri doğruysa DOĞRU"
-msgstr "DOĞRU (true) if any is true"
+msgstr "TRUE if any is true"
 
 msgid "Tersini verir"
 msgstr "Gives the opposite"
@@ -17697,16 +17697,16 @@ msgid "Hata varsa başka değer verir"
 msgstr "Gives another value if there is an error"
 
 msgid "Hücre boşsa DOĞRU"
-msgstr "DOĞRU (true) if the cell is empty"
+msgstr "TRUE if the cell is empty"
 
 msgid "Değer sayıysa DOĞRU"
-msgstr "DOĞRU (true) if the value is a number"
+msgstr "TRUE if the value is a number"
 
 msgid "Değer metinse DOĞRU"
-msgstr "DOĞRU (true) if the value is text"
+msgstr "TRUE if the value is text"
 
 msgid "Değer hataysa DOĞRU"
-msgstr "DOĞRU (true) if the value is an error"
+msgstr "TRUE if the value is an error"
 
 msgid "Metinleri birleştirir"
 msgstr "Joins texts"
@@ -17748,7 +17748,7 @@ msgid "Metin içinde arar"
 msgstr "Searches in a text"
 
 msgid "Sayıyı biçimli metne çevirir: METNEÇEVİR(A1;\"gg.aa.yyyy\")"
-msgstr "Converts a number to formatted text: METNEÇEVİR(A1;\"gg.aa.yyyy\")"
+msgstr "Converts a number to formatted text: TEXT(A1;\"dd.mm.yyyy\")"
 
 msgid "Metni sayıya çevirir"
 msgstr "Converts text to a number"
@@ -17763,7 +17763,7 @@ msgid "Şimdiki tarih ve saat"
 msgstr "Current date and time"
 
 msgid "Yıl, ay, günden tarih: TARİH(2026;12;4)"
-msgstr "Date from year, month, day: TARİH(2026;12;4)"
+msgstr "Date from year, month, day: DATE(2026;12;4)"
 
 msgid "Tarihin yılı"
 msgstr "Year of a date"
@@ -17778,7 +17778,7 @@ msgid "Haftanın kaçıncı günü"
 msgstr "Day of the week as a number"
 
 msgid "İki tarih arası: ETARİHLİ(A1;B1;\"Y\")"
-msgstr "Time between two dates: ETARİHLİ(A1;B1;\"Y\")"
+msgstr "Time between two dates: DATEDIF(A1;B1;\"Y\")"
 
 msgid "İki tarih arasındaki gün"
 msgstr "Days between two dates"
@@ -17799,7 +17799,7 @@ msgid "Dakikayı verir"
 msgstr "Gives the minute"
 
 msgid "İlk sütunda arayıp yandaki değeri verir: DÜŞEYARA(A2;D:E;2;YANLIŞ)"
-msgstr "Looks in the first column and gives the value beside it: DÜŞEYARA(A2;D:E;2;YANLIŞ)"
+msgstr "Looks in the first column and gives the value beside it: VLOOKUP(A2;D:E;2;FALSE)"
 
 msgid "İlk satırda arar"
 msgstr "Looks in the first row"
@@ -17908,3 +17908,372 @@ msgstr "warn"
 
 msgid "engelle"
 msgstr "block"
+
+msgid "{} ({} kayıt)"
+msgstr "{} (entries: {})"
+
+msgid "Yapıldı"
+msgstr "Done"
+
+msgid "Gün"
+msgstr "Day"
+
+msgid "Yaklaşan"
+msgstr "Upcoming"
+
+msgid "Önümüzdeki 30 günde kayıt yok."
+msgstr "No entries in the next 30 days."
+
+msgid "Bu günde kayıt yok."
+msgstr "No entries on this day."
+
+msgid "Belge yap"
+msgstr "Make document"
+
+msgid "Yeni kayıt"
+msgstr "New entry"
+
+msgid "15 dakika geri"
+msgstr "15 minutes earlier"
+
+msgid "15 dakika ileri"
+msgstr "15 minutes later"
+
+msgid "Kaydı düzenle"
+msgstr "Edit entry"
+
+msgid "Ne yapılacak?"
+msgstr "What needs doing?"
+
+msgid "İlk gün"
+msgstr "First day"
+
+msgid "Önceki gün"
+msgstr "Previous day"
+
+msgid "Sonraki gün"
+msgstr "Next day"
+
+msgid "Başlangıç"
+msgstr "Start"
+
+msgid "Tüm gün"
+msgstr "All day"
+
+msgid "Bitiş"
+msgstr "End"
+
+msgid "Hatırlatma (Yazıt açıkken)"
+msgstr "Reminder (while Yazıt is open)"
+
+msgid "Not"
+msgstr "Note"
+
+msgid "Kayıt silinsin mi?"
+msgstr "Delete this entry?"
+
+msgid "Yalnız bu gün"
+msgstr "Only this day"
+
+msgid "Bu gün ve sonrası"
+msgstr "This day and later"
+
+msgid "Bütün yinelemeler"
+msgstr "All repeats"
+
+msgid "Hatırlatma"
+msgstr "Reminder"
+
+msgid "ve {} kayıt daha"
+msgstr "and {} more"
+
+msgid "Ajandayı aç"
+msgstr "Open planner"
+
+msgid "Ajanda — Yazıt"
+msgstr "Planner — Yazıt"
+
+msgid "Ajanda"
+msgstr "Planner"
+
+msgid "Günlük işler, hatırlatmalar"
+msgstr "Daily tasks, reminders"
+
+msgid "Her gün"
+msgstr "Every day"
+
+msgid "Hafta içi"
+msgstr "Weekdays"
+
+msgid "Her hafta"
+msgstr "Every week"
+
+msgid "Her ay"
+msgstr "Every month"
+
+msgid "Her yıl"
+msgstr "Every year"
+
+msgid "Ajanda dosyası bozuk ya da yarım"
+msgstr "The planner file is damaged or incomplete"
+
+msgid "Ajanda okunamadı ({}): {}"
+msgstr "Could not read the planner ({}): {}"
+
+msgid "Ajanda kaydedilemedi: {}"
+msgstr "Could not save the planner: {}"
+
+msgid "10 dakika önce"
+msgstr "10 minutes before"
+
+msgid "1 saat önce"
+msgstr "1 hour before"
+
+msgid "1 gün önce"
+msgstr "1 day before"
+
+msgid "O gün 08.00"
+msgstr "That day at 08:00"
+
+msgid "Bir gün önce 08.00"
+msgstr "The day before at 08:00"
+
+msgid "Hatırlatma: {}"
+msgstr "Reminder: {}"
+
+msgid "Yaklaşan kayıtlar"
+msgstr "Upcoming entries"
+
+msgid "Önümüzdeki {} gün"
+msgstr "Next {} days"
+
+msgid "Ne yapılacağını yazın."
+msgstr "Enter what needs doing."
+
+msgid "Saat anlaşılmadı; 09:30 gibi yazın."
+msgstr "Time not understood; write it like 09:30."
+
+msgid "Bitiş saati başlangıçtan sonra olmalı."
+msgstr "The end time must be after the start."
+
+msgid "Kayıt"
+msgstr "Entry"
+
+msgid "Ajanda — yaklaşan kayıtlar"
+msgstr "Planner — upcoming entries"
+
+msgid "Ajanda — {}"
+msgstr "Planner — {}"
+
+msgid "Bu ayda kayıt yok."
+msgstr "No entries in this month."
+
+msgid "Yinelenmez"
+msgstr "Does not repeat"
+
+msgid "Vaktinde"
+msgstr "On time"
+
+msgid "Yineleme"
+msgstr "Repeat"
+
+msgid "Slayt {} / {}"
+msgstr "Slide {} / {}"
+
+msgid "Sayfa{}"
+msgstr "Sheet{}"
+
+msgid "yorumlar"
+msgstr "comments"
+
+msgid "çizim"
+msgstr "drawing"
+
+msgid "resim"
+msgstr "picture"
+
+msgid "grafikler"
+msgstr "charts"
+
+msgid "yorum"
+msgstr "comment"
+
+msgid "dipnot"
+msgstr "footnote"
+
+msgid "bölümlerin ayrı sayfa düzeni"
+msgstr "separate page layout of sections"
+
+msgid "Sütunlar sığsın"
+msgstr "Fit columns"
+
+msgid "Satırlar sığsın"
+msgstr "Fit rows"
+
+msgid "Bir sayfaya sığsın"
+msgstr "Fit on one page"
+
+msgid "{}×{} sayfa"
+msgstr "{}×{} pages"
+
+msgid "Yazdırma alanı kaldırıldı; dolu hücrelerin hepsi yazdırılır."
+msgstr "Print area removed; all filled cells will be printed."
+
+msgid "Seçili satırlar her sayfanın başında yinelenecek."
+msgstr "The selected rows will repeat at the top of every page."
+
+msgid "Pivot tablo için başlık satırı olan, en az iki satırlık bir veri alanı seçin."
+msgstr "For a pivot table, select a data range with a header row and at least two rows."
+
+msgid "Pivot tablo kaynağı en çok 200 sütun olabilir."
+msgstr "A pivot table source can have at most 200 columns."
+
+msgid "En çok iki satır alanı seçilebilir."
+msgstr "At most two row fields can be chosen."
+
+msgid "Sütun alanı varken tek değer alanı kullanılabilir."
+msgstr "With a column field, only one value field can be used."
+
+msgid "Sütun alanı için bir satır alanı da seçin."
+msgstr "For a column field, choose a row field too."
+
+msgid "Kitapta pivot tablo yok."
+msgstr "There is no pivot table in the workbook."
+
+msgid "{} km/sa"
+msgstr "{} km/h"
+
+msgid "{} dk"
+msgstr "{} min"
+
+msgid "{} sa"
+msgstr "{} h"
+
+msgid "{} sa {} dk"
+msgstr "{} h {} min"
+
+msgid "{} sn"
+msgstr "{} s"
+
+msgid "{},{} sn"
+msgstr "{},{} s"
+
+msgid "{},{}{} sn"
+msgstr "{},{}{} s"
+
+msgid "sn"
+msgstr "s"
+
+msgid "23 sa 56 dk"
+msgstr "23 h 56 min"
+
+msgid "24 sa 37 dk"
+msgstr "24 h 37 min"
+
+msgid "9 sa 56 dk"
+msgstr "9 h 56 min"
+
+msgid "10 sa 34 dk"
+msgstr "10 h 34 min"
+
+msgid "16 sa 6 dk"
+msgstr "16 h 6 min"
+
+msgid "7 sa 39 dk"
+msgstr "7 h 39 min"
+
+msgid "30 sa 18 dk"
+msgstr "30 h 18 min"
+
+msgid "yaz"
+msgstr "summer"
+
+msgid "ilkbahar"
+msgstr "spring"
+
+msgid "sonbahar"
+msgstr "autumn"
+
+msgid "kuzey"
+msgstr "north"
+
+msgid "kuzeye"
+msgstr "north"
+
+msgid "kinetik"
+msgstr "kinetic"
+
+msgid "sabit"
+msgstr "constant"
+
+msgid "ters"
+msgstr "inverted"
+
+msgid "normal"
+msgstr "normal"
+
+msgid "evre"
+msgstr "phase"
+
+msgid "yedigen"
+msgstr "heptagon"
+
+msgid "sekizgen"
+msgstr "octagon"
+
+msgid "deniz"
+msgstr "sea"
+
+msgid "bilinmiyor"
+msgstr "unknown"
+
+msgid "evet"
+msgstr "yes"
+
+msgid "durduruldu"
+msgstr "paused"
+
+msgid "saydam"
+msgstr "transparent"
+
+msgid "%{}"
+msgstr "{}%"
+
+msgid "Okundu: y = {}"
+msgstr "Read: y = {}"
+
+msgid "Anahtar@tahta"
+msgstr "Switch"
+
+msgid "Madde@tahta"
+msgstr "Substance"
+
+msgid "Grafik@tahta"
+msgstr "Graph"
+
+msgid "Grafik@yazit"
+msgstr "Chart"
+
+msgid "Kas@vucut"
+msgstr "Muscle"
+
+msgid "Üst@vucut"
+msgstr "Top"
+
+msgid "Çıkış@gunessistemi"
+msgstr "Exit"
+
+msgid "Saat@gunessistemi"
+msgstr "Horologium"
+
+msgid "Çıkış@vucut"
+msgstr "Exit"
+
+msgid "Yıldız@gunessistemi"
+msgstr "Star"
+
+msgid "Dokunmatik tahtalar için etkileşimli 3B anatomi atlası."
+msgstr "An interactive 3D anatomy atlas for touch boards."
+
+msgid "Dokunmatik tahtalar için etkileşimli 3B Güneş Sistemi modeli."
+msgstr "An interactive 3D model of the Solar System for touch boards."
