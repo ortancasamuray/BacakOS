@@ -480,6 +480,10 @@ export component UserPage inherits VerticalLayout {
     in-out property <string> password;
     in-out property <string> password-confirm;
     in-out property <bool> root-same-password;
+    /// Turan giriş PIN'i (öğretmen ekranında "PIN ile Giriş"); ArchMan'da yok.
+    in property <bool> pin-required;
+    in-out property <string> pin;
+    in-out property <string> pin-confirm;
 
     /// 0..=4, computed in Rust by `backend::user::password_score`.
     in property <int> password-score;
@@ -501,6 +505,9 @@ export component UserPage inherits VerticalLayout {
 
         VerticalLayout {
             horizontal-stretch: 1;
+            // Equal halves, whatever is typed into them.
+            preferred-width: 0px;
+            min-width: 0px;
             spacing: 8px;
             Label { text: "Kullanıcı adı"; }
             Field {
@@ -511,6 +518,9 @@ export component UserPage inherits VerticalLayout {
         }
         VerticalLayout {
             horizontal-stretch: 1;
+            // Equal halves, whatever is typed into them.
+            preferred-width: 0px;
+            min-width: 0px;
             spacing: 8px;
             Label { text: "Bilgisayar adı"; }
             Field {
@@ -526,6 +536,9 @@ export component UserPage inherits VerticalLayout {
 
         VerticalLayout {
             horizontal-stretch: 1;
+            // Equal halves, whatever is typed into them.
+            preferred-width: 0px;
+            min-width: 0px;
             alignment: start;
             spacing: 8px;
             Label { text: "Parola"; }
@@ -554,6 +567,9 @@ export component UserPage inherits VerticalLayout {
         }
         VerticalLayout {
             horizontal-stretch: 1;
+            // Equal halves, whatever is typed into them.
+            preferred-width: 0px;
+            min-width: 0px;
             alignment: start;
             spacing: 8px;
             Label { text: "Parola (tekrar)"; }
@@ -565,6 +581,53 @@ export component UserPage inherits VerticalLayout {
             Text {
                 text: root.password-confirm == "" ? " " : (root.password-confirm == root.password ? "Parolalar eşleşiyor" : "Parolalar eşleşmiyor");
                 color: root.password-confirm == root.password ? Theme.success : Theme.danger;
+                font-size: Theme.font-label;
+            }
+        }
+    }
+
+    if root.pin-required: HorizontalLayout {
+        spacing: Theme.gap;
+
+        VerticalLayout {
+            horizontal-stretch: 1;
+            // Equal halves, whatever is typed into them.
+            preferred-width: 0px;
+            min-width: 0px;
+            alignment: start;
+            spacing: 8px;
+            Label { text: "Giriş PIN'i (6–8 rakam)"; }
+            Field {
+                secret: true;
+                input-type: InputType.number;
+                text <=> root.pin;
+                edited => { root.changed(); }
+            }
+            Text {
+                text: "Giriş ekranında Öğretmen → PIN ile Giriş";
+                color: Theme.text-dim;
+                font-size: Theme.font-label;
+                wrap: word-wrap;
+                min-width: 0px;
+            }
+        }
+        VerticalLayout {
+            horizontal-stretch: 1;
+            // Equal halves, whatever is typed into them.
+            preferred-width: 0px;
+            min-width: 0px;
+            alignment: start;
+            spacing: 8px;
+            Label { text: "PIN (tekrar)"; }
+            Field {
+                secret: true;
+                input-type: InputType.number;
+                text <=> root.pin-confirm;
+                edited => { root.changed(); }
+            }
+            Text {
+                text: root.pin-confirm == "" ? " " : (root.pin-confirm == root.pin ? "PIN'ler eşleşiyor" : "PIN'ler eşleşmiyor");
+                color: root.pin-confirm == root.pin ? Theme.success : Theme.danger;
                 font-size: Theme.font-label;
             }
         }

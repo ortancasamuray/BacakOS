@@ -214,6 +214,7 @@ mod tests {
                 username: "kullanici".into(),
                 password: "cokGizliParola1!".into(),
                 root_same_password: true,
+                pin: "246810".into(),
             },
             locale: "tr_TR.UTF-8".into(),
             mok_code: None,

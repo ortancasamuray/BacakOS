@@ -17,6 +17,7 @@ use super::install::{Config, Reporter, TARGET};
 use super::medium;
 use super::plan::{Plan, Role};
 use super::timezone;
+use super::user;
 
 /// Packages the running live image needs but an installed system must not
 /// keep: they only make sense while booted from `/run/live/medium`, and their
@@ -568,7 +569,55 @@ pub fn account(config: &Config, cancel: &Cancel, on: &mut Reporter) -> Result<()
         // Ubuntu model: no root password, sudo only.
         cmd::chroot(TARGET, "passwd", &["--lock", "root"], cancel)?;
     }
+    if !account.pin.is_empty() {
+        if cmd::is_dry_run() {
+            log::info!("[dry-run] {} için giriş PIN'i yazılır", account.username);
+        } else {
+            write_login_pin(TARGET, &account.username, &account.pin)?;
+        }
+    }
     on(1.0, "");
+    Ok(())
+}
+
+/// Turan's login PIN: `~/.config/bacak/giris-pin`, the user's own, 0600 —
+/// bacak-display-manager ignores the file otherwise. Missing directories
+/// on the way are created for the user too.
+fn write_login_pin(root: &str, username: &str, pin: &str) -> Result<()> {
+    use std::os::unix::fs::{chown, OpenOptionsExt};
+    let passwd = std::fs::read_to_string(format!("{root}/etc/passwd")).context("/etc/passwd okunamadı")?;
+    let (uid, gid, home) = passwd
+        .lines()
+        .map(|l| l.split(':').collect::<Vec<_>>())
+        .find(|f| f.len() >= 6 && f[0] == username)
+        .and_then(|f| Some((f[2].parse::<u32>().ok()?, f[3].parse::<u32>().ok()?, f[5].to_string())))
+        .with_context(|| format!("{username} /etc/passwd içinde yok"))?;
+
+    let mut salt = [0u8; 16];
+    std::io::Read::read_exact(&mut std::fs::File::open("/dev/urandom")?, &mut salt)?;
+    let record = user::pin_record(pin, &salt);
+
+    let home = std::path::PathBuf::from(format!("{root}{home}"));
+    let mut dir = home.clone();
+    for part in [".config", "bacak"] {
+        dir.push(part);
+        if !dir.is_dir() {
+            std::fs::create_dir(&dir).with_context(|| format!("{} oluşturulamadı", dir.display()))?;
+            chown(&dir, Some(uid), Some(gid))?;
+        }
+    }
+    let path = dir.join("giris-pin");
+    let mut file = std::fs::OpenOptions::new()
+        .write(true)
+        .create(true)
+        .truncate(true)
+        .mode(0o600)
+        .open(&path)
+        .with_context(|| format!("{} yazılamadı", path.display()))?;
+    std::io::Write::write_all(&mut file, record.as_bytes())?;
+    file.sync_all()?;
+    chown(&path, Some(uid), Some(gid))?;
+    log::info!("{username} için Turan giriş PIN'i yazıldı");
     Ok(())
 }
 
@@ -717,6 +766,35 @@ fn write_file(path: &str, contents: &str) -> Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn login_pin_file_is_the_users_own_and_private() {
+        use std::os::unix::fs::{MetadataExt, PermissionsExt};
+        let root = std::env::temp_dir().join(format!("kur-pin-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        std::fs::create_dir_all(root.join("etc")).unwrap();
+        std::fs::create_dir_all(root.join("home/ogretmen")).unwrap();
+        let me = std::fs::metadata(&root).unwrap();
+        std::fs::write(
+            root.join("etc/passwd"),
+            format!("root:x:0:0::/root:/bin/bash\nogretmen:x:{}:{}::/home/ogretmen:/bin/bash\n", me.uid(), me.gid()),
+        )
+        .unwrap();
+
+        write_login_pin(root.to_str().unwrap(), "ogretmen", "246810").unwrap();
+
+        let path = root.join("home/ogretmen/.config/bacak/giris-pin");
+        let meta = std::fs::metadata(&path).unwrap();
+        assert_eq!(meta.permissions().mode() & 0o777, 0o600);
+        assert_eq!(meta.uid(), me.uid());
+        let text = std::fs::read_to_string(&path).unwrap();
+        let parts: Vec<&str> = text.trim().split(':').collect();
+        assert_eq!(parts[0..2], ["v1", "100000"]);
+        let salt: Vec<u8> = (0..16).map(|i| u8::from_str_radix(&parts[2][i * 2..i * 2 + 2], 16).unwrap()).collect();
+        assert_eq!(text, user::pin_record("246810", &salt.try_into().unwrap()));
+        assert!(write_login_pin(root.to_str().unwrap(), "yok", "246810").is_err());
+        std::fs::remove_dir_all(&root).unwrap();
+    }
 
     #[test]
     fn autologin_lines_are_dropped_only_where_they_belong() {

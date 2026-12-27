@@ -29,6 +29,9 @@ thiserror = "1"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 
+# Turan giriş PIN özeti (bacak-compositor ve bacak-display-manager ile aynı biçim).
+sha2 = "0.10"
+
 # Logging — the installer writes a full transcript to /var/log/kur.log.
 log = "0.4"
 env_logger = "0.11"

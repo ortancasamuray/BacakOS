@@ -75,6 +75,7 @@ fn main() -> Result<()> {
     let ui = MainWindow::new()?;
     ui.global::<Theme>().set_dark(true);
     ui.set_product_name(backend::distro::product_name().into());
+    ui.set_pin_required(backend::user::pin_required());
 
     let locales = locale::list_locales();
     let keymaps = locale::list_keymaps()?;
@@ -171,7 +172,7 @@ fn can_advance(ui: &MainWindow, state: &AppState) -> bool {
         0 => true,
         1 => !state.zones.is_empty(),
         2 => pages::build_plan(state).is_ok(),
-        3 => pages::account_from_ui(ui).validate(&ui.get_password_confirm()).is_ok(),
+        3 => pages::account_from_ui(ui).validate(&ui.get_password_confirm(), &ui.get_pin_confirm()).is_ok(),
         _ => false,
     }
 }
@@ -273,7 +274,7 @@ fn refresh_can_start(ui: &MainWindow) {
         if let Err(error) = pages::build_plan(state) {
             return error;
         }
-        if let Err(error) = pages::account_from_ui(ui).validate(&ui.get_password_confirm()) {
+        if let Err(error) = pages::account_from_ui(ui).validate(&ui.get_password_confirm(), &ui.get_pin_confirm()) {
             return format!("{error}");
         }
         String::new()
@@ -356,7 +357,7 @@ fn build_config(ui: &MainWindow) -> Option<install::Config> {
 
         let account = pages::account_from_ui(ui);
         account
-            .validate(&ui.get_password_confirm())
+            .validate(&ui.get_password_confirm(), &ui.get_pin_confirm())
             .inspect_err(|error| log::error!("hesap geçersiz: {error}"))
             .ok()?;
 

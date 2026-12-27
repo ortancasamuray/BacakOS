@@ -64,8 +64,9 @@ fn config_from_env() -> Result<Config> {
         username: required("KUR_USERNAME")?,
         password: required("KUR_PASSWORD")?,
         root_same_password: std::env::var("KUR_ROOT_SAME").ok().as_deref() != Some("0"),
+        pin: if crate::backend::user::pin_required() { required("KUR_PIN")? } else { String::new() },
     };
-    account.validate(&account.password).context("hesap bilgileri geçersiz")?;
+    account.validate(&account.password, &account.pin).context("hesap bilgileri geçersiz")?;
 
     let mok_code = signing::enroll_code_for(plan.is_uefi());
     Ok(Config {

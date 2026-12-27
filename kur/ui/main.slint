@@ -15,7 +15,7 @@ import {
 export { Theme, StepModel, DiskModel, PartitionModel, SegmentModel, GapModel, PlannedCreateModel }
 
 export component MainWindow inherits Window {
-    in property <string> product-name: "BacakOS";
+    in property <string> product-name: "Bacak";
     title: root.product-name + " Kurulum";
     preferred-width: 1280px;
     preferred-height: 800px;
@@ -57,6 +57,9 @@ export component MainWindow inherits Window {
     in-out property <string> password;
     in-out property <string> password-confirm;
     in-out property <bool> root-same-password: true;
+    in property <bool> pin-required: true;
+    in-out property <string> pin;
+    in-out property <string> pin-confirm;
     in property <int> password-score;
     in property <string> validation-error;
 
@@ -103,16 +106,29 @@ export component MainWindow inherits Window {
                 padding: 22px;
                 spacing: 6px;
 
-                Text {
-                    text: root.product-name;
-                    color: Theme.text;
-                    font-size: 26px;
-                    font-weight: 800;
-                }
-                Text {
-                    text: "Anadolu Panteri";
-                    color: Theme.text-dim;
-                    font-size: 14px;
+                HorizontalLayout {
+                    spacing: 14px;
+                    Image {
+                        source: @image-url("images/anadolupanteri.png");
+                        width: 64px;
+                        height: 64px;
+                        image-rendering: smooth;
+                    }
+                    VerticalLayout {
+                        alignment: center;
+                        spacing: 2px;
+                        Text {
+                            text: root.product-name;
+                            color: Theme.text;
+                            font-size: 26px;
+                            font-weight: 800;
+                        }
+                        Text {
+                            text: "Anadolu Panteri";
+                            color: Theme.text-dim;
+                            font-size: 14px;
+                        }
+                    }
                 }
                 Rectangle { height: 24px; }
 
@@ -187,6 +203,9 @@ export component MainWindow inherits Window {
                 password <=> root.password;
                 password-confirm <=> root.password-confirm;
                 root-same-password <=> root.root-same-password;
+                pin-required: root.pin-required;
+                pin <=> root.pin;
+                pin-confirm <=> root.pin-confirm;
                 password-score: root.password-score;
                 validation-error: root.validation-error;
                 changed => { root.user-changed(); }

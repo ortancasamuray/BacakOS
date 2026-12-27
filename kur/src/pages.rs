@@ -277,9 +277,16 @@ pub fn wire_account(ui: &MainWindow) {
         // about "parolalar eşleşmiyor" on the first keystroke is noise.
         let account = account_from_ui(&ui);
         let confirm = ui.get_password_confirm();
-        let message = match account.validate(&confirm) {
+        let pin_confirm = ui.get_pin_confirm();
+        let message = match account.validate(&confirm, &pin_confirm) {
             Ok(()) => String::new(),
             Err(_) if confirm.is_empty() && !account.password.is_empty() => String::new(),
+            // Same for the PIN: wait for its confirmation before complaining.
+            Err(crate::backend::user::ValidationError::PinInvalid | crate::backend::user::ValidationError::PinMismatch)
+                if pin_confirm.is_empty() =>
+            {
+                String::new()
+            }
             Err(error) => error.to_string(),
         };
         ui.set_validation_error(message.into());
@@ -293,5 +300,6 @@ pub fn account_from_ui(ui: &MainWindow) -> Account {
         username: ui.get_username().to_string(),
         password: ui.get_password().to_string(),
         root_same_password: ui.get_root_same_password(),
+        pin: if crate::backend::user::pin_required() { ui.get_pin().to_string() } else { String::new() },
     }
 }

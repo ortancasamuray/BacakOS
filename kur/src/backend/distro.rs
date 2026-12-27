@@ -51,13 +51,13 @@ fn detect(root: &Path) -> Family {
     }
 }
 
-/// The distribution's own name, shown in the window and used for the GRUB
-/// EFI directory. BacakOS images keep Debian's os-release, so the Debian
-/// family is always "BacakOS"; an archiso image names itself.
+/// The distribution's own name, shown in the window. BacakOS images keep
+/// Debian's os-release, so the Debian family is always "Bacak"; an archiso
+/// image names itself.
 pub fn product_name() -> String {
     static NAME: OnceLock<String> = OnceLock::new();
     NAME.get_or_init(|| match family() {
-        Family::Debian => "BacakOS".into(),
+        Family::Debian => "Bacak".into(),
         Family::Arch => std::fs::read_to_string("/etc/os-release")
             .ok()
             .and_then(|text| os_release_name(&text))
@@ -74,7 +74,13 @@ fn os_release_name(text: &str) -> Option<String> {
 
 /// A filesystem label / EFI directory safe version of [`product_name`]:
 /// ASCII letters and digits only, at most 16 characters (ext4's limit).
+///
+/// The Debian family keeps "BacakOS": installed systems already boot from
+/// `EFI/BacakOS` with a root labelled `bacakos`, whatever the window says.
 pub fn product_id() -> String {
+    if family() == Family::Debian {
+        return "BacakOS".into();
+    }
     let id: String = product_name().chars().filter(char::is_ascii_alphanumeric).take(16).collect();
     if id.is_empty() {
         "linux".into()
