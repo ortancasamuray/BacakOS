@@ -32,6 +32,40 @@
   "tur": "bacak_dil",
   "kopya": "dil"
  },
+ "topla": {
+  "dizin": "topla",
+  "po": "topla",
+  "kaynak": [
+   "src/*.rs"
+  ],
+  "havuz": true,
+  "haric": [
+   "revision = \\\"",
+   "HOME",
+   "II",
+   "III",
+   "IV",
+   ", 2. oyuncu renk çevrimiyle",
+   ", 1. oyuncu renk çevrimiyle",
+   "CDC veri",
+   "ptrace",
+   "APT",
+   "Flatpak",
+   "Kargu",
+   "Dil / Language: {}",
+   "X11",
+   "{}-esi"
+  ],
+  "ek": [
+   "{} {} sn"
+  ],
+  "masaustu": [
+   "**/*.desktop"
+  ],
+  "diller": "src/diller.rs",
+  "tur": "bacak_dil",
+  "kopya": "dil"
+ },
  "lyd": {
   "dizin": "lyd",
   "po": "lyd",
