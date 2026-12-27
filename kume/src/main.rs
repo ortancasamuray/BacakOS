@@ -277,7 +277,7 @@ impl Durum {
         Kart {
             anahtar: u.anahtar.clone().into(),
             ad: u.ad.clone().into(),
-            ozet: u.ozet.clone().into(),
+            ozet: tr(&u.ozet).into(),
             simge_dolu: simge.is_some(),
             simge: simge.unwrap_or_default(),
             harf: harf(&u.ad).into(),
@@ -461,7 +461,7 @@ impl Durum {
 
         let mut raflar = Vec::new();
         if !self.secimler.depo_ad.is_empty() {
-            let (ad, alt) = (self.secimler.depo_ad.clone(), self.secimler.depo_alt.clone());
+            let (ad, alt) = (self.secimler.depo_ad.clone(), tr(&self.secimler.depo_alt).to_string());
             raflar.extend(self.raf_sinirli(&ad, &alt, self.depo_sira.clone(), usize::MAX));
         }
         let editor: Vec<usize> = self.secimler.editor.clone().iter().filter_map(|id| self.kimlikten(id)).collect();

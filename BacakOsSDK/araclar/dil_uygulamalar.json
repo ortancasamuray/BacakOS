@@ -229,6 +229,7 @@
  },
  "kume": {
   "dizin": "kume",
+  "veri": {"paket/secimler.json": ["ozet", "aciklama"]},
   "po": "kume",
   "kaynak": [
    "ui/*.slint",

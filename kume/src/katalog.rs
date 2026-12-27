@@ -218,6 +218,11 @@ impl Uygulama {
         self.ara_ad = katla(&self.ad);
         self.ara_ek = katla(&format!("{} {} {}", self.paket, self.anahtarlar.join(" "), self.gelistirici));
         self.ara_ozet = katla(&self.ozet);
+        // Raf uygulamalarının özeti çevrilir: gösterilen yazıyla da bulunsun.
+        let ceviri = bacak_sdk::dil::tr(&self.ozet);
+        if ceviri != self.ozet {
+            self.ara_ozet = format!("{} {}", self.ara_ozet, katla(ceviri));
+        }
     }
 
     pub fn flatpak_mi(&self) -> bool {

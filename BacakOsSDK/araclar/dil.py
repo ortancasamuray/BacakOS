@@ -140,6 +140,14 @@ def web_yazilari(t, html):
 BIRIM = r'(?:km²|km|cm|mm|kg|sn|dk|sa|AB|UTC|Hz|atm|mol|kelvin|MiB|KiB|GiB|TiB|MB|GB|br²|sin|cos|tan|log|ln|abs|rad|nR?T|PV|max|net)'
 
 
+def veri_yazilari(v, anahtarlar):
+    if isinstance(v, list):
+        return [s for x in v for s in veri_yazilari(x, anahtarlar)]
+    if isinstance(v, dict):
+        return [s for a, x in v.items() for s in ([x] if a in anahtarlar and isinstance(x, str) else veri_yazilari(x, anahtarlar))]
+    return []
+
+
 def cevrilmez(s):
     """Anahtar, biçim dizgesi, formül, özel ad: çevrilmez."""
     s = re.sub(r'\{\{([^{}]*)\}\}', r'\1', s)
@@ -177,6 +185,9 @@ def topla(ad):
                     k[s] = None
     # Türkçe harfi olmayan küçük harfli kelimeler anahtar sanılır; ekranda görünenler elle yazılır.
     k.update(dict.fromkeys(u.get('ek', [])))
+    # Uygulamanın JSON verisinde, verilen anahtarların altındaki yazılar.
+    for d, anahtarlar in u.get('veri', {}).items():
+        k.update(dict.fromkeys(veri_yazilari(json.loads((KOK / u['dizin'] / d).read_text(encoding='utf-8')), anahtarlar)))
     # Başka süreçlerin (servis, yardımcı) Türkçe iletileri: `cozumle` ile çevrilir.
     for d in u.get('gelen', []):
         for f in sorted((KOK / u['dizin']).glob(d)):
