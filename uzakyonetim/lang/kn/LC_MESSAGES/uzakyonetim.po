@@ -3,103 +3,103 @@ msgstr "Content-Type: text/plain; charset=UTF-8\n"
 "Language: kn\n"
 
 msgid "{} ekranı"
-msgstr "Screen of {}"
+msgstr "{} ಪರದೆ"
 
 msgid "Dil"
-msgstr "Language"
+msgstr "ಭಾಷೆ"
 
 msgid "Sistem dili"
 msgstr "ವ್ಯವಸ್ಥೆಯ ಭಾಷೆ"
 
 msgid "Oturum sona erdi"
-msgstr "The session has expired"
+msgstr "ಅಧಿವೇಶನ ಮುಗಿದಿದೆ"
 
 msgid "Hata {}"
-msgstr "Error {}"
+msgstr "ದೋಷ {}"
 
 msgid "hiç"
-msgstr "never"
+msgstr "ಎಂದಿಗೂ ಇಲ್ಲ"
 
 msgid "{} sn önce"
-msgstr "{} s ago"
+msgstr "{} ಸೆ ಹಿಂದೆ"
 
 msgid "{} dk önce"
-msgstr "{} min ago"
+msgstr "{} ನಿ ಹಿಂದೆ"
 
 msgid "{} sa önce"
-msgstr "{} h ago"
+msgstr "{} ಗಂ ಹಿಂದೆ"
 
 msgid "Yeni parolalar aynı değil."
-msgstr "The new passwords are not the same."
+msgstr "ಹೊಸ ಪಾಸ್‌ವರ್ಡ್‌ಗಳು ಒಂದೇ ಆಗಿಲ್ಲ."
 
 msgid "Görüntü yok"
-msgstr "No image"
+msgstr "ಚಿತ್ರವಿಲ್ಲ"
 
 msgid "Makine filodan çıkarılmış"
-msgstr "The machine was removed from the fleet"
+msgstr "ಯಂತ್ರವನ್ನು ಗುಂಪಿನಿಂದ ತೆಗೆಯಲಾಗಿದೆ"
 
 msgid "Makine çevrimdışı"
-msgstr "The machine is offline"
+msgstr "ಯಂತ್ರ ಆಫ್‌ಲೈನ್ ಆಗಿದೆ"
 
 msgid "Ajan bu özelliği desteklemiyor (uzakyonetim-ajan 0.1.0-14 ve sonrası gerekir)"
-msgstr "The agent doesn't support this (uzakyonetim-ajan 0.1.0-14 or later is needed)"
+msgstr "ಏಜೆಂಟ್ ಈ ಸೌಲಭ್ಯ ಬೆಂಬಲಿಸುವುದಿಲ್ಲ (uzakyonetim-ajan 0.1.0-14 ಅಥವಾ ಹೊಸದು ಬೇಕು)"
 
 msgid "Makinenin yerel politikası ad değiştirmeyi kapatıyor"
-msgstr "The machine's local policy forbids renaming"
+msgstr "ಯಂತ್ರದ ಸ್ಥಳೀಯ ನೀತಿ ಹೆಸರು ಬದಲಿಸಲು ಬಿಡುವುದಿಲ್ಲ"
 
 msgid "Bilgisayarın adını (hostname) değiştir"
-msgstr "Change the computer's name (hostname)"
+msgstr "ಕಂಪ್ಯೂಟರ್ ಹೆಸರು (hostname) ಬದಲಿಸಿ"
 
 msgid "Adı değiştir"
-msgstr "Rename"
+msgstr "ಹೆಸರು ಬದಲಿಸಿ"
 
 msgid "Yeni bilgisayar adı"
-msgstr "New computer name"
+msgstr "ಹೊಸ ಕಂಪ್ಯೂಟರ್ ಹೆಸರು"
 
 msgid "İngilizce harf, rakam ve kısa çizgi; Türkçe harf, boşluk ve nokta olmaz (ör. tahta-12, Lab1-Sinif3). "
-msgstr "English letters, digits and hyphens; no spaces or dots (e.g. board-12, Lab1-Class3). "
+msgstr "ಇಂಗ್ಲಿಷ್ ಅಕ್ಷರ, ಅಂಕಿ ಮತ್ತು ಹೈಫನ್; ಟರ್ಕಿಶ್ ಅಕ್ಷರ, ಖಾಲಿ ಜಾಗ ಮತ್ತು ಚುಕ್ಕೆ ಇರಬಾರದು (ಉದಾ. tahta-12, Lab1-Class3). "
 
 msgid "Ad makinede hemen değişir; açık oturumlardaki bazı uygulamalar için oturumu kapatıp açmak ya da yeniden başlatmak gerekebilir."
-msgstr "The name changes on the machine at once; some applications in open sessions may need a new login or a restart."
+msgstr "ಯಂತ್ರದಲ್ಲಿ ಹೆಸರು ತಕ್ಷಣ ಬದಲಾಗುತ್ತದೆ; ತೆರೆದ ಅಧಿವೇಶನಗಳ ಕೆಲವು ಆ್ಯಪ್‌ಗಳಿಗೆ ಮತ್ತೆ ಲಾಗಿನ್ ಅಥವಾ ಮರುಪ್ರಾರಂಭ ಬೇಕಾಗಬಹುದು."
 
 msgid "Vazgeç"
 msgstr "ರದ್ದುಮಾಡಿ"
 
 msgid "Ad aynı."
-msgstr "The name is the same."
+msgstr "ಹೆಸರು ಅದೇ ಆಗಿದೆ."
 
 msgid "{} — Bilgisayar adı"
-msgstr "{} — Computer name"
+msgstr "{} — ಕಂಪ್ಯೂಟರ್ ಹೆಸರು"
 
 msgid "Ajan bu özelliği desteklemiyor (uzakyonetim-ajan 0.1.0-15 ve sonrası gerekir)"
-msgstr "The agent doesn't support this (uzakyonetim-ajan 0.1.0-15 or later is needed)"
+msgstr "ಏಜೆಂಟ್ ಈ ಸೌಲಭ್ಯ ಬೆಂಬಲಿಸುವುದಿಲ್ಲ (uzakyonetim-ajan 0.1.0-15 ಅಥವಾ ಹೊಸದು ಬೇಕು)"
 
 msgid "Makinenin yerel politikası ağ ayarını kapatıyor"
-msgstr "The machine's local policy forbids network settings"
+msgstr "ಯಂತ್ರದ ಸ್ಥಳೀಯ ನೀತಿ ನೆಟ್‌ವರ್ಕ್ ಸೆಟ್ಟಿಂಗ್‌ಗೆ ಬಿಡುವುದಿಲ್ಲ"
 
 msgid "Ethernet / Wi-Fi bağlantılarına statik IP ya da DHCP"
-msgstr "Static IP or DHCP for Ethernet / Wi-Fi connections"
+msgstr "Ethernet / Wi-Fi ಸಂಪರ್ಕಗಳಿಗೆ ಸ್ಥಿರ IP ಅಥವಾ DHCP"
 
 msgid "IP değiştir"
-msgstr "Change IP"
+msgstr "IP ಬದಲಿಸಿ"
 
 msgid "Uygulanıyor"
-msgstr "Applying"
+msgstr "ಅನ್ವಯಿಸಲಾಗುತ್ತಿದೆ"
 
 msgid "Uygulandı"
-msgstr "Applied"
+msgstr "ಅನ್ವಯಿಸಲಾಗಿದೆ"
 
 msgid "Geri alındı"
-msgstr "Reverted"
+msgstr "ಹಿಂದಕ್ಕೆ ಪಡೆಯಲಾಗಿದೆ"
 
 msgid "Hata"
-msgstr "Error"
+msgstr "ದೋಷ"
 
 msgid "Bağlantılar yükleniyor…"
-msgstr "Loading connections…"
+msgstr "ಸಂಪರ್ಕಗಳನ್ನು ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ…"
 
 msgid "{} — IP ayarı"
-msgstr "{} — IP settings"
+msgstr "{} — IP ಸೆಟ್ಟಿಂಗ್"
 
 msgid "Yenile"
 msgstr "ಪುನಃ ಲೋಡ್ ಮಾಡಿ"
@@ -108,265 +108,265 @@ msgid "Geri"
 msgstr "ಹಿಂದೆ"
 
 msgid "Son değişiklik ({}): "
-msgstr "Last change ({}): "
+msgstr "ಕೊನೆಯ ಬದಲಾವಣೆ ({}): "
 
 msgid "Ethernet ya da Wi-Fi bağlantısı yok."
-msgstr "There is no Ethernet or Wi-Fi connection."
+msgstr "Ethernet ಅಥವಾ Wi-Fi ಸಂಪರ್ಕವಿಲ್ಲ."
 
 msgid "ağ geçidi {}"
-msgstr "gateway {}"
+msgstr "ಗೇಟ್‌ವೇ {}"
 
 msgid "Statik: {}"
-msgstr "Static: {}"
+msgstr "ಸ್ಥಿರ: {}"
 
 msgid "DHCP (otomatik)"
-msgstr "DHCP (automatic)"
+msgstr "DHCP (ಸ್ವಯಂಚಾಲಿತ)"
 
 msgid "Yöntem: {}"
-msgstr "Method: {}"
+msgstr "ವಿಧಾನ: {}"
 
 msgid "Şu an: {}"
-msgstr "Now: {}"
+msgstr "ಈಗ: {}"
 
 msgid "adres yok"
-msgstr "no address"
+msgstr "ವಿಳಾಸವಿಲ್ಲ"
 
 msgid "Etkin değil"
-msgstr "Not active"
+msgstr "ಸಕ್ರಿಯವಲ್ಲ"
 
 msgid "Ajan sunucuya bu bağlantıdan ulaşıyor"
-msgstr "The agent reaches the server through this connection"
+msgstr "ಏಜೆಂಟ್ ಈ ಸಂಪರ್ಕದಿಂದ ಸರ್ವರ್ ತಲುಪುತ್ತದೆ"
 
 msgid "sunucu bağlantısı"
-msgstr "server connection"
+msgstr "ಸರ್ವರ್ ಸಂಪರ್ಕ"
 
 msgid "Düzenle"
-msgstr "Edit"
+msgstr "ತಿದ್ದಿ"
 
 msgid "IP adresi / ağ öneki"
-msgstr "IP address / prefix"
+msgstr "IP ವಿಳಾಸ / ನೆಟ್‌ವರ್ಕ್ ಪೂರ್ವಪ್ರತ್ಯಯ"
 
 msgid "Ağ geçidi (boş bırakılabilir)"
-msgstr "Gateway (may be left empty)"
+msgstr "ಗೇಟ್‌ವೇ (ಖಾಲಿ ಬಿಡಬಹುದು)"
 
 msgid "DNS sunucuları (boşlukla ayırın, en çok 3)"
-msgstr "DNS servers (separate with spaces, at most 3)"
+msgstr "DNS ಸರ್ವರ್‌ಗಳು (ಖಾಲಿ ಜಾಗದಿಂದ ಬೇರ್ಪಡಿಸಿ, ಗರಿಷ್ಠ 3)"
 
 msgid "Otomatik (DHCP)"
-msgstr "Automatic (DHCP)"
+msgstr "ಸ್ವಯಂಚಾಲಿತ (DHCP)"
 
 msgid "Statik IP"
-msgstr "Static IP"
+msgstr "ಸ್ಥಿರ IP"
 
 msgid "Bu bağlantı sunucuyla iletişimde kullanılıyor: adres değişince makine kısa süre çevrimdışı görünür. "
-msgstr "This connection is used to talk to the server: when the address changes the machine looks offline for a short time. "
+msgstr "ಈ ಸಂಪರ್ಕ ಸರ್ವರ್‌ನೊಂದಿಗೆ ಸಂವಹನಕ್ಕೆ ಬಳಕೆಯಾಗುತ್ತದೆ: ವಿಳಾಸ ಬದಲಾದಾಗ ಯಂತ್ರ ಸ್ವಲ್ಪ ಹೊತ್ತು ಆಫ್‌ಲೈನ್ ಕಾಣಿಸುತ್ತದೆ. "
 
 msgid "Yeni ayarla 60 saniye içinde sunucuya ulaşamazsa makine eski ayara kendiliğinden döner."
-msgstr "If it can't reach the server within 60 seconds with the new setting, the machine returns to the old one by itself."
+msgstr "ಹೊಸ ಸೆಟ್ಟಿಂಗ್‌ನಿಂದ 60 ಸೆಕೆಂಡಿನಲ್ಲಿ ಸರ್ವರ್ ತಲುಪದಿದ್ದರೆ ಯಂತ್ರ ತಾನಾಗಿಯೇ ಹಳೆಯ ಸೆಟ್ಟಿಂಗ್‌ಗೆ ಮರಳುತ್ತದೆ."
 
 msgid "Bağlantı kısa süre kopup yeniden kurulur. Sunucuya ulaşılamazsa eski ayara dönülür."
-msgstr "The connection drops briefly and comes back. If the server can't be reached, the old setting is restored."
+msgstr "ಸಂಪರ್ಕ ಸ್ವಲ್ಪ ಹೊತ್ತು ಕಡಿದು ಮತ್ತೆ ಸ್ಥಾಪನೆಯಾಗುತ್ತದೆ. ಸರ್ವರ್ ತಲುಪದಿದ್ದರೆ ಹಳೆಯ ಸೆಟ್ಟಿಂಗ್‌ಗೆ ಮರಳುತ್ತದೆ."
 
 msgid "Bağlantı şu an etkin değil: ayar kaydedilir, bir sonraki bağlanmada geçerli olur."
-msgstr "The connection is not active now: the setting is saved and applies the next time it connects."
+msgstr "ಸಂಪರ್ಕ ಈಗ ಸಕ್ರಿಯವಲ್ಲ: ಸೆಟ್ಟಿಂಗ್ ಉಳಿಸಲಾಗುತ್ತದೆ, ಮುಂದಿನ ಸಂಪರ್ಕದಲ್ಲಿ ಜಾರಿಯಾಗುತ್ತದೆ."
 
 msgid "Uygula"
-msgstr "Apply"
+msgstr "ಅನ್ವಯಿಸಿ"
 
 msgid "statik {}"
-msgstr "static {}"
+msgstr "ಸ್ಥಿರ {}"
 
 msgid "{} — \"{}\" bağlantısı {} olarak ayarlansın mı?\n\nMakine kısa süre çevrimdışı görünecek; sunucuya ulaşamazsa 60 sn içinde eski ayara döner."
-msgstr "{} — set the connection \"{}\" to {}?\n\nThe machine will look offline for a short time; if it can't reach the server it returns to the old setting within 60 s."
+msgstr "{} — \"{}\" ಸಂಪರ್ಕವನ್ನು {} ಎಂದು ಹೊಂದಿಸಬೇಕೆ?\n\nಯಂತ್ರ ಸ್ವಲ್ಪ ಹೊತ್ತು ಆಫ್‌ಲೈನ್ ಕಾಣಿಸುತ್ತದೆ; ಸರ್ವರ್ ತಲುಪದಿದ್ದರೆ 60 ಸೆ ಒಳಗೆ ಹಳೆಯ ಸೆಟ್ಟಿಂಗ್‌ಗೆ ಮರಳುತ್ತದೆ."
 
 msgid "Gönderildi: {}. Makine birkaç saniye içinde uygular; {} sn içinde sunucuya ulaşamazsa eski ayara döner. Sonucu görmek için yaklaşık bir dakika sonra \"Yenile\"ye basın."
-msgstr "Sent: {}. The machine applies it within a few seconds; if it can't reach the server within {} s it returns to the old setting. Press \"Refresh\" after about a minute to see the result."
+msgstr "ಕಳುಹಿಸಲಾಗಿದೆ: {}. ಯಂತ್ರ ಕೆಲವು ಸೆಕೆಂಡುಗಳಲ್ಲಿ ಅನ್ವಯಿಸುತ್ತದೆ; {} ಸೆ ಒಳಗೆ ಸರ್ವರ್ ತಲುಪದಿದ್ದರೆ ಹಳೆಯ ಸೆಟ್ಟಿಂಗ್‌ಗೆ ಮರಳುತ್ತದೆ. ಫಲಿತಾಂಶ ನೋಡಲು ಸುಮಾರು ಒಂದು ನಿಮಿಷದ ನಂತರ \"ನವೀಕರಿಸಿ\" ಒತ್ತಿ."
 
 msgid "Kaydedildi: {} (bağlantı etkin olunca geçerli)."
-msgstr "Saved: {} (applies when the connection becomes active)."
+msgstr "ಉಳಿಸಲಾಗಿದೆ: {} (ಸಂಪರ್ಕ ಸಕ್ರಿಯವಾದಾಗ ಜಾರಿ)."
 
 msgid "Kullanıcılar"
-msgstr "Users"
+msgstr "ಬಳಕೆದಾರರು"
 
 msgid "Bu bilgisayarda yeni oturum hesabı aç (Bacak Onay ile)"
-msgstr "Open a new account on this computer (with Bacak Onay)"
+msgstr "ಈ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ ಹೊಸ ಖಾತೆ ರಚಿಸಿ (Bacak Onay ಮೂಲಕ)"
 
 msgid "Makine çevrimdışı ya da yerel politikası hesap açmayı kapatıyor"
-msgstr "The machine is offline or its local policy forbids opening accounts"
+msgstr "ಯಂತ್ರ ಆಫ್‌ಲೈನ್ ಆಗಿದೆ ಅಥವಾ ಅದರ ಸ್ಥಳೀಯ ನೀತಿ ಖಾತೆ ರಚಿಸಲು ಬಿಡುವುದಿಲ್ಲ"
 
 msgid "+ Kullanıcı ekle"
-msgstr "+ Add user"
+msgstr "+ ಬಳಕೆದಾರ ಸೇರಿಸಿ"
 
 msgid "iptal"
-msgstr "cancel"
+msgstr "ರದ್ದುಮಾಡಿ"
 
 msgid "Çevrimiçi"
-msgstr "Online"
+msgstr "ಆನ್‌ಲೈನ್"
 
 msgid "Son görülme: {}"
-msgstr "Last seen: {}"
+msgstr "ಕೊನೆಯದಾಗಿ ಕಂಡದ್ದು: {}"
 
 msgid "Oturum: {}"
-msgstr "Session: {}"
+msgstr "ಅಧಿವೇಶನ: {}"
 
 msgid "Giriş ekranı"
-msgstr "Login screen"
+msgstr "ಲಾಗಿನ್ ಪರದೆ"
 
 msgid "Süreci sonlandır"
-msgstr "End process"
+msgstr "ಪ್ರಕ್ರಿಯೆ ಮುಗಿಸಿ"
 
 msgid "Cihazı engelle"
-msgstr "Block device"
+msgstr "ಸಾಧನ ತಡೆಯಿರಿ"
 
 msgid "Karantinaya al"
-msgstr "Quarantine"
+msgstr "ಪ್ರತ್ಯೇಕಿಸಿ"
 
 msgid "Cihaza izin ver"
-msgstr "Allow the device"
+msgstr "ಸಾಧನಕ್ಕೆ ಅನುಮತಿ ನೀಡಿ"
 
 msgid "İzin listesine ekle"
-msgstr "Add to the allow list"
+msgstr "ಅನುಮತಿ ಪಟ್ಟಿಗೆ ಸೇರಿಸಿ"
 
 msgid "Kargu: bağımsız (olaylar makinede kalır)"
-msgstr "Kargu: standalone (events stay on the machine)"
+msgstr "Kargu: ಸ್ವತಂತ್ರ (ಘಟನೆಗಳು ಯಂತ್ರದಲ್ಲೇ ಇರುತ್ತವೆ)"
 
 msgid "Kargu: "
 msgstr "Kargu: "
 
 msgid "{} önemli olay (24 sa)"
-msgstr "{} important events (24 h)"
+msgstr "{} ಮುಖ್ಯ ಘಟನೆಗಳು (24 ಗಂ)"
 
 msgid "son 24 saatte önemli olay yok"
-msgstr "no important events in the last 24 hours"
+msgstr "ಕಳೆದ 24 ಗಂಟೆಗಳಲ್ಲಿ ಮುಖ್ಯ ಘಟನೆ ಇಲ್ಲ"
 
 msgid "Tüm makineler"
-msgstr "All machines"
+msgstr "ಎಲ್ಲಾ ಯಂತ್ರಗಳು"
 
 msgid "{}: {} — {}\nEylem makinede hemen uygulanır ve denetim kaydına yazılır."
-msgstr "{}: {} — {}\nThe action is applied on the machine at once and written to the audit log."
+msgstr "{}: {} — {}\nಕ್ರಮ ಯಂತ್ರದಲ್ಲಿ ತಕ್ಷಣ ಜಾರಿಯಾಗುತ್ತದೆ ಮತ್ತು ಲೆಕ್ಕಪರಿಶೋಧನಾ ದಾಖಲೆಯಲ್ಲಿ ಬರೆಯಲಾಗುತ್ತದೆ."
 
 msgid "Uygulanıyor…"
-msgstr "Applying…"
+msgstr "ಅನ್ವಯಿಸಲಾಗುತ್ತಿದೆ…"
 
 msgid "Makinenin Kargu'su"
-msgstr "Kargu on the machine"
+msgstr "ಯಂತ್ರದ Kargu"
 
 msgid "skor {}"
-msgstr "score {}"
+msgstr "ಅಂಕ {}"
 
 msgid "YZ ({})"
 msgstr "AI ({})"
 
 msgid "kural motoru"
-msgstr "rule engine"
+msgstr "ನಿಯಮ ಎಂಜಿನ್"
 
 msgid "Önerilen adımlar"
-msgstr "Suggested steps"
+msgstr "ಶಿಫಾರಸು ಮಾಡಿದ ಹಂತಗಳು"
 
 msgid "Makine çevrimdışı."
-msgstr "The machine is offline."
+msgstr "ಯಂತ್ರ ಆಫ್‌ಲೈನ್ ಆಗಿದೆ."
 
 msgid "Bu makinenin yerel Kargu ayarı (uzak_eylem = {}) bu eylemleri sunucuya açmıyor."
-msgstr "This machine's local Kargu setting (uzak_eylem = {}) doesn't open these actions to the server."
+msgstr "ಈ ಯಂತ್ರದ ಸ್ಥಳೀಯ Kargu ಸೆಟ್ಟಿಂಗ್ (uzak_eylem = {}) ಈ ಕ್ರಮಗಳನ್ನು ಸರ್ವರ್‌ಗೆ ತೆರೆಯುವುದಿಲ್ಲ."
 
 msgid "Ayrıntı"
-msgstr "Details"
+msgstr "ವಿವರ"
 
 msgid "Olaylar"
-msgstr "Events"
+msgstr "ಘಟನೆಗಳು"
 
 msgid "Durum"
-msgstr "Status"
+msgstr "ಸ್ಥಿತಿ"
 
 msgid "Portlar"
-msgstr "Ports"
+msgstr "ಪೋರ್ಟ್‌ಗಳು"
 
 msgid "Cihazlar"
-msgstr "Devices"
+msgstr "ಸಾಧನಗಳು"
 
 msgid "Karantina"
-msgstr "Quarantine"
+msgstr "ಪ್ರತ್ಯೇಕ ವಿಭಾಗ"
 
 msgid "Yükleniyor…"
 msgstr "ಲೋಡ್ ಆಗುತ್ತಿದೆ…"
 
 msgid "Kayıtlı olay yok."
-msgstr "No recorded events."
+msgstr "ದಾಖಲಾದ ಘಟನೆ ಇಲ್ಲ."
 
 msgid "yalnız izleme"
-msgstr "view only"
+msgstr "ವೀಕ್ಷಣೆ ಮಾತ್ರ"
 
 msgid "koruyucu eylemler"
-msgstr "protective actions"
+msgstr "ರಕ್ಷಣಾ ಕ್ರಮಗಳು"
 
 msgid "tüm eylemler"
-msgstr "all actions"
+msgstr "ಎಲ್ಲಾ ಕ್ರಮಗಳು"
 
 msgid "{} — Kargu"
 msgstr "{} — Kargu"
 
 msgid "Ekran"
-msgstr "Screen"
+msgstr "ಪರದೆ"
 
 msgid "Kargu {} · istemci kipi · sunucuya izin verilen: {}"
-msgstr "Kargu {} · client mode · allowed to the server: {}"
+msgstr "Kargu {} · ಕ್ಲೈಂಟ್ ವಿಧಾನ · ಸರ್ವರ್‌ಗೆ ಅನುಮತಿ: {}"
 
 msgid "Kayıt yok."
-msgstr "No records."
+msgstr "ದಾಖಲೆ ಇಲ್ಲ."
 
 msgid "Kargu {} · {} saattir çalışıyor"
-msgstr "Kargu {} · running for {} hours"
+msgstr "Kargu {} · {} ಗಂಟೆಗಳಿಂದ ಚಾಲನೆಯಲ್ಲಿದೆ"
 
 msgid "Son 24 saat: {} kritik · {} yüksek · {} orta"
-msgstr "Last 24 hours: {} critical · {} high · {} medium"
+msgstr "ಕಳೆದ 24 ಗಂಟೆ: {} ಗಂಭೀರ · {} ಹೆಚ್ಚು · {} ಮಧ್ಯಮ"
 
 msgid "Politika: USB {} · çalıştırma {}"
-msgstr "Policy: USB {} · execution {}"
+msgstr "ನೀತಿ: USB {} · ಚಾಲನೆ {}"
 
 msgid "Sertlik: {}/{} ayar uygun · YZ: {}"
-msgstr "Hardening: {}/{} settings in place · AI: {}"
+msgstr "ಬಲಪಡಿಕೆ: {}/{} ಸೆಟ್ಟಿಂಗ್ ಸರಿಯಾಗಿದೆ · AI: {}"
 
 msgid "kapalı"
-msgstr "off"
+msgstr "ಆಫ್"
 
 msgid "Proto"
-msgstr "Proto"
+msgstr "ಪ್ರೋಟೋ"
 
 msgid "Yerel"
-msgstr "Local"
+msgstr "ಸ್ಥಳೀಯ"
 
 msgid "Uzak"
-msgstr "Remote"
+msgstr "ದೂರದ"
 
 msgid "Süreç"
-msgstr "Process"
+msgstr "ಪ್ರಕ್ರಿಯೆ"
 
 msgid "Sonlandır"
-msgstr "End"
+msgstr "ಕೊನೆಗೊಳಿಸಿ"
 
 msgid "Cihaz"
-msgstr "Device"
+msgstr "ಸಾಧನ"
 
 msgid "Kimlik"
-msgstr "ID"
+msgstr "ಗುರುತು"
 
 msgid "Veri yolu"
-msgstr "Bus"
+msgstr "ಬಸ್"
 
 msgid "Engelle"
-msgstr "Block"
+msgstr "ತಡೆಯಿರಿ"
 
 msgid "İzin ver"
-msgstr "Allow"
+msgstr "ಅನುಮತಿಸಿ"
 
 msgid "Dosya"
-msgstr "File"
+msgstr "ಫೈಲ್"
 
 msgid "Kaynak"
 msgstr "ಮೂಲ"
 
 msgid "Zaman"
-msgstr "Time"
+msgstr "ಸಮಯ"
 
 msgid "Boyut"
 msgstr "ಗಾತ್ರ"
@@ -375,304 +375,304 @@ msgid "Kapat"
 msgstr "ಮುಚ್ಚಿ"
 
 msgid "Şimdi ekran al"
-msgstr "Take a screenshot now"
+msgstr "ಈಗ ಪರದೆ ಸೆರೆಹಿಡಿಯಿರಿ"
 
 msgid "{} filodan çıkarılsın mı? Ajanın sertifikası iptal edilir; yeniden eklemek için yeni katılım kodu gerekir."
-msgstr "Remove {} from the fleet? The agent's certificate is revoked; a new enrolment code is needed to add it again."
+msgstr "{} ಅನ್ನು ಫ್ಲೀಟ್‌ನಿಂದ ತೆಗೆಯಬೇಕೆ? ಏಜೆಂಟ್‌ನ ಪ್ರಮಾಣಪತ್ರ ರದ್ದಾಗುತ್ತದೆ; ಮತ್ತೆ ಸೇರಿಸಲು ಹೊಸ ಸೇರ್ಪಡೆ ಕೋಡ್ ಬೇಕು."
 
 msgid "Filodan çıkar"
-msgstr "Remove from the fleet"
+msgstr "ಫ್ಲೀಟ್‌ನಿಂದ ತೆಗೆಯಿರಿ"
 
 msgid "{} — Ekran"
-msgstr "{} — Screen"
+msgstr "{} — ಪರದೆ"
 
 msgid "{} · ajan {} · kayıt {}"
-msgstr "{} · agent {} · recorded {}"
+msgstr "{} · ಏಜೆಂಟ್ {} · ನೋಂದಣಿ {}"
 
 msgid "geçmiş"
-msgstr "history"
+msgstr "ಇತಿಹಾಸ"
 
 msgid "yükleniyor…"
-msgstr "loading…"
+msgstr "ಲೋಡ್ ಆಗುತ್ತಿದೆ…"
 
 msgid "statik"
-msgstr "static"
+msgstr "ಸ್ಥಿರ"
 
 msgid "makine çevrimdışı"
-msgstr "machine offline"
+msgstr "ಯಂತ್ರ ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿದೆ"
 
 msgid "ajan bildirmiyor (uzakyonetim-ajan 0.1.0-15 ve sonrası)"
-msgstr "not reported by the agent (uzakyonetim-ajan 0.1.0-15 or later)"
+msgstr "ಏಜೆಂಟ್ ವರದಿ ಮಾಡುತ್ತಿಲ್ಲ (uzakyonetim-ajan 0.1.0-15 ಅಥವಾ ನಂತರದ್ದು ಬೇಕು)"
 
 msgid "Bilgisayar adı"
 msgstr "ಗಣಕದ ಹೆಸರು"
 
 msgid "Kullanıcılar yükleniyor…"
-msgstr "Loading users…"
+msgstr "ಬಳಕೆದಾರರು ಲೋಡ್ ಆಗುತ್ತಿದ್ದಾರೆ…"
 
 msgid "{} — Kullanıcılar"
-msgstr "{} — Users"
+msgstr "{} — ಬಳಕೆದಾರರು"
 
 msgid "hesap açma"
-msgstr "opening accounts"
+msgstr "ಖಾತೆ ರಚನೆ"
 
 msgid "hesap silme"
-msgstr "deleting accounts"
+msgstr "ಖಾತೆ ಅಳಿಸುವಿಕೆ"
 
 msgid "ekran izleme"
-msgstr "screen monitoring"
+msgstr "ಪರದೆ ವೀಕ್ಷಣೆ"
 
 msgid "bilgisayar adı"
-msgstr "computer name"
+msgstr "ಕಂಪ್ಯೂಟರ್ ಹೆಸರು"
 
 msgid "ağ ayarı"
-msgstr "network settings"
+msgstr "ನೆಟ್‌ವರ್ಕ್ ಸೆಟ್ಟಿಂಗ್"
 
 msgid "Bu makinenin yerel politikası kapalı tutuyor: {}"
-msgstr "Switched off by this machine's local policy: {}"
+msgstr "ಈ ಯಂತ್ರದ ಸ್ಥಳೀಯ ನೀತಿ ಆಫ್ ಇಟ್ಟಿದೆ: {}"
 
 msgid "yalnız parola"
-msgstr "password only"
+msgstr "ಪಾಸ್‌ವರ್ಡ್ ಮಾತ್ರ"
 
 msgid " yönetici"
-msgstr " administrator"
+msgstr " ನಿರ್ವಾಹಕ"
 
 msgid "Bacak Onay kaldır"
-msgstr "Remove Bacak Onay"
+msgstr "Bacak Onay ತೆಗೆಯಿರಿ"
 
 msgid "Bacak Onay kur"
-msgstr "Set up Bacak Onay"
+msgstr "Bacak Onay ಹೊಂದಿಸಿ"
 
 msgid "Sil"
 msgstr "ಅಳಿಸಿ"
 
 msgid "Normal kullanıcı yok."
-msgstr "There are no ordinary users."
+msgstr "ಸಾಮಾನ್ಯ ಬಳಕೆದಾರರಿಲ್ಲ."
 
 msgid "{} için Bacak Onay kaldırılsın mı? Giriş yalnız parolayla yapılır."
-msgstr "Remove Bacak Onay for {}? Login will need only the password."
+msgstr "{} ಗಾಗಿ Bacak Onay ತೆಗೆಯಬೇಕೆ? ಲಾಗಿನ್ ಪಾಸ್‌ವರ್ಡ್‌ನಿಂದ ಮಾತ್ರ ಆಗುತ್ತದೆ."
 
 msgid "{} hesabı {} makinesinden silinsin mi?\nEv dizini ve içindeki tüm dosyalar da silinir; geri alınamaz."
-msgstr "Delete the account {} from the machine {}?\nThe home folder and all files in it are deleted too; this can't be undone."
+msgstr "{} ಖಾತೆಯನ್ನು {} ಯಂತ್ರದಿಂದ ಅಳಿಸಬೇಕೆ?\nಹೋಮ್ ಫೋಲ್ಡರ್ ಮತ್ತು ಅದರ ಎಲ್ಲ ಫೈಲ್‌ಗಳೂ ಅಳಿಸಲ್ಪಡುತ್ತವೆ; ಹಿಂತಿರುಗಿಸಲಾಗದು."
 
 msgid "Yeni hesap"
-msgstr "New account"
+msgstr "ಹೊಸ ಖಾತೆ"
 
 msgid "Kullanıcı adı"
 msgstr "ಬಳಕೆದಾರ ಹೆಸರು"
 
 msgid "Ad Soyad"
-msgstr "Full name"
+msgstr "ಹೆಸರು ಮತ್ತು ಉಪನಾಮ"
 
 msgid "Ayşe Yılmaz"
 msgstr "Ayşe Yılmaz"
 
 msgid "İlk parola (en az 8 karakter)"
-msgstr "First password (at least 8 characters)"
+msgstr "ಮೊದಲ ಪಾಸ್‌ವರ್ಡ್ (ಕನಿಷ್ಠ 8 ಅಕ್ಷರ)"
 
 msgid " Bacak Onay iki adımlı girişi kur"
-msgstr " Set up Bacak Onay two-step login"
+msgstr " Bacak Onay ಎರಡು ಹಂತದ ಲಾಗಿನ್ ಹೊಂದಿಸಿ"
 
 msgid " İlk girişte kendi parolasını belirlesin"
-msgstr " Ask for a new password at the first login"
+msgstr " ಮೊದಲ ಲಾಗಿನ್‌ನಲ್ಲಿ ತಮ್ಮ ಪಾಸ್‌ವರ್ಡ್ ತಾವೇ ಆರಿಸಲಿ"
 
 msgid "Önerilir: verdiğiniz ilk parola yalnız ilk giriş için geçerli olur, sonrasını siz de bilmezsiniz."
-msgstr "Recommended: the first password you give is valid only for the first login; after that even you don't know it."
+msgstr "ಶಿಫಾರಸು: ನೀವು ನೀಡುವ ಮೊದಲ ಪಾಸ್‌ವರ್ಡ್ ಮೊದಲ ಲಾಗಿನ್‌ಗೆ ಮಾತ್ರ ಮಾನ್ಯ, ನಂತರದ್ದು ನಿಮಗೂ ತಿಳಿಯುವುದಿಲ್ಲ."
 
 msgid "Hesabı aç"
-msgstr "Open the account"
+msgstr "ಖಾತೆ ರಚಿಸಿ"
 
 msgid "Telefondaki 6 haneli kod"
-msgstr "6-digit code on the phone"
+msgstr "ಫೋನ್‌ನಲ್ಲಿರುವ 6 ಅಂಕಿಯ ಕೋಡ್"
 
 msgid "{} — Bacak Onay"
 msgstr "{} — Bacak Onay"
 
 msgid "✓ {}@{} için iki adımlı giriş etkin. Turan giriş ekranı paroladan sonra kodu soracak."
-msgstr "✓ Two-step login is active for {}@{}. The Turan login screen will ask for the code after the password."
+msgstr "✓ {}@{} ಗಾಗಿ ಎರಡು ಹಂತದ ಲಾಗಿನ್ ಸಕ್ರಿಯವಾಗಿದೆ. Turan ಲಾಗಿನ್ ಪರದೆ ಪಾಸ್‌ವರ್ಡ್ ನಂತರ ಕೋಡ್ ಕೇಳುತ್ತದೆ."
 
 msgid "Kullanıcılara dön"
-msgstr "Back to users"
+msgstr "ಬಳಕೆದಾರರಿಗೆ ಹಿಂತಿರುಗಿ"
 
 msgid "Onayla ve etkinleştir"
-msgstr "Confirm and activate"
+msgstr "ದೃಢೀಕರಿಸಿ ಸಕ್ರಿಯಗೊಳಿಸಿ"
 
 msgid "{}@{} — Bacak Onay kaydı"
-msgstr "{}@{} — Bacak Onay enrolment"
+msgstr "{}@{} — Bacak Onay ನೋಂದಣಿ"
 
 msgid "Kullanıcı telefonunda Bacak Onay → QR tara ile bu kodu okutsun, ardından uygulamada görünen kodu aşağıya girin."
-msgstr "Have the user scan this code on their phone with Bacak Onay → Scan QR, then enter the code shown in the app below."
+msgstr "ಬಳಕೆದಾರರು ತಮ್ಮ ಫೋನ್‌ನಲ್ಲಿ Bacak Onay → QR ಸ್ಕ್ಯಾನ್ ಮಾಡಿ ಮೂಲಕ ಈ ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಲಿ, ನಂತರ ಆ್ಯಪ್‌ನಲ್ಲಿ ಕಾಣುವ ಕೋಡ್ ಅನ್ನು ಕೆಳಗೆ ನಮೂದಿಸಿ."
 
 msgid "Bacak Onay QR kodu"
-msgstr "Bacak Onay QR code"
+msgstr "Bacak Onay QR ಕೋಡ್"
 
 msgid "Kamera yoksa elle giriş anahtarı:"
-msgstr "Key for manual entry if there is no camera:"
+msgstr "ಕ್ಯಾಮೆರಾ ಇಲ್ಲದಿದ್ದರೆ ಕೈಯಾರೆ ನಮೂದಿಸುವ ಕೀ:"
 
 msgid "Bu QR bir kez gösterilir ve sunucuda saklanmaz. 10 dakika içinde onaylanmazsa geçersiz olur."
-msgstr "This QR is shown once and not stored on the server. It becomes invalid if not confirmed within 10 minutes."
+msgstr "ಈ QR ಒಮ್ಮೆ ಮಾತ್ರ ತೋರಿಸಲಾಗುತ್ತದೆ ಮತ್ತು ಸರ್ವರ್‌ನಲ್ಲಿ ಉಳಿಸುವುದಿಲ್ಲ. 10 ನಿಮಿಷದಲ್ಲಿ ದೃಢೀಕರಿಸದಿದ್ದರೆ ಅಮಾನ್ಯವಾಗುತ್ತದೆ."
 
 msgid "Doğrulama kodu"
-msgstr "Verification code"
+msgstr "ಪರಿಶೀಲನಾ ಕೋಡ್"
 
 msgid "giriş yaptı"
-msgstr "logged in"
+msgstr "ಲಾಗಿನ್ ಆದರು"
 
 msgid "yanlış PIN"
-msgstr "wrong PIN"
+msgstr "ತಪ್ಪು PIN"
 
 msgid "kilitliyken denedi"
-msgstr "tried while locked"
+msgstr "ಲಾಕ್ ಆಗಿದ್ದಾಗ ಪ್ರಯತ್ನಿಸಿದರು"
 
 msgid "hesap: {}"
-msgstr "account: {}"
+msgstr "ಖಾತೆ: {}"
 
 msgid "hiç kullanılmadı"
-msgstr "never used"
+msgstr "ಎಂದೂ ಬಳಸಿಲ್ಲ"
 
 msgid "Değiştir"
-msgstr "Change"
+msgstr "ಬದಲಿಸಿ"
 
 msgid "desteklemiyor (eski ajan ya da yerel politika kapalı)"
-msgstr "not supported (old agent or local policy off)"
+msgstr "ಬೆಂಬಲವಿಲ್ಲ (ಹಳೆಯ ಏಜೆಂಟ್ ಅಥವಾ ಸ್ಥಳೀಯ ನೀತಿ ಆಫ್)"
 
 msgid "henüz eşitlenmedi"
-msgstr "not synchronised yet"
+msgstr "ಇನ್ನೂ ಸಿಂಕ್ ಆಗಿಲ್ಲ"
 
 msgid "bağlanınca eşitlenecek"
-msgstr "will synchronise when connected"
+msgstr "ಸಂಪರ್ಕಗೊಂಡಾಗ ಸಿಂಕ್ ಆಗುತ್ತದೆ"
 
 msgid "{} PIN geçerli · {}"
-msgstr "{} PINs valid · {}"
+msgstr "{} PIN ಮಾನ್ಯ · {}"
 
 msgid "Öğretmen"
 msgstr "ಶಿಕ್ಷಕ"
 
 msgid "Son giriş"
-msgstr "Last login"
+msgstr "ಕೊನೆಯ ಲಾಗಿನ್"
 
 msgid "Değişiklik"
-msgstr "Change"
+msgstr "ಬದಲಾವಣೆ"
 
 msgid "Henüz giriş PIN'i yok."
-msgstr "There are no login PINs yet."
+msgstr "ಇನ್ನೂ ಲಾಗಿನ್ PIN ಇಲ್ಲ."
 
 msgid "Makinelerde durum"
-msgstr "Status on the machines"
+msgstr "ಯಂತ್ರಗಳಲ್ಲಿನ ಸ್ಥಿತಿ"
 
 msgid "✓ Çevrimiçi makineler eşitlendi."
-msgstr "✓ Online machines synchronised."
+msgstr "✓ ಆನ್‌ಲೈನ್ ಯಂತ್ರಗಳು ಸಿಂಕ್ ಆದವು."
 
 msgid "Şimdi eşitle"
-msgstr "Synchronise now"
+msgstr "ಈಗ ಸಿಂಕ್ ಮಾಡಿ"
 
 msgid "Son PIN girişleri (filo)"
-msgstr "Latest PIN logins (fleet)"
+msgstr "ಇತ್ತೀಚಿನ PIN ಲಾಗಿನ್‌ಗಳು (ಫ್ಲೀಟ್)"
 
 msgid "kişisel PIN"
-msgstr "personal PIN"
+msgstr "ವೈಯಕ್ತಿಕ PIN"
 
 msgid "Henüz PIN ile giriş yok."
-msgstr "No PIN logins yet."
+msgstr "ಇನ್ನೂ PIN ಮೂಲಕ ಲಾಗಿನ್ ಆಗಿಲ್ಲ."
 
 msgid "{} — değiştir"
-msgstr "{} — change"
+msgstr "{} — ಬದಲಿಸಿ"
 
 msgid "Yeni giriş PIN'i"
-msgstr "New login PIN"
+msgstr "ಹೊಸ ಲಾಗಿನ್ PIN"
 
 msgid "Öğretmenin adı"
-msgstr "Name of the teacher"
+msgstr "ಶಿಕ್ಷಕರ ಹೆಸರು"
 
 msgid "Açılacak hesap (her makinede bu adla)"
-msgstr "Account to open (same name on every machine)"
+msgstr "ತೆರೆಯುವ ಖಾತೆ (ಪ್ರತಿ ಯಂತ್ರದಲ್ಲೂ ಇದೇ ಹೆಸರಿನಲ್ಲಿ)"
 
 msgid "Yeni PIN (boş: değişmez)"
-msgstr "New PIN (empty: unchanged)"
+msgstr "ಹೊಸ PIN (ಖಾಲಿ: ಬದಲಾಗದು)"
 
 msgid "PIN filodaki bütün makinelerde geçerlidir: o hesabın bulunduğu her makinenin Turan giriş ekranında Öğretmen → PIN ile Giriş. "
-msgstr "The PIN is valid on all machines of the fleet: Teacher → Log in with PIN on the Turan login screen of every machine that has the account. "
+msgstr "PIN ಫ್ಲೀಟ್‌ನ ಎಲ್ಲ ಯಂತ್ರಗಳಲ್ಲಿ ಮಾನ್ಯ: ಆ ಖಾತೆ ಇರುವ ಪ್ರತಿ ಯಂತ್ರದ Turan ಲಾಗಿನ್ ಪರದೆಯಲ್ಲಿ ಶಿಕ್ಷಕ → PIN ಮೂಲಕ ಲಾಗಿನ್. "
 
 msgid "Hesabın olmadığı ya da yönetici (sudo) olduğu makinede uygulanmaz. Aynı hesapta iki öğretmen aynı PIN'i kullanamaz. "
-msgstr "It is not applied on machines where the account doesn't exist or is an administrator (sudo). Two teachers can't use the same PIN for one account. "
+msgstr "ಖಾತೆ ಇಲ್ಲದ ಅಥವಾ ಅದು ನಿರ್ವಾಹಕ (sudo) ಆಗಿರುವ ಯಂತ್ರದಲ್ಲಿ ಅನ್ವಯಿಸುವುದಿಲ್ಲ. ಒಂದೇ ಖಾತೆಯಲ್ಲಿ ಇಬ್ಬರು ಶಿಕ್ಷಕರು ಒಂದೇ PIN ಬಳಸುವಂತಿಲ್ಲ. "
 
 msgid "PIN yalnız özet olarak saklanır."
-msgstr "Only a digest of the PIN is stored."
+msgstr "PIN ಅನ್ನು ಹ್ಯಾಶ್ ಆಗಿ ಮಾತ್ರ ಉಳಿಸಲಾಗುತ್ತದೆ."
 
 msgid "Kaydet"
-msgstr "Save"
+msgstr "ಉಳಿಸಿ"
 
 msgid "PIN'i tanımla"
-msgstr "Set the PIN"
+msgstr "PIN ನಿಗದಿಪಡಿಸಿ"
 
 msgid "PIN'ler aynı değil"
-msgstr "The PINs are not the same"
+msgstr "PIN ಗಳು ಹೊಂದಿಕೆಯಾಗುತ್ತಿಲ್ಲ"
 
 msgid "✓ {} için PIN güncellendi; çevrimiçi makinelere gönderiliyor."
-msgstr "✓ PIN updated for {}; sending to online machines."
+msgstr "✓ {} ಅವರ PIN ನವೀಕರಿಸಲಾಗಿದೆ; ಆನ್‌ಲೈನ್ ಯಂತ್ರಗಳಿಗೆ ಕಳುಹಿಸಲಾಗುತ್ತಿದೆ."
 
 msgid "✓ {} için PIN tanımlandı; çevrimiçi makinelere gönderiliyor."
-msgstr "✓ PIN set for {}; sending to online machines."
+msgstr "✓ {} ಅವರಿಗೆ PIN ನಿಗದಿಪಡಿಸಲಾಗಿದೆ; ಆನ್‌ಲೈನ್ ಯಂತ್ರಗಳಿಗೆ ಕಳುಹಿಸಲಾಗುತ್ತಿದೆ."
 
 msgid "{} öğretmeninin giriş PIN'i bütün filodan silinsin mi?"
-msgstr "Delete the login PIN of teacher {} from the whole fleet?"
+msgstr "ಶಿಕ್ಷಕ {} ಅವರ ಲಾಗಿನ್ PIN ಅನ್ನು ಇಡೀ ಫ್ಲೀಟ್‌ನಿಂದ ಅಳಿಸಬೇಕೆ?"
 
 msgid "✓ {} için PIN silindi; makinelerden kaldırılıyor."
-msgstr "✓ PIN deleted for {}; removing from the machines."
+msgstr "✓ {} ಅವರ PIN ಅಳಿಸಲಾಗಿದೆ; ಯಂತ್ರಗಳಿಂದ ತೆಗೆಯಲಾಗುತ್ತಿದೆ."
 
 msgid "Kopyalandı ✓"
-msgstr "Copied ✓"
+msgstr "ನಕಲಿಸಲಾಗಿದೆ ✓"
 
 msgid "Elle kopyalayın"
-msgstr "Copy by hand"
+msgstr "ಕೈಯಾರೆ ನಕಲಿಸಿ"
 
 msgid "Komutu kopyala"
-msgstr "Copy command"
+msgstr "ಆಜ್ಞೆ ನಕಲಿಸಿ"
 
 msgid "Makine ekle"
-msgstr "Add machine"
+msgstr "ಯಂತ್ರ ಸೇರಿಸಿ"
 
 msgid "Eklenecek BacakOS makinesinde (uzakyonetim-ajan kurulu) şu komutu çalıştırın:"
-msgstr "Run this command on the BacakOS machine to add (with uzakyonetim-ajan installed):"
+msgstr "ಸೇರಿಸಬೇಕಾದ BacakOS ಯಂತ್ರದಲ್ಲಿ (uzakyonetim-ajan ಸ್ಥಾಪಿಸಿರಬೇಕು) ಈ ಆಜ್ಞೆ ಚಲಾಯಿಸಿ:"
 
 msgid "Kod tek kullanımlıktır ve {} dakika geçerlidir. Sunucunun CA parmak izini içerir; makine yalnızca bu sunucuya bağlanır."
-msgstr "The code can be used once and is valid for {} minutes. It contains the server's CA fingerprint; the machine connects only to this server."
+msgstr "ಕೋಡ್ ಒಮ್ಮೆ ಮಾತ್ರ ಬಳಸಬಹುದು ಮತ್ತು {} ನಿಮಿಷ ಮಾನ್ಯ. ಇದರಲ್ಲಿ ಸರ್ವರ್‌ನ CA ಬೆರಳಚ್ಚು ಇದೆ; ಯಂತ್ರ ಈ ಸರ್ವರ್‌ಗೆ ಮಾತ್ರ ಸಂಪರ್ಕಿಸುತ್ತದೆ."
 
 msgid "Ardından makinede: sudo systemctl enable --now uzakyonetim-ajan"
-msgstr "Then on the machine: sudo systemctl enable --now uzakyonetim-ajan"
+msgstr "ನಂತರ ಯಂತ್ರದಲ್ಲಿ: sudo systemctl enable --now uzakyonetim-ajan"
 
 msgid "Kaydedildi; bağlı makinelere hemen iletildi."
-msgstr "Saved; sent to connected machines at once."
+msgstr "ಉಳಿಸಲಾಗಿದೆ; ಸಂಪರ್ಕಿತ ಯಂತ್ರಗಳಿಗೆ ತಕ್ಷಣ ಕಳುಹಿಸಲಾಗಿದೆ."
 
 msgid "{} panel yöneticiliğinden çıkarılsın mı? Panelde açık oturumu hemen kapanır; bilgisayarlardaki hesaplara dokunulmaz."
-msgstr "Remove {} from the panel administrators? Their open panel session closes at once; accounts on the computers are not touched."
+msgstr "{} ಅವರನ್ನು ಪ್ಯಾನೆಲ್ ನಿರ್ವಾಹಕರಿಂದ ತೆಗೆಯಬೇಕೆ? ಪ್ಯಾನೆಲ್‌ನಲ್ಲಿ ತೆರೆದಿರುವ ಸೆಷನ್ ತಕ್ಷಣ ಮುಚ್ಚುತ್ತದೆ; ಕಂಪ್ಯೂಟರ್‌ಗಳಲ್ಲಿನ ಖಾತೆಗಳು ಬದಲಾಗುವುದಿಲ್ಲ."
 
 msgid "Onayla"
 msgstr "ದೃಢೀಕರಿಸಿ"
 
 msgid "{}, telefonunda Bacak Onay → QR tara ile bu kodu okutsun, ardından uygulamadaki kodu girin."
-msgstr "Have {} scan this code on their phone with Bacak Onay → Scan QR, then enter the code from the app."
+msgstr "{} ತಮ್ಮ ಫೋನ್‌ನಲ್ಲಿ Bacak Onay → QR ಸ್ಕ್ಯಾನ್ ಮಾಡಿ ಮೂಲಕ ಈ ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಲಿ, ನಂತರ ಆ್ಯಪ್‌ನ ಕೋಡ್ ನಮೂದಿಸಿ."
 
 msgid "10 dakika içinde onaylanmazsa geçersiz olur."
-msgstr "It becomes invalid if not confirmed within 10 minutes."
+msgstr "10 ನಿಮಿಷದಲ್ಲಿ ದೃಢೀಕರಿಸದಿದ್ದರೆ ಅಮಾನ್ಯವಾಗುತ್ತದೆ."
 
 msgid "{} — yeni panel yöneticisi"
-msgstr "{} — new panel administrator"
+msgstr "{} — ಹೊಸ ಪ್ಯಾನೆಲ್ ನಿರ್ವಾಹಕ"
 
 msgid "✓ {} artık panele giriş yapabilir."
-msgstr "✓ {} can now log in to the panel."
+msgstr "✓ {} ಈಗ ಪ್ಯಾನೆಲ್‌ಗೆ ಲಾಗಿನ್ ಆಗಬಹುದು."
 
 msgid "Henüz yönetici yok. Paket kurulumunun yazdığı kurulum bağlantısıyla açın."
-msgstr "There is no administrator yet. Open the setup link printed by the package installation."
+msgstr "ಇನ್ನೂ ನಿರ್ವಾಹಕರಿಲ್ಲ. ಪ್ಯಾಕೇಜ್ ಸ್ಥಾಪನೆ ತೋರಿಸಿದ ಸೆಟಪ್ ಲಿಂಕ್‌ನಿಂದ ತೆರೆಯಿರಿ."
 
 msgid "Bağlantıyı sunucuda görmek için:"
-msgstr "To see the link on the server:"
+msgstr "ಸರ್ವರ್‌ನಲ್ಲಿ ಲಿಂಕ್ ನೋಡಲು:"
 
 msgid "ve adresin sonuna #kurulum=<jeton> ekleyin."
-msgstr "and add #kurulum=<token> to the end of the address."
+msgstr "ಮತ್ತು ವಿಳಾಸದ ಕೊನೆಗೆ #kurulum=<ಟೋಕನ್> ಸೇರಿಸಿ."
 
 msgid "Parola (en az 12 karakter)"
-msgstr "Password (at least 12 characters)"
+msgstr "ಪಾಸ್‌ವರ್ಡ್ (ಕನಿಷ್ಠ 12 ಅಕ್ಷರ)"
 
 msgid "Parola (tekrar)"
 msgstr "ಪಾಸ್‌ವರ್ಡ್ (ಮತ್ತೆ)"
@@ -684,1285 +684,1285 @@ msgid "Parolalar eşleşmiyor."
 msgstr "ಪಾಸ್‌ವರ್ಡ್‌ಗಳು ಹೊಂದಿಕೆಯಾಗುತ್ತಿಲ್ಲ."
 
 msgid "Uzak Yönetim"
-msgstr "Remote Management"
+msgstr "ದೂರಸ್ಥ ನಿರ್ವಹಣೆ"
 
 msgid "BacakOS filo yönetimi"
-msgstr "BacakOS fleet management"
+msgstr "BacakOS ಫ್ಲೀಟ್ ನಿರ್ವಹಣೆ"
 
 msgid "Parola"
 msgstr "ಪಾಸ್‌ವರ್ಡ್"
 
 msgid "Bacak Onay kodu"
-msgstr "Bacak Onay code"
+msgstr "Bacak Onay ಕೋಡ್"
 
 msgid "Giriş"
-msgstr "Entrance"
+msgstr "ಲಾಗಿನ್"
 
 msgid "Parolamı unuttum"
-msgstr "I forgot my password"
+msgstr "ಪಾಸ್‌ವರ್ಡ್ ಮರೆತಿದೆ"
 
 msgid "Telefonunuzdaki Bacak Onay koduyla kimliğinizi doğrulayın ve yeni bir parola belirleyin. Panele yeni parola kaydedildikten sonra girilir; eski parolayla açılmış oturumlar kapanır."
-msgstr "Verify your identity with the Bacak Onay code on your phone and set a new password. You enter the panel after the new password is saved; sessions opened with the old password are closed."
+msgstr "ನಿಮ್ಮ ಫೋನ್‌ನ Bacak Onay ಕೋಡ್‌ನಿಂದ ಗುರುತು ದೃಢೀಕರಿಸಿ ಹೊಸ ಪಾಸ್‌ವರ್ಡ್ ಆರಿಸಿ. ಉಳಿಸಿದ ನಂತರ ಪ್ಯಾನೆಲ್‌ಗೆ ಹೊಸ ಪಾಸ್‌ವರ್ಡ್‌ನಿಂದ ಲಾಗಿನ್ ಆಗಬೇಕು; ಹಳೆಯದರಿಂದ ತೆರೆದ ಸೆಷನ್‌ಗಳು ಮುಚ್ಚುತ್ತವೆ."
 
 msgid "Yeni parola (en az 12 karakter)"
-msgstr "New password (at least 12 characters)"
+msgstr "ಹೊಸ ಪಾಸ್‌ವರ್ಡ್ (ಕನಿಷ್ಠ 12 ಅಕ್ಷರ)"
 
 msgid "Yeni parola (tekrar)"
-msgstr "New password (again)"
+msgstr "ಹೊಸ ಪಾಸ್‌ವರ್ಡ್ (ಮತ್ತೊಮ್ಮೆ)"
 
 msgid "Parolayı değiştir ve gir"
-msgstr "Change the password and log in"
+msgstr "ಪಾಸ್‌ವರ್ಡ್ ಬದಲಿಸಿ ಲಾಗಿನ್ ಆಗಿ"
 
 msgid "Girişe dön"
-msgstr "Back to login"
+msgstr "ಲಾಗಿನ್‌ಗೆ ಹಿಂತಿರುಗಿ"
 
 msgid "İlk kurulum — panel yöneticisini oluşturun"
-msgstr "First setup — create the panel administrator"
+msgstr "ಮೊದಲ ಸೆಟಪ್ — ಪ್ಯಾನೆಲ್ ನಿರ್ವಾಹಕರನ್ನು ರಚಿಸಿ"
 
 msgid "Makineler"
-msgstr "Machines"
+msgstr "ಯಂತ್ರಗಳು"
 
 msgid "Giriş PIN'leri"
-msgstr "Login PINs"
+msgstr "ಲಾಗಿನ್ PIN ಗಳು"
 
 msgid "Kargu"
 msgstr "Kargu"
 
 msgid "Denetim kaydı"
-msgstr "Audit log"
+msgstr "ಆಡಿಟ್ ದಾಖಲೆ"
 
 msgid "Ayarlar"
-msgstr "Settings"
+msgstr "ಸೆಟ್ಟಿಂಗ್‌ಗಳು"
 
 msgid "+ Makine ekle"
-msgstr "+ Add machine"
+msgstr "+ ಯಂತ್ರ ಸೇರಿಸಿ"
 
 msgid "Çıkış"
-msgstr "Exit"
+msgstr "ಲಾಗ್ ಔಟ್"
 
 msgid "Henüz makine yok. \"+ Makine ekle\" ile bir katılım kodu oluşturun."
-msgstr "There are no machines yet. Create an enrolment code with \"+ Add machine\"."
+msgstr "ಇನ್ನೂ ಯಂತ್ರಗಳಿಲ್ಲ. \"+ ಯಂತ್ರ ಸೇರಿಸಿ\" ಮೂಲಕ ಸೇರ್ಪಡೆ ಕೋಡ್ ರಚಿಸಿ."
 
 msgid "Öğretmenlerin Turan giriş ekranında (Öğretmen → PIN ile Giriş) kullandığı PIN'ler. Burada tanımlanan PIN filodaki bütün makinelerde geçerlidir; her giriş hangi öğretmenin PIN'iyle ve hangi makinede yapıldığıyla birlikte kaydedilir (90 gün)."
-msgstr "The PINs teachers use on the Turan login screen (Teacher → Log in with PIN). A PIN set here is valid on all machines of the fleet; every login is recorded with the teacher whose PIN was used and the machine (90 days)."
+msgstr "Turan ಲಾಗಿನ್ ಪರದೆಯಲ್ಲಿ (ಶಿಕ್ಷಕ → PIN ಮೂಲಕ ಲಾಗಿನ್) ಶಿಕ್ಷಕರು ಬಳಸುವ PIN ಗಳು. ಇಲ್ಲಿ ನಿಗದಿಪಡಿಸಿದ PIN ಫ್ಲೀಟ್‌ನ ಎಲ್ಲ ಯಂತ್ರಗಳಲ್ಲಿ ಮಾನ್ಯ; ಪ್ರತಿ ಲಾಗಿನ್ ಯಾವ ಶಿಕ್ಷಕರ PIN ನಿಂದ ಮತ್ತು ಯಾವ ಯಂತ್ರದಲ್ಲಿ ಆಯಿತು ಎಂಬುದರೊಂದಿಗೆ ದಾಖಲಾಗುತ್ತದೆ (90 ದಿನ)."
 
 msgid "Makine"
-msgstr "Machine"
+msgstr "ಯಂತ್ರ"
 
 msgid "En az önem"
-msgstr "Minimum severity"
+msgstr "ಕನಿಷ್ಠ ತೀವ್ರತೆ"
 
 msgid "Hepsi"
-msgstr "All"
+msgstr "ಎಲ್ಲ"
 
 msgid "Düşük"
-msgstr "Low"
+msgstr "ಕಡಿಮೆ"
 
 msgid "Orta"
 msgstr "ಮಧ್ಯಮ"
 
 msgid "Yüksek"
-msgstr "High"
+msgstr "ಹೆಚ್ಚು"
 
 msgid "Kritik"
-msgstr "Critical"
+msgstr "ಗಂಭೀರ"
 
 msgid "Kargu koruma kalkanının olayları. Yalnız yerel yöneticinin Kargu panelinde \"Olayları Uzak Yönetim sunucusuna gönder\"i açtığı makinelerden gelir; bağımsız çalışan makinelerin olayları makineden çıkmaz. 30 gün saklanır."
-msgstr "Events of the Kargu shield. They come only from machines where the local administrator turned on \"Send events to the Remote Management server\" in the Kargu panel; events of standalone machines never leave them. Kept for 30 days."
+msgstr "Kargu ರಕ್ಷಣಾ ಕವಚದ ಘಟನೆಗಳು. ಸ್ಥಳೀಯ ನಿರ್ವಾಹಕರು Kargu ಪ್ಯಾನೆಲ್‌ನಲ್ಲಿ \"ಘಟನೆಗಳನ್ನು ದೂರಸ್ಥ ನಿರ್ವಹಣೆ ಸರ್ವರ್‌ಗೆ ಕಳುಹಿಸಿ\" ಆನ್ ಮಾಡಿದ ಯಂತ್ರಗಳಿಂದ ಮಾತ್ರ ಬರುತ್ತವೆ; ಸ್ವತಂತ್ರವಾಗಿ ನಡೆಯುವ ಯಂತ್ರಗಳ ಘಟನೆಗಳು ಯಂತ್ರದಿಂದ ಹೊರಹೋಗುವುದಿಲ್ಲ. 30 ದಿನ ಇರಿಸಲಾಗುತ್ತದೆ."
 
 msgid "Bu süzgeçle olay yok."
-msgstr "No events match this filter."
+msgstr "ಈ ಫಿಲ್ಟರ್‌ಗೆ ಘಟನೆಗಳಿಲ್ಲ."
 
 msgid "Önem"
-msgstr "Severity"
+msgstr "ತೀವ್ರತೆ"
 
 msgid "Olay"
-msgstr "Event"
+msgstr "ಘಟನೆ"
 
 msgid "Özne"
-msgstr "Subject"
+msgstr "ವಿಷಯ"
 
 msgid "Yönetici"
-msgstr "Administrator"
+msgstr "ನಿರ್ವಾಹಕ"
 
 msgid "İşlem"
-msgstr "Operation"
+msgstr "ಕ್ರಿಯೆ"
 
 msgid "Sonuç"
-msgstr "Result"
+msgstr "ಫಲಿತಾಂಶ"
 
 msgid "Ekran izleme"
-msgstr "Screen monitoring"
+msgstr "ಪರದೆ ವೀಕ್ಷಣೆ"
 
 msgid "Ekran görüntüsü aralığı"
-msgstr "Screenshot interval"
+msgstr "ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ಅಂತರ"
 
 msgid "Kapalı"
-msgstr "Off"
+msgstr "ಆಫ್"
 
 msgid "30 saniye"
-msgstr "30 seconds"
+msgstr "30 ಸೆಕೆಂಡು"
 
 msgid "1 dakika"
-msgstr "1 minute"
+msgstr "1 ನಿಮಿಷ"
 
 msgid "5 dakika"
-msgstr "5 minutes"
+msgstr "5 ನಿಮಿಷ"
 
 msgid "15 dakika"
-msgstr "15 minutes"
+msgstr "15 ನಿಮಿಷ"
 
 msgid "1 saat"
-msgstr "1 hour"
+msgstr "1 ಗಂಟೆ"
 
 msgid "İzleme açıkken makinelerin ekranında \"İzleniyor\" göstergesi görünür."
-msgstr "While monitoring is on, a \"Being monitored\" indicator is shown on the machines' screens."
+msgstr "ವೀಕ್ಷಣೆ ಆನ್ ಇದ್ದಾಗ ಯಂತ್ರಗಳ ಪರದೆಯಲ್ಲಿ \"ವೀಕ್ಷಿಸಲಾಗುತ್ತಿದೆ\" ಸೂಚಕ ಕಾಣುತ್ತದೆ."
 
 msgid "Panel yöneticileri"
-msgstr "Panel administrators"
+msgstr "ಪ್ಯಾನೆಲ್ ನಿರ್ವಾಹಕರು"
 
 msgid "Bu panele giriş yapabilen kişiler. Her biri kendi parolası ve Bacak Onay koduyla girer."
-msgstr "The people who can log in to this panel. Each uses their own password and Bacak Onay code."
+msgstr "ಈ ಪ್ಯಾನೆಲ್‌ಗೆ ಲಾಗಿನ್ ಆಗಬಲ್ಲವರು. ಪ್ರತಿಯೊಬ್ಬರೂ ತಮ್ಮ ಪಾಸ್‌ವರ್ಡ್ ಮತ್ತು Bacak Onay ಕೋಡ್‌ನಿಂದ ಲಾಗಿನ್ ಆಗುತ್ತಾರೆ."
 
 msgid "Buradan eklenen kişi bilgisayarlarda hesap açmaz. Bir bilgisayara oturum açacak kullanıcı eklemek için Makineler'de o bilgisayarın kartındaki \"+ Kullanıcı ekle\" düğmesini kullanın."
-msgstr "A person added here gets no account on the computers. To add a user who will log in to a computer, use the \"+ Add user\" button on that computer's card under Machines."
+msgstr "ಇಲ್ಲಿ ಸೇರಿಸಿದವರಿಗೆ ಕಂಪ್ಯೂಟರ್‌ಗಳಲ್ಲಿ ಖಾತೆ ತೆರೆಯುವುದಿಲ್ಲ. ಕಂಪ್ಯೂಟರ್‌ಗೆ ಲಾಗಿನ್ ಆಗುವ ಬಳಕೆದಾರರನ್ನು ಸೇರಿಸಲು ಯಂತ್ರಗಳು ವಿಭಾಗದಲ್ಲಿ ಆ ಕಂಪ್ಯೂಟರ್‌ನ ಕಾರ್ಡ್‌ನ \"+ ಬಳಕೆದಾರ ಸೇರಿಸಿ\" ಬಟನ್ ಬಳಸಿ."
 
 msgid "Yeni panel yöneticisi"
-msgstr "New panel administrator"
+msgstr "ಹೊಸ ಪ್ಯಾನೆಲ್ ನಿರ್ವಾಹಕ"
 
 msgid "Ekle"
 msgstr "ಸೇರಿಸಿ"
 
+msgid "bilgi"
+msgstr "ಮಾಹಿತಿ"
+
+msgid "düşük"
+msgstr "ಕಡಿಮೆ"
+
+msgid "orta"
+msgstr "ಮಧ್ಯಮ"
+
+msgid "yüksek"
+msgstr "ಹೆಚ್ಚು"
+
+msgid "kritik"
+msgstr "ಗಂಭೀರ"
+
 msgid "nmcli çalıştırılamadı: {}"
-msgstr "could not run nmcli: {}"
+msgstr "nmcli ಚಲಾಯಿಸಲಾಗಲಿಲ್ಲ: {}"
 
 msgid "bağlantı etkinleşmedi"
-msgstr "the connection did not become active"
+msgstr "ಸಂಪರ್ಕ ಸಕ್ರಿಯವಾಗಲಿಲ್ಲ"
 
 msgid "statik {}, ağ geçidi {}"
-msgstr "static {}, gateway {}"
+msgstr "ಸ್ಥಿರ {}, ಗೇಟ್‌ವೇ {}"
 
 msgid "bağlantı kimliği geçersiz"
-msgstr "invalid connection id"
+msgstr "ಸಂಪರ್ಕ ಗುರುತು ಅಮಾನ್ಯ"
 
 msgid "bağlantı bulunamadı (yalnız Ethernet ve Wi-Fi)"
-msgstr "connection not found (only Ethernet and Wi-Fi)"
+msgstr "ಸಂಪರ್ಕ ಸಿಗಲಿಲ್ಲ (ಈಥರ್ನೆಟ್ ಮತ್ತು Wi-Fi ಮಾತ್ರ)"
 
 msgid "başka bir ağ değişikliği sürüyor; biraz sonra yeniden deneyin"
-msgstr "another network change is in progress; try again shortly"
+msgstr "ಮತ್ತೊಂದು ನೆಟ್‌ವರ್ಕ್ ಬದಲಾವಣೆ ನಡೆಯುತ್ತಿದೆ; ಸ್ವಲ್ಪ ಹೊತ್ತಿನ ನಂತರ ಪ್ರಯತ್ನಿಸಿ"
 
 msgid "{} (bağlantı etkin değil; bir sonraki bağlanmada geçerli)"
-msgstr "{} (the connection is not active; applies next time it connects)"
+msgstr "{} (ಸಂಪರ್ಕ ಸಕ್ರಿಯವಿಲ್ಲ; ಮುಂದಿನ ಸಂಪರ್ಕದಲ್ಲಿ ಅನ್ವಯಿಸುತ್ತದೆ)"
 
 msgid "yeni ayarla {} sn içinde sunucuya ulaşılamadı"
-msgstr "could not reach the server within {} s with the new setting"
+msgstr "ಹೊಸ ಸೆಟ್ಟಿಂಗ್‌ನಲ್ಲಿ {} ಸೆ.ನಲ್ಲಿ ಸರ್ವರ್ ತಲುಪಲಾಗಲಿಲ್ಲ"
 
 msgid "{}: {}; eski ayara dönüldü"
-msgstr "{}: {}; returned to the old setting"
+msgstr "{}: {}; ಹಳೆಯ ಸೆಟ್ಟಿಂಗ್‌ಗೆ ಹಿಂತಿರುಗಲಾಯಿತು"
 
 msgid "{}: {}; eski ayar da kurulamadı: {}"
-msgstr "{}: {}; the old setting could not be restored either: {}"
+msgstr "{}: {}; ಹಳೆಯ ಸೆಟ್ಟಿಂಗ್ ಕೂಡ ಮರುಸ್ಥಾಪಿಸಲಾಗಲಿಲ್ಲ: {}"
 
 msgid "katılım kodu 'uzy1.' ile başlamalı"
-msgstr "the enrolment code must start with 'uzy1.'"
+msgstr "ಸೇರ್ಪಡೆ ಕೋಡ್ 'uzy1.' ನಿಂದ ಆರಂಭವಾಗಬೇಕು"
 
 msgid "katılım kodu bozuk"
-msgstr "the enrolment code is damaged"
+msgstr "ಸೇರ್ಪಡೆ ಕೋಡ್ ಹಾಳಾಗಿದೆ"
 
 msgid "katılım kodundaki parmak izi geçersiz"
-msgstr "the fingerprint in the enrolment code is invalid"
+msgstr "ಸೇರ್ಪಡೆ ಕೋಡ್‌ನ ಬೆರಳಚ್ಚು ಅಮಾನ್ಯ"
 
 msgid "kargud'a bağlanılamadı: {}"
-msgstr "could not connect to kargud: {}"
+msgstr "kargud ಗೆ ಸಂಪರ್ಕಿಸಲಾಗಲಿಲ್ಲ: {}"
 
 msgid "kargud yanıtı: {}"
-msgstr "answer from kargud: {}"
+msgstr "kargud ಉತ್ತರ: {}"
 
 msgid "kargud yanıt vermedi"
-msgstr "kargud did not answer"
+msgstr "kargud ಉತ್ತರಿಸಲಿಲ್ಲ"
 
 msgid "kargud hata döndürdü"
-msgstr "kargud returned an error"
+msgstr "kargud ದೋಷ ಹಿಂತಿರುಗಿಸಿತು"
 
 msgid "bu makinede Kargu çalışmıyor"
-msgstr "Kargu is not running on this machine"
+msgstr "ಈ ಯಂತ್ರದಲ್ಲಿ Kargu ಚಾಲನೆಯಲ್ಲಿಲ್ಲ"
 
 msgid "bu makinede Kargu bağımsız çalışıyor (calisma_kipi = bagimsiz)"
-msgstr "Kargu works standalone on this machine (calisma_kipi = bagimsiz)"
+msgstr "ಈ ಯಂತ್ರದಲ್ಲಿ Kargu ಸ್ವತಂತ್ರವಾಗಿ ನಡೆಯುತ್ತಿದೆ (calisma_kipi = bagimsiz)"
 
 msgid "geçersiz hedef"
-msgstr "invalid target"
+msgstr "ಅಮಾನ್ಯ ಗುರಿ"
 
 msgid "kargud bağlantıyı kapattı"
-msgstr "kargud closed the connection"
+msgstr "kargud ಸಂಪರ್ಕ ಮುಚ್ಚಿತು"
 
 msgid "kargud akışı kapandı"
-msgstr "the kargud stream closed"
+msgstr "kargud ಹರಿವು ಮುಚ್ಚಿತು"
 
 msgid "katılım kodu gerekli"
-msgstr "an enrolment code is needed"
+msgstr "ಸೇರ್ಪಡೆ ಕೋಡ್ ಬೇಕು"
 
 msgid "bu makine zaten kayıtlı; yeniden kaydetmek için --zorla ekleyin"
-msgstr "this machine is already enrolled; add --zorla to enrol again"
+msgstr "ಈ ಯಂತ್ರ ಈಗಾಗಲೇ ನೋಂದಾಯಿತವಾಗಿದೆ; ಮತ್ತೆ ನೋಂದಾಯಿಸಲು --zorla ಸೇರಿಸಿ"
 
 msgid "sunucu yanıt vermedi"
-msgstr "the server did not answer"
+msgstr "ಸರ್ವರ್ ಉತ್ತರಿಸಲಿಲ್ಲ"
 
 msgid "sunucu kaydı reddetti: {}"
-msgstr "the server refused the enrolment: {}"
+msgstr "ಸರ್ವರ್ ನೋಂದಣಿ ನಿರಾಕರಿಸಿತು: {}"
 
 msgid "beklenmeyen yanıt"
-msgstr "unexpected answer"
+msgstr "ಅನಿರೀಕ್ಷಿತ ಉತ್ತರ"
 
 msgid "sunucunun gönderdiği CA sabitlenen parmak iziyle eşleşmiyor"
-msgstr "the CA sent by the server doesn't match the pinned fingerprint"
+msgstr "ಸರ್ವರ್ ಕಳುಹಿಸಿದ CA ನಿಗದಿತ ಬೆರಳಚ್ಚಿಗೆ ಹೊಂದುತ್ತಿಲ್ಲ"
 
 msgid "kayıtlı değil — önce `kaydol`"
-msgstr "not enrolled — run `kaydol` first"
+msgstr "ನೋಂದಾಯಿಸಿಲ್ಲ — ಮೊದಲು `kaydol` ಚಲಾಯಿಸಿ"
 
 msgid "bu makinenin yerel politikası {} işlemine izin vermiyor"
-msgstr "this machine's local policy doesn't allow: {}"
+msgstr "ಈ ಯಂತ್ರದ ಸ್ಥಳೀಯ ನೀತಿ {} ಅನ್ನು ಅನುಮತಿಸುವುದಿಲ್ಲ"
 
 msgid "giriş PIN'i"
-msgstr "login PIN"
+msgstr "ಲಾಗಿನ್ PIN"
 
 msgid "bilgisayar adı değiştirme"
-msgstr "renaming the computer"
+msgstr "ಕಂಪ್ಯೂಟರ್ ಹೆಸರು ಬದಲಾವಣೆ"
 
 msgid "video"
-msgstr "video"
+msgstr "ವೀಡಿಯೊ"
 
 msgid "{} bu makinede yönetici; Bacak Onay kaydını panelden değil, kendi masaüstünden (Kontrol Merkezi → Bacak Onay) yönetir"
-msgstr "{} is an administrator on this machine; they manage Bacak Onay enrolment from their own desktop (Control Centre → Bacak Onay), not from the panel"
+msgstr "{} ಈ ಯಂತ್ರದಲ್ಲಿ ನಿರ್ವಾಹಕರು; ತಮ್ಮ Bacak Onay ನೋಂದಣಿಯನ್ನು ಪ್ಯಾನೆಲ್‌ನಿಂದಲ್ಲ, ತಮ್ಮ ಡೆಸ್ಕ್‌ಟಾಪ್‌ನಿಂದ (ನಿಯಂತ್ರಣ ಕೇಂದ್ರ → Bacak Onay) ನಿರ್ವಹಿಸುತ್ತಾರೆ"
 
 msgid "geçersiz kullanıcı adı: {}"
 msgstr "ಅಮಾನ್ಯ ಬಳಕೆದಾರ ಹೆಸರು: {}"
 
 msgid "{} bu makinede normal bir kullanıcı değil"
-msgstr "{} is not an ordinary user on this machine"
+msgstr "{} ಈ ಯಂತ್ರದಲ್ಲಿ ಸಾಮಾನ್ಯ ಬಳಕೆದಾರರಲ್ಲ"
 
 msgid "{} çalıştırılamadı: {}"
-msgstr "Could not run {}: {}"
+msgstr "{} ಚಲಾಯಿಸಲಾಗಲಿಲ್ಲ: {}"
 
 msgid "parola en az 8 karakter olmalı"
-msgstr "the password must have at least 8 characters"
+msgstr "ಪಾಸ್‌ವರ್ಡ್ ಕನಿಷ್ಠ 8 ಅಕ್ಷರ ಇರಬೇಕು"
 
 msgid "parola kontrol karakteri (satır sonu vb.) içeremez"
-msgstr "the password can't contain control characters (line breaks etc.)"
+msgstr "ಪಾಸ್‌ವರ್ಡ್‌ನಲ್ಲಿ ನಿಯಂತ್ರಣ ಅಕ್ಷರ (ಸಾಲಿನ ಅಂತ್ಯ ಇತ್ಯಾದಿ) ಇರಬಾರದು"
 
 msgid "bu makinenin giriş ekranı ilk girişte parola değiştirmeyi desteklemiyor (bacak-display-manager {} gerekli); makineyi güncelleyin ya da \"ilk girişte parolasını değiştirsin\" seçeneğini kaldırın"
-msgstr "the login screen of this machine doesn't support changing the password at first login (bacak-display-manager {} needed); update the machine or untick \"ask for a new password at the first login\""
+msgstr "ಈ ಯಂತ್ರದ ಲಾಗಿನ್ ಪರದೆ ಮೊದಲ ಲಾಗಿನ್‌ನಲ್ಲಿ ಪಾಸ್‌ವರ್ಡ್ ಬದಲಾವಣೆಯನ್ನು ಬೆಂಬಲಿಸುವುದಿಲ್ಲ (bacak-display-manager {} ಬೇಕು); ಯಂತ್ರ ನವೀಕರಿಸಿ ಅಥವಾ \"ಮೊದಲ ಲಾಗಿನ್‌ನಲ್ಲಿ ಪಾಸ್‌ವರ್ಡ್ ಬದಲಿಸಲಿ\" ಆಯ್ಕೆ ತೆಗೆಯಿರಿ"
 
 msgid "{} bu makinede yönetici; panelden silinemez"
-msgstr "{} is an administrator on this machine; can't be deleted from the panel"
+msgstr "{} ಈ ಯಂತ್ರದಲ್ಲಿ ನಿರ್ವಾಹಕರು; ಪ್ಯಾನೆಲ್‌ನಿಂದ ಅಳಿಸಲಾಗದು"
 
 msgid "geçersiz bilgisayar adı"
-msgstr "invalid computer name"
+msgstr "ಕಂಪ್ಯೂಟರ್ ಹೆಸರು ಅಮಾನ್ಯ"
 
 msgid "bekleyen kayıt yok — QR'ı yeniden oluşturun"
-msgstr "no pending enrolment — create the QR again"
+msgstr "ಬಾಕಿ ನೋಂದಣಿ ಇಲ್ಲ — QR ಅನ್ನು ಮತ್ತೆ ರಚಿಸಿ"
 
 msgid "kayıt süresi doldu — QR'ı yeniden oluşturun"
-msgstr "the enrolment expired — create the QR again"
+msgstr "ನೋಂದಣಿ ಅವಧಿ ಮುಗಿದಿದೆ — QR ಅನ್ನು ಮತ್ತೆ ರಚಿಸಿ"
 
 msgid "kod tutmadı — telefonun saatini kontrol edip yeni kodu deneyin"
-msgstr "the code didn't match — check the phone's clock and try the new code"
+msgstr "ಕೋಡ್ ಹೊಂದಲಿಲ್ಲ — ಫೋನ್‌ನ ಗಡಿಯಾರ ಪರಿಶೀಲಿಸಿ ಹೊಸ ಕೋಡ್ ಪ್ರಯತ್ನಿಸಿ"
 
 msgid "PIN deposu yazılamadı: {}"
-msgstr "could not write the PIN store: {}"
+msgstr "PIN ಸಂಗ್ರಹಕ್ಕೆ ಬರೆಯಲಾಗಲಿಲ್ಲ: {}"
 
 msgid "en çok {} giriş PIN'i"
-msgstr "at most {} login PINs"
+msgstr "ಗರಿಷ್ಠ {} ಲಾಗಿನ್ PIN"
 
 msgid "geçersiz kimlik"
-msgstr "invalid id"
+msgstr "ಅಮಾನ್ಯ ಗುರುತು"
 
 msgid "geçersiz öğretmen adı"
-msgstr "invalid teacher name"
+msgstr "ಶಿಕ್ಷಕರ ಹೆಸರು ಅಮಾನ್ಯ"
 
 msgid "geçersiz PIN özeti"
-msgstr "invalid PIN digest"
+msgstr "ಅಮಾನ್ಯ PIN ಹ್ಯಾಶ್"
 
 msgid "bu makinede {} hesabı yok"
-msgstr "there is no account {} on this machine"
+msgstr "ಈ ಯಂತ್ರದಲ್ಲಿ {} ಖಾತೆ ಇಲ್ಲ"
 
 msgid "{} bu makinede yönetici; yönetici hesaplarında PIN ile giriş yok"
-msgstr "{} is an administrator on this machine; administrators can't log in with a PIN"
+msgstr "{} ಈ ಯಂತ್ರದಲ್ಲಿ ನಿರ್ವಾಹಕರು; ನಿರ್ವಾಹಕ ಖಾತೆಗಳಿಗೆ PIN ಲಾಗಿನ್ ಇಲ್ಲ"
 
 msgid "Wayland soketi bulunamadı"
-msgstr "Wayland socket not found"
+msgstr "Wayland ಸಾಕೆಟ್ ಸಿಗಲಿಲ್ಲ"
 
 msgid "grim çalıştırılamadı: {}"
-msgstr "could not run grim: {}"
+msgstr "grim ಚಲಾಯಿಸಲಾಗಲಿಲ್ಲ: {}"
 
 msgid "PPM başlığı eksik"
-msgstr "PPM header missing"
+msgstr "PPM ಶಿರೋಭಾಗ ಅಪೂರ್ಣ"
 
 msgid "PPM değil (P6 bekleniyordu)"
-msgstr "not a PPM (P6 expected)"
+msgstr "PPM ಅಲ್ಲ (P6 ನಿರೀಕ್ಷಿಸಲಾಗಿತ್ತು)"
 
 msgid "PPM başlığı bozuk"
-msgstr "the PPM header is damaged"
+msgstr "PPM ಶಿರೋಭಾಗ ಹಾಳಾಗಿದೆ"
 
 msgid "PPM kısa: {} / {} bayt"
-msgstr "PPM too short: {} / {} bytes"
+msgstr "PPM ಚಿಕ್ಕದು: {} / {} ಬೈಟ್"
 
 msgid "sunucunun CA parmak izi katılım koduyla eşleşmiyor"
-msgstr "the server's CA fingerprint doesn't match the enrolment code"
+msgstr "ಸರ್ವರ್‌ನ CA ಬೆರಳಚ್ಚು ಸೇರ್ಪಡೆ ಕೋಡ್‌ಗೆ ಹೊಂದುತ್ತಿಲ್ಲ"
 
 msgid "geçersiz sunucu adı: {}"
-msgstr "invalid server name: {}"
+msgstr "ಅಮಾನ್ಯ ಸರ್ವರ್ ಹೆಸರು: {}"
 
 msgid "özel anahtar okunamadı"
-msgstr "could not read the private key"
+msgstr "ಖಾಸಗಿ ಕೀ ಓದಲಾಗಲಿಲ್ಲ"
 
 msgid "{}: bağlantı zaman aşımı"
-msgstr "{}: connection timed out"
+msgstr "{}: ಸಂಪರ್ಕದ ಸಮಯ ಮೀರಿದೆ"
 
 msgid "IP adresi 192.168.1.50/24 biçiminde olmalı (ağ öneki 8–32)"
-msgstr "the IP address must look like 192.168.1.50/24 (prefix 8–32)"
+msgstr "IP ವಿಳಾಸ 192.168.1.50/24 ರೂಪದಲ್ಲಿರಬೇಕು (ನೆಟ್‌ವರ್ಕ್ ಪೂರ್ವಪ್ರತ್ಯಯ 8–32)"
 
 msgid "IP adresi ağın kendi adresi ya da yayın adresi olamaz"
-msgstr "the IP address can't be the network's own address or the broadcast address"
+msgstr "IP ವಿಳಾಸ ನೆಟ್‌ವರ್ಕ್‌ನ ಸ್ವಂತ ವಿಳಾಸ ಅಥವಾ ಬ್ರಾಡ್‌ಕಾಸ್ಟ್ ವಿಳಾಸ ಆಗಿರಬಾರದು"
 
 msgid "ağ geçidi geçersiz"
-msgstr "invalid gateway"
+msgstr "ಗೇಟ್‌ವೇ ಅಮಾನ್ಯ"
 
 msgid "ağ geçidi IP adresiyle aynı ağda olmalı"
-msgstr "the gateway must be on the same network as the IP address"
+msgstr "ಗೇಟ್‌ವೇ IP ವಿಳಾಸದ ನೆಟ್‌ವರ್ಕ್‌ನಲ್ಲೇ ಇರಬೇಕು"
 
 msgid "ağ geçidi bilgisayarın kendi adresi olamaz"
-msgstr "the gateway can't be the computer's own address"
+msgstr "ಗೇಟ್‌ವೇ ಕಂಪ್ಯೂಟರ್‌ನ ಸ್ವಂತ ವಿಳಾಸ ಆಗಿರಬಾರದು"
 
 msgid "en çok 3 DNS sunucusu"
-msgstr "at most 3 DNS servers"
+msgstr "ಗರಿಷ್ಠ 3 DNS ಸರ್ವರ್"
 
 msgid "DNS sunucusu geçersiz: {}"
-msgstr "invalid DNS server: {}"
+msgstr "DNS ಸರ್ವರ್ ಅಮಾನ್ಯ: {}"
 
 msgid "çerçeve çok büyük"
-msgstr "the frame is too large"
+msgstr "ಫ್ರೇಮ್ ತುಂಬಾ ದೊಡ್ಡದು"
 
 msgid "çerçeve sınırı aşıldı"
-msgstr "frame limit exceeded"
+msgstr "ಫ್ರೇಮ್ ಮಿತಿ ಮೀರಿದೆ"
 
 msgid "yönetici adı küçük harf/rakam/-/_ olmalı, harfle başlamalı (en fazla 32)"
-msgstr "the administrator name must be lowercase letters/digits/-/_ and start with a letter (at most 32)"
+msgstr "ನಿರ್ವಾಹಕ ಹೆಸರಿನಲ್ಲಿ ಸಣ್ಣ ಅಕ್ಷರ/ಅಂಕಿ/-/_ ಇರಬೇಕು, ಅಕ್ಷರದಿಂದ ಆರಂಭವಾಗಬೇಕು (ಗರಿಷ್ಠ 32)"
 
 msgid "parola en az 12 karakter olmalı"
-msgstr "the password must have at least 12 characters"
+msgstr "ಪಾಸ್‌ವರ್ಡ್ ಕನಿಷ್ಠ 12 ಅಕ್ಷರ ಇರಬೇಕು"
 
 msgid "kod 6 haneli olmalı"
-msgstr "the code must have 6 digits"
+msgstr "ಕೋಡ್ 6 ಅಂಕಿ ಇರಬೇಕು"
 
 msgid "kod tutmadı ya da QR'ın süresi doldu"
-msgstr "the code didn't match or the QR has expired"
+msgstr "ಕೋಡ್ ಹೊಂದಲಿಲ್ಲ ಅಥವಾ QR ಅವಧಿ ಮುಗಿದಿದೆ"
 
 msgid "Çok fazla hatalı deneme. 15 dakika sonra tekrar deneyin."
-msgstr "Too many failed attempts. Try again in 15 minutes."
+msgstr "ತುಂಬಾ ತಪ್ಪು ಪ್ರಯತ್ನಗಳು. 15 ನಿಮಿಷದ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
 
 msgid "kurulum zaten tamamlanmış; giriş yapın"
-msgstr "setup is already complete; log in"
+msgstr "ಸೆಟಪ್ ಈಗಾಗಲೇ ಮುಗಿದಿದೆ; ಲಾಗಿನ್ ಆಗಿ"
 
 msgid "Kurulum bağlantısı geçersiz. Paket kurulumunun yazdığı bağlantıyı kullanın (sudo cat /var/lib/uzakyonetim-sunucu/kurulum-jetonu)."
-msgstr "The setup link is invalid. Use the link printed by the package installation (sudo cat /var/lib/uzakyonetim-sunucu/kurulum-jetonu)."
+msgstr "ಸೆಟಪ್ ಲಿಂಕ್ ಅಮಾನ್ಯ. ಪ್ಯಾಕೇಜ್ ಸ್ಥಾಪನೆ ತೋರಿಸಿದ ಲಿಂಕ್ ಬಳಸಿ (sudo cat /var/lib/uzakyonetim-sunucu/kurulum-jetonu)."
 
 msgid "{} zaten yönetici"
-msgstr "{} is already an administrator"
+msgstr "{} ಈಗಾಗಲೇ ನಿರ್ವಾಹಕರು"
 
 msgid "kendi hesabınızı silemezsiniz"
-msgstr "you can't delete your own account"
+msgstr "ನಿಮ್ಮ ಸ್ವಂತ ಖಾತೆ ಅಳಿಸಲಾಗದು"
 
 msgid "son yönetici silinemez"
-msgstr "the last administrator can't be deleted"
+msgstr "ಕೊನೆಯ ನಿರ್ವಾಹಕರನ್ನು ಅಳಿಸಲಾಗದು"
 
 msgid "yönetici bulunamadı"
-msgstr "administrator not found"
+msgstr "ನಿರ್ವಾಹಕರು ಸಿಗಲಿಲ್ಲ"
 
 msgid "geçersiz makine kimliği"
-msgstr "invalid machine id"
+msgstr "ಅಮಾನ್ಯ ಯಂತ್ರ ಗುರುತು"
 
 msgid "kullanıcı adı küçük harf/rakam/-/_ olmalı, harfle başlamalı (en fazla 32)"
-msgstr "the user name must be lowercase letters/digits/-/_ and start with a letter (at most 32)"
+msgstr "ಬಳಕೆದಾರ ಹೆಸರಿನಲ್ಲಿ ಸಣ್ಣ ಅಕ್ಷರ/ಅಂಕಿ/-/_ ಇರಬೇಕು, ಅಕ್ಷರದಿಂದ ಆರಂಭವಾಗಬೇಕು (ಗರಿಷ್ಠ 32)"
 
 msgid "görüntü yok"
-msgstr "no image"
+msgstr "ಚಿತ್ರವಿಲ್ಲ"
 
 msgid "bilgisayar adı 1–63 karakter olmalı: İngilizce harf, rakam ve '-'; '-' ile başlayıp bitemez, Türkçe harf, boşluk ve nokta olmaz"
-msgstr "a computer name must have 1–63 characters: English letters, digits and '-'; it can't start or end with '-', no spaces or dots"
+msgstr "ಕಂಪ್ಯೂಟರ್ ಹೆಸರು 1–63 ಅಕ್ಷರ ಇರಬೇಕು: ಇಂಗ್ಲಿಷ್ ಅಕ್ಷರ, ಅಂಕಿ ಮತ್ತು '-'; '-' ನಿಂದ ಆರಂಭ ಅಥವಾ ಅಂತ್ಯವಾಗಬಾರದು, ಟರ್ಕಿಶ್ ಅಕ್ಷರ, ಖಾಲಿ ಜಾಗ ಮತ್ತು ಚುಕ್ಕೆ ಇರಬಾರದು"
 
 msgid "makine bulunamadı"
-msgstr "machine not found"
+msgstr "ಯಂತ್ರ ಸಿಗಲಿಲ್ಲ"
 
 msgid "bu makine ad değiştirmeyi desteklemiyor (eski ajan ya da yerel politika kapalı)"
-msgstr "this machine doesn't support renaming (old agent or local policy off)"
+msgstr "ಈ ಯಂತ್ರ ಹೆಸರು ಬದಲಾವಣೆಯನ್ನು ಬೆಂಬಲಿಸುವುದಿಲ್ಲ (ಹಳೆಯ ಏಜೆಂಟ್ ಅಥವಾ ಸ್ಥಳೀಯ ನೀತಿ ಆಫ್)"
 
 msgid "bu makine ağ ayarını desteklemiyor (eski ajan ya da yerel politika kapalı)"
-msgstr "this machine doesn't support network settings (old agent or local policy off)"
+msgstr "ಈ ಯಂತ್ರ ನೆಟ್‌ವರ್ಕ್ ಸೆಟ್ಟಿಂಗ್ ಬೆಂಬಲಿಸುವುದಿಲ್ಲ (ಹಳೆಯ ಏಜೆಂಟ್ ಅಥವಾ ಸ್ಥಳೀಯ ನೀತಿ ಆಫ್)"
 
 msgid "{}: statik {}, ağ geçidi {}, DNS {}"
-msgstr "{}: static {}, gateway {}, DNS {}"
+msgstr "{}: ಸ್ಥಿರ {}, ಗೇಟ್‌ವೇ {}, DNS {}"
 
 msgid "bu makinede Kargu yok ya da ajan Kargu desteği olmayan eski bir sürüm"
-msgstr "this machine has no Kargu, or its agent is an old version without Kargu support"
+msgstr "ಈ ಯಂತ್ರದಲ್ಲಿ Kargu ಇಲ್ಲ ಅಥವಾ ಏಜೆಂಟ್ Kargu ಬೆಂಬಲವಿಲ್ಲದ ಹಳೆಯ ಆವೃತ್ತಿ"
 
 msgid "bu makinede Kargu bağımsız çalışıyor; yerel yönetici 'Olayları sunucuya gönder'i açmalı"
-msgstr "Kargu works standalone on this machine; the local administrator must turn on 'Send events to the server'"
+msgstr "ಈ ಯಂತ್ರದಲ್ಲಿ Kargu ಸ್ವತಂತ್ರವಾಗಿ ನಡೆಯುತ್ತಿದೆ; ಸ್ಥಳೀಯ ನಿರ್ವಾಹಕರು 'ಘಟನೆಗಳನ್ನು ಸರ್ವರ್‌ಗೆ ಕಳುಹಿಸಿ' ಆನ್ ಮಾಡಬೇಕು"
 
 msgid "geçersiz PIN kimliği"
-msgstr "invalid PIN id"
+msgstr "ಅಮಾನ್ಯ PIN ಗುರುತು"
 
 msgid "öğretmen adı 1–64 karakter olmalı"
-msgstr "the teacher's name must have 1–64 characters"
+msgstr "ಶಿಕ್ಷಕರ ಹೆಸರು 1–64 ಅಕ್ಷರ ಇರಬೇಕು"
 
 msgid "PIN 6–8 rakam olmalı"
-msgstr "the PIN must have 6–8 digits"
+msgstr "PIN 6–8 ಅಂಕಿ ಇರಬೇಕು"
 
 msgid "PIN bulunamadı (silinmiş olabilir)"
-msgstr "PIN not found (it may have been deleted)"
+msgstr "PIN ಸಿಗಲಿಲ್ಲ (ಅಳಿಸಿರಬಹುದು)"
 
 msgid "yeni öğretmen için PIN gerekli"
-msgstr "a new teacher needs a PIN"
+msgstr "ಹೊಸ ಶಿಕ್ಷಕರಿಗೆ PIN ಬೇಕು"
 
 msgid "filoda en çok {} giriş PIN'i olabilir"
-msgstr "a fleet can have at most {} login PINs"
+msgstr "ಫ್ಲೀಟ್‌ನಲ್ಲಿ ಗರಿಷ್ಠ {} ಲಾಗಿನ್ PIN ಇರಬಹುದು"
 
 msgid "{} hesabında \"{}\" adlı bir PIN zaten var"
-msgstr "the account {} already has a PIN named \"{}\""
+msgstr "{} ಖಾತೆಯಲ್ಲಿ \"{}\" ಹೆಸರಿನ PIN ಈಗಾಗಲೇ ಇದೆ"
 
 msgid "bu PIN bu hesapta başka bir öğretmende kullanılıyor; başka bir PIN seçin"
-msgstr "another teacher uses this PIN for this account; choose another PIN"
+msgstr "ಈ ಖಾತೆಯಲ್ಲಿ ಮತ್ತೊಬ್ಬ ಶಿಕ್ಷಕರು ಈ PIN ಬಳಸುತ್ತಿದ್ದಾರೆ; ಬೇರೆ PIN ಆರಿಸಿ"
 
 msgid "bu PIN yeni hesapta başka bir öğretmende kullanılıyor"
-msgstr "another teacher uses this PIN for the new account"
+msgstr "ಹೊಸ ಖಾತೆಯಲ್ಲಿ ಮತ್ತೊಬ್ಬ ಶಿಕ್ಷಕರು ಈ PIN ಬಳಸುತ್ತಿದ್ದಾರೆ"
 
 msgid "Uzak Yönetim CA"
-msgstr "Remote Management CA"
+msgstr "ದೂರಸ್ಥ ನಿರ್ವಹಣೆ CA"
 
 msgid "ca.key: {} — önce `kurulum`"
-msgstr "ca.key: {} — run `kurulum` first"
+msgstr "ca.key: {} — ಮೊದಲು `kurulum` ಚಲಾಯಿಸಿ"
 
 msgid "geçersiz ad: {}"
-msgstr "invalid name: {}"
-
-msgid "düşük"
-msgstr "low"
-
-msgid "yüksek"
-msgstr "high"
+msgstr "ಅಮಾನ್ಯ ಹೆಸರು: {}"
 
 msgid "kapandı"
-msgstr "closed"
+msgstr "ಮುಚ್ಚಿತು"
 
 msgid "Ayşe"
 msgstr "Ayşe"
 
 msgid "makine şu an çevrimdışı"
-msgstr "the machine is offline now"
+msgstr "ಯಂತ್ರ ಈಗ ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿದೆ"
 
 msgid "bağlantı koptu"
-msgstr "the connection was lost"
+msgstr "ಸಂಪರ್ಕ ಕಡಿದುಹೋಯಿತು"
 
 msgid "makine zamanında yanıt vermedi"
-msgstr "the machine did not answer in time"
+msgstr "ಯಂತ್ರ ಸಮಯಕ್ಕೆ ಉತ್ತರಿಸಲಿಲ್ಲ"
 
 msgid "ilk çerçeve gelmedi"
-msgstr "the first frame did not arrive"
+msgstr "ಮೊದಲ ಫ್ರೇಮ್ ಬರಲಿಲ್ಲ"
 
 msgid "bağlantı kapandı"
-msgstr "the connection was closed"
+msgstr "ಸಂಪರ್ಕ ಮುಚ್ಚಿತು"
 
 msgid "tanınmayan ya da iptal edilmiş sertifika"
-msgstr "unknown or revoked certificate"
+msgstr "ಅಪರಿಚಿತ ಅಥವಾ ರದ್ದಾದ ಪ್ರಮಾಣಪತ್ರ"
 
 msgid "katılım kodu geçersiz, kullanılmış ya da süresi dolmuş"
-msgstr "the enrolment code is invalid, used or expired"
+msgstr "ಸೇರ್ಪಡೆ ಕೋಡ್ ಅಮಾನ್ಯ, ಬಳಸಿದ ಅಥವಾ ಅವಧಿ ಮುಗಿದದ್ದು"
 
 msgid "makine bu arada filodan çıkarıldı"
-msgstr "the machine was removed from the fleet meanwhile"
+msgstr "ಈ ನಡುವೆ ಯಂತ್ರವನ್ನು ಫ್ಲೀಟ್‌ನಿಂದ ತೆಗೆಯಲಾಯಿತು"
 
 msgid "bağlantı sunucu tarafından kesildi"
-msgstr "the server closed the connection"
+msgstr "ಸರ್ವರ್ ಸಂಪರ್ಕ ಕಡಿಯಿತು"
 
 msgid "ajan sessiz kaldı"
-msgstr "the agent stayed silent"
+msgstr "ಏಜೆಂಟ್ ಮೌನವಾಗಿದೆ"
 
 msgid "makine filoda değil"
-msgstr "the machine is not in the fleet"
+msgstr "ಯಂತ್ರ ಫ್ಲೀಟ್‌ನಲ್ಲಿಲ್ಲ"
 
 msgid "JPEG değil"
-msgstr "not a JPEG"
+msgstr "JPEG ಅಲ್ಲ"
 
 msgid "en az bir --adres gerekli (ajanların sunucuya ulaşacağı ad ya da IP)"
-msgstr "at least one --adres is needed (the name or IP the agents reach the server at)"
+msgstr "ಕನಿಷ್ಠ ಒಂದು --adres ಬೇಕು (ಏಜೆಂಟ್‌ಗಳು ಸರ್ವರ್ ತಲುಪುವ ಹೆಸರು ಅಥವಾ IP)"
 
 msgid "yönetici adı gerekli"
-msgstr "an administrator name is needed"
+msgstr "ನಿರ್ವಾಹಕ ಹೆಸರು ಬೇಕು"
 
 msgid "yönetici adı küçük harf/rakam/-/_ olmalı"
-msgstr "the administrator name must be lowercase letters/digits/-/_"
+msgstr "ನಿರ್ವಾಹಕ ಹೆಸರಿನಲ್ಲಿ ಸಣ್ಣ ಅಕ್ಷರ/ಅಂಕಿ/-/_ ಇರಬೇಕು"
 
 msgid "etkileşimli terminal gerekli"
-msgstr "an interactive terminal is needed"
+msgstr "ಸಂವಾದಾತ್ಮಕ ಟರ್ಮಿನಲ್ ಬೇಕು"
 
 msgid "parolalar eşleşmiyor"
-msgstr "the passwords do not match"
+msgstr "ಪಾಸ್‌ವರ್ಡ್‌ಗಳು ಹೊಂದುತ್ತಿಲ್ಲ"
 
 msgid "3 hatalı deneme; yönetici eklenmedi"
-msgstr "3 failed attempts; no administrator was added"
+msgstr "3 ತಪ್ಪು ಪ್ರಯತ್ನ; ನಿರ್ವಾಹಕರನ್ನು ಸೇರಿಸಲಿಲ್ಲ"
 
 msgid "ayar.json: {} — önce `kurulum`"
-msgstr "ayar.json: {} — run `kurulum` first"
+msgstr "ayar.json: {} — ಮೊದಲು `kurulum` ಚಲಾಯಿಸಿ"
 
 msgid "oturum açılmamış"
-msgstr "not logged in"
+msgstr "ಲಾಗಿನ್ ಆಗಿಲ್ಲ"
 
 msgid "CSRF doğrulaması başarısız"
-msgstr "CSRF check failed"
+msgstr "CSRF ಪರಿಶೀಲನೆ ವಿಫಲ"
 
 msgid "Sunucu meşgul, birkaç saniye sonra tekrar deneyin."
-msgstr "The server is busy, try again in a few seconds."
+msgstr "ಸರ್ವರ್ ಕಾರ್ಯನಿರತವಾಗಿದೆ, ಕೆಲವು ಸೆಕೆಂಡುಗಳ ನಂತರ ಪ್ರಯತ್ನಿಸಿ."
 
 msgid "Kullanıcı adı, parola ya da Bacak Onay kodu hatalı."
-msgstr "Wrong user name, password or Bacak Onay code."
+msgstr "ಬಳಕೆದಾರ ಹೆಸರು, ಪಾಸ್‌ವರ್ಡ್ ಅಥವಾ Bacak Onay ಕೋಡ್ ತಪ್ಪಾಗಿದೆ."
 
 msgid "yeni parola en az 12 karakter olmalı"
-msgstr "the new password must have at least 12 characters"
+msgstr "ಹೊಸ ಪಾಸ್‌ವರ್ಡ್ ಕನಿಷ್ಠ 12 ಅಕ್ಷರ ಇರಬೇಕು"
 
 msgid "Kullanıcı adı ya da Bacak Onay kodu hatalı."
-msgstr "Wrong user name or Bacak Onay code."
+msgstr "ಬಳಕೆದಾರ ಹೆಸರು ಅಥವಾ Bacak Onay ಕೋಡ್ ತಪ್ಪಾಗಿದೆ."
 
 msgid "aralık 0 (kapalı) ya da 10–3600 sn olmalı"
-msgstr "the interval must be 0 (off) or 10–3600 s"
+msgstr "ಅಂತರ 0 (ಆಫ್) ಅಥವಾ 10–3600 ಸೆ. ಇರಬೇಕು"
 
 msgid "geçici bir dizinden (/tmp, /dev/shm, /var/tmp) çalışıyor; kötü amaçlı yazılımın tipik yeri"
-msgstr "runs from a temporary folder (/tmp, /dev/shm, /var/tmp); a typical place for malware"
+msgstr "ತಾತ್ಕಾಲಿಕ ಫೋಲ್ಡರ್‌ನಿಂದ (/tmp, /dev/shm, /var/tmp) ಚಲಿಸುತ್ತಿದೆ; ದುರುದ್ದೇಶಪೂರಿತ ತಂತ್ರಾಂಶದ ಸಾಮಾನ್ಯ ಸ್ಥಳ"
 
 msgid "çalışan dosya diskten silinmiş; iz gizleme belirtisi"
-msgstr "the running file was deleted from disk; a sign of covering tracks"
+msgstr "ಚಲಿಸುತ್ತಿರುವ ಫೈಲ್ ಡಿಸ್ಕ್‌ನಿಂದ ಅಳಿಸಲಾಗಿದೆ; ಕುರುಹು ಮರೆಮಾಚುವ ಸೂಚನೆ"
 
 msgid "İndirilenler dizininden geliyor"
-msgstr "comes from the Downloads folder"
+msgstr "ಡೌನ್‌ಲೋಡ್‌ಗಳ ಫೋಲ್ಡರ್‌ನಿಂದ ಬಂದಿದೆ"
 
 msgid "root yetkisiyle çalışıyor"
-msgstr "runs as root"
+msgstr "root ಅಧಿಕಾರದಿಂದ ಚಲಿಸುತ್ತಿದೆ"
 
 msgid "tüm ağ arayüzlerinde (0.0.0.0/::) dinliyor; ağdaki herkes ulaşabilir"
-msgstr "listens on all network interfaces (0.0.0.0/::); anyone on the network can reach it"
+msgstr "ಎಲ್ಲ ನೆಟ್‌ವರ್ಕ್ ಇಂಟರ್‌ಫೇಸ್‌ಗಳಲ್ಲಿ (0.0.0.0/::) ಆಲಿಸುತ್ತಿದೆ; ನೆಟ್‌ವರ್ಕ್‌ನಲ್ಲಿರುವ ಯಾರಾದರೂ ತಲುಪಬಹುದು"
 
 msgid "genel internetteki bir adrese gidiyor"
-msgstr "goes to an address on the public internet"
+msgstr "ಸಾರ್ವಜನಿಕ ಇಂಟರ್ನೆಟ್‌ನ ವಿಳಾಸಕ್ಕೆ ಹೋಗುತ್ತಿದೆ"
 
 msgid "olağan dışı bir uzak porta bağlanıyor"
-msgstr "connects to an unusual remote port"
+msgstr "ಅಸಾಮಾನ್ಯ ದೂರಸ್ಥ ಪೋರ್ಟ್‌ಗೆ ಸಂಪರ್ಕಿಸುತ್ತಿದೆ"
 
 msgid "bu süreç daha önce dış bağlantı kurmamıştı"
-msgstr "this process had never made an outside connection before"
+msgstr "ಈ ಪ್ರಕ್ರಿಯೆ ಹಿಂದೆ ಹೊರ ಸಂಪರ್ಕ ಮಾಡಿರಲಿಲ್ಲ"
 
 msgid "bir kabuğun girdi/çıktısı doğrudan ağ soketine bağlı; ters kabuk belirtisi"
-msgstr "a shell's input/output is tied directly to a network socket; a sign of a reverse shell"
+msgstr "ಶೆಲ್‌ನ ಇನ್‌ಪುಟ್/ಔಟ್‌ಪುಟ್ ನೇರವಾಗಿ ನೆಟ್‌ವರ್ಕ್ ಸಾಕೆಟ್‌ಗೆ ಜೋಡಿಸಲಾಗಿದೆ; ರಿವರ್ಸ್ ಶೆಲ್ ಸೂಚನೆ"
 
 msgid "sürecin girdisi ve çıktısı doğrudan ağ soketine bağlı; uzaktan komut kanalı olabilir"
-msgstr "the process's input and output are tied directly to a network socket; may be a remote command channel"
+msgstr "ಪ್ರಕ್ರಿಯೆಯ ಇನ್‌ಪುಟ್ ಮತ್ತು ಔಟ್‌ಪುಟ್ ನೇರವಾಗಿ ನೆಟ್‌ವರ್ಕ್ ಸಾಕೆಟ್‌ಗೆ ಜೋಡಿಸಲಾಗಿದೆ; ದೂರಸ್ಥ ಆಜ್ಞಾ ವಾಹಿನಿ ಇರಬಹುದು"
 
 msgid "kabuk ya da betik yorumlayıcısı"
-msgstr "shell or script interpreter"
+msgstr "ಶೆಲ್ ಅಥವಾ ಸ್ಕ್ರಿಪ್ಟ್ ಇಂಟರ್ಪ್ರಿಟರ್"
 
 msgid "internetten indirilen kod doğrudan kabuğa veriliyor (curl|sh)"
-msgstr "code downloaded from the internet is piped straight to a shell (curl|sh)"
+msgstr "ಇಂಟರ್ನೆಟ್‌ನಿಂದ ಇಳಿಸಿದ ಕೋಡ್ ನೇರವಾಗಿ ಶೆಲ್‌ಗೆ ನೀಡಲಾಗುತ್ತಿದೆ (curl|sh)"
 
 msgid "gizlenmiş (base64/hex) yük çözülüp çalıştırılıyor"
-msgstr "a hidden (base64/hex) payload is decoded and run"
+msgstr "ಮರೆಮಾಚಿದ (base64/hex) ಪೇಲೋಡ್ ಬಿಡಿಸಿ ಚಲಾಯಿಸಲಾಗುತ್ತಿದೆ"
 
 msgid "/dev/tcp ile ağ bağlantısı; ters kabuk kalıbı"
-msgstr "network connection through /dev/tcp; a reverse shell pattern"
+msgstr "/dev/tcp ಮೂಲಕ ನೆಟ್‌ವರ್ಕ್ ಸಂಪರ್ಕ; ರಿವರ್ಸ್ ಶೆಲ್ ಮಾದರಿ"
 
 msgid "bilinen ters kabuk kalıbı (nc -e, socat exec, dup2+pty)"
-msgstr "known reverse shell pattern (nc -e, socat exec, dup2+pty)"
+msgstr "ತಿಳಿದಿರುವ ರಿವರ್ಸ್ ಶೆಲ್ ಮಾದರಿ (nc -e, socat exec, dup2+pty)"
 
 msgid "içerik gizlenmiş/karartılmış"
-msgstr "the content is hidden/obfuscated"
+msgstr "ವಿಷಯ ಮರೆಮಾಚಲಾಗಿದೆ/ಅಸ್ಪಷ್ಟಗೊಳಿಸಲಾಗಿದೆ"
 
 msgid "yetki yükseltme denemesi (setuid, sudoers, shadow)"
-msgstr "privilege escalation attempt (setuid, sudoers, shadow)"
+msgstr "ಅಧಿಕಾರ ಹೆಚ್ಚಿಸುವ ಪ್ರಯತ್ನ (setuid, sudoers, shadow)"
 
 msgid "kalıcılık kurmaya çalışıyor (cron, systemd, autostart, ssh anahtarı)"
-msgstr "tries to make itself persistent (cron, systemd, autostart, ssh key)"
+msgstr "ಶಾಶ್ವತವಾಗಿ ಉಳಿಯಲು ಪ್ರಯತ್ನಿಸುತ್ತಿದೆ (cron, systemd, autostart, ssh ಕೀ)"
 
 msgid "/etc/ld.so.preload'a dokunuyor; tüm süreçlere kod enjekte edilebilir"
-msgstr "touches /etc/ld.so.preload; code can be injected into every process"
+msgstr "/etc/ld.so.preload ಮುಟ್ಟುತ್ತಿದೆ; ಎಲ್ಲ ಪ್ರಕ್ರಿಯೆಗಳಿಗೆ ಕೋಡ್ ಸೇರಿಸಬಹುದು"
 
 msgid "LD_PRELOAD ile kitaplık enjeksiyonu"
-msgstr "library injection with LD_PRELOAD"
+msgstr "LD_PRELOAD ಮೂಲಕ ಲೈಬ್ರರಿ ಸೇರಿಕೆ"
 
 msgid "günlük/geçmiş silerek iz gizliyor"
-msgstr "covers its tracks by deleting logs/history"
+msgstr "ದಾಖಲೆ/ಇತಿಹಾಸ ಅಳಿಸಿ ಕುರುಹು ಮರೆಮಾಚುತ್ತಿದೆ"
 
 msgid "güvenlik denetimlerini kapatmaya çalışıyor"
-msgstr "tries to turn off security controls"
+msgstr "ಭದ್ರತಾ ನಿಯಂತ್ರಣಗಳನ್ನು ಆಫ್ ಮಾಡಲು ಪ್ರಯತ್ನಿಸುತ್ತಿದೆ"
 
 msgid "çekirdek modülü yüklüyor"
-msgstr "loads a kernel module"
+msgstr "ಕರ್ನಲ್ ಮಾಡ್ಯೂಲ್ ಲೋಡ್ ಮಾಡುತ್ತಿದೆ"
 
 msgid "kripto para madencisi izleri"
-msgstr "signs of a cryptocurrency miner"
+msgstr "ಕ್ರಿಪ್ಟೋ ಮೈನರ್ ಕುರುಹುಗಳು"
 
 msgid "kurulum paketi/çalıştırılabilir paket"
-msgstr "installer/executable package"
+msgstr "ಸ್ಥಾಪನಾ ಪ್ಯಾಕೇಜ್/ಚಲಾಯಿಸಬಲ್ಲ ಪ್ಯಾಕೇಜ್"
 
 msgid "çalıştırma izni verilmiş"
-msgstr "execute permission granted"
+msgstr "ಚಾಲನೆಯ ಅನುಮತಿ ನೀಡಲಾಗಿದೆ"
 
 msgid "derlenmiş Linux ikilisi"
-msgstr "compiled Linux binary"
+msgstr "ಕಂಪೈಲ್ ಮಾಡಿದ Linux ಬೈನರಿ"
 
 msgid "uzantısı belge/resim gibi görünüyor ama içi çalıştırılabilir"
-msgstr "the extension looks like a document/picture but it is executable inside"
+msgstr "ವಿಸ್ತರಣೆ ದಾಖಲೆ/ಚಿತ್ರದಂತಿದೆ ಆದರೆ ಒಳಗೆ ಚಲಾಯಿಸಬಲ್ಲದ್ದು"
 
 msgid "web tarayıcısı bir kabuk/indirici başlattı"
-msgstr "the web browser started a shell/downloader"
+msgstr "ವೆಬ್ ಬ್ರೌಸರ್ ಶೆಲ್/ಡೌನ್‌ಲೋಡರ್ ಆರಂಭಿಸಿತು"
 
 msgid "başka bir süreç tarayıcı profiline (parolalar, çerezler) erişiyor"
-msgstr "another process is accessing the browser profile (passwords, cookies)"
+msgstr "ಬೇರೆ ಪ್ರಕ್ರಿಯೆ ಬ್ರೌಸರ್ ಪ್ರೊಫೈಲ್ (ಪಾಸ್‌ವರ್ಡ್, ಕುಕೀ) ತಲುಪುತ್ತಿದೆ"
 
 msgid "tarayıcı eklenti dizini değişti"
-msgstr "the browser extension folder changed"
+msgstr "ಬ್ರೌಸರ್ ವಿಸ್ತರಣೆಗಳ ಫೋಲ್ಡರ್ ಬದಲಾಗಿದೆ"
 
 msgid "klavye/fare (HID) sınıfı; tuş vuruşu enjekte edebilir (BadUSB)"
-msgstr "keyboard/mouse (HID) class; can inject keystrokes (BadUSB)"
+msgstr "ಕೀಬೋರ್ಡ್/ಮೌಸ್ (HID) ವರ್ಗ; ಕೀ ಒತ್ತುವಿಕೆ ಸೇರಿಸಬಹುದು (BadUSB)"
 
 msgid "aynı cihaz hem klavye hem depolama gibi davranıyor"
-msgstr "the same device acts as both a keyboard and storage"
+msgstr "ಒಂದೇ ಸಾಧನ ಕೀಬೋರ್ಡ್ ಮತ್ತು ಸಂಗ್ರಹಣೆ ಎರಡರಂತೆ ವರ್ತಿಸುತ್ತಿದೆ"
 
 msgid "yığın depolama cihazı"
-msgstr "mass storage device"
+msgstr "ಮಾಸ್ ಸ್ಟೋರೇಜ್ ಸಾಧನ"
 
 msgid "yeni ağ adaptörü; trafik başka yoldan çıkabilir"
-msgstr "new network adapter; traffic may take another route"
+msgstr "ಹೊಸ ನೆಟ್‌ವರ್ಕ್ ಅಡಾಪ್ಟರ್; ದಟ್ಟಣೆ ಬೇರೆ ದಾರಿಯಿಂದ ಹೊರಹೋಗಬಹುದು"
 
 msgid "Thunderbolt/PCI cihazı; doğrudan bellek erişimi (DMA) yapabilir"
-msgstr "Thunderbolt/PCI device; capable of direct memory access (DMA)"
+msgstr "Thunderbolt/PCI ಸಾಧನ; ನೇರ ಮೆಮೊರಿ ಪ್ರವೇಶ (DMA) ಮಾಡಬಹುದು"
 
 msgid "onaylı cihazlar listesinde değil"
-msgstr "not on the approved devices list"
+msgstr "ಅನುಮೋದಿತ ಸಾಧನಗಳ ಪಟ್ಟಿಯಲ್ಲಿಲ್ಲ"
 
 msgid "politika gereği yetkisiz bırakıldı"
-msgstr "left unauthorised by policy"
+msgstr "ನೀತಿಯಂತೆ ಅನುಮತಿಯಿಲ್ಲದೆ ಇಡಲಾಗಿದೆ"
 
 msgid "Kargu'nun kendisini hedefliyor"
-msgstr "targets Kargu itself"
+msgstr "Kargu ಅನ್ನೇ ಗುರಿಯಾಗಿಸಿದೆ"
 
 msgid "bilinen bir hata ayıklayıcı"
-msgstr "a known debugger"
+msgstr "ತಿಳಿದಿರುವ ಡಿಬಗರ್"
 
 msgid "yalnız kendi alt sürecini izliyor"
-msgstr "only watches its own child process"
+msgstr "ತನ್ನ ಉಪಪ್ರಕ್ರಿಯೆಯನ್ನು ಮಾತ್ರ ಗಮನಿಸುತ್ತಿದೆ"
 
 msgid "başka bir kullanıcının sürecine dokunuyor"
-msgstr "touches another user's process"
+msgstr "ಬೇರೆ ಬಳಕೆದಾರರ ಪ್ರಕ್ರಿಯೆ ಮುಟ್ಟುತ್ತಿದೆ"
 
 msgid "sistem çözümleyicisini atlayarak DNS sorgusu"
-msgstr "DNS query bypassing the system resolver"
+msgstr "ಸಿಸ್ಟಮ್ ರಿಸಾಲ್ವರ್ ಬಿಟ್ಟು DNS ಪ್ರಶ್ನೆ"
 
 msgid "giden trafik birden arttı"
-msgstr "outgoing traffic rose suddenly"
+msgstr "ಹೊರಹೋಗುವ ದಟ್ಟಣೆ ಇದ್ದಕ್ಕಿದ್ದಂತೆ ಹೆಚ್ಚಿತು"
 
 msgid "güvenli bir ayar zayıflatıldı"
-msgstr "a security setting was weakened"
+msgstr "ಸುರಕ್ಷಿತ ಸೆಟ್ಟಿಂಗ್ ದುರ್ಬಲಗೊಳಿಸಲಾಗಿದೆ"
 
 msgid "Kargu dosyaları değiştirildi"
-msgstr "Kargu files were modified"
+msgstr "Kargu ಫೈಲ್‌ಗಳು ಬದಲಾಗಿವೆ"
 
 msgid "izin listesinde"
-msgstr "on the allow list"
+msgstr "ಅನುಮತಿ ಪಟ್ಟಿಯಲ್ಲಿದೆ"
 
 msgid "gösterdiği yol gerçekte çalışan dosya değil; süreç kendi bağlama ad alanında başka bir dosyayı o yola bağlamış (kimlik gizleme)"
-msgstr "the path it shows is not the file actually running; the process bound another file to that path in its own mount namespace (identity hiding)"
+msgstr "ತೋರಿಸಿದ ಮಾರ್ಗ ನಿಜವಾಗಿ ಚಲಿಸುತ್ತಿರುವ ಫೈಲ್ ಅಲ್ಲ; ಪ್ರಕ್ರಿಯೆ ತನ್ನ ಮೌಂಟ್ ನೇಮ್‌ಸ್ಪೇಸ್‌ನಲ್ಲಿ ಬೇರೆ ಫೈಲ್ ಅನ್ನು ಆ ಮಾರ್ಗಕ್ಕೆ ಜೋಡಿಸಿದೆ (ಗುರುತು ಮರೆಮಾಚುವಿಕೆ)"
 
 msgid "diske yazılmadan bellekten (memfd) çalıştırılıyor; dosyasız kötü amaçlı yazılım tekniği"
-msgstr "runs from memory (memfd) without being written to disk; a fileless malware technique"
+msgstr "ಡಿಸ್ಕ್‌ಗೆ ಬರೆಯದೆ ಮೆಮೊರಿಯಿಂದ (memfd) ಚಲಿಸುತ್ತಿದೆ; ಫೈಲ್‌ರಹಿತ ಮಾಲ್‌ವೇರ್ ತಂತ್ರ"
 
 msgid "çekirdek olay kuyruğu taştı; bu sırada oluşan dosya/süreç olayları kaçırılmış olabilir"
-msgstr "the kernel event queue overflowed; file/process events may have been missed meanwhile"
+msgstr "ಕರ್ನಲ್ ಘಟನಾ ಸಾಲು ತುಂಬಿತು; ಆ ಸಮಯದ ಫೈಲ್/ಪ್ರಕ್ರಿಯೆ ಘಟನೆಗಳು ತಪ್ಪಿರಬಹುದು"
 
 msgid "bilinmeyen süreç"
-msgstr "unknown process"
+msgstr "ಅಪರಿಚಿತ ಪ್ರಕ್ರಿಯೆ"
 
 msgid "{}{} yeni bir port dinlemeye açtı: {}"
-msgstr "{}{} started listening on a new port: {}"
+msgstr "{}{} ಹೊಸ ಪೋರ್ಟ್‌ನಲ್ಲಿ ಆಲಿಸಲು ಆರಂಭಿಸಿತು: {}"
 
 msgid "{}{} dışarıya bağlandı: {}"
-msgstr "{}{} connected to the outside: {}"
+msgstr "{}{} ಹೊರಗೆ ಸಂಪರ್ಕಿಸಿತು: {}"
 
 msgid "Olası ters kabuk: {}{} → {}"
-msgstr "Possible reverse shell: {}{} → {}"
+msgstr "ಸಂಭವನೀಯ ರಿವರ್ಸ್ ಶೆಲ್: {}{} → {}"
 
 msgid "Giden trafik ani yükseldi: {} ({})"
-msgstr "Outgoing traffic spiked: {} ({})"
+msgstr "ಹೊರಹೋಗುವ ದಟ್ಟಣೆ ಇದ್ದಕ್ಕಿದ್ದಂತೆ ಏರಿತು: {} ({})"
 
 msgid "tüm arayüzler"
-msgstr "all interfaces"
+msgstr "ಎಲ್ಲ ಇಂಟರ್‌ಫೇಸ್‌ಗಳು"
 
 msgid "{}{} sistem dışı bir DNS sunucusuna soruyor: {}"
-msgstr "{}{} is asking a non-system DNS server: {}"
+msgstr "{}{} ಸಿಸ್ಟಮ್ ಹೊರಗಿನ DNS ಸರ್ವರ್ ಕೇಳುತ್ತಿದೆ: {}"
 
 msgid "Yeni cihaz takıldı: {} ({})"
-msgstr "New device attached: {} ({})"
+msgstr "ಹೊಸ ಸಾಧನ ಜೋಡಿಸಲಾಗಿದೆ: {} ({})"
 
 msgid "adsız cihaz"
-msgstr "unnamed device"
+msgstr "ಹೆಸರಿಲ್ಲದ ಸಾಧನ"
 
 msgid "Cihaz çıkarıldı: {}"
-msgstr "Device removed: {}"
+msgstr "ಸಾಧನ ತೆಗೆಯಲಾಗಿದೆ: {}"
 
 msgid "Şüpheli çalıştırma: {}{}"
-msgstr "Suspicious execution: {}{}"
+msgstr "ಅನುಮಾನಾಸ್ಪದ ಚಾಲನೆ: {}{}"
 
 msgid "Çekirdek modülü yüklendi/yükleniyor: {}"
-msgstr "Kernel module loaded/loading: {}"
+msgstr "ಕರ್ನಲ್ ಮಾಡ್ಯೂಲ್ ಲೋಡ್ ಆಗಿದೆ/ಆಗುತ್ತಿದೆ: {}"
 
 msgid "{} başka bir sürece bağlandı (ptrace): {}"
-msgstr "{} attached to another process (ptrace): {}"
+msgstr "{} ಬೇರೆ ಪ್ರಕ್ರಿಯೆಗೆ ಸಂಪರ್ಕಿಸಿತು (ptrace): {}"
 
 msgid "bir süreç"
-msgstr "a process"
+msgstr "ಒಂದು ಪ್ರಕ್ರಿಯೆ"
 
 msgid "Kitaplık enjeksiyonu (LD_PRELOAD): {}{}"
-msgstr "Library injection (LD_PRELOAD): {}{}"
+msgstr "ಲೈಬ್ರರಿ ಸೇರಿಕೆ (LD_PRELOAD): {}{}"
 
 msgid "Riskli dosya oluştu: {}"
-msgstr "Risky file created: {}"
+msgstr "ಅಪಾಯಕಾರಿ ಫೈಲ್ ರಚನೆಯಾಯಿತು: {}"
 
 msgid "Tarayıcı riski: {}"
-msgstr "Browser risk: {}"
+msgstr "ಬ್ರೌಸರ್ ಅಪಾಯ: {}"
 
 msgid "Çalıştırma engellendi: {}"
-msgstr "Execution blocked: {}"
+msgstr "ಚಾಲನೆ ತಡೆಯಲಾಯಿತು: {}"
 
 msgid "Sistem sertliği zayıf: {}"
-msgstr "System hardening is weak: {}"
+msgstr "ಸಿಸ್ಟಮ್ ಬಲಪಡಿಕೆ ದುರ್ಬಲ: {}"
 
 msgid "Süreci sonlandır (port kapanır)"
-msgstr "End the process (closes the port)"
+msgstr "ಪ್ರಕ್ರಿಯೆ ಕೊನೆಗೊಳಿಸಿ (ಪೋರ್ಟ್ ಮುಚ್ಚುತ್ತದೆ)"
 
 msgid "Süreci sonlandır (bağlantı kopar)"
-msgstr "End the process (drops the connection)"
+msgstr "ಪ್ರಕ್ರಿಯೆ ಕೊನೆಗೊಳಿಸಿ (ಸಂಪರ್ಕ ಕಡಿಯುತ್ತದೆ)"
 
 msgid "Tanıdık ve beklenen ise izin listesine ekle"
-msgstr "If it is familiar and expected, add it to the allow list"
+msgstr "ಪರಿಚಿತ ಮತ್ತು ನಿರೀಕ್ಷಿತವಾದರೆ ಅನುಮತಿ ಪಟ್ಟಿಗೆ ಸೇರಿಸಿ"
 
 msgid "Süreci hemen sonlandır"
-msgstr "End the process at once"
+msgstr "ಪ್ರಕ್ರಿಯೆಯನ್ನು ತಕ್ಷಣ ಕೊನೆಗೊಳಿಸಿ"
 
 msgid "Dosyayı karantinaya al"
-msgstr "Quarantine the file"
+msgstr "ಫೈಲ್ ಅನ್ನು ಪ್ರತ್ಯೇಕಿಸಿಡಿ"
 
 msgid "Dosyayı karantinaya al (çalıştırılamaz hale gelir)"
-msgstr "Quarantine the file (it can no longer be run)"
+msgstr "ಫೈಲ್ ಅನ್ನು ಪ್ರತ್ಯೇಕಿಸಿಡಿ (ಚಲಾಯಿಸಲಾಗದು)"
 
 msgid "Güvendiğiniz bir dosyaysa izin ver"
-msgstr "Allow it if it is a file you trust"
+msgstr "ನಂಬಿಕೆಯ ಫೈಲ್ ಆದರೆ ಅನುಮತಿಸಿ"
 
 msgid "Cihazı tanıyorsanız etkinleştir"
-msgstr "Enable the device if you recognise it"
+msgstr "ಸಾಧನ ಪರಿಚಿತವಾದರೆ ಸಕ್ರಿಯಗೊಳಿಸಿ"
 
 msgid "Cihazı devre dışı bırak"
-msgstr "Disable the device"
+msgstr "ಸಾಧನ ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಿ"
 
 msgid "Bu cihaza kalıcı olarak güven"
-msgstr "Trust this device permanently"
+msgstr "ಈ ಸಾಧನವನ್ನು ಶಾಶ್ವತವಾಗಿ ನಂಬಿ"
 
 msgid "Önerilen sertlik profilini uygula (kargu sertlestir)"
-msgstr "Apply the recommended hardening profile (kargu sertlestir)"
+msgstr "ಶಿಫಾರಸು ಮಾಡಿದ ಬಲಪಡಿಕೆ ಪ್ರೊಫೈಲ್ ಅನ್ವಯಿಸಿ (kargu sertlestir)"
 
 msgid "`kargu portlar` ile en çok bağlantısı olan süreci bulun"
-msgstr "Find the process with the most connections with `kargu portlar`"
+msgstr "`kargu portlar` ಮೂಲಕ ಹೆಚ್ಚು ಸಂಪರ್ಕವಿರುವ ಪ್ರಕ್ರಿಯೆ ಹುಡುಕಿ"
 
 msgid "`modinfo` ile modülün kaynağını doğrulayın; tanımıyorsanız yeniden başlatın"
-msgstr "Check where the module comes from with `modinfo`; restart if you don't recognise it"
+msgstr "`modinfo` ಮೂಲಕ ಮಾಡ್ಯೂಲ್ ಮೂಲ ಪರಿಶೀಲಿಸಿ; ಪರಿಚಯವಿಲ್ಲದಿದ್ದರೆ ಮರುಪ್ರಾರಂಭಿಸಿ"
 
 msgid "Kargu dosyalarını paket sürümüyle karşılaştırın ({})"
-msgstr "Compare the Kargu files with the package version ({})"
+msgstr "Kargu ಫೈಲ್‌ಗಳನ್ನು ಪ್ಯಾಕೇಜ್ ಆವೃತ್ತಿಯೊಂದಿಗೆ ಹೋಲಿಸಿ ({})"
 
 msgid "Süreç ağacını ve dosyanın kaynağını inceleyin"
-msgstr "Examine the process tree and the origin of the file"
+msgstr "ಪ್ರಕ್ರಿಯೆ ವೃಕ್ಷ ಮತ್ತು ಫೈಲ್ ಮೂಲ ಪರಿಶೀಲಿಸಿ"
 
 msgid "Yeni dinlenen port saldırı yüzeyini büyütür; beklemediğiniz bir servisse arka kapı olabilir."
-msgstr "A new listening port widens the attack surface; if you didn't expect the service it may be a back door."
+msgstr "ಹೊಸ ಆಲಿಸುವ ಪೋರ್ಟ್ ದಾಳಿಯ ಮೇಲ್ಮೈ ಹೆಚ್ಚಿಸುತ್ತದೆ; ನಿರೀಕ್ಷಿಸದ ಸೇವೆಯಾದರೆ ಹಿಂಬಾಗಿಲು ಇರಬಹುದು."
 
 msgid "Daha önce görülmemiş bir dış bağlantı; veri sızdırma ya da komuta sunucusu olabilir."
-msgstr "An outside connection never seen before; it may be data leakage or a command server."
+msgstr "ಹಿಂದೆ ಕಾಣದ ಹೊರ ಸಂಪರ್ಕ; ದತ್ತಾಂಶ ಸೋರಿಕೆ ಅಥವಾ ಆಜ್ಞಾ ಸರ್ವರ್ ಇರಬಹುದು."
 
 msgid "Ani giden trafik büyük bir veri sızdırmasının belirtisi olabilir."
-msgstr "Sudden outgoing traffic may be a sign of a large data leak."
+msgstr "ಹಠಾತ್ ಹೊರಹೋಗುವ ದಟ್ಟಣೆ ದೊಡ್ಡ ದತ್ತಾಂಶ ಸೋರಿಕೆಯ ಸೂಚನೆಯಾಗಿರಬಹುದು."
 
 msgid "Sistem çözümleyicisini atlayan DNS, DNS tüneli ya da filtre atlatma olabilir."
-msgstr "DNS that bypasses the system resolver may be a DNS tunnel or an attempt to get around filtering."
+msgstr "ಸಿಸ್ಟಮ್ ರಿಸಾಲ್ವರ್ ಬಿಡುವ DNS, DNS ಸುರಂಗ ಅಥವಾ ಫಿಲ್ಟರ್ ತಪ್ಪಿಸುವಿಕೆ ಇರಬಹುದು."
 
 msgid "Tanınmayan donanım kötü amaçlı (BadUSB, ağ adaptörü) olabilir."
-msgstr "Unknown hardware may be malicious (BadUSB, network adapter)."
+msgstr "ಅಪರಿಚಿತ ಯಂತ್ರಾಂಶ ದುರುದ್ದೇಶಪೂರಿತ (BadUSB, ನೆಟ್‌ವರ್ಕ್ ಅಡಾಪ್ಟರ್) ಇರಬಹುದು."
 
 msgid "Bilgi amaçlı."
-msgstr "For information."
+msgstr "ಮಾಹಿತಿಗಾಗಿ ಮಾತ್ರ."
 
 msgid "Çekirdek modülleri tam yetkiyle çalışır; rootkit'ler bu yolla yüklenir."
-msgstr "Kernel modules run with full privileges; rootkits are loaded this way."
+msgstr "ಕರ್ನಲ್ ಮಾಡ್ಯೂಲ್‌ಗಳು ಪೂರ್ಣ ಅಧಿಕಾರದಿಂದ ಚಲಿಸುತ್ತವೆ; rootkit ಗಳು ಹೀಗೆ ಲೋಡ್ ಆಗುತ್ತವೆ."
 
 msgid "ptrace ile başka sürecin belleği okunup kod enjekte edilebilir."
-msgstr "With ptrace another process's memory can be read and code injected."
+msgstr "ptrace ಮೂಲಕ ಬೇರೆ ಪ್ರಕ್ರಿಯೆಯ ಮೆಮೊರಿ ಓದಿ ಕೋಡ್ ಸೇರಿಸಬಹುದು."
 
 msgid "LD_PRELOAD ile programlara gizlice kod yüklenebilir."
-msgstr "With LD_PRELOAD code can be loaded secretly into programs."
+msgstr "LD_PRELOAD ಮೂಲಕ ಪ್ರೋಗ್ರಾಂಗಳಿಗೆ ಗುಟ್ಟಾಗಿ ಕೋಡ್ ಲೋಡ್ ಮಾಡಬಹುದು."
 
 msgid "Önerilen çekirdek güvenlik ayarlarından sapma istismarı kolaylaştırır."
-msgstr "Departing from the recommended kernel security settings makes exploitation easier."
+msgstr "ಶಿಫಾರಸು ಮಾಡಿದ ಕರ್ನಲ್ ಭದ್ರತಾ ಸೆಟ್ಟಿಂಗ್‌ಗಳಿಂದ ದೂರ ಸರಿಯುವುದು ದುರ್ಬಳಕೆ ಸುಲಭಗೊಳಿಸುತ್ತದೆ."
 
 msgid "Kargu'nun kendi durum bildirimi."
-msgstr "Kargu's own status message."
+msgstr "Kargu ನ ಸ್ವಂತ ಸ್ಥಿತಿ ಸೂಚನೆ."
 
 msgid "Bu davranış bilinen saldırı tekniklerine benziyor."
-msgstr "This behaviour resembles known attack techniques."
+msgstr "ಈ ವರ್ತನೆ ತಿಳಿದಿರುವ ದಾಳಿ ತಂತ್ರಗಳನ್ನು ಹೋಲುತ್ತದೆ."
 
 msgid "çekirdek adreslerini gizler (KASLR atlatmayı zorlaştırır)"
-msgstr "hides kernel addresses (makes bypassing KASLR harder)"
+msgstr "ಕರ್ನಲ್ ವಿಳಾಸ ಮರೆಮಾಚುತ್ತದೆ (KASLR ತಪ್ಪಿಸುವುದನ್ನು ಕಷ್ಟಗೊಳಿಸುತ್ತದೆ)"
 
 msgid "dmesg'i yalnız root okur"
-msgstr "only root can read dmesg"
+msgstr "dmesg ಅನ್ನು root ಮಾತ್ರ ಓದಬಹುದು"
 
 msgid "ayrıcalıksız eBPF kapalı (çok sayıda çekirdek açığının giriş yolu)"
-msgstr "unprivileged eBPF off (the entry point of many kernel vulnerabilities)"
+msgstr "ಅಧಿಕಾರವಿಲ್ಲದ eBPF ಆಫ್ (ಅನೇಕ ಕರ್ನಲ್ ದೋಷಗಳ ಪ್ರವೇಶದ್ವಾರ)"
 
 msgid "BPF JIT sertleştirme (JIT spraying)"
-msgstr "BPF JIT hardening (JIT spraying)"
+msgstr "BPF JIT ಬಲಪಡಿಕೆ (JIT spraying)"
 
 msgid "süreçler yalnız kendi çocuklarını ptrace edebilir"
-msgstr "processes can only ptrace their own children"
+msgstr "ಪ್ರಕ್ರಿಯೆಗಳು ತಮ್ಮ ಉಪಪ್ರಕ್ರಿಯೆಗಳನ್ನು ಮಾತ್ರ ptrace ಮಾಡಬಹುದು"
 
 msgid "perf olaylarını ayrıcalıksızlara kapatır"
-msgstr "closes perf events to unprivileged users"
+msgstr "ಅಧಿಕಾರವಿಲ್ಲದವರಿಗೆ perf ಘಟನೆಗಳನ್ನು ಮುಚ್ಚುತ್ತದೆ"
 
 msgid "çalışırken başka çekirdek yüklenemez (yeniden başlatana dek geri alınamaz)"
-msgstr "another kernel can't be loaded while running (can't be undone until restart)"
+msgstr "ಚಾಲನೆಯಲ್ಲಿರುವಾಗ ಬೇರೆ ಕರ್ನಲ್ ಲೋಡ್ ಮಾಡಲಾಗದು (ಮರುಪ್ರಾರಂಭದವರೆಗೆ ಹಿಂತಿರುಗಿಸಲಾಗದು)"
 
 msgid "tty hat disiplini modüllerinin otomatik yüklenmesini kapatır"
-msgstr "turns off automatic loading of tty line discipline modules"
+msgstr "tty ಲೈನ್ ಡಿಸಿಪ್ಲಿನ್ ಮಾಡ್ಯೂಲ್‌ಗಳ ಸ್ವಯಂ ಲೋಡ್ ಆಫ್ ಮಾಡುತ್ತದೆ"
 
 msgid "yapışkan dizinlerde sembolik bağ saldırılarına karşı"
-msgstr "against symbolic link attacks in sticky directories"
+msgstr "ಸ್ಟಿಕಿ ಫೋಲ್ಡರ್‌ಗಳಲ್ಲಿ ಸಾಂಕೇತಿಕ ಲಿಂಕ್ ದಾಳಿಗಳ ವಿರುದ್ಧ"
 
 msgid "sabit bağ saldırılarına karşı"
-msgstr "against hard link attacks"
+msgstr "ಹಾರ್ಡ್ ಲಿಂಕ್ ದಾಳಿಗಳ ವಿರುದ್ಧ"
 
 msgid "/tmp FIFO saldırılarına karşı"
-msgstr "against /tmp FIFO attacks"
+msgstr "/tmp FIFO ದಾಳಿಗಳ ವಿರುದ್ಧ"
 
 msgid "/tmp dosya ele geçirme saldırılarına karşı"
-msgstr "against /tmp file takeover attacks"
+msgstr "/tmp ಫೈಲ್ ವಶಪಡಿಸಿಕೊಳ್ಳುವ ದಾಳಿಗಳ ವಿರುದ್ಧ"
 
 msgid "setuid programlar bellek dökümü bırakmaz"
-msgstr "setuid programs leave no core dump"
+msgstr "setuid ಪ್ರೋಗ್ರಾಂಗಳು ಮೆಮೊರಿ ಡಂಪ್ ಬಿಡುವುದಿಲ್ಲ"
 
 msgid "SYN taşkınına karşı"
-msgstr "against SYN floods"
+msgstr "SYN ಪ್ರವಾಹದ ವಿರುದ್ಧ"
 
 msgid "sahte kaynak adresli paketleri düşürür"
-msgstr "drops packets with a forged source address"
+msgstr "ನಕಲಿ ಮೂಲ ವಿಳಾಸದ ಪ್ಯಾಕೆಟ್‌ಗಳನ್ನು ಬೀಳಿಸುತ್ತದೆ"
 
 msgid "ICMP yönlendirmeleriyle trafik saptırmaya karşı"
-msgstr "against diverting traffic with ICMP redirects"
+msgstr "ICMP ಮರುನಿರ್ದೇಶನದಿಂದ ದಟ್ಟಣೆ ತಿರುಗಿಸುವುದರ ವಿರುದ್ಧ"
 
 msgid "ICMP yönlendirmeleri (yeni arayüzler)"
-msgstr "ICMP redirects (new interfaces)"
+msgstr "ICMP ಮರುನಿರ್ದೇಶನಗಳು (ಹೊಸ ಇಂಟರ್‌ಫೇಸ್‌ಗಳು)"
 
 msgid "IPv6 ICMP yönlendirmeleri"
-msgstr "IPv6 ICMP redirects"
+msgstr "IPv6 ICMP ಮರುನಿರ್ದೇಶನಗಳು"
 
 msgid "yönlendirici değilse ICMP yönlendirmesi göndermez"
-msgstr "sends no ICMP redirects unless it is a router"
+msgstr "ರೂಟರ್ ಅಲ್ಲದಿದ್ದರೆ ICMP ಮರುನಿರ್ದೇಶನ ಕಳುಹಿಸುವುದಿಲ್ಲ"
 
 msgid "kaynak yönlendirmeli paketleri reddeder"
-msgstr "rejects source-routed packets"
+msgstr "ಮೂಲ-ನಿರ್ದೇಶಿತ ಪ್ಯಾಕೆಟ್‌ಗಳನ್ನು ನಿರಾಕರಿಸುತ್ತದೆ"
 
 msgid "smurf saldırılarına karşı"
-msgstr "against smurf attacks"
+msgstr "smurf ದಾಳಿಗಳ ವಿರುದ್ಧ"
 
 msgid "olanaksız adresli paketleri günlüğe yazar"
-msgstr "logs packets with impossible addresses"
+msgstr "ಅಸಾಧ್ಯ ವಿಳಾಸದ ಪ್ಯಾಕೆಟ್‌ಗಳನ್ನು ದಾಖಲಿಸುತ್ತದೆ"
 
 msgid "{} sertlik ayarı önerilenin altında"
-msgstr "{} hardening settings are below the recommendation"
+msgstr "{} ಬಲಪಡಿಕೆ ಸೆಟ್ಟಿಂಗ್ ಶಿಫಾರಸಿಗಿಂತ ಕಡಿಮೆ"
 
 msgid "Çekirdek modülü yüklendi: {}"
-msgstr "Kernel module loaded: {}"
+msgstr "ಕರ್ನಲ್ ಮಾಡ್ಯೂಲ್ ಲೋಡ್ ಆಯಿತು: {}"
 
 msgid "Kargu dosyası değişti: {}"
-msgstr "Kargu file changed: {}"
+msgstr "Kargu ಫೈಲ್ ಬದಲಾಯಿತು: {}"
 
 msgid "Süreç izleme başlatılamadı: {}"
-msgstr "Could not start process monitoring: {}"
+msgstr "ಪ್ರಕ್ರಿಯೆ ವೀಕ್ಷಣೆ ಆರಂಭಿಸಲಾಗಲಿಲ್ಲ: {}"
 
 msgid "Süreç olayları taştı; çalışan süreçler yeniden taranıyor"
-msgstr "Process events overflowed; rescanning running processes"
+msgstr "ಪ್ರಕ್ರಿಯೆ ಘಟನೆಗಳು ತುಂಬಿ ಹರಿದವು; ಚಲಿಸುತ್ತಿರುವ ಪ್ರಕ್ರಿಯೆಗಳನ್ನು ಮತ್ತೆ ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ"
 
 msgid "dinamik bağlayıcıyla"
-msgstr "with the dynamic linker"
+msgstr "ಡೈನಾಮಿಕ್ ಲಿಂಕರ್ ಮೂಲಕ"
 
 msgid "{} — {} çalıştırma durduruldu"
-msgstr "{} — {} execution stopped"
+msgstr "{} — {} ಚಾಲನೆ ನಿಲ್ಲಿಸಲಾಯಿತು"
 
 msgid "{} çalıştırıldı"
-msgstr "{} was run"
+msgstr "{} ಚಲಾಯಿಸಲಾಯಿತು"
 
 msgid "{} (dönemsel taramada bulundu)"
-msgstr "{} (found in the periodic scan)"
+msgstr "{} (ನಿಯತಕಾಲಿಕ ಪರಿಶೀಲನೆಯಲ್ಲಿ ಸಿಕ್ಕಿತು)"
 
 msgid "izleme sınırına ulaşıldı"
-msgstr "the watch limit was reached"
+msgstr "ವೀಕ್ಷಣೆ ಮಿತಿ ತಲುಪಿದೆ"
 
 msgid "çekirdek inotify sınırı (fs.inotify.max_user_watches) doldu"
-msgstr "the kernel inotify limit (fs.inotify.max_user_watches) is full"
+msgstr "ಕರ್ನಲ್ inotify ಮಿತಿ (fs.inotify.max_user_watches) ತುಂಬಿದೆ"
 
 msgid "Bazı dizinler izlenemiyor: {}"
-msgstr "Some folders can't be watched: {}"
+msgstr "ಕೆಲವು ಫೋಲ್ಡರ್‌ಗಳನ್ನು ವೀಕ್ಷಿಸಲಾಗದು: {}"
 
 msgid "İndirilenler"
-msgstr "Downloads"
+msgstr "ಡೌನ್‌ಲೋಡ್‌ಗಳು"
 
 msgid "Dosya izleme başlatılamadı"
-msgstr "Could not start file monitoring"
+msgstr "ಫೈಲ್ ವೀಕ್ಷಣೆ ಆರಂಭಿಸಲಾಗಲಿಲ್ಲ"
 
 msgid "Dosya olayları taştı; izlenen dizinler yeniden taranıyor"
-msgstr "File events overflowed; rescanning watched folders"
+msgstr "ಫೈಲ್ ಘಟನೆಗಳು ತುಂಬಿ ಹರಿದವು; ವೀಕ್ಷಿಸುವ ಫೋಲ್ಡರ್‌ಗಳನ್ನು ಮತ್ತೆ ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ"
 
 msgid "İzlenen dizin kayboldu: {} (yeniden oluşursa izlenir)"
-msgstr "Watched folder disappeared: {} (watched again if recreated)"
+msgstr "ವೀಕ್ಷಿಸುವ ಫೋಲ್ಡರ್ ಕಾಣೆಯಾಯಿತು: {} (ಮತ್ತೆ ರಚನೆಯಾದರೆ ವೀಕ್ಷಿಸಲಾಗುತ್ತದೆ)"
 
 msgid "/etc/ld.so.preload değişti"
-msgstr "/etc/ld.so.preload changed"
+msgstr "/etc/ld.so.preload ಬದಲಾಯಿತು"
 
 msgid "tarayıcı"
-msgstr "browser"
+msgstr "ಬ್ರೌಸರ್"
 
 msgid "{} eklentisi {}: {}"
-msgstr "{} extension {}: {}"
+msgstr "{} ವಿಸ್ತರಣೆ {}: {}"
 
 msgid "{} oluştu"
-msgstr "{} created"
+msgstr "{} ರಚನೆಯಾಯಿತು"
 
 msgid "adsız USB cihazı"
-msgstr "unnamed USB device"
+msgstr "ಹೆಸರಿಲ್ಲದ USB ಸಾಧನ"
 
 msgid "ses"
-msgstr "audio"
+msgstr "ಧ್ವನಿ"
 
 msgid "iletişim (CDC)"
-msgstr "communication (CDC)"
+msgstr "ಸಂವಹನ (CDC)"
 
 msgid "HID (klavye/fare)"
-msgstr "HID (keyboard/mouse)"
+msgstr "HID (ಕೀಬೋರ್ಡ್/ಮೌಸ್)"
 
 msgid "görüntü"
-msgstr "imaging"
+msgstr "ಚಿತ್ರ"
 
 msgid "yazıcı"
-msgstr "printer"
+msgstr "ಮುದ್ರಕ"
 
 msgid "yığın depolama"
-msgstr "mass storage"
+msgstr "ಮಾಸ್ ಸ್ಟೋರೇಜ್"
 
 msgid "akıllı kart"
-msgstr "smart card"
+msgstr "ಸ್ಮಾರ್ಟ್ ಕಾರ್ಡ್"
 
 msgid "kablosuz denetleyici"
-msgstr "wireless controller"
+msgstr "ವೈರ್‌ಲೆಸ್ ನಿಯಂತ್ರಕ"
 
 msgid "çok amaçlı"
-msgstr "multi-purpose"
+msgstr "ಬಹುಪಯೋಗಿ"
 
 msgid "uygulamaya özel"
-msgstr "application-specific"
+msgstr "ಆ್ಯಪ್‌ಗೆ ನಿರ್ದಿಷ್ಟ"
 
 msgid "üreticiye özel"
-msgstr "vendor-specific"
+msgstr "ತಯಾರಕರಿಗೆ ನಿರ್ದಿಷ್ಟ"
 
 msgid "diğer"
-msgstr "other"
+msgstr "ಇತರೆ"
 
 msgid "Cihaz izleme başlatılamadı: {}"
-msgstr "Could not start device monitoring: {}"
+msgstr "ಸಾಧನ ವೀಕ್ಷಣೆ ಆರಂಭಿಸಲಾಗಲಿಲ್ಲ: {}"
 
 msgid "{} (Kargu başlamadan önce takılmış)"
-msgstr "{} (attached before Kargu started)"
+msgstr "{} (Kargu ಆರಂಭಕ್ಕೂ ಮುನ್ನ ಜೋಡಿಸಲಾಗಿತ್ತು)"
 
 msgid "{} çıkarıldı"
-msgstr "{} removed"
+msgstr "{} ಹೊರತೆಗೆಯಲಾಗಿದೆ"
 
 msgid "USB cihazı"
-msgstr "USB device"
+msgstr "USB ಸಾಧನ"
 
 msgid "Yeni ağ arayüzü: {}"
-msgstr "New network interface: {}"
+msgstr "ಹೊಸ ನೆಟ್‌ವರ್ಕ್ ಇಂಟರ್‌ಫೇಸ್: {}"
 
 msgid "ağ arayüzü {}"
-msgstr "network interface {}"
+msgstr "ನೆಟ್‌ವರ್ಕ್ ಇಂಟರ್‌ಫೇಸ್ {}"
 
 msgid "Yeni {} cihazı"
-msgstr "New {} device"
+msgstr "ಹೊಸ ಸಾಧನ: {}"
 
 msgid "{} takıldı"
-msgstr "{} attached"
+msgstr "{} ಜೋಡಿಸಲಾಯಿತು"
 
 msgid "ilk açılışta takılı: {}"
-msgstr "attached at first start: {}"
+msgstr "ಮೊದಲ ಆರಂಭದಲ್ಲಿ ಜೋಡಿಸಲಾಗಿತ್ತು: {}"
 
 msgid "engelle politikasına geçerken takılı: {}"
-msgstr "attached when switching to the blocking policy: {}"
+msgstr "ತಡೆಯುವ ನೀತಿಗೆ ಬದಲಾಗುವಾಗ ಜೋಡಿಸಲಾಗಿತ್ತು: {}"
 
 msgid "{} {} portunu dinlemeye açtı"
-msgstr "{} started listening on port {}"
+msgstr "{} ಪೋರ್ಟ್ {} ನಲ್ಲಿ ಆಲಿಸಲು ಆರಂಭಿಸಿತು"
 
 msgid "{} girdi/çıktısı {} adresine bağlı"
-msgstr "{}: input/output tied to address {}"
+msgstr "{} ನ ಇನ್‌ಪುಟ್/ಔಟ್‌ಪುಟ್ {} ಗೆ ಜೋಡಿಸಲಾಗಿದೆ"
 
 msgid "{} doğrudan {} DNS sunucusuna soruyor"
-msgstr "{} is asking DNS server {} directly"
+msgstr "{} ನೇರವಾಗಿ DNS ಸರ್ವರ್ {} ಕೇಳುತ್ತಿದೆ"
 
 msgid "Giden trafik {} (ortalama {})"
-msgstr "Outgoing traffic {} (average {})"
+msgstr "ಹೊರಹೋಗುವ ದಟ್ಟಣೆ {} (ಸರಾಸರಿ {})"
 
 msgid "Çalıştırma denetimi başlatılamadı (engelle politikası etkisiz): {}"
-msgstr "Could not start execution control (the blocking policy has no effect): {}"
+msgstr "ಚಾಲನಾ ನಿಯಂತ್ರಣ ಆರಂಭಿಸಲಾಗಲಿಲ್ಲ (ತಡೆಯುವ ನೀತಿ ಪರಿಣಾಮಕಾರಿಯಲ್ಲ): {}"
 
 msgid "Çalıştırma denetimi hiçbir dosya sistemine kurulamadı"
-msgstr "Execution control could not be set up on any file system"
+msgstr "ಚಾಲನಾ ನಿಯಂತ್ರಣವನ್ನು ಯಾವ ಫೈಲ್ ಸಿಸ್ಟಮ್‌ನಲ್ಲೂ ಸ್ಥಾಪಿಸಲಾಗಲಿಲ್ಲ"
 
 msgid "Çalıştırma denetimi {} dosya sisteminde etkin ({} süperblok, {} bağlama işareti)"
-msgstr "Execution control is active on {} file systems ({} superblocks, {} mount marks)"
+msgstr "ಚಾಲನಾ ನಿಯಂತ್ರಣ {} ಫೈಲ್ ಸಿಸ್ಟಮ್‌ಗಳಲ್ಲಿ ಸಕ್ರಿಯ ({} ಸೂಪರ್‌ಬ್ಲಾಕ್, {} ಮೌಂಟ್ ಗುರುತು)"
 
 msgid "Çalıştırma denetimi şu yerlerde yalnız Kargu'nun kendi bağlama ad alanında etkili olabilir: {}"
-msgstr "Execution control may only be effective in Kargu's own mount namespace at: {}"
+msgstr "ಈ ಸ್ಥಳಗಳಲ್ಲಿ ಚಾಲನಾ ನಿಯಂತ್ರಣ Kargu ನ ಸ್ವಂತ ಮೌಂಟ್ ನೇಮ್‌ಸ್ಪೇಸ್‌ನಲ್ಲಿ ಮಾತ್ರ ಪರಿಣಾಮಕಾರಿಯಾಗಿರಬಹುದು: {}"
 
 msgid "{} çalıştırılması engellendi"
-msgstr "{}: execution blocked"
+msgstr "{} ಚಾಲನೆ ತಡೆಯಲಾಯಿತು"
 
 msgid "izin listesine eklendi: {}"
-msgstr "added to the allow list: {}"
+msgstr "ಅನುಮತಿ ಪಟ್ಟಿಗೆ ಸೇರಿಸಲಾಯಿತು: {}"
 
 msgid "sysctl uygulamak için: sudo kargu sertlestir"
-msgstr "to apply sysctl: sudo kargu sertlestir"
+msgstr "sysctl ಅನ್ವಯಿಸಲು: sudo kargu sertlestir"
 
 msgid "'incele' elle yapılır"
-msgstr "'incele' is done by hand"
+msgstr "'incele' ಕೈಯಾರೆ ಮಾಡಬೇಕು"
 
 msgid "başlangıç sayı olmalı"
-msgstr "start must be a number"
+msgstr "ಆರಂಭ ಸಂಖ್ಯೆಯಾಗಿರಬೇಕು"
 
 msgid "pid sayı olmalı"
-msgstr "pid must be a number"
+msgstr "pid ಸಂಖ್ಯೆಯಾಗಿರಬೇಕು"
 
 msgid "bu süreç sonlandırılamaz"
-msgstr "this process can't be ended"
+msgstr "ಈ ಪ್ರಕ್ರಿಯೆ ಕೊನೆಗೊಳಿಸಲಾಗದು"
 
 msgid "süreç yok"
-msgstr "no such process"
+msgstr "ಪ್ರಕ್ರಿಯೆ ಇಲ್ಲ"
 
 msgid "süreç değişmiş: PID artık başka bir sürece ait; sonlandırılmadı"
-msgstr "the process has changed: the PID now belongs to another process; not ended"
+msgstr "ಪ್ರಕ್ರಿಯೆ ಬದಲಾಗಿದೆ: PID ಈಗ ಬೇರೆ ಪ್ರಕ್ರಿಯೆಗೆ ಸೇರಿದೆ; ಕೊನೆಗೊಳಿಸಲಿಲ್ಲ"
 
 msgid "systemd sonlandırılamaz"
-msgstr "systemd can't be ended"
+msgstr "systemd ಕೊನೆಗೊಳಿಸಲಾಗದು"
 
 msgid "{} (PID {}) sonlandırıldı"
-msgstr "{} (PID {}) ended"
+msgstr "{} (PID {}) ಕೊನೆಗೊಳಿಸಲಾಯಿತು"
 
 msgid "{} (PID {}) zorla sonlandırıldı (SIGKILL)"
-msgstr "{} (PID {}) killed (SIGKILL)"
+msgstr "{} (PID {}) ಬಲವಂತವಾಗಿ ಕೊನೆಗೊಳಿಸಲಾಯಿತು (SIGKILL)"
 
 msgid "geçersiz USB veri yolu kimliği"
-msgstr "invalid USB bus id"
+msgstr "ಅಮಾನ್ಯ USB ಬಸ್ ಗುರುತು"
 
 msgid "bu portta USB cihazı yok"
-msgstr "there is no USB device on this port"
+msgstr "ಈ ಪೋರ್ಟ್‌ನಲ್ಲಿ USB ಸಾಧನವಿಲ್ಲ"
 
 msgid "{} portundaki cihaz değişmiş ({}, {}); olaydaki cihaz değil, işlem yapılmadı"
-msgstr "the device on port {} has changed ({}, {}); it is not the device in the event, nothing was done"
+msgstr "ಪೋರ್ಟ್ {} ನ ಸಾಧನ ಬದಲಾಗಿದೆ ({}, {}); ಘಟನೆಯ ಸಾಧನವಲ್ಲ, ಏನೂ ಮಾಡಲಿಲ್ಲ"
 
 msgid "etkinleştirildi"
-msgstr "enabled"
+msgstr "ಸಕ್ರಿಯಗೊಳಿಸಲಾಯಿತು"
 
 msgid "devre dışı bırakıldı"
-msgstr "disabled"
+msgstr "ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಲಾಯಿತು"
 
 msgid "yalnız /tmp, /var/tmp, /dev/shm, /run/user, /run/lock ve /home altındaki dosyalar karantinaya alınır (mutlak, '..' içermeyen yol)"
-msgstr "only files under /tmp, /var/tmp, /dev/shm, /run/user, /run/lock and /home are quarantined (absolute path without '..')"
+msgstr "/tmp, /var/tmp, /dev/shm, /run/user, /run/lock ಮತ್ತು /home ಅಡಿಯ ಫೈಲ್‌ಗಳನ್ನು ಮಾತ್ರ ಪ್ರತ್ಯೇಕಿಸಲಾಗುತ್ತದೆ ('..' ಇಲ್ಲದ ಪೂರ್ಣ ಮಾರ್ಗ)"
 
 msgid "dosyanın birden çok sabit bağı var; elle inceleyin"
-msgstr "the file has several hard links; examine it by hand"
+msgstr "ಫೈಲ್‌ಗೆ ಒಂದಕ್ಕಿಂತ ಹೆಚ್ಚು ಹಾರ್ಡ್ ಲಿಂಕ್ ಇವೆ; ಕೈಯಾರೆ ಪರಿಶೀಲಿಸಿ"
 
 msgid "dosya işlem sırasında değişti; karantina iptal edildi"
-msgstr "the file changed during the operation; quarantine cancelled"
+msgstr "ಕಾರ್ಯದ ವೇಳೆ ಫೈಲ್ ಬದಲಾಯಿತು; ಪ್ರತ್ಯೇಕಿಸುವಿಕೆ ರದ್ದಾಯಿತು"
 
 msgid "{} silinemedi: {}"
-msgstr "could not delete {}: {}"
+msgstr "{} ಅಳಿಸಲಾಗಲಿಲ್ಲ: {}"
 
 msgid "yetki yok: '{}' grubuna katılın"
-msgstr "not authorised: join the '{}' group"
+msgstr "ಅನುಮತಿಯಿಲ್ಲ: '{}' ಗುಂಪಿಗೆ ಸೇರಿ"
 
 msgid "geçersiz JSON"
-msgstr "invalid JSON"
+msgstr "ಅಮಾನ್ಯ JSON"
 
 msgid "#{} son {} olay arasında yok"
-msgstr "#{} is not among the last {} events"
+msgstr "#{} ಕೊನೆಯ {} ಘಟನೆಗಳಲ್ಲಿ ಇಲ್ಲ"
 
 msgid "bu işlem için root ya da '{}' grubu gerekli"
-msgstr "this needs root or the '{}' group"
+msgstr "ಇದಕ್ಕೆ root ಅಥವಾ '{}' ಗುಂಪು ಬೇಕು"
 
 msgid "{} ayar uygulandı, /etc/sysctl.d/99-kargu.conf yazıldı"
-msgstr "{} settings applied, /etc/sysctl.d/99-kargu.conf written"
+msgstr "{} ಸೆಟ್ಟಿಂಗ್ ಅನ್ವಯಿಸಲಾಯಿತು, /etc/sysctl.d/99-kargu.conf ಬರೆಯಲಾಯಿತು"
 
 msgid "YZ kapalı (yz_etkin = hayir)"
-msgstr "AI is off (yz_etkin = hayir)"
+msgstr "AI ಆಫ್ ಆಗಿದೆ (yz_etkin = hayir)"
 
 msgid "#{} bulunamadı"
-msgstr "#{} not found"
+msgstr "#{} ಸಿಗಲಿಲ್ಲ"
 
 msgid "#{} YZ'ye soruldu; yanıt olay akışında güncelleme olarak gelir"
-msgstr "#{} was sent to the AI; the answer arrives as an update in the event stream"
+msgstr "#{} ಬಗ್ಗೆ AI ಕೇಳಲಾಯಿತು; ಉತ್ತರ ಘಟನಾ ಹರಿವಿನಲ್ಲಿ ನವೀಕರಣವಾಗಿ ಬರುತ್ತದೆ"
 
 msgid "analiz hattı hazır değil"
-msgstr "the analysis pipeline is not ready"
+msgstr "ವಿಶ್ಲೇಷಣಾ ಸರಪಳಿ ಸಿದ್ಧವಿಲ್ಲ"
 
 msgid "{} = {} kaydedildi; Kargu yeniden başlıyor"
-msgstr "{} = {} saved; Kargu is restarting"
+msgstr "{} = {} ಉಳಿಸಲಾಯಿತು; Kargu ಮರುಪ್ರಾರಂಭವಾಗುತ್ತಿದೆ"
 
 msgid "uzak_abone yalnız root (Uzak Yönetim ajanı) içindir"
-msgstr "uzak_abone is only for root (the Remote Management agent)"
+msgstr "uzak_abone ಕೇವಲ root (ದೂರಸ್ಥ ನಿರ್ವಹಣೆ ಏಜೆಂಟ್) ಗಾಗಿ"
 
 msgid "Kargu bağımsız çalışıyor (calisma_kipi = bagimsiz); olaylar makineden çıkmaz"
-msgstr "Kargu works standalone (calisma_kipi = bagimsiz); events don't leave the machine"
+msgstr "Kargu ಸ್ವತಂತ್ರವಾಗಿ ನಡೆಯುತ್ತಿದೆ (calisma_kipi = bagimsiz); ಘಟನೆಗಳು ಯಂತ್ರದಿಂದ ಹೊರಹೋಗುವುದಿಲ್ಲ"
 
 msgid "merkeze olay akışı başladı"
-msgstr "event stream to the centre started"
+msgstr "ಕೇಂದ್ರಕ್ಕೆ ಘಟನಾ ಹರಿವು ಆರಂಭವಾಯಿತು"
 
 msgid "olay akışı başladı"
-msgstr "event stream started"
+msgstr "ಘಟನಾ ಹರಿವು ಆರಂಭವಾಯಿತು"
 
 msgid "eylem için root ya da '{}' grubu gerekli"
-msgstr "actions need root or the '{}' group"
+msgstr "ಕ್ರಿಯೆಗೆ root ಅಥವಾ '{}' ಗುಂಪು ಬೇಕು"
 
 msgid "bilinmeyen eylem"
-msgstr "unknown action"
+msgstr "ಅಪರಿಚಿತ ಕ್ರಿಯೆ"
 
 msgid "Kargu bağımsız çalışıyor; sunucu eylem isteyemez"
-msgstr "Kargu works standalone; the server can't request actions"
+msgstr "Kargu ಸ್ವತಂತ್ರವಾಗಿ ನಡೆಯುತ್ತಿದೆ; ಸರ್ವರ್ ಕ್ರಿಯೆ ಕೇಳಲಾಗದು"
 
 msgid "bu makinenin yerel ayarı (uzak_eylem = {}) sunucunun '{}' istemesine izin vermiyor"
-msgstr "this machine's local setting (uzak_eylem = {}) doesn't allow the server to request '{}'"
+msgstr "ಈ ಯಂತ್ರದ ಸ್ಥಳೀಯ ಸೆಟ್ಟಿಂಗ್ (uzak_eylem = {}) ಸರ್ವರ್‌ಗೆ '{}' ಕೇಳಲು ಬಿಡುವುದಿಲ್ಲ"
 
 msgid "'{}' grubundasınız ama soket erişimi reddedildi; soket izinlerini denetleyin."
-msgstr "you are in the '{}' group but access to the socket was denied; check the socket permissions."
+msgstr "ನೀವು '{}' ಗುಂಪಿನಲ್ಲಿದ್ದೀರಿ ಆದರೆ ಸಾಕೆಟ್ ಪ್ರವೇಶ ನಿರಾಕರಿಸಲಾಯಿತು; ಸಾಕೆಟ್ ಅನುಮತಿ ಪರಿಶೀಲಿಸಿ."
 
 msgid "'{}' grubuna eklendiniz ama bu oturum eklemeden önce açıldı. Oturumu kapatıp yeniden açın."
-msgstr "You were added to the '{}' group, but this session was opened before that. Log out and in again."
+msgstr "ನಿಮ್ಮನ್ನು '{}' ಗುಂಪಿಗೆ ಸೇರಿಸಲಾಗಿದೆ ಆದರೆ ಈ ಸೆಷನ್ ಅದಕ್ಕೂ ಮುನ್ನ ತೆರೆಯಿತು. ಲಾಗ್ ಔಟ್ ಆಗಿ ಮತ್ತೆ ಲಾಗಿನ್ ಆಗಿ."
 
 msgid "'{}' grubunda değilsiniz: sudo gpasswd -a {} {}, ardından oturumu kapatıp açın."
-msgstr "You are not in the '{}' group: sudo gpasswd -a {} {}, then log out and in again."
+msgstr "ನೀವು '{}' ಗುಂಪಿನಲ್ಲಿಲ್ಲ: sudo gpasswd -a {} {}, ನಂತರ ಲಾಗ್ ಔಟ್ ಆಗಿ ಮತ್ತೆ ಲಾಗಿನ್ ಆಗಿ."
 
 msgid "erişim reddedildi — {}"
-msgstr "access denied — {}"
+msgstr "ಪ್ರವೇಶ ನಿರಾಕರಿಸಲಾಯಿತು — {}"
 
 msgid "{}: {} — kargud çalışmıyor olabilir (sudo systemctl status kargud)"
-msgstr "{}: {} — kargud may not be running (sudo systemctl status kargud)"
+msgstr "{}: {} — kargud ಚಾಲನೆಯಲ್ಲಿಲ್ಲದಿರಬಹುದು (sudo systemctl status kargud)"
 
 msgid "yanıt: {}"
-msgstr "answer: {}"
+msgstr "ಉತ್ತರ: {}"
 
 msgid "izin listesinde yok: {} {}"
-msgstr "not on the allow list: {} {}"
+msgstr "ಅನುಮತಿ ಪಟ್ಟಿಯಲ್ಲಿಲ್ಲ: {} {}"
 
 msgid "izin listesinden çıkarıldı: {} {}"
-msgstr "removed from the allow list: {} {}"
+msgstr "ಅನುಮತಿ ಪಟ್ಟಿಯಿಂದ ತೆಗೆಯಲಾಯಿತು: {} {}"
 
 msgid "geçersiz ad"
-msgstr "invalid name"
+msgstr "ಅಮಾನ್ಯ ಹೆಸರು"
 
 msgid "kaynak yolu kaydı yok"
-msgstr "no record of the source path"
+msgstr "ಮೂಲ ಮಾರ್ಗದ ದಾಖಲೆ ಇಲ್ಲ"
 
 msgid "kaynak yolu izinli alanda değil"
-msgstr "the source path is not in an allowed area"
+msgstr "ಮೂಲ ಮಾರ್ಗ ಅನುಮತಿಸಿದ ಪ್ರದೇಶದಲ್ಲಿಲ್ಲ"
 
 msgid "{} zaten var; önce onu taşıyın"
-msgstr "{} already exists; move it first"
+msgstr "{} ಈಗಾಗಲೇ ಇದೆ; ಮೊದಲು ಅದನ್ನು ಸರಿಸಿ"
 
 msgid "geri yüklendi (çalıştırma izni kaldırıldı): {}"
-msgstr "restored (execute permission removed): {}"
+msgstr "ಮರುಸ್ಥಾಪಿಸಲಾಯಿತು (ಚಾಲನಾ ಅನುಮತಿ ತೆಗೆಯಲಾಗಿದೆ): {}"
 
 msgid "kalıcı olarak silindi: {}"
-msgstr "permanently deleted: {}"
+msgstr "ಶಾಶ್ವತವಾಗಿ ಅಳಿಸಲಾಯಿತು: {}"
 
 msgid "'{}' panelden değiştirilemez"
-msgstr "'{}' can't be changed from the panel"
+msgstr "'{}' ಅನ್ನು ಪ್ಯಾನೆಲ್‌ನಿಂದ ಬದಲಿಸಲಾಗದು"
 
 msgid "geçersiz değer"
-msgstr "invalid value"
+msgstr "ಅಮಾನ್ಯ ಮೌಲ್ಯ"
 
 msgid "KURULU"
-msgstr "ESTABLISHED"
+msgstr "ಸ್ಥಾಪಿತ"
 
 msgid "SYN_GÖNDERİLDİ"
-msgstr "SYN_SENT"
+msgstr "SYN_ಕಳುಹಿಸಿದೆ"
 
 msgid "DİNLİYOR"
-msgstr "LISTENING"
+msgstr "ಆಲಿಸುತ್ತಿದೆ"
 
 msgid "AÇIK"
-msgstr "ON"
+msgstr "ತೆರೆದಿದೆ"
 
 msgid "BAĞLI"
-msgstr "CONNECTED"
+msgstr "ಬಂಧಿತ"
 
 msgid "DİĞER"
-msgstr "OTHER"
+msgstr "ಇತರೆ"
 
 msgid "devre açık (YZ geçici olarak atlanıyor)"
-msgstr "circuit open (AI is being skipped for a while)"
+msgstr "ಸರ್ಕ್ಯೂಟ್ ತೆರೆದಿದೆ (AI ತಾತ್ಕಾಲಿಕವಾಗಿ ಬಿಡಲಾಗುತ್ತಿದೆ)"
 
 msgid "bağlanılamadı: {}"
-msgstr "could not connect: {}"
+msgstr "ಸಂಪರ್ಕಿಸಲಾಗಲಿಲ್ಲ: {}"
 
 msgid "zaman aşımı"
-msgstr "timed out"
+msgstr "ಸಮಯ ಮೀರಿದೆ"
 
 msgid "geçersiz yanıt: {}"
-msgstr "invalid answer: {}"
+msgstr "ಅಮಾನ್ಯ ಉತ್ತರ: {}"
 
 msgid "adres çözülemedi"
-msgstr "could not resolve the address"
+msgstr "ವಿಳಾಸ ಸಿಗಲಿಲ್ಲ"
 
 msgid "{} adresindeki dinleyici beklenen YZ servisine ait değil (sahip uid {})"
-msgstr "the listener at {} does not belong to the expected AI service (owner uid {})"
+msgstr "{} ನಲ್ಲಿರುವ ಸೇವೆ ನಿರೀಕ್ಷಿತ AI ಸೇವೆಯಲ್ಲ (ಮಾಲೀಕ uid {})"
 
 msgid "yanıt çok büyük"
-msgstr "the answer is too large"
+msgstr "ಉತ್ತರ ತುಂಬಾ ದೊಡ್ಡದು"
 
 msgid "HTTP başlığı eksik"
-msgstr "HTTP header missing"
+msgstr "HTTP ಶಿರೋಭಾಗ ಇಲ್ಲ"
 
 msgid "durum satırı"
-msgstr "status line"
+msgstr "ಸ್ಥಿತಿ ಸಾಲು"
 
 msgid "içerik JSON değil: {}"
-msgstr "the content is not JSON: {}"
+msgstr "ವಿಷಯ JSON ಅಲ್ಲ: {}"
 
 msgid "{} (YZ notu, daha düşük risk gördü: {})"
-msgstr "{} (AI note, it saw a lower risk: {})"
-
-msgid "bilgi"
-msgstr "info"
-
-msgid "orta"
-msgstr "medium"
-
-msgid "kritik"
-msgstr "critical"
+msgstr "{} (AI ಟಿಪ್ಪಣಿ, ಕಡಿಮೆ ಅಪಾಯ ಕಂಡಿದೆ: {})"

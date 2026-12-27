@@ -3,103 +3,103 @@ msgstr "Content-Type: text/plain; charset=UTF-8\n"
 "Language: oc\n"
 
 msgid "{} ekranı"
-msgstr "Screen of {}"
+msgstr "ecran de {}"
 
 msgid "Dil"
-msgstr "Language"
+msgstr "Lenga"
 
 msgid "Sistem dili"
 msgstr "Lenga del sistèma"
 
 msgid "Oturum sona erdi"
-msgstr "The session has expired"
+msgstr "La session a expirat"
 
 msgid "Hata {}"
 msgstr "Error {}"
 
 msgid "hiç"
-msgstr "never"
+msgstr "jamai"
 
 msgid "{} sn önce"
-msgstr "{} s ago"
+msgstr "fa {} s"
 
 msgid "{} dk önce"
-msgstr "{} min ago"
+msgstr "fa {} min"
 
 msgid "{} sa önce"
-msgstr "{} h ago"
+msgstr "fa {} h"
 
 msgid "Yeni parolalar aynı değil."
-msgstr "The new passwords are not the same."
+msgstr "Los senhals novèls son pas parièrs."
 
 msgid "Görüntü yok"
-msgstr "No image"
+msgstr "Pas d'imatge"
 
 msgid "Makine filodan çıkarılmış"
-msgstr "The machine was removed from the fleet"
+msgstr "La maquina es estada levada de la flòta"
 
 msgid "Makine çevrimdışı"
-msgstr "The machine is offline"
+msgstr "La maquina es fòra linha"
 
 msgid "Ajan bu özelliği desteklemiyor (uzakyonetim-ajan 0.1.0-14 ve sonrası gerekir)"
-msgstr "The agent doesn't support this (uzakyonetim-ajan 0.1.0-14 or later is needed)"
+msgstr "L'agent pren pas en carga aquesta foncion (cal uzakyonetim-ajan 0.1.0-14 o mai recent)"
 
 msgid "Makinenin yerel politikası ad değiştirmeyi kapatıyor"
-msgstr "The machine's local policy forbids renaming"
+msgstr "La politica locala de la maquina permet pas de cambiar lo nom"
 
 msgid "Bilgisayarın adını (hostname) değiştir"
-msgstr "Change the computer's name (hostname)"
+msgstr "Cambiar lo nom de l'ordinator (hostname)"
 
 msgid "Adı değiştir"
-msgstr "Rename"
+msgstr "Cambiar lo nom"
 
 msgid "Yeni bilgisayar adı"
-msgstr "New computer name"
+msgstr "Nom novèl de l'ordinator"
 
 msgid "İngilizce harf, rakam ve kısa çizgi; Türkçe harf, boşluk ve nokta olmaz (ör. tahta-12, Lab1-Sinif3). "
-msgstr "English letters, digits and hyphens; no spaces or dots (e.g. board-12, Lab1-Class3). "
+msgstr "Letras anglesas, chifras e jonhent ; pas de letras turcas, d'espacis o de punts (p. ex. tahta-12, Lab1-Classa3). "
 
 msgid "Ad makinede hemen değişir; açık oturumlardaki bazı uygulamalar için oturumu kapatıp açmak ya da yeniden başlatmak gerekebilir."
-msgstr "The name changes on the machine at once; some applications in open sessions may need a new login or a restart."
+msgstr "Lo nom cambia sul pic sus la maquina ; d'unas aplicacions de las sessions dobèrtas pòdon demandar una reconnexion o una reaviada."
 
 msgid "Vazgeç"
 msgstr "Anullar"
 
 msgid "Ad aynı."
-msgstr "The name is the same."
+msgstr "Lo nom es lo meteis."
 
 msgid "{} — Bilgisayar adı"
-msgstr "{} — Computer name"
+msgstr "{} — Nom de l'ordinator"
 
 msgid "Ajan bu özelliği desteklemiyor (uzakyonetim-ajan 0.1.0-15 ve sonrası gerekir)"
-msgstr "The agent doesn't support this (uzakyonetim-ajan 0.1.0-15 or later is needed)"
+msgstr "L'agent pren pas en carga aquesta foncion (cal uzakyonetim-ajan 0.1.0-15 o mai recent)"
 
 msgid "Makinenin yerel politikası ağ ayarını kapatıyor"
-msgstr "The machine's local policy forbids network settings"
+msgstr "La politica locala de la maquina permet pas los paramètres de ret"
 
 msgid "Ethernet / Wi-Fi bağlantılarına statik IP ya da DHCP"
-msgstr "Static IP or DHCP for Ethernet / Wi-Fi connections"
+msgstr "IP fixa o DHCP per las connexions Ethernet / Wi-Fi"
 
 msgid "IP değiştir"
-msgstr "Change IP"
+msgstr "Cambiar l'IP"
 
 msgid "Uygulanıyor"
-msgstr "Applying"
+msgstr "Aplicacion"
 
 msgid "Uygulandı"
-msgstr "Applied"
+msgstr "Aplicat"
 
 msgid "Geri alındı"
-msgstr "Reverted"
+msgstr "Anullat"
 
 msgid "Hata"
 msgstr "Error"
 
 msgid "Bağlantılar yükleniyor…"
-msgstr "Loading connections…"
+msgstr "Cargament de las connexions…"
 
 msgid "{} — IP ayarı"
-msgstr "{} — IP settings"
+msgstr "{} — Paramètre IP"
 
 msgid "Yenile"
 msgstr "Actualizar"
@@ -108,226 +108,226 @@ msgid "Geri"
 msgstr "Tornar"
 
 msgid "Son değişiklik ({}): "
-msgstr "Last change ({}): "
+msgstr "Darrièr cambiament ({}) : "
 
 msgid "Ethernet ya da Wi-Fi bağlantısı yok."
-msgstr "There is no Ethernet or Wi-Fi connection."
+msgstr "Cap de connexion Ethernet o Wi-Fi."
 
 msgid "ağ geçidi {}"
-msgstr "gateway {}"
+msgstr "palanca {}"
 
 msgid "Statik: {}"
-msgstr "Static: {}"
+msgstr "Fixa : {}"
 
 msgid "DHCP (otomatik)"
 msgstr "DHCP (automatic)"
 
 msgid "Yöntem: {}"
-msgstr "Method: {}"
+msgstr "Metòde : {}"
 
 msgid "Şu an: {}"
-msgstr "Now: {}"
+msgstr "Ara : {}"
 
 msgid "adres yok"
-msgstr "no address"
+msgstr "pas d'adreça"
 
 msgid "Etkin değil"
-msgstr "Not active"
+msgstr "Inactiva"
 
 msgid "Ajan sunucuya bu bağlantıdan ulaşıyor"
-msgstr "The agent reaches the server through this connection"
+msgstr "L'agent aténh lo servidor per aquesta connexion"
 
 msgid "sunucu bağlantısı"
-msgstr "server connection"
+msgstr "connexion al servidor"
 
 msgid "Düzenle"
-msgstr "Edit"
+msgstr "Modificar"
 
 msgid "IP adresi / ağ öneki"
-msgstr "IP address / prefix"
+msgstr "Adreça IP / prefix de ret"
 
 msgid "Ağ geçidi (boş bırakılabilir)"
-msgstr "Gateway (may be left empty)"
+msgstr "Palanca (pòt demorar voida)"
 
 msgid "DNS sunucuları (boşlukla ayırın, en çok 3)"
-msgstr "DNS servers (separate with spaces, at most 3)"
+msgstr "Servidors DNS (separats per d'espacis, 3 al mai)"
 
 msgid "Otomatik (DHCP)"
 msgstr "Automatic (DHCP)"
 
 msgid "Statik IP"
-msgstr "Static IP"
+msgstr "IP fixa"
 
 msgid "Bu bağlantı sunucuyla iletişimde kullanılıyor: adres değişince makine kısa süre çevrimdışı görünür. "
-msgstr "This connection is used to talk to the server: when the address changes the machine looks offline for a short time. "
+msgstr "Aquesta connexion servís a comunicar amb lo servidor : en cambiant l'adreça, la maquina semblarà fòra linha un momenton. "
 
 msgid "Yeni ayarla 60 saniye içinde sunucuya ulaşamazsa makine eski ayara kendiliğinden döner."
-msgstr "If it can't reach the server within 60 seconds with the new setting, the machine returns to the old one by itself."
+msgstr "S'aténh pas lo servidor en 60 segondas amb lo paramètre novèl, la maquina torna soleta a l'ancian."
 
 msgid "Bağlantı kısa süre kopup yeniden kurulur. Sunucuya ulaşılamazsa eski ayara dönülür."
-msgstr "The connection drops briefly and comes back. If the server can't be reached, the old setting is restored."
+msgstr "La connexion es copada un momenton e restablida. Se lo servidor es inaccessible, se torna a l'ancian paramètre."
 
 msgid "Bağlantı şu an etkin değil: ayar kaydedilir, bir sonraki bağlanmada geçerli olur."
-msgstr "The connection is not active now: the setting is saved and applies the next time it connects."
+msgstr "La connexion es pas activa ara : lo paramètre es enregistrat e s'aplicarà a la connexion venenta."
 
 msgid "Uygula"
-msgstr "Apply"
+msgstr "Aplicar"
 
 msgid "statik {}"
-msgstr "static {}"
+msgstr "fixa {}"
 
 msgid "{} — \"{}\" bağlantısı {} olarak ayarlansın mı?\n\nMakine kısa süre çevrimdışı görünecek; sunucuya ulaşamazsa 60 sn içinde eski ayara döner."
-msgstr "{} — set the connection \"{}\" to {}?\n\nThe machine will look offline for a short time; if it can't reach the server it returns to the old setting within 60 s."
+msgstr "{} — reglar la connexion \"{}\" sus {} ?\n\nLa maquina semblarà fòra linha un momenton ; s'aténh pas lo servidor, torna a l'ancian paramètre en 60 s."
 
 msgid "Gönderildi: {}. Makine birkaç saniye içinde uygular; {} sn içinde sunucuya ulaşamazsa eski ayara döner. Sonucu görmek için yaklaşık bir dakika sonra \"Yenile\"ye basın."
-msgstr "Sent: {}. The machine applies it within a few seconds; if it can't reach the server within {} s it returns to the old setting. Press \"Refresh\" after about a minute to see the result."
+msgstr "Mandat : {}. La maquina l'aplica en qualques segondas ; s'aténh pas lo servidor en {} s, torna a l'ancian paramètre. Per veire lo resultat, quichatz \"Actualizar\" d'aquí una minuta a pauc prèp."
 
 msgid "Kaydedildi: {} (bağlantı etkin olunca geçerli)."
-msgstr "Saved: {} (applies when the connection becomes active)."
+msgstr "Enregistrat : {} (valable quand la connexion serà activa)."
 
 msgid "Kullanıcılar"
-msgstr "Users"
+msgstr "Utilizaires"
 
 msgid "Bu bilgisayarda yeni oturum hesabı aç (Bacak Onay ile)"
-msgstr "Open a new account on this computer (with Bacak Onay)"
+msgstr "Crear un compte sus aqueste ordinator (amb Bacak Onay)"
 
 msgid "Makine çevrimdışı ya da yerel politikası hesap açmayı kapatıyor"
-msgstr "The machine is offline or its local policy forbids opening accounts"
+msgstr "La maquina es fòra linha o sa politica locala permet pas de crear de comptes"
 
 msgid "+ Kullanıcı ekle"
-msgstr "+ Add user"
+msgstr "+ Apondre un utilizaire"
 
 msgid "iptal"
-msgstr "cancel"
+msgstr "anullar"
 
 msgid "Çevrimiçi"
-msgstr "Online"
+msgstr "En linha"
 
 msgid "Son görülme: {}"
-msgstr "Last seen: {}"
+msgstr "Vist lo darrièr còp : {}"
 
 msgid "Oturum: {}"
-msgstr "Session: {}"
+msgstr "Session : {}"
 
 msgid "Giriş ekranı"
-msgstr "Login screen"
+msgstr "Ecran de connexion"
 
 msgid "Süreci sonlandır"
-msgstr "End process"
+msgstr "Acabar lo processus"
 
 msgid "Cihazı engelle"
-msgstr "Block device"
+msgstr "Blocar l'aparelh"
 
 msgid "Karantinaya al"
-msgstr "Quarantine"
+msgstr "Metre en quarantena"
 
 msgid "Cihaza izin ver"
-msgstr "Allow the device"
+msgstr "Autorizar l'aparelh"
 
 msgid "İzin listesine ekle"
-msgstr "Add to the allow list"
+msgstr "Apondre a la lista autorizada"
 
 msgid "Kargu: bağımsız (olaylar makinede kalır)"
-msgstr "Kargu: standalone (events stay on the machine)"
+msgstr "Kargu : independent (los eveniments demòran sus la maquina)"
 
 msgid "Kargu: "
 msgstr "Kargu: "
 
 msgid "{} önemli olay (24 sa)"
-msgstr "{} important events (24 h)"
+msgstr "{} eveniments importants (24 h)"
 
 msgid "son 24 saatte önemli olay yok"
-msgstr "no important events in the last 24 hours"
+msgstr "cap d'eveniment important dins las 24 darrièras oras"
 
 msgid "Tüm makineler"
-msgstr "All machines"
+msgstr "Totas las maquinas"
 
 msgid "{}: {} — {}\nEylem makinede hemen uygulanır ve denetim kaydına yazılır."
-msgstr "{}: {} — {}\nThe action is applied on the machine at once and written to the audit log."
+msgstr "{} : {} — {}\nL'accion s'aplica sul pic sus la maquina e es escricha dins lo jornal d'audit."
 
 msgid "Uygulanıyor…"
-msgstr "Applying…"
+msgstr "Aplicacion…"
 
 msgid "Makinenin Kargu'su"
-msgstr "Kargu on the machine"
+msgstr "Kargu de la maquina"
 
 msgid "skor {}"
-msgstr "score {}"
+msgstr "puntuacion {}"
 
 msgid "YZ ({})"
-msgstr "AI ({})"
+msgstr "IA ({})"
 
 msgid "kural motoru"
-msgstr "rule engine"
+msgstr "motor de règlas"
 
 msgid "Önerilen adımlar"
-msgstr "Suggested steps"
+msgstr "Etapas conselhadas"
 
 msgid "Makine çevrimdışı."
-msgstr "The machine is offline."
+msgstr "La maquina es fòra linha."
 
 msgid "Bu makinenin yerel Kargu ayarı (uzak_eylem = {}) bu eylemleri sunucuya açmıyor."
-msgstr "This machine's local Kargu setting (uzak_eylem = {}) doesn't open these actions to the server."
+msgstr "Lo paramètre local de Kargu d'aquesta maquina (uzak_eylem = {}) dobrís pas aquestas accions al servidor."
 
 msgid "Ayrıntı"
-msgstr "Details"
+msgstr "Detalhs"
 
 msgid "Olaylar"
-msgstr "Events"
+msgstr "Eveniments"
 
 msgid "Durum"
-msgstr "Status"
+msgstr "Estat"
 
 msgid "Portlar"
-msgstr "Ports"
+msgstr "Pòrts"
 
 msgid "Cihazlar"
-msgstr "Devices"
+msgstr "Aparelhs"
 
 msgid "Karantina"
-msgstr "Quarantine"
+msgstr "Quarantena"
 
 msgid "Yükleniyor…"
 msgstr "Cargament…"
 
 msgid "Kayıtlı olay yok."
-msgstr "No recorded events."
+msgstr "Cap d'eveniment enregistrat."
 
 msgid "yalnız izleme"
-msgstr "view only"
+msgstr "susvelhança sola"
 
 msgid "koruyucu eylemler"
-msgstr "protective actions"
+msgstr "accions de proteccion"
 
 msgid "tüm eylemler"
-msgstr "all actions"
+msgstr "totas las accions"
 
 msgid "{} — Kargu"
 msgstr "{} — Kargu"
 
 msgid "Ekran"
-msgstr "Screen"
+msgstr "Ecran"
 
 msgid "Kargu {} · istemci kipi · sunucuya izin verilen: {}"
-msgstr "Kargu {} · client mode · allowed to the server: {}"
+msgstr "Kargu {} · mòde client · permés al servidor : {}"
 
 msgid "Kayıt yok."
-msgstr "No records."
+msgstr "Cap d'enregistrament."
 
 msgid "Kargu {} · {} saattir çalışıyor"
-msgstr "Kargu {} · running for {} hours"
+msgstr "Kargu {} · en marcha dempuèi {} oras"
 
 msgid "Son 24 saat: {} kritik · {} yüksek · {} orta"
-msgstr "Last 24 hours: {} critical · {} high · {} medium"
+msgstr "24 darrièras oras : {} critics · {} nauts · {} mejans"
 
 msgid "Politika: USB {} · çalıştırma {}"
-msgstr "Policy: USB {} · execution {}"
+msgstr "Politica : USB {} · execucion {}"
 
 msgid "Sertlik: {}/{} ayar uygun · YZ: {}"
-msgstr "Hardening: {}/{} settings in place · AI: {}"
+msgstr "Enduriment : {}/{} paramètres corrèctes · IA : {}"
 
 msgid "kapalı"
-msgstr "off"
+msgstr "desactivada"
 
 msgid "Proto"
 msgstr "Proto"
@@ -336,37 +336,37 @@ msgid "Yerel"
 msgstr "Local"
 
 msgid "Uzak"
-msgstr "Remote"
+msgstr "Distant"
 
 msgid "Süreç"
-msgstr "Process"
+msgstr "Processus"
 
 msgid "Sonlandır"
-msgstr "End"
+msgstr "Acabar"
 
 msgid "Cihaz"
-msgstr "Device"
+msgstr "Aparelh"
 
 msgid "Kimlik"
-msgstr "ID"
+msgstr "Identitat"
 
 msgid "Veri yolu"
 msgstr "Bus"
 
 msgid "Engelle"
-msgstr "Block"
+msgstr "Blocar"
 
 msgid "İzin ver"
-msgstr "Allow"
+msgstr "Autorizar"
 
 msgid "Dosya"
-msgstr "File"
+msgstr "Fichièr"
 
 msgid "Kaynak"
 msgstr "Font"
 
 msgid "Zaman"
-msgstr "Time"
+msgstr "Ora"
 
 msgid "Boyut"
 msgstr "Talha"
@@ -375,304 +375,304 @@ msgid "Kapat"
 msgstr "Tampar"
 
 msgid "Şimdi ekran al"
-msgstr "Take a screenshot now"
+msgstr "Capturar ara"
 
 msgid "{} filodan çıkarılsın mı? Ajanın sertifikası iptal edilir; yeniden eklemek için yeni katılım kodu gerekir."
-msgstr "Remove {} from the fleet? The agent's certificate is revoked; a new enrolment code is needed to add it again."
+msgstr "Levar {} de la flòta ? Lo certificat de l'agent es revocat ; per l'apondre tornarmai caldrà un còdi d'adesion novèl."
 
 msgid "Filodan çıkar"
-msgstr "Remove from the fleet"
+msgstr "Levar de la flòta"
 
 msgid "{} — Ekran"
-msgstr "{} — Screen"
+msgstr "{} — Ecran"
 
 msgid "{} · ajan {} · kayıt {}"
-msgstr "{} · agent {} · recorded {}"
+msgstr "{} · agent {} · inscrit {}"
 
 msgid "geçmiş"
-msgstr "history"
+msgstr "istoric"
 
 msgid "yükleniyor…"
-msgstr "loading…"
+msgstr "cargament…"
 
 msgid "statik"
-msgstr "static"
+msgstr "fixa"
 
 msgid "makine çevrimdışı"
-msgstr "machine offline"
+msgstr "maquina fòra linha"
 
 msgid "ajan bildirmiyor (uzakyonetim-ajan 0.1.0-15 ve sonrası)"
-msgstr "not reported by the agent (uzakyonetim-ajan 0.1.0-15 or later)"
+msgstr "l'agent o senhala pas (uzakyonetim-ajan 0.1.0-15 e mai recent)"
 
 msgid "Bilgisayar adı"
 msgstr "Nom de l'ordenador"
 
 msgid "Kullanıcılar yükleniyor…"
-msgstr "Loading users…"
+msgstr "Cargament dels utilizaires…"
 
 msgid "{} — Kullanıcılar"
-msgstr "{} — Users"
+msgstr "{} — Utilizaires"
 
 msgid "hesap açma"
-msgstr "opening accounts"
+msgstr "creacion de comptes"
 
 msgid "hesap silme"
-msgstr "deleting accounts"
+msgstr "supression de comptes"
 
 msgid "ekran izleme"
-msgstr "screen monitoring"
+msgstr "susvelhança de l'ecran"
 
 msgid "bilgisayar adı"
-msgstr "computer name"
+msgstr "nom de l'ordinator"
 
 msgid "ağ ayarı"
-msgstr "network settings"
+msgstr "paramètre de ret"
 
 msgid "Bu makinenin yerel politikası kapalı tutuyor: {}"
-msgstr "Switched off by this machine's local policy: {}"
+msgstr "La politica locala d'aquesta maquina bloca : {}"
 
 msgid "yalnız parola"
-msgstr "password only"
+msgstr "sonque senhal"
 
 msgid " yönetici"
 msgstr " administrator"
 
 msgid "Bacak Onay kaldır"
-msgstr "Remove Bacak Onay"
+msgstr "Levar Bacak Onay"
 
 msgid "Bacak Onay kur"
-msgstr "Set up Bacak Onay"
+msgstr "Reglar Bacak Onay"
 
 msgid "Sil"
 msgstr "Suprimir"
 
 msgid "Normal kullanıcı yok."
-msgstr "There are no ordinary users."
+msgstr "Cap d'utilizaire normal."
 
 msgid "{} için Bacak Onay kaldırılsın mı? Giriş yalnız parolayla yapılır."
-msgstr "Remove Bacak Onay for {}? Login will need only the password."
+msgstr "Levar Bacak Onay per {} ? La connexion se farà sonque amb lo senhal."
 
 msgid "{} hesabı {} makinesinden silinsin mi?\nEv dizini ve içindeki tüm dosyalar da silinir; geri alınamaz."
-msgstr "Delete the account {} from the machine {}?\nThe home folder and all files in it are deleted too; this can't be undone."
+msgstr "Suprimir lo compte {} de la maquina {} ?\nLo dossièr personal e totes sos fichièrs son tanben suprimits ; se pòt pas anullar."
 
 msgid "Yeni hesap"
-msgstr "New account"
+msgstr "Compte novèl"
 
 msgid "Kullanıcı adı"
 msgstr "Nom d'utilizaire"
 
 msgid "Ad Soyad"
-msgstr "Full name"
+msgstr "Nom complet"
 
 msgid "Ayşe Yılmaz"
 msgstr "Ayşe Yılmaz"
 
 msgid "İlk parola (en az 8 karakter)"
-msgstr "First password (at least 8 characters)"
+msgstr "Primièr senhal (8 caractèrs al mens)"
 
 msgid " Bacak Onay iki adımlı girişi kur"
-msgstr " Set up Bacak Onay two-step login"
+msgstr " Reglar la connexion en doas etapas Bacak Onay"
 
 msgid " İlk girişte kendi parolasını belirlesin"
-msgstr " Ask for a new password at the first login"
+msgstr " Causir son pròpri senhal a la primièra connexion"
 
 msgid "Önerilir: verdiğiniz ilk parola yalnız ilk giriş için geçerli olur, sonrasını siz de bilmezsiniz."
-msgstr "Recommended: the first password you give is valid only for the first login; after that even you don't know it."
+msgstr "Conselhat : lo primièr senhal que donatz val sonque per la primièra connexion ; lo venent lo sabètz pas tanpauc."
 
 msgid "Hesabı aç"
-msgstr "Open the account"
+msgstr "Crear lo compte"
 
 msgid "Telefondaki 6 haneli kod"
-msgstr "6-digit code on the phone"
+msgstr "Còdi de 6 chifras sul telefòn"
 
 msgid "{} — Bacak Onay"
 msgstr "{} — Bacak Onay"
 
 msgid "✓ {}@{} için iki adımlı giriş etkin. Turan giriş ekranı paroladan sonra kodu soracak."
-msgstr "✓ Two-step login is active for {}@{}. The Turan login screen will ask for the code after the password."
+msgstr "✓ Connexion en doas etapas activa per {}@{}. L'ecran de connexion Turan demandarà lo còdi aprèp lo senhal."
 
 msgid "Kullanıcılara dön"
-msgstr "Back to users"
+msgstr "Tornar als utilizaires"
 
 msgid "Onayla ve etkinleştir"
-msgstr "Confirm and activate"
+msgstr "Confirmar e activar"
 
 msgid "{}@{} — Bacak Onay kaydı"
-msgstr "{}@{} — Bacak Onay enrolment"
+msgstr "{}@{} — inscripcion Bacak Onay"
 
 msgid "Kullanıcı telefonunda Bacak Onay → QR tara ile bu kodu okutsun, ardından uygulamada görünen kodu aşağıya girin."
-msgstr "Have the user scan this code on their phone with Bacak Onay → Scan QR, then enter the code shown in the app below."
+msgstr "L'utilizaire numeriza aqueste còdi sul telefòn amb Bacak Onay → Numerizar lo QR ; puèi picatz çai jos lo còdi afichat dins l'aplicacion."
 
 msgid "Bacak Onay QR kodu"
-msgstr "Bacak Onay QR code"
+msgstr "Còdi QR Bacak Onay"
 
 msgid "Kamera yoksa elle giriş anahtarı:"
-msgstr "Key for manual entry if there is no camera:"
+msgstr "Clau de picar a la man se i a pas de camèra :"
 
 msgid "Bu QR bir kez gösterilir ve sunucuda saklanmaz. 10 dakika içinde onaylanmazsa geçersiz olur."
-msgstr "This QR is shown once and not stored on the server. It becomes invalid if not confirmed within 10 minutes."
+msgstr "Aqueste QR es afichat un sol còp e es pas gardat sul servidor. Sens confirmacion en 10 minutas, expira."
 
 msgid "Doğrulama kodu"
-msgstr "Verification code"
+msgstr "Còdi de verificacion"
 
 msgid "giriş yaptı"
-msgstr "logged in"
+msgstr "s'es connectat"
 
 msgid "yanlış PIN"
-msgstr "wrong PIN"
+msgstr "PIN incorrècte"
 
 msgid "kilitliyken denedi"
-msgstr "tried while locked"
+msgstr "ensag pendent lo varrolhatge"
 
 msgid "hesap: {}"
-msgstr "account: {}"
+msgstr "compte : {}"
 
 msgid "hiç kullanılmadı"
-msgstr "never used"
+msgstr "jamai utilizat"
 
 msgid "Değiştir"
-msgstr "Change"
+msgstr "Modificar"
 
 msgid "desteklemiyor (eski ajan ya da yerel politika kapalı)"
-msgstr "not supported (old agent or local policy off)"
+msgstr "pas pres en carga (agent ancian o desactivat per la politica locala)"
 
 msgid "henüz eşitlenmedi"
-msgstr "not synchronised yet"
+msgstr "pas encara sincronizat"
 
 msgid "bağlanınca eşitlenecek"
-msgstr "will synchronise when connected"
+msgstr "serà sincronizat a la connexion"
 
 msgid "{} PIN geçerli · {}"
-msgstr "{} PINs valid · {}"
+msgstr "{} PIN valids · {}"
 
 msgid "Öğretmen"
 msgstr "Professor"
 
 msgid "Son giriş"
-msgstr "Last login"
+msgstr "Darrièra connexion"
 
 msgid "Değişiklik"
-msgstr "Change"
+msgstr "Cambiament"
 
 msgid "Henüz giriş PIN'i yok."
-msgstr "There are no login PINs yet."
+msgstr "Pas encara de PIN de connexion."
 
 msgid "Makinelerde durum"
-msgstr "Status on the machines"
+msgstr "Estat sus las maquinas"
 
 msgid "✓ Çevrimiçi makineler eşitlendi."
-msgstr "✓ Online machines synchronised."
+msgstr "✓ Las maquinas en linha son sincronizadas."
 
 msgid "Şimdi eşitle"
-msgstr "Synchronise now"
+msgstr "Sincronizar ara"
 
 msgid "Son PIN girişleri (filo)"
-msgstr "Latest PIN logins (fleet)"
+msgstr "Darrièras connexions per PIN (flòta)"
 
 msgid "kişisel PIN"
-msgstr "personal PIN"
+msgstr "PIN personal"
 
 msgid "Henüz PIN ile giriş yok."
-msgstr "No PIN logins yet."
+msgstr "Pas encara de connexion per PIN."
 
 msgid "{} — değiştir"
-msgstr "{} — change"
+msgstr "{} — modificar"
 
 msgid "Yeni giriş PIN'i"
-msgstr "New login PIN"
+msgstr "PIN de connexion novèl"
 
 msgid "Öğretmenin adı"
-msgstr "Name of the teacher"
+msgstr "Nom del professor"
 
 msgid "Açılacak hesap (her makinede bu adla)"
-msgstr "Account to open (same name on every machine)"
+msgstr "Compte de dobrir (amb aqueste nom sus cada maquina)"
 
 msgid "Yeni PIN (boş: değişmez)"
-msgstr "New PIN (empty: unchanged)"
+msgstr "PIN novèl (void : pas cambiat)"
 
 msgid "PIN filodaki bütün makinelerde geçerlidir: o hesabın bulunduğu her makinenin Turan giriş ekranında Öğretmen → PIN ile Giriş. "
-msgstr "The PIN is valid on all machines of the fleet: Teacher → Log in with PIN on the Turan login screen of every machine that has the account. "
+msgstr "Lo PIN val sus totas las maquinas de la flòta : sus l'ecran de connexion Turan de cada maquina qu'a aqueste compte, Professor → Dintrar amb PIN. "
 
 msgid "Hesabın olmadığı ya da yönetici (sudo) olduğu makinede uygulanmaz. Aynı hesapta iki öğretmen aynı PIN'i kullanamaz. "
-msgstr "It is not applied on machines where the account doesn't exist or is an administrator (sudo). Two teachers can't use the same PIN for one account. "
+msgstr "S'aplica pas ont lo compte existís pas o es administrator (sudo). Dos professors pòdon pas utilizar lo meteis PIN dins lo meteis compte. "
 
 msgid "PIN yalnız özet olarak saklanır."
-msgstr "Only a digest of the PIN is stored."
+msgstr "Lo PIN es gardat sonque coma emprenta."
 
 msgid "Kaydet"
-msgstr "Save"
+msgstr "Enregistrar"
 
 msgid "PIN'i tanımla"
-msgstr "Set the PIN"
+msgstr "Definir lo PIN"
 
 msgid "PIN'ler aynı değil"
-msgstr "The PINs are not the same"
+msgstr "Los PIN son pas parièrs"
 
 msgid "✓ {} için PIN güncellendi; çevrimiçi makinelere gönderiliyor."
-msgstr "✓ PIN updated for {}; sending to online machines."
+msgstr "✓ PIN de {} mes a jorn ; mandat a las maquinas en linha."
 
 msgid "✓ {} için PIN tanımlandı; çevrimiçi makinelere gönderiliyor."
-msgstr "✓ PIN set for {}; sending to online machines."
+msgstr "✓ PIN de {} definit ; mandat a las maquinas en linha."
 
 msgid "{} öğretmeninin giriş PIN'i bütün filodan silinsin mi?"
-msgstr "Delete the login PIN of teacher {} from the whole fleet?"
+msgstr "Suprimir de tota la flòta lo PIN de connexion del professor {} ?"
 
 msgid "✓ {} için PIN silindi; makinelerden kaldırılıyor."
-msgstr "✓ PIN deleted for {}; removing from the machines."
+msgstr "✓ PIN de {} suprimit ; es levat de las maquinas."
 
 msgid "Kopyalandı ✓"
-msgstr "Copied ✓"
+msgstr "Copiat ✓"
 
 msgid "Elle kopyalayın"
-msgstr "Copy by hand"
+msgstr "Copiatz a la man"
 
 msgid "Komutu kopyala"
-msgstr "Copy command"
+msgstr "Copiar la comanda"
 
 msgid "Makine ekle"
-msgstr "Add machine"
+msgstr "Apondre una maquina"
 
 msgid "Eklenecek BacakOS makinesinde (uzakyonetim-ajan kurulu) şu komutu çalıştırın:"
-msgstr "Run this command on the BacakOS machine to add (with uzakyonetim-ajan installed):"
+msgstr "Executatz aquesta comanda sus la maquina BacakOS d'apondre (amb uzakyonetim-ajan installat) :"
 
 msgid "Kod tek kullanımlıktır ve {} dakika geçerlidir. Sunucunun CA parmak izini içerir; makine yalnızca bu sunucuya bağlanır."
-msgstr "The code can be used once and is valid for {} minutes. It contains the server's CA fingerprint; the machine connects only to this server."
+msgstr "Lo còdi servís un sol còp e val {} minutas. Conten l'emprenta de la CA del servidor ; la maquina se connecta sonque a aqueste servidor."
 
 msgid "Ardından makinede: sudo systemctl enable --now uzakyonetim-ajan"
-msgstr "Then on the machine: sudo systemctl enable --now uzakyonetim-ajan"
+msgstr "Puèi sus la maquina : sudo systemctl enable --now uzakyonetim-ajan"
 
 msgid "Kaydedildi; bağlı makinelere hemen iletildi."
-msgstr "Saved; sent to connected machines at once."
+msgstr "Enregistrat ; mandat sul pic a las maquinas connectadas."
 
 msgid "{} panel yöneticiliğinden çıkarılsın mı? Panelde açık oturumu hemen kapanır; bilgisayarlardaki hesaplara dokunulmaz."
-msgstr "Remove {} from the panel administrators? Their open panel session closes at once; accounts on the computers are not touched."
+msgstr "Levar {} dels administrators del panèl ? Sa session dobèrta dins lo panèl se tampa sul pic ; los comptes suls ordinators son pas tocats."
 
 msgid "Onayla"
 msgstr "Confirmar"
 
 msgid "{}, telefonunda Bacak Onay → QR tara ile bu kodu okutsun, ardından uygulamadaki kodu girin."
-msgstr "Have {} scan this code on their phone with Bacak Onay → Scan QR, then enter the code from the app."
+msgstr "{} numeriza aqueste còdi sul telefòn amb Bacak Onay → Numerizar lo QR ; puèi picatz lo còdi de l'aplicacion."
 
 msgid "10 dakika içinde onaylanmazsa geçersiz olur."
-msgstr "It becomes invalid if not confirmed within 10 minutes."
+msgstr "Sens confirmacion en 10 minutas, expira."
 
 msgid "{} — yeni panel yöneticisi"
-msgstr "{} — new panel administrator"
+msgstr "{} — administrator novèl del panèl"
 
 msgid "✓ {} artık panele giriş yapabilir."
-msgstr "✓ {} can now log in to the panel."
+msgstr "✓ {} pòt ara dintrar dins lo panèl."
 
 msgid "Henüz yönetici yok. Paket kurulumunun yazdığı kurulum bağlantısıyla açın."
-msgstr "There is no administrator yet. Open the setup link printed by the package installation."
+msgstr "Pas encara d'administrator. Dobrissètz la pagina amb lo ligam de configuracion afichat per l'installacion del paquet."
 
 msgid "Bağlantıyı sunucuda görmek için:"
-msgstr "To see the link on the server:"
+msgstr "Per veire lo ligam sul servidor :"
 
 msgid "ve adresin sonuna #kurulum=<jeton> ekleyin."
-msgstr "and add #kurulum=<token> to the end of the address."
+msgstr "e apondètz #kurulum=<geton> a la fin de l'adreça."
 
 msgid "Parola (en az 12 karakter)"
-msgstr "Password (at least 12 characters)"
+msgstr "Senhal (12 caractèrs al mens)"
 
 msgid "Parola (tekrar)"
 msgstr "Senhal (tornamai)"
@@ -684,1285 +684,1285 @@ msgid "Parolalar eşleşmiyor."
 msgstr "Los senhals correspondon pas."
 
 msgid "Uzak Yönetim"
-msgstr "Remote Management"
+msgstr "Gestion a distància"
 
 msgid "BacakOS filo yönetimi"
-msgstr "BacakOS fleet management"
+msgstr "Gestion de la flòta BacakOS"
 
 msgid "Parola"
 msgstr "Senhal"
 
 msgid "Bacak Onay kodu"
-msgstr "Bacak Onay code"
+msgstr "Còdi Bacak Onay"
 
 msgid "Giriş"
-msgstr "Entrance"
+msgstr "Dintrar"
 
 msgid "Parolamı unuttum"
-msgstr "I forgot my password"
+msgstr "Senhal oblidat"
 
 msgid "Telefonunuzdaki Bacak Onay koduyla kimliğinizi doğrulayın ve yeni bir parola belirleyin. Panele yeni parola kaydedildikten sonra girilir; eski parolayla açılmış oturumlar kapanır."
-msgstr "Verify your identity with the Bacak Onay code on your phone and set a new password. You enter the panel after the new password is saved; sessions opened with the old password are closed."
+msgstr "Confirmatz vòstra identitat amb lo còdi Bacak Onay del telefòn e causissètz un senhal novèl. Dintraretz dins lo panèl un còp enregistrat ; las sessions dobèrtas amb l'ancian se tampan."
 
 msgid "Yeni parola (en az 12 karakter)"
-msgstr "New password (at least 12 characters)"
+msgstr "Senhal novèl (12 caractèrs al mens)"
 
 msgid "Yeni parola (tekrar)"
-msgstr "New password (again)"
+msgstr "Senhal novèl (tornar picar)"
 
 msgid "Parolayı değiştir ve gir"
-msgstr "Change the password and log in"
+msgstr "Cambiar lo senhal e dintrar"
 
 msgid "Girişe dön"
-msgstr "Back to login"
+msgstr "Tornar a la connexion"
 
 msgid "İlk kurulum — panel yöneticisini oluşturun"
-msgstr "First setup — create the panel administrator"
+msgstr "Primièra configuracion — creatz l'administrator del panèl"
 
 msgid "Makineler"
-msgstr "Machines"
+msgstr "Maquinas"
 
 msgid "Giriş PIN'leri"
-msgstr "Login PINs"
+msgstr "PIN de connexion"
 
 msgid "Kargu"
 msgstr "Kargu"
 
 msgid "Denetim kaydı"
-msgstr "Audit log"
+msgstr "Jornal d'audit"
 
 msgid "Ayarlar"
-msgstr "Settings"
+msgstr "Paramètres"
 
 msgid "+ Makine ekle"
-msgstr "+ Add machine"
+msgstr "+ Apondre una maquina"
 
 msgid "Çıkış"
-msgstr "Exit"
+msgstr "Sortir"
 
 msgid "Henüz makine yok. \"+ Makine ekle\" ile bir katılım kodu oluşturun."
-msgstr "There are no machines yet. Create an enrolment code with \"+ Add machine\"."
+msgstr "Pas encara de maquinas. Creatz un còdi d'adesion amb \"+ Apondre una maquina\"."
 
 msgid "Öğretmenlerin Turan giriş ekranında (Öğretmen → PIN ile Giriş) kullandığı PIN'ler. Burada tanımlanan PIN filodaki bütün makinelerde geçerlidir; her giriş hangi öğretmenin PIN'iyle ve hangi makinede yapıldığıyla birlikte kaydedilir (90 gün)."
-msgstr "The PINs teachers use on the Turan login screen (Teacher → Log in with PIN). A PIN set here is valid on all machines of the fleet; every login is recorded with the teacher whose PIN was used and the machine (90 days)."
+msgstr "PIN que los professors utilizan sus l'ecran de connexion Turan (Professor → Dintrar amb PIN). Un PIN definit aicí val sus totas las maquinas de la flòta ; cada connexion es enregistrada amb lo professor e la maquina (90 jorns)."
 
 msgid "Makine"
-msgstr "Machine"
+msgstr "Maquina"
 
 msgid "En az önem"
-msgstr "Minimum severity"
+msgstr "Gravetat minimala"
 
 msgid "Hepsi"
-msgstr "All"
+msgstr "Totas"
 
 msgid "Düşük"
-msgstr "Low"
+msgstr "Bassa"
 
 msgid "Orta"
 msgstr "Mejan"
 
 msgid "Yüksek"
-msgstr "High"
+msgstr "Nauta"
 
 msgid "Kritik"
-msgstr "Critical"
+msgstr "Critica"
 
 msgid "Kargu koruma kalkanının olayları. Yalnız yerel yöneticinin Kargu panelinde \"Olayları Uzak Yönetim sunucusuna gönder\"i açtığı makinelerden gelir; bağımsız çalışan makinelerin olayları makineden çıkmaz. 30 gün saklanır."
-msgstr "Events of the Kargu shield. They come only from machines where the local administrator turned on \"Send events to the Remote Management server\" in the Kargu panel; events of standalone machines never leave them. Kept for 30 days."
+msgstr "Eveniments del boclièr Kargu. Venon sonque de las maquinas ont l'administrator local a activat \"Mandar los eveniments al servidor de Gestion a distància\" dins lo panèl Kargu ; los de las maquinas independentas ne sortisson pas. Gardats 30 jorns."
 
 msgid "Bu süzgeçle olay yok."
-msgstr "No events match this filter."
+msgstr "Cap d'eveniment amb aqueste filtre."
 
 msgid "Önem"
-msgstr "Severity"
+msgstr "Gravetat"
 
 msgid "Olay"
-msgstr "Event"
+msgstr "Eveniment"
 
 msgid "Özne"
-msgstr "Subject"
+msgstr "Subjècte"
 
 msgid "Yönetici"
 msgstr "Administrator"
 
 msgid "İşlem"
-msgstr "Operation"
+msgstr "Accion"
 
 msgid "Sonuç"
-msgstr "Result"
+msgstr "Resultat"
 
 msgid "Ekran izleme"
-msgstr "Screen monitoring"
+msgstr "Susvelhança de l'ecran"
 
 msgid "Ekran görüntüsü aralığı"
-msgstr "Screenshot interval"
+msgstr "Interval de las capturas"
 
 msgid "Kapalı"
-msgstr "Off"
+msgstr "Desactivat"
 
 msgid "30 saniye"
-msgstr "30 seconds"
+msgstr "30 segondas"
 
 msgid "1 dakika"
-msgstr "1 minute"
+msgstr "1 minuta"
 
 msgid "5 dakika"
-msgstr "5 minutes"
+msgstr "5 minutas"
 
 msgid "15 dakika"
-msgstr "15 minutes"
+msgstr "15 minutas"
 
 msgid "1 saat"
-msgstr "1 hour"
+msgstr "1 ora"
 
 msgid "İzleme açıkken makinelerin ekranında \"İzleniyor\" göstergesi görünür."
-msgstr "While monitoring is on, a \"Being monitored\" indicator is shown on the machines' screens."
+msgstr "Quand la susvelhança es activa, l'ecran de las maquinas mòstra l'indicador \"Susvelhat\"."
 
 msgid "Panel yöneticileri"
-msgstr "Panel administrators"
+msgstr "Administrators del panèl"
 
 msgid "Bu panele giriş yapabilen kişiler. Her biri kendi parolası ve Bacak Onay koduyla girer."
-msgstr "The people who can log in to this panel. Each uses their own password and Bacak Onay code."
+msgstr "Personas que pòdon dintrar dins aqueste panèl. Caduna dintra amb son senhal e son còdi Bacak Onay."
 
 msgid "Buradan eklenen kişi bilgisayarlarda hesap açmaz. Bir bilgisayara oturum açacak kullanıcı eklemek için Makineler'de o bilgisayarın kartındaki \"+ Kullanıcı ekle\" düğmesini kullanın."
-msgstr "A person added here gets no account on the computers. To add a user who will log in to a computer, use the \"+ Add user\" button on that computer's card under Machines."
+msgstr "La persona aponduda aicí obten pas de compte suls ordinators. Per apondre un utilizaire que dobrís una session sus un ordinator, utilizatz lo boton \"+ Apondre un utilizaire\" de la carta d'aquel ordinator dins Maquinas."
 
 msgid "Yeni panel yöneticisi"
-msgstr "New panel administrator"
+msgstr "Administrator novèl del panèl"
 
 msgid "Ekle"
 msgstr "Apondre"
 
+msgid "bilgi"
+msgstr "info"
+
+msgid "düşük"
+msgstr "bassa"
+
+msgid "orta"
+msgstr "mejan"
+
+msgid "yüksek"
+msgstr "nauta"
+
+msgid "kritik"
+msgstr "critic"
+
 msgid "nmcli çalıştırılamadı: {}"
-msgstr "could not run nmcli: {}"
+msgstr "impossible d'executar nmcli : {}"
 
 msgid "bağlantı etkinleşmedi"
-msgstr "the connection did not become active"
+msgstr "la connexion s'es pas activada"
 
 msgid "statik {}, ağ geçidi {}"
-msgstr "static {}, gateway {}"
+msgstr "fixa {}, palanca {}"
 
 msgid "bağlantı kimliği geçersiz"
-msgstr "invalid connection id"
+msgstr "identificant de connexion invalid"
 
 msgid "bağlantı bulunamadı (yalnız Ethernet ve Wi-Fi)"
-msgstr "connection not found (only Ethernet and Wi-Fi)"
+msgstr "connexion pas trobada (sonque Ethernet e Wi-Fi)"
 
 msgid "başka bir ağ değişikliği sürüyor; biraz sonra yeniden deneyin"
-msgstr "another network change is in progress; try again shortly"
+msgstr "un autre cambiament de ret es en cors ; tornatz ensajar mai tard"
 
 msgid "{} (bağlantı etkin değil; bir sonraki bağlanmada geçerli)"
-msgstr "{} (the connection is not active; applies next time it connects)"
+msgstr "{} (connexion pas activa ; valable a la connexion venenta)"
 
 msgid "yeni ayarla {} sn içinde sunucuya ulaşılamadı"
-msgstr "could not reach the server within {} s with the new setting"
+msgstr "servidor pas atengut en {} s amb lo paramètre novèl"
 
 msgid "{}: {}; eski ayara dönüldü"
-msgstr "{}: {}; returned to the old setting"
+msgstr "{} : {} ; tornat a l'ancian paramètre"
 
 msgid "{}: {}; eski ayar da kurulamadı: {}"
-msgstr "{}: {}; the old setting could not be restored either: {}"
+msgstr "{} : {} ; l'ancian paramètre a pas pogut èsser restablit tanpauc : {}"
 
 msgid "katılım kodu 'uzy1.' ile başlamalı"
-msgstr "the enrolment code must start with 'uzy1.'"
+msgstr "lo còdi d'adesion deu començar per 'uzy1.'"
 
 msgid "katılım kodu bozuk"
-msgstr "the enrolment code is damaged"
+msgstr "còdi d'adesion corromput"
 
 msgid "katılım kodundaki parmak izi geçersiz"
-msgstr "the fingerprint in the enrolment code is invalid"
+msgstr "emprenta invalida dins lo còdi d'adesion"
 
 msgid "kargud'a bağlanılamadı: {}"
-msgstr "could not connect to kargud: {}"
+msgstr "connexion a kargud impossibla : {}"
 
 msgid "kargud yanıtı: {}"
-msgstr "answer from kargud: {}"
+msgstr "responsa de kargud : {}"
 
 msgid "kargud yanıt vermedi"
-msgstr "kargud did not answer"
+msgstr "kargud a pas respondut"
 
 msgid "kargud hata döndürdü"
-msgstr "kargud returned an error"
+msgstr "kargud a tornat una error"
 
 msgid "bu makinede Kargu çalışmıyor"
-msgstr "Kargu is not running on this machine"
+msgstr "Kargu fonciona pas sus aquesta maquina"
 
 msgid "bu makinede Kargu bağımsız çalışıyor (calisma_kipi = bagimsiz)"
-msgstr "Kargu works standalone on this machine (calisma_kipi = bagimsiz)"
+msgstr "Kargu es independent sus aquesta maquina (calisma_kipi = bagimsiz)"
 
 msgid "geçersiz hedef"
-msgstr "invalid target"
+msgstr "cibla invalida"
 
 msgid "kargud bağlantıyı kapattı"
-msgstr "kargud closed the connection"
+msgstr "kargud a tampat la connexion"
 
 msgid "kargud akışı kapandı"
-msgstr "the kargud stream closed"
+msgstr "flux de kargud tampat"
 
 msgid "katılım kodu gerekli"
-msgstr "an enrolment code is needed"
+msgstr "cal un còdi d'adesion"
 
 msgid "bu makine zaten kayıtlı; yeniden kaydetmek için --zorla ekleyin"
-msgstr "this machine is already enrolled; add --zorla to enrol again"
+msgstr "aquesta maquina es ja inscricha ; apondètz --zorla per la tornar inscriure"
 
 msgid "sunucu yanıt vermedi"
-msgstr "the server did not answer"
+msgstr "lo servidor a pas respondut"
 
 msgid "sunucu kaydı reddetti: {}"
-msgstr "the server refused the enrolment: {}"
+msgstr "lo servidor a refusat l'inscripcion : {}"
 
 msgid "beklenmeyen yanıt"
-msgstr "unexpected answer"
+msgstr "responsa imprevista"
 
 msgid "sunucunun gönderdiği CA sabitlenen parmak iziyle eşleşmiyor"
-msgstr "the CA sent by the server doesn't match the pinned fingerprint"
+msgstr "la CA mandada pel servidor correspond pas a l'emprenta fixada"
 
 msgid "kayıtlı değil — önce `kaydol`"
-msgstr "not enrolled — run `kaydol` first"
+msgstr "pas inscricha — d'en primièr `kaydol`"
 
 msgid "bu makinenin yerel politikası {} işlemine izin vermiyor"
-msgstr "this machine's local policy doesn't allow: {}"
+msgstr "la politica locala d'aquesta maquina permet pas l'accion {}"
 
 msgid "giriş PIN'i"
-msgstr "login PIN"
+msgstr "PIN de connexion"
 
 msgid "bilgisayar adı değiştirme"
-msgstr "renaming the computer"
+msgstr "cambiament del nom de l'ordinator"
 
 msgid "video"
-msgstr "video"
+msgstr "vidèo"
 
 msgid "{} bu makinede yönetici; Bacak Onay kaydını panelden değil, kendi masaüstünden (Kontrol Merkezi → Bacak Onay) yönetir"
-msgstr "{} is an administrator on this machine; they manage Bacak Onay enrolment from their own desktop (Control Centre → Bacak Onay), not from the panel"
+msgstr "{} es administrator sus aquesta maquina ; gerís son inscripcion Bacak Onay de son burèu (Centre de contraròtle → Bacak Onay), pas del panèl"
 
 msgid "geçersiz kullanıcı adı: {}"
 msgstr "nom d'utilizaire invalid : {}"
 
 msgid "{} bu makinede normal bir kullanıcı değil"
-msgstr "{} is not an ordinary user on this machine"
+msgstr "{} es pas un utilizaire normal sus aquesta maquina"
 
 msgid "{} çalıştırılamadı: {}"
-msgstr "Could not run {}: {}"
+msgstr "Impossible d'executar {} : {}"
 
 msgid "parola en az 8 karakter olmalı"
-msgstr "the password must have at least 8 characters"
+msgstr "lo senhal deu aver 8 caractèrs al mens"
 
 msgid "parola kontrol karakteri (satır sonu vb.) içeremez"
-msgstr "the password can't contain control characters (line breaks etc.)"
+msgstr "lo senhal pòt pas conténer de caractèrs de contraròtle (salt de linha, etc.)"
 
 msgid "bu makinenin giriş ekranı ilk girişte parola değiştirmeyi desteklemiyor (bacak-display-manager {} gerekli); makineyi güncelleyin ya da \"ilk girişte parolasını değiştirsin\" seçeneğini kaldırın"
-msgstr "the login screen of this machine doesn't support changing the password at first login (bacak-display-manager {} needed); update the machine or untick \"ask for a new password at the first login\""
+msgstr "l'ecran de connexion d'aquesta maquina permet pas de cambiar lo senhal a la primièra connexion (cal bacak-display-manager {}) ; metètz a jorn la maquina o desmarcatz l'opcion \"cambiar lo senhal a la primièra connexion\""
 
 msgid "{} bu makinede yönetici; panelden silinemez"
-msgstr "{} is an administrator on this machine; can't be deleted from the panel"
+msgstr "{} es administrator sus aquesta maquina ; se pòt pas suprimir del panèl"
 
 msgid "geçersiz bilgisayar adı"
-msgstr "invalid computer name"
+msgstr "nom d'ordinator invalid"
 
 msgid "bekleyen kayıt yok — QR'ı yeniden oluşturun"
-msgstr "no pending enrolment — create the QR again"
+msgstr "pas d'inscripcion en espèra — tornatz crear lo QR"
 
 msgid "kayıt süresi doldu — QR'ı yeniden oluşturun"
-msgstr "the enrolment expired — create the QR again"
+msgstr "inscripcion expirada — tornatz crear lo QR"
 
 msgid "kod tutmadı — telefonun saatini kontrol edip yeni kodu deneyin"
-msgstr "the code didn't match — check the phone's clock and try the new code"
+msgstr "còdi incorrècte — verificatz l'ora del telefòn e ensajatz lo còdi novèl"
 
 msgid "PIN deposu yazılamadı: {}"
-msgstr "could not write the PIN store: {}"
+msgstr "impossible d'escriure lo depaus de PIN : {}"
 
 msgid "en çok {} giriş PIN'i"
-msgstr "at most {} login PINs"
+msgstr "{} PIN de connexion al mai"
 
 msgid "geçersiz kimlik"
-msgstr "invalid id"
+msgstr "identificant invalid"
 
 msgid "geçersiz öğretmen adı"
-msgstr "invalid teacher name"
+msgstr "nom de professor invalid"
 
 msgid "geçersiz PIN özeti"
-msgstr "invalid PIN digest"
+msgstr "emprenta de PIN invalida"
 
 msgid "bu makinede {} hesabı yok"
-msgstr "there is no account {} on this machine"
+msgstr "pas de compte {} sus aquesta maquina"
 
 msgid "{} bu makinede yönetici; yönetici hesaplarında PIN ile giriş yok"
-msgstr "{} is an administrator on this machine; administrators can't log in with a PIN"
+msgstr "{} es administrator sus aquesta maquina ; pas de connexion per PIN pels comptes d'administrator"
 
 msgid "Wayland soketi bulunamadı"
-msgstr "Wayland socket not found"
+msgstr "connector Wayland pas trobat"
 
 msgid "grim çalıştırılamadı: {}"
-msgstr "could not run grim: {}"
+msgstr "impossible d'executar grim : {}"
 
 msgid "PPM başlığı eksik"
-msgstr "PPM header missing"
+msgstr "entèsta PPM mancanta"
 
 msgid "PPM değil (P6 bekleniyordu)"
-msgstr "not a PPM (P6 expected)"
+msgstr "es pas un PPM (P6 esperat)"
 
 msgid "PPM başlığı bozuk"
-msgstr "the PPM header is damaged"
+msgstr "entèsta PPM corrompuda"
 
 msgid "PPM kısa: {} / {} bayt"
-msgstr "PPM too short: {} / {} bytes"
+msgstr "PPM incomplet : {} / {} octets"
 
 msgid "sunucunun CA parmak izi katılım koduyla eşleşmiyor"
-msgstr "the server's CA fingerprint doesn't match the enrolment code"
+msgstr "l'emprenta de la CA del servidor correspond pas al còdi d'adesion"
 
 msgid "geçersiz sunucu adı: {}"
-msgstr "invalid server name: {}"
+msgstr "nom de servidor invalid : {}"
 
 msgid "özel anahtar okunamadı"
-msgstr "could not read the private key"
+msgstr "impossible de legir la clau privada"
 
 msgid "{}: bağlantı zaman aşımı"
-msgstr "{}: connection timed out"
+msgstr "{} : relambi de connexion passat"
 
 msgid "IP adresi 192.168.1.50/24 biçiminde olmalı (ağ öneki 8–32)"
-msgstr "the IP address must look like 192.168.1.50/24 (prefix 8–32)"
+msgstr "l'adreça IP deu aver la forma 192.168.1.50/24 (prefix de ret 8–32)"
 
 msgid "IP adresi ağın kendi adresi ya da yayın adresi olamaz"
-msgstr "the IP address can't be the network's own address or the broadcast address"
+msgstr "l'adreça IP pòt pas èsser la de la ret ni la de difusion"
 
 msgid "ağ geçidi geçersiz"
-msgstr "invalid gateway"
+msgstr "palanca invalida"
 
 msgid "ağ geçidi IP adresiyle aynı ağda olmalı"
-msgstr "the gateway must be on the same network as the IP address"
+msgstr "la palanca deu èsser dins la meteissa ret que l'adreça IP"
 
 msgid "ağ geçidi bilgisayarın kendi adresi olamaz"
-msgstr "the gateway can't be the computer's own address"
+msgstr "la palanca pòt pas èsser l'adreça de l'ordinator meteis"
 
 msgid "en çok 3 DNS sunucusu"
-msgstr "at most 3 DNS servers"
+msgstr "3 servidors DNS al mai"
 
 msgid "DNS sunucusu geçersiz: {}"
-msgstr "invalid DNS server: {}"
+msgstr "servidor DNS invalid : {}"
 
 msgid "çerçeve çok büyük"
-msgstr "the frame is too large"
+msgstr "trama tròp granda"
 
 msgid "çerçeve sınırı aşıldı"
-msgstr "frame limit exceeded"
+msgstr "limit de trama passat"
 
 msgid "yönetici adı küçük harf/rakam/-/_ olmalı, harfle başlamalı (en fazla 32)"
-msgstr "the administrator name must be lowercase letters/digits/-/_ and start with a letter (at most 32)"
+msgstr "lo nom d'administrator deu èsser en minusculas/chifras/-/_ e començar per una letra (32 al mai)"
 
 msgid "parola en az 12 karakter olmalı"
-msgstr "the password must have at least 12 characters"
+msgstr "lo senhal deu aver 12 caractèrs al mens"
 
 msgid "kod 6 haneli olmalı"
-msgstr "the code must have 6 digits"
+msgstr "lo còdi deu aver 6 chifras"
 
 msgid "kod tutmadı ya da QR'ın süresi doldu"
-msgstr "the code didn't match or the QR has expired"
+msgstr "còdi incorrècte o QR expirat"
 
 msgid "Çok fazla hatalı deneme. 15 dakika sonra tekrar deneyin."
-msgstr "Too many failed attempts. Try again in 15 minutes."
+msgstr "Tròp d'ensages falhits. Tornatz ensajar dins 15 minutas."
 
 msgid "kurulum zaten tamamlanmış; giriş yapın"
-msgstr "setup is already complete; log in"
+msgstr "configuracion ja acabada ; connectatz-vos"
 
 msgid "Kurulum bağlantısı geçersiz. Paket kurulumunun yazdığı bağlantıyı kullanın (sudo cat /var/lib/uzakyonetim-sunucu/kurulum-jetonu)."
-msgstr "The setup link is invalid. Use the link printed by the package installation (sudo cat /var/lib/uzakyonetim-sunucu/kurulum-jetonu)."
+msgstr "Ligam de configuracion invalid. Utilizatz lo ligam afichat per l'installacion del paquet (sudo cat /var/lib/uzakyonetim-sunucu/kurulum-jetonu)."
 
 msgid "{} zaten yönetici"
-msgstr "{} is already an administrator"
+msgstr "{} es ja administrator"
 
 msgid "kendi hesabınızı silemezsiniz"
-msgstr "you can't delete your own account"
+msgstr "podètz pas suprimir vòstre pròpri compte"
 
 msgid "son yönetici silinemez"
-msgstr "the last administrator can't be deleted"
+msgstr "lo darrièr administrator se pòt pas suprimir"
 
 msgid "yönetici bulunamadı"
-msgstr "administrator not found"
+msgstr "administrator pas trobat"
 
 msgid "geçersiz makine kimliği"
-msgstr "invalid machine id"
+msgstr "identificant de maquina invalid"
 
 msgid "kullanıcı adı küçük harf/rakam/-/_ olmalı, harfle başlamalı (en fazla 32)"
-msgstr "the user name must be lowercase letters/digits/-/_ and start with a letter (at most 32)"
+msgstr "lo nom d'utilizaire deu èsser en minusculas/chifras/-/_ e començar per una letra (32 al mai)"
 
 msgid "görüntü yok"
-msgstr "no image"
+msgstr "pas d'imatge"
 
 msgid "bilgisayar adı 1–63 karakter olmalı: İngilizce harf, rakam ve '-'; '-' ile başlayıp bitemez, Türkçe harf, boşluk ve nokta olmaz"
-msgstr "a computer name must have 1–63 characters: English letters, digits and '-'; it can't start or end with '-', no spaces or dots"
+msgstr "lo nom de l'ordinator deu aver 1–63 caractèrs : letras anglesas, chifras e '-' ; pòt pas començar ni acabar per '-', sens letras turcas, espacis o punts"
 
 msgid "makine bulunamadı"
-msgstr "machine not found"
+msgstr "maquina pas trobada"
 
 msgid "bu makine ad değiştirmeyi desteklemiyor (eski ajan ya da yerel politika kapalı)"
-msgstr "this machine doesn't support renaming (old agent or local policy off)"
+msgstr "aquesta maquina pren pas en carga lo cambiament de nom (agent ancian o desactivat per la politica locala)"
 
 msgid "bu makine ağ ayarını desteklemiyor (eski ajan ya da yerel politika kapalı)"
-msgstr "this machine doesn't support network settings (old agent or local policy off)"
+msgstr "aquesta maquina pren pas en carga lo paramètre de ret (agent ancian o desactivat per la politica locala)"
 
 msgid "{}: statik {}, ağ geçidi {}, DNS {}"
-msgstr "{}: static {}, gateway {}, DNS {}"
+msgstr "{} : fixa {}, palanca {}, DNS {}"
 
 msgid "bu makinede Kargu yok ya da ajan Kargu desteği olmayan eski bir sürüm"
-msgstr "this machine has no Kargu, or its agent is an old version without Kargu support"
+msgstr "i a pas Kargu sus aquesta maquina o l'agent es una version anciana sens Kargu"
 
 msgid "bu makinede Kargu bağımsız çalışıyor; yerel yönetici 'Olayları sunucuya gönder'i açmalı"
-msgstr "Kargu works standalone on this machine; the local administrator must turn on 'Send events to the server'"
+msgstr "Kargu es independent sus aquesta maquina ; l'administrator local deu activar 'Mandar los eveniments al servidor'"
 
 msgid "geçersiz PIN kimliği"
-msgstr "invalid PIN id"
+msgstr "identificant de PIN invalid"
 
 msgid "öğretmen adı 1–64 karakter olmalı"
-msgstr "the teacher's name must have 1–64 characters"
+msgstr "lo nom del professor deu aver 1–64 caractèrs"
 
 msgid "PIN 6–8 rakam olmalı"
-msgstr "the PIN must have 6–8 digits"
+msgstr "lo PIN deu aver 6–8 chifras"
 
 msgid "PIN bulunamadı (silinmiş olabilir)"
-msgstr "PIN not found (it may have been deleted)"
+msgstr "PIN pas trobat (benlèu suprimit)"
 
 msgid "yeni öğretmen için PIN gerekli"
-msgstr "a new teacher needs a PIN"
+msgstr "cal un PIN per un professor novèl"
 
 msgid "filoda en çok {} giriş PIN'i olabilir"
-msgstr "a fleet can have at most {} login PINs"
+msgstr "la flòta pòt aver {} PIN de connexion al mai"
 
 msgid "{} hesabında \"{}\" adlı bir PIN zaten var"
-msgstr "the account {} already has a PIN named \"{}\""
+msgstr "lo compte {} a ja un PIN nomenat \"{}\""
 
 msgid "bu PIN bu hesapta başka bir öğretmende kullanılıyor; başka bir PIN seçin"
-msgstr "another teacher uses this PIN for this account; choose another PIN"
+msgstr "aqueste PIN es utilizat per un autre professor dins aqueste compte ; causissètz-ne un autre"
 
 msgid "bu PIN yeni hesapta başka bir öğretmende kullanılıyor"
-msgstr "another teacher uses this PIN for the new account"
+msgstr "aqueste PIN es utilizat per un autre professor dins lo compte novèl"
 
 msgid "Uzak Yönetim CA"
-msgstr "Remote Management CA"
+msgstr "CA Gestion a distància"
 
 msgid "ca.key: {} — önce `kurulum`"
-msgstr "ca.key: {} — run `kurulum` first"
+msgstr "ca.key : {} — d'en primièr `kurulum`"
 
 msgid "geçersiz ad: {}"
-msgstr "invalid name: {}"
-
-msgid "düşük"
-msgstr "low"
-
-msgid "yüksek"
-msgstr "high"
+msgstr "nom invalid : {}"
 
 msgid "kapandı"
-msgstr "closed"
+msgstr "tampat"
 
 msgid "Ayşe"
 msgstr "Ayşe"
 
 msgid "makine şu an çevrimdışı"
-msgstr "the machine is offline now"
+msgstr "la maquina es fòra linha ara"
 
 msgid "bağlantı koptu"
-msgstr "the connection was lost"
+msgstr "connexion copada"
 
 msgid "makine zamanında yanıt vermedi"
-msgstr "the machine did not answer in time"
+msgstr "la maquina a pas respondut a temps"
 
 msgid "ilk çerçeve gelmedi"
-msgstr "the first frame did not arrive"
+msgstr "lo primièr imatge es pas arribat"
 
 msgid "bağlantı kapandı"
-msgstr "the connection was closed"
+msgstr "connexion tampada"
 
 msgid "tanınmayan ya da iptal edilmiş sertifika"
-msgstr "unknown or revoked certificate"
+msgstr "certificat desconegut o revocat"
 
 msgid "katılım kodu geçersiz, kullanılmış ya da süresi dolmuş"
-msgstr "the enrolment code is invalid, used or expired"
+msgstr "còdi d'adesion invalid, ja utilizat o expirat"
 
 msgid "makine bu arada filodan çıkarıldı"
-msgstr "the machine was removed from the fleet meanwhile"
+msgstr "entretemps la maquina es estada levada de la flòta"
 
 msgid "bağlantı sunucu tarafından kesildi"
-msgstr "the server closed the connection"
+msgstr "connexion copada pel servidor"
 
 msgid "ajan sessiz kaldı"
-msgstr "the agent stayed silent"
+msgstr "l'agent es demorat mut"
 
 msgid "makine filoda değil"
-msgstr "the machine is not in the fleet"
+msgstr "la maquina es pas dins la flòta"
 
 msgid "JPEG değil"
-msgstr "not a JPEG"
+msgstr "es pas un JPEG"
 
 msgid "en az bir --adres gerekli (ajanların sunucuya ulaşacağı ad ya da IP)"
-msgstr "at least one --adres is needed (the name or IP the agents reach the server at)"
+msgstr "cal al mens un --adres (nom o IP ont los agents atenheràn lo servidor)"
 
 msgid "yönetici adı gerekli"
-msgstr "an administrator name is needed"
+msgstr "cal un nom d'administrator"
 
 msgid "yönetici adı küçük harf/rakam/-/_ olmalı"
-msgstr "the administrator name must be lowercase letters/digits/-/_"
+msgstr "lo nom d'administrator deu èsser en minusculas/chifras/-/_"
 
 msgid "etkileşimli terminal gerekli"
-msgstr "an interactive terminal is needed"
+msgstr "cal un terminal interactiu"
 
 msgid "parolalar eşleşmiyor"
-msgstr "the passwords do not match"
+msgstr "los senhals correspondon pas"
 
 msgid "3 hatalı deneme; yönetici eklenmedi"
-msgstr "3 failed attempts; no administrator was added"
+msgstr "3 ensages falhits ; administrator pas apondut"
 
 msgid "ayar.json: {} — önce `kurulum`"
-msgstr "ayar.json: {} — run `kurulum` first"
+msgstr "ayar.json : {} — d'en primièr `kurulum`"
 
 msgid "oturum açılmamış"
-msgstr "not logged in"
+msgstr "session pas dobèrta"
 
 msgid "CSRF doğrulaması başarısız"
-msgstr "CSRF check failed"
+msgstr "la verificacion CSRF a fracassat"
 
 msgid "Sunucu meşgul, birkaç saniye sonra tekrar deneyin."
-msgstr "The server is busy, try again in a few seconds."
+msgstr "Servidor ocupat, tornatz ensajar dins qualques segondas."
 
 msgid "Kullanıcı adı, parola ya da Bacak Onay kodu hatalı."
-msgstr "Wrong user name, password or Bacak Onay code."
+msgstr "Nom d'utilizaire, senhal o còdi Bacak Onay incorrècte."
 
 msgid "yeni parola en az 12 karakter olmalı"
-msgstr "the new password must have at least 12 characters"
+msgstr "lo senhal novèl deu aver 12 caractèrs al mens"
 
 msgid "Kullanıcı adı ya da Bacak Onay kodu hatalı."
-msgstr "Wrong user name or Bacak Onay code."
+msgstr "Nom d'utilizaire o còdi Bacak Onay incorrècte."
 
 msgid "aralık 0 (kapalı) ya da 10–3600 sn olmalı"
-msgstr "the interval must be 0 (off) or 10–3600 s"
+msgstr "l'interval deu èsser 0 (desactivat) o 10–3600 s"
 
 msgid "geçici bir dizinden (/tmp, /dev/shm, /var/tmp) çalışıyor; kötü amaçlı yazılımın tipik yeri"
-msgstr "runs from a temporary folder (/tmp, /dev/shm, /var/tmp); a typical place for malware"
+msgstr "s'executa d'un dossièr temporari (/tmp, /dev/shm, /var/tmp) ; luòc tipic dels logicials malvolents"
 
 msgid "çalışan dosya diskten silinmiş; iz gizleme belirtisi"
-msgstr "the running file was deleted from disk; a sign of covering tracks"
+msgstr "lo fichièr en execucion es estat escafat del disc ; signe d'escafament de traças"
 
 msgid "İndirilenler dizininden geliyor"
-msgstr "comes from the Downloads folder"
+msgstr "ven del dossièr Telecargaments"
 
 msgid "root yetkisiyle çalışıyor"
-msgstr "runs as root"
+msgstr "s'executa amb los dreches root"
 
 msgid "tüm ağ arayüzlerinde (0.0.0.0/::) dinliyor; ağdaki herkes ulaşabilir"
-msgstr "listens on all network interfaces (0.0.0.0/::); anyone on the network can reach it"
+msgstr "escota sus totas las interfàcias de ret (0.0.0.0/::) ; tota la ret i pòt accedir"
 
 msgid "genel internetteki bir adrese gidiyor"
-msgstr "goes to an address on the public internet"
+msgstr "va cap a una adreça de l'Internet public"
 
 msgid "olağan dışı bir uzak porta bağlanıyor"
-msgstr "connects to an unusual remote port"
+msgstr "se connecta a un pòrt distant pas costumièr"
 
 msgid "bu süreç daha önce dış bağlantı kurmamıştı"
-msgstr "this process had never made an outside connection before"
+msgstr "aqueste processus aviá pas jamai fach de connexion extèrna"
 
 msgid "bir kabuğun girdi/çıktısı doğrudan ağ soketine bağlı; ters kabuk belirtisi"
-msgstr "a shell's input/output is tied directly to a network socket; a sign of a reverse shell"
+msgstr "la dintrada/sortida d'un shell es ligada dirèctament a un connector de ret ; signe de shell invèrs"
 
 msgid "sürecin girdisi ve çıktısı doğrudan ağ soketine bağlı; uzaktan komut kanalı olabilir"
-msgstr "the process's input and output are tied directly to a network socket; may be a remote command channel"
+msgstr "la dintrada e la sortida del processus son ligadas dirèctament a un connector de ret ; pòt èsser un canal de comanda a distància"
 
 msgid "kabuk ya da betik yorumlayıcısı"
-msgstr "shell or script interpreter"
+msgstr "shell o interpretador d'escripts"
 
 msgid "internetten indirilen kod doğrudan kabuğa veriliyor (curl|sh)"
-msgstr "code downloaded from the internet is piped straight to a shell (curl|sh)"
+msgstr "lo còdi telecargat d'Internet es passat dirèctament al shell (curl|sh)"
 
 msgid "gizlenmiş (base64/hex) yük çözülüp çalıştırılıyor"
-msgstr "a hidden (base64/hex) payload is decoded and run"
+msgstr "una carga amagada (base64/hex) es descodada e executada"
 
 msgid "/dev/tcp ile ağ bağlantısı; ters kabuk kalıbı"
-msgstr "network connection through /dev/tcp; a reverse shell pattern"
+msgstr "connexion de ret per /dev/tcp ; motiu de shell invèrs"
 
 msgid "bilinen ters kabuk kalıbı (nc -e, socat exec, dup2+pty)"
-msgstr "known reverse shell pattern (nc -e, socat exec, dup2+pty)"
+msgstr "motiu conegut de shell invèrs (nc -e, socat exec, dup2+pty)"
 
 msgid "içerik gizlenmiş/karartılmış"
-msgstr "the content is hidden/obfuscated"
+msgstr "contengut amagat/ofuscat"
 
 msgid "yetki yükseltme denemesi (setuid, sudoers, shadow)"
-msgstr "privilege escalation attempt (setuid, sudoers, shadow)"
+msgstr "ensag d'elevacion de dreches (setuid, sudoers, shadow)"
 
 msgid "kalıcılık kurmaya çalışıyor (cron, systemd, autostart, ssh anahtarı)"
-msgstr "tries to make itself persistent (cron, systemd, autostart, ssh key)"
+msgstr "ensaja de s'installar durablament (cron, systemd, autostart, clau ssh)"
 
 msgid "/etc/ld.so.preload'a dokunuyor; tüm süreçlere kod enjekte edilebilir"
-msgstr "touches /etc/ld.so.preload; code can be injected into every process"
+msgstr "tòca /etc/ld.so.preload ; se pòt injectar de còdi dins totes los processus"
 
 msgid "LD_PRELOAD ile kitaplık enjeksiyonu"
-msgstr "library injection with LD_PRELOAD"
+msgstr "injeccion de bibliotèca per LD_PRELOAD"
 
 msgid "günlük/geçmiş silerek iz gizliyor"
-msgstr "covers its tracks by deleting logs/history"
+msgstr "escafa sas traças en suprimissent jornals/istoric"
 
 msgid "güvenlik denetimlerini kapatmaya çalışıyor"
-msgstr "tries to turn off security controls"
+msgstr "ensaja de desactivar los contraròtles de seguretat"
 
 msgid "çekirdek modülü yüklüyor"
-msgstr "loads a kernel module"
+msgstr "carga un modul del nuclèu"
 
 msgid "kripto para madencisi izleri"
-msgstr "signs of a cryptocurrency miner"
+msgstr "traças d'un minaire de criptomonedas"
 
 msgid "kurulum paketi/çalıştırılabilir paket"
-msgstr "installer/executable package"
+msgstr "paquet d'installacion/paquet executable"
 
 msgid "çalıştırma izni verilmiş"
-msgstr "execute permission granted"
+msgstr "rendut executable"
 
 msgid "derlenmiş Linux ikilisi"
-msgstr "compiled Linux binary"
+msgstr "binari Linux compilat"
 
 msgid "uzantısı belge/resim gibi görünüyor ama içi çalıştırılabilir"
-msgstr "the extension looks like a document/picture but it is executable inside"
+msgstr "l'extension sembla d'un document/imatge mas lo contengut es executable"
 
 msgid "web tarayıcısı bir kabuk/indirici başlattı"
-msgstr "the web browser started a shell/downloader"
+msgstr "lo navigador web a aviat un shell/un telecargador"
 
 msgid "başka bir süreç tarayıcı profiline (parolalar, çerezler) erişiyor"
-msgstr "another process is accessing the browser profile (passwords, cookies)"
+msgstr "un autre processus accedís al perfil del navigador (senhals, cookies)"
 
 msgid "tarayıcı eklenti dizini değişti"
-msgstr "the browser extension folder changed"
+msgstr "lo dossièr de las extensions del navigador a cambiat"
 
 msgid "klavye/fare (HID) sınıfı; tuş vuruşu enjekte edebilir (BadUSB)"
-msgstr "keyboard/mouse (HID) class; can inject keystrokes (BadUSB)"
+msgstr "classa clavièr/mirga (HID) ; pòt injectar de picadas (BadUSB)"
 
 msgid "aynı cihaz hem klavye hem depolama gibi davranıyor"
-msgstr "the same device acts as both a keyboard and storage"
+msgstr "lo meteis aparelh se compòrta coma clavièr e coma estocatge"
 
 msgid "yığın depolama cihazı"
-msgstr "mass storage device"
+msgstr "periferic d'estocatge de massa"
 
 msgid "yeni ağ adaptörü; trafik başka yoldan çıkabilir"
-msgstr "new network adapter; traffic may take another route"
+msgstr "adaptador de ret novèl ; lo trafic pòt sortir per un autre camin"
 
 msgid "Thunderbolt/PCI cihazı; doğrudan bellek erişimi (DMA) yapabilir"
-msgstr "Thunderbolt/PCI device; capable of direct memory access (DMA)"
+msgstr "aparelh Thunderbolt/PCI ; pòt accedir dirèctament a la memòria (DMA)"
 
 msgid "onaylı cihazlar listesinde değil"
-msgstr "not on the approved devices list"
+msgstr "es pas dins la lista dels aparelhs aprovats"
 
 msgid "politika gereği yetkisiz bırakıldı"
-msgstr "left unauthorised by policy"
+msgstr "daissat sens autorizacion segon la politica"
 
 msgid "Kargu'nun kendisini hedefliyor"
-msgstr "targets Kargu itself"
+msgstr "visa Kargu meteis"
 
 msgid "bilinen bir hata ayıklayıcı"
-msgstr "a known debugger"
+msgstr "un desbugador conegut"
 
 msgid "yalnız kendi alt sürecini izliyor"
-msgstr "only watches its own child process"
+msgstr "susvelha sonque son pròpri processus filh"
 
 msgid "başka bir kullanıcının sürecine dokunuyor"
-msgstr "touches another user's process"
+msgstr "tòca lo processus d'un autre utilizaire"
 
 msgid "sistem çözümleyicisini atlayarak DNS sorgusu"
-msgstr "DNS query bypassing the system resolver"
+msgstr "requèsta DNS que contorna lo resolveire del sistèma"
 
 msgid "giden trafik birden arttı"
-msgstr "outgoing traffic rose suddenly"
+msgstr "lo trafic sortent a aumentat d'un còp"
 
 msgid "güvenli bir ayar zayıflatıldı"
-msgstr "a security setting was weakened"
+msgstr "un paramètre segur es estat aflaquit"
 
 msgid "Kargu dosyaları değiştirildi"
-msgstr "Kargu files were modified"
+msgstr "los fichièrs de Kargu son estats modificats"
 
 msgid "izin listesinde"
-msgstr "on the allow list"
+msgstr "dins la lista autorizada"
 
 msgid "gösterdiği yol gerçekte çalışan dosya değil; süreç kendi bağlama ad alanında başka bir dosyayı o yola bağlamış (kimlik gizleme)"
-msgstr "the path it shows is not the file actually running; the process bound another file to that path in its own mount namespace (identity hiding)"
+msgstr "lo camin afichat es pas lo fichièr que s'executa vertadièrament ; lo processus a montat un autre fichièr sus aqueste camin dins son espaci de montatge (amagament d'identitat)"
 
 msgid "diske yazılmadan bellekten (memfd) çalıştırılıyor; dosyasız kötü amaçlı yazılım tekniği"
-msgstr "runs from memory (memfd) without being written to disk; a fileless malware technique"
+msgstr "executat de la memòria (memfd) sens èsser escrich sul disc ; tecnica de logicial malvolent sens fichièr"
 
 msgid "çekirdek olay kuyruğu taştı; bu sırada oluşan dosya/süreç olayları kaçırılmış olabilir"
-msgstr "the kernel event queue overflowed; file/process events may have been missed meanwhile"
+msgstr "la fila d'eveniments del nuclèu a desbordat ; d'eveniments de fichièrs/processus an pogut èsser mancats"
 
 msgid "bilinmeyen süreç"
-msgstr "unknown process"
+msgstr "processus desconegut"
 
 msgid "{}{} yeni bir port dinlemeye açtı: {}"
-msgstr "{}{} started listening on a new port: {}"
+msgstr "{}{} a dobèrt un pòrt novèl en escota : {}"
 
 msgid "{}{} dışarıya bağlandı: {}"
-msgstr "{}{} connected to the outside: {}"
+msgstr "{}{} s'es connectat cap a l'exterior : {}"
 
 msgid "Olası ters kabuk: {}{} → {}"
-msgstr "Possible reverse shell: {}{} → {}"
+msgstr "Shell invèrs possible : {}{} → {}"
 
 msgid "Giden trafik ani yükseldi: {} ({})"
-msgstr "Outgoing traffic spiked: {} ({})"
+msgstr "Aumentacion subta del trafic sortent : {} ({})"
 
 msgid "tüm arayüzler"
-msgstr "all interfaces"
+msgstr "totas las interfàcias"
 
 msgid "{}{} sistem dışı bir DNS sunucusuna soruyor: {}"
-msgstr "{}{} is asking a non-system DNS server: {}"
+msgstr "{}{} interròga un servidor DNS fòra del sistèma : {}"
 
 msgid "Yeni cihaz takıldı: {} ({})"
-msgstr "New device attached: {} ({})"
+msgstr "Aparelh novèl connectat : {} ({})"
 
 msgid "adsız cihaz"
-msgstr "unnamed device"
+msgstr "aparelh sens nom"
 
 msgid "Cihaz çıkarıldı: {}"
-msgstr "Device removed: {}"
+msgstr "Aparelh levat : {}"
 
 msgid "Şüpheli çalıştırma: {}{}"
-msgstr "Suspicious execution: {}{}"
+msgstr "Execucion sospècha : {}{}"
 
 msgid "Çekirdek modülü yüklendi/yükleniyor: {}"
-msgstr "Kernel module loaded/loading: {}"
+msgstr "Modul del nuclèu cargat/en cargament : {}"
 
 msgid "{} başka bir sürece bağlandı (ptrace): {}"
-msgstr "{} attached to another process (ptrace): {}"
+msgstr "{} s'es estacat a un autre processus (ptrace) : {}"
 
 msgid "bir süreç"
-msgstr "a process"
+msgstr "un processus"
 
 msgid "Kitaplık enjeksiyonu (LD_PRELOAD): {}{}"
-msgstr "Library injection (LD_PRELOAD): {}{}"
+msgstr "Injeccion de bibliotèca (LD_PRELOAD) : {}{}"
 
 msgid "Riskli dosya oluştu: {}"
-msgstr "Risky file created: {}"
+msgstr "Fichièr de risc creat : {}"
 
 msgid "Tarayıcı riski: {}"
-msgstr "Browser risk: {}"
+msgstr "Risc del navigador : {}"
 
 msgid "Çalıştırma engellendi: {}"
-msgstr "Execution blocked: {}"
+msgstr "Execucion empachada : {}"
 
 msgid "Sistem sertliği zayıf: {}"
-msgstr "System hardening is weak: {}"
+msgstr "Enduriment del sistèma feble : {}"
 
 msgid "Süreci sonlandır (port kapanır)"
-msgstr "End the process (closes the port)"
+msgstr "Acabar lo processus (lo pòrt se tampa)"
 
 msgid "Süreci sonlandır (bağlantı kopar)"
-msgstr "End the process (drops the connection)"
+msgstr "Acabar lo processus (la connexion se copa)"
 
 msgid "Tanıdık ve beklenen ise izin listesine ekle"
-msgstr "If it is familiar and expected, add it to the allow list"
+msgstr "S'es conegut e esperat, l'apondre a la lista autorizada"
 
 msgid "Süreci hemen sonlandır"
-msgstr "End the process at once"
+msgstr "Acabar lo processus sul pic"
 
 msgid "Dosyayı karantinaya al"
-msgstr "Quarantine the file"
+msgstr "Metre lo fichièr en quarantena"
 
 msgid "Dosyayı karantinaya al (çalıştırılamaz hale gelir)"
-msgstr "Quarantine the file (it can no longer be run)"
+msgstr "Metre lo fichièr en quarantena (se pòt pas mai executar)"
 
 msgid "Güvendiğiniz bir dosyaysa izin ver"
-msgstr "Allow it if it is a file you trust"
+msgstr "Autorizar se fisatz lo fichièr"
 
 msgid "Cihazı tanıyorsanız etkinleştir"
-msgstr "Enable the device if you recognise it"
+msgstr "Activar l'aparelh se lo coneissètz"
 
 msgid "Cihazı devre dışı bırak"
-msgstr "Disable the device"
+msgstr "Desactivar l'aparelh"
 
 msgid "Bu cihaza kalıcı olarak güven"
-msgstr "Trust this device permanently"
+msgstr "Totjorn fisar aqueste aparelh"
 
 msgid "Önerilen sertlik profilini uygula (kargu sertlestir)"
-msgstr "Apply the recommended hardening profile (kargu sertlestir)"
+msgstr "Aplicar lo perfil d'enduriment conselhat (kargu sertlestir)"
 
 msgid "`kargu portlar` ile en çok bağlantısı olan süreci bulun"
-msgstr "Find the process with the most connections with `kargu portlar`"
+msgstr "Trobatz amb `kargu portlar` lo processus qu'a mai de connexions"
 
 msgid "`modinfo` ile modülün kaynağını doğrulayın; tanımıyorsanız yeniden başlatın"
-msgstr "Check where the module comes from with `modinfo`; restart if you don't recognise it"
+msgstr "Verificatz l'origina del modul amb `modinfo` ; se lo coneissètz pas, reaviatz"
 
 msgid "Kargu dosyalarını paket sürümüyle karşılaştırın ({})"
-msgstr "Compare the Kargu files with the package version ({})"
+msgstr "Comparatz los fichièrs de Kargu amb la version del paquet ({})"
 
 msgid "Süreç ağacını ve dosyanın kaynağını inceleyin"
-msgstr "Examine the process tree and the origin of the file"
+msgstr "Examinatz l'arbre dels processus e l'origina del fichièr"
 
 msgid "Yeni dinlenen port saldırı yüzeyini büyütür; beklemediğiniz bir servisse arka kapı olabilir."
-msgstr "A new listening port widens the attack surface; if you didn't expect the service it may be a back door."
+msgstr "Un pòrt novèl en escota alarga la superfícia d'ataca ; s'esperàvetz pas lo servici, pòt èsser una pòrta de darrièr."
 
 msgid "Daha önce görülmemiş bir dış bağlantı; veri sızdırma ya da komuta sunucusu olabilir."
-msgstr "An outside connection never seen before; it may be data leakage or a command server."
+msgstr "Connexion extèrna jamai vista ; pòt èsser una fugida de donadas o un servidor de comanda."
 
 msgid "Ani giden trafik büyük bir veri sızdırmasının belirtisi olabilir."
-msgstr "Sudden outgoing traffic may be a sign of a large data leak."
+msgstr "Un trafic sortent subte pòt indicar una granda fugida de donadas."
 
 msgid "Sistem çözümleyicisini atlayan DNS, DNS tüneli ya da filtre atlatma olabilir."
-msgstr "DNS that bypasses the system resolver may be a DNS tunnel or an attempt to get around filtering."
+msgstr "Un DNS que contorna lo resolveire del sistèma pòt èsser un tunèl DNS o un contornament de filtre."
 
 msgid "Tanınmayan donanım kötü amaçlı (BadUSB, ağ adaptörü) olabilir."
-msgstr "Unknown hardware may be malicious (BadUSB, network adapter)."
+msgstr "Un material desconegut pòt èsser malvolent (BadUSB, adaptador de ret)."
 
 msgid "Bilgi amaçlı."
-msgstr "For information."
+msgstr "A títol d'informacion."
 
 msgid "Çekirdek modülleri tam yetkiyle çalışır; rootkit'ler bu yolla yüklenir."
-msgstr "Kernel modules run with full privileges; rootkits are loaded this way."
+msgstr "Los moduls del nuclèu s'executan amb totes los dreches ; los rootkits se cargan atal."
 
 msgid "ptrace ile başka sürecin belleği okunup kod enjekte edilebilir."
-msgstr "With ptrace another process's memory can be read and code injected."
+msgstr "Amb ptrace se pòt legir la memòria d'un autre processus e i injectar de còdi."
 
 msgid "LD_PRELOAD ile programlara gizlice kod yüklenebilir."
-msgstr "With LD_PRELOAD code can be loaded secretly into programs."
+msgstr "Amb LD_PRELOAD se pòt cargar de còdi dins los programas d'amagat."
 
 msgid "Önerilen çekirdek güvenlik ayarlarından sapma istismarı kolaylaştırır."
-msgstr "Departing from the recommended kernel security settings makes exploitation easier."
+msgstr "S'alunhar dels paramètres de seguretat conselhats del nuclèu facilita los atacs."
 
 msgid "Kargu'nun kendi durum bildirimi."
-msgstr "Kargu's own status message."
+msgstr "Messatge d'estat de Kargu meteis."
 
 msgid "Bu davranış bilinen saldırı tekniklerine benziyor."
-msgstr "This behaviour resembles known attack techniques."
+msgstr "Aqueste comportament sembla a de tecnicas d'ataca conegudas."
 
 msgid "çekirdek adreslerini gizler (KASLR atlatmayı zorlaştırır)"
-msgstr "hides kernel addresses (makes bypassing KASLR harder)"
+msgstr "amaga las adreças del nuclèu (fa mai dificil de contornar KASLR)"
 
 msgid "dmesg'i yalnız root okur"
-msgstr "only root can read dmesg"
+msgstr "sonque root pòt legir dmesg"
 
 msgid "ayrıcalıksız eBPF kapalı (çok sayıda çekirdek açığının giriş yolu)"
-msgstr "unprivileged eBPF off (the entry point of many kernel vulnerabilities)"
+msgstr "eBPF sens privilègi desactivat (pòrta de dintrada de fòrça falhas del nuclèu)"
 
 msgid "BPF JIT sertleştirme (JIT spraying)"
-msgstr "BPF JIT hardening (JIT spraying)"
+msgstr "enduriment del JIT BPF (JIT spraying)"
 
 msgid "süreçler yalnız kendi çocuklarını ptrace edebilir"
-msgstr "processes can only ptrace their own children"
+msgstr "los processus pòdon utilizar ptrace sonque sus lors enfants"
 
 msgid "perf olaylarını ayrıcalıksızlara kapatır"
-msgstr "closes perf events to unprivileged users"
+msgstr "tampa los eveniments perf als utilizaires sens privilègi"
 
 msgid "çalışırken başka çekirdek yüklenemez (yeniden başlatana dek geri alınamaz)"
-msgstr "another kernel can't be loaded while running (can't be undone until restart)"
+msgstr "se pòt pas cargar un autre nuclèu en marcha (irreversible fins a la reaviada)"
 
 msgid "tty hat disiplini modüllerinin otomatik yüklenmesini kapatır"
-msgstr "turns off automatic loading of tty line discipline modules"
+msgstr "desactiva lo cargament automatic dels moduls de disciplina de linha tty"
 
 msgid "yapışkan dizinlerde sembolik bağ saldırılarına karşı"
-msgstr "against symbolic link attacks in sticky directories"
+msgstr "contra las atacas per ligam simbolic dins los dossièrs sticky"
 
 msgid "sabit bağ saldırılarına karşı"
-msgstr "against hard link attacks"
+msgstr "contra las atacas per ligam fisic"
 
 msgid "/tmp FIFO saldırılarına karşı"
-msgstr "against /tmp FIFO attacks"
+msgstr "contra las atacas FIFO dins /tmp"
 
 msgid "/tmp dosya ele geçirme saldırılarına karşı"
-msgstr "against /tmp file takeover attacks"
+msgstr "contra l'apropriacion de fichièrs dins /tmp"
 
 msgid "setuid programlar bellek dökümü bırakmaz"
-msgstr "setuid programs leave no core dump"
+msgstr "los programas setuid daissan pas d'imatge memòria"
 
 msgid "SYN taşkınına karşı"
-msgstr "against SYN floods"
+msgstr "contra las inondacions SYN"
 
 msgid "sahte kaynak adresli paketleri düşürür"
-msgstr "drops packets with a forged source address"
+msgstr "regeta los paquets amb una adreça font falsificada"
 
 msgid "ICMP yönlendirmeleriyle trafik saptırmaya karşı"
-msgstr "against diverting traffic with ICMP redirects"
+msgstr "contra lo desviament del trafic per redireccions ICMP"
 
 msgid "ICMP yönlendirmeleri (yeni arayüzler)"
-msgstr "ICMP redirects (new interfaces)"
+msgstr "redireccions ICMP (interfàcias novèlas)"
 
 msgid "IPv6 ICMP yönlendirmeleri"
-msgstr "IPv6 ICMP redirects"
+msgstr "redireccions ICMP IPv6"
 
 msgid "yönlendirici değilse ICMP yönlendirmesi göndermez"
-msgstr "sends no ICMP redirects unless it is a router"
+msgstr "manda pas de redireccion ICMP s'es pas un encaminador"
 
 msgid "kaynak yönlendirmeli paketleri reddeder"
-msgstr "rejects source-routed packets"
+msgstr "refusa los paquets amb encaminament per la font"
 
 msgid "smurf saldırılarına karşı"
-msgstr "against smurf attacks"
+msgstr "contra las atacas smurf"
 
 msgid "olanaksız adresli paketleri günlüğe yazar"
-msgstr "logs packets with impossible addresses"
+msgstr "enregistra los paquets amb d'adreças impossiblas"
 
 msgid "{} sertlik ayarı önerilenin altında"
-msgstr "{} hardening settings are below the recommendation"
+msgstr "{} paramètres d'enduriment jos lo nivèl conselhat"
 
 msgid "Çekirdek modülü yüklendi: {}"
-msgstr "Kernel module loaded: {}"
+msgstr "Modul del nuclèu cargat : {}"
 
 msgid "Kargu dosyası değişti: {}"
-msgstr "Kargu file changed: {}"
+msgstr "Fichièr de Kargu modificat : {}"
 
 msgid "Süreç izleme başlatılamadı: {}"
-msgstr "Could not start process monitoring: {}"
+msgstr "Impossible d'aviar la susvelhança dels processus : {}"
 
 msgid "Süreç olayları taştı; çalışan süreçler yeniden taranıyor"
-msgstr "Process events overflowed; rescanning running processes"
+msgstr "Los eveniments de processus an desbordat ; los processus en cors son tornarmai examinats"
 
 msgid "dinamik bağlayıcıyla"
-msgstr "with the dynamic linker"
+msgstr "via l'editor de ligams dinamic"
 
 msgid "{} — {} çalıştırma durduruldu"
-msgstr "{} — {} execution stopped"
+msgstr "{} — execucion de {} arrestada"
 
 msgid "{} çalıştırıldı"
-msgstr "{} was run"
+msgstr "{} executat"
 
 msgid "{} (dönemsel taramada bulundu)"
-msgstr "{} (found in the periodic scan)"
+msgstr "{} (trobat pendent l'analisi periodica)"
 
 msgid "izleme sınırına ulaşıldı"
-msgstr "the watch limit was reached"
+msgstr "limit de susvelhança atengut"
 
 msgid "çekirdek inotify sınırı (fs.inotify.max_user_watches) doldu"
-msgstr "the kernel inotify limit (fs.inotify.max_user_watches) is full"
+msgstr "limit inotify del nuclèu (fs.inotify.max_user_watches) atengut"
 
 msgid "Bazı dizinler izlenemiyor: {}"
-msgstr "Some folders can't be watched: {}"
+msgstr "D'unes dossièrs se pòdon pas susvelhar : {}"
 
 msgid "İndirilenler"
-msgstr "Downloads"
+msgstr "Telecargaments"
 
 msgid "Dosya izleme başlatılamadı"
-msgstr "Could not start file monitoring"
+msgstr "Impossible d'aviar la susvelhança dels fichièrs"
 
 msgid "Dosya olayları taştı; izlenen dizinler yeniden taranıyor"
-msgstr "File events overflowed; rescanning watched folders"
+msgstr "Los eveniments de fichièrs an desbordat ; los dossièrs susvelhats son tornarmai examinats"
 
 msgid "İzlenen dizin kayboldu: {} (yeniden oluşursa izlenir)"
-msgstr "Watched folder disappeared: {} (watched again if recreated)"
+msgstr "Dossièr susvelhat desaparegut : {} (susvelhat se se torna crear)"
 
 msgid "/etc/ld.so.preload değişti"
-msgstr "/etc/ld.so.preload changed"
+msgstr "/etc/ld.so.preload a cambiat"
 
 msgid "tarayıcı"
-msgstr "browser"
+msgstr "navegador"
 
 msgid "{} eklentisi {}: {}"
-msgstr "{} extension {}: {}"
+msgstr "Extension {} {} : {}"
 
 msgid "{} oluştu"
-msgstr "{} created"
+msgstr "{} creat"
 
 msgid "adsız USB cihazı"
-msgstr "unnamed USB device"
+msgstr "Periferic USB sens nom"
 
 msgid "ses"
-msgstr "audio"
+msgstr "àudio"
 
 msgid "iletişim (CDC)"
-msgstr "communication (CDC)"
+msgstr "comunicacion (CDC)"
 
 msgid "HID (klavye/fare)"
-msgstr "HID (keyboard/mouse)"
+msgstr "HID (clavièr/mirga)"
 
 msgid "görüntü"
-msgstr "imaging"
+msgstr "imatge"
 
 msgid "yazıcı"
-msgstr "printer"
+msgstr "imprimenta"
 
 msgid "yığın depolama"
-msgstr "mass storage"
+msgstr "emmagazinatge de massa"
 
 msgid "akıllı kart"
-msgstr "smart card"
+msgstr "carta intelligenta"
 
 msgid "kablosuz denetleyici"
-msgstr "wireless controller"
+msgstr "contraròtle sens fil"
 
 msgid "çok amaçlı"
-msgstr "multi-purpose"
+msgstr "multiusatge"
 
 msgid "uygulamaya özel"
-msgstr "application-specific"
+msgstr "pròpri a l'aplicacion"
 
 msgid "üreticiye özel"
-msgstr "vendor-specific"
+msgstr "pròpri al fabricant"
 
 msgid "diğer"
-msgstr "other"
+msgstr "autre"
 
 msgid "Cihaz izleme başlatılamadı: {}"
-msgstr "Could not start device monitoring: {}"
+msgstr "Impossible d'aviar la susvelhança dels periferics : {}"
 
 msgid "{} (Kargu başlamadan önce takılmış)"
-msgstr "{} (attached before Kargu started)"
+msgstr "{} (connectat abans l'aviada de Kargu)"
 
 msgid "{} çıkarıldı"
-msgstr "{} removed"
+msgstr "{} extrach"
 
 msgid "USB cihazı"
-msgstr "USB device"
+msgstr "Periferic USB"
 
 msgid "Yeni ağ arayüzü: {}"
-msgstr "New network interface: {}"
+msgstr "Interfàcia ret novèla : {}"
 
 msgid "ağ arayüzü {}"
-msgstr "network interface {}"
+msgstr "interfàcia ret {}"
 
 msgid "Yeni {} cihazı"
-msgstr "New {} device"
+msgstr "Periferic novèl : {}"
 
 msgid "{} takıldı"
-msgstr "{} attached"
+msgstr "{} connectat"
 
 msgid "ilk açılışta takılı: {}"
-msgstr "attached at first start: {}"
+msgstr "connectat a la primièra aviada : {}"
 
 msgid "engelle politikasına geçerken takılı: {}"
-msgstr "attached when switching to the blocking policy: {}"
+msgstr "connectat al passatge a la politica de blocatge : {}"
 
 msgid "{} {} portunu dinlemeye açtı"
-msgstr "{} started listening on port {}"
+msgstr "{} escota ara sul pòrt {}"
 
 msgid "{} girdi/çıktısı {} adresine bağlı"
-msgstr "{}: input/output tied to address {}"
+msgstr "L'entrada/sortida de {} es religada a {}"
 
 msgid "{} doğrudan {} DNS sunucusuna soruyor"
-msgstr "{} is asking DNS server {} directly"
+msgstr "{} interròga dirèctament lo servidor DNS {}"
 
 msgid "Giden trafik {} (ortalama {})"
-msgstr "Outgoing traffic {} (average {})"
+msgstr "Trafic sortent {} (mejana {})"
 
 msgid "Çalıştırma denetimi başlatılamadı (engelle politikası etkisiz): {}"
-msgstr "Could not start execution control (the blocking policy has no effect): {}"
+msgstr "Impossible d'aviar lo contraròtle d'execucion (politica de blocatge sens efièch) : {}"
 
 msgid "Çalıştırma denetimi hiçbir dosya sistemine kurulamadı"
-msgstr "Execution control could not be set up on any file system"
+msgstr "Lo contraròtle d'execucion s'es pas pogut installar sus cap de sistèma de fichièrs"
 
 msgid "Çalıştırma denetimi {} dosya sisteminde etkin ({} süperblok, {} bağlama işareti)"
-msgstr "Execution control is active on {} file systems ({} superblocks, {} mount marks)"
+msgstr "Contraròtle d'execucion actiu sus {} sistèmas de fichièrs ({} superblòcs, {} marcas de montatge)"
 
 msgid "Çalıştırma denetimi şu yerlerde yalnız Kargu'nun kendi bağlama ad alanında etkili olabilir: {}"
-msgstr "Execution control may only be effective in Kargu's own mount namespace at: {}"
+msgstr "Lo contraròtle d'execucion agís benlèu sonque dins l'espaci de montatge de Kargu per : {}"
 
 msgid "{} çalıştırılması engellendi"
-msgstr "{}: execution blocked"
+msgstr "Execucion de {} blocada"
 
 msgid "izin listesine eklendi: {}"
-msgstr "added to the allow list: {}"
+msgstr "apondut a la lista autorizada : {}"
 
 msgid "sysctl uygulamak için: sudo kargu sertlestir"
-msgstr "to apply sysctl: sudo kargu sertlestir"
+msgstr "Per aplicar sysctl : sudo kargu sertlestir"
 
 msgid "'incele' elle yapılır"
-msgstr "'incele' is done by hand"
+msgstr "'incele' se fa a la man"
 
 msgid "başlangıç sayı olmalı"
-msgstr "start must be a number"
+msgstr "la debuta deu èsser un nombre"
 
 msgid "pid sayı olmalı"
-msgstr "pid must be a number"
+msgstr "lo pid deu èsser un nombre"
 
 msgid "bu süreç sonlandırılamaz"
-msgstr "this process can't be ended"
+msgstr "aqueste processus se pòt pas acabar"
 
 msgid "süreç yok"
-msgstr "no such process"
+msgstr "lo processus existís pas"
 
 msgid "süreç değişmiş: PID artık başka bir sürece ait; sonlandırılmadı"
-msgstr "the process has changed: the PID now belongs to another process; not ended"
+msgstr "lo processus a cambiat : lo PID aparten ara a un autre ; pas acabat"
 
 msgid "systemd sonlandırılamaz"
-msgstr "systemd can't be ended"
+msgstr "systemd se pòt pas acabar"
 
 msgid "{} (PID {}) sonlandırıldı"
-msgstr "{} (PID {}) ended"
+msgstr "{} (PID {}) acabat"
 
 msgid "{} (PID {}) zorla sonlandırıldı (SIGKILL)"
-msgstr "{} (PID {}) killed (SIGKILL)"
+msgstr "{} (PID {}) acabat de fòrça (SIGKILL)"
 
 msgid "geçersiz USB veri yolu kimliği"
-msgstr "invalid USB bus id"
+msgstr "identificant de bus USB invalid"
 
 msgid "bu portta USB cihazı yok"
-msgstr "there is no USB device on this port"
+msgstr "cap de periferic USB sus aqueste pòrt"
 
 msgid "{} portundaki cihaz değişmiş ({}, {}); olaydaki cihaz değil, işlem yapılmadı"
-msgstr "the device on port {} has changed ({}, {}); it is not the device in the event, nothing was done"
+msgstr "lo periferic del pòrt {} a cambiat ({}, {}) ; es pas lo de l'eveniment, res es pas estat fach"
 
 msgid "etkinleştirildi"
-msgstr "enabled"
+msgstr "activat"
 
 msgid "devre dışı bırakıldı"
-msgstr "disabled"
+msgstr "desactivat"
 
 msgid "yalnız /tmp, /var/tmp, /dev/shm, /run/user, /run/lock ve /home altındaki dosyalar karantinaya alınır (mutlak, '..' içermeyen yol)"
-msgstr "only files under /tmp, /var/tmp, /dev/shm, /run/user, /run/lock and /home are quarantined (absolute path without '..')"
+msgstr "sols los fichièrs jos /tmp, /var/tmp, /dev/shm, /run/user, /run/lock e /home son meses en quarantena (camin absolut sens '..')"
 
 msgid "dosyanın birden çok sabit bağı var; elle inceleyin"
-msgstr "the file has several hard links; examine it by hand"
+msgstr "lo fichièr a mantun ligam dur ; examinatz-lo a la man"
 
 msgid "dosya işlem sırasında değişti; karantina iptal edildi"
-msgstr "the file changed during the operation; quarantine cancelled"
+msgstr "lo fichièr a cambiat pendent l'operacion ; quarantena anullada"
 
 msgid "{} silinemedi: {}"
-msgstr "could not delete {}: {}"
+msgstr "impossible de suprimir {} : {}"
 
 msgid "yetki yok: '{}' grubuna katılın"
-msgstr "not authorised: join the '{}' group"
+msgstr "pas de permission : rejonhètz lo grop '{}'"
 
 msgid "geçersiz JSON"
-msgstr "invalid JSON"
+msgstr "JSON invalid"
 
 msgid "#{} son {} olay arasında yok"
-msgstr "#{} is not among the last {} events"
+msgstr "#{} es pas dins los darrièrs {} eveniments"
 
 msgid "bu işlem için root ya da '{}' grubu gerekli"
-msgstr "this needs root or the '{}' group"
+msgstr "aquò demanda root o lo grop '{}'"
 
 msgid "{} ayar uygulandı, /etc/sysctl.d/99-kargu.conf yazıldı"
-msgstr "{} settings applied, /etc/sysctl.d/99-kargu.conf written"
+msgstr "{} reglatges aplicats, /etc/sysctl.d/99-kargu.conf escrich"
 
 msgid "YZ kapalı (yz_etkin = hayir)"
-msgstr "AI is off (yz_etkin = hayir)"
+msgstr "IA desactivada (yz_etkin = hayir)"
 
 msgid "#{} bulunamadı"
-msgstr "#{} not found"
+msgstr "#{} pas trobat"
 
 msgid "#{} YZ'ye soruldu; yanıt olay akışında güncelleme olarak gelir"
-msgstr "#{} was sent to the AI; the answer arrives as an update in the event stream"
+msgstr "#{} somés a l'IA ; la responsa arribarà coma mesa a jorn dins lo flux d'eveniments"
 
 msgid "analiz hattı hazır değil"
-msgstr "the analysis pipeline is not ready"
+msgstr "la cadena d'analisi es pas prèsta"
 
 msgid "{} = {} kaydedildi; Kargu yeniden başlıyor"
-msgstr "{} = {} saved; Kargu is restarting"
+msgstr "{} = {} enregistrat ; Kargu torna aviar"
 
 msgid "uzak_abone yalnız root (Uzak Yönetim ajanı) içindir"
-msgstr "uzak_abone is only for root (the Remote Management agent)"
+msgstr "uzak_abone es sonque per root (agent de Gestion a distància)"
 
 msgid "Kargu bağımsız çalışıyor (calisma_kipi = bagimsiz); olaylar makineden çıkmaz"
-msgstr "Kargu works standalone (calisma_kipi = bagimsiz); events don't leave the machine"
+msgstr "Kargu fonciona de manièra autonòma (calisma_kipi = bagimsiz) ; los eveniments quitan pas la maquina"
 
 msgid "merkeze olay akışı başladı"
-msgstr "event stream to the centre started"
+msgstr "flux d'eveniments cap al centre aviat"
 
 msgid "olay akışı başladı"
-msgstr "event stream started"
+msgstr "flux d'eveniments aviat"
 
 msgid "eylem için root ya da '{}' grubu gerekli"
-msgstr "actions need root or the '{}' group"
+msgstr "l'accion demanda root o lo grop '{}'"
 
 msgid "bilinmeyen eylem"
-msgstr "unknown action"
+msgstr "accion desconeguda"
 
 msgid "Kargu bağımsız çalışıyor; sunucu eylem isteyemez"
-msgstr "Kargu works standalone; the server can't request actions"
+msgstr "Kargu fonciona de manièra autonòma ; lo servidor pòt pas demandar d'accions"
 
 msgid "bu makinenin yerel ayarı (uzak_eylem = {}) sunucunun '{}' istemesine izin vermiyor"
-msgstr "this machine's local setting (uzak_eylem = {}) doesn't allow the server to request '{}'"
+msgstr "lo reglatge local d'aquesta maquina (uzak_eylem = {}) autoriza pas lo servidor a demandar '{}'"
 
 msgid "'{}' grubundasınız ama soket erişimi reddedildi; soket izinlerini denetleyin."
-msgstr "you are in the '{}' group but access to the socket was denied; check the socket permissions."
+msgstr "Sètz dins lo grop '{}' mas l'accès al socket es refusat ; verificatz sas permissions."
 
 msgid "'{}' grubuna eklendiniz ama bu oturum eklemeden önce açıldı. Oturumu kapatıp yeniden açın."
-msgstr "You were added to the '{}' group, but this session was opened before that. Log out and in again."
+msgstr "Sètz estat apondut al grop '{}', mas aquesta session foguèt dobèrta abans. Desconnectatz-vos e tornatz vos connectar."
 
 msgid "'{}' grubunda değilsiniz: sudo gpasswd -a {} {}, ardından oturumu kapatıp açın."
-msgstr "You are not in the '{}' group: sudo gpasswd -a {} {}, then log out and in again."
+msgstr "Sètz pas dins lo grop '{}' : sudo gpasswd -a {} {}, puèi desconnectatz-vos e tornatz vos connectar."
 
 msgid "erişim reddedildi — {}"
-msgstr "access denied — {}"
+msgstr "accès refusat — {}"
 
 msgid "{}: {} — kargud çalışmıyor olabilir (sudo systemctl status kargud)"
-msgstr "{}: {} — kargud may not be running (sudo systemctl status kargud)"
+msgstr "{} : {} — kargud vira benlèu pas (sudo systemctl status kargud)"
 
 msgid "yanıt: {}"
-msgstr "answer: {}"
+msgstr "responsa : {}"
 
 msgid "izin listesinde yok: {} {}"
-msgstr "not on the allow list: {} {}"
+msgstr "pas dins la lista autorizada : {} {}"
 
 msgid "izin listesinden çıkarıldı: {} {}"
-msgstr "removed from the allow list: {} {}"
+msgstr "levat de la lista autorizada : {} {}"
 
 msgid "geçersiz ad"
-msgstr "invalid name"
+msgstr "nom invalid"
 
 msgid "kaynak yolu kaydı yok"
-msgstr "no record of the source path"
+msgstr "camin d'origina pas enregistrat"
 
 msgid "kaynak yolu izinli alanda değil"
-msgstr "the source path is not in an allowed area"
+msgstr "camin d'origina fòra de la zòna autorizada"
 
 msgid "{} zaten var; önce onu taşıyın"
-msgstr "{} already exists; move it first"
+msgstr "{} existís ja ; desplaçatz-lo d'en primièr"
 
 msgid "geri yüklendi (çalıştırma izni kaldırıldı): {}"
-msgstr "restored (execute permission removed): {}"
+msgstr "restaurat (drech d'execucion levat) : {}"
 
 msgid "kalıcı olarak silindi: {}"
-msgstr "permanently deleted: {}"
+msgstr "suprimit definitivament : {}"
 
 msgid "'{}' panelden değiştirilemez"
-msgstr "'{}' can't be changed from the panel"
+msgstr "'{}' se pòt pas modificar dempuèi lo panèl"
 
 msgid "geçersiz değer"
-msgstr "invalid value"
+msgstr "valor invalida"
 
 msgid "KURULU"
-msgstr "ESTABLISHED"
+msgstr "ESTABLIDA"
 
 msgid "SYN_GÖNDERİLDİ"
-msgstr "SYN_SENT"
+msgstr "SYN_MANDAT"
 
 msgid "DİNLİYOR"
-msgstr "LISTENING"
+msgstr "ESCOTA"
 
 msgid "AÇIK"
-msgstr "ON"
+msgstr "DOBÈRT"
 
 msgid "BAĞLI"
-msgstr "CONNECTED"
+msgstr "LIGAT"
 
 msgid "DİĞER"
-msgstr "OTHER"
+msgstr "AUTRE"
 
 msgid "devre açık (YZ geçici olarak atlanıyor)"
-msgstr "circuit open (AI is being skipped for a while)"
+msgstr "circuit dobèrt (l'IA es ignorada temporàriament)"
 
 msgid "bağlanılamadı: {}"
-msgstr "could not connect: {}"
+msgstr "connexion impossibla : {}"
 
 msgid "zaman aşımı"
-msgstr "timed out"
+msgstr "relambi despassat"
 
 msgid "geçersiz yanıt: {}"
-msgstr "invalid answer: {}"
+msgstr "responsa invalida : {}"
 
 msgid "adres çözülemedi"
-msgstr "could not resolve the address"
+msgstr "adreça introbabla"
 
 msgid "{} adresindeki dinleyici beklenen YZ servisine ait değil (sahip uid {})"
-msgstr "the listener at {} does not belong to the expected AI service (owner uid {})"
+msgstr "lo servici a {} es pas lo servici d'IA esperat (uid del proprietari {})"
 
 msgid "yanıt çok büyük"
-msgstr "the answer is too large"
+msgstr "responsa tròp granda"
 
 msgid "HTTP başlığı eksik"
-msgstr "HTTP header missing"
+msgstr "entèsta HTTP mancanta"
 
 msgid "durum satırı"
-msgstr "status line"
+msgstr "linha d'estat"
 
 msgid "içerik JSON değil: {}"
-msgstr "the content is not JSON: {}"
+msgstr "lo contengut es pas de JSON : {}"
 
 msgid "{} (YZ notu, daha düşük risk gördü: {})"
-msgstr "{} (AI note, it saw a lower risk: {})"
-
-msgid "bilgi"
-msgstr "info"
-
-msgid "orta"
-msgstr "medium"
-
-msgid "kritik"
-msgstr "critical"
+msgstr "{} (nòta de l'IA, i vei mens de risc : {})"

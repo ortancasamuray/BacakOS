@@ -300,25 +300,25 @@ msgid "{}ev dizinindeki tüm dosyalara yazabilir (başlangıç betikleri dahil)"
 msgstr "{}poate scrie în toate fișierele din dosarul personal (inclusiv scripturile de pornire)"
 
 msgid "Sistem programları (/usr){}"
-msgstr "System programs (/usr){}"
+msgstr "Programe de sistem (/usr){}"
 
 msgid "Sistem ayarları (/etc){}"
-msgstr "System settings (/etc){}"
+msgstr "Setări de sistem (/etc){}"
 
 msgid "İndirilenler"
-msgstr "Downloads"
+msgstr "Descărcări"
 
 msgid "Belgeler"
-msgstr "Documents"
+msgstr "Documente"
 
 msgid "Resimler"
-msgstr "Pictures"
+msgstr "Imagini"
 
 msgid "Müzik"
-msgstr "Music"
+msgstr "Muzică"
 
 msgid "Videolar"
-msgstr "Videos"
+msgstr "Videoclipuri"
 
 msgid "Masaüstü"
 msgstr "Desktop"
@@ -327,397 +327,397 @@ msgid "Ortak"
 msgstr "Public"
 
 msgid "Şablonlar"
-msgstr "Templates"
+msgstr "Șabloane"
 
 msgid "Takılı diskler{}"
-msgstr "Attached drives{}"
+msgstr "Discuri conectate{}"
 
 msgid "Ekran ve ses yakalama (PipeWire)"
-msgstr "Screen and sound capture (PipeWire)"
+msgstr "Captură de ecran și sunet (PipeWire)"
 
 msgid "Dosyaları okuyabilir: {}"
-msgstr "Can read files: {}"
+msgstr "Poate citi fișiere: {}"
 
 msgid "{}dosyalara yazabilir: {}"
-msgstr "{}can write to files: {}"
+msgstr "{}poate scrie în fișiere: {}"
 
 msgid "{}korumalı alanın dışında komut çalıştırabilir"
-msgstr "{}can run commands outside the sandbox"
+msgstr "{}poate rula comenzi în afara mediului izolat"
 
 msgid "{}oturum hizmetiyle konuşur: {}"
-msgstr "{}talks to a session service: {}"
+msgstr "{}comunică cu un serviciu de sesiune: {}"
 
 msgid "D-Bus hizmeti sunar: {}"
-msgstr "Provides a D-Bus service: {}"
+msgstr "Oferă un serviciu D-Bus: {}"
 
 msgid "Başka bir uygulamayla konuşur: {}"
-msgstr "Talks to another app: {}"
+msgstr "Comunică cu altă aplicație: {}"
 
 msgid "Oca"
-msgstr "Jan"
+msgstr "ian"
 
 msgid "Şub"
-msgstr "Feb"
+msgstr "feb"
 
 msgid "Mar"
-msgstr "Mar"
+msgstr "mar"
 
 msgid "Nis"
-msgstr "Apr"
+msgstr "apr"
 
 msgid "May"
-msgstr "May"
+msgstr "mai"
 
 msgid "Haz"
-msgstr "Jun"
+msgstr "iun"
 
 msgid "Tem"
-msgstr "Jul"
+msgstr "iul"
 
 msgid "Ağu"
-msgstr "Aug"
+msgstr "aug"
 
 msgid "Eyl"
-msgstr "Sep"
+msgstr "sep"
 
 msgid "Eki"
-msgstr "Oct"
+msgstr "oct"
 
 msgid "Kas"
-msgstr "Nov"
+msgstr "noi"
 
 msgid "İnternet"
 msgstr "Internet"
 
 msgid "Medya"
-msgstr "Media"
+msgstr "Multimedia"
 
 msgid "Grafik"
-msgstr "Graphics"
+msgstr "Grafică"
 
 msgid "Geliştirme"
-msgstr "Development"
+msgstr "Dezvoltare"
 
 msgid "Ofis"
-msgstr "Office"
+msgstr "Birou"
 
 msgid "Eğitim"
-msgstr "Education"
+msgstr "Educație"
 
 msgid "Oyun"
-msgstr "Games"
+msgstr "Jocuri"
 
 msgid "Sistem"
-msgstr "System"
+msgstr "Sistem"
 
 msgid "Kurulum"
 msgstr "Instalare"
 
 msgid "Kaldırma"
-msgstr "Removal"
+msgstr "Eliminare"
 
 msgid "Güncelleme"
-msgstr "Update"
+msgstr "Actualizare"
 
 msgid "Liste yenileme"
-msgstr "List refresh"
+msgstr "Reîncărcarea listei"
 
 msgid "Yetkili yardımcı başlatılamadı: {}"
-msgstr "Could not start the privileged helper: {}"
+msgstr "Asistentul cu privilegii nu a putut fi pornit: {}"
 
 msgid "Yetkilendirme yapılamadı: Polkit kimlik doğrulama aracı çalışmıyor."
-msgstr "Could not authorise: the Polkit authentication agent is not running."
+msgstr "Autorizare imposibilă: agentul de autentificare Polkit nu rulează."
 
 msgid "Yetki verilmedi: parola sorusu iptal edildi."
-msgstr "Not authorised: the password prompt was cancelled."
+msgstr "Fără permisiune: cererea parolei a fost anulată."
 
 msgid "Yetki verilmedi: parola sorusu iptal edildi ya da parola doğrulanamadı."
-msgstr "Not authorised: the password prompt was cancelled or the password was not verified."
+msgstr "Fără permisiune: cererea parolei a fost anulată sau parola nu a putut fi verificată."
 
 msgid "Yetki verilmedi."
-msgstr "Not authorised."
+msgstr "Fără permisiune."
 
 msgid "Yetkili yardımcı başlatılamadı."
-msgstr "Could not start the privileged helper."
+msgstr "Asistentul cu privilegii nu a putut fi pornit."
 
 msgid "Yetki bekleniyor"
-msgstr "Waiting for authorisation"
+msgstr "Se așteaptă permisiunea"
 
 msgid "Yetkili yardımcıya ulaşılamadı."
-msgstr "Could not reach the privileged helper."
+msgstr "Asistentul cu privilegii nu răspunde."
 
 msgid "Yetkili yardımcı beklenmedik biçimde kapandı."
-msgstr "The privileged helper closed unexpectedly."
+msgstr "Asistentul cu privilegii s-a închis neașteptat."
 
 msgid "flatpak başarısız oldu"
-msgstr "flatpak failed"
+msgstr "flatpak a eșuat"
 
 msgid "Başka bir paket işlemi bitmeyi bekliyor ({}, {})"
-msgstr "Another package operation is still running ({}, {})"
+msgstr "Se așteaptă terminarea altei operații cu pachete ({}, {})"
 
 msgid "Editörün Seçimi"
-msgstr "Editor's Choice"
+msgstr "Alegerea redacției"
 
 msgid "Ekibimizin önerdikleri"
-msgstr "Recommended by our team"
+msgstr "Recomandate de echipa noastră"
 
 msgid "Popüler Dokunmatik Araçlar"
-msgstr "Popular Touch Tools"
+msgstr "Instrumente tactile populare"
 
 msgid "Parmak ve kalemle rahat kullanılanlar"
-msgstr "Comfortable to use with finger and pen"
+msgstr "Comode de folosit cu degetul și stiloul"
 
 msgid "Fen, matematik, dil ve daha fazlası"
-msgstr "Science, maths, language and more"
+msgstr "Științe, matematică, limbi și altele"
 
 msgid "Sistem ve Ağ"
-msgstr "System and Network"
+msgstr "Sistem și rețea"
 
 msgid "Bakım, güvenlik ve bağlantı araçları"
-msgstr "Maintenance, security and connection tools"
+msgstr "Instrumente de întreținere, securitate și conectare"
 
 msgid "Yaratıcılık"
-msgstr "Creativity"
+msgstr "Creativitate"
 
 msgid "Çizim, fotoğraf, ses ve video"
-msgstr "Drawing, photo, sound and video"
+msgstr "Desen, foto, sunet și video"
 
 msgid "Ofis ve Verimlilik"
-msgstr "Office and Productivity"
+msgstr "Birou și productivitate"
 
 msgid "Oyunlar"
-msgstr "Games"
+msgstr "Jocuri"
 
 msgid "Flathub'dan"
-msgstr "From Flathub"
+msgstr "De pe Flathub"
 
 msgid "Korumalı alanda çalışan Flatpak uygulamaları"
-msgstr "Flatpak apps running in a sandbox"
+msgstr "Aplicații Flatpak care rulează în mediu izolat"
 
 msgid "{} (yeni yapı)"
-msgstr "{} (new build)"
+msgstr "{} (compilare nouă)"
 
 msgid "Son denetim: az önce"
-msgstr "Last check: just now"
+msgstr "Ultima verificare: chiar acum"
 
 msgid "{} sistem paketi"
-msgstr "{} system packages"
+msgstr "{} pachete de sistem"
 
 msgid "{} iş sırada"
-msgstr "{} jobs queued"
+msgstr "{} operații la coadă"
 
 msgid "Ad, açıklama ya da paket adıyla arayın; çiplerle daraltın."
-msgstr "Search by name, description or package name; narrow down with the chips."
+msgstr "Căutați după nume, descriere sau numele pachetului; restrângeți cu etichetele."
 
 msgid "Sonuç bulunamadı. \"Tüm paketler\" çipiyle uygulama olmayan paketleri de arayabilirsiniz."
-msgstr "No results. With the \"All packages\" chip you can also search packages that aren't apps."
+msgstr "Niciun rezultat. Cu eticheta \"Toate pachetele\" puteți căuta și pachete care nu sunt aplicații."
 
 msgid "İlk 300 sonuç"
-msgstr "First 300 results"
+msgstr "Primele 300 de rezultate"
 
 msgid "{} sonuç"
-msgstr "{} results"
+msgstr "{} rezultate"
 
 msgid "İndirilecek: en çok {}"
-msgstr "To download: at most {}"
+msgstr "De descărcat: cel mult {}"
 
 msgid "Diskte kapladığı"
-msgstr "Disk space used"
+msgstr "Spațiu ocupat"
 
 msgid "Diskte kaplayacak"
-msgstr "Disk space needed"
+msgstr "Spațiu necesar"
 
 msgid "Çalışma ortamı: {} {} (kurulu değilse o da indirilir)"
-msgstr "Runtime: {} {} (downloaded too if not installed)"
+msgstr "Mediu de rulare: {} {} (se descarcă și el dacă nu este instalat)"
 
 msgid "İzinler okunamadı."
-msgstr "Could not read the permissions."
+msgstr "Permisiunile nu pot fi citite."
 
 msgid "Uygulamanın izinleri okunamadı ({}); izinleri görülmeden kurulum yapılmaz."
-msgstr "Could not read the app's permissions ({}); nothing is installed without seeing them."
+msgstr "Permisiunile aplicației nu pot fi citite ({}); fără a le vedea nu se instalează."
 
 msgid "Korumalı alanda (sandbox) çalışır, ancak bazı izinleri bu sınırı aşar:"
-msgstr "Runs in a sandbox, but some of its permissions go beyond it:"
+msgstr "Rulează în mediu izolat, dar unele permisiuni depășesc această limită:"
 
 msgid "Korumalı alanda (sandbox) çalışır; erişimi aşağıdakilerle sınırlıdır:"
-msgstr "Runs in a sandbox; its access is limited to the following:"
+msgstr "Rulează în mediu izolat; accesul este limitat la următoarele:"
 
 msgid "Özel bir izin istemiyor"
-msgstr "Asks for no special permission"
+msgstr "Nu cere permisiuni speciale"
 
 msgid "Bu uygulama korumalı alanın dışına çıkabilecek izinler istiyor (\"Dikkat\" ile işaretli). Yalnız güvendiğiniz uygulamaları kurun."
-msgstr "This app asks for permissions that can escape the sandbox (marked \"Warning\"). Only install apps you trust."
+msgstr "Această aplicație cere permisiuni cu care poate ieși din mediul izolat (marcate cu \"Atenție\"). Instalați doar aplicații în care aveți încredere."
 
 msgid "Diskte kapladığı: {}"
-msgstr "Disk space used: {}"
+msgstr "Spațiu ocupat: {}"
 
 msgid "Kaldırılırsa {} paket daha kaldırılır"
-msgstr "Removing it also removes {} more packages"
+msgstr "La eliminare se mai elimină {} pachete"
 
 msgid "Paket zaten kurulu ya da yapılacak bir şey yok."
-msgstr "The package is already installed or there is nothing to do."
+msgstr "Pachetul este deja instalat sau nu este nimic de făcut."
 
 msgid "İndirilecek: {}"
-msgstr "To download: {}"
+msgstr "De descărcat: {}"
 
 msgid "Diskte kaplayacak: {}"
-msgstr "Disk space needed: {}"
+msgstr "Spațiu necesar: {}"
 
 msgid "{} ek paket (bağımlılık) kurulacak"
-msgstr "{} extra packages (dependencies) will be installed"
+msgstr "Se vor instala {} pachete suplimentare (dependențe)"
 
 msgid "{} kurulu paket yükseltilecek"
-msgstr "{} installed packages will be upgraded"
+msgstr "Se vor actualiza {} pachete instalate"
 
 msgid "Kaldırılacak: {}"
-msgstr "To be removed: {}"
+msgstr "De eliminat: {}"
 
 msgid "Bu paket sistemin temel bir parçası; kaldırılamaz."
-msgstr "This package is an essential part of the system; it can't be removed."
+msgstr "Acest pachet este o parte esențială a sistemului; nu poate fi eliminat."
 
 msgid "Bu kurulum temel sistem paketlerini kaldırırdı ({}); engellendi."
-msgstr "This installation would remove essential system packages ({}); blocked."
+msgstr "Această instalare ar elimina pachete esențiale ale sistemului ({}); blocată."
 
 msgid "Bu işlem {} paketi kaldırır. Devam etmeden önce listeye göz atın."
-msgstr "This removes {} packages. Look at the list before you continue."
+msgstr "Această operație elimină {} pachete. Verificați lista înainte de a continua."
 
 msgid "Dikkat: masaüstü ya da paket sistemi için önemli paketler etkilenir ({}). Kaldırmak sistemi kullanılamaz bırakabilir."
-msgstr "Warning: packages important for the desktop or the package system are affected ({}). Removing them may leave the system unusable."
+msgstr "Atenție: sunt afectate pachete importante pentru desktop sau pentru sistemul de pachete ({}). Eliminarea lor poate face sistemul inutilizabil."
 
 msgid "Yerel dosya: imza denetimi yapılmaz; yalnız güvendiğiniz kaynaklardan kurun."
-msgstr "Local file: the signature is not checked; only install from sources you trust."
+msgstr "Fișier local: semnătura nu este verificată; instalați doar din surse de încredere."
 
 msgid "Depodan gelir; paketin imzası apt tarafından doğrulanır."
-msgstr "Comes from the repository; apt verifies the package signature."
+msgstr "Vine din depozit; semnătura pachetului este verificată de apt."
 
 msgid "Sistem paketi: korumalı alan olmadan, kullanıcının tüm yetkileriyle çalışır."
-msgstr "System package: runs without a sandbox, with all the rights of the user."
+msgstr "Pachet de sistem: rulează fără izolare, cu toate drepturile utilizatorului."
 
 msgid "Paket listesi"
-msgstr "Package list"
+msgstr "Lista de pachete"
 
 msgid "Uygulama bilgileri"
-msgstr "App information"
+msgstr "Informații despre aplicații"
 
 msgid "İzinler okunamadığı için kurulum yapılmadı."
-msgstr "Nothing was installed because the permissions could not be read."
+msgstr "Nu s-a instalat, deoarece permisiunile nu au putut fi citite."
 
 msgid "İzinler hesaplanıyor; biraz sonra yeniden deneyin."
-msgstr "Working out the permissions; try again shortly."
+msgstr "Se calculează permisiunile; încercați din nou peste puțin timp."
 
 msgid "{} kaldırılsın mı?"
-msgstr "Remove {}?"
+msgstr "Eliminați {}?"
 
 msgid "Uygulama kaldırılacak. Belgeleriniz silinmez."
-msgstr "The app will be removed. Your documents are not deleted."
+msgstr "Aplicația va fi eliminată. Documentele dvs. nu se șterg."
 
 msgid "{} kaldırılamaz: temel sistem paketleri etkilenir ({})."
-msgstr "{} can't be removed: essential system packages are affected ({})."
+msgstr "{} nu poate fi eliminat: sunt afectate pachete esențiale ale sistemului ({})."
 
 msgid "{} ile birlikte ona bağlı {} paket daha kaldırılacak:\n{}"
-msgstr "Removing {} also removes {} packages that depend on it:\n{}"
+msgstr "Împreună cu {} vor fi eliminate și {} pachete care depind de el:\n{}"
 
 msgid "{} kaldırılacak."
-msgstr "{} will be removed."
+msgstr "{} va fi eliminat."
 
 msgid "\nBelgeleriniz ve ayarlarınız silinmez."
-msgstr "\nYour documents and settings are not deleted."
+msgstr "\nDocumentele și setările dvs. nu se șterg."
 
 msgid "\n\nDİKKAT: {} sistem için önemli. Kaldırmak masaüstünü ya da paket yönetimini bozabilir."
-msgstr "\n\nWARNING: {} are important for the system. Removing them may break the desktop or package management."
+msgstr "\n\nATENȚIE: {} este important pentru sistem. Eliminarea lui poate strica desktopul sau gestionarea pachetelor."
 
 msgid "Yine de kaldır"
-msgstr "Remove anyway"
+msgstr "Elimină oricum"
 
 msgid "{} kurulamaz: temel sistem paketlerini kaldırırdı ({})."
-msgstr "{} can't be installed: it would remove essential system packages ({})."
+msgstr "{} nu poate fi instalat: ar elimina pachete esențiale ale sistemului ({})."
 
 msgid "{} kurulsun mu?"
-msgstr "Install {}?"
+msgstr "Instalați {}?"
 
 msgid "Bu kurulum şu paketleri kaldıracak: {}"
-msgstr "This installation will remove these packages: {}"
+msgstr "Această instalare va elimina pachetele: {}"
 
 msgid "Çakışma nedeniyle kaldırılacak: {}"
-msgstr "To be removed because of a conflict: {}"
+msgstr "De eliminat din cauza unui conflict: {}"
 
 msgid "depo bilinmiyor"
-msgstr "repository unknown"
+msgstr "depozit necunoscut"
 
 msgid "izinler okunamadı"
-msgstr "could not read the permissions"
+msgstr "permisiunile nu pot fi citite"
 
 msgid "Yeni izinler"
-msgstr "New permissions"
+msgstr "Permisiuni noi"
 
 msgid "Güncelleme yeni izinler istiyor:\n{}"
-msgstr "The update asks for new permissions:\n{}"
+msgstr "Actualizarea cere permisiuni noi:\n{}"
 
 msgid "Yine de güncelle"
-msgstr "Update anyway"
+msgstr "Actualizează oricum"
 
 msgid "Güncelleme temel paketleri kaldırırdı ({}); yapılmadı."
-msgstr "The update would remove essential packages ({}); not done."
+msgstr "Actualizarea ar fi eliminat pachete esențiale ({}); nu s-a efectuat."
 
 msgid "Tümü güncellensin mi?"
-msgstr "Update everything?"
+msgstr "Actualizați tot?"
 
 msgid "Güncelleme şu paketleri kaldıracak: {}"
-msgstr "The update will remove these packages: {}"
+msgstr "Actualizarea va elimina pachetele: {}"
 
 msgid "Sistem güncellemeleri"
-msgstr "System updates"
+msgstr "Actualizări de sistem"
 
 msgid "kaldırıldı"
-msgstr "removed"
+msgstr "eliminat"
 
 msgid "güncellendi"
-msgstr "updated"
+msgstr "actualizat"
 
 msgid "Sistem güncellendi ({} paket)."
-msgstr "System updated ({} packages)."
+msgstr "Sistem actualizat ({} pachete)."
 
 msgid "Sistem güncellendi."
-msgstr "System updated."
+msgstr "Sistem actualizat."
 
 msgid "çıkış kodu {}"
-msgstr "exit code {}"
+msgstr "cod de ieșire {}"
 
 msgid "Bu dosyanın adı desteklenmeyen karakterler içeriyor; yeniden adlandırıp tekrar deneyin."
-msgstr "This file's name contains unsupported characters; rename it and try again."
+msgstr "Numele fișierului conține caractere nepermise; redenumiți-l și încercați din nou."
 
 msgid "{} okunamadı: geçerli bir .deb paketi değil."
-msgstr "Could not read {}: not a valid .deb package."
+msgstr "{} nu poate fi citit: nu este un pachet .deb valid."
 
 msgid "başlatıcı yok"
-msgstr "no launcher"
+msgstr "fără lansator"
 
 msgid "paket adı yok"
-msgstr "no package name"
+msgstr "fără nume de pachet"
 
 msgid "geçersiz paket adı: {}"
-msgstr "invalid package name: {}"
+msgstr "nume de pachet nevalid: {}"
 
 msgid "geçersiz .deb yolu"
-msgstr "invalid .deb path"
+msgstr "cale .deb nevalidă"
 
 msgid "Hazırlanıyor"
-msgstr "Preparing"
+msgstr "Se pregătește"
 
 msgid "İndiriliyor"
-msgstr "Downloading"
+msgstr "Se descarcă"
 
 msgid "Paketler açılıyor"
-msgstr "Unpacking packages"
+msgstr "Se despachetează"
 
 msgid "Yapılandırılıyor"
-msgstr "Configuring"
+msgstr "Se configurează"
 
 msgid "Kaldırılıyor"
-msgstr "Removing"
+msgstr "Se elimină"
 
 msgid "Paket listesi yenileniyor"
-msgstr "Refreshing the package list"
+msgstr "Se reîncarcă lista de pachete"
 
 msgid "Sistem dili"
 msgstr "Limba sistemului"
@@ -732,7 +732,7 @@ msgid "Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri."
 msgstr "Software liber: GNU GPL 3.0 sau ulterioară."
 
 msgid "Uygulama Mağazası"
-msgstr "App Store"
+msgstr "Magazin de aplicații"
 
 msgid "Uygulama bul, kur ve güncelle"
-msgstr "Find, install and update apps"
+msgstr "Găsiți, instalați și actualizați aplicații"

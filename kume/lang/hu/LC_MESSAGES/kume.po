@@ -300,424 +300,424 @@ msgid "{}ev dizinindeki tüm dosyalara yazabilir (başlangıç betikleri dahil)"
 msgstr "{}a saját mappa minden fájljába írhat (az indítóparancsfájlokba is)"
 
 msgid "Sistem programları (/usr){}"
-msgstr "System programs (/usr){}"
+msgstr "Rendszerprogramok (/usr){}"
 
 msgid "Sistem ayarları (/etc){}"
-msgstr "System settings (/etc){}"
+msgstr "Rendszerbeállítások (/etc){}"
 
 msgid "İndirilenler"
-msgstr "Downloads"
+msgstr "Letöltések"
 
 msgid "Belgeler"
-msgstr "Documents"
+msgstr "Dokumentumok"
 
 msgid "Resimler"
-msgstr "Pictures"
+msgstr "Képek"
 
 msgid "Müzik"
-msgstr "Music"
+msgstr "Zene"
 
 msgid "Videolar"
-msgstr "Videos"
+msgstr "Videók"
 
 msgid "Masaüstü"
-msgstr "Desktop"
+msgstr "Asztal"
 
 msgid "Ortak"
-msgstr "Public"
+msgstr "Nyilvános"
 
 msgid "Şablonlar"
-msgstr "Templates"
+msgstr "Sablonok"
 
 msgid "Takılı diskler{}"
-msgstr "Attached drives{}"
+msgstr "Csatlakoztatott lemezek{}"
 
 msgid "Ekran ve ses yakalama (PipeWire)"
-msgstr "Screen and sound capture (PipeWire)"
+msgstr "Képernyő- és hangfelvétel (PipeWire)"
 
 msgid "Dosyaları okuyabilir: {}"
-msgstr "Can read files: {}"
+msgstr "Olvashat fájlokat: {}"
 
 msgid "{}dosyalara yazabilir: {}"
-msgstr "{}can write to files: {}"
+msgstr "{}írhat fájlokba: {}"
 
 msgid "{}korumalı alanın dışında komut çalıştırabilir"
-msgstr "{}can run commands outside the sandbox"
+msgstr "{}parancsokat futtathat a homokozón kívül"
 
 msgid "{}oturum hizmetiyle konuşur: {}"
-msgstr "{}talks to a session service: {}"
+msgstr "{}munkamenet-szolgáltatással kommunikál: {}"
 
 msgid "D-Bus hizmeti sunar: {}"
-msgstr "Provides a D-Bus service: {}"
+msgstr "D-Bus-szolgáltatást nyújt: {}"
 
 msgid "Başka bir uygulamayla konuşur: {}"
-msgstr "Talks to another app: {}"
+msgstr "Másik alkalmazással kommunikál: {}"
 
 msgid "Oca"
-msgstr "Jan"
+msgstr "jan"
 
 msgid "Şub"
-msgstr "Feb"
+msgstr "febr"
 
 msgid "Mar"
-msgstr "Mar"
+msgstr "márc"
 
 msgid "Nis"
-msgstr "Apr"
+msgstr "ápr"
 
 msgid "May"
-msgstr "May"
+msgstr "máj"
 
 msgid "Haz"
-msgstr "Jun"
+msgstr "jún"
 
 msgid "Tem"
-msgstr "Jul"
+msgstr "júl"
 
 msgid "Ağu"
-msgstr "Aug"
+msgstr "aug"
 
 msgid "Eyl"
-msgstr "Sep"
+msgstr "szept"
 
 msgid "Eki"
-msgstr "Oct"
+msgstr "okt"
 
 msgid "Kas"
-msgstr "Nov"
+msgstr "nov"
 
 msgid "İnternet"
 msgstr "Internet"
 
 msgid "Medya"
-msgstr "Media"
+msgstr "Média"
 
 msgid "Grafik"
-msgstr "Graphics"
+msgstr "Grafika"
 
 msgid "Geliştirme"
-msgstr "Development"
+msgstr "Fejlesztés"
 
 msgid "Ofis"
-msgstr "Office"
+msgstr "Iroda"
 
 msgid "Eğitim"
-msgstr "Education"
+msgstr "Oktatás"
 
 msgid "Oyun"
-msgstr "Games"
+msgstr "Játékok"
 
 msgid "Sistem"
-msgstr "System"
+msgstr "Rendszer"
 
 msgid "Kurulum"
 msgstr "Telepítés"
 
 msgid "Kaldırma"
-msgstr "Removal"
+msgstr "Eltávolítás"
 
 msgid "Güncelleme"
-msgstr "Update"
+msgstr "Frissítés"
 
 msgid "Liste yenileme"
-msgstr "List refresh"
+msgstr "Lista frissítése"
 
 msgid "Yetkili yardımcı başlatılamadı: {}"
-msgstr "Could not start the privileged helper: {}"
+msgstr "A jogosult segédprogram nem indítható: {}"
 
 msgid "Yetkilendirme yapılamadı: Polkit kimlik doğrulama aracı çalışmıyor."
-msgstr "Could not authorise: the Polkit authentication agent is not running."
+msgstr "Nem engedélyezhető: a Polkit hitelesítő ügynök nem fut."
 
 msgid "Yetki verilmedi: parola sorusu iptal edildi."
-msgstr "Not authorised: the password prompt was cancelled."
+msgstr "Nincs engedély: a jelszókérést megszakították."
 
 msgid "Yetki verilmedi: parola sorusu iptal edildi ya da parola doğrulanamadı."
-msgstr "Not authorised: the password prompt was cancelled or the password was not verified."
+msgstr "Nincs engedély: a jelszókérést megszakították, vagy a jelszó nem ellenőrizhető."
 
 msgid "Yetki verilmedi."
-msgstr "Not authorised."
+msgstr "Nincs engedély."
 
 msgid "Yetkili yardımcı başlatılamadı."
-msgstr "Could not start the privileged helper."
+msgstr "A jogosult segédprogram nem indítható."
 
 msgid "Yetki bekleniyor"
-msgstr "Waiting for authorisation"
+msgstr "Várakozás engedélyre"
 
 msgid "Yetkili yardımcıya ulaşılamadı."
-msgstr "Could not reach the privileged helper."
+msgstr "A jogosult segédprogram nem érhető el."
 
 msgid "Yetkili yardımcı beklenmedik biçimde kapandı."
-msgstr "The privileged helper closed unexpectedly."
+msgstr "A jogosult segédprogram váratlanul leállt."
 
 msgid "flatpak başarısız oldu"
-msgstr "flatpak failed"
+msgstr "a flatpak sikertelen"
 
 msgid "Başka bir paket işlemi bitmeyi bekliyor ({}, {})"
-msgstr "Another package operation is still running ({}, {})"
+msgstr "Várakozás egy másik csomagművelet végére ({}, {})"
 
 msgid "Editörün Seçimi"
-msgstr "Editor's Choice"
+msgstr "A szerkesztő választása"
 
 msgid "Ekibimizin önerdikleri"
-msgstr "Recommended by our team"
+msgstr "Csapatunk ajánlja"
 
 msgid "Popüler Dokunmatik Araçlar"
-msgstr "Popular Touch Tools"
+msgstr "Népszerű érintőeszközök"
 
 msgid "Parmak ve kalemle rahat kullanılanlar"
-msgstr "Comfortable to use with finger and pen"
+msgstr "Ujjal és tollal kényelmesen használhatók"
 
 msgid "Fen, matematik, dil ve daha fazlası"
-msgstr "Science, maths, language and more"
+msgstr "Természettudomány, matematika, nyelvek és több"
 
 msgid "Sistem ve Ağ"
-msgstr "System and Network"
+msgstr "Rendszer és hálózat"
 
 msgid "Bakım, güvenlik ve bağlantı araçları"
-msgstr "Maintenance, security and connection tools"
+msgstr "Karbantartó, biztonsági és kapcsolati eszközök"
 
 msgid "Yaratıcılık"
-msgstr "Creativity"
+msgstr "Kreativitás"
 
 msgid "Çizim, fotoğraf, ses ve video"
-msgstr "Drawing, photo, sound and video"
+msgstr "Rajz, fénykép, hang és videó"
 
 msgid "Ofis ve Verimlilik"
-msgstr "Office and Productivity"
+msgstr "Iroda és hatékonyság"
 
 msgid "Oyunlar"
-msgstr "Games"
+msgstr "Játékok"
 
 msgid "Flathub'dan"
-msgstr "From Flathub"
+msgstr "A Flathubról"
 
 msgid "Korumalı alanda çalışan Flatpak uygulamaları"
-msgstr "Flatpak apps running in a sandbox"
+msgstr "Homokozóban futó Flatpak-alkalmazások"
 
 msgid "{} (yeni yapı)"
-msgstr "{} (new build)"
+msgstr "{} (új összeállítás)"
 
 msgid "Son denetim: az önce"
-msgstr "Last check: just now"
+msgstr "Utolsó ellenőrzés: az imént"
 
 msgid "{} sistem paketi"
-msgstr "{} system packages"
+msgstr "{} rendszercsomag"
 
 msgid "{} iş sırada"
-msgstr "{} jobs queued"
+msgstr "{} feladat a várólistán"
 
 msgid "Ad, açıklama ya da paket adıyla arayın; çiplerle daraltın."
-msgstr "Search by name, description or package name; narrow down with the chips."
+msgstr "Keressen név, leírás vagy csomagnév szerint; szűkítsen a címkékkel."
 
 msgid "Sonuç bulunamadı. \"Tüm paketler\" çipiyle uygulama olmayan paketleri de arayabilirsiniz."
-msgstr "No results. With the \"All packages\" chip you can also search packages that aren't apps."
+msgstr "Nincs találat. A \"Minden csomag\" címkével a nem alkalmazás csomagok közt is kereshet."
 
 msgid "İlk 300 sonuç"
-msgstr "First 300 results"
+msgstr "Első 300 találat"
 
 msgid "{} sonuç"
-msgstr "{} results"
+msgstr "{} találat"
 
 msgid "İndirilecek: en çok {}"
-msgstr "To download: at most {}"
+msgstr "Letöltés: legfeljebb {}"
 
 msgid "Diskte kapladığı"
-msgstr "Disk space used"
+msgstr "Elfoglalt hely"
 
 msgid "Diskte kaplayacak"
-msgstr "Disk space needed"
+msgstr "Szükséges hely"
 
 msgid "Çalışma ortamı: {} {} (kurulu değilse o da indirilir)"
-msgstr "Runtime: {} {} (downloaded too if not installed)"
+msgstr "Futtatókörnyezet: {} {} (ha nincs telepítve, ezt is letölti)"
 
 msgid "İzinler okunamadı."
-msgstr "Could not read the permissions."
+msgstr "Az engedélyek nem olvashatók."
 
 msgid "Uygulamanın izinleri okunamadı ({}); izinleri görülmeden kurulum yapılmaz."
-msgstr "Could not read the app's permissions ({}); nothing is installed without seeing them."
+msgstr "Az alkalmazás engedélyei nem olvashatók ({}); megtekintésük nélkül nem telepít."
 
 msgid "Korumalı alanda (sandbox) çalışır, ancak bazı izinleri bu sınırı aşar:"
-msgstr "Runs in a sandbox, but some of its permissions go beyond it:"
+msgstr "Homokozóban fut, de néhány engedélye túllép ezen a határon:"
 
 msgid "Korumalı alanda (sandbox) çalışır; erişimi aşağıdakilerle sınırlıdır:"
-msgstr "Runs in a sandbox; its access is limited to the following:"
+msgstr "Homokozóban fut; hozzáférése a következőkre korlátozódik:"
 
 msgid "Özel bir izin istemiyor"
-msgstr "Asks for no special permission"
+msgstr "Nem kér különleges engedélyt"
 
 msgid "Bu uygulama korumalı alanın dışına çıkabilecek izinler istiyor (\"Dikkat\" ile işaretli). Yalnız güvendiğiniz uygulamaları kurun."
-msgstr "This app asks for permissions that can escape the sandbox (marked \"Warning\"). Only install apps you trust."
+msgstr "Ez az alkalmazás olyan engedélyeket kér, amelyekkel kiléphet a homokozóból (\"Figyelem\" jelöléssel). Csak megbízható alkalmazásokat telepítsen."
 
 msgid "Diskte kapladığı: {}"
-msgstr "Disk space used: {}"
+msgstr "Elfoglalt hely: {}"
 
 msgid "Kaldırılırsa {} paket daha kaldırılır"
-msgstr "Removing it also removes {} more packages"
+msgstr "Eltávolításkor további {} csomag törlődik"
 
 msgid "Paket zaten kurulu ya da yapılacak bir şey yok."
-msgstr "The package is already installed or there is nothing to do."
+msgstr "A csomag már telepítve van, vagy nincs tennivaló."
 
 msgid "İndirilecek: {}"
-msgstr "To download: {}"
+msgstr "Letöltés: {}"
 
 msgid "Diskte kaplayacak: {}"
-msgstr "Disk space needed: {}"
+msgstr "Szükséges hely: {}"
 
 msgid "{} ek paket (bağımlılık) kurulacak"
-msgstr "{} extra packages (dependencies) will be installed"
+msgstr "{} további csomag (függőség) települ"
 
 msgid "{} kurulu paket yükseltilecek"
-msgstr "{} installed packages will be upgraded"
+msgstr "{} telepített csomag frissül"
 
 msgid "Kaldırılacak: {}"
-msgstr "To be removed: {}"
+msgstr "Eltávolítandó: {}"
 
 msgid "Bu paket sistemin temel bir parçası; kaldırılamaz."
-msgstr "This package is an essential part of the system; it can't be removed."
+msgstr "Ez a csomag a rendszer alapvető része; nem távolítható el."
 
 msgid "Bu kurulum temel sistem paketlerini kaldırırdı ({}); engellendi."
-msgstr "This installation would remove essential system packages ({}); blocked."
+msgstr "Ez a telepítés alapvető rendszercsomagokat távolítana el ({}); letiltva."
 
 msgid "Bu işlem {} paketi kaldırır. Devam etmeden önce listeye göz atın."
-msgstr "This removes {} packages. Look at the list before you continue."
+msgstr "Ez a művelet {} csomagot távolít el. Folytatás előtt nézze át a listát."
 
 msgid "Dikkat: masaüstü ya da paket sistemi için önemli paketler etkilenir ({}). Kaldırmak sistemi kullanılamaz bırakabilir."
-msgstr "Warning: packages important for the desktop or the package system are affected ({}). Removing them may leave the system unusable."
+msgstr "Figyelem: az asztal vagy a csomagrendszer számára fontos csomagokat érint ({}). Eltávolításuk használhatatlanná teheti a rendszert."
 
 msgid "Yerel dosya: imza denetimi yapılmaz; yalnız güvendiğiniz kaynaklardan kurun."
-msgstr "Local file: the signature is not checked; only install from sources you trust."
+msgstr "Helyi fájl: az aláírást nem ellenőrzi; csak megbízható forrásból telepítsen."
 
 msgid "Depodan gelir; paketin imzası apt tarafından doğrulanır."
-msgstr "Comes from the repository; apt verifies the package signature."
+msgstr "A tárolóból származik; a csomag aláírását az apt ellenőrzi."
 
 msgid "Sistem paketi: korumalı alan olmadan, kullanıcının tüm yetkileriyle çalışır."
-msgstr "System package: runs without a sandbox, with all the rights of the user."
+msgstr "Rendszercsomag: homokozó nélkül, a felhasználó minden jogával fut."
 
 msgid "Paket listesi"
-msgstr "Package list"
+msgstr "Csomaglista"
 
 msgid "Uygulama bilgileri"
-msgstr "App information"
+msgstr "Alkalmazásadatok"
 
 msgid "İzinler okunamadığı için kurulum yapılmadı."
-msgstr "Nothing was installed because the permissions could not be read."
+msgstr "Nem települt, mert az engedélyek nem olvashatók."
 
 msgid "İzinler hesaplanıyor; biraz sonra yeniden deneyin."
-msgstr "Working out the permissions; try again shortly."
+msgstr "Az engedélyek kiszámítása folyik; próbálja újra kis idő múlva."
 
 msgid "{} kaldırılsın mı?"
-msgstr "Remove {}?"
+msgstr "Eltávolítja: {}?"
 
 msgid "Uygulama kaldırılacak. Belgeleriniz silinmez."
-msgstr "The app will be removed. Your documents are not deleted."
+msgstr "Az alkalmazás törlődik. A dokumentumai megmaradnak."
 
 msgid "{} kaldırılamaz: temel sistem paketleri etkilenir ({})."
-msgstr "{} can't be removed: essential system packages are affected ({})."
+msgstr "{} nem távolítható el: alapvető rendszercsomagokat érint ({})."
 
 msgid "{} ile birlikte ona bağlı {} paket daha kaldırılacak:\n{}"
-msgstr "Removing {} also removes {} packages that depend on it:\n{}"
+msgstr "A(z) {} csomaggal együtt {} tőle függő csomag is törlődik:\n{}"
 
 msgid "{} kaldırılacak."
-msgstr "{} will be removed."
+msgstr "{} törlődik."
 
 msgid "\nBelgeleriniz ve ayarlarınız silinmez."
-msgstr "\nYour documents and settings are not deleted."
+msgstr "\nA dokumentumai és beállításai megmaradnak."
 
 msgid "\n\nDİKKAT: {} sistem için önemli. Kaldırmak masaüstünü ya da paket yönetimini bozabilir."
-msgstr "\n\nWARNING: {} are important for the system. Removing them may break the desktop or package management."
+msgstr "\n\nFIGYELEM: {} fontos a rendszer számára. Eltávolítása károsíthatja az asztalt vagy a csomagkezelést."
 
 msgid "Yine de kaldır"
-msgstr "Remove anyway"
+msgstr "Eltávolítás mégis"
 
 msgid "{} kurulamaz: temel sistem paketlerini kaldırırdı ({})."
-msgstr "{} can't be installed: it would remove essential system packages ({})."
+msgstr "{} nem telepíthető: alapvető rendszercsomagokat távolítana el ({})."
 
 msgid "{} kurulsun mu?"
-msgstr "Install {}?"
+msgstr "Telepíti: {}?"
 
 msgid "Bu kurulum şu paketleri kaldıracak: {}"
-msgstr "This installation will remove these packages: {}"
+msgstr "Ez a telepítés a következő csomagokat távolítja el: {}"
 
 msgid "Çakışma nedeniyle kaldırılacak: {}"
-msgstr "To be removed because of a conflict: {}"
+msgstr "Ütközés miatt eltávolítandó: {}"
 
 msgid "depo bilinmiyor"
-msgstr "repository unknown"
+msgstr "ismeretlen tároló"
 
 msgid "izinler okunamadı"
-msgstr "could not read the permissions"
+msgstr "az engedélyek nem olvashatók"
 
 msgid "Yeni izinler"
-msgstr "New permissions"
+msgstr "Új engedélyek"
 
 msgid "Güncelleme yeni izinler istiyor:\n{}"
-msgstr "The update asks for new permissions:\n{}"
+msgstr "A frissítés új engedélyeket kér:\n{}"
 
 msgid "Yine de güncelle"
-msgstr "Update anyway"
+msgstr "Frissítés mégis"
 
 msgid "Güncelleme temel paketleri kaldırırdı ({}); yapılmadı."
-msgstr "The update would remove essential packages ({}); not done."
+msgstr "A frissítés alapcsomagokat távolított volna el ({}); nem történt meg."
 
 msgid "Tümü güncellensin mi?"
-msgstr "Update everything?"
+msgstr "Frissíti az összeset?"
 
 msgid "Güncelleme şu paketleri kaldıracak: {}"
-msgstr "The update will remove these packages: {}"
+msgstr "A frissítés a következő csomagokat távolítja el: {}"
 
 msgid "Sistem güncellemeleri"
-msgstr "System updates"
+msgstr "Rendszerfrissítések"
 
 msgid "kaldırıldı"
-msgstr "removed"
+msgstr "eltávolítva"
 
 msgid "güncellendi"
-msgstr "updated"
+msgstr "frissítve"
 
 msgid "Sistem güncellendi ({} paket)."
-msgstr "System updated ({} packages)."
+msgstr "Rendszer frissítve ({} csomag)."
 
 msgid "Sistem güncellendi."
-msgstr "System updated."
+msgstr "Rendszer frissítve."
 
 msgid "çıkış kodu {}"
-msgstr "exit code {}"
+msgstr "kilépési kód: {}"
 
 msgid "Bu dosyanın adı desteklenmeyen karakterler içeriyor; yeniden adlandırıp tekrar deneyin."
-msgstr "This file's name contains unsupported characters; rename it and try again."
+msgstr "A fájl neve nem támogatott karaktereket tartalmaz; nevezze át, és próbálja újra."
 
 msgid "{} okunamadı: geçerli bir .deb paketi değil."
-msgstr "Could not read {}: not a valid .deb package."
+msgstr "{} nem olvasható: nem érvényes .deb csomag."
 
 msgid "başlatıcı yok"
-msgstr "no launcher"
+msgstr "nincs indító"
 
 msgid "paket adı yok"
-msgstr "no package name"
+msgstr "nincs csomagnév"
 
 msgid "geçersiz paket adı: {}"
-msgstr "invalid package name: {}"
+msgstr "érvénytelen csomagnév: {}"
 
 msgid "geçersiz .deb yolu"
-msgstr "invalid .deb path"
+msgstr "érvénytelen .deb útvonal"
 
 msgid "Hazırlanıyor"
-msgstr "Preparing"
+msgstr "Előkészítés"
 
 msgid "İndiriliyor"
-msgstr "Downloading"
+msgstr "Letöltés"
 
 msgid "Paketler açılıyor"
-msgstr "Unpacking packages"
+msgstr "Csomagok kicsomagolása"
 
 msgid "Yapılandırılıyor"
-msgstr "Configuring"
+msgstr "Beállítás"
 
 msgid "Kaldırılıyor"
-msgstr "Removing"
+msgstr "Eltávolítás"
 
 msgid "Paket listesi yenileniyor"
-msgstr "Refreshing the package list"
+msgstr "Csomaglista frissítése"
 
 msgid "Sistem dili"
 msgstr "Rendszernyelv"
@@ -732,7 +732,7 @@ msgid "Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri."
 msgstr "Szabad szoftver: GNU GPL 3.0 vagy újabb."
 
 msgid "Uygulama Mağazası"
-msgstr "App Store"
+msgstr "Alkalmazásbolt"
 
 msgid "Uygulama bul, kur ve güncelle"
-msgstr "Find, install and update apps"
+msgstr "Alkalmazások keresése, telepítése és frissítése"

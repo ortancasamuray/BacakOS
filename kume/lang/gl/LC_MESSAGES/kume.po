@@ -300,424 +300,424 @@ msgid "{}ev dizinindeki tüm dosyalara yazabilir (başlangıç betikleri dahil)"
 msgstr "{}pode escribir en todos os ficheiros do cartafol persoal (incluídos os scripts de inicio)"
 
 msgid "Sistem programları (/usr){}"
-msgstr "System programs (/usr){}"
+msgstr "Programas do sistema (/usr){}"
 
 msgid "Sistem ayarları (/etc){}"
-msgstr "System settings (/etc){}"
+msgstr "Axustes do sistema (/etc){}"
 
 msgid "İndirilenler"
-msgstr "Downloads"
+msgstr "Descargas"
 
 msgid "Belgeler"
-msgstr "Documents"
+msgstr "Documentos"
 
 msgid "Resimler"
-msgstr "Pictures"
+msgstr "Imaxes"
 
 msgid "Müzik"
-msgstr "Music"
+msgstr "Música"
 
 msgid "Videolar"
-msgstr "Videos"
+msgstr "Vídeos"
 
 msgid "Masaüstü"
-msgstr "Desktop"
+msgstr "Escritorio"
 
 msgid "Ortak"
-msgstr "Public"
+msgstr "Público"
 
 msgid "Şablonlar"
-msgstr "Templates"
+msgstr "Modelos"
 
 msgid "Takılı diskler{}"
-msgstr "Attached drives{}"
+msgstr "Discos conectados{}"
 
 msgid "Ekran ve ses yakalama (PipeWire)"
-msgstr "Screen and sound capture (PipeWire)"
+msgstr "Captura de pantalla e son (PipeWire)"
 
 msgid "Dosyaları okuyabilir: {}"
-msgstr "Can read files: {}"
+msgstr "Pode ler ficheiros: {}"
 
 msgid "{}dosyalara yazabilir: {}"
-msgstr "{}can write to files: {}"
+msgstr "{}pode escribir en ficheiros: {}"
 
 msgid "{}korumalı alanın dışında komut çalıştırabilir"
-msgstr "{}can run commands outside the sandbox"
+msgstr "{}pode executar ordes fóra do contorno illado"
 
 msgid "{}oturum hizmetiyle konuşur: {}"
-msgstr "{}talks to a session service: {}"
+msgstr "{}comunícase cun servizo de sesión: {}"
 
 msgid "D-Bus hizmeti sunar: {}"
-msgstr "Provides a D-Bus service: {}"
+msgstr "Ofrece un servizo D-Bus: {}"
 
 msgid "Başka bir uygulamayla konuşur: {}"
-msgstr "Talks to another app: {}"
+msgstr "Comunícase con outro aplicativo: {}"
 
 msgid "Oca"
-msgstr "Jan"
+msgstr "xan"
 
 msgid "Şub"
-msgstr "Feb"
+msgstr "feb"
 
 msgid "Mar"
-msgstr "Mar"
+msgstr "mar"
 
 msgid "Nis"
-msgstr "Apr"
+msgstr "abr"
 
 msgid "May"
-msgstr "May"
+msgstr "mai"
 
 msgid "Haz"
-msgstr "Jun"
+msgstr "xuñ"
 
 msgid "Tem"
-msgstr "Jul"
+msgstr "xul"
 
 msgid "Ağu"
-msgstr "Aug"
+msgstr "ago"
 
 msgid "Eyl"
-msgstr "Sep"
+msgstr "set"
 
 msgid "Eki"
-msgstr "Oct"
+msgstr "out"
 
 msgid "Kas"
-msgstr "Nov"
+msgstr "nov"
 
 msgid "İnternet"
 msgstr "Internet"
 
 msgid "Medya"
-msgstr "Media"
+msgstr "Multimedia"
 
 msgid "Grafik"
-msgstr "Graphics"
+msgstr "Gráficos"
 
 msgid "Geliştirme"
-msgstr "Development"
+msgstr "Desenvolvemento"
 
 msgid "Ofis"
-msgstr "Office"
+msgstr "Oficina"
 
 msgid "Eğitim"
-msgstr "Education"
+msgstr "Educación"
 
 msgid "Oyun"
-msgstr "Games"
+msgstr "Xogos"
 
 msgid "Sistem"
-msgstr "System"
+msgstr "Sistema"
 
 msgid "Kurulum"
 msgstr "Instalación"
 
 msgid "Kaldırma"
-msgstr "Removal"
+msgstr "Eliminación"
 
 msgid "Güncelleme"
-msgstr "Update"
+msgstr "Actualización"
 
 msgid "Liste yenileme"
-msgstr "List refresh"
+msgstr "Actualización da lista"
 
 msgid "Yetkili yardımcı başlatılamadı: {}"
-msgstr "Could not start the privileged helper: {}"
+msgstr "Non se puido iniciar o axudante con privilexios: {}"
 
 msgid "Yetkilendirme yapılamadı: Polkit kimlik doğrulama aracı çalışmıyor."
-msgstr "Could not authorise: the Polkit authentication agent is not running."
+msgstr "Non se pode autorizar: o axente de autenticación de Polkit non está en marcha."
 
 msgid "Yetki verilmedi: parola sorusu iptal edildi."
-msgstr "Not authorised: the password prompt was cancelled."
+msgstr "Sen autorización: cancelouse a petición de contrasinal."
 
 msgid "Yetki verilmedi: parola sorusu iptal edildi ya da parola doğrulanamadı."
-msgstr "Not authorised: the password prompt was cancelled or the password was not verified."
+msgstr "Sen autorización: cancelouse a petición de contrasinal ou non se puido verificar o contrasinal."
 
 msgid "Yetki verilmedi."
-msgstr "Not authorised."
+msgstr "Sen autorización."
 
 msgid "Yetkili yardımcı başlatılamadı."
-msgstr "Could not start the privileged helper."
+msgstr "Non se puido iniciar o axudante con privilexios."
 
 msgid "Yetki bekleniyor"
-msgstr "Waiting for authorisation"
+msgstr "Agardando a autorización"
 
 msgid "Yetkili yardımcıya ulaşılamadı."
-msgstr "Could not reach the privileged helper."
+msgstr "Non se pode contactar co axudante con privilexios."
 
 msgid "Yetkili yardımcı beklenmedik biçimde kapandı."
-msgstr "The privileged helper closed unexpectedly."
+msgstr "O axudante con privilexios pechouse de xeito inesperado."
 
 msgid "flatpak başarısız oldu"
-msgstr "flatpak failed"
+msgstr "flatpak fallou"
 
 msgid "Başka bir paket işlemi bitmeyi bekliyor ({}, {})"
-msgstr "Another package operation is still running ({}, {})"
+msgstr "Agardando a que remate outra operación de paquetes ({}, {})"
 
 msgid "Editörün Seçimi"
-msgstr "Editor's Choice"
+msgstr "Selección do editor"
 
 msgid "Ekibimizin önerdikleri"
-msgstr "Recommended by our team"
+msgstr "Recomendado polo noso equipo"
 
 msgid "Popüler Dokunmatik Araçlar"
-msgstr "Popular Touch Tools"
+msgstr "Ferramentas táctiles populares"
 
 msgid "Parmak ve kalemle rahat kullanılanlar"
-msgstr "Comfortable to use with finger and pen"
+msgstr "Cómodas de usar co dedo e co lapis"
 
 msgid "Fen, matematik, dil ve daha fazlası"
-msgstr "Science, maths, language and more"
+msgstr "Ciencias, matemáticas, linguas e máis"
 
 msgid "Sistem ve Ağ"
-msgstr "System and Network"
+msgstr "Sistema e rede"
 
 msgid "Bakım, güvenlik ve bağlantı araçları"
-msgstr "Maintenance, security and connection tools"
+msgstr "Ferramentas de mantemento, seguridade e conexión"
 
 msgid "Yaratıcılık"
-msgstr "Creativity"
+msgstr "Creatividade"
 
 msgid "Çizim, fotoğraf, ses ve video"
-msgstr "Drawing, photo, sound and video"
+msgstr "Debuxo, foto, son e vídeo"
 
 msgid "Ofis ve Verimlilik"
-msgstr "Office and Productivity"
+msgstr "Oficina e produtividade"
 
 msgid "Oyunlar"
-msgstr "Games"
+msgstr "Xogos"
 
 msgid "Flathub'dan"
-msgstr "From Flathub"
+msgstr "De Flathub"
 
 msgid "Korumalı alanda çalışan Flatpak uygulamaları"
-msgstr "Flatpak apps running in a sandbox"
+msgstr "Aplicativos Flatpak que se executan nun contorno illado"
 
 msgid "{} (yeni yapı)"
-msgstr "{} (new build)"
+msgstr "{} (compilación nova)"
 
 msgid "Son denetim: az önce"
-msgstr "Last check: just now"
+msgstr "Última comprobación: agora mesmo"
 
 msgid "{} sistem paketi"
-msgstr "{} system packages"
+msgstr "{} paquetes do sistema"
 
 msgid "{} iş sırada"
-msgstr "{} jobs queued"
+msgstr "{} tarefas na cola"
 
 msgid "Ad, açıklama ya da paket adıyla arayın; çiplerle daraltın."
-msgstr "Search by name, description or package name; narrow down with the chips."
+msgstr "Busque por nome, descrición ou nome do paquete; limite coas etiquetas."
 
 msgid "Sonuç bulunamadı. \"Tüm paketler\" çipiyle uygulama olmayan paketleri de arayabilirsiniz."
-msgstr "No results. With the \"All packages\" chip you can also search packages that aren't apps."
+msgstr "Sen resultados. Coa etiqueta \"Todos os paquetes\" tamén pode buscar paquetes que non son aplicativos."
 
 msgid "İlk 300 sonuç"
-msgstr "First 300 results"
+msgstr "Primeiros 300 resultados"
 
 msgid "{} sonuç"
-msgstr "{} results"
+msgstr "{} resultados"
 
 msgid "İndirilecek: en çok {}"
-msgstr "To download: at most {}"
+msgstr "Para descargar: como máximo {}"
 
 msgid "Diskte kapladığı"
-msgstr "Disk space used"
+msgstr "Espazo ocupado"
 
 msgid "Diskte kaplayacak"
-msgstr "Disk space needed"
+msgstr "Espazo necesario"
 
 msgid "Çalışma ortamı: {} {} (kurulu değilse o da indirilir)"
-msgstr "Runtime: {} {} (downloaded too if not installed)"
+msgstr "Contorno de execución: {} {} (tamén se descarga se non está instalado)"
 
 msgid "İzinler okunamadı."
-msgstr "Could not read the permissions."
+msgstr "Non se puideron ler os permisos."
 
 msgid "Uygulamanın izinleri okunamadı ({}); izinleri görülmeden kurulum yapılmaz."
-msgstr "Could not read the app's permissions ({}); nothing is installed without seeing them."
+msgstr "Non se puideron ler os permisos do aplicativo ({}); non se instala sen velos."
 
 msgid "Korumalı alanda (sandbox) çalışır, ancak bazı izinleri bu sınırı aşar:"
-msgstr "Runs in a sandbox, but some of its permissions go beyond it:"
+msgstr "Execútase nun contorno illado, pero algúns permisos superan ese límite:"
 
 msgid "Korumalı alanda (sandbox) çalışır; erişimi aşağıdakilerle sınırlıdır:"
-msgstr "Runs in a sandbox; its access is limited to the following:"
+msgstr "Execútase nun contorno illado; o acceso limítase ao seguinte:"
 
 msgid "Özel bir izin istemiyor"
-msgstr "Asks for no special permission"
+msgstr "Non pide ningún permiso especial"
 
 msgid "Bu uygulama korumalı alanın dışına çıkabilecek izinler istiyor (\"Dikkat\" ile işaretli). Yalnız güvendiğiniz uygulamaları kurun."
-msgstr "This app asks for permissions that can escape the sandbox (marked \"Warning\"). Only install apps you trust."
+msgstr "Este aplicativo pide permisos que lle permiten saír do contorno illado (marcados con \"Atención\"). Instale só aplicativos de confianza."
 
 msgid "Diskte kapladığı: {}"
-msgstr "Disk space used: {}"
+msgstr "Espazo ocupado: {}"
 
 msgid "Kaldırılırsa {} paket daha kaldırılır"
-msgstr "Removing it also removes {} more packages"
+msgstr "Ao eliminalo quítanse outros {} paquetes"
 
 msgid "Paket zaten kurulu ya da yapılacak bir şey yok."
-msgstr "The package is already installed or there is nothing to do."
+msgstr "O paquete xa está instalado ou non hai nada que facer."
 
 msgid "İndirilecek: {}"
-msgstr "To download: {}"
+msgstr "Para descargar: {}"
 
 msgid "Diskte kaplayacak: {}"
-msgstr "Disk space needed: {}"
+msgstr "Espazo necesario: {}"
 
 msgid "{} ek paket (bağımlılık) kurulacak"
-msgstr "{} extra packages (dependencies) will be installed"
+msgstr "Instalaranse {} paquetes adicionais (dependencias)"
 
 msgid "{} kurulu paket yükseltilecek"
-msgstr "{} installed packages will be upgraded"
+msgstr "Actualizaranse {} paquetes instalados"
 
 msgid "Kaldırılacak: {}"
-msgstr "To be removed: {}"
+msgstr "Para eliminar: {}"
 
 msgid "Bu paket sistemin temel bir parçası; kaldırılamaz."
-msgstr "This package is an essential part of the system; it can't be removed."
+msgstr "Este paquete é unha parte esencial do sistema; non se pode eliminar."
 
 msgid "Bu kurulum temel sistem paketlerini kaldırırdı ({}); engellendi."
-msgstr "This installation would remove essential system packages ({}); blocked."
+msgstr "Esta instalación eliminaría paquetes esenciais do sistema ({}); bloqueada."
 
 msgid "Bu işlem {} paketi kaldırır. Devam etmeden önce listeye göz atın."
-msgstr "This removes {} packages. Look at the list before you continue."
+msgstr "Esta operación elimina {} paquetes. Revise a lista antes de continuar."
 
 msgid "Dikkat: masaüstü ya da paket sistemi için önemli paketler etkilenir ({}). Kaldırmak sistemi kullanılamaz bırakabilir."
-msgstr "Warning: packages important for the desktop or the package system are affected ({}). Removing them may leave the system unusable."
+msgstr "Atención: afecta a paquetes importantes para o escritorio ou o sistema de paquetes ({}). Eliminalos pode deixar o sistema inutilizable."
 
 msgid "Yerel dosya: imza denetimi yapılmaz; yalnız güvendiğiniz kaynaklardan kurun."
-msgstr "Local file: the signature is not checked; only install from sources you trust."
+msgstr "Ficheiro local: non se comproba a sinatura; instale só desde fontes de confianza."
 
 msgid "Depodan gelir; paketin imzası apt tarafından doğrulanır."
-msgstr "Comes from the repository; apt verifies the package signature."
+msgstr "Vén do repositorio; apt verifica a sinatura do paquete."
 
 msgid "Sistem paketi: korumalı alan olmadan, kullanıcının tüm yetkileriyle çalışır."
-msgstr "System package: runs without a sandbox, with all the rights of the user."
+msgstr "Paquete do sistema: execútase sen illamento, con todos os permisos do usuario."
 
 msgid "Paket listesi"
-msgstr "Package list"
+msgstr "Lista de paquetes"
 
 msgid "Uygulama bilgileri"
-msgstr "App information"
+msgstr "Información dos aplicativos"
 
 msgid "İzinler okunamadığı için kurulum yapılmadı."
-msgstr "Nothing was installed because the permissions could not be read."
+msgstr "Non se instalou porque non se puideron ler os permisos."
 
 msgid "İzinler hesaplanıyor; biraz sonra yeniden deneyin."
-msgstr "Working out the permissions; try again shortly."
+msgstr "Estanse a calcular os permisos; ténteo de novo nun momento."
 
 msgid "{} kaldırılsın mı?"
-msgstr "Remove {}?"
+msgstr "Eliminar {}?"
 
 msgid "Uygulama kaldırılacak. Belgeleriniz silinmez."
-msgstr "The app will be removed. Your documents are not deleted."
+msgstr "Eliminarase o aplicativo. Os seus documentos non se borran."
 
 msgid "{} kaldırılamaz: temel sistem paketleri etkilenir ({})."
-msgstr "{} can't be removed: essential system packages are affected ({})."
+msgstr "Non se pode eliminar {}: afecta a paquetes esenciais do sistema ({})."
 
 msgid "{} ile birlikte ona bağlı {} paket daha kaldırılacak:\n{}"
-msgstr "Removing {} also removes {} packages that depend on it:\n{}"
+msgstr "Xunto con {} eliminaranse tamén {} paquetes que dependen del:\n{}"
 
 msgid "{} kaldırılacak."
-msgstr "{} will be removed."
+msgstr "Eliminarase {}."
 
 msgid "\nBelgeleriniz ve ayarlarınız silinmez."
-msgstr "\nYour documents and settings are not deleted."
+msgstr "\nOs seus documentos e axustes non se borran."
 
 msgid "\n\nDİKKAT: {} sistem için önemli. Kaldırmak masaüstünü ya da paket yönetimini bozabilir."
-msgstr "\n\nWARNING: {} are important for the system. Removing them may break the desktop or package management."
+msgstr "\n\nATENCIÓN: {} é importante para o sistema. Eliminalo pode estragar o escritorio ou a xestión de paquetes."
 
 msgid "Yine de kaldır"
-msgstr "Remove anyway"
+msgstr "Eliminar igualmente"
 
 msgid "{} kurulamaz: temel sistem paketlerini kaldırırdı ({})."
-msgstr "{} can't be installed: it would remove essential system packages ({})."
+msgstr "Non se pode instalar {}: eliminaría paquetes esenciais do sistema ({})."
 
 msgid "{} kurulsun mu?"
-msgstr "Install {}?"
+msgstr "Instalar {}?"
 
 msgid "Bu kurulum şu paketleri kaldıracak: {}"
-msgstr "This installation will remove these packages: {}"
+msgstr "Esta instalación eliminará os paquetes: {}"
 
 msgid "Çakışma nedeniyle kaldırılacak: {}"
-msgstr "To be removed because of a conflict: {}"
+msgstr "Para eliminar por conflito: {}"
 
 msgid "depo bilinmiyor"
-msgstr "repository unknown"
+msgstr "repositorio descoñecido"
 
 msgid "izinler okunamadı"
-msgstr "could not read the permissions"
+msgstr "non se puideron ler os permisos"
 
 msgid "Yeni izinler"
-msgstr "New permissions"
+msgstr "Permisos novos"
 
 msgid "Güncelleme yeni izinler istiyor:\n{}"
-msgstr "The update asks for new permissions:\n{}"
+msgstr "A actualización pide permisos novos:\n{}"
 
 msgid "Yine de güncelle"
-msgstr "Update anyway"
+msgstr "Actualizar igualmente"
 
 msgid "Güncelleme temel paketleri kaldırırdı ({}); yapılmadı."
-msgstr "The update would remove essential packages ({}); not done."
+msgstr "A actualización tería eliminado paquetes esenciais ({}); non se fixo."
 
 msgid "Tümü güncellensin mi?"
-msgstr "Update everything?"
+msgstr "Actualizar todo?"
 
 msgid "Güncelleme şu paketleri kaldıracak: {}"
-msgstr "The update will remove these packages: {}"
+msgstr "A actualización eliminará os paquetes: {}"
 
 msgid "Sistem güncellemeleri"
-msgstr "System updates"
+msgstr "Actualizacións do sistema"
 
 msgid "kaldırıldı"
-msgstr "removed"
+msgstr "eliminado"
 
 msgid "güncellendi"
-msgstr "updated"
+msgstr "actualizado"
 
 msgid "Sistem güncellendi ({} paket)."
-msgstr "System updated ({} packages)."
+msgstr "Sistema actualizado ({} paquetes)."
 
 msgid "Sistem güncellendi."
-msgstr "System updated."
+msgstr "Sistema actualizado."
 
 msgid "çıkış kodu {}"
-msgstr "exit code {}"
+msgstr "código de saída {}"
 
 msgid "Bu dosyanın adı desteklenmeyen karakterler içeriyor; yeniden adlandırıp tekrar deneyin."
-msgstr "This file's name contains unsupported characters; rename it and try again."
+msgstr "O nome deste ficheiro ten caracteres non admitidos; cámbieo e ténteo de novo."
 
 msgid "{} okunamadı: geçerli bir .deb paketi değil."
-msgstr "Could not read {}: not a valid .deb package."
+msgstr "Non se puido ler {}: non é un paquete .deb válido."
 
 msgid "başlatıcı yok"
-msgstr "no launcher"
+msgstr "sen iniciador"
 
 msgid "paket adı yok"
-msgstr "no package name"
+msgstr "sen nome de paquete"
 
 msgid "geçersiz paket adı: {}"
-msgstr "invalid package name: {}"
+msgstr "nome de paquete non válido: {}"
 
 msgid "geçersiz .deb yolu"
-msgstr "invalid .deb path"
+msgstr "ruta .deb non válida"
 
 msgid "Hazırlanıyor"
-msgstr "Preparing"
+msgstr "Preparando"
 
 msgid "İndiriliyor"
-msgstr "Downloading"
+msgstr "Descargando"
 
 msgid "Paketler açılıyor"
-msgstr "Unpacking packages"
+msgstr "Desempaquetando"
 
 msgid "Yapılandırılıyor"
-msgstr "Configuring"
+msgstr "Configurando"
 
 msgid "Kaldırılıyor"
-msgstr "Removing"
+msgstr "Eliminando"
 
 msgid "Paket listesi yenileniyor"
-msgstr "Refreshing the package list"
+msgstr "Actualizando a lista de paquetes"
 
 msgid "Sistem dili"
 msgstr "Idioma do sistema"
@@ -732,7 +732,7 @@ msgid "Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri."
 msgstr "Software libre con licenza GNU GPL 3.0 ou posterior."
 
 msgid "Uygulama Mağazası"
-msgstr "App Store"
+msgstr "Tenda de aplicativos"
 
 msgid "Uygulama bul, kur ve güncelle"
-msgstr "Find, install and update apps"
+msgstr "Buscar, instalar e actualizar aplicativos"

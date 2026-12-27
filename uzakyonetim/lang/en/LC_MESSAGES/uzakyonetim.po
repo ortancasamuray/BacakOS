@@ -833,6 +833,21 @@ msgstr "New panel administrator"
 msgid "Ekle"
 msgstr "Add"
 
+msgid "bilgi"
+msgstr "info"
+
+msgid "düşük"
+msgstr "low"
+
+msgid "orta"
+msgstr "medium"
+
+msgid "yüksek"
+msgstr "high"
+
+msgid "kritik"
+msgstr "critical"
+
 msgid "nmcli çalıştırılamadı: {}"
 msgstr "could not run nmcli: {}"
 
@@ -1144,12 +1159,6 @@ msgstr "ca.key: {} — run `kurulum` first"
 
 msgid "geçersiz ad: {}"
 msgstr "invalid name: {}"
-
-msgid "düşük"
-msgstr "low"
-
-msgid "yüksek"
-msgstr "high"
 
 msgid "kapandı"
 msgstr "closed"
@@ -1957,12 +1966,3 @@ msgstr "the content is not JSON: {}"
 
 msgid "{} (YZ notu, daha düşük risk gördü: {})"
 msgstr "{} (AI note, it saw a lower risk: {})"
-
-msgid "bilgi"
-msgstr "info"
-
-msgid "orta"
-msgstr "medium"
-
-msgid "kritik"
-msgstr "critical"

@@ -300,424 +300,424 @@ msgid "{}ev dizinindeki tüm dosyalara yazabilir (başlangıç betikleri dahil)"
 msgstr "{}يمكنه الكتابة في كل ملفات المجلد الشخصي (بما فيها نصوص بدء التشغيل)"
 
 msgid "Sistem programları (/usr){}"
-msgstr "System programs (/usr){}"
+msgstr "برامج النظام (/usr){}"
 
 msgid "Sistem ayarları (/etc){}"
-msgstr "System settings (/etc){}"
+msgstr "إعدادات النظام (/etc){}"
 
 msgid "İndirilenler"
-msgstr "Downloads"
+msgstr "التنزيلات"
 
 msgid "Belgeler"
-msgstr "Documents"
+msgstr "المستندات"
 
 msgid "Resimler"
-msgstr "Pictures"
+msgstr "الصور"
 
 msgid "Müzik"
-msgstr "Music"
+msgstr "الموسيقى"
 
 msgid "Videolar"
-msgstr "Videos"
+msgstr "الفيديو"
 
 msgid "Masaüstü"
-msgstr "Desktop"
+msgstr "سطح المكتب"
 
 msgid "Ortak"
-msgstr "Public"
+msgstr "عام"
 
 msgid "Şablonlar"
-msgstr "Templates"
+msgstr "القوالب"
 
 msgid "Takılı diskler{}"
-msgstr "Attached drives{}"
+msgstr "الأقراص المتصلة{}"
 
 msgid "Ekran ve ses yakalama (PipeWire)"
-msgstr "Screen and sound capture (PipeWire)"
+msgstr "التقاط الشاشة والصوت (PipeWire)"
 
 msgid "Dosyaları okuyabilir: {}"
-msgstr "Can read files: {}"
+msgstr "يمكنه قراءة الملفات: {}"
 
 msgid "{}dosyalara yazabilir: {}"
-msgstr "{}can write to files: {}"
+msgstr "{}يمكنه الكتابة في الملفات: {}"
 
 msgid "{}korumalı alanın dışında komut çalıştırabilir"
-msgstr "{}can run commands outside the sandbox"
+msgstr "{}يمكنه تشغيل أوامر خارج البيئة المعزولة"
 
 msgid "{}oturum hizmetiyle konuşur: {}"
-msgstr "{}talks to a session service: {}"
+msgstr "{}يتواصل مع خدمة الجلسة: {}"
 
 msgid "D-Bus hizmeti sunar: {}"
-msgstr "Provides a D-Bus service: {}"
+msgstr "يقدّم خدمة D-Bus: {}"
 
 msgid "Başka bir uygulamayla konuşur: {}"
-msgstr "Talks to another app: {}"
+msgstr "يتواصل مع تطبيق آخر: {}"
 
 msgid "Oca"
-msgstr "Jan"
+msgstr "يناير"
 
 msgid "Şub"
-msgstr "Feb"
+msgstr "فبراير"
 
 msgid "Mar"
-msgstr "Mar"
+msgstr "مارس"
 
 msgid "Nis"
-msgstr "Apr"
+msgstr "أبريل"
 
 msgid "May"
-msgstr "May"
+msgstr "مايو"
 
 msgid "Haz"
-msgstr "Jun"
+msgstr "يونيو"
 
 msgid "Tem"
-msgstr "Jul"
+msgstr "يوليو"
 
 msgid "Ağu"
-msgstr "Aug"
+msgstr "أغسطس"
 
 msgid "Eyl"
-msgstr "Sep"
+msgstr "سبتمبر"
 
 msgid "Eki"
-msgstr "Oct"
+msgstr "أكتوبر"
 
 msgid "Kas"
-msgstr "Nov"
+msgstr "نوفمبر"
 
 msgid "İnternet"
-msgstr "Internet"
+msgstr "الإنترنت"
 
 msgid "Medya"
-msgstr "Media"
+msgstr "الوسائط"
 
 msgid "Grafik"
-msgstr "Graphics"
+msgstr "الرسوميات"
 
 msgid "Geliştirme"
-msgstr "Development"
+msgstr "التطوير"
 
 msgid "Ofis"
-msgstr "Office"
+msgstr "المكتب"
 
 msgid "Eğitim"
-msgstr "Education"
+msgstr "التعليم"
 
 msgid "Oyun"
-msgstr "Games"
+msgstr "الألعاب"
 
 msgid "Sistem"
-msgstr "System"
+msgstr "النظام"
 
 msgid "Kurulum"
 msgstr "التثبيت"
 
 msgid "Kaldırma"
-msgstr "Removal"
+msgstr "الإزالة"
 
 msgid "Güncelleme"
-msgstr "Update"
+msgstr "التحديث"
 
 msgid "Liste yenileme"
-msgstr "List refresh"
+msgstr "تحديث القائمة"
 
 msgid "Yetkili yardımcı başlatılamadı: {}"
-msgstr "Could not start the privileged helper: {}"
+msgstr "تعذّر تشغيل المساعد ذي الصلاحيات: {}"
 
 msgid "Yetkilendirme yapılamadı: Polkit kimlik doğrulama aracı çalışmıyor."
-msgstr "Could not authorise: the Polkit authentication agent is not running."
+msgstr "لا يمكن منح الإذن: وكيل مصادقة Polkit لا يعمل."
 
 msgid "Yetki verilmedi: parola sorusu iptal edildi."
-msgstr "Not authorised: the password prompt was cancelled."
+msgstr "لم يُمنح الإذن: أُلغي طلب كلمة المرور."
 
 msgid "Yetki verilmedi: parola sorusu iptal edildi ya da parola doğrulanamadı."
-msgstr "Not authorised: the password prompt was cancelled or the password was not verified."
+msgstr "لم يُمنح الإذن: أُلغي طلب كلمة المرور أو تعذّر التحقق منها."
 
 msgid "Yetki verilmedi."
-msgstr "Not authorised."
+msgstr "لم يُمنح الإذن."
 
 msgid "Yetkili yardımcı başlatılamadı."
-msgstr "Could not start the privileged helper."
+msgstr "تعذّر تشغيل المساعد ذي الصلاحيات."
 
 msgid "Yetki bekleniyor"
-msgstr "Waiting for authorisation"
+msgstr "في انتظار الإذن"
 
 msgid "Yetkili yardımcıya ulaşılamadı."
-msgstr "Could not reach the privileged helper."
+msgstr "تعذّر الوصول إلى المساعد ذي الصلاحيات."
 
 msgid "Yetkili yardımcı beklenmedik biçimde kapandı."
-msgstr "The privileged helper closed unexpectedly."
+msgstr "أُغلق المساعد ذو الصلاحيات فجأة."
 
 msgid "flatpak başarısız oldu"
-msgstr "flatpak failed"
+msgstr "فشل flatpak"
 
 msgid "Başka bir paket işlemi bitmeyi bekliyor ({}, {})"
-msgstr "Another package operation is still running ({}, {})"
+msgstr "في انتظار انتهاء عملية حزم أخرى ({}، {})"
 
 msgid "Editörün Seçimi"
-msgstr "Editor's Choice"
+msgstr "اختيار المحرر"
 
 msgid "Ekibimizin önerdikleri"
-msgstr "Recommended by our team"
+msgstr "يوصي به فريقنا"
 
 msgid "Popüler Dokunmatik Araçlar"
-msgstr "Popular Touch Tools"
+msgstr "أدوات اللمس الشائعة"
 
 msgid "Parmak ve kalemle rahat kullanılanlar"
-msgstr "Comfortable to use with finger and pen"
+msgstr "سهلة الاستخدام بالإصبع والقلم"
 
 msgid "Fen, matematik, dil ve daha fazlası"
-msgstr "Science, maths, language and more"
+msgstr "العلوم والرياضيات واللغات والمزيد"
 
 msgid "Sistem ve Ağ"
-msgstr "System and Network"
+msgstr "النظام والشبكة"
 
 msgid "Bakım, güvenlik ve bağlantı araçları"
-msgstr "Maintenance, security and connection tools"
+msgstr "أدوات الصيانة والأمان والاتصال"
 
 msgid "Yaratıcılık"
-msgstr "Creativity"
+msgstr "الإبداع"
 
 msgid "Çizim, fotoğraf, ses ve video"
-msgstr "Drawing, photo, sound and video"
+msgstr "الرسم والصور والصوت والفيديو"
 
 msgid "Ofis ve Verimlilik"
-msgstr "Office and Productivity"
+msgstr "المكتب والإنتاجية"
 
 msgid "Oyunlar"
-msgstr "Games"
+msgstr "الألعاب"
 
 msgid "Flathub'dan"
-msgstr "From Flathub"
+msgstr "من Flathub"
 
 msgid "Korumalı alanda çalışan Flatpak uygulamaları"
-msgstr "Flatpak apps running in a sandbox"
+msgstr "تطبيقات Flatpak تعمل في بيئة معزولة"
 
 msgid "{} (yeni yapı)"
-msgstr "{} (new build)"
+msgstr "{} (بناء جديد)"
 
 msgid "Son denetim: az önce"
-msgstr "Last check: just now"
+msgstr "آخر فحص: الآن"
 
 msgid "{} sistem paketi"
-msgstr "{} system packages"
+msgstr "حزم النظام: {}"
 
 msgid "{} iş sırada"
-msgstr "{} jobs queued"
+msgstr "المهام في الانتظار: {}"
 
 msgid "Ad, açıklama ya da paket adıyla arayın; çiplerle daraltın."
-msgstr "Search by name, description or package name; narrow down with the chips."
+msgstr "ابحث بالاسم أو الوصف أو اسم الحزمة، وضيّق البحث بالوسوم."
 
 msgid "Sonuç bulunamadı. \"Tüm paketler\" çipiyle uygulama olmayan paketleri de arayabilirsiniz."
-msgstr "No results. With the \"All packages\" chip you can also search packages that aren't apps."
+msgstr "لا نتائج. بوسم \"كل الحزم\" يمكنك أيضًا البحث عن الحزم التي ليست تطبيقات."
 
 msgid "İlk 300 sonuç"
-msgstr "First 300 results"
+msgstr "أول 300 نتيجة"
 
 msgid "{} sonuç"
-msgstr "{} results"
+msgstr "النتائج: {}"
 
 msgid "İndirilecek: en çok {}"
-msgstr "To download: at most {}"
+msgstr "التنزيل: {} على الأكثر"
 
 msgid "Diskte kapladığı"
-msgstr "Disk space used"
+msgstr "المساحة المستخدمة"
 
 msgid "Diskte kaplayacak"
-msgstr "Disk space needed"
+msgstr "المساحة المطلوبة"
 
 msgid "Çalışma ortamı: {} {} (kurulu değilse o da indirilir)"
-msgstr "Runtime: {} {} (downloaded too if not installed)"
+msgstr "بيئة التشغيل: {} {} (تُنزّل أيضًا إن لم تكن مثبّتة)"
 
 msgid "İzinler okunamadı."
-msgstr "Could not read the permissions."
+msgstr "تعذّرت قراءة الأذونات."
 
 msgid "Uygulamanın izinleri okunamadı ({}); izinleri görülmeden kurulum yapılmaz."
-msgstr "Could not read the app's permissions ({}); nothing is installed without seeing them."
+msgstr "تعذّرت قراءة أذونات التطبيق ({})؛ لا يُثبَّت دون الاطلاع عليها."
 
 msgid "Korumalı alanda (sandbox) çalışır, ancak bazı izinleri bu sınırı aşar:"
-msgstr "Runs in a sandbox, but some of its permissions go beyond it:"
+msgstr "يعمل في بيئة معزولة، لكن بعض الأذونات تتجاوز هذا الحد:"
 
 msgid "Korumalı alanda (sandbox) çalışır; erişimi aşağıdakilerle sınırlıdır:"
-msgstr "Runs in a sandbox; its access is limited to the following:"
+msgstr "يعمل في بيئة معزولة؛ ويقتصر وصوله على ما يلي:"
 
 msgid "Özel bir izin istemiyor"
-msgstr "Asks for no special permission"
+msgstr "لا يطلب أي إذن خاص"
 
 msgid "Bu uygulama korumalı alanın dışına çıkabilecek izinler istiyor (\"Dikkat\" ile işaretli). Yalnız güvendiğiniz uygulamaları kurun."
-msgstr "This app asks for permissions that can escape the sandbox (marked \"Warning\"). Only install apps you trust."
+msgstr "يطلب هذا التطبيق أذونات تتيح له الخروج من البيئة المعزولة (معلّمة بكلمة \"تنبيه\"). ثبّت التطبيقات التي تثق بها فقط."
 
 msgid "Diskte kapladığı: {}"
-msgstr "Disk space used: {}"
+msgstr "المساحة المستخدمة: {}"
 
 msgid "Kaldırılırsa {} paket daha kaldırılır"
-msgstr "Removing it also removes {} more packages"
+msgstr "ستُزال معه حزم أخرى عددها {}"
 
 msgid "Paket zaten kurulu ya da yapılacak bir şey yok."
-msgstr "The package is already installed or there is nothing to do."
+msgstr "الحزمة مثبّتة بالفعل أو لا يوجد ما يُفعل."
 
 msgid "İndirilecek: {}"
-msgstr "To download: {}"
+msgstr "التنزيل: {}"
 
 msgid "Diskte kaplayacak: {}"
-msgstr "Disk space needed: {}"
+msgstr "المساحة المطلوبة: {}"
 
 msgid "{} ek paket (bağımlılık) kurulacak"
-msgstr "{} extra packages (dependencies) will be installed"
+msgstr "ستُثبَّت حزم إضافية (تبعيات) عددها {}"
 
 msgid "{} kurulu paket yükseltilecek"
-msgstr "{} installed packages will be upgraded"
+msgstr "ستُحدَّث حزم مثبّتة عددها {}"
 
 msgid "Kaldırılacak: {}"
-msgstr "To be removed: {}"
+msgstr "ستُزال: {}"
 
 msgid "Bu paket sistemin temel bir parçası; kaldırılamaz."
-msgstr "This package is an essential part of the system; it can't be removed."
+msgstr "هذه الحزمة جزء أساسي من النظام ولا يمكن إزالتها."
 
 msgid "Bu kurulum temel sistem paketlerini kaldırırdı ({}); engellendi."
-msgstr "This installation would remove essential system packages ({}); blocked."
+msgstr "هذا التثبيت سيزيل حزمًا أساسية من النظام ({})؛ تم منعه."
 
 msgid "Bu işlem {} paketi kaldırır. Devam etmeden önce listeye göz atın."
-msgstr "This removes {} packages. Look at the list before you continue."
+msgstr "تزيل هذه العملية حزمًا عددها {}. راجع القائمة قبل المتابعة."
 
 msgid "Dikkat: masaüstü ya da paket sistemi için önemli paketler etkilenir ({}). Kaldırmak sistemi kullanılamaz bırakabilir."
-msgstr "Warning: packages important for the desktop or the package system are affected ({}). Removing them may leave the system unusable."
+msgstr "تنبيه: يمس ذلك حزمًا مهمة لسطح المكتب أو لنظام الحزم ({}). قد تجعل إزالتها النظام غير صالح للاستخدام."
 
 msgid "Yerel dosya: imza denetimi yapılmaz; yalnız güvendiğiniz kaynaklardan kurun."
-msgstr "Local file: the signature is not checked; only install from sources you trust."
+msgstr "ملف محلي: لا يُتحقق من التوقيع؛ ثبّت من مصادر موثوقة فقط."
 
 msgid "Depodan gelir; paketin imzası apt tarafından doğrulanır."
-msgstr "Comes from the repository; apt verifies the package signature."
+msgstr "من المستودع؛ يتحقق apt من توقيع الحزمة."
 
 msgid "Sistem paketi: korumalı alan olmadan, kullanıcının tüm yetkileriyle çalışır."
-msgstr "System package: runs without a sandbox, with all the rights of the user."
+msgstr "حزمة نظام: تعمل دون عزل وبكل صلاحيات المستخدم."
 
 msgid "Paket listesi"
-msgstr "Package list"
+msgstr "قائمة الحزم"
 
 msgid "Uygulama bilgileri"
-msgstr "App information"
+msgstr "معلومات التطبيقات"
 
 msgid "İzinler okunamadığı için kurulum yapılmadı."
-msgstr "Nothing was installed because the permissions could not be read."
+msgstr "لم يُثبَّت لأن الأذونات لم تُقرأ."
 
 msgid "İzinler hesaplanıyor; biraz sonra yeniden deneyin."
-msgstr "Working out the permissions; try again shortly."
+msgstr "يجري حساب الأذونات؛ أعد المحاولة بعد قليل."
 
 msgid "{} kaldırılsın mı?"
-msgstr "Remove {}?"
+msgstr "إزالة {}؟"
 
 msgid "Uygulama kaldırılacak. Belgeleriniz silinmez."
-msgstr "The app will be removed. Your documents are not deleted."
+msgstr "سيُزال التطبيق. لن تُحذف مستنداتك."
 
 msgid "{} kaldırılamaz: temel sistem paketleri etkilenir ({})."
-msgstr "{} can't be removed: essential system packages are affected ({})."
+msgstr "لا يمكن إزالة {}: يمس ذلك حزمًا أساسية من النظام ({})."
 
 msgid "{} ile birlikte ona bağlı {} paket daha kaldırılacak:\n{}"
-msgstr "Removing {} also removes {} packages that depend on it:\n{}"
+msgstr "مع {} ستُزال أيضًا الحزم المعتمدة عليه وعددها {}:\n{}"
 
 msgid "{} kaldırılacak."
-msgstr "{} will be removed."
+msgstr "سيُزال {}."
 
 msgid "\nBelgeleriniz ve ayarlarınız silinmez."
-msgstr "\nYour documents and settings are not deleted."
+msgstr "\nلن تُحذف مستنداتك وإعداداتك."
 
 msgid "\n\nDİKKAT: {} sistem için önemli. Kaldırmak masaüstünü ya da paket yönetimini bozabilir."
-msgstr "\n\nWARNING: {} are important for the system. Removing them may break the desktop or package management."
+msgstr "\n\nتنبيه: {} مهم للنظام. قد تُفسد إزالته سطح المكتب أو إدارة الحزم."
 
 msgid "Yine de kaldır"
-msgstr "Remove anyway"
+msgstr "إزالة على أي حال"
 
 msgid "{} kurulamaz: temel sistem paketlerini kaldırırdı ({})."
-msgstr "{} can't be installed: it would remove essential system packages ({})."
+msgstr "لا يمكن تثبيت {}: سيزيل حزمًا أساسية من النظام ({})."
 
 msgid "{} kurulsun mu?"
-msgstr "Install {}?"
+msgstr "تثبيت {}؟"
 
 msgid "Bu kurulum şu paketleri kaldıracak: {}"
-msgstr "This installation will remove these packages: {}"
+msgstr "سيزيل هذا التثبيت الحزم التالية: {}"
 
 msgid "Çakışma nedeniyle kaldırılacak: {}"
-msgstr "To be removed because of a conflict: {}"
+msgstr "ستُزال بسبب تعارض: {}"
 
 msgid "depo bilinmiyor"
-msgstr "repository unknown"
+msgstr "مستودع غير معروف"
 
 msgid "izinler okunamadı"
-msgstr "could not read the permissions"
+msgstr "تعذّرت قراءة الأذونات"
 
 msgid "Yeni izinler"
-msgstr "New permissions"
+msgstr "أذونات جديدة"
 
 msgid "Güncelleme yeni izinler istiyor:\n{}"
-msgstr "The update asks for new permissions:\n{}"
+msgstr "يطلب التحديث أذونات جديدة:\n{}"
 
 msgid "Yine de güncelle"
-msgstr "Update anyway"
+msgstr "تحديث على أي حال"
 
 msgid "Güncelleme temel paketleri kaldırırdı ({}); yapılmadı."
-msgstr "The update would remove essential packages ({}); not done."
+msgstr "كان التحديث سيزيل حزمًا أساسية ({})؛ لم يُنفَّذ."
 
 msgid "Tümü güncellensin mi?"
-msgstr "Update everything?"
+msgstr "تحديث الكل؟"
 
 msgid "Güncelleme şu paketleri kaldıracak: {}"
-msgstr "The update will remove these packages: {}"
+msgstr "سيزيل التحديث الحزم التالية: {}"
 
 msgid "Sistem güncellemeleri"
-msgstr "System updates"
+msgstr "تحديثات النظام"
 
 msgid "kaldırıldı"
-msgstr "removed"
+msgstr "أُزيل"
 
 msgid "güncellendi"
-msgstr "updated"
+msgstr "حُدِّث"
 
 msgid "Sistem güncellendi ({} paket)."
-msgstr "System updated ({} packages)."
+msgstr "حُدِّث النظام (الحزم: {})."
 
 msgid "Sistem güncellendi."
-msgstr "System updated."
+msgstr "حُدِّث النظام."
 
 msgid "çıkış kodu {}"
-msgstr "exit code {}"
+msgstr "رمز الخروج {}"
 
 msgid "Bu dosyanın adı desteklenmeyen karakterler içeriyor; yeniden adlandırıp tekrar deneyin."
-msgstr "This file's name contains unsupported characters; rename it and try again."
+msgstr "يحتوي اسم هذا الملف على محارف غير مدعومة؛ أعد تسميته وحاول مجددًا."
 
 msgid "{} okunamadı: geçerli bir .deb paketi değil."
-msgstr "Could not read {}: not a valid .deb package."
+msgstr "تعذّرت قراءة {}: ليست حزمة .deb صالحة."
 
 msgid "başlatıcı yok"
-msgstr "no launcher"
+msgstr "لا يوجد مشغّل"
 
 msgid "paket adı yok"
-msgstr "no package name"
+msgstr "لا يوجد اسم حزمة"
 
 msgid "geçersiz paket adı: {}"
-msgstr "invalid package name: {}"
+msgstr "اسم حزمة غير صالح: {}"
 
 msgid "geçersiz .deb yolu"
-msgstr "invalid .deb path"
+msgstr "مسار .deb غير صالح"
 
 msgid "Hazırlanıyor"
-msgstr "Preparing"
+msgstr "جارٍ التحضير"
 
 msgid "İndiriliyor"
-msgstr "Downloading"
+msgstr "جارٍ التنزيل"
 
 msgid "Paketler açılıyor"
-msgstr "Unpacking packages"
+msgstr "جارٍ فك الحزم"
 
 msgid "Yapılandırılıyor"
-msgstr "Configuring"
+msgstr "جارٍ الإعداد"
 
 msgid "Kaldırılıyor"
-msgstr "Removing"
+msgstr "جارٍ الإزالة"
 
 msgid "Paket listesi yenileniyor"
-msgstr "Refreshing the package list"
+msgstr "جارٍ تحديث قائمة الحزم"
 
 msgid "Sistem dili"
 msgstr "لغة النظام"
@@ -732,7 +732,7 @@ msgid "Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri."
 msgstr "برنامج حر: GNU GPL 3.0 أو أحدث."
 
 msgid "Uygulama Mağazası"
-msgstr "App Store"
+msgstr "متجر التطبيقات"
 
 msgid "Uygulama bul, kur ve güncelle"
-msgstr "Find, install and update apps"
+msgstr "ابحث عن التطبيقات وثبّتها وحدّثها"

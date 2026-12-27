@@ -3,103 +3,103 @@ msgstr "Content-Type: text/plain; charset=UTF-8\n"
 "Language: hu\n"
 
 msgid "{} ekranı"
-msgstr "Screen of {}"
+msgstr "{} képernyője"
 
 msgid "Dil"
-msgstr "Language"
+msgstr "Nyelv"
 
 msgid "Sistem dili"
 msgstr "Rendszernyelv"
 
 msgid "Oturum sona erdi"
-msgstr "The session has expired"
+msgstr "A munkamenet lejárt"
 
 msgid "Hata {}"
-msgstr "Error {}"
+msgstr "{} hiba"
 
 msgid "hiç"
-msgstr "never"
+msgstr "soha"
 
 msgid "{} sn önce"
-msgstr "{} s ago"
+msgstr "{} mp-e"
 
 msgid "{} dk önce"
-msgstr "{} min ago"
+msgstr "{} perce"
 
 msgid "{} sa önce"
-msgstr "{} h ago"
+msgstr "{} órája"
 
 msgid "Yeni parolalar aynı değil."
-msgstr "The new passwords are not the same."
+msgstr "Az új jelszavak nem egyeznek."
 
 msgid "Görüntü yok"
-msgstr "No image"
+msgstr "Nincs kép"
 
 msgid "Makine filodan çıkarılmış"
-msgstr "The machine was removed from the fleet"
+msgstr "A gépet eltávolították a gépparkból"
 
 msgid "Makine çevrimdışı"
-msgstr "The machine is offline"
+msgstr "A gép nincs vonalban"
 
 msgid "Ajan bu özelliği desteklemiyor (uzakyonetim-ajan 0.1.0-14 ve sonrası gerekir)"
-msgstr "The agent doesn't support this (uzakyonetim-ajan 0.1.0-14 or later is needed)"
+msgstr "Az ügynök nem támogatja ezt (uzakyonetim-ajan 0.1.0-14 vagy újabb szükséges)"
 
 msgid "Makinenin yerel politikası ad değiştirmeyi kapatıyor"
-msgstr "The machine's local policy forbids renaming"
+msgstr "A gép helyi házirendje tiltja az átnevezést"
 
 msgid "Bilgisayarın adını (hostname) değiştir"
-msgstr "Change the computer's name (hostname)"
+msgstr "Számítógépnév (hostname) módosítása"
 
 msgid "Adı değiştir"
-msgstr "Rename"
+msgstr "Név módosítása"
 
 msgid "Yeni bilgisayar adı"
-msgstr "New computer name"
+msgstr "Új számítógépnév"
 
 msgid "İngilizce harf, rakam ve kısa çizgi; Türkçe harf, boşluk ve nokta olmaz (ör. tahta-12, Lab1-Sinif3). "
-msgstr "English letters, digits and hyphens; no spaces or dots (e.g. board-12, Lab1-Class3). "
+msgstr "Angol betűk, számjegyek és kötőjel; török betű, szóköz és pont nem lehet (pl. tahta-12, Lab1-Osztaly3). "
 
 msgid "Ad makinede hemen değişir; açık oturumlardaki bazı uygulamalar için oturumu kapatıp açmak ya da yeniden başlatmak gerekebilir."
-msgstr "The name changes on the machine at once; some applications in open sessions may need a new login or a restart."
+msgstr "A név a gépen azonnal megváltozik; a nyitott munkamenetek egyes alkalmazásaihoz újbóli belépés vagy újraindítás kellhet."
 
 msgid "Vazgeç"
 msgstr "Mégse"
 
 msgid "Ad aynı."
-msgstr "The name is the same."
+msgstr "A név ugyanaz."
 
 msgid "{} — Bilgisayar adı"
-msgstr "{} — Computer name"
+msgstr "{} — Számítógépnév"
 
 msgid "Ajan bu özelliği desteklemiyor (uzakyonetim-ajan 0.1.0-15 ve sonrası gerekir)"
-msgstr "The agent doesn't support this (uzakyonetim-ajan 0.1.0-15 or later is needed)"
+msgstr "Az ügynök nem támogatja ezt (uzakyonetim-ajan 0.1.0-15 vagy újabb szükséges)"
 
 msgid "Makinenin yerel politikası ağ ayarını kapatıyor"
-msgstr "The machine's local policy forbids network settings"
+msgstr "A gép helyi házirendje tiltja a hálózati beállítást"
 
 msgid "Ethernet / Wi-Fi bağlantılarına statik IP ya da DHCP"
-msgstr "Static IP or DHCP for Ethernet / Wi-Fi connections"
+msgstr "Rögzített IP vagy DHCP az Ethernet- / Wi-Fi-kapcsolatokhoz"
 
 msgid "IP değiştir"
-msgstr "Change IP"
+msgstr "IP módosítása"
 
 msgid "Uygulanıyor"
-msgstr "Applying"
+msgstr "Alkalmazás"
 
 msgid "Uygulandı"
-msgstr "Applied"
+msgstr "Alkalmazva"
 
 msgid "Geri alındı"
-msgstr "Reverted"
+msgstr "Visszavonva"
 
 msgid "Hata"
-msgstr "Error"
+msgstr "Hiba"
 
 msgid "Bağlantılar yükleniyor…"
-msgstr "Loading connections…"
+msgstr "Kapcsolatok betöltése…"
 
 msgid "{} — IP ayarı"
-msgstr "{} — IP settings"
+msgstr "{} — IP-beállítás"
 
 msgid "Yenile"
 msgstr "Frissítés"
@@ -108,265 +108,265 @@ msgid "Geri"
 msgstr "Vissza"
 
 msgid "Son değişiklik ({}): "
-msgstr "Last change ({}): "
+msgstr "Utolsó módosítás ({}): "
 
 msgid "Ethernet ya da Wi-Fi bağlantısı yok."
-msgstr "There is no Ethernet or Wi-Fi connection."
+msgstr "Nincs Ethernet- vagy Wi-Fi-kapcsolat."
 
 msgid "ağ geçidi {}"
-msgstr "gateway {}"
+msgstr "átjáró {}"
 
 msgid "Statik: {}"
-msgstr "Static: {}"
+msgstr "Rögzített: {}"
 
 msgid "DHCP (otomatik)"
-msgstr "DHCP (automatic)"
+msgstr "DHCP (automatikus)"
 
 msgid "Yöntem: {}"
-msgstr "Method: {}"
+msgstr "Mód: {}"
 
 msgid "Şu an: {}"
-msgstr "Now: {}"
+msgstr "Most: {}"
 
 msgid "adres yok"
-msgstr "no address"
+msgstr "nincs cím"
 
 msgid "Etkin değil"
-msgstr "Not active"
+msgstr "Nem aktív"
 
 msgid "Ajan sunucuya bu bağlantıdan ulaşıyor"
-msgstr "The agent reaches the server through this connection"
+msgstr "Az ügynök ezen a kapcsolaton éri el a kiszolgálót"
 
 msgid "sunucu bağlantısı"
-msgstr "server connection"
+msgstr "kiszolgálókapcsolat"
 
 msgid "Düzenle"
-msgstr "Edit"
+msgstr "Szerkesztés"
 
 msgid "IP adresi / ağ öneki"
-msgstr "IP address / prefix"
+msgstr "IP-cím / hálózati előtag"
 
 msgid "Ağ geçidi (boş bırakılabilir)"
-msgstr "Gateway (may be left empty)"
+msgstr "Átjáró (üresen hagyható)"
 
 msgid "DNS sunucuları (boşlukla ayırın, en çok 3)"
-msgstr "DNS servers (separate with spaces, at most 3)"
+msgstr "DNS-kiszolgálók (szóközzel elválasztva, legfeljebb 3)"
 
 msgid "Otomatik (DHCP)"
-msgstr "Automatic (DHCP)"
+msgstr "Automatikus (DHCP)"
 
 msgid "Statik IP"
-msgstr "Static IP"
+msgstr "Rögzített IP"
 
 msgid "Bu bağlantı sunucuyla iletişimde kullanılıyor: adres değişince makine kısa süre çevrimdışı görünür. "
-msgstr "This connection is used to talk to the server: when the address changes the machine looks offline for a short time. "
+msgstr "Ez a kapcsolat szolgál a kiszolgálóval való kommunikációra: címváltáskor a gép rövid időre vonalon kívül látszik. "
 
 msgid "Yeni ayarla 60 saniye içinde sunucuya ulaşamazsa makine eski ayara kendiliğinden döner."
-msgstr "If it can't reach the server within 60 seconds with the new setting, the machine returns to the old one by itself."
+msgstr "Ha az új beállítással 60 másodpercen belül nem éri el a kiszolgálót, a gép magától visszatér a régihez."
 
 msgid "Bağlantı kısa süre kopup yeniden kurulur. Sunucuya ulaşılamazsa eski ayara dönülür."
-msgstr "The connection drops briefly and comes back. If the server can't be reached, the old setting is restored."
+msgstr "A kapcsolat rövid időre megszakad, majd helyreáll. Ha a kiszolgáló nem érhető el, visszaáll a régi beállítás."
 
 msgid "Bağlantı şu an etkin değil: ayar kaydedilir, bir sonraki bağlanmada geçerli olur."
-msgstr "The connection is not active now: the setting is saved and applies the next time it connects."
+msgstr "A kapcsolat most nem aktív: a beállítás mentésre kerül, és a következő kapcsolódáskor lép érvénybe."
 
 msgid "Uygula"
-msgstr "Apply"
+msgstr "Alkalmaz"
 
 msgid "statik {}"
-msgstr "static {}"
+msgstr "rögzített {}"
 
 msgid "{} — \"{}\" bağlantısı {} olarak ayarlansın mı?\n\nMakine kısa süre çevrimdışı görünecek; sunucuya ulaşamazsa 60 sn içinde eski ayara döner."
-msgstr "{} — set the connection \"{}\" to {}?\n\nThe machine will look offline for a short time; if it can't reach the server it returns to the old setting within 60 s."
+msgstr "{} — a(z) \"{}\" kapcsolat beállítása erre: {}?\n\nA gép rövid időre vonalon kívül látszik; ha nem éri el a kiszolgálót, 60 mp-en belül visszatér a régi beállításhoz."
 
 msgid "Gönderildi: {}. Makine birkaç saniye içinde uygular; {} sn içinde sunucuya ulaşamazsa eski ayara döner. Sonucu görmek için yaklaşık bir dakika sonra \"Yenile\"ye basın."
-msgstr "Sent: {}. The machine applies it within a few seconds; if it can't reach the server within {} s it returns to the old setting. Press \"Refresh\" after about a minute to see the result."
+msgstr "Elküldve: {}. A gép néhány másodpercen belül alkalmazza; ha {} mp-en belül nem éri el a kiszolgálót, visszatér a régi beállításhoz. Az eredményhez kb. egy perc múlva nyomja meg a \"Frissítés\" gombot."
 
 msgid "Kaydedildi: {} (bağlantı etkin olunca geçerli)."
-msgstr "Saved: {} (applies when the connection becomes active)."
+msgstr "Mentve: {} (akkor érvényes, ha a kapcsolat aktív)."
 
 msgid "Kullanıcılar"
-msgstr "Users"
+msgstr "Felhasználók"
 
 msgid "Bu bilgisayarda yeni oturum hesabı aç (Bacak Onay ile)"
-msgstr "Open a new account on this computer (with Bacak Onay)"
+msgstr "Új fiók létrehozása ezen a gépen (Bacak Onay segítségével)"
 
 msgid "Makine çevrimdışı ya da yerel politikası hesap açmayı kapatıyor"
-msgstr "The machine is offline or its local policy forbids opening accounts"
+msgstr "A gép nincs vonalban, vagy a helyi házirendje tiltja a fiókok létrehozását"
 
 msgid "+ Kullanıcı ekle"
-msgstr "+ Add user"
+msgstr "+ Felhasználó hozzáadása"
 
 msgid "iptal"
-msgstr "cancel"
+msgstr "mégse"
 
 msgid "Çevrimiçi"
-msgstr "Online"
+msgstr "Vonalban"
 
 msgid "Son görülme: {}"
-msgstr "Last seen: {}"
+msgstr "Utoljára látva: {}"
 
 msgid "Oturum: {}"
-msgstr "Session: {}"
+msgstr "Munkamenet: {}"
 
 msgid "Giriş ekranı"
-msgstr "Login screen"
+msgstr "Bejelentkezési képernyő"
 
 msgid "Süreci sonlandır"
-msgstr "End process"
+msgstr "Folyamat leállítása"
 
 msgid "Cihazı engelle"
-msgstr "Block device"
+msgstr "Eszköz letiltása"
 
 msgid "Karantinaya al"
-msgstr "Quarantine"
+msgstr "Karanténba"
 
 msgid "Cihaza izin ver"
-msgstr "Allow the device"
+msgstr "Eszköz engedélyezése"
 
 msgid "İzin listesine ekle"
-msgstr "Add to the allow list"
+msgstr "Hozzáadás az engedélyezettekhez"
 
 msgid "Kargu: bağımsız (olaylar makinede kalır)"
-msgstr "Kargu: standalone (events stay on the machine)"
+msgstr "Kargu: önálló (az események a gépen maradnak)"
 
 msgid "Kargu: "
 msgstr "Kargu: "
 
 msgid "{} önemli olay (24 sa)"
-msgstr "{} important events (24 h)"
+msgstr "{} fontos esemény (24 óra)"
 
 msgid "son 24 saatte önemli olay yok"
-msgstr "no important events in the last 24 hours"
+msgstr "az elmúlt 24 órában nem volt fontos esemény"
 
 msgid "Tüm makineler"
-msgstr "All machines"
+msgstr "Minden gép"
 
 msgid "{}: {} — {}\nEylem makinede hemen uygulanır ve denetim kaydına yazılır."
-msgstr "{}: {} — {}\nThe action is applied on the machine at once and written to the audit log."
+msgstr "{}: {} — {}\nA művelet azonnal lefut a gépen, és bekerül az ellenőrzési naplóba."
 
 msgid "Uygulanıyor…"
-msgstr "Applying…"
+msgstr "Alkalmazás…"
 
 msgid "Makinenin Kargu'su"
-msgstr "Kargu on the machine"
+msgstr "A gép Karguja"
 
 msgid "skor {}"
-msgstr "score {}"
+msgstr "pontszám {}"
 
 msgid "YZ ({})"
-msgstr "AI ({})"
+msgstr "MI ({})"
 
 msgid "kural motoru"
-msgstr "rule engine"
+msgstr "szabálymotor"
 
 msgid "Önerilen adımlar"
-msgstr "Suggested steps"
+msgstr "Javasolt lépések"
 
 msgid "Makine çevrimdışı."
-msgstr "The machine is offline."
+msgstr "A gép nincs vonalban."
 
 msgid "Bu makinenin yerel Kargu ayarı (uzak_eylem = {}) bu eylemleri sunucuya açmıyor."
-msgstr "This machine's local Kargu setting (uzak_eylem = {}) doesn't open these actions to the server."
+msgstr "A gép helyi Kargu-beállítása (uzak_eylem = {}) ezeket a műveleteket nem engedi a kiszolgálónak."
 
 msgid "Ayrıntı"
-msgstr "Details"
+msgstr "Részletek"
 
 msgid "Olaylar"
-msgstr "Events"
+msgstr "Események"
 
 msgid "Durum"
-msgstr "Status"
+msgstr "Állapot"
 
 msgid "Portlar"
-msgstr "Ports"
+msgstr "Portok"
 
 msgid "Cihazlar"
-msgstr "Devices"
+msgstr "Eszközök"
 
 msgid "Karantina"
-msgstr "Quarantine"
+msgstr "Karantén"
 
 msgid "Yükleniyor…"
 msgstr "Betöltés…"
 
 msgid "Kayıtlı olay yok."
-msgstr "No recorded events."
+msgstr "Nincs rögzített esemény."
 
 msgid "yalnız izleme"
-msgstr "view only"
+msgstr "csak megfigyelés"
 
 msgid "koruyucu eylemler"
-msgstr "protective actions"
+msgstr "védelmi műveletek"
 
 msgid "tüm eylemler"
-msgstr "all actions"
+msgstr "minden művelet"
 
 msgid "{} — Kargu"
 msgstr "{} — Kargu"
 
 msgid "Ekran"
-msgstr "Screen"
+msgstr "Képernyő"
 
 msgid "Kargu {} · istemci kipi · sunucuya izin verilen: {}"
-msgstr "Kargu {} · client mode · allowed to the server: {}"
+msgstr "Kargu {} · ügyfélmód · a kiszolgálónak engedélyezve: {}"
 
 msgid "Kayıt yok."
-msgstr "No records."
+msgstr "Nincs bejegyzés."
 
 msgid "Kargu {} · {} saattir çalışıyor"
-msgstr "Kargu {} · running for {} hours"
+msgstr "Kargu {} · {} órája fut"
 
 msgid "Son 24 saat: {} kritik · {} yüksek · {} orta"
-msgstr "Last 24 hours: {} critical · {} high · {} medium"
+msgstr "Elmúlt 24 óra: {} kritikus · {} magas · {} közepes"
 
 msgid "Politika: USB {} · çalıştırma {}"
-msgstr "Policy: USB {} · execution {}"
+msgstr "Házirend: USB {} · futtatás {}"
 
 msgid "Sertlik: {}/{} ayar uygun · YZ: {}"
-msgstr "Hardening: {}/{} settings in place · AI: {}"
+msgstr "Védelem: {}/{} beállítás megfelelő · MI: {}"
 
 msgid "kapalı"
-msgstr "off"
+msgstr "kikapcsolva"
 
 msgid "Proto"
 msgstr "Proto"
 
 msgid "Yerel"
-msgstr "Local"
+msgstr "Helyi"
 
 msgid "Uzak"
-msgstr "Remote"
+msgstr "Távoli"
 
 msgid "Süreç"
-msgstr "Process"
+msgstr "Folyamat"
 
 msgid "Sonlandır"
-msgstr "End"
+msgstr "Leállítás"
 
 msgid "Cihaz"
-msgstr "Device"
+msgstr "Eszköz"
 
 msgid "Kimlik"
-msgstr "ID"
+msgstr "Azonosító"
 
 msgid "Veri yolu"
-msgstr "Bus"
+msgstr "Busz"
 
 msgid "Engelle"
-msgstr "Block"
+msgstr "Tiltás"
 
 msgid "İzin ver"
-msgstr "Allow"
+msgstr "Engedélyezés"
 
 msgid "Dosya"
-msgstr "File"
+msgstr "Fájl"
 
 msgid "Kaynak"
 msgstr "Forrás"
 
 msgid "Zaman"
-msgstr "Time"
+msgstr "Idő"
 
 msgid "Boyut"
 msgstr "Méret"
@@ -375,304 +375,304 @@ msgid "Kapat"
 msgstr "Bezárás"
 
 msgid "Şimdi ekran al"
-msgstr "Take a screenshot now"
+msgstr "Képernyőkép most"
 
 msgid "{} filodan çıkarılsın mı? Ajanın sertifikası iptal edilir; yeniden eklemek için yeni katılım kodu gerekir."
-msgstr "Remove {} from the fleet? The agent's certificate is revoked; a new enrolment code is needed to add it again."
+msgstr "Eltávolítja a flottából: {}? Az ügynök tanúsítványát visszavonjuk; az újbóli hozzáadáshoz új csatlakozási kód kell."
 
 msgid "Filodan çıkar"
-msgstr "Remove from the fleet"
+msgstr "Eltávolítás a flottából"
 
 msgid "{} — Ekran"
-msgstr "{} — Screen"
+msgstr "{} — Képernyő"
 
 msgid "{} · ajan {} · kayıt {}"
-msgstr "{} · agent {} · recorded {}"
+msgstr "{} · ügynök {} · regisztrálva {}"
 
 msgid "geçmiş"
-msgstr "history"
+msgstr "előzmények"
 
 msgid "yükleniyor…"
-msgstr "loading…"
+msgstr "betöltés…"
 
 msgid "statik"
-msgstr "static"
+msgstr "rögzített"
 
 msgid "makine çevrimdışı"
-msgstr "machine offline"
+msgstr "a gép nem elérhető"
 
 msgid "ajan bildirmiyor (uzakyonetim-ajan 0.1.0-15 ve sonrası)"
-msgstr "not reported by the agent (uzakyonetim-ajan 0.1.0-15 or later)"
+msgstr "az ügynök nem jelenti (uzakyonetim-ajan 0.1.0-15 és újabb)"
 
 msgid "Bilgisayar adı"
 msgstr "Számítógép neve"
 
 msgid "Kullanıcılar yükleniyor…"
-msgstr "Loading users…"
+msgstr "Felhasználók betöltése…"
 
 msgid "{} — Kullanıcılar"
-msgstr "{} — Users"
+msgstr "{} — Felhasználók"
 
 msgid "hesap açma"
-msgstr "opening accounts"
+msgstr "fiók létrehozása"
 
 msgid "hesap silme"
-msgstr "deleting accounts"
+msgstr "fiók törlése"
 
 msgid "ekran izleme"
-msgstr "screen monitoring"
+msgstr "képernyőfigyelés"
 
 msgid "bilgisayar adı"
-msgstr "computer name"
+msgstr "számítógépnév"
 
 msgid "ağ ayarı"
-msgstr "network settings"
+msgstr "hálózati beállítás"
 
 msgid "Bu makinenin yerel politikası kapalı tutuyor: {}"
-msgstr "Switched off by this machine's local policy: {}"
+msgstr "A gép helyi házirendje tiltja: {}"
 
 msgid "yalnız parola"
-msgstr "password only"
+msgstr "csak jelszó"
 
 msgid " yönetici"
-msgstr " administrator"
+msgstr " rendszergazda"
 
 msgid "Bacak Onay kaldır"
-msgstr "Remove Bacak Onay"
+msgstr "Bacak Onay eltávolítása"
 
 msgid "Bacak Onay kur"
-msgstr "Set up Bacak Onay"
+msgstr "Bacak Onay beállítása"
 
 msgid "Sil"
 msgstr "Törlés"
 
 msgid "Normal kullanıcı yok."
-msgstr "There are no ordinary users."
+msgstr "Nincs normál felhasználó."
 
 msgid "{} için Bacak Onay kaldırılsın mı? Giriş yalnız parolayla yapılır."
-msgstr "Remove Bacak Onay for {}? Login will need only the password."
+msgstr "Eltávolítja a Bacak Onayt ennél: {}? A belépés csak jelszóval történik."
 
 msgid "{} hesabı {} makinesinden silinsin mi?\nEv dizini ve içindeki tüm dosyalar da silinir; geri alınamaz."
-msgstr "Delete the account {} from the machine {}?\nThe home folder and all files in it are deleted too; this can't be undone."
+msgstr "Törli a(z) {} fiókot erről a gépről: {}?\nA saját mappa és minden benne lévő fájl is törlődik; nem vonható vissza."
 
 msgid "Yeni hesap"
-msgstr "New account"
+msgstr "Új fiók"
 
 msgid "Kullanıcı adı"
 msgstr "Felhasználónév"
 
 msgid "Ad Soyad"
-msgstr "Full name"
+msgstr "Teljes név"
 
 msgid "Ayşe Yılmaz"
 msgstr "Ayşe Yılmaz"
 
 msgid "İlk parola (en az 8 karakter)"
-msgstr "First password (at least 8 characters)"
+msgstr "Első jelszó (legalább 8 karakter)"
 
 msgid " Bacak Onay iki adımlı girişi kur"
-msgstr " Set up Bacak Onay two-step login"
+msgstr " Kétlépcsős Bacak Onay belépés beállítása"
 
 msgid " İlk girişte kendi parolasını belirlesin"
-msgstr " Ask for a new password at the first login"
+msgstr " Az első belépéskor saját jelszót adjon meg"
 
 msgid "Önerilir: verdiğiniz ilk parola yalnız ilk giriş için geçerli olur, sonrasını siz de bilmezsiniz."
-msgstr "Recommended: the first password you give is valid only for the first login; after that even you don't know it."
+msgstr "Ajánlott: az Ön által adott első jelszó csak az első belépésre érvényes, a későbbit már Ön sem ismeri."
 
 msgid "Hesabı aç"
-msgstr "Open the account"
+msgstr "Fiók létrehozása"
 
 msgid "Telefondaki 6 haneli kod"
-msgstr "6-digit code on the phone"
+msgstr "A telefonon látható 6 jegyű kód"
 
 msgid "{} — Bacak Onay"
 msgstr "{} — Bacak Onay"
 
 msgid "✓ {}@{} için iki adımlı giriş etkin. Turan giriş ekranı paroladan sonra kodu soracak."
-msgstr "✓ Two-step login is active for {}@{}. The Turan login screen will ask for the code after the password."
+msgstr "✓ A kétlépcsős belépés bekapcsolva: {}@{}. A Turan belépőképernyő a jelszó után kéri a kódot."
 
 msgid "Kullanıcılara dön"
-msgstr "Back to users"
+msgstr "Vissza a felhasználókhoz"
 
 msgid "Onayla ve etkinleştir"
-msgstr "Confirm and activate"
+msgstr "Megerősítés és bekapcsolás"
 
 msgid "{}@{} — Bacak Onay kaydı"
-msgstr "{}@{} — Bacak Onay enrolment"
+msgstr "{}@{} — Bacak Onay regisztráció"
 
 msgid "Kullanıcı telefonunda Bacak Onay → QR tara ile bu kodu okutsun, ardından uygulamada görünen kodu aşağıya girin."
-msgstr "Have the user scan this code on their phone with Bacak Onay → Scan QR, then enter the code shown in the app below."
+msgstr "A felhasználó olvassa be ezt a kódot a telefonján: Bacak Onay → QR beolvasása; utána írja be lent az alkalmazásban látható kódot."
 
 msgid "Bacak Onay QR kodu"
-msgstr "Bacak Onay QR code"
+msgstr "Bacak Onay QR-kód"
 
 msgid "Kamera yoksa elle giriş anahtarı:"
-msgstr "Key for manual entry if there is no camera:"
+msgstr "Kulcs a kézi bevitelhez, ha nincs kamera:"
 
 msgid "Bu QR bir kez gösterilir ve sunucuda saklanmaz. 10 dakika içinde onaylanmazsa geçersiz olur."
-msgstr "This QR is shown once and not stored on the server. It becomes invalid if not confirmed within 10 minutes."
+msgstr "Ez a QR-kód egyszer jelenik meg, és a kiszolgáló nem tárolja. 10 percen belüli megerősítés nélkül érvényét veszti."
 
 msgid "Doğrulama kodu"
-msgstr "Verification code"
+msgstr "Ellenőrző kód"
 
 msgid "giriş yaptı"
-msgstr "logged in"
+msgstr "belépett"
 
 msgid "yanlış PIN"
-msgstr "wrong PIN"
+msgstr "hibás PIN"
 
 msgid "kilitliyken denedi"
-msgstr "tried while locked"
+msgstr "próbálkozás zárolás alatt"
 
 msgid "hesap: {}"
-msgstr "account: {}"
+msgstr "fiók: {}"
 
 msgid "hiç kullanılmadı"
-msgstr "never used"
+msgstr "még nem használt"
 
 msgid "Değiştir"
-msgstr "Change"
+msgstr "Módosítás"
 
 msgid "desteklemiyor (eski ajan ya da yerel politika kapalı)"
-msgstr "not supported (old agent or local policy off)"
+msgstr "nem támogatott (régi ügynök vagy a helyi házirend tiltja)"
 
 msgid "henüz eşitlenmedi"
-msgstr "not synchronised yet"
+msgstr "még nincs szinkronizálva"
 
 msgid "bağlanınca eşitlenecek"
-msgstr "will synchronise when connected"
+msgstr "csatlakozáskor szinkronizálódik"
 
 msgid "{} PIN geçerli · {}"
-msgstr "{} PINs valid · {}"
+msgstr "{} PIN érvényes · {}"
 
 msgid "Öğretmen"
 msgstr "Tanár"
 
 msgid "Son giriş"
-msgstr "Last login"
+msgstr "Utolsó belépés"
 
 msgid "Değişiklik"
-msgstr "Change"
+msgstr "Változás"
 
 msgid "Henüz giriş PIN'i yok."
-msgstr "There are no login PINs yet."
+msgstr "Még nincs belépési PIN."
 
 msgid "Makinelerde durum"
-msgstr "Status on the machines"
+msgstr "Állapot a gépeken"
 
 msgid "✓ Çevrimiçi makineler eşitlendi."
-msgstr "✓ Online machines synchronised."
+msgstr "✓ Az elérhető gépek szinkronban vannak."
 
 msgid "Şimdi eşitle"
-msgstr "Synchronise now"
+msgstr "Szinkronizálás most"
 
 msgid "Son PIN girişleri (filo)"
-msgstr "Latest PIN logins (fleet)"
+msgstr "Legutóbbi PIN-es belépések (flotta)"
 
 msgid "kişisel PIN"
-msgstr "personal PIN"
+msgstr "személyes PIN"
 
 msgid "Henüz PIN ile giriş yok."
-msgstr "No PIN logins yet."
+msgstr "Még nem volt PIN-es belépés."
 
 msgid "{} — değiştir"
-msgstr "{} — change"
+msgstr "{} — módosítás"
 
 msgid "Yeni giriş PIN'i"
-msgstr "New login PIN"
+msgstr "Új belépési PIN"
 
 msgid "Öğretmenin adı"
-msgstr "Name of the teacher"
+msgstr "A tanár neve"
 
 msgid "Açılacak hesap (her makinede bu adla)"
-msgstr "Account to open (same name on every machine)"
+msgstr "A megnyíló fiók (minden gépen ezzel a névvel)"
 
 msgid "Yeni PIN (boş: değişmez)"
-msgstr "New PIN (empty: unchanged)"
+msgstr "Új PIN (üres: nem változik)"
 
 msgid "PIN filodaki bütün makinelerde geçerlidir: o hesabın bulunduğu her makinenin Turan giriş ekranında Öğretmen → PIN ile Giriş. "
-msgstr "The PIN is valid on all machines of the fleet: Teacher → Log in with PIN on the Turan login screen of every machine that has the account. "
+msgstr "A PIN a flotta minden gépén érvényes: minden gépen, ahol megvan ez a fiók, a Turan belépőképernyőn: Tanár → Belépés PIN-kóddal. "
 
 msgid "Hesabın olmadığı ya da yönetici (sudo) olduğu makinede uygulanmaz. Aynı hesapta iki öğretmen aynı PIN'i kullanamaz. "
-msgstr "It is not applied on machines where the account doesn't exist or is an administrator (sudo). Two teachers can't use the same PIN for one account. "
+msgstr "Ahol a fiók nincs meg vagy rendszergazda (sudo), ott nem érvényes. Ugyanabban a fiókban két tanár nem használhatja ugyanazt a PIN-t. "
 
 msgid "PIN yalnız özet olarak saklanır."
-msgstr "Only a digest of the PIN is stored."
+msgstr "A PIN-t csak lenyomatként tároljuk."
 
 msgid "Kaydet"
-msgstr "Save"
+msgstr "Mentés"
 
 msgid "PIN'i tanımla"
-msgstr "Set the PIN"
+msgstr "PIN beállítása"
 
 msgid "PIN'ler aynı değil"
-msgstr "The PINs are not the same"
+msgstr "A PIN-ek nem egyeznek"
 
 msgid "✓ {} için PIN güncellendi; çevrimiçi makinelere gönderiliyor."
-msgstr "✓ PIN updated for {}; sending to online machines."
+msgstr "✓ {} PIN-je frissítve; küldés az elérhető gépekre."
 
 msgid "✓ {} için PIN tanımlandı; çevrimiçi makinelere gönderiliyor."
-msgstr "✓ PIN set for {}; sending to online machines."
+msgstr "✓ {} PIN-je beállítva; küldés az elérhető gépekre."
 
 msgid "{} öğretmeninin giriş PIN'i bütün filodan silinsin mi?"
-msgstr "Delete the login PIN of teacher {} from the whole fleet?"
+msgstr "Törli {} tanár belépési PIN-jét a teljes flottából?"
 
 msgid "✓ {} için PIN silindi; makinelerden kaldırılıyor."
-msgstr "✓ PIN deleted for {}; removing from the machines."
+msgstr "✓ {} PIN-je törölve; eltávolítás a gépekről."
 
 msgid "Kopyalandı ✓"
-msgstr "Copied ✓"
+msgstr "Másolva ✓"
 
 msgid "Elle kopyalayın"
-msgstr "Copy by hand"
+msgstr "Másolja ki kézzel"
 
 msgid "Komutu kopyala"
-msgstr "Copy command"
+msgstr "Parancs másolása"
 
 msgid "Makine ekle"
-msgstr "Add machine"
+msgstr "Gép hozzáadása"
 
 msgid "Eklenecek BacakOS makinesinde (uzakyonetim-ajan kurulu) şu komutu çalıştırın:"
-msgstr "Run this command on the BacakOS machine to add (with uzakyonetim-ajan installed):"
+msgstr "A hozzáadandó BacakOS gépen (telepített uzakyonetim-ajan mellett) futtassa ezt a parancsot:"
 
 msgid "Kod tek kullanımlıktır ve {} dakika geçerlidir. Sunucunun CA parmak izini içerir; makine yalnızca bu sunucuya bağlanır."
-msgstr "The code can be used once and is valid for {} minutes. It contains the server's CA fingerprint; the machine connects only to this server."
+msgstr "A kód egyszer használható, és {} percig érvényes. Tartalmazza a kiszolgáló CA-ujjlenyomatát; a gép csak ehhez a kiszolgálóhoz csatlakozik."
 
 msgid "Ardından makinede: sudo systemctl enable --now uzakyonetim-ajan"
-msgstr "Then on the machine: sudo systemctl enable --now uzakyonetim-ajan"
+msgstr "Utána a gépen: sudo systemctl enable --now uzakyonetim-ajan"
 
 msgid "Kaydedildi; bağlı makinelere hemen iletildi."
-msgstr "Saved; sent to connected machines at once."
+msgstr "Mentve; a csatlakozó gépek azonnal megkapták."
 
 msgid "{} panel yöneticiliğinden çıkarılsın mı? Panelde açık oturumu hemen kapanır; bilgisayarlardaki hesaplara dokunulmaz."
-msgstr "Remove {} from the panel administrators? Their open panel session closes at once; accounts on the computers are not touched."
+msgstr "Eltávolítja a panel rendszergazdái közül: {}? A panelen nyitott munkamenete azonnal bezárul; a számítógépeken lévő fiókok nem változnak."
 
 msgid "Onayla"
 msgstr "Megerősítés"
 
 msgid "{}, telefonunda Bacak Onay → QR tara ile bu kodu okutsun, ardından uygulamadaki kodu girin."
-msgstr "Have {} scan this code on their phone with Bacak Onay → Scan QR, then enter the code from the app."
+msgstr "{} olvassa be ezt a kódot a telefonján: Bacak Onay → QR beolvasása; utána írja be az alkalmazásban látható kódot."
 
 msgid "10 dakika içinde onaylanmazsa geçersiz olur."
-msgstr "It becomes invalid if not confirmed within 10 minutes."
+msgstr "10 percen belüli megerősítés nélkül érvényét veszti."
 
 msgid "{} — yeni panel yöneticisi"
-msgstr "{} — new panel administrator"
+msgstr "{} — új panel-rendszergazda"
 
 msgid "✓ {} artık panele giriş yapabilir."
-msgstr "✓ {} can now log in to the panel."
+msgstr "✓ {} mostantól beléphet a panelre."
 
 msgid "Henüz yönetici yok. Paket kurulumunun yazdığı kurulum bağlantısıyla açın."
-msgstr "There is no administrator yet. Open the setup link printed by the package installation."
+msgstr "Még nincs rendszergazda. Nyissa meg az oldalt a csomag telepítésekor kiírt beállítási hivatkozással."
 
 msgid "Bağlantıyı sunucuda görmek için:"
-msgstr "To see the link on the server:"
+msgstr "A hivatkozás megtekintése a kiszolgálón:"
 
 msgid "ve adresin sonuna #kurulum=<jeton> ekleyin."
-msgstr "and add #kurulum=<token> to the end of the address."
+msgstr "és írja a cím végére: #kurulum=<token>."
 
 msgid "Parola (en az 12 karakter)"
-msgstr "Password (at least 12 characters)"
+msgstr "Jelszó (legalább 12 karakter)"
 
 msgid "Parola (tekrar)"
 msgstr "Jelszó (újra)"
@@ -684,1285 +684,1285 @@ msgid "Parolalar eşleşmiyor."
 msgstr "A jelszavak nem egyeznek."
 
 msgid "Uzak Yönetim"
-msgstr "Remote Management"
+msgstr "Távfelügyelet"
 
 msgid "BacakOS filo yönetimi"
-msgstr "BacakOS fleet management"
+msgstr "BacakOS gépek felügyelete"
 
 msgid "Parola"
 msgstr "Jelszó"
 
 msgid "Bacak Onay kodu"
-msgstr "Bacak Onay code"
+msgstr "Bacak Onay kód"
 
 msgid "Giriş"
-msgstr "Entrance"
+msgstr "Belépés"
 
 msgid "Parolamı unuttum"
-msgstr "I forgot my password"
+msgstr "Elfelejtett jelszó"
 
 msgid "Telefonunuzdaki Bacak Onay koduyla kimliğinizi doğrulayın ve yeni bir parola belirleyin. Panele yeni parola kaydedildikten sonra girilir; eski parolayla açılmış oturumlar kapanır."
-msgstr "Verify your identity with the Bacak Onay code on your phone and set a new password. You enter the panel after the new password is saved; sessions opened with the old password are closed."
+msgstr "Igazolja magát a telefonján lévő Bacak Onay kóddal, és adjon meg új jelszót. A panelre az új jelszó mentése után léphet be; a régivel nyitott munkamenetek bezárulnak."
 
 msgid "Yeni parola (en az 12 karakter)"
-msgstr "New password (at least 12 characters)"
+msgstr "Új jelszó (legalább 12 karakter)"
 
 msgid "Yeni parola (tekrar)"
-msgstr "New password (again)"
+msgstr "Új jelszó (ismét)"
 
 msgid "Parolayı değiştir ve gir"
-msgstr "Change the password and log in"
+msgstr "Jelszó módosítása és belépés"
 
 msgid "Girişe dön"
-msgstr "Back to login"
+msgstr "Vissza a belépéshez"
 
 msgid "İlk kurulum — panel yöneticisini oluşturun"
-msgstr "First setup — create the panel administrator"
+msgstr "Első beállítás — hozza létre a panel rendszergazdáját"
 
 msgid "Makineler"
-msgstr "Machines"
+msgstr "Gépek"
 
 msgid "Giriş PIN'leri"
-msgstr "Login PINs"
+msgstr "Belépési PIN-ek"
 
 msgid "Kargu"
 msgstr "Kargu"
 
 msgid "Denetim kaydı"
-msgstr "Audit log"
+msgstr "Naplózott műveletek"
 
 msgid "Ayarlar"
-msgstr "Settings"
+msgstr "Beállítások"
 
 msgid "+ Makine ekle"
-msgstr "+ Add machine"
+msgstr "+ Gép hozzáadása"
 
 msgid "Çıkış"
-msgstr "Exit"
+msgstr "Kilépés"
 
 msgid "Henüz makine yok. \"+ Makine ekle\" ile bir katılım kodu oluşturun."
-msgstr "There are no machines yet. Create an enrolment code with \"+ Add machine\"."
+msgstr "Még nincs gép. A \"+ Gép hozzáadása\" gombbal hozzon létre csatlakozási kódot."
 
 msgid "Öğretmenlerin Turan giriş ekranında (Öğretmen → PIN ile Giriş) kullandığı PIN'ler. Burada tanımlanan PIN filodaki bütün makinelerde geçerlidir; her giriş hangi öğretmenin PIN'iyle ve hangi makinede yapıldığıyla birlikte kaydedilir (90 gün)."
-msgstr "The PINs teachers use on the Turan login screen (Teacher → Log in with PIN). A PIN set here is valid on all machines of the fleet; every login is recorded with the teacher whose PIN was used and the machine (90 days)."
+msgstr "A tanárok által a Turan belépőképernyőn (Tanár → Belépés PIN-kóddal) használt PIN-ek. Az itt megadott PIN a flotta minden gépén érvényes; minden belépést a tanárral és a géppel együtt rögzítünk (90 nap)."
 
 msgid "Makine"
-msgstr "Machine"
+msgstr "Gép"
 
 msgid "En az önem"
-msgstr "Minimum severity"
+msgstr "Legkisebb súlyosság"
 
 msgid "Hepsi"
-msgstr "All"
+msgstr "Mind"
 
 msgid "Düşük"
-msgstr "Low"
+msgstr "Alacsony"
 
 msgid "Orta"
 msgstr "Közepes"
 
 msgid "Yüksek"
-msgstr "High"
+msgstr "Magas"
 
 msgid "Kritik"
-msgstr "Critical"
+msgstr "Kritikus"
 
 msgid "Kargu koruma kalkanının olayları. Yalnız yerel yöneticinin Kargu panelinde \"Olayları Uzak Yönetim sunucusuna gönder\"i açtığı makinelerden gelir; bağımsız çalışan makinelerin olayları makineden çıkmaz. 30 gün saklanır."
-msgstr "Events of the Kargu shield. They come only from machines where the local administrator turned on \"Send events to the Remote Management server\" in the Kargu panel; events of standalone machines never leave them. Kept for 30 days."
+msgstr "A Kargu védőpajzs eseményei. Csak azokról a gépekről érkeznek, ahol a helyi rendszergazda a Kargu panelen bekapcsolta: \"Események küldése a Távfelügyelet kiszolgálójára\"; az önálló gépek eseményei nem hagyják el a gépet. 30 napig őrizzük."
 
 msgid "Bu süzgeçle olay yok."
-msgstr "No events match this filter."
+msgstr "Ehhez a szűrőhöz nincs esemény."
 
 msgid "Önem"
-msgstr "Severity"
+msgstr "Súlyosság"
 
 msgid "Olay"
-msgstr "Event"
+msgstr "Esemény"
 
 msgid "Özne"
-msgstr "Subject"
+msgstr "Alany"
 
 msgid "Yönetici"
-msgstr "Administrator"
+msgstr "Rendszergazda"
 
 msgid "İşlem"
-msgstr "Operation"
+msgstr "Művelet"
 
 msgid "Sonuç"
-msgstr "Result"
+msgstr "Eredmény"
 
 msgid "Ekran izleme"
-msgstr "Screen monitoring"
+msgstr "Képernyőfigyelés"
 
 msgid "Ekran görüntüsü aralığı"
-msgstr "Screenshot interval"
+msgstr "Képernyőképek gyakorisága"
 
 msgid "Kapalı"
-msgstr "Off"
+msgstr "Kikapcsolva"
 
 msgid "30 saniye"
-msgstr "30 seconds"
+msgstr "30 másodperc"
 
 msgid "1 dakika"
-msgstr "1 minute"
+msgstr "1 perc"
 
 msgid "5 dakika"
-msgstr "5 minutes"
+msgstr "5 perc"
 
 msgid "15 dakika"
-msgstr "15 minutes"
+msgstr "15 perc"
 
 msgid "1 saat"
-msgstr "1 hour"
+msgstr "1 óra"
 
 msgid "İzleme açıkken makinelerin ekranında \"İzleniyor\" göstergesi görünür."
-msgstr "While monitoring is on, a \"Being monitored\" indicator is shown on the machines' screens."
+msgstr "Bekapcsolt figyeléskor a gépek képernyőjén látszik a \"Figyelés alatt\" jelzés."
 
 msgid "Panel yöneticileri"
-msgstr "Panel administrators"
+msgstr "A panel rendszergazdái"
 
 msgid "Bu panele giriş yapabilen kişiler. Her biri kendi parolası ve Bacak Onay koduyla girer."
-msgstr "The people who can log in to this panel. Each uses their own password and Bacak Onay code."
+msgstr "Akik beléphetnek erre a panelre. Mindenki a saját jelszavával és Bacak Onay kódjával lép be."
 
 msgid "Buradan eklenen kişi bilgisayarlarda hesap açmaz. Bir bilgisayara oturum açacak kullanıcı eklemek için Makineler'de o bilgisayarın kartındaki \"+ Kullanıcı ekle\" düğmesini kullanın."
-msgstr "A person added here gets no account on the computers. To add a user who will log in to a computer, use the \"+ Add user\" button on that computer's card under Machines."
+msgstr "Az itt hozzáadott személy nem kap fiókot a számítógépeken. Ha egy számítógépre belépő felhasználót szeretne hozzáadni, a Gépek oldalon az adott gép kártyáján használja a \"+ Felhasználó hozzáadása\" gombot."
 
 msgid "Yeni panel yöneticisi"
-msgstr "New panel administrator"
+msgstr "Új panel-rendszergazda"
 
 msgid "Ekle"
 msgstr "Hozzáadás"
 
+msgid "bilgi"
+msgstr "információ"
+
+msgid "düşük"
+msgstr "alacsony"
+
+msgid "orta"
+msgstr "közepes"
+
+msgid "yüksek"
+msgstr "magas"
+
+msgid "kritik"
+msgstr "kritikus"
+
 msgid "nmcli çalıştırılamadı: {}"
-msgstr "could not run nmcli: {}"
+msgstr "az nmcli nem futtatható: {}"
 
 msgid "bağlantı etkinleşmedi"
-msgstr "the connection did not become active"
+msgstr "a kapcsolat nem lett aktív"
 
 msgid "statik {}, ağ geçidi {}"
-msgstr "static {}, gateway {}"
+msgstr "rögzített {}, átjáró {}"
 
 msgid "bağlantı kimliği geçersiz"
-msgstr "invalid connection id"
+msgstr "érvénytelen kapcsolatazonosító"
 
 msgid "bağlantı bulunamadı (yalnız Ethernet ve Wi-Fi)"
-msgstr "connection not found (only Ethernet and Wi-Fi)"
+msgstr "a kapcsolat nem található (csak Ethernet és Wi-Fi)"
 
 msgid "başka bir ağ değişikliği sürüyor; biraz sonra yeniden deneyin"
-msgstr "another network change is in progress; try again shortly"
+msgstr "másik hálózati módosítás folyik; próbálja később"
 
 msgid "{} (bağlantı etkin değil; bir sonraki bağlanmada geçerli)"
-msgstr "{} (the connection is not active; applies next time it connects)"
+msgstr "{} (a kapcsolat nem aktív; a következő csatlakozáskor érvényes)"
 
 msgid "yeni ayarla {} sn içinde sunucuya ulaşılamadı"
-msgstr "could not reach the server within {} s with the new setting"
+msgstr "az új beállítással a kiszolgáló {} mp alatt nem volt elérhető"
 
 msgid "{}: {}; eski ayara dönüldü"
-msgstr "{}: {}; returned to the old setting"
+msgstr "{}: {}; visszaállt a régi beállítás"
 
 msgid "{}: {}; eski ayar da kurulamadı: {}"
-msgstr "{}: {}; the old setting could not be restored either: {}"
+msgstr "{}: {}; a régi beállítást sem sikerült visszaállítani: {}"
 
 msgid "katılım kodu 'uzy1.' ile başlamalı"
-msgstr "the enrolment code must start with 'uzy1.'"
+msgstr "a csatlakozási kódnak így kell kezdődnie: 'uzy1.'"
 
 msgid "katılım kodu bozuk"
-msgstr "the enrolment code is damaged"
+msgstr "sérült csatlakozási kód"
 
 msgid "katılım kodundaki parmak izi geçersiz"
-msgstr "the fingerprint in the enrolment code is invalid"
+msgstr "érvénytelen ujjlenyomat a csatlakozási kódban"
 
 msgid "kargud'a bağlanılamadı: {}"
-msgstr "could not connect to kargud: {}"
+msgstr "nem sikerült csatlakozni a kargudhoz: {}"
 
 msgid "kargud yanıtı: {}"
-msgstr "answer from kargud: {}"
+msgstr "a kargud válasza: {}"
 
 msgid "kargud yanıt vermedi"
-msgstr "kargud did not answer"
+msgstr "a kargud nem válaszolt"
 
 msgid "kargud hata döndürdü"
-msgstr "kargud returned an error"
+msgstr "a kargud hibát adott vissza"
 
 msgid "bu makinede Kargu çalışmıyor"
-msgstr "Kargu is not running on this machine"
+msgstr "a Kargu nem fut ezen a gépen"
 
 msgid "bu makinede Kargu bağımsız çalışıyor (calisma_kipi = bagimsiz)"
-msgstr "Kargu works standalone on this machine (calisma_kipi = bagimsiz)"
+msgstr "a Kargu önállóan fut ezen a gépen (calisma_kipi = bagimsiz)"
 
 msgid "geçersiz hedef"
-msgstr "invalid target"
+msgstr "érvénytelen cél"
 
 msgid "kargud bağlantıyı kapattı"
-msgstr "kargud closed the connection"
+msgstr "a kargud lezárta a kapcsolatot"
 
 msgid "kargud akışı kapandı"
-msgstr "the kargud stream closed"
+msgstr "a kargud adatfolyama lezárult"
 
 msgid "katılım kodu gerekli"
-msgstr "an enrolment code is needed"
+msgstr "csatlakozási kód szükséges"
 
 msgid "bu makine zaten kayıtlı; yeniden kaydetmek için --zorla ekleyin"
-msgstr "this machine is already enrolled; add --zorla to enrol again"
+msgstr "ez a gép már regisztrálva van; az újbóli regisztrációhoz adja hozzá: --zorla"
 
 msgid "sunucu yanıt vermedi"
-msgstr "the server did not answer"
+msgstr "a kiszolgáló nem válaszolt"
 
 msgid "sunucu kaydı reddetti: {}"
-msgstr "the server refused the enrolment: {}"
+msgstr "a kiszolgáló elutasította a regisztrációt: {}"
 
 msgid "beklenmeyen yanıt"
-msgstr "unexpected answer"
+msgstr "váratlan válasz"
 
 msgid "sunucunun gönderdiği CA sabitlenen parmak iziyle eşleşmiyor"
-msgstr "the CA sent by the server doesn't match the pinned fingerprint"
+msgstr "a kiszolgáló által küldött CA nem egyezik a rögzített ujjlenyomattal"
 
 msgid "kayıtlı değil — önce `kaydol`"
-msgstr "not enrolled — run `kaydol` first"
+msgstr "nincs regisztrálva — előbb `kaydol`"
 
 msgid "bu makinenin yerel politikası {} işlemine izin vermiyor"
-msgstr "this machine's local policy doesn't allow: {}"
+msgstr "a gép helyi házirendje nem engedi ezt a műveletet: {}"
 
 msgid "giriş PIN'i"
-msgstr "login PIN"
+msgstr "belépési PIN"
 
 msgid "bilgisayar adı değiştirme"
-msgstr "renaming the computer"
+msgstr "számítógépnév módosítása"
 
 msgid "video"
-msgstr "video"
+msgstr "videó"
 
 msgid "{} bu makinede yönetici; Bacak Onay kaydını panelden değil, kendi masaüstünden (Kontrol Merkezi → Bacak Onay) yönetir"
-msgstr "{} is an administrator on this machine; they manage Bacak Onay enrolment from their own desktop (Control Centre → Bacak Onay), not from the panel"
+msgstr "{} rendszergazda ezen a gépen; a Bacak Onay regisztrációját a saját asztalán (Vezérlőközpont → Bacak Onay) kezeli, nem a panelen"
 
 msgid "geçersiz kullanıcı adı: {}"
 msgstr "érvénytelen felhasználónév: {}"
 
 msgid "{} bu makinede normal bir kullanıcı değil"
-msgstr "{} is not an ordinary user on this machine"
+msgstr "{} nem normál felhasználó ezen a gépen"
 
 msgid "{} çalıştırılamadı: {}"
-msgstr "Could not run {}: {}"
+msgstr "{} nem futtatható: {}"
 
 msgid "parola en az 8 karakter olmalı"
-msgstr "the password must have at least 8 characters"
+msgstr "a jelszó legalább 8 karakter legyen"
 
 msgid "parola kontrol karakteri (satır sonu vb.) içeremez"
-msgstr "the password can't contain control characters (line breaks etc.)"
+msgstr "a jelszó nem tartalmazhat vezérlőkaraktert (sortörés stb.)"
 
 msgid "bu makinenin giriş ekranı ilk girişte parola değiştirmeyi desteklemiyor (bacak-display-manager {} gerekli); makineyi güncelleyin ya da \"ilk girişte parolasını değiştirsin\" seçeneğini kaldırın"
-msgstr "the login screen of this machine doesn't support changing the password at first login (bacak-display-manager {} needed); update the machine or untick \"ask for a new password at the first login\""
+msgstr "a gép belépőképernyője nem támogatja a jelszócserét az első belépéskor (bacak-display-manager {} szükséges); frissítse a gépet, vagy kapcsolja ki a \"jelszócsere az első belépéskor\" lehetőséget"
 
 msgid "{} bu makinede yönetici; panelden silinemez"
-msgstr "{} is an administrator on this machine; can't be deleted from the panel"
+msgstr "{} rendszergazda ezen a gépen; a panelről nem törölhető"
 
 msgid "geçersiz bilgisayar adı"
-msgstr "invalid computer name"
+msgstr "érvénytelen számítógépnév"
 
 msgid "bekleyen kayıt yok — QR'ı yeniden oluşturun"
-msgstr "no pending enrolment — create the QR again"
+msgstr "nincs függő regisztráció — készítsen új QR-kódot"
 
 msgid "kayıt süresi doldu — QR'ı yeniden oluşturun"
-msgstr "the enrolment expired — create the QR again"
+msgstr "a regisztráció lejárt — készítsen új QR-kódot"
 
 msgid "kod tutmadı — telefonun saatini kontrol edip yeni kodu deneyin"
-msgstr "the code didn't match — check the phone's clock and try the new code"
+msgstr "a kód nem egyezik — ellenőrizze a telefon óráját, és próbálja az új kódot"
 
 msgid "PIN deposu yazılamadı: {}"
-msgstr "could not write the PIN store: {}"
+msgstr "a PIN-tároló nem írható: {}"
 
 msgid "en çok {} giriş PIN'i"
-msgstr "at most {} login PINs"
+msgstr "legfeljebb {} belépési PIN"
 
 msgid "geçersiz kimlik"
-msgstr "invalid id"
+msgstr "érvénytelen azonosító"
 
 msgid "geçersiz öğretmen adı"
-msgstr "invalid teacher name"
+msgstr "érvénytelen tanárnév"
 
 msgid "geçersiz PIN özeti"
-msgstr "invalid PIN digest"
+msgstr "érvénytelen PIN-lenyomat"
 
 msgid "bu makinede {} hesabı yok"
-msgstr "there is no account {} on this machine"
+msgstr "ezen a gépen nincs ilyen fiók: {}"
 
 msgid "{} bu makinede yönetici; yönetici hesaplarında PIN ile giriş yok"
-msgstr "{} is an administrator on this machine; administrators can't log in with a PIN"
+msgstr "{} rendszergazda ezen a gépen; rendszergazdai fiókoknál nincs PIN-es belépés"
 
 msgid "Wayland soketi bulunamadı"
-msgstr "Wayland socket not found"
+msgstr "a Wayland-foglalat nem található"
 
 msgid "grim çalıştırılamadı: {}"
-msgstr "could not run grim: {}"
+msgstr "a grim nem futtatható: {}"
 
 msgid "PPM başlığı eksik"
-msgstr "PPM header missing"
+msgstr "hiányzó PPM-fejléc"
 
 msgid "PPM değil (P6 bekleniyordu)"
-msgstr "not a PPM (P6 expected)"
+msgstr "nem PPM (P6 volt várható)"
 
 msgid "PPM başlığı bozuk"
-msgstr "the PPM header is damaged"
+msgstr "sérült PPM-fejléc"
 
 msgid "PPM kısa: {} / {} bayt"
-msgstr "PPM too short: {} / {} bytes"
+msgstr "hiányos PPM: {} / {} bájt"
 
 msgid "sunucunun CA parmak izi katılım koduyla eşleşmiyor"
-msgstr "the server's CA fingerprint doesn't match the enrolment code"
+msgstr "a kiszolgáló CA-ujjlenyomata nem egyezik a csatlakozási kóddal"
 
 msgid "geçersiz sunucu adı: {}"
-msgstr "invalid server name: {}"
+msgstr "érvénytelen kiszolgálónév: {}"
 
 msgid "özel anahtar okunamadı"
-msgstr "could not read the private key"
+msgstr "a titkos kulcs nem olvasható"
 
 msgid "{}: bağlantı zaman aşımı"
-msgstr "{}: connection timed out"
+msgstr "{}: a csatlakozás időtúllépése"
 
 msgid "IP adresi 192.168.1.50/24 biçiminde olmalı (ağ öneki 8–32)"
-msgstr "the IP address must look like 192.168.1.50/24 (prefix 8–32)"
+msgstr "az IP-cím alakja 192.168.1.50/24 legyen (hálózati előtag 8–32)"
 
 msgid "IP adresi ağın kendi adresi ya da yayın adresi olamaz"
-msgstr "the IP address can't be the network's own address or the broadcast address"
+msgstr "az IP-cím nem lehet a hálózat vagy a szórás címe"
 
 msgid "ağ geçidi geçersiz"
-msgstr "invalid gateway"
+msgstr "érvénytelen átjáró"
 
 msgid "ağ geçidi IP adresiyle aynı ağda olmalı"
-msgstr "the gateway must be on the same network as the IP address"
+msgstr "az átjárónak az IP-címmel azonos hálózatban kell lennie"
 
 msgid "ağ geçidi bilgisayarın kendi adresi olamaz"
-msgstr "the gateway can't be the computer's own address"
+msgstr "az átjáró nem lehet a számítógép saját címe"
 
 msgid "en çok 3 DNS sunucusu"
-msgstr "at most 3 DNS servers"
+msgstr "legfeljebb 3 DNS-kiszolgáló"
 
 msgid "DNS sunucusu geçersiz: {}"
-msgstr "invalid DNS server: {}"
+msgstr "érvénytelen DNS-kiszolgáló: {}"
 
 msgid "çerçeve çok büyük"
-msgstr "the frame is too large"
+msgstr "túl nagy keret"
 
 msgid "çerçeve sınırı aşıldı"
-msgstr "frame limit exceeded"
+msgstr "kerethatár túllépve"
 
 msgid "yönetici adı küçük harf/rakam/-/_ olmalı, harfle başlamalı (en fazla 32)"
-msgstr "the administrator name must be lowercase letters/digits/-/_ and start with a letter (at most 32)"
+msgstr "a rendszergazda neve kisbetű/számjegy/-/_ lehet, betűvel kezdődjön (legfeljebb 32)"
 
 msgid "parola en az 12 karakter olmalı"
-msgstr "the password must have at least 12 characters"
+msgstr "a jelszó legalább 12 karakter legyen"
 
 msgid "kod 6 haneli olmalı"
-msgstr "the code must have 6 digits"
+msgstr "a kód 6 számjegyű legyen"
 
 msgid "kod tutmadı ya da QR'ın süresi doldu"
-msgstr "the code didn't match or the QR has expired"
+msgstr "a kód nem egyezik, vagy a QR-kód lejárt"
 
 msgid "Çok fazla hatalı deneme. 15 dakika sonra tekrar deneyin."
-msgstr "Too many failed attempts. Try again in 15 minutes."
+msgstr "Túl sok sikertelen próbálkozás. Próbálja újra 15 perc múlva."
 
 msgid "kurulum zaten tamamlanmış; giriş yapın"
-msgstr "setup is already complete; log in"
+msgstr "a beállítás már elkészült; lépjen be"
 
 msgid "Kurulum bağlantısı geçersiz. Paket kurulumunun yazdığı bağlantıyı kullanın (sudo cat /var/lib/uzakyonetim-sunucu/kurulum-jetonu)."
-msgstr "The setup link is invalid. Use the link printed by the package installation (sudo cat /var/lib/uzakyonetim-sunucu/kurulum-jetonu)."
+msgstr "Érvénytelen beállítási hivatkozás. Használja a csomag telepítésekor kiírt hivatkozást (sudo cat /var/lib/uzakyonetim-sunucu/kurulum-jetonu)."
 
 msgid "{} zaten yönetici"
-msgstr "{} is already an administrator"
+msgstr "{} már rendszergazda"
 
 msgid "kendi hesabınızı silemezsiniz"
-msgstr "you can't delete your own account"
+msgstr "a saját fiókját nem törölheti"
 
 msgid "son yönetici silinemez"
-msgstr "the last administrator can't be deleted"
+msgstr "az utolsó rendszergazda nem törölhető"
 
 msgid "yönetici bulunamadı"
-msgstr "administrator not found"
+msgstr "a rendszergazda nem található"
 
 msgid "geçersiz makine kimliği"
-msgstr "invalid machine id"
+msgstr "érvénytelen gépazonosító"
 
 msgid "kullanıcı adı küçük harf/rakam/-/_ olmalı, harfle başlamalı (en fazla 32)"
-msgstr "the user name must be lowercase letters/digits/-/_ and start with a letter (at most 32)"
+msgstr "a felhasználónév kisbetű/számjegy/-/_ lehet, betűvel kezdődjön (legfeljebb 32)"
 
 msgid "görüntü yok"
-msgstr "no image"
+msgstr "nincs kép"
 
 msgid "bilgisayar adı 1–63 karakter olmalı: İngilizce harf, rakam ve '-'; '-' ile başlayıp bitemez, Türkçe harf, boşluk ve nokta olmaz"
-msgstr "a computer name must have 1–63 characters: English letters, digits and '-'; it can't start or end with '-', no spaces or dots"
+msgstr "a számítógépnév 1–63 karakter legyen: angol betűk, számjegyek és '-'; nem kezdődhet és nem végződhet '-' jellel, török betű, szóköz és pont nélkül"
 
 msgid "makine bulunamadı"
-msgstr "machine not found"
+msgstr "a gép nem található"
 
 msgid "bu makine ad değiştirmeyi desteklemiyor (eski ajan ya da yerel politika kapalı)"
-msgstr "this machine doesn't support renaming (old agent or local policy off)"
+msgstr "ez a gép nem támogatja a névváltoztatást (régi ügynök vagy a helyi házirend tiltja)"
 
 msgid "bu makine ağ ayarını desteklemiyor (eski ajan ya da yerel politika kapalı)"
-msgstr "this machine doesn't support network settings (old agent or local policy off)"
+msgstr "ez a gép nem támogatja a hálózati beállítást (régi ügynök vagy a helyi házirend tiltja)"
 
 msgid "{}: statik {}, ağ geçidi {}, DNS {}"
-msgstr "{}: static {}, gateway {}, DNS {}"
+msgstr "{}: rögzített {}, átjáró {}, DNS {}"
 
 msgid "bu makinede Kargu yok ya da ajan Kargu desteği olmayan eski bir sürüm"
-msgstr "this machine has no Kargu, or its agent is an old version without Kargu support"
+msgstr "ezen a gépen nincs Kargu, vagy az ügynök Kargu-támogatás nélküli régi verzió"
 
 msgid "bu makinede Kargu bağımsız çalışıyor; yerel yönetici 'Olayları sunucuya gönder'i açmalı"
-msgstr "Kargu works standalone on this machine; the local administrator must turn on 'Send events to the server'"
+msgstr "a Kargu önállóan fut ezen a gépen; a helyi rendszergazdának be kell kapcsolnia: 'Események küldése a kiszolgálóra'"
 
 msgid "geçersiz PIN kimliği"
-msgstr "invalid PIN id"
+msgstr "érvénytelen PIN-azonosító"
 
 msgid "öğretmen adı 1–64 karakter olmalı"
-msgstr "the teacher's name must have 1–64 characters"
+msgstr "a tanár neve 1–64 karakter legyen"
 
 msgid "PIN 6–8 rakam olmalı"
-msgstr "the PIN must have 6–8 digits"
+msgstr "a PIN 6–8 számjegy legyen"
 
 msgid "PIN bulunamadı (silinmiş olabilir)"
-msgstr "PIN not found (it may have been deleted)"
+msgstr "a PIN nem található (lehet, hogy törölték)"
 
 msgid "yeni öğretmen için PIN gerekli"
-msgstr "a new teacher needs a PIN"
+msgstr "új tanárhoz PIN szükséges"
 
 msgid "filoda en çok {} giriş PIN'i olabilir"
-msgstr "a fleet can have at most {} login PINs"
+msgstr "a flottában legfeljebb {} belépési PIN lehet"
 
 msgid "{} hesabında \"{}\" adlı bir PIN zaten var"
-msgstr "the account {} already has a PIN named \"{}\""
+msgstr "a(z) {} fiókban már van ilyen nevű PIN: \"{}\""
 
 msgid "bu PIN bu hesapta başka bir öğretmende kullanılıyor; başka bir PIN seçin"
-msgstr "another teacher uses this PIN for this account; choose another PIN"
+msgstr "ezt a PIN-t ebben a fiókban másik tanár használja; válasszon másikat"
 
 msgid "bu PIN yeni hesapta başka bir öğretmende kullanılıyor"
-msgstr "another teacher uses this PIN for the new account"
+msgstr "ezt a PIN-t az új fiókban másik tanár használja"
 
 msgid "Uzak Yönetim CA"
-msgstr "Remote Management CA"
+msgstr "Távfelügyeleti CA"
 
 msgid "ca.key: {} — önce `kurulum`"
-msgstr "ca.key: {} — run `kurulum` first"
+msgstr "ca.key: {} — előbb `kurulum`"
 
 msgid "geçersiz ad: {}"
-msgstr "invalid name: {}"
-
-msgid "düşük"
-msgstr "low"
-
-msgid "yüksek"
-msgstr "high"
+msgstr "érvénytelen név: {}"
 
 msgid "kapandı"
-msgstr "closed"
+msgstr "lezárva"
 
 msgid "Ayşe"
 msgstr "Ayşe"
 
 msgid "makine şu an çevrimdışı"
-msgstr "the machine is offline now"
+msgstr "a gép most nem elérhető"
 
 msgid "bağlantı koptu"
-msgstr "the connection was lost"
+msgstr "megszakadt a kapcsolat"
 
 msgid "makine zamanında yanıt vermedi"
-msgstr "the machine did not answer in time"
+msgstr "a gép nem válaszolt időben"
 
 msgid "ilk çerçeve gelmedi"
-msgstr "the first frame did not arrive"
+msgstr "az első képkocka nem érkezett meg"
 
 msgid "bağlantı kapandı"
-msgstr "the connection was closed"
+msgstr "a kapcsolat lezárult"
 
 msgid "tanınmayan ya da iptal edilmiş sertifika"
-msgstr "unknown or revoked certificate"
+msgstr "ismeretlen vagy visszavont tanúsítvány"
 
 msgid "katılım kodu geçersiz, kullanılmış ya da süresi dolmuş"
-msgstr "the enrolment code is invalid, used or expired"
+msgstr "a csatlakozási kód érvénytelen, felhasznált vagy lejárt"
 
 msgid "makine bu arada filodan çıkarıldı"
-msgstr "the machine was removed from the fleet meanwhile"
+msgstr "a gépet időközben eltávolították a flottából"
 
 msgid "bağlantı sunucu tarafından kesildi"
-msgstr "the server closed the connection"
+msgstr "a kiszolgáló bontotta a kapcsolatot"
 
 msgid "ajan sessiz kaldı"
-msgstr "the agent stayed silent"
+msgstr "az ügynök nem jelentkezett"
 
 msgid "makine filoda değil"
-msgstr "the machine is not in the fleet"
+msgstr "a gép nincs a flottában"
 
 msgid "JPEG değil"
-msgstr "not a JPEG"
+msgstr "nem JPEG"
 
 msgid "en az bir --adres gerekli (ajanların sunucuya ulaşacağı ad ya da IP)"
-msgstr "at least one --adres is needed (the name or IP the agents reach the server at)"
+msgstr "legalább egy --adres szükséges (név vagy IP, amelyen az ügynökök elérik a kiszolgálót)"
 
 msgid "yönetici adı gerekli"
-msgstr "an administrator name is needed"
+msgstr "rendszergazdanév szükséges"
 
 msgid "yönetici adı küçük harf/rakam/-/_ olmalı"
-msgstr "the administrator name must be lowercase letters/digits/-/_"
+msgstr "a rendszergazda neve kisbetű/számjegy/-/_ lehet"
 
 msgid "etkileşimli terminal gerekli"
-msgstr "an interactive terminal is needed"
+msgstr "interaktív terminál szükséges"
 
 msgid "parolalar eşleşmiyor"
-msgstr "the passwords do not match"
+msgstr "a jelszavak nem egyeznek"
 
 msgid "3 hatalı deneme; yönetici eklenmedi"
-msgstr "3 failed attempts; no administrator was added"
+msgstr "3 sikertelen próbálkozás; a rendszergazda nem lett hozzáadva"
 
 msgid "ayar.json: {} — önce `kurulum`"
-msgstr "ayar.json: {} — run `kurulum` first"
+msgstr "ayar.json: {} — előbb `kurulum`"
 
 msgid "oturum açılmamış"
-msgstr "not logged in"
+msgstr "nincs belépve"
 
 msgid "CSRF doğrulaması başarısız"
-msgstr "CSRF check failed"
+msgstr "sikertelen CSRF-ellenőrzés"
 
 msgid "Sunucu meşgul, birkaç saniye sonra tekrar deneyin."
-msgstr "The server is busy, try again in a few seconds."
+msgstr "A kiszolgáló foglalt, próbálja újra néhány másodperc múlva."
 
 msgid "Kullanıcı adı, parola ya da Bacak Onay kodu hatalı."
-msgstr "Wrong user name, password or Bacak Onay code."
+msgstr "Hibás felhasználónév, jelszó vagy Bacak Onay kód."
 
 msgid "yeni parola en az 12 karakter olmalı"
-msgstr "the new password must have at least 12 characters"
+msgstr "az új jelszó legalább 12 karakter legyen"
 
 msgid "Kullanıcı adı ya da Bacak Onay kodu hatalı."
-msgstr "Wrong user name or Bacak Onay code."
+msgstr "Hibás felhasználónév vagy Bacak Onay kód."
 
 msgid "aralık 0 (kapalı) ya da 10–3600 sn olmalı"
-msgstr "the interval must be 0 (off) or 10–3600 s"
+msgstr "a gyakoriság 0 (ki) vagy 10–3600 mp legyen"
 
 msgid "geçici bir dizinden (/tmp, /dev/shm, /var/tmp) çalışıyor; kötü amaçlı yazılımın tipik yeri"
-msgstr "runs from a temporary folder (/tmp, /dev/shm, /var/tmp); a typical place for malware"
+msgstr "ideiglenes mappából fut (/tmp, /dev/shm, /var/tmp); a kártevők jellemző helye"
 
 msgid "çalışan dosya diskten silinmiş; iz gizleme belirtisi"
-msgstr "the running file was deleted from disk; a sign of covering tracks"
+msgstr "a futó fájlt törölték a lemezről; nyomeltüntetés jele"
 
 msgid "İndirilenler dizininden geliyor"
-msgstr "comes from the Downloads folder"
+msgstr "a Letöltések mappából származik"
 
 msgid "root yetkisiyle çalışıyor"
-msgstr "runs as root"
+msgstr "root jogosultsággal fut"
 
 msgid "tüm ağ arayüzlerinde (0.0.0.0/::) dinliyor; ağdaki herkes ulaşabilir"
-msgstr "listens on all network interfaces (0.0.0.0/::); anyone on the network can reach it"
+msgstr "minden hálózati csatolón figyel (0.0.0.0/::); a hálózaton bárki elérheti"
 
 msgid "genel internetteki bir adrese gidiyor"
-msgstr "goes to an address on the public internet"
+msgstr "nyilvános internetes címre megy"
 
 msgid "olağan dışı bir uzak porta bağlanıyor"
-msgstr "connects to an unusual remote port"
+msgstr "szokatlan távoli porthoz csatlakozik"
 
 msgid "bu süreç daha önce dış bağlantı kurmamıştı"
-msgstr "this process had never made an outside connection before"
+msgstr "ez a folyamat korábban nem létesített külső kapcsolatot"
 
 msgid "bir kabuğun girdi/çıktısı doğrudan ağ soketine bağlı; ters kabuk belirtisi"
-msgstr "a shell's input/output is tied directly to a network socket; a sign of a reverse shell"
+msgstr "egy héj be-/kimenete közvetlenül hálózati foglalathoz kapcsolódik; fordított héj jele"
 
 msgid "sürecin girdisi ve çıktısı doğrudan ağ soketine bağlı; uzaktan komut kanalı olabilir"
-msgstr "the process's input and output are tied directly to a network socket; may be a remote command channel"
+msgstr "a folyamat be- és kimenete közvetlenül hálózati foglalathoz kapcsolódik; távoli parancscsatorna lehet"
 
 msgid "kabuk ya da betik yorumlayıcısı"
-msgstr "shell or script interpreter"
+msgstr "héj vagy parancsfájl-értelmező"
 
 msgid "internetten indirilen kod doğrudan kabuğa veriliyor (curl|sh)"
-msgstr "code downloaded from the internet is piped straight to a shell (curl|sh)"
+msgstr "az internetről letöltött kód közvetlenül a héjba kerül (curl|sh)"
 
 msgid "gizlenmiş (base64/hex) yük çözülüp çalıştırılıyor"
-msgstr "a hidden (base64/hex) payload is decoded and run"
+msgstr "elrejtett tartalom (base64/hex) dekódolása és futtatása"
 
 msgid "/dev/tcp ile ağ bağlantısı; ters kabuk kalıbı"
-msgstr "network connection through /dev/tcp; a reverse shell pattern"
+msgstr "hálózati kapcsolat /dev/tcp útján; fordított héj mintája"
 
 msgid "bilinen ters kabuk kalıbı (nc -e, socat exec, dup2+pty)"
-msgstr "known reverse shell pattern (nc -e, socat exec, dup2+pty)"
+msgstr "ismert fordított héj minta (nc -e, socat exec, dup2+pty)"
 
 msgid "içerik gizlenmiş/karartılmış"
-msgstr "the content is hidden/obfuscated"
+msgstr "elrejtett/összezavart tartalom"
 
 msgid "yetki yükseltme denemesi (setuid, sudoers, shadow)"
-msgstr "privilege escalation attempt (setuid, sudoers, shadow)"
+msgstr "jogosultságemelési kísérlet (setuid, sudoers, shadow)"
 
 msgid "kalıcılık kurmaya çalışıyor (cron, systemd, autostart, ssh anahtarı)"
-msgstr "tries to make itself persistent (cron, systemd, autostart, ssh key)"
+msgstr "megpróbál tartósan megtelepedni (cron, systemd, autostart, ssh-kulcs)"
 
 msgid "/etc/ld.so.preload'a dokunuyor; tüm süreçlere kod enjekte edilebilir"
-msgstr "touches /etc/ld.so.preload; code can be injected into every process"
+msgstr "hozzányúl ehhez: /etc/ld.so.preload; minden folyamatba kód juttatható"
 
 msgid "LD_PRELOAD ile kitaplık enjeksiyonu"
-msgstr "library injection with LD_PRELOAD"
+msgstr "könyvtárbefecskendezés LD_PRELOAD útján"
 
 msgid "günlük/geçmiş silerek iz gizliyor"
-msgstr "covers its tracks by deleting logs/history"
+msgstr "naplók/előzmények törlésével nyomot tüntet el"
 
 msgid "güvenlik denetimlerini kapatmaya çalışıyor"
-msgstr "tries to turn off security controls"
+msgstr "megpróbálja kikapcsolni a biztonsági ellenőrzéseket"
 
 msgid "çekirdek modülü yüklüyor"
-msgstr "loads a kernel module"
+msgstr "kernelmodult tölt be"
 
 msgid "kripto para madencisi izleri"
-msgstr "signs of a cryptocurrency miner"
+msgstr "kriptobányász nyomai"
 
 msgid "kurulum paketi/çalıştırılabilir paket"
-msgstr "installer/executable package"
+msgstr "telepítőcsomag/futtatható csomag"
 
 msgid "çalıştırma izni verilmiş"
-msgstr "execute permission granted"
+msgstr "futtathatóvá tették"
 
 msgid "derlenmiş Linux ikilisi"
-msgstr "compiled Linux binary"
+msgstr "lefordított Linux bináris"
 
 msgid "uzantısı belge/resim gibi görünüyor ama içi çalıştırılabilir"
-msgstr "the extension looks like a document/picture but it is executable inside"
+msgstr "a kiterjesztés dokumentumra/képre utal, de a tartalom futtatható"
 
 msgid "web tarayıcısı bir kabuk/indirici başlattı"
-msgstr "the web browser started a shell/downloader"
+msgstr "a webböngésző héjat/letöltőt indított"
 
 msgid "başka bir süreç tarayıcı profiline (parolalar, çerezler) erişiyor"
-msgstr "another process is accessing the browser profile (passwords, cookies)"
+msgstr "egy másik folyamat hozzáfér a böngészőprofilhoz (jelszavak, sütik)"
 
 msgid "tarayıcı eklenti dizini değişti"
-msgstr "the browser extension folder changed"
+msgstr "megváltozott a böngésző bővítménymappája"
 
 msgid "klavye/fare (HID) sınıfı; tuş vuruşu enjekte edebilir (BadUSB)"
-msgstr "keyboard/mouse (HID) class; can inject keystrokes (BadUSB)"
+msgstr "billentyűzet/egér osztály (HID); billentyűleütéseket küldhet (BadUSB)"
 
 msgid "aynı cihaz hem klavye hem depolama gibi davranıyor"
-msgstr "the same device acts as both a keyboard and storage"
+msgstr "ugyanaz az eszköz billentyűzetként és tárolóként is viselkedik"
 
 msgid "yığın depolama cihazı"
-msgstr "mass storage device"
+msgstr "háttértároló eszköz"
 
 msgid "yeni ağ adaptörü; trafik başka yoldan çıkabilir"
-msgstr "new network adapter; traffic may take another route"
+msgstr "új hálózati csatoló; a forgalom más úton mehet ki"
 
 msgid "Thunderbolt/PCI cihazı; doğrudan bellek erişimi (DMA) yapabilir"
-msgstr "Thunderbolt/PCI device; capable of direct memory access (DMA)"
+msgstr "Thunderbolt/PCI eszköz; közvetlen memória-hozzáférésre (DMA) képes"
 
 msgid "onaylı cihazlar listesinde değil"
-msgstr "not on the approved devices list"
+msgstr "nincs a jóváhagyott eszközök listáján"
 
 msgid "politika gereği yetkisiz bırakıldı"
-msgstr "left unauthorised by policy"
+msgstr "a házirend szerint engedély nélkül maradt"
 
 msgid "Kargu'nun kendisini hedefliyor"
-msgstr "targets Kargu itself"
+msgstr "magát a Kargut célozza"
 
 msgid "bilinen bir hata ayıklayıcı"
-msgstr "a known debugger"
+msgstr "ismert hibakereső"
 
 msgid "yalnız kendi alt sürecini izliyor"
-msgstr "only watches its own child process"
+msgstr "csak a saját gyermekfolyamatát figyeli"
 
 msgid "başka bir kullanıcının sürecine dokunuyor"
-msgstr "touches another user's process"
+msgstr "egy másik felhasználó folyamatához nyúl"
 
 msgid "sistem çözümleyicisini atlayarak DNS sorgusu"
-msgstr "DNS query bypassing the system resolver"
+msgstr "DNS-lekérdezés a rendszer névfeloldójának megkerülésével"
 
 msgid "giden trafik birden arttı"
-msgstr "outgoing traffic rose suddenly"
+msgstr "hirtelen megnőtt a kimenő forgalom"
 
 msgid "güvenli bir ayar zayıflatıldı"
-msgstr "a security setting was weakened"
+msgstr "gyengült egy biztonságos beállítás"
 
 msgid "Kargu dosyaları değiştirildi"
-msgstr "Kargu files were modified"
+msgstr "módosultak a Kargu fájljai"
 
 msgid "izin listesinde"
-msgstr "on the allow list"
+msgstr "az engedélyezettek listáján van"
 
 msgid "gösterdiği yol gerçekte çalışan dosya değil; süreç kendi bağlama ad alanında başka bir dosyayı o yola bağlamış (kimlik gizleme)"
-msgstr "the path it shows is not the file actually running; the process bound another file to that path in its own mount namespace (identity hiding)"
+msgstr "a mutatott útvonal nem a ténylegesen futó fájl; a folyamat a saját csatolási névterében másik fájlt kötött erre az útvonalra (azonosság elrejtése)"
 
 msgid "diske yazılmadan bellekten (memfd) çalıştırılıyor; dosyasız kötü amaçlı yazılım tekniği"
-msgstr "runs from memory (memfd) without being written to disk; a fileless malware technique"
+msgstr "memóriából (memfd) fut, lemezre írás nélkül; fájl nélküli kártevők technikája"
 
 msgid "çekirdek olay kuyruğu taştı; bu sırada oluşan dosya/süreç olayları kaçırılmış olabilir"
-msgstr "the kernel event queue overflowed; file/process events may have been missed meanwhile"
+msgstr "túlcsordult a kernel eseménysora; fájl-/folyamatesemények maradhattak ki"
 
 msgid "bilinmeyen süreç"
-msgstr "unknown process"
+msgstr "ismeretlen folyamat"
 
 msgid "{}{} yeni bir port dinlemeye açtı: {}"
-msgstr "{}{} started listening on a new port: {}"
+msgstr "{}{} új porton kezdett figyelni: {}"
 
 msgid "{}{} dışarıya bağlandı: {}"
-msgstr "{}{} connected to the outside: {}"
+msgstr "{}{} kifelé csatlakozott: {}"
 
 msgid "Olası ters kabuk: {}{} → {}"
-msgstr "Possible reverse shell: {}{} → {}"
+msgstr "Lehetséges fordított héj: {}{} → {}"
 
 msgid "Giden trafik ani yükseldi: {} ({})"
-msgstr "Outgoing traffic spiked: {} ({})"
+msgstr "Hirtelen megugrott a kimenő forgalom: {} ({})"
 
 msgid "tüm arayüzler"
-msgstr "all interfaces"
+msgstr "minden csatoló"
 
 msgid "{}{} sistem dışı bir DNS sunucusuna soruyor: {}"
-msgstr "{}{} is asking a non-system DNS server: {}"
+msgstr "{}{} nem a rendszer DNS-kiszolgálóját kérdezi: {}"
 
 msgid "Yeni cihaz takıldı: {} ({})"
-msgstr "New device attached: {} ({})"
+msgstr "Új eszközt csatlakoztattak: {} ({})"
 
 msgid "adsız cihaz"
-msgstr "unnamed device"
+msgstr "névtelen eszköz"
 
 msgid "Cihaz çıkarıldı: {}"
-msgstr "Device removed: {}"
+msgstr "Eszköz eltávolítva: {}"
 
 msgid "Şüpheli çalıştırma: {}{}"
-msgstr "Suspicious execution: {}{}"
+msgstr "Gyanús futtatás: {}{}"
 
 msgid "Çekirdek modülü yüklendi/yükleniyor: {}"
-msgstr "Kernel module loaded/loading: {}"
+msgstr "Kernelmodul betöltve/betöltés alatt: {}"
 
 msgid "{} başka bir sürece bağlandı (ptrace): {}"
-msgstr "{} attached to another process (ptrace): {}"
+msgstr "{} másik folyamathoz kapcsolódott (ptrace): {}"
 
 msgid "bir süreç"
-msgstr "a process"
+msgstr "egy folyamat"
 
 msgid "Kitaplık enjeksiyonu (LD_PRELOAD): {}{}"
-msgstr "Library injection (LD_PRELOAD): {}{}"
+msgstr "Könyvtárbefecskendezés (LD_PRELOAD): {}{}"
 
 msgid "Riskli dosya oluştu: {}"
-msgstr "Risky file created: {}"
+msgstr "Kockázatos fájl jött létre: {}"
 
 msgid "Tarayıcı riski: {}"
-msgstr "Browser risk: {}"
+msgstr "Böngészőkockázat: {}"
 
 msgid "Çalıştırma engellendi: {}"
-msgstr "Execution blocked: {}"
+msgstr "Futtatás megakadályozva: {}"
 
 msgid "Sistem sertliği zayıf: {}"
-msgstr "System hardening is weak: {}"
+msgstr "Gyenge rendszervédelem: {}"
 
 msgid "Süreci sonlandır (port kapanır)"
-msgstr "End the process (closes the port)"
+msgstr "A folyamat leállítása (a port bezárul)"
 
 msgid "Süreci sonlandır (bağlantı kopar)"
-msgstr "End the process (drops the connection)"
+msgstr "A folyamat leállítása (a kapcsolat megszakad)"
 
 msgid "Tanıdık ve beklenen ise izin listesine ekle"
-msgstr "If it is familiar and expected, add it to the allow list"
+msgstr "Ha ismerős és várt, felvétel az engedélyezettek közé"
 
 msgid "Süreci hemen sonlandır"
-msgstr "End the process at once"
+msgstr "A folyamat azonnali leállítása"
 
 msgid "Dosyayı karantinaya al"
-msgstr "Quarantine the file"
+msgstr "A fájl karanténba helyezése"
 
 msgid "Dosyayı karantinaya al (çalıştırılamaz hale gelir)"
-msgstr "Quarantine the file (it can no longer be run)"
+msgstr "A fájl karanténba helyezése (nem lesz futtatható)"
 
 msgid "Güvendiğiniz bir dosyaysa izin ver"
-msgstr "Allow it if it is a file you trust"
+msgstr "Engedélyezés, ha megbízik a fájlban"
 
 msgid "Cihazı tanıyorsanız etkinleştir"
-msgstr "Enable the device if you recognise it"
+msgstr "Az eszköz bekapcsolása, ha ismeri"
 
 msgid "Cihazı devre dışı bırak"
-msgstr "Disable the device"
+msgstr "Az eszköz kikapcsolása"
 
 msgid "Bu cihaza kalıcı olarak güven"
-msgstr "Trust this device permanently"
+msgstr "Az eszköz állandó megbízhatónak jelölése"
 
 msgid "Önerilen sertlik profilini uygula (kargu sertlestir)"
-msgstr "Apply the recommended hardening profile (kargu sertlestir)"
+msgstr "Az ajánlott védelmi profil alkalmazása (kargu sertlestir)"
 
 msgid "`kargu portlar` ile en çok bağlantısı olan süreci bulun"
-msgstr "Find the process with the most connections with `kargu portlar`"
+msgstr "Keresse meg a legtöbb kapcsolattal rendelkező folyamatot: `kargu portlar`"
 
 msgid "`modinfo` ile modülün kaynağını doğrulayın; tanımıyorsanız yeniden başlatın"
-msgstr "Check where the module comes from with `modinfo`; restart if you don't recognise it"
+msgstr "Ellenőrizze a modul eredetét: `modinfo`; ha nem ismeri, indítsa újra a gépet"
 
 msgid "Kargu dosyalarını paket sürümüyle karşılaştırın ({})"
-msgstr "Compare the Kargu files with the package version ({})"
+msgstr "Hasonlítsa össze a Kargu fájljait a csomag verziójával ({})"
 
 msgid "Süreç ağacını ve dosyanın kaynağını inceleyin"
-msgstr "Examine the process tree and the origin of the file"
+msgstr "Vizsgálja meg a folyamatfát és a fájl eredetét"
 
 msgid "Yeni dinlenen port saldırı yüzeyini büyütür; beklemediğiniz bir servisse arka kapı olabilir."
-msgstr "A new listening port widens the attack surface; if you didn't expect the service it may be a back door."
+msgstr "Egy új figyelő port növeli a támadási felületet; ha nem várt szolgáltatás, hátsó ajtó lehet."
 
 msgid "Daha önce görülmemiş bir dış bağlantı; veri sızdırma ya da komuta sunucusu olabilir."
-msgstr "An outside connection never seen before; it may be data leakage or a command server."
+msgstr "Eddig nem látott külső kapcsolat; adatszivárgás vagy vezérlőkiszolgáló lehet."
 
 msgid "Ani giden trafik büyük bir veri sızdırmasının belirtisi olabilir."
-msgstr "Sudden outgoing traffic may be a sign of a large data leak."
+msgstr "A hirtelen kimenő forgalom nagy adatszivárgásra utalhat."
 
 msgid "Sistem çözümleyicisini atlayan DNS, DNS tüneli ya da filtre atlatma olabilir."
-msgstr "DNS that bypasses the system resolver may be a DNS tunnel or an attempt to get around filtering."
+msgstr "A rendszer névfeloldóját megkerülő DNS lehet DNS-alagút vagy a szűrő kikerülése."
 
 msgid "Tanınmayan donanım kötü amaçlı (BadUSB, ağ adaptörü) olabilir."
-msgstr "Unknown hardware may be malicious (BadUSB, network adapter)."
+msgstr "Az ismeretlen hardver kártékony lehet (BadUSB, hálózati csatoló)."
 
 msgid "Bilgi amaçlı."
-msgstr "For information."
+msgstr "Tájékoztatásul."
 
 msgid "Çekirdek modülleri tam yetkiyle çalışır; rootkit'ler bu yolla yüklenir."
-msgstr "Kernel modules run with full privileges; rootkits are loaded this way."
+msgstr "A kernelmodulok teljes jogosultsággal futnak; a rootkitek így töltődnek be."
 
 msgid "ptrace ile başka sürecin belleği okunup kod enjekte edilebilir."
-msgstr "With ptrace another process's memory can be read and code injected."
+msgstr "A ptrace segítségével másik folyamat memóriája olvasható, és kód juttatható bele."
 
 msgid "LD_PRELOAD ile programlara gizlice kod yüklenebilir."
-msgstr "With LD_PRELOAD code can be loaded secretly into programs."
+msgstr "Az LD_PRELOAD segítségével észrevétlenül tölthető kód a programokba."
 
 msgid "Önerilen çekirdek güvenlik ayarlarından sapma istismarı kolaylaştırır."
-msgstr "Departing from the recommended kernel security settings makes exploitation easier."
+msgstr "Az ajánlott kernelbiztonsági beállításoktól való eltérés megkönnyíti a támadást."
 
 msgid "Kargu'nun kendi durum bildirimi."
-msgstr "Kargu's own status message."
+msgstr "A Kargu saját állapotüzenete."
 
 msgid "Bu davranış bilinen saldırı tekniklerine benziyor."
-msgstr "This behaviour resembles known attack techniques."
+msgstr "Ez a viselkedés ismert támadási technikákra hasonlít."
 
 msgid "çekirdek adreslerini gizler (KASLR atlatmayı zorlaştırır)"
-msgstr "hides kernel addresses (makes bypassing KASLR harder)"
+msgstr "elrejti a kernelcímeket (nehezíti a KASLR megkerülését)"
 
 msgid "dmesg'i yalnız root okur"
-msgstr "only root can read dmesg"
+msgstr "a dmesget csak a root olvashatja"
 
 msgid "ayrıcalıksız eBPF kapalı (çok sayıda çekirdek açığının giriş yolu)"
-msgstr "unprivileged eBPF off (the entry point of many kernel vulnerabilities)"
+msgstr "jogosultság nélküli eBPF kikapcsolva (sok kernelhiba belépési pontja)"
 
 msgid "BPF JIT sertleştirme (JIT spraying)"
-msgstr "BPF JIT hardening (JIT spraying)"
+msgstr "BPF JIT megerősítése (JIT spraying)"
 
 msgid "süreçler yalnız kendi çocuklarını ptrace edebilir"
-msgstr "processes can only ptrace their own children"
+msgstr "a folyamatok csak a saját gyermekeiken használhatnak ptrace-t"
 
 msgid "perf olaylarını ayrıcalıksızlara kapatır"
-msgstr "closes perf events to unprivileged users"
+msgstr "lezárja a perf eseményeket a jogosulatlanok elől"
 
 msgid "çalışırken başka çekirdek yüklenemez (yeniden başlatana dek geri alınamaz)"
-msgstr "another kernel can't be loaded while running (can't be undone until restart)"
+msgstr "működés közben más kernel nem tölthető be (újraindításig nem vonható vissza)"
 
 msgid "tty hat disiplini modüllerinin otomatik yüklenmesini kapatır"
-msgstr "turns off automatic loading of tty line discipline modules"
+msgstr "kikapcsolja a tty vonalfegyelem-modulok automatikus betöltését"
 
 msgid "yapışkan dizinlerde sembolik bağ saldırılarına karşı"
-msgstr "against symbolic link attacks in sticky directories"
+msgstr "szimbolikus hivatkozásos támadások ellen a sticky mappákban"
 
 msgid "sabit bağ saldırılarına karşı"
-msgstr "against hard link attacks"
+msgstr "rögzített hivatkozásos támadások ellen"
 
 msgid "/tmp FIFO saldırılarına karşı"
-msgstr "against /tmp FIFO attacks"
+msgstr "FIFO-támadások ellen a /tmp mappában"
 
 msgid "/tmp dosya ele geçirme saldırılarına karşı"
-msgstr "against /tmp file takeover attacks"
+msgstr "fájleltérítés ellen a /tmp mappában"
 
 msgid "setuid programlar bellek dökümü bırakmaz"
-msgstr "setuid programs leave no core dump"
+msgstr "a setuid programok nem hagynak memóriaképet"
 
 msgid "SYN taşkınına karşı"
-msgstr "against SYN floods"
+msgstr "SYN-elárasztás ellen"
 
 msgid "sahte kaynak adresli paketleri düşürür"
-msgstr "drops packets with a forged source address"
+msgstr "eldobja a hamis forráscímű csomagokat"
 
 msgid "ICMP yönlendirmeleriyle trafik saptırmaya karşı"
-msgstr "against diverting traffic with ICMP redirects"
+msgstr "a forgalom ICMP-átirányítással történő eltérítése ellen"
 
 msgid "ICMP yönlendirmeleri (yeni arayüzler)"
-msgstr "ICMP redirects (new interfaces)"
+msgstr "ICMP-átirányítások (új csatolók)"
 
 msgid "IPv6 ICMP yönlendirmeleri"
-msgstr "IPv6 ICMP redirects"
+msgstr "IPv6 ICMP-átirányítások"
 
 msgid "yönlendirici değilse ICMP yönlendirmesi göndermez"
-msgstr "sends no ICMP redirects unless it is a router"
+msgstr "nem küld ICMP-átirányítást, ha nem útválasztó"
 
 msgid "kaynak yönlendirmeli paketleri reddeder"
-msgstr "rejects source-routed packets"
+msgstr "elutasítja a forrás által irányított csomagokat"
 
 msgid "smurf saldırılarına karşı"
-msgstr "against smurf attacks"
+msgstr "smurf támadások ellen"
 
 msgid "olanaksız adresli paketleri günlüğe yazar"
-msgstr "logs packets with impossible addresses"
+msgstr "naplózza a lehetetlen című csomagokat"
 
 msgid "{} sertlik ayarı önerilenin altında"
-msgstr "{} hardening settings are below the recommendation"
+msgstr "{} védelmi beállítás az ajánlott alatt van"
 
 msgid "Çekirdek modülü yüklendi: {}"
-msgstr "Kernel module loaded: {}"
+msgstr "Kernelmodul betöltve: {}"
 
 msgid "Kargu dosyası değişti: {}"
-msgstr "Kargu file changed: {}"
+msgstr "Kargu-fájl megváltozott: {}"
 
 msgid "Süreç izleme başlatılamadı: {}"
-msgstr "Could not start process monitoring: {}"
+msgstr "A folyamatfigyelés nem indítható: {}"
 
 msgid "Süreç olayları taştı; çalışan süreçler yeniden taranıyor"
-msgstr "Process events overflowed; rescanning running processes"
+msgstr "A folyamatesemények túlcsordultak; a futó folyamatok újbóli átvizsgálása"
 
 msgid "dinamik bağlayıcıyla"
-msgstr "with the dynamic linker"
+msgstr "a dinamikus linkerrel"
 
 msgid "{} — {} çalıştırma durduruldu"
-msgstr "{} — {} execution stopped"
+msgstr "{} — {} futtatása leállítva"
 
 msgid "{} çalıştırıldı"
-msgstr "{} was run"
+msgstr "{} lefuttatva"
 
 msgid "{} (dönemsel taramada bulundu)"
-msgstr "{} (found in the periodic scan)"
+msgstr "{} (időszakos vizsgálat találta)"
 
 msgid "izleme sınırına ulaşıldı"
-msgstr "the watch limit was reached"
+msgstr "figyelési korlát elérve"
 
 msgid "çekirdek inotify sınırı (fs.inotify.max_user_watches) doldu"
-msgstr "the kernel inotify limit (fs.inotify.max_user_watches) is full"
+msgstr "a kernel inotify-korlátja (fs.inotify.max_user_watches) betelt"
 
 msgid "Bazı dizinler izlenemiyor: {}"
-msgstr "Some folders can't be watched: {}"
+msgstr "Néhány mappa nem figyelhető: {}"
 
 msgid "İndirilenler"
-msgstr "Downloads"
+msgstr "Letöltések"
 
 msgid "Dosya izleme başlatılamadı"
-msgstr "Could not start file monitoring"
+msgstr "A fájlfigyelés nem indítható"
 
 msgid "Dosya olayları taştı; izlenen dizinler yeniden taranıyor"
-msgstr "File events overflowed; rescanning watched folders"
+msgstr "A fájlesemények túlcsordultak; a figyelt mappák újbóli átvizsgálása"
 
 msgid "İzlenen dizin kayboldu: {} (yeniden oluşursa izlenir)"
-msgstr "Watched folder disappeared: {} (watched again if recreated)"
+msgstr "A figyelt mappa eltűnt: {} (ha újra létrejön, figyeli)"
 
 msgid "/etc/ld.so.preload değişti"
-msgstr "/etc/ld.so.preload changed"
+msgstr "/etc/ld.so.preload megváltozott"
 
 msgid "tarayıcı"
-msgstr "browser"
+msgstr "böngésző"
 
 msgid "{} eklentisi {}: {}"
-msgstr "{} extension {}: {}"
+msgstr "{} bővítmény {}: {}"
 
 msgid "{} oluştu"
-msgstr "{} created"
+msgstr "{} létrejött"
 
 msgid "adsız USB cihazı"
-msgstr "unnamed USB device"
+msgstr "Névtelen USB-eszköz"
 
 msgid "ses"
-msgstr "audio"
+msgstr "hang"
 
 msgid "iletişim (CDC)"
-msgstr "communication (CDC)"
+msgstr "kommunikáció (CDC)"
 
 msgid "HID (klavye/fare)"
-msgstr "HID (keyboard/mouse)"
+msgstr "HID (billentyűzet/egér)"
 
 msgid "görüntü"
-msgstr "imaging"
+msgstr "kép"
 
 msgid "yazıcı"
-msgstr "printer"
+msgstr "nyomtató"
 
 msgid "yığın depolama"
-msgstr "mass storage"
+msgstr "háttértár"
 
 msgid "akıllı kart"
-msgstr "smart card"
+msgstr "intelligens kártya"
 
 msgid "kablosuz denetleyici"
-msgstr "wireless controller"
+msgstr "vezeték nélküli vezérlő"
 
 msgid "çok amaçlı"
-msgstr "multi-purpose"
+msgstr "többcélú"
 
 msgid "uygulamaya özel"
-msgstr "application-specific"
+msgstr "alkalmazásfüggő"
 
 msgid "üreticiye özel"
-msgstr "vendor-specific"
+msgstr "gyártófüggő"
 
 msgid "diğer"
-msgstr "other"
+msgstr "egyéb"
 
 msgid "Cihaz izleme başlatılamadı: {}"
-msgstr "Could not start device monitoring: {}"
+msgstr "Az eszközfigyelés nem indítható: {}"
 
 msgid "{} (Kargu başlamadan önce takılmış)"
-msgstr "{} (attached before Kargu started)"
+msgstr "{} (a Kargu indulása előtt csatlakoztatva)"
 
 msgid "{} çıkarıldı"
-msgstr "{} removed"
+msgstr "{} kicsomagolva"
 
 msgid "USB cihazı"
-msgstr "USB device"
+msgstr "USB-eszköz"
 
 msgid "Yeni ağ arayüzü: {}"
-msgstr "New network interface: {}"
+msgstr "Új hálózati csatoló: {}"
 
 msgid "ağ arayüzü {}"
-msgstr "network interface {}"
+msgstr "hálózati csatoló: {}"
 
 msgid "Yeni {} cihazı"
-msgstr "New {} device"
+msgstr "Új eszköz: {}"
 
 msgid "{} takıldı"
-msgstr "{} attached"
+msgstr "{} csatlakoztatva"
 
 msgid "ilk açılışta takılı: {}"
-msgstr "attached at first start: {}"
+msgstr "az első indításkor csatlakoztatva: {}"
 
 msgid "engelle politikasına geçerken takılı: {}"
-msgstr "attached when switching to the blocking policy: {}"
+msgstr "a tiltó házirendre váltáskor csatlakoztatva: {}"
 
 msgid "{} {} portunu dinlemeye açtı"
-msgstr "{} started listening on port {}"
+msgstr "{} figyelni kezdte a(z) {} portot"
 
 msgid "{} girdi/çıktısı {} adresine bağlı"
-msgstr "{}: input/output tied to address {}"
+msgstr "{} be- és kimenete ide kapcsolódik: {}"
 
 msgid "{} doğrudan {} DNS sunucusuna soruyor"
-msgstr "{} is asking DNS server {} directly"
+msgstr "{} közvetlenül kérdezi a(z) {} DNS-kiszolgálót"
 
 msgid "Giden trafik {} (ortalama {})"
-msgstr "Outgoing traffic {} (average {})"
+msgstr "Kimenő forgalom: {} (átlag: {})"
 
 msgid "Çalıştırma denetimi başlatılamadı (engelle politikası etkisiz): {}"
-msgstr "Could not start execution control (the blocking policy has no effect): {}"
+msgstr "A futtatás-ellenőrzés nem indítható (a tiltó házirend hatástalan): {}"
 
 msgid "Çalıştırma denetimi hiçbir dosya sistemine kurulamadı"
-msgstr "Execution control could not be set up on any file system"
+msgstr "A futtatás-ellenőrzés egyetlen fájlrendszerre sem telepíthető"
 
 msgid "Çalıştırma denetimi {} dosya sisteminde etkin ({} süperblok, {} bağlama işareti)"
-msgstr "Execution control is active on {} file systems ({} superblocks, {} mount marks)"
+msgstr "Futtatás-ellenőrzés aktív {} fájlrendszeren ({} szuperblokk, {} csatolási jelölés)"
 
 msgid "Çalıştırma denetimi şu yerlerde yalnız Kargu'nun kendi bağlama ad alanında etkili olabilir: {}"
-msgstr "Execution control may only be effective in Kargu's own mount namespace at: {}"
+msgstr "A futtatás-ellenőrzés itt talán csak a Kargu saját csatolási névterében hat: {}"
 
 msgid "{} çalıştırılması engellendi"
-msgstr "{}: execution blocked"
+msgstr "{} futtatása letiltva"
 
 msgid "izin listesine eklendi: {}"
-msgstr "added to the allow list: {}"
+msgstr "engedélyezési listához adva: {}"
 
 msgid "sysctl uygulamak için: sudo kargu sertlestir"
-msgstr "to apply sysctl: sudo kargu sertlestir"
+msgstr "A sysctl alkalmazásához: sudo kargu sertlestir"
 
 msgid "'incele' elle yapılır"
-msgstr "'incele' is done by hand"
+msgstr "az 'incele' kézzel végzendő"
 
 msgid "başlangıç sayı olmalı"
-msgstr "start must be a number"
+msgstr "a kezdetnek számnak kell lennie"
 
 msgid "pid sayı olmalı"
-msgstr "pid must be a number"
+msgstr "a pid csak szám lehet"
 
 msgid "bu süreç sonlandırılamaz"
-msgstr "this process can't be ended"
+msgstr "ez a folyamat nem állítható le"
 
 msgid "süreç yok"
-msgstr "no such process"
+msgstr "nincs ilyen folyamat"
 
 msgid "süreç değişmiş: PID artık başka bir sürece ait; sonlandırılmadı"
-msgstr "the process has changed: the PID now belongs to another process; not ended"
+msgstr "a folyamat megváltozott: a PID már másik folyamaté; nem lett leállítva"
 
 msgid "systemd sonlandırılamaz"
-msgstr "systemd can't be ended"
+msgstr "a systemd nem állítható le"
 
 msgid "{} (PID {}) sonlandırıldı"
-msgstr "{} (PID {}) ended"
+msgstr "{} (PID {}) leállítva"
 
 msgid "{} (PID {}) zorla sonlandırıldı (SIGKILL)"
-msgstr "{} (PID {}) killed (SIGKILL)"
+msgstr "{} (PID {}) kényszerítve leállítva (SIGKILL)"
 
 msgid "geçersiz USB veri yolu kimliği"
-msgstr "invalid USB bus id"
+msgstr "érvénytelen USB-buszazonosító"
 
 msgid "bu portta USB cihazı yok"
-msgstr "there is no USB device on this port"
+msgstr "ezen a porton nincs USB-eszköz"
 
 msgid "{} portundaki cihaz değişmiş ({}, {}); olaydaki cihaz değil, işlem yapılmadı"
-msgstr "the device on port {} has changed ({}, {}); it is not the device in the event, nothing was done"
+msgstr "a(z) {} port eszköze megváltozott ({}, {}); nem az eseményben szereplő eszköz, nem történt művelet"
 
 msgid "etkinleştirildi"
-msgstr "enabled"
+msgstr "bekapcsolva"
 
 msgid "devre dışı bırakıldı"
-msgstr "disabled"
+msgstr "kikapcsolva"
 
 msgid "yalnız /tmp, /var/tmp, /dev/shm, /run/user, /run/lock ve /home altındaki dosyalar karantinaya alınır (mutlak, '..' içermeyen yol)"
-msgstr "only files under /tmp, /var/tmp, /dev/shm, /run/user, /run/lock and /home are quarantined (absolute path without '..')"
+msgstr "csak a /tmp, /var/tmp, /dev/shm, /run/user, /run/lock és /home alatti fájlok kerülnek karanténba (abszolút út '..' nélkül)"
 
 msgid "dosyanın birden çok sabit bağı var; elle inceleyin"
-msgstr "the file has several hard links; examine it by hand"
+msgstr "a fájlnak több hard linkje van; vizsgálja meg kézzel"
 
 msgid "dosya işlem sırasında değişti; karantina iptal edildi"
-msgstr "the file changed during the operation; quarantine cancelled"
+msgstr "a fájl közben megváltozott; karantén megszakítva"
 
 msgid "{} silinemedi: {}"
-msgstr "could not delete {}: {}"
+msgstr "{} nem törölhető: {}"
 
 msgid "yetki yok: '{}' grubuna katılın"
-msgstr "not authorised: join the '{}' group"
+msgstr "nincs jogosultság: lépjen be a(z) '{}' csoportba"
 
 msgid "geçersiz JSON"
-msgstr "invalid JSON"
+msgstr "érvénytelen JSON"
 
 msgid "#{} son {} olay arasında yok"
-msgstr "#{} is not among the last {} events"
+msgstr "#{} nincs az utolsó {} esemény között"
 
 msgid "bu işlem için root ya da '{}' grubu gerekli"
-msgstr "this needs root or the '{}' group"
+msgstr "ehhez root vagy a(z) '{}' csoport szükséges"
 
 msgid "{} ayar uygulandı, /etc/sysctl.d/99-kargu.conf yazıldı"
-msgstr "{} settings applied, /etc/sysctl.d/99-kargu.conf written"
+msgstr "{} beállítás alkalmazva, /etc/sysctl.d/99-kargu.conf megírva"
 
 msgid "YZ kapalı (yz_etkin = hayir)"
-msgstr "AI is off (yz_etkin = hayir)"
+msgstr "MI kikapcsolva (yz_etkin = hayir)"
 
 msgid "#{} bulunamadı"
-msgstr "#{} not found"
+msgstr "#{} nem található"
 
 msgid "#{} YZ'ye soruldu; yanıt olay akışında güncelleme olarak gelir"
-msgstr "#{} was sent to the AI; the answer arrives as an update in the event stream"
+msgstr "#{} elküldve az MI-nek; a válasz frissítésként érkezik az eseményfolyamba"
 
 msgid "analiz hattı hazır değil"
-msgstr "the analysis pipeline is not ready"
+msgstr "az elemzőlánc nem áll készen"
 
 msgid "{} = {} kaydedildi; Kargu yeniden başlıyor"
-msgstr "{} = {} saved; Kargu is restarting"
+msgstr "{} = {} mentve; a Kargu újraindul"
 
 msgid "uzak_abone yalnız root (Uzak Yönetim ajanı) içindir"
-msgstr "uzak_abone is only for root (the Remote Management agent)"
+msgstr "az uzak_abone csak a rooté (Távoli felügyelet ügynöke)"
 
 msgid "Kargu bağımsız çalışıyor (calisma_kipi = bagimsiz); olaylar makineden çıkmaz"
-msgstr "Kargu works standalone (calisma_kipi = bagimsiz); events don't leave the machine"
+msgstr "A Kargu önállóan fut (calisma_kipi = bagimsiz); az események nem hagyják el a gépet"
 
 msgid "merkeze olay akışı başladı"
-msgstr "event stream to the centre started"
+msgstr "elindult az eseményfolyam a központ felé"
 
 msgid "olay akışı başladı"
-msgstr "event stream started"
+msgstr "elindult az eseményfolyam"
 
 msgid "eylem için root ya da '{}' grubu gerekli"
-msgstr "actions need root or the '{}' group"
+msgstr "a művelethez root vagy a(z) '{}' csoport szükséges"
 
 msgid "bilinmeyen eylem"
-msgstr "unknown action"
+msgstr "ismeretlen művelet"
 
 msgid "Kargu bağımsız çalışıyor; sunucu eylem isteyemez"
-msgstr "Kargu works standalone; the server can't request actions"
+msgstr "A Kargu önállóan fut; a kiszolgáló nem kérhet műveletet"
 
 msgid "bu makinenin yerel ayarı (uzak_eylem = {}) sunucunun '{}' istemesine izin vermiyor"
-msgstr "this machine's local setting (uzak_eylem = {}) doesn't allow the server to request '{}'"
+msgstr "e gép helyi beállítása (uzak_eylem = {}) nem engedi, hogy a kiszolgáló ezt kérje: '{}'"
 
 msgid "'{}' grubundasınız ama soket erişimi reddedildi; soket izinlerini denetleyin."
-msgstr "you are in the '{}' group but access to the socket was denied; check the socket permissions."
+msgstr "Ön a(z) '{}' csoport tagja, de a socket elérése megtagadva; ellenőrizze a jogosultságait."
 
 msgid "'{}' grubuna eklendiniz ama bu oturum eklemeden önce açıldı. Oturumu kapatıp yeniden açın."
-msgstr "You were added to the '{}' group, but this session was opened before that. Log out and in again."
+msgstr "Bekerült a(z) '{}' csoportba, de ez a munkamenet korábban indult. Jelentkezzen ki, majd be újra."
 
 msgid "'{}' grubunda değilsiniz: sudo gpasswd -a {} {}, ardından oturumu kapatıp açın."
-msgstr "You are not in the '{}' group: sudo gpasswd -a {} {}, then log out and in again."
+msgstr "Ön nem tagja a(z) '{}' csoportnak: sudo gpasswd -a {} {}, majd jelentkezzen ki és be újra."
 
 msgid "erişim reddedildi — {}"
-msgstr "access denied — {}"
+msgstr "hozzáférés megtagadva — {}"
 
 msgid "{}: {} — kargud çalışmıyor olabilir (sudo systemctl status kargud)"
-msgstr "{}: {} — kargud may not be running (sudo systemctl status kargud)"
+msgstr "{}: {} — talán nem fut a kargud (sudo systemctl status kargud)"
 
 msgid "yanıt: {}"
-msgstr "answer: {}"
+msgstr "válasz: {}"
 
 msgid "izin listesinde yok: {} {}"
-msgstr "not on the allow list: {} {}"
+msgstr "nincs az engedélyezési listán: {} {}"
 
 msgid "izin listesinden çıkarıldı: {} {}"
-msgstr "removed from the allow list: {} {}"
+msgstr "törölve az engedélyezési listáról: {} {}"
 
 msgid "geçersiz ad"
-msgstr "invalid name"
+msgstr "érvénytelen név"
 
 msgid "kaynak yolu kaydı yok"
-msgstr "no record of the source path"
+msgstr "nincs feljegyzett forrásútvonal"
 
 msgid "kaynak yolu izinli alanda değil"
-msgstr "the source path is not in an allowed area"
+msgstr "a forrásútvonal nem engedélyezett területen van"
 
 msgid "{} zaten var; önce onu taşıyın"
-msgstr "{} already exists; move it first"
+msgstr "{} már létezik; előbb helyezze át"
 
 msgid "geri yüklendi (çalıştırma izni kaldırıldı): {}"
-msgstr "restored (execute permission removed): {}"
+msgstr "visszaállítva (futtatási jog elvéve): {}"
 
 msgid "kalıcı olarak silindi: {}"
-msgstr "permanently deleted: {}"
+msgstr "végleg törölve: {}"
 
 msgid "'{}' panelden değiştirilemez"
-msgstr "'{}' can't be changed from the panel"
+msgstr "'{}' a panelről nem módosítható"
 
 msgid "geçersiz değer"
-msgstr "invalid value"
+msgstr "érvénytelen érték"
 
 msgid "KURULU"
-msgstr "ESTABLISHED"
+msgstr "LÉTREJÖTT"
 
 msgid "SYN_GÖNDERİLDİ"
-msgstr "SYN_SENT"
+msgstr "SYN_ELKÜLDVE"
 
 msgid "DİNLİYOR"
-msgstr "LISTENING"
+msgstr "FIGYEL"
 
 msgid "AÇIK"
-msgstr "ON"
+msgstr "NYITOTT"
 
 msgid "BAĞLI"
-msgstr "CONNECTED"
+msgstr "KÖTÖTT"
 
 msgid "DİĞER"
-msgstr "OTHER"
+msgstr "EGYÉB"
 
 msgid "devre açık (YZ geçici olarak atlanıyor)"
-msgstr "circuit open (AI is being skipped for a while)"
+msgstr "a megszakító nyitva (az MI átmenetileg kimarad)"
 
 msgid "bağlanılamadı: {}"
-msgstr "could not connect: {}"
+msgstr "nem sikerült csatlakozni: {}"
 
 msgid "zaman aşımı"
-msgstr "timed out"
+msgstr "időtúllépés"
 
 msgid "geçersiz yanıt: {}"
-msgstr "invalid answer: {}"
+msgstr "érvénytelen válasz: {}"
 
 msgid "adres çözülemedi"
-msgstr "could not resolve the address"
+msgstr "a cím nem oldható fel"
 
 msgid "{} adresindeki dinleyici beklenen YZ servisine ait değil (sahip uid {})"
-msgstr "the listener at {} does not belong to the expected AI service (owner uid {})"
+msgstr "a(z) {} címen nem a várt MI-szolgáltatás fut (tulajdonos uid: {})"
 
 msgid "yanıt çok büyük"
-msgstr "the answer is too large"
+msgstr "túl nagy válasz"
 
 msgid "HTTP başlığı eksik"
-msgstr "HTTP header missing"
+msgstr "hiányzó HTTP-fejléc"
 
 msgid "durum satırı"
-msgstr "status line"
+msgstr "állapotsor"
 
 msgid "içerik JSON değil: {}"
-msgstr "the content is not JSON: {}"
+msgstr "a tartalom nem JSON: {}"
 
 msgid "{} (YZ notu, daha düşük risk gördü: {})"
-msgstr "{} (AI note, it saw a lower risk: {})"
-
-msgid "bilgi"
-msgstr "info"
-
-msgid "orta"
-msgstr "medium"
-
-msgid "kritik"
-msgstr "critical"
+msgstr "{} (MI-megjegyzés, kisebb kockázatot lát: {})"

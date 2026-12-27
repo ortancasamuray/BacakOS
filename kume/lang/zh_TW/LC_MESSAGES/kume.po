@@ -300,424 +300,424 @@ msgid "{}ev dizinindeki tüm dosyalara yazabilir (başlangıç betikleri dahil)"
 msgstr "{}可以寫入主目錄中的所有檔案（包括啟動指令碼）"
 
 msgid "Sistem programları (/usr){}"
-msgstr "System programs (/usr){}"
+msgstr "系統程式（/usr）{}"
 
 msgid "Sistem ayarları (/etc){}"
-msgstr "System settings (/etc){}"
+msgstr "系統設定（/etc）{}"
 
 msgid "İndirilenler"
-msgstr "Downloads"
+msgstr "下載"
 
 msgid "Belgeler"
-msgstr "Documents"
+msgstr "文件"
 
 msgid "Resimler"
-msgstr "Pictures"
+msgstr "圖片"
 
 msgid "Müzik"
-msgstr "Music"
+msgstr "音樂"
 
 msgid "Videolar"
-msgstr "Videos"
+msgstr "影片"
 
 msgid "Masaüstü"
-msgstr "Desktop"
+msgstr "桌面"
 
 msgid "Ortak"
-msgstr "Public"
+msgstr "公共"
 
 msgid "Şablonlar"
-msgstr "Templates"
+msgstr "模板"
 
 msgid "Takılı diskler{}"
-msgstr "Attached drives{}"
+msgstr "已連線的磁碟{}"
 
 msgid "Ekran ve ses yakalama (PipeWire)"
-msgstr "Screen and sound capture (PipeWire)"
+msgstr "螢幕和聲音捕獲（PipeWire）"
 
 msgid "Dosyaları okuyabilir: {}"
-msgstr "Can read files: {}"
+msgstr "可以讀取檔案：{}"
 
 msgid "{}dosyalara yazabilir: {}"
-msgstr "{}can write to files: {}"
+msgstr "{}可以寫入檔案：{}"
 
 msgid "{}korumalı alanın dışında komut çalıştırabilir"
-msgstr "{}can run commands outside the sandbox"
+msgstr "{}可以在沙盒外執行命令"
 
 msgid "{}oturum hizmetiyle konuşur: {}"
-msgstr "{}talks to a session service: {}"
+msgstr "{}與工作階段服務通訊：{}"
 
 msgid "D-Bus hizmeti sunar: {}"
-msgstr "Provides a D-Bus service: {}"
+msgstr "提供 D-Bus 服務：{}"
 
 msgid "Başka bir uygulamayla konuşur: {}"
-msgstr "Talks to another app: {}"
+msgstr "與其他應用通訊：{}"
 
 msgid "Oca"
-msgstr "Jan"
+msgstr "1月"
 
 msgid "Şub"
-msgstr "Feb"
+msgstr "2月"
 
 msgid "Mar"
-msgstr "Mar"
+msgstr "3月"
 
 msgid "Nis"
-msgstr "Apr"
+msgstr "4月"
 
 msgid "May"
-msgstr "May"
+msgstr "5月"
 
 msgid "Haz"
-msgstr "Jun"
+msgstr "6月"
 
 msgid "Tem"
-msgstr "Jul"
+msgstr "7月"
 
 msgid "Ağu"
-msgstr "Aug"
+msgstr "8月"
 
 msgid "Eyl"
-msgstr "Sep"
+msgstr "9月"
 
 msgid "Eki"
-msgstr "Oct"
+msgstr "10月"
 
 msgid "Kas"
-msgstr "Nov"
+msgstr "11月"
 
 msgid "İnternet"
-msgstr "Internet"
+msgstr "網際網路"
 
 msgid "Medya"
-msgstr "Media"
+msgstr "媒體"
 
 msgid "Grafik"
-msgstr "Graphics"
+msgstr "圖形"
 
 msgid "Geliştirme"
-msgstr "Development"
+msgstr "開發"
 
 msgid "Ofis"
-msgstr "Office"
+msgstr "辦公"
 
 msgid "Eğitim"
-msgstr "Education"
+msgstr "教育"
 
 msgid "Oyun"
-msgstr "Games"
+msgstr "遊戲"
 
 msgid "Sistem"
-msgstr "System"
+msgstr "系統"
 
 msgid "Kurulum"
 msgstr "安裝"
 
 msgid "Kaldırma"
-msgstr "Removal"
+msgstr "解除安裝"
 
 msgid "Güncelleme"
-msgstr "Update"
+msgstr "更新"
 
 msgid "Liste yenileme"
-msgstr "List refresh"
+msgstr "重新整理列表"
 
 msgid "Yetkili yardımcı başlatılamadı: {}"
-msgstr "Could not start the privileged helper: {}"
+msgstr "無法啟動特權助手：{}"
 
 msgid "Yetkilendirme yapılamadı: Polkit kimlik doğrulama aracı çalışmıyor."
-msgstr "Could not authorise: the Polkit authentication agent is not running."
+msgstr "無法授權：Polkit 身份驗證代理未執行。"
 
 msgid "Yetki verilmedi: parola sorusu iptal edildi."
-msgstr "Not authorised: the password prompt was cancelled."
+msgstr "未授權：密碼請求已取消。"
 
 msgid "Yetki verilmedi: parola sorusu iptal edildi ya da parola doğrulanamadı."
-msgstr "Not authorised: the password prompt was cancelled or the password was not verified."
+msgstr "未授權：密碼請求已取消或密碼無法驗證。"
 
 msgid "Yetki verilmedi."
-msgstr "Not authorised."
+msgstr "未授權。"
 
 msgid "Yetkili yardımcı başlatılamadı."
-msgstr "Could not start the privileged helper."
+msgstr "無法啟動特權助手。"
 
 msgid "Yetki bekleniyor"
-msgstr "Waiting for authorisation"
+msgstr "正在等待授權"
 
 msgid "Yetkili yardımcıya ulaşılamadı."
-msgstr "Could not reach the privileged helper."
+msgstr "無法連線特權助手。"
 
 msgid "Yetkili yardımcı beklenmedik biçimde kapandı."
-msgstr "The privileged helper closed unexpectedly."
+msgstr "特權助手意外關閉。"
 
 msgid "flatpak başarısız oldu"
-msgstr "flatpak failed"
+msgstr "flatpak 失敗"
 
 msgid "Başka bir paket işlemi bitmeyi bekliyor ({}, {})"
-msgstr "Another package operation is still running ({}, {})"
+msgstr "正在等待另一個軟體套件操作完成（{}，{}）"
 
 msgid "Editörün Seçimi"
-msgstr "Editor's Choice"
+msgstr "編輯精選"
 
 msgid "Ekibimizin önerdikleri"
-msgstr "Recommended by our team"
+msgstr "由我們的團隊推薦"
 
 msgid "Popüler Dokunmatik Araçlar"
-msgstr "Popular Touch Tools"
+msgstr "熱門觸控工具"
 
 msgid "Parmak ve kalemle rahat kullanılanlar"
-msgstr "Comfortable to use with finger and pen"
+msgstr "手指和觸控筆使用起來都很方便"
 
 msgid "Fen, matematik, dil ve daha fazlası"
-msgstr "Science, maths, language and more"
+msgstr "科學、數學、語言等"
 
 msgid "Sistem ve Ağ"
-msgstr "System and Network"
+msgstr "系統與網路"
 
 msgid "Bakım, güvenlik ve bağlantı araçları"
-msgstr "Maintenance, security and connection tools"
+msgstr "維護、安全和連線工具"
 
 msgid "Yaratıcılık"
-msgstr "Creativity"
+msgstr "創意"
 
 msgid "Çizim, fotoğraf, ses ve video"
-msgstr "Drawing, photo, sound and video"
+msgstr "繪圖、照片、聲音和影片"
 
 msgid "Ofis ve Verimlilik"
-msgstr "Office and Productivity"
+msgstr "辦公與效率"
 
 msgid "Oyunlar"
-msgstr "Games"
+msgstr "遊戲"
 
 msgid "Flathub'dan"
-msgstr "From Flathub"
+msgstr "來自 Flathub"
 
 msgid "Korumalı alanda çalışan Flatpak uygulamaları"
-msgstr "Flatpak apps running in a sandbox"
+msgstr "在沙盒中執行的 Flatpak 應用"
 
 msgid "{} (yeni yapı)"
-msgstr "{} (new build)"
+msgstr "{}（新構建）"
 
 msgid "Son denetim: az önce"
-msgstr "Last check: just now"
+msgstr "上次檢查：剛剛"
 
 msgid "{} sistem paketi"
-msgstr "{} system packages"
+msgstr "{} 個系統軟體套件"
 
 msgid "{} iş sırada"
-msgstr "{} jobs queued"
+msgstr "{} 個任務排隊中"
 
 msgid "Ad, açıklama ya da paket adıyla arayın; çiplerle daraltın."
-msgstr "Search by name, description or package name; narrow down with the chips."
+msgstr "按名稱、描述或軟體套件名搜尋；用標籤縮小範圍。"
 
 msgid "Sonuç bulunamadı. \"Tüm paketler\" çipiyle uygulama olmayan paketleri de arayabilirsiniz."
-msgstr "No results. With the \"All packages\" chip you can also search packages that aren't apps."
+msgstr "沒有結果。使用“所有軟體套件”標籤還可以搜尋不是應用的軟體套件。"
 
 msgid "İlk 300 sonuç"
-msgstr "First 300 results"
+msgstr "前 300 個結果"
 
 msgid "{} sonuç"
-msgstr "{} results"
+msgstr "{} 個結果"
 
 msgid "İndirilecek: en çok {}"
-msgstr "To download: at most {}"
+msgstr "需下載：最多 {}"
 
 msgid "Diskte kapladığı"
-msgstr "Disk space used"
+msgstr "佔用空間"
 
 msgid "Diskte kaplayacak"
-msgstr "Disk space needed"
+msgstr "所需空間"
 
 msgid "Çalışma ortamı: {} {} (kurulu değilse o da indirilir)"
-msgstr "Runtime: {} {} (downloaded too if not installed)"
+msgstr "執行時：{} {}（未安裝時一併下載）"
 
 msgid "İzinler okunamadı."
-msgstr "Could not read the permissions."
+msgstr "無法讀取許可權。"
 
 msgid "Uygulamanın izinleri okunamadı ({}); izinleri görülmeden kurulum yapılmaz."
-msgstr "Could not read the app's permissions ({}); nothing is installed without seeing them."
+msgstr "無法讀取應用的許可權（{}）；未檢視許可權前不會安裝。"
 
 msgid "Korumalı alanda (sandbox) çalışır, ancak bazı izinleri bu sınırı aşar:"
-msgstr "Runs in a sandbox, but some of its permissions go beyond it:"
+msgstr "在沙盒中執行，但部分許可權超出了這一界限："
 
 msgid "Korumalı alanda (sandbox) çalışır; erişimi aşağıdakilerle sınırlıdır:"
-msgstr "Runs in a sandbox; its access is limited to the following:"
+msgstr "在沙盒中執行；訪問僅限於以下內容："
 
 msgid "Özel bir izin istemiyor"
-msgstr "Asks for no special permission"
+msgstr "不需要任何特殊許可權"
 
 msgid "Bu uygulama korumalı alanın dışına çıkabilecek izinler istiyor (\"Dikkat\" ile işaretli). Yalnız güvendiğiniz uygulamaları kurun."
-msgstr "This app asks for permissions that can escape the sandbox (marked \"Warning\"). Only install apps you trust."
+msgstr "此應用要求可以離開沙盒的許可權（標有“注意”）。請只安裝您信任的應用。"
 
 msgid "Diskte kapladığı: {}"
-msgstr "Disk space used: {}"
+msgstr "佔用空間：{}"
 
 msgid "Kaldırılırsa {} paket daha kaldırılır"
-msgstr "Removing it also removes {} more packages"
+msgstr "解除安裝時還會移除另外 {} 個軟體套件"
 
 msgid "Paket zaten kurulu ya da yapılacak bir şey yok."
-msgstr "The package is already installed or there is nothing to do."
+msgstr "軟體套件已安裝，或沒有需要執行的操作。"
 
 msgid "İndirilecek: {}"
-msgstr "To download: {}"
+msgstr "需下載：{}"
 
 msgid "Diskte kaplayacak: {}"
-msgstr "Disk space needed: {}"
+msgstr "所需空間：{}"
 
 msgid "{} ek paket (bağımlılık) kurulacak"
-msgstr "{} extra packages (dependencies) will be installed"
+msgstr "將安裝 {} 個附加軟體套件（依賴項）"
 
 msgid "{} kurulu paket yükseltilecek"
-msgstr "{} installed packages will be upgraded"
+msgstr "將更新 {} 個已安裝的軟體套件"
 
 msgid "Kaldırılacak: {}"
-msgstr "To be removed: {}"
+msgstr "將移除：{}"
 
 msgid "Bu paket sistemin temel bir parçası; kaldırılamaz."
-msgstr "This package is an essential part of the system; it can't be removed."
+msgstr "此軟體套件是系統的核心部分，不能解除安裝。"
 
 msgid "Bu kurulum temel sistem paketlerini kaldırırdı ({}); engellendi."
-msgstr "This installation would remove essential system packages ({}); blocked."
+msgstr "此安裝會移除系統核心軟體套件（{}）；已阻止。"
 
 msgid "Bu işlem {} paketi kaldırır. Devam etmeden önce listeye göz atın."
-msgstr "This removes {} packages. Look at the list before you continue."
+msgstr "此操作會移除 {} 個軟體套件。繼續之前請檢視列表。"
 
 msgid "Dikkat: masaüstü ya da paket sistemi için önemli paketler etkilenir ({}). Kaldırmak sistemi kullanılamaz bırakabilir."
-msgstr "Warning: packages important for the desktop or the package system are affected ({}). Removing them may leave the system unusable."
+msgstr "注意：涉及對桌面或軟體套件系統很重要的軟體套件（{}）。移除它們可能導致系統無法使用。"
 
 msgid "Yerel dosya: imza denetimi yapılmaz; yalnız güvendiğiniz kaynaklardan kurun."
-msgstr "Local file: the signature is not checked; only install from sources you trust."
+msgstr "本地檔案：不檢查簽名；請只從可信來源安裝。"
 
 msgid "Depodan gelir; paketin imzası apt tarafından doğrulanır."
-msgstr "Comes from the repository; apt verifies the package signature."
+msgstr "來自軟體源；軟體套件簽名由 apt 驗證。"
 
 msgid "Sistem paketi: korumalı alan olmadan, kullanıcının tüm yetkileriyle çalışır."
-msgstr "System package: runs without a sandbox, with all the rights of the user."
+msgstr "系統軟體套件：不使用沙盒，以使用者的全部許可權執行。"
 
 msgid "Paket listesi"
-msgstr "Package list"
+msgstr "軟體套件列表"
 
 msgid "Uygulama bilgileri"
-msgstr "App information"
+msgstr "應用資訊"
 
 msgid "İzinler okunamadığı için kurulum yapılmadı."
-msgstr "Nothing was installed because the permissions could not be read."
+msgstr "由於無法讀取許可權，未安裝。"
 
 msgid "İzinler hesaplanıyor; biraz sonra yeniden deneyin."
-msgstr "Working out the permissions; try again shortly."
+msgstr "正在計算許可權；請稍後再試。"
 
 msgid "{} kaldırılsın mı?"
-msgstr "Remove {}?"
+msgstr "解除安裝 {}？"
 
 msgid "Uygulama kaldırılacak. Belgeleriniz silinmez."
-msgstr "The app will be removed. Your documents are not deleted."
+msgstr "將解除安裝此應用。您的文件不會被刪除。"
 
 msgid "{} kaldırılamaz: temel sistem paketleri etkilenir ({})."
-msgstr "{} can't be removed: essential system packages are affected ({})."
+msgstr "無法解除安裝 {}：涉及系統核心軟體套件（{}）。"
 
 msgid "{} ile birlikte ona bağlı {} paket daha kaldırılacak:\n{}"
-msgstr "Removing {} also removes {} packages that depend on it:\n{}"
+msgstr "與 {} 一起，還將移除依賴它的 {} 個軟體套件：\n{}"
 
 msgid "{} kaldırılacak."
-msgstr "{} will be removed."
+msgstr "將解除安裝 {}。"
 
 msgid "\nBelgeleriniz ve ayarlarınız silinmez."
-msgstr "\nYour documents and settings are not deleted."
+msgstr "\n您的文件和設定不會被刪除。"
 
 msgid "\n\nDİKKAT: {} sistem için önemli. Kaldırmak masaüstünü ya da paket yönetimini bozabilir."
-msgstr "\n\nWARNING: {} are important for the system. Removing them may break the desktop or package management."
+msgstr "\n\n注意：{} 對系統很重要。解除安裝它可能損壞桌面或軟體套件管理。"
 
 msgid "Yine de kaldır"
-msgstr "Remove anyway"
+msgstr "仍然解除安裝"
 
 msgid "{} kurulamaz: temel sistem paketlerini kaldırırdı ({})."
-msgstr "{} can't be installed: it would remove essential system packages ({})."
+msgstr "無法安裝 {}：會移除系統核心軟體套件（{}）。"
 
 msgid "{} kurulsun mu?"
-msgstr "Install {}?"
+msgstr "安裝 {}？"
 
 msgid "Bu kurulum şu paketleri kaldıracak: {}"
-msgstr "This installation will remove these packages: {}"
+msgstr "此安裝將移除以下軟體套件：{}"
 
 msgid "Çakışma nedeniyle kaldırılacak: {}"
-msgstr "To be removed because of a conflict: {}"
+msgstr "因衝突將移除：{}"
 
 msgid "depo bilinmiyor"
-msgstr "repository unknown"
+msgstr "未知軟體源"
 
 msgid "izinler okunamadı"
-msgstr "could not read the permissions"
+msgstr "無法讀取許可權"
 
 msgid "Yeni izinler"
-msgstr "New permissions"
+msgstr "新許可權"
 
 msgid "Güncelleme yeni izinler istiyor:\n{}"
-msgstr "The update asks for new permissions:\n{}"
+msgstr "此更新要求新的許可權：\n{}"
 
 msgid "Yine de güncelle"
-msgstr "Update anyway"
+msgstr "仍然更新"
 
 msgid "Güncelleme temel paketleri kaldırırdı ({}); yapılmadı."
-msgstr "The update would remove essential packages ({}); not done."
+msgstr "此更新會移除核心軟體套件（{}）；未執行。"
 
 msgid "Tümü güncellensin mi?"
-msgstr "Update everything?"
+msgstr "全部更新？"
 
 msgid "Güncelleme şu paketleri kaldıracak: {}"
-msgstr "The update will remove these packages: {}"
+msgstr "此更新將移除以下軟體套件：{}"
 
 msgid "Sistem güncellemeleri"
-msgstr "System updates"
+msgstr "系統更新"
 
 msgid "kaldırıldı"
-msgstr "removed"
+msgstr "已移除"
 
 msgid "güncellendi"
-msgstr "updated"
+msgstr "已更新"
 
 msgid "Sistem güncellendi ({} paket)."
-msgstr "System updated ({} packages)."
+msgstr "系統已更新（{} 個軟體套件）。"
 
 msgid "Sistem güncellendi."
-msgstr "System updated."
+msgstr "系統已更新。"
 
 msgid "çıkış kodu {}"
-msgstr "exit code {}"
+msgstr "退出代碼 {}"
 
 msgid "Bu dosyanın adı desteklenmeyen karakterler içeriyor; yeniden adlandırıp tekrar deneyin."
-msgstr "This file's name contains unsupported characters; rename it and try again."
+msgstr "此檔名包含不支援的字元；請重新命名後再試。"
 
 msgid "{} okunamadı: geçerli bir .deb paketi değil."
-msgstr "Could not read {}: not a valid .deb package."
+msgstr "無法讀取 {}：不是有效的 .deb 軟體套件。"
 
 msgid "başlatıcı yok"
-msgstr "no launcher"
+msgstr "沒有啟動器"
 
 msgid "paket adı yok"
-msgstr "no package name"
+msgstr "沒有軟體套件名"
 
 msgid "geçersiz paket adı: {}"
-msgstr "invalid package name: {}"
+msgstr "無效的軟體套件名：{}"
 
 msgid "geçersiz .deb yolu"
-msgstr "invalid .deb path"
+msgstr "無效的 .deb 路徑"
 
 msgid "Hazırlanıyor"
-msgstr "Preparing"
+msgstr "正在準備"
 
 msgid "İndiriliyor"
-msgstr "Downloading"
+msgstr "正在下載"
 
 msgid "Paketler açılıyor"
-msgstr "Unpacking packages"
+msgstr "正在解包"
 
 msgid "Yapılandırılıyor"
-msgstr "Configuring"
+msgstr "正在配置"
 
 msgid "Kaldırılıyor"
-msgstr "Removing"
+msgstr "正在解除安裝"
 
 msgid "Paket listesi yenileniyor"
-msgstr "Refreshing the package list"
+msgstr "正在重新整理軟體套件列表"
 
 msgid "Sistem dili"
 msgstr "系統語言"
@@ -732,7 +732,7 @@ msgid "Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri."
 msgstr "自由軟體：GNU GPL 3.0 或更高版本。"
 
 msgid "Uygulama Mağazası"
-msgstr "App Store"
+msgstr "應用商店"
 
 msgid "Uygulama bul, kur ve güncelle"
-msgstr "Find, install and update apps"
+msgstr "查詢、安裝和更新應用"

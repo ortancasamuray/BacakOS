@@ -300,424 +300,424 @@ msgid "{}ev dizinindeki tüm dosyalara yazabilir (başlangıç betikleri dahil)"
 msgstr "{}होम फ़ोल्डर की सभी फ़ाइलों में लिख सकता है (शुरुआती स्क्रिप्ट सहित)"
 
 msgid "Sistem programları (/usr){}"
-msgstr "System programs (/usr){}"
+msgstr "सिस्टम प्रोग्राम (/usr){}"
 
 msgid "Sistem ayarları (/etc){}"
-msgstr "System settings (/etc){}"
+msgstr "सिस्टम सेटिंग (/etc){}"
 
 msgid "İndirilenler"
-msgstr "Downloads"
+msgstr "डाउनलोड"
 
 msgid "Belgeler"
-msgstr "Documents"
+msgstr "दस्तावेज़"
 
 msgid "Resimler"
-msgstr "Pictures"
+msgstr "चित्र"
 
 msgid "Müzik"
-msgstr "Music"
+msgstr "संगीत"
 
 msgid "Videolar"
-msgstr "Videos"
+msgstr "वीडियो"
 
 msgid "Masaüstü"
-msgstr "Desktop"
+msgstr "डेस्कटॉप"
 
 msgid "Ortak"
-msgstr "Public"
+msgstr "सार्वजनिक"
 
 msgid "Şablonlar"
-msgstr "Templates"
+msgstr "टेम्पलेट"
 
 msgid "Takılı diskler{}"
-msgstr "Attached drives{}"
+msgstr "जुड़ी हुई डिस्क{}"
 
 msgid "Ekran ve ses yakalama (PipeWire)"
-msgstr "Screen and sound capture (PipeWire)"
+msgstr "स्क्रीन और ध्वनि कैप्चर (PipeWire)"
 
 msgid "Dosyaları okuyabilir: {}"
-msgstr "Can read files: {}"
+msgstr "फ़ाइलें पढ़ सकता है: {}"
 
 msgid "{}dosyalara yazabilir: {}"
-msgstr "{}can write to files: {}"
+msgstr "{}फ़ाइलों में लिख सकता है: {}"
 
 msgid "{}korumalı alanın dışında komut çalıştırabilir"
-msgstr "{}can run commands outside the sandbox"
+msgstr "{}सैंडबॉक्स के बाहर कमांड चला सकता है"
 
 msgid "{}oturum hizmetiyle konuşur: {}"
-msgstr "{}talks to a session service: {}"
+msgstr "{}सत्र सेवा से संपर्क करता है: {}"
 
 msgid "D-Bus hizmeti sunar: {}"
-msgstr "Provides a D-Bus service: {}"
+msgstr "D-Bus सेवा देता है: {}"
 
 msgid "Başka bir uygulamayla konuşur: {}"
-msgstr "Talks to another app: {}"
+msgstr "दूसरे ऐप से संपर्क करता है: {}"
 
 msgid "Oca"
-msgstr "Jan"
+msgstr "जन"
 
 msgid "Şub"
-msgstr "Feb"
+msgstr "फ़र"
 
 msgid "Mar"
-msgstr "Mar"
+msgstr "मार्च"
 
 msgid "Nis"
-msgstr "Apr"
+msgstr "अप्रै"
 
 msgid "May"
-msgstr "May"
+msgstr "मई"
 
 msgid "Haz"
-msgstr "Jun"
+msgstr "जून"
 
 msgid "Tem"
-msgstr "Jul"
+msgstr "जुल"
 
 msgid "Ağu"
-msgstr "Aug"
+msgstr "अग"
 
 msgid "Eyl"
-msgstr "Sep"
+msgstr "सित"
 
 msgid "Eki"
-msgstr "Oct"
+msgstr "अक्टू"
 
 msgid "Kas"
-msgstr "Nov"
+msgstr "नव"
 
 msgid "İnternet"
-msgstr "Internet"
+msgstr "इंटरनेट"
 
 msgid "Medya"
-msgstr "Media"
+msgstr "मीडिया"
 
 msgid "Grafik"
-msgstr "Graphics"
+msgstr "ग्राफ़िक्स"
 
 msgid "Geliştirme"
-msgstr "Development"
+msgstr "विकास"
 
 msgid "Ofis"
-msgstr "Office"
+msgstr "कार्यालय"
 
 msgid "Eğitim"
-msgstr "Education"
+msgstr "शिक्षा"
 
 msgid "Oyun"
-msgstr "Games"
+msgstr "खेल"
 
 msgid "Sistem"
-msgstr "System"
+msgstr "सिस्टम"
 
 msgid "Kurulum"
 msgstr "इंस्टॉलेशन"
 
 msgid "Kaldırma"
-msgstr "Removal"
+msgstr "हटाना"
 
 msgid "Güncelleme"
-msgstr "Update"
+msgstr "अपडेट"
 
 msgid "Liste yenileme"
-msgstr "List refresh"
+msgstr "सूची ताज़ा करना"
 
 msgid "Yetkili yardımcı başlatılamadı: {}"
-msgstr "Could not start the privileged helper: {}"
+msgstr "विशेषाधिकार वाला सहायक शुरू नहीं हुआ: {}"
 
 msgid "Yetkilendirme yapılamadı: Polkit kimlik doğrulama aracı çalışmıyor."
-msgstr "Could not authorise: the Polkit authentication agent is not running."
+msgstr "अनुमति नहीं मिल सकती: Polkit प्रमाणीकरण एजेंट नहीं चल रहा।"
 
 msgid "Yetki verilmedi: parola sorusu iptal edildi."
-msgstr "Not authorised: the password prompt was cancelled."
+msgstr "अनुमति नहीं मिली: पासवर्ड अनुरोध रद्द किया गया।"
 
 msgid "Yetki verilmedi: parola sorusu iptal edildi ya da parola doğrulanamadı."
-msgstr "Not authorised: the password prompt was cancelled or the password was not verified."
+msgstr "अनुमति नहीं मिली: पासवर्ड अनुरोध रद्द किया गया या पासवर्ड की पुष्टि नहीं हो सकी।"
 
 msgid "Yetki verilmedi."
-msgstr "Not authorised."
+msgstr "अनुमति नहीं मिली।"
 
 msgid "Yetkili yardımcı başlatılamadı."
-msgstr "Could not start the privileged helper."
+msgstr "विशेषाधिकार वाला सहायक शुरू नहीं हुआ।"
 
 msgid "Yetki bekleniyor"
-msgstr "Waiting for authorisation"
+msgstr "अनुमति की प्रतीक्षा"
 
 msgid "Yetkili yardımcıya ulaşılamadı."
-msgstr "Could not reach the privileged helper."
+msgstr "विशेषाधिकार वाले सहायक से संपर्क नहीं हो सका।"
 
 msgid "Yetkili yardımcı beklenmedik biçimde kapandı."
-msgstr "The privileged helper closed unexpectedly."
+msgstr "विशेषाधिकार वाला सहायक अचानक बंद हो गया।"
 
 msgid "flatpak başarısız oldu"
-msgstr "flatpak failed"
+msgstr "flatpak विफल रहा"
 
 msgid "Başka bir paket işlemi bitmeyi bekliyor ({}, {})"
-msgstr "Another package operation is still running ({}, {})"
+msgstr "दूसरे पैकेज कार्य के पूरा होने की प्रतीक्षा ({}, {})"
 
 msgid "Editörün Seçimi"
-msgstr "Editor's Choice"
+msgstr "संपादक की पसंद"
 
 msgid "Ekibimizin önerdikleri"
-msgstr "Recommended by our team"
+msgstr "हमारी टीम की सिफ़ारिश"
 
 msgid "Popüler Dokunmatik Araçlar"
-msgstr "Popular Touch Tools"
+msgstr "लोकप्रिय टच टूल"
 
 msgid "Parmak ve kalemle rahat kullanılanlar"
-msgstr "Comfortable to use with finger and pen"
+msgstr "उँगली और पेन से चलाने में आसान"
 
 msgid "Fen, matematik, dil ve daha fazlası"
-msgstr "Science, maths, language and more"
+msgstr "विज्ञान, गणित, भाषाएँ और बहुत कुछ"
 
 msgid "Sistem ve Ağ"
-msgstr "System and Network"
+msgstr "सिस्टम और नेटवर्क"
 
 msgid "Bakım, güvenlik ve bağlantı araçları"
-msgstr "Maintenance, security and connection tools"
+msgstr "रखरखाव, सुरक्षा और कनेक्शन के टूल"
 
 msgid "Yaratıcılık"
-msgstr "Creativity"
+msgstr "रचनात्मकता"
 
 msgid "Çizim, fotoğraf, ses ve video"
-msgstr "Drawing, photo, sound and video"
+msgstr "चित्रकारी, फ़ोटो, ध्वनि और वीडियो"
 
 msgid "Ofis ve Verimlilik"
-msgstr "Office and Productivity"
+msgstr "कार्यालय और उत्पादकता"
 
 msgid "Oyunlar"
-msgstr "Games"
+msgstr "खेल"
 
 msgid "Flathub'dan"
-msgstr "From Flathub"
+msgstr "Flathub से"
 
 msgid "Korumalı alanda çalışan Flatpak uygulamaları"
-msgstr "Flatpak apps running in a sandbox"
+msgstr "सैंडबॉक्स में चलने वाले Flatpak ऐप"
 
 msgid "{} (yeni yapı)"
-msgstr "{} (new build)"
+msgstr "{} (नया बिल्ड)"
 
 msgid "Son denetim: az önce"
-msgstr "Last check: just now"
+msgstr "पिछली जाँच: अभी-अभी"
 
 msgid "{} sistem paketi"
-msgstr "{} system packages"
+msgstr "{} सिस्टम पैकेज"
 
 msgid "{} iş sırada"
-msgstr "{} jobs queued"
+msgstr "कतार में {} कार्य"
 
 msgid "Ad, açıklama ya da paket adıyla arayın; çiplerle daraltın."
-msgstr "Search by name, description or package name; narrow down with the chips."
+msgstr "नाम, विवरण या पैकेज नाम से खोजें; टैग से सीमित करें।"
 
 msgid "Sonuç bulunamadı. \"Tüm paketler\" çipiyle uygulama olmayan paketleri de arayabilirsiniz."
-msgstr "No results. With the \"All packages\" chip you can also search packages that aren't apps."
+msgstr "कोई परिणाम नहीं। \"सभी पैकेज\" टैग से आप वे पैकेज भी खोज सकते हैं जो ऐप नहीं हैं।"
 
 msgid "İlk 300 sonuç"
-msgstr "First 300 results"
+msgstr "पहले 300 परिणाम"
 
 msgid "{} sonuç"
-msgstr "{} results"
+msgstr "{} परिणाम"
 
 msgid "İndirilecek: en çok {}"
-msgstr "To download: at most {}"
+msgstr "डाउनलोड: अधिकतम {}"
 
 msgid "Diskte kapladığı"
-msgstr "Disk space used"
+msgstr "उपयोग की गई जगह"
 
 msgid "Diskte kaplayacak"
-msgstr "Disk space needed"
+msgstr "आवश्यक जगह"
 
 msgid "Çalışma ortamı: {} {} (kurulu değilse o da indirilir)"
-msgstr "Runtime: {} {} (downloaded too if not installed)"
+msgstr "रनटाइम: {} {} (इंस्टॉल न हो तो यह भी डाउनलोड होगा)"
 
 msgid "İzinler okunamadı."
-msgstr "Could not read the permissions."
+msgstr "अनुमतियाँ पढ़ी नहीं जा सकीं।"
 
 msgid "Uygulamanın izinleri okunamadı ({}); izinleri görülmeden kurulum yapılmaz."
-msgstr "Could not read the app's permissions ({}); nothing is installed without seeing them."
+msgstr "ऐप की अनुमतियाँ पढ़ी नहीं जा सकीं ({}); इन्हें देखे बिना इंस्टॉल नहीं होगा।"
 
 msgid "Korumalı alanda (sandbox) çalışır, ancak bazı izinleri bu sınırı aşar:"
-msgstr "Runs in a sandbox, but some of its permissions go beyond it:"
+msgstr "सैंडबॉक्स में चलता है, पर कुछ अनुमतियाँ इस सीमा से बाहर जाती हैं:"
 
 msgid "Korumalı alanda (sandbox) çalışır; erişimi aşağıdakilerle sınırlıdır:"
-msgstr "Runs in a sandbox; its access is limited to the following:"
+msgstr "सैंडबॉक्स में चलता है; पहुँच केवल इन तक सीमित है:"
 
 msgid "Özel bir izin istemiyor"
-msgstr "Asks for no special permission"
+msgstr "कोई विशेष अनुमति नहीं माँगता"
 
 msgid "Bu uygulama korumalı alanın dışına çıkabilecek izinler istiyor (\"Dikkat\" ile işaretli). Yalnız güvendiğiniz uygulamaları kurun."
-msgstr "This app asks for permissions that can escape the sandbox (marked \"Warning\"). Only install apps you trust."
+msgstr "यह ऐप ऐसी अनुमतियाँ माँगता है जिनसे वह सैंडबॉक्स से बाहर जा सकता है (\"ध्यान दें\" से चिह्नित)। केवल भरोसेमंद ऐप इंस्टॉल करें।"
 
 msgid "Diskte kapladığı: {}"
-msgstr "Disk space used: {}"
+msgstr "उपयोग की गई जगह: {}"
 
 msgid "Kaldırılırsa {} paket daha kaldırılır"
-msgstr "Removing it also removes {} more packages"
+msgstr "हटाने पर {} और पैकेज हटेंगे"
 
 msgid "Paket zaten kurulu ya da yapılacak bir şey yok."
-msgstr "The package is already installed or there is nothing to do."
+msgstr "पैकेज पहले से इंस्टॉल है या करने को कुछ नहीं है।"
 
 msgid "İndirilecek: {}"
-msgstr "To download: {}"
+msgstr "डाउनलोड: {}"
 
 msgid "Diskte kaplayacak: {}"
-msgstr "Disk space needed: {}"
+msgstr "आवश्यक जगह: {}"
 
 msgid "{} ek paket (bağımlılık) kurulacak"
-msgstr "{} extra packages (dependencies) will be installed"
+msgstr "{} अतिरिक्त पैकेज (निर्भरताएँ) इंस्टॉल होंगे"
 
 msgid "{} kurulu paket yükseltilecek"
-msgstr "{} installed packages will be upgraded"
+msgstr "{} इंस्टॉल किए गए पैकेज अपडेट होंगे"
 
 msgid "Kaldırılacak: {}"
-msgstr "To be removed: {}"
+msgstr "हटाए जाएँगे: {}"
 
 msgid "Bu paket sistemin temel bir parçası; kaldırılamaz."
-msgstr "This package is an essential part of the system; it can't be removed."
+msgstr "यह पैकेज सिस्टम का मूल भाग है; इसे हटाया नहीं जा सकता।"
 
 msgid "Bu kurulum temel sistem paketlerini kaldırırdı ({}); engellendi."
-msgstr "This installation would remove essential system packages ({}); blocked."
+msgstr "यह इंस्टॉलेशन सिस्टम के मूल पैकेज हटा देता ({}); रोक दिया गया।"
 
 msgid "Bu işlem {} paketi kaldırır. Devam etmeden önce listeye göz atın."
-msgstr "This removes {} packages. Look at the list before you continue."
+msgstr "यह कार्य {} पैकेज हटाता है। आगे बढ़ने से पहले सूची देखें।"
 
 msgid "Dikkat: masaüstü ya da paket sistemi için önemli paketler etkilenir ({}). Kaldırmak sistemi kullanılamaz bırakabilir."
-msgstr "Warning: packages important for the desktop or the package system are affected ({}). Removing them may leave the system unusable."
+msgstr "ध्यान दें: डेस्कटॉप या पैकेज प्रणाली के महत्वपूर्ण पैकेज प्रभावित होंगे ({})। इन्हें हटाने से सिस्टम अनुपयोगी हो सकता है।"
 
 msgid "Yerel dosya: imza denetimi yapılmaz; yalnız güvendiğiniz kaynaklardan kurun."
-msgstr "Local file: the signature is not checked; only install from sources you trust."
+msgstr "स्थानीय फ़ाइल: हस्ताक्षर की जाँच नहीं होती; केवल भरोसेमंद स्रोत से इंस्टॉल करें।"
 
 msgid "Depodan gelir; paketin imzası apt tarafından doğrulanır."
-msgstr "Comes from the repository; apt verifies the package signature."
+msgstr "रिपॉज़िटरी से आता है; पैकेज के हस्ताक्षर की पुष्टि apt करता है।"
 
 msgid "Sistem paketi: korumalı alan olmadan, kullanıcının tüm yetkileriyle çalışır."
-msgstr "System package: runs without a sandbox, with all the rights of the user."
+msgstr "सिस्टम पैकेज: सैंडबॉक्स के बिना, उपयोगकर्ता के सभी अधिकारों के साथ चलता है।"
 
 msgid "Paket listesi"
-msgstr "Package list"
+msgstr "पैकेज सूची"
 
 msgid "Uygulama bilgileri"
-msgstr "App information"
+msgstr "ऐप की जानकारी"
 
 msgid "İzinler okunamadığı için kurulum yapılmadı."
-msgstr "Nothing was installed because the permissions could not be read."
+msgstr "अनुमतियाँ पढ़ी न जा सकने के कारण इंस्टॉल नहीं किया गया।"
 
 msgid "İzinler hesaplanıyor; biraz sonra yeniden deneyin."
-msgstr "Working out the permissions; try again shortly."
+msgstr "अनुमतियों की गणना हो रही है; थोड़ी देर में फिर कोशिश करें।"
 
 msgid "{} kaldırılsın mı?"
-msgstr "Remove {}?"
+msgstr "{} हटाएँ?"
 
 msgid "Uygulama kaldırılacak. Belgeleriniz silinmez."
-msgstr "The app will be removed. Your documents are not deleted."
+msgstr "ऐप हटा दिया जाएगा। आपके दस्तावेज़ नहीं मिटेंगे।"
 
 msgid "{} kaldırılamaz: temel sistem paketleri etkilenir ({})."
-msgstr "{} can't be removed: essential system packages are affected ({})."
+msgstr "{} हटाया नहीं जा सकता: सिस्टम के मूल पैकेज प्रभावित होंगे ({})।"
 
 msgid "{} ile birlikte ona bağlı {} paket daha kaldırılacak:\n{}"
-msgstr "Removing {} also removes {} packages that depend on it:\n{}"
+msgstr "{} के साथ उस पर निर्भर {} पैकेज भी हटेंगे:\n{}"
 
 msgid "{} kaldırılacak."
-msgstr "{} will be removed."
+msgstr "{} हटा दिया जाएगा।"
 
 msgid "\nBelgeleriniz ve ayarlarınız silinmez."
-msgstr "\nYour documents and settings are not deleted."
+msgstr "\nआपके दस्तावेज़ और सेटिंग नहीं मिटेंगे।"
 
 msgid "\n\nDİKKAT: {} sistem için önemli. Kaldırmak masaüstünü ya da paket yönetimini bozabilir."
-msgstr "\n\nWARNING: {} are important for the system. Removing them may break the desktop or package management."
+msgstr "\n\nध्यान दें: {} सिस्टम के लिए महत्वपूर्ण है। इसे हटाने से डेस्कटॉप या पैकेज प्रबंधन बिगड़ सकता है।"
 
 msgid "Yine de kaldır"
-msgstr "Remove anyway"
+msgstr "फिर भी हटाएँ"
 
 msgid "{} kurulamaz: temel sistem paketlerini kaldırırdı ({})."
-msgstr "{} can't be installed: it would remove essential system packages ({})."
+msgstr "{} इंस्टॉल नहीं हो सकता: सिस्टम के मूल पैकेज हट जाते ({})।"
 
 msgid "{} kurulsun mu?"
-msgstr "Install {}?"
+msgstr "{} इंस्टॉल करें?"
 
 msgid "Bu kurulum şu paketleri kaldıracak: {}"
-msgstr "This installation will remove these packages: {}"
+msgstr "यह इंस्टॉलेशन ये पैकेज हटाएगा: {}"
 
 msgid "Çakışma nedeniyle kaldırılacak: {}"
-msgstr "To be removed because of a conflict: {}"
+msgstr "टकराव के कारण हटेंगे: {}"
 
 msgid "depo bilinmiyor"
-msgstr "repository unknown"
+msgstr "अज्ञात रिपॉज़िटरी"
 
 msgid "izinler okunamadı"
-msgstr "could not read the permissions"
+msgstr "अनुमतियाँ पढ़ी नहीं जा सकीं"
 
 msgid "Yeni izinler"
-msgstr "New permissions"
+msgstr "नई अनुमतियाँ"
 
 msgid "Güncelleme yeni izinler istiyor:\n{}"
-msgstr "The update asks for new permissions:\n{}"
+msgstr "अपडेट नई अनुमतियाँ माँगता है:\n{}"
 
 msgid "Yine de güncelle"
-msgstr "Update anyway"
+msgstr "फिर भी अपडेट करें"
 
 msgid "Güncelleme temel paketleri kaldırırdı ({}); yapılmadı."
-msgstr "The update would remove essential packages ({}); not done."
+msgstr "अपडेट मूल पैकेज हटा देता ({}); नहीं किया गया।"
 
 msgid "Tümü güncellensin mi?"
-msgstr "Update everything?"
+msgstr "सब अपडेट करें?"
 
 msgid "Güncelleme şu paketleri kaldıracak: {}"
-msgstr "The update will remove these packages: {}"
+msgstr "अपडेट ये पैकेज हटाएगा: {}"
 
 msgid "Sistem güncellemeleri"
-msgstr "System updates"
+msgstr "सिस्टम अपडेट"
 
 msgid "kaldırıldı"
-msgstr "removed"
+msgstr "हटाया गया"
 
 msgid "güncellendi"
-msgstr "updated"
+msgstr "अपडेट किया गया"
 
 msgid "Sistem güncellendi ({} paket)."
-msgstr "System updated ({} packages)."
+msgstr "सिस्टम अपडेट हुआ ({} पैकेज)।"
 
 msgid "Sistem güncellendi."
-msgstr "System updated."
+msgstr "सिस्टम अपडेट हुआ।"
 
 msgid "çıkış kodu {}"
-msgstr "exit code {}"
+msgstr "निकास कोड {}"
 
 msgid "Bu dosyanın adı desteklenmeyen karakterler içeriyor; yeniden adlandırıp tekrar deneyin."
-msgstr "This file's name contains unsupported characters; rename it and try again."
+msgstr "इस फ़ाइल के नाम में असमर्थित अक्षर हैं; नाम बदलकर फिर कोशिश करें।"
 
 msgid "{} okunamadı: geçerli bir .deb paketi değil."
-msgstr "Could not read {}: not a valid .deb package."
+msgstr "{} पढ़ी नहीं जा सकी: यह मान्य .deb पैकेज नहीं है।"
 
 msgid "başlatıcı yok"
-msgstr "no launcher"
+msgstr "लॉन्चर नहीं है"
 
 msgid "paket adı yok"
-msgstr "no package name"
+msgstr "पैकेज नाम नहीं है"
 
 msgid "geçersiz paket adı: {}"
-msgstr "invalid package name: {}"
+msgstr "अमान्य पैकेज नाम: {}"
 
 msgid "geçersiz .deb yolu"
-msgstr "invalid .deb path"
+msgstr "अमान्य .deb पथ"
 
 msgid "Hazırlanıyor"
-msgstr "Preparing"
+msgstr "तैयारी हो रही है"
 
 msgid "İndiriliyor"
-msgstr "Downloading"
+msgstr "डाउनलोड हो रहा है"
 
 msgid "Paketler açılıyor"
-msgstr "Unpacking packages"
+msgstr "पैकेज खोले जा रहे हैं"
 
 msgid "Yapılandırılıyor"
-msgstr "Configuring"
+msgstr "सेट किया जा रहा है"
 
 msgid "Kaldırılıyor"
-msgstr "Removing"
+msgstr "हटाया जा रहा है"
 
 msgid "Paket listesi yenileniyor"
-msgstr "Refreshing the package list"
+msgstr "पैकेज सूची ताज़ा हो रही है"
 
 msgid "Sistem dili"
 msgstr "सिस्टम की भाषा"
@@ -732,7 +732,7 @@ msgid "Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri."
 msgstr "मुक्त सॉफ़्टवेयर: GNU GPL 3.0 या बाद का संस्करण।"
 
 msgid "Uygulama Mağazası"
-msgstr "App Store"
+msgstr "ऐप स्टोर"
 
 msgid "Uygulama bul, kur ve güncelle"
-msgstr "Find, install and update apps"
+msgstr "ऐप खोजें, इंस्टॉल करें और अपडेट करें"
