@@ -1,0 +1,156 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "Oturum Yöneticisi"
+msgstr "Session Manager"
+
+msgid "Kullanıcı"
+msgstr "User"
+
+msgid "Parola"
+msgstr "Password"
+
+msgid "Oturum"
+msgstr "Session"
+
+msgid "Giriş yap"
+msgstr "Log in"
+
+msgid "kullanıcı adı"
+msgstr "user name"
+
+msgid "Gönder"
+msgstr "Send"
+
+msgid "İptal"
+msgstr "Cancel"
+
+msgid "Kapat"
+msgstr "Close"
+
+msgid "Yeniden başlat"
+msgstr "Restart"
+
+msgid "Uyku"
+msgstr "Sleep"
+
+msgid "Hazırda beklet"
+msgstr "Hibernate"
+
+msgid "Görüntü yöneticisine bağlanılıyor…"
+msgstr "Connecting to the display manager…"
+
+msgid "Oturum başlatılıyor…"
+msgstr "Starting the session…"
+
+msgid "Kimlik doğrulanıyor…"
+msgstr "Authenticating…"
+
+msgid "Ekran klavyesi açık"
+msgstr "On-screen keyboard on"
+
+msgid "Boşluk"
+msgstr "Space"
+
+msgid "Sil"
+msgstr "Delete"
+
+msgid "Bir kullanıcı seçin."
+msgstr "Select a user."
+
+msgid "Kimlik doğrulama başarısız."
+msgstr "Authentication failed."
+
+msgid "Parolanızın süresi dolmuş."
+msgstr "Your password has expired."
+
+msgid "Parola değiştirilemedi; yeniden giriş yapıp tekrar deneyin."
+msgstr "Could not change the password; log in again and retry."
+
+msgid "Bu hesap şu anda kullanılamıyor."
+msgstr "This account can't be used right now."
+
+msgid "Öğrenci Modu"
+msgstr "Student Mode"
+
+msgid "PIN ile Giriş"
+msgstr "Log in with PIN"
+
+msgid "QR ile Giriş"
+msgstr "Log in with QR"
+
+msgid "ya da parolayla:"
+msgstr "or with a password:"
+
+msgid "Öğretmen"
+msgstr "Teacher"
+
+msgid "Öğrenci"
+msgstr "Student"
+
+msgid "‹ Geri"
+msgstr "‹ Back"
+
+msgid "Parolayla giriş (PIN belirlemek için)"
+msgstr "Log in with password (to set a PIN)"
+
+msgid "Bu hesap Bacak Onay'a kayıtlı değil. PIN ile girin ya da oturumda Denetim Merkezi → Bacak Onay ile telefonu kaydedin."
+msgstr "This account is not enrolled in Bacak Onay. Log in with a PIN, or enrol the phone in a session with Control Centre → Bacak Onay."
+
+msgid "Giriş PIN'inizi girin"
+msgstr "Enter your login PIN"
+
+msgid "Telefondaki Bacak Onay'da \"QR ile giriş\" ile okutun ya da kodu girin"
+msgstr "Scan with \"Log in with QR\" in Bacak Onay on the phone, or enter the code"
+
+msgid "QR'ın süresi doldu — yenilemek için dokunun"
+msgstr "The QR has expired — touch to refresh"
+
+msgid "Şu anki parolanız (yöneticinin verdiği ilk parola)"
+msgstr "Your current password (the first one from the administrator)"
+
+msgid "Yeni parola"
+msgstr "New password"
+
+msgid "Yeni parolayı tekrar girin"
+msgstr "Enter the new password again"
+
+msgid "İlk girişiniz: yöneticinin verdiği parolayı kendi parolanızla değiştirin."
+msgstr "Your first login: replace the administrator's password with your own."
+
+msgid "Parolanızın süresi doldu; yeni bir parola belirleyin."
+msgstr "Your password has expired; set a new one."
+
+msgid "Parolalar eşleşmiyor."
+msgstr "The passwords do not match."
+
+msgid "Yeni parola eskisiyle aynı olamaz."
+msgstr "The new password can't be the same as the old one."
+
+msgid "Parola girilmedi."
+msgstr "No password was entered."
+
+msgid "Bu uzunlukta parola kabul edilmiyor."
+msgstr "A password of this length is not accepted."
+
+msgid "Bu parola daha önce kullanılmış; başka bir parola seçin."
+msgstr "This password was used before; choose another one."
+
+msgid "Parola değiştirilemedi."
+msgstr "Could not change the password."
+
+msgid "Çok fazla yanlış deneme. {} sn bekleyin."
+msgstr "Too many wrong attempts. Wait {} s."
+
+msgid "Bu hesap için giriş PIN'i yok. Parolayla girip Masaüstü Ayarları → \"Giriş PIN'i Belirle\" ile belirleyin."
+msgstr "This account has no login PIN. Log in with the password and set one in Desktop Settings → \"Set Login PIN\"."
+
+msgid "PIN en az {} haneli olmalı. Parolayla girip Masaüstü Ayarları → \"Giriş PIN'ini Değiştir\" ile yenileyin."
+msgstr "The PIN must have at least {} digits. Log in with the password and renew it in Desktop Settings → \"Change Login PIN\"."
+
+msgid "Yanlış PIN. {} sn bekleyin."
+msgstr "Wrong PIN. Wait {} s."
+
+msgid "Yanlış PIN."
+msgstr "Wrong PIN."

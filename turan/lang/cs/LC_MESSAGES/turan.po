@@ -1,0 +1,156 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: cs\n"
+
+msgid "Oturum Yöneticisi"
+msgstr "Správce relací"
+
+msgid "Kullanıcı"
+msgstr "Uživatel"
+
+msgid "Parola"
+msgstr "Heslo"
+
+msgid "Oturum"
+msgstr "Relace"
+
+msgid "Giriş yap"
+msgstr "Přihlásit se"
+
+msgid "kullanıcı adı"
+msgstr "uživatelské jméno"
+
+msgid "Gönder"
+msgstr "Odeslat"
+
+msgid "İptal"
+msgstr "Zrušit"
+
+msgid "Kapat"
+msgstr "Zavřít"
+
+msgid "Yeniden başlat"
+msgstr "Restartovat"
+
+msgid "Uyku"
+msgstr "Uspat"
+
+msgid "Hazırda beklet"
+msgstr "Hibernovat"
+
+msgid "Görüntü yöneticisine bağlanılıyor…"
+msgstr "Připojování ke správci zobrazení…"
+
+msgid "Oturum başlatılıyor…"
+msgstr "Spouštění relace…"
+
+msgid "Kimlik doğrulanıyor…"
+msgstr "Ověřování…"
+
+msgid "Ekran klavyesi açık"
+msgstr "Klávesnice na obrazovce zapnuta"
+
+msgid "Boşluk"
+msgstr "Mezerník"
+
+msgid "Sil"
+msgstr "Smazat"
+
+msgid "Bir kullanıcı seçin."
+msgstr "Vyberte uživatele."
+
+msgid "Kimlik doğrulama başarısız."
+msgstr "Přihlášení se nezdařilo."
+
+msgid "Parolanızın süresi dolmuş."
+msgstr "Platnost vašeho hesla vypršela."
+
+msgid "Parola değiştirilemedi; yeniden giriş yapıp tekrar deneyin."
+msgstr "Heslo se nepodařilo změnit; přihlaste se znovu a zkuste to ještě jednou."
+
+msgid "Bu hesap şu anda kullanılamıyor."
+msgstr "Tento účet teď nelze použít."
+
+msgid "Öğrenci Modu"
+msgstr "Žákovský režim"
+
+msgid "PIN ile Giriş"
+msgstr "Přihlásit se PINem"
+
+msgid "QR ile Giriş"
+msgstr "Přihlásit se QR kódem"
+
+msgid "ya da parolayla:"
+msgstr "nebo heslem:"
+
+msgid "Öğretmen"
+msgstr "Učitel"
+
+msgid "Öğrenci"
+msgstr "Žák"
+
+msgid "‹ Geri"
+msgstr "‹ Zpět"
+
+msgid "Parolayla giriş (PIN belirlemek için)"
+msgstr "Přihlásit se heslem (pro nastavení PINu)"
+
+msgid "Bu hesap Bacak Onay'a kayıtlı değil. PIN ile girin ya da oturumda Denetim Merkezi → Bacak Onay ile telefonu kaydedin."
+msgstr "Tento účet není zaregistrován v Bacak Onay. Přihlaste se PINem, nebo telefon zaregistrujte v relaci: Ovládací centrum → Bacak Onay."
+
+msgid "Giriş PIN'inizi girin"
+msgstr "Zadejte přihlašovací PIN"
+
+msgid "Telefondaki Bacak Onay'da \"QR ile giriş\" ile okutun ya da kodu girin"
+msgstr "Naskenujte volbou \"Přihlásit se QR kódem\" v Bacak Onay na telefonu, nebo zadejte kód"
+
+msgid "QR'ın süresi doldu — yenilemek için dokunun"
+msgstr "Platnost QR kódu vypršela — klepnutím obnovíte"
+
+msgid "Şu anki parolanız (yöneticinin verdiği ilk parola)"
+msgstr "Vaše současné heslo (první, od správce)"
+
+msgid "Yeni parola"
+msgstr "Nové heslo"
+
+msgid "Yeni parolayı tekrar girin"
+msgstr "Zadejte nové heslo znovu"
+
+msgid "İlk girişiniz: yöneticinin verdiği parolayı kendi parolanızla değiştirin."
+msgstr "První přihlášení: nahraďte heslo od správce vlastním."
+
+msgid "Parolanızın süresi doldu; yeni bir parola belirleyin."
+msgstr "Platnost vašeho hesla vypršela; nastavte nové."
+
+msgid "Parolalar eşleşmiyor."
+msgstr "Hesla se neshodují."
+
+msgid "Yeni parola eskisiyle aynı olamaz."
+msgstr "Nové heslo nesmí být stejné jako staré."
+
+msgid "Parola girilmedi."
+msgstr "Nebylo zadáno heslo."
+
+msgid "Bu uzunlukta parola kabul edilmiyor."
+msgstr "Heslo této délky není přijato."
+
+msgid "Bu parola daha önce kullanılmış; başka bir parola seçin."
+msgstr "Toto heslo už bylo použito; zvolte jiné."
+
+msgid "Parola değiştirilemedi."
+msgstr "Heslo se nepodařilo změnit."
+
+msgid "Çok fazla yanlış deneme. {} sn bekleyin."
+msgstr "Příliš mnoho chybných pokusů. Počkejte {} s."
+
+msgid "Bu hesap için giriş PIN'i yok. Parolayla girip Masaüstü Ayarları → \"Giriş PIN'i Belirle\" ile belirleyin."
+msgstr "Tento účet nemá přihlašovací PIN. Přihlaste se heslem a nastavte ho: Nastavení plochy → \"Nastavit přihlašovací PIN\"."
+
+msgid "PIN en az {} haneli olmalı. Parolayla girip Masaüstü Ayarları → \"Giriş PIN'ini Değiştir\" ile yenileyin."
+msgstr "PIN musí mít alespoň {} číslic. Přihlaste se heslem a obnovte ho: Nastavení plochy → \"Změnit přihlašovací PIN\"."
+
+msgid "Yanlış PIN. {} sn bekleyin."
+msgstr "Chybný PIN. Počkejte {} s."
+
+msgid "Yanlış PIN."
+msgstr "Chybný PIN."

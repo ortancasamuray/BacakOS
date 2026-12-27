@@ -1,0 +1,156 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: vi\n"
+
+msgid "Oturum Yöneticisi"
+msgstr "Trình quản lý phiên"
+
+msgid "Kullanıcı"
+msgstr "Người dùng"
+
+msgid "Parola"
+msgstr "Mật khẩu"
+
+msgid "Oturum"
+msgstr "Phiên"
+
+msgid "Giriş yap"
+msgstr "Đăng nhập"
+
+msgid "kullanıcı adı"
+msgstr "tên người dùng"
+
+msgid "Gönder"
+msgstr "Gửi"
+
+msgid "İptal"
+msgstr "Hủy"
+
+msgid "Kapat"
+msgstr "Đóng"
+
+msgid "Yeniden başlat"
+msgstr "Khởi động lại"
+
+msgid "Uyku"
+msgstr "Ngủ"
+
+msgid "Hazırda beklet"
+msgstr "Ngủ đông"
+
+msgid "Görüntü yöneticisine bağlanılıyor…"
+msgstr "Đang kết nối trình quản lý màn hình…"
+
+msgid "Oturum başlatılıyor…"
+msgstr "Đang bắt đầu phiên…"
+
+msgid "Kimlik doğrulanıyor…"
+msgstr "Đang xác thực…"
+
+msgid "Ekran klavyesi açık"
+msgstr "Bàn phím ảo đang bật"
+
+msgid "Boşluk"
+msgstr "Dấu cách"
+
+msgid "Sil"
+msgstr "Xóa"
+
+msgid "Bir kullanıcı seçin."
+msgstr "Hãy chọn một người dùng."
+
+msgid "Kimlik doğrulama başarısız."
+msgstr "Đăng nhập không thành công."
+
+msgid "Parolanızın süresi dolmuş."
+msgstr "Mật khẩu của bạn đã hết hạn."
+
+msgid "Parola değiştirilemedi; yeniden giriş yapıp tekrar deneyin."
+msgstr "Không đổi được mật khẩu; hãy đăng nhập lại rồi thử lại."
+
+msgid "Bu hesap şu anda kullanılamıyor."
+msgstr "Tài khoản này hiện không dùng được."
+
+msgid "Öğrenci Modu"
+msgstr "Chế độ học sinh"
+
+msgid "PIN ile Giriş"
+msgstr "Đăng nhập bằng PIN"
+
+msgid "QR ile Giriş"
+msgstr "Đăng nhập bằng QR"
+
+msgid "ya da parolayla:"
+msgstr "hoặc bằng mật khẩu:"
+
+msgid "Öğretmen"
+msgstr "Giáo viên"
+
+msgid "Öğrenci"
+msgstr "Học sinh"
+
+msgid "‹ Geri"
+msgstr "‹ Quay lại"
+
+msgid "Parolayla giriş (PIN belirlemek için)"
+msgstr "Đăng nhập bằng mật khẩu (để đặt PIN)"
+
+msgid "Bu hesap Bacak Onay'a kayıtlı değil. PIN ile girin ya da oturumda Denetim Merkezi → Bacak Onay ile telefonu kaydedin."
+msgstr "Tài khoản này chưa đăng ký với Bacak Onay. Hãy đăng nhập bằng PIN hoặc đăng ký điện thoại trong phiên tại Trung tâm điều khiển → Bacak Onay."
+
+msgid "Giriş PIN'inizi girin"
+msgstr "Nhập PIN đăng nhập"
+
+msgid "Telefondaki Bacak Onay'da \"QR ile giriş\" ile okutun ya da kodu girin"
+msgstr "Quét bằng \"Đăng nhập bằng QR\" trong Bacak Onay trên điện thoại, hoặc nhập mã"
+
+msgid "QR'ın süresi doldu — yenilemek için dokunun"
+msgstr "Mã QR đã hết hạn — chạm để làm mới"
+
+msgid "Şu anki parolanız (yöneticinin verdiği ilk parola)"
+msgstr "Mật khẩu hiện tại (mật khẩu đầu tiên do quản trị viên cấp)"
+
+msgid "Yeni parola"
+msgstr "Mật khẩu mới"
+
+msgid "Yeni parolayı tekrar girin"
+msgstr "Nhập lại mật khẩu mới"
+
+msgid "İlk girişiniz: yöneticinin verdiği parolayı kendi parolanızla değiştirin."
+msgstr "Lần đăng nhập đầu tiên: hãy thay mật khẩu của quản trị viên bằng mật khẩu của bạn."
+
+msgid "Parolanızın süresi doldu; yeni bir parola belirleyin."
+msgstr "Mật khẩu của bạn đã hết hạn; hãy đặt mật khẩu mới."
+
+msgid "Parolalar eşleşmiyor."
+msgstr "Các mật khẩu không khớp."
+
+msgid "Yeni parola eskisiyle aynı olamaz."
+msgstr "Mật khẩu mới không được trùng mật khẩu cũ."
+
+msgid "Parola girilmedi."
+msgstr "Chưa nhập mật khẩu."
+
+msgid "Bu uzunlukta parola kabul edilmiyor."
+msgstr "Không chấp nhận mật khẩu có độ dài này."
+
+msgid "Bu parola daha önce kullanılmış; başka bir parola seçin."
+msgstr "Mật khẩu này đã từng được dùng; hãy chọn mật khẩu khác."
+
+msgid "Parola değiştirilemedi."
+msgstr "Không đổi được mật khẩu."
+
+msgid "Çok fazla yanlış deneme. {} sn bekleyin."
+msgstr "Sai quá nhiều lần. Hãy đợi {} giây."
+
+msgid "Bu hesap için giriş PIN'i yok. Parolayla girip Masaüstü Ayarları → \"Giriş PIN'i Belirle\" ile belirleyin."
+msgstr "Tài khoản này không có PIN đăng nhập. Hãy đăng nhập bằng mật khẩu và đặt PIN tại Cài đặt màn hình nền → \"Đặt PIN đăng nhập\"."
+
+msgid "PIN en az {} haneli olmalı. Parolayla girip Masaüstü Ayarları → \"Giriş PIN'ini Değiştir\" ile yenileyin."
+msgstr "PIN phải có ít nhất {} chữ số. Hãy đăng nhập bằng mật khẩu và đổi PIN tại Cài đặt màn hình nền → \"Đổi PIN đăng nhập\"."
+
+msgid "Yanlış PIN. {} sn bekleyin."
+msgstr "Sai PIN. Hãy đợi {} giây."
+
+msgid "Yanlış PIN."
+msgstr "Sai PIN."

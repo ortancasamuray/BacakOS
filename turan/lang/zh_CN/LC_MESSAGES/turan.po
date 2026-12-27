@@ -1,0 +1,156 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: zh_CN\n"
+
+msgid "Oturum Yöneticisi"
+msgstr "会话管理器"
+
+msgid "Kullanıcı"
+msgstr "用户"
+
+msgid "Parola"
+msgstr "密码"
+
+msgid "Oturum"
+msgstr "会话"
+
+msgid "Giriş yap"
+msgstr "登录"
+
+msgid "kullanıcı adı"
+msgstr "用户名"
+
+msgid "Gönder"
+msgstr "发送"
+
+msgid "İptal"
+msgstr "取消"
+
+msgid "Kapat"
+msgstr "关闭"
+
+msgid "Yeniden başlat"
+msgstr "重新启动"
+
+msgid "Uyku"
+msgstr "睡眠"
+
+msgid "Hazırda beklet"
+msgstr "休眠"
+
+msgid "Görüntü yöneticisine bağlanılıyor…"
+msgstr "正在连接显示管理器…"
+
+msgid "Oturum başlatılıyor…"
+msgstr "正在启动会话…"
+
+msgid "Kimlik doğrulanıyor…"
+msgstr "正在验证身份…"
+
+msgid "Ekran klavyesi açık"
+msgstr "屏幕键盘已开启"
+
+msgid "Boşluk"
+msgstr "空格"
+
+msgid "Sil"
+msgstr "删除"
+
+msgid "Bir kullanıcı seçin."
+msgstr "请选择用户。"
+
+msgid "Kimlik doğrulama başarısız."
+msgstr "身份验证失败。"
+
+msgid "Parolanızın süresi dolmuş."
+msgstr "您的密码已过期。"
+
+msgid "Parola değiştirilemedi; yeniden giriş yapıp tekrar deneyin."
+msgstr "无法更改密码；请重新登录后再试。"
+
+msgid "Bu hesap şu anda kullanılamıyor."
+msgstr "此帐户目前无法使用。"
+
+msgid "Öğrenci Modu"
+msgstr "学生模式"
+
+msgid "PIN ile Giriş"
+msgstr "用 PIN 登录"
+
+msgid "QR ile Giriş"
+msgstr "用二维码登录"
+
+msgid "ya da parolayla:"
+msgstr "或使用密码："
+
+msgid "Öğretmen"
+msgstr "教师"
+
+msgid "Öğrenci"
+msgstr "学生"
+
+msgid "‹ Geri"
+msgstr "‹ 返回"
+
+msgid "Parolayla giriş (PIN belirlemek için)"
+msgstr "用密码登录（以设置 PIN）"
+
+msgid "Bu hesap Bacak Onay'a kayıtlı değil. PIN ile girin ya da oturumda Denetim Merkezi → Bacak Onay ile telefonu kaydedin."
+msgstr "此帐户未在 Bacak Onay 中注册。请用 PIN 登录，或在会话中通过 控制中心 → Bacak Onay 注册手机。"
+
+msgid "Giriş PIN'inizi girin"
+msgstr "请输入登录 PIN"
+
+msgid "Telefondaki Bacak Onay'da \"QR ile giriş\" ile okutun ya da kodu girin"
+msgstr "用手机上 Bacak Onay 的\"用二维码登录\"扫描，或输入代码"
+
+msgid "QR'ın süresi doldu — yenilemek için dokunun"
+msgstr "二维码已过期 — 轻触刷新"
+
+msgid "Şu anki parolanız (yöneticinin verdiği ilk parola)"
+msgstr "您当前的密码（管理员给的初始密码）"
+
+msgid "Yeni parola"
+msgstr "新密码"
+
+msgid "Yeni parolayı tekrar girin"
+msgstr "再次输入新密码"
+
+msgid "İlk girişiniz: yöneticinin verdiği parolayı kendi parolanızla değiştirin."
+msgstr "首次登录：请把管理员给的密码换成您自己的密码。"
+
+msgid "Parolanızın süresi doldu; yeni bir parola belirleyin."
+msgstr "您的密码已过期；请设置新密码。"
+
+msgid "Parolalar eşleşmiyor."
+msgstr "两次输入的密码不一致。"
+
+msgid "Yeni parola eskisiyle aynı olamaz."
+msgstr "新密码不能与旧密码相同。"
+
+msgid "Parola girilmedi."
+msgstr "未输入密码。"
+
+msgid "Bu uzunlukta parola kabul edilmiyor."
+msgstr "不接受这种长度的密码。"
+
+msgid "Bu parola daha önce kullanılmış; başka bir parola seçin."
+msgstr "此密码以前用过；请选择其他密码。"
+
+msgid "Parola değiştirilemedi."
+msgstr "无法更改密码。"
+
+msgid "Çok fazla yanlış deneme. {} sn bekleyin."
+msgstr "错误次数过多。请等待 {} 秒。"
+
+msgid "Bu hesap için giriş PIN'i yok. Parolayla girip Masaüstü Ayarları → \"Giriş PIN'i Belirle\" ile belirleyin."
+msgstr "此帐户没有登录 PIN。请用密码登录，并在 桌面设置 → \"设置登录 PIN\" 中设置。"
+
+msgid "PIN en az {} haneli olmalı. Parolayla girip Masaüstü Ayarları → \"Giriş PIN'ini Değiştir\" ile yenileyin."
+msgstr "PIN 至少要有 {} 位。请用密码登录，并在 桌面设置 → \"更改登录 PIN\" 中更新。"
+
+msgid "Yanlış PIN. {} sn bekleyin."
+msgstr "PIN 错误。请等待 {} 秒。"
+
+msgid "Yanlış PIN."
+msgstr "PIN 错误。"

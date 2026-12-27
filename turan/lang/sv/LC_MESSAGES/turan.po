@@ -1,0 +1,156 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: sv\n"
+
+msgid "Oturum Yöneticisi"
+msgstr "Sessionshanterare"
+
+msgid "Kullanıcı"
+msgstr "Användare"
+
+msgid "Parola"
+msgstr "Lösenord"
+
+msgid "Oturum"
+msgstr "Session"
+
+msgid "Giriş yap"
+msgstr "Logga in"
+
+msgid "kullanıcı adı"
+msgstr "användarnamn"
+
+msgid "Gönder"
+msgstr "Skicka"
+
+msgid "İptal"
+msgstr "Avbryt"
+
+msgid "Kapat"
+msgstr "Stäng"
+
+msgid "Yeniden başlat"
+msgstr "Starta om"
+
+msgid "Uyku"
+msgstr "Vänteläge"
+
+msgid "Hazırda beklet"
+msgstr "Viloläge"
+
+msgid "Görüntü yöneticisine bağlanılıyor…"
+msgstr "Ansluter till skärmhanteraren…"
+
+msgid "Oturum başlatılıyor…"
+msgstr "Startar sessionen…"
+
+msgid "Kimlik doğrulanıyor…"
+msgstr "Kontrollerar inloggningen…"
+
+msgid "Ekran klavyesi açık"
+msgstr "Skärmtangentbordet är på"
+
+msgid "Boşluk"
+msgstr "Blanksteg"
+
+msgid "Sil"
+msgstr "Ta bort"
+
+msgid "Bir kullanıcı seçin."
+msgstr "Välj en användare."
+
+msgid "Kimlik doğrulama başarısız."
+msgstr "Inloggningen misslyckades."
+
+msgid "Parolanızın süresi dolmuş."
+msgstr "Ditt lösenord har gått ut."
+
+msgid "Parola değiştirilemedi; yeniden giriş yapıp tekrar deneyin."
+msgstr "Lösenordet kunde inte ändras; logga in igen och försök på nytt."
+
+msgid "Bu hesap şu anda kullanılamıyor."
+msgstr "Kontot kan inte användas just nu."
+
+msgid "Öğrenci Modu"
+msgstr "Elevläge"
+
+msgid "PIN ile Giriş"
+msgstr "Logga in med PIN"
+
+msgid "QR ile Giriş"
+msgstr "Logga in med QR"
+
+msgid "ya da parolayla:"
+msgstr "eller med lösenord:"
+
+msgid "Öğretmen"
+msgstr "Lärare"
+
+msgid "Öğrenci"
+msgstr "Elev"
+
+msgid "‹ Geri"
+msgstr "‹ Tillbaka"
+
+msgid "Parolayla giriş (PIN belirlemek için)"
+msgstr "Logga in med lösenord (för att ange en PIN)"
+
+msgid "Bu hesap Bacak Onay'a kayıtlı değil. PIN ile girin ya da oturumda Denetim Merkezi → Bacak Onay ile telefonu kaydedin."
+msgstr "Kontot är inte registrerat i Bacak Onay. Logga in med PIN eller registrera telefonen i sessionen via Kontrollcenter → Bacak Onay."
+
+msgid "Giriş PIN'inizi girin"
+msgstr "Ange din inloggnings-PIN"
+
+msgid "Telefondaki Bacak Onay'da \"QR ile giriş\" ile okutun ya da kodu girin"
+msgstr "Skanna med \"Logga in med QR\" i Bacak Onay på telefonen eller ange koden"
+
+msgid "QR'ın süresi doldu — yenilemek için dokunun"
+msgstr "QR-koden har gått ut — tryck för att förnya"
+
+msgid "Şu anki parolanız (yöneticinin verdiği ilk parola)"
+msgstr "Ditt nuvarande lösenord (det första, från administratören)"
+
+msgid "Yeni parola"
+msgstr "Nytt lösenord"
+
+msgid "Yeni parolayı tekrar girin"
+msgstr "Ange det nya lösenordet igen"
+
+msgid "İlk girişiniz: yöneticinin verdiği parolayı kendi parolanızla değiştirin."
+msgstr "Första inloggningen: byt administratörens lösenord mot ditt eget."
+
+msgid "Parolanızın süresi doldu; yeni bir parola belirleyin."
+msgstr "Ditt lösenord har gått ut; välj ett nytt."
+
+msgid "Parolalar eşleşmiyor."
+msgstr "Lösenorden stämmer inte överens."
+
+msgid "Yeni parola eskisiyle aynı olamaz."
+msgstr "Det nya lösenordet får inte vara samma som det gamla."
+
+msgid "Parola girilmedi."
+msgstr "Inget lösenord angavs."
+
+msgid "Bu uzunlukta parola kabul edilmiyor."
+msgstr "Ett lösenord av den här längden godtas inte."
+
+msgid "Bu parola daha önce kullanılmış; başka bir parola seçin."
+msgstr "Lösenordet har använts tidigare; välj ett annat."
+
+msgid "Parola değiştirilemedi."
+msgstr "Lösenordet kunde inte ändras."
+
+msgid "Çok fazla yanlış deneme. {} sn bekleyin."
+msgstr "För många felaktiga försök. Vänta {} s."
+
+msgid "Bu hesap için giriş PIN'i yok. Parolayla girip Masaüstü Ayarları → \"Giriş PIN'i Belirle\" ile belirleyin."
+msgstr "Kontot har ingen inloggnings-PIN. Logga in med lösenordet och ange en under Skrivbordsinställningar → \"Ange inloggnings-PIN\"."
+
+msgid "PIN en az {} haneli olmalı. Parolayla girip Masaüstü Ayarları → \"Giriş PIN'ini Değiştir\" ile yenileyin."
+msgstr "PIN-koden måste ha minst {} siffror. Logga in med lösenordet och förnya den under Skrivbordsinställningar → \"Ändra inloggnings-PIN\"."
+
+msgid "Yanlış PIN. {} sn bekleyin."
+msgstr "Fel PIN. Vänta {} s."
+
+msgid "Yanlış PIN."
+msgstr "Fel PIN."

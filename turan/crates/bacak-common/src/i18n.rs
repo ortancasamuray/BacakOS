@@ -1,9 +1,9 @@
 //! UI string table for the greeter and the daemon's user-facing messages.
 //!
 //! Dependency-light by design (no i18n crate): one [`Ui`] struct of
-//! `&'static str` fields, with one `static` instance per [`Language`]. Adding a
-//! language is a new `static`; adding a string is a new field plus a value in
-//! each table — both checked at compile time, with no runtime key lookup.
+//! `&'static str` fields, with a `static` instance for Turkish and English,
+//! checked at compile time. The other languages are the Turkish table put
+//! through the shared catalogs (`lang/`, written by `BacakOsSDK/araclar/dil.py`).
 //!
 //! ```
 //! # use bacak_common::config::Language;
@@ -11,7 +11,10 @@
 //! assert_eq!(t.log_in, "Giriş yap");
 //! ```
 
+use std::sync::OnceLock;
+
 use crate::config::Language;
+use crate::diller::KATALOGLAR;
 
 /// Every user-facing string, resolved for one language.
 pub struct Ui {
@@ -63,15 +66,74 @@ pub struct Ui {
 }
 
 impl Language {
+    /// Selects the catalog of this language for `bacak_dil::tr`/`trf`: call it
+    /// once the configuration is read. A process shows one language.
+    pub fn load(self) {
+        bacak_dil::kullan(KATALOGLAR, self.code());
+    }
+
     /// The string table for this language.
     pub fn ui(self) -> &'static Ui {
         match self {
             Language::Tr => &TR,
             Language::En => &EN,
+            Language::Other(_) => {
+                static OTHER: OnceLock<Ui> = OnceLock::new();
+                OTHER.get_or_init(|| {
+                    self.load();
+                    TR.translated()
+                })
+            }
         }
     }
 }
 
+impl Ui {
+    fn translated(&self) -> Ui {
+        Ui {
+            subtitle: bacak_dil::tr(self.subtitle),
+            user: bacak_dil::tr(self.user),
+            password: bacak_dil::tr(self.password),
+            session: bacak_dil::tr(self.session),
+            log_in: bacak_dil::tr(self.log_in),
+            username_hint: bacak_dil::tr(self.username_hint),
+            password_hint: bacak_dil::tr(self.password_hint),
+            submit: bacak_dil::tr(self.submit),
+            cancel: bacak_dil::tr(self.cancel),
+            shutdown: bacak_dil::tr(self.shutdown),
+            restart: bacak_dil::tr(self.restart),
+            suspend: bacak_dil::tr(self.suspend),
+            hibernate: bacak_dil::tr(self.hibernate),
+            connecting: bacak_dil::tr(self.connecting),
+            starting_session: bacak_dil::tr(self.starting_session),
+            authenticating: bacak_dil::tr(self.authenticating),
+            osk_active: bacak_dil::tr(self.osk_active),
+            osk_space: bacak_dil::tr(self.osk_space),
+            osk_back: bacak_dil::tr(self.osk_back),
+            osk_shift: bacak_dil::tr(self.osk_shift),
+            osk_enter: bacak_dil::tr(self.osk_enter),
+            choose_user: bacak_dil::tr(self.choose_user),
+            auth_failed: bacak_dil::tr(self.auth_failed),
+            password_expired: bacak_dil::tr(self.password_expired),
+            password_change_failed: bacak_dil::tr(self.password_change_failed),
+            account_unavailable: bacak_dil::tr(self.account_unavailable),
+            student_mode: bacak_dil::tr(self.student_mode),
+            pin_login: bacak_dil::tr(self.pin_login),
+            qr_login: bacak_dil::tr(self.qr_login),
+            or_password: bacak_dil::tr(self.or_password),
+            teacher: bacak_dil::tr(self.teacher),
+            student: bacak_dil::tr(self.student),
+            back: bacak_dil::tr(self.back),
+            password_login: bacak_dil::tr(self.password_login),
+            qr_not_enrolled: bacak_dil::tr(self.qr_not_enrolled),
+            pin_title: bacak_dil::tr(self.pin_title),
+            qr_title: bacak_dil::tr(self.qr_title),
+            qr_renew: bacak_dil::tr(self.qr_renew),
+        }
+    }
+}
+
+// dil: tablo-blok
 static TR: Ui = Ui {
     subtitle: "Oturum Yöneticisi",
     user: "Kullanıcı",
@@ -112,6 +174,7 @@ static TR: Ui = Ui {
     qr_title: "Telefondaki Bacak Onay'da \"QR ile giriş\" ile okutun ya da kodu girin",
     qr_renew: "QR'ın süresi doldu — yenilemek için dokunun",
 };
+// dil: son
 
 static EN: Ui = Ui {
     subtitle: "Display Manager",

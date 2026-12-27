@@ -1,0 +1,156 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: ro\n"
+
+msgid "Oturum Yöneticisi"
+msgstr "Manager de sesiuni"
+
+msgid "Kullanıcı"
+msgstr "Utilizator"
+
+msgid "Parola"
+msgstr "Parolă"
+
+msgid "Oturum"
+msgstr "Sesiune"
+
+msgid "Giriş yap"
+msgstr "Autentificare"
+
+msgid "kullanıcı adı"
+msgstr "nume de utilizator"
+
+msgid "Gönder"
+msgstr "Trimite"
+
+msgid "İptal"
+msgstr "Anulează"
+
+msgid "Kapat"
+msgstr "Închide"
+
+msgid "Yeniden başlat"
+msgstr "Repornește"
+
+msgid "Uyku"
+msgstr "Suspendă"
+
+msgid "Hazırda beklet"
+msgstr "Hibernează"
+
+msgid "Görüntü yöneticisine bağlanılıyor…"
+msgstr "Conectare la managerul de afișaj…"
+
+msgid "Oturum başlatılıyor…"
+msgstr "Se pornește sesiunea…"
+
+msgid "Kimlik doğrulanıyor…"
+msgstr "Se verifică identitatea…"
+
+msgid "Ekran klavyesi açık"
+msgstr "Tastatura de pe ecran este activă"
+
+msgid "Boşluk"
+msgstr "Spațiu"
+
+msgid "Sil"
+msgstr "Șterge"
+
+msgid "Bir kullanıcı seçin."
+msgstr "Alegeți un utilizator."
+
+msgid "Kimlik doğrulama başarısız."
+msgstr "Autentificarea a eșuat."
+
+msgid "Parolanızın süresi dolmuş."
+msgstr "Parola dvs. a expirat."
+
+msgid "Parola değiştirilemedi; yeniden giriş yapıp tekrar deneyin."
+msgstr "Parola nu a putut fi schimbată; autentificați-vă din nou și reîncercați."
+
+msgid "Bu hesap şu anda kullanılamıyor."
+msgstr "Acest cont nu poate fi folosit acum."
+
+msgid "Öğrenci Modu"
+msgstr "Mod elev"
+
+msgid "PIN ile Giriş"
+msgstr "Intrare cu PIN"
+
+msgid "QR ile Giriş"
+msgstr "Intrare cu QR"
+
+msgid "ya da parolayla:"
+msgstr "sau cu parolă:"
+
+msgid "Öğretmen"
+msgstr "Profesor"
+
+msgid "Öğrenci"
+msgstr "Elev"
+
+msgid "‹ Geri"
+msgstr "‹ Înapoi"
+
+msgid "Parolayla giriş (PIN belirlemek için)"
+msgstr "Intrare cu parolă (pentru a stabili un PIN)"
+
+msgid "Bu hesap Bacak Onay'a kayıtlı değil. PIN ile girin ya da oturumda Denetim Merkezi → Bacak Onay ile telefonu kaydedin."
+msgstr "Acest cont nu este înregistrat în Bacak Onay. Intrați cu PIN sau înregistrați telefonul în sesiune din Centrul de control → Bacak Onay."
+
+msgid "Giriş PIN'inizi girin"
+msgstr "Introduceți PIN-ul de intrare"
+
+msgid "Telefondaki Bacak Onay'da \"QR ile giriş\" ile okutun ya da kodu girin"
+msgstr "Scanați cu \"Intrare cu QR\" din Bacak Onay pe telefon sau introduceți codul"
+
+msgid "QR'ın süresi doldu — yenilemek için dokunun"
+msgstr "Codul QR a expirat — atingeți pentru a-l reînnoi"
+
+msgid "Şu anki parolanız (yöneticinin verdiği ilk parola)"
+msgstr "Parola actuală (prima, dată de administrator)"
+
+msgid "Yeni parola"
+msgstr "Parolă nouă"
+
+msgid "Yeni parolayı tekrar girin"
+msgstr "Introduceți din nou parola nouă"
+
+msgid "İlk girişiniz: yöneticinin verdiği parolayı kendi parolanızla değiştirin."
+msgstr "Prima intrare: înlocuiți parola administratorului cu parola dvs."
+
+msgid "Parolanızın süresi doldu; yeni bir parola belirleyin."
+msgstr "Parola dvs. a expirat; stabiliți una nouă."
+
+msgid "Parolalar eşleşmiyor."
+msgstr "Parolele nu coincid."
+
+msgid "Yeni parola eskisiyle aynı olamaz."
+msgstr "Parola nouă nu poate fi la fel ca cea veche."
+
+msgid "Parola girilmedi."
+msgstr "Nu s-a introdus nicio parolă."
+
+msgid "Bu uzunlukta parola kabul edilmiyor."
+msgstr "O parolă de această lungime nu este acceptată."
+
+msgid "Bu parola daha önce kullanılmış; başka bir parola seçin."
+msgstr "Această parolă a mai fost folosită; alegeți alta."
+
+msgid "Parola değiştirilemedi."
+msgstr "Parola nu a putut fi schimbată."
+
+msgid "Çok fazla yanlış deneme. {} sn bekleyin."
+msgstr "Prea multe încercări greșite. Așteptați {} s."
+
+msgid "Bu hesap için giriş PIN'i yok. Parolayla girip Masaüstü Ayarları → \"Giriş PIN'i Belirle\" ile belirleyin."
+msgstr "Acest cont nu are PIN de intrare. Intrați cu parola și stabiliți-l din Setări desktop → \"Stabilește PIN-ul de intrare\"."
+
+msgid "PIN en az {} haneli olmalı. Parolayla girip Masaüstü Ayarları → \"Giriş PIN'ini Değiştir\" ile yenileyin."
+msgstr "PIN-ul trebuie să aibă cel puțin {} cifre. Intrați cu parola și reînnoiți-l din Setări desktop → \"Schimbă PIN-ul de intrare\"."
+
+msgid "Yanlış PIN. {} sn bekleyin."
+msgstr "PIN greșit. Așteptați {} s."
+
+msgid "Yanlış PIN."
+msgstr "PIN greșit."

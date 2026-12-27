@@ -69,14 +69,56 @@ pub struct Autologin {
     pub delay_seconds: u32,
 }
 
-/// UI language for the greeter and the daemon's user-facing messages. `tr` is
-/// the project default. See [`crate::i18n`] for the string table.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
-#[serde(rename_all = "lowercase")]
+/// UI language for the greeter and the daemon's user-facing messages: `auto`
+/// (the system language, `/etc/default/locale`) or a language code. See
+/// [`crate::i18n`] for the string table.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum Language {
     #[default]
     Tr,
     En,
+    /// One of the translated languages, by its `bacak_dil` code.
+    Other(&'static str),
+}
+
+impl Language {
+    pub fn code(self) -> &'static str {
+        match self {
+            Language::Tr => "tr",
+            Language::En => "en",
+            Language::Other(code) => code,
+        }
+    }
+}
+
+/// Never fails: a typo here must not keep the login screen from starting.
+/// Unknown languages are shown in English.
+impl From<String> for Language {
+    fn from(value: String) -> Self {
+        let system = || {
+            let file = std::fs::read_to_string("/etc/default/locale").unwrap_or_default();
+            file.lines().find_map(|l| l.strip_prefix("LANG=")).unwrap_or_default().trim_matches('"').to_string()
+        };
+        let locale = if value == "auto" { system() } else { value };
+        match bacak_dil::yerelden(&locale) {
+            "tr" => Language::Tr,
+            // The greeter's toolkit cannot join Arabic or Indic letters.
+            "en" | "ar" | "hi" | "kn" | "ml" => Language::En,
+            code => Language::Other(code),
+        }
+    }
+}
+
+impl<'de> Deserialize<'de> for Language {
+    fn deserialize<D: serde::Deserializer<'de>>(d: D) -> Result<Self, D::Error> {
+        String::deserialize(d).map(Into::into)
+    }
+}
+
+impl Serialize for Language {
+    fn serialize<S: serde::Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
+        s.serialize_str(self.code())
+    }
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -94,7 +136,7 @@ pub struct Greeter {
     pub allow_pin: bool,
     /// Allow typing an arbitrary username not in the list.
     pub allow_manual_login: bool,
-    /// UI language (`tr` or `en`).
+    /// UI language (`auto`, `tr`, `en`, `de`…).
     pub language: Language,
 }
 

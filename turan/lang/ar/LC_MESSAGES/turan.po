@@ -1,0 +1,156 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: ar\n"
+
+msgid "Oturum Yöneticisi"
+msgstr "مدير الجلسات"
+
+msgid "Kullanıcı"
+msgstr "المستخدم"
+
+msgid "Parola"
+msgstr "كلمة المرور"
+
+msgid "Oturum"
+msgstr "الجلسة"
+
+msgid "Giriş yap"
+msgstr "تسجيل الدخول"
+
+msgid "kullanıcı adı"
+msgstr "اسم المستخدم"
+
+msgid "Gönder"
+msgstr "إرسال"
+
+msgid "İptal"
+msgstr "إلغاء"
+
+msgid "Kapat"
+msgstr "إغلاق"
+
+msgid "Yeniden başlat"
+msgstr "إعادة التشغيل"
+
+msgid "Uyku"
+msgstr "سكون"
+
+msgid "Hazırda beklet"
+msgstr "إسبات"
+
+msgid "Görüntü yöneticisine bağlanılıyor…"
+msgstr "جارٍ الاتصال بمدير العرض…"
+
+msgid "Oturum başlatılıyor…"
+msgstr "جارٍ بدء الجلسة…"
+
+msgid "Kimlik doğrulanıyor…"
+msgstr "جارٍ التحقق من الهوية…"
+
+msgid "Ekran klavyesi açık"
+msgstr "لوحة المفاتيح على الشاشة مفعّلة"
+
+msgid "Boşluk"
+msgstr "مسافة"
+
+msgid "Sil"
+msgstr "حذف"
+
+msgid "Bir kullanıcı seçin."
+msgstr "اختر مستخدمًا."
+
+msgid "Kimlik doğrulama başarısız."
+msgstr "فشل تسجيل الدخول."
+
+msgid "Parolanızın süresi dolmuş."
+msgstr "انتهت صلاحية كلمة مرورك."
+
+msgid "Parola değiştirilemedi; yeniden giriş yapıp tekrar deneyin."
+msgstr "تعذّر تغيير كلمة المرور؛ سجّل الدخول من جديد ثم حاول مرة أخرى."
+
+msgid "Bu hesap şu anda kullanılamıyor."
+msgstr "لا يمكن استخدام هذا الحساب حاليًا."
+
+msgid "Öğrenci Modu"
+msgstr "وضع الطالب"
+
+msgid "PIN ile Giriş"
+msgstr "الدخول برمز PIN"
+
+msgid "QR ile Giriş"
+msgstr "الدخول برمز QR"
+
+msgid "ya da parolayla:"
+msgstr "أو بكلمة المرور:"
+
+msgid "Öğretmen"
+msgstr "معلّم"
+
+msgid "Öğrenci"
+msgstr "طالب"
+
+msgid "‹ Geri"
+msgstr "‹ رجوع"
+
+msgid "Parolayla giriş (PIN belirlemek için)"
+msgstr "الدخول بكلمة المرور (لتعيين رمز PIN)"
+
+msgid "Bu hesap Bacak Onay'a kayıtlı değil. PIN ile girin ya da oturumda Denetim Merkezi → Bacak Onay ile telefonu kaydedin."
+msgstr "هذا الحساب غير مسجَّل في Bacak Onay. ادخل برمز PIN، أو سجّل الهاتف من داخل الجلسة عبر مركز التحكم → Bacak Onay."
+
+msgid "Giriş PIN'inizi girin"
+msgstr "أدخل رمز PIN للدخول"
+
+msgid "Telefondaki Bacak Onay'da \"QR ile giriş\" ile okutun ya da kodu girin"
+msgstr "امسح الرمز بخيار \"الدخول برمز QR\" في Bacak Onay على الهاتف، أو أدخل الرمز"
+
+msgid "QR'ın süresi doldu — yenilemek için dokunun"
+msgstr "انتهت صلاحية رمز QR — المس للتجديد"
+
+msgid "Şu anki parolanız (yöneticinin verdiği ilk parola)"
+msgstr "كلمة مرورك الحالية (الأولى التي أعطاها المدير)"
+
+msgid "Yeni parola"
+msgstr "كلمة مرور جديدة"
+
+msgid "Yeni parolayı tekrar girin"
+msgstr "أدخل كلمة المرور الجديدة مرة أخرى"
+
+msgid "İlk girişiniz: yöneticinin verdiği parolayı kendi parolanızla değiştirin."
+msgstr "أول دخول لك: استبدل كلمة مرور المدير بكلمة مرورك."
+
+msgid "Parolanızın süresi doldu; yeni bir parola belirleyin."
+msgstr "انتهت صلاحية كلمة مرورك؛ عيّن كلمة جديدة."
+
+msgid "Parolalar eşleşmiyor."
+msgstr "كلمتا المرور غير متطابقتين."
+
+msgid "Yeni parola eskisiyle aynı olamaz."
+msgstr "لا يمكن أن تكون كلمة المرور الجديدة مثل القديمة."
+
+msgid "Parola girilmedi."
+msgstr "لم تُدخَل كلمة مرور."
+
+msgid "Bu uzunlukta parola kabul edilmiyor."
+msgstr "لا تُقبل كلمة مرور بهذا الطول."
+
+msgid "Bu parola daha önce kullanılmış; başka bir parola seçin."
+msgstr "استُخدمت كلمة المرور هذه من قبل؛ اختر غيرها."
+
+msgid "Parola değiştirilemedi."
+msgstr "تعذّر تغيير كلمة المرور."
+
+msgid "Çok fazla yanlış deneme. {} sn bekleyin."
+msgstr "محاولات خاطئة كثيرة. انتظر {} ث."
+
+msgid "Bu hesap için giriş PIN'i yok. Parolayla girip Masaüstü Ayarları → \"Giriş PIN'i Belirle\" ile belirleyin."
+msgstr "لا يوجد رمز PIN لهذا الحساب. ادخل بكلمة المرور وعيّنه من إعدادات سطح المكتب → \"تعيين رمز PIN للدخول\"."
+
+msgid "PIN en az {} haneli olmalı. Parolayla girip Masaüstü Ayarları → \"Giriş PIN'ini Değiştir\" ile yenileyin."
+msgstr "يجب أن يتكوّن رمز PIN من {} أرقام على الأقل. ادخل بكلمة المرور وجدّده من إعدادات سطح المكتب → \"تغيير رمز PIN للدخول\"."
+
+msgid "Yanlış PIN. {} sn bekleyin."
+msgstr "رمز PIN خاطئ. انتظر {} ث."
+
+msgid "Yanlış PIN."
+msgstr "رمز PIN خاطئ."

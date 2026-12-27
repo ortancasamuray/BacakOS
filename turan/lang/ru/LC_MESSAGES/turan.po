@@ -1,0 +1,156 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: ru\n"
+
+msgid "Oturum Yöneticisi"
+msgstr "Диспетчер сеансов"
+
+msgid "Kullanıcı"
+msgstr "Пользователь"
+
+msgid "Parola"
+msgstr "Пароль"
+
+msgid "Oturum"
+msgstr "Сеанс"
+
+msgid "Giriş yap"
+msgstr "Войти"
+
+msgid "kullanıcı adı"
+msgstr "имя пользователя"
+
+msgid "Gönder"
+msgstr "Отправить"
+
+msgid "İptal"
+msgstr "Отмена"
+
+msgid "Kapat"
+msgstr "Закрыть"
+
+msgid "Yeniden başlat"
+msgstr "Перезагрузить"
+
+msgid "Uyku"
+msgstr "Сон"
+
+msgid "Hazırda beklet"
+msgstr "Гибернация"
+
+msgid "Görüntü yöneticisine bağlanılıyor…"
+msgstr "Подключение к диспетчеру дисплея…"
+
+msgid "Oturum başlatılıyor…"
+msgstr "Запуск сеанса…"
+
+msgid "Kimlik doğrulanıyor…"
+msgstr "Проверка подлинности…"
+
+msgid "Ekran klavyesi açık"
+msgstr "Экранная клавиатура включена"
+
+msgid "Boşluk"
+msgstr "Пробел"
+
+msgid "Sil"
+msgstr "Удалить"
+
+msgid "Bir kullanıcı seçin."
+msgstr "Выберите пользователя."
+
+msgid "Kimlik doğrulama başarısız."
+msgstr "Не удалось войти."
+
+msgid "Parolanızın süresi dolmuş."
+msgstr "Срок действия пароля истёк."
+
+msgid "Parola değiştirilemedi; yeniden giriş yapıp tekrar deneyin."
+msgstr "Не удалось изменить пароль; войдите снова и повторите попытку."
+
+msgid "Bu hesap şu anda kullanılamıyor."
+msgstr "Сейчас эту учётную запись использовать нельзя."
+
+msgid "Öğrenci Modu"
+msgstr "Режим ученика"
+
+msgid "PIN ile Giriş"
+msgstr "Войти по PIN"
+
+msgid "QR ile Giriş"
+msgstr "Войти по QR"
+
+msgid "ya da parolayla:"
+msgstr "или по паролю:"
+
+msgid "Öğretmen"
+msgstr "Учитель"
+
+msgid "Öğrenci"
+msgstr "Ученик"
+
+msgid "‹ Geri"
+msgstr "‹ Назад"
+
+msgid "Parolayla giriş (PIN belirlemek için)"
+msgstr "Войти по паролю (чтобы задать PIN)"
+
+msgid "Bu hesap Bacak Onay'a kayıtlı değil. PIN ile girin ya da oturumda Denetim Merkezi → Bacak Onay ile telefonu kaydedin."
+msgstr "Эта учётная запись не зарегистрирована в Bacak Onay. Войдите по PIN или зарегистрируйте телефон в сеансе: Центр управления → Bacak Onay."
+
+msgid "Giriş PIN'inizi girin"
+msgstr "Введите PIN для входа"
+
+msgid "Telefondaki Bacak Onay'da \"QR ile giriş\" ile okutun ya da kodu girin"
+msgstr "Отсканируйте через \"Войти по QR\" в Bacak Onay на телефоне или введите код"
+
+msgid "QR'ın süresi doldu — yenilemek için dokunun"
+msgstr "Срок действия QR истёк — нажмите, чтобы обновить"
+
+msgid "Şu anki parolanız (yöneticinin verdiği ilk parola)"
+msgstr "Текущий пароль (первый, выданный администратором)"
+
+msgid "Yeni parola"
+msgstr "Новый пароль"
+
+msgid "Yeni parolayı tekrar girin"
+msgstr "Введите новый пароль ещё раз"
+
+msgid "İlk girişiniz: yöneticinin verdiği parolayı kendi parolanızla değiştirin."
+msgstr "Первый вход: замените пароль администратора своим."
+
+msgid "Parolanızın süresi doldu; yeni bir parola belirleyin."
+msgstr "Срок действия пароля истёк; задайте новый."
+
+msgid "Parolalar eşleşmiyor."
+msgstr "Пароли не совпадают."
+
+msgid "Yeni parola eskisiyle aynı olamaz."
+msgstr "Новый пароль не должен совпадать со старым."
+
+msgid "Parola girilmedi."
+msgstr "Пароль не введён."
+
+msgid "Bu uzunlukta parola kabul edilmiyor."
+msgstr "Пароль такой длины не принимается."
+
+msgid "Bu parola daha önce kullanılmış; başka bir parola seçin."
+msgstr "Этот пароль уже использовался; выберите другой."
+
+msgid "Parola değiştirilemedi."
+msgstr "Не удалось изменить пароль."
+
+msgid "Çok fazla yanlış deneme. {} sn bekleyin."
+msgstr "Слишком много неверных попыток. Подождите {} с."
+
+msgid "Bu hesap için giriş PIN'i yok. Parolayla girip Masaüstü Ayarları → \"Giriş PIN'i Belirle\" ile belirleyin."
+msgstr "У этой учётной записи нет PIN. Войдите по паролю и задайте его: Параметры рабочего стола → \"Задать PIN для входа\"."
+
+msgid "PIN en az {} haneli olmalı. Parolayla girip Masaüstü Ayarları → \"Giriş PIN'ini Değiştir\" ile yenileyin."
+msgstr "PIN должен содержать не меньше {} цифр. Войдите по паролю и обновите его: Параметры рабочего стола → \"Изменить PIN для входа\"."
+
+msgid "Yanlış PIN. {} sn bekleyin."
+msgstr "Неверный PIN. Подождите {} с."
+
+msgid "Yanlış PIN."
+msgstr "Неверный PIN."

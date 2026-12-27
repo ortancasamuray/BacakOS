@@ -16,6 +16,7 @@
 
 pub mod config;
 pub mod error;
+mod diller;
 pub mod i18n;
 pub mod ipc;
 pub mod power;

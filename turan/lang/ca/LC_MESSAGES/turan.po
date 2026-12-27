@@ -1,0 +1,156 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: ca\n"
+
+msgid "Oturum Yöneticisi"
+msgstr "Gestor de sessions"
+
+msgid "Kullanıcı"
+msgstr "Usuari"
+
+msgid "Parola"
+msgstr "Contrasenya"
+
+msgid "Oturum"
+msgstr "Sessió"
+
+msgid "Giriş yap"
+msgstr "Inicia la sessió"
+
+msgid "kullanıcı adı"
+msgstr "nom d'usuari"
+
+msgid "Gönder"
+msgstr "Envia"
+
+msgid "İptal"
+msgstr "Cancel·la"
+
+msgid "Kapat"
+msgstr "Tanca"
+
+msgid "Yeniden başlat"
+msgstr "Reinicia"
+
+msgid "Uyku"
+msgstr "Suspèn"
+
+msgid "Hazırda beklet"
+msgstr "Hiberna"
+
+msgid "Görüntü yöneticisine bağlanılıyor…"
+msgstr "S'està connectant amb el gestor de pantalla…"
+
+msgid "Oturum başlatılıyor…"
+msgstr "S'està iniciant la sessió…"
+
+msgid "Kimlik doğrulanıyor…"
+msgstr "S'està autenticant…"
+
+msgid "Ekran klavyesi açık"
+msgstr "Teclat en pantalla activat"
+
+msgid "Boşluk"
+msgstr "Espai"
+
+msgid "Sil"
+msgstr "Suprimeix"
+
+msgid "Bir kullanıcı seçin."
+msgstr "Trieu un usuari."
+
+msgid "Kimlik doğrulama başarısız."
+msgstr "Ha fallat l'autenticació."
+
+msgid "Parolanızın süresi dolmuş."
+msgstr "La contrasenya ha caducat."
+
+msgid "Parola değiştirilemedi; yeniden giriş yapıp tekrar deneyin."
+msgstr "No s'ha pogut canviar la contrasenya; torneu a entrar i proveu-ho una altra vegada."
+
+msgid "Bu hesap şu anda kullanılamıyor."
+msgstr "Aquest compte ara no es pot utilitzar."
+
+msgid "Öğrenci Modu"
+msgstr "Mode alumne"
+
+msgid "PIN ile Giriş"
+msgstr "Entra amb PIN"
+
+msgid "QR ile Giriş"
+msgstr "Entra amb QR"
+
+msgid "ya da parolayla:"
+msgstr "o amb contrasenya:"
+
+msgid "Öğretmen"
+msgstr "Professor"
+
+msgid "Öğrenci"
+msgstr "Alumne"
+
+msgid "‹ Geri"
+msgstr "‹ Enrere"
+
+msgid "Parolayla giriş (PIN belirlemek için)"
+msgstr "Entra amb contrasenya (per definir un PIN)"
+
+msgid "Bu hesap Bacak Onay'a kayıtlı değil. PIN ile girin ya da oturumda Denetim Merkezi → Bacak Onay ile telefonu kaydedin."
+msgstr "Aquest compte no està registrat a Bacak Onay. Entreu amb un PIN o registreu el telèfon dins la sessió: Centre de control → Bacak Onay."
+
+msgid "Giriş PIN'inizi girin"
+msgstr "Introduïu el PIN d'entrada"
+
+msgid "Telefondaki Bacak Onay'da \"QR ile giriş\" ile okutun ya da kodu girin"
+msgstr "Escanegeu amb \"Entra amb QR\" de Bacak Onay al telèfon o escriviu el codi"
+
+msgid "QR'ın süresi doldu — yenilemek için dokunun"
+msgstr "El QR ha caducat: toqueu per renovar-lo"
+
+msgid "Şu anki parolanız (yöneticinin verdiği ilk parola)"
+msgstr "La contrasenya actual (la primera, donada per l'administrador)"
+
+msgid "Yeni parola"
+msgstr "Contrasenya nova"
+
+msgid "Yeni parolayı tekrar girin"
+msgstr "Torneu a escriure la contrasenya nova"
+
+msgid "İlk girişiniz: yöneticinin verdiği parolayı kendi parolanızla değiştirin."
+msgstr "Primera entrada: canvieu la contrasenya de l'administrador per la vostra."
+
+msgid "Parolanızın süresi doldu; yeni bir parola belirleyin."
+msgstr "La contrasenya ha caducat; definiu-ne una de nova."
+
+msgid "Parolalar eşleşmiyor."
+msgstr "Les contrasenyes no coincideixen."
+
+msgid "Yeni parola eskisiyle aynı olamaz."
+msgstr "La contrasenya nova no pot ser igual que l'antiga."
+
+msgid "Parola girilmedi."
+msgstr "No s'ha escrit cap contrasenya."
+
+msgid "Bu uzunlukta parola kabul edilmiyor."
+msgstr "No s'accepta una contrasenya d'aquesta llargada."
+
+msgid "Bu parola daha önce kullanılmış; başka bir parola seçin."
+msgstr "Aquesta contrasenya ja s'ha fet servir; trieu-ne una altra."
+
+msgid "Parola değiştirilemedi."
+msgstr "No s'ha pogut canviar la contrasenya."
+
+msgid "Çok fazla yanlış deneme. {} sn bekleyin."
+msgstr "Massa intents erronis. Espereu {} s."
+
+msgid "Bu hesap için giriş PIN'i yok. Parolayla girip Masaüstü Ayarları → \"Giriş PIN'i Belirle\" ile belirleyin."
+msgstr "Aquest compte no té PIN d'entrada. Entreu amb la contrasenya i definiu-lo a Configuració de l'escriptori → \"Defineix el PIN d'entrada\"."
+
+msgid "PIN en az {} haneli olmalı. Parolayla girip Masaüstü Ayarları → \"Giriş PIN'ini Değiştir\" ile yenileyin."
+msgstr "El PIN ha de tenir almenys {} xifres. Entreu amb la contrasenya i renoveu-lo a Configuració de l'escriptori → \"Canvia el PIN d'entrada\"."
+
+msgid "Yanlış PIN. {} sn bekleyin."
+msgstr "PIN erroni. Espereu {} s."
+
+msgid "Yanlış PIN."
+msgstr "PIN erroni."

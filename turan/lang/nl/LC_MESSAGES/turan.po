@@ -1,0 +1,156 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: nl\n"
+
+msgid "Oturum Yöneticisi"
+msgstr "Sessiebeheer"
+
+msgid "Kullanıcı"
+msgstr "Gebruiker"
+
+msgid "Parola"
+msgstr "Wachtwoord"
+
+msgid "Oturum"
+msgstr "Sessie"
+
+msgid "Giriş yap"
+msgstr "Aanmelden"
+
+msgid "kullanıcı adı"
+msgstr "gebruikersnaam"
+
+msgid "Gönder"
+msgstr "Verzenden"
+
+msgid "İptal"
+msgstr "Annuleren"
+
+msgid "Kapat"
+msgstr "Sluiten"
+
+msgid "Yeniden başlat"
+msgstr "Herstarten"
+
+msgid "Uyku"
+msgstr "Slaapstand"
+
+msgid "Hazırda beklet"
+msgstr "Sluimerstand"
+
+msgid "Görüntü yöneticisine bağlanılıyor…"
+msgstr "Verbinden met schermbeheer…"
+
+msgid "Oturum başlatılıyor…"
+msgstr "Sessie wordt gestart…"
+
+msgid "Kimlik doğrulanıyor…"
+msgstr "Aanmelding wordt gecontroleerd…"
+
+msgid "Ekran klavyesi açık"
+msgstr "Schermtoetsenbord aan"
+
+msgid "Boşluk"
+msgstr "Spatie"
+
+msgid "Sil"
+msgstr "Verwijderen"
+
+msgid "Bir kullanıcı seçin."
+msgstr "Kies een gebruiker."
+
+msgid "Kimlik doğrulama başarısız."
+msgstr "Aanmelden mislukt."
+
+msgid "Parolanızın süresi dolmuş."
+msgstr "Je wachtwoord is verlopen."
+
+msgid "Parola değiştirilemedi; yeniden giriş yapıp tekrar deneyin."
+msgstr "Het wachtwoord kon niet worden gewijzigd; meld je opnieuw aan en probeer het nog eens."
+
+msgid "Bu hesap şu anda kullanılamıyor."
+msgstr "Dit account kan nu niet worden gebruikt."
+
+msgid "Öğrenci Modu"
+msgstr "Leerlingmodus"
+
+msgid "PIN ile Giriş"
+msgstr "Aanmelden met pincode"
+
+msgid "QR ile Giriş"
+msgstr "Aanmelden met QR"
+
+msgid "ya da parolayla:"
+msgstr "of met wachtwoord:"
+
+msgid "Öğretmen"
+msgstr "Leraar"
+
+msgid "Öğrenci"
+msgstr "Leerling"
+
+msgid "‹ Geri"
+msgstr "‹ Terug"
+
+msgid "Parolayla giriş (PIN belirlemek için)"
+msgstr "Aanmelden met wachtwoord (om een pincode in te stellen)"
+
+msgid "Bu hesap Bacak Onay'a kayıtlı değil. PIN ile girin ya da oturumda Denetim Merkezi → Bacak Onay ile telefonu kaydedin."
+msgstr "Dit account is niet geregistreerd bij Bacak Onay. Meld je aan met een pincode, of registreer de telefoon in de sessie via Configuratiecentrum → Bacak Onay."
+
+msgid "Giriş PIN'inizi girin"
+msgstr "Voer je pincode in"
+
+msgid "Telefondaki Bacak Onay'da \"QR ile giriş\" ile okutun ya da kodu girin"
+msgstr "Scan met \"Aanmelden met QR\" in Bacak Onay op de telefoon, of voer de code in"
+
+msgid "QR'ın süresi doldu — yenilemek için dokunun"
+msgstr "De QR-code is verlopen — tik om te vernieuwen"
+
+msgid "Şu anki parolanız (yöneticinin verdiği ilk parola)"
+msgstr "Je huidige wachtwoord (het eerste, van de beheerder)"
+
+msgid "Yeni parola"
+msgstr "Nieuw wachtwoord"
+
+msgid "Yeni parolayı tekrar girin"
+msgstr "Voer het nieuwe wachtwoord nog eens in"
+
+msgid "İlk girişiniz: yöneticinin verdiği parolayı kendi parolanızla değiştirin."
+msgstr "Eerste aanmelding: vervang het wachtwoord van de beheerder door je eigen wachtwoord."
+
+msgid "Parolanızın süresi doldu; yeni bir parola belirleyin."
+msgstr "Je wachtwoord is verlopen; stel een nieuw in."
+
+msgid "Parolalar eşleşmiyor."
+msgstr "De wachtwoorden komen niet overeen."
+
+msgid "Yeni parola eskisiyle aynı olamaz."
+msgstr "Het nieuwe wachtwoord mag niet hetzelfde zijn als het oude."
+
+msgid "Parola girilmedi."
+msgstr "Er is geen wachtwoord ingevoerd."
+
+msgid "Bu uzunlukta parola kabul edilmiyor."
+msgstr "Een wachtwoord van deze lengte wordt niet geaccepteerd."
+
+msgid "Bu parola daha önce kullanılmış; başka bir parola seçin."
+msgstr "Dit wachtwoord is al eens gebruikt; kies een ander."
+
+msgid "Parola değiştirilemedi."
+msgstr "Het wachtwoord kon niet worden gewijzigd."
+
+msgid "Çok fazla yanlış deneme. {} sn bekleyin."
+msgstr "Te veel foute pogingen. Wacht {} s."
+
+msgid "Bu hesap için giriş PIN'i yok. Parolayla girip Masaüstü Ayarları → \"Giriş PIN'i Belirle\" ile belirleyin."
+msgstr "Dit account heeft geen pincode. Meld je aan met het wachtwoord en stel er een in via Bureaubladinstellingen → \"Pincode instellen\"."
+
+msgid "PIN en az {} haneli olmalı. Parolayla girip Masaüstü Ayarları → \"Giriş PIN'ini Değiştir\" ile yenileyin."
+msgstr "De pincode moet minstens {} cijfers hebben. Meld je aan met het wachtwoord en vernieuw hem via Bureaubladinstellingen → \"Pincode wijzigen\"."
+
+msgid "Yanlış PIN. {} sn bekleyin."
+msgstr "Foute pincode. Wacht {} s."
+
+msgid "Yanlış PIN."
+msgstr "Foute pincode."

@@ -192,11 +192,12 @@ impl<'a> Conversation for IpcConversation<'a> {
 /// administrator set the password) is shown in the greeter's language. Text
 /// that isn't recognised (other modules, Bacak Onay) is passed through.
 fn pam_text(msg: &str, lang: Language) -> String {
-    if lang != Language::Tr {
+    if lang == Language::En {
         return msg.to_string();
     }
     let m = msg.trim().trim_end_matches(':').trim_end_matches('.').trim();
-    let tr = match m {
+    // dil: tablo-blok
+    let turkish = match m {
         "Current password" | "(current) UNIX password" => "Şu anki parolanız (yöneticinin verdiği ilk parola)",
         "New password" | "Enter new UNIX password" => "Yeni parola",
         "Retype new password" | "Retype new UNIX password" => "Yeni parolayı tekrar girin",
@@ -217,7 +218,8 @@ fn pam_text(msg: &str, lang: Language) -> String {
         "Authentication token manipulation error" => "Parola değiştirilemedi.",
         _ => return msg.to_string(),
     };
-    tr.to_string()
+    // dil: son
+    bacak_dil::tr(turkish).to_string()
 }
 
 /// Failure messages are deliberately generic to avoid a user-enumeration or

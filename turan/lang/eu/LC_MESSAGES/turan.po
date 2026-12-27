@@ -1,0 +1,156 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: eu\n"
+
+msgid "Oturum Yöneticisi"
+msgstr "Saio-kudeatzailea"
+
+msgid "Kullanıcı"
+msgstr "Erabiltzailea"
+
+msgid "Parola"
+msgstr "Pasahitza"
+
+msgid "Oturum"
+msgstr "Saioa"
+
+msgid "Giriş yap"
+msgstr "Hasi saioa"
+
+msgid "kullanıcı adı"
+msgstr "erabiltzaile-izena"
+
+msgid "Gönder"
+msgstr "Bidali"
+
+msgid "İptal"
+msgstr "Utzi"
+
+msgid "Kapat"
+msgstr "Itxi"
+
+msgid "Yeniden başlat"
+msgstr "Berrabiarazi"
+
+msgid "Uyku"
+msgstr "Eseki"
+
+msgid "Hazırda beklet"
+msgstr "Hibernatu"
+
+msgid "Görüntü yöneticisine bağlanılıyor…"
+msgstr "Pantaila-kudeatzailera konektatzen…"
+
+msgid "Oturum başlatılıyor…"
+msgstr "Saioa abiarazten…"
+
+msgid "Kimlik doğrulanıyor…"
+msgstr "Autentifikatzen…"
+
+msgid "Ekran klavyesi açık"
+msgstr "Pantailako teklatua aktibo"
+
+msgid "Boşluk"
+msgstr "Zuriunea"
+
+msgid "Sil"
+msgstr "Ezabatu"
+
+msgid "Bir kullanıcı seçin."
+msgstr "Hautatu erabiltzaile bat."
+
+msgid "Kimlik doğrulama başarısız."
+msgstr "Ezin izan da saioa hasi."
+
+msgid "Parolanızın süresi dolmuş."
+msgstr "Zure pasahitza iraungi da."
+
+msgid "Parola değiştirilemedi; yeniden giriş yapıp tekrar deneyin."
+msgstr "Ezin izan da pasahitza aldatu; hasi saioa berriro eta saiatu beste behin."
+
+msgid "Bu hesap şu anda kullanılamıyor."
+msgstr "Kontu hau ezin da orain erabili."
+
+msgid "Öğrenci Modu"
+msgstr "Ikasle modua"
+
+msgid "PIN ile Giriş"
+msgstr "Sartu PIN bidez"
+
+msgid "QR ile Giriş"
+msgstr "Sartu QR bidez"
+
+msgid "ya da parolayla:"
+msgstr "edo pasahitzarekin:"
+
+msgid "Öğretmen"
+msgstr "Irakaslea"
+
+msgid "Öğrenci"
+msgstr "Ikaslea"
+
+msgid "‹ Geri"
+msgstr "‹ Atzera"
+
+msgid "Parolayla giriş (PIN belirlemek için)"
+msgstr "Sartu pasahitzarekin (PINa ezartzeko)"
+
+msgid "Bu hesap Bacak Onay'a kayıtlı değil. PIN ile girin ya da oturumda Denetim Merkezi → Bacak Onay ile telefonu kaydedin."
+msgstr "Kontu hau ez dago Bacak Onay-n erregistratuta. Sartu PINarekin edo erregistratu telefonoa saioan: Kontrol-zentroa → Bacak Onay."
+
+msgid "Giriş PIN'inizi girin"
+msgstr "Idatzi sartzeko PINa"
+
+msgid "Telefondaki Bacak Onay'da \"QR ile giriş\" ile okutun ya da kodu girin"
+msgstr "Eskaneatu telefonoko Bacak Onay-ko \"Sartu QR bidez\" aukerarekin, edo idatzi kodea"
+
+msgid "QR'ın süresi doldu — yenilemek için dokunun"
+msgstr "QRa iraungi da — ukitu berritzeko"
+
+msgid "Şu anki parolanız (yöneticinin verdiği ilk parola)"
+msgstr "Uneko pasahitza (administratzaileak emandako lehena)"
+
+msgid "Yeni parola"
+msgstr "Pasahitz berria"
+
+msgid "Yeni parolayı tekrar girin"
+msgstr "Idatzi berriro pasahitz berria"
+
+msgid "İlk girişiniz: yöneticinin verdiği parolayı kendi parolanızla değiştirin."
+msgstr "Lehen sarrera: aldatu administratzailearen pasahitza zurearekin."
+
+msgid "Parolanızın süresi doldu; yeni bir parola belirleyin."
+msgstr "Zure pasahitza iraungi da; ezarri berri bat."
+
+msgid "Parolalar eşleşmiyor."
+msgstr "Pasahitzak ez datoz bat."
+
+msgid "Yeni parola eskisiyle aynı olamaz."
+msgstr "Pasahitz berria ezin da zaharraren berdina izan."
+
+msgid "Parola girilmedi."
+msgstr "Ez da pasahitzik idatzi."
+
+msgid "Bu uzunlukta parola kabul edilmiyor."
+msgstr "Ez da luzera horretako pasahitzik onartzen."
+
+msgid "Bu parola daha önce kullanılmış; başka bir parola seçin."
+msgstr "Pasahitz hori lehen erabili da; aukeratu beste bat."
+
+msgid "Parola değiştirilemedi."
+msgstr "Ezin izan da pasahitza aldatu."
+
+msgid "Çok fazla yanlış deneme. {} sn bekleyin."
+msgstr "Saiakera oker gehiegi. Itxaron {} s."
+
+msgid "Bu hesap için giriş PIN'i yok. Parolayla girip Masaüstü Ayarları → \"Giriş PIN'i Belirle\" ile belirleyin."
+msgstr "Kontu honek ez du sartzeko PINik. Sartu pasahitzarekin eta ezarri hemen: Mahaigainaren ezarpenak → \"Ezarri sartzeko PINa\"."
+
+msgid "PIN en az {} haneli olmalı. Parolayla girip Masaüstü Ayarları → \"Giriş PIN'ini Değiştir\" ile yenileyin."
+msgstr "PINak gutxienez {} digitu izan behar ditu. Sartu pasahitzarekin eta berritu hemen: Mahaigainaren ezarpenak → \"Aldatu sartzeko PINa\"."
+
+msgid "Yanlış PIN. {} sn bekleyin."
+msgstr "PIN okerra. Itxaron {} s."
+
+msgid "Yanlış PIN."
+msgstr "PIN okerra."

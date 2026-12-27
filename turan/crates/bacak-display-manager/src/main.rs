@@ -38,6 +38,7 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     require_root()?;
 
     let config = Config::load_system()?;
+    config.greeter.language.load();
     log::info!(
         "BDM starting (seat={}, compositor={})",
         config.daemon.seat,

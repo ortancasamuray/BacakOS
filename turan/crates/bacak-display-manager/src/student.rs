@@ -16,6 +16,7 @@
 //!   servisi (yalnız `pam_bacakonay`): greeter QR gösterir, telefon kodu
 //!   gönderir, modül doğrular.
 
+use bacak_dil::{tr, trf};
 use bacak_common::config::Config;
 use bacak_common::ipc::Secret;
 use bacak_common::users::{PasswdProvider, User, UserProvider};
@@ -272,7 +273,7 @@ impl Authenticator for PinAuthenticator {
         let now = Instant::now();
         if let Some(w) = with_lock(username, |l| l.remaining(now)) {
             append_log(journal, username, None, "kilitli");
-            conv.handle(&Prompt::Error(format!("Çok fazla yanlış deneme. {} sn bekleyin.", w.as_secs() + 1)))?;
+            conv.handle(&Prompt::Error(trf("Çok fazla yanlış deneme. {} sn bekleyin.", &[&(w.as_secs() + 1)])))?;
             return Err(AuthError::AuthFailed);
         }
         let Some(user) = login_users().into_iter().find(|u| u.name == username) else {
@@ -281,7 +282,7 @@ impl Authenticator for PinAuthenticator {
         let pins = candidates(&user, &read_teacher_store(Path::new(TEACHER_STORE), 0));
         if pins.is_empty() {
             conv.handle(&Prompt::Error(
-                "Bu hesap için giriş PIN'i yok. Parolayla girip Masaüstü Ayarları → \"Giriş PIN'i Belirle\" ile belirleyin."
+                tr("Bu hesap için giriş PIN'i yok. Parolayla girip Masaüstü Ayarları → \"Giriş PIN'i Belirle\" ile belirleyin.")
                     .into(),
             ))?;
             return Err(AuthError::AuthFailed);
@@ -290,8 +291,9 @@ impl Authenticator for PinAuthenticator {
         // En az 6 hane: eski kısa PIN'ler artık kabul edilmez (denenmez de).
         if answer.expose().chars().count() < PIN_MIN {
             append_log(journal, username, None, "yanlis");
-            conv.handle(&Prompt::Error(format!(
-                "PIN en az {PIN_MIN} haneli olmalı. Parolayla girip Masaüstü Ayarları → \"Giriş PIN'ini Değiştir\" ile yenileyin."
+            conv.handle(&Prompt::Error(trf(
+                "PIN en az {} haneli olmalı. Parolayla girip Masaüstü Ayarları → \"Giriş PIN'ini Değiştir\" ile yenileyin.",
+                &[&PIN_MIN],
             )))?;
             return Err(AuthError::AuthFailed);
         }
@@ -312,8 +314,8 @@ impl Authenticator for PinAuthenticator {
             });
             log::info!("PIN ile giriş başarısız: '{username}'");
             let msg = match wait {
-                Some(w) => format!("Yanlış PIN. {} sn bekleyin.", w.as_secs()),
-                None => "Yanlış PIN.".to_string(),
+                Some(w) => trf("Yanlış PIN. {} sn bekleyin.", &[&w.as_secs()]),
+                None => tr("Yanlış PIN.").to_string(),
             };
             conv.handle(&Prompt::Error(msg))?;
             Err(AuthError::AuthFailed)

@@ -1,0 +1,156 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: pt\n"
+
+msgid "Oturum Yöneticisi"
+msgstr "Gestor de sessões"
+
+msgid "Kullanıcı"
+msgstr "Utilizador"
+
+msgid "Parola"
+msgstr "Palavra-passe"
+
+msgid "Oturum"
+msgstr "Sessão"
+
+msgid "Giriş yap"
+msgstr "Entrar"
+
+msgid "kullanıcı adı"
+msgstr "nome de utilizador"
+
+msgid "Gönder"
+msgstr "Enviar"
+
+msgid "İptal"
+msgstr "Cancelar"
+
+msgid "Kapat"
+msgstr "Fechar"
+
+msgid "Yeniden başlat"
+msgstr "Reiniciar"
+
+msgid "Uyku"
+msgstr "Suspender"
+
+msgid "Hazırda beklet"
+msgstr "Hibernar"
+
+msgid "Görüntü yöneticisine bağlanılıyor…"
+msgstr "A ligar ao gestor de ecrã…"
+
+msgid "Oturum başlatılıyor…"
+msgstr "A iniciar a sessão…"
+
+msgid "Kimlik doğrulanıyor…"
+msgstr "A autenticar…"
+
+msgid "Ekran klavyesi açık"
+msgstr "Teclado no ecrã ativo"
+
+msgid "Boşluk"
+msgstr "Espaço"
+
+msgid "Sil"
+msgstr "Apagar"
+
+msgid "Bir kullanıcı seçin."
+msgstr "Escolha um utilizador."
+
+msgid "Kimlik doğrulama başarısız."
+msgstr "A autenticação falhou."
+
+msgid "Parolanızın süresi dolmuş."
+msgstr "A sua palavra-passe expirou."
+
+msgid "Parola değiştirilemedi; yeniden giriş yapıp tekrar deneyin."
+msgstr "Não foi possível alterar a palavra-passe; entre de novo e volte a tentar."
+
+msgid "Bu hesap şu anda kullanılamıyor."
+msgstr "Esta conta não pode ser usada neste momento."
+
+msgid "Öğrenci Modu"
+msgstr "Modo de aluno"
+
+msgid "PIN ile Giriş"
+msgstr "Entrar com PIN"
+
+msgid "QR ile Giriş"
+msgstr "Entrar com QR"
+
+msgid "ya da parolayla:"
+msgstr "ou com palavra-passe:"
+
+msgid "Öğretmen"
+msgstr "Professor"
+
+msgid "Öğrenci"
+msgstr "Aluno"
+
+msgid "‹ Geri"
+msgstr "‹ Voltar"
+
+msgid "Parolayla giriş (PIN belirlemek için)"
+msgstr "Entrar com palavra-passe (para definir um PIN)"
+
+msgid "Bu hesap Bacak Onay'a kayıtlı değil. PIN ile girin ya da oturumda Denetim Merkezi → Bacak Onay ile telefonu kaydedin."
+msgstr "Esta conta não está registada no Bacak Onay. Entre com um PIN ou registe o telefone na sessão em Centro de controlo → Bacak Onay."
+
+msgid "Giriş PIN'inizi girin"
+msgstr "Introduza o seu PIN de entrada"
+
+msgid "Telefondaki Bacak Onay'da \"QR ile giriş\" ile okutun ya da kodu girin"
+msgstr "Leia com \"Entrar com QR\" no Bacak Onay do telefone ou introduza o código"
+
+msgid "QR'ın süresi doldu — yenilemek için dokunun"
+msgstr "O QR expirou — toque para o renovar"
+
+msgid "Şu anki parolanız (yöneticinin verdiği ilk parola)"
+msgstr "A sua palavra-passe atual (a primeira, dada pelo administrador)"
+
+msgid "Yeni parola"
+msgstr "Nova palavra-passe"
+
+msgid "Yeni parolayı tekrar girin"
+msgstr "Introduza de novo a nova palavra-passe"
+
+msgid "İlk girişiniz: yöneticinin verdiği parolayı kendi parolanızla değiştirin."
+msgstr "Primeira entrada: substitua a palavra-passe do administrador pela sua."
+
+msgid "Parolanızın süresi doldu; yeni bir parola belirleyin."
+msgstr "A sua palavra-passe expirou; defina uma nova."
+
+msgid "Parolalar eşleşmiyor."
+msgstr "As palavras-passe não coincidem."
+
+msgid "Yeni parola eskisiyle aynı olamaz."
+msgstr "A nova palavra-passe não pode ser igual à antiga."
+
+msgid "Parola girilmedi."
+msgstr "Nenhuma palavra-passe introduzida."
+
+msgid "Bu uzunlukta parola kabul edilmiyor."
+msgstr "Não é aceite uma palavra-passe com este comprimento."
+
+msgid "Bu parola daha önce kullanılmış; başka bir parola seçin."
+msgstr "Esta palavra-passe já foi usada; escolha outra."
+
+msgid "Parola değiştirilemedi."
+msgstr "Não foi possível alterar a palavra-passe."
+
+msgid "Çok fazla yanlış deneme. {} sn bekleyin."
+msgstr "Demasiadas tentativas erradas. Aguarde {} s."
+
+msgid "Bu hesap için giriş PIN'i yok. Parolayla girip Masaüstü Ayarları → \"Giriş PIN'i Belirle\" ile belirleyin."
+msgstr "Esta conta não tem PIN de entrada. Entre com a palavra-passe e defina-o em Definições do ambiente de trabalho → \"Definir PIN de entrada\"."
+
+msgid "PIN en az {} haneli olmalı. Parolayla girip Masaüstü Ayarları → \"Giriş PIN'ini Değiştir\" ile yenileyin."
+msgstr "O PIN deve ter pelo menos {} algarismos. Entre com a palavra-passe e renove-o em Definições do ambiente de trabalho → \"Alterar PIN de entrada\"."
+
+msgid "Yanlış PIN. {} sn bekleyin."
+msgstr "PIN errado. Aguarde {} s."
+
+msgid "Yanlış PIN."
+msgstr "PIN errado."

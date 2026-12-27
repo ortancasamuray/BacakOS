@@ -514,6 +514,7 @@ checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
 name = "bacak-common"
 version = "0.1.0"
 dependencies = [
+ "bacak-dil",
  "log",
  "serde",
  "thiserror 1.0.69",
@@ -521,10 +522,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "bacak-dil"
+version = "0.1.0"
+
+[[package]]
 name = "bacak-display-manager"
 version = "0.1.0"
 dependencies = [
  "bacak-common",
+ "bacak-dil",
  "bacak-pam",
  "env_logger",
  "log",

@@ -55,6 +55,23 @@ enum Evt {
     Fatal(String),
 }
 
+/// egui's own fonts have no Chinese or Korean; add a system one behind them.
+fn cjk_fonts() -> Option<egui::FontDefinitions> {
+    let data = [
+        "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+        "/usr/share/fonts/truetype/noto/NotoSansCJK-Regular.ttc",
+        "/usr/share/fonts/truetype/droid/DroidSansFallbackFull.ttf",
+    ]
+    .iter()
+    .find_map(|p| std::fs::read(p).ok())?;
+    let mut fonts = egui::FontDefinitions::default();
+    fonts.font_data.insert("cjk".into(), egui::FontData::from_owned(data));
+    for family in fonts.families.values_mut() {
+        family.push("cjk".into());
+    }
+    Some(fonts)
+}
+
 /// Entry point used by `main` under `--features gui`.
 pub fn run() -> std::process::ExitCode {
     let (cmd_tx, cmd_rx) = channel::<Cmd>();
@@ -79,6 +96,9 @@ pub fn run() -> std::process::ExitCode {
         options,
         Box::new(|cc| {
             cc.egui_ctx.set_visuals(egui::Visuals::dark());
+            if let Some(fonts) = cjk_fonts() {
+                cc.egui_ctx.set_fonts(fonts);
+            }
             Ok(Box::new(app))
         }),
     ) {
@@ -435,7 +455,7 @@ impl GreeterApp {
                 }
                 Evt::AuthFail(msg) => {
                     self.error = if msg.is_empty() {
-                        "Authentication failed.".into()
+                        self.t().auth_failed.into()
                     } else {
                         msg
                     };

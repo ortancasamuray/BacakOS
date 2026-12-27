@@ -17,6 +17,7 @@ system-pam = ["bacak-pam/system-pam"]
 
 [dependencies]
 bacak-common = { workspace = true }
+bacak-dil = { path = "../../../BacakOsSDK/crates/bacak-dil" }
 bacak-pam = { workspace = true }
 log = { workspace = true }
 env_logger = { workspace = true }

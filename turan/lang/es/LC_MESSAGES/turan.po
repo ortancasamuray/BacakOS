@@ -1,0 +1,156 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: es\n"
+
+msgid "Oturum Yöneticisi"
+msgstr "Gestor de sesiones"
+
+msgid "Kullanıcı"
+msgstr "Usuario"
+
+msgid "Parola"
+msgstr "Contraseña"
+
+msgid "Oturum"
+msgstr "Sesión"
+
+msgid "Giriş yap"
+msgstr "Iniciar sesión"
+
+msgid "kullanıcı adı"
+msgstr "nombre de usuario"
+
+msgid "Gönder"
+msgstr "Enviar"
+
+msgid "İptal"
+msgstr "Cancelar"
+
+msgid "Kapat"
+msgstr "Cerrar"
+
+msgid "Yeniden başlat"
+msgstr "Reiniciar"
+
+msgid "Uyku"
+msgstr "Suspender"
+
+msgid "Hazırda beklet"
+msgstr "Hibernar"
+
+msgid "Görüntü yöneticisine bağlanılıyor…"
+msgstr "Conectando con el gestor de pantalla…"
+
+msgid "Oturum başlatılıyor…"
+msgstr "Iniciando la sesión…"
+
+msgid "Kimlik doğrulanıyor…"
+msgstr "Autenticando…"
+
+msgid "Ekran klavyesi açık"
+msgstr "Teclado en pantalla activado"
+
+msgid "Boşluk"
+msgstr "Espacio"
+
+msgid "Sil"
+msgstr "Borrar"
+
+msgid "Bir kullanıcı seçin."
+msgstr "Elija un usuario."
+
+msgid "Kimlik doğrulama başarısız."
+msgstr "Error de autenticación."
+
+msgid "Parolanızın süresi dolmuş."
+msgstr "Su contraseña ha caducado."
+
+msgid "Parola değiştirilemedi; yeniden giriş yapıp tekrar deneyin."
+msgstr "No se pudo cambiar la contraseña; inicie sesión de nuevo e inténtelo otra vez."
+
+msgid "Bu hesap şu anda kullanılamıyor."
+msgstr "Esta cuenta no se puede usar ahora."
+
+msgid "Öğrenci Modu"
+msgstr "Modo de alumno"
+
+msgid "PIN ile Giriş"
+msgstr "Entrar con PIN"
+
+msgid "QR ile Giriş"
+msgstr "Entrar con QR"
+
+msgid "ya da parolayla:"
+msgstr "o con contraseña:"
+
+msgid "Öğretmen"
+msgstr "Profesor"
+
+msgid "Öğrenci"
+msgstr "Alumno"
+
+msgid "‹ Geri"
+msgstr "‹ Atrás"
+
+msgid "Parolayla giriş (PIN belirlemek için)"
+msgstr "Entrar con contraseña (para definir un PIN)"
+
+msgid "Bu hesap Bacak Onay'a kayıtlı değil. PIN ile girin ya da oturumda Denetim Merkezi → Bacak Onay ile telefonu kaydedin."
+msgstr "Esta cuenta no está registrada en Bacak Onay. Entre con un PIN o registre el teléfono en la sesión con Centro de control → Bacak Onay."
+
+msgid "Giriş PIN'inizi girin"
+msgstr "Introduzca su PIN de acceso"
+
+msgid "Telefondaki Bacak Onay'da \"QR ile giriş\" ile okutun ya da kodu girin"
+msgstr "Escanee con \"Entrar con QR\" en Bacak Onay en el teléfono o escriba el código"
+
+msgid "QR'ın süresi doldu — yenilemek için dokunun"
+msgstr "El QR ha caducado: toque para renovarlo"
+
+msgid "Şu anki parolanız (yöneticinin verdiği ilk parola)"
+msgstr "Su contraseña actual (la primera que dio el administrador)"
+
+msgid "Yeni parola"
+msgstr "Contraseña nueva"
+
+msgid "Yeni parolayı tekrar girin"
+msgstr "Escriba otra vez la contraseña nueva"
+
+msgid "İlk girişiniz: yöneticinin verdiği parolayı kendi parolanızla değiştirin."
+msgstr "Primer acceso: cambie la contraseña del administrador por la suya."
+
+msgid "Parolanızın süresi doldu; yeni bir parola belirleyin."
+msgstr "Su contraseña ha caducado; defina una nueva."
+
+msgid "Parolalar eşleşmiyor."
+msgstr "Las contraseñas no coinciden."
+
+msgid "Yeni parola eskisiyle aynı olamaz."
+msgstr "La contraseña nueva no puede ser igual a la anterior."
+
+msgid "Parola girilmedi."
+msgstr "No se escribió ninguna contraseña."
+
+msgid "Bu uzunlukta parola kabul edilmiyor."
+msgstr "No se acepta una contraseña de esta longitud."
+
+msgid "Bu parola daha önce kullanılmış; başka bir parola seçin."
+msgstr "Esta contraseña ya se ha usado; elija otra."
+
+msgid "Parola değiştirilemedi."
+msgstr "No se pudo cambiar la contraseña."
+
+msgid "Çok fazla yanlış deneme. {} sn bekleyin."
+msgstr "Demasiados intentos erróneos. Espere {} s."
+
+msgid "Bu hesap için giriş PIN'i yok. Parolayla girip Masaüstü Ayarları → \"Giriş PIN'i Belirle\" ile belirleyin."
+msgstr "Esta cuenta no tiene PIN de acceso. Entre con la contraseña y defínalo en Ajustes del escritorio → \"Definir PIN de acceso\"."
+
+msgid "PIN en az {} haneli olmalı. Parolayla girip Masaüstü Ayarları → \"Giriş PIN'ini Değiştir\" ile yenileyin."
+msgstr "El PIN debe tener al menos {} cifras. Entre con la contraseña y renuévelo en Ajustes del escritorio → \"Cambiar PIN de acceso\"."
+
+msgid "Yanlış PIN. {} sn bekleyin."
+msgstr "PIN erróneo. Espere {} s."
+
+msgid "Yanlış PIN."
+msgstr "PIN erróneo."

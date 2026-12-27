@@ -1,0 +1,156 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: hu\n"
+
+msgid "Oturum Yöneticisi"
+msgstr "Munkamenet-kezelő"
+
+msgid "Kullanıcı"
+msgstr "Felhasználó"
+
+msgid "Parola"
+msgstr "Jelszó"
+
+msgid "Oturum"
+msgstr "Munkamenet"
+
+msgid "Giriş yap"
+msgstr "Bejelentkezés"
+
+msgid "kullanıcı adı"
+msgstr "felhasználónév"
+
+msgid "Gönder"
+msgstr "Küldés"
+
+msgid "İptal"
+msgstr "Mégse"
+
+msgid "Kapat"
+msgstr "Bezárás"
+
+msgid "Yeniden başlat"
+msgstr "Újraindítás"
+
+msgid "Uyku"
+msgstr "Alvás"
+
+msgid "Hazırda beklet"
+msgstr "Hibernálás"
+
+msgid "Görüntü yöneticisine bağlanılıyor…"
+msgstr "Csatlakozás a képernyőkezelőhöz…"
+
+msgid "Oturum başlatılıyor…"
+msgstr "Munkamenet indítása…"
+
+msgid "Kimlik doğrulanıyor…"
+msgstr "Hitelesítés…"
+
+msgid "Ekran klavyesi açık"
+msgstr "Képernyő-billentyűzet bekapcsolva"
+
+msgid "Boşluk"
+msgstr "Szóköz"
+
+msgid "Sil"
+msgstr "Törlés"
+
+msgid "Bir kullanıcı seçin."
+msgstr "Válasszon felhasználót."
+
+msgid "Kimlik doğrulama başarısız."
+msgstr "A bejelentkezés sikertelen."
+
+msgid "Parolanızın süresi dolmuş."
+msgstr "A jelszava lejárt."
+
+msgid "Parola değiştirilemedi; yeniden giriş yapıp tekrar deneyin."
+msgstr "A jelszót nem sikerült megváltoztatni; jelentkezzen be újra, és próbálja meg ismét."
+
+msgid "Bu hesap şu anda kullanılamıyor."
+msgstr "Ez a fiók jelenleg nem használható."
+
+msgid "Öğrenci Modu"
+msgstr "Tanulói mód"
+
+msgid "PIN ile Giriş"
+msgstr "Belépés PIN-kóddal"
+
+msgid "QR ile Giriş"
+msgstr "Belépés QR-kóddal"
+
+msgid "ya da parolayla:"
+msgstr "vagy jelszóval:"
+
+msgid "Öğretmen"
+msgstr "Tanár"
+
+msgid "Öğrenci"
+msgstr "Tanuló"
+
+msgid "‹ Geri"
+msgstr "‹ Vissza"
+
+msgid "Parolayla giriş (PIN belirlemek için)"
+msgstr "Belépés jelszóval (PIN beállításához)"
+
+msgid "Bu hesap Bacak Onay'a kayıtlı değil. PIN ile girin ya da oturumda Denetim Merkezi → Bacak Onay ile telefonu kaydedin."
+msgstr "Ez a fiók nincs regisztrálva a Bacak Onayban. Lépjen be PIN-kóddal, vagy regisztrálja a telefont a munkamenetben: Vezérlőközpont → Bacak Onay."
+
+msgid "Giriş PIN'inizi girin"
+msgstr "Adja meg a belépési PIN-kódot"
+
+msgid "Telefondaki Bacak Onay'da \"QR ile giriş\" ile okutun ya da kodu girin"
+msgstr "Olvassa be a telefonon a Bacak Onay \"Belépés QR-kóddal\" pontjával, vagy írja be a kódot"
+
+msgid "QR'ın süresi doldu — yenilemek için dokunun"
+msgstr "A QR-kód lejárt — érintse meg a frissítéshez"
+
+msgid "Şu anki parolanız (yöneticinin verdiği ilk parola)"
+msgstr "Jelenlegi jelszava (az első, a rendszergazdától)"
+
+msgid "Yeni parola"
+msgstr "Új jelszó"
+
+msgid "Yeni parolayı tekrar girin"
+msgstr "Írja be újra az új jelszót"
+
+msgid "İlk girişiniz: yöneticinin verdiği parolayı kendi parolanızla değiştirin."
+msgstr "Első belépés: cserélje le a rendszergazda jelszavát a sajátjára."
+
+msgid "Parolanızın süresi doldu; yeni bir parola belirleyin."
+msgstr "A jelszava lejárt; állítson be újat."
+
+msgid "Parolalar eşleşmiyor."
+msgstr "A jelszavak nem egyeznek."
+
+msgid "Yeni parola eskisiyle aynı olamaz."
+msgstr "Az új jelszó nem lehet azonos a régivel."
+
+msgid "Parola girilmedi."
+msgstr "Nem adott meg jelszót."
+
+msgid "Bu uzunlukta parola kabul edilmiyor."
+msgstr "Ilyen hosszú jelszó nem fogadható el."
+
+msgid "Bu parola daha önce kullanılmış; başka bir parola seçin."
+msgstr "Ezt a jelszót már használták; válasszon másikat."
+
+msgid "Parola değiştirilemedi."
+msgstr "A jelszót nem sikerült megváltoztatni."
+
+msgid "Çok fazla yanlış deneme. {} sn bekleyin."
+msgstr "Túl sok hibás próbálkozás. Várjon {} mp-et."
+
+msgid "Bu hesap için giriş PIN'i yok. Parolayla girip Masaüstü Ayarları → \"Giriş PIN'i Belirle\" ile belirleyin."
+msgstr "Ennek a fióknak nincs belépési PIN-kódja. Lépjen be jelszóval, és állítsa be itt: Asztali beállítások → \"Belépési PIN beállítása\"."
+
+msgid "PIN en az {} haneli olmalı. Parolayla girip Masaüstü Ayarları → \"Giriş PIN'ini Değiştir\" ile yenileyin."
+msgstr "A PIN legalább {} számjegy legyen. Lépjen be jelszóval, és újítsa meg itt: Asztali beállítások → \"Belépési PIN módosítása\"."
+
+msgid "Yanlış PIN. {} sn bekleyin."
+msgstr "Hibás PIN. Várjon {} mp-et."
+
+msgid "Yanlış PIN."
+msgstr "Hibás PIN."
