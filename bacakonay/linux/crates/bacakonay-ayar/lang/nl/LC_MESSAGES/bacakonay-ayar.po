@@ -1,0 +1,189 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: nl\n"
+
+msgid "Sistem dili"
+msgstr "Systeemtaal"
+
+msgid "Vazgeç"
+msgstr "Annuleren"
+
+msgid "Sürüm {}"
+msgstr "Versie {}"
+
+msgid "Telefonla iki adımlı giriş ayarı."
+msgstr "Aanmelden in twee stappen met de telefoon."
+
+msgid "Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri."
+msgstr "Vrije software onder GNU GPL 3.0 of later."
+
+msgid "Kapat"
+msgstr "Sluiten"
+
+msgid "Hakkında"
+msgstr "Over"
+
+msgid "İki adımlı giriş: giriş ekranında paroladan sonra telefonunuzdaki Bacak Onay uygulamasının ürettiği 6 haneli kod da sorulur. Parolanız ele geçse bile telefonunuz olmadan oturum açılamaz."
+msgstr "Aanmelden in twee stappen: na het wachtwoord vraagt het aanmeldscherm ook de 6-cijferige code van de app Bacak Onay op je telefoon. Zelfs als je wachtwoord gestolen wordt, kan niemand zich zonder je telefoon aanmelden."
+
+msgid "Ayarı görmek ve değiştirmek için yönetici parolanızı girin:"
+msgstr "Voer je beheerderswachtwoord in om de instelling te zien en te wijzigen:"
+
+msgid "Devam"
+msgstr "Doorgaan"
+
+msgid "Telefonu eşle"
+msgstr "Telefoon koppelen"
+
+msgid "1. Telefonda Bacak Onay'ı açın, + → QR tara ile soldaki kodu okutun."
+msgstr "1. Open Bacak Onay op de telefoon en scan de code links met + → QR scannen."
+
+msgid "2. Uygulamada beliren kodu yazın:"
+msgstr "2. Typ de code die de app toont:"
+
+msgid "Onayla"
+msgstr "Bevestigen"
+
+msgid "Denetleniyor…"
+msgstr "Controleren…"
+
+msgid "İki adımlı giriş AÇIK"
+msgstr "Aanmelden in twee stappen staat AAN"
+
+msgid "Girişte paroladan sonra telefondaki kod sorulur. Yeni bir telefona geçtiyseniz yeniden eşleyin; eski telefondaki kayıt geçersiz olur."
+msgstr "Na het wachtwoord wordt de code op de telefoon gevraagd. Heb je een nieuwe telefoon, koppel dan opnieuw; de registratie op de oude vervalt."
+
+msgid "Yeni telefonla yeniden eşle"
+msgstr "Nieuwe telefoon koppelen"
+
+msgid "İki adımlı girişi kapat"
+msgstr "Aanmelden in twee stappen uitzetten"
+
+msgid "İki adımlı giriş KAPALI"
+msgstr "Aanmelden in twee stappen staat UIT"
+
+msgid "Açmak için telefona Bacak Onay uygulamasını kurun, uygulamada kasayı oluşturun (telefonda ekran kilidi olmalı) ve aşağıdaki düğmeye basın."
+msgstr "Installeer om het aan te zetten de app Bacak Onay op de telefoon, maak in de app de kluis aan (de telefoon heeft schermvergrendeling nodig) en druk op de knop hieronder."
+
+msgid "Telefonu eşle ve aç"
+msgstr "Telefoon koppelen en aanzetten"
+
+msgid "Başlatılamadı: {}"
+msgstr "Kon niet starten: {}"
+
+msgid "QR hazırlanıyor…"
+msgstr "QR-code wordt voorbereid…"
+
+msgid "QR oluşturulamadı (zaman aşımı). Yeniden deneyin."
+msgstr "De QR-code kon niet worden gemaakt (time-out). Probeer het opnieuw."
+
+msgid "Kod tutmadı ({}). Telefonun saati otomatik mi? Yeni kodu yazın."
+msgstr "De code klopt niet ({}). Staat de klok van de telefoon op automatisch? Typ de nieuwe code."
+
+msgid "✓ Etkin. Bir sonraki girişte paroladan sonra Bacak Onay kodu sorulacak."
+msgstr "✓ Actief. Bij de volgende aanmelding wordt na het wachtwoord de code van Bacak Onay gevraagd."
+
+msgid "Vazgeçildi; hiçbir şey değişmedi."
+msgstr "Geannuleerd; er is niets veranderd."
+
+msgid "3 hatalı deneme; hiçbir şey değişmedi. Yeniden deneyebilirsiniz."
+msgstr "3 foute pogingen; er is niets veranderd. Je kunt het opnieuw proberen."
+
+msgid "Bu hesapta iki adımlı giriş zaten açık."
+msgstr "Aanmelden in twee stappen staat voor dit account al aan."
+
+msgid "QR oluşturulamadı."
+msgstr "De QR-code kon niet worden gemaakt."
+
+msgid "Emin misiniz? Kapatmak için yeniden dokunun"
+msgstr "Weet je het zeker? Tik nog eens om uit te zetten"
+
+msgid "İki adımlı giriş kapatıldı. Telefondaki kaydı da silebilirsiniz."
+msgstr "Aanmelden in twee stappen is uitgezet. Je kunt ook de registratie op de telefoon verwijderen."
+
+msgid "İşlem yapılamadı: {}"
+msgstr "Niet gelukt: {}"
+
+msgid "Parola yanlış ya da bu hesap yönetici (sudo) yetkisine sahip değil."
+msgstr "Het wachtwoord is fout of dit account heeft geen beheerdersrechten (sudo)."
+
+msgid "G/Ç hatası: {}"
+msgstr "I/O-fout: {}"
+
+msgid "güvensiz kayıt: {}"
+msgstr "onveilige registratie: {}"
+
+msgid "bozuk kayıt: {}"
+msgstr "beschadigde registratie: {}"
+
+msgid "geçersiz kullanıcı adı"
+msgstr "ongeldige gebruikersnaam"
+
+msgid "{} izinleri {} (grup/diğerleri erişememeli)"
+msgstr "{} rechten {} (groep/anderen mogen geen toegang hebben)"
+
+msgid "{} dizin değil"
+msgstr "{} is geen map"
+
+msgid "{} sembolik bağlantı"
+msgstr "{} is een symbolische koppeling"
+
+msgid "{} normal dosya değil"
+msgstr "{} is geen gewoon bestand"
+
+msgid "anahtar=değer bekleniyordu"
+msgstr "sleutel=waarde verwacht"
+
+msgid "secret base32 değil"
+msgstr "secret is geen base32"
+
+msgid "secret 80 bitten kısa"
+msgstr "secret is korter dan 80 bits"
+
+msgid "digits 6/8, period 15–300 olmalı"
+msgstr "digits moet 6/8 zijn, period 15–300"
+
+msgid "kullanıcı belirtin (ör. `sudo bacakonay kur ayse`)"
+msgstr "geef een gebruiker op (bijv. `sudo bacakonay kur ayse`)"
+
+msgid "geçersiz kullanıcı adı: {}"
+msgstr "ongeldige gebruikersnaam: {}"
+
+msgid "sistemde böyle bir kullanıcı yok: {}"
+msgstr "deze gebruiker bestaat niet op het systeem: {}"
+
+msgid "geçersiz hane sayısı: {}"
+msgstr "ongeldig aantal cijfers: {}"
+
+msgid "hane sayısı 6 ya da 8 olmalı"
+msgstr "het aantal cijfers moet 6 of 8 zijn"
+
+msgid "{} zaten kayıtlı. Yeni anahtar eski telefon kaydını geçersiz kılar; emin iseniz `--zorla` ekleyin."
+msgstr "{} is al geregistreerd. Een nieuwe sleutel maakt de oude registratie op de telefoon ongeldig; voeg `--zorla` toe als je het zeker weet."
+
+msgid "kod onayı için etkileşimli terminal gerekli"
+msgstr "voor het bevestigen van de code is een interactieve terminal nodig"
+
+msgid "iptal edildi; hiçbir şey değiştirilmedi"
+msgstr "geannuleerd; er is niets gewijzigd"
+
+msgid "3 hatalı deneme; hiçbir şey değiştirilmedi"
+msgstr "3 foute pogingen; er is niets gewijzigd"
+
+msgid "arayüz kipi yalnız `sudo` ile çalışır"
+msgstr "de interfacemodus werkt alleen met `sudo`"
+
+msgid "{} kayıtlı değil"
+msgstr "{} is niet geregistreerd"
+
+msgid "kod geçersiz (saat kayması ya da yanlış kayıt?)"
+msgstr "ongeldige code (klok loopt af of verkeerde registratie?)"
+
+msgid "Bacak Onay"
+msgstr "Bacak Onay"
+
+msgid "İki adımlı giriş"
+msgstr "Aanmelden in twee stappen"
+
+msgid "Giriş ekranında telefondaki kodu da soran iki adımlı doğrulamayı açın veya kapatın"
+msgstr "Zet de controle in twee stappen, die bij het aanmelden ook de code op de telefoon vraagt, aan of uit"

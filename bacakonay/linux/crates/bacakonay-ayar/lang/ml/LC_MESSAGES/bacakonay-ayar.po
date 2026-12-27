@@ -1,0 +1,189 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: ml\n"
+
+msgid "Sistem dili"
+msgstr "സിസ്റ്റം ഭാഷ"
+
+msgid "Vazgeç"
+msgstr "റദ്ദാക്കുക"
+
+msgid "Sürüm {}"
+msgstr "പതിപ്പ് {}"
+
+msgid "Telefonla iki adımlı giriş ayarı."
+msgstr "ഫോൺ ഉപയോഗിച്ചുള്ള രണ്ടു-ഘട്ട ലോഗിൻ."
+
+msgid "Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri."
+msgstr "സ്വതന്ത്ര സോഫ്റ്റ്‌വെയർ: GNU GPL 3.0 അല്ലെങ്കിൽ പിന്നീടുള്ളത്."
+
+msgid "Kapat"
+msgstr "അടയ്ക്കുക"
+
+msgid "Hakkında"
+msgstr "വിവരണം"
+
+msgid "İki adımlı giriş: giriş ekranında paroladan sonra telefonunuzdaki Bacak Onay uygulamasının ürettiği 6 haneli kod da sorulur. Parolanız ele geçse bile telefonunuz olmadan oturum açılamaz."
+msgstr "രണ്ടു-ഘട്ട ലോഗിൻ: പാസ്‌വേഡിനു ശേഷം ലോഗിൻ സ്ക്രീൻ നിങ്ങളുടെ ഫോണിലെ Bacak Onay ആപ്പിന്റെ 6 അക്ക കോഡും ചോദിക്കും. പാസ്‌വേഡ് മോഷ്ടിക്കപ്പെട്ടാലും നിങ്ങളുടെ ഫോണില്ലാതെ ആർക്കും ലോഗിൻ ചെയ്യാനാവില്ല."
+
+msgid "Ayarı görmek ve değiştirmek için yönetici parolanızı girin:"
+msgstr "ക്രമീകരണം കാണാനും മാറ്റാനും അഡ്മിനിസ്ട്രേറ്റർ പാസ്‌വേഡ് നൽകുക:"
+
+msgid "Devam"
+msgstr "തുടരുക"
+
+msgid "Telefonu eşle"
+msgstr "ഫോൺ ജോടിയാക്കുക"
+
+msgid "1. Telefonda Bacak Onay'ı açın, + → QR tara ile soldaki kodu okutun."
+msgstr "1. ഫോണിൽ Bacak Onay തുറന്ന് + → QR സ്കാൻ ചെയ്യുക വഴി ഇടതുവശത്തെ കോഡ് സ്കാൻ ചെയ്യുക."
+
+msgid "2. Uygulamada beliren kodu yazın:"
+msgstr "2. ആപ്പിൽ കാണുന്ന കോഡ് എഴുതുക:"
+
+msgid "Onayla"
+msgstr "സ്ഥിരീകരിക്കുക"
+
+msgid "Denetleniyor…"
+msgstr "പരിശോധിക്കുന്നു…"
+
+msgid "İki adımlı giriş AÇIK"
+msgstr "രണ്ടു-ഘട്ട ലോഗിൻ ഓണാണ്"
+
+msgid "Girişte paroladan sonra telefondaki kod sorulur. Yeni bir telefona geçtiyseniz yeniden eşleyin; eski telefondaki kayıt geçersiz olur."
+msgstr "പാസ്‌വേഡിനു ശേഷം ഫോണിലെ കോഡ് ചോദിക്കും. പുതിയ ഫോണാണെങ്കിൽ വീണ്ടും ജോടിയാക്കുക; പഴയ ഫോണിലെ രേഖ അസാധുവാകും."
+
+msgid "Yeni telefonla yeniden eşle"
+msgstr "പുതിയ ഫോണുമായി വീണ്ടും ജോടിയാക്കുക"
+
+msgid "İki adımlı girişi kapat"
+msgstr "രണ്ടു-ഘട്ട ലോഗിൻ ഓഫാക്കുക"
+
+msgid "İki adımlı giriş KAPALI"
+msgstr "രണ്ടു-ഘട്ട ലോഗിൻ ഓഫാണ്"
+
+msgid "Açmak için telefona Bacak Onay uygulamasını kurun, uygulamada kasayı oluşturun (telefonda ekran kilidi olmalı) ve aşağıdaki düğmeye basın."
+msgstr "ഓണാക്കാൻ ഫോണിൽ Bacak Onay ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്യുക, ആപ്പിൽ നിലവറ ഉണ്ടാക്കുക (ഫോണിന് സ്ക്രീൻ ലോക്ക് വേണം), പിന്നെ താഴെയുള്ള ബട്ടൺ അമർത്തുക."
+
+msgid "Telefonu eşle ve aç"
+msgstr "ഫോൺ ജോടിയാക്കി ഓണാക്കുക"
+
+msgid "Başlatılamadı: {}"
+msgstr "തുടങ്ങാനായില്ല: {}"
+
+msgid "QR hazırlanıyor…"
+msgstr "QR തയ്യാറാക്കുന്നു…"
+
+msgid "QR oluşturulamadı (zaman aşımı). Yeniden deneyin."
+msgstr "QR ഉണ്ടാക്കാനായില്ല (സമയം കഴിഞ്ഞു). വീണ്ടും ശ്രമിക്കുക."
+
+msgid "Kod tutmadı ({}). Telefonun saati otomatik mi? Yeni kodu yazın."
+msgstr "കോഡ് യോജിച്ചില്ല ({}). ഫോണിലെ സമയം സ്വയം ക്രമീകരിക്കുന്നതാണോ? പുതിയ കോഡ് എഴുതുക."
+
+msgid "✓ Etkin. Bir sonraki girişte paroladan sonra Bacak Onay kodu sorulacak."
+msgstr "✓ ഓണായി. അടുത്ത ലോഗിനിൽ പാസ്‌വേഡിനു ശേഷം Bacak Onay കോഡ് ചോദിക്കും."
+
+msgid "Vazgeçildi; hiçbir şey değişmedi."
+msgstr "റദ്ദാക്കി; ഒന്നും മാറിയില്ല."
+
+msgid "3 hatalı deneme; hiçbir şey değişmedi. Yeniden deneyebilirsiniz."
+msgstr "3 തെറ്റായ ശ്രമങ്ങൾ; ഒന്നും മാറിയില്ല. വീണ്ടും ശ്രമിക്കാം."
+
+msgid "Bu hesapta iki adımlı giriş zaten açık."
+msgstr "ഈ അക്കൗണ്ടിൽ രണ്ടു-ഘട്ട ലോഗിൻ ഇതിനകം ഓണാണ്."
+
+msgid "QR oluşturulamadı."
+msgstr "QR ഉണ്ടാക്കാനായില്ല."
+
+msgid "Emin misiniz? Kapatmak için yeniden dokunun"
+msgstr "ഉറപ്പാണോ? ഓഫാക്കാൻ വീണ്ടും തൊടുക"
+
+msgid "İki adımlı giriş kapatıldı. Telefondaki kaydı da silebilirsiniz."
+msgstr "രണ്ടു-ഘട്ട ലോഗിൻ ഓഫാക്കി. ഫോണിലെ രേഖയും മായ്ക്കാം."
+
+msgid "İşlem yapılamadı: {}"
+msgstr "പ്രവർത്തനം നടന്നില്ല: {}"
+
+msgid "Parola yanlış ya da bu hesap yönetici (sudo) yetkisine sahip değil."
+msgstr "പാസ്‌വേഡ് തെറ്റാണ് അല്ലെങ്കിൽ ഈ അക്കൗണ്ടിന് അഡ്മിനിസ്ട്രേറ്റർ (sudo) അവകാശമില്ല."
+
+msgid "G/Ç hatası: {}"
+msgstr "I/O പിശക്: {}"
+
+msgid "güvensiz kayıt: {}"
+msgstr "സുരക്ഷിതമല്ലാത്ത രേഖ: {}"
+
+msgid "bozuk kayıt: {}"
+msgstr "കേടായ രേഖ: {}"
+
+msgid "geçersiz kullanıcı adı"
+msgstr "അസാധുവായ ഉപയോക്തൃനാമം"
+
+msgid "{} izinleri {} (grup/diğerleri erişememeli)"
+msgstr "{} അനുമതികൾ {} (ഗ്രൂപ്പിനും മറ്റുള്ളവർക്കും പ്രവേശനം പാടില്ല)"
+
+msgid "{} dizin değil"
+msgstr "{} ഡയറക്ടറി അല്ല"
+
+msgid "{} sembolik bağlantı"
+msgstr "{} പ്രതീകാത്മക ലിങ്കാണ്"
+
+msgid "{} normal dosya değil"
+msgstr "{} സാധാരണ ഫയലല്ല"
+
+msgid "anahtar=değer bekleniyordu"
+msgstr "കീ=മൂല്യം പ്രതീക്ഷിച്ചു"
+
+msgid "secret base32 değil"
+msgstr "secret base32 അല്ല"
+
+msgid "secret 80 bitten kısa"
+msgstr "secret 80 ബിറ്റിൽ കുറവാണ്"
+
+msgid "digits 6/8, period 15–300 olmalı"
+msgstr "digits 6/8, period 15–300 ആയിരിക്കണം"
+
+msgid "kullanıcı belirtin (ör. `sudo bacakonay kur ayse`)"
+msgstr "ഉപയോക്താവിനെ വ്യക്തമാക്കുക (ഉദാ. `sudo bacakonay kur ayse`)"
+
+msgid "geçersiz kullanıcı adı: {}"
+msgstr "അസാധുവായ ഉപയോക്തൃനാമം: {}"
+
+msgid "sistemde böyle bir kullanıcı yok: {}"
+msgstr "സിസ്റ്റത്തിൽ ഇങ്ങനെയൊരു ഉപയോക്താവില്ല: {}"
+
+msgid "geçersiz hane sayısı: {}"
+msgstr "അസാധുവായ അക്ക എണ്ണം: {}"
+
+msgid "hane sayısı 6 ya da 8 olmalı"
+msgstr "അക്കങ്ങളുടെ എണ്ണം 6 അല്ലെങ്കിൽ 8 ആയിരിക്കണം"
+
+msgid "{} zaten kayıtlı. Yeni anahtar eski telefon kaydını geçersiz kılar; emin iseniz `--zorla` ekleyin."
+msgstr "{} ഇതിനകം രജിസ്റ്റർ ചെയ്തതാണ്. പുതിയ കീ പഴയ ഫോണിലെ രേഖ അസാധുവാക്കും; ഉറപ്പാണെങ്കിൽ `--zorla` ചേർക്കുക."
+
+msgid "kod onayı için etkileşimli terminal gerekli"
+msgstr "കോഡ് സ്ഥിരീകരിക്കാൻ ഇന്ററാക്ടീവ് ടെർമിനൽ വേണം"
+
+msgid "iptal edildi; hiçbir şey değiştirilmedi"
+msgstr "റദ്ദാക്കി; ഒന്നും മാറിയില്ല"
+
+msgid "3 hatalı deneme; hiçbir şey değiştirilmedi"
+msgstr "3 തെറ്റായ ശ്രമങ്ങൾ; ഒന്നും മാറിയില്ല"
+
+msgid "arayüz kipi yalnız `sudo` ile çalışır"
+msgstr "ഇന്റർഫേസ് മോഡ് `sudo` ഉപയോഗിച്ച് മാത്രമേ പ്രവർത്തിക്കൂ"
+
+msgid "{} kayıtlı değil"
+msgstr "{} രജിസ്റ്റർ ചെയ്തിട്ടില്ല"
+
+msgid "kod geçersiz (saat kayması ya da yanlış kayıt?)"
+msgstr "അസാധുവായ കോഡ് (ക്ലോക്ക് വ്യത്യാസമോ തെറ്റായ രേഖയോ?)"
+
+msgid "Bacak Onay"
+msgstr "Bacak Onay"
+
+msgid "İki adımlı giriş"
+msgstr "രണ്ടു-ഘട്ട ലോഗിൻ"
+
+msgid "Giriş ekranında telefondaki kodu da soran iki adımlı doğrulamayı açın veya kapatın"
+msgstr "ലോഗിൻ സമയത്ത് ഫോണിലെ കോഡും ചോദിക്കുന്ന രണ്ടു-ഘട്ട പരിശോധന ഓണാക്കുക അല്ലെങ്കിൽ ഓഫാക്കുക"

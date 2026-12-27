@@ -1,0 +1,189 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: zh_TW\n"
+
+msgid "Sistem dili"
+msgstr "系統語言"
+
+msgid "Vazgeç"
+msgstr "取消"
+
+msgid "Sürüm {}"
+msgstr "版本 {}"
+
+msgid "Telefonla iki adımlı giriş ayarı."
+msgstr "使用手機進行兩步登入。"
+
+msgid "Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri."
+msgstr "自由軟體：GNU GPL 3.0 或更高版本。"
+
+msgid "Kapat"
+msgstr "關閉"
+
+msgid "Hakkında"
+msgstr "關於"
+
+msgid "İki adımlı giriş: giriş ekranında paroladan sonra telefonunuzdaki Bacak Onay uygulamasının ürettiği 6 haneli kod da sorulur. Parolanız ele geçse bile telefonunuz olmadan oturum açılamaz."
+msgstr "兩步登入：輸入密碼後，登入螢幕還會要求輸入手機上 Bacak Onay 應用生成的 6 位代碼。即使密碼被盜，沒有您的手機也無法登入。"
+
+msgid "Ayarı görmek ve değiştirmek için yönetici parolanızı girin:"
+msgstr "要檢視和更改設定，請輸入管理員密碼："
+
+msgid "Devam"
+msgstr "繼續"
+
+msgid "Telefonu eşle"
+msgstr "配對手機"
+
+msgid "1. Telefonda Bacak Onay'ı açın, + → QR tara ile soldaki kodu okutun."
+msgstr "1. 在手機上開啟 Bacak Onay，用 + → 掃描QR Code 掃描左側的代碼。"
+
+msgid "2. Uygulamada beliren kodu yazın:"
+msgstr "2. 輸入應用中顯示的代碼："
+
+msgid "Onayla"
+msgstr "確認"
+
+msgid "Denetleniyor…"
+msgstr "正在檢查…"
+
+msgid "İki adımlı giriş AÇIK"
+msgstr "兩步登入已開啟"
+
+msgid "Girişte paroladan sonra telefondaki kod sorulur. Yeni bir telefona geçtiyseniz yeniden eşleyin; eski telefondaki kayıt geçersiz olur."
+msgstr "登入時輸入密碼後會要求輸入手機上的代碼。如果換了新手機，請重新配對；舊手機上的記錄將失效。"
+
+msgid "Yeni telefonla yeniden eşle"
+msgstr "與新手機重新配對"
+
+msgid "İki adımlı girişi kapat"
+msgstr "關閉兩步登入"
+
+msgid "İki adımlı giriş KAPALI"
+msgstr "兩步登入已關閉"
+
+msgid "Açmak için telefona Bacak Onay uygulamasını kurun, uygulamada kasayı oluşturun (telefonda ekran kilidi olmalı) ve aşağıdaki düğmeye basın."
+msgstr "要開啟，請在手機上安裝 Bacak Onay 應用，在應用中建立保險庫（手機須有螢幕鎖），然後按下面的按鈕。"
+
+msgid "Telefonu eşle ve aç"
+msgstr "配對手機並開啟"
+
+msgid "Başlatılamadı: {}"
+msgstr "無法啟動：{}"
+
+msgid "QR hazırlanıyor…"
+msgstr "正在準備QR Code…"
+
+msgid "QR oluşturulamadı (zaman aşımı). Yeniden deneyin."
+msgstr "無法生成QR Code（超時）。請重試。"
+
+msgid "Kod tutmadı ({}). Telefonun saati otomatik mi? Yeni kodu yazın."
+msgstr "代碼不匹配（{}）。手機時間是否設為自動？請輸入新代碼。"
+
+msgid "✓ Etkin. Bir sonraki girişte paroladan sonra Bacak Onay kodu sorulacak."
+msgstr "✓ 已啟用。下次登入時，輸入密碼後會要求輸入 Bacak Onay 代碼。"
+
+msgid "Vazgeçildi; hiçbir şey değişmedi."
+msgstr "已取消；沒有任何更改。"
+
+msgid "3 hatalı deneme; hiçbir şey değişmedi. Yeniden deneyebilirsiniz."
+msgstr "3 次嘗試失敗；沒有任何更改。您可以重試。"
+
+msgid "Bu hesapta iki adımlı giriş zaten açık."
+msgstr "此帳戶已開啟兩步登入。"
+
+msgid "QR oluşturulamadı."
+msgstr "無法生成QR Code。"
+
+msgid "Emin misiniz? Kapatmak için yeniden dokunun"
+msgstr "確定嗎？再次輕觸即可關閉"
+
+msgid "İki adımlı giriş kapatıldı. Telefondaki kaydı da silebilirsiniz."
+msgstr "兩步登入已關閉。您也可以刪除手機上的記錄。"
+
+msgid "İşlem yapılamadı: {}"
+msgstr "無法完成操作：{}"
+
+msgid "Parola yanlış ya da bu hesap yönetici (sudo) yetkisine sahip değil."
+msgstr "密碼錯誤，或此帳戶沒有管理員 (sudo) 許可權。"
+
+msgid "G/Ç hatası: {}"
+msgstr "I/O 錯誤：{}"
+
+msgid "güvensiz kayıt: {}"
+msgstr "不安全的記錄：{}"
+
+msgid "bozuk kayıt: {}"
+msgstr "損壞的記錄：{}"
+
+msgid "geçersiz kullanıcı adı"
+msgstr "使用者名稱無效"
+
+msgid "{} izinleri {} (grup/diğerleri erişememeli)"
+msgstr "{} 的許可權為 {}（群組/其他人不得訪問）"
+
+msgid "{} dizin değil"
+msgstr "{} 不是目錄"
+
+msgid "{} sembolik bağlantı"
+msgstr "{} 是符號連結"
+
+msgid "{} normal dosya değil"
+msgstr "{} 不是普通檔案"
+
+msgid "anahtar=değer bekleniyordu"
+msgstr "應為 鍵=值"
+
+msgid "secret base32 değil"
+msgstr "secret 不是 base32"
+
+msgid "secret 80 bitten kısa"
+msgstr "secret 短於 80 位"
+
+msgid "digits 6/8, period 15–300 olmalı"
+msgstr "digits 必須為 6/8，period 為 15–300"
+
+msgid "kullanıcı belirtin (ör. `sudo bacakonay kur ayse`)"
+msgstr "請指定使用者（例如 `sudo bacakonay kur ayse`）"
+
+msgid "geçersiz kullanıcı adı: {}"
+msgstr "使用者名稱無效：{}"
+
+msgid "sistemde böyle bir kullanıcı yok: {}"
+msgstr "系統中沒有此使用者：{}"
+
+msgid "geçersiz hane sayısı: {}"
+msgstr "位數無效：{}"
+
+msgid "hane sayısı 6 ya da 8 olmalı"
+msgstr "位數必須為 6 或 8"
+
+msgid "{} zaten kayıtlı. Yeni anahtar eski telefon kaydını geçersiz kılar; emin iseniz `--zorla` ekleyin."
+msgstr "{} 已註冊。新金鑰會使舊手機記錄失效；如果確定，請加上 `--zorla`。"
+
+msgid "kod onayı için etkileşimli terminal gerekli"
+msgstr "確認代碼需要互動式終端"
+
+msgid "iptal edildi; hiçbir şey değiştirilmedi"
+msgstr "已取消；未作任何更改"
+
+msgid "3 hatalı deneme; hiçbir şey değiştirilmedi"
+msgstr "3 次嘗試失敗；未作任何更改"
+
+msgid "arayüz kipi yalnız `sudo` ile çalışır"
+msgstr "介面模式只能透過 `sudo` 使用"
+
+msgid "{} kayıtlı değil"
+msgstr "{} 未註冊"
+
+msgid "kod geçersiz (saat kayması ya da yanlış kayıt?)"
+msgstr "代碼無效（時鐘偏差或記錄有誤？）"
+
+msgid "Bacak Onay"
+msgstr "Bacak Onay"
+
+msgid "İki adımlı giriş"
+msgstr "兩步登入"
+
+msgid "Giriş ekranında telefondaki kodu da soran iki adımlı doğrulamayı açın veya kapatın"
+msgstr "開啟或關閉登入時還要求輸入手機代碼的兩步驗證"

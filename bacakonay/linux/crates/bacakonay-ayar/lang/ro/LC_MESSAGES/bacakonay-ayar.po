@@ -1,0 +1,189 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: ro\n"
+
+msgid "Sistem dili"
+msgstr "Limba sistemului"
+
+msgid "Vazgeç"
+msgstr "Anulează"
+
+msgid "Sürüm {}"
+msgstr "Versiunea {}"
+
+msgid "Telefonla iki adımlı giriş ayarı."
+msgstr "Intrare în doi pași cu telefonul."
+
+msgid "Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri."
+msgstr "Software liber: GNU GPL 3.0 sau ulterioară."
+
+msgid "Kapat"
+msgstr "Închide"
+
+msgid "Hakkında"
+msgstr "Despre"
+
+msgid "İki adımlı giriş: giriş ekranında paroladan sonra telefonunuzdaki Bacak Onay uygulamasının ürettiği 6 haneli kod da sorulur. Parolanız ele geçse bile telefonunuz olmadan oturum açılamaz."
+msgstr "Intrare în doi pași: după parolă, ecranul de intrare cere și codul de 6 cifre din aplicația Bacak Onay de pe telefon. Chiar dacă parola este furată, nimeni nu poate intra fără telefonul dvs."
+
+msgid "Ayarı görmek ve değiştirmek için yönetici parolanızı girin:"
+msgstr "Pentru a vedea și schimba setarea, introduceți parola de administrator:"
+
+msgid "Devam"
+msgstr "Continuă"
+
+msgid "Telefonu eşle"
+msgstr "Asociază telefonul"
+
+msgid "1. Telefonda Bacak Onay'ı açın, + → QR tara ile soldaki kodu okutun."
+msgstr "1. Deschideți Bacak Onay pe telefon și scanați codul din stânga cu + → Scanează QR."
+
+msgid "2. Uygulamada beliren kodu yazın:"
+msgstr "2. Scrieți codul afișat în aplicație:"
+
+msgid "Onayla"
+msgstr "Confirmă"
+
+msgid "Denetleniyor…"
+msgstr "Se verifică…"
+
+msgid "İki adımlı giriş AÇIK"
+msgstr "Intrarea în doi pași este PORNITĂ"
+
+msgid "Girişte paroladan sonra telefondaki kod sorulur. Yeni bir telefona geçtiyseniz yeniden eşleyin; eski telefondaki kayıt geçersiz olur."
+msgstr "După parolă se cere codul de pe telefon. Dacă aveți un telefon nou, asociați-l din nou; înregistrarea de pe cel vechi nu va mai fi valabilă."
+
+msgid "Yeni telefonla yeniden eşle"
+msgstr "Asociază un telefon nou"
+
+msgid "İki adımlı girişi kapat"
+msgstr "Oprește intrarea în doi pași"
+
+msgid "İki adımlı giriş KAPALI"
+msgstr "Intrarea în doi pași este OPRITĂ"
+
+msgid "Açmak için telefona Bacak Onay uygulamasını kurun, uygulamada kasayı oluşturun (telefonda ekran kilidi olmalı) ve aşağıdaki düğmeye basın."
+msgstr "Pentru a o porni, instalați aplicația Bacak Onay pe telefon, creați în ea seiful (telefonul trebuie să aibă blocarea ecranului) și apăsați butonul de mai jos."
+
+msgid "Telefonu eşle ve aç"
+msgstr "Asociază telefonul și pornește"
+
+msgid "Başlatılamadı: {}"
+msgstr "Nu s-a putut porni: {}"
+
+msgid "QR hazırlanıyor…"
+msgstr "Se pregătește codul QR…"
+
+msgid "QR oluşturulamadı (zaman aşımı). Yeniden deneyin."
+msgstr "Codul QR nu a putut fi creat (timp expirat). Încercați din nou."
+
+msgid "Kod tutmadı ({}). Telefonun saati otomatik mi? Yeni kodu yazın."
+msgstr "Codul nu se potrivește ({}). Ora telefonului este automată? Scrieți codul nou."
+
+msgid "✓ Etkin. Bir sonraki girişte paroladan sonra Bacak Onay kodu sorulacak."
+msgstr "✓ Activ. La următoarea intrare, după parolă se va cere codul Bacak Onay."
+
+msgid "Vazgeçildi; hiçbir şey değişmedi."
+msgstr "Anulat; nu s-a schimbat nimic."
+
+msgid "3 hatalı deneme; hiçbir şey değişmedi. Yeniden deneyebilirsiniz."
+msgstr "3 încercări greșite; nu s-a schimbat nimic. Puteți încerca din nou."
+
+msgid "Bu hesapta iki adımlı giriş zaten açık."
+msgstr "Intrarea în doi pași este deja pornită pentru acest cont."
+
+msgid "QR oluşturulamadı."
+msgstr "Codul QR nu a putut fi creat."
+
+msgid "Emin misiniz? Kapatmak için yeniden dokunun"
+msgstr "Sigur? Atingeți din nou pentru a opri"
+
+msgid "İki adımlı giriş kapatıldı. Telefondaki kaydı da silebilirsiniz."
+msgstr "Intrarea în doi pași a fost oprită. Puteți șterge și înregistrarea de pe telefon."
+
+msgid "İşlem yapılamadı: {}"
+msgstr "Nu s-a putut: {}"
+
+msgid "Parola yanlış ya da bu hesap yönetici (sudo) yetkisine sahip değil."
+msgstr "Parola este greșită sau acest cont nu are drepturi de administrator (sudo)."
+
+msgid "G/Ç hatası: {}"
+msgstr "Eroare I/O: {}"
+
+msgid "güvensiz kayıt: {}"
+msgstr "înregistrare nesigură: {}"
+
+msgid "bozuk kayıt: {}"
+msgstr "înregistrare deteriorată: {}"
+
+msgid "geçersiz kullanıcı adı"
+msgstr "nume de utilizator nevalid"
+
+msgid "{} izinleri {} (grup/diğerleri erişememeli)"
+msgstr "{}: permisiuni {} (grupul și ceilalți nu trebuie să aibă acces)"
+
+msgid "{} dizin değil"
+msgstr "{} nu este un dosar"
+
+msgid "{} sembolik bağlantı"
+msgstr "{} este o legătură simbolică"
+
+msgid "{} normal dosya değil"
+msgstr "{} nu este un fișier obișnuit"
+
+msgid "anahtar=değer bekleniyordu"
+msgstr "se aștepta cheie=valoare"
+
+msgid "secret base32 değil"
+msgstr "secret nu este base32"
+
+msgid "secret 80 bitten kısa"
+msgstr "secret are sub 80 de biți"
+
+msgid "digits 6/8, period 15–300 olmalı"
+msgstr "digits trebuie să fie 6/8, period 15–300"
+
+msgid "kullanıcı belirtin (ör. `sudo bacakonay kur ayse`)"
+msgstr "indicați utilizatorul (de ex. `sudo bacakonay kur ayse`)"
+
+msgid "geçersiz kullanıcı adı: {}"
+msgstr "nume de utilizator nevalid: {}"
+
+msgid "sistemde böyle bir kullanıcı yok: {}"
+msgstr "nu există un astfel de utilizator în sistem: {}"
+
+msgid "geçersiz hane sayısı: {}"
+msgstr "număr de cifre nevalid: {}"
+
+msgid "hane sayısı 6 ya da 8 olmalı"
+msgstr "numărul de cifre trebuie să fie 6 sau 8"
+
+msgid "{} zaten kayıtlı. Yeni anahtar eski telefon kaydını geçersiz kılar; emin iseniz `--zorla` ekleyin."
+msgstr "{} este deja înregistrat. O cheie nouă anulează înregistrarea de pe telefonul vechi; dacă sunteți sigur, adăugați `--zorla`."
+
+msgid "kod onayı için etkileşimli terminal gerekli"
+msgstr "pentru confirmarea codului este nevoie de un terminal interactiv"
+
+msgid "iptal edildi; hiçbir şey değiştirilmedi"
+msgstr "anulat; nu s-a schimbat nimic"
+
+msgid "3 hatalı deneme; hiçbir şey değiştirilmedi"
+msgstr "3 încercări greșite; nu s-a schimbat nimic"
+
+msgid "arayüz kipi yalnız `sudo` ile çalışır"
+msgstr "modul interfață funcționează doar cu `sudo`"
+
+msgid "{} kayıtlı değil"
+msgstr "{} nu este înregistrat"
+
+msgid "kod geçersiz (saat kayması ya da yanlış kayıt?)"
+msgstr "cod nevalid (ceas dereglat sau înregistrare greșită?)"
+
+msgid "Bacak Onay"
+msgstr "Bacak Onay"
+
+msgid "İki adımlı giriş"
+msgstr "Intrare în doi pași"
+
+msgid "Giriş ekranında telefondaki kodu da soran iki adımlı doğrulamayı açın veya kapatın"
+msgstr "Porniți sau opriți verificarea în doi pași, care cere la intrare și codul de pe telefon"

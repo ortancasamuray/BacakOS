@@ -1,0 +1,189 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: eu\n"
+
+msgid "Sistem dili"
+msgstr "Sistemaren hizkuntza"
+
+msgid "Vazgeç"
+msgstr "Utzi"
+
+msgid "Sürüm {}"
+msgstr "{} bertsioa"
+
+msgid "Telefonla iki adımlı giriş ayarı."
+msgstr "Bi urratseko sarrera telefonoarekin."
+
+msgid "Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri."
+msgstr "Software librea: GNU GPL 3.0 edo berriagoa."
+
+msgid "Kapat"
+msgstr "Itxi"
+
+msgid "Hakkında"
+msgstr "Honi buruz"
+
+msgid "İki adımlı giriş: giriş ekranında paroladan sonra telefonunuzdaki Bacak Onay uygulamasının ürettiği 6 haneli kod da sorulur. Parolanız ele geçse bile telefonunuz olmadan oturum açılamaz."
+msgstr "Bi urratseko sarrera: pasahitzaren ondoren, sarrera-pantailak zure telefonoko Bacak Onay aplikazioaren 6 digituko kodea ere eskatzen du. Pasahitza lapurtu arren, inor ezin da sartu zure telefonorik gabe."
+
+msgid "Ayarı görmek ve değiştirmek için yönetici parolanızı girin:"
+msgstr "Ezarpena ikusi eta aldatzeko, idatzi administratzailearen pasahitza:"
+
+msgid "Devam"
+msgstr "Jarraitu"
+
+msgid "Telefonu eşle"
+msgstr "Lotu telefonoa"
+
+msgid "1. Telefonda Bacak Onay'ı açın, + → QR tara ile soldaki kodu okutun."
+msgstr "1. Ireki Bacak Onay telefonoan eta eskaneatu ezkerreko kodea: + → Eskaneatu QRa."
+
+msgid "2. Uygulamada beliren kodu yazın:"
+msgstr "2. Idatzi aplikazioan agertzen den kodea:"
+
+msgid "Onayla"
+msgstr "Berretsi"
+
+msgid "Denetleniyor…"
+msgstr "Egiaztatzen…"
+
+msgid "İki adımlı giriş AÇIK"
+msgstr "Bi urratseko sarrera AKTIBO"
+
+msgid "Girişte paroladan sonra telefondaki kod sorulur. Yeni bir telefona geçtiyseniz yeniden eşleyin; eski telefondaki kayıt geçersiz olur."
+msgstr "Pasahitzaren ondoren telefonoko kodea eskatzen da. Telefono berria baduzu, lotu berriro; zaharreko erregistroa baliogabetuko da."
+
+msgid "Yeni telefonla yeniden eşle"
+msgstr "Lotu telefono berria"
+
+msgid "İki adımlı girişi kapat"
+msgstr "Desaktibatu bi urratseko sarrera"
+
+msgid "İki adımlı giriş KAPALI"
+msgstr "Bi urratseko sarrera DESAKTIBATUTA"
+
+msgid "Açmak için telefona Bacak Onay uygulamasını kurun, uygulamada kasayı oluşturun (telefonda ekran kilidi olmalı) ve aşağıdaki düğmeye basın."
+msgstr "Aktibatzeko, instalatu Bacak Onay aplikazioa telefonoan, sortu bertan kutxa gotorra (telefonoak pantaila-blokeoa izan behar du) eta sakatu beheko botoia."
+
+msgid "Telefonu eşle ve aç"
+msgstr "Lotu telefonoa eta aktibatu"
+
+msgid "Başlatılamadı: {}"
+msgstr "Ezin izan da abiarazi: {}"
+
+msgid "QR hazırlanıyor…"
+msgstr "QRa prestatzen…"
+
+msgid "QR oluşturulamadı (zaman aşımı). Yeniden deneyin."
+msgstr "Ezin izan da QRa sortu (denbora agortu da). Saiatu berriro."
+
+msgid "Kod tutmadı ({}). Telefonun saati otomatik mi? Yeni kodu yazın."
+msgstr "Kodea ez dator bat ({}). Telefonoaren ordua automatikoa al da? Idatzi kode berria."
+
+msgid "✓ Etkin. Bir sonraki girişte paroladan sonra Bacak Onay kodu sorulacak."
+msgstr "✓ Aktibatuta. Hurrengo sarreran Bacak Onay-ren kodea eskatuko da pasahitzaren ondoren."
+
+msgid "Vazgeçildi; hiçbir şey değişmedi."
+msgstr "Bertan behera utzi da; ez da ezer aldatu."
+
+msgid "3 hatalı deneme; hiçbir şey değişmedi. Yeniden deneyebilirsiniz."
+msgstr "3 saiakera oker; ez da ezer aldatu. Berriro saia zaitezke."
+
+msgid "Bu hesapta iki adımlı giriş zaten açık."
+msgstr "Kontu honetan bi urratseko sarrera aktibo dago jada."
+
+msgid "QR oluşturulamadı."
+msgstr "Ezin izan da QRa sortu."
+
+msgid "Emin misiniz? Kapatmak için yeniden dokunun"
+msgstr "Ziur zaude? Ukitu berriro desaktibatzeko"
+
+msgid "İki adımlı giriş kapatıldı. Telefondaki kaydı da silebilirsiniz."
+msgstr "Bi urratseko sarrera desaktibatu da. Telefonoko erregistroa ere ezaba dezakezu."
+
+msgid "İşlem yapılamadı: {}"
+msgstr "Ezin izan da egin: {}"
+
+msgid "Parola yanlış ya da bu hesap yönetici (sudo) yetkisine sahip değil."
+msgstr "Pasahitza okerra da edo kontu honek ez du administratzaile-baimenik (sudo)."
+
+msgid "G/Ç hatası: {}"
+msgstr "S/I errorea: {}"
+
+msgid "güvensiz kayıt: {}"
+msgstr "erregistro ez-segurua: {}"
+
+msgid "bozuk kayıt: {}"
+msgstr "erregistro hondatua: {}"
+
+msgid "geçersiz kullanıcı adı"
+msgstr "erabiltzaile-izen baliogabea"
+
+msgid "{} izinleri {} (grup/diğerleri erişememeli)"
+msgstr "{}: baimenak {} (taldeak eta besteek ez dute sarbiderik izan behar)"
+
+msgid "{} dizin değil"
+msgstr "{} ez da direktorioa"
+
+msgid "{} sembolik bağlantı"
+msgstr "{} esteka sinbolikoa da"
+
+msgid "{} normal dosya değil"
+msgstr "{} ez da fitxategi arrunta"
+
+msgid "anahtar=değer bekleniyordu"
+msgstr "gakoa=balioa espero zen"
+
+msgid "secret base32 değil"
+msgstr "secret ez da base32"
+
+msgid "secret 80 bitten kısa"
+msgstr "secret 80 bit baino laburragoa da"
+
+msgid "digits 6/8, period 15–300 olmalı"
+msgstr "digits 6/8 izan behar da, period 15–300"
+
+msgid "kullanıcı belirtin (ör. `sudo bacakonay kur ayse`)"
+msgstr "adierazi erabiltzailea (adib. `sudo bacakonay kur ayse`)"
+
+msgid "geçersiz kullanıcı adı: {}"
+msgstr "erabiltzaile-izen baliogabea: {}"
+
+msgid "sistemde böyle bir kullanıcı yok: {}"
+msgstr "ez dago horrelako erabiltzailerik sisteman: {}"
+
+msgid "geçersiz hane sayısı: {}"
+msgstr "digitu kopuru baliogabea: {}"
+
+msgid "hane sayısı 6 ya da 8 olmalı"
+msgstr "digitu kopurua 6 edo 8 izan behar da"
+
+msgid "{} zaten kayıtlı. Yeni anahtar eski telefon kaydını geçersiz kılar; emin iseniz `--zorla` ekleyin."
+msgstr "{} erregistratuta dago jada. Gako berriak telefono zaharreko erregistroa baliogabetzen du; ziur bazaude, gehitu `--zorla`."
+
+msgid "kod onayı için etkileşimli terminal gerekli"
+msgstr "kodea berresteko terminal interaktiboa behar da"
+
+msgid "iptal edildi; hiçbir şey değiştirilmedi"
+msgstr "bertan behera utzi da; ez da ezer aldatu"
+
+msgid "3 hatalı deneme; hiçbir şey değiştirilmedi"
+msgstr "3 saiakera oker; ez da ezer aldatu"
+
+msgid "arayüz kipi yalnız `sudo` ile çalışır"
+msgstr "interfaze modua `sudo`rekin bakarrik dabil"
+
+msgid "{} kayıtlı değil"
+msgstr "{} ez dago erregistratuta"
+
+msgid "kod geçersiz (saat kayması ya da yanlış kayıt?)"
+msgstr "kode baliogabea (erlojua desdoituta edo erregistro okerra?)"
+
+msgid "Bacak Onay"
+msgstr "Bacak Onay"
+
+msgid "İki adımlı giriş"
+msgstr "Bi urratseko sarrera"
+
+msgid "Giriş ekranında telefondaki kodu da soran iki adımlı doğrulamayı açın veya kapatın"
+msgstr "Aktibatu edo desaktibatu bi urratseko egiaztapena, sartzean telefonoko kodea ere eskatzen duena"

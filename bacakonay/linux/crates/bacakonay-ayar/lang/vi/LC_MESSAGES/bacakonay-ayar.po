@@ -1,0 +1,189 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: vi\n"
+
+msgid "Sistem dili"
+msgstr "Ngôn ngữ hệ thống"
+
+msgid "Vazgeç"
+msgstr "Hủy"
+
+msgid "Sürüm {}"
+msgstr "Phiên bản {}"
+
+msgid "Telefonla iki adımlı giriş ayarı."
+msgstr "Đăng nhập hai bước bằng điện thoại."
+
+msgid "Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri."
+msgstr "Phần mềm tự do: GNU GPL 3.0 trở lên."
+
+msgid "Kapat"
+msgstr "Đóng"
+
+msgid "Hakkında"
+msgstr "Giới thiệu"
+
+msgid "İki adımlı giriş: giriş ekranında paroladan sonra telefonunuzdaki Bacak Onay uygulamasının ürettiği 6 haneli kod da sorulur. Parolanız ele geçse bile telefonunuz olmadan oturum açılamaz."
+msgstr "Đăng nhập hai bước: sau mật khẩu, màn hình đăng nhập còn hỏi mã 6 chữ số từ ứng dụng Bacak Onay trên điện thoại. Dù mật khẩu bị đánh cắp, không ai đăng nhập được nếu thiếu điện thoại của bạn."
+
+msgid "Ayarı görmek ve değiştirmek için yönetici parolanızı girin:"
+msgstr "Nhập mật khẩu quản trị để xem và thay đổi thiết lập:"
+
+msgid "Devam"
+msgstr "Tiếp tục"
+
+msgid "Telefonu eşle"
+msgstr "Ghép nối điện thoại"
+
+msgid "1. Telefonda Bacak Onay'ı açın, + → QR tara ile soldaki kodu okutun."
+msgstr "1. Mở Bacak Onay trên điện thoại và quét mã bên trái bằng + → Quét QR."
+
+msgid "2. Uygulamada beliren kodu yazın:"
+msgstr "2. Gõ mã hiện trong ứng dụng:"
+
+msgid "Onayla"
+msgstr "Xác nhận"
+
+msgid "Denetleniyor…"
+msgstr "Đang kiểm tra…"
+
+msgid "İki adımlı giriş AÇIK"
+msgstr "Đăng nhập hai bước đang BẬT"
+
+msgid "Girişte paroladan sonra telefondaki kod sorulur. Yeni bir telefona geçtiyseniz yeniden eşleyin; eski telefondaki kayıt geçersiz olur."
+msgstr "Sau mật khẩu sẽ hỏi mã trên điện thoại. Nếu bạn có điện thoại mới, hãy ghép nối lại; mục trên điện thoại cũ sẽ mất hiệu lực."
+
+msgid "Yeni telefonla yeniden eşle"
+msgstr "Ghép nối điện thoại mới"
+
+msgid "İki adımlı girişi kapat"
+msgstr "Tắt đăng nhập hai bước"
+
+msgid "İki adımlı giriş KAPALI"
+msgstr "Đăng nhập hai bước đang TẮT"
+
+msgid "Açmak için telefona Bacak Onay uygulamasını kurun, uygulamada kasayı oluşturun (telefonda ekran kilidi olmalı) ve aşağıdaki düğmeye basın."
+msgstr "Để bật, hãy cài ứng dụng Bacak Onay trên điện thoại, tạo két trong ứng dụng (điện thoại phải có khóa màn hình) rồi nhấn nút bên dưới."
+
+msgid "Telefonu eşle ve aç"
+msgstr "Ghép nối điện thoại và bật"
+
+msgid "Başlatılamadı: {}"
+msgstr "Không khởi động được: {}"
+
+msgid "QR hazırlanıyor…"
+msgstr "Đang chuẩn bị mã QR…"
+
+msgid "QR oluşturulamadı (zaman aşımı). Yeniden deneyin."
+msgstr "Không tạo được mã QR (hết thời gian). Hãy thử lại."
+
+msgid "Kod tutmadı ({}). Telefonun saati otomatik mi? Yeni kodu yazın."
+msgstr "Mã không khớp ({}). Giờ điện thoại có được đặt tự động không? Hãy gõ mã mới."
+
+msgid "✓ Etkin. Bir sonraki girişte paroladan sonra Bacak Onay kodu sorulacak."
+msgstr "✓ Đã bật. Lần đăng nhập tới sẽ hỏi mã Bacak Onay sau mật khẩu."
+
+msgid "Vazgeçildi; hiçbir şey değişmedi."
+msgstr "Đã hủy; không có gì thay đổi."
+
+msgid "3 hatalı deneme; hiçbir şey değişmedi. Yeniden deneyebilirsiniz."
+msgstr "3 lần thử sai; không có gì thay đổi. Bạn có thể thử lại."
+
+msgid "Bu hesapta iki adımlı giriş zaten açık."
+msgstr "Tài khoản này đã bật đăng nhập hai bước."
+
+msgid "QR oluşturulamadı."
+msgstr "Không tạo được mã QR."
+
+msgid "Emin misiniz? Kapatmak için yeniden dokunun"
+msgstr "Bạn chắc chứ? Chạm lần nữa để tắt"
+
+msgid "İki adımlı giriş kapatıldı. Telefondaki kaydı da silebilirsiniz."
+msgstr "Đã tắt đăng nhập hai bước. Bạn cũng có thể xóa mục trên điện thoại."
+
+msgid "İşlem yapılamadı: {}"
+msgstr "Không thực hiện được: {}"
+
+msgid "Parola yanlış ya da bu hesap yönetici (sudo) yetkisine sahip değil."
+msgstr "Mật khẩu sai hoặc tài khoản này không có quyền quản trị (sudo)."
+
+msgid "G/Ç hatası: {}"
+msgstr "Lỗi vào/ra: {}"
+
+msgid "güvensiz kayıt: {}"
+msgstr "mục không an toàn: {}"
+
+msgid "bozuk kayıt: {}"
+msgstr "mục bị hỏng: {}"
+
+msgid "geçersiz kullanıcı adı"
+msgstr "tên người dùng không hợp lệ"
+
+msgid "{} izinleri {} (grup/diğerleri erişememeli)"
+msgstr "{}: quyền {} (nhóm và người khác không được truy cập)"
+
+msgid "{} dizin değil"
+msgstr "{} không phải thư mục"
+
+msgid "{} sembolik bağlantı"
+msgstr "{} là liên kết tượng trưng"
+
+msgid "{} normal dosya değil"
+msgstr "{} không phải tệp thông thường"
+
+msgid "anahtar=değer bekleniyordu"
+msgstr "cần dạng khóa=giá trị"
+
+msgid "secret base32 değil"
+msgstr "secret không phải base32"
+
+msgid "secret 80 bitten kısa"
+msgstr "secret ngắn hơn 80 bit"
+
+msgid "digits 6/8, period 15–300 olmalı"
+msgstr "digits phải là 6/8, period 15–300"
+
+msgid "kullanıcı belirtin (ör. `sudo bacakonay kur ayse`)"
+msgstr "hãy chỉ định người dùng (ví dụ `sudo bacakonay kur ayse`)"
+
+msgid "geçersiz kullanıcı adı: {}"
+msgstr "tên người dùng không hợp lệ: {}"
+
+msgid "sistemde böyle bir kullanıcı yok: {}"
+msgstr "hệ thống không có người dùng này: {}"
+
+msgid "geçersiz hane sayısı: {}"
+msgstr "số chữ số không hợp lệ: {}"
+
+msgid "hane sayısı 6 ya da 8 olmalı"
+msgstr "số chữ số phải là 6 hoặc 8"
+
+msgid "{} zaten kayıtlı. Yeni anahtar eski telefon kaydını geçersiz kılar; emin iseniz `--zorla` ekleyin."
+msgstr "{} đã được đăng ký. Khóa mới sẽ vô hiệu hóa mục trên điện thoại cũ; nếu chắc chắn, hãy thêm `--zorla`."
+
+msgid "kod onayı için etkileşimli terminal gerekli"
+msgstr "cần terminal tương tác để xác nhận mã"
+
+msgid "iptal edildi; hiçbir şey değiştirilmedi"
+msgstr "đã hủy; không có gì thay đổi"
+
+msgid "3 hatalı deneme; hiçbir şey değiştirilmedi"
+msgstr "3 lần thử sai; không có gì thay đổi"
+
+msgid "arayüz kipi yalnız `sudo` ile çalışır"
+msgstr "chế độ giao diện chỉ chạy được với `sudo`"
+
+msgid "{} kayıtlı değil"
+msgstr "{} chưa đăng ký"
+
+msgid "kod geçersiz (saat kayması ya da yanlış kayıt?)"
+msgstr "mã không hợp lệ (đồng hồ lệch hay nhầm mục?)"
+
+msgid "Bacak Onay"
+msgstr "Bacak Onay"
+
+msgid "İki adımlı giriş"
+msgstr "Đăng nhập hai bước"
+
+msgid "Giriş ekranında telefondaki kodu da soran iki adımlı doğrulamayı açın veya kapatın"
+msgstr "Bật hoặc tắt xác minh hai bước, yêu cầu thêm mã trên điện thoại khi đăng nhập"

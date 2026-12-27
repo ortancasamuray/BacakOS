@@ -8,8 +8,10 @@
 //! administrator password typed into the first page, so the security model
 //! stays the CLI's: root-only store, and the CLI acts on `$SUDO_USER` alone.
 
+mod diller;
 mod protokol;
 
+use bacak_dil::{tr, trf};
 use std::cell::{Cell, RefCell};
 use std::ffi::OsStr;
 use std::rc::Rc;
@@ -48,6 +50,7 @@ entry, passwordentry { min-height: 52px; font-size: 20px; background: #2a2e37; c
 "#;
 
 fn main() -> glib::ExitCode {
+    bacak_dil::baslat(diller::KATALOGLAR);
     // A parent that ignores SIGCHLD (older bacak-compositor builds did, and
     // the setting survives exec) makes every child's exit status unreadable:
     // a successful `sudo` would look like a refused password.
@@ -56,6 +59,7 @@ fn main() -> glib::ExitCode {
     }
     let app = gtk::Application::builder().application_id(UYGULAMA_KIMLIGI).build();
     app.connect_startup(|_| {
+        yon();
         let css = gtk::CssProvider::new();
         css.load_from_string(STIL);
         if let Some(ekran) = gdk::Display::default() {
@@ -94,6 +98,43 @@ struct Pencere {
     surec: RefCell<Option<gio::Subprocess>>,
     /// "Kapat" was tapped once; the second tap within a few seconds acts.
     kaldir_onay: Cell<bool>,
+}
+
+/// Right-to-left layout for Arabic.
+fn yon() {
+    let y = if bacak_dil::sagdan_sola() { gtk::TextDirection::Rtl } else { gtk::TextDirection::Ltr };
+    gtk::Widget::set_default_direction(y);
+}
+
+/// The language buttons, one of them marked as the current choice. A new
+/// language opens the window again, on its first page.
+fn dil_sayfasi(pencere: &gtk::ApplicationWindow, yigin: &gtk::Stack) -> gtk::Box {
+    let p = sayfa();
+    let g = gtk::Grid::builder().row_spacing(8).column_spacing(8).column_homogeneous(true).build();
+    for (i, (kod, ad)) in std::iter::once(("", tr("Sistem dili"))).chain(bacak_dil::DILLER.iter().copied()).enumerate() {
+        let d = dugme(ad, if bacak_dil::secili() == kod { "ana" } else { "" });
+        let w = pencere.downgrade();
+        d.connect_clicked(move |_| {
+            bacak_dil::sec(kod);
+            yon();
+            let Some(w) = w.upgrade() else { return };
+            if let Some(app) = w.application() {
+                Pencere::yeni(&app).pencere.present();
+            }
+            w.close();
+        });
+        g.attach(&d, (i % 4) as i32, (i / 4) as i32, 1, 1);
+    }
+    p.append(&g);
+    let kapat = dugme(tr("Vazgeç"), "");
+    let y = yigin.downgrade();
+    kapat.connect_clicked(move |_| {
+        if let Some(y) = y.upgrade() {
+            y.set_visible_child_name("hakkinda");
+        }
+    });
+    p.append(&kapat);
+    p
 }
 
 fn dikey() -> gtk::Box {
@@ -144,9 +185,9 @@ fn hakkinda_sayfasi(pencere: &gtk::ApplicationWindow, yigin: &gtk::Stack, donus:
     simge.set_pixel_size(88);
     p.append(&simge);
     p.append(&etiket("Bacak Onay", "baslik"));
-    p.append(&etiket(&format!("Sürüm {}", surum()), "surum"));
-    p.append(&etiket("Telefonla iki adımlı giriş ayarı.", ""));
-    p.append(&etiket("Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri.", "aciklama"));
+    p.append(&etiket(&trf("Sürüm {}", &[&surum()]), "surum"));
+    p.append(&etiket(tr("Telefonla iki adımlı giriş ayarı."), ""));
+    p.append(&etiket(tr("Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri."), "aciklama"));
     for b in ["github.com/ortancasamuray/BacakOS", "www.anadolupanteri.org.tr"] {
         let d = dugme(b, "baglanti");
         let w = pencere.downgrade();
@@ -159,7 +200,15 @@ fn hakkinda_sayfasi(pencere: &gtk::ApplicationWindow, yigin: &gtk::Stack, donus:
         });
         p.append(&d);
     }
-    let kapat = dugme("Kapat", "ana");
+    let dil = dugme(&format!("Dil / Language: {}", bacak_dil::etkin_ad()), "");
+    let y = yigin.downgrade();
+    dil.connect_clicked(move |_| {
+        if let Some(y) = y.upgrade() {
+            y.set_visible_child_name("dil");
+        }
+    });
+    p.append(&dil);
+    let kapat = dugme(tr("Kapat"), "ana");
     let (y, donus) = (yigin.downgrade(), donus.clone());
     kapat.connect_clicked(move |_| {
         if let Some(y) = y.upgrade() {
@@ -172,7 +221,7 @@ fn hakkinda_sayfasi(pencere: &gtk::ApplicationWindow, yigin: &gtk::Stack, donus:
 
 /// A "Hakkında" button for the page named `sayfa`.
 fn hakkinda_dugmesi(yigin: &gtk::Stack, sayfa: &'static str, donus: &Rc<Cell<&'static str>>) -> gtk::Button {
-    let d = dugme("Hakkında", "");
+    let d = dugme(tr("Hakkında"), "");
     let (y, donus) = (yigin.downgrade(), donus.clone());
     d.connect_clicked(move |_| {
         donus.set(sayfa);
@@ -246,15 +295,15 @@ impl Pencere {
         let p1 = sayfa();
         p1.append(&etiket("Bacak Onay", "baslik"));
         p1.append(&etiket(
-            "İki adımlı giriş: giriş ekranında paroladan sonra telefonunuzdaki Bacak Onay \
+            tr("İki adımlı giriş: giriş ekranında paroladan sonra telefonunuzdaki Bacak Onay \
              uygulamasının ürettiği 6 haneli kod da sorulur. Parolanız ele geçse bile \
-             telefonunuz olmadan oturum açılamaz.",
+             telefonunuz olmadan oturum açılamaz."),
             "aciklama",
         ));
-        p1.append(&etiket("Ayarı görmek ve değiştirmek için yönetici parolanızı girin:", "aciklama"));
+        p1.append(&etiket(tr("Ayarı görmek ve değiştirmek için yönetici parolanızı girin:"), "aciklama"));
         let parola = gtk::PasswordEntry::builder().show_peek_icon(true).build();
         p1.append(&parola);
-        let parola_dugme = dugme("Devam", "ana");
+        let parola_dugme = dugme(tr("Devam"), "ana");
         p1.append(&parola_dugme);
         let parola_ileti = etiket("", "ileti");
         p1.append(&parola_ileti);
@@ -274,7 +323,7 @@ impl Pencere {
         p2.append(&kaldir_dugme);
         let durum_ileti = etiket("", "ileti");
         p2.append(&durum_ileti);
-        let kapat = dugme("Kapat", "");
+        let kapat = dugme(tr("Kapat"), "");
         kapat.set_margin_top(12);
         p2.append(&hakkinda_dugmesi(&yigin, "durum", &donus));
         p2.append(&kapat);
@@ -296,9 +345,9 @@ impl Pencere {
         p3.append(&sol);
         let sag = gtk::Box::new(gtk::Orientation::Vertical, 14);
         sag.set_hexpand(true);
-        sag.append(&etiket("Telefonu eşle", "baslik"));
-        sag.append(&etiket("1. Telefonda Bacak Onay'ı açın, + → QR tara ile soldaki kodu okutun.", "aciklama"));
-        sag.append(&etiket("2. Uygulamada beliren kodu yazın:", "aciklama"));
+        sag.append(&etiket(tr("Telefonu eşle"), "baslik"));
+        sag.append(&etiket(tr("1. Telefonda Bacak Onay'ı açın, + → QR tara ile soldaki kodu okutun."), "aciklama"));
+        sag.append(&etiket(tr("2. Uygulamada beliren kodu yazın:"), "aciklama"));
         let kod = gtk::Entry::builder()
             .input_purpose(gtk::InputPurpose::Digits)
             .max_length(9)
@@ -307,9 +356,9 @@ impl Pencere {
             .build();
         sag.append(&kod);
         let satir = gtk::Box::builder().spacing(12).homogeneous(true).build();
-        let vazgec = dugme("Vazgeç", "");
+        let vazgec = dugme(tr("Vazgeç"), "");
         satir.append(&vazgec);
-        let onayla = dugme("Onayla", "ana");
+        let onayla = dugme(tr("Onayla"), "ana");
         satir.append(&onayla);
         sag.append(&satir);
         let esle_ileti = etiket("", "ileti");
@@ -317,6 +366,7 @@ impl Pencere {
         p3.append(&sag);
         yigin.add_named(&p3, Some("esle"));
         yigin.add_named(&hakkinda_sayfasi(&pencere, &yigin, &donus), Some("hakkinda"));
+        yigin.add_named(&dil_sayfasi(&pencere, &yigin), Some("dil"));
 
         // Scrolls when the on-screen keyboard shrinks the window.
         let kaydir = gtk::ScrolledWindow::builder()
@@ -438,7 +488,7 @@ impl Pencere {
         }
         self.parola.set_text("");
         self.parola_dugme.set_sensitive(false);
-        ileti(&self.parola_ileti, "Denetleniyor…", "");
+        ileti(&self.parola_ileti, tr("Denetleniyor…"), "");
         let t = self.clone();
         glib::spawn_future_local(async move {
             let (ok, cikti) = calistir(&sifre, "durum").await;
@@ -462,25 +512,25 @@ impl Pencere {
         self.kaldir_onay.set(false);
         match d {
             Durum::Acik => {
-                self.durum_baslik.set_text("İki adımlı giriş AÇIK");
+                self.durum_baslik.set_text(tr("İki adımlı giriş AÇIK"));
                 self.durum_baslik.set_css_classes(&["durum-acik"]);
                 self.durum_aciklama.set_text(
-                    "Girişte paroladan sonra telefondaki kod sorulur. Yeni bir telefona \
-                     geçtiyseniz yeniden eşleyin; eski telefondaki kayıt geçersiz olur.",
+                    tr("Girişte paroladan sonra telefondaki kod sorulur. Yeni bir telefona \
+                     geçtiyseniz yeniden eşleyin; eski telefondaki kayıt geçersiz olur."),
                 );
-                self.esle_dugme.set_label("Yeni telefonla yeniden eşle");
-                self.kaldir_dugme.set_label("İki adımlı girişi kapat");
+                self.esle_dugme.set_label(tr("Yeni telefonla yeniden eşle"));
+                self.kaldir_dugme.set_label(tr("İki adımlı girişi kapat"));
                 self.kaldir_dugme.set_css_classes(&[]);
                 self.kaldir_dugme.set_visible(true);
             }
             Durum::Kapali => {
-                self.durum_baslik.set_text("İki adımlı giriş KAPALI");
+                self.durum_baslik.set_text(tr("İki adımlı giriş KAPALI"));
                 self.durum_baslik.set_css_classes(&["durum-kapali"]);
                 self.durum_aciklama.set_text(
-                    "Açmak için telefona Bacak Onay uygulamasını kurun, uygulamada kasayı \
-                     oluşturun (telefonda ekran kilidi olmalı) ve aşağıdaki düğmeye basın.",
+                    tr("Açmak için telefona Bacak Onay uygulamasını kurun, uygulamada kasayı \
+                     oluşturun (telefonda ekran kilidi olmalı) ve aşağıdaki düğmeye basın."),
                 );
-                self.esle_dugme.set_label("Telefonu eşle ve aç");
+                self.esle_dugme.set_label(tr("Telefonu eşle ve aç"));
                 self.kaldir_dugme.set_visible(false);
             }
         }
@@ -493,7 +543,7 @@ impl Pencere {
         let args: &[&str] = if zorla { &["kur", "--zorla"] } else { &["kur"] };
         let p = match sudo_bacakonay(args) {
             Ok(p) => p,
-            Err(e) => return ileti(&self.durum_ileti, &format!("Başlatılamadı: {e}"), "hata"),
+            Err(e) => return ileti(&self.durum_ileti, &trf("Başlatılamadı: {}", &[&e]), "hata"),
         };
         let (Some(girdi), Some(cikti)) = (p.stdin_pipe(), p.stdout_pipe()) else {
             p.force_exit();
@@ -505,7 +555,7 @@ impl Pencere {
         self.anahtar.set_text("");
         self.kod.set_text("");
         self.onayla.set_sensitive(true);
-        ileti(&self.durum_ileti, "QR hazırlanıyor…", "");
+        ileti(&self.durum_ileti, tr("QR hazırlanıyor…"), "");
         ileti(&self.esle_ileti, "", "");
 
         let w = Rc::downgrade(self);
@@ -514,7 +564,7 @@ impl Pencere {
             let Some(t) = w.upgrade() else { return };
             let ayni = t.surec.borrow().as_ref() == Some(&bekleyen);
             if ayni && t.qr_modulleri.borrow().is_none() {
-                t.bitir("QR oluşturulamadı (zaman aşımı). Yeniden deneyin.", "hata");
+                t.bitir(tr("QR oluşturulamadı (zaman aşımı). Yeniden deneyin."), "hata");
             }
         });
 
@@ -533,7 +583,7 @@ impl Pencere {
                         t.onayla.set_sensitive(true);
                         ileti(
                             &t.esle_ileti,
-                            &format!("Kod tutmadı ({n}). Telefonun saati otomatik mi? Yeni kodu yazın."),
+                            &trf("Kod tutmadı ({}). Telefonun saati otomatik mi? Yeni kodu yazın.", &[&n]),
                             "hata",
                         );
                     }
@@ -542,16 +592,16 @@ impl Pencere {
                         t.qr_modulleri.replace(None);
                         t.durum_goster(
                             Durum::Acik,
-                            "✓ Etkin. Bir sonraki girişte paroladan sonra Bacak Onay kodu sorulacak.",
+                            tr("✓ Etkin. Bir sonraki girişte paroladan sonra Bacak Onay kodu sorulacak."),
                             "iyi",
                         );
                         return;
                     }
-                    Satir::Iptal => return t.bitir("Vazgeçildi; hiçbir şey değişmedi.", ""),
+                    Satir::Iptal => return t.bitir(tr("Vazgeçildi; hiçbir şey değişmedi."), ""),
                     Satir::Vazgecildi => {
-                        return t.bitir("3 hatalı deneme; hiçbir şey değişmedi. Yeniden deneyebilirsiniz.", "hata")
+                        return t.bitir(tr("3 hatalı deneme; hiçbir şey değişmedi. Yeniden deneyebilirsiniz."), "hata")
                     }
-                    Satir::Kayitli => return t.bitir("Bu hesapta iki adımlı giriş zaten açık.", ""),
+                    Satir::Kayitli => return t.bitir(tr("Bu hesapta iki adımlı giriş zaten açık."), ""),
                     Satir::Diger(d) => {
                         diger.push_str(&d);
                         diger.push('\n');
@@ -567,7 +617,7 @@ impl Pencere {
 
     fn qr_goster(&self, uri: &str) {
         let Ok(kod) = QrCode::with_error_correction_level(uri.as_bytes(), EcLevel::M) else {
-            return self.bitir("QR oluşturulamadı.", "hata");
+            return self.bitir(tr("QR oluşturulamadı."), "hata");
         };
         let koyu = kod.to_colors().into_iter().map(|c| c == Color::Dark).collect();
         self.qr_modulleri.replace(Some((kod.width(), koyu)));
@@ -583,7 +633,7 @@ impl Pencere {
         }
         let Some(girdi) = self.surec.borrow().as_ref().and_then(|p| p.stdin_pipe()) else { return };
         self.onayla.set_sensitive(false);
-        ileti(&self.esle_ileti, "Denetleniyor…", "");
+        ileti(&self.esle_ileti, tr("Denetleniyor…"), "");
         let veri = format!("{}\n", kod.trim()).into_bytes();
         glib::spawn_future_local(async move {
             let _ = girdi.write_all_future(veri, glib::Priority::DEFAULT).await;
@@ -615,7 +665,7 @@ impl Pencere {
     fn kaldir(self: &Rc<Self>) {
         if !self.kaldir_onay.get() {
             self.kaldir_onay.set(true);
-            self.kaldir_dugme.set_label("Emin misiniz? Kapatmak için yeniden dokunun");
+            self.kaldir_dugme.set_label(tr("Emin misiniz? Kapatmak için yeniden dokunun"));
             self.kaldir_dugme.set_css_classes(&["tehlike"]);
             let w = Rc::downgrade(self);
             glib::timeout_add_seconds_local_once(4, move || {
@@ -637,7 +687,7 @@ impl Pencere {
             if ok {
                 t.durum_goster(
                     Durum::Kapali,
-                    "İki adımlı giriş kapatıldı. Telefondaki kaydı da silebilirsiniz.",
+                    tr("İki adımlı giriş kapatıldı. Telefondaki kaydı da silebilirsiniz."),
                     "iyi",
                 );
             } else {

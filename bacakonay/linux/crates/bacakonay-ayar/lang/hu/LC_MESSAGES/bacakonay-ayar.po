@@ -1,0 +1,189 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: hu\n"
+
+msgid "Sistem dili"
+msgstr "Rendszernyelv"
+
+msgid "Vazgeç"
+msgstr "Mégse"
+
+msgid "Sürüm {}"
+msgstr "{} verzió"
+
+msgid "Telefonla iki adımlı giriş ayarı."
+msgstr "Kétlépcsős belépés telefonnal."
+
+msgid "Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri."
+msgstr "Szabad szoftver: GNU GPL 3.0 vagy újabb."
+
+msgid "Kapat"
+msgstr "Bezárás"
+
+msgid "Hakkında"
+msgstr "Névjegy"
+
+msgid "İki adımlı giriş: giriş ekranında paroladan sonra telefonunuzdaki Bacak Onay uygulamasının ürettiği 6 haneli kod da sorulur. Parolanız ele geçse bile telefonunuz olmadan oturum açılamaz."
+msgstr "Kétlépcsős belépés: a jelszó után a belépési képernyő a telefonján lévő Bacak Onay alkalmazás 6 jegyű kódját is kéri. Ha ellopják is a jelszavát, a telefonja nélkül senki sem léphet be."
+
+msgid "Ayarı görmek ve değiştirmek için yönetici parolanızı girin:"
+msgstr "A beállítás megtekintéséhez és módosításához adja meg a rendszergazdai jelszavát:"
+
+msgid "Devam"
+msgstr "Folytatás"
+
+msgid "Telefonu eşle"
+msgstr "Telefon párosítása"
+
+msgid "1. Telefonda Bacak Onay'ı açın, + → QR tara ile soldaki kodu okutun."
+msgstr "1. Nyissa meg a telefonon a Bacak Onayt, és olvassa be a bal oldali kódot: + → QR beolvasása."
+
+msgid "2. Uygulamada beliren kodu yazın:"
+msgstr "2. Írja be az alkalmazásban látható kódot:"
+
+msgid "Onayla"
+msgstr "Megerősítés"
+
+msgid "Denetleniyor…"
+msgstr "Ellenőrzés…"
+
+msgid "İki adımlı giriş AÇIK"
+msgstr "A kétlépcsős belépés BE van kapcsolva"
+
+msgid "Girişte paroladan sonra telefondaki kod sorulur. Yeni bir telefona geçtiyseniz yeniden eşleyin; eski telefondaki kayıt geçersiz olur."
+msgstr "A jelszó után a telefonon lévő kódot is kéri. Ha új telefonja van, párosítsa újra; a régin lévő bejegyzés érvénytelen lesz."
+
+msgid "Yeni telefonla yeniden eşle"
+msgstr "Új telefon párosítása"
+
+msgid "İki adımlı girişi kapat"
+msgstr "Kétlépcsős belépés kikapcsolása"
+
+msgid "İki adımlı giriş KAPALI"
+msgstr "A kétlépcsős belépés KI van kapcsolva"
+
+msgid "Açmak için telefona Bacak Onay uygulamasını kurun, uygulamada kasayı oluşturun (telefonda ekran kilidi olmalı) ve aşağıdaki düğmeye basın."
+msgstr "Bekapcsoláshoz telepítse a telefonra a Bacak Onay alkalmazást, hozza létre benne a széfet (a telefonon legyen képernyőzár), majd nyomja meg az alábbi gombot."
+
+msgid "Telefonu eşle ve aç"
+msgstr "Telefon párosítása és bekapcsolás"
+
+msgid "Başlatılamadı: {}"
+msgstr "Nem indítható: {}"
+
+msgid "QR hazırlanıyor…"
+msgstr "QR-kód előkészítése…"
+
+msgid "QR oluşturulamadı (zaman aşımı). Yeniden deneyin."
+msgstr "A QR-kód nem hozható létre (időtúllépés). Próbálja újra."
+
+msgid "Kod tutmadı ({}). Telefonun saati otomatik mi? Yeni kodu yazın."
+msgstr "A kód nem egyezik ({}). Automatikus a telefon órája? Írja be az új kódot."
+
+msgid "✓ Etkin. Bir sonraki girişte paroladan sonra Bacak Onay kodu sorulacak."
+msgstr "✓ Bekapcsolva. A következő belépésnél a jelszó után a Bacak Onay kódját is kéri."
+
+msgid "Vazgeçildi; hiçbir şey değişmedi."
+msgstr "Megszakítva; semmi sem változott."
+
+msgid "3 hatalı deneme; hiçbir şey değişmedi. Yeniden deneyebilirsiniz."
+msgstr "3 hibás próbálkozás; semmi sem változott. Újra megpróbálhatja."
+
+msgid "Bu hesapta iki adımlı giriş zaten açık."
+msgstr "Ennél a fióknál már be van kapcsolva a kétlépcsős belépés."
+
+msgid "QR oluşturulamadı."
+msgstr "A QR-kód nem hozható létre."
+
+msgid "Emin misiniz? Kapatmak için yeniden dokunun"
+msgstr "Biztos benne? A kikapcsoláshoz érintse meg újra"
+
+msgid "İki adımlı giriş kapatıldı. Telefondaki kaydı da silebilirsiniz."
+msgstr "A kétlépcsős belépés kikapcsolva. A telefonon lévő bejegyzést is törölheti."
+
+msgid "İşlem yapılamadı: {}"
+msgstr "Nem sikerült: {}"
+
+msgid "Parola yanlış ya da bu hesap yönetici (sudo) yetkisine sahip değil."
+msgstr "A jelszó hibás, vagy a fióknak nincs rendszergazdai (sudo) joga."
+
+msgid "G/Ç hatası: {}"
+msgstr "B/K hiba: {}"
+
+msgid "güvensiz kayıt: {}"
+msgstr "nem biztonságos bejegyzés: {}"
+
+msgid "bozuk kayıt: {}"
+msgstr "sérült bejegyzés: {}"
+
+msgid "geçersiz kullanıcı adı"
+msgstr "érvénytelen felhasználónév"
+
+msgid "{} izinleri {} (grup/diğerleri erişememeli)"
+msgstr "{} jogosultságai: {} (a csoport és mások nem férhetnek hozzá)"
+
+msgid "{} dizin değil"
+msgstr "{} nem könyvtár"
+
+msgid "{} sembolik bağlantı"
+msgstr "{} szimbolikus hivatkozás"
+
+msgid "{} normal dosya değil"
+msgstr "{} nem közönséges fájl"
+
+msgid "anahtar=değer bekleniyordu"
+msgstr "kulcs=érték alak várt"
+
+msgid "secret base32 değil"
+msgstr "a secret nem base32"
+
+msgid "secret 80 bitten kısa"
+msgstr "a secret rövidebb 80 bitnél"
+
+msgid "digits 6/8, period 15–300 olmalı"
+msgstr "a digits 6/8, a period 15–300 legyen"
+
+msgid "kullanıcı belirtin (ör. `sudo bacakonay kur ayse`)"
+msgstr "adjon meg felhasználót (pl. `sudo bacakonay kur ayse`)"
+
+msgid "geçersiz kullanıcı adı: {}"
+msgstr "érvénytelen felhasználónév: {}"
+
+msgid "sistemde böyle bir kullanıcı yok: {}"
+msgstr "nincs ilyen felhasználó a rendszerben: {}"
+
+msgid "geçersiz hane sayısı: {}"
+msgstr "érvénytelen számjegyszám: {}"
+
+msgid "hane sayısı 6 ya da 8 olmalı"
+msgstr "a számjegyek száma 6 vagy 8 legyen"
+
+msgid "{} zaten kayıtlı. Yeni anahtar eski telefon kaydını geçersiz kılar; emin iseniz `--zorla` ekleyin."
+msgstr "{} már regisztrálva van. Az új kulcs érvényteleníti a régi telefon bejegyzését; ha biztos benne, adja hozzá: `--zorla`."
+
+msgid "kod onayı için etkileşimli terminal gerekli"
+msgstr "a kód megerősítéséhez interaktív terminál kell"
+
+msgid "iptal edildi; hiçbir şey değiştirilmedi"
+msgstr "megszakítva; semmi sem változott"
+
+msgid "3 hatalı deneme; hiçbir şey değiştirilmedi"
+msgstr "3 hibás próbálkozás; semmi sem változott"
+
+msgid "arayüz kipi yalnız `sudo` ile çalışır"
+msgstr "a felületi mód csak `sudo` használatával működik"
+
+msgid "{} kayıtlı değil"
+msgstr "{} nincs regisztrálva"
+
+msgid "kod geçersiz (saat kayması ya da yanlış kayıt?)"
+msgstr "érvénytelen kód (elállított óra vagy rossz bejegyzés?)"
+
+msgid "Bacak Onay"
+msgstr "Bacak Onay"
+
+msgid "İki adımlı giriş"
+msgstr "Kétlépcsős belépés"
+
+msgid "Giriş ekranında telefondaki kodu da soran iki adımlı doğrulamayı açın veya kapatın"
+msgstr "A belépéskor a telefonon lévő kódot is kérő kétlépcsős ellenőrzés be- vagy kikapcsolása"

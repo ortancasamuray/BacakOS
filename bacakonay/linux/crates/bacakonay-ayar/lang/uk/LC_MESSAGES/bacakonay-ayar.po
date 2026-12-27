@@ -1,0 +1,189 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: uk\n"
+
+msgid "Sistem dili"
+msgstr "Мова системи"
+
+msgid "Vazgeç"
+msgstr "Скасувати"
+
+msgid "Sürüm {}"
+msgstr "Версія {}"
+
+msgid "Telefonla iki adımlı giriş ayarı."
+msgstr "Двоетапний вхід із телефоном."
+
+msgid "Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri."
+msgstr "Вільна програма: GNU GPL 3.0 або новіша."
+
+msgid "Kapat"
+msgstr "Закрити"
+
+msgid "Hakkında"
+msgstr "Про програму"
+
+msgid "İki adımlı giriş: giriş ekranında paroladan sonra telefonunuzdaki Bacak Onay uygulamasının ürettiği 6 haneli kod da sorulur. Parolanız ele geçse bile telefonunuz olmadan oturum açılamaz."
+msgstr "Двоетапний вхід: після пароля екран входу запитує ще й 6-значний код із застосунку Bacak Onay на телефоні. Навіть якщо пароль викрадуть, без телефона ввійти не зможуть."
+
+msgid "Ayarı görmek ve değiştirmek için yönetici parolanızı girin:"
+msgstr "Щоб побачити й змінити налаштування, введіть пароль адміністратора:"
+
+msgid "Devam"
+msgstr "Продовжити"
+
+msgid "Telefonu eşle"
+msgstr "Прив'язати телефон"
+
+msgid "1. Telefonda Bacak Onay'ı açın, + → QR tara ile soldaki kodu okutun."
+msgstr "1. Відкрийте Bacak Onay на телефоні й відскануйте код ліворуч: + → Сканувати QR."
+
+msgid "2. Uygulamada beliren kodu yazın:"
+msgstr "2. Введіть код із застосунку:"
+
+msgid "Onayla"
+msgstr "Підтвердити"
+
+msgid "Denetleniyor…"
+msgstr "Перевірка…"
+
+msgid "İki adımlı giriş AÇIK"
+msgstr "Двоетапний вхід УВІМКНЕНО"
+
+msgid "Girişte paroladan sonra telefondaki kod sorulur. Yeni bir telefona geçtiyseniz yeniden eşleyin; eski telefondaki kayıt geçersiz olur."
+msgstr "Після пароля запитується код із телефона. Якщо у вас новий телефон, прив'яжіть його знову; запис на старому втратить чинність."
+
+msgid "Yeni telefonla yeniden eşle"
+msgstr "Прив'язати новий телефон"
+
+msgid "İki adımlı girişi kapat"
+msgstr "Вимкнути двоетапний вхід"
+
+msgid "İki adımlı giriş KAPALI"
+msgstr "Двоетапний вхід ВИМКНЕНО"
+
+msgid "Açmak için telefona Bacak Onay uygulamasını kurun, uygulamada kasayı oluşturun (telefonda ekran kilidi olmalı) ve aşağıdaki düğmeye basın."
+msgstr "Щоб увімкнути, встановіть на телефон застосунок Bacak Onay, створіть у ньому сховище (на телефоні має бути блокування екрана) і натисніть кнопку нижче."
+
+msgid "Telefonu eşle ve aç"
+msgstr "Прив'язати телефон і ввімкнути"
+
+msgid "Başlatılamadı: {}"
+msgstr "Не вдалося запустити: {}"
+
+msgid "QR hazırlanıyor…"
+msgstr "Підготовка QR…"
+
+msgid "QR oluşturulamadı (zaman aşımı). Yeniden deneyin."
+msgstr "Не вдалося створити QR (час очікування минув). Спробуйте ще раз."
+
+msgid "Kod tutmadı ({}). Telefonun saati otomatik mi? Yeni kodu yazın."
+msgstr "Код не підійшов ({}). Час на телефоні встановлюється автоматично? Введіть новий код."
+
+msgid "✓ Etkin. Bir sonraki girişte paroladan sonra Bacak Onay kodu sorulacak."
+msgstr "✓ Увімкнено. Під час наступного входу після пароля знадобиться код Bacak Onay."
+
+msgid "Vazgeçildi; hiçbir şey değişmedi."
+msgstr "Скасовано; нічого не змінилося."
+
+msgid "3 hatalı deneme; hiçbir şey değişmedi. Yeniden deneyebilirsiniz."
+msgstr "3 невдалі спроби; нічого не змінилося. Можна спробувати знову."
+
+msgid "Bu hesapta iki adımlı giriş zaten açık."
+msgstr "Для цього облікового запису двоетапний вхід уже ввімкнено."
+
+msgid "QR oluşturulamadı."
+msgstr "Не вдалося створити QR."
+
+msgid "Emin misiniz? Kapatmak için yeniden dokunun"
+msgstr "Ви впевнені? Торкніться ще раз, щоб вимкнути"
+
+msgid "İki adımlı giriş kapatıldı. Telefondaki kaydı da silebilirsiniz."
+msgstr "Двоетапний вхід вимкнено. Запис на телефоні теж можна видалити."
+
+msgid "İşlem yapılamadı: {}"
+msgstr "Не вдалося виконати: {}"
+
+msgid "Parola yanlış ya da bu hesap yönetici (sudo) yetkisine sahip değil."
+msgstr "Пароль неправильний, або цей обліковий запис не має прав адміністратора (sudo)."
+
+msgid "G/Ç hatası: {}"
+msgstr "Помилка введення-виведення: {}"
+
+msgid "güvensiz kayıt: {}"
+msgstr "небезпечний запис: {}"
+
+msgid "bozuk kayıt: {}"
+msgstr "пошкоджений запис: {}"
+
+msgid "geçersiz kullanıcı adı"
+msgstr "неприпустиме ім'я користувача"
+
+msgid "{} izinleri {} (grup/diğerleri erişememeli)"
+msgstr "{}: права {} (група й інші не повинні мати доступу)"
+
+msgid "{} dizin değil"
+msgstr "{} не є каталогом"
+
+msgid "{} sembolik bağlantı"
+msgstr "{} — символічне посилання"
+
+msgid "{} normal dosya değil"
+msgstr "{} не є звичайним файлом"
+
+msgid "anahtar=değer bekleniyordu"
+msgstr "очікувалося ключ=значення"
+
+msgid "secret base32 değil"
+msgstr "secret не у форматі base32"
+
+msgid "secret 80 bitten kısa"
+msgstr "secret коротший за 80 біт"
+
+msgid "digits 6/8, period 15–300 olmalı"
+msgstr "digits має бути 6/8, period 15–300"
+
+msgid "kullanıcı belirtin (ör. `sudo bacakonay kur ayse`)"
+msgstr "укажіть користувача (напр. `sudo bacakonay kur ayse`)"
+
+msgid "geçersiz kullanıcı adı: {}"
+msgstr "неприпустиме ім'я користувача: {}"
+
+msgid "sistemde böyle bir kullanıcı yok: {}"
+msgstr "у системі немає такого користувача: {}"
+
+msgid "geçersiz hane sayısı: {}"
+msgstr "неприпустима кількість цифр: {}"
+
+msgid "hane sayısı 6 ya da 8 olmalı"
+msgstr "кількість цифр має бути 6 або 8"
+
+msgid "{} zaten kayıtlı. Yeni anahtar eski telefon kaydını geçersiz kılar; emin iseniz `--zorla` ekleyin."
+msgstr "{} уже зареєстровано. Новий ключ зробить запис на старому телефоні недійсним; якщо впевнені, додайте `--zorla`."
+
+msgid "kod onayı için etkileşimli terminal gerekli"
+msgstr "для підтвердження коду потрібен інтерактивний термінал"
+
+msgid "iptal edildi; hiçbir şey değiştirilmedi"
+msgstr "скасовано; нічого не змінено"
+
+msgid "3 hatalı deneme; hiçbir şey değiştirilmedi"
+msgstr "3 невдалі спроби; нічого не змінено"
+
+msgid "arayüz kipi yalnız `sudo` ile çalışır"
+msgstr "режим інтерфейсу працює лише через `sudo`"
+
+msgid "{} kayıtlı değil"
+msgstr "{} не зареєстровано"
+
+msgid "kod geçersiz (saat kayması ya da yanlış kayıt?)"
+msgstr "неправильний код (збився годинник чи не той запис?)"
+
+msgid "Bacak Onay"
+msgstr "Bacak Onay"
+
+msgid "İki adımlı giriş"
+msgstr "Двоетапний вхід"
+
+msgid "Giriş ekranında telefondaki kodu da soran iki adımlı doğrulamayı açın veya kapatın"
+msgstr "Увімкніть або вимкніть двоетапну перевірку, яка під час входу запитує й код із телефона"

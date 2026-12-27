@@ -1,0 +1,189 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: ar\n"
+
+msgid "Sistem dili"
+msgstr "لغة النظام"
+
+msgid "Vazgeç"
+msgstr "إلغاء"
+
+msgid "Sürüm {}"
+msgstr "الإصدار {}"
+
+msgid "Telefonla iki adımlı giriş ayarı."
+msgstr "دخول بخطوتين باستخدام الهاتف."
+
+msgid "Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri."
+msgstr "برنامج حر: GNU GPL 3.0 أو أحدث."
+
+msgid "Kapat"
+msgstr "إغلاق"
+
+msgid "Hakkında"
+msgstr "حول"
+
+msgid "İki adımlı giriş: giriş ekranında paroladan sonra telefonunuzdaki Bacak Onay uygulamasının ürettiği 6 haneli kod da sorulur. Parolanız ele geçse bile telefonunuz olmadan oturum açılamaz."
+msgstr "الدخول بخطوتين: بعد كلمة المرور تطلب شاشة الدخول أيضًا رمزًا من 6 أرقام من تطبيق Bacak Onay على هاتفك. حتى إن سُرقت كلمة مرورك فلن يدخل أحد من دون هاتفك."
+
+msgid "Ayarı görmek ve değiştirmek için yönetici parolanızı girin:"
+msgstr "أدخل كلمة مرور المدير لعرض الإعداد وتغييره:"
+
+msgid "Devam"
+msgstr "متابعة"
+
+msgid "Telefonu eşle"
+msgstr "إقران الهاتف"
+
+msgid "1. Telefonda Bacak Onay'ı açın, + → QR tara ile soldaki kodu okutun."
+msgstr "1. افتح Bacak Onay على الهاتف وامسح الرمز على اليسار عبر + → مسح QR."
+
+msgid "2. Uygulamada beliren kodu yazın:"
+msgstr "2. اكتب الرمز الظاهر في التطبيق:"
+
+msgid "Onayla"
+msgstr "تأكيد"
+
+msgid "Denetleniyor…"
+msgstr "جارٍ التحقق…"
+
+msgid "İki adımlı giriş AÇIK"
+msgstr "الدخول بخطوتين مفعّل"
+
+msgid "Girişte paroladan sonra telefondaki kod sorulur. Yeni bir telefona geçtiyseniz yeniden eşleyin; eski telefondaki kayıt geçersiz olur."
+msgstr "بعد كلمة المرور يُطلب الرمز من الهاتف. إذا انتقلت إلى هاتف جديد فأقرنه من جديد؛ ويصبح السجل في الهاتف القديم غير صالح."
+
+msgid "Yeni telefonla yeniden eşle"
+msgstr "إقران هاتف جديد"
+
+msgid "İki adımlı girişi kapat"
+msgstr "إيقاف الدخول بخطوتين"
+
+msgid "İki adımlı giriş KAPALI"
+msgstr "الدخول بخطوتين متوقف"
+
+msgid "Açmak için telefona Bacak Onay uygulamasını kurun, uygulamada kasayı oluşturun (telefonda ekran kilidi olmalı) ve aşağıdaki düğmeye basın."
+msgstr "لتفعيله ثبّت تطبيق Bacak Onay على الهاتف، وأنشئ الخزنة في التطبيق (يجب أن يكون للهاتف قفل شاشة)، ثم اضغط الزر أدناه."
+
+msgid "Telefonu eşle ve aç"
+msgstr "إقران الهاتف والتفعيل"
+
+msgid "Başlatılamadı: {}"
+msgstr "تعذّر البدء: {}"
+
+msgid "QR hazırlanıyor…"
+msgstr "جارٍ تجهيز رمز QR…"
+
+msgid "QR oluşturulamadı (zaman aşımı). Yeniden deneyin."
+msgstr "تعذّر إنشاء رمز QR (انتهت المهلة). حاول مرة أخرى."
+
+msgid "Kod tutmadı ({}). Telefonun saati otomatik mi? Yeni kodu yazın."
+msgstr "الرمز غير مطابق ({}). هل وقت الهاتف تلقائي؟ اكتب الرمز الجديد."
+
+msgid "✓ Etkin. Bir sonraki girişte paroladan sonra Bacak Onay kodu sorulacak."
+msgstr "✓ مفعّل. في الدخول القادم سيُطلب رمز Bacak Onay بعد كلمة المرور."
+
+msgid "Vazgeçildi; hiçbir şey değişmedi."
+msgstr "أُلغي؛ لم يتغير شيء."
+
+msgid "3 hatalı deneme; hiçbir şey değişmedi. Yeniden deneyebilirsiniz."
+msgstr "3 محاولات خاطئة؛ لم يتغير شيء. يمكنك المحاولة من جديد."
+
+msgid "Bu hesapta iki adımlı giriş zaten açık."
+msgstr "الدخول بخطوتين مفعّل مسبقًا لهذا الحساب."
+
+msgid "QR oluşturulamadı."
+msgstr "تعذّر إنشاء رمز QR."
+
+msgid "Emin misiniz? Kapatmak için yeniden dokunun"
+msgstr "هل أنت متأكد؟ المس مرة أخرى للإيقاف"
+
+msgid "İki adımlı giriş kapatıldı. Telefondaki kaydı da silebilirsiniz."
+msgstr "أُوقف الدخول بخطوتين. يمكنك أيضًا حذف السجل من الهاتف."
+
+msgid "İşlem yapılamadı: {}"
+msgstr "تعذّر تنفيذ العملية: {}"
+
+msgid "Parola yanlış ya da bu hesap yönetici (sudo) yetkisine sahip değil."
+msgstr "كلمة المرور خاطئة أو أن هذا الحساب لا يملك صلاحيات المدير (sudo)."
+
+msgid "G/Ç hatası: {}"
+msgstr "خطأ إدخال/إخراج: {}"
+
+msgid "güvensiz kayıt: {}"
+msgstr "سجل غير آمن: {}"
+
+msgid "bozuk kayıt: {}"
+msgstr "سجل تالف: {}"
+
+msgid "geçersiz kullanıcı adı"
+msgstr "اسم مستخدم غير صالح"
+
+msgid "{} izinleri {} (grup/diğerleri erişememeli)"
+msgstr "{} أذوناته {} (يجب ألا تصل إليه المجموعة والآخرون)"
+
+msgid "{} dizin değil"
+msgstr "{} ليس مجلدًا"
+
+msgid "{} sembolik bağlantı"
+msgstr "{} رابط رمزي"
+
+msgid "{} normal dosya değil"
+msgstr "{} ليس ملفًا عاديًا"
+
+msgid "anahtar=değer bekleniyordu"
+msgstr "المتوقع مفتاح=قيمة"
+
+msgid "secret base32 değil"
+msgstr "secret ليس base32"
+
+msgid "secret 80 bitten kısa"
+msgstr "secret أقصر من 80 بت"
+
+msgid "digits 6/8, period 15–300 olmalı"
+msgstr "يجب أن يكون digits‏ 6/8 و period‏ 15–300"
+
+msgid "kullanıcı belirtin (ör. `sudo bacakonay kur ayse`)"
+msgstr "حدّد المستخدم (مثال: `sudo bacakonay kur ayse`)"
+
+msgid "geçersiz kullanıcı adı: {}"
+msgstr "اسم مستخدم غير صالح: {}"
+
+msgid "sistemde böyle bir kullanıcı yok: {}"
+msgstr "لا يوجد مستخدم كهذا في النظام: {}"
+
+msgid "geçersiz hane sayısı: {}"
+msgstr "عدد أرقام غير صالح: {}"
+
+msgid "hane sayısı 6 ya da 8 olmalı"
+msgstr "يجب أن يكون عدد الأرقام 6 أو 8"
+
+msgid "{} zaten kayıtlı. Yeni anahtar eski telefon kaydını geçersiz kılar; emin iseniz `--zorla` ekleyin."
+msgstr "{} مسجَّل مسبقًا. يُبطل المفتاح الجديد سجل الهاتف القديم؛ إن كنت متأكدًا فأضف `--zorla`."
+
+msgid "kod onayı için etkileşimli terminal gerekli"
+msgstr "يلزم طرفية تفاعلية لتأكيد الرمز"
+
+msgid "iptal edildi; hiçbir şey değiştirilmedi"
+msgstr "أُلغي؛ لم يتغير شيء"
+
+msgid "3 hatalı deneme; hiçbir şey değiştirilmedi"
+msgstr "3 محاولات خاطئة؛ لم يتغير شيء"
+
+msgid "arayüz kipi yalnız `sudo` ile çalışır"
+msgstr "يعمل وضع الواجهة مع `sudo` فقط"
+
+msgid "{} kayıtlı değil"
+msgstr "{} غير مسجَّل"
+
+msgid "kod geçersiz (saat kayması ya da yanlış kayıt?)"
+msgstr "رمز غير صالح (انحراف الساعة أو سجل خاطئ؟)"
+
+msgid "Bacak Onay"
+msgstr "Bacak Onay"
+
+msgid "İki adımlı giriş"
+msgstr "الدخول بخطوتين"
+
+msgid "Giriş ekranında telefondaki kodu da soran iki adımlı doğrulamayı açın veya kapatın"
+msgstr "فعّل أو أوقف التحقق بخطوتين الذي يطلب رمز الهاتف أيضًا عند الدخول"

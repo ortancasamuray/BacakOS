@@ -1,0 +1,189 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: cs\n"
+
+msgid "Sistem dili"
+msgstr "Jazyk systému"
+
+msgid "Vazgeç"
+msgstr "Zrušit"
+
+msgid "Sürüm {}"
+msgstr "Verze {}"
+
+msgid "Telefonla iki adımlı giriş ayarı."
+msgstr "Dvoufázové přihlášení s telefonem."
+
+msgid "Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri."
+msgstr "Svobodný software: GNU GPL 3.0 nebo novější."
+
+msgid "Kapat"
+msgstr "Zavřít"
+
+msgid "Hakkında"
+msgstr "O aplikaci"
+
+msgid "İki adımlı giriş: giriş ekranında paroladan sonra telefonunuzdaki Bacak Onay uygulamasının ürettiği 6 haneli kod da sorulur. Parolanız ele geçse bile telefonunuz olmadan oturum açılamaz."
+msgstr "Dvoufázové přihlášení: po hesle se přihlašovací obrazovka zeptá i na šestimístný kód z aplikace Bacak Onay v telefonu. I když vám heslo ukradnou, bez telefonu se nikdo nepřihlásí."
+
+msgid "Ayarı görmek ve değiştirmek için yönetici parolanızı girin:"
+msgstr "Chcete-li nastavení vidět a změnit, zadejte heslo správce:"
+
+msgid "Devam"
+msgstr "Pokračovat"
+
+msgid "Telefonu eşle"
+msgstr "Spárovat telefon"
+
+msgid "1. Telefonda Bacak Onay'ı açın, + → QR tara ile soldaki kodu okutun."
+msgstr "1. Otevřete v telefonu Bacak Onay a naskenujte kód vlevo: + → Skenovat QR."
+
+msgid "2. Uygulamada beliren kodu yazın:"
+msgstr "2. Zadejte kód zobrazený v aplikaci:"
+
+msgid "Onayla"
+msgstr "Potvrdit"
+
+msgid "Denetleniyor…"
+msgstr "Kontroluje se…"
+
+msgid "İki adımlı giriş AÇIK"
+msgstr "Dvoufázové přihlášení je ZAPNUTO"
+
+msgid "Girişte paroladan sonra telefondaki kod sorulur. Yeni bir telefona geçtiyseniz yeniden eşleyin; eski telefondaki kayıt geçersiz olur."
+msgstr "Po hesle se vyžaduje kód z telefonu. Máte-li nový telefon, spárujte ho znovu; záznam ve starém přestane platit."
+
+msgid "Yeni telefonla yeniden eşle"
+msgstr "Spárovat nový telefon"
+
+msgid "İki adımlı girişi kapat"
+msgstr "Vypnout dvoufázové přihlášení"
+
+msgid "İki adımlı giriş KAPALI"
+msgstr "Dvoufázové přihlášení je VYPNUTO"
+
+msgid "Açmak için telefona Bacak Onay uygulamasını kurun, uygulamada kasayı oluşturun (telefonda ekran kilidi olmalı) ve aşağıdaki düğmeye basın."
+msgstr "Chcete-li ho zapnout, nainstalujte do telefonu aplikaci Bacak Onay, vytvořte v ní trezor (telefon musí mít zámek obrazovky) a stiskněte tlačítko níže."
+
+msgid "Telefonu eşle ve aç"
+msgstr "Spárovat telefon a zapnout"
+
+msgid "Başlatılamadı: {}"
+msgstr "Nelze spustit: {}"
+
+msgid "QR hazırlanıyor…"
+msgstr "Připravuje se QR kód…"
+
+msgid "QR oluşturulamadı (zaman aşımı). Yeniden deneyin."
+msgstr "QR kód se nepodařilo vytvořit (vypršel čas). Zkuste to znovu."
+
+msgid "Kod tutmadı ({}). Telefonun saati otomatik mi? Yeni kodu yazın."
+msgstr "Kód nesouhlasí ({}). Nastavuje se čas telefonu automaticky? Zadejte nový kód."
+
+msgid "✓ Etkin. Bir sonraki girişte paroladan sonra Bacak Onay kodu sorulacak."
+msgstr "✓ Zapnuto. Při dalším přihlášení bude po hesle vyžadován kód Bacak Onay."
+
+msgid "Vazgeçildi; hiçbir şey değişmedi."
+msgstr "Zrušeno; nic se nezměnilo."
+
+msgid "3 hatalı deneme; hiçbir şey değişmedi. Yeniden deneyebilirsiniz."
+msgstr "3 chybné pokusy; nic se nezměnilo. Můžete to zkusit znovu."
+
+msgid "Bu hesapta iki adımlı giriş zaten açık."
+msgstr "Pro tento účet je dvoufázové přihlášení už zapnuto."
+
+msgid "QR oluşturulamadı."
+msgstr "QR kód se nepodařilo vytvořit."
+
+msgid "Emin misiniz? Kapatmak için yeniden dokunun"
+msgstr "Opravdu? Klepněte znovu pro vypnutí"
+
+msgid "İki adımlı giriş kapatıldı. Telefondaki kaydı da silebilirsiniz."
+msgstr "Dvoufázové přihlášení je vypnuto. Můžete smazat i záznam v telefonu."
+
+msgid "İşlem yapılamadı: {}"
+msgstr "Nepodařilo se: {}"
+
+msgid "Parola yanlış ya da bu hesap yönetici (sudo) yetkisine sahip değil."
+msgstr "Heslo je chybné, nebo tento účet nemá práva správce (sudo)."
+
+msgid "G/Ç hatası: {}"
+msgstr "Chyba V/V: {}"
+
+msgid "güvensiz kayıt: {}"
+msgstr "nezabezpečený záznam: {}"
+
+msgid "bozuk kayıt: {}"
+msgstr "poškozený záznam: {}"
+
+msgid "geçersiz kullanıcı adı"
+msgstr "neplatné uživatelské jméno"
+
+msgid "{} izinleri {} (grup/diğerleri erişememeli)"
+msgstr "{}: oprávnění {} (skupina a ostatní nesmějí mít přístup)"
+
+msgid "{} dizin değil"
+msgstr "{} není adresář"
+
+msgid "{} sembolik bağlantı"
+msgstr "{} je symbolický odkaz"
+
+msgid "{} normal dosya değil"
+msgstr "{} není běžný soubor"
+
+msgid "anahtar=değer bekleniyordu"
+msgstr "očekáváno klíč=hodnota"
+
+msgid "secret base32 değil"
+msgstr "secret není base32"
+
+msgid "secret 80 bitten kısa"
+msgstr "secret je kratší než 80 bitů"
+
+msgid "digits 6/8, period 15–300 olmalı"
+msgstr "digits musí být 6/8, period 15–300"
+
+msgid "kullanıcı belirtin (ör. `sudo bacakonay kur ayse`)"
+msgstr "uveďte uživatele (např. `sudo bacakonay kur ayse`)"
+
+msgid "geçersiz kullanıcı adı: {}"
+msgstr "neplatné uživatelské jméno: {}"
+
+msgid "sistemde böyle bir kullanıcı yok: {}"
+msgstr "takový uživatel v systému není: {}"
+
+msgid "geçersiz hane sayısı: {}"
+msgstr "neplatný počet číslic: {}"
+
+msgid "hane sayısı 6 ya da 8 olmalı"
+msgstr "počet číslic musí být 6 nebo 8"
+
+msgid "{} zaten kayıtlı. Yeni anahtar eski telefon kaydını geçersiz kılar; emin iseniz `--zorla` ekleyin."
+msgstr "{} už je zaregistrován. Nový klíč zneplatní záznam ve starém telefonu; jste-li si jisti, přidejte `--zorla`."
+
+msgid "kod onayı için etkileşimli terminal gerekli"
+msgstr "k potvrzení kódu je potřeba interaktivní terminál"
+
+msgid "iptal edildi; hiçbir şey değiştirilmedi"
+msgstr "zrušeno; nic se nezměnilo"
+
+msgid "3 hatalı deneme; hiçbir şey değiştirilmedi"
+msgstr "3 chybné pokusy; nic se nezměnilo"
+
+msgid "arayüz kipi yalnız `sudo` ile çalışır"
+msgstr "režim rozhraní funguje jen se `sudo`"
+
+msgid "{} kayıtlı değil"
+msgstr "{} není zaregistrován"
+
+msgid "kod geçersiz (saat kayması ya da yanlış kayıt?)"
+msgstr "neplatný kód (posunuté hodiny, nebo jiný záznam?)"
+
+msgid "Bacak Onay"
+msgstr "Bacak Onay"
+
+msgid "İki adımlı giriş"
+msgstr "Dvoufázové přihlášení"
+
+msgid "Giriş ekranında telefondaki kodu da soran iki adımlı doğrulamayı açın veya kapatın"
+msgstr "Zapněte nebo vypněte dvoufázové ověření, které při přihlášení vyžaduje i kód z telefonu"

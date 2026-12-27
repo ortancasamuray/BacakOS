@@ -1,0 +1,189 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: hi\n"
+
+msgid "Sistem dili"
+msgstr "सिस्टम की भाषा"
+
+msgid "Vazgeç"
+msgstr "रद्द करें"
+
+msgid "Sürüm {}"
+msgstr "संस्करण {}"
+
+msgid "Telefonla iki adımlı giriş ayarı."
+msgstr "फ़ोन से दो-चरणीय लॉगिन।"
+
+msgid "Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri."
+msgstr "मुक्त सॉफ़्टवेयर: GNU GPL 3.0 या बाद का संस्करण।"
+
+msgid "Kapat"
+msgstr "बंद करें"
+
+msgid "Hakkında"
+msgstr "परिचय"
+
+msgid "İki adımlı giriş: giriş ekranında paroladan sonra telefonunuzdaki Bacak Onay uygulamasının ürettiği 6 haneli kod da sorulur. Parolanız ele geçse bile telefonunuz olmadan oturum açılamaz."
+msgstr "दो-चरणीय लॉगिन: पासवर्ड के बाद लॉगिन स्क्रीन आपके फ़ोन के Bacak Onay ऐप का 6 अंकों का कोड भी पूछती है। पासवर्ड चोरी हो जाए तब भी आपके फ़ोन के बिना कोई लॉगिन नहीं कर सकता।"
+
+msgid "Ayarı görmek ve değiştirmek için yönetici parolanızı girin:"
+msgstr "सेटिंग देखने और बदलने के लिए व्यवस्थापक पासवर्ड डालें:"
+
+msgid "Devam"
+msgstr "जारी रखें"
+
+msgid "Telefonu eşle"
+msgstr "फ़ोन जोड़ें"
+
+msgid "1. Telefonda Bacak Onay'ı açın, + → QR tara ile soldaki kodu okutun."
+msgstr "1. फ़ोन पर Bacak Onay खोलें और + → QR स्कैन करें से बाईं ओर का कोड स्कैन करें।"
+
+msgid "2. Uygulamada beliren kodu yazın:"
+msgstr "2. ऐप में दिखा कोड लिखें:"
+
+msgid "Onayla"
+msgstr "पुष्टि करें"
+
+msgid "Denetleniyor…"
+msgstr "जाँच हो रही है…"
+
+msgid "İki adımlı giriş AÇIK"
+msgstr "दो-चरणीय लॉगिन चालू है"
+
+msgid "Girişte paroladan sonra telefondaki kod sorulur. Yeni bir telefona geçtiyseniz yeniden eşleyin; eski telefondaki kayıt geçersiz olur."
+msgstr "पासवर्ड के बाद फ़ोन का कोड पूछा जाता है। नया फ़ोन लिया हो तो फिर से जोड़ें; पुराने फ़ोन की प्रविष्टि अमान्य हो जाएगी।"
+
+msgid "Yeni telefonla yeniden eşle"
+msgstr "नए फ़ोन से फिर जोड़ें"
+
+msgid "İki adımlı girişi kapat"
+msgstr "दो-चरणीय लॉगिन बंद करें"
+
+msgid "İki adımlı giriş KAPALI"
+msgstr "दो-चरणीय लॉगिन बंद है"
+
+msgid "Açmak için telefona Bacak Onay uygulamasını kurun, uygulamada kasayı oluşturun (telefonda ekran kilidi olmalı) ve aşağıdaki düğmeye basın."
+msgstr "चालू करने के लिए फ़ोन पर Bacak Onay ऐप इंस्टॉल करें, ऐप में तिजोरी बनाएँ (फ़ोन में स्क्रीन लॉक होना चाहिए) और नीचे का बटन दबाएँ।"
+
+msgid "Telefonu eşle ve aç"
+msgstr "फ़ोन जोड़ें और चालू करें"
+
+msgid "Başlatılamadı: {}"
+msgstr "शुरू नहीं हो सका: {}"
+
+msgid "QR hazırlanıyor…"
+msgstr "QR तैयार हो रहा है…"
+
+msgid "QR oluşturulamadı (zaman aşımı). Yeniden deneyin."
+msgstr "QR नहीं बन सका (समय समाप्त)। फिर कोशिश करें।"
+
+msgid "Kod tutmadı ({}). Telefonun saati otomatik mi? Yeni kodu yazın."
+msgstr "कोड मेल नहीं खाया ({})। क्या फ़ोन का समय स्वचालित है? नया कोड लिखें।"
+
+msgid "✓ Etkin. Bir sonraki girişte paroladan sonra Bacak Onay kodu sorulacak."
+msgstr "✓ चालू हो गया। अगले लॉगिन में पासवर्ड के बाद Bacak Onay कोड पूछा जाएगा।"
+
+msgid "Vazgeçildi; hiçbir şey değişmedi."
+msgstr "रद्द किया गया; कुछ नहीं बदला।"
+
+msgid "3 hatalı deneme; hiçbir şey değişmedi. Yeniden deneyebilirsiniz."
+msgstr "3 गलत प्रयास; कुछ नहीं बदला। आप फिर कोशिश कर सकते हैं।"
+
+msgid "Bu hesapta iki adımlı giriş zaten açık."
+msgstr "इस खाते में दो-चरणीय लॉगिन पहले से चालू है।"
+
+msgid "QR oluşturulamadı."
+msgstr "QR नहीं बन सका।"
+
+msgid "Emin misiniz? Kapatmak için yeniden dokunun"
+msgstr "क्या आप निश्चित हैं? बंद करने के लिए फिर छुएँ"
+
+msgid "İki adımlı giriş kapatıldı. Telefondaki kaydı da silebilirsiniz."
+msgstr "दो-चरणीय लॉगिन बंद किया गया। फ़ोन की प्रविष्टि भी मिटा सकते हैं।"
+
+msgid "İşlem yapılamadı: {}"
+msgstr "काम नहीं हो सका: {}"
+
+msgid "Parola yanlış ya da bu hesap yönetici (sudo) yetkisine sahip değil."
+msgstr "पासवर्ड गलत है या इस खाते के पास व्यवस्थापक (sudo) अधिकार नहीं हैं।"
+
+msgid "G/Ç hatası: {}"
+msgstr "I/O त्रुटि: {}"
+
+msgid "güvensiz kayıt: {}"
+msgstr "असुरक्षित प्रविष्टि: {}"
+
+msgid "bozuk kayıt: {}"
+msgstr "खराब प्रविष्टि: {}"
+
+msgid "geçersiz kullanıcı adı"
+msgstr "अमान्य उपयोगकर्ता नाम"
+
+msgid "{} izinleri {} (grup/diğerleri erişememeli)"
+msgstr "{} की अनुमतियाँ {} (समूह/अन्य को पहुँच नहीं होनी चाहिए)"
+
+msgid "{} dizin değil"
+msgstr "{} डायरेक्टरी नहीं है"
+
+msgid "{} sembolik bağlantı"
+msgstr "{} प्रतीकात्मक लिंक है"
+
+msgid "{} normal dosya değil"
+msgstr "{} सामान्य फ़ाइल नहीं है"
+
+msgid "anahtar=değer bekleniyordu"
+msgstr "कुंजी=मान अपेक्षित था"
+
+msgid "secret base32 değil"
+msgstr "secret base32 नहीं है"
+
+msgid "secret 80 bitten kısa"
+msgstr "secret 80 बिट से छोटा है"
+
+msgid "digits 6/8, period 15–300 olmalı"
+msgstr "digits 6/8 और period 15–300 होना चाहिए"
+
+msgid "kullanıcı belirtin (ör. `sudo bacakonay kur ayse`)"
+msgstr "उपयोगकर्ता बताएँ (जैसे `sudo bacakonay kur ayse`)"
+
+msgid "geçersiz kullanıcı adı: {}"
+msgstr "अमान्य उपयोगकर्ता नाम: {}"
+
+msgid "sistemde böyle bir kullanıcı yok: {}"
+msgstr "सिस्टम में ऐसा उपयोगकर्ता नहीं है: {}"
+
+msgid "geçersiz hane sayısı: {}"
+msgstr "अंकों की अमान्य संख्या: {}"
+
+msgid "hane sayısı 6 ya da 8 olmalı"
+msgstr "अंकों की संख्या 6 या 8 होनी चाहिए"
+
+msgid "{} zaten kayıtlı. Yeni anahtar eski telefon kaydını geçersiz kılar; emin iseniz `--zorla` ekleyin."
+msgstr "{} पहले से पंजीकृत है। नई कुंजी पुराने फ़ोन की प्रविष्टि अमान्य कर देगी; निश्चित हों तो `--zorla` जोड़ें।"
+
+msgid "kod onayı için etkileşimli terminal gerekli"
+msgstr "कोड की पुष्टि के लिए इंटरैक्टिव टर्मिनल चाहिए"
+
+msgid "iptal edildi; hiçbir şey değiştirilmedi"
+msgstr "रद्द किया गया; कुछ नहीं बदला"
+
+msgid "3 hatalı deneme; hiçbir şey değiştirilmedi"
+msgstr "3 गलत प्रयास; कुछ नहीं बदला"
+
+msgid "arayüz kipi yalnız `sudo` ile çalışır"
+msgstr "इंटरफ़ेस मोड केवल `sudo` से चलता है"
+
+msgid "{} kayıtlı değil"
+msgstr "{} पंजीकृत नहीं है"
+
+msgid "kod geçersiz (saat kayması ya da yanlış kayıt?)"
+msgstr "अमान्य कोड (घड़ी का अंतर या गलत प्रविष्टि?)"
+
+msgid "Bacak Onay"
+msgstr "Bacak Onay"
+
+msgid "İki adımlı giriş"
+msgstr "दो-चरणीय लॉगिन"
+
+msgid "Giriş ekranında telefondaki kodu da soran iki adımlı doğrulamayı açın veya kapatın"
+msgstr "लॉगिन पर फ़ोन का कोड भी पूछने वाला दो-चरणीय सत्यापन चालू या बंद करें"

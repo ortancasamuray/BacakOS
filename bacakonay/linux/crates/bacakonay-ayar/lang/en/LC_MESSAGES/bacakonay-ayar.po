@@ -1,0 +1,189 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "Sistem dili"
+msgstr "System language"
+
+msgid "Vazgeç"
+msgstr "Cancel"
+
+msgid "Sürüm {}"
+msgstr "Version {}"
+
+msgid "Telefonla iki adımlı giriş ayarı."
+msgstr "Two-step login with the phone."
+
+msgid "Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri."
+msgstr "Free software, released under the GNU GPL 3.0 or later."
+
+msgid "Kapat"
+msgstr "Close"
+
+msgid "Hakkında"
+msgstr "About"
+
+msgid "İki adımlı giriş: giriş ekranında paroladan sonra telefonunuzdaki Bacak Onay uygulamasının ürettiği 6 haneli kod da sorulur. Parolanız ele geçse bile telefonunuz olmadan oturum açılamaz."
+msgstr "Two-step login: after the password, the login screen also asks for the 6-digit code from the Bacak Onay app on your phone. Even if your password is stolen, nobody can log in without your phone."
+
+msgid "Ayarı görmek ve değiştirmek için yönetici parolanızı girin:"
+msgstr "To see and change the setting, enter your administrator password:"
+
+msgid "Devam"
+msgstr "Continue"
+
+msgid "Telefonu eşle"
+msgstr "Pair the phone"
+
+msgid "1. Telefonda Bacak Onay'ı açın, + → QR tara ile soldaki kodu okutun."
+msgstr "1. Open Bacak Onay on the phone and scan the code on the left with + → Scan QR."
+
+msgid "2. Uygulamada beliren kodu yazın:"
+msgstr "2. Type the code shown in the app:"
+
+msgid "Onayla"
+msgstr "Approve"
+
+msgid "Denetleniyor…"
+msgstr "Checking…"
+
+msgid "İki adımlı giriş AÇIK"
+msgstr "Two-step login is ON"
+
+msgid "Girişte paroladan sonra telefondaki kod sorulur. Yeni bir telefona geçtiyseniz yeniden eşleyin; eski telefondaki kayıt geçersiz olur."
+msgstr "After the password, login asks for the code on the phone. If you have a new phone, pair again; the entry on the old phone becomes invalid."
+
+msgid "Yeni telefonla yeniden eşle"
+msgstr "Pair again with a new phone"
+
+msgid "İki adımlı girişi kapat"
+msgstr "Turn off two-step login"
+
+msgid "İki adımlı giriş KAPALI"
+msgstr "Two-step login is OFF"
+
+msgid "Açmak için telefona Bacak Onay uygulamasını kurun, uygulamada kasayı oluşturun (telefonda ekran kilidi olmalı) ve aşağıdaki düğmeye basın."
+msgstr "To turn it on, install the Bacak Onay app on the phone, create the vault in the app (the phone needs a screen lock) and press the button below."
+
+msgid "Telefonu eşle ve aç"
+msgstr "Pair the phone and turn on"
+
+msgid "Başlatılamadı: {}"
+msgstr "Could not start: {}"
+
+msgid "QR hazırlanıyor…"
+msgstr "Preparing the QR…"
+
+msgid "QR oluşturulamadı (zaman aşımı). Yeniden deneyin."
+msgstr "Could not create the QR (timed out). Try again."
+
+msgid "Kod tutmadı ({}). Telefonun saati otomatik mi? Yeni kodu yazın."
+msgstr "The code didn't match ({}). Is the phone's clock automatic? Type the new code."
+
+msgid "✓ Etkin. Bir sonraki girişte paroladan sonra Bacak Onay kodu sorulacak."
+msgstr "✓ Active. The next login will ask for the Bacak Onay code after the password."
+
+msgid "Vazgeçildi; hiçbir şey değişmedi."
+msgstr "Cancelled; nothing has changed."
+
+msgid "3 hatalı deneme; hiçbir şey değişmedi. Yeniden deneyebilirsiniz."
+msgstr "3 failed attempts; nothing has changed. You can try again."
+
+msgid "Bu hesapta iki adımlı giriş zaten açık."
+msgstr "Two-step login is already on for this account."
+
+msgid "QR oluşturulamadı."
+msgstr "Could not create the QR."
+
+msgid "Emin misiniz? Kapatmak için yeniden dokunun"
+msgstr "Are you sure? Touch again to turn it off"
+
+msgid "İki adımlı giriş kapatıldı. Telefondaki kaydı da silebilirsiniz."
+msgstr "Two-step login was turned off. You can delete the entry on the phone too."
+
+msgid "İşlem yapılamadı: {}"
+msgstr "Could not do it: {}"
+
+msgid "Parola yanlış ya da bu hesap yönetici (sudo) yetkisine sahip değil."
+msgstr "The password is wrong or this account has no administrator (sudo) rights."
+
+msgid "G/Ç hatası: {}"
+msgstr "I/O error: {}"
+
+msgid "güvensiz kayıt: {}"
+msgstr "unsafe record: {}"
+
+msgid "bozuk kayıt: {}"
+msgstr "damaged record: {}"
+
+msgid "geçersiz kullanıcı adı"
+msgstr "invalid user name"
+
+msgid "{} izinleri {} (grup/diğerleri erişememeli)"
+msgstr "{} permissions {} (group/others must not have access)"
+
+msgid "{} dizin değil"
+msgstr "{} is not a directory"
+
+msgid "{} sembolik bağlantı"
+msgstr "{} is a symbolic link"
+
+msgid "{} normal dosya değil"
+msgstr "{} is not a regular file"
+
+msgid "anahtar=değer bekleniyordu"
+msgstr "key=value was expected"
+
+msgid "secret base32 değil"
+msgstr "the secret is not base32"
+
+msgid "secret 80 bitten kısa"
+msgstr "the secret is shorter than 80 bits"
+
+msgid "digits 6/8, period 15–300 olmalı"
+msgstr "digits must be 6/8, period 15–300"
+
+msgid "kullanıcı belirtin (ör. `sudo bacakonay kur ayse`)"
+msgstr "give a user name (e.g. `sudo bacakonay kur ayse`)"
+
+msgid "geçersiz kullanıcı adı: {}"
+msgstr "invalid user name: {}"
+
+msgid "sistemde böyle bir kullanıcı yok: {}"
+msgstr "there is no such user on the system: {}"
+
+msgid "geçersiz hane sayısı: {}"
+msgstr "invalid number of digits: {}"
+
+msgid "hane sayısı 6 ya da 8 olmalı"
+msgstr "the number of digits must be 6 or 8"
+
+msgid "{} zaten kayıtlı. Yeni anahtar eski telefon kaydını geçersiz kılar; emin iseniz `--zorla` ekleyin."
+msgstr "{} is already enrolled. A new key makes the old phone entry invalid; if you are sure, add `--zorla`."
+
+msgid "kod onayı için etkileşimli terminal gerekli"
+msgstr "confirming the code needs an interactive terminal"
+
+msgid "iptal edildi; hiçbir şey değiştirilmedi"
+msgstr "cancelled; nothing was changed"
+
+msgid "3 hatalı deneme; hiçbir şey değiştirilmedi"
+msgstr "3 failed attempts; nothing was changed"
+
+msgid "arayüz kipi yalnız `sudo` ile çalışır"
+msgstr "interface mode only works with `sudo`"
+
+msgid "{} kayıtlı değil"
+msgstr "{} is not enrolled"
+
+msgid "kod geçersiz (saat kayması ya da yanlış kayıt?)"
+msgstr "invalid code (clock drift or wrong entry?)"
+
+msgid "Bacak Onay"
+msgstr "Bacak Onay"
+
+msgid "İki adımlı giriş"
+msgstr "Two-step login"
+
+msgid "Giriş ekranında telefondaki kodu da soran iki adımlı doğrulamayı açın veya kapatın"
+msgstr "Turn on or off two-step verification, which also asks for the code on the phone at login"

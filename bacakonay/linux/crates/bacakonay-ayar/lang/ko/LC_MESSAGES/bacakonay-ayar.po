@@ -1,0 +1,189 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: ko\n"
+
+msgid "Sistem dili"
+msgstr "시스템 언어"
+
+msgid "Vazgeç"
+msgstr "취소"
+
+msgid "Sürüm {}"
+msgstr "버전 {}"
+
+msgid "Telefonla iki adımlı giriş ayarı."
+msgstr "휴대전화로 2단계 로그인."
+
+msgid "Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri."
+msgstr "자유 소프트웨어: GNU GPL 3.0 이상."
+
+msgid "Kapat"
+msgstr "닫기"
+
+msgid "Hakkında"
+msgstr "정보"
+
+msgid "İki adımlı giriş: giriş ekranında paroladan sonra telefonunuzdaki Bacak Onay uygulamasının ürettiği 6 haneli kod da sorulur. Parolanız ele geçse bile telefonunuz olmadan oturum açılamaz."
+msgstr "2단계 로그인: 로그인 화면에서 암호 다음에 휴대전화 Bacak Onay 앱의 6자리 코드도 묻습니다. 암호가 유출되어도 휴대전화 없이는 로그인할 수 없습니다."
+
+msgid "Ayarı görmek ve değiştirmek için yönetici parolanızı girin:"
+msgstr "설정을 보고 바꾸려면 관리자 암호를 입력하세요:"
+
+msgid "Devam"
+msgstr "계속"
+
+msgid "Telefonu eşle"
+msgstr "휴대전화 연결"
+
+msgid "1. Telefonda Bacak Onay'ı açın, + → QR tara ile soldaki kodu okutun."
+msgstr "1. 휴대전화에서 Bacak Onay를 열고 + → QR 스캔으로 왼쪽 코드를 스캔하세요."
+
+msgid "2. Uygulamada beliren kodu yazın:"
+msgstr "2. 앱에 표시된 코드를 입력하세요:"
+
+msgid "Onayla"
+msgstr "확인"
+
+msgid "Denetleniyor…"
+msgstr "확인하는 중…"
+
+msgid "İki adımlı giriş AÇIK"
+msgstr "2단계 로그인이 켜져 있습니다"
+
+msgid "Girişte paroladan sonra telefondaki kod sorulur. Yeni bir telefona geçtiyseniz yeniden eşleyin; eski telefondaki kayıt geçersiz olur."
+msgstr "암호 다음에 휴대전화의 코드를 묻습니다. 휴대전화를 바꿨다면 다시 연결하세요. 이전 휴대전화의 항목은 무효가 됩니다."
+
+msgid "Yeni telefonla yeniden eşle"
+msgstr "새 휴대전화 연결"
+
+msgid "İki adımlı girişi kapat"
+msgstr "2단계 로그인 끄기"
+
+msgid "İki adımlı giriş KAPALI"
+msgstr "2단계 로그인이 꺼져 있습니다"
+
+msgid "Açmak için telefona Bacak Onay uygulamasını kurun, uygulamada kasayı oluşturun (telefonda ekran kilidi olmalı) ve aşağıdaki düğmeye basın."
+msgstr "켜려면 휴대전화에 Bacak Onay 앱을 설치하고 앱에서 보관함을 만든 뒤(휴대전화에 화면 잠금 필요) 아래 단추를 누르세요."
+
+msgid "Telefonu eşle ve aç"
+msgstr "휴대전화를 연결하고 켜기"
+
+msgid "Başlatılamadı: {}"
+msgstr "시작하지 못했습니다: {}"
+
+msgid "QR hazırlanıyor…"
+msgstr "QR을 준비하는 중…"
+
+msgid "QR oluşturulamadı (zaman aşımı). Yeniden deneyin."
+msgstr "QR을 만들지 못했습니다(시간 초과). 다시 시도하세요."
+
+msgid "Kod tutmadı ({}). Telefonun saati otomatik mi? Yeni kodu yazın."
+msgstr "코드가 맞지 않습니다({}). 휴대전화 시간이 자동으로 설정됩니까? 새 코드를 입력하세요."
+
+msgid "✓ Etkin. Bir sonraki girişte paroladan sonra Bacak Onay kodu sorulacak."
+msgstr "✓ 켜졌습니다. 다음 로그인부터 암호 다음에 Bacak Onay 코드를 묻습니다."
+
+msgid "Vazgeçildi; hiçbir şey değişmedi."
+msgstr "취소했습니다. 바뀐 것이 없습니다."
+
+msgid "3 hatalı deneme; hiçbir şey değişmedi. Yeniden deneyebilirsiniz."
+msgstr "3회 실패했습니다. 바뀐 것이 없습니다. 다시 시도할 수 있습니다."
+
+msgid "Bu hesapta iki adımlı giriş zaten açık."
+msgstr "이 계정은 이미 2단계 로그인이 켜져 있습니다."
+
+msgid "QR oluşturulamadı."
+msgstr "QR을 만들지 못했습니다."
+
+msgid "Emin misiniz? Kapatmak için yeniden dokunun"
+msgstr "정말입니까? 끄려면 다시 누르세요"
+
+msgid "İki adımlı giriş kapatıldı. Telefondaki kaydı da silebilirsiniz."
+msgstr "2단계 로그인을 껐습니다. 휴대전화의 항목도 삭제할 수 있습니다."
+
+msgid "İşlem yapılamadı: {}"
+msgstr "작업하지 못했습니다: {}"
+
+msgid "Parola yanlış ya da bu hesap yönetici (sudo) yetkisine sahip değil."
+msgstr "암호가 틀렸거나 이 계정에 관리자(sudo) 권한이 없습니다."
+
+msgid "G/Ç hatası: {}"
+msgstr "입출력 오류: {}"
+
+msgid "güvensiz kayıt: {}"
+msgstr "안전하지 않은 항목: {}"
+
+msgid "bozuk kayıt: {}"
+msgstr "손상된 항목: {}"
+
+msgid "geçersiz kullanıcı adı"
+msgstr "잘못된 사용자 이름"
+
+msgid "{} izinleri {} (grup/diğerleri erişememeli)"
+msgstr "{} 권한 {}(그룹/기타 사용자는 접근할 수 없어야 함)"
+
+msgid "{} dizin değil"
+msgstr "{}은(는) 디렉터리가 아닙니다"
+
+msgid "{} sembolik bağlantı"
+msgstr "{}은(는) 심볼릭 링크입니다"
+
+msgid "{} normal dosya değil"
+msgstr "{}은(는) 일반 파일이 아닙니다"
+
+msgid "anahtar=değer bekleniyordu"
+msgstr "키=값 형식이어야 합니다"
+
+msgid "secret base32 değil"
+msgstr "secret이 base32가 아닙니다"
+
+msgid "secret 80 bitten kısa"
+msgstr "secret이 80비트보다 짧습니다"
+
+msgid "digits 6/8, period 15–300 olmalı"
+msgstr "digits는 6/8, period는 15~300이어야 합니다"
+
+msgid "kullanıcı belirtin (ör. `sudo bacakonay kur ayse`)"
+msgstr "사용자를 지정하세요(예: `sudo bacakonay kur ayse`)"
+
+msgid "geçersiz kullanıcı adı: {}"
+msgstr "잘못된 사용자 이름: {}"
+
+msgid "sistemde böyle bir kullanıcı yok: {}"
+msgstr "시스템에 없는 사용자입니다: {}"
+
+msgid "geçersiz hane sayısı: {}"
+msgstr "잘못된 자릿수: {}"
+
+msgid "hane sayısı 6 ya da 8 olmalı"
+msgstr "자릿수는 6 또는 8이어야 합니다"
+
+msgid "{} zaten kayıtlı. Yeni anahtar eski telefon kaydını geçersiz kılar; emin iseniz `--zorla` ekleyin."
+msgstr "{}은(는) 이미 등록되어 있습니다. 새 키를 만들면 이전 휴대전화 항목이 무효가 됩니다. 확실하면 `--zorla`를 추가하세요."
+
+msgid "kod onayı için etkileşimli terminal gerekli"
+msgstr "코드를 확인하려면 대화형 터미널이 필요합니다"
+
+msgid "iptal edildi; hiçbir şey değiştirilmedi"
+msgstr "취소했습니다. 바뀐 것이 없습니다"
+
+msgid "3 hatalı deneme; hiçbir şey değiştirilmedi"
+msgstr "3회 실패했습니다. 바뀐 것이 없습니다"
+
+msgid "arayüz kipi yalnız `sudo` ile çalışır"
+msgstr "인터페이스 모드는 `sudo`로만 동작합니다"
+
+msgid "{} kayıtlı değil"
+msgstr "{}은(는) 등록되어 있지 않습니다"
+
+msgid "kod geçersiz (saat kayması ya da yanlış kayıt?)"
+msgstr "잘못된 코드(시계 오차 또는 다른 항목?)"
+
+msgid "Bacak Onay"
+msgstr "Bacak Onay"
+
+msgid "İki adımlı giriş"
+msgstr "2단계 로그인"
+
+msgid "Giriş ekranında telefondaki kodu da soran iki adımlı doğrulamayı açın veya kapatın"
+msgstr "로그인할 때 휴대전화의 코드도 묻는 2단계 인증을 켜거나 끕니다"

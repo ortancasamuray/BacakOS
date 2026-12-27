@@ -1,0 +1,189 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: fr\n"
+
+msgid "Sistem dili"
+msgstr "Langue du système"
+
+msgid "Vazgeç"
+msgstr "Annuler"
+
+msgid "Sürüm {}"
+msgstr "Version {}"
+
+msgid "Telefonla iki adımlı giriş ayarı."
+msgstr "Connexion en deux étapes avec le téléphone."
+
+msgid "Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri."
+msgstr "Logiciel libre sous licence GNU GPL 3.0 ou ultérieure."
+
+msgid "Kapat"
+msgstr "Fermer"
+
+msgid "Hakkında"
+msgstr "À propos"
+
+msgid "İki adımlı giriş: giriş ekranında paroladan sonra telefonunuzdaki Bacak Onay uygulamasının ürettiği 6 haneli kod da sorulur. Parolanız ele geçse bile telefonunuz olmadan oturum açılamaz."
+msgstr "Connexion en deux étapes : après le mot de passe, l'écran de connexion demande aussi le code à 6 chiffres de l'application Bacak Onay de votre téléphone. Même si votre mot de passe est volé, personne ne peut se connecter sans votre téléphone."
+
+msgid "Ayarı görmek ve değiştirmek için yönetici parolanızı girin:"
+msgstr "Saisissez votre mot de passe d'administrateur pour voir et modifier le réglage :"
+
+msgid "Devam"
+msgstr "Continuer"
+
+msgid "Telefonu eşle"
+msgstr "Associer le téléphone"
+
+msgid "1. Telefonda Bacak Onay'ı açın, + → QR tara ile soldaki kodu okutun."
+msgstr "1. Ouvrez Bacak Onay sur le téléphone et scannez le code de gauche avec + → Scanner un QR."
+
+msgid "2. Uygulamada beliren kodu yazın:"
+msgstr "2. Saisissez le code affiché dans l'application :"
+
+msgid "Onayla"
+msgstr "Confirmer"
+
+msgid "Denetleniyor…"
+msgstr "Vérification…"
+
+msgid "İki adımlı giriş AÇIK"
+msgstr "La connexion en deux étapes est ACTIVÉE"
+
+msgid "Girişte paroladan sonra telefondaki kod sorulur. Yeni bir telefona geçtiyseniz yeniden eşleyin; eski telefondaki kayıt geçersiz olur."
+msgstr "Après le mot de passe, le code du téléphone est demandé. Si vous avez changé de téléphone, associez-le à nouveau ; l'entrée de l'ancien ne sera plus valable."
+
+msgid "Yeni telefonla yeniden eşle"
+msgstr "Associer un nouveau téléphone"
+
+msgid "İki adımlı girişi kapat"
+msgstr "Désactiver la connexion en deux étapes"
+
+msgid "İki adımlı giriş KAPALI"
+msgstr "La connexion en deux étapes est DÉSACTIVÉE"
+
+msgid "Açmak için telefona Bacak Onay uygulamasını kurun, uygulamada kasayı oluşturun (telefonda ekran kilidi olmalı) ve aşağıdaki düğmeye basın."
+msgstr "Pour l'activer, installez l'application Bacak Onay sur le téléphone, créez-y le coffre (le téléphone doit avoir un verrouillage d'écran) et appuyez sur le bouton ci-dessous."
+
+msgid "Telefonu eşle ve aç"
+msgstr "Associer le téléphone et activer"
+
+msgid "Başlatılamadı: {}"
+msgstr "Démarrage impossible : {}"
+
+msgid "QR hazırlanıyor…"
+msgstr "Préparation du QR…"
+
+msgid "QR oluşturulamadı (zaman aşımı). Yeniden deneyin."
+msgstr "Impossible de créer le QR (délai dépassé). Réessayez."
+
+msgid "Kod tutmadı ({}). Telefonun saati otomatik mi? Yeni kodu yazın."
+msgstr "Le code ne correspond pas ({}). L'heure du téléphone est-elle automatique ? Saisissez le nouveau code."
+
+msgid "✓ Etkin. Bir sonraki girişte paroladan sonra Bacak Onay kodu sorulacak."
+msgstr "✓ Activé. À la prochaine connexion, le code Bacak Onay sera demandé après le mot de passe."
+
+msgid "Vazgeçildi; hiçbir şey değişmedi."
+msgstr "Annulé ; rien n'a changé."
+
+msgid "3 hatalı deneme; hiçbir şey değişmedi. Yeniden deneyebilirsiniz."
+msgstr "3 essais erronés ; rien n'a changé. Vous pouvez réessayer."
+
+msgid "Bu hesapta iki adımlı giriş zaten açık."
+msgstr "La connexion en deux étapes est déjà activée pour ce compte."
+
+msgid "QR oluşturulamadı."
+msgstr "Impossible de créer le QR."
+
+msgid "Emin misiniz? Kapatmak için yeniden dokunun"
+msgstr "Êtes-vous sûr ? Touchez à nouveau pour désactiver"
+
+msgid "İki adımlı giriş kapatıldı. Telefondaki kaydı da silebilirsiniz."
+msgstr "Connexion en deux étapes désactivée. Vous pouvez aussi supprimer l'entrée du téléphone."
+
+msgid "İşlem yapılamadı: {}"
+msgstr "Opération impossible : {}"
+
+msgid "Parola yanlış ya da bu hesap yönetici (sudo) yetkisine sahip değil."
+msgstr "Le mot de passe est erroné ou ce compte n'a pas les droits d'administrateur (sudo)."
+
+msgid "G/Ç hatası: {}"
+msgstr "Erreur d'E/S : {}"
+
+msgid "güvensiz kayıt: {}"
+msgstr "enregistrement non sûr : {}"
+
+msgid "bozuk kayıt: {}"
+msgstr "enregistrement endommagé : {}"
+
+msgid "geçersiz kullanıcı adı"
+msgstr "nom d'utilisateur non valide"
+
+msgid "{} izinleri {} (grup/diğerleri erişememeli)"
+msgstr "{} : droits {} (le groupe et les autres ne doivent pas y accéder)"
+
+msgid "{} dizin değil"
+msgstr "{} n'est pas un dossier"
+
+msgid "{} sembolik bağlantı"
+msgstr "{} est un lien symbolique"
+
+msgid "{} normal dosya değil"
+msgstr "{} n'est pas un fichier ordinaire"
+
+msgid "anahtar=değer bekleniyordu"
+msgstr "clé=valeur attendu"
+
+msgid "secret base32 değil"
+msgstr "secret n'est pas en base32"
+
+msgid "secret 80 bitten kısa"
+msgstr "secret fait moins de 80 bits"
+
+msgid "digits 6/8, period 15–300 olmalı"
+msgstr "digits doit valoir 6/8, period 15 à 300"
+
+msgid "kullanıcı belirtin (ör. `sudo bacakonay kur ayse`)"
+msgstr "indiquez l'utilisateur (p. ex. `sudo bacakonay kur ayse`)"
+
+msgid "geçersiz kullanıcı adı: {}"
+msgstr "nom d'utilisateur non valide : {}"
+
+msgid "sistemde böyle bir kullanıcı yok: {}"
+msgstr "cet utilisateur n'existe pas sur le système : {}"
+
+msgid "geçersiz hane sayısı: {}"
+msgstr "nombre de chiffres non valide : {}"
+
+msgid "hane sayısı 6 ya da 8 olmalı"
+msgstr "le nombre de chiffres doit être 6 ou 8"
+
+msgid "{} zaten kayıtlı. Yeni anahtar eski telefon kaydını geçersiz kılar; emin iseniz `--zorla` ekleyin."
+msgstr "{} est déjà inscrit. Une nouvelle clé annule l'ancienne entrée du téléphone ; si vous êtes sûr, ajoutez `--zorla`."
+
+msgid "kod onayı için etkileşimli terminal gerekli"
+msgstr "un terminal interactif est nécessaire pour confirmer le code"
+
+msgid "iptal edildi; hiçbir şey değiştirilmedi"
+msgstr "annulé ; rien n'a été modifié"
+
+msgid "3 hatalı deneme; hiçbir şey değiştirilmedi"
+msgstr "3 essais erronés ; rien n'a été modifié"
+
+msgid "arayüz kipi yalnız `sudo` ile çalışır"
+msgstr "le mode interface ne fonctionne qu'avec `sudo`"
+
+msgid "{} kayıtlı değil"
+msgstr "{} n'est pas inscrit"
+
+msgid "kod geçersiz (saat kayması ya da yanlış kayıt?)"
+msgstr "code non valide (horloge décalée ou mauvaise entrée ?)"
+
+msgid "Bacak Onay"
+msgstr "Bacak Onay"
+
+msgid "İki adımlı giriş"
+msgstr "Connexion en deux étapes"
+
+msgid "Giriş ekranında telefondaki kodu da soran iki adımlı doğrulamayı açın veya kapatın"
+msgstr "Activer ou désactiver la vérification en deux étapes, qui demande aussi le code du téléphone à la connexion"

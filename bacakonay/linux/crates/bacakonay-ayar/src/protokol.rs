@@ -3,6 +3,8 @@
 //! `bacakonay-cli/src/main.rs`).
 
 /// Whether two-step login is on for the logged-in user.
+use bacak_dil::{cozumle, tr, trf};
+
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Durum {
     Acik,
@@ -55,8 +57,8 @@ pub fn durum(cikti: &str) -> Option<Durum> {
 /// English and not worth showing).
 pub fn hata(cikti: &str) -> String {
     match cikti.lines().find_map(|l| l.strip_prefix("bacakonay: ")) {
-        Some(m) => format!("İşlem yapılamadı: {m}"),
-        None => "Parola yanlış ya da bu hesap yönetici (sudo) yetkisine sahip değil.".into(),
+        Some(m) => trf("İşlem yapılamadı: {}", &[&cozumle(m)]),
+        None => tr("Parola yanlış ya da bu hesap yönetici (sudo) yetkisine sahip değil.").into(),
     }
 }
 

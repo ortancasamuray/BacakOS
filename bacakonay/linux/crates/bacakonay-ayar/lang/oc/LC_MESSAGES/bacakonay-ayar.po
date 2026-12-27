@@ -1,0 +1,189 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: oc\n"
+
+msgid "Sistem dili"
+msgstr "Lenga del sistèma"
+
+msgid "Vazgeç"
+msgstr "Anullar"
+
+msgid "Sürüm {}"
+msgstr "Version {}"
+
+msgid "Telefonla iki adımlı giriş ayarı."
+msgstr "Connexion en doas etapas amb lo telefòn."
+
+msgid "Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri."
+msgstr "Logicial liure jos licéncia GNU GPL 3.0 o posteriora."
+
+msgid "Kapat"
+msgstr "Tampar"
+
+msgid "Hakkında"
+msgstr "A prepaus"
+
+msgid "İki adımlı giriş: giriş ekranında paroladan sonra telefonunuzdaki Bacak Onay uygulamasının ürettiği 6 haneli kod da sorulur. Parolanız ele geçse bile telefonunuz olmadan oturum açılamaz."
+msgstr "Connexion en doas etapas : aprèp lo senhal, l'ecran de connexion demanda tanben lo còdi de 6 chifras de l'aplicacion Bacak Onay de vòstre telefòn. Quitament se vos raubon lo senhal, degun pòt pas dintrar sens vòstre telefòn."
+
+msgid "Ayarı görmek ve değiştirmek için yönetici parolanızı girin:"
+msgstr "Picatz vòstre senhal d'administrator per veire e cambiar lo paramètre :"
+
+msgid "Devam"
+msgstr "Contunhar"
+
+msgid "Telefonu eşle"
+msgstr "Ligar lo telefòn"
+
+msgid "1. Telefonda Bacak Onay'ı açın, + → QR tara ile soldaki kodu okutun."
+msgstr "1. Dobrissètz Bacak Onay sul telefòn e numerizatz lo còdi d'esquèrra amb + → Numerizar QR."
+
+msgid "2. Uygulamada beliren kodu yazın:"
+msgstr "2. Picatz lo còdi afichat dins l'aplicacion :"
+
+msgid "Onayla"
+msgstr "Confirmar"
+
+msgid "Denetleniyor…"
+msgstr "Verificacion…"
+
+msgid "İki adımlı giriş AÇIK"
+msgstr "La connexion en doas etapas es ACTIVADA"
+
+msgid "Girişte paroladan sonra telefondaki kod sorulur. Yeni bir telefona geçtiyseniz yeniden eşleyin; eski telefondaki kayıt geçersiz olur."
+msgstr "Aprèp lo senhal, lo còdi del telefòn es demandat. S'avètz un telefòn novèl, ligatz-lo tornamai ; l'enregistrament de l'ancian valdrà pas pus."
+
+msgid "Yeni telefonla yeniden eşle"
+msgstr "Ligar un telefòn novèl"
+
+msgid "İki adımlı girişi kapat"
+msgstr "Desactivar la connexion en doas etapas"
+
+msgid "İki adımlı giriş KAPALI"
+msgstr "La connexion en doas etapas es DESACTIVADA"
+
+msgid "Açmak için telefona Bacak Onay uygulamasını kurun, uygulamada kasayı oluşturun (telefonda ekran kilidi olmalı) ve aşağıdaki düğmeye basın."
+msgstr "Per l'activar, installatz l'aplicacion Bacak Onay sul telefòn, creatz-i lo còfre (cal que lo telefòn aja un verrolhatge d'ecran) e quichatz lo boton çai jos."
+
+msgid "Telefonu eşle ve aç"
+msgstr "Ligar lo telefòn e activar"
+
+msgid "Başlatılamadı: {}"
+msgstr "Impossible d'aviar : {}"
+
+msgid "QR hazırlanıyor…"
+msgstr "Preparacion del QR…"
+
+msgid "QR oluşturulamadı (zaman aşımı). Yeniden deneyin."
+msgstr "Impossible de crear lo QR (relambi despassat). Tornatz ensajar."
+
+msgid "Kod tutmadı ({}). Telefonun saati otomatik mi? Yeni kodu yazın."
+msgstr "Lo còdi correspond pas ({}). L'ora del telefòn es automatica ? Picatz lo còdi novèl."
+
+msgid "✓ Etkin. Bir sonraki girişte paroladan sonra Bacak Onay kodu sorulacak."
+msgstr "✓ Activat. A la connexion venenta, lo còdi de Bacak Onay serà demandat aprèp lo senhal."
+
+msgid "Vazgeçildi; hiçbir şey değişmedi."
+msgstr "Anullat ; res a pas cambiat."
+
+msgid "3 hatalı deneme; hiçbir şey değişmedi. Yeniden deneyebilirsiniz."
+msgstr "3 ensages falses ; res a pas cambiat. Podètz tornar ensajar."
+
+msgid "Bu hesapta iki adımlı giriş zaten açık."
+msgstr "La connexion en doas etapas es ja activada per aqueste compte."
+
+msgid "QR oluşturulamadı."
+msgstr "Impossible de crear lo QR."
+
+msgid "Emin misiniz? Kapatmak için yeniden dokunun"
+msgstr "Sètz segur ? Tocatz tornamai per desactivar"
+
+msgid "İki adımlı giriş kapatıldı. Telefondaki kaydı da silebilirsiniz."
+msgstr "Connexion en doas etapas desactivada. Podètz tanben suprimir l'enregistrament del telefòn."
+
+msgid "İşlem yapılamadı: {}"
+msgstr "Impossible : {}"
+
+msgid "Parola yanlış ya da bu hesap yönetici (sudo) yetkisine sahip değil."
+msgstr "Lo senhal es fals o aqueste compte a pas los dreches d'administrator (sudo)."
+
+msgid "G/Ç hatası: {}"
+msgstr "Error d'E/S : {}"
+
+msgid "güvensiz kayıt: {}"
+msgstr "enregistrament pas segur : {}"
+
+msgid "bozuk kayıt: {}"
+msgstr "enregistrament damatjat : {}"
+
+msgid "geçersiz kullanıcı adı"
+msgstr "nom d'utilizaire invalid"
+
+msgid "{} izinleri {} (grup/diğerleri erişememeli)"
+msgstr "{} : dreches {} (lo grop e los autres devon pas i aver accès)"
+
+msgid "{} dizin değil"
+msgstr "{} es pas un repertòri"
+
+msgid "{} sembolik bağlantı"
+msgstr "{} es un ligam simbolic"
+
+msgid "{} normal dosya değil"
+msgstr "{} es pas un fichièr ordinari"
+
+msgid "anahtar=değer bekleniyordu"
+msgstr "clau=valor esperat"
+
+msgid "secret base32 değil"
+msgstr "secret es pas en base32"
+
+msgid "secret 80 bitten kısa"
+msgstr "secret fa mens de 80 bits"
+
+msgid "digits 6/8, period 15–300 olmalı"
+msgstr "digits deu èsser 6/8 e period 15–300"
+
+msgid "kullanıcı belirtin (ör. `sudo bacakonay kur ayse`)"
+msgstr "indicatz l'utilizaire (p. ex. `sudo bacakonay kur ayse`)"
+
+msgid "geçersiz kullanıcı adı: {}"
+msgstr "nom d'utilizaire invalid : {}"
+
+msgid "sistemde böyle bir kullanıcı yok: {}"
+msgstr "aqueste utilizaire existís pas dins lo sistèma : {}"
+
+msgid "geçersiz hane sayısı: {}"
+msgstr "nombre de chifras invalid : {}"
+
+msgid "hane sayısı 6 ya da 8 olmalı"
+msgstr "lo nombre de chifras deu èsser 6 o 8"
+
+msgid "{} zaten kayıtlı. Yeni anahtar eski telefon kaydını geçersiz kılar; emin iseniz `--zorla` ekleyin."
+msgstr "{} es ja enregistrat. Una clau novèla anulla l'enregistrament de l'ancian telefòn ; se ne sètz segur, apondètz `--zorla`."
+
+msgid "kod onayı için etkileşimli terminal gerekli"
+msgstr "cal un terminal interactiu per confirmar lo còdi"
+
+msgid "iptal edildi; hiçbir şey değiştirilmedi"
+msgstr "anullat ; res a pas cambiat"
+
+msgid "3 hatalı deneme; hiçbir şey değiştirilmedi"
+msgstr "3 ensages falses ; res a pas cambiat"
+
+msgid "arayüz kipi yalnız `sudo` ile çalışır"
+msgstr "lo mòde interfàcia fonciona sonque amb `sudo`"
+
+msgid "{} kayıtlı değil"
+msgstr "{} es pas enregistrat"
+
+msgid "kod geçersiz (saat kayması ya da yanlış kayıt?)"
+msgstr "còdi invalid (relòtge desreglat o marrit enregistrament ?)"
+
+msgid "Bacak Onay"
+msgstr "Bacak Onay"
+
+msgid "İki adımlı giriş"
+msgstr "Connexion en doas etapas"
+
+msgid "Giriş ekranında telefondaki kodu da soran iki adımlı doğrulamayı açın veya kapatın"
+msgstr "Activatz o desactivatz la verificacion en doas etapas, que demanda tanben lo còdi del telefòn a la connexion"
