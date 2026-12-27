@@ -30,6 +30,39 @@ Kısa ve öğrencinin anlayacağı dilde yaz; her satır tek bir adım olsun, sa
 aynı şeyi tekrarlama. \
 Görüntüde okuyamadığın bir yer varsa uydurma, bunu açıkça söyle.";
 
+/// İstemde geçecek dil adı; Türkçe ve bilinmeyen kod için `None`.
+pub fn dil_adi(kod: &str) -> Option<&'static str> {
+    Some(match kod {
+        "en" => "İngilizce (English)",
+        "ar" => "Arapça (العربية)",
+        "ca" => "Katalanca (Català)",
+        "cs" => "Çekçe (Čeština)",
+        "de" => "Almanca (Deutsch)",
+        "es" => "İspanyolca (Español)",
+        "eu" => "Baskça (Euskara)",
+        "fr" => "Fransızca (Français)",
+        "gl" => "Galiçyaca (Galego)",
+        "hi" => "Hintçe (हिन्दी)",
+        "hu" => "Macarca (Magyar)",
+        "it" => "İtalyanca (Italiano)",
+        "kn" => "Kannada (ಕನ್ನಡ)",
+        "ko" => "Korece (한국어)",
+        "ml" => "Malayalam (മലയാളം)",
+        "nl" => "Felemenkçe (Nederlands)",
+        "oc" => "Oksitanca (Occitan)",
+        "pl" => "Lehçe (Polski)",
+        "pt" => "Portekizce (Português)",
+        "ro" => "Rumence (Română)",
+        "ru" => "Rusça (Русский)",
+        "sv" => "İsveççe (Svenska)",
+        "uk" => "Ukraynaca (Українська)",
+        "vi" => "Vietnamca (Tiếng Việt)",
+        "zh_CN" => "Basitleştirilmiş Çince (简体中文)",
+        "zh_TW" => "Geleneksel Çince (繁體中文)",
+        _ => return None,
+    })
+}
+
 impl Kip {
     fn istem(self) -> &'static str {
         match self {
@@ -100,16 +133,21 @@ impl Model {
         self.hazir.load(Ordering::Relaxed)
     }
 
-    pub fn sor(&self, png: &[u8], kip: Kip) -> Result<String, String> {
+    pub fn sor(&self, png: &[u8], kip: Kip, dil: Option<&str>) -> Result<String, String> {
         if !self.hazir() {
             return Err("model henüz yüklenmedi".into());
         }
+        // Son söz isteğindir: dil, Türkçe istemin ardından söylenir.
+        let istem = match dil {
+            Some(d) => format!("{}\n\nÖNEMLİ: Yanıtın tamamını Türkçe değil, şu dilde yaz: {d}.", kip.istem()),
+            None => kip.istem().to_string(),
+        };
         let istek = json!({
             "messages": [
                 {"role": "system", "content": SISTEM},
                 {"role": "user", "content": [
                     {"type": "image_url", "image_url": {"url": format!("data:image/png;base64,{}", base64(png))}},
-                    {"type": "text", "text": kip.istem()},
+                    {"type": "text", "text": istem},
                 ]},
             ],
             "temperature": 0.2,

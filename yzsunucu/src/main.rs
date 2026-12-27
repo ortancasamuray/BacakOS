@@ -84,12 +84,14 @@ fn isle(mut akis: TcpStream, model: &model::Model, bekleyen: &AtomicUsize, metin
                 Some("ipucu") => model::Kip::Ipucu,
                 Some(_) => return yanit(&mut akis, 400, "Bilinmeyen kip."),
             };
+            // Tahtanın dili (?dil=de); bilinmeyen kod Türkçe sayılır.
+            let dil = istek.sorgu("dil").and_then(|k| model::dil_adi(&k));
             if bekleyen.fetch_add(1, Ordering::SeqCst) >= MAX_BEKLEYEN {
                 bekleyen.fetch_sub(1, Ordering::SeqCst);
                 return yanit(&mut akis, 503, "Sunucu şu an meşgul, biraz sonra yeniden deneyin.");
             }
             let basla = Instant::now();
-            let sonuc = model.sor(&istek.govde, kip);
+            let sonuc = model.sor(&istek.govde, kip, dil);
             bekleyen.fetch_sub(1, Ordering::SeqCst);
             match sonuc {
                 Ok(cevap) => {
