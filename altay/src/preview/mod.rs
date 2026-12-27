@@ -354,14 +354,17 @@ fn render_video_backends(video: &Path, out_png: &Path) -> bool {
     {
         return true;
     }
-    // 2) ffmpeg: grab one frame a few seconds in, scaled to 512px wide.
-    quiet(
-        Command::new("ffmpeg")
-            .args(["-y", "-ss", "00:00:02", "-i"])
-            .arg(video)
-            .args(["-frames:v", "1", "-vf", "scale=512:-2"])
-            .arg(out_png),
-    ) && out_png.exists()
+    // 2) ffmpeg: grab one frame a few seconds in, scaled to 512px wide. Seeking
+    //    past the end of a shorter video writes nothing: take its first frame.
+    ["2", "0"].iter().any(|start| {
+        quiet(
+            Command::new("ffmpeg")
+                .args(["-y", "-ss", start, "-i"])
+                .arg(video)
+                .args(["-frames:v", "1", "-vf", "scale=512:-2"])
+                .arg(out_png),
+        ) && out_png.exists()
+    })
 }
 
 /// Try each available PDF renderer in preference order. Returns true on success.
