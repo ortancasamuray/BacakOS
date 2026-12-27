@@ -1,0 +1,114 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "Hakkında"
+msgstr "About"
+
+msgid "Bacak Belge Görüntüleyici"
+msgstr "Bacak Document Viewer"
+
+msgid "{} — Bacak Belge"
+msgstr "{} — Bacak Belge"
+
+msgid "Yükleniyor…"
+msgstr "Loading…"
+
+msgid "Bu belge parolayla korunuyor."
+msgstr "This document is protected with a password."
+
+msgid "Belge parolası"
+msgstr "Document password"
+
+msgid "Aç"
+msgstr "Open"
+
+msgid "Dosya yöneticisini aç"
+msgstr "Open the file manager"
+
+msgid "Genişliğe sığdır"
+msgstr "Fit width"
+
+msgid "Sayfaya sığdır"
+msgstr "Fit page"
+
+msgid "Kalem"
+msgstr "Pen"
+
+msgid "Fosforlu"
+msgstr "Highlighter"
+
+msgid "Geri al"
+msgstr "Undo"
+
+msgid "Notları sil"
+msgstr "Delete notes"
+
+msgid "Açık"
+msgstr "Light"
+
+msgid "Koyu"
+msgstr "Dark"
+
+msgid "Bacak Belge"
+msgstr "Bacak Belge"
+
+msgid "Sürüm {}"
+msgstr "Version {}"
+
+msgid "PDF, EPUB ve resim görüntüleyici."
+msgstr "PDF, EPUB and picture viewer."
+
+msgid "Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri."
+msgstr "Free software, released under the GNU GPL 3.0 or later."
+
+msgid "Kapat"
+msgstr "Close"
+
+msgid "Açık belge yok. PDF, EPUB ya da resim dosyasını dosya yöneticisinde açın."
+msgstr "No document is open. Open a PDF, EPUB or picture file from the file manager."
+
+msgid "Bu dosya türü açılamıyor: {}"
+msgstr "This file type can't be opened: {}"
+
+msgid "beklenmeyen renk biçimi"
+msgstr "unexpected colour format"
+
+msgid "dosya yolu UTF-8 değil"
+msgstr "the file path is not UTF-8"
+
+msgid "PDF açılamadı: dosya bozuk ya da PDF değil.\n\n({})"
+msgstr "Could not open the PDF: the file is damaged or not a PDF.\n\n({})"
+
+msgid "Sayfa {} gösterilemedi: {}"
+msgstr "Could not show page {}: {}"
+
+msgid "PDF okunamadı: {}"
+msgstr "Could not read the PDF: {}"
+
+msgid "Belgede gösterilecek sayfa yok."
+msgstr "There are no pages to show in the document."
+
+msgid "Parola yanlış."
+msgstr "Wrong password."
+
+msgid "Resim açılamadı: {}   {}/{}"
+msgstr "Could not open the picture: {}   {}/{}"
+
+msgid "EPUB açılamadı: dosya bozuk ya da EPUB değil.\n\n({})"
+msgstr "Could not open the EPUB: the file is damaged or not an EPUB.\n\n({})"
+
+msgid "Kitapta okunacak bölüm yok."
+msgstr "There are no chapters to read in the book."
+
+msgid "(Bu bölüm okunamadı.)"
+msgstr "(This chapter could not be read.)"
+
+msgid "Bölüm {}/{}"
+msgstr "Chapter {}/{}"
+
+msgid "Genişlik"
+msgstr "Width"
+
+msgid "Sistem dili"
+msgstr "System language"

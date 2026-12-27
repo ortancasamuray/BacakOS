@@ -2,10 +2,12 @@
 //! EPUB (as text) and pictures, with pen/highlighter notes on PDF pages and
 //! pictures.
 
+mod diller;
 mod cizim;
 mod metin;
 mod yerlesim;
 
+use bacak_sdk::dil::{tr, trf};
 use anyhow::{anyhow, bail, Context, Result};
 use slint::{Color, ComponentHandle, Image, Model, Rgba8Pixel, SharedPixelBuffer, VecModel};
 use std::cell::{Cell, RefCell};
@@ -44,7 +46,10 @@ const KALEM: (f32, u8) = (4.0, 235);
 const FOSFORLU: (f32, u8) = (24.0, 100);
 
 fn main() -> Result<()> {
+    bacak_sdk::dil::baslat(diller::KATALOGLAR);
     let ui = AppWindow::new()?;
+    bacak_sdk_slint::tema_bagla!(ui, BacakTema);
+    bacak_sdk_slint::dil_bagla!(ui, BacakDil, |_ui: AppWindow| {});
     // The EPUB reading mode follows the desktop's dark mode (BacakOsSDK);
     // its button switches it for this window only.
     ui.set_dark_mode(bacak_sdk::Gorunum::load().koyu);
@@ -55,7 +60,7 @@ fn main() -> Result<()> {
     // Dock/menu launches pass no file: still show a window, never exit.
     let Some(arg) = std::env::args_os().nth(1).map(PathBuf::from) else {
         ui.set_mode("bos".into());
-        ui.set_status("Açık belge yok. PDF, EPUB ya da resim dosyasını dosya yöneticisinde açın.".into());
+        ui.set_status(tr("Açık belge yok. PDF, EPUB ya da resim dosyasını dosya yöneticisinde açın.").into());
         ui.run()?;
         return Ok(());
     };
@@ -66,7 +71,7 @@ fn main() -> Result<()> {
         Some(Tur::Pdf) => pdf_ac(&ui, path),
         Some(Tur::Epub) => epub_ac(&ui, &path),
         Some(Tur::Resim) => resim_ac(&ui, path),
-        None => Err(anyhow!("Bu dosya türü açılamıyor: {}", dosya_adi(&path))),
+        None => Err(anyhow!(trf("Bu dosya türü açılamıyor: {}", &[&dosya_adi(&path)]))),
     };
     if let Err(e) = sonuc {
         hata_goster(&ui, &e);
@@ -337,7 +342,7 @@ fn pdf_ciz(doc: &mupdf::Document, i: i32, zoom: f32, olcek: f32) -> Result<Image
     let px = page.to_pixmap(&mupdf::Matrix::new_scale(s, s), &mupdf::Colorspace::device_rgb(), 0.0, true)?;
     let (w, h, n) = (px.width(), px.height(), px.n() as usize);
     if n < 3 {
-        bail!("beklenmeyen renk biçimi");
+        bail!(tr("beklenmeyen renk biçimi"));
     }
     let mut buf = SharedPixelBuffer::<Rgba8Pixel>::new(w, h);
     for (d, s) in buf.make_mut_slice().iter_mut().zip(px.samples().chunks_exact(n)) {
@@ -347,9 +352,9 @@ fn pdf_ciz(doc: &mupdf::Document, i: i32, zoom: f32, olcek: f32) -> Result<Image
 }
 
 fn pdf_ac(ui: &AppWindow, path: PathBuf) -> Result<()> {
-    let yol = path.to_str().context("dosya yolu UTF-8 değil")?;
+    let yol = path.to_str().context(tr("dosya yolu UTF-8 değil"))?;
     let doc = mupdf::Document::open(yol)
-        .map_err(|e| anyhow!("PDF açılamadı: dosya bozuk ya da PDF değil.\n\n({e})"))?;
+        .map_err(|e| anyhow!(trf("PDF açılamadı: dosya bozuk ya da PDF değil.\n\n({})", &[&e])))?;
     let gerekli = doc.needs_password().unwrap_or(false);
     let pdf = Rc::new(RefCell::new(None::<Pdf>));
     let notlar = NotDurumu::new(ui, cizim::Notlar::ac(&path));
@@ -385,7 +390,7 @@ fn pdf_ac(ui: &AppWindow, path: PathBuf) -> Result<()> {
                 }
                 Err(e) => {
                     ui.set_content_image(Image::default());
-                    ui.set_status(format!("Sayfa {} gösterilemedi: {e}", p.sayfa + 1).into());
+                    ui.set_status(trf("Sayfa {} gösterilemedi: {}", &[&(p.sayfa + 1), &e]).into());
                     ui.set_mode("pdf".into());
                 }
             }
@@ -397,9 +402,9 @@ fn pdf_ac(ui: &AppWindow, path: PathBuf) -> Result<()> {
         let pdf = pdf.clone();
         let goster = goster.clone();
         Rc::new(move |doc: mupdf::Document| {
-            let adet = doc.page_count().map_err(|e| anyhow!("PDF okunamadı: {e}"))?;
+            let adet = doc.page_count().map_err(|e| anyhow!(trf("PDF okunamadı: {}", &[&e])))?;
             if adet <= 0 {
-                bail!("Belgede gösterilecek sayfa yok.");
+                bail!(tr("Belgede gösterilecek sayfa yok."));
             }
             *pdf.borrow_mut() = Some(Pdf { doc, sayfa: 0, adet, gorus: Gorus { zoom: 1.0, kip: Sigdir::Sayfa, buyutme: true } });
             let g = goster.clone();
@@ -427,7 +432,7 @@ fn pdf_ac(ui: &AppWindow, path: PathBuf) -> Result<()> {
                         hata_goster(&ui, &e);
                     }
                 }
-                _ => ui.set_parola_hatasi("Parola yanlış.".into()),
+                _ => ui.set_parola_hatasi(tr("Parola yanlış.").into()),
             }
         });
     } else {
@@ -601,7 +606,7 @@ fn resim_ac(ui: &AppWindow, path: PathBuf) -> Result<()> {
                 }
                 Err(e) => {
                     ui.set_content_image(Image::default());
-                    ui.set_status(format!("Resim açılamadı: {e}   {}/{adet}", sira + 1).into());
+                    ui.set_status(trf("Resim açılamadı: {}   {}/{}", &[&e, &(sira + 1), &adet]).into());
                     n.notlar = cizim::Notlar::default();
                     n.sayfa(&ui, 0, 1.0);
                 }
@@ -715,10 +720,10 @@ fn bolum_basliklari(book: &epub::doc::EpubDoc<std::io::BufReader<std::fs::File>>
 
 fn epub_ac(ui: &AppWindow, path: &Path) -> Result<()> {
     let book = epub::doc::EpubDoc::new(path)
-        .map_err(|e| anyhow!("EPUB açılamadı: dosya bozuk ya da EPUB değil.\n\n({e})"))?;
+        .map_err(|e| anyhow!(trf("EPUB açılamadı: dosya bozuk ya da EPUB değil.\n\n({})", &[&e])))?;
     let adet = book.get_num_chapters();
     if adet == 0 {
-        bail!("Kitapta okunacak bölüm yok.");
+        bail!(tr("Kitapta okunacak bölüm yok."));
     }
     let baslik = book
         .mdata("title")
@@ -744,10 +749,10 @@ fn epub_ac(ui: &AppWindow, path: &Path) -> Result<()> {
             let metin = b
                 .get_current_str()
                 .map(|(html, _)| metin::html_to_text(&html))
-                .unwrap_or_else(|| "(Bu bölüm okunamadı.)".to_string());
+                .unwrap_or_else(|| tr("(Bu bölüm okunamadı.)").to_string());
             ui.set_chapter_title(basliklar[i].clone().into());
             ui.set_body_text(metin.into());
-            ui.set_status(format!("Bölüm {}/{adet}", i + 1).into());
+            ui.set_status(trf("Bölüm {}/{}", &[&(i + 1), &adet]).into());
             ui.set_has_prev(i > 0);
             ui.set_has_next(i + 1 < adet);
         })

@@ -378,14 +378,18 @@ version = "0.1.0"
 dependencies = [
  "anyhow",
  "bacak-sdk",
+ "bacak-sdk-slint",
  "epub",
  "image",
  "mupdf",
  "serde",
  "serde_json",
  "slint",
- "slint-build",
 ]
+
+[[package]]
+name = "bacak-dil"
+version = "0.1.0"
 
 [[package]]
 name = "bacak-ipc"
@@ -399,10 +403,20 @@ dependencies = [
 name = "bacak-sdk"
 version = "0.1.0"
 dependencies = [
+ "bacak-dil",
  "bacak-ipc",
  "freedesktop-icons",
  "serde",
  "serde_json",
+]
+
+[[package]]
+name = "bacak-sdk-slint"
+version = "0.1.0"
+dependencies = [
+ "bacak-sdk",
+ "slint",
+ "slint-build",
 ]
 
 [[package]]

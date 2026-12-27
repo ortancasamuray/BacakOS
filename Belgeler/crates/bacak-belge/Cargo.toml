@@ -12,6 +12,7 @@ path = "src/main.rs"
 
 [dependencies]
 bacak-sdk = { path = "../../../BacakOsSDK/crates/bacak-sdk" }
+bacak-sdk-slint = { path = "../../../BacakOsSDK/crates/bacak-sdk-slint" }
 slint  = { workspace = true }
 anyhow = { workspace = true }
 image  = { workspace = true }
@@ -21,7 +22,7 @@ serde  = { version = "1", features = ["derive"] }
 serde_json = "1"
 
 [build-dependencies]
-slint-build = { workspace = true }
+bacak-sdk-slint = { path = "../../../BacakOsSDK/crates/bacak-sdk-slint", features = ["derleme"] }
 
 [package.metadata.deb]
 revision = "7"
@@ -31,6 +32,7 @@ section    = "utils"
 priority   = "optional"
 extended-description = "Bacak OS birleşik belge ve resim görüntüleyici: PDF (MuPDF, parolalı belgeler dahil), EPUB ve JPEG/PNG/GIF/WebP/BMP/TIFF/ICO/QOI. PDF sayfalarına ve resimlere kalem/fosforlu notlar alınır; notlar belge başına kaydedilir."
 depends    = "$auto, libwayland-client0, libwayland-cursor0, libwayland-egl1, libxkbcommon0, libegl1, libgl1"
+recommends = "fonts-nanum"
 assets = [
     ["target/release/bacak-belge", "usr/bin/", "755"],
     ["../../desktop/bacak-belge.desktop", "usr/share/applications/", "644"],

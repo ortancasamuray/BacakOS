@@ -3,6 +3,8 @@
 //! Sizes are logical pixels. Pan is the offset of the content's centre from
 //! the view's centre, as the UI applies it.
 
+use bacak_sdk::dil::tr;
+
 pub const ZOOM_MIN: f32 = 0.1;
 pub const ZOOM_MAX: f32 = 8.0;
 
@@ -29,7 +31,7 @@ impl Sigdir {
     pub fn etiket(self) -> &'static str {
         match self {
             Sigdir::Sayfa => "Sayfa",
-            Sigdir::Genislik => "Genişlik",
+            Sigdir::Genislik => tr("Genişlik"),
             Sigdir::Serbest => "",
         }
     }

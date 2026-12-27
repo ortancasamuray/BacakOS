@@ -1,4 +1,6 @@
 import { Button, LineEdit, ScrollView } from "std-widgets.slint";
+import { BacakDil, BacakDilSecici, BacakTema } from "@bacak";
+export { BacakDil, BacakTema }
 
 /// One pen/highlighter stroke, in the page's path viewbox (see cizim.rs).
 export struct Cizgi {
@@ -61,7 +63,7 @@ component BilgiDugmesi inherits Rectangle {
     border-radius: 6px;
     background: bilgi-dokunma.pressed ? #3a3a52 : bilgi-dokunma.has-hover ? #2e2e44 : transparent;
     accessible-role: button;
-    accessible-label: "Hakkında";
+    accessible-label: @tr("Hakkında");
     Rectangle {
         width: 22px;
         height: 22px;
@@ -75,9 +77,10 @@ component BilgiDugmesi inherits Rectangle {
 
 export component AppWindow inherits Window {
     in-out property <bool> hakkinda: false;
+    property <bool> diller-acik: false;
     in property <string> surum;
     callback baglanti-ac(string);
-    title: filename == "" ? "Bacak Belge Görüntüleyici" : filename + " — Bacak Belge";
+    title: filename == "" ? @tr("Bacak Belge Görüntüleyici") : @tr("{} — Bacak Belge", filename);
     preferred-width: 1100px;
     preferred-height: 800px;
     min-width: 520px;
@@ -324,7 +327,7 @@ export component AppWindow inherits Window {
                         }
                     }
                     if content-image.width == 0: Text {
-                        text: root.status != "" ? root.status : "Yükleniyor…";
+                        text: root.status != "" ? root.status : @tr("Yükleniyor…");
                         color: #9a9aa4;
                         font-size: 16px;
                         horizontal-alignment: center;
@@ -367,7 +370,7 @@ export component AppWindow inherits Window {
                     spacing: 12px;
                     padding: 24px;
                     Text {
-                        text: "Bu belge parolayla korunuyor.";
+                        text: @tr("Bu belge parolayla korunuyor.");
                         color: #e0e0e8;
                         font-size: 18px;
                         horizontal-alignment: center;
@@ -378,12 +381,12 @@ export component AppWindow inherits Window {
                         parola := LineEdit {
                             width: 280px;
                             input-type: password;
-                            placeholder-text: "Belge parolası";
+                            placeholder-text: @tr("Belge parolası");
                             init => { self.focus(); }
                             accepted(t) => { root.parola-gir(t); }
                         }
                         Button {
-                            text: "Aç";
+                            text: @tr("Aç");
                             primary: true;
                             clicked => { root.parola-gir(parola.text); }
                         }
@@ -404,7 +407,7 @@ export component AppWindow inherits Window {
                     spacing: 16px;
                     padding: 24px;
                     Text {
-                        text: mode == "loading" ? "Yükleniyor…" : root.status;
+                        text: mode == "loading" ? @tr("Yükleniyor…") : root.status;
                         color: mode == "error" ? #ef6b6b : #b0b0ba;
                         font-size: 17px;
                         horizontal-alignment: center;
@@ -413,13 +416,13 @@ export component AppWindow inherits Window {
                     if mode == "bos": HorizontalLayout {
                         alignment: center;
                         Button {
-                            text: "Dosya yöneticisini aç";
+                            text: @tr("Dosya yöneticisini aç");
                             primary: true;
                             clicked => { root.dosya-yoneticisi(); }
                         }
                         Rectangle { width: 12px; }
                         Button {
-                            text: "Hakkında";
+                            text: @tr("Hakkında");
                             clicked => { root.hakkinda = true; }
                         }
                     }
@@ -458,18 +461,18 @@ export component AppWindow inherits Window {
                     }
                     if sayfali: AracDugmesi { text: "+"; tiklandi => { root.zoom-in(); } }
                     if sayfali: AracDugmesi {
-                        text: root.sigdir-kipi == "Sayfa" ? "Genişliğe sığdır" : "Sayfaya sığdır";
+                        text: root.sigdir-kipi == "Sayfa" ? @tr("Genişliğe sığdır") : @tr("Sayfaya sığdır");
                         tiklandi => { root.fit(); }
                     }
 
                     if sayfali: Rectangle { width: 8px; }
                     if sayfali: AracDugmesi {
-                        text: "Kalem";
+                        text: @tr("Kalem");
                         secili: root.draw-mode && root.active-tool == "pen";
                         tiklandi => { root.set-tool("pen"); }
                     }
                     if sayfali: AracDugmesi {
-                        text: "Fosforlu";
+                        text: @tr("Fosforlu");
                         secili: root.draw-mode && root.active-tool == "marker";
                         tiklandi => { root.set-tool("marker"); }
                     }
@@ -484,12 +487,12 @@ export component AppWindow inherits Window {
                         }
                     }
                     if sayfali && (root.draw-mode || root.not-var): AracDugmesi {
-                        text: "Geri al";
+                        text: @tr("Geri al");
                         etkin: root.geri-alinabilir;
                         tiklandi => { root.undo(); }
                     }
                     if sayfali && (root.draw-mode || root.not-var): AracDugmesi {
-                        text: "Notları sil";
+                        text: @tr("Notları sil");
                         etkin: root.not-var;
                         yazi: #ef8a8a;
                         tiklandi => { root.clear-annotations(); }
@@ -498,7 +501,7 @@ export component AppWindow inherits Window {
                     if mode == "epub": AracDugmesi { text: "A−"; yazi: root.epub-fg; tiklandi => { root.font-smaller(); } }
                     if mode == "epub": AracDugmesi { text: "A+"; yazi: root.epub-fg; tiklandi => { root.font-larger(); } }
                     if mode == "epub": AracDugmesi {
-                        text: root.dark-mode ? "Açık" : "Koyu";
+                        text: root.dark-mode ? @tr("Açık") : @tr("Koyu");
                         yazi: root.epub-fg;
                         tiklandi => { root.toggle-dark(); }
                     }
@@ -550,10 +553,10 @@ export component AppWindow inherits Window {
                     VerticalLayout {
                         horizontal-stretch: 1;
                         spacing: 6px;
-                        Text { text: "Bacak Belge"; color: #ffffff; font-size: 24px; font-weight: 700; }
-                        Text { text: "Sürüm " + root.surum; color: #8fb4ff; font-size: 15px; }
-                        Text { text: "PDF, EPUB ve resim görüntüleyici."; color: #e0e0e8; font-size: 15px; wrap: word-wrap; }
-                        Text { text: "Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri."; color: #a8a8b4; font-size: 13px; wrap: word-wrap; }
+                        Text { text: @tr("Bacak Belge"); color: #ffffff; font-size: 24px; font-weight: 700; }
+                        Text { text: @tr("Sürüm {}", root.surum); color: #8fb4ff; font-size: 15px; }
+                        Text { text: @tr("PDF, EPUB ve resim görüntüleyici."); color: #e0e0e8; font-size: 15px; wrap: word-wrap; }
+                        Text { text: @tr("Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri."); color: #a8a8b4; font-size: 13px; wrap: word-wrap; }
                         for b in ["github.com/ortancasamuray/BacakOS", "www.anadolupanteri.org.tr"]: Rectangle {
                             height: 38px;
                             Text { x: 0; height: parent.height; text: b; color: #8fb4ff; font-size: 15px; vertical-alignment: center; opacity: b-dokunma.has-hover ? 0.75 : 1; }
@@ -563,9 +566,17 @@ export component AppWindow inherits Window {
                 }
                 HorizontalLayout {
                     alignment: center;
-                    Button { text: "Kapat"; primary: true; min-width: 140px; min-height: 44px; clicked => { root.hakkinda = false; } }
+                    spacing: 12px;
+                    Button { text: "Dil / Language: " + BacakDil.etkin; min-height: 44px; clicked => { root.diller-acik = true; } }
+                    Button { text: @tr("Kapat"); primary: true; min-width: 140px; min-height: 44px; clicked => { root.hakkinda = false; } }
                 }
             }
         }
+    }
+
+    if root.diller-acik: Rectangle {
+        background: #00000099;
+        TouchArea { }
+        BacakDilSecici { kapat => { root.diller-acik = false; } }
     }
 }

@@ -1,3 +1,3 @@
 fn main() {
-    slint_build::compile("ui/main.slint").unwrap();
+    bacak_sdk_slint::derle("ui/main.slint").unwrap();
 }
