@@ -55,7 +55,7 @@ strip = true
 
 # `cargo deb` packaging (cargo install cargo-deb && cargo deb)
 [package.metadata.deb]
-revision = "7"
+revision = "8"
 maintainer = "Anadolu Panteri <bilgi@anadolupanteri.org.tr>"
 copyright = "2026, Anadolu Panteri <bilgi@anadolupanteri.org.tr>"
 changelog = "debian/changelog"
