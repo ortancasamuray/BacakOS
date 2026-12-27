@@ -1175,6 +1175,13 @@ export component BaslangicKarti inherits Rectangle {
     background: dokunus.pressed ? BacakTema.vurgu.transparentize(65%) : BacakTema.yuzey2;
     accessible-role: button;
     accessible-label: root.baslik;
+    // Başlığın tek satırdaki genişliği: uzun kelime bölünmesin, yazı küçülsün.
+    olcu := Text {
+        visible: false;
+        text: root.baslik;
+        font-size: 22px;
+        font-weight: 700;
+    }
     VerticalLayout {
         padding: 20px;
         spacing: 10px;
@@ -1188,7 +1195,7 @@ export component BaslangicKarti inherits Rectangle {
         Text {
             text: root.baslik;
             color: BacakTema.metin;
-            font-size: 22px;
+            font-size: max(15px, min(22px, 22px * ((root.width - 42px) / max(1px, olcu.preferred-width))));
             font-weight: 700;
             horizontal-alignment: center;
             wrap: word-wrap;
