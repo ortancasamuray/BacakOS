@@ -56,6 +56,13 @@ pub enum DsAction {
     SetIconTheme(usize),
     /// Clear the icon-theme override — auto-detect.
     IconThemeAuto,
+    /// Open the language page.
+    OpenLanguageList,
+    /// Save language `i` of [`bacak_dil::DILLER`] for every BacakOS
+    /// application (`~/.config/bacak/dil`).
+    SetLanguage(usize),
+    /// Clear the saved language: applications follow the system language.
+    LanguageAuto,
     /// Return from a list page to the main settings page.
     BackToMain,
     /// Turan girişi için PIN belirle/değiştir (dokunmatik PIN penceresi).
@@ -66,6 +73,13 @@ pub enum DsAction {
     ToggleAutoLogin,
     /// Root auth required: change the session user's password.
     ChangePassword,
+}
+
+impl DsAction {
+    /// Language choices are buttons: a card even without a value.
+    pub fn is_language(&self) -> bool {
+        matches!(self, DsAction::SetLanguage(_) | DsAction::LanguageAuto)
+    }
 }
 
 /// Desktop settings panel mode.

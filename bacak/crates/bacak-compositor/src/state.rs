@@ -9701,6 +9701,64 @@ fn ds_rasterize(
     Some((buf, w / ss as usize, h / ss as usize))
 }
 
+/// Own name of language `code`.
+fn ds_language_name(code: &str) -> &'static str {
+    bacak_dil::DILLER.iter().find(|(k, _)| *k == code).map_or("Türkçe", |(_, name)| name)
+}
+
+/// Language that applications use while none is saved: they get our `LANG`,
+/// or `/etc/default/locale` when we have none (see `launcher.rs`).
+fn ds_system_language() -> &'static str {
+    let locale = ["LANGUAGE", "LC_ALL", "LC_MESSAGES", "LANG"]
+        .iter()
+        .filter_map(|v| std::env::var(v).ok())
+        .find(|v| !v.is_empty())
+        .or_else(|| crate::icons::default_locale_lang(&std::fs::read_to_string("/etc/default/locale").ok()?));
+    bacak_dil::yerelden(locale.as_deref().unwrap_or_default())
+}
+
+/// Names the UI font cannot draw (missing letters, or letters that change
+/// shape), as white 26 px pictures: they show without the fonts installed.
+fn ds_language_picture(code: &str) -> Option<&'static [u8]> {
+    Some(match code {
+        "ar" => include_bytes!("../assets/diller/ar.png"),
+        "hi" => include_bytes!("../assets/diller/hi.png"),
+        "kn" => include_bytes!("../assets/diller/kn.png"),
+        "ko" => include_bytes!("../assets/diller/ko.png"),
+        "ml" => include_bytes!("../assets/diller/ml.png"),
+        "zh_CN" => include_bytes!("../assets/diller/zh_CN.png"),
+        "zh_TW" => include_bytes!("../assets/diller/zh_TW.png"),
+        _ => return None,
+    })
+}
+
+/// `name` of language `code`, drawn from its picture when it has one.
+fn ds_language_label(
+    font: &Option<crate::text::TextRenderer>,
+    name: &str,
+    code: &str,
+    px: f32,
+    rgb: [u8; 3],
+    max_w: usize,
+) -> Option<(MemoryRenderBuffer, usize, usize)> {
+    use smithay::utils::Transform;
+    let picture = ds_language_picture(code).and_then(|png| image::load_from_memory(png).ok());
+    let Some(picture) = picture else { return ds_rasterize(font, name, px, rgb, max_w) };
+    let mut rgba = picture.into_rgba8();
+    let ink = ds_ink(rgb);
+    // The renderer blends premultiplied colour.
+    rgba.pixels_mut().for_each(|p| {
+        let a = p.0[3] as u16;
+        for (c, i) in p.0.iter_mut().zip(ink) {
+            *c = (i as u16 * a / 255) as u8;
+        }
+    });
+    let ss = LABEL_SUPERSAMPLE;
+    let (w, h) = (rgba.width() as i32, rgba.height() as i32);
+    let buf = MemoryRenderBuffer::from_slice(&rgba, Fourcc::Abgr8888, (w, h), ss, Transform::Normal, None);
+    Some((buf, (w / ss) as usize, (h / ss) as usize))
+}
+
 impl BacakState {
     // -- open / close --------------------------------------------------------
 
@@ -9811,6 +9869,20 @@ impl BacakState {
             action: DsAction::OpenIconThemeList,
             label: ds_rasterize(text, "İkon Seti", 15.0, LABEL, iw / 2),
             value_label: ds_rasterize(text, theme_val, 12.0, SUB, iw / 2),
+            swatch: None,
+            is_toggle: false,
+            toggled: false,
+        });
+        y += ROW_H + GAP;
+
+        // Language of the BacakOS applications
+        let saved = bacak_dil::secili();
+        let lang = if saved.is_empty() { "Sistem dili" } else { ds_language_name(&saved) };
+        rows.push(DsRow {
+            rect: Rect::new(0.0, y, inner, ROW_H),
+            action: DsAction::OpenLanguageList,
+            label: ds_rasterize(text, "Dil", 15.0, LABEL, iw / 2),
+            value_label: ds_language_label(text, lang, &saved, 12.0, SUB, iw / 2),
             swatch: None,
             is_toggle: false,
             toggled: false,
@@ -9958,6 +10030,9 @@ impl BacakState {
 
         let panel_h = TITLE_H + PAD + content_h + PAD;
         let panel_h = panel_h.min(bounds.h * 0.85);
+        // On a low screen draw the rows closer together, so that the last
+        // ones stay inside the panel (a tap outside closes it).
+        let fit = ((panel_h - TITLE_H - 2.0 * PAD) / content_h.max(1.0)).clamp(0.6, 1.0);
         let panel_w = W;
         let px = bounds.x + (bounds.w - panel_w) / 2.0;
         let py = bounds.y + (bounds.h - panel_h) / 2.0;
@@ -9968,7 +10043,8 @@ impl BacakState {
         // Offset all row rects by content origin
         for row in &mut rows {
             row.rect.x += cx;
-            row.rect.y += cy_content;
+            row.rect.y = row.rect.y * fit + cy_content;
+            row.rect.h *= fit;
         }
 
         // Auth overlay geometry (centred inside panel)
@@ -10225,6 +10301,76 @@ impl BacakState {
         self.ds_assemble_panel(out, bounds, rows, y, "İkon Seti");
     }
 
+    /// Build the language page: "system language" plus every language of the
+    /// BacakOS applications, three to a row so that all fit without scrolling.
+    fn ds_open_language_list(&mut self, out: OutputId) {
+        let bounds = self.wm.output(out).map(|o| o.bounds).unwrap_or(Rect::new(0.0, 0.0, 1920.0, 1080.0));
+
+        const INNER: f32 = 360.0;
+        const GAP: f32 = 6.0;
+        const ROW_H: f32 = 44.0;
+        const HDR_H: f32 = 32.0;
+        const COLS: usize = 3;
+        const LABEL: [u8; 3] = [232, 236, 244];
+        const SUB:   [u8; 3] = [170, 178, 196];
+        let text = &self.text;
+        let saved = bacak_dil::secili();
+
+        let row = |rect, action, label, value_label, toggled| DsRow {
+            rect, action, label, value_label, swatch: None, is_toggle: false, toggled,
+        };
+        let mut rows: Vec<DsRow> = Vec::new();
+        let mut y = 0.0_f32;
+        rows.push(row(
+            Rect::new(0.0, y, INNER, HDR_H),
+            DsAction::BackToMain,
+            ds_rasterize(text, "‹ Geri", 14.0, SUB, INNER as usize),
+            None,
+            false,
+        ));
+        y += HDR_H + GAP;
+
+        let auto = saved.is_empty();
+        let system = ds_system_language();
+        rows.push(row(
+            Rect::new(0.0, y, INNER, ROW_H),
+            DsAction::LanguageAuto,
+            ds_rasterize(text, "Sistem dili", 14.0, LABEL, INNER as usize / 2),
+            ds_language_label(text, ds_language_name(system), system, 13.0, if auto { LABEL } else { SUB }, INNER as usize / 2),
+            auto,
+        ));
+        y += ROW_H + GAP;
+
+        let w = (INNER - (COLS - 1) as f32 * GAP) / COLS as f32;
+        for (i, (code, name)) in bacak_dil::DILLER.iter().enumerate() {
+            let on = saved == *code;
+            rows.push(row(
+                Rect::new((i % COLS) as f32 * (w + GAP), y + (i / COLS) as f32 * (ROW_H + GAP), w, ROW_H),
+                DsAction::SetLanguage(i),
+                ds_language_label(text, name, code, 13.0, LABEL, w as usize - 8),
+                None,
+                on,
+            ));
+        }
+        y += bacak_dil::DILLER.len().div_ceil(COLS) as f32 * (ROW_H + GAP);
+
+        self.ds_assemble_panel(out, bounds, rows, y, "Dil");
+    }
+
+    /// Save the language of the BacakOS applications (`""`: the system
+    /// language). They read it when they start.
+    fn ds_set_language(&mut self, code: &str) {
+        let Some(out) = self.desktop_settings.as_ref().map(|d| d.output) else { return };
+        bacak_dil::sec(code);
+        let ok = bacak_dil::secili() == code;
+        self.open_desktop_settings(out);
+        if let Some(ds) = self.desktop_settings.as_mut() {
+            let msg = if ok { "Yeni açılanlarda geçerli" } else { "Dil kaydedilemedi" };
+            ds.status = ds_rasterize(&self.text, msg, 13.0, [170, 178, 196], 176);
+            ds.status_ok = ok;
+        }
+    }
+
     pub fn close_desktop_settings(&mut self) {
         self.desktop_settings = None;
         self.ds_rx = None;
@@ -10406,6 +10552,17 @@ impl BacakState {
                     self.open_desktop_settings(out);
                 }
             }
+            DsAction::OpenLanguageList => {
+                if let Some(out) = self.desktop_settings.as_ref().map(|d| d.output) {
+                    self.ds_open_language_list(out);
+                }
+            }
+            DsAction::SetLanguage(i) => {
+                if let Some((code, _)) = bacak_dil::DILLER.get(i) {
+                    self.ds_set_language(code);
+                }
+            }
+            DsAction::LanguageAuto => self.ds_set_language(""),
             DsAction::BackToMain => {
                 let out = self.desktop_settings.as_ref().map(|d| d.output);
                 if let Some(out) = out {

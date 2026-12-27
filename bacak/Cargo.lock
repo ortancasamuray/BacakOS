@@ -352,6 +352,7 @@ name = "bacak-compositor"
 version = "0.1.0"
 dependencies = [
  "anyhow",
+ "bacak-dil",
  "bacak-ipc",
  "bacak-remote-proto",
  "calloop 0.14.4",
@@ -383,6 +384,10 @@ dependencies = [
 
 [[package]]
 name = "bacak-desktop-defaults"
+version = "0.1.0"
+
+[[package]]
+name = "bacak-dil"
 version = "0.1.0"
 
 [[package]]

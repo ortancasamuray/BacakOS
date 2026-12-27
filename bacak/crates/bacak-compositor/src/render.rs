@@ -3556,6 +3556,12 @@ pub(crate) fn render_desktop_settings(
                 continue;
             }
             let lh = row.label.as_ref().map(|(_, _, h)| *h as f32).unwrap_or(16.0);
+            if row.action.is_language() && row.value_label.is_none() {
+                // Language button: centred name.
+                let lw = row.label.as_ref().map(|(_, w, _)| *w as f32).unwrap_or(0.0);
+                cc_blit_label(out, renderer, &row.label, r.x + (r.w - lw) / 2.0, r.y + (r.h - lh) / 2.0, output_scale, off_x, off_y);
+                continue;
+            }
             if !row.is_toggle && row.value_label.is_none() {
                 // Section header: label only, no card background.
                 cc_blit_label(out, renderer, &row.label, r.x, r.y + (r.h - lh) / 2.0, output_scale, off_x, off_y);
@@ -3600,8 +3606,10 @@ pub(crate) fn render_desktop_settings(
                 cc_card_shadow(out, renderer, r, c, 8.0, row_shadow, output_scale, off_x, off_y);
                 continue;
             }
-            if !row.is_toggle && row.value_label.is_none() { continue; } // header: no card
-            cc_card_shadow(out, renderer, r, row_hover, 8.0, row_shadow, output_scale, off_x, off_y);
+            let language = row.action.is_language();
+            if !row.is_toggle && row.value_label.is_none() && !language { continue; } // header: no card
+            let card = if language && row.toggled { Color32F::new(0.36, 0.72, 1.0, 0.45) } else { row_hover };
+            cc_card_shadow(out, renderer, r, card, 8.0, row_shadow, output_scale, off_x, off_y);
             if row.is_toggle {
                 let pill_w = 44.0_f32;
                 let pill_h = 24.0_f32;

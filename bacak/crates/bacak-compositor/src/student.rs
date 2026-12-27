@@ -280,6 +280,10 @@ pub fn pin_path() -> PathBuf {
     xdg("XDG_CONFIG_HOME", ".config").join("bacak").join("giris-pin")
 }
 
+fn language_path() -> PathBuf {
+    xdg("XDG_CONFIG_HOME", ".config").join("bacak").join("dil")
+}
+
 pub fn load_pin() -> Option<PinRecord> {
     PinRecord::decode(&std::fs::read_to_string(pin_path()).ok()?)
 }
@@ -308,6 +312,8 @@ pub struct SandboxEnv {
     /// `/run` altındaki ad çözümleme dosyaları (ör. systemd-resolved'ın
     /// stub-resolv.conf'u): `/run` gizlenince DNS bozulmasın diye.
     pub run_keep: Vec<PathBuf>,
+    /// Öğretmenin seçtiği uygulama dili (`~/.config/bacak/dil`).
+    pub language: PathBuf,
     pub network: bool,
 }
 
@@ -328,7 +334,7 @@ impl SandboxEnv {
                 }
             }
         }
-        Some(Self { runtime_dir, wayland_display, shared: shared.filter(|s| s.is_dir()), run_keep, network: policy.network })
+        Some(Self { runtime_dir, wayland_display, shared: shared.filter(|s| s.is_dir()), run_keep, language: language_path(), network: policy.network })
     }
 }
 
@@ -366,6 +372,8 @@ pub fn bwrap_argv(app: &[String], env: &SandboxEnv) -> Vec<String> {
         let inside = format!("{SANDBOX_HOME}/Ders");
         push(&["--bind", &s.to_string_lossy(), &inside]);
     }
+    // dil ayarı: yalnız bu dosya, salt okunur (yoksa sistem dili)
+    push(&["--ro-bind-try", &env.language.to_string_lossy(), &format!("{SANDBOX_HOME}/.config/bacak/dil")]);
     push(&["--chdir", SANDBOX_HOME]);
     push(&["--setenv", "HOME", SANDBOX_HOME, "--setenv", "XDG_RUNTIME_DIR", &rt]);
     push(&["--setenv", "WAYLAND_DISPLAY", &env.wayland_display]);
@@ -522,6 +530,7 @@ mod tests {
             wayland_display: "wayland-bacak-0".into(),
             shared: Some("/home/os2/Ders".into()),
             run_keep: vec!["/run/systemd/resolve/stub-resolv.conf".into()],
+            language: "/home/os2/.config/bacak/dil".into(),
             network: true,
         }
     }
@@ -550,6 +559,8 @@ mod tests {
         assert!(pair(&a, "--unsetenv", "DBUS_SESSION_BUS_ADDRESS") && pair(&a, "--unsetenv", "BACAK_IPC"));
         assert!(pair(&a, "--setenv", "HOME") && a.contains(&SANDBOX_HOME.to_string()));
         assert!(pair(&a, "--ro-bind-try", "/run/systemd/resolve/stub-resolv.conf"));
+        let dil = a.iter().position(|s| s == "/home/ogrenci/.config/bacak/dil").unwrap();
+        assert!(dil > home && a[dil - 1] == "/home/os2/.config/bacak/dil" && a[dil - 2] == "--ro-bind-try");
         assert!(!a.contains(&"--unshare-net".to_string()));
         let off = bwrap_argv(&["cto".into()], &SandboxEnv { network: false, shared: None, ..env() });
         assert!(off.contains(&"--unshare-net".to_string()));
