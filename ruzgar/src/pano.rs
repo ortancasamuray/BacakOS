@@ -5,6 +5,7 @@
 //! link, copy the text, paste. What's copied goes to the system clipboard, so
 //! it pastes into Tahta, Belge or a terminal.
 
+use bacak_dil::tr;
 use gtk::prelude::*;
 use gtk::{gdk, glib};
 use webkit::prelude::*;
@@ -32,11 +33,11 @@ pub enum Eylem {
 impl Eylem {
     pub fn etiket(self) -> &'static str {
         match self {
-            Eylem::BaglantiyiKopyala => "Bağlantıyı kopyala",
-            Eylem::YeniSekmedeAc => "Yeni sekmede aç",
-            Eylem::Kopyala => "Kopyala",
-            Eylem::Yapistir => "Yapıştır",
-            Eylem::TumunuSec => "Tümünü seç",
+            Eylem::BaglantiyiKopyala => tr("Bağlantıyı kopyala"),
+            Eylem::YeniSekmedeAc => tr("Yeni sekmede aç"),
+            Eylem::Kopyala => tr("Kopyala"),
+            Eylem::Yapistir => tr("Yapıştır"),
+            Eylem::TumunuSec => tr("Tümünü seç"),
         }
     }
 }
@@ -163,12 +164,12 @@ fn menu_goster(
             match e {
                 Eylem::BaglantiyiKopyala => {
                     kopyala(&w, &h.baglanti);
-                    b("Bağlantı panoya kopyalandı");
+                    b(tr("Bağlantı panoya kopyalandı"));
                 }
                 Eylem::YeniSekmedeAc => ys(&h.baglanti),
                 Eylem::Kopyala => {
                     kopyala(&w, &h.metin);
-                    b("Panoya kopyalandı");
+                    b(tr("Panoya kopyalandı"));
                 }
                 // The popover held the keyboard; the page must have it back
                 // for an editing command to reach the focused field.

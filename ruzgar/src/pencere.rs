@@ -7,6 +7,7 @@
 //! tab and per page address, in page coordinates — a small script in each
 //! page reports its scroll position, so the ink moves with the content.
 
+use bacak_dil::tr;
 use std::cell::{Cell, RefCell};
 use std::collections::HashMap;
 use std::rc::Rc;
@@ -16,6 +17,7 @@ use gtk::{gdk, glib};
 use webkit::prelude::*;
 
 use crate::adres;
+use crate::dil::{self, ceviri};
 use crate::cizim::{self, Arac, Cizgi, Kalem};
 use crate::indir::{self, Indirmeler};
 use crate::pano;
@@ -66,6 +68,10 @@ const STIL: &str = r#"
 .hakkinda { background: #2a2e37; color: #f2f4f8; border: 1px solid #434957; border-radius: 18px; padding: 24px 28px; }
 .hakkinda button { background: #3b82f6; color: white; border: none; box-shadow: none; min-height: 52px; font-size: 18px; border-radius: 12px; }
 .hakkinda button.hakkinda-baglanti { background: none; color: #8ab4ff; min-height: 44px; padding: 0; }
+.hakkinda button.dil { background: #353a45; }
+.hakkinda button.dil:hover { background: #434957; }
+.hakkinda grid button { background: #353a45; min-height: 46px; min-width: 130px; font-size: 16px; }
+.hakkinda grid button.secili { background: #3b82f6; }
 .hakkinda-ad { font-size: 26px; font-weight: bold; }
 .hakkinda-surum { font-size: 17px; color: #8ab4ff; }
 .hakkinda-metin { font-size: 17px; }
@@ -191,7 +197,7 @@ impl Tarayici {
         let sekme_kutusu = gtk::Box::new(gtk::Orientation::Horizontal, 0);
         let yeni = gtk::Button::from_icon_name("tab-new-symbolic");
         yeni.add_css_class("yeni-sekme");
-        yeni.set_tooltip_text(Some("Yeni sekme"));
+        dil::ipucu(&yeni, ceviri("Yeni sekme"));
         let sekme_kaydir = gtk::ScrolledWindow::builder()
             .hscrollbar_policy(gtk::PolicyType::External)
             .vscrollbar_policy(gtk::PolicyType::Never)
@@ -207,11 +213,12 @@ impl Tarayici {
         let ileri = gtk::Button::from_icon_name("go-next-symbolic");
         let yenile = gtk::Button::from_icon_name("view-refresh-symbolic");
         let ev = gtk::Button::from_icon_name("go-home-symbolic");
-        geri.set_tooltip_text(Some("Geri"));
-        ileri.set_tooltip_text(Some("İleri"));
-        yenile.set_tooltip_text(Some("Yenile"));
-        ev.set_tooltip_text(Some("Ana sayfa"));
-        let adres = gtk::Entry::builder().hexpand(true).placeholder_text("Adres yazın ya da arayın").input_purpose(gtk::InputPurpose::Url).build();
+        dil::ipucu(&geri, ceviri("Geri"));
+        dil::ipucu(&ileri, ceviri("İleri"));
+        dil::ipucu(&yenile, ceviri("Yenile"));
+        dil::ipucu(&ev, ceviri("Ana sayfa"));
+        let adres = gtk::Entry::builder().hexpand(true).input_purpose(gtk::InputPurpose::Url).build();
+        dil::yer_tutucu(&adres, ceviri("Adres yazın ya da arayın"));
         // Dokunuşla adres kutusuna gelince adresin tamamı seçilsin: akıllı
         // tahtada Ctrl+A yok, yazılan yeni adres eskisinin yerine geçmeli.
         let odak = gtk::EventControllerFocus::new();
@@ -226,11 +233,15 @@ impl Tarayici {
             });
         });
         adres.add_controller(odak);
-        let cizim_dugmesi = gtk::ToggleButton::builder().label("✎  Çiz").tooltip_text("Sayfanın üzerine yaz ve çiz").build();
+        let cizim_dugmesi = gtk::ToggleButton::builder().build();
+        let cizim_yazisi = gtk::Label::new(None);
+        dil::etiket(&cizim_yazisi, || format!("✎  {}", tr("Çiz")));
+        cizim_dugmesi.set_child(Some(&cizim_yazisi));
+        dil::ipucu(&cizim_dugmesi, ceviri("Sayfanın üzerine yaz ve çiz"));
         let adres_kopyala = gtk::Button::from_icon_name("edit-copy-symbolic");
-        adres_kopyala.set_tooltip_text(Some("Sayfanın adresini kopyala"));
+        dil::ipucu(&adres_kopyala, ceviri("Sayfanın adresini kopyala"));
         let bilgi = gtk::Button::from_icon_name("help-about-symbolic");
-        bilgi.set_tooltip_text(Some("Rüzgar hakkında"));
+        dil::ipucu(&bilgi, ceviri("Rüzgar hakkında"));
         let alt_satir = gtk::Box::new(gtk::Orientation::Horizontal, 6);
         for w in [geri.upcast_ref::<gtk::Widget>(), ileri.upcast_ref(), yenile.upcast_ref(), ev.upcast_ref(), adres.upcast_ref(), adres_kopyala.upcast_ref(), cizim_dugmesi.upcast_ref(), bilgi.upcast_ref()] {
             alt_satir.append(w);
@@ -288,7 +299,7 @@ impl Tarayici {
             let Some(t) = w.upgrade() else { return };
             if let Some(uri) = t.etkin_sekme().and_then(|s| s.web.uri()).filter(|u| !u.is_empty()) {
                 pano::kopyala(d, &uri);
-                t.bildir("Adres panoya kopyalandı");
+                t.bildir(tr("Adres panoya kopyalandı"));
             }
         });
         let w = Rc::downgrade(self);
@@ -427,7 +438,7 @@ impl Tarayici {
         let etiket = gtk::Label::builder().label("Yeni sekme").ellipsize(gtk::pango::EllipsizeMode::End).max_width_chars(22).width_chars(10).build();
         let sec = gtk::Button::builder().child(&etiket).build();
         let kapat = gtk::Button::from_icon_name("window-close-symbolic");
-        kapat.set_tooltip_text(Some("Sekmeyi kapat"));
+        dil::ipucu(&kapat, ceviri("Sekmeyi kapat"));
         let kutu = gtk::Box::new(gtk::Orientation::Horizontal, 0);
         kutu.add_css_class("sekme");
         kutu.append(&sec);
@@ -467,7 +478,7 @@ impl Tarayici {
         web.connect_title_notify(move |web| {
             if let Some(s) = s.upgrade() {
                 let baslik = web.title().map(|t| t.to_string()).filter(|t| !t.is_empty());
-                s.etiket.set_label(baslik.as_deref().unwrap_or("Yeni sekme"));
+                s.etiket.set_label(baslik.as_deref().unwrap_or(tr("Yeni sekme")));
                 if let Some(t) = w.upgrade() {
                     t.basligi_guncelle();
                 }
@@ -671,9 +682,9 @@ impl Tarayici {
             }
             b
         };
-        let araclar = [(Arac::Kalem, "Kalem"), (Arac::Fosforlu, "Fosforlu"), (Arac::Silgi, "Silgi")];
+        let araclar = [(Arac::Kalem, ceviri("Kalem")), (Arac::Fosforlu, ceviri("Fosforlu")), (Arac::Silgi, ceviri("Silgi"))];
         for (arac, ad) in araclar {
-            let d = gtk::Button::with_label(ad);
+            let d = dil::dugme(ad);
             let w = Rc::downgrade(self);
             d.connect_clicked(move |_| {
                 if let Some(t) = w.upgrade() {
@@ -707,8 +718,8 @@ impl Tarayici {
         self.araclar.append(&satir(&renkler[3..]));
         self.araclar.append(&gtk::Separator::new(gtk::Orientation::Horizontal));
         let mut kalinliklar = Vec::new();
-        for (kalinlik, ad) in cizim::KALINLIKLAR.into_iter().zip(["İnce", "Orta", "Kalın"]) {
-            let d = gtk::Button::with_label(ad);
+        for (kalinlik, ad) in cizim::KALINLIKLAR.into_iter().zip([ceviri("İnce"), ceviri("Orta"), ceviri("Kalın")]) {
+            let d = dil::dugme(ad);
             let w = Rc::downgrade(self);
             d.connect_clicked(move |_| {
                 if let Some(t) = w.upgrade() {
@@ -723,14 +734,14 @@ impl Tarayici {
             self.araclar.append(&d);
         }
         self.araclar.append(&gtk::Separator::new(gtk::Orientation::Horizontal));
-        let geri_al = gtk::Button::with_label("Geri al");
+        let geri_al = dil::dugme(ceviri("Geri al"));
         let w = Rc::downgrade(self);
         geri_al.connect_clicked(move |_| {
             if let Some(t) = w.upgrade() {
                 t.geri_al();
             }
         });
-        let temizle = gtk::Button::with_label("Temizle");
+        let temizle = dil::dugme(ceviri("Temizle"));
         let w = Rc::downgrade(self);
         temizle.connect_clicked(move |_| {
             if let Some(t) = w.upgrade() {
@@ -741,7 +752,7 @@ impl Tarayici {
                 });
             }
         });
-        let kapat = gtk::Button::with_label("Bitir");
+        let kapat = dil::dugme(ceviri("Bitir"));
         let w = Rc::downgrade(self);
         kapat.connect_clicked(move |_| {
             if let Some(t) = w.upgrade() {

@@ -4,6 +4,7 @@
 //! it can't display. Each download gets a row over the bottom of the page:
 //! progress while it runs, then "Aç" / "Klasörü aç".
 
+use bacak_dil::{tr, trf};
 use std::path::{Path, PathBuf};
 use std::rc::Rc;
 
@@ -86,7 +87,7 @@ impl Indirmeler {
 
     /// Shows a row for `indirme` and saves it to the Downloads folder.
     pub fn izle(self: &Rc<Self>, indirme: &webkit::Download) {
-        let ad = gtk::Label::builder().label("Hazırlanıyor…").ellipsize(gtk::pango::EllipsizeMode::Middle).max_width_chars(36).xalign(0.0).build();
+        let ad = gtk::Label::builder().label(tr("Hazırlanıyor…")).ellipsize(gtk::pango::EllipsizeMode::Middle).max_width_chars(36).xalign(0.0).build();
         ad.add_css_class("indirme-adi");
         let durum = gtk::Label::builder().label("").xalign(0.0).build();
         durum.add_css_class("indirme-durumu");
@@ -97,12 +98,12 @@ impl Indirmeler {
         metin.append(&ad);
         metin.append(&durum);
         metin.append(&cubuk);
-        let ac_d = gtk::Button::with_label("Aç");
-        let klasor_d = gtk::Button::with_label("Klasörü aç");
+        let ac_d = gtk::Button::with_label(tr("Aç"));
+        let klasor_d = gtk::Button::with_label(tr("Klasörü aç"));
         ac_d.set_visible(false);
         klasor_d.set_visible(false);
         let kapat = gtk::Button::from_icon_name("window-close-symbolic");
-        kapat.set_tooltip_text(Some("Vazgeç"));
+        kapat.set_tooltip_text(Some(tr("Vazgeç")));
         let satir = gtk::Box::new(gtk::Orientation::Horizontal, 8);
         satir.add_css_class("indirme");
         satir.set_size_request(560, -1);
@@ -127,24 +128,24 @@ impl Indirmeler {
             let p = d.estimated_progress();
             c.set_fraction(p);
             let alinan = boyut(d.received_data_length());
-            du.set_label(&if p > 0.0 { format!("%{:.0} · {alinan}", p * 100.0) } else { alinan });
+            du.set_label(&if p > 0.0 { format!("{} · {alinan}", trf("%{}", &[&((p * 100.0).round() as i32)])) } else { alinan });
         });
         let hata = Rc::new(std::cell::Cell::new(false));
         let (du, h) = (durum.clone(), hata.clone());
         indirme.connect_failed(move |_, e| {
             h.set(true);
             let iptal = e.matches(webkit::DownloadError::CancelledByUser);
-            du.set_label(&if iptal { "İptal edildi".to_string() } else { format!("İndirilemedi: {}", e.message()) });
+            du.set_label(&if iptal { tr("İptal edildi").to_string() } else { trf("İndirilemedi: {}", &[&e.message()]) });
         });
         let (du, c, ac2, kl2, ka, h) = (durum.clone(), cubuk.clone(), ac_d.clone(), klasor_d.clone(), kapat.clone(), hata.clone());
         indirme.connect_finished(move |d| {
             c.set_visible(false);
-            ka.set_tooltip_text(Some("Kapat"));
+            ka.set_tooltip_text(Some(tr("Kapat")));
             if h.get() {
                 return;
             }
             let boy = boyut(d.received_data_length());
-            du.set_label(&format!("İndirildi · {boy}"));
+            du.set_label(&trf("İndirildi · {}", &[&boy]));
             ac2.set_visible(true);
             kl2.set_visible(true);
         });

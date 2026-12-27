@@ -1,7 +1,10 @@
 //! The "Hakkında" card shown over the page: version, licence and links.
 //! The links open as tabs of this browser.
 
+use bacak_dil::{tr, trf};
 use gtk::prelude::*;
+
+use crate::dil::{self, ceviri};
 
 const BAGLANTILAR: [&str; 2] = ["github.com/ortancasamuray/BacakOS", "www.anadolupanteri.org.tr"];
 
@@ -35,9 +38,14 @@ pub fn kart(ac: impl Fn(&str) + 'static) -> gtk::Box {
     ust.append(&simge);
     let metinler = gtk::Box::new(gtk::Orientation::Vertical, 6);
     metinler.append(&yazi("Rüzgar", "hakkinda-ad"));
-    metinler.append(&yazi(&format!("Sürüm {}", surum()), "hakkinda-surum"));
-    metinler.append(&yazi("Dokunmatik tahtalar için, sayfanın üzerine yazılıp çizilebilen web tarayıcısı.", "hakkinda-metin"));
-    metinler.append(&yazi("Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri.", "hakkinda-soluk"));
+    let cevrilen = |sinif: &str, f: fn() -> String| {
+        let l = yazi("", sinif);
+        dil::etiket(&l, f);
+        metinler.append(&l);
+    };
+    cevrilen("hakkinda-surum", || trf("Sürüm {}", &[&surum()]));
+    cevrilen("hakkinda-metin", || tr("Dokunmatik tahtalar için, sayfanın üzerine yazılıp çizilebilen web tarayıcısı.").into());
+    cevrilen("hakkinda-soluk", || tr("Özgür yazılımdır: GNU GPL 3.0 ya da sonraki sürümleri.").into());
     let ac = std::rc::Rc::new(ac);
     for b in BAGLANTILAR {
         let d = gtk::Button::builder().child(&yazi(b, "hakkinda-metin")).build();
@@ -54,16 +62,59 @@ pub fn kart(ac: impl Fn(&str) + 'static) -> gtk::Box {
     ust.append(&metinler);
     kart.append(&ust);
 
-    let kapat = gtk::Button::with_label("Kapat");
-    kapat.set_halign(gtk::Align::Center);
-    kapat.set_width_request(180);
-    let k = kart.downgrade();
-    kapat.connect_clicked(move |_| {
-        if let Some(k) = k.upgrade() {
-            k.set_visible(false);
+    let alt = gtk::Box::new(gtk::Orientation::Horizontal, 12);
+    alt.set_halign(gtk::Align::Center);
+    let dil_yazisi = gtk::Label::new(None);
+    dil::etiket(&dil_yazisi, || format!("Dil / Language: {}", bacak_dil::etkin_ad()));
+    let dil_d = gtk::Button::builder().child(&dil_yazisi).build();
+    dil_d.add_css_class("dil");
+    // The language grid takes the texts' place while it is open.
+    let goster = {
+        let (u, d) = (ust.downgrade(), dil_d.downgrade());
+        move |g: &gtk::Grid, acik: bool| {
+            g.set_visible(acik);
+            if let (Some(u), Some(d)) = (u.upgrade(), d.upgrade()) {
+                u.set_visible(!acik);
+                d.set_visible(!acik);
+            }
+        }
+    };
+    let izgara = dil::izgara();
+    izgara.set_visible(false);
+    dil::secilince({
+        let (g, goster) = (izgara.downgrade(), goster.clone());
+        move || {
+            if let Some(g) = g.upgrade() {
+                goster(&g, false);
+            }
         }
     });
-    kart.append(&kapat);
+    kart.append(&izgara);
+    dil_d.connect_clicked({
+        let (g, goster) = (izgara.downgrade(), goster.clone());
+        move |_| {
+            if let Some(g) = g.upgrade() {
+                goster(&g, true);
+            }
+        }
+    });
+
+    let kapat = dil::dugme(ceviri("Kapat"));
+    kapat.set_width_request(180);
+    let (k, g) = (kart.downgrade(), izgara.downgrade());
+    kapat.connect_clicked(move |_| {
+        match g.upgrade() {
+            Some(g) if g.is_visible() => goster(&g, false),
+            _ => {
+                if let Some(k) = k.upgrade() {
+                    k.set_visible(false);
+                }
+            }
+        }
+    });
+    alt.append(&dil_d);
+    alt.append(&kapat);
+    kart.append(&alt);
     kart
 }
 

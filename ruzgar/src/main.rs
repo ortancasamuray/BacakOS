@@ -4,6 +4,8 @@
 
 mod adres;
 mod cizim;
+mod dil;
+mod diller;
 mod hakkinda;
 mod indir;
 mod pano;
@@ -16,13 +18,17 @@ use gtk::{gio, glib};
 pub const UYGULAMA_KIMLIGI: &str = "tr.org.anadolupanteri.Ruzgar";
 
 fn main() -> glib::ExitCode {
+    bacak_dil::baslat(diller::KATALOGLAR);
     // One browser per session: links opened later (Tahta's globe, a file
     // manager) arrive as `open` in the running one and become tabs.
     let app = gtk::Application::builder()
         .application_id(UYGULAMA_KIMLIGI)
         .flags(gio::ApplicationFlags::HANDLES_OPEN)
         .build();
-    app.connect_startup(|_| pencere::stil_yukle());
+    app.connect_startup(|_| {
+        dil::yon();
+        pencere::stil_yukle();
+    });
     app.connect_activate(|app| {
         let t = pencere::Tarayici::al(app);
         if t.sekme_sayisi() == 0 {

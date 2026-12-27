@@ -6,6 +6,7 @@ description = "Rüzgar — etkileşimli tahtalar için sekmeli, üzerine yazıl�
 license = "GPL-3.0-or-later"
 
 [dependencies]
+bacak-dil = { path = "../BacakOsSDK/crates/bacak-dil" }
 gtk = { package = "gtk4", version = "0.11", features = ["v4_18"] }
 soup = { package = "soup3", version = "0.9" }
 webkit = { package = "webkit6", version = "0.6", features = ["v2_48", "gtk_v4_18"] }
@@ -28,6 +29,7 @@ araçlarıyla (kalem, fosforlu kalem, silgi) açık sayfanın üzerine
 yazılıp çizilebilir; çizimler sayfayla birlikte kayar ve her sayfada
 ayrı tutulur. Videolar GStreamer ile oynatılır."""
 depends = "$auto, gstreamer1.0-plugins-good, gstreamer1.0-plugins-bad, gstreamer1.0-libav, gstreamer1.0-gl"
+recommends = "fonts-nanum"
 assets = [
     ["target/release/ruzgar", "usr/bin/", "755"],
     ["data/tr.org.anadolupanteri.Ruzgar.desktop", "usr/share/applications/", "644"],
