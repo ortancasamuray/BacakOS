@@ -35,7 +35,7 @@ sha2 = "0.10"
 #     cargo deb --no-build -p bacak-display-manager
 # ---------------------------------------------------------------------------
 [package.metadata.deb]
-revision = "26"
+revision = "27"
 maintainer = "Bacak Desktop Project <bilgi@anadolupanteri.org.tr>"
 copyright = "2026, Bacak Desktop Project"
 section = "x11"
